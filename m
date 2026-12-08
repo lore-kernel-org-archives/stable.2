@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796773568;
-	b=s+3sN9E8pb+ACLZuybxnjcXbZnZ7SAjXb9XRUz6H6QmELITExz4SEkYknGCpg3p27/9k
-	 objwJYwaCf1SPVfqaL9Okk1731AElQtck8gd7Qzxu9uzQ7FJ+0zZxpPa0/me2sFug3epc
-	 dxrT4WBb+I6OxgYtXPF37yEwy+RYWPJKm7i6SP7rWso/ZJF4BlhiU3JmECSWyvxjmf3e2
-	 BS041qxapio24RmdVR3tZlS/AkwgqqCBxP619iRPKIkwdwNpFzAvT+OXlfefHTdUnb0bp
-	 Ob2VBy+/6yJOUd3GEi/jPWjn2wIGO0R99pUgE6UtcEWPZ2RTFgHZvxkoeZy2N8zVGcg==
+	t=1796773654;
+	b=RxtrKFIkEOLRuVWbg4kIlKsVvqLIGWiis7LNTYo4t97sTkZJ8LMyzC7f5Azy5LH/8h3p
+	 VR9EpNEGhBHHaShHvvu50ezXJ4BTYBNfqj/2HftgxYq0Abid5wXlEY4DdYi+Qw6faMrmE
+	 e7pgvNP3uu/BKNE1q/jie7zMYHC4WVD7lW+Bma/2vgu3mh4ioQz+02ipNQWDo/3cUo55d
+	 SriZQgAr2rlxE2Kj8iu2SeynLR9JtyFs+YxgiroH2g9kM3NluNHe0nu6EcUDxV3SRyNkK
+	 ui30QYKnldZbtYmq+oRr7gBo1OkMYLSZmPo1FIBkjY7KrhVB6debWrPGcULoY8y9ZKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796773568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773654;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=8HKtzK/3/42H9viku4AehPgDKSqIpShAw9Th74dcE1I=;
-	b=MgjTqQoC74sJ3Gx6x2f8kdnpw402M2jSHUJqomjoyxoBy/IZo1std6nLKDFRzA1+Decz
-	 tgU7HnQ95aIpFkb2jRRUZJpYItQhKQ+DRMX0/bRjO8OP6X2pNJjAjMgXDNujrkFSFh0Z0
-	 Na0uS3GCISP5dHzoxhtVTJBZk/ci6nh3+/jYJ1lOvU3wz5JskmcBo7x4xUDBFjIKPeJsE
-	 7iRRRza69CwVLUyTAuR9Mz5dv8jnYcT8P0tzXlZxBCr3mL2UldZRiY5R7xBcUNHe7fSYX
-	 6joKymX0syW3ozSVmKnnERAdleTgV7d6i29k9QSwyQxt3Kjbuy6G0W00evVhB2C+mIw==
+	bh=hepfasIIjIXAo+69FowwIOgO4l3KX5V9wHqR3BdCZj4=;
+	b=yaK9xuvF26/xGrF7OIdpCPoA79JV451atA0btMQUHpKpYTSkS4kf2ajAHR218+aFR5jp
+	 zhzhWvjsnsXPPv810zEiG5q7489f5uPZ727hZ01g8lgcDe0PwaGp2st5PWcA6ZeSi74F7
+	 nfQrJb25P1ek4pOS2Tph+NCW1MEuj62+Zh0vYzICDDM65xacHC0tGG9FaU2ZBSCpYTWxR
+	 yrohMoLAiWD8knF5URqZfGmwRzy3EYkp+i7NNNQ7NMYAl35TYNeLPejeQMoYMh14nz5oe
+	 qaESYQ5RhLlH78wXUIksbDYy11h7Jh3xWWIHY5/O7Uhgx4NWs+vHA5w5YdauCNgxvog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=emwOKaHh;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="mcta/nFF";
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A71606A32F
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 23:46:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69A71606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A63FD606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 23:47:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A63FD606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=emwOKaHh
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-139b62317d0so963211c88.0
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 15:46:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mcta/nFF
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5ebd4f4so784794c88.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 15:47:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796773567; x=1797378367; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796773653; x=1797378453; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8HKtzK/3/42H9viku4AehPgDKSqIpShAw9Th74dcE1I=;
-        b=emwOKaHhOW16MhN77o2WAshIq5JHsUXqO6uJVi+sAm0LPP0OKp1m7hbIBnAUGs+myn
-         ndTDHoHoRmO4NoIXtUwtSWma/kpAM0s2hggWStKkR9DXiPO5iGS4fRY/zSMYUXBg9BmR
-         bNBXb1b1ymDlB7YnH0Z5BvW12ZFxkH6xdIelhI2c/H1aqV0+MeG4wgFiBrWalEQxPjmC
-         xTLMyoALewXcQBdTDS5SesyA2KsGEtVWvpkiqxfRXdbS3sUCrSIIGneR6AXBUKvK3iNg
-         gciO7rqyl6MBgXf0uKE4iQU9k0p0+RBAHJKc4zWj+dhLoqTVtkBRxl+y1Wy7jaiV3kTM
-         iqrg==
+        bh=hepfasIIjIXAo+69FowwIOgO4l3KX5V9wHqR3BdCZj4=;
+        b=mcta/nFFSaB2fJWOBMB4pblUk6WbzjaeB896PyLUHkILpiYkYVHbTYPHfmARlx7Pva
+         oNCB7Iywqy8U41BBs94/sLoVFwBO65Q9upukN1iW3wWSIZV0LESNOAFczJ5+nUZ3gV3y
+         q6psYhCp8/rXkKgC0nwB3fyvVsMqCgDX7vaM/2DajuUek22N603jlMylkJW60/yIpTjC
+         7QKBIe3E9Gz0l6dvOCmH7bQaq3lmu8xQakV4fg4ZG0ZTc35BlObu7p6Osh5yThJHnNn4
+         11pyEDBBHR9sMlyDdjOQtgZcCR06+nignm3JUxPtn3symMABwSxiGOYJDZ0GjrvtCcGP
+         btqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796773567; x=1797378367;
+        d=1e100.net; s=20260707; t=1796773653; x=1797378453;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8HKtzK/3/42H9viku4AehPgDKSqIpShAw9Th74dcE1I=;
-        b=aDlanXCSrziRAw76g2YvV5ENc23j263v0jFAJZEkVk1RzhwJ3xShaY5acO4nMSZkun
-         pomC11hOC5o52QHJmMhcMtzuSWWxThLwqEhCpGhnWsRicEMB18euguI+6Kz9KQqghCWr
-         okTQ1DBJrnb7eUoiRnAwux7lQtwRF5Z5PUrybprS6/sAZqwvrxHOq89u+aik895wqrz8
-         ejux5kPtvFP5gchAmy13g59TY0x2T+vQPMBygiXqtw6jWNCIeLvIGqcoCBhJLxnJMy6i
-         J4AD6LfftmZsuULjtmYebU7jTYAGwUHe1qi5SrHnY76EY/qN2y6mxeqzK2b+Qo9iIJK4
-         DcQw==
-X-Forwarded-Encrypted: i=1; AL+hErHipX9jXlg2QHmnLuoVAHy2uM3LCYq3wUXGJkBp0bDo7hlIhAoGMFrcKJ5Koj9rAXTvZsbaxS0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+QVglXTudjbzreXHb8L/eDgY7onyvKm9Jlw55QIadlucJftuJf
-	xF83Qpa8JZskcIt62mfRyUdOxWsF7d7irgEpX520J93+3KRJnsqrw+DrhImvwQ4Ma5kUxfdWQnT
-	qKQ==
-X-Received: from dlgo1-n1.prod.google.com ([2002:a05:7022:b1c1:10b0:1b5:9ce:e6d5])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b056:20b0:1b5:709f:d510
- with SMTP id a92af1059eb24-1b5fe85be6bmr682108c88.22.1796773567336; Tue, 08
- Dec 2026 15:46:07 -0800 (PST)
-Date: Tue,  8 Dec 2026 23:46:04 +0000
+        bh=hepfasIIjIXAo+69FowwIOgO4l3KX5V9wHqR3BdCZj4=;
+        b=ECVRSHeqw5V5yJkd69nCV3qYj0gWwcPO/w3fYSd6iQsKvFOYuSy0PcT7q4/77hXjge
+         apChVJBY73UW2L5WG8XeiegIK9ua1Iwo17HOhmHiImFICe1QvOVlojdyIGUQPAmHVoOx
+         RhL9fMznmrGuhrcbdOffy7m9WqzBF/02Zi0bRP8oQuQhyznyty2MwJs0po12I3vOCzDQ
+         hu8IflhF4oXL9QL4ILX7DcrgWMe7JB0zIbt/IEDLFsEmUKpAH779RNXfg8SzlhWIhwSO
+         sEUyGdSRYieSEYAos2v9FlFt27dNIhs1NMFtOPuCoFzuOV9cpnkW+zKRaT5YPIg1bjif
+         oV7Q==
+X-Forwarded-Encrypted: i=1; AL+hErE/NJALP0z+dO2j9EFiPNfEYmyGQPmDq7umcj09piGP4Kqo6cChVdZia/1DTF9jbYqouEHcdjA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+nux1KOuWgj1dzdX5yH1sYqyoVfFSo8GZUp/sAS57HlTHOMMHt
+	qSFaufBFf3bOq6fibvEV/8AF34qkV6q6MEiwz3cydQu+J0ic8738eoTQTjMsa5jR9CyJ40jZRw9
+	57A==
+X-Received: from dleb3-n2.prod.google.com ([2002:a05:701b:4243:20b0:1b2:3edb:a716])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:c9dd:10b0:1b5:ed25:1252
+ with SMTP id a92af1059eb24-1b5fe8139admr588645c88.8.1796773652511; Tue, 08
+ Dec 2026 15:47:32 -0800 (PST)
+Date: Tue,  8 Dec 2026 23:47:31 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,32 +77,42 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208234604.1914264-1-elkin@google.com>
-Subject: [PATCH] soc: qcom: llcc-qcom: reset global drv_data on IRQ lookup failure
+Message-ID: <20261208234731.1916602-1-elkin@google.com>
+Subject: [PATCH] tty: hvc: avoid publishing ERR_PTR or waking NULL hvc_task
 From: Elkin Cruz <elkin@google.com>
-To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	llvm@lists.linux.dev, irogers@google.com, linux-kernel@vger.kernel.org, 
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>
+Cc: linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	linux-serial@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
 	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-In qcom_llcc_probe(), if platform_get_irq_optional() fails with an error
-other than -ENXIO (for example -EPROBE_DEFER), probe returns directly
-instead of jumping to the err label. Because devres frees the allocated
-llcc_drv_data on probe failure, the global drv_data pointer is left
-dangling at freed memory: subsequent llcc_slice_getd() calls hit a
-use-after-free, and deferred probe retries fail immediately with -EBUSY
-at the if (!IS_ERR(drv_data)) guard.
+hvc_alloc() uses atomic_inc_not_zero(&hvc_needs_init) so only the first
+caller invokes hvc_init(), without serializing concurrent or subsequent
+callers. This exposes two crashes in hvc_kick():
 
-Additionally, resetting drv_data unconditionally to ERR_PTR(-ENODEV) at
-the err label turns a deferred probe into a permanent -ENODEV error for
-concurrent consumers calling llcc_slice_getd() before probe retries.
+1. hvc_init() assigns the return value of kthread_run() directly to the
+   global hvc_task before checking IS_ERR(), leaving an ERR_PTR() in
+   hvc_task on failure (or briefly publishing a task that is then
+   stopped if tty_register_driver() fails). A concurrent hvc_alloc()
+   (or a later caller after hvc_init() fails, or an interrupt calling
+   hvc_kick() from virtio_console) then passes an ERR_PTR() or NULL
+   hvc_task to wake_up_process().
+2. While the first hvc_alloc() is still inside hvc_init(), a concurrent
+   hvc_alloc() skips hvc_init(), registers its console, and can reach
+   hvc_kick() while hvc_task is still NULL.
 
-Jump to err on platform_get_irq_optional() failure and restore drv_data
-to ERR_PTR(-EPROBE_DEFER) when ret == -EPROBE_DEFER.
+Create the kthread unstarted via kthread_create() into a local variable
+in hvc_init(), publish it with smp_store_release(&hvc_task, task) only
+after tty_register_driver() succeeds, and then wake it with
+wake_up_process(task) so khvcd cannot miss a concurrent hvc_kick()
+wakeup while hvc_task is still NULL (if tty_register_driver() fails,
+kthread_stop() cleanly terminates the unstarted kthread). In hvc_kick(),
+order WRITE_ONCE(hvc_kicked, 1) with smp_mb() before loading hvc_task
+via smp_load_acquire() and checking for NULL so Store-Load reordering
+cannot stall a wakeup.
 
-Fixes: c708b7141c6a ("soc: qcom: llcc-qcom: Handle errors from optional IRQ lookup")
-Fixes: 72d1cd033154 ("qcom: soc: llcc-slice: Clear the global drv_data pointer on error")
+Fixes: 3e6c6f630a52 ("Delay creation of khcvd thread")
+Fixes: f76a1cbed18c ("hvc: ensure hvc_init is only ever called once in hvc_console.c")
 Cc: stable@vger.kernel.org
 Signed-off-by: Elkin Cruz <elkin@google.com>
 ---
@@ -115,37 +125,78 @@ then checked against linux-next (not runtime-tested on hardware).
 Thanks,
 Elkin
 
- drivers/soc/qcom/llcc-qcom.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/tty/hvc/hvc_console.c | 29 ++++++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/soc/qcom/llcc-qcom.c b/drivers/soc/qcom/llcc-qcom.c
-index d0d83a317adf..74ff016e9cd0 100644
---- a/drivers/soc/qcom/llcc-qcom.c
-+++ b/drivers/soc/qcom/llcc-qcom.c
-@@ -5877,9 +5877,11 @@ static int qcom_llcc_probe(struct platform_device *pdev)
+diff --git a/drivers/tty/hvc/hvc_console.c b/drivers/tty/hvc/hvc_console.c
+index 45d090bf090e..cdacfc29b5d8 100644
+--- a/drivers/tty/hvc/hvc_console.c
++++ b/drivers/tty/hvc/hvc_console.c
+@@ -312,8 +312,19 @@ EXPORT_SYMBOL_GPL(hvc_instantiate);
+ /* Wake the sleeping khvcd */
+ void hvc_kick(void)
+ {
+-	hvc_kicked = 1;
+-	wake_up_process(hvc_task);
++	struct task_struct *task;
++
++	WRITE_ONCE(hvc_kicked, 1);
++	/*
++	 * Order hvc_kicked = 1 before reading hvc_task so a concurrent
++	 * hvc_init() startup cannot miss the kick; pairs with
++	 * smp_store_release() / wake_up_process() in hvc_init().
++	 */
++	smp_mb();
++	/* Pairs with smp_store_release() in hvc_init(). */
++	task = smp_load_acquire(&hvc_task);
++	if (task)
++		wake_up_process(task);
+ }
+ EXPORT_SYMBOL_GPL(hvc_kick);
+ 
+@@ -1014,6 +1025,7 @@ EXPORT_SYMBOL_GPL(hvc_remove);
+ /* Driver initialization: called as soon as someone uses hvc_alloc(). */
+ static int hvc_init(void)
+ {
++	struct task_struct *task;
+ 	struct tty_driver *drv;
+ 	int err;
+ 
+@@ -1035,10 +1047,10 @@ static int hvc_init(void)
+ 
+ 	/* Always start the kthread because there can be hotplug vty adapters
+ 	 * added later. */
+-	hvc_task = kthread_run(khvcd, NULL, "khvcd");
+-	if (IS_ERR(hvc_task)) {
++	task = kthread_create(khvcd, NULL, "khvcd");
++	if (IS_ERR(task)) {
+ 		printk(KERN_ERR "Couldn't create kthread for console.\n");
+-		err = PTR_ERR(hvc_task);
++		err = PTR_ERR(task);
+ 		goto put_tty;
  	}
  
- 	drv_data->ecc_irq = platform_get_irq_optional(pdev, 0);
--	if (drv_data->ecc_irq < 0 && drv_data->ecc_irq != -ENXIO)
--		return dev_err_probe(&pdev->dev, drv_data->ecc_irq,
--				     "failed to get IRQ resource\n");
-+	if (drv_data->ecc_irq < 0 && drv_data->ecc_irq != -ENXIO) {
-+		ret = dev_err_probe(&pdev->dev, drv_data->ecc_irq,
-+				    "failed to get IRQ resource\n");
-+		goto err;
-+	}
+@@ -1048,6 +1060,10 @@ static int hvc_init(void)
+ 		goto stop_thread;
+ 	}
  
- 	drv_data->edac_reg_offset = cfg->edac_reg_offset;
- 	drv_data->ecc_irq_configured = cfg->irq_configured;
-@@ -5909,7 +5911,7 @@ static int qcom_llcc_probe(struct platform_device *pdev)
- 
++	/* Pairs with smp_load_acquire() in hvc_kick(). */
++	smp_store_release(&hvc_task, task);
++	wake_up_process(task);
++
+ 	/*
+ 	 * Make sure tty is fully registered before allowing it to be
+ 	 * found by hvc_console_device.
+@@ -1057,8 +1073,7 @@ static int hvc_init(void)
  	return 0;
- err:
--	drv_data = ERR_PTR(-ENODEV);
-+	drv_data = ERR_PTR(ret == -EPROBE_DEFER ? -EPROBE_DEFER : -ENODEV);
- 	return ret;
- }
  
+ stop_thread:
+-	kthread_stop(hvc_task);
+-	hvc_task = NULL;
++	kthread_stop(task);
+ put_tty:
+ 	tty_driver_kref_put(drv);
+ out:
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
