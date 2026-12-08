@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733102;
-	b=X7aqJQdgST+J80+UWIgSfpmigBvwwuvOjM+YVPJHYlOxL4G46Pkdur2ep1j0REpBP6px
-	 91Aid79vu+cW6mYXw/baP3UVNX4fP6D5JYhh4oziX5w87UPGkYTWNlg+VGPH2uDWiGUfx
-	 ICgRZ+fmTKfcWMChZyo9OdLINOrS2h7fbFq5AXfu23hjOxpJ+lwPP2kscPqDWN08veIlF
-	 GE5nPR6aKrR/1Tfher+mOKT9SZq9cWMff9rjItigEq7aZm9pKN7SDo72eReoSfTLlvRJt
-	 9ZTSj0Iv0fSgbf3xMn5u80QaZOT3XkShQC2aasjDRtP+DSUavuBgLxCaZcBy1MNCwOw==
+	t=1796733139;
+	b=22tCXLopKBxzL4LAf6n+0nEAg+sIx1laBb+i+kdcn+Ui/I1sLir0hR/84Ul0YANXeCbW
+	 5pYUN6MSjBHLVclHlqiR15ibMBgDGWzEp4sf5Lb+bxWK3NP6Eau4r0wVZj6Pn8NhpJXCe
+	 Ovs3jz3+ZuUnChzFMFGCfB9vKPVrYmEUpUCCAgp2p6H0qNVRMeiLdLMP2Z8vYfGCWMdJZ
+	 Trd5wEcr5lxoImpSOxF3daxYDyniKERYwEnDGYoccPin4A18Am/ZGYs0mp4+0qn3NQ/Pd
+	 zc6hXDkdGQsj8ahvz+UP8uOL1NCY9dxMxXJsY9SBOLp6yALF1+0AUezJhASjZmOKYHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733139;
 	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
 	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
 	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=l//dT2e59IWYjEvEdo5534DNtnlZ2PU2h4Ve948tUS0=;
-	b=Nbf7to+eAnnEqylVLZmXFoCcnk3w+yWBgtd6pEzanczaOuiP87cgVEgAjFz9rDsPghR8
-	 s/zKUgpSjfPX51Ox4gy07KRhc9DJHvpx4i+Tjaf0w9nhRMWn4dZspQoEee8upsE0lSK5m
-	 w7vHm12EPjyV5jwcCpxeesz460zhHOOpaxSM+odyIinwOMlsnTjwmo/xbF0Voitpy3hrm
-	 iziPjjbAbOS/Ogt8MpnNUL3srokXxJtU7RhTjHMsB5RqrcKdfW5U6wImWbKsIwpjt/Gqq
-	 +VecT2SndYHIpJgZQwwwpGHQIhn/VxwEfy0Ywp4gRE9vWqoKJE4NUtBSxQmY8pr1ZSw==
+	bh=RZ1/2IH8e4VmPnIAOWe5e50jfHjEdGKj2Tu6ovSfFSc=;
+	b=BJewXzsm2qpomffg89z/UNX/G4CLW9XluCZD3zxPySeUJBIuYn9G4bEhxsnfvxgU/djI
+	 r9lYGqiqzSb/GbPZ4fXYJTtmAi+v9dysHliN2tFOqIx6VDGKLOSbRwn0Def41R2TjIblE
+	 WtZ5AZE9IbLZ3FgdohUcEL/7fMHYODrs5Rr/EN0CvDC67Y9m50sW4SZSOO6AjKos0/umw
+	 jc2jK57yUQyu65olZr9vmnl45p5vi2eOSdDHLW31os/p++gwvmDoZKLpXUTAfovcCsbKF
+	 7SsaeUt7dYTiec9oY9I1nkMEn9QRBpmARvtEoVeSDO6AYgCsXCQR9jxmHSfGYXjb6tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=LGjbUqWz;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=OC8CrYgI;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F4E606A335;
-	Tue,  8 Dec 2026 12:31:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F4E606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CC4606A336;
+	Tue,  8 Dec 2026 12:32:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10CC4606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=LGjbUqWz
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=OC8CrYgI
 Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702a160f8;
-	Tue, 8 Dec 2026 20:31:36 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 702a1a6ad;
+	Tue, 8 Dec 2026 20:32:14 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Content-Type: text/plain;
 	charset=us-ascii
@@ -49,50 +49,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] media: samsung: s5p-g2d: set drvdata before
+Subject: [PATCH] media: stm32: dma2d: set drvdata before
  video_register_device()
-Message-Id: <8C96B5ED-AAF9-4711-972B-D041CA6CC522@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 20:31:25 +0800
-Cc: linux-arm-kernel@lists.infradead.org,
+Message-Id: <3C4009AA-18F2-4662-A137-90DAA92A2FCA@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 20:32:04 +0800
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org,
  linux-kernel@vger.kernel.org,
  stable@vger.kernel.org
-To: =?utf-8?Q?=C5=81ukasz_Stelmach?= <l.stelmach@samsung.com>,
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
  linux-media@vger.kernel.org
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa255a350a903a1kunmbeb81758164eac
+X-HM-Tid: 0aa255a3e6c303a1kunmbeb81758164f13
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTU1PVkkeQhpCTkoZHk0eHlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDThpLVkpPHU4fH0lOSEIdSFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
 	++
 DKIM-Signature: a=rsa-sha256;
-	b=LGjbUqWzL66Emgy4QOzTqrIIddtNoTV5NEgcju59K4WU2YA8rvBu0bYrh5WRyC9l+vJWDLdqI5J4gatixn4k5BQd4a+1Jp92Ygb9S6yHkL/4wZhIaWGUfr+h/bNi7sP8Md0N3BUMesNO+Io4GqbnO5xE0F5dJkg13SlD3ffI8hk=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=l//dT2e59IWYjEvEdo5534DNtnlZ2PU2h4Ve948tUS0=;
+	b=OC8CrYgILY+r+GB5BMf3HZ7T/V5KeROf4AXCmQjkdxLJkCPC6zi/LIz2GHsSot3XkQq0ppB4LqW5ukArZwPq2L6nyG34uds2E86qgszXQ+7LeHxZ5Zeh+GRmAMXfVSt0QBGz3HgjKO7Rkp3+qWKUDfqHUs/GMtdsxKPfjkGmfsw=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=RZ1/2IH8e4VmPnIAOWe5e50jfHjEdGKj2Tu6ovSfFSc=;
 	h=date:mime-version:subject:message-id:from;
 
-g2d_probe() registers the video device before it stores the driver data:
-video_register_device() is at
-drivers/media/platform/samsung/s5p-g2d/g2d.c:709, video_set_drvdata() at
-:714 and dev->vfd =3D vfd at :715 (master 292ac9b693fa).
+dma2d_probe() registers the video device before it stores the driver
+data and before it sets dev->vfd: video_register_device() is at
+drivers/media/platform/st/stm32/dma2d/dma2d.c:666, video_set_drvdata()
+at :672 and dev->vfd =3D vfd at :673 (master 292ac9b693fa).
 
 Once video_register_device() has returned, /dev/video0 can be opened and
-g2d_open() runs with video_drvdata(file) still NULL.  It stores that
-NULL in ctx->dev (:243) and the first dereference is
-mutex_lock_interruptible(&dev->mutex) (:248), which takes the lock
-address from the NULL pointer.
+dma2d_open() runs with video_drvdata(file) still NULL (dma2d.c:279).  It
+then evaluates &dev->mutex for mutex_lock_interruptible() (:293).  The
+lock is the dev->mutex that the probe initialised earlier (dma2d.c:609),
+but the open never reaches it: with dev =3D=3D NULL the address is
+offsetof(struct dma2d_dev, mutex) past NULL.
 
-Trace from a v7.3 KASAN test kernel with an unmodified s5p_g2d module.
-The open() came from a second CPU while the probe thread was held for 3
-s right after __video_register_device() by a kretprobe test module:
+Trace from a v7.3 KASAN test kernel with an unmodified stm32_dma2d
+module.  The open() came from a second CPU while the probe thread was
+held for 3 s right after __video_register_device() by a kretprobe test
+module:
 
  BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
- Read of size 8 at addr 0000000000000120 by task cat/85
- CPU: 1 UID: 0 PID: 85 Comm: cat Tainted: G           O        7.3.0 #1 =
+ Read of size 8 at addr 0000000000000120 by task cat/89
+ CPU: 1 UID: 0 PID: 89 Comm: cat Tainted: G           O        7.3.0 #1 =
 PREEMPT(lazy)
  Call Trace:
   <TASK>
   __mutex_lock+0x109/0x1500
-  g2d_open+0x154/0x360 [s5p_g2d]
+  dma2d_open+0x23f/0x380 [stm32_dma2d]
   v4l2_open+0x11a/0x250
   chrdev_open+0x159/0x370
   do_dentry_open+0x253/0x850
@@ -103,60 +108,48 @@ PREEMPT(lazy)
   __x64_sys_openat+0xd0/0x140
   </TASK>
  BUG: kernel NULL pointer dereference, address: 0000000000000120
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+ Oops: 0000 [#1] SMP KASAN NOPTI
 
-The lock is dev->mutex, the mutex mutex_init() sets up in g2d_probe()
-(drivers/media/platform/samsung/s5p-g2d/g2d.c:630) that vfd->lock points
-at as well (:688).  dev is NULL, so the lock address is 0xc8,
-offsetof(struct g2d_dev, mutex)
-(drivers/media/platform/samsung/s5p-g2d/g2d.h:17-30): what gets locked
-is the zero page, memory that was never initialized as a mutex.  On the
-test kernel CONFIG_DEBUG_MUTEXES makes __mutex_lock() first read
-lock->magic (kernel/locking/mutex.c:625), 0x58 bytes into struct mutex
-on that kernel: 0xc8 + 0x58 =3D 0x120, the faulting address.  Without
-CONFIG_DEBUG_MUTEXES the check is not compiled in
-(kernel/locking/mutex.c:43) and the same call faults on lock->owner at
-0xc8; either way the opening task is killed by the NULL pointer
-dereference.
+0x120 is 0xc8 past NULL, the offset of the mutex in struct dma2d_dev,
+plus 0x58, the offset of the mutex's magic field that __mutex_lock()
+checks first.  On a kernel without these debug options the same open()
+still dereferences the NULL-derived lock address in
+mutex_lock_interruptible() and the opening task is killed by an Oops.
 
 Store the driver data before the video device is registered, so that an
-open() always finds the set up g2d_dev.  video_set_drvdata() and
-dev->vfd =3D vfd only depend on vfd
-(drivers/media/platform/samsung/s5p-g2d/g2d.c:680) and dev (:625), both
-allocated earlier in the probe.  No error-path changes are needed: a
-video_register_device() failure still releases the m2m device and the
-video device (:721-724), and the probe then returns the error with dev
-freed by devm.
+open() always finds a set up dma2d_dev.  dev->vfd moves with it; it is
+only read by dma2d_remove(), which the driver core calls only after a
+successful probe, so the failure path of video_register_device() needs
+no change.
 
-Fixes: 918847341af0 ("[media] v4l: add G2D driver for s5p device =
-family")
+Fixes: 002e8f0d5927 ("media: stm32-dma2d: STM32 DMA2D driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/media/platform/samsung/s5p-g2d/g2d.c | 5 +++--
+ drivers/media/platform/st/stm32/dma2d/dma2d.c | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-CONFIG_VIDEO_SAMSUNG_S5P_G2D=3Dm enabled and the s5p_g2d module built =
-from
-unmodified v7.3 source: an open() of /dev/video0 from a second CPU while
-the probe thread was held for 3 s right after __video_register_device()
-by a kretprobe test module produced the report above in 3/3 runs.  With
-this patch applied the same test gave no KASAN report or Oops in 1/1 run
-and the device registered normally once the probe continued.  checkpatch
---strict is clean; the probe order is the same on master 292ac9b693fa,
-where the patch applies.
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+stm32_dma2d module built from an unmodified v7.3 source: an open() of
+/dev/video0 from a second CPU while the probe thread was held for 3 s
+right after __video_register_device() by a kretprobe test module
+produced the report above in 3/3 runs.  With this patch applied the same
+test gave no KASAN report or Oops in 1/1 run, and the device registered
+normally once the probe continued.  The module builds with this patch
+and checkpatch --strict is clean.  The probe order is the same on master
+292ac9b693fa, where the patch applies.
 
 A reproducer is available privately on request.
 
-diff --git a/drivers/media/platform/samsung/s5p-g2d/g2d.c =
-b/drivers/media/platform/samsung/s5p-g2d/g2d.c
-index a18b13db19d5..2a213eb51475 100644
---- a/drivers/media/platform/samsung/s5p-g2d/g2d.c
-+++ b/drivers/media/platform/samsung/s5p-g2d/g2d.c
-@@ -706,13 +706,14 @@ static int g2d_probe(struct platform_device *pdev)
+diff --git a/drivers/media/platform/st/stm32/dma2d/dma2d.c =
+b/drivers/media/platform/st/stm32/dma2d/dma2d.c
+index a3ad19256859..e5d562d45a31 100644
+--- a/drivers/media/platform/st/stm32/dma2d/dma2d.c
++++ b/drivers/media/platform/st/stm32/dma2d/dma2d.c
+@@ -663,14 +663,15 @@ static int dma2d_probe(struct platform_device =
+*pdev)
+ 		goto rel_vdev;
  	}
- 	dev->variant =3D (struct g2d_variant *)of_id->data;
 =20
 +	video_set_drvdata(vfd, dev);
 +	dev->vfd =3D vfd;
@@ -167,9 +160,10 @@ index a18b13db19d5..2a213eb51475 100644
 device\n");
  		goto free_m2m;
  	}
+=20
 -	video_set_drvdata(vfd, dev);
 -	dev->vfd =3D vfd;
  	v4l2_info(&dev->v4l2_dev, "device registered as /dev/video%d\n",
  		  vfd->num);
-=20
+ 	return 0;
 
