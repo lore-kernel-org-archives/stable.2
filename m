@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692774;
-	b=yo6+RA+RUsdPN//NqSv8OQDHVntRVrbThOsQthy3jl3DjnlDrls+Ubfw8mj887eGN+FG
-	 ZSsaaAQMXpszlceJIPNwryC7JkBzcAivi0u02ioxn3JEgL7CHlmpMYdEbW0nu/56u854C
-	 X0elPjbbkVKL6CSuUxgB11s3XJhxRDBm2JXqTBi+R+VATz2vLjxYpF4/N+perK12CSCt4
-	 3bXrpEExwH3P/4eJdyyDuVOj+qnbPVL50m0G4pEYGL74YIc2YWkqLT1TpieeK27vvvJf+
-	 6R/Ab7lxxvfg1D8qm/Aq7MWex9V8RdPPJsDUeSwC1DQ8GZa5mSbQx0V35bxyzB60BGg==
+	t=1796692803;
+	b=KLwIFht6ntXJg8467Kv3x4TINjhmfzE8E242Pvq/RS9U3DTQDK5cZlmYD1NPwo+DcWiv
+	 Ujkzlt+lW4LIdxwY3yxw7WgfhvzpmmdSRM0JW+fkqRnBDqNN++Kvy75MAOiGKV5CHvJBc
+	 QYK7IfEt4PCe2FIzJKzI7+aSzIm9O5KNlDWQwH4G/4YDh3eTZS7nZa5zQWBCMo1H8vI8M
+	 Ds/UlVb38NPG/8EYTer+I5t0c98AmoEltucDfY13DRZrFJNZg8GSIiN2023wXrcJz3DDH
+	 VL5dsmMkOaXANP5BImqt3NGQ6gD4j6Fgf2mpxZI3DRJyfE6cIZGj7oEpFPpNqWitQuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692803;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Y2AANH29oL4tS6gjQCcojO8xGPo9HrKUUE/gVPOlfpY=;
-	b=p06mv9CBTK6GZUQyMu8JQSZTNwodhqv72lA49G2emHzgGUg9zynZUdL2o//Y6sucyEmJ
-	 fh6HLTw83l2MiNE1SMmiN52iNrvHfEIoRILUt+KfSSOsA4J+WRdVJqvb0LV0kE5sC5gf7
-	 X0TcDzlXjVYfFeq20iNchXKIYukPrtL7WM4P3YDlo4+Y+WSzCKgGn3YQZ4HuW4wal+rVa
-	 vdzwTbou1dBW7UBUODDg/hWVvrhP/pkStaJD1l54Q6g8cX0ZSHs8nHdtPjjHgBfAoUkuJ
-	 KShpNXlu74GOdXIPTircHDG5AfdG2S3x1zLI8ktUTawrIcJ2o0SvhTESCjsb3vj/00g==
+	bh=uR5fuNGALn+c8kqYFuHK4KTsFRhy8s8zexJ/Kohx6Q8=;
+	b=MFhuyQncHjOxS5Pc2nwB/I3RikWrl12pOLULs1g/1NkWTiDd4cbktSr0dxoxSxUf+BMf
+	 4cVXXdAuHs8HSgzwKUezInfKDeeuIcrvg+gFGNRx35+loBzB1IkFHTHViKxXwOYVWQabJ
+	 zZiKcuJaEupbD4tKoS5RlCwJ4OVTlRYbj9z0k6JfD2IfKipQhBwlum3U1Qc3A3dNyDmlr
+	 Y/z8f+haCfAztbjTYawNJV7DXmd27fcPBO1B/ESllMmvF8n0x4KppSvn48RyUReIZsxGz
+	 mTaVNtFrin1H0oFq2ZUTpqFzVaFKw9oPQn3pCzWHAtRP/T0dhABEm9NljeeXqXofLzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rNovITQK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=03Zk9ENq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6581A606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:19:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1191606A338
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:20:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rNovITQK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7A791F00A07;
-	Tue,  8 Dec 2026 01:19:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=03Zk9ENq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE6701F0092B;
+	Tue,  8 Dec 2026 01:20:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796692774;
-	bh=Y2AANH29oL4tS6gjQCcojO8xGPo9HrKUUE/gVPOlfpY=;
+	s=korg; t=1796692803;
+	bh=uR5fuNGALn+c8kqYFuHK4KTsFRhy8s8zexJ/Kohx6Q8=;
 	h=Subject:To:Cc:From:Date;
-	b=rNovITQK9Oq/WjOT5fviiQ0VEPVILlJqFmWtX5pqFi1dSDTiJTYWfTBIWHYmJ60xV
-	 Ct4VGG1C7o6+6NJOD602Gbyc6pM5Ky0oqpA8iSzdi4R0Nr93q1yoMr3jKvCgBvFCN8
-	 edLl7yE17FJ892T8Hn2V5VRMLJsGF1OK6IntdI5k=
-Subject: FAILED: patch "[PATCH] mptcp: pm: don't let listeners pin their netns" failed to apply to 6.1-stable tree
-To: josef@toxicpanda.com,matttbe@kernel.org,pabeni@redhat.com
+	b=03Zk9ENq2OcA/kOOgEvWQ3ZY/mFt7oB2jdo0c2IWOK6BBZf/nABpwLwRizy7P6q/L
+	 LhFumSveaQutYBaFHOmjQZ0lNScLm73qS5s5qPQnIyYyGkaVA3gvxaaZrz+htudJis
+	 90vFbifrLq05xCMi1vbqBBLntCKMMX6gwtums6QE=
+Subject: FAILED: patch "[PATCH] net: don't leak pidfds through a short SO_PEERPIDFD optlen" failed to apply to 7.3-stable tree
+To: brauner@kernel.org,alex@amutable.com,kuba@kernel.org,kuniyu@google.com,sashiko-bot@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 10:19:31 +0900
-Message-ID: <2026120831-unluckily-cost-3c46@gregkh>
+Date: Tue, 08 Dec 2026 10:20:00 +0900
+Message-ID: <2026120800-undrafted-evolution-89b4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x 724ee40d2dda521f5d558e8905d2a5d503042602
+git cherry-pick -x fa827805a62967723f5a962da1849c627f8ad509
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120831-unluckily-cost-3c46@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120800-undrafted-evolution-89b4@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,112 +79,59 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 724ee40d2dda521f5d558e8905d2a5d503042602 Mon Sep 17 00:00:00 2001
-From: Josef Bacik <josef@toxicpanda.com>
-Date: Mon, 23 Nov 2026 14:24:56 +0100
-Subject: [PATCH] mptcp: pm: don't let listeners pin their netns
+From fa827805a62967723f5a962da1849c627f8ad509 Mon Sep 17 00:00:00 2001
+From: Christian Brauner <brauner@kernel.org>
+Date: Tue, 17 Nov 2026 16:25:30 +0100
+Subject: [PATCH] net: don't leak pidfds through a short SO_PEERPIDFD optlen
 
-For a "signal" endpoint with a port, the in-kernel path manager creates a
-listening MPTCP socket with sock_create_kern(). This socket is released
-when the endpoint is deleted or, failing that, by pm_nl_exit_net() when the
-network namespace is dismantled.
+sk_getsockopt_peerpidfd() caps the caller's optlen at sizeof(int) but
+never checks that it is at least that large. sk_getsockopt() only
+rejects a negative optlen. So with an optlen of 0 to 3 we still
+allocate a pidfd via pidfd_prepare(), copy zero to three bytes of the
+fd number to userspace, write the short optlen back and then
+fd_install() the pidfd anyway.
 
-The MPTCP socket itself holds no reference on the namespace. But its first
-subflow is created by mptcp_subflow_create_socket(), which always calls
-sk_net_refcnt_upgrade(). So the namespace cannot be dismantled before
-the listener is released, and the listener is not released before the
-namespace is dismantled: unless somebody deletes the endpoint, both stay
-around for ever once the last process of the namespace is gone.
+getsockopt() reports success but the caller only got part of the fd
+number or none of it at all. It has no sane way to find out which fd it
+has to close and the pidfd stays in its file descriptor table until the
+process exits. Calling it in a loop fills up the table.
 
-  unshare -Urn sh -c 'ip link set lo up;
-                      ip mptcp endpoint add 127.0.0.1 port 4321 signal'
+scm_pidfd_recv() deals with the same problem for SCM_PIDFD. Since
+put_cmsg() doesn't fail on truncation it checks the size of the control
+buffer itself and sets MSG_CTRUNC before it allocates a pidfd.
 
-leaks a namespace, with everything it contains, each time it is run. It
-remains charged to the user's max_net_namespaces limit.
+There's no point in handing out part of a file descriptor number. So
+fail with EINVAL if optlen is smaller than sizeof(int) before we
+prepare a pidfd. Since commit e10899b2a098 ("net: add
+SO_PEERPIDFD_THREAD to get a thread-specific pidfd") SO_PEERPIDFD and
+SO_PEERPIDFD_THREAD share the helper and the latter inherited the bug,
+so this fixes both.
 
-Only take the reference if the MPTCP socket has one. A listening TCP
-socket has no timer of its own, and request sockets of a dead namespace are
-taken care of by inet_twsk_purge().
-
-The sockets cloned from that listener for incoming MP_JOIN requests do
-need the reference, for their timers, but inherit sk_net_refcnt == 0. Take
-it when they are created, with __sk_net_refcnt_upgrade(), from the
-previous commit, as this is done in atomic context, and drop the
-connection request if the namespace is already going away.
-
-The TCP listener of such an endpoint is now a plain kernel socket, like
-the MPTCP socket it belongs to: it is not counted in "sockets: used" in
-/proc/net/sockstat any more, and its destruction is not broadcast to the
-listeners of the SKNLGRP_INET*_TCP_DESTROY sock_diag groups.
-
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch:
-the command above, run 1000 times by an unprivileged user. Without this
-patch, all the network namespaces were leaked:
-
-  result: 1000 network namespaces made, 0 taken down, 1000 are left
-
-Fixes: 1729cf186d8a ("mptcp: create the listening socket for new port")
+Fixes: 7b26952a91cf ("net: core: add getsockopt SO_PEERPIDFD")
 Cc: stable@vger.kernel.org
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-[ Use __sk_net_refcnt_upgrade(), from the previous commit, instead of an
-  open-coded copy of sk_net_refcnt_upgrade(), with maybe_get_net() like
-  rds_tcp_tune(). Shorter comments, and describe the condition: any
-  kernel msk. Commit message: how the issue was found, and its
-  symptoms. ]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-8-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-205984@kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261117-work-net-peerpidfd_short_optlen-v1-1-a93f56288501@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 20d506235074..3e674c21bdb2 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -844,6 +844,22 @@ void __mptcp_subflow_fully_established(struct mptcp_sock *msk,
- 	WRITE_ONCE(msk->fully_established, true);
- }
+diff --git a/net/core/sock.c b/net/core/sock.c
+index ad414878dc5b..74a00a5e2d11 100644
+--- a/net/core/sock.c
++++ b/net/core/sock.c
+@@ -1746,8 +1746,10 @@ static int sk_getsockopt_peerpidfd(struct sock *sk, enum pid_type type,
+ 	struct pid *peer_pid;
+ 	int pidfd;
  
-+/* Children of a kernel listener need a netns ref for their timers */
-+static bool subflow_child_get_net(struct sock *child)
-+{
-+	struct net *net = sock_net(child);
-+
-+	if (likely(child->sk_net_refcnt))
-+		return true;
-+
-+	if (!maybe_get_net(net))
-+		return false;
-+
-+	__sk_net_refcnt_upgrade(child, GFP_ATOMIC);
-+	put_net(net);
-+	return true;
-+}
-+
- static struct sock *subflow_syn_recv_sock(const struct sock *sk,
- 					  struct sk_buff *skb,
- 					  struct request_sock *req,
-@@ -912,6 +928,11 @@ static struct sock *subflow_syn_recv_sock(const struct sock *sk,
+-	if (len > sizeof(pidfd))
+-		len = sizeof(pidfd);
++	/* Userspace can't close a pidfd whose number it didn't get. */
++	if (len < sizeof(pidfd))
++		return -EINVAL;
++	len = sizeof(pidfd);
  
- 		tcp_rsk(req)->drop_req = false;
- 
-+		if (!subflow_child_get_net(child)) {
-+			subflow_add_reset_reason(skb, MPTCP_RST_EUNSPEC);
-+			goto dispose_child;
-+		}
-+
- 		/* we need to fallback on ctx allocation failure and on pre-reqs
- 		 * checking above. In the latter scenario we additionally need
- 		 * to reset the context to non MPTCP status.
-@@ -1860,8 +1881,10 @@ int mptcp_subflow_create_socket(struct sock *sk, unsigned short family,
- 	/* kernel sockets do not by default acquire net ref, but TCP timer
- 	 * needs it.
- 	 * Update ns_tracker to current stack trace and refcounted tracker.
-+	 * Not for a kernel msk, e.g. a PM listener: it would pin the netns.
- 	 */
--	sk_net_refcnt_upgrade(sf->sk);
-+	if (sk->sk_net_refcnt)
-+		sk_net_refcnt_upgrade(sf->sk);
- 	err = tcp_set_ulp(sf->sk, "mptcp");
- 	if (err)
- 		goto err_free;
+ 	spin_lock(&sk->sk_peer_lock);
+ 	peer_pid = get_pid(sk->sk_peer_pid[type]);
 
