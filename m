@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758450;
-	b=FbXRyqLllHdmSVMQ7mlmBwMJbcEk/Qrs6AMOiXPEAd3HHKII8paGUGOHpAy9KHKxOw/r
-	 mNvmnbZCoiez4AJEqYiX1CJvFC8TylPaVyYPdc8hI20H1noXPZe/jSQogOFGH6FHX/TzN
-	 mtZrVQrspnp/dY7Z/EMeb82mWe0Wd06PO9ifVULK3h/xUCHePBuBQUzBmFLahZa33Ry8R
-	 WIabPFBZuicQgws+hrHT/RcyJ24e/DO0NCcIMskvaGh/AP16bf7UZ/cCpUZ96ggKfSaqL
-	 0tpffQtXefxiVDgaEKwl20hANLD9j3nvaX2RwS77U2ff8l/lJn9fS6ZSttuoV98KdgA==
+	t=1796758451;
+	b=JxpMR91EE8oJt3dqJBBBCcCYhUyefblxkeizn2YvXqE4xPCrGQVBdmRRzMRHhl/oOhAZ
+	 0jBunuGYDlMYJNnLR1u+LMhTwz6Qz5/9OLy1nS5jcCBe3SHsmS91pd7ijtj45zzFRyZ+5
+	 pVHQW7ei+LRZakzIZOW30a1HPJfSz1sRBXRGv0Rn+k9ezbUmpR7WpO4hUgoFvWVUOJ/V+
+	 Qy9tgWWWxAIn1rcYiPQu9dTd4OoTaO9bB31DiH55LXrR7nduP7QqLMuXHO/nSlNom5xs2
+	 vxcUJUNUxD7xcTNdwiS9jC2L/G5oQQ9tOwmZuB4BErDVODIHCzTfdugZRXjPUHKkXBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758451;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4nu+ZTs1RGw+ps1y6MdEmZv69egC3PcLsfaMs8E9Bsg=;
-	b=aiR84zBpSbB+tlk0Xi5qxXASrNEnmNZhb6BJWtqqjNdlVqaSmm/BJXUA8nv0PWb83Vk9
-	 f7+QGlNNgKmbDfxUr+37prp7hefcjfatvuZvBByWNhj47FsP4M9YYMenbsmh8TKIJuNzu
-	 7+kTYoyC3aJw/XYvRFCzNCPmK8ho/Gjz8BdY7AOX5r8ai7Xb00Q+3VLihNHtiQ8pagc58
-	 43XSQ68UIOeqOk3zqgswX419T0vKOl55vLz5SBwfhAt7n4F/QhKEwoYxpmUGvtoaUh7wE
-	 Cv8b8/0di4bf5Zlt03qinX8O9umifD6uILBD4X+NoKAx24wORvmwwiO4i3vvNmU9YQA==
+	bh=zA+py4Fut8HMBtualQVjMLcx5eZKc/zu64PKWVYS8c8=;
+	b=e+zzoY2/pka93jdk1qDjmvNXiNZgp1wdI/cCKLe0m0CmCPeZZryG6sjgvscFFU/1OooH
+	 V2SWdrSL2HZ+YL+VkRSb3g1vNbek8iqSEtKAYPChGa5QU5t8Axh/lTzEsatf1a1lk79UL
+	 8EQSQgtr/ELsQi2e+rOSfT3Kpsq++1qCCnAsbre5UPnhixUZJlKo78POHcuExglYr/VBc
+	 CLVPG1UB0QPi2J5uWwxqVPGFaxnDKdER9Jz1/+wjLn2+A+/vr9Y4aQcqKQKOMpXpGmcZ7
+	 zRR82f0xJ9iuzSQ2hZnKOs5OC1VQ8DNtLIyRlGoSFPYGeqU/ethp9RGtozOksmPu0PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsS4fLQy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gl5vyzg0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0AF0606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 19:34:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1453606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 19:34:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsS4fLQy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86CCA1F00936;
-	Tue,  8 Dec 2026 19:34:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gl5vyzg0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA7551F00A06;
+	Tue,  8 Dec 2026 19:34:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796758450;
-	bh=4nu+ZTs1RGw+ps1y6MdEmZv69egC3PcLsfaMs8E9Bsg=;
+	s=k20260515; t=1796758451;
+	bh=zA+py4Fut8HMBtualQVjMLcx5eZKc/zu64PKWVYS8c8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XsS4fLQy+l+2d3LmaicnkDMINwKaTR/LHKoXkpKvd1wNDOCeae7bm7zCjWaWbLq1b
-	 SpMte91YZt97yDjmqErAJCih9cELZ0G2/b8CMu0ikvUZ265WuBCSAi4gS4vplJjRf/
-	 YlCSd1UvN4MQBR3R40wQhwCFH2H5yYsz8wWY1Fy71qcW/x6N4ZmPhqQlKR2KAaQP3H
-	 mCbR5k+xZ3o24HlK3kQTvIsDI3jvVToFo1a1XEZq6yEHZ3vlXM24lbH7Lk1xt+nmOg
-	 OzhK8vZdMgFZjAogh+4SkYKXJa1plYmi9qn7rbe9N+XynWSPOWXl3jBFD4nRgi7u17
-	 IcNq9RQCrmX5A==
+	b=gl5vyzg0yixiLpm4/D5jT7B0F6ndApJte4F8wMoJ9K9U6jzADppRquUkvSjBZTzCd
+	 BES+j8sOGJoj1hbuc+8Xaeg5PcKUWPm8wiNiN/1lPXVVL1tjvUwtfOJMcRnFo6d+25
+	 3vX2UYclaBjM3S5qFD18WzsY+SJucc/YXLm6Y557N4ZylKNdOL4kbyV2lo5irhgqW5
+	 RaUxTIQBtapbWfLWiP5qAvSQo8RKzQXwcOp3RnpnqcEMmqvmBJ1rNiSOosXpfREitm
+	 q08sCXYGVRI7BjQ3Iu2TuMJO9aGeL2zYeNrgtC4eZ5gI1rrdq4I/Mnzm0UA0ltui6d
+	 O2oOPqnu2TDuw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Keith Busch <kbusch@kernel.org>,
-	Ming Lei <ming.lei@redhat.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
+Cc: Christoph Hellwig <hch@lst.de>,
+	"Martin K. Petersen" <martin.petersen@oracle.com>,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 1/5] block: cleanup __blkdev_issue_write_zeroes
-Date: Tue,  8 Dec 2026 14:34:04 -0500
-Message-ID: <20261208193352.3547890-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y 2/5] block: factor out a blk_write_zeroes_limit helper
+Date: Tue,  8 Dec 2026 14:34:05 -0500
+Message-ID: <20261208193352.3547890-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120848-retake-prize-6a37@gregkh>
+In-Reply-To: <20261208193352.3547890-1-sashal@kernel.org>
 References: <2026120848-retake-prize-6a37@gregkh>
+ <20261208193352.3547890-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,69 +63,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Keith Busch <kbusch@kernel.org>
+From: Christoph Hellwig <hch@lst.de>
 
-[ Upstream commit 76a27e1b53b94b5a23c221434146fda3e9d8d8e0 ]
+[ Upstream commit 73a768d5f95533574bb8ace34eb683a88c40509e ]
 
-Use min to calculate the next number of sectors like everyone else.
+Contrary to the comment in __blkdev_issue_write_zeroes, nothing here
+checks for a potential bi_size overflow.  Add a helper mirroring
+the secure erase code for the check.
 
-Reviewed-by: Ming Lei <ming.lei@redhat.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Chaitanya Kulkarni <kch@nvidia.com>
-Link: https://lore.kernel.org/r/20240223155910.3622666-3-kbusch@meta.com
+Signed-off-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Martin K. Petersen <martin.petersen@oracle.com>
+Link: https://lore.kernel.org/r/20240701165219.1571322-6-hch@lst.de
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Stable-dep-of: f6ce3d09d648 ("block: fix discard alignment for non-power-of-two granularities")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- block/blk-lib.c | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ block/blk-lib.c | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
 diff --git a/block/blk-lib.c b/block/blk-lib.c
-index e59c3069e8351..4b59396f3c87a 100644
+index 4b59396f3c87a..797e195d90275 100644
 --- a/block/blk-lib.c
 +++ b/block/blk-lib.c
-@@ -120,31 +120,28 @@ static int __blkdev_issue_write_zeroes(struct block_device *bdev,
+@@ -115,24 +115,28 @@ int blkdev_issue_discard(struct block_device *bdev, sector_t sector,
+ }
+ EXPORT_SYMBOL(blkdev_issue_discard);
+ 
++static sector_t bio_write_zeroes_limit(struct block_device *bdev)
++{
++	sector_t bs_mask = (bdev_logical_block_size(bdev) >> 9) - 1;
++
++	return min(bdev_write_zeroes_sectors(bdev),
++		(UINT_MAX >> SECTOR_SHIFT) & ~bs_mask);
++}
++
+ static int __blkdev_issue_write_zeroes(struct block_device *bdev,
+ 		sector_t sector, sector_t nr_sects, gfp_t gfp_mask,
  		struct bio **biop, unsigned flags)
  {
  	struct bio *bio = *biop;
--	unsigned int max_write_zeroes_sectors;
-+	unsigned int max_sectors;
+-	unsigned int max_sectors;
  
  	if (bdev_read_only(bdev))
  		return -EPERM;
- 
--	/* Ensure that max_write_zeroes_sectors doesn't overflow bi_size */
--	max_write_zeroes_sectors = bdev_write_zeroes_sectors(bdev);
-+	/* Ensure that max_sectors doesn't overflow bi_size */
-+	max_sectors = bdev_write_zeroes_sectors(bdev);
- 
--	if (max_write_zeroes_sectors == 0)
-+	if (max_sectors == 0)
+-
+-	/* Ensure that max_sectors doesn't overflow bi_size */
+-	max_sectors = bdev_write_zeroes_sectors(bdev);
+-
+-	if (max_sectors == 0)
++	if (!bdev_write_zeroes_sectors(bdev))
  		return -EOPNOTSUPP;
  
  	while (nr_sects) {
-+		unsigned int len = min_t(sector_t, nr_sects, max_sectors);
-+
+-		unsigned int len = min_t(sector_t, nr_sects, max_sectors);
++		unsigned int len = min_t(sector_t, nr_sects,
++				bio_write_zeroes_limit(bdev));
+ 
  		bio = blk_next_bio(bio, bdev, 0, REQ_OP_WRITE_ZEROES, gfp_mask);
  		bio->bi_iter.bi_sector = sector;
- 		if (flags & BLKDEV_ZERO_NOUNMAP)
- 			bio->bi_opf |= REQ_NOUNMAP;
- 
--		if (nr_sects > max_write_zeroes_sectors) {
--			bio->bi_iter.bi_size = max_write_zeroes_sectors << 9;
--			nr_sects -= max_write_zeroes_sectors;
--			sector += max_write_zeroes_sectors;
--		} else {
--			bio->bi_iter.bi_size = nr_sects << 9;
--			nr_sects = 0;
--		}
-+		bio->bi_iter.bi_size = len << SECTOR_SHIFT;
-+		nr_sects -= len;
-+		sector += len;
- 		cond_resched();
- 	}
- 
 -- 
 2.53.0
 
