@@ -1,81 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744715;
-	b=J3+ucDDDLFJfi07fb+u/2VgeI9jq3A4tH7D7O/VA5A5HgTpQhzX550WBu6IvUTICUpsy
-	 q5YsOhBKAZR07CuwM253w4m/kELyAQn4v6hUqpAjgzLXEPUq3jQ+EeLt0daCcI0RyiRnJ
-	 3GsgljB1hIipYiP+93ztxmfeYSJJtJp8GQBVNLJZXPDOCJgH4oqFWqAN5mPLSRI1duTe/
-	 M8XMWMz6gOxprzmhTc0MbAmpxNh7TtmybYcBHBZ2m5EdXjc2KYzh7X/HZD78RSRSiIVYX
-	 28acg+o9B1IdV7j+t0zB/N0V/W3Gam4MjM/iOiQmdjf4jciS859W1m8InNBs8ieuB1w==
+	t=1796744768;
+	b=oepqgYv9gIUvGvFYTqmnjHOfQt9kM4cl+ArTqx+IGzo2LP5EFfKGWKsMGzYYnbR9LImr
+	 WNmsJOQJce943zPQtImNvQfH9lWpeHlK1OGAEMoyZz+3akqJydUYTMpUfKRdAI1i2FTjT
+	 zjR8aMTScAgY+B8K2rRmtV8DWlZ/af1O08M4h3vD8laVyyvSNqzOcRj5ZIVX+wYTfADWL
+	 Edr19WXx84slU8Hnezt+bvbRrX3g5zUY57Xtsd/DUaWG6MEHUY0uHXlrQ1XktvsBrOpBB
+	 bmbyI4G9XTCzqcNHr/szzGCu6XJfBpz5nh8h2xFTB4JiOhCtGjL4yOMMjob04nLoz7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744715;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=WKLqCnAtRos0QmgcDow3q50s99FVLHxlpyF4rdfvV3I=;
-	b=mEh2e8CI6xqdbsMFnr3NzYtGs6ot4loyOcuEHHZd0KhMeE1NgK8/jXrd1v9vB95KB9vu
-	 7y+H71JuySs5Ns6UC2dEteTLmQquVpjDQLgt/YVCWEOP9BwJ7O2lhHqJTj9nkFhd6vhKw
-	 IFxNqNNkjBoey/Dq3X2reje7aU3oQP4OM4zBS3MYRgMMjtdcH0de/Fr0hNwU8Jub+Evnz
-	 /9CPA3Kj27HINbE+B9W3vMAt2Ucj/gLNsNkyslx5HYt39otH+GMxwzojnTZaxM/EclMXp
-	 M4j+ggtxlInxMdiZsgbB2BZJ1VQlJc/kmG3Z9gFHhepwPaxHguNTAbR5C/ZJRnN1m2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744768;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=P6BASZEm/UHe7qrBEqxP9oabWrZa67qrboGtS0WL9Z0=;
+	b=H0fEKJEjzcabsheQdufib4V2c3TDdjFg8ScZoWRIASJVdz3lZjT9X9dLcCB3EDgTO/6m
+	 UW+Kts2w9XpnbfzWe1wKi2kvCxc3Gh/75NLXTbCMJx8lb2gW4zIDf41f5lyEpplN8aOMc
+	 ZwWP9B2ZOGBpF0oNQIRNmiBQOEupgmRBJzzlz/2m1A4DV31sbnX/bUShT0jmBqJvFp+FF
+	 08SBoeKxB/UlPaZLuaGnpwz/l9CzbhmsqRH9dJBrbw55Mj8sCC1ISZXsdMdzAwhO/Gm0R
+	 DLGs1KLEoXCLvDkz++F+4yoJS+OMlPwfxuRXt/O41J3nOTw1gpBZFlj7fJ5P8aw82QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mVZHa+6d;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="ZOEzu/Y0";
+	arc=none smtp.remote-ip=209.85.218.72
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9822A606A31D;
-	Tue,  8 Dec 2026 15:45:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9822A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA5B606A33A
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:46:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA5B606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mVZHa+6d
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8F0JVu1155154;
-	Tue, 8 Dec 2026 15:45:13 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=WKLqCn
-	AtRos0QmgcDow3q50s99FVLHxlpyF4rdfvV3I=; b=mVZHa+6dfq6eGuPmrkvP6S
-	0E4uW46VuT0kfENj3+8ayhyM5huJmr475VRg71x85yXvW4cRgQcm3ZGOny4YteWf
-	uQ6KElSM2stgXEE8VFiEefgH+4kRe6FF+KRhaDV97MgkLZZs1K7RVtc3zzHq7oTl
-	/yq5zTvrrB3VmKCGzDLdlYwKVHf7DlUGm6HACmhceUuJpG9gTyoKhL3cTfJlEP8c
-	zM/Mk+PzQbqpK4YOqOjVcqAEoa6Nx70GFPW+nhCO/6Cpuz7U7mQlKdoSrfJPKY0U
-	L9g1swoPb66AGk8fXqy7sh99okh1nqwCicceOl9A+qV7C21HthZ1YKutn1Y4qIRQ
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78ub3qn-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 15:45:13 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8EnMDu3548074;
-	Tue, 8 Dec 2026 15:45:12 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavu1we-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 15:45:12 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8FjBHD50397632
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 15:45:11 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2687958051;
-	Tue,  8 Dec 2026 15:45:11 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 40FC35805E;
-	Tue,  8 Dec 2026 15:45:10 +0000 (GMT)
-Received: from [9.61.8.178] (unknown [9.61.8.178])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 15:45:10 +0000 (GMT)
-Message-ID: <5411bb18-6238-4d7d-9c7f-0724211256c4@linux.ibm.com>
-Date: Tue, 8 Dec 2026 10:45:09 -0500
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZOEzu/Y0
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c5101fd59e3so485084966b.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 07:46:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796744766; x=1797349566; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P6BASZEm/UHe7qrBEqxP9oabWrZa67qrboGtS0WL9Z0=;
+        b=ZOEzu/Y0SCapX1T/Y272CepzFUNUSXADYDBXp1SaHXDc7efp1539Baa2ZgAoPPA+dg
+         UzwiFLaK9Ce6mQBQDFv2rdtRb59nvVrPtn+44EXClEoRyH9cR6vdcco/fL/kbsASMWUL
+         JAU7kh73pLc6mPoI2ttPhKCzPsVaYlbNHyCYrTYJ1pIO63+6c0ALUHg9TXYanvBF6eHL
+         ISjzxyKYsiG5f76OwOpc50/ciT8jtx/IVhaeXqG8M/94xyUB7cbvrVEhwoPdpiNxN20D
+         9/D9+5H1s5a28u4XCthwAUGQzL/uqbf53LiSnS/lL8agth4y9hm96YAXMllikVE80vR1
+         6ADA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796744766; x=1797349566;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=P6BASZEm/UHe7qrBEqxP9oabWrZa67qrboGtS0WL9Z0=;
+        b=I0BlqOQeQ4fybKZvbYeOqJg2QubI/ZdY/OMzz3Zb9gsEgh+wheApQ/zSgwJ5fbjmhL
+         gH8FznlrPZBrv2bpQT2+v62mp1wIi+AMyLbwDoBBjdfO/Ob/MIQpfug7U+LMKzRXZDXW
+         mhcB3qpI3NPefysN/f86d46de/57UdBVjOTHrPyTnXeoflhaFIyXCAXVf0x78S5EAIuE
+         m5hzBQuuJkEXQvOdM94xemG4ZMhSVY6kFdtCDussRmCyv4hTR6ey/Pm32i6mqviuU4CQ
+         nB38fBTcBnNDGLm9fUHiGuq78yqa2TfNzV1kUXbF9e0hVj/F+Ws0OC+v6CkXEdloxTBa
+         /nrw==
+X-Forwarded-Encrypted: i=1; AL+hErEHWYuCgeodo9hFIOhqw4O5xcP5IvntA/L4pgjftLcKySRDHcPeR2haB/kGAXylgRMIWGxgdhQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z85F7bVb16PGAF8lgy5ZA5ry8H6fQ92rE2fErCefBgR6WwjKukD
+	PINFzFFT5Q11Gw3DIPN8mYdJYt7QNALS7DnGsD6Kc7Jklaz9ktZw9qfHu78uA4vGVeVWRkTwOD3
+	BZLCBT6oK3mQvl6f33TXpRg==
+X-Received: from ejcdp13.prod.google.com ([2002:a17:906:c14d:b0:c55:9076:da8a])
+ (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:907:d0b:b0:c49:9383:a28 with SMTP id a640c23a62f3a-c5585c68299mr143109866b.35.1796744765548;
+ Tue, 08 Dec 2026 07:46:05 -0800 (PST)
+Date: Tue,  8 Dec 2026 15:46:01 +0000
+In-Reply-To: <20261208154602.828769-1-vdonnefort@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,147 +78,180 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/7] s390/vfio-ap: Prevent passing unreset queues
-To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
-        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
-        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
-        jrossi@linux.ibm.com, stable@vger.kernel.org
-References: <20261208103550.408508-1-jjherne@linux.ibm.com>
- <20261208103550.408508-2-jjherne@linux.ibm.com>
-Content-Language: en-US
-From: Anthony Krowiak <akrowiak@linux.ibm.com>
-In-Reply-To: <20261208103550.408508-2-jjherne@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1NCBTYWx0ZWRfX4a2Uda10XcXH
- rSd/+KSYb/2eH3DUlLmTZumVZe1utfbkuqzhGTCawTe3WWusSSgG33riGrC7EGIhuzI/7s9g9pi
- x/THWToT3qzkGrcDx5p6pIQV1j3cxwIsFYiL9hgrf0AhpR2ljxVsbtzXm40kxNCzstqT+j07KI5
- lmhNMNnKW8mcUwKg889c2rTKWbr2ON+duiB9UIlqFo4BcFC6FVo2+Wmsw2MO5rktBmkR8UVA4yl
- FhQ/wYz6aT26Pm2HzeJzIcnLIJsj61SqVyMXlU3aR3+ojqU7DRWSPpGuf+cURWwuQtWrATqojdg
- OQpLmNzRuVeW07l8xVZVWvx7PC7y4RAddm+fBAGk2e+zqiojqxPnruYKL/CXvhveF45t/SezR1s
- aam5nFJVSKDZ01qjcdaM2VO4ulkvRct32/V4SPWuuEhDJ462Nuz0uZzmzmvfM50/A6YiQWzJ6mj
- NVF/biNwvmwQeR6yXWQ==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b182609 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=6hiz6lzfcawc85GjMsgA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: I4_QhccHDsPVeeqM_XmIzj8LBOFYTeKj
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1NCBTYWx0ZWRfX1pVAINwp5Nw3
- NPjEbCxjLdFXueKc0YBkw3s+shyFm85ZFIOfCK4F0zhTyzEtBNDXa/yuWGYGOL4jFoqQ4z789zP
- f+1317utW6Fzmsv4Lez03ZdckdHRDlg=
-X-Proofpoint-ORIG-GUID: I4_QhccHDsPVeeqM_XmIzj8LBOFYTeKj
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080054
+Mime-Version: 1.0
+References: <20261208154602.828769-1-vdonnefort@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208154602.828769-2-vdonnefort@google.com>
+Subject: [PATCH v2 1/2] ring-buffer: Let the reader spin on head page update
+From: Vincent Donnefort <vdonnefort@google.com>
+To: rostedt@goodmis.org, mhiramat@kernel.org, 
+	linux-trace-kernel@vger.kernel.org
+Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com, 
+	linux-kernel@vger.kernel.org, leitao@debian.org, 
+	Vincent Donnefort <vdonnefort@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+When a writer hits the head page, it needs to move it. The update
+happens in two steps: first it swaps the HEAD link for UPDATE and then
+swaps the following from NORMAL to HEAD. However, if a stale
+cpu_buffer->head_page sits past the UPDATE link, rb_set_head_page() will
+find HEAD directly and allow swapping.
 
+This is where things get hairy. If an outer update is interrupted before
+setting HEAD, a nested writer finishes the update first. Another CPU
+running trace_pipe can swap that newly installed head page with its
+reader page. Now back to the outer writer. It resumes and tries to swap
+the following link from NORMAL to HEAD. It sees PAGE_MOVED which is
+fatal for the ring buffer.
 
-On 12/8/26 5:35 AM, Jason J. Herne wrote:
-> vfio_ap_mdev_reset_queues() and _queue_passable() use q->reset_status
-> to decide whether a queue was reset and may be passed to a guest.
-> apq_reset_check() can leave the status from the initial ZAPQ (usually
-> AP_RESPONSE_NORMAL) in place when the reset is not confirmed, so an
-> unreset queue looks reset. Fix the cases where this happens:
-> 
->   - TAPQ returns an invalid response code (-EIO), or
->     AP_RESPONSE_Q_NOT_AVAIL (-ENODEV, e.g. ZAPQ rc 00 then TAPQ rc 01):
->     the worker returns without saving the TAPQ status. Save it. In the
->     -EIO case the AQIC resources are still intentionally leaked, since
->     it is unknown whether the queue can still write to the NIB. Not
->     saving the status on -EIO predates the DECONFIGURED and
->     CHECKSTOPPED handling below. Q_NOT_AVAIL was an -EIO case until
->     it was given its own -ENODEV return, which also did not save the
->     status.
-> 
->   - AP_RESPONSE_DECONFIGURED and AP_RESPONSE_CHECKSTOPPED are treated
->     as success by apq_status_check(), but neither confirms a zeroize:
->     all status bits are zero for these codes and a checkstop resets the
->     queue rather than zeroizing it. Return -ENODEV for them so the
->     worker frees the AQIC resources (the queue can no longer write to
->     the NIB) and saves the status.
-> 
-> Make _queue_passable() accept only AP_RESPONSE_NORMAL, so deconfigured
-> and checkstopped queues are no longer passed to a guest. This drops
-> the policy of passing such queues through, introduced by commit
-> a681226c675c. This change is meant to avoid possible data leaks.
-> 
-> Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue reset to complete")
-> Fixes: a681226c675c ("s390/vfio-ap: handle hardware checkstop state on queue reset operation")
-> Fixes: 65e05ec252a9 ("s390/vfio-ap: fix KVM GISC and page leak when queue removed from host config")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
+To prevent the race, mark the newly moved head links with HEAD_UPDATE
+(HEAD | UPDATE) and only convert the final link to PAGE_HEAD when the
+outer writer exits rb_handle_head_page(). This effectively keeps the
+reader spinning.
 
-Barring any additional changes in response to AI bots:
-Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
+Fixes: 77ae365eca89 ("ring-buffer: make lockless")
+Reported-by: Breno Leitao <leitao@debian.org>
+Closes: https://lore.kernel.org/all/20261105-ring-buffer-head-moved-v2-1-05da40cebccc@debian.org/
+Cc: stable@vger.kernel.org
+Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+---
+ kernel/trace/ring_buffer.c | 67 ++++++++++++++++++++++++++++----------
+ 1 file changed, 49 insertions(+), 18 deletions(-)
 
-> ---
->   drivers/s390/crypto/vfio_ap_ops.c | 27 +++++++++++++++++++++++----
->   1 file changed, 23 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
-> index 373ce574c431..10430b9446db 100644
-> --- a/drivers/s390/crypto/vfio_ap_ops.c
-> +++ b/drivers/s390/crypto/vfio_ap_ops.c
-> @@ -694,8 +694,6 @@ static bool _queue_passable(struct vfio_ap_queue *q)
->   
->   	switch (q->reset_status.response_code) {
->   	case AP_RESPONSE_NORMAL:
-> -	case AP_RESPONSE_DECONFIGURED:
-> -	case AP_RESPONSE_CHECKSTOPPED:
->   		return true;
->   	default:
->   		return false;
-> @@ -1927,9 +1925,20 @@ static int apq_status_check(int apqn, struct ap_queue_status *status)
->   {
->   	switch (status->response_code) {
->   	case AP_RESPONSE_NORMAL:
-> +		/* TAPQ => AP_RESPONSE_NORMAL means reset/zero complete. */
-> +		return 0;
->   	case AP_RESPONSE_DECONFIGURED:
->   	case AP_RESPONSE_CHECKSTOPPED:
-> -		return 0;
-> +		/*
-> +		 * The queue is non-operational: interrupts are not possible so
-> +		 * AQIC resources can be safely freed. However, zeroization
-> +		 * cannot be confirmed because all status bits are zeroed when
-> +		 * these response codes are returned. There is no way to
-> +		 * distinguish a zeroized queue from one that has not been
-> +		 * zeroized. Return -ENODEV to signal that AQIC resources should
-> +		 * be freed but that zeroization has not been confirmed.
-> +		 */
-> +		return -ENODEV;
->   	case AP_RESPONSE_RESET_IN_PROGRESS:
->   	case AP_RESPONSE_BUSY:
->   		return -EBUSY;
-> @@ -1969,9 +1978,19 @@ static void apq_reset_check(struct work_struct *reset_work)
->   		elapsed += AP_RESET_INTERVAL;
->   		status = ap_tapq(q->apqn, NULL);
->   		ret = apq_status_check(q->apqn, &status);
-> -		if (ret == -EIO)
-> +		if (ret == -EIO) {
-> +			/*
-> +			 * Invalid TAPQ response code. It is unknown whether the
-> +			 * queue can still write to the NIB, so leak the AQIC
-> +			 * resources rather than let the NIB page be reused.
-> +			 * Record the status so the queue is not passable.
-> +			 */
-> +			memcpy(&q->reset_status, &status, sizeof(status));
->   			return;
-> +		}
->   		if (ret == -ENODEV) {
-> +			/* Record the status so the queue is not passable. */
-> +			memcpy(&q->reset_status, &status, sizeof(status));
->   			vfio_ap_free_aqic_resources(q);
->   			return;
->   		}
+diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
+index a5a0adc934fa..f9283aca2468 100644
+--- a/kernel/trace/ring_buffer.c
++++ b/kernel/trace/ring_buffer.c
+@@ -1306,6 +1306,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_normalize_time_stamp);
+ #define RB_PAGE_NORMAL		0UL
+ #define RB_PAGE_HEAD		1UL
+ #define RB_PAGE_UPDATE		2UL
++#define RB_PAGE_HEAD_UPDATE	(RB_PAGE_HEAD | RB_PAGE_UPDATE)
+ 
+ 
+ #define RB_FLAG_MASK		3UL
+@@ -1455,6 +1456,15 @@ static int rb_head_page_set_head(struct ring_buffer_per_cpu *cpu_buffer,
+ 				old_flag, RB_PAGE_HEAD);
+ }
+ 
++static int rb_head_page_set_head_update(struct ring_buffer_per_cpu *cpu_buffer,
++					struct buffer_page *head,
++					struct buffer_page *prev,
++					int old_flag)
++{
++	return rb_head_page_set(cpu_buffer, head, prev,
++				old_flag, RB_PAGE_HEAD_UPDATE);
++}
++
+ static int rb_head_page_set_normal(struct ring_buffer_per_cpu *cpu_buffer,
+ 				   struct buffer_page *head,
+ 				   struct buffer_page *prev,
+@@ -3708,18 +3718,23 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 	type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
+ 				       RB_PAGE_HEAD);
+ 
++	/* We have interrupted an update */
++	if (type == RB_PAGE_HEAD_UPDATE)
++		type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
++					       RB_PAGE_HEAD_UPDATE);
++
+ 	/*
+ 	 * type can be one of four:
+-	 *  NORMAL - an interrupt already moved it for us
+-	 *  HEAD   - we are the first to get here.
+-	 *  UPDATE - we are the interrupt interrupting
+-	 *           a current move.
+-	 *  MOVED  - a reader on another CPU moved the next
+-	 *           pointer to its reader page. Give up
+-	 *           and try again.
++	 *  NORMAL      - an interrupt already moved it for us
++	 *  HEAD	- we are the first to get here.
++	 *  UPDATE |    - we are the interrupt interrupting a current move
++	 *  HEAD_UPDATE
++	 *  MOVED	- a reader on another CPU moved the next pointer to its
++	 *		  reader page. Give up and try again.
+ 	 */
+ 
+ 	switch (type) {
++	case RB_PAGE_HEAD_UPDATE:
+ 	case RB_PAGE_HEAD:
+ 		/*
+ 		 * We changed the head to UPDATE, thus
+@@ -3782,8 +3797,8 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 	new_head = next_page;
+ 	rb_inc_page(&new_head);
+ 
+-	ret = rb_head_page_set_head(cpu_buffer, new_head, next_page,
+-				    RB_PAGE_NORMAL);
++	ret = rb_head_page_set_head_update(cpu_buffer, new_head, next_page,
++					   RB_PAGE_NORMAL);
+ 
+ 	/*
+ 	 * Valid returns are:
+@@ -3794,7 +3809,7 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 	 *               the page forward again.
+ 	 */
+ 	switch (ret) {
+-	case RB_PAGE_HEAD:
++	case RB_PAGE_HEAD_UPDATE:
+ 	case RB_PAGE_NORMAL:
+ 		/* OK */
+ 		break;
+@@ -3808,7 +3823,7 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 	 * set the head up, then more interrupts came in
+ 	 * and moved it again. When we get back here,
+ 	 * the page would have been set to NORMAL but we
+-	 * just set it back to HEAD.
++	 * just set it back to HEAD_UPDATE.
+ 	 *
+ 	 * How do you detect this? Well, if that happened
+ 	 * the tail page would have moved.
+@@ -3825,15 +3840,11 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 		    buffer_tail_page != next_page)
+ 			rb_head_page_set_normal(cpu_buffer, new_head,
+ 						next_page,
+-						RB_PAGE_HEAD);
++						RB_PAGE_HEAD_UPDATE);
+ 	}
+ 
+-	/*
+-	 * If this was the outer most commit (the one that
+-	 * changed the original pointer from HEAD to UPDATE),
+-	 * then it is up to us to reset it to NORMAL.
+-	 */
+-	if (type == RB_PAGE_HEAD) {
++	/* If this commit set the UPDATE link, reset it to NORMAL */
++	if (type == RB_PAGE_HEAD || type == RB_PAGE_HEAD_UPDATE) {
+ 		ret = rb_head_page_set_normal(cpu_buffer, next_page,
+ 					      tail_page,
+ 					      RB_PAGE_UPDATE);
+@@ -3842,6 +3853,26 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 			return -1;
+ 	}
+ 
++	/*
++	 * If this was the outer most commit, it can now reset HEAD_UPDATE back
++	 * to HEAD, effectively releasing the reader.
++	 */
++	if (type == RB_PAGE_HEAD) {
++		struct buffer_page *prev_page = next_page;
++
++		do {
++			/* Interrupts might have moved the head further  */
++			while (!rb_is_head_page(new_head, &prev_page->list)) {
++				prev_page = new_head;
++				rb_inc_page(&new_head);
++			}
++
++			/* Try to release the reader */
++			ret = rb_head_page_set_head(cpu_buffer, new_head, prev_page,
++						    RB_PAGE_HEAD_UPDATE);
++		} while (ret != RB_PAGE_HEAD_UPDATE);
++	}
++
+ 	return 0;
+ }
+ 
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
