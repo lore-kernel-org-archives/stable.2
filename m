@@ -1,58 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745515;
-	b=CThK1C3U7NFDJ9jdAel9wlv0Xz9JIkn1m05I3KksRsUzl1phgMDEzYjlkyLOOqIgwJgK
-	 p86Rafi000X5bo4b/VsyxsKT7ZKUdSG+N0sXC+MNEZgGj1o7+ctxa9UutIDBIQeZuS42M
-	 FpHCqKcz/VvIzGiKdYLs4ew9cQ5R//W+4PT/4ODJR99oVT+o3+K8DuREgjvtYFh1qCqNx
-	 RReOatwwpCh+Ktz4xqWl2Ah6su3SsFtyJEKoiqQ8XdVdJrYil/2jcFXJnQj5IsjPtAqUr
-	 qZgr6ZK/n3SAZf5oBrdgRB1SwUNizP7DE84nXxxEM5Yd0rZwIpT2RpuD4ksXI0TzvXw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745515;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UxoNUoQlAHu1tdWYLAfnkbVlCiD87fjPNsajwUBVViU=;
-	b=LeR6a5AvRAGJHSissCVixRPjCPpvjmzJeGtjlE0KSbXf04qr995jctAaSLwpKKizgfW1
-	 CyndW6hT6QmN5rWAfqRS3/0tzz3FTdnvFZ0kZfnlhjinMphtCxCgeU1q/KXBDpYemcI0+
-	 i8qO/OEUxV9SdUSzAM+8xTMDraLX4jNNoAc+A6UnhkJard8ktTzhjoJw/DPsUaiikGeTc
-	 C/iiCb3vU4ko3W96UYFnbRWNXo+wcAo8AgzROVUb+hzIdQB2gnC2Q5yyMCgIwPq3VAOEj
-	 RS5y7NKZXIvJcO1lnB260ZR48CRrXcSy6jPkDi9zKbvCaw+UZXHeAgYWMVhXFlP8iKA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="g9XQN3/1";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.168
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796745521;
+	b=ghMyFUV6jkNavh/HzCcWHSamSRC45cJ3VScvUmdyI6e/q4gwnLwAmfJjbwriyt1eLFnm
+	 mbNFkeHmD4lbxcwNyuBZoKL2ChYv+W5lnmNUSrvoxKGMSjj2aahVI9plcWnWHW929yiwG
+	 Dunl17vOpp4Zx3RRVEmAfC6DBZgNL/kL3MD++w8dAkwA0j1hqPGBejXeZGUtXX35SZKUI
+	 /1mKh4OLwrvKECxxFVz3otILwpcovPHwA7JM7XJOJATzi0xMsFw9rtJRlPhpLen0+IfsK
+	 wz/wPlOAEWG4ukESHikuZu9B+oXTo3N1XqOoOBgeB+UH55zo57nK8ejPFubT1zARPTg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745521;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=QV6AkCPOensgeZkMGldGz+LRXM4UKse94bpsKoaVv/s=;
+	b=pxHXUXm92NuuwA3UWAQUQwuyuRRyOBZNq7NqZohPlZ34R9w3DYS2I/lmvBQnkt8+PciO
+	 pdyg275/8Pn3qBgOXD8jIAFB+cx4fwVJ6qWSgE5B4h0i7dQXHSPp/EcrhYFINX62J2YDK
+	 gAGQLX0yblPEf8i6e0ZWdJrjUzWjG3TjBrIqsKuPgXK6OBie1YREKO09KYgObg+gt4fv5
+	 dOrOW0tnYgO2jFD3VfsZmxFhURV8AnhvBmKlHk1CSK7rRRTGX7rJ/TjGGJOFBcunKOtUC
+	 WuvIphq00NMnb/t4cpvc+PVutYuGCy2MmhpsqIRiuSLry+NDVTxeWKyvcMx+Sckn6iA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goldelico.com;
+	spf=pass smtp.mailfrom=goldelico.com;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=fffITwwn;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=iXMr42bS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.168
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [81.169.146.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB3E606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:58:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B692606A31D;
+	Tue,  8 Dec 2026 15:58:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B692606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9XQN3/1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08EAE1F00A04;
-	Tue,  8 Dec 2026 15:58:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745514;
-	bh=UxoNUoQlAHu1tdWYLAfnkbVlCiD87fjPNsajwUBVViU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g9XQN3/193lMwDtdlCGX1X36UsPRrM0y2cg7YyUAnnDkeaeNRHo7ZX/v3kXo02TZ2
-	 mPYNTmmxeTuG/pmP97DP0sNDzNFZDIAynwOvrF01JW0ElZIlKtf4ZuEejhnRSW/N7N
-	 JhMybOmAM9hxEV85lwF/xSSOZ9DRYzghpU/g+VLytE5WLSDEDGO/jXRA7xiOL7vdPr
-	 6ra9g3Rl9cPx2vdR85ei67KE0z/sFn0yrIoCrrMq7ON+/HO0nyJ110HIYCPT2xMQCz
-	 ooLgx8IC4/vVq9LbwNXxEsoUPCxX5iA50a2WjuJcR56ZBXzPAfkOXJ5sETLhLh0fin
-	 CZ5sj+SfO937w==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Chris Mason <mason@kernel.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 3/3] tcp: drain the queues of a listen() that fails
-Date: Tue,  8 Dec 2026 10:58:30 -0500
-Message-ID: <20261208155809.2727611-3-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208155809.2727611-1-sashal@kernel.org>
-References: <2026120746-stroller-luckiness-e8b6@gregkh>
- <20261208155809.2727611-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=fffITwwn;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=iXMr42bS
+ARC-Seal: i=1; a=rsa-sha256; t=1796745506; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=pmzGSQnxAPal4yWkI84U8ZQo1W+nrYCoJ69DuVWXBig5X7AL+/S1u3nfC7mvI4KBxR
+    N6pQEaD/lhi58yFB8QQ5tPlWZSQKMTX6G/WlfHObA3LAK6Y7lAic/MlKehuyyCKuo4v0
+    fUsAUkBeQY6AnD2LfGP5UA3fnhL6/XiA4CDOCkgXxzEoNgSB8uglIY1NpaFsCZilFPv4
+    lL4vzlS1DKhzQuCjw9Ojc3MT10PMACFlu3sRBm+7qeeY9zfVdppGQaFneElWiX1JKEPo
+    pgq9BAlhItdw8Wg4+52pgKWZTwmC79MxgyUjy7FAiHPDGF02aC7xbDtSILXCItKpOyO5
+    X6cQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796745506;
+    s=strato-dkim-0002; d=strato.com;
+    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+    bh=QV6AkCPOensgeZkMGldGz+LRXM4UKse94bpsKoaVv/s=;
+    b=dFZuGzUOLKJcx5PCppiCnrD21tWtpJBmYjFWMBhZeS2RlxJVBg1eWmIhKi/EJgPUr1
+    6pQQnfelDuDDbLstxb1Yz2ImyLsh82pW3XC9UhRzX2goh49bhk/0hlibq4O+/T1fZvAz
+    O01j3piFLl4JSgA5qkiP6z+qtHPxWqLK38LAfmwjgPAnRx6sUIwVpr7/VDJQQmLyABqW
+    qUEPBmLkfyWlHIRyHMVCtNEyD/s2CrmWw8liErIMguLah5gJY40Zgfr4P/FFfMEDdXVO
+    I+AYcEenNfABgiK8C0c6KWOrqQ16klUdX8u/IPVZ+M3exYAjMyzvyjMrYxLn7E0OSW5X
+    +zlA==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo02
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796745506;
+    s=strato-dkim-0002; d=goldelico.com;
+    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+    bh=QV6AkCPOensgeZkMGldGz+LRXM4UKse94bpsKoaVv/s=;
+    b=fffITwwnHlaH8iP1ZkI0alZM1J2FCXgxyhqbwfLQlODakZ9pBRwfwnJBhniKmJJkKy
+    /6ctwglLap7wCj7SS0wGmZKio3I6QwvN1qI8yVuDdnjm3ApFLTksya6io4UVgCXehHIB
+    VOe1P4ZapipZGnwyhGSmDlQXdzEvGJtho2Eeh/iUAqMZlDA+XlxwcyF9GpUSgPy5tDlW
+    pnjTzWFvEvB2z9jX8v1k3VhiIthVmj8/giLOuqZHpvsOgEbdl2nCoNcE2n5Kt00mkqIS
+    FeY2tsqwREM2ebCTEqeIt38pHkUFnzFWgSRYj4QYWGmlMc3hYeQhpZcXJD/7CO8BQryg
+    8hvA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796745506;
+    s=strato-dkim-0003; d=goldelico.com;
+    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+    bh=QV6AkCPOensgeZkMGldGz+LRXM4UKse94bpsKoaVv/s=;
+    b=iXMr42bSgi7S9s0U2ATobn4C0/pi/9i8ubvDEbBswTAjqtSmcvHLNbY6huDIgIiVmv
+    qBv/SfZ5iHBZ/np4abCg==
+X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrT0JpZy8iNhzIDQiLvrZQQRMqiU3GIDqhyrsPf"
+Received: from iMac.fritz.box
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Qb56a22B8FwQ3uB
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Tue, 8 Dec 2026 16:58:26 +0100 (CET)
+From: "H. Nikolaus Schaller" <hns@goldelico.com>
+To: Paul Cercueil <paul@crapouillou.net>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-mips@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	letux-kernel@openphoenux.org,
+	"H. Nikolaus Schaller" <hns@goldelico.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] clk: ingenic: jz4780: fix the CGU gate bit for JZ4780_CLK_SMB2
+Date: Tue,  8 Dec 2026 16:58:25 +0100
+Message-ID: <29a4e27e5efbfd835f9f35ea68d00a5e74ce2a8d.1796745505.git.hns@goldelico.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,89 +104,30 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
 
-From: Chris Mason <mason@kernel.org>
+It is bit 25 in CLKGR instead of duplicating bit 24 (responsible for UHC).
 
-[ Upstream commit 90fecf4749729166fc823ffe101d27e595cb5fde ]
-
-If listen() fails on a TCP socket that has listened before, the sockets
-of connections from the earlier listen() can leak, together with their
-network namespace.
-
-inet_csk_listen_start() sets TCP_LISTEN before it calls get_port() and
-hash(), and its error path sets TCP_CLOSE again, then purges the Fast
-Open RST queue since commit 342e62fd34c2 ("tcp: purge Fast Open RST
-queue when listen() fails"), but not the accept queue. Pending request
-socks outlive an earlier listen() and still point to the socket, so in
-TCP_LISTEN, inet_csk_reqsk_queue_add() adds them to the accept queue,
-with their new child. These entries, and the sockets that they hold,
-are never freed, since close() drains this queue only in TCP_LISTEN and
-the next listen() stores NULL in rskq_accept_head.
-
-The fix used here is to call inet_csk_listen_stop() after the error path
-sets TCP_CLOSE, which also purges the RST queue, except for an MPTCP
-subflow, which needs mptcp_subflow_queue_clean() first: only its RST
-queue is purged here, and mptcp_listen() has to drain its accept queue,
-which is done in the next patch, "mptcp: drain the queues of a listen()
-that fails".
-
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch,
-run as an unprivileged user: listen() failing with EADDRINUSE in a loop,
-while the connections of an earlier listen() complete. Without this
-patch, sockets were leaked, and network namespaces too when each round
-was in its own one, without any message from the kernel:
-
-  result: request socks: 10000 made, 2535 left. Sockets: 33373 made, 5070 left
-  [...]
-  result: namespaces: 1000 made, 694 taken down, 306 left
-
-Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
+Fixes: 29136ad58164c ("clk: ingenic: add JZ4780 CGU support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comments. Commit message: how the issue was found, and its
-  symptoms. On top of commit 342e62fd34c2, with a Fixes tag for the
-  accept queue. ]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-1-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
 ---
- net/ipv4/inet_connection_sock.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/clk/ingenic/jz4780-cgu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index 58b92bafc1dc8..93f28ac299f28 100644
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1346,8 +1346,8 @@ int inet_csk_listen_start(struct sock *sk)
+diff --git a/drivers/clk/ingenic/jz4780-cgu.c b/drivers/clk/ingenic/jz4780-cgu.c
+index 1e88aef7ac0f3..d90734951ee1b 100644
+--- a/drivers/clk/ingenic/jz4780-cgu.c
++++ b/drivers/clk/ingenic/jz4780-cgu.c
+@@ -673,7 +673,7 @@ static const struct ingenic_cgu_clk_info jz4780_cgu_clocks[] = {
+ 	[JZ4780_CLK_SMB2] = {
+ 		"smb2", CGU_CLK_GATE,
+ 		.parents = { JZ4780_CLK_PCLK, -1, -1, -1 },
+-		.gate = { CGU_REG_CLKGR0, 24 },
++		.gate = { CGU_REG_CLKGR0, 25 },
+ 	},
  
- 	/* There is race window here: we announce ourselves listening,
- 	 * but this transition is still not validated by get_port().
--	 * It is OK, because this socket enters to hash table only
--	 * after validation is complete.
-+	 * This socket enters to hash table only after validation is
-+	 * complete, but reqs of an earlier listen() may queue children.
- 	 */
- 	bound = !!icsk->icsk_bind_hash;
- 	inet_sk_state_store(sk, TCP_LISTEN);
-@@ -1371,9 +1371,13 @@ int inet_csk_listen_start(struct sock *sk)
- 
- 	/* A Fast Open child accepted before a previous shutdown() of this
- 	 * listener might have queued its request in rskq_rst_head while
--	 * we were transiently in TCP_LISTEN state.
-+	 * we were transiently in TCP_LISTEN state. The accept queue of an
-+	 * MPTCP subflow is drained by mptcp_listen().
- 	 */
--	reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
-+	if (sk_is_mptcp(sk))
-+		reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
-+	else
-+		inet_csk_listen_stop(sk);
- 	return err;
- }
- EXPORT_SYMBOL_GPL(inet_csk_listen_start);
+ 	[JZ4780_CLK_CIM] = {
 -- 
-2.53.0
+2.56.0
 
