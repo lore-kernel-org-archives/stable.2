@@ -1,43 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796712013;
-	b=M6mCjDji6mXysyNh4Yt9E0hHG/fAMCSUFXPXGUrGu7EzpBVhyJpiAdybGep54mmQbKZR
-	 t674fPPiL5g/63dY16hCvEwAYTQ0tLnpJoRDMG9PrGC2E+xUs7vsAl+usHvEDQXD7KDVv
-	 KKKQG650dSeAp058Gd8A3l9j4BIrIR3vU8zF9gW5+iYFdOFvJIHTg4+MaR+mb9usiyG4H
-	 t9hKJXij9WwR3LVuLMAPGku7MsOqTV2aH4C3qrR1oHH1DqaHCbRxa0Qr+qJ0pkaLEczi5
-	 e0pYlk8C769PdfNsnIcxFXnjIZUH0Y9lrJYt2+q4beLyK175IeKwyzgT9YKzMzRJ/QQ==
+	t=1796712225;
+	b=y0ZCysf/4uga4KQ4sceE6RAYHAfMo713fjcwFRCTaadqqbmkOei+hPYh18RMFcb3/GHI
+	 PRRokQz0+ix7yN+lXKHanvNEIBVb/W0v1WpZEWLhbO1B04lv985/9wc7qjPZG7Ft0OB3M
+	 UbjPCnxw0ttf8+MJQ7W84qtV776OMGsb6pssh9zwh63m2fmyb34TVcg8CqtXdEYWf7lXP
+	 T3bcIQqbExGaH+FJadia9xAmyw5nw8c/QFJXKgI4dN4vg5NMSOKNIaGsUtPINHk7ekXaI
+	 Jq8pGASfBOgXJoZNWpRJW0RbZ7whhNMAxpnJstjXOywo4VCh9oZQ9oq30ZMXxQcmkPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712013;
-	h=DMARC-Filter:Received:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=yKR7RuxXdocAR0OBgJbgkVIILgYpk9DcxUixeKtHIbk=;
-	b=rlKHPJGH7VYW1TrdM4uEArznR7UYK2RWTrWQ/c/7FB8jb+fF3shrMTEdqs4eJGFe8sIw
-	 9OLAtHQlCeWub3vMa2JcUQ0e4fzYSLusk7xZrMS9voC+mXIQIC16rkfmziUpk9jh4d/0J
-	 KdEro34XxwjcuxWCOocCOfOnEzygMFxD1otO3MEPYaynY62RvccrBiEoVdFLc+SWvQC/s
-	 /Ainl4cz2Rt+i35eKoZwzfSts9G3uFsLi3JaJ06dno3vMS0NnbhGezh78SMVcZaO23kEU
-	 n2Uz1e91JiDaraM9XoUNluTvAnHpjFG+WSq3EXN2aB+FVFfiAEJF+KySuRWlKVahzng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712225;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=ZYVfZilIUcDm5w9RmN0NxzzUHbSGFDMM/aSWKvT3O7M=;
+	b=lH7tv3YWlhQA/Ua0bKcJ8bh9J4vljsrCMBb4ussMMGP1hp/uQBRQPMi21NidyXtOOBT3
+	 dp2T1zOxjCZI1T1mPds4zI6N5Mycc3coPMq1gYbIW5S9y9CxMRwt0C4eXviskMx0bkRIc
+	 0Y4JjXPVmqKEnnSjPTWn/vtwuyHERKIScefL0SU8wYzU9EsKZJzfnEKpZhSMDJGZobrOH
+	 eVuKEENUgbUHue6JWnahlxbtwWxbaRE+wZLSIZqjLyl/pfb8ys9+Eyv+/IkSk8Rv14bN8
+	 zCZqoxTYBU5wrNFBNkh46CR0SOZIQQVl+DmMP1BSw0+D/LD1Nzc4gpDTeAEmjiyqhEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aTdvGBOP;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WrHaU6Qf;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816DE606A31D;
-	Tue,  8 Dec 2026 06:40:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816DE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA82606A31D;
+	Tue,  8 Dec 2026 06:43:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCA82606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aTdvGBOP
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 701d6b074;
-	Tue, 8 Dec 2026 14:40:05 +0800 (GMT+08:00)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WrHaU6Qf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ZY
+	VfZilIUcDm5w9RmN0NxzzUHbSGFDMM/aSWKvT3O7M=; b=WrHaU6Qf2AUjyNu1By
+	cVmnD+dQFc3KKSU/OrOUvUPwTNOxl5wFDqX37NoGhQz30mU/3rl68S/2sOH8HKPn
+	xWiyoREjM6HqLwe3zkggi2wk2VkgrPsU3+2jcPf4hruVbaapz7/nImv/0bxojCxV
+	w1IjWbAFnnqkjRq1ZB39tcEYY=
+Received: from ubuntu.. (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDn7_76phdruwe2Mw--.10729S4;
+	Tue, 08 Dec 2026 14:43:12 +0800 (CST)
+From: Ma Ke <make_ruc2021@163.com>
+To: davem@davemloft.net,
+	andreas@gaisler.com,
+	make_ruc2021@163.com
+Cc: sparclinux@vger.kernel.org,
+	akpm@linux-foundation.org,
+	stable@vger.kernel.org
+Subject: [PATCH] sparc: Fix leaked platform_device references in IOMMU setup
+Date: Tue,  8 Dec 2026 14:43:04 +0800
+Message-ID: <20261208064304.4110323-1-make_ruc2021@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -46,209 +61,80 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH v2] platform: goldfish: pipe: Fix NULL deref in open() during
- probe
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-In-Reply-To: <2026120850-impending-avalanche-1b65@gregkh>
-Date: Tue, 8 Dec 2026 14:39:55 +0800
-Cc: Kees Cook <kees+treewide@kernel.org>,
- "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
- =?utf-8?Q?=22Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29=22?= <u.kleine-koenig@baylibre.com>,
- Jin Qian <jinqian@android.com>,
- Yurii Zubrytskyi <zyy@google.com>,
- Danilo Krummrich <dakr@kernel.org>,
- Takashi Sakamoto <o-takashi@sakamocchi.jp>,
- Bjorn Helgaas <bhelgaas@google.com>,
- stable@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <2DD29739-94B4-45C2-A1F7-133000F3F303@stu.pku.edu.cn>
-References: <15740C8F-368D-47BE-9772-D2423B8903D7@stu.pku.edu.cn>
- <2026120850-impending-avalanche-1b65@gregkh>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25461808003a1kunm98856bbf14e01d
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGRhCVk1LTE0eTUodQ04aTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
-	VKS0tVSkJLQlkG
-DKIM-Signature: a=rsa-sha256;
-	b=aTdvGBOPSbEBSGMBNa4dCLWRsIDalB+pWdt0wwxxWTIg8fPwo9Qg/ZKT13C3wsC5+LLsGm4dbCt63+cBsPnB7mvItM4RB9Kd/eqRJY7Zl92tFQeH5AW37nU4crVqDzdRC2c3Fh+rf/b8JM+ge7UipsYKfG3bxDCa8dahbbjCEeE=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=yKR7RuxXdocAR0OBgJbgkVIILgYpk9DcxUixeKtHIbk=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDn7_76phdruwe2Mw--.10729S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ArW3Gr1kWr15XrWfJw18Zrb_yoW8uF43pr
+	WkCFZ7Jr18Ww4kCasrJF1kZFWjyrn0qrZ3X34YkrWYg3WYgrW7XryFvasaqw15trWvka1r
+	t3Z8tF10qa1DZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pipVb3UUUUU=
+X-CM-SenderInfo: 5pdnvshuxfjiisr6il2tof0z/xtbC9gGKlWsXpwGSxQAA3l
 
-goldfish_pipe_device_init() requests the IRQ and calls misc_register()
-before it allocates dev->pipes and dev->buffers, so both are still
-NULL when the interrupt handler can run and /dev/goldfish_pipe can
-be opened.
+iounit_init(), iommu_init() and sbus_init() all walk the device tree,
+look up the platform device backing each node with
+of_find_device_by_node() and hand it to the IOMMU initialisation code.
 
-If an open() is served while probe is still between misc_register()
-and those allocations, goldfish_pipe_open() finds
-dev->pipes_capacity =3D=3D 0 and dev->pipes =3D=3D NULL.
-get_free_pipe_id_locked() then takes the grow path, where
-kzalloc_objs(*pipes, 0) returns ZERO_SIZE_PTR, and the store
-dev->pipes[id] =3D pipe faults:
+of_find_device_by_node() is documented in drivers/of/platform.c:
 
- BUG: KASAN: null-ptr-deref in goldfish_pipe_open+0x17c/0x3e0
- Write of size 8 at addr 0000000000000010 by task sh/82
+ * Takes a reference to the embedded struct device which needs to be
+ * dropped after use.
 
- Call Trace:
-  <TASK>
-  goldfish_pipe_open+0x17c/0x3e0 [goldfish_pipe]
-  misc_open+0x1a0/0x1f0
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_file_open+0x17c/0x2a0
-  do_sys_openat2+0xbe/0x160
-  __x64_sys_openat+0xd0/0x140
-  do_syscall_64+0x116/0x5f0
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000010
- Oops: Oops: 0002 [#1] SMP KASAN NOPTI
+None of the three drops it.  The reference is only needed while the
+IOMMU setup and of_propagate_archdata() read from the device, so
+release it once the loop body is done.
 
-Later in the same window, with dev->pipes_capacity already set but
-dev->pipes or dev->buffers still NULL, the same path reads
-dev->pipes[id] and writes dev->buffers->open_command_params through
-NULL. An open() loop racing the probe reached the dev->pipes[id]
-read without any artificial delay.
+The devices stay registered on the platform bus, which keeps its own
+reference, so the pointers cached in dev.archdata and used later by
+the DMA and IRQ code remain valid.
 
-misc_open() calls ->open() with misc_mtx held, so the task that faults
-dies with the mutex held: afterwards every open() of a misc device
-blocks, and the driver can no longer be unbound.
+Found by code review.
 
-Allocate dev->pipes and dev->buffers first, then request the IRQ and
-register the misc device. The interrupt handler reads dev->buffers,
-so the allocation has to precede the IRQ request as well. The error
-paths of devm_request_threaded_irq() and misc_register() now free
-both buffers.
-
-Fixes: 726ea1a8ea96 ("goldfish_pipe: An implementation of more parallel =
-pipe")
+Fixes: e003934876e7 ("sparc32: Make IOMMU and IO-UNIT init work with device nodes.")
+Fixes: 046e26a8ba10 ("sparc: Remove generic SBUS probing layer.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Ma Ke <make_ruc2021@163.com>
 ---
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-the platform device supplied by a stub module. The probe was stalled
-for 1 s after misc_register() with a kretprobe, and open() on
-/dev/goldfish_pipe was issued from the second CPU during the stall:
+ arch/sparc/kernel/sbus.c | 1 +
+ arch/sparc/mm/io-unit.c  | 1 +
+ arch/sparc/mm/iommu.c    | 1 +
+ 3 files changed, 3 insertions(+)
 
-- unmodified driver: the oops above, 10/10 runs; with master's file
-  (its devm_kzalloc_obj() line spelled as in v7.3, see below), built
-  as a module the same way: 2/2
-- with this patch applied: no splat, 3/3 runs; open() after probe and
-  unbind behave as without the patch. The module for this was built
-  from the patched goldfish_pipe.c for the v7.3 kernel, with
-  devm_kzalloc_obj() in goldfish_pipe_probe() spelled as in v7.3.
-
-On master (d14d00a5fea1) the patch was compiled as a module with W=3D1
-(no compiler warnings) and checked with checkpatch --strict; it has
-not been run on a master kernel.
-
-On master 292ac9b693fa (v7.4-rc6) the unmodified driver, built as a
-module from that tree, was run with the same stub platform device and
-the same 1 s stall on a v7.4-rc6 kernel: 6/6 runs hit "BUG: KASAN:
-null-ptr-deref in goldfish_pipe_open+0x191/0x3f0 [goldfish_pipe]",
-with the same write of size 8 at address 0x10, and the allocation
-order in goldfish_pipe_device_init() is unchanged.
-
-The reproducer is available privately on request.
----
- drivers/platform/goldfish/goldfish_pipe.c | 42 ++++++++++++-----------
- 1 file changed, 22 insertions(+), 20 deletions(-)
-
-V1 -> V2: Drop the comment in goldfish_pipe_device_init(), as requested =
-by
-    Greg Kroah-Hartman.  No functional change.
-
-Link: =
-https://lore.kernel.org/r/15740C8F-368D-47BE-9772-D2423B8903D7@stu.pku.edu=
-.cn
-
-diff --git a/drivers/platform/goldfish/goldfish_pipe.c =
-b/drivers/platform/goldfish/goldfish_pipe.c
-index e30128e771ca..d96a45155048 100644
---- a/drivers/platform/goldfish/goldfish_pipe.c
-+++ b/drivers/platform/goldfish/goldfish_pipe.c
-@@ -805,30 +805,12 @@ static int goldfish_pipe_device_init(struct =
-platform_device *pdev,
- {
- 	int err;
-=20
--	err =3D devm_request_threaded_irq(&pdev->dev, dev->irq,
--					goldfish_pipe_interrupt,
--					goldfish_interrupt_task,
--					IRQF_SHARED, "goldfish_pipe", =
-dev);
--	if (err) {
--		dev_err(&pdev->dev, "unable to allocate IRQ for v2\n");
--		return err;
--	}
--
--	init_miscdevice(&dev->miscdev);
--	err =3D misc_register(&dev->miscdev);
--	if (err) {
--		dev_err(&pdev->dev, "unable to register v2 device\n");
--		return err;
--	}
--
- 	dev->pdev_dev =3D &pdev->dev;
- 	dev->first_signalled_pipe =3D NULL;
- 	dev->pipes_capacity =3D INITIAL_PIPES_CAPACITY;
- 	dev->pipes =3D kzalloc_objs(*dev->pipes, dev->pipes_capacity);
--	if (!dev->pipes) {
--		misc_deregister(&dev->miscdev);
-+	if (!dev->pipes)
- 		return -ENOMEM;
--	}
-=20
- 	/*
- 	 * We're going to pass two buffers, open_command_params and
-@@ -840,10 +822,25 @@ static int goldfish_pipe_device_init(struct =
-platform_device *pdev,
- 	dev->buffers =3D kmalloc_obj(*dev->buffers);
- 	if (!dev->buffers) {
- 		kfree(dev->pipes);
--		misc_deregister(&dev->miscdev);
- 		return -ENOMEM;
+diff --git a/arch/sparc/kernel/sbus.c b/arch/sparc/kernel/sbus.c
+index bb2794ce7aad..26844dc2db83 100644
+--- a/arch/sparc/kernel/sbus.c
++++ b/arch/sparc/kernel/sbus.c
+@@ -671,6 +671,7 @@ static int __init sbus_init(void)
+ 
+ 		sbus_iommu_init(op);
+ 		of_propagate_archdata(op);
++		platform_device_put(op);
  	}
-=20
-+	err =3D devm_request_threaded_irq(&pdev->dev, dev->irq,
-+					goldfish_pipe_interrupt,
-+					goldfish_interrupt_task,
-+					IRQF_SHARED, "goldfish_pipe", =
-dev);
-+	if (err) {
-+		dev_err(&pdev->dev, "unable to allocate IRQ for v2\n");
-+		goto err_free_buffers;
-+	}
-+
-+	init_miscdevice(&dev->miscdev);
-+	err =3D misc_register(&dev->miscdev);
-+	if (err) {
-+		dev_err(&pdev->dev, "unable to register v2 device\n");
-+		goto err_free_buffers;
-+	}
-+
- 	/* Send the buffer addresses to the host */
- 	write_pa_addr(&dev->buffers->signalled_pipe_buffers,
- 		      dev->base + PIPE_REG_SIGNAL_BUFFER,
-@@ -858,6 +855,11 @@ static int goldfish_pipe_device_init(struct =
-platform_device *pdev,
-=20
- 	platform_set_drvdata(pdev, dev);
+ 
  	return 0;
-+
-+err_free_buffers:
-+	kfree(dev->buffers);
-+	kfree(dev->pipes);
-+	return err;
- }
-=20
- static void goldfish_pipe_device_deinit(struct platform_device *pdev,
---=20
+diff --git a/arch/sparc/mm/io-unit.c b/arch/sparc/mm/io-unit.c
+index 2b5e40cc9d58..28be23ce2f69 100644
+--- a/arch/sparc/mm/io-unit.c
++++ b/arch/sparc/mm/io-unit.c
+@@ -84,6 +84,7 @@ static int __init iounit_init(void)
+ 
+ 		iounit_iommu_init(op);
+ 		of_propagate_archdata(op);
++		platform_device_put(op);
+ 	}
+ 
+ 	sun4d_init_sbi_irq();
+diff --git a/arch/sparc/mm/iommu.c b/arch/sparc/mm/iommu.c
+index df0eb99a4175..7b6f10d9d901 100644
+--- a/arch/sparc/mm/iommu.c
++++ b/arch/sparc/mm/iommu.c
+@@ -146,6 +146,7 @@ static int __init iommu_init(void)
+ 
+ 		sbus_iommu_init(op);
+ 		of_propagate_archdata(op);
++		platform_device_put(op);
+ 	}
+ 
+ 	return 0;
+-- 
 2.43.0
 
