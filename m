@@ -1,66 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749309;
-	b=gQXJDjHuaCTwfbq86R8e6ynvbC+fi3LTAA+Ki9qQxG9ws49VILDbz5f7bYVq4yNNeIPv
-	 u/pqKPy9HE/c1+m350BjlFGpkZbnvFXtscmJXTlpiAVjjUi0wH7KXiX0QeVgcdLahZVs/
-	 0C4xc+sMvsXxx5JnRm12nv5lZS5E3GbwFtx4xiKro/a7qmxyX45B7Q1iX8mfTNIoBrh8O
-	 zERM1jyt51v2LhyyXnrpNibPB0pF/l25fS84xd+wh44D1GqpasDREyAOiV1GS36JpDP6T
-	 7dQpFOj6BqWlzl38d+KTo15KPBcRpUJI8ODe0SuLIzldLQGisOhX9DMB++xEortLcdg==
+	t=1796749310;
+	b=sUK4dYHppSvYqfUJZbQCpziRjQbvxaE6lcjbCBIKtov+VCr0tZ0oTaJgIZViHYYUl4lO
+	 wVhvps/sZ46+9eHmG9P5+C+g+ZNaq3AietfbC4KZOR/TtdC/um4Fu4WAJBomaGuxf/Dmn
+	 vZstN0Hm00QeQlC1FJFTUm3e2JBJ5WhB9FxGx5Jk20Eo1KGFaGvH598YAeGH7s1PuTqnJ
+	 O0QZSMbR2YyKkvSVr0E2ogQgF6Y5cfFkgzvyy+1+KaYSB7ckjDfWVqT04W3G5A0omgPC5
+	 XuSxGOHNnzxngV1WgQtnA9H/5u0xCxvnL9RMyDGNYuMJv3Zz4vzG5rfQCmOZJSJ9d+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749310;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4LPeOcXDf2i2bKkCKgBP0/nIWn1F5PvLvSNcI1coTGs=;
-	b=OheVG1bNun5ETACBAlNJlnE2A1UIWXBqkMGxRFSnLdrqKshBjZO9XHKStYjGmvgM3dj8
-	 altCyUMIrqV7aDXhdF7TNAAhv2tc2MJ3O7lg5Entwp7lkcAkzi+7YfoyQSSfvj20Y10qP
-	 fxTij820nlf5gQsxwpzFXgpjOg90GevUfi1P3HkeH7uLUpbuV6F9gDlHuqzbW0ZfmXHlX
-	 v1ReIRm3s5pW0Jfe8e7PckUODSz5gBx538P5Uwn2+Xbi3Xn7WEMFxjuNIxLFM1vVZ1mbQ
-	 5t6epDrjthGoSJUW6GnpHNXfesLD1h9U5qe8vfaMJuEwyP8MNuvB5wO+HIkYH46gpnA==
+	bh=GW5n2+gV3Wcr78zYN/Us5mgIc0w2EuKv3paUEe1hYAs=;
+	b=sJYoKUYlGCD46LdzD5NLuJ02/lgL7QbtwedwKpvHEyW7wCc5vSbT3uZRDEQ1Jf7RjOXY
+	 LN7vHpwLmoMh4pUFWN3P6LpPsrKqq9jqmQaDXG69J05KcZVnZpikyqovNcbGvPu9OGPhe
+	 a+qg0GCuDYYVAqjHF9TbkuRieUGRk4JTTB2c2y6Kv4aIIszGm0Nh2w+CnM19/wmZuVR+0
+	 OlBm4dfNGdXgoAus/wxvGOpGS1JQtxQzsIIW5rpkEiEE5PEKJdkIQXIOpv1gj6RJw39Bu
+	 HwrXHY07oFsKAWw/ZRGUKf22pYBMQAzzNQCwWmpL0j0JPkvLbz0iwK7ejB6t7/KZp7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USrUr7Qj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hh0w7UWj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 630A6606A333
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:01:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D1CE606A680;
+	Tue,  8 Dec 2026 17:01:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USrUr7Qj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F8A81F00A13;
-	Tue,  8 Dec 2026 17:01:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hh0w7UWj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 897D01F00A11;
+	Tue,  8 Dec 2026 17:01:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749309;
-	bh=4LPeOcXDf2i2bKkCKgBP0/nIWn1F5PvLvSNcI1coTGs=;
+	s=k20260515; t=1796749310;
+	bh=GW5n2+gV3Wcr78zYN/Us5mgIc0w2EuKv3paUEe1hYAs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=USrUr7Qj4g515n9YUL3Bzp88+YmrO2XixW0+3KZPgHJ+D+Sk9hKZoCUMnnUmdFvBT
-	 wVV+Em2kkaujwFTetzGYLSOVFMkzfKgWuxelY1f8TyTnm2Yb0Vn28ZMsKf3hknaKhC
-	 pAWNctjclHVToR5+YboOu0WxeX/ivT1rTB6SM1qb1PR+ya3coFt/c7QyjQmHZNTwtW
-	 1th0w6d3VjmHW8tk4DyjZ6oYYrxg9VVF6g0azwshvrMKIHvhVOu41hvRogW2VnR3Q9
-	 wo7Vu5ptjqma9K3inxe+7BM+CClknRqUyPIB/IUMYpBTk8P2Wid5cmQyU/jfbfwvs3
-	 Ty0ooRzvav+Kg==
+	b=Hh0w7UWjNuIrQL2pkLLiw0yvqlb7vRtuc5Uxl3Np2AKXcWnVzVqbB2k+zzaGd5aaE
+	 E+q40lyCryf18Ob+xCNnEpcmtKOcXfstgtbbW2Bk764ZQ/wertZk9N8s3+OVMEuj0V
+	 eEfPp1mM8IKryWqNJHWjnY6VfpExmqlQ3I2dIoKq2fuK4nhF8g/AEZZtM/283btADy
+	 NuNTz42GWFUyVUU2S8jP54PvLjo1UxfFpxn6gw+XV55wAZRUDGhzB75RLX2RV+53Wn
+	 nvI6L+jWwcYc2gmpqGMf5hQUF9cI353W8xKXqZQCaOBDcRTItxNpE9xzy2urmjGgnE
+	 NXFXORVQODQNg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Hui Zhu <zhuhui@kylinos.cn>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Barry Song <baohua@kernel.org>,
-	"Liam R. Howlett (Google)" <liam@infradead.org>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Yu Zhao <yuzhao@google.com>,
-	Kairui Song <kasong@tencent.com>,
-	Hui Zhu <hui.zhu@linux.dev>
-Subject: Re: [PATCH 6.18.y] mm/mglru: fix a no-op lru_gen_clear_refs() call in lru_lazyfree()
-Date: Tue,  8 Dec 2026 12:01:19 -0500
-Message-ID: <2026-12-08-1-daily-reply-0016@kernel.org>
+	gregkh@linuxfoundation.org,
+	dmitry.torokhov@gmail.com,
+	linux-input@vger.kernel.org,
+	Andrey Misiurov <andrey.misyrov@gmail.com>
+Subject: Re: [PATCH 6.12.y] Input: elan_i2c - release firmware on the too-small error path
+Date: Tue,  8 Dec 2026 12:01:20 -0500
+Message-ID: <2026-12-08-1-daily-reply-0017@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208101853.17381-1-hui.zhu@linux.dev>
-References: <20261208101853.17381-1-hui.zhu@linux.dev>
+In-Reply-To: <20261208103526.781787-5-andrey.misyrov@gmail.com>
+References: <20261208103526.781787-5-andrey.misyrov@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,11 +63,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> lru_lazyfree() calls lru_gen_clear_refs() after lruvec_del_folio(), but
-> lru_gen_del_folio() has already cleared LRU_GEN_MASK, so folio_lru_gen()
-> returns -1 and lru_gen_clear_refs() exits at its "gen < 0" check without
+> Go to out_release_fw, like the other error paths after
+> request_firmware().
 
-Queued for 6.18, thanks.
+Queued for 6.12, thanks.
 
 -- 
 Thanks,
