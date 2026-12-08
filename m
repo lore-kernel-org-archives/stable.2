@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738288;
-	b=gUpneDEO6w6LojK6cR97gCjAkw6E+KIKeTF3AKdCtjNV8Z2DZnTT67Xxzl2z7706+bHP
-	 v+ub1AzDc8FGKgUeBaUWwndJlZmU/x4fto2rlirvHlj9YbYkuxr6+Icia+yCZ3/noLa0N
-	 +AxPVzUfpxnfLRWX4zv+LLmf3tCO+1+Lbp8AV9Uu70fm9MI1hlIpWHQe1qvf+ciWHYg3Q
-	 aWFEdWC2zHZ52VHjNGQYpdQBjGltrYqX+g4P616S6wIERIm+GfNypvH2j5E9xw02pOIoR
-	 WTsQLOJZBx6Q4k7xqvgZNKNBrhFrVGKQrA7EtaIFBTlNIlE8pLIbfgZPEN3XtlZZSMQ==
+	t=1796738628;
+	b=cBXanoGvpiNktJpuk+ur7bGKv0xe13El6kSR3h96QHbmen8LDsLx5wiTxR0+ZSBnRrM/
+	 t3VqxpgsrrdaQb7tMp61Z7tDGVNbhLm2gBXDLaIsq5dJ4HK5iB+pd25Om6HAqICRZ128c
+	 4cONYb5VBZPmQTbj0mWXqOLhD8mBdakplc6plNy02H5J0QwborGYoXD7zcu74RoG/PRC5
+	 e9ib2jbKVbg/T2nvJDIjnfJGvyEAHMBlfluFF/IsS7EQjjYahLK+IOKqwnqnYqogJlgS3
+	 FgwKv+HdyT/E+pfBN1Y7V5rwq6j+afpMoP7Mm53idnbxSZ6xSnxkN4Yx6raOEGCqu/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738288;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+EOmxOdLUkfoeWIer6A23VNKjk9KIfuM6vr655cW8m8=;
-	b=0oTVskqzAAFhcfJr5SDFEQmscQcNY6Ut4FIFrPp16dv9gchy0fCDD2ysM8NtBgmmWeS7
-	 ibX0WWcegq+dy9kDBr95EAYiLjpomyh56O0WN/I+VkL1LWJspPU5wHyDCakCGWyiKyUuj
-	 BGGcXuoyfmEG3YZ7T0MEup9Bk88W3ahTAY+QHREPQUZyGVhSJrK0ZI/0juym3KsB/8wob
-	 0b5E4HfhPJTko3yogoxAGe+eKKAHuEquI3UA8kqEh/Y6Zchz+9hIpoDwI+lN51VkJYeDN
-	 yi10JeOby/pXBWEg421ahQobDwqh9L2DDMLvstJ44sfpntAAcJ+RzyvaxYPqXZwX+MQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738628;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zkzI7E7dj55IaO6Ma4UDy9LWbS1kOSF3rW8XcREJMPM=;
+	b=T9ioJMoYHQs1m55xQD0ysT15O9JNB1OIsdkZe0cSoP/3vI81URLfVxg8m7qbUzLty55h
+	 WlHBuPQ1wN8YHWKF7XTus//1ckoQ/HeLKNq6sBjch24NBNL/tUYqJNe7cWdlG+VHT8/qC
+	 w+r4WlBiF6WOiGO4C+WlTQjfY+wXgolzeHGlJuhRp5SnMJz7mzSYrWYThwecG/ChYoChT
+	 SuBbDtYkChB0/EbhhlY73RklfJDM6GqU6pn7V31e/V7jX1sWPl6hfgB7h7/vo1zlLGBcB
+	 HfAzQ1b+lEkH3KSr/YNrP9eq6JtaKh0REepm+7DpzVUIpotRTOaIxMjihkIwVZpxaLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=G10Uv22O;
-	arc=none smtp.remote-ip=91.218.175.150
-Received: from mta0.migadu.com (out-150.mta0.migadu.com [91.218.175.150])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7plzkyj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70C6B606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 13:58:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70C6B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FEA6606A31D;
+	Tue,  8 Dec 2026 14:03:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=G10Uv22O
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=UQble36XNi2lP2VcUFfibtQyWUr/BHXtIgPzDdm9H2Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796738285; v=1; x=1797343085;
- b=G10Uv22OdOsrjNgTsG460ywD5jlX/PFKfjUMMxpzASJip5a2m6gGcVwFv5CzfF0y0/uf8ck/
- lMew/S5c8kyK1SYe1IDZtXj36IAdqpOsfWCQUzTAMS8b+CsfNqMPFgs1fK/DVmogf8Z4WZgtuoz
- G39K6mnEcVFJESUMITNC/WYI=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 015fc34c4ed00886;
-	Tue, 08 Dec 2026 13:58:05 +0000
-X-Mizu-Trace-ID: 015fc34c4ed00886
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9e7a0735-3ffb-4b5c-ab07-8f1030458f19@linux.dev>
-Date: Tue, 8 Dec 2026 13:58:04 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7plzkyj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD1C71F0092B;
+	Tue,  8 Dec 2026 14:03:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796738628;
+	bh=zkzI7E7dj55IaO6Ma4UDy9LWbS1kOSF3rW8XcREJMPM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=j7plzkyj+52BBHgQEzJ9kmntWT7HzWnlQhVE1PCuCx5hCINDiFVHyoCTAWgtO0hP6
+	 SQKLfcNku5QwFJ/4kaSF9k+ToYow/JaNm5Qs4yThJ906FRdkP/MER4KvwvCW61Qdzl
+	 phucplek3adocifV5GNAyXZvLXkbJ3D9nkYuz2X1BndabQyBJWVgSgS0DKMKKKlZTd
+	 sAfDndIhjQFV4Xc34Dkj+R3TUqC/yMicrevvQwEL9lqXxlbELj2y1ZZJ/oU/i+rMjn
+	 jSWjK3cUhLes4b8Uv0eGETWfbOOQZlT0c3f/vhFyBTZ8YXoX2v7EsarAgECTRl9rzg
+	 Gm2PMHeLeSPhw==
+Date: Tue, 8 Dec 2026 14:03:42 +0000
+From: Lee Jones <lee@kernel.org>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Josua Mayer <josua@solid-run.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Phil Blundell <pb@handhelds.org>,
+	Samuel Ortiz <sameo@openedhand.com>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 12/13] mmc: renesas_sdhi: Fix SDIO manual tap correction
+ in SDR104 mode
+Message-ID: <20261208140342.GT12361@kernel.org>
+References: <20261123191703.179283-1-lee@kernel.org>
+ <20261123191703.179283-13-lee@kernel.org>
+ <axgBPsrL-DnP9gzt@shikoro>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,98 +64,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] mm/filemap: clear PG_dropbehind only on clean
- folios
-To: Matthew Wilcox <willy@infradead.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, jack@suse.cz,
- david@kernel.org, axboe@kernel.dk, Christoph Hellwig <hch@lst.de>,
- hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org,
- tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com,
- ziy@nvidia.com, bigeasy@linutronix.de, liam@infradead.org,
- vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, apopple@nvidia.com,
- byungchul@sk.com, gourry@gourry.net, joshua.hahnjy@gmail.com,
- matthew.brost@intel.com, ying.huang@linux.alibaba.com, clrkwllms@kernel.org,
- rostedt@goodmis.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com, stable@vger.kernel.org
-References: <20261207195856.2262491-1-usama.arif@linux.dev>
- <20261207195856.2262491-2-usama.arif@linux.dev>
- <axcXMjumrwrtxKOv@casper.infradead.org>
-Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <axcXMjumrwrtxKOv@casper.infradead.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axgBPsrL-DnP9gzt@shikoro>
 
+On Tue, 08 Dec 2026, Wolfram Sang wrote:
 
-
-On 07/12/2026 12:29, Matthew Wilcox wrote:
-> On Mon, Dec 07, 2026 at 11:58:05AM -0800, Usama Arif wrote:
->> +/*
->> + * PG_dropbehind may only change on a locked folio that is clean under the
->> + * i_pages lock. Dirtiers set PG_dirty before taking that lock to count the
->> + * folio in WB_DONTCACHE_DIRTY, so a dirty folio may not be counted yet.
+> On Mon, Nov 23, 2026 at 07:15:56PM +0000, Lee Jones wrote:
+> > Commit 30fa7d53afd4 ("mmc: host: renesas_sdhi: Fix incorrect auto
+> > retuning for an SDIO card") switched SDIO cards from automatic to manual
+> > SCC tap correction so that DAT1 SDIO interrupts would not spuriously
+> > shift the sampling tap, but exposed two logic errors in the manual
+> > correction path:
 > 
-> Don't leak so much of the underlying implementation into comments.  It's
-> cnfusing bcause there's no mentin of PG_dropbehind in the function.
-> Say instead:
+> These are two seperate issues in my book?
 > 
->  * The dropbehind flag may only change on a locked folio that is clean
->  * under the i_pages lock.  The dirty flag is set before taking that lock
->  * to count the folio in WB_DONTCACHE_DIRTY, so a dirty folio may not be
->  * counted yet.
+> > 
+> > 1. renesas_sdhi_manual_correction() checks !priv->card_is_sdio instead
+> >    of priv->card_is_sdio before ignoring DAT1 mismatches, so the SDIO
+> >    DAT1 check never executes for SDIO cards.
 > 
-> Except this is miserably bad writing.  Instead:
+> Looks correct to me. But I wonder why this if-block returns false (no
+> retune) while the comment in renesas_sdhi_sdio_irq() says that it must
+> retune when an SDIO irq happens? Shouldn't it return true? Or is the
+> comment wrong?
 > 
->  * Both the i_pages lock and the folio lock must be held to change the
->  * dropbehind flag.
+> > 2. renesas_sdhi_check_scc_error() already returns early when running in
+> >    4-tap HS400 mode, yet still passes the hs400_4taps quirk flag as
+> >    use_4tap to renesas_sdhi_manual_correction(), halving the 8-tap
+> >    SDR104 and HS200 tap index when writing SH_MOBILE_SDHI_SCC_TAPSET on
+> >    SoCs with hs400_4taps.
 > 
-> I'm confused why you mention WB_DONTCACHE_DIRTY here.  Maybe because you
-> used to adjust it in a previous version of this patch, but does it still
-> make sense to mention it now that this function doesn't adjust it?
-> 
+> I need a break. I am currently confused why we even have
+> sdhi_quirks_4tap_nohs400() if 4taps are only for HS400. That doesn't
+> make sense so I am probably missing something I knew a few years ago.
+> I'll be back.
 
+Let me look into your review comments.
 
-Yes, v1 still decremented it when a lookup cleared the flag on a dirty
-folio, as the code before this patch does. I kept it to explain why the
-folio has to be clean, but the changelog covers that, so I'll drop it.
+Thanks Wolfram, I hope all is well with you.
 
-I'll use your sentence (Thanks!), but keep the part about the folio being clean.
-A folio is counted when it is dirtied and uncounted when it is cleaned,
-both only if the flag is set, so the flag must not change while the
-folio is dirty:
-
- * Both the i_pages lock and the folio lock must be held to change the
- * dropbehind flag, and the folio must be clean.
-
-
->> +static bool filemap_clear_dropbehind(struct address_space *mapping,
->> +				     struct folio *folio)
->> +{
->> +	unsigned long flags;
->> +	bool cleared = false;
->> +
->> +	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
->> +
->> +	xa_lock_irqsave(&mapping->i_pages, flags);
->> +	if (!folio_test_dirty(folio))
->> +		cleared = folio_test_clear_dropbehind(folio);
->> +	xa_unlock_irqrestore(&mapping->i_pages, flags);
->> +	return cleared;
->> +}
-> 
-> The function itself is fine.
-> 
->> +/* A lookup without FGP_DONTCACHE keeps a clean folio cached */
->> +static void filemap_lookup_clear_dropbehind(struct address_space *mapping,
->> +					    struct folio *folio, fgf_t fgp_flags)
-> 
-> Indenting to match the opening paren is a mistake.  It forces a
-> reindentation when function names or return types change which obscures
-> the mening of the change.  Just use two tabs.
-
-Will do, here and in patch 3.
-
-Thanks for the review!
-Usama
+-- 
+Lee Jones
