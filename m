@@ -1,60 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796750081;
-	b=2aXP+k4Li7Zi1TuGWGJ1j7hg4OjJguNSFwYo2so39GRbC0liKe9qnVQYuTbWfrLsIxv7
-	 ZuYk3FeX0zpPNk+Z0RqqIdKF1vAR7uK1zr5rpv+cVujWBQJW6k1RD8fOdNFifugZrDpl6
-	 aynGLhKctdP5hc23EAEIIEHXCkq4MvjUNev6ZZtzCgC03Yk+hcU4oZbPwQjaSUeT0/4Q6
-	 k63iLlwkSJPXiPq7WNStlVpev4micAG7sy6ISTT2gsqu/wlCO7QBC+tWeON5HQPXuEv5/
-	 uRGj/ACoMLQ3pW/YmjNPIG1or21n6/mDhPvBnklm10LomXKbZmaKewKvG1EzJ2LxuJg==
+	t=1796750084;
+	b=HurCZB2r1TNUT1sFPOo472su9KwKGlqevBp8IhPOBx4ebCEvUm7Edc/ZFf58uqbAwFR1
+	 qe+H3jCLU6Kr5EC0hKovg0AbrmydQmc0E30U2+BhRlMAc3OJAnV8PeqMO0uG010gdpnXX
+	 hmLl+Tac0PHdTREj57f10cGT2FwDNA2ecif1EloSQf6cVUI+KCrQ+RMUhOy+mM5t40/1B
+	 8SAEFVblaEggr7bJ89IYAldFC3lZqXgo/bc4cDWdjf1BQl6AZYfu9SruHvlbYxdgnuFo7
+	 J+9APGNWClUd9t5O/yc+mhGfeetRhCLGZrnPOL7UMWV1rFgFFakM5cfdMe78ZQaxkQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750081;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750084;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RNfCt8CmkU7XIxNEywWQrJMKnMM+eM1ULwWl+SP/gIg=;
-	b=DAT/WNSwvJYdlB5HIfJLCwSG1l8DX6NMFcj5rdpb3JuhIPVHVGfu1kGpfG4acx9VdzHE
-	 uFA3Hu/QnHxLAzdpj8ix10RrEYcMofkQoyUlK2BGnAaL+Yr1+b7rG8rg8vPO5PMSIsfx2
-	 b1J93DmMAwxtDlpvRK7XjDy5l/ihsJyrJ52gUxqxmTDsAcPgBHPNtKt+UF5UFtKp/z2xo
-	 ZY+8I9lc86d9Badjprb+cpNJkDFsxdVBJ0ucXqyJ8lsT5mt5WLKy2FNhKiET8UMq3LYhr
-	 F1/tMMMQURKWmAwGSX944D0y5+hSYy71qnzkoGQjDvK675s4jHMTb0F+VgR5s38ByGA==
+	bh=cgVzwE1wiDwK437WUFr+PXeh0VlzKJgbZMywaspeGwE=;
+	b=DbOB81CxiGXTXGTcSvgoyo22y06v2x6B9QAl/dCj/QVZ2Uq2PZNpouov4/e4QV+4B78d
+	 ss1gJBvNSveKLmkvhOQ4gW+SAsDoxMFtYtejzsaHYJNX/ZbpQlCfGAF7Ek0f+dtT6gKBc
+	 P/e22ghGZF+wCwlghTP49U72FxwfePyOwUpBW2nih7A+aF/EJ2M3PWdfZDE5eBEXRzeQZ
+	 gnAFnpCIRIYFRuNnjmjq9T584BXUc7VS2HRaewEeWKLRcQLk/+kVVD06SsyGqHqjCJsE4
+	 ypq0MUXFCXe4oFOKbJwVpH3gEyh6irWCnFRUozvoM4g9jajHS3JFyb4Sg7bKSkSO8Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJ2ipoOh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8aZl99c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C13606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:14:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79FA4606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:14:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJ2ipoOh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 411CB1F00936;
-	Tue,  8 Dec 2026 17:14:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8aZl99c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B95161F0092B;
+	Tue,  8 Dec 2026 17:14:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796750081;
-	bh=RNfCt8CmkU7XIxNEywWQrJMKnMM+eM1ULwWl+SP/gIg=;
+	s=k20260515; t=1796750084;
+	bh=cgVzwE1wiDwK437WUFr+PXeh0VlzKJgbZMywaspeGwE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LJ2ipoOhlAXUlcTxVrvQXQjuXdgv/WFmpuiyD8fbF98npa3br8LANpFHR8piBOD7X
-	 lMdtNktzAP3ezOdw5Rxz25cm/alP3M7l2ICMyn4rtbzaI2CJLfvNcDT2w7AK1XH7d+
-	 nBjbSE1EqgZoO/zlKqS06SvDZIT3y0NTb5G69W7e55WLLWVATXl77NRvvkaCpmplL+
-	 Z0p5iahFZRGzQFSYJDcP04E/kYTISanW0ukuJAPT3dPKTADTBaMIMIhOdf14/X8Qcl
-	 cvNIce5P7kf2mUY024tfgJdevD2i5iyzL3HuXj1nTaZW/huAizCKwfLs/LsWGsknpb
-	 TZN7MibdQ9z3g==
+	b=Z8aZl99cWMIDDBlshJrcbDzfPmwn5z//o7O3KlVTugV5uPoZsLGaU6uUgCvZ4PK7Q
+	 m9OlpZKjvz0A+1avV8SCf843nq+717aLuC6Q6Horx9JYCWHQXBPu1ZIyf1d80eVf9r
+	 SJL4QFL/IkZJkUBfj6mOx41GUFD+drxzs/THq3tI52NrA8A5DM8aKOrvJR6cK4uy5c
+	 HDQlU+8tG5ng5Mz06d3axz4kTEc1kzoSPJnu5oPl1JUnRgf3GRCUXSJjWy9yNtVVwv
+	 JLZGffELpB+gUk9NIT+CxNBHoDAv168NbpnmzsLgtM38r3wcg/6A5yH8sI5ThxuZUI
+	 kdd5HRuDLV5JQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>,
-	David Hildenbrand <david@redhat.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Hugh Dickins <hughd@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Qi Zheng <zhengqi.arch@bytedance.com>,
+Cc: Nhat Pham <nphamcs@gmail.com>,
 	Andrew Morton <akpm@linux-foundation.org>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	David Hildenbrand <david@kernel.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Christopher Li <chrisl@kernel.org>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Youngjun Park <youngjun.park@lge.com>,
+	ryncsn@gmail.com,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 2/3] mm: vmscan: simplify the folio refcount check in pageout()
-Date: Tue,  8 Dec 2026 12:14:36 -0500
-Message-ID: <20261208171428.3083170-2-sashal@kernel.org>
+Subject: [PATCH 6.18.y 3/3] mm: vmscan: allow writeout of swapcache folios without anon mappings
+Date: Tue,  8 Dec 2026 12:14:37 -0500
+Message-ID: <20261208171428.3083170-3-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208171428.3083170-1-sashal@kernel.org>
 References: <2026120724-zips-flakily-7425@gregkh>
@@ -70,72 +82,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
+From: Nhat Pham <nphamcs@gmail.com>
 
-[ Upstream commit 4f8961b29501f40a044bba56f61cc9b7e9bbdf94 ]
+[ Upstream commit 4436e171b0a46e06c16b8eb7dcc9e7ff5436dcee ]
 
-Since we no longer attempt to write back filesystem folios in pageout()
-(they will be filtered out by the following check in pageout()), and only
-tmpfs/shmem folios and anonymous swapcache folios can be written back, we
-can remove the redundant folio_test_private() when checking the folio's
-refcount, as tmpfs/shmem and swapcache folios do not use the PG_private
-flag.
+Patch series "mm: fix swapcache writeout and cluster table races", v2.
 
-While we're at it, we can open-code the folio refcount check instead of
-adding a simple helper that has only one user.
+Reviews of vswap and v1 of this series found bugs in existing swap code.
+Allow swapcache writeout without anon mappings, publish cluster tables
+with the allocator locks held, and leave tableless clusters to the
+allocator.
 
-Link: https://lkml.kernel.org/r/4cbbec5bb92397aa4597105f1f499aabf7a1901c.1758166683.git.baolin.wang@linux.alibaba.com
-Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Acked-by: David Hildenbrand <david@redhat.com>
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Lorenzo Stoakes <lorenzo.stoakes@oracle.com>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Qi Zheng <zhengqi.arch@bytedance.com>
+This patch (of 3):
+
+Unfaulted zswap readahead folios can be dirty and in swapcache without
+an anonymous mapping. pageout() rejects them before swap_writeout(),
+so reclaim cannot write them out while their swap entries remain
+referenced.
+
+Allow swapcache folios through the filesystem folio check. They already
+have swap entries and can use the existing swap writeout path. Anonymous
+folios outside swapcache have no mapping and already return PAGE_KEEP.
+
+Link: https://lore.kernel.org/20261110151407.789960-1-nphamcs@gmail.com
+Link: https://patch.msgid.link/20261110151407.789960-2-nphamcs@gmail.com
+Fixes: 84798514db50 ("mm: Remove swap_writepage() and shmem_writepage()")
+Signed-off-by: Nhat Pham <nphamcs@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Stable-dep-of: 4436e171b0a4 ("mm: vmscan: allow writeout of swapcache folios without anon mappings")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-181078@kernel.org/
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Christopher Li <chrisl@kernel.org>
+Cc: Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: Youngjun Park <youngjun.park@lge.com>
+Cc: <ryncsn@gmail.com>
+Cc: <stable@vger.kernel.org>
+
+ mm/vmscan.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/vmscan.c | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+ mm/vmscan.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 35f028b9fa762..d67ca39cbb431 100644
+index d67ca39cbb431..267c601fad84b 100644
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -474,17 +474,6 @@ static int reclaimer_offset(struct scan_control *sc)
- 	return PGSTEAL_DIRECT - PGSTEAL_KSWAPD;
- }
- 
--static inline int is_page_cache_freeable(struct folio *folio)
--{
--	/*
--	 * A freeable page cache folio is referenced only by the caller
--	 * that isolated the folio, the page cache and optional filesystem
--	 * private data at folio->private.
--	 */
--	return folio_ref_count(folio) - folio_test_private(folio) ==
--		1 + folio_nr_pages(folio);
--}
--
- /*
-  * We detected a synchronous write error writing a folio out.  Probably
-  * -ENOSPC.  We need to propagate that into the address_space for a subsequent
-@@ -693,8 +682,11 @@ static pageout_t pageout(struct folio *folio, struct address_space *mapping,
- 	 * block, for some throttling. This happens by accident, because
- 	 * swap_backing_dev_info is bust: it doesn't reflect the
- 	 * congestion state of the swapdevs.  Easy to fix, if needed.
-+	 *
-+	 * A freeable shmem or swapcache folio is referenced only by the
-+	 * caller that isolated the folio and the page cache.
+@@ -688,7 +688,8 @@ static pageout_t pageout(struct folio *folio, struct address_space *mapping,
  	 */
--	if (!is_page_cache_freeable(folio) || !mapping)
-+	if (folio_ref_count(folio) != 1 + folio_nr_pages(folio) || !mapping)
+ 	if (folio_ref_count(folio) != 1 + folio_nr_pages(folio) || !mapping)
  		return PAGE_KEEP;
- 	if (!shmem_mapping(mapping) && !folio_test_anon(folio))
+-	if (!shmem_mapping(mapping) && !folio_test_anon(folio))
++	/* Anonymous folios outside swapcache returned PAGE_KEEP above. */
++	if (!shmem_mapping(mapping) && !folio_test_swapcache(folio))
  		return PAGE_ACTIVATE;
+ 	if (!folio_clear_dirty_for_io(folio))
+ 		return PAGE_CLEAN;
 -- 
 2.53.0
 
