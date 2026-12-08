@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740971;
-	b=GY5WplL4RPmZEquYD9unY7AyyGiSKJEUuSmaiFpmHfyV2+csyndUiCxoQ3fnFz83qywr
-	 zSdboi0mf721QRJYS3oJNUzEdMMiSD1cITlvqCczvqHaybWa+9CBSY9xWRewJ1jbFk4pA
-	 L4ox1eBVxBlAolV0mnrpHFdO56/GTtpK3cKbMpB2BklmKEA9Bsl1y2WptDSWJ3h9pV1iO
-	 46eqZC7EYkFweTmP25rb2x36eCM9jtcfs/P6Q4Ft2V7Aj/svAIYUMg/69O4Chozkfq/6G
-	 JlqCcq8U/EtmBaqj0075ZjVjEJQASKz/t6nMUBUN1vQA73DZwo6PYH+nSZmzbFuQwAQ==
+	t=1796740973;
+	b=4bra8cmuNyRK7MVRkjn1REzMa1mIl5KeDdIF+JInHB+zteAv1C7VGevw4ndyhvQQxS7f
+	 g4YXDaS+qFLV2JBMtVXBG/c2qAdwAoXV+F4r/2DSxm6JdX33GaKwG8Z2EnJiCJdOmXUwC
+	 Fo+gE9zRZXz97t0QQ/AVrDFH3rBsYopQ3xZt0wCVpDE52Fx7z+X7aE3JznH5G5F782IFA
+	 kAUPCfpQIboJsAaQavCKOtkgfzPdX/VJL2oaIkAxaXyvvWFLNIFB9R2WuGN56M5fEXZ7v
+	 TbAZd++Wq+kqiIiqBdB3a/hwebMe7QJ3k56kf4PodnLKrb/Ro1a4OjXNAzdfrNEIhDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740973;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ml+1EcJ6sCTBa6GoExMsEZRq8pL86lVvMLAbpcOFlRo=;
-	b=NctbVvR6Izl0u8EpcpJfttu6x5JXUWDrNHPU/0cM2CI+m5hdH77owAoznDutW+zizehe
-	 Fr24g+X9CEmGl+3wA0dnAxID1K2684TeFD9yP3e3W2p3pKJhq99RdJjQSAuZA2f2DrnYU
-	 mDIuwzybt3bZIYu5s5rI57SeN2M7huW1QNubBy8efj1bwmAkAb+UtV48HRJon35DEW6LS
-	 nqkBhV4T8D7k9rzQVD+9siNZvQWbMnLNxFJyQW8Bdi6xf/xGB4EJRLVl+vm/pl6bEaeAe
-	 aCzgsmGH4Pzns3QhgI9LBqFbs0/BTGs0BcnIzPkCvPBRjcJtztB51sdNZxXwut7opDA==
+	bh=B0bQeQBS4w5BIgYhIsPBAEho0I6vgT6AJgA/SXblSoQ=;
+	b=TnLYLq6rZqh/B2sW/fkeHqzVB/LkM8XjIyElWMKzvmbcT04bTdbQetRxtyUjHhPUe7Yz
+	 pEPvhz4QdSp45rcVM/41MzqZ36CjICFGX0xHvKBjJB4IMTF7ddDKYAKrbPnqowBh8rpcn
+	 9fgH9PD4C6vl63RJiKqCOTb9SJUTBp9SV5eR/4vq63e8oJP7kUuMmqFFR9p7lid/zaEvr
+	 +YkQKBTrZ+KFh3kaxpkvKc/Xnmw5YhwwxYgp8Ru0W9zvB8sxigibxR36neluC5zXoVh8/
+	 u1C8t8x28HzHtTNLC8xqKkWQ6liQ5XYGBveomymE/4ScflL/75/HLzWG20JsfNhLd7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0hRv1+U/";
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z60ZN56P;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ABA2606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 14:42:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ABA2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B51E3606A330
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 14:42:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B51E3606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0hRv1+U/
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so30446255e9.3
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 06:42:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z60ZN56P
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-49412eb1474so2596463f8f.3
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 06:42:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796740970; x=1797345770; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796740971; x=1797345771; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ml+1EcJ6sCTBa6GoExMsEZRq8pL86lVvMLAbpcOFlRo=;
-        b=0hRv1+U/uE6wP4WqznbthYC4W2cmJpNm2fOyTn9lOrN9KJVGDY2SAjdfUjI61TbRCo
-         QiYCEZlKJ20F4MTl29pFwT07QMK2QjJjS9C5PahaF54kfXHqcVqz7PPGRQnnUeh0I04Z
-         kgho5RzaQtqrC50+IMs+WF44br4uzjS+bphmjsFCcP+E/KdswLbTIU/xwf6fVQ1PAZr0
-         3LiOkURQSmN2J21GOp8ixyl49g8wxk3saiNVLEkj1y6kvhVhnoa2rMzHnvD2XCV6jqoM
-         +gmePAsXyrYrxL0Qe1HTBENxGgI9TN+2sH7LZRF6JV+2E4OenCpiLzgNtV3pwCaTpNx/
-         Zy9g==
+        bh=B0bQeQBS4w5BIgYhIsPBAEho0I6vgT6AJgA/SXblSoQ=;
+        b=z60ZN56PL9kfC0fltBCASmUY8ldUy3gI9/I/ZtDrFh4w/bWAN62PKGlq2inTStSfLq
+         MkkIn/kOE2GD3LmIAPC9Cpz/OGLORlHF0lSJUvUT3OPvBRSVTC24nDP6g9dOA2yKlCRQ
+         4DHXITiUJFF7B0jqDk1x+mxrY0n6RFzvp5mYyfgselBLfMgYXvBE4SxptXcS1uKNT4uZ
+         yuFRhIOVSinZCphtQJ96vgSF+TW5WwI2mb6aBSwLWhkh8nZrSfzU5Bub0SXmuZcLRlAm
+         jmxB1c9Lqrh2id4I+E7N7MUZR/80/b3Y8pCHN4jLpPQZkTeIoMvcI2KrPQ3T5YwXUCNr
+         n7RA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796740970; x=1797345770;
+        d=1e100.net; s=20260707; t=1796740971; x=1797345771;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ml+1EcJ6sCTBa6GoExMsEZRq8pL86lVvMLAbpcOFlRo=;
-        b=r8alHM6WA/J/ud/jtkYApnE1YXpyrCIFCUgkz6jx1N25qcel0BI2wbv54C3SJvY8R1
-         LgsxkASz7rWj5NdZs7hIyNazWNmd9wKGAkzrXKUMBQfwd3HeSOO2l+HYWPxrVNRIyn0V
-         UccKwhPCXiIZDbgs27mMmJUFdjBPlO5usmHRwXgZwPAn6RfAtsj1YKavNA1pgv4j+/aR
-         G4kxVV1kIIQ0wTnvGiYOaILmWqJQWFNNu/EMjxsYyWUlHCtw/q2COHdIr62jEkCqAv4d
-         RoUBakwEf7VYleiXtYBOn75OXy7ql+jxtSMNpaCzEmyEGx/G7Ry83rFPO+/cWWwE9SOv
-         D47w==
-X-Forwarded-Encrypted: i=1; AL+hErFnaz3hnpUWK107hSHcRSVkeLGT3iOgL5ADaPaA3NR1edzLHENX7pNSkrali2FyjzLkrO6Bc4E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9dc6ZnmItIZs+dyPDZTXbwo79YGtl4V8sFrnaIZMaH6H9bPq/I
-	dLv/fFvr4bbTpzBvx6fDbhXb9W1x45R8JxUGxZqXlFdFhrFgmUYFEzYJ
-X-Gm-Gg: AZFdTZfc36JxSdkVEZ6A1AZn0QrDbUileRgxGJWyYdldD5GGGeIVwujjm0JibFaToTW
-	+GVE1Qfb80rAg7SYlR7wMqrfIf/QDH0MSt3nbKIXmOj3ffcC//9FytCQCOg0tU3UOgzyp8CSiDx
-	t9Gs2HsaS+DkxdSfvWdFhpoNgKCYS4HhxF+S8SznqTot4v15OrUZxTn1seorO61nmDH1MWtfi8t
-	OHOh15OBMe67DzliZHsu87EyOLaCfIOK6Ued45nIfCS8usk6CdremP7DmrSuCrOncKUIDh0+AbZ
-	Bir6uHycdaVD5WZnrA3VIQdDmFUIRvvRvxSsMLpVpoV/R7aG+04CQlNqt0mk3WVUQN6d7HFTTtZ
-	5kzQuJkl6uAn9D1CUPW4QY6C4qjPy5+/2d7G0vrdebLq6MIwcOPT4gfs5IlEjsokjEQeShI/pQ0
-	6O9Cb8sxia/p5Es301BNBQkURAlGuhXZQfv70oNmCVltuBbUgiJSmMBBw3XZQYX3ryv9C+f52bb
-	U+PmBPkrAilfKSUvWYZy5zaJRLjStzMvOL/OSHPzrI+ECEeBOzffUj604oEmUv/6L381jOZYEhZ
-	n1WTiIfmIIOebiQc32yArfRyJfEHof4A51eXjhAXZJWUaNTM0i8=
-X-Received: by 2002:a05:600c:4f81:b0:4bc:d9d:530b with SMTP id 5b1f17b1804b1-4bc0d9d5409mr18757105e9.23.1796740969876;
-        Tue, 08 Dec 2026 06:42:49 -0800 (PST)
+        bh=B0bQeQBS4w5BIgYhIsPBAEho0I6vgT6AJgA/SXblSoQ=;
+        b=Cato9NqUumwDxHTehn1aog0BDqOt0D/oV9fwMxb49mVIGZvR5c0bh2GAx5qJdEcvP+
+         TLtsb4lI3YO4ZzwcHZiIfPfez5idj0iRO5j0xl4ZmIwlTbse8186zgTDQ1Q7WkMENRV2
+         +Fj1jRKSGhOiACK+kBN06STwokLKdN3UF5Qowc5zbQB+LpWZVC9IG62RXNBTw8x/433K
+         Nlqmj2IkI8fwY7wzEkK2Qb95K67P6RhdYyQHlJdu3NtA+aVhbpJkPxP3RDyNiXkSqi2S
+         yS8RIIMl8XanPW8T+K2NYsJ1+u9QoL/ZGoOst1J/WgAyFxftpvSHbvUbwei6vPAYT8az
+         pTfA==
+X-Forwarded-Encrypted: i=1; AL+hErGFvWGpOgaHPZbYT8MwykwsPk3Wr4/M+pe7LkIqurYn36BmgwvjwULUQLFtBngsXS3FBvrD8a0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+2ZEoXdAOn5elOMAoxowFYr4wAsAmRSTmRlqNll5uFO8WYN3Wy
+	nvfgEHuYoKz7DsEf+BrF/O5hkRf7GMZ9O70fxhZIecUGIuFOLxPxabND
+X-Gm-Gg: AZFdTZdIdYzFHsEseT8uC+By0S6sNAl0uyyh3USjK7BTzVJpzTm/LyB/e2FQMJIp3OR
+	dcb3QqxLkd6qsd4I9qy1mpVxwzWQkiuPMivND6ArJsxfqpq53u1Y5EGCF44wCmf5DIxDumzzkk2
+	bWlyP9J+uakaapA+32szsgggj/vXJOG9dCSs8JiQ/CcvB/4EP2HcfFmXD3IQce7EuEqSNGnk4LI
+	Gk5wOnc036ezUsUfr/uDpuN/IVQMGK0G1b+QJT2Z8VLkKUtr0CQwcfTEwQaRXv6iotR4HjGtkin
+	zSGRESZw12a64GLCdhtIxeOqmHP97H4sT1ejgvU+DeK8tPUGYGnhUULQwcjR2EmFxoaPp/ijSjl
+	pZnlexTPq0qrJHknL75Cd0bWm+hnT2YbeOX8IM/GZu5XbXYT+rZW3q32I74YFafQivVIVrjPcXw
+	xoE9jJNthEeBjA66BJiL52cktr0I4DDVxXdoGkQzludv7fZi0nhDnTsAxyl6QH+ctwW9C94hoJ8
+	aD4lPJuvYU/AQovoz3Axpg+6yINMU1WD+buWAhJ8kmt4vOmIpNUi3nCDkLoZLgfkmul9yhBTbNj
+	MMFBfSP4Hvb+9ktC+mUc+Jvq/R/grg6dDyEBUMgDkNjXPbUJBec=
+X-Received: by 2002:a05:600c:46c9:b0:4bb:5f07:10d7 with SMTP id 5b1f17b1804b1-4bbeb8eb672mr311622805e9.26.1796740971147;
+        Tue, 08 Dec 2026 06:42:51 -0800 (PST)
 Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c51f77sm134635775e9.12.2026.12.08.06.42.48
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c51f77sm134635775e9.12.2026.12.08.06.42.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 06:42:49 -0800 (PST)
+        Tue, 08 Dec 2026 06:42:50 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Mark Brown <broonie@kernel.org>,
 	linux-spi@vger.kernel.org
@@ -88,9 +88,9 @@ Cc: Ryan Wanner <ryan.wanner@microchip.com>,
 	Radu Pirea <radu.pirea@microchip.com>,
 	Angelo Compagnucci <angelo.compagnucci@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 1/3] spi: atmel: keep DMA chunks to whole 16 bit words
-Date: Tue,  8 Dec 2026 15:42:44 +0100
-Message-ID: <20261208144246.2309050-2-angelo.compagnucci@gmail.com>
+Subject: [PATCH v3 2/3] spi: atmel: limit transfers to the bounce buffer size
+Date: Tue,  8 Dec 2026 15:42:45 +0100
+Message-ID: <20261208144246.2309050-3-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208144246.2309050-1-angelo.compagnucci@gmail.com>
 References: <20261208144246.2309050-1-angelo.compagnucci@gmail.com>
@@ -105,20 +105,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The PDC path cuts a long transfer into chunks of max_dma_len bytes, that
-is SPI_MAX_DMA_XFER: 65535, an odd size. With more than 8 bits per word,
-a chunk takes 65535 bytes off the remaining length, but programs the PDC
-counters with 65535 / 2 = 32767 words, that is 65534 bytes. One byte is
-lost at each chunk, and the next chunk starts in the middle of a word.
+On SAM9 SoCs (CONFIG_SOC_SAM_V4_V5) a DMA transfer from or to a vmalloc
+buffer goes through bounce buffers of SPI_MAX_DMA_XFER bytes. The whole
+transfer is copied in them though, whatever its length, and nothing
+limits the length of a transfer: a longer one is copied past the end of
+the buffer.
 
-The SPI core also cuts the DMA scatterlists into segments of max_dma_len
-bytes, so a segment can end in the middle of a word too.
+The MIPI DBI panel drivers send a whole frame from the framebuffer, a
+vmalloc buffer, in one transfer: 153600 bytes for a 320x240 ILI9341
+panel. On an Arietta G25 (SAM9G25), once the driver accepts their 16 bit
+transfers, the first frame oopses:
 
-The chunks were PAGE_SIZE, an even size, before SPI_MAX_DMA_XFER. Make
-it 65534: it is even, and still within the limits of the PDC and of the
-DMA controller.
+  Unable to handle kernel paging request at virtual address c8915000 when write
+  PC is at mmiocpy+0x34/0x2a0
+   mmiocpy from atmel_spi_one_transfer+0x4f0/0x77c
 
-Fixes: 7910d9af000a ("spi: atmel: Use core SPI_MASTER_MUST_[RT]X handling")
+When the bounce buffers are in use, report SPI_MAX_DMA_XFER as the
+maximum transfer size, so that longer transfers are split.
+SPI_MAX_DMA_XFER is even, so the split transfers keep whole 16 bit
+words.
+
+Fixes: a9889ed62d06 ("spi: atmel: Implements transfers with bounce buffer")
 Cc: stable@vger.kernel.org
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
@@ -126,25 +133,38 @@ Changes v2 -> v3:
   - No change
 
 Changes v1 -> v2:
-  - New patch: make SPI_MAX_DMA_XFER even, so that the transfers and
-    DMA chunks cut at that size keep whole 16 bit words [Mark Brown]
+  - SPI_MAX_DMA_XFER is now even, see the previous patch [Mark Brown]
+  - Rebased on spi/for-next
 
- drivers/spi/spi-atmel.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/spi/spi-atmel.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/drivers/spi/spi-atmel.c b/drivers/spi/spi-atmel.c
-index 8bb9c9616e326..6343686d1a5b4 100644
+index 6343686d1a5b4..93d5971ac57bd 100644
 --- a/drivers/spi/spi-atmel.c
 +++ b/drivers/spi/spi-atmel.c
-@@ -291,7 +291,7 @@ struct atmel_spi_device {
- 	u32			csr;
- };
+@@ -594,6 +594,12 @@ static void atmel_spi_release_dma(void *data)
+ 	}
+ }
  
--#define SPI_MAX_DMA_XFER	65535 /* true for both PDC and DMA */
-+#define SPI_MAX_DMA_XFER	65534 /* even, within the PDC and DMA limits */
- #define INVALID_DMA_ADDRESS	0xffffffff
++/* Transfers from vmalloc buffers are copied in the bounce buffers */
++static size_t atmel_spi_max_transfer_size(struct spi_device *spi)
++{
++	return SPI_MAX_DMA_XFER;
++}
++
+ static int atmel_spi_configure_dma(struct spi_controller *host,
+ 				   struct atmel_spi *as)
+ {
+@@ -640,6 +646,8 @@ static int atmel_spi_configure_dma(struct spi_controller *host,
+ 			err = -ENOMEM;
+ 			goto err_release_dma;
+ 		}
++
++		host->max_transfer_size = atmel_spi_max_transfer_size;
+ 	}
  
- /*
+ 	err = devm_add_action_or_reset(dev, atmel_spi_release_dma, host);
 -- 
 2.53.0
 
