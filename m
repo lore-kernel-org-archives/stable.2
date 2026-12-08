@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796760490;
-	b=DUv26ZQgTzXxUv3dkHXKJhRpAbT2Ua9A6/bJGnO21tlOTr73Dyoa8Sz/z+rui7xH+yMG
-	 TRW3/BjgWk9QBEGhINbamNirpmH8rDZtrPxEMVEcYh3NDpx9mCNemf8eXfHpAztA3ewCo
-	 jIw2ZhJv3qg21c8RexJEAR0xYfPTjo/NGTXA2h3tsr+VnuKFxrj+//SkB6EpJ7P3CaCVI
-	 riLSLP3kG51wuDe8oTZ6GaRQdpdem0QKV2RwGw5ZQDPVsfFO5Ux3yZfKshdwIOCyxEqmF
-	 p8D8DKZvTBpxt3ti3oR8hQW8LHWC4N5LO0HE1qPAu0ruIGd34cTA//RurFsNG2z9/CA==
+	t=1796760492;
+	b=o4z3AAMBzb6fOkQSojPaoKXnERUlLDcLUoLNvlEDbz4K4xCDlCRai8Y/D/GR6nUkPAm7
+	 09aG3xtDc5NYwpniN2HJKhbG2GCYs4Qzf/dOSE2xyhI2d52bgaQ2xJ4gmHTew657StShj
+	 YaS7NAupDB92TDMkX1Hklx0mYE86KD8s3atbhLjAdb5kur661Y0PUYp4vKSnNR82DLdXL
+	 sg+7jkUNzFihIBOP35VaWcla3mMttpNSc7Bk5c0It08xuwFpDraQdeX4WUam+hf3DKuKG
+	 WROwlAdJO9qo+3TB8erxRfWC+p4FPVPqntZGD0vYwz0UJiGPV6Xz8gZRAj2ESKMSmfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796760490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760492;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=bxnqD+FyUdfKPYhna1QuP1INkkdeah6X6dHWQG04xSQ=;
-	b=VDai9/dUiwIL6aYI5upvWNTMAKNqwGYcBRGmbDYip8h/KuU8XHx4pOZhhdZb//9vx2mb
-	 cPJgZm/NtHMHn1Pu3WUKkdfJ1CqBd9V3K/UmjWHmV4jjsoyBhXPE/Y/TdG6a7tGIj1VHU
-	 wkC4Xg/nQ+wOGPKj5T3rUWedidBenzYtmULy3gcQwTHgXKCIHX7XM7XXDqYJSYyxB9FSb
-	 SiJha/kKSJju9MIRy7pt3XcZ5KUzogxPEZVfWavmi3axm4HeQtc2t7JltNi2OSEZlYZWT
-	 1844LYuGCYKqgi5RXHoyBqAaZmQxwFMvfrHNvXvBGMwHBAecqzxTysIlatRvp8YUWJA==
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=jDaTb/Zb4+2WnuO1d1Wb+HH51M3vv0WPWZMhawaH1wM=;
+	b=vhP1U+LTpUytqDEKxxu5NJ3nH6bnG6M4zScJatdtd0Z050JVsaWH0ZYq/61B0begCHHJ
+	 9n6Zemv7PjVWpIXgtThZu7DnwyHh/c2uEzJxu7vEvLc3+n3F7CCp5S3+wjKP196DF/4lE
+	 9CRfbW8o9Drbk0/77dTMO4Jiih/Cet0E+5gMD1PeVEaxJeyph1bush7YZHbpLRYThsNpe
+	 YTo3WqRZgqNIAVY1lgr8QcEmRNCJrw4zdinwNRD4Jqju7EDLfGfTH18w1pGBLZzO0yeBl
+	 UPHR4n+WoaWmSpzD1QRCOAu1Borb9niJvNi0V5XRFr94HqA/dOpF3U3Z5blTQjNOp5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--treapking.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oRmtm+my;
-	arc=none smtp.remote-ip=209.85.215.200
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tu1+0c1a;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E9F606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 20:08:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87E9F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C349606A330
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 20:08:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C349606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--treapking.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oRmtm+my
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdb8e8bccdeso66107a12.0
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 12:08:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tu1+0c1a
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b84b20cb30so160372a91.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 12:08:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796760490; x=1797365290; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bxnqD+FyUdfKPYhna1QuP1INkkdeah6X6dHWQG04xSQ=;
-        b=oRmtm+mynMZgZtvsRxibh6tVsArLuicfu3mI0sHfZL+vZax1ThcPAapUux7Mn+cXd0
-         GW3v5sWBIjBkXayUlvzAZwcDFEBVh5pVL3DguUNMJi+tvbkbnBzct9xFaWKuupqdKI3q
-         dlTwft2Wf8fHCoYRkkLkcIwLQI334PbLKxvLYF522jKIOsgK2cPrh3TNQhEVpQfPnTck
-         lSD9vRpgNij0XktdNfRwzwLwVqdL9SDlY89ay5CBA6TSp08wTzJx5xfgWLOYW3Db3dA+
-         Db7LrNGorFdGfQpf5V0I7RLoMHqeQckhebgYnOA5/N8FUkXmQN2Y1dkCQO8E6LkD5z0r
-         nuxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796760490; x=1797365290;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796760491; x=1797365291; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bxnqD+FyUdfKPYhna1QuP1INkkdeah6X6dHWQG04xSQ=;
-        b=edaN+dKIdJoK/rpeG0D9h9U9Cs4ibISW/oD4B3zvWR3NC4LZ1LMxNfRYkxp3/vXdxh
-         8Iih1whffzUbuO0LB00Al7PS3fB1JzHm7aNeqVO33OqfDdKsA9H6DL9EaPzhIaUdVIWq
-         DzKUAl96q0MvqHQ5vkLVp7IfcPQd1q7aCpdA4rvZ9r3CPF5mBgZVcbcfDsqZUCjT9YJN
-         dPmfvTWxzCiwRXMSh+LYB+A684ykoqIP1AsHcWa40AtP4VnSE1D1NDSiS4dirEC9U26S
-         KsBQIC8ORORG1I8BIT8T3sXbAYveycVP54htzNCI3y7kHIj9d40ZH+UASdDbtC/5FSzq
-         Tasg==
-X-Gm-Message-State: APuU4Z/dECPLN27hnMMJ/PhT6JkPngoWgcmjvjTvlZCH9rD/1CUxMdrA
-	7wRnCPqPI7k3q00y9QFn8b6Nt1PtObqD1Uv5NPyNDdhXNO/d/MAvVxetovvBVIVcdOY3IjJBO7L
-	iu+XosSXp/cCnV0tQTXQYF+Uj0QzX2rfpZQlnNu/tWiZJ2aUThdOwbnFWUe9dxXUMyQX9VKWoUP
-	CThuEWJBR/WctR3UL5cN7TlbkqM0UISlzTrmZUKdlTOujKL9gKiZa+
-X-Received: from pgbx27-n2.prod.google.com ([2002:a05:6a02:63db:20b0:ce1:737a:f99])
+        bh=jDaTb/Zb4+2WnuO1d1Wb+HH51M3vv0WPWZMhawaH1wM=;
+        b=Tu1+0c1ahAZuxmtNDhirL6AscvFz28bXXz6A5lFqbjfQZycMrqid91YUIG1xYFKols
+         HeGroNyLCsXpuRM/DByVQ2Viq4BQ2yRKFy4zbgWD9Oc8BWpERznnmXDblx3P08Pi2INj
+         7yoF8B8Ol6KTpG8DurSo/AmZw4XMTpXsjaPMqSKOR0afsemhKDoqZIcZS5RAl9EBP54e
+         q0WrzE9R7pIqaUhR1kOPHjfSfRC98kgTPRhsiZqcWDEILzDUvdckN/nS/2+jqRP/mX3E
+         QQAw7LV6GEK4M7uZut6CuMQqDn4nbzRGCqpKOKLEPn43S1b2+k+md/M/bcdiSg1ZzfyQ
+         bEFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796760491; x=1797365291;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jDaTb/Zb4+2WnuO1d1Wb+HH51M3vv0WPWZMhawaH1wM=;
+        b=V+xx9nowzxjpsTUCLT4XuwbNRqEDZKwGIGH0U/DEE9IKjVjOThnuIh3x1mB6Kz23K3
+         gXkbx1tcWb3qX3+0brApmkQtibBigrW6HDWiw6XnrsxP2GYCT4oy6WJNUZsS0Ifaj1wV
+         muSC5BQw5kusd5Nxu0q3yRMczEjEGcwiVjmxnBgiBFpB8+Swk78dOpjk/Z7Dj90c1DOb
+         KzwS6nzWR+NuuW54490u0+HdX0IQSfn1l+ssMUS9Grwryb8M0x3qveXFgVutFcZZRGDU
+         Wiuhk6Ly8/RT4ig1LRu9yAZZo9MNAm0U6tzwpD9bJIe8oKMGOcW9J6rOusR45rh21EMD
+         glPQ==
+X-Gm-Message-State: AB4q+uFI5ObvF4lP5Ub2ga87lgHHUD7whEL82VUvC5yZTeAP/yA1UCuP
+	Lfd+w7kqTC7CnwCBcBNY1kPHX8wy1NQa5p5IgU4I+P7VoOC7lezp93IKEYJRmXUWm4xwv4xUWGj
+	I0Qg6k+0oGzxFAA/miQRyM8hnl6NnD/vXRkJZXiZFirs530yiEKMq/oK/58hic0vJbnQwZer6qZ
+	sL16GdMd8DtDPX8PJFtfpKZAnqBXkxgIil3gWaJ28/nZnnsz34Wf7g
+X-Received: from pjyw4.prod.google.com ([2002:a17:90a:ea04:b0:3ae:349e:2bd1])
  (user=treapking job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a20:6f07:b0:3f2:acf8:6ffe with SMTP id adf61e73a8af0-41c5bed633amr290394637.35.1796760489614;
- Tue, 08 Dec 2026 12:08:09 -0800 (PST)
-Date: Tue,  8 Dec 2026 12:08:04 -0800
+ 2002:a17:90b:3d4e:b0:3ae:521e:767f with SMTP id 98e67ed59e1d1-3b86f3d3815mr625736a91.36.1796760490456;
+ Tue, 08 Dec 2026 12:08:10 -0800 (PST)
+Date: Tue,  8 Dec 2026 12:08:05 -0800
+In-Reply-To: <20261208200808.1472894-1-treapking@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,54 +78,238 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261208200808.1472894-1-treapking@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208200808.1472894-1-treapking@google.com>
-Subject: [PATCH 6.1.y 0/3] gve: backport fixes to 6.1.y
+Message-ID: <20261208200808.1472894-2-treapking@google.com>
+Subject: [PATCH 6.1.y 1/3] gve: Fix race between stats query and queue reconfig
 From: Pin-yen Lin <treapking@google.com>
 To: stable@vger.kernel.org
 Cc: kuba@kernel.org, hramamurthy@google.com, joshwash@google.com, 
-	Pin-yen Lin <treapking@google.com>
+	Pin-yen Lin <treapking@google.com>, Debarghya Kundu <debarghyak@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-This series backports three gve fixes from mainline that did not apply
-cleanly to 6.1.y, in mainline order:
+[ Upstream commit 7de69da15088ac2add08eb2b5f5c0a79fd461c1e ]
 
-  7de69da15088 ("gve: Fix race between stats query and queue reconfig")
-  6752dfc316b9 ("gve: Fix backward stats when interface goes down or
-  configuration is adjusted")
-  b1a53c452457 ("gve: Fix link flap after ethtool ops")
+Fix a concurrency bug where network statistics queries race with queue
+reconfiguration or interface teardown, causing a Use-After-Free (UAF) or
+NULL pointer dereference.
 
-It answers these FAILED notices:
+Currently, statistics queries access priv->tx and priv->rx without
+locking. When an interface is brought down or reconfigured,
+gve_queues_mem_remove() frees these arrays. A concurrent stats query
+can dereference freed queue structures and crash the kernel.
 
-  https://lore.kernel.org/stable/2026112503-lyrics-blaming-7f12@gregkh/
-  https://lore.kernel.org/stable/2026112554-tinsmith-tweet-c3eb@gregkh/
+This issue was discovered and actually triggered by the
+drivers/net/stats.py selftest. When an interface was brought down,
+querying per-queue statistics via Netlink caused a kernel NULL pointer
+dereference in gve_get_rx_queue_stats():
 
-Patch 2 was not attempted for this tree, but the counters reported by
-ndo_get_stats64 go back to zero on link down here as well; it depends on
-patch 1.
+  BUG: kernel NULL pointer dereference, address: 00000000000000a0
+  RIP: 0010:gve_get_rx_queue_stats+0x17/0x50 [gve]
+  Call Trace:
+   <TASK>
+   netdev_stat_queue_sum+0x11c/0x250
+   netdev_nl_stats_by_netdev+0x21b/0x2d0
+   netdev_nl_qstats_get_dumpit+0xd2/0x220
+   genl_dumpit+0x32/0x90
+   netlink_dump+0x1d2/0x450
+   __netlink_dump_start+0x1db/0x2a0
+   genl_family_rcv_msg_dumpit+0x9b/0x100
+   ...
 
-Each patch carries a [ Pin-yen: ... ] note describing how it differs
-from the upstream commit.
+The per-queue stats callbacks run under the netdev instance lock, so
+this NULL dereference is not a race; it happens on any query while the
+interface is down.
 
-Tested on a GCE c3-standard-8 VM (gve DQO RDA) with KASAN and lockdep,
-stable 6.1.194 vs. 6.1.194 + this series: the KASAN use-after-free in
-gve_get_stats() under concurrent /proc/net/dev reads and link down/up is
-gone; counters no longer go backwards across link down/up and -L; no
-carrier drop after ethtool queue reconfiguration (0/70 vs 50/70); dmesg
-clean.
+Additionally, concurrent stats queries during queue reconfiguration can
+race with gve_queues_mem_remove(), causing a Use-After-Free.
+This affects gve_get_stats(), which does not hold the instance lock.
+gve_handle_report_stats() also runs without it; it is stopped before
+queue teardown, but can still read priv->rx[idx] while the single-queue
+restart path rewrites it.
 
-Debarghya Kundu (1):
-  gve: Fix backward stats when interface goes down or configuration is
-    adjusted
+Fix this by introducing stats_lock to serialize stats queries against
+queue teardown. In gve_queues_mem_remove(), queue pointers are set to
+NULL under stats_lock before freeing. Stats readers acquire the lock
+and verify pointers are non-NULL before reading counters.
+The per-queue stats callbacks already run under the instance lock, but
+take stats_lock as well for consistency.
+The single-queue restart path also rewrites priv->rx[idx] in place, so
+gve_rx_queue_stop() and gve_rx_queue_start() do those writes under
+stats_lock as well.
 
-Pin-yen Lin (2):
-  gve: Fix race between stats query and queue reconfig
-  gve: Fix link flap after ethtool ops
+This change was tested using the DQO RDA queue format.
 
- drivers/net/ethernet/google/gve/gve.h      |   6 +
- drivers/net/ethernet/google/gve/gve_main.c | 139 ++++++++++++++++-----
- 2 files changed, 117 insertions(+), 28 deletions(-)
+Cc: stable@vger.kernel.org
+Fixes: f5cedc84a30d ("gve: Add transmit and receive support")
+Fixes: 2e5e0932dff5 ("gve: add support for basic queue stats")
+Co-developed-by: Debarghya Kundu <debarghyak@google.com>
+Signed-off-by: Debarghya Kundu <debarghyak@google.com>
+Signed-off-by: Pin-yen Lin <treapking@google.com>
+Signed-off-by: Harshitha Ramamurthy <hramamurthy@google.com>
+Link: https://patch.msgid.link/20261109182036.2910559-2-hramamurthy@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ Pin-yen: no gve_queues_mem_remove() or per-queue stats; lock the
+  priv->tx/rx updates in gve_alloc_rings() and gve_free_rings() ]
+Signed-off-by: Pin-yen Lin <treapking@google.com>
+---
+ drivers/net/ethernet/google/gve/gve.h      |  4 ++
+ drivers/net/ethernet/google/gve/gve_main.c | 43 +++++++++++++++++-----
+ 2 files changed, 37 insertions(+), 10 deletions(-)
 
+diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
+index 7de492b0d361..054334b9ad81 100644
+--- a/drivers/net/ethernet/google/gve/gve.h
++++ b/drivers/net/ethernet/google/gve/gve.h
+@@ -568,6 +568,10 @@ struct gve_priv {
+ 	struct workqueue_struct *gve_wq;
+ 	struct work_struct service_task;
+ 	struct work_struct stats_report_task;
++	/* Protects the priv->tx/priv->rx arrays against stats readers that
++	 * do not hold rtnl_lock.
++	 */
++	spinlock_t stats_lock;
+ 	unsigned long service_task_flags;
+ 	unsigned long state_flags;
+ 
+diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
+index fc2a516a3bee..fb84f6710c62 100644
+--- a/drivers/net/ethernet/google/gve/gve_main.c
++++ b/drivers/net/ethernet/google/gve/gve_main.c
+@@ -47,6 +47,7 @@ static void gve_get_stats(struct net_device *dev, struct rtnl_link_stats64 *s)
+ 	u64 packets, bytes;
+ 	int ring;
+ 
++	spin_lock_bh(&priv->stats_lock);
+ 	if (priv->rx) {
+ 		for (ring = 0; ring < priv->rx_cfg.num_queues; ring++) {
+ 			do {
+@@ -73,6 +74,7 @@ static void gve_get_stats(struct net_device *dev, struct rtnl_link_stats64 *s)
+ 			s->tx_bytes += bytes;
+ 		}
+ 	}
++	spin_unlock_bh(&priv->stats_lock);
+ }
+ 
+ static int gve_alloc_counter_array(struct gve_priv *priv)
+@@ -659,13 +661,17 @@ static void gve_tx_free_rings(struct gve_priv *priv)
+ 
+ static int gve_alloc_rings(struct gve_priv *priv)
+ {
++	struct gve_tx_ring *tx;
++	struct gve_rx_ring *rx;
+ 	int err;
+ 
+ 	/* Setup tx rings */
+-	priv->tx = kvcalloc(priv->tx_cfg.num_queues, sizeof(*priv->tx),
+-			    GFP_KERNEL);
+-	if (!priv->tx)
++	tx = kvcalloc(priv->tx_cfg.num_queues, sizeof(*priv->tx), GFP_KERNEL);
++	if (!tx)
+ 		return -ENOMEM;
++	spin_lock_bh(&priv->stats_lock);
++	priv->tx = tx;
++	spin_unlock_bh(&priv->stats_lock);
+ 
+ 	if (gve_is_gqi(priv))
+ 		err = gve_tx_alloc_rings(priv);
+@@ -675,12 +681,14 @@ static int gve_alloc_rings(struct gve_priv *priv)
+ 		goto free_tx;
+ 
+ 	/* Setup rx rings */
+-	priv->rx = kvcalloc(priv->rx_cfg.num_queues, sizeof(*priv->rx),
+-			    GFP_KERNEL);
+-	if (!priv->rx) {
++	rx = kvcalloc(priv->rx_cfg.num_queues, sizeof(*priv->rx), GFP_KERNEL);
++	if (!rx) {
+ 		err = -ENOMEM;
+ 		goto free_tx_queue;
+ 	}
++	spin_lock_bh(&priv->stats_lock);
++	priv->rx = rx;
++	spin_unlock_bh(&priv->stats_lock);
+ 
+ 	if (gve_is_gqi(priv))
+ 		err = gve_rx_alloc_rings(priv);
+@@ -697,13 +705,17 @@ static int gve_alloc_rings(struct gve_priv *priv)
+ 	return 0;
+ 
+ free_rx:
+-	kvfree(priv->rx);
++	spin_lock_bh(&priv->stats_lock);
+ 	priv->rx = NULL;
++	spin_unlock_bh(&priv->stats_lock);
++	kvfree(rx);
+ free_tx_queue:
+ 	gve_tx_free_rings(priv);
+ free_tx:
+-	kvfree(priv->tx);
++	spin_lock_bh(&priv->stats_lock);
+ 	priv->tx = NULL;
++	spin_unlock_bh(&priv->stats_lock);
++	kvfree(tx);
+ 	return err;
+ }
+ 
+@@ -740,6 +752,8 @@ static void gve_rx_free_rings(struct gve_priv *priv)
+ 
+ static void gve_free_rings(struct gve_priv *priv)
+ {
++	struct gve_tx_ring *tx;
++	struct gve_rx_ring *rx;
+ 	int ntfy_idx;
+ 	int i;
+ 
+@@ -749,8 +763,11 @@ static void gve_free_rings(struct gve_priv *priv)
+ 			gve_remove_napi(priv, ntfy_idx);
+ 		}
+ 		gve_tx_free_rings(priv);
+-		kvfree(priv->tx);
++		tx = priv->tx;
++		spin_lock_bh(&priv->stats_lock);
+ 		priv->tx = NULL;
++		spin_unlock_bh(&priv->stats_lock);
++		kvfree(tx);
+ 	}
+ 	if (priv->rx) {
+ 		for (i = 0; i < priv->rx_cfg.num_queues; i++) {
+@@ -758,8 +775,11 @@ static void gve_free_rings(struct gve_priv *priv)
+ 			gve_remove_napi(priv, ntfy_idx);
+ 		}
+ 		gve_rx_free_rings(priv);
+-		kvfree(priv->rx);
++		rx = priv->rx;
++		spin_lock_bh(&priv->stats_lock);
+ 		priv->rx = NULL;
++		spin_unlock_bh(&priv->stats_lock);
++		kvfree(rx);
+ 	}
+ }
+ 
+@@ -1266,6 +1286,7 @@ void gve_handle_report_stats(struct gve_priv *priv)
+ 	if (!gve_get_report_stats(priv))
+ 		return;
+ 
++	spin_lock_bh(&priv->stats_lock);
+ 	be64_add_cpu(&priv->stats_report->written_count, 1);
+ 	/* tx stats */
+ 	if (priv->tx) {
+@@ -1330,6 +1351,7 @@ void gve_handle_report_stats(struct gve_priv *priv)
+ 			};
+ 		}
+ 	}
++	spin_unlock_bh(&priv->stats_lock);
+ }
+ 
+ static void gve_handle_link_status(struct gve_priv *priv, bool link_status)
+@@ -1626,6 +1648,7 @@ static int gve_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	}
+ 	INIT_WORK(&priv->service_task, gve_service_task);
+ 	INIT_WORK(&priv->stats_report_task, gve_stats_report_task);
++	spin_lock_init(&priv->stats_lock);
+ 	priv->tx_cfg.max_queues = max_tx_queues;
+ 	priv->rx_cfg.max_queues = max_rx_queues;
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
