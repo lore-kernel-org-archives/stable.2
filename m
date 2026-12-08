@@ -1,55 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747593;
-	b=YpGqvnztRPPuei/v5zvmExEAq351YPdEe7aIznnJTup3qyTXoW4JDpMRYTaV361ZIRvw
-	 kEiY6Kak1Mr6pzZQTKIfv8CLaJ3BsXtuaHKYdrTO2jKXsWFlvf75LGpyHw0ZZH+iBWOjq
-	 hpAoUK9hvQ+BDYZXYUmoEW6PhcbhxUeLk7wxRl4kKHhMr6xPl/NlmwPYDuLVOVhJ4ecAs
-	 pLd5VoZuucfL4wAEWjbSDUIuOzr26loU36Hm+pmIVNP84LGesfPpeKdokCpjjqoIwYQls
-	 1LYGykGNh16eYJwTGZe7NGIA+gobps4xb983mnmrRn82PmLV9OtCNTWuMM+nqZ+grrg==
+	t=1796747595;
+	b=o70RNGmdlyyds5x6WhlO2Igab89l9gxRsnrb2u/Mjvn+YrSNuwROScRTSKIwztIHdguy
+	 HXKqr9AKpA6dgfKKZMa87Fq70IczMwLs1QIS3FGg5p7TSqzq2yAcvXDwGjlrKvClo58Ye
+	 rCr19FW5fmRysKHcMrxITEnhiGxqGQsU82ULsN+uajyrMszWz8lqqP6gHn1M7mdqWrkDu
+	 nr3ntxqXwdOIvf/IlTxyPG9X44RxyOpREUCWTgPquAzt9xwt7EHJX5E6u3r34ephNEeKP
+	 dkfl5sJdiY/EZqT1Scc2NlHo5+IAv/Ek/QzNZ5tfTGU+SQwp2ghpRHTJRoBiD7uuaVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747595;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fjSLOlNVvktgHx+upsq/WqEzALfXGpDgPob1lh6YcCg=;
-	b=y2wIsYRBlWrCE3Q5uMgQetAfCxrP72xhKUQ0e4D7mQbVro17BsIRCkOxMG3pEh1LQP93
-	 8B8+U3yjL9mvGMX9OELNpaJBqOrb/+sJ8NOlz7PnM8WBPPof3c9hlXuDlQLRzBAtWb648
-	 Trr06O/OV05KPOfHEBRbZuBWmUyXUA4V8YAIYLFMHHS/LGEM/t5EGYa7NqY2K7+l16jxw
-	 M0MT8haJ31vvU2vDXpxB1yNKBk08aNTG14/XuAo6fZicVA/CVioMYW+xPX6WTEYrBlR7X
-	 Lm2QFdn4B//A2z8DyJ25Tylbv+9KG4FT9XodIbp+Qej8mKP1q2vBETPba2m6cVX2s0Q==
+	bh=RUMA/p5q4uUND/0Ajus8M/xrtDGxYR+Yrt2JSJyhhM4=;
+	b=RIgiEjpI2rM0cJ4Py22mx3jPvWdRN9gDqNb6bXSRQaDZhZcgM2MVunho+Gw5GpZsksvv
+	 9lC+NCJ+My4uJmJWzG0mq5OAGex5txGjKDaIh1wustyvV/FF3DRCs57Y5mv5N2oGn95Ut
+	 dYKNMHrb9qJEeZqYSviT/Cvc3Fnb2JJkxwMmq0dQUqbg1GgvdhfFeEfULOPVYuBE5lRO/
+	 +mU1v1mzOVPGCzgjKpnxcnVGD7nkuCoI4ItPKUcQuc7jI6VLzibeb3XzsrirqDV4Qc0W9
+	 b/pmOOk1B4EHsZvD1o/uC/4zsPhfX/g7t7UNOtPJArzqd7T5HO2TVxpZ2zT5reU8jJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bi9Zxr3v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDk0P2ts;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27AFE606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:33:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B524A606A31D;
+	Tue,  8 Dec 2026 16:33:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bi9Zxr3v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B6C21F00A04;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDk0P2ts
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6101F00936;
 	Tue,  8 Dec 2026 16:33:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747593;
-	bh=fjSLOlNVvktgHx+upsq/WqEzALfXGpDgPob1lh6YcCg=;
+	s=k20260515; t=1796747595;
+	bh=RUMA/p5q4uUND/0Ajus8M/xrtDGxYR+Yrt2JSJyhhM4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bi9Zxr3vm81DtNHry5zc/4pg0JmlPfPTue586uq6v2yQxDnCT6+iJSNROs/lTs+0/
-	 SZtArRC7WYepqUAWiWU7teEOqrk+cqsvhFzVjYZwWKXi8qJLsmUB/9AoJ7HAifpOZe
-	 vPi01hKoOh3Nuk+UfAEwRES1UaziKnBczwy87u/Y0/Fx3aZ/a4Obzcs0krP0Yl7pfZ
-	 JRDjATKIa14zE7zhfumoLDdE64hxo/rC7NlfU/oBIYGW2aUdU0OzxWPhggF7/cKxn2
-	 i2uAU4ixzCoIFXL8ywrru0YxLEGnE/3ALl2h9RrLFKCqMuDHSvfAxRIueTMS6CK0Qj
-	 lYJ34ysLZ3jqA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Daniel Wade <danjwade95@gmail.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] mm/memory: mark unshare copies dirty to fix MADV_FREE data loss
-Date: Tue,  8 Dec 2026 11:33:11 -0500
-Message-ID: <20261208163252.2881224-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120736-tingle-staring-ceeb@gregkh>
-References: <2026120736-tingle-staring-ceeb@gregkh>
+	b=UDk0P2tsWITQEVEpw2E3qvVIwR6XKC0ywfb+zC1gXtJ1MRcuNqt8nZJJBPKSwE5Yo
+	 3b60cnDqAuyASRO4Xdw49sfLL/y8HJ4CA8eSS25OhXlXFzPEHOEmk4bRRkbi1qmhzP
+	 j1XI9ovUKbao84tOl0eFJa/dusEI3xOFda7D6Oh44gDIwP5XACTno31XEhk1ci1Adn
+	 Zx+YDmYmTeeWpM3cT7SS1TU0oHwkKp3lfzATct9PnwQxAyogjCDgByRzOHnSZ0A97e
+	 AHbBjs07DGP+fTu0qewYIJWD/3FTMnRYS3vSHqPGjYX91gon5z/1WLMAgmRERHgCh4
+	 IDdi8h/AKvwLA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
+	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Akash Asthana <akashast@codeaurora.org>,
+	Roja Rani Yarubandi <rojay@codeaurora.org>,
+	linux-i2c@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/9] i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+Date: Tue,  8 Dec 2026 16:31:45 +0000
+Message-ID: <20261208163248.1658285-3-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261208163248.1658285-1-lee@kernel.org>
+References: <20261208163248.1658285-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,54 +74,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Daniel Wade <danjwade95@gmail.com>
+geni_i2c_rx_msg_cleanup() and geni_i2c_tx_msg_cleanup() release
+gi2c->dma_buf without setting it back to NULL.  If a subsequent
+transfer fails geni_se_{rx,tx}_dma_prep() and falls back to FIFO mode,
+gi2c->dma_buf retains the stale pointer from the previous transfer,
+causing the cleanup helper to unprepare and free the buffer a second
+time.
 
-[ Upstream commit e81dfb6df941a84ec004b1eff0a5492ca919d537 ]
+Set gi2c->dma_buf to NULL after releasing it in both cleanup functions.
 
-wp_page_copy() only calls pte_mkdirty() for write faults, so the copy it
-makes for FAULT_FLAG_UNSHARE comes out clean. Nothing marks the folio
-dirty either and there is no swap entry.
-
-Unshare faults come from R/O GUP pins, like process_vm_readv() on a page
-shared with a child. If the process forks after the pin is gone,
-MADV_FREE in one of them marks the folio lazyfree and reclaim frees it.
-The other process then reads zeroes.
-
-Mark the copy's PTE dirty. pte_mkdirty() also sets soft-dirty on x86, so
-take soft-dirty from the old PTE in both directions.
-
-Side effect: smaps and numa_maps count an unshare copy as Private_Dirty
-or Shared_Dirty rather than _Clean.
-
-Fixes: c89357e27f20 ("mm: support GUP-triggered unsharing of anonymous pages")
-Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
+Fixes: 357ee8841d0b ("i2c: qcom-geni: Store DMA mapping data in geni_i2c_dev struct")
+Closes: https://sashiko.dev/#/bug/linux-d60db3da-ca85-40ac-8a6c-62b1d80be7ac
 Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Wade <danjwade95@gmail.com>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261117100622.807-1-danjwade95@gmail.com
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Retained the existing pte_uffd_wp() handling in wp_page_copy() in place of upstream's newer userfaultfd helpers. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- mm/memory.c | 3 +++
- 1 file changed, 3 insertions(+)
 
-diff --git a/mm/memory.c b/mm/memory.c
-index ac6c4130656c8..38020454857fa 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -3776,8 +3776,11 @@ static vm_fault_t wp_page_copy(struct vm_fault *vmf)
- 		entry = folio_mk_pte(new_folio, vma->vm_page_prot);
- 		entry = pte_sw_mkyoung(entry);
- 		if (unlikely(unshare)) {
-+			entry = pte_mkdirty(entry);
- 			if (pte_soft_dirty(vmf->orig_pte))
- 				entry = pte_mksoft_dirty(entry);
-+			else
-+				entry = pte_clear_soft_dirty(entry);
- 			if (pte_uffd_wp(vmf->orig_pte))
- 				entry = pte_mkuffd_wp(entry);
- 		} else {
+v1 => v2:
+ - Rebase onto next-20261207 (no functional change)
+
+ drivers/i2c/busses/i2c-qcom-geni.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/i2c/busses/i2c-qcom-geni.c b/drivers/i2c/busses/i2c-qcom-geni.c
+index 926bc484ead2..6779719bbefa 100644
+--- a/drivers/i2c/busses/i2c-qcom-geni.c
++++ b/drivers/i2c/busses/i2c-qcom-geni.c
+@@ -505,6 +505,7 @@ static void geni_i2c_rx_msg_cleanup(struct geni_i2c_dev *gi2c,
+ 			geni_i2c_rx_fsm_rst(gi2c);
+ 		geni_se_rx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
+ 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
++		gi2c->dma_buf = NULL;
+ 	}
+ }
+ 
+@@ -517,6 +518,7 @@ static void geni_i2c_tx_msg_cleanup(struct geni_i2c_dev *gi2c,
+ 			geni_i2c_tx_fsm_rst(gi2c);
+ 		geni_se_tx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
+ 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
++		gi2c->dma_buf = NULL;
+ 	}
+ }
+ 
 -- 
-2.53.0
+2.56.1.987.g2ec0ab4260-goog
 
