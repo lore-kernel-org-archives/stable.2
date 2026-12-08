@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718643;
-	b=2oUDs0cy8M1BSii4Jz45FfC0pcf7kWxlt3WZlsXdPdX+lnXq/OB8cp9ztVOdbxQikN6F
-	 GMm/bjV0H92qfb2mtlvYqx5guNTuEdp0SfXSL+IaPeM+Ng1AO6zdiokINDDE3cSnnS8tq
-	 fCy9sUSgrcSluEI5piH30zM+ztkZErQfPln8ZOIjb7z08eIb5aQjQK1vwGuMkDId9yxUh
-	 3VFmZz/4+sobVQEEZAlMh0ya9e4yhMuqSYbJWvQ2km5aZVnHNRKIpMoD4xgYBhpEObXy4
-	 pDtgIPGlC5fuFiTNQyZ80VqNCa989qNUSQNr3u0xn6Bua1QCU14rKKBWzxBKQcehOqQ==
+	t=1796718645;
+	b=5BssWMaEpAQbq8g5LrjX9e4+1cBehwvBLPUXi4FcTSZdDDseHLeun9Vb7yjefprM/9wj
+	 F/u/PMX6smK26l+R/cgEFdXulVdn1jlyho5iCm20D1TPG95vd8llUJXU2gNGTRs329S45
+	 jbsWTDnQttneUw6LcpwCO2AW/dXHyeEMArjATfV6qV9DgxyB3WQ8sWk5LwyLSEEAQ3ZEF
+	 3skWNHZmP5DZTbKjXUG1T4SJhCCXnnldnowWW4SPsl+JF2KVL+UpDGVYii7mF4DOnzrdQ
+	 2tArRx53XrQImae3XDcdBBVgoUxzOEeEqJNEeNCH7fNy+qiB9yXtXSx+PVCcUjL0Qvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718645;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NiDCZ0v2HW57+fuH7TkNbuFBuab0hafnNKq60CcHXoE=;
-	b=t847dUr3KJc2SxkHaycgpAPAEVtcTJt69h0+leMLxObGT7yBhf8k0dbjILmsrEC0wain
-	 ndpb1n6bI4wllYDTCh6sBqLUHZHs4qwqJzrOfGsYUizSf8G4aaNgYmWz2SFvH34qX7Rhx
-	 4FklFJT+qExZFmWWljDJs8MHbaMMsgM1UQqoAv8rqp70q1z/Xy8nJDUKC5r2WUmo745HM
-	 UV2t1801UcZgCVtabzoK4oeBbaFOObd93CSgB5ZZppLhO+10FezYVL5BzumM5g494KNGh
-	 iMcs4t3BOiqPxeCCCdJevJjUg/rl8xEYpQon/ssA47y5IwefakljBp66K96hmuXN5ig==
+	bh=6h7DpbX6KOlddiOIC6dx9Qq+GbS45kyYmiij/uOzdV4=;
+	b=cV9OAGI3nMUCtzBPXvQxRrYe1vZTEj7qR3Wcu+Sq1XPoVZ/Oj7GMRsa576IIh9DF8v5a
+	 DcvjFs7MyI+VsPWdpvTUEtmmirRK23u2Pty716T96PBoz97Kp90dvwKTmQGxnkwWYO2V6
+	 DuoUwvcBDxn0yA0/MVRPZRjOr49zxExNtuY+y0giFfftuWM1bXVCVVjryXdROcbSDpG1z
+	 3qc5Lgi6kRzS+7R0Y4RygE2IAZSiv4vj+qycF3khV9KPwQh4G6VfX/uGI7ygC01Skta/l
+	 DWff7vf95fSaC58Cr8+DmNud8aKfBGZzGXywc7d8ntZI9UpU0GSj3jryedJ7GaiXVOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KSDshory;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h0DBV6ZG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD80606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:30:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F597606A330
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:30:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KSDshory
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34A601F00A13;
-	Tue,  8 Dec 2026 08:30:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h0DBV6ZG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A48711F00936;
+	Tue,  8 Dec 2026 08:30:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796718642;
-	bh=NiDCZ0v2HW57+fuH7TkNbuFBuab0hafnNKq60CcHXoE=;
+	s=korg; t=1796718645;
+	bh=6h7DpbX6KOlddiOIC6dx9Qq+GbS45kyYmiij/uOzdV4=;
 	h=Subject:To:Cc:From:Date;
-	b=KSDshoryfm7W20GX/FJgisOiF3q+OGZfv0djgJLvKmvHjEGzddaoo13ehkB/Di1ko
-	 ZbBSmbj15ypNLsLp1eQ+wbikFCRrSgQpDsOV+1jNsC3DCAt2m0ljKV1OmgsY0b5Cfm
-	 fyb4k/MZSe1xNIW2UMH2Wu1VYo7QKhTC9l9WH10Q=
-Subject: FAILED: patch "[PATCH] kbuild: move gcc's -Wconstant-logical-operand to W=2" failed to apply to 6.6-stable tree
+	b=h0DBV6ZGZy03wbrxqKCekb9xwarB52jxY67xO9h8tsE6MJFBEqDgemuM56S/y6JN1
+	 52JM096YbgK+lde/si5UAlIwAR8nZuPnLzDUmoQeRgkIaXs3kCIP+6/QLEoeNasBLh
+	 xWNkq7Rcwo0t2S1p442GFRaB9YWyzWpBF82DuiLo=
+Subject: FAILED: patch "[PATCH] kbuild: move gcc's -Wconstant-logical-operand to W=2" failed to apply to 6.1-stable tree
 To: vineet.gupta@linux.dev,bp@alien8.de,nathan@kernel.org,ndesaulniers@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 17:30:36 +0900
-Message-ID: <2026120836-proofs-spinout-08e9@gregkh>
+Date: Tue, 08 Dec 2026 17:30:37 +0900
+Message-ID: <2026120837-wham-trifocals-a616@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 4d8996081dd19c177c44a83e74715ddf220e3452
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120836-proofs-spinout-08e9@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120837-wham-trifocals-a616@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
