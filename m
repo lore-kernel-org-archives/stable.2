@@ -1,101 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796750105;
-	b=dxNVoiwiMXNyfkeuZLn11Kqf/wcmMcLuwxx/Y8R4tFywfcaPPH/L+jcCb0UN8FpJLVHB
-	 09mtE8A9FT18L7DEQZzVFvx/TuPCESJ5AQTs2AmFYneJyevxdMzJuSJlm6vkk3bGmbBBF
-	 rkc5iAdZGCD9Cnp49Q1oWwzao2yPXNy4b5GnM8AqiK2GcyiMo+bCJgzWF2hsh+e7Y2aZt
-	 pindVtr6tczVVzuOdgfZRY/hY0mCs8xGF2JhGb1Yi0d5c8LMlIp00geHwG4uDvfDfPA+j
-	 AFB+TpAaRKnA/U1xvkljX6hOV6o/dvD+UYy74Hp3OgvAX39QywbaImXyEuZhFLGQLWA==
+	t=1796750219;
+	b=AOzkEsIQtqANLH9UjiTDYCLFQJBjjGsXW6QQE2WI0uJclTRKcw7dvk5Bc+2CvwfD5kUF
+	 BZKqZupdpvFdJaNAetlDzF9TJmkwsut9wtwDeyXygx1vZYU88kuNYxqMiW1qxkHGEr4sL
+	 iXHosG/QZFXVg1aXFyWz24hjUm6VounAf8b/8yynMbf5RlYeCqR4L/dqk9ypT2clmMTD7
+	 043zAypYacmAreExw0cN+Ysm1EW8n5mWsNOsv9vCMMdSHGfvFEq2hQ1KkuUgrz+x1WqKb
+	 oJey/A67IB2w/iMxhfYjLNdDrvgoZyejU3oP/UkEsTq2j0CFdHNRQHt/UKlYKUA/mxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750105;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0omHIplkmefR20wnm/S4k/MUNS4b05iXjS5hU+KMfpA=;
-	b=ArXgOFiGKK7UJ5rAm9tdJJqCy6AVA24w2pUUp3Romllq6wVhQFK4a2HYnYFjD8jNYU3j
-	 UudXS0+a9ukdy1ofmRvz5MXYoupY035MicdUHp7SFwih7UlLP0dwj03w1xL6qJgy6JAF1
-	 KC33IML8q4w2lpydE4eZKfg/qyhNHXIs61WN7vWKhDXp2vVDpJF9TQYw0KnLijR5hTiyH
-	 f78PGWt8CrsWUOsjZeIT23UKRazsdZpu6UxhMzCv19RmCEBnlPPsnaKcJFIMXfLYkov7/
-	 fQktUl2jbmUFkYWu1ptpZi/K9039Iy5NWfbVRkZVS+2/kRTBQ22k9fBgLvAobBNyPRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750219;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=HFidPIsglZnIhfhA8qQ67/mdzJ9WUUWjDvyNXe4992s=;
+	b=N9KPGk6rvejwWVMTM2Uwmrrsm/JsJmONEy64n7Mb0k4H5zrsZQA7c6jwDQcrpLOIvOeP
+	 ypM5rGPkiUDGljpmCbA9V6/EKshea9WbzvL0SyuNR1dDwnYRWhBjZsqvm80Z81CU+iS1L
+	 o3VpJzfGOVtuEt0TstzQszaD9hZBj+lTggmrpU+Xoc5v/ZmWGHaKC/k2wR2VrkHy34anc
+	 rw9PPjLCKphQctS5NwmXffq+ZRPxUw1KOEYP3KQg5UjT7NMlAfwoaO6aYO38yQ8F57QmG
+	 RAAz8JNlCaiBMEs21IacJ8CKM0bXNl7t9e4sKrveVpdJsG4cRH/DHXubDQ4Gs/czDmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ikhqF14O;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PccacwDd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0860606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:15:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0860606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 372A5606A338
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:16:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ikhqF14O
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3282db206d3so275267eec.0
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 09:15:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796750104; x=1797354904; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0omHIplkmefR20wnm/S4k/MUNS4b05iXjS5hU+KMfpA=;
-        b=ikhqF14OqqkxU2JWUmTDtK8v87qfwbu7cOPYSLrDaJEaQnvxEpGChdoGTJNZigJYsZ
-         ZU/ZAsSQ4dtqP+NxPPPhcbcpRS0v1oWrCACM1fsYfRkHRGL2Po3Hu8u2xq1eZaT+cfqR
-         jH811JdHZIjBXxi6U1i9hVcQf+uW6nb5QRo4FA6T/ObdK2VVrCZXk6jYktAbiHNYXGli
-         W99sSNsjw06Y8Rg6BvgxHOwzNRoKQtdy/pcx7MtS/Oy7Bl96RBvrq+XFuKe8qg3MKE9k
-         MjywE76uxleDamNQkfPHVNRHoS/VHIrPV2j/E63hOO6UZALLnOnF8BKV7gSfT3vYvXKk
-         9f1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796750104; x=1797354904;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0omHIplkmefR20wnm/S4k/MUNS4b05iXjS5hU+KMfpA=;
-        b=udl/JZcrFYQJCB5N8YcQz9EjVmJa64RWqhqfg8uC6XQrcThwXPEzALi2Nb7rw4boCJ
-         Px/JwP476TU9TueDErWOXLEfpbjiwZJ/Z3SoNrsJsj7frQxZd04M6i9JWS59fHpmPoFj
-         2i/632X6eH5h+ckkob/fZwW4eqdsK2F7JqudqmIUGfFXpW56fsMv5rqV7EvFS2R6QcNe
-         ROCA3CUIKqWCe08W26r2CFbI3jHIWb4OSKjaHqxU7H5cMJF5NlintdFT1LLNu+HjlHd6
-         KDfLPwiiQQPJdHAj8Zbx0msVYLiTJUzUfzVrjiGNvldnc4wiu5gY2y6z2phERjQz7sS1
-         exxw==
-X-Forwarded-Encrypted: i=1; AL+hErHu3MkvqnJG3qCwYL7Zo04muceQKGnCRSuMdMkyIeaKJA+H8JQNA+6R9pKfmZ807m3PjrWt1BI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCRir7cbtDETsGXMw2L/t/I8iKzgaCQXeDfXGLGuQHomysz9Ok
-	jxYjBJ1TZzhV1KtnnHQwmAeGphSwUD+k71Flg+b8kZkgaUB1nZqf3czm
-X-Gm-Gg: AZFdTZcx9dv3h7TW2pqK6QdVorgCoOETidmSLarUaA9FagalwdgKY2TbYNEGadCFHF/
-	f8qiccUzaS9IoaTv8aEMCINq51ls1AL6puL8Urh/MSsqQD4jtvyRTjne7y4NHL1qOixov/5a7cO
-	zfXn4G551BfqJ8/VW7MhFmncxfJ8y97I0TcAeguZrTBPXaO60XVVSLJKs+IzOcnQ2GtPyN5Aq8s
-	scUcl9swduW41HqIN3U41eoI82S65qLEBBAIw14zu7/QaflE0UUB6n5el7ITPLijAFO51TcYjZh
-	3UIyPbPrSEQYIMnH2v6E4RHnYXNvJ9Gn9TqfV2+g0J+4CAyxMxCJIBf3dWc78H5ZUWkF8mR7Vfa
-	KxDm8x4jniY5Bi3m3sV6YbvEK6bAeeTLPV8KbnnNGkh5cMi6O5G15Qd0XZbyp5SKuYOg5NFpR6Z
-	zK3CeVjBH1H1GlEOn7UmDsmOrCIDxbTAQHZLcGqXuycNXTDJyxTmx8FhsU0ewtap7ZN5QHKg/+g
-	gU8N+Vujl4f0dgkQkBdvIb3DWbcP2VQgdnxP05BCrXVXtE6gFSTQl/Bzi9vODOQTqJTp08kUzys
-	iFMLyEO4vhA0PmL6KxFl6oW0fSu8o70az06jTknNuU0/zmhx4T1Xx7ksKFarDefCU6KYPr1R8L4
-	04g==
-X-Received: by 2002:a05:7301:514a:b0:387:4cfd:2e29 with SMTP id 5a478bee46e88-389bc3a77f2mr147886eec.34.1796750103471;
-        Tue, 08 Dec 2026 09:15:03 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm62276895eec.0.2026.12.08.09.14.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 09:15:02 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Cen Zhang <cenzhang@linux.microsoft.com>,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] net/sched: fix rate estimator use-after-free when clearing NOLOCK
-Date: Tue,  8 Dec 2026 09:12:31 -0800
-Message-ID: <20261208171230.2285426-2-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PccacwDd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD1751F0092B;
+	Tue,  8 Dec 2026 17:16:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796750218;
+	bh=HFidPIsglZnIhfhA8qQ67/mdzJ9WUUWjDvyNXe4992s=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=PccacwDdmjd3Oa1SrnJWVbEcFlTU7NSLaut59Y/nPrYoeBVgkqipyT5pMmweUit6m
+	 VjcA2ANuhKRucAUFOMe5vJbREI2VcOKMRECP2A1AaXTSn/YsYXbKahz3PF2gYSSzvq
+	 QcN+TzdEA2GQxMiuAdN4HBlZnrh8al6J4pO0OgrSLUj8ydGIXO/74K+W7zOACqZHhb
+	 DwcP6BRBXCHxXWsr4Ji88eWKZTVRG6rp0bXl27wjTpeQsNNwJf6+nH8kDG831x4TGd
+	 Bw77vtTKO5hnQ02jj8/zPwhGNKRJFUFUWirHVAVRFeFM9XD918Kkj3J41RIUB16udk
+	 TkTgHsF+Sv+RA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] mm/huge_memory: flush dirty file PMDs before removing rmap
+Date: Tue,  8 Dec 2026 12:16:56 -0500
+Message-ID: <20261208171629.3090828-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120737-ocean-stump-7872@gregkh>
+References: <2026120737-ocean-stump-7872@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,108 +67,180 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-qdisc_create() sets up the TCA_RATE estimator before qdisc_graft() runs.
-When a lockless qdisc with per-CPU stats (such as pfifo_fast) is
-attached under a locked classful parent, gen_new_estimator() saves
-sch->cpu_bstats in est->cpu_bstats and arms est->timer, after which
-qdisc_graft() calls qdisc_clear_nolock() and frees sch->cpu_bstats.
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-Creating the dangling estimator needs CAP_NET_ADMIN in a user/network
-namespace:
+[ Upstream commit c818150bf00b0b42ff02bffc6a2c36d4f0ff7a52 ]
 
-  tc qdisc add dev lo root handle 1: prio
-  tc qdisc add dev lo parent 1:1 estimator 250msec 500msec pfifo_fast
+Unmapping a file PMD can lose concurrent stores when it races with
+writeback. zap_huge_pmd() removes rmap and drops the PMD lock before the
+gather flushes the TLB. Writeback can then clean the folio while another
+thread can still write through a stale writable TLB entry. Those stores
+do not fault and dirty the folio again. Filesystem DAX has the same
+problem with its dirty tags.
 
-est_timer() then reads the freed per-CPU stats on every tick. Because
-per-CPU memory is not KASAN-instrumented, those reads stay silent until
-a freed dynamic per-CPU chunk is reclaimed and unmapped, at which point
-est_timer() faults in softirq context:
+Commit 5df397dec7c4 ("mm: delay page_remove_rmap() until after the TLB
+has been flushed") fixed the same race for PTEs by adding delayed rmap
+removal to the mmu_gather infrastructure. The PMD path still removes
+rmap before flushing.
 
-  BUG: unable to handle page fault for address: ffffe8ffffa5dbc0
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:gnet_stats_add_basic (net/core/gen_stats.c:139 net/core/gen_stats.c:160)
-  Call Trace:
-   <IRQ>
-   est_fetch_counters (net/core/gen_estimator.c:69)
-   est_timer (net/core/gen_estimator.c:83)
-   call_timer_fn (kernel/time/timer.c:1749)
-   __run_timers (kernel/time/timer.c:1800 kernel/time/timer.c:2375)
-   run_timer_softirq (kernel/time/timer.c:2387)
-   handle_softirqs (kernel/softirq.c:669)
-   __irq_exit_rcu (kernel/softirq.c:786)
-   sysvec_apic_timer_interrupt (arch/x86/kernel/apic/apic.c:1062)
-   </IRQ>
-  Kernel panic - not syncing: Fatal exception in interrupt
+Flush the TLB under the PMD lock before removing rmap for dirty file
+PMDs. Skip the early flush at address-space teardown, when no users
+remain, and for mappings without writeback, including shmem and device
+DAX.
 
-Pass the parent qdisc to qdisc_create() and clear NOLOCK right after
-qdisc_alloc(), so gen_new_estimator() sees sch->cpu_bstats as NULL and
-falls back to &sch->bstats. Keep the check in qdisc_graft() for stable
-trees predating commit bc50835e83f6 ("net: sched: Disallow replacing of
-child qdisc from one parent to another").
+Use tlb_can_delay_rmap() to share the PTE path's architecture checks.
+On s390, clearing the entry already handles TLB synchronization, and
+__tlb_remove_page_size() immediately drops the mapping reference, so
+rmap must be removed first. Make the predicate side-effect-free and set
+the gather's delayed_rmap flag when an entry is actually queued for
+delayed rmap removal.
 
-Found with an LLM-assisted code review (also reported earlier by Cen
-Zhang) and reproduced in QEMU on an unmodified kernel. Tested with the
-reproducer in QEMU; tdc selftests were not run.
+Queue the folio before the early flush, while the gather still has a
+valid range. Keep batching references and drain a full batch only after
+dropping the PMD lock. The early flush resets the gather's TLB state,
+so draining the batch does not flush that range again.
 
-Fixes: 8a53e616de29 ("net: sched: when clearing NOLOCK, clear TCQ_F_CPUSTATS, too")
-Reported-by: Cen Zhang (Microsoft) <cenzhang@linux.microsoft.com>
-Link: https://lore.kernel.org/netdev/20261030030453.31928-1-cenzhang@linux.microsoft.com/
+Although writing to files through mmap is generally discouraged,
+unmapping such mappings may become slower: each dirty file PMD now
+requires a TLB flush under the PMD lock. Future work should properly
+extend the delayed-rmap machinery to PMDs and hold the PMD spinlock
+across multiple entries, so their TLB invalidations and rmap removals
+can be batched.
+
+Fixes: 4b4bb46d00b3 ("dax: clear dirty entry tags on cache flush")
 Cc: stable@vger.kernel.org
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Reported-by: Kiryl Shutsemau <kas@kernel.org>
+Closes: https://lore.kernel.org/linux-mm/aoWw_iKEDLjKL2jr@thinkstation/
+Reported-by: Chris Mason <mason@kernel.org>
+Link: https://git.kernel.org/linus/5df397dec7c4c08c23bd14f162f1228836faa4ce
+Suggested-by: Lance Yang <lance.yang@linux.dev>
+Suggested-by: Usama Arif <usama.arif@linux.dev>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Fixes: 2d6692e642e7 ("drm/i915: Start writeback from the shrinker")
+Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Link: https://patch.msgid.link/20261116-dirty_file_pmd-v2-2-571883053174@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Applied the folio-removal changes directly in zap_huge_pmd() because the upstream helper is absent. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-v2:
-  - Pick up Cen Zhang's v1 and credit via Reported-by/Link.
-  - Leave qdisc_clear_nolock() in qdisc_graft() for stable trees and
-    defer removing it to net-next (Jamal).
-  - Note the CAP_NET_ADMIN requirement and add the tc commands to the
-    commit message (Jamal).
+ include/asm-generic/tlb.h | 10 +++-------
+ mm/huge_memory.c          | 23 +++++++++++++++++++++--
+ mm/memory.c               |  2 +-
+ mm/mmu_gather.c           |  2 ++
+ 4 files changed, 27 insertions(+), 10 deletions(-)
 
-v1: https://lore.kernel.org/netdev/20261030030453.31928-1-cenzhang@linux.microsoft.com/
- net/sched/sch_api.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/net/sched/sch_api.c b/net/sched/sch_api.c
-index f36c41224bcc..6e3ecd1782f6 100644
---- a/net/sched/sch_api.c
-+++ b/net/sched/sch_api.c
-@@ -1327,7 +1327,7 @@ static int qdisc_block_indexes_set(struct Qdisc *sch, struct nlattr **tca,
+diff --git a/include/asm-generic/tlb.h b/include/asm-generic/tlb.h
+index 649fae9a486bc..0358316bedfeb 100644
+--- a/include/asm-generic/tlb.h
++++ b/include/asm-generic/tlb.h
+@@ -292,11 +292,7 @@ extern bool __tlb_remove_page_size(struct mmu_gather *tlb, struct page *page,
+ bool __tlb_remove_folio_pages(struct mmu_gather *tlb, struct page *page,
+ 		unsigned int nr_pages, bool delay_rmap);
  
- static struct Qdisc *qdisc_create(struct net_device *dev,
- 				  struct netdev_queue *dev_queue,
--				  u32 parent, u32 handle,
-+				  struct Qdisc *p, u32 parent, u32 handle,
- 				  struct nlattr **tca, int *errp,
- 				  struct netlink_ext_ack *extack)
- {
-@@ -1351,6 +1351,8 @@ static struct Qdisc *qdisc_create(struct net_device *dev,
+-/*
+- * This both sets 'delayed_rmap', and returns true. It would be an inline
+- * function, except we define it before the 'struct mmu_gather'.
+- */
+-#define tlb_delay_rmap(tlb) (((tlb)->delayed_rmap = 1), true)
++#define tlb_can_delay_rmap() (true)
+ extern void tlb_flush_rmaps(struct mmu_gather *tlb, struct vm_area_struct *vma);
+ 
+ #endif
+@@ -306,8 +302,8 @@ extern void tlb_flush_rmaps(struct mmu_gather *tlb, struct vm_area_struct *vma);
+  * delay anything. That is used on S390, which flushes remote
+  * TLBs synchronously.
+  */
+-#ifndef tlb_delay_rmap
+-#define tlb_delay_rmap(tlb) (false)
++#ifndef tlb_can_delay_rmap
++#define tlb_can_delay_rmap() (false)
+ static inline void tlb_flush_rmaps(struct mmu_gather *tlb, struct vm_area_struct *vma) { }
+ #endif
+ 
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 28c65d5309f35..1ec865ad7b52f 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -2351,6 +2351,8 @@ int zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
+ 	} else {
+ 		struct folio *folio = NULL;
+ 		int flush_needed = 1;
++		bool delay_rmap = false;
++		bool force_flush = false;
+ 
+ 		if (pmd_present(orig_pmd)) {
+ 			struct page *page = pmd_page(orig_pmd);
+@@ -2380,13 +2382,28 @@ int zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
+ 			 * Use flush_needed to indicate whether the PMD entry
+ 			 * is present, instead of checking pmd_present() again.
+ 			 */
+-			if (flush_needed && pmd_dirty(orig_pmd))
++			if (flush_needed && pmd_dirty(orig_pmd)) {
+ 				folio_mark_dirty(folio);
++				/*
++				 * Remove rmap after the TLB flush if stale TLB entries
++				 * could still be used to write to a mapping that
++				 * supports writeback.
++				 */
++				if (!tlb->fullmm && vma->vm_file &&
++				    mapping_can_writeback(vma->vm_file->f_mapping))
++					delay_rmap = tlb_can_delay_rmap();
++			}
+ 			if (flush_needed && pmd_young(orig_pmd) &&
+ 			    likely(vma_has_recency(vma)))
+ 				folio_mark_accessed(folio);
+ 		}
+ 
++		if (delay_rmap) {
++			force_flush = __tlb_remove_page_size(tlb, &folio->page,
++							     false, HPAGE_PMD_SIZE);
++			tlb_flush_mmu_tlbonly(tlb);
++		}
++
+ 		/*
+ 		 * Only present folios are rmappable. Remove the rmap after
+ 		 * transferring young+dirty to the folio.
+@@ -2397,7 +2414,9 @@ int zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
+ 		}
+ 
+ 		spin_unlock(ptl);
+-		if (flush_needed)
++		if (force_flush)
++			tlb_flush_mmu(tlb);
++		else if (flush_needed && !delay_rmap)
+ 			tlb_remove_page_size(tlb, &folio->page, HPAGE_PMD_SIZE);
  	}
+ 	return 1;
+diff --git a/mm/memory.c b/mm/memory.c
+index ac6c4130656c8..7df73519cc814 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -1655,7 +1655,7 @@ static __always_inline void zap_present_folio_ptes(struct mmu_gather *tlb,
+ 		ptent = get_and_clear_full_ptes(mm, addr, pte, nr, tlb->fullmm);
+ 		if (pte_dirty(ptent)) {
+ 			folio_mark_dirty(folio);
+-			if (tlb_delay_rmap(tlb)) {
++			if (tlb_can_delay_rmap()) {
+ 				delay_rmap = true;
+ 				*force_flush = true;
+ 			}
+diff --git a/mm/mmu_gather.c b/mm/mmu_gather.c
+index 026553511d4e0..9a225c938d478 100644
+--- a/mm/mmu_gather.c
++++ b/mm/mmu_gather.c
+@@ -168,6 +168,8 @@ static bool __tlb_remove_folio_pages_size(struct mmu_gather *tlb,
+ 	struct mmu_gather_batch *batch;
  
- 	sch->parent = parent;
-+	if (p && (sch->flags & TCQ_F_NOLOCK) && !(p->flags & TCQ_F_NOLOCK))
-+		qdisc_clear_nolock(sch);
+ 	VM_BUG_ON(!tlb->end);
++	if (delay_rmap)
++		tlb->delayed_rmap = 1;
  
- 	if (handle == TC_H_INGRESS) {
- 		if (!(sch->flags & TCQ_F_INGRESS)) {
-@@ -1817,7 +1819,7 @@ static int __tc_modify_qdisc(struct sk_buff *skb, struct nlmsghdr *n,
- create_n_graft2:
- 	if (clid == TC_H_INGRESS) {
- 		if (dev_ingress_queue(dev)) {
--			q = qdisc_create(dev, dev_ingress_queue(dev),
-+			q = qdisc_create(dev, dev_ingress_queue(dev), NULL,
- 					 tcm->tcm_parent, tcm->tcm_parent,
- 					 tca, &err, extack);
- 		} else {
-@@ -1834,7 +1836,7 @@ static int __tc_modify_qdisc(struct sk_buff *skb, struct nlmsghdr *n,
- 		else
- 			dev_queue = netdev_get_tx_queue(dev, 0);
- 
--		q = qdisc_create(dev, dev_queue,
-+		q = qdisc_create(dev, dev_queue, p,
- 				 tcm->tcm_parent, tcm->tcm_handle,
- 				 tca, &err, extack);
- 	}
-
-base-commit: 654084d994427e8c77dad06a906f851b4c1759c3
+ #ifdef CONFIG_MMU_GATHER_PAGE_SIZE
+ 	VM_WARN_ON(tlb->page_size != page_size);
 -- 
-2.56.1
+2.53.0
 
