@@ -1,64 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735410;
-	b=v/9yD2Irl3ABDplA5AR1BxUmmJSskk8290XMK69YxmIzfmV4cbuk3jn1qGXO/5u9wY9H
-	 aJfWqUO/C4uaJLvszrgZhPuZIUSWtFKxDG26E9HgjC1yEqNcbpgmU1thnSBI1lsC/d8k+
-	 eXPs4zAJUSShazB+xdD1qQtE61oRB7USGGbmYc8zOI40xrGaxL/82lgcpaHXOJYIL6n3W
-	 gpRJ0C8zNoF5aucQknXsLKwrXWHEceuPjpRQooBzDY3FQAlh5Pq0tUltY6DUv6pTinEtG
-	 8zBrfziDW7GBntiU26OUO4o3Jyyyaymq8in0qt4+7J2emQMANtGfZDU/x2U0jNKZpTg==
+	t=1796735442;
+	b=Af8k1s4aWWObcVoH69InJGPWwOLd8KdmfWsQcL/bBgNsReDHt4qjTFAArxRIsujvAzEY
+	 GqSODmODEBvvJXvHlW0HZT0FpW7b6ggaWoq8SmT5JkVd2Nh77O/pwqYaHPNnWtu+gyP1n
+	 1ECWvRKeiPlqxcO1hH28NxKmgTv3dplmk7/QJPnV3bvw3BTATOf/dsr9+HBIFKp2Ld5nu
+	 adws3r1luiUxCcWmbLTpz0z3uwPW19OiiqEs1GQzFCky+fh15W5V1skj2bzD9XDgA19iI
+	 hmaSDt9ft1XOmAex+FV8oMh/86b7opQtIR7l6yToZshHjiq0jn3UJ6wfL+K4D9J+PUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735410;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=c6E9wrU9IsuFSRZFhrPaIz3UA0ZVvcRmMS2b9zMcdus=;
-	b=bfT3BCxrTe7ub9fs/kqehpOc72mwAhHTxJaUB1CzLrmWNiD8lzK5qBqTCsbJMWznzuvj
-	 QO0fQD/ZGPMf6jUpNT+hZGG9re/qtnrOU1C4d9ILY5pehrM6Zp+cvt3jZP/gDTQLr2gP/
-	 R3/DLrRt3sInTu2xnnjMtKkdZseSX6iA2FpwyJ99wz1Er8RQlsNKutWbiSZylsl9UUpQ7
-	 QK3Y1STzKm882kTBxMuwy7kMp+FNRgIrYPTCT+5xrTXTUZV7/ysFtcOHPgDujLLbvQYcJ
-	 kWr7+OxTv2B7ibdirhyPJPmlw5s/RBVD1K/HgUW3fNRXfAdf45q/4SyXNEzbO0+IkYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735442;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=JKh7vFET6gO0mfxP0W0S01CQWUecHE9ZcasNOu3Qrqo=;
+	b=cF3ttnF4gdmqJODpSwRy7HqNqulvUZm6I2NWnZRuMj5qrkIatZH3wrTN6/70Se+O2pQt
+	 03GivxEYKB9Xu05yCVc1kOVUU3EpTtkTo+X4q+3kJoKJU04KCPj2WdKUI5uORtH8RQqYv
+	 QB0eRfIU+YlH9RmjSPEy57hLmJ67RdQucD+w3edtZacDuEK5OLdD4BF4zCTj+BSCQm/4q
+	 glwWnd1XNBQQJWLEHGnvpT+OHhl+1ndLRKaR09VEjrO9U0PFBH4aZtfuHFtLGjkZ68Enq
+	 ovhpbjG09T72T94xZPO4FXq+PuYsShVVqzzCOzUXu8nM+10bD9sy5/H1YORR0eCPBZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=oZ9uNbyt;
-	arc=none smtp.remote-ip=117.135.210.9
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.9])
+	dmarc=pass header.from=jaeyeong.cc;
+	spf=pass smtp.mailfrom=jaeyeong.cc;
+	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=ofcnEDxv;
+	arc=none smtp.remote-ip=185.70.43.98
+Received: from mail-4398.protonmail.ch (mail-4398.protonmail.ch [185.70.43.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 241D3606A31D;
-	Tue,  8 Dec 2026 13:10:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 241D3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18365606A31D;
+	Tue,  8 Dec 2026 13:10:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18365606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=oZ9uNbyt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=c6
-	E9wrU9IsuFSRZFhrPaIz3UA0ZVvcRmMS2b9zMcdus=; b=oZ9uNbytorK6CKEoRu
-	808UEThdl800S+H97exmqjkEqPja9ZHr5NjBvhTxA0wogT49SQeiiwwwrBKQDFX0
-	LSIirL7GvYLc8aTsEFHUM7oXfS6vEXQeKvVM2gKQ0e3KqRo3b5nxP+q/NaSnpjfK
-	w8PPRn/Tfv3WPnX1kYIynlmIU=
-Received: from pbo.. (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3n4B4ARhrjSRlEw--.33116S2;
-	Tue, 08 Dec 2026 21:09:15 +0800 (CST)
-From: Zizhen Liu <pointerliu@126.com>
-To: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: linux-hyperv@vger.kernel.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	Zizhen Liu <pointerliu@126.com>
-Subject: [PATCH net] hv_netvsc: fix dma_range use-after-free and SWIOTLB leak
-Date: Tue,  8 Dec 2026 21:08:36 +0800
-Message-Id: <20261208130836.3872274-1-pointerliu@126.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=ofcnEDxv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
+	s=protonmail2; t=1796735434; x=1796994634;
+	bh=JKh7vFET6gO0mfxP0W0S01CQWUecHE9ZcasNOu3Qrqo=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=ofcnEDxvMQd9ttjnBRhEfWA4ELopGKtBh2zMJCwoCvRlloi3yiYbVTfDgT2c+3Fln
+	 TLsOrNb//g6/NtiTSZd+IzxXAWDLyy6Yt5c/7ovJrea+KEf9ZuztGkLwVWfzSpK5Hm
+	 nggttBXrHvEg9Yn09/suDraB1hFewyDfFHs7jZxJY5rKtqQTI+eHExf3FwwYsGFNdn
+	 l+7P+QymsbWwJmMbmKCuJyHJpHtw2Lwmn9vRswD2xjlWja/tmYWXic5ros3ab1EBhH
+	 Crwexv0qkzwoZ9goR9hVwEZRlCX36Yr19UFmff75eWh4fSaZEtBOs5griYKFPubqrT
+	 TzLJDnIiUFURw==
+Date: Tue, 08 Dec 2026 13:10:23 +0000
+To: Steven Rostedt <rostedt@goodmis.org>
+From: Jaeyeong Lee <lee@jaeyeong.cc>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] tracing: Reject filter commands in perf function event filters
+Message-ID: <20261208131013.ftrace-mod-test-lee@jaeyeong.cc>
+In-Reply-To: <20261127130346.2caf63af@gandalf.local.home>
+References: <20261125060411.445-1-lee@jaeyeong.cc> <20261127130346.2caf63af@gandalf.local.home>
+Feedback-ID: 177356447:user:proton
+X-Pm-Message-ID: dc9c6628561042d5b3ef72d922c42b7a8efe3913
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,152 +64,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3n4B4ARhrjSRlEw--.33116S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWr4DAr13trWUWFyUtFWUArb_yoW7Jr47pF
-	4rGayYkrW2ga1kAr1kGa13JF15Ja1Yv3y8uFyrAr92vwn8XF1rtFyjvFyYgFy2kFy8Jwn2
-	qF1DCa1rGFyjyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piwZ27UUUUU=
-X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBqxxAx2sYAXzyOQAA31
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-In an isolated (Confidential Computing) Hyper-V VM, netvsc_dma_map()
-allocates packet->dma_range and maps each page buffer with
-dma_map_single(), while netvsc_dma_unmap() guards on
-`if (!packet->dma_range)` before unmapping and freeing it.
+On Fri, 27 Nov 2026 13:03:46 -0500, Steven Rostedt wrote:
+> Does this work to fix the problem?
 
-Two bugs exist in this path:
+Hi Steve,
 
- - On dma_mapping_error() at page index i > 0, netvsc_dma_map() frees
-   packet->dma_range and returns -ENOMEM without unmapping the already
-   mapped [0 .. i - 1] entries, permanently leaking those SWIOTLB
-   bounce buffer slots. It also leaves a dangling non-NULL pointer in
-   packet->dma_range.
+Thanks. I tested this on v7.4-rc4. It preserves :mod: filtering
+for a loaded module, but it only partially fixes the crash:
 
- - netvsc_dma_unmap() does not clear packet->dma_range after kfree().
-   For RNDIS control requests, get_rndis_request() links the request
-   into dev->req_list before netvsc_send_pkt() is called, and
-   rndis_filter_receive_response() does not unlink it before calling
-   netvsc_dma_unmap(). A duplicate or early host VSP completion for an
-   in-flight req_id therefore re-enters netvsc_dma_unmap() with a
-   dangling packet->dma_range, causing a kmalloc-16 slab use-after-free
-   read, invalid dma_unmap_single(), and double-free:
+- An equality filter with an empty hash and a missing module still
+  crashes in ftrace_set_hash() while dereferencing
+  (*orig_hash)->flags.
+- An equality filter with an existing hash and a missing module now
+  returns -EINVAL without crashing.
+- An inequality filter with a missing module still crashes through
+  ftrace_set_notrace(), since that path does not clear ops->private.
+- Equality and inequality filters for an actually loaded module both
+  continue to work. I tested these with ip_tunnel.ko.
+- Plain equality, inequality, and OR filters continue to work.
 
-    BUG: KASAN: slab-use-after-free in netvsc_dma_unmap+0x1ad/0x210
-    Read of size 4 at addr ffff88800bab1ea8 by task pr/ttyS0/30
-    Call Trace:
-     <IRQ>
-     netvsc_dma_unmap+0x1ad/0x210
-     rndis_filter_receive+0x90a/0x1fd0
-     netvsc_poll+0x9e4/0x2c70
-     __napi_poll+0x9c/0x520
-     net_rx_action+0x87a/0xf60
-    Allocated by task 40:
-     __kmalloc_noprof+0x1b5/0x460
-     netvsc_send_pkt+0xa3d/0x15c0
-     rndis_filter_send_request+0x1bf/0x3b0
-     rndis_filter_set_packet_filter.part.0+0x14e/0x2f0
-    Freed by task 30:
-     kfree+0x121/0x390
-     rndis_filter_receive+0x90a/0x1fd0
-     netvsc_poll+0x9e4/0x2c70
+The first and third cases both hit ftrace_set_hash() with a NULL
+filter hash and fault at address 0x18.
 
-Populate a local dma_range array in netvsc_dma_map(), unwind [0 .. i - 1]
-in reverse order on mapping failure, and assign packet->dma_range only
-after all entries succeed. In netvsc_dma_unmap(), atomically claim and
-clear packet->dma_range via xchg() so repeated or concurrent unmap calls
-cannot operate on a freed pointer.
+Also, perf_ftrace_function_call() uses ops->private as its CPU
+selector, so temporarily replacing it does not seem like the right
+way to distinguish trace-array users.
 
-Both bugs were reproduced in OpenVMM with KASAN using a test-only module
-to force hv_is_isolation_supported() to return true and SWIOTLB fault
-injection (not tested on physical AMD SEV-SNP / Intel TDX hardware).
+Would it make sense to mark the actual trace-array ops with the
+existing FTRACE_OPS_FL_TRACE_ARRAY flag and allow pending-module
+caching only for those ops? Other users could still match functions
+from modules that are already loaded, without changing ops->private.
+The same distinction would then apply to both filter and notrace
+hashes.
 
-Fixes: 846da38de0e8 ("net: netvsc: Add Isolation VM support for netvsc driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zizhen Liu <pointerliu@126.com>
-Assisted-by: deepseek-v4-flash
----
- drivers/net/hyperv/netvsc.c | 34 ++++++++++++++++++++++------------
- 1 file changed, 22 insertions(+), 12 deletions(-)
+I can prepare and test a follow-up patch along those lines.
 
-diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
-index fc6548b16c91..000000000000 100644
---- a/drivers/net/hyperv/netvsc.c
-+++ b/drivers/net/hyperv/netvsc.c
-@@ -1007,20 +1007,22 @@ static void netvsc_copy_to_send_buf(struct netvsc_device *net_device,
- void netvsc_dma_unmap(struct hv_device *hv_dev,
- 		      struct hv_netvsc_packet *packet)
- {
-+	struct hv_dma_range *dma_range;
- 	int i;
- 
- 	if (!hv_is_isolation_supported())
- 		return;
- 
--	if (!packet->dma_range)
-+	dma_range = xchg(&packet->dma_range, NULL);
-+	if (!dma_range)
- 		return;
- 
- 	for (i = 0; i < packet->page_buf_cnt; i++)
--		dma_unmap_single(&hv_dev->device, packet->dma_range[i].dma,
--				 packet->dma_range[i].mapping_size,
-+		dma_unmap_single(&hv_dev->device, dma_range[i].dma,
-+				 dma_range[i].mapping_size,
- 				 DMA_TO_DEVICE);
- 
--	kfree(packet->dma_range);
-+	kfree(dma_range);
- }
- 
- /* netvsc_dma_map - Map swiotlb bounce buffer with data page of
-@@ -1046,15 +1048,15 @@ static int netvsc_dma_map(struct hv_device *hv_dev,
- 			  struct hv_page_buffer *pb)
- {
- 	u32 page_count = packet->page_buf_cnt;
-+	struct hv_dma_range *dma_range;
- 	dma_addr_t dma;
- 	int i;
- 
- 	if (!hv_is_isolation_supported())
- 		return 0;
- 
--	packet->dma_range = kzalloc_objs(*packet->dma_range, page_count,
--					 GFP_ATOMIC);
--	if (!packet->dma_range)
-+	dma_range = kzalloc_objs(*dma_range, page_count, GFP_ATOMIC);
-+	if (!dma_range)
- 		return -ENOMEM;
- 
- 	for (i = 0; i < page_count; i++) {
-@@ -1065,18 +1067,25 @@ static int netvsc_dma_map(struct hv_device *hv_dev,
- 		dma = dma_map_single(&hv_dev->device, src, len,
- 				     DMA_TO_DEVICE);
- 		if (dma_mapping_error(&hv_dev->device, dma)) {
--			kfree(packet->dma_range);
-+			while (--i >= 0)
-+				dma_unmap_single(&hv_dev->device,
-+						 dma_range[i].dma,
-+						 dma_range[i].mapping_size,
-+						 DMA_TO_DEVICE);
-+			kfree(dma_range);
- 			return -ENOMEM;
- 		}
- 
- 		/* pb[].offset and pb[].len are not changed during dma mapping
- 		 * and so not reassign.
- 		 */
--		packet->dma_range[i].dma = dma;
--		packet->dma_range[i].mapping_size = len;
-+		dma_range[i].dma = dma;
-+		dma_range[i].mapping_size = len;
- 		pb[i].pfn = dma >> HV_HYP_PAGE_SHIFT;
- 	}
- 
-+	packet->dma_range = dma_range;
-+
- 	return 0;
- }
- 
--- 
-2.43.0
+Thanks,
+Jaeyeong
 
