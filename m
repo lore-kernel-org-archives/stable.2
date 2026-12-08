@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744085;
-	b=Tu7LflWcUPfLCvs/cHkC1Ik5bk7XpCAOf8DBLTPSUrLeAhXSbvHTOTtCA2ZQ/44pRAlL
-	 LvcpByI1IcgilGRRu4cmXMUgc0/HFSEcbVf8eXcR+Zoo8cMYp6ZzLaSz15iiFx2s4UIR4
-	 +zRBGG3xx7NpFU5bGZ0EBW8YPXaqofNOLaAQqitnVjNPdd4sW0gh58oLU8z9cVaEGLrlF
-	 VJnecaZcFlEKur3WXX/VFRcAOlMadot/j1fBG1JNDrZPoveauYXrHvshM9+ztdQflBhkC
-	 5R8PHFYLloBDYktkfSmUZE+GFy5TOpbcVRd1XYR5kET/R4kEDlOShOGsidqWZLgSX2A==
+	t=1796744088;
+	b=sclLMnujGRC0/CM1mQ+i9qQwuFJbWjznti0Np/f4UqlfM8VuG51CDAhq+AqpeUkuOnLN
+	 MyeIYYtX2nBSF3OOuzSh7flQhII0SBqMYY5ot+xCr+4+dNJzN9VrcEmjMWwscIB2a88xq
+	 xVJaRym2V9fR0cMcQHFzW/PSONZOBDlJMpr5nXcC0cMOrSaqsvdYmEzna0u/kVZlqEqjx
+	 C3kqtahbeh+Ffyl8L0Ju6Zpx/V0NFkrcUSzbVw1tv2TguK5wgkReN57zcOz45mDPXE3or
+	 cpXbCc86DFbd3s2bR1g0GzMz8PKZQBG4uxmmD6AvIbwb+/CV83CmIRaqwHyHIPIUNxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744088;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tdEc/E9VziU1UpdxVfipOMNmYw0bEmdShc/YW0exIvg=;
-	b=IaaLrjix2Q24/GSprBw26OTQpb7KeJBy8dCIfQ0pv/JNcXhdTauI51ENq/5BbptnGjZh
-	 G0sYAF7SCTyA2OnGALm2uGs9GQJWMAsp2/ljfTYAmFUwfJIin4bnHw+D9RGl84NmjIHLB
-	 kxztEZzKChJZeynagy7O3fSHsiNUr5EdP2Kf0Yt9WtTmKii0lWbcv+kCoRNzPhhg1PKh+
-	 qvhDhblmkIm9j9cPCRyYmKbXTrnkJCklfXmLjfwK9Itd77zH6pRv8QHA0VJgR+Pc/FQlb
-	 m0O8tjn6lyvn3CYwe/ZE/eE/SbtjB5EHoorWgmpSwNXbw8felEDCultGsBT1jKualZw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=rgthoc6cnTlPnMutNg8Soowgn7L5UV2OXo8c+/cnaTA=;
+	b=JA2QbCuNjltJvggTlkmv57abGHzS0XSV8Uxt49phegJdH3ZDCD7Cubc/LtBTnCNlWQW5
+	 jzvXttjKrEoYskNXFg21kF7xLoWiB+/x8SnMTPuSHfqkTwZLb1WUDBWkwhlqRHN4Wyogd
+	 Xb88CuWHk6Qzw0V5SUDhzG3zAxJLdVHOXzF1pQQAhcv7e0v5xcIF5pTx26gwzDSo4NvCS
+	 4FiXrhC8yKRww8bk0cs63I5C8Y+6DMr4YCp6k6nN4nKL/zxCmv2GgQeAbrlZep4s/Nnu/
+	 cMjfrUtOiNgiNXAhBjlr8ALwVE/m36jD4nLhInORlQtUYD3cNR9K4P98Iur13nEW0kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWzXo6vm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kF6AP1XL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CF7606A695;
-	Tue,  8 Dec 2026 15:34:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF1F606A6A2
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:34:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWzXo6vm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E00261F00936;
-	Tue,  8 Dec 2026 15:34:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kF6AP1XL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04E121F00936;
+	Tue,  8 Dec 2026 15:34:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744085;
-	bh=tdEc/E9VziU1UpdxVfipOMNmYw0bEmdShc/YW0exIvg=;
+	s=k20260515; t=1796744087;
+	bh=rgthoc6cnTlPnMutNg8Soowgn7L5UV2OXo8c+/cnaTA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YWzXo6vmPenfrbUb50jdjeaSZrBYTErEPQAjDy0K/TanZPOl4tSuY0QOPFtQGHCnK
-	 4hq+nEy3YypSTCkQM7uqk7tDvAW5J6g0Uytj5Mvu/pXh4t9E4AhzL8dMit2e0ATH9c
-	 DcyXbQjcVoAeZXWv0Ha8uFGVX+CuE/jbYJmKyPkBpMPrA+cTUZw9HDA42iYPi7AXt+
-	 sYRt569AMvxi99KIROnZvjEXOkECGOsLEzsKHsavkOu5kKXXpcZ9nOrI3GBkxkn6hP
-	 OqxgwlM7IbpYxLOWudtllJJK2PzudJgl4v/jC9MC/JamLYVbOOhBViCrzYNv2gpPu4
-	 0jSvMxQi/X9SQ==
-From: Chuck Lever <cel@kernel.org>
-To: Jeff Layton <jlayton@kernel.org>,
-	Jiwoong Wi <dwdnlzj@gmail.com>
-Cc: NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>,
-	linux-nfs@vger.kernel.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	bobtobabz@gmail.com
-Subject: Re: [PATCH] SUNRPC: discard RPCSEC_GSS reply placeholders on RPC errors
-Date: Tue,  8 Dec 2026 10:34:40 -0500
-Message-ID: <179674407394.346311.10687998210364736115.b4-ty@b4>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261208065251.39230-1-dwdnlzj@gmail.com>
-References: <20261208065251.39230-1-dwdnlzj@gmail.com>
+	b=kF6AP1XLDx7PhkraV2Svn0OuYduF6fwoWsyP7i1kJaklvr+8Ot6gU7vWZVzJLeQsW
+	 BBS/bA/hvuY6g/WmvKT02JIwehaF6CDIsD/VYoFg1NV8hKz0Hu+mZOwgqCp36R9GW9
+	 doWn6CgWUfqPAHJNNP3/dTjWOpPjoLvsp+ItEf3ZbIl237ciy5EQn76s7/J2crw2ce
+	 75JccndQ7valpGOlNeBR9xUJkxx4F6IXFtKDa8Ay6q/UHaCt0fwU+OX8SmSGQ9Hb4A
+	 mvfnVgsb/GpoQeJmOe5SahCZClBm+Kgphr8JP2Nw7FefN93I0EDJADcT3KNrqQfRZz
+	 oUFCRMiXKIa3g==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] tcp: fix shift-out-of-bounds in SYN-ACK retransmit timers
+Date: Tue,  8 Dec 2026 10:34:45 -0500
+Message-ID: <20261208153429.2619510-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120733-jovial-reunion-2f12@gregkh>
+References: <2026120733-jovial-reunion-2f12@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,24 +60,163 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Tue, 08 Dec 2026 15:52:51 +0900, Jiwoong Wi wrote:
-> RPCSEC_GSS DATA replies using integrity or privacy reserve two words
-> after accept_stat for the wrapped body length and sequence number. On
-> an accepted RPC error, svcauth_gss_prepare_to_wrap() skips wrapping,
-> but those words remain in the reply. A client with a valid GSS context
-> can receive eight bytes of stale reply-page data after the error.
-> Moving accept_stat into the authentication methods removed the old GSS
-> truncation, and the later rejection fix put early errors on this path.
-> 
-> [...]
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-Applied to nfsd-testing, thanks!
+[ Upstream commit 9f2264b0730ab53993fa67460597824edae708bf ]
 
-[1/1] SUNRPC: discard RPCSEC_GSS reply placeholders on RPC errors
-      commit: d775a0697a0c72e5cec42c0de4054a8b2e65b9e7
+req->num_timeout counts the SYN-ACK timeouts of a request and is used as
+a shift amount:
 
---
-Chuck Lever <cel@kernel.org>
+	/* tcp_reqsk_timeout() */
+	u64 timeout = (u64)req->timeout << req->num_timeout;
+	/* tcp_fastopen_synack_timer() */
+	req->timeout << req->num_timeout
+
+Once it climbs past the width of the shifted type the shift is UB. Seen
+with tcp_synack_retries=255 and a peer that never completes the
+handshake:
+
+  UBSAN: shift-out-of-bounds in ./include/net/tcp.h:917:34
+  shift exponent 64 is too large for 64-bit type 'long long unsigned int'
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0xc1/0xf0
+   dump_stack+0x10/0x20
+   __ubsan_handle_shift_out_of_bounds+0x1d1/0x390
+   reqsk_timer_handler.cold+0x1c/0x5d
+   call_timer_fn+0x17d/0x510
+   __run_timers+0x662/0xab0
+   run_timer_softirq+0xdf/0x260
+   handle_softirqs+0x204/0x9b0
+   __irq_exit_rcu+0x13c/0x220
+   irq_exit_rcu+0xe/0x20
+   sysvec_apic_timer_interrupt+0x40/0xd0
+   asm_sysvec_apic_timer_interrupt+0x1b/0x20
+
+The sysctl is not needed: TCP_SYNCNT=127 on the listener gets there
+too, and the TFO shift is 32-bit, so it is UB from num_timeout 32.
+
+The value can also wrap to 0 before the shift count is out of range,
+which arms a zero-length timer. E.g. with HZ=1000 and req->timeout ==
+1000, (u64)1000 << 61 and (u32)1000 << 29 are both 0.
+
+num_timeout is a 7-bit field. Once a retransmit limit is above 127 the
+"num_timeout >= limit" check can never be true, the request is never
+expired by that limit, and after the field wraps to 0
+reqsk_timer_handler() decrements queue->young again on the next expiry.
+
+ - split tcp_reqsk_timeout() into tcp_reqsk_timeout_sk() and cap the
+   shift at 32 there, same as inet_csk_rto_backoff() in the next patch.
+   req->timeout << 32 is already above tcp_rto_max(), so the clamped
+   result does not change.
+ - cap max_retries / max_syn_ack_retries at MAX_TCP_SYNCNT (127), the
+   largest value the field can hold. The sysctl range is left alone:
+   narrowing it would make setups that write 128..255 fail with
+   -EINVAL, and the caps are needed anyway for TCP_DEFER_ACCEPT and the
+   TFO "+ 1". 128..255 now act as 127.
+ - cap the TCP_DEFER_ACCEPT conversion in secs_to_retrans() at 127 too;
+   larger values kept an acked request from ever expiring. getsockopt()
+   now reports at most 14527 instead of 29887 seconds.
+ - route the TFO path through the same helper.
+ - document that tcp_synack_retries values above 127 act as 127.
+
+Found by checking sysctl ranges against their users. Reproduced in a VM
+with UBSAN: tcp_synack_retries=255 and tcp_rto_max_ms=1000 on the
+server, and an iptables rule dropping the final ACK of the handshake.
+The splat shows up after about 64 seconds, and is gone with this patch.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: e6c022a4fa2d ("tcp: better retrans tracking for defer-accept")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261120040447.195446-1-jiayuan.chen@linux.dev
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Reused reqsk_timeout() with TCP_RTO_MAX in place of tcp_reqsk_timeout() with a per-socket maximum. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ Documentation/networking/ip-sysctl.rst | 2 +-
+ include/net/inet_connection_sock.h     | 3 ++-
+ net/ipv4/inet_connection_sock.c        | 1 +
+ net/ipv4/tcp.c                         | 2 +-
+ net/ipv4/tcp_timer.c                   | 3 ++-
+ 5 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
+index bc41d23a3376a..a247467642f58 100644
+--- a/Documentation/networking/ip-sysctl.rst
++++ b/Documentation/networking/ip-sysctl.rst
+@@ -785,7 +785,7 @@ tcp_stdurg - BOOLEAN
+ 
+ tcp_synack_retries - INTEGER
+ 	Number of times SYNACKs for a passive TCP connection attempt will
+-	be retransmitted. Should not be higher than 255. Default value
++	be retransmitted. Values above 127 are treated as 127. Default value
+ 	is 5, which corresponds to 31seconds till the last retransmission
+ 	with the current initial RTO of 1second. With this the final timeout
+ 	for a passive TCP connection will happen after 63seconds.
+diff --git a/include/net/inet_connection_sock.h b/include/net/inet_connection_sock.h
+index ee7ba8d3dbe5f..96b3ef1337bc2 100644
+--- a/include/net/inet_connection_sock.h
++++ b/include/net/inet_connection_sock.h
+@@ -302,7 +302,8 @@ void inet_csk_reqsk_queue_drop_and_put(struct sock *sk, struct request_sock *req
+ static inline unsigned long
+ reqsk_timeout(struct request_sock *req, unsigned long max_timeout)
+ {
+-	u64 timeout = (u64)req->timeout << req->num_timeout;
++	/* timeout << 32 is already above TCP_RTO_MAX. */
++	u64 timeout = (u64)req->timeout << min_t(u8, req->num_timeout, 32);
+ 
+ 	return (unsigned long)min_t(u64, timeout, max_timeout);
+ }
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index 102f7b9a0ebf3..2ed58a9b8a8ba 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1138,6 +1138,7 @@ static void reqsk_timer_handler(struct timer_list *t)
+ 	net = sock_net(sk_listener);
+ 	max_syn_ack_retries = READ_ONCE(icsk->icsk_syn_retries) ? :
+ 		READ_ONCE(net->ipv4.sysctl_tcp_synack_retries);
++	max_syn_ack_retries = min_t(int, max_syn_ack_retries, MAX_TCP_SYNCNT);
+ 	/* Normally all the openreqs are young and become mature
+ 	 * (i.e. converted to established socket) for first timeout.
+ 	 * If synack was not acknowledged for 1 second, it means
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 1ea63d3c6ad15..03956dc0a7b95 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -371,7 +371,7 @@ static u8 secs_to_retrans(int seconds, int timeout, int rto_max)
+ 		int period = timeout;
+ 
+ 		res = 1;
+-		while (seconds > period && res < 255) {
++		while (seconds > period && res < MAX_TCP_SYNCNT) {
+ 			res++;
+ 			timeout <<= 1;
+ 			if (timeout > rto_max)
+diff --git a/net/ipv4/tcp_timer.c b/net/ipv4/tcp_timer.c
+index 375b9b9807398..3ea0fa210d2c3 100644
+--- a/net/ipv4/tcp_timer.c
++++ b/net/ipv4/tcp_timer.c
+@@ -457,6 +457,7 @@ static void tcp_fastopen_synack_timer(struct sock *sk, struct request_sock *req)
+ 	 */
+ 	max_retries = READ_ONCE(icsk->icsk_syn_retries) ? :
+ 		READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_synack_retries) + 1;
++	max_retries = min_t(int, max_retries, MAX_TCP_SYNCNT);
+ 
+ 	if (req->num_timeout >= max_retries) {
+ 		tcp_write_err(sk);
+@@ -476,7 +477,7 @@ static void tcp_fastopen_synack_timer(struct sock *sk, struct request_sock *req)
+ 	if (!tp->retrans_stamp)
+ 		tp->retrans_stamp = tcp_time_stamp_ts(tp);
+ 	inet_csk_reset_xmit_timer(sk, ICSK_TIME_RETRANS,
+-			  req->timeout << req->num_timeout, TCP_RTO_MAX);
++				  reqsk_timeout(req, TCP_RTO_MAX), TCP_RTO_MAX);
+ }
+ 
+ static bool tcp_rtx_probe0_timed_out(const struct sock *sk,
+-- 
+2.53.0
+
