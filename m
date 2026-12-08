@@ -1,91 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796710920;
-	b=mg80ZMQnr4z0znn/lGbOuXKAc5LbkPkww/eMJJi9zHrh5GW+RumOvJySK2IkvnGoabuy
-	 JuZIrbK7iByxzHlRKwg13pdYM5VW6DkbpUNIUDQjO0num5bsi2dbDFCrOuoxLnJdVlqmK
-	 hcd2zEukTdQT7h/uPmIShQeIBk0jHOMkbhwmpPKKrvHWIik4tEQ0bfrBl+Zevd32bsUIe
-	 PMmpDwSITzRLsmaMU0JIXXGv5U5mVJoej2U2jPI+YRvSSBSANTAgpQD0TMpCsrr5Ml0sP
-	 qbr9ZAWtIymLEM6mxaQMZs2GuEhuY2p0joJvr+g90HYuoYrYlOqqYbsFAzCI0h/TMpw==
+	t=1796711259;
+	b=nHJ95m+1xehiBJETFujHFcCgEntS8bymXQ4kE150YjGAeh25egjjrbUJPQFkK6KQfb2T
+	 X3vg3/JU4gUaG1CnW01E5NvpPMVRBj6ZtoWLmdRrqaMuUas7SUgN79PBg3cGwgV74692r
+	 qZRBy/bY/4xLz0I+nAvogmKCTZsTK91iXEx0nc1pdVuXWzV8kdHmrXiffHT+DI7jdkHj3
+	 ZiPm2qihX8oT9pjE3bzDSsGhZaT+wOgnKAqzDg0OSUJtK896lckPTX6adZa3McWYukv1r
+	 F4DGOxt+tmoUp8OoxTw6uWX06SIpu3ENwNc44kr9I7qBjUr41c3S5bKzYqJDK1eu3DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710920;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=t0+KmCCe759rd6l3yFYgm9wPeDXpjTKB+gI7xdJ00/c=;
-	b=ODmY7NyCgW5t84640eFYlHjskBGIACgPd8yluMOAuaTar1qBSWoMgkx4YQe8K0SpL9yD
-	 a1/TKuWnhqZQepVUGqmICR7cvwCDmxbQGfCwioutHT90furacZvHjomgkWR35X2qFiAUV
-	 AitA9ivSbTzF8ygaygdm9xazxtIaLYqUY10SLCemHvwz71LyTP3XVR3fD+H/khksPPg4P
-	 +lGB+wN6p0nlakTgBDcfb69QY1iSu3861/X/Gvgur4F2TaBn+fiYYQbD6P2ly15sEMggO
-	 8jOfgchef/csop+woufe68JMO4GfgW7NHUihFCfZOLdSWKbVAKcd6T28VcFu2IwoOTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711259;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=hBnrn6ZvDfCN2hQACNBGzYcobDFoiAehADnH9uCDR04=;
+	b=NosOKxfbNiWmXDn5WefvYz1kZt0XnveGUV+gw9MGHESak+ihpeO/2wYrbWsFDY5ITjgx
+	 +z3MFARGrPJBJ0OH7CN4c8nCkgi0Iprt9g+ywLqgsQzaIwKDUhs6p9yQfjqsNQkNoz6pv
+	 JjE8ueEkIuKIJ+dStG74DO0QQWov6qw9l4SOscxg/DftGBq6EcH+pn42y+DFnWacuMEHW
+	 q2IfaSN7D2YPEnfS8MFHKyI7XeW93xBzMC8rwV+U3ZiOdiet82DnTlJQN1z4nIOH5x8PF
+	 N85xEgV/jGJTG6OUluHKJxPu1ChtGk6kA+SlUP5gxl0MZYXmGoM4iwzjTbnMOosLtFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Pitzkj3t;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=E2WuPzjY;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC99606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 06:21:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CC99606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EA2606A33A
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 06:27:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9EA2606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Pitzkj3t
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso39259875e9.3
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 22:21:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796710918; x=1797315718; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t0+KmCCe759rd6l3yFYgm9wPeDXpjTKB+gI7xdJ00/c=;
-        b=Pitzkj3tOXVkuHhOMD6vovOFRXb2JsMviW3K+qMZJjztfpxfNvadsmTlqWnGzSCA67
-         y6rfX8DTVwzQXfS4bcLYlfXEFiYPsKe22oMEfe0w0G0I4NNxZk0u2kTaRkMnqi45J5N4
-         u57OEcJR4LSTT3tUVMEQ2P9USo1GYKqcDYkECIyLJOfqTk3e44x1C/iua1Kxzryjs9hV
-         UDA1gYZGyRIQVr6x2cI66/giRboXIYKFhDiPv3WqbwNb5fKYXXela5pC/zcGVNnOdBSV
-         /X2m7vZtpQZ5SEsGVeFGDS6DeVENOzbU94JuaT7JsFrq47j4+qOKZyhozf3rnCkCoF7C
-         t7ZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796710918; x=1797315718;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=t0+KmCCe759rd6l3yFYgm9wPeDXpjTKB+gI7xdJ00/c=;
-        b=U5AYMSf0DLYdfESArPF/ns3kXLtU8iCkgAUViPCKPVNtnlA//v82Z22qyXYZoMFoef
-         /JM6JWnN/UG+m0dSQ7/TqkegLIF6v4cellUG0yArR5eYLN4d8bk7k8bTIfvOl2KXPGWT
-         VpEIG0t2kyqo1Xd3Hw1TbkCM3h8TEFkmkW9lsZZEMIY2YqQKawb/zmdm52sK1S+EII0b
-         OVPGu1NWH6VUC4tzxQDqu5rh8rX5vQ4ZR3KZKVinS9Rp+belldUEtxElNB2SnJRy+n9m
-         oO+6gnuBTrGgpb1Tl51rSW9dUjLgmLVQ1xyP/WjSiZOJ4BY9Rakgnicai17CFFVMPXxs
-         o6Iw==
-X-Gm-Message-State: APuU4Z+XRxiJhc473/Ij7KdO8wxsUQ8TuAuwu+NImP6E+sxbJ5HRaLzx
-	MFgDC6hN8Tn5vp/R4tJTEvg7dODIfIG2qDpfjN6ROucLCUQZGbkpBsEHpwIf99okx2tOGeJ5S0F
-	I6ewhf+A=
-X-Gm-Gg: AZFdTZfGDWMSRg4Mb8rKr5rVHTbWqX3+MseBuK6td1MkUENYEt4EdA8HPCYf/o9wzDX
-	+AzeXXde1h80MIyDdOouFW0o+Co0VmGuKae+aKi2Sgix7YTrykdJkNBEfGF3QEjoSJD36Uo4xGJ
-	/I5KAKq61nUqT26WKkiopBmH+0pL568Le+IHO+65OCDQYjSPQZEm57G0nYZJPV4UL/kPX5N9rcG
-	FqSo0SQNYQFTmv5wzNeFvcjlqxYb1dvXE5+ZzRrLowO/zVsAijhnuHiJMbw1A//3CHBrr2NCk2R
-	3ik0FZ9gKeKvczg6kpaiAC4cFUscFm+s8E98WeqFrmVP3u2A70jrb7uUD5ecCQQ6Zw9ERQXwYMR
-	xNF9FawKr9BtsQywTIEMFS6pCXf1a8YzDJ+QTXeRbiCWsjNuvXTn1F/hEoR4EixL0stmL3bE7re
-	EcKxG+5eanrmpkuPM/dN33SiTm8FqbUPLx3RYQQEmnBGywYRZRLWkMlJ8ev/F9CWqX6vxruCsPc
-	MMcIXIepTV+LYu54e9vHom6jXu4fXKEmd9g3OPW0adpZiwtuX76gwX8p3zp7QbIqgfMQ5JZ/iwC
-	p14GuHzS22kNCmLcrSyZ0VOFPYtZkppqwcFHT+ibGrF4WYG7AwV9vux70sm+lTvhHGMjylLjJHJ
-	L4i1cTN2vx1m5v9zEjVsPLg==
-X-Received: by 2002:a05:600c:314a:b0:4b7:6aac:7406 with SMTP id 5b1f17b1804b1-4bbeb6ecd1emr245938975e9.3.1796710918028;
-        Mon, 07 Dec 2026 22:21:58 -0800 (PST)
-Received: from localhost (114-140-72-247.adsl.fetnet.net. [114.140.72.247])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm52718268eec.11.2026.12.07.22.21.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 22:21:57 -0800 (PST)
-From: Shung-Hsi Yu <shung-hsi.yu@suse.com>
-To: stable@vger.kernel.org
-Cc: Shung-Hsi Yu <shung-hsi.yu@suse.com>,
-	Mahe Tardy <mahe.tardy@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>
-Subject: [PATCH stable 6.12] selftests/bpf: add cgroup skb direct packet access test
-Date: Tue,  8 Dec 2026 14:21:46 +0800
-Message-ID: <20261208062148.63971-1-shung-hsi.yu@suse.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=E2WuPzjY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=hB
+	nrn6ZvDfCN2hQACNBGzYcobDFoiAehADnH9uCDR04=; b=E2WuPzjY97voSueU3O
+	w+goSTYw1ygn7hjuc+3jLuZKrSwPhZ8PDpUPkPQ1h2a/SiLds8yJSMBz+rvRn0Ye
+	1lt/ZrfLhLd94cPT7iojyOwBpI2T3QhBdhSXAN7hLK3vd7L5OpvUp9wS8XXPLkzB
+	QU8vgwBsszZIZ2h8xFi7HPdwE=
+Received: from ubuntu.. (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDnD+YQoxdrR7QANQ--.22904S4;
+	Tue, 08 Dec 2026 14:26:34 +0800 (CST)
+From: Ma Ke <make_ruc2021@163.com>
+To: nm@ti.com,
+	ssantosh@kernel.org,
+	linux@armlinux.org.uk,
+	khilman@linaro.org
+Cc: linux-arm-kernel@lists.infradead.org,
+	akpm@linux-foundation.org,
+	Ma Ke <make_ruc2021@163.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ARM: keystone: Fix device_node reference leak in keystone_pm_runtime_init()
+Date: Tue,  8 Dec 2026 14:26:23 +0800
+Message-ID: <20261208062623.4105976-1-make_ruc2021@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,92 +65,41 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnD+YQoxdrR7QANQ--.22904S4
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Jr4Dtw17KF4rAryDAw1fZwb_yoWDurX_J3
+	4xGws3Ww1rJFWvqF48J343W3srXw1UuF43tr42vay293yrJr13XrnFkrWkArW7WrW2krW5
+	AF4DAr1Yywn09jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRuUDJ3UUUUU==
+X-CM-SenderInfo: 5pdnvshuxfjiisr6il2tof0z/xtbC0xqPmmsXoxpTYQAA3r
 
-From: Mahe Tardy <mahe.tardy@gmail.com>
+of_find_matching_node() returns the node with its ref incremented.
+keystone_pm_runtime_init() uses the node only as an existence check
+and never releases it, so the reference is leaked once at boot. The
+file contains no of_node_put() at all.
 
-Commmit 9aef3aaa7059c4dd0cc875107e05bb3198a7fc33 upstream.
+Release the reference once the check has been made.
 
-This verifies that programs of BPF_PROG_TYPE_CGROUP_SKB can access
-skb->data_end with direct packet access when being run with
-BPF_PROG_TEST_RUN.
+Found by code review.
 
-Signed-off-by: Mahe Tardy <mahe.tardy@gmail.com>
-Link: https://lore.kernel.org/r/20241125152603.375898-2-mahe.tardy@gmail.com
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Stable-dep-of: 5add3a4ad1a3 ("selftests/bpf: add verification for BPF_PROG_QUERY attr size boundaries")
-Signed-off-by: Shung-Hsi Yu <shung-hsi.yu@suse.com>
+Fixes: 8620d2c536dc ("ARM: keystone: fix PM domain initcall to be keystone only")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ma Ke <make_ruc2021@163.com>
 ---
-6.12.y's selftests/bpf build has been broken since v6.12.110, because
-bpf_attr_size.c (2a4f2e2216da) includes
-cgroup_skb_direct_packet_access.skel.h, and that file is added with this
-commit.
+ arch/arm/mach-keystone/keystone.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-This additionally requires commit 37074dd2b851 ("bpf: fix cgroup_skb
-prog test run direct packet access"), which is included since v6.12.119.
----
- .../cgroup_skb_direct_packet_access.c         | 28 +++++++++++++++++++
- .../progs/cgroup_skb_direct_packet_access.c   | 15 ++++++++++
- 2 files changed, 43 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/cgroup_skb_direct_packet_access.c
- create mode 100644 tools/testing/selftests/bpf/progs/cgroup_skb_direct_packet_access.c
-
-diff --git a/tools/testing/selftests/bpf/prog_tests/cgroup_skb_direct_packet_access.c b/tools/testing/selftests/bpf/prog_tests/cgroup_skb_direct_packet_access.c
-new file mode 100644
-index 000000000000..e1a90c10db8c
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/cgroup_skb_direct_packet_access.c
-@@ -0,0 +1,28 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include <test_progs.h>
-+#include "cgroup_skb_direct_packet_access.skel.h"
-+
-+void test_cgroup_skb_prog_run_direct_packet_access(void)
-+{
-+	int err;
-+	struct cgroup_skb_direct_packet_access *skel;
-+	char test_skb[64] = {};
-+
-+	LIBBPF_OPTS(bpf_test_run_opts, topts,
-+		.data_in = test_skb,
-+		.data_size_in = sizeof(test_skb),
-+	);
-+
-+	skel = cgroup_skb_direct_packet_access__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "cgroup_skb_direct_packet_access__open_and_load"))
-+		return;
-+
-+	err = bpf_prog_test_run_opts(bpf_program__fd(skel->progs.direct_packet_access), &topts);
-+	ASSERT_OK(err, "bpf_prog_test_run_opts err");
-+	ASSERT_EQ(topts.retval, 1, "retval");
-+
-+	ASSERT_NEQ(skel->bss->data_end, 0, "data_end");
-+
-+	cgroup_skb_direct_packet_access__destroy(skel);
-+}
-diff --git a/tools/testing/selftests/bpf/progs/cgroup_skb_direct_packet_access.c b/tools/testing/selftests/bpf/progs/cgroup_skb_direct_packet_access.c
-new file mode 100644
-index 000000000000..e32b07d802bb
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/cgroup_skb_direct_packet_access.c
-@@ -0,0 +1,15 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+
-+__u32 data_end;
-+
-+SEC("cgroup_skb/ingress")
-+int direct_packet_access(struct __sk_buff *skb)
-+{
-+	data_end = skb->data_end;
-+	return 1;
-+}
-+
-+char _license[] SEC("license") = "GPL";
-
-base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
+diff --git a/arch/arm/mach-keystone/keystone.c b/arch/arm/mach-keystone/keystone.c
+index f63671a3024c..a7064d17adc8 100644
+--- a/arch/arm/mach-keystone/keystone.c
++++ b/arch/arm/mach-keystone/keystone.c
+@@ -58,6 +58,7 @@ static int __init keystone_pm_runtime_init(void)
+ 	np = of_find_matching_node(NULL, of_keystone_table);
+ 	if (!np)
+ 		return 0;
++	of_node_put(np);
+ 
+ 	pm_clk_add_notifier(&platform_bus_type, &platform_domain_notifier);
+ 
 -- 
-2.56.1
+2.43.0
 
