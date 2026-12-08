@@ -1,62 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731064;
-	b=ZH19qxr/7UyVcAZwmE2Gvd8ljbJpzDAdCIr9gsD4RKxYFQQT2yubZV+kEUkpufdmh7Mf
-	 7+sqKiQMUTmHVMRlQAgyXW+ZyI82IbzglifjM61i2Xxi6Yu2y6ZhEIGRwjP4pkBXr+KjM
-	 GUiglzZGnHUeZN/qTLgFqz+7YK0YyJJM6aeHUgyiU3P8AY0JyjEGO9h8IFElml3Qyxa4Z
-	 ccI0xZE9sDVJiHulnVIta6WYkqkbZCDCg4bwkO2J/EbPcbPmD4HDo/Sh6ENUQlXY9ZFnv
-	 cV2P9NEJ9Xc+KnySaowpAEScjJJ2b+k5Qi59QNPx8D2IptfNY0aTqsavFnMvSYo6IGg==
+	t=1796731071;
+	b=pLdTNmJv1WrF1IaCj8md8A1DO+jhCU8D7RcZ607EcvKWb4pb8RRE/tI68L2N9qWMwx1k
+	 62l0ZbJ6aoSJFWfa3yZHPsO66Mo0YA/YOKywphDeP/Uf5fZDxU82YHy0Tql61yV/rOiP5
+	 U+q2Ziv2xhlRORUe/ue+Udogaen9uTOZxFivXJcfraaEbRzl48DbjCgWoDyiDvDWyTjjn
+	 +tkQVWxnt8T15pw2FxqXfkUokGovKAnujlxqrKai9YGccu7V3PPz/jwM9uOzPqBHfCbsx
+	 U4gM/wyIQKHrMTzL9LuwASVbmV1GbdMPJ/I/mZcSNNOw9nahd3R3XW+0rb2CK5oepYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731064;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tpIW2fsIQrJYrdmf1/ykZeI3OV0Qq69h00XIylVh2VY=;
-	b=g/8O75/o6SXagBA5dnAHrMCf2WboF4a3+FdKc1AOkET5Odx9R0mY99BaN1SW9WFY7shN
-	 fks+svJqQXNtv5U/NAMjIjp9pYsXQy9oAsG22ZfcuJYXGz7g/B2NKcgxBNBhGc/xoWL6Z
-	 cu3Epov/6nUenSDy8uBRHKwi3wkrnIedDJm6hGON+lgCKpjW2QxkiMEXtjSjQqdYXoEv/
-	 U1vpMUOnNUjaf+8g4I/EDSFsWTheMwMSCm5b04Xw6X/zx8dMl9qXqst52R7S1yDgX8P36
-	 vDuxLIv3ZOIjcZN/EoiaxS35xfnYgsd8pO6rSnqR5PlFhGYBot1bRTwSUdIk9JAoGgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731071;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=A99VvgeANA9ehdaE2WVmyABb9aJLCjUqj5KY8ouE1kI=;
+	b=F4OQI64gT8EYewoKU6bIJyCA26Y36WgZjScqStsqnxFNmKjJ8VOEcxDpfRPdqGspmNpm
+	 kJr9LOgvkkPWxlpM7Q8LCb/u0QfAVI8DyOu3yydpQ/qVU5Th1eLDkNI/J8K4kFn3su2s5
+	 haTWxUtMLJiwjdzckhorvZlB7ACi65Fx7cZYdo/StxhXLyLJh1r/pThGaBf9RjACyyvmq
+	 7h3z9lOtX1pAUY3B5L1+taWCTt8UZIOiA5m8uKRSRdms8kltTtnTW3UWhS25UTpL29B5L
+	 dvHfP1SeJLVP+HuzDw2pF4YSesNz0PwD3Xa4v8KxXTfSdBewcK6SJ+V9dh/M3g1MN9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjtDtFSM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=DuNg3r6I;
+	arc=none smtp.remote-ip=183.62.165.209
+Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E874606A31D;
-	Tue,  8 Dec 2026 11:57:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB66F606A68E;
+	Tue,  8 Dec 2026 11:57:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB66F606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjtDtFSM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C16B1F00936;
-	Tue,  8 Dec 2026 11:57:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731063;
-	bh=tpIW2fsIQrJYrdmf1/ykZeI3OV0Qq69h00XIylVh2VY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DjtDtFSMBnqOJi1gy7tz2a7Ok0pD5aKe7+yiLlB3VmmqAJD7qqDtuh9UjLYzjjF49
-	 hgPKi/v3SgMlGnS5SggvtfH8gK+09j5W7w87EEOipVX0/fg3egU4sr0mDIcvM+KwZ4
-	 HuVSukWoodY3o7vi0veniqcyL/Jr5W4s+0izau2mu9VdZuYEKrGdND0QY9SG4kkZib
-	 5OlHXS083lerz2S5vqeHTLU8thjmGbsWQpZisxWI2IJ/E3h3ptUV/MI236gvnc8Ngj
-	 kB+jGRiYqNG6oaspJ3v9tsnL3ZUOsBvKJ86N/iQAoqykkPsbYrEKpdU3blYHzHV8St
-	 Ru85s3AxBRL4w==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Ohad Ben-Cohen <ohad@bencohen.org>,
-	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
-	Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 8/8] Bluetooth: hci_qca: Cancel memdump work items in qca_close()
-Date: Tue,  8 Dec 2026 11:55:59 +0000
-Message-ID: <20261208115641.3436920-9-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261208115641.3436920-1-lee@kernel.org>
-References: <20261208115641.3436920-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=DuNg3r6I
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jkHXP2HbFz5B7RM;
+	Tue, 08 Dec 2026 19:57:41 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1796731061;
+	bh=cTd7t14ynBxcmSvxudZ+2OKn76m4F7omp6v342TovMA=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=DuNg3r6IwXpCIfr4SW1vzxG/DOCmU0aTWOFECBTB8LYcOzbo2P9PgSJTc+7+BFSle
+	 sm4Midvk6OQa81zy1OmX0KF6SfMbzB9HGapMki8Qr63Q9Bukr7CprHrFmV70f5SDGm
+	 6rPXqqCUarlvyl4f3XRIr/oD8vPXQu7KTeDwAMLihMCqlFgLKIqtybq7yFqCdK3xHU
+	 eZh0GrL51LVxq6ufjaq94BgrJwKunM5Am0LKWAA2qWZFRtbZjaUGiBHUNv9vjnyX07
+	 uKM1299Uy8GBPeWebeay4FKFACpnH9k9psu6Zl95axdVTU8YDjSHDKy46hGc8pndHB
+	 9qjvQWBoYz7iQ==
+Received: from xaxapp02.zte.com.cn ([10.88.97.241])
+	by mse-fl1.zte.com.cn with SMTP id 6B8BvaQ3033601;
+	Tue, 8 Dec 2026 19:57:36 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp04[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Tue, 8 Dec 2026 19:57:39 +0800 (CST)
+X-Zmail-TransId: 2afb6b17f0b30ad-2be92
+X-Mailer: Zmail v1.0
+Message-ID: <20261208195739799JhnUEUoZOFLzraxTpSQ7O@zte.com.cn>
+In-Reply-To: <20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn>
+References: 20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn
+Date: Tue, 8 Dec 2026 19:57:39 +0800 (CST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,44 +72,80 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <dsterba@suse.com>, <linux-btrfs@vger.kernel.org>
+Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>, <neelx@suse.com>
+Subject: =?UTF-8?B?W1BBVENIIDEvNF0gYnRyZnM6IGRlZnJhZzogc2V0IHRoZSBjb21wcmVzc2lvbiBpbmNvbXBhdCBmbGFncyB3aXRoIGEgY29tcHJlc3Npb24gbGV2ZWw=?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6B8BvaQ3033601
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Tue, 08 Dec 2026 19:57:41 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B17F0B5.000/4jkHXP2HbFz5B7RM
 
-qca->ctrl_memdump_timeout is a delayed_work queued on qca->workqueue
-whose pending timer (MEMDUMP_TIMEOUT) is not cancelled by
-destroy_workqueue(qca->workqueue).  If the timer fires after qca_close()
-destroys the workqueue and frees qca, it attempts to queue work onto a
-freed workqueue and triggers a use-after-free.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-Cancel ctrl_memdump_evt first (so qca_controller_memdump() cannot re-arm
-the timeout) and then cancel_delayed_work_sync(&qca->ctrl_memdump_timeout)
-before destroying qca->workqueue and freeing qca.
+BTRFS_IOC_DEFRAG_RANGE takes a compression type and a compression level
+(commit fc5c0c582587 ("btrfs: defrag: extend ioctl to accept compression
+levels")).  Both are stored in the same 32-bit union member of struct
+btrfs_ioctl_defrag_range_args, with the level in the second byte.
 
-Fixes: 7c2c3e63e1e9 ("Bluetooth: hci_qca: Bug fixes while collecting controller memory dump")
-Closes: https://sashiko.dev/#/bug/linux-b888e444-3309-4faa-8310-4c2228c7ee3b
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+btrfs_defrag_file() decodes them into the local compress_type and
+compress_level and uses those for the rewrite, but the code that sets
+the incompat feature after a successful defrag still compares
+range->compress_type against BTRFS_COMPRESS_LZO and
+BTRFS_COMPRESS_ZSTD.  With a level the union value is type | level << 8,
+so the comparison never matches and btrfs_set_fs_incompat() is not
+called.
+
+A filesystem can then contain ZSTD compressed extents without
+BTRFS_FEATURE_INCOMPAT_COMPRESS_ZSTD, for example after "btrfs
+filesystem defrag -c zstd:9" on a filesystem that was not mounted with a
+compression option.  The superblock feature set no longer describes the
+extents, which user space (dump-super, sysfs features) and non-Linux
+btrfs readers rely on.
+
+Compare the decoded compress_type, as the rest of the function does.
+
+Fixes: fc5c0c582587 ("btrfs: defrag: extend ioctl to accept compression levels")
+Cc: stable@vger.kernel.org # 6.15+
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
+Tested on QEMU x86_64 (TCG, 1 GiB, 2 vCPU, panic=-1) with a 512 MiB
+btrfs image created by mkfs.btrfs 5.4.1.  A static PID 1 init mounts it
+without compression options, writes a fragmented 1 MiB file and defrags
+it with BTRFS_IOC_DEFRAG_RANGE using COMPRESS | COMPRESS_LEVEL, type
+ZSTD, level 9, then verifies the data, counts FIEMAP_EXTENT_ENCODED
+extents and reads the incompat flags with BTRFS_IOC_GET_FEATURES:
 
-v1 => v2:
- - Rebase onto next-20261207 (no functional change)
+  base:  fiemap_encoded=8  incompat=0x161 (no COMPRESS_ZSTD)
+  fixed: fiemap_encoded=8  incompat=0x171 (COMPRESS_ZSTD set)
 
- drivers/bluetooth/hci_qca.c | 2 ++
- 1 file changed, 2 insertions(+)
+Both runs compressed the file into 8 extents and read the data back
+unchanged, but only the fixed kernel set the flag (kernel log:
+"setting incompat feature flag for COMPRESS_ZSTD (0x10)").  Both used a
+fresh image and produced no kernel warning or crash.
 
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index 08a3498e712c..492db07b967b 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -735,6 +735,8 @@ static int qca_close(struct hci_uart *hu)
- 	 */
- 	timer_shutdown_sync(&qca->tx_idle_timer);
- 	timer_shutdown_sync(&qca->wake_retrans_timer);
-+	cancel_work_sync(&qca->ctrl_memdump_evt);
-+	cancel_delayed_work_sync(&qca->ctrl_memdump_timeout);
- 	destroy_workqueue(qca->workqueue);
- 	qca->hu = NULL;
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+ fs/btrfs/defrag.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
+diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
+index c6482aefa2a5..6de6571dc346 100644
+--- a/fs/btrfs/defrag.c
++++ b/fs/btrfs/defrag.c
+@@ -1490,9 +1490,9 @@ int btrfs_defrag_file(struct btrfs_inode *inode, struct file_ra_state *ra,
+ 				     &inode->runtime_flags))
+ 				filemap_flush(inode->vfs_inode.i_mapping);
+ 		}
+-		if (range->compress_type == BTRFS_COMPRESS_LZO)
++		if (compress_type == BTRFS_COMPRESS_LZO)
+ 			btrfs_set_fs_incompat(fs_info, COMPRESS_LZO);
+-		else if (range->compress_type == BTRFS_COMPRESS_ZSTD)
++		else if (compress_type == BTRFS_COMPRESS_ZSTD)
+ 			btrfs_set_fs_incompat(fs_info, COMPRESS_ZSTD);
+ 		ret = sectors_defragged;
+ 	}
