@@ -1,68 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796710379;
-	b=SnQcTTcI+3FyEUo3BgRyqLUsrdGkE+S6CYceP2WtkLf69Twg5VT2HlRlbWwvD8Bu2NTS
-	 U1wFLVtaL3HO3ssy34IAkeaKWdSAfzjyRMqCmiW2gvu9sy43zoorREKH6gncf3aHvdZ9X
-	 xoh7uedPxnFDjF4fqEDP8qTGz4VYC4R5vrqpTdW6k/VO1MMwskBIhLLMkJaVSM+gtWZs4
-	 h10OfMSDGJY6qi1IEM2Y/Q1bVjo1H60+N4rmTDYOEgjpaUjBWi+PAuMag3vzp6W4zm8JB
-	 DDZF9bSucAxNZQ56jCDuOr5wdIM1Oo8U8GZ1WQqEOsNnF3ccKyKLN0u7AoJGQq7aHSQ==
+	t=1796710468;
+	b=ouWn1g0/S7QtqBFe2dDz3SyyrKlahKWWiQEYFWc+db2749z4EAzTaP5LN3o0e9Ge/UoJ
+	 uz7ZPKn9kcvi9FX6AhNheN8vLxYv4bN3fIFcVeXzAbMTniVB2WK61wqubVZIrtXxlfyMp
+	 uuzQQ2U/4Uw6EfiZ+K9z4vUMGthEQWigY74qs9oY/kDwC6tIA5vRJAAYxDLfOu28bPK5U
+	 6SYKZkH8voMCvOK3hE6kEonnoehILVONtqp6fAt369pQ0pV7Cr4Cf5+wHV6whh3sJN85z
+	 KpOIN9ucB/UMgTann2V+QnHNuv+youh/J0sJhi+7HOVSwF7HztfvFhZx8ipKcGeaM3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710379;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8qfCOlFGY2JYc/ReuFiOUB/GM3a7nvykI/TpXb5tIZQ=;
-	b=khi0S5gsFsVgvntFzaYHazPFeM9si9YU0lAD/uXdewRqleY6wXPKnMhNZRbz8iP2g/k2
-	 eSMahr0VQrN5Woe2si4WDSUNuZG33XlnOuK3dlZotzJVRLCkPVmZEANQ1+2dGNCMBdgbq
-	 xBjSBGjZgwrdRf42+s8aIlNpwvTTyc76JE0rQyQiG6FWpqtEpkyED2aY93mtIQSR3Kovm
-	 hcVIIN7OJ0+WioqGVos1DbTishkdJ4ECDKqmaL4V4w5okJ3vxVdx9if9eKupAVoxFm48W
-	 dbutz8kpg8FWN9Azr4DkrKOarShWID5E9JQrlEIeFr8PvtyM3rRdm05oJ+qSqjW5gYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710468;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=ATqZCmq2VVS5yL4T3R5DtVVDuACwmtGyG5lX1oE2LJU=;
+	b=RzF0eV6Gbvbcv/tib7LoA2mJX33A5d+pkhQf2qTUUPTNu+RhFmH31vZPG2vKlreLdOU8
+	 sYMRyC613sj1dZXstJgumHA+pErYO12yj0OEytIuR4G43YkcuyoC7bOqMwxoZnrc2rRl/
+	 AYOrwq5XK35/+YdPR6DV+lNWnZWeLFz7dzWHdhhfWcO/oxBI6cR+6qSUcQw5V254DQ/tx
+	 5kDfA7J0grBqYzEGtGLkLvswun5rsbiwXMAAUUhErWxV03FxFoKEyg1nyZaNuNlYfKFMO
+	 Vz9NDOnpY3bjc+70n+9+kTcRZCalaWxPYqn8FuAXEqhvUnRmf2DwKaemUVLPYk+C3yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SayZBZn8;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DC716606A31D;
-	Tue,  8 Dec 2026 06:12:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC716606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ACQjzMRb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59FCD606A31D;
+	Tue,  8 Dec 2026 06:14:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SayZBZn8
-Received: by linux.microsoft.com (Postfix, from userid 1134)
-	id 61B0420B717A; Mon,  7 Dec 2026 22:12:56 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 61B0420B717A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796710376;
-	bh=8qfCOlFGY2JYc/ReuFiOUB/GM3a7nvykI/TpXb5tIZQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=SayZBZn8wkfxxo2EbHxWhM8HuI52cdT0wSPc/putwflYhpN93TT3NdqsEPqibpJUP
-	 7R3ayYyNYBBOWrDvRIPG+J8cRvdLbiRdGPGX4XWz7YEd66NPGDvkNWUjCbFeZtQuxw
-	 xOzLzsdr2b0S/U+QNvzblmx295fWexiy2PMlDQ4c=
-From: Shradha Gupta <shradhagupta@linux.microsoft.com>
-To: "K . Y . Srinivasan" <kys@microsoft.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Long Li <longli@microsoft.com>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <martin.petersen@oracle.com>
-Cc: Shradha Gupta <shradhagupta@linux.microsoft.com>,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	stable@vger.kernel.org,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Subject: [PATCH 2/2] Drivers: hv: vmbus: Reject oversized packets and cap storvsc transfers
-Date: Mon,  7 Dec 2026 22:12:51 -0800
-Message-ID: <20261208061254.755309-1-shradhagupta@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261208061221.755016-1-shradhagupta@linux.microsoft.com>
-References: <20261208061221.755016-1-shradhagupta@linux.microsoft.com>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ACQjzMRb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5DA21F00936;
+	Tue,  8 Dec 2026 06:14:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796710467;
+	bh=ATqZCmq2VVS5yL4T3R5DtVVDuACwmtGyG5lX1oE2LJU=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=ACQjzMRbnv9jl/2T+BWa1rKekCB3ckpWjfBRjH2lcbJdqGm2XNOMqiFQQaSb8xSjR
+	 2PExRdFgRgMwW4InUfZnDzLsk1MplXyM50PmJJd8n9sUzGQ8mB0XKlDGMl752u5vNQ
+	 uCzbTTYkExOGpbNlaLAFQrVDcV8yCxl+AF73YwFM=
+Date: Mon, 07 Dec 2026 22:14:27 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,osalvador@suse.de,
+	nao.horiguchi@gmail.com,muchun.song@linux.dev,hillf.zj@alibaba-inc.com,
+	david@kernel.org,lihongfu@kylinos.cn,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261208-for-fallocate-v1-1-171b44e94598@kylinos.cn>
+References: <20261208-for-fallocate-v1-1-171b44e94598@kylinos.cn>
+Subject: + hugetlbfs-dont-update-i_size-and-ctime-when-fallocate-is-interrupted.patch added to mm-unstable branch
+Message-Id: <20261208061427.B5DA21F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,162 +53,78 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-A VMBus packet descriptor stores the packet length in 8-byte units in a
-16-bit field, limiting a packet to 524280 bytes.
-vmbus_sendpacket_getid() and vmbus_sendpacket_mpb_desc() check neither
-the u32 length calculation nor this limit, so an oversized packet is
-written to the ring with a truncated length.
 
-storvsc can build such packets. Since commit 1d3e0980782f ("scsi:
-storvsc: Correct reporting of Hyper-V I/O size limits"), max_sectors
-follows the host's max_transfer_bytes, and each request carries one PFN
-per Hyper-V page in a single packet. A host limit of about 256 MiB or
-more therefore allows packets that do not fit. The derived sg_tablesize,
-unchecked since commit be0cf6ca301c ("scsi: storvsc: Set the tablesize
-based on the information given by the host"), can also overflow its
-16-bit field.
+The patch titled
+     Subject: hugetlbfs: don't update i_size and ctime when fallocate() is interrupted
+has been added to the -mm mm-unstable branch.  Its filename is
+     hugetlbfs-dont-update-i_size-and-ctime-when-fallocate-is-interrupted.patch
 
-Add VMBUS_MAX_PACKET_LEN and return -EINVAL from both send functions
-when the packet length overflows or exceeds it. Cap max_xfer_bytes in
-storvsc_probe() so that a request, including one extra PFN for a buffer
-that does not start on a page boundary, always fits in a packet. This
-also keeps sg_tablesize in range.
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/hugetlbfs-dont-update-i_size-and-ctime-when-fallocate-is-interrupted.patch
 
-Both changes are in one patch because storvsc does not complete a
-request whose send fails with -EINVAL; the VMBus check alone would leave
-such a request hanging.
+This patch will later appear in the mm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-The cap is about 256 MiB, far above what current hosts advertise.
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
 
-Fixes: be0cf6ca301c ("scsi: storvsc: Set the tablesize based on the information given by the host")
-Fixes: 1d3e0980782f ("scsi: storvsc: Correct reporting of Hyper-V I/O size limits")
-Cc: stable@vger.kernel.org
-Reviewed-by: Naman Jain <namjain@linux.microsoft.com>
-Co-developed-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
----
- drivers/hv/channel.c       | 28 ++++++++++++++++++++++++----
- drivers/scsi/storvsc_drv.c | 13 +++++++++++++
- include/linux/hyperv.h     |  6 ++++++
- 3 files changed, 43 insertions(+), 4 deletions(-)
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
 
-diff --git a/drivers/hv/channel.c b/drivers/hv/channel.c
-index 6821f225248b..762e2a07342b 100644
---- a/drivers/hv/channel.c
-+++ b/drivers/hv/channel.c
-@@ -19,6 +19,7 @@
- #include <linux/interrupt.h>
- #include <linux/set_memory.h>
- #include <linux/export.h>
-+#include <linux/overflow.h>
- #include <asm/page.h>
- #include <asm/mshyperv.h>
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
+
+------------------------------------------------------
+From: Hongfu Li <lihongfu@kylinos.cn>
+Subject: hugetlbfs: don't update i_size and ctime when fallocate() is interrupted
+Date: Tue, 08 Dec 2026 12:43:05 +0800
+
+hugetlbfs_fallocate() returns -EINTR when a signal arrives, but it only
+breaks out of the allocation loop: the post-loop metadata update still
+runs, so i_size is grown to offset + len and ctime is bumped even though
+that part of the range was never allocated.  Faulting in the unbacked
+range afterwards can fail with SIGBUS under memory pressure while the file
+claims to be allocated.
+
+Take the error path instead, leaving the metadata update to the case where
+the loop ran to completion.
+
+Link: https://patch.msgid.link/20261208-for-fallocate-v1-1-171b44e94598@kylinos.cn
+Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
+Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Hillf Danton <hillf.zj@alibaba-inc.com>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: <stable@vger.kernel.org>
+
+ fs/hugetlbfs/inode.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+--- a/fs/hugetlbfs/inode.c~hugetlbfs-dont-update-i_size-and-ctime-when-fallocate-is-interrupted
++++ a/fs/hugetlbfs/inode.c
+@@ -784,7 +784,7 @@ static long hugetlbfs_fallocate(struct f
+ 		 */
+ 		if (signal_pending(current)) {
+ 			error = -EINTR;
+-			break;
++			goto out;
+ 		}
  
-@@ -1026,6 +1027,18 @@ void vmbus_close(struct vmbus_channel *channel)
- }
- EXPORT_SYMBOL_GPL(vmbus_close);
- 
-+static int vmbus_calc_packetlen(u32 hdr_len, u32 data_len, u32 *packetlen,
-+				u32 *packetlen_aligned)
-+{
-+	if (check_add_overflow(hdr_len, data_len, packetlen) ||
-+	    *packetlen > VMBUS_MAX_PACKET_LEN)
-+		return -EINVAL;
-+
-+	/* The limit is 8-byte aligned, so rounding up stays within it. */
-+	*packetlen_aligned = ALIGN(*packetlen, sizeof(u64));
-+	return 0;
-+}
-+
- /**
-  * vmbus_sendpacket_getid() - Send the specified buffer on the given channel
-  * @channel: Pointer to vmbus_channel structure
-@@ -1048,12 +1061,16 @@ int vmbus_sendpacket_getid(struct vmbus_channel *channel, void *buffer,
- 			   enum vmbus_packet_type type, u32 flags)
- {
- 	struct vmpacket_descriptor desc;
--	u32 packetlen = sizeof(struct vmpacket_descriptor) + bufferlen;
--	u32 packetlen_aligned = ALIGN(packetlen, sizeof(u64));
-+	u32 packetlen, packetlen_aligned;
- 	struct kvec bufferlist[3];
- 	u64 aligned_data = 0;
- 	int num_vecs = ((bufferlen != 0) ? 3 : 1);
-+	int ret;
- 
-+	ret = vmbus_calc_packetlen(sizeof(desc), bufferlen, &packetlen,
-+				   &packetlen_aligned);
-+	if (ret)
-+		return ret;
- 
- 	/* Setup the descriptor */
- 	desc.type = type; /* VmbusPacketTypeDataInBand; */
-@@ -1113,9 +1130,12 @@ int vmbus_sendpacket_mpb_desc(struct vmbus_channel *channel,
- 	u32 packetlen_aligned;
- 	struct kvec bufferlist[3];
- 	u64 aligned_data = 0;
-+	int ret;
- 
--	packetlen = desc_size + bufferlen;
--	packetlen_aligned = ALIGN(packetlen, sizeof(u64));
-+	ret = vmbus_calc_packetlen(desc_size, bufferlen, &packetlen,
-+				   &packetlen_aligned);
-+	if (ret)
-+		return ret;
- 
- 	/* Setup the descriptor */
- 	desc->type = VM_PKT_DATA_USING_GPA_DIRECT;
-diff --git a/drivers/scsi/storvsc_drv.c b/drivers/scsi/storvsc_drv.c
-index 58b6ae96d03f..3ee526788f7a 100644
---- a/drivers/scsi/storvsc_drv.c
-+++ b/drivers/scsi/storvsc_drv.c
-@@ -390,6 +390,18 @@ static void storvsc_on_channel_callback(void *context);
- #define STORVSC_MAX_PKT_SIZE (sizeof(struct vmpacket_descriptor) +\
- 			      sizeof(struct vstor_packet))
- 
-+/*
-+ * Each I/O request is sent as a single VMBus packet that holds the PFN
-+ * array and a vstor_packet. Bound the transfer size so that the length
-+ * of that packet does not exceed VMBUS_MAX_PACKET_LEN, allowing one
-+ * extra PFN for a buffer that does not start on a page boundary.
-+ */
-+#define STORVSC_MAX_PFN_COUNT ((VMBUS_MAX_PACKET_LEN -			\
-+				sizeof(struct vmbus_packet_mpb_array) -	\
-+				sizeof(struct vstor_packet)) / sizeof(u64))
-+#define STORVSC_MAX_XFER_SIZE ((u32)((STORVSC_MAX_PFN_COUNT - 1) *	\
-+				     HV_HYP_PAGE_SIZE))
-+
- struct storvsc_cmd_request {
- 	struct scsi_cmnd *cmd;
- 
-@@ -2063,6 +2075,7 @@ static int storvsc_probe(struct hv_device *device,
- 	 * protecting it from any weird value.
- 	 */
- 	max_xfer_bytes = round_down(stor_device->max_transfer_bytes, HV_HYP_PAGE_SIZE);
-+	max_xfer_bytes = min(max_xfer_bytes, STORVSC_MAX_XFER_SIZE);
- 	if (is_fc)
- 		max_xfer_bytes = min(max_xfer_bytes, STORVSC_FC_MAX_XFER_SIZE);
- 
-diff --git a/include/linux/hyperv.h b/include/linux/hyperv.h
-index a2b484679eb4..714f43c36703 100644
---- a/include/linux/hyperv.h
-+++ b/include/linux/hyperv.h
-@@ -362,6 +362,12 @@ struct vmpacket_descriptor {
- 	u64 trans_id;
- } __packed;
- 
-+/*
-+ * len8 holds the total packet length in 8-byte units, which bounds the
-+ * size of a packet that can be sent on a VMBus channel.
-+ */
-+#define VMBUS_MAX_PACKET_LEN	((u32)U16_MAX << 3)
-+
- struct vmpacket_header {
- 	u32 prev_pkt_start_offset;
- 	struct vmpacket_descriptor descriptor;
--- 
-2.43.0
+ 		/* addr is the offset within the file (zero based) */
+_
+
+Patches currently in -mm which might be from lihongfu@kylinos.cn are
+
+mm-hugetlb-charge-hugetlb-cgroup-and-memcg-in-alloc_hugetlb_folio_reserve.patch
+selftests-mm-mlock2-tests-fix-fclosenull-in-is_vmflag_set.patch
+selftests-mm-protection_keys-use-_exit-in-aarch64-ptrace-tracee.patch
+mm-hugetlb-fix-nr_hugetlb-accounting-for-kept-surplus-folios.patch
+hugetlbfs-dont-update-i_size-and-ctime-when-fallocate-is-interrupted.patch
 
