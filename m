@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796698214;
-	b=dcwyP9wF0Hj1p5/FpfnUZQfexF4589jX7DXLGVfJ8wwWf0A02MfhiVGPaDliNeRXIbOG
-	 Bcbk6ktCZHr/tn6w5jsOnc92ZjxFQ5EfHowLLlV2tthi7Z6OaWvYCKpCP4aIyDoj4Rx4j
-	 JTGS2dc+Q7kn4O2jjK5amzq2NCUtHd4Tyw362eXQNHbwkTqkfx0S5aZd0EoxYJ8XATiEn
-	 AbMlRJp9gs8Gi6YsZo4RQZFk3UyzO21VbWX2Ab8wUp/RG+AXlp0n0jGcEdP+ZdBgJN335
-	 /jq0HfS769hPaysQzjsn9O4vNS9gzfACmd8p5Wz5ka41b6sjxKUH3mxK47SEQqUSztA==
+	t=1796698220;
+	b=Q6X0BewK0LsBNxDtvC8gWBWkUgkbXLf4UgnYBGX7ygXRKmwgvAB75IV03bzh8KK4YLmF
+	 TT6n5PdU+CZzsIVoyrXc7fInmQxV9E27pr6GFffVregOIey6IkO9LDMJAC5FS6nkMl0ax
+	 KWrERmw6U8DmJgbjIdO6T88mlzn3THQk6S3/UGTR4W60gA0oHgkm6wM58jsZD8Sa9vWm+
+	 YZAJ1QgyNYRYoQmd26BT7n2GvPlBMGF/rCLtUaLPYVjhBgnvnDjMDKX4rVAaqchvdpVX/
+	 yJEdDcUfa+MbFsq4/A+52yW6qjQ2OjDRrDGt8wUWOPMStb65eYUEQSdz0Dlqk40MWxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796698214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698220;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=Z8ydsZ35MsGqHj1y8Tq1BTun1yVs1SJgBC4vidsJlko=;
-	b=w0drh2Xe0FWi7xMx3e/+jLXgWq5C3lNx45B9fnU6QCOxsiqLDARgdROWgvpNXrnghV9q
-	 VfcsiO84FQc0/BrXjgqeYeaPK9llD2E1xVdVrYkAlsd85qlQ5sVm9CFSA6nLNlzdiU+Dx
-	 V9/KA3URIZHxfrZv6FENctm+AJiJV92pf8USarOlgJ1OVcPondlyeOh9aunAymUrD7sDW
-	 hYF/WUoRtr9Iz6jTUZ5WZG26uVsJ/aDCCwcttD7wKXtKFrBj8CTTyxpLmBBX19uOYuZRB
-	 ylDmriulOHrq96GFTxSxmIlVeTuHtyrT6CQKyV9riuMxD3G2wPDACwt85RHFjNCvqGA==
+	bh=GOxeUowDQr8iAKkkzPYwqWuWyeSYrXqaqjQZ5mvoRHI=;
+	b=SPaCpTjfLfuGYFncL37/qmht6WD2GxzPwTm+WDGCD6zUhkumyikv4tSYSenRKwVHntKZ
+	 I0XHMUgtkCbHVIMrgHqXsh5CgEErfO2jdQrX7mekoO03kU70TJRHml02iJIU8u85dc/lT
+	 lmNvcNfB8gHY+5p8jlwUbCn0VZdekT+4tMVTsp1yEILk1M11DGV52gGYcImbwEMIn1BN7
+	 6FQ7JV9XcNvfcAsVBIs3xFIPcky5sivWk1cQsHWwK/fxbgUIGs4TeEJDBd2KtWHnX5G0I
+	 HG13fjc/nZVyGyAdG7OYmu8VPvrwHYTd2xljxE9iCM7ziTQxHKm1HURRHIQeZLBOgug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyef6l7Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IrGLuC2h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E6C606A32F;
-	Tue,  8 Dec 2026 02:50:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA92360A260B;
+	Tue,  8 Dec 2026 02:50:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyef6l7Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65E381F0092B;
-	Tue,  8 Dec 2026 02:50:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IrGLuC2h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 695E01F00A1D;
+	Tue,  8 Dec 2026 02:50:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796698214;
-	bh=Z8ydsZ35MsGqHj1y8Tq1BTun1yVs1SJgBC4vidsJlko=;
+	s=k20260515; t=1796698220;
+	bh=GOxeUowDQr8iAKkkzPYwqWuWyeSYrXqaqjQZ5mvoRHI=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Vyef6l7QdKeB+709n4aXXcwX+wuxNeBS4gvdoxNiJMkNCLW10h2FAmrwFUSFzfKTG
-	 SQskDVX37ImoZ1traq4Kr9kbwgwoz89tNFd8VNTOP4nlLvp7jGeMFr7GD3or335q6W
-	 5QAB9YKSO2c7KLsOB+jBWbNujwRIHyeZ2nW66YLrxWVqscWaIWuza3zD7FoBMIascB
-	 NlUg0aO361dpq8MvHvMGKpUswcoOvw8lknccz/qij3IQqQvH0rObowbuV2mHvKwNRJ
-	 GZBPJE963VcSgEaXscSyND6szU845o/7Ri1XhPXaFTczA+HOni82j7SSp90MPwHO9s
-	 8gEOLkwoajYFw==
+	b=IrGLuC2h7DxeaxlWWmWhJ29Hlb6R2ARtyN3slwHAjRWwClpm/hSb9bUuS7QzMSMjB
+	 4gtiZTWiVWbAuvVsPvyz50pVe/SELCjd5Fc22dhPo54F7B93yB61iyZisjtrf0dX/m
+	 aIpdV+UBD3TeC2qA+vpXWok9w7bzwFUS0YGgDi8bGgNVeLICTtjl3oSanH/AQHlvrF
+	 gWGH7miH4oJ92JaOZDioxcRRLCbkUPtWpAW9rob4vSqzh7e1HN4Aip3+n3/LBMU1Fh
+	 iLV+Qha5Hb3DdhrEEzEXC1ccVdxDZ5soZf4WFg4DZGqANxSyDsNUoTngikjvpEb+o4
+	 TW5f+fBpIX9Eg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BB23924A6A;
-	Tue,  8 Dec 2026 02:50:14 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A103924A6A;
+	Tue,  8 Dec 2026 02:50:20 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -54,40 +54,45 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] net: wan: lapbether: validate the frame length in
- lapbeth_rcv()
+Subject: Re: [PATCH net] ethtool: tsinfo: avoid holding a netdev reference
+ across
+ dumps
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179669821289.427128.147531938225990771.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 02:50:12 +0000
-References: <20261201-lapbether-length-v3-1-97ab596a6714@dev.tdt.de>
-In-Reply-To: <20261201-lapbether-length-v3-1-97ab596a6714@dev.tdt.de>
-To: Martin Schiller <ms@dev.tdt.de>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, benquike@gmail.com,
- linux-x25@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
+ <179669821890.427128.12761701148577210960.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 02:50:18 +0000
+References: <20261130101120.71070-1-zhaogongyi@bytedance.com>
+In-Reply-To: <20261130101120.71070-1-zhaogongyi@bytedance.com>
+To: Zhao Gongyi <zhaogongyi@bytedance.com>
+Cc: netdev@vger.kernel.org, andrew@lunn.ch, kuba@kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, kory.maincent@bootlin.com,
+ benquike@gmail.com, stable@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 1 Dec 2026 12:41:47 +0100 (CET) you wrote:
-> From: Hui Peng <benquike@gmail.com>
+On Mon, 30 Nov 2026 18:11:20 +0800 you wrote:
+> A syzkaller workload issuing filtered TSINFO dumps reproduced a device
+> unregister stall on arm64. A reduced six-call syzkaller program also
+> reproduced the stall. With CONFIG_NET_DEV_REFCNT_TRACKER enabled, the
+> remaining tracked reference was attributed to ethnl_tsinfo_start():
 > 
-> lapbeth_rcv() takes the length of the LAPB frame from a 2-byte field in
-> front of it and trims the skb to that length with skb_trim().
-> skb_trim() only works on linear skbs: a nonlinear skb hits the
-> WARN_ON() in __skb_set_length() and is not trimmed at all, so LAPB
-> gets the Ethernet padding as part of the frame. A length field that is
-> larger than the received data is not caught either.
+>   unregister_netdevice: waiting for syz_tun to become free. Usage count = 2
+>   ref_tracker: netdev@0000000068a552dd has 1/1 users at
+>        netdev_get_by_index+0x54/0x98
+>        ethnl_parse_header_dev_get+0xb0/0x2d4
+>        ethnl_tsinfo_start+0x7c/0x164
+>        genl_start+0x124/0x1a8
+>        __netlink_dump_start+0x17c/0x2bc
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v3] net: wan: lapbether: validate the frame length in lapbeth_rcv()
-    https://git.kernel.org/netdev/net-next/c/7cbea6953a0a
+  - [net] ethtool: tsinfo: avoid holding a netdev reference across dumps
+    https://git.kernel.org/netdev/net-next/c/698c6b03405d
 
 You are awesome, thank you!
 -- 
