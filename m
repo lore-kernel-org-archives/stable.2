@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747676;
-	b=Xdg22YW9HvqjdMuWJCYtwnSmfqtMpo5rsKfkLEO3xCJvFZw1p3jqMTD+BSXyagx/FBsw
-	 1iB9M3kUef4vUcz4INWOZhsLOlUcprIb7KiT7N9jm3AiakJQFIvp3UfXq7GR/hI5E6wPl
-	 Dl4OVjZ47PhYIF4306Hrxf/ujyTk8gNOZ2TclSDHiMmdJN6c1VhkEX3Uw21uXHQyKO2/X
-	 /vdLkaxfvR2G0vRzhM80a/Y8BmY1UoCO7u4s64rXZs7rimVUu1w5voL16j+zv7a25jT7A
-	 ZLb1CQS5HKEI6ym0CmD+khh18aZJxrjjaE5JBvZNCqBScygYUxESfwMTMFZfaZiBRbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747676;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=xtO5jZ6OLcQQPbkBZg6/l9T1Phpd0M6Y2t9bp6LUOqg=;
-	b=sTnF59H9nuvcXU68i+Ruh36fZqm15NDE98w1gZOg0D/CrTuZxL/nHrQJxpkyPBqTgBhB
-	 9j44DmZaLBjobH8txtzUQLTnMvVRxX63X/GLfHnEMcOUPBlscge8v526kmhJrv6vpAm9n
-	 C3BME+ASHClOAfXs31ulf+ja+4FEuzeOPL3bG/+6iTOfbQjqv2xVjIVxPqHQDk+ypAtTG
-	 MRJgSX75N3U+1uAs7FoH1KJP/kcJikF05blnTg+4uM9rlLVoQecZoE+VGrOlHuzuiUHMg
-	 j2bjHBMsDiPM1NtcnWTq1Dbel5USzna+iP5VJvpi853fGhxovtLlVRfqDQbcXWzb0cw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=DTVdxE6C;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796747751;
+	b=ywEOxEN6hiKu8TE00ayYxGiSHloq5fdQJDCNTUrz0uxvkh32rCzjRtpaychNO5sIE7YT
+	 EN4veSstQExiblCoXb5XWTDivoimukwLvAqUDkj1hlVpaHHgQ+qRLlhsNcXZDH0+aQw/+
+	 jpuLv//zaqLmkUMf+k6EATxnsFx29m2FPbHx9TREomFx3684al4vXmAcYQZ0IpxhRcvg9
+	 hFdiOuAn1NEwpS7e8mV8B5rJgGantLY7HYdYczcXEMv76iILOfOt3367H9a3gTjyoF6fM
+	 3Z7j859ix/4Ku2YEdcDw+0xqV0pFBNe2YyTQme4mWvO7yz1bNAqxWYvCq1m4A+gbM1g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747751;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KztY4HQZ26UCbnGccPfdh9P+02vV6ai6aH5jffow6Lo=;
+	b=GbgIAhtgHBa7ybf0Zft4eR/l78YSNTJnDqJNNbjGKZ2Ka1RoMlgsIEkYIXsQ24x3yeRi
+	 X5suQtLjVGWjfNzZwi3hCNYPsuoMEjIIyAzw4OMCRhvoEjJK6p0yveOfDVrJRFRU48h6O
+	 Q5JwSCDMP0vtSGyZC7HA6tySGRuqYSIzWC0C3V3gkwb6UhXxWFUmqnqmPPee/DJdQgi9G
+	 qT3GQRZY/aPWY6llEanQbhaImcG6XV4N1frSc25cuzd6L5QKi8mfbAvlDfj8t4KY2S82l
+	 pK9f/wmoBXFq5gB8ONH3Jx4lK/pg4h5+M7hxaTbGnaqIoTdLib6IP8kVjspLv9j+MgQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTFdcShD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB01606A689;
+	Tue,  8 Dec 2026 16:35:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTFdcShD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796747750;
+	b=EmxSxTAXbnFgEDKPCMWo+dUN8XvocwWAjvqc09Yp4BcUMBZ4Mxs4aHZCu4K2mBREEnCm
+	 dfKF5CtXfVzOESY9mnfRBRwimv4NWJxEeZHsyqvFcqiJSLp9pHiuql5WZ7ZzdzDFlymKR
+	 yjUx0bLaviHRzW0ilrzLsNPMMnc5fgbVJrqRewCSn7AY1QNhpx2NzzOhiSvKm/ROTp3SA
+	 hqYJ5z27sz+BCB9Ew0S44AHZkis9XdHgl7mXe29Jl4A/orJSN8GrRHEWoIR26hGfZ/GL2
+	 Yg6DuQYGb7L7Sh4qDzZzn5R6yiI2H6NWfxrbtEsz2gC7qgiyOx+L3MhnQd6obzmI9gw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796747750;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KztY4HQZ26UCbnGccPfdh9P+02vV6ai6aH5jffow6Lo=;
+	b=KMLOAGofgvU+RKmXTrx+50dCgmzSUGfhQcljPpjXLtJTC9ezQ5fAX47gN+5H2pnznXn7
+	 4RQQ1EJXh3S5NLysK7FS0ZD8LmjRSelt/jcJEJGuSmxH9xtUzy2kh0ZJswz8Wxhva9y+I
+	 8dAEjXZmChfanL1foIwiIvJYhQ6qkHfTRRP6LoFzVTwBWV/wlYYWjGw5LwgVqQOMa4JRp
+	 TP3xVuGgeVUWnmhDP+TI2TFShM3NwhL/WAFsqY3of30VTu26dG5o/DfjolXwnONuSuaHz
+	 TXmHKKJWeBXgia2Lb+ptOG7u6xGWPcXrtC7DItI8z8pwNvusA0Zo4IIY2KNFNbPHoDQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C523C606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:34:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C523C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=DTVdxE6C
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94ac21de8efso772985a.0
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 08:34:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1796747675; x=1797352475; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xtO5jZ6OLcQQPbkBZg6/l9T1Phpd0M6Y2t9bp6LUOqg=;
-        b=DTVdxE6CSLHLdyuRkvKPKEFnW2n+SkjTij5Q9hYgLRUk8RBgt9PSbg+MSHyxF7WHZT
-         iGUZMaCmkFHRVF6dH7cCWpHm9tjQzbTq1/mLM1f6QgKrl6cYE4OwQNF87JEusrHdzY+1
-         xescSyAYroTh8huGPT5nGJI/G87OGH+e+dd6GbR6fGBhZjEuu2xyMmCYGSsg7YQUJ3Fv
-         Wg8zX5qPIr8zPnMu9Y39DL3cv0UjXSDVFPBkx/3Tt6mmGLX1Mc9z/BLy/Bn6UdOGP2Yn
-         cKlPiTfvUiAFPMHnSIAdtMyH26TJG3Yws8a15TNHXQM8xDa3j56HzPTv+H9fe1D9FXad
-         OQ3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747675; x=1797352475;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xtO5jZ6OLcQQPbkBZg6/l9T1Phpd0M6Y2t9bp6LUOqg=;
-        b=NJLyObXhJ0vqIKWXBduhyBvBCQbMPO8H3nkI7ozqrXUjKBCThSIRiA/o1fKX2DSwa2
-         FOqVDESUdNkJPXyQ2k23lyTltV2u2fiT0qyPPpn/ayMWdNDXQi2vu4Sb2lTsJ31KBAL2
-         X4VmKsPXTOf2TgB+a2OwGgh5o6853YDsjMdebMz/bvcttSv27KLpZa4iH2m0btKXsmD3
-         /Fxsql2hMrj4TTzs3eFRdjysZ24wbDhQDbv0weUM9oQg4Z2iX8gzcWcTK1pDIy1+Kuit
-         lei+XuIlZjWJueBdLhMjK4WMi0tPG+8lYyiCZfz2a7zJIp9ln6R4RLAVqMEKKtfK4hrb
-         od+Q==
-X-Forwarded-Encrypted: i=1; AL+hErGQbgTjjyISVqswdDz/m/5V1MB5jA0wWJNKpzwfaCS/TYSncm/L+RrOF8Zupgh5uyhGMbSUKw4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Mal3mzs5C2Vzv6XS3eHIGf7QF+c30P2HjGf/VWDLHLasdHyzz
-	NqKsUCzSv+RfxvS8zRcRjjlI+uCfiKd5S35qSfPpBxYgE8JWKhZ34jEjkJjRcU3XR61J8AjbIwh
-	ITlf/uA==
-X-Gm-Gg: AZFdTZft7/Ci3JXlO/kssFnCuR2tRK4XSxjr6jMGQ2QPp8K1ItZFzPrda+AM3sTCC5h
-	SyqvnNAnctl8dsdCb0T+CCIaaEYfg6vlwE0d3s139defagPvtJ79TU/JbWyZ9fZW3b2BfDhvIIA
-	Mjrk6CVRY0WY4JH8kx7sAe/u0yFSlW4PaqkgNwdlp5r32tfmV5b9P+BisxrIpFWAslpQUXF77sz
-	T7y9vx7LgRE2HnNa8kSFHIGW89Sf8wz5z1hxVhkrlTNf6dIDF9iqnoBklQLbk2bantzDjSODvQM
-	E+T6J5a9JrABJkr9kNkk/taOck6XF3W0aenl9VBFun/0MroRh2YdpssTRwVARV6LXFEszaM4dNK
-	Ws7BjmeTlDohuWAJQxZCDr5WUQZjISUgvA4QE52ElXV+tTakymL4d46nZehjHCUH61mdmNRsyOB
-	c5zgMvxNQrk23WED+ALHPybRPPCjXfS5orpJvsbG0zJEMy+1Nm05ntyi/o3lhh8JjCgsUuYAcIT
-	PPTVSkZ5zdl+PvbngVNC7d4UX3OrYFBv3bKL4R6+MSdG3B/7FFMyHkfolvUvrzUxgHcmQt4Tnz6
-	iDnGNO8c/DzOl7JKq5Xgv5j5VOha
-X-Received: by 2002:a05:620a:40d4:b0:93e:7ddb:4ee1 with SMTP id af79cd13be357-94ac2e64260mr16713185a.31.1796747674413;
-        Tue, 08 Dec 2026 08:34:34 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f47cd33sm1212416285a.11.2026.12.08.08.34.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:34:33 -0800 (PST)
-Date: Tue, 8 Dec 2026 11:34:31 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: kayano050408@gmail.com
-Cc: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v10 1/6] usb: gadget: gadgetfs: fix ep0 request lifetime
- on unbind
-Message-ID: <e8969474-ace8-41ea-9812-ff6097ef6345@rowland.harvard.edu>
-References: <20261126-gadgetfs-ep0-v10-0-8add6d9cace2@gmail.com>
- <20261126-gadgetfs-ep0-v10-1-8add6d9cace2@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id F13C41F00A06;
+	Tue,  8 Dec 2026 16:35:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796747750;
+	bh=KztY4HQZ26UCbnGccPfdh9P+02vV6ai6aH5jffow6Lo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=dTFdcShDoHWDGboQ0l8+ineMmFHxd0l3zSqFnKj824DVFRHjdBJBrZXpqd6SPvp8J
+	 dMK4AuKDZam2u5JpzjqeEHe9I2/6OxjM02SRnzXcnn6RTV4lSQrO1FTglKTomj7CKu
+	 /MQXlEkEjdReJF8w7bq+CwASJ1s2+RNaPfCK4t3QWbz3iNiagh2oeNNhiC2e8KpMAi
+	 SQXR0OjxNHJlKh1YJp/cBzhek7s4hLhYdsQf3urcPjAiIX0jtqNxKedZQAkNqeZbET
+	 P1zAUGYKFQnARnzSBiczVMqt7T6yK0P2UVIWBCjK5or6W+3RNyIGwY+/TfypU8+6Y3
+	 ERm8p3NaK22sA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7CEF95140C;
+	Tue,  8 Dec 2026 16:35:49 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Tue, 08 Dec 2026 17:35:46 +0100
+Subject: [PATCH 1/5] power: supply: core: report simple-battery
+ temperatures in 0.1 deg C
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,176 +83,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-gadgetfs-ep0-v10-1-8add6d9cace2@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-max1720x-fixes-v1-1-8fd6760bc8dd@ixit.cz>
+References: <20261208-max1720x-fixes-v1-0-8fd6760bc8dd@ixit.cz>
+In-Reply-To: <20261208-max1720x-fixes-v1-0-8fd6760bc8dd@ixit.cz>
+To: Sebastian Reichel <sre@kernel.org>, 
+ Dimitri Fedrau <dimitri.fedrau@liebherr.com>, 
+ Dimitri Fedrau <dima.fedrau@gmail.com>, 
+ Thomas Antoine <t.antoine@uclouvain.be>, 
+ Matti Vaittinen <mazziesaccount@gmail.com>, 
+ Linus Walleij <linusw@kernel.org>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ linux-pm@vger.kernel.org, stable@vger.kernel.org, 
+ phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2710; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=tSKhqzVD3KeAEDT7Yb57upMl+6/288IqLMqy8/jJe6E=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGDHkV/yPVvmRWRXhBuzM/0xv1bPGkpQRacv+i
+ 2MT7u2eSGmJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxgx5AAKCRBgAj/E00kg
+ ciJDD/0VEhuAV+bDbrKwqyA8y2sHyxEIiKk81sKUe4vM7FbC0V4QqDCYfVHzOMEuyZVflV766/6
+ S6vEa8ZD3HcnSQ5EEJyaoQHI4AWrtj8iEOgd7cDYukKUrgjnC1pwt8yV4jLm5PR1pgRp7GOG8F4
+ 8Hzbl+2KqfvSLgCxcvDxAxJkvTJibA/tVWjVPfx7hv2DGO8n3XZBdsLR19Pn8NKsSITAFgkWVnL
+ f53My4u9I036YWYd1DP2qQbd9J/64Ch3upWp2OAB1tghuzWv2ApaFCi858olGacsfgdWXPPKV1c
+ dr243VhDcIs62Fi+J9mdzN+DBd8UP+e/VsPlO8sxbSzH+BWzf9FNVrkHf865w1VCV/shF/mpwPH
+ U1BhREIgkis8ydLxdYqedZZZq5XxWtBSmw5XrRzMTZpZTRp94AkJoCyrqUNmUg9EzMH9mVX4cmu
+ +9O0nS137dVcd1AkMWi/mqQEez6maaz6xzv59HOzypcM7gpgdl4xSL1wlk7fHtJQ0ejKh1Ek76k
+ NCpeX0qxXyYkYM8jtQNn0wSimbeYVSAwbB0GvG7iX0ZM71VdE174SOa5smjQWLmRLUrAsZj0/yV
+ y0n7s5fR9UtAENlsHBxS5H5ACtaY/UdF9OZQGt2gIR/Lr1WFlnKo5BSUoZc+TpSF/xZMMeylUbi
+ IL5GVfGQkKiPDiQ==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 8bit
 
-I'm sorry for taking so long to reply to this.
+From: David Heidelberg <david@ixit.cz>
 
-On Thu, Nov 26, 2026 at 09:44:51PM +0900, Jing Lin via B4 Relay wrote:
-> From: Jing Lin <kayano050408@gmail.com>
-> 
-> gadgetfs_unbind() frees the preallocated ep0 request after disconnecting
-> the gadget, assuming that no I/O remains active.
-> 
-> With controllers such as dummy_hcd, disconnecting does not necessarily
-> drain ep0, so a delayed userspace response can leave dev->req queued
-> when it is freed.  This triggers the warning in dummy_free_request() and
-> a use-after-free when dummy_udc_stop() subsequently drains the endpoint
-> queue.
-> 
-> Submit ep0 requests through a shared queue_ep0_req() helper that tracks
-> dev->ep0_req_queued under dev->lock and wakes dev->wait whenever the
-> flag clears.  Track dynamically allocated ep0 buffers separately in
-> dev->ep0_req_buf so clean_req() never frees descriptor storage inside
-> dev->buf.
-> 
-> In gadgetfs_unbind(), tear down non-ep0 endpoints first, then dequeue
-> any active ep0 request and wait under dev->lock with
-> wait_event_lock_irq() for completion to finish before freeing dev->req.
-> 
-> Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
-> Reported-by: syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=c73e1942197af9f54ca3
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jing Lin <kayano050408@gmail.com>
-> ---
+struct power_supply_battery_info stores the temperature limits parsed
+from simple-battery ("alert-celsius", "ambient-celsius" and
+"operating-range-celsius") in degrees Celsius.
+The power supply class ABI, however, defines all POWER_SUPPLY_PROP_TEMP*
+properties in tenths of a degree Celsius.
 
-Overall I like the way this looks.  But there are several relatively
-small issues that should be fixed.
+The core serves these properties directly from the battery info when a
+driver does not implement them itself (e.g. max1720x for TEMP_MAX or
+TEMP_ALERT_MAX). The values are passed through unconverted, so with:
 
->  drivers/usb/gadget/legacy/inode.c | 199 +++++++++++++++++++++++++-------------
->  1 file changed, 133 insertions(+), 66 deletions(-)
-> 
-> diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
-> index cc059a6ee..911419a4e 100644
-> --- a/drivers/usb/gadget/legacy/inode.c
-> +++ b/drivers/usb/gadget/legacy/inode.c
-> @@ -140,6 +140,8 @@ struct dev_data {
->  					setup_abort : 1,
->  					gadget_registered : 1;
->  	unsigned			setup_wLength;
-> +	bool				ep0_req_queued;
-> +	void				*ep0_req_buf;
+  operating-range-celsius = <0 55>;
 
-Obviously the lines just above the ones you added declare several 
-boolean values as 1-bit bitfields.  Why didn't you do the same for 
-ep0_req_queued, and put it before setup_wLength along with the others?
+userspace reads temp_max = 55, i.e. 5.5 °C, instead of 550.
 
-The efficiency (in terms of space or time) doesn't matter here; what
-does matter is consistency of style.  Inconsistent choices like this
-make the reader wonder why they were done that way.  For example, if
-ep0_req_queued were ever accessed outside the protection of the
-spinlock, that would be an excellent reason for making it a separate
-variable and not a bitfield.  But that's not the case here, and
-instead you force the reader to expend mental effort trying to
-understand something that doesn't have a real explanation.
+Convert from 1 °C to 0.1 °C in power_supply_battery_info_get_prop() for
+all six temperature properties. struct power_supply_battery_info keeps
+using degrees Celsius, so drivers consuming the fields directly are
+unaffected.
 
->  	/* the rest is basically write-once */
->  	struct usb_config_descriptor	*config, *hs_config;
-> @@ -984,21 +986,39 @@ static inline void ep0_readable (struct dev_data *dev)
->  	kill_fasync (&dev->fasync, SIGIO, POLL_IN);
->  }
->  
-> -static void clean_req (struct usb_ep *ep, struct usb_request *req)
-> +static void dev_req_complete(struct usb_ep *ep, struct usb_request *req);
-> +
-> +static void clean_req(struct usb_ep *ep, struct usb_request *req)
+Fixes: 27a2195efa8d ("power: supply: core: auto-exposure of simple-battery data")
+Cc: stable@vger.kernel.org
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+ drivers/power/supply/power_supply_core.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-For a similar reason, don't do things like this: whitespace changes
-that have no connection with the purpose of the patch.
+diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
+index 4e8657f06bd03..5f454ec6fbba3 100644
+--- a/drivers/power/supply/power_supply_core.c
++++ b/drivers/power/supply/power_supply_core.c
+@@ -1103,32 +1103,32 @@ int power_supply_battery_info_get_prop(struct power_supply_battery_info *info,
+ 		return 0;
+ 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX:
+ 		val->intval = info->constant_charge_current_max_ua;
+ 		return 0;
+ 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX:
+ 		val->intval = info->constant_charge_voltage_max_uv;
+ 		return 0;
+ 	case POWER_SUPPLY_PROP_TEMP_AMBIENT_ALERT_MIN:
+-		val->intval = info->temp_ambient_alert_min;
++		val->intval = info->temp_ambient_alert_min * 10;
+ 		return 0;
+ 	case POWER_SUPPLY_PROP_TEMP_AMBIENT_ALERT_MAX:
+-		val->intval = info->temp_ambient_alert_max;
++		val->intval = info->temp_ambient_alert_max * 10;
+ 		return 0;
+ 	case POWER_SUPPLY_PROP_TEMP_ALERT_MIN:
+-		val->intval = info->temp_alert_min;
++		val->intval = info->temp_alert_min * 10;
+ 		return 0;
+ 	case POWER_SUPPLY_PROP_TEMP_ALERT_MAX:
+-		val->intval = info->temp_alert_max;
++		val->intval = info->temp_alert_max * 10;
+ 		return 0;
+ 	case POWER_SUPPLY_PROP_TEMP_MIN:
+-		val->intval = info->temp_min;
++		val->intval = info->temp_min * 10;
+ 		return 0;
+ 	case POWER_SUPPLY_PROP_TEMP_MAX:
+-		val->intval = info->temp_max;
++		val->intval = info->temp_max * 10;
+ 		return 0;
+ 	default:
+ 		return -EINVAL;
+ 	}
+ }
+ EXPORT_SYMBOL_GPL(power_supply_battery_info_get_prop);
+ 
+ /**
 
-Yes, I know that Dave Brownell (who wrote this driver originally)
-liked to put extra spaces before the open parens and brackets in
-function calls and array subscripts, and I've been bothered by them
-too.  But going out of your way to change them just adds needless
-churn to the patch and makes it more difficult for readers to follow.
+-- 
+2.55.0
 
-If you're changing a line of code anyway, then fine -- go ahead and
-remove the excess spaces at the same time.  But otherwise just leave
-it as it is.
 
->  {
-> -	struct dev_data		*dev = ep->driver_data;
-> +	struct dev_data		*dev = req->context;
-
-Once you've made this change, why is ep an argument to the function at
-all?  It doesn't get used for anything.
-
->  
-> -	if (req->buf != dev->rbuf) {
-> -		kfree(req->buf);
-> -		req->buf = dev->rbuf;
-> -	}
-> -	req->complete = epio_complete;
-> +	/*
-> +	 * req->buf may also point into dev->buf, which holds the
-> +	 * descriptors; only the buffer allocated for the request may be
-> +	 * freed here.
-> +	 */
-> +	kfree(dev->ep0_req_buf);
-> +	dev->ep0_req_buf = NULL;
-> +	req->buf = dev->rbuf;
-> +	req->complete = dev_req_complete;
-
-What's the reason for this last line?  The value will just get 
-overwritten the next time setup_req() is called.
-
-Also, what's the purpose of making dev_req_complete() and
-ep0_complete() be two separate routines?  Can't ep0_complete() handle
-both jobs?
-
-Is it a question of whether or not to free the buffer?  That doesn't 
-seem like a good enough reason.
-
-> -static int setup_req (struct usb_ep *ep, struct usb_request *req, u16 len)
-> +static int setup_req(struct usb_ep *ep, struct usb_request *req, u16 len)
->  {
->  	struct dev_data	*dev = ep->driver_data;
->  
-> -	if (dev->setup_out_ready) {
-> -		DBG (dev, "ep0 request busy!\n");
-> +	if (dev->setup_out_ready || dev->ep0_req_queued) {
-> +		DBG(dev, "ep0 request busy!\n");
->  		return -EBUSY;
->  	}
-> -	if (len > sizeof (dev->rbuf))
-> -		req->buf = kmalloc(len, GFP_ATOMIC);
-> -	if (req->buf == NULL) {
-> +	if (len > sizeof(dev->rbuf)) {
-> +		dev->ep0_req_buf = kmalloc(len, GFP_ATOMIC);
-> +		if (!dev->ep0_req_buf) {
-> +			req->buf = dev->rbuf;
-> +		}
-
-This "if" statement looks wrong.  It doesn't do anything, since
-req->buf gets overwritten in the next line.  Also, shouldn't you
-return -ENOMEM somewhere here?
-
-> +		req->buf = dev->ep0_req_buf;
-> +	} else {
->  		req->buf = dev->rbuf;
-> -		return -ENOMEM;
->  	}
->  	req->complete = ep0_complete;
->  	req->length = len;
-
-> @@ -1482,7 +1532,11 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
->  		}
->  	}
->  
-> -	spin_lock (&dev->lock);
-> +	spin_lock(&dev->lock);
-> +	if (dev->ep0_req_queued) {
-> +		spin_unlock(&dev->lock);
-> +		return -EBUSY;
-
-I don't think -EBUSY is the right code.  We don't want to halt ep0; we
-just want to avoid submitting any requests so that the gadget will
-send NAKs back to the host until the user program has consumed the
-pending OUT data.
-
-Also, ep0_req_queued is the wrong thing to test because we want to
-continue sending NAKs even after dev->req has completed.
-
-Alan Stern
