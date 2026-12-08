@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692758;
-	b=uWJlWBvrZp2/yOnWr+YB7trm4f0nrxw9iNAsxKJ46RUFHIM4x7Nu4vXhjOC0u8Y9e6BP
-	 uFoEyXwJrfw5Lev6J/m+tCYE5I2FV8nEx6i6ufdlkO19THz0+tjQK45MbreRD65L+40/B
-	 E+hUM6nY/HdH5OnPfv71SYIJAfHt4u6q0rpyT1HOoGr8RwtrpBkQQ6Lonv6ilRN+kAXNn
-	 WFd4GscZQWnNsdy1YFzA1qx7X+F2pMbpWH+swMZmqB+Fiojvj5CW0mKiqUddw8tvq0ao0
-	 r4lVxO4o8CX+cg1rv9Qv8MZuy4Pk9wHmCt/j7IFghGg7LAH0DcCHaU8xpop+CqFxkkg==
+	t=1796692761;
+	b=4vMpvZcSK4aPXZVHtrqaoaicJwL2QscYrU/Yg6RfCDqJio+35NBVVXjEAmFfEgay/60v
+	 LmQ+Pobyp1k7XDHtxwbnVpxNV4ITeDvGrfbYmjNrZ3jDhEPKFw1h2K9uxVeomaLa8PTrs
+	 WloXvExTBKOjb9m9eJD41zmS9v+PjJzSFvJtyRM/fOK0R1yRABiNAyZmgrS0uKMoyNKyW
+	 tARcW2p3+NUAKDUZ+FZquE+TMoTxTF7GrvHUWQ1vQeym1HGZ5jFst0OaGf2KhSrf85tKi
+	 7b8hmJP5vnb/tUWBj6rOY4MvR1qs8lfd1ggSVns3dNlFWGeztO2TQs+CH+uJMuuKHGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692761;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8HQhdc0yQn9YAB8otpCm9LkuZnw43Fs5g68ZFLvQdzA=;
-	b=jKbtyRTJHJQAph7gsLpHPtHICy77VbvQ/B5d32tGbn3/6QxUuycNGp/UBsTgzRLbEkvx
-	 e4TUpffCHVX2BpWmLc6oHyUuNlG29CaZ22h6HhG7yV5Fpi5fV1t22QZbvXOkFNFka8E/g
-	 wFl+UmB41697WSurxa9pCO4TniDN36bMa8876I1qz4jmyPrCD9k0i5zfyrpAQdCB69S3e
-	 dQgoWgFe9ZhzCgx2/wJKIPjcfYCs3AfO/KegKcyNIPAapgW6bZBfYejfR7AJCx7o1mz4T
-	 oaa3Hagwk3UyyZFeIGzj+TIDQVFF/LxxCcbOEHr+2oxYjn6JPFT/tkXtUYiWJ49MbQA==
+	bh=WHSf30h97zFo2JM8jb6ikerweNjl2INKkPCP12h1L4Q=;
+	b=w0pS879gyBPmVjAfyUnAOdv7VUU480fmwgdyjf1BwwUMKNabvziKnUNNAW39M9zNARFi
+	 beD9qSQnxrL6YluXLqswE8aFoE/lswQFMu5UlbCX/Z/nvZI/q9h9kolU0cWTWow9kIP2q
+	 LDH3lVcrVkWixAk7bvjAE6kxu4zB2fkC3JL/4LV0pqagIuOi/6G7Tr9Kf+kIqKDq8QSeA
+	 1Q1rSYFlfK2RATd/DeIgHLAJKA37Q6uYdmet1w6rTrl/rcVeyQUqBPT3gm5Zhj4xFk0h7
+	 vA73wD0mAEtG2+1kZFAAQsPYEG826vwh27RCuZ8NqfkSE3lkXtrMrC3AgYvXIKAEozQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="KGYl/WYF";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="a/34EfK6";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2799F606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:19:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63668606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:19:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KGYl/WYF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 505C91F00A04;
-	Tue,  8 Dec 2026 01:19:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a/34EfK6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6E381F0092B;
+	Tue,  8 Dec 2026 01:19:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796692757;
-	bh=8HQhdc0yQn9YAB8otpCm9LkuZnw43Fs5g68ZFLvQdzA=;
+	s=korg; t=1796692761;
+	bh=WHSf30h97zFo2JM8jb6ikerweNjl2INKkPCP12h1L4Q=;
 	h=Subject:To:Cc:From:Date;
-	b=KGYl/WYFKL9U8Jpz6t7EUm/VEDYQvVrvUHTdcMpdahtV45sXaRMusj6l75k0kPBX2
-	 HbYujPS6VeMJx7hrwHrw/WYL5UkzfgaAQYYe9d2lWGPgUq+lhSuiUEsce28KNHdKi/
-	 SQmEUeCn7Xezx3yP0s5P3jf4qfe9gnS0tSMR7lfw=
-Subject: FAILED: patch "[PATCH] mptcp: fix use-after-free of the subflow context on the" failed to apply to 6.6-stable tree
+	b=a/34EfK6ACKKJVSkyGOxC96sZu1/c3Z6ZfKJW8CGMixXzzFEiPhTM1hNmsbIRt1eR
+	 Mj74cUm07vWUClsXBZilc/fM1KNC0zHrVfP4GIMd+021GAybKBjWYWFgPqTVdd6OyG
+	 BweD6IHjmvMPlCtkhs7eMsUTdys/UsoZoLRTVBiQ=
+Subject: FAILED: patch "[PATCH] mptcp: fix use-after-free of the subflow context on the" failed to apply to 6.1-stable tree
 To: imv4bel@gmail.com,matttbe@kernel.org,pabeni@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 10:19:15 +0900
-Message-ID: <2026120815-unquote-tipoff-a88d@gregkh>
+Date: Tue, 08 Dec 2026 10:19:18 +0900
+Message-ID: <2026120818-daytime-snitch-2d83@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 308bf0d44e1d9e3d28c668f30f81f985c30612ee
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120815-unquote-tipoff-a88d@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120818-daytime-snitch-2d83@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
