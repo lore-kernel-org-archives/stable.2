@@ -1,55 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741552;
-	b=Mvfas+GdGHHz7+OEs0S2UHxPdI7N3ehT8/AONRrm6Mgf5WCZRAmyjJ2n1JRiev/KHarl
-	 Bfg6z6585zzLS5rxYQd3aGg4AAo+bzoU/jtGvWVrS0SeZRjJAtE4NOakQNYl1Xs5iel4B
-	 HBd6KaX4jCwGEnbDpSbIsbHmrItbuvD9/ChuEFQUuyc88JqnwOzhhCh0Eeco6E3UjCkt5
-	 re4vgyJkmK98giGFSpYHEIZO98mvI/BrjcLDiMCyO5KAZHtpt2CybUTfJr9aTv2HuFOwQ
-	 zKyYOoXiI2IcMKaW8pDWi5dVKQl7PQjpfi/4qaHBHqOuvybawNAxCnVHE0nLoqub7Hw==
+	t=1796741558;
+	b=Zjp3bjIgEJSDhQ4TyYIj2oqjjaZsc2JkF1fzUI13Oi/9f9kyM9eW5PjacRbov01GGWRP
+	 xq+IhFdZd8sqE2FF/NnaoulX3aYa3bja/3e5S2oRDNTuafb9dQOiyDPfCyNXRf3ztYG7n
+	 fYvnTZaIJJE7xa32eYbNtYCei2lvCq5b9HStgAxiXom9+y0PAsOWPWWFlUefbgMWewB7L
+	 5dPvvWMSzzDGR5LQtt1+U7ovzfg54LC1354dQBMaKhKKcOdB7UUK/rEA4BonSP3qfITVD
+	 NC+Vx6QjtWzjoynsgV14DDDze5mhwv/UN55FmkiziZw3GoYHlZPaGs1zFOSFvV0tuJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741552;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bKbFfGT54rTlzp6jIKKja2npQc1ASS5XtfkAltmGpH8=;
-	b=Cj3cZ8NDnPsuYRnZpO8Yd2IHsbHDt9eJ0g4Qmw59c+FSL6E97e6krZmq1NPFzytnA1pK
-	 raxHYN7FfPsXXDlh/zEG9JS5v4KAjF95/XhaU/ee30AtPnwpaCaq3HyhYnh8vgQgbmjAi
-	 Dx4ynBFqfh+xt588+mWnkRxOvqno+9ufveXbItdcsT85eZJ+YBd/cWxWwRroWaSsT3WjT
-	 4qCGOgPqfQCR3yE7eU9vOafuh03ieSNu5DgqskQHGW6CktYoay2SCzbm3rp+8Shl0GoxX
-	 7zqhUR7Vuixid7Pz5knpnG4kEzztDSYs73I9ke6bL7LHIZ6ZyMeONUgksBAZk9Yyl6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741558;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=j5FeBXuBKq3VIwazF8wHr50WVvZ6z3NYk2hR259py8U=;
+	b=YpgrNFrg0uz9L6MXp7DO0bv8LrHEnFREL3Jo/uUL5s0h5GfPVljFdae/E2tnxxm6jIXU
+	 GuQV/xMwXJGX+I7SNdTjYN9SmCTXl+bam8UmURTrwpt3fXWpVC7qhwp+o7pdD6AxnHi1H
+	 KDxNpsxnef1vpPLmthXRdbSwLQs3ocrKkJ7jvMBk0FfeGCd74WbgEYQFMniBMqbRAHs0l
+	 9O2AM8MGh6l3B55XhGr9j5VI7V8YbW+vVI5rYjip5q1gP1ex7vgh2HpDRjqkJXCpcf+Ua
+	 zrvgoT4mv/H+fx0Z7332rz12Z/diGkDgoe/RB8Uy6HJl6gl+aSMJ+bexKQ4GBdQ3iAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzRU7AyY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vd9ievCY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BCDF606A339
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 14:52:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB1A5606A31D;
+	Tue,  8 Dec 2026 14:52:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzRU7AyY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F5971F00A1D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 14:52:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vd9ievCY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4921C1F0092B;
+	Tue,  8 Dec 2026 14:52:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741552;
-	bh=bKbFfGT54rTlzp6jIKKja2npQc1ASS5XtfkAltmGpH8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=BzRU7AyYdzu6AeEwe6A35F8VZlkMQO6iLQN6P2EHymxOPj4gj/JBmQN3jPlj1829n
-	 NxhraqpwQ9KSoQe8II/aGjYXlZiVlqWBQgAJUvIrkTNNiSSkGCentQ5A5DdcRaUwLr
-	 1zH8Fu8qts2bbGVgynDGXMOCrMHD7TIvNhrfYGVvhYjWyCnWIsqRT40CypEj9k2H5d
-	 poRfRh4+TM97Z7KdQdy+XX5ATRanG6x4wZQrsR7ozTSel2r3JvrYLnwozUMZzYNJrg
-	 myPcfZmD4h2dpkw+juA9W843pMOq/Xinz97zJi18ErFcP9pC14hR9sR+NOkYvKYMXc
-	 6U3PTg3EV5A7Q==
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b00573377eso28020531fa.1
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 06:52:32 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGsbSnpQz9IgbsZLpEUU2vRM175iRDV48ScFtgyI37Z5nLXki7BZkADGVaeNzlfWaAKrjM8OBE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlc6+uRI/24KHlD9LBYfLAKasuyJELSMifD49ENFy1bOwm33ig
-	H95K+movfn4Qx2gN950VgIxoxKoplheUkzzdoMHDs3LND9nE9xmhqLKMmeodGJfegMVVt+8GNpE
-	EfT3pqxuFAduBxpdIxFJGq33CxIpLUvo=
-X-Received: by 2002:a05:6512:3d0f:b0:5c0:4cb:2415 with SMTP id
- 2adb3069b0e04-5c386179abcmr3516130e87.28.1796741550631; Tue, 08 Dec 2026
- 06:52:30 -0800 (PST)
+	s=k20260515; t=1796741558;
+	bh=j5FeBXuBKq3VIwazF8wHr50WVvZ6z3NYk2hR259py8U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=Vd9ievCY8tQTnamTy3anMVe+Rn6MtckCgwffiZgpBYrpxi82MO/MzYux3Mxz+5fVU
+	 oJhZ/P+HU2DSOn8t3ZI0wrJJ9ywEP07VX7kjskkE7ox8AflIAuq4NOBq/6gaR9NZGs
+	 FpfIA1Ghfnegk0sQolXYbomCjHL7xuv0yT9x4uYksZDduwIhYGiP2Dc3Vog4VtstS7
+	 QbZhcl7qJ4dAEiz1pfjZFjkFdsZWQvquE6a0F0uTMmpdQXpCwjWvS9/38aoneD7Y4F
+	 BwB5iDqZIocn39ncefotCZb4xwubKHIw1aK/KHcDfINxY18ezcW1lj/J54Q/XnIfRw
+	 7XoeGM8m2RaVg==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Tue, 08 Dec 2026 15:50:01 +0100
+Subject: [PATCH v3 09/33] mm/hugetlb: free surplus folios of other nodes on
+ free
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,118 +53,190 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
- <20261207221953.212882-1-acaringi@redhat.com> <fba8404d-d967-41b3-8b11-36a6daa0b40b@kernkonzept.com>
-In-Reply-To: <fba8404d-d967-41b3-8b11-36a6daa0b40b@kernkonzept.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Tue, 8 Dec 2026 15:52:18 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gNZKoACHVHn2C-48fW-iHaSCY7brecgA=m4Z-AoahJdQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qtGQ6mDZyDFGvj4PXIJAbdk_4wSiGq8uKK7NW7iopxcvRgR4FyKZsDPbQ
-Message-ID: <CAJZ5v0gNZKoACHVHn2C-48fW-iHaSCY7brecgA=m4Z-AoahJdQ@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: =?UTF-8?Q?Christian_P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
-Cc: Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
-	linux-usb@vger.kernel.org, rafael@kernel.org, mika.westerberg@linux.intel.com, 
-	sashal@kernel.org, regressions@lists.linux.dev, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-hugetlb_fixes_2-v3-9-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
+To: Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, 
+ Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
+ Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Andy Whitcroft <apw@canonical.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
+ Christian Brauner <brauner@kernel.org>, 
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
+ stable@vger.kernel.org, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5407; i=david@kernel.org;
+ h=from:subject:message-id; bh=nsDW+gLhzOgzqccyjcgfo8SPMRr6fG2BhgtQAizPKj8=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJMX9tWyK1i7iWXnI66yTsOXTyklVhUxrPmoH7b6cu
+ ZQ7d/HzjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACbyI5/hn9VaAYGAwhm7490u
+ XvZ3eLswZheL0q1Jf67P7yu/MWFDw3SG/+4xL+3CDDVfJX6ZU9P0b2W0YWzbNB+tUruLtvbyJq4
+ rOQA=
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-On Mon, Dec 7, 2026 at 11:29=E2=80=AFPM Christian P=C3=B6tzsch
-<christian.poetzsch@kernkonzept.com> wrote:
->
-> Hi,
->
-> and there is another one on a T470: https://bugs.debian.org/cgi-bin/bugre=
-port.cgi?bug=3D1156709
+Surplus hugetlb folios are accounted per node, but reservations are
+global. When free_huge_folio() frees a hugetlb folio whose node doesn't
+have any surplus folios, we currently keep it as a free hugetlb folio.
 
-That's a very similar platform though and I'm starting to suspect that
-the issue may be specific to the 6.12.y stable series.
+However, we might then have surplus folios on other nodes that are no
+longer required for the global reservations.
 
-Would it be practical to try the newest 6.18.y kernel or the newest
-mainline -rc on one of the affected machines?  Especially trying the
-latest mainline -rc might speed up the investigation considerably.
+This can be reproduced with two NUMA nodes, nr_hugepages=1 on node 0 and
+nr_overcommit_hugepages=1:
 
-Anyway, it follows from the log that you have two XHCI controllers,
-one corresponding to \_SB_.PCI0.XHC_ (0000:00:14.0) and one
-corresponding to \_SB_.PCI0.RP09.PXSX.TBDU.XHC_ (0000:3c:00.0).
+ (1) Allocate the single hugetlb folio on node 0 from the pool.
+ (2) With MPOL_BIND to node 1, mmap(MAP_SHARED) a hugetlb memfd that
+     needs a single folio. This will reserve + allocate a surplus folio
+     on node 1.
+ (3) Free the folio from (1).
+ (4) With MPOL_BIND to node 0, fault in the folio of the memfd, which
+     consumes the reservation and allocates node 0's free folio, and
+     immediately punch a hole, freeing the folio without restoring the
+     reservation. Node 0 has no surplus folios, so the folio is kept.
 
-The first one apparently starts in D3hot and never transitions to D0
-at the ACPI level.  The other one starts in D0 and goes between it and
-D3hot both ways a few times.
+The pool ends up with a free surplus folio on node 1 that nobody
+reserved:
 
-What probably happens is that on the 0000:00:14.0, the PCI config
-space reads power state D0 to start with and it never
-runtime-suspends, so the power resource is "off" all the time.  Note
-that the later kernels would attempt to put it into D0 during PCI PM
-initialization which would activate the power resource, but 6.12.y
-don't do that.
+  HugePages_Total:       2
+  HugePages_Free:        2
+  HugePages_Rsvd:        0
+  HugePages_Surp:        1
 
-It is unclear to me why it worked before (upstream) commit
-2f4ddf2bd1ba TBH.  If \_SB_.PCI0.XHC_ starts in D3hot, the power
-resource is initially off.  Turning it on would require another user
-that for some reason is skipped after 2f4ddf2bd1ba.
+Let's fix it by freeing a surplus folio of another node when
+free_huge_folio() keeps a folio whose node has no surplus folios, using
+the same rule as for the folio's own node: the free folios cover all
+reservations without it.
 
-I think it would help if you could send dmesg output with dyndbg=3D"file
-device_pm.c +p; file scan.c +p; file power.c +p" from both the failing
-6.12.121 and the working 6.12.118.
+With this fix, the surplus folio is already freed in (3), as the two
+free folios then exceed the single reservation, and we correctly end up
+with a single free folio on node 0 and no surplus folios.
 
-> On 12/7/26 11:19 PM, Augusto Caringi wrote:
-> > On Mon, Dec 07, 2026 at 09:43:41PM +0100, Christian P=C3=B6tzsch wrote:
-> >> since 6.12.119 the USB-A ports of my ThinkPad T480 [...] lose their 5V
-> >> supply. [...] Reverting these two commits on top of 6.12.121 restores
-> >> the 6.12.118 state:
-> >>
-> >>    5b9a6f177d60 ACPI: PM: Avoid initializing power management for abse=
-nt devices
-> >>                 (upstream b91ad39f29ce)
-> >>    4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
-> >>                 (upstream 2f4ddf2bd1ba)
-> >
-> > We have a related report in Fedora that appears to be the same class of
-> > regression, but on a different subsystem and stable tree:
-> >
-> >    https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640
-> >
-> > Machine:  NERPA ALOSO I342-14MB165202G (Intel Core i3-1215U, Alder Lake=
-)
-> > Device:   SYNA3602:00 (Synaptics I2C HID touchpad, 36B6:C001)
-> > Driver:   i2c_hid_acpi + i2c_designware
-> > Kernel:   7.3.8-300.fc45.x86_64
-> >
-> > The touchpad fails to probe on 3 out of 4 boots with:
-> >
-> >    i2c_designware i2c_designware.0: controller timed out
-> >    i2c_hid_acpi i2c-SYNA3602:00: reading report descriptor failed
-> >    i2c_hid_acpi i2c-SYNA3602:00: can't add hid device: -110
-> >
-> > The relevant power resource is \_SB_.PC00.I2C0.PXTC.  Manually
-> > rebinding the driver via sysfs after boot restores the touchpad until
-> > the next reboot.
-> >
-> > In the 7.3.y stable tree the commit that introduced the regression is:
-> >
-> >    29f3bb41bb31 ACPI: PM: Avoid initializing power management for
-> >                 absent devices
-> >                 [ Upstream commit b91ad39f29ce ]
-> >
-> > One key difference from Christian's report: 2f4ddf2bd1ba ("ACPI: scan:
-> > Stop calling acpi_bus_init_power() early") has been in the 7.3.y tree
-> > since v7.3-rc2.  Kernel 7.3.6 =E2=80=94 which carries 2f4ddf2bd1ba but =
-not
-> > b91ad39f29ce =E2=80=94 works correctly on the NERPA machine.
-> >
-> > Happy to ask the Fedora reporter to collect the dyndbg boot log you
-> > requested (dyndbg=3D"file device_pm.c +p; file glue.c +p") if that woul=
-d
-> > help diagnose the 7.3.y case.
-> >
->
-> --
-> http://www.kernkonzept.com
-> ---
->
-> Kernkonzept GmbH.  Sitz: Dresden.  Amtsgericht Dresden, HRB 31129.
-> Gesch=C3=A4ftsf=C3=BChrer: Dr.-Ing. Michael Hohmuth
->
->
+Note that the freed surplus folio might have been required by a task
+that was bound to that node. But we don't care about that: reservations
+are inherently not NUMA aware, and anybody who needs guarantees on
+specific nodes has to preallocate, like QEMU does, for example.
+
+We don't free a surplus folio of another node if nobody can allocate the
+folio we keep, because it is hwpoisoned or in an isolated pageblock: we
+would replace a usable free folio by an unusable one. Memory failure
+handling and memory offlining could then no longer dissolve it.
+
+This has low urgency.
+
+Fixes: 7893d1d505d5 ("hugetlb: Try to grow hugetlb pool for MAP_PRIVATE mappings")
+Cc: stable@vger.kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
+Tested-by: Hongfu Li <lihongfu@kylinos.cn>
+Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+ mm/hugetlb.c | 36 ++++++++++++++++++++++++++++++------
+ 1 file changed, 30 insertions(+), 6 deletions(-)
+
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index 662cb87fe740a..3a6b1af3f5c75 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -142,6 +142,8 @@ static void hugetlb_unmap_range(struct mmu_gather *tlb,
+ 				unsigned long end, struct folio *folio,
+ 				zap_flags_t zap_flags);
+ static struct resv_map *vma_resv_map(struct vm_area_struct *vma);
++static struct folio *remove_pool_hugetlb_folio(struct hstate *h,
++		nodemask_t *nodes_allowed, bool acct_surplus);
+ 
+ static inline bool subpool_is_free(struct hugepage_subpool *spool)
+ {
+@@ -1767,6 +1769,7 @@ void free_huge_folio(struct folio *folio)
+ 	struct hstate *h = folio_hstate(folio);
+ 	int nid = folio_nid(folio);
+ 	struct hugepage_subpool *spool = hugetlb_folio_subpool(folio);
++	struct folio *surplus_folio = NULL;
+ 	bool restore_reserve;
+ 	unsigned long flags;
+ 
+@@ -1815,19 +1818,40 @@ void free_huge_folio(struct folio *folio)
+ 		folio_clear_hugetlb_temporary(folio);
+ 		spin_unlock_irqrestore(&hugetlb_lock, flags);
+ 		update_and_free_hugetlb_folio(h, folio, true);
++		return;
+ 	} else if (h->surplus_huge_pages_node[nid] &&
+ 		   h->free_huge_pages >= h->resv_huge_pages) {
+ 		/* Free this surplus folio that is not required globally. */
+ 		remove_hugetlb_folio(h, folio, true);
+ 		spin_unlock_irqrestore(&hugetlb_lock, flags);
+ 		update_and_free_hugetlb_folio(h, folio, true);
+-	} else {
+-		mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
+-				    -(long)pages_per_huge_page(h));
+-		arch_clear_hugetlb_flags(folio);
+-		enqueue_hugetlb_folio(h, folio);
+-		spin_unlock_irqrestore(&hugetlb_lock, flags);
++		return;
+ 	}
++
++	mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
++			    -(long)pages_per_huge_page(h));
++	arch_clear_hugetlb_flags(folio);
++	enqueue_hugetlb_folio(h, folio);
++
++	/*
++	 * This is not a surplus folio on this node, but we might have surplus
++	 * folios on other nodes that are no longer required, as reservations
++	 * are global and surplus folios are per node. So free another folio
++	 * instead.
++	 *
++	 * Don't do that if this folio cannot be allocated, because it is
++	 * hwpoisoned or in an isolated pageblock: we would replace a usable
++	 * free folio by an unusable one.
++	 */
++	if (h->surplus_huge_pages && !folio_test_hwpoison(folio) &&
++	    !is_migrate_isolate_page(&folio->page) &&
++	    h->free_huge_pages > h->resv_huge_pages)
++		surplus_folio = remove_pool_hugetlb_folio(h, &node_states[N_MEMORY],
++							  /* acct_surplus= */ true);
++	spin_unlock_irqrestore(&hugetlb_lock, flags);
++	/* We might be in atomic context, but freeing might need vmemmap pages. */
++	if (surplus_folio)
++		update_and_free_hugetlb_folio(h, surplus_folio, true);
+ }
+ 
+ /*
+
+-- 
+2.56.1
+
