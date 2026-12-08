@@ -1,111 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733895;
-	b=v/37Z6sP+mSakID7I6vKoZ9RvUPSh88wNIyAOdFaOIV/p6HbouHNGoWuJ0GBo2FI9pIH
-	 SMw2rgz1avfPcPU8muLKjvMf0p3l+d1jQFEpoyy3md+ha76SYa2JYgNudWtHfPAyJJg+z
-	 uDxyWFa3L3215ObgR8TyuXx8KVokYjxR9WqW6/kd+OZtFNTfzrrUvScHx4YPSceQ1UtV/
-	 AVRCywoP8tyOtxWumFJelsF531m7RLd2BHSYgqzOQirdmrowZAqXpxucPeqWduxkMZpM2
-	 d/q/PN00SgXR8Mrxx+bslqNco2aNkH5VYGngMZ4GPl2r9PCY/mNFbPGocaXLoxWhI0w==
+	t=1796733952;
+	b=i17FSztMzCO2XbzoM5w/7bQYxeKKL3ic5iAapuWe699fsP1T7aPXmpazjNxiXNbBSTOj
+	 NkA0Hos2GD11q5wyGxTYwbQ7RmSwHM78sXUuO/if2kjSVbyQWp6qpDLd1w+BA0YWfPw/u
+	 bmoHwvZm51O5bjIcjbyU0EwFuv/fCTt25JI7aUCM4sq7TL8OoRPQRX51AdgmUh+7r4Vnw
+	 ekWC1D6in98234Ir49jvDnQUSq3TMzxdXS2oFVGLUEak48ZZAp688TsmCeR/YQ7NrgF/d
+	 zYVpSw/cg2unoT7D/bXfP8Sw31mThi1P1gMBKp+Gia8DQKJLE3kg+NJfZ+tEoDrasvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733895;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=dCdWviPgdDFQxDsNFVInKW8GnE9HohisoVatQ/V0tXI=;
-	b=MC16jP3pRufcT25B0OwNnsga7ChoigkAkdgqn8Ms1Skr2nAwDsbMrtnBUHOBupvXUaam
-	 7BQHpk3Y5G1gstoHPtDJPfV71iS+xqQ9P3d2ST4pWU97v8bEgTL0Hp2w/5rWO4WEnxPA0
-	 3VPaneYY9x6WE0gOBrP4yHF4bOgnhtrFic06iBJ1B673uIbOtAR0U2EdsYLSO7H9/uCyY
-	 k94r+h/PQPUPDHO+L/yuRLepRYF1W9D9bTk+/L2e8saEhJPfaSNOaBF94DX7rnlJNKUJz
-	 X3ZlM+V6srvnQ6JWr4AsZj/lYBvMfb63InaRvZ76dnDLr1nY0AcpgAR/0uul7dSVNrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733952;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=7TE0tHpI6V0icqTKkhkMYTZ6aQiMMASXbU3S2QaE3og=;
+	b=rsyniVkrLpDnkN4U6lMKYUtiEErKbpWAl2RABBBbvqIoLdK0npfHnioaTxa6kaOB2ihk
+	 j0XhghxX2Bti+hg11ZnEvILi2d5LSdUPb6U3uD/DquWWyQsXNEtiVc8IBdVIruTkxLH/0
+	 ubvs5YAkOU92UNYFQ/rp2S0mfRP9iatxvXBsDxrcwpiISkm0FtWNphIspor2rzJD2fqL0
+	 4G4nURvBcE3wjtzRues2UUkKZBAcBPZGuy/QUq95GOq6NNY4Uuor881l1+gR0uXgVbY2k
+	 owNgLLJmnUJ0v9IdawRCS3K2AAzIKl+d1mTlN6PlrjJUrN2Z6Ety5+YcRSSiHuYd4fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=je2tTgSP;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jjfyYZeO;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=je2tTgSP;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jjfyYZeO;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqfJ+Rh5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80625606A31D;
-	Tue,  8 Dec 2026 12:44:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80625606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D2AD606A330;
+	Tue,  8 Dec 2026 12:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=je2tTgSP;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jjfyYZeO;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=je2tTgSP;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jjfyYZeO
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 30F011FDA0;
-	Tue,  8 Dec 2026 12:44:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796733887; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dCdWviPgdDFQxDsNFVInKW8GnE9HohisoVatQ/V0tXI=;
-	b=je2tTgSPeUZPjvPnG6tHWTkdedGuJ7ApLb8UFu3+IcVQdE180QyU7THwZJhyj1LxHYmAMJ
-	XV8vkhhrB44byk4rK4yH/wkgi7NKd8OcAmnWU/5H66FqEI9BDDMx7gw47DqVQnpTq0TemL
-	Bym6dgICcToAuv56ozX8fMr81X8hnok=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796733887;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dCdWviPgdDFQxDsNFVInKW8GnE9HohisoVatQ/V0tXI=;
-	b=jjfyYZeO0fs/jNE2n5qiOQRci+xSOudxO1aZO5E8+gPzVMP6zQaPmjHwgDrKfsx3zk/r5r
-	DmJMyQJieVJv2xBQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796733887; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dCdWviPgdDFQxDsNFVInKW8GnE9HohisoVatQ/V0tXI=;
-	b=je2tTgSPeUZPjvPnG6tHWTkdedGuJ7ApLb8UFu3+IcVQdE180QyU7THwZJhyj1LxHYmAMJ
-	XV8vkhhrB44byk4rK4yH/wkgi7NKd8OcAmnWU/5H66FqEI9BDDMx7gw47DqVQnpTq0TemL
-	Bym6dgICcToAuv56ozX8fMr81X8hnok=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796733887;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dCdWviPgdDFQxDsNFVInKW8GnE9HohisoVatQ/V0tXI=;
-	b=jjfyYZeO0fs/jNE2n5qiOQRci+xSOudxO1aZO5E8+gPzVMP6zQaPmjHwgDrKfsx3zk/r5r
-	DmJMyQJieVJv2xBQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E156D134C6;
-	Tue,  8 Dec 2026 12:44:46 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id fe2HLr77F2vLNAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 12:44:46 +0000
-Date: Tue, 08 Dec 2026 13:44:42 +0100
-Message-ID: <87y0a0ndqd.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Lee Jones <lee@kernel.org>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Uros Bizjak <uros@kss-loka.si>,
-	Rob Hooft <hooft@chem.ruu.nl>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] ALSA: opl3: Synchronise patch table updates with voice_lock
-In-Reply-To: <20261208111125.2771875-1-lee@kernel.org>
-References: <20261208111125.2771875-1-lee@kernel.org>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqfJ+Rh5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D4671F0092B;
+	Tue,  8 Dec 2026 12:45:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796733952;
+	bh=7TE0tHpI6V0icqTKkhkMYTZ6aQiMMASXbU3S2QaE3og=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=UqfJ+Rh5X65cdGpjHySuZhZj5YzbvsZUONh07D5AAS2VcpMg7xX0uMIYJqwUh5om6
+	 /OtT2YpQdikYDBAvfz8msV8+F6aBfAJtTYpyDTuCEkIpltocG9e5qMM1qPa4cwcnhl
+	 9gcDXDFeHzZGNLc6/6Eg2/SQxrbVVDi7bScYb4YFlvst6lkj3aPSsIvLWtry4W8j/h
+	 4vIqnxUY//RzJndVWGyyP+/wlmf5eyU56YRuQxdNhXm03GsK86EECsdQx5A4hh7N+V
+	 Xuy1QXOa6PMm0uihMjTNuJidFQCIwteiKg9UpVO8iA7FgNfHTm7y7cMhmD52GrnmVw
+	 01h4odxLUBxsA==
+Message-ID: <919d351e-400b-49c3-8bc9-c429840ebec9@kernel.org>
+Date: Tue, 8 Dec 2026 12:45:49 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -114,56 +50,73 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	RCVD_TLS_ALL(0.00)[];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,sashiko.dev:url];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[perex.cz,suse.com,gmail.com,kss-loka.si,chem.ruu.nl,vger.kernel.org];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,sashiko.dev:url]
-X-Spam-Score: -12.30
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: venus: vdec: set drvdata before
+ video_register_device()
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <YraVAWAyfTibuxduCNHcDez5cUyaW1cYFcRq5LYn3dT1CsO22Xy9w56hWha09J_z-jiyqlrqs9thxSUC2d2Rcg==@protonmail.internalid>
+ <DA098E51-D50F-460F-ADDE-C29278385775@stu.pku.edu.cn>
+From: Bryan O'Donoghue <bod@kernel.org>
+Content-Language: en-GB
+Autocrypt: addr=bod@kernel.org; keydata=
+ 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
+In-Reply-To: <DA098E51-D50F-460F-ADDE-C29278385775@stu.pku.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, 08 Dec 2026 12:10:34 +0100,
-Lee Jones wrote:
-> 
-> snd_opl3_clear_patches() and snd_opl3_load_patch() mutate and free
-> entries in opl3->patch_table without locking, racing with each other
-> and with snd_opl3_note_on() (which holds opl3->voice_lock) to cause
-> use-after-free and double-free.
-> 
-> Initialise opl3->voice_lock in snd_opl3_new() so it is ready before any
-> hwdep ioctl or write arrives, pre-allocate new_patch before acquiring
-> opl3->voice_lock in snd_opl3_load_patch(), simplify
-> snd_opl3_find_patch() to a lookup-only helper that requires
-> opl3->voice_lock, and detach opl3->patch_table under opl3->voice_lock
-> in snd_opl3_clear_patches() before freeing the entries outside the
-> lock.
-> 
-> Fixes: 224a033252bb ("[ALSA] opl3 - Use hwdep for patch loading")
-> Closes: https://sashiko.dev/#/bug/linux-1685fe73-aa88-46fa-82a5-597daef0fdf2
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+On 08/12/2026 12:29, Yuanfu Xie wrote:
+> Fixes: 7472c1c69138 ("[media] media: venus: vdec: add video decoder files")
+> Cc:stable@vger.kernel.org
+> ---
 
-Applied to for-next branch.  Thanks.
+Where's the SOB ?
 
-
-Takashi
+---
+bod
