@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745435;
-	b=BreOj4rcxpHTGWIwONgnIGxUM6j6jMtkJHT/AkBWk9CvOJJlbqPwZsh6p/Mpd+R+iEPB
-	 ydO+db1vUYZuh22mStVcG+WJsQQzbruXCsuLx07PGC+TGqJzRRsGXHFxwa1++/8qt0Cls
-	 peC+FEqpgsKcwuzSCyKcwFTREhddOav9eHOvlftFr1393T34Fa16ZG70E6N4W2YA8heCO
-	 0sHOmOXbdS4U0gViDTNvUHw/vZhA9k5fPHn0IuuwSjqeBCkG5qlnzKYESLL73247kULz2
-	 RtFdwH2EaV6euhLfLZRz/vla/s3HuRPVhSXT4SS0vfEUAJTKvvwMitiwrtPodV6Cp2Q==
+	t=1796745513;
+	b=3AJeLKRLp8NaqIZ61EXPvwsGJC4RHqQJb8tIbrlhJOUIeVNadtl6mHt/kjikA2xfoQkm
+	 J2PEe1ZbD4ofEm+jZ6HN7kbfu21WjhjUlwmtivZbbrgHIcX2rAQ79/I4PVBBmh42yajGj
+	 9wpyY5g5K6nMz1NjDf/YkX+wpIDvlLSCxjzl7U+qcLW2Y+MDa53w84ZuYOwMWeXCunioO
+	 X2BOQD9TC511GtNNKMCYEbuBU6rAJKKYrQF9MLiXnvT2ruePiIxV+X3oN1Qw/uxX6/FzA
+	 HJO47IPdwhvQ8EjTR345SsfEnyXpfovoK5NVF52dXoQCLLCwb4AYmj2Cb7wGohlOPcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745513;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1SOBW4UHiWrpG9hy6ibaSHPh4EHbVURbWdrUEpL6Re0=;
-	b=hJH54mFw6PEnCvzgTFIv2X3Yt+BezsGUvrrzIlJBt9P/vB91gbhKMuj5yF4TB9BhBTBm
-	 Jj+0q2QOSDPs4UhDtSqC8kpv5/hB8BF54t7w8MBQ/FGIwqskLL9V41mNXheG2c1hgDixg
-	 Tk+63A6e9PRdeNYsMH63wQxwzf6kX6okpvxR+5foQLGI8RO2BJ+DBhb0hgiDeAhI+MCAa
-	 VlFz4drPgROTa+VqdBqbJiRUHIQQORMAEDyBN+G9SXt2fnGS2jeGJlRuvuRiMr+OYbKwQ
-	 cGXc4evpGBgwKqt/BSOn6PVbwFgVbPThiUORNCWBhJQR5TuayKCgqEc6avdWT9L3HEQ==
+	bh=i5HebeDxOc1R3gJyjPEH66cyQpr8l+PtzO3RQdFqK0A=;
+	b=a0iYeRVjZt0iXdGBCCAOlwqdJRWD8lhuFMII41kNSyJkGKN64JNfTVzBGpJo7TkdnEhA
+	 QnkiTNCXOK0i/bBsUCtKIDqnuPBLwREc2IyjyOjP2ZUinlRSrN3DUvA9yuv0n1lZji7Wn
+	 jvSchBZyQYn4mrGJOsK6kEB5HXN85heD72PRwcSiM3YS0oq1MphGtO6HNzFCHpS341TOO
+	 mR2WBNhGqwIE70R8pJ3w6m6C0QuiVrZldUT8XhIWcxT9uVWJN1l8NyuLRUta2a2+8clh5
+	 hugOCTewUbUq0bbk4r8RJi6NlXFKNr1qf9hMJ82HhoVXGFtkAEaNqkCv80dJwGKwepQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=alXrDtWI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QylmG/42";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10055606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:57:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23447606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:58:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=alXrDtWI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 226F31F0092B;
-	Tue,  8 Dec 2026 15:57:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QylmG/42
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 228DC1F0092B;
+	Tue,  8 Dec 2026 15:58:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745434;
-	bh=1SOBW4UHiWrpG9hy6ibaSHPh4EHbVURbWdrUEpL6Re0=;
+	s=k20260515; t=1796745512;
+	bh=i5HebeDxOc1R3gJyjPEH66cyQpr8l+PtzO3RQdFqK0A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=alXrDtWIIM1mg1HecbxtBVDGJZaQeBdn8dP+zvM+txKB4euivsF5DgUPasoeQVAhb
-	 2VVHDPxpXGj2hKgTwL+zOgyQp+cM45ZhVvbu3BRBeMVeqXym2FQidsqJHVZc12gDoC
-	 nNjm4dHY/7UxgfD0vsZEtYteup4QSSIEL7Qpv1i99aqZFEaUE3Aiehp/RTr3DfiWeg
-	 aGDRhDJbuIUz+miGBLdK9NVlOIBbSqA9uTdsZbIZfHuJmLk9LhZdg5D1buHHEPSqr4
-	 PNxq0OVjptJptWJeQBjZVE4DjqVEIhOAjvDtccpeYGtwB2d4kZ5egHS/w1U8uUnkWA
-	 1e2ImNhllxwCA==
+	b=QylmG/42y9O6CMUpiCvsgIakuDZQfiq0WF0xRwO2msUt1Myr2gAkYOs+EDPSI7jDw
+	 P14U4QcwZDN8UCkS7cOg83xnG+iKceWby2cXvmt/RezVAMb6g2uUQUSozGpOU/GlQ/
+	 j4RmJ3EjUkYedCKLbJ1XpyUVT+n0d2lPUBYDWXzOw+O4q7sT4SRQVA6t9QOXtMbP8R
+	 pNikSwoisn3zVzauOqQynWSDl5LJNzsNlIJAxvoj/sQJn0Pw6O0Qbzoo1LYgYKUmOw
+	 5nLyxcrNb1jcHIagqDb2zTuvCYCyP8O+6evI/KaLwkhawepZxBLod5AUEYOZmcZZWe
+	 Y0rJkdDJZGR2A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Lin Tzu Yang <rongh7426@gmail.com>,
-	Keith Busch <kbusch@kernel.org>,
+Cc: Eric Dumazet <edumazet@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y] nvmet: fix one-byte overflow in configfs string show callbacks
-Date: Tue,  8 Dec 2026 10:57:12 -0500
-Message-ID: <20261208155704.2730915-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y 1/3] inet: move reqsk_queue_alloc() to net/ipv4/inet_connection_sock.c
+Date: Tue,  8 Dec 2026 10:58:28 -0500
+Message-ID: <20261208155809.2727611-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120732-consult-saddling-68c9@gregkh>
-References: <2026120732-consult-saddling-68c9@gregkh>
+In-Reply-To: <2026120746-stroller-luckiness-e8b6@gregkh>
+References: <2026120746-stroller-luckiness-e8b6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,78 +62,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Lin Tzu Yang <rongh7426@gmail.com>
+From: Eric Dumazet <edumazet@google.com>
 
-[ Upstream commit da4d3b7a809a62d230d05aea80272f7682e890e2 ]
+[ Upstream commit d5c539155431cfb93d3ea8080649ea093102a490 ]
 
-The show callbacks for the namespace attribute device_path and the
-host attributes dhchap_key and dhchap_ctrl_key print the stored string
-with sprintf(page, "%s\n", ...). configfs accepts up to 4095 bytes in a
-store, and the store side keeps them all, so with a 4095-byte value the
-show writes the string, the newline and the terminating NUL, one byte
-past the PAGE_SIZE buffer.
+Only called once from inet_csk_listen_start(), it can be static.
 
-KASAN in a QEMU arm64 guest, after writing 4095 bytes to
-namespaces/1/device_path and reading it back:
-
-  BUG: KASAN: slab-out-of-bounds in vsnprintf+0xdd8/0xdfc
-  Write of size 1 at addr ffff0000127cf000 by task cat/4329
-   vsnprintf+0xdd8/0xdfc
-   sprintf+0xb0/0xec
-   nvmet_ns_device_path_show+0x44/0x68
-   configfs_read_iter+0x284/0x46c
-  The buggy address is located 0 bytes to the right of
-   allocated 4096-byte region
-
-dhchap_key and dhchap_ctrl_key with "DHHC-1:00:" followed by 4085
-bytes give the same report.
-
-Use scnprintf() with PAGE_SIZE, as the passthru device_path show
-already does. A value that does not fit loses its trailing newline
-instead of overflowing the buffer.
-
-Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
-Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20260204055147.1682705-2-edumazet@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: 90fecf474972 ("tcp: drain the queues of a listen() that fails")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/configfs.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ include/net/request_sock.h      |  2 --
+ net/core/request_sock.c         | 24 ------------------------
+ net/ipv4/inet_connection_sock.c |  9 +++++++++
+ 3 files changed, 9 insertions(+), 26 deletions(-)
 
-diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
-index 077055558ffda..8c94f675cb00a 100644
---- a/drivers/nvme/target/configfs.c
-+++ b/drivers/nvme/target/configfs.c
-@@ -532,7 +532,8 @@ CONFIGFS_ATTR(nvmet_, addr_tsas);
-  */
- static ssize_t nvmet_ns_device_path_show(struct config_item *item, char *page)
- {
--	return sprintf(page, "%s\n", to_nvmet_ns(item)->device_path);
-+	return scnprintf(page, PAGE_SIZE, "%s\n",
-+			 to_nvmet_ns(item)->device_path);
+diff --git a/include/net/request_sock.h b/include/net/request_sock.h
+index 7ed76b942f4ce..105a5458df9f5 100644
+--- a/include/net/request_sock.h
++++ b/include/net/request_sock.h
+@@ -188,8 +188,6 @@ struct request_sock_queue {
+ 					     */
+ };
+ 
+-void reqsk_queue_alloc(struct request_sock_queue *queue);
+-
+ void reqsk_fastopen_remove(struct sock *sk, struct request_sock *req,
+ 			   bool reset);
+ 
+diff --git a/net/core/request_sock.c b/net/core/request_sock.c
+index 63de5c635842b..9832f4490d2b6 100644
+--- a/net/core/request_sock.c
++++ b/net/core/request_sock.c
+@@ -16,30 +16,6 @@
+ 
+ #include <net/request_sock.h>
+ 
+-/*
+- * Maximum number of SYN_RECV sockets in queue per LISTEN socket.
+- * One SYN_RECV socket costs about 80bytes on a 32bit machine.
+- * It would be better to replace it with a global counter for all sockets
+- * but then some measure against one socket starving all other sockets
+- * would be needed.
+- *
+- * The minimum value of it is 128. Experiments with real servers show that
+- * it is absolutely not enough even at 100conn/sec. 256 cures most
+- * of problems.
+- * This value is adjusted to 128 for low memory machines,
+- * and it will increase in proportion to the memory of machine.
+- * Note : Dont forget somaxconn that may limit backlog too.
+- */
+-
+-void reqsk_queue_alloc(struct request_sock_queue *queue)
+-{
+-	queue->fastopenq.rskq_rst_head = NULL;
+-	queue->fastopenq.rskq_rst_tail = NULL;
+-	queue->fastopenq.qlen = 0;
+-
+-	queue->rskq_accept_head = NULL;
+-}
+-
+ /*
+  * This function is called to set a Fast Open socket's "fastopen_rsk" field
+  * to NULL when a TFO socket no longer needs to access the request_sock.
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index 18de3512c624c..c9ab2d6e25372 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1303,6 +1303,15 @@ static int inet_ulp_can_listen(const struct sock *sk)
+ 	return 0;
  }
  
- static ssize_t nvmet_ns_device_path_store(struct config_item *item,
-@@ -2212,7 +2213,7 @@ static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
- 	if (!dhchap_secret)
- 		ret = sprintf(page, "\n");
- 	else
--		ret = sprintf(page, "%s\n", dhchap_secret);
-+		ret = scnprintf(page, PAGE_SIZE, "%s\n", dhchap_secret);
- 	up_read(&nvmet_config_sem);
- 	return ret;
- }
-@@ -2245,7 +2246,7 @@ static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
- 	if (!dhchap_secret)
- 		ret = sprintf(page, "\n");
- 	else
--		ret = sprintf(page, "%s\n", dhchap_secret);
-+		ret = scnprintf(page, PAGE_SIZE, "%s\n", dhchap_secret);
- 	up_read(&nvmet_config_sem);
- 	return ret;
- }
++static void reqsk_queue_alloc(struct request_sock_queue *queue)
++{
++	queue->fastopenq.rskq_rst_head = NULL;
++	queue->fastopenq.rskq_rst_tail = NULL;
++	queue->fastopenq.qlen = 0;
++
++	queue->rskq_accept_head = NULL;
++}
++
+ int inet_csk_listen_start(struct sock *sk)
+ {
+ 	struct inet_connection_sock *icsk = inet_csk(sk);
 -- 
 2.53.0
 
