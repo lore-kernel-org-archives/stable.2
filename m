@@ -1,108 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796708659;
-	b=0vviwVOm6kSHTusHYWEY42VB2ZG8sV8JpQglCBNhik4UDSwNmrYNn+vh38wgLY2GNPuD
-	 B0nsbd5J+6ybU2Puh2jJqA3LseE9CkKWNYKGcM6z/L7/0gvvL19uvHBxTDxkIJkGmzkiR
-	 8RRBwsUdA0HHAOfAbgxvbN7t3M3kSgehQ6apObBk3MKlwRpcPsktPY55HmZeqLcvLVx5R
-	 lqmzHrK617eqkjoGZNbuN+3C1764p9mrLOx53EkrLFNKlgHb+EXwOaGAff+ObI7yFleq3
-	 sozgZ7On4NfeL3qP4IHSrVcrYq80plNk6ij9DEWy7GnEeZRXalWU4UScWMM5EYBCqgw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796708659;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gm-Features:Message-ID:Subject:To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=xSNS1p0t8YPHjRp2CvVUxUHTrVqHDdR690VZKRtsznQ=;
-	b=11pEDIhAHOijhVi6hZySYghSBeCmx0G+rJSb3DTFzhhHxhoyS6xXZaGYJC+THOUpp+Hp
-	 fCCCztBqQ6K8ljzFb6P2So2Uf/eWEP5V+4ma1wzUR9ypZxr2dp2dKj8RzgCI4E76+Go29
-	 JQuNRAyojZmr/CbEQ3VytJdvYGbp04dvuI4qcKY9yAjWMAO4WWUC8TaygabkfBtqbf95F
-	 jQunM57IHpPCewrgXLe62HUBNAJoKu4Sf5+LcrK6dJAa28YkAPkNAbk4VMD3MR1ZWUUXI
-	 tqi1Yy12M8K4Zj17vBjurZGruZO9IWJFNspqEer4sEPkZc/mYUrfcRKsNBjaEUqqTcQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=atZt6X53;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796709055;
+	b=lxr3mXI//dDuM4rnEcdLPgjpviMuwCGbJ4UCNm3Ym+BnqZvfqXnBbq6O/fNQHyYgZ6b7
+	 qTbtbTLO/4yp8xR47zDcMcCC3nWQ53nx6GqpXCsIEMYHoaAT1rNh01kyGPWChnR7QXdpG
+	 wfEnBwxc8DjGr1zb/MmrtllQ3Z2I2ykPu8ronYAugF7KIe5w+PcaTm6o6p/8ISgs18q0K
+	 z8USQt2y6tsSqzclEIysRofzY3rhcGxoBBWmLBEI4fJ7bi0DyVUU1rx0TbzqOEJ86sD+e
+	 ItbEjEof0Gmz3A53MheIDvv5r0F+G1VCTJ6IwhlzG5zVS1HPARBrVXaKD4FrrXi1WQw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796709055;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=5wdqLgrOb/oDJZvuca3YquYRp/Q7DK7XMCPJhlhFgTA=;
+	b=uOwlR/3THAUOoVZXQSMlvEQ8LpG/YzmR926mzPFrcjxpQwZGQf/BE2KkFOAp2dUXtoXm
+	 CDeDe29Df7JUqW+C2TGGRqjZ9NwWCA7CA+YE4UOwXtqOmB9INHzAZT2dEgGs5ibpREd03
+	 ZNsh0NtZemj9pdz5xrxxZGxKlQkk+/jfiRoK9TOeMmHtrgaWc0wGawX6JpxC6sARX3XVT
+	 OFMXqM8qUDoytmE2+XChNQNXqxiX4Etyrnf+csQ7Dox0/4yU3lv9m+5tmTcgTM0x7400K
+	 Jy/9XxYQ0ILCBRloq8pBo4+/pkf5ks6Wpg+b1SthkO0kz9hMlc6mkeubduIs+rZvy8g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FzChwE3f;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98F79606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 05:44:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98F79606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C666606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 05:50:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C666606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=atZt6X53
-Received: from pps.filterd (m0148461.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B847d3q2686343
-	for <stable@vger.kernel.org>; Mon, 7 Dec 2026 21:44:18 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=
-	content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=xSNS1p0t8YPHjRp2CvVUxUHTrVqHDdR690VZK
-	RtsznQ=; b=atZt6X53q2fbKEYbtpASuaP0dEGX3OUZVA14rZiaBkCr9ZYcv7cWD
-	f12OjkyFO+bQGamUPdrqIWLfmMctvRcGpUgXwFrf86CeC0i9YxT+Ywp01jDj1+hD
-	z171u30laN9K1NQ1crtM++/cLU9sDd3FKJs9v+5VojHyn0EQQbolg/LRefWY4IzP
-	NVH12pMF1UrttqXOFtj0zIFVRRGsCwsjbB05dIsSW4Ias9CiibFyHJd1QhKG6052
-	jVCmouSaEgP9Wf4Exwufn3wVyUKl4XCujACmj+u+JJG6cuEwe95jmr3EUHs/6em3
-	PX6AEz9sHDuvfzQqT3+3LvgKtJa5ecx5A==
-Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com [209.85.208.71])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jcgk9xuak-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Mon, 07 Dec 2026 21:44:17 -0800 (PST)
-Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6bd7b85773fso121151a12.2
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 21:44:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796708656; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GIun6o1c0s8Qz1hcGtD/W2opHnFzyMd9pdEepdWPsXOROSWJhk4pnu18CyVYORafs6
-         OFy6xAZDC5+1ti2PDqP7Ozk2flb8GjC7XFl/LCVMf89JbH7iFiBu30YL6nenZBTNlLZL
-         y+TmOn0ZfW7fT+8cVYkqGdVcqMf93mhXUlXZ0wXUX4M93ZsaKKNGSES6tNpoLf/k41+i
-         SIcpe+IWdsq/yPx32Wa5FqeNAgUD2uMbkRsGeAIW+S4vUqkZ70zuqRLu8NPg1I626uCd
-         2zroVO0YtoVbq/EoFEljIKi6yC1D1s8IOYIjtjz4ZF/b1o66TxqhGBuVyDS2vOvKvF7y
-         g36Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version;
-        bh=xSNS1p0t8YPHjRp2CvVUxUHTrVqHDdR690VZKRtsznQ=;
-        fh=G0Ksds8CLPiXsuHWVEY3djUVyjQrqhP00QL0V3Xxmfw=;
-        b=F/WCweiJh0Tq9BCVyxssjTpZ/K5RG5hBMuDPvKDZ6TEcGETaI1tOC2ArScVpLenquc
-         KXVe4uAxBJHZPlUjOA9UCaUrpGuOjngTLP5q/1dR/kIUk9RassbeTQkkDfQEHuvOvlf1
-         t2FSYmI/0n7aHQYWvshl3aSdr32vC9hEdJeupD+8QGvHnCikbdW7ylLIx24RzuARQsnJ
-         PufEhPc1Jv7SM4seswZKHkwbTGN1hTdOEm1AM20oSczKDrlKdSCFuvvQhNydErsFOEMT
-         N8ZH7ZxyVis/9TCp8WdDAnUIRNI4Epb4D3ImR7GLCv6d6ZgpGyryqlsbnOzFvsM01JUL
-         oQcg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796708656; x=1797313456;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xSNS1p0t8YPHjRp2CvVUxUHTrVqHDdR690VZKRtsznQ=;
-        b=ooakGMIOn9UqYh3j0kKEmSzTTOlNMr7z4atEnhhlj2nThiO6jrq7UTPyIcSMCiXSH3
-         TebxJGz7s4hk82xk5YvueDRDOd39E9yUfmZq6FzK2JOqAqoNADDf1pVhrvS9Y4eHRUNg
-         GkHiCtgt77K5uZSk7HRbr/HhrLVBdx6L1nmokm+YILpYq4z1x8g9vJDIIpA9QdnpPHtw
-         0WuHsZPTkL1Pna9LMuimjbcniGbQa9lgz2qepW3P+Ox7IKJ3lFcbOpVF5irIYcIm7rfa
-         8yA2lrK8LvizuXDyMicJ6UFYa7q1pUENWpzjRe+B63y3snU7BNmxqH/Za6NgukSg6dwx
-         B4sg==
-X-Forwarded-Encrypted: i=1; AL+hErHJcCKAWoo0ytnCF3UwZ3h3pzRvb41RH97+nlQqlaRtQrhFRZTJ+Zw6q5LMnuP1+3G7jBzn+4s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFoRp4smWuPOn8mprOF8bpD+/8Ep0t7Uhdi/hQXLa8q5SVAhMTe
-	AIMZV6WXbrPpZfPbhjxA4LwwIOlDD4AQHrtceVvo1VZPCOszo8TURGw6LJLyJ+pKq8w26KvO6yd
-	pM9n7MkYwOT2KszDfuF/MChLZ1ltutZuAoGKPg3CdMJJCeiWHNjVpHmTs5jrHujeY8kYjA8K4pJ
-	WchSDmfbE6MjoZTj51HSyR41zCbf89pGk=
-X-Gm-Gg: AZFdTZeMWat/lPN9JrS0OUwqCYYn/1sgPy8pIX1EEPEtrm4P7DcYQIk3jonFgjicoqN
-	+Cth786iwGpl5Ze8rKe261LZOXRGuyakyxYp1d5ZWKB7SoAGObuRu0aqFBCdaLYfDsvqV7HbF1H
-	yKseME19Cjle8vax9BqVQmJP+T8to6HqixK6PPAPNKZBA1iqDZY+z5U2B+
-X-Received: by 2002:a05:6402:3645:b0:6b8:5823:1ccf with SMTP id 4fb4d7f45d1cf-6bcc213f1b1mr7961750a12.28.1796708656445;
-        Mon, 07 Dec 2026 21:44:16 -0800 (PST)
-X-Received: by 2002:a05:6402:3645:b0:6b8:5823:1ccf with SMTP id
- 4fb4d7f45d1cf-6bcc213f1b1mr7961729a12.28.1796708656044; Mon, 07 Dec 2026
- 21:44:16 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FzChwE3f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=5wdqLgrOb/oDJZvuca3YquYRp/Q7DK7XMCPJhlhFgTA=;
+	b=FzChwE3frd7fB3aaoA/29KkKptDYvrpm3GkuAkxuU8M0wI+BYrE2ZyCXVTibiA
+	WlxXbJsQymSsLsPXgio0eRgA+pKAIo1TLDIZsm1spxqtw9c/B3T0wRm/5VkB2/pF
+	90CW8VNKl8hUG2AAVfNj1LRA4E12TWhUZu57ubWb43VcU=
+Received: from [IPV6:2409:8900:1a97:b353:811f:ee8:12a9:71f0] (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3l3ylmhdrTNHBNA--.39409S2;
+	Tue, 08 Dec 2026 13:50:31 +0800 (CST)
+Message-ID: <c9f4b22b-ac16-48d0-b390-483e58615483@163.com>
+Date: Tue, 8 Dec 2026 13:50:29 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -112,61 +54,231 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206112432.2391601-1-tahsin@meta.com> <dce8c962-396c-4ac8-aece-c27926dd6a54@linux.dev>
- <axcE7UxW/ZPPvqQ4@devvm20253.cco0.facebook.com>
-In-Reply-To: <axcE7UxW/ZPPvqQ4@devvm20253.cco0.facebook.com>
-From: Tahsin Erdogan <tahsin@meta.com>
-Date: Mon, 7 Dec 2026 21:44:03 -0800
-X-Gm-Features: Aa3M54reCeL-Q84ovGbwIXrx6GP_WWI-UZOu5gj0dib20OHsKWVwDoNmaHGq48E
-Message-ID: <CAC06M+XbbTX7qOE_8yrUceY5fLuXZv3VtruKA8v+49c4oX1Jsw@mail.gmail.com>
-Subject: Re: [PATCH net v2] tcp: fix scheduler starvation in tcp_sendmsg_locked()
-To: Joe Damato <joe@dama.to>, Jiayuan Chen <jiayuan.chen@linux.dev>,
-        Tahsin Erdogan <tahsin@meta.com>, netdev@vger.kernel.org,
-        Eric Dumazet <edumazet@kernel.org>,
-        Neal Cardwell <ncardwell@google.com>,
-        Kuniyuki Iwashima <kuniyu@google.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
-        Ray Zhang <sgzhang@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-ORIG-GUID: Qb8Cc1VpJ0DyNR52Vs4d2yOwYpJ3hatP
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyMiBTYWx0ZWRfX9dbHe3QIaXXY
- fl7MKdaY1OZ0tS6x74PEceV9H4XVd4n/qoqqKcWh+bzBKtoJChZh+qP7/wBVkEyf2zI18oD1mr6
- Bllkvj1EPwt9WyaxXNOto7GrRaiGjY0NrIysIcjenZJOFeXJx4sDz6efJYHUt4hoo1L27WIlv5C
- WHx3ekLjtrhRx9qGsOJUwpaNWZxC+cN6wTVmcqzMK7kebffS/Fm3qztxCFSNs2rIjn3lwY2D//0
- PodhxPuNIjIe4iG6W7gJkEBJEeE9ZR2twN2WISsmZj+M6QggP3Lh96zVW4GuJNvjS9qrKxqtGBe
- snoW4cBFuaXLDbqhJO+z917SP0ZEmoVir5cfdm3SXEMh0dWBa6bEHXR0eKt2pE0v9AL8I4odBk+
- EH7YtihO9X5Xx3gAZcg2zMH4Oyy1oduLOWnI7m7chjiWAZoKI6x3WXd/Iwb5/2tQjJ+fC8WbqIM
- B7krgxkwpWKShIr7Xcw==
-X-Proofpoint-GUID: Qb8Cc1VpJ0DyNR52Vs4d2yOwYpJ3hatP
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyMiBTYWx0ZWRfX0zUJ1dFyuGW8
- 2dUvQroSR//tM/y8RYYkprv/DwLdYiUUiWZmAmp0E0erUYeHlGM/7rmK5LnJky7NPyjOTT8ebKo
- LG08w7aboU7R0apsKc/YOU0GteLn3JQ=
-X-Authority-Analysis: v=2.4 cv=cPJ1IVeN c=1 sm=1 tr=0 ts=6b179931 cx=c_pps
- a=9KvDgq78n9V61H3VJbnhTw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=03ozwUkBphtHgyqjj1sw:22
- a=TVm1I9kV9iBwHKuEtE4A:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
- a=j5kO0B45gQVIxiUYEfTy:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ntfs: write new sizes before freeing clusters when
+ shrinking
+To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: ntfs@lists.linux.dev, stable@vger.kernel.org
+References: <20261208-ntfs-shrink-size-order-v1-1-37df51d006a7@proton.me>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261208-ntfs-shrink-size-order-v1-1-37df51d006a7@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3l3ylmhdrTNHBNA--.39409S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JrW3Ww4rCF4rXw18tw43KFg_yoW3XFW7pr
+	ZxCr9xt3saqwnrKrnxt3W0q3WF9w1rKryjv345GF1xCa9Y9w1xWF9rK3yrWrWIyrZ8J3Z8
+	tFWDJw47WFZ0vF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U24iUUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6gdwO2sXmqcB8QAA3X
 
-On Mon, Dec 7, 2026 at 11:11=E2=80=AFAM Joe Damato <joe@dama.to> wrote:
-> On Mon, Dec 07, 2026 at 06:48:33PM +0800, Jiayuan Chen wrote:
-> > It also adds back a cond_resched() for small backlogs, which is what
-> > 16c610162d1f tried to avoid.
 
-This is a valid concern. I reproduced the workload from 16c610162d1f as
-closely as possible on v6.18.66 with PREEMPT_NONE. The baseline with
-commit 16c610162d1f ("net: call cond_resched() less often in
-__release_sock()") and the v6.18.y backport of c4e4056b2135 ("net: count
-last skb of each sk_backlog pass in __release_sock()") was nearly clean,
-while applying v2 brought back the retransmission, loss-probe, and DSACK
-behavior that 16c610162d1f addressed.
 
-I will not pursue v2 as submitted. Ideas for an alternative fix are welcome=
-.
+在 2026/12/8 10:30, Ernest Borowski via B4 Relay 写道:
+> From: Ernest Borowski <ernest.borowski.git@proton.me>
+> 
+> ntfs_non_resident_attr_shrink() first frees the clusters past the new
+> size and writes the smaller allocated size to the attribute record.
+> After that, it allocates a new search context and looks up the attribute
+> record to write the data and initialized sizes. If that allocation or
+> lookup fails, the record is left with the old data size larger than the
+> new allocated size. After a remount, the inode is rejected as corrupt
+> with -EIO, and ntfsck reports the corruption. A truncate reaches this
+> path through ntfs_setattr_size(), and a failed buffered write through
+> ntfs_write_rollback().
+> 
+> Write the new data and initialized sizes to the attribute record before
+> freeing the clusters. If freeing the clusters fails afterwards, the
+> attribute is left with more clusters than its data size needs, which is
+> valid. Drop the page cache past the new size after the size update and
+> before freeing the clusters. Because a failure can now happen after the
+> data size changed, make ntfs_setattr_size() restore the inode size from
+> the data size in the record instead of the old size, as
+> ntfs_write_rollback() already does.
+> 
+> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> ---
+>   fs/ntfs/attrib.c | 113 +++++++++++++++++++++++++++++++------------------------
+>   fs/ntfs/file.c   |   7 +++-
+>   2 files changed, 69 insertions(+), 51 deletions(-)
+> 
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 54335472048..89a4ca63353 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -4480,6 +4480,53 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+>   
+>   	if (first_free_vcn < 0)
+>   		return -EINVAL;
+> +
+> +	/*
+> +	 * Write the new sizes before freeing the clusters past them.  A
+> +	 * failure after that leaves the attribute with more clusters than its
+> +	 * size needs, which is valid.  Freeing first left the old data size
+> +	 * above the new allocated size when the size update failed, and the
+> +	 * inode then failed to load as corrupt.
+> +	 */
+> +	ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
+> +	if (IS_ERR(ctx)) {
+> +		ntfs_error(vol->sb, "%s: Failed to get search context", __func__);
+> +		return PTR_ERR(ctx);
+> +	}
+> +
+> +	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
+> +			       CASE_SENSITIVE, 0, NULL, 0, ctx);
+> +	if (err) {
+> +		if (err == -ENOENT)
+> +			err = -EIO;
+> +		ntfs_debug("Eeek! Lookup of first attribute extent failed.\n");
+> +		goto put_err_out;
+> +	}
+> +
+> +	/* Update data and initialized size. */
+> +	ni->data_size = newsize;
+> +	ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
+> +	if (newsize < ni->initialized_size) {
+> +		ni->initialized_size = newsize;
+> +		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(newsize);
+> +	}
+> +	mark_mft_record_dirty(ctx->ntfs_ino);
+> +	ntfs_attr_put_search_ctx(ctx);
+> +
+> +	/* Update data size in the index. */
+> +	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
+> +		NInoSetFileNameDirty(ni);
+> +
+> +	/*
+> +	 * Drop any page-cache folios that now lie beyond the shrunk
+> +	 * attribute. The clusters backing them are freed below and the
+> +	 * runlist truncated, so leaving stale dirty folios around makes a
+> +	 * later writeback map a vcn past the new allocation, which fails with
+> +	 * -ENOENT and loses the write.
+> +	 */
+> +	if (!pagecache_truncated)
+> +		truncate_inode_pages(VFS_I(ni)->i_mapping, newsize);
+> +
+>   	/*
+>   	 * Compare the new allocation with the old one and only deallocate
+>   	 * clusters if there is a change.
+> @@ -4551,63 +4598,29 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+>   			up_write(&ni->runlist.lock);
+>   	}
+>   
+> -	/* Get the first attribute record. */
+> -	ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
+> -	if (IS_ERR(ctx)) {
+> -		ntfs_error(vol->sb, "%s: Failed to get search context", __func__);
+> -		return PTR_ERR(ctx);
+> -	}
+> -
+> -	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
+> -				CASE_SENSITIVE, 0, NULL, 0, ctx);
+> -	if (err) {
+> -		if (err == -ENOENT)
+> -			err = -EIO;
+> -		ntfs_debug("Eeek! Lookup of first attribute extent failed. Leaving inconstant metadata.\n");
+> -		goto put_err_out;
+> -	}
+> -
+> -	/* Update data and initialized size. */
+> -	ni->data_size = newsize;
+> -	ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
+> -	if (newsize < ni->initialized_size) {
+> -		ni->initialized_size = newsize;
+> -		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(newsize);
+> -	}
+> -
+>   	/*
+> -	 * Drop any page-cache folios that now lie beyond the shrunk
+> -	 * attribute. The clusters backing them have just been freed and the
+> -	 * runlist truncated, so leaving stale dirty folios around makes a
+> -	 * later writeback map a vcn past the new allocation, which fails with
+> -	 * -ENOENT and loses the write.
+> +	 * If the attribute now has zero size, make it resident.  This is
+> +	 * optional, so a failure leaves it non-resident.
+>   	 */
+> -	if (!pagecache_truncated)
+> -		truncate_inode_pages(VFS_I(ni)->i_mapping, newsize);
+> -
+> -	/* Update data size in the index. */
+> -	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
+> -		NInoSetFileNameDirty(ni);
+> -
+> -	/* If the attribute now has zero size, make it resident. */
+>   	if (!newsize && !NInoEncrypted(ni) && !NInoCompressed(ni)) {
+> -		if (!runlist_locked)
+> -			down_write(&ni->runlist.lock);
+> -		err = ntfs_attr_make_resident(ni, ctx);
+> -		if (!runlist_locked)
+> -			up_write(&ni->runlist.lock);
+> -		if (err) {
+> -			/* If couldn't make resident, just continue. */
+> -			if (err != -EPERM)
+> +		ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
+> +		if (IS_ERR(ctx))
+> +			return 0;
+> +		err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
+> +				       CASE_SENSITIVE, 0, NULL, 0, ctx);
+> +		if (!err) {
 
-pw-bot: cr
+Hi Ernest,
+    Thanks for the patch, One small nit below.
+    A failed lookup here used to return -EIO and is now silently treated
+as success.
+    The attribute was found a moment ago, so a second lookup failing 
+would point at something actually wrong - an ntfs_error() there would
+help.
+
+Thanks,
+Baolin.
+
+> +			if (!runlist_locked)
+> +				down_write(&ni->runlist.lock);
+> +			err = ntfs_attr_make_resident(ni, ctx);
+> +			if (!runlist_locked)
+> +				up_write(&ni->runlist.lock);
+> +			if (err && err != -EPERM)
+>   				ntfs_error(ni->vol->sb,
+>   					"Failed to make attribute resident. Leaving as is...\n");
+> +			mark_mft_record_dirty(ctx->ntfs_ino);
+>   		}
+> +		ntfs_attr_put_search_ctx(ctx);
+>   	}
+> -
+> -	/* Set the inode dirty so it is written out later. */
+> -	mark_mft_record_dirty(ctx->ntfs_ino);
+> -	/* Done! */
+> -	ntfs_attr_put_search_ctx(ctx);
+>   	return 0;
+>   put_err_out:
+>   	ntfs_attr_put_search_ctx(ctx);
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 31ff35176e0..de82f9de3f9 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -515,7 +515,12 @@ int ntfs_setattr_size(struct inode *vi, struct iattr *attr)
+>   		err = ntfs_truncate_vfs(vi, attr->ia_size, old_size);
+>   	}
+>   	if (err) {
+> -		i_size_write(vi, old_size);
+> +		/*
+> +		 * A shrink writes the new size before it frees the clusters
+> +		 * past it, so a failure can come after the size changed.
+> +		 * Stay on the durable size, as ntfs_write_rollback() does.
+> +		 */
+> +		i_size_write(vi, ni->data_size);
+>   		goto out_unlock_mapping;
+>   	}
+>   
+> 
+> ---
+> base-commit: dfefdcb22d581ba4606caf43720efbca72d6dd59
+> change-id: 20261208-ntfs-shrink-size-order-93cf36f360fb
+> 
+> Best regards,
+> --
+> Ernest Borowski <ernest.borowski.git@proton.me>
+
