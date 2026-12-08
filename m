@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756297;
-	b=pJrZ22suWs6GAZd21TvcD+C6qLIqnigwxTdACuUezC/6tEdPQWSPSM1uzX8E1sFGr4OU
-	 oojfdBWBxFuE/yO+4KHT5h/Xy0fUHkigAayICNsT8JXZOtXmjlivtUz6gqKizKEiZoOXs
-	 Nhzmr9P7caUN6uOSWSIVCW5amxmkVi9Oi7cYHFqUE6kLdC6m9j+/QvmXEeglndXv5PvSJ
-	 Aou2TsKUzyoC0iench98fvcQn6pWaBqcx/ssj11umRH9j4S65+PRgm88dTGY6Za3qfRnU
-	 vgx+uYuKPmhwrwDFsr7LisKMO2gZvrplU3f6Rq5SzQSSOMuMKpD+HdXMfB1IWb6kicA==
+	t=1796756469;
+	b=GfJWOKmuzi64IzvuUwhbKXwuqxJWMTvrGC1ItPMacyBa2J4l5LWs6+EwMTFn4pT3wJUV
+	 2cwQZ/7Ct+glXDCppN/2/sgfaPVlCxh+qMVMk9h+6pJuxf1VDgs7A4bgeOeZPrLvJxgz6
+	 BApU+SaWhm2qiVtEB+8m+uzx0xQD6M8tinTID6UoU4PvT0e6qLshH10CEcQYdo6w7VSMf
+	 7TdRsoK/3FajmqhCV7JflU2mnTAbEFLsuLqrRdNaq9iPNa5T9qkvMH+EJjxR7vjh5sOI4
+	 J+ERfX6RQfrpducB5nNUgPkAU0XkGTnIazq/9Z6aOlpHEV0lo7Op6EWWpLaaI2KsVXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756297;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qKbQzASw9ySGSv5Dd/xzRC/Ot1Q7SB8s8kWeGjSieSM=;
-	b=AX9qkaoKDcYZPCWJBnItsZUggJhAFsVhcyTAm01cvaeUG1Z37Ro24dGjRP46iCp8ANpt
-	 F4VIpbewoPwLF5pWE2i9g3b2BJI7QApyn4Xe/XxHZv2dHFzkkM4tM8JuIdC67O05QVBKv
-	 pViyV3ytZNQF4Q3L1BhJv2zrkOzFkjdhdMEgbs+iX6rRQV7z92F2ygbTSiMq1OWHBRCCi
-	 sBBb/llXrEWF887RJ1w8jOa9MTw+9DkOqgzEs38aamb0Anpemh/EQyFqnuH37kyJ9rGAT
-	 rqm5nfugnHWYZ4yI6cgJFg2LBEJ77gg61NOpCwZ9Lz/MPhP6zgh9gLzWKNV00IDAE6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756469;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=r4qfPeqRilrBeSsUQRPuQzWWhNquZd1jezIgf6UvpT4=;
+	b=1CjaN4EGM9AzzXmtxhpLDLQMmM6afSt8oj/6GOQqajRZlloLKWardkcbWgnl+z7myPVk
+	 VTU4BlHJmYgzziKAFzFiVN/IXyOZainQZU+NJtbuv6w+r0uCplbnTPr0isnmXMZonBW0V
+	 hFUNzYwKghNioFFmgXB6GhqLMKPlloGGof6ykr49G6Z1X+pcrwXcFKnCYciCQwNPJYogP
+	 n+3qAkYQSMsbkszaLXx9SiGjfE/7He/lasS8PzsjiZK8MXvBORU0bhg+/Nw00t21rIpUC
+	 CSxT4+x302nImgZU2dY5e+ceI2RDV1tpCdlVYiOWqPgrLKoRclBQH2GVYv+WfZLCftw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="cCbUdu/I";
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azyq9FtP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7CE8606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:58:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7CE8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B7F6606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 19:01:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=cCbUdu/I
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3282db206d3so165017eec.0
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 10:58:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796756296; x=1797361096; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qKbQzASw9ySGSv5Dd/xzRC/Ot1Q7SB8s8kWeGjSieSM=;
-        b=cCbUdu/IPwaIagarNDTmczsS9nynZEV490t6URBN3vpUHmWaRpRDauJWdfXA+xUO60
-         9nx6tVRt0OeDdvMxK1LRSyjdXgvABmr8YZJiOc9Q99mkokReWGUie6zAvI+515oPMdjo
-         IZf55Or8mCilsZMsO68a7iU22TqLCPqdOc0Ko=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796756296; x=1797361096;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qKbQzASw9ySGSv5Dd/xzRC/Ot1Q7SB8s8kWeGjSieSM=;
-        b=LVmLMZLX1R23NdWo9Nte485Esn9P8NTSSsQPkP4B9hktPMEppa0IClBxA/TDpbCGfL
-         Ph6MavkrbeVF7QlzCdJ8flmnntb/JmclnmihS9lp3L995sgurNj7nYOs/NIEIyCf+Ewu
-         q4jNk3tHtN8DbYMaK0hHbEvDa4Q2HuR4o1aZzfybJv62zIZmGH+pVd51gJJi9SyjiW5t
-         NEtn8Q3H0hDfc5DNlrjv69zITJZxG7KUZOz3I4hnNoYnvaUrpemz8ujZoMGFIA6cr0p0
-         2qQaTtr4/Pt1/400ZrfeSLeKTOibOWU8trmCqIdF4JVj6ZSBCGsblS+lMFX6bQIO/qnV
-         oGPw==
-X-Gm-Message-State: AB4q+uEfloy57rpZ6mpj6HCmbQG7nfi+02gGQcbafwr28jUfgxWJdl7P
-	Ov6L27rGsDWtz96ZPa+27uXENcKS/KsYFBB+m461+JU7cHVWmuRz5KpHx2jl826qZUIyuMvFRWK
-	9sTL4Cz2K
-X-Gm-Gg: AZFdTZeXGrdnrIByDW5XXqXjoBRwIaRqtI0W8drrLf+vSTjo35bfboZGJFyHnmRQYdt
-	8+tEujSqD9TnqAgXT/j3JyXdAp4QTg3onSnTLkI1lP2ru+10qNIBUgJanetlKUrzImzjI16Ccpt
-	aL2MVc8beKEH122Bv6O5B70SkCftUetyKoX3NkRybpiLyW9DOQTnZyFiY/Flmw6RzorxXvi5Rrw
-	5NZLByUPHzUZV0IJdgGaPRli89Iikz0xXec67LsZ+s0h9MKGvXqeBoUBVg4wUyKUDM2H6vLr5Ht
-	9V7jDD9IxoO6YhIQ5bCuyoMDUdXaloyENwAx6FPqSxubOoQfTCPfcpet+CMT2Z7eGgZ30XBgXlt
-	7uI9QnvtXPYebrS1XsV47v8VHEh6XzG1pJuUYD2QsVeWaGGuFzz6BFmtwl+O3LYGaS+nFa28aRn
-	L9c/Qr4ommR4Lj55Xip96L84+syeJFlzOk72k8nIXgEef3rPlkXwe+Ok1IDa44xEhSc8x6sJNQE
-	TknEKsE4tMpXFT2FTK4U8Y09Xd7LR8+wEWZXy8NeZzSrP1kUEgC9j3QBDq9KJkr7LnFLUvNkFXf
-	qLZWzTT4Af49LtSytCT21F0RBU0yFYkJgZKx6LwMK04EKKO7vLFLqAWS40o9ioVtG8lKNs4/AsR
-	VpWzBUXxfuU+4Ug==
-X-Received: by 2002:a05:7301:2095:b0:386:c990:c5a with SMTP id 5a478bee46e88-389bc3ba41dmr384975eec.40.1796756292398;
-        Tue, 08 Dec 2026 10:58:12 -0800 (PST)
-Received: from dianders.sjc.corp.google.com ([2a00:79e0:2e7c:8:1aa0:6b6f:5f49:4726])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm52559185eec.15.2026.12.08.10.58.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 10:58:11 -0800 (PST)
-From: Douglas Anderson <dianders@chromium.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azyq9FtP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D4711F00936;
+	Tue,  8 Dec 2026 19:01:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796756468;
+	bh=r4qfPeqRilrBeSsUQRPuQzWWhNquZd1jezIgf6UvpT4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=azyq9FtPyUfu3qcgW4kUfnCehJazZSHHtef6RYsv1qgOPK+7MExLKnRdiN2Rbhl4R
+	 Dxw18XyaMnVYKfqysCt7FCxi/jrCR/V4b9tSzAdAriQvC0lew68HrltzKFXGoMH/y6
+	 lJ8aUG6j/QckBJacNcvfWBQ0x90XkohqoJAIDZbOlj/liXxJXugCBo5vS6NOqMy2zJ
+	 Q2xNUPujp7x6LSJ9SQ+2ffSDxaGbTGwTzI3EwlhFDrUh/bu+9LvsdCBKXYXLWMZ9dm
+	 pkCIS3bwHXKxD3ix6NXbCG0+dxvcrbpS5TtG8lfHeXxazVFcG9bcbfPdmmjJzvWaBW
+	 dxUemuQHJJvRg==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Douglas Anderson <dianders@chromium.org>,
-	Rong Xu <xur@google.com>,
-	Snehasish Kumar <snehasishk@google.com>,
+Cc: Vineet Gupta <vineet.gupta@linux.dev>,
+	Borislav Petkov <bp@alien8.de>,
 	Nick Desaulniers <ndesaulniers@google.com>,
-	Han Wang <nesthanwang@google.com>,
-	Yabin Cui <yabinc@google.com>,
-	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 6.18.y] kbuild: AutoFDO: Disable Profi (-fno-sample-profile-use-profi)
-Date: Tue,  8 Dec 2026 10:57:55 -0800
-Message-ID: <20261208185755.4151162-1-dianders@chromium.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <2026120846-skimpily-stapling-6169@gregkh>
-References: <2026120846-skimpily-stapling-6169@gregkh>
+	Nathan Chancellor <nathan@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3.y] kbuild: move gcc's -Wconstant-logical-operand to W=2
+Date: Tue,  8 Dec 2026 14:01:06 -0500
+Message-ID: <20261208190049.3462411-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120834-recoup-persuader-fe08@gregkh>
+References: <2026120834-recoup-persuader-fe08@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,79 +63,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Starting in Clang 21 (LLVM commit 2fc4a4a9d3a8 ("[Driver][SamplePGO]
-Enable -fsample-profile-use-profi (#146795)") [1]), the Clang driver
-automatically passes -mllvm -sample-profile-use-profi whenever
--fprofile-sample-use is specified, enabling LLVM's flow-based profile
-inference algorithm (Profi) by default.
+From: Vineet Gupta <vineet.gupta@linux.dev>
 
-However, as Rong Xu noted [2], the kernel's AutoFDO implementation uses
-flow-sensitive discriminators (FS-AFDO), and Profi has known issues with
-FS-AFDO that degrade runtime performance compared to LLVM's original
-profile propagation algorithm. In addition, Profi's min-cost max-flow
-solver (applyFlowInference) can hit pathological compile times (30+
-minutes or hangs) on certain kernel control-flow graphs when profiles
-drift slightly or when combined with GCOV [3].
+[ Upstream commit 4d8996081dd19c177c44a83e74715ddf220e3452 ]
 
-Pass -fno-sample-profile-use-profi to disable Profi and restore the
-original profile propagation behavior that kernel AutoFDO was tested
-with. Guard the flag with clang-min-version 210000 since it was
-introduced in Clang 21 alongside the default change, whereas
-CONFIG_AUTOFDO_CLANG supports Clang 17+. Note that cc-option cannot be
-used to probe for the flag because cc-option invokes Clang with -Werror
-but without -fprofile-sample-use, causing Clang to fail the probe with
--Werror,-Wunused-command-line-argument.
+GCC 17 adds -Wconstant-logical-operand to -Wall. It warns when an operand
+of && or || folds to a constant other than 0 or 1. Unlike clang's version,
+it also checks constant left operands and operators that come from a
+macro expansion. With CONFIG_WERROR=y, an x86 defconfig build fails in
+prepare0:
 
-Although SampleProfileUseProfi currently defaults to false in the LLVM
-backend and is only enabled by the Clang driver, explicitly pass
--Cllvm-args=-sample-profile-use-profi=false in RUSTFLAGS_AUTOFDO_CLANG
-and --mllvm=-sample-profile-use-profi=false in KBUILD_LDFLAGS as well so
-that C, Rust, and ThinLTO flags remain consistent even if rustc or LLVM
-defaults change in the future. Unlike the Clang driver flag
--fno-sample-profile-use-profi (added in Clang 21), the underlying LLVM
--sample-profile-use-profi option was introduced in LLVM 14, which
-predates the LLVM 17+ requirement of CONFIG_AUTOFDO_CLANG, so no version
-checks are needed for the Rust or linker flags.
+  arch/x86/include/asm/cpufeature.h:72:36: error: use of logical '&&' with constant operand '4194304' [-Werror=constant-logical-operand]
 
+The warning is meant to catch && written for &. Kernel history has no
+such catch. Of the 13 earlier kernel fixes for clang's version, only
+commit dd7fe5d9fd6a ("rtc: max31335: Fix comparison in
+max31335_volatile_reg()") fixed a bug that the warning found. Commit
+394b52462020 ("drm/i915/gem: fix bitwise and logical AND mixup") fixed a
+& written for &&, which the warning cannot see. The other fixes rewrote
+correct code. In GCC's own tree, the warning found two sites since it
+was added, and both were false positives.
+
+Disable the warning for GCC unless W=2 is given. Keep clang's version,
+which skips macros and constant left operands.
+
+Suggested-by: Borislav Petkov <bp@alien8.de>
+Link: https://lore.kernel.org/all/20261104160722.1637541-1-vineet.gupta@linux.dev/
+Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
 Cc: stable@vger.kernel.org
-Fixes: 315ad8780a12 ("kbuild: Add AutoFDO support for Clang build")
-Suggested-by: Rong Xu <xur@google.com>
-Reviewed-by: Rong Xu <xur@google.com>
-Reviewed-by: Snehasish Kumar <snehasishk@google.com>
-Link: https://github.com/llvm/llvm-project/commit/2fc4a4a9d3a87a9e11c48ef25522aa17c2a71003 [1]
-Link: https://lore.kernel.org/r/CAF1bQ=S52KWHopqxksctbBirFEr5Mz1dKKMAoWh-dqLHii3Nig@mail.gmail.com [2]
-Link: https://github.com/ClangBuiltLinux/linux/issues/2188 [3]
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
-Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
-Reported-by: Han Wang <nesthanwang@google.com>
-Reported-by: Yabin Cui <yabinc@google.com>
-Link: https://patch.msgid.link/20261106113800.v2.1.I0b27923381ef34cc99cdf8b65fea2e1bafce6370@changeid
+Acked-by: Nick Desaulniers <ndesaulniers@google.com>
+Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+Link: https://patch.msgid.link/20261105175748.3057520-1-vineet.gupta@linux.dev
 Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-(cherry picked from commit 3df238d7a9f5ac7d78115958fd7a36139f61ca34)
-[dianders: Drop the RUSTFLAGS_AUTOFDO_CLANG change; not in 6.18]
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
+[ sashal: Replaced the Kconfig check for -Wconstant-logical-operand with a cc-option probe in the existing GCC-only Makefile block. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- scripts/Makefile.autofdo | 2 ++
- 1 file changed, 2 insertions(+)
+ scripts/Makefile.warn | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/scripts/Makefile.autofdo b/scripts/Makefile.autofdo
-index 0b14a05726ad..19864df44443 100644
---- a/scripts/Makefile.autofdo
-+++ b/scripts/Makefile.autofdo
-@@ -11,11 +11,13 @@ endif
- ifdef CLANG_AUTOFDO_PROFILE
-   CFLAGS_AUTOFDO_CLANG += -fprofile-sample-use=$(CLANG_AUTOFDO_PROFILE) -ffunction-sections
-   CFLAGS_AUTOFDO_CLANG += -fsplit-machine-functions
-+  CFLAGS_AUTOFDO_CLANG += $(if $(call clang-min-version,210000),-fno-sample-profile-use-profi)
+diff --git a/scripts/Makefile.warn b/scripts/Makefile.warn
+index 35af7d6c6d183..5216a0ffd41ce 100644
+--- a/scripts/Makefile.warn
++++ b/scripts/Makefile.warn
+@@ -167,6 +167,7 @@ endif
+ 
+ ifdef CONFIG_CC_IS_GCC
+ KBUILD_CFLAGS += -Wno-maybe-uninitialized
++KBUILD_CFLAGS += $(call cc-option, -Wno-constant-logical-operand)
  endif
  
- ifdef CONFIG_LTO_CLANG_THIN
-   ifdef CLANG_AUTOFDO_PROFILE
-     KBUILD_LDFLAGS += --lto-sample-profile=$(CLANG_AUTOFDO_PROFILE)
-+    KBUILD_LDFLAGS += --mllvm=-sample-profile-use-profi=false
-   endif
-   KBUILD_LDFLAGS += --mllvm=-enable-fs-discriminator=true --mllvm=-improved-fs-discriminator=true -plugin-opt=thinlto
-   KBUILD_LDFLAGS += $(call ld-option,-plugin-opt=-function-splitting=all,-plugin-opt=-split-machine-functions)
+ endif
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.53.0
 
