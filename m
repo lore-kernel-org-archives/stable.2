@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754564;
-	b=2fHhDB3QT9kcKRLDaSu9AT65agmuGLROLwS+uFhDSiOs+z73fVnOFexUrqTFb9udcNI2
-	 78tC0oeFEj3a+eZYIhZCTXMEQwZdpOOrSAxCOhTDDI+QEwMX/rVDSXgtJjXFVGyUHktU7
-	 lI37dZj+ByIoiOerDOnkR3A56iDVWCQdxAJZH9UlvKPXeXHcnsSM0KDjPNqPVUI4L+LOt
-	 RiZqVT8izMQhjijHWH8PEBUlSfE/zbIutatVLOrlpE3te3Dy90V3r1kHMIg1Fw3avJZPz
-	 JmtocXhnerO4fjDK4Cf92HdrjejRNfFI1WXLZqHekyLucfAOFUD3gSir3456R325tCA==
+	t=1796754704;
+	b=FbOvEo9sbOUbpsaMGkWP9xBPS+CzzngDbpK0kJz4S2CGEWuppEAaQWQFJnwccA6U1fja
+	 F6imSEoE8KBUzLy1XfD+dwIniqX+in8rMrgtzdlwDz7gNfsAkQOxa7g1nywFI6smdFYqf
+	 Iy1gFBVfw1a9h/0m4AouTbBoSb1PSjv9+sEHbQQbywo/lIT0mKurGF2lraNRoadOCo+qD
+	 k2vhecp8d0favr+JS4BbYhkI5EUkKZo4nWYAS+fiLqoQHM80eMFG54tngwHxfWG2/utGH
+	 G5qcHzjgfAb42RPvhza+aRKOTTaReztRdCOW6PcBGAwKqL+g2Fwulug1YRZeJmgqhhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754564;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=01g01SX+ik76BHbbxj1nVhtjrOZUX7Qxa49Ezr8VCKw=;
-	b=MFEfSoSVJ4MOkQOl0hpex27uQCfofASmWml8vvhukNWmMKzbBK7PCtT2Tyz0GCcOWFDf
-	 iSW6BXzbjTQ2TAk+tbEEpha1iMetVoTmJFOVdq6SotDNACAT9yotfr1QEhu6q8M3JEtG+
-	 6jbT4RFC8Bke/NvBFysESfXNC1kDsnfArvDvsZEVXKNeDUx4Ykz+2t5EIisFAlayTMZxb
-	 Zu+Qw6296jAFsTwuGWzU128ksssNz81vJXiSvhOX3z2hDU0ZlHs+bOzuM8h0uGw+A41Cu
-	 xg3HEsGXlG5Fgyw1GqVacFGiFYpuIuKSV/o1ANR0e78bCZLaxWtq7IjiHEJn93aO77A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754704;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=4WWx8ukpt8KUMdcqfwTsfMrH10nr/n0VfNdfQcah9Uc=;
+	b=nrSnB3YOGivLQsQSRP/f464LMM8x7kJurnq5QRemIK4nHT1W1E05HU4GpJQLxICpyyLJ
+	 EuN//y+cDaPiUVrCrIJjr+KLqudPNfR2/TLXOI3NH8Or6gZw8DlR7xTzHyLTrMmdFTiOd
+	 tb5EP+oAX1IT4ezGE3Fr0J0bbOQfQsCyfE4RCQgJe7rT/m7oDJyL4yINwjnuLi9K4xcYe
+	 2BqC1ewN6ogNoAZNGOMU1Zzf8bMjRf3c2FatRsxm9ZRByjWXZXAQ/DiSf7Jg4cwMVOxHp
+	 WulYX65fenqlfel3Q1pquWD5Qpl1KnqVk7NxXqLmQGiHnL+SbPJvdQ7vFOIJxZQkL8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJf+nzEX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ghxnGjoP;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FF80606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:29:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46306606A333
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:31:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46306606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJf+nzEX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C03C1F00936;
-	Tue,  8 Dec 2026 18:29:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796754564;
-	bh=01g01SX+ik76BHbbxj1nVhtjrOZUX7Qxa49Ezr8VCKw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oJf+nzEXUrGsFpDFDGguwVmGj7gHV/1zsyvJlLN32sXegjPJS2eaOoE2Q2D8yoAVY
-	 wI5qXF9fqZPcRlIfwcp39N7iVOV7NMWA6tb8OmjUhZ/LlPnkJuI7+QJwxEknJxyBwt
-	 K4e/7aZRtiCBwTNsC6I7jMtGZzsRBGHZha6gWBz/Qznmfqs8aWPkzMzPD5ibiRMo0E
-	 BenAo9a+afUN9CKcWdQMkF0ZKBkkpdUHBdWmXz6HwVTAY0+HHkuQ9XRYm6KFTsHYag
-	 8ZijdX+AcAuVvkFWsNl61Dazf2TrEQwXO9Pqre3vHPuWn6thWVkIef+AC6tk6xgr22
-	 WWMfw3lCN2w8g==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Hyunwoo Kim <imv4bel@gmail.com>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] mptcp: fix use-after-free of the subflow context on the delegated list
-Date: Tue,  8 Dec 2026 13:29:22 -0500
-Message-ID: <20261208182904.3350748-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120808-surging-geology-c30c@gregkh>
-References: <2026120808-surging-geology-c30c@gregkh>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ghxnGjoP
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso10815845e9.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 10:31:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796754703; x=1797359503; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4WWx8ukpt8KUMdcqfwTsfMrH10nr/n0VfNdfQcah9Uc=;
+        b=ghxnGjoPfvtLW0eUH7MNSQpJzeisEjSvA/KQXb38L3aLIR2fof7EhdYrAc8GWBddvz
+         F6Mtnd4TGfcNK1Xw78BiP2ovo5gnx1Xd90ayA1/TS76BH96ivbmWrHWWIMWf64QvSN20
+         SqLVxnowZkoLmxQneQNzFfsoKSDNAIl0WdOLw2q4RPqceybT989nGtQwt6iHJFc8VdUc
+         UWZMGMRv9SCdryXyWEgWNWAqUBRlt9ge7AhAo2CSv5CS85/rh3czlu4qoOzSciBGmu7t
+         rtrQ5ag6rA89vlV7ysqNyNQw2r1bxASz6rie+rjWshLp2ninF/g9TWoO+e2OeqgHX0VA
+         QS7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796754703; x=1797359503;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4WWx8ukpt8KUMdcqfwTsfMrH10nr/n0VfNdfQcah9Uc=;
+        b=IkNWrfkMm4ud2uVw7GdoXKnWKFgQBThQ/f5z2JD/34nlVrBVFEXZKGwhA7nUh15bZU
+         ZZ11234n0EGUuVs3zIfyRM7fSt9TUNDVrPF5pJq+Um9KbpRNlyaZ1lXO56XWUEzglOHU
+         jwQOa4FtEnQh8v/3EeEcgKEN4C4FsIBZ1fZw5F0YtYN/Jepm/fwrb987As6gRciFRVky
+         fMK7QatZ7XdYsS72rv5e2aRP3gRkw7BC9Xx7Mq0jE1y3PMDDmt7SDnPZgWN920ORbV3T
+         k0sxXTjdiQAT3Fah8eDaUXN1vzRwlGS4t+BG5CpomLTJYXSxeESqvnw/bLcZAyUlCZpS
+         ZMdA==
+X-Forwarded-Encrypted: i=1; AL+hErE1HtyLh/lScGtuy86urJ+IDTn29qEPBmrFHORNJKx/ply6+t1VoKt2zwCi5WCHixg5RyO+xhE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8I+EUI7++Za50IaLVPPVrADK2jQgPUD+HQv4fdgsyT2Z4QGOfe
+	p7S5BmoCo/KxqaiyXD0WOzUDRBDx5t4hQUjXhNG90yMLFSdN/IVCiPpwqOJERC7C8bY=
+X-Gm-Gg: AZFdTZdCwUtcCtYXRsae/PGhsHZZ/y14R/7taXrYUoD9B5GSJFanSXv7wXuy9jSDiYM
+	v1Z6lYpJ9gU52PKFd25m84ncpVUwKAQRsdIW8Ef+/wF6eQNN8C+4cPWm7W4dXjf+E7pATVbuj3C
+	ggLOvoW0TTYS+LX+qqtl4ZQyq33f7C7SG8zHQbNgbzaaKrBbqo4A1pPokOXrI35I9xbs5NqTywE
+	cEhnpOkbU2po0EfyFiFL5VUrTnkVMHygsU+a6DoLF91U4t+iRM967wEDmIGmhZgCbP4eaTKmPqV
+	LKKO/I3QDknZUREPklNdFwR1cv2vEawjEGrrqlGnbmC7X+wPn49qhyZMvhzcGkRBhMUnfCa5yK3
+	qH8XWx+wJzyKK9bIWuR+0mmHE29v+qJb2nSITomDSdMfOKC0S09zJBcrdZbwOGI4d430Qhjr9Sm
+	1ad3PNpMgB1AejykSdHh0emiB51ANgXXeBHDql0ZUwiJ61CbKEjwEbXFYSspzQbucuap3HVQLcN
+	tl1uvHzeUWNW7ooqukgJQNLNoWyg48nSZxG2LtC46j8DXW5gb6wS2zdFKCvmlho3KUlL1SceRJ9
+	SCy4YqlPZSqSdWBc4dZHlOO4bJKx1ZiY4jhAC/UGLjVqFZ+df9w=
+X-Received: by 2002:a05:600c:5022:b0:4bb:5fd1:92aa with SMTP id 5b1f17b1804b1-4bc0ed33184mr4581185e9.15.1796754702588;
+        Tue, 08 Dec 2026 10:31:42 -0800 (PST)
+Received: from pathway.suse.cz ([176.114.240.130])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ecb0116sm4280075e9.9.2026.12.08.10.31.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 10:31:41 -0800 (PST)
+Date: Tue, 8 Dec 2026 19:31:39 +0100
+From: Petr Mladek <pmladek@suse.com>
+To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+Cc: printk@lists.linux.dev, John Ogness <john.ogness@linutronix.de>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	linux-kernel@vger.kernel.org,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH v1] printk: clear saved_console_loglevel on
+ /proc/sys/kernel/printk writes
+Message-ID: <axhNCyVB6UzOxJe9@pathway.suse.cz>
+References: <20261127071548.333115-1-xuanqiang.luo@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,370 +100,229 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127071548.333115-1-xuanqiang.luo@linux.dev>
 
-From: Hyunwoo Kim <imv4bel@gmail.com>
+On Fri 2026-11-27 16:15:48, Xuanqiang Luo wrote:
+> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+> 
+> When console logging is temporarily disabled via syslog(2)
+> SYSLOG_ACTION_CONSOLE_OFF (e.g., "dmesg -D" or Plymouth during boot),
+> do_syslog() stores console_loglevel in saved_console_loglevel and later
+> restores it on SYSLOG_ACTION_CONSOLE_ON (e.g., "dmesg -E" or
+> plymouth-quit).
+>
+> Commit 1aaad49e856c ("printk: Restore previous console_loglevel when
+> re-enabling logging") clears saved_console_loglevel on
+> SYSLOG_ACTION_CONSOLE_LEVEL ("dmesg -n") so an explicit loglevel update
+> implicitly re-enables console logging. However, /proc/sys/kernel/printk
+> uses proc_dointvec() directly and leaves saved_console_loglevel stale.
+> If systemd-sysctl sets kernel.printk (e.g., "4 4 1 7") while console
+> logging is disabled during boot, a later SYSLOG_ACTION_CONSOLE_ON
+> silently overwrites console_loglevel back to the old saved value (e.g.,
+> 7), flooding slow serial consoles with notice/info messages.
+>
+> Move saved_console_loglevel to file scope and wrap proc_dointvec() in
+> printk_sysctl_set_loglvl() to reset saved_console_loglevel to
+> LOGLEVEL_DEFAULT on successful writes
 
-[ Upstream commit 308bf0d44e1d9e3d28c668f30f81f985c30612ee ]
+This is good.
 
-mptcp_subflow_delegate() links the subflow context into a per-CPU napi
-list and takes a reference on the subflow socket. The context is a
-separate allocation, reached through icsk_ulp_data, and the list holds
-no reference to it.
+> , while leaving it intact on reads,
+> empty/invalid writes, and non-zero-offset writes ignored under
+> SYSCTL_WRITES_STRICT. Because /proc/sys/kernel/printk always writes
+> starting at console_loglevel, valid offset-0 writes clear
+> saved_console_loglevel even when re-writing the current loglevel (e.g.,
+> kernel.printk = "1 4 1 7"), matching SYSLOG_ACTION_CONSOLE_LEVEL
+> semantics (at the cost of also clearing it if a caller rewrites
+> console_loglevel solely to adjust later fields).
 
-inet_csk_destroy_sock() runs sk_prot->destroy() regardless of the
-outstanding references. That path ends in tcp_cleanup_ulp(), which calls
-subflow_ulp_release(). subflow_ulp_release() frees the context with
-kfree_rcu() but does not remove it from the list. Once the grace period
-elapses and the context is actually freed, the next mptcp_napi_poll()
-dequeues that entry and mptcp_subflow_delegated_next() writes to the
-freed context with list_del_init(). That is the use-after-free.
+This is a lot of words which are hard to follow. It might be enough to
+say that the saved value is cleared only when a new one is set.
 
-The decoded KASAN trace is:
+> Serialize saved_console_loglevel and console_printk[] updates across
+> do_syslog() and /proc/sys/kernel/printk with a dedicated
+> console_loglevel_lock mutex
 
- ==================================================================
- BUG: KASAN: slab-use-after-free in __list_del_entry_valid_or_report (lib/list_debug.c:49)
- Read of size 8 at addr ffff88800cc13cc8 by task poc/88
+Using mutex for synchronizing few assigments look like an overkill.
+Sleeping locks are typically used to synchronize non-trivial
+operations.
 
- CPU: 3 UID: 65534 PID: 88 Comm: poc Not tainted 7.2.0-rc7 #1 PREEMPT(lazy)
- Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
- Call Trace:
-  <IRQ>
-  dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-  print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
-  ? __pfx__raw_spin_lock_irqsave (include/asm-generic/qrwlock.h:122 (discriminator 4))
-  ? __list_del_entry_valid_or_report (lib/list_debug.c:49)
-  kasan_report (mm/kasan/report.c:595)
-  ? __list_del_entry_valid_or_report (lib/list_debug.c:49)
-  __list_del_entry_valid_or_report (lib/list_debug.c:49)
-  mptcp_napi_poll (include/linux/list.h:132 include/linux/list.h:246 include/linux/list.h:318 net/mptcp/protocol.h:787 net/mptcp/protocol.c:4620)
-  ? call_timer_fn (kernel/time/timer.c:1748)
-  __napi_poll (net/core/dev.c:7735)
-  ? __pfx_delayed_work_timer_fn (include/linux/list.h:404 (discriminator 2))
-  net_rx_action (net/core/dev.c:7798 net/core/dev.c:7955)
-  ? __pfx_net_rx_action (include/net/gro.h:525)
-  ? _raw_spin_lock_irq (include/linux/instrumented.h:55 include/linux/atomic/atomic-instrumented.h:1301 include/asm-generic/qspinlock.h:111 include/linux/spinlock.h:187 include/linux/spinlock_api_smp.h:143 kernel/locking/spinlock.c:174)
-  ? __pfx__raw_spin_lock_irq (kernel/locking/spinlock.c:183)
-  ? try_to_wake_up (include/linux/spinlock.h:571 kernel/sched/core.c:4292)
-  handle_softirqs (kernel/softirq.c:622)
-  ? __pfx_handle_softirqs (include/linux/wait_bit.h:77)
-  ? __hrtimer_rearm_deferred (kernel/time/hrtimer.c:707 kernel/time/hrtimer.c:2141 kernel/time/hrtimer.c:2161)
-  do_softirq (kernel/softirq.c:523 (discriminator 20) kernel/softirq.c:510 (discriminator 20))
-  </IRQ>
-  <TASK>
-  __local_bh_enable_ip (kernel/softirq.c:450)
-  inet_stream_connect (net/ipv4/af_inet.c:756)
-  __sys_connect (net/socket.c:2154)
-  ? __pfx___sys_connect (net/socket.c:2136)
-  ? __sys_setsockopt (include/linux/file.h:63 include/linux/file.h:83 net/socket.c:2385)
-  __x64_sys_connect (net/socket.c:2160 net/socket.c:2157 net/socket.c:2157)
-  ? fpregs_assert_state_consistent (include/linux/instrumented.h:82 include/asm-generic/bitops/instrumented-non-atomic.h:141 include/linux/thread_info.h:133 arch/x86/kernel/fpu/core.c:912)
-  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
-  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
- RIP: 0033:0x4216eb
- Code: 48 89 e5 48 83 ec 10 89 55 f8 48 89 75 f0 89 7d fc e8 b9 ec 02 00 8b 55 f8 48 8b 75 f0 41 89 c0 8b 7d fc b8 2a 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 2d 44 89 c7 89 45 fc e8 12 ed 02 00 8b 45 fc
-All code
-========
-   0:	48 89 e5             	mov    %rsp,%rbp
-   3:	48 83 ec 10          	sub    $0x10,%rsp
-   7:	89 55 f8             	mov    %edx,-0x8(%rbp)
-   a:	48 89 75 f0          	mov    %rsi,-0x10(%rbp)
-   e:	89 7d fc             	mov    %edi,-0x4(%rbp)
-  11:	e8 b9 ec 02 00       	call   0x2eccf
-  16:	8b 55 f8             	mov    -0x8(%rbp),%edx
-  19:	48 8b 75 f0          	mov    -0x10(%rbp),%rsi
-  1d:	41 89 c0             	mov    %eax,%r8d
-  20:	8b 7d fc             	mov    -0x4(%rbp),%edi
-  23:	b8 2a 00 00 00       	mov    $0x2a,%eax
-  28:	0f 05                	syscall
-  2a:*	48 3d 00 f0 ff ff    	cmp    $0xfffffffffffff000,%rax		<-- trapping instruction
-  30:	77 2d                	ja     0x5f
-  32:	44 89 c7             	mov    %r8d,%edi
-  35:	89 45 fc             	mov    %eax,-0x4(%rbp)
-  38:	e8 12 ed 02 00       	call   0x2ed4f
-  3d:	8b 45 fc             	mov    -0x4(%rbp),%eax
+Simple spink_lock would be better.
 
-Code starting with the faulting instruction
-===========================================
-   0:	48 3d 00 f0 ff ff    	cmp    $0xfffffffffffff000,%rax
-   6:	77 2d                	ja     0x35
-   8:	44 89 c7             	mov    %r8d,%edi
-   b:	89 45 fc             	mov    %eax,-0x4(%rbp)
-   e:	e8 12 ed 02 00       	call   0x2ed25
-  13:	8b 45 fc             	mov    -0x4(%rbp),%eax
- RSP: 002b:00007fbe0147b1d0 EFLAGS: 00000293 ORIG_RAX: 000000000000002a
- RAX: ffffffffffffffda RBX: 000000000000000a RCX: 00000000004216eb
- RDX: 0000000000000010 RSI: 00007fbe0147b200 RDI: 000000000000000a
- RBP: 00007fbe0147b1e0 R08: 0000000000000000 R09: 0000000000000000
- R10: 00007fbe0147b1f8 R11: 0000000000000293 R12: 00007fbe0147b1f8
- R13: 00007fbe0157b678 R14: 00007fbe0147b1f4 R15: 00007fffd4bc16c0
-  </TASK>
+> (using READ_ONCE/WRITE_ONCE for console_loglevel to match proc_dointvec())
 
- Allocated by task 90:
-  kasan_save_stack (mm/kasan/common.c:57)
-  kasan_save_track (mm/kasan/common.c:78)
-  __kasan_kmalloc (mm/kasan/common.c:398 mm/kasan/common.c:415)
-  __kmalloc_cache_noprof (include/linux/kasan.h:263 mm/slub.c:5489)
-  subflow_create_ctx (include/linux/slab.h:988 include/linux/slab.h:1309 net/mptcp/subflow.c:1845)
-  subflow_ulp_init (net/mptcp/subflow.c:1977)
-  tcp_set_ulp (net/ipv4/tcp_ulp.c:146 net/ipv4/tcp_ulp.c:167)
-  mptcp_subflow_create_socket (net/mptcp/subflow.c:1806)
-  __mptcp_nmpc_sk.part.0 (net/mptcp/protocol.c:111 net/mptcp/protocol.c:143)
-  mptcp_connect (net/mptcp/protocol.c:139 net/mptcp/protocol.c:4009)
-  __inet_stream_connect (net/ipv4/af_inet.c:684)
-  inet_stream_connect (net/ipv4/af_inet.c:755)
-  __sys_connect (net/socket.c:2154)
-  __x64_sys_connect (net/socket.c:2160 net/socket.c:2157 net/socket.c:2157)
-  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
-  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+This does not explain why READ_ONCE/WRITE_ONCE is there. On the 1st
+look, using READ_ONCE/WRITE_ONCE in a code synchronized by mutex
+does not make much sense.
 
- Freed by task 22:
-  kasan_save_stack (mm/kasan/common.c:57)
-  kasan_save_track (mm/kasan/common.c:78)
-  kasan_save_free_info (mm/kasan/generic.c:584)
-  __kasan_slab_free (mm/kasan/common.c:253 mm/kasan/common.c:285)
-  kvfree_rcu_cb (include/linux/kasan.h:235 mm/slub.c:2677 mm/slub.c:6377 mm/slub.c:6662)
-  rcu_core (kernel/rcu/tree.c:2645 kernel/rcu/tree.c:2897)
-  handle_softirqs (kernel/softirq.c:622)
-  run_ksoftirqd (kernel/softirq.c:1076 kernel/softirq.c:1068)
-  smpboot_thread_fn (kernel/smpboot.c:160)
-  kthread (kernel/kthread.c:436)
-  ret_from_fork (arch/x86/kernel/process.c:158)
-  ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
+On the 2nd look, the READ_ONCE/WRITE_ONCE actualy make sense
+because console_loglevel is read without taking any
+locks in several other code paths, especially in
+suppress_message_printing(). So, this is the reason and this is
+also why proc_dointvec() uses the READ_ONCE/WRITE_ONCE.
 
- Last potentially related work creation:
-  kasan_save_stack (mm/kasan/common.c:57)
-  kasan_record_aux_stack (mm/kasan/generic.c:556)
-  __call_rcu_common.constprop.0 (kernel/rcu/tree.c:3159)
-  tcp_cleanup_ulp (net/ipv4/tcp_ulp.c:124)
-  tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2437)
-  inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1282)
-  __tcp_close (net/ipv4/tcp.c:3299)
-  __mptcp_close_ssk (net/mptcp/protocol.c:2648)
-  mptcp_destroy_common (net/mptcp/protocol.c:3442 (discriminator 1))
-  mptcp_destroy (net/mptcp/protocol.c:3651)
-  __mptcp_destroy_sock (net/mptcp/protocol.c:3284)
-  __mptcp_close (net/mptcp/protocol.c:3386)
-  mptcp_close (net/mptcp/protocol.c:3401)
-  inet_release (net/ipv4/af_inet.c:442)
-  __sock_release (net/socket.c:710)
-  sock_close (net/socket.c:1501 (discriminator 1))
-  __fput (fs/file_table.c:512)
-  fput_close_sync (fs/file_table.c:617)
-  __x64_sys_close (fs/open.c:1511 fs/open.c:1496 fs/open.c:1496)
-  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
-  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+> , keeping syslog_lock scoped
+> to ringbuffer reader state and avoiding contention or lock-ordering
+> dependencies with syslog readers and console registration.
 
- Second to last potentially related work creation:
-  kasan_save_stack (mm/kasan/common.c:57)
-  kasan_record_aux_stack (mm/kasan/generic.c:556)
-  kvfree_call_rcu (mm/slab_common.c:1288)
-  tcp_cleanup_ulp (net/ipv4/tcp_ulp.c:124)
-  tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2437)
-  inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1282)
-  __tcp_close (net/ipv4/tcp.c:3299)
-  __mptcp_close_ssk (net/mptcp/protocol.c:2648)
-  mptcp_destroy_common (net/mptcp/protocol.c:3442 (discriminator 1))
-  mptcp_destroy (net/mptcp/protocol.c:3651)
-  __mptcp_destroy_sock (net/mptcp/protocol.c:3284)
-  __mptcp_close (net/mptcp/protocol.c:3386)
-  mptcp_close (net/mptcp/protocol.c:3401)
-  inet_release (net/ipv4/af_inet.c:442)
-  __sock_release (net/socket.c:710)
-  sock_close (net/socket.c:1501 (discriminator 1))
-  __fput (fs/file_table.c:512)
-  fput_close_sync (fs/file_table.c:617)
-  __x64_sys_close (fs/open.c:1511 fs/open.c:1496 fs/open.c:1496)
-  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
-  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+> --- a/kernel/printk/printk.c
+> +++ b/kernel/printk/printk.c
+> @@ -1737,11 +1737,17 @@ static void syslog_clear(void)
+>  	mutex_unlock(&syslog_lock);
+>  }
+>  
+> +/*
+> + * Protects @saved_console_loglevel and serializes syslog(2) and
+> + * /proc/sys/kernel/printk updates to console_printk[].
+> + */
+> +static DEFINE_MUTEX(console_loglevel_lock);
+> +static int saved_console_loglevel = LOGLEVEL_DEFAULT;
+> +
+>  int do_syslog(int type, char __user *buf, int len, int source)
+>  {
+>  	struct printk_info info;
+>  	bool clear = false;
+> -	static int saved_console_loglevel = LOGLEVEL_DEFAULT;
+>  	int error;
+>  
+>  	error = check_syslog_permissions(type, source);
+> @@ -1782,26 +1788,32 @@ int do_syslog(int type, char __user *buf, int len, int source)
+>  		break;
+>  	/* Disable logging to console */
+>  	case SYSLOG_ACTION_CONSOLE_OFF:
+> +		mutex_lock(&console_loglevel_lock);
+>  		if (saved_console_loglevel == LOGLEVEL_DEFAULT)
+> -			saved_console_loglevel = console_loglevel;
+> -		console_loglevel = minimum_console_loglevel;
+> +			saved_console_loglevel = READ_ONCE(console_loglevel);
+> +		WRITE_ONCE(console_loglevel, minimum_console_loglevel);
+> +		mutex_unlock(&console_loglevel_lock);
 
- The buggy address belongs to the object at ffff88800cc13c00
-  which belongs to the cache kmalloc-512 of size 512
- The buggy address is located 200 bytes inside of
-  freed 512-byte region [ffff88800cc13c00, ffff88800cc13e00)
+Sigh, this is rather complicated. An easier solution might be to
+introduce a variable similar to "ignore_loglevel", e.g.
 
- The buggy address belongs to the physical page:
- page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0xcc10
- head: order:2 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
- flags: 0x100000000000040(head|node=0|zone=1)
- page_type: f5(slab)
- raw: 0100000000000040 ffff888007042c80 dead000000000100 dead000000000122
- raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
- head: 0100000000000040 ffff888007042c80 dead000000000100 dead000000000122
- head: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
- head: 0100000000000002 ffffffffffffff01 00000000ffffffff 00000000ffffffff
- head: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000000
- page dumped because: kasan: bad access detected
+static bool __read_mostly force_minimum_loglevel;
 
- Memory state around the buggy address:
-  ffff88800cc13b80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-  ffff88800cc13c00: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- >ffff88800cc13c80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                                               ^
-  ffff88800cc13d00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-  ffff88800cc13d80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ==================================================================
+Then this code can be as simple as:
 
-The freeing path cannot dequeue the entry itself: the list is per-CPU
-and only the CPU that queued the subflow may touch it, as
-tcp_release_cb_override() already notes.
+	case SYSLOG_ACTION_CONSOLE_OFF:
+		force_minimum_loglevel = true;
+		break;
 
-Delay the free instead. Add MPTCP_DELEGATE_DEAD.
-mptcp_subflow_free_ctx() sets it and frees the context only if the
-subflow is not scheduled, while mptcp_napi_poll() frees it if the dead
-bit is set when it clears the scheduled bit. Either
-mptcp_subflow_free_ctx() gets there first, sees the scheduled bit and
-leaves the free to mptcp_napi_poll(), or mptcp_napi_poll() gets there
-first, does not see the dead bit and mptcp_subflow_free_ctx() does the
-free.
 
-Also skip mptcp_subflow_process_delegated() once the dead bit is set.
-subflow_ulp_release() has already dropped the msk reference by then, so
-the pending actions must not run.
+>  		break;
+>  	/* Enable logging to console */
+>  	case SYSLOG_ACTION_CONSOLE_ON:
+> +		mutex_lock(&console_loglevel_lock);
+>  		if (saved_console_loglevel != LOGLEVEL_DEFAULT) {
+> -			console_loglevel = saved_console_loglevel;
+> +			WRITE_ONCE(console_loglevel, saved_console_loglevel);
+>  			saved_console_loglevel = LOGLEVEL_DEFAULT;
+>  		}
+> +		mutex_unlock(&console_loglevel_lock);
+>  		break;
 
-Finally, move delegated_status out of struct_group(reset).
-mptcp_subflow_ctx_reset() clears that group on disconnect, and clearing
-the scheduled bit while the entry is still queued would let
-mptcp_subflow_free_ctx() free a context the napi list still points to.
-delegated_node is already outside the group.
+This could be:
 
-Fixes: b19bc2945b40 ("mptcp: implement delegated actions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-4-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Adjusted the insertion context for mptcp_subflow_free_ctx() because two cgroup declarations were absent. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- net/mptcp/protocol.c | 13 ++++++++++---
- net/mptcp/protocol.h | 18 ++++++++++++++++--
- net/mptcp/subflow.c  |  4 ++--
- 3 files changed, 28 insertions(+), 7 deletions(-)
+	case SYSLOG_ACTION_CONSOLE_ON:
+		force_minimum_loglevel = false;
+		break;
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index efb66fb5c5544..94610137ca9b0 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -2528,7 +2528,7 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
- 	 */
- 	if (!inet_csk(ssk)->icsk_ulp_ops) {
- 		WARN_ON_ONCE(!sock_flag(ssk, SOCK_DEAD));
--		kfree_rcu(subflow, rcu);
-+		mptcp_subflow_free_ctx(subflow);
- 	} else {
- 		/* otherwise tcp will dispose of the ssk and subflow ctx */
- 		__tcp_close(ssk, 0);
-@@ -4254,10 +4254,13 @@ static int mptcp_napi_poll(struct napi_struct *napi, int budget)
- 	delegated = container_of(napi, struct mptcp_delegated_action, napi);
- 	while ((subflow = mptcp_subflow_delegated_next(delegated)) != NULL) {
- 		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
-+		long status;
- 
- 		bh_lock_sock_nested(ssk);
- 		if (!sock_owned_by_user(ssk)) {
--			mptcp_subflow_process_delegated(ssk, xchg(&subflow->delegated_status, 0));
-+			status = xchg(&subflow->delegated_status, 0);
-+			if (!(status & BIT(MPTCP_DELEGATE_DEAD)))
-+				mptcp_subflow_process_delegated(ssk, status);
- 		} else {
- 			/* tcp_release_cb_override already processed
- 			 * the action or will do at next release_sock().
-@@ -4265,11 +4268,15 @@ static int mptcp_napi_poll(struct napi_struct *napi, int budget)
- 			 * CPU that scheduled it.
- 			 */
- 			smp_wmb();
--			clear_bit(MPTCP_DELEGATE_SCHEDULED, &subflow->delegated_status);
-+			status = set_mask_bits(&subflow->delegated_status,
-+					       BIT(MPTCP_DELEGATE_SCHEDULED), 0);
- 		}
- 		bh_unlock_sock(ssk);
- 		sock_put(ssk);
- 
-+		if (status & BIT(MPTCP_DELEGATE_DEAD))
-+			kfree_rcu(subflow, rcu);
-+
- 		if (++work_done == budget)
- 			return budget;
- 	}
-diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index 1b6335408b17f..dcd3598e9ca54 100644
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -500,8 +500,10 @@ DECLARE_PER_CPU(struct mptcp_delegated_action, mptcp_delegated_actions);
- #define MPTCP_DELEGATE_SEND		1
- #define MPTCP_DELEGATE_ACK		2
- #define MPTCP_DELEGATE_SNDBUF		3
-+#define MPTCP_DELEGATE_DEAD		4
- 
--#define MPTCP_DELEGATE_ACTIONS_MASK	(~BIT(MPTCP_DELEGATE_SCHEDULED))
-+#define MPTCP_DELEGATE_ACTIONS_MASK	(~(BIT(MPTCP_DELEGATE_SCHEDULED) | \
-+					   BIT(MPTCP_DELEGATE_DEAD)))
- /* MPTCP subflow context */
- struct mptcp_subflow_context {
- 	struct	list_head node;/* conn_list of subflows */
-@@ -575,11 +577,11 @@ struct mptcp_subflow_context {
- 
- 	u32	subflow_id;
- 
--	long	delegated_status;
- 	unsigned long	fail_tout;
- 
- 	);
- 
-+	long	delegated_status;
- 	struct	list_head delegated_node;   /* link into delegated_action, protected by local BH */
- 
- 	u32	setsockopt_seq;
-@@ -618,6 +620,8 @@ mptcp_subflow_ctx_reset(struct mptcp_subflow_context *subflow)
- 	memset(&subflow->reset, 0, sizeof(subflow->reset));
- 	subflow->request_mptcp = 1;
- 	WRITE_ONCE(subflow->local_id, -1);
-+	set_mask_bits(&subflow->delegated_status,
-+		      MPTCP_DELEGATE_ACTIONS_MASK, 0);
- }
- 
- /* Convert reset reasons in MPTCP to enum sk_rst_reason type */
-@@ -746,6 +750,16 @@ mptcp_subflow_delegated_next(struct mptcp_delegated_action *delegated)
- 	return ret;
- }
- 
-+static inline void mptcp_subflow_free_ctx(struct mptcp_subflow_context *subflow)
-+{
-+	long old = set_mask_bits(&subflow->delegated_status, 0,
-+				 BIT(MPTCP_DELEGATE_DEAD));
-+
-+	/* a scheduled subflow is owned by mptcp_napi_poll(), which will free it */
-+	if (!(old & BIT(MPTCP_DELEGATE_SCHEDULED)))
-+		kfree_rcu(subflow, rcu);
-+}
-+
- int mptcp_is_enabled(const struct net *net);
- unsigned int mptcp_get_add_addr_timeout(const struct net *net);
- int mptcp_is_checksum_enabled(const struct net *net);
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 903d0e0d66cce..2501287661ce6 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -836,7 +836,7 @@ void mptcp_subflow_drop_ctx(struct sock *ssk)
- 			sock_put(ctx->conn);
- 	}
- 
--	kfree_rcu(ctx, rcu);
-+	mptcp_subflow_free_ctx(ctx);
- }
- 
- void __mptcp_subflow_fully_established(struct mptcp_sock *msk,
-@@ -2097,7 +2097,7 @@ static void subflow_ulp_release(struct sock *ssk)
- 
- 	mptcp_subflow_ops_undo_override(ssk);
- 	if (release)
--		kfree_rcu(ctx, rcu);
-+		mptcp_subflow_free_ctx(ctx);
- }
- 
- static void subflow_ulp_clone(const struct request_sock *req,
--- 
-2.53.0
 
+>  	/* Set level of messages printed to console */
+>  	case SYSLOG_ACTION_CONSOLE_LEVEL:
+>  		if (len < 1 || len > 8)
+>  			return -EINVAL;
+> +		mutex_lock(&console_loglevel_lock);
+>  		if (len < minimum_console_loglevel)
+>  			len = minimum_console_loglevel;
+> -		console_loglevel = len;
+> +		WRITE_ONCE(console_loglevel, len);
+
+The WRITE_ONCE is good. But it is should be added in a separate patch.
+
+>  		/* Implicitly re-enable logging to console */
+>  		saved_console_loglevel = LOGLEVEL_DEFAULT;
+
+The variable saved_console_loglevel won't be needed anymore.
+
+> +		mutex_unlock(&console_loglevel_lock);
+>  		break;
+>  	/* Number of chars in the log buffer */
+>  	case SYSLOG_ACTION_SIZE_UNREAD:
+
+Then we could update
+
+static bool suppress_message_printing(int level)
+{
+	int check_console_loglevel;
+
+	/* ignore_loglevel has historically the highest priority */
+	if ((unlikely)ignore_loglevel)
+		return false;
+
+	if ((unlikely)force_minimum_loglevel)
+		check_console_loglevel = minimum_console_loglevel;
+	else
+		check_console_loglevel = READ_ONCE(console_loglevel);
+
+	return level >= use_console_loglevel;
+}
+
+> @@ -1855,6 +1867,34 @@ SYSCALL_DEFINE3(syslog, int, type, char __user *, buf, int, len)
+>  	return do_syslog(type, buf, len, SYSLOG_FROM_READER);
+>  }
+>  
+> +#ifdef CONFIG_SYSCTL
+> +int printk_sysctl_set_loglvl(const struct ctl_table *table, int write,
+> +			     void *buffer, size_t *lenp, loff_t *ppos)
+> +{
+> +	loff_t pos = *ppos;
+> +	int old_loglevel;
+> +	int err;
+> +
+> +	if (!write)
+> +		return proc_dointvec(table, write, buffer, lenp, ppos);
+> +
+> +	mutex_lock(&console_loglevel_lock);
+> +	old_loglevel = READ_ONCE(console_loglevel);
+> +	err = proc_dointvec(table, write, buffer, lenp, ppos);
+> +	/*
+> +	 * Implicitly re-enable logging to console. Under SYSCTL_WRITES_STRICT,
+> +	 * non-zero-offset writes return 0 without updating table->data, so
+> +	 * require either offset 0 or an observed console_loglevel change.
+> +	 */
+> +	if (!err && *lenp &&
+> +	    (!pos || READ_ONCE(console_loglevel) != old_loglevel))
+
+Why "!pos"? IMHO, the handler is allowed to skip spaces when
+SYSCTL_WRITES_LEGACY is used. I think that ("!err" && "*lenp") check
+should be enough to make sure that some values were updated.
+
+Also I would skip the comparison of old_loglevel value.
+I would assume that a successful write disables the forced minimum_loglevel.
+
+> +		saved_console_loglevel = LOGLEVEL_DEFAULT;
+> +	mutex_unlock(&console_loglevel_lock);
+
+We will still need this helper function. But I would just do something like:
+
+	err = proc_dointvec(table, write, buffer, lenp, ppos);
+
+	/*
+	 * Successful write implicitly re-enables logging to the console.
+	 * Under SYSCTL_WRITES_STRICT, non-zero-offset writes return 0
+	 * without updating table->data, so require some read lenght.
+	 */
+	if (!err && *lenp)
+		force_minimum_loglevel = false;
+
+> +
+> +	return err;
+> +}
+> +#endif /* CONFIG_SYSCTL */
+
+Best Regards,
+Petr
