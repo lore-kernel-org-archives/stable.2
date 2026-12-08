@@ -1,107 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796702680;
-	b=1f2d4loiGrfhDGUB/BhtWk+U/bVkXKRefYHQjg+lqlK53PeCp5pgGBBNCqK6g4bHfV24
-	 Ps/maQPAA2hVZo6s7PvYlJSYSy41rX1sFcbx8J+hyRdbRtU1+GXnY1JOySSnhmbFtOoir
-	 Is4qCYaWVgj1fpqZFBbDUXfbw4uJhX5GAho1J9l5XQqzvSHz2GjRv3Lz0fvMAxaQeNE96
-	 1w78uSu+mW5xYWxj+hbcBjh1OIlX0kFzoGb7/JVuEtfnSqtxfmBvrd7KflcgIlFCLOKWh
-	 5YVDlYJO2soeaK79NdUI6SxOGE6HGJGQY/O74//FVvurJo5sLRKBZAjFOHVa5nFHtjQ==
+	t=1796702940;
+	b=ux4xweCym6n/h62hRfMWdOcT+1768J9HvNw+ITJE5JieewsIZJ2BGNDuKuIJmO01OG3+
+	 3Z1IwrgK6MYNa9pTBpTpcilu4N2BYvz38+gQbmXaEx3d3BOg0yhnjhLBRGMsCROK2iVA7
+	 Mc9bTqgTizsuKwXxbGAGJoiWgq8qSU2Ys8cNSlnH65+UKrZ2h5vu0B01A9dJZ2KfB+YpU
+	 D2tClCFNUwS7rJkmyz+dLu7RNdwtC33wAmGdItevgRwvTglh5JVjEEj/0PU/flAXiUTSR
+	 TowGEVvBlgjZiNk0PIpxuzvOpukumfUau5w5YqmajCOWnqhbKOK9c8f3Du12uAu9EBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796702680;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GTmiVhL6gx0WE/glL005vC7Y+8nW8cNU7M2G3VamQB4=;
-	b=x0d/wPOjqo+OIpYg7js8M/BXAVg5gw6Ht4lCdoOdOVpYsvrm3euojfHxRPQQHxZ67WoL
-	 dBwWSMbQTJsBrMTXVjy9JLwMgzRX71YL0Tcf62AUGmMYYWHPJrJK4ynsHRMpKJCVueOQj
-	 /xfOM7xhm0URd9pu3/jtioSc+5FX3uHd1kRYPc9Hfb0Vbc/MzKl/tgR5ZmEcf7amPKlGY
-	 OU51BFZ0xVmwRf/8S88umBxOY2beZpIUuOwwwnr0xvYHgS8lWINj1pRScGDlRuKhNWWnl
-	 nrcP/rD1XRdIXy+CTkvZXqVXqEq7astHFo/ST3LPGeVMeI13PSJdIHPnBdLrdCyCyDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796702940;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+C3t8s5aOxWzrMwxGwvw36AlGyPS2RJDLsGfFdUaz1M=;
+	b=DDmYWBNja/LzB6ABOrsm/LAF7/PVNLrtZDg6M2SR7Jp0LkOkqPtTrIwdd6YsqRXotPM1
+	 I3T4pF/6+edmdcA//A7SIeVJnwsyJ/jBVDTnP0QNVNuLCBqLah84N5stIrFChQj1y/vaI
+	 ypRrWzep6bT7CGRQqKJ3elFoeJGYLNtI6/1sK23U2/VBK0Xxs16CfdI4sbdpyf7NxiNae
+	 oMvKCuQyHeZkmtfJCZWqIFXMfbO2/EWeDYdByRPPpX9bpvy2sqlIP29bdcFQ9rh6rNBsZ
+	 NJVK29IZMmEQcpFp2RxR2HG8eJHzZ8VqYX59+oK1QGRLtFbp6eIzb568urSMsJWob4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=andrii.net;
-	spf=pass smtp.mailfrom=andrii.net;
-	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=WgMQhoGL;
-	arc=none smtp.remote-ip=209.85.216.99
-Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQQ5echN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F4D606A33F
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 04:04:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8F4D606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5E7B606A31D;
+	Tue,  8 Dec 2026 04:09:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=WgMQhoGL
-Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3b58cdb9088so1806767a91.0
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 20:04:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=andrii.net; s=gmail-2025; t=1796702679; x=1797307479; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GTmiVhL6gx0WE/glL005vC7Y+8nW8cNU7M2G3VamQB4=;
-        b=WgMQhoGL3u2hsmQQyPpoky9xbkaMZnNfsghHb0HnHtVnqnGO6ptj7QzrkErLft4d7Z
-         qNP6HUn7fw7BxHQfVoVNYHCx+pH/WEtKMnacPu69FiMx/+yMZnGWxc40yOKtXol94ZTT
-         4SVYAStltfcMYwv1x3Znsb0SkcOWl0FcoHWDPeosYty6fQ2qDFZuKUHOodAGclv+JtnJ
-         mmvr2dQ1+rej5Z0dwG2cHmTg+g208JLK24jFj/a60fQJeqaYqTRQxBut4b4qRKuhQW8v
-         iIXBAPPjjQ+xZSPronvHZUWiR70KK8knaXdx5rsML6nW+Z051afgNB+EKJTw4Qpmo06Q
-         7log==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796702679; x=1797307479;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GTmiVhL6gx0WE/glL005vC7Y+8nW8cNU7M2G3VamQB4=;
-        b=xRtCGXOVlEaLilx443YuIOBMJLjiGtGd+Tb/PhbGOuuYZ/t+9pMl13gu2cUvoER0Rw
-         VgwkMiIQg3HgTpEjAAZS1p1bO2wmGOgwDQm5Ap/gPWR5gNys+SP/XMyLXS/0tD7rpVuV
-         jPIu8PrXSIR9TuaRbC9iEQiq7quM+8LvA3d1wevaqVY3wRBqdCQ8xY+QKxKpQ1xoLWYS
-         9D8CqISq12GS+j2VuPpd4g37PVa5SRbY6cPrtU7S6u2t7rDXPz3qN3ne/hs95L1R/Lo/
-         uVHsLvpqUCFLA0/E92YFb7igMrtUUzydNUTp7JEnnRi320hU6oJttqvRLq2rTqxzRe0s
-         vXow==
-X-Forwarded-Encrypted: i=1; AL+hErHpLDl42tMcZkbWnuhbqdQVhTFbbTb63PG9lhDHtpG3x9QSlgyUGopKQcSQU9XS5tNncKsOE6M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHoS3Ks9HW0ZvO16t9curUmIHjA0peEwjVxWW3moLYjVtdApJFO
-	LdZvGl5ebfcbgzILIdhXQOafXCPXns4+8+g8CDDTpMXivE27xGwIuG/3imQO03j1eEgO+Ri6ewZ
-	OU25ZS+zhwiJTgp4iek+tbHT077XxCm7RjAXby4M4kd5jwXtORoNc
-X-Gm-Gg: AZFdTZcYD1yK0vQc/MOC6i2sS5i1s9wTyVVFNUd8vSv7W2V/3JqX6AgBDyR5iPNH2Hf
-	pyNo7Oji32y5gwRNpHVSryWMH/sYtnAchpxORVlYFcr6iu+OQXeZk7RY6WRHF3gMiswYKktCWhJ
-	RzWNPm7/IK4jCmxfuWS9pwZrKkM20qFEObKw8BUX1ddmxf3f4g9Y4CfgCl/h4Lewz4vHpM8empc
-	0eP5xBRshHbmavS48jZBYMRiveHbJiSBgThRxUAKVFO3xM5+WK5Khv11TeL414B8Z+Itn0rS9l1
-	FgckCLYOUyXNfYI4XLE1kdmhZjLYEA60HcUhAClGtbX6EJ+y40Wpo5/oARpo3bMuST+Rp/m2IdK
-	IurR99mg/b5HEReUT1f/bPwpSN6c=
-X-Received: by 2002:a17:90b:274b:b0:3b4:d22:85fa with SMTP id 98e67ed59e1d1-3b5e0600e4dmr10251566a91.14.1796702679122;
-        Mon, 07 Dec 2026 20:04:39 -0800 (PST)
-Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b84bd56ca9sm1017089a91.6.2026.12.07.20.04.37
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 20:04:39 -0800 (PST)
-X-Relaying-Domain: andrii.net
-From: Andrii Tereshchenko <opensource@andrii.net>
-To: netdev-bot+sashiko@kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Matthieu Baerts <matttbe@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
-	Florian Westphal <fw@strlen.de>,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net] tcp: drop skb extensions before queueing a received skb
-Date: Mon,  7 Dec 2026 20:04:37 -0800
-Message-ID: <c429e697-0c44-4dc6-84d3-39f20fbdec6e@mid.andrii.net>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20744b6a-6df2-4a80-b9ef-8c9f0cccc50b@mid.andrii.net>
-References: <bd169df0-f88c-417b-91aa-c9b0f11a28b8@mid.andrii.net> <179608651264.3146.13590410168903598099@kernel.org> <20744b6a-6df2-4a80-b9ef-8c9f0cccc50b@mid.andrii.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQQ5echN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF78B1F0092B;
+	Tue,  8 Dec 2026 04:08:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796702940;
+	bh=+C3t8s5aOxWzrMwxGwvw36AlGyPS2RJDLsGfFdUaz1M=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=JQQ5echNYWrV0IbWkJrb6+lalfJcEFWx5ick+kdJRYaaigVpNNaBpX6gbrGS2kbVR
+	 8J3/LUR7jgLv+FKIcbgH5pzYDz17YknCdoJcyPh6haA7BNdY1kOTtAECHyQZzIqYTY
+	 AcUwbPfnsEH+HDAcB3NOHArrYhSoaNzAYy+zATf5yiQmGWV5FdDHDM++dP3Ug/yuXz
+	 8DaYu1NZn7eSftN3tCnPAPLO+etEQBH19bYjCWiQhq4UGwCZMc6yansxZS/TJlPt6W
+	 l3ec8xJqgSYIkWOX4LTAGAKE1V5Xr9ZCJI3O8DycsK00p0pfGBCu/f0OBItMOFtx/e
+	 YcizSsZti8EJg==
+Message-ID: <c6fbd8b0-c4e8-46e8-bf90-6c493bc083d8@kernel.org>
+Date: Mon, 7 Dec 2026 22:08:58 -0600
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,12 +51,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 06/14] EDAC/altera: Tear down SDMMC Port B via devm action
+ on Port A failure
+Content-Language: en-US
+To: Lee Jones <lee@kernel.org>, Borislav Petkov <bp@alien8.de>,
+ Tony Luck <tony.luck@intel.com>, Thor Thayer
+ <tthayer@opensource.altera.com>, linux-edac@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261207191843.1919506-1-lee@kernel.org>
+ <20261207191843.1919506-7-lee@kernel.org>
+From: Dinh Nguyen <dinguyen@kernel.org>
+In-Reply-To: <20261207191843.1919506-7-lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-The v2 moves to Friday, 11 December. Willem de Bruijn asked on the UDP
-thread for the UDP and TCP fixes to go as one series, with the
-fragments on a reassembled skb's frag_list fixed too; this patch misses
-them as well:
-https://lore.kernel.org/netdev/willemb.2492d2d4eba8@google.com/
 
-Andrii Tereshchenko
+
+On 12/7/26 13:17, Lee Jones wrote:
+> altr_portb_setup() merges its devres group into the parent
+> altr_edac_a10_device_add() group upon success.  If Port A subsequently
+> fails setup, devres_release_group() unmaps the shared MMIO region and
+> frees Port B's IRQs while Port B remains registered in the EDAC core and
+> on a10_ecc_devices with a dangling MMIO pointer and debugfs entry.
+> 
+> Register altr_portb_release() as a devm action before requesting Port
+> B's IRQs so LIFO unwinding frees the IRQs first and then tears down
+> Port B cleanly, and clear drvdata->debugfs_dir when debugfs file
+> creation fails.
+> 
+> Fixes: 911049845d70 ("EDAC, altera: Add Arria10 SD-MMC EDAC support")
+> Closes: https://sashiko.dev/#/bug/linux-3271f5ea-6513-4efd-914c-ec6181856fe6
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>   drivers/edac/altera_edac.c | 32 ++++++++++++++++++++++++++------
+>   1 file changed, 26 insertions(+), 6 deletions(-)
+>
+Acked-by: Dinh Nguyen <dinguyen@kernel.org>
