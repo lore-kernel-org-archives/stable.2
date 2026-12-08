@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749312;
-	b=cNmG4WzVPZeuMgewzrTGrwnpG7kl+HUct1qfneQ8xQIWLMgzNVw4ZModLdlhBP5f77Wb
-	 wnWAsBP2IjooLkEVmMKNmwOrkwZwkIuCWg3U7qmILUDYFkKpW4Qn0KMW5IAw4CiWywFzo
-	 IFi4KDYBvdg/1RCbfvCMcdGags6DH3W6mrqTxK+OvcSuG6DEbJ/AOqVweemyDfF3KzJL9
-	 BkV1e2xiyQ47nC/3xQst6b49ZOwSGUb6A2UvAKhnknH05Syn3tuZr5EP7FiRs8zpx6Kr5
-	 MfBJXqoCBpNLtTDhwR27sPUZTylXuFXmKRkS7kZ84RrQzBVGByAKIvVXvIEqlqK68mg==
+	t=1796749313;
+	b=RL+Xs1L+GkU1DGsoHdxuZRHw4eiMouh6Jhez9DMnTUjix19iDkIs/lqtxu/1PhCeyyw5
+	 UNHodz3uFCRXrhQlv5zxrFtt3NiKVVhEksKl5M3MgFaKDBetYLXmwf/LEskcdRygp8k9G
+	 Gi09jtJ55gE14BoUIqLOIR8smA1n7H1U65+TY/tnPucF8ILXD8Pk1UU+TJ7AnohcRTyuh
+	 1FH9Hy9g7ToVj0RfDibje97FF3hfQID/mPNhzNhBxa9q6Q9Be8nBeEx/2ikmP4U/x1RFD
+	 mBCbOMA1H0j9EvWom7CiVKOWJ6aDKFFSTi1cgqgo7eEBC4S5J1HtrjrmUSnD+fNuNTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749313;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gDcg39+t/5jOeNZbcUi1dCIAoO4FHJRMIFfNZijmvdc=;
-	b=Tf/bLQxfa8Qxhnf+a/acagJFFJ/B6F1n86u0QfpF6KS4pyUY/V60yf0nwBkBGSpA+gvx
-	 mXglTiSyo5TFVILdbJmB7GrTJ86Q4nqh3fbvHLaA2l8FK29baTJfyjnQXgrHh9okLr0br
-	 SIVXSzi//6Y++PGCsAvvJKeyKLjKqvLN2zyuPyRfWDf1KX7ZIup4ybVxM8UY2xu2QL9YX
-	 E3CSyf0gPrmz7tOAn9+fGGqkGYoY5xkW9mVCu63ndpk6NmnNzE14akz4jfROtAaBLpcEd
-	 1vL5e/v05M+n6YLBTpglQKVl+G17bJANickC1w+mTi1MdiOEBPQprN6ynne0HgX46AA==
+	bh=8ZIVdLS5lTK51e1kIWA0DENJO6Sx8YTG8FDOI3t5r2s=;
+	b=XsDHcXBsYrlK9QkkbjgN6zuBgMsUwMHTKc//RtbGc/TCIs8sHMlGXqiE6Sw61LRUw0M9
+	 CcXTa/0wmUAaR+ftpEsVkP7NM0bTCJmv3mzdk4hF6695A+JmOlGb3ABPR0uBUHJ3IplLg
+	 qia9wLBi/J6u6SpMatjTNf4doxM0/LMMrseV/M6rJyYfPGtA/2D3Nbbg0gT8p05xTEwnb
+	 DfPMx7AyVpPgAysWtGPaxI551y069UarnpFzHuuBdihULikfV4RYNtDBCz6clCiMRJwzF
+	 onI1MbHSLM7rQgqcFNsZHy8A8BmISJC24fDNe/9cVLg6LKENjgsQBt960DWuAU5eZdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ilkd5Yfn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gK/jiKsi";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77743606A32D;
-	Tue,  8 Dec 2026 17:01:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5922606A32F;
+	Tue,  8 Dec 2026 17:01:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ilkd5Yfn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96D2C1F00936;
-	Tue,  8 Dec 2026 17:01:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gK/jiKsi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A29191F00A04;
+	Tue,  8 Dec 2026 17:01:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749312;
-	bh=gDcg39+t/5jOeNZbcUi1dCIAoO4FHJRMIFfNZijmvdc=;
+	s=k20260515; t=1796749313;
+	bh=8ZIVdLS5lTK51e1kIWA0DENJO6Sx8YTG8FDOI3t5r2s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ilkd5Yfn9GSbPNvzZ9tRciBF85rUloioNITH5reC4EOJodcjTvdZl14W47le58eOo
-	 eneQ7mVX+H/lfU2p+gLFLXj1Hc1gBlHvIbykwRoGqLrXic7dvIIQwGKekWy9NzPRxQ
-	 vCFQ3gXYfui9xiFt72/vgr0vdWBchOZCZ+EXnm/6XqlPHN7eRsHzZ0FCKfYk4LeaT7
-	 ll6XKuh54F/6qefKCWNE21HGA8Pa5hs4u9qnRu25e78Nh+vNdeWgGexkO9cc+lHZmQ
-	 h3OdDwqQrruOZa3BeSB+xtKDGYpYrKYjqNykaa5f+bl85/IKw7gZf7fsBkxofQDhq+
-	 mxGW7XICRs6Uw==
+	b=gK/jiKsiXz4NgfDqzKf5OqqO2ptulpefbI9MV28tzHApEA43UCLqq0azdWUJkLT5q
+	 YgG2OTdzskpVza/hldU5N+EZqrzDmho9UmEVUSFTY7vEX5su4q3fs015wUeZbAYpLs
+	 UsZLKPxcPoRrtAY/szwLvod1tpm3LQTN9/d+8HXOE6R9b4TCR4m+SK6mIz4WEplFJY
+	 bmLfN7E6vA2XvZDj5YiavQAaB4/ppUzaGOGc5aVl2020jpZKNLOcRkPtCJwfeDEUL/
+	 pH3oNaXxUJKqCUSRZHQdgxm/KNEr5rqPMGD87KkqYr0qDeaISNTknuDNyEQ/w+5DYq
+	 MZR7kUlr1fNkA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	gregkh@linuxfoundation.org,
-	dmitry.torokhov@gmail.com,
-	linux-input@vger.kernel.org,
-	Andrey Misiurov <andrey.misyrov@gmail.com>
-Subject: Re: [PATCH 6.1.y] Input: elan_i2c - release firmware on the too-small error path
-Date: Tue,  8 Dec 2026 12:01:22 -0500
-Message-ID: <2026-12-08-1-daily-reply-0019@kernel.org>
+	Kuba Piecuch <jpiecuch@google.com>,
+	Tejun Heo <tj@kernel.org>,
+	Andrea Righi <arighi@nvidia.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6.18.y v2 0/3] sched_ext: Fix this_rq() assumptions in dispatch kfuncs
+Date: Tue,  8 Dec 2026 12:01:23 -0500
+Message-ID: <2026-12-08-1-daily-reply-0020@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208103526.781787-3-andrey.misyrov@gmail.com>
-References: <20261208103526.781787-3-andrey.misyrov@gmail.com>
+In-Reply-To: <20261208120928.224840-1-jpiecuch@google.com>
+References: <20261208120928.224840-1-jpiecuch@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,10 +65,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Go to out_release_fw, like the other error paths after
-> request_firmware().
+> Upstream fixed this in commit 3dd52416e44a ("sched_ext: Fix this_rq()
+> assumptions in dispatch kfuncs"), which landed in v7.3 and was backported
+> to 7.2.y (6d1890d3c613), but missed 6.18.y
 
-Queued for 6.1, thanks.
+Queued the series for 6.18, thanks.
 
 -- 
 Thanks,
