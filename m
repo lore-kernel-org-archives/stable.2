@@ -1,60 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745762;
-	b=sHBBLBHVjrrvxL22evcizqsjqeLPSE5YA334K3m7kwTG0+F/gdCskgEq/DR7SDuzUVqp
-	 No9tm50h0/gZq05KDpMwzUbEoZvYnptjMom+j7SEtJir2c/d7oAjdb6Mw9/lpM48M9/Ks
-	 IVAZtusiXNXbEEhmtzvkk4iKkhUz+Tiajx1egQuS/xgHUBtR0pRglHbA1GN3xHkTx7h8P
-	 Lhpj0PFanmNrpOC1C7mV1bsRSqY9Is/TcM6ke0mKkesM0hTBqhu2XJLd+Zy9APHoV7YFR
-	 59xGOx914MS/ZYEEdKYlGQjWPZRI27++4HqEh1NRArpdIUXrWDPkMWB0E7vEq9dYGRw==
+	t=1796745772;
+	b=qTQfjSUvxeas5VOtGJSh3TcNqWSKbFlQswzcQXeXhqzXOhamgY9GP9amwfxDD2FU/1JE
+	 5JgG7JbdD4DuJG97bYYxsxwt8pdY9RH43KUSrrAmABui+WR/TTi8XQ9kDu+MluDD/EJNT
+	 IqrcxpSKs5gFnkmoG6D2FC3adlVh9jY0aJOHWJD1wMyV7R1sz5JYw0NtzSY+FF6Xd6rc6
+	 6QN03wyYbXJmA0SqftrapTlJx8GTy2pqQNpOwwBCT3E70raQ754LaLJasdTiSaXusjxgK
+	 pupaKioIsoc2LOG0DnwrRwC8ZJO7jVSSWyFfTRhZdg3YNM2y4e31LzEaqukKHQz1BDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745762;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=S7SOFdiO/lJ10coU6YbNBYBFatym0QCiQG+JzMst6q8=;
-	b=I32qKZV88PiYnQUm/BRfnRegXQJTZLOr+MKDOWEcMYUlgaXEoC+BjZIKLEpr5PSH8D07
-	 9W3cqYAh6NI2uaMQmLxTqfghGNYOfxvX2A97J7ql9EdFJfY2ImmeChAN6NVChzd/6KTjB
-	 1cBtkTU43ZIeTJvooUqURRBvVcLJFrvp1qxVPOFmDPTxBwZTc7inOv7Z1sSuzXP9m1epP
-	 PcVEEOLTJ9yUwdDWiKVvHiJ4QW87EJ/wNjZe4FpaTlQcLZl0P8IUGDUQZKXd8lDSGvGSq
-	 xEsplVJG6562ypSnvno1I07chERQ/Pkf0rt0mywTsjKslWh9yBy8H1Fr51MzX67a6tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745772;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=dL3BqdHvbBRoGamu232ctnIxgOjo876bL+rlT/S8evw=;
+	b=oNewifB3Tlb4ivUqHa1RTG6czT4sSo79RvB2t8/NznCoSo28UFKTEwGetPeSAl0DKmQC
+	 hO6QAudT4UQ7ay54XfiL+juf/GImlUDi3FO2cuExtY+Dgi0bAvbJcYr3Mj1kCZm72Y1zB
+	 Dw7zM1pCRcVKz+/XrelJw8Xn8MwswVzX3Q2Hi+IEvnpT/gxE9ve7VT/CE+p5pfSn+us8S
+	 mHyY3ZyNXchn2502vOkLlsuRNHVYRmD6ed8W7Ic0aLqBD5L9RsNKxy5gLLeLUtrs++51y
+	 +EVOXjxyUESCHcYVWG6I+ckC5WFcI6qPtnTB3nLcmHp2lnHW85sibcQfWxUZSZdjoUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZUzG6wA4;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=BTCX9rWi;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94EBF60A5BCF;
-	Tue,  8 Dec 2026 16:02:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94EBF60A5BCF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DEB1606CFA9;
+	Tue,  8 Dec 2026 16:02:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DEB1606CFA9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZUzG6wA4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=S7
-	SOFdiO/lJ10coU6YbNBYBFatym0QCiQG+JzMst6q8=; b=ZUzG6wA4lfed6hV7xp
-	JINzSes8P2RFKuY1K49Vv8HBvaL77TdyqN80qg1faF/NJ0xudGdqFwoiquON6gPc
-	cZgMD8ixbsbiMmf9N/YDA8hv4gZB8QuGUlbKYu3OytHDvpPaOC8oCCo+IDMLXm7C
-	8ngbLuwX7xJ/GUud+Zobzv7jM=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgAHxZgWKhhreGXAKg--.51296S2;
-	Wed, 09 Dec 2026 00:02:30 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] media: go7007: pin HPI driver module while video device is open
-Date: Wed,  9 Dec 2026 00:02:12 +0800
-Message-ID: <20261208160213.2223176-2-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208160213.2223176-1-zihengw03@163.com>
-References: <20261208160213.2223176-1-zihengw03@163.com>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=BTCX9rWi
+Received: from smtpclient.apple (unknown [124.126.141.224])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 702e02135;
+	Wed, 9 Dec 2026 00:02:47 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,100 +48,123 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgAHxZgWKhhreGXAKg--.51296S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGw48ZrWkGFy7Zr1xXr1fJFb_yoWrWw4fpa
-	yUAFyjyr45Jr4UWan7G3Wqka4fKwn3Aay3Ca4fZ398ur15t3y7uF4jqa4UGr13Gay7J34x
-	tr1jvr9rZa4UCr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZL0nUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hdwwGsYKhcISwAA3E
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] media: ti: vpe: set drvdata before video_register_device()
+Message-Id: <3AE7D118-7E8B-4E0D-81DD-32AD6D23FCC7@stu.pku.edu.cn>
+Date: Wed, 9 Dec 2026 00:02:36 +0800
+Cc: linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Yemike Abhilash Chandra <y-abhilashchandra@ti.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ linux-media@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25664a91503a1kunm47a163fe7cb2
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDS09LVh1CQx9KGEgdQkweTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSklNVUpPSlVJSU9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQ0xVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=BTCX9rWir+o2wRO7JzZxqD995b6vZY1/Hppf5TfUkffDTONgNrjQKcnvmky6/egjsRpYLnOrhQZJ8QYJyZHPmApensTrFsSm/pIt2Jc1JqgU2ncIItPz/nY7braQ2rIACRdVMIqeXyR5CbeS3lSVQgkF4nK66oerMUMAWMQ8rus=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=dL3BqdHvbBRoGamu232ctnIxgOjo876bL+rlT/S8evw=;
+	h=date:mime-version:subject:message-id:from;
 
-go7007_v4l2_init() registers the video device with video_register_device(),
-which sets vdev->cdev->owner to go7007_fops.owner (the go7007 core module)
-rather than the HPI bridge driver module (go7007-usb or saa7134-go7007).
-If the hardware is disconnected while a /dev/videoN fd remains open, the
-HPI driver module can be unloaded before the last fd closes; when
-go7007_remove() subsequently runs, it dereferences the unmapped
-go->hpi_ops structure and calls go->hpi_ops->release() in unmapped module
-text.
+vpe_fw_cb() registers the video device before it stores the driver data:
+video_register_device() is at drivers/media/platform/ti/vpe/vpe.c:2495,
+video_set_drvdata() at :2508.  vpe_fw_cb() runs on the firmware-loading
+path: vpe_probe() hands it to vpdma_create() (vpe.c:2603), which ends in
+a request_firmware_nowait() call
+(drivers/media/platform/ti/vpe/vpdma.c:1143), and vpdma_firmware_cb()
+(:1082) invokes it once the firmware is ready, so the registration is
+asynchronous to userspace.
 
-Add an owner field to struct go7007_hpi_ops, populate it with THIS_MODULE
-in go7007-usb and saa7134-go7007, and register the video device via
-__video_register_device() with that owner so open file descriptors keep the
-HPI driver module (and thus go7007 core) pinned until after v4l2_release()
-completes go7007_remove().
+Once video_register_device() has returned, /dev/video0 can be opened and
+vpe_open() runs with video_drvdata(file) still NULL
+(drivers/media/platform/ti/vpe/vpe.c:2266).  It then evaluates
+&dev->dev_mutex for mutex_lock_interruptible() (:2281); with dev =3D=3D =
+NULL
+the address is offsetof(struct vpe_dev, dev_mutex) past NULL.
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+Trace from a v7.3 KASAN test kernel with an unmodified ti_vpe module.
+The open() came from a second CPU while the firmware callback was held
+for 3 s right after __video_register_device() by a kretprobe test
+module:
 
-Fixes: d5d3a7cc127d ("[media] go7007: fix unregister/disconnect handling")
+ BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
+ Read of size 8 at addr 00000000000007c0 by task cat/97
+ CPU: 1 UID: 0 PID: 97 Comm: cat Tainted: G           O        7.3.0 #1 =
+PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  __mutex_lock+0x109/0x1500
+  vpe_open+0x90/0x960 [ti_vpe]
+  v4l2_open+0x11a/0x250
+  chrdev_open+0x159/0x370
+  do_dentry_open+0x253/0x850
+  vfs_open+0x5a/0x1b0
+  path_openat+0x96d/0xe40
+  do_file_open+0x17c/0x2a0
+  do_sys_openat2+0xbe/0x160
+  __x64_sys_openat+0xd0/0x140
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 00000000000007c0
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+
+0x7c0 is 0x768 past NULL, the offset of dev_mutex in struct vpe_dev,
+plus 0x58, the offset of the mutex's magic field that __mutex_lock()
+checks first.  On a kernel without these debug options the same open()
+still dereferences the NULL-derived lock address in
+mutex_lock_interruptible() and the opening task is killed by an Oops.
+
+Store the driver data before the video device is registered, so that an
+open() always finds a set up vpe_dev.  The register-failure branch needs
+no matching change: on that path the device was never registered, so
+nothing consumes the driver data.
+
+Fixes: 4571912743ac ("[media] v4l: ti-vpe: Add VPE mem to mem driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/media/pci/saa7134/saa7134-go7007.c | 1 +
- drivers/media/usb/go7007/go7007-priv.h     | 1 +
- drivers/media/usb/go7007/go7007-usb.c      | 2 ++
- drivers/media/usb/go7007/go7007-v4l2.c     | 3 ++-
- 4 files changed, 6 insertions(+), 1 deletion(-)
+ drivers/media/platform/ti/vpe/vpe.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/pci/saa7134/saa7134-go7007.c b/drivers/media/pci/saa7134/saa7134-go7007.c
-index 1f4d77179..fd4c29109 100644
---- a/drivers/media/pci/saa7134/saa7134-go7007.c
-+++ b/drivers/media/pci/saa7134/saa7134-go7007.c
-@@ -366,6 +366,7 @@ static int saa7134_go7007_send_firmware(struct go7007 *go, u8 *data, int len)
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+ti_vpe module built from an unmodified v7.3 source with
+CONFIG_VIDEO_TI_VPE=3Dm enabled in the build tree: an open() of
+/dev/video0 from a second CPU while the firmware callback was held for 3
+s right after __video_register_device() by a kretprobe test module
+produced the report above in 3/3 runs.  With this patch applied the same
+test gave no KASAN report or Oops in 1/1 run, the opens in the window
+returned cleanly, and the device registered normally once the callback
+continued.  The module builds with this patch and checkpatch --strict is
+clean.  The vpe_fw_cb() order is the same on master 292ac9b693fa, where
+the patch applies.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/media/platform/ti/vpe/vpe.c =
+b/drivers/media/platform/ti/vpe/vpe.c
+index 81bd1f9cee30..a0e9d45a66e7 100644
+--- a/drivers/media/platform/ti/vpe/vpe.c
++++ b/drivers/media/platform/ti/vpe/vpe.c
+@@ -2492,6 +2492,8 @@ static void vpe_fw_cb(struct platform_device =
+*pdev)
+ 	vfd->lock =3D &dev->dev_mutex;
+ 	vfd->v4l2_dev =3D &dev->v4l2_dev;
+=20
++	video_set_drvdata(vfd, dev);
++
+ 	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
+ 	if (ret) {
+ 		vpe_err(dev, "Failed to register video device\n");
+@@ -2505,7 +2507,6 @@ static void vpe_fw_cb(struct platform_device =
+*pdev)
+ 		return;
+ 	}
+=20
+-	video_set_drvdata(vfd, dev);
+ 	dev_info(dev->v4l2_dev.dev, "Device registered as =
+/dev/video%d\n",
+ 		vfd->num);
  }
- 
- static const struct go7007_hpi_ops saa7134_go7007_hpi_ops = {
-+	.owner			= THIS_MODULE,
- 	.interface_reset	= saa7134_go7007_interface_reset,
- 	.write_interrupt	= saa7134_go7007_write_interrupt,
- 	.read_interrupt		= saa7134_go7007_read_interrupt,
-diff --git a/drivers/media/usb/go7007/go7007-priv.h b/drivers/media/usb/go7007/go7007-priv.h
-index 94ce06986..1323e5f68 100644
---- a/drivers/media/usb/go7007/go7007-priv.h
-+++ b/drivers/media/usb/go7007/go7007-priv.h
-@@ -113,6 +113,7 @@ struct go7007_board_info {
- };
- 
- struct go7007_hpi_ops {
-+	struct module *owner;
- 	int (*interface_reset)(struct go7007 *go);
- 	int (*write_interrupt)(struct go7007 *go, int addr, int data);
- 	int (*read_interrupt)(struct go7007 *go);
-diff --git a/drivers/media/usb/go7007/go7007-usb.c b/drivers/media/usb/go7007/go7007-usb.c
-index dc5b8750a..25a0df361 100644
---- a/drivers/media/usb/go7007/go7007-usb.c
-+++ b/drivers/media/usb/go7007/go7007-usb.c
-@@ -925,6 +925,7 @@ static void go7007_usb_release(struct go7007 *go)
- }
- 
- static const struct go7007_hpi_ops go7007_usb_ezusb_hpi_ops = {
-+	.owner			= THIS_MODULE,
- 	.interface_reset	= go7007_usb_interface_reset,
- 	.write_interrupt	= go7007_usb_ezusb_write_interrupt,
- 	.read_interrupt		= go7007_usb_read_interrupt,
-@@ -935,6 +936,7 @@ static const struct go7007_hpi_ops go7007_usb_ezusb_hpi_ops = {
- };
- 
- static const struct go7007_hpi_ops go7007_usb_onboard_hpi_ops = {
-+	.owner			= THIS_MODULE,
- 	.interface_reset	= go7007_usb_interface_reset,
- 	.write_interrupt	= go7007_usb_onboard_write_interrupt,
- 	.read_interrupt		= go7007_usb_read_interrupt,
-diff --git a/drivers/media/usb/go7007/go7007-v4l2.c b/drivers/media/usb/go7007/go7007-v4l2.c
-index 86b853e09..9699e242a 100644
---- a/drivers/media/usb/go7007/go7007-v4l2.c
-+++ b/drivers/media/usb/go7007/go7007-v4l2.c
-@@ -1132,7 +1132,8 @@ int go7007_v4l2_init(struct go7007 *go)
- 	go7007_s_input(go);
- 	if (go->board_info->sensor_flags & GO7007_SENSOR_TV)
- 		go7007_s_std(go);
--	rv = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
-+	rv = __video_register_device(vdev, VFL_TYPE_VIDEO, -1, 1,
-+				     go->hpi_ops->owner ? : vdev->fops->owner);
- 	if (rv < 0)
- 		return rv;
- 	dev_info(go->dev, "registered device %s [v4l2]\n",
--- 
-2.43.0
 
