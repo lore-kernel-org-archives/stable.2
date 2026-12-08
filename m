@@ -1,60 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749291;
-	b=GuM0IDmkJsrlY/6Bc1J/agEUtpuj/OfO8xZnFWpVLFHYrgXVyM9TOnc7H/AOiMn4TkUe
-	 RYqqnNeidqQ/wNDHFksbm+ijJNo8jbPqw0mp7jIumidgrUzle1GeTmDEWH/OVDK7l6lkU
-	 rmR+vrjNspaE+ZIzSX1KQYHM48at6oJVpQi6n5IoA3FysVWJCPuus5TqIdpF5MFU9WZZU
-	 g2zLNoZpoLWcCqB3hc8EtR4w6raJDzoBEGewNFTkih0NtosN9L49DzJzfUhUb7uheY2Vl
-	 QOg4DbVV8IrIDe1Api0oRkdDyCioH8my2NCzt0hZ3s177xKGOYoLmXp9qqDBIAuTNRA==
+	t=1796749294;
+	b=DkI+nJbsLccEBgr6wMptimeykZXhHUctRUzQRLeQcx2qTdLBd9UF1g5pOy/EPBsumyR+
+	 RurYF97u9PcyV+BDXXXLlpuihQ9eD8vGGOI0wcMzQJ1Ph/OxGOrgr86a+8KT0UTpdepyy
+	 HBUnd5VQFQBm0AIRN1LFP8E0na8wAVVaQCkq+ErUpRBcAgEdAe/TlybgvcETZEFW2pbIA
+	 4iWuguofIv6R70CGCztsBxBFkFD2Y4Sq/ykxhSnC1WTvh3f+czvlNVJLVoyp0cs+c8Jg6
+	 iTpaeMR20JdMjKYqUf3RZvjUu8O02LZH5RG6PaGYYCMBjOxnvmpmjcdrgOWcTuj9Yjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749291;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749294;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0KyJmsrt0UXwmZPGFTsA1enROeUKo5sLxPpW3IlE0X0=;
-	b=4ZTGuQy/ciA+bYifs4UrmhUfddv3NpEQNsfIC2yJqv3AS32fIDdl/95LxQlNtekCWgLV
-	 hmGLRWfQEInWlCbXVO3raa8Pr1/PncuFihpjCg9XYwnXU8ZljpXTshHsFdqhaG7tw1kmt
-	 p5tgYmg0sjrZhP8SWTGwGCG3h8W/yPJyVnjzECli+GcAF95nOLUeaqajSaCIFGAOadh3E
-	 b4w9La/rNj8DQjjH/4U7+UZ90JZn8Cpr/LM7OksjgWIgDnCq3+154Ap+Q0JtQ55gemSux
-	 vSTWDaN0FfSgOlTC0dyHcR1T+Su323b9fo/4iroA5cQKkUSm1aoAnjrWw794FWXvT+w==
+	bh=nsptQYzr3oonHzg3NyiCJG6crJds0TtxLAPo2I79PDI=;
+	b=AH4+7UPb4PLHayA2e24u2UDhA6CdFfpu/MLKY5YU6JW3jrRwBWv1okS9yuSnRkDzhlJs
+	 +OqNNZ+N69JhEcwVYrkHjgn95WzA/frta8R89s7jSa9HQLXrZ1dMCtqY2g0tw4mpMbJh9
+	 psNgN9U03ec+dYhJo5xjbprLEgda/hoZnitjwA1Pl9TJbFym05JLDArFggeb5IYxi7JDp
+	 VA0HTA2jyhdtvwphjaXtchPnzR9nnqip/UtQKmlE91VntqbQ1Oa3rI5szy7aC9zddMK3J
+	 UETu/1ka85dSQ7uLSTQ6NFHb8ENP59glePM1AJ/OXI5lSFnxgNCzY+GZxF3xvIHA5pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1PW9mcC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6S8AO41;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D250606A32D;
-	Tue,  8 Dec 2026 17:01:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDE5606A33A;
+	Tue,  8 Dec 2026 17:01:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1PW9mcC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10E561F00A04;
-	Tue,  8 Dec 2026 17:01:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6S8AO41
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5898B1F00936;
+	Tue,  8 Dec 2026 17:01:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749291;
-	bh=0KyJmsrt0UXwmZPGFTsA1enROeUKo5sLxPpW3IlE0X0=;
+	s=k20260515; t=1796749294;
+	bh=nsptQYzr3oonHzg3NyiCJG6crJds0TtxLAPo2I79PDI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=O1PW9mcC1F2HubnCvP2cMRmF3vFePpHz2WzNRudnY60lCXxBr4nCJO1tbArwNEKHG
-	 QP1S/jP7a3zlOf6uETKK7ny6u6/Yq/ApbcJjk8YVj5dwJ7TGiGWXOMIYmGsEWbL6O2
-	 mKaR0bOUmkgs7L8wQnoe4gEfn2YCdICVpE/RGpQ/UoHmzCabfxTbT2H1IPDwjwFJAY
-	 7fUteZ7x2awjYaMuGSH5VjL+27NMid+xHKnFW62ngEdwJezm5xJ1iCw14DPViyP8lZ
-	 63EKOPuYK0LjTQxsbnjqbxSz7/g6qdViJ8bLQVKY8+Y5Jt+oj2CmOVqxBEofV2nLl5
-	 zmQCmJy3Cs7ww==
+	b=Z6S8AO416caz1WXHGnsSh7ZVB0FZKhuKUFHL4bPvHCxCA2NPlgPd2aUOHRFZ603FB
+	 xaOYrAcLyEo0Kd6taCxIerh/jDrLaWVtUXERXaxWAtqRhrrj26hsC1sVWh8SI/aswU
+	 GNz/IgF7HmrnRdI1g/m7OdDzyeaCZjtKXPk2EHvrB44tTKQ7oNxpiJg54b7X4GXszl
+	 ejOKolPQ8EhvofIWQt8x3cpJBPRfaelJX6Um3TnAZYv5XdDAnYifb+QiFXPp/YaYAt
+	 NdHvQ3862FF8oxfCITdlVDaVxo7kpOnIpvd2UxwqVL5X13hHLFL6U3NoOxDf6kQxn5
+	 pAe3hhrJ4cp4g==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: "Cen Zhang (Microsoft)" <blbllhy@gmail.com>,
+	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Greg KH <greg@kroah.com>,
-	Linus Walleij <linus.walleij@linaro.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	linux-gpio@vger.kernel.org,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>,
-	pragnesh <pg.radadia@gmail.com>
-Subject: Re: [PATCH v4 6.6.y] pinctrl: provide new GPIO-to-pinctrl glue helpers
-Date: Tue,  8 Dec 2026 12:01:04 -0500
-Message-ID: <2026-12-08-1-daily-reply-0001@kernel.org>
+	AutonomousCodeSecurity@microsoft.com,
+	xmei5@asu.edu,
+	tgopinath@linux.microsoft.com,
+	kys@microsoft.com,
+	Lee Jones <lee@kernel.org>
+Subject: Re: [PATCH net v2] xfrm: hold net_device reference under RCU in bundle creation
+Date: Tue,  8 Dec 2026 12:01:06 -0500
+Message-ID: <2026-12-08-1-daily-reply-0003@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207131456.18658-1-pg.radadia@gmail.com>
-References: <20261207131456.18658-1-pg.radadia@gmail.com>
+In-Reply-To: <179663946893.2392571.8765522607725400292@kernel.org>
+References: <179663946893.2392571.8765522607725400292@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,9 +73,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [pragnesh: Backport only the <linux/gpio/driver.h> include hunk.
+> Please could you apply upstream commit:
+>
+>   9fa903b24b1f ("xfrm: hold net_device reference under RCU in bundle creation")
+>
+> to linux-5.10.y through linux-6.12.y?
 
-Queued for 6.6, thanks.
+Queued for 6.12, 6.6 and 6.1, thanks.
 
 -- 
 Thanks,
