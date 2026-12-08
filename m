@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796729534;
-	b=PLpxQjyljSn8Ppvpm+yxpZwFsoj4IkBasi1kU3Wcl9FImXg12mNPxo37lWVWkszxLuJr
-	 N3X8DRpsXJZ1RVIX251uiadXeLRXEwEsrGY2yknxijMxjnTUFSc3iHcU6+tE+GrX96Inv
-	 UvEp3upA88yAT68lqaao3j4coikJ0N3qwWwo9yzFxDafrsHtj1OkuPQNYs2Y5V8Lrn7N1
-	 WVPDb3LQDxgBp9IVvSkaghy2gY9GKWhC/ZkDP+PmnXNCI0uS4kAQ8JsGCRy7hm0I/ih6p
-	 M5hsWzl5LWXmEj7XhHt6djDpDTPk7K1hqvCjwL3DOGf+MEClPN+7+z1E1ivu2ko2Hbw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729534;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796729729;
+	b=iiN9pjGaSl140YiPDeriu9BSk+45c3YN58bGA/QbyC6nvvhx4AkbdEQ+bYf7UXkL+ZhA
+	 tclZNOMJy7KJmNv4HSR315P7VgSluIoyWnvCi6KkYli+Yf8j4pK8ActpBtlgZIoNA/e2Z
+	 BZtMsGS4bqIGm7C1wOsdL0bVcOqfgvLA7eOGUypLFHWi7YVJxBdQXdDnhFilUJBwz9wr6
+	 zFM/2sonYk1yXo8BGDd7Lgnx4lYad8FBIm7SA1S3vqhXL+UQxJEoIvn8D0iE5+O6q0CpN
+	 mPGexc64HsKdRSNgg716rHLBxyO2mcXlwYUrCm9ZfVNxuvoYIsxKqwvrvzZReqca39g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729729;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=f9LsecHYMzFaXZUi7S2lIcuJbX46V8ooDhC2Fzu8EJI=;
-	b=icPyfUC4JO6pkeilv5FEEz+BqIFtXE0gsJR7O8xkoTObCMx9FZVo9X3dC9Op7ljcRi5H
-	 GuUNCnVjRi8vfyAbTDa2lheXqAMRU1w3BrOm80voS4VBB9C0ubecdVJjKiUtidH31iRUp
-	 U9BuRanQmPhx39kW6oIJv+h4nWLthd+zTXPfo3Yv+VJuP9OjkNRhkxrGlYY6DUvs/9TYP
-	 9PU5saXU3E3tdGYGPJ8ejOrvOabgMoBuC9dwD/UiMHuB++bB0HA9YaOM/HBTufr8cEDBX
-	 ToZvCF6WA8AL/h4i90CejCb3uju5wmi11hLL4u48D061AU3oOoVuIbVybaektf+gDAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=E49hwmFh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=XaYhR7DtJg0V6V+8hUhf3Kts2SD6LUT0xuFBvxbzROg=;
+	b=Y5Bk40C/ewJQq2j+2NCD3pbY5+5ZDx8EMWA27CTr+SzNN+fwzCuVWy+UJTQAOoPM3Fob
+	 xTh3mWg+d0BWbWe9C80s0yLrQir38ujKYq7rZG2EWLTNS9/Vjl4+xN0p8REnFD+yhDQAq
+	 NCHOU+U9Bi0oMJB3ADFR3vnfPEWedGUb5hUpCKYDVhY8OLOrfLk7ecpDPqjg2W7Ew3Mql
+	 9Doh775tKO0uDqYViSKVkRHOK/8X4f/AJlFGvBCLM0P0pzwXx41ICseyCQ1d17ZKemH+V
+	 HbSIaHYsTNHAYnrOw8QH9ut4vj8sXREGNMjkIeHdzo5UrWrthOmSobQHqC9L1q117Kg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=VRKHC0me;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3E00606A338
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 11:32:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3E00606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C8B606A334
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 11:35:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C8B606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=E49hwmFh
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso917638a12.2
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 03:32:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796729532; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JQSZYObmGWNMpWcx6eXsb5KTg6TumroeUcSWZnHtIU8FM90eVGcqO90+VBdtgB9uJ7
-         fXYOg4T7B8zN9jzdKVrCYQPVJFQxGfZMBUdxOo4dQDI1I5OzJ9J7Wxea9mChvPHW0ing
-         kCjTSLG0q4DKaCEbzZPYDfUDorqTV313aa2W8Jlz065KaVH6DkuodO0+ACFonQuvCTIX
-         eUgeNeaNuDy7ivmFAC+Fd2gNHs39fIG3rMMMPYpdLfiQhoA/yjxst84zGaijTFJM6kDR
-         hco4DY0UpP/3hqrmn/4YndK51xf+nsRIRm8SUiwOqOAiJZv2atGdVk+TAKgB7cvQZ9Iu
-         203g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=f9LsecHYMzFaXZUi7S2lIcuJbX46V8ooDhC2Fzu8EJI=;
-        fh=sYBNu/VIXCS1pDqOT18EPfw2984/m5uAIxyByT+z9fw=;
-        b=M2ZSX3wfUfyvb6urJQLBIkWNGgVW2B6FNKdZTbZOi3eR5upTvieTK63axTBgSwPCmg
-         S4vmbNCr/fMR9Clj7bXWauVij/9ptGfJVJo4n4qZpCDoO+hf3L8pLaJCsSfQzrhMojbK
-         G9vVGMUoIdcYMD93JmWfTZ+iTIdn+7qsAZHA2SB5eFPwAFEcHklmjuA8rFmiQuoKO5P6
-         N5ZehUjh1lfxOyRQjmOYR2Auwlxky4dqWz3nRAPrciU8QOe7PklxkwkNEzAdj3VCgeGa
-         +s+VpX555CEEiGOl0DXRV9lW2Tf8kDkMatYxI3HoKNSy5ZGur8liOX0XOylmVHbY8svA
-         u66Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=VRKHC0me
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so31540905e9.2
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 03:35:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796729532; x=1797334332; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=f9LsecHYMzFaXZUi7S2lIcuJbX46V8ooDhC2Fzu8EJI=;
-        b=E49hwmFh2Jy4bMPvuk73b6I96Aa09AZu2xYVFlbqmtte0TEb+MkES/6HYIWiaBAMrl
-         kEkyHkVSA2Rldw6PZYrYhzU+BQqRV5YGrtEklyPSdqQ9gkIhsadzokd9JViC3GIc6ri2
-         +Q5sycAgxrV7hv4Hg50fRlWIT4rmB/MHc8Jqc=
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796729727; x=1797334527; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=XaYhR7DtJg0V6V+8hUhf3Kts2SD6LUT0xuFBvxbzROg=;
+        b=VRKHC0me662lKlJSKOczsTg9Ybc7QCaL9TrCbD+8+9IlJXvxQPlE7m7iE79HtOD6IF
+         2l4M/txdjGLGE4o7ZM8D1DPQ8IiwIdBwPB0MdDzIoXs+tQ4fc/JPVueXtSA+rdfuvIxs
+         Aj1g+pjQ46KlNOIQoBM1om8RwJ20weetXEILOvxrmAPcU0eS57aE0RK1mtbumJ6lHH1c
+         6yhA7Cn9cmhK5Y02AGRoVKhzJeKHX8tbO0DtXeuMy1vm5FzYqYI6z3D/eT6R99ze4Yme
+         xzqqGEMpiA+HJP1PKoAEtgqE3GOWro24voTK6dXN0T19c5nna/NKRXeEVsxFxkqOh3ux
+         LpaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796729532; x=1797334332;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796729727; x=1797334527;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=f9LsecHYMzFaXZUi7S2lIcuJbX46V8ooDhC2Fzu8EJI=;
-        b=1xWEjMWr5GwR0i9ZrDr4n+bOoIpgx6cXp170cLI3B64mWrUWAqHRYn8LkAzyPu3HGb
-         OZQPQDRTGTUllr3vCe9kou/1zVLeCQuxNkIQLbVO17EcZE1/IoOEa4BpcYYxH07MF5lF
-         4JJpBx7CGuU2Cc18rtBWsifY8c7Jp1+ZfqLEpZypIk9/uqMHtD+24OpLxAYTVHxpicWQ
-         firTZQQ7v0xsNojV5hfA2y0X0QTiNJYq2Vnoql4/U5YFW0DYVquDCYyeQbFND7rWHk38
-         j6dMGdoQntamhXZvE6tzG9jAM+Nm6DjpEhstaH+dCjtK7xGXt369nxen4wO0UweucGFm
-         CkdQ==
-X-Forwarded-Encrypted: i=1; AL+hErGwOQowadeg7u9IvG7uKeTovGWKAKLSIhszkV2+Jj0/3futz3p0EpK4XqXIGyNjn3gLa3hvMo0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uETwRy8viVajfCU2Jtgx9A9hPR4X2kMe4OygpUyhApUv9lIgjRX
-	KWxvs0wKSr2dW0oqsrJh1SEMOvtcictPr860cf8PHAg2FsF4bmGy3Bk57Nlz75z8DD2OCY8rTJi
-	m+KIvdBdVS2JiKlxpKWbrPHWeXVgYaUGgELo/0dfEMg==
-X-Gm-Gg: AZFdTZflXhp4pbCdKmKmOOIQOkhAcrvZ+ej68szWWHUUMETOk5rImrUK+/Fl/t2H0g7
-	86IOyytqX2HESgg9//RExvIFhzqGClCekggdyiCib0cVuSrJ8wXPjXdCSUxPmcjfzQx5kQPSuzn
-	QqcSNr0g9XGX2AyPpbPq/Rwx7qPXsaUa+j5ssut/rZMxkqQTMPlYU1/w/hQIk4RtdbmkwQPJDH5
-	y3LylV6aH+FkwPu7LUWI5SSj6IiV/PeL5of9Rm9Ol3THNt2rsuV7cLkmHuQZWICiwQZ4uSqRx0L
-	k6/NHc3cw4O5NBpZB05Gc1j5jRiOenGiDsoc3cJUC1Rr1ZcKZb74VmD84aLytphxUW+E9a4f3pL
-	GPeesos1T+6bAEws4UlIcHzIZHhvx6Bv7onz3AEU6U/XtoYpd2yMUpxeCeOz0RQRSyXWiGYwsTA
-	pGNe9TqaejOzkJftyce8MXuArkoNh1t57YT9GEf699myoUQPKLuLObcR+SUigu/Yua7ZdibEP5c
-	PWYGg==
-X-Received: by 2002:a05:6402:4590:b0:6ba:6fc6:b27 with SMTP id
- 4fb4d7f45d1cf-6bcc1f2a981mr7326714a12.16.1796729532323; Tue, 08 Dec 2026
- 03:32:12 -0800 (PST)
+        bh=XaYhR7DtJg0V6V+8hUhf3Kts2SD6LUT0xuFBvxbzROg=;
+        b=OsgqR4SCE18iTw7y+XafUtkxrEqL1guYuybPyBT0+1cXaKPuuH+xDDwkSk9a2h47Jn
+         RyTP1QfZymku1yJ0H9TxnagsiBtSs18natPMQexUqIxA1eyE01eCmgMmiCgtpmhdFro/
+         RUk40s0RoPYE+94DiKs/UXWc2COVX9d9vPEQkcOWtXpZJj86Iovxq0XMbTCFZLfVNmJD
+         lZV0nnoGaLTWjAWwBwGpmGgMtxf0VCoRSosCt4EOV0rl+//SKcNDsmEfdZbaeImfNdfr
+         tBkwAkWblaLkkvXNqlFsdZqZMKnbpR1lcnU3d/8hINoqGjOw7M5iWE58XSPCAtqEgwbz
+         LHQw==
+X-Forwarded-Encrypted: i=1; AL+hErHhtTObHksQZlMKm7+owdkJ2H+XavsgTTdWftcABNSOvH7hJsxwJeuTw0iphbSB59HG0otz6hM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+0ObZrSBKVejq3M54Jj2yaoRds/O/JK7aWna0a8was6c6MJRZt
+	OTWWIkpZulR5qgsBdF8mkDc4hMiocBtjYe630t6qqmYuIpUtUZ8TTL6Y5mSPpggjOmp9
+X-Gm-Gg: AZFdTZdyZ1ifselZh7iWpJT+XJaKY7wNCQjao3PQYgGPogiD9y3Jq2447T2o/MZVIwd
+	VPjBOyWopce2CnJUpkMZw/SeX78X3fAqcPrLAceD0vbTKHkNLhZ6tNaGn7Dgjs9Hraq8YataGnv
+	alIBz+eZGHmpjeU3nLiJd8WwWfTSJ2M1OSyVvcIMufxuAjs0CJFTLaBq1XW8IAO476gW1wp/dZC
+	Dc4wgGKa4CPxBckywoa1c75O/B7HIu17nZg9//YUj3vnUOwdKq7WsczYlabOzFQtA0vbCWSLfWx
+	VmOfUO8L5yZZQuAV+0Zs6I7dzd8idDW8xGzLlNmPkrR17iJ3RQgTMEeGlKTGWHtOV19MIrigw/m
+	vkPjEGao23oRpI9Ts8Tj8UKR7m27IbA6orJTSiMj50TVh13qPyJY6SF2ifua+ZI+PFuImfMiFzQ
+	s/2NqPx/dcJTY0myqUjkKoT0+OwgGLdX4o0GO/O9x490qVLWBuEdIrSuN3YqJOfodB2BBmtfpoj
+	G6W3ze9HwbR8z0dWDhMGGERxOlpaghzh7Vo/9esHnmu/zjyFAMJrhQ5kXsHC7011S2MRDQa6GyX
+	SriIBuNdPJ3VfkCucMl1RVUlm47qTy6cQtGe8rRcEhD6OdIF8oIq0WLSv2dwfxuSjyig+f5BLRI
+	Fy7ZT/DXbqyzuyH0KNiqKcVNBzu3oj8HCX9vL/JLaEGLiBbShYg2qf3d9
+X-Received: by 2002:a05:600c:314:b0:4bc:aa2:3088 with SMTP id 5b1f17b1804b1-4bc0aa231damr15268975e9.3.1796729727012;
+        Tue, 08 Dec 2026 03:35:27 -0800 (PST)
+Received: from ?IPv6:2003:cf:572c:2800:5a3f:82d4:2be8:561d? (p200300cf572c28005a3f82d42be8561d.dip0.t-ipconnect.de. [2003:cf:572c:2800:5a3f:82d4:2be8:561d])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07c55014sm46433265e9.2.2026.12.08.03.35.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 03:35:26 -0800 (PST)
+Message-ID: <1ff67cb4b6cb49a4b3f988a8ae44bc8a25b62147.camel@amutable.com>
+Subject: Re: [PATCH 1/2] ovl: compare lower idmaps by their mappings
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: Amir Goldstein <amir73il@gmail.com>, Christian Brauner
+ <brauner@kernel.org>
+Cc: Miklos Szeredi <miklos@szeredi.hu>, Giuseppe Scrivano
+	 <giuseppe@scrivano.org>, linux-unionfs@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, =?ISO-8859-1?Q?J=E9r=E9my?= Jean
+	 <Jeremy.Jean@oss.cyber.gouv.fr>, stable@vger.kernel.org
+Date: Tue, 08 Dec 2026 12:35:24 +0100
+In-Reply-To: <20261208100808.1221072-2-amir73il@gmail.com>
+References: <20261208100808.1221072-1-amir73il@gmail.com>
+	 <20261208100808.1221072-2-amir73il@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,234 +105,133 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129171732.1877563-1-piyus@iiitd.ac.in> <179605927904.3146.1761227326662245564@kernel.org>
-In-Reply-To: <179605927904.3146.1761227326662245564@kernel.org>
-From: Piyus Kedia <piyus@iiitd.ac.in>
-Date: Tue, 8 Dec 2026 17:02:00 +0530
-X-Gm-Features: Aa3M54oKCzj6AqJ600JSWK0DnpqhO3pugb0qMl36wiNJ5jZWs3iMR97tCcp6AK0
-Message-ID: <CADq=QSyGSevkyxVBEz39X1nf3JQc02V5DaqXMma6sshCSri2Zw@mail.gmail.com>
-Subject: Re: [PATCH wireless v3] wifi: mac80211: mesh: avoid duplicating RSN
- IE after vendor IEs
-To: netdev-bot+sashiko@kernel.org
-Cc: johannes@sipsolutions.net, linux-wireless@vger.kernel.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, kapil@presceralabs.ai, 
-	stable@vger.kernel.org, kuba@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Sorry, we somehow missed this email.
+On Tue, 2026-12-08 at 11:08 +0100, Amir Goldstein wrote:
+> With index=3Don or nfs_export=3Don, overlayfs fails the mount if two
+> lower
+> layers on the same filesystem have different idmaps.=C2=A0 It compares th=
+e
+> idmap objects, but every mount_setattr(MOUNT_ATTR_IDMAP) call
+> allocates
+> a new idmap object, even for the same user namespace.=C2=A0 Container
+> runtimes, such as podman with --userns=3Dauto, idmap each lower layer
+> with its own mount_setattr() call, using the same user namespace, so
+> their mount now fails, although all the layers map the same ids.
+>=20
+> Add mnt_idmap_equal(), which compares the uid and gid mappings of two
+> idmaps, and use it to compare the lower idmaps.
+>=20
+> Fixes: 720f40c05b27 ("ovl: reject different lower idmaps on the same
+> fs")
+> Closes: https://github.com/podman-container-tools/podman/issues/30442
+> Cc: J=C3=A9r=C3=A9my Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Amir Goldstein <amir73il@gmail.com>
 
-> Do the two helpers still use the same boundary when the split position
-> is 256 or more?
+Hi Amir,
 
-No.  The u8 offset in mesh_add_vendor_ies() wraps and the RSN IE is
-copied twice even without a vendor element, as you describe.  With
-your 511-byte layout v2 still writes past the beacon here, and so does
-the reproducer from our original report, which takes the same route.
+LGTM, please feel free to add:
 
-> Could the u8 truncation itself be removed instead?
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
 
-Yes.  v3 makes ifmsh->ie_len and the lengths in both helpers size_t
-and drops the clamp, so it no longer depends on the separately posted
-"wifi: mac80211: store the mesh IE blob's length without truncating
-it":
+Kind regards,
+Alex
 
-https://lore.kernel.org/all/20261208112510.4039322-1-piyus@iiitd.ac.in/
-
-Best,
-Piyus
-
-On Mon, Nov 30, 2026 at 10:51=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wr=
-ote:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 (1) =C2=B7 Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] The fix is incomplete.
-> - [Low] The Signed-off-by chain does not show what role Kapil Vaswani
->   played.
->
-> Pre-existing issues:
-> - [Medium] The uAPI policy and the internal field width disagree.
->
-> --
->
-> wifi: mac80211: mesh: avoid duplicating RSN IE after vendor IEs
->
-> This patch limits the RSN element search in mesh_add_rsn_ie() to the part
-> of the mesh IE blob before the first vendor IE. The goal is that
-> mesh_add_vendor_ies() and mesh_add_rsn_ie() no longer both emit the same
-> RSN IE. The split offset is also clamped to ifmsh->ie_len, because a
-> truncated u8 ie_len can end in the middle of an element.
->
-> Link: https://lore.kernel.org/all/20261125043805.883952-1-piyus@iiitd.ac.=
-in/
->
-> > Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> > Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
->
-> [Severity: Low]
-> This isn't a bug, but the From: author is Piyus Kedia, the first
-> Signed-off-by is Kapil Vaswani's, and there is no Co-developed-by: tag.
->
-> Documentation/process/submitting-patches.rst says co-authors get a
-> Co-developed-by: tag, followed right away by their Signed-off-by:. It als=
-o
-> says the SOB order should follow the patch's history.
->
-> Is a Co-developed-by: tag missing here, or should the SOB order change?
->
-> > diff --git a/net/mac80211/mesh.c b/net/mac80211/mesh.c
-> > index 8f88141253758..3e1a3273801be 100644
-> > --- a/net/mac80211/mesh.c
-> > +++ b/net/mac80211/mesh.c
-> > @@ -377,14 +377,27 @@ int mesh_add_vendor_ies(struct ieee80211_sub_if_d=
-ata *sdata,
-> >  int mesh_add_rsn_ie(struct ieee80211_sub_if_data *sdata, struct sk_buf=
-f *skb)
-> >  {
-> >       struct ieee80211_if_mesh *ifmsh =3D &sdata->u.mesh;
-> > +     size_t prefix;
-> >       u8 len =3D 0;
-> >       const u8 *data;
-> >
-> >       if (!ifmsh->ie || !ifmsh->ie_len)
-> >               return 0;
-> >
-> > +     /*
-> > +      * Only search before the first vendor IE: mesh_add_vendor_ies()
-> > +      * copies everything from that point onward verbatim, so an RSN I=
-E
-> > +      * after a vendor IE would otherwise be emitted twice and overrun
-> > +      * the beacon allocation.
-> > +      *
-> > +      * Clamp to ifmsh->ie_len because ieee80211_ie_split_vendor() can
-> > +      * overshoot if a truncated ifmsh->ie_len ends mid-element.
-> > +      */
->
-> [Severity: Medium]
-> This is a pre-existing issue, but the truncation this comment mentions
-> seems to come from a mismatch between the uAPI policy and the field width=
-.
->
-> mesh_setup_params_policy in net/wireless/nl80211.c accepts up to
-> IEEE80211_MAX_DATA_LEN (2304) bytes:
->
->         [NL80211_MESH_SETUP_IE] =3D
->                 NLA_POLICY_VALIDATE_FN(NLA_BINARY, validate_ie_attr,
->                                        IEEE80211_MAX_DATA_LEN),
->
-> copy_mesh_setup() in net/mac80211/cfg.c kmemdup()s the whole buffer. It
-> then stores the size_t length in the u8 ifmsh->ie_len without a range
-> check:
->
->         ifmsh->ie_len =3D setup->ie_len;
->         ifmsh->ie =3D new_ie;
->
-> So any IE blob of 256 bytes or more is cut down modulo 256 without any
-> error, and the cut can land inside an element.
->
-> Would beacons and peering frames then carry a partial or malformed
-> element? When the length is an exact multiple of 256, would they carry no
-> IEs at all?
->
-> > +     prefix =3D ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0)=
-;
-> > +     prefix =3D min_t(size_t, prefix, ifmsh->ie_len);
-> > +
-> >       /* find RSN IE */
-> > -     data =3D cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, ifmsh->ie_len)=
-;
-> > +     data =3D cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, prefix);
->
-> [Severity: High]
-> Is the clamp enough to keep the two helpers' ranges disjoint? The clamp
-> exists only here. mesh_add_vendor_ies() still stores the same split resul=
-t
-> in a u8:
->
-> net/mac80211/mesh.c:mesh_add_vendor_ies() {
->         u8 offset, len;
->         ...
->         /* fast-forward to vendor IEs */
->         offset =3D ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0)=
-;
->
->         if (offset < ifmsh->ie_len) {
->                 len =3D ifmsh->ie_len - offset;
->                 data =3D ifmsh->ie + offset;
->         ...
-> }
->
-> Suppose ieee80211_ie_split_vendor() overshoots to 256 or more. Here,
-> prefix becomes ifmsh->ie_len. In mesh_add_vendor_ies(), offset wraps
-> modulo 256 instead, so it can pass the offset < ifmsh->ie_len check.
->
-> As an example, take a well-formed 511-byte NL80211_MESH_SETUP_IE with
-> three elements:
->
-> - an RSN element with 252 bytes of data at offset 0
-> - an element with 0 bytes of data at offset 254
-> - an element with 253 bytes of data at offset 256
->
-> The call chain then goes like this:
->
-> copy_mesh_setup()
->     ifmsh->ie_len =3D 511 & 0xff =3D 255 (full 511-byte buffer kept)
->
-> ieee80211_ie_split_vendor(ie, 255, 0)
->     walks 0 -> 254 -> 256, returns 256
->
-> mesh_add_rsn_ie()
->     prefix =3D min(256, 255) =3D 255
->     finds the 254-byte RSN at offset 0 and emits it
->
-> mesh_add_vendor_ies()
->     offset =3D (u8)256 =3D 0
->     0 < 255, so all 255 bytes are copied again, RSN included
->
-> That is 509 bytes of IEs. ieee80211_mesh_build_beacon() reserves only one
-> ifmsh->ie_len in tail_len to cover both helpers.
->
-> The skb_tailroom() checks look at the scratch skb, not at the beacon_data
-> allocation. If unused optional IEs (HT/VHT/HE/EHT) leave slack there,
-> those checks pass, and the final copy writes past beacon_data:
->
-> ieee80211_mesh_build_beacon()
->         bcn->tail_len =3D skb->len;
->         memcpy(bcn->tail, skb->data, bcn->tail_len);
->
-> Can this still overflow beacon_data the same way as the KASAN report in
-> the commit message? mesh_plink_frame_tx() uses the same two helpers. Woul=
-d
-> it also still emit a duplicate RSN IE in peering frames?
->
-> The commit message and the new comment both say the two helpers cover
-> disjoint ranges:
->
->   Restrict mesh_add_rsn_ie() to the prefix before the first vendor IE so
->   the two helpers cover disjoint ranges
->
-> That doesn't seem to hold for this input. Any of these might close the
-> gap:
->
-> - compute the offset in mesh_add_vendor_ies() the same way (size_t with
->   the same clamp, or a shared helper)
-> - reject setup->ie_len above 255 in copy_mesh_setup()
-> - widen ifmsh->ie_len
->
-> Would one of them make sense?
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261129171732.1877563-1-piyus%40iiitd.ac.in
+> ---
+> =C2=A0fs/mnt_idmapping.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0 | 37
+> +++++++++++++++++++++++++++++++++++
+> =C2=A0fs/overlayfs/super.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 |=C2=A0 2 +-
+> =C2=A0include/linux/mnt_idmapping.h |=C2=A0 1 +
+> =C2=A03 files changed, 39 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/fs/mnt_idmapping.c b/fs/mnt_idmapping.c
+> index bed57094cef00..70c3ff74933f7 100644
+> --- a/fs/mnt_idmapping.c
+> +++ b/fs/mnt_idmapping.c
+> @@ -340,6 +340,43 @@ void mnt_idmap_put(const struct mnt_idmap
+> *idmap)
+> =C2=A0}
+> =C2=A0EXPORT_SYMBOL_GPL(mnt_idmap_put);
+> =C2=A0
+> +static bool uid_gid_map_equal(const struct uid_gid_map *a,
+> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 const struct uid_gid_map *b)
+> +{
+> +	u32 nr_extents =3D a->nr_extents;
+> +
+> +	if (nr_extents !=3D b->nr_extents)
+> +		return false;
+> +	if (nr_extents <=3D UID_GID_MAP_MAX_BASE_EXTENTS)
+> +		return !memcmp(a->extent, b->extent,
+> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 nr_extents * sizeof(a->extent[0]=
+));
+> +	return !memcmp(a->forward, b->forward,
+> +		=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 nr_extents * sizeof(a->forward[0]=
+));
+> +}
+> +
+> +/**
+> + * mnt_idmap_equal - check whether two idmappings map the same ids
+> + * @a: the first idmapping
+> + * @b: the second idmapping
+> + *
+> + * Each idmapped mount created by mount_setattr() gets its own copy
+> of the
+> + * idmapping, so two mounts idmapped with the same user namespace
+> have
+> + * different idmapping objects.=C2=A0 Compare the mappings themselves.
+> + *
+> + * Return: true if @a and @b map the same ids, false otherwise.
+> + */
+> +bool mnt_idmap_equal(const struct mnt_idmap *a, const struct
+> mnt_idmap *b)
+> +{
+> +	if (a =3D=3D b)
+> +		return true;
+> +	/* The nop and invalid idmappings have empty maps */
+> +	if (!is_valid_mnt_idmap(a) || !is_valid_mnt_idmap(b))
+> +		return false;
+> +	return uid_gid_map_equal(&a->uid_map, &b->uid_map) &&
+> +	=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 uid_gid_map_equal(&a->gid_map, &b-=
+>gid_map);
+> +}
+> +EXPORT_SYMBOL_GPL(mnt_idmap_equal);
+> +
+> =C2=A0int statmount_mnt_idmap(const struct mnt_idmap *idmap, struct
+> seq_file *seq, bool uid_map)
+> =C2=A0{
+> =C2=A0	const struct uid_gid_map *map;
+> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+> index e61aab1999d36..36a9d7e1372b9 100644
+> --- a/fs/overlayfs/super.c
+> +++ b/fs/overlayfs/super.c
+> @@ -1157,7 +1157,7 @@ static int ovl_get_layers(struct super_block
+> *sb, struct ovl_fs *ofs,
+> =C2=A0
+> =C2=A0			if (!fs->lower_idmap) {
+> =C2=A0				fs->lower_idmap =3D idmap;
+> -			} else if (fs->lower_idmap !=3D idmap) {
+> +			} else if (!mnt_idmap_equal(fs->lower_idmap,
+> idmap)) {
+> =C2=A0				pr_err("lower layer '%pd2' conflicts
+> with idmap of another lower layer on the same fs, mount with '-o
+> index=3Doff,nfs_export=3Doff' to override.\n",
+> =C2=A0				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 l->path.dentry);
+> =C2=A0				iput(trap);
+> diff --git a/include/linux/mnt_idmapping.h
+> b/include/linux/mnt_idmapping.h
+> index 78eeef4c29965..79f159ae20e34 100644
+> --- a/include/linux/mnt_idmapping.h
+> +++ b/include/linux/mnt_idmapping.h
+> @@ -123,6 +123,7 @@ int vfsgid_in_group_p(vfsgid_t vfsgid);
+> =C2=A0
+> =C2=A0const struct mnt_idmap *mnt_idmap_get(const struct mnt_idmap
+> *idmap);
+> =C2=A0void mnt_idmap_put(const struct mnt_idmap *idmap);
+> +bool mnt_idmap_equal(const struct mnt_idmap *a, const struct
+> mnt_idmap *b);
+> =C2=A0
+> =C2=A0vfsuid_t make_vfsuid(const struct mnt_idmap *idmap,
+> =C2=A0		=C2=A0=C2=A0=C2=A0=C2=A0 struct user_namespace *fs_userns, kuid_t=
+ kuid);
