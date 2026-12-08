@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796696950;
-	b=i3difecJkH9GKZHjbBYA+xRyCwMJOpL0PHYKWdYhc9vOpQOwPVQzUUFWoqx+i50HzNmU
-	 in2js3vNyoPlnDNzX163uyg8lqsLVjQ/IsGnYFtWGtVM69eELV+QS9iPLq9guoPj00vTq
-	 T9n/oMYz6X7HnGsX4r7lpTs+n3WBRHubpm4/NI+UJ/4qF0MbKobu88bN8drVeEb+WwOSK
-	 TxpGgOF/zBxT8vk1F44G78yN3cW2OEw0PTK/NHxdgpWPUUoEYEk3rri5RxaDtquznsAzl
-	 8xJB7wSy6jHJnRWgWpfWGi0PuMKkDdsksaOBkL4l++PAzJehD1Pu0vVAQbMAigMpZfg==
+	t=1796696951;
+	b=GNbArbLmIk/V7KRzXCemcEH09tvmRcqPJkEQsHmImdxgkDHXyNXxMgO6zGizel8jutP0
+	 SCDvZoAu+UFdZ8E+A+3JfS4XWD+I3AP7M4RJ/ab7cTCV0QpPiCt0ikzMFWn35uvEPTvNp
+	 M7yzhIp1KSWEnl4N3ieHz56KHjtR7HgODb1lsbAC6qoSeXt7riFEbowr0vphloXkGWRrM
+	 5YL1fgbwDhrjWTGFhYdxG85C73LJeej0a3UgeY9IUKlXIpBq7hJQx4n1iHndw7yiUoc4P
+	 zWSWSG/RDhwdbigyoAT6PaiK1coQFJ+57544SVWnrWnjnpQSJdFfsqkyfXqd9V56hDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696951;
 	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
 	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=LtsLdzkd0AXzn3WasUfJ6fjlmh00XG9+V+0z+0zz854=;
-	b=gkONHWjGuGMXiqWJ32q7CjAtHuKXU0+qsQ8UbPGcJZeGyhY1FX4CaEsI9aEcZ0F1nkv0
-	 +xSAxRwr7mmE5ACGiyBo14PvgC9zBPFTionp7lMndOux1da17EhHiGu3m4sKFk5GL6JyX
-	 vh8fqtm/UbRu4yKC4sjAO6/mhJ5ejbnBoE/cJxMGVgLZKdBob/2CwokEx6nLKP8uowGjP
-	 7nUfjzKX+rWtlaInkVGWlG+EompLdxkF5/Cg0rz+P9e2g6xo6oWAxETijlKAMZdJV9lr6
-	 f9h+saRMdHv3/yVK9ShdFf/uoKZrW1i+LG4ZMRxqv7wnHi2+vbMvVh82Zqqr6m11h6w==
+	bh=vRTnne8MsTHnxzapBvnC6Sk2A2RKQTrDgu4I5tJt2CA=;
+	b=Cd3Mow7ZM0NAvn9gXP2JD0FAwbZ2UvrNcgRqag56Vl2tUMb1mZZBjq1dX4OT0fhRx1X6
+	 NOpEq35JwNNktbEGTSxO1V9XmJ2eiIIFNW5P6MnU6VUSImQaQqxGOzCM32vzlKdWrek5j
+	 1Uv4Ei+/aEm5xckVZGbKNX3OwfM3OEe0TY479jh3e1aBtj8gmnKJboGshi2Mg0AXx3KeR
+	 Q7HMf5hCHW22Y6c/RJ1Vk6O8PtY2kctlaPXgizBY1FqxEisXXXYsEKIpdmh0Gi9i1IMCU
+	 kYMm4/0ubPNiy+EBYGxi5vDnewtyAFuiwDbX2DUT6gCyWNTcMcxDus4ZeB3gFC3/tyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=kylinos.cn;
@@ -26,12 +26,12 @@ Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F49D606A32D;
-	Tue,  8 Dec 2026 02:29:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F49D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF956606A336;
+	Tue,  8 Dec 2026 02:29:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF956606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 215c3a44f2af11f19a56ed5b684f684d-20261208
+X-UUID: 2136523ef2af11f19a56ed5b684f684d-20261208
 X-CTIC-Tags:
 	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
 	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
@@ -42,27 +42,27 @@ X-CTIC-Tags:
 	CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU
 	AMN_GOOD, ABX_MISS_RDNS
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:6e1f0373-171d-44e8-b875-894a3cb55038,IP:10,
+X-CID-O-INFO: VERSION:1.3.19,REQID:d7801315-6509-430d-9262-271d98c32c0f,IP:10,
 	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
 	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:6e1f0373-171d-44e8-b875-894a3cb55038,IP:10,UR
+X-CID-INFO: VERSION:1.3.19,REQID:d7801315-6509-430d-9262-271d98c32c0f,IP:10,UR
 	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
 	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:a90a76486b9c0658073abd176a21f279,BulkI
-	D:261208102904IU1O9BU1,BulkQuantity:0,SF:17|19|66|78|81|82|102|127|153|850
+X-CID-META: VersionHash:7db8b62,CLOUDID:ee0d675b272afb599a646185447c7879,BulkI
+	D:261208102904W5KFXNBL,BulkQuantity:0,SF:17|19|66|78|81|82|102|127|153|850
 	|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk
 	:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,
 	BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-FACTOR: TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 215c3a44f2af11f19a56ed5b684f684d-20261208
+X-UUID: 2136523ef2af11f19a56ed5b684f684d-20261208
 X-User: lienze@kylinos.cn
 Received: from localhost.localdomain [(39.156.73.11)] by mailgw.kylinos.cn
 	(envelope-from <lienze@kylinos.cn>)
 	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1174051961; Tue, 08 Dec 2026 10:29:01 +0800
+	with ESMTP id 1783831316; Tue, 08 Dec 2026 10:29:01 +0800
 From: Enze Li <lienze@kylinos.cn>
 To: sj@kernel.org,
 	shuah@kernel.org
@@ -71,9 +71,9 @@ Cc: damon@lists.linux.dev,
 	linux-kselftest@vger.kernel.org,
 	Enze Li <lienze@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] selftests/damon/damos_apply_interval: handle early access_memory exit
-Date: Tue,  8 Dec 2026 10:27:29 +0800
-Message-Id: <20261208022729.135613-3-lienze@kylinos.cn>
+Subject: [PATCH v2 1/2] selftests/damon/wss_estimation: handle early access_memory exit
+Date: Tue,  8 Dec 2026 10:27:28 +0800
+Message-Id: <20261208022729.135613-2-lienze@kylinos.cn>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261208022729.135613-1-lienze@kylinos.cn>
 References: <20261208022729.135613-1-lienze@kylinos.cn>
@@ -88,35 +88,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If access_memory exits before the first update_schemes_stats(), the
-schemes' stats stay None and reading nr_tried at the end crashes with:
+If access_memory exits immediately, wss_collected is empty and the
+percentile check at the end crashes with:
 
-    AttributeError: 'NoneType' object has no attribute 'nr_tried'
+    IndexError: list index out of range
 
-Skip instead of fail when any scheme has no stats collected.  An early
-exit of the target does not mean DAMON is broken.
+Skip instead of fail when fewer than 40 snapshots were collected.  The
+target might have exited after enough snapshots were already collected.
 
-Fixes: ce7a2834659f ("selftests/damon: add a test for DAMOS apply intervals")
+Fixes: b5906f5f7359 ("selftests/damon: add a test for update_schemes_tried_regions sysfs command")
 Cc: stable@vger.kernel.org
 Signed-off-by: Enze Li <lienze@kylinos.cn>
 ---
- tools/testing/selftests/damon/damos_apply_interval.py | 3 +++
- 1 file changed, 3 insertions(+)
+ .../sysfs_update_schemes_tried_regions_wss_estimation.py  | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/tools/testing/selftests/damon/damos_apply_interval.py b/tools/testing/selftests/damon/damos_apply_interval.py
-index 0ad110be0fb9..0c8b4b7f9b1e 100755
---- a/tools/testing/selftests/damon/damos_apply_interval.py
-+++ b/tools/testing/selftests/damon/damos_apply_interval.py
-@@ -49,6 +49,9 @@ def main():
-             print('stats update failed: %s' % err)
-             exit(1)
-     schemes = kdamonds.kdamonds[0].contexts[0].schemes
-+    if any(s.stats is None for s in schemes):
-+        print('scheme stats are not collected; skipping')
+diff --git a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py b/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
+index 36e7ae5f826d..ac5702850319 100755
+--- a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
++++ b/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
+@@ -39,6 +39,14 @@ def pass_wss_estimation(sz_region):
+ 
+         wss_collected.append(
+                 kdamonds.kdamonds[0].contexts[0].schemes[0].tried_bytes)
++
++    if len(wss_collected) < 40:
++        print('not enough tried_bytes snapshots collected; skipping')
++        err = kdamonds.stop()
++        if err is not None:
++            print('kdamond stop failed: %s' % err)
 +        exit(_damon_sysfs.ksft_skip)
-     nr_tried_stats = [s.stats.nr_tried for s in schemes]
-     if nr_tried_stats[0] == 0 or nr_tried_stats[1] == 0:
-         print('scheme(s) are not tried')
++
+     proc.terminate()
+     err = kdamonds.stop()
+     if err is not None:
 -- 
 2.25.1
 
