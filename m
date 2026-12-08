@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719388;
-	b=UzsaHOvrn8FVbFjcHO78q7yn7xHjhYstV6wUEgninfYeblcz/RhXqQTebKVbKwGM03oZ
-	 97CRenYk2WvVLqIBisLayS2kK4JOHFosQu0eot+T3TiPkOGSZ3Aw1ApT6hoXjhdVN1cdz
-	 b9rmqzDrtV9Q3KVFjo0KQ+Oswgazs6xXIwyy7Ko804pFG5bFJuDusanG8P85d/V+oT+4X
-	 X5b1cbi5Xov14X8D+h8WP0WSim+Ku8MGz24yRZ91dn8BS7ohOvrqOzsNNqGDU1H2qG/3+
-	 1cyeUc+/Zu+SXr2RzjVvtCnj8pRRV8n9JFwmV3Z5kr5j9qCw5Ckg9//DtTWlfoY5bAg==
+	t=1796719397;
+	b=fom4FeQy+3hiQPz6b6T19rezUgrA+sJqsC7ZkOD5g6WwqGLRxehI1UFtG9L7PILc0iJ2
+	 edl3N7ZVWJs4GI5NXCv2H6kmUihCVb9s5VchCc5s0EU9zVVbCe6XD+PqqT3m1+2oko+zU
+	 G7TvC8jRmrY+gcQXgVzQiJd66YYsKR1E+/8YqBfQQJgEzvmo8K9DYxaTM36PzfaYOntfm
+	 Kxvpg7MhJof+D8Kyc1jyoTVZeHdQxZ7y4eSShGEX7e/eXkMAyKMehPOoeRG2iVsxwjZNY
+	 lyw7FIQtOFq5LaI9LhzqPE3mjYv+GwXFQ0UMuvZIzjkvtFP9OOsIrWVMmgLjaTUHmGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719397;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=arPXlNKQbMD2Se8o2nqjzKeb+0aKaoYakyAOPl2QvKA=;
-	b=sg53sDpf/hvoVOtoYAGVhybPp5JAM+pUaCXGl/9FJreMSOoLY0Zp2KBPN5090c3dBrkT
-	 SR2R0dQpotUOhPlJaueHtzh4MlMrQiSg3duiQOg0sL0mtKY2O0reQXpXmm74X8vbU7nLO
-	 71FZIbm2nL18fNV6oItJKSOSX9jfWy0kyNJg2k+eQ0BZbemX2HnMqbtFHVc3sWewy2+T1
-	 o4/jIFoghm/OVETsJ6OGbDZt9VeVcy4j5k5rSPL4S50q6zG/WtZ27bZGAdw4AtxK5B06F
-	 xF9z+I9sV/Jqfao4PMggigniIzAVBPJFLgOk2WyvZ0ReFV+fDRayx/t6upB+GmEKk+w==
+	bh=mvbNgXwwYbV4tdSSGVShSq3G9vl3Rxib+nrYq4VP0AY=;
+	b=YhvY34aoZq/dZm3hgqmJGhFUd/zjFKOnfgMCYxA3naRSmUTS/BLK5czwPse0CFJL0SFp
+	 V/ocgQkFyUo/Iy6R5i3YUYoRAmk/irrc7a+OkdCI63pD0r9E9NBp1UF0n8Jcmi2S9hz3U
+	 N3cNiVUB1ryET2Glcg7lrIy5UP4+pZ3Wn81SSOl/ehvuCqu77XLQeyQWByKOQQjGFKxnu
+	 aM5LYiE2PhP+IOdS0cD6F6KvOTlcdBfRhRZZnzMClAqZyJX73eFmLtESFOQqunv8NJ2Ny
+	 s6nr/qs8xwaAcRkvZ7lvSlqWv93YG/4DqMH9iRYubMkmeKc0/I9VvgFWZHdaUwqCmsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=phMUagF1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zekZh0CO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E67606A688
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:43:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D87606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:43:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=phMUagF1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 561D41F00936;
-	Tue,  8 Dec 2026 08:43:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zekZh0CO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CB401F0092B;
+	Tue,  8 Dec 2026 08:43:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796719387;
-	bh=arPXlNKQbMD2Se8o2nqjzKeb+0aKaoYakyAOPl2QvKA=;
+	s=korg; t=1796719396;
+	bh=mvbNgXwwYbV4tdSSGVShSq3G9vl3Rxib+nrYq4VP0AY=;
 	h=Subject:To:Cc:From:Date;
-	b=phMUagF1yeygbQgXfh5dxa5UvRP7sN5eAayrkSgVrb0RGgyfqWFkF4AXHU4H1AExc
-	 FNlZp7yazND+HJYqde5AHj4lVCGouBOBkiH6GSvsx5DsNp0RBywQBiDrxGN30aEPG0
-	 idkIcw+TxDOvaIGcy26CUMkpYoUed9iRxw3r9zk4=
-Subject: FAILED: patch "[PATCH] kho: don't release incoming bootmem areas when kho_init()" failed to apply to 7.3-stable tree
+	b=zekZh0CO4mBqPY0MJ/A8KeRFJh951trEqkfTNNEefShCudiRr9pQ6TGpj5bfQ05Ij
+	 tvYsXAcL6tVJNmnIl9rRqfJkHrDlWR/ujkvWfXIDmt41i5iAq6TiUIhz2QWJoy+bUk
+	 703D0t9IliyYPqK1P/jGerXhpqxpURPx5LniRCdE=
+Subject: FAILED: patch "[PATCH] kho: don't release incoming bootmem areas when kho_init()" failed to apply to 6.18-stable tree
 To: chris@chrisdown.name,pasha.tatashin@soleen.com,rppt@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 17:43:04 +0900
-Message-ID: <2026120804-crumpled-camisole-3fcd@gregkh>
+Date: Tue, 08 Dec 2026 17:43:05 +0900
+Message-ID: <2026120805-runway-sauna-cd9f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x 0e88c65680e2d0afd0abc557d138aed52ed43593
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120804-crumpled-camisole-3fcd@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120805-runway-sauna-cd9f@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
