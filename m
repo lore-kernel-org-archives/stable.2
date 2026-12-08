@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743775;
-	b=Ubu3ZwJdFZzO03pf64Y7hj5YnQD6m+U+4JPi0EjymePa3oLi+lxgEz0Dabrj6X8vJto+
-	 3KF/jhrOY6UE8lCY6SbdHB3RVhEynv/1EG86l7a3Za2Nd2CQAQ96YTyrrtkBbfSGZ4kO2
-	 95bpMkk8qK55MykBMqG84oG1/KLtPiWiIPuORkKTi+qJbXsi/I33UxhVT7NyJPoT+/57h
-	 A3xX4JspxJSluTZHg0XKg6KLOgOKOEXhZgWZi7y9re02f0q23B088t59ssh61OEWq2uCS
-	 /N0BgQbknPa1vLal71kWqs+yW94oGafWkrGB/93Ch1ARE96xzFRLZ5GlE6FyRFk0t0w==
+	t=1796743825;
+	b=NHnfIAL3llH5sPkZmHv8Okteiy8/UxvfGB7qn0k5NYNDXLEGzoES6fjrPjxGQ3KbdKD7
+	 s47LIgOPCD1jbbeQCtM4Yrzz913FYaZLTq+QE0EGiZCciSFY01DIAEkHyIeEwMuh5ACCR
+	 C5GkwBSakj04TGUfiHvtgzlMza5PKNBT8/rWt2fe4eLkDYWxxm0CKLbvYBMEcvJcoVKU/
+	 3ypuQNAefWjWtpezjYknSGcS2FZVqdXTMJlc10grVgiAN/2v/bV0PU8jONas9R9mcfC2B
+	 1T6Y0BdjIlNllIuh+1RcBH5Hi34xBxHGw+78011917eh06WJRwSAhQBxyBiufKlkcPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743825;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
@@ -15,69 +15,71 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
 	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
 	 X-Local-Domain:X-CMAE-Envelope;
-	bh=OPIppy7qyopCthZCsZ3fBvbNWHMx9SdaR9Bbdnrg2KQ=;
-	b=ljbrxCOeyOed9scw0nm1qCVB13O+CO3q5qkcztEpYAuj01/+o1KEIuQR+uJNMHVjpHqj
-	 4EMra5+wNADsOj4Dm188dEKtao9zO0MydBH2fF/bxQFXbM75aJ3/tQ4LpAoX2HZC26E+/
-	 giJQ5ciQ1nRePahPH3rKXZdvgfMQz4yNLu3UjIG2Nt0Kagqc+H7FD+i6cHvJOvKkH0CV5
-	 W1WHehTKT4DcugSOFjj3A1wdnZoXeXmq4/eIJdLXFL6yylxzEjwQ2xgIk9fHNhlugzbLO
-	 QoH2kKJsRBiIVaBTsmfltUmeRYWQyzJgfUEsdJUwsaGggZmJ17Y0I+TjiWDf1u0OFtQ==
+	bh=qY1sHEgVNlTSIcf1nd+5teszzyjMXlv7cZ7AtcxyaBE=;
+	b=VuHeExkwB7rNlHs08qCZzj6oIY8bo9qMKmKJJE8BodvN8kqJeO9QQhEhVeH0bYgEur+1
+	 aOrGIXLB3+Lw5vlC4MTvcLmIIIvMZGp6Kol8J13M+8Ukyu+KVSf6TC5qKmBK66kxNip5q
+	 qp9nkP8tVZ1l1W+afvVGeBonIY0jSliakR4aJjuL+UZeWqh4KRaemqHTiGdCmYtHaKcGI
+	 m/eC19deY1JGO2OBh1fpPHQT6WwIJQdLBkQBqMwfeM5tbgVKBmWnVKgyQlbN7sAQRGhQ4
+	 Z8kJ67xLzBWqM3whavkkTyVlkegxxXWlX8nsVL+XJKqsml4tbXCnAOplqtij6S6phxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=tSObDG2X;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=XOgS4xoV;
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 729E5606A334
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:29:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 729E5606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED06F606A335
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:30:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED06F606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=tSObDG2X
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=XOgS4xoV
+Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
 	by cmsmtp with ESMTPS
-	id auq7xAjuxV16Iax8IxtU59; Tue, 08 Dec 2026 15:29:34 +0000
+	id ab1jxKH9OX1kwax96xpMl3; Tue, 08 Dec 2026 15:30:24 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id ax8HxdXJB4Qrnax8HxiBSN; Tue, 08 Dec 2026 15:29:34 +0000
-X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b18225e
+	id ax94xuXE4qJ31ax95xyRfY; Tue, 08 Dec 2026 15:30:23 +0000
+X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b182290
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=JfrnYn6hAAAA:8 a=Mm9pdFmBnFCcgZw1GDQA:9 a=CjuIK1q_8ugA:10
- a=1CNFftbPRP8L7MoqJWF3:22 a=KPbNTLLc3YvdawN95zVk:22
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=c92rfblmAAAA:8
+ a=VwQbUJbxAAAA:8 a=601xgJYqw_oMrx_JFpIA:9 a=CjuIK1q_8ugA:10
+ a=GvGzcOZaWPEFPQC_NcjD:22 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
 	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
 	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
 	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=OPIppy7qyopCthZCsZ3fBvbNWHMx9SdaR9Bbdnrg2KQ=; b=tSObDG2X8SAfjjJEmSs1QFDAK9
-	jsnb7d6C9hDOLelyDmIsDZ+O3OCT9fT1glFuiIFlKDmTj11/7ROCo3iVtic/aD657PkA9PK4WZSAy
-	ahvpIDxCpp0ASmV6Gt+NexkpHFnVLkfSaW3MmezhLukyASt6NlDvE7SNo4WEqz/E/WQPrn+QsRbjO
-	ooaed0jvW2J2VK4mUkv7CSoO2dk/TSRSFLLso/6w+JIqRLmqG9MMl05qgCVDYrtFjEXnLhdzO5sA1
-	efNoE3ewz5qqFUCG2LxYaNCU4B1wU6TLe7gKxBE3oRHo2XIUcanYgnpDwLDpoRXtJVBES8e1qFXbQ
-	9RigB7/w==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:39370 helo=server.roeck-us.net)
+	bh=qY1sHEgVNlTSIcf1nd+5teszzyjMXlv7cZ7AtcxyaBE=; b=XOgS4xoV2J9iRJxlNotu1S/VBh
+	0I4+FIUYaEZqEvd2LK+pKKw0OmP98Xhn8Dkm5SBJhYgajpKNBBqzHH99lcLbAS1VXrqI+Tnyyi3Xr
+	3hy0/A8pJEjNRGT9iQdZRdusvrQbib+iyqFiumXe2VFxUpp92apVw58YPOf+B+yvmhY+pMkeA6R9d
+	q2M4Q1CF3w6O9VsCUqJ/B0xyKt8WAo4GXQHS+U1fz8KrTOI7q6ThHM23A+UNtVFo5zkrfjUNfq+l6
+	ox9t3MiD3g/ezaVAV6T+tHeX+6IvFLAhSOaAdbhmkcOsN+mpWgVSnEHKeLgi6AH3HO9SqWidHEsal
+	IFw8SaSA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:58400 helo=server.roeck-us.net)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xax8H-00000004Kpy-1F9U;
-	Tue, 08 Dec 2026 20:59:33 +0530
-Date: Tue, 8 Dec 2026 07:29:32 -0800
+	id 1xax94-00000004Lbj-2g4n;
+	Tue, 08 Dec 2026 21:00:22 +0530
+Date: Tue, 8 Dec 2026 07:30:21 -0800
 From: Guenter Roeck <linux@roeck-us.net>
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Wim Van Sebroeck <wim@iguana.be>, linux-watchdog@vger.kernel.org,
-	linux-doc@vger.kernel.org, stable@vger.kernel.org,
+To: Lee Jones <lee@kernel.org>
+Cc: Support Opensource <support.opensource@diasemi.com>,
 	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jonathan Corbet <corbet@lwn.net>
-Subject: Re: [PATCH] watchdog: it87_wdt: remove documentation references to
- removed module parameters
-Message-ID: <14302aa3-003f-4cd9-a650-c24a82cd1a8c@roeck-us.net>
-References: <20261208033612.54289-1-enelsonmoore@gmail.com>
+	Mariusz Wojtasik <mariusz.wojtasik@diasemi.com>,
+	Adam Thomson <DLG-Adam.Thomson.Opensource@dm.renesas.com>,
+	Primoz Fiser <primoz.fiser@norik.com>,
+	linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/3] watchdog: da9063: Stop ping worker on system
+ suspend
+Message-ID: <3121da61-ea52-491d-91c4-eb679042576e@roeck-us.net>
+References: <20261208125014.4059679-1-lee@kernel.org>
+ <20261208125014.4059679-2-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,7 +91,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208033612.54289-1-enelsonmoore@gmail.com>
+In-Reply-To: <20261208125014.4059679-2-lee@kernel.org>
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - vger.kernel.org
@@ -98,32 +100,38 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xax8H-00000004Kpy-1F9U
+X-Exim-ID: 1xax94-00000004Lbj-2g4n
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:39370
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:58400
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 7
+X-Email-Count: 15
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfDdvRwJaVSvtiiG+YhcH5u1p7bkClAMvG0J+vutVk9GxN0pgs0ttbAZ8c01qYOAibdUT1qZQYt6rmcemAbTJYTTH+XIwA09QLDtAJ3+VOOjsX/CcBssH
- V0hOV3EVBt7UCLTGzXmwTbFXKHJWOLp39Z5s1VubCINWAFbX4d++r2IRsb3KtBfdgkVJsz12CdXn8ajs2vLC3odSsBjmCV4E62fPK16yI9XszGNlgqGnQ2k2
+X-CMAE-Envelope: MS4xfJJccdFCLJNWpQgnPn2HQBJfxF/b1PTvtTnNZBA+G+edOiLyDLE0/yI4+GlyKN03knMlyqqo+h63FByS1SvFT/CokGeqiC5HwgQrrqbfJ+IaQuL/+Rv8
+ q9YQG5u52VMLFaoJSmkxw52Ynvq6C0VuHQ6/HjTl3mJpuIR5DSJ3tWgRDkLPb8DVkjvkCvWc4dZyS70o3ha2imc0w0pKzWD7Xim4xESZO7ksjpOa6RXD4/Pi
 
-On Mon, Dec 07, 2026 at 07:36:11PM -0800, Ethan Nelson-Moore wrote:
-> Documentation/watchdog/watchdog-parameters.rst documents the parameters
-> nogameport, nocir, and exclusive for the it87_wdt driver, which were
-> removed in commit 1d7b80394c48 ("watchdog: it87: Convert to use
-> watchdog core infrastructure") and commit 893dc8b5c978 ("watchdog:
-> it87: Drop support for resetting watchdog though CIR and Game port").
-> Remove these parameters from the documentation.
+On Tue, Dec 08, 2026 at 12:49:55PM +0000, Lee Jones wrote:
+> da9063_wdt_probe() sets min_hw_heartbeat_ms and may set WDOG_HW_RUNNING,
+> and da9063_wdt_suspend() stops the watchdog when dlg,use-sw-pm is set,
+> but watchdog_stop_ping_on_suspend() is never called.  Because
+> system_state only switches to SYSTEM_SUSPEND after dpm_suspend() has
+> already suspended the I2C bus and returns to SYSTEM_RUNNING before
+> dpm_resume() restores it, the non-freezable watchdog kworker can issue
+> I2C transfers over a suspended bus.
 > 
-> Fixes: 1d7b80394c48 ("watchdog: it87: Convert to use watchdog core infrastructure")
-> Fixes: 893dc8b5c978 ("watchdog: it87: Drop support for resetting watchdog though CIR and Game port")
+> Call watchdog_stop_ping_on_suspend() in da9063_wdt_probe() before
+> registering the watchdog device, and record the restart timestamp via
+> watchdog_set_last_hw_keepalive(wdd, 0) after da9063_wdt_start() in
+> da9063_wdt_resume() so watchdog_dev_resume() respects the 256 ms
+> reset-protection window on resume.
+> 
+> Fixes: a7ceca4398bc ("watchdog: da9063: optionally disable watchdog during suspend")
+> Closes: https://sashiko.dev/#/bug/linux-896288e5-bcfa-4a54-b0d6-ddb5d024eff1
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-> Acked-by: Randy Dunlap <rdunlap@infradead.org>
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
 Applied.
 
