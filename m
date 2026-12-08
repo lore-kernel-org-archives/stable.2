@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763659;
-	b=vpJOrGzuElfVcOQ/MnuTLPhvAsOjYja/g9m1uOe5nBgxi0ZY34v+Y6oJWki7GkCBbLKu
-	 P5oEDgOvMOjfVa12+tu/7y2BbTt+ED/FwAUSAIEfTf/toRuhn5x3Env/0oDcRiksxgmiq
-	 SQIeRtHpgO7/11GrF4FYW04RdG9WlUwAnQGY5wrnK5/HdZyDgkPpdTLDw6c3CRhi8K/D+
-	 xg7iAqTuwyVJ/E0b91MBeQ9OZSHppuqNBGghEaayhEyBOINE8FHUU1wu23m6MyF2hWv+R
-	 udzc4Mu/y095QAfc+R5xQvjklWA0YLd4QMmkvrO4h2mcnELBs9AjUNDY1fsHEip1JPA==
+	t=1796763839;
+	b=FqE1U7aD8TLtXVbBUlNDxCa1H/ljnMF0PmZLiv0rGuiOZeKS3s1DWC8o+hgvd7Xvacan
+	 IW40NIx3DZ7hAGxMcb76yJUHjCJkb6yKc5pgwXjWHzRww2TSTAVutA48RU1B7CEsBkKVl
+	 cMbGsybK47qlk2paXlJzi7MSnnvWyE7PLPzmIJat0e3btm8YHbjEYgCHwQMZczI/5MITE
+	 56TmxygT/cIXr6A7qK8gUwbwhLxFppKYg/e4g9IS+H11AieM+BKmm6sMD3yTVcUaWxS2A
+	 LhvJhEaSkQ+ejEsxL/LhA5eHxjiNdCj3RMCPwsVgmW4E6CSr3vbEICeiPrapoG1Bjvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763659;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pEFoXlM6JigCu9pcKRupXpD6QJdNEiqHRzCcl/TeH8A=;
-	b=b3FfNJWxl4FhK6LMVp4KYl5QgfDVe7Rg4bBxW5ekIWqjJgOlQHburOlHSUfTColVjx42
-	 z1b2ZLtWizbnbjaHNfqBjmfISN9FrFy6iYUL+stZu4OgcKYjVssBXkrZ9ysv+MG2wggYm
-	 NhypPKM9Vt5EqBOjofb6xdUMqmykuOb9oa2NIsv2yZG1fsYwfuk6ilU/M2Tp7CwD0yZNs
-	 Y7EHnQyP3ZOD1DndqqbKfSiY+4C7S1T0sArSrht+6BqFyFm4lssBYu2P6pumWdxVYcZaX
-	 sfQGkMsngvFCrD+SJxvlOHMMIqqVp9Jj9i70fZ15hnfYzJaKAL/KKAZQFd/h262GFSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763839;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CmrPZKhPA3bsXxW4/WuQH8rwTAzPRA5D9dK/K/6c7Bk=;
+	b=q19776j/iYKoWp9XihoZ13W7OIopGb2c7AVQVQ5uzMmHo06B5sYX16rRje80qB/CFfTg
+	 r3NCCHa9QEwoWGK0pKA/mA2K1fGLspC+Bf6tknyiruP7uCfnxker7y9IlEKg4bjI3lbST
+	 MlNUL6/HfteigVRAlEbq6Gl4+/wudSBZNQiuTmj9cqYn789CKNfS+FR8v84f/HIrdWWLA
+	 f+lXSW6I7eTIv/GMHdlFvwc1bX9dKRGT11P7ggb/fpJNcmS06tTLw+JsnyjkLwYvKQtN+
+	 Z42To8zjq5wKb/lQhc24b2K6L+8C8dMMnzupoNAK8YYleDEq8Hl/GYZksY0J6F4Vduw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVrq6IeK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	arc=none smtp.remote-ip=209.85.210.42
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8376B606A334
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 21:00:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVrq6IeK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 561AE1F0092B;
-	Tue,  8 Dec 2026 21:00:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796763659;
-	bh=pEFoXlM6JigCu9pcKRupXpD6QJdNEiqHRzCcl/TeH8A=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hVrq6IeKiDqEPfQwKQxslqesl6yIwkcq/y3Q7pcwCu4vNbzqfj0GI1xi4eEBQU83r
-	 ObZTyzItlWlBOYuVRKfJpFlkYL9toPc05JjFMc1OQDhBJTQL6tBrVEDtJnNSo+b+RK
-	 fssYZ4AIFVzqv63asIBZ+oyWEwjS6KMgup/EnlJ4AIubDKvNCvsg7XW+yldwnJY7s2
-	 Dv+JtQiZ4jdZKetF03x+XERe6YnobZtnnmNn9SQmb3FLDXSqSLqoA7lpY3CW0X6geK
-	 CCwOYGynVjYElkwM7d/Q6OI5FkNdoGHgDsZ+H3YcDGJdqz2z8+8sQ9ScySIRG7SzNG
-	 xjhuRHqLnD82w==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Henry Martin <bsdhenrymartin@gmail.com>,
-	zeroday zhao <zerodayzhao@tencent.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 3/3] net: fix xfrm_state refcount underflow and leak in skb_ext COW
-Date: Tue,  8 Dec 2026 16:00:55 -0500
-Message-ID: <20261208205617.3637840-3-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208205617.3637840-1-sashal@kernel.org>
-References: <2026120858-vengeful-cathedral-0244@gregkh>
- <20261208205617.3637840-1-sashal@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 790CE606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 21:03:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 790CE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-86408192288so207066a34.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 13:03:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1796763832; x=1797368632; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CmrPZKhPA3bsXxW4/WuQH8rwTAzPRA5D9dK/K/6c7Bk=;
+        b=H7esLkkzLa+ufmF8xSUHmXd8X/+S0zvjhEbs/RsflkDFJby6PVmNy1WKEl9rAL4G8q
+         BATgzGfIk/6X5Bt6zh8ItNB5CP62GWDq4b/Fw5Mfx0J2q1oEAMDFiikJ+QdpU6AKqYuj
+         mWT5SANuVzIxtm5uw/fRLT4QXufXS0fMuC0jA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796763832; x=1797368632;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CmrPZKhPA3bsXxW4/WuQH8rwTAzPRA5D9dK/K/6c7Bk=;
+        b=2PmUCF30lekcGAsDLB0GPTfexN7golOkno4Qy28fw6Wq+HQ8MTnH94qECVmlIR5KbL
+         +19ZZweQWhr+DOJffd5NfXrKEHHCtHXm1cJ6WQQjkpE2lvvOwYGu4ja7pdGxIKlkbpk4
+         AWgIcjNvWqds3DSGnSY6yANpvDF19NSFGOAkwUBvQZd2QYL3+S1Clp8FotZ6G5lGt70s
+         3FZOYFGkke3GXJesc+eAM++88MZLZUGW3p3bHftH4zJjQg1e/sDn3E9PqI9LEkUsYfOK
+         VollSGGMJbIktziZOoqkFIHjJIpLj95ro0oWSnRz7FwaQ/aOw04hrWPMloWTCDtFlyfG
+         zLHg==
+X-Forwarded-Encrypted: i=1; AL+hErEgUaS9zeOxa3De2+8GatVD4Me557N28WbLbrBeovG8vGEKUexTuEtXYW41cFhDj0u+C8aWhdM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8TLF9U8sJaARxx/txp20eL3UfI9aWrsq9cOdc/LBw9bUReJE3v
+	8/3cpMxxPl9Piwep4G3cktgBEp1hUFh0ELKRz4wogZSyG5MuzvHn76BaxWQe2eVko4w=
+X-Gm-Gg: AZFdTZchs49JDdxPdAaFBe+GfsS6KP+mCdgjrBnm+i/CZQhjXK5CSB3toypjhHrZ8X9
+	2hFjdgM4qxnX5cVJGzbSNBFbhrYSi9sB0wEBY65CAXq7Dcj6R58PqSOTXytBp/d/6viOmg8Xxi4
+	2YRmETC7uLMIra9lsCMcIuMbrKH6KoYlFUZ8PFlcWbnFRjXvJBwZ7WGPvcgXNyJN2hF7IQcHCQL
+	7OdpLUG+Vh1V/cry7KYwpjTboLcPbd2QeIafiWeFk8WAZtwKZ9FiYyqkhnztxEPi+7htndojxnm
+	ZA8zyE+PZ9bIV11RQtIV+mQquv4oAmL9QperP1zoMX+ATUyb2dvexo5Spru6kVtdSsYj4y8N+bo
+	ouk4dws9M5UcBrFKyb41UrbgGYQ8Pn5iEbEevRw+7hYpgNElNyS+54cNqew5Z6X7s3UuRTuBZtI
+	5PijFAyJy/JpGH4WyArA4fhKYbXM9P60IFt8b0lGCcb55109xwe0l79LuAtzaF39BrLkdM+JMqN
+	dAfpw+8jj5rE+XMe7mzw/07j/1KErMgej/nGrNMjo9yhwvAXSKFAJJ7JMnSdzrkudo+OHK3xmkK
+	pEUL5Fq0vosc2XmLnu4iuQOGAxqjdhfuDkxDcw==
+X-Received: by 2002:a05:6830:71a8:b0:863:43a6:244d with SMTP id 46e09a7af769-8643c40cff0mr254737a34.5.1796763832398;
+        Tue, 08 Dec 2026 13:03:52 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d951cb3sm216811a34.11.2026.12.08.13.03.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 13:03:51 -0800 (PST)
+Message-ID: <f64f4417-c930-46c0-b41b-54bd41971962@linuxfoundation.org>
+Date: Tue, 8 Dec 2026 14:03:50 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,295 +86,39 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] usbip: vudc: check ep0->req_queue before
+ list_last_entry() in get_gadget_descs()
+To: Ziheng Wei <zihengw03@163.com>,
+ Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan
+ <shuah@kernel.org>, Hongren Zheng <i@zenithal.me>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>
+References: <20261204031417.1758713-1-zihengw03@163.com>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <20261204031417.1758713-1-zihengw03@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Henry Martin <bsdhenrymartin@gmail.com>
+On 12/3/26 20:14, Ziheng Wei wrote:
+> get_gadget_descs() drops udc->lock to invoke udc->driver->setup(),
+> reacquires the lock, and unconditionally calls list_last_entry() on
+> &ep0->req_queue. If setup() did not queue a request or the queue was
+> emptied while the lock was released, list_last_entry() computes an
+> invalid struct vrequest pointer from the list head, leading to memory
+> corruption in list_del() and usb_gadget_giveback_request().
+> 
+> Check list_empty(&ep0->req_queue) after reacquiring udc->lock and return
+> -EPROTO if no request is queued.
+> 
+> Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-[ Upstream commit 0f48b1d42710f417bfb005f776423cd740ca86b5 ]
+What happens without this fix? How did you reproduce this? Also
+compile testing isn't testing. :(
 
-skb_ext_maybe_cow() re-acquires the SEC_PATH xfrm_state references for a
-copied extension chunk, gated on the source skb's active bit, while the
-release side (__skb_ext_put()) is gated on the chunk's
-offset[SEC_PATH].
+Sorry - I won't take this patch.
 
-__skb_ext_del(SKB_EXT_SEC_PATH) on a shared chunk (refcnt > 1) only
-clears the skb's active bit: the chunk keeps offset[SEC_PATH] and
-sp->len, because the remaining sharers still use them.  A later
-skb_ext_add() COWs such a chunk; the copy carries the SEC_PATH data, but
-with the active bit clear no references are taken for it.  When the copy
-is freed, __skb_ext_put() puts sp->len references that were never
-acquired, underflowing the refcount of every xfrm_state in the sec_path.
-The state is destroyed while still hashed in the SAD and is dereferenced
-by later packet input.  On v7.4-rc4, as an unprivileged user:
-
-    WARNING: net/xfrm/xfrm_state.c:805 at __xfrm_state_destroy
-    BUG: KASAN: slab-use-after-free in xfrm_input_state_lookup
-    ...
-    Freed by task ...:
-     xfrm_state_gc_task
-     __xfrm_state_destroy
-
-The MCTP flow slot has the same take/put asymmetry, so fix both slots:
-
- - skb_ext_maybe_cow(): a copy of a slot that exists but is not active
-   keeps no references (sp->len = 0, flow->key = NULL); they stay with
-   the old chunk.  The slot itself is kept, since skb_ext_add() must not
-   append a second slot for the same id.
-
- - skb_ext_add(): when it reuses such a slot, the chunk is not shared,
-   so release the references the slot still owns before reusing it.
-   Otherwise secpath_set() zeroes sp->len in place and leaks them; this
-   case predates the COW path.
-
-Nothing passes SKB_EXT_MCTP to __skb_ext_del() today, so the MCTP half
-is not reachable yet, but nothing in the code enforces that.
-
-This issue was discovered by Tencent CodeBuddy Security.
-
-Reported-by: zeroday zhao <zerodayzhao@tencent.com>
-Fixes: 4165079ba328d ("net: switch secpath to use skb extension infrastructure")
-Cc: stable@vger.kernel.org
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Link: https://patch.msgid.link/20261125020718.261041-1-bsdhenrymartin@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- net/core/skbuff.c | 186 +++++++++++++++++++++++++++++++---------------
- 1 file changed, 127 insertions(+), 59 deletions(-)
-
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index c535b483aeee7..9b8dcf61ff3dc 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -6559,6 +6559,126 @@ struct skb_ext *__skb_ext_alloc(gfp_t flags)
- 	return new;
- }
- 
-+#ifdef CONFIG_XFRM
-+static void skb_ext_put_sp(struct sec_path *sp)
-+{
-+	unsigned int i;
-+
-+	if (!sp->len)
-+		return;
-+
-+	for (i = 0; i < sp->len; i++)
-+		xfrm_state_put(sp->xvec[i]);
-+	sp->len = 0;
-+}
-+#endif
-+
-+#ifdef CONFIG_MCTP_FLOWS
-+static void skb_ext_put_mctp(struct mctp_flow *flow)
-+{
-+	if (!flow->key)
-+		return;
-+
-+	mctp_key_unref(flow->key);
-+	flow->key = NULL;
-+}
-+#endif
-+
-+/* Release the references owned by one slot of an extension chunk. */
-+static void skb_ext_put_slot(struct skb_ext *ext, enum skb_ext_id id)
-+{
-+	if (!__skb_ext_exist(ext, id))
-+		return;
-+
-+	switch (id) {
-+#ifdef CONFIG_XFRM
-+	case SKB_EXT_SEC_PATH:
-+		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
-+		break;
-+#endif
-+#ifdef CONFIG_MCTP_FLOWS
-+	case SKB_EXT_MCTP:
-+		skb_ext_put_mctp(skb_ext_get_ptr(ext, SKB_EXT_MCTP));
-+		break;
-+#endif
-+	default:
-+		break;
-+	}
-+}
-+
-+/* Release the references of every slot of an extension chunk. */
-+static void skb_ext_put_refs(struct skb_ext *ext)
-+{
-+	enum skb_ext_id id;
-+
-+	for (id = 0; id < SKB_EXT_NUM; id++)
-+		skb_ext_put_slot(ext, id);
-+}
-+
-+/*
-+ * A COW copy carries the data of every slot, but only the slots that
-+ * are active on the source skb may own references.  For an inactive
-+ * slot the references stay with the old chunk.
-+ */
-+static void skb_ext_copy_refs(struct skb_ext *old, struct skb_ext *new,
-+			      unsigned int old_active)
-+{
-+	enum skb_ext_id id;
-+
-+	for (id = 0; id < SKB_EXT_NUM; id++) {
-+		if (!__skb_ext_exist(old, id))
-+			continue;
-+
-+		switch (id) {
-+#ifdef CONFIG_XFRM
-+		case SKB_EXT_SEC_PATH: {
-+			struct sec_path *sp;
-+
-+			sp = skb_ext_get_ptr(old, SKB_EXT_SEC_PATH);
-+			if (old_active & (1 << id)) {
-+				unsigned int i;
-+
-+				for (i = 0; i < sp->len; i++)
-+					xfrm_state_hold(sp->xvec[i]);
-+			} else {
-+				struct sec_path *new_sp;
-+
-+				new_sp = skb_ext_get_ptr(new, SKB_EXT_SEC_PATH);
-+				new_sp->len = 0;
-+			}
-+			break;
-+		}
-+#endif
-+#ifdef CONFIG_MCTP_FLOWS
-+		case SKB_EXT_MCTP: {
-+			struct mctp_flow *flow;
-+
-+			flow = skb_ext_get_ptr(old, SKB_EXT_MCTP);
-+			if (old_active & (1 << id)) {
-+				if (flow->key)
-+					refcount_inc(&flow->key->refs);
-+			} else {
-+				struct mctp_flow *new_flow;
-+
-+				new_flow = skb_ext_get_ptr(new, SKB_EXT_MCTP);
-+				new_flow->key = NULL;
-+			}
-+			break;
-+		}
-+#endif
-+		default:
-+			break;
-+		}
-+	}
-+}
-+
-+/*
-+ * A slot that exists in the chunk but is not active must not own
-+ * references: they belong to the chunk and are dropped by
-+ * __skb_ext_put() when the chunk is freed, or released by
-+ * skb_ext_add() when the slot is reused.  A COW copy of such a slot
-+ * must therefore not take references for it.
-+ */
- static struct skb_ext *skb_ext_maybe_cow(struct skb_ext *old,
- 					 unsigned int old_active)
- {
-@@ -6574,23 +6694,7 @@ static struct skb_ext *skb_ext_maybe_cow(struct skb_ext *old,
- 	memcpy(new, old, old->chunks * SKB_EXT_ALIGN_VALUE);
- 	refcount_set(&new->refcnt, 1);
- 
--#ifdef CONFIG_XFRM
--	if (old_active & (1 << SKB_EXT_SEC_PATH)) {
--		struct sec_path *sp = skb_ext_get_ptr(old, SKB_EXT_SEC_PATH);
--		unsigned int i;
--
--		for (i = 0; i < sp->len; i++)
--			xfrm_state_hold(sp->xvec[i]);
--	}
--#endif
--#ifdef CONFIG_MCTP_FLOWS
--	if (old_active & (1 << SKB_EXT_MCTP)) {
--		struct mctp_flow *flow = skb_ext_get_ptr(old, SKB_EXT_MCTP);
--
--		if (flow->key)
--			refcount_inc(&flow->key->refs);
--	}
--#endif
-+	skb_ext_copy_refs(old, new, old_active);
- 	__skb_ext_put(old);
- 	return new;
- }
-@@ -6645,8 +6749,11 @@ void *skb_ext_add(struct sk_buff *skb, enum skb_ext_id id)
- 		if (!new)
- 			return NULL;
- 
--		if (__skb_ext_exist(new, id))
-+		if (__skb_ext_exist(new, id)) {
-+			if (!(skb->active_extensions & (1 << id)))
-+				skb_ext_put_slot(new, id);
- 			goto set_active;
-+		}
- 
- 		newoff = new->chunks;
- 	} else {
-@@ -6668,31 +6775,6 @@ void *skb_ext_add(struct sk_buff *skb, enum skb_ext_id id)
- }
- EXPORT_SYMBOL(skb_ext_add);
- 
--#ifdef CONFIG_XFRM
--static void skb_ext_put_sp(struct sec_path *sp)
--{
--	unsigned int i;
--
--	if (!sp->len)
--		return;
--
--	for (i = 0; i < sp->len; i++)
--		xfrm_state_put(sp->xvec[i]);
--	sp->len = 0;
--}
--#endif
--
--#ifdef CONFIG_MCTP_FLOWS
--static void skb_ext_put_mctp(struct mctp_flow *flow)
--{
--	if (!flow->key)
--		return;
--
--	mctp_key_unref(flow->key);
--	flow->key = NULL;
--}
--#endif
--
- void __skb_ext_del(struct sk_buff *skb, enum skb_ext_id id)
- {
- 	struct skb_ext *ext = skb->extensions;
-@@ -6707,14 +6789,7 @@ void __skb_ext_del(struct sk_buff *skb, enum skb_ext_id id)
- 	if (refcount_read(&ext->refcnt) > 1)
- 		return;
- 
--#ifdef CONFIG_XFRM
--	if (id == SKB_EXT_SEC_PATH)
--		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
--#endif
--#ifdef CONFIG_MCTP_FLOWS
--	if (id == SKB_EXT_MCTP)
--		skb_ext_put_mctp(skb_ext_get_ptr(ext, SKB_EXT_MCTP));
--#endif
-+	skb_ext_put_slot(ext, id);
- }
- EXPORT_SYMBOL(__skb_ext_del);
- 
-@@ -6729,14 +6804,7 @@ void __skb_ext_put(struct skb_ext *ext)
- 	if (!refcount_dec_and_test(&ext->refcnt))
- 		return;
- free_now:
--#ifdef CONFIG_XFRM
--	if (__skb_ext_exist(ext, SKB_EXT_SEC_PATH))
--		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
--#endif
--#ifdef CONFIG_MCTP_FLOWS
--	if (__skb_ext_exist(ext, SKB_EXT_MCTP))
--		skb_ext_put_mctp(skb_ext_get_ptr(ext, SKB_EXT_MCTP));
--#endif
-+	skb_ext_put_refs(ext);
- 
- 	kmem_cache_free(skbuff_ext_cache, ext);
- }
--- 
-2.53.0
-
+thanks,
+-- Shuah
