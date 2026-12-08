@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796749557;
-	b=OLaS2PDZJ4Xrq4T8YSQ6TV6V8rLXmPigmiRtUU8kGrUNELlMzZ3Gsq0KXdEPoe3ug53M
-	 nOyLbNKSbkGz98nlhZEqyuksYV6RFG5QbxKskcNevdYItP7PLWi/2Ar5c5KMTUVzTgZ9D
-	 HxHa2QW2hYH4+DIYmNqMTEJp2rVPZRto7mWxYHEsOYBVGkauxZ3EbrU+39LBIzxHLG9Gu
-	 J8HHcSd+YiJgEi6qQ3DoteL+L63iR3WZ09kjo/Pnp1SJNERpEc9WHSrdXoE9pf9qI9eFe
-	 QeJk8PJ4klb06ag5hTl5upkEyCFMnOLsuYUR1HoODG432+gUGo8o/2br3DtJ6PqK7rg==
+	t=1796749563;
+	b=gnsCOc/JZ218hDoO28/EHHSoSbZGur7y9L28V1T/3vAD92jJP9v0zM07nBFFRpTrDiOZ
+	 ENDOZqOsbeerxJeY2uJ47NIIEO2p59W62LJha6vZOxQ7rFfEixX421voHmIOpyf35mN7h
+	 FvGOgEMzzQzyUE+SGueFxPOcaB/6EeGGBzMiYlZ8FQVt26XZDDwj97mklVteUlnueOqxA
+	 +eL/qagnq16G7wdie+lcGrylKqMUTMWY6BQvSuz5lteA+SzrKU2hpYOu6KMrG8dqzEYoh
+	 6VISN5K17Hu3ashdcNlksq+dKqZFLyRtMW0Bdvj6wJ/L9huN9UQD3LpAN/pMDlOGMIQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749557;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=K0vbxWKcOwz3M3nwxNgI3CvnK3uxdohwUO72lih6gKs=;
-	b=M40OYOXYbnw45aRsUkLEZ0nNHVUzvgybZYlCh4nzLndHHnkvyrHQ7U084EMFm69nFtpt
-	 6t0GsiiGo+ZtTtJM/LWcihyNC+LtVnfBnOFJ7b4XQI+xz1PaA/GzrgQ0XK7es2K2+G1i2
-	 f4aldMm40/TCTshS1B/HlBP6EJ76oYkJ8r2cz5H/SJ25h9slDnmfHnoQTIP3paG26rjbt
-	 Z6tdE2c0kUkhO2ZIg4IUF02m4aagmK4saSVhWv1dvQC0kJbqKX1wB+T2b0EPVvVXS4lJz
-	 0mu8TERqX6FuVnenWg4ds8HoLv5gqvlhQoxYjTIceTmDQgKCQuapyIF7Cuw0CmtNIaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749563;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7TF7BQP38PI+PuaaKmM1ExdTE5R+7KLcll6wDDbJiFE=;
+	b=hsRY4E43tJabqwqUUpfInyAszrmyW4E5BhPIhx8xtIplAm3fPBzpNrhjjSqBGM90MDv5
+	 OZFAo400G1+pm8pM8ILv1GOghTvLEFb4z8MRt+mHsfOh8Yu7K0BNmiYdVVQn3o7i9U9Ge
+	 d196oCbjApvmmbs2EB6WrsNkYrfhPPNrwysUY62J2pISpcvKtwcE6ItbUzptm+qBW5BuJ
+	 xcUH4l+j6emOtuPMqc6163lF62kzlgY9/Cxc2mJN79ZROpfmTrWqMLJUOfOw5CB9Zh9Xm
+	 GbAIZIIAv7c59RaQsfgJQ/4lV8qQL0pvMRooO0o2PP6G/UJRFZVuTAhotP5cyBKX/Sw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1bUP3k3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=osXZmC9a;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00634606A32D;
+	Tue,  8 Dec 2026 17:06:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=osXZmC9a
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796749562;
+	b=mu9kY9NJ5yrxDpp7BmSOtv4bFmI+B19faPCTPqxyz7NvImsllS4JhR5PByXGzYkZYJHv
+	 j97/NWyLBNJXLzXAqLpyCQRy/xol8x5OvpS7XMUpLlfL+R2DL0aJkX1mQVUkqB94QsEYa
+	 EDYeCywahjqabbHO6ICEwrh5XAK+iODDB9M0d5Ss5P4e0U2cJFnFvSGGobctyFsl+z9Nk
+	 2OU87s62FcUCFerrvD7IT0G5PAWeynWvaDeunEXsCOVzPuTydn29ncItum/4ELfHQvLR/
+	 2oXa4ghs9VRF6UgsoJDu6RdqlK416Xrt4Sy14DDqM8bLO68CF6i5O7gNe/1+GG9SzgA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796749562;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7TF7BQP38PI+PuaaKmM1ExdTE5R+7KLcll6wDDbJiFE=;
+	b=wr/yT337Np4Mq+hTZ0hZmm4cUHNZt03vOdNjDmrWRi2OHF9w1kQ9ifNPBlDcL5j9GGXu
+	 zIPYuVJ+pGlQofE6pOia62t4Ouwt6MKEmaapMY25DHM5dZt58YxFtYBwbB3YQoZ50iUxQ
+	 foqjD4zEisN19Z8CTlhTUD1VymcQ0vUstgZgWtZnczK/sSgannlvcNBJKETfHfYTs4Dx2
+	 p3N16fW0PL28CTBuQQIMN53Mvu4XibYLADS59wvfjTlS2H8TL9lt+Z5q70o3kSmvPdgLH
+	 dI5mI85vOOrHPNGgeA9YaV2ps6aqvSBTQ4rroxj8jjUWKDrG4BnFplQ+H6DwCZaQEAQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16DF0606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:05:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16DF0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1bUP3k3
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so5102125a12.3
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 09:05:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796749555; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jAsw71PaRTL+Je+7aFGRHGdxN5SrTH3KaKbhDXXjgCryXuzOlmGfSa1YKZ5+HZw14Z
-         MRu5S4X4SKHIelhB2D4p+un2VpdqalqnDH1cCEYpRHNBhYF7MjQuI0ev1ido2+y+zCEm
-         kTrldMbcE46leI1BuP68NMvH0kpzZ3naYrMdBayuBRScYayY26FZSz5imSjdmEDWMHay
-         +w9vEuzWRSRJq2B9/X6fXxkgeA/hwFsvh1nYbfw50E7vI+Yskd8TVzsiIlkpiKf47CX9
-         US0ofUPnYUdR3+ceQNwxr4fRjbIOXoNQmpej1uIeXl1YivNa5RcWBuxa5+XkWzSibPl7
-         HnJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=K0vbxWKcOwz3M3nwxNgI3CvnK3uxdohwUO72lih6gKs=;
-        fh=+I41rvAG08bZZmduW5QN0Z1w3PoRLI+qmqIPEKZcgPg=;
-        b=chtA/xdc9uxnlT10uupdOWn53JKcu3EXcJl+SWQIwEvz8BEnX4Ct8eIxR5BSCc5zmK
-         vU5k2sACIwum7ZhgbEgan/B9XTGA4kG3iUKoPbkakSZ3t9s7ht1ow6D61xOYB9B9fG8i
-         QlEvfAANNe5KIQOMfT8Ku9qtnz1ybSF7/13R0CPGDiMTvxzAnPC94RUMEAUfSfmwTnvf
-         maQJWH446Td1KYg0EuOQF1YA8HVaBvlyHySjhUGoZ7hESb1/MERsY/6W1oKnqgsRAuY0
-         YQwwXEnCkwR7QwuxYIMQEWxtxLDKyZDD4qbmB6PMzBUUGl1e5hZBZLpx6KWH2tJ/WqxD
-         h4nQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796749555; x=1797354355; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=K0vbxWKcOwz3M3nwxNgI3CvnK3uxdohwUO72lih6gKs=;
-        b=A1bUP3k3cYJCc2x5m0lYJoZN97Hy0iJXUyM0MFwsXHl2CuFwzFJiPKFk1aNVaMUh7r
-         61b9Ppiuockny9wobH5ED7zk6ojQPuNRFh1IAF7z3FEdpfqBgD4iXwjDpFiHUA0g9VZK
-         zQXfJ2GykSqFdtm4Y4GiKmop+mymXWsolXkpVTo61lDP9dCVfMKV7mKRgRImHiyJenwY
-         pDd98hhoNNdoToee4nkzq7pFxHimaKsVPj5rwKE+3ROEuWIx4hUkMWQ4AD5unxhK/oS2
-         Flx2ZJVEsnuwOmW0mh/IV89WwOrh5f7NQwno2+rjtQa6vImCI83dK2Rgx1Z74cYkVJux
-         QI2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796749555; x=1797354355;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K0vbxWKcOwz3M3nwxNgI3CvnK3uxdohwUO72lih6gKs=;
-        b=GoHEIu0fcWz7OsRJob50q5nUr8hFe732FAFHrZBMkN61W5XE94Etcqczxmr+1AlBAw
-         mcVK8P/sxZRQw+UxDe4QOnTw2l7LGsNfrYsePnRuVts32cxX211a/peGp7W6RYLUHPM5
-         RdYjMbSD+QVsdWC4tE9T0PQvvrbX/nKLlPIHM4hon+mEstSTSGjOQi5xsehPESmeds36
-         yy6DlKRDOnuhupSdTb2g+4A9+M5YXTRdtJdz5Tn7Wp7XZVcBeudzCLw6OJigI3xqd2yq
-         4rXJoPlIcOpdG5DydoIik5w2sq/g/6cmTN75GzVInH16HbmGIQJ26IDB/Q9TdUA1seUy
-         e8VQ==
-X-Forwarded-Encrypted: i=1; AL+hErG2A7tY30549aZoWw1jwzHvSgu0a5I8bul7YdwT2FMKBrL7PtgmWtaxfEl90nZTq/GSmyxtVck=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE99o5qWrC4D1qVvQaNGOt36pIfnJzzvNbnMGFKWb28qAaMQL9v
-	tBZy0/keeMIeU3+lHps+ZGHFsjzyXgp+77fOaFw7zNtYVraKL/i5cv0PAR1VcmZ30N7sOmI8FI6
-	bP8T9OGs+yiS0V76cufkGxHr630S12luaL3+bMIZsXw==
-X-Gm-Gg: AZFdTZde/s0gf09PkaFYFv3/JXwsJ4FbDNMSrt9JH8l5yoRse4VNSl0sqk2MK2ntdUW
-	ljN3SIcSXGlfEfvQwlzJ9zdZMjvil38B1tYk6R/KPcmMbyxqo7XqitQPVl0pbLCnKFBaXkXUXLF
-	T8264hzYO0I+HNnHUb6srORHl654e+Sn+TcfwR6SVGJ0s+QgngqVoR6UYeuOC9xUtJxiF71Vcj8
-	z6FsW4nR4cI8w2jJljPgpRPpsDG4QKE/5PPgPIEL85UMqFWhjPcLLRWP1BtZRxDK8hQXeOsQ0ht
-	PaZG23Ngy140o+xNFYX/aXR1fAGq67rsfBoXaxOaXaroKvi/sf/Ukrs0e9vgIq93cgyYyp6WXdn
-	9kOYMDes3hrhau8qGEQPBQOBDHZSyGhv/8z0r56hfwD3/R3OSqxA0ydwr9s31u60KjjH6kA==
-X-Received: by 2002:a05:6402:4501:b0:6b3:baae:fd29 with SMTP id
- 4fb4d7f45d1cf-6bcc1837ac9mr9614289a12.23.1796749555242; Tue, 08 Dec 2026
- 09:05:55 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4C3971F0092B;
+	Tue,  8 Dec 2026 17:06:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796749562;
+	bh=7TF7BQP38PI+PuaaKmM1ExdTE5R+7KLcll6wDDbJiFE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=osXZmC9alWNAXTJp7xchnNWjlv3C9QLFzd3tC9Z9Xo34DFEKowe3hETzhFewl2zVu
+	 cfPkqyIeejbCnWuUVC+VMgBS6wqBKW7ZECFTnUHnCqyk/qcYc3N07TFLoSjMHjTURE
+	 Byp9EA+7KzpcB7J8iOSrva/6SnJOnmnPZeVilsRrJif3CE5bwXOD/f+LBPIpdt7r3o
+	 EG0mwrfsrHjFctAg9+7AthubyVhs16Gs2qopIVGtz/iA4yR3VZpN/S+VYiZh2gJ3Ka
+	 U7xtAQYMkgKydssInqDpIRYaJxcbs3Jnj5NUlvJaDROvvjZohEwW4NdgWcAzP6b58s
+	 wP9nXqAsZlACQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C1B5751444;
+	Tue,  8 Dec 2026 17:06:01 +0000 (UTC)
+From: Ben Zweber via B4 Relay <devnull+codemunkie.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 11:06:01 -0600
+Subject: [PATCH] HID: steelseries: Fix Arctis 7 (2018) receiver lockup on
+ status poll
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,177 +83,152 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208081151.347658-2-bestswngs@gmail.com> <20261208112650.GU2668564@noisy.programming.kicks-ass.net>
-In-Reply-To: <20261208112650.GU2668564@noisy.programming.kicks-ass.net>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Tue, 8 Dec 2026 09:05:17 -0800
-X-Gm-Features: Aa3M54rl4QqhrmfjgpvFnHV7pp9na82PwAZRSlpt6Bp8tgu0cMMm09xHz1S95FI
-Message-ID: <CANgPUi0Byb90-0=+pX-HZj6QsPh5Q9exf5uJW-R=TB34kW8qaQ@mail.gmail.com>
-Subject: Re: [PATCH] perf/core: Snapshot cgroup pmu_ctx set across perf_cgroup_switch()
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org, 
-	co+6bf73c6ff8ad908c@bugs.sh
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-arctis7-2018-status-fix-v1-1-a77dfd857387@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQ6CMBAF0Ks0f80kbTHQ9CrGRS1THBdoOsWQE
+ O5ulOXbvB3KVVgRzY7KH1F5LYjGdQb5kZaZSSZEA2/94LwNlGpuoiN56wJpS21VKrJRn6fguB/
+ CWC7oDN6Vi2z/+Xo7rev9ybn9OhzHF9aIJuR7AAAA
+X-Change-ID: 20261208-arctis7-2018-status-fix-3cd81e3687f4
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org, 
+ =?utf-8?q?Erik_H=C3=A5kansson?= <erikhakan@gmail.com>, 
+ stable@vger.kernel.org, Ben Zweber <codemunkie@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796749561; l=4311;
+ i=codemunkie@gmail.com; s=20261208; h=from:subject:message-id;
+ bh=X0az0+/GgO3z63OAfD5BOi9IQnGrwCN4VDSHxKrUN5Q=;
+ b=KYqsrER/ysAQrRpnGctGWOA4Ruwvl+H8YtTIHw0W4t492ZYNzLg9V0Q+p6M5A8GPPHV7y1zp6
+ slfr4jAn5yqB5SKEBEnilhBLib6dmMdeDvJz/aB6UD84Lwqei7j8471
+X-Developer-Key: i=codemunkie@gmail.com; a=ed25519;
+ pk=E/Y/0OzMx7oo+NKbQJqBiDzHIp0BbcL2SHGDumIET4U=
+X-Endpoint-Received: by B4 Relay for codemunkie@gmail.com/20261208 with
+ auth_id=1802
+X-Original-From: Ben Zweber <codemunkie@gmail.com>
+Reply-To: codemunkie@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 8, 2026 at 3:26=E2=80=AFAM Peter Zijlstra <peterz@infradead.org=
-> wrote:
->
-> On Tue, Dec 08, 2026 at 12:11:52AM -0800, Weiming Shi wrote:
-> > perf_cgroup_switch() brackets ctx_sched_out() and ctx_sched_in() with
-> > perf_ctx_disable() and perf_ctx_enable() using EVENT_CGROUP, where
-> > perf_skip_pmu_ctx() skips any pmu_ctx with !pmu_ctx->nr_cgroups. Inside
-> > that bracket, perf_cgroup_event_disable() can drop pmu_ctx->nr_cgroups
-> > to 0 via event_sched_out() consuming event->pending_disable or
-> > merge_sched_in() disabling an inactive pinned cgroup event. Subsequent
-> > EVENT_CGROUP walks then skip that pmu_ctx, leaving scheduled-out
-> > non-cgroup per-CPU events inactive and leaking pmu_disable_count. On
-> > x86, a later active hardware event never gets hw.idx assigned by
-> > x86_pmu_enable(), so x86_pmu_del() accesses hw.idx =3D=3D -1:
-> >
-> >   BUG: KASAN: wild-memory-access in x86_pmu_del (arch/x86/events/core.c=
-:1818)
-> >   Write of size 8 at addr 1fff88806c829440 by task cgroup_pmu_test/129
-> >   Call Trace:
-> >    x86_pmu_del (arch/x86/events/core.c:1818)
-> >    event_sched_out (kernel/events/core.c:2503)
-> >    group_sched_out (kernel/events/core.c:2536)
-> >    __perf_event_disable.part.0 (kernel/events/core.c:2724)
-> >    event_function (kernel/events/core.c:320)
-> >    remote_function (kernel/events/core.c:96 kernel/events/core.c:76)
-> >    ...
-> >    event_function_call (kernel/events/core.c:157 kernel/events/core.c:3=
-48)
-> >    perf_event_for_each_child (kernel/events/core.c:6529)
-> >    _perf_ioctl (kernel/events/core.c:6751)
-> >    perf_ioctl (kernel/events/core.c:6768)
-> >    __x64_sys_ioctl (fs/ioctl.c:52 fs/ioctl.c:598 fs/ioctl.c:584)
-> >    do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall=
-_64.c:89)
-> >    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-> >
-> > Mark each disabled pmu_ctx in pmu_ctx->cgrp_switch during
-> > perf_ctx_disable(), do not skip it in perf_skip_pmu_ctx(), and clear
-> > cgrp_switch in perf_ctx_enable().
-> >
-> > Fixes: f06cc667f799 ("perf: Optimize perf_cgroup_switch()")
-> > Cc: stable@vger.kernel.org
-> > Reported-by: <co+6bf73c6ff8ad908c@bugs.sh>
-> > Signed-off-by: Weiming Shi <bestswngs@gmail.com>
->
->
-> How about something like so? This makes is less about
-> perf_cgroup_switch() and more about perf_skip_pmu_ctx() filter
-> conditions.
->
-> Note that we have the exact pattern with EVENT_GUEST as well; except of
-> course that condition is currently unlikely to change between
-> disable/enable.
->
-> ---
->
-> It is possible for the perf_skip_pmu_ctx() filter conditions to change
-> between perf_ctx_{dis,en}able()), causing an imbalance in
-> perf_pmu_{dis,en}able() calls.
->
-> Therefore mark each disabled pmu_ctx and double check the state on
-> enable.
->
-> Signed-off-by: Peter Zijlstra <peterz@infradead.org>
-> ---
->
-> diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-> index b52348eca6ef..e21abd652350 100644
-> --- a/include/linux/perf_event.h
-> +++ b/include/linux/perf_event.h
-> @@ -972,6 +972,7 @@ struct perf_event_pmu_context {
->
->         /* Used to identify the per-cpu perf_event_pmu_context */
->         unsigned int                    embedded : 1;
-> +       unsigned int                    disabled : 1;
->
->         unsigned int                    nr_events;
->         unsigned int                    nr_cgroups;
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index b9053434ad0a..9f465d022f51 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -807,8 +807,8 @@ do {                                                 =
-                       \
->         ___p;                                                           \
->  })
->
-> -static bool perf_skip_pmu_ctx(struct perf_event_pmu_context *pmu_ctx,
-> -                             enum event_type_t event_type)
-> +static inline bool perf_skip_pmu_ctx(struct perf_event_pmu_context *pmu_=
-ctx,
-> +                                    enum event_type_t event_type)
->  {
->         if ((event_type & EVENT_CGROUP) && !pmu_ctx->nr_cgroups)
->                 return true;
-> @@ -831,8 +831,11 @@ static void perf_ctx_disable(struct perf_event_conte=
-xt *ctx,
->  {
->         struct perf_event_pmu_context *pmu_ctx;
->
-> -       for_each_epc(pmu_ctx, ctx, NULL, event_type)
-> +       for_each_epc(pmu_ctx, ctx, NULL, event_type) {
-> +               WARN_ON_ONCE(pmu_ctx->disabled);
-> +               pmu_ctx->disabled =3D 1;
->                 perf_pmu_disable(pmu_ctx->pmu);
-> +       }
->  }
->
->  static void perf_ctx_enable(struct perf_event_context *ctx,
-> @@ -840,8 +843,18 @@ static void perf_ctx_enable(struct perf_event_contex=
-t *ctx,
->  {
->         struct perf_event_pmu_context *pmu_ctx;
->
-> -       for_each_epc(pmu_ctx, ctx, NULL, event_type)
-> +       for_each_epc(pmu_ctx, ctx, NULL, 0) {
-> +               if (!pmu_ctx->disabled) {
-> +                       /*
-> +                        * Warn if we would want to enable a context that
-> +                        * wasn't disabled first.
-> +                        */
-> +                       WARN_ON_ONCE(!perf_skip_pmu_ctx(pmu_ctx, event_ty=
-pe));
-> +                       continue;
-> +               }
-> +               pmu_ctx->disabled =3D 0;
->                 perf_pmu_enable(pmu_ctx->pmu);
-> +       }
->  }
->
->  static void ctx_sched_out(struct perf_event_context *ctx, struct pmu *pm=
-u, enum event_type_t event_type);
+From: Ben Zweber <codemunkie@gmail.com>
+
+Requesting the battery level while the headset is not linked to the
+receiver breaks the receiver until it is replugged. Right after
+plug-in, the hub disables the port:
+
+  usb usb1-port9: disabled by hub (EMI?), re-enabling...
+
+With the headset switched off, the interrupt endpoint starts failing
+at the polling rate:
+
+  usb 1-9: input irq status -75 received
+
+The connection and battery requests are also sent back to back, so the
+receiver often relabels the connection reply as a battery reply and
+the driver reports 3% battery.
+
+Send the connection request, wait for its reply, and request the
+battery level only when the headset is linked.
+
+Commit e0d28119a909 ("HID: steelseries: Add support for Arctis Pro
+Wireless") handles a similar problem by waiting a fixed 100 ms between
+the two requests. A fixed delay is not enough here: whether the battery
+request may be sent at all depends on the content of the connection
+reply, so the driver has to wait for that reply.
+
+The bug was found and this fix written with an AI coding assistant
+(Claude Code, Claude Opus 5.5).
+
+Fixes: 7e749a797282 ("HID: steelseries: Add support for Arctis 7 (2018)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ben Zweber <codemunkie@gmail.com>
+---
+Tested on v7.3.6 with an Arctis 7 receiver (1038:12ad, bcdDevice 1.19):
+plug-in and headset power cycles no longer break the receiver, and the
+3% readings are gone. Applies to hid/for-next.
+---
+ drivers/hid/hid-steelseries-arctis.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/drivers/hid/hid-steelseries-arctis.c b/drivers/hid/hid-steelseries-arctis.c
+index aa51234278..dfd00339e9 100644
+--- a/drivers/hid/hid-steelseries-arctis.c
++++ b/drivers/hid/hid-steelseries-arctis.c
+@@ -6,6 +6,7 @@
+  *  Copyright (c) 2026 Sriman Achanta
+  */
+ 
++#include <linux/completion.h>
+ #include <linux/delay.h>
+ #include <linux/device.h>
+ #include <linux/hid.h>
+@@ -40,6 +41,7 @@ struct steelseries_device {
+ 	const struct steelseries_device_info *info;
+ 
+ 	struct delayed_work status_work;
++	struct completion status_reply;
+ 
+ 	struct power_supply_desc battery_desc;
+ 	struct power_supply *battery;
+@@ -102,16 +104,38 @@ static int steelseries_arctis_1_request_status(struct hid_device *hdev)
+ 	return steelseries_send_output_report(hdev, data, sizeof(data));
+ }
+ 
++#define STEELSERIES_ARCTIS_7_2018_REPLY_TIMEOUT_MS	500
++
++/*
++ * A battery request while the headset is unlinked breaks the receiver until
++ * it is replugged, and overlapping requests get mixed-up replies.
++ */
+ static int steelseries_arctis_7_2018_request_status(struct hid_device *hdev)
+ {
++	struct steelseries_device *sd = hid_get_drvdata(hdev);
+ 	const u8 connection[] = { 0x06, 0x14 };
+ 	const u8 battery[] = { 0x06, 0x18 };
++	unsigned long flags;
++	bool connected;
+ 	int ret;
+ 
++	reinit_completion(&sd->status_reply);
+ 	ret = steelseries_send_output_report(hdev, connection, sizeof(connection));
+ 	if (ret)
+ 		return ret;
+ 
++	if (!wait_for_completion_timeout(&sd->status_reply,
++			msecs_to_jiffies(STEELSERIES_ARCTIS_7_2018_REPLY_TIMEOUT_MS))) {
++		hid_dbg(hdev, "No reply to connection status request\n");
++		return -ETIMEDOUT;
++	}
++
++	spin_lock_irqsave(&sd->lock, flags);
++	connected = sd->headset_connected;
++	spin_unlock_irqrestore(&sd->lock, flags);
++	if (!connected)
++		return 0;
++
+ 	return steelseries_send_output_report(hdev, battery, sizeof(battery));
+ }
+ 
+@@ -195,6 +219,7 @@ static void steelseries_arctis_7_2018_parse_status(struct steelseries_device *sd
+ 	case 0x14:
+ 		/* 0x03 means that the headset is connected to the transmitter. */
+ 		sd->headset_connected = data[2] == 0x03;
++		complete(&sd->status_reply);
+ 		break;
+ 	case 0x18:
+ 		if (!sd->headset_connected)
+@@ -570,6 +595,7 @@ static int steelseries_arctis_probe(struct hid_device *hdev,
+ 		sd->hdev = hdev;
+ 		sd->info = info;
+ 		spin_lock_init(&sd->lock);
++		init_completion(&sd->status_reply);
+ 		INIT_DELAYED_WORK(&sd->status_work, steelseries_status_timer_work_handler);
+ 
+ 		ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
+
+---
+base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
+change-id: 20261208-arctis7-2018-status-fix-3cd81e3687f4
+
+Best regards,
+--  
+Ben Zweber <codemunkie@gmail.com>
 
 
-Hi,
-
-This still leaves ctx_sched_in() in perf_cgroup_switch() skipping the
-pmu_ctx once nr_cgroups drops to 0.
-
-ctx_sched_in() also walks for_each_epc() with EVENT_CGROUP, so if
-ctx_sched_out() (or the EVENT_PINNED pass) drops nr_cgroups to 0,
-ctx_sched_in() skips that pmu_ctx and leaves any non-cgroup per-CPU
-events that ctx_sched_out() just scheduled out stuck in INACTIVE. With
-your diff as-is, a non-cgroup flexible event on CPU 0 stops counting
-after the cgroup switch.
-
-Checking pmu_ctx->disabled in perf_skip_pmu_ctx() too fixes that:
-
-    if (pmu_ctx->disabled)
-        return false;
-
-The WARN_ON_ONCE() in perf_ctx_enable() is under !pmu_ctx->disabled, so
-it still tests the filter condition as intended.
-
-Thanks,
-Weiming
