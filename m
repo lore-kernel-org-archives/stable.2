@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744801;
-	b=HgnGaAHq3FgZsfsXcdxvMsYyGLiIKDICU6nnr9ez1JibvbE5PZDK8cetYW3CfZLFXsnA
-	 QZrkrIsWxJyvGkpSfJA2ATkPlcWwo1bp9bcozwe3i8sVplH23IKlyBgrCUtTk2+psmz8/
-	 gzaOykRAtG8Ox5d5wqMttoIOm5yJ/w4JMbDFBIGRSbT8sxR3aiD/N/9Gs4I5RiSPxbitX
-	 6c16ezHPmJdCDDASJGI4vO5f5/QiDD+BhC6PE12b6ToI1fAiXMP08THBMXI5P5H/t9Dko
-	 lzSuyV/bfJ2LIbxd4/x5tXmbvcFEgEQ0SKdsxycgv/ExRfDgau85ySXiQkXsQkYQxag==
+	t=1796744891;
+	b=mlxmeg4xAh+FPhoFivfsY+NjwA6+3EbLZ9vRqC5iKm2mU3TRJw+vtaeCgFIqXf2418f4
+	 saIqBnxIOUkdzgkqmXFc+sIjiw7Of6b8QayNssxHcpc4bKdA6n+QKKNHjvKJEjtqyqnZE
+	 OBv3HuI50a6u4ZieFyvqEJ3lhCT/AdwTdXtNuKvPQxItOU8h1AFm3ZgyAEmUS4TGDbBsj
+	 W52KA2alMm8IL99VeLW7B85MZXwslE2DOaayR0xHdn2yKNsgQFOa7xz4hRCHm9pv8Mkar
+	 BalnbU1UtU70ZBH+yYNeC7jieetwvE2PBo26jj5OUpbB9SWogY3zcxQhtT1auxwHsLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744891;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fIza3Djr/TOjZxEcomtmDYr7jRerFFLphghCC6UzRkA=;
-	b=i4/WyaLARsnrDGkjXNVGQDS/qbW+EVli9NfGbwNc35yR85zYP5lql/7ryCs+fNOtF7+Z
-	 p4CoU9+T0arW6MHO0ac/f7kh9VnLf+/IKCztw5r3P/gmg34MISZRV67CG/TBqhmvQEBTQ
-	 EF/SG89x+HNHnLTW8qvdO8ogcOqJFwwaeawHYtZaLCcTHSO+As7H7UWyldNro3dFmhym9
-	 7jAhZ647iz5+56rdUigny7EocgBYbM9QusZBtTXZeIFgu4PFVnRb8UBuQmfQnQ83Pasko
-	 kJJ+0gjOwxnBexjGExuhoFRg7GY0yfeRcIli3zeRmO+d4067gieRscpV7Dm8FUo5iiw==
+	bh=HjpUcrY7XU6A69YP7SQJDqOBIGeHVyfQN6rsUEfjKgc=;
+	b=FOGQj3ztg4ULnoIVRa5cs5OIPaD2K5AgxL23MAWbLPnkjvaUy8Nb/Q0+/trPP8tDV7i3
+	 jV3fm6AlQIytFiZRx5VwRNNB2BRBwh4fZoEXXUnqwcdOWcpkDYFcL+yS6l2tsGJ2zlBdo
+	 gPZgP6ENtqp5b8YdTI1CC5tCvd9lqSqCyc5nQNT3M2QRZgYg1yPuHHagLzKV4pjq/gnl1
+	 V6CFkkTbJ2rATrPHzImQIM++BWc4d3EwWD6K3TcWtQB/0KjnY5yStF5jbLmTmSJGY10au
+	 OOYtHd14ZGIK7L8QScuMsNZOrI7hr9ObJ3YsLfAdoelZcki7APAnD7hEr5ELWw5VWeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRvhoRFZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mdrdd/Bl";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC10F606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:46:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9866606A338
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:48:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRvhoRFZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3475F1F00936;
-	Tue,  8 Dec 2026 15:46:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdrdd/Bl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 212F31F00A20;
+	Tue,  8 Dec 2026 15:48:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744801;
-	bh=fIza3Djr/TOjZxEcomtmDYr7jRerFFLphghCC6UzRkA=;
+	s=k20260515; t=1796744891;
+	bh=HjpUcrY7XU6A69YP7SQJDqOBIGeHVyfQN6rsUEfjKgc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iRvhoRFZd6KD2gFjh65PifOMDN2bKS4Pjxs6wj44NZEoQ9SnrJ+/iuZLy4cLkqnQi
-	 lgEaH/94kL07ekN18LTLOYR7xbBe2JaAEfMuFqSsHDZ/XGkve9UUn0EPUJHt+9NvTM
-	 Dpzc62+SOzcCxa7GVBOgwXwoB3C0YyAGLiCa9xESe5YKuUa5xfp6Vg9mZFt5QjZwcf
-	 AfKJ1TMtG18XRGPjKtrH5p+GUt6Q3ctB1NBqOHJx1TBmruRZhvwCBEBG+johXw8w92
-	 4tDw89joZMXN624hUy2xgGNV482UHJuPB37n841Q37afR82UBK/lQYb+oNPGH0yQwz
-	 4MGpLRexYaWyQ==
+	b=mdrdd/Blg8ci+J7o2gUx/hmUUysSt+EhXjQi2ktTy1M/0BUiibAmB3+UjjexnRet7
+	 NDrlI8ZW38bSLJRp9B1m7VIZmUQSih3ytcmxEftToC1BcqlW7rx1ZeO6PcEdXFlZnU
+	 Qm/ZPKbecVZz8Ihq6KdPvQ8wGx7duqEPGkoCpG/xs8+pyfgIHsBPl0XtmdS0CmqKFw
+	 zoeNs2L6xh7ugY+z6J2eESyaicZSrZIgKvLB5CBUDnBAnWAXYhanrrEMLU9VwL3vlB
+	 Y/EIyBFvYPwmU1DVw7nloEiJ0zV86SmeSjl4v+pr/IXJlW7Aq/XkDxvh/zOw+ft+4i
+	 QglfFvY40KwnQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	syzbot+38fdbb551940270021f1@syzkaller.appspotmail.com,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	Heming Zhao <heming.zhao@suse.com>,
-	Theodore Ts'o <tytso@mit.edu>,
-	Jan Kara <jack@suse.cz>,
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] ocfs2: unregister the JBD2 shrinker before journal shutdown
-Date: Tue,  8 Dec 2026 10:46:38 -0500
-Message-ID: <20261208154620.2708372-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] tcp: fix shift-out-of-bounds in SYN-ACK retransmit timers
+Date: Tue,  8 Dec 2026 10:48:09 -0500
+Message-ID: <20261208154753.2710848-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120713-compile-array-7d40@gregkh>
-References: <2026120713-compile-array-7d40@gregkh>
+In-Reply-To: <2026120734-squabble-rotten-19b1@gregkh>
+References: <2026120734-squabble-rotten-19b1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,82 +62,161 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Andrew Morton <akpm@linux-foundation.org>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-[ Upstream commit 3ed969df4756067a7bf633b48a173a2bb3d9b683 ]
+[ Upstream commit 9f2264b0730ab53993fa67460597824edae708bf ]
 
-sysbot reports a lockdep cycle through shrinker_mutex, filesystem reclaim
-and osb->journal_shutdown_sem.  Unmount holds the superblock's s_umount
-exclusively, while the OCFS2 reclaim path must first get its read side
-with super_trylock_shared().  That excludes the two paths for the same
-superblock; the report does not establish a runtime deadlock.  Still, the
-lock ordering is visible to lockdep and produces the warning.
+req->num_timeout counts the SYN-ACK timeouts of a request and is used as
+a shift amount:
 
-The write side of journal_shutdown_sem must cover all of
-jbd2_journal_destroy(): ocfs2_clear_inode() can otherwise release a JBD2
-inode through a journal that is being destroyed.  Move only the JBD2
-shrinker unregister operation before taking the semaphore.
-shrinker_free() waits for active shrinker users, so the journal and its
-checkpoint counter remain alive while they finish.  A successfully
-initialized JBD2 journal always has a checkpoint counter.  Destroy it
-after unregistering the shrinker, whether unregistering happened here or
-before taking the OCFS2 semaphore.  The semaphore continues to protect
-JBD2 destruction, removal of osb->journal and freeing the OCFS2 journal.
+	/* tcp_reqsk_timeout() */
+	u64 timeout = (u64)req->timeout << req->num_timeout;
+	/* tcp_fastopen_synack_timer() */
+	req->timeout << req->num_timeout
 
-The userspace-visible result is removal of this lockdep warning during
-OCFS2 unmount; the report does not demonstrate a hung unmount.
+Once it climbs past the width of the shifted type the shift is UB. Seen
+with tcp_synack_retries=255 and a peer that never completes the
+handshake:
 
-Link: https://lore.kernel.org/6b0257ca.6ccd1e40.868ea.001a.GAE@google.com
-Fixes: f277230d002d ("ocfs2: serialize inode journal access with shutdown")
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: <syzbot+38fdbb551940270021f1@syzkaller.appspotmail.com>
-Closes: https://syzkaller.appspot.com/bug?extid=38fdbb551940270021f1
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-  Link: https://lore.kernel.org/20261122093400.b726ecddf154f493dec1c892@linux-foundation.org
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Cen Zhang <zzzccc427@gmail.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: Theodore Ts'o <tytso@mit.edu>
-Cc: Jan Kara <jack@suse.cz>
-Cc: <stable@vger.kernel.org>
-[ sashal: Replaced jbd2_journal_unregister_shrinker() calls with direct unregister_shrinker() calls on the embedded j_shrinker. ]
+  UBSAN: shift-out-of-bounds in ./include/net/tcp.h:917:34
+  shift exponent 64 is too large for 64-bit type 'long long unsigned int'
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0xc1/0xf0
+   dump_stack+0x10/0x20
+   __ubsan_handle_shift_out_of_bounds+0x1d1/0x390
+   reqsk_timer_handler.cold+0x1c/0x5d
+   call_timer_fn+0x17d/0x510
+   __run_timers+0x662/0xab0
+   run_timer_softirq+0xdf/0x260
+   handle_softirqs+0x204/0x9b0
+   __irq_exit_rcu+0x13c/0x220
+   irq_exit_rcu+0xe/0x20
+   sysvec_apic_timer_interrupt+0x40/0xd0
+   asm_sysvec_apic_timer_interrupt+0x1b/0x20
+
+The sysctl is not needed: TCP_SYNCNT=127 on the listener gets there
+too, and the TFO shift is 32-bit, so it is UB from num_timeout 32.
+
+The value can also wrap to 0 before the shift count is out of range,
+which arms a zero-length timer. E.g. with HZ=1000 and req->timeout ==
+1000, (u64)1000 << 61 and (u32)1000 << 29 are both 0.
+
+num_timeout is a 7-bit field. Once a retransmit limit is above 127 the
+"num_timeout >= limit" check can never be true, the request is never
+expired by that limit, and after the field wraps to 0
+reqsk_timer_handler() decrements queue->young again on the next expiry.
+
+ - split tcp_reqsk_timeout() into tcp_reqsk_timeout_sk() and cap the
+   shift at 32 there, same as inet_csk_rto_backoff() in the next patch.
+   req->timeout << 32 is already above tcp_rto_max(), so the clamped
+   result does not change.
+ - cap max_retries / max_syn_ack_retries at MAX_TCP_SYNCNT (127), the
+   largest value the field can hold. The sysctl range is left alone:
+   narrowing it would make setups that write 128..255 fail with
+   -EINVAL, and the caps are needed anyway for TCP_DEFER_ACCEPT and the
+   TFO "+ 1". 128..255 now act as 127.
+ - cap the TCP_DEFER_ACCEPT conversion in secs_to_retrans() at 127 too;
+   larger values kept an acked request from ever expiring. getsockopt()
+   now reports at most 14527 instead of 29887 seconds.
+ - route the TFO path through the same helper.
+ - document that tcp_synack_retries values above 127 act as 127.
+
+Found by checking sysctl ranges against their users. Reproduced in a VM
+with UBSAN: tcp_synack_retries=255 and tcp_rto_max_ms=1000 on the
+server, and an iptables rule dropping the final ACK of the handshake.
+The splat shows up after about 64 seconds, and is gone with this patch.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: e6c022a4fa2d ("tcp: better retrans tracking for defer-accept")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261120040447.195446-1-jiayuan.chen@linux.dev
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Reused reqsk_timeout(req, TCP_RTO_MAX) in inet_csk_reset_xmit_timer() instead of adding tcp_reqsk_timeout_sk(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/jbd2/journal.c  | 6 ++----
- fs/ocfs2/journal.c | 1 +
- 2 files changed, 3 insertions(+), 4 deletions(-)
+ Documentation/networking/ip-sysctl.rst | 2 +-
+ include/net/inet_connection_sock.h     | 3 ++-
+ net/ipv4/inet_connection_sock.c        | 1 +
+ net/ipv4/tcp.c                         | 2 +-
+ net/ipv4/tcp_timer.c                   | 3 ++-
+ 5 files changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-index 36c940001249e..e71bb12a15dbe 100644
---- a/fs/jbd2/journal.c
-+++ b/fs/jbd2/journal.c
-@@ -2199,10 +2199,8 @@ int jbd2_journal_destroy(journal_t *journal)
- 		brelse(journal->j_sb_buffer);
- 	}
+diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
+index 3a34cd88c4c4f..ab29c3ab85bf0 100644
+--- a/Documentation/networking/ip-sysctl.rst
++++ b/Documentation/networking/ip-sysctl.rst
+@@ -771,7 +771,7 @@ tcp_stdurg - BOOLEAN
  
--	if (journal->j_shrinker.flags & SHRINKER_REGISTERED) {
--		percpu_counter_destroy(&journal->j_checkpoint_jh_count);
--		unregister_shrinker(&journal->j_shrinker);
--	}
-+	unregister_shrinker(&journal->j_shrinker);
-+	percpu_counter_destroy(&journal->j_checkpoint_jh_count);
- 	if (journal->j_proc_entry)
- 		jbd2_stats_proc_exit(journal);
- 	iput(journal->j_inode);
-diff --git a/fs/ocfs2/journal.c b/fs/ocfs2/journal.c
-index 880ef27e6d2b7..b9f4ad2069aac 100644
---- a/fs/ocfs2/journal.c
-+++ b/fs/ocfs2/journal.c
-@@ -1086,6 +1086,7 @@ void ocfs2_journal_shutdown(struct ocfs2_super *osb)
- 			mlog_errno(status);
- 	}
+ tcp_synack_retries - INTEGER
+ 	Number of times SYNACKs for a passive TCP connection attempt will
+-	be retransmitted. Should not be higher than 255. Default value
++	be retransmitted. Values above 127 are treated as 127. Default value
+ 	is 5, which corresponds to 31seconds till the last retransmission
+ 	with the current initial RTO of 1second. With this the final timeout
+ 	for a passive TCP connection will happen after 63seconds.
+diff --git a/include/net/inet_connection_sock.h b/include/net/inet_connection_sock.h
+index aaa36bda59f2f..c78232893bcc1 100644
+--- a/include/net/inet_connection_sock.h
++++ b/include/net/inet_connection_sock.h
+@@ -302,7 +302,8 @@ void inet_csk_reqsk_queue_drop_and_put(struct sock *sk, struct request_sock *req
+ static inline unsigned long
+ reqsk_timeout(struct request_sock *req, unsigned long max_timeout)
+ {
+-	u64 timeout = (u64)req->timeout << req->num_timeout;
++	/* timeout << 32 is already above TCP_RTO_MAX. */
++	u64 timeout = (u64)req->timeout << min_t(u8, req->num_timeout, 32);
  
-+	unregister_shrinker(&journal->j_journal->j_shrinker);
- 	/*
- 	 * Exclude the final JBD2 inode cleanup in ocfs2_clear_inode() while
- 	 * the journal is destroyed and freed.
+ 	return (unsigned long)min_t(u64, timeout, max_timeout);
+ }
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index 18de3512c624c..554999680b878 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1069,6 +1069,7 @@ static void reqsk_timer_handler(struct timer_list *t)
+ 	net = sock_net(sk_listener);
+ 	max_syn_ack_retries = READ_ONCE(icsk->icsk_syn_retries) ? :
+ 		READ_ONCE(net->ipv4.sysctl_tcp_synack_retries);
++	max_syn_ack_retries = min_t(int, max_syn_ack_retries, MAX_TCP_SYNCNT);
+ 	/* Normally all the openreqs are young and become mature
+ 	 * (i.e. converted to established socket) for first timeout.
+ 	 * If synack was not acknowledged for 1 second, it means
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 3681c57074062..66722a76290c8 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -364,7 +364,7 @@ static u8 secs_to_retrans(int seconds, int timeout, int rto_max)
+ 		int period = timeout;
+ 
+ 		res = 1;
+-		while (seconds > period && res < 255) {
++		while (seconds > period && res < MAX_TCP_SYNCNT) {
+ 			res++;
+ 			timeout <<= 1;
+ 			if (timeout > rto_max)
+diff --git a/net/ipv4/tcp_timer.c b/net/ipv4/tcp_timer.c
+index 1205fcb138af5..388f1053f1f4c 100644
+--- a/net/ipv4/tcp_timer.c
++++ b/net/ipv4/tcp_timer.c
+@@ -441,6 +441,7 @@ static void tcp_fastopen_synack_timer(struct sock *sk, struct request_sock *req)
+ 	 */
+ 	max_retries = READ_ONCE(icsk->icsk_syn_retries) ? :
+ 		READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_synack_retries) + 1;
++	max_retries = min_t(int, max_retries, MAX_TCP_SYNCNT);
+ 
+ 	if (req->num_timeout >= max_retries) {
+ 		tcp_write_err(sk);
+@@ -460,7 +461,7 @@ static void tcp_fastopen_synack_timer(struct sock *sk, struct request_sock *req)
+ 	if (!tp->retrans_stamp)
+ 		tp->retrans_stamp = tcp_time_stamp(tp);
+ 	inet_csk_reset_xmit_timer(sk, ICSK_TIME_RETRANS,
+-			  req->timeout << req->num_timeout, TCP_RTO_MAX);
++				  reqsk_timeout(req, TCP_RTO_MAX), TCP_RTO_MAX);
+ }
+ 
+ static bool tcp_rtx_probe0_timed_out(const struct sock *sk,
 -- 
 2.53.0
 
