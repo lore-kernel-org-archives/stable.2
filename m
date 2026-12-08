@@ -1,56 +1,96 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752969;
-	b=pLsCUj2z9Pnw4ZdaMXL55haHFh/l3luZnrChXJOtJ7iMZwM+Kcbo/a9VvvyuMKIDoEpf
-	 clqWIWJ3mxIEWGT/AfdyfmyE6fR7jgKGvemYocIQhl/sseBJm9DYD4p6CKdeFWEhqjNqk
-	 RspQ5VpPiz6YY4Zb1N+Dttd/+vBJDWsRDYtHqfGA36Yim64LoOfJL/uAO/opbl6bTqXO+
-	 Lr4Ph+LsrD5R9/mO9kYGX1Py61bAuvi+TY+Ht8+cYVkwRNLQZXFUq7i8LBTh0Y3lcCeLC
-	 Kr22Z1gPfGD/4lwAZZX+cfEWHdYX8X0C47pOEuIeDUTDCwvxJal9zl0WM8ZVQ9hqwLw==
+	t=1796753046;
+	b=afCuyeiY5T7colk08t4ADQ1L0Nlpb+sWkvUmD7dpAeBFH2QB0E/zVkugph9Poctnrzlc
+	 /no+9Vd3qdy0RWEfOzpkfevMhScJWYaBa2YiwksLVqIelMz5HEDR//f6Z4RtrSCx27kDW
+	 yPXS2awsPTp+tec67NKcCpm3TmcXhR/KKP/Ly2L6sF5GiD8FHaqAjwpzx+OpMTShMms91
+	 Z02dtB1w9xK8u+ZOuHJysA6tnnopNiWWLa4GZlvxSES00n5pndK3XBqCYjLXMgyBRfTzu
+	 LjCes5FQorNvDe7mdIPF5Xr5XGROMO6gMhiUQZNJg/2jotRdK3AzlpLN/T0jfgfjYlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753046;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=NO3upKdkTFMtSIAlvgMJ99oiQ3Nw6wqIytitehlex5g=;
-	b=YfVJ95e1BSCeG9uYmWAzSS4PwlThB1r+BQ26gXt4crbVy04MwDrZ0zV7fOWLye3KIECY
-	 zJ68FjGkDM+efC2rDr34zhWXk66YvvAqU76K0awKmlANjjwfzbGrJXrxJ5OEoosLHXHOZ
-	 KfuBuMrBfsOqnLFbqNHLJOYMDteMFf6+HC7mGnXTH9MwRcBrqc6dSlTOt5kJI/PDDC1ZV
-	 3EnC+DAi55vwKqX9iwpOjB6yVYj6N7pDR6XOy1gQ1tO5HhFMUebhc8195nE6EhBVndLf/
-	 edaxxVB/Dt5RMUKB7NWDkabXOmAjVZIIVP//4q0mZP/tN2mVlPeP0gQ3EtxDPdGytbg==
+	bh=H3phSfmD6XFlVLv9KTm0fu3/aRUHiIcpSG8ounu58l0=;
+	b=Z9HW9HmY7VBWGeu5jnjwls5aSxGrPVO39o/TWLhhtO0e8iNR6NBBcKbS5ebApVWG1ZPG
+	 NydMWtQha0xGr8Pq5VjEkE+qffwwfOVGeozeWyrznCjEpGghxBHXPgYJxatlT1D94t9Rg
+	 nIY1Y6use4IJxy983WBScNJHT3dTPcN+qWJpHuY752/W0AiDbCcWmtxt+Cc0V9pD/PXGJ
+	 MI4zsLgB5P8+sP5mFjR4AYgwfWRsfuPpfMzMMbEPlAkP11eVufLRMjI1nVXBbG9iDAo40
+	 dzkkZtHaodWRiI84dkme7bsl8v3b7m8OOSO6j4igmtBKxuQe/eZjAEvZXlDqyCMMYLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9ovSOMH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dr/+loaO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1163C606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:02:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B10F9606A32F
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:04:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9ovSOMH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3C371F00936;
-	Tue,  8 Dec 2026 18:02:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dr/+loaO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F4D61F0092B;
+	Tue,  8 Dec 2026 18:04:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796752968;
-	bh=NO3upKdkTFMtSIAlvgMJ99oiQ3Nw6wqIytitehlex5g=;
+	s=k20260515; t=1796753046;
+	bh=H3phSfmD6XFlVLv9KTm0fu3/aRUHiIcpSG8ounu58l0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H9ovSOMHHQb7mNGPE2K+VB5hYIzxrOTEJk05S+kbwHVMEX2yGN8Z5XpAWNzqd2Tgw
-	 YJoHYuaFOGYFHAn/SE1a4iQdKixLu+oUOehyDraXD5GBmvmaKwANI3cD3x5zTSeYbv
-	 YSk5i+kaLwLH5g/uFgwYP5gHpTH/m41ddVoMklu0NVn4vBsjH7ToTF9GNC6TBLG/i3
-	 gqN9PC4QRg/Sn20ICDzMD5tT1C+9P+KxKEnDLg/QYDVlJ3WN8lYf9CB9MaVSnzENpD
-	 XlCFpdWmuzzwLGBKO5NpJf0qIltkfhx8nxx4R27L6YyoBWn5x90ewzhHK1c5HWWRxW
-	 c/bm65RNHIqCQ==
+	b=dr/+loaOvpfGjwU4cgIiZ+GXGaiTmDBtaT2IG2ogJAKNjgIq+9FQo4l1a5CL0o7eR
+	 6C2AGIKwVzMh3LK0n610+4v9qWR+XhLrGAxktAs8m4glydy6dV39ihOg6WYvSg2PP2
+	 h4LIypZPeIyU3qqj83kxC5Ou33O6xnCPLWbpYqXmcD4Mdc5JKszkfltGBbeymSms/Y
+	 //9/mSmpmig9fyvu3O4GSbmbfuEtmsDfR/xdyFbujCqP8wlhoTnLWgFjx0gP3hZkLZ
+	 gsMxDVOJmhJmHgrwQm+0bziA9JCufG9IpFZuAIpzkHtcaaruTiluO56/KBzArmXA7m
+	 +c4v74JQUTgtA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Willem de Bruijn <willemb@google.com>,
+Cc: Josef Bacik <josef@toxicpanda.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Daehyeon Ko <4ncienth@gmail.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	"Oscar Salvador (SUSE)" <osalvador@kernel.org>,
+	Oscar Salvador <osalvador@suse.de>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Andy Whitcroft <apw@canonical.com>,
+	Miaohe Lin <linmiaohe@huawei.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Rik van Riel <riel@surriel.com>,
+	Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Dave Airlie <airlied@redhat.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Peter Xu <peterx@redhat.com>,
+	Breno Leitao <leitao@debian.org>,
+	Will Deacon <will@kernel.org>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Gerd Hoffmann <kraxel@redhat.com>,
+	Chris Mason <mason@kernel.org>,
+	luojiajun <luojiajun3@huawei.com>,
+	Ackerley Tng <ackerleytng@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] net: skbuff: limit folio refcount when copying skb frag references
-Date: Tue,  8 Dec 2026 13:02:46 -0500
-Message-ID: <20261208180228.3274618-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] hugetlbfs: fix unmapping folios from private VMAs
+Date: Tue,  8 Dec 2026 13:04:00 -0500
+Message-ID: <20261208180342.3273713-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120724-shrink-vascular-cea4@gregkh>
-References: <2026120724-shrink-vascular-cea4@gregkh>
+In-Reply-To: <2026120721-violate-lemon-41b4@gregkh>
+References: <2026120721-violate-lemon-41b4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,210 +102,129 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit ee5c8fcd02634e5a694f7fdcd352a0b0eb90de6a ]
+[ Upstream commit da48afefa78d358da74e7cef435e18c28451277a ]
 
-Various networking features copy frag references of an skb, for example
-when unsharing a cloned skb (AF_PACKET trimming a clone), when copying an
-skb (nft dup) or when building NFQUEUE messages. This is an effective
-way for multiplying folio references held by an skb, allowing for
-exceeding folio refcount limits.
+hugetlb_unmap_file_folio() assumes vm_private_data points to a struct
+hugetlb_vma_lock when hugetlb_vma_trylock_write() fails. Since hugetlb VMA
+locking was extended to private VMAs, this can also happen when
+vm_private_data contains a resv_map pointer; treating it as a
+hugetlb_vma_lock corrupts memory and can cause crashes or hangs.
 
-This is not specific to large pagecache folios, but with them it is a
-lot easier to reach the refcount limit, as page table mappings can cheaply
-create many references.
+Only take the VMA lock when a shareable lock exists, as additional locking
+is only needed for PMD table sharing. The fault mutex and i_mmap_rwsem
+already provide the required protection for private VMAs.
 
-Let's introduce skb_frag_try_ref() and skb_frags_try_ref(), which use
-try_get_page(), and use them in pskb_expand_head(), __pskb_copy_fclone(),
-skb_zerocopy() and pskb_carve_inside_*(). All of these can already fail,
-and their callers handle that.
+Fix generated by an LLM and sent by Josef Bacik in private.
 
-Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
-Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
-Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
-Cc: stable@vger.kernel.org
-Acked-by: Pedro Falcato <pfalcato@suse.de>
+[david@kernel.org: simplify description and comment]
+Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-7-4dd9e94ea9ac@kernel.org
+Fixes: bf4916922c60 ("hugetlbfs: extend hugetlb_vma_lock to private VMAs")
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-1-a6f600a5634a@kernel.org
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ sashal: Used try_get_page() for page-backed fragments while retaining get_netmem() for device-memory fragments. ]
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Tested-by: Daehyeon Ko <4ncienth@gmail.com>
+  Link: https://lore.kernel.org/20261116-fixes_hugetlb-v2-7-4dd9e94ea9ac@kernel.org
+Acked-by: Muchun Song <muchun.song@linux.dev>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+  Link: https://lore.kernel.org/179490430300.482102.17633361840450824485.b4-reply@b4
+Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Mel Gorman <mgorman@suse.de>
+Cc: Andy Whitcroft <apw@canonical.com>
+Cc: Miaohe Lin <linmiaohe@huawei.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Rik van Riel <riel@surriel.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
+Cc: Dave Airlie <airlied@redhat.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Breno Leitao <leitao@debian.org>
+Cc: Will Deacon <will@kernel.org>
+Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Sven Schnelle <svens@linux.ibm.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Gerd Hoffmann <kraxel@redhat.com>
+Cc: Chris Mason <mason@kernel.org>
+Cc: luojiajun <luojiajun3@huawei.com>
+Cc: Ackerley Tng <ackerleytng@google.com>
+Cc: <stable@vger.kernel.org>
+
+ fs/hugetlbfs/inode.c |   10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+[ sashal: Used vma->vm_start + v_start as the unmap address because v_start is a VMA-relative offset. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/skbuff_ref.h | 50 ++++++++++++++++++++++++++++++++++++++
- net/core/skbuff.c          | 35 +++++++++++++++++---------
- 2 files changed, 73 insertions(+), 12 deletions(-)
+ fs/hugetlbfs/inode.c    | 10 ++++++++++
+ include/linux/hugetlb.h |  1 +
+ mm/hugetlb.c            |  2 +-
+ 3 files changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/skbuff_ref.h b/include/linux/skbuff_ref.h
-index 9e49372ef1a05..2613f6a1fcd8a 100644
---- a/include/linux/skbuff_ref.h
-+++ b/include/linux/skbuff_ref.h
-@@ -32,6 +32,29 @@ static inline void skb_frag_ref(struct sk_buff *skb, int f)
- 	__skb_frag_ref(&skb_shinfo(skb)->frags[f]);
- }
+diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+index a8b19ee582b70..22fcd31c361b2 100644
+--- a/fs/hugetlbfs/inode.c
++++ b/fs/hugetlbfs/inode.c
+@@ -471,6 +471,16 @@ static void hugetlb_unmap_file_folio(struct hstate *h,
+ 		if (!hugetlb_vma_maps_page(vma, vma->vm_start + v_start, page))
+ 			continue;
  
-+/**
-+ * skb_frag_try_ref - try to acquire a reference on a paged fragment of an skb
-+ * @skb: the buffer
-+ * @f: the fragment offset
-+ *
-+ * Like skb_frag_ref(), but acquires page references using
-+ * try_get_page(), refusing additional references to a page whose refcount is
-+ * at its limit.
-+ *
-+ * Return: True if a reference was acquired, otherwise false.
-+ */
-+static __always_inline __must_check bool skb_frag_try_ref(struct sk_buff *skb,
-+							  int f)
-+{
-+	netmem_ref netmem = skb_frag_netmem(&skb_shinfo(skb)->frags[f]);
-+
-+	if (netmem_is_net_iov(netmem)) {
-+		get_netmem(netmem);
-+		return true;
-+	}
-+	return try_get_page(netmem_to_page(netmem));
-+}
-+
- bool napi_pp_put_page(netmem_ref netmem);
- 
- static inline void skb_page_unref(netmem_ref netmem, bool recycle)
-@@ -71,4 +94,31 @@ static inline void skb_frag_unref(struct sk_buff *skb, int f)
- 		__skb_frag_unref(&shinfo->frags[f], skb->pp_recycle);
- }
- 
-+/**
-+ * skb_frags_try_ref - try to acquire references on all paged fragments
-+ * @skb: the buffer
-+ *
-+ * Try to acquire a reference on each paged fragment of @skb using
-+ * skb_frag_try_ref(). On failure, acquired references are dropped.
-+ *
-+ * Must not be used on skbs with managed frag references.
-+ *
-+ * Return: True if all references were acquired, otherwise false.
-+ */
-+static inline __must_check bool skb_frags_try_ref(struct sk_buff *skb)
-+{
-+	int i;
-+
-+	DEBUG_NET_WARN_ON_ONCE(skb_zcopy_managed(skb));
-+	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
-+		if (unlikely(!skb_frag_try_ref(skb, i))) {
-+			/* The extra references do not own page-pool recycling. */
-+			while (i--)
-+				__skb_frag_unref(&skb_shinfo(skb)->frags[i], false);
-+			return false;
++		/*
++		 * We only need additional VMA locking here for PMD table
++		 * sharing, which synchronizes on the shareable lock.
++		 */
++		if (!__vma_shareable_lock(vma)) {
++			unmap_hugepage_range(vma, vma->vm_start + v_start,
++					     v_end, NULL, ZAP_FLAG_DROP_MARKER);
++			continue;
 +		}
-+	}
-+	return true;
-+}
 +
- #endif	/* _LINUX_SKBUFF_REF_H */
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 8cc351b665fd3..6b9b11f8d067a 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -2206,7 +2206,13 @@ struct sk_buff *__pskb_copy_fclone(struct sk_buff *skb, int headroom,
- 		}
- 		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
- 			skb_shinfo(n)->frags[i] = skb_shinfo(skb)->frags[i];
--			skb_frag_ref(skb, i);
-+			if (!skb_frag_try_ref(n, i)) {
-+				/* Drop the references acquired so far. */
-+				skb_shinfo(n)->nr_frags = i;
-+				kfree_skb(n);
-+				n = NULL;
-+				goto out;
-+			}
- 		}
- 		skb_shinfo(n)->nr_frags = i;
- 		skb_shinfo(n)->flags |= skb_shinfo(skb)->flags & SKBFL_SHARED_FRAG;
-@@ -2246,7 +2252,6 @@ int pskb_expand_head(struct sk_buff *skb, int nhead, int ntail,
- 	unsigned int size = osize + nhead + ntail;
- 	long off;
- 	u8 *data;
--	int i;
+ 		if (!hugetlb_vma_trylock_write(vma)) {
+ 			vma_lock = vma->vm_private_data;
+ 			/*
+diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
+index 86262b82ef8ad..4b451e43f578e 100644
+--- a/include/linux/hugetlb.h
++++ b/include/linux/hugetlb.h
+@@ -912,6 +912,7 @@ static inline bool hugepage_migration_supported(struct hstate *h)
+ 	return arch_hugetlb_migration_supported(h);
+ }
  
- 	BUG_ON(nhead < 0);
++bool __vma_shareable_lock(struct vm_area_struct *vma);
+ bool __vma_private_lock(struct vm_area_struct *vma);
  
-@@ -2277,12 +2282,10 @@ int pskb_expand_head(struct sk_buff *skb, int nhead, int ntail,
- 	 * be since all we did is relocate the values
- 	 */
- 	if (skb_cloned(skb)) {
--		if (skb_orphan_frags(skb, gfp_mask))
-+		if (skb_orphan_frags(skb, gfp_mask) || !skb_frags_try_ref(skb))
- 			goto nofrags;
- 		if (skb_zcopy(skb))
- 			refcount_inc(&skb_uarg(skb)->refcnt);
--		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
--			skb_frag_ref(skb, i);
- 
- 		if (skb_has_frag_list(skb))
- 			skb_clone_fraglist(skb);
-@@ -3845,7 +3848,8 @@ EXPORT_SYMBOL_GPL(skb_zerocopy_headlen);
-  *
-  *	Return value:
-  *	0: everything is OK
-- *	-ENOMEM: couldn't orphan frags of @from due to lack of memory
-+ *	-ENOMEM: couldn't orphan frags of @from due to lack of memory, or
-+ *	couldn't take additional references to the frags of @from
-  *	-EFAULT: skb_copy_bits() found some problem with skb geometry
+ /*
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index fdd23db12875e..ada114a3262f8 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -268,7 +268,7 @@ static inline struct hugepage_subpool *subpool_vma(struct vm_area_struct *vma)
+ /*
+  * hugetlb vma_lock helper routines
   */
- int
-@@ -3898,7 +3902,11 @@ skb_zerocopy(struct sk_buff *to, struct sk_buff *from, int len, int hlen)
- 					len);
- 		skb_frag_size_set(&skb_shinfo(to)->frags[j], size);
- 		len -= size;
--		skb_frag_ref(to, j);
-+		if (!skb_frag_try_ref(to, j)) {
-+			/* The caller frees @to, dropping the acquired refs. */
-+			skb_shinfo(to)->nr_frags = j;
-+			return -ENOMEM;
-+		}
- 		j++;
- 	}
- 	skb_shinfo(to)->nr_frags = j;
-@@ -6868,7 +6876,6 @@ static void skb_carve_reset_headers(struct sk_buff *skb)
- static int pskb_carve_inside_header(struct sk_buff *skb, const u32 off,
- 				    const int headlen, gfp_t gfp_mask)
+-static bool __vma_shareable_lock(struct vm_area_struct *vma)
++bool __vma_shareable_lock(struct vm_area_struct *vma)
  {
--	int i;
- 	unsigned int size = skb_end_offset(skb);
- 	int new_hlen = headlen - off;
- 	u8 *data;
-@@ -6896,14 +6903,12 @@ static int pskb_carve_inside_header(struct sk_buff *skb, const u32 off,
- 			frags[skb_shinfo(skb)->nr_frags]));
- 	if (skb_cloned(skb)) {
- 		/* drop the old head gracefully */
--		if (skb_orphan_frags(skb, gfp_mask)) {
-+		if (skb_orphan_frags(skb, gfp_mask) || !skb_frags_try_ref(skb)) {
- 			skb_kfree_head(data, size);
- 			return -ENOMEM;
- 		}
- 		if (skb_zcopy(skb))
- 			net_zcopy_get(skb_zcopy(skb));
--		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
--			skb_frag_ref(skb, i);
- 		if (skb_has_frag_list(skb))
- 			skb_clone_fraglist(skb);
- 		skb_release_data(skb, SKB_CONSUMED);
-@@ -7033,7 +7038,13 @@ static int pskb_carve_inside_nonlinear(struct sk_buff *skb, const u32 off,
- 				skb_frag_off_add(&shinfo->frags[0], off - pos);
- 				skb_frag_size_sub(&shinfo->frags[0], off - pos);
- 			}
--			skb_frag_ref(skb, i);
-+			if (!skb_frag_try_ref(skb, i)) {
-+				/* We referenced frags i - k ... i - 1 so far. */
-+				while (k--)
-+					__skb_frag_unref(&skb_shinfo(skb)->frags[--i], false);
-+				skb_kfree_head(data, size);
-+				return -ENOMEM;
-+			}
- 			k++;
- 		}
- 		pos += fsize;
+ 	return vma->vm_flags & (VM_MAYSHARE | VM_SHARED) &&
+ 		vma->vm_private_data;
 -- 
 2.53.0
 
