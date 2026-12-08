@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726144;
-	b=pHWCiHG1yoCTYeYdD/a6kIRpB+0GJEx49KOyZ4kpSQ7axHoSAGgB3hPP/3NAlNguo48j
-	 kvUEtEI/D9AQc5nhJRT4nxyEAhKwbMVV75E3J2pmQ1dKqBsJh1nBaOS2TkQQkWkB9kdAW
-	 XLBtJtd303/oiAo+k4yVfLh/9zmNv9H6mEbhN/l70YF/ojO9sxlFGP3tzBKx8jdSMmpEu
-	 mRgsrC3ksLAd8iDPKUEU8YjlL8t7xykVx4MFEpJj7QCL1dwyKcJuHUGgCr2by4J3N+GGw
-	 k4oyDu5SppD81kDGZKupcaf+Skke7xiVHIk6fk4L4KI2Z4yPjll9BLggWmNyMzOLZNQ==
+	t=1796726145;
+	b=dGqVy+fW9ErgI6Svoq7onNW84mT4CockLAe/+YElqxfApdZkpqbo1CdL7zll0mQIQqCf
+	 2w6WyeK8cUibVURxEIasJHXB8QZZK3eyE7hhTfpiPNTzz3zpJ2FLUEwKXmkZPYbUS7vvA
+	 TiDu77ZBK6Xlr8mq01nbLvNoHmSgoVnVesG39v2EiUyaUupTSSUphFM/Ft+myMHS64GP1
+	 u5tvs+NACbTh+eKEeyIU298eTuUlROACRKuChTcF/33aR9kaLyhjo3gVFGIMdbkN5Kc6Z
+	 rCZSrVl9sBlWAREEHdLYSaRW/gyQScpz+J5QM1zI70m4Ngkz/8p+smsORcEA9hfYeJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726144;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726145;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Uscsd1NY1soSV+YICs+E/WQKu3d2rQNOJK8gZXuB55w=;
-	b=n2hxgqeVOIX2MwDsA7dxntjjLpNFaO8DoZYoRB4+G4kM0SYa2d9NXxEMOZhMjduSutEl
-	 athindquz2NxEsmxXIT7eV2M1XECAtmn5ZMP3ZMpFC2jXTXr/s47hNV5qwZ1J3anV8rWH
-	 pzsgy9m1C25yIpCE1My7P3lmWtHVYPkPrPlbkUHCPt6DRquFN/PgWUFFGTj7bnAKeMvoP
-	 +k8x98EUWX7eo/V8Ysl/e9Cn8Jp20wOO9X0ru9E0v6HhB+kUwWad16qTslsSkajyxsS2o
-	 dbtc/ZbCIjj3oqDjMq1if2d6Hz45MnQJivBlyXV/4a/lyIR7rkkVhhT1LoAkCq806oA==
+	bh=aZV09aiYDEgM81i/nLlVx4U01IgcZdv1zohQzp1qiQo=;
+	b=d63r6JFj2msfVQjdIUL3qzdIHZtM155DUT07W8jcvwyUETH76b16M8BQoqTOXFbDia4B
+	 Wxy4KxMMm8LPL1XDEmGln6MVcbWrcnzXfspPa+d4dPg426h+H7a2k5OqlmFMG8NJ//Wtb
+	 ewO7p8a9ZhMtsw7zCOJdLFNqwIcr5cbnV3YMMBYxi1i/akLKnWYUXnnC7XuGJ2p27YQW6
+	 H8maiJtR+j1TdGH4IuWUpumXzg9Au5DqozxAogqx0RDwmBm/JNhxBH0MhGWzlprBaC1nU
+	 1zYJeAAH1YOmh42xKHarm2D/6tsBiH0fI7s67vewYS1Jl/pAhQpAEr7aUATxj/4oQng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=duL6vVSV;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LaHCf6CT;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC25606A335
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 10:35:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEC25606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E2A9606A333
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 10:35:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E2A9606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=duL6vVSV
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so3465706f8f.3
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 02:35:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LaHCf6CT
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48e47347279so3150302f8f.1
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 02:35:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796726142; x=1797330942; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796726143; x=1797330943; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Uscsd1NY1soSV+YICs+E/WQKu3d2rQNOJK8gZXuB55w=;
-        b=duL6vVSVoMWdZkKswjclitSN0UAVFSRaYQoPRCtAHpt/HoEbhIaFaJY4dVyU8TZDMB
-         vDMFfoCDPUiZllg3DHFKwzpc6CENAPuDCXeJmGmLZBZCa2wk0jiZzo+94JQVtytZOmia
-         +xyknm9yE8hqDjMbMzAeuEVWbP+OCatehWQXRSZDLcjpAe9/2BAvrgOFGXi6IuiyzlQH
-         fREvVS5rPXdv5Wknpnk33umY0huLejQFDOoJLPwo5y3pEuJwy6AS2ZD4/LvGxGraettf
-         NlPENX1h2RnVsNxX1iY8X//kFTl+YpNKYXvx6GbXv5WgagEJl+bjNeoBfDZrNFBozhiK
-         3Sww==
+        bh=aZV09aiYDEgM81i/nLlVx4U01IgcZdv1zohQzp1qiQo=;
+        b=LaHCf6CTgwqFd14pgsoAPPcdVZmTZgfHTF5/HEoifVysA3S4+nMn3/tizPfWXJMV1l
+         Ftu+dXodwTOI1hV3IIjeS9e5tZ718TSJ8f7hJ7Pt7bTfCzu90E7g0jKeyRmt+c5qmgmV
+         3y13ZhB77xdC/w6XOHDiutIVDR+iSdEdTtg1I9Etqewq8Q+SU+zphUd73glt3KUjkJn3
+         HTRlnOUO7M4rk462oersU1/sOmoT9RDpediwauXExvbKnFXw8wE+AGaBz/SvYiSK/BgU
+         giypZpVe0qOMZzMsDDc60/yfPd7osDQyUZF2yOsCxQnUY8aQCU8Eyy88I/ZXfq4+8+W7
+         u5NA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796726142; x=1797330942;
+        d=1e100.net; s=20260707; t=1796726143; x=1797330943;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Uscsd1NY1soSV+YICs+E/WQKu3d2rQNOJK8gZXuB55w=;
-        b=QbSgBOxjwU8LV70gRJTEy44fkh4pYv7gpC3sfNovkviXeSaMgO+zyl/f/Ii95ub7ti
-         bDk4XMYnufEtfFQz91AKs1pYPqBu3q2RzlzvvokSxVGD/osOuTNDqHOr8FFnKAJn/pm4
-         74fbpDMR2frLUVw2+R5J4cISaG0VSIw5G9Lb05r/FaEhsGX+xr4V2Yl4SO1a6jJ1Ev79
-         LHg9RK5cBFFCI4wPUOTE6d3RQwKq/8ZKVedvS63SA+GWjCpkG8PHAZjrVuV373NYd8F3
-         lzPyk8DQD2VyPlghTMWvZMVosHzaGbaFEyRguM9oXoF3jl2ngnnYwZjXP1hxtR8gIYRb
-         6Kfg==
-X-Gm-Message-State: AB4q+uGAalubkvYLWUH2dvWQF6TZ/xCSLGg1Y3+zVIq7KbS92LdjU2SB
-	noIJv7PFNKW7BR0oAk/oA2NDpWmqWqf2EEfZEC+nIgvE0B3w4E+pcqw64i4vSxn+qy8z4w==
-X-Gm-Gg: AZFdTZd9kGOzNNtzrwv3nYFxET4nddek2dKVRgy/5uHWIo6tjvymCW3qeI1L/8c/lyW
-	JnrOYu/welF6MqIC9G4JZaIM++9BtWKt7MOe6bx/r8urk2lU510wvuPZMQ2YwqSEd43/rqk91hc
-	1enqCB1NiMsyIdYVx+4R+OKvqGw65JF+NRajZkheK4+h3f+yL4N/kccdJwQopYcYnA8O2Bx9FWQ
-	gdUHrFQHPWe9HqCwm7GvnHUzzCY069WaNp65Hl+XJOpPHD7NhxJG/KlSnHmkCZkksjFp1Mjzb3G
-	eJwBW1bul95w4or6eL1cGbBlmar5vjn74L6yGpv8omobNftAvGTBbiU7NsCzU6Aicdp94zQAy4O
-	YvQFzusH3nHNvfzrqLmhZvKJ/yHP3oCrE9R/UE3AByF2AWCu/auW/5ChkQnAYDoUDXiHBVP2vxs
-	ZfU6xVPB7F0FB3cvP36KSZchIJUEI+vW1UnfnmV5R19BD7eeYDKvlIs3szQAbLHaMRlNclU35ZJ
-	Qy50gEyV6Ia9ipzl2DbhHAbtsyX3iUTZOsvJVuid84Yrm8mXsk78iWBSVHxfa7m3L9dcl9BhcWp
-	XJwPJEdLxiQxBuJCvaqigDGt
-X-Received: by 2002:a05:6000:98c:b0:4a6:4862:28fc with SMTP id ffacd0b85a97d-4d1e291c4camr25613667f8f.7.1796726142159;
-        Tue, 08 Dec 2026 02:35:42 -0800 (PST)
+        bh=aZV09aiYDEgM81i/nLlVx4U01IgcZdv1zohQzp1qiQo=;
+        b=c1Y+fPdGQFjyNXoqenKRqH6WLwJLrlDo4evIE4xyNwCdw2+o63rqhFNw2p7/pDvih3
+         NHjnyOhjGzFxKf3eAZ0xjcxVmLp2R4UC5o9X0oxnGjZE9GBwxvCKbWQarSY4v+UFKkbw
+         VRYfS4Shnntzs+0MzKYNDrCw6DAZ7Ily2aCLqKM2gIin0ladn74eRBdqeRi6coI/FxH9
+         N2svWBZThmMlp9TR8ZpCCG6IK5zb2kP3sX/Tsa0B4ZyIcnSlrC/YTSoxvk71HHGme/AD
+         VD1Sexz2Q+SSR8jovAihUdBqphGmPj2ZgS3Bg0jccn7sfhgP/3Eku8tDcN4HOU3fM1Hh
+         PJFA==
+X-Gm-Message-State: AB4q+uEgBFmrW6Lme6naYzmDYn7MMCBRrvawJHkd/S9R9PkdXyahAuPN
+	6f9Wq/w5foho31AcrJFCvjXs3Jd+EwgXRw6E63FkuGLWP6TwDiu04fGoDavQfyDdn8KtEg==
+X-Gm-Gg: AZFdTZfKWTcewRgj7WAs0T92NBXz/XaXUGQt2jIKRcCXbSYPtUj/Q/qMxuQEd++wt3B
+	TI5KdxJ7jKVfgLyNdkuvTTkx/iJStEvlnjsmdyayfsNt24X/1v3p+tPzvtiQAuABiBbfM/+qsXE
+	DCX0HXkT89qbEhonMIfeh5WXLIz4q0u8RibJN7dPAmbgJlV2WzMGILVIxmpGyj9xr4kIRE1xAvu
+	3LL9PHOOIHHCuNfW3Lkqa0mfgOUolLP8KXv+CqVSajs88nSSlIFwxIpc71cAv+rEAJvmvHnekYu
+	bfwVjua2B/GvJh+SttOPrOczhYDAoK9AWdT0VBsweACe6eIAXL2IZAfww1hHkAf+asM/wuNTmHn
+	K0ZKfnAiyi1mGbbVPkNtOePxaTDekbFjQEolCEk/JmDqO1Z4QuavKPZseRB1m6AYcJi2uEM63oA
+	di+lw4r3Y1anFBC0NykR6mkF/XBMgzYH8hpclDWERIH7d2NPLvo4PwaM3PnT/sd/XCpvZh4hWRZ
+	oBvUoMijnxQ2wXL5rJRsRnxPezvNT6+Z70Lkpz2K5oheFgZohuujK8tNe+40QBYqXwxHrUbmZZy
+	83GJACG+lTU5e02YnUcdtPLJZI6pq6RLdcy98JVZOtDOUA==
+X-Received: by 2002:a5d:5c05:0:b0:49d:78ad:a2ec with SMTP id ffacd0b85a97d-4d1e8612008mr29653391f8f.25.1796726143542;
+        Tue, 08 Dec 2026 02:35:43 -0800 (PST)
 Received: from dev1.kernelcare.com ([2a01:4f8:172:1c85::2])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0c9sm28994317f8f.28.2026.12.08.02.35.41
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0c9sm28994317f8f.28.2026.12.08.02.35.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 02:35:41 -0800 (PST)
+        Tue, 08 Dec 2026 02:35:43 -0800 (PST)
 From: Andrey Misiurov <andrey.misyrov@gmail.com>
 To: stable@vger.kernel.org
 Cc: gregkh@linuxfoundation.org,
@@ -82,9 +82,9 @@ Cc: gregkh@linuxfoundation.org,
 	dmitry.torokhov@gmail.com,
 	linux-input@vger.kernel.org,
 	Andrey Misiurov <andrey.misyrov@gmail.com>
-Subject: [PATCH 6.6.y] Input: elan_i2c - release firmware on the too-small error path
-Date: Tue,  8 Dec 2026 11:35:25 +0100
-Message-ID: <20261208103526.781787-4-andrey.misyrov@gmail.com>
+Subject: [PATCH 6.12.y] Input: elan_i2c - release firmware on the too-small error path
+Date: Tue,  8 Dec 2026 11:35:26 +0100
+Message-ID: <20261208103526.781787-5-andrey.misyrov@gmail.com>
 X-Mailer: git-send-email 2.43.7
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -97,11 +97,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The 6.6.y backport of upstream 76b0d0baa9ae, commit 48b0aa9c08a3
+The 6.12.y backport of upstream 76b0d0baa9ae, commit 3b37190ad3de
 ("Input: elan_i2c - validate firmware size before use"), returns
 -EBADF when the firmware file is too small. Upstream that is fine: fw
 is declared with __free(firmware), so it is released on every exit.
-On 6.6.y fw is a plain pointer, released only at out_release_fw, so
+On 6.12.y fw is a plain pointer, released only at out_release_fw, so
 each write to update_fw with a too-small firmware file leaks the
 struct firmware and its data buffer:
 
@@ -121,7 +121,7 @@ struct firmware and its data buffer:
 Go to out_release_fw, like the other error paths after
 request_firmware().
 
-Fixes: 48b0aa9c08a3 ("Input: elan_i2c - validate firmware size before use")
+Fixes: 3b37190ad3de ("Input: elan_i2c - validate firmware size before use")
 Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
 ---
 Stable-only: mainline and 6.18.y+ use __free(firmware) and are not
