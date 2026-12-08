@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746047;
-	b=NI6cLhriJlA4ItOjU6YQ94TSx6qAK1FaaYDK7IDXoBpdbzw27AywXaU/rBF3FRhfvLh0
-	 sqcWknQTn/ZZG+M3zzX4JE6hpngHiWtpBWOr7xvQbuvvuEQAQRSYdZVZKmpv9MTPG9GMa
-	 chbOZ9y1GVBZ2nv9ZOvM6Yz3o6ikZHfEXltD2dzmeo5US8P1LCO2Bnakn10RedGo36bj5
-	 2RvfKwha9JgbB1xWPnkaRtzCwQ2B0Bc4LOjKwS4CAkpDzWdb7wOqxT9V10ShYrZeapZvt
-	 ZLM1m7afEOq+qraEv1mKar4dB4LmlUt/cG9vF/Se7pd376P4uY9bxx2LDTJkOVbO45w==
+	t=1796746106;
+	b=d6fGGUOYE+RSOnnXlgib6dm/ypRz+1PFjFezVh4OPS8mUmsPywbnhPHQleO3UzTx/t4Q
+	 XLL/Vqka7cfnBR6F8Jd2HL5eMecGfA6Kmk+lFd2caKu533D4HM22XdRhP+Ux3SwiVgfug
+	 XDzb3JFMk/vrJimkyoNHvv2s/W06V06Z0dIicsazce467Q3+WjfAR7hMd4vbU4U0IGcZO
+	 be4CfVNYWO4a07KJGR6MoxcxjT4Teu10rrZbxExPrvNKKPdsHflKQHzr9tWCcZAEhg9jU
+	 9Oue4BwSM9EQOOI9zoCNtVO8FTODZYHUAcqRDkyxGKECQLOSdbR4mnKkLPrZ5uN8Lpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746047;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RQKksPk7otU7sh2Okxo3YDdet7hU1yw+8QQ9WKEgt/8=;
-	b=hT9ncrvdTBqVCNZ/FHcRM8SQnfI35wYMY7p1TKlMmHdhANuB72FSmPql+tcMjqdKYIGe
-	 fACuFd4ryZUN5fQfObx8VhwxUIg5nfc/R43u0fC4WBnfRzR5MOw19HvK8q/WOISLnuqMN
-	 VBRu4qA6wa6f4tb7l/BqidOXZ/gCqHd8zVqFf8ScuwWAAtxbXTsMZKf25/sDa1YfqpVrI
-	 Ls9qDs4MsSIF4Fp7SmUZbM9y2nlbGUrih7YK4CGBl7CNMO1+g9ALe5JeI0jPi0u2e/NAx
-	 dezrcuZuu+4pTyhXKApiHODEWwCvUf8fALyxAq7Kn5bgkhy/rGfs+WO6rtDJh2QdpoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746106;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EdqfZHS9HrC0+Ubj3gY+BcHQmSKz96cblgc/vHef+0o=;
+	b=C9ZRTBT7lPcIquhHqK4dA7qkXyhCCbTJyhVjjfdfAU8upkRimjXcV7tE0zPWut1kQti1
+	 tyH2kcffnNMIYG3C9x3+n1J+xsqgHJhFzViKkoyepSV+EL+9VJCKa57jnpmXtJibPtpK5
+	 Rezk4EvQERU1gKhiBAgsj78cU47R7Z69SVsKznfG1vSUzuzZuASjIGa0yopZod5394Uzq
+	 S0t6BK3dOkGYJSBU6ZmnqlAUNdmCT11n7Zd4FSC41trofsjw7SBxnf21XLxxfPlJ0dJMN
+	 k7mfzAA+a/fMni0BaBOo7fG+daCulC2swJeAZFMdueo08lkdRTzLdvXWGcobIwbyx6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOpZ7510;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8Eo1CKu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA5BF606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:07:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 13CEB606A33B;
+	Tue,  8 Dec 2026 16:08:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOpZ7510
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B90DF1F0092B;
-	Tue,  8 Dec 2026 16:07:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8Eo1CKu
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C5EED1F0092B;
+	Tue,  8 Dec 2026 16:08:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796746047;
-	bh=RQKksPk7otU7sh2Okxo3YDdet7hU1yw+8QQ9WKEgt/8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aOpZ75101UIHh7UnsZeRoUnRREGX6NhpscltzVcDRbXR2UtEJb6Lf6fls3L0p7KPk
-	 nOiaxWhv7pAu1C6AwvN1yVI429jc+NlgUdKSBTiP5mVl/MFcBJHrB9VfZ2nCdT/BSL
-	 I9qT+MDe+oMsTP8sIYyriYUwSkvvdO7ePgz05JNz/lZCvbNCWZVzpSR36nxLIFftIB
-	 KU9wyQlwMFaJQ9Fu5TqkH38MhTGRkjtmj2faN5tU+zqPEdnGWuBJ4L1RQRpjvqRLFe
-	 Bge15WNCC7OMEWTq4EUSPH2omxqAeuFERlS5JTI7+fSoJxksyNk1ZdtbxfSEyZpeZV
-	 c+Ktf3hnU7PKA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Willem de Bruijn <willemb@google.com>,
-	Hassan Sultan <hassansultan@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] net: gso: fall back to skb_segment when fraglist cannot satisfy checksum
-Date: Tue,  8 Dec 2026 11:07:25 -0500
-Message-ID: <20261208160701.2749414-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120700-hacked-flaccid-311d@gregkh>
-References: <2026120700-hacked-flaccid-311d@gregkh>
+	s=k20260515; t=1796746105;
+	bh=EdqfZHS9HrC0+Ubj3gY+BcHQmSKz96cblgc/vHef+0o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=j8Eo1CKuZ6AIvKG118bDS72V8nSQGZknhvP7OMRJsui2q9/H7sWjID/xT2VfMzyg+
+	 zjHSXklSikO/qtHdM/asnfC7io+1O+JeXyHoEuHKlqXEgsC4OM5d1t1V3Nq0tWCsvC
+	 VtVsiyN6JN8PQ6qQPNUbhNoXUNhVUw2uQWZln53Up2mY9ZcvXdBCRa3G6cQALcIiUZ
+	 Qrz1rjFmUIgJUVN6vqcyWuEjCAWHtv7OnHS2CKYVKb2BOC9h74QOkfk52xECvF3piF
+	 syzbS7f6EWTA1eYc8OJ3xDv1OBd75f+rVzfJij7vWjBuFnIdPxcU9TBuM4y0wXmB3U
+	 vMf3qKOA3mNBw==
+Date: Tue, 8 Dec 2026 17:08:21 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Linus Walleij <linusw@kernel.org>, Benson Leung <bleung@chromium.org>, 
+	Guenter Roeck <groeck@chromium.org>, Stephen Boyd <swboyd@chromium.org>, 
+	patches@opensource.cirrus.com, linux-gpio@vger.kernel.org, chrome-platform@lists.linux.dev, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH 0/6] gpio: fix firmware node reference count underflows
+Message-ID: <mtepo67ahddt66uypt6wbqxxsrfysnij72yqot3n4dcc7xpgnl@bklyl2fzo32r>
+References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
+ <axFcB-FEomsVgqOe@ashevche-desk.local>
+ <76b37401fb46d112333b5490740b6dd1@gmail.com>
+ <axKJp_fpNEW4ij9G@ashevche-desk.local>
+ <amlntvtunhlr72l7j54u757p5pwmwa5fr3axgtfoh5xyzhw34s@kk4mxv4rosy6>
+ <axgq02IlktwgpCXJ@ashevche-desk.local>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,156 +64,49 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axgq02IlktwgpCXJ@ashevche-desk.local>
 
-From: Willem de Bruijn <willemb@google.com>
+On Tue, Dec 08, 2026 at 06:05:39PM +0200, Andy Shevchenko wrote:
+> On Tue, Dec 08, 2026 at 03:42:22PM +0100, Bartosz Golaszewski wrote:
+> > On Fri, Dec 04, 2026 at 11:36:39AM +0200, Andy Shevchenko wrote:
+> > > On Thu, Dec 03, 2026 at 11:58:10AM -0800, Dmitry Torokhov wrote:
+> > > > On Thu, Dec 03, 2026 at 02:09:43PM +0200, Andy Shevchenko wrote:
+> > > > > On Wed, Dec 02, 2026 at 10:45:45PM -0800, Dmitry Torokhov wrote:
+> 
+> ...
+> 
+> > > > > > Commit 6dbe6c07f94f replaced gpio_chip.of_node one week before
+> > > > > > gpio_chip.fwnode was added in commit 990f6756bb64, making
+> > > > > > gpio_chip.fwnode the direct mechanism for passing a firmware node to
+> > > > > > gpiolib. Leaving the platform device's of_node unset also keeps its
+> > > > > > uevent MODALIAS as platform:<name> and avoids pinctrl_bind_pins()
+> > > > > > conflicts on rebind.
+> > > > >
+> > > > > I'm not sure how it's possible. If you look at the Git history you can
+> > > > > see that 990f6756bb64 was the first one followed by 6dbe6c07f94f.
+> > > > 
+> > > > I compared author dates instead of commit dates. When you wrote
+> > > > 6dbe6c07f94f on Dec 6, Bart had not written 990f6756bb64 yet (Dec 13),
+> > > > even though he applied his first on Dec 17, so the timeline still makes
+> > > > sense.
+> > > 
+> > > It's not true. The "gpiolib: allow to specify the firmware node in struct
+> > > gpio_chip" comes from v11 (sic!) of the series, which was started some time
+> > > before my change. I think the verb 'written' is misused here. The date of
+> > > the commit does not give a comprehensive information.
+> > > 
+> > > Whatever, this is cover letter and I don't think Bart uses `b4 shazam -M`,
+> > > otherwise the paragraph in question should be dropped or rephrased.
+> > 
+> > Why would I use -M with b4 shazam in most cases??
+> 
+> Where did I say "most cases"? I said that *if* you use `b4 shazam -M` (or -H)
+> then the cover letter become a merge commit message where the paragraph in
+> question has not to be present.
+>
 
-[ Upstream commit ab5b219a7340b0083fca4ea4d55409d126512856 ]
+Ok, anyway: I don't do merges with b4.
 
-skb_segment_list() keeps the original headers and checksum state of the
-frag_list members. It ignores the checksum features and does not set up
-the SKB_GSO_CB() checksum state. This breaks:
-
-1. Outer tunnel checksums. __skb_udp_tunnel_segment() and
-   gre_gso_segment() compute these with gso_make_checksum(), which
-   reads stale SKB_GSO_CB() state, and needs an inner payload sum that
-   skb_segment_list() does not compute.
-
-2. CHECKSUM_PARTIAL packets, e.g., from veth or tun, sent to a device
-   without checksum offload. Unlike skb_segment(), skb_segment_list()
-   does not resolve these.
-
-Extend the existing fallback to skb_segment() for modified geometry and
-SKB_GSO_DODGY, from
-commit 17bd3bd82f9f ("net: gso: fix tcp fraglist segmentation after pull
-from frag_list"), to when:
-
-- skb_tnl_header_len() is non-zero: UDP, GRE and MPLS tunnels (case 1).
-- the features cannot checksum a CHECKSUM_PARTIAL packet (case 2).
-- skb->encapsulation is set: encapsulations not seen by
-  skb_tnl_header_len(). For example, ESP with xfrm offload in transport
-  mode, as skb_segment_list() does not copy the ESP header and IV to
-  the frag_list members. IPIP and SIT are excluded too, for simplicity.
-
-Share this test between TCP and UDP in skb_gso_fraglist_ok().
-
-This moves some correctly handled tunnel traffic to the slower
-skb_segment(). Fraglist GRO is off by default.
-
-Discovered through analysis by an LLM. Reproduced on an unmodified
-kernel and verified with LLM-generated reproducers in virtme-ng.
-
-Fixes: 9fd1ff5d2ac7 ("udp: Support UDP fraglist GRO/GSO.")
-Fixes: bee88cd5bd83 ("net: add support for segmenting TCP fraglist GSO packets")
-Cc: stable@vger.kernel.org
-Reported-by: Hassan Sultan <hassansultan@google.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261120044733.222627-3-willemdebruijn.kernel@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Placed skb_gso_fraglist_ok() next to can_checksum_protocol() because the dedicated GSO header is absent. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- include/linux/netdevice.h | 32 ++++++++++++++++++++++++++++++++
- net/ipv4/tcp_offload.c    |  5 ++---
- net/ipv4/udp_offload.c    |  5 +++--
- net/ipv6/tcpv6_offload.c  |  5 ++---
- 4 files changed, 39 insertions(+), 8 deletions(-)
-
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 5ef240eec4458..4c615043a5570 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -4871,6 +4871,38 @@ static inline bool can_checksum_protocol(netdev_features_t features,
- 	}
- }
- 
-+/**
-+ * skb_gso_fraglist_ok - test whether skb_segment_list() can segment an skb
-+ * @skb: SKB_GSO_FRAGLIST skb to segment
-+ * @features: features for the output path
-+ * @hdrlen: transport header length
-+ * @proto: network protocol, for checksum offload
-+ *
-+ * Return: false if the skb must be passed to the more general skb_segment().
-+ */
-+static inline bool skb_gso_fraglist_ok(const struct sk_buff *skb,
-+				       netdev_features_t features,
-+				       unsigned int hdrlen, __be16 proto)
-+{
-+	/* Geometry modified, e.g., by a pull from frag_list */
-+	if (skb_pagelen(skb) - hdrlen != skb_shinfo(skb)->gso_size)
-+		return false;
-+
-+	if (skb_shinfo(skb)->gso_type & SKB_GSO_DODGY)
-+		return false;
-+
-+	/* Tunnel headers and outer checksums are not rebuilt */
-+	if (skb->encapsulation || skb_tnl_header_len(skb))
-+		return false;
-+
-+	/* Checksums are not resolved in software */
-+	if (skb->ip_summed == CHECKSUM_PARTIAL &&
-+	    !can_checksum_protocol(features, proto))
-+		return false;
-+
-+	return true;
-+}
-+
- #ifdef CONFIG_BUG
- void netdev_rx_csum_fault(struct net_device *dev, struct sk_buff *skb);
- #else
-diff --git a/net/ipv4/tcp_offload.c b/net/ipv4/tcp_offload.c
-index f21a35019ae45..bb5d1e298ef4a 100644
---- a/net/ipv4/tcp_offload.c
-+++ b/net/ipv4/tcp_offload.c
-@@ -104,11 +104,10 @@ static struct sk_buff *tcp4_gso_segment(struct sk_buff *skb,
- 		return ERR_PTR(-EINVAL);
- 
- 	if (skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST) {
--		struct tcphdr *th = tcp_hdr(skb);
- 		int err;
- 
--		if ((skb_pagelen(skb) - th->doff * 4 == skb_shinfo(skb)->gso_size) &&
--		    !(skb_shinfo(skb)->gso_type & SKB_GSO_DODGY))
-+		if (skb_gso_fraglist_ok(skb, features, tcp_hdrlen(skb),
-+					htons(ETH_P_IP)))
- 			return __tcp4_gso_segment_list(skb, features);
- 
- 		err = skb_cow_head(skb, 0);
-diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-index 0197156ca406e..5d603ca808c67 100644
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -357,8 +357,9 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 		 * the frag_list skbs still have the IP family we segment for,
- 		 * as their network headers are not rebuilt.
- 		 */
--		if ((skb_pagelen(gso_skb) - sizeof(*uh) == skb_shinfo(gso_skb)->gso_size) &&
--		    !(skb_shinfo(gso_skb)->gso_type & SKB_GSO_DODGY) &&
-+		if (skb_gso_fraglist_ok(gso_skb, features, sizeof(*uh),
-+					is_ipv6 ? htons(ETH_P_IPV6) :
-+						  htons(ETH_P_IP)) &&
- 		    ip_hdr(skb_shinfo(gso_skb)->frag_list)->version == (is_ipv6 ? 6 : 4))
- 			return __udp_gso_segment_list(gso_skb, features, is_ipv6);
- 
-diff --git a/net/ipv6/tcpv6_offload.c b/net/ipv6/tcpv6_offload.c
-index e47880625bde6..feaad80382744 100644
---- a/net/ipv6/tcpv6_offload.c
-+++ b/net/ipv6/tcpv6_offload.c
-@@ -106,11 +106,10 @@ static struct sk_buff *tcp6_gso_segment(struct sk_buff *skb,
- 		return ERR_PTR(-EINVAL);
- 
- 	if (skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST) {
--		struct tcphdr *th = tcp_hdr(skb);
- 		int err;
- 
--		if ((skb_pagelen(skb) - th->doff * 4 == skb_shinfo(skb)->gso_size) &&
--		    !(skb_shinfo(skb)->gso_type & SKB_GSO_DODGY))
-+		if (skb_gso_fraglist_ok(skb, features, tcp_hdrlen(skb),
-+					htons(ETH_P_IPV6)))
- 			return __tcp6_gso_segment_list(skb, features);
- 
- 		err = skb_cow_head(skb, 0);
--- 
-2.53.0
-
+Bart
