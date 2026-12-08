@@ -1,75 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694510;
-	b=0mGYPABg1rwHAXX2MlxBCL0u63RaIbsU5XJbxFlmnECUQ4udtB2k0bewByh9ftHT2Z1h
-	 cDwv8LeCS/9YNgLhNnktxGSBxDkzQBtT0TvIUXJi0YTdThCP033KsRT2thhTiik7PeHv7
-	 Ud+T2KtVFK06qVClm39EHtMTL0B58x451R/C7JYQcisxqZt6l9XBNnysfnGkcmmfXjlh0
-	 Ru+ykUNXgeEYeGHaZeRSnNzOdpK/ZcYdVWftyhspqne38qFAT4vJggLc3a2SkT7+WEKHF
-	 klbXyAhxqcy55IppumCQ1JPlpPtDZGoNxjUdQk0DPoW3k2FosEW2P3ZC/mHZSGJze3w==
+	t=1796694544;
+	b=XPSZeLTDy/hdErLXjubNa6bdhcM05TTAaqxXZ5FOUICRHsQqc6mbXL18UHwhZoTVB5ve
+	 dcHaamb6DCctsasZ3LuETnKPU/IxRsFOID4jVn4cF2TyG/qONeKSQfOiQ650uo/gcz63t
+	 TnXTSaXQxxpDE2XHfg8yZ7TNftdpNiAnRIJYRhYbBgKHF1LC7ru1iDu/UJ1vOlsctWHY9
+	 5FNxzh+RhvuyrWEoTfxQwOW8ZFcCUmUqaOo1PwknY3uY2UuOq/2Ap/xc3N14V70M0+0VS
+	 WJwkhq5/yxCScOxR1hHkmK8IBLYrh0GypjO14bm6wD2QU/bIt92orqi3/WHhlXipBWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694510;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZPkLJ16LxN7YrO0Zx0BxAYru2Mf5xwRHwAxZNj9Jvk0=;
-	b=3qnRh4SWaxODvdzL9vhbb8/P9VHC1cGtDSH4ONOMo3l16yO4Kq7jLKiOE3pQ3I6aHKhb
-	 DuLHY5Toau+wj5uLpd6rsxh4BZmKERn49YNIHixwFBvivEcYYxVqnfvkHd7zYYi3VEEZr
-	 ++cLSjMotn0i0ioVmoOX6jLk7phz6diGjkpVjZcNNPQFtRcxHwl4HBl7jBPFnTarfeFxl
-	 MwZj+b2nlmbW68IiyhsKWAQe0jIZ2QpMR6BTg469Cbf7gIkdCNGU0kxJ0xgO7cGhJpy3D
-	 ckd7/qnjLLtstoTDehPoKQlx5Kw6byZkodp+YHqu7qVWPgOIGIl0AIDFNqf2CebxwxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796694544;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=FUrvd67B70NFP8/+7Qb1CIO2G2YfFIq5W8HqUprb1+Y=;
+	b=bP/LRj/vVT3RHM9WvgDpFAjrGXf2ZuTQm1XNmbtnrxBcGcwoXxu+PThpHK0YA/fj98gB
+	 zDiMQemX58lZ0OGuzTbabRPPVFg0vfzNyO92vQ3sBhtve9Ro6ZYCCihykFJZm1zEWGJgz
+	 HJoZe77vkbzkB1rtUCcrEnI/QjK4vq/tTtswX1XHxc9MHWLImI5StoPgozQQzAjPCgaFt
+	 laXOhIV6+Qaftuy0dvMJh98P5Rl9eYP8/9xVEPQ4f1xThZD0OY6vsKgFs9S5s/n+sXPe9
+	 xltSy/8wEOjXXU7eELkzaZJnIYoSF/nVtWFeQ1zdK/ZysG54qM/Sa+j+REDP0CrRPcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OPX1gt2h;
-	arc=none smtp.remote-ip=95.215.58.144
-Received: from mta1.migadu.com (out-144.mta1.migadu.com [95.215.58.144])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=k62XiwzY;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1881606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:48:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1881606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E68A606A32F;
+	Tue,  8 Dec 2026 01:49:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E68A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OPX1gt2h
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=YuBl3l2VghgVR/7m6nvHlAxeEPLw6RKMp6q0vGD8PI4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796694507; v=1; x=1797299307;
- b=OPX1gt2hP3Jj18PwkFgH1KRnI1Dq2GzjDZe5cl77M20V3SPZ56dvCtTBYntKAfyWoBacJAlT
- MTCc7jCjV8sUGXaew/jHVVMvBLGTd2D963etQ2ogZz9iaw7rUDq65kQNgYYKMZDqSYF9GLWQTxH
- I072/QVCF2uR01ufZ9hHOs6U=
-X-Envelope-To: stable@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 13a860e8c8c7d186;
-	Tue, 08 Dec 2026 01:48:27 +0000
-X-Mizu-Trace-ID: 13a860e8c8c7d186
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 8 Dec 2026 09:48:15 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Harry Yoo <harry@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	David Hildenbrand <david@kernel.org>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=k62XiwzY
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796694540; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=FUrvd67B70NFP8/+7Qb1CIO2G2YfFIq5W8HqUprb1+Y=;
+	b=k62XiwzYtRU6ikSWdbujrytomIAeL5HPBsjPdbUQuWIfOHXY5c7/0Yk0ETkYb5gp20cEtG+4fRH3rm/mC4LR3Ts7cE/OqT/Hf5ZDKL1+FG3XkYDkWobNHYKuYfifCzt7xHHDd68TZzShVKu0JhByqpud8Y0thkiZkC48icyuHL4=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=42;SR=0;TI=SMTPD_---0XGe-0Kn_1796694535;
+Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGe-0Kn_1796694535 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 08 Dec 2026 09:48:57 +0800
+Date: Tue, 8 Dec 2026 09:48:55 +0800
+From: YinFengwei <fengwei_yin@linux.alibaba.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>,
 	"Liam R. Howlett" <liam@infradead.org>,
 	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	Cenk Yilmaz <cenk@deepfinresearch.com>,
+	Zhang Peng <zippermonkey@icloud.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Gregory Price <gourry@gourry.net>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Alistair Popple <apopple@nvidia.com>, Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>, Mel Gorman <mgorman@suse.de>,
+	Sasha Levin <sasha.levin@oracle.com>,
+	Ingo Molnar <mingo@kernel.org>, Peter Xu <peterx@redhat.com>,
+	Hugh Dickins <hughd@google.com>,
+	Axel Rasmussen <axelrasmussen@google.com>,
 	Johannes Weiner <hannes@cmpxchg.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com,
-	linux-mm@kvack.org, cgroups@vger.kernel.org, stable@vger.kernel.org,
-	Chris Down <chris@chrisdown.name>
-Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
- reparenting for all zones
-Message-ID: <axdh31IhAVHrPvkS@fedora>
-References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
- <axctWWujs0DKWQF4@thinkstation>
+	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Thomas Gleixner <tglx@kernel.org>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] mm/rmap: don't defer TLB flushes when unmapping
+ lazyfree folios
+Message-ID: <axdiBzPmIHfhV2bb@U-V2QX163P-2032.local>
+References: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
+ <20261201-file_folio_flush-v2-1-994d587aec8e@kernel.org>
+ <axYoKCwjbuCTFRfP@U-V2QX163P-2032.local>
+ <9a405012-8bd5-40b8-9c89-db0d2decaf5f@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,137 +95,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axctWWujs0DKWQF4@thinkstation>
+In-Reply-To: <9a405012-8bd5-40b8-9c89-db0d2decaf5f@kernel.org>
 
-On 12/07/26 at 10:12pm, Harry Yoo wrote:
-> On Mon, Dec 07, 2026 at 09:07:25PM +0000, Harry Yoo (Meta) wrote:
-> > When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
-> > updates after memcg reparenting") made the MGLRU page table walker apply
-> > its deltas to the first non-dying memcg to make sure they are not lost
-> > on a child memcg whose memory might have been reparented already.
+On Mon, Dec 07, 2026 at 10:11:45AM +0100, David Hildenbrand (Arm) wrote:
+> On 12/7/26 04:29, YinFengwei wrote:
+> > On Tue, Dec 01, 2026 at 05:25:05PM +0100, David Hildenbrand (Arm) wrote:
+> >> When reclaim discards a lazyfree folio, it clears the PTE but delays the
+> >> TLB flush. Until flushed, mapping a new folio into the now-none PTE
+> >> can leave some CPUs still reading from the old folio while others
+> >> already write to the new folio.
+> >>
+> >> This is hard to trigger in practice and would mostly look like a weird
+> >> use-after-free bug in an allocator that uses MADV_FREE, but it can be
+> >> reproduced reliably with three threads pinned to different CPUs:
+> >>
+> >> (1) Thread A populates the pages, MADV_FREE's them and then
+> >>     MADV_PAGEOUT's them.
+> >> (2) Thread B reads all pages to keep TLB entries cached and verifies the
+> >>     content of pages published by thread C.
+> >> (3) Thread C waits until mincore() indicates that a page is no longer
+> >>     present, writes a new value to it, and publishes it to thread B.
+> >>
+> >> Thread B can then read the old value after the new folio was mapped and
+> >> the content updated.
+> >>
+> >> One way to handle it would be adding conditional flushes to
+> >> do_anonymous_page(), migrate_vma_insert_page(), UFFDIO_COPY and
+> >> UFFDIO_MOVE ... essentially anywhere we install new anonymous folios,
+> >> which would mean that these places flush quite frequently on concurrent
+> >> reclaim.
+> >>
+> >> To perform targeted flushes, we'd have to keep some PTE markers behind,
+> >> which is also rather nasty and not an easy fix.
+> >>
+> >> So let's not defer the TLB flush for lazyfree folios, which includes
+> >> folios in VM_DROPPABLE mappings.
+> >>
+> >> To avoid flushing if the folio was redirtied or has additional
+> >> references, perform all non-deferred TLB flushes only once we know that
+> >> we won't restore the PTEs, right before removing the rmap.
+> >>
+> >> The downside is that we no longer batch TLB flushes when discarding
+> >> lazyfree folios, which harms performance, but is the right thing to do
+> >> for now.
+> >>
+> >> Fixes: 854e9ed09ded ("mm: support madvise(MADV_FREE)")
+> >> Cc: stable@vger.kernel.org
+> >> Acked-by: Zi Yan <ziy@nvidia.com>
+> >> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> >> ---
+> >>  mm/rmap.c | 14 ++++++++++++--
+> >>  1 file changed, 12 insertions(+), 2 deletions(-)
+> >>
+> >> diff --git a/mm/rmap.c b/mm/rmap.c
+> >> index 038435994b99a..7459722d22d9f 100644
+> >> --- a/mm/rmap.c
+> >> +++ b/mm/rmap.c
+> >> @@ -2218,6 +2218,7 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+> >>  	struct mmu_notifier_range range;
+> >>  	enum ttu_flags flags = (enum ttu_flags)(long)arg;
+> >>  	unsigned long nr_pages = 1, end_addr;
+> >> +	bool flush;
+> >>  	unsigned long pfn;
+> >>  	int ptes = 0;
+> >>  
+> >> @@ -2243,6 +2244,7 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+> >>  
+> >>  	while (page_vma_mapped_walk(&pvmw)) {
+> >>  		nr_pages = 1;
+> >> +		flush = false;
+> >>  
+> >>  		/*
+> >>  		 * If the folio is in an mlock()d vma, we must not swap it out.
+> >> @@ -2329,11 +2331,17 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+> >>  			 * architecture must guarantee that a clear->dirty
+> >>  			 * transition on a cached TLB entry is written through
+> >>  			 * and traps if the PTE is unmapped.
+> >> +			 *
+> >> +			 * If we don't defer the flush, we flush only once we
+> >> +			 * know that we won't restore the PTEs below. We never
+> >> +			 * defer the flush for lazyfree folios: if we discard
+> >> +			 * them, the PTE will be none, and a page fault could
+> >> +			 * map a new folio while stale TLB entries still exist.
+> >>  			 */
+> >> -			if (should_defer_flush(mm, flags))
+> >> +			if (!folio_test_lazyfree(folio) && should_defer_flush(mm, flags))
+> >>  				set_tlb_ubc_flush_pending(mm, pteval, address, end_addr);
+> >>  			else
+> >> -				flush_tlb_range(vma, address, end_addr);
+> >> +				flush = true;
+> >>  			if (pte_dirty(pteval))
+> >>  				folio_mark_dirty(folio);
+> > Dumb question:
+> > For the arch which doesn't support ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH, coud
+> > we delay tlb flush after the pte_dirty() check?
 > > 
-> > This implies that the parent of a dying memcg may have inconsistent
-> > lrugen->nr_pages[] until the child is reparented. The deltas are applied
-> > to the parent first, and then the child's folios and nr_pages[] are
-> > moved to the parent at memcg offlining, so the stats become consistent
-> > again.
-> > 
-> > However, if either 1) MGLRU is turned off or 2) all memory of a zone is
-> > offlined while the child memcg waits for offlining with its deltas
-> > already applied to the parent, nr_pages[] stay inconsistent and will
-> > never recover. This also leads to inconsistent Active/Inactive LRU stats.
-> > 
-> > This shows up as a warning in lru_gen_exit_memcg() when freeing the
-> > child (it triggers even when MGLRU is off) due to a non-zero value
-> > in lrugen->nr_pages[]:
-> > 
-> >   WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
-> >   Workqueue: cgroup_free css_free_rwork_fn
-> >   RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
-> >   Call Trace:
-> >    <TASK>
-> >    mem_cgroup_css_free+0xc0/0x190
-> >    css_free_rwork_fn+0x121/0xfa0
-> >    process_one_work+0x98b/0x18b0
-> >    worker_thread+0x4e6/0xdb0
-> >    kthread+0x314/0x3f0
-> >    ret_from_fork+0x5dc/0x770
-> > 
-> > Split __lru_gen_reparent_memcg() into __lru_gen_reparent_folios() and
-> > __lru_gen_reparent_size(), and add lru_gen_reparent_size() to move only
-> > the sizes. Move nr_pages[] during reparenting even when MGLRU is turned
-> > off at runtime.
-> > 
-> > As pointed out by Sashiko [1], walk all zones (not just managed ones)
-> > during reparenting. This means __lru_gen_reparent_folios() will now go
-> > through all zones, but the reparenting path should not be frequent
-> > enough for that to matter in practice.
-> > 
-> > Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
-> > Cc: stable@vger.kernel.org
-> > Link: https://lore.kernel.org/linux-mm/sashiko-outbox-253315@kernel.org [1]
-> > Reviewed-by: Chris Down <chris@chrisdown.name>
-> > Tested-by: Chris Down <chris@chrisdown.name>
-> > Acked-by: Kairui Song <kasong@tencent.com>
-> > Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> > ---
-> > This was found while testing Kairui's MGLRU-FG v8 series. The series did
-> > not introduce the problem but patch 7 made it much easier to reproduce
-> > the problem as it exposes a new path (folio_mark_accessed()) to the race.
-> > ---
-> >
-> > Changes in v2:
-> > - Skip gens with zero nr_pages in __lru_gen_reparent_size() (Qi Zheng)
-> > - Walk all zones instead of managed ones only when moving nr_pages[] (Sashiko)
-> >   - I was able to reproduce the issue (quite artificially by inserting
-> >     delays) without disabling MGLRU and confirmed it's fixed by this patch.
-> > - Collect tags (Chris Down, Kairui Song)
-> > - Link to v1: https://patch.msgid.link/20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org
+> > My understanding is that the ditry state of folio could be lost if other CPU
+> > ditry the clean folio through stale TLB entry after the pte_ditry() check but
+> > before the TLB flush.
 > 
-> Now Sashiko looks happy, good.
+> Note that pte_dirty() operates on the pteval we already obtained through
+> get_and_clear_ptes().
 > 
-> I'm bit less happy because I feel like I'm overcomplicating the fix to
-> optimize things prematurely.
+> So the order doesn't matter.
+> 
+> The important part is that get_and_clear_ptes() makes sure that that dirty bit
+> cannot get lost and that we flush before folio_remove_rmap_ptes() while holding
+> the PTL.
+Yes. Before folio_remove_rmap_ptes with PTL is key. Thanks a lot for
+detail explaination.
 
-After fighting with Sashiko for a while, I personally feel that we should
-not follow Sashiko's threats and suggestions completely. We need to find a
-balance between maintainability, readability, and closing every gap to make
-the code bulletproof in theory. Sometimes, when a scenario is very unlikely
-to happen in practice but closing it would greatly increase code complexity,
-we should have the courage to say no to Sashiko. Personal opinion.
+Regards
+Yin, Fengwei
 
 > 
-> This should do the job.
-> Or did I finally lose my mind?
-> 
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> index ec5acc3f8303..5f067a8e7e42 100644
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-> @@ -313,6 +313,8 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
->  			lru_gen_reparent_memcg(memcg, parent, nid);
->  		} else {
->  			lru_reparent_memcg(memcg, parent, nid);
-> +			/* MGLRU may have left nr_pages[] behind */
-> +			lru_gen_reparent_memcg(memcg, parent, nid);
->  		}
->  
->  		objcg = __memcg_reparent_objcgs(memcg, parent, nid);
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index a44cdbb30569..26f05db685c9 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -4772,13 +4772,18 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
->  
->  	for (gen = 0; gen < MAX_NR_GENS; gen++) {
->  		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
-> -		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
-> -		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
-> +		int child_lru_active, parent_lru_active;
->  
->  		/* Assuming that child pages are colder than parent pages */
->  		list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
->  				      &parent_lrugen->folios[gen][type][zone]);
->  
-> +		if (!nr_pages)
-> +			continue;
-> +
-> +		child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
-> +		parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
-> +
->  		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
->  		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
->  			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
-> @@ -4800,7 +4805,7 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
->  	child_lruvec = get_lruvec(memcg, nid);
->  	parent_lruvec = get_lruvec(parent, nid);
->  
-> -	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
-> +	for (zid = 0; zid < MAX_NR_ZONES; zid++)
->  		for (type = 0; type < ANON_AND_FILE; type++)
->  			__lru_gen_reparent_memcg(child_lruvec, parent_lruvec, zid, type);
-> 
+> As long as we flush before the folio_remove_rmap_ptes() under page table lock,
+> writeback code will spot the folio is mapped and try walking the page tables to
+> rw-protect.
 > 
 > -- 
 > Cheers,
-> Harry / Hyeonggon
+> 
+> David
