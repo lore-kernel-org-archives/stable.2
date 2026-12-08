@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796761460;
-	b=b7xvW0sUNB8/o8XtRgmFB0RyskkJ5D5ckjZTJsDteXUUoXMuhKy4l05NPpY/HsllDzD/
-	 xHtzDZJBxJvhySM8FW77/o32JOZDCKSmQNgQwEHI/YRQW9d+0Ckl45Lb9wFWdZKyiN51F
-	 4ODpSN9Ao5HdH/oTX7v0cGGlo4tE4HpqgjkZ0h4tuxUplom9rD0AryObtBqsp84j/Z2I/
-	 CXbLicdsieUMVJ7yml50W9sBE7cx5K+y+fLBcUCX/pHEGuJ37USaRAIazLZ6i6eUG0Zdy
-	 6/KB8Rtyt7f9O7NFhSw8rl5RQwLqItfu7+lnWGUixr6I32Nz3moxFFcUc9x9ppzVKnA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761460;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1vX/Lcv72TCJjMBiOWdMsrH/kOTjWRy0txpd6h8CPYM=;
-	b=vJ0lWxUvUnQ5/ZmCMOZq98Efy5iPNjNVEngDyvd9PClu39VduhhoiJ9uScofUJ4DC8BL
-	 JAobrXWA1qnfnwJwHhkDWD2/SLM2QkoLOL2FpSdLNbahg1OO4ZHokcOdfUOyNIv1sYWsD
-	 Hi1ALY4vEQf1HMYm+lerG535dM5KfiIPqLiC6Q0TORwnwgxqOdqawt/brhfBLgbD93QKo
-	 fdcX4KtvyMQ2X135CqZAhQwul0KaxZ93N646MI+1keuwrSjj7awdE512KM9C+eBGIB0jT
-	 OSlyqE0syL6/W4IiVisOv2fExMMBShKhcovzzhk3CqcO7qFQ8XaLEDIU96t9wgbEzSA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMmea035;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796761613;
+	b=N9j0XpSPVpmJyABT8SUPtWxJnjUKSn5BBpNkdkT0o/TMS6yASTmmy063TTuZ2vZdK46Y
+	 ED2MxeXmYTHHHTpTH9+Y0ahv+QSTdYeQmWSOVxSR1KdJML1XsTuqq3mLBicNFYrowK5hx
+	 iWEVetISVdLnMMNQ3VFikroSuJb0ge+Zjazb45+VojogkJ8dIOj98aKuE9XmMJozLsQGU
+	 l2MGfgX2XFWn4FpbyzS0vOMbgLp8feF80gdHrDL2ffB8fFBHVLaoBFjIJCxysI8qfCEKd
+	 pOFB+WOVV9p33mhi73vam6OIFfODupy7i9kxx2VawDq59AtehhqBuXDmGP+5oDfUoKQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761613;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=wIG+w3fjBUcv4O5jM5DXye4aat9at2MkBwX6DlDy0q4=;
+	b=mC/UrqT8y9uRa0MDOZAW6KFQD5oPT4GMe2k/tbzD7tp4vOfljdS272Q1//a7Iseqyx/E
+	 oi1g3WGK89tztb4ByAM40Sa705JtuLs3TRo3G0acPweAg3VFcpBVpBaRGCOtILB/QwKlK
+	 H1bApK90GyiL7vjLYADlcLDlSzbFACm2eV/U2fqMb6yj/syXHT71vxsxlXV7Md1rtGcY5
+	 8uwW5EbIwxbPlH3Np0L0n6MwerhKaSB2Hmqb3+U/36t6deyPBHPj08r6DlV3XSE2ZbCTj
+	 wZgc3woEpOTOpj69205X3au0KavU0VXqVtlOxC5kw0pKauiERQURx+rT30fb3ehFkxw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H3ywcp5n;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB962606A33E
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 20:24:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77DCF606A31D;
+	Tue,  8 Dec 2026 20:26:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMmea035
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A18CD1F00936;
-	Tue,  8 Dec 2026 20:24:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H3ywcp5n
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796761613;
+	b=sZ/wysDmir/UglXM76cfI9sK25KcB5HI7y3Mpx5XQ1kX3HaztBZ5W5UTAk7ZDsPiTx+b
+	 fQfbRsd7zBuBG6QN8fKHXiV38zTYoqkTcT9TKRHmNbZJIYZUM4O/8PZ7fD2CWBy0+Q9H9
+	 iINFSm9zhTpXzqCN0oNui6JZMfDWNlOD4ZGk47YSiIKuFfCBJulHtd6iOeSS5RNRs0RXP
+	 oVQ1A2cG9/TOH9CfkY3Xi4T8IChrCMqmWvRDa5mDSYsg9xG71fxanp2lMvRPA9ZEdjF8g
+	 C70V4ZuJJET4prjHR5WCWsWHPiVdc7HZxQbGa9g12IMc9e4fyksBALWXPGEX78u+L5A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796761613;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=wIG+w3fjBUcv4O5jM5DXye4aat9at2MkBwX6DlDy0q4=;
+	b=1pJ1i/21GucBV071nbmjtFq/Te24IOre0IQHrFCHBE+14rzHieG5HALyNY5j3eLHd5NS
+	 UwmF+Eo+1GoCDhZ+JcfaVTsuNbp/mtdQpJRrrYgnbkEphkaHRHTVNp2MJNyNf7OoQPa9c
+	 BC4JDLIWN/wSpV73nyO0Amy27eiwXVVWX7hmC8FxuJp2pTpixXs2xjYQJdXmPJZnVt71X
+	 MnBXV8szwxzG0Sqzt7qkuNzcsZnf/7BBO/Pjx5TBV08EhoOnNxOAlAevC5g9S0ETnqbzG
+	 p1tF6Rg8Ox71hhlpqLkHODeVWYmbNeEP3tatZnvaaCpOo1OyJP7DFZu7bEUc/GHumag==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 81BB31F0092B;
+	Tue,  8 Dec 2026 20:26:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796761460;
-	bh=1vX/Lcv72TCJjMBiOWdMsrH/kOTjWRy0txpd6h8CPYM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iMmea035WAoe4dJZe9lJn64R81PFwi+xIM60qlzbbRQZum/IRZXRu0sFqrF+6Ttjp
-	 3BtQ5O5POpdHvF9fJcd8z5Vr3obmaMcw+5MPSWjFwZXP25t9dY0uf6jptsCMeOmUP2
-	 9PVmC1RUc4/Ufx8H3qJJE5PKrcdGbCtB1w1uvqGaBjUBf7h2MpOD5ne+vivkD+1+SV
-	 5136Y2AXEpZYdwBNAUnrcq4zPqOQSUqf2DNs+nPR+tDaDkA3wsPb0tAsC3XIVp8Y7K
-	 U5oxZcPaNg53PjSg167XAaDWccqQK5mGbSN1XZ1wxu5oPJ9MRqse3XRClGM+9UoLeh
-	 76jH4hh8qVCnw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Christian Brauner <brauner@kernel.org>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] fs: reintroduce SB_I_MULTIROOT
-Date: Tue,  8 Dec 2026 15:24:18 -0500
-Message-ID: <20261208202351.3609078-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120841-alive-modify-7c5c@gregkh>
-References: <2026120841-alive-modify-7c5c@gregkh>
+	s=k20260515; t=1796761613;
+	bh=wIG+w3fjBUcv4O5jM5DXye4aat9at2MkBwX6DlDy0q4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=H3ywcp5nHEaaUqVD7HBWD0/4/K4olKIOj97e4AcEQZT3Ez9Vethsla+cKqLyyXoL7
+	 z+cnqJ1WWcaik67992toYI0785ULqkOyx0WrhXSKbKEL3P9F/Qfxz8ShAXo8UhFJA2
+	 qQzrF68R7NF4fSLowOsgsobazVn14vqTawySVndouO/IASpzVBgDZg2OXhOY7Nd6Ru
+	 41TTjvLcWQPgwg8UqW9e6w4Du6Crxrl0QJ5vd6+dUC65fKUdSoi5Uz00K+2q2C46NN
+	 bczJkihSRGGFo6DfM744X9Y3qnfUFnsnMxDQOeEEniwV+HPyqSTTcR33C2b9HBYiZ1
+	 dC3A//tsPQjrQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0CC0E51558;
+	Tue,  8 Dec 2026 20:26:52 +0000 (UTC)
+From: James Buck via B4 Relay <devnull+jbuck2005.gmail.com@kernel.org>
+Subject: [PATCH RESEND 0/2] hwmon: (scmi) Keep sensors on platforms without
+ SENSOR_CONFIG_SET
+Date: Tue, 08 Dec 2026 15:26:51 -0500
+Message-Id: <20261208-scmi-cfg-v1-0-d5c3308f348d@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,139 +84,75 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+To: Sudeep Holla <sudeep.holla@kernel.org>, 
+ Cristian Marussi <cristian.marussi@arm.com>, 
+ Guenter Roeck <linux@roeck-us.net>
+Cc: arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ James Buck <jbuck2005+linux@gmail.com>, stable@vger.kernel.org, 
+ Marek Vasut <marek.vasut@mailbox.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761611; l=2074;
+ i=jbuck2005@gmail.com; s=20261208; h=from:subject:message-id;
+ bh=sr2M7JS7+X9eg5JhlprHMo5DLe1Cw9ALhN4y//fVW0o=;
+ b=6fh9vFexbgiHEZwjtHUREfdUgEA/G4RC7Iv69lbs/HmLdby6ljWU9YGEICnIvGu9nr+1O2xAn
+ ZnRXQ4ahGvWAr7J6rNVmmpnE6p7hYouy9q70f1rgjXV/pmBS1DmQLoc
+X-Developer-Key: i=jbuck2005@gmail.com; a=ed25519;
+ pk=LmNzr/W1tT/QVymgnQF1QVNS3MKhPSgg38UOQ0gYYGw=
+X-Endpoint-Received: by B4 Relay for jbuck2005@gmail.com/20261208 with
+ auth_id=1805
+X-Original-From: James Buck <jbuck2005@gmail.com>
+Reply-To: jbuck2005@gmail.com
 
-From: Christian Brauner <brauner@kernel.org>
+Resending: the first posting misspelled the linux-hwmon and linux-kernel
+addresses, so neither list received it. No other changes.
 
-[ Upstream commit a9f0be2c5cb901d6a3df1aa59f8fa21bd327c1c5 ]
+Since v7.4-rc3 (and 7.3.7 in stable), scmi-hwmon enables every sensor
+with SENSOR_CONFIG_SET before it exposes the channel, and leaves the
+sensor out when that fails. Platforms whose firmware does not
+implement SENSOR_CONFIG_SET (it only exists from version 2.0 of the
+sensor protocol) fail it for every sensor, so they lose all of their
+SCMI hwmon channels and thermal zones. The thermal zones have been
+lost since 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they
+can be read"); 68af85b730f9 extended that to the hwmon channels.
 
-On NFSv2 and NFSv3 ".." can walk out of a mount and out of a chroot as
-well (again).
+The CIX Sky1 firmware on my Orange Pi 6 is such a platform.
 
-path_connected() makes ".." fail with ENOENT when the parent isn't
-reachable from the root of the mount anymore. It was added in
-commit 397d425dc26d ("vfs: Test for and handle paths that are
-unreachable from their mnt_root") for directories that get renamed out
-from under a bind mount. To avoid calling is_subdir() for every ".." it
-takes a shortcut. If the root of the mount is the root of the superblock
-every dentry is assumed to be reachable and the check is skipped.
+Patch 1 makes the sensor protocol ask the platform once, with
+PROTOCOL_MESSAGE_ATTRIBUTES, whether SENSOR_CONFIG_SET is there, and
+return -EOPNOTSUPP instead of sending it when it is not. Patch 2 keeps
+the sensor in scmi-hwmon in that case.
 
-That doesn't hold for nfs. By default the client shares a single
-superblock between mounts of the same server filesystem, i.e. mounts
-that report the same filesystem identifier and use the same mount
-options. Those mounts can be of disjoint subtrees, e.g. two
-subdirectories of one export. NFSv2 and NFSv3 provide no way to find
-the common root of these trees so s_root is simply the root of whatever
-subtree got mounted first. For that mount mnt_root == s_root and
-path_connected() never calls is_subdir().
+Patch 2 needs patch 1, so it may be simplest to take both through one
+tree.
 
-This was fixed in commit 95dd77580ccd ("fs: Teach path_connected to
-handle nfs filesystems with multiple roots."). That added SB_I_MULTIROOT
-which nfs raised on every superblock it might share, and
-path_connected() stopped taking the shortcut for such superblocks.
+Tested on an Orange Pi 6 (CIX Sky1, sensor protocol 1.0) with 7.3.8:
+all 20 SCMI sensors and 13 thermal zones are registered and follow the
+load.
 
-When nfs was converted to the new mount api in commit f2aedb713c28
-("NFS: Add fs_context support.") nfs_fs_mount_common() was rewritten
-into nfs_get_tree_common() and the two lines raising SB_I_MULTIROOT got
-lost on the way. The changelog doesn't mention it. Nothing else raised
-the flag so from v5.6 onwards path_connected() took the shortcut for nfs
-again.
+Based on v7.4-rc6, as fixes for the current cycle; both patches also
+apply to hwmon-next. On Sudeep's for-next/arm_fw/updates, where SCMI
+moves to drivers/firmware/arm/scmi/, patch 1 conflicts in one context
+line only (devm_kcalloc() vs devm_kzalloc_objs()). I can send a version
+on that branch if that is preferred.
 
-Then commit 402dd2cf46b1 ("fs: remove the unused SB_I_MULTIROOT flag")
-noticed that the flag was dead, named the fs_context conversion as the
-commit that removed its last user, and removed the flag together with
-the check in path_connected().
-
-But the flag was only unused because the conversion had dropped it by
-accident. Et voila, we're back in 2018. Mount two disjoint
-subdirectories of the same export with vers=3 and without nosharecache:
-
-    mount -t nfs -o vers=3 srv:/export/a /mnt/a
-    mount -t nfs -o vers=3 srv:/export/b/sub /mnt/b
-
-Both mounts share a superblock and s_root is the root of /mnt/a. A
-process sits in /mnt/a/D1/D. Someone with write access to both trees
-renames D into b/sub, either on the server, through another client or
-through a mount of a common parent on the same client. For a rename on
-the server it's enough that anyone looks up /mnt/b/D afterwards.
-nfs_lookup() finds the cached directory inode and d_splice_alias()
-moves the existing dentry under the root of /mnt/b.
-
-Now ".." from the old working directory lands in /mnt/b which isn't
-reachable from /mnt/a at all. That works from inside a chroot to /mnt/a
-as well. And if the root of the export is mounted too and someone walks
-down to b/sub through it then the root of /mnt/b gets spliced in below
-it and ".." climbs all the way up to the root of the exported
-filesystem.
-
-This reproduces on v7.4-rc3 with a single ext4 filesystem exported by
-knfsd and both subdirectories mounted over loopback. With this patch
-applied ".." fails with ENOENT instead.
-
-Only mounts whose root is s_root are affected, i.e. the subtree that got
-mounted first and bind mounts of its root. Mounts with nosharecache get
-their own superblock.
-
-Reintroduce SB_I_MULTIROOT and raise it again in nfs_get_tree_common()
-where nfs_fs_mount_common() used to raise it. Like before nfs raises it
-on every superblock it may share, independent of the protocol version.
-That means ".." on such superblocks always goes through is_subdir()
-again.
-
-Fixes: f2aedb713c28 ("NFS: Add fs_context support.")
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261118-work-nfs-multiroot-v1-1-66e4458b7d32@kernel.org
-Acked-by: Anna Schumaker <anna.schumaker@hammerspace.com>
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Moved the SB_I_MULTIROOT definition from the superblock types header to the general filesystem header. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/namei.c         | 4 ++--
- fs/nfs/super.c     | 2 ++
- include/linux/fs.h | 1 +
- 3 files changed, 5 insertions(+), 2 deletions(-)
+James Buck (2):
+      firmware: arm_scmi: sensors: Report a missing SENSOR_CONFIG_SET
+      hwmon: (scmi) Keep sensors the platform cannot configure
 
-diff --git a/fs/namei.c b/fs/namei.c
-index d3ce9e1351b51..277b5b9781b2b 100644
---- a/fs/namei.c
-+++ b/fs/namei.c
-@@ -651,8 +651,8 @@ static bool path_connected(struct vfsmount *mnt, struct dentry *dentry)
- {
- 	struct super_block *sb = mnt->mnt_sb;
- 
--	/* Bind mounts can have disconnected paths */
--	if (mnt->mnt_root == sb->s_root)
-+	/* Bind mounts and multi-root filesystems can have disconnected paths */
-+	if (!(sb->s_iflags & SB_I_MULTIROOT) && (mnt->mnt_root == sb->s_root))
- 		return true;
- 
- 	return is_subdir(dentry, mnt->mnt_root);
-diff --git a/fs/nfs/super.c b/fs/nfs/super.c
-index 9a81f34362930..d1a8cb82a8b2a 100644
---- a/fs/nfs/super.c
-+++ b/fs/nfs/super.c
-@@ -1309,6 +1309,8 @@ int nfs_get_tree_common(struct fs_context *fc)
- 		error = nfs_get_cache_cookie(s, ctx);
- 		if (error < 0)
- 			goto error_splat_super;
-+		if (!(server->flags & NFS_MOUNT_UNSHARED))
-+			s->s_iflags |= SB_I_MULTIROOT;
- 	}
- 
- 	error = nfs_get_root(s, fc);
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 7e8d570ed839b..02b4dfa201122 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -1459,6 +1459,7 @@ extern int send_sigurg(struct fown_struct *fown);
- #define SB_I_PERSB_BDI	0x00000200	/* has a per-sb bdi */
- #define SB_I_TS_EXPIRY_WARNED 0x00000400 /* warned about timestamp range expiry */
- #define SB_I_RETIRED	0x00000800	/* superblock shouldn't be reused */
-+#define SB_I_MULTIROOT	0x00010000	/* Multiple roots to the dentry tree */
- 
- /* Possible states of 'frozen' field */
- enum {
+ drivers/firmware/arm_scmi/sensors.c | 12 ++++++++++++
+ drivers/hwmon/scmi-hwmon.c          |  7 ++++++-
+ include/linux/scmi_protocol.h       |  3 ++-
+ 3 files changed, 20 insertions(+), 2 deletions(-)
+---
+base-commit: a881f0a88e12fc971c84ea699875540ecc3681e0
+change-id: 20261208-scmi-cfg-fabd8b2a1ea9
+
+Best regards,
 -- 
-2.53.0
+James Buck <jbuck2005@gmail.com>
+
 
