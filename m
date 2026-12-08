@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751100;
-	b=s1/yNO12Dgb/+zkeiR2X3Jk+YYDS6wUFD5+lY1sj1ZZ03h9MtT4zkA42nxvSssay9jOg
-	 AzUlr/YAiNL/14n21M6gkNs8YYuaI1jconoBVheXQWQvBcXe7TEEgzTOeQOHb9/qs62tL
-	 XXyq7ere4OTswaCopK7B0QmsXjcLm2w6cK8hKfNy/dbm9ZDD20brzETZfBKvJHBAT5sAO
-	 HN15HH0ccPehoVgs2d4+ZqKh9qgw+5ABroAeJD7g/7CaoSgQ2VZ4qSHVWLIakphY1k1nQ
-	 JM018lS1wSHH+TqoTbUOcSn9vRlOMDl5b96IzcuRFrfYPuqUpOck4ErgdMtM1FsGVmA==
+	t=1796751101;
+	b=AQxTQDR+MAJXJf9RZO1aGiy1/XYP5lmn0xWwCpgKxzV4x6b+LuiGuiSDsV16l42RN8CD
+	 3MzbOHqt8wk8Wip8pGuWc+KrQ8Fj9HYfPgajz4VDRXrJaJ+5qmlFB0Fdh6pupG2Im4aOk
+	 zLaF+vCsHU3V9u3WyH2o46NEAvksY7Wo1pR1esGaLXfm5FBQvZyd0bYKAgAq5xsR3scBU
+	 5jRp3/w2AnniuhlIoxY+mo5TfzBSC781ASV535BkFxrRh++U1aAWxJ4qtVT0Ss1N4oOzF
+	 GfV+ya7GM5o9VVNjYf855ncqhpu7y/jT/sSqN1XRvtwhqaLK4VEYZO76fdhjYhdk7pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751100;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751101;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=BD+zAJkbQjXM6bjs0SUrTIvyGb/VmldnG4qOJyohNdw=;
-	b=2br94YjqkhxJ6ME5ku1YNskni9fx47UETF2xPHgSM4U8OkjFrVhTJNOCxI9hbc/p37SM
-	 CDaZUn90/a/qGrMxslddp8TgkYfkjNG+guh+hd20elBfwfWVyHRzNMbJl74K9TXbP9MoF
-	 HyaiV80XZ88EcKFVGTo4zOklUtrJm0ZUoC22YJhkSk76O7mvtFqcDCDed0foW3iOjYsUX
-	 QvClnKoDHe6F1Y9I3MG/nKITjGZvKvRYJ3KV00d22u5PTID2oG5MaiDI+87eLjEl21uy0
-	 RKxYWrAjr1iZYRHZwH4O91v/zg+qkm/RWMjUpRD9OS1dUCCo+VPhQvEh298CVKN25uw==
+	bh=L3Zi8pNFpSzLi9MnaaKWpf2dcFVhzRHDTd6f3zZqQw0=;
+	b=jA96eZRauujKMEdAAu6hgcpzk+Cr90nsruZZdYNnmm/n+0UbXuPW7F5AVhHOrEA+VjnB
+	 i4Rm+pf3sMnh+n8pytPI0y+7aVCnWtaUUoA6DdBIIxofvd9d8cGXmQiXkpUeKms3Lm3tT
+	 fHrIT1fA7QEVfL/6gfctKtXPNvQSG/qEJ/X9jTaIUUXbvBAIExAp50LN0DE9HexUKk9RB
+	 MmM/VuM/LSqj6m548V2u6M3eTPOG159NzqZUalipSfBmYcodYofTqlQ2+zDmcaJ6XOg8h
+	 xqxB7y42XXWCMxurHxyQBVC15jha86XSlS2nJ7B/MRlUZinYV+gQyUvLuwfsBaYMs0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WWTPyKXN;
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3483E606A32D;
-	Tue,  8 Dec 2026 17:31:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3483E606A32D
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=NKdh3yys;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A718D606A333;
+	Tue,  8 Dec 2026 17:31:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A718D606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WWTPyKXN
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=NKdh3yys
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=BD+zA
-	JkbQjXM6bjs0SUrTIvyGb/VmldnG4qOJyohNdw=; b=WWTPyKXNBODnk280HMWLQ
-	radiETJ3Z0GfTzyimlz4t88s8fNpJ8oQehd0LtP7SDVteoqWLSx5wMZnWy19xmQR
-	yOoDS+g3JgqMM2Gne7MuMYMjfmxvYRHsEHIzolFPZ5pPk8PMcpwlct5Fu4+MLFTi
-	wegv+VZ0OQt+x+dLZRj6N0=
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=L3Zi8
+	pNFpSzLi9MnaaKWpf2dcFVhzRHDTd6f3zZqQw0=; b=NKdh3yyskREIkJUVxrv/d
+	etxGaxO84fNuYTic6KrMx5N5eZzd3HRwXYo6667lc+DY93GDyQxM2QZdyV2d8IUJ
+	Ea9GRXHOOe0JcpecNzcd6t+93U+8KMfdcKYnaLDdP3jzFIYHetGpccaf4Qws+u+W
+	PzLzStW9/JaguySen7mBdI=
 Received: from jbt.. (unknown [59.66.217.180])
-	by web4 (Coremail) with SMTP id ywQGZQD3uAbmPhhrYxWVAg--.1554S2;
-	Wed, 09 Dec 2026 01:31:28 +0800 (CST)
+	by web4 (Coremail) with SMTP id ywQGZQD3uAbmPhhrYxWVAg--.1554S3;
+	Wed, 09 Dec 2026 01:31:31 +0800 (CST)
 From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
 To: stable@vger.kernel.org
 Cc: =?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
 	Mark Brown <broonie@kernel.org>,
 	linux-samsung-soc@vger.kernel.org,
 	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Subject: [PATCH 6.18.y] regulator: s2mps11: fix use-after-free in devm_of_regulator_put_matches()
-Date: Wed,  9 Dec 2026 01:31:11 +0800
-Message-ID: <20261208173114.589411-1-jbt24@mails.tsinghua.edu.cn>
+Subject: [PATCH 6.12.y] regulator: s2mps11: fix use-after-free in devm_of_regulator_put_matches()
+Date: Wed,  9 Dec 2026 01:31:12 +0800
+Message-ID: <20261208173114.589411-2-jbt24@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -60,30 +60,31 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQD3uAbmPhhrYxWVAg--.1554S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxCF1kGFy7JF1DCrykGF13twb_yoWrJF43pF
-	s8uFWayr40yr10kr4xCa4Ik3WSka1Dt3srCryxWw4S9F15tFyrZFyvkrZ09F1kAFWvyr1j
-	yayDAay8JFZ8ZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9G14x267AKxVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
-	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
-	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
-	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
-	x2IErcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GwCF04k20xvY0x0EwIxGrw
-	CFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE
-	14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2
-	IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxK
-	x2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI
-	0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7VUU5Ef7UUUUU==
-X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAQUPDGsX0WR7WQADsv
+X-CM-TRANSID:ywQGZQD3uAbmPhhrYxWVAg--.1554S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxCF1kWFy7JrWrJr45Ww45KFg_yoWrXrW5pF
+	s8uFW2yr4jyr10krW7Ca4xK3WfKa1Dt39rCryxWw4S9Fy5tFyrXryvkryq9F1kAFWvyF1j
+	yFWDAayxJFZ8Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUml14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
+	x26xkF7I0E14v26r1Y6r1xM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
+	Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
+	ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1U
+	M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
+	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
+	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYx
+	C7MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8MxAIw28IcxkI7VAKI48JMxC20s02
+	6xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_Jr
+	I_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v2
+	6r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj4
+	0_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8
+	JbIYCTnIWIevJa73UjIFyTuYvjfUbHUqUUUUU
+X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAQUPDGsX0WR7WQAFsp
 
 In mainline (v7.0+), commit 5b3c95739d67 ("regulator: s2mps11: update node
 parsing (allow -supply properties)") refactored s2mps11 to let the
 regulator core handle DT parsing, dropping rdata and of_regulator_match().
 Because that refactoring is a large feature change unsuitable for stable
-backporting, this is a minimal stable-only fix for 6.18.y.
+backporting, this is a minimal stable-only fix for 6.12.y.
 
 In s2mps11_pmic_probe(), rdata is allocated with kcalloc() + __free(kfree)
 and passed to s2mps11_pmic_dt_parse() -> of_regulator_match().
@@ -94,7 +95,8 @@ __free(kfree) frees rdata as soon as s2mps11_pmic_probe() returns.
 When devres_release_all() later runs -- on probe failure or device
 unbind -- devm_of_regulator_put_matches() iterates over the freed rdata
 array and calls of_node_put() on stale pointers, causing a slab
-use-after-free:
+use-after-free. Observed on 6.18.y (which shares the same kcalloc() +
+__free(kfree) probe implementation):
 
   BUG: KASAN: slab-use-after-free in devm_of_regulator_put_matches+0x107/0x130
   Read of size 8 at addr 000000006177a018 by task kworker/u4:1/16
@@ -123,24 +125,26 @@ __free(kfree) and dropping the unused <linux/cleanup.h> include. Because
 rdata is added to devres before of_regulator_match(), LIFO teardown
 ensures devm_of_regulator_put_matches() runs before rdata is freed.
 
-Reproduced and verified on 6.18.y under ARCH=um with CONFIG_KASAN=y on
-both probe failure and normal device unbind paths.
+The identical UAF was reproduced and verified fixed on 6.18.y under
+ARCH=um with CONFIG_KASAN=y on both probe failure and normal device
+unbind paths.
 
 Fixes: 13b3fde808ed ("regulator: core: Use devres for releasing of_regulator_match of_nodes")
 Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
 ---
 Separate patches are sent for all active pre-v7.0 LTS branches
-(6.18.y, 6.12.y, 6.6.y, 6.1.y).
+(6.18.y, 6.12.y, 6.6.y, 6.1.y). Verified for clean apply on 6.12.y
+only (not separately build/runtime-tested).
 
 AI tools assisted in analysis and drafting the local KUnit reproducer;
-the fix and KASAN verification were manually reviewed and run by the
-author.
+the fix and the 6.18.y KASAN verification were manually reviewed and
+run by the author.
 
  drivers/regulator/s2mps11.c | 5 ++---
  1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/regulator/s2mps11.c b/drivers/regulator/s2mps11.c
-index 04ae9c615..831fee7ee 100644
+index 7dcf92a..efcf0ff 100644
 --- a/drivers/regulator/s2mps11.c
 +++ b/drivers/regulator/s2mps11.c
 @@ -4,7 +4,6 @@
@@ -151,7 +155,7 @@ index 04ae9c615..831fee7ee 100644
  #include <linux/err.h>
  #include <linux/gpio/consumer.h>
  #include <linux/slab.h>
-@@ -1205,6 +1204,7 @@ static const struct regulator_desc s2mpu05_regulators[] = {
+@@ -1121,6 +1120,7 @@ static const struct regulator_desc s2mpu02_regulators[] = {
  static int s2mps11_pmic_probe(struct platform_device *pdev)
  {
  	struct sec_pmic_dev *iodev = dev_get_drvdata(pdev->dev.parent);
@@ -159,7 +163,7 @@ index 04ae9c615..831fee7ee 100644
  	struct regulator_config config = { };
  	struct s2mps11_info *s2mps11;
  	unsigned int rdev_num = 0;
-@@ -1259,8 +1259,7 @@ static int s2mps11_pmic_probe(struct platform_device *pdev)
+@@ -1170,8 +1170,7 @@ static int s2mps11_pmic_probe(struct platform_device *pdev)
  	if (!s2mps11->ext_control_gpiod)
  		return -ENOMEM;
  
