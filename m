@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735148;
-	b=ddEG2VUutldTL9mzVqhclnHYm37I58AYn1H/PYCyZkCkNxyfVXDAJrXgiwQcCdyubPT2
-	 Cx8vUS5jCd9MnRl6ldvn9HdprCqr3OmMpbDuQgghbz+vRrbbOCo/nmykD6iY8lhwML/Dj
-	 yHkZfzevC5q8ccHhygvMmYUsYfO8LWtDk3/+diAkX+tYTPegnuqvcG1G1fN1AzZu/p02k
-	 F0NG2HIHzWjDs0rgvwpod1t8iJmFau3gBFXmDF7f8p2dQA1trLEopiCc6B+Vp9iQ6AyIY
-	 Mi0UflYEl2X1BPiQ3EN8mnq2uKQd7/xPW+2DEjfpydXGbOVPndkivKs7c9uigG/aYuA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735148;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796735170;
+	b=3Ul7THo+/8Ka5zTZx+aeWVsuUnRF+3/wB7J+gx08Mq5X/uMfE+aAWEl3EQbhI6CVzuE7
+	 Z+PCY77EStabJN65AE+uNbkwaxuQQetWZp2kR3HJ+sa2YXaMO7EYVYYlkf4i3CI4vpaDL
+	 PJZQpgFtu52tX/BMEXkFFST+dullwMyjhZT9nWTLUX1ca0m7a6r9/xJ3FBwM4HnwDZ+8b
+	 ph7g8ZVy/rYkH/1av3AI0PGHewAAiKuNrnMo8vEqe361MRqUjNzFHdfuRvGFNtsRJeMeF
+	 XGkYgpfeZ7tZbnRkq6Y/RkDjijstAvTDmsTTsgXEJoFDCr3Tz6ygo5JM8TPsC9FT+hA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735170;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gFApXsVPD/P582qtseMMKUThw2HX9q38yYt8ZZjQOE8=;
-	b=VYDkhERI3kEV73xPKmLhi2+V4KEncelGrTub7TXKm3n2/hPJQ4iAim1F4MCKhSMraMPe
-	 HoWj7ryF3IsdilPN/D4Lfm2Xj3A0wVzEcicsD3enbFn+VJWR1zzsKKU41WuAKslaYgDpQ
-	 J4drwafWstYQRghJQ/BscES1ZXjZ1q/JVpbS+74IgFLaMx3Bmz9FyHSBNAcWIciQXc6Gg
-	 BCw1y/RtOkcZIEt4JEOsZICBjNNI8Iga8xM73rWAES3gvb1IKN7+L+bkZn40JQoGGJ/sV
-	 70V112Y+8Ux7eLAsJ31DldGzTs5hNjQUNMwauqjxkRCoHSDUMWNcjvUO095WU5SGd3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KnURX1g4;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=A8X/WOgVQT/V5R9k+orSEndAdB5MrpZogvzxVwIbCUM=;
+	b=0FK2t7uyT8Rxhc13MiDw+aS2zDuAV4UeLnJE8gnE+jWRNpPkizLvz2H0Qwc2jRbb4nzf
+	 Aes7NeLLWHqQcL2Ki4C/GmY4TQ6UgiBKuM450IErLEGTDDP0V2cTboLc4prL+593iY34J
+	 NnIvr/bpzwqGZZC0SztAhkt72uliFIhzS5IIiosY88XlFZr5s+IxYHcmIcUupy2Hy7JKi
+	 t6Lmnvb4PfQ+6z5qvOIX5ioGsMFFvItpb3qq3JB9hvtBm7sJemt/up4sXWF1vGNdXOyAI
+	 4kDjSENWruOhdPEWvtj+eBaIYnzRKd0d+tBqZGocPy5oe9/SmQJDhSIE3ZzI7+KuWjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RjZVBf7g;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30AE6606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 13:05:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30AE6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F05CF606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 13:06:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F05CF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KnURX1g4
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b5e1644e2fso1964769a91.2
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 05:05:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RjZVBf7g
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so1560204a12.1
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 05:06:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796735168; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LgZyR3QnZvs1faxt3PCjKbl5iAg1Mjjxi0Mjly/sfMRBqC4Lkj/pmOgscdFoNwGhOT
+         7poIOV1CR1CuYLdxA78h8WqVJ7RvD+1bhigjRSmqn7D4CEYTwtsG3W5DA/zjxAOe1zYm
+         Evd29AnQGm0yJIsLJWd5Vw5Ko8hZCZ8/xYS45UIgpg798LUB6TNsMa1sw2FHXJx5jGs7
+         /KpuAqmmapqBE6vywAMlw2V8UZNjZm8HUSfyaZSuqvsbfY8uf7/xV3Ec5MPJD2LuJINM
+         6baqPELIuPs5J2HEcMA+Ch+svvRi2DODFD/PurupxmrJaGYiS6wxV/m+hvhUjrUvhcJG
+         OzEQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=A8X/WOgVQT/V5R9k+orSEndAdB5MrpZogvzxVwIbCUM=;
+        fh=IiCJh565mJL5/jj+GWXocGvC88B5hg1y+1QfY8MC3tg=;
+        b=bCGMbZq9L9IDrqBQagee6f/Bmeh5mVPTsF1IhrYfHzlmx+b/NT4+xGvJ8h2JYv0uMm
+         drYB3hPEipnUBhaRpVd5w/z/yCqydDpMNbM4fdA4JEyP/ze6XYlh4B3yMD7DKWm9n5xJ
+         gnF56Szn1vFPuoS+TfqgRU+rVshihrWhRb2XxAa0h4hv0pdt4c2kVzUwbIjQTlYYiDh7
+         y82vM2zyz6FR2IrTJV0lGIAQ4GEHZD3LGpr0T9aHCH3bRaQZj2F3ZNo9wfG1aeHuQQFR
+         eYeJJb/eNrBNPndsVcthp/5iJ042y8GjjXRESpFfdACv55BOXkEHDputGRNZ9tiO3nk2
+         1zVg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796735147; x=1797339947; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gFApXsVPD/P582qtseMMKUThw2HX9q38yYt8ZZjQOE8=;
-        b=KnURX1g4KuT4A8nej/jPPCEgIIq9rNSeYiBNAYCftXNwU7OAWo35MmM66rQ7qa5zEP
-         8XZnxQYkUxy9p8NznjAKPRyjIcdc4uqbCHkegA9nkHgzy/oEYj5dp4z2q2tMzAuS0iPp
-         yh8UYj7Nzrg9ExBQMnSArXf30C3aerAYSuq/Eb0GVPhSCVQ2V1ZGCjx39JB65KPnr3hM
-         yf/IfZKCbjXKLO35dXfJLwN0MpJoR9YwLUc3dKvAPZNyv9mtYDSQZTPXpyKV72VYB2Ym
-         3O9jF7GUSY/0eWPhKpAJoDPe31UhUcL9QwS1dmmKrmQV6Zfq7EPSg5gLs0y2kFA/ImAV
-         0WDQ==
+        d=linaro.org; s=google; t=1796735168; x=1797339968; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=A8X/WOgVQT/V5R9k+orSEndAdB5MrpZogvzxVwIbCUM=;
+        b=RjZVBf7g84ghjwkL3hPkW1i29gMoXUoXolSkdhaZg1Acvxcs0yhb+UtVx2TQxtVe7i
+         6udLqPWdY81qMXeYkdTOXC4KT7/NzSE8lf2YhWv/62hbrBsxYGOebbS9s6SAdF/U4jXm
+         KO9z0LFOFD3yCDL7i4X03d0ynYVv9ISqrK7npAOjyslZOrHqod45ijBV8Blg9S7wRuEd
+         pWGXM+8d7VlXnLhYmKiUfPpL1/AEoDk0GSwx3Yn/laDMseAs4HyTJg4BnHpETwU2CeKe
+         4laaIiYXzG9TWX9+T6TEO9PlBuyyYTqEwThHIYYhqlX+wSIIl5P8Ut6hphDc60LuQzH8
+         vBXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796735147; x=1797339947;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gFApXsVPD/P582qtseMMKUThw2HX9q38yYt8ZZjQOE8=;
-        b=IPNJ/sKnVQMZOtKgXP1d/sTnboRqoCSufsAOL0lAwVgDyIU7+DUZWc9GH+fc78xdJP
-         zGfeemL8D2FXrO0/K1MmXh2DzvE03bzin2Nv0RmvFgNM7kKHFxO8UKfyvGG5jgFzJ3SJ
-         KRLEAiHDJEj7k2QLlCX0HWjnSbfVd03cZpZkacJmZgHdGj1D7HbDn9PZA5QQLwN5T97t
-         Eh5pJHIL+TWmZnggwadJJcEOF30UckpdvIdkYJqr9uFCE+C8vg5HX7yeQe3OPpeNk3RB
-         SzrtfbWx/gcKd/ycGNAp0Y+5atsi40QfRXxNpyh1rCKyfg087DW0Mimyp3uCRoHBUp1U
-         ULGg==
-X-Forwarded-Encrypted: i=1; AL+hErFjG63c3LwO06FKUCMO9xLvEsrPpbOQxXPaEkMjpRetYjgNPNkB2H0eKZqWuDjfPIHePGDxmbk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFR9No9UDAaN631tvbSm/tpsikxjqgt2/xaLzCqe3kJ8w/rIfpW
-	ox0hZOmNi36x6S+YzHslWvTvsJWItAvxRQ6BM8jwnizP1CysbKRt+JNJ
-X-Gm-Gg: AZFdTZfFJ5RjjP5+d9BbvabrocWynH3P9xFYm2C/QqBuZ2OfqLQddzEbYNF5Wu4dJiW
-	jAX+4GK37oyTFJD67JUQJTf1pAH49WT3cKaKGNJoG/hqbzxbtQ0oCrmR5u6MHoSlZYZBk3OvEfL
-	NWxN8U0XNFnRuHGTah09cR4shH7IHdhR/i1bDfLH2XlPh6g9CIFYeZIvdrq+gcJ0rGwlilTR6DH
-	9xCBEnrJLZtU7hLOnvauThDdbrZVEQCsQApyfQ8JycvmGhNvYgTm8b7dzILH9YEQHFBJZRlDaUy
-	7OnvIR7r5qPDr/ZLwNFaLa7Y1IBOvG+wWelFPn5TZO9D6AmEb6o/npRdHIVz/W9icFxRil8raiK
-	MVh3iW0om4gi8jIBpJkw2u4b1b+WCz3LNDoApRVosaYOYbwUQStx8JTxaGgt/lIvcguUPozEuIT
-	913SxpEj25l9WOqqtmOggx4Ehh/6c+SVO+2BV+2K28/qJDk6M8CdtFeu4dohZiw+k+tBViCUavd
-	dnWW+piWhiajva9VViQeKYV6XAfKAHRq/cNNHU8fIqQNVwPlPR/rWD/+DspkSM4Ve4ynptHQ44j
-	PPb/hTcgYRY2oB3xT/1M2/D7XVzByAma4CzKXGy1+Eyz
-X-Received: by 2002:a17:90b:2f06:b0:3b0:9976:c1c6 with SMTP id 98e67ed59e1d1-3b5e0650b2bmr13006981a91.66.1796735147290;
-        Tue, 08 Dec 2026 05:05:47 -0800 (PST)
-Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1235ac4d5sm6709645a12.15.2026.12.08.05.05.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:05:46 -0800 (PST)
-From: Vernon Yang <vernon2gm@gmail.com>
-To: muchun.song@linux.dev,
-	osalvador@suse.de,
-	david@kernel.org,
-	akpm@linux-foundation.org,
-	manfred@colorfullife.com,
-	dave@stgolabs.net,
-	nao.horiguchi@gmail.com,
-	hannes@cmpxchg.org
-Cc: linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Vernon Yang <yanglincheng@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] ipc/shm, hugetlbfs: fix size overflow in newseg() and hugetlb_file_setup()
-Date: Tue,  8 Dec 2026 21:05:36 +0800
-Message-ID: <20261208130536.291507-1-vernon2gm@gmail.com>
-X-Mailer: git-send-email 2.56.0
+        d=1e100.net; s=20260707; t=1796735168; x=1797339968;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=A8X/WOgVQT/V5R9k+orSEndAdB5MrpZogvzxVwIbCUM=;
+        b=qOQiKsEd/ySlFIDzpkUunrcK7OYESal6Kjvlh6jMrHs4dsdfcVZ/ATzzWohCdbwWmY
+         /ulWoIeK8/bstg2NTsxwj8pTO4zyO4p6V1satliUTtjxT+77M86+8bFqi/1+nuZnu76F
+         pbyFWix1tPvMAnN/MiJ0p1RPMKLowVqe8JPgTjU13pK42oGqwtRSdpAAIwveiO6e3t8U
+         f6O9c70kTBqOTrbha2xsfn2uZCJPi8WwankHaX83tNmV2bBroMW3M4ixRbbzX5B2vvNE
+         uAdV7aV9Q4u8UWEO183Rh6YpmNEE4W767JhBn6F0c8CbnR0X1fVa3KHAyL4akqB9LbhZ
+         l87Q==
+X-Forwarded-Encrypted: i=1; AL+hErFUwPdE1ZXE0XQz3aIgCNujby7MjP6i2Eq5boK4gXojGHgdiUxhDqAwfmTo0TZY+4YKvqZBTUE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uERzXgJC6VZhtmH/ElmSJk0sPAaT8FYlR3HaorvdppZql19Ej9E
+	14HX3tyxB8wkvmRCOnY6Dse4tdwfaOVtkhkZ67iH4uGjPo4DMNsBi0dVimfP3FuxEwqpMbfA3cr
+	Gz7kIbNlYuAaLDbtRsPr8b0PRJi8UQe0fqdu1O/BEsg==
+X-Gm-Gg: AZFdTZdJ34l8YSUJjIJ8u2y6J4zMo0zl0tuBkIS/h875610/yYrf7/aQRxeGNLqrILq
+	u6vvlDqWC2SLvV7TETA+fMZQZi1F2nyAvWhiHb1B8VTQXlX2Vx1jZKTDE2w9TZghuQIBbb0huKc
+	A1NPA3RB4t7xBQAuYvfZ6TOkutF8BNYXZPnv2Btag8xCfTG1/b25VfYSkeqKA6Iqx4Z6e53OgvR
+	53aNj53eX1nYO2HllxxDear4oD7TufTbZs4gkhkYJSZwpodLJCHV1fX7eTw1HFNOyrou0uHQa5K
+	5LiNlcy1Gm/wDHPzG+cZXvx6F2SNkaXrW0Ygfmh1bkfoqc2WQ/VEXUVj7gqpe74/ZB6CAhkUKSL
+	laNpjR5qiVxbjqnlcLj10mBGbOlAoZXhLL4PEuPaCydxfiuXyvoe/k661ndZtJBEzoi7zYzc7fn
+	BprI2N/nCJWUPPIAs=
+X-Received: by 2002:a05:6402:2115:b0:6bb:579a:c506 with SMTP id
+ 4fb4d7f45d1cf-6bd699e1608mr1983827a12.2.1796735168126; Tue, 08 Dec 2026
+ 05:06:08 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,65 +104,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261122015729.2512645-1-penghuang@google.com>
+ <cover.1795462673.git.penghuang@google.com> <2b1ef28e12d12a1f894827b951910c1979d54d45.1795462673.git.penghuang@google.com>
+ <CAKfTPtAkNzqFbNsw2YKoNCsqzpC0wEs_LTrV0S_TU-FvDPu21g@mail.gmail.com> <20261208113623.GW2668564@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261208113623.GW2668564@noisy.programming.kicks-ass.net>
+From: Vincent Guittot <vincent.guittot@linaro.org>
+Date: Tue, 8 Dec 2026 14:05:56 +0100
+X-Gm-Features: Aa3M54pxMqi-VatmQMXlzlcGyaamw5K2C5b-ozyYM4hylkZA37Ji3JPhO5RnSr0
+Message-ID: <CAKfTPtA2AjcrbKxesBuZaX+iM+k9JnO1efPyxd1m24Y7ACFLnw@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] sched_ext, sched/fair: Drain blocked load on scx_switched_all
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Peng Huang <penghuang@google.com>, Ingo Molnar <mingo@redhat.com>, 
+	Juri Lelli <juri.lelli@redhat.com>, Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, 
+	Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Vernon Yang <yanglincheng@kylinos.cn>
+On Tue, 8 Dec 2026 at 12:36, Peter Zijlstra <peterz@infradead.org> wrote:
+>
+> On Tue, Nov 24, 2026 at 02:35:13PM +0100, Vincent Guittot wrote:
+> > On Mon, 23 Nov 2026 at 21:13, Peng Huang <penghuang@google.com> wrote:
+> > >
+> > > Tasks that exit or migrate while sleeping queue their PELT load and
+> > > utilization in cfs_rq->removed rather than deducting and propagating
+> > > immediately. When scx_enable() switches all fair tasks to sched_ext,
+> > > switched_from_fair() only visits cfs_rq chains that still hold live
+> > > fair tasks, leaving unvisited leaf cfs_rqs undrained in rq->cfs.avg.
+> > >
+> > > Once __scx_switched_all is enabled, scheduler_tick() skips
+> > > sched_balance_trigger() and fair_sched_class is bypassed, freezing
+> > > blocked-load updates. Stale rq->cfs.avg.util_sum can then combine with
+> > > active RT/DL util_sum in update_idle_rq_clock_pelt() to exceed divider,
+> > > inflating rq->lost_idle_time and stalling rq_clock_pelt().
+> > >
+> > > Export __sched_balance_update_blocked_averages() and call it on each
+> > > CPU in scx_enable()'s per-CPU scx_switched_all() loop so pending
+> > > cfs_rq->removed entries and task-group propagations are drained cleanly.
+> > >
+> > > Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+> > > Suggested-by: Vincent Guittot <vincent.guittot@linaro.org>
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Peng Huang <penghuang@google.com>
+> >
+> > Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
+> >
+> > > ---
+> > >  kernel/sched/ext/ext.c | 9 ++++-----
+> > >  kernel/sched/fair.c    | 7 ++++++-
+> > >  kernel/sched/sched.h   | 1 +
+> > >  3 files changed, 11 insertions(+), 6 deletions(-)
+> > >
+> > > diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+> > > index 10de6bd865e8..f7c573092e17 100644
+> > > --- a/kernel/sched/ext/ext.c
+> > > +++ b/kernel/sched/ext/ext.c
+> > > @@ -9013,11 +9013,9 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+> > >                 static_branch_enable(&__scx_switched_all);
+> > >
+> > >         /*
+> > > -        * Detach the fair_server bandwidth reservation now that the switch
+> > > -        * is fully committed. In full mode (!SCX_OPS_SWITCH_PARTIAL) no
+> > > -        * task will ever run in the fair class, so give that bandwidth
+> > > -        * back to the RT class. The matching ext_server attach already
+> > > -        * happened earlier; this only releases bandwidth and cannot fail.
+> > > +        * Detach the fair_server bandwidth reservation and drain any
+> > > +        * remaining blocked or removed fair load now that the switch is
+> > > +        * fully committed and periodic fair blocked-load updates stop.
+> > >          *
+> > >          * In partial mode keep fair_server attached.
+> > >          */
+> > > @@ -9028,6 +9026,7 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+> > >                         guard(rq_lock_irqsave)(rq);
+> > >                         update_rq_clock(rq);
+> > >                         dl_server_detach_bw(&rq->fair_server);
+> > > +                       __sched_balance_update_blocked_averages(rq);
+> > >                 }
+> > >         }
+> > >
+>
+> I am a little confused; what guarantees this is called until
+> rq->has_blocked_load == 0?
 
-Two missing size overflow checks on the SHM_HUGETLB path allow shmget()
-to create invalid shared memory segments:
-
-1. In newseg(), hugesize = ALIGN(size, huge_page_size(hs)) can wrap to 0
-   when huge_page_size(hs) > 16 MiB (e.g. 1 GiB) and size is near SHMMAX.
-   This creates an unattachable segment backed by a 0-byte inode with no
-   reserved hugepages while charging ns->shm_tot.
-
-2. In hugetlb_file_setup(), unsigned size_t size is assigned to signed
-   loff_t inode->i_size without checking MAX_LFS_FILESIZE. With
-   SHM_NORESERVE and size > LLONG_MAX, hugetlb_reserve_pages() succeeds
-   and leaves an inode with a negative i_size.
-
-Check for ALIGN() wraparound in newseg() and return -ENOSPC. Also check
-size > MAX_LFS_FILESIZE in hugetlb_file_setup() and return -EINVAL,
-matching __shmem_file_setup().
-
-Fixes: af73e4d9506d ("hugetlbfs: fix mmap failure in unaligned size request")
-Closes: https://sashiko.dev/#/bug/linux-839d5886-6759-40eb-860b-64bf7599f112
-Cc: stable@vger.kernel.org
-Signed-off-by: Vernon Yang <yanglincheng@kylinos.cn>
----
- fs/hugetlbfs/inode.c | 3 +++
- ipc/shm.c            | 4 ++++
- 2 files changed, 7 insertions(+)
-
-diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index f83c85caf874..023fa25af383 100644
---- a/fs/hugetlbfs/inode.c
-+++ b/fs/hugetlbfs/inode.c
-@@ -1531,6 +1531,9 @@ struct file *hugetlb_file_setup(const char *name, size_t size,
- 	if (!mnt)
- 		return ERR_PTR(-ENOENT);
- 
-+	if (size > MAX_LFS_FILESIZE)
-+		return ERR_PTR(-EINVAL);
-+
- 	if (creat_flags == HUGETLB_SHMFS_INODE && !can_do_hugetlb_shm()) {
- 		struct ucounts *ucounts = current_ucounts();
- 
-diff --git a/ipc/shm.c b/ipc/shm.c
-index 83ac223352ba..cb7b480a3a42 100644
---- a/ipc/shm.c
-+++ b/ipc/shm.c
-@@ -748,6 +748,10 @@ static int newseg(struct ipc_namespace *ns, struct ipc_params *params)
- 			goto no_file;
- 		}
- 		hugesize = ALIGN(size, huge_page_size(hs));
-+		if (hugesize < size) {
-+			error = -ENOSPC;
-+			goto no_file;
-+		}
- 
- 		/* hugetlb_file_setup applies strict accounting */
- 		if (has_no_reserve)
--- 
-2.56.0
-
+Nothing but rq->has_blocked_load is not used scx_switched_all() case.
+This patch wants to make sure that the util_avg of the root cfs_rq is
+back to 0. __sched_balance_update_blocked_averages() will iterate all
+task groups up to the root and propagate the util_avg == 0
