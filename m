@@ -1,49 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747991;
-	b=ae2TKe8oN1jt1a14ne3ohqwwXU/G25sfW6ttgxSQmNubIFTbHCMzeuGGyH1Q5iEjqfsW
-	 lCPHrlrdQERMfWRUMxHeDgYsV0983bkX0qskueKRh5iYrS+FWDoW2E/So2Q+T4s3aJZMr
-	 f78379dqIbFl9fFX9qz2zuWtP0wzErImS2fCm6/vxb12gO4PWnbdaNkPDC1UN/c6iuW6J
-	 WqxH5FRtIokcX3cPj4QznsI+g3WtX44hbWqKiazD0N1WUGTwhpzXq5A/hOstBZjn9zgax
-	 2C6ZP1OCISBCehGUbj4l9hGg20/BqKteVEs7iPXua7HwhqocBqtPARH1K1vNHdhN5mw==
+	t=1796748125;
+	b=AgtnNzz/k+PIcAq9C44883L0LewakSi9xjNS7GVuFl3XPYCw4USIC6Kr6+H83SzYopy8
+	 hWf8Zy5taArv5v738qJWEjNtlffLg1KFdpI84GFTLPRcGKaZGB2qeicfLNNB5MbQ8zPxS
+	 Kdpj4PaSB3C/ObaORQMcKvNnYgkkKXpnXWdR/W28CNscmt9xfqGzbsZQ0bCTNTFOsK/FU
+	 X0+KkhZYhTiDsc47VwXp2OLaoLCxt5f7eNnD+kn5FF8wWx7ohw5KW/WWfBSJHCR3U+gob
+	 VQfldNJ778urkdj5pNC1lhFNQeGKDhkfFIWG+qbJgW5R9Od/pTWTUOMaGTRu0v3zAFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747991;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4LuMHWDlpGROa3OqyjMWC8+L2JD/Ecbi233lNplj9jM=;
-	b=kElE70vjiYdkYoA4myjE4hfq1CBnDDFu6enWXQYTdNJ7hc164mx/BEl/2ZoO128n3cCm
-	 AkpXW1JduGNSvuzIWEVBXu27HII60eFtLQtpYJ7CLfGs/Y0GoOSf1TXqlSWGB6YgGuVL8
-	 MXUjuqvuKDHq3Ivjb5USiYMdCVR27mImtHzaVFxqgHm7wkxDMbJAeqiIsMtm2XSwTVyVh
-	 YNsjztUZtyWdesDurtpnhUViYNpMleCww+OoLw802dHNp3zDupmpzGv9Bu6YT4uJX2w5Q
-	 lFH0Db9q7eRkyFIM8EXRVEuvZcgFjXNcyiLZWQv/1LP/16gPYF3O+B48f4RYj8pQWSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748125;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=K3XsWOkl63dhdQt9ID+WTn2kMamQIbyOyEK02AZEdfI=;
+	b=3HMXKAyFZcL8PO/neOjV/Dlx5aOb7w2g0udGdu74FwI9pXy7yVvQhJ3vGDMUqncOHPpJ
+	 mGap5QUIiDYjB7tiOaqGZwKHIUypZ8j71wtsMDICIl0Z0hKQPQSsWeU8DZa+lbLD3gHKn
+	 eVUDFg35DLKUc4/f9Myb9+zYj2fUpA0++1Q+XNqh4OMFcUmIUAJQuWGi35DP7Ttg5/U1L
+	 MjfD2aysnuGlRo/M0pR4JPFZWIKCIRcbxFR5OSyl2qMbAEvdopvyD76qqWs8aH9sj+1Cc
+	 bPwRPUPTL0e3UdzOqVsfeik7T+Kk4lod203v6EBeHpxGZKKG3VLVpdVdhpzYpCTeS7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="OZXx/DCP";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E2B4606A33F;
-	Tue,  8 Dec 2026 16:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E2B4606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=P+p86b1+;
+	arc=none smtp.remote-ip=43.163.128.44
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.44])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F7AD606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:42:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F7AD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OZXx/DCP
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 354C61476;
-	Tue,  8 Dec 2026 08:39:47 -0800 (PST)
-Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2D7F13F86F;
-	Tue,  8 Dec 2026 08:39:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796747989; bh=nHqnw+KsFQN2CKd5YesIaZL6I1Fci5j104Xii/23XpM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=OZXx/DCPjgHxxzH5gjEIVOIn7GdeDtuNMxjZ5isrv0MD3C57acnh5T3Rwx6cHHcDa
-	 4eZrTLKiizxGR34Hvdxl+Qy708t/2fqBTTUizKK6HBZL84NhhGmqZoGNXUnm9nc3ja
-	 n8oL4cz8lsa4FW60qbFhvL9G4FScR56QqZWkjsEs=
-Message-ID: <e010b8d5-1893-424b-acfc-a0de7375a57b@arm.com>
-Date: Tue, 8 Dec 2026 16:39:43 +0000
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=P+p86b1+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796748115; bh=K3XsWOkl63dhdQt9ID+WTn2kMamQIbyOyEK02AZEdfI=;
+	h=From:To:Cc:Subject:Date;
+	b=P+p86b1+PifpB6t9fBL7UQW6xfChi9WwmpOLsPAFaYvXTLHoJJmaSumU9Cm5s4EeP
+	 pRygTTU1qKIoXkxA38Wb2xU1wUBP9nWJbRMoQ+vffDbmf1s8KsRGxJ/Howo7n7xjvR
+	 CyP2/o7IZP3hBcpWkhk6Z0sx3kbhLICyFE4L6Ohk=
+Received: from doubao.local ([182.90.221.181])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id A75B5ABB; Wed, 09 Dec 2026 00:41:53 +0800
+X-QQ-mid: xmsmtpt1796748113tm147x48g
+Message-ID: <tencent_18C4483D3E00896F081ECA6E3CAC76F19F06@qq.com>
+X-QQ-XMAILINFO: NPa98HB0c72N+F4oQ6BWJ1ETNGttjM1BPpfoevtW2y1AZpBMCF1AOPMUGOMJmF
+	 AJeS6VFckJyBJIX1UKPpCHB5p7tY3PFG5iJIFqeSWEgoJ/ggxONXSOOjWyjlSm/7x9hDbWMiS2mc
+	 Yh2U6x0R4UdRaxKIJn89ZDUlWGXoegfq6T3O0c3KTWNRccUHwxMeNYV8VhsFqhug8WRRFGlX2tP3
+	 +mD6XvYOOrag3+bdXy2YbHn6JjeMf4SeEC2TvuXRbJ1mOTJrO/T98L512fCXA9sP3qNSl7nBhSQU
+	 Y5z3hEblYbSIN717pBnhiVBW46zdtRvQoqtKwHxBakScZK7C6OhpsqIlwmuVU+bYfEp612XYS7TD
+	 CpVeEE3rnOG29eAPDkXI544TIF4P5NHTHI3UPJ1Vc+mO0S8bNjI4i2NOKeWi1CJJ2T01969iM5j2
+	 ddfDIuz8f5Y8s2tvzaC47gjYZxK6FLK9Ff1n4EsAqKWQoy54IOo2Xa13uMkTvmv7vt+0idckrupy
+	 bseQJH2WQmFdHNiNW63oWwWtS0PHO4cFb0CrVdZrjJBLdgs4WbGkIpYYspyXFL9vJas/567QDsQr
+	 VWc9NL0VgKWcDYpBl2s3crxYRMwd8hpHXuZD6zWq2KhWy0AgNj0iO7nwqhNniIVK40nL8HLmpldC
+	 qfMbbSDi+Nlxn362XuNdIoOqqDbTt4ea9FXjesbjbLSCVcPLgs2Gjftmaj+EInZGAXtA11/dt9Ce
+	 KMuvSKbwsn1hsWn57IwQ/0dh8/SmH0QAh4oYyoY/nwj4/2ab3TmAKWp24/I9a51sZh/1HAcVlTzt
+	 VUBLetilU07Md7VXr1ydqmBWqgriokiVAKRvulbKkyf/Cuuqpgqqcqy7bUJjn+9u21LC8avePvqv
+	 w+hTY9wd4mlbs6bcLevfRITsZt9SNfiom9bNQnOGFYi65znAkW53f1Cft7eHPqHunew2mZjkRpef
+	 3nayj2HQ6/jzEjQIYL/YfIvPCVoBMxgyAAsvRFK25J88wD3muWjUH22qiyQFiq
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+From: kkU1444 <1691565877@qq.com>
+To: gregkh@linuxfoundation.org
+Cc: stable@vger.kernel.org
+Subject: Re: [PATCH] ntfs3: backport 859d777646b5 to 6.18.y and 6.12.y
+Date: Wed, 09 Dec 2026 00:41:53 +08:00
+X-OQ-MSGID: <84e36bbcd98d4802919593684c46d74f@qq.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,73 +73,132 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/7] arm_mpam: Fix MSC MMIO window size off-by-one with
- resource_size()
-To: Yin Li <yin.li@oss.qualcomm.com>, James Morse <james.morse@arm.com>,
- Rob Herring <robh@kernel.org>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Reinette Chatre <reinette.chatre@intel.com>, Fenghua Yu
- <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>
-Cc: Andre Przywara <andre.przywara@arm.com>, Drew Fustini
- <fustini@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>, Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
- trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
- ganapatrao.kulkarni@oss.qualcomm.com,
- Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
- Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
- linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
- devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>,
- stable@vger.kernel.org, kernel test robot <lkp@intel.com>,
- Jinjie Ruan <ruanjinjie@huawei.com>
-References: <20261109-mpam-resctrl-dt-knp-support-v5-0-150335a79381@oss.qualcomm.com>
- <20261109-mpam-resctrl-dt-knp-support-v5-2-150335a79381@oss.qualcomm.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <20261109-mpam-resctrl-dt-knp-support-v5-2-150335a79381@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Hi Yin,
+Hi Greg,
 
-On 09/11/2026 10:05, Yin Li wrote:
-> struct resource uses an inclusive end address, so the window size is
-> end - start + 1. do_mpam_msc_drv_probe() computed it as end - start,
-> which is one byte too small.
-> 
-> mapped_hwpage_sz is used by the register access bounds checks, which
-> have the form "offset + width > mapped_hwpage_sz". With the size one
-> byte too small, an access to the last register in the window is
-> incorrectly flagged as out of bounds: for a 0x1000 window, a 4-byte
-> access at offset 0xFFC (bytes 0xFFC..0xFFF, legal) computes
-> 0xFFC + 4 = 0x1000 > 0xFFF and falsely warns.
-> 
-> Use resource_size() so the size is correct. The ">" bounds checks are
-> correct as-is once the size is accurate and are left unchanged.
-> 
-> Fixes: f04046f2577a ("arm_mpam: Add probe/remove for mpam msc driver and kbuild boiler plate")
-> Cc: stable@vger.kernel.org
-> Reported-by: kernel test robot <lkp@intel.com>
-> Closes: https://lore.kernel.org/oe-kbuild-all/202609030809.ObirDhR3-lkp@intel.com/
-> Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
-> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-> Reviewed-by: Ben Horgan <ben.horgan@arm.com>
-> Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-> Reviewed-by: Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>
+v2 of both backports: same code as the first version, now with the
+upstream changelog and the original authorship instead of a placeholder.
+The commit is 859d777646b56dd878b136392f3d03fb8153b559, by 0xkato.
 
 
-I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1]
+-------- 6.18.y --------
 
-[1] https://lore.kernel.org/linux-arm-kernel/20261208163130.1840164-1-ben.horgan@arm.com/
+From: 0xkato <0xkkato@gmail.com>
+Date: Wed, 9 Dec 2026 23:10:00 +0800
+Subject: [PATCH 6.18.y] ntfs3: fix OOB write in attr_wof_frame_info()
+
+commit 859d777646b56dd878b136392f3d03fb8153b559 upstream.
+
+In attr_wof_frame_info(), the offset-table read range for a nonresident
+WofCompressedData stream is:
+
+    u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
+    u64 to   = min(from + PAGE_SIZE, wof_size);
+    ...
+    ntfs_read_run(sbi, run, addr, from, to - from);
+
+A crafted image sets WofCompressedData.nres.data_size to 0xfff while the
+file is large enough to request frame 1024 (offset 0x400000). This gives
+from=0x1000, to=0xfff. The unsigned (to - from) wraps to 0xffffffffffffffff
+and ntfs_read_write_run() overflows the single-page offs_folio via memcpy.
+
+Triggered by pread() on a mounted NTFS image. Depending on adjacent
+memory layout at the time of the overflow, KASAN reports this as
+slab-out-of-bounds, use-after-free, or slab-use-after-free all at
+ntfs_read_write_run(). Secondary corruption/panic paths were also observed.
+
+Reject the read when the offset-table page is outside the stream.
+
+Signed-off-by: 0xkato <0xkkato@gmail.com>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+[ backport of 859d777646b5 to 6.18.y ]
+Signed-off-by: kkU1444 <1691565877@qq.com>
+---
+ fs/ntfs3/attrib.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
+--- a/fs/ntfs3/attrib.c
++++ b/fs/ntfs3/attrib.c
+@@ -1482,8 +1482,14 @@ int attr_wof_frame_info(struct ntfs_inode *ni, struct ATTRIB *attr,
+ 		pgoff_t index = vbo[i] >> PAGE_SHIFT;
+ 
+ 		if (index != folio->index) {
+ 			u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
+ 			u64 to = min(from + PAGE_SIZE, wof_size);
++
++			if (from >= wof_size) {
++				_ntfs_bad_inode(&ni->vfs_inode);
++				err = -EINVAL;
++				goto out1;
++			}
+ 
+ 			err = attr_load_runs_range(ni, ATTR_DATA, WOF_NAME,
+ 						   ARRAY_SIZE(WOF_NAME), run,
+
+-------- 6.12.y --------
+
+From: 0xkato <0xkkato@gmail.com>
+Date: Wed, 9 Dec 2026 23:10:00 +0800
+Subject: [PATCH 6.12.y] ntfs3: fix OOB write in attr_wof_frame_info()
+
+commit 859d777646b56dd878b136392f3d03fb8153b559 upstream.
+
+In attr_wof_frame_info(), the offset-table read range for a nonresident
+WofCompressedData stream is:
+
+    u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
+    u64 to   = min(from + PAGE_SIZE, wof_size);
+    ...
+    ntfs_read_run(sbi, run, addr, from, to - from);
+
+A crafted image sets WofCompressedData.nres.data_size to 0xfff while the
+file is large enough to request frame 1024 (offset 0x400000). This gives
+from=0x1000, to=0xfff. The unsigned (to - from) wraps to 0xffffffffffffffff
+and ntfs_read_write_run() overflows the single-page offs_folio via memcpy.
+
+Triggered by pread() on a mounted NTFS image. Depending on adjacent
+memory layout at the time of the overflow, KASAN reports this as
+slab-out-of-bounds, use-after-free, or slab-use-after-free all at
+ntfs_read_write_run(). Secondary corruption/panic paths were also observed.
+
+Reject the read when the offset-table page is outside the stream.
+
+Signed-off-by: 0xkato <0xkkato@gmail.com>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+[ backport of 859d777646b5 to 6.12.y ]
+Signed-off-by: kkU1444 <1691565877@qq.com>
+---
+ fs/ntfs3/attrib.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
+--- a/fs/ntfs3/attrib.c
++++ b/fs/ntfs3/attrib.c
+@@ -1482,8 +1482,14 @@ int attr_wof_frame_info(struct ntfs_inode *ni, struct ATTRIB *attr,
+ 		pgoff_t index = vbo[i] >> PAGE_SHIFT;
+ 
+ 		if (index != folio->index) {
+ 			u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
+ 			u64 to = min(from + PAGE_SIZE, wof_size);
++
++			if (from >= wof_size) {
++				_ntfs_bad_inode(&ni->vfs_inode);
++				err = -EINVAL;
++				goto out1;
++			}
+ 
+ 			err = attr_load_runs_range(ni, ATTR_DATA, WOF_NAME,
+ 						   ARRAY_SIZE(WOF_NAME), run,
+
+
+Both apply clean here against the current linux-6.18.y and linux-6.12.y
+trees (git apply --check).  The hunk context deliberately stops before the
+I/O call, since 6.18.y has ntfs_read_write_run() there and 6.12.y has
+ntfs_read_run().
 
 Thanks,
-
-Ben
+kkU1444
 
