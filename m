@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732204;
-	b=KWEjogb41M/w5UgHfv76XxW4HWw9oef/+QhCpCtcezIHvLjkvuD9kEFpHtCE7pBw732I
-	 SzJ1ncG2j+28OUHu/4NrMcHgiMVXwvhB1p/VzBOyINDGmJ+zl78DQl1ko/+yh0iM6F2So
-	 6JQ3y9D7+7oUsqer00VN7L+HLH0TTvlBJXfBr3CcZKW+O077D9ZTfpUwDvFjvQ8meuC2s
-	 fT5uhGZ1DPE0dY5ge4MwrGc5bjYzW63SsNCNKNfee8oGELAmH/Lid1d3bi6es1H9ITYLB
-	 LTM75fl9T1LJw8idqsx5WYDqrmLFnn0IcCRLmURZTiyGO66b04uZF5LWG23M5F3/LZw==
+	t=1796732280;
+	b=zQStYR5+O50KK7znVNTAOnyEfIsPLrUxpi1NE2BjN9u3kozBXZFWXHJG9HPYl1EnyfCD
+	 qYRQs+exmlF0+A3M4JNwHbynrmClL4y2oja6khQS1LlxQ5sv5869tkHIfRsU0O6l6g+bz
+	 Z0pqwaJyI6ndP+Ssm5DrEFvH2rBqNPUy+R4FNCvz4ZJmp8Bj/d/Fu82LbcLBf5JXatcZQ
+	 jDh8h52YM2NIg8jEa+d96UuCayBtjsq1ENvmgI1WOVlZ2SQSvLUUMhckUZU4wxPmiKLcF
+	 g661Cp2/UpDt4klkAV2DRRBJbugWFWR7Z0IIkYV6MqJEBf5TKEss5MPZSA1vvQ7Y9/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732280;
 	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
 	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
 	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=1hkxSXum5GjEQcIV9UnoFVlN6/2qfFIv+1pOXvasad8=;
-	b=THQJNrjjCdpngyUibH/NvCtGsurKNazHp5YHlGiUaBqWhiK8hF+1nCdR0LeiaSXMz/3G
-	 Yw4H4TLyPVVV0CoPl/oT516veCWA7bhCXc+7pLHMMROi1BbTLZAFdwsEaT35Q4DHqRQH+
-	 oaeXwRzsb5iyo2aYDF1BRoE+1nviEs9PKgr3tGoJ59DNIDUgpteGrH7IZWSWN13/UfJdb
-	 rlY2P1tCeQFBgopqugK5cxCvq1JKWE8E6LHYJyR0Zqpw6tzAdBxUuMKjYbSQ6USUQfRUR
-	 A5iJ4KQ/XEP4glasNHQIrllu+oy2zFjLUZHc2RdPrjcQhkmI22TwbYWqycdcLN1W8Xw==
+	bh=o4E4M6zy6Ht22rL2KeVTxAXVzyyRkYucfW7MQW1JjB0=;
+	b=LkKocAecQwM79pDdmjY1Si9CKDMQ1JvTLETrG64hVXmJHIrvbXJs33jcNdEyxcoKw+VQ
+	 Fv6Zur4OvXDp9B2aShUVT7gW65trDC+M9RzePxTAfLCat/TaycymHVmStviVgU0vJofNn
+	 eNzPBCs0QuOr90DBGw5VGoc6L25/MYzZ+aw+eDEcSWKyNsRplN4K9YTq+tM/kD01n1IaR
+	 sX+TY/IfCx0JNzozuUnq00JIOi1Hp6xgpyUjr6dF++sXoQKT8yVxcsdjqNrgQcF0Nx4O5
+	 QGAESnUwHq9qypqu/N2nMxZuavD3FXysf9lD21Z3uYh0kn15bzzg+F9ECWYUr6EwfYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=COPw3n7C;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="Z/GtSN6i";
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770F2606A31D;
-	Tue,  8 Dec 2026 12:16:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 770F2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640C7606A31D;
+	Tue,  8 Dec 2026 12:17:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 640C7606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=COPw3n7C
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Z/GtSN6i
 Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7029c5e4c;
-	Tue, 8 Dec 2026 20:16:37 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7029cae38;
+	Tue, 8 Dec 2026 20:17:52 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Content-Type: text/plain;
 	charset=us-ascii
@@ -49,135 +49,135 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH wireless] rfkill: register global LED trigger before misc
- device
-Message-Id: <2A66FE98-8AED-4B78-AF49-C3E1DC4ACFBB@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 20:16:26 +0800
-Cc: linux-kernel@vger.kernel.org,
+Subject: [PATCH] ALSA: pcxhr: allocate the common RMH before requesting the
+ IRQ
+Message-Id: <70D0E990-42F5-4B5D-A35E-A5BFF5FDAA7A@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 20:17:42 +0800
+Cc: Runyu Xiao <runyu.xiao@seu.edu.cn>,
+ =?utf-8?Q?C=C3=A1ssio_Gabriel?= <cassiogabrielcontato@gmail.com>,
+ =?utf-8?Q?=22Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29=22?= <u.kleine-koenig@baylibre.com>,
+ linux-kernel@vger.kernel.org,
  stable@vger.kernel.org
-To: Johannes Berg <johannes@sipsolutions.net>,
- linux-wireless@vger.kernel.org
+To: Takashi Iwai <tiwai@suse.com>,
+ Jaroslav Kysela <perex@perex.cz>,
+ linux-sound@vger.kernel.org
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa255959a3503a1kunm8e7c8ba61641ba
+X-HM-Tid: 0aa25596bfdd03a1kunmf6ae918e1642c4
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGU5CVhlMHhpCQkwaTkwYS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTBkYVh5MGkIZSE9KQxkeHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
 DKIM-Signature: a=rsa-sha256;
-	b=COPw3n7CrKo/uscumw15xhUwb10oKE4NVcbvgHoM2ccejzPjH/uvHqPxLcNfKFkey/4sf+Esmdsbv33v4fGUHipUkpUwje3/xO14RfYzS1+by8nb2ZhClH1px2dRwCGuc5lYluLeuj8enmZ4CGhoVb7PaIb48i/Dz8yP8q+3+0k=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=1hkxSXum5GjEQcIV9UnoFVlN6/2qfFIv+1pOXvasad8=;
+	b=Z/GtSN6iZGDYVVCNjMdZAsv3nSRgPrsI2HXPClAFYciU8/ieBtwX57+8oDuKqm83K3hmgCJeMClWlXDd4zYd8fM2wvSOtGcgEHVsRC5PoPxXWWWO1amVpLW6Oy5noG6btbHDy+qu8BfJMpZGtnJBCJXgK4dcVWtRit01UbzuutI=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=o4E4M6zy6Ht22rL2KeVTxAXVzyyRkYucfW7MQW1JjB0=;
 	h=date:mime-version:subject:message-id:from;
 
-rfkill_init() publishes /dev/rfkill before it initialises the global LED
-trigger work: misc_register(&rfkill_miscdev) is at
-net/rfkill/core.c:1432, and the call to
-rfkill_global_led_trigger_register() at :1436, whose first action is
-INIT_WORK(&rfkill_global_led_trigger_work, ...) (:208), only runs after
-that (master 292ac9b693fa).  With CONFIG_RFKILL_LEDS=3Dy this code is
-compiled in (guard at :122), and rfkill_global_led_trigger_work is a
-static zero-initialised work_struct (:178) that nothing else
-initialises.
+pcxhr_probe() requests the interrupt handlers before it allocates the
+common RMH buffer the threaded handler works on:
+request_threaded_irq(pci->irq, pcxhr_interrupt, pcxhr_threaded_irq,
+IRQF_SHARED, ...) is at sound/pci/pcxhr/pcxhr.c:1545 and mgr->prmh =3D
+kmalloc(..., GFP_KERNEL) at :1558 (master 292ac9b693fa). mgr comes from
+kzalloc() (:1494), so the handlers run with mgr->prmh =3D=3D NULL until =
+the
+allocation at :1558 completes.
 
-rfkill_register() does not depend on rfkill_init() being complete: it
-takes only rfkill_global_mutex (:1087), which rfkill_init() never holds,
-and it calls rfkill_global_led_trigger_event() (:1131), i.e.
-schedule_work(&rfkill_global_led_trigger_work) (:201), on its way out.
-Inside the window this queues the uninitialised work item: its list head
-is still zeroed, so __queue_work() hits
-WARN_ON(!list_empty(&work->entry)).
+On a shared interrupt line the handlers can run as soon as
+request_threaded_irq() has registered them: pcxhr_interrupt()
+(sound/pci/pcxhr/pcxhr_core.c:1211) wakes the threaded half on an event,
+pcxhr_threaded_irq() (:1260) calls pcxhr_msg_thread() (:1324), which
+takes prmh =3D mgr->prmh (:1030) and, when the event bits include
+FREQ_CHANGE or TIME_CODE, calls pcxhr_init_rmh(prmh, CMD_TEST_IT)
+(:1045).  pcxhr_init_rmh() writes rmh->cmd[0] at :721, a write at NULL +
+8.
 
-Trace from a v7.3 test kernel with KASAN, lockdep and DEBUG_OBJECTS,
-running the rfkill code as an out-of-tree module built from the
-unmodified net/rfkill source and renamed to rfkillb35 (module, device
-and trigger names only; the stock kernel has CONFIG_RFKILL=3Dy built =
-in).
-A test module registered an rfkill device from a kernel thread on a
-second CPU while the init thread was held for 6 s right after
-misc_register() by a kretprobe test module:
+Trace from a v7.3 KASAN test kernel with an unmodified snd_pcxhr module,
+bound to the guest's e1000 PCI device with driver_override. A test
+module held the probe thread for 3 s right after request_threaded_irq()
+with a kretprobe and called the two handlers from a kernel thread in
+that window, as a device on the shared interrupt line would:
 
- WARNING: kernel/workqueue.c:2432 at __queue_work+0x83f/0x970, CPU#1: =
-b35trigger/78
- CPU: 1 UID: 0 PID: 78 Comm: b35trigger Tainted: G           O        =
+ BUG: KASAN: null-ptr-deref in pcxhr_threaded_irq+0x546/0x650 =
+[snd_pcxhr]
+ Write of size 4 at addr 0000000000000008 by task pcxhr_trig/85
+ CPU: 1 UID: 0 PID: 85 Comm: pcxhr_trig Tainted: G           O        =
 7.3.0 #1 PREEMPT(lazy)
  Call Trace:
   <TASK>
-  queue_work_on+0x7c/0x80
-  rfkillb35_register+0x3db/0x4c0 [rfkillb35]
-  thrfn+0xcb/0x110 [b35trigger]
+  pcxhr_threaded_irq+0x546/0x650 [snd_pcxhr]
+  worker_fn+0x18d/0x1f0 [pcxhr_trig]
   kthread+0x1dc/0x220
   ret_from_fork+0x3ca/0x530
+  ret_from_fork_asm+0x1a/0x30
   </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000008
+ Oops: Oops: 0002 [#1] SMP KASAN NOPTI
 
-The WARN_ON behind this warning sits in the common queue path, not
-behind a debug option (kernel/workqueue.c:2527 on master, :2432 in the
-v7.3 source above), so the same warning fires on any kernel.  The event
-is then dropped with the work item left marked pending, so later
-rfkill_global_led_trigger_event() calls do not queue it again either.
+0x8 is the offset of cmd[0] in struct pcxhr_rmh.  On a kernel without
+KASAN the same write faults and the IRQ thread is killed by the Oops.
 
-Register the global LED trigger before the misc device, so that an
-rfkill_register() racing the init finds an initialised work_struct. The
-error paths unwind in the new order: a rfkill_handler_init() failure now
-also deregisters the misc device, and a misc_register() failure
-unregisters the LED triggers and the class.
+Allocate the common RMH before request_threaded_irq(), so that the
+handlers always find mgr->prmh set.  The failure path stays correct: a
+failed kmalloc() runs pcxhr_free(), whose free_irq() is skipped because
+mgr->irq still holds the -1 stored at sound/pci/pcxhr/pcxhr.c:1536 and
+whose kfree() is safe on NULL.
 
-Fixes: 9b8e34e211b1 ("rfkill: Add rfkill-any LED trigger")
+Fixes: e12229b4d2b7 ("[ALSA] Add PCXHR driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- net/rfkill/core.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ sound/pci/pcxhr/pcxhr.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN, lockdep and
-DEBUG_OBJECTS, with the rfkill code built as an out-of-tree module from
-the unmodified net/rfkill source, renamed to rfkillb35 (module, device
-and trigger names only; the stock kernel has CONFIG_RFKILL=3Dy built =
-in):
-registering an rfkill device from a kernel thread on a second CPU while
-the init thread was held for 6 s right after misc_register() by a
-kretprobe test module produced the warning above in 3/3 runs, and with
-this patch applied the same test gave no warning in 1/1 run.  checkpatch
---strict is clean.  The rfkill_init() order is the same on master
-292ac9b693fa, where the patch applies.
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+snd_pcxhr module built from an unmodified v7.3 source and bound to the
+guest's e1000 PCI device via driver_override: a test module held the
+probe thread for 3 s right after request_threaded_irq() with a kretprobe
+and called the interrupt handlers from a kernel thread in that window,
+as a device on a shared interrupt line would, producing the report above
+in 4/4 runs.  With this patch applied the same test gave no report in
+1/1 run and the threaded handler returned IRQ_HANDLED; the
+negative-control module was built from an earlier copy of this patch
+whose only difference is one explanatory comment.  checkpatch --strict
+is clean.  The pcxhr_probe() order is the same on master 292ac9b693fa,
+where the patch applies.
 
 A reproducer is available privately on request.
 
-diff --git a/net/rfkill/core.c b/net/rfkill/core.c
-index 9e143c4bfe6a..fda144b57b50 100644
---- a/net/rfkill/core.c
-+++ b/net/rfkill/core.c
-@@ -1429,14 +1429,14 @@ static int __init rfkill_init(void)
- 	if (error)
- 		goto error_class;
+diff --git a/sound/pci/pcxhr/pcxhr.c b/sound/pci/pcxhr/pcxhr.c
+index 60cc0721d0a6..cb099022b9dc 100644
+--- a/sound/pci/pcxhr/pcxhr.c
++++ b/sound/pci/pcxhr/pcxhr.c
+@@ -1542,6 +1542,15 @@ static int pcxhr_probe(struct pci_dev *pci,
+ 	/* init setup mutex*/
+ 	mutex_init(&mgr->setup_mutex);
 =20
--	error =3D misc_register(&rfkill_miscdev);
--	if (error)
--		goto error_misc;
--
- 	error =3D rfkill_global_led_trigger_register();
- 	if (error)
- 		goto error_led_trigger;
-=20
-+	error =3D misc_register(&rfkill_miscdev);
-+	if (error)
-+		goto error_misc;
++	mgr->prmh =3D kmalloc(sizeof(*mgr->prmh) +
++			    sizeof(u32) * (PCXHR_SIZE_MAX_LONG_STATUS -
++					   PCXHR_SIZE_MAX_STATUS),
++			    GFP_KERNEL);
++	if (!mgr->prmh) {
++		pcxhr_free(mgr);
++		return -ENOMEM;
++	}
 +
- #ifdef CONFIG_RFKILL_INPUT
- 	error =3D rfkill_handler_init();
- 	if (error)
-@@ -1447,11 +1447,11 @@ static int __init rfkill_init(void)
+ 	if (request_threaded_irq(pci->irq, pcxhr_interrupt,
+ 				 pcxhr_threaded_irq, IRQF_SHARED,
+ 				 KBUILD_MODNAME, mgr)) {
+@@ -1555,15 +1564,6 @@ static int pcxhr_probe(struct pci_dev *pci,
+ 		 "Digigram at 0x%lx & 0x%lx, 0x%lx irq %i",
+ 		 mgr->port[0], mgr->port[1], mgr->port[2], mgr->irq);
 =20
- #ifdef CONFIG_RFKILL_INPUT
- error_input:
--	rfkill_global_led_trigger_unregister();
--#endif
--error_led_trigger:
- 	misc_deregister(&rfkill_miscdev);
-+#endif
- error_misc:
-+	rfkill_global_led_trigger_unregister();
-+error_led_trigger:
- 	class_unregister(&rfkill_class);
- error_class:
- 	return error;
+-	mgr->prmh =3D kmalloc(sizeof(*mgr->prmh) +
+-			    sizeof(u32) * (PCXHR_SIZE_MAX_LONG_STATUS -
+-					   PCXHR_SIZE_MAX_STATUS),
+-			    GFP_KERNEL);
+-	if (! mgr->prmh) {
+-		pcxhr_free(mgr);
+-		return -ENOMEM;
+-	}
+-
+ 	for (i=3D0; i < PCXHR_MAX_CARDS; i++) {
+ 		struct snd_card *card;
+ 		char tmpid[16];
 
