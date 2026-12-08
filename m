@@ -1,72 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752222;
-	b=RPgzfth1jyjJs6foMZVOTI+UcKb7wjHYYkZ944XxHyAkLQuHUVrYKvn09Mr0LDmpZM+K
-	 M46rm1+g/8Q1WpADFxydHCeJRkRw7WYljeVsAye1Y7GwuJOwp7WY3yzA0G6Ej6JK809xM
-	 0Apcyv0IP6qm3Ya6GgJbFw4oUEBKZTSKOYNQ7tGG4ZB/xgj95M6yAOoE2F7LHorXACPZb
-	 HHbkpkriiEi48UtSZZjLZaQFH38mu3CBcA1IoRNfvLUqeln+8HzQ9FSwgMb3EnhjDxvTF
-	 VdXnPAeMwCBTXsGck3AVDno0oK6liHfwa1LYyPQM93/HZYG1qwuHZkFJ2oZr/QFTabQ==
+	t=1796752377;
+	b=yAkLHdeMnB9DjSFLslLav/vq+LWjgVTdZPGlU7vuVuYj8LpOqwxGhaAm/BLd1oaBIw25
+	 lETWDczYzHebmcCaltFjiCiwUUQcD9CWvyaeS8uUNF2xDkJP2k0S2QPOgmtWOd85i2yO4
+	 wermWbKZPgu8cn1TpaW1v7/OqtoUioz7HI6vxj3+MjtIGV10jRnmT6B0bA04hZygnYd8K
+	 gqNOHfO9FCCPWPUpTj0i58YwNuaLfokZZoBlxPNh5Hnz6BJyj8RgUDWSFz1kejWVb6ROO
+	 k10ye+krT1ShFycJPymy1IJcCfq01hN3SOgPAMPdwVVRBp58stbu95JO0yQcDvtUkbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752377;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=27brSBDBzIM7YocdSDLnYw77TZRWlK9P4Y/T+VKKLek=;
-	b=e1N5Tn7TR/7Mm9InahjSJ45a5AtlI7xdZFABYBE6gMuaQttbIBTpvOGoJIiyIGUuqzJ1
-	 nj5tLNwEPmUMz6nPAlrf6WUG4K2wKRtTOUFWChawTujXKI9YeLAmzdvZn3brGh77eKwqM
-	 mzbOwrLJH8xq35DNQMvOD3uGwCw+M77l+MU5d4ahT9tbVDB+mcPhks9yS7/SnKSar8/Xk
-	 4FUC+RLgKbRpIvribgmeRD+bIPT0z4E26A0fOa8JermhWN/bfB7Mrfme9TuDDUroejH3R
-	 ewMi9Xc5w5dW0FSFCXKJT/ZNjLM3tMu6TXQblRmrXI/lAAUJ9WtdJ2tXZExVkYktYog==
+	bh=sTa+Tv7FJtNE2Slz3ITqAw9oUhsZ/5cPrppdBZqlqnQ=;
+	b=umS3Ew9cKpDbHHGgLo2zBIppTSvazCbZEiiIaPbVELnDKG56qBfOSJiZ37huJe4g1DK2
+	 wivpJ/RYnQrKogdXPSwPnDQojMOQ1eRB2l9KBoSRBx2Q2BZW/bTQZnUn1fGlVCXO0+l2m
+	 Ik8cL4kH+2cG1LToTiOAm0O3idtpztJfKJ5eDibE35KR8gphWSWRpQRpMJEo1bidjH5qx
+	 IxjXdja+T0sUXHBvyRByRnNnQx3syCSPw6Dti2OY7Z5MAHMX+IXV8Cko4yjQjp0bpK3A8
+	 utSdAsGfvEt6oaAADl9EgAO6WYBzwcrMSzO0GH2Wt54upJo0zAzhJqGakZmEO2tV0Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EA6MegAT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M+l/hfpw";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B151606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:50:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFCB2606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:52:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EA6MegAT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 557E41F00A10;
-	Tue,  8 Dec 2026 17:50:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+l/hfpw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23DA61F00A04;
+	Tue,  8 Dec 2026 17:52:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796752222;
-	bh=27brSBDBzIM7YocdSDLnYw77TZRWlK9P4Y/T+VKKLek=;
+	s=k20260515; t=1796752376;
+	bh=sTa+Tv7FJtNE2Slz3ITqAw9oUhsZ/5cPrppdBZqlqnQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EA6MegATQpEyqeoclV52zYWNsD/jo4+J4hM46fsJ7nHDqwpLOZ4yxxqN77o+ARhp/
-	 xI5ml+5OTfQ0DC70oAkHDad38VJCTK0Cn7XwDjrDqTgpAm6/oeTebIj0XoRL9etXiA
-	 3I4SoOtFLm6M2tOddvghcHTkPCSDxiWR3K6wUQlvLs+J8eE0OonHsIOu/65MltvWva
-	 dsVL8TEre6h7NVQL9OZJ1/rzTj3lvVeeVTiuZxtwQGcnjuQuBpqs6khXvZ2fPCuOJj
-	 uhA8Si9lZUCutoIqm/Qg8A2v1mJT74SUD/bqJmGMgJwb+lzKn1TIsOknYOOXPH84oc
-	 8S92qZiCTnPeg==
+	b=M+l/hfpw9kWnNTzP83DhJo6d2zfi5LWRyz7EFNRTMGGjlN1Fwd2C4u3KVAK5lOM55
+	 YLMdbALQ/y4APe3xdxysgKNs6PTDgE9oCPYQSYxDvTuaiLIKUoC4VZS8Qh/fsS5Ewj
+	 yaNIRFYtBsFfWh5w4/KNK72p9xE08oAXJLUW4rDWTpYwhxaOAzUf8J5gTgSwFwvuhx
+	 4DWX0LBFmcvdSgQIW02NBtSjHo+KQUzTR/IG1F6o6dEoDx48ZR2luiU/EDl7Y9yhJ6
+	 XMZARviBnUiZ1Qoy3gVWze8DGXxxU+ZEImpM4o9YqXbbDGzpLOHKlGqAiWZ+CQD6V9
+	 9roq6yLW9kBZw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Mani Tofigh <mt4022@columbia.edu>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Chris Li <chrisl@kernel.org>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Tal Zussman <tz2294@columbia.edu>,
-	Kairui Song <ryncsn@gmail.com>,
+Cc: Michal Luczaj <mhal@rbox.co>,
+	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 2/2] mm/swapfile: drop a large unmapped swap-in folio in unuse_pte()
-Date: Tue,  8 Dec 2026 12:50:18 -0500
-Message-ID: <20261208174937.3240523-2-sashal@kernel.org>
+Subject: [PATCH 6.6.y 1/2] net: splice: Drop unused @pipe
+Date: Tue,  8 Dec 2026 12:52:53 -0500
+Message-ID: <20261208175236.3247733-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208174937.3240523-1-sashal@kernel.org>
-References: <2026120734-troubling-granular-d825@gregkh>
- <20261208174937.3240523-1-sashal@kernel.org>
+In-Reply-To: <2026120756-degree-immovable-48c7@gregkh>
+References: <2026120756-degree-immovable-48c7@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,151 +62,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Mani Tofigh <mt4022@columbia.edu>
+From: Michal Luczaj <mhal@rbox.co>
 
-[ Upstream commit 65f208e1e60850d6cb812661289d67ac12da37cd ]
+[ Upstream commit 1024f1207161bd1c9e3460d4ca94ab8f4f48519a ]
 
-Since commit f1879e8a0c60 ("mm, swap: never bypass the swap cache even for
-SWP_SYNCHRONOUS_IO"), a fault can read a swapped-out mTHP range into one
-large folio in the swap cache.  The folio only becomes anon once
-do_swap_page() maps all of it, so if the faulting PTE changes in the
-meantime the folio stays in the swap cache while not being mapped or anon:
+Since commit 41c73a0d44c9 ("net: speedup skb_splice_bits()"),
+__splice_segment() and spd_fill_page() do not use the @pipe argument. Drop
+it.
 
-  Task A (fault)                       Task B
-  do_swap_page()
-    /* swaps in large folio F */
-                                       madvise(MADV_DONTNEED)
-                                         /* zaps the faulting PTE */
-    /* PTE changed (F not mapped) */
+While adapting the callers, move one line to enforce reverse xmas tree
+order.
 
-swapoff then maps it, which marks all of its pages as mapped and
-exclusive, and the next fault on one of the other PTEs crashes in
-do_swap_page():
+No functional change intended.
 
-  [    6.424485] kernel BUG at mm/memory.c:5195!
-  [    6.424503] Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-  [    6.427654] CPU: 0 UID: 0 PID: 67 Comm: swapmthp Tainted: G        W            7.3.0-17087-gd865f2677c44 #1 PREEMPT
-  [    6.432665] RIP: 0010:do_swap_page+0x24eb/0x2fa0
-  [    6.451035] Call Trace:
-  [    6.451567]  <TASK>
-  [    6.453841]  __handle_mm_fault+0x13b5/0x3b40
-  [    6.458525]  handle_mm_fault+0x16f/0x480
-  [    6.461143]  do_user_addr_fault+0x312/0xa30
-  [    6.462044]  exc_page_fault+0x66/0xc0
-  [    6.462846]  asm_exc_page_fault+0x26/0x30
-  [    6.476708]  </TASK>
-
-do_swap_page() already drops such a folio from the swap cache when it
-can't map all of it.  We move that check into a helper and use it in
-unuse_pte() too, so swapoff drops the folio and swaps the entries in again
-as small folios.  With the fix, the next fault doesn't crash anymore.
-
-This bug was identified and confirmed with the help of a deterministic
-hypervisor currently under development.  The C reproducer below however
-hits it within about 1s.
-
-Link: https://patch.msgid.link/20261105-swapin-large-unmapped-v3-1-d5906e4cf18d@columbia.edu
-Fixes: f1879e8a0c60 ("mm, swap: never bypass the swap cache even for SWP_SYNCHRONOUS_IO")
-Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Nhat Pham <nphamcs@gmail.com>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Acked-by: Kairui Song <kasong@tencent.com>
-Cc: Chris Li <chrisl@kernel.org>
-Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Tal Zussman <tz2294@columbia.edu>
-Cc: Kairui Song <ryncsn@gmail.com>
-Cc: <stable@vger.kernel.org>
-
- mm/memory.c   |   13 ++++---------
- mm/swap.h     |   10 ++++++++++
- mm/swapfile.c |    9 +++++++++
- 3 files changed, 23 insertions(+), 9 deletions(-)
-
+Reviewed-by: Simon Horman <horms@kernel.org>
+Signed-off-by: Michal Luczaj <mhal@rbox.co>
+Link: https://patch.msgid.link/20250702-splice-drop-unused-v3-1-55f68b60d2b7@rbox.co
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: ee511454c59b ("net: skbuff: limit folio refcount when splicing from sockets")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/memory.c   | 13 ++++---------
- mm/swap.h     | 10 ++++++++++
- mm/swapfile.c |  9 +++++++++
- 3 files changed, 23 insertions(+), 9 deletions(-)
+ net/core/skbuff.c | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/mm/memory.c b/mm/memory.c
-index 5b52e448a58b8..082cbf8444372 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -5153,18 +5153,13 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
- 	 * If a large folio already belongs to anon mapping, then we
- 	 * can just go on and map it partially.
- 	 * If not, with the large swapin check above failing, the page table
--	 * have changed, so sub pages might got charged to the wrong cgroup,
--	 * or even should be shmem. So we have to free it and fallback.
-+	 * have changed, so some folio pages might be charged to the wrong
-+	 * cgroup, or even should be shmem. So we have to free it and fallback.
- 	 * Nothing should have touched it, both anon and shmem checks if a
- 	 * large folio is fully applicable before use.
--	 *
--	 * This will be removed once we unify folio allocation in the swap cache
--	 * layer, where allocation of a folio stabilizes the swap entries.
- 	 */
--	if (!folio_test_anon(folio) && folio_test_large(folio) &&
--	    nr_pages != folio_nr_pages(folio)) {
--		if (!WARN_ON_ONCE(folio_test_dirty(folio)))
--			swap_cache_del_folio(folio);
-+	if (!swap_cache_folio_mappable(folio, nr_pages)) {
-+		swap_cache_del_folio(folio);
- 		goto out_nomap;
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 457485cdaff07..6711f0e423efc 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -2925,10 +2925,8 @@ static bool spd_can_coalesce(const struct splice_pipe_desc *spd,
+ /*
+  * Fill page/offset/length into spd, if it can hold more pages.
+  */
+-static bool spd_fill_page(struct splice_pipe_desc *spd,
+-			  struct pipe_inode_info *pipe, struct page *page,
+-			  unsigned int *len, unsigned int offset,
+-			  bool linear,
++static bool spd_fill_page(struct splice_pipe_desc *spd, struct page *page,
++			  unsigned int *len, unsigned int offset, bool linear,
+ 			  struct sock *sk)
+ {
+ 	if (unlikely(spd->nr_pages == MAX_SKB_FRAGS))
+@@ -2956,8 +2954,7 @@ static bool __splice_segment(struct page *page, unsigned int poff,
+ 			     unsigned int plen, unsigned int *off,
+ 			     unsigned int *len,
+ 			     struct splice_pipe_desc *spd, bool linear,
+-			     struct sock *sk,
+-			     struct pipe_inode_info *pipe)
++			     struct sock *sk)
+ {
+ 	if (!*len)
+ 		return true;
+@@ -2976,8 +2973,7 @@ static bool __splice_segment(struct page *page, unsigned int poff,
+ 	do {
+ 		unsigned int flen = min(*len, plen);
+ 
+-		if (spd_fill_page(spd, pipe, page, &flen, poff,
+-				  linear, sk))
++		if (spd_fill_page(spd, page, &flen, poff, linear, sk))
+ 			return true;
+ 		poff += flen;
+ 		plen -= flen;
+@@ -2995,8 +2991,8 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
+ 			      unsigned int *offset, unsigned int *len,
+ 			      struct splice_pipe_desc *spd, struct sock *sk)
+ {
+-	int seg;
+ 	struct sk_buff *iter;
++	int seg;
+ 
+ 	/* map the linear part :
+ 	 * If skb->head_frag is set, this 'linear' part is backed by a
+@@ -3008,7 +3004,7 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
+ 			     skb_headlen(skb),
+ 			     offset, len, spd,
+ 			     skb_head_is_locked(skb),
+-			     sk, pipe))
++			     sk))
+ 		return true;
+ 
+ 	/*
+@@ -3019,7 +3015,7 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
+ 
+ 		if (__splice_segment(skb_frag_page(f),
+ 				     skb_frag_off(f), skb_frag_size(f),
+-				     offset, len, spd, false, sk, pipe))
++				     offset, len, spd, false, sk))
+ 			return true;
  	}
  
-diff --git a/mm/swap.h b/mm/swap.h
-index c9202516b413e..10e8eca9ece35 100644
---- a/mm/swap.h
-+++ b/mm/swap.h
-@@ -465,6 +465,16 @@ static inline void __swap_cache_replace_folio(struct swap_cluster_info *ci,
- }
- #endif /* CONFIG_SWAP */
- 
-+static inline bool swap_cache_folio_mappable(struct folio *folio,
-+		unsigned int nr_pages)
-+{
-+	if (folio_test_anon(folio) || !folio_test_large(folio) ||
-+	    nr_pages == folio_nr_pages(folio))
-+		return true;
-+	VM_WARN_ON_ONCE_FOLIO(folio_test_dirty(folio), folio);
-+	return false;
-+}
-+
- extern const struct swap_ops swap_bdev_ops;
- 
- int shmem_writeout(struct swap_io_ctx *ctx, struct folio *folio,
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index cdd48be4d78c9..e5a413f9e1079 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -2445,6 +2445,15 @@ static int unuse_pte(struct vm_area_struct *vma, pmd_t *pmd,
- 	if (!folio_matches_swap_entry(folio, entry))
- 		return 0;
- 
-+	/*
-+	 * A large folio that a fault didn't map can't be mapped one PTE at a
-+	 * time here, so drop it and swap in small folios instead.
-+	 */
-+	if (unlikely(!swap_cache_folio_mappable(folio, 1))) {
-+		swap_cache_del_folio(folio);
-+		return 0;
-+	}
-+
- 	swapcache = folio;
- 	folio = ksm_might_need_to_copy(folio,
- 				       folio_file_page(folio, swp_offset(entry)), vma, addr);
 -- 
 2.53.0
 
