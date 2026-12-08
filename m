@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796705200;
-	b=rdPOD06+cG+eugTHGeiAznBKAlVRmFodULHJE+mdVnDHxrmJ+5btk+Kpr6wTgr7MNrQg
-	 9z1CsivyfYmAAi6WXZuZL18rQoRk29+X0ussvV6trwL/fW7JXL0x6cD+nMcOg0NGkwGyY
-	 a3zuJf301S8ceJnr8CsLqeZWEB8IzfOvNKuzf7avt/sUDVGVWeQa/0WCBTIavI4QtOqLE
-	 9TEjJL+bMHZOpSk/qF8YD1/2Al+G7RXZ6pg8SPaiuR6iYoRUEvPOHLWjqn//8CRS/2+Ya
-	 zhhLAbiy2J8ZSXa9taMkhRU5xVZJWLRipYkC6iI0GXGphNAx0MqNcn85lIaa5lDvWTg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796705200;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9N33aXfHCjHP4ogtETT8us5uGGvTPKLaVQ+8vJOvKy0=;
-	b=YH8mysBIz9xvk6rYfxXSqHzOTuReafxxmt0sZa+6GlsZJ9Ft0AYWNXDo9EmxzFvRrkGt
-	 cThYbOzFpdCDFL/I3LcHl3PtWvanttZ0Dr3zuqf+ZFQN4UZM2lM6fu8n/U+Rd6X9atMmN
-	 4GC7rVKOKrSMfEJWJaguajNDRy0GiFCzqw+wL036PXnBLmDPc4tTLK/VygL6sH4Lno7JQ
-	 zSUcbXZinqha5zYzUTfb/yX++B2AXTPKUkysMuV7wOsE3lua45xGRE6BeFw2cdnhGyIAN
-	 RP4SAyGV8T86L5THEg6I9g69EzHEtUPPNCR8ZxtOHPgRPouy9uFy+a3vgXO0eZt/w5g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=QRTypBKq;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796705535;
+	b=vy5E0bx/ObjzddjDMIyEg3PN0KvQMoQRbc8TszTjI5UtoDHI+IRtIEVZIyp+Ch3dd9ow
+	 2tL/w4w+IKeVXdUfXGR1AKqZlSq97bjOcEfQjg4pMLRPSuEayxlvZGy1H0hCSV/2wDsUh
+	 6gCWtCaCiy0B5GSvP1yKyBP+aHqKchS1XP19iRHdmdZQ41MpRNcP1ObB8N4PQ8BEypmLQ
+	 H5BGP9Exsfz37Zaq7822r0sFzwK9n2V1FkD2VonqjQQOfGA8ap/uiyIIAht/M3eQYfsUH
+	 L7JGI46k55EjD4zy5ULYkFMHCb/rFOWVfJ/AV4JtrV4EGvB4/Zs8M5v5q5r0nKq2a5Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796705535;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=0PEYj6v2TJoKBDB+s/YgeVVYC3os3bdkWiRXUFQNiLE=;
+	b=Fo4X70lIKBmFDOH0SnZiE19fyQUtrQUn7UEoS6DeVCNR0i4DmP2F0OU2Yd0U5gnWevUe
+	 YZ6voGxrDuZ6T27XjeavgdYej+7uzjyTKc13siMTvVvrhKq55mJP9rmed9EnTsoTlEghv
+	 g8KZnuPGU2KuWQPeQXGni56TG34VPJvn7mOSprCvCP9y/u+Z0sSDTbdd/2hCCuBtNpUJk
+	 TY1AYmNY9bE1Ot3glGtmeOqVythwNReWEWnpdipm1jXZ0kUe7ABxD+Wgh4fM/8wwGmfiY
+	 uzG/7kNvB3xCf0s1JxqrRRKyCGg4ra/WjbCbZWsqV2EYxDY57GBTY3GojBBhWuO8sRg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jr0uNI0c;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 767DA606A32D;
+	Tue,  8 Dec 2026 04:52:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jr0uNI0c
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796705535;
+	b=PRZ+DUWDyd0VOrBEAK8hDcQATNkegpzLbvA6xW1U2vBoW6XYHBms0nxDdGjevZFlPfTZ
+	 79M5P4LbS+Dta47Ul6cx/KHsuFf42bsttJbc4lssN71WjGtLpu0Rr+gyvTjwu/06J+jsD
+	 IwJbcO76qlWmFc4Trv55Er6zgp8B3enRsp9nm5+nM4aR/RTzv6XP5F4UHRkjicflMaFEV
+	 yGHkWp2ATVWm1GGFXDVormsL1ys1ZvuSIbScpP0pOdK/nn6Gf1bZ/UZcmP5saOGXW3JCy
+	 QcPeWCl7htmLErnJEHWfcAQmdFAT+b0xBRvsb+hbly9oROuNWsWZqIhMehw77WZxldQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796705535;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0PEYj6v2TJoKBDB+s/YgeVVYC3os3bdkWiRXUFQNiLE=;
+	b=Xrqip/TyETL84YGe1HSLCe+trNsf3IkVdoNnV527e52LgMyYmJf7q/WGQ9d03n+dti6Q
+	 mIYA9TIreuyxhL1TxANFdRtPI5ZYUfQf0rzzkXc5skA5S0yGm51np7Rk+m9nKwMQRwWf2
+	 b7jHAyUtWpFaJcdQ5kEoFS6UlVOn6X6fOHjPgR3VkVxE4qPWZwOMSJAekGaXnes4A5kav
+	 EA2Q66PeMqHNR+SXP1R8x9T0kWIYlcGQY5OiBL2NEpJbltVcpWrON/aLSPZUXBrhybsVM
+	 RqNJi8XDKNJMSpk3X+QOYxud9T97xf7H3hrF/9elVNhxXjzxn9xGyPJGqZbCCMPdw1Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 503E0606A338
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 04:46:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 503E0606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=QRTypBKq
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5578d07096so71317466b.1
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 20:46:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796705199; x=1797309999; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9N33aXfHCjHP4ogtETT8us5uGGvTPKLaVQ+8vJOvKy0=;
-        b=QRTypBKqgYPGiwvEptOo6XuBQmzh2RBSETIwx6XWY/DJ0UHmPJSjvy01si7/Aum3IK
-         LCKne7PYwYL5iv+ei2wSya1gcRa7rDWnji4PL+/vM+gE/iGdb+rLT6y/bqYdzR0tTCcT
-         9HsygPP8Kv2EsbN1MP27UJLiOMHFKB7srUhH2LzIqdn6D3SSvO8anley/+QVtAKCAsd3
-         cm/n7Pd72ATIO5vtSSIcakfAGvlithlKclxx6Eq3wDhCwZ3jkROcnuWzph+v2QqPpZKe
-         +qGDo1Z/RYmovA0mM89+xhWx4uvDdSi/ksgbm++5yxv02TXrK/6rFTmgbDCnG42vUGlS
-         myJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796705199; x=1797309999;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9N33aXfHCjHP4ogtETT8us5uGGvTPKLaVQ+8vJOvKy0=;
-        b=p3hvOTbwyoJTjbNm42E4JD/qhtkSFJkq6Mdp+XKNpTT++N6iZvn80LQ56J26NFt/cE
-         up+WHm7YvKW0ubb3CaWIP/L+BN1glaX9hdSfrq2XkfgDl9Ejkn5ONHE38nXr4BMl2+J+
-         2y6DUxm10BBIB58FeZqEB5v4wTQIiHROKXgFU+3BHK4iDiXUYR+9Cgq+/wjgJ+kfOrF+
-         bNk9aChobQMt/XwZYoWLYPJ+tufRNml/3YvY6Wp9e3VQhXRd2+NkOexOj6ExnhHq9OFP
-         ZJJppuREtVdnEaz6b3/hb0Wk1ENjftfHERx4r+fH5tNv6hk8Far6PoPGhAmpLjo9ztWN
-         uscg==
-X-Gm-Message-State: APuU4Z8rsz98FfMH9RUzClRV1w5nNqlT+CXj9tVCMDknwOFcUGy5DHgK
-	SMsS3nL5Ulf7Taw65n2RkMRWxaUb2Rf9yAA46vbooUXappXz7aZA1XRSltk5tCDDcUzpQxEjHxy
-	8WmoRk5E=
-X-Gm-Gg: AZFdTZcTuI1CBhR2ccd5XltdjVMglcxZubUeMMRzFR7Kg3UhHdfuZr+1/0tDNLoKB83
-	Wb2fURraJYHTKnqKxNgvcI5Kc3AS8oZxp+uH0jbAXYX8JEvwUaU5gMjVdxU68Z60yr4e0IkWLKf
-	nqTsdHO+5+aB7YWjY6AdhP+J3GswOcwezkuLhwPyL7L2Bmf61qq4ApzJjKc1RZWgfnb0l9HOfUM
-	tj9insi7V2r/jECViG1g8Rp6Fl1o99bl9cOf56jVX5swLWmnpjCD4JDGoPHT7RWKCWkXaaNX/+t
-	Iu1SC/C2SLBrJPHbdfJ1ZJdDl4HIuTl4076IejgXyX71Jso749FAehsIVpcmT2NgZKgZacC11go
-	b+XICpDedGdXR7mS/T4XLFhNgZ+heKEshe8f+Wcc4WfmTL25mnPu81V+3ZBhH38U6NOIhop53T7
-	UR1x5dtTx3yNv+liMzON20IazxIq8+1BLerVuWDF/O7VXvOA6+TedfmQGCwbvUMgodEEZiCV4hj
-	0sgXPs6oX1/rfx8YcG63bI2EwPh38C64asWf35Rlh4ZZAWaI181t26Gk8EWitNxWHjF5zcm/wNl
-	EYCR8ilVbbChBZ7dz9zJ6i6t6HSe5eboBV9hnC/6grMMlaSIQ+oQoldqt99Av3cY/U7Ussv5lde
-	3/HlQgj8OcjE7/hyPxS90UA==
-X-Received: by 2002:a17:907:db0f:b0:c48:a838:c17e with SMTP id a640c23a62f3a-c5576fab242mr77125266b.14.1796705198651;
-        Mon, 07 Dec 2026 20:46:38 -0800 (PST)
-Received: from localhost (114-140-72-247.adsl.fetnet.net. [114.140.72.247])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12eb05d3sm6971567b3a.38.2026.12.07.20.46.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 20:46:37 -0800 (PST)
-From: Shung-Hsi Yu <shung-hsi.yu@suse.com>
-To: stable@vger.kernel.org
-Cc: Shung-Hsi Yu <shung-hsi.yu@suse.com>
-Subject: [PATCH stable 6.1 v2] Revert "selftests/bpf: Update tests for new ct zone opts for nf_conntrack kfuncs"
-Date: Tue,  8 Dec 2026 12:46:26 +0800
-Message-ID: <20261208044628.55877-1-shung-hsi.yu@suse.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208042823.49025-1-shung-hsi.yu@suse.com>
-References: <20261208042823.49025-1-shung-hsi.yu@suse.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 446111F0092B;
+	Tue,  8 Dec 2026 04:52:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796705535;
+	bh=0PEYj6v2TJoKBDB+s/YgeVVYC3os3bdkWiRXUFQNiLE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Jr0uNI0cpQelQme/9/aA3EcWlZQuLt0J2F73s8zSGDJpyuhyIBImD1AyjU12wA3KX
+	 /T5Ls1ETvtreoQgfKtfdFIV0wYknXkAcI296HyAKpdBuOBeXCUDGU6DQbmT1QKFvhS
+	 F9VRD5fTq9q7/k3hR798/af2/p6eCgkWtaPPRo731FuXts4az38oNPPNpnVf726Hdv
+	 /h/dOajSnPol8dx+BFUYBTl5Pc+rN5YpzSaps+N5xfvqdWVHqMORgxPVd+a3PrF4QA
+	 0j4R/5QwkzMB9ckobHjk49FYjtYz2xtkZ6pGtekCgqsEdOH5qoyILLsd6LA+R21LAH
+	 K+9VUJU0cbzBw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B7E3251136;
+	Tue,  8 Dec 2026 04:52:13 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Subject: [PATCH v2 0/2] libceph: fix OSD request re-targeting on PG merges
+Date: Tue, 08 Dec 2026 05:52:05 +0100
+Message-Id: <20261208-libceph-pg-merge-retarget-v2-0-7ea502e5aad4@clyso.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,227 +83,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NTQ6CMBCFr0K6toZOxKIr72FYwHSAMUCbthIJ4
+ e4WvICrly/vbxWBPFMQ92wVnmYObKcEcMoE9vXUkWSTWEAOV6VAy4EbJNdL18mRfPI9xTpplLq
+ 4lTnkrTZAIvWdp5Y/x/az+nF4Ny/CuA/uiZ5DtH45zme15/75mZVUEi6gdVGiMQofOCzBntGOo
+ tq27Qtzwr9V1AAAAA==
+X-Change-ID: 20261127-libceph-pg-merge-retarget-7598020f7d2e
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: =?utf-8?q?Niclas_M=C3=BCller?= <n.mueller@mueller-it.de>, 
+ ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796705531; l=2545;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=GBmhoHShrde0Nxr9Gx2lk4OOpra/Hz4OH78/9iJl+gw=;
+ b=zPN2q1A4CT+oZl7+NnpNS/J4DoU8oAAPIvUK/PYomVtE8bAQU9Lk0H2nzpuYnOuvSgvaLz9c6
+ OOaQYnfh1byAxuFzXDe7j2uI78Xbrb7Tc3Su6gCSQ36LzuSGI64fJBL
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 
-Since 6.1.192, bpf_nf/xdp-ct and bpf_nf/tc-bpf-ct fail because
-test_bpf_nf.bpf.o can no longer be loaded:
+A kernel client never re-targets an in-flight OSD request after a PG
+merge if the merge target has the same primary, so the request is
+resent forever to a PG that no longer exists and the read hangs.
 
-  failed to resolve CO-RE relocation <byte_off> [138] struct bpf_ct_opts___new.ct_zone_id (0:4 @ offset 10)
-  libbpf: prog 'nf_xdp_ct_test': failed to load: -22
+Alex pointed out a related gap: calc_target() checks the force resend
+epoch of the base pool only.  When a request goes to a cache tier, a
+pending merge in the tier, or the monitor backing it off, starts a new
+interval without changing pg_num or the acting set.  A replica drops
+the balanced or localized reads sent before it, and the client never
+resends them, so they hang if the merge is cancelled.  Patch 1 also
+checks the force resend epoch of the target tier; patch 2 is the merge
+fix from v1.
 
-Upstream commit a87f34e742d2 ("selftests/bpf: Update tests for new ct
-zone opts for nf_conntrack kfuncs") was backported to both branches as a
-Stable-dep-of 5e8c349bc8d7 ("selftests/bpf: Fix flaky bpf_nf test when
-random NAT port is 0"), but the kernel feature it exercises,
-ece4b2969041 ("net: netfilter: Make ct zone opts configurable for bpf ct
-helpers"), only exists since v6.10.
+Tested on a vstart cluster with a CephFS mount:
 
-Reverts 6.1.y commit 2af4d8146c6702f579178094ba44e160790438d7 to fix the
-failure.
+- data pool merged from 128 to 32 PGs while the mount was idle:
+  before the series 2-3 of 200 reads hang (both when the client
+  applies every incremental map and when it jumps to a full map),
+  after it 200/200 complete.
 
-Signed-off-by: Shung-Hsi Yu <shung-hsi.yu@suse.com>
+- writeback cache tier over the data pool, read_from_replica=balance,
+  16 reads of objects in the tier's merge source/target PGs held in
+  flight while the tier's pg_num_pending went down and was backed off
+  by the monitor:
+
+                          reads done   stuck
+    testing                  9/16      7, all on the replica
+    merge patch only         7/16      9, all on the replica
+    tier patch only         16/16      0
+    both                    16/16      0
+
+  With the tier merge completing instead, testing completes 2/16 and
+  the merge patch alone or both 16/16.
+
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-Missing the sign-off in the last email
+Changes in v2:
+- New patch 1: also check the force resend epoch of the target tier,
+  so balanced/localized reads on a tier replica are resent across a
+  pending or cancelled PG merge in the tier (Alex).
+- Patch 2 (merge re-targeting) is unchanged.
+- Link to v1: https://patch.msgid.link/20261127-libceph-pg-merge-retarget-v1-1-2427758cdd1c@clyso.com
+
 ---
- tools/testing/selftests/bpf/config            |   1 -
- .../testing/selftests/bpf/prog_tests/bpf_nf.c |   7 --
- .../testing/selftests/bpf/progs/test_bpf_nf.c | 108 ------------------
- 3 files changed, 116 deletions(-)
+Xiubo Li (2):
+      libceph: check the target tier's force resend epoch
+      libceph: re-target OSD requests on PG merges
 
-diff --git a/tools/testing/selftests/bpf/config b/tools/testing/selftests/bpf/config
-index 93cd02c417fc..59cec4244b3a 100644
---- a/tools/testing/selftests/bpf/config
-+++ b/tools/testing/selftests/bpf/config
-@@ -62,7 +62,6 @@ CONFIG_NETFILTER_XT_MATCH_STATE=y
- CONFIG_NETFILTER_XT_TARGET_CT=y
- CONFIG_NF_CONNTRACK=y
- CONFIG_NF_CONNTRACK_MARK=y
--CONFIG_NF_CONNTRACK_ZONES=y
- CONFIG_NF_DEFRAG_IPV4=y
- CONFIG_NF_DEFRAG_IPV6=y
- CONFIG_NF_NAT=y
-diff --git a/tools/testing/selftests/bpf/prog_tests/bpf_nf.c b/tools/testing/selftests/bpf/prog_tests/bpf_nf.c
-index fad98f01e2c0..f80660c00a1a 100644
---- a/tools/testing/selftests/bpf/prog_tests/bpf_nf.c
-+++ b/tools/testing/selftests/bpf/prog_tests/bpf_nf.c
-@@ -110,7 +110,6 @@ static void test_bpf_nf_ct(int mode)
- 
- 	ASSERT_EQ(skel->bss->test_einval_bpf_tuple, -EINVAL, "Test EINVAL for NULL bpf_tuple");
- 	ASSERT_EQ(skel->bss->test_einval_reserved, -EINVAL, "Test EINVAL for reserved not set to 0");
--	ASSERT_EQ(skel->bss->test_einval_reserved_new, -EINVAL, "Test EINVAL for reserved in new struct not set to 0");
- 	ASSERT_EQ(skel->bss->test_einval_netns_id, -EINVAL, "Test EINVAL for netns_id < -1");
- 	ASSERT_EQ(skel->bss->test_einval_len_opts, -EINVAL, "Test EINVAL for len__opts != NF_BPF_CT_OPTS_SZ");
- 	ASSERT_EQ(skel->bss->test_eproto_l4proto, -EPROTO, "Test EPROTO for l4proto != TCP or UDP");
-@@ -129,12 +128,6 @@ static void test_bpf_nf_ct(int mode)
- 	ASSERT_EQ(skel->bss->test_exist_lookup_mark, 43, "Test existing connection lookup ctmark");
- 	ASSERT_EQ(skel->data->test_snat_addr, 0, "Test for source natting");
- 	ASSERT_EQ(skel->data->test_dnat_addr, 0, "Test for destination natting");
--	ASSERT_EQ(skel->data->test_ct_zone_id_alloc_entry, 0, "Test for alloc new entry in specified ct zone");
--	ASSERT_EQ(skel->data->test_ct_zone_id_insert_entry, 0, "Test for insert new entry in specified ct zone");
--	ASSERT_EQ(skel->data->test_ct_zone_id_succ_lookup, 0, "Test for successful lookup in specified ct_zone");
--	ASSERT_EQ(skel->bss->test_ct_zone_dir_enoent_lookup, -ENOENT, "Test ENOENT for lookup with wrong ct zone dir");
--	ASSERT_EQ(skel->bss->test_ct_zone_id_enoent_lookup, -ENOENT, "Test ENOENT for lookup in wrong ct zone");
--
- end:
- 	if (client_fd != -1)
- 		close(client_fd);
-diff --git a/tools/testing/selftests/bpf/progs/test_bpf_nf.c b/tools/testing/selftests/bpf/progs/test_bpf_nf.c
-index 2dc3ee964ee8..917234b35c68 100644
---- a/tools/testing/selftests/bpf/progs/test_bpf_nf.c
-+++ b/tools/testing/selftests/bpf/progs/test_bpf_nf.c
-@@ -9,14 +9,10 @@
- #define EINVAL 22
- #define ENOENT 2
- 
--#define NF_CT_ZONE_DIR_ORIG (1 << IP_CT_DIR_ORIGINAL)
--#define NF_CT_ZONE_DIR_REPL (1 << IP_CT_DIR_REPLY)
--
- extern unsigned long CONFIG_HZ __kconfig;
- 
- int test_einval_bpf_tuple = 0;
- int test_einval_reserved = 0;
--int test_einval_reserved_new = 0;
- int test_einval_netns_id = 0;
- int test_einval_len_opts = 0;
- int test_eproto_l4proto = 0;
-@@ -26,11 +22,6 @@ int test_eafnosupport = 0;
- int test_alloc_entry = -EINVAL;
- int test_insert_entry = -EAFNOSUPPORT;
- int test_succ_lookup = -ENOENT;
--int test_ct_zone_id_alloc_entry = -EINVAL;
--int test_ct_zone_id_insert_entry = -EAFNOSUPPORT;
--int test_ct_zone_id_succ_lookup = -ENOENT;
--int test_ct_zone_dir_enoent_lookup = 0;
--int test_ct_zone_id_enoent_lookup = 0;
- u32 test_delta_timeout = 0;
- u32 test_status = 0;
- u32 test_insert_lookup_mark = 0;
-@@ -54,17 +45,6 @@ struct bpf_ct_opts___local {
- 	s32 netns_id;
- 	s32 error;
- 	u8 l4proto;
--	u8 dir;
--	u8 reserved[2];
--};
--
--struct bpf_ct_opts___new {
--	s32 netns_id;
--	s32 error;
--	u8 l4proto;
--	u8 dir;
--	u16 ct_zone_id;
--	u8 ct_zone_dir;
- 	u8 reserved[3];
- } __attribute__((preserve_access_index));
- 
-@@ -241,97 +221,10 @@ nf_ct_test(struct nf_conn *(*lookup_fn)(void *, struct bpf_sock_tuple *, u32,
- 	}
- }
- 
--static __always_inline void
--nf_ct_opts_new_test(struct nf_conn *(*lookup_fn)(void *, struct bpf_sock_tuple *, u32,
--						 struct bpf_ct_opts___new *, u32),
--		    struct nf_conn *(*alloc_fn)(void *, struct bpf_sock_tuple *, u32,
--						struct bpf_ct_opts___new *, u32),
--		    void *ctx)
--{
--	struct bpf_ct_opts___new opts_def = { .l4proto = IPPROTO_TCP, .netns_id = -1 };
--	struct bpf_sock_tuple bpf_tuple;
--	struct nf_conn *ct;
--
--	__builtin_memset(&bpf_tuple, 0, sizeof(bpf_tuple.ipv4));
--
--	opts_def.reserved[0] = 1;
--	ct = lookup_fn(ctx, &bpf_tuple, sizeof(bpf_tuple.ipv4), &opts_def,
--		       sizeof(opts_def));
--	opts_def.reserved[0] = 0;
--	if (ct)
--		bpf_ct_release(ct);
--	else
--		test_einval_reserved_new = opts_def.error;
--
--	bpf_tuple.ipv4.saddr = bpf_get_prandom_u32(); /* src IP */
--	bpf_tuple.ipv4.daddr = bpf_get_prandom_u32(); /* dst IP */
--	bpf_tuple.ipv4.sport = bpf_get_prandom_u32(); /* src port */
--	bpf_tuple.ipv4.dport = bpf_get_prandom_u32(); /* dst port */
--
--	/* use non-default ct zone */
--	opts_def.ct_zone_id = 10;
--	opts_def.ct_zone_dir = NF_CT_ZONE_DIR_ORIG;
--	ct = alloc_fn(ctx, &bpf_tuple, sizeof(bpf_tuple.ipv4), &opts_def,
--		      sizeof(opts_def));
--	if (ct) {
--		__u16 sport = bpf_get_prandom_u32() % 65535 + 1;
--		__u16 dport = bpf_get_prandom_u32() % 65535 + 1;
--		union nf_inet_addr saddr = {};
--		union nf_inet_addr daddr = {};
--		struct nf_conn *ct_ins;
--
--		bpf_ct_set_timeout(ct, 10000);
--
--		/* snat */
--		saddr.ip = bpf_get_prandom_u32();
--		bpf_ct_set_nat_info(ct, &saddr, sport, NF_NAT_MANIP_SRC___local);
--		/* dnat */
--		daddr.ip = bpf_get_prandom_u32();
--		bpf_ct_set_nat_info(ct, &daddr, dport, NF_NAT_MANIP_DST___local);
--
--		ct_ins = bpf_ct_insert_entry(ct);
--		if (ct_ins) {
--			struct nf_conn *ct_lk;
--
--			/* entry should exist in same ct zone we inserted it */
--			ct_lk = lookup_fn(ctx, &bpf_tuple, sizeof(bpf_tuple.ipv4),
--					  &opts_def, sizeof(opts_def));
--			if (ct_lk) {
--				bpf_ct_release(ct_lk);
--				test_ct_zone_id_succ_lookup = 0;
--			}
--
--			/* entry should not exist with wrong direction */
--			opts_def.ct_zone_dir = NF_CT_ZONE_DIR_REPL;
--			ct_lk = lookup_fn(ctx, &bpf_tuple, sizeof(bpf_tuple.ipv4),
--					  &opts_def, sizeof(opts_def));
--			opts_def.ct_zone_dir = NF_CT_ZONE_DIR_ORIG;
--			if (ct_lk)
--				bpf_ct_release(ct_lk);
--			else
--				test_ct_zone_dir_enoent_lookup = opts_def.error;
--
--			/* entry should not exist in default ct zone */
--			opts_def.ct_zone_id = 0;
--			ct_lk = lookup_fn(ctx, &bpf_tuple, sizeof(bpf_tuple.ipv4),
--					  &opts_def, sizeof(opts_def));
--			if (ct_lk)
--				bpf_ct_release(ct_lk);
--			else
--				test_ct_zone_id_enoent_lookup = opts_def.error;
--
--			bpf_ct_release(ct_ins);
--			test_ct_zone_id_insert_entry = 0;
--		}
--		test_ct_zone_id_alloc_entry = 0;
--	}
--}
--
- SEC("xdp")
- int nf_xdp_ct_test(struct xdp_md *ctx)
- {
- 	nf_ct_test((void *)bpf_xdp_ct_lookup, (void *)bpf_xdp_ct_alloc, ctx);
--	nf_ct_opts_new_test((void *)bpf_xdp_ct_lookup, (void *)bpf_xdp_ct_alloc, ctx);
- 	return 0;
- }
- 
-@@ -339,7 +232,6 @@ SEC("tc")
- int nf_skb_ct_test(struct __sk_buff *ctx)
- {
- 	nf_ct_test((void *)bpf_skb_ct_lookup, (void *)bpf_skb_ct_alloc, ctx);
--	nf_ct_opts_new_test((void *)bpf_skb_ct_lookup, (void *)bpf_skb_ct_alloc, ctx);
- 	return 0;
- }
- 
+ include/linux/ceph/osdmap.h |  4 ++++
+ net/ceph/osd_client.c       | 46 ++++++++++++++++++++++++++++++++-------------
+ net/ceph/osdmap.c           | 24 +++++++++++++++++++++++
+ 3 files changed, 61 insertions(+), 13 deletions(-)
+---
+base-commit: 3f90412e989cb381d4bf96260468f5c7b2d08655
+change-id: 20261127-libceph-pg-merge-retarget-7598020f7d2e
 
-base-commit: 4560fa720c48d7341a248bbd0d722db71ba6b421
--- 
-2.56.1
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
 
