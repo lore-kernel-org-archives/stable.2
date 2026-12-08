@@ -1,57 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747527;
-	b=whAD/RMuORzA26P+iJ9GVHdF1RoCkLke/lYy/bMFYAMFmbwij8L/9k5uSreX3ytTBSWa
-	 azM+WVfZCy5Z1UcmKgq8pyu4h0P7NqJB1iC0JzJ+t6yJS20YI8uzxb8tV31V5YlrHVmaa
-	 2HuE9/TBOvnYIpMzoDPjPo6eOstcjbXQ5If9OYh6fzvY2j+YQRom9hmJWBngpFbQx0wnD
-	 3Mkc7ljq5pDah763aCIa35mb7tR5bEQphdZkUPU3f7S9c4sVqW8husFmkpn24VIBt6uXO
-	 Ylz5p9+2vtgnCshbCh83NP7VSU33SIwxfAgcDSb3INB2doLymVXqvBOkd/0R2Sr25PQ==
+	t=1796747587;
+	b=VxM9J+eaBwWuiZ0VF06d+mmwJUPThpctnGRlv6F30FNoPY/3pLn2KeEzd29qXeYnG2i7
+	 EbZ3jd/ycEBc4Pt7MxuVk0DF5MDBmsguwBYlIMFYjgRVv1qpj4XkI34TdO5LJdN4FzQGp
+	 KB3mlZvh7+e23dctM7bqF0zYFmQsYL+4FWIP5M87ZVgoEVweVbHhR25N40PrO1AuJ3Rpl
+	 fXID5qJfonxErOUFjtHhkBr5HmvwcyU3em+byujqBOTdBROJ3Zb9p94Mo2ZoQ5siXAaw0
+	 dLZeR0PuRNbnf3X+X8UfHuPEfIMyLAPRug0bPGrSsapyqKhiKqAv+WTly9Go65GYo1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747587;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QWzd/Vgz3g2J1Qp2tfmU7GzmRg1PwgbzVp7DVbSGnJk=;
-	b=b9DUEE5Kc1QNuSOu/rZberfyK7Zo8Be91G4kyVwgXLMxa7oVvmIhKnlYZ5JegBVZbZRg
-	 LDodGMJbXrr80ULBIXdkebNF3ucTpANxvyQzBkMIwtQrCJ91Qj16h65Av7cUZ6PbqGkcL
-	 2NMy48ovDUKgUUILB+yxEhM2E5ul/+Yc6kzrZQlhimkSucFxQPdyvAgom3K6ryLK2V7qF
-	 wCOuVG8enQBAvWqGVAeSe6IFPzPLpwuyT8kQuOm7WXd9uC91+wT5o0BaHHIxylfj5QP/O
-	 xFXeu8jgCbNPupVfSoxzmUbpLJH3YRJB0BhYjf7/mXuWbUK6xSyUJqzJ01Ai9Jrs7BA==
+	bh=A//jZfVFMDWu/9H4ABAQjoOte62Gv4b0osZJHHHLMYU=;
+	b=HZELZ1gpWGnlUSOCG5fbyxrEK9hniC54APUXC41xS/uAfgpZ5q7lgNADi/9xsyrdPP8L
+	 G28BqyHgPJt9qbeCKtZjEo6dPAoBrAkJbJI+QToOo+ra0HaR8Ff5qe1j0+MyVj4psePDC
+	 7qoJE89qpPYj4w/E+AQptTUvpUHL6kvBhAViCg3kBThNziFC3qo/y17YEC8S6UCDrEAk8
+	 zAc9MYrmG8vywSVFDkIbRQ54bOwZqttkHpKAWvb7Wqf/bjtuowgsf04LHTYCeua3PqzuM
+	 zBg8iB0D6t6dfxFBRsvYQvECPQfdQi0YMqyf36bDTg7rj25Ss6DNLiP2UgwAKYxppJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XerPvgnd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cEO/ESkA";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55EB1606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:32:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8749B606A68D;
+	Tue,  8 Dec 2026 16:33:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XerPvgnd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 348B61F00A10;
-	Tue,  8 Dec 2026 16:32:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEO/ESkA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFB441F00936;
+	Tue,  8 Dec 2026 16:33:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747527;
-	bh=QWzd/Vgz3g2J1Qp2tfmU7GzmRg1PwgbzVp7DVbSGnJk=;
+	s=k20260515; t=1796747587;
+	bh=A//jZfVFMDWu/9H4ABAQjoOte62Gv4b0osZJHHHLMYU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XerPvgndwoSbgjpSx+WEqKtgVRc7Uo98OKPS0bNas7Kggt5azyDjY+XPLPxw91iql
-	 /neXIWxHZ7KOL4Fi2PXZQvDqDfXVbogQeSLc4DM3UZM/Iy33EsyY4XQDYzbgyfhcj0
-	 yXNN8XCWWWjchx0lrP19vUJWhzuABAdLpcBvdKNxBEbEU2BoGgbyUSB4L9FDyka9HX
-	 zW4EBdXTJrgAwglGmRJgkKbzvnIxniLAzVW1xkDELKvyVWr/36GCWx8SkyYDH8ggXo
-	 3k5mrt5fi+R9MjjRsZkorUQft8t7IK3yYDeWwA+OV9VZezkbKBsNluN8JHOrD9I/r+
-	 zLYesJf35v85w==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Henry Martin <bsdhenrymartin@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] net: initialize sk_peer_lock in cloned sockets
-Date: Tue,  8 Dec 2026 11:32:04 -0500
-Message-ID: <20261208163142.2878946-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120721-acts-empower-2223@gregkh>
-References: <2026120721-acts-empower-2223@gregkh>
+	b=cEO/ESkAlJ8wLAeCSYpzL8gFIpQZqaPiz4Tk39fAbqoem7zrmj+0ibCIdr7s0CcSI
+	 6GLMV5AWs9Yn/J068xfctnmOAtAaVTEQSrcEEBbM2pJ5pcbUJjrDpgUvegbI7/ft/y
+	 87cgTwklDt+oaFFrGYcbsKbajhEsEk9FhUAysfkx2f73pe4g2MH1EHxQUyLFs8qEW8
+	 tkwG65F/IN7eKhhpVno0v8IzsyneucgJILWVyhYUNTfLy47lZursFCPNElTwdqOknZ
+	 6J4sy+q4r8+OQN/PNtyUckTQWgLn+d8sdQlkX6NJiCNhW+J2DIaxcpKNHpVQqjdC9M
+	 8kUQZMJWA3ekQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Carlos Song <carlos.song@nxp.com>,
+	Gao Pan <pandy.gao@nxp.com>,
+	linux-i2c@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Peng Fan <peng.fan@nxp.com>
+Subject: [PATCH v2 1/9] i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in lpi2c_imx_dma_xfer()
+Date: Tue,  8 Dec 2026 16:31:44 +0000
+Message-ID: <20261208163248.1658285-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261208163248.1658285-1-lee@kernel.org>
+References: <20261208163248.1658285-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,50 +72,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Henry Martin <bsdhenrymartin@gmail.com>
+lpi2c_imx->dma persists across transfers.  On a DMA read, the
+disable_dma path frees dma->rx_cmd_buf without clearing the pointer.
+If a subsequent DMA read fails in lpi2c_dma_config() or
+lpi2c_dma_submit() before lpi2c_imx_alloc_rx_cmd_buf() runs, the
+cleanup path calls kfree(dma->rx_cmd_buf) a second time on the stale
+pointer.
 
-[ Upstream commit ff73a2bb558f1279aa7d9c83285f93d2d644e558 ]
+Reset dma->rx_cmd_buf to NULL immediately after freeing it.
 
-sock_copy() clones a struct sock with two memcpys that both include
-sk_peer_lock.  sk_clone() re-initializes sk_lock, but nothing resets
-sk_peer_lock, so a clone created while the parent's sk_peer_lock is held
-inherits the lock in the locked state.
-
-The first getsockopt(SO_PEERCRED) on such a child spins forever in
-queued_spin_lock_slowpath().  spin_lock() disables preemption, so the
-task never schedules and its CPU stops reporting quiescent states; RCU
-grace periods then stop and callers of synchronize_rcu(), such as
-expand_files() from accept(), hang.
-
-Initialize sk_peer_lock explicitly for the clone.
-
-This issue was discovered by Tencent CodeBuddy Security.
-
-Fixes: 35306eb23814 ("af_unix: fix races in sk_peer_pid and sk_peer_cred accesses")
+Fixes: a09c8b3f9047 ("i2c: imx-lpi2c: add eDMA mode support for LPI2C")
+Closes: https://sashiko.dev/#/bug/linux-17d925e1-8c99-4efb-a920-2c90ce2b53b5
 Cc: stable@vger.kernel.org
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261118101752.1989502-1-bsdhenrymartin@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Adapted the sk_clone() hunk to sk_clone_lock(), where bh_lock_sock() is unconditional. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- net/core/sock.c | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/net/core/sock.c b/net/core/sock.c
-index 90d0c50f83e26..7c7dd844a1bfa 100644
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -2273,6 +2273,7 @@ struct sock *sk_clone_lock(const struct sock *sk, const gfp_t priority)
- 	}
- 	sk_node_init(&newsk->sk_node);
- 	sock_lock_init(newsk);
-+	spin_lock_init(&newsk->sk_peer_lock);
- 	bh_lock_sock(newsk);
- 	newsk->sk_backlog.head	= newsk->sk_backlog.tail = NULL;
- 	newsk->sk_backlog.len = 0;
+v1 => v2:
+ - Collect Reviewed-by tags from Frank Li and Peng Fan
+
+ drivers/i2c/busses/i2c-imx-lpi2c.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/i2c/busses/i2c-imx-lpi2c.c b/drivers/i2c/busses/i2c-imx-lpi2c.c
+index ecf2bed01b29..f911b3b7367e 100644
+--- a/drivers/i2c/busses/i2c-imx-lpi2c.c
++++ b/drivers/i2c/busses/i2c-imx-lpi2c.c
+@@ -1097,8 +1097,10 @@ static int lpi2c_imx_dma_xfer(struct lpi2c_imx_struct *lpi2c_imx,
+ 	/* Disable I2C DMA function */
+ 	writel(0, lpi2c_imx->base + LPI2C_MDER);
+ 
+-	if (dma->dma_msg_flag & I2C_M_RD)
++	if (dma->dma_msg_flag & I2C_M_RD) {
+ 		kfree(dma->rx_cmd_buf);
++		dma->rx_cmd_buf = NULL;
++	}
+ 
+ 	if (ret)
+ 		i2c_put_dma_safe_msg_buf(dma->dma_buf, msg, false);
 -- 
-2.53.0
+2.56.1.987.g2ec0ab4260-goog
 
