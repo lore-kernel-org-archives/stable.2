@@ -1,45 +1,144 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733188;
-	b=SbxKuVZHy9mHRy5U8Y/sBO3fsdBfy5uuXCqK2lokR8lhVgkEG/GI2GvysGGwSkj60bIw
-	 kecS5wNoyEmJvAuSfyTxodaKtKtfGiPPglwkr4VVfM47cqXzd2j0xkBsmf5PWQQg2qEdL
-	 /u9uTnAYZWY8htdlJxw8Z3VYCyMwVbCNGb7npTZfazY00kdo6/ID3hO0mQpGO5UAuM1Vl
-	 sNxMcSDCnXU7ANrfo66t1mhf3xIosfH13zFLZ82e5ZShsnKygrKTDeaV25my0lYyL5Aai
-	 o1c+ZJQTruwabwIuTQQ3MoivOd6fSyrqD+rktLf+V5kWYDsa+86Rx3STimgRrJIMWnw==
+	t=1796733256;
+	b=3R61eN0MU2EVcKPKsMoqSGpYEphiRjVu1xocA948On61k5eg9hPZ2dIdJFKK87mLm3qA
+	 2jY2+Kz4Rq/6+DRFjBBFumNv8aJ5I+6zPss1mcUQ/4WUPjpa1z082wKWF4i6k9eV1VTf0
+	 sEiLL3ci/DqsCSFW0Yv2NyHlA2YkxC12Or0AifKBYftQHeA3OZiDvS8klRYJJAsuyESBu
+	 +305WR2XDEQ2ZHKKaYXfIt/efw3tJ6DwEWz5Zl2VIyYahzUxcA+Fk2YWeZAC5GEwpmwHh
+	 CfD7cfjv/vGBfaGp3Lh7f9EMbhGzMpoMt1BGxOmYXYczPGjElBvVggbGivElwLzEz2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733188;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=/o9ThMLYB8AcpfG1J9QXHfyH5+lC3xNLb5yXsVqeUEc=;
-	b=tvePiUk//JJMGyxUKu3M8LeVVEMQe2i24vczGPCPay2+qmb4GrBCqc64QCYpgV2Lc4S+
-	 f0FakE2oerTnFsEutxppRLygmCI14jx/M4PNoKk1Uaz2EDbva49Z1nehZuitdEORAR2D9
-	 yseJF1O38toIyc+dFelTCUoUtvVlfP38I25bvRuQFetNlfioKXwrFdkwoAkfRaGsuM5nN
-	 LnkBsMv2FrdBdFcT6p/aSgLlUPus169rWaXfel/eZsTP31jjq30NROpvOwqSZwXLz4oMm
-	 QxGN5vZUQnXQQk3mYKUXTZs0B8O/fSnHNRx12crbCdSGZuAZkrSqynOavLoe0t/v6Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733256;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=M89cKpCfx7fJeTK1ZJeF7Kou54q/agSh1dh2SFenpnE=;
+	b=eDrxEJGhdicaxzLRhxX2gKL4y/ccyhd+PRoXDWoBrhve72qN3gkQ7gseASAh0osL17w0
+	 s6ubm9J6nap+2K5iHOqUX5b3HVqbpnSLyjoYUKF6i8kl0VUXQXQGxVHJ/wZJLtWiWM7fX
+	 aw98cotQVCTjrPzqjPhcOdU0kfZVJWVFs7Sqn9ww7BuFGDEmgE4RC56rR/ovxLCkTI+T4
+	 44cxzz7cLEFcMzJu57vITYWMasNMY7VQxjC2PzCq02FoxkurvKBrCHFigL3KI0dGLQ6Rh
+	 /21QcOc8/GZfjm5lhLTmrNXeDWmTaQNk35VaHXY01ZyGkDwEhkPUbUrf/ve+iM53YSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=DQTrYE8m;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NZXHToMF;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cTk8RHtL;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26650606A33F;
-	Tue,  8 Dec 2026 12:33:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26650606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2810606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 12:34:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2810606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=DQTrYE8m
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702a1e1cc;
-	Tue, 8 Dec 2026 20:33:00 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NZXHToMF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cTk8RHtL
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CQYfs3553896
+	for <stable@vger.kernel.org>; Tue, 8 Dec 2026 12:34:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:date:from:in-reply-to:message-id:references:subject:to; s=
+	qcppdkim1; bh=M89cKpCfx7fJeTK1ZJeF7Kou54q/agSh1dh2SFenpnE=; b=NZ
+	XHToMFpb2SixlnLdhvQIsXeQ/tjJj9VklcOpKnI6yyXWxgzSCPKzWIVXxWXHxR/O
+	SYLtpYEpXPDVlEEYsaWTuCS3upYx0NGZ/UPaeEsjHv8u9X0R2BHWhyioQu29JppV
+	uxydGzoM8GyQebaRyikQ5jMcqu35/hv0FTd7f0YDmbk4qmGL50BNqSxe6+Mh/WNz
+	eOOMT8cx05g9AJ8oqvLu5dM38bw9gF15caaW13W1/Q3QR2WDaKYvdLZNzLOZjM6x
+	B3yUX6KVTY7mJJReYeDiTKltXa8oEpMkEr8ptHQ+1Bik2qAJSzCnvH36zV/kQ3Za
+	KIurrRvmy+S5gv+bc7zA==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hmb2t4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Tue, 08 Dec 2026 12:34:09 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5fa8e99so12028285c88.1
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 04:34:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796733248; x=1797338048; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=M89cKpCfx7fJeTK1ZJeF7Kou54q/agSh1dh2SFenpnE=;
+        b=cTk8RHtL1GSVZxDp45QFAYVWkZJ5J0ia9W8MsevBP/k7cMdTiZyf41Lc2fml6/wKmg
+         zp0H42v89w7BfLU0HO9Dw9rL2F/9IyXtRllAAADfS95Kn0DM6JmIv2tcyRit4Gy4kEAJ
+         PFO3fLpY/KohqsZBXN83DkCfARsP/ozTnXhtvMffcMaf0UuhuYNF2zGGp1vSSg84RPqL
+         xBOuqKDqS0WJjXIs39Yt9Q9MWDGROTmte30VTf0GNMPW37SjP7CVye3ARUzXq4ZnNvG1
+         SWabWPjR5zbMcwz6CcdrF0h3p/x8jKHhRwsaacEm6umjtpf6ja+uX72bhP4RXNrh38s+
+         9CXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796733248; x=1797338048;
+        h=message-id:date:references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M89cKpCfx7fJeTK1ZJeF7Kou54q/agSh1dh2SFenpnE=;
+        b=f5wLG7Rr/zQARWh5GbXTRNLG1ulnANKMg/gep435muMl77ISD9oRw2yaaq1IgUj+lz
+         lG4mxLn+MEjk0+CEeq+erjEwQ56sAc2B7v7fggJIuq8PTCSh3k1vOvPXp0r8L49Su6Xi
+         EtKp8/bZYHF42A1gxc+cmYJNTbKbBrn2wMwvhKo5fFBu3zOy69fgN1BMfdImWpi6K3He
+         8pv2djEgwWrXi2oIHQb30PtqpQ2QxlOMmU/jepdyJdfQIJoRX9Ak/VTB00JOhzx1hC0u
+         l6EKD/oHHYBi1Mw6JgFJIRkRDfOLTDcpxR9WUqV2/lPttkqHqx0m8UlaID5NeT+0x+V0
+         keYQ==
+X-Forwarded-Encrypted: i=1; AL+hErHqRtwU89mZ8C0+xOquFUsPcCaBYQ+nqgLi/1SDoeX27brsTBW+0epOsata/1FXUdQbgo6U8Ek=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/0YfGBCr/ayeLuvPuuLST5gU1ZXwop7+raOnp17mYsYzuZhhRl
+	54ief/EMB9b4AxcyhWn77qDszMEiJvQ5XtnftzjySf0dM3EOndfWTF7aH2fyKHEaccCyRg/mnCQ
+	y36hF6J4eWt5Rufy6ijcXhqVvx2c1jKc93G8NU+0rkK2CwZ0TJBP+WH4Px9N2b1o1F6s=
+X-Gm-Gg: AZFdTZcPvvuIF8pbRAdMoV4b7BrL8D1mq5P4gqlv3bTdVbkXQdypzjmXf8/ckpQYMKI
+	87TWCEDQPn/tCZMeTW1EJ8sX200WUwI1jBCFWbl83/HdKFaAFst777mh/GA/sTyCDFQCDRuVg3i
+	79l/TGRK+em6/q+J0C22Vmt53ldCwxyXi42pa7oRQ8CpWQ0Q3LjtKWq/fY2V3j6H6DbUkEqFlgj
+	e63SjdD6B6Qpy8sSCid9nwhAOPw6MGm5EcLkQ7BJcS5B8eyp6CicSt2hXfo5mm4bgvQvGXXishM
+	KWd9IojkK8q+uiYxGU3QBGaGfqK7te01UEy6AXiW6msra44ZBSOGAZeqskZdOrSiFElIwklBNdj
+	t6rE7LL42ZxkuAOHIzTgAwxU8acxgeMRRhgzeALD7ag6nvpYS3HmSDfGJxOWjkJqkLYeTm2PxKM
+	8ZD53nXOTPeul08w==
+X-Received: by 2002:a05:701a:845e:10b0:154:e9d2:d741 with SMTP id a92af1059eb24-1b5d70ccb32mr15377572c88.8.1796733248511;
+        Tue, 08 Dec 2026 04:34:08 -0800 (PST)
+X-Received: by 2002:a05:701a:845e:10b0:154:e9d2:d741 with SMTP id a92af1059eb24-1b5d70ccb32mr15377544c88.8.1796733247892;
+        Tue, 08 Dec 2026 04:34:07 -0800 (PST)
+Received: from hu-hsreedha-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646217esm39737844c88.11.2026.12.08.04.34.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 04:34:07 -0800 (PST)
+From: Hariharan Sreedhar <hariharan.sreedhar@oss.qualcomm.com>
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+        Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>, mhi@lists.linux.dev,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>,
+        Len Brown <len.brown@intel.com>, stable@vger.kernel.org
+Subject: Re: [PATCH 0/2] bus: mhi: host: Do not abort system suspend when the
+ MHI device is busy
+In-Reply-To: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
+References: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
+Date: Tue, 08 Dec 2026 18:03:32 +0530
+Message-ID: <179673321262.3664265.778272182013958146@oss.qualcomm.com>
+X-Authority-Analysis: v=2.4 cv=GdSCDgXL c=1 sm=1 tr=0 ts=6b17f941 cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=RVTm2-ItYQUtVzha:21 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=clapZQLdMtV72h6GJrYA:9 a=Kq8ClHjjuc5pcCNDwlU0:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0MiBTYWx0ZWRfX4gHuMcpl5GXO
+ 8goQWa5Q20zwKuDZjKz35HV7VB5PcG1R8ZrG9eY+/QSuA4v/Pnk8CHRHdQ2dATMPy+PsdZssfiB
+ XpTHJ4yI+Zq4q6xPtOffYZRj/ZnyQEY=
+X-Proofpoint-GUID: -anqLeKrssMIzJYQwF4ITLB6cL-y56Nk
+X-Proofpoint-ORIG-GUID: -anqLeKrssMIzJYQwF4ITLB6cL-y56Nk
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0MiBTYWx0ZWRfX+n80RKZO7S1O
+ x8q3Ci4vpyf6saAmjYSMV3iwRRmyxmn9PvljorzQYHSE9clfi0UMyRr4jU23BS5k6hzLT9UcoWO
+ qfVLu4CdbndYT3oto+Nthye4e2EPHzJINDzL4xr92HhhfcgIbyBJBQ16W3d3L0fu5Y638CFOIxD
+ BO8RDd4VfRNtp1UR1yy6xkxW+7Nwb6604O1iK8nKtXqH3RWHQrMZeiP+A9jeWmE2hDWegMhdja2
+ MVPvgtNIiwZH0NN3tDKcxlrbSnI/4X+JjdYyK7vgbaSEhNF2k0b65TkzQgf8G0BqSC5BKOp/fQx
+ ByM52/2wvPwv4q5amOxnVl/WSyZRAcZmAULkL6yWjDQziQYKhhduKCdk7QgrJpL3i79UZZujxze
+ f6YHE8ROIs1JcoFiJnvNaAzqRS1YL8H0Q1HLzPuqN5aEfwT+JfXoAPFhmtXE/mWv6sTW4IL6ca8
+ W0QsA6QWE0K1/psBtIA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0 clxscore=1011
+ suspectscore=0 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080042
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -48,109 +147,9 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] media: radio-timb: set drvdata before video_register_device()
-Message-Id: <FE980E57-34F0-4E86-9B89-7D6B91F26D63@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 20:32:50 +0800
-Cc: linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
- linux-media@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa255a49af603a1kunmbeb81758164fd0
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHRkaVhgfT0MZGkxCQhgfT1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=DQTrYE8mVXpuf7MPqejheFtS7zzRYE+jK+pWrocopqgX4CYNkav0lbD7WQWqB7Mk3Gt9ue/JlA9/K8olUvZKLL/uEiReXqJTTEaq4/PlkNZ3tBhDVPsGa2maddFOWiU62x0spOuRlqIfbnzar/rvF9qZnPUOwygie0JAasAA+d0=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=/o9ThMLYB8AcpfG1J9QXHfyH5+lC3xNLb5yXsVqeUEc=;
-	h=date:mime-version:subject:message-id:from;
 
-timbradio_probe() registers the video device before it stores the driver
-data: video_register_device() is at drivers/media/radio/radio-timb.c:135
-and video_set_drvdata() at :141 (master 292ac9b693fa).
+Hi,
 
-Once video_register_device() has returned, /dev/radio0 can be opened and
-a VIDIOC_G_TUNER ioctl reaches timbradio_vidioc_g_tuner() with
-video_drvdata(file) still NULL.  The callback reads tr->sd_tuner (:44)
-for the v4l2_subdev_call(), a read through the NULL pointer.
+I tested this series on the Glymur CRD device.
 
-Trace from a v7.3 KASAN test kernel with an unmodified radio_timb
-module.  The ioctl came from a second CPU while the probe thread was
-held for 2 s right after __video_register_device() by a kretprobe test
-module:
-
- BUG: KASAN: null-ptr-deref in timbradio_vidioc_g_tuner+0x36/0xe0 =
-[radio_timb]
- Read of size 8 at addr 0000000000000018 by task trigger/82
- CPU: 1 UID: 0 PID: 82 Comm: trigger Tainted: G           O        7.3.0 =
-#1 PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  timbradio_vidioc_g_tuner+0x36/0xe0 [radio_timb]
-  v4l_g_tuner+0x70/0xa0
-  __video_do_ioctl+0x317/0x650
-  video_usercopy+0x3a2/0xa00
-  v4l2_ioctl+0xd6/0xf0
-  __x64_sys_ioctl+0xc6/0x110
-  do_syscall_64+0x116/0x5f0
-  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000018
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-
-0x18 is the offset of sd_tuner in struct timbradio.  On a kernel without
-KASAN the same read faults in timbradio_vidioc_g_tuner() and the task
-issuing the ioctl is killed by the Oops.
-
-Store the driver data before the video device is registered, so that an
-ioctl always finds a set up timbradio.  The error paths need no change:
-a failure of video_register_device() still jumps to err_video_req, which
-only unregisters the v4l2 device, and timbradio_remove() reads the
-device data back with platform_get_drvdata().
-
-Fixes: d44d1f3bfaef ("V4L/DVB: radio: Add radio-timb")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/media/radio/radio-timb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-radio_timb module built from an unmodified v7.3 source: a VIDIOC_G_TUNER
-ioctl on /dev/radio0 from a second CPU while the probe thread was held
-for 2 s right after __video_register_device() by a kretprobe test module
-produced the report above in 3/3 runs.  With this patch applied the same
-test gave no KASAN report or Oops in 1/1 run, and the probe continued
-and completed normally.  checkpatch --strict is clean.  The probe order
-is the same on master 292ac9b693fa, where the patch applies.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/media/radio/radio-timb.c =
-b/drivers/media/radio/radio-timb.c
-index a6069b106fd3..779e257a1bc5 100644
---- a/drivers/media/radio/radio-timb.c
-+++ b/drivers/media/radio/radio-timb.c
-@@ -132,14 +132,14 @@ static int timbradio_probe(struct platform_device =
-*pdev)
-=20
- 	tr->v4l2_dev.ctrl_handler =3D tr->sd_dsp->ctrl_handler;
-=20
-+	video_set_drvdata(&tr->video_dev, tr);
-+
- 	err =3D video_register_device(&tr->video_dev, VFL_TYPE_RADIO, =
--1);
- 	if (err) {
- 		dev_err(&pdev->dev, "Error reg video\n");
- 		goto err_video_req;
- 	}
-=20
--	video_set_drvdata(&tr->video_dev, tr);
--
- 	platform_set_drvdata(pdev, tr);
- 	return 0;
-=20
-
+Tested-by: Hariharan Sreedhar <hariharan.sreedhar@oss.qualcomm.com> # Glymur CRD
