@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796748168;
-	b=DIEP6yiIRdPyxmLXajPxMjfeFDW0HNfuds6yj+lv9W1dMKI0IDCXJBdtA6iEQ0Pff4BO
-	 OqvVhfPfTvV9lXkoj68YKbqtDF37KeedYmfDay52xTKNkdptKsl+N6GxveT++/7fhXYpO
-	 9s+K2nLXzMlhmVL0oFagQ3BSBEYuI+EksBzPxCoPcyTDE2dya1XbkCYgsizF0/+6fqMLA
-	 5l+KyX7n3XcOQskdKC9aaC9Zlg7OJQ3F/fs6nbLtazXM5/tglFTBNR/bHT35xR2UM1x09
-	 KslqoW4+8ul54WHrfBNFkNlsg2hf7KwBhwEqHBY+lPA2XZRzMaxlyfMuB1k7GUvSuQw==
+	t=1796748299;
+	b=f/137L+o6S4CMuUWr2iM44hAZiD9iogQojLn/P5U0n7dyvOnb7XsUISSSNtgxdwGmLtt
+	 O/qP02+NbrEAC1VUVN0xOA92xhNL2yHiwxxJ+WJpWBl3KnwFr5EHkDyoaTKqFliyMT9ZX
+	 ibXH5clJGPKD8FW7+XJj2L6qjBIe2690mH+GgqF3JtncHey/YIcA2iKksQm9QLPUXVqAc
+	 +VzqlkwnqYmYzNywEbqRpTQSAy2n2y499nLBDNjtVdQPT3sD04+3Ln8Brk/r8fR8R+pN4
+	 Ol60+dpst0sVEUnQfD1fYY5W0IsZHd26avMf8v55LW4kgjxgWWMDnH9X4VEqroBwtTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796748168;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qw40XCKJNiarMMkb/Ini2Er0ryLCLSVDdf/57X9r9ec=;
-	b=hhTgvxf+nkjAH888UACi8MqobMnLJa8tKiwGIN+jUQ0P6CCNfLA1IQhvnCkKO3FuUH68
-	 3x3+W98TovBnOrSvvUdx+XCRlrdrUdpo1rfvHVUegtoqxXKevftcHLZzwcu6m9s4JRucU
-	 2u0Zpv9sx0ecQui7kJP0DlvF+rY8+HANRgg7YoIyoGwFH+hWOzf/1JQzl21Q03oBuok7J
-	 xKrPNCF8NI6pNip7LzH22bZzGANNbuYa0Cv8RCaxQEJ4Kid06E/XXTs7+qChEKEairBxx
-	 makc+oYbeb0qngkpoHRIiAtdW5cnu92mfOKUvA+jPl7GiqU5cnUEic/koxN6kaFOWPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748299;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=j9qe6DSdydNm2ni6CzAgib5S9eAfdCoUb4vhiP36tkE=;
+	b=YAwUYy8mzOrqXm/edNDTszJYIB7LRYaFPha1fUcrPEquvVp0TDpK0qQquu+HLJNN4AWV
+	 3hSeJVRjRS17LtMgKIY00eN+vc9Pja6pqUrWhvkIHrN+sJwY4Fp/acGqRzmjinnuTP2Nm
+	 U6WuQZVewsae+lS6rzyYD2GREMiCbdr6/Hduj3ps7ayKiA1pZZjr1Y3TdsUgiefTfuBEd
+	 +zsfSM86NVuvu0NnUrHCHTyzvU7BqYrziiKmpuw0xK8TS73XGEKlLau+eHplBg6pOjUul
+	 7pOxQie3DI4eIoTF9xvyEVsnFDrmO7xHhRpUtgvCqFsAZHcGmR5Na6pyinwNZNXreoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfjNhAMh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ny8M92En;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2F3606A32F
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:42:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E00606A31D;
+	Tue,  8 Dec 2026 16:44:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfjNhAMh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08ABE1F0092B;
-	Tue,  8 Dec 2026 16:42:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ny8M92En
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5D11F00A04;
+	Tue,  8 Dec 2026 16:44:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796748167;
-	bh=qw40XCKJNiarMMkb/Ini2Er0ryLCLSVDdf/57X9r9ec=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CfjNhAMh2WypTv1ufMfXgwE6kBi6n2UwtjBGQDkOQRfXazRNq766rFKVh2V2WsMuC
-	 M+cZI80V9lotSq6X+b/DbRB5I8hv5qWeqSWS3r/PImn6gxel5fLjb0GiWlV1TwWLbi
-	 b94pybYvvQYQRSTwSTjX1VXZaBH5Lo2viXksw3pX3WTArqAheTGWsEOEWmNz5lfVPS
-	 4kwlb9RjqFz427hO9iWI6TMNxh1FPcTTePpdgd2/UrFHdyBsCv262uwvR3Ez8Z/GAQ
-	 kTC2z8A1cYvxyOHjB2DEMSBDRCmWdZ2CWQQV/IfmkbyVR9mqk8Te7f4HYLC5/JxJM4
-	 mWzrNA/f8jDNQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Daniel Wade <danjwade95@gmail.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] mm/memory: mark unshare copies dirty to fix MADV_FREE data loss
-Date: Tue,  8 Dec 2026 11:42:45 -0500
-Message-ID: <20261208164228.2902670-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120736-untagged-applause-3129@gregkh>
-References: <2026120736-untagged-applause-3129@gregkh>
+	s=k20260515; t=1796748299;
+	bh=j9qe6DSdydNm2ni6CzAgib5S9eAfdCoUb4vhiP36tkE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ny8M92EnANdmDAwv7VpNc11S9CCNWplzvcLWq/0tjf8bf++tz+mYMuTAs+aQYtYXn
+	 6c/nJu8VxL1fafKfBkqYpZOcnegqW9Ec+5ae11DG5uufcqUKD4U3GHAFiMChu2pv95
+	 cehz538GksRxylqfV7T7r3rtxshj+ZsP6jrCTXMQBRwa0mBx9GKMOMLentdBsxcNla
+	 8TjYlPFW12NRm8homTALuDtSHV02p9zY7z7fhC9TQCMzZJ6zGtBqtnBHK/f4Q5l50E
+	 lj/MukNGpxLdNsCoowQssELjDhLTr1GT2m6DHpZ8TU3DgSr+E32LTuBvT9+6cNSwiK
+	 GZqCeosKWwhcg==
+Date: Tue, 8 Dec 2026 17:44:55 +0100
+From: Thorsten Blum <blum@kernel.org>
+To: Andrey Misiurov <amisiurov@cloudlinux.com>
+Cc: krzk@kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] w1: therm: restore kstrtoint() parsing in alarms_store
+Message-ID: <axg0B3uM3K3XDTL9@kernel.org>
+References: <20261208034905.894692-1-andrey.misyrov@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,56 +55,62 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208034905.894692-1-andrey.misyrov@gmail.com>
 
-From: Daniel Wade <danjwade95@gmail.com>
+Hi Andrey,
 
-[ Upstream commit e81dfb6df941a84ec004b1eff0a5492ca919d537 ]
+On Tue, Dec 08, 2026 at 04:49:05AM +0100, Andrey Misiurov wrote:
+> From: Andrey Misiurov <amisiurov@cloudlinux.com>
+> 
+> Commit 761fcf46a1bd ("w1: therm: Fix off-by-one buffer overflow in
+> alarms_store") fixed the overflow by dropping the strcpy() copy, but
+> it also replaced kstrtoint() with simple_strtoll() on the sysfs
+> buffer. That changed which input is accepted:
+> 
+> - a leading '+' is rejected: "+25 30" and "25 +30" no longer work;
+> - a bare '-' is taken as 0: "25 -" sets the alarms to "0 25";
+> - junk after the second value is ignored: "25 30abc" sets "25 30";
+> - a huge value wraps: "18446744073709551615 30" sets "-1 30".
+> 
+> alarms_store() returns the full count on a parse error, so the write
+> reports success and only the kernel log shows that nothing changed:
+> 
+>   # cd /sys/bus/w1/devices/28-665544332211
+>   # echo "10 20" > alarms
+>   # echo "+25 30" > alarms
+>   # cat alarms
+>   10 20
+>   w1_slave_driver 28-665544332211: alarms_store: error parsing args -22
+> 
+> Copy the buffer with kmemdup_nul(), which leaves room for the NUL
+> terminator, and parse it with strsep() and kstrtoint() as before.
+> 
+> Fixes: 761fcf46a1bd ("w1: therm: Fix off-by-one buffer overflow in alarms_store")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
+> ---
+> Found while reviewing a backport of 761fcf46a1bd.
+> 
+> Tested on 6.12 with a small 1-Wire bus master module that emulates
+> a DS18B20. Before the patch "+25 30" fails with -EINVAL and
+> "25 30abc" is accepted as "25 30". After it "+25 30" sets "25 30",
+> "25 30abc" fails with -EINVAL, and "25 30" and "-55 125" work as
+> before.
+> 
+>  drivers/w1/slaves/w1_therm.c | 25 +++++++++----------------
+>  1 file changed, 9 insertions(+), 16 deletions(-)
 
-wp_page_copy() only calls pte_mkdirty() for write faults, so the copy it
-makes for FAULT_FLAG_UNSHARE comes out clean. Nothing marks the folio
-dirty either and there is no swap entry.
+Thanks for catching this and sorry for the regression.
 
-Unshare faults come from R/O GUP pins, like process_vm_readv() on a page
-shared with a child. If the process forks after the pin is gone,
-MADV_FREE in one of them marks the folio lazyfree and reclaim frees it.
-The other process then reads zeroes.
+The changes look correct to me. Feel free to add:
 
-Mark the copy's PTE dirty. pte_mkdirty() also sets soft-dirty on x86, so
-take soft-dirty from the old PTE in both directions.
+Reviewed-by: Thorsten Blum <blum@kernel.org>
 
-Side effect: smaps and numa_maps count an unshare copy as Private_Dirty
-or Shared_Dirty rather than _Clean.
+On a parse error, alarms_store() still logs the error and returns size,
+so userspace sees a successful write. If you're up for it, that could be
+fixed in a follow-up patch by returning the parse error instead.
 
-Fixes: c89357e27f20 ("mm: support GUP-triggered unsharing of anonymous pages")
-Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Wade <danjwade95@gmail.com>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261117100622.807-1-danjwade95@gmail.com
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Adjusted wp_page_copy() context for page-based mk_pte() and the pte_uffd_wp() and pte_mkuffd_wp() helpers. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- mm/memory.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/mm/memory.c b/mm/memory.c
-index 87436da4a9f35..d6246e5d4d51b 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -3427,8 +3427,11 @@ static vm_fault_t wp_page_copy(struct vm_fault *vmf)
- 		entry = mk_pte(&new_folio->page, vma->vm_page_prot);
- 		entry = pte_sw_mkyoung(entry);
- 		if (unlikely(unshare)) {
-+			entry = pte_mkdirty(entry);
- 			if (pte_soft_dirty(vmf->orig_pte))
- 				entry = pte_mksoft_dirty(entry);
-+			else
-+				entry = pte_clear_soft_dirty(entry);
- 			if (pte_uffd_wp(vmf->orig_pte))
- 				entry = pte_mkuffd_wp(entry);
- 		} else {
--- 
-2.53.0
-
+Thanks again,
+Thorsten
