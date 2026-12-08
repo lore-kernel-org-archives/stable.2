@@ -1,66 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735305;
-	b=GVvPaAPSwg0G3+NqSXHps5GiNsNo9zZAeH17Q1GyGcfMFumSJ1e017cZImxuYQE2U624
-	 fA+6zzFAkHwT2BqJlPIYNk0qNUHy8lvXvzNR0HyvYodNGjt0EeKQ1PqXOOXCuEZkIajDY
-	 04Ysa79A8dA/dpscNdsaN1tXm31qG9CqVb10ANrBOwDtr+0x8+TCH9Tdj072VGV7S1Vlz
-	 1+IuLSqk7e/UJklYSQBgVGW+kYnDnlk9ck1ZStvhQ/I8iuuyqzR8DKtaZyIqDwWVchNhK
-	 pblpQCJ5RwPK4dGeewI/dR+wxNqInBDCn4qejO867blFsL1TvENyIwVlcj8qY3j0rSA==
+	t=1796735318;
+	b=aBvTAMcg7U5z23c7Rw+uMcV1p8B7hEsR7CoA3DAMye3Ans9tW6gWR39U1AbHUN+/cr6W
+	 rIL4GVtclX9x3x+M0XLExneu/zspwDraEOPEJQLGoWOpp7YSxcfpxGlfgGtSh9YBUEI8u
+	 wtLr9FLktc2UYJFEWc4l9QU3CVWOg1eBQb44a2rYKrzQmxfYyYza+2IpZKPoUZ4ZNy9gU
+	 oht4+sq7mdVybi3VK0sPDWJCtj51uVjR+DkNtm1aZ+Uv08Mz9lknRGHc/g519r30L2SCi
+	 0FEIUCjlOxYui3Guyps/KyYLnaabDUP9TnrSJa9CTx8pnUPmaTvFif6GDq4fC78dP4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735305;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=x76nJAxFLit8IJgI8gGPIpCrt20LrVBqenqta2cHSEQ=;
-	b=0hfhh2UiXtyCQ146SgBZ8BjXRS3HtzMuubA9joz07spjdUaujIj/c09vZmHzWbvAv7Zh
-	 Gq3kq9ixPNbwacrJi7U4FJoHeHl/17EAlN3EjyosM/5fZnQpvwYYjhTIYK85CGp6mS1Pb
-	 CHqiPNM9wYFTmMwwGlVyV0FwXu7tcXIH8Z7dfrwDsG9V2pDSUYOAlf1MonJhp03N1ojwQ
-	 NjYNlgtcOGYg/fRyZc7sU9CCwq45Itjr/bPdhC2zpR7S9q5ns71L2c0o25f/CI5f6UneV
-	 l3zPhh7uMMA8LDSke5Do7biBkVaVzXsDZ93RBN/2rX6Jqw+SgccOfhqFA8NYaX5vKdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735318;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type;
+	bh=WHoooxbCWUYUiNOY8f4A357j9yZpAdgjVkpJn7aOjsc=;
+	b=Vf1qjQRHgPG82z+DnndWd9IXG0qvMbi1tE0mx+E8AhLVDywdoh+YK4S4aPZsdTpQ7q77
+	 cVq/xh2ZIilOAVK1EsrwzoqzdGgDsfdJkbpjmbDYCaUMQL4r7F4wl1upLpJMWBfOaEQtf
+	 T1LeegPo/qFqcPd5LjH5BKDl0c9Sqwrpd9v0SCDtM/Vw+C86Eb4HoDq3ujCSe925daGjP
+	 +qAGShtjg5YG9giPpBc/gp2eFjLFZ65p8tSIgi7e9Zypl/94JohJ+E5vkcBsEdEMGEKrj
+	 Q6mOKju3oVZeJYddgzRmFbQ8aEBuBr51YGZ/FlFzFGbimOido5ibD5rXg7mggW3Kqzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=LvgS4C5E;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GqctifiR;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D995606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 13:08:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D995606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E90606A32F
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 13:08:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10E90606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=LvgS4C5E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=x76n
-	JAxFLit8IJgI8gGPIpCrt20LrVBqenqta2cHSEQ=; b=LvgS4C5EdTmZZlwRJC7h
-	wTMEMtv/bTGumvT4ZxyRCEPToRTTjEjV+1wl0v7jqAaBYIVqSbo0f0ZeiOxys4+f
-	kqIM2gUtMdsBMvF0MbZ7MkorfoCub6WacEVwcXQZjNaL/LGURQec6/yxrHRUv2JH
-	FY5YY4IR3sH6rJYVYs5IHjLyfVHB7K1ZusjCTyN3SjBZ5gqg3LbeghwIviqNO9ZO
-	codjjSQOOF80VCr2EL9ONVaMRI8VflMPHpYR2YRU0hw9jOCJUH/rB8U+pGlosWbS
-	EIQ3+AmiAAaa4h5DdzBuEvLMxcI60Ok2xd1y3RjXyatDhLN/OMSQ3V39rPv8iLa5
-	6Q==
-Received: (qmail 2313038 invoked from network); 8 Dec 2026 14:08:19 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 8 Dec 2026 14:08:19 +0100
-X-UD-Smtp-Session: l3s3148p1@1ulCCR9ixokujnsb
-Date: Tue, 8 Dec 2026 14:08:19 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Ulf Hansson <ulfh@kernel.org>, Josua Mayer <josua@solid-run.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Phil Blundell <pb@handhelds.org>,
-	Samuel Ortiz <sameo@openedhand.com>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 12/13] mmc: renesas_sdhi: Fix SDIO manual tap correction
- in SDR104 mode
-Message-ID: <axgBPsrL-DnP9gzt@shikoro>
-References: <20261123191703.179283-1-lee@kernel.org>
- <20261123191703.179283-13-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GqctifiR
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5552751333so340905866b.3
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 05:08:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796735316; x=1797340116; darn=vger.kernel.org;
+        h=content-type:in-reply-to:autocrypt:from:content-language:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WHoooxbCWUYUiNOY8f4A357j9yZpAdgjVkpJn7aOjsc=;
+        b=GqctifiRfP6y2u7V70NiWdOYRNUwgCqWos5h//R1vrAV6guU2Gpqwyqhsn7x9gS6Lv
+         ifUNcKtR8Z9/zjl1me7wsEDywdCZEP1kV06nr803AnoRRbjYwVSdsYRQfbM6OqKHxgtE
+         NGeSgumR44tByae1z8b7M4Xmc7KpSVcC7GXv7Br2id1OFi9fGOkD6576SHkiP0/I1BXw
+         i2OZTbe3ctFnfA7r3FgaYf+giT8h9g3hc29JBDXrm2ycKlQ1fB1MpfXsSVN+/IxZnVuv
+         OPYJZ5BZwg1e0YSC9RW5pSAKj75VdvJDODtX24A8kXVcuHXZqu47w+MQv6eUhUcP320a
+         r9Og==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796735316; x=1797340116;
+        h=content-type:in-reply-to:autocrypt:from:content-language:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WHoooxbCWUYUiNOY8f4A357j9yZpAdgjVkpJn7aOjsc=;
+        b=iXVAYBkTeoaBEtKTtnE8upiqA0Sal474+hlLMPrkCQcF0uYnypdwdcRVBhamhLBX8L
+         JxjUEjw4yNXaZbZIa1KTbzoZFZDAtE6QLTQ2GdDEVK8Y+DgjUYR6MG3i5viG0AMyP251
+         d3SmUccoyGWUBbZytGvWWvCQGzZz+gwK/riIDfpF3Uzyefttslxtw6cCO3hfzJz9kHNw
+         6q1ClcrwGljpPccUBrMsw3Ozw7zAMQMmsBrYZaNro3AfgQrWwO60qalUeT0IbQCUUJvY
+         pLaUiroQvgd2W8WWOECkJ23HK+byeR/gFiLu857rjY5NQ24JDuL7fmZ1qsjRJcFm4nPf
+         yJKg==
+X-Forwarded-Encrypted: i=1; AL+hErFLQ3tC+0U9zu8d3oNNjfQw/cOdzEjKh+JMb8abquzY149o8WAp32jnRH3HlJs78jEhIjW8NIo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3X/2ruAH8TkJzV8mN+m/fw7y9qObiOt4UdHY8nH246ZcG8wJQ
+	TtfQipO/IRloC+eSujQWHYf9Ui4414275X2DhhrKWi8+2bO9gCxVUpaRbkP8rHk15nw=
+X-Gm-Gg: AZFdTZe/+nQqrhU8VT1jBd7bNOPtkrLZT6OpVxB0kE9gvKxcC1AaIcc25bY/CMHnKSJ
+	RgBDC18VFQYV9BzKNB7LlJdZUzYuiHadguwcIzr2AKnUFJtBtcA9OXe0mNhWM8jpzKphBcHtRXR
+	4Lgzovu8NtsUeKj/rlbzGLsDK/QM7ClOAlRtP8QZXU8Y8P0RANOIgQ8JUfCtG7WFhAIFkI4pDtr
+	vNFN1VfOHNVGiS8IDB7hdLPtictmZ3nl4UU/ELrmvbKm5iwf7wPqSg09Zt8TCEZdxuLaPEho+e3
+	eLG9n8rRu3VogV3dsvsrtaRzMAr2JWAynhJCEQxOyIa39sTNVBgHkHdcnNkQcD5iK8VIdt2yk1g
+	K4sSdzM1OQDnjgAebei8izF9y0xC5v2fcenhl5LgdmtCkjwXJuIQM+lFdgpqy4vKKo3XNFaqVlv
+	lR9qc/tEy4aoRizA+DsauTBlHku/OMKJOOb3RjCHNGtxfVjSseIObFDDO0oYrZoyUYu1mnt0hfK
+	LPCkakaa7NiZM/A+wMdqelUoStxo5zFEJiqsgY+tlk1Q1XsLdQCFO3/4KVX67/XWNF1MWLFOzZN
+	PZrxJhiOWLjDZAeTTzgf9miuupaq873cHGUUhPV+po59WaWwa4zCl6A0lawn/qugSbmtF/fErSy
+	zorcMII2SAy8o38BUxk3I/4RaElg8edXmgREV8EPA8KVyVa53PA==
+X-Received: by 2002:a17:906:794f:b0:c51:de44:dcdf with SMTP id a640c23a62f3a-c526269dbbcmr878382366b.43.1796735316349;
+        Tue, 08 Dec 2026 05:08:36 -0800 (PST)
+Received: from ?IPV6:2a00:12d0:afa3:c01:92cc:e257:77ba:97a1? (2a00-12d0-afa3-c01-92cc-e257-77ba-97a1.ip.tng.de. [2a00:12d0:afa3:c01:92cc:e257:77ba:97a1])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c559029615esm8587166b.71.2026.12.08.05.08.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 05:08:36 -0800 (PST)
+Message-ID: <34da4815-0817-41b5-853b-b826193a8c21@suse.com>
+Date: Tue, 8 Dec 2026 14:08:35 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,65 +91,129 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="vV7pGtcn44NsLJ85"
-Content-Disposition: inline
-In-Reply-To: <20261123191703.179283-13-lee@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] xen/xenbus: make XEN_BUS_ID_SIZE large enough for 5-digit
+ domids
+To: Lunfan.Zhang@citrix.com, Stefano Stabellini <sstabellini@kernel.org>,
+ Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
+Cc: xen-devel@lists.xenproject.org, stable@vger.kernel.org
+References: <20261208-xenbus-bus-id-size-v1-1-3569ee6e0f02@citrix.com>
+Content-Language: en-US
+From: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
+Autocrypt: addr=jgross@suse.com; keydata=
+ xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
+ ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
+ dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
+ NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
+ XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
+ AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
+ CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
+ mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
+ G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
+ kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
+ Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
+ RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
+ vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
+ sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
+ aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
+ w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
+ auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
+ 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
+ fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
+ HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
+ QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
+ ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
+In-Reply-To: <20261208-xenbus-bus-id-size-v1-1-3569ee6e0f02@citrix.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------BgGBVgCqiX2d7xEU1cdGjeqL"
 
---vV7pGtcn44NsLJ85
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------BgGBVgCqiX2d7xEU1cdGjeqL
+Content-Type: multipart/mixed; boundary="------------5GgJ6hAM7jEWx5KnaicA2Mr0";
+ protected-headers="v1"; hp="clear"
+Message-ID: <34da4815-0817-41b5-853b-b826193a8c21@suse.com>
+Date: Tue, 8 Dec 2026 14:08:35 +0100
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] xen/xenbus: make XEN_BUS_ID_SIZE large enough for 5-digit
+ domids
+To: Lunfan.Zhang@citrix.com, Stefano Stabellini <sstabellini@kernel.org>,
+ Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
+Cc: xen-devel@lists.xenproject.org, stable@vger.kernel.org
+References: <20261208-xenbus-bus-id-size-v1-1-3569ee6e0f02@citrix.com>
+Content-Language: en-US
+From: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
+Autocrypt: addr=jgross@suse.com; keydata=
+ xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
+ ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
+ dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
+ NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
+ XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
+ AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
+ CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
+ mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
+ G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
+ kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
+ Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
+ RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
+ vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
+ sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
+ aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
+ w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
+ auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
+ 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
+ fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
+ HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
+ QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
+ ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
+In-Reply-To: <20261208-xenbus-bus-id-size-v1-1-3569ee6e0f02@citrix.com>
 
-On Mon, Nov 23, 2026 at 07:15:56PM +0000, Lee Jones wrote:
-> Commit 30fa7d53afd4 ("mmc: host: renesas_sdhi: Fix incorrect auto
-> retuning for an SDIO card") switched SDIO cards from automatic to manual
-> SCC tap correction so that DAT1 SDIO interrupts would not spuriously
-> shift the sampling tap, but exposed two logic errors in the manual
-> correction path:
+--------------5GgJ6hAM7jEWx5KnaicA2Mr0
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-These are two seperate issues in my book?
+T24gMDguMTIuMjYgMDg6NTgsIEx1bmZhbiBaaGFuZyB2aWEgQjQgUmVsYXkgd3JvdGU6DQo+
+IEZyb206IEx1bmZhbiBaaGFuZyA8THVuZmFuLlpoYW5nQGNpdHJpeC5jb20+DQo+IA0KPiBB
+IGJhY2tlbmQgZGV2aWNlIGlzIG5hbWVkIDx0eXBlPi08ZnJvbnRlbmQgZG9taWQ+LTxkZXZp
+ZD4sIGFuZA0KPiBiYWNrZW5kX2J1c19pZCgpIHJldHVybnMgLUVOT1NQQyB3aGVuIHRoZSBu
+YW1lIGRvZXMgbm90IGZpdCBpbg0KPiBYRU5fQlVTX0lEX1NJWkUgKDIwIGJ5dGVzIGluY2x1
+ZGluZyB0aGUgTlVMKS4gVGhlIGRldmljZSBpcyB0aGVuIG5vdA0KPiBjcmVhdGVkLCB3aXRo
+b3V0IGFueSBtZXNzYWdlLCBzbyBubyB1ZXZlbnQgaXMgc2VudCwgdGhlIGhvdHBsdWcgc2Ny
+aXB0cw0KPiBuZXZlciBydW4gYW5kIHRoZSB0b29sc3RhY2sgdGltZXMgb3V0IHdhaXRpbmcg
+Zm9yIHRoZSBkZXZpY2UuDQo+IA0KPiBFeHRlbmRlZCBibG9jayBkZXZpY2UgbnVtYmVycyAo
+eHZkcSBhbmQgYWJvdmUsIGUuZy4gMjY4NDM5NTUyKSB0YWtlDQo+IDkgZGlnaXRzLCBhbmQg
+ZG9taWRzIGdvIHVwIHRvIDMyNzUxLiBXaXRoIGEgNC1jaGFyYWN0ZXIgYmFja2VuZCB0eXBl
+DQo+IHN1Y2ggYXMgInZiZDMiLCB1c2VkIGJ5IHRvb2xzdGFja3MgdGhhdCBydW4gYmxrdGFw
+MyBpbiB1c2VyIHNwYWNlLCB0aGUNCj4gbmFtZSAidmJkMy0xMDAwMC0yNjg0Mzk1NTIiIG5l
+ZWRzIDIxIGJ5dGVzLiBTbyBvbmNlIHRoZSBkb21pZCByZWFjaGVzDQo+IDEwMDAwLCBldmVy
+eSBkaXNrIGZyb20gdGhlIDE3dGggb24gZmFpbHMgdG8gYXR0YWNoLiBEb21pZHMgYXJlIGhh
+bmRlZA0KPiBvdXQgaW5jcmVtZW50YWxseSwgc28gYSBsb25nLXJ1bm5pbmcgaG9zdCBnZXRz
+IHRoZXJlLg0KPiANCj4gUmFpc2UgdGhlIHNpemUgdG8gMzIsIHdoaWNoIGZpdHMgYSB0eXBl
+IG9mIHVwIHRvIDE0IGNoYXJhY3RlcnMgd2l0aCBhbnkNCj4gZG9taWQgYW5kIGEgMTAtZGln
+aXQgZGV2aWQuIFRoZSBtYWNybyBpcyBwcml2YXRlIHRvIHhlbmJ1cyBhbmQgb25seQ0KPiBz
+aXplcyBvbi1zdGFjayBidWZmZXJzLg0KPiANCj4gRml4ZXM6IGRmNjYwMjUxZWI1MyAoInhl
+bjogYWRkIGJhY2tlbmQgZHJpdmVyIHN1cHBvcnQiKQ0KPiBDYzogc3RhYmxlQHZnZXIua2Vy
+bmVsLm9yZw0KPiBTaWduZWQtb2ZmLWJ5OiBMdW5mYW4gWmhhbmcgPEx1bmZhbi5aaGFuZ0Bj
+aXRyaXguY29tPg0KUmV2aWV3ZWQtYnk6IEp1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNv
+bT4NCg0KDQpKdWVyZ2VuDQo=
 
->=20
-> 1. renesas_sdhi_manual_correction() checks !priv->card_is_sdio instead
->    of priv->card_is_sdio before ignoring DAT1 mismatches, so the SDIO
->    DAT1 check never executes for SDIO cards.
+--------------5GgJ6hAM7jEWx5KnaicA2Mr0--
 
-Looks correct to me. But I wonder why this if-block returns false (no
-retune) while the comment in renesas_sdhi_sdio_irq() says that it must
-retune when an SDIO irq happens? Shouldn't it return true? Or is the
-comment wrong?
-
-> 2. renesas_sdhi_check_scc_error() already returns early when running in
->    4-tap HS400 mode, yet still passes the hs400_4taps quirk flag as
->    use_4tap to renesas_sdhi_manual_correction(), halving the 8-tap
->    SDR104 and HS200 tap index when writing SH_MOBILE_SDHI_SCC_TAPSET on
->    SoCs with hs400_4taps.
-
-I need a break. I am currently confused why we even have
-sdhi_quirks_4tap_nohs400() if 4taps are only for HS400. That doesn't
-make sense so I am probably missing something I knew a few years ago.
-I'll be back.
-
-
---vV7pGtcn44NsLJ85
-Content-Type: application/pgp-signature; name=signature.asc
+--------------BgGBVgCqiX2d7xEU1cdGjeqL
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsYAT4ACgkQFA3kzBSg
-KbbiYQ//RW+X0JCLYDzjVDH/3oXUQL/4a6s3+8DAkI/PaE93yVqbuzw/csjUJflD
-625v9DdENqF2ON/42wBjIPDc0qJKjCXxkkPo7f9f6mGnBm65y9vl04zPa6sTB7nG
-THnzQqSLK3Od5TcjuA6wi+gRnTiYSkza9NidUXtuYfFk+qS325F1xhu36Mf3uUzD
-b5CBbIrXXNaoqIuh9TD5kZ9kzZ4YNjrAdfkAXGVvzgsPTZtib7owiIiYv4BQVSOU
-Qkl8TUxay29H75EM5miB+YUddPxHcmyI6/TRBZQE5yvTnZglUpianLmAwABcLnQj
-LYUKZE6IJgY5E4zSv0DtmMRxklTiFgjs2/ktZts7FvaXNQgVQtc90l8pJOKGbC0n
-JiPCmOof5YIXRP4VBB9R8TjdxFz5bPpI5QUv7Ta4eKmMpe5JClkn/zPV+fHbhxnu
-gok7/EtsPsfdZuOAqYIqCvF+PEXpwb6wRR43duBD6NkLOOQfLazxngwU+uh5rOTt
-1aNyLObnevied0mrDg+Rib2ZQVGotxGEHrTzy1YFUNACFMECGSyoX8McB31G5XG5
-J7QArmFusA2kzbPGqbRnyC/a/7utl8zqIeNq7GxpNvksWW2Ijg5Rf2kIQSDDawMv
-29y130eYevmS5cvGu05JiRAcptKtEIw/rhvpabv5qcRHGWqZ+2I=
-=C0Um
+wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsYAVMFAwAAAAAACgkQsN6d1ii/Ey/L
+EwgAn5eCxjgsUJ3X6fctbQ5v3Dj+8SQS6+7EgEeqAW2156tieoOtlpPNJfJ8M3rxjFWHPpf5Q3+K
+pjgKBEoAva+wK9Rb6wTil1MHZnB35pHHeHH+B2vgle93eiqAkBwqUNYImG7y1Iy7Scu8l05gPHwI
+0Jk+1tqeXG6XReS4rBajrLljzvZD67zIlSN9LtpfZfQaXkw2eCkCAZ3KY3CS1KbvgyUWayLTjZw5
+84Yj3UPu7j9TN7P1Js5I5zZL5nD6XMBOJKrDLpF2VJxxwL4jkczhUh0wU93At5yqnlAw7b4aJgUi
+l31a2033LV7JA6UEiY7F0qQfxBbzpet0iShnNvbSGQ==
+=0woj
 -----END PGP SIGNATURE-----
 
---vV7pGtcn44NsLJ85--
+--------------BgGBVgCqiX2d7xEU1cdGjeqL--
