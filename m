@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796748928;
-	b=xwu3Hh/olLB+pVwxfAMvhowCsUejRlDwiB6H2ep/ImKqefeCYsoireMsmIPY5v6/PYF0
-	 g669y4QWk9tzJQg2Ydf4bD3GR6tNNT8VY5M45c2uADI8dxs0ZomNyQFJfloOQn75YiOei
-	 hD3HriWhjUvU9nP2SN+n1enKJUPPeU4GPQ31gtkkPuMF+uq4no4EzEqYYc2n3+oJCivJb
-	 cuJRuIhIATpaO4tAPwizgwVOukpo5AtVWl6yfGf0H8mldL1PS7BKb+FLRqUg1JiKmKeHl
-	 5KVQI77QpXRJ3+qRKU4sUS79vrsgQTaPpPkYxt73o7aT10WTS7AJagsL4M5HaO8fbGQ==
+	t=1796749240;
+	b=kyfvP5rEW06d3JpnRne2SvQBsR5RHbgQTxLHgof6mmWDhmrFUWViKmXRfK1XxzrKub4f
+	 nlGKx+oXFg42m7KvJ+wz0+udkQzhN4AOdqkaHvjK2WWa6Ez9mBsbiKst8IgRkn1eWmMzS
+	 YqbsYXhWf9lvtdOanlX3y7OR8L13R0TVOaaLfYGO4a+569Rg5tLxZt19C031CDimS3SvK
+	 CUYa0W0GI0hQcE/huWlBC0IOBumtAxtCZvdY0Vdw/QeFtIxC9eYNEZ97/iYYKncKT8F7j
+	 Yu3Yf4d423BzNJJuV+0hr2jsfc10ddY4u9saCYduZaoRduLKT5iVlRGIDU0hN2NLc9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796748928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749240;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bLj++5WebkQ2UEc/t4K3HtgRF0LJ3qFnrybuYZXvkgI=;
-	b=Zklp52GfoLkhBk948F3k41UvliekQKBE+nuwG4SdWXS2jwZdJkI9y34B+ysibWeanfrI
-	 pJHg2vcqjEOrqCPmBrwCEUACnaqFR259okyRDX+JHBzTBfM7ENJQZQwsOgUG/YZ9WvwL9
-	 hvZYN6I+W/WgqdqLsIdp1mBD0R+LuPtv3E4lcK36gmHP2hyolLrnU/B4qeNgSpu/UcDtT
-	 rENDUmBfrNrtUQcfsyTzTXC6kFcvTtYVV3cAM8QPxiMAdnw6N/FWHuQ9BNrzml7+V83xi
-	 6008CgM/oskDPGqCyoasOof/20JDANE3LPfPi8ELI3U9wdNXgzP3LjSzVo3XTFzbBbA==
+	bh=APyy9mk9UqTexPbTAPrStId++ysCy3v8OomT994XKAw=;
+	b=FvAqPMnnDErPbTggnl3H1PvqmxF4ZGVuT/AyZW3sqmY+1lwQOy3ekWjdtumkdvEtEl4x
+	 C0uK7txwKUmGcnZu91dzSqeYsjkytlp/Cjlgz1ct/Z5mBt+9NcrUN/tz3am25wDDsIS0/
+	 JKnTDdtxvHab45NRKsF0Q685bOydYqDrcXqm57Ws2PQxpXG73jke1HB8sa6+/lDms0Uan
+	 v7m+ZykIl4vU/CwITu9mzXBceG/ILCagGdJYcbKpJvjT+mwfV1gJo8B2vFQHZI+8yGIRt
+	 CewH3pO+LSl49+FgHqNDCIAqF8/8YsOls4s31VbmC1KYuaGpkLq37Ak0S8hDCPt5FOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=afcLs3YQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bq5+2aFS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E2A7606A339
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:55:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F8D606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:00:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=afcLs3YQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B35561F0092B;
-	Tue,  8 Dec 2026 16:55:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bq5+2aFS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D12DB1F0092B;
+	Tue,  8 Dec 2026 17:00:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796748928;
-	bh=bLj++5WebkQ2UEc/t4K3HtgRF0LJ3qFnrybuYZXvkgI=;
+	s=k20260515; t=1796749239;
+	bh=APyy9mk9UqTexPbTAPrStId++ysCy3v8OomT994XKAw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=afcLs3YQT8H1z9RuJ0PIcOucorJJl9WylnDpjK0HrukmfJK59xqmh88sVEmk/RPD5
-	 mFjDafszpsCUSn5CT5dLSdH+iGA5lHD6/O9PSW/bwTVWyNN+WmqvkPK/+UG2yu3tx2
-	 YGgp5uw2CgtoaB2J4XObm5m5DK+zTAZ//MU/Lp8N/gVXoo+cExVEJrEiJn1G06Ehym
-	 e/iEq+cIPLpFoqmQmr8iiIfj4sVDEcXnzuQYFSDIUeLkyZkIdorZ2h3SGddhpc3cBs
-	 lSks1F8ET9E+CDg7IKKdqXvzG5mrgzGE99C5EgXofZCBpNZvvsqI/AvQwZCew9aIEM
-	 9KV8ows24gzJw==
+	b=bq5+2aFScCMAdXBcfrgkzOs3V9qJLXLbtcdiZyX/MkiRIl4H/u0s5SsNfUBTJVtOQ
+	 9e6h925rWcxyPR0QQMklbEy3OZMuGZe8VaE8Mqy6qW7z+yQPaiwwHS6hdS4pEJ3Tuo
+	 4XmqCb2O+/6YLDal6pcXrkay+xoPL3LE2XBIsqpAummPsuzgXre9JERXuz/SXe2lLJ
+	 dgI4yq7D8axfhenjZkkK3auiVWykZSJ2rCL9ck7cJuBu/BbRmz2yonCVUQxXdb92/t
+	 UbEE+2tW5RVF+0Cddfep3JwAN7oLpS4fRiRX/Zq2suEkKmBDWURIuahDrbHPFMaLn4
+	 5t1LVqi9HUntA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Daniel Wade <danjwade95@gmail.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Zi Yan <ziy@nvidia.com>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] mm/memory: mark unshare copies dirty to fix MADV_FREE data loss
-Date: Tue,  8 Dec 2026 11:55:26 -0500
-Message-ID: <20261208165504.2953848-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] mm/vmscan: flush deferred writable TLB entries before unlocking the folio
+Date: Tue,  8 Dec 2026 12:00:37 -0500
+Message-ID: <20261208170019.3000553-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120738-ignore-defiant-1f5a@gregkh>
-References: <2026120738-ignore-defiant-1f5a@gregkh>
+In-Reply-To: <2026120751-lair-luminance-fca1@gregkh>
+References: <2026120751-lair-luminance-fca1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,54 +64,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Daniel Wade <danjwade95@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-[ Upstream commit e81dfb6df941a84ec004b1eff0a5492ca919d537 ]
+[ Upstream commit ca13678be3c2a07a903210d92c1ad8f4a9bf1c66 ]
 
-wp_page_copy() only calls pte_mkdirty() for write faults, so the copy it
-makes for FAULT_FLAG_UNSHARE comes out clean. Nothing marks the folio
-dirty either and there is no swap entry.
+try_to_unmap() with TTU_BATCH_FLUSH transfers the PTE dirty bit to the
+folio and defers the TLB flush.
 
-Unshare faults come from R/O GUP pins, like process_vm_readv() on a page
-shared with a child. If the process forks after the pin is gone,
-MADV_FREE in one of them marks the folio lazyfree and reclaim frees it.
-The other process then reads zeroes.
+Reclaim must flush the TLB before unlocking the folio, otherwise stale
+writable TLB entries might be left behind temporarily: writeback started
+by other mechanisms (e.g., fsync) will not find any mappings in
+folio_mkclean(), so it will neither write-protect nor flush anything.
 
-Mark the copy's PTE dirty. pte_mkdirty() also sets soft-dirty on x86, so
-take soft-dirty from the old PTE in both directions.
+A write through a stale TLB entry after the folio was cleaned gets lost
+once the folio is reclaimed.
 
-Side effect: smaps and numa_maps count an unshare copy as Private_Dirty
-or Shared_Dirty rather than _Clean.
+However, reclaim currently does not flush the TLB if the now-dirty folio
+does not get written back (e.g., gets activated or kept instead). Fix it
+by flushing right after try_to_unmap() if the folio is dirty, which makes
+the existing flush before pageout() unnecessary.
 
-Fixes: c89357e27f20 ("mm: support GUP-triggered unsharing of anonymous pages")
-Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
+For dirty page-cache folios that reclaim activates, we will now flush the
+TLB immediately after unmapping them instead of batching the flush, which
+is the right thing to do. Performance-wise, it shouldn't really matter
+much, because folios with dirty PTEs are usually young and reclaim won't
+even try to unmap them.
+
+Fixes: d950c9477d51 ("mm: defer flush of writable TLB entries")
 Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Wade <danjwade95@gmail.com>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261117100622.807-1-danjwade95@gmail.com
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Link: https://patch.msgid.link/20261118-file_folio_flush-v1-2-e9e739ed14e0@kernel.org
+Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Adjusted wp_page_copy() context to match the page-based mk_pte() call and older userfaultfd write-protection helpers. ]
+[ sashal: Adjusted the patch context to preserve the existing pageout(folio, mapping, &plug, folio_list) call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/memory.c | 3 +++
- 1 file changed, 3 insertions(+)
+ mm/vmscan.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/mm/memory.c b/mm/memory.c
-index e1d63349fae30..535574aeaa44f 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -3210,8 +3210,11 @@ static vm_fault_t wp_page_copy(struct vm_fault *vmf)
- 		entry = mk_pte(new_page, vma->vm_page_prot);
- 		entry = pte_sw_mkyoung(entry);
- 		if (unlikely(unshare)) {
-+			entry = pte_mkdirty(entry);
- 			if (pte_soft_dirty(vmf->orig_pte))
- 				entry = pte_mksoft_dirty(entry);
-+			else
-+				entry = pte_clear_soft_dirty(entry);
- 			if (pte_uffd_wp(vmf->orig_pte))
- 				entry = pte_mkuffd_wp(entry);
- 		} else {
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 8556318ff721d..94dbd67d5ffe7 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -1394,6 +1394,12 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 				flags |= TTU_SYNC;
+ 
+ 			try_to_unmap(folio, flags);
++			/*
++			 * Flush deferred writable TLB entries before we could
++			 * drop the folio lock and others could start writeback.
++			 */
++			if (folio_test_dirty(folio))
++				try_to_unmap_flush_dirty();
+ 			if (folio_mapped(folio)) {
+ 				stat->nr_unmap_fail += nr_pages;
+ 				if (!was_swapbacked &&
+@@ -1450,12 +1456,6 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 			if (!sc->may_writepage)
+ 				goto keep_locked;
+ 
+-			/*
+-			 * Folio is dirty. Flush the TLB if a writable entry
+-			 * potentially exists to avoid CPU writes after I/O
+-			 * starts and then write it out here.
+-			 */
+-			try_to_unmap_flush_dirty();
+ 			switch (pageout(folio, mapping, &plug, folio_list)) {
+ 			case PAGE_KEEP:
+ 				goto keep_locked;
 -- 
 2.53.0
 
