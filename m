@@ -1,57 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796760023;
-	b=FSXfzZE5M7dsdCq7MxSCFhp7FkvEKgb9AnjTYZQ9KBoW19H1Zcxcpxm7eZdFN+NQO2M3
-	 R/eoPipt3RwN0uH2Sse/3azp9s+THRn2ZddHFzD35PwnxkLsWHg2t0f1r7PFg4dDn8bA9
-	 geN8UpEm5JWQFHpjoKbp+azG9wb6tsf79fQXo8JaxJrjAAOXkQPc6GoWsy1H12IWrTMrf
-	 zEwBFidRW9eajNMZlzASi3JSLezhY+3a55SjwNTxPHLOIEuet0FvhHN0x2CV88b+AZlVe
-	 oebmBGw6kWEFYPKh07/pI0r8oseb20rdNjOxP9MzkGmC/S9pI1ljhOsn7i9iKfMCN4g==
+	t=1796760194;
+	b=CciwqKNFPyE06/QitmbDgXOOBqOjUrzMXdI8+cei0UtY9yuBXmQ3FMPeUmIfG2iffbDC
+	 83IIJlUJyGS54pJlbCJaSPL3enrMkmzrAFQmKnr4MJwenQFmiCed+5PfFC3X+1hfasY6A
+	 oPIMlqCYYSCIrahHIDs9gs9Mwp0Fx5giqaeCSEkm46md4IOvYLw4DQECkMVailPwfo9Y8
+	 Wo5RRUATU4Yp3FM29JaiJAHgJqczGf2m8nGtMx5AY4tj2Wzp1Jk+YS+LEJJpnGFPN/MiV
+	 2/Gz+VWg7Hudk2BzUuLdegdQMliEe7Ye9U7qa5WMXuJ9mFyDURl9PEJsfgOHObtPIWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796760023;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8K5VpUzuKNhAXIYQxH9+p63alTvyWIhvyGm3ZgiW2hk=;
-	b=Wf8TvsFS4ZkLT4X+rdpWbOHhghoGkkQbCpg6iZvFodWknVT/CkolOlug5AUNKddaHKCt
-	 k2/9+FZJr9dr4nR4JbQbOAc5GydR+psIMslqk2OzpCluvUzEWN+jZ1bSiarS3QOIIU08p
-	 pTU7zKivFb9/xvjHO/LoQELSbVXY9JwIMANM1gb5DFkkh3/Qvp4X2Ffs/7bTk19YDr3fq
-	 f7Cymm8YW6+lXbRpyyl/vNuNpyqAzm72JJQ+FQU6P22MU30HnI7RtoHfmZgc2phtTP+9R
-	 qlLD2FL/7r6j952nySzJudn3rPQdaNw09Us/wg2hwpn7hPqHNAiDscWDS80Jq1ASNQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760194;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=XURUH/M3Cm+0E/bYNHHs7UwQw03IKN0YZCzGyf4H2KY=;
+	b=bBwBVSKE4zOOf0QW+RgjNxTwtt20uP+vpMKaU1bJuaUBsgT5+jhRDiD9BAfe9dugQgFZ
+	 Dw3NRQJtAujxrGzJRet5PrJ4q1ILZWfz2FQRs0khV5dhm3x5CJhXG4xx5QrXWFSJdYqZy
+	 qRA53Oi9gqT6KLrHsdCUoDjtc387n9rCAgH4+hSo31rWxuxIz64uy8NiLL0pj+KkbNBH5
+	 6WGKYaG9l5S0Qwf2s7nUMVNAP4ClCjuIaRc9cG6EgssrpjYSfSKtzZXctIQKhFqabpP4N
+	 TZLkkmzONDWCPnQGmAUrLHtDzLE855G3VSj8p88qsZFje6pDWNUkM2sEnqW+u7e9eug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GNdI2Aac;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--treapking.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C6YYeEk8;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4BB9606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 20:00:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B3DC606A330
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 20:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B3DC606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--treapking.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GNdI2Aac
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E12EB1F00A04;
-	Tue,  8 Dec 2026 20:00:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796760023;
-	bh=8K5VpUzuKNhAXIYQxH9+p63alTvyWIhvyGm3ZgiW2hk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GNdI2AacnWUqYqXD+dI0SDoJl0ivZ8TL7YI+RrZjWZUEeodljNwIHfP1wSw2ypgMI
-	 aJDjRahsygShV/eeMPxzzCTpEG7Cs+i7KrbBa+iGCDqF5j1VTzdE0BhgcG5684Ytv3
-	 TDDN7mJYIsxco1O0IZgq10oP3Fpz/EU1rz3CVWIC4LSDyhk8zx3C8VQ0XS5li+W9qU
-	 J8vXFXigl9SnTwFASlElty5m5JnvL68K9NQKwQ17lHLZr79JVHMUclmlf/kwQQmVm/
-	 5rwSXhNOy+pUq+D+NLYCNZVikSaqt8zF2VXB7p80ZlJj4xv9RC2A+8t138khRaHNmA
-	 zfw7lCDm2OBkA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Henry Martin <bsdhenrymartin@gmail.com>,
-	zeroday zhao <zerodayzhao@tencent.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 3/3] net: fix xfrm_state refcount underflow and leak in skb_ext COW
-Date: Tue,  8 Dec 2026 15:00:19 -0500
-Message-ID: <20261208195403.3595605-3-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208195403.3595605-1-sashal@kernel.org>
-References: <2026120855-dingbat-docile-7e80@gregkh>
- <20261208195403.3595605-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C6YYeEk8
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2efe8f2bdc0so1721985ad.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 12:03:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796760193; x=1797364993; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XURUH/M3Cm+0E/bYNHHs7UwQw03IKN0YZCzGyf4H2KY=;
+        b=C6YYeEk8GnL5p3TxEdGG6+mLFuNoCFNVeDmbHgtz2fn/ed0t0NO9426lGNEHC+8p9B
+         lLKmvvV2rlgWVDZYU15YmGwXyBY8X7WrX3KDst1d1WLQ2vt2wBPykLHK/+2voF3wmZna
+         dM43JFdy2oc9Q3XUWvmW3V40JpSuuSPwyjslxz/FoaisHwKuL92hZR+ILRyz2pZCzFzH
+         zqBTlfaNmmw44hY5eurmo51YPfn0KSpT171xxjmIot+hfXzoa3fOzUx5pPhoGgl7iLqj
+         GWQlmcQPURASwkGV2/SQwOCc5XsOsaPNwLU7ZPXaqygqHzjEarUh/gKp0tfiU1tTMjo+
+         exIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796760193; x=1797364993;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XURUH/M3Cm+0E/bYNHHs7UwQw03IKN0YZCzGyf4H2KY=;
+        b=ilgELB+R2vWuZYgG9cF9XZEgGgtgcvUpiagPNj/KDxzpWzBz9sw2qCtkoZtP984XD8
+         Maz8pH8W6s62qoWPKIL61XKzhiHwYx04EHzqjMgEFtmYNhWYoWsUL37BKb9xw8ngZ7qZ
+         ePcAqd//kzyxGS8x6sJljC1sTzP7eHWa3FqxIv3H+0Q2EIQqHMQ3JHMr7X9iH86EpWsh
+         PpiPh8C8iXIMic2Bfiv2KlmJJAS/rQWBMC/o0rikDyiJgABy9RQYvo6r612ElatpszRR
+         La9SRBUbL+7wCSx2j++/lGIiM+1Xx0z4Kxrn1wFOpyZtMBbXOFzM5uG5k/woj+z5CJoE
+         2TgA==
+X-Gm-Message-State: AB4q+uE7WFEYm+jjaO8WaxDTtKmLCKPcq6M90lxMdxfa0AxoKfbwX7iy
+	KKBbA8r/8OIh6FjfZvkE3fqCN2Dorct60CxOnzM4tL+/zc5vBugWMBFfEDNbKYe50HMIFMK9dm3
+	2d15ueaJmR1SXfs6kt6XeqmttizGZDnMHffiV6FQnDujJlcBOTrSviSgRvt4hKRZT6pdjGOUZhr
+	1YBOkLFuytFJzSTR5XI2cYbgP5yPCIY6TeGRl6dawOrjO7jUFjp3YC
+X-Received: from pfvx22.prod.google.com ([2002:a05:6a00:2716:b0:8e2:9760:1720])
+ (user=treapking job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:2f0f:b0:3b5:32db:11b with SMTP id 98e67ed59e1d1-3b86f6ce7e6mr624887a91.22.1796760192817;
+ Tue, 08 Dec 2026 12:03:12 -0800 (PST)
+Date: Tue,  8 Dec 2026 12:02:33 -0800
+In-Reply-To: <2026112552-alone-savior-3936@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,296 +77,166 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <2026112552-alone-savior-3936@gregkh>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208200233.1459239-1-treapking@google.com>
+Subject: [PATCH 7.3.y] gve: Fix link flap after ethtool ops
+From: Pin-yen Lin <treapking@google.com>
+To: stable@vger.kernel.org
+Cc: kuba@kernel.org, hramamurthy@google.com, joshwash@google.com, 
+	Pin-yen Lin <treapking@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-From: Henry Martin <bsdhenrymartin@gmail.com>
+[ Upstream commit b1a53c452457d003909ea5a55fb8190012dac947 ]
 
-[ Upstream commit 0f48b1d42710f417bfb005f776423cd740ca86b5 ]
+When modifying device features via ethtool, GVE causes a short link-down
+after the ethtool command completes, which can break scripts that use
+the network interface right after the ethtool command.
 
-skb_ext_maybe_cow() re-acquires the SEC_PATH xfrm_state references for a
-copied extension chunk, gated on the source skb's active bit, while the
-release side (__skb_ext_put()) is gated on the chunk's
-offset[SEC_PATH].
+This issue was discovered and actually triggered by the
+drivers/net/ping.py selftest. Modifying checksum offload features via
+ethtool caused a transient carrier drop ("Lost carrier", DHCP lease lost),
+causing the immediate ping invocation to fail.
 
-__skb_ext_del(SKB_EXT_SEC_PATH) on a shared chunk (refcnt > 1) only
-clears the skb's active bit: the chunk keeps offset[SEC_PATH] and
-sp->len, because the remaining sharers still use them.  A later
-skb_ext_add() COWs such a chunk; the copy carries the SEC_PATH data, but
-with the active bit clear no references are taken for it.  When the copy
-is freed, __skb_ext_put() puts sp->len references that were never
-acquired, underflowing the refcount of every xfrm_state in the sec_path.
-The state is destroyed while still hashed in the SAD and is dereferenced
-by later packet input.  On v7.4-rc4, as an unprivileged user:
+Fix it by calling gve_turnup_and_check_status() in gve_queues_start()
+instead of deferring the link status update to the service task, so the
+carrier status is updated synchronously before returning to userspace.
 
-    WARNING: net/xfrm/xfrm_state.c:805 at __xfrm_state_destroy
-    BUG: KASAN: slab-use-after-free in xfrm_input_state_lookup
-    ...
-    Freed by task ...:
-     xfrm_state_gc_task
-     __xfrm_state_destroy
+Take netdev_lock() around the link status update in gve_service_task(),
+so that it is serialized with the synchronous update. All other callers
+of gve_handle_link_status() already hold the instance lock.
+Still queue the service task after the synchronous update, so that a
+reset requested while the service task was disabled during gve_reset()
+or suspend is handled once the queues come back up.
 
-The MCTP flow slot has the same take/put asymmetry, so fix both slots:
+This change was tested using the DQO RDA queue format.
 
- - skb_ext_maybe_cow(): a copy of a slot that exists but is not active
-   keeps no references (sp->len = 0, flow->key = NULL); they stay with
-   the old chunk.  The slot itself is kept, since skb_ext_add() must not
-   append a second slot for the same id.
-
- - skb_ext_add(): when it reuses such a slot, the chunk is not shared,
-   so release the references the slot still owns before reusing it.
-   Otherwise secpath_set() zeroes sp->len in place and leaks them; this
-   case predates the COW path.
-
-Nothing passes SKB_EXT_MCTP to __skb_ext_del() today, so the MCTP half
-is not reachable yet, but nothing in the code enforces that.
-
-This issue was discovered by Tencent CodeBuddy Security.
-
-Reported-by: zeroday zhao <zerodayzhao@tencent.com>
-Fixes: 4165079ba328d ("net: switch secpath to use skb extension infrastructure")
 Cc: stable@vger.kernel.org
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Link: https://patch.msgid.link/20261125020718.261041-1-bsdhenrymartin@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 3b7cc73628ff ("gve: Use link status register to report link status")
+Signed-off-by: Pin-yen Lin <treapking@google.com>
+Reviewed-by: Joshua Washington <joshwash@google.com>
+Signed-off-by: Harshitha Ramamurthy <hramamurthy@google.com>
+Link: https://patch.msgid.link/20261109182036.2910559-5-hramamurthy@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ Pin-yen: no ctrl_ops; read device_status directly and hold netdev_lock()
+  for the service task's link update ]
+Signed-off-by: Pin-yen Lin <treapking@google.com>
 ---
- net/core/skbuff.c | 186 +++++++++++++++++++++++++++++++---------------
- 1 file changed, 127 insertions(+), 59 deletions(-)
+ drivers/net/ethernet/google/gve/gve_main.c | 64 +++++++++++++---------
+ 1 file changed, 37 insertions(+), 27 deletions(-)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index c6fa7d0a6b887..1870c79f0538c 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -7252,6 +7252,126 @@ struct skb_ext *__skb_ext_alloc(gfp_t flags)
- 	return new;
+diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
+index cef8b2cfaac9..58782963f125 100644
+--- a/drivers/net/ethernet/google/gve/gve_main.c
++++ b/drivers/net/ethernet/google/gve/gve_main.c
+@@ -19,6 +19,7 @@
+ #include <linux/workqueue.h>
+ #include <linux/utsname.h>
+ #include <linux/version.h>
++#include <net/netdev_lock.h>
+ #include <net/netdev_queues.h>
+ #include <net/sch_generic.h>
+ #include <net/xdp_sock_drv.h>
+@@ -1450,6 +1451,34 @@ static void gve_queues_mem_remove(struct gve_priv *priv)
+ 	gve_queues_mem_free(priv, &tx_alloc_cfg, &rx_alloc_cfg);
  }
  
-+#ifdef CONFIG_XFRM
-+static void skb_ext_put_sp(struct sec_path *sp)
++static void gve_handle_link_status(struct gve_priv *priv, bool link_status)
 +{
-+	unsigned int i;
++	netdev_assert_locked(priv->dev);
 +
-+	if (!sp->len)
++	if (!gve_get_napi_enabled(priv))
 +		return;
 +
-+	for (i = 0; i < sp->len; i++)
-+		xfrm_state_put(sp->xvec[i]);
-+	sp->len = 0;
-+}
-+#endif
-+
-+#ifdef CONFIG_MCTP_FLOWS
-+static void skb_ext_put_mctp(struct mctp_flow *flow)
-+{
-+	if (!flow->key)
++	if (link_status == netif_carrier_ok(priv->dev))
 +		return;
 +
-+	mctp_key_unref(flow->key);
-+	flow->key = NULL;
-+}
-+#endif
-+
-+/* Release the references owned by one slot of an extension chunk. */
-+static void skb_ext_put_slot(struct skb_ext *ext, enum skb_ext_id id)
-+{
-+	if (!__skb_ext_exist(ext, id))
-+		return;
-+
-+	switch (id) {
-+#ifdef CONFIG_XFRM
-+	case SKB_EXT_SEC_PATH:
-+		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
-+		break;
-+#endif
-+#ifdef CONFIG_MCTP_FLOWS
-+	case SKB_EXT_MCTP:
-+		skb_ext_put_mctp(skb_ext_get_ptr(ext, SKB_EXT_MCTP));
-+		break;
-+#endif
-+	default:
-+		break;
++	if (link_status) {
++		netdev_info(priv->dev, "Device link is up.\n");
++		netif_carrier_on(priv->dev);
++	} else {
++		netdev_info(priv->dev, "Device link is down.\n");
++		netif_carrier_off(priv->dev);
 +	}
 +}
 +
-+/* Release the references of every slot of an extension chunk. */
-+static void skb_ext_put_refs(struct skb_ext *ext)
++static void gve_turnup_and_check_status(struct gve_priv *priv)
 +{
-+	enum skb_ext_id id;
++	u32 status;
 +
-+	for (id = 0; id < SKB_EXT_NUM; id++)
-+		skb_ext_put_slot(ext, id);
++	gve_turnup(priv);
++	status = ioread32be(&priv->reg_bar0->device_status);
++	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
 +}
 +
-+/*
-+ * A COW copy carries the data of every slot, but only the slots that
-+ * are active on the source skb may own references.  For an inactive
-+ * slot the references stay with the old chunk.
-+ */
-+static void skb_ext_copy_refs(struct skb_ext *old, struct skb_ext *new,
-+			      unsigned int old_active)
-+{
-+	enum skb_ext_id id;
-+
-+	for (id = 0; id < SKB_EXT_NUM; id++) {
-+		if (!__skb_ext_exist(old, id))
-+			continue;
-+
-+		switch (id) {
-+#ifdef CONFIG_XFRM
-+		case SKB_EXT_SEC_PATH: {
-+			struct sec_path *sp;
-+
-+			sp = skb_ext_get_ptr(old, SKB_EXT_SEC_PATH);
-+			if (old_active & (1 << id)) {
-+				unsigned int i;
-+
-+				for (i = 0; i < sp->len; i++)
-+					xfrm_state_hold(sp->xvec[i]);
-+			} else {
-+				struct sec_path *new_sp;
-+
-+				new_sp = skb_ext_get_ptr(new, SKB_EXT_SEC_PATH);
-+				new_sp->len = 0;
-+			}
-+			break;
-+		}
-+#endif
-+#ifdef CONFIG_MCTP_FLOWS
-+		case SKB_EXT_MCTP: {
-+			struct mctp_flow *flow;
-+
-+			flow = skb_ext_get_ptr(old, SKB_EXT_MCTP);
-+			if (old_active & (1 << id)) {
-+				if (flow->key)
-+					refcount_inc(&flow->key->refs);
-+			} else {
-+				struct mctp_flow *new_flow;
-+
-+				new_flow = skb_ext_get_ptr(new, SKB_EXT_MCTP);
-+				new_flow->key = NULL;
-+			}
-+			break;
-+		}
-+#endif
-+		default:
-+			break;
-+		}
-+	}
-+}
-+
-+/*
-+ * A slot that exists in the chunk but is not active must not own
-+ * references: they belong to the chunk and are dropped by
-+ * __skb_ext_put() when the chunk is freed, or released by
-+ * skb_ext_add() when the slot is reused.  A COW copy of such a slot
-+ * must therefore not take references for it.
-+ */
- static struct skb_ext *skb_ext_maybe_cow(struct skb_ext *old,
- 					 unsigned int old_active)
- {
-@@ -7267,23 +7387,7 @@ static struct skb_ext *skb_ext_maybe_cow(struct skb_ext *old,
- 	memcpy(new, old, old->chunks * SKB_EXT_ALIGN_VALUE);
- 	refcount_set(&new->refcnt, 1);
+ /* The passed-in queue memory is stored into priv and the queues are made live.
+  * No memory is allocated. Passed-in memory is freed on errors.
+  */
+@@ -1514,7 +1543,7 @@ static int gve_queues_start(struct gve_priv *priv,
+ 			  round_jiffies(jiffies +
+ 				msecs_to_jiffies(priv->stats_report_timer_period)));
  
--#ifdef CONFIG_XFRM
--	if (old_active & (1 << SKB_EXT_SEC_PATH)) {
--		struct sec_path *sp = skb_ext_get_ptr(old, SKB_EXT_SEC_PATH);
--		unsigned int i;
--
--		for (i = 0; i < sp->len; i++)
--			xfrm_state_hold(sp->xvec[i]);
--	}
--#endif
--#ifdef CONFIG_MCTP_FLOWS
--	if (old_active & (1 << SKB_EXT_MCTP)) {
--		struct mctp_flow *flow = skb_ext_get_ptr(old, SKB_EXT_MCTP);
--
--		if (flow->key)
--			refcount_inc(&flow->key->refs);
--	}
--#endif
-+	skb_ext_copy_refs(old, new, old_active);
- 	__skb_ext_put(old);
- 	return new;
+-	gve_turnup(priv);
++	gve_turnup_and_check_status(priv);
+ 	queue_work(priv->gve_wq, &priv->service_task);
+ 	priv->interface_up_cnt++;
+ 	return 0;
+@@ -1607,23 +1636,6 @@ static int gve_close(struct net_device *dev)
+ 	return 0;
  }
-@@ -7339,8 +7443,11 @@ void *skb_ext_add(struct sk_buff *skb, enum skb_ext_id id)
- 		if (!new)
- 			return NULL;
  
--		if (__skb_ext_exist(new, id))
-+		if (__skb_ext_exist(new, id)) {
-+			if (!(skb->active_extensions & (1 << id)))
-+				skb_ext_put_slot(new, id);
- 			goto set_active;
-+		}
- 
- 		newoff = new->chunks;
- 	} else {
-@@ -7362,31 +7469,6 @@ void *skb_ext_add(struct sk_buff *skb, enum skb_ext_id id)
- }
- EXPORT_SYMBOL(skb_ext_add);
- 
--#ifdef CONFIG_XFRM
--static void skb_ext_put_sp(struct sec_path *sp)
+-static void gve_handle_link_status(struct gve_priv *priv, bool link_status)
 -{
--	unsigned int i;
--
--	if (!sp->len)
+-	if (!gve_get_napi_enabled(priv))
 -		return;
 -
--	for (i = 0; i < sp->len; i++)
--		xfrm_state_put(sp->xvec[i]);
--	sp->len = 0;
--}
--#endif
--
--#ifdef CONFIG_MCTP_FLOWS
--static void skb_ext_put_mctp(struct mctp_flow *flow)
--{
--	if (!flow->key)
+-	if (link_status == netif_carrier_ok(priv->dev))
 -		return;
 -
--	mctp_key_unref(flow->key);
--	flow->key = NULL;
+-	if (link_status) {
+-		netdev_info(priv->dev, "Device link is up.\n");
+-		netif_carrier_on(priv->dev);
+-	} else {
+-		netdev_info(priv->dev, "Device link is down.\n");
+-		netif_carrier_off(priv->dev);
+-	}
 -}
--#endif
 -
- void __skb_ext_del(struct sk_buff *skb, enum skb_ext_id id)
+ static int gve_configure_rings_xdp(struct gve_priv *priv,
+ 				   u16 num_xdp_rings)
  {
- 	struct skb_ext *ext = skb->extensions;
-@@ -7401,14 +7483,7 @@ void __skb_ext_del(struct sk_buff *skb, enum skb_ext_id id)
- 	if (refcount_read(&ext->refcnt) > 1)
- 		return;
- 
--#ifdef CONFIG_XFRM
--	if (id == SKB_EXT_SEC_PATH)
--		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
--#endif
--#ifdef CONFIG_MCTP_FLOWS
--	if (id == SKB_EXT_MCTP)
--		skb_ext_put_mctp(skb_ext_get_ptr(ext, SKB_EXT_MCTP));
--#endif
-+	skb_ext_put_slot(ext, id);
+@@ -2104,15 +2116,6 @@ static void gve_turnup(struct gve_priv *priv)
+ 	gve_set_napi_enabled(priv);
  }
- EXPORT_SYMBOL(__skb_ext_del);
  
-@@ -7423,14 +7498,7 @@ void __skb_ext_put(struct skb_ext *ext)
- 	if (!refcount_dec_and_test(&ext->refcnt))
- 		return;
- free_now:
--#ifdef CONFIG_XFRM
--	if (__skb_ext_exist(ext, SKB_EXT_SEC_PATH))
--		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
--#endif
--#ifdef CONFIG_MCTP_FLOWS
--	if (__skb_ext_exist(ext, SKB_EXT_MCTP))
--		skb_ext_put_mctp(skb_ext_get_ptr(ext, SKB_EXT_MCTP));
--#endif
-+	skb_ext_put_refs(ext);
+-static void gve_turnup_and_check_status(struct gve_priv *priv)
+-{
+-	u32 status;
+-
+-	gve_turnup(priv);
+-	status = ioread32be(&priv->reg_bar0->device_status);
+-	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
+-}
+-
+ static struct gve_notify_block *gve_get_tx_notify_block(struct gve_priv *priv,
+ 							unsigned int txqueue)
+ {
+@@ -2441,7 +2444,14 @@ static void gve_service_task(struct work_struct *work)
+ 	gve_handle_status(priv, status);
  
- 	kmem_cache_free(skbuff_ext_cache, ext);
+ 	gve_handle_reset(priv);
++
++	/* Serialize with the synchronous link status updates, which all run
++	 * under the netdev instance lock.
++	 */
++	netdev_lock(priv->dev);
++	status = ioread32be(&priv->reg_bar0->device_status);
+ 	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
++	netdev_unlock(priv->dev);
  }
+ 
+ static void gve_set_netdev_xdp_features(struct gve_priv *priv)
 -- 
-2.53.0
+2.56.1.987.g2ec0ab4260-goog
 
