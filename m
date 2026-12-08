@@ -1,88 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796706852;
-	b=ORYryXGFKj2e/1ikn3fwbqtzYA055Ys+R8lSqENe6f0mjRrh8Ytwuywc4PBF3W/9kaL0
-	 oSp3szOienuX0wBf3zKnFa01ud0OpWlkolSAlPD/lAJAA2pEPsdI/gZQv6Wqc43CnBs/U
-	 MRIQXVOfIG/+q5A4+OiW7Sxlzs697ouyMEWdfQOk2YfBwOdUkhQcBzGgUI1DlwmnPAjeV
-	 YN08X0/0Emp/FSNs9h9QiHXa5ZuKznHQ7aJyjb0EU3jEJ4gFJTfzoL9+DDQ7ri/9Cj8rQ
-	 N52BJcTZ3LeuqTHxZ9b5Fi8NuxsnxaYpRyNXseo/qeHbd0s2vKsU0wKVjNAT5TZyiQg==
+	t=1796707521;
+	b=G6bo5KyNZ76qjkBeoQTIvHw5O2cpTTT8qkRZa3vPTT4yn74o1UXf1ViGRKTrLdg0yJT2
+	 llTzAT+6GZuBaPmSiqMBj5FifhDwbG6ym2tmSn0lyIifJhgKFKkz4WBR6g/i+IGwddDgH
+	 LH1hFuADTZfs9uvvJZSYjyzKaEHqDTh2JdbsOLii35AbadhKph8dZ9la9bkOvSWHxSCAQ
+	 MpRJiV2ARms99d54hJSoJwcdn2zwtJbF0Tvx2eIe2uQgManZ6WCftEXkRIHeThabNlSWL
+	 eg2AmiItwwsnlvsWaVy+ytQF9YjMRPpMH1FpBUqOHozYyFB6pBEq0R+jzxWG6QKINcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796706852;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=e1DUJKb4s8pntqyASyi0HZ+jNaXaCtAZPcd5879Y20Y=;
-	b=L/n4xXpyXM41+ZXJYX2jyQOokseq2Ajydm0h8pb8qbdXrUaLDPNNpbSKgF1HXNU/7ldj
-	 3+texisr5WXwPczNK1t1TBjU5Dki7jb2x/T8+dsHA23LxMIPQc0euSMUB9iecKzqmR8AN
-	 d2nbUSAOizCvlEtV9xag4WvMCglWwmoyIcxzb8vAQBGr5FyGUkDOmIs7KG0uZy4UFOFRb
-	 WoqpaLO+me7rk2D+X8XThdvy//zqmKqei/hjM7EDss5+LVScXNfKQ18uYvR8DOSfGIoXv
-	 JeNhOWHhqBy70ITKOXCfm69mOM/RTv8mmBug4XJ9eQy/UJJOQ0ULwM8U3lU6yn3WuSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796707521;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=SFvoj6vlrH+Nv60mzSgZtlkIPzO555r/02zEvfrYeoI=;
+	b=pvkfnC2NtKqiD9Ny14QatvCRvZ9OwCLNFPobrW8xL1zUzg96Mrakizya/UVN7eZxVRZZ
+	 ch3uz4yVXLwaF4xyB9xf7JAeOjdQ4p56msC8ZDypYO2G9LjDolSPaS4eAcBvy3uiti2H+
+	 2gM4G431DJMimD9RKpALYaJ3u39vFNX734a01dKU6eUrDdB9o9ehTXXWJyn03besceKAn
+	 vSGcEwfm51cfTkR7UGq+CUyWr/5QyV3zdXFHbEWE955HYn0FJtn32Viv8n1AFlrX65808
+	 x/LQvxEPgGH5dNZbA5xzFg7CaPGmAbden37Z5OTYbYOo1/lMMf8NflDBnh9KqdGKIug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=fUHmVaRw;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lT6KizzZ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=esD4fp9B;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86214606A33C
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 05:14:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86214606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F72A606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 05:25:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F72A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=fUHmVaRw
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b87a240de3so4509525a12.1
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 21:14:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lT6KizzZ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=esD4fp9B
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7NDXBx864453
+	for <stable@vger.kernel.org>; Tue, 8 Dec 2026 05:25:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	SFvoj6vlrH+Nv60mzSgZtlkIPzO555r/02zEvfrYeoI=; b=lT6KizzZV/q4HPcD
+	Skd6zX3ZeoIYitCEWd4YL6/4YL2Rvjl1k1AZRUyFfRE/y/UBtlQZfvjhMkCx0qwO
+	2HS7WoxRZF6joev1WVd6qYe+ckSecEmdLcYFAKaVoagVh5clGzXJDCm3uKMOz8Id
+	H/NTxkhv90FrdRAWsDo8PLrBYRO8c3b7U1TxMgVHswIRVx+98UM6fbMlLqaVT/+e
+	gEgUia3ozkAwPO2DJxvBR4EhNQGvEUd4VGolg7qzdkk4t8kVn5m6/rujXVzvPXtr
+	zEo3ZSoQ8/z4bkzyAt22pYl/3r5trfsvB+NUEPcJixFLejYBNeopajbpcGR/3Fw4
+	H/9x7Q==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdw0ebtkv-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Tue, 08 Dec 2026 05:25:20 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cdd97f89731so314989a12.1
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 21:25:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796706850; x=1797311650; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e1DUJKb4s8pntqyASyi0HZ+jNaXaCtAZPcd5879Y20Y=;
-        b=fUHmVaRwGvdxoZioAFMxAH+dLCq5jqQg4oIKYHvww/pilrZhT7olGB6VXuIQQJlP/1
-         G1y4D5iRxwjwXMPuRss3H0QYgHVgbUF+rw+Pjwc0mQo0Eg1A86eO7SAsfmd9ScDlslut
-         m0Euf44TBPoDvtuWYdI8HYCju3Ob6zSHHldFXbaR2KpjyhP3ZWDHrGV0cosXh43Mr8IL
-         gU0FKxokp9/pxFRQPWsjrmAiujn778pxI6ujIynomycqpxNAhq3uoEof0jcZnoF/kZJo
-         ZXZ6pIsCtJqajgen0oTvb5at9h48TZqyEvYbdPrBeadmy33OVAYT78L/DoKzYbO2GJUu
-         Kamg==
+        d=oss.qualcomm.com; s=google; t=1796707519; x=1797312319; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SFvoj6vlrH+Nv60mzSgZtlkIPzO555r/02zEvfrYeoI=;
+        b=esD4fp9BAid9YM6DtSXkKJxVuol4LuxelpdYkQbjt/POAsa44VwsAiefYlBfkF1M9S
+         /eDFBM24Vh/XQ0JNZIXgOss9nYaCt0EX4wEAgF9mgEcQ8exUCaORDZ2T0jYtOi9iCRnb
+         46f5IEQ4PDM586K+WuGqmZaov54parmnerB7PJXr7kwtRT3bldABTVI9hjTFIYYZ4BNA
+         87Q/CXxplIgnoaONpsN5zC4Na2AbJi53xIIfeVyFxYoFRPcYkHN+FVyGpHfadaPm6VWo
+         Xb1bMt9VdjhhDMASUWhRJgpvwMA4lJ+4/wMDIgB4vTzW8/gA3/00z5fVytvLbteF1fl8
+         JYGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796706850; x=1797311650;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796707519; x=1797312319;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=e1DUJKb4s8pntqyASyi0HZ+jNaXaCtAZPcd5879Y20Y=;
-        b=OQfjNkb8Oz3UB6pR9XNW7/xXilZ8xZ8G/hLf0vC2WVRdCtrCvnb0lZvlvyULcfcbhB
-         QmoXiW5qSTwYV2gzN9XKuSpoGIx/0XaM48yvz8nOj4pZbIDDKonMBSZHNd51oK/opEM3
-         xani3PbHZZM/miQEijk6Ws+b/tjFlIafssr3V6qfeqohTzrFAGjUJ0SwCHLctRvUeDv2
-         JTcP9LN1YCcFAmOCUVe1dFKogW/zEUN+PCnh63xeu5ymUnQCO1W3nZQ0nVvCOu3Pw2Uq
-         DWImC5t7n7XKz6iWQN3yGp9QnC5auhRz7bUQcStBZ7bOpkiIcM4Co+DQCseym8/Rutys
-         JlIA==
-X-Forwarded-Encrypted: i=1; AL+hErHEpmrgS885x8CdvlD2bpyE3gZgdqbEL8qorbIwb4BT4xwN1xPAeEVUlj/qthyq93sT6FXP7Yo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/9jlr3Dn4kg29B+JUUTI5a2Y4F5LYE9UKximgmLcL7JCnv4DP7
-	ssg5fQwZ2WjZUn2jwJqUPCBpwbRDafEQQIQx8RYBmg1TLlxEAGdAAP7YBJxmRk7g694=
-X-Gm-Gg: AZFdTZfLdQuPvMQVxgNZmw1G8Cm+MQ73ii62iw05EhSdRZVrCIkAzy3tt+gEfSM7kKq
-	hm7aavsaYJ6r0NnO9QGPngMpNbdsLet8NYHTPJIJaGfQ4YNgZRau4OhMEhN7CX4ekcPalzwLF9R
-	RyTmf8NIigexXQbRhvylPy9YYBpTOWqm2hTR6ALAugbPIDAy68AniYW3gX9oIrH0Nx1moZZxLGo
-	H22B2y363KC44YSAasRE5lh92tugD98e8Z9Gx1Vxz4UGa6XYArCy1RqAdiPOTk5/DPkd0mb/OUL
-	4DNJFndKhpotGgY8YIVBkgdR7KqsvuFv6svd2na5oRxQbVOB8Ct22oWSJ6mWwoowg+RgQw+ejEy
-	Y2hdReCRGPjpmR1k/k8VieJGKGUOXhxjow5u3ynZYigRwmd1lGZCxX8m0SHfJyhEIzXrplJOeQw
-	LOvl+70V3WXA8EdmC+twOIi3HzAVwBeJfF5AIK+gmxfvtzJ0AqyuzrHvpi/VLmHaSdAwrDBxLfq
-	CAl/eerrp9nf6Ij9WNXCj7lwm8qEWT8VEn52KOQMBrLduUzzTpJp2zSliaUYLIWdh+Vtv0QDF6T
-	j9hJ8TPRe5y/TwanU6Nt
-X-Received: by 2002:a17:907:96a9:b0:c52:4c65:589e with SMTP id a640c23a62f3a-c52625a9695mr817513366b.47.1796706849863;
-        Mon, 07 Dec 2026 21:14:09 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bda893fsm2232455a91.7.2026.12.07.21.14.06
+        bh=SFvoj6vlrH+Nv60mzSgZtlkIPzO555r/02zEvfrYeoI=;
+        b=TwsWFSAuCieBTW1EfyxX67dqynlKN/rI+pxfsSrdOy/diSfRkmW3Lr7xe29VGIrSDj
+         lAZINsCBAmAc8HoaC58x6W6nQOJV9L24Y1TcklRmjQ4e7+SpTMHA0p/J0RfGV4UY4x2B
+         pUwcPDOybX1//BqL9+uJLY3NmGNkrT4237Rwi2OS7GkG3/ji6i06GIHR+EqETUiM+qZ3
+         6++VCQGfUuzGhiLFVqOI3WQDJQ1IQZqIGvsTxAGotEWpzhSreE0l/SGWNV0AgVKAzrhN
+         TCwxdXW2mL+6Zdv1Rlt7VLyGeQ03f/Gm3mFYWz2El/vIkoOEBQAyWS5F+daxmQ3gqxjj
+         irRg==
+X-Forwarded-Encrypted: i=1; AL+hErEUj9XmBmxQEoYSxDAUolPx/erK7+zR2M2U6DwcH7ipdjkAFqp2xySHxuwVSFo5B+sCqVFJxTc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7DqzyCql5ce9dWNvPkEdXu4N8XS5iTmlM6/he8DehCxrYmeFR
+	N08udP6CuSY7eLmv4rLaXTP3hsraGdZeuhHw7zt0UkjQVk3qTZ7WObApQzRdMFEqe84J1QGlm0+
+	N1sAjWJK2NnfwBdCEQ8Sp73+KAKhaaA+ighRYsp2cZzWoFiYANuKFG5sChUM=
+X-Gm-Gg: AZFdTZdTjZVlhFbQw3AIEa0MTsFL2sEa/LCg0n0UwA50kmz6ZsJ0SQdDtXG2pLYT59y
+	lhMOGd4mTgj4+uI0+Njihw5AQdA2cKpq6g7upiOI2lkAYpRDvT9edc9Z4v/vLZ6eOIyPuKNbmVM
+	8doBheuHvz/8s7hzXml42Vc3sq1cBRdSk41gJtJhKS52bYDysEOAHqKGn8d68vvRPvzb8g8EpDU
+	ZjMUg6AOxwpCmv2s0DKiaTMtIK/ForqITvIavY3dj4WT8hyMjAB7dKDxb//k5Z+c1LKvZXBMms6
+	8YZBeTwg7if6P5OSwwuT/qe+KEyUnFP+YWsAgW5cDXqwRtJWUtg4iVaIHoTBkvtNS/AaGxZNyq5
+	KH4kz3cQPVNOU4LyQ9IfGm5liHaTbW29WVmZfQdQZv37vsASQ1PpLyOJQrc9n+bukIHlllrxRxP
+	C/Fycuu781HoAxwC8Xp72kFMNkcLMaW0Nat7ywgYArzXo=
+X-Received: by 2002:a17:90a:c884:b0:3b4:a6ab:b846 with SMTP id 98e67ed59e1d1-3b84bd48e28mr990707a91.17.1796707519148;
+        Mon, 07 Dec 2026 21:25:19 -0800 (PST)
+X-Received: by 2002:a17:90a:c884:b0:3b4:a6ab:b846 with SMTP id 98e67ed59e1d1-3b84bd48e28mr990683a91.17.1796707518633;
+        Mon, 07 Dec 2026 21:25:18 -0800 (PST)
+Received: from [10.133.33.83] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bdc7fd9sm2223710a91.12.2026.12.07.21.25.14
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 21:14:08 -0800 (PST)
-Message-ID: <c90320a4-8427-423d-a0f8-f9bb28df6122@suse.com>
-Date: Tue, 8 Dec 2026 15:44:02 +1030
+        Mon, 07 Dec 2026 21:25:18 -0800 (PST)
+Message-ID: <07cc5096-4639-4986-8b29-de1a4378b2ef@oss.qualcomm.com>
+Date: Tue, 8 Dec 2026 13:25:11 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,302 +116,160 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] btrfs: do not split COW direct writes at old extent
- boundaries
-To: ernest.borowski.git@proton.me, linux-btrfs@vger.kernel.org
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Filipe Manana <fdmanana@suse.com>, stable@vger.kernel.org
-References: <20261208-btrfs-cow-dio-extent-split-v4-1-8da2b58f78dd@proton.me>
+Subject: Re: [PATCH 1/3] wifi: ath11k: don't free HAL SRNG memory when crash
+ recovery fails
+To: Yunseong Kim <yunseong.kim@est.tech>, Jeff Johnson <jjohnson@kernel.org>,
+        Muhammad Usama Anjum <usama.anjum@arm.com>,
+        Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
+        Karthikeyan Periyasamy <quic_periyasa@quicinc.com>,
+        Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+        Shashidhar Lakkavalli <slakkavalli@datto.com>,
+        Kalle Valo <kvalo@kernel.org>
+Cc: Jeroen Trappers <jeroen.trappers@gmail.com>,
+        mike Seo <mikeseohyungjin@gmail.com>, 1152007@bugs.debian.org,
+        stable@vger.kernel.org, Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+        Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
+        John Crispin <john@phrozen.org>,
+        Venkateswara Naralasetty <quic_vnaralas@quicinc.com>,
+        Sriram R <sriram.ramachandran@oss.qualcomm.com>,
+        linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
+        linux-kernel@vger.kernel.org
+References: <20261102-ath11k-oom-v1-0-f3c391bd63f3@est.tech>
+ <20261102-ath11k-oom-v1-1-f3c391bd63f3@est.tech>
+From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
 Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <20261208-btrfs-cow-dio-extent-split-v4-1-8da2b58f78dd@proton.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261102-ath11k-oom-v1-1-f3c391bd63f3@est.tech>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: TsrjrnGMuCdwZMUjpJtI46tCr2_4fPVC
+X-Authority-Analysis: v=2.4 cv=GOSdgeNK c=1 sm=1 tr=0 ts=6b1794c0 cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=xNf9USuDAAAA:8 a=pGLkceISAAAA:8 a=VwQbUJbxAAAA:8 a=sGRgD_mMNB22w7k0RnYA:9
+ a=0bXxn9q0MV6snEgNplNhOjQmxlI=:19 a=QEXdDO2ut3YA:10 a=bFCP_H2QrGi7Okbo017w:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyMSBTYWx0ZWRfX+Ew5/55476X7
+ YVWH6CwZrXVxREQNHK1UWq9F9XAv/GVwH/NhwtQE2aEszuS9b5HPZ9T/cbW+GhUjLFzzjUVz4cF
+ tFvLfj8l7sZ5wOHdN8fDMuTZPXQs8av6hBV3jDYl2MYyc83xZ+jb+fbCwg1+jGNGtxZFbBVpj2D
+ +3rG9UBEIUC9oxtxX3FcLcmVrw2DDy3uW953L0KohcrUl+Xut5iAnxVNVKW9WUlYdBdYmw2rza5
+ QUJVKQ1TmP/cAP7QwQUQKLRsJdHt89Xi3txRDUCXn7cr09m617ebyx5WDD/cZrx6YpPbgFkf2tr
+ qtHyTVT4VYh939Qpvid5CDY5I0W7oMBDtH5HKqpolXXF10gODhUOlgdgHeYyQjrr5jxb3djhaBI
+ kzavTkRCShVPUKSWWrN01fz0Ru7Pi9cwH3+c9eR94xMRtrZFidFre8s3ZArxjF3S/ZpmXEIkPxB
+ BYoahMZemJkW2TTaZ+Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyMSBTYWx0ZWRfX0YASV5Ai+Rvj
+ 0XA7jjR2Bmuvwe8/VsnxxPnEckrdggVTZrqkTStq+LCVBqD1hul6OAlalp7Pp8xDsM5BS2u6LUi
+ y7PRLjlKmv501DFsKGpkr2u4khAvr/8=
+X-Proofpoint-GUID: TsrjrnGMuCdwZMUjpJtI46tCr2_4fPVC
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 spamscore=0 clxscore=1015
+ lowpriorityscore=0 bulkscore=0 suspectscore=0 adultscore=0 phishscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080021
 
 
 
-在 2026/12/8 11:57, Ernest Borowski via B4 Relay 写道:
-> From: Ernest Borowski <ernest.borowski.git@proton.me>
+On 11/2/2026 7:59 PM, Yunseong Kim wrote:
+> During system suspend/resume (such as s2idle), the device can go through
+> the crash recovery path (ath11k_core_restart() ->
+> ath11k_core_reconfigure_on_crash()). In this path, ath11k_dp_alloc()
+> requests a 1 MiB order-8 allocation for tx_status. Because the PM core
+> restricts allocations to GFP_NOIO during suspend/resume (via
+> pm_restrict_gfp_mask()), direct reclaim cannot perform I/O and direct
+> memory compaction is disabled. If memory is fragmented, reclaim fails to
+> form an order-8 contiguous block, and the 1 MiB allocation fails with
+> -ENOMEM.
 > 
-> btrfs_dio_iomap_begin() caps every mapping at the end of the extent map
-> that contains its start. Reads and NOCOW writes need this, but COW
-> writes allocate a new extent for the whole mapped length. A sequential
-> direct IO rewrite of a fragmented file therefore allocates one small
-> extent per old extent, and pays for an extent reservation, an ordered
-> extent and a bio each time.
+> When firmware crash recovery fails due to this allocation failure (or any
+> other failure during ath11k_core_qmi_firmware_ready()),
+
+actually it is not 'firmware crash', so how about just saying 'when
+ath11k_core_qmi_firmware_ready() fails ...' ?
+
+> ath11k_core_reconfigure_on_crash() takes the error exit path and calls
+> ath11k_hal_srng_deinit().
 > 
-> Commit f85781fb505e ("btrfs: switch to iomap for direct IO") introduced
-> this limit. Checksummed files avoided it from 6.15 to 7.2 through
-> commit 968f19c5b1b7 ("btrfs: always fallback to buffered write if the
-> inode requires checksum"), and hit it again in 7.3 through
-> commit e9b7b9d9e78e ("btrfs: use IOMAP_DIO_BOUNCE flag instead of
-> falling back to buffered IO").
+> This is fatal for two reasons:
+> 1. HAL SRNG memory is allocated at driver probe and freed at driver
+>    remove. Freeing it during crash recovery leaves CE and DP rings
+>    (which were already set up again, e.g. by ath11k_ce_init_pipes())
+>    with dangling pointers into unmapped DMA coherent memory (hal->rdp).
+> 2. ATH11K_FLAG_CRASH_FLUSH was cleared before the reconfiguration
+>    attempt and was not set again on failure. Consequently, when the PM
+>    framework subsequently resumes subordinate devices (e.g. wiphy via
+>    wiphy_resume() -> drv_start() -> ath11k_mac_op_start()),
+>    ath11k_ce_send() does not bail out. It attempts to access the CE3
+>    source ring and calls ath11k_hal_srng_access_begin(), which dereferences
+>    srng->u.src_ring.tp_addr (pointing to the freed rdp buffer). Under an
+>    IOMMU this triggers an unhandled page fault in interrupt context,
+>    panicking the kernel.
 > 
-> Allow COW writes to extend their mapping across the following extent
-> maps, stopping at preallocated, compressed or inline extents and at
-> fs_info->max_extent_size. After a short allocation, cap the later
-> mappings of the same write at that length, so fragmented free space
-> does not cause repeated extent map lookups and failed allocations. Keep
-> the single-extent limit for reads, NOCOW writes, and writes without a
-> data space reservation (NOWAIT or no space left).
+> Fix this by preserving the HAL SRNG memory across failed crash recovery
+> and setting ATH11K_FLAG_CRASH_FLUSH so that all subsequent CE, WMI, and
+> DP send operations immediately bail out with -ESHUTDOWN.
 > 
-> Rewriting a 256 MiB file fragmented into 65536 extents with 1 MiB
-> direct writes allocates 256 data extents instead of 65536, and leaves
-> 256 file extent items instead of 65536.
-> 
-> Fixes: f85781fb505e ("btrfs: switch to iomap for direct IO")
-> Cc: stable@vger.kernel.org # 7.3+
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> Reported-by: Jeroen Trappers <jeroen.trappers@gmail.com>
+> Closes: https://bugs.debian.org/1152007
+> Fixes: 32be3ca4cf78 ("wifi: ath11k: HAL SRNG: don't deinitialize and re-initialize again")
+> Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
+> Cc: Jeroen Trappers <jeroen.trappers@gmail.com>
+> Cc: 1152007@bugs.debian.org
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yunseong Kim <yunseong.kim@est.tech>
 > ---
-> v3 put two nbytes over-count fixes before this patch.  They fix
-> unrelated bugs, so v4 sends them as separate submissions.
+>  drivers/net/wireless/ath/ath11k/core.c | 20 ++++++++++++++------
+>  1 file changed, 14 insertions(+), 6 deletions(-)
 > 
-> btrfs/366 in the fstests series sent after this patch tests it.  The
-> test fails without the patch at 16 KiB and 64 KiB node sizes and
-> passes with it.
-> 
-> A COW direct write still stops at a compressed extent and falls back to
-> buffered IO. A direct write overwrites whole blocks without reading the
-> old data, so it could extend past compressed extents. Is that worth a
-> follow-up?
-> ---
-> Changes in v4:
-> - Sent on its own, without the nbytes fixes of v3.
-> - On a zoned filesystem, do not cap the later mappings of a write after
->    a short allocation: the allocation may only have filled the rest of
->    the active zone.
-> - Commit message: re-measured file extent item counts.  The v3 counts
->    also included key pointers in internal nodes.
-> - Rebased onto for-next c1cd84c09d57.
-> - Link to v3: https://patch.msgid.link/20261206-btrfs-cow-dio-extent-split-v3-3-cb9e447989c9@proton.me
-> 
-> Changes in v3:
-> - Cap a COW mapping at fs_info->max_extent_size.
-> - After a short allocation, cap the later mappings of the same write at
->    that length (a 128 MiB rewrite into 4 KiB free space holes: 35318
->    extent map lookups, against 294169 in v2 and 32768 unpatched).
-> - cond_resched() in the extent map walk.
-> - Extent counts instead of throughput in the commit message.
-> - Link to v2: https://patch.msgid.link/20261205-btrfs-cow-dio-extent-split-v2-1-03c41b39af5b@proton.me
-> 
-> Changes in v2:
-> - Fixes: points to f85781fb505e instead of e9b7b9d9e78e (Qu).
-> - Shorter commit message; no code change.
-> - Cc: stable stays at 7.3+ (the patch uses extent map helpers renamed
->    in 6.16).
-> - Rebased onto for-next 14c2fa7e3d.
-> - Link to v1: https://patch.msgid.link/20261204-btrfs-cow-dio-extent-split-v1-1-7d0b7e2b2bc6@proton.me
-> ---
->   fs/btrfs/direct-io.c | 89 ++++++++++++++++++++++++++++++++++++++++++++++++++--
->   1 file changed, 87 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
-> index ca0311e352a..278ba0d1ac6 100644
-> --- a/fs/btrfs/direct-io.c
-> +++ b/fs/btrfs/direct-io.c
-> @@ -22,6 +22,12 @@ struct btrfs_dio_data {
->   	bool data_space_reserved;
->   	bool nocow_done;
->   	bool updated_isize;
-> +	/*
-> +	 * Length of the last COW allocation of this write that came back
-> +	 * shorter than its mapping, 0 if none did or the filesystem is zoned. It survives the reset of
-> +	 * the other fields for each mapping, see btrfs_dio_cow_write_len().
-> +	 */
-> +	u64 cow_len_limit;
+> diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
+> index 766ae27306f43..b859b26f31114 100644
+> --- a/drivers/net/wireless/ath/ath11k/core.c
+> +++ b/drivers/net/wireless/ath/ath11k/core.c
+> @@ -2349,16 +2349,24 @@ static int ath11k_core_reconfigure_on_crash(struct ath11k_base *ab)
+>  	clear_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
+>  
+>  	ret = ath11k_core_qmi_firmware_ready(ab);
+> -	if (ret)
+> -		goto err_hal_srng_deinit;
+> +	if (ret) {
+> +		/* The firmware has been stopped and the data path is gone,
 
-I think the capping-at-previous-allocation behavior is not particularly 
-helpful.
+ath driver now follows networking block comment style: the first line only has a '/*', the
+actual comment starts from the second line:
 
-Yes, if free space is fragmented this can help a little, but we never do 
-similar capping for buffered writes.
+	/*
+	 * comment starts from here
+	 */
 
-And it's also possible that between the two allocation, there are some 
-free space added back.
+> +		 * but mac80211 may still call into the driver (e.g. drv_start
+> +		 * from the wiphy resume). Treat the device as crashed so that
+> +		 * WMI, CE and DP TX bail out until a later recovery succeeds.
+> +		 *
+> +		 * Do not free the HAL SRNG memory here: it is allocated at
+> +		 * probe and freed at remove, and rings that were already set
+> +		 * up again (e.g. by ath11k_ce_init_pipes()) still point into
+> +		 * it.
 
->   };
->   
->   struct btrfs_dio_private {
-> @@ -339,9 +345,17 @@ static int btrfs_get_blocks_direct_write(struct extent_map **map,
->   		}
->   		*map = em;
->   		len = min(len, em->len - (start - em->start));
-> -		if (len < prev_len)
-> +		if (len < prev_len) {
->   			btrfs_delalloc_release_metadata(BTRFS_I(inode),
->   							prev_len - len, true);
-> +			/*
-> +			 * On a zoned filesystem an allocation also comes back
-> +			 * short when it fills the rest of the active zone,
-> +			 * which says nothing about free space fragmentation.
-> +			 */
-> +			if (!btrfs_is_zoned(fs_info))
-> +				dio_data->cow_len_limit = len;
-> +		}
->   	}
->   
->   	/*
-> @@ -371,6 +385,61 @@ static int btrfs_get_blocks_direct_write(struct extent_map **map,
->   	return ret;
->   }
->   
-> +/*
-> + * Return how much of the range [@start, @start + @len) a COW direct write can
-> + * map in one go, given the extent map @em that contains @start.
-> + *
-> + * A COW write allocates a new extent for the whole mapping, so it does not
-> + * have to end where the extent map at @start ends. Ending there makes the new
-> + * extents copy the boundaries of the old ones: a sequential rewrite of a file
-> + * that was fragmented by small random writes allocates one small extent per
-> + * old extent and stays as fragmented as it was.
-> + *
-> + * The mapping still ends before a preallocated extent, which the write must
-> + * fill instead of allocating new space, and before a compressed or inline
-> + * extent, for which btrfs_dio_iomap_begin() falls back to buffered IO.
-> + *
-> + * It also ends after fs_info->max_extent_size, the largest extent a buffered
-> + * write allocates, and after dio_data->cow_len_limit once an allocation of
-> + * this write came back shorter than its mapping. Free space is fragmented
-> + * then, and a longer mapping would only cost extent map lookups and failed
-> + * allocation attempts. Neither limit ends the mapping before the end of @em.
+the 'Do not free the HAL SRNG memory' reads odd since there is no HAL SRNG memory
+allocation in this function. It makes sense in the patch context but not quite in the
+code. Should we remove the second paragraph?
 
-This comment is overly lengthy.
-
-I think the first paragraph is enough.
-
-If there are special cases to be considered, a short comment at the 
-location would be more helpful.
-
-> + */
-> +static u64 btrfs_dio_cow_write_len(struct btrfs_inode *inode,
-> +				   const struct btrfs_dio_data *dio_data,
-> +				   const struct extent_map *em, u64 start,
-> +				   u64 len)
-> +{
-> +	u64 limit = inode->root->fs_info->max_extent_size;
-> +	u64 cur = btrfs_extent_map_end(em);
-> +	u64 end;
-> +
-> +	if (dio_data->cow_len_limit)
-> +		limit = min(limit, dio_data->cow_len_limit);
-> +	end = min(start + len, max(cur, start + limit));
-> +
-> +	while (cur < end) {
-> +		struct extent_map *next;
-> +		bool stop;
-> +
-> +		next = btrfs_get_extent(inode, NULL, cur, end - cur);
-> +		/* The next mapping will look up the extent map again. */
-> +		if (IS_ERR(next))
-> +			break;
-> +		stop = (next->flags & EXTENT_FLAG_PREALLOC) ||
-> +		       btrfs_extent_map_is_compressed(next) ||
-> +		       next->disk_bytenr == EXTENT_MAP_INLINE;
-
-I can understand that we want to skip PREALLOC, as that range *may* need 
-NOCOW.
-
-But I can not understand why we want to skip compressed.
-
-E.g. we have the following file layout:
-
-|C| = compressed
-|/| = uncompressed
-
-  0     4k     8K     12K
-  |CCCCC|//////|CCCCCC|
-
-Then doing a 12K dio write into one 12K extent seems completely valid.
-
-Stop compression will not help at all, since dio will never be compressed.
-
-Thanks,
-Qu
-
-> +		if (!stop)
-> +			cur = btrfs_extent_map_end(next);
-> +		btrfs_free_extent_map(next);
-> +		if (stop)
-> +			break;
-> +		cond_resched();
+> +		 */
+> +		set_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
+> +		return ret;
 > +	}
-> +
-> +	return min(cur, end) - start;
-> +}
-> +
->   static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
->   		loff_t length, unsigned int flags, struct iomap *iomap,
->   		struct iomap *srcmap)
-> @@ -386,6 +455,7 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
->   	u64 len = length;
->   	const u64 data_alloc_len = length;
->   	u32 unlock_bits = EXTENT_LOCKED;
-> +	u64 cow_len_limit;
->   
->   	/*
->   	 * We could potentially fault if we have a buffer > PAGE_SIZE, and if
-> @@ -443,7 +513,9 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
->   		}
->   	}
->   
-> +	cow_len_limit = dio_data->cow_len_limit;
->   	memset(dio_data, 0, sizeof(*dio_data));
-> +	dio_data->cow_len_limit = cow_len_limit;
->   
->   	/*
->   	 * We always try to allocate data space and must do it before locking
-> @@ -512,7 +584,20 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
->   		goto unlock_err;
->   	}
->   
-> -	len = min(len, em->len - (start - em->start));
-> +	/*
-> +	 * Reads and NOCOW writes (into a preallocated extent or an extent of a
-> +	 * NODATACOW inode) use the existing extent and must stay within it. A
-> +	 * COW write gets a new extent and can go past it. It needs the data
-> +	 * space reserved above: without it (a NOWAIT write, or no space left)
-> +	 * only a NOCOW write can succeed, see btrfs_get_blocks_direct_write().
-> +	 */
-> +	if (dio_data->data_space_reserved &&
-> +	    !(em->flags & EXTENT_FLAG_PREALLOC) &&
-> +	    !(BTRFS_I(inode)->flags & BTRFS_INODE_NODATACOW))
-> +		len = btrfs_dio_cow_write_len(BTRFS_I(inode), dio_data, em,
-> +					      start, len);
-> +	else
-> +		len = min(len, em->len - (start - em->start));
->   
->   	/*
->   	 * If we have a NOWAIT request and the range contains multiple extents
+>  
+>  	clear_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags);
+>  
+>  	return 0;
+> -
+> -err_hal_srng_deinit:
+> -	ath11k_hal_srng_deinit(ab);
+> -	return ret;
+>  }
+>  
+>  void ath11k_core_halt(struct ath11k *ar)
 > 
-> ---
-> base-commit: c1cd84c09d572ac1c202d1b196c48bc7b1b5ca9f
-> change-id: 20261204-btrfs-cow-dio-extent-split-a6f0dab10bdd
-> 
-> Best regards,
-> --
-> Ernest Borowski <ernest.borowski.git@proton.me>
 
