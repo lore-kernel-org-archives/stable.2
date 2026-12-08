@@ -1,112 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713616;
-	b=U3D7BCqhvCOsvvwTWNTi8vtYJpOloaKsrk2UloexpXZDv8v7G2PCnYP7wbqhkQ1LvpmY
-	 /hF41LmLA/QJUSJ7bdaDun2KzzyeNBHGVPL/UV5BMveuaM9rdxL2hn1gubtCqm0jwi9A1
-	 IJwh7h2ihA8R+QG8/seeG8r7iRR3vxEcNa1ialuPrdolLXnNyL+NjPLw4vtQViXDnl8y2
-	 NGu2gK68HmpmdRp55HU382ppIzT1Ao5vNr2PFj2z2dfGDWWMYgu/SNNMgBOPdcSARVY+P
-	 rgmwTJLPd+8SWIO8QJYw9jtR3MYl9Wws4N37n7cUA1tkTqJnLhEJ0oyuokqRcnAN5nQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713616;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=3qS5kTKwoHziAu20WKSz6S75KbOtlrG0UuzdBUh2KIM=;
-	b=sCkvNIJqWwtgYZykmKMQ63vRhY8imDGI5XLihuBIqFmwQLoiQ0u3MasR83lZu6mee3+M
-	 AGTyNQZ4G3rLJlnVIofNVRftzcnKsV6M8KMpMttDoiHNTa+fBFDvl72295DJuXEACdPbk
-	 kxFqpXVoIzQI7CO7GH1/MLfdSAlgjhxqtI7tS2I/BRJBmSEm6X38xT7lSMX62CPXqbaee
-	 f9AGADtb/6aUis/NzpNUy1t5l0W4eg4sD/NJbk2AzrRhaEKJ7izfEnxyIA+zIbws3Dx4I
-	 YVlH3U+oxJbUdWnXPfdusOBHoHTOVjslN4znX1r3VgVzeiv4WfCzWYv2QK9lD0G0PMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=h2SGvWdL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G9NPRyiD;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.57
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796713668;
+	b=fD8WCenu2nuW6Zug2KoQvpnOsIncJ8ayfM1jUrkdWwChSgs2nq+tOxXsi1QxdwsZa0e8
+	 DI9QMg+JHU4bU5d/kDnkeCL912HKj2k2PNJcVe/scwv+457iIv1AHywk2qIFdW0vJB4Bu
+	 zc7V2h5oPRe5Km4ku43V60xgs24/TtTjFfVyatHzdT41QQPbYCq0hWxYa/I/cYM8X9NMH
+	 l7e+GaaYulafX4NtDBLly015JspTRfpdD6YVg++GVODpZ4HQ0vLrX1h3MhYsiyWMreFij
+	 87I/VxIl3w/1PkS+KeuRT8WMkSXFUww/yoDitCmKyLupkgVyxzwLkvB6NjL8j//9P3g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713668;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=BR32ieM3SjV9+aGjUTRhGsoCFer3FQa9BwUS4tKoG58=;
+	b=OpMsXrV869Fh+g+JR0SX6/suR+7kNhVF8PCkRSohROg3MSDz431Jz6JLwAZDjWAHA8W+
+	 h7kOp/SBMTZbLd/3yoxbrOoLD8KU0s++ZPnlZIi5OquNUkEljECJaR7hGmDUsKRQ448DW
+	 snq602Ho7oyA8S1FE5kW/QtwEUYAHqalTK1rWieMU4m/hRqsDou/gus8mPOHcCHDZ8zYM
+	 HbTEoQLJYcGzXRnVacuIddxqgCmOMMbI2xLU9gyrtQfHWp/GhtADE5sHGQoIJ4WxTTjzf
+	 314b+bOI9Gud48kNdtHQx4Vt0R5StF4F45hl9EXKBxT2umfR7e8LBH36nM96bRpGNVQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LOVbbV5s;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.57
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011057.outbound.protection.outlook.com [40.93.194.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED4B4606A330
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 07:06:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED4B4606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB91606A31D;
+	Tue,  8 Dec 2026 07:07:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FB91606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=h2SGvWdL;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G9NPRyiD
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B867rGU344763
-	for <stable@vger.kernel.org>; Tue, 8 Dec 2026 07:06:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	3qS5kTKwoHziAu20WKSz6S75KbOtlrG0UuzdBUh2KIM=; b=h2SGvWdLc2IgUzxQ
-	Ziyv1yAf/RxUZjzxnWBch+cdIsUSmjl0hcZZB9RO2qSdwZBQsqSdRYV0erKen8I8
-	hS+ao+Pt1ApPsZeej5DG7MiRuIp2NNLui8fWN73tMd40IM0MrTZXdVoUk5uzcT7k
-	3PTtqa3D4/QoHtYV5nwA+vNrAXX6pxWIgGrva+6Vpien/eZaH+3jHfJCBcMoJpga
-	orbsS8yuGcRctghcbHL+/Cq5SC41PyN5V8u0xSR6FTxxxbJUUi6+0ERBH9ZHHcg8
-	cLR4j+Y8BvUiHbRnT7KOQfXTk2GfVCyVU5sl9b80wIbSXagl4kKfAaIvY9NsHsym
-	3V4tRw==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduf44hc4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Tue, 08 Dec 2026 07:06:55 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f20fbb4420so7443375ad.1
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 23:06:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796713614; x=1797318414; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3qS5kTKwoHziAu20WKSz6S75KbOtlrG0UuzdBUh2KIM=;
-        b=G9NPRyiDM4sMPdi5El0zs2+3TtrJCEdgP6/wxC27S6XUrubo2lIFpYVgNWwcyPnAvS
-         Q+pwz7yecb7bN1SKBaeSyGfcfOLvTAOyTK6EmG5W5bR4tCjr3bMOQIfDJKDz4efXICBP
-         6Ausgxt8D9CaGWlZSbgKCDfqPviZFnWnigW/tRSjqjrh/EkciRyEfcvWlr8My7dIYRJz
-         DEz6b8mQRo7hSreJt6FIyt907Hu/xgIrXpu1y/H/x4mtn2AOdPSoYPwB97aXRBcwHX3n
-         C12ThTyNJKIlASe3mr6GkblslyJv+kgZ7ZZiy1JpORnmqbBIrDpnO63Hb03Ljrp54Px6
-         zOzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796713614; x=1797318414;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3qS5kTKwoHziAu20WKSz6S75KbOtlrG0UuzdBUh2KIM=;
-        b=EE5ppxlFz64UW/1JK5eirzoxa/dmCWzSU3WJhMfGdaXfYuTsbNdZzie6RYuV+ikabP
-         xMoVEAg0pGmJc5/JZAmN5Ie8u2Nh3AzCouA4U+HbFw1INjIdzu/JNZNm/rBLjjudDNaI
-         Xm1cRKjReT+hCVfgWPB4ibK86owDnArUsrBLOy2skJtxfE35cHDRY/BYEO1qKKNroT6h
-         Gr2QQdC9lsyi3tmFRDzK6Oktm+vSeOZG5Fxw9m9o78zhyhE6tfUGinehW7g9T/g+ibUX
-         i9E7QPsCpnZZcZuQap6RHNBCpdUeeORRI17XZjbQcvglZ3y5da7MmuiVKO7gLmejFcl7
-         7JWw==
-X-Forwarded-Encrypted: i=1; AL+hErFhCPGkCkkQuwwLi7ZJiqKgMdzL/g53bSZubbHl4KkaRajZG9rjWlDM2uJvCY1Ni5mYFuuuByA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqSUuQBockysOEfXxSCKxR4J9DUVUcezptTTv4m7miVZaZ06Or
-	NugtBOp169UX1c0s9Wy1dw3zARATvs8kzimFaifnxrkNE5XvlP7QIXx2poudJT/ygkl+YpRDWDZ
-	NBZCi0xksGGHURFBRGSpKBGN+dL2pO3xyBjdzV8kENz5wZDg4xfyughYGPmg=
-X-Gm-Gg: AZFdTZdahp6nQOD8jHyaAtltoUNByAA733LwE+LYTYu37qjTkUkQLHhUtD7nMysrKg6
-	TPEHl7PHNr1/TrqJA9deDPWa9xkAE7u2GS9YwqKDsD6VThvyimxqlcwiR09VB9hATYRFoM9b9aU
-	WN6N9GuDY/ND8HGTFj54NVAIalhqxqJsANS2/anfy+4IQ03vsYSlEkvM9mA/SspUbIYrw1prXaq
-	gaMadBuREQ6GpNSwfz3g+wg6VF7R1G0lvLeqyKY+lQEqMmGueZxy5IAgI5e3KPQE5ICEKRUlUge
-	XezGiXXRwLOPJmvcHv/BRksXR0t1RMdBd2kx/Q2R/vexxheaH3oMScyfMlZ+kQ4TwTHlBc8xVw9
-	TSRaixNMqwApWJZzxNa7eGt/U5fje9CqLRo2GW6+dDe6SEo3Tkc/DJ559MosHOWUaOMykUTbcf6
-	dQlx2jRoJKukC0jTcO+rOw3b5v3pQ+qmVatyAic6jZgctVv1NhpiyRxRdg0Q==
-X-Received: by 2002:a17:902:db0e:b0:2e9:95b9:4bcb with SMTP id d9443c01a7336-2f3fe162cc5mr13710655ad.14.1796713614450;
-        Mon, 07 Dec 2026 23:06:54 -0800 (PST)
-X-Received: by 2002:a17:902:db0e:b0:2e9:95b9:4bcb with SMTP id d9443c01a7336-2f3fe162cc5mr13710455ad.14.1796713613902;
-        Mon, 07 Dec 2026 23:06:53 -0800 (PST)
-Received: from [10.149.105.41] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784da99sm62170015ad.11.2026.12.07.23.06.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 23:06:53 -0800 (PST)
-Message-ID: <060a4cb4-c766-4f79-80de-01135185f80d@oss.qualcomm.com>
-Date: Tue, 8 Dec 2026 12:36:48 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LOVbbV5s
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aUL1ibBH0lqRnOgnFHt7xJ0hxFUGuCBVQC5R32udmwE4Tc1u98MDNEpxcgBgHaH42HfDdLiVedkUkccOyQLntjT90hsFkcPhBrdKp+oXAVYQaiujqkZstu/B/bDxruYud8MEinZ5XvCZi/mY2O0gdTvyN50ranXTCfix/mVcvyBc5m2kT15GdZLEo5jP5FiKBRx5QOi9hnnFUhPWcovSVx937+rBAdxQvE45Ehd9NgDpckKpwL68OzrNLutRZZV4oG3FOKOLznRB6wXxbENarXI2PxXStqqTaI6uQEH35OCzZsAs0nT2cXblFk9i9RnSLWGow7Z9AA9izotDKOIF8g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=BR32ieM3SjV9+aGjUTRhGsoCFer3FQa9BwUS4tKoG58=;
+ b=rzCfCFDJ/h8L/LGmPShK9Cwk+9DleY7q3GvYFkJA5SBV4SAhW577vmUSfnu1atNavYPM4EHXCM8L/gqTcDNv81iYkn0x6q2Au5c49hFa0bumdAl9fMfmsMl+0wWTebEGFDw33k1VLtKEvX4x4ALOq6hDpRPwzdHD06V01r6HhM3bNM6Wq3Z93fa+PM0s76jIVY2qanihYB4q+Yx9iZoP0I8B4pvNwRbOicpCJgnrnnwkemdmiKzxg9bszxH56GxX7HH7QerW9RL2qQcT4327l3rwfsn9UvbRhB791OGYD6n81b3ASaRuXyHTVtvUxWMVszfCMogJ3oz3jlTZQPHDbg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=BR32ieM3SjV9+aGjUTRhGsoCFer3FQa9BwUS4tKoG58=;
+ b=LOVbbV5sd5VxwdOIIkhNR+c0bVRPqUlFrUCkHfb0apqmNZmCMvAgvH0pFnW966HL/2MnrKIr3fq4yv0yf3KUypP8bo5jtKcsd5BeKgrvec00HiaXXo92yNMCVuJ/bpO5Jm/r+4avgmV5edo+5nloDNKtGbs7cskCypgDjar34zZxdlaCTyYq5TVMT/SSKEwFEn1O9H1P81h3o8YYJJoIbTnBZFlyo7vQwxMa1dZ/kaD7thyRczpk8aN8l1VBVNHx6zP+DGR6buCV8QDIKj66lXax4EJIANYcuG6Y+gaQMgMrXXYhhJGkd6uLRjf91lCExFgTaLdCOWmRjVsctP/4Lw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by SA3PR12MB7806.namprd12.prod.outlook.com (2603:10b6:806:31d::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 07:07:44 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 07:07:44 +0000
+From: Ido Schimmel <idosch@nvidia.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	willemb@google.com,
+	dsahern@kernel.org,
+	horms@kernel.org,
+	kafai@fb.com,
+	weiwan@google.com,
+	ozgunkultekin@gmail.com,
+	Ido Schimmel <idosch@nvidia.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] ipmr: Fix use-after-free when resolving queued packets
+Date: Tue,  8 Dec 2026 09:06:00 +0200
+Message-ID: <20261208070600.821420-1-idosch@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL0P290CA0004.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::17) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,104 +104,157 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] perf/arm_brbe: fix shift-out-of-bounds in
- brbinf_get_cycles()
-To: will@kernel.org, mark.rutland@arm.com, anshuman.khandual@arm.com,
-        robh@kernel.org
-Cc: linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
-        linux-kernel@vger.kernel.org, ganapatrao.kulkarni@oss.qualcomm.com,
-        trilok.soni@oss.qualcomm.com, ashok.raj@oss.qualcomm.com,
-        jonathan.cameron@oss.qualcomm.com, stable@vger.kernel.org
-References: <20261129200217.3193798-1-sawan.n@oss.qualcomm.com>
-Content-Language: en-US
-From: Sawan H N <sawan.n@oss.qualcomm.com>
-In-Reply-To: <20261129200217.3193798-1-sawan.n@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: Pr5FV6q0OtGhqkB5_wkl2Nwnh4l-sjDR
-X-Proofpoint-GUID: Pr5FV6q0OtGhqkB5_wkl2Nwnh4l-sjDR
-X-Authority-Analysis: v=2.4 cv=dJszC+Zb c=1 sm=1 tr=0 ts=6b17ac8f cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=v8M19bUfHcMb3K1ErM4A:9 a=QEXdDO2ut3YA:10
- a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyNSBTYWx0ZWRfX9qc8hoYLiqMV
- KADt3psteaociqEFdneW6TadfnbaDfQsWEVvOiNZ9VdZ9uEoOoNICg6rlusuqOWvSBgW1GCzeAQ
- EtcE95yUZnGG/NnXmkrrfiBt5ESgts0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyNSBTYWx0ZWRfXyoYuPM34HMAo
- uOf9wUnXjNJDQWNjSUMp8z89XbcK0rg+qvxbuKsNEFGofWMGGYNOH4g3lj/y+aJT03OMZ1h3EJe
- Wz/R5Lr/DnaeGlVI7E6Net2WqX2L5gNyasRFLaZC4DDp3RXYagNV+qpQBifSxmtzvX4SSwCjuDR
- d1ZCOTNKlNznVaFAS0qPzJ8buAJB1iTradgFIVMgwpChOYHytIiYshOud5vCydT2Ftt6Vo6hYI2
- uqtZ2Gd8bozyjkW+zpHZQmABLR4L5OmjvolhmRMA+DVKoqqxZBC27KPUaVnmBcGU/e9JFzQo3+x
- 0SmJWxY0LwQHL+qKfHlTcRNmz7RxUkx0g5PvArWRNamyxpzrpH3vZX4FQUivX5+1GRtJpmqYTCZ
- 0+8WmZd1e4nkkqxFrHE8hkKQVdayRC8NxHxSvEL6hDKsn+D+6YzTL9C/CeLrUcREkM7RB5L6r7z
- K4zoFX4fmxlAw9iNGyQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 adultscore=0 suspectscore=0 spamscore=0
- clxscore=1015 bulkscore=0 lowpriorityscore=0 priorityscore=1501
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612080025
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|SA3PR12MB7806:EE_
+X-MS-Office365-Filtering-Correlation-Id: ae23499f-1b9a-4dfa-c0c0-08df54f9f4b8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|56012099006|10067099003|261022105027099003|261009223027099003|261102123227099003|261021121427099003|261028144727099003|261026140227099003|261026121527099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	kN4CbUP1OhfMLy5KJr1OvQejyC5JXvryS7MP7fn7m2mgiiVvU5Kajt9UvcpYzLUtIjGdGMBwjgnrkkeypncZIK3dOiNp23Cas0F7DHaAV8k/cT9ZUM3r+03v/2WHlth5CGM0T7klMU7aVSB31WKN2B7q4CAVcJYViH0qDuhxevGmrHxLTQLZf/LEa2YbgLCo/vqrETvcW2Gg5HCXDj6hFhtLKjPimG4SdKtrtUNHus88r8jGlw2X07n7fg1lC7ASkGVY17hoDKpOH09E3PjMfDCYVDI4ODd6jraH+X+OeonI4oMUkw8cY5mcVvY4Yd3z4zU8asdlIsolhz/nJeXmTCMzsELMhcc5DT+3VrX0FaXz+3+AcSdUdUnrFAZiFIpDdkbtvAuSuzD0TJAwgJOyg+myz6KVDQBujc8mxdzv4S+iFOpbIMxQ2oM5bpLYhUVDfBtsS0g0GSoV2LxKcmS4hae/B3jxUHboZqOtuqaqyK5Sw1VFAEpm0ZGXnThF6olMpptKSWph9QLjszFg08Xyh+j0tQAue6rerN6jansPMp3x+bIrFGtvrFzgNJWuiRFm/N7jups7qpNVujOlwXDpg+oBeLeylMS6P7Pft9XC0tsmixjSEJ1hLTzYoKDUjybMTfWxmdqZgDrU9PYM5isp45oZ6Ldvc9KzarnQECarQTk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(56012099006)(10067099003)(261022105027099003)(261009223027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(261026121527099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?UzN0RkFTMWRKdFlkY1VHNUxkYUllWkx0QWxDNWQrTUlPZ0pURmlOdHNFRkRW?=
+ =?utf-8?B?Zk9kVVVlR2ZWS2xOM3RtUEJVdW05d1FiVXRucVZyS1N1QnZvcjhxdGx3Z3RW?=
+ =?utf-8?B?dGR0emV3bjJqZFpHa3FpRkZSSUJIQklvV21US08rY2cwalB2clBtcjQralp0?=
+ =?utf-8?B?MEFxMEc1TDJmVGJRS29mY1hUSUhjdGhPZUhsTVpNM2k0dTNlWDFoQVlIa2kx?=
+ =?utf-8?B?SHZMandGUkdYb0o3ZkVxdHRtbk5iTEJkcnpUWWw2bnByak1Bcm1vTUpPeUVp?=
+ =?utf-8?B?VmliL2JlNFhIL2VZMnBhM28xaGdPNTRBWWtBb2MreER0blBrTGZ3b2Yrb2JF?=
+ =?utf-8?B?NTVrT0N4QW0rVG42MC8yaWsvZ0lpZEFTODI5SlJleGtLNmpxTEsyVFlxa0xU?=
+ =?utf-8?B?bEdzTUJNc0pScGg3cmVFaDlWbzB2UHFtQ05VRzJka0cvNk5QVGFKTlVQdlFT?=
+ =?utf-8?B?cmFTbmhraG5EWk4vTkVORENIWlEzSFhYZjBXeFArL2tCWUNzR2dTdHR5MWwy?=
+ =?utf-8?B?OEIyY1NoZ2V5VjhGYTVxSkVwenRQTThKTjF6S0tqbGFSSGNhMyt6MVEzZWhN?=
+ =?utf-8?B?VjZBQXllSEZabUdyQStqanhhd3FBbnp2VWxlOTd0UFltUFA4bDZxTVc5VEZF?=
+ =?utf-8?B?dW9tcDlmK3pUWDh3K1FFNWNXVEx1UVEvOGlEd0hRckErNlFSTklRTGUrMSti?=
+ =?utf-8?B?aVh1UG1xZEhXQnpJVWMwdlNNWWhJSENYN3J6bVBiYkdLM0o3WVFVSnQ5Uk9t?=
+ =?utf-8?B?ZFppVm5GY2xja1o3SS8rRldxK2o3Y09sdUk5SjRVV3dQZFFlK3R3aWIvWDk3?=
+ =?utf-8?B?ZU50djBEK1dVaGxyTXk5NWNQUTV0OS91U3FrOGdNRFhlSGsrU0ZiSTAzSzJq?=
+ =?utf-8?B?akZJaUFnRk9PbFdGL1doeFVmRHRsaWhrOWp0c0RUMlQyL0szSGdhTCtEM3Ro?=
+ =?utf-8?B?d1N6K0JGRzJWczZYem4vNHIrTDFrcVhCeXcvczJya3gxeHlJR1p3ZkpOeEQw?=
+ =?utf-8?B?a25nWmMveU1ISHl4YjBoWEVROHd1VUpRVTZlcjFSSnF4d3p5UmRxbHF5ZzR5?=
+ =?utf-8?B?enRSd3lWT0pYNWM1c1lEWGxRMzRIZkNaVVB4Wm9Ud1VrOWQrTnFPZzdlVFB4?=
+ =?utf-8?B?ck5pMFd5U2ZSWlM2ejdSTHZZdVFMa3NKbmZWelVuZ1JQSHpMNW9ucGUwWG5E?=
+ =?utf-8?B?enNyc3B3UnM4UXdyaVJGWTR6UU9mZVM4d0IrcUJ6TVY1YUF6bXNZS3A5T29X?=
+ =?utf-8?B?eUVDYlMzQ1lwVVdtM0xJcEI5a25iNnVYanQvQ2U4MTJwZnFDTHdtT0JIeEVl?=
+ =?utf-8?B?UWdMQnFYSEpZZFJZSm1mNWdmZkR3Y3lBMU9GTHdyUjVZdE1YeDBJeXo5T1hB?=
+ =?utf-8?B?dXBMSS8xdUlVdFBRQ0dUMlgrUkVRQS9vRm4xSGVPWUI3NUtRME5hcU9valQy?=
+ =?utf-8?B?RlNkZjlqTTRRU0daZ1Rkd24rUG1URFU3ZUhNT1owVXBiMjAzNVVCd1JkZkFz?=
+ =?utf-8?B?czhMajhPNWZFeWpDSTNZVmRhL1ZFdG53NE93T3ZpM3dQWEdZZVJGRGpWRnpD?=
+ =?utf-8?B?Z2M3ZnpTQ0o1UFNkdEdlWDJIenpUL01vMGdKdUFnVjZzUkpzdEVvazJ1aUF2?=
+ =?utf-8?B?WWt6azY1aGREaG9SQlFFMENyZW1VcHdFTlZUbEdFUW1ocldkcFFSZk9RdXdW?=
+ =?utf-8?B?R1p5M202cll2alJsUU0rSVhYZW1yZVU3RWEvdmlPUExNYldLT1YvMnEzVFVz?=
+ =?utf-8?B?Z3BaTWNKQisrRG5RSW1uUTdNeUxXcWdXb3N6WXdHMkl0NU5TRTdlRUVsdEFm?=
+ =?utf-8?B?QzR1UW8rUUFaYk40dFYyUUk2SndHUmhmNUUvMUVLRDZMajMvMUZoT0FjR0JS?=
+ =?utf-8?B?ckUvWFRNK1pSaXpidUI2TUJXZ0FjeXNEVEgxVExEM0RmUmtFclM4RTFYUWdx?=
+ =?utf-8?B?NHNtTjcrbDY4bUZqUHpuODlKckQ3N3FkR2UwNzhIVGV3Y2xIckt3RDYybm9N?=
+ =?utf-8?B?b2pIWWVqdWV5V1pYRElJU3FuNGRxRDQvekVXZFAvV0VRRlhJQ3dHeTJQcFVU?=
+ =?utf-8?B?WWFTdCtUY3piQlE1RmlKS0NJTjFNcktzRVcwWll3WXZKOC85TXhvbnJUTTBo?=
+ =?utf-8?B?ellFaS9SL0JVZkVCUm9JaHovdEFWSFRNejh2S3Vld28yd1dZUzM0K1BJU3Vh?=
+ =?utf-8?B?Sm1QQWFqK1h6TjNKbU5ueXFBejkzcmFhVFhzRmZsZXNFdnE5TDhkREV2WHky?=
+ =?utf-8?B?cER5TUIyREt0aDEzdFRsdkw1OFk3TEYvNkpHcTRhLzFWZ3h3NG9zMHdORVpy?=
+ =?utf-8?Q?64fMGUUqbqcTxvjTnn?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ae23499f-1b9a-4dfa-c0c0-08df54f9f4b8
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 07:07:44.2034
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: yac8DS3pZ/Xs10TSLXkxHtbPiehKQP38ZImlS8QEX91TMCntlarxC7wq9wGHnfkVZZdAjCRm/j13G8DA/0cbLA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB7806
 
-Hi Will , Mark
+UDP early demux attaches the socket's cached dst to the skb without
+taking a reference. Such a dst is only valid in the current RCU
+read-side critical section.
 
-On 30-11-2026 01:32, Sawan H N wrote:
-> brbinf_get_cycles() computes (mant | 0x100) << (exp - 1) in a u32, but
-> CC_EXP is a 6-bit field, so the shift can reach 62. Shifting by 32 or
-> more is undefined: UBSAN reports it during "perf record -j any", and
-> in practice the shift count wraps, so exp == 33 yields a tiny cycle
-> count instead of a saturated one.
->
->      UBSAN: shift-out-of-bounds in drivers/perf/arm_brbe.c:200:26
->      shift exponent 62 is too large for 32-bit type 'unsigned int'
->
-> Since (mant | 0x100) is 9 bits, the result exceeds U16_MAX once
-> exp >= 9. Return U16_MAX for that case before shifting, which bounds
-> the shift to 7 on the remaining path. The min() clamp is then
-> redundant and is dropped. Decoding for exp < 9 is unchanged.
->
-> Fixes: 58074a0fce66 ("perf: arm_pmuv3: Add support for the Branch Record Buffer Extension (BRBE)")
-> Cc: stable@vger.kernel.org # 6.17+
-> Signed-off-by: Sawan H N <sawan.n@oss.qualcomm.com>
-> Reviewed-by: Ashok Raj <ashok.raj@oss.qualcomm.com>
-> ---
->   drivers/perf/arm_brbe.c | 6 +++++-
->   1 file changed, 5 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/perf/arm_brbe.c b/drivers/perf/arm_brbe.c
-> index 073d14584741..ee096d8eb2e5 100644
-> --- a/drivers/perf/arm_brbe.c
-> +++ b/drivers/perf/arm_brbe.c
-> @@ -187,9 +187,13 @@ static u16 brbinf_get_cycles(u64 brbinf)
->   	if (!exp)
->   		return mant;
->   
-> +	/* (mant | 0x100) << (exp - 1) exceeds U16_MAX from exp == 9 */
-> +	if (exp >= 9)
-> +		return U16_MAX;
-> +
->   	cycles = (mant | 0x100) << (exp - 1);
->   
-> -	return min(cycles, U16_MAX);
-> +	return cycles;
->   }
->   
->   static int brbinf_get_type(u64 brbinf)
+When a multicast packet does not match an MFC entry, ip_mr_input()
+queues it (or a clone of it) on the unresolved queue of the (S, G) until
+user space installs a matching entry or the unresolved entry expires. If
+the socket is closed in the meantime, the dst is freed and when the
+entry is later resolved the queued packets are forwarded with a dangling
+dst, resulting in a use-after-free [1].
 
-Any comments on this patch ?
+Unlike in ip6mr, the dst cannot simply be dropped before queueing the
+packet as ip_mr_forward() uses it to identify looped back packets.
 
-This patch is reviewed by sashiko [1]
+Fix by taking a reference on the dst before queueing the packet and drop
+the packet if this fails. Do it before taking the unresolved queue lock
+since it is a global lock and we want to avoid doing unnecessary work
+while holding it. This also avoids creating an unresolved entry and
+notifying user space about a packet that is going to be dropped.
 
-[1] [PATCH] perf/arm_brbe: fix shift-out-of-bounds in 
-brbinf_get_cycles() - Sawan H N 
-<https://lore.kernel.org/linux-perf-users/20261129200217.3193798-1-sawan.n@oss.qualcomm.com/>
+[1]
+BUG: KASAN: slab-use-after-free in skb_dst_force.isra.0 (include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327)
+Write of size 4 at addr ffff88800b852080 by task d5-ipmr-noref/328
 
-Thanks,
+Call Trace:
+<TASK>
+[...]
+skb_dst_force.isra.0 (include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327)
+__sock_queue_rcv_skb (net/core/sock.c:512)
+sock_queue_rcv_skb_reason (net/core/sock.c:535 net/core/sock.c:526)
+ipmr_cache_report (include/net/sock.h:2553 net/ipv4/ipmr.c:1154)
+ipmr_prepare_xmit (net/ipv4/ipmr.c:1949)
+ipmr_queue_fwd_xmit.isra.0 (net/ipv4/ipmr.c:2016)
+ip_mr_forward (net/ipv4/ipmr.c:2182)
+ipmr_cache_resolve (net/ipv4/ipmr.c:1063)
+ipmr_mfc_add (net/ipv4/ipmr.c:1341)
+ip_mroute_setsockopt (net/ipv4/ipmr.c:1550)
+[...]
 
-Sawan H N
+Freed by task 0:
+[...]
+kmem_cache_free (include/linux/kasan.h:239 mm/slub.c:2780 mm/slub.c:6637 mm/slub.c:6764)
+dst_destroy (net/core/dst.c:122)
+rcu_do_batch (kernel/rcu/tree.c:2650)
+rcu_core (kernel/rcu/tree.c:2919)
+handle_softirqs (kernel/softirq.c:669)
+[...]
+
+Fixes: d24406c85d12 ("udp: call dst_hold_safe() in udp_sk_rx_set_dst()")
+Cc: stable@vger.kernel.org
+Reported-by: Özgün Kültekin <ozgunkultekin@gmail.com>
+Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+---
+
+Notes:
+    Sashiko:
+    
+    [Severity: Medium]
+    Can ipmr_cache_unresolved() avoid taking a destination reference for
+    packets that will be rejected because the unresolved queue is full?
+    
+    Answer:
+    
+    Only packets carrying a NOREF dst (UDP early demux) take an extra
+    reference. For other packets skb_dst_force() is a no-op. The other
+    option is taking the reference under the global lock, which the commit
+    message explains is avoided on purpose.
+
+ net/ipv4/ipmr.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/net/ipv4/ipmr.c b/net/ipv4/ipmr.c
+index 836f3f95b20c..9c7c8a74c988 100644
+--- a/net/ipv4/ipmr.c
++++ b/net/ipv4/ipmr.c
+@@ -1173,6 +1173,11 @@ static int ipmr_cache_unresolved(struct mr_table *mrt, vifi_t vifi,
+ 	bool found = false;
+ 	int err;
+ 
++	if (!skb_dst_force(skb)) {
++		kfree_skb(skb);
++		return -EINVAL;
++	}
++
+ 	spin_lock_bh(&mfc_unres_lock);
+ 
+ 	if (!check_net(net)) {
+-- 
+2.56.1
 
