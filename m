@@ -1,114 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756059;
-	b=BRgz2FDz7FwLD65qHWgGRT1McBgELLLBWW562ACvR+LXB7BpAu7F4rTPvoPwkx7sa+r0
-	 EsXUY/0c36H9djFf7Puz3pVqVSEgqTSsDGbGXA7lMPt5LhpkPkWsDjwRX6OVuP7MqOaHx
-	 FHdysmInEMb+gRsOw5Y2kHj91dhIq2jLoCrnF2NKH590gZ+z1VEcxM7tJRizRCS1VkXvS
-	 NuHe+fN/rawemlB70g5WC3JukqfATFaamlVSRXEzrrAD1pFy38oXJCHEY4bJqGK3stVaQ
-	 6o2x8gWQCpgf3wlVPfY5HYasff+OKSayOMpUwQL8+hUuZFtFWK2Hwi5dNnj3OpIWTcA==
+	t=1796756297;
+	b=pJrZ22suWs6GAZd21TvcD+C6qLIqnigwxTdACuUezC/6tEdPQWSPSM1uzX8E1sFGr4OU
+	 oojfdBWBxFuE/yO+4KHT5h/Xy0fUHkigAayICNsT8JXZOtXmjlivtUz6gqKizKEiZoOXs
+	 Nhzmr9P7caUN6uOSWSIVCW5amxmkVi9Oi7cYHFqUE6kLdC6m9j+/QvmXEeglndXv5PvSJ
+	 Aou2TsKUzyoC0iench98fvcQn6pWaBqcx/ssj11umRH9j4S65+PRgm88dTGY6Za3qfRnU
+	 vgx+uYuKPmhwrwDFsr7LisKMO2gZvrplU3f6Rq5SzQSSOMuMKpD+HdXMfB1IWb6kicA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756059;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:To:Cc:Subject:In-Reply-To:References;
-	bh=BGIUxDgN+5TWxiAPQZDz5T+v+NbSv7izD7GHsbS4owk=;
-	b=3fheOWzoWQ/Gt+a/s5zB0UivIhNoqcKNnhtfcO7oian6+Lq8Jb+lUxiNjSWiLpN1e6Lo
-	 hF/Up9PuvMyLiKRhBR7qzrfmdnwgh4yr55rUxaOdigRERKtXScnFbkod5aqJxxZo/OzXw
-	 cUXtbDsjDdqr+Yq0t1JeThVkKFGw58N8Uet797b5v3gh22KtAgrb+2WUvcloltncAA4fE
-	 Ovf1D+dPzpm3s7qJ87j119h+gx+gKURL5BZhuP8vLhoRhPy0o1EByzQ9baqt5evA5rcMO
-	 SFzXbtevbAEfu4CquYcPBsvb+NNRqlQygXBcgatX0soRay9bFCdAzFSt9SPFOxfCZzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756297;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qKbQzASw9ySGSv5Dd/xzRC/Ot1Q7SB8s8kWeGjSieSM=;
+	b=AX9qkaoKDcYZPCWJBnItsZUggJhAFsVhcyTAm01cvaeUG1Z37Ro24dGjRP46iCp8ANpt
+	 F4VIpbewoPwLF5pWE2i9g3b2BJI7QApyn4Xe/XxHZv2dHFzkkM4tM8JuIdC67O05QVBKv
+	 pViyV3ytZNQF4Q3L1BhJv2zrkOzFkjdhdMEgbs+iX6rRQV7z92F2ygbTSiMq1OWHBRCCi
+	 sBBb/llXrEWF887RJ1w8jOa9MTw+9DkOqgzEs38aamb0Anpemh/EQyFqnuH37kyJ9rGAT
+	 rqm5nfugnHWYZ4yI6cgJFg2LBEJ77gg61NOpCwZ9Lz/MPhP6zgh9gLzWKNV00IDAE6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=martontoth.dev;
-	spf=pass smtp.mailfrom=martontoth.dev;
-	dkim=pass header.d=martontoth.dev header.i=@martontoth.dev header.a=rsa-sha256 header.s=fm3 header.b=bvIfePTQ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=p1H+68sf;
-	arc=none smtp.remote-ip=202.12.124.159
-Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="cCbUdu/I";
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6AFB606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:54:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6AFB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=martontoth.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=martontoth.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7CE8606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:58:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7CE8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=martontoth.dev header.i=@martontoth.dev header.a=rsa-sha256 header.s=fm3 header.b=bvIfePTQ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=p1H+68sf
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 329657A02A3
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 13:54:13 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-10.internal (MEProxy); Tue, 08 Dec 2026 13:54:13 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=martontoth.dev;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
-	 t=1796756052; x=1796842452; bh=BGIUxDgN+5TWxiAPQZDz5T+v+NbSv7iz
-	D7GHsbS4owk=; b=bvIfePTQePvG8ILojTRdT8waxkmj5gw7X4CFk17NWo/kGSjU
-	VZpGoQ11VRSuMj6oTDGpCsmmYjG5VDsR3CUVfdefJQtWDHiMtOch3CjelfvbOSGF
-	LGl7nKV+X7FfTfH5SuEiF6R+9jVYj34Bcdpemn1l5VWJ9rYJ0KcaZNi4WKTjJrr/
-	4Om5Sd7pEAOwbIi/6t18B8mZ3u++6hzCfrDqMKu8boUHFY5MijlHnHsWslrzB3Hd
-	daXQJxr/kXhW9xcyZpwb8wCshZ2wNXJHhk16inHLNmcJd4M7IhYyy2xLTvl2SEFb
-	yFwgQx0EiyiaxIGXFQErlifFYErjCdQ4GeoHaQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796756052; x=
-	1796842452; bh=BGIUxDgN+5TWxiAPQZDz5T+v+NbSv7izD7GHsbS4owk=; b=p
-	1H+68sf3LaXQitUx3RBKH1AEkx60wBWygORmXvfhzCvBb5Zo0bLAUafEkxNMtYvl
-	Is9toRKOCJuGMga5gCvDNHSeemCkKug71YvffTqTQj9Ib+iB9r1CKT7ARj34pVHE
-	abycRbIEWolXzdL0ckmMw9LVb76SwzAWFOYlD884cEe4jOvcHpj4f5SpKhGttB0B
-	vqy9iwDBIZu1DvrNlNhKRhPHBECoyEwEoLZeX/O9gFwwUOHK7Ht7jGJZDFrJIc1U
-	Yxr0r9Jft3T1aUK0s4UK1uQsediwLhX4MBnCRVuyd8Pzlz3ajGbXd5h7B+wsDx4U
-	cE0YHYmBsw97Wtl9wf2eA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=martontoth.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796756052; d=martontoth.dev;
-	mf=PG1hcnRvbkBtYXJ0b250b3RoLmRldj4=;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:N6xv99N7CECN59Hlyjrgw+0lqBjSwUTfDg35R1/qFHzNbuw
-	7b53YSCqwm+WXzCL3lcdZfBafKInwUureTmjqjn1SRMIXh+RSBQHe+aK06pQhMtr
-	9DpguAHQWqiXzjVWtVOu1xARCuRpL4fiBXjqXpSzAYXEPfWBRVDMyFNgns/dAIpe
-	BMCNm0pU7qZvx6oWEYzlYVfiYChkzM4Ogpn88ZYvVmbdJ6LhA8/3PqcUj88uLZCx
-	YJQKhOnylS0E8RqG1hv+2C5OoGP/I5bBgKgIKhPz8/7G/9jM3UIdzdvNAkHc666D
-	Nq2+k0xKgqGIyxUc2a4oQh/mmmlxwXI6Wfi+h3Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:BDuwTw/1pGgrrn8B/rHjQdLhTO5Q0kJQu62BkTcF8z4=:jf7ruOVj34MbMPXXC2KEVmLdFIGxymRJsd9Cgl4Ensg=;
-X-ME-Sender: <xms:U1IYa5G5xg9ogegOIWT2GjTm0GSri-wfQK5J4dgNXbroh6p9_gFjgA>
-    <xme:U1IYaxZKdkLWYwUvJ5AEPKf_B7VWLfz8F3erKg5LsnayGU63ailjvo-pVY9QVcUe7
-    234z5L-ZlXAQaCM0T9UuFmA4rpJkxE8dQZlwq41od1zMCYM64wbNrA>
-X-ME-Received: <xmr:U1IYa1wnU0-OGumB2juqni52ery7XEvcyHlTiu1ySLiPRu4FkJVMz2ZSMrzPjfl7PZjr-fsSRoqzCGGYEhUpWQRTAjBbLZaKFg>
-X-ME-Proxy-Cause: dmFkZTG1wT+hVJrIB8xAsCIZZwRzkcXnPmpAmB45PeE3+Iq/ty3Pl0/PQPf3Ln+RWdkBKM
-    crByOBuPYdC91OmAKTv7FYYVWpnrX2ZneIIZTVjalBunpPY+aSQrTbtGG8hzZJBjFmrJAX
-    iFYujVZUFbYGBG3gY0Kfiwfqn0d97Kag8YZZRynsyyPOb3SNbpY2n/1arscXC8EEmmXCmq
-    z9zkLUnFoJNhqWpuTJwWbERqDiGKznfBLfG8Ygbe1Pjh+iWkHllGr1yBOdDqGTvyuv97dR
-    7Cl7zgrE8ZBJn70bnUwIClYCqH496pNf8O/aXbWygPAA0npHsOaO0RdgQEuLHkwHdAOaYu
-    JPm7y3Rtjs5WerWBh02WT5KKRJRPx1GOXehLxWQTQj/GBdrWIWalcRcYuljFbujQHeMcH8
-    iRJDK2IqZlFYzR8wfI6R3R7gka1WWre18Xpr/BrxlZIFqMAe2vmo+1yAE+k0yyB4YVBWbg
-    0wWTNkEuE24236RFuTTdgx+cgvPVRIvlG+5oLyD/tvSJ9+89SDsSlcaaSYTq58Fg/I0Pgz
-    nWWbWhCbc9kLekVculUNsCW2tkOla0W/oITZDiTw4qbKsDmLqIuKyzCh8vR88b5BiDklEZ
-    bkAyBPQFLAe29+jx/BDfvl5VRjiAbgjOkKYJNwM05S3e1aCUKhm8D1ii3VEg
-X-ME-Proxy: <xmx:U1IYa7ThlmXfSt2d9nR31zHWF1JX7djP6DBQqIG4O8MchT1XP5Al8A>
-    <xmx:U1IYa6I6to2EuGe46tcEQeDbtoYkOKubvrvN7Glm7KMWYzj9YcD3Ng>
-    <xmx:U1IYa6WTDlvBLV7vAzF4smJG5L00yzlHM2rDP5qAuhhgbu-Xw9C_sQ>
-    <xmx:U1IYa2TdcZlenAJptncfL3hoj15OzWVVyzX4WpBuH_J5BVWhwgyWvw>
-    <xmx:VFIYazAn9kU7qCEQZCedPQTYgI-WZ0LLgxtXzZeOTPjXVlhEYoihj4M2>
-Feedback-ID: i07814980:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 13:54:10 -0500 (EST)
-From: Marton Toth <marton@martontoth.dev>
-Date: Tue, 08 Dec 2026 19:52:45 +0100
-Message-ID: <1796755965.e9e408db17dc@martontoth.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=cCbUdu/I
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3282db206d3so165017eec.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 10:58:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796756296; x=1797361096; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qKbQzASw9ySGSv5Dd/xzRC/Ot1Q7SB8s8kWeGjSieSM=;
+        b=cCbUdu/IPwaIagarNDTmczsS9nynZEV490t6URBN3vpUHmWaRpRDauJWdfXA+xUO60
+         9nx6tVRt0OeDdvMxK1LRSyjdXgvABmr8YZJiOc9Q99mkokReWGUie6zAvI+515oPMdjo
+         IZf55Or8mCilsZMsO68a7iU22TqLCPqdOc0Ko=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796756296; x=1797361096;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qKbQzASw9ySGSv5Dd/xzRC/Ot1Q7SB8s8kWeGjSieSM=;
+        b=LVmLMZLX1R23NdWo9Nte485Esn9P8NTSSsQPkP4B9hktPMEppa0IClBxA/TDpbCGfL
+         Ph6MavkrbeVF7QlzCdJ8flmnntb/JmclnmihS9lp3L995sgurNj7nYOs/NIEIyCf+Ewu
+         q4jNk3tHtN8DbYMaK0hHbEvDa4Q2HuR4o1aZzfybJv62zIZmGH+pVd51gJJi9SyjiW5t
+         NEtn8Q3H0hDfc5DNlrjv69zITJZxG7KUZOz3I4hnNoYnvaUrpemz8ujZoMGFIA6cr0p0
+         2qQaTtr4/Pt1/400ZrfeSLeKTOibOWU8trmCqIdF4JVj6ZSBCGsblS+lMFX6bQIO/qnV
+         oGPw==
+X-Gm-Message-State: AB4q+uEfloy57rpZ6mpj6HCmbQG7nfi+02gGQcbafwr28jUfgxWJdl7P
+	Ov6L27rGsDWtz96ZPa+27uXENcKS/KsYFBB+m461+JU7cHVWmuRz5KpHx2jl826qZUIyuMvFRWK
+	9sTL4Cz2K
+X-Gm-Gg: AZFdTZeXGrdnrIByDW5XXqXjoBRwIaRqtI0W8drrLf+vSTjo35bfboZGJFyHnmRQYdt
+	8+tEujSqD9TnqAgXT/j3JyXdAp4QTg3onSnTLkI1lP2ru+10qNIBUgJanetlKUrzImzjI16Ccpt
+	aL2MVc8beKEH122Bv6O5B70SkCftUetyKoX3NkRybpiLyW9DOQTnZyFiY/Flmw6RzorxXvi5Rrw
+	5NZLByUPHzUZV0IJdgGaPRli89Iikz0xXec67LsZ+s0h9MKGvXqeBoUBVg4wUyKUDM2H6vLr5Ht
+	9V7jDD9IxoO6YhIQ5bCuyoMDUdXaloyENwAx6FPqSxubOoQfTCPfcpet+CMT2Z7eGgZ30XBgXlt
+	7uI9QnvtXPYebrS1XsV47v8VHEh6XzG1pJuUYD2QsVeWaGGuFzz6BFmtwl+O3LYGaS+nFa28aRn
+	L9c/Qr4ommR4Lj55Xip96L84+syeJFlzOk72k8nIXgEef3rPlkXwe+Ok1IDa44xEhSc8x6sJNQE
+	TknEKsE4tMpXFT2FTK4U8Y09Xd7LR8+wEWZXy8NeZzSrP1kUEgC9j3QBDq9KJkr7LnFLUvNkFXf
+	qLZWzTT4Af49LtSytCT21F0RBU0yFYkJgZKx6LwMK04EKKO7vLFLqAWS40o9ioVtG8lKNs4/AsR
+	VpWzBUXxfuU+4Ug==
+X-Received: by 2002:a05:7301:2095:b0:386:c990:c5a with SMTP id 5a478bee46e88-389bc3ba41dmr384975eec.40.1796756292398;
+        Tue, 08 Dec 2026 10:58:12 -0800 (PST)
+Received: from dianders.sjc.corp.google.com ([2a00:79e0:2e7c:8:1aa0:6b6f:5f49:4726])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm52559185eec.15.2026.12.08.10.58.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 10:58:11 -0800 (PST)
+From: Douglas Anderson <dianders@chromium.org>
+To: stable@vger.kernel.org
+Cc: Douglas Anderson <dianders@chromium.org>,
+	Rong Xu <xur@google.com>,
+	Snehasish Kumar <snehasishk@google.com>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Han Wang <nesthanwang@google.com>,
+	Yabin Cui <yabinc@google.com>,
+	Nathan Chancellor <nathan@kernel.org>
+Subject: [PATCH 6.18.y] kbuild: AutoFDO: Disable Profi (-fno-sample-profile-use-profi)
+Date: Tue,  8 Dec 2026 10:57:55 -0800
+Message-ID: <20261208185755.4151162-1-dianders@chromium.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <2026120846-skimpily-stapling-6169@gregkh>
+References: <2026120846-skimpily-stapling-6169@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -118,92 +100,81 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-To: Zijun Hu <zijun.hu@oss.qualcomm.com>
-Cc: Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>,
-    Greg KH <gregkh@linuxfoundation.org>,
-    luiz.von.dentz@intel.com, sashal@kernel.org,
-    stable@vger.kernel.org, patches@lists.linux.dev,
-    linux-bluetooth@vger.kernel.org, regressions@lists.linux.dev
-Subject: Re: [PATCH 7.3 0291/1005] Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path
-In-Reply-To: <dce6ba32-bd35-46f7-af6a-84936fa2b7b7@oss.qualcomm.com>
-References: <20261125143828.554045091@linuxfoundation.org> <axFfOf7RbS51mN8S@x1.ze-it.at> <dce6ba32-bd35-46f7-af6a-84936fa2b7b7@oss.qualcomm.com>
 
-On 12/5/2026, Zijun Hu wrote:
-> This change sets [Input|Output]_Transport_Unit_Size to 0, as required
-> by BT Core Spec since at least v4.1.
-> Only BT firmware uses these values, but we don't know how.
->
-> 1. Does the headset software include this change?
-> 2. Do other headsets have the same issue?
-> 3. Are there any additional logs, such as kernel/btmon/journal logs?
+Starting in Clang 21 (LLVM commit 2fc4a4a9d3a8 ("[Driver][SamplePGO]
+Enable -fsample-profile-use-profi (#146795)") [1]), the Clang driver
+automatically passes -mllvm -sample-profile-use-profi whenever
+-fprofile-sample-use is specified, enabling LLVM's flow-based profile
+inference algorithm (Profi) by default.
 
-Hi,
+However, as Rong Xu noted [2], the kernel's AutoFDO implementation uses
+flow-sensitive discriminators (FS-AFDO), and Profi has known issues with
+FS-AFDO that degrade runtime performance compared to LLVM's original
+profile propagation algorithm. In addition, Profi's min-cost max-flow
+solver (applyFlowInference) can hit pathological compile times (30+
+minutes or hangs) on certain kernel control-flow graphs when profiles
+drift slightly or when combined with GCOV [3].
 
-I see the same regression on a second Intel controller, and have a
-btmon trace that shows where it fails.
+Pass -fno-sample-profile-use-profi to disable Profi and restore the
+original profile propagation behavior that kernel AutoFDO was tested
+with. Guard the flag with clang-min-version 210000 since it was
+introduced in Clang 21 alongside the default change, whereas
+CONFIG_AUTOFDO_CLANG supports Clang 17+. Note that cc-option cannot be
+used to probe for the flag because cc-option invokes Clang with -Werror
+but without -fprofile-sample-use, causing Clang to fail the probe with
+-Werror,-Wunused-command-line-argument.
 
-Controller: Intel Wireless-AC 3168 Bluetooth (USB 8087:0aa7)
-  hci0: Legacy ROM 2.x revision 5.0 build 25 week 20 2015
-  hci0: Intel Bluetooth firmware file: intel/ibt-hw-37.8.10-fw-22.50.19.14.f.bseq
-  hci0: Intel BT fw patch 0x43 completed & activated
-Headset:  Sony WH-1000XM5
-Software: Arch Linux, bluez 5.88, pipewire 1.6.12, wireplumber 0.5.19
+Although SampleProfileUseProfi currently defaults to false in the LLVM
+backend and is only enabled by the Clang driver, explicitly pass
+-Cllvm-args=-sample-profile-use-profi=false in RUSTFLAGS_AUTOFDO_CLANG
+and --mllvm=-sample-profile-use-profi=false in KBUILD_LDFLAGS as well so
+that C, Rust, and ThinLTO flags remain consistent even if rustc or LLVM
+defaults change in the future. Unlike the Clang driver flag
+-fno-sample-profile-use-profi (added in Clang 21), the underlying LLVM
+-sample-profile-use-profi option was introduced in LLVM 14, which
+predates the LLVM 17+ requirement of CONFIG_AUTOFDO_CLANG, so no version
+checks are needed for the Rust or linker flags.
 
-Kernel 7.3.6: HFP works (mSBC calls lasting hours).
-Kernel 7.3.7: HFP fails with both mSBC and CVSD; A2DP is fine. PipeWire
-logs "Failure in Bluetooth audio transport", same as Thomas reported.
+Cc: stable@vger.kernel.org
+Fixes: 315ad8780a12 ("kbuild: Add AutoFDO support for Clang build")
+Suggested-by: Rong Xu <xur@google.com>
+Reviewed-by: Rong Xu <xur@google.com>
+Reviewed-by: Snehasish Kumar <snehasishk@google.com>
+Link: https://github.com/llvm/llvm-project/commit/2fc4a4a9d3a87a9e11c48ef25522aa17c2a71003 [1]
+Link: https://lore.kernel.org/r/CAF1bQ=S52KWHopqxksctbBirFEr5Mz1dKKMAoWh-dqLHii3Nig@mail.gmail.com [2]
+Link: https://github.com/ClangBuiltLinux/linux/issues/2188 [3]
+Signed-off-by: Douglas Anderson <dianders@chromium.org>
+Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
+Reported-by: Han Wang <nesthanwang@google.com>
+Reported-by: Yabin Cui <yabinc@google.com>
+Link: https://patch.msgid.link/20261106113800.v2.1.I0b27923381ef34cc99cdf8b65fea2e1bafce6370@changeid
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+(cherry picked from commit 3df238d7a9f5ac7d78115958fd7a36139f61ca34)
+[dianders: Drop the RUSTFLAGS_AUTOFDO_CLANG change; not in 6.18]
+Signed-off-by: Douglas Anderson <dianders@chromium.org>
+---
+ scripts/Makefile.autofdo | 2 ++
+ 1 file changed, 2 insertions(+)
 
-To your questions 1 and 2: the headset is not involved. The local
-controller rejects HCI_Enhanced_Setup_Synchronous_Connection in its
-Command Status, before anything is sent over the air:
-
-< HCI Command: Enhanced Setup Syn.. (0x01|0x003d) plen 59  #382 [hci0] 1.728987
-        Handle: 256
-        Transmit bandwidth: 8000
-        Receive bandwidth: 8000
-        Transmit Coding Format:
-          Codec: Transparent (0x03)
-        Receive Coding Format:
-          Codec: Transparent (0x03)
-        Transmit Codec Frame Size: 60
-        Receive Codec Frame Size: 60
-        Input Coding Format:
-          Codec: Transparent (0x03)
-        Output Coding Format:
-          Codec: Transparent (0x03)
-        Input Coded Data Size: 16
-        Output Coded Data Size: 16
-        Input PCM Data Format: 2's complement
-        Output PCM Data Format: 2's complement
-        Input PCM Sample Payload MSB Position: 0
-        Output PCM Sample Payload MSB Position: 0
-        Input Data Path: HCI
-        Output Data Path: HCI
-        Input Transport Unit Size: 0
-        Output Transport Unit Size: 0
-        Max latency: 13
-        Packet type: 0x0380
-          3-EV3 may not be used
-          2-EV5 may not be used
-          3-EV5 may not be used
-        Retransmission effort: Optimize for link quality (0x02)
-> HCI Event: Command Status (0x0f) plen 4                  #383 [hci0] 1.729700
-      Enhanced Setup Synchronous Connection (0x01|0x003d) ncmd 1 #382 (0.713 msec)
-        Status: Invalid HCI Command Parameters (0x12)
-
-The retry (#386) is rejected the same way. Transport_Unit_Size is the
-only field 3efdadae3a25 changes, so this older Intel firmware refuses 0
-there regardless of what the spec says. A spec-compliant default still
-needs a fallback for these controllers, e.g. a quirk or retrying with
-the previous values on 0x12. Otherwise this should be reverted, since
-it breaks HFP on existing hardware in stable and LTS kernels.
-
-I can send the full btmon capture and test patches on this hardware.
-
-#regzbot introduced: 3efdadae3a252b14ca1f62b16e31a9aa7c5d30cf
-
-Thanks,
-Marton Toth
+diff --git a/scripts/Makefile.autofdo b/scripts/Makefile.autofdo
+index 0b14a05726ad..19864df44443 100644
+--- a/scripts/Makefile.autofdo
++++ b/scripts/Makefile.autofdo
+@@ -11,11 +11,13 @@ endif
+ ifdef CLANG_AUTOFDO_PROFILE
+   CFLAGS_AUTOFDO_CLANG += -fprofile-sample-use=$(CLANG_AUTOFDO_PROFILE) -ffunction-sections
+   CFLAGS_AUTOFDO_CLANG += -fsplit-machine-functions
++  CFLAGS_AUTOFDO_CLANG += $(if $(call clang-min-version,210000),-fno-sample-profile-use-profi)
+ endif
+ 
+ ifdef CONFIG_LTO_CLANG_THIN
+   ifdef CLANG_AUTOFDO_PROFILE
+     KBUILD_LDFLAGS += --lto-sample-profile=$(CLANG_AUTOFDO_PROFILE)
++    KBUILD_LDFLAGS += --mllvm=-sample-profile-use-profi=false
+   endif
+   KBUILD_LDFLAGS += --mllvm=-enable-fs-discriminator=true --mllvm=-improved-fs-discriminator=true -plugin-opt=thinlto
+   KBUILD_LDFLAGS += $(call ld-option,-plugin-opt=-function-splitting=all,-plugin-opt=-split-machine-functions)
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
