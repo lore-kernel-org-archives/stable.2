@@ -1,45 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745816;
-	b=bEnzrd1+HPJp6dbHNWGqlX3PG8QNmvYzZd3k/VDm7HzREB0BLt/Q1I2mzHDQ9zr+G+gN
-	 kl03vKk1Z89gFz4K7V8jW0wL26lvTawy33y0/o0+r8txCBGxTLvgJJ3kP+q4QX7Dl4LxJ
-	 WEpH0GuZlitunR+wcszW3xHuiuGVVmWbL8lhYZuxevp48iC9PTeOY7H5a3Q51Xo5pm0k5
-	 BMHU7G9Lk9DBmahPa8BpsIbHS3Lg0vLxYV+bro83sgpochvn3Bdc3gVoQJ2dPZPXIHUh9
-	 p0o6+fNktsrsZFzz4KaLs9taXGhmSrjlv6YerQBwExHNj0g6J6w2sZ3nmu/2B1SMQ7w==
+	t=1796745821;
+	b=44vBSykYb4/BEV87Y6qVmll+ucczQJEE8ZRqwbEh9XV7N/vPpekDosJAunt0kwHTMUnm
+	 E9LapGY35kutMlPuBzFe8mL4CkpWguTQ5FnSMX2K0mHIfcurqH1k9GdeNEMhpDJi5vltw
+	 z/H53IATqBK8UbR0pCYRKk4fR87JxxU/tuKshLxoDIDxcnL0idCPS4cLZZU3IFTmXPsCw
+	 kLj1Fig0K+YmihvuvgAYl7eKlrlTfx3Xaw+PjEXzJ2qnCOzxb5YzW4YdLYOi5j3jh7Rrw
+	 xI5CxHToDyHpAbXdSM3Sl0faSelfsjCMSnmAX1nZydhXdGrhK7WpCyfPcJ/aHs6RRpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745816;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=PkaAIMIdjqM//DDlSva+6mB2JLBiHm7D8ktKnDAbUWc=;
-	b=09o4vLX54pvkIhELu2gENymuVJ7Q/KnPf8gHLmtgA/TI0axVWc2WnK9cGh3I/iu7Kv0e
-	 x1N+z7qy55yu6KUN2s97qFSAnA3AeJfzMNzeO6q3TyYLSNA5jFbYboTPFCM/Jg9RwwfBG
-	 s0gUwrl4PEikz46Y7C8sFmsI6CSV2nhC++fHjr8bRJUf3REJAGVzOEQWJWbLnqk2hAfQZ
-	 mQypI5HNARxTc7TsXW6L3BkCwn/NqHdglD+vJe7yKaQKmSRYuZROa7Or8LdidCVO7lTE0
-	 1bOtG6qHZUsvYc8+0U+Q6Ui6m+aWHVSOrLvfdBVJ/CkAbEIllqEGC3mjDJ5jWiYB2ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745821;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=i6qRzUlrTj/cHkjm9McYzNPRpNZulh7e3z4ljDjGR5o=;
+	b=Emck8EnRdZVaOCa36LZdtolb/0uvKR/osX1aziLMWeeYA3T6wRlqOUWMMZJmMokq0fmu
+	 tAlW4BeQjRaKMxx++IsrfD1yLElB/y6BSgqVIe+Yj/CE4VNSF+Lze/gieZUJJ/vi3cXYH
+	 /7AimxJxlWLHcnUXoagK987wtp+LTH/H85YIz4sdT1QMR+ZKrnsfqVpRt1ikoEF1R26hU
+	 NKhrwNsHbDNG1vhPwmna2a9kKfGxv8H5wX9Mhvs+vdvGYtvxvUqwqlpMEkCGTAA/b3EJn
+	 vRxw3JEW8yfoWHBmI9NvDYhOG8bSqbwZ79z5F82f55/yjsaRXMwQKcVgtVEuqsPxw7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KGm0l4Ab;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nx8r0Gp3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D71606A338;
-	Tue,  8 Dec 2026 16:03:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D71606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C75EA606B434
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:03:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KGm0l4Ab
-Received: from smtpclient.apple (unknown [124.126.141.224])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702e050aa;
-	Wed, 9 Dec 2026 00:03:31 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nx8r0Gp3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A3AE1F00A06;
+	Tue,  8 Dec 2026 16:03:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796745821;
+	bh=i6qRzUlrTj/cHkjm9McYzNPRpNZulh7e3z4ljDjGR5o=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=nx8r0Gp3ViGsiZz95yVs9EeGahRo7z+KqvQvooySDOwPvflIaF/OSVcZlAsNwajN/
+	 xe7IzGuyF5S0yKia8RgqhlOSNt6yPXOJKMGtfD1FYUdGGoLJfH/R1H++nKRW1npJTH
+	 z5wAM0AIExcME/NVgIt43EkE+zAeLYp6KEnEgI1tVOWGe97oq5Ch8zIDXk+JrspQAR
+	 C0lO2+OqbLDwWtLMj5ZyO5RwnyW80FlZD4SlEK2CdZDvo1hd6VmHUp0TCbHsJQnb0b
+	 viasfNPioQ8amQ7i9g6dbBkpgSQdrKKwaWC5h7iqeBBSabvJiw8gDJZ0VFt0cd+rBM
+	 gdXA7hS7tvYug==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Lin Tzu Yang <rongh7426@gmail.com>,
+	Keith Busch <kbusch@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] nvmet: fix one-byte overflow in configfs string show callbacks
+Date: Tue,  8 Dec 2026 11:03:39 -0500
+Message-ID: <20261208160332.2745485-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120733-marry-utopia-b024@gregkh>
+References: <2026120733-marry-utopia-b024@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -48,142 +58,81 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] media: rcar_jpu: set drvdata before video_register_device()
-Message-Id: <12C0CD25-A3FF-4640-B928-81B633EB607E@stu.pku.edu.cn>
-Date: Wed, 9 Dec 2026 00:03:21 +0800
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
- Magnus Damm <magnus.damm@gmail.com>,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Nikita Yushchenko <nikita.yoush@cogentembedded.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- linux-media@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25665566603a1kunm47a163fe7d5b
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHh0ZVhoaQh9MS09MSE5IGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSklNVUpPSlVJSU9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
-	JDQ0xVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=KGm0l4AbUtYamaY+/bwixALevFlJs0DxqOAsseC1kLRrI79OU3e1bG88Pse9UXlGaowlyTG4tQcbYptFtR+vCSNY7GiPLER2CciTXroH4J6Oxv95YdSm+sRZ9LLKW9YeLq37SJHSCNaz974wYwukLJuPkHrSVFZv3FpQiuUTNsI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=PkaAIMIdjqM//DDlSva+6mB2JLBiHm7D8ktKnDAbUWc=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-jpu_probe() registers both video devices before it stores the driver
-data on either of them: video_register_device() for the encoder is at
-drivers/media/platform/renesas/rcar_jpu.c:1639 with video_set_drvdata()
-at :1645, and video_register_device() for the decoder is at :1658 with
-video_set_drvdata() at :1664 (master 292ac9b693fa).
+From: Lin Tzu Yang <rongh7426@gmail.com>
 
-Once the encoder node is registered it can be opened and jpu_open() runs
-with video_drvdata(file) still NULL.  It stores that NULL in ctx->jpu
-(:1223) and passes jpu->m2m_dev to v4l2_m2m_ctx_init() (:1231), a read
-through the NULL pointer; mutex_lock_interruptible() (:1241) would fault
-on the same NULL further down.
+[ Upstream commit da4d3b7a809a62d230d05aea80272f7682e890e2 ]
 
-Trace from a v7.3 KASAN test kernel with an unmodified rcar_jpu module.
-The open() came from a second CPU while the probe thread was held for
-1.2 s right after __video_register_device() by a kretprobe test module:
+The show callbacks for the namespace attribute device_path and the
+host attributes dhchap_key and dhchap_ctrl_key print the stored string
+with sprintf(page, "%s\n", ...). configfs accepts up to 4095 bytes in a
+store, and the store side keeps them all, so with a 4095-byte value the
+show writes the string, the newline and the terminating NUL, one byte
+past the PAGE_SIZE buffer.
 
- BUG: KASAN: null-ptr-deref in jpu_open+0x10d/0x320 [rcar_jpu]
- Read of size 8 at addr 0000000000000eb0 by task sh/81
- CPU: 1 UID: 0 PID: 81 Comm: sh Tainted: G           O        7.3.0 #1 =
-PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  jpu_open+0x10d/0x320 [rcar_jpu]
-  v4l2_open+0x11a/0x250
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_file_open+0x17c/0x2a0
-  do_sys_openat2+0xbe/0x160
-  __x64_sys_openat+0xd0/0x140
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000eb0
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+KASAN in a QEMU arm64 guest, after writing 4095 bytes to
+namespaces/1/device_path and reading it back:
 
-0xeb0 is the offset of m2m_dev in struct jpu; the faulting instruction
-is the load of jpu->m2m_dev for v4l2_m2m_ctx_init() at :1231.  On a
-kernel without KASAN the same read faults in jpu_open() and the opening
-task is killed by the Oops.
+  BUG: KASAN: slab-out-of-bounds in vsnprintf+0xdd8/0xdfc
+  Write of size 1 at addr ffff0000127cf000 by task cat/4329
+   vsnprintf+0xdd8/0xdfc
+   sprintf+0xb0/0xec
+   nvmet_ns_device_path_show+0x44/0x68
+   configfs_read_iter+0x284/0x46c
+  The buggy address is located 0 bytes to the right of
+   allocated 4096-byte region
 
-Store the driver data on each video device right before it is
-registered, so that an open() always finds a set up jpu.  The rollback
-paths already unregister the devices in the right order; they need no
-other change.
+dhchap_key and dhchap_ctrl_key with "DHHC-1:00:" followed by 4085
+bytes give the same report.
 
-Fixes: 2c42cdbaec56 ("[media] V4L2: platform: Add Renesas R-Car JPEG =
-codec driver")
+Use scnprintf() with PAGE_SIZE, as the passthru device_path show
+already does. A value that does not fit loses its trailing newline
+instead of overflowing the buffer.
+
+Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
+Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/media/platform/renesas/rcar_jpu.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/nvme/target/configfs.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-rcar_jpu module built from an unmodified v7.3 source: an open() of the
-video node from a second CPU while the probe thread was held for 1.2 s
-right after __video_register_device() by a kretprobe test module
-produced the report above in 3/3 runs.  With the same change applied --
-the negative-control module was built from a copy of the driver source
-in which the two video_set_drvdata() calls had been moved by hand, not
-from this patch file -- the same test gave no KASAN report or Oops in
-1/1 run; the open() reached the driver's normal paths and both nodes
-registered normally once the probe continued.  The probe order is the
-same on master 292ac9b693fa, where the patch applies, and checkpatch
---strict is clean.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/media/platform/renesas/rcar_jpu.c =
-b/drivers/media/platform/renesas/rcar_jpu.c
-index 93d54325e420..e8df1376bfaf 100644
---- a/drivers/media/platform/renesas/rcar_jpu.c
-+++ b/drivers/media/platform/renesas/rcar_jpu.c
-@@ -1636,14 +1636,14 @@ static int jpu_probe(struct platform_device =
-*pdev)
- 	jpu->vfd_encoder.device_caps	=3D V4L2_CAP_STREAMING |
- 					  V4L2_CAP_VIDEO_M2M_MPLANE;
-=20
-+	video_set_drvdata(&jpu->vfd_encoder, jpu);
-+
- 	ret =3D video_register_device(&jpu->vfd_encoder, VFL_TYPE_VIDEO, =
--1);
- 	if (ret) {
- 		v4l2_err(&jpu->v4l2_dev, "Failed to register video =
-device\n");
- 		goto m2m_init_rollback;
- 	}
-=20
--	video_set_drvdata(&jpu->vfd_encoder, jpu);
--
- 	strscpy(jpu->vfd_decoder.name, DRV_NAME, =
-sizeof(jpu->vfd_decoder.name));
- 	jpu->vfd_decoder.fops		=3D &jpu_fops;
- 	jpu->vfd_decoder.ioctl_ops	=3D &jpu_ioctl_ops;
-@@ -1655,13 +1655,13 @@ static int jpu_probe(struct platform_device =
-*pdev)
- 	jpu->vfd_decoder.device_caps	=3D V4L2_CAP_STREAMING |
- 					  V4L2_CAP_VIDEO_M2M_MPLANE;
-=20
-+	video_set_drvdata(&jpu->vfd_decoder, jpu);
-+
- 	ret =3D video_register_device(&jpu->vfd_decoder, VFL_TYPE_VIDEO, =
--1);
- 	if (ret) {
- 		v4l2_err(&jpu->v4l2_dev, "Failed to register video =
-device\n");
- 		goto enc_vdev_register_rollback;
- 	}
--
--	video_set_drvdata(&jpu->vfd_decoder, jpu);
- 	platform_set_drvdata(pdev, jpu);
-=20
- 	v4l2_info(&jpu->v4l2_dev, "encoder device registered as =
-/dev/video%d\n",
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index 238ed3be69e9e..266444452a904 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -505,7 +505,8 @@ CONFIGFS_ATTR(nvmet_, addr_tsas);
+  */
+ static ssize_t nvmet_ns_device_path_show(struct config_item *item, char *page)
+ {
+-	return sprintf(page, "%s\n", to_nvmet_ns(item)->device_path);
++	return scnprintf(page, PAGE_SIZE, "%s\n",
++			 to_nvmet_ns(item)->device_path);
+ }
+ 
+ static ssize_t nvmet_ns_device_path_store(struct config_item *item,
+@@ -2191,7 +2192,7 @@ static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
+ 	if (!dhchap_secret)
+ 		ret = sprintf(page, "\n");
+ 	else
+-		ret = sprintf(page, "%s\n", dhchap_secret);
++		ret = scnprintf(page, PAGE_SIZE, "%s\n", dhchap_secret);
+ 	up_read(&nvmet_config_sem);
+ 	return ret;
+ }
+@@ -2224,7 +2225,7 @@ static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
+ 	if (!dhchap_secret)
+ 		ret = sprintf(page, "\n");
+ 	else
+-		ret = sprintf(page, "%s\n", dhchap_secret);
++		ret = scnprintf(page, PAGE_SIZE, "%s\n", dhchap_secret);
+ 	up_read(&nvmet_config_sem);
+ 	return ret;
+ }
+-- 
+2.53.0
 
