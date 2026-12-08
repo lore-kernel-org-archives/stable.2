@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719439;
-	b=r02rdGBOmiRtjouwITKV2//Qi22ew7daCpVtf6csXjnIuxNXxbTJpNBMczelM4hHEabC
-	 leayO1ny1qimtWsIDoxW8rfYElgrf+7sXl8QQdPohoalfr7KpYmanpb33Mhbha662JPvx
-	 6IZLxbJ5gJHnaDgDbj9EyMVYORIYq6ZwdJUaEh15XBQLcL3tCujSE2wOpy7k2LuiEPppS
-	 aJFHVHx+ISZkI1bg/uyn5cfgMqEDbtBU1BsZfcW3t55l5XY+G8ZI+lnCJs7tD6fbL1wYJ
-	 EktZbcrF25iGxN0ztOg9PcBggcKWbLvhxiqJPc5ZHvfIm0toTuVJKwvgbwCVOAORWSw==
+	t=1796719442;
+	b=VVV2gDk+W0JY7HoXzP3lheI6n/W4cm9GIZ4K2d0QYpI+Gd7Y+A27IWBeKxUYsaXV7NPi
+	 KwgPhlUp2dVFRdVtkcAS0QjFFbpnJJqGnr+Sk/6q8BgaNnzlPC60c3/IvqE65HNHnQXC8
+	 3YTgso6gTGbmGmV4F22jwTKKEZ/i/AD9E4vt+IkRLAmypc20ZDybB+xfz97UYu/LzRbKT
+	 LEYwS5s6giao1/Szzq5ZvRxCiTbEoxKQMdXMb2/VemxjPbkeGBW00vSWjjptApOToxxzI
+	 Pt1Q4tNEh5ALq88YWj+XWJJNo7reQE6D3P2jxfXKCmRg3o9JEq393PPnYIlKxu8tT9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719439;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719442;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=+4VeOJ9ZjUQJm5TSmh4USsqKn7ujImDN3gD+DWEkkmE=;
-	b=Y9PoiD25JXc6Zqh6S6KIO8vLj9j15WbtUMKm7P/Ekioor544x2EDC/GEVGYV4NB9msA6
-	 7ioajD0O5XIOg/GR/GWT8UpTk0q6TS7MQDFvKD/Kv3xrNyJiEqeDYLcbi8e08hixpc6MP
-	 S6D26kOktHMtSivV1XEu7eD0rqcX7UEsGzG2SvGun+F3IYQbapUTXeH3zHThQDECEjSwe
-	 C9RU5BzmFtmE2mUkvpFhUT3cUfL7say5HGYuHLzIxvfXhwJTkaQbsHn2D5t1h6fl+7Hsn
-	 b+dBMghx0lho11oZ0PZJ5IpJIqVavjq0CTAmqGs18ANNXw8zCD0l8aYeCQz9mpgTeGw==
+	bh=GqM/LL4b19hYbNLXghw7cZL05dYv3aGbZBrFJdTpW3Q=;
+	b=jY5ENeRIsPW2yktD9KcJd6LEpGoyOsmyD8IUimwMHJh2nkZXP0AK9ZOv1GKFfxbyCNcw
+	 rv66X2m7z7JRcmFf+szgjHLWFobfZWBb4m3jfE3o5YPUKRrg/UF+uG7olrb8jLuTewL+O
+	 mONnVrU9u60HuspEoeTumLB5zgoU5FsaQhI+5xFpKdsspmONAXxaPjWfAeWy0A24D+B9X
+	 w6kGscsfhYQVLMUOAL4steeYgNBadmXh2iYfO1MojeMQXNl3Vkt5h2u4aVZt43mSWelbe
+	 uAFSte7b6L8GbdZuWD71LCVxsSxlinY4B5ctJnHJ8tOqx7QTh27Q12198p+AjVCRhlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jnTrH0tV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r3Ml3Ifm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60285606A682
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:43:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4EA606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:44:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jnTrH0tV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA24F1F00A11;
-	Tue,  8 Dec 2026 08:43:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r3Ml3Ifm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CC231F00A10;
+	Tue,  8 Dec 2026 08:44:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796719439;
-	bh=+4VeOJ9ZjUQJm5TSmh4USsqKn7ujImDN3gD+DWEkkmE=;
+	s=korg; t=1796719441;
+	bh=GqM/LL4b19hYbNLXghw7cZL05dYv3aGbZBrFJdTpW3Q=;
 	h=Subject:To:Cc:From:Date;
-	b=jnTrH0tVlZXG5AbRPcgeoYRyHr1uWYftyP4XLvpTzFXkKd2gK8hL3Qujz6hfoYw+c
-	 we4Qu4gBnPzmxaaG/QinhYmQ2KhdAXWoYMxuceOSB/i6LtNiENJt9YIFNZmwETvsDJ
-	 rkyz3RBziHX8Z8tLL+6X/kWMQwmqegPw6kFV7F5o=
-Subject: FAILED: patch "[PATCH] net: fix xfrm_state refcount underflow and leak in skb_ext" failed to apply to 7.3-stable tree
+	b=r3Ml3IfmhVnD3Lw5KIzlTHRBEJ8GNn+ONm9dOiRgeKsSY7hkwfZC0yiHKzRfic0up
+	 eGdw2KCdEBh6U93uIKeeLTi6pvupMWp26z64sWeedR6bqy/ivnDQkKrFTFiN6zOF6+
+	 thpxFRhMvxBENHKrWvZydBGptpsrCuuBoKzx0px8=
+Subject: FAILED: patch "[PATCH] net: fix xfrm_state refcount underflow and leak in skb_ext" failed to apply to 6.18-stable tree
 To: bsdhenrymartin@gmail.com,pabeni@redhat.com,zerodayzhao@tencent.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 17:43:55 +0900
-Message-ID: <2026120855-dingbat-docile-7e80@gregkh>
+Date: Tue, 08 Dec 2026 17:43:56 +0900
+Message-ID: <2026120856-specked-catalog-cf33@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x 0f48b1d42710f417bfb005f776423cd740ca86b5
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120855-dingbat-docile-7e80@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120856-specked-catalog-cf33@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
