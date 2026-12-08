@@ -1,65 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796760981;
-	b=FOPjMV8vjeHP4bOUuc0vhOijZh5WnW3tZIs/J+CXRNJ+a0IlJEziOcwwDfQhazl/5usc
-	 e0un8mBeJOYaH2XkJEUPS8QiDhLqXF8SKyqtV9k6LxwhpxvBGrOiDrEgHcAfHZfzMn/cr
-	 mPUeO5MZzexCwO8psiE6CIbj9Yv4UalgwSICII34sI9UyU8YFmvROIa1QUd1nmnz4l5+p
-	 EVfT5k9k17tyOngdeP6QMfpOCRgl1fsSZy+XpCl2G0mGTMBUUVB2NatWXWrpgspziQjLy
-	 86aAPrEJJiYJ+Ycd6p/q8sPaeAsjM8hXvj0yD9kxIXH9t+y2pNZCXFGldVgSs3cUmnQ==
+	t=1796760986;
+	b=I2HmvcGMWVb04tgFxe24QcdjMDwZBEf/c6to9EppJvDLq8iPtukdBzdo1ciAYVKLAqXF
+	 wLQXEk0JpjPdIBHptqhx8zYhMDxwaVWectjsfmmF4Bc6mHwbMtix5i4TNDjHBz0TN9LFe
+	 /O2n7scX+/TdnCAY/ulU5rSwod+vNoIpFEybfdmBonwWlo5jC6GkfwNO90861zj2YixHo
+	 8RY0vvzItECa5Fd1/U2HWuA9u1Ilq4wWBAt6hBRigZ/KuRmWILW1bLKTOaJpkway0o+Yd
+	 7xNRrjLH1ssAy7TIb8mgTocmNfy7adXCM38F4TlCViKSr/Y3mxA0bxbmi0AaC+/S3Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796760981;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zF/hKpN3zJBg4PKQAsPZx0LJwAB5XUfPLfQPTIYP+HA=;
-	b=WL3ulpCEPfib61LF/CNu21z1HtByjhrKecYCCZf1RbAZhooJQegLUZSj6v7Ebl92sRac
-	 2YJn5df68FmFhd+E/KsfSysAqZBk0VdbcyVlV7wpD/vAoyGgRo2+paYvG9VVtZ7EbelJv
-	 qz0ZH8wXLb6lPRrCdyiHfrTaPgJHOG0U4R93RGfrqPEqRSqMkMXHCUSVsC3CYgp0J9qUb
-	 zWFTUCmJIzsQTFeotVFCF/X1kHFfnrBHsuBWutKZo0WeCS3f9x62QHN9IZrgjDKH1MimQ
-	 UDxrByjkGlTBwGAbbYG/lDXnqsrkwEngONmQRKLnt2L32c9MDRvHCfoZuXe+7PSamPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760986;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=mmJgDF4m9b0z02NSztM8R8AcfTh3IPL2LGUAUT/A4w0=;
+	b=cl9P5a+oZVVTzNxM8P1IBbXVBg4jObWZem5+9ply9OFXyLseA97K2H03A1WhXOWWlfn/
+	 Q8p/6nBPmrKR76ewC6X0kVICjVrbncfnB9+kcbxEI5UchDd2oAK9BEFyaJiyAJpfB+qPM
+	 8uXpfQhHpJ/RwJ7X/BXuRuP5ZfUXGBbcmHylIdIAbwUU+r36Zd5tZr0Sab7gj0pwxldCF
+	 1MC0/jLt5/Z48VfkjmjuhvojWPDELX50tYldEX3+mAvHNbYRIGASXRzOJZkQ7D4bYAaOU
+	 MCLfuCH4Ge/K+zAVV6GOS/DXIaArc5/CkuzSmZKnFrHq13QnzCLOtoaROcbRDIbUSEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b="P/uKy61R";
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPDllpqY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBBA606A32D;
-	Tue,  8 Dec 2026 20:16:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BBBA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E7F4606A31D;
+	Tue,  8 Dec 2026 20:16:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=P/uKy61R
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=zF/hKpN3zJBg4PKQAsPZx0LJwAB5XUfPLfQPTIYP+HA=; t=1796760980; x=1797970580; 
-	b=P/uKy61RCu7tMkKfrjlWfhd+Kr55Xv/g/EZo1fQOFHauAMX0rzJKeh9Ta/KM7GXt3MpDWPyDHPr
-	NUUGkuD3t3Z3ErGuvQwpB07ejmDbK7Mc8W/8gl4G0FgNIzXpV9+BWEdKU4hRP9+g3CFpaok1c2LRn
-	AY3B56XVDTBd9crawXBklR/5b2cT7jwqvZyfSsmY7iTmbUmY/PnL1gj1oKX7QBrS0cOipqiHIlGXp
-	dDNVk5bSNcmZe2l4lgbTW7/PyWNOhbA61v+6pSbYqFxQyMNDhGZSGjvYKb2LtfVL2500CqSzIHKm3
-	R5IbyE1bk5T5WYIEUhnq0kzMTnYXQ5hB5SOw==;
-Date: Tue, 8 Dec 2026 21:13:56 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: "A. Sverdlin" <alexander.sverdlin@siemens.com>
-Cc: linux-i2c@vger.kernel.org, Vignesh R <vigneshr@ti.com>, Aaro Koskinen
- <aaro.koskinen@iki.fi>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony
- Lindgren <tony@atomide.com>, Kevin Hilman <khilman@baylibre.com>, Roger
- Quadros <rogerq@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
- Shubhrajyoti D <shubhrajyoti@ti.com>, Felipe Balbi <balbi@ti.com>, Wolfram
- Sang <wsa@kernel.org>, Alexander Kochetkov <al.kochet@gmail.com>,
- linux-omap@vger.kernel.org, Lukas Stockmann <lukas.stockmann@siemens.com>,
- stable@vger.kernel.org
-Subject: Re: [PATCH 2/4] i2c: omap: Never move more bytes than the message
- has
-Message-ID: <20261208211356.26114c7a@kemnade.info>
-In-Reply-To: <20261203080245.572992-3-alexander.sverdlin@siemens.com>
-References: <20261203080245.572992-1-alexander.sverdlin@siemens.com>
-	<20261203080245.572992-3-alexander.sverdlin@siemens.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPDllpqY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CBA91F00936;
+	Tue,  8 Dec 2026 20:16:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796760986;
+	bh=mmJgDF4m9b0z02NSztM8R8AcfTh3IPL2LGUAUT/A4w0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NPDllpqYRq7MnPXHW2dNRd5c0MnBXtGj34Qnzbvo7Fh2Td9Ssy6XYdtaPt+2dmU8v
+	 TIt72i2N/35ki6fACf236FU5hxvc5gDhoTgvVhg4RR+RcLTRcLVB3DDDFlc9cAKdqX
+	 x30Bv6C8DLJTNK/I8w6PC3A2udAor+w8agNv3/B4aqw/b3uPprCao6Qq88QtPfCcrO
+	 nwhNI2oCqcQsHaEb3kLdZQ0MYrk9ww1tsRdriD7O3E5iP6O2TFHnvjFYz2JRKWJlhu
+	 NLBVYXkf7fv7cebXkAuANiyPbSiGJqLab6KsY2vxZGjqOQhrr7dSBWhn9J+MwP8xgC
+	 2RbZ62m1fXJSw==
+From: Claudiu Beznea <claudiu.beznea@kernel.org>
+To: lpieralisi@kernel.org,
+	kwilczynski@kernel.org,
+	mani@kernel.org,
+	robh@kernel.org,
+	bhelgaas@google.com,
+	p.zabel@pengutronix.de
+Cc: claudiu.beznea@tuxon.dev,
+	linux-pci@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
+	stable@vger.kernel.org,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: [PATCH v2 2/7] PCI: rzg3s-host: Follow hardware manual clock/reset initialization order
+Date: Tue,  8 Dec 2026 22:16:00 +0200
+Message-ID: <20261208201605.4099948-3-claudiu.beznea@kernel.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261208201605.4099948-1-claudiu.beznea@kernel.org>
+References: <20261208201605.4099948-1-claudiu.beznea@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,30 +68,163 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu,  3 Dec 2026 09:02:38 +0100
-"A. Sverdlin" <alexander.sverdlin@siemens.com> wrote:
+From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 
->  
->  		if (stat & OMAP_I2C_STAT_RRDY) {
->  			u8 num_bytes = 1;
-> +			int ret;
->  
->  			if (omap->threshold)
->  				num_bytes = omap->threshold;
->  
-> -			omap_i2c_receive_data(omap, num_bytes, false);
-> +			ret = omap_i2c_receive_data(omap, num_bytes, false);
-> +			if (ret < 0)
-> +				break;
-> +
->  			omap_i2c_ack_stat(omap, OMAP_I2C_STAT_RRDY);
->  			continue;
->  		}
+The RZ/G3S PCIe hardware manual specifies that the clocks must be enabled
+before the reset signals are deasserted during initialization.
 
-What is the idea behind not acking it on error?
+Follow this sequence in the probe(), suspend(), and resume() paths to
+match the hardware requirements and avoid potential issues.
 
-Regards,
-Andreas
+Fixes: 7ef502fb35b2 ("PCI: Add Renesas RZ/G3S host controller driver")
+Cc: stable@vger.kernel.org
+Reviewed-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Tested-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+---
+
+Changes in v2:
+- none
+
+Changes since [1]:
+- collected tags
+
+[1] https://lore.kernel.org/all/20261019065025.2146539-1-claudiu.beznea@kernel.org
+
+ drivers/pci/controller/pcie-rzg3s-host.c | 40 +++++++++++++-----------
+ 1 file changed, 21 insertions(+), 19 deletions(-)
+
+diff --git a/drivers/pci/controller/pcie-rzg3s-host.c b/drivers/pci/controller/pcie-rzg3s-host.c
+index bef8e625770d..c86d9f64acf1 100644
+--- a/drivers/pci/controller/pcie-rzg3s-host.c
++++ b/drivers/pci/controller/pcie-rzg3s-host.c
+@@ -1886,10 +1886,6 @@ static int rzg3s_pcie_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto sysc_signal_restore;
+ 
+-	ret = rzg3s_pcie_power_resets_deassert(host);
+-	if (ret)
+-		goto sysc_signal_restore;
+-
+ 	pm_runtime_enable(dev);
+ 
+ 	/*
+@@ -1900,12 +1896,16 @@ static int rzg3s_pcie_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto rpm_disable;
+ 
++	ret = rzg3s_pcie_power_resets_deassert(host);
++	if (ret)
++		goto rpm_put;
++
+ 	raw_spin_lock_init(&host->hw_lock);
+ 
+ 	ret = rzg3s_pcie_host_setup(host, rzg3s_pcie_init_irqdomain,
+ 				    rzg3s_pcie_teardown_irqdomain);
+ 	if (ret)
+-		goto rpm_put;
++		goto power_resets_assert;
+ 
+ 	bridge->sysdata = host;
+ 	bridge->ops = &rzg3s_pcie_root_ops;
+@@ -1920,12 +1920,13 @@ static int rzg3s_pcie_probe(struct platform_device *pdev)
+ 	clk_disable_unprepare(host->port.refclk);
+ 	rzg3s_pcie_teardown_irqdomain(host);
+ 	host->data->config_deinit(host);
++power_resets_assert:
++	reset_control_bulk_assert(host->data->num_power_resets,
++				  host->power_resets);
+ rpm_put:
+ 	pm_runtime_put_sync(dev);
+ rpm_disable:
+ 	pm_runtime_disable(dev);
+-	reset_control_bulk_assert(host->data->num_power_resets,
+-				  host->power_resets);
+ sysc_signal_restore:
+ 	/*
+ 	 * SYSC RST_RSM_B signal need to be asserted before turning off the
+@@ -1949,10 +1950,6 @@ static int rzg3s_pcie_suspend_noirq(struct device *dev)
+ 	if (host->suspended)
+ 		return 0;
+ 
+-	ret = pm_runtime_put_sync(dev);
+-	if (ret)
+-		return ret;
+-
+ 	clk_disable_unprepare(port->refclk);
+ 
+ 	/* SoC-specific de-initialization */
+@@ -1965,15 +1962,21 @@ static int rzg3s_pcie_suspend_noirq(struct device *dev)
+ 	if (ret)
+ 		goto config_reinit;
+ 
+-	ret = rzg3s_sysc_config_func(sysc, RZG3S_SYSC_FUNC_ID_RST_RSM_B, 0);
++	ret = pm_runtime_put_sync(dev);
+ 	if (ret)
+ 		goto power_resets_restore;
+ 
++	ret = rzg3s_sysc_config_func(sysc, RZG3S_SYSC_FUNC_ID_RST_RSM_B, 0);
++	if (ret)
++		goto rpm_resume;
++
+ 	host->suspended = true;
+ 
+ 	return 0;
+ 
+ 	/* Restore the previous state if any error happens */
++rpm_resume:
++	pm_runtime_resume_and_get(dev);
+ power_resets_restore:
+ 	reset_control_bulk_deassert(data->num_power_resets,
+ 				    host->power_resets);
+@@ -1983,7 +1986,6 @@ static int rzg3s_pcie_suspend_noirq(struct device *dev)
+ 	data->config_post_init(host);
+ refclk_restore:
+ 	clk_prepare_enable(port->refclk);
+-	pm_runtime_resume_and_get(dev);
+ 	return ret;
+ }
+ 
+@@ -2012,18 +2014,18 @@ static int rzg3s_pcie_resume_noirq(struct device *dev)
+ 			goto assert_rst_rsm_b;
+ 	}
+ 
+-	ret = rzg3s_pcie_power_resets_deassert(host);
++	ret = pm_runtime_resume_and_get(dev);
+ 	if (ret)
+ 		goto assert_rst_rsm_b;
+ 
+-	ret = pm_runtime_resume_and_get(dev);
++	ret = rzg3s_pcie_power_resets_deassert(host);
+ 	if (ret)
+-		goto assert_power_resets;
++		goto rpm_put;
+ 
+ 	ret = rzg3s_pcie_host_setup(host, rzg3s_pcie_msi_hw_setup,
+ 				    rzg3s_pcie_msi_hw_teardown);
+ 	if (ret)
+-		goto rpm_put;
++		goto assert_power_resets;
+ 
+ 	host->suspended = false;
+ 
+@@ -2033,11 +2035,11 @@ static int rzg3s_pcie_resume_noirq(struct device *dev)
+ 	 * If any error happens there is no way to recover the IP. Put it in the
+ 	 * lowest possible power state.
+ 	 */
+-rpm_put:
+-	pm_runtime_put_sync(dev);
+ assert_power_resets:
+ 	reset_control_bulk_assert(data->num_power_resets,
+ 				  host->power_resets);
++rpm_put:
++	pm_runtime_put_sync(dev);
+ assert_rst_rsm_b:
+ 	rzg3s_sysc_config_func(sysc, RZG3S_SYSC_FUNC_ID_RST_RSM_B, 0);
+ 	return ret;
+-- 
+2.43.0
+
