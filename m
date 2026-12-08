@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796718554;
-	b=ajjoLnjBTyqxqoP3DiBCF5aYsxzCMC4UcecgS03CM+H/iJNDmuMDb5QSLXKgpZy2J8T6
-	 DH6D0Ysa8Ok88agexCFzO5K9HqlcRna22NXO8eio/GVE4jU06FhjkW6I1wtDn3ctNCvFk
-	 oAF+JL+2VKx/9/4FszdScYG8vu2JaA5S8yg2wrFRPMiMdH7v64HVsIrm6IMEQV19s4bdG
-	 oN2kbnEP1qIa6o5ynOPv4XqeD5mIslXBymDeRj8NUxeBOwltlEqyWbBSP3yDmNtGQhTzO
-	 Gf+NSWdXKCweRkwgvzxZRLhCpI7r4Ok02rvN0CMkpkHGTRuhW+sRkG7SNkk9aq0DwMA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718554;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+dDHJwo1C7YJdcLZQRzktR7vv2pI1r/g9iege/MdkRg=;
-	b=BKb87MVeQJXcxrqB+tU+VrQWa2h2Ei5yp9lDJFxbDEv/Tc+Ja4+QHS1VvZ3qFibos4hz
-	 FepPA53scOyJc4kMfMow/BBNroG4dDICRjVp0mHBryMZeqbzDXH3eq5gNoxeKlFv45RW6
-	 vRLQRN0K9EjLQiPQoXkDB6SAO0L7vvEi/fHwjcSMKntn66i2YmSmh4lyc2eHpeA7Zq4qk
-	 r5XIU5qFr+yTrKrW0t8+2ocQNaOAmlu8OAjt+iKH0remJlZtqTxhuWNGSJTZYv7psHqZ7
-	 KhMn5Wt7VKDEarfyGMPMYoH/HlvqiOrucMjYO6ntwTLBD6CZo68DI2+e6+T0WWMIxOA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuZaDzoP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796718637;
+	b=1SndCkW3upC9zq8oLjx1KgzwZ8fDqZbcd9ZPh3WKj6Y6htd3vSDbIaBXe2HwcXsF2O9w
+	 rW+GlBFjzohHPMQ+9UVWvQZRecq5ZLG9adg8LgUgjHXZs5fHciU4YkhvBb0QB4cdjDdT1
+	 1awvgGUq7GcqWjAKePiHlT65pPjJYxv/PIFr4fjemSH+eNY9PNgRZZMm0ERIT2F7OtWSu
+	 B4P98mtx6DKIuImYg72uJvpdLP2vxLtGRAQHRVXpXhlECaCMSeCj6AZKmHUtAjJfcsOR+
+	 GZuHGwlM5IzWLw7HI+3kjVTDDzDa7Fns63NTWAka6zS7L7tGTueoJDJdTkHbmnL9teA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718637;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=KxGwS++OPf56hepSDmnkLuXFmVdZrnkxWKE8NXamkhc=;
+	b=M9+RtsGokA/FAjSHuJNfZW07uZnkJQsApwqMVgy+OKmATlosjXE2GL9gHuOHkQfFTEvd
+	 nMKzrGx6g3YzwSdvi4HVrcvrINkE8qU8eZ7vpLsflNfEKQ+nhIQZIWcO7KGQlm+qhmgwp
+	 Nn2Xqf4OWCk2cac0pf9yJeONE8ZGTcAjq9vu8jemDmqalg2UshB8IGSoZZ+yxVU/eTA7d
+	 oIaNhyVWcH3bz8YGU6ofKZX7ysYyS6F9SNK/SZixENR9Ml0K1/lQhLIGkxD7OzmEM2iq/
+	 IOfq5RSPhMC/5hwbvOLGUvBEI8UqR0SOsLuL+8JxLYZR+OS7BkyYjFruQJXGJTRlGqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qL1gtEmq;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF38606A686;
-	Tue,  8 Dec 2026 08:29:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE71606A32F
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:30:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuZaDzoP
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796718553;
-	b=qZKIuv/U0ll8dTOQp6oX27nv8KIezEzhlwnm6geNm97HBmgF7vdEsIzrysFkGoZaMcGQ
-	 J9kM68xdMIiwsz85YCllHO09w4dYjZCzbfRiqlT01bACBHca7keeTPGS7KpVkYL7+rAeQ
-	 7GkUCVTfu7L55P+gXL/KdkxP9Hx7dyOtzQCQgqojMEopB5UjIFvJzidXXkO/EOh82uhTN
-	 fsRjlod0kiUcHTZCH4ND5pL1Dkx6xaCMPfohSa3qzP7Y4L0yhQqSXpUdZSRLcWj/6Evu2
-	 ovtiJ0tSthOv8AmBCootDDSkcBjSX4c+FWGUTDJEpTYPMQ2PEHdFVEaruswAu/h0Ahw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796718553;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+dDHJwo1C7YJdcLZQRzktR7vv2pI1r/g9iege/MdkRg=;
-	b=zbk5j2AShS7q5B0enykvyg2xogrpvD0JmHwY3MO24Q9/PhJM42XaYtDaxHUnYxGbuRn5
-	 C6Ej+43+kFLMIvJqw40WuBh1/4W3tO0DH4WhcsFfhl+OBeagSxgLeq0cn+I9/s6twPumv
-	 WYsWWxfrJa/vWiLPcgLMAacZlm72Jb3pF9fskz2PIxOXoJ48T2A2KgnnewTVZE2aYjpgi
-	 1MNVJt68ow0f+2tRPn+9DtKKiCqafZBQlb5+HgrFQEMJs+k7+1nWV+Xfa9AhveOy9wgVS
-	 IyF//lJy8OUIojY7HwX4qDTFleA6tCPfpqv6fn8aggwMOr9DfKiJKu5M4Rx7JdIUEqg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7F1D91F00A06;
-	Tue,  8 Dec 2026 08:29:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796718553;
-	bh=+dDHJwo1C7YJdcLZQRzktR7vv2pI1r/g9iege/MdkRg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QuZaDzoP3swdi6farTB81pwf+Ru8zmeFKOy857cQ7kmk0RJNTQdKp/EEcpsr99b34
-	 IFOP1x0v+Am84KmPzI21zbUODugsUe7Vqk2zxjLdBzfQZcohGgjyDaX3a3ywT9oXa0
-	 B6BfbHebGDeMF6BOjLCAg7Th4dOLEU3kbbKdePt8ZwB58L0oVIr3jJcvb+poQFjdhM
-	 84Y6y/qaChdRPozQ14X5uJtY+kJtiTALaDMsp/5ob6iFHBsMA3d7HaHzfaWIlXNmGH
-	 PgeIDUtddWtXH8ep36ve646/YS/Blh/Is+FwNWHAH2sEujbhKQ3DOjF5IT0LYk7EbU
-	 9vVSKfDQzsD0w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0D07751206;
-	Tue,  8 Dec 2026 08:29:12 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Tue, 08 Dec 2026 09:29:02 +0100
-Subject: [PATCH v2 2/4] ceph: send a cap message again after failing to
- allocate one
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qL1gtEmq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D6CA1F0092B;
+	Tue,  8 Dec 2026 08:30:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796718636;
+	bh=KxGwS++OPf56hepSDmnkLuXFmVdZrnkxWKE8NXamkhc=;
+	h=Subject:To:Cc:From:Date;
+	b=qL1gtEmqnRXpusYZ0us8KGhSQT7b5f5HYyRRtN7XonM+jGzgC3kPkBjfnOikQcOXP
+	 d8verhkgLUjB8kSlpKx1v5bgjTYRrJMLm7Y8gzGURvIumyCnpKqjXXmak2+7MwuQkf
+	 57PFCL/Mf/NrsXaC+v0VIHR/QiOYSuZ6rpGl9QxQ=
+Subject: FAILED: patch "[PATCH] kbuild: move gcc's -Wconstant-logical-operand to W=2" failed to apply to 7.3-stable tree
+To: vineet.gupta@linux.dev,bp@alien8.de,nathan@kernel.org,ndesaulniers@google.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Tue, 08 Dec 2026 17:30:34 +0900
+Message-ID: <2026120834-recoup-persuader-fe08@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,102 +51,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-ceph-drop-stale-wanted-v2-2-b18e1efea946@clyso.com>
-References: <20261208-ceph-drop-stale-wanted-v2-0-b18e1efea946@clyso.com>
-In-Reply-To: <20261208-ceph-drop-stale-wanted-v2-0-b18e1efea946@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796718549; l=3520;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=o3W5vh2dQh8CBClEBcD1HdcfZl5iAzxnHHSgYXzT4lQ=;
- b=7Bafs09ZxnAuLWamy8lVkz0qAngFsJsQWQUkkW1QQa1j4ye/RUosl/fB/T/foZJP7WWwotAlK
- e9yowC2LeyVA77fYHrZHKl8tqM8rzjm1K8QprXX6EFy6/GK2v8wggfh
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
 
-From: Xiubo Li <xiubo.li@clyso.com>
 
-When __send_cap() fails to allocate the message, it only requeues the
-inode for a later check.  But __prep_cap() has already recorded the new
-'wanted' in mds_wanted and dropped the released caps from issued and
-implemented, so that check sees nothing left to tell the MDS and sends
-nothing.  The MDS keeps the old 'wanted' and the released caps, and a
-revoke may never be acknowledged.  The requeued check also runs only
-caps_wanted_delay_max seconds later.
+The patch below does not apply to the 7.3-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-Set CEPH_I_FLUSH_FORCE and requeue the inode at the front of the
-delayed list, so the next run of the delayed work sends a cap message
-with the current state, as it does after a deferred revoke response.
-It reports the caps still in use as implemented, so it does not
-acknowledge a revoke too early.
+To reproduce the conflict and resubmit, you may use the following commands:
 
-A flush whose message could not be allocated is still not resent: the
-ack of a later flush covers it, or a reconnect resends it, as before.
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git checkout FETCH_HEAD
+git cherry-pick -x 4d8996081dd19c177c44a83e74715ddf220e3452
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120834-recoup-persuader-fe08@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
-Reported-by: Alex Markuze <amarkuze@redhat.com>
-Closes: https://lore.kernel.org/ceph-devel/20261207134752.1539059-1-amarkuze@redhat.com/
-Fixes: a8599bd821d0 ("ceph: capability management")
+Possible dependencies:
+
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 4d8996081dd19c177c44a83e74715ddf220e3452 Mon Sep 17 00:00:00 2001
+From: Vineet Gupta <vineet.gupta@linux.dev>
+Date: Thu, 5 Nov 2026 09:57:45 -0800
+Subject: [PATCH] kbuild: move gcc's -Wconstant-logical-operand to W=2
+
+GCC 17 adds -Wconstant-logical-operand to -Wall. It warns when an operand
+of && or || folds to a constant other than 0 or 1. Unlike clang's version,
+it also checks constant left operands and operators that come from a
+macro expansion. With CONFIG_WERROR=y, an x86 defconfig build fails in
+prepare0:
+
+  arch/x86/include/asm/cpufeature.h:72:36: error: use of logical '&&' with constant operand '4194304' [-Werror=constant-logical-operand]
+
+The warning is meant to catch && written for &. Kernel history has no
+such catch. Of the 13 earlier kernel fixes for clang's version, only
+commit dd7fe5d9fd6a ("rtc: max31335: Fix comparison in
+max31335_volatile_reg()") fixed a bug that the warning found. Commit
+394b52462020 ("drm/i915/gem: fix bitwise and logical AND mixup") fixed a
+& written for &&, which the warning cannot see. The other fixes rewrote
+correct code. In GCC's own tree, the warning found two sites since it
+was added, and both were false positives.
+
+Disable the warning for GCC unless W=2 is given. Keep clang's version,
+which skips macros and constant left operands.
+
+Suggested-by: Borislav Petkov <bp@alien8.de>
+Link: https://lore.kernel.org/all/20261104160722.1637541-1-vineet.gupta@linux.dev/
+Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
 Cc: stable@vger.kernel.org
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
----
- fs/ceph/caps.c  | 13 ++++++++++++-
- fs/ceph/super.h |  7 ++++---
- 2 files changed, 16 insertions(+), 4 deletions(-)
+Acked-by: Nick Desaulniers <ndesaulniers@google.com>
+Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+Link: https://patch.msgid.link/20261105175748.3057520-1-vineet.gupta@linux.dev
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 
-diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index 3211d2785b1e..2879f8d12c9f 100644
---- a/fs/ceph/caps.c
-+++ b/fs/ceph/caps.c
-@@ -1702,8 +1702,19 @@ static void __send_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci)
- 			      " flushing %s tid %llu, requeuing cap.\n",
- 			      ceph_vinop(inode), ceph_cap_string(arg->dirty),
- 			      arg->flush_tid);
-+		/*
-+		 * __prep_cap() has already recorded the new 'wanted' and
-+		 * dropped the caps it was releasing, so a plain recheck
-+		 * would find nothing to send.  Force the next check to
-+		 * send a cap message, and run it soon.  Like the response
-+		 * to a deferred revoke, it reports the caps still in use
-+		 * as implemented, so it does not acknowledge a revoke
-+		 * too early.  A lost flush is not resent: a later flush
-+		 * acknowledges it, or a reconnect resends it.
-+		 */
- 		spin_lock(&ci->i_ceph_lock);
--		__cap_delay_requeue(arg->session->s_mdsc, ci);
-+		set_bit(CEPH_I_FLUSH_FORCE_BIT, &ci->i_ceph_flags);
-+		__cap_delay_requeue_front(arg->session->s_mdsc, ci);
- 		spin_unlock(&ci->i_ceph_lock);
- 		ceph_buffer_put(arg->old_xattr_buf);
- 		ceph_buffer_put(arg->xattr_buf);
-diff --git a/fs/ceph/super.h b/fs/ceph/super.h
-index 746ade69bfb1..3dc464f8f6c0 100644
---- a/fs/ceph/super.h
-+++ b/fs/ceph/super.h
-@@ -766,9 +766,10 @@ static inline u64 ceph_get_truncate_pagecache_size(const struct ceph_inode_info
- #define CEPH_I_ASYNC_CREATE_BIT		(12) /* async create in flight for this */
- #define CEPH_I_SHUTDOWN_BIT		(13) /* inode is no longer usable */
- #define CEPH_I_ASYNC_CHECK_CAPS_BIT	(14) /* check caps after async creating finishes */
--#define CEPH_I_FLUSH_FORCE_BIT		(15) /* a revoke's response was deferred;
--					      * force a cap message to the MDS once
--					      * the deferred work completes
-+#define CEPH_I_FLUSH_FORCE_BIT		(15) /* a revoke's response was deferred,
-+					      * or a cap message could not be
-+					      * allocated; force a cap message to
-+					      * the MDS at the next check
- 					      */
- #define CEPH_I_EVICT_ON_FINAL_IPUT_BIT	(16) /* evict at the final iput() */
- #define CEPH_I_SENDING_CAPS_BIT		(17) /* queueing a cap message */
-
--- 
-2.53.0
-
+diff --git a/scripts/Kconfig.toolchain b/scripts/Kconfig.toolchain
+index 2acbd40a38f1..1d68075f0469 100644
+--- a/scripts/Kconfig.toolchain
++++ b/scripts/Kconfig.toolchain
+@@ -233,6 +233,9 @@ config CC_OPT_WNO_FORMAT_OVERFLOW
+ config CC_OPT_WNO_STRINGOP_TRUNCATION
+ 	def_string "$(cc-option-str,-Wno-stringop-truncation)"
+ 
++config CC_OPT_WNO_CONSTANT_LOGICAL_OPERAND
++	def_string "$(cc-option-str,-Wno-constant-logical-operand)"
++
+ config CC_HAS_COUNTED_BY
+ 	bool
+ 	# clang needs to be at least 20.1.0 to avoid potential crashes
+diff --git a/scripts/Makefile.warn b/scripts/Makefile.warn
+index 556fa249ca07..03b677bdbb0a 100644
+--- a/scripts/Makefile.warn
++++ b/scripts/Makefile.warn
+@@ -167,6 +167,7 @@ endif
+ 
+ ifdef CONFIG_CC_IS_GCC
+ KBUILD_CFLAGS += -Wno-maybe-uninitialized
++KBUILD_CFLAGS += $(CONFIG_CC_OPT_WNO_CONSTANT_LOGICAL_OPERAND)
+ endif
+ 
+ endif
 
