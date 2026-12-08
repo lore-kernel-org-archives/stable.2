@@ -1,92 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796762048;
-	b=Mb8fvahuytV0DWamUi/TyzTcxGT9ICXDysMHXUc9x4WSrj8CcDAXse0cZ5n0kE5XVruG
-	 0LdHOnT22KbctupZTN3zyHrOpzF73JzrY21KShjuT2qZOOotULCGyKSd8XCYy02OzW9It
-	 O64JjeGSNarLy5ZDzserfV5D4FwEuaj9ePlFU6dPhDiivkyN5mhyWPLXbTxG4rfyHj/+s
-	 PFZ/h8SgzFKb/ZAl11O8hkOPoSXRLjKYtH1tXSlzWz7BD5I6m2cZFcU4szY6UsOnjK0//
-	 8MH1RXWz/adFSEThdTIpBOkd2zyZs90i2sAQSJamDXH6ydixOeH9bzMXdB1IKD/PahQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762048;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FswIV104r3mKdWHrTmOc2NAINEs48BRkqpwwc/XhW34=;
-	b=voHZrK9Vieqn1r44TnmNxJf97UprWuJ2dRrverSITCjwaD9S5A5o0lY81hS8HiQSeFeq
-	 5At0GHTZ4Y1t4caC9brfbjXNeGWvwKrkr2WzYW1G674gbb7s4tn4UM3sHCGkMXhTcIQEL
-	 Le99UyuV00GSsfqLgkBHQlhq+LGWdxud+oimTWfpHmljnlRucQsAgSTN6OkIEOFYOwL1x
-	 c1s1jvMmDN010i2Wknu+22NGurpTGXHD3DHmCCZ6AQugdXyQWBMiXnPryMN0omNW65pMV
-	 LP2A+EnG5Hn3RzLsmISe1164zfEKUlGPjON3DJmPaX8AUk/52kxsDtZc/rcxrnFZOgQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="Fe/Kn7qT";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796762102;
+	b=oe1V2WvmvcLNQbO+R+v5PaSQpr+k6GRHwnYC+l6MJvaX+g1BP4YdvV9dnn/2CXpLNtfs
+	 /IsS2j8+L2yjcuVw6tvLZafSDj1QXz6/NghnfXuEaboRzVuaLmmpQWNYtp06XCwN4XnHI
+	 piZPdQ8BPWjSW2lQ6qMUW8P/1yHcT2J9qW0CWOz/DFFLimarsF9mLAmhMpl8yT3dqv+zK
+	 exMdwKnfVTZJ5h3NoMaYBIzr5+hNpW1/v8Z5y1ZDOuK7VST+OuBYEcg/Ljoc+IB0Vcuol
+	 FuhsIj7iccgUDeTurMVmdXEzVMCvJKJBLJKZEfFQCSlYvh09Qn+esizBoVEWB59vgfg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762102;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=guuVp1b4WP1wPQFnpctQsOI2AxLIJROD9xyF3gcOGKM=;
+	b=LEnxsB/ueD2dGTvaDCu9xvJVp0760DK7OuhIWYntXwDRr2L5skErbrfJFvW9DlZGMX33
+	 9bS3xUVwY+bM/aGAyfChD/z/oAnY0e46b07SMLetPGBQMBp/ZcD7+SfRQ3vHIfEK/JO8+
+	 aLzQFfGIOxigbiQugabO6oxh0Wsd7xvsWJWUD7Rq3bI24aswRHgYElapvG0+W37alPewp
+	 OwG3xE9dKBWMbGAEt/OolAnf3prhlXrDHyF337JXCjxqrX+FoH0ezi5qbW1lzagVeNAuw
+	 q1WbhTwtQ1OYlcLxVLNIPB8eLF610KnULuRT2cgS6p+gdBtYxeTiveVxoPa4/AOPEoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MYnc3A/6";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79953606A31D;
-	Tue,  8 Dec 2026 20:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79953606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61266606A6AA
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 20:35:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Fe/Kn7qT
-Received: from pengutronix.de (p20030102af17cb00a0c5f6d9cd7f933d.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:a0c5:f6d9:cd7f:933d])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8BF9F201ACE;
-	Tue, 08 Dec 2026 21:34:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796762041;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FswIV104r3mKdWHrTmOc2NAINEs48BRkqpwwc/XhW34=;
-	b=Fe/Kn7qT4UohdcQ5GN8fo4NLCiX5PLtAesscLAJP1jTKiAMExfXo8BwR937SOTRDy3bQsW
-	+NHZW4h63T5G1OMey8Xi3pBeYQ+MwI/yr9n5gZr/nyqHZ9U0aH/6e2pL4OpVBkzGnANlzu
-	gajwfCjk/emkjnRsjTAju6ZYTJtAdySSwMAYBXM+ZALoKwgmz6hXuBTi3dARc5Qhjv0777
-	R4Zi/mwy/tYO0EzhZXaukeS7O6SR0hOvmLHbhZxcqpC65RWj74HBKRPOo2Kh0rulzI5PxI
-	tZvzDYnWifLiSt6rwV6LoffMkfdNfVYsxyxz/iY7+tejCUSlgAGvLdKVrbTBZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796762041;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FswIV104r3mKdWHrTmOc2NAINEs48BRkqpwwc/XhW34=;
-	b=SzqS297Jl6wKG8aS6vMkat4yIGjjIrYNlo5koZkVJXGvpoeaMaYZNRO18HJMwk9yM358eX
-	TOKs3Gr1vO2LitEFL1rNb86Y7H8Y2oqx/8YMXMwAOcU4qJoHrKy/Mbo8kUxNJki1ek/9tp
-	4Mcx4x8Tgab/tt/Gjdn15De7ZQfnN4oBlktTlHCh/eDZvlLAOgyWlD3jZ7mPs1IruYOLsS
-	Gw8214EuOvz5+Jj9WmZeoxg/HOYIDB9h8VzrTU9CvONGaHM8CUy2Fr/MWvggyPEWCdYMoh
-	N3A/9Wbfprcrsm1cuN08NXWIQP1nmvsbwiz4lIzF7rAkP3G3ih/8S5O0I1y0Pg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796762041; a=rsa-sha256;
-	cv=none;
-	b=ZSB2spGOGc1LafHtQq460kDYz/qK5je06cfK7S+4YkAnFbMAv/+2LsMEcbI+538qQMPAVP
-	jCV6z+DY91IPDRrzh3YAdKAiPFGwjjveg+r2VIpSiKlkV+YQNC214d4ypdbStNGbPU7Wmr
-	ugL7VlSgbAbHmDhe4NuPCKMT2vN2gPmUDmvFC51vtC9XdOJW1mAgfKBX7WsO/CWLpISV8s
-	/BMkXxCrmPtGtnbtzzQZSJ4IlpYjluPfKtiBdayMy7BXk7PVEokh+9Si95NO/wPnWe75Ha
-	eoYoQslyFRr30g87kKXh11vLRcK/X6bs2GFC590p5zj852sXB3K0jVvcMiGNEA==
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	linux-can@vger.kernel.org,
-	mailhol@kernel.org,
-	socketcan@hartkopp.net,
-	kernel@pengutronix.de,
-	stable@vger.kernel.org,
-	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 13/33] can: isotp: do not send FC.OVFLW in listen mode
-Date: Tue,  8 Dec 2026 21:30:20 +0100
-Message-ID: <20261208203310.3507667-14-mkl@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MYnc3A/6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A886E1F00A06;
+	Tue,  8 Dec 2026 20:35:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796762102;
+	bh=guuVp1b4WP1wPQFnpctQsOI2AxLIJROD9xyF3gcOGKM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=MYnc3A/6CKeE26Kdc5H1NGAcUcFO2/ISaeCut0292yw9AES3f22JJ9YgSaOXO0jf7
+	 ds3BBLATAkFhHqOUiSUgwXNhvnlDJjxCQc2Wu77wn3JD01VSMiXVhYWPfMJdWHtbN3
+	 u/kFZJW2WV4siiRK0un60WNhrwz59Z5dY1l2PIh5u8vkQN4bTk0yib9JQCenqEzFcF
+	 m+8WtMK6e/AgTD1/V9c55FoX5634Bi73hkKIuYdHQd1XOOQVB76rTTf1n0hMC5VpOF
+	 l1RhwCY21avuWte9uDFo/4leZh0eS87i3dG45ruRtxBYT8PpsRconxHJqGH6OoqbKr
+	 z0dRKwPaPswVg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Jakub Sitnicki <jakub@cloudflare.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y 1/3] net: Make skb_ext_put_sp() idempotent
+Date: Tue,  8 Dec 2026 15:34:57 -0500
+Message-ID: <20261208203002.3621745-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208203310.3507667-1-mkl@pengutronix.de>
-References: <20261208203310.3507667-1-mkl@pengutronix.de>
+In-Reply-To: <2026120857-contently-moaner-505a@gregkh>
+References: <2026120857-contently-moaner-505a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,64 +61,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Oliver Hartkopp <socketcan@hartkopp.net>
+From: Jakub Sitnicki <jakub@cloudflare.com>
 
-isotp_rcv_ff() sends a FC with overflow status when the FF_DL exceeds
-the receive buffer before CAN_ISOTP_LISTEN_MODE is checked. So a socket
-in listen mode, which is intended to monitor the ISO-TP traffic
-passively, sends a FC.OVFLW on the bus when a received FF exceeds its
-receive buffer (max_pdu_size). This aborts the transfer between other
-nodes using the same CAN IDs.
+[ Upstream commit d7470cba6dfaac917710ef77192a94d57cb69f00 ]
 
-Move the listen mode check from the callers into isotp_send_fc() before
-any state changes to cover all FC frames.
+The sec_path extension can be released either when it is deleted from an
+skb or when the last skb holding the extension block is freed. Make
+skb_ext_put_sp() safe to call from both paths by returning when
+sec_path->len is zero and clearing it after dropping the XFRM state
+references.
 
-Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
-Cc: stable@vger.kernel.org
-Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-4-9048c0f3919d@hartkopp.net
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+This will let __skb_ext_put() release the sec_path without checking whether
+the extension is present first, which is needed if we want to reuse skb_ext
+chunks area after skb scrubbing.
+
+Signed-off-by: Jakub Sitnicki <jakub@cloudflare.com>
+Link: https://patch.msgid.link/20260831-skb-ext-prep-work-v1-1-ecc2a8542fd9@cloudflare.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: 0f48b1d42710 ("net: fix xfrm_state refcount underflow and leak in skb_ext COW")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/can/isotp.c | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ net/core/skbuff.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/net/can/isotp.c b/net/can/isotp.c
-index f8bf62ca1eb1..b4cbf56253bf 100644
---- a/net/can/isotp.c
-+++ b/net/can/isotp.c
-@@ -294,6 +294,10 @@ static int isotp_send_fc(struct sock *sk, int ae, u8 flowstatus)
- 	struct isotp_sock *so = isotp_sk(sk);
- 	int can_send_ret;
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 8458711360b77..d746081a2948a 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -7197,8 +7197,12 @@ static void skb_ext_put_sp(struct sec_path *sp)
+ {
+ 	unsigned int i;
  
-+	/* no creation of flow control frames in listen mode */
-+	if (so->opt.flags & CAN_ISOTP_LISTEN_MODE)
-+		return 0;
++	if (!sp->len)
++		return;
 +
- 	nskb = alloc_skb(so->ll.mtu, gfp_any());
- 	if (!nskb)
- 		return 1;
-@@ -643,10 +647,6 @@ static int isotp_rcv_ff(struct sock *sk, struct canfd_frame *cf, int ae)
- 	hrtimer_start(&so->rxtimer, ktime_set(ISOTP_FC_TIMEOUT, 0),
- 		      HRTIMER_MODE_REL_SOFT);
+ 	for (i = 0; i < sp->len; i++)
+ 		xfrm_state_put(sp->xvec[i]);
++	sp->len = 0;
+ }
+ #endif
  
--	/* no creation of flow control frames */
--	if (so->opt.flags & CAN_ISOTP_LISTEN_MODE)
--		return 0;
--
- 	/* send our first FC frame */
- 	isotp_send_fc(sk, ae, ISOTP_FC_CTS);
- 	return 0;
-@@ -744,10 +744,6 @@ static int isotp_rcv_cf(struct sock *sk, struct canfd_frame *cf, int ae,
- 	if (!so->rxfc.bs || ++so->rx.bs < so->rxfc.bs)
- 		return 0;
+@@ -7221,10 +7225,8 @@ void __skb_ext_del(struct sk_buff *skb, enum skb_ext_id id)
+ #ifdef CONFIG_XFRM
+ 	} else if (id == SKB_EXT_SEC_PATH &&
+ 		   refcount_read(&ext->refcnt) == 1) {
+-		struct sec_path *sp = skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH);
  
--	/* no creation of flow control frames */
--	if (so->opt.flags & CAN_ISOTP_LISTEN_MODE)
--		return 0;
--
- 	/* we reached the specified blocksize so->rxfc.bs */
- 	isotp_send_fc(sk, ae, ISOTP_FC_CTS);
- 	return 0;
+-		skb_ext_put_sp(sp);
+-		sp->len = 0;
++		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
+ #endif
+ 	}
+ }
 -- 
 2.53.0
 
