@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796715103;
-	b=05nR8HGvC3MMoF9X3vqdC6VdeSwlVz37g967DOxPnuhTe4pGY2lomV2Cu6KMWVLZa68N
-	 Y4t/1Q6YE2vjiRMkK0XmC9voL8C5ANTsqQBcDsCruTQK5Z3PkjkfnUP+B4YDc3maH2lX3
-	 dBy4oGvSIOAk6fXNReysR7n8cZqrCkVwW+YdSc9kWYQPWDd1VsKlv9UnCFjGstjGRSEGm
-	 zPxaW3QP2FVHj75bi8RpjVS5Hqf2fTyYM4LMNLDoNvN7z0/EJIgRztfUsrTSIAldUCYBT
-	 3dg1wVy75lAHMg3l3+u8zmG7kJO95p6KysFAD9O1HNPIBP3I48dGYbfdA+atMFhIjOg==
+	b=NdfVOJg8qlP/WD0PWU7Y/eipPhBfwv7NM8W3ki8K7yIq4C/7kyKvUNvnkGl9mKN0a3wd
+	 MaKK2UnW4QRVcN8eGJisnvMWmyR9xz0vISc9pxbw4mOMU+qaebzkmvcZcmOvIiIPExoVV
+	 75DAEVoKG3cxuiODkdib/+ofgwMSMurFXSZ4nPy5JuZT7yvBoqoMueuim8p2h1Si5IU7A
+	 sh762pTe5WQcCc3q3onsaOKXmSZlx829+l4p8WOPOiPgH8AYzI09QPLFp4xsMphm1htn8
+	 JZUuC1Lz2oh8ICCVIyvYo84htFdfEka3rIgOnhP8tJgHiz/Fl9zR+1e12Ox52M83J9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796715103;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
@@ -15,52 +15,52 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Info;
-	bh=JJCie7ZIxIAPDGXyxiPm0IgWlPHDYSBpyeNKo6rucH8=;
-	b=c/sQODZ9BBafxE85RbQWwKUWFzjnm6BZyW+evfr27q7/xmm4W1RBSAg7llHq6xHJUUWZ
-	 gstkrWTXzoVt6zs0+Ws/h5ne1hx1pkgn+B7z8RA8eWT1K9dKlvv0LGF1+NjX2+ZXP9maO
-	 Pp44qH1nUJmsTr/iB/uuzoZjBvT/jeIRE323iNAih03thwCIvoGmAFpdW12VKK5i3knYD
-	 5im9sPT+BfPlmGlhKJxhtQiK4Ld8fIrdP6d8piC/WFL2yKTPXkvm93d8TkT4zhvFUyHCk
-	 U6nBxsZ6N9Ltob+v+WrQJhoTkQdo/fZ5WG8q9OPZW7AzkVEpHSEXAupmjlp9oupPp6g==
+	bh=d0Aqew4I6uI0kZ6ARbBV1ynd2STzRe/EwMGfiwdpW3o=;
+	b=TIrkRRdggR6rl9E+ajKLQy5gBCfz9FK6X/dH2DiFTj7xy7dkLZnAEtc/8BY3MFOxXSpN
+	 vbsHJCjpjVk+x/scSThNV1ra6kNl+L+fOxqW31hLMoFNbvhp3nwfr0VqWaZ9JZ8cHgoen
+	 uLROXxKi/bGElE3mAZq8XSEO0ZHWksdM/nG9PdskksFex+oHDNGFBD/pgyYzq3t1qocG8
+	 IOhuhASMinr5lvNouDDBuzLiVMOCzIRS6GDVhqyqaOBQBXP/9smXK6Sa92vbWhF34MYPn
+	 Yk7vEprLcpTmv7tVTyElEAuXaREyvmS+TnFMwDCRA02TIYCXX/mSwI+4vAjXT0/OeiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=imgtec.com;
 	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=HpzfNTDl;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=UVanJ96K;
 	arc=none smtp.remote-ip=185.132.180.163
 Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97594606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97526606A31D;
 	Tue,  8 Dec 2026 07:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97594606A32D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97526606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=HpzfNTDl
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=UVanJ96K
 Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
-	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B84uBMt2363714;
-	Tue, 8 Dec 2026 07:31:23 GMT
+	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B84uBMs2363714;
+	Tue, 8 Dec 2026 07:31:22 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=dk201812; bh=J
-	JCie7ZIxIAPDGXyxiPm0IgWlPHDYSBpyeNKo6rucH8=; b=HpzfNTDl4jtM/ttCh
-	NV7pzOfemrIrQdR7wECtkoidimbmDz0BtGUN7nxVp7rO4mfaSOVqybS1+l3R4S3Q
-	x5VD7uVREY/HtFIIsbjhFpBoXiGryPXThuJQQejq/mwnJNXX/8Wcki8PH/okicdJ
-	fcgEYOGSWRxHrhhWgzzuiW45l7+Ya0Ji1l5C0nZPVQjOAyWc4V/GxO2hTMy2ew3J
-	ULpcuZeiut8Wq265WZSrz0ZacJCb/WEZcX5DTLk5bIUwMvghvpq9YpmbszxFpfbL
-	eAeP7qDNj7i0+lxniVcmVKIJEGZl5kldZm2soJpXzXJdRFfiTt/hPM92zv/XjNVY
-	tanUA==
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=d
+	0Aqew4I6uI0kZ6ARbBV1ynd2STzRe/EwMGfiwdpW3o=; b=UVanJ96KZtt727AAi
+	IJeM29SGMtCdxgVNDKtaLnlU8qYTPy7qeGI4dk1knlo3yE1q30P5J9HRyRmMYeWm
+	xgEGfg67LZTWkWWmVCJQZPSrHOGzHPB9sisVIUSzDzJZHvXjHE2Qru14M5fkiWlE
+	VUi14Fy9Pv1hIjd0hgX8o/akA7chNmm5KHeXL50vdU2vbRJOf7INIXby/DUFHzw7
+	zpncJkX2BikO2wvWxXYD/spteiigWAzfaeKw5twE/ZJ+6EZ7y6JQXDgh23P8cwHK
+	8y4WcO42HLZe2Fwdh5peaK54FP98HtB8n3Zo3OveBAMjjuHLGHilJHM912UIxos8
+	4SvDQ==
 Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ffgg0x-1
+	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ffgg0w-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Tue, 08 Dec 2026 07:31:23 +0000 (GMT)
+	Tue, 08 Dec 2026 07:31:22 +0000 (GMT)
 Received: from [127.0.1.1] (172.25.128.158) by HHMAIL01.hh.imgtec.org
  (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 07:31:19 +0000
+ 2026 07:31:15 +0000
 From: Brajesh Gupta <brajesh.gupta@imgtec.com>
-Date: Tue, 8 Dec 2026 13:00:58 +0530
-Subject: [PATCH v3 2/2] drm/imagination: Add padding field check for GPU
+Date: Tue, 8 Dec 2026 13:00:57 +0530
+Subject: [PATCH v3 1/2] drm/imagination: Read complete input struct for GPU
  info query
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -73,7 +73,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261208-dev_query_ioctl_fix-v3-2-faf5c5fa4cde@imgtec.com>
+Message-ID: <20261208-dev_query_ioctl_fix-v3-1-faf5c5fa4cde@imgtec.com>
 References: <20261208-dev_query_ioctl_fix-v3-0-faf5c5fa4cde@imgtec.com>
 In-Reply-To: <20261208-dev_query_ioctl_fix-v3-0-faf5c5fa4cde@imgtec.com>
 To: Alessio Belle <alessio.belle@imgtec.com>,
@@ -92,69 +92,65 @@ CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
         Brajesh Gupta
 	<brajesh.gupta@imgtec.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=927;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1222;
  i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
- bh=pJxUxpI6giJYucGQkmtaJ31wvQGjDalK7My5sYZG87Y=;
- b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrF7I/4RDSAjCXmXKGEgj35Yq7LiCG/GT6h1/O1
- be8tRVaPFSJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCaxeyPwAKCRDQJndZfgLx
- cM9XEACrpf8JUCWhA/nDr0aIW1aiC/EEbwB+caHj6NZdlbzBGqmVqz9UwbEXwvXXKMcq3lLtDVJ
- 0jy4bA19pIBYDjtvM98iqMaI8GlcBviYMGs78sFNqhbYJg3Awj0Nr0dnJHI7/fUXEdBDG4ZRAhH
- B5LS1Nu2Jr+FSOH3n5/z9IdwourGYz7A82zRI5og7XMI3cwzNPLulEIr+9lJpeu2MdJiHIasMNf
- uECjqRJDa8xtxGQjxO/zYSfzIKuWLoqax4R503sM07dJ0FswWqKI0jJ5qA8CF/SL87IuA4SJ97b
- ZsnCqzoFemPycC0OHPlH5q4XVGWQNR41oD6ioZT1B748ZWOn3Z4aiK2Ko0LEWfaLi+TnRyyX7Wu
- eFTBjQmOCI25p3DhZLTNvtee54LEftlT9wcMjfcKxmMfB/P71k3w5/uG0A7XX+Fr7W5MwdbPgms
- jID0ChGT/E5XNblslMliDBhPjM68gxBiPFDL+ILB3y5obmPptym+mwknWXh6yJFkyAtEhAZizc9
- 5SYmVfW3/e3wdA0ewKQk344ms+cgSOAFdg4RvPQVOR/aPfXRvZ49OPAeyU/FMVTQUXAFBw0B20W
- yGZ5NL+il6X65yjWDLnvbKcXIogUk6CswtWi70o0uO+oL83n81SCy2JcTw6tzHZPFsNqf/McbmT
- fe0h8767w67Mk5g==
+ bh=+ETEixKFH5ScqW8pvGiQjtkTkdyUMWgx6wGi0G8A0/M=;
+ b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrF7I/UTSXJqzK3Oa4ThDl3lCEaaYikRmOC94oe
+ J+0NPUZ/4mJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCaxeyPwAKCRDQJndZfgLx
+ cISoEACyNZT+BvWlndRz44RjdwduU5n/Ja3UVKFpJuVC7lYaWHYp3YhipaYmxvKQBauJF5cjAqo
+ wx+ufIKGzLkXjMEHf6qWWmyrbtCmFPOqwstrJCHzGfSHXoZxAkAGsoK7xAn5GO0RTKZ8KwalVOn
+ /9brBlt8UK717NsRjDfnI1+5pdHxRevB8h8WmUL15JNlf3aQoSrepmnwz4ks3UbqN1TOkgxmtiM
+ YHYrGqJBn22NotcFWkNYEUbEidwC46dmyDUU91qYW17lSgxPVqn9HfrsPOebtuyqpRwzcISuBqr
+ zJKqTMRGkc1nWTjt6hGKrsP12pIR3R+PxWEA3IGK5R9rOBsyzAVsK2+xcplnRSSZXesM+kHmjzz
+ bimOLEt1lUX7/d6LXFIDb/zNGUod19ncVmuiuUIjRGu4zA6143fKEdEpwqSJfQ/tnNAy5Y/Qzal
+ Xg9BE35ZpucUEWvbkUw4Twi0asrq9eevMss7xaKgBGXR3qetF7ZldpjW16zc5lrFNUXXIyUiZH2
+ weBTTQkjvhYJP2T+szHRWSuCCpnGO8x10MB7x/75yKuWMN5JgdCYPgtBKTORjHcl99AudR51e2N
+ gNASFZzwjiTZcC8Dxm58QhaLy+7JwFOoN/BsxLR40Vo7QoZcznSWtb+/rZ3JdCbz5rDJFSea3Wz
+ 1y8xRmToO9lLwPQ==
 X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
  fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
-X-Proofpoint-GUID: LIp2n3RtOwsaGwMT9TZPHoN8IcTH7lkQ
-X-Proofpoint-ORIG-GUID: LIp2n3RtOwsaGwMT9TZPHoN8IcTH7lkQ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyNiBTYWx0ZWRfX0Z8FpqLIwxmV
- iuhll8BDTDWXq09vOp1Xs4nPgLEz02P+aiVQEbMYiewkk9jfRlAxGgyyVRIUnUNgUjWy1CLQPYe
- Z6vfIDiy6c7O0vASIaa2HWFe2WVoIe7RH0UuhT61TmBVTZ2ivq50Pux2ORYcnK/2Qp39vT9zYAs
- SoZqQjjKQ3Qx6G3EFLE2ddSjKrciHsXWff5ed2csfwKdXJO76l0w3QAJSBa2VT0OlvUs7rI+OEo
- W70Du9gYPlJwATquL9akyoN5aSJaY0mlGBdI6z9MJH5RxWTmsXYjnuDMR4CRMPmRo+REeMZAJBN
- RqsG4m7bXCmBlVB6sryMiriQogiz8TtOzkp5S6ZH8oNaLzLC++rVEHfBSwXKCtie5Mn3yc4TxZy
- bdYPesYKELavvkA75i6SzzC97RSRdws9THG2CQmdY1PHa2TBA7gqFt1f9XNp96Co+petZMupQIk
- PLnKgRIWF6vyBYfMz1w==
-X-Authority-Analysis: v=2.4 cv=G6uJgNk5 c=1 sm=1 tr=0 ts=6b17b24b cx=c_pps
+X-Proofpoint-GUID: U7U7BfHnchclMbpoyvOywl-w0H7Xbz3c
+X-Proofpoint-ORIG-GUID: U7U7BfHnchclMbpoyvOywl-w0H7Xbz3c
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyNiBTYWx0ZWRfXzeKgX1ua2MPy
+ K7rGkhiM/AtzU3pom83wJjETP3dohrYxmRlyhG4UntEaM6CH67JPeKgsw2DuhCKKcSOyNOItcTN
+ ecA3MYtcbZU+PVwUKQug4SebFZJ/BrS8amEe4F6EmF0zUS8XZyvzBtd4y+ac0W6Uk6ch1kxaRnx
+ wETqg2/L/WFh6yR9WBk7jDAfjzaMVLlkma4HE7MOuphngCx2N8BswsUSK1N95RWtdLtmDoYfM2w
+ pfRxej3oGr3uakZvVfguoCzPlIJetKks58dnjzZ09RFFTuN0Trkp9w5cE33Dn+JLJ35foKtGMlf
+ RjP7uGlBIawcVMWdyc7IrsaxYLzT8umzNM+oMRHbSlcXDgyi+y39OQjJqYXtkyOYcf8qkP8Q/kT
+ SvKLLgDSDKvWL+gbcFRyIGyD5sgAC0FbLjYGrVuKyoYmGJJuMi/iSMFW20XXFwqqVS9eFeUGV4t
+ zcUc6n7XZlQNk/im/ow==
+X-Authority-Analysis: v=2.4 cv=G6uJgNk5 c=1 sm=1 tr=0 ts=6b17b24a cx=c_pps
  a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
  a=x1VBDH5lXswA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
- a=r_1tXGB3AAAA:8 a=b8V_V5aJ3SLQabpvMZMA:9 a=QEXdDO2ut3YA:10
+ a=r_1tXGB3AAAA:8 a=UomxNyvIUvY7Kk8kaWEA:9 a=QEXdDO2ut3YA:10
  a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyNiBTYWx0ZWRfX/EnAVZUeOzUt
- PqP+cNS2ArOTNioyNsNInbycRJv4H2VXMkmLkIpZFQIRh17adLyWxvsMDfRoKW76g3odoVX2Rm6
- 2y4Oxl+cERJymRCI3/ALDXiKm3x49TA=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyNiBTYWx0ZWRfX0WQ82e8mSYAN
+ bTuksp67SeOYQUnT4jftGsXq5GVTXBt58oz8bE/AmLOE4FyLcsms4OD4GjPMFwndaF52DdefyMo
+ ZNKqbwcMnKAJ1hrg+I/33Uaq9I13I+s=
 
-Update pvr_dev_query_gpu_info_get to check and handle the non zero
-padding field.
+Read complete drm_pvr_dev_query_gpu_info input struct for
+drm_pvr_dev_query IOCTL dev_query to allow validation of padding field.
 
 Fixes: f99f5f3ea7ef ("drm/imagination: Add GPU ID parsing and firmware loading")
 Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
 ---
- drivers/gpu/drm/imagination/pvr_drv.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/gpu/drm/imagination/pvr_drv.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/imagination/pvr_drv.c b/drivers/gpu/drm/imagination/pvr_drv.c
-index 2d522a8e46ad..566d5d373862 100644
---- a/drivers/gpu/drm/imagination/pvr_drv.c
-+++ b/drivers/gpu/drm/imagination/pvr_drv.c
-@@ -365,6 +365,12 @@ pvr_dev_query_gpu_info_get(struct pvr_device *pvr_dev,
- 		return 0;
- 	}
- 
-+	err = PVR_UOBJ_GET(gpu_info, args->size, args->pointer);
-+	if (err < 0)
-+		return err;
-+	if (gpu_info._padding_c)
-+		return -EINVAL;
-+
- 	gpu_info.gpu_id =
- 		pvr_gpu_id_to_packed_bvnc(&pvr_dev->gpu_id);
- 	gpu_info.num_phantoms = rogue_get_num_phantoms(pvr_dev);
+diff --git a/drivers/gpu/drm/imagination/pvr_drv.h b/drivers/gpu/drm/imagination/pvr_drv.h
+index 4e058a6fdd5c..d28301bf8a9d 100644
+--- a/drivers/gpu/drm/imagination/pvr_drv.h
++++ b/drivers/gpu/drm/imagination/pvr_drv.h
+@@ -61,7 +61,7 @@ int pvr_set_uobj_array(const struct drm_pvr_obj_array *out, u32 min_stride, u32
+ #define PVR_UOBJ_MIN_SIZE(_obj_name) _Generic(_obj_name \
+ 	PVR_UOBJ_DECL(struct drm_pvr_job, hwrt) \
+ 	PVR_UOBJ_DECL(struct drm_pvr_sync_op, value) \
+-	PVR_UOBJ_DECL(struct drm_pvr_dev_query_gpu_info, num_phantoms) \
++	PVR_UOBJ_DECL(struct drm_pvr_dev_query_gpu_info, _padding_c) \
+ 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_runtime_info, cdm_max_local_mem_size_regs) \
+ 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_quirks, _padding_c) \
+ 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_enhancements, _padding_c) \
 
 -- 
 2.43.0
