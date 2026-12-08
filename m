@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749292;
-	b=SVeYGY7ukYzXf8Ly8/MJX6YZ8n5kufpbJy90+nlbZ+ZALRyLG6jPty/2b3Y4wgAnL/xu
-	 1zcO2Vd9zcOh8xLae3b4KAssImz/lNJIpLrS4zpna12JQaAVf6rxlPGgfVX8sNzUFSg3Y
-	 r/zkYpIrP0eZmtyzptQI4n2PkQdrJakvbO13lgC/HxsAqPLeztbqT5RKARsEDYp61EXJT
-	 u+VwJNqUdX5slMtF8QYqc7lPoEYR64o2xSP4I+M0xwCjEApTYzmnZja1gh03ixNetBs83
-	 6p8+Auezr3D8ZPGfutVqHlFv4bLQxwfnbYCU7D4AQzd7rdH18R18Zi+UCG8YazfEsPw==
+	t=1796749297;
+	b=2fRhVRXDHEvdhoHVjuNO0xIWib1aOcAbNcHV2LATlC83I4V+7MRHOZISILipWBY8Io4Y
+	 Ztfi9z/OuOBHJTtq6IUDKT7cDdNwsD1yWERdOM8/fdhMWSOIxbaQEneS6GMDRx4VPzpL7
+	 eIeAMwebwy948ORGAjPUi5m7TXFyuWSNBlX1UgUYd6zDk9wumQF4cWWPYHLxImTTRXQdK
+	 lz4NyC/phTjlA7AAMHUIS5zAB4SKawEB6TongJubJQmScGWBWJvj32n6/vGZS62dmCQUt
+	 hKJXkKNJ5+CHL8WLn6rhcKubC83NQ6eR8RvxXMmONsUThr8/9mJk7enPFBdLbbHwpXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749297;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pDf1qKkY62bLsN/gaMSy08lqj7oXDjAYiK4MdiciK+c=;
-	b=CgfZYfCo+Y9sKENUYIAujb2ApG01pgPSwJduTsVF/5L9hgGoBaCFxP3V4JoojUte90GP
-	 R09jc+M0YR1x49dDrCa34VAomy0Jd4fg8XN9FvhJ/bemgLl5jVr8/6sKmqnH6eKhmA4er
-	 PyWb17xVlC+8lP/WEhKq+2t+Cx3JDvxWvP9VHpIlD0kkrOsUM+S2x8Oks2NNCoQn0ZwG3
-	 +W1yHuIfiyEE5XCFUPLg/6KxIJVcG6cl1awbjvAPO0PH5BQXcbLiUUbL1SLJ35iJdAPJK
-	 0PE+8uQNlL0KlKYvDvv+QrFo9hfWLVtHYd0LKcNt4ED9wqmV90tK/hsG1IFetaaL2ew==
+	bh=CXG6mJ3r8z2RCaZw6drN6LczJGc9iJOzGKhoax87fA8=;
+	b=YIiK6F/B/rjljq402rWysfxl6PXFgxVtr44xhgBuTnldyBauYFx1yB5GuuZJJa3hL6Q0
+	 w/jFc0nrLi0gykFiTyML3pBBJGihZJPOGJQk/Ni8aJMhavxeD9RNP6ELtuL9XVI/FqoiU
+	 DqsVWWsTV9+UP9pRAV4nF1oN/Hiq4/f/vplhb1HzH2KPFJqA+pGdtzyw3zVZqPNA5cGUS
+	 P9UHfZgseCcFwmyvODBtd9NlAwImKnLpLt4uxuDL3Y0NNRlH9WhoUm2dIfDbNW2v5wHOS
+	 C2ZOS8RMry/cm4arhCNosyw4DbEhF5uNROelaMTaK6Oa29yLXWDDedRXuLqS3Xb9j1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpREOaac;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ezau8qha;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346EE606A33B;
-	Tue,  8 Dec 2026 17:01:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F8B606A339;
+	Tue,  8 Dec 2026 17:01:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpREOaac
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57CB81F00936;
-	Tue,  8 Dec 2026 17:01:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ezau8qha
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 647F81F00A13;
+	Tue,  8 Dec 2026 17:01:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749292;
-	bh=pDf1qKkY62bLsN/gaMSy08lqj7oXDjAYiK4MdiciK+c=;
+	s=k20260515; t=1796749297;
+	bh=CXG6mJ3r8z2RCaZw6drN6LczJGc9iJOzGKhoax87fA8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EpREOaacR+GjaW0PhIYLPfW/qHWnFhF/7vMznNUQJL8Ow/B8cQSdY29hXIv7Yr3Y6
-	 +YavN8ooRlvTUCs0WzYkup1eQmUD5Q193YsM4UgaARbZYrY2B4fmHOQ9676dATzqVw
-	 7++55SovU0CfY/ZHa2H9M5QM5wc9tBkotz5cww0z4fLjL00D1niu7N4CVdod1aEHbP
-	 aPzUlKLhiJ4cwda0aU6gvIXU0EX9uy/VhE5B8AbWvLV+ZSBi4QU8K9h+AQOQRyd1R4
-	 sVjR6ZUzAQ2vV/4wXck6OC2ph6W11r4vc4mSBlN9Zto3y4M6fi0O1DJbs7frh9x+n4
-	 xeCmmXW2I5zGA==
+	b=Ezau8qhaqxxQHDvs9z420LJReiWg3SsWYONst2I0O16KjhjeDzG6la9nbd3Bq6JyG
+	 oI2QzRP+yoqlK8V0COPL6oQPSQQJ9y4/8vs/q4HhT56aEd828Eh9EP13Kho6pESHMw
+	 19/L0Wse9B3sziENMU7RC+NMWi4M9+DrojHgvK70meZVVUBRSIydfac9PFMRRv0MDP
+	 bJE0TE5xMDASd9dJgc9CS2uD3isZaX2AuUyEemF3Z6p5qos0DC3lq/v67hW4of1dvh
+	 cPndGcbkKtwoe616y7cMw5hXzILT75T5bDk+Z/RQdI70hV76wtOc8SxUIr4OezOUJr
+	 txy4XmZ36jI3g==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	gregkh@linuxfoundation.org,
-	linux-usb@vger.kernel.org,
-	Ibrahim Zain <zeroxjacks@gmail.com>
-Subject: Re: [PATCH 6.12.y] Backport request: de92fb3fc2bd20ac9ad267af4dfb075b8e792fbc ("usb: gadget: f_tcm: Track BOT command kref")
-Date: Tue,  8 Dec 2026 12:01:05 -0500
-Message-ID: <2026-12-08-1-daily-reply-0002@kernel.org>
+	linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin@kylinos.cn,
+	ntfs@lists.linux.dev,
+	Yue Yang <xkeyc@qq.com>
+Subject: Re: [PATCH 7.3.y] ntfs: don't let a fatal signal interrupt metadata reads
+Date: Tue,  8 Dec 2026 12:01:09 -0500
+Message-ID: <2026-12-08-1-daily-reply-0006@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179663633694.1167.1315164612529986188@gmail.com>
-References: <179663633694.1167.1315164612529986188@gmail.com>
+In-Reply-To: <tencent_0065434C62D14462BAC9C03174415B09810A@qq.com>
+References: <tencent_0065434C62D14462BAC9C03174415B09810A@qq.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,9 +64,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Please consider picking it up for linux-6.12.y and linux-6.6.y.
+> [ Yue Yang: 7.3.y has neither named streams nor ntfs_bitmap_check_used().
+>   Drop the ntfs_bitmap_check_used() hunk, and call
+>   ntfs_read_metadata_folio() unconditionally in ntfs_inode_attr_pread()
+>   and __ntfs_inode_non_resident_attr_pwrite(), whose 7.3.y callers only
+>   read metadata. ]
 
-Queued for 6.12, 6.6 and 6.1, thanks.
+The 7.3 queue has ntfs_bitmap_check_used() now: 8506a8031ebf ("ntfs: validate
+and reserve bad clusters at mount") was queued for 7.3 today, before this patch
+was sent. Without the bitmap.c hunk, ntfs_bitmap_check_used() still reads
+$Bitmap with the interruptible read_mapping_folio(), so killing a mount can
+still fail with the bogus $BadClus error the commit message says is fixed.
+
+Could you send a v2 against the current 7.3 queue that keeps upstream's
+bitmap.c hunk and updates the backport note? The rest of the patch is fine.
 
 -- 
 Thanks,
