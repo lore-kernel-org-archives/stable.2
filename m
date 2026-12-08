@@ -1,112 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796728080;
-	b=073xEbTB86RYfSlVNJ6YnTV2Hlzi17cNPq7hR0oWAdTedDDIFTegTiD8f+q+ERrCs/bV
-	 TD8wbAWUy8AWaBUZKBXTPABgduiISbRZ5VwnHf6PLY23Ps6Bgljg9dVuAN+sBx4CqVgGf
-	 kZ80pYxZxSfP7LnPyqjwP3wkWbz4+IvBeXMGGiyMYCkLFHeKH9nRLeTUapVrAtWLGLkCt
-	 JT8OZW6oEhJmqoq/k45x92aGfzpaw6dFM+EHVZA4ovNeYuxNucBEb7u8sAcYs6eEIEJJ8
-	 pbdYma+LOSqxWwFRdVGg/xT+AU4Zr9L7q+UzywkMrqtc4Iw0D8MRbNFJBUqQsS1wmbw==
+	t=1796728289;
+	b=rM7TaoSe8vVB4tw1MU6cecrPb14/PRLG4gyNThosH2jEp1Mw2cZ+rm6uvgIj1xisad5F
+	 AXzSjpoC1P8eC7OAq13bP4K7VYwQSBdIrSXq14KVSkoBHdcGDIdC1bEsLYLatIX4Vfx14
+	 QdigwLHKNgY4HGI8dtWD5dhiWCMjKWIWBP2i4pul3VQJCaGB7or2y1oMjGavw2FxZ1mrh
+	 K35OpZaIMBvL26BUAmOeak+T045vtY5I9gsZRZe2IQdKraT4xbvNhQ4HBMCzyBwwKYb/O
+	 i5bLruTvJkIC2mwqfVSubHVLroahqVIGYE3n6ftdaJTjM/KTh3Jl5EEaepvk1K36Z7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728080;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ZnyY8lBCij+hd5icaz+QXlJSaNzgPF/czIq7aK80th0=;
-	b=JnuiFCUzn/aCGbAl2wtoGqEM9bnjExPDhcwPq4SwDiHj1DnnJJyzbxbW1Wi1/Fs8ToMP
-	 voTsHizsVwJVoSeO0oqVM66DQwUOsgNa40fnnHVoTT0nrLfTYL8/7SF1VkDsjL8uEd3QD
-	 mE/0v102cl8F/BmVCT54gJlWCCBj9fjSo8s3iXBVyYoLKpgacL31p264yFweLn6cWsqUQ
-	 mQHh/lkqeMpea8DAjsnaBzKQd9WECEy4teLh+iTo+TWtW6LEe58h4D5WGkKFUJZGD2yjS
-	 AK0B8ZedVU2epnIhLLjyiBnolZQeLdTdxgJCTR6PSBIDy4znWJUENfOaCMV4rLX1iCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796728289;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dvCTnFRxYeQ4M7aqFl7c4joUfJ5XUyuIhyb9TdnEOQ4=;
+	b=LACU7bgYXs0jmnViGvodFCd00pE2r9hsdQ4nht5okrdrVi/HxgwXz8QZryb0klH1iOAs
+	 /MrGXIOaNB5FcPl4WIBY5FeA+zl+oDPvXlx8pd3C3yWwUqtKOOu4t4v+WHCgy4D3K1e3T
+	 9tPj/POALJV6RaQ4k95P5l/e1gWOXlj0c17bBq8dvcvf8IKzuPIG/UKR89jchFfJRx1EX
+	 YrSN5Zy/DONgCx9yatNoHnYS7I8NZNGPVt6G/hqeLWfYGqMPx0YnbHCsfWqx3+PT70rhq
+	 27MDR4VKQ9webviI8qXoec0HGEB8zgcfNOTFmS8ZdpdzeKjd+a7tuU8R0azDteEQ63w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mdRa1jxZ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N+8tpgHs;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQyy1sII;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D21606A334
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 11:08:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73D21606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB88D606A333;
+	Tue,  8 Dec 2026 11:11:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mdRa1jxZ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N+8tpgHs
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B87OQ7m1432557
-	for <stable@vger.kernel.org>; Tue, 8 Dec 2026 11:07:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ZnyY8lBCij+hd5icaz+QXlJSaNzgPF/czIq7aK80th0=; b=mdRa1jxZKUf3F0wl
-	raJ5707Sfbhg6pNcZOZoE7QA3LpKttBE1uy29ROQjVjTZ6tWNbuDGid8JK+pl+eQ
-	tPEglyz+bfHKrDSgR2D4xyrRVW/wkyg8/sVeByEd/+CQscrhGTMB6CbM/M+QaiKL
-	HXH0DsUTEMDjwtcgUNRXOoUzG88luwizGzaJZFsWen/5xDpGYqEpa2z460WiqxF/
-	EWGA6dAoTmqyMDNptqV8wusDz2R/OU//2pSaHZ4XBBE7AyzVIB3KFhlYZt6Xhsi6
-	VyM54VQ2DSosNugnuAENCmjD/mL4eeCm5SZk0SM3U6/eRqCb61zMtiUoc4lNOZLe
-	jNgWHA==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jedfp8sk8-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Tue, 08 Dec 2026 11:07:59 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-947a607ec40so435004685a.3
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 03:07:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796728078; x=1797332878; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZnyY8lBCij+hd5icaz+QXlJSaNzgPF/czIq7aK80th0=;
-        b=N+8tpgHsTIrCSV+Ii6iahYIcy0nue6efeu0jaYhW0tyxSo38ZlvZ5Md7d4THKP0OxO
-         FTYvgp31/kfSwNY3Q6R+8Iwll96uA5BQB7GQfwC40hDorJr9+EfGFQK/UDVvtP/GNuZl
-         st4kD25DmzPrVaM1INNT0/wILQkqiZSdsq9xqb+mg6OahmsrW5/braFi5fqNSSOlN/XN
-         +E+lMfHHSZo/Lqm9iIjIOPHV7oqHErWxSxEeygze1Mtp4iKXagrqL6Y20t8Sp+xnxaU3
-         u5ETJ/YmTg4VYOrOr2BSA0EXGwlkxsJY7MAgX5zpzN510du8W0IXs8lopa3cM5L4P6OJ
-         IccQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796728078; x=1797332878;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZnyY8lBCij+hd5icaz+QXlJSaNzgPF/czIq7aK80th0=;
-        b=N4Jye/OPakNZoFZVeRtrlzGhtgFG/s1ILl861aW+7dGMOAKjTin4Xdq3WfOTNYx/RP
-         c/mhE55ADE+wZhyMsukTKUXrUVXqU16E81r+KzYLnsF+GhzJ/OhFCHumBmSTEQrx5TdV
-         7DDoYJlR1NbPZTPhUDJk2HAB7iBkJvuXyK9Lw2Zm4yhu9qNEhNeSxvLAjEL16vRBacRE
-         ar1MbwdP2kJuEau2H2D9sCGuGBM0tarfRemvTV5SLsk6nsCwEPo64kkYjdZjobaoSrwI
-         sb6cG1jWERK4UzK5sPY9m01TZHVl1nRysgtCihhY7gKnVB7tdQHu06EAa7/Ed9Jwcipn
-         curg==
-X-Forwarded-Encrypted: i=1; AL+hErGL90svfMmS3/Nrzgq0PcZBgaOZqHszKb1LYoL4yv/sRtOyqXMJmOcmylmsltsoFQENWpTifxI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z83pLTEYueF3ir0SfKUz13mi3fmErLPWEtMINNagbAN2NxMvAl+
-	YAOQBt5n4vVLzZ+l014h8AWAuD0s+lsedIMUvxbPNSyEOISFp3+loArOOZYNJEfNa+1tutIqA8D
-	BsEEzRK6BvlMFoIhLFzMbJM5PiHxQxyC2SUKS2gXcYUZZqfuY7VGVS5bhpCM=
-X-Gm-Gg: AZFdTZezahuvJGvWbm/BfgYQCWr0VzWHDSsXLm7wAmj9qKnB7S75bqSLRUu50uBb60Q
-	Sbluut60KNZc7Ds/D8gWxKr0GbKQdXKBoG4jD/HfsKeaZ+bG5mQlu5JTsI4ngsEYgkfcc7HrX/E
-	oaWZTRgEPPll3OpbGBSycKsOa16xg4B0lJtx4GuqPhPFg+VU+cEa+c6K6ngj0ZkU9oFWay7zu4R
-	xzBGZgm8ZIAIr/xtqXxI1pwG/YBG/quGeYknW1Un5eBdlG58n1wuqDD6PlQu9gbJ9iF8ldAFQsk
-	sZppwEJHdoLBr3QfduKiCplNTflH5xE3iLKT7aY6VzvTtkr6LOZblhFi4aWStMhVU+roiX19OaD
-	0CGYlMGeyH4+FT3fQhd1FF/sEZfdHUhFaF146mrGkomrTdwdbR26rUH3n06M02N2gmFNnpa7Y3j
-	E8wZnTblED3BHBFl2/r1n1fYqEZJYu2/+LvGNN
-X-Received: by 2002:a05:620a:46a0:b0:93f:232f:658c with SMTP id af79cd13be357-94a82dfe63fmr2121566285a.71.1796728078390;
-        Tue, 08 Dec 2026 03:07:58 -0800 (PST)
-X-Received: by 2002:a05:620a:46a0:b0:93f:232f:658c with SMTP id af79cd13be357-94a82dfe63fmr2121560685a.71.1796728077724;
-        Tue, 08 Dec 2026 03:07:57 -0800 (PST)
-Received: from yongmou2.ap.qualcomm.com (Global_NAT1_IAD_FW.qualcomm.com. [129.46.232.65])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f47c80esm1157761685a.12.2026.12.08.03.07.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 03:07:57 -0800 (PST)
-From: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-Date: Tue, 08 Dec 2026 19:05:50 +0800
-Subject: [PATCH v10 26/31] drm/msm/dp: wake threaded handler for HPD IRQs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQyy1sII
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2F721F0092B;
+	Tue,  8 Dec 2026 11:11:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796728289;
+	bh=dvCTnFRxYeQ4M7aqFl7c4joUfJ5XUyuIhyb9TdnEOQ4=;
+	h=From:To:Cc:Subject:Date;
+	b=nQyy1sIIOfrgZ0hnbpqtPMo3uOHC4z3nKqCh7XMPmHCfyP4ami8bPF89sdDl62jfV
+	 IlanOxI4k4+960UPMEH0bf7n42VN0h1oTi6DJmMwPc9QlG5k6mAkD3sF5881DgYIrk
+	 mwkgBj0Ng+ZSN8Y1G7cQsARgESJJv679MOgTfU7x2vAr4A2p1mIU8UJOjPf5STbJYC
+	 tRjVc7zR7YKuYru5Liws9f7VpZWfou2escsdVLVu/4aFhqQuvMRKwAn8C1gfHobNr6
+	 JLGjMQDyK39iytHqVdXOwqy6jOTePDOxkpth3pzaAZoYJomZqBlQZeAEyzlDaRPuXD
+	 5KnaZoAbco2Kw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Cen Zhang <zzzccc427@gmail.com>,
+	Uros Bizjak <uros@kss-loka.si>,
+	Rob Hooft <hooft@chem.ruu.nl>,
+	linux-sound@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ALSA: opl3: Synchronise patch table updates with voice_lock
+Date: Tue,  8 Dec 2026 11:10:34 +0000
+Message-ID: <20261208111125.2771875-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,131 +62,205 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-msm-dp-mst-v10-26-22c4606f51ac@oss.qualcomm.com>
-References: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
-In-Reply-To: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Jessica Zhang <jesszhan0024@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        Yongxing Mou <yongxing.mou@oss.qualcomm.com>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796727933; l=3017;
- i=yongxing.mou@oss.qualcomm.com; s=20250910; h=from:subject:message-id;
- bh=sLCxGoYqZb34RUEawl6jSxw21azMQB54W5uuYkrgzk4=;
- b=sUhmBRDObFvEjACoFgajG52i9BiYFyWPUXfow7gkSQQn5x3pnJgUlXxIoAIfJeetyQF12aw3K
- b64el71YE4hAtbzefB2zusByeJ9wiy7wGplJ8CpyOjJS4kBmHy+oTq5
-X-Developer-Key: i=yongxing.mou@oss.qualcomm.com; a=ed25519;
- pk=rAy5J1eP+V7OXqH5FJ7ngMCtUrnHhut30ZTldOj52UM=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNyBTYWx0ZWRfX8PsXYs2p9VIf
- jpo54rjYd8NYBkOzaa+dc9MVOZiZmLGqbfBiGEIk2VrQ49nuKd49uCdkShGEzECdIFbZdMyiUh4
- bJq4zOeBt/J2xc/Nclz0pjhZZaDWL8g=
-X-Proofpoint-GUID: usd8dy_DobMuSkBQIjb1fkiB3r-f3k40
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNyBTYWx0ZWRfXwR1Q4pcz9ryG
- pzxZx92FOhEYqZoIhRY5BDbZrTgtTYtcH2fz6tLz/dd4lQQR+z+vk5OFr1EP/Ivre0DyKtnepF4
- 87QMWRIviSHRZEAcQZrCYtGiPdksyQB634lXtcjiVN/gbul7r2vILqzVucg1//kfo9uKzbZvf4Y
- 4AIQf1VTFPH0HAzolyD85tCtZrmNr0/BOiOkUhbUsMfa6psnAxXhmILfgsjDlSGEpoKAlPQNcX0
- cQHbp53CJLPes8e7A42DL8JB/ri/zvhtF4KDgpv6nlQLGj1HLSJ0IzrwYMNtBd1bJen6Kqq9m10
- gZkxSzoBaKiH/P9mQ6SDVXxq2ncndt2HkrNZdixGEvkNyjhe2PryAHaLfuJamG1KaW7nwuvW6mX
- OwIjZLl1bYwCvpl84kEhAOKD9GtJZwZWq7c1fanhdtsao89xmiZDt9LCYEEkWW7C1gQmGOwGka7
- oP1DEeBbHe6QqQtQI6A==
-X-Proofpoint-ORIG-GUID: usd8dy_DobMuSkBQIjb1fkiB3r-f3k40
-X-Authority-Analysis: v=2.4 cv=CLG/zhrD c=1 sm=1 tr=0 ts=6b17e50f cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=rr3H4PImTD0NAioKu5AA:9 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 lowpriorityscore=0 bulkscore=0 adultscore=0 suspectscore=0
- impostorscore=0 spamscore=0 malwarescore=0 priorityscore=1501 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080037
+Content-Transfer-Encoding: 8bit
 
-The primary IRQ handler latches HPD status for the threaded handler
-before servicing DP controller interrupts.
+snd_opl3_clear_patches() and snd_opl3_load_patch() mutate and free
+entries in opl3->patch_table without locking, racing with each other
+and with snd_opl3_note_on() (which holds opl3->voice_lock) to cause
+use-after-free and double-free.
 
-When an HPD interrupt was pending, the handler set its return value to
-IRQ_WAKE_THREAD and then ORed it with msm_dp_ctrl_isr()'s return value.
-If the controller ISR returned IRQ_HANDLED, the primary handler returned
-IRQ_HANDLED | IRQ_WAKE_THREAD instead.
+Initialise opl3->voice_lock in snd_opl3_new() so it is ready before any
+hwdep ioctl or write arrives, pre-allocate new_patch before acquiring
+opl3->voice_lock in snd_opl3_load_patch(), simplify
+snd_opl3_find_patch() to a lookup-only helper that requires
+opl3->voice_lock, and detach opl3->patch_table under opl3->voice_lock
+in snd_opl3_clear_patches() before freeing the entries outside the
+lock.
 
-The IRQ core wakes an action's thread only when its primary handler
-returns IRQ_WAKE_THREAD exactly. In that case, the HPD status was latched
-for the threaded handler, but the handler itself was not woken.
-
-Return IRQ_WAKE_THREAD directly whenever an unmasked HPD interrupt is
-pending, after servicing controller interrupts in hardirq context, while
-retaining the existing IRQ_HANDLED fallback for non-HPD interrupts.
-
-Also report STATUS2 interrupts as handled. msm_dp_ctrl_get_interrupt()
-acknowledges every pending STATUS2 source, including sources that need no
-additional action, so they must not be reported as IRQ_NONE.
-
-Fixes: 5043357e75ba ("drm/msm/dp: rework HPD handling")
-Cc: stable@vger.kernel.org # v7.2+
-Signed-off-by: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
+Fixes: 224a033252bb ("[ALSA] opl3 - Use hwdep for patch loading")
+Closes: https://sashiko.dev/#/bug/linux-1685fe73-aa88-46fa-82a5-597daef0fdf2
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/gpu/drm/msm/dp/dp_ctrl.c    | 3 +++
- drivers/gpu/drm/msm/dp/dp_display.c | 7 ++++---
- 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp_ctrl.c
-index e301e54e86c4..1989000592e1 100644
---- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
-+++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
-@@ -3021,6 +3021,9 @@ irqreturn_t msm_dp_ctrl_isr(struct msm_dp_ctrl *msm_dp_ctrl,
+v1 => v2:
+ - Resubmit as a standalone patch per Takashi Iwai (other 8 patches applied to sound/for-next)
+ - Drop the create_patch parameter and simplify snd_opl3_find_patch() to a lookup-only helper requiring opl3->voice_lock
+ - Pre-allocate new_patch outside opl3->voice_lock in snd_opl3_load_patch()
+ - Initialise opl3->voice_lock in snd_opl3_new() before snd_device_new()
+
+ include/sound/opl3.h            |  4 +--
+ sound/drivers/opl3/opl3_lib.c   |  3 ++
+ sound/drivers/opl3/opl3_midi.c  |  2 +-
+ sound/drivers/opl3/opl3_seq.c   |  2 --
+ sound/drivers/opl3/opl3_synth.c | 58 ++++++++++++++++++++-------------
+ 5 files changed, 42 insertions(+), 27 deletions(-)
+
+diff --git a/include/sound/opl3.h b/include/sound/opl3.h
+index 052395a2f876..637b869108dd 100644
+--- a/include/sound/opl3.h
++++ b/include/sound/opl3.h
+@@ -364,8 +364,8 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
+ 			const char *name,
+ 			const unsigned char *ext,
+ 			const unsigned char *data);
+-struct fm_patch *snd_opl3_find_patch(struct snd_opl3 *opl3, int prog, int bank,
+-				     int create_patch);
++struct fm_patch *snd_opl3_find_patch(struct snd_opl3 *opl3, int prog, int bank)
++	__must_hold(&opl3->voice_lock);
+ void snd_opl3_clear_patches(struct snd_opl3 *opl3);
+ #else
+ #define snd_opl3_write	NULL
+diff --git a/sound/drivers/opl3/opl3_lib.c b/sound/drivers/opl3/opl3_lib.c
+index ea9b258b1e4b..977d3918307a 100644
+--- a/sound/drivers/opl3/opl3_lib.c
++++ b/sound/drivers/opl3/opl3_lib.c
+@@ -332,6 +332,9 @@ int snd_opl3_new(struct snd_card *card,
+ 	opl3->hardware = hardware;
+ 	spin_lock_init(&opl3->reg_lock);
+ 	spin_lock_init(&opl3->timer_lock);
++#if IS_ENABLED(CONFIG_SND_SEQUENCER)
++	spin_lock_init(&opl3->voice_lock);
++#endif
+ 
+ 	err = snd_device_new(card, SNDRV_DEV_CODEC, opl3, &ops);
+ 	if (err < 0) {
+diff --git a/sound/drivers/opl3/opl3_midi.c b/sound/drivers/opl3/opl3_midi.c
+index de611214cdac..c51d9b9991bd 100644
+--- a/sound/drivers/opl3/opl3_midi.c
++++ b/sound/drivers/opl3/opl3_midi.c
+@@ -340,7 +340,7 @@ void snd_opl3_note_on(void *p, int note, int vel, struct snd_midi_channel *chan)
  	}
  
- 	isr = msm_dp_ctrl_get_interrupt(ctrl);
-+	/* All status2 sources are ACKed by msm_dp_ctrl_get_interrupt(). */
-+	if (isr & DP_INTERRUPT_STATUS2)
-+		ret = IRQ_HANDLED;
+  __extra_prg:
+-	patch = snd_opl3_find_patch(opl3, prg, bank, 0);
++	patch = snd_opl3_find_patch(opl3, prg, bank);
+ 	if (!patch)
+ 		return;
  
- 	if (isr & DP_CTRL_INTR_READY_FOR_VIDEO) {
- 		drm_dbg_dp(ctrl->drm_dev, "dp_video_ready\n");
-diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index cb37ad968435..ab6f4ed239c8 100644
---- a/drivers/gpu/drm/msm/dp/dp_display.c
-+++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -1095,23 +1095,24 @@ static irqreturn_t msm_dp_display_irq_handler(int irq, void *dev_id)
- 	u32 hpd_isr_status;
- 	unsigned long flags;
- 	irqreturn_t ret = IRQ_HANDLED;
-+	bool hpd_irq_pending;
+diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
+index 1004a7df1b8c..85fdd8736c64 100644
+--- a/sound/drivers/opl3/opl3_seq.c
++++ b/sound/drivers/opl3/opl3_seq.c
+@@ -213,8 +213,6 @@ static int snd_opl3_seq_probe(struct snd_seq_device *dev)
+ 	if (opl3 == NULL)
+ 		return -EINVAL;
  
- 	hpd_isr_status = msm_dp_aux_get_hpd_intr_status(dp->aux);
-+	hpd_irq_pending = hpd_isr_status & DP_DP_HPD_INT_MASK;
+-	spin_lock_init(&opl3->voice_lock);
+-
+ 	/* Initialize the timer before an attached port can receive events. */
+ 	timer_setup(&opl3->tlist, snd_opl3_timer_func, 0);
+ 	spin_lock_init(&opl3->sys_timer_lock);
+diff --git a/sound/drivers/opl3/opl3_synth.c b/sound/drivers/opl3/opl3_synth.c
+index 47a2486be46d..67beb4e1a807 100644
+--- a/sound/drivers/opl3/opl3_synth.c
++++ b/sound/drivers/opl3/opl3_synth.c
+@@ -5,6 +5,7 @@
+  *  Routines for OPL2/OPL3/OPL4 control
+  */
  
--	if (hpd_isr_status & 0x0F) {
-+	if (hpd_irq_pending) {
- 		drm_dbg_dp(dp->drm_dev, "type=%d isr=0x%x\n",
- 			dp->msm_dp_display.connector_type, hpd_isr_status);
++#include <linux/cleanup.h>
+ #include <linux/slab.h>
+ #include <linux/export.h>
+ #include <linux/nospec.h>
+@@ -242,13 +243,28 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
+ 			const unsigned char *ext,
+ 			const unsigned char *data)
+ {
+-	struct fm_patch *patch;
++	struct fm_patch *new_patch, *patch;
+ 	int i;
  
- 		spin_lock_irqsave(&dp->irq_thread_lock, flags);
- 		dp->hpd_isr_status |= hpd_isr_status;
--		ret = IRQ_WAKE_THREAD;
- 		spin_unlock_irqrestore(&dp->irq_thread_lock, flags);
+-	patch = snd_opl3_find_patch(opl3, prog, bank, 1);
+-	if (!patch)
++	new_patch = kzalloc_obj(*new_patch);
++	if (!new_patch)
+ 		return -ENOMEM;
+ 
++	guard(spinlock_irqsave)(&opl3->voice_lock);
++
++	patch = snd_opl3_find_patch(opl3, prog, bank);
++	if (patch) {
++		kfree(new_patch);
++	} else {
++		unsigned int key = (prog + bank) % OPL3_PATCH_HASH_SIZE;
++
++		new_patch->prog = prog;
++		new_patch->bank = bank;
++		new_patch->next = opl3->patch_table[key];
++		opl3->patch_table[key] = new_patch;
++		patch = new_patch;
++	}
++
+ 	patch->type = type;
+ 
+ 	for (i = 0; i < 2; i++) {
+@@ -295,32 +311,24 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
+ EXPORT_SYMBOL(snd_opl3_load_patch);
+ 
+ /*
+- * find a patch with the given program and bank numbers, returns its pointer
+- * if no matching patch is found and create_patch is set, it creates a
+- * new patch object.
++ * Find a patch with the given program and bank numbers, returning its
++ * pointer or NULL if no matching patch is found.
+  */
+-struct fm_patch *snd_opl3_find_patch(struct snd_opl3 *opl3, int prog, int bank,
+-				     int create_patch)
++struct fm_patch *snd_opl3_find_patch(struct snd_opl3 *opl3, int prog, int bank)
++	__must_hold(&opl3->voice_lock)
+ {
+ 	/* pretty dumb hash key */
+ 	unsigned int key = (prog + bank) % OPL3_PATCH_HASH_SIZE;
+ 	struct fm_patch *patch;
+ 
++	lockdep_assert_held(&opl3->voice_lock);
++
+ 	for (patch = opl3->patch_table[key]; patch; patch = patch->next) {
+ 		if (patch->prog == prog && patch->bank == bank)
+ 			return patch;
  	}
+-	if (!create_patch)
+-		return NULL;
  
- 	/* DP controller isr */
- 	ret |= msm_dp_ctrl_isr(dp->ctrl, dp->panel);
- 
--	return ret;
-+	return hpd_irq_pending ? IRQ_WAKE_THREAD : ret;
+-	patch = kzalloc_obj(*patch);
+-	if (!patch)
+-		return NULL;
+-	patch->prog = prog;
+-	patch->bank = bank;
+-	patch->next = opl3->patch_table[key];
+-	opl3->patch_table[key] = patch;
+-	return patch;
++	return NULL;
  }
+ EXPORT_SYMBOL(snd_opl3_find_patch);
  
- static irqreturn_t msm_dp_display_irq_thread(int irq, void *dev_id)
-
+@@ -329,15 +337,21 @@ EXPORT_SYMBOL(snd_opl3_find_patch);
+  */
+ void snd_opl3_clear_patches(struct snd_opl3 *opl3)
+ {
+-	int i;
+-	for (i = 0; i <  OPL3_PATCH_HASH_SIZE; i++) {
++	struct fm_patch *patches[OPL3_PATCH_HASH_SIZE];
++
++	scoped_guard(spinlock_irqsave, &opl3->voice_lock) {
++		memcpy(patches, opl3->patch_table, sizeof(patches));
++		memset(opl3->patch_table, 0, sizeof(opl3->patch_table));
++	}
++
++	for (int i = 0; i < OPL3_PATCH_HASH_SIZE; i++) {
+ 		struct fm_patch *patch, *next;
+-		for (patch = opl3->patch_table[i]; patch; patch = next) {
++
++		for (patch = patches[i]; patch; patch = next) {
+ 			next = patch->next;
+ 			kfree(patch);
+ 		}
+ 	}
+-	memset(opl3->patch_table, 0, sizeof(opl3->patch_table));
+ }
+ #endif /* OPL3_SUPPORT_SYNTH */
+ 
 -- 
-2.43.0
+2.56.1.987.g2ec0ab4260-goog
 
