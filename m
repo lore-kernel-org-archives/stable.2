@@ -1,96 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.64
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796731572;
-	b=2MCawpteVaAanmST55tOmAx+8P5gAqjTtmgwlwzg/gQ0zkW5inHkrR3+wPmfliF/ZxUw
-	 cRH49y7daxMgL/fov+Srwjd35hMUVwNAQaXsli4s1II1QFZUbu2enIlL1NOBMDWsrIgh2
-	 s3A8cxMufi+vGWEJQP+RsCgv6bznju0wBNB2b1ax5IDRhXj+FyG8nx+fAAPvwwJLpDEDk
-	 Ek3/jD1pqnH/xDVUAQ/W5yJctru0tmvK7SV+dLl1hfzpqp6SJOGGOCImhiawbjg+2XY1u
-	 4jtQ/q4STGXAGr4xt+W3MSOMmmbjtq9vCbvfjxXyvmlw1OfL4jlvQMPfLFHN+FFqxRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731572;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=n3CALKJY9nZFVIk6HZdeKV3dzObEBOqBS3I6QZ0MSkg=;
-	b=NqOCtlCbzGD1tw/dYv1uLeRJYvywnFMudnO+xtYdSzJzrkLxXroJlAl8FlEG2tLpGaUJ
-	 FNRzHteBd5ULcECxunEn6zhYhxJPWmICK79nli6etMwZsPDIYMIDzPES+Sn87Sv5pu+x2
-	 wI5uz6BeqVu0cX5Xzye3awVyB4B70PWjS8ByZaFvVL8XRtzyBDPUvVTzjDwB+7tWbzN3a
-	 nBRLIGv0pQeeu5JJbMaesUJYzmIlkh2gPfXgkvSEP8KGR/GenDU2YZ+JnN/4rboylpul6
-	 vnlsbatd/JrAdvZ3IJWllqGLUhUaocFGX5JEqajMTsatgxKKDDK+WRqTC4G77EZiPug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qvmSk2uw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.64
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012064.outbound.protection.outlook.com [40.107.200.64])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796731744;
+	b=x1bZuxcCBdwGrI10JU+PUjC9OAfKBSg4Rvq93wDeT8E7B3AqvW77mFgSVIlHdo+Cd1QJ
+	 rrCZhncm/Gtst+A0iJIpUvPO8gAhwHcMPaCyQNl6rRxK5B+zH6k0UasU4y+j1WDKyHDhI
+	 dmqT7u06vufDdTkIhydRirrxVyVzDAt4tKpzTjV/+CV7Cup8g+ITPhqXH9p7t3tSgISYM
+	 xzeJjcjv/gz1LZ2b39vIfjDaOliiGERVvEB6vOVOSUsNzgo99uMcxS4Sv9ZT1U+2CFR83
+	 qSw2/SwR6UGaWhFHk5vu8JP9i2QY4xdct0lXmefWF3zauC9uOkElhBBgymgvIoFpypQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731744;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=img8ykixotTjV3CDql5p5Vokbu0l5FQ7amNTmboKVy4=;
+	b=kCtVVSUuY232u+YRa7qxT3tAA9wfeVBKvuyNsJ3CBKchrwaiHRtL9sCibzfmT+OsEk1y
+	 WSPA8gJalvaLZAVkprYCthxyRAsbhbfagtQB9yvZYqxm9Bo0OA2O45NX41YqOlIWeywq2
+	 vK1/CjBHalmxWGxk3RDMTuugSIKxhbB8cMHH96oj+ni8yktSBULp9Pjlbo7m8KByQdhju
+	 WOZATmbGHq9OPQEYtkgZ4/p4SxJZxhU85wvkpP0Qin8tXCpPBqKxshlfaTWUbelyaW+3k
+	 V/hTwsaSW/rlXha/uvXxwRgIliCntoEGhKB8O35iXyCyw2ER2HKpbrO8JUeA+9eO+pw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XbQ9Mr/J";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D53606A31D;
-	Tue,  8 Dec 2026 12:06:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99D53606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8643C606A691;
+	Tue,  8 Dec 2026 12:09:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qvmSk2uw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ho0a/8O2B1I0KnkaXhSNIhLhotsBdjqA4QY5lkQTA0oEGd8XfES6j3z5+x/ZBkeISjtAOVP2BJA72wVDfiNHwyskLJ3APMmrGoDUeHNSnhPfhYOjfQQal+4xorxc8frqny4v9wYeu2E4oYro7x7RLFR2Y6oah1WX29HDugXfbo+0IGO5EVwr8myqBdzfp6TEA/BW3uMH9gZN4Xv8ZAKA9LyfI9FBSw/OL84EhLE42qBazEMTFCDRfilNpbH3WPKFD7hFKlrOacOAKj+VfJ+l64X5P5pjgUz+5RojJbYhfWRAhwtUuSGo1TmwSNOOShlRg3cdq3h4kNDeI5RvGb3W9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=n3CALKJY9nZFVIk6HZdeKV3dzObEBOqBS3I6QZ0MSkg=;
- b=k/o0td1OUODPhYNjYvLiw2D0bHd5f2HW3wZs1LTF76vRAEcvvz0QXGJ5nspQuM+IxycRo2HhL3s5/nxGaTRn4CBL173ZJCUqCU5Egx2CA+BiGE8GJ7YtNf/Dys5huaum27dj39qWFJt5PmN+TVlV9xEuo54muNz78g1gaBHjStvBiIpBNvZRsB9BIKkJwUIEESI5n2NDwtQYn7KyBo0EvR40CxQW2RxpFl5eH+q6h7yeL1hAZ3jTFjOObUAQXzB3R8XoZPoFR7BEyTfpJX5hFYgMn1QCad/JZPoeUo1R5txBIGGoFY8K20Gd0GcoIkeNwcWIGYgB1xcpTdQZeXKndg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=n3CALKJY9nZFVIk6HZdeKV3dzObEBOqBS3I6QZ0MSkg=;
- b=qvmSk2uwX8Njn1EPzAT3Mpg0am9XpU/emjGryOM3QwQK6uVeWyHJxW8Hf76BgXuxPZPwCe0zupxVwTuViMHqdwGNIQKavua39mu94YT2sMillDWxYRVmvZECUyPQ/Qqlqz1cbf4JBQwCcAAcZX4P5x+Vr3RYB0r6/F7nKks/+MM=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DM6PR12MB4283.namprd12.prod.outlook.com (2603:10b6:5:211::21)
- by MN2PR12MB4063.namprd12.prod.outlook.com (2603:10b6:208:1dc::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 12:06:08 +0000
-Received: from DM6PR12MB4283.namprd12.prod.outlook.com
- ([fe80::9eab:812b:ad20:6087]) by DM6PR12MB4283.namprd12.prod.outlook.com
- ([fe80::9eab:812b:ad20:6087%6]) with mapi id 15.21.0688.011; Tue, 8 Dec 2026
- 12:06:07 +0000
-Message-ID: <edf7d6ae-3e1a-4995-8cdf-a87b18f86de7@amd.com>
-Date: Tue, 8 Dec 2026 12:06:04 +0000
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] sfc: clear efx->xdp_tx_queues after freeing in
- efx_remove_channels()
-To: Yuansheng Yang <0xbeac@gmail.com>, Andy Moreton <andy.moreton@amd.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Edward Cree <ecree.xilinx@gmail.com>, netdev@vger.kernel.org,
- linux-net-drivers@amd.com, stable@vger.kernel.org
-References: <20261208095227.288494-1-0xbeac@gmail.com>
-Content-Language: en-GB
-From: "Austin, Alex (DCCG)" <alex.austin@amd.com>
-In-Reply-To: <20261208095227.288494-1-0xbeac@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: LO4P265CA0003.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:2ad::6) To DM6PR12MB4283.namprd12.prod.outlook.com
- (2603:10b6:5:211::21)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbQ9Mr/J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D77451F0092B;
+	Tue,  8 Dec 2026 12:09:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796731744;
+	bh=img8ykixotTjV3CDql5p5Vokbu0l5FQ7amNTmboKVy4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XbQ9Mr/JBcX+CA0wf6pW9sZ4k20maTOdKfTGm54qpJnhje4fLMb2wTcAI4X7GVLT0
+	 Noh5nh8QjpEGDHI0swU0HusgxQSF7aU9HAkkdDapzGtVyBD9Iy8yJFJXntBl45ab4y
+	 IsJcjp3kPM9Z41GCNnhtdXULD3gqWakY9iVbAIdqXEG5WbGfe2md2n+nx4QUjCdCrz
+	 6WI8gKTVTySlVatbxLTVv8DKz1ElwsrcKgMhYR3ZfSauw5Fyeqw8Fn+JDKnkJysPKu
+	 CAtZoPcyeUPuNrnMiE3tIXconjwebhx8P9MHW4bvX81oY/nBQARVFCdo9jeUKe9tU7
+	 utW8d+Cyby/lA==
+Date: Tue, 8 Dec 2026 13:08:59 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+Cc: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Linus Torvalds <torvalds@linux-foundation.org>, stable@vger.kernel.org, 
+	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Lee Seong Hyeon <ihopenre@gmail.com>, 
+	Oleg Nesterov <oleg@redhat.com>, linux-kernel@vger.kernel.org, Jann Horn <jannh@google.com>
+Subject: Re: [PATCH v2 1/4] landlock: don't sleep uninterruptibly in the
+ TSYNC task work
+Message-ID: <20261208-baurecht-gentherapie-atheismus-b1946a816e90@brauner>
+References: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
+ <20261207-work-landlock-tsync-v2-1-c81abb696388@kernel.org>
+ <20261207.poc0IaL1Johp@digikod.net>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,136 +62,121 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM6PR12MB4283:EE_|MN2PR12MB4063:EE_
-X-MS-Office365-Filtering-Correlation-Id: 900eb1a1-8d88-45bd-172b-08df5523a41e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|18002099003|22082099003|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021135927099003|261021121427099003|261022075727099003|261102123227099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	iwPDUO3Ziy0Z0omNIawcqjsvNLxYzOf1bjB70InRaYVNX9IQQmhWyXNvHHdHf/6vvuQXJy76nmB+OqCPEKewWVfiZUJ0y3d7WZZQr1YeI5ZyGQb1ItHaE6FtGPyc0mNpgiZzQJtW/RgU7s3B2wqc8uOjqjxjQPMMoAox3Vhs4MuYf7lGGN0NeOfAcJjs0KvR+oVy9QAsFO5wqSdGDHWzGGfv9vHYxoma6NrVhD6io6ZS6Ckp+MyROERRp4WkrzkiIz0hbl5qL9P2/28oou/XbCkiDaMZAl33zatBPvx45d/0AKxCdARCSlp+YImEHxki25Pt36GWI6/I8giq4dLdz9bFssMfSb8JKViiDEBl3uLWlw7iEDWcTuWlaAMACHzJ6STAPSk0DpSAj/MQ5g8q2ooNsJZ6ubUjemR9tXtuITny9bMLY5Zk6BQa0CuUAJGsasdlLe1NQY0VTm1ri1IwPwvh5vTIzyQ3+0ZG39MoalQ9Re2Ce5WAMRJjlmebDfjTZpOlSot1u5hhUnDbmZFzQe0L3pW49nhaQ5rbkGkE8JnpqOK4K4ncIE6OipZR5z3LiwnXNI9X/nht4q2MG4iEPDPK+97o1emcRb8GmjVvEzRrQ2uHaY86OOYol09Uj7pfoyV/TmRLfKjGRgnAG+0dVCZxyx+qK/mzciZ1Wcdv2XE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM6PR12MB4283.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021135927099003)(261021121427099003)(261022075727099003)(261102123227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MlVtenpOMHVJVUduSUs5bmxVNjlwWXZ2YklBYnBRdVg4WWVremM0emY4RW1R?=
- =?utf-8?B?SmpyMjZpRGV0b0dweWxFTmJnTzVtWnZYcVBCb0VjUHNLTnQwVitpNU5PK09p?=
- =?utf-8?B?UFprdG1oRk1HOHlBS1IydzIvNWRiSGk5bER3ak1CYmU5QlZYcmJZenZNV0JM?=
- =?utf-8?B?OFRORFNlWkdQZ3Z6ZG45ZUJ3Y053L0lNUXp3TUdpQVYvNFFMQ2VQUHRHQzBC?=
- =?utf-8?B?dTV5ZnQxK0xtOWN0YjE1NWowMlVPcWRaNURIRWdNQkhHMGQzK2xBV3hMaVRH?=
- =?utf-8?B?UG9hek9weW5NdFNOcUR3c2l6SjdUMFdHTTdybkNwUnZHYW1ZVmdJNlJwS3Ri?=
- =?utf-8?B?R08yUHhvdnY5eE4xM1o2UjJSMUpWT3FiRTVhSjZXMWh6bUM3Tk1oaTZ3OXFG?=
- =?utf-8?B?S24xNk0zZk9mbjJIVDh1eTA2V2pWeE9odmdscXFueW50cjN2K2JWMVloOHlu?=
- =?utf-8?B?MmlUWVR0U2puNEE5R2txQy8rMzVmTEwzWko4NWlhRW9QbEhpQzhwc0NQNHM5?=
- =?utf-8?B?cVBlSnFldGZlbHhqVXVzVWpFeGRQSzZqYW9UblFENlVXeUgzbVRkWW04SmYy?=
- =?utf-8?B?M0dOYVgrMzlQdGFyMTBUY2l6VkJBTVVZaTEzcmRVZkNrc1o0ZmxkSUJhZmw3?=
- =?utf-8?B?MEhTU1l6TEpaOTJJUTRxTHJzRjBTR1dyZVNMdmxSNW00aDB1SVM2Q3huNDls?=
- =?utf-8?B?aDI0UW1OMHFFY0kyeHIzZWJKQzVPK2ZUWlhaZWFNZTRVa2dYSVYzUlpLTmUz?=
- =?utf-8?B?YkM5dGlCeHoxeS9QT05rSU85QklYbjkzbGozNWpGZEl0UitDRG8vTzJXMTFP?=
- =?utf-8?B?dktva1BCLzAxSVZBOUZiNVF5M3B5MW5Hdlg2cUg5UW1qTzVWdzhtZ3hyUXdh?=
- =?utf-8?B?RDlqSC90dEVGd0s4d1dyRlFBRnlyZlloYWdvSzZ2b0FzNUlyZk95SW1Fby9G?=
- =?utf-8?B?TGVBc2hkbndCSnZnRHdYUUFPYTRMdFZEOE1zUXliWUd1OWw4Ym5vc3kzVWRl?=
- =?utf-8?B?ekJIaG03RkhIK3BCYjFDVEtvdmtDcWlnUmlVR0pLaHdoWDh2RWVkR0xnTUJW?=
- =?utf-8?B?Qk11UDltSXJMdXFMSFpwOXVYYTlmc2pFT2ZQdElVeTEwVXJocWNQeWs2OW01?=
- =?utf-8?B?Nkc0elN2SlhobmNyRlQvNTc5NTV5cUlodlI3QnJMT3I4VytQdDZDTlV6cW02?=
- =?utf-8?B?ZmsvSG1SbGdodGtoT3J4ZmUvWjBWQ2IwVVZCSzNoU0xrMnpYMEdjSDM1elF5?=
- =?utf-8?B?aFlFaEFEUVkwc0lYK2UrNW0yU0hFbExERlUzRlUxcDg2RG5uOUZ1MHc2T3BW?=
- =?utf-8?B?N0dNZStCUmVoUFdKVHhXbUlPeDNUYVBRQ3J0VEl5ZWhPNnFldU1PNW9OMm0r?=
- =?utf-8?B?RXJqdVpGVkVKMHpMRFZjaG5JWkRLS0dKU3hsZ1RSdjdwaTZsVVQwK0pUT0JB?=
- =?utf-8?B?WFFuTGtaRFBHWGRMb1V3TTkvOW5jVmNWYjlFUzFhR0FVVWp2SUxpL1V1TTYv?=
- =?utf-8?B?Z2hIRFZRMFhGQllvN2RRN0VwNkZObkNMWm5MbU5uNkxPeHhtSlJIVU5wU1o3?=
- =?utf-8?B?dGY5WE10RnlXdTFvZHVFTlkzWlF6NUE5UkQ1Wm56d3JFNWkvQ0Y5Y1JPS2My?=
- =?utf-8?B?UmV3SzFIL1AvaFIzZ2ZRSUwwYkpJbHI1SHdtWTJXSVVhZ0ZEdUJnM0VtK212?=
- =?utf-8?B?M3BGZGRsNFdkeGJFSEpUWmNNOE1BcDZzZXdrQndrUW9vaWlzYmtiMDlBa04z?=
- =?utf-8?B?RDkwaytEQm8vYVhYeHZvRW1nc1plUlB0QnlkSVMwQzduMUhldHl4dGZCWG1I?=
- =?utf-8?B?WGpnd0haNS9CdXlZakFoMC8vNmM2dHdkZFlJc294WHFNZk8xUWp3VXNrZTRt?=
- =?utf-8?B?TUdUNCt1ekVuUnJNc2VybHVoOFpIb1VmNk45M3pDOG04Tlc2aitEMUlYQ21i?=
- =?utf-8?B?bGV0UHRWMFpUZG9xd2hoYnl5NHIrY0xUUDlqcy9lOTFXbTRaR1IyU2VuWjlW?=
- =?utf-8?B?dXBaaDhqTHp0SFpveU9JSkY2WkVOeW45UlBZY0krL0x5Z29PS1pIbm9EZWNv?=
- =?utf-8?B?dnc4RjJBdms0UElzazVsclBmQVl4VElKanJBbTlBUzVidlBrb2FSWm1QM1Uz?=
- =?utf-8?B?ZEsyVkxlNnphbVV4bzdOa2R1T0E5Z2xqVDhZTDVoT3NXbkg2eFVMV1pPOG0z?=
- =?utf-8?B?ZGxaUlQvV0lSakI1bVo3NFhCN2RXSVJETDZOM3FXUmtjSnhvNzFlRVpqbGpi?=
- =?utf-8?B?SzFDcDB1VFpDTHFQRFkzK292U3grRGJRMi9EcmV3ZjNrZ0RlOXlwcEZaSVA0?=
- =?utf-8?Q?jsASzscBXuEoPmevt4?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 900eb1a1-8d88-45bd-172b-08df5523a41e
-X-MS-Exchange-CrossTenant-AuthSource: DM6PR12MB4283.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 12:06:07.7597
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: UwwgpOoDsPWCuaxkl+Re8Rr6HqbeFqt+n9hHDIpTJqyvDPTTTx87jxZwXh51LLqT3mY0UML7pgzavYJevk7vBQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4063
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261207.poc0IaL1Johp@digikod.net>
 
+On Mon, Dec 07, 2026 at 05:00:28PM +0100, Mickaël Salaün wrote:
+> Thanks for these patches, they look good.
+> 
+> On Mon, Dec 07, 2026 at 03:09:34PM +0100, Christian Brauner wrote:
+> > Once a sibling prepared its credentials in restrict_one_thread() it
+> > waits for the calling thread to tell it to commit or abort and it does
+> > so in TASK_UNINTERRUPTIBLE. But the calling thread only gets there once
+> > every other sibling prepared as well. A single sibling that sleeps in
+> > vfork() keeps all of them waiting for as long as the vfork() child
+> > likes.
+> > 
+> > The hung task detector reports TASK_UNINTERRUPTIBLE tasks that weren't
+> > scheduled for hung_task_timeout_secs. So an unprivileged task can
+> > produce hung task warnings at will and panic the machine if
+> > kernel.hung_task_panic is set:
+> > 
+> >   INFO: task P-S1:183 blocked for more than 5 seconds.
+> >   Call Trace:
+> >    <TASK>
+> >    __schedule+0x1694/0x4b10
+> >    schedule+0xe0/0x2e0
+> >    schedule_timeout+0x1ab/0x290
+> >    wait_for_completion+0x199/0x3b0
+> >    restrict_one_thread_callback+0x451/0xab0
+> >    task_work_run+0x12c/0x240
+> >    get_signal+0x1ab/0x1e80
+> >    arch_do_signal_or_restart+0xc8/0x700
+> >    exit_to_user_mode_loop+0xd8/0x560
+> >    do_syscall_64+0x412/0x600
+> >    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> > 
+> > Wait killably instead. A fatal signal kills the calling thread as well
+> > but the sibling can't just abort its credentials and bail. The calling
+> > thread wouldn't notice and would still commit everyone else. So let the
+> > calling thread record its decision in preparation_error before it tells
+> > the siblings and never change preparation_error once it's set. A killed
+> > sibling then aborts the whole operation unless the calling thread
+> > already decided to commit. In that case it commits as well.
+> > 
+> > Fixes: 42fc7e6543f6 ("landlock: Multithreading support for landlock_restrict_self()")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> > ---
+> >  security/landlock/tsync.c | 43 ++++++++++++++++++++++++++++---------------
+> >  1 file changed, 28 insertions(+), 15 deletions(-)
+> > 
+> > diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
+> > index cfa73a2a67ca..948acf679b70 100644
+> > --- a/security/landlock/tsync.c
+> > +++ b/security/landlock/tsync.c
+> > @@ -36,7 +36,11 @@ struct tsync_shared_context {
+> >  	/* True if sibling tasks need to set the no_new_privs flag. */
+> >  	bool set_no_new_privs;
+> >  
+> > -	/* An error encountered in preparation step, or 0. */
+> > +	/*
+> > +	 * 0 until the operation is decided, then either TSYNC_COMMIT or the
+> > +	 * first error that a sibling or the calling thread ran into.  It is
+> > +	 * only ever changed from 0, so whoever gets there first decides.
+> > +	 */
+> >  	atomic_t preparation_error;
+> >  
+> >  	/*
+> > @@ -59,6 +63,9 @@ struct tsync_shared_context {
+> >  	struct completion all_finished;
+> >  };
+> >  
+> > +/* The calling thread decided to commit, see tsync_shared_context. */
+> > +#define TSYNC_COMMIT 1
+> > +
+> >  struct tsync_work {
+> >  	struct callback_head work;
+> >  	struct task_struct *task;
+> > @@ -83,7 +90,6 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
+> >  {
+> >  	const struct landlock_domain *new_dom =
+> >  		landlock_cred(ctx->new_cred)->domain;
+> > -	int err;
+> >  	struct cred *cred = NULL;
+> >  
+> >  	if (current_cred() == ctx->old_cred) {
+> > @@ -105,7 +111,7 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
+> >  		cred = prepare_creds();
+> >  
+> >  		if (!cred) {
+> > -			atomic_set(&ctx->preparation_error, -ENOMEM);
+> > +			atomic_cmpxchg(&ctx->preparation_error, 0, -ENOMEM);
+> >  
+> >  			/*
+> >  			 * Even on error, we need to adhere to the protocol and
+> > @@ -129,14 +135,18 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
+> >  		complete_all(&ctx->all_prepared);
+> >  
+> >  	/*
+> > -	 * Wait for signal from calling thread that it's safe to read the
+> > -	 * preparation error now and we are ready to commit (or abort).
+> > +	 * Wait for the calling thread to decide whether we commit or abort.
+> > +	 *
+> > +	 * A sibling that doesn't get to run its task work holds this up for
+> > +	 * as long as it likes, so don't sleep uninterruptibly.  A fatal signal
+> > +	 * kills the calling thread as well, so abort the whole operation
+> > +	 * unless the calling thread already decided to commit it.
+> >  	 */
+> > -	wait_for_completion(&ctx->ready_to_commit);
+> > +	if (wait_for_completion_killable(&ctx->ready_to_commit))
+> > +		atomic_cmpxchg(&ctx->preparation_error, 0, -ERESTARTNOINTR);
+> 
+> What about using TASK_IDLE for the sibling's decision wait, as in patch
+> 2 for the caller's final drain?
+> 
+>   wait_for_completion_state(&ctx->ready_to_commit, TASK_IDLE);
 
-
-On 08/12/2026 09:52, Yuansheng Yang wrote:
->
-> efx_remove_channels() frees efx->xdp_tx_queues without clearing it to
-> NULL, while efx->xdp_tx_queue_count remains num_possible_cpus() and is
-> never cleared.
-> 
-> On EF100, ef100_net_stop() calls efx_remove_channels() on every
-> interface down. After a single up/down cycle, any subsequent
-> ETHTOOL_GSTATS query (ethtool -S, which does not require CAP_NET_ADMIN)
-> enters efx_ethtool_get_stats(), observes efx->xdp_tx_queue_count as
-> non-zero and efx->xdp_tx_queues as non-NULL, and dereferences the freed
-> efx->xdp_tx_queues[xdp]->tx_packets pointers, causing a slab
-> use-after-free.
-> 
-> In addition, although a subsequent ef100_net_open() normally
-> reallocates and overwrites efx->xdp_tx_queues in efx_set_channels()
-> (after hitting EFX_WARN_ON_PARANOID(efx->xdp_tx_queues) when enabled),
-> if ef100_net_open() fails before reaching efx_set_channels() (in
-> efx_check_disabled() or efx_probe_interrupts()), it jumps to fail ->
-> ef100_net_stop() -> efx_remove_channels() and frees efx->xdp_tx_queues a
-> second time. The same dangling pointer is also left behind when
-> efx_probe_channels() fails in ef100_net_open(), since it calls
-> efx_remove_channels() before returning directly.
-> 
-> Clear efx->xdp_tx_queues to NULL after kfree(efx->xdp_tx_queues) in
-> efx_remove_channels().
-> 
-> Fixes: 965b549f3c20 ("sfc_ef100: implement ndo_open/close and EVQ probing")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
-> ---
-> Compile-tested drivers/net/ethernet/sfc/efx_channels.o with W=1 on
-> x86_64 (0 errors, 0 warnings). Verified on v7.4-rc5 in an x86_64 KASAN
-> QEMU guest using a small out-of-tree test harness module (as QEMU does
-> not emulate EF100 hardware) invoking efx_set_channels(),
-> efx_remove_channels(), efx_ethtool_get_stats(), and a second
-> efx_remove_channels(): before this fix, KASAN reports
-> slab-use-after-free in efx_ethtool_get_stats() and double-free on the
-> second efx_remove_channels(); after this fix, 10/10 iterations complete
-> with 0 KASAN, BUG, or WARNING diagnostics.
-> 
-> Note: drivers/net/ethernet/sfc/siena/efx_channels.c has the same
-> kfree(efx->xdp_tx_queues) without setting NULL in
-> efx_siena_remove_channels(), but siena does not tear down channels in
-> ndo_stop (only on probe failure before netdev registration or PCI
-> remove/reset), so it is left untouched here.
-> 
->  drivers/net/ethernet/sfc/efx_channels.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/net/ethernet/sfc/efx_channels.c b/drivers/net/ethernet/sfc/efx_channels.c
-> index f4dc3f3f4..1a933c970 100644
-> --- a/drivers/net/ethernet/sfc/efx_channels.c
-> +++ b/drivers/net/ethernet/sfc/efx_channels.c
-> @@ -760,6 +760,7 @@ void efx_remove_channels(struct efx_nic *efx)
->                 efx_remove_channel(channel);
-> 
->         kfree(efx->xdp_tx_queues);
-> +       efx->xdp_tx_queues = NULL;
->  }
-> 
->  static int efx_set_xdp_tx_queue(struct efx_nic *efx, int xdp_queue_number,
-> --
-> 2.43.0
-
-Reviewed-by: Alex Austin <alex.austin@amd.com>
-
+Yes, done in v3.
