@@ -1,70 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721951;
-	b=YsVo58MWJttVIKgOFx8JtBw9mAN4TQGNBzvm2JkDmxE/KcKMY1g3U40YWpfTl1j/b9Cy
-	 W6gGOqETynwML4kc2OuBz8PG3bXx9UbsPwr3kfH/9HATP11o5cHwBlgQ4cMZjl2XMJlTd
-	 bF81nnY4yJlDYErxre5jfGsqfYqz6y3grIWlpJgO+e1D7C9TgZp/8TSARWAnThfnQ/TSN
-	 TDXweJZShpNTeyIuAPPKGvTC/bO95eIETkq6FJOAxG/yJMTQPy3vrKgbvNJqyqrE0/0AR
-	 HM/7eqTZTW/1jXauK3ds4/1v9FqJWdv+tAz1UvAVdonCRC264aM4fPYSUDFIR+fC7iQ==
+	t=1796722265;
+	b=GguxRaHUJyGLfd/bUI+BNZZxkCH8RMhSlmKNNQtUm2NRSU3QXMixHmngFoxK0zyqNnh1
+	 u/7qYNXB6rlK4MeKrBxYNehocaTnI9BQOoU2D/Y4p280dvnifNOyYah/So/SK0/KZVSQt
+	 jbrF/KJ+2bJVzyp3jQsjif0y/jZlKHdS4S4HBU1rSiae+7JVp+HpWCpG1i+A424eprlHA
+	 HmYO4vWoQzVELMDt36W7+qP+5cS8ciEgQ7DSU7UI44JBnCXp/6WF8exivYbjQ23qmVlS2
+	 ihKA1BTSsStsoTx3f4579+eCa1Tww3u09LUEWwh41JWOhTmAVPXb7YZXSRXMModpW/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721951;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=A5WqLUhjU+sArPx5bOc03GE59A+tc/uUx8Ju3pAsdRU=;
-	b=weP9ffreOGISTiRZcK4cZeS6iLX4B9rFA1STUU6JZtiwV3ntgnEAR4O+TyQ5zsvHW3R6
-	 IGSSVzaO2Cg1hhpfy/2UyeFIhrp4A3s/92s++n7FMjlu+mHy3x68psZTEtqD6p0FfRnY2
-	 aGjak9cuzpnd2LoYarJP+qdkqGDSfTL8Mpwz+yuHU7gMMWhw50OHndygf9NCwJFRBjYNm
-	 pJYwXAyhqbc1kM/KDkRgNET3WlswhaSa3c2AJxlcOKmIVLYsMr441JRLsU8Xl2fBML9/t
-	 QiQbRbmlaAXiamwtqV7IXB9H6vwjziCpWVw/YQvD8NUNsfhnbzy4qrxjNM1wVdf0qFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722265;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=re/B+czJh24Cts8EK0RS2PeBhglmCgtTBQjMIakZnmOv0yjrn5IlijOHLe/E1OBX/mmj
+	 YfgAyq/uyajZa+m2I8TtrXsamdcX+IZydK/s1qxPPvJvGUaATkKqyUoTSWVe/sLxYVUFU
+	 xXQu7EXYwrYUl0SUCUwb6oVeeo+DFBdMgfl+rv3FlC/5aeN7oB3aX/2XWBNcau2DoL0yW
+	 wy3gYsdsiUvbocnL0fe8bNYOR06EirDPZpTaybgVS4UhprOF2AhZVaAeDlirRdf9iPic+
+	 mVc9xeCbn6ZUTI4W8z/JCk4bRixJipQ11JCTAbXxDsW8v6muPRcIzlqa0srmoiv7e0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=RmjHIrmt;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 69F87606A32D;
-	Tue,  8 Dec 2026 09:25:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69F87606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=RmjHIrmt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796721949;
-	bh=A5WqLUhjU+sArPx5bOc03GE59A+tc/uUx8Ju3pAsdRU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=RmjHIrmt7MzZj9Bj0yU8KJd8DFHw/Ox1mre53nRR/79ATcZsVxU8LZbd7+AJ38Xzj
-	 TRFC9Wqt83WikV/In+bpHqsrJmbA05LYLJPZANtW0Lpxbixxjl3ZUqw4uqd3SfGlc8
-	 pJ8P2SjQqro+NMe4JyUWTT2TB8GPIcc/H1cQRMh7Lpnzg2kBr+AVA//nLaBq0U0HTn
-	 gD4wk4COh/RhTnlBdYMQE5xoAzSdeA567lpKO8ur/9oN+nfYHRGTq3SKJcTJuzkVd9
-	 h7bAogRrIsii9zR6Q+a/PNhfPIWMHURKe25bcPrwn2huyDF58E3Ex599k6INfkezuc
-	 Eke39Eth/3FOQ==
-Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 3CA4460056;
-	Tue,  8 Dec 2026 10:25:49 +0100 (CET)
-Date: Tue, 8 Dec 2026 10:25:46 +0100
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: Paul-Louis =?utf-8?Q?Charri=C3=A8re?= <plcharriere@gmail.com>,
-	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
-	netdev@vger.kernel.org, Jalen <jalen.lin@gmail.com>,
-	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
-	Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>, regressions@lists.linux.dev,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A37C606A31D;
+	Tue,  8 Dec 2026 09:31:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A37C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id CC35F68CFE; Tue,  8 Dec 2026 10:30:59 +0100 (CET)
+Date: Tue, 8 Dec 2026 10:30:59 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Lee Jones <lee@kernel.org>
+Cc: Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
+	Rick Wertenbroek <rick.wertenbroek@gmail.com>,
+	Le Moal <dlemoal@kernel.org>, Keith Busch <kbusch@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH nf] netfilter: flowtable: remove hardware flows before
- unbinding
-Message-ID: <axfNGhqpyMk-5lYr@chamomile>
-References: <CAHqkChbVoGHrWtaFyGFaLQDiAunWw1qOpW-vKSgkKxWEfQ_tCg@mail.gmail.com>
- <20261026035651.40052-1-plcharriere@gmail.com>
- <a41e4ebb-cee7-49f8-a4e6-85bb94492b17@leemhuis.info>
+Subject: Re: [PATCH 02/10] nvmet-pci-epf: Handle ring wrap-around in CQ
+ full check
+Message-ID: <20261208093059.GA2592@lst.de>
+References: <20261207145416.3697979-1-lee@kernel.org> <20261207145416.3697979-3-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,30 +53,11 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <a41e4ebb-cee7-49f8-a4e6-85bb94492b17@leemhuis.info>
+In-Reply-To: <20261207145416.3697979-3-lee@kernel.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Tue, Dec 08, 2026 at 10:21:44AM +0100, Thorsten Leemhuis wrote:
-> On 10/26/26 04:56, Paul-Louis Charrière wrote:
-> > Since commit 13210fc63f35 ("netfilter: nf_tables: imbalance in flowtable
-> > binding"), FLOW_BLOCK_UNBIND is called when the flowtable hooks are
-> > unregistered, in the commit phase, and nf_flow_table_free() only tears
-> > the flows down later.  Their FLOW_CLS_DESTROY requests then find no
-> > block callback, so the rules stay in hardware: the flows keep being
-> > forwarded, and drivers such as mtk_eth_soc and mlx5 keep their entries
-> > and reject a later flow with the same cookie with -EEXIST.
-> > Commit 5acab91458ce ("netfilter: nf_tables: unbind callbacks from
-> > flowtable destroy path") had placed the unbind after nf_flow_table_free()
-> > for this reason.
-> 
-> Did this change and the report from Jalen (linked below in the quote)
-> fall through the cracks, or will this be addressed by one of the various
-> patches from Pablo that are trying to address problems 13210fc63f35 caused?
-> 
-> https://lore.kernel.org/all/?q=13210fc63*
+Looks good:
 
-This is on my radar, I'm testing different approaches on real hardware.
-
-Thanks
+Reviewed-by: Christoph Hellwig <hch@lst.de>
