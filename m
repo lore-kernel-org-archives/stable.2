@@ -1,65 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746468;
-	b=U6MW9Yuxt1r9wT8lZJbMIGVFs0SdUo1RpNSVaPKACZmhum1+yYeEbLqbZkP75v47FfaQ
-	 KHC5VC2ZiwpOnAuioJQPFHelwSIyZSZvrAwKuGbBP+ij/rBjZUC4Wrawfl/KwgWDi6ON+
-	 qSPWIkyqP7LK/5bLAh8KsPHYma2OFvW7Cx6lHg2jlmX140wNdA6d7YBHS/R9JzmshilI5
-	 /s3Tn5dncI+xmqPPW0S+6ArDUeQTKY/Y+RbQA7bjm4mHwL7I3MPuQwkLEwGa23uL9HvKU
-	 mzQOxObTB6NqFvN8voEhCC/YVw9BYkKdtwj3CySAF5KOWwoyMWHtS7TyAeaNP7RHXPw==
+	t=1796746623;
+	b=LFcgepNH45SFqqYw/34FfCsyUwXLj9tFlHWWAqyk9Bk0wvpWiO5KYV/H2cwf2ZMITqeE
+	 a/TZa8c8Xoql9YUcBC0VwArDRxlyfR4ctCq25eVIePdH04WS9wodQes5ph4b8Y+Wyz+7y
+	 9Cx4rV/kivobLatWrETOW7LxyTchmGXwhBjU0qE4bpZ3CuEhq3JBDMRQHcwzq6Rezujae
+	 FgjiAgUdeX+jpBW576smApyDyTtSCifCHULRtB24WcVXn/2P4xOh8RICKe6GAkbyVoLeD
+	 7hFvGgJ8aotJuhtcVuY3+MbPPj+a2Y9WN+Q477tdgbdU80axfhm24mQACkqO7buhIQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746468;
-	h=DMARC-Filter:Received:Received:Received:X-ThriftRelayHost:Received:
-	 From:To:CC:In-Reply-To:References:Subject:Message-ID:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=kBw87EV5YShxO40dTP72Quw838XcSB/Leplak7NeOio=;
-	b=rPf2rEJg8ZrJyC3SYYVFwZowbGT3Ot+TytLoi8+tMdfZkvdbMb38TMlLCarPb+Th2pZo
-	 85dDyHqxpTPyZwnz81iyhRkvzMw5HdEalZhdStq7LFZf5VTq/TmYh4H/uTjrVHqct51A6
-	 XNasbvCaEhBmWyOvbu9+X0BIsypu3pvG2RX4rI/WyD0BxbANIGfGykwEuPPG4pJyMnPzi
-	 5AhFF1sw/T4rpH9ZHrxCKBVtA+j2Z78vDZJa+D9I6t0DGzc0MI8mck7t2jr/+WGiz1EVy
-	 APZfx4G4l6Jh1489c2xxKbw+bs8yeeXfy6TZHB2D0Ndycw6Ehdd8BvL/zU6szHuFoqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746623;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=pY9sBz5eu6W6WPovtqOYSm5pKq+SXL0Z2xCByzdCofk=;
+	b=cn5xHapX9kKJ2kKm3IbbaSqqYhycJg1T8WsbgS7pscDOxM1ECxHQVY5NcQODttunEZ99
+	 1gpfBYX7kYWzbnlLOaQdnF2bq0RFdJrBY41w46dW6eAJIODjBkUaj3SzJkcr4VnhrfQEz
+	 PCc0H4MCS14PfN8DWxNlSivdcylGW5n8KbQYKuuxulQVev8b28H7EKIy7X8TZ3iOHdxgX
+	 ny3tM19q0FybCZDvo/FFaTUeWE/O2JILknWM0+SIwjb8VrW9nVrcremfiLPN5NFRHwjxm
+	 LG5lXt8bWKVHSfB1l7YbszuhYcWKkkWCK50cbk1K81LSIyIoJ2zSIS+GbXjmTwRkxnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=kernel.org;
-	spf=pass smtp.mailfrom=meta.com;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baRAg8tC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA61D606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:14:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA61D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
-Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8Ejxhv520305
-	for <stable@vger.kernel.org>; Tue, 8 Dec 2026 08:14:27 -0800
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jej9818hf-12
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Tue, 08 Dec 2026 08:14:26 -0800 (PST)
-Received: from twshared18108.01.snb2.facebook.com (2620:10d:c085:108::150d) by
- mail.thefacebook.com (2620:10d:c08b:78::c78f) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Tue, 8 Dec 2026 16:14:24 +0000
-X-ThriftRelayHost: devbig197.nha3.facebook.com
-Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 94702305D689F;
-	Tue,  8 Dec 2026 08:14:17 -0800 (PST)
-From: Keith Busch <kbusch@kernel.org>
-To: <linux-nvme@lists.infradead.org>,
-        Stephane Thiell
-	<sthiell@hudson-trading.com>
-CC: <hch@lst.de>, <sagi@grimberg.me>, <axboe@kernel.dk>,
-        <sgogte@purestorage.com>, <stable@vger.kernel.org>
-In-Reply-To: <20261120233508.379363-1-sthiell@hudson-trading.com>
-References: <20261120233508.379363-1-sthiell@hudson-trading.com>
-Subject: Re: [PATCH] nvme-rdma: don't free I/O queues before cancelling
- requests
-Message-ID: <179674645760.1809732.15467160772713059708.b4-ty@kernel.org>
-Date: Tue, 8 Dec 2026 08:14:17 -0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 351B2606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:17:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baRAg8tC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CC231F00936;
+	Tue,  8 Dec 2026 16:17:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796746622;
+	bh=pY9sBz5eu6W6WPovtqOYSm5pKq+SXL0Z2xCByzdCofk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=baRAg8tC9sJ1WtBaSAPDVrsMWShyLnXZJspZeM3mCyWYNShUAV3pu0rth4P5X3L/a
+	 nFSR3CvRLZkin0ZfRTd1FzHiIxmNHb3SjsbQVxHsC94zEe8sA05S5fKCSem2GheOHQ
+	 Ic6sZ1XcACeX4nw5akTN9DigLU2r2SUFe0zhzFLAqYZ1TTUuzkctIHelyWCWoYN7vO
+	 AoGenYEKfwYasRncmECS/fXopZn8cTE+ZXo45iNgmwXmVIhslDlwoHMvm+lylqXsOD
+	 8i9CAIbPIYosf9UjdYaH9piaSMZPSEHWeIpS0Bw01lMPP2OZ5wpO9r/VTgUKhMOHXV
+	 EV3FzRKyWnUtA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Lin Tzu Yang <rongh7426@gmail.com>,
+	Keith Busch <kbusch@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] nvmet: fix one-byte overflow in configfs string show callbacks
+Date: Tue,  8 Dec 2026 11:17:00 -0500
+Message-ID: <20261208161652.2801970-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120738-luckily-coauthor-84a3@gregkh>
+References: <2026120738-luckily-coauthor-84a3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,51 +59,80 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.13.0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1NyBTYWx0ZWRfXwZCayfbrTaoY
- Cxz3Ibfz+AHm8iClTfJaAdp/3EeUW+XyvqrUMaK5N5wvPlxbE+OUpR5GJyjtXiB/NBKvCzxNyqv
- cp4u6988RNrrL+r7iJ/h5UxABkahDvQ=
-X-Proofpoint-ORIG-GUID: heh7Aaq-MPzv89olUmmgBgO4sM1J5IJU
-X-Proofpoint-GUID: heh7Aaq-MPzv89olUmmgBgO4sM1J5IJU
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1NyBTYWx0ZWRfX5Z2W0SOBnxpA
- 9Ike/qJ4goktz9THIX8J4rtR5Bxfb7XLzRlYYrfyJsEGHnXYkIb9j/L38uV+l/W6VxKjRYGijNx
- 2SRAMKwhJP95Ic5pKN87o7pCi7ul08qBIAbTNEAQg187uxth25LnTjcEIoO4qIFQGi/eCuJuW9s
- +4/DvGjzh8mHyBMdIn63y0HBAUIzy82bxYCotsmbPxGZLGlWTyhGLE8WrFBq/VFla+sFi9cyG4D
- +WRvqf93T++4Z/Ixb5JF5lyJw6KEHTW4jE9aN6lW6xKpB9/UUaGbvhozEHBsmRJm1eYjpf3HLc6
- SCqoRxqgng1zpeuAV6r6JAOR0PwByKT8iK7YvqpZ/u3OioaKi+MnQEY7eBxZSCX/462/WZcs8uZ
- 1sCZqlydWE2Qbs2/ZP7YYAIuuEmDEZ1ZriEso0FuGjt6Ez9rsx8yWuz0h/6SyPhDEVwA/F+xqK8
- +7TyZPYxp6uhyKgjwwg==
-X-Authority-Analysis: v=2.4 cv=fZo4WEQF c=1 sm=1 tr=0 ts=6b182ce2 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=crHB47gyY4rKiduisYu9:22
- a=VwQbUJbxAAAA:8 a=JSr4ExRfInaOOWpeRz4A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
+Content-Transfer-Encoding: 8bit
 
-On Fri, 20 Nov 2026 18:35:08 -0500, Stephane Thiell wrote:
-> Since commit 2a8513091d2f ("nvme-rdma: parallelize I/O queue allocation
-> and startup"), the error path of nvme_rdma_setup_io_queues() frees the
-> queues of the batch. The caller cancels the outstanding requests only
-> afterwards.
-> 
-> This matters on a reconnect. Error recovery leaves the I/O queues
-> unquiesced, so a queue that went live can have requests in flight when
-> another queue of the same batch fails. The QP and the MR pools of the
-> live queue are then freed under those requests. When
-> nvme_cancel_tagset() completes them, each request with a registered MR
-> ends up in ib_mr_pool_put() on the freed QP.
-> 
-> [...]
+From: Lin Tzu Yang <rongh7426@gmail.com>
 
-Thanks, applied to nvme-7.5.
+[ Upstream commit da4d3b7a809a62d230d05aea80272f7682e890e2 ]
 
-[1/1] nvme-rdma: don't free I/O queues before cancelling requests
-      commit: 8ebaa6e846f2a27edc99450d16f62f485f7fe68a
---
-Keith Busch <kbusch@kernel.org>
+The show callbacks for the namespace attribute device_path and the
+host attributes dhchap_key and dhchap_ctrl_key print the stored string
+with sprintf(page, "%s\n", ...). configfs accepts up to 4095 bytes in a
+store, and the store side keeps them all, so with a 4095-byte value the
+show writes the string, the newline and the terminating NUL, one byte
+past the PAGE_SIZE buffer.
 
+KASAN in a QEMU arm64 guest, after writing 4095 bytes to
+namespaces/1/device_path and reading it back:
+
+  BUG: KASAN: slab-out-of-bounds in vsnprintf+0xdd8/0xdfc
+  Write of size 1 at addr ffff0000127cf000 by task cat/4329
+   vsnprintf+0xdd8/0xdfc
+   sprintf+0xb0/0xec
+   nvmet_ns_device_path_show+0x44/0x68
+   configfs_read_iter+0x284/0x46c
+  The buggy address is located 0 bytes to the right of
+   allocated 4096-byte region
+
+dhchap_key and dhchap_ctrl_key with "DHHC-1:00:" followed by 4085
+bytes give the same report.
+
+Use scnprintf() with PAGE_SIZE, as the passthru device_path show
+already does. A value that does not fit loses its trailing newline
+instead of overflowing the buffer.
+
+Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
+Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/nvme/target/configfs.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index ebbdde4de8918..22d7192321a8f 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -415,7 +415,8 @@ CONFIGFS_ATTR(nvmet_, addr_tsas);
+  */
+ static ssize_t nvmet_ns_device_path_show(struct config_item *item, char *page)
+ {
+-	return sprintf(page, "%s\n", to_nvmet_ns(item)->device_path);
++	return scnprintf(page, PAGE_SIZE, "%s\n",
++			 to_nvmet_ns(item)->device_path);
+ }
+ 
+ static ssize_t nvmet_ns_device_path_store(struct config_item *item,
+@@ -1845,7 +1846,7 @@ static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
+ 	if (!dhchap_secret)
+ 		ret = sprintf(page, "\n");
+ 	else
+-		ret = sprintf(page, "%s\n", dhchap_secret);
++		ret = scnprintf(page, PAGE_SIZE, "%s\n", dhchap_secret);
+ 	up_read(&nvmet_config_sem);
+ 	return ret;
+ }
+@@ -1878,7 +1879,7 @@ static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
+ 	if (!dhchap_secret)
+ 		ret = sprintf(page, "\n");
+ 	else
+-		ret = sprintf(page, "%s\n", dhchap_secret);
++		ret = scnprintf(page, PAGE_SIZE, "%s\n", dhchap_secret);
+ 	up_read(&nvmet_config_sem);
+ 	return ret;
+ }
+-- 
+2.53.0
 
