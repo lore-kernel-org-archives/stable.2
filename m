@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692714;
-	b=TI0CbDvpEy+bcrG1AvP4jJVgLN6tLsWVpYcsZkce5DHwb1/tMCqw1/d8SsKRil2ZycXs
-	 8q2UGXYgJgJfvnKDFnqIlnt6bG6iqCuxzZdf2HaP0nTja6CkZIFdF67wX7jipjIT0nCVl
-	 Kse2kSVO3znS6/8F85odZaN5A8hFHyolE+uhncRXy/bsOjFDJ4XLhttPGdwp64oZyLbBG
-	 XlLU4d/9gPVMFA7WI9drYEpugrFsGc4zOJcHPssxXpoaudYF/G65K1bDCkt4RQfI26OLu
-	 +tk8jz/fn6+GKttuKAcHR3nH5vbzntVCoS/AcMmxS9hnV9F0s1Q9NaAlxqaQ00b0qKA==
+	t=1796692751;
+	b=czagc2BXS2aaTWd39Eb/CF8wkIibbyLlZD4b0vJv+bq/VuCY3vlDr7Aeg/AFHj3JvQtI
+	 sQI+Jznd/QUg5n2KEGgMFb4TDSjSd+JFLoqDBo0LEDAZN+Hp4FlwejQBZRXDm4Sr4AwLx
+	 8+kySm9bZhagL704RSmmDP2q6fpe9twRpigXouIXzrZKG2fTaoNg3x0RRhMqvGS8xcrdY
+	 Eo/xrhlV4cZQTAZJQlTWBYRTecIJoG+oqJaAbljgc4py4vwrSbzsAsrQe68opfCqVwQtK
+	 8ipY/m8Nu7dk80P9qdFjiXcW+vApJjtmjNv0QFfkeuzI2FzyImJYB8gYdYZrG8t4bOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692751;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Pm04LgnE4Cpo0k0aocsQt/Q0ravDpzCsQniZUWw4nlA=;
-	b=iMbC9zwDLiJlPBoPwHa9BctZeY4hiHMmC3nZy6PHLwPqWh9Xi+wdDGSJHkg/5pO/3yQA
-	 QgdRgJ1DhsV74s0ApvOrZ/ZzRBGMOO4pW7qlTybe02D103vJktIigq4+ngQ13NxhlZgtk
-	 HBXjhF3wPeL5r6UCB6lbgOcdpxQ8qO0LHR5gnQXopv8pEq0V3GWloqwS1gTwa7TNjCAT9
-	 LI7YLJ7hV2JWpz/Pl4Jdpwc+2UY9BwVxDVm2MnZ6UZI8Z6yukKKegPIfEzKlnaoppqKBN
-	 PRuy+GD8Pj2eL6wmw/OztOM7ATN3m/fh9F/oNZIVKHcWa1rhXP1SDy405T7mqyriISw==
+	bh=FP+4Hk1kTQH5W16yDzbD/ZkBk3neOW8sfzfUZ33jVZs=;
+	b=yy+Bz021dnfe2eNh5AExgCgm/nH8PHji10U4FDspZ82mFVG9naDf+6YHeIA/rJsCcR7W
+	 GKAZKiOJRaHNaRN0Abmd+xKLqLfMO42axx1Gzt/nrNH9rDAFh8KLvUKtWQeE1kfglbAH5
+	 9iKhv7Fhi858eWhLb6Sg+Zqp3nyA8eA5T9cARIl3n06vyWMF5MAW15E+cH6/X9NI2c1j6
+	 L3HvMxxgq/chgvP29BgbzTp55wpCXhd+JHDpEVr+TznX1djfYhOauB8/M8Ri7tnUFsKBW
+	 KXHx+iBKA6dK7kYQKAy3YNYUi0wDDDAGABJyRF0/FzUMN/FZ8am2UPhceWovtJOB5Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pKJtpTmK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mOfRRt7F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68FA6606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:18:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 972A2606A335
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:19:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pKJtpTmK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 880FD1F00936;
-	Tue,  8 Dec 2026 01:18:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mOfRRt7F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC1D71F00936;
+	Tue,  8 Dec 2026 01:19:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796692714;
-	bh=Pm04LgnE4Cpo0k0aocsQt/Q0ravDpzCsQniZUWw4nlA=;
+	s=korg; t=1796692751;
+	bh=FP+4Hk1kTQH5W16yDzbD/ZkBk3neOW8sfzfUZ33jVZs=;
 	h=Subject:To:Cc:From:Date;
-	b=pKJtpTmKpYKKfbW0eWSNbKsIyb9WlWxspYlpuelqiQ75+HHPYP75SFoIOC5RNaXLI
-	 wipcrmCJaTGcAXyUVNfRSSD9Wo3sivdSMeuReeNp+sA+ni79Egw+POl3GY0Pta6pIO
-	 3GgfG/vRRqj+xqaTKLfzR8Z7CE9dXBQ9+WSc2LCc=
-Subject: FAILED: patch "[PATCH] inet: reject unhashed sockets during timewait purge" failed to apply to 6.1-stable tree
-To: guanwentao@uniontech.com,kuniyu@google.com,willemb@google.com
+	b=mOfRRt7F4WEQsCth6UXFzPD3JyOprIc3F6pNVtPQ2nU2aJ3C8VRCdu83zVkEz7wKf
+	 00UgOgMbzKecQXF2RiWj3GdY8Ys62n20+K0P/ft2UMQBYRCK2GZwQtjtEoZHrYSz7O
+	 vrR7or80YAR6bCuXZtKzyw78atSXZqTL8+mc51d0=
+Subject: FAILED: patch "[PATCH] mptcp: fix use-after-free of the subflow context on the" failed to apply to 6.18-stable tree
+To: imv4bel@gmail.com,matttbe@kernel.org,pabeni@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 10:18:21 +0900
-Message-ID: <2026120821-duffel-stallion-a850@gregkh>
+Date: Tue, 08 Dec 2026 10:19:08 +0900
+Message-ID: <2026120808-surging-geology-c30c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 780a1d2de86a923b0dd6fb8e1fdf4ab3fcf7b0ea
+git cherry-pick -x 308bf0d44e1d9e3d28c668f30f81f985c30612ee
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120821-duffel-stallion-a850@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120808-surging-geology-c30c@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,44 +79,361 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 780a1d2de86a923b0dd6fb8e1fdf4ab3fcf7b0ea Mon Sep 17 00:00:00 2001
-From: Wentao Guan <guanwentao@uniontech.com>
-Date: Wed, 25 Nov 2026 10:31:24 +0800
-Subject: [PATCH] inet: reject unhashed sockets during timewait purge
+From 308bf0d44e1d9e3d28c668f30f81f985c30612ee Mon Sep 17 00:00:00 2001
+From: Hyunwoo Kim <imv4bel@gmail.com>
+Date: Mon, 23 Nov 2026 14:24:52 +0100
+Subject: [PATCH] mptcp: fix use-after-free of the subflow context on the
+ delegated list
 
-A shared ehash can retain a stale pointer that is recycled as an
-unhashed SYN-cookie request from another dead namespace. The namespace
-recheck alone accepts that request, and
-inet_csk_reqsk_queue_drop_and_put() can then operate on an uninitialized
-timer.
+mptcp_subflow_delegate() links the subflow context into a per-CPU napi
+list and takes a reference on the subflow socket. The context is a
+separate allocation, reached through icsk_ulp_data, and the list holds
+no reference to it.
 
-This is the inet_twsk_purge() counterpart of the validation added for
-established lookups. Recheck the nulls node after taking the reference.
-If it is unhashed, drop the reference and restart the purge instead of
-operating on the recycled request.
+inet_csk_destroy_sock() runs sk_prot->destroy() regardless of the
+outstanding references. That path ends in tcp_cleanup_ulp(), which calls
+subflow_ulp_release(). subflow_ulp_release() frees the context with
+kfree_rcu() but does not remove it from the list. Once the grace period
+elapses and the context is actually freed, the next mptcp_napi_poll()
+dequeues that entry and mptcp_subflow_delegated_next() writes to the
+freed context with list_del_init(). That is the use-after-free.
 
-This was found by review
-commit 4e2b3ef19e0e ("inet: reject unhashed sockets during established lookups")
+The decoded KASAN trace is:
 
-Fixes: 740ea3c4a0b2 ("tcp: Clean up kernel listener's reqsk in inet_twsk_purge()")
+ ==================================================================
+ BUG: KASAN: slab-use-after-free in __list_del_entry_valid_or_report (lib/list_debug.c:49)
+ Read of size 8 at addr ffff88800cc13cc8 by task poc/88
+
+ CPU: 3 UID: 65534 PID: 88 Comm: poc Not tainted 7.2.0-rc7 #1 PREEMPT(lazy)
+ Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+ Call Trace:
+  <IRQ>
+  dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+  print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
+  ? __pfx__raw_spin_lock_irqsave (include/asm-generic/qrwlock.h:122 (discriminator 4))
+  ? __list_del_entry_valid_or_report (lib/list_debug.c:49)
+  kasan_report (mm/kasan/report.c:595)
+  ? __list_del_entry_valid_or_report (lib/list_debug.c:49)
+  __list_del_entry_valid_or_report (lib/list_debug.c:49)
+  mptcp_napi_poll (include/linux/list.h:132 include/linux/list.h:246 include/linux/list.h:318 net/mptcp/protocol.h:787 net/mptcp/protocol.c:4620)
+  ? call_timer_fn (kernel/time/timer.c:1748)
+  __napi_poll (net/core/dev.c:7735)
+  ? __pfx_delayed_work_timer_fn (include/linux/list.h:404 (discriminator 2))
+  net_rx_action (net/core/dev.c:7798 net/core/dev.c:7955)
+  ? __pfx_net_rx_action (include/net/gro.h:525)
+  ? _raw_spin_lock_irq (include/linux/instrumented.h:55 include/linux/atomic/atomic-instrumented.h:1301 include/asm-generic/qspinlock.h:111 include/linux/spinlock.h:187 include/linux/spinlock_api_smp.h:143 kernel/locking/spinlock.c:174)
+  ? __pfx__raw_spin_lock_irq (kernel/locking/spinlock.c:183)
+  ? try_to_wake_up (include/linux/spinlock.h:571 kernel/sched/core.c:4292)
+  handle_softirqs (kernel/softirq.c:622)
+  ? __pfx_handle_softirqs (include/linux/wait_bit.h:77)
+  ? __hrtimer_rearm_deferred (kernel/time/hrtimer.c:707 kernel/time/hrtimer.c:2141 kernel/time/hrtimer.c:2161)
+  do_softirq (kernel/softirq.c:523 (discriminator 20) kernel/softirq.c:510 (discriminator 20))
+  </IRQ>
+  <TASK>
+  __local_bh_enable_ip (kernel/softirq.c:450)
+  inet_stream_connect (net/ipv4/af_inet.c:756)
+  __sys_connect (net/socket.c:2154)
+  ? __pfx___sys_connect (net/socket.c:2136)
+  ? __sys_setsockopt (include/linux/file.h:63 include/linux/file.h:83 net/socket.c:2385)
+  __x64_sys_connect (net/socket.c:2160 net/socket.c:2157 net/socket.c:2157)
+  ? fpregs_assert_state_consistent (include/linux/instrumented.h:82 include/asm-generic/bitops/instrumented-non-atomic.h:141 include/linux/thread_info.h:133 arch/x86/kernel/fpu/core.c:912)
+  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
+  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+ RIP: 0033:0x4216eb
+ Code: 48 89 e5 48 83 ec 10 89 55 f8 48 89 75 f0 89 7d fc e8 b9 ec 02 00 8b 55 f8 48 8b 75 f0 41 89 c0 8b 7d fc b8 2a 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 2d 44 89 c7 89 45 fc e8 12 ed 02 00 8b 45 fc
+All code
+========
+   0:	48 89 e5             	mov    %rsp,%rbp
+   3:	48 83 ec 10          	sub    $0x10,%rsp
+   7:	89 55 f8             	mov    %edx,-0x8(%rbp)
+   a:	48 89 75 f0          	mov    %rsi,-0x10(%rbp)
+   e:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  11:	e8 b9 ec 02 00       	call   0x2eccf
+  16:	8b 55 f8             	mov    -0x8(%rbp),%edx
+  19:	48 8b 75 f0          	mov    -0x10(%rbp),%rsi
+  1d:	41 89 c0             	mov    %eax,%r8d
+  20:	8b 7d fc             	mov    -0x4(%rbp),%edi
+  23:	b8 2a 00 00 00       	mov    $0x2a,%eax
+  28:	0f 05                	syscall
+  2a:*	48 3d 00 f0 ff ff    	cmp    $0xfffffffffffff000,%rax		<-- trapping instruction
+  30:	77 2d                	ja     0x5f
+  32:	44 89 c7             	mov    %r8d,%edi
+  35:	89 45 fc             	mov    %eax,-0x4(%rbp)
+  38:	e8 12 ed 02 00       	call   0x2ed4f
+  3d:	8b 45 fc             	mov    -0x4(%rbp),%eax
+
+Code starting with the faulting instruction
+===========================================
+   0:	48 3d 00 f0 ff ff    	cmp    $0xfffffffffffff000,%rax
+   6:	77 2d                	ja     0x35
+   8:	44 89 c7             	mov    %r8d,%edi
+   b:	89 45 fc             	mov    %eax,-0x4(%rbp)
+   e:	e8 12 ed 02 00       	call   0x2ed25
+  13:	8b 45 fc             	mov    -0x4(%rbp),%eax
+ RSP: 002b:00007fbe0147b1d0 EFLAGS: 00000293 ORIG_RAX: 000000000000002a
+ RAX: ffffffffffffffda RBX: 000000000000000a RCX: 00000000004216eb
+ RDX: 0000000000000010 RSI: 00007fbe0147b200 RDI: 000000000000000a
+ RBP: 00007fbe0147b1e0 R08: 0000000000000000 R09: 0000000000000000
+ R10: 00007fbe0147b1f8 R11: 0000000000000293 R12: 00007fbe0147b1f8
+ R13: 00007fbe0157b678 R14: 00007fbe0147b1f4 R15: 00007fffd4bc16c0
+  </TASK>
+
+ Allocated by task 90:
+  kasan_save_stack (mm/kasan/common.c:57)
+  kasan_save_track (mm/kasan/common.c:78)
+  __kasan_kmalloc (mm/kasan/common.c:398 mm/kasan/common.c:415)
+  __kmalloc_cache_noprof (include/linux/kasan.h:263 mm/slub.c:5489)
+  subflow_create_ctx (include/linux/slab.h:988 include/linux/slab.h:1309 net/mptcp/subflow.c:1845)
+  subflow_ulp_init (net/mptcp/subflow.c:1977)
+  tcp_set_ulp (net/ipv4/tcp_ulp.c:146 net/ipv4/tcp_ulp.c:167)
+  mptcp_subflow_create_socket (net/mptcp/subflow.c:1806)
+  __mptcp_nmpc_sk.part.0 (net/mptcp/protocol.c:111 net/mptcp/protocol.c:143)
+  mptcp_connect (net/mptcp/protocol.c:139 net/mptcp/protocol.c:4009)
+  __inet_stream_connect (net/ipv4/af_inet.c:684)
+  inet_stream_connect (net/ipv4/af_inet.c:755)
+  __sys_connect (net/socket.c:2154)
+  __x64_sys_connect (net/socket.c:2160 net/socket.c:2157 net/socket.c:2157)
+  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
+  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+
+ Freed by task 22:
+  kasan_save_stack (mm/kasan/common.c:57)
+  kasan_save_track (mm/kasan/common.c:78)
+  kasan_save_free_info (mm/kasan/generic.c:584)
+  __kasan_slab_free (mm/kasan/common.c:253 mm/kasan/common.c:285)
+  kvfree_rcu_cb (include/linux/kasan.h:235 mm/slub.c:2677 mm/slub.c:6377 mm/slub.c:6662)
+  rcu_core (kernel/rcu/tree.c:2645 kernel/rcu/tree.c:2897)
+  handle_softirqs (kernel/softirq.c:622)
+  run_ksoftirqd (kernel/softirq.c:1076 kernel/softirq.c:1068)
+  smpboot_thread_fn (kernel/smpboot.c:160)
+  kthread (kernel/kthread.c:436)
+  ret_from_fork (arch/x86/kernel/process.c:158)
+  ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
+
+ Last potentially related work creation:
+  kasan_save_stack (mm/kasan/common.c:57)
+  kasan_record_aux_stack (mm/kasan/generic.c:556)
+  __call_rcu_common.constprop.0 (kernel/rcu/tree.c:3159)
+  tcp_cleanup_ulp (net/ipv4/tcp_ulp.c:124)
+  tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2437)
+  inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1282)
+  __tcp_close (net/ipv4/tcp.c:3299)
+  __mptcp_close_ssk (net/mptcp/protocol.c:2648)
+  mptcp_destroy_common (net/mptcp/protocol.c:3442 (discriminator 1))
+  mptcp_destroy (net/mptcp/protocol.c:3651)
+  __mptcp_destroy_sock (net/mptcp/protocol.c:3284)
+  __mptcp_close (net/mptcp/protocol.c:3386)
+  mptcp_close (net/mptcp/protocol.c:3401)
+  inet_release (net/ipv4/af_inet.c:442)
+  __sock_release (net/socket.c:710)
+  sock_close (net/socket.c:1501 (discriminator 1))
+  __fput (fs/file_table.c:512)
+  fput_close_sync (fs/file_table.c:617)
+  __x64_sys_close (fs/open.c:1511 fs/open.c:1496 fs/open.c:1496)
+  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
+  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+
+ Second to last potentially related work creation:
+  kasan_save_stack (mm/kasan/common.c:57)
+  kasan_record_aux_stack (mm/kasan/generic.c:556)
+  kvfree_call_rcu (mm/slab_common.c:1288)
+  tcp_cleanup_ulp (net/ipv4/tcp_ulp.c:124)
+  tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2437)
+  inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1282)
+  __tcp_close (net/ipv4/tcp.c:3299)
+  __mptcp_close_ssk (net/mptcp/protocol.c:2648)
+  mptcp_destroy_common (net/mptcp/protocol.c:3442 (discriminator 1))
+  mptcp_destroy (net/mptcp/protocol.c:3651)
+  __mptcp_destroy_sock (net/mptcp/protocol.c:3284)
+  __mptcp_close (net/mptcp/protocol.c:3386)
+  mptcp_close (net/mptcp/protocol.c:3401)
+  inet_release (net/ipv4/af_inet.c:442)
+  __sock_release (net/socket.c:710)
+  sock_close (net/socket.c:1501 (discriminator 1))
+  __fput (fs/file_table.c:512)
+  fput_close_sync (fs/file_table.c:617)
+  __x64_sys_close (fs/open.c:1511 fs/open.c:1496 fs/open.c:1496)
+  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
+  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+
+ The buggy address belongs to the object at ffff88800cc13c00
+  which belongs to the cache kmalloc-512 of size 512
+ The buggy address is located 200 bytes inside of
+  freed 512-byte region [ffff88800cc13c00, ffff88800cc13e00)
+
+ The buggy address belongs to the physical page:
+ page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0xcc10
+ head: order:2 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+ flags: 0x100000000000040(head|node=0|zone=1)
+ page_type: f5(slab)
+ raw: 0100000000000040 ffff888007042c80 dead000000000100 dead000000000122
+ raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
+ head: 0100000000000040 ffff888007042c80 dead000000000100 dead000000000122
+ head: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
+ head: 0100000000000002 ffffffffffffff01 00000000ffffffff 00000000ffffffff
+ head: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000000
+ page dumped because: kasan: bad access detected
+
+ Memory state around the buggy address:
+  ffff88800cc13b80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+  ffff88800cc13c00: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ >ffff88800cc13c80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                                               ^
+  ffff88800cc13d00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+  ffff88800cc13d80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ ==================================================================
+
+The freeing path cannot dequeue the entry itself: the list is per-CPU
+and only the CPU that queued the subflow may touch it, as
+tcp_release_cb_override() already notes.
+
+Delay the free instead. Add MPTCP_DELEGATE_DEAD.
+mptcp_subflow_free_ctx() sets it and frees the context only if the
+subflow is not scheduled, while mptcp_napi_poll() frees it if the dead
+bit is set when it clears the scheduled bit. Either
+mptcp_subflow_free_ctx() gets there first, sees the scheduled bit and
+leaves the free to mptcp_napi_poll(), or mptcp_napi_poll() gets there
+first, does not see the dead bit and mptcp_subflow_free_ctx() does the
+free.
+
+Also skip mptcp_subflow_process_delegated() once the dead bit is set.
+subflow_ulp_release() has already dropped the msk reference by then, so
+the pending actions must not run.
+
+Finally, move delegated_status out of struct_group(reset).
+mptcp_subflow_ctx_reset() clears that group on disconnect, and clearing
+the scheduled bit while the entry is still queued would let
+mptcp_subflow_free_ctx() free a context the napi list still points to.
+delegated_node is already outside the group.
+
+Fixes: b19bc2945b40 ("mptcp: implement delegated actions")
 Cc: stable@vger.kernel.org
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
-Link: https://patch.msgid.link/F92442AF3AAD7C83+20261125023123.4185642-2-guanwentao@uniontech.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-4-278042217e8d@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 
-diff --git a/net/ipv4/inet_timewait_sock.c b/net/ipv4/inet_timewait_sock.c
-index e256c55ce9f2..5601bd03b138 100644
---- a/net/ipv4/inet_timewait_sock.c
-+++ b/net/ipv4/inet_timewait_sock.c
-@@ -333,7 +333,8 @@ void inet_twsk_purge(struct inet_hashinfo *hashinfo)
- 			if (unlikely(!refcount_inc_not_zero_acquire(&sk->sk_refcnt)))
- 				continue;
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index c9d298ef47e0..a700eb698264 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -2702,7 +2702,7 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
+ 	 */
+ 	if (!inet_csk(ssk)->icsk_ulp_ops) {
+ 		WARN_ON_ONCE(!sock_flag(ssk, SOCK_DEAD));
+-		kfree_rcu(subflow, rcu);
++		mptcp_subflow_free_ctx(subflow);
+ 	} else {
+ 		/* otherwise tcp will dispose of the ssk and subflow ctx */
+ 		__tcp_close(ssk, 0);
+@@ -4797,10 +4797,13 @@ static int mptcp_napi_poll(struct napi_struct *napi, int budget)
+ 	delegated = container_of(napi, struct mptcp_delegated_action, napi);
+ 	while ((subflow = mptcp_subflow_delegated_next(delegated)) != NULL) {
+ 		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
++		long status;
  
--			if (check_net(sock_net(sk))) {
-+			if (unlikely(hlist_nulls_unhashed_lockless(&sk->sk_nulls_node) ||
-+				     check_net(sock_net(sk)))) {
- 				sock_gen_put(sk);
- 				goto restart;
- 			}
+ 		bh_lock_sock_nested(ssk);
+ 		if (!sock_owned_by_user(ssk)) {
+-			mptcp_subflow_process_delegated(ssk, xchg(&subflow->delegated_status, 0));
++			status = xchg(&subflow->delegated_status, 0);
++			if (!(status & BIT(MPTCP_DELEGATE_DEAD)))
++				mptcp_subflow_process_delegated(ssk, status);
+ 		} else {
+ 			/* tcp_release_cb_override already processed
+ 			 * the action or will do at next release_sock().
+@@ -4808,11 +4811,15 @@ static int mptcp_napi_poll(struct napi_struct *napi, int budget)
+ 			 * CPU that scheduled it.
+ 			 */
+ 			smp_wmb();
+-			clear_bit(MPTCP_DELEGATE_SCHEDULED, &subflow->delegated_status);
++			status = set_mask_bits(&subflow->delegated_status,
++					       BIT(MPTCP_DELEGATE_SCHEDULED), 0);
+ 		}
+ 		bh_unlock_sock(ssk);
+ 		sock_put(ssk);
+ 
++		if (status & BIT(MPTCP_DELEGATE_DEAD))
++			kfree_rcu(subflow, rcu);
++
+ 		if (++work_done == budget)
+ 			return budget;
+ 	}
+diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
+index 7d226ee38315..7644651f01a8 100644
+--- a/net/mptcp/protocol.h
++++ b/net/mptcp/protocol.h
+@@ -553,8 +553,10 @@ DECLARE_PER_CPU(struct mptcp_delegated_action, mptcp_delegated_actions);
+ #define MPTCP_DELEGATE_SEND		1
+ #define MPTCP_DELEGATE_ACK		2
+ #define MPTCP_DELEGATE_SNDBUF		3
++#define MPTCP_DELEGATE_DEAD		4
+ 
+-#define MPTCP_DELEGATE_ACTIONS_MASK	(~BIT(MPTCP_DELEGATE_SCHEDULED))
++#define MPTCP_DELEGATE_ACTIONS_MASK	(~(BIT(MPTCP_DELEGATE_SCHEDULED) | \
++					   BIT(MPTCP_DELEGATE_DEAD)))
+ /* MPTCP subflow context */
+ struct mptcp_subflow_context {
+ 	struct	list_head node;/* conn_list of subflows */
+@@ -628,11 +630,11 @@ struct mptcp_subflow_context {
+ 
+ 	u32	subflow_id;
+ 
+-	long	delegated_status;
+ 	unsigned long	fail_tout;
+ 
+ 	);
+ 
++	long	delegated_status;
+ 	struct	list_head delegated_node;   /* link into delegated_action, protected by local BH */
+ 
+ 	u32	setsockopt_seq;
+@@ -671,6 +673,8 @@ mptcp_subflow_ctx_reset(struct mptcp_subflow_context *subflow)
+ 	memset(&subflow->reset, 0, sizeof(subflow->reset));
+ 	subflow->request_mptcp = 1;
+ 	WRITE_ONCE(subflow->local_id, -1);
++	set_mask_bits(&subflow->delegated_status,
++		      MPTCP_DELEGATE_ACTIONS_MASK, 0);
+ }
+ 
+ /* Convert reset reasons in MPTCP to enum sk_rst_reason type */
+@@ -808,6 +812,16 @@ mptcp_subflow_delegated_next(struct mptcp_delegated_action *delegated)
+ 	return ret;
+ }
+ 
++static inline void mptcp_subflow_free_ctx(struct mptcp_subflow_context *subflow)
++{
++	long old = set_mask_bits(&subflow->delegated_status, 0,
++				 BIT(MPTCP_DELEGATE_DEAD));
++
++	/* a scheduled subflow is owned by mptcp_napi_poll(), which will free it */
++	if (!(old & BIT(MPTCP_DELEGATE_SCHEDULED)))
++		kfree_rcu(subflow, rcu);
++}
++
+ void __mptcp_inherit_memcg(struct sock *sk, struct sock *ssk, gfp_t gfp);
+ void __mptcp_inherit_cgrp_data(struct sock *sk, struct sock *ssk);
+ 
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index 6f07544bfe40..20d506235074 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -832,7 +832,7 @@ void mptcp_subflow_drop_ctx(struct sock *ssk)
+ 			sock_put(ctx->conn);
+ 	}
+ 
+-	kfree_rcu(ctx, rcu);
++	mptcp_subflow_free_ctx(ctx);
+ }
+ 
+ void __mptcp_subflow_fully_established(struct mptcp_sock *msk,
+@@ -2098,7 +2098,7 @@ static void subflow_ulp_release(struct sock *ssk)
+ 
+ 	mptcp_subflow_ops_undo_override(ssk);
+ 	if (release)
+-		kfree_rcu(ctx, rcu);
++		mptcp_subflow_free_ctx(ctx);
+ }
+ 
+ static void subflow_ulp_clone(const struct request_sock *req,
 
