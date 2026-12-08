@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729729;
-	b=iiN9pjGaSl140YiPDeriu9BSk+45c3YN58bGA/QbyC6nvvhx4AkbdEQ+bYf7UXkL+ZhA
-	 tclZNOMJy7KJmNv4HSR315P7VgSluIoyWnvCi6KkYli+Yf8j4pK8ActpBtlgZIoNA/e2Z
-	 BZtMsGS4bqIGm7C1wOsdL0bVcOqfgvLA7eOGUypLFHWi7YVJxBdQXdDnhFilUJBwz9wr6
-	 zFM/2sonYk1yXo8BGDd7Lgnx4lYad8FBIm7SA1S3vqhXL+UQxJEoIvn8D0iE5+O6q0CpN
-	 mPGexc64HsKdRSNgg716rHLBxyO2mcXlwYUrCm9ZfVNxuvoYIsxKqwvrvzZReqca39g==
+	t=1796729731;
+	b=w0NV4O2kS0phVXwQCGDrPS8By0/Q4XR0ucqe5UtQsOO7sqsKhl22VffL1U70my4jENIh
+	 QkOTEiI+KKbVYECbcRQn+YxGS/b3PLbpP8GAjmXIhPwxli7EpSdVdoE0OYwTqPDXg2wT4
+	 8qOhi/VbrYLPQvNTyebujMIhmlrwzcgXICapewhh7diUE6haRA5+DjvC3t4ENJpsqqiNq
+	 MKNCoGy9+CRB5xvEcdWMRZdzkg7btLkMODkxTDEuB15Vah1Xx5Y/OU/+SOVy3c8V4EaLa
+	 qhYRdWT0gABRp9H64ngPzouPory15vjemVKzBRPan8CUuRsmDqK7VrnzTjU7oAS2Rwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729729;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=XaYhR7DtJg0V6V+8hUhf3Kts2SD6LUT0xuFBvxbzROg=;
-	b=Y5Bk40C/ewJQq2j+2NCD3pbY5+5ZDx8EMWA27CTr+SzNN+fwzCuVWy+UJTQAOoPM3Fob
-	 xTh3mWg+d0BWbWe9C80s0yLrQir38ujKYq7rZG2EWLTNS9/Vjl4+xN0p8REnFD+yhDQAq
-	 NCHOU+U9Bi0oMJB3ADFR3vnfPEWedGUb5hUpCKYDVhY8OLOrfLk7ecpDPqjg2W7Ew3Mql
-	 9Doh775tKO0uDqYViSKVkRHOK/8X4f/AJlFGvBCLM0P0pzwXx41ICseyCQ1d17ZKemH+V
-	 HbSIaHYsTNHAYnrOw8QH9ut4vj8sXREGNMjkIeHdzo5UrWrthOmSobQHqC9L1q117Kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729731;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=hwxSwdkNg48/nlAu+8EJ3wWxQh7zX3kRTGGHCPBTOMU=;
+	b=2XXfLYvB+3BW/ZBcnuXdfTaSUvTYdsM52z7ihFdjZPR1GJ8DTgBQA+8N5DppP1tmIZVJ
+	 wsrCXmovCWi8QRAS03q37sYLMLII1SD19XJH6AzofYL+rVd6m6ixvueWDY1cx9YszvoNd
+	 T7FvNgqcbCK+De6NtTKpktWCnVzyeM4Ii2ZkwwH2Ziv60gKmWf7uj0Mjjle9LaTAZWnYn
+	 ra7keTK4dRynAlI1vPJTJHSArBw/7PX1vjDo9TiOfnqe0qHqlIIbFayFjjwlwryuKLmeq
+	 atSwrWLmKIxiEZV2OMGTvM8M32r0QVqowcshs9UzjyIC+emBc/RqgTbiIlDmY8WzPCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=VRKHC0me;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RHDb+eBy;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C8B606A334
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 11:35:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C8B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17AE7606A32D;
+	Tue,  8 Dec 2026 11:35:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17AE7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=VRKHC0me
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so31540905e9.2
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 03:35:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796729727; x=1797334527; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=XaYhR7DtJg0V6V+8hUhf3Kts2SD6LUT0xuFBvxbzROg=;
-        b=VRKHC0me662lKlJSKOczsTg9Ybc7QCaL9TrCbD+8+9IlJXvxQPlE7m7iE79HtOD6IF
-         2l4M/txdjGLGE4o7ZM8D1DPQ8IiwIdBwPB0MdDzIoXs+tQ4fc/JPVueXtSA+rdfuvIxs
-         Aj1g+pjQ46KlNOIQoBM1om8RwJ20weetXEILOvxrmAPcU0eS57aE0RK1mtbumJ6lHH1c
-         6yhA7Cn9cmhK5Y02AGRoVKhzJeKHX8tbO0DtXeuMy1vm5FzYqYI6z3D/eT6R99ze4Yme
-         xzqqGEMpiA+HJP1PKoAEtgqE3GOWro24voTK6dXN0T19c5nna/NKRXeEVsxFxkqOh3ux
-         LpaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796729727; x=1797334527;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XaYhR7DtJg0V6V+8hUhf3Kts2SD6LUT0xuFBvxbzROg=;
-        b=OsgqR4SCE18iTw7y+XafUtkxrEqL1guYuybPyBT0+1cXaKPuuH+xDDwkSk9a2h47Jn
-         RyTP1QfZymku1yJ0H9TxnagsiBtSs18natPMQexUqIxA1eyE01eCmgMmiCgtpmhdFro/
-         RUk40s0RoPYE+94DiKs/UXWc2COVX9d9vPEQkcOWtXpZJj86Iovxq0XMbTCFZLfVNmJD
-         lZV0nnoGaLTWjAWwBwGpmGgMtxf0VCoRSosCt4EOV0rl+//SKcNDsmEfdZbaeImfNdfr
-         tBkwAkWblaLkkvXNqlFsdZqZMKnbpR1lcnU3d/8hINoqGjOw7M5iWE58XSPCAtqEgwbz
-         LHQw==
-X-Forwarded-Encrypted: i=1; AL+hErHhtTObHksQZlMKm7+owdkJ2H+XavsgTTdWftcABNSOvH7hJsxwJeuTw0iphbSB59HG0otz6hM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+0ObZrSBKVejq3M54Jj2yaoRds/O/JK7aWna0a8was6c6MJRZt
-	OTWWIkpZulR5qgsBdF8mkDc4hMiocBtjYe630t6qqmYuIpUtUZ8TTL6Y5mSPpggjOmp9
-X-Gm-Gg: AZFdTZdyZ1ifselZh7iWpJT+XJaKY7wNCQjao3PQYgGPogiD9y3Jq2447T2o/MZVIwd
-	VPjBOyWopce2CnJUpkMZw/SeX78X3fAqcPrLAceD0vbTKHkNLhZ6tNaGn7Dgjs9Hraq8YataGnv
-	alIBz+eZGHmpjeU3nLiJd8WwWfTSJ2M1OSyVvcIMufxuAjs0CJFTLaBq1XW8IAO476gW1wp/dZC
-	Dc4wgGKa4CPxBckywoa1c75O/B7HIu17nZg9//YUj3vnUOwdKq7WsczYlabOzFQtA0vbCWSLfWx
-	VmOfUO8L5yZZQuAV+0Zs6I7dzd8idDW8xGzLlNmPkrR17iJ3RQgTMEeGlKTGWHtOV19MIrigw/m
-	vkPjEGao23oRpI9Ts8Tj8UKR7m27IbA6orJTSiMj50TVh13qPyJY6SF2ifua+ZI+PFuImfMiFzQ
-	s/2NqPx/dcJTY0myqUjkKoT0+OwgGLdX4o0GO/O9x490qVLWBuEdIrSuN3YqJOfodB2BBmtfpoj
-	G6W3ze9HwbR8z0dWDhMGGERxOlpaghzh7Vo/9esHnmu/zjyFAMJrhQ5kXsHC7011S2MRDQa6GyX
-	SriIBuNdPJ3VfkCucMl1RVUlm47qTy6cQtGe8rRcEhD6OdIF8oIq0WLSv2dwfxuSjyig+f5BLRI
-	Fy7ZT/DXbqyzuyH0KNiqKcVNBzu3oj8HCX9vL/JLaEGLiBbShYg2qf3d9
-X-Received: by 2002:a05:600c:314:b0:4bc:aa2:3088 with SMTP id 5b1f17b1804b1-4bc0aa231damr15268975e9.3.1796729727012;
-        Tue, 08 Dec 2026 03:35:27 -0800 (PST)
-Received: from ?IPv6:2003:cf:572c:2800:5a3f:82d4:2be8:561d? (p200300cf572c28005a3f82d42be8561d.dip0.t-ipconnect.de. [2003:cf:572c:2800:5a3f:82d4:2be8:561d])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07c55014sm46433265e9.2.2026.12.08.03.35.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 03:35:26 -0800 (PST)
-Message-ID: <1ff67cb4b6cb49a4b3f988a8ae44bc8a25b62147.camel@amutable.com>
-Subject: Re: [PATCH 1/2] ovl: compare lower idmaps by their mappings
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Amir Goldstein <amir73il@gmail.com>, Christian Brauner
- <brauner@kernel.org>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Giuseppe Scrivano
-	 <giuseppe@scrivano.org>, linux-unionfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, =?ISO-8859-1?Q?J=E9r=E9my?= Jean
-	 <Jeremy.Jean@oss.cyber.gouv.fr>, stable@vger.kernel.org
-Date: Tue, 08 Dec 2026 12:35:24 +0100
-In-Reply-To: <20261208100808.1221072-2-amir73il@gmail.com>
-References: <20261208100808.1221072-1-amir73il@gmail.com>
-	 <20261208100808.1221072-2-amir73il@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RHDb+eBy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=hw
+	xSwdkNg48/nlAu+8EJ3wWxQh7zX3kRTGGHCPBTOMU=; b=RHDb+eByORhEKZgJQp
+	g5yTqVp7hHT3qToVldn0GZKcL5b7P6bmZZiCXj49FmLNDq1Jyuo/AH2HPaMyPUh9
+	domGPIarTJcocTuVpmJ42c/GjxGUH9ODuBTTrbryKhrRR7EHWIEiH32DABhDRn7+
+	oroCc2UCJm2oiQ9nTXIQRySEs=
+Received: from localhost (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wBnRyRY6xdrXqU+NQ--.56502S2;
+	Tue, 08 Dec 2026 19:34:49 +0800 (CST)
+From: simplemessager@163.com
+To: Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] mm/hugetlb: restore -ENOMEM on UFFDIO_COPY allocation failure
+Date: Tue,  8 Dec 2026 19:34:19 +0800
+Message-ID: <20261208113446.10842-1-simplemessager@163.com>
+X-Mailer: git-send-email 2.47.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,133 +63,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wBnRyRY6xdrXqU+NQ--.56502S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uF4DXr13tw47try3JFyxKrg_yoW8tw4UpF
+	Z5Cas5Krs8tr92kw1DJ34Iqas5Ka4xCFWDWryvvr12vw13Kw1UKr1Igw1Sqa1kZFZxX3yF
+	vrWYvFZ09r1UAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UNmRbUUUUU=
+X-CM-SenderInfo: hvlp1z5hph22hdjh2qqrwthudrp/xtbCzRmxSWsX61mCYAAA3A
 
-On Tue, 2026-12-08 at 11:08 +0100, Amir Goldstein wrote:
-> With index=3Don or nfs_export=3Don, overlayfs fails the mount if two
-> lower
-> layers on the same filesystem have different idmaps.=C2=A0 It compares th=
-e
-> idmap objects, but every mount_setattr(MOUNT_ATTR_IDMAP) call
-> allocates
-> a new idmap object, even for the same user namespace.=C2=A0 Container
-> runtimes, such as podman with --userns=3Dauto, idmap each lower layer
-> with its own mount_setattr() call, using the same user namespace, so
-> their mount now fails, although all the layers map the same ids.
->=20
-> Add mnt_idmap_equal(), which compares the uid and gid mappings of two
-> idmaps, and use it to compare the lower idmaps.
->=20
-> Fixes: 720f40c05b27 ("ovl: reject different lower idmaps on the same
-> fs")
-> Closes: https://github.com/podman-container-tools/podman/issues/30442
-> Cc: J=C3=A9r=C3=A9my Jean <Jeremy.Jean@oss.cyber.gouv.fr>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+From: Mingyu Li <limy83@chinatelecom.cn>
 
-Hi Amir,
+Commit 060b6c72ce94 ("selftests/mm/uffd-stress: make test operate on
+less hugetlb memory") accidentally included a diagnostic hunk in
+hugetlb_mfill_atomic_pte(). The hunk uses hugetlb_walk() to classify an
+alloc_hugetlb_folio() failure as -EEXIST when it returns a non-NULL PTE
+pointer.
 
-LGTM, please feel free to add:
+mfill_atomic_hugetlb() calls huge_pte_alloc() before invoking
+hugetlb_mfill_atomic_pte(), so the destination PMD slot already exists.
+On x86 and arm64, huge_pte_offset() returns a pointer for an empty PMD
+slot as well. Consequently, the diagnostic hunk reports -EEXIST for
+folio allocation failures while the destination PTE remains empty,
+instead of returning the allocation failure as -ENOMEM. Userspace
+userfaultfd handlers can then misinterpret an out-of-memory condition
+as an already populated page.
 
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+Remove the accidentally merged hunk so that allocation failures return
+-ENOMEM again. Keep the uffd-stress hugepage reservation change intact;
+it is the actual test-side fix for the racy allocations.
 
-Kind regards,
-Alex
+Reproduced on arm64 under QEMU with an empty hugepage pool: UFFDIO_COPY
+returned -EEXIST with the destination PTE not present before this
+change, and -ENOMEM with the PTE still empty after it.
+uffd-stress hugetlb-private 128 32 passes before and after the change.
 
-> ---
-> =C2=A0fs/mnt_idmapping.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 | 37
-> +++++++++++++++++++++++++++++++++++
-> =C2=A0fs/overlayfs/super.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0 |=C2=A0 2 +-
-> =C2=A0include/linux/mnt_idmapping.h |=C2=A0 1 +
-> =C2=A03 files changed, 39 insertions(+), 1 deletion(-)
->=20
-> diff --git a/fs/mnt_idmapping.c b/fs/mnt_idmapping.c
-> index bed57094cef00..70c3ff74933f7 100644
-> --- a/fs/mnt_idmapping.c
-> +++ b/fs/mnt_idmapping.c
-> @@ -340,6 +340,43 @@ void mnt_idmap_put(const struct mnt_idmap
-> *idmap)
-> =C2=A0}
-> =C2=A0EXPORT_SYMBOL_GPL(mnt_idmap_put);
-> =C2=A0
-> +static bool uid_gid_map_equal(const struct uid_gid_map *a,
-> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 const struct uid_gid_map *b)
-> +{
-> +	u32 nr_extents =3D a->nr_extents;
-> +
-> +	if (nr_extents !=3D b->nr_extents)
-> +		return false;
-> +	if (nr_extents <=3D UID_GID_MAP_MAX_BASE_EXTENTS)
-> +		return !memcmp(a->extent, b->extent,
-> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 nr_extents * sizeof(a->extent[0]=
-));
-> +	return !memcmp(a->forward, b->forward,
-> +		=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 nr_extents * sizeof(a->forward[0]=
-));
-> +}
-> +
-> +/**
-> + * mnt_idmap_equal - check whether two idmappings map the same ids
-> + * @a: the first idmapping
-> + * @b: the second idmapping
-> + *
-> + * Each idmapped mount created by mount_setattr() gets its own copy
-> of the
-> + * idmapping, so two mounts idmapped with the same user namespace
-> have
-> + * different idmapping objects.=C2=A0 Compare the mappings themselves.
-> + *
-> + * Return: true if @a and @b map the same ids, false otherwise.
-> + */
-> +bool mnt_idmap_equal(const struct mnt_idmap *a, const struct
-> mnt_idmap *b)
-> +{
-> +	if (a =3D=3D b)
-> +		return true;
-> +	/* The nop and invalid idmappings have empty maps */
-> +	if (!is_valid_mnt_idmap(a) || !is_valid_mnt_idmap(b))
-> +		return false;
-> +	return uid_gid_map_equal(&a->uid_map, &b->uid_map) &&
-> +	=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 uid_gid_map_equal(&a->gid_map, &b-=
->gid_map);
-> +}
-> +EXPORT_SYMBOL_GPL(mnt_idmap_equal);
-> +
-> =C2=A0int statmount_mnt_idmap(const struct mnt_idmap *idmap, struct
-> seq_file *seq, bool uid_map)
-> =C2=A0{
-> =C2=A0	const struct uid_gid_map *map;
-> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-> index e61aab1999d36..36a9d7e1372b9 100644
-> --- a/fs/overlayfs/super.c
-> +++ b/fs/overlayfs/super.c
-> @@ -1157,7 +1157,7 @@ static int ovl_get_layers(struct super_block
-> *sb, struct ovl_fs *ofs,
-> =C2=A0
-> =C2=A0			if (!fs->lower_idmap) {
-> =C2=A0				fs->lower_idmap =3D idmap;
-> -			} else if (fs->lower_idmap !=3D idmap) {
-> +			} else if (!mnt_idmap_equal(fs->lower_idmap,
-> idmap)) {
-> =C2=A0				pr_err("lower layer '%pd2' conflicts
-> with idmap of another lower layer on the same fs, mount with '-o
-> index=3Doff,nfs_export=3Doff' to override.\n",
-> =C2=A0				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 l->path.dentry);
-> =C2=A0				iput(trap);
-> diff --git a/include/linux/mnt_idmapping.h
-> b/include/linux/mnt_idmapping.h
-> index 78eeef4c29965..79f159ae20e34 100644
-> --- a/include/linux/mnt_idmapping.h
-> +++ b/include/linux/mnt_idmapping.h
-> @@ -123,6 +123,7 @@ int vfsgid_in_group_p(vfsgid_t vfsgid);
-> =C2=A0
-> =C2=A0const struct mnt_idmap *mnt_idmap_get(const struct mnt_idmap
-> *idmap);
-> =C2=A0void mnt_idmap_put(const struct mnt_idmap *idmap);
-> +bool mnt_idmap_equal(const struct mnt_idmap *a, const struct
-> mnt_idmap *b);
-> =C2=A0
-> =C2=A0vfsuid_t make_vfsuid(const struct mnt_idmap *idmap,
-> =C2=A0		=C2=A0=C2=A0=C2=A0=C2=A0 struct user_namespace *fs_userns, kuid_t=
- kuid);
+The analysis, reproducer, patch, and testing in this commit were
+assisted by an AI coding assistant.
+
+Fixes: 060b6c72ce94 ("selftests/mm/uffd-stress: make test operate on less hugetlb memory")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-7c419b15-b76f-4716-a7e2-14621e77e469
+Cc: stable@vger.kernel.org
+Signed-off-by: Mingyu Li <limy83@chinatelecom.cn>
+---
+ mm/hugetlb.c | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index bf1d0474034e..e374650a28e1 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -6462,11 +6462,6 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 
+ 		folio = alloc_hugetlb_folio(dst_vma, dst_addr, false);
+ 		if (IS_ERR(folio)) {
+-			pte_t *actual_pte = hugetlb_walk(dst_vma, dst_addr, PMD_SIZE);
+-			if (actual_pte) {
+-				ret = -EEXIST;
+-				goto out;
+-			}
+ 			ret = -ENOMEM;
+ 			goto out;
+ 		}
+-- 
+2.47.2
+
