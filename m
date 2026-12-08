@@ -1,62 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751888;
-	b=BMybGVJ+ye4yY7UChnQN94zmt4hu37hP3kHW2fBdNb/tMoDXcRonzp3Y+2YuyHGwhBYS
-	 HS6U+hJ5YeoUwoXz6c4Otsstq8sH6+0TuM4ojwO5ZBJ8siRTShmi5K7+2HX34CB1ALJpV
-	 pFdZnCSTxyiqTKUHy3pR/K7o/5GrFwN6tem8bKonEPqc9Jaud/XzzgzwMXr7xqP3G5PxS
-	 i3f6VIwo9Qkqwm6b19AKDl0wCOG/Fq1IrVV5bAPtRiieIQU1Mor8Ur86gwyHXyjz1A3iE
-	 20AcDN0dEeUguArsfSQV7EdmFZJ8OphIKsSg0s/xoLPp8h8QJZt3U+MH71nAH7HJWbg==
+	t=1796752040;
+	b=RngZv+RKyOUM2xWajLNEzQQTLDMBi54okflyC+/MsaQQDHbuyt5VQtpPHGoQxNWDJMBQ
+	 RsAvk/v/A8B4c/Et2PHbMLs2neR0UD2G7AVwAY+phQKAgKvzU6nuJ9BndFgdEo5Edx4di
+	 Bsx6Kk+wYoAINWmYpCY7sUs8RTopdHaLE98g7SkeS5uf4iym8O1LgzCWnXZzSvHs340W+
+	 Q29/LTA62HQtTZyIp7zQPGsZYQd7FMtqXrLEJWppeD5rqkPGTcKO7CY9BkZSKk5k5g/to
+	 //ftEBpPj8Jlww01dIhGDJ4Zi+qdkg9Y9Jn0FUJthB5+aZlzAcyNMI9zAodScvtgIRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751888;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Bra4nm1cEVIeSMH9GfjPi74p8Bn6jOJOmVujsDMZNUg=;
-	b=NhnarlwHDembMblEfx85SXUq7FW7vteugE27/pJzx+7awZBNJ5UaZ+Hpc9wHmZJerEEi
-	 Gg6Y3o42/aCNJKK3GmJChY1x6ytUEd9L6a0p3lJjeaULgnRqi4enRZ6P6NNy469Os71UP
-	 5A8vDlGKJNth1ZkHYVIS1v8TvZgCpiSW+qq1moU4PzKesNT0XFI+r0+ENfF70dSxqzyZC
-	 4P24WZ5elv7zxhlOVEFnmid1v9l9iSWjkSnrgB8ZksJN0C2duOyZJ7E/md+B0wA0850aS
-	 3hN+bseDtcMizRpt6UObiWhBGeJVDGHXjCCWBPWo5Ts4D6t1a5SNX1JzZ0Cm+Xmfuyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752040;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=4NeL0K1L4onAXrlYzc+1Sy4x0W3zqPLB3hrpLpLD7V8=;
+	b=UEufJzuZNf2nkaMeeid2QCCVWaZvoiadfTMU1GBfAGQ8JARhcewTe9ylnMSE32BH2q8y
+	 823vJorRZjR65/AzaLVU8XCLn2Rsfuuoe7WjD/y/aIq4HRQaoT6PFauIu4EDeKJDekoTC
+	 0vkBqJcer62QcULEJ61tTjTsy7mlfGY2PkmKjq9FxMZ/3IYQ2c+mBxZROSdD7xKwoLDYJ
+	 HynDBtcgMsP8i8Yq3B7gJQebfY+7ASseMrjt4vYwL0NDE4hJItRS+oZLH25yFsWR2kJUK
+	 zKnX7Dfcgr227rQoZxQISh+hNhzFkxmSEw1a7Eo419CP2JcykqPs5J2CIwDQhIOs7wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPaG80E4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=o7uR9r2T;
+	arc=none smtp.remote-ip=185.125.188.123
+Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36941606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:44:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 017DD606A681
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:47:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 017DD606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPaG80E4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E601D1F00936;
-	Tue,  8 Dec 2026 17:44:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796751888;
-	bh=Bra4nm1cEVIeSMH9GfjPi74p8Bn6jOJOmVujsDMZNUg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fPaG80E4JiTpSRUzjoU2p4If4IM+Q5Dl7/FAzjBXg1ldNz89sixTfKGVGRUQqHGpD
-	 NwUZPMWQyLxQWsVUmZ6xKmhxF7NsKsvBHKukrvomHQP841qoH6SzE/Y167/rUkAnGA
-	 jH2bxlJnhXbuV5jVv5Vpi1Qp0+NZFnEXtE4yjkhw0VcXXqVwnzJOFqqS5z5zjKGnWr
-	 iR3a5MSx7urkLnN+NvAyZmSuBmXrmF7jDawlcnSHVeunPrAmXILa+cifOr2bVe/jzm
-	 Tm24hAyrU4w/8sSxPJDD9P30iMZvbku5xqy/tUj2OeBSo5qqQw+/3loWJjirWGhMWj
-	 WeJT/w8pkcHMQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	Chris Mason <mason@kernel.org>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Barry Song <baohua@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Zi Yan <ziy@nvidia.com>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Chris Down <chris@chrisdown.name>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] mm/huge_memory: use NOFS when allocating while splitting folios
-Date: Tue,  8 Dec 2026 12:44:45 -0500
-Message-ID: <20261208174419.3238228-1-sashal@kernel.org>
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=o7uR9r2T
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 0F3033F6FC
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:47:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1796752037;
+	bh=4NeL0K1L4onAXrlYzc+1Sy4x0W3zqPLB3hrpLpLD7V8=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
+	b=o7uR9r2TT7m6FzTuIQIjVEgrPPNyXR4Vl7FqOWWJHjCKhIOjO9mMN/Iw9TS4M7MBf
+	 KWTmd3R/yLRo4yzVeTi4C0rOeeaZVjjXbISfNiYOkY63Egmy+GKPIlkMoRV20QRLH9
+	 QGM5edyO768ewOuA6owKmp/7jV8dCZKU4gV01L1/wTJcewU4EBEbyL0jaSOfOVovSV
+	 PXMD8AE9QAEqqa3h/lv7dU1nJyjfyfMS636WGHiLs7z4E6ZzyD5435zH50ZNGYMuKO
+	 CVA9N0OCxxxJnp/18zdvYixPe+vqTDYvQwY26YHSnTU5dL+DZsqpjD/RuZyV/umdni
+	 OZ5As2+Z05AJwKZMiw+tgH7d+oUXCjDDJTgG6Fx7I1E3PwCDdlUCswcktFxHEWzBf4
+	 8JQkfSBKqmrqddEKTGsLvECs/oZnCW5hUCT90Ow876TNY8reRr7p8c5STHCnNRsqj8
+	 fL23i7VgYKavxxQ4TjT0m8d6eERTlZ4ApCk+/4Ak1B6Ak0XcfYCFDBm+Hn685OZDJD
+	 rCDyptxDdVxt0SLnbaeDoH/YkHBlhDo1Ptm14mlk2wEYKip2Nm29cRn3+pWTYHpcYN
+	 0d1YdvakfUGLp5O6Fjtw1i6Ml5YBlftZaJvxnjG5YulXEojNOHbHT71+2t/f4exM4j
+	 N4eLY+MzxA8O4BhNIRnEFaZI=
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bbb2a62535so33400575e9.2
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 09:47:17 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796752036; x=1797356836;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4NeL0K1L4onAXrlYzc+1Sy4x0W3zqPLB3hrpLpLD7V8=;
+        b=DfCoqZh+rWLTTyv8VvxvjlGROx5l+rUWmaje9Y8CXleIEegRBQdJ+fNnNa/F0Hxdkb
+         7jo32jFdiKvP2Ratzrus3Gev1/ZbkmHx11UxCbZ6DjAqz/8Q3a8lOhUb38lnbQwTGjnG
+         aciBar1eLf49/0nOZaRiCHdmJ+LpMa+ep33ElZ0k7NPqBcQiYZ+cI7b63/OwXI6RKlXe
+         E7rZFJePl7XHeXJAr8nghavM8HmfdHNUFu5UnnlcS+OlNFuZc2pOX3eoALz8fzX9A+/0
+         Tx2q3K33WNpfpJVIEGWkASD+iVjF6SrpUQaNG8V/bojmFEcIMOUQPAiNyPgTAbezL2WE
+         bEdQ==
+X-Forwarded-Encrypted: i=1; AL+hErF5ongYFzcj1El+z5J+DGYSznV8tCt0CowD9XjCNOzUXibbvXYymh8PWXagusSjNKpRXZWRKkQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Ctpxw/hfxQdVU1WOjZpfQXkjTnljtieNFgL/tntFQI8+oblMs
+	KS1uiI3iSNZxwY+KVhR0k3/s5v8J+2lHWBZ45ljSIj/VWgCobWmi2bYJtSbm5X2cItxflgeqW72
+	s2xuLDJO67QbSJCnBJ0gwbxCUNg+GwRC4VQxxGP+S4xAZOPDeJ2R2DpuR1wk1pbOQItXlVDW5OA
+	==
+X-Gm-Gg: AZFdTZfhEmlenPvJHXqO5vqGAVa4kR0CcuZFg359j7bMxpwy6TJ2wuZDl3+BMjHQNah
+	x4HxfYm4ygqhL3BzEYBNAJTkrDepYD8ztWTpx5469QzjR5ALw/uq/MWIjNLfvXL/FjMVYLfAdfk
+	braaj+H5QX/i2WCmrQcIdKd0wk/3w525fNF5ZrHaI6MwhIfQTnYNcfjcHBZ9VdDVu5NY734W6or
+	ABUVu1XWGp24U5044WnaKNTeBnfvJ2A8YbjZq/RDYs8LLepjfSnFp+4EmNsVLfNe4CXNu+tHjNM
+	cZvdi2iXns8Z/2aMllE6tS8XKRqFX5/gMpXFL/qq8wSzxYExhxAKHQSI3DUUae8srkMnFdNEII/
+	8QHEq5t9R2HfZBMOUyhBTsJrCJl3v2qSrjtQSOoIhXAZLTvKz2UnQ/OZ4x/kA0F2PHREfsVsNqA
+	O2lSQRoIKkOepJEz46qp1Ajq0TFWc6O+6kJsfPkPsasAk=
+X-Received: by 2002:a05:600c:8b17:b0:4bb:db77:2a61 with SMTP id 5b1f17b1804b1-4bc0ed2ef02mr1274895e9.22.1796752036541;
+        Tue, 08 Dec 2026 09:47:16 -0800 (PST)
+X-Received: by 2002:a05:600c:8b17:b0:4bb:db77:2a61 with SMTP id 5b1f17b1804b1-4bc0ed2ef02mr1274565e9.22.1796752036226;
+        Tue, 08 Dec 2026 09:47:16 -0800 (PST)
+Received: from localhost (cos2-04-b2-v4wan-171603-cust203.vm10.cable.virginm.net. [81.105.59.204])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ed62663sm518235e9.3.2026.12.08.09.47.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 09:47:15 -0800 (PST)
+From: George Vernon <george.vernon@canonical.com>
+To: trondmy@kernel.org,
+	anna@kernel.org
+Cc: George Vernon <george.vernon@canonical.com>,
+	linux-kernel@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	contact@gvernon.com,
+	stable@vger.kernel.org
+Subject: [PATCH] NFSv4: Apply attributes before installing a directory delegation
+Date: Tue,  8 Dec 2026 17:46:47 +0000
+Message-ID: <20261208174649.207365-1-george.vernon@canonical.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120718-variable-mortician-29c3@gregkh>
-References: <2026120718-variable-mortician-29c3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,110 +112,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+_nfs4_proc_getattr() installs a directory delegation immediately, before
+its caller sees the attributes returned by the server for that
+directory, which may have changed.
 
-[ Upstream commit b4f63023d7cc2cd824f982a6f76ceb462b51fed7 ]
+nfs_update_inode() then sees have_delegation is true, and doesn't enter
+the logical branch for a non-matching cached change attribute [1], which
+would otherwise invalidate cache data and revalidate the directory's
+dentries. This is correct for changes made by the client while the
+delegation is held, but wrong for changes made before the delegation was
+granted.
 
-Splitting a file folio might allocate memory for the xarray and call
-filemap_release_folio(). If either ends up in direct reclaim or
-compaction with __GFP_FS, we can deadlock on the folio lock.
+In the case that the server reply which granted the delegation to a
+client also has a non-matching change attribute (such as after the
+creation of a new file by another client), then any existing negative
+dentry for that file is not invalidated and wrongly persists, causing
+lookups on that file to fail.
 
-For example, when reclaim evicts the inode through the dcache shrinker
-it can wait in truncate_inode_pages_final() for the folio that we hold
-locked:
+Apply attributes with nfs_refresh_inode() before installing the
+delegation, to ensure that attributes and dentries are invalidated by
+the normal paths.
 
-    try_split_folio()
-      folio_lock(A)
-      split_folio_to_list(A)
-        xas_split_alloc()
-          try_to_free_pages()
-            super_cache_scan()
-              prune_dcache_sb()
-                iput_final()
-                  evict()
-                    truncate_inode_pages_final()
-                      folio_lock(A)
+[1] https://elixir.bootlin.com/linux/v7.4-rc2/source/fs/nfs/inode.c#L2340
 
-This example requires that nothing else holds a reference on the inode,
-and can be triggered most easily with FUSE, which evicts inodes on the
-last reference.
-
-We really must not allocate with __GFP_FS while holding a folio lock. As
-Willy explains [1], direct compaction can also trigger deadlocks.
-
-Further, xas_split_alloc() charges the XArray nodes to the memcg, and on
-cgroup v1, memcg reclaim waits for file folios under writeback if
-__GFP_FS is set. That can deadlock if writeback waits for a folio lock
-that we hold, for example with ext4.
-
-Let's fix it by splitting folios in a NOFS scope, so callers don't have
-to care. A NOFS scope also covers allocations that filesystems make with
-their own gfp flags, for example in filemap_release_folio().
-
-On NFS, splitting folios with pending writes or ongoing writes to
-fscache might now fail slightly more often, until these writes have
-completed. On netfs, only folios that are being written to fscache are
-affected. All fairly irrelevant.
-
-This has medium urgency.
-
-Fixes: 6b24ca4a1a8d ("mm: Use multi-index entries in the page cache")
-Fixes: eef88fe45ac9 ("s390/uv: Split large folios in gmap_make_secure()")
-Fixes: 789763523fb4 ("xarray: honor XA_FLAGS_ACCOUNT in xas_split_alloc()")
+Link: https://bugs.launchpad.net/ubuntu/resolute/+source/linux/+bug/2178273
+Fixes: 156b09482933 ("NFS: Request a directory delegation on ACCESS, CREATE, and UNLINK")
 Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Barry Song <baohua@kernel.org>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Link: https://lore.kernel.org/r/awSgk1VTUsiVQOAT@casper.infradead.org [1]
-Link: https://patch.msgid.link/20261124-migrate_reclaim_deadlock-v2-1-03cc147e1e36@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Moved the NOFS scope from __folio_split() to split_huge_page_to_list_to_order(), placing it after the early validation returns. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: George Vernon <george.vernon@canonical.com>
 ---
- mm/huge_memory.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+This is a minimal patch which should backport cleanly to stable 7.3.8.
+The cost is that we call nfs_refresh_inode() twice for the same server
+reply. Avoiding this would require a larger refactor, which I'm happy to
+discuss if it is preferred.
 
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 5648ea00d94fa..3b288b1c4c8cc 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -3545,6 +3545,7 @@ int split_huge_page_to_list_to_order(struct page *page, struct list_head *list,
- 	struct address_space *mapping = NULL;
- 	struct anon_vma *anon_vma = NULL;
- 	int order = folio_order(folio);
-+	unsigned int nofs_flags;
- 	int extra_pins, ret;
- 	pgoff_t end;
- 	bool is_hzp;
-@@ -3605,6 +3606,14 @@ int split_huge_page_to_list_to_order(struct page *page, struct list_head *list,
- 	if (folio_test_writeback(folio))
- 		return -EBUSY;
- 
-+	/*
-+	 * We might allocate memory while holding the folio lock. Direct
-+	 * reclaim or compaction could try evicting the inode, isolating and
-+	 * locking our folio, or wait for writeback on cgroup v1, to then
-+	 * deadlock on folio locks.
-+	 */
-+	nofs_flags = memalloc_nofs_save();
-+
- 	/*
- 	 * switch to folio's memcg as xarray node allocation can happen and
- 	 * needs to charge to it.
-@@ -3766,6 +3775,7 @@ int split_huge_page_to_list_to_order(struct page *page, struct list_head *list,
- 	if (order == HPAGE_PMD_ORDER)
- 		count_vm_event(!ret ? THP_SPLIT_PAGE : THP_SPLIT_PAGE_FAILED);
- 	count_mthp_stat(order, !ret ? MTHP_STAT_SPLIT : MTHP_STAT_SPLIT_FAILED);
-+	memalloc_nofs_restore(nofs_flags);
- 	return ret;
- }
- 
+Tested using a reproducer for the steps described in the linked
+Launchpad bug. The reproducer spins up three VMs using LXD, each running
+a 7.4-rc6 kernel. The bug reproduces with mainline 7.4-rc6, and not with
+the patch applied. I will upload this reproducer as an attachment to the
+Launchpad bug report.
+
+ fs/nfs/nfs4proc.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
+index 6759fa61b9b4..83e41fd43bbc 100644
+--- a/fs/nfs/nfs4proc.c
++++ b/fs/nfs/nfs4proc.c
+@@ -4495,6 +4495,10 @@ static int _nfs4_proc_getattr(struct nfs_server *server, struct nfs_fh *fhandle,
+ 		case 0:
+ 			if (gdd_res.status != GDD4_OK)
+ 				break;
++			/* Attributes must be applied before the delegation is installed */
++			status = nfs_refresh_inode(inode, fattr);
++			if (status)
++				break;
+ 			nfs_inode_set_delegation(inode, current_cred(),
+ 						 FMODE_READ, &gdd_res.deleg, 0,
+ 						 NFS4_OPEN_DELEGATE_READ);
 -- 
 2.53.0
 
