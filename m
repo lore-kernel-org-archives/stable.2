@@ -1,104 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.133
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796746623;
-	b=s0xrI5xIprK2WeWOOr6HWUJq0veDclWjUYmQHbR0j6JVI9fF+HoHmuhxInUWmfThqm18
-	 uc9jZiWe+qja5rCeYLSkR5A22kSsBXYaJguOo5aCj2s9PNIJrRsWV3w5rArx7leAPMbYn
-	 AKswh0AoEyYpiMyB9MryleWECXt6l/ej7wMQcXions7yBJgONxSZtdGomzcy+KX3m1gWS
-	 NHEHqWPZrdIbNRaHGTX60MLGjZU9HbRa6NLmVgQJ8/oZQ4+dXj8pwOweYTuuQOamPJQQg
-	 CDkpfqxp9s1CqsJ6a4fjCY9ebzHaN4qjT1GYZfgAI26aURZsiIHYFg4GydWRHrFMnyw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746623;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lb9fXD8YZ2VwyP6dwvqJWGeuA/idB423tuyBamKcd4w=;
-	b=xfT3K7iL7UMnMeMSReCMYM3yLpjgzA6Zr09RYJ7kEpmgOhxE80p5hMG+owvREwIOap6j
-	 y+fMNbp1AAjE9Z7T0xdBO3MgzVu5c+79r2vFZqalY86/dd5GkQFuupd4OYybkgVvTK1Vo
-	 FRmf57qBCIk2yZcHfyIVt8W1UP/wAQH+/KwM9i0i5AhdwdU2nuhJRPfHz2l5WnDLHYQKz
-	 NCuy1gjIg+LvdMbb7XFbSphBkdTe3VJJ6bRhbENMe8u3JYhpNrdw/eRGcCriDLEjt40Gq
-	 FihbmUaWhob1cuzIqB2z4GCtd0B9scKG2eg+LcadxZFofKBYOoe6ZBqAN0b8sYnehEA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=ceBAp3ht;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.133
-Received: from CWXP265CU008.outbound.protection.outlook.com (mail-ukwestazon11020133.outbound.protection.outlook.com [52.101.195.133])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796746656;
+	b=vTk9tVjIp1EOlfKVH6oxh42JDP1oVVxvd/zdNStUq/6vAgmR23tMDQv7bIDlrTsd7LXL
+	 Wnyo0RK0OskVdu5qFyhycGAepNpXTb+3wfHsPUH8+ykutv3rFxmNUqOKz/5W3Jfu3q40H
+	 MXs/CcypKCo+57YXC6eUlBWAA2cQ/wRndD4SprfGozZyQaq5jn0+BHtlS+XH60ANnSsMu
+	 rofve1JioDFa3GzUwhsMQHq2yOBIyFmOz95mcVeDDaOnfUPRSaustB9ShivBUoYFCzQBy
+	 qLZF3hcyHTMUKIHIZ7G6na7a0fwXUeSkbuGsY3dzloTqJ8XvlfavHtTko7oEO4ivvVA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746656;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Zs169OZm4DzYfOV2i1m8r42M+J2OVMCdF2SA5otg7m8=;
+	b=tPNhmNH1DGTT2o/7WlImGvo8HeG7OpnTbIq+13fFLVYW4Pl4LJwlbs0dDj6Qb1liKfY/
+	 hEepCOzNku+4yi+uQ2tT/KPfrukU2yw4S5G5aT7OchFfC2k58W2nJfR/PFAPRa+UzGC5T
+	 JOHz9VZhLTNMIKLLhj6CwSOgHfcI/ihF1JTNEZC0qIAbP1Zn8XC0vmGr0QXBOUWqiHbRn
+	 7mOCUNmRabGkgqTANwv17QdzSHG+09rOL86DBzxlu9BGHdKZ9Th2hCMFfcAYcqgRp1sEd
+	 ifgK5Mgbiz2zNjlVS9rg75g01SkD+ufJHutBrN3iF0unDqAFk+RKoxy4JjeiOQPK80w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ds+1EVmV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA2FE606A31D;
-	Tue,  8 Dec 2026 16:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA2FE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94869606A333
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=ceBAp3ht
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fcajJo3IRbqzYtooYXE+kuUYZIyCQRBKzQ0zJgarsLlVHQYXD3f7+heO3p4Byc5RUzAIzq6FEHy0S7vi/LswAKdsl19B9pNhuphmNXSuRtveHXpkaFBdZ1th7+pVnqV2kIJvy2OUhv4lFkLA7JtH+OO6oxWmWd1V2pSrirRmDGm1Vt6QxHo5U8APVsDe4E58z2K3mdQOSXsoahMJFb7QnyfTiUjg4wbZ1AVL6xmG+05tlQk2JKuvdk3X1NVmnVz2EKFw2T2W2On7OIkc8XuKLvp85Is4YOZ+Tz3kiEmya7uW7Gk8y32nlpW9L4OLSAUK39Txj+RRbmBIVlQ8Vw/dQA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lb9fXD8YZ2VwyP6dwvqJWGeuA/idB423tuyBamKcd4w=;
- b=YrlajpwbUC4mFoyFxrM+wgQmkIZ6kRAh7k0/YOcwE8hFtX/zdsLFt3cFckjYZBSGKqZxavNoG4VGXKYKVYqEJKB6+eKzsnB3Fkd1A9iQD8+kzYVX1/bd4IkTGG0RGUOw5MK3gKuIhQPsw2ukqlHfroH+/b9AARwpHAfGZhglCjo3XVesgx9rCCjHOgyQMSJxng6zZ/Xa5vNS1aMWrWiYV8nJoHhfnJj7yN9kEhBuY4MVNkr8nHXIE8/39qHjtI2LEc3H4IxAs4bBJIh3dlmrRD1t2oYO3Dq2zuaRyyRlJjgvJYjuYMzc1NBC2/Zoa41WSqGJxLdMfVyOt8EMbdwRWw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lb9fXD8YZ2VwyP6dwvqJWGeuA/idB423tuyBamKcd4w=;
- b=ceBAp3ht1Uf64SWFjITnj4VTIfku4uoHa10l1VDwcNOfzKnIv0dEBgtn0boo9G0ojGXqiFBVCnM/A5MZl2WYL6JlUsfRHkLPqAaisS2ZsYaJGTC9e+HIZCpxrtXus4Hzx2h3fk9GUwZuz8cvFN1fgFiy5GOHjQ6qKy7brfISBfc=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO7P265MB7849.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:419::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 16:16:59 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
- 16:16:59 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 16:16:58 +0000
-Message-Id: <DNFHIPMOZ1QK.2NLFWUXR4WPV3@garyguo.net>
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Miguel Ojeda"
- <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
- <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
- "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
- <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Joel Fernandes"
- <joelagnelf@nvidia.com>, "Christian Schrefl" <chrisi.schrefl@gmail.com>,
- <driver-core@lists.linux.dev>, <rust-for-linux@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH] rust: devres: check that data is still valid in
- Devres::access()
-From: "Gary Guo" <gary@garyguo.net>
-To: "Alice Ryhl" <aliceryhl@google.com>, "Danilo Krummrich"
- <dakr@kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261208-devres-access-check-v1-1-7df0e77b38e9@google.com>
-In-Reply-To: <20261208-devres-access-check-v1-1-7df0e77b38e9@google.com>
-X-ClientProxiedBy: LO4P123CA0309.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:197::8) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ds+1EVmV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61951F00936;
+	Tue,  8 Dec 2026 16:17:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796746656;
+	bh=Zs169OZm4DzYfOV2i1m8r42M+J2OVMCdF2SA5otg7m8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ds+1EVmViTQKpVZtp2GmBBAK+Esp4mxQY80kRp6fYG2vAqHdlnugkUJ5/HjBS88HQ
+	 tg3gCYWLwaP6z9H4wglPoHxcipVK0qpe2W2XNBmDx19swv/I+gDUdbKpC6kHAMOpiR
+	 w5seD2Bfa8bdGFS1Sj2rQmmYOoq2YjkKTDVbXp7qTghefrfxh8uB8U62g9Y4vNoDPB
+	 SAxB3iRwL3V2PX6CtWD4wF6f6nAbKlxhNRgLZgAZQ4PPL5QidR3O5S93lzwikPY9R0
+	 WfbanTAVNU40DuMshrdz+b7H7898qYEa6qFSNA+PLKr3mGIjUqz0c7VPMc9p6chpVr
+	 YH+ZxUMO0sa2w==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Christoph Hellwig <hch@lst.de>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y 1/2] block: remove bio_add_zone_append_page
+Date: Tue,  8 Dec 2026 11:17:33 -0500
+Message-ID: <20261208161659.2782908-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120754-deviator-growing-f23f@gregkh>
+References: <2026120754-deviator-growing-f23f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,95 +60,141 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO7P265MB7849:EE_
-X-MS-Office365-Filtering-Correlation-Id: eff02715-ec65-4d7a-6676-08df5546afa5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|10070799003|1800799024|366016|23010399003|18002099003|22082099003|3023799007|261022105027099003|10067099003|56012099006|261021123027099003|261028144727099003|261026140227099003|261021121427099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	qSblZjtz9A8aZI63ZvhZP8BJxEglPUrG+yEwQaiRxZ5x8BpkYauCt5Wm+T58IRopndpt/lYDe1FnTIBkzdYQaeDaZsE0i06nKDP8kKgzrpdikBhgJqtO0djG+GLsIxyHIHoEi2x1wOCsxalXRASL8GxtUPaBpiA4+ZIqvaX+YpoCBn9cjT39iFvmmejOERDS4eK6d5oTKTMPhyi6DEv34ZcY+PBi84yW+VDq/6XZ+bfxsAQkeQPRN8vgfgSL9NJePBPXwy0c3UoMeexNHEqt6vHkCo4Wag9NbfpIa2nPaAEmAgC0chPj0x3X6maLXQN2DbsYzGWPRseQ5IB+9oCl2q5+RJeYX7mBEXdhuXBldXlSjDfbRXkqw9KivYdSqkc1Cx+cRiNoSkYK/zyTNqNbPwEuIVs8nxcKyCIV68EikJiZ8hETcU5UOWQ8+E7oBUpd40tzAgd/bTsHIWDAkoYrr3Y/15Wc9e+K89zEZzSVWLKjg3cF7GlEAgTDgRWFszDAbNbn7MmhwNaDEyj8uU6tIRJGjNm8gSV2OMYMgSddYVHI+2eEOs9nTf4d18trsr8IY99d0T9KS7cq4CuQkJbtiDFfyd/8vL0R8lXKiWjXPPEe4icp3G8o00IogBhqw7n97Bgm2+/YFrWedxFxES9Kchdpv3Ir0eFkH70KdvR4rvQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(10070799003)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(3023799007)(261022105027099003)(10067099003)(56012099006)(261021123027099003)(261028144727099003)(261026140227099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NWx6TXFoOFRiV2g1SVRteElsMUk5UWlsbzAzYXUzVTdCLzVPQmgva3ZFQVZU?=
- =?utf-8?B?TXQ5NDUxdWIrWjk5anRqVWk2TEJiVDVSU2ZxbHhRVUJvNCtUbERQS1N0QW1p?=
- =?utf-8?B?YUpmMndYbVhLRGdhKzZPSVFaT1I3a0IxQjlQa0pnOTVOSFVXUlFZN2toZ1dE?=
- =?utf-8?B?YmZCOW5kZU1rcnZSVG5VWHB0WDJhSzAyVFhVSmo2VDVWNlNhaE8wcFlnTG0v?=
- =?utf-8?B?dUFxTjFHSlhiQWwzQnNoZUtWT1BTK3QzcEFOWm9BYXh3VGdPdCtOWStzTTZi?=
- =?utf-8?B?dlRTeXdNNS9mOXFxUTYvVllFSlNrVHZpQllmZSt6T2luSzRVZzNlZlJ5WUhs?=
- =?utf-8?B?KzBLd2FRVFlKNHdiUVlEL0RqZHlNK2k1UXZsNlhIMUtyMjM0YXBFOFErVHRm?=
- =?utf-8?B?eDkyOUgvNlAwdmZ3SHF6QmxFYk1OczVuZ0RUamlFVTBUS25vRlpTWS9uOTZy?=
- =?utf-8?B?MjU3VHhEVjhIR1h6enNMTXYzSGFiaTBQWUNCVXRYR0VnbFEyM20zQWs1SkRa?=
- =?utf-8?B?akNZQ3Mxa0piREloMlJyNklBYzlrbUc0eHl1YVkwaml5KzkzbzlzVG9RTXRK?=
- =?utf-8?B?NHBkTjIzMkt6RHhqaVMzb21RaHdaT25PMHZoY00rbHQ4WEZMSFRnclltL2VG?=
- =?utf-8?B?K0prT1RLKytBbndtQkhtUWp1MWMweG8xMm1Vam4wNEltVlhGTzI2cnQzUjVZ?=
- =?utf-8?B?VTU3YXczeWZTMXdsSkdRYlhMaTZ2RVYxcHJ2NlJleitxdzFsbkFXL1ZEdG5s?=
- =?utf-8?B?RGpteVJiN0d5ZlhoZkZxSXRySXQ2RitCTGFuWG12RGZDRThUVE9teGpDamtj?=
- =?utf-8?B?b2IydlE1WVdKU0I5S3g3clRFUTQ0ODV1VVI0VnQvS3gxZkJ6eVJQUUJsK2xH?=
- =?utf-8?B?RUtsSmhIRzBENXVQYlY5eVZFSG1NRjg5dktIU2FOZm05OTN3a0Jma3drSXVF?=
- =?utf-8?B?eUZKV3J6Q1g5SDlJQ1gzWE1TRVhZZGh4RmZOWEI0Mkh4Rk9VazZ5L0NKUGx2?=
- =?utf-8?B?YldDVHlZVWgybjY5OU1SLzBnUjRWelAwbGxUSG5NZ2RoanM3VklHc2pZRStT?=
- =?utf-8?B?ZFNDMjhHTDliQVRIZmRDTzRnc25aY3hLNFk4OGxUdUpSV2ZadUJ2WmdLWk5O?=
- =?utf-8?B?SG1rZTVmTExrNVJ3WktBMCtEUVFTY3ltWUc1YlEwb1BiMUNCMm9naHlXS3JS?=
- =?utf-8?B?Z1R6aE1OVDlZdHJ6bFFRL3F1WVlqYy9NL082MWM0aElaa0tmNWNSS2ZveXVB?=
- =?utf-8?B?U3pvdkFDU2lrOXEvU0lhZHEwdW4zaU8vdHNBMVc2MG5jWWtCUmNXYzdxWEV5?=
- =?utf-8?B?WUgxOXBvZGVOT1F6NzFSR3dSbHByR0RqL09QY2JJYlV0N0VNV2pSS0FsU09C?=
- =?utf-8?B?K01mbmpRek14SXVuQmwvcGQ0TjlvcnZJbnlMMCtDbG56VWZDYUF6aytZRysr?=
- =?utf-8?B?V1dWZklGdjdDNzRuSlZGdU5kdHY3RFpHZm1HeCsyWTZNeC8rdks5U1l4MHZu?=
- =?utf-8?B?Y21NakF6NEdUdFljY0tIcWhWZXdoeTFDeElvN1VRbGtoM3l1THZDcnBaVXlO?=
- =?utf-8?B?RUdxL3dCWVBMRFU1b1JsSmVMS0xKNjVoc2U3VVFsbzJtOEo2blpsK0FpRmdU?=
- =?utf-8?B?RWxqRFBiZnYxTUIvblVWRStId09MeTlYN2ZpVkRXSUZSZWJ1MWdSS0JZS0R6?=
- =?utf-8?B?d2o1bHI1WXF6T0RKMHIrTTVDbEdRSUU2WWpZRDBoSHM3cHQzSHcraVJNMEJZ?=
- =?utf-8?B?cGNMYTF1Z3ExT1lFRitiZXROSU0xNnROclhqSWRPVm1PazIrZ3pUUFFDNzRy?=
- =?utf-8?B?bk16c2VzRFR3M3ZhcEVkTkdOdks4anJadDFoYU9jM000NFNmYkJ6b2RqdUZT?=
- =?utf-8?B?YWpSYmdiajV2QzhJS0k2b3BVTk1idzRPL005QUdjSEdaS3kvVm5CeDJ1bFI1?=
- =?utf-8?B?ZWtKSzJXVDE3WUZiektZQUUvR25Dd0ZuZW55RUhlbVlBYkFSby9raWhIanpC?=
- =?utf-8?B?eUNuMFl2bS8rbytpbWhUMldyYkhJN0twZXpTeUl6ZVEvZ0VpZWZNS3F5aUhx?=
- =?utf-8?B?d0V5d1dPM2NaTGFqK0pPWFF5WUFrQU9MMm1KS1R4Q3BZS0ZpR2N3NDJrRU5V?=
- =?utf-8?B?Y292U3VZVWV1MkQxRlBuT3hFWW0wbkM1UFFSL2FqZGl3YW51Z2tEeDN4NzRF?=
- =?utf-8?B?Z2p0OXI4REVoTGtONkFDRjhKeERxeFNpNWZ3MU5vUTlKMjZBWVRJY2o3aTFD?=
- =?utf-8?B?bzVmb1ViYWc2MkZZOVAwTy9IbWtEMnIrKzl3UzFZaWVsWDUvbms1eHh1c01h?=
- =?utf-8?B?SkF6VUlnMW5BVTZKNTlIdWhHenNVTE44MUo2TFFsc3BWc1pzNUFhQT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: eff02715-ec65-4d7a-6676-08df5546afa5
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:16:59.4083
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: w8li2yU1HfHqFFNm0rg+/1g00a+UF+OjU9cDWDqjborpnK9epsCLnZygtlKQadMnmCfXZ3OQhS/38Xbf69HqJA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO7P265MB7849
+Content-Transfer-Encoding: 8bit
 
-On Tue Dec 8, 2026 at 9:04 AM GMT, Alice Ryhl wrote:
-> Devres::access() currently assumes that presenting a bound reference to
-> the same device guarantees the encapsulated data has not been revoked.
-> However, if the device is unbound (or probe fails) and later re-bound
-> while the Devres instance is still alive, the device pointer matches
-> even though the data has already been revoked, resulting in a
-> use-after-free. Thus, check that the underlying Revocable is still
-> available and return EINVAL if it has been revoked.
->=20
-> Cc: stable@vger.kernel.org
-> Fixes: f301cb978c06 ("rust: devres: implement Devres::access()")
-> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+From: Christoph Hellwig <hch@lst.de>
 
-I think most users that can use `Devres::access` would better be moved off =
-to
-use lifetime-parameterized device resources, and move the rest of users to =
-use
-`try_access`, so we can get rid of this API.
+[ Upstream commit f187b9bf1a639090893c31030ddb60f9beae23f0 ]
 
-Regardless, the fix LGTM:
+This is only used by the nvmet zns passthrough code, which can trivially
+just use bio_add_pc_page and do the sanity check for the max zone append
+limit itself.
 
-Reviewed-by: Gary Guo <gary@garyguo.net>
+All future zoned file systems should follow the btrfs lead and let the
+upper layers fill up bios unlimited by hardware constraints and split
+them to the limits in the I/O submission handler.
 
-> ---
->  rust/kernel/devres.rs    | 11 ++++++-----
->  rust/kernel/revocable.rs |  5 +++++
->  2 files changed, 11 insertions(+), 5 deletions(-)
+Signed-off-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Chaitanya Kulkarni <kch@nvidia.com>
+Link: https://lore.kernel.org/r/20241030051859.280923-3-hch@lst.de
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Stable-dep-of: 7c1b4ba4988f ("nvmet: bound zone append to BIO_MAX_VECS segments")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ block/bio.c               | 33 ---------------------------------
+ drivers/nvme/target/zns.c | 21 +++++++++++++--------
+ include/linux/bio.h       |  2 --
+ 3 files changed, 13 insertions(+), 43 deletions(-)
+
+diff --git a/block/bio.c b/block/bio.c
+index 14aefb1905454..58ba8ce4325b7 100644
+--- a/block/bio.c
++++ b/block/bio.c
+@@ -1023,39 +1023,6 @@ int bio_add_pc_page(struct request_queue *q, struct bio *bio,
+ }
+ EXPORT_SYMBOL(bio_add_pc_page);
+ 
+-/**
+- * bio_add_zone_append_page - attempt to add page to zone-append bio
+- * @bio: destination bio
+- * @page: page to add
+- * @len: vec entry length
+- * @offset: vec entry offset
+- *
+- * Attempt to add a page to the bio_vec maplist of a bio that will be submitted
+- * for a zone-append request. This can fail for a number of reasons, such as the
+- * bio being full or the target block device is not a zoned block device or
+- * other limitations of the target block device. The target block device must
+- * allow bio's up to PAGE_SIZE, so it is always possible to add a single page
+- * to an empty bio.
+- *
+- * Returns: number of bytes added to the bio, or 0 in case of a failure.
+- */
+-int bio_add_zone_append_page(struct bio *bio, struct page *page,
+-			     unsigned int len, unsigned int offset)
+-{
+-	struct request_queue *q = bdev_get_queue(bio->bi_bdev);
+-	bool same_page = false;
+-
+-	if (WARN_ON_ONCE(bio_op(bio) != REQ_OP_ZONE_APPEND))
+-		return 0;
+-
+-	if (WARN_ON_ONCE(!bdev_is_zoned(bio->bi_bdev)))
+-		return 0;
+-
+-	return bio_add_hw_page(q, bio, page, len, offset,
+-			       queue_max_zone_append_sectors(q), &same_page);
+-}
+-EXPORT_SYMBOL_GPL(bio_add_zone_append_page);
+-
+ /**
+  * __bio_add_page - add page(s) to a bio in a new segment
+  * @bio: destination bio
+diff --git a/drivers/nvme/target/zns.c b/drivers/nvme/target/zns.c
+index b6613dcd40f9c..f25f53c5e6de9 100644
+--- a/drivers/nvme/target/zns.c
++++ b/drivers/nvme/target/zns.c
+@@ -559,6 +559,7 @@ void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
+ 	u16 status = NVME_SC_SUCCESS;
+ 	unsigned int total_len = 0;
+ 	struct scatterlist *sg;
++	u32 data_len = nvmet_rw_data_len(req);
+ 	struct bio *bio;
+ 	int sg_cnt;
+ 
+@@ -566,6 +567,13 @@ void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
+ 	if (!nvmet_check_transfer_len(req, nvmet_rw_data_len(req)))
+ 		return;
+ 
++	if (data_len >
++	    bdev_max_zone_append_sectors(req->ns->bdev) << SECTOR_SHIFT) {
++		req->error_loc = offsetof(struct nvme_rw_command, length);
++		status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
++		goto out;
++	}
++
+ 	if (!req->sg_cnt) {
+ 		nvmet_req_complete(req, 0);
+ 		return;
+@@ -598,20 +606,17 @@ void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
+ 		bio->bi_opf |= REQ_FUA;
+ 
+ 	for_each_sg(req->sg, sg, req->sg_cnt, sg_cnt) {
+-		struct page *p = sg_page(sg);
+-		unsigned int l = sg->length;
+-		unsigned int o = sg->offset;
+-		unsigned int ret;
++		unsigned int len = sg->length;
+ 
+-		ret = bio_add_zone_append_page(bio, p, l, o);
+-		if (ret != sg->length) {
++		if (bio_add_pc_page(bdev_get_queue(bio->bi_bdev), bio,
++				sg_page(sg), len, sg->offset) != len) {
+ 			status = NVME_SC_INTERNAL;
+ 			goto out_put_bio;
+ 		}
+-		total_len += sg->length;
++		total_len += len;
+ 	}
+ 
+-	if (total_len != nvmet_rw_data_len(req)) {
++	if (total_len != data_len) {
+ 		status = NVME_SC_INTERNAL | NVME_STATUS_DNR;
+ 		goto out_put_bio;
+ 	}
+diff --git a/include/linux/bio.h b/include/linux/bio.h
+index 089008d1d21ef..2576c3b1fa61b 100644
+--- a/include/linux/bio.h
++++ b/include/linux/bio.h
+@@ -495,8 +495,6 @@ bool __must_check bio_add_folio(struct bio *bio, struct folio *folio,
+ 				size_t len, size_t off);
+ extern int bio_add_pc_page(struct request_queue *, struct bio *, struct page *,
+ 			   unsigned int, unsigned int);
+-int bio_add_zone_append_page(struct bio *bio, struct page *page,
+-			     unsigned int len, unsigned int offset);
+ void __bio_add_page(struct bio *bio, struct page *page,
+ 		unsigned int len, unsigned int off);
+ void bio_add_folio_nofail(struct bio *bio, struct folio *folio, size_t len,
+-- 
+2.53.0
 
