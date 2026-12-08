@@ -1,75 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796757601;
-	b=m9ys08pK+5kisyCKKDS1kDgDbTgzqEuFieasWHiqMoIufsGWTXxjxmv5Av7EMH0tWwJD
-	 rEMrg7dWWDK0OsOzv/sk1agmdQeDf3PmBQQ53G3nHZm13myYRjZB6Oq07dvEFabgmFuF+
-	 9/8NZ3UKnF6LCjDbdOKBypf8yg4Pk4b3NZk44Vr8KwopxyYuAXwNbP2CFvm8SZFT9BxtR
-	 NhRYn9moxZ7EcJLRLZgw86Xj9i8ahc60QaEqRjajFfEHupSX9rg9VciNU7Wu1Ks/+ejEy
-	 vrUhfwD7OmtxINMc6HC3gaHLxihZcpnrhkBg+HADXgX7ehtq05B75OzUYsNgG9yTOAA==
+	b=wSt+aoJ1D5Jbfbuu3KrVyY0bhSj2y3jq0ZjTfSnk1xwWs6wDIv0vEx9y1tH41wmCpEgk
+	 yxdR1uvzI5n1W6yqeKSWE1P7BUAmnQsyDyicL6VUgTFcL1NwBZ/S7hpZHeV3b1FbqRKI4
+	 tWaMtjM0Fivhg12i5GWWIemFxUx0RO5Oq3T7yPQ6jIOVqq8pq0KjbyoHG2jIDW6oDjlxN
+	 JvcNl9C1o8XO9opKJ6FbOAQZ6p/TIusqqVOIQauR+OQ18utvFEcu1vAqvjGG9g3am+wV6
+	 bP2ByNkoqeziFaEMXSoVig4gUfZPTYM8fNgiM1fsyhY7/1c3WmPL2qlk0amILxT/Yaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796757601;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=ciFZCpwOSjZCCQsa8wmtgfMXFoAvglkoZ5jeLvInTzw=;
-	b=hgrFCR2UYpGZufF/UdU46HGUOTNNjfKca8JD496ZwCIKDWAfGkfBvbdCQTMnWC9aRx2r
-	 SL9OYXv8hG242aT/2dpRJr8yonhefq59+2Wm2tTb6OP2Qwo6A0TJ0k0DzlI/xXKi1guYz
-	 Z8HfpVOoVprqXr8+a2rapxIXn/hZ8I4ZK548l5bTcJ+5VfFA3XnzcG+JMIIGTW/vfHdOY
-	 TMyptmOXnvOxgpJypSQYbYtazSknsUnSuxhwCsLZnY5TW4X9A6wzocmGGkVGWIdaayhdJ
-	 cl1e9hpqaqjn81P3RrcaKZJLqWks1YeNjv2N11z733nfPGIRYhHWMTVA92ZozZZi55A==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=lA8/wBZxzJYas6/9qs4CKr7P1Q2kGF4W6gf9/NkzQOg=;
+	b=Sgrg6fnFqUi+71vud0sb/0j8gaea4ofBa6TM4aZ/bIzqaibr6P2o6X4MUuHlIZ4jNQ/6
+	 xJ5vpWAPoTdfPGmG+6pN5NilMCveiwEPQyNQtPEL68PraYsLaZUEZXKEIqSnb00cdvMAZ
+	 3a22gGH4AGYHh9AiWCnaNea5gr3PRCP+rY5qv205Tet7R8GcLCGrfd1y1FmPJ/eGKjp+m
+	 KWvB5N60mQOu2cxabD7Vl9AgW1e5U7i2e1dbII0w86mpp9/QYXu4r3NwbYQbxV5IKhAf8
+	 1CqMHufAapwM4dVaoWY0UIxemj+VSNLmAie9kI44D0QiIsBxJTm9SQln1YG6sefFbVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="o2/e2qpg";
-	arc=none smtp.remote-ip=209.85.210.198
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YG7oXMOc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9DD8606A335
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 19:20:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9DD8606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D00606A334
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 19:20:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o2/e2qpg
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e0bd3dbdd1so89341b3a.3
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 11:20:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796757600; x=1797362400; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ciFZCpwOSjZCCQsa8wmtgfMXFoAvglkoZ5jeLvInTzw=;
-        b=o2/e2qpgkxsGFjGATLVBryBg4fLu5sPLHZuByD1GDGip/pz25OcFVOBy2SmBVVfHvT
-         57EWnOv3qozz0xe3u2mmkH+5UWSm7ZrhBKuQIhQb62JHp/0iLtq1nUW0e1YsTaKxkBY/
-         t6I5xLXYxxOmbeAIzmWQ08iPIW/MXvVT7M8V2kFHTYp8gIX35iZgquAhozo2mDEkV8Qu
-         e79XcM6ayCnCLX+JyMcPPudDui93SZGNKMpvPvl+bFENcGTS/8uoE0lFs0D8e/pdnjYj
-         x/DXzx/V07GmvKmQpgGhEfCmgma1zd77g5HuXbo7nsyTrZxm+PxwVtBxVekCHcch7+hj
-         As2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796757600; x=1797362400;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ciFZCpwOSjZCCQsa8wmtgfMXFoAvglkoZ5jeLvInTzw=;
-        b=Kk++qmUHze8AbRg3CZy3T7r8N8NdxQCoJvs30S6drW5MUf5OYAb79fgijqBLfspDRI
-         0NHbougc14BmFajGAT9pVTWF64mn48aiIT8/o5HI3n0NZq4NTEWDyb10sy+SFuXQsi8P
-         dD619VbdWEkxmZ2dtDdPWjT1UONjf7VHv67JZWaShDklyVEB2uR73C3psW2F8gc04mkv
-         WPFE3rKWC1QxSNM8+Aqm5sxuWyPHi/sK4q1QuGGNbMjUkC/8xeIx/S3LiTuxBt8nnao/
-         7FADb0OXJhVLiD+XD3j/IqbH7VDDkEF06bbemnMDYXmgpUlYjjeD6W5rsO5/VdGAll+A
-         dizw==
-X-Forwarded-Encrypted: i=1; AL+hErFEUZ/7bldfg4t3kUJ9BaYfrEUX0GjkZIu3Ls14uGFcyL1eo59hDoSn9DYocTz7I52b2C9sc+o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFEioezIeXArTzCBTu04On7FU47cwozwgQzYbbO9FpMjJLGSAq3
-	Ujpun0Mm25GpElB8D/lD8ryi0TKmNkOVeI4GeWFEByNf8cr0iQAzTyVlv77oynG0FDpO5FZmOs8
-	09X1NoxPTSie7me4qXDib8Q==
-X-Received: from pfbfb41.prod.google.com ([2002:a05:6a00:2da9:b0:8a0:ecf:f0fa])
- (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:9290:b0:8e1:899b:ebf8 with SMTP id d2e1a72fcca58-8e4fb4c02e1mr578790b3a.5.1796757599780;
- Tue, 08 Dec 2026 11:19:59 -0800 (PST)
-Date: Tue,  8 Dec 2026 19:19:43 +0000
-In-Reply-To: <20261208191945.2481980-1-jthoughton@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YG7oXMOc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51DCC1F00A04;
+	Tue,  8 Dec 2026 19:20:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796757601;
+	bh=lA8/wBZxzJYas6/9qs4CKr7P1Q2kGF4W6gf9/NkzQOg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YG7oXMOc8BTYd4YUnpVGtd79H0zime0K2KVrLdtS7c8CvmOHrRqGAr/bqFAExSnbv
+	 ykGBpRz48RGAtIY9m/BSFPXv6t0BZ92uvP2uyz9A5OMilMNE+2Yhq+BckHaMLirNWe
+	 3Sc7d30JJHbPasNo1axirVZuyhTLuXmPhgu+o6mRmS+HA+AxD2E2/altXyFTVNYBD+
+	 pISCHfhsJTQbxyswg9ZryXTscbxDxDJ6hW8ogM088uuY9uQ1X1248HX0yHpDNnxl7Q
+	 vP6c3EbVfAGqDX/WHrKxi7XJV58LpMM3iqso0m4Mhnw40VTLs30zyeLC0O4TeIdOl5
+	 wpDQehr0wS9JQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Hungyu Lin <dennylin0707@gmail.com>,
+	Ming-Hung Tsai <mtsai@redhat.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Usama Arif <usama.arif@linux.dev>,
+	Jens Axboe <axboe@kernel.dk>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y 2/2] block: fix discard alignment for non-power-of-two granularities
+Date: Tue,  8 Dec 2026 14:19:57 -0500
+Message-ID: <20261208191950.3511664-2-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208191950.3511664-1-sashal@kernel.org>
+References: <2026120847-unbuckled-liberty-6b39@gregkh>
+ <20261208191950.3511664-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,66 +63,99 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208191945.2481980-1-jthoughton@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208191945.2481980-2-jthoughton@google.com>
-Subject: [PATCH 1/3] vfio/type1: Don't unpin pages on iommu_unmap() failure in vfio_iommu_replay()
-From: James Houghton <jthoughton@google.com>
-To: Alex Williamson <alex@shazbot.org>
-Cc: Cornelia Huck <cohuck@redhat.com>, Samiullah Khawaja <skhawaja@google.com>, 
-	James Houghton <jthoughton@google.com>, kvm@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-In vfio_iommu_replay()'s error unwind path, iommu_unmap()'s return value
-is ignored before calling vfio_unpin_pages_remote(). If iommu_unmap()
-fails or only partially unmaps the range, pages that are still mapped in
-the IOMMU get unpinned (risking DMA UAF), and because pos is not
-advanced when iommu_iova_to_phys() remains non-zero, the unwind loop
-spins indefinitely and repeatedly unpins the same pages.
+From: Hungyu Lin <dennylin0707@gmail.com>
 
-Only unpin the pages that were actually unmapped, and WARN_ON_ONCE and
-break out of the unwind loop if unmapped != size, matching the error
-handling pattern used in unmap_unpin_slow().
+[ Upstream commit f6ce3d09d6480b56e357336ac080952f9525eab0 ]
 
-Fixes: aae7a75a821a ("vfio/type1: Add proper error unwind for vfio_iommu_replay()")
+bio_discard_limit() uses round_up() and round_down(), which require a
+power-of-two alignment. However, discard_granularity need not be a power
+of two. For example, dm-thin supports data block sizes that are arbitrary
+multiples of 64 KiB and advertises the block size as its granularity.
+
+With a 192 KiB granularity, discarding one complete block at offset
+384 KiB is split into 128 KiB and 64 KiB bios. Neither covers a complete
+thin block, so dm-thin ignores both and the mapping remains allocated.
+
+Use div_u64_rem() to find the starting sector's remainder without
+modifying the sector. Round the maximum bio size down with rounddown()
+and subtract the remainder so that the next bio starts on a granularity
+boundary. This handles non-power-of-two granularities and avoids a small
+initial bio when a large discard starts at an unaligned sector.
+
+When discard is unsupported or disabled, discard_granularity can be zero.
+Return BIO_MAX_SECTORS in that case so the existing bio submission checks
+can handle unsupported discard requests without dividing by zero.
+
+Fixes: 9b15d109a6b2 ("block: improve discard bio alignment in __blkdev_issue_discard()")
+Reported-by: Ming-Hung Tsai <mtsai@redhat.com>
+Link: https://lore.kernel.org/r/CALjSBEvjbiGDVewuapWKhGDtaxZwcn4=22raUiBEOyj22rY7-g@mail.gmail.com
+Suggested-by: Christoph Hellwig <hch@infradead.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 Cc: stable@vger.kernel.org
-Signed-off-by: James Houghton <jthoughton@google.com>
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+Tested-by: Usama Arif <usama.arif@linux.dev>
+Link: https://patch.msgid.link/20261120101758.45513-1-dennylin0707@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vfio/vfio_iommu_type1.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ block/blk-lib.c | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/vfio/vfio_iommu_type1.c b/drivers/vfio/vfio_iommu_type1.c
-index f7addfbe1aab..00d4d2a6e977 100644
---- a/drivers/vfio/vfio_iommu_type1.c
-+++ b/drivers/vfio/vfio_iommu_type1.c
-@@ -1919,7 +1919,7 @@ static int vfio_iommu_replay(struct vfio_iommu *iommu,
- 		while (pos < dma->size) {
- 			dma_addr_t iova = dma->iova + pos;
- 			phys_addr_t phys, p;
--			size_t size;
-+			size_t size, unmapped;
- 			dma_addr_t i;
+diff --git a/block/blk-lib.c b/block/blk-lib.c
+index dd34079f82bb5..46801aa9e23c4 100644
+--- a/block/blk-lib.c
++++ b/block/blk-lib.c
+@@ -3,6 +3,7 @@
+  * Functions related to generic helpers functions
+  */
+ #include <linux/kernel.h>
++#include <linux/math64.h>
+ #include <linux/module.h>
+ #include <linux/bio.h>
+ #include <linux/blkdev.h>
+@@ -13,26 +14,25 @@
+ static sector_t bio_discard_limit(struct block_device *bdev, sector_t sector)
+ {
+ 	unsigned int discard_granularity = bdev_discard_granularity(bdev);
+-	sector_t granularity_aligned_sector;
++	u32 unaligned_sectors;
++
++	if (!discard_granularity)
++		return BIO_MAX_SECTORS;
  
- 			phys = iommu_iova_to_phys(domain->domain, iova);
-@@ -1938,9 +1938,14 @@ static int vfio_iommu_replay(struct vfio_iommu *iommu,
- 				i += PAGE_SIZE;
- 			}
+ 	if (bdev_is_partition(bdev))
+ 		sector += bdev->bd_start_sect;
  
--			iommu_unmap(domain->domain, iova, size);
--			vfio_unpin_pages_remote(dma, iova, phys >> PAGE_SHIFT,
--						size >> PAGE_SHIFT, true);
-+			unmapped = iommu_unmap(domain->domain, iova, size);
-+			if (unmapped)
-+				vfio_unpin_pages_remote(dma, iova,
-+							phys >> PAGE_SHIFT,
-+							unmapped >> PAGE_SHIFT,
-+							true);
-+			if (WARN_ON_ONCE(unmapped != size))
-+				break;
- 		}
- 	}
+-	granularity_aligned_sector =
+-		round_up(sector, discard_granularity >> SECTOR_SHIFT);
+-
+-	/*
+-	 * Make sure subsequent bios start aligned to the discard granularity if
+-	 * it needs to be split.
+-	 */
+-	if (granularity_aligned_sector != sector)
+-		return granularity_aligned_sector - sector;
+-
+ 	/*
+-	 * Align the bio size to the discard granularity to make splitting the bio
+-	 * at discard granularity boundaries easier in the driver if needed.
++	 * Align the bio size to the discard granularity to make splitting the
++	 * bio at discard granularity boundaries easier in the driver if needed.
++	 *
++	 * If the current sector is not aligned, shorten the range so that the
++	 * next one is aligned.
+ 	 */
+-	return round_down(BIO_MAX_SIZE, discard_granularity) >> SECTOR_SHIFT;
++	div_u64_rem(sector, discard_granularity >> SECTOR_SHIFT,
++		    &unaligned_sectors);
++	return (rounddown(BIO_MAX_SIZE, discard_granularity) >> SECTOR_SHIFT) -
++		unaligned_sectors;
+ }
  
+ struct bio *blk_alloc_discard_bio(struct block_device *bdev,
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.53.0
 
