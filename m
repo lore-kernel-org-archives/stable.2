@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749300;
-	b=SncvHcsv7Mevz9AHd2j9e+cnx2Rz1SVdLLx42zmGBNN3obup7+iM/3DjNs2+GEk/1vtz
-	 j8ok4DaJFR44gCf9yoTUMD0UTwRsVgHiSMrsFi02XSVpAYV9DyuzAca52BDpq2lOZHfuB
-	 sck4tO6AB3a3wDklOSRAOnlTtmH2vLkUQGG8UyATsmQ4Z3lcjBqDxvwuJO5GiyjzdQTTC
-	 DLZVXu7mSBm2c25t1+Ik9AW/8G+OdYdT3o6MN2NHhufiWgk+u3tQZNyZSGaUSrmErtavY
-	 oAYk9CslZVzEvPqEBD5ZicSSVxNO/gfzdF4cjrOS59qqf1+06fr82uDXz4O2i+tJW2w==
+	t=1796749301;
+	b=SSjtOayxG/21vGCnptkyjBeJ0B3ntOxb+Ar+52x0WjQRJX6Ao0LXYZ5ALLyc4yMtasdi
+	 KM8CAdlmfcL26Eroqhgx02CLj5CpfmFrCx/KmK3QjCZshoGSHFuO9l3u1VJWDyCBz77u8
+	 qNqXS3lQ0gOu2L9GXg7YXJvheMtTyR25xuQSbjdYh4lSGcTFpt2neVAt+YQQ/QeLBQHhC
+	 NY2H1TNAr+c7xCiN3bLlw1nY1WRfZIU1Ra05n9ZvPkRTagyhVXqtsMsetjqr7sawIur07
+	 ZwVvzleLgTL09X+NEpdA+exIDppy/MU2qUx4xVLKFARlBDknZw7R4gFDXJWA3LKyyFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749301;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Uxo0jNqxTB+WzYqkM3a1LkkdcC80//5YVQ6JNZ9Epuc=;
-	b=pkaPdu+l5hLY5+Pi3WgQwocAiivt0eAYuWzBC5doKPdDJcReHISAT/qH3rMChoyb82bs
-	 miggzp+Sq5k5MiCbYy1Zx6MQ4wNk1rqfktLI0LHVnSZe7dvGDBlEVA4mEValzw64rHPFw
-	 DZ5J0k0WKGTXCWYsifNEp+R8LewEfHaAgFYgJ4f2+XoweyfD0nKGw1doQYt4VS07GYptU
-	 VO7N9uA6hwCWBXAHIojcHCD/AryNypzQFKW0NxVFZcCwoX0Sy8ff8ci+rxADPScJssDKR
-	 YCPSJ7YaSSh/z5Bu4IebuhU/lJqFB+FVod+cWIhdIfOKkJjyKrTZl0ABR9plhIzvzaw==
+	bh=7JiZK0dCWhJuXdzW1dk5uY+6xRq1Xr8kV/i4bWfef40=;
+	b=mwm3G48H3uL0NY6qwcDmKihLezcMEmH8Tmxdnwmvn3QS6AU38sWogvnNbQ7uN2f6R/0w
+	 p+uSHxlTtLt2eczmGlVjQbE3q32XCg8lrmGSzPwQxiwbdmTfOC7EkafxvR7MkbGW02snl
+	 IKUVJfe10M9QFIx/ul47KCdn2sYoQ+q4mYYNkdxzqRuz3NLx2YBfp9/+NmduSeCThvwbp
+	 PynUJ9qWfr4yUivi2T6Ggw7Q6BfLKmvpQaLtjE166fbD7K4or7Qch5hR16Oe8dMC2ERT3
+	 KkkM8BUAdvF/9UbgfV5sEbMyJTkMGhBvffUvfGlYLpX9TlZi6bdLVUHpaB0s9e6hXOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5IHehaO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOWl4w2U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1014C606A681;
-	Tue,  8 Dec 2026 17:01:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4464A606A338;
+	Tue,  8 Dec 2026 17:01:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5IHehaO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C1721F00936;
-	Tue,  8 Dec 2026 17:01:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOWl4w2U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F7F31F00A04;
+	Tue,  8 Dec 2026 17:01:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749299;
-	bh=Uxo0jNqxTB+WzYqkM3a1LkkdcC80//5YVQ6JNZ9Epuc=;
+	s=k20260515; t=1796749301;
+	bh=7JiZK0dCWhJuXdzW1dk5uY+6xRq1Xr8kV/i4bWfef40=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M5IHehaOabDoBGp7zO7rQRPVcjtxzIFMFDEBqt3+K8y3NDbb76TjifrdBnfZvrtnM
-	 pFRX43NUHSzJUPDPZttEyqr9x6bVRFiy77i96L0WlYil+xHi0J6YP88BUwaWzKYX74
-	 x4eWPDzu6IXi+SEy/fjyY0ckblDh3L0O1r6rXgyiD5h5Q+ul7pP+jQH1KstMg3Ppez
-	 /lQWjYTkN03G4y8cyrOHLMg4JJP86yLhbzvfguTbMSAclYdXfgrB2GqSKjYN8j9GGL
-	 k67IU3upgLTy8/EFigxfDe/Aomn5FOjATEzKMwJqKYdn5oTMF8RtGcjmQQZs8D4wOO
-	 K6BM6peECYeAQ==
+	b=oOWl4w2UhMCjDWC9Mfi1s3WJEZ7A/l1o2GJkEZbydcY6jsOeogONO8dqLeCJR8S64
+	 fM/7ey6RzZy0FgBaufv389kXpVfQ7YMqApd1+peDpgBD6gyozXLa55ZHcKa5DD6e2z
+	 JXHj/Ufx/C1gc5ngKn8mwUwVr6+/yW1ywMcB1nlxshqTFHvNVyyPmsKqB9WURtrw9J
+	 4921/SNEcuk+DMtO9WGHpj6z8XkClUeCG8vcL/I4CgvMeAEN+qZApxxho3cpORpzHe
+	 xC9UAzEdmJPQivIIPnlUi14b8P2FXq7sITukQBylExQq7+5z7sS3iUG78CRi2UQyIx
+	 hZxcBc2xd+6QA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	linux-wireless@vger.kernel.org,
-	brcm80211-dev-list.pdl@broadcom.com,
-	SHA-cyfmac-dev-list@infineon.com,
-	aspriel@gmail.com,
-	franky.lin@broadcom.com,
-	hante.meuleman@broadcom.com,
-	duoming@zju.edu.cn,
-	rob_garcia@163.com,
-	Ruidong Han <rdhan@smu.edu.sg>,
-	Ruidong Han via B4 Relay <devnull+rdhan.smu.edu.sg@kernel.org>
-Subject: Re: [PATCH 6.1.y] wifi: brcmfmac: shut down the coexistence timer on detach
-Date: Tue,  8 Dec 2026 12:01:11 -0500
-Message-ID: <2026-12-08-1-daily-reply-0008@kernel.org>
+	hdegoede@redhat.com,
+	sebastian.reichel@collabora.com,
+	sre@kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Subject: Re: [PATCH 6.12.y] power: supply: Use power_supply_external_power_changed() in __power_supply_changed_work()
+Date: Tue,  8 Dec 2026 12:01:12 -0500
+Message-ID: <2026-12-08-1-daily-reply-0009@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206-brcmfmac-6-1-v1-1-f56ad0e483f0@smu.edu.sg>
-References: <20261206-brcmfmac-6-1-v1-1-f56ad0e483f0@smu.edu.sg>
+In-Reply-To: <20261206-psy-guard-612b-v1-1-81b8efd7bc14@certik.com>
+References: <20261206-psy-guard-612b-v1-1-81b8efd7bc14@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,17 +65,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [ Upstream commit 9cb83d4be0b9b697eae93d321e0da999f9cdfcfc ]
+> commit 04d9741493e7a1d17d2109f4c9ea21f3314666b4 upstream.
 
-That commit is already in 6.1:
-9cb83d4be0b9 ("wifi: brcmfmac: fix use-after-free when rescheduling brcmf_btcoex_info work")
-was backported as
-ae58f70bde04 ("wifi: brcmfmac: fix use-after-free when rescheduling brcmf_btcoex_info work"),
-so with this tag two 6.1 commits would claim to be the same upstream
-commit.
-
-Could you drop the tag and resend it as a stable-only fix, with an ack from a
-maintainer?
+Queued for 6.12, thanks.
 
 -- 
 Thanks,
