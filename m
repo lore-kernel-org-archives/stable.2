@@ -1,61 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796725088;
-	b=mzP6KDdRyvjZP4A+jzEiaV/yyJLeK4TXaOcqwk0fPiyJXAK0BC91r2tFaAshxtWYADvm
-	 FYo1OB1DEb2ZWSNw74EtpeoDakUhkc9YPE1+zeIkbyDB38lvTrva2TkXIZb+D9V+EHKw3
-	 kg8Ov4D4JK+vK/ss7IFv751w/06cAjG2R31Zh4IG5G5j9GUErTxnO//xGIhwpFbon9QLA
-	 FR3+kIKH2DXSLlviPhTVceQccauYWMRW4jfwc4/Nkf+ubfoHAoVw0CzTbKciRrd5RDybF
-	 ZU34OBVFIjfmeDNRXbca7iLPWExy23dR5LWACLk6YBFXk6Ujx5t5T3X0hFsM2Z0B+kg==
+	t=1796725136;
+	b=ZZNZgI0UY8/tQNkEdfTTAfqZ4f4BskG0B6bXB/w78ittZxrCAcZ8yYqsX1QfeDhBPmXx
+	 2N2/kCkhx3AOKmOfIcWngFiuK3MSkoRmiP1cgAEDMm+gJJIOdZcNS13zJd6yz/Bv4INc8
+	 T1UcyoTt9MogSyvHGFNh696k+esCJmSGGce2nurSHs6WGI2UaIrze5oBUNnW7v4LYKeOe
+	 7hmXGGo4fu+1OERRhcjE0ujI6gpaD6Mk37FLGLisAWGv7JtRhdPvOPoKOOTEFfPyq+QMc
+	 tYAhMf5Y0Qc+s3VQQfjQHwG80l1bOTk5Wp1At9uR+1HpRaOXNrftrCwZyhGyACFX/FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725088;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=QN+gc5wYDhLs+TEm1fnFsJDVZzvzOOaNf8Rdue+lfHk=;
-	b=NZjkR+sD1XUkabfJiSLrPR9rN6A0tZD8buZfvngrJwOgf9cdkFvUDtBEpQG1yu4ZvVe5
-	 4A0r5M3uLt8VVlDtHoeqKg8qTojBYZJfHLn4rM4DlhhPKEC3/uXGnd4LCtPyB/KhfxkMp
-	 /pSX+KEQcH3bcKr3UAFpfNo3h1QCvViTkyGKUMireCT7z6k/DPNKwx7gupDFBGyGGVCHj
-	 sdzb/xV5zqhcIf2bUhaXPIYoNvCu/NFpSabeUxzch8uC1RsZPy/K69zxctc3ECmXG5xRx
-	 xavD1z/O5FTXiHlTjKnkJI0HjkyTLbpz/sWsm1+10r/fsA7u45KrAN7h+mGQmMJiL7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725136;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aO6+zI/GCBwkWBC8dlbwCGxZQqZV4qwcKXC+Pf3Xgl4=;
+	b=hBxePnwwvqpSzUoFVG86trQTfbi548JdJ+LP8dKV3Nar5xWD+QQUbbDJrPau9VRWAYwF
+	 4zq0HKuOGrhbgnZNsnFNfnbm/edTPN9wGo58C/klp92Ogy7TC4jle1OXJGmbvxdhtNIeQ
+	 TEstFLUoz+UOu1zWGCKd/P71h27PskNWHm/jNk8YxzOQKEaXZFSWYAgmHkS5qH7mM2hbS
+	 hO6Z8Zg/MImbyWHOtRFgVmABZ04EWKn7hzT6efdkPvUjqktoMvgPoYn4y0sXyIqyKx4gQ
+	 5fIKVIYxa5KIw9sxQekiZcSYsjLYKc7V1j+5qC+6YKPaKdOtT7rkhXDLi81avW4EO4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=drx5eChD;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DM3Lt9ht;
+	arc=none smtp.remote-ip=91.218.175.231
+Received: from mta0.migadu.com (out-231.mta0.migadu.com [91.218.175.231])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20FB2606A31D;
-	Tue,  8 Dec 2026 10:18:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20FB2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A7E5606A333
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 10:18:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A7E5606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=drx5eChD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=QN
-	+gc5wYDhLs+TEm1fnFsJDVZzvzOOaNf8Rdue+lfHk=; b=drx5eChDHB5S5f3rZl
-	1zNCDQ2NyaAeV0Cbzawa+yq9A+gEEKkoJ++GevmU3qzSOveDFNd+Rn/h+6ipc76d
-	N4yhWYyUKknkoyjqcoA618ziMwxaMipiECyCNKJKTLd6MknlYarzGIHfMqkXVuyA
-	694CawCddGN5aEY2VnyQo16WQ=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3_6892RdrkMkGMw--.3797S2;
-	Tue, 08 Dec 2026 18:17:35 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	linux-iio@vger.kernel.org,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>,
-	Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: [PATCH v5] iio: adc: ad7779: reject sampling frequencies below 1 kHz
-Date: Tue,  8 Dec 2026 18:17:31 +0800
-Message-ID: <20261208101732.18-1-shxzhaosr@163.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DM3Lt9ht
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=wj1VX9lcqPi67h6BX3vjijZvghg3CMcacpKv7izxoCo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796725132; v=1; x=1797329932;
+ b=DM3Lt9htvJ5zLhjnc+IIuqdPmYu20On8PMtyZevBZWsSy4N/QCVlBVKBFOANp4dOQgWeZmTm
+ cOuDdsTUfOJTp1MdkjK2AxY5EdPb1tKHl9ia/8gClvGHGUhbKh2SKaLFnQrb/hXjwt+PXrbvT3e
+ UKJ0M3ZDuFc0KlTPEEEnLl5Y=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 984542065ea15c2f;
+	Tue, 08 Dec 2026 10:18:52 +0000
+X-Mizu-Trace-ID: 984542065ea15c2f
+X-Migadu-Flow: FLOW_OUT
+From: "Hui Zhu" <hui.zhu@linux.dev>
+To: stable@vger.kernel.org
+Cc: Hui Zhu <zhuhui@kylinos.cn>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Barry Song <baohua@kernel.org>,
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Yu Zhao <yuzhao@google.com>,
+	Kairui Song <kasong@tencent.com>
+Subject: [PATCH 6.18.y] mm/mglru: fix a no-op lru_gen_clear_refs() call in lru_lazyfree()
+Date: Tue,  8 Dec 2026 18:18:53 +0800
+Message-ID: <20261208101853.17381-1-hui.zhu@linux.dev>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120745-travesty-captivate-73f9@gregkh>
+References: <2026120745-travesty-captivate-73f9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,67 +77,77 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_6892RdrkMkGMw--.3797S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uryfCFy5Zw4ftryUtFW8Zwb_yoW8ZF1fpr
-	Z8Ga4DtryktFn0k3WkJr4kua4rCanrAw429Fy0yayUAw45uFs8tryYgrySgr13GrZ7KFs3
-	Jrs8GrZ8WFyq9F7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pR1GQ3UUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7h8mZGsX2T+8WgAA3P
 
-ad7779_set_sampling_frequency() computes freq_khz = sampling_freq /
-HZ_PER_KHZ and then divides AD7779_HIGHPOWER_DIV by freq_khz.  Only the
-upper bound is validated, so writing a sampling_frequency between 0 and
-999 to the attribute makes freq_khz 0 and the following divisions raise a
-divide error in the kernel:
+From: Hui Zhu <zhuhui@kylinos.cn>
 
-  dec  = div / freq_khz;
-  frac = div % freq_khz;
+lru_lazyfree() calls lru_gen_clear_refs() after lruvec_del_folio(), but
+lru_gen_del_folio() has already cleared LRU_GEN_MASK, so folio_lru_gen()
+returns -1 and lru_gen_clear_refs() exits at its "gen < 0" check without
+clearing the refs or PG_workingset.
 
-iio_write_channel_info() passes the parsed integer straight to
-write_raw(), so writing the attribute can trigger this.  The driver
-computes the divisor in whole kHz, so a frequency below 1 kHz is out of
-range.
+A MADV_FREE folio therefore keeps the state it had before madvise(2),
+even though madvise_free_pte_range() has already cleared the accessed and
+dirty bits of its PTEs.  lru_gen_folio_seq() places it one generation
+younger, and PG_workingset puts it in the last tier, so sort_folio()
+promotes and protects it instead of evicting it and charges it to
+lrugen->protected[], which read_ctrl_pos() uses to balance anon against
+file reclaim.  __folio_inc_gen() clears the refs but not PG_workingset,
+so this repeats every time the folio reaches the oldest generation.  If
+the folio is redirtied first, ttu_anon_lazyfree_folio() keeps it and
+lru_gen_eviction() packs the stale state into the shadow entry, so a
+later refault is promoted to the youngest generation.
 
-Fold the new lower bound into the existing upper-bound check and report
-both with -ERANGE.
+Call lru_gen_clear_refs() while the folio is still on the generation
+list, as deactivate_file_folio() and folio_deactivate() already do.  Its
+return value only says whether the folio is in the oldest generation,
+which lru_lazyfree() does not need because it re-adds the folio below.
+Keep folio_clear_referenced() unconditional: the classic LRU needs it,
+and it also covers the folios that lru_gen_clear_refs() skips.
 
-Fixes: c9a3f8c7bfcb ("drivers: iio: adc: add support for ad777x family")
-Cc: stable@vger.kernel.org
-Reviewed-by: Arnav Kapoor <kapoorarnav43@gmail.com>
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+Link: https://patch.msgid.link/20261109021611.22247-1-hui.zhu@linux.dev
+Fixes: cc8ec7be78ff ("mm/mglru: optimize deactivation")
+Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Suggested-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Yu Zhao <yuzhao@google.com>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: <stable@vger.kernel.org>
+
+ mm/swap.c  |    6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+(cherry picked from commit 448293c44d86abaff45d6f6919e6056ad97eaa31)
 ---
-v5:
-- Fold the lower bound into the existing upper-bound check and return
-  -ERANGE, as suggested by Andy Shevchenko.
-- Write the lower bound as (1 * HZ_PER_KHZ); we compare values, not
-  multipliers.
-- Rephrase the trigger: IIO writable attributes are mode 0200, so drop the
-  "unprivileged" wording.
-- Add Reviewed-by from Arnav Kapoor.
+ mm/swap.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
- drivers/iio/adc/ad7779.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/iio/adc/ad7779.c b/drivers/iio/adc/ad7779.c
-index 79fb38d..13790ba 100644
---- a/drivers/iio/adc/ad7779.c
-+++ b/drivers/iio/adc/ad7779.c
-@@ -275,8 +275,13 @@ static int ad7779_set_sampling_frequency(struct ad7779_state *st,
- 	    sampling_freq > AD7779_SINC5_MAXFREQ)
- 		return -EINVAL;
+diff --git a/mm/swap.c b/mm/swap.c
+index 20209e0efc2c..1a4ab2f9ebf2 100644
+--- a/mm/swap.c
++++ b/mm/swap.c
+@@ -642,12 +642,10 @@ static void lru_lazyfree(struct lruvec *lruvec, struct folio *folio)
+ 	    folio_test_swapcache(folio) || folio_test_unevictable(folio))
+ 		return;
  
--	if (sampling_freq > AD7779_SPIMODE_MAX_SAMP_FREQ)
--		return -EINVAL;
-+	/*
-+	 * freq_khz below is a divisor, so the frequency has to be at least
-+	 * 1 kHz to produce a non-zero divisor.
-+	 */
-+	if (sampling_freq < (1 * HZ_PER_KHZ) ||
-+	    sampling_freq > AD7779_SPIMODE_MAX_SAMP_FREQ)
-+		return -ERANGE;
- 
- 	div = AD7779_HIGHPOWER_DIV;
- 
++	lru_gen_clear_refs(folio);
+ 	lruvec_del_folio(lruvec, folio);
+ 	folio_clear_active(folio);
+-	if (lru_gen_enabled())
+-		lru_gen_clear_refs(folio);
+-	else
+-		folio_clear_referenced(folio);
++	folio_clear_referenced(folio);
+ 	/*
+ 	 * Lazyfree folios are clean anonymous folios.  They have
+ 	 * the swapbacked flag cleared, to distinguish them from normal
 -- 
 2.53.0
 
