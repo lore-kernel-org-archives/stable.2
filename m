@@ -1,47 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796692668;
-	b=FkJQc9kVZ/z9kVwYcGirvaiQ3AA27hz+JBow4aLq+T+FGaY6FlHf0u5C9f4iODoZb1ud
-	 Adl/j7NoUg2PBZvLm9WOJy4zcky7rbDPMIFQtEU2zMqXFA9lMDGdRSLSk7g/zSyEe0xtI
-	 Xd/d9fIgGY0Ltxl2krs3Hrlyf/Ad86Na8vl17e49wDaJh+yQN0qdtpcG+WQT0aFhLCjDd
-	 trqUxGH1ZQyqM7n3Ff/dM07wCAgoMRazbIY6DMXddfnJ/z6f9QbhR0BKfl62y4iV+uVBu
-	 IOIaNz2BnJgfvrDF5l0t95M7DZlxY8M/EWc80XPmgY1xfHuODnXaAu76tOt0UIwAqBg==
+	b=gdGUTdkN0r/Kb8iXlBuUijTs9Ni6HDEAmqAZL5ZcxT4GaiBDeJ1Lx2zz+oqg+EWu3fgs
+	 QGCx56shQ72UdBYqnCJZHMLj0kkeGqfe44cLOwZB8Y8eViRBBaTrL4l57fTGYRxox5vJa
+	 CEayZr2NHkBG8gE8cH2mIzG2rBalbcTxiRuKVKq3xS41v7tsv1G28pf2eHiKk9U3IcLxP
+	 ngv6bO7b6UhMpSzRH0DvXjT1fGtuVRopgTOBkNRMaMedldaADr/MVjkYMTrZ6Bql3cTyF
+	 lal4ZiGwGwNeLNfRvWOZDktOlr7yL0GVFA5z8v1qeM8llsjjo3b6DD/jDlsgRNtnIKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796692668;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LJDlTV8lYn2xwaemMMpvmScbT6olNNqtsGJAgTWLwZQ=;
-	b=wqeOhBLBevZPvIkSe6K/4ExraIT+KTEGE4zvV5z3gS7tSLhJZA3v4HRN4+Bqft8oST0/
-	 QhRKBgBv/4HzfuzAoupg5JYu/nJmC6njrQjfhN06aMNNRtcFA2rkxdMbJZpR9tP8+eAMx
-	 vE6UtVw9GgR836wIQfQMO1tuQcV+UbnDlKhFRVJkSuq4WqJUWXOMKZJtofqOFX6QjSZ9K
-	 Dg1YI2+a5Z6zTK0S4HxjiNuBDp5AAidVN+o1wjas2t+t8UV+EcQuQK7IYbNnBE3ko4cAy
-	 rkIjRy7xosU6exIY9w0SgG5KfM19U+Thsg9pKByRk6L8EgSYeu4DzyoqZuHdiGg1/3w==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=bUTUMzh+3ELNiERTXolEA111ssuFJYrsBzLFmRcJHF0=;
+	b=O/KJeNP5m1X5t7cDGovr+lPdT3ZYgGgxqe1IR7mLBI08HWGBuQzcbwwjrLm4EndLaR0v
+	 coGRJ0MrMbCsdo+IAfEnjjIqE4pQiBYSX/zAw3DhrPnQrYPl6Ph0fa4i4tOSmpLE9OphM
+	 2LAdzcHa1CZCSaYW0BEs7VUq94cjjhhzCBIKRYZB7C+TqQx2nPlAicwxnUO+iw1hzT7jJ
+	 WhsLN1V62o7yRFNRm2kd1QjuM7h9oQ7n1Z0EDQvE8W2xRfwcliIjAul+vilXMJOScYcVE
+	 Daf7c3cHXrv9AfYUbfKvgu9ogZBl6GQg/i+IwAzs0VYJmMamoFuDVxZtkE8FlrI4Z7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1DWeFd8B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KBhxF/Sv";
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EFC0606A338
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:17:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A7B606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:17:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2A7B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1DWeFd8B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8458F1F0092B;
-	Tue,  8 Dec 2026 01:17:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796692668;
-	bh=LJDlTV8lYn2xwaemMMpvmScbT6olNNqtsGJAgTWLwZQ=;
-	h=Subject:To:Cc:From:Date;
-	b=1DWeFd8BVvTSf8r9vfZyi0qQtV5cGV0disP2Sd0fFHnIdmLBwC9fh9M3NNN30FQdv
-	 HJEd1jp2RAnf7ok3ZAfjR0aa91ulMaHPmjx/iByoajOX+k8d//hTTaGD9ge4DtPh8F
-	 ei/SsVY0QWY9WqFJZMk6B55CUjW0j4e1sriqZWlg=
-Subject: FAILED: patch "[PATCH] fs: reintroduce SB_I_MULTIROOT" failed to apply to 6.1-stable tree
-To: brauner@kernel.org,anna.schumaker@hammerspace.com,jlayton@kernel.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 10:17:41 +0900
-Message-ID: <2026120841-alive-modify-7c5c@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KBhxF/Sv
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1a3c08d6928so5843344c88.0
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 17:17:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796692667; x=1797297467; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bUTUMzh+3ELNiERTXolEA111ssuFJYrsBzLFmRcJHF0=;
+        b=KBhxF/SvOTLRCaN7ExwOqN36Yvj94fJuGor3g27ROLyCYUiY3UTBGg47iSST53bK0v
+         +TZSTPya7Uaj0LlsGwgRNIX1Tq/JONffaNNkSCCjC/JsRxaPRJn0HNXKgPZsldV7y950
+         dPoACAtpUaD8KzTdfYH0O4SJ2RzftDTvjvVIQoBcXGBHXnDEmpD0Dcsw2kPU5bZfaS7s
+         Pm1uA3/NexCsPK0uL2rkba9Hv3LaYHtrVjkXHuOsxuE//c1uO46RZPpy04QWCovrf+bl
+         WgMEFHBeVN5HiTlNzoK3V5E+02JrMU6nvPUjHREHDFI78RfvlZa2hLiNv0755PdkCATl
+         xPRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796692667; x=1797297467;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bUTUMzh+3ELNiERTXolEA111ssuFJYrsBzLFmRcJHF0=;
+        b=rbuMIHCQoMjmJC5yomNBqy0r9OVyxeZqshuwxS/obaArYN9bbMqxICxKdsAQvF27R8
+         GTbrZ6dHfipsy51ij0bM11tkOkbrR4P43ZdR4sw+GhhL4kkkM1cE9d1shaCMcHUwg0iI
+         cc3mlXSRIkDxWz4NvOpgQk452NDIHUfkgSwO0yTSTd70rXmSTpiR4dJxInNV5jv4OlgK
+         3FhtgDCAq9u09B1N6I6gC5/brWd7RjMbdIWhV11X90EQFTYyktH1ItFQUEAhyJQqszPj
+         Wk14m8gu0+p8B6SYiZN80nq3NvFreGC4PjGnutIVP28idMb3HW5QsPpS2hdmTsEbiGd+
+         PRVQ==
+X-Forwarded-Encrypted: i=1; AL+hErFmEfMSnwpF29lMhwsQ2i22z7NtL0oc+Ql5gGs/I953UYKW3wUb/9oQ69J7GXsowGf7VyGkU+4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcYeV+Jgpfe6EqzVnJhTZhihBqnHaVyRhmbUWOKDOUnjlvxm4W
+	ATM9ihuHjUvlaRF34lSo8yt/n6xqVgYzafYpzcOgG3HhIghBS97BCei6L+bsBw==
+X-Gm-Gg: AZFdTZfHBtQf8Wo+gRzxHkHgTDFN7axdd/pNxTD9DwGsadd2o2RlpujUxHFqqKppk7O
+	UIZ7ngko5JRN354wx9w53tZfbaPyf9k40wnTZ6ZvoX16uyspwL8Hu9xeW++3U5mR90VKOLEqtkN
+	c2CLuJYG1pyFqbRSZkMMaZ0eRi82iUDilcMRYWtAgJsNF9X15bytfrMve+vI4/+3pp8VULydUML
+	FFnLGs4X63ZeB5cTsUKzGJw90KbWjQvpKuUg4UJHf8F5FWkmuCddztiQx7hSzYX2KgioRIZH1Pb
+	790p0t/mfmykMN4yOwRVNgFfAFG05hUV43yBmVxBZuVvrRhrYWGtnb3rZKxdF+GfxV6qjvih6Jf
+	AZ5buxSOEcXyrJXfurmg0Qb4oCQkXjroDQpmb+xqCRBsx+Dq9Km8JeBN6XWsA0MAC0bRK+/iXwq
+	Ip6p6X0WMUEToYEx/QLp8/+44Wj3tWZPbFrQd+PhdIuXXvntq0k6u7LDRF3fqfiDn7Jooh6tXo9
+	RVmMh/9VOuNy7CFFQnseO/WKX11X1a9GkHOHKZOkCYvect2fEgf/m7tC6SD+kP8xymgOE9Cz2Ip
+	/6zcXBo8JyM7s0iuuOIb7rW3pgh3TRTI4DyuaSKC9evgX74TTg==
+X-Received: by 2002:a05:693c:821c:b0:387:2ecc:c5bc with SMTP id 5a478bee46e88-3875223f0d8mr13586537eec.41.1796692666602;
+        Mon, 07 Dec 2026 17:17:46 -0800 (PST)
+Received: from gmail.com ([2a03:2880:9ff:67::])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875221a4a3sm46597917eec.24.2026.12.07.17.17.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 17:17:46 -0800 (PST)
+Date: Mon, 7 Dec 2026 17:17:43 -0800
+From: Narcisa Vasile <narcisav.kernel@gmail.com>
+To: Michael Chan <michael.chan@broadcom.com>
+Cc: Narcisa Vasile <narcisav.kernel@gmail.com>,
+	Pavan Chebbi <pavan.chebbi@broadcom.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Coco Li <lixiaoyan@google.com>,
+	Stanislav Fomichev <sdf@fomichev.me>, Joe Damato <joe@dama.to>,
+	netdev@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net v4] eth: bnxt: split TX buffers that don't fit in a
+ single BD
+Message-ID: <axdat+Y6F76Tys+Q@gmail.com>
+References: <20261207031637.42671-1-narcisav.kernel@gmail.com>
+ <CACKFLikvwoVbWqOMhsLyMqHtXwrF7Ra-TguVhU-vwBPkdfUwWQ@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,156 +105,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CACKFLikvwoVbWqOMhsLyMqHtXwrF7Ra-TguVhU-vwBPkdfUwWQ@mail.gmail.com>
 
+On Mon, Dec 07, 2026 at 10:46:18AM -0800, Michael Chan wrote:
+> > v4:
+> >  - bring back the TX_MAX_FRAGS check in bnxt_start_xmit(), the skb can
+> >    still change after bnxt_features_check() (e.g. a SW VLAN push) and
+> >    only xmit sees the final skb (Sashiko)
+> >  - update the commit message
+> >
+> 
+> If the check in bnxt_start_xmit() is really needed for a rare case,
+> should we linearize the SKB instead of dropping it?  We already have
+> the code block to linearize, so we can just add some logic to that
+> code block to cover this case.  Thanks.
 
-The patch below does not apply to the 6.1-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Thanks Michael, I'll send v5 that linearizes these skbs.
 
-To reproduce the conflict and resubmit, you may use the following commands:
-
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
-git checkout FETCH_HEAD
-git cherry-pick -x a9f0be2c5cb901d6a3df1aa59f8fa21bd327c1c5
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120841-alive-modify-7c5c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From a9f0be2c5cb901d6a3df1aa59f8fa21bd327c1c5 Mon Sep 17 00:00:00 2001
-From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 18 Nov 2026 14:16:17 +0100
-Subject: [PATCH] fs: reintroduce SB_I_MULTIROOT
-
-On NFSv2 and NFSv3 ".." can walk out of a mount and out of a chroot as
-well (again).
-
-path_connected() makes ".." fail with ENOENT when the parent isn't
-reachable from the root of the mount anymore. It was added in
-commit 397d425dc26d ("vfs: Test for and handle paths that are
-unreachable from their mnt_root") for directories that get renamed out
-from under a bind mount. To avoid calling is_subdir() for every ".." it
-takes a shortcut. If the root of the mount is the root of the superblock
-every dentry is assumed to be reachable and the check is skipped.
-
-That doesn't hold for nfs. By default the client shares a single
-superblock between mounts of the same server filesystem, i.e. mounts
-that report the same filesystem identifier and use the same mount
-options. Those mounts can be of disjoint subtrees, e.g. two
-subdirectories of one export. NFSv2 and NFSv3 provide no way to find
-the common root of these trees so s_root is simply the root of whatever
-subtree got mounted first. For that mount mnt_root == s_root and
-path_connected() never calls is_subdir().
-
-This was fixed in commit 95dd77580ccd ("fs: Teach path_connected to
-handle nfs filesystems with multiple roots."). That added SB_I_MULTIROOT
-which nfs raised on every superblock it might share, and
-path_connected() stopped taking the shortcut for such superblocks.
-
-When nfs was converted to the new mount api in commit f2aedb713c28
-("NFS: Add fs_context support.") nfs_fs_mount_common() was rewritten
-into nfs_get_tree_common() and the two lines raising SB_I_MULTIROOT got
-lost on the way. The changelog doesn't mention it. Nothing else raised
-the flag so from v5.6 onwards path_connected() took the shortcut for nfs
-again.
-
-Then commit 402dd2cf46b1 ("fs: remove the unused SB_I_MULTIROOT flag")
-noticed that the flag was dead, named the fs_context conversion as the
-commit that removed its last user, and removed the flag together with
-the check in path_connected().
-
-But the flag was only unused because the conversion had dropped it by
-accident. Et voila, we're back in 2018. Mount two disjoint
-subdirectories of the same export with vers=3 and without nosharecache:
-
-    mount -t nfs -o vers=3 srv:/export/a /mnt/a
-    mount -t nfs -o vers=3 srv:/export/b/sub /mnt/b
-
-Both mounts share a superblock and s_root is the root of /mnt/a. A
-process sits in /mnt/a/D1/D. Someone with write access to both trees
-renames D into b/sub, either on the server, through another client or
-through a mount of a common parent on the same client. For a rename on
-the server it's enough that anyone looks up /mnt/b/D afterwards.
-nfs_lookup() finds the cached directory inode and d_splice_alias()
-moves the existing dentry under the root of /mnt/b.
-
-Now ".." from the old working directory lands in /mnt/b which isn't
-reachable from /mnt/a at all. That works from inside a chroot to /mnt/a
-as well. And if the root of the export is mounted too and someone walks
-down to b/sub through it then the root of /mnt/b gets spliced in below
-it and ".." climbs all the way up to the root of the exported
-filesystem.
-
-This reproduces on v7.4-rc3 with a single ext4 filesystem exported by
-knfsd and both subdirectories mounted over loopback. With this patch
-applied ".." fails with ENOENT instead.
-
-Only mounts whose root is s_root are affected, i.e. the subtree that got
-mounted first and bind mounts of its root. Mounts with nosharecache get
-their own superblock.
-
-Reintroduce SB_I_MULTIROOT and raise it again in nfs_get_tree_common()
-where nfs_fs_mount_common() used to raise it. Like before nfs raises it
-on every superblock it may share, independent of the protocol version.
-That means ".." on such superblocks always goes through is_subdir()
-again.
-
-Fixes: f2aedb713c28 ("NFS: Add fs_context support.")
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261118-work-nfs-multiroot-v1-1-66e4458b7d32@kernel.org
-Acked-by: Anna Schumaker <anna.schumaker@hammerspace.com>
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-
-diff --git a/fs/namei.c b/fs/namei.c
-index 925aeb63bfa1..a08c93369f4f 100644
---- a/fs/namei.c
-+++ b/fs/namei.c
-@@ -822,8 +822,8 @@ static bool path_connected(struct vfsmount *mnt, struct dentry *dentry)
- {
- 	struct super_block *sb = mnt->mnt_sb;
- 
--	/* Bind mounts can have disconnected paths */
--	if (mnt->mnt_root == sb->s_root)
-+	/* Bind mounts and multi-root filesystems can have disconnected paths */
-+	if (!(sb->s_iflags & SB_I_MULTIROOT) && (mnt->mnt_root == sb->s_root))
- 		return true;
- 
- 	return is_subdir(dentry, mnt->mnt_root);
-diff --git a/fs/nfs/super.c b/fs/nfs/super.c
-index 23292680adbd..99e883e7a489 100644
---- a/fs/nfs/super.c
-+++ b/fs/nfs/super.c
-@@ -1315,6 +1315,8 @@ int nfs_get_tree_common(struct fs_context *fc)
- 		error = nfs_get_cache_cookie(s, ctx);
- 		if (error < 0)
- 			goto error_splat_super;
-+		if (!(server->flags & NFS_MOUNT_UNSHARED))
-+			s->s_iflags |= SB_I_MULTIROOT;
- 	}
- 
- 	error = nfs_get_root(s, fc);
-diff --git a/include/linux/fs/super_types.h b/include/linux/fs/super_types.h
-index 6ce105fe8359..b09e8b208725 100644
---- a/include/linux/fs/super_types.h
-+++ b/include/linux/fs/super_types.h
-@@ -359,5 +359,6 @@ struct super_block {
- #define SB_I_NOIDMAP	0x00002000	/* No idmapped mounts on this superblock */
- #define SB_I_ALLOW_HSM	0x00004000	/* Allow HSM events on this superblock */
- #define SB_I_NO_DATA_INTEGRITY	0x00008000 /* fs cannot guarantee data persistence on sync */
-+#define SB_I_MULTIROOT	0x00010000	/* Multiple roots to the dentry tree */
- 
- #endif /* _LINUX_FS_SUPER_TYPES_H */
-
+pw-bot: cr
