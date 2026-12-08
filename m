@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755758;
-	b=lRDycmP9o7N7OvdkI8C4+s6dZWbJ0D3eMUVrmj/O2b2rdAr42B/GYiUjBBrqlY5e6+f5
-	 8mzef19FJuo0cfQ8/62G85tGmJSeyA2SF7XepQNbo/1WAch2akAluj10iaXg7uGFtYhKe
-	 /cvDw0eupuMDxQ0ZRcMUQPubX3LCoDjWBRp6Ky2RXztT8dRwUBpY2jK9w48QPzqvAD7Ah
-	 ev5Zjp0kDqAa8tnb/ykeAkVEY6ldSQHwDTCZxw3C1X6AUWryeSZhw4jFy0UoPlwV07NF6
-	 pr5j/Pkh7+d3rY1XKt9eYQ6PKWHR0ynky1vwZWOjgud8qyHvhTY+MLzxoUBS+Aai2QQ==
+	t=1796755782;
+	b=AoWqNakNU67Dw2p0gygKG2ll2aGQu1Q4SiuUmzqFzyBnj+MEPS0uR7ZUCxMDd978x5t6
+	 fBgCWSKnwPqJ6xJNHo3A7hVBC96KoDqSzcNIHMCaG/faLGLJeVcZMGXPX5ZypN20TDsPY
+	 w0Ra/HUgEJk6hFXfho8jmJpumvaPcwqZu54r1sfY11A7q83llQ3rFcB9bz1LshqQwkjtV
+	 Ju2fGKcL8AcYJae/hcv7ASEuvD4PMDGPzF4G0V0SsR5WiulQu9dAA2MdPafa/byu3/efy
+	 0/TzC6NXoIHLocnjgUDp5n3jVqHMB0KGzPQ6QhOABv5VQToUkOR/rUJUzzDw16KSNog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755758;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=bNZpAbVfpoRiaWYka0d60DzZQ0DIZO+3BlM1p4GLtjc=;
-	b=mVFwVNZVn4WbQQMSQ6lJwHce/RtmKT37/K+DxS68G7knnPtvcOkk2oTvFgQdVYYoCkSJ
-	 yznIpZ+cw1TNUEPw3U5yIkFHt1pyTzWR0jwoUrMLE4BQdjF2jlBjAx1zQ7hEPEGfh5fP4
-	 QGqFhvYC+iqMNoYjYZoPAhL5uFx4ZEj0SvTZWPR00fCmla7aZIhtblHkDjjiAdhe+U067
-	 OJ4gu8mr4dCPb6wy0SQUqudAZO/wCI0Qm9WPWsldknMlue9j2lYbU96BO91BJm760BpmG
-	 STKKyyEnVdCw/iYU+kb3/siiO600q2V4xp6LRFFw0Q43oS1yvPlgHgdxslasxnuE6JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755782;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=PibhIDcRCA78N+YgtEu3982kWbTNG+1eGcD91MPps6Q=;
+	b=g8EfWMuLjoP43Kd6PtHg6YvufvUm0j9OQq1f+wCMQ4pN+JbUWZl5iB+pQiC24gyFsmKf
+	 OhkfFEhKtaF1rFi8ZyQq9V7mIgCAD4sPNWRfoQZmKQ/aA2UzDF52XHGEABPI97ptrCV05
+	 grFI0WdytLS7M8+lsSYqd1JsQZvZpMwWB3hcEu4iq2rwAarKis75JrZQGGAua06Znl3ul
+	 U0MECJRdZZdB5MHGgXsqqNBTiFjdBlk2oDMcz5PN7ayICetLA1GalLbYWJ3yU1zUC5wqk
+	 wkYaPq1fCKTP8m7vGm/82SOish8rR4vXs9nmMkzXPVmzhH/35qVYeZ4pZ07b7e7QI6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=f89Zchcn;
-	arc=none smtp.remote-ip=79.135.106.97
-Received: from mail-10697.protonmail.ch (mail-10697.protonmail.ch [79.135.106.97])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzP3IQfW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71A2A606A33F
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:49:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71A2A606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3627606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:49:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=f89Zchcn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796755754; x=1797014954;
-	bh=bNZpAbVfpoRiaWYka0d60DzZQ0DIZO+3BlM1p4GLtjc=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=f89ZchcnVG41SEiXsCQ5waH/HuGUK3+lA6RR/k5kBN7hdzRAeL70WZrEAvKEA1EvE
-	 FpGnk8ewR6T8JgXvYeUDOu4RwfAv1ODbuJLv5Km6jQU4bJkHLIbFTYsaeA+efQ7swz
-	 wWWZZFGn16s6cYLEQNLd82RdGQvF76eMtrpSAr1UOXSOtB/uPQVYWR8yTBScHIufGL
-	 MVVb6FZqfoF6I+A+hf+u4eIs4nLezDKOMy/6CLLz/YY4dPbv3iZ8YcHEqnfZYmPosF
-	 cVzKDrRoKcTYiqXeYhoViTq/ltYb1vO3ccUX8ngqqFBSny5adWRsU+0Q0pGaubDFHn
-	 Ryg81yPLh/xAw==
-Date: Tue, 08 Dec 2026 18:49:07 +0000
-To: Qu Wenruo <wqu@suse.com>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, Filipe Manana <fdmanana@suse.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v4] btrfs: do not split COW direct writes at old extent boundaries
-Message-ID: <179675574146.3153615.12580142480486620272.b4-reply@b4>
-In-Reply-To: <c90320a4-8427-423d-a0f8-f9bb28df6122@suse.com>
-References: <20261208-btrfs-cow-dio-extent-split-v4-1-8da2b58f78dd@proton.me> <c90320a4-8427-423d-a0f8-f9bb28df6122@suse.com>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: ef56ffa5ee943f72c357ca46e3f6cdbebd5a2f24
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzP3IQfW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2B721F0092B;
+	Tue,  8 Dec 2026 18:49:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796755781;
+	bh=PibhIDcRCA78N+YgtEu3982kWbTNG+1eGcD91MPps6Q=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FzP3IQfWa51SRKv+WfCkXPH+LA80lopW/nwXZvv6dxnKAPgpSJj7vUo3YEKN3zXPL
+	 Gx5xVBCN/8yT03mTinGXLR6sj2ZflU4JBTmzNFq1nqnRrHXb6gsMiU/u/4j8ZJA+CE
+	 uK3BpwwCsqTI+NeXIyuhwSJ2r1T1FhMCqU6ro7F3Tx8ELsbRWHyuNiYRsoWuKhxj1p
+	 ug/KRU19gIzfdK2+CLr9gNpPLNCBsDLQx+ZMLyy0jgn/Ja8zKA0nO9FjBzBL9YevBC
+	 kF7pSQ7h0XlsW5xX5f+TS3+KXaMoAVQJYI8XyH0exNcEZgAOalbGfvA9qGVF8hkNuF
+	 5OloSNTUduYEg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Christian Brauner <brauner@kernel.org>,
+	Aleksa Sarai <cyphar@cyphar.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] namespace: allow bind mounts of ephemeral procfs files again
+Date: Tue,  8 Dec 2026 13:49:39 -0500
+Message-ID: <20261208184913.3270851-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120752-ferment-blunderer-6d00@gregkh>
+References: <2026120752-ferment-blunderer-6d00@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,35 +60,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Qu,
+From: Christian Brauner <brauner@kernel.org>
 
-Thanks, v5 addresses all three points.
+[ Upstream commit aad0a8ec0312234fb5d52598399c5cb7a2ad1a3b ]
 
-The cap at the previous allocation length is gone. When free space
-is fragmented into 4 KiB holes, a 128 MiB rewrite now takes 0.21-0.25 s
-instead of 0.18-0.19 s.
+Commit 75f4197f1e11 ("dcache: don't put a mountpoint on a dentry that's
+being removed") made d_set_mounted() refuse dentries that dont_mount()
+was called on. I overlooked that procfs calls dont_mount() on the files
+in /proc/<pid>/{fd,fdinfo,map_files} and below /proc/<pid>/net when it
+creates them and that attach_recursive_mnt() makes a mountpoint out of
+the root of every source in case it goes beneath a mount. So
+bind-mounting one of these files fails with ENOENT now. libpathrs does
+that in its tests, e.g., by bind-mounting /proc/1/fd/0 over
+/proc/self/exe.
 
-The comment is cut to its first paragraph, plus a short comment
-at the PREALLOC check.
+Nothing may be mounted on top of these files but they can be the source
+of a mount. So drop the check from d_set_mounted() again and refuse such
+a root only if the source or one of its copies would go beneath a mount
+that is already there. attach_recursive_mnt() checks the source and
+propagate_mnt() checks each copy right after making it. The root is a
+mountpoint by then so either we see the flag or detach_mounts() finds
+the mount, same as before.
 
-Compressed extents later in the range no longer stop the mapping.
-v4 stopped there to match the existing fallback, which is needed because
-a read must decompress the whole extent. A direct write replaces whole
-blocks and needs no read. I also dropped the inline check, since
-the walk only sees extents after the first one and the tree checker only
-allows an inline extent at offset 0. A new test rewrites alternating
-uncompressed and compressed chunks with one direct write. v4 left
-30 compressed extents, while v5 leaves none.
+Fixes: 75f4197f1e11 ("dcache: don't put a mountpoint on a dentry that's being removed")
+Cc: stable@vger.kernel.org
+Reported-by: Aleksa Sarai <cyphar@cyphar.com>
+Link: https://patch.msgid.link/20261126-work-mount-cant_mount-v1-1-781d911a32e1@kernel.org
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: Moved the cant_mount() check from d_set_mounted() to propagate_one() because bind mounts reserve a mountpoint on the source root. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/dcache.c |  4 +---
+ fs/pnode.c  | 17 ++++++++++++++---
+ 2 files changed, 15 insertions(+), 6 deletions(-)
 
-Your example starts on a compressed extent, so it still falls back
-to buffered IO. The compressed-extent check in btrfs_dio_iomap_begin()
-runs before the COW path, for both reads and writes. Letting a COW write
-start on a compressed extent would be a separate patch, which I can send
-as a follow-up if you want.
-
-Thanks,
-Ernest
+diff --git a/fs/dcache.c b/fs/dcache.c
+index 111ada96c33b0..ea37743bfe9d5 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -1514,8 +1514,6 @@ EXPORT_SYMBOL(path_has_submounts);
+  *
+  * Only one of d_invalidate() and d_set_mounted() must succeed.  For
+  * this reason take rename_lock and d_lock on dentry and ancestors.
+- * Likewise for dont_mount() which marks a dentry that is being removed
+- * under d_lock.
+  */
+ int d_set_mounted(struct dentry *dentry)
+ {
+@@ -1532,7 +1530,7 @@ int d_set_mounted(struct dentry *dentry)
+ 		spin_unlock(&p->d_lock);
+ 	}
+ 	spin_lock(&dentry->d_lock);
+-	if (!d_unlinked(dentry) && !cant_mount(dentry)) {
++	if (!d_unlinked(dentry)) {
+ 		ret = -EBUSY;
+ 		if (!d_mountpoint(dentry)) {
+ 			dentry->d_flags |= DCACHE_MOUNTED;
+diff --git a/fs/pnode.c b/fs/pnode.c
+index 468e4e65a615d..f4b6508a802cd 100644
+--- a/fs/pnode.c
++++ b/fs/pnode.c
+@@ -224,8 +224,8 @@ static inline bool peers(struct mount *m1, struct mount *m2)
+ 
+ static int propagate_one(struct mount *m)
+ {
+-	struct mount *child;
+-	int type;
++	struct mount *child, *q;
++	int type, err;
+ 	/* skip ones added by this propagate_mnt() */
+ 	if (IS_MNT_NEW(m))
+ 		return 0;
+@@ -269,7 +269,18 @@ static int propagate_one(struct mount *m)
+ 	last_dest = m;
+ 	last_source = child;
+ 	hlist_add_head(&child->mnt_hash, list);
+-	return count_mounts(m->mnt_ns, child);
++	err = count_mounts(m->mnt_ns, child);
++	if (err || !cant_mount(child->mnt.mnt_root))
++		return err;
++
++	/* What is already there would end up on this root. */
++	read_seqlock_excl(&mount_lock);
++	q = __lookup_mnt(&m->mnt, mp->m_dentry);
++	/* A moved first_source is gone from there by then. */
++	if (q && q != first_source)
++		err = -ENOENT;
++	read_sequnlock_excl(&mount_lock);
++	return err;
+ }
+ 
+ /*
+-- 
+2.53.0
 
