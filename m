@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751653;
-	b=Yg8FR7p9L03WjdRt0JEVX8bGucpOH184TlNjQQP7f7eRiZ08jvRbG2coaGhwtMS2DRwo
-	 3cCXjPMlWlr5CvT4aPX0Kg2zKRYhIylsDOuggs+7YEEQXmKjyldTPbLs24d1bXWvjHnXv
-	 sg3TWhx09nMYZxvl5gi56IXCnuVFOBmD/b/DRHAC8pGHn87cqo+iKH9+c9UgCnCotKspz
-	 qBeGiiqot6v+7so6mJ2NvlMhGcATT3VReqd1HCZ+H1kMj/4SV0m25cU4AQBNMz3UkiMJz
-	 ugymb3yuNQ76fBv6beqr2hqKFeJaIWzZoRuj+sMHcXRh38gKlc4/gAWg1D9GzlFSbOg==
+	t=1796751654;
+	b=HTckDp+39ZQKLtSWorPZ2WxdJFE/ohk0F5918UeZi3aIaegj5Ne+lXQkh7ecFm3JSwsF
+	 l1cwaaXc+o2CEP0sYMoHb8Ao5Bedj9C/QCdm3H4FXbRD4SWAgAIcEI4VNUJnyPf7U0Jw7
+	 fcYTD9fpAmS6vFXxLbquP5PSKHgw+mak+3/1+H7RaW2sGqDNcjKAPLAXUUQN/bQTLLUia
+	 cuHvI1IL6o8DzOyE9hkJreYisdRywvxpYnod5xVjIgE911JFoL5aaHxZoefyQ79vJf92q
+	 B4AY0vPUywPCozcCDiCfZOA2VNd2+J3bd+WLNMQp0OFqK21GXpXZq7WaKx5Cr5agb6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751653;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=8H/Nkcwda6mRuGwrcHL66gH83UaZhwxhI67svf3GAnA=;
-	b=mFVkCnPqcppWnEBd+t1sFn77wXnDZKbtY4fez7Tsnalwdft+FQmLwsk1EwfV/569D3af
-	 1UWuF7N0fULkRLjzY+wgZvBJLlBKuZf8dh0MS8KyeDQ7OWPqWlGbhlhh9+K2qUi3ApKTv
-	 KvjsxCVW2rHTVDx1a2Vr20vAjTWBsrHIlDWuIb6l5DX8lmgJUiGwinxVMVGOY2t9TPFiF
-	 VghM0k8TQjMIxKE+e5D0/Ai3f1dtApyvFxdaciLJdfi65cYlPf0j91TVbp2+Vh9I272RB
-	 Dh3j0jQtsuDLuwSvM1KhPdc/1nlVvsXpH5KIA6xNnNLDwKeRq7vFhM5FB2rKTR5BdDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751654;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vaUXZXhJ2/oR81S1DBpoHyAoxq+8DQTxky6ZNrKwTVk=;
+	b=BhZPpNrQWAlA/6PgS1nxo5vNRXO5RMHQk8fYp82w43iSMMUGPxzYZ0a686HyX278qnJR
+	 Xtn2KOm31icTyL9rVkzpx9Xj+zvYGpskSxMquO4eJJg7WNF/ooZyLXE0vWBLOs7rckVyy
+	 RDH8jaYK/vHOw/R6MPNsGh2zedzztZwqLGSL8heKH1vBuSEvYqrcibJqZSsSWAsoPVTk1
+	 Nsr6nnlEMI6g/aXjzTmRaIg5LZx3x4H57N+02gHqf0dSzU4RSGkAWyZrvk/pVQlp3T6iL
+	 533OXezd7o8o5DynkkBRmwxUvXP13hRelYnT207Bpxb+KNzafo13capXHFqvm1wqnYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=RHtUfbTi;
-	arc=none smtp.remote-ip=216.40.44.16
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fXNn8y/u";
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E421B606A68C;
-	Tue,  8 Dec 2026 17:40:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E421B606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE3EB606A69F
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:40:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE3EB606A69F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=RHtUfbTi
-Received: from omf15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 5876BC018D;
-	Tue,  8 Dec 2026 17:40:51 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf15.hostedemail.com (Postfix) with ESMTPA id 9598517;
-	Tue,  8 Dec 2026 17:40:49 +0000 (UTC)
-Date: Tue, 8 Dec 2026 12:40:48 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Matthias Bertschy <matthias.bertschy@gmail.com>
-Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Mykyta Yatsenko <yatsenko@meta.com>, linux-trace-kernel@vger.kernel.org,
- bpf@vger.kernel.org, regressions@lists.linux.dev
-Subject: Re: [REGRESSION] 7.1.y: BPF programs on syscall enter tracepoints
- only run on CPUs with a perf event
-Message-ID: <20261208124048.0fa604d1@gandalf.local.home>
-In-Reply-To: <CAJr6hDTZ0-G+wiwctRzQ5Wed2Pt4Qr43+54pUDnnE6ueWRWGwA@mail.gmail.com>
-References: <CAJr6hDTZ0-G+wiwctRzQ5Wed2Pt4Qr43+54pUDnnE6ueWRWGwA@mail.gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fXNn8y/u
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f04bea9a93so880705ad.3
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 09:40:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796751653; x=1797356453; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vaUXZXhJ2/oR81S1DBpoHyAoxq+8DQTxky6ZNrKwTVk=;
+        b=fXNn8y/u/IWwlsSkLpEMWGvXgw0S+WQZxqC3cL9FxVlnIgHgTaaTDhgrJMZd2sVX+s
+         8rtX+O3dYEqSaPENXFgzDdhkMUvWUg/0ZdfJY429mRbNsvqzQXcMyBkGYiGsJpfP2T+G
+         g3/uHgagEjMdF9zRHt949Lvoe2vlC9hLO82w0hS4qK7QJgZA7HyNF2K5OtNoPX5tAU4H
+         uhzDmN3oSEK18t/MpaA/3ZlkV/BLwQ9Hpma7VXAYuY2xVW1BFevlnZ/uGiXV9XkS+5Xm
+         d2cgt2QrjFu1Ge8wSUOTQAwdXygQhCtbnCB/fy2Drn6HRCrLHn1kqTPpMvh3AbLju1KG
+         95xA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796751653; x=1797356453;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vaUXZXhJ2/oR81S1DBpoHyAoxq+8DQTxky6ZNrKwTVk=;
+        b=pvJDsezTFc69sX6O/lSsIv27Zaz23DlLyqnrBOC7ydJVn248i75U/bLXu2Oars02HQ
+         dhvpUDW39Ztp9B3KXBCvyKUbjRMz99SyGUkhzm8JB+IX7Ulh17+poEFwdfUo7Gzdm4yZ
+         1YIzCA8zLPTSQaonr6FoMVbF44l33Xjxyh7TFCOzUbP8mGmtkaa9WH4CaPIBbAszA/h6
+         5hQD115j4L0OoNW5hyRFwtdpnBE/N8dcA6/aarbLvAE6qBOfuhu6QuOe9gTae8vLbWc/
+         7mqga/tGFrIvECKbAS4yzKnxl41VKlvedKYenP+k0s3HPljy1PqeWV+qm+3x8j9mw8nG
+         e6Ew==
+X-Forwarded-Encrypted: i=1; AL+hErEhPMS3eiqxXLcn3HeTd6FW7bi4oqk3OAO6gkI8atyFLBMw2bpmMSqgV42g40X8ufbVr0NU8JQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfwHgOn3M5qBYDJ0HOyiGQRkIaXE+gryNr8pPeUVtmyGEnJhO8
+	zOLgw7Ci//jUXu8voQfvJrhmbYfAINKv2aT195GqQ1vWJ0rL0pJh+00=
+X-Gm-Gg: AZFdTZfjjqxbGA9bfTxf0GLj78mZoqODo+5SJms9KXQPReTcxmNM/tbLC9mqkzbLKUk
+	IBv5AGfJitjuQmI6EvYxUdVzg/7S6RTHuf5CqTFoDfISXChgof5gEXlggcPUD3wDgOJRYz0e1zX
+	YcCLQYcAyeEh9eE2CJUQG9yuQJVvFdzfT2KR2zfcSHR9m4DHzONW9aHb5CfOmK2JREBsTPoONkY
+	OExXFBpMYQlIk4p8LvUAPuxtYZA3YNYqZTHmMA3zPnpSZ6ok6N8ey/Yy5eFxMqoKUhO08XUPeYQ
+	1mbTHKSNbXWsJd7IG1crTR5bdVEmqBEvg2CrcxwNMz3DOAi0iqw/cnWHNMIEpDcoQs/rrtumb7J
+	ApbXzR/Cikx/4/wJ9UQy5kmJZVmaQw4Kkr1B0VML1h/3HL6UUqm7PzOuYlI66UjPbvVw8FfNm/Y
+	31J9QRrkIxz9whtYLKDembhD+e89lvNqFHO2ipau9tIq14HdqY/8ffxXjP44Fws7UH5to0KMAUa
+	ZbuyDSXpT6o7v7uQq9Y3U7ELMURL/70nz3QSZ7F5LJqmbwuy41ayxunYrElCwLEoSkRyvkf7tzp
+	E9B3f2iWs3pWLljvFLkeqnavFxvMe6GvEntaSaPdd2HNx1ziGSbgYvM09/dAZBnX8lAp
+X-Received: by 2002:a17:903:41c2:b0:2ed:3ca1:848d with SMTP id d9443c01a7336-2f1ba168915mr150176525ad.25.1796751653346;
+        Tue, 08 Dec 2026 09:40:53 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79904d6sm70903155ad.76.2026.12.08.09.40.50
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 09:40:53 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Sean Wang <sean.wang@mediatek.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/3] dmaengine: mediatek: mtk-uart-apdma: Fix channel unregistration on remove
+Date: Wed,  9 Dec 2026 01:40:45 +0800
+Message-ID: <20261209.dma.179674684729.76181.9303558247913646915.1@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261209.dma.179674684729.76181.9303558247913646915.0@gmail.com>
+References: <20261209.dma.179674684729.76181.9303558247913646915.0@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,36 +105,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: qfd1rpr84593sumgzogfm7n77o33c4s3
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: 9598517
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18e3PPYaHqwFtNObv9Pm27hu7OyFGz0mRk=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=8H/Nkcwda6mRuGwrcHL66gH83UaZhwxhI67svf3GAnA=; b=RHtUfbTiiKraL4fR0j4L0p0EOVuWpjog4iX4b6yGFBwL6PYSlezuu4DJNtFC9Wu/dBUBNQbzMZVrGo8J7edm3kVrgA9b2CXzTeePq8o4OBPQQVLjd1xcembp67hp+J3dtVF7vzevn5s1QNBqxx5fQfQP+fcw2juaLH6QOkud1TY=
-X-HE-Tag: 1796751649-669404
-X-HE-Meta: U2FsdGVkX180ufyb7iRqf+UwiwTlA3+sfuDERz7d9Peah52BvJt8chqaPq9bEh6O2n8eTwvA7DI2dsVFIQ3KWe3hPXxVyITIN8tPBMCOgu/7IM75mQKxvlDNJnJlNhcYRvcVo4zQhpQUWG/8cdlyPK0D2gKlyQrhorMymkJxRiOILvoOmm7YRQvpa+5sW/MRpV5TXKxVC7hDMv7raJmBa3YlX1VjjMtWraiHwADOW089cL6DwbacJG29XbQqEDJNNVA7RQU7z0mt/Nih0E4T/lXtQIGPIpUxCfaTa6svbptY5iMh2k6KQPQ6uwgSgj2Dnk2v6/YF0hPBsHF/CDL5gPkQEOBAcFvk
+Content-Transfer-Encoding: 8bit
 
-On Tue, 8 Dec 2026 13:51:33 +0100
-Matthias Bertschy <matthias.bertschy@gmail.com> wrote:
+mtk_uart_apdma_remove() calls mtk_uart_apdma_free(), which deletes every
+channel from mtkd->ddev.channels, before dma_async_device_unregister(),
+which finds the channels only by walking that list. The dma<N>chan<M>
+channel devices are therefore never unregistered and their
+chan_dev->chan pointers are never cleared. After root unbinds the driver
+or removes the module, devres frees the channels while those devices
+stay in sysfs, so any local user who reads their in_use, memcpy_count or
+bytes_transferred attribute reads freed memory. The channel devices and
+their per-CPU counters also leak, and a later bind that gets the same
+dma_ida id fails with -EEXIST.
 
-> Possible fixes
-> --------------
-> 
-> Either drop the early return from the mayfault block in 7.1.y, keeping
-> the existing "if (!valid_prog_array && hlist_empty(head))" check after
-> it, or backport 57918341dd19 before be94a3a77e7e, as in mainline.
+Unregister the DMA device before calling mtk_uart_apdma_free(), as the
+probe error path already does, so that the core unregisters every
+channel device while the channels are still on the list and still
+allocated.
 
-The only fix is simply to revert be94a3a77e7e ("tracing: perf: Fix stale
-head for perf syscall tracing").
+Static refcount analysis identified the problem. An LLM assisted with
+code review and patch drafting.
 
-It had the wrong fixes, and was incorrectly backported to 7.1. It doesn't
-fix anything in that release. It just creates this bug. That commit's fixes
-should have been:
+Fixes: 9135408c3ace ("dmaengine: mediatek: Add MediaTek UART APDMA support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y CONFIG_ARCH_MEDIATEK=y CONFIG_SERIAL_8250_MT6577=y CONFIG_DMA_ENGINE=y CONFIG_DMA_OF=y CONFIG_MTK_UART_APDMA=m (object only, no new warnings).
+Not runtime-tested.
+Trigger: on MediaTek SoCs with the UART APDMA node (mt8183, mt8186, mt8192, mt8195 and others), root unbinds mtk-uart-apdma through sysfs or removes the module; after that any local user can read the stale dma<N>chan<M> attributes.
+Allen's DMA bottom-half conversion also touches this driver. It changes
+how bottom halves are stopped and leaves channel unregistration order
+unchanged.
+https://lore.kernel.org/r/89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com
 
- Fixes: 57918341dd19e ("bpf: Add sleepable support for classic tracepoint programs")
+Arina Kharlamova's UART APDMA patch fixes runtime PM accounting during
+channel allocation. This patch changes driver removal.
+https://lore.kernel.org/r/20261201-s2p-c03-v1-1-1db0d74a538c@mbzuai.ac.ae
 
-Which was introduced in 7.2.
+ drivers/dma/mediatek/mtk-uart-apdma.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
--- Steve
+diff --git a/drivers/dma/mediatek/mtk-uart-apdma.c b/drivers/dma/mediatek/mtk-uart-apdma.c
+index bf242c4c262f..d1d3a3a20fc1 100644
+--- a/drivers/dma/mediatek/mtk-uart-apdma.c
++++ b/drivers/dma/mediatek/mtk-uart-apdma.c
+@@ -579,10 +579,10 @@ static void mtk_uart_apdma_remove(struct platform_device *pdev)
+ 
+ 	of_dma_controller_free(pdev->dev.of_node);
+ 
+-	mtk_uart_apdma_free(mtkd);
+-
+ 	dma_async_device_unregister(&mtkd->ddev);
+ 
++	mtk_uart_apdma_free(mtkd);
++
+ 	pm_runtime_disable(&pdev->dev);
+ }
+ 
