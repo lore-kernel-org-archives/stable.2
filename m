@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753894;
-	b=EnI7bPG+DnR2phsLYTQ3X805M9u7a+TPHag+Y3Tq43HSZpCxyK0kov+O10tYLIuBnPMP
-	 v8JAF/v924zGskyh0IsG3dFb1coNgo8ydsLaSUfetr12lLdViPFpjfdlh6Bi9EvuSr5pf
-	 xnnDQLh22T4b1PHhyMetcngMsLLBkQpVP3M79zixciTsZW+uFpnMw8REqRtacynDKwGp0
-	 qvDB8ygt2CsrmkTqCw+nx95Zw0N8auuHXqmTItUipkT+av03NzFjdfr9y7A4/pXnHI0Jj
-	 1J9iLgj007byXyD/n5W3MjH3hdhHbyFyiKtBOQoctiLQwxoSTehrWUFlI58e1zR9mhA==
+	t=1796753895;
+	b=ih0QlVx7O12pSW+LQdwvNU04paRfUt2uEOBFCEH5WrAuIjuSj1ufzmVNp/YU5t1Thgfi
+	 io2T6V3SBLOFGml9HRCszhRw4ho2QSPioX/lRYN4Z/Sf71E56lSh7VyGQt0fQkWRgnbv5
+	 tFcDrU0TpJJuv6MLLwX/oFpjiMv8XUZ3GWeLyuP2sq8BuFZALrJO2SFtHobTLGxblqkOB
+	 ZVfm4CAgPMvwemcLF0h1aERcZarR5jGkTvIwUiPqNBD+5HSnW6CTEBBR5PFXjnFHferwx
+	 mvowqByD1vLH+4heg5YP9hSXP0+y2UrWvTrrkkMNlFzFxqObQAX8Jdul5W8+sHnYgNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753895;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=iVFh3hPX3VDF7X5hfsQjpCfOXcakFI0EGO3G5kHwnWE=;
-	b=obo4fDHX/8Gmz/yk5PvfstWUIhGstRv46k065k4sFQqhpIQ+bQP3LXRkfNNV00DjBQif
-	 RjkvUY2gCxgOZOdyxks8HcCbqY9R87BGif3EjgX/eagGPqb0KyxyqcDZpXyRR4e72YA5k
-	 Xwu7ur/aSLdMakf7g0Fris57B3ietTAbhkEyUicGh825Qp3bC2xLolMqqOTjHe7pBvtHD
-	 fg0FRCKNCBiPAZj7rOeK5PAM1zYrDv/5r7jhxWjjC6YiGxl/SpODxIsglyw5xz73uotKi
-	 st5x8LpUtWL6nEAnKC50nSIYa9V0ukR1VErEht7y5KF/+JmohTfJBm712O6cvA0loVg==
+	bh=K6h/ASITYUsgia4V51p1HQQ9fGA1cNr30mH/pXiDW0g=;
+	b=KLdQyQKeQ24ESdofHHNNpfFHX7OMG6VBAwngNV/pJzhjj45CDrh0QyTVa+eglSybof1Z
+	 6uWi8w3wDcRXF79WWezVulETAmifF/Lk0bJg0M/usEdtz8BzrED4xNIJcQiOLJnMZZsaT
+	 Ou/cuGOJ7QuLSIVnSGG2eRiFT59NmI6jGrS4UiQ8OV5vGq7tDRjFttbYG6OPZAOXHk+9x
+	 7MEq4A6UElknCr7q6T+b9EdQX4D+ssPr+G1mAp09j4sB2PQsk8+UoFqn3NQevKqjxpnfd
+	 tZB82gCylKGDL7ooHvMe9zjB9Sll7JcTXJi8kyToSVbEpxV/NfNcQXENLboFiKkiVSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rx8mpsei;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvDFVpKr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F456606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:18:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF59606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:18:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rx8mpsei
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC16B1F00936;
-	Tue,  8 Dec 2026 18:18:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvDFVpKr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6581F0092B;
+	Tue,  8 Dec 2026 18:18:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796753894;
-	bh=iVFh3hPX3VDF7X5hfsQjpCfOXcakFI0EGO3G5kHwnWE=;
+	s=k20260515; t=1796753895;
+	bh=K6h/ASITYUsgia4V51p1HQQ9fGA1cNr30mH/pXiDW0g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rx8mpsei876toFg9EY4lXNTijtPeJMv8VTkYatWiDkqvPARBMRVk1Vzc0HUg4w/V6
-	 +himCG4gtcnngnim8IMSMNr4VsbmSoAgzMBaXZTd0WhmceEJLHSBjb5la533F5LXfR
-	 R/ba6xk+r9v8DuITPp2VpgLL/EOZDqaQrisGF4c6wjbFkMU/NUUMSMLfd2DJtVYQgp
-	 DSZhnq6kOHfOF0xVoVM03U3xcHhJdPA6KHRfsb2TINdmSTe36FRwdp/b3yxArBRPb7
-	 7FOQMYm2rgqExJQfXZFj2Lgp7Pe0KuuwoNsI0fW6RtOkOXlPw/oLfiPnnWmln6AmGQ
-	 NageYA9Y+augQ==
+	b=MvDFVpKr5w4DKlKcL8IEidDZ4Ba1je1roYc5cV4mBIvEUz7eo12MlGRbjdazGXxwY
+	 aACi7m7ktVtgWpWIiAW6+XxEZJNXnoMZU/yDCK5JaXgloVD2xQs793Hu9Cm2W8rWzY
+	 Yrbl5j4KkSRUJ107xwa3GHyHcx0+iKJ7sRq2W0r3xn+Fs34emon+HdvdGjZddy/dTJ
+	 nI7f2qfgmnfA4wwnMViZPAmQf1PLnfoYrVoX2XwpHnddDdUd8BOFX7lNgTRv+iGlY3
+	 ANLCbOWEBgcWNBPOSDu5jCkmGJ4yBODEmpL/rIewND537UHQXfGQOCQmkgy3rdVpGr
+	 e/pEYoeDFLd5A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Amir Goldstein <amir73il@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	Jeff Layton <jlayton@kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
+Cc: Christian Brauner <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 1/2] fs: prepare for "explicit connectable" file handles
-Date: Tue,  8 Dec 2026 13:18:11 -0500
-Message-ID: <20261208181730.3279112-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y 2/2] fhandle: only warn about disconnected directories
+Date: Tue,  8 Dec 2026 13:18:12 -0500
+Message-ID: <20261208181730.3279112-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120830-showcase-conflict-c896@gregkh>
+In-Reply-To: <20261208181730.3279112-1-sashal@kernel.org>
 References: <2026120830-showcase-conflict-c896@gregkh>
+ <20261208181730.3279112-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,120 +61,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Amir Goldstein <amir73il@gmail.com>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit 4a530a7c751d27f9dbd70b7fc45670cd11713b13 ]
+[ Upstream commit 7d7a30aa59b5815446466dfaa61145dfc68e12e8 ]
 
-We would like to use the high 16bit of the handle_type field to encode
-file handle traits, such as "connectable".
+When I relaxed the permission checks for open_by_handle_at() in
+commit 620c266f3949 ("fhandle: relax open_by_handle_at() permission
+checks") I added a warning for when walking up from a decoded directory
+ends neither at the root of the mount fd nor at the root of the
+superblock. But a superblock can have more than one root. nfs shares a
+superblock between mounts of disjoint subtrees of the same server
+filesystem and each of them has its own root dentry. If the decoded
+directory lives below one of the other roots the walk ends there and we
+warn.
 
-In preparation for this change, make sure that filesystems do not return
-a handle_type value with upper bits set and that the open_by_handle_at(2)
-syscall rejects these handle types.
+Mount two subdirectories of the same export with vers=3, encode a
+directory below the second mount with name_to_handle_at() and decode it
+from a new user and mount namespace with open_by_handle_at() and the
+first mount as the mount fd:
 
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-Link: https://lore.kernel.org/r/20241011090023.655623-2-amir73il@gmail.com
-Fixes: 570df4e9c23f ("ceph: snapshot nfs re-export")
-Acked-by:
-Reviewed-by: Jan Kara <jack@suse.cz>
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Christian Brauner <brauner@kernel.org>
-Stable-dep-of: 7d7a30aa59b5 ("fhandle: only warn about disconnected directories")
+  WARNING: fs/fhandle.c:260 at vfs_dentry_acceptable+0x2e3/0x4b0
+  Call Trace:
+   <TASK>
+   exportfs_decode_fh_raw+0x1de/0x840
+   do_handle_open+0x46e/0xb20
+   do_syscall_64+0x110/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
+
+The handle is still refused because the directory isn't reachable from
+the mount fd. But an unprivileged user can trigger the warning if the
+directories involved belong to them, e.g. if their home directory is
+one of the mounts.
+
+nfs isn't the only filesystem with more than one root per superblock.
+Every root that d_obtain_root() creates is IS_ROOT() without
+DCACHE_DISCONNECTED. reconnect_path() stops there and so does our walk.
+nilfs2 shares one superblock between the current tree and all read-only
+snapshot mounts and the root of each snapshot comes from
+d_obtain_root(). So decoding a directory handle from a snapshot with the
+main mount as the mount fd warns the same way. ceph gives the snapdir of
+a snapshotted directory whose head directory was unlinked a root from
+d_obtain_root() too.
+
+What the warning is supposed to catch is a walk that ends at a
+disconnected dentry, i.e., exportfs_decode_fh_raw() handing us a
+directory that reconnect_path() didn't connect. The root of the
+superblock and every root from d_obtain_root() are fine. So only warn if
+the walk ends at a dentry with DCACHE_DISCONNECTED.
+
+Not warning for superblocks with SB_I_MULTIROOT would work for nfs but
+nilfs2 and ceph would have to raise it as well and then path_connected()
+would call is_subdir() for every ".." on them.
+
+Fixes: 620c266f3949 ("fhandle: relax open_by_handle_at() permission checks")
+Cc: stable@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: Adjusted context in vfs_dentry_acceptable() for a single-line warning that lacked the upstream comment and EXPORT_FH_DIR_ONLY guard. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/exportfs/expfs.c      | 17 +++++++++++++++--
- fs/fhandle.c             |  7 +++++++
- include/linux/exportfs.h | 11 +++++++++++
- 3 files changed, 33 insertions(+), 2 deletions(-)
+ fs/fhandle.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/fs/exportfs/expfs.c b/fs/exportfs/expfs.c
-index 65126f6624309..b42afb1112738 100644
---- a/fs/exportfs/expfs.c
-+++ b/fs/exportfs/expfs.c
-@@ -386,14 +386,24 @@ int exportfs_encode_inode_fh(struct inode *inode, struct fid *fid,
- 			     int *max_len, struct inode *parent, int flags)
- {
- 	const struct export_operations *nop = inode->i_sb->s_export_op;
-+	enum fid_type type;
- 
- 	if (!exportfs_can_encode_fh(nop, flags))
- 		return -EOPNOTSUPP;
- 
- 	if (!nop && (flags & EXPORT_FH_FID))
--		return exportfs_encode_ino64_fid(inode, fid, max_len);
-+		type = exportfs_encode_ino64_fid(inode, fid, max_len);
-+	else
-+		type = nop->encode_fh(inode, fid->raw, max_len, parent);
-+
-+	if (type > 0 && FILEID_USER_FLAGS(type)) {
-+		pr_warn_once("%s: unexpected fh type value 0x%x from fstype %s.\n",
-+			     __func__, type, inode->i_sb->s_type->name);
-+		return -EINVAL;
-+	}
-+
-+	return type;
- 
--	return nop->encode_fh(inode, fid->raw, max_len, parent);
- }
- EXPORT_SYMBOL_GPL(exportfs_encode_inode_fh);
- 
-@@ -440,6 +450,9 @@ exportfs_decode_fh_raw(struct vfsmount *mnt, struct fid *fid, int fh_len,
- 	char nbuf[NAME_MAX+1];
- 	int err;
- 
-+	if (fileid_type < 0 || FILEID_USER_FLAGS(fileid_type))
-+		return ERR_PTR(-EINVAL);
-+
- 	/*
- 	 * Try to get any dentry for the given file handle from the filesystem.
- 	 */
 diff --git a/fs/fhandle.c b/fs/fhandle.c
-index 28d8393f76995..d5b8bb9f8543e 100644
+index d5b8bb9f8543e..e4d0ad31cfade 100644
 --- a/fs/fhandle.c
 +++ b/fs/fhandle.c
-@@ -326,6 +326,11 @@ static int handle_to_path(int mountdirfd, struct file_handle __user *ufh,
- 		retval = -EINVAL;
- 		goto out_path;
- 	}
-+	if (f_handle.handle_type < 0 ||
-+	    FILEID_USER_FLAGS(f_handle.handle_type) & ~FILEID_VALID_USER_FLAGS) {
-+		retval = -EINVAL;
-+		goto out_path;
-+	}
- 	handle = kmalloc(struct_size(handle, f_handle, f_handle.handle_bytes),
- 			 GFP_KERNEL);
- 	if (!handle) {
-@@ -341,6 +346,8 @@ static int handle_to_path(int mountdirfd, struct file_handle __user *ufh,
- 		goto out_handle;
- 	}
+@@ -215,7 +215,14 @@ static int vfs_dentry_acceptable(void *context, struct dentry *dentry)
  
-+	/* Filesystem code should not be exposed to user flags */
-+	handle->handle_type &= ~FILEID_USER_FLAGS_MASK;
- 	retval = do_handle_to_path(handle, path, &ctx);
- 
- out_handle:
-diff --git a/include/linux/exportfs.h b/include/linux/exportfs.h
-index 0ac405f884859..d1a5007a1fc79 100644
---- a/include/linux/exportfs.h
-+++ b/include/linux/exportfs.h
-@@ -160,6 +160,17 @@ struct fid {
- #define EXPORT_FH_FID		0x2 /* File handle may be non-decodeable */
- #define EXPORT_FH_DIR_ONLY	0x4 /* Only decode file handle for a directory */
- 
-+/*
-+ * Filesystems use only lower 8 bits of file_handle type for fid_type.
-+ * name_to_handle_at() uses upper 16 bits of type as user flags to be
-+ * interpreted by open_by_handle_at().
-+ */
-+#define FILEID_USER_FLAGS_MASK	0xffff0000
-+#define FILEID_USER_FLAGS(type) ((type) & FILEID_USER_FLAGS_MASK)
-+
-+/* Flags supported in encoded handle_type that is exported to user */
-+#define FILEID_VALID_USER_FLAGS	(0)
-+
- /**
-  * struct export_operations - for nfsd to communicate with file systems
-  * @encode_fh:      encode a file handle fragment from a dentry
+ 	if (!(ctx->flags & HANDLE_CHECK_SUBTREE) || d == root)
+ 		retval = 1;
+-	WARN_ON_ONCE(d != root && d != root->d_sb->s_root);
++	/*
++	 * exportfs_decode_fh_raw() does not call acceptable() callback with
++	 * a disconnected directory dentry, so we should have reached either
++	 * mount fd directory or a root that isn't disconnected. That's the sb
++	 * root or another root from d_obtain_root().
++	 */
++	if (ctx->fh_flags & EXPORT_FH_DIR_ONLY)
++		WARN_ON_ONCE(d != root && (d->d_flags & DCACHE_DISCONNECTED));
+ 	dput(d);
+ 	return retval;
+ }
 -- 
 2.53.0
 
