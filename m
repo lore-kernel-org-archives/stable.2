@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731744;
-	b=x1bZuxcCBdwGrI10JU+PUjC9OAfKBSg4Rvq93wDeT8E7B3AqvW77mFgSVIlHdo+Cd1QJ
-	 rrCZhncm/Gtst+A0iJIpUvPO8gAhwHcMPaCyQNl6rRxK5B+zH6k0UasU4y+j1WDKyHDhI
-	 dmqT7u06vufDdTkIhydRirrxVyVzDAt4tKpzTjV/+CV7Cup8g+ITPhqXH9p7t3tSgISYM
-	 xzeJjcjv/gz1LZ2b39vIfjDaOliiGERVvEB6vOVOSUsNzgo99uMcxS4Sv9ZT1U+2CFR83
-	 qSw2/SwR6UGaWhFHk5vu8JP9i2QY4xdct0lXmefWF3zauC9uOkElhBBgymgvIoFpypQ==
+	t=1796731812;
+	b=m3kn5GkFs2+28FK2LLmPS2vmr7QXtu7kV7VhuiiMZ7JC61bopy7jaw8cGsctFUeM/Akv
+	 UOXMgqNsqxBY5BqsFp1AU1OW/VeMOOh9WM5d8/XPN1K4L/fd0moY2Ug0PCRy7/gVLODE9
+	 W4jNH/lUi5bN+As8c9VVHjTb4t1iy5O75FE9khtqe41hX1dPepOr5uYiU/4GCgbPoKs4t
+	 N+zDVTKhRJWHyA2D6/L9AHvQP7El4PXNOl9M4X93yxrdG/aheO8PQHAKKVuBtECeTVSBt
+	 GV+O5O6F0hSbBApnEcyp++buS65lzkPsOzaIBFOVGOP4Jv4D8i9YHBbiYVNtZls9Edg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731744;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=img8ykixotTjV3CDql5p5Vokbu0l5FQ7amNTmboKVy4=;
-	b=kCtVVSUuY232u+YRa7qxT3tAA9wfeVBKvuyNsJ3CBKchrwaiHRtL9sCibzfmT+OsEk1y
-	 WSPA8gJalvaLZAVkprYCthxyRAsbhbfagtQB9yvZYqxm9Bo0OA2O45NX41YqOlIWeywq2
-	 vK1/CjBHalmxWGxk3RDMTuugSIKxhbB8cMHH96oj+ni8yktSBULp9Pjlbo7m8KByQdhju
-	 WOZATmbGHq9OPQEYtkgZ4/p4SxJZxhU85wvkpP0Qin8tXCpPBqKxshlfaTWUbelyaW+3k
-	 V/hTwsaSW/rlXha/uvXxwRgIliCntoEGhKB8O35iXyCyw2ER2HKpbrO8JUeA+9eO+pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731812;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=frwNabUCktfGQB7qo0CTCLloI0K7ygkvBiMnODS9lFU=;
+	b=YZq7OXTR+bdexcNcoKzAV8pDEr6NFKzPv8q8AwkJ0r312pkdTJKTH4mCsVMJdpnO25up
+	 jPMjHms56grPKH3FZDZZWy/XwdGJA6URdML/aJ8Uw1qmWJAC06S7DANazkXUKXTgDY46F
+	 Ux/K0d+HF2xp99CfLcMtiD36gYatETN24s2JJ+n99wSYozQ9Yy94/8f/G0rFg7+bOt+Ac
+	 EY7fXl6NGailLMpNZjXULXfwVH9LPJ/GCAFvMmMPLiNf5jqPE/9Nw9LQieD0PhB8STrcL
+	 EM71pBgwsRykJ+eHlb8xzNd1m7gbSUOgWE3mcyEg8nuA4IhY9IaYh7CqO+Qy05g0xxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XbQ9Mr/J";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GoBtcAjZ;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8643C606A691;
-	Tue,  8 Dec 2026 12:09:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 791E0606A31D;
+	Tue,  8 Dec 2026 12:10:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 791E0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbQ9Mr/J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D77451F0092B;
-	Tue,  8 Dec 2026 12:09:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731744;
-	bh=img8ykixotTjV3CDql5p5Vokbu0l5FQ7amNTmboKVy4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XbQ9Mr/JBcX+CA0wf6pW9sZ4k20maTOdKfTGm54qpJnhje4fLMb2wTcAI4X7GVLT0
-	 Noh5nh8QjpEGDHI0swU0HusgxQSF7aU9HAkkdDapzGtVyBD9Iy8yJFJXntBl45ab4y
-	 IsJcjp3kPM9Z41GCNnhtdXULD3gqWakY9iVbAIdqXEG5WbGfe2md2n+nx4QUjCdCrz
-	 6WI8gKTVTySlVatbxLTVv8DKz1ElwsrcKgMhYR3ZfSauw5Fyeqw8Fn+JDKnkJysPKu
-	 CAtZoPcyeUPuNrnMiE3tIXconjwebhx8P9MHW4bvX81oY/nBQARVFCdo9jeUKe9tU7
-	 utW8d+Cyby/lA==
-Date: Tue, 8 Dec 2026 13:08:59 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
-Cc: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	Linus Torvalds <torvalds@linux-foundation.org>, stable@vger.kernel.org, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Lee Seong Hyeon <ihopenre@gmail.com>, 
-	Oleg Nesterov <oleg@redhat.com>, linux-kernel@vger.kernel.org, Jann Horn <jannh@google.com>
-Subject: Re: [PATCH v2 1/4] landlock: don't sleep uninterruptibly in the
- TSYNC task work
-Message-ID: <20261208-baurecht-gentherapie-atheismus-b1946a816e90@brauner>
-References: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
- <20261207-work-landlock-tsync-v2-1-c81abb696388@kernel.org>
- <20261207.poc0IaL1Johp@digikod.net>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GoBtcAjZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796731811; x=1828267811;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=frwNabUCktfGQB7qo0CTCLloI0K7ygkvBiMnODS9lFU=;
+  b=GoBtcAjZ8ekcPRwCoJJNZ7RjR1csqc+IE8JBVMaNjnl0QaKY8x84/zyw
+   dOYzOF/GLEjFYwW3slrJWJmBC5P2TZR2t3OFvrClzRJrZwAnRq0vT0A0r
+   bGf5UVnarPBJandB3BvSO8PXuIHs0eBNXrVdhM0BW1lvrvCJ/VceFLkSl
+   zYrvUoCZqtBJY7PkcAaTYX0H1fsW860JDoWmI6HI0Dujo1LUYvkEhQ/e/
+   I6gumc7dpASiQ1uM74LnM9LK+0u6sagn41fZcB6ANgiJebhWhueftyWcW
+   BmQFlwUm8gMmMCzh12KGVGNOI+oKOrNwtSXrIo7H8ZzJtD8JQSHrv6TKO
+   A==;
+X-CSE-ConnectionGUID: PioEW882TUqytHA82s43qw==
+X-CSE-MsgGUID: jakebwu4QmaFcgOznpzE8Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5583338"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5583338"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 04:10:10 -0800
+X-CSE-ConnectionGUID: 9A5RBXWBTfCvWJCxL9sifg==
+X-CSE-MsgGUID: 0RfojCh2SrWR6Mh15DYHjQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14973574"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.199])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 04:10:08 -0800
+Date: Tue, 8 Dec 2026 14:10:05 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Shirong Zhao <shxzhaosr@163.com>
+Cc: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+	stable@vger.kernel.org, Arnav Kapoor <kapoorarnav43@gmail.com>
+Subject: Re: [PATCH v5] iio: adc: ad7779: reject sampling frequencies below 1
+ kHz
+Message-ID: <axfznQyqu5hz6Xq8@ashevche-desk.local>
+References: <20261208101732.18-1-shxzhaosr@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,121 +83,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261207.poc0IaL1Johp@digikod.net>
+In-Reply-To: <20261208101732.18-1-shxzhaosr@163.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 07, 2026 at 05:00:28PM +0100, Mickaël Salaün wrote:
-> Thanks for these patches, they look good.
+On Tue, Dec 08, 2026 at 06:17:31PM +0800, Shirong Zhao wrote:
+> ad7779_set_sampling_frequency() computes freq_khz = sampling_freq /
+> HZ_PER_KHZ and then divides AD7779_HIGHPOWER_DIV by freq_khz.  Only the
+> upper bound is validated, so writing a sampling_frequency between 0 and
+> 999 to the attribute makes freq_khz 0 and the following divisions raise a
+> divide error in the kernel:
 > 
-> On Mon, Dec 07, 2026 at 03:09:34PM +0100, Christian Brauner wrote:
-> > Once a sibling prepared its credentials in restrict_one_thread() it
-> > waits for the calling thread to tell it to commit or abort and it does
-> > so in TASK_UNINTERRUPTIBLE. But the calling thread only gets there once
-> > every other sibling prepared as well. A single sibling that sleeps in
-> > vfork() keeps all of them waiting for as long as the vfork() child
-> > likes.
-> > 
-> > The hung task detector reports TASK_UNINTERRUPTIBLE tasks that weren't
-> > scheduled for hung_task_timeout_secs. So an unprivileged task can
-> > produce hung task warnings at will and panic the machine if
-> > kernel.hung_task_panic is set:
-> > 
-> >   INFO: task P-S1:183 blocked for more than 5 seconds.
-> >   Call Trace:
-> >    <TASK>
-> >    __schedule+0x1694/0x4b10
-> >    schedule+0xe0/0x2e0
-> >    schedule_timeout+0x1ab/0x290
-> >    wait_for_completion+0x199/0x3b0
-> >    restrict_one_thread_callback+0x451/0xab0
-> >    task_work_run+0x12c/0x240
-> >    get_signal+0x1ab/0x1e80
-> >    arch_do_signal_or_restart+0xc8/0x700
-> >    exit_to_user_mode_loop+0xd8/0x560
-> >    do_syscall_64+0x412/0x600
-> >    entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> > 
-> > Wait killably instead. A fatal signal kills the calling thread as well
-> > but the sibling can't just abort its credentials and bail. The calling
-> > thread wouldn't notice and would still commit everyone else. So let the
-> > calling thread record its decision in preparation_error before it tells
-> > the siblings and never change preparation_error once it's set. A killed
-> > sibling then aborts the whole operation unless the calling thread
-> > already decided to commit. In that case it commits as well.
-> > 
-> > Fixes: 42fc7e6543f6 ("landlock: Multithreading support for landlock_restrict_self()")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-> > ---
-> >  security/landlock/tsync.c | 43 ++++++++++++++++++++++++++++---------------
-> >  1 file changed, 28 insertions(+), 15 deletions(-)
-> > 
-> > diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
-> > index cfa73a2a67ca..948acf679b70 100644
-> > --- a/security/landlock/tsync.c
-> > +++ b/security/landlock/tsync.c
-> > @@ -36,7 +36,11 @@ struct tsync_shared_context {
-> >  	/* True if sibling tasks need to set the no_new_privs flag. */
-> >  	bool set_no_new_privs;
-> >  
-> > -	/* An error encountered in preparation step, or 0. */
-> > +	/*
-> > +	 * 0 until the operation is decided, then either TSYNC_COMMIT or the
-> > +	 * first error that a sibling or the calling thread ran into.  It is
-> > +	 * only ever changed from 0, so whoever gets there first decides.
-> > +	 */
-> >  	atomic_t preparation_error;
-> >  
-> >  	/*
-> > @@ -59,6 +63,9 @@ struct tsync_shared_context {
-> >  	struct completion all_finished;
-> >  };
-> >  
-> > +/* The calling thread decided to commit, see tsync_shared_context. */
-> > +#define TSYNC_COMMIT 1
-> > +
-> >  struct tsync_work {
-> >  	struct callback_head work;
-> >  	struct task_struct *task;
-> > @@ -83,7 +90,6 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
-> >  {
-> >  	const struct landlock_domain *new_dom =
-> >  		landlock_cred(ctx->new_cred)->domain;
-> > -	int err;
-> >  	struct cred *cred = NULL;
-> >  
-> >  	if (current_cred() == ctx->old_cred) {
-> > @@ -105,7 +111,7 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
-> >  		cred = prepare_creds();
-> >  
-> >  		if (!cred) {
-> > -			atomic_set(&ctx->preparation_error, -ENOMEM);
-> > +			atomic_cmpxchg(&ctx->preparation_error, 0, -ENOMEM);
-> >  
-> >  			/*
-> >  			 * Even on error, we need to adhere to the protocol and
-> > @@ -129,14 +135,18 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
-> >  		complete_all(&ctx->all_prepared);
-> >  
-> >  	/*
-> > -	 * Wait for signal from calling thread that it's safe to read the
-> > -	 * preparation error now and we are ready to commit (or abort).
-> > +	 * Wait for the calling thread to decide whether we commit or abort.
-> > +	 *
-> > +	 * A sibling that doesn't get to run its task work holds this up for
-> > +	 * as long as it likes, so don't sleep uninterruptibly.  A fatal signal
-> > +	 * kills the calling thread as well, so abort the whole operation
-> > +	 * unless the calling thread already decided to commit it.
-> >  	 */
-> > -	wait_for_completion(&ctx->ready_to_commit);
-> > +	if (wait_for_completion_killable(&ctx->ready_to_commit))
-> > +		atomic_cmpxchg(&ctx->preparation_error, 0, -ERESTARTNOINTR);
+>   dec  = div / freq_khz;
+>   frac = div % freq_khz;
 > 
-> What about using TASK_IDLE for the sibling's decision wait, as in patch
-> 2 for the caller's final drain?
+> iio_write_channel_info() passes the parsed integer straight to
+> write_raw(), so writing the attribute can trigger this.  The driver
+> computes the divisor in whole kHz, so a frequency below 1 kHz is out of
+> range.
 > 
->   wait_for_completion_state(&ctx->ready_to_commit, TASK_IDLE);
+> Fold the new lower bound into the existing upper-bound check and report
+> both with -ERANGE.
 
-Yes, done in v3.
+...
+
+>  	if (st->filter_enabled == AD7779_SINC5 &&
+>  	    sampling_freq > AD7779_SINC5_MAXFREQ)
+>  		return -EINVAL;
+
+Yeah, the above limits are conditional, I should have looked at the full
+context first.
+
+> -	if (sampling_freq > AD7779_SPIMODE_MAX_SAMP_FREQ)
+> -		return -EINVAL;
+> +	/*
+> +	 * freq_khz below is a divisor, so the frequency has to be at least
+> +	 * 1 kHz to produce a non-zero divisor.
+> +	 */
+> +	if (sampling_freq < (1 * HZ_PER_KHZ) ||
+> +	    sampling_freq > AD7779_SPIMODE_MAX_SAMP_FREQ)
+> +		return -ERANGE;
+
+So, looking at the above now I have no clue why we have SPIMODE check
+unconditional. Otherwise the first two checks for SINC3 and SINC5 are
+completely redundant. Can you check with the datasheet to understand
+what's going on here?
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
