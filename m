@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731992;
-	b=hG+40FRwtz5TUOHlKEqso04rtzT9jdA4FSp+E6x/1xl/KwjJq5Ehe60bvG51HmHrEHbL
-	 Hv0Q1JnAwmzxM3pcEH3i7VnmIDHKYpVpFy7VliV/2vgmQYuZdfa+/m6H96XGz8aZp70Ui
-	 K1PufpHqSS8P+vdZUUoKJ7gZVRtlwY04r5TzAwrXjO8j5kJoLjrUB8v2CCFngciSCFkDg
-	 FzCLK5AhnhlPXmivvWXTDJgq4FvTRr0uXFaU3WMmrPoISVG8M6TmMem9x8LxUkuWLKEBl
-	 1OYqVkguWrKbxzW3ZlWeS8GvhxR8YVHGxfATfSsNhgP6NOr49sjTOM+2P7bfkzu+t5w==
+	t=1796731993;
+	b=b76wRNZ8eDGxyDTmiOUv0m3a0rKoXvVy1bKrm+ZwgvEbeMf6j7HVFYRH2lT4HhiJ0Yli
+	 Yq6QemWBc3j2KhM6Sv6hAwNWOtiNwkg5SdeUGhKLQMRu5p1Pib986VkId795hogHDkTMG
+	 aXLq99vcv6MoCeIaaTed5g1sv7rwx1yqInsogBmcjgnftNBrTnIdqv4AhhBi6B2KWlQl7
+	 uWtkwcd+BwL4+89X+A6ogwIF2WaBZZkL3KuKkz6lxEJ4DFH0fVhnO10KFHb/o2J6ve761
+	 SN46jKZnY9g5wpQ89rKMugpr8sxWjKVLcAIm3LoZSm8XSW1KY51n2RXPY60t+FgmGWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731993;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=omwxxLdebMxI/R2PlkQadVXDe4hBTGVSOA17F+K5Mjs=;
-	b=gA80T4w8r5hNRjAPUAsiyFaKWMN/Haqo4n8ZTTpiFLWuX0tOnm5iQV60mYzpSLquOkpS
-	 8HaWtpdiGw+WA0LCPDWDToEHQ8rcl5Ug1rdiOTBvcRcdiTb8dURdAh6LQioJqT+yfRZPH
-	 H2jUf5LGMy8v9S0mBU1l+BFQN36kHE/2Z7J52DLKPeYWyADMfguAGX04ZYkcECMN5BqhS
-	 0Hiy/MxthDKRJ99ZTJgT5SkuE0MDz6jK17CXEgXW/rXIH6vCvZf8mTc2w2oB4UUekOqTC
-	 C/Qi2NGLg1P5TvufQHB/XyjIq8wDIMrhZlq6svyHepytriOtZE6ss4L7F8IjXZODgWA==
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ARpuMmIdETA53oqFoNVSUUQWEYW1Llz6SP3IyeonQHA=;
+	b=zn7cUBAiiiXGoRy4qAFQ955a9BKpznNj09cE05FA9vKEyJ45mGMmGl6tSE44kmxyDnjO
+	 2ydI1o3/u0MrixquyfGIpxrm2vj7TLUa+ab2NyDxN7MVLiVBQlAjN1vA9FmK3phmTxroj
+	 9UQRFbXFM1zTMnWdEDE6/YKrBig9UEg+hR6n5rvtti+VsupjoGO3NdDJSjfu5a23R3y2f
+	 TSFtV0pphrS2IXkkA9Xph0eOAcz3zU52PcHc48W/eirLfAjxB88d10fng6CCo27f27rCo
+	 8KOR1/jOSK+7uSj4IY+fhHxZJ0BfYnAp61ntMO46Jbs/8UMxYof8zaygQ3SRHaMp3uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Hxog4wDA;
-	arc=none smtp.remote-ip=209.85.218.70
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=erUnpBXS;
+	arc=none smtp.remote-ip=209.85.128.71
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DB9C606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 12:13:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DB9C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F310606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 12:13:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F310606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Hxog4wDA
-Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c5270cbcdbeso292304166b.1
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 04:13:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=erUnpBXS
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a009f82bedso5344215e9.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 04:13:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796731991; x=1797336791; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=omwxxLdebMxI/R2PlkQadVXDe4hBTGVSOA17F+K5Mjs=;
-        b=Hxog4wDANsMa/S+kVap7hN56abrDv9M9Rypxpeu+i8cL7gQ0Nk5LTZ9Kr7IPMM0+1J
-         Km+Z6q8bvjqmgO65A554ai3/StBAHEMWweBWLQRGSRP07WbYpC1JCeaewI4C+0UZO/7/
-         IxgHkfnOXHGragOOLjoaqPnXDi3ZWEm8lRJH5+Wg/y3mpu7wBAgD7+1CCqJTL8YcuTTR
-         V/shiR8NXRkPIBn6QhB/e8G+HPaxPYQg6G7RFmLQInR7H6pbBR8nmDQ5bXDdLJLfPt6c
-         zdevUScEXOVDAo76P8reH7AlJwPMzCbUM32d3924Yn5lOms1MKvA/XWo8J/dUikw8m2B
-         lnVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796731991; x=1797336791;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796731992; x=1797336792; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=omwxxLdebMxI/R2PlkQadVXDe4hBTGVSOA17F+K5Mjs=;
-        b=Ne1vaMFJXu0tQbbV11Io1ER1dOoH3WreYQj3jrC8eJbCZ6pinM9NaUmbc7TWYWzULu
-         0hlX9Nt/I4Lupw4K08+o/mdSiKFBSOT+JZJjAyHqlepRjlGtWiJanRnmZHzdfgAbyGBO
-         cLGSdEDmoo8wVLE8WNeD2mlpR2/LQGQXT/kRHPtCkWnxTtqV9mRSZZ4rPdgUtCkBXo6W
-         yV18qMZVqjPCJazAMIdCVqkKzZ6zvo4PV+EOQiE/eQ2kZ38v6bVTx1f2o7DHibGdRxRr
-         GuxA7CKkR3juXhFPu8V9BrCNJKbaDzHJsVE49tgoEjZ436bWjLDVwVtUc5eix6xneBZe
-         YHqA==
-X-Gm-Message-State: APuU4Z+oLIxhMc1EBlhSkD9/wvOfxEOTuMSS2cWkIw5PeMWy+yRy229R
-	jaWyKtLi/3ZWCawduHbvEloVGUft9cnGrXKQjr6xVjTPjE9FkgQHBvZVvKWSwnOaD9ANkA7v0Jb
-	g8ecDQMSj6EkyiT1V3VTpkwzp6Ig/9CtMytJS5RPUpauBveqJgwc6vUPqGSSRXG6oStFYdTS0xe
-	ATInCaCUoq/9aA8s5meSRc9loKLQwPGZtiVfeHB/dJHVaEg3k=
-X-Received: from ejb3.prod.google.com ([2002:a17:906:2083:b0:c50:614c:5225])
+        bh=ARpuMmIdETA53oqFoNVSUUQWEYW1Llz6SP3IyeonQHA=;
+        b=erUnpBXSXAnRRbRSBzfj/yT6f3OJH0qfI8tMh/kRJ/g0aoUPr7hXLz/UzXJFZtG915
+         5bEtxCcKicORNqRdaI12BAqvEmgzHCSEFiCllizchmcB2tmStjUc8VoU2ZVsf/ZHoF0J
+         1Lqbx+da07VGbNM588pttpP5NhnTA8vFIesERcICz/lnHA1YEk4x20fhsk910r7mJW2s
+         0EqU0E5WSwvGNS6oO3ktx69tsafOTWGV0DSCfwu3GTY66YIoWRiZLFmfoKsyihKYCfRq
+         fOYY3iQG2URj8d990edGX8Zfl08iMIEx8c4jBqddgiMhyL8dAKjNcrp0APmcR2qe4pZj
+         e0rg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796731992; x=1797336792;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ARpuMmIdETA53oqFoNVSUUQWEYW1Llz6SP3IyeonQHA=;
+        b=XuM7+w2xZQtLfjt9Z1+fCsDmrmuwBpR6RyCzMwUUeQ39GA4BADHBHeKBl9RjN96xHp
+         vFyGjDCML+mITkK//fqwBsfNcUnMmYSOxXwq6JviEBwQ47k4iCkA0zqCtO75N86DIMU6
+         vv7kDlhtLaAR9IALL67UCC8s3K37jC05FefSw7hdIPE+JWMTeOLDRnxtMTLVz1ekokcO
+         Tzp/twgHL93j8K+76Jb8nS+FFelsqGs0QEaXg9l6KsLaYRsrOBfYh2JLtUAodiVQnNYH
+         8SJ11+Fli9WMqDUgW7IGhnGf2xk8u9XPFeF1lz6r30KxyADZweego3NNgI51fvruCn0y
+         pLbg==
+X-Gm-Message-State: APuU4Z8pwdTlF0rZk21JFhGj7Vh20cgAqi1LxtHqiOYcXxJN/IT0HqqP
+	I4YL5KoHztoLTifMzxT8KAUscXcNO222IRyAGdkgDyjtxqgF/Hs0mXQjcJU2R2xamZWlTqvbX/X
+	HrhWTOiDZNfeXUrDX1i1qHZIuNdQW6eJN1ekwdgmeBM9E/fF7S+46qtBhwHBycd789M3adN9cAy
+	Ix7lyfr0suVdao/2f8gcXlzT352yYfz82n6HJpv+jcL9xr+ZU=
+X-Received: from wmbje17.prod.google.com ([2002:a05:600c:1f91:b0:4a5:9877:cd58])
  (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:907:3e1a:b0:c43:ae92:9ad with SMTP id a640c23a62f3a-c52621ca5ccmr802294766b.17.1796731990552;
- Tue, 08 Dec 2026 04:13:10 -0800 (PST)
-Date: Tue,  8 Dec 2026 12:13:06 +0000
+ 2002:a05:600c:620f:b0:4bb:e92c:b10d with SMTP id 5b1f17b1804b1-4bbeb6ec2f5mr265693175e9.2.1796731991383;
+ Tue, 08 Dec 2026 04:13:11 -0800 (PST)
+Date: Tue,  8 Dec 2026 12:13:07 +0000
+In-Reply-To: <20261208120928.224840-1-jpiecuch@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,119 +78,156 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261208120928.224840-1-jpiecuch@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208120928.224840-1-jpiecuch@google.com>
-Subject: [PATCH 6.18.y v2 0/3] sched_ext: Fix this_rq() assumptions in
- dispatch kfuncs
+Message-ID: <20261208120928.224840-2-jpiecuch@google.com>
+Subject: [PATCH 6.18.y v2 1/3] sched_ext: Save and restore scx_locked_rq
+ across SCX_CALL_OP
 From: Kuba Piecuch <jpiecuch@google.com>
 To: stable@vger.kernel.org
-Cc: Kuba Piecuch <jpiecuch@google.com>, Tejun Heo <tj@kernel.org>, Andrea Righi <arighi@nvidia.com>, 
+Cc: Tejun Heo <tj@kernel.org>, Andrea Righi <arighi@nvidia.com>, 
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, 
-	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Chris Mason <clm@meta.com>, Kuba Piecuch <jpiecuch@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Under core scheduling, balance_scx() runs balance_one(srq, sprev) for each
-SMT sibling rq after balance_one(this_rq(), prev) clears SCX_RQ_IN_BALANCE
-on this_rq(), so ops.dispatch() can execute on a CPU different from the
-dispatched rq's. On 6.18.y this causes three bugs:
+From: Tejun Heo <tj@kernel.org>
 
-- scx_dsq_move() tests this_rq()->scx.flags & SCX_RQ_IN_BALANCE, sees
-  false on a sibling dispatch, takes the unlocked branch, and acquires
-  raw_spin_rq_lock(src_rq) while already holding the core rq lock
-  (self-deadlock on the same core, or nested double-rq-lock otherwise),
-  while also passing this_rq to find_dsq_for_dispatch().
-- finish_dispatch() passes this_rq() instead of rq to
-  find_dsq_for_dispatch(), routing SCX_DSQ_LOCAL dispatches to the calling
-  CPU instead of the dispatched sibling.
-- scx_bpf_dsq_nr_queued(SCX_DSQ_LOCAL) reads this_rq()->scx.local_dsq.nr
-  instead of the locked rq's count.
+[ Upstream commit 7fb39e4eb4c3db52e4707a6a1cd45362f7e803f5 ]
 
-Upstream fixed this in commit 3dd52416e44a ("sched_ext: Fix this_rq()
-assumptions in dispatch kfuncs"), which landed in v7.3 and was backported
-to 7.2.y (6d1890d3c613), but missed 6.18.y because its tags were
-Fixes: 4c95380701f5 ("sched/ext: Fold balance_scx() into pick_task_scx()")
-and Cc: stable@vger.kernel.org # v6.19+. The underlying sibling balancing
-has existed since commit 7b0888b7cc19 ("sched_ext: Implement core-sched
-support") in v6.12.
+SCX_CALL_OP{,_RET}() unconditionally clears scx_locked_rq_state to NULL on
+exit. Correct at the top level, but ops can recurse via
+scx_bpf_sub_dispatch(): a parent's ops.dispatch calls the helper, which
+invokes the child's ops.dispatch under another SCX_CALL_OP. When the inner
+call returns, the NULL clobbers the outer's state. The parent's BPF then
+calls kfuncs like scx_bpf_cpuperf_set() which read scx_locked_rq()==NULL and
+re-acquire the already-held rq.
 
-On 6.18.y, switching scx_dsq_move() to scx_locked_rq() also requires two
-prerequisite commits because ops.core_sched_before() can nest inside
-ops.dispatch() when migrating a core-scheduled task to a remote local DSQ:
+Snapshot scx_locked_rq_state on entry and restore on exit. Rename the rq
+parameter to locked_rq across all SCX_CALL_OP* macros so the snapshot local
+can be typed as 'struct rq *' without colliding with the parameter token in
+the expansion. SCX_CALL_OP_TASK{,_RET}() and SCX_CALL_OP_2TASKS_RET() funnel
+through the two base macros and inherit the fix.
 
-  balance_one(rq)
-    SCX_CALL_OP(..., dispatch, rq, ...)
-      ops.dispatch()
-        scx_dsq_move()
-          move_task_between_dsqs()
-            move_remote_task_to_local_dsq()
-              activate_task(dst_rq, p, 0)
-                sched_core_enqueue()
-                  scx_prio_less()
-                    SCX_CALL_OP_2TASKS_RET(..., core_sched_before, ...)
+Fixes: 4f8b122848db ("sched_ext: Add basic building blocks for nested sub-scheduler dispatching")
+Reported-by: Chris Mason <clm@meta.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
+[ jpiecuch: Needed on 6.18.y as a prerequisite for commit 3dd52416e44a
+  ("sched_ext: Fix this_rq() assumptions in dispatch kfuncs") because
+  ops.core_sched_before() can nest inside ops.dispatch() via
+  move_remote_task_to_local_dsq() -> activate_task() ->
+  sched_core_enqueue() -> scx_prio_less(). Adapted SCX_CALL_OP*() macros in
+  kernel/sched/ext.c while keeping the 6.18.y mask parameter and
+  scx_kf_allow()/scx_kf_disallow() checks, and updated the comment to cite
+  ops.core_sched_before() instead of scx_bpf_sub_dispatch(). ]
 
-Without patch 1, SCX_CALL_OP_RET() clears scx_locked_rq_state to NULL on
-exit from ops.core_sched_before(), so a subsequent scx_dsq_move() in the
-same ops.dispatch() takes the unlocked branch and deadlocks on &rq->__lock.
-Without patch 2, restoring the saved outer rq on exit after a remote
-SCX_DSQ_LOCAL_ON migration trips lockdep_assert_rq_held() because
-scx_locked_rq_state did not follow the rq lock switch.
+Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
+---
+ kernel/sched/ext.c | 44 ++++++++++++++++++++++++++++----------------
+ 1 file changed, 28 insertions(+), 16 deletions(-)
 
-Patch 1 backports commit 7fb39e4eb4c3 ("sched_ext: Save and restore
-scx_locked_rq across SCX_CALL_OP") to save and restore scx_locked_rq_state
-across nested SCX_CALL_OP*() invocations.
-
-Patch 2 backports commit 18d62044cda7 ("sched_ext: Preserve rq tracking
-across local DSQ dispatch") to introduce switch_rq_lock() and keep
-scx_locked_rq_state in sync across rq lock handoffs in
-move_remote_task_to_local_dsq(), dispatch_to_local_dsq(), and
-scx_dsq_move().
-
-Patch 3 backports commit 3dd52416e44a ("sched_ext: Fix this_rq()
-assumptions in dispatch kfuncs") on top of switch_rq_lock().
-
-Tested on v6.18.67 (CONFIG_SCHED_CORE=y, CONFIG_PROVE_LOCKING=y,
-CONFIG_PROVE_RCU=y, CONFIG_DEBUG_ATOMIC_SLEEP=y, SMT-2 4-CPU VM):
-- Custom SMT-2 PR_SCHED_CORE BPF reproducer:
-  - scx_bpf_dsq_insert(SCX_DSQ_LOCAL) in sibling ops.dispatch(): fails 5/5
-    on bare base (wrong CPU), passes 5/5 with v2 (0 wrong CPU).
-  - scx_bpf_dsq_nr_queued(SCX_DSQ_LOCAL) in sibling ops.dispatch(): fails
-    5/5 on bare base (mismatches), passes 5/5 with v2 (0 mismatches).
-  - scx_bpf_dsq_move(..., SCX_DSQ_LOCAL) in sibling ops.dispatch(): fails
-    3/3 on bare base (recursive locking deadlock), passes 5/5 with v2 (0
-    wrong CPU, 0 lockdep splats).
-  - ops.core_sched_before() + 2x scx_bpf_dsq_move(..., SCX_DSQ_LOCAL):
-    fails 3/3 on v1 (recursive locking deadlock on &rq->__lock, verified
-    on v6.18.66), passes 5/5 with v2 (0 lockdep splats).
-  - ops.core_sched_before() + scx_bpf_dsq_move(..., SCX_DSQ_LOCAL_ON |
-    remote_core): fails 3/3 with patches 1+3 only (lockdep_assert_rq_held
-    warning in scx_prio_less(), verified on v6.18.66), passes 10/10 with
-    v2 (0 warnings).
-- tools/testing/selftests/sched_ext/runner: 23/23 pass (after locally
-  working around the unrelated select_cpu_vtime.bpf.c build break on
-  v6.18.67), with no kernel warnings or lockdep splats.
-
-The patches were written with the help of an AI coding assistant. I have
-reviewed the patches and verified the tests run by the tool.
-
-Changes in v2:
-- Backport prerequisite commits 7fb39e4eb4c3 and 18d62044cda7 as patches 1
-  and 2, and use switch_rq_lock() in patch 3 (Sashiko AI review).
-
-v1: https://lore.kernel.org/all/20261201173537.1103264-1-jpiecuch@google.com/
-Sashiko report: https://lore.kernel.org/all/sashiko-outbox-243916@kernel.org/
-
-Andrea Righi (1):
-  sched_ext: Preserve rq tracking across local DSQ dispatch
-
-Tejun Heo (2):
-  sched_ext: Save and restore scx_locked_rq across SCX_CALL_OP
-  sched_ext: Fix this_rq() assumptions in dispatch kfuncs
-
- kernel/sched/ext.c | 117 +++++++++++++++++++++++++++------------------
- 1 file changed, 70 insertions(+), 47 deletions(-)
-
-
-base-commit: 18432203ad73e7a43af5a25973d8c8f0746a8121
+diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
+index c99979e5e090..116063a0a011 100644
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -261,10 +261,19 @@ static inline void update_locked_rq(struct rq *rq)
+ 	__this_cpu_write(scx_locked_rq_state, rq);
+ }
+ 
+-#define SCX_CALL_OP(sch, mask, op, rq, args...)					\
++/*
++ * SCX ops can nest (e.g. ops.core_sched_before() via sched_core_enqueue()
++ * during ops.dispatch()) - the inner call must not clobber the outer's
++ * scx_locked_rq_state. Save it on entry, restore on exit.
++ */
++#define SCX_CALL_OP(sch, mask, op, locked_rq, args...)				\
+ do {										\
+-	if (rq)									\
+-		update_locked_rq(rq);						\
++	struct rq *__prev_locked_rq;						\
++										\
++	if (locked_rq) {							\
++		__prev_locked_rq = scx_locked_rq();				\
++		update_locked_rq(locked_rq);					\
++	}									\
+ 	if (mask) {								\
+ 		scx_kf_allow(mask);						\
+ 		(sch)->ops.op(args);						\
+@@ -272,16 +281,19 @@ do {										\
+ 	} else {								\
+ 		(sch)->ops.op(args);						\
+ 	}									\
+-	if (rq)									\
+-		update_locked_rq(NULL);						\
++	if (locked_rq)								\
++		update_locked_rq(__prev_locked_rq);				\
+ } while (0)
+ 
+-#define SCX_CALL_OP_RET(sch, mask, op, rq, args...)				\
++#define SCX_CALL_OP_RET(sch, mask, op, locked_rq, args...)			\
+ ({										\
++	struct rq *__prev_locked_rq;						\
+ 	__typeof__((sch)->ops.op(args)) __ret;					\
+ 										\
+-	if (rq)									\
+-		update_locked_rq(rq);						\
++	if (locked_rq) {							\
++		__prev_locked_rq = scx_locked_rq();				\
++		update_locked_rq(locked_rq);					\
++	}									\
+ 	if (mask) {								\
+ 		scx_kf_allow(mask);						\
+ 		__ret = (sch)->ops.op(args);					\
+@@ -289,8 +301,8 @@ do {										\
+ 	} else {								\
+ 		__ret = (sch)->ops.op(args);					\
+ 	}									\
+-	if (rq)									\
+-		update_locked_rq(NULL);						\
++	if (locked_rq)								\
++		update_locked_rq(__prev_locked_rq);				\
+ 	__ret;									\
+ })
+ 
+@@ -305,31 +317,31 @@ do {										\
+  * scx_kf_allowed_on_arg_tasks() to test whether the invocation is allowed on
+  * the specific task.
+  */
+-#define SCX_CALL_OP_TASK(sch, mask, op, rq, task, args...)			\
++#define SCX_CALL_OP_TASK(sch, mask, op, locked_rq, task, args...)		\
+ do {										\
+ 	BUILD_BUG_ON((mask) & ~__SCX_KF_TERMINAL);				\
+ 	current->scx.kf_tasks[0] = task;					\
+-	SCX_CALL_OP((sch), mask, op, rq, task, ##args);				\
++	SCX_CALL_OP((sch), mask, op, locked_rq, task, ##args);			\
+ 	current->scx.kf_tasks[0] = NULL;					\
+ } while (0)
+ 
+-#define SCX_CALL_OP_TASK_RET(sch, mask, op, rq, task, args...)			\
++#define SCX_CALL_OP_TASK_RET(sch, mask, op, locked_rq, task, args...)		\
+ ({										\
+ 	__typeof__((sch)->ops.op(task, ##args)) __ret;				\
+ 	BUILD_BUG_ON((mask) & ~__SCX_KF_TERMINAL);				\
+ 	current->scx.kf_tasks[0] = task;					\
+-	__ret = SCX_CALL_OP_RET((sch), mask, op, rq, task, ##args);		\
++	__ret = SCX_CALL_OP_RET((sch), mask, op, locked_rq, task, ##args);	\
+ 	current->scx.kf_tasks[0] = NULL;					\
+ 	__ret;									\
+ })
+ 
+-#define SCX_CALL_OP_2TASKS_RET(sch, mask, op, rq, task0, task1, args...)	\
++#define SCX_CALL_OP_2TASKS_RET(sch, mask, op, locked_rq, task0, task1, args...)	\
+ ({										\
+ 	__typeof__((sch)->ops.op(task0, task1, ##args)) __ret;			\
+ 	BUILD_BUG_ON((mask) & ~__SCX_KF_TERMINAL);				\
+ 	current->scx.kf_tasks[0] = task0;					\
+ 	current->scx.kf_tasks[1] = task1;					\
+-	__ret = SCX_CALL_OP_RET((sch), mask, op, rq, task0, task1, ##args);	\
++	__ret = SCX_CALL_OP_RET((sch), mask, op, locked_rq, task0, task1, ##args); \
+ 	current->scx.kf_tasks[0] = NULL;					\
+ 	current->scx.kf_tasks[1] = NULL;					\
+ 	__ret;									\
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
