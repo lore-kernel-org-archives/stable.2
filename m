@@ -1,47 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692593;
-	b=jtvXORiz5jw4dZJeiM/+oiCURqvWDu1VVFxoKfijLpHNU6eNQk7iPHc3SjreUXf44Yf1
-	 3mDilpjTCPOh4FtZtWGy9syN17ECl8IYN3mH0YnUlWILtfDnEkloAZd4kB44rd678tyOf
-	 3YcHogKsSUlc16aprtsUk5NhjqhYeypFIUecG/xqnPAtvj0JwE5o9p4RKbr3Q4/OK6/Yw
-	 fqw0P0YTE/Hmx8C76CeCglTcYd/QZjO2YLFhzKAYGLkG2GXeqL+RfhG1581+uNgdgXV51
-	 KXrKb7swn3Hvmn6W8EgqXTO0jbfNn3bAFZhepxS84jovUSg1TmRZmkXI4DYhrHrTnGQ==
+	t=1796692620;
+	b=blA9Z9ckH43nLqr5eROi0z9KIVnPRqWaK/4rPUbFW8qpkUs3SPpsXNOlu/Kie/30ezG8
+	 P/otvNLoT2INdwVf2zo6xnZTA7SEKZJEXc6f6eI1T6mWfkBkctZj5S1x9fG/LG1mtoi2M
+	 6wd77RNFPQwptld+H12nerztkSskQ7MSEUELfLHuV6SN0ZHCDZlrZcgWukHCiz4F7ayuk
+	 otJxVxr57AOWfQIdQg70xku7+xFEJS/ACnrMmBsL8a+u9ZwR2SuWHpVzBssOaWoXcfGBu
+	 vuZ5k70upqlDZssaLzIH3LnCb03eRgycSGP+2fu6jR2xdIC6vCgeqH/7v5qXI2yy3nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692593;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=I5IdJVOyzCqlkOTjZ3Fmh0wvOdPBY4x4PGpVtDcyYKE=;
-	b=nwzmKA/DK7BKuwzHShlRrLsuBNeAFCLDVwDnqBjTjZ6nlzAVxMVM0/4efI0TlM5ZvOg7
-	 L76TveEsdUdQ0kCzLZGj6hYFuSeyhtH7HLQ8tPKhr+m2ehnImhpy7F8Er9DXBRwXIUp97
-	 +qS4xO+tJ24T6Crb0s7t5DEsIJ5EnoqwktxSYt/o7uuK0IGqU/sysrcySDpj1+mVVbpw0
-	 pX1/7dBrPwEZLx/CbqVZ/mSlP1dlaHt6UOWAZY+GHZlDIIM+1OqJuOLuBz7/eQ3+zakYS
-	 eKOuUSMoCfB9P30pk3ocxUsKy0Zt0dP7QSn1SvhdbeVBnZ+PLJrchgnNlH68Zg3HHJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692620;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=I+dtwOM89os+GSuJXMFOB9MOVoQ/21X3s0c5fCAuUCk=;
+	b=HJYwJM1pkP4u8FAejXbwTe/01yEic02j0Zc4PQNxjUgu8z/Z0Oa1dU27Xym5Tp/zteBZ
+	 BN1FGRIgGbOf0/mnjy8ntEUaABvf2fkt0LecQYOQuYb6afWHXONP6pVp+8QZx1ol7T7a4
+	 O5zuwEGHt/bdhkyMqHX+URgBl+EHR8TypdA1QYxCRobCC2f2LMj7ampouVw6WCJOdBPoh
+	 2VuDkIIDrOsIuIDmRgr4XcJLSXihzg1tgf7yFuxhzRvj7CYc8y1PDLQDdYEyB4eI+EtQU
+	 amrLoBLtrTidkItGtGLgsToqECPY8nH+i7ISEKPixWD0FG12FaNh9RZDvQQxpwlaQqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uvzWdAP4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ifB69cCD;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8639606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:16:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A96BE606A31D;
+	Tue,  8 Dec 2026 01:16:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A96BE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uvzWdAP4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEC9C1F0092B;
-	Tue,  8 Dec 2026 01:16:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796692593;
-	bh=I5IdJVOyzCqlkOTjZ3Fmh0wvOdPBY4x4PGpVtDcyYKE=;
-	h=Subject:To:Cc:From:Date;
-	b=uvzWdAP4v/kiNeIGxDNXefzSR5d6Bjd/+HwoUJz5KFd8ph/qFXwuLWsYTZgAfhvXu
-	 eoPwxZk1J19FT4eCb8ZwzoJ+UkYUvC8ytQEJ6SUacNFbgt7Nrg6IisMelqTfufxf0m
-	 Ff6o6G00nb0FsR70X4lbs6jH3qtV35md3utpx2vI=
-Subject: FAILED: patch "[PATCH] fhandle: only warn about disconnected directories" failed to apply to 6.12-stable tree
-To: brauner@kernel.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 10:16:30 +0900
-Message-ID: <2026120830-showcase-conflict-c896@gregkh>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ifB69cCD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=I+
+	dtwOM89os+GSuJXMFOB9MOVoQ/21X3s0c5fCAuUCk=; b=ifB69cCDWhBooGWlM6
+	IyfI8BCQwBQWAygcU7uEUL+mZXUTSXUKrkzV0xRUtNagcvT6x/lqT/tOv0LSbT9j
+	vHKAEdXqoI4txnqeYxxikuOOugO2ixpl4nuXpEJZgqWh/7P4a5uQGeconcOvIUKC
+	u/1ZfHV0VR8SiEOGrOMvas8ms=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3_3ZwWhdrqiiRMg--.46678S2;
+	Tue, 08 Dec 2026 09:16:33 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>,
+	Arnav Kapoor <kapoorarnav43@gmail.com>
+Subject: [PATCH v4] iio: adc: ad7779: reject sampling frequencies below 1 kHz
+Date: Tue,  8 Dec 2026 09:16:30 +0800
+Message-ID: <20261208011630.330-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,108 +65,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3_3ZwWhdrqiiRMg--.46678S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uryfCFy5Zw4fuw17XF1DWrg_yoW8Cryfpr
+	Z0934DKr1kJFs0k3Z5AwsF9FyruanrC3429Fy8KFWUA3y5uF4Dtr48Wr1fGr13JrZ7KFs3
+	trsxGrZ8GFyqvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRhF4ZUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7RFTkWsXWnEkIAAA3t
 
+ad7779_set_sampling_frequency() computes freq_khz = sampling_freq /
+HZ_PER_KHZ and then divides AD7779_HIGHPOWER_DIV by freq_khz.  Only upper
+bounds are validated; there is no lower bound.  Writing a
+sampling_frequency between 0 and 999 to the attribute therefore makes
+freq_khz 0 and the following division raises a divide error in the kernel:
 
-The patch below does not apply to the 6.12-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+  dec  = div / freq_khz;
+  frac = div % freq_khz;
 
-To reproduce the conflict and resubmit, you may use the following commands:
+iio_write_channel_info() passes the parsed integer straight to
+write_raw(), so writing the attribute can trigger this.  The driver
+computes the divisor in whole kHz, so reject anything smaller than
+1 kHz up front.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
-git checkout FETCH_HEAD
-git cherry-pick -x 7d7a30aa59b5815446466dfaa61145dfc68e12e8
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120830-showcase-conflict-c896@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 7d7a30aa59b5815446466dfaa61145dfc68e12e8 Mon Sep 17 00:00:00 2001
-From: Christian Brauner <brauner@kernel.org>
-Date: Sun, 22 Nov 2026 10:44:39 +0100
-Subject: [PATCH] fhandle: only warn about disconnected directories
-
-When I relaxed the permission checks for open_by_handle_at() in
-commit 620c266f3949 ("fhandle: relax open_by_handle_at() permission
-checks") I added a warning for when walking up from a decoded directory
-ends neither at the root of the mount fd nor at the root of the
-superblock. But a superblock can have more than one root. nfs shares a
-superblock between mounts of disjoint subtrees of the same server
-filesystem and each of them has its own root dentry. If the decoded
-directory lives below one of the other roots the walk ends there and we
-warn.
-
-Mount two subdirectories of the same export with vers=3, encode a
-directory below the second mount with name_to_handle_at() and decode it
-from a new user and mount namespace with open_by_handle_at() and the
-first mount as the mount fd:
-
-  WARNING: fs/fhandle.c:260 at vfs_dentry_acceptable+0x2e3/0x4b0
-  Call Trace:
-   <TASK>
-   exportfs_decode_fh_raw+0x1de/0x840
-   do_handle_open+0x46e/0xb20
-   do_syscall_64+0x110/0x600
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
-
-The handle is still refused because the directory isn't reachable from
-the mount fd. But an unprivileged user can trigger the warning if the
-directories involved belong to them, e.g. if their home directory is
-one of the mounts.
-
-nfs isn't the only filesystem with more than one root per superblock.
-Every root that d_obtain_root() creates is IS_ROOT() without
-DCACHE_DISCONNECTED. reconnect_path() stops there and so does our walk.
-nilfs2 shares one superblock between the current tree and all read-only
-snapshot mounts and the root of each snapshot comes from
-d_obtain_root(). So decoding a directory handle from a snapshot with the
-main mount as the mount fd warns the same way. ceph gives the snapdir of
-a snapshotted directory whose head directory was unlinked a root from
-d_obtain_root() too.
-
-What the warning is supposed to catch is a walk that ends at a
-disconnected dentry, i.e., exportfs_decode_fh_raw() handing us a
-directory that reconnect_path() didn't connect. The root of the
-superblock and every root from d_obtain_root() are fine. So only warn if
-the walk ends at a dentry with DCACHE_DISCONNECTED.
-
-Not warning for superblocks with SB_I_MULTIROOT would work for nfs but
-nilfs2 and ceph would have to raise it as well and then path_connected()
-would call is_subdir() for every ".." on them.
-
-Fixes: 620c266f3949 ("fhandle: relax open_by_handle_at() permission checks")
+Fixes: c9a3f8c7bfcb ("drivers: iio: adc: add support for ad777x family")
 Cc: stable@vger.kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Reviewed-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+v4:
+- Write the lower bound as (1 * HZ_PER_KHZ); we compare values, not
+  multipliers.  Suggested by Andy Shevchenko.
+- Rephrase the trigger: IIO writable attributes are mode 0200, so drop the
+  "unprivileged" wording.
+- Give "the driver computes the divisor in whole kHz" as the reason for the
+  1 kHz lower bound instead of claiming a hardware limit.
+- Add Reviewed-by from Arnav Kapoor.
 
-diff --git a/fs/fhandle.c b/fs/fhandle.c
-index 32fcff14f88f..0af3f557eaf6 100644
---- a/fs/fhandle.c
-+++ b/fs/fhandle.c
-@@ -254,10 +254,11 @@ static int vfs_dentry_acceptable(void *context, struct dentry *dentry)
- 	/*
- 	 * exportfs_decode_fh_raw() does not call acceptable() callback with
- 	 * a disconnected directory dentry, so we should have reached either
--	 * mount fd directory or sb root.
-+	 * mount fd directory or a root that isn't disconnected. That's the sb
-+	 * root or another root from d_obtain_root().
- 	 */
- 	if (ctx->fh_flags & EXPORT_FH_DIR_ONLY)
--		WARN_ON_ONCE(d != root && d != root->d_sb->s_root);
-+		WARN_ON_ONCE(d != root && (d->d_flags & DCACHE_DISCONNECTED));
- 	dput(d);
- 	return retval;
- }
+ drivers/iio/adc/ad7779.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/iio/adc/ad7779.c b/drivers/iio/adc/ad7779.c
+index 79fb38d..537c281 100644
+--- a/drivers/iio/adc/ad7779.c
++++ b/drivers/iio/adc/ad7779.c
+@@ -278,6 +278,10 @@ static int ad7779_set_sampling_frequency(struct ad7779_state *st,
+ 	if (sampling_freq > AD7779_SPIMODE_MAX_SAMP_FREQ)
+ 		return -EINVAL;
+ 
++	/* freq_khz is a divisor below; it is zero for sampling_freq < 1 kHz */
++	if (sampling_freq < (1 * HZ_PER_KHZ))
++		return -EINVAL;
++
+ 	div = AD7779_HIGHPOWER_DIV;
+ 
+ 	freq_khz = sampling_freq / HZ_PER_KHZ;
+-- 
+2.53.0
 
