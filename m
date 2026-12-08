@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749311;
-	b=Kl3tECz28y81jBZW44SAJkRJANr6ELiP449+oJ1o75k2osjAZSDj7xenr1wIyAzM3V+J
-	 48Wze/Rd5OwwwOW9hn+tB9QGoPuwK6BCxEsFgy8o6kjS3A/fnToa2361TPAblwCtmxbhQ
-	 2c7BAKPjXmd8LUfQLCrj+XGwiONP2SikXZC+9rb+WT+emWJEKnppxKv74TJgsOGhk+Squ
-	 2d+9ui7yfT82SErgUqXYbBps/xWMcegb9Vo0vNtP6Y0djfheCKWoZ29oTH4+R4/2QG1K9
-	 R9r0IJ0HBjH7UMcrTxeyo6HPK3/k+9QfweI2qctlAj+WbZD27O0dqtFwSzyx+IENBtg==
+	t=1796749317;
+	b=4trKyG9ZQwQMVdKjr+wVvj1buLHIU8HuhryJWZmC7jxZs92eyXxYupVVwvXR4wiwD8tG
+	 tvllWCfm0UaoXKzIKqYEzVxWDMzOqpJJ4Aa81QSks78/kvJzewi9FoRHBx3aSrYWjDddN
+	 8MyywYPqsQpgtQXoJ5pluWHg3hKcadkHTd9geJIleW2RuGC9Gv3cKWgQetPh5GiCqK9lB
+	 EGTkcSasVka29IEE+AjnlWeQ4WiEIURl7jBcN0MHtB4koiu1Xyt7mTrkPgtaNygJbuhIv
+	 Xhg4AY+Ek38YIhsA0/EcOsFyAYQeFXQwYnkU+krgPLp/tva5LVXpTl3y7FXeViGHKIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749317;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=cAx66+E0ZJO5tBzR4Knu0lgfpmxpILcJvtEFa98qyF8=;
-	b=rtfFqPJOxtYtZeqeCKktZeRxGYuLDHWzCelkd3X/sc0x7cc1mUNjCnUI39UPiM3wCbLu
-	 X55f5CMp7d+LnZUKfKH1S/eYnwHWlP444MZULlGlcmHKwD849QC6PwJ2kPsqZ7oo3t9NT
-	 VbY6iA2zF4onXKjjXXREJFGdCB8yu1LtgVMkeOpWjZD2sJYQCRlU/JiawOFIpyQk+NMKz
-	 JsUudDvyo4PWr3qXPTtZ0VIh7pVhlC4+XuqjLGb5kADT8AGXSnMRLwJ5JVGRqvlEgvx4Q
-	 wiHf57DE1AAOc8LAecUoI79vyteFrhcYkG2YqwIUGCskzV8EuB7HX+tL8SdY2Qf3GPw==
+	bh=89mWDhQVOsezJ36piqrJsca8zs/P9W/+TAVAV8AzSwQ=;
+	b=E+jC+hjMc0hD2cLBivqq7uW5+AXjXa8ll5l3vgagYixzKrml9WAPDxHpqyuvPRdW0PEF
+	 9iyN4vaosCf1wl54Akllp+nOQPmHgmw1ZBU7CdEQj7UIfukE8B+WODJtqSdiJofAzKsoH
+	 V4v5v1lGNrLUcMGkM97SdwVl9zwPGVAa7IGvL6WXj31ETLhyQh6bFWl4Ko1sYhpP1LjqE
+	 aSD8lfBbaQfC5f5FDq4W5MQOV59vL42ak8r3TPXUEBmI1BmYSiRh2GidQQ+3LOxI8J11m
+	 2x8GY08ASQB9DVbgp+qFqrG8nqnSdRE7mb2ZziWtvR5m2F/qZm/BTpf2HaegI9VFf6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUfB24qM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qowo9tRa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72AE2606A339;
-	Tue,  8 Dec 2026 17:01:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 722F3606A330;
+	Tue,  8 Dec 2026 17:01:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUfB24qM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F92F1F00A11;
-	Tue,  8 Dec 2026 17:01:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qowo9tRa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FC0F1F00A06;
+	Tue,  8 Dec 2026 17:01:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749311;
-	bh=cAx66+E0ZJO5tBzR4Knu0lgfpmxpILcJvtEFa98qyF8=;
+	s=k20260515; t=1796749317;
+	bh=89mWDhQVOsezJ36piqrJsca8zs/P9W/+TAVAV8AzSwQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cUfB24qMOjPzjPpgvMk1N6tJaO93aKZYbW2iGPIDOrfLFX42hTWdr7BEPTvVkaYRv
-	 O9Kg1iZjPqgZbTvNf7xcbneChbpkvh0Vp9AeBXhJNyNHP4fInp0fq+xaTsBdeyQ19L
-	 bKYNoCQu8RrKtf1eLUEIbLqGJEyXWmJ62fqb9Ba/u7S2I877IxBiWs+Bvhr0i5yZHj
-	 onUWsIixsciJVj1e2SH1GSegnA/ufmBAGiOqQvNZ2uk6lmIfEEjeKUy8dVY+94h4br
-	 CsM/pJ0a7sYpuhd0kjk+Cm+znTDJ1XCdrsrMbjQX5mkLxLkQ1RyJAYPP5KiimBdJ2i
-	 rmK6Fh+TkXNQw==
+	b=Qowo9tRagRc01sIDGqtvzmod0KxzJNzitbjbNdawcWGbHUDFCHbYpJK7pgEBzn2tg
+	 AnNX0edRFsXW/wPTSGZCYnztwfisYROD2IgwC45b3duxPA26tskWGj+986kxR6bnj1
+	 soTOJeOT+Gd6oBwD7AWwAhTNtNMgSm4bZuxzTzCShpeuBZWXwfaqYEG/M3RWzhfnE9
+	 r6LN4toOldSSMwDNk/Lqwa0rUWvyjaWKshfeG5EqopAaVsssLgm/a2NjE5PhumV9l2
+	 aiykbCpmGzSrPOCpKqoWv55qyF2XrwgDqUwg79iqiZ5joNwPxOkfxmKVspRwnVxfh/
+	 XYuzzaSVCnRpg==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: Thorsten Leemhuis <regressions@leemhuis.info>
 Cc: Sasha Levin <sashal@kernel.org>,
-	gregkh@linuxfoundation.org,
-	dmitry.torokhov@gmail.com,
-	linux-input@vger.kernel.org,
-	Andrey Misiurov <andrey.misyrov@gmail.com>
-Subject: Re: [PATCH 6.6.y] Input: elan_i2c - release firmware on the too-small error path
-Date: Tue,  8 Dec 2026 12:01:21 -0500
-Message-ID: <2026-12-08-1-daily-reply-0018@kernel.org>
+	amd-gfx@lists.freedesktop.org,
+	stable@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Jeroen Beerstra <jeroen@beerstra.org>
+Subject: Re: [REGRESSION] Suspected amdgpu graphics regression on Ryzen 9 7950X since 6.18.58
+Date: Tue,  8 Dec 2026 12:01:27 -0500
+Message-ID: <2026-12-08-1-daily-reply-0024@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208103526.781787-4-andrey.misyrov@gmail.com>
-References: <20261208103526.781787-4-andrey.misyrov@gmail.com>
+In-Reply-To: <47B92250-6DD8-43ED-9822-DC5F514189A7@beerstra.org>
+References: <47B92250-6DD8-43ED-9822-DC5F514189A7@beerstra.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,10 +63,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Go to out_release_fw, like the other error paths after
-> request_firmware().
+>> hmmm, a xfs commits is a bit odd, but definitely possible. Just to be
+>> sure: could you first verify if latest 6.18.y is still affected and if
+>> reverting that commits there fixes the problem
 
-Queued for 6.6, thanks.
+A note on the bisect result:
+4b963fddf470 ("xfs: factor out xfs_attr3_leaf_init")
+only adds a function and its prototype, and nothing calls it at that
+point, so a kernel built at that step behaves like its parent. The
+first caller is the next commit,
+7ea3850b9ce0 ("xfs: close crash window in attr dabtree inactivation").
+
+So the bisect most likely went wrong at a step where the lockup didn't
+show up reliably. Could you test the parent of
+4b963fddf470 ("xfs: factor out xfs_attr3_leaf_init")
+and
+7ea3850b9ce0 ("xfs: close crash window in attr dabtree inactivation")
+several times each? If the lockup follows the second one, please add
+linux-xfs to Cc.
 
 -- 
 Thanks,
