@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796706553;
-	b=a+Wlyfmf6hDufQeHsnJTcmPps5LXpsuUT7ejg8hYbTbVjxx58j4giqOJ2aP41h2n7goh
-	 Bdfd0fr60dVRAP80LYzfa9TN/5lFZT0Q1vOiw5TA+6qJWolBhqW5AxTNQskW/fpIZFksh
-	 /DvFPn5Z0QMjVBDMUwi7vGr0AtT9N0WrVPad5bgmwMFiE+2OEvUjMqHeCJhaVKJH/wcvZ
-	 m4BM8toHlYNiF8yZnACQxbHzO92Gvm1AILlkLcuEAH4GvdzoAZk6FlrEuvke2gk/jY8GQ
-	 Tz9B/tQp++0Z+JCE/2B1i15Cpda91gdiShUgzEdmlmI1FrbZIe1N+6JlGE5N1oP9/2Q==
+	t=1796706630;
+	b=XmBnS0jWqaEX9H3OeDs4bVPw1CmZobUP9mWwEm2kg4l68g+d0hT+jHELA2piPis9132A
+	 tfGEZYvQ1VijtbYJuaJD9YdQPIla9mdwS4pCy82IU7bUasM4qAKToxFAN5SBVP1b4ivlR
+	 0q6u8UalAbi8+P+SoMZjcnWcTMMZK4CDM6XCdMyua/faFO66O14ukzCfy61D1g5eB1ScW
+	 6tpra3BmZPIhZhR6QU6M0qQal7BStqTrS3wuoYjnvjHpDf7Ko8GGRRhF4PtXHvU6a8ILL
+	 bw4OGAZexfh5c2mBN5R4Jza9H0BRuumu27ILvz1Exwc+m9+DsWabu85Y4E5YUbZ2/EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796706553;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796706630;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=fnapY11Txju3bSJB1ykhmi19lOycH2UqXGlce9g6njE=;
-	b=ZSgR0pFcukM73YIDnPiRScqTMFLnqUyZn+Wuew6+vRi2MQcQyHNXx31NqULO+CxLwZX1
-	 IQV4gF82dMFXrJ6TCRCoc9CzB1BM3qNYB+QziwTgeb6jAW5NnJT6ycOPVv9BmRpMVL2cp
-	 biQzDgfvKcwSDF6Blk7wOta8UuigpkV8CI8vF6qjUs642GTmgXXbDIYPMK1t0TuV7GVuR
-	 giP7S+DshhuIl/D2KO97aDy1HjEMqj40eaOuBJrFuMeIZrQY4+t8giWmtA7lx3/+ffeb8
-	 1pcqIfhCLyMTi3EJH80mU2qYGvFmkHDBFpGT1j4/e5n1CcAxxS7YUXUto29uVuaEL4g==
+	bh=bEhxkPa4TQwgw7koUlYQ4XtghVmw7xw4Ot53i7nR0pY=;
+	b=kOLsCeqmPxoGxu8IkCKpEVHpvIRAMBVDGvH990ZiWq03sf3CipbkCfyzBcKJuk2rj8YB
+	 xtSd2mjoA0XHSXFtvxK37OZgfwY3Pf81EUUAfPpSHvoJuOh5NFiUl+pUTl7wwCLx2BKBF
+	 +ij1TlCk4/R0aNis5obqc0D4yC4qXPW2t7kDaGKXxKF7n2Sc9zeVw5ETNtBc8/rIW76qE
+	 R/JPqwCs5aVC2ZsLNa6z+R+iklpbVUT4HThY8J3MD7Qlb5GvUe5c2JsiM2VLJJ78tOjbe
+	 Ej0sP/4FK6UvNvZR7yV13p0eg6aHay3fuS+fjRMSfVs/mFsjdpQbqVsCPgjg9Li11WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ZjVDGHHZ;
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IPhdcJra;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45714606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 05:09:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45714606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59994606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 05:10:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59994606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ZjVDGHHZ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796706543; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=fnapY11Txju3bSJB1ykhmi19lOycH2UqXGlce9g6njE=;
-	b=ZjVDGHHZcxnkaQQabIFMLQ5R38uzIXPT9P/uj7K8iJg6a4gorwKJlpA1dbrtD8UW8FSQqnWQQI3SnwC9qDKXzHZV9sQ8qWEHbyy5y6f/0PdncYgQN3Ax5dNR2YZLywa+sxOW/wdaFUoc2iPEDfbCcXr1vb8uc7zHp/O9RypMY/M=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=3;SR=0;TI=SMTPD_---0XGfn0SX_1796706532;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGfn0SX_1796706532 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 13:09:03 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: Corey Minyard <corey@minyard.net>
-Cc: openipmi-developer@lists.sourceforge.net,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IPhdcJra
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cdece95eca4so1788766a12.1
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 21:10:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796706629; x=1797311429; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bEhxkPa4TQwgw7koUlYQ4XtghVmw7xw4Ot53i7nR0pY=;
+        b=IPhdcJraoK4fX4ax3rtVh/a6P0wdOw01I3AFdaQE7miZyahedu+sIaMeukZZtrc4PG
+         Pn8XuvhKpBriO3bkBcbcWzVwOO9oOY43SUb9s3Da63iw4IPt6oQAnPoNap0QVPUAXKx8
+         S2uzSsQrfAot4VybHEGIUOhPlRMTaK/H5IZ1paE/3l31VEko6KV/YVLn/KtmsDbZ/Mjy
+         jhm+aj8biDG62z/+WN01hqLO6bzAqEyAGvHU2PdaDTfHf1Xs5uZmJ0QJ0BI0RejgdQpt
+         qgserL/6zsKRYgbES1flsuIxl0wSq4O8TquPzi2Q6cPhejxshGmdthcBUPLEKV61Gwwo
+         oZ6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796706629; x=1797311429;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bEhxkPa4TQwgw7koUlYQ4XtghVmw7xw4Ot53i7nR0pY=;
+        b=JLvhdpx4AWqyh03Jrclr7vLUY2PuqgEPOA5mOeZLKp/VFnFS362JBktalayV6dp+YP
+         gfy8Nyhptzhhc3rbtBXmpL6aXhoU1BNlYP0AlEtzDKnJtmsEN+UwK2LBzeeAe8XuTVNv
+         Aiyzdx9kN8xCheYuJKA46P2mjoVVEHbg29lI2R3A0wcsMCGZlUW4Mj7L55LpfCSrbFhi
+         bliYtw0BfReeXocK+EYYo/wk1URzYNxY3ulXTg/Gw9noVdpGdu24RH8wMrthH67NEwo+
+         YhWEUm5LiL8eKFi3rK5DyGVLQ3Hv66A9oQMUVdmEgQDDjH2KO5bEoEaUKfy4WN3U4UGL
+         +Lkg==
+X-Forwarded-Encrypted: i=1; AL+hErHfna5V+hXFjYXNoWY9xIjKc48c26W2rR+vth9RC8h5lb609ROc1sBMyV9Le2J2kuNdBnikW7Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8T575aM/KNEr74Nhzr58DMWHQvBEnwPZygAh//Mtve+Njb0u7e
+	Cgjhdx6z1mCZycsgJGHYHxN6aei42veV/R1ENl6yTxsohJO/izbzIe0=
+X-Gm-Gg: AZFdTZdxv7522lR1EIeyB1gXnv7awvo02549SmZwlIIGkYqSJymSO6wPVt6YPUSgmlf
+	OYbp2qawoEXE8BCfHVjii2NHyPMF6TnDY0uPMO7MrTU1x/4FHridjDbyaglY/CMaBkhxgLqdYyt
+	Q3SIWq9IgAnktn5Km+ShKazZWur9COsxRHNUUlhaRXfCTbsKwaKVhe8VHySyNBejKAgCGRyDZMe
+	kJviKJabxFXuRI2s+UC8biG4n5PI4TF6+ypVY9n+rU+bw+cVvZLvKrCcTRv0DbvSzkjwBCHe0Yr
+	yu+TUbv7wnmI/bBEKYSWh/m/v3SCNzWGUlhZaAVWNcJ85kte4IGRZ8dd3Z4DyQzq4qwxrlaw4BC
+	RSMs3AL9edo+TLKbwBRtSlukU86eRNXoCeYWm6cY0QlzcQLHrMyXDpsP5daIBDxiKHMdVJ8XMI4
+	3O3p6YmVjmyiC29BihSHplfAxVxWQH+W7QxZkS2LuT7fy4JA+W6XHErfTPDAxEILnEUdHoH7LjU
+	H7l08BHltfZB2GJU3X7s0so4jn7knkbpMSfRWXTE9wRzVLD+647L4Q+ROGKMu4mKLu0J+NkFUp+
+	eh11wJguT+/NyhRjiJRlZvgTLYY8cE0SWpOuuigyd3pw2GUUav1H/Y7y5JZROhef7OM5
+X-Received: by 2002:a05:6a21:71c7:b0:3e2:95fb:8d03 with SMTP id adf61e73a8af0-4156281ecd8mr9316994637.69.1796706629510;
+        Mon, 07 Dec 2026 21:10:29 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237fd92dsm6077710a12.27.2026.12.07.21.10.26
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 21:10:29 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Melissa Wen <mwen@igalia.com>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	Xuanzhe Yu <xuanzheyu6@gmail.com>,
+	Yige Jiang <yigejiang86@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] ipmi: ssif_bmc: Fix response loss on empty read polling
-Date: Tue,  8 Dec 2026 13:08:52 +0800
-Message-ID: <20261208050852.1806859-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
+Subject: [PATCH] drm/v3d: Release out-syncs when extension parsing fails
+Date: Tue,  8 Dec 2026 13:10:21 +0800
+Message-ID: <20261208051021.17816-1-yigejiang86@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,139 +104,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A host may start polling for a response before userspace has queued one.
-on_read_requested_event() currently enters SSIF_RES_SENDING even when
-response_in_progress is false. If userspace queues the response before the
-empty poll's STOP arrives, on_stop_event() mistakes that STOP for completion
-of the new response and calls complete_response(), dropping the response.
-Subsequent polling can then return no data for the rest of the host retry
-window.
+v3d_get_extensions() walks the extension chain of a submit ioctl. A
+DRM_V3D_EXT_ID_MULTI_SYNC extension makes v3d_get_multisync_post_deps()
+allocate se->out_syncs and take a reference on every out-sync syncobj.
+If a later extension in the same chain is rejected, for instance because
+its id is unknown, v3d_get_extensions() returns an error while se still
+holds that array and those references.
 
-Only enter SSIF_RES_SENDING when a response is actually pending. Empty polls
-remain in SSIF_SMBUS_CMD, or enter SSIF_ABORTING if READ_PROCESSED is
-reported, so their STOP no longer completes an unrelated response queued by
-userspace in the meantime.
+v3d_submit_cpu_ioctl() releases them on that path through its error
+labels, but v3d_submit_cl_ioctl(), v3d_submit_tfu_ioctl() and
+v3d_submit_csd_ioctl() return the error directly. The array and the
+syncobj references are leaked on every such call, so a render node
+client can make the kernel leak memory without bound and keep the
+referenced syncobjs alive forever.
 
-Add two KUnit regression tests for empty polls with and without
-READ_PROCESSED. Both verify that the response survives the delayed STOP,
-can be returned by the next poll, and completes normally. Without this
-change, both tests observe response_in_progress=false and response.len=0,
-and the next poll returns no data.
+Jump to the existing fail_submit label instead, so that
+v3d_submit_put_post_deps() releases them. It only touches se->out_syncs
+once se->out_sync_count has been set, which happens after the array is
+fully populated, so this is also safe when the multisync extension
+itself is the one that failed.
 
-Fixes: dd2bc5cc9e25 ("ipmi: ssif_bmc: Add SSIF BMC driver")
+This was found by an LLM-assisted static analysis tool under
+development, which reported it on the TFU path; the CL and CSD paths
+were found by inspection. A reproducer confirmed the leak under QEMU
+with no kernel change, and that this patch fixes it. Not tested on V3D
+hardware.
+
+Fixes: e4165ae8304e ("drm/v3d: add multiple syncobjs support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 ---
- drivers/char/ipmi/ssif_bmc.c | 85 +++++++++++++++++++++++++++++++++++-
- 1 file changed, 84 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/char/ipmi/ssif_bmc.c b/drivers/char/ipmi/ssif_bmc.c
-index 545c9cb78ed1..11e0c53e8c8e 100644
---- a/drivers/char/ipmi/ssif_bmc.c
-+++ b/drivers/char/ipmi/ssif_bmc.c
-@@ -634,7 +634,7 @@ static void on_read_requested_event(struct ssif_bmc_ctx *ssif_bmc, u8 *val)
- 
- 		if (ssif_bmc->aborting)
- 			ssif_bmc->state = SSIF_ABORTING;
--		else
-+		else if (ssif_bmc->response_in_progress)
- 			ssif_bmc->state = SSIF_RES_SENDING;
+Notes:
+    How this was made: the bug was found by an LLM-assisted static analysis
+    tool under development; the patch and changelog were drafted with an AI
+    coding assistant, and I have reviewed and tested them.
+    
+    A reproducer is available and will be sent to the maintainers
+    privately, per Documentation/process/security-bugs.rst; it is not
+    posted here.
+    
+    Testing (arm64, QEMU virt, device tree V3D 4.2 node backed by guest
+    RAM, kmemleak enabled; 4096 failing SUBMIT_TFU calls made by an
+    unprivileged process):
+      v7.4-rc6 (292ac9b693fa), without this patch: unreclaimable slab
+        +33428 kB; kmemleak: 4086 unreferenced objects allocated from
+        v3d_get_extensions() <- v3d_submit_tfu_ioctl()
+      v7.4-rc6 with this patch: +0 kB, no kmemleak reports
+      v7.3.7 without this patch: +33408 kB, 4085 kmemleak reports
+      Control run (same multisync extension, then an invalid BO handle so
+      the ioctl fails later and goes through fail_submit): +164..172 kB,
+      no kmemleak reports, with and without the patch.
+    Not tested on V3D hardware.
+
+ drivers/gpu/drm/v3d/v3d_submit.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/v3d/v3d_submit.c b/drivers/gpu/drm/v3d/v3d_submit.c
+index fc85ad4defb7..d46ea20f06a0 100644
+--- a/drivers/gpu/drm/v3d/v3d_submit.c
++++ b/drivers/gpu/drm/v3d/v3d_submit.c
+@@ -1105,7 +1105,7 @@ v3d_submit_cl_ioctl(struct drm_device *dev, void *data,
+ 		ret = v3d_get_extensions(file_priv, args->extensions, &se, NULL);
+ 		if (ret) {
+ 			drm_dbg(dev, "Failed to get extensions.\n");
+-			return ret;
++			goto fail_submit;
+ 		}
  	}
  
-@@ -1233,6 +1233,87 @@ static void ssif_bmc_test_timeout_interrupt_allows_retry(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, ssif_bmc->request.payload[0], 0x22);
- }
+@@ -1228,7 +1228,7 @@ v3d_submit_tfu_ioctl(struct drm_device *dev, void *data,
+ 		ret = v3d_get_extensions(file_priv, args->extensions, &se, NULL);
+ 		if (ret) {
+ 			drm_dbg(dev, "Failed to get extensions.\n");
+-			return ret;
++			goto fail_submit;
+ 		}
+ 	}
  
-+static void
-+ssif_bmc_test_early_poll_response_race(struct kunit *test, bool read_processed)
-+{
-+	struct ssif_bmc_test_ctx *test_ctx = test->priv;
-+	struct ssif_bmc_ctx *ssif_bmc = &test_ctx->ssif_bmc;
-+	u8 value = 0xff;
-+
-+	ssif_bmc_test_singlepart_req(test);
-+	ssif_bmc->request_available = false;
-+	ssif_bmc->is_singlepart_read = true;
-+
-+	KUNIT_ASSERT_EQ(test,
-+			ssif_bmc_test_run_event(test_ctx, I2C_SLAVE_WRITE_REQUESTED,
-+						GET_8BIT_ADDR(test_ctx->client.addr)), -EBUSY);
-+	KUNIT_ASSERT_EQ(test,
-+			ssif_bmc_test_run_event(test_ctx, I2C_SLAVE_WRITE_RECEIVED,
-+						SSIF_IPMI_SINGLEPART_READ), -EBUSY);
-+	KUNIT_ASSERT_EQ(test,
-+			ssif_bmc_test_run_event_val(test_ctx, I2C_SLAVE_READ_REQUESTED,
-+						    &value), -EBUSY);
-+	KUNIT_ASSERT_EQ(test, value, 0);
-+	KUNIT_ASSERT_FALSE(test, ssif_bmc->response_in_progress);
-+
-+	if (read_processed) {
-+		value = 0xff;
-+		KUNIT_ASSERT_EQ(test,
-+				ssif_bmc_test_run_event_val(test_ctx,
-+							    I2C_SLAVE_READ_PROCESSED,
-+							    &value), -EBUSY);
-+		KUNIT_ASSERT_EQ(test, value, 0);
-+	}
-+
-+	/* The old poll is still active when userspace queues the new response. */
-+	timer_delete_sync(&ssif_bmc->response_timer);
-+	ssif_bmc->response_timer_inited = false;
-+	ssif_bmc->response.len = 1;
-+	ssif_bmc->response.payload[0] = 0x66;
-+	ssif_bmc->response_in_progress = true;
-+	ssif_bmc->busy = false;
-+
-+	KUNIT_ASSERT_EQ(test,
-+			ssif_bmc_test_run_event(test_ctx, I2C_SLAVE_STOP, 0), 0);
-+	KUNIT_EXPECT_EQ(test, ssif_bmc->state, SSIF_READY);
-+	KUNIT_EXPECT_FALSE(test, ssif_bmc->aborting);
-+	KUNIT_EXPECT_TRUE(test, ssif_bmc->response_in_progress);
-+	KUNIT_EXPECT_EQ(test, ssif_bmc->response.len, 1);
-+	KUNIT_EXPECT_EQ(test, ssif_bmc->response.payload[0], 0x66);
-+
-+	KUNIT_ASSERT_EQ(test,
-+			ssif_bmc_test_run_event(test_ctx, I2C_SLAVE_WRITE_REQUESTED,
-+						GET_8BIT_ADDR(test_ctx->client.addr)), 0);
-+	KUNIT_ASSERT_EQ(test,
-+			ssif_bmc_test_run_event(test_ctx, I2C_SLAVE_WRITE_RECEIVED,
-+						SSIF_IPMI_SINGLEPART_READ), 0);
-+	value = 0xff;
-+	KUNIT_ASSERT_EQ(test,
-+			ssif_bmc_test_run_event_val(test_ctx, I2C_SLAVE_READ_REQUESTED,
-+						    &value), 0);
-+	KUNIT_EXPECT_EQ(test, value, 1);
-+
-+	value = 0xff;
-+	KUNIT_ASSERT_EQ(test,
-+			ssif_bmc_test_run_event_val(test_ctx, I2C_SLAVE_READ_PROCESSED,
-+						    &value), 0);
-+	KUNIT_EXPECT_EQ(test, value, 0x66);
-+	KUNIT_ASSERT_EQ(test,
-+			ssif_bmc_test_run_event(test_ctx, I2C_SLAVE_STOP, 0), 0);
-+	KUNIT_EXPECT_FALSE(test, ssif_bmc->response_in_progress);
-+	KUNIT_EXPECT_EQ(test, ssif_bmc->response.len, 0);
-+}
-+
-+static void ssif_bmc_test_early_poll_late_stop(struct kunit *test)
-+{
-+	ssif_bmc_test_early_poll_response_race(test, false);
-+}
-+
-+static void ssif_bmc_test_early_read_processed_late_stop(struct kunit *test)
-+{
-+	ssif_bmc_test_early_poll_response_race(test, true);
-+}
-+
- static struct kunit_case ssif_bmc_test_cases[] = {
- 	KUNIT_CASE(ssif_bmc_test_singlepart_req),
- 	KUNIT_CASE(ssif_bmc_test_restart_write_without_stop),
-@@ -1243,6 +1324,8 @@ static struct kunit_case ssif_bmc_test_cases[] = {
- 	KUNIT_CASE(ssif_bmc_test_write_interrupts_response_send),
- 	KUNIT_CASE(ssif_bmc_test_write_interrupts_response_sending),
- 	KUNIT_CASE(ssif_bmc_test_timeout_interrupt_allows_retry),
-+	KUNIT_CASE(ssif_bmc_test_early_poll_late_stop),
-+	KUNIT_CASE(ssif_bmc_test_early_read_processed_late_stop),
- 	{}
- };
+@@ -1332,7 +1332,7 @@ v3d_submit_csd_ioctl(struct drm_device *dev, void *data,
+ 		ret = v3d_get_extensions(file_priv, args->extensions, &se, NULL);
+ 		if (ret) {
+ 			drm_dbg(dev, "Failed to get extensions.\n");
+-			return ret;
++			goto fail_submit;
+ 		}
+ 	}
  
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.50.1 (Apple Git-155)
+
