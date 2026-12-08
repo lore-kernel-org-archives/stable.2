@@ -1,65 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751189;
-	b=YKCB758EDArZ6Mf2D8YQsxaDPm0GMhUVHOxzZ9vkByVY3eqiY8yyfzDPi7TKfo4JoO9f
-	 Fvy7DKE3SnvafDwSEArBTpvWQVY5EW6G03KF5ejQisnEeGXKYgAMVvbLRQUWtkBpAJoGF
-	 tgoAvgGcKkm4Qtg+QD3toikp4gquhZIkCbXnwhzI1HwqTUe0E6bQoiGus2gPnWxWHKPul
-	 C0IZk6kAO1vkPLglC8iyxZ5JN3/vtzYM72JKnXcDLBtOnivImy2BbBruTYgguiIs1Qtlp
-	 VyHaOm6b+ro8qGjSKolvclghhCZmd8zh+nn//bUNbcmI+bSAfOZ61GaWa9RKb8nCQyw==
+	t=1796751224;
+	b=Ttsz7mwO7xe+yic1mjFN2hQdiA97BwEi1ltCY/kDkw6L4TbbfM2xHtiMKShX9bLBYzgf
+	 jaxe0IE9dpVYYMdFsatQ/WP2zjjeAsw6xlQfOP9JJcFFCUkDWnb0Y2JSmaGbQos4GSfr/
+	 xrwroA/I9uQAT5dTaCv3yuN9m9Z8BcaJW7IIPyzOQB8jGHFRoQDLCOeKF7BosyDmoeXcT
+	 aA6NCba2a3Y4zxcnhP/VWROTg/Okc3mxnurAcmx1EBwwBk0Ryvz6BcnfQXF5/5X3CB6c4
+	 D2HGAQB66wDpkthaJha0hP0fx5fG2+hkHKP7FkufRkJ5b8yZc8Q30PP3qZIL3OQRuWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751224;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7B1v3gYGGIpMG37UDIqnTMR+968KI4DhcW63JU3/vgE=;
-	b=Vc2S3G5y6DQUyHC1HDiCfv00o9ra+dHyBJoVxNd/tqADIblt67ENnzd1Ftx6Z+IjdFSL
-	 sm7yES0tlXyeSU6oQ0Y16HiHUx2YtkQR7j06sneOuDoVf4PCuyRvRDV6z2Qi6GWdCcaNh
-	 gsoeQ+wqggXPxZTCMgujhVJ5S5uTMeZ09g3WxOuWqhxfjObL/egWnRJQOO+LnthOFr+b+
-	 euCNlaiU9R3uEfpvd6qdgAhJDZqxEeof0tAbMWsGRVzT4ThdSgUfquzcF0L+QrGJiTO1X
-	 1aW1nw/uCelOjN5rphDXqEBp9/SgcK+EBMjL2P+dSJPT8dRIv3A1MTgR73U7Fq0XJWg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=BB7hr3DA3+5Mc/nl/Yf+6btvJ2b/iH4ouRh7q31h56s=;
+	b=nBLXrEBcNbMjeZDuGM4DJVVtv/Z9+IKV7Bj6JA5LeCFXk0hfrVKLNO+sb6IX1tSE0JTd
+	 Lemti+UvkR4gvGzm+DVOIJDXhQUfde49iAJHq9W8Gqc/Aq7m45yCVeQ6Uo5drTuyOsB6T
+	 6S0yu1sgb28scP0Gj6HKWTYfO57YOV0d3ub480mJlmIIg4neNOZrY67BZcCy5Rg6Gv1K0
+	 p8zM2gwRvHsuN4xXIWZe9Mg2pM9xEZLZJrIYdGKdfPwVzexcbdIeL/LfhZayrBhTVkrsL
+	 5ezCaeBR0aMVljRgGsIU4XJMS+O2DVxY6xu4oLLCy44EOgJlwVVIKXUQe85GcIp6HEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HG7jRPwf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gVXs/azh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FBCD606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:33:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F19A606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HG7jRPwf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DB211F00A04;
-	Tue,  8 Dec 2026 17:33:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVXs/azh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C59B1F0092B;
+	Tue,  8 Dec 2026 17:33:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796751188;
-	bh=7B1v3gYGGIpMG37UDIqnTMR+968KI4DhcW63JU3/vgE=;
+	s=k20260515; t=1796751224;
+	bh=BB7hr3DA3+5Mc/nl/Yf+6btvJ2b/iH4ouRh7q31h56s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HG7jRPwfvx35QIUbMrRGMnrZL4Di4RElEr63iqSpKDLH7xep6vRsxXQL+GOXeF3KG
-	 CJIs9dfZDjhuj3VclwFaxV4x3jzbW9/72EztKOPaY700BIwnw1GCMlcAYCw5IZwDor
-	 bEHj67cNP2EsrIGe3ua/VxD4sPqf8xWwQY2n0HWEnKBPDxoSyzVlXzxbNI7GWon+Ek
-	 bjtUBonQiDmIZ96fM3ZD4nQ92GTxlVw67vtLrn7KTR/Uw1n2q1lgvVa1Z4YAdqQM45
-	 SbBJTi8HccAh8ojKHEU+4XeN4KLtSu6uarlGYaRwCmX3bs5prsazoy+p7FfhfS17Cy
-	 g9leUj/UrPcXQ==
+	b=gVXs/azhGNz2H5Z8xtvvw7FQOwdq7sBdmAwUm/lWR/ZoXNpK/9SzFQEnSZ0N2DIU1
+	 NszLUuuo3Gyb6sLKbcG3XEdIhvm/2cxeMJVTCAnpy7NKI4A6ytB0hMRDSRthd4nd/p
+	 vn2uRhkF+j3r6tjdU8qfr+6I0lMTBKzrdV6HqsVR9ku4q5prGHWdh4ib57N42DPvWQ
+	 G9RgjrFV3GgiMp2Bl0Aj5SM8aSenu+RI8AbzPlLZSGxChz97l+sbCQBMqHVHMUkVaw
+	 9z1OyF/JqgrIN14yM86zVSXzcEEK6ize8ZWzc7iIzB4u+FGFLFK3abrt4EhtJFlggV
+	 IxfAX5T9rDnBw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
+Cc: Chris Mason <mason@kernel.org>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Balbir Singh <balbirs@nvidia.com>,
+	Alistair Popple <apopple@nvidia.com>,
 	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
+	Chris Down <chris@chrisdown.name>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y] mm: use PFN_PHYS() in phys_mem_access_prot()
-Date: Tue,  8 Dec 2026 12:33:06 -0500
-Message-ID: <20261208173259.3207358-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] mm/migrate_device: fix ksmd oops on a migrated KSM page
+Date: Tue,  8 Dec 2026 12:33:42 -0500
+Message-ID: <20261208173322.3187189-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120705-icky-dotted-7cb5@gregkh>
-References: <2026120705-icky-dotted-7cb5@gregkh>
+In-Reply-To: <2026120729-stump-graves-060c@gregkh>
+References: <2026120729-stump-graves-060c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,61 +64,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit fe7e4ee305cf62f86e2545b7f657949399af8aeb ]
+[ Upstream commit 0f41c57aae7fb679e77e8a36f22acc34bc097fe8 ]
 
-phys_mem_access_prot() stores "pfn << PAGE_SHIFT" in a phys_addr_t.  The
-shift is evaluated as unsigned long, so on a 32-bit kernel with
-CONFIG_PHYS_ADDR_T_64BIT an address above 4 GiB is truncated before
-uncached_access() compares it with __pa(high_memory).
+After a KSM page is migrated to device private memory, ksmd can oops,
+and KSM then stops until reboot. A process that maps the page can also
+loop in page faults when it next accesses the page.
 
-mmap_mem_prepare() already shifts in phys_addr_t, so the mapping is
-accepted and then left cacheable.  PFN_PHYS() casts before the shift.
+The problem arises because KSM doesn't know not to try to look at device
+private memory that does not exist in the direct map.
 
-On a MIPS32 XPA Malta guest, mmap of /dev/mem at 0xf00000000 without
-O_DSYNC used the boot CCA.  The same mapping with O_DSYNC was uncached.
-With PFN_PHYS() both are uncached.
+In addition, ksmd skips all device pages when it scans, so it drops its
+rmap of a KSM page which was migrated to device private or device
+coherent memory.
 
-Link: https://patch.msgid.link/20261113193812.1239880-1-ivanrwcm25@gmail.com
-Fixes: 7e6735c3578e ("/dev/mem: use phys_addr_t for physical addresses")
-Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Jann Horn <jannh@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: <stable@vger.kernel.org>
+Disallow migrating a KSM page to either by explicitly testing for this
+in __migrate_device_pages().
 
- mm/char-mem.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
+Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ ljs: tweak commit message, comment, also refuse device coherent ]
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Acked-by: Balbir Singh <balbirs@nvidia.com>
+Reviewed-by: Alistair Popple <apopple@nvidia.com>
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Tested-by: Chris Down <chris@chrisdown.name>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-8-50a2ed382b61@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Adapted the KSM check to the per-page loop by replacing folio_test_ksm(folio) with PageKsm(page) and goto next with continue. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/char/mem.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/migrate_device.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/char/mem.c b/drivers/char/mem.c
-index 5b93c92c2cf19..760d5eeb8b9e8 100644
---- a/drivers/char/mem.c
-+++ b/drivers/char/mem.c
-@@ -270,7 +270,7 @@ static pgprot_t phys_mem_access_prot(struct file *file, unsigned long pfn,
- 				     unsigned long size, pgprot_t vma_prot)
- {
- #ifdef pgprot_noncached
--	phys_addr_t offset = pfn << PAGE_SHIFT;
-+	phys_addr_t offset = PFN_PHYS(pfn);
+diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+index cd7248a2c8c23..a38893f3e3077 100644
+--- a/mm/migrate_device.c
++++ b/mm/migrate_device.c
+@@ -751,6 +751,11 @@ static void __migrate_device_pages(unsigned long *src_pfns,
  
- 	if (uncached_access(file, offset))
- 		return pgprot_noncached(vma_prot);
+ 		if (is_device_private_page(newpage) ||
+ 		    is_device_coherent_page(newpage)) {
++			/* KSM does not scan or track device pages. */
++			if (PageKsm(page)) {
++				src_pfns[i] &= ~MIGRATE_PFN_MIGRATE;
++				continue;
++			}
+ 			/*
+ 			 * For now only support anonymous memory migrating to
+ 			 * device private or coherent memory.
 -- 
 2.53.0
 
