@@ -1,109 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724259;
-	b=rBSPGlgCjumao/XL0O3iGIopB5YaJJeidieWoZV8oeZevQDNJYLuaUVST26qtDDkqrjV
-	 UIKTfGdRN/JAThUG+pDkis1w1BHwtyg+AVRqveh8uKnx3PKi7CPfmbPDO15mc+u1HzMFY
-	 bg7ErfHggu5TrK6tDluu72/muzretT7PQ0hhs4+5+I9pBCpnkyj6xj2Xaj+FM0YVVnN74
-	 cRkEZ+L1wTNVTj+Iuu5Cj0HhNS6DDnsgqADLmw4Pt1g9H6q0x3ZpdPLmEZbzdQ79Qantj
-	 0LQpn0w8TsGitTwZ4A8HocaAXifxaWchhc6h6Rr4AoM3NH+3WTGLlHx9lwUo8jVB8ug==
+	t=1796724493;
+	b=vJG8NETGrQe9DkBSUPK5LR8mierG3iyNM8ufsovn23hIUo8gUdO3H8Od6eIn/RRXdqCZ
+	 dRxm9oQBlm9S1RfIWh+WEFdgLRPEA39QmzK27yFgC5sVfxQA1cujq7Luq49HJXNgbOeDb
+	 5+qfz6EI0MtP/HnXJB5qDY+2WHc+l6uUA6Lud9AvcR9wI5RtRqi1kW1B8ViGHkwcgw96e
+	 z4OEV/qbm8GQPB5d0x229WfB0dQPboigdpRuL9WlXPb4C5DDzi3Rabpi9T6HA0wLSbcj8
+	 tQ46xvdE2FkJ8zvJNBwg+vhe7g8jkVWNxLXbBs5/kED/fWWXzUQrj3OX3StPQzOP4sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724259;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=3PdlFsVEQjNV06ajaYPSFDyYFHH3xo2lL9EPwIuVAzw=;
-	b=gbmmkQW+nDtLmjNk7rrtPFT4srCbmNW5nNrkhozrQGskqhogPsO6vsdK1yfUIuQE7Ahu
-	 DLJA3PF3dsnsDdV1KunkaxXpq2NZtCa3mMUe0Ni9YcCqtCbA4mOyOT+IH+FGADnzxeVcm
-	 Q1RfqgNo4qvzBLmh6MafTDqpwP+xcEXlomjZbt1cX5glLe7BJIvRBhJ/iNrL7yku+sjqL
-	 lft2gSH08x350GEbo8Yz8AyaGgkdpVjtCR3s3erDSvuyQfjiFXVNTaz7NsbMkUlVUOmKg
-	 d8ZDOr0RhC4qQy3iUyYD6BxPFGfmwjgk34MtQzkstN4N8sqpc55ia+whMAzZ5CElcfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796724493;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=g9aSzqNZpzaylmq94kdO4YRu4iieG+8aZBl3mXbMmxs=;
+	b=5cu75AWNjFsH5R1NBF2fRfsii+fqawNYY/a5uxL19J/mSiMbUac81m9yUR7dhsKU+Zy2
+	 1n8WcYmu/MPDxOMSZd38iunLZK7t/2Naqf+cM+RGQneNvOSFAMRTgIporuergvFXH8UL3
+	 UajNfBhYvgugNwQ+zJ13i7zm4PyQ16i7TRrBaTMoQMZyvRyp+xI/nyVS/byOb3cpGk7in
+	 7kS75ZXeS9HkeSRLM1CZJF8F0EudY/jUv3/iWpnxh8w7QQp9BgpWHXD1piioJiAiNRsdQ
+	 rR+CsCJz2jII8Ph6jZc4Lom7PQuxBijt6hkuMUf3rKR4arrL02Inc5XAuYL3EShP0zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ShDSMuWJ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Z0MonjOa;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uUpigQxM;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C33EE606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 10:04:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C33EE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04591606A336
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 10:08:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04591606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ShDSMuWJ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Z0MonjOa
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B886rft1745612
-	for <stable@vger.kernel.org>; Tue, 8 Dec 2026 10:04:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=3PdlFsVEQjNV06ajaYPSFD
-	yYFHH3xo2lL9EPwIuVAzw=; b=ShDSMuWJkYkYAjiwckMFjMMzQx107F4sYPnsI9
-	ANwrCb9gKAkukHvieYo/c3nCEn2iIzrghzxjmhpE0Y8Jspo0HucN7O/Asxvc2HnX
-	pxFsPa+/hfg6nuhB7WZRHmC1rXjrMgmpOpxH0ajwFvw55AKb4jkKJVSSFyWmOtPp
-	P6Zvo3Ks8chc7oPaYAsMXd+P2A9ybo4hb0+DIgsI9BVEjTWoDj2ym62NuvPxqlHo
-	uGmVhBRXP8UJgyTKTia7mUYSBe1AVAf1Gf0BTTHXZ4r+1dplfUJWQGNVL8HIFAKu
-	ZDin9fzJNMAx1FWjMi6DTIumPw5wiiI4m3Zd+xfBrOxvvM4w==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee3erdyn-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Tue, 08 Dec 2026 10:04:17 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b41e8c1ac0so6657471a91.2
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 02:04:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uUpigQxM
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so2888531f8f.3
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 02:08:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796724257; x=1797329057; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3PdlFsVEQjNV06ajaYPSFDyYFHH3xo2lL9EPwIuVAzw=;
-        b=Z0MonjOa4MecRn6hLK2jCDlt+6X6VPqGN6Y4kZSquZCYNYfrmBwoQ03Pns4VypSGWh
-         /hCZjXXJn7+fy9gyRjBT1/vtikiXW/5XIJFrrerEfH4siVRDSrRbIdcQSGHFvOkKRfXi
-         gjCLBYgRrN0YRC/Fqzz008fh6ZdSy48R1aKnpWKj31g+swPpZtJoEWI92CTjYC6m/Z8b
-         HtPQgWSYJ9k0PRdLpKPVvvHStWCY8A9zd65+/LdQjGuDEO4sAfe/9UNMP+sDicnPi0Xx
-         WHP7BkWYGpHmv+QG2ZiAd9aAiCY77cVPT7QzZnuEHmf1jxcq+qRPdGqxHMLreBthskTI
-         zHPw==
+        d=gmail.com; s=20260707; t=1796724491; x=1797329291; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=g9aSzqNZpzaylmq94kdO4YRu4iieG+8aZBl3mXbMmxs=;
+        b=uUpigQxMurp8mBqbs2mvZxx2cG9+BEINls6uhKRrWeScAgspL22YWh7sSe318jo8Dh
+         AGve/3EIS4YqN+FPBSqk05iTpIIvPCpOcokJJug/xTL/GYPvT+qUi7cl3+NJ/PzwOVNq
+         8HVLPrjpdsoigM1CS2h30t3U7ke373ZATMtDV2WOBhekPToG4PxGymLKei7wIlMjvIP3
+         FV3u6v6NWZxxCwZCEd9GbHsOd88JdkhdL2i+T9wOkbSUAOr2UiW3qbKtnLlkKxHI9bFt
+         D8ukKQ1AKSHB+xZ/Q3wH2C7xH4ybz8HcIBdWmzk0qkHK0H6Pw0ZqS2VRYHUAoLd4N9eZ
+         BKAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796724257; x=1797329057;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=3PdlFsVEQjNV06ajaYPSFDyYFHH3xo2lL9EPwIuVAzw=;
-        b=uf6hDA/fZCGIMkfddkCvYdB4352NmcI4FKpslTOAKSOTsZC1Rk3hRnsWueCEWUid5L
-         8DZpwQbQIb0pdXYThz7M+CChKkp/SlZAR3h8liGMTgCA0mBOsfNNH7kgjVfc4c4k7xGL
-         cGLnie+W+1j1TqF23OwKs/e+r/1fYQtspdZoGMt5jyPvUECMUppUgD9YIvONMYSd4CjU
-         FvgaMTaCL9RIJoURq7SgqUN9UwxXjJXErb3TzQ3OhPimCxPbjhBBtX0dgHYODRGZRo90
-         vj9d+fuKcbTsWZw3Q4zgc3oRcnQUGouIKhWd0jGuixkRxa+FqA8liczZyNUbIPPtLtgy
-         q1+A==
-X-Forwarded-Encrypted: i=1; AL+hErEHYnx362ad87oN1ACrvTRtPagTV38OVEppfH8xkrdATj9j/TryO3OWXlGQJjvrASYtUEiK2hE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG32r6Fkyd092w16WXc74+6uzqPry6E9oJ0GOi4L63O8xzycZa6
-	HxUKiAyNmZk6P7d4UWoF/0tp/wOFbjwOUUr4xtuHHWY1GdHcGbM4CZOEoL76/BG3ZTMwcftFE6H
-	3NWne845sboXGQlq6ePI2+bRP/6u1qO/B3n0MLulC0Yb+GUPQ5xomb/8WiuI=
-X-Gm-Gg: AZFdTZd1xPDH3CzcjyvH3aQv065jjryuREnucG849pQVQ1Kw9XRcmnYTgBSOU7Ph4dO
-	9g6XpoaJpnUcCqUo488jhyeNFXzetkbWaom29xVlc5OevhFmEGRlJEV0p397khL3WSxxQbot1aB
-	VbCSqsnk0SkHWxDwQcWDnRYN7jPIJCIa69tZjckSzSyvkQT2nEWPlKFNxZ6l0Y60mCp0fMeEaor
-	gJsYcf9zmtqVJJZBYjz3AlmwUTWHoVrFTzCsTgYuqTqoRmSq0BF9/5L7zclL8ygl2I03Vf6d/y3
-	KtZw8LaTXXQ8Dm/bVq+902tCO5WrAqK6zf3ikDc2dUUbsZf7gMyxGcXer00l00YryaQOlQBrVfw
-	eKZ++u+5m37CLS/RD8KZuGj50DsBqILDm9Q0Nl7WGoThOh2MIDu+SLRz20FBcwB5/Ajj/uw==
-X-Received: by 2002:a17:90b:3bcb:b0:3b3:ab74:74f7 with SMTP id 98e67ed59e1d1-3b5e0680035mr12159867a91.39.1796724256762;
-        Tue, 08 Dec 2026 02:04:16 -0800 (PST)
-X-Received: by 2002:a17:90b:3bcb:b0:3b3:ab74:74f7 with SMTP id 98e67ed59e1d1-3b5e0680035mr12159839a91.39.1796724256266;
-        Tue, 08 Dec 2026 02:04:16 -0800 (PST)
-Received: from [10.213.108.22] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e371f9c65bsm1569962b3a.13.2026.12.08.02.04.13
+        d=1e100.net; s=20260707; t=1796724491; x=1797329291;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g9aSzqNZpzaylmq94kdO4YRu4iieG+8aZBl3mXbMmxs=;
+        b=Z7wVXwuqAneVp6Ri0jEc1zqJu/to//3wkkAY4V3UbuYe0Y58b3p/rBGTP2ngqjlIv1
+         CQXkAdtVo5Apc4aCEAfBtSbNb3m2Anudwb2rhZnmEtdweREAwSRoe3VbFK1jhyE05XRq
+         esHJFPGiH77E7PosJfM8izogSGaz/TeyZPN2IYfddRjV7WtzgubqetI4M/jQPqnKuFue
+         0lVIqn0ODUpArDQeVtFb6bmwqh3/TzxVM7RVSeg+l2GP/pcV+RvsXcoU0RebVMnlaZ8q
+         RYlKZpePd+DNMdlugC+rayjUPwaFClwWDxWy9Y0KxwO3iEntxr1F+NeWMGrdHFjTrsgm
+         q/eA==
+X-Forwarded-Encrypted: i=1; AL+hErEzb3c71O0eTZ9i8tYkvCECMbbHbr1VRbSt3LrOAHR12k+UQ55E9shcopHJnEIS5Vz4JYdceJQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2ZnGPxcD2s+iGrpBZALgjwpCW+vG1U462BS9YZOluKOgV1KkU
+	n2MQi5Xes0Q1ulW3C7NtG9WWGs6RiUCziyvD3sG6ae5LuyUCE+UriqRD
+X-Gm-Gg: AZFdTZct+TmI4yxa0RUGnPpiYl72v/rc3529WdnhYMYLPq5o4LBcJE7fDS33AhwheXd
+	Q0/qDbmAu3ogxbYzpMHAJcXDuRdTrg0XvMBwROMZ+Gj8Vh80IACUU5IneFxhyG+MqHJYaP0UIUN
+	te9CeFpORzV38scoVejbehbigFQ3TGR6OnqZDZ1ebn/FTxIhpp2WAqj3muPyAMZ991Y2XdJeuTA
+	8yqSrUxh9vyPNlCAJmqyJx6zRFE5fCNAleSjNU3yNC6gfRFZjf27kGDBhdSbA7R7+/CE9vddml3
+	z2kEfEx7aJJLulu3S/TX1IoMn91sHr6xOCfdelxgKI6vg6Pa9zWp+H1n3RZOatotag1gS6b9XEQ
+	sPaAi8dAAzCNR3LCHJE6PfLjn1phxn5qhWXn6YPjSP9h7TBPUjS51PIZBUM7+r2uwmE/Z4EA9Yg
+	2WWxDLl2HYg9LBOwGTjP0pDxi0G1fiwKz9wSu4CAnb3I8tnhi/eTIcrhCdzfW9fLKais7hTIUqS
+	VrV4esX1/3AccHPaf7wI5uHYTGrPUE4rGFYzUnWyEEq4GOdluBaLZ618OFRsvv6NIPHhIphQ+xY
+	GZ+Iy636t0gdy1QDvMqu9I9OeI2OjhwyX21TAgx7kcdK9XAicAc1/TMDkLqgLXOsE7QNEYtlxE6
+	LgqOiAWHYv5M=
+X-Received: by 2002:a05:6000:491e:b0:4ac:a772:6485 with SMTP id ffacd0b85a97d-4d1eb0300fcmr27927669f8f.31.1796724491080;
+        Tue, 08 Dec 2026 02:08:11 -0800 (PST)
+Received: from localhost (178-84-201-199.dynamic.upc.nl. [178.84.201.199])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dbf82ff3adsm9629980f8f.19.2026.12.08.02.08.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 02:04:15 -0800 (PST)
-From: Kusuma Harish Etamsetti <kusuma.etamsetti@oss.qualcomm.com>
-Date: Tue, 08 Dec 2026 15:33:53 +0530
-Subject: [PATCH] soc: qcom: wcnss: Validate message header size
+        Tue, 08 Dec 2026 02:08:10 -0800 (PST)
+From: Amir Goldstein <amir73il@gmail.com>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Miklos Szeredi <miklos@szeredi.hu>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	linux-unionfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] ovl: compare lower idmaps by their mappings
+Date: Tue,  8 Dec 2026 11:08:06 +0100
+Message-ID: <20261208100808.1221072-2-amir73il@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208100808.1221072-1-amir73il@gmail.com>
+References: <20261208100808.1221072-1-amir73il@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -113,95 +103,104 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-harish-wcnss-fix-v1-1-16ad36317f48@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAAjWF2sC/x2MQQqAIBAAvyJ7bkE9KPSV6LDYlnuxcKEC8e9Jx
- xmYaaBchRVm06DyLSpnGeAmAylTORhlGwze+uC8jZipimZ8UlHFXV4MnIg8c9wswciuykP/y2X
- t/QPgpY0/YgAAAA==
-To: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        stable@vger.kernel.org,
-        Kusuma Harish Etamsetti <kusuma.etamsetti@oss.qualcomm.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796724253; l=1607;
- i=kusuma.etamsetti@oss.qualcomm.com; s=20261116-oss;
- h=from:subject:message-id; bh=H7zjpfsTYbX4pKUq/6KoYSYKjm9ZBIDzSj9Mks4KnfI=;
- b=TTVJdgmiOFrxq7cnrIyucKLyLszxlcMgq2ngFzniQfIUy0rvwhLhn/J26X3cOSMC7VGUM3aV+
- GKJRSClKLDmB4y79GWtTI0TZufXZ26Zg5fXleJ6FbFu3uyqokk2gWOk
-X-Developer-Key: i=kusuma.etamsetti@oss.qualcomm.com; a=ed25519;
- pk=fgP5l8HzvAhEVM1Q1CD+AykWgb0nWHPUKt1k1DpEbvo=
-X-Proofpoint-GUID: -uGyFxnLyCsaRAORc-TcvxD4K4zpS_r6
-X-Authority-Analysis: v=2.4 cv=QaTzLcbv c=1 sm=1 tr=0 ts=6b17d621 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=x8wJ-HsOgewZw3GjXdoA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfX52XTELTJ9uer
- vnvD8GR+nJ4b63tLn7AbiTKmh4tpK93dwJAppsPTC9g8lvrMWHTObswG+7bFIouBM6B+tymxHfH
- 8yETL1IhBc40t+OW4vs5qinBhnWZ2wc=
-X-Proofpoint-ORIG-GUID: -uGyFxnLyCsaRAORc-TcvxD4K4zpS_r6
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfX9dXlGykLQLFJ
- TNAzz2jUO7jSYwWGy1Y/qBNMLFX8Jmlz+DnGH9f9bfPfJok22+n7TbuozFvCLGtVunfafMhaMBN
- 4wGUy1mKcbxeg5fCMmlDvV56YkyheUWNlV7NEpsaFnfwMGgZBKjJyyDbjm71wegwrMecneXfnAk
- uYPk8RsmKAV4b3RH4PGGum13LD24jyE0/+IARkmJJ7+D5feRDn8kq16okmD7WrOZEcJrBTKEbcp
- rCCVLwm3IKb+FPMpW6GJCOmfaVAjN2X+BEkespPaPdORWPrWX5J+He7gsf1Nn5On/sFBc057F4g
- t7k45Jo8/6BmBn/m90DcnfE9k78/QZJnrtRTUfrAR+DDR5wr945xpCg5DWL+YEIqWN3cJc2LM5C
- jaN1Jv2Rt0VtyTVbwsbEQ1Vb4BZGXt0Ko6tmskVb3MWLpifCpCggic8p2qGpKI8fPTAaBK3M+KD
- VleuDiV7ffYTPU/KooQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 phishscore=0 bulkscore=0 suspectscore=0
- priorityscore=1501 adultscore=0 clxscore=1011 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080032
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-wcnss_ctrl_smd_callback() reads the message type before verifying that
-the RPMSG payload contains a complete WCNSS header.  Qualcomm SMD can
-deliver nonzero payloads shorter than the header, so a malformed message
-causes an out-of-bounds read.
+With index=on or nfs_export=on, overlayfs fails the mount if two lower
+layers on the same filesystem have different idmaps.  It compares the
+idmap objects, but every mount_setattr(MOUNT_ATTR_IDMAP) call allocates
+a new idmap object, even for the same user namespace.  Container
+runtimes, such as podman with --userns=auto, idmap each lower layer
+with its own mount_setattr() call, using the same user namespace, so
+their mount now fails, although all the layers map the same ids.
 
-Validate the minimum message size before accessing the header.  Return
-success after rejecting it so that the SMD transport consumes the malformed
-packet instead of leaving the channel wedged.
+Add mnt_idmap_equal(), which compares the uid and gid mappings of two
+idmaps, and use it to compare the lower idmaps.
 
-Fixes: ea7a1f275cf0 ("soc: qcom: Introduce WCNSS_CTRL SMD client")
+Fixes: 720f40c05b27 ("ovl: reject different lower idmaps on the same fs")
+Closes: https://github.com/podman-container-tools/podman/issues/30442
+Cc: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 Cc: stable@vger.kernel.org
-Signed-off-by: Kusuma Harish Etamsetti <kusuma.etamsetti@oss.qualcomm.com>
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
 ---
-Validate the minimum WCNSS message header size before accessing
-the message type to prevent out-of-bounds reads.
----
- drivers/soc/qcom/wcnss_ctrl.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ fs/mnt_idmapping.c            | 37 +++++++++++++++++++++++++++++++++++
+ fs/overlayfs/super.c          |  2 +-
+ include/linux/mnt_idmapping.h |  1 +
+ 3 files changed, 39 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/soc/qcom/wcnss_ctrl.c b/drivers/soc/qcom/wcnss_ctrl.c
-index 942e11feba65..19b36353834b 100644
---- a/drivers/soc/qcom/wcnss_ctrl.c
-+++ b/drivers/soc/qcom/wcnss_ctrl.c
-@@ -128,6 +128,11 @@ static int wcnss_ctrl_smd_callback(struct rpmsg_device *rpdev,
- 	const struct wcnss_version_resp *version;
- 	const struct wcnss_msg_hdr *hdr = data;
+diff --git a/fs/mnt_idmapping.c b/fs/mnt_idmapping.c
+index bed57094cef00..70c3ff74933f7 100644
+--- a/fs/mnt_idmapping.c
++++ b/fs/mnt_idmapping.c
+@@ -340,6 +340,43 @@ void mnt_idmap_put(const struct mnt_idmap *idmap)
+ }
+ EXPORT_SYMBOL_GPL(mnt_idmap_put);
  
-+	if (count < sizeof(*hdr)) {
-+		dev_err_ratelimited(wcnss->dev, "malformed message of size: %d\n", count);
-+		return 0;
-+	}
++static bool uid_gid_map_equal(const struct uid_gid_map *a,
++			      const struct uid_gid_map *b)
++{
++	u32 nr_extents = a->nr_extents;
 +
- 	switch (hdr->type) {
- 	case WCNSS_VERSION_RESP:
- 		if (count != sizeof(*version)) {
-
----
-base-commit: 1745cacf888d9be5893e00692bbca6259cc46fca
-change-id: 20261207-harish-wcnss-fix-6ecaa2ee7d0a
-
-Best regards,
++	if (nr_extents != b->nr_extents)
++		return false;
++	if (nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
++		return !memcmp(a->extent, b->extent,
++			       nr_extents * sizeof(a->extent[0]));
++	return !memcmp(a->forward, b->forward,
++		       nr_extents * sizeof(a->forward[0]));
++}
++
++/**
++ * mnt_idmap_equal - check whether two idmappings map the same ids
++ * @a: the first idmapping
++ * @b: the second idmapping
++ *
++ * Each idmapped mount created by mount_setattr() gets its own copy of the
++ * idmapping, so two mounts idmapped with the same user namespace have
++ * different idmapping objects.  Compare the mappings themselves.
++ *
++ * Return: true if @a and @b map the same ids, false otherwise.
++ */
++bool mnt_idmap_equal(const struct mnt_idmap *a, const struct mnt_idmap *b)
++{
++	if (a == b)
++		return true;
++	/* The nop and invalid idmappings have empty maps */
++	if (!is_valid_mnt_idmap(a) || !is_valid_mnt_idmap(b))
++		return false;
++	return uid_gid_map_equal(&a->uid_map, &b->uid_map) &&
++	       uid_gid_map_equal(&a->gid_map, &b->gid_map);
++}
++EXPORT_SYMBOL_GPL(mnt_idmap_equal);
++
+ int statmount_mnt_idmap(const struct mnt_idmap *idmap, struct seq_file *seq, bool uid_map)
+ {
+ 	const struct uid_gid_map *map;
+diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+index e61aab1999d36..36a9d7e1372b9 100644
+--- a/fs/overlayfs/super.c
++++ b/fs/overlayfs/super.c
+@@ -1157,7 +1157,7 @@ static int ovl_get_layers(struct super_block *sb, struct ovl_fs *ofs,
+ 
+ 			if (!fs->lower_idmap) {
+ 				fs->lower_idmap = idmap;
+-			} else if (fs->lower_idmap != idmap) {
++			} else if (!mnt_idmap_equal(fs->lower_idmap, idmap)) {
+ 				pr_err("lower layer '%pd2' conflicts with idmap of another lower layer on the same fs, mount with '-o index=off,nfs_export=off' to override.\n",
+ 				       l->path.dentry);
+ 				iput(trap);
+diff --git a/include/linux/mnt_idmapping.h b/include/linux/mnt_idmapping.h
+index 78eeef4c29965..79f159ae20e34 100644
+--- a/include/linux/mnt_idmapping.h
++++ b/include/linux/mnt_idmapping.h
+@@ -123,6 +123,7 @@ int vfsgid_in_group_p(vfsgid_t vfsgid);
+ 
+ const struct mnt_idmap *mnt_idmap_get(const struct mnt_idmap *idmap);
+ void mnt_idmap_put(const struct mnt_idmap *idmap);
++bool mnt_idmap_equal(const struct mnt_idmap *a, const struct mnt_idmap *b);
+ 
+ vfsuid_t make_vfsuid(const struct mnt_idmap *idmap,
+ 		     struct user_namespace *fs_userns, kuid_t kuid);
 -- 
-Kusuma Harish Etamsetti <kusuma.etamsetti@oss.qualcomm.com>
+2.56.1
 
