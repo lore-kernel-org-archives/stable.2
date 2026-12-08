@@ -1,72 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796773453;
-	b=kDkLiJctolzdhjhv/lpUL6KEyCA4BLMHt8I5CLa4oyNU/pN0NgexPZND946GYsaBtgUU
-	 PVqPbPI3RhKq0QFwnzx+n3M4dSXZ4LTjVOP8JNRAud1QrBtSVbQEEF8hlUyhDeMr/tU7r
-	 qmSuy13OMq3Rem0vXscuXRaXmBAooSdjkiGnX8aW4AvsoJRYK4RhCIozgER9ir+b5P1UP
-	 6E0pu3asw2l7KOYTSBdYpmxp7L62imxiCsF8Afxg8pXJjXE4lv56rJ2dkr4VVHprd4AtM
-	 9P0Va2uMK4+Upli72TS7/Cx64zkQtz19LRwgmnzbG15yZ7YoFXg7dN1A1WgiMOt+Ulw==
+	t=1796773508;
+	b=XVqTGIRddPsgSoVahZSMNuWSdTUbaMeRzhlG4RErSn5satZQ18fNN+H0JhjCAvsnWP20
+	 GzmypgJPrVCUQ2T2tsSaaSSuaHCTpm/Ar9EJJfjoA1GeUNYYMqcLiNbKIPRclGXp8PMpB
+	 gwWcURR7XhWtvs+TDLbj6SBgNUKK3WTKIL8SspyP5pc/bCmJNe/ahI67v6q/hDQhTmx8k
+	 7q+r/+0eDtZEUqL9dza+reowK0WwTOv3I/5dEGn4Q/20HLcmgFblq1dRCYM3ah93cOHvW
+	 eMIW9WI0aSssWk3UBp67Pbe6B9LjLLCwel3btHjuzlu2F332vfc9AZNu6aCVdZ85Wnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796773453;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=mMx5CHpkJEDhGqh0XoAaP7jCT8qaNjXPWDtCOpp1XcM=;
-	b=1eiLNFwiaYHaCm9l9ud+R7kX0X5CB0cjwFlSs2leKA+u/umdfEw9jdfayurS4fIPgko4
-	 tomX7ezfInEJgHik0SFSRu0XLFptvUveoozkBiED0q1SPPgKTN4R67xQ3fkVUn0C/S3FB
-	 JNyJykM/HPa3Hea7b58e2QAF3YZmADZN8ad0yN/SEH2v4IACmzPBRGip4NU8C6V/fioXu
-	 VPIEWCaEq25Qbxeh42DZm/iP0SYB3A5qoc/oeCHx/Fej8KRo79ZnC+4Tt6u3abaqPE1zj
-	 3NgJmCXCnAJAUv/CqSpKjLDOLWfZJRvEOwub834KRySe4wpNcIc8CWtjf3/9r3slVZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773508;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=+Vzs6J4LOdIH/HA1Nm93mu6/Njn7xQjlUdyEOzISt10=;
+	b=LCpCsPmxXBT27ZDuStxlSWnPpeAIB0x9sZZek+VZ5/aYBlWLhlJPkp9ZiwGbTGkcK/zk
+	 XL24ygB1Z7TYK60RmLGKoPXpyfX1ASDMs/2tsF85GK/2SZ/PLnnJeQbNwWQm7rpLsLbiD
+	 0p0i4Jj1qnTdN5DsZSmXeuz8cD3bli0IWTCDq/MWEafGLGUeuC4V9h33AFhEYRPKtMDlX
+	 HGwa/LK0Ir2/Plf1IzMDjALVy7LQJzl9iJrYCy/LRt28TMoEB97W2NowRQgvyDZbgKLEL
+	 YSH6to8lCi2qQ9dK0pKZ6wdOQXOprONv1qEKjUGE/GeAkqT+8WKURdZWH5BBF5PRIxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fq+1cYKF;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=tLRsT0gY;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F84B606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 23:44:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F84B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38169606A339;
+	Tue,  8 Dec 2026 23:45:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38169606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fq+1cYKF
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-382af5cfc58so914124eec.0
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 15:44:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796773452; x=1797378252; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mMx5CHpkJEDhGqh0XoAaP7jCT8qaNjXPWDtCOpp1XcM=;
-        b=Fq+1cYKFBDf5O24JSEewkw0JsUY15TAx+l2j67R6Z3F0Q6ztqynU3+Oa4/caHi9DPV
-         WTn3h48uL3KT9pXwnSMVENZqmLwlNNaeX0slsbHTvLocLeph652DJk8t3edXODoMAOWJ
-         w4/klvaVUBVGW1LZ9sB36IhDnno9UBWNHhWVv4b9cLoJjXYnJAd87RmXOwePshhgj9UQ
-         XahZu1dPktfhAuqulQD1o7vl8tHdthC+00JuVypDSUqahA/liTNgOghmFDdyzmIvhTVA
-         EYAdDwgSCezEm85dexnUuYnFs6owShYvq/u1oQHtd17bjiMkG8G6hLa3+z3Ob8lE1pMc
-         ae6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796773452; x=1797378252;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mMx5CHpkJEDhGqh0XoAaP7jCT8qaNjXPWDtCOpp1XcM=;
-        b=UbDOVjzNiO3qDxTgkpg1CX9//t74/fhcrnv3dBYFsRCY8ISVkoBGg/M6EApf5CZokS
-         WbRXjp4d+UAotK3wvi8iKCtjFVGFwHpq9sA48omNdEvICCKVTb969qGqhWX9YrdB6xrw
-         A5vvnCZDHvvB77uqCk7tFLbdAor8XfjiYvCIkhcYpl0i+ve32amighhGAOpxqKyvAcc1
-         JhQJi6L/1EzFs+eU6KxmGrSt7N/EHhnLJdf4RS432h7cTF31x7PfTWfhjTAsfuMPLPpn
-         mKHoL1nY3NfLXzdhnFjIAuwqGoPNch+9cnT7AibBzG0SfpW33wkBkmIz+1+V1toBLuel
-         zQlA==
-X-Forwarded-Encrypted: i=1; AL+hErHlGfTMJjYuKFkYp8/tzFWM5nxE7lxEqfI8ocNaoUYor7mb+iDTQR8wMUOtssQ5Flh6xaTdT/o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1XGPtdsyJfeGwdk4orgov/B3PYzn4SfwPPSkD4MrcINGI3hk5
-	jBqbTwyeI4vBGnwQYEmlr3v4E3blZuoXS+6b1Y0ZxT9F8R6XFY+/fLPxLWMjFRYWMvBxLSTfGll
-	8cw==
-X-Received: from dybgx3.prod.google.com ([2002:a05:7301:2403:b0:386:a9a2:8073])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6191:10b0:385:774:fb23
- with SMTP id 5a478bee46e88-389bc4fc55bmr799732eec.6.1796773452089; Tue, 08
- Dec 2026 15:44:12 -0800 (PST)
-Date: Tue,  8 Dec 2026 23:44:08 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=tLRsT0gY
+Received: from [IPV6:2a02:830a:f787:8f00:5035:7c75:a0f5:29c5] (unknown [IPv6:2a02:830a:f787:8f00:5035:7c75:a0f5:29c5])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id BC00653402A1;
+	Wed, 09 Dec 2026 00:45:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796773504;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=+Vzs6J4LOdIH/HA1Nm93mu6/Njn7xQjlUdyEOzISt10=;
+	b=tLRsT0gYcyuYAcOpnc5+LCHhW22/KV8byYoZKlKQ7SJFdMCVFrDY30CV+GRPHKixOQ/sNQ
+	A/UPDN154vIrm91LWbksN+IOOiZyBeOwNdA1nQj+dDWwIq7W4MOJCSdoF/0zv0Gfr2DIfJ
+	0p7GOUV9UkdpzDYISDqCp7KI6lqAbN4=
+Message-ID: <9bac467f-d3d4-4c02-8c8b-b307237f1529@ixit.cz>
+Date: Wed, 9 Dec 2026 00:45:04 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,146 +59,114 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208234408.1910503-1-elkin@google.com>
-Subject: [PATCH] virtio_pci: clear vqs[] on error in vp_find_vqs_{msix,intx}()
-From: Elkin Cruz <elkin@google.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	"=?UTF-8?q?Eugenio=20P=C3=A9rez?=" <eperezma@redhat.com>
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>, virtualization@lists.linux.dev, 
-	llvm@lists.linux.dev, irogers@google.com, linux-kernel@vger.kernel.org, 
-	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/5] power: supply: core: report simple-battery
+ temperatures in 0.1 deg C
+To: Linus Walleij <linusw@kernel.org>
+Cc: Sebastian Reichel <sre@kernel.org>,
+ Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
+ Dimitri Fedrau <dima.fedrau@gmail.com>,
+ Thomas Antoine <t.antoine@uclouvain.be>,
+ Matti Vaittinen <mazziesaccount@gmail.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ linux-pm@vger.kernel.org, stable@vger.kernel.org, phone-devel@vger.kernel.org
+References: <20261208-max1720x-fixes-v1-0-8fd6760bc8dd@ixit.cz>
+ <20261208-max1720x-fixes-v1-1-8fd6760bc8dd@ixit.cz>
+ <CAD++jLm-QVcpKDnXaf0d9CeJ+k0S+S0yN4vKUtnaR07RHREFgA@mail.gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <CAD++jLm-QVcpKDnXaf0d9CeJ+k0S+S0yN4vKUtnaR07RHREFgA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-vp_find_vqs_msix() and vp_find_vqs_intx() write the return value of
-vp_find_one_vq_msix() and vp_setup_vq() directly into caller-supplied
-vqs[i], and on failure call vp_del_vqs(vdev) without clearing either the
-ERR_PTR() stored in vqs[i] or the freed struct virtqueue pointers in
-vqs[0..i-1].
 
-Virtio drivers that tear down virtqueues across freeze/restore (such as
-virtio_can in drivers/net/can/virtio_can.c, or virtio_transport prior
-to commit 2a24ba1694f1 ("vsock/virtio: clear vqs[] to avoid a UAF on a
-failed PM restore")) clear their vqs[] array on freeze and re-populate
-it via virtio_find_vqs() on restore. If vp_find_vqs() fails during
-virtio_can_restore() while the device remains bound, a subsequent
-virtio_can_remove() or freeze calls virtio_can_del_vq(), which bypasses
-if (!vq) return and passes the ERR_PTR() or dangling virtqueue pointers
-into virtqueue_detach_unused_buf().
 
-Stage each virtqueue pointer in a local variable before storing it into
-vqs[i], and clear all populated vqs[0..i-1] slots to NULL after
-vp_del_vqs() on the error unwind paths.
+On 09/12/2026 00:38, Linus Walleij wrote:
+> On Tue, Dec 8, 2026 at 5:35 PM David Heidelberg via B4 Relay
+> <devnull+david.ixit.cz@kernel.org> wrote:
+> 
+>> From: David Heidelberg <david@ixit.cz>
+>>
+>> struct power_supply_battery_info stores the temperature limits parsed
+>> from simple-battery ("alert-celsius", "ambient-celsius" and
+>> "operating-range-celsius") in degrees Celsius.
+>> The power supply class ABI, however, defines all POWER_SUPPLY_PROP_TEMP*
+>> properties in tenths of a degree Celsius.
+>>
+>> The core serves these properties directly from the battery info when a
+>> driver does not implement them itself (e.g. max1720x for TEMP_MAX or
+>> TEMP_ALERT_MAX). The values are passed through unconverted, so with:
+>>
+>>    operating-range-celsius = <0 55>;
+>>
+>> userspace reads temp_max = 55, i.e. 5.5 °C, instead of 550.
+>>
+>> Convert from 1 °C to 0.1 °C in power_supply_battery_info_get_prop() for
+>> all six temperature properties. struct power_supply_battery_info keeps
+>> using degrees Celsius, so drivers consuming the fields directly are
+>> unaffected.
+>>
+>> Fixes: 27a2195efa8d ("power: supply: core: auto-exposure of simple-battery data")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: David Heidelberg <david@ixit.cz>
+> 
+> First I thought "it can't be true", but of course it is true :/
 
-Fixes: d2a7ddda9ffb ("virtio: find_vqs/del_vqs virtio operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Elkin Cruz <elkin@google.com>
----
+IMHO, this format is cursed. I get why it makes sense to use it, but it's tricky 
+to work with it mentally.
 
-I am trying out new Clang static analysis checks for kernel bug
-classes, and they flagged this code as possibly buggy. The findings
-were triaged/fixed and commit descriptions were drafted with help of AI,
-then checked against linux-next (not runtime-tested on hardware).
+I guess the only reason this got noticed is the Pixel 3, which has two fuel 
+gauges (so I could see the numbers side by side).
 
-Thanks,
-Elkin
+David
 
- drivers/virtio/virtio_pci_common.c | 33 ++++++++++++++++++------------
- 1 file changed, 20 insertions(+), 13 deletions(-)
-
-diff --git a/drivers/virtio/virtio_pci_common.c b/drivers/virtio/virtio_pci_common.c
-index 79d3395f3705..fb68c7cb7477 100644
---- a/drivers/virtio/virtio_pci_common.c
-+++ b/drivers/virtio/virtio_pci_common.c
-@@ -387,7 +387,7 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
- 	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
- 	struct virtio_pci_admin_vq *avq = &vp_dev->admin_vq;
- 	struct virtqueue_info *vqi;
--	int i, err, nvectors, allocated_vectors, queue_idx = 0;
-+	int i = 0, err, nvectors, allocated_vectors, queue_idx = 0;
- 	struct virtqueue *vq;
- 	bool per_vq_vectors;
- 	u16 avq_num = 0;
-@@ -419,6 +419,7 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
- 		nvectors = 2;
- 	}
- 
-+	i = 0;
- 	err = vp_request_msix_vectors(vdev, nvectors, per_vq_vectors, desc);
- 	if (err)
- 		goto error_find;
-@@ -431,15 +432,16 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
- 			vqs[i] = NULL;
- 			continue;
- 		}
--		vqs[i] = vp_find_one_vq_msix(vdev, queue_idx, vqi->callback,
--					     vqi->name, vqi->ctx, false,
--					     &allocated_vectors, vector_policy,
--					     &vp_dev->vqs[queue_idx]);
-+		vq = vp_find_one_vq_msix(vdev, queue_idx, vqi->callback,
-+					 vqi->name, vqi->ctx, false,
-+					 &allocated_vectors, vector_policy,
-+					 &vp_dev->vqs[queue_idx]);
- 		queue_idx++;
--		if (IS_ERR(vqs[i])) {
--			err = PTR_ERR(vqs[i]);
-+		if (IS_ERR(vq)) {
-+			err = PTR_ERR(vq);
- 			goto error_find;
- 		}
-+		vqs[i] = vq;
- 	}
- 
- 	if (!avq_num)
-@@ -457,6 +459,8 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
- 
- error_find:
- 	vp_del_vqs(vdev);
-+	while (--i >= 0)
-+		vqs[i] = NULL;
- 	return err;
- }
- 
-@@ -466,7 +470,7 @@ static int vp_find_vqs_intx(struct virtio_device *vdev, unsigned int nvqs,
- {
- 	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
- 	struct virtio_pci_admin_vq *avq = &vp_dev->admin_vq;
--	int i, err, queue_idx = 0;
-+	int i = 0, err, queue_idx = 0;
- 	struct virtqueue *vq;
- 	u16 avq_num = 0;
- 
-@@ -494,14 +498,15 @@ static int vp_find_vqs_intx(struct virtio_device *vdev, unsigned int nvqs,
- 			vqs[i] = NULL;
- 			continue;
- 		}
--		vqs[i] = vp_setup_vq(vdev, queue_idx, vqi->callback,
--				     vqi->name, vqi->ctx,
--				     VIRTIO_MSI_NO_VECTOR, &vp_dev->vqs[queue_idx]);
-+		vq = vp_setup_vq(vdev, queue_idx, vqi->callback,
-+				 vqi->name, vqi->ctx,
-+				 VIRTIO_MSI_NO_VECTOR, &vp_dev->vqs[queue_idx]);
- 		queue_idx++;
--		if (IS_ERR(vqs[i])) {
--			err = PTR_ERR(vqs[i]);
-+		if (IS_ERR(vq)) {
-+			err = PTR_ERR(vq);
- 			goto out_del_vqs;
- 		}
-+		vqs[i] = vq;
- 	}
- 
- 	if (!avq_num)
-@@ -518,6 +523,8 @@ static int vp_find_vqs_intx(struct virtio_device *vdev, unsigned int nvqs,
- 	return 0;
- out_del_vqs:
- 	vp_del_vqs(vdev);
-+	while (--i >= 0)
-+		vqs[i] = NULL;
- 	return err;
- }
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+> 
+> Reviewed-by: Linus Walleij <linusw@kernel.org>
+> 
+> Yours,
+> Linus Walleij
 
