@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692761;
-	b=4vMpvZcSK4aPXZVHtrqaoaicJwL2QscYrU/Yg6RfCDqJio+35NBVVXjEAmFfEgay/60v
-	 LmQ+Pobyp1k7XDHtxwbnVpxNV4ITeDvGrfbYmjNrZ3jDhEPKFw1h2K9uxVeomaLa8PTrs
-	 WloXvExTBKOjb9m9eJD41zmS9v+PjJzSFvJtyRM/fOK0R1yRABiNAyZmgrS0uKMoyNKyW
-	 tARcW2p3+NUAKDUZ+FZquE+TMoTxTF7GrvHUWQ1vQeym1HGZ5jFst0OaGf2KhSrf85tKi
-	 7b8hmJP5vnb/tUWBj6rOY4MvR1qs8lfd1ggSVns3dNlFWGeztO2TQs+CH+uJMuuKHGw==
+	t=1796692774;
+	b=yo6+RA+RUsdPN//NqSv8OQDHVntRVrbThOsQthy3jl3DjnlDrls+Ubfw8mj887eGN+FG
+	 ZSsaaAQMXpszlceJIPNwryC7JkBzcAivi0u02ioxn3JEgL7CHlmpMYdEbW0nu/56u854C
+	 X0elPjbbkVKL6CSuUxgB11s3XJhxRDBm2JXqTBi+R+VATz2vLjxYpF4/N+perK12CSCt4
+	 3bXrpEExwH3P/4eJdyyDuVOj+qnbPVL50m0G4pEYGL74YIc2YWkqLT1TpieeK27vvvJf+
+	 6R/Ab7lxxvfg1D8qm/Aq7MWex9V8RdPPJsDUeSwC1DQ8GZa5mSbQx0V35bxyzB60BGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692761;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692774;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=WHSf30h97zFo2JM8jb6ikerweNjl2INKkPCP12h1L4Q=;
-	b=w0pS879gyBPmVjAfyUnAOdv7VUU480fmwgdyjf1BwwUMKNabvziKnUNNAW39M9zNARFi
-	 beD9qSQnxrL6YluXLqswE8aFoE/lswQFMu5UlbCX/Z/nvZI/q9h9kolU0cWTWow9kIP2q
-	 LDH3lVcrVkWixAk7bvjAE6kxu4zB2fkC3JL/4LV0pqagIuOi/6G7Tr9Kf+kIqKDq8QSeA
-	 1Q1rSYFlfK2RATd/DeIgHLAJKA37Q6uYdmet1w6rTrl/rcVeyQUqBPT3gm5Zhj4xFk0h7
-	 vA73wD0mAEtG2+1kZFAAQsPYEG826vwh27RCuZ8NqfkSE3lkXtrMrC3AgYvXIKAEozQ==
+	bh=Y2AANH29oL4tS6gjQCcojO8xGPo9HrKUUE/gVPOlfpY=;
+	b=p06mv9CBTK6GZUQyMu8JQSZTNwodhqv72lA49G2emHzgGUg9zynZUdL2o//Y6sucyEmJ
+	 fh6HLTw83l2MiNE1SMmiN52iNrvHfEIoRILUt+KfSSOsA4J+WRdVJqvb0LV0kE5sC5gf7
+	 X0TcDzlXjVYfFeq20iNchXKIYukPrtL7WM4P3YDlo4+Y+WSzCKgGn3YQZ4HuW4wal+rVa
+	 vdzwTbou1dBW7UBUODDg/hWVvrhP/pkStaJD1l54Q6g8cX0ZSHs8nHdtPjjHgBfAoUkuJ
+	 KShpNXlu74GOdXIPTircHDG5AfdG2S3x1zLI8ktUTawrIcJ2o0SvhTESCjsb3vj/00g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="a/34EfK6";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rNovITQK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63668606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:19:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6581A606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:19:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a/34EfK6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6E381F0092B;
-	Tue,  8 Dec 2026 01:19:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rNovITQK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7A791F00A07;
+	Tue,  8 Dec 2026 01:19:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796692761;
-	bh=WHSf30h97zFo2JM8jb6ikerweNjl2INKkPCP12h1L4Q=;
+	s=korg; t=1796692774;
+	bh=Y2AANH29oL4tS6gjQCcojO8xGPo9HrKUUE/gVPOlfpY=;
 	h=Subject:To:Cc:From:Date;
-	b=a/34EfK6ACKKJVSkyGOxC96sZu1/c3Z6ZfKJW8CGMixXzzFEiPhTM1hNmsbIRt1eR
-	 Mj74cUm07vWUClsXBZilc/fM1KNC0zHrVfP4GIMd+021GAybKBjWYWFgPqTVdd6OyG
-	 BweD6IHjmvMPlCtkhs7eMsUTdys/UsoZoLRTVBiQ=
-Subject: FAILED: patch "[PATCH] mptcp: fix use-after-free of the subflow context on the" failed to apply to 6.1-stable tree
-To: imv4bel@gmail.com,matttbe@kernel.org,pabeni@redhat.com
+	b=rNovITQK9Oq/WjOT5fviiQ0VEPVILlJqFmWtX5pqFi1dSDTiJTYWfTBIWHYmJ60xV
+	 Ct4VGG1C7o6+6NJOD602Gbyc6pM5Ky0oqpA8iSzdi4R0Nr93q1yoMr3jKvCgBvFCN8
+	 edLl7yE17FJ892T8Hn2V5VRMLJsGF1OK6IntdI5k=
+Subject: FAILED: patch "[PATCH] mptcp: pm: don't let listeners pin their netns" failed to apply to 6.1-stable tree
+To: josef@toxicpanda.com,matttbe@kernel.org,pabeni@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 10:19:18 +0900
-Message-ID: <2026120818-daytime-snitch-2d83@gregkh>
+Date: Tue, 08 Dec 2026 10:19:31 +0900
+Message-ID: <2026120831-unluckily-cost-3c46@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x 308bf0d44e1d9e3d28c668f30f81f985c30612ee
+git cherry-pick -x 724ee40d2dda521f5d558e8905d2a5d503042602
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120818-daytime-snitch-2d83@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120831-unluckily-cost-3c46@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,361 +79,112 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 308bf0d44e1d9e3d28c668f30f81f985c30612ee Mon Sep 17 00:00:00 2001
-From: Hyunwoo Kim <imv4bel@gmail.com>
-Date: Mon, 23 Nov 2026 14:24:52 +0100
-Subject: [PATCH] mptcp: fix use-after-free of the subflow context on the
- delegated list
+From 724ee40d2dda521f5d558e8905d2a5d503042602 Mon Sep 17 00:00:00 2001
+From: Josef Bacik <josef@toxicpanda.com>
+Date: Mon, 23 Nov 2026 14:24:56 +0100
+Subject: [PATCH] mptcp: pm: don't let listeners pin their netns
 
-mptcp_subflow_delegate() links the subflow context into a per-CPU napi
-list and takes a reference on the subflow socket. The context is a
-separate allocation, reached through icsk_ulp_data, and the list holds
-no reference to it.
+For a "signal" endpoint with a port, the in-kernel path manager creates a
+listening MPTCP socket with sock_create_kern(). This socket is released
+when the endpoint is deleted or, failing that, by pm_nl_exit_net() when the
+network namespace is dismantled.
 
-inet_csk_destroy_sock() runs sk_prot->destroy() regardless of the
-outstanding references. That path ends in tcp_cleanup_ulp(), which calls
-subflow_ulp_release(). subflow_ulp_release() frees the context with
-kfree_rcu() but does not remove it from the list. Once the grace period
-elapses and the context is actually freed, the next mptcp_napi_poll()
-dequeues that entry and mptcp_subflow_delegated_next() writes to the
-freed context with list_del_init(). That is the use-after-free.
+The MPTCP socket itself holds no reference on the namespace. But its first
+subflow is created by mptcp_subflow_create_socket(), which always calls
+sk_net_refcnt_upgrade(). So the namespace cannot be dismantled before
+the listener is released, and the listener is not released before the
+namespace is dismantled: unless somebody deletes the endpoint, both stay
+around for ever once the last process of the namespace is gone.
 
-The decoded KASAN trace is:
+  unshare -Urn sh -c 'ip link set lo up;
+                      ip mptcp endpoint add 127.0.0.1 port 4321 signal'
 
- ==================================================================
- BUG: KASAN: slab-use-after-free in __list_del_entry_valid_or_report (lib/list_debug.c:49)
- Read of size 8 at addr ffff88800cc13cc8 by task poc/88
+leaks a namespace, with everything it contains, each time it is run. It
+remains charged to the user's max_net_namespaces limit.
 
- CPU: 3 UID: 65534 PID: 88 Comm: poc Not tainted 7.2.0-rc7 #1 PREEMPT(lazy)
- Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
- Call Trace:
-  <IRQ>
-  dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-  print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
-  ? __pfx__raw_spin_lock_irqsave (include/asm-generic/qrwlock.h:122 (discriminator 4))
-  ? __list_del_entry_valid_or_report (lib/list_debug.c:49)
-  kasan_report (mm/kasan/report.c:595)
-  ? __list_del_entry_valid_or_report (lib/list_debug.c:49)
-  __list_del_entry_valid_or_report (lib/list_debug.c:49)
-  mptcp_napi_poll (include/linux/list.h:132 include/linux/list.h:246 include/linux/list.h:318 net/mptcp/protocol.h:787 net/mptcp/protocol.c:4620)
-  ? call_timer_fn (kernel/time/timer.c:1748)
-  __napi_poll (net/core/dev.c:7735)
-  ? __pfx_delayed_work_timer_fn (include/linux/list.h:404 (discriminator 2))
-  net_rx_action (net/core/dev.c:7798 net/core/dev.c:7955)
-  ? __pfx_net_rx_action (include/net/gro.h:525)
-  ? _raw_spin_lock_irq (include/linux/instrumented.h:55 include/linux/atomic/atomic-instrumented.h:1301 include/asm-generic/qspinlock.h:111 include/linux/spinlock.h:187 include/linux/spinlock_api_smp.h:143 kernel/locking/spinlock.c:174)
-  ? __pfx__raw_spin_lock_irq (kernel/locking/spinlock.c:183)
-  ? try_to_wake_up (include/linux/spinlock.h:571 kernel/sched/core.c:4292)
-  handle_softirqs (kernel/softirq.c:622)
-  ? __pfx_handle_softirqs (include/linux/wait_bit.h:77)
-  ? __hrtimer_rearm_deferred (kernel/time/hrtimer.c:707 kernel/time/hrtimer.c:2141 kernel/time/hrtimer.c:2161)
-  do_softirq (kernel/softirq.c:523 (discriminator 20) kernel/softirq.c:510 (discriminator 20))
-  </IRQ>
-  <TASK>
-  __local_bh_enable_ip (kernel/softirq.c:450)
-  inet_stream_connect (net/ipv4/af_inet.c:756)
-  __sys_connect (net/socket.c:2154)
-  ? __pfx___sys_connect (net/socket.c:2136)
-  ? __sys_setsockopt (include/linux/file.h:63 include/linux/file.h:83 net/socket.c:2385)
-  __x64_sys_connect (net/socket.c:2160 net/socket.c:2157 net/socket.c:2157)
-  ? fpregs_assert_state_consistent (include/linux/instrumented.h:82 include/asm-generic/bitops/instrumented-non-atomic.h:141 include/linux/thread_info.h:133 arch/x86/kernel/fpu/core.c:912)
-  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
-  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
- RIP: 0033:0x4216eb
- Code: 48 89 e5 48 83 ec 10 89 55 f8 48 89 75 f0 89 7d fc e8 b9 ec 02 00 8b 55 f8 48 8b 75 f0 41 89 c0 8b 7d fc b8 2a 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 2d 44 89 c7 89 45 fc e8 12 ed 02 00 8b 45 fc
-All code
-========
-   0:	48 89 e5             	mov    %rsp,%rbp
-   3:	48 83 ec 10          	sub    $0x10,%rsp
-   7:	89 55 f8             	mov    %edx,-0x8(%rbp)
-   a:	48 89 75 f0          	mov    %rsi,-0x10(%rbp)
-   e:	89 7d fc             	mov    %edi,-0x4(%rbp)
-  11:	e8 b9 ec 02 00       	call   0x2eccf
-  16:	8b 55 f8             	mov    -0x8(%rbp),%edx
-  19:	48 8b 75 f0          	mov    -0x10(%rbp),%rsi
-  1d:	41 89 c0             	mov    %eax,%r8d
-  20:	8b 7d fc             	mov    -0x4(%rbp),%edi
-  23:	b8 2a 00 00 00       	mov    $0x2a,%eax
-  28:	0f 05                	syscall
-  2a:*	48 3d 00 f0 ff ff    	cmp    $0xfffffffffffff000,%rax		<-- trapping instruction
-  30:	77 2d                	ja     0x5f
-  32:	44 89 c7             	mov    %r8d,%edi
-  35:	89 45 fc             	mov    %eax,-0x4(%rbp)
-  38:	e8 12 ed 02 00       	call   0x2ed4f
-  3d:	8b 45 fc             	mov    -0x4(%rbp),%eax
+Only take the reference if the MPTCP socket has one. A listening TCP
+socket has no timer of its own, and request sockets of a dead namespace are
+taken care of by inet_twsk_purge().
 
-Code starting with the faulting instruction
-===========================================
-   0:	48 3d 00 f0 ff ff    	cmp    $0xfffffffffffff000,%rax
-   6:	77 2d                	ja     0x35
-   8:	44 89 c7             	mov    %r8d,%edi
-   b:	89 45 fc             	mov    %eax,-0x4(%rbp)
-   e:	e8 12 ed 02 00       	call   0x2ed25
-  13:	8b 45 fc             	mov    -0x4(%rbp),%eax
- RSP: 002b:00007fbe0147b1d0 EFLAGS: 00000293 ORIG_RAX: 000000000000002a
- RAX: ffffffffffffffda RBX: 000000000000000a RCX: 00000000004216eb
- RDX: 0000000000000010 RSI: 00007fbe0147b200 RDI: 000000000000000a
- RBP: 00007fbe0147b1e0 R08: 0000000000000000 R09: 0000000000000000
- R10: 00007fbe0147b1f8 R11: 0000000000000293 R12: 00007fbe0147b1f8
- R13: 00007fbe0157b678 R14: 00007fbe0147b1f4 R15: 00007fffd4bc16c0
-  </TASK>
+The sockets cloned from that listener for incoming MP_JOIN requests do
+need the reference, for their timers, but inherit sk_net_refcnt == 0. Take
+it when they are created, with __sk_net_refcnt_upgrade(), from the
+previous commit, as this is done in atomic context, and drop the
+connection request if the namespace is already going away.
 
- Allocated by task 90:
-  kasan_save_stack (mm/kasan/common.c:57)
-  kasan_save_track (mm/kasan/common.c:78)
-  __kasan_kmalloc (mm/kasan/common.c:398 mm/kasan/common.c:415)
-  __kmalloc_cache_noprof (include/linux/kasan.h:263 mm/slub.c:5489)
-  subflow_create_ctx (include/linux/slab.h:988 include/linux/slab.h:1309 net/mptcp/subflow.c:1845)
-  subflow_ulp_init (net/mptcp/subflow.c:1977)
-  tcp_set_ulp (net/ipv4/tcp_ulp.c:146 net/ipv4/tcp_ulp.c:167)
-  mptcp_subflow_create_socket (net/mptcp/subflow.c:1806)
-  __mptcp_nmpc_sk.part.0 (net/mptcp/protocol.c:111 net/mptcp/protocol.c:143)
-  mptcp_connect (net/mptcp/protocol.c:139 net/mptcp/protocol.c:4009)
-  __inet_stream_connect (net/ipv4/af_inet.c:684)
-  inet_stream_connect (net/ipv4/af_inet.c:755)
-  __sys_connect (net/socket.c:2154)
-  __x64_sys_connect (net/socket.c:2160 net/socket.c:2157 net/socket.c:2157)
-  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
-  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+The TCP listener of such an endpoint is now a plain kernel socket, like
+the MPTCP socket it belongs to: it is not counted in "sockets: used" in
+/proc/net/sockstat any more, and its destruction is not broadcast to the
+listeners of the SKNLGRP_INET*_TCP_DESTROY sock_diag groups.
 
- Freed by task 22:
-  kasan_save_stack (mm/kasan/common.c:57)
-  kasan_save_track (mm/kasan/common.c:78)
-  kasan_save_free_info (mm/kasan/generic.c:584)
-  __kasan_slab_free (mm/kasan/common.c:253 mm/kasan/common.c:285)
-  kvfree_rcu_cb (include/linux/kasan.h:235 mm/slub.c:2677 mm/slub.c:6377 mm/slub.c:6662)
-  rcu_core (kernel/rcu/tree.c:2645 kernel/rcu/tree.c:2897)
-  handle_softirqs (kernel/softirq.c:622)
-  run_ksoftirqd (kernel/softirq.c:1076 kernel/softirq.c:1068)
-  smpboot_thread_fn (kernel/smpboot.c:160)
-  kthread (kernel/kthread.c:436)
-  ret_from_fork (arch/x86/kernel/process.c:158)
-  ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
+This issue has been found with the help of an LLM, and reproduced in a
+VM, with the reproducer shared with the original version of this patch:
+the command above, run 1000 times by an unprivileged user. Without this
+patch, all the network namespaces were leaked:
 
- Last potentially related work creation:
-  kasan_save_stack (mm/kasan/common.c:57)
-  kasan_record_aux_stack (mm/kasan/generic.c:556)
-  __call_rcu_common.constprop.0 (kernel/rcu/tree.c:3159)
-  tcp_cleanup_ulp (net/ipv4/tcp_ulp.c:124)
-  tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2437)
-  inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1282)
-  __tcp_close (net/ipv4/tcp.c:3299)
-  __mptcp_close_ssk (net/mptcp/protocol.c:2648)
-  mptcp_destroy_common (net/mptcp/protocol.c:3442 (discriminator 1))
-  mptcp_destroy (net/mptcp/protocol.c:3651)
-  __mptcp_destroy_sock (net/mptcp/protocol.c:3284)
-  __mptcp_close (net/mptcp/protocol.c:3386)
-  mptcp_close (net/mptcp/protocol.c:3401)
-  inet_release (net/ipv4/af_inet.c:442)
-  __sock_release (net/socket.c:710)
-  sock_close (net/socket.c:1501 (discriminator 1))
-  __fput (fs/file_table.c:512)
-  fput_close_sync (fs/file_table.c:617)
-  __x64_sys_close (fs/open.c:1511 fs/open.c:1496 fs/open.c:1496)
-  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
-  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+  result: 1000 network namespaces made, 0 taken down, 1000 are left
 
- Second to last potentially related work creation:
-  kasan_save_stack (mm/kasan/common.c:57)
-  kasan_record_aux_stack (mm/kasan/generic.c:556)
-  kvfree_call_rcu (mm/slab_common.c:1288)
-  tcp_cleanup_ulp (net/ipv4/tcp_ulp.c:124)
-  tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2437)
-  inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1282)
-  __tcp_close (net/ipv4/tcp.c:3299)
-  __mptcp_close_ssk (net/mptcp/protocol.c:2648)
-  mptcp_destroy_common (net/mptcp/protocol.c:3442 (discriminator 1))
-  mptcp_destroy (net/mptcp/protocol.c:3651)
-  __mptcp_destroy_sock (net/mptcp/protocol.c:3284)
-  __mptcp_close (net/mptcp/protocol.c:3386)
-  mptcp_close (net/mptcp/protocol.c:3401)
-  inet_release (net/ipv4/af_inet.c:442)
-  __sock_release (net/socket.c:710)
-  sock_close (net/socket.c:1501 (discriminator 1))
-  __fput (fs/file_table.c:512)
-  fput_close_sync (fs/file_table.c:617)
-  __x64_sys_close (fs/open.c:1511 fs/open.c:1496 fs/open.c:1496)
-  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
-  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-
- The buggy address belongs to the object at ffff88800cc13c00
-  which belongs to the cache kmalloc-512 of size 512
- The buggy address is located 200 bytes inside of
-  freed 512-byte region [ffff88800cc13c00, ffff88800cc13e00)
-
- The buggy address belongs to the physical page:
- page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0xcc10
- head: order:2 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
- flags: 0x100000000000040(head|node=0|zone=1)
- page_type: f5(slab)
- raw: 0100000000000040 ffff888007042c80 dead000000000100 dead000000000122
- raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
- head: 0100000000000040 ffff888007042c80 dead000000000100 dead000000000122
- head: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
- head: 0100000000000002 ffffffffffffff01 00000000ffffffff 00000000ffffffff
- head: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000000
- page dumped because: kasan: bad access detected
-
- Memory state around the buggy address:
-  ffff88800cc13b80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-  ffff88800cc13c00: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- >ffff88800cc13c80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                                               ^
-  ffff88800cc13d00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-  ffff88800cc13d80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ==================================================================
-
-The freeing path cannot dequeue the entry itself: the list is per-CPU
-and only the CPU that queued the subflow may touch it, as
-tcp_release_cb_override() already notes.
-
-Delay the free instead. Add MPTCP_DELEGATE_DEAD.
-mptcp_subflow_free_ctx() sets it and frees the context only if the
-subflow is not scheduled, while mptcp_napi_poll() frees it if the dead
-bit is set when it clears the scheduled bit. Either
-mptcp_subflow_free_ctx() gets there first, sees the scheduled bit and
-leaves the free to mptcp_napi_poll(), or mptcp_napi_poll() gets there
-first, does not see the dead bit and mptcp_subflow_free_ctx() does the
-free.
-
-Also skip mptcp_subflow_process_delegated() once the dead bit is set.
-subflow_ulp_release() has already dropped the msk reference by then, so
-the pending actions must not run.
-
-Finally, move delegated_status out of struct_group(reset).
-mptcp_subflow_ctx_reset() clears that group on disconnect, and clearing
-the scheduled bit while the entry is still queued would let
-mptcp_subflow_free_ctx() free a context the napi list still points to.
-delegated_node is already outside the group.
-
-Fixes: b19bc2945b40 ("mptcp: implement delegated actions")
+Fixes: 1729cf186d8a ("mptcp: create the listening socket for new port")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+[ Use __sk_net_refcnt_upgrade(), from the previous commit, instead of an
+  open-coded copy of sk_net_refcnt_upgrade(), with maybe_get_net() like
+  rds_tcp_tune(). Shorter comments, and describe the condition: any
+  kernel msk. Commit message: how the issue was found, and its
+  symptoms. ]
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-4-278042217e8d@kernel.org
+Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-8-278042217e8d@kernel.org
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index c9d298ef47e0..a700eb698264 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -2702,7 +2702,7 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
- 	 */
- 	if (!inet_csk(ssk)->icsk_ulp_ops) {
- 		WARN_ON_ONCE(!sock_flag(ssk, SOCK_DEAD));
--		kfree_rcu(subflow, rcu);
-+		mptcp_subflow_free_ctx(subflow);
- 	} else {
- 		/* otherwise tcp will dispose of the ssk and subflow ctx */
- 		__tcp_close(ssk, 0);
-@@ -4797,10 +4797,13 @@ static int mptcp_napi_poll(struct napi_struct *napi, int budget)
- 	delegated = container_of(napi, struct mptcp_delegated_action, napi);
- 	while ((subflow = mptcp_subflow_delegated_next(delegated)) != NULL) {
- 		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
-+		long status;
- 
- 		bh_lock_sock_nested(ssk);
- 		if (!sock_owned_by_user(ssk)) {
--			mptcp_subflow_process_delegated(ssk, xchg(&subflow->delegated_status, 0));
-+			status = xchg(&subflow->delegated_status, 0);
-+			if (!(status & BIT(MPTCP_DELEGATE_DEAD)))
-+				mptcp_subflow_process_delegated(ssk, status);
- 		} else {
- 			/* tcp_release_cb_override already processed
- 			 * the action or will do at next release_sock().
-@@ -4808,11 +4811,15 @@ static int mptcp_napi_poll(struct napi_struct *napi, int budget)
- 			 * CPU that scheduled it.
- 			 */
- 			smp_wmb();
--			clear_bit(MPTCP_DELEGATE_SCHEDULED, &subflow->delegated_status);
-+			status = set_mask_bits(&subflow->delegated_status,
-+					       BIT(MPTCP_DELEGATE_SCHEDULED), 0);
- 		}
- 		bh_unlock_sock(ssk);
- 		sock_put(ssk);
- 
-+		if (status & BIT(MPTCP_DELEGATE_DEAD))
-+			kfree_rcu(subflow, rcu);
-+
- 		if (++work_done == budget)
- 			return budget;
- 	}
-diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index 7d226ee38315..7644651f01a8 100644
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -553,8 +553,10 @@ DECLARE_PER_CPU(struct mptcp_delegated_action, mptcp_delegated_actions);
- #define MPTCP_DELEGATE_SEND		1
- #define MPTCP_DELEGATE_ACK		2
- #define MPTCP_DELEGATE_SNDBUF		3
-+#define MPTCP_DELEGATE_DEAD		4
- 
--#define MPTCP_DELEGATE_ACTIONS_MASK	(~BIT(MPTCP_DELEGATE_SCHEDULED))
-+#define MPTCP_DELEGATE_ACTIONS_MASK	(~(BIT(MPTCP_DELEGATE_SCHEDULED) | \
-+					   BIT(MPTCP_DELEGATE_DEAD)))
- /* MPTCP subflow context */
- struct mptcp_subflow_context {
- 	struct	list_head node;/* conn_list of subflows */
-@@ -628,11 +630,11 @@ struct mptcp_subflow_context {
- 
- 	u32	subflow_id;
- 
--	long	delegated_status;
- 	unsigned long	fail_tout;
- 
- 	);
- 
-+	long	delegated_status;
- 	struct	list_head delegated_node;   /* link into delegated_action, protected by local BH */
- 
- 	u32	setsockopt_seq;
-@@ -671,6 +673,8 @@ mptcp_subflow_ctx_reset(struct mptcp_subflow_context *subflow)
- 	memset(&subflow->reset, 0, sizeof(subflow->reset));
- 	subflow->request_mptcp = 1;
- 	WRITE_ONCE(subflow->local_id, -1);
-+	set_mask_bits(&subflow->delegated_status,
-+		      MPTCP_DELEGATE_ACTIONS_MASK, 0);
- }
- 
- /* Convert reset reasons in MPTCP to enum sk_rst_reason type */
-@@ -808,6 +812,16 @@ mptcp_subflow_delegated_next(struct mptcp_delegated_action *delegated)
- 	return ret;
- }
- 
-+static inline void mptcp_subflow_free_ctx(struct mptcp_subflow_context *subflow)
-+{
-+	long old = set_mask_bits(&subflow->delegated_status, 0,
-+				 BIT(MPTCP_DELEGATE_DEAD));
-+
-+	/* a scheduled subflow is owned by mptcp_napi_poll(), which will free it */
-+	if (!(old & BIT(MPTCP_DELEGATE_SCHEDULED)))
-+		kfree_rcu(subflow, rcu);
-+}
-+
- void __mptcp_inherit_memcg(struct sock *sk, struct sock *ssk, gfp_t gfp);
- void __mptcp_inherit_cgrp_data(struct sock *sk, struct sock *ssk);
- 
 diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 6f07544bfe40..20d506235074 100644
+index 20d506235074..3e674c21bdb2 100644
 --- a/net/mptcp/subflow.c
 +++ b/net/mptcp/subflow.c
-@@ -832,7 +832,7 @@ void mptcp_subflow_drop_ctx(struct sock *ssk)
- 			sock_put(ctx->conn);
- 	}
- 
--	kfree_rcu(ctx, rcu);
-+	mptcp_subflow_free_ctx(ctx);
+@@ -844,6 +844,22 @@ void __mptcp_subflow_fully_established(struct mptcp_sock *msk,
+ 	WRITE_ONCE(msk->fully_established, true);
  }
  
- void __mptcp_subflow_fully_established(struct mptcp_sock *msk,
-@@ -2098,7 +2098,7 @@ static void subflow_ulp_release(struct sock *ssk)
++/* Children of a kernel listener need a netns ref for their timers */
++static bool subflow_child_get_net(struct sock *child)
++{
++	struct net *net = sock_net(child);
++
++	if (likely(child->sk_net_refcnt))
++		return true;
++
++	if (!maybe_get_net(net))
++		return false;
++
++	__sk_net_refcnt_upgrade(child, GFP_ATOMIC);
++	put_net(net);
++	return true;
++}
++
+ static struct sock *subflow_syn_recv_sock(const struct sock *sk,
+ 					  struct sk_buff *skb,
+ 					  struct request_sock *req,
+@@ -912,6 +928,11 @@ static struct sock *subflow_syn_recv_sock(const struct sock *sk,
  
- 	mptcp_subflow_ops_undo_override(ssk);
- 	if (release)
--		kfree_rcu(ctx, rcu);
-+		mptcp_subflow_free_ctx(ctx);
- }
+ 		tcp_rsk(req)->drop_req = false;
  
- static void subflow_ulp_clone(const struct request_sock *req,
++		if (!subflow_child_get_net(child)) {
++			subflow_add_reset_reason(skb, MPTCP_RST_EUNSPEC);
++			goto dispose_child;
++		}
++
+ 		/* we need to fallback on ctx allocation failure and on pre-reqs
+ 		 * checking above. In the latter scenario we additionally need
+ 		 * to reset the context to non MPTCP status.
+@@ -1860,8 +1881,10 @@ int mptcp_subflow_create_socket(struct sock *sk, unsigned short family,
+ 	/* kernel sockets do not by default acquire net ref, but TCP timer
+ 	 * needs it.
+ 	 * Update ns_tracker to current stack trace and refcounted tracker.
++	 * Not for a kernel msk, e.g. a PM listener: it would pin the netns.
+ 	 */
+-	sk_net_refcnt_upgrade(sf->sk);
++	if (sk->sk_net_refcnt)
++		sk_net_refcnt_upgrade(sf->sk);
+ 	err = tcp_set_ulp(sf->sk, "mptcp");
+ 	if (err)
+ 		goto err_free;
 
