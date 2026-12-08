@@ -1,69 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772948;
-	b=dpqGCPCRZpqQpfmTohtsjRcq+uj6vJ+n14L0XD/FUQeZ0zCvdmyrRRSuUdqdQYBKIIJ1
-	 g9LkHEfvigcv0imDyrIeCnBhtLbZlu0Q7gRT/1gyWcHOnHMJNrutZkxoxUh5TGn4eV6yQ
-	 LxL+dAuhLHC3qytb+7LADTWv7oIr34gyN1NlFpxRxS/MUk16DYNwrZpTrDDnpvnxpC+QY
-	 Etz+kFAfl5PrwFhTYz0A8dqVKCq/kChN6oVGm54lFPmoShwRJFx9uW9a65s5pNUjA5Exg
-	 XggVr2/aQBiktreICkdnvVeBGbZjXZVEtUKgKMR+yaAfw5J6DeR+amszomrpANHCVqQ==
+	t=1796773128;
+	b=2fn8AZ7ieGW1YzfPo1XTMgjJaAlVA+PvnMYt8798Z1PdIXgNuzDJGb4ou0NO3W2/u0UE
+	 lp0Sf9US/gJMQjS9IeTVqTcgs+diS/DgLhO4xZhY7T+J3YkB9g/7ZFzNXePL2VGxgH+SG
+	 k1Urm5Y1XQBn7JGUnxzfdFuGIa5xh6iTuLSznut5XAJJBN/vwVm+qhB9wyycbuY3k1CPa
+	 2ow5v6zbgTXwcG/vBN0WqyQJcYgXsuL0vxjJXtn1ncoWtFAE3thFoIv2ywWeyV3vFIDUF
+	 xaFIdDRF2SVahuxTnI4CyA7ue3QND61bVZgRsTa2OrsNzp7SCF0m41IMXDL5iVNrcdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772948;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Nb1GvxDavzTHu5JnMPC6U5P/NImvF4zYseiLCPpJU4k=;
-	b=srQaH7f3pLRMUKmZQVgL8lMV+nKjMC/8GXT2unlISIvqBkm7njt2La/TLSxDGrmCufkK
-	 jzsz1jqsosb/GvoUU2TgV5Ts5HM1GGqMA9ssxq6m3aJru4yj3UDBF/b69g6b6UifWvRlu
-	 jn/phw/PuJlB3uPEf0VNe3mrnZD2eFsjOrfmbQSC+4AdL1+RUa1+CIywZr+XTXupad6b2
-	 I2ocj+vgrya3KOJa467H1/rt6HgWg13qK2xRN0hGPLYTRLICl0t/P0AgEvp9PdZYbyjpY
-	 jVEc/a0ym7BWC7nlYDlsmY3H8DcPS/+Rzltx5kOkKal1dZfMn/Ao+kWNKhRug2V/JPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773128;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=RYVJwsBJq+oEOfWjH/lk6x5gNB7veg2CBFH9juCpnTY=;
+	b=tYP7qcgiST93lphDtjs2dDfbf78rCw5Cxqiy3GRBugN4OupdWbcSb9foCkMX9fSeiwj3
+	 3qMKZAFpnE68CI4Q7e6RzuaU8s0zUrGqtkcGkC39uTNad3EndsoYn0njcA19wlNThkqyK
+	 uAva4MVeu7EQJ6pXaC7WYZS3H+pvvtVX4pMxdGE2SNSNr4Snaj4T8MbVc1angxPbZ0tN1
+	 X6aCkmYnCBLGlQsaQZh1itI558DnfaONXWLujM+9CZPycM6+4ZoedHAbXQDTFQ1j+KoXi
+	 N/RyJjmTY7vBrbKuOx0FAF46P47nFvKq2Bca+lNOhWDp7b4p/6YHX2Ti43aINPdJzpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=tXGDjuuw;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPqCA09Q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4474606A31D;
-	Tue,  8 Dec 2026 23:35:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4474606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FDB606A32F
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 23:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=tXGDjuuw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=Nb1GvxDavzTHu5JnMPC6U5P/NImvF4zYseiLCPpJU4k=; t=1796772947; x=1797982547; 
-	b=tXGDjuuwkgz+ScifAsLtJ24/u1eQuiONgtLpm1n6Jm9/VZh7Yy6KskSFSbEVUl8MFLtuVOL2HZe
-	N3YSEw2S6KbjiSngKBlBJSp4V0v5GFaDM8k6ufLIjJecnReVd79S/SuhTs1QB/F6vIPqgaR6q0QBi
-	o/5BpF7yJfKz9ikNuRhA2eR69szEuadpQQkP93F4NfGYyso7Fl79yv3xw/YxbGnF6HrWHLNA8hTBy
-	6Yvm9rIqqvqK24Hxg0nsR9Kudw7zLLbeZ1fMn9chKpjLEbwknp13mD4YADgvGOR1Ci/8R4hioumOR
-	P59WZGYbDp+hZAc0AfzGXNxfaWE15wtbXfEw==;
-Date: Wed, 9 Dec 2026 00:35:28 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Lee Jones <lee@kernel.org>
-Cc: Vignesh R <vigneshr@ti.com>, Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin
- Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Tony
- Lindgren <tony@atomide.com>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, Andi
- Shyti <andi.shyti@kernel.org>, Imre Deak <imre.deak@nokia.com>, Juha Yrjola
- <juha.yrjola@solidboot.com>, Syed Khasim <x0khasim@ti.com>, Nishant Menon
- <nm@ti.com>, Wolfram Sang <wsa+renesas@sang-engineering.com>, Shubhrajyoti
- D <shubhrajyoti@ti.com>, Felipe Balbi <balbi@ti.com>,
- linux-omap@vger.kernel.org, linux-i2c@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, "A. Sverdlin"
- <alexander.sverdlin@siemens.com>
-Subject: Re: [PATCH 04/10] i2c: omap: Check buf_len before buffer accesses
- in data transfer helpers
-Message-ID: <20261209003528.2cdcd7b0@kemnade.info>
-In-Reply-To: <20261207102746.GA12361@kernel.org>
-References: <20261203183214.1939736-1-lee@kernel.org>
-	<20261203183214.1939736-5-lee@kernel.org>
-	<20261206203737.7b7c0c1b@kemnade.info>
-	<20261207102746.GA12361@kernel.org>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPqCA09Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D0021F00936
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 23:38:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796773127;
+	bh=RYVJwsBJq+oEOfWjH/lk6x5gNB7veg2CBFH9juCpnTY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=gPqCA09QxMA8mcuoaYBqnQU+aKZmOPyfB7CQ3Wi1drK0quw94yVAKr4QjhTp6kERc
+	 PgwUZW2t/FOyMT67WXb/u6iWh/hotm5OgpIglV2LwW1NSW2hkdSSLRUc585f6cesh5
+	 NfmlwfiMFkml8E6kfbkx6/bXw6qWNH4LsjjQZ8wU1mhpQvHFVgxng9260yPZ6f37N4
+	 3F6NpP10zngFio5jjIkCMQx1IimFD8my8rDJ3n5rz9cGIZ5mIvg7hI6shCUy2wW9j+
+	 iP+HyA8vSQWFUDRbIgqUAavujN4r/B2PlrefXt1zEFB0xq7AJKYAMTd/bRjloZ5TVj
+	 0c4XQ80D4gCLQ==
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3974c774fso113283e87.3
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 15:38:47 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEYhGNO2x7DtDLrI+OCv6N25y3VbWCDuz+EeCDkuQwzXLKKYl/1+P4WdUWhZ30Dh2BTQ/ohjFg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHc46gxSqb0qHeE4iEVmF5Z6+rhEW8SxfCGyLfDV1VsuSKCoYXV
+	oD+OC6h5Fe3hnMt3ojOsy0SVjm1uhuGNISa5me69oGQ+vHN83mbRSRNxzr3mCukOdIiVQnJ9Rjl
+	XrEOgrmxB6U6/Cq89yLdJSu9P5PKo8lo=
+X-Received: by 2002:a05:6512:3090:b0:5c1:53bc:cb65 with SMTP id
+ 2adb3069b0e04-5c3b4c7b5f2mr182349e87.52.1796773126388; Tue, 08 Dec 2026
+ 15:38:46 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,54 +59,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261208-max1720x-fixes-v1-0-8fd6760bc8dd@ixit.cz> <20261208-max1720x-fixes-v1-1-8fd6760bc8dd@ixit.cz>
+In-Reply-To: <20261208-max1720x-fixes-v1-1-8fd6760bc8dd@ixit.cz>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 9 Dec 2026 00:38:34 +0100
+X-Gmail-Original-Message-ID: <CAD++jLm-QVcpKDnXaf0d9CeJ+k0S+S0yN4vKUtnaR07RHREFgA@mail.gmail.com>
+X-Gm-Features: Aa3M54r-ABx-O_1sazu1lxkI16tcuc1x7mmdZO6l0MinbnWqDlufbW4SmqU1g9Y
+Message-ID: <CAD++jLm-QVcpKDnXaf0d9CeJ+k0S+S0yN4vKUtnaR07RHREFgA@mail.gmail.com>
+Subject: Re: [PATCH 1/5] power: supply: core: report simple-battery
+ temperatures in 0.1 deg C
+To: david@ixit.cz
+Cc: Sebastian Reichel <sre@kernel.org>, Dimitri Fedrau <dimitri.fedrau@liebherr.com>, 
+	Dimitri Fedrau <dima.fedrau@gmail.com>, Thomas Antoine <t.antoine@uclouvain.be>, 
+	Matti Vaittinen <mazziesaccount@gmail.com>, 
+	Sebastian Reichel <sebastian.reichel@collabora.com>, linux-pm@vger.kernel.org, 
+	stable@vger.kernel.org, phone-devel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 7 Dec 2026 10:27:46 +0000
-Lee Jones <lee@kernel.org> wrote:
+On Tue, Dec 8, 2026 at 5:35=E2=80=AFPM David Heidelberg via B4 Relay
+<devnull+david.ixit.cz@kernel.org> wrote:
 
-> On Sun, 06 Dec 2026, Andreas Kemnade wrote:
-> 
-> > On Thu,  3 Dec 2026 18:31:08 +0000
-> > Lee Jones <lee@kernel.org> wrote:
-> >   
-> > > omap_i2c_receive_data() and omap_i2c_transmit_data() dereference
-> > > omap->buf without checking omap->buf_len.  On controllers with
-> > > OMAP_I2C_FLAG_16BIT_DATA_REG, any odd-length message reads or writes
-> > > one byte past msg->buf and underflows omap->buf_len; FIFO counts
-> > > exceeding omap->buf_len also overflow the message buffer.
-> > > 
-> > > Guard all omap->buf accesses and omap->buf_len decrements against a
-> > > zero remaining length, matching omap_i2c_omap1_isr().
-> > > 
-> > > Fixes: dd74548ddece ("i2c: omap: resize fifos before each message")
-> > > Closes: https://sashiko.dev/#/bug/linux-288ca65a-55c7-4651-8d27-2629e158106e
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Lee Jones <lee@kernel.org>  
-> > 
-> > I looked again, seems that 
-> > 
-> > https://lore.kernel.org/linux-i2c/20261203080245.572992-3-alexander.sverdlin@siemens.com/
-> > 
-> > also practically fixes a visible problem the problem and touches the same code.  
-> 
-> Are you saying that you'd rather I dropped this patch?
-> 
-> I have no problem doing so - I just want you to be explicit.
-> 
-I did not look at that series earlier, my main intention was just to
-raise awarenes.
+> From: David Heidelberg <david@ixit.cz>
+>
+> struct power_supply_battery_info stores the temperature limits parsed
+> from simple-battery ("alert-celsius", "ambient-celsius" and
+> "operating-range-celsius") in degrees Celsius.
+> The power supply class ABI, however, defines all POWER_SUPPLY_PROP_TEMP*
+> properties in tenths of a degree Celsius.
+>
+> The core serves these properties directly from the battery info when a
+> driver does not implement them itself (e.g. max1720x for TEMP_MAX or
+> TEMP_ALERT_MAX). The values are passed through unconverted, so with:
+>
+>   operating-range-celsius =3D <0 55>;
+>
+> userspace reads temp_max =3D 55, i.e. 5.5 =C2=B0C, instead of 550.
+>
+> Convert from 1 =C2=B0C to 0.1 =C2=B0C in power_supply_battery_info_get_pr=
+op() for
+> all six temperature properties. struct power_supply_battery_info keeps
+> using degrees Celsius, so drivers consuming the fields directly are
+> unaffected.
+>
+> Fixes: 27a2195efa8d ("power: supply: core: auto-exposure of simple-batter=
+y data")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Heidelberg <david@ixit.cz>
 
-There are some more issues found by Sashiko in that other series. Probably
-that needs more cooking than your series, but fixes more, but can
-be easily rebased.
+First I thought "it can't be true", but of course it is true :/
 
-So you should not drop your patch, so that this critical thing
-can go in more fast-track.
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-if you need to add a v2 anyways, you can add a comment like "reported after a disturbance on the bus."
-
-I cc'ed Alexander Sverdlin
-
-Regards,
-Andreas
+Yours,
+Linus Walleij
