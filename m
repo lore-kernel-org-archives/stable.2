@@ -1,47 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796748668;
-	b=1ftd+WCDehUqbGWZF1kNU0QtccUDh0ZBRbCp/R4kjrLgFYQbmif53G2B9DRW7gG/SGv0
-	 36XG8FPOBEv5yqre9rwSZG5GOkDrSBjTwZ6Bi40Hlcvc507Vzjih2mP+RE13aFeJmVSeJ
-	 tRecuaQClym8QW2rn6PanHEwCklYRPrbln1nMvDSw2N1dFOLTbfLl0cIvqMR/KXZYgSzp
-	 odDC27qI0IGs/pjgqcbTHi3VNMt6MusaUTZlh5iCwsM+LFyhogHPKM3vpPLI95SsfT59F
-	 XtI3SNT6XJodIerKrxhccpxX6+oIQEtuCyjfZdrmjotkaAnUInYXREIxhmCajqjUscA==
+	t=1796748688;
+	b=OkYPnFVINm7uV9vNnAvrwOUdm74xdq4AhGwUWGfY9J8Pjq03WvG74WrnpDIo307xUrLP
+	 FYINFfdcYl/S6HvXkdSEj7p8N41X6jHxqfFSBCIJzBPf0WauwAgg5V4VoTPEkwMzJ6hDB
+	 J9brsd5xh11/uKylpgPbhZozY5JM4bhS0k9z6F95my9zYhsQj8mAD9Zy9SJZbPKnD8FbU
+	 8IGlSBTrA9eT5gILuYl1+a7Qv7I2PFtLtMuhzEJk/7kvWvwRBLmkdGZZzpbW8PaMAf0mQ
+	 Et/E3fiz42rrpGKU3qbSAl2jTb67XuwC5jgVU0Rgo0zpJD318/KZKWWHNbn0h+O6ztg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796748668;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rs1Yf3/fm1GBKaG6y68TV/iE/pa56UAHfXwvX8gE5IE=;
-	b=tCHFDao6v1HzaEBolzAxech+rkaiz31pHnTFUzNDdUzJBx+4PlyZ5SIGeA9wQTtBrQhX
-	 wgHRPXVIvpP9lqck2ITZpiBOouXWNWhkm+YkmhWKWUv9ViCRivmusbOoBcFiU16T9EAQC
-	 IiJ8AV9hERep8U667gwplZ6LEHIOEhgWafrbaAW0cWnx5ziT1b3w3WNYYXwrH5lEX/j0j
-	 mjhdv6zUXYVtTfkNR6SI3xN26NMq7s0qhJBhoXsLo+CqHJ4nDYg69RnEfPUBzYQnBuN3d
-	 8D7ynoVuymL57UXcKvQDLZLQkw8/gkF9Ww+us63Fv8eu1Of02OhyZthXJA5rKJkzXqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748688;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=JYM+1RHRIaV+/W1qxN4GhAQfceEV8X72RNTtslQER9M=;
+	b=Ha4DCdrcWOBfx+fnPzzt8puY9DYRJBFI0EI8Efw/7FkDaXVrJgTvK3KOnWpIWulsXeg8
+	 +beDPODhhqSENGI0zVX7xlB5n2WRLfrXjFzJxyv8eJ0cE7FLDp8LyPWXVegB+QXcsH2m/
+	 wtXjCVFMydfHrRLTVW9rNMwET3G05stthA5nIcm/deJYpOMnLJFD2idXbF6o4YyxjRL5z
+	 hp0FG2j0M4x/l5GOHD/XguWqzbO5+su8SutFWSbRN549LiJpjxEHqLiXqoGc6R0je2mv5
+	 d0Bgb1qRZtnffCFB3zwlhMwTbA+UObfY5iG60r7c3ICVftzD1VIz6VqIH5eirD0bi5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bb6yRfWm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcZ1fRHS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7BE5606A31D;
-	Tue,  8 Dec 2026 16:51:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 502E4606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:51:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bb6yRfWm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 490F71F0092B;
-	Tue,  8 Dec 2026 16:51:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcZ1fRHS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A32661F00936;
+	Tue,  8 Dec 2026 16:51:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796748668;
-	bh=rs1Yf3/fm1GBKaG6y68TV/iE/pa56UAHfXwvX8gE5IE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=bb6yRfWmMoPL2vUMGYSrf7K9yMbU0ygkMrxOG9S914bq60J1cJWfq+OmfwbC3TvCN
-	 latpS8gJ2vRRyFgOnBmNrk5cbmtK8HyKrlu4/sAO66iagfqk0R+PMEazUYn7+OSkmC
-	 QocVe2PXRx9wTpq4h1mbnuUt0a4REawCIZ+98yM4pqmY1Xc5K6eFSoEOTOmgIQlbSC
-	 nG+EZNs1Lo2KP621Q4wXkCX2V5EiCzOJaXetxiXe4eDJMo9NJ77cZn4AmJ/9qoLDuD
-	 svgivC2AaKA4UL0ICrqCZDrDQJNr1K4RmgCP1qyY0LaOW/8bWfXtTbplOjb0mkBj8C
-	 NuJ8jkGHjKA5Q==
-Message-ID: <f8c7c99d-6454-43b5-bc58-95863bf9168d@kernel.org>
-Date: Tue, 8 Dec 2026 17:50:56 +0100
+	s=k20260515; t=1796748688;
+	bh=JYM+1RHRIaV+/W1qxN4GhAQfceEV8X72RNTtslQER9M=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=UcZ1fRHSU/GwfZ0ZhttRG2ppXJP9jL14l+q2iWWEli5a/7hhJA9LP1fHTMDvr5+u0
+	 pP3sFcZhLnjl0GVnPSftQZvwxiO6w9iX2g6a1LRSmHGtAzza72hgFGXnAnx3LWjwhX
+	 luoEkmaQTyyYao9dpKsqmZxsdtY8l1XbZTW39yb8dpS057Vccni2kJO+mWUcJSdL75
+	 it13CpmnuOHdPPQOR63bp6YBLcevRdFvNS5eNHLtWzdl/whbY/lBz0nNDHDXThPyfx
+	 FetnR0mtXbRgyxUfifVJ0Qz0cvT/Sgv7fgwQX5eF7RaHlEw92RH0AAiNW6jKBjRSEq
+	 xbUtZJLzwDbng==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Daniel Wade <danjwade95@gmail.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] mm/memory: mark unshare copies dirty to fix MADV_FREE data loss
+Date: Tue,  8 Dec 2026 11:51:25 -0500
+Message-ID: <20261208165109.2924034-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120737-exonerate-floral-3aae@gregkh>
+References: <2026120737-exonerate-floral-3aae@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,104 +59,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: set bit 0 of _nr_pages so that it never reads as an
- objcg
-To: Zi Yan <ziy@nvidia.com>, daejun7.park@samsung.com,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Matthew Wilcox <willy@infradead.org>, Kiryl Shutsemau <kas@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
- Harry Yoo <harry@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Suren Baghdasaryan <surenb@google.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, cgroups@vger.kernel.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261208-kpagecgroup-alloc-v1-1-8e17e17687dc@samsung.com>
- <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/8/26 04:53, Zi Yan wrote:
-> On Mon Dec 7, 2026 at 8:11 PM EST, Daejun Park via B4 Relay wrote:
->> From: Daejun Park <daejun7.park@samsung.com>
->>
->> page_cgroup_ino() can see a free page as a folio and then load its
->> memcg_data after prep_compound_page() made it a first tail page. There
->> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
->> objcg pointer. Reading /proc/kpagecgroup as root then oopses.
->> print_page_owner_memcg() can oops the same way.
->>
->> A PageTail() recheck after the load misses a folio that is freed
->> again in between. Set bit 0 (MEMCG_DATA_OBJEXTS) in _nr_pages
->> instead, so the reader gets no memcg. Make _nr_pages an unsigned long
->> to keep the bit in bit 0 of memcg_data on 64-bit big endian.
->> page_owner tests the same bit to print "Slab cache page", so also
->> check PageSlab() there.
-> 
-> Alternatively, can we limit the changes at reader side? 
+From: Daniel Wade <danjwade95@gmail.com>
 
-Yes please. I replied to v2 (that had its name changed and still does something
-similar).
+[ Upstream commit e81dfb6df941a84ec004b1eff0a5492ca919d537 ]
 
-https://lore.kernel.org/r/adc09181-d09c-4235-ad35-0d65780f4a7e@kernel.org
+wp_page_copy() only calls pte_mkdirty() for write faults, so the copy it
+makes for FAULT_FLAG_UNSHARE comes out clean. Nothing marks the folio
+dirty either and there is no swap entry.
 
-We don't want debug features to affect core-mm operations like that.
+Unshare faults come from R/O GUP pins, like process_vm_readv() on a page
+shared with a child. If the process forks after the pin is gone,
+MADV_FREE in one of them marks the folio lazyfree and reclaim frees it.
+The other process then reads zeroes.
 
+Mark the copy's PTE dirty. pte_mkdirty() also sets soft-dirty on x86, so
+take soft-dirty from the old PTE in both directions.
+
+Side effect: smaps and numa_maps count an unshare copy as Private_Dirty
+or Shared_Dirty rather than _Clean.
+
+Fixes: c89357e27f20 ("mm: support GUP-triggered unsharing of anonymous pages")
+Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
+Cc: stable@vger.kernel.org
+Signed-off-by: Daniel Wade <danjwade95@gmail.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261117100622.807-1-danjwade95@gmail.com
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Adjusted wp_page_copy() context to match mk_pte() on new_folio->page and the existing pte_uffd_wp() handling. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ mm/memory.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/mm/memory.c b/mm/memory.c
+index 35a9457042bad..6a4b6832457e2 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -3170,8 +3170,11 @@ static vm_fault_t wp_page_copy(struct vm_fault *vmf)
+ 		entry = mk_pte(&new_folio->page, vma->vm_page_prot);
+ 		entry = pte_sw_mkyoung(entry);
+ 		if (unlikely(unshare)) {
++			entry = pte_mkdirty(entry);
+ 			if (pte_soft_dirty(vmf->orig_pte))
+ 				entry = pte_mksoft_dirty(entry);
++			else
++				entry = pte_clear_soft_dirty(entry);
+ 			if (pte_uffd_wp(vmf->orig_pte))
+ 				entry = pte_mkuffd_wp(entry);
+ 		} else {
 -- 
-Cheers,
+2.53.0
 
-David
