@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796730027;
-	b=GlmyLJ64Ijl0b8uakQ5eyWFdIr460OeFtAZ+4bCXz5Lax1CzjoTeKqmBcMrWn9gWRvxp
-	 SexdYFm2D3Tq59Ar9g1u3/Mu5oCr1LGKwLzVTQ+eKZNB4nbUkMUmMC1dbaaCrUfpitRvm
-	 5MkBJbFGHCTlkawbYhYxlHQZOb23z2f2UJ2qwtIUmRvngbmptkGvpSYAf2bfsOvQjIWGS
-	 gedYYYUcZT2Fcl/mD5LeWy//NDsFIXJUwm1zxKhiDrGEpBdCYo9VxIMKPAZ8GSvcNsjSg
-	 nT0edJ4mQOW3qxA6CWrAWWvh9VYoA6FPQs81QH1ETQu08D7rhRG+gbsX976LtSW1Nug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730027;
-	h=DMARC-Filter:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=nsBkI0C/wW4Raa6tv0vFNKX87ecwv416Lo5hXwdkXF0=;
-	b=NMgRfwilevgom5XhLazXWJksTzG8YOesJUYwFpR+8u1ZmMFY+YMYOxCIyVUvKvN9XS3u
-	 xUbwIMnvzO5Q4L5FqZ42Ym2Kps1RiuVd4VSurFL5bKNwXcgEVM/Y/3Avx0szzdRzlUqWc
-	 LqhPmhZgR4VeSifNSYXoBvd7e5RsrCmQf1BHRadnb+AJ1lIXt4dlQqcviL9c9FO8dnhFc
-	 RsuqehyOr5GcLQ4qfipgQ2deG4jycKtqhQw903VJ4Mcjzhb9lgLCRdSu32tF9MbTpFcN7
-	 PAvn24XKQMitIs8kKFnxl7MGqgm3EHRAXMfDCzTA8+MgspxP6r3gpnDOt/73rnWu5Iw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crapouillou.net;
-	spf=pass smtp.mailfrom=crapouillou.net;
-	arc=none smtp.remote-ip=185.119.170.32
-Received: from aposti.net (aposti.net [185.119.170.32])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796730632;
+	b=KTmgpbPMEjfkraPjl/O2TpD0TPFjcxvMmHpbLqdqKxrgWCFBSgkD8bh5j0rhuGLZm69g
+	 mt0UEW5/Sg1gA5/3pMlsv/KQd4fMNfmiQSvnDgWKakIQuHlKI4esPys8soktakioCzTA4
+	 yk8RKODDxO7DPEGJ0W9QeXBI88s0H3EOuGWdRnQBgriFGiElM1FV7BwB152MAi0OX26Ji
+	 st9pmGRC+lMD5KtoUk1CVBoolEFjDzKVX4p8+tfzxVn53ovlqTsgbh7Jpcc0ixpPXEf43
+	 q3eHDqQe3VMeaazvI/nOV9zpCdUz2d+up2Qp6a3dedlm+Azxj5Cokb9bE4Q5gYpeQ9w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796730632;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=upikKtqIGgBrdr+hqJ5vmH52Dxj8jLxDZe8FFJjKBGI=;
+	b=SU6/U9NGtY7LhF1v/mGPBY8qns4KK6fYjc8nypdg+bqpI/DBdCUSpQYaSZJO6Vnd/g4W
+	 FMus4TBeco5Evro6bzGRqMDLGNIP1AxAiV5YXr4A298CDIf9JyTS97gTk9Pgq+CBA7+LJ
+	 nWfmKvyHjnOVEG1SJVkq1mUlG08eRHE9kqAz+5NzD3ME4HsZNM5TgA200uIIBZy+DmgWi
+	 cfWRzqI07RoNABQrTcoshQ7Ll3QnG9itCY6I8808lV6O5QXrq6qh1b0+1tur5Jy/emwJF
+	 Ujgx5Kj/nqbEzIZOdN0eTY7EGmt5f68fB+X87GoP+jQXEpW5pF+mB8H0IL+CnwCZNtg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OPFveAfV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23DE606A31D;
-	Tue,  8 Dec 2026 11:40:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C23DE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
-Message-ID: <27551aa48fc3118921d91a1ca00cf552f1b521c6.camel@crapouillou.net>
-Subject: Re: [PATCH 02/10] mtd: rawnand: ingenic: Return corrected bitflip
- count in jz4725b_correct()
-From: Paul Cercueil <paul@crapouillou.net>
-To: Lee Jones <lee@kernel.org>, Harvey Hunt <harveyhuntnexus@gmail.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, Richard Weinberger
- <richard@nod.at>, Vignesh Raghavendra	 <vigneshr@ti.com>,
- linux-mips@vger.kernel.org, linux-mtd@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Tue, 08 Dec 2026 12:40:20 +0100
-In-Reply-To: <20261207133948.3527519-3-lee@kernel.org>
-References: <20261207133948.3527519-1-lee@kernel.org>
-	 <20261207133948.3527519-3-lee@kernel.org>
-Autocrypt: addr=paul@crapouillou.net; prefer-encrypt=mutual;
- keydata=mQENBF0KhcEBCADkfmrzdTOp/gFOMQX0QwKE2WgeCJiHPWkpEuPH81/HB2dpjPZNW03ZM
- LQfECbbaEkdbN4YnPfXgcc1uBe5mwOAPV1MBlaZcEt4M67iYQwSNrP7maPS3IaQJ18ES8JJ5Uf5Uz
- FZaUawgH+oipYGW+v31cX6L3k+dGsPRM0Pyo0sQt52fsopNPZ9iag0iY7dGNuKenaEqkYNjwEgTtN
- z8dt6s3hMpHIKZFL3OhAGi88wF/21isv0zkF4J0wlf9gYUTEEY3Eulx80PTVqGIcHZzfavlWIdzhe
- +rxHTDGVwseR2Y1WjgFGQ2F+vXetAB8NEeygXee+i9nY5qt9c07m8mzjABEBAAG0JFBhdWwgQ2VyY
- 3VlaWwgPHBhdWxAY3JhcG91aWxsb3UubmV0PokBTgQTAQoAOBYhBNdHYd8OeCBwpMuVxnPua9InSr
- 1BBQJdCoXBAhsDBQsJCAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJEHPua9InSr1BgvIH/0kLyrI3V0f
- 33a6D3BJwc1grbygPVYGuC5l5eMnAI+rDmLR19E2yvibRpgUc87NmPEQPpbbtAZt8On/2WZoE5OIP
- dlId/AHNpdgAtGXo0ZX4LGeVPjxjdkbrKVHxbcdcnY+zzaFglpbVSvp76pxqgVg8PgxkAAeeJV+ET
- 4t0823Gz2HzCL/6JZhvKAEtHVulOWoBh368SYdolp1TSfORWmHzvQiCCCA+j0cMkYVGzIQzEQhX7U
- rf9N/nhU5/SGLFEi9DcBfXoGzhyQyLXflhJtKm3XGB1K/pPulbKaPcKAl6rIDWPuFpHkSbmZ9r4KF
- lBwgAhlGy6nqP7O3u7q23hRU=
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E595F606A336;
+	Tue,  8 Dec 2026 11:50:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OPFveAfV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796730631;
+	b=Nq7Y0h9mdmSdFSUx068D5jGJzPyN3U9VFafJs+sXuxD2ShC1Q7GiAzylFArZ9Twx1MLm
+	 gO46nHNId/jthagMxjYnPy1qeKnF1zBVmNgPYsruV+3zZ73A4QggfogxWPg5YGSxxYnbR
+	 p8GFmrk7+f9mttIPkKd2gr5FUH1gBtuQK1KtlKnshYmP1dpUXELtGqYylpV6IGYQQd0ek
+	 VpR0GOndKL8kUoiC6YnOdKucG6CzsDxmh8wHYrmnSP6RgchAsjSMRwXNua5tiF/y7IIwj
+	 k48EgKS0H+ctgGX05L01/Zwj+/61jkLMlxEFuZojbONBlOvRLK3NR62fdxTo0Xv2swg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796730631;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=upikKtqIGgBrdr+hqJ5vmH52Dxj8jLxDZe8FFJjKBGI=;
+	b=Uq5WXZ+kG2ndpiS+1ZS9MuKCbOAIhG7UCfZA3V90FBwTm7tVSF48IGVSEItay90Pe7g+
+	 tE084gCGAYQ6xUO/XlRl9e/9ByIbtCPDkXbFCMHi5ZI1SYsRcsdkSd0hg3cXJbGNqgG+2
+	 /81QATE0dqEjU3Ee4rDXcV3v55vlBN7GzANuD7aExFpjMfEkV/OrSIEV4OFL/FeQy2o63
+	 f62afZIJ87KJw5RB1dLsrOe8mlHzncgYmGDK6HfWGQx2tNWSjtcxkIT+FdvKeezKGKB1R
+	 jTB0KXJiDAhA696v8jMJEd0pk8g52jt5DIKYgVA/3l6N0/mZMpJl2hFPVikLrhTM0IQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 247001F0092B;
+	Tue,  8 Dec 2026 11:50:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796730631;
+	bh=upikKtqIGgBrdr+hqJ5vmH52Dxj8jLxDZe8FFJjKBGI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=OPFveAfV0SBzkiRD2wv7igFIkVWTG1LKJuubsvSPzE53gWRpWN1vANHRwaji4ytLI
+	 Bpi7phooY1ZJp58RWVGNYMWaMS8hFUeAHAt0S1dADB/IPYBm3NHKzfmX3ornilXNjb
+	 ZtBzEEbgf/uOQEPCV5Lid1/7eg+q+FaJNvmGNv61Ce5E8CBTaXub6juuVSQTSQOIWB
+	 Huaxs18hbYgo2XEmoUrzQUOCmylg26cOyx4eCmkwN5wl0nejqDKkwKsEqeKA9A9Zot
+	 zU+oR9PG0nMnb/QBYSOdYjEsLVg8tOWozOFjRHCU6SLn9N50lMaV9ZZoPSRtYDC2Zh
+	 E7OV3CczHANjg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9FCF7512E3;
+	Tue,  8 Dec 2026 11:50:30 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Tue, 08 Dec 2026 12:50:28 +0100
+Subject: [PATCH 1/2] arm64: dts: qcom: sdm845-google: Fix battery minimum
+ design voltage
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,50 +83,116 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-sdm845-battery-min-voltage-fixes-v1-1-5146981795fd@ixit.cz>
+References: <20261208-sdm845-battery-min-voltage-fixes-v1-0-5146981795fd@ixit.cz>
+In-Reply-To: <20261208-sdm845-battery-min-voltage-fixes-v1-0-5146981795fd@ixit.cz>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Joel Selvaraj <foss@joelselvaraj.com>, 
+ Vinod Koul <vkoul@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, 
+ Amit Pundir <amit.pundir@linaro.org>, 
+ Casey Connolly <casey.connolly@linaro.org>, 
+ Casey Tunturi <casey@samaritansolutions.net>, 
+ Alexander Martinz <amartinz@shiftphones.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ phone-devel@vger.kernel.org, stable@vger.kernel.org, 
+ David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2341; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=hdDFO5j7B1y6rg/r4OyOV0gMXwcfz+eVizpB+yWs/Gw=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrF+8EErDU1Tmj8Hq0nOb88RBnta584ltLrOaWy
+ TPBEkEgKHaJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxfvBAAKCRBgAj/E00kg
+ cshqD/98T+cJyzh0yXxOI6MDsGjWqieJPzP/Y04ZPVLluWE/FGs7kShMZyiTbJsgVMixmY17DY5
+ gZee+qXIth+BBBarMnxoyRbXBB2Tjhen8JX+mvyGa2yg22LOGPhU2noKhXLRDEY73OIej9G4bUk
+ YQj5mEqqutSU1rys0QBkbnESwOo511YdnupZ3ij62QEmyCMjpf5/aAGdOIw3p+YZ0Hw4w6smvyk
+ 6SvDL9VHp3UsSgvIFlxd/6WfK3mn2HclhG21UkLIXBhPOEduQYUZlOMghDgVBPDMpi8s6bKKwFn
+ CakND4Zph6cYdCRP5rvwPkAi3t2KGJRI46IXSkQ0qx68HRDxEnbnVwmDkJWHBIiQc2S0ZpAITxu
+ 2RdrS/+ucQu3adoRK50YNFz4yaTpFpFqbrlBoYnb6YDzMyLGD7rMqxM8dBiTc4Z+/K4lc8rRbM2
+ cABecCpK1xVfYmL05g+lt6ABtAVHkNF4O0kcFnFnal3sCU2psn40zT0EQLqQDTUi+89j2wK+2o1
+ mKIbM2UbHE/P2MxVbU4sX31tbDLu9P5kkqgZ2ETMohFp+yiPu4sowTfl+iyoSb8hvAuLUhxGC5D
+ Qo1d/k52nTI4In0/umRG504jAt1YKo48SE5MDhX7ZPLc3sRPwXCz5qtRAun5qvgF1rPq2UB8hKh
+ 6LESTpGVBjxfyaQ==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-Hi Lee,
+From: David Heidelberg <david@ixit.cz>
 
-Le lundi 07 d=C3=A9cembre 2026 =C3=A0 13:38 +0000, Lee Jones a =C3=A9crit=
-=C2=A0:
-> After correcting bitflips in jz4725b_correct(), ret still holds the 0
-> returned by jz4725b_bch_wait_complete(), so the function always
-> returns
-> 0 instead of the number of corrected bitflips.=C2=A0 This prevents the MT=
-D
-> core and UBI from tracking corrected bitflips and scrubbing degrading
-> blocks.
->=20
-> Assign ret =3D errors after completing the correction loop, matching
-> jz4780_correct().
->=20
-> Fixes: 3e6ac2ad90b3 ("mtd: rawnand: ingenic: Add support for the
-> JZ4725B")
-> Closes:
-> https://sashiko.dev/#/bug/linux-5dc2808f-fde8-49c6-bb9d-c4a5661ec11e
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+The Google Pixel 3 (blueline) and Pixel 3 XL (crosshatch) downstream
+battery definitions configure the PMI8998 fuel gauge cutoff voltage to
+3.3 V (qcom,fg-cutoff-voltage = <3300>). Setting
+voltage-min-design-microvolt to 3.6 V causes fuel gauge drivers that
+program cutoff thresholds from simple-battery to prematurely report 0%
+capacity and trigger low-battery shutdown well before the cell is
+drained.
 
-Reviewed-by: Paul Cercueil <paul@crapouillou.net>
+Update voltage-min-design-microvolt to 3300000 uV on both boards same as
+vendor does. Vendor critical empty voltage is 2.6 V, so we're very safe
+here.
 
-Cheers,
--Paul
+Fixes: a678adbf2d22 ("arm64: dts: qcom: Add support for Pixel 3 and Pixel 3 XL")
+Cc: stable@vger.kernel.org
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+ arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts   | 2 +-
+ arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-> ---
-> =C2=A0drivers/mtd/nand/raw/ingenic/jz4725b_bch.c | 2 ++
-> =C2=A01 file changed, 2 insertions(+)
->=20
-> diff --git a/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
-> b/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
-> index 7e0e4c9c43b0..d8a1305426e2 100644
-> --- a/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
-> +++ b/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
-> @@ -266,6 +266,8 @@ static int jz4725b_correct(struct ingenic_ecc
-> *bch,
-> =C2=A0=09=09buf[(bit >> 3)] ^=3D BIT(bit & 0x7);
-> =C2=A0=09}
-> =C2=A0
-> +=09ret =3D errors;
-> +
-> =C2=A0out:
-> =C2=A0=09jz4725b_bch_disable(bch);
-> =C2=A0=09mutex_unlock(&bch->lock);
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts b/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+index a000c75494f1c..9e811a4226905 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
++++ b/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+@@ -6,17 +6,17 @@
+ 
+ / {
+ 	model = "Google Pixel 3";
+ 	compatible = "google,blueline", "qcom,sdm845";
+ };
+ 
+ &battery {
+ 	charge-full-design-microamp-hours = <2970000>;
+-	voltage-min-design-microvolt = <3600000>;
++	voltage-min-design-microvolt = <3300000>;
+ 	voltage-max-design-microvolt = <4400000>;
+ };
+ 
+ &framebuffer0 {
+ 	width = <1080>;
+ 	height = <2160>;
+ 	stride = <(1080 * 4)>;
+ };
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts b/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
+index 2a81ca1d00b1b..5a18290c7787e 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
++++ b/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
+@@ -6,17 +6,17 @@
+ 
+ / {
+ 	model = "Google Pixel 3 XL";
+ 	compatible = "google,crosshatch", "qcom,sdm845";
+ };
+ 
+ &battery {
+ 	charge-full-design-microamp-hours = <3480000>;
+-	voltage-min-design-microvolt = <3600000>;
++	voltage-min-design-microvolt = <3300000>;
+ 	voltage-max-design-microvolt = <4400000>;
+ };
+ 
+ &dispcc {
+ 	/* Disable for now so simple-framebuffer continues working */
+ 	status = "disabled";
+ };
+ 
+
+-- 
+2.55.0
+
+
