@@ -1,60 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743127;
-	b=fOHCIsHXxD5GjHw8T/JSUPHFSUpKl5VqM1PjngXV5BYlXj/O1rDwLjnfiij1CzOywR1A
-	 WiYXrvVeEqiAX6DUFzVlyC2xRidXJMuYJDm2daqf4BPoHPOw8t6dHEjZcW1Ls61emeL34
-	 nzf49zmKhRAiUlHZRGsPSGJNSEfguEWzKNzRUcPDfManlZu7ckySMJFAQM/1Mh670rQ0F
-	 K6wTmWnqK/nd+qkQvsaCtnhro0VxG5TOQ4bonOreDiBV8IfwBvU+SBxG8jhwj5XomsppV
-	 mFdxaoOEKxmomfH3viooSsYVCc1BjUGSf3hyzzjhgrxgPpyIOkiLyrkk7BMet+ioIBA==
+	t=1796743235;
+	b=orTuoIA2btuK7m0pK/eW2Fyrla3pf9nJiWuWtwYpsiYX55+ZfXSWrt1NWkOqHJ3f4TEf
+	 EXMLX1OXhaLW9h7Lk7cQ1nzPnHQlXQ/H5PQwk5y6JFeb6QJp5FoakMgczhkEHhEdAF8JG
+	 mrRohu1pKV0CU9MyIpu76Btm4Ln5P8iBXrbL+/0DIfVF4wG1GzVBlNsm48UuBVScevZ+R
+	 WREHI93oHyFd9x38NzNHimzkIHJWfNAbriHnVZVW+2Wk8cUP90PGUT62RbR+lrdIpKwQ0
+	 SZHJIY5PdpbKj4rvbbesTwLHqmpYx9ce8vKZ+Cqz3D15MvW9h9uIcN/YUpiXYfVrqWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743127;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vu64disdCwFhp6pCYm2T0A6AJ+DX/7IPxBlHfe8Xg88=;
-	b=2Ujcvy7NWq3nzM0e2vwdNtBEz3gydf9ky/TqQxODDbc0QdSq8KOzEJxx//xlB0qKBxfO
-	 D9qmt5waUPclP6Xu6iHcK5He5tzuNAbLExt57Z1xllUEbyoT/zJoH21AXY+tE7if2nGuA
-	 4/WhW41geJDQH7NJeqHbjYq7m+SGFCXkXmCICK5cf4cFNa6h+qpSrI+0Vz6K7zd1Y7Of3
-	 zU9TxCx9+RfrmN3bd9Ex1doJTZGKFlSHf/tICuLB6yJUPcCz/EgHNKnqGY8iGdorlbi2U
-	 aOW4M70ZdhtGGkdjbKta6crpQ8IWZOqhUL0aCLmXhlIYmvXu6c7SXrFqmfy135Izsnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743235;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=IuDIiwFzyDuTj4kH/NYJnbMVnIVegfMH3qht2qdXCU4=;
+	b=HUfF2AJYO8tZSUmsL44Ol5Z3M+UB/yTgTpVlPx24HGaiolqjIwGAiAgOTI+3G7inj6VH
+	 ATUH8jIz/zAYG+ZGo8W/QuWwvVc1cCC4JuTjiwqTOiCqkp307KniulwFFnsUDPXLEm9Pv
+	 o02ehi4kgGxagk/M+Xw2oHpnJyy7w+kXWbSYROU0zB63IuXAOKnRxygr/lLBIyi2Vy2nP
+	 D59MuGzO4OpNmLfZI6AONykUInmadaiiZd8jHyo2aCyvPg5WdK6qel0QbY8cnRDDE8REM
+	 Vl3X+W7FXg3tlWcewShpgvdGuoK2L/OXn7ypwLqF/3yRUGmJak1oVpL5L/hwQHdnlDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewZfWcJf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=AfJikDkc;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VkTZZ2qO;
+	arc=none smtp.remote-ip=202.12.124.149
+Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED45B606A31D;
-	Tue,  8 Dec 2026 15:18:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12773606A330
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:20:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12773606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewZfWcJf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E1B61F00936;
-	Tue,  8 Dec 2026 15:18:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743126;
-	bh=vu64disdCwFhp6pCYm2T0A6AJ+DX/7IPxBlHfe8Xg88=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ewZfWcJfjhAN0rPShd7VfAlx+AVXzTdgjb5oC1sY0+vIrgLBKvWNnN8GBx65RrJya
-	 +xw+pcACOalwntglqP1oRvtNAp9+uv/e5CEowlN4IyiD+78T+/VTC87wXQRXp5yDqi
-	 aawt0zD657NhAFefYnWJCO9udQoNmxj2z4p+dspVj27TbtqF72Mlkktp7EkrxOaWxD
-	 nRlt2DuaO8KUkWl+KRfTJF/DXryAIBUEQCLZQHCYE2RDvUa5fv/dNxqyl0/sNim5n2
-	 AeXw5pHkzS/8VFe17jtDC9O8sj1FlGOcZjuLYevNbXy6w7+4m6+GmPl1Y2M1D4S2yh
-	 T4HuuBbNtcL1g==
-Date: Tue, 8 Dec 2026 15:18:44 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, Dev Jain <dev.jain@arm.com>, 
-	Rik van Riel <riel@surriel.com>, Qi Wu <shijing.wuqi@linux.alibaba.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
-	Mel Gorman <mgorman@techsingularity.net>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Mike Rapoport <rppt@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, stable@vger.kernel.org
-Subject: Re: [PATCH 1/4] mm: page_alloc: do not capture HIGHATOMIC pages
-Message-ID: <axgfMFkcD_Hmi6lk@thinkstation>
-References: <20261207182441.2810512-1-kas@kernel.org>
- <20261207182441.2810512-2-kas@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=AfJikDkc;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VkTZZ2qO
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.stl.internal (Postfix) with ESMTP id 75FD01D0012B
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 10:20:33 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Tue, 08 Dec 2026 10:20:33 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1796743232; x=
+	1796829632; bh=IuDIiwFzyDuTj4kH/NYJnbMVnIVegfMH3qht2qdXCU4=; b=A
+	fJikDkcQVnvRUwC04vska0DOA6wvcbLTf9Ezz24JR3MB+PZJKpFhnmb7rsSr94Al
+	TA4AKGFj1EnOxPbcRd12LxNYIb1SkirEntgrhitHWDTMcxAgZmfccpGgdPbJrEcf
+	mlckDqGw/6gGd7NgyP7l4aAj1JPRATMbhpf2w927Wm5mGoJNfM5vSNtuty0e3j9y
+	Ylznlp3G/UgGFn64UDKl87aByFOCF3bXOzLZ5Uwmkyhti2glC9RWL7UOnkiK8FxG
+	gvEXztvZM5Q0+/a9cdd97JD6KuJKLnVh25/2Ilz502zXmKFh8b6rNPhjPaQhtOjP
+	9+fyYG4Exrcem133ijPKw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1796743232; x=1796829632; bh=I
+	uDIiwFzyDuTj4kH/NYJnbMVnIVegfMH3qht2qdXCU4=; b=VkTZZ2qOCrvQgYcGu
+	noWTl8m72FGv9/UnPyF2fP2UH4wWfwEz+4ssyhAKOvx26NwZdPRSQ9yiUV7irGJt
+	wFgk5Y6ORHV5Y51IibT86W761pMlujMUVrE3jKAnqpcjrBZjNDTg4uCGVfp9zzkX
+	2v9S+4WB+spsp6QjmhNhtxATXLSXUDExRDHy0pmUaJcFeKwSWNYgTIlJG6CHw5dv
+	Ouv99GC72TbItZXT9JPOnI9mvWn8tbu2C1DcuuHtzQt/UwTWFrXIeLbv1MvRDjub
+	3ws80glcN44/wggzS1X54Lv3dRtX+QsBZmdol39s7GJeb41G2eR97h7MqZ6AgOBm
+	LDAMQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796743232; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:Gl+GxUZ1Jx99UwbFIFEU5tqVzyGBf4yVOUu9RW4JnnYRajs
+	1efqsJFEtW1dn8n7Lk2NOfcd7WdgkvRE+Yw3kII0zJ8+MK30Q8hL3UhwTbe7LYxB
+	8XU35bYEDIc0oT8/7StrroOvkLvkUxYauk4H+pO9wayEcQXE+6Uvwg+TXHKUWtto
+	CuCX0lI5fy7p1GGk3/LN8RJmaWslglRAdJLtdqdd2DXqTNHlp9QrYOwSboS78JEB
+	wZfdw0kIjID4RGvkudL5etWiyZ2+wzXEjoJVqaN1NpzbrtUzxNu3G6XHUwjAezXU
+	RQ2geEYxJgOazs2R71z9dChdJcOzcREHMin1Ypw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:vYIxP0Ucms31EcmquuHPLwb5YwwvIakW1HFZaHjQaSw=:IuDIiwFzyDuTj4kH/NYJnbMVnIVegfMH3qht2qdXCU4=;
+X-ME-Sender: <xms:PyAYa1qAhHowTXTJsUqZ_ATd27E8XyI80YiwTuQL_QpHVH81wQtk2Q>
+    <xme:PyAYa8k3QKKw_XuOIhno-19oC9hTJL_IPFWcQSc3N6aL4vxm6FDVTp5uGMDJSsGHW
+    2gsikiikuNZZGxrpFPvSXVOqcp9KeMhK7mXUJksE-SA_IS8bi3WWGxc>
+X-ME-Received: <xmr:PyAYa2eGQgSlw6e9GXfcX2wdjh8py6NXOy5fOcyH0jzpz1g3L237beq6Jd9VHNXh>
+X-ME-Proxy-Cause: dmFkZTFiE/zP9nz7RrA0dbiUH59tA5hix8df9C8BxTd4G3PEJ2qqds0oZbOx2efF+UAIGZ
+    FENnlMjkkcpKItQeAF0bxnLuBRVGZb8EIdA1LBmPhB789RFVSxPOJUiRGqljoK2ZsqrB/Y
+    00bbkxGzA8OrTQW+t6ryd+S3OBR8KOlLPVn65jGbOPWbnU2+avbUDnADEF+SaMsJOuZyjm
+    pNQunBN5E9RwwtlUmOZoIb0ESl6JYBs6FtAFtzUqXkWSH3K9fWRXt/Ab+ZSkHPB2lL+im9
+    CDEgxicmZLRGiypmS8WJ6SNVrUhYgUeZtzyeD6kVMF4zi2gZALhgOZu8CbCIujryUIfQga
+    b+QNK8O0ZIR+EX3ECPxDosFza75loPNS2iuzQ+Vc3RvHMLdyyFILFG9MJtPccbgz5f9jiW
+    l6nJ+35rdxvQUBrNJeAvPHzN3YDyAOpHt26CSIxjEv5STHS4HyXKt1CbeT+KBLlo4jQq0d
+    EyAJ6UOFgT6driGVSqidiYvn1azfSZziamrK1avclEW1177za+AURRW84nPvPvQTttQ3oW
+    CfiSoyNX9xNTFiYQayqW8aH097jHcgntkyZd+jXl31HDp9ZTTXzPxM+Ug9BO+YlKMN+CZq
+    havbI6wr/Qe62TIpV6gmIFWw68Wz2HlKHTm2FjP1D4Pl5Mb0r/yJ1ETPjYTg
+X-ME-Proxy: <xmx:PyAYawp6qd8GBXiM_cSEya2pquiVd-6DUP_FsQYLttprCLk8U0LG_A>
+    <xmx:PyAYa4PuDHWpYvqkSLkJCw-QYcVjnGER0i6iH0UdOxV0MmRkx5X9jQ>
+    <xmx:PyAYa7gmW2fW8JPGvI8oSATyKxhkqi0ukQbjIazJNQS11WfkpXBaDg>
+    <xmx:PyAYazsF35u7kITtXIl5l04o_AuVFyDQsIZiTPMb-pVoGXPNZUHsEg>
+    <xmx:QCAYa5zAaqBwBAibzyuT5sNi64T-h0rUXq3sARaEv4fu0kwtiu0dw-eZ>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 10:20:30 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	Gael Blivet <gael.blivet@gmail.com>,
+	linux-cifs@vger.kernel.org,
+	stable@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>
+Subject: Re: [PATCH v4] ksmbd: delete only the stream whose handle has delete-on-close
+Date: Tue,  8 Dec 2026 09:20:22 -0600
+Message-ID: <20261208152022.17338-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207234003.5659-1-mike.michalo@gmail.com>
+References: <20261207170958.3058447-1-icb@fastmail.org> <20261207234003.5659-1-mike.michalo@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,46 +131,29 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207182441.2810512-2-kas@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 10:24:36AM -0800, Kiryl Shutsemau (Meta) wrote:
-> From: Qi Wu <shijing.wuqi@linux.alibaba.com>
-> 
-> compaction_capture() filters CMA and isolated pages but not
-> MIGRATE_HIGHATOMIC. A captured page bypasses the buddy freelists, so it
-> escapes the ALLOC_HIGHATOMIC check in rmqueue_buddy() and the
-> nr_free_highatomic watermark accounting: a plain blocking allocation
-> can consume a page reserved for atomic allocations. HIGHATOMIC pages
-> reach the hook through PCP drains, which re-read the pageblock type
-> before calling __free_one_page().
-> 
-> The gap has existed since capture was introduced; commit 7e8756d7ad22
-> ("mm: page_alloc: fix non-movable reclaim storm in defrag_mode")
-> widened it by sending non-movable order-0 allocations through direct
-> compaction when defrag_mode is enabled.
-> 
-> Refuse HIGHATOMIC pages like CMA. The page then enters the freelists
-> and the allocation falls back to get_page_from_freelist(), where the
-> reserve checks apply.
-> 
-> Found and drafted with AI assistance (Qoder). Reproduced on 7.3.7 with
-> defrag_mode: order-0 GFP_KERNEL allocations in direct compaction captured
-> 18 HIGHATOMIC pages, freed from a hardirq timer, in 300 seconds. None are
-> captured with HIGHATOMIC refused.
-> 
-> Fixes: 5e1f0f098b46 ("mm, compaction: capture a page under direct compaction")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Dev Jain <dev.jain@arm.com>
-> Signed-off-by: Qi Wu <shijing.wuqi@linux.alibaba.com>
-> [kas: replace "build-tested only" with Qi's reproduction]
-> Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-> ---
+On Tue, Dec 08, 2026 at 12:40:03AM +0100, Michail Andreas Michalopoulos wrote:
+> Tested-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
 
-Looks good to me,
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Thank you for testing it.
 
--- 
-Cheers,
-Harry / Hyeonggon
+> I can send a fix on top of v4 that does the rename under
+> m_stream_lock, or you can fold it into your series if you prefer.
+> Let me know which works better.
+
+I'll leave this decision to Namjae. The rename bug is older than this
+patch, so any fix should have its own Fixes tag. I will review it when
+it is on the list.
+
+> A minor point on v4: ksmbd_vfs_may_remove_stream() follows
+> xattr_permission() and may_write_xattr(), but not
+> security_inode_removexattr(). An LSM that denies the removal still
+> fails only at close. That may be fine to leave as is.
+
+I'd argue for leaving it as is. security_inode_removexattr() is not
+exported, so ksmbd cannot call it when it is built as a module.
+Such a removal fails at close with and without the patch.
+
+Thanks,
+Ian
