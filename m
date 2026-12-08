@@ -1,49 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741763;
-	b=KbYDWNVaCPVBXm8C8MCUSvUHmbT8Gge1gP5/leAjryKCIDSwxVhJHl5RmWbYJg2GvNWT
-	 QT8Q3r8FomV2vsiyp0XVXytb1lz0jqQaVaHjSRprovUKwWyAKIl3LaS4tPaOyCpe3uhFw
-	 ZrzU3L38CmBfB1e1dqICe/6j0gtVHRunYMHdGaxzrYVw26hgY0xdus9o9kshxHSG8WcQH
-	 Qv36ZgNz0t78EwQaMt7wM2eh1YObC5b38M3pajysa1h9EyQ9pqY9hvCCXf4ea3laHEo0b
-	 7mL0bZnvHTa3AXtG5bYC4fJwqRo1j+Fn2R/lSGMWZ1b8sAGSvXOt9ZE307auHwJ7oOQ==
+	t=1796741764;
+	b=dg6kI9fikO+rqC8hOeoOJE5a7VC9I5ysb3v6uE2nFKIaQmuZ2+EccTMF+scwctQh9u/X
+	 ppPhWRaquuwZd56oLHZ40il16MAbu5LJbHI6FLb0Lcd1XZS2NT2ZNHBVwJK+vK+nu/ozn
+	 WfNcNkLHiEU2Xz8kFjvUSqWy5lI2jpWxGAAwzBql0tzookdYJttGRiSiJXa0rAZkvzmvk
+	 IUKs1//mlkieU8PKCZqXjXVWzSF871viJJhQkg+SHOxd1rgerecQ1k7rmKV8XAP92tHDR
+	 srugW4Wf4xGTsCpsx9OW0hcu+7iP0Wv9ab+qIlU7x/fch3tkdrrKB75pyrM8syzlYKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741763;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=aQWdStBx7+5kw3bys6YGHH0KiNdLtjF14BQiYcLDgog=;
-	b=35zotzkyfn9Hj0kAQNet6oXk6pTs+iaDYHWw88lNdAgq9eGhT8Rc/PgqolJhWLbyeYXD
-	 f/3ODvrfGSVqYCFKd/Z22inat8/7KqyR8pI+TPnQFykRLv5FEoSPjcraimMoUOUn+zU8Y
-	 +uc7Ur6tZPRfleSo8YC25w64iU6pSKrTsSOASCzoxqqjg5oJrEgZdzffMURbC7KA9TUKA
-	 k9YAmesgI7IRFU0gxfXSDA1THM/wYGHZ3cgBVmenwDSNu6zANA2a/1uPkIoFHjaD7u0dC
-	 ODKJfiM93rTYsoo0jH5CxAZ+uDMJf5bTYNM5+1X2SfD7ghkDxxIFXkmZUOtjwObgcqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741764;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=U8aYzGvtr7VjnATznqH9sHA8Uhy28Apqjbvwp4iwOjI=;
+	b=y10gup4ZKupslrH8et2DG1nIank03An0Ylq01BJZDSHEcHpTgWn6qLl6T0dco3fDMP2E
+	 m2xM78b6T2iaxO7YmNgp49uKk7wWyPRSVtH4OFrxS4X0qdWQ9wfMGTxPOX6e9SfBKgZeb
+	 UIvHXc3rLi4HpXg+DMIVhmvizuRO2hN/dD5YMorbnIYR4pGtmoOMQdzfMmQnOqI6/2xuy
+	 Es2FFIwIyWFbOTJqUHcwO7WJsMQy2q2gMDO9w5pstjUbm169qBYaAtOII7ZBuesuXVyFp
+	 jIpxY8RZ2KeP+rok/FzCa4FQBwKVXUGHBuLbhpxNULJNUTsusgCfYfojJUlxk5lr30A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uhyxu9wc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Axg342fH;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C3E606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDD13606A681;
 	Tue,  8 Dec 2026 14:56:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDD13606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uhyxu9wc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B36F1F0092B;
-	Tue,  8 Dec 2026 14:55:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741763;
-	bh=aQWdStBx7+5kw3bys6YGHH0KiNdLtjF14BQiYcLDgog=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Uhyxu9wcfq+yLDTCJWXhfneIW6X2ryMgoH2HlT8DEqcAfTEcBc8CtgFtiCLTjVqOT
-	 KS14ZZ6Nn1Thr2/D0hG+zbmeIlPGqcYGlPipdymF+LpHB0b6doaLLX1UCADybA9bbv
-	 p9GyQNaB6TkxDCmW9RH9epGs7j1GQXR+ALZBEBy5p5fMsqIhoEQNOJx6ivVEoNGs16
-	 G4XlDKYENBB3m+1pdSJAK1nO49yGADw+HN8cjrTGYL3gyuPEs6f50BKDc2PFZ1WkSV
-	 iyVeZNwHZR5Hd2gYdBjQYthF+hlsEAObmaVX94TZVY0+f1UnsJ8ljrSr6MqJLWr6Xu
-	 gMoKSBTbEnhqA==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:50:15 +0100
-Subject: [PATCH v3 23/33] mm/rmap: don't fail unmapping hugetlb folios from
- private VMAs
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Axg342fH
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CUFvU996656;
+	Tue, 8 Dec 2026 14:55:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=U8aYzGvtr7VjnATznqH9sHA8Uhy28A
+	pqjbvwp4iwOjI=; b=Axg342fHeJQiFw7VaGyT82MNUx0gChWfLy2hRhNJlzL4r/
+	hfKuWAn8EfqAsa6HmrHSc7KsLEe9Rcegqjwt6Cwhb3SEsWatve6rFIOpCiyc/QxA
+	LzQc+eXNH/PNXV1mFhq3vUFTGcsXSbyD3C0tpnEAePbmXMIIP4XkpGrV8vj0l0Dw
+	bMIs4qoHg8FpgUBvSnLF6jMtyA0zCp9qyZ835Hxrz2bDd91Fi4GsbuAX1FXxpbIw
+	wTjOW+9LoBgMS6kRNYfd9jaGH8ORe+T6jMIQ9cidViwXLV5Ka8bF/gaUtwyMXyZj
+	C5LN/KV9LLhxdctO7zWRBSstILoU8SmHwavkdGag==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca436pne-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 14:55:14 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8EnRFP1512429;
+	Tue, 8 Dec 2026 14:55:13 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee2817k2-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 14:55:13 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8EtC7F3736204
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 14:55:12 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8931D5805F;
+	Tue,  8 Dec 2026 14:55:12 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 98B9C5805C;
+	Tue,  8 Dec 2026 14:55:06 +0000 (GMT)
+Received: from osiris (unknown [9.68.29.29])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Tue,  8 Dec 2026 14:55:06 +0000 (GMT)
+Date: Tue, 8 Dec 2026 15:54:53 +0100
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: Marc Zyngier <maz@kernel.org>
+Cc: Dan Carpenter <dan@pereq.eu>, Oliver Upton <oupton@kernel.org>,
+        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Marcelo Tosatti <mtosatti@redhat.com>,
+        Rusty Russell <rusty@rustcorp.com.au>,
+        James Morse <james.morse@arm.com>, Eric Auger <eric.auger@redhat.com>,
+        Sebastian Ott <sebott@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+        Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
+        Karthik Bhargavan <karthik@pereq.eu>,
+        =?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
+        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4 3/9] KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1
+ when resetting a vcpu
+Message-ID: <20261208145453.298949-A-seiden@linux.ibm.com>
+References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
+ <20261204-double_exception_v4-v4-3-523921511673@pereq.eu>
+ <86mrqiwryq.wl-maz@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,123 +107,113 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-23-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
- Jinmeng Zhou <jinmengzhou22@gmail.com>, 
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
- Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andy Whitcroft <apw@canonical.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- stable@vger.kernel.org, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2432; i=david@kernel.org;
- h=from:subject:message-id; bh=9eSd0C80Yu3DjcM2WjwI4j8qizvppPmmlQfa1aN4gFk=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCUTj5zLjTec+uqlg+mj++vW8q1xL5uoHLax98vMQ
- 7W2W7dO6yhlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAigZkMfwWWC97XWvdH0qqv
- 7/7fUwyrL+aJS2bFqn7Oji//phoS9I/hv4/1Da7ps0+JKV+UvmjhcYmhylCos+3H5g8fssIlQnw
- b+QA=
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <86mrqiwryq.wl-maz@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1MCBTYWx0ZWRfX6wXVYoyYD2Zu
+ 2rY1nUNGTo6nlvgqqJ7Io6fCNCXYKw0eQ/r0OlW8/SkpzcNYBOKsrjut0+Kip9nsoNRd5dlIFjb
+ ZyEsGG3KkHIklEtNQJ+I5GQMy8xvHapVGH4g1NP3pUr7wNPHbIZBP7k5Eezo5e+L1Ng4Bc4Ow0Z
+ T7+bjT0cJ/qgRWYQ1nJpBQe0OlzFUK5d6kFaIgYu/QnXwOE25ePJmipICbUddF5ZSIBgrtE3Sxg
+ ndzGQWBTDJ5lTTO3NUxn6hcwottvY2n0iwHNBkMmvQ69G9e+k+vqDnDfUSEFrTFU9yc5uEfXL9N
+ Y74V7EQfRlA27IwVifeHE+Y+Ywp6A9EGguXqZvgH9vD2fnw+UnAeXthjApGaxiX+vUswm5gZAPv
+ Pf6F1ywUvGTRXgt1P2EcTKO6t7nGbNRhHlSi9996D9WLMahnjFTToCiZfG9L6pPTMwL0l3U4oHZ
+ GW7Y5cqDHUuh4JPmG9w==
+X-Proofpoint-GUID: Z8sdqLkGECtW40m0gSTvlVV5tuaEsHX4
+X-Proofpoint-ORIG-GUID: uNnZpdR5mZ1bWaQYmBMp1zwuC7iDkGeG
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b181a52 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=9T-HPDOZAAAA:8 a=wM18ePvb0p9YPsoSFzIA:9 a=CjuIK1q_8ugA:10
+ a=PONNgiUjRR_v8ZwuZ4b9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1MCBTYWx0ZWRfXzcmU1D7vNICP
+ 74IhwiwmufmsB3OcgCNqgb1mpDRpkar7zrueWDH88ZP14CXIpw1eybb0VRKMD1vq+z9RSOEvlrr
+ KNpmwXQCmyKzimXRCPiLwEm6S/Q0E58=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080050
 
-Before unmapping a hugetlb page cache folio, try_to_migrate_one() and
-try_to_unmap_poisoned_hugetlb_one() try to unshare the PMD table, which
-requires the hugetlb VMA lock in write mode.
+On Sun, Dec 06, 2026 at 11:47:57AM +0000, Marc Zyngier wrote:
+> On Fri, 04 Dec 2026 08:48:07 +0000,
+> Dan Carpenter <dan@pereq.eu> wrote:
+> > 
+> > Resetting a vcpu keeps the old values of SP_EL1, ELR_EL1 and SPSR_EL1.
+> > Commit e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
+> > changed the reset to only clear the general purpose registers, SP, PC
+> > and PSTATE, and later commits moved these three registers to the system
+> > register array without a reset value.  Commit 85d703746154 ("KVM: arm64:
+> > Fully zero the vcpu state on reset") fixed the FP registers and the
+> > 32-bit SPSRs the same commit missed, but not these three.
+> > 
+> > The impact is that the guest that boots next can read the previous
+> > kernel's stack pointer and exception return address.  KVM_GET_ONE_REG
+> > also returns the old values to userspace, and a rebooted VM doesn't
+> > start in the same state as a new one.
+> > 
+> > Zero them in kvm_reset_vcpu_core(), which pkvm_reset_vcpu() also uses
+> > when a protected vcpu is turned on with PSCI CPU_ON.
+> > 
+> > Fixes: e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
+> > Fixes: 9d4ec80be2eb ("KVM: arm64: Handle PSCI calls for protected VMs at EL2")
+> > Cc: stable@vger.kernel.org
+> > Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
+> > Signed-off-by: Dan Carpenter <dan@pereq.eu>
+> > ---
+> > v4: Drop the "NULL on s390" comment (Steffen Eiden)
+> > v3: Suzuki K Poulose pointed out this should be done in
+> >     kvm_reset_vcpu_core() instead of kvm_reset_vcpu().
+> > v2: new patch
+> > ---
+> >  arch/arm64/include/asm/kvm_emulate.h | 7 +++++++
+> >  1 file changed, 7 insertions(+)
+> > 
+> > diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
+> > index 2d7c82cfb8a4..b66689818515 100644
+> > --- a/arch/arm64/include/asm/kvm_emulate.h
+> > +++ b/arch/arm64/include/asm/kvm_emulate.h
+> > @@ -777,6 +777,8 @@ static inline void kvm_reset_fpsimd(struct kvm_vcpu *vcpu)
+> >  /* Reset a vcpu's core registers. */
+> >  static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
+> >  {
+> > +	u64 *elr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, ELR_EL1);
+> > +	u64 *spsr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, SPSR_EL1);
+> >  	u32 pstate;
+> >  
+> >  	if (vcpu_el1_is_32bit(vcpu))
+> > @@ -790,6 +792,11 @@ static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
+> >  	memset(vcpu_gp_regs(vcpu), 0, sizeof(vcpu_gp_regs(vcpu)));
+> >  	*vcpu_pc(vcpu) = 0;
+> >  	*vcpu_sp_el0(vcpu) = 0;
+> > +	*vcpu_sp_el1(vcpu) = 0;
+> > +	if (elr_el1)
+> > +		*elr_el1 = 0;
+> > +	if (spsr_el1)
+> > +		*spsr_el1 = 0;
+> 
+> I don't think we should be concerned with checking for NULL at all.
+> ELR_EL1 and SPSR_EL1 must exist, always, and if that is an issue for
+> S390, that's where it needs to be fixed.
+> 
+> I'll drop that when applying the fixes.
+>
 
-As we already hold the i_mmap_rwsem, we can only trylock it, and give up
-if that fails.
+If you apply these fixes for 7.4 please be so kind, also pick
+https://lore.kernel.org/all/20261207-ctxt_fix-v1-1-4d72aad0c127@linux.ibm.com
+which is the mitigation on the s390 side for the unconditional
+dereference.
 
-Since private hugetlb VMAs have a VMA lock as well, the trylock can also
-fail on private VMAs, for example while another thread is faulting in
-that VMA. PMD table sharing does not apply in private VMAs, so there is
-nothing to unshare and we fail for no reason: migration fails more
-often, and memory failure might leave a poisoned folio mapped.
+If this fix is queued for 7.5 no mitigation for s390 is required and we
+can ignore Andreas' fix-up as the sysreg series adds the proper
+implementation for __ctxt_sys_reg anyways.
 
-Let's fix it by only taking the VMA lock and trying to unshare if PMD
-tables can be shared.
+Thank you.
 
-Fortunately, we can drop the anon folio checks now.
-
-This has low urgency, as it requires racing with, for example, a page
-fault in the private VMA, and migration is usually retried.
-
-Fixes: bf4916922c60 ("hugetlbfs: extend hugetlb_vma_lock to private VMAs")
-Cc: stable@vger.kernel.org
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- mm/rmap.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/mm/rmap.c b/mm/rmap.c
-index f35b671d26514..fc5f86960e53b 100644
---- a/mm/rmap.c
-+++ b/mm/rmap.c
-@@ -2049,7 +2049,7 @@ static bool try_to_unmap_poisoned_hugetlb_one(struct folio *folio,
- 	 * acquiring vma_lock BEFORE i_mmap_rwsem. We can only try lock here and
- 	 * fail if unsuccessful.
- 	 */
--	if (!folio_test_anon(folio)) {
-+	if (__vma_shareable_lock(vma)) {
- 		struct mmu_gather tlb;
- 
- 		VM_WARN_ON_ONCE(!(flags & TTU_RMAP_LOCKED));
-@@ -2580,8 +2580,6 @@ static bool try_to_migrate_one(struct folio *folio, struct vm_area_struct *vma,
- 				 PageAnonExclusive(subpage);
- 
- 		if (folio_test_hugetlb(folio)) {
--			bool anon = folio_test_anon(folio);
--
- 			/*
- 			 * huge_pmd_unshare may unmap an entire PMD page.
- 			 * There is no way of knowing exactly which PMDs may
-@@ -2601,7 +2599,7 @@ static bool try_to_migrate_one(struct folio *folio, struct vm_area_struct *vma,
- 			 * i_mmap_rwsem.  We can only try lock here and
- 			 * fail if unsuccessful.
- 			 */
--			if (!anon) {
-+			if (__vma_shareable_lock(vma)) {
- 				struct mmu_gather tlb;
- 
- 				VM_BUG_ON(!(flags & TTU_RMAP_LOCKED));
-
--- 
-2.56.1
+	Steffen.
 
