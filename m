@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743828;
-	b=447IBl6sASk9a4WKHFin/H8kivDvBSJHQ+5L1RMzs83lJMikgg4OkGEQFfBgsYzWoMF1
-	 4myZTO68YRlIMmFOWFm9sypbHZFzAAtnKEckaW/E+CzPE5lPNGv3c9wfHXcdaAw1AmpYM
-	 2i7PsPKUYMxLrct3toKsN2GepmKs++wTWiQ0iyxAijFDKugOYSvNLtlHHdujYU8i+xAFk
-	 /NNU682dpahjVd4Lec/C1PjPHO50aoBPRn9Mn0R/kAoCztYGq8kAXQpNYWmJcqiR7zgdo
-	 FVaetVDLheh9QEfwzY3FmIH8GQVB9Sq3531V5wz+GISNp4SbUD7cOWn/x+oZ5LkspsA==
+	t=1796743922;
+	b=YkGVcgTvlU0VD71cLAj+16lXbT5V30LK/nF0RIMj7eZ/akPVGhIPqNpCihJllL7REJbC
+	 HMngYJ8+oIN+PIkC74LJFYx4LofMErnvrG6AEEuh5Q3nY6okDzcmPjDHxCP7BBc4OZ5Hd
+	 WYypOoeBIAwuNjWrs/VO9pxKgRVnrOjNRCoka4+8Kx/M/4YCDwGcoTchRDtI7USCmmf3o
+	 XWb5gBY8mWm2rng7oGuLuL06cCj+YTFEvW8DgnGc9r5EmeL+I1NqMqEDUDEESdsmUdzvw
+	 ACC3vj0RY4+TWOkoJ83ZIOsJp69BX+L2ZeWWlQoOLFjkdsbpVxWNWgLIznZWch1NQUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743922;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WzfEpRrMgj6MIxNmcqRU5B0DVUQiYTNVIqLkK3gMaws=;
-	b=BO+EArfXOBeEb5rqSShCla2byEPD8pQTj4RBlUpoMkLsmmdwcS4J2zXvr7ldQZ+lnunM
-	 5918LQ159YnDbrnk521DqFkSc3Y2lGgkd7+kCsYYZ51tIvRMUX88p8NKd9OTvGehid1rC
-	 u932LPLvRPL86JjUlsL3qpe6CLNf1hXou1tAv+sVT3LpQy4qhNHrs+gprwJ4UoXfPdRIr
-	 XOTvP64sN4w4RytHBhxItd1piEZuaEcqG1qrJT8MTrMoHu5+Un5O30Xm2AkOfk8KICuxO
-	 42BTDDS4SEZ4Vv12pfRgXITiqnBgMUEkSw/+Xu2pFtHYbgaL+sahU18evFCnJHyIrsw==
+	bh=rPehtEGEcXfjSgEpSQ0De0xmXq+tpy9df0Jx/m7+hDA=;
+	b=FDsxlFGy9WT43QH4eMiWvSIfsuCHyoTdSaDVyR9BSTYTve5smyGE4bm3ckyNkJOew/SR
+	 i8C8tmTUnUUeqMrdLWXq36LAdnILgZ857kHELem1tTIQZqeX5jfeXulufK4bcFCHGVyr4
+	 Bvfk3k2xcUhAhv2vj/RTuvYvWe8rbIpcNa5g6GS5CWlmHnU66ZnrQNgFfCsbxEHdky/3t
+	 Puiq2WbNGdLTlO54R4vNxuxIsKVSn3BeTq3BBQM/2WFB1Q0Dt3S3FihkKRx84+dm4lu4d
+	 bnPnYK4Y2eWhsnNpYKwKpmVvCSJBFqVoet9LgEkzIulYtbqywpzneCB7YK+KTIo1EKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLciIbWK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zc/OqIRw";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A287606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:30:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED3E606A32D;
+	Tue,  8 Dec 2026 15:32:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLciIbWK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E3641F0092B;
-	Tue,  8 Dec 2026 15:30:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zc/OqIRw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C231F00A07;
+	Tue,  8 Dec 2026 15:32:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743828;
-	bh=WzfEpRrMgj6MIxNmcqRU5B0DVUQiYTNVIqLkK3gMaws=;
+	s=k20260515; t=1796743922;
+	bh=rPehtEGEcXfjSgEpSQ0De0xmXq+tpy9df0Jx/m7+hDA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KLciIbWKSZstPLkiMlM9oDEcC3D14U2aqa4Ea5gUrfc67Ot6Te0yEh6STJ3/SfJCi
-	 Ngc5MdLzpB9un3eX7J6FOiZQcFXdASuLvNdnO+Sf9ciW5sbxrbsKMYPbjiJORyo/Mp
-	 I29g8k3KtVBElhiX0wOuzhVmVXYo7oy1ZUiulhCSvBqiXULOYuLpMn/SFhnZSDGhGG
-	 ppmH3UoKMZ6zAuU0UMsXWFw6bmnlYfxUFF7JuvSmpCRfsQYJ/Sidb5CNLZHbv2eknG
-	 cu8TV/KeXokQXn90jmeh8tX3Hbp/qau+79SWA3ZxbSXVchaVc6m3CHVYUD0pagd938
-	 BEKQ88Tx/3lLw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Breno Leitao <leitao@debian.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] bootconfig: Exclude alignment padding from bootconfig max size
-Date: Tue,  8 Dec 2026 10:30:26 -0500
-Message-ID: <20261208153009.2648267-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120724-corporate-daycare-8853@gregkh>
-References: <2026120724-corporate-daycare-8853@gregkh>
+	b=Zc/OqIRwo7Zp9JIuoi2Pkv5Yjb3rKeWcIU+PAv/lpBd+/2T3FbiYxRRjCLvZEbS0K
+	 KHiNEPqkBI+cLthTvnYKNeMrtpI/15Uk7mE2KxbIgjRkBFvQNVnZFpT0yPioHxj9Vj
+	 u9iSqLPS2rFIloq818xP3iG4vrv+zZxK+dNmAoFVF5o+I0R9Ax9BO/aaNkKkJ0k7rh
+	 8Go2NeqACKu8gk0tVAezwx86EWA9Xwc2r85FtoIf6mbHtjaCIfl7wXRNwFwUzW0xOF
+	 dieNyVyKJSyyt7FtEDWnejocZ1BCuQzRVqWpK0i06TCbZ0qHNnFjpYAUtQKe5ryhes
+	 0BCLggNg78A1g==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Antonio Borneo <antonio.borneo@foss.st.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Fabien Dessenne <fabien.dessenne@foss.st.com>,
+	linux-gpio@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 01/11] pinctrl: stm32: Validate npins against STM32_GPIO_PINS_PER_BANK
+Date: Tue,  8 Dec 2026 15:30:15 +0000
+Message-ID: <20261208153145.1241156-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261208153145.1241156-1-lee@kernel.org>
+References: <20261208153145.1241156-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,218 +68,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+stm32_gpiolib_register_bank() computes npins from the device tree
+"gpio-ranges" property as args.args[0] + args.args[2] without checking
+that the resulting value fits within STM32_GPIO_PINS_PER_BANK (16).
+Because bank->pin_backup[] is a fixed-size array of
+STM32_GPIO_PINS_PER_BANK elements and the hardware registers only have
+16 lines per bank, a larger npins value leads to out-of-bounds array
+accesses and shift overflows.
 
-[ Upstream commit a89ca0d6e5c03f1b9fcd076fa0cef2c2505b6aab ]
+Validate that npins is within 1..STM32_GPIO_PINS_PER_BANK.
 
-When attaching a bootconfig to an initrd image, apply_xbc() appends 0-3
-null padding bytes to align the total image size to 4 bytes and includes
-those padding bytes in the footer size field. As documented in
-Documentation/admin-guide/bootconfig.rst, the maximum bootconfig size
-(XBC_DATA_MAX, 32767 bytes including the terminal null) is not supposed
-to include these padding null characters.
-
-However, both load_xbc_from_initrd() in tools/bootconfig and
-get_boot_config_from_initrd() / xbc_init() in the kernel check the raw
-footer size directly against XBC_DATA_MAX. As a result, a valid
-32766-byte config (size = 32767 with the terminal null) gets a footer
-size of 32768..32770 when alignment padding is added, and is rejected
-with "bootconfig size is too big" depending on the initrd size.
-
-Define XBC_DATA_MAX_PADDED (XBC_DATA_MAX + BOOTCONFIG_ALIGN - 1) for the
-raw trailer size check, and add xbc_exclude_padding() to strip up to
-BOOTCONFIG_ALIGN - 1 trailing null padding bytes (keeping the terminal
-null byte) before checking the unpadded bootconfig size against
-XBC_DATA_MAX and passing it to xbc_init(). Keep using the raw footer
-size when truncating or trimming the initrd so that both the bootconfig
-and its alignment padding are removed.
-
-Also expand test-bootconfig.sh to verify applying, reading back, and
-deleting a maximum-size bootconfig across all 4 alignment paddings.
-
-Link: https://lore.kernel.org/all/179495925054.237695.2777053796977822521.stgit@devnote2/
-
-Fixes: e1cef2d4c379 ("tools/bootconfig: Align the bootconfig applied initrd image size to 4")
+Fixes: b67210cc217f ("pinctrl: stm32: consider the GPIO offset to expose all the GPIO lines")
+Closes: https://sashiko.dev/#/bug/linux-efdf6da1-70b0-4c56-add9-2bc97a4c140d
 Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Reviewed-by: Breno Leitao <leitao@debian.org>
-[ sashal: Adapted padding handling to the existing le32_to_cpu() footer read and the bootconfig tool's direct xbc_init() call. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reviewed-by: Antonio Borneo <antonio.borneo@foss.st.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- include/linux/bootconfig.h          | 24 ++++++++++++++++++++++++
- init/main.c                         | 23 +++++++++++++++--------
- tools/bootconfig/main.c             | 14 ++++++++++----
- tools/bootconfig/test-bootconfig.sh | 16 ++++++++++++++--
- 4 files changed, 63 insertions(+), 14 deletions(-)
 
-diff --git a/include/linux/bootconfig.h b/include/linux/bootconfig.h
-index ade862f813074..ec1d1bdbdba49 100644
---- a/include/linux/bootconfig.h
-+++ b/include/linux/bootconfig.h
-@@ -59,6 +59,30 @@ struct xbc_node {
- #define XBC_VALUE	(1 << 15)
- /* Maximum size of boot config is 32KB - 1 */
- #define XBC_DATA_MAX	(XBC_VALUE - 1)
-+/* Maximum size of padded boot config in initrd trailer */
-+#define XBC_DATA_MAX_PADDED	(XBC_DATA_MAX + BOOTCONFIG_ALIGN - 1)
+v1 => v2:
+ - Collect Reviewed-by tag from Antonio Borneo
+
+ drivers/pinctrl/stm32/pinctrl-stm32.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/drivers/pinctrl/stm32/pinctrl-stm32.c b/drivers/pinctrl/stm32/pinctrl-stm32.c
+index bf16e5814bf8..01c8a646d9a0 100644
+--- a/drivers/pinctrl/stm32/pinctrl-stm32.c
++++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
+@@ -1657,13 +1657,26 @@ static int stm32_gpiolib_register_bank(struct stm32_pinctrl *pctl, struct fwnode
+ 		bank->gpio_chip.base = args.args[1];
+ 
+ 		/* get the last defined gpio line (offset + nb of pins) */
++		if (args.args[0] >= STM32_GPIO_PINS_PER_BANK ||
++		    args.args[2] > STM32_GPIO_PINS_PER_BANK - args.args[0]) {
++			fwnode_handle_put(args.fwnode);
++			return -EINVAL;
++		}
+ 		npins = args.args[0] + args.args[2];
+ 		fwnode_handle_put(args.fwnode);
+ 
+ 		while (!fwnode_property_get_reference_args(fwnode, "gpio-ranges", NULL, 3, ++i, &args)) {
++			if (args.args[0] >= STM32_GPIO_PINS_PER_BANK ||
++			    args.args[2] > STM32_GPIO_PINS_PER_BANK - args.args[0]) {
++				fwnode_handle_put(args.fwnode);
++				return -EINVAL;
++			}
+ 			npins = max(npins, (int)(args.args[0] + args.args[2]));
+ 			fwnode_handle_put(args.fwnode);
+ 		}
 +
-+/**
-+ * xbc_exclude_padding() - Exclude trailing null padding bytes from size
-+ * @data: Bootconfig data (including padding).
-+ * @size: The size of @data from the bootconfig footer.
-+ *
-+ * Exclude up to BOOTCONFIG_ALIGN - 1 trailing null padding bytes while
-+ * keeping the terminal null byte of the bootconfig data, and return the
-+ * unpadded bootconfig size.
-+ */
-+static inline __init uint32_t xbc_exclude_padding(const char *data, uint32_t size)
-+{
-+	int i;
-+
-+	for (i = 0; i < BOOTCONFIG_ALIGN - 1; i++) {
-+		if (size <= 1 || data[size - 1] != '\0' || data[size - 2] != '\0')
-+			break;
-+		size--;
-+	}
-+
-+	return size;
-+}
- 
- #define XBC_NODE_MAX	8192
- #define XBC_KEYLEN_MAX	256
-diff --git a/init/main.c b/init/main.c
-index 902b4f7f6e886..2f3c194727913 100644
---- a/init/main.c
-+++ b/init/main.c
-@@ -265,7 +265,7 @@ early_param("loglevel", loglevel);
- #ifdef CONFIG_BLK_DEV_INITRD
- static void * __init get_boot_config_from_initrd(size_t *_size)
- {
--	u32 size, csum;
-+	u32 size, raw_size, csum;
- 	char *data;
- 	u32 *hdr;
- 	int i;
-@@ -291,24 +291,31 @@ static void * __init get_boot_config_from_initrd(size_t *_size)
- 	if ((unsigned long)hdr < initrd_start)
- 		return NULL;
- 
--	size = le32_to_cpu(hdr[0]);
-+	raw_size = le32_to_cpu(hdr[0]);
- 	csum = le32_to_cpu(hdr[1]);
- 
--	if (size > XBC_DATA_MAX) {
-+	if (raw_size > XBC_DATA_MAX_PADDED) {
- 		pr_err("bootconfig size %u is greater than max size %d\n",
--			size, XBC_DATA_MAX);
-+			raw_size, XBC_DATA_MAX);
- 		return NULL;
- 	}
- 
--	if (size > ((unsigned long)hdr - initrd_start)) {
-+	if (raw_size > ((unsigned long)hdr - initrd_start)) {
- 		pr_err("bootconfig size %u is greater than initrd size %lu\n",
--			size, initrd_end - initrd_start);
-+			raw_size, initrd_end - initrd_start);
- 		return NULL;
- 	}
- 
--	data = ((void *)hdr) - size;
-+	data = ((void *)hdr) - raw_size;
-+
-+	size = xbc_exclude_padding(data, raw_size);
-+	if (size > XBC_DATA_MAX) {
-+		pr_err("bootconfig size %u is greater than max size %d\n",
-+			size, XBC_DATA_MAX);
-+		return NULL;
-+	}
- 
--	if (xbc_calc_checksum(data, size) != csum) {
-+	if (xbc_calc_checksum(data, raw_size) != csum) {
- 		pr_err("bootconfig checksum failed\n");
- 		return NULL;
- 	}
-diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-index 4c569c83c5b10..edfb6ba3e8673 100644
---- a/tools/bootconfig/main.c
-+++ b/tools/bootconfig/main.c
-@@ -154,7 +154,7 @@ static int load_xbc_fd(int fd, char **buf, int size)
- {
- 	int ret;
- 
--	if (size < 0 || size > XBC_DATA_MAX)
-+	if (size < 0 || size > XBC_DATA_MAX_PADDED)
- 		return -EINVAL;
- 
- 	*buf = malloc(size + 1);
-@@ -213,7 +213,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
- {
- 	struct stat stat;
- 	int ret;
--	uint32_t size = 0, csum = 0, rcsum;
-+	uint32_t size = 0, data_size, csum = 0, rcsum;
- 	char magic[BOOTCONFIG_MAGIC_LEN];
- 	const char *msg;
- 
-@@ -246,7 +246,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
- 	csum = le32toh(csum);
- 
- 	/* Wrong size error  */
--	if (size > XBC_DATA_MAX ||
-+	if (size > XBC_DATA_MAX_PADDED ||
- 	    size > stat.st_size - BOOTCONFIG_FOOTER_SIZE) {
- 		pr_err("bootconfig size is too big\n");
- 		return -E2BIG;
-@@ -260,6 +260,12 @@ static int load_xbc_from_initrd(int fd, char **buf)
- 	if (ret < 0)
- 		return ret;
- 
-+	data_size = xbc_exclude_padding(*buf, size);
-+	if (data_size > XBC_DATA_MAX) {
-+		pr_err("bootconfig size is too big\n");
-+		return -E2BIG;
-+	}
-+
- 	/* Wrong Checksum */
- 	rcsum = xbc_calc_checksum(*buf, size);
- 	if (csum != rcsum) {
-@@ -267,7 +273,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
- 		return -EINVAL;
- 	}
- 
--	ret = xbc_init(*buf, size, &msg, NULL);
-+	ret = xbc_init(*buf, data_size, &msg, NULL);
- 	/* Wrong data */
- 	if (ret < 0) {
- 		pr_err("parse error: %s.\n", msg);
-diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index 42bac54e74b25..d2e9ddc40769a 100755
---- a/tools/bootconfig/test-bootconfig.sh
-+++ b/tools/bootconfig/test-bootconfig.sh
-@@ -108,9 +108,21 @@ dd if=/dev/urandom bs=768 count=32 | base64 -w0 >> $TEMPCONF
- echo "\"" >> $TEMPCONF
- xfail $BOOTCONF -a $TEMPCONF $INITRD
- 
-+truncate -s 32765 $TEMPCONF
-+echo "\"" >> $TEMPCONF	# 32767 bytes + terminal ('\0') = 32768 (> max)
-+xfail $BOOTCONF -a $TEMPCONF $INITRD
-+
- truncate -s 32764 $TEMPCONF
--echo "\"" >> $TEMPCONF	# add 2 bytes + terminal ('\"\n\0')
--xpass $BOOTCONF -a $TEMPCONF $INITRD
-+echo "\"" >> $TEMPCONF	# add 2 bytes + terminal ('\"\n\0') = 32767
-+# Test max size across all 4 alignment paddings (0..3 bytes)
-+for sz in 4096 4097 4098 4099; do
-+  dd if=/dev/zero of=$INITRD bs=1 count=$sz 2>/dev/null
-+  xpass $BOOTCONF -a $TEMPCONF $INITRD
-+  $BOOTCONF -l $INITRD > $OUTFILE
-+  xpass cmp $TEMPCONF $OUTFILE
-+  xpass $BOOTCONF -d $INITRD
-+  xpass test $(wc -c < $INITRD) -eq $sz
-+done
- 
- echo "Adding same-key values"
- cat > $TEMPCONF << EOF
++		if (!npins)
++			return -EINVAL;
+ 	} else {
+ 		bank_nr = pctl->nbanks;
+ 		bank->gpio_chip.base = bank_nr * STM32_GPIO_PINS_PER_BANK;
 -- 
-2.53.0
+2.56.1.987.g2ec0ab4260-goog
 
