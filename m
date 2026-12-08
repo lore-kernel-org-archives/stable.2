@@ -1,57 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=71.18.227.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742968;
-	b=acVHmHzukamJHBQKN2zkP4Omlq30nppsCmIFU/E9Xf84vVQANyAO9v2EROigs6EUNsM/
-	 kriTgbh1P88h5vWNc+Zr2hG8RObVC+sX6s6D0hHFb/ZVHqaLWF7NfP+O2hhlw7tu0s8oS
-	 /8yCvaLrXwyB/q+KQBjCER4E9nTM1BMvnHscSKaMMVi5llzJVAcDurISzHz58TLwdaZOF
-	 0vLQyAIvOTF//XxANpZfirFVLBCAQwKLosGNl1R1W8t/1c0RKGwKEJMwHxMvsWFCcTrJA
-	 YhVkfYQKLf7LbGCSH8788lMdhw7MciyLa6R6LHRTcAojWyuAKa2i/Ylx+mSZDUSGH/Q==
+	t=1796742981;
+	b=NopUF514Ar3sMFlaNBRdsVUP2eCQ3jkskr1L1WA7cgCK3bN/hX20bvaw6m21ylsvhMOE
+	 5liL5I+bpkQzxVd3tCQthkuS3ycV4ykw5YDGyZ2orseHB2MCTEnT5YUPkKqFpxE1A9vym
+	 +yoIZ3itOBn4xcpaUyukaXLQpqUL9eej1IsDf9xOQpupuMEE3vMeFMZz+EVm/Gkkturbf
+	 nyf3EKOVXtPRJ74HF7bn4tQhP/inaTxaB4pwalO9sjxmemEWPWvNgeJQmuzXpZfyUB+dJ
+	 9WxUWF88z+y98k734DC0gQ0GWyWNhmip1eUjeN/YOLX5FlXN6bPXyPjBXmHgCculVxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742968;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Mt70Aeh1+sePyODNA/lDG6etoMcCpm2bAuN2HCP+9qk=;
-	b=vUvNVY/xTw6VROVgKhxSyNssIZjHJcVUZnX9HHvvWIIFH/FO4nRIN1Bst+ZwZBcKHLHm
-	 ja76x5LIkaKZj3/nDOz13gcflXtCSApGa7yK34felGCz7YWLE/V2J2TMBNiRrGNZYsRwI
-	 6mDmRSi2BzCRVZ/MDeM1dDuAfhDEZrNO7mfItpr7Fbf6hphAnZJeTB0H16i6HDcMbj/Oy
-	 5re/QZj19j+z7eBU6q4JG5EfjcnFX6DKh1xRFH1GghLZGZbyxN4gSFsSLQ8YuPpIvh2pP
-	 HSZRvIP6VWoq9ItF9mKeEliA+9MtSV2GILf+pJx6cEvpZx70y6BxzJNJslMJtJhgNuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742981;
+	h=DMARC-Filter:DKIM-Signature:X-Original-From:Content-Type:To:
+	 Mime-Version:Content-Transfer-Encoding:Subject:Date:X-Mailer:Cc:From:
+	 Message-Id:Received:X-Lms-Return-Path;
+	bh=jQcAl1kAoqNh68P3l+5+U+BFDJrdWeMcaR3b3/gzfeQ=;
+	b=Eea1PgI2DHIG5sLvif/5XwGwFj+uNJ9AaUj64j4htfTeCVtkzpFUO3W6bXPZPpFVlX/v
+	 WT2jYo9bvAKa60Jewr8qEtI8hqe35Y6qCIP9OdEHCKrYVNk4FMBtHs06Md7Ly3OLlCbeT
+	 A58RdEPX0F1Mme/6unA8hAbxKzV8VfW/FW0ttXUEDrPf6ImD4wkKbGTUEsBjFzo9u6DGX
+	 btTZ+HbVl9GDdmYNKPP1WOaFDdUb3es2qQ3/Xww4cd+L39jnnxOhOg7mzmpvwv7loSKRx
+	 PeX0Bjwk8A2k6CDg45SBGdxUIJqjYf28RULza+IgaylBt0eeu6QSiM/2h3hsH4mNmRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVcd054r;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=maredevi.moe;
+	spf=pass smtp.mailfrom=maredevi.moe;
+	dkim=pass header.d=maredevi-moe.20200927.dkim.feishu.cn header.i=@maredevi-moe.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=vf9P21cj;
+	arc=none smtp.remote-ip=71.18.227.5
+Received: from sg-2-5.ptr.blmpb.com (sg-2-5.ptr.blmpb.com [71.18.227.5])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA25606A336;
-	Tue,  8 Dec 2026 15:16:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD1D606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFD1D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=maredevi.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maredevi.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVcd054r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5621A1F00A13;
-	Tue,  8 Dec 2026 15:16:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742968;
-	bh=Mt70Aeh1+sePyODNA/lDG6etoMcCpm2bAuN2HCP+9qk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aVcd054rtJq+ZNjM07BWmGcv2PGo/DceWm2o8yPiE00v9m7Rb1KKVBbUWaE87rYUK
-	 LVPr2x1gKHr9Ds7437jnw5DQYLuFbMCkZVPMLGFdZBSGrFXPRZmuLFaXMNf7r1KA14
-	 zu6QqRvzQWGqyGZSrjWa0GosR8M8IiHUeSSrsT8r5I4zzTQCDt39IMYrHWmQIyIZo4
-	 HMgiY4xRIYEllnYM89HgT0cHVRQDe9vvexWLsx8yLnfL00JWDkMHNFq0VmvORs+sg3
-	 hpUDoq45pILgwc2kZO+JCJHG2/z1MS/mgQsg9ROMUphgwt9AYJ2JI9bgDobxoaF49M
-	 qpDC2TOSkTIww==
-From: SJ Park <sj@kernel.org>
-To: 
-Cc: SJ Park <sj@kernel.org>,
-	stable@vger.kernel.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: [RFC PATCH mm-hotfixes-unstable v3 2/2] mm/damon/paddr: return pfns covered address from damon_pa_phys_addr()
-Date: Tue,  8 Dec 2026 07:15:52 -0800
-Message-ID: <20261208151554.96430-3-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261208151554.96430-1-sj@kernel.org>
-References: <20261208151554.96430-1-sj@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=maredevi-moe.20200927.dkim.feishu.cn header.i=@maredevi-moe.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=vf9P21cj
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=maredevi-moe.20200927.dkim.feishu.cn; t=1796742968;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=jQcAl1kAoqNh68P3l+5+U+BFDJrdWeMcaR3b3/gzfeQ=;
+ b=vf9P21cjsO0H/kfKn5FnVPsyUVExhLBAFFsrXhhabdOxtlmeNXBVjuSLJv+nCTGlMrp7EJ
+ oljKcfe+CHMrh3ZrDxein+mePQn3nekDzFuxUWaU0kdyvisrYiR+HgwEwdWjiKlRbjC3CW
+ Ue4hQy7CEE6sTzw+6nddmeZbSLUILGgZY0S8xecr1lbAno3rFgA9bneFrmEpt2rNeUF7zL
+ UtGioqj8b7UjaajjLPxbPYb9lWvR3uCG+W3jBudqqtjans/veJoX11bhsIDv06o6ZtjZAM
+ bekl3db3K62w7ezIbZXpFNeeM6Kyu3FRFFWq1nyNF4NlFflgR+OTT0hL8E6zVQ==
+X-Original-From: MareDevi <me@maredevi.moe>
+Content-Type: text/plain; charset=UTF-8
+To: <me@maredevi.moe>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,61 +54,65 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Subject: [PATCH] HID: quirks: add ALWAYS_POLL quirk for Beiying 8K Wireless Receiver
+Date: Tue,  8 Dec 2026 23:15:43 +0800
+X-Mailer: git-send-email 2.56.1
+Cc: <stable@vger.kernel.org>
+From: "MareDevi" <me@maredevi.moe>
+Message-Id: <20261208151543.138174-1-me@maredevi.moe>
+Received: from Zephyrus ([36.112.29.10]) by smtp.feishu.cn with ESMTPS; Tue, 08 Dec 2026 23:16:05 +0800
+X-Lms-Return-Path: <lba+26b181f36+ae1960+vger.kernel.org+me@maredevi.moe>
 
-DAMOS action handling functions for the physical address space, such as
-damon_pa_pageout(), walks folios of the given region.  The walk start
-and end addresses are calculated entirely in the phys_addr_t.  To
-retrieve the folio in the loop, it converts the current walking address
-to pfn.  To advance to the next folio, the pfn is again converted to the
-physical address.
+The Beiying Tech 8K Wireless Receiver (372e:106c, used by the AULA
+HERO 68 XS and related wireless keyboards) exposes a vendor-defined HID
+configuration interface (interface 2, usage page 0xff60, EP 0x83 IN,
+wMaxPacketSize=20).
 
-In some systems, phys_addr_t and pfn may have different types.  For
-example, in 32bit systems having Physical Address Extension, phys_addr_t
-is 64 bits while pfns use 32bits (unsigned long).  In such systems,
-converting a high physical address to pfn may lose some information. The
-physical address that is converted back from the information-loss pfn
-could be lower than the original address.
+Without HID_QUIRK_ALWAYS_POLL, usbhid stops polling EP 0x83 while the
+hidraw node is closed. Unsolicited receiver events accumulate in the
+endpoint FIFO and subsequent configuration requests fail with repeated
+"input irq status -75 received" (-EOVERFLOW) errors, causing hidraw /
+WebHID clients to time out without receiving ACKs.
 
-As a result, the walk loop can continue infinitely.  The user impact is
-bad.  From the user's perspective, DAMON stops doing the expected work.
-The kdamond fully consumes the assigned CPU.  The kdamond does not
-respond to any user request.  Users cannot stop the infinite loop, until
-the system is rebooted.  The issue is not likely to happen on real
-usages. The real users would not set such extremely high address
-regions, and test their setup before deploying to the production.
+Adding HID_QUIRK_ALWAYS_POLL keeps EP 0x83 continuously polled,
+eliminating the -EOVERFLOW errors and restoring reliable hidraw
+communication.
 
-Fix the issue by setting an upper limit of the physical addresses.  The
-limit is set to the highest address that pfn-based conversion can be
-done without the information loss.
-
-Closes: https://sashiko.dev/#/bug/linux-05c97aa2-c84c-453e-936d-ddab87da4f5b
-Fixes: ac733f921d4f ("mm/damon/paddr: respect folio end for DAMOS_STAT")
-Fixes: 1613ac9edf38 ("mm/damon/paddr: respect folio end for DAMOS actions except STAT")
-Cc: <stable@vger.kernel.org> # 7.4.x
-Signed-off-by: SJ Park <sj@kernel.org>
+Cc: stable@vger.kernel.org
+Signed-off-by: MareDevi <me@maredevi.moe>
 ---
- mm/damon/paddr.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/hid/hid-ids.h    | 3 +++
+ drivers/hid/hid-quirks.c | 2 ++
+ 2 files changed, 5 insertions(+)
 
-diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
-index 1ef4ed1d86af..b18a2bf897ec 100644
---- a/mm/damon/paddr.c
-+++ b/mm/damon/paddr.c
-@@ -19,7 +19,12 @@
- static phys_addr_t damon_pa_phys_addr(
- 		unsigned long addr, unsigned long addr_unit)
- {
--	return (phys_addr_t)addr * addr_unit;
-+	phys_addr_t pa;
-+
-+	pa = (phys_addr_t)addr * addr_unit;
-+	if (sizeof(phys_addr_t) != sizeof(unsigned long))
-+		pa = min(pa, PFN_PHYS(ULONG_MAX) - 1 + PAGE_SIZE);
-+	return pa;
- }
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index 85902527f..93f691b2b 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -275,6 +275,9 @@
+ #define USB_VENDOR_ID_BEITONG		0x20dd
+ #define USB_DEVICE_ID_BEITONG_KP20D	0x5159
  
- static unsigned long damon_pa_core_addr(
++#define USB_VENDOR_ID_BEIYING		0x372e
++#define USB_DEVICE_ID_BEIYING_8K_RECEIVER	0x106c
++
+ #define USB_VENDOR_ID_BELKIN		0x050d
+ #define USB_DEVICE_ID_FLIP_KVM		0x3201
+ 
+diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
+index dbc40bb9c..ebd95a337 100644
+--- a/drivers/hid/hid-quirks.c
++++ b/drivers/hid/hid-quirks.c
+@@ -47,6 +47,8 @@ static const struct hid_device_id hid_quirks[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_ATEN, USB_DEVICE_ID_ATEN_CS692), HID_QUIRK_NOGET },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_ATEN, USB_DEVICE_ID_ATEN_UC100KM), HID_QUIRK_NOGET },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_BEITONG, USB_DEVICE_ID_BEITONG_KP20D), HID_QUIRK_ALWAYS_POLL },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_BEIYING, USB_DEVICE_ID_BEIYING_8K_RECEIVER),
++		HID_QUIRK_ALWAYS_POLL },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_CHICONY, USB_DEVICE_ID_CHICONY_MULTI_TOUCH), HID_QUIRK_MULTI_INPUT },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_CHICONY, USB_DEVICE_ID_CHICONY_PIXART_USB_OPTICAL_MOUSE), HID_QUIRK_ALWAYS_POLL },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_CHICONY, USB_DEVICE_ID_CHICONY_PIXART_USB_OPTICAL_MOUSE2), HID_QUIRK_ALWAYS_POLL },
 -- 
-2.47.3
+2.56.1
