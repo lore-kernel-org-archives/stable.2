@@ -1,60 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757601;
-	b=wSt+aoJ1D5Jbfbuu3KrVyY0bhSj2y3jq0ZjTfSnk1xwWs6wDIv0vEx9y1tH41wmCpEgk
-	 yxdR1uvzI5n1W6yqeKSWE1P7BUAmnQsyDyicL6VUgTFcL1NwBZ/S7hpZHeV3b1FbqRKI4
-	 tWaMtjM0Fivhg12i5GWWIemFxUx0RO5Oq3T7yPQ6jIOVqq8pq0KjbyoHG2jIDW6oDjlxN
-	 JvcNl9C1o8XO9opKJ6FbOAQZ6p/TIusqqVOIQauR+OQ18utvFEcu1vAqvjGG9g3am+wV6
-	 bP2ByNkoqeziFaEMXSoVig4gUfZPTYM8fNgiM1fsyhY7/1c3WmPL2qlk0amILxT/Yaw==
+	t=1796757770;
+	b=txI1KTMTSHBdEgyppht0ng504SqMJ1haDbn1+tia6cuF8FA4yNJB2F1HHceLl1XG5CfE
+	 Er/KtWQgspR6PSBkVWOqzkawufAxTzfSliyFQ71mpKO0SjdHE6Eb7MG9v48qudQlHfKYP
+	 P6lbsBUkx9MewRpZe5YjBKtRRl+GKCwyPNTjp33mH5d9gN+XF+jw79OP/YdzdQTVANBjy
+	 qxxZtKQZtZA3shTsgOyyqNuSGsp803yAR23u0ArBnFgJiAqQwd8UoU6jUHrCGnLdsGiFn
+	 EmQ50oeJxgMJP+gGyUvw1561mqcVUomSOSe1NNabA021+h0NL0FHSKXypgBrCIwCoSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757601;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lA8/wBZxzJYas6/9qs4CKr7P1Q2kGF4W6gf9/NkzQOg=;
-	b=Sgrg6fnFqUi+71vud0sb/0j8gaea4ofBa6TM4aZ/bIzqaibr6P2o6X4MUuHlIZ4jNQ/6
-	 xJ5vpWAPoTdfPGmG+6pN5NilMCveiwEPQyNQtPEL68PraYsLaZUEZXKEIqSnb00cdvMAZ
-	 3a22gGH4AGYHh9AiWCnaNea5gr3PRCP+rY5qv205Tet7R8GcLCGrfd1y1FmPJ/eGKjp+m
-	 KWvB5N60mQOu2cxabD7Vl9AgW1e5U7i2e1dbII0w86mpp9/QYXu4r3NwbYQbxV5IKhAf8
-	 1CqMHufAapwM4dVaoWY0UIxemj+VSNLmAie9kI44D0QiIsBxJTm9SQln1YG6sefFbVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757770;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=l3b7qFEha3A4w6GI74M5cQImCzEIM+tpogG+/xApx6Y=;
+	b=MGDrF+rv1eiOTwJph3ZCG46Shcg0ra+ae/xG0mjYEaEqInSS+QmxrTBlRcHoOqeikG7L
+	 hYgUruC5WiXivl0ivpyVJaUhiOzvhGNmUlT1ds8h1vlaoFU79UuJV6RelelOTAW4435BE
+	 RZVSc+ShdPd5pazH47iWOBfMn6swhsZqfBlKdflPHHMfImBgsbMudVILEJLoel+ykzJIj
+	 qNAWiPDhWFnktNoIvzSJ+mGECXx3hZ5+0JPRHLYow0AfdfQaVjdX+FXZHuC/i9bIktSC8
+	 3Mtg0p670nRcYe2OsvHnhgtsXbMTR6LiS6hl2aDN9jhlu+XkLuKLtFpOYDPXOHUgUHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YG7oXMOc;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZiElhEwp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D00606A334
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 19:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5991606A31D;
+	Tue,  8 Dec 2026 19:22:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YG7oXMOc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51DCC1F00A04;
-	Tue,  8 Dec 2026 19:20:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757601;
-	bh=lA8/wBZxzJYas6/9qs4CKr7P1Q2kGF4W6gf9/NkzQOg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YG7oXMOc8BTYd4YUnpVGtd79H0zime0K2KVrLdtS7c8CvmOHrRqGAr/bqFAExSnbv
-	 ykGBpRz48RGAtIY9m/BSFPXv6t0BZ92uvP2uyz9A5OMilMNE+2Yhq+BckHaMLirNWe
-	 3Sc7d30JJHbPasNo1axirVZuyhTLuXmPhgu+o6mRmS+HA+AxD2E2/altXyFTVNYBD+
-	 pISCHfhsJTQbxyswg9ZryXTscbxDxDJ6hW8ogM088uuY9uQ1X1248HX0yHpDNnxl7Q
-	 vP6c3EbVfAGqDX/WHrKxi7XJV58LpMM3iqso0m4Mhnw40VTLs30zyeLC0O4TeIdOl5
-	 wpDQehr0wS9JQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Hungyu Lin <dennylin0707@gmail.com>,
-	Ming-Hung Tsai <mtsai@redhat.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Usama Arif <usama.arif@linux.dev>,
-	Jens Axboe <axboe@kernel.dk>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 2/2] block: fix discard alignment for non-power-of-two granularities
-Date: Tue,  8 Dec 2026 14:19:57 -0500
-Message-ID: <20261208191950.3511664-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208191950.3511664-1-sashal@kernel.org>
-References: <2026120847-unbuckled-liberty-6b39@gregkh>
- <20261208191950.3511664-1-sashal@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZiElhEwp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 189D31F0092B;
+	Tue,  8 Dec 2026 19:22:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796757770;
+	bh=l3b7qFEha3A4w6GI74M5cQImCzEIM+tpogG+/xApx6Y=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=ZiElhEwphKVJvvw4beV2GpvpnpRWf1kgtanEgqiogrTH03nPuggm5zcCkjavGmEor
+	 u3NU24vAUJM+BpYr2BuNhmx0g/yc+0PlUxo1en6sDdEN7yak5UP81cxhHI3rHOGdau
+	 z4f9ObDNUGBTAGZs6GiQrCYqkRckEXIooMhIY3uo=
+Date: Tue, 08 Dec 2026 11:22:49 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,osalvador@suse.de,
+	muchun.song@linux.dev,david@kernel.org,limy83@chinatelecom.cn,
+	akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261208113446.10842-1-simplemessager@163.com>
+References: <20261208113446.10842-1-simplemessager@163.com>
+Subject: + mm-hugetlb-restore-enomem-on-uffdio_copy-allocation-failure.patch added to mm-unstable branch
+Message-Id: <20261208192250.189D31F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,99 +53,94 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Hungyu Lin <dennylin0707@gmail.com>
 
-[ Upstream commit f6ce3d09d6480b56e357336ac080952f9525eab0 ]
+The patch titled
+     Subject: mm/hugetlb: restore -ENOMEM on UFFDIO_COPY allocation failure
+has been added to the -mm mm-unstable branch.  Its filename is
+     mm-hugetlb-restore-enomem-on-uffdio_copy-allocation-failure.patch
 
-bio_discard_limit() uses round_up() and round_down(), which require a
-power-of-two alignment. However, discard_granularity need not be a power
-of two. For example, dm-thin supports data block sizes that are arbitrary
-multiples of 64 KiB and advertises the block size as its granularity.
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-restore-enomem-on-uffdio_copy-allocation-failure.patch
 
-With a 192 KiB granularity, discarding one complete block at offset
-384 KiB is split into 128 KiB and 64 KiB bios. Neither covers a complete
-thin block, so dm-thin ignores both and the mapping remains allocated.
+This patch will later appear in the mm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-Use div_u64_rem() to find the starting sector's remainder without
-modifying the sector. Round the maximum bio size down with rounddown()
-and subtract the remainder so that the next bio starts on a granularity
-boundary. This handles non-power-of-two granularities and avoids a small
-initial bio when a large discard starts at an unaligned sector.
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
 
-When discard is unsupported or disabled, discard_granularity can be zero.
-Return BIO_MAX_SECTORS in that case so the existing bio submission checks
-can handle unsupported discard requests without dividing by zero.
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
 
-Fixes: 9b15d109a6b2 ("block: improve discard bio alignment in __blkdev_issue_discard()")
-Reported-by: Ming-Hung Tsai <mtsai@redhat.com>
-Link: https://lore.kernel.org/r/CALjSBEvjbiGDVewuapWKhGDtaxZwcn4=22raUiBEOyj22rY7-g@mail.gmail.com
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Tested-by: Usama Arif <usama.arif@linux.dev>
-Link: https://patch.msgid.link/20261120101758.45513-1-dennylin0707@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- block/blk-lib.c | 28 ++++++++++++++--------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
 
-diff --git a/block/blk-lib.c b/block/blk-lib.c
-index dd34079f82bb5..46801aa9e23c4 100644
---- a/block/blk-lib.c
-+++ b/block/blk-lib.c
-@@ -3,6 +3,7 @@
-  * Functions related to generic helpers functions
-  */
- #include <linux/kernel.h>
-+#include <linux/math64.h>
- #include <linux/module.h>
- #include <linux/bio.h>
- #include <linux/blkdev.h>
-@@ -13,26 +14,25 @@
- static sector_t bio_discard_limit(struct block_device *bdev, sector_t sector)
- {
- 	unsigned int discard_granularity = bdev_discard_granularity(bdev);
--	sector_t granularity_aligned_sector;
-+	u32 unaligned_sectors;
-+
-+	if (!discard_granularity)
-+		return BIO_MAX_SECTORS;
+------------------------------------------------------
+From: Mingyu Li <limy83@chinatelecom.cn>
+Subject: mm/hugetlb: restore -ENOMEM on UFFDIO_COPY allocation failure
+Date: Tue, 08 Dec 2026 19:34:19 +0800
+
+Commit 060b6c72ce94 ("selftests/mm/uffd-stress: make test operate on less
+hugetlb memory") accidentally included a diagnostic hunk in
+hugetlb_mfill_atomic_pte().  The hunk uses hugetlb_walk() to classify an
+alloc_hugetlb_folio() failure as -EEXIST when it returns a non-NULL PTE
+pointer.
+
+mfill_atomic_hugetlb() calls huge_pte_alloc() before invoking
+hugetlb_mfill_atomic_pte(), so the destination PMD slot already exists. 
+On x86 and arm64, huge_pte_offset() returns a pointer for an empty PMD
+slot as well.  Consequently, the diagnostic hunk reports -EEXIST for folio
+allocation failures while the destination PTE remains empty, instead of
+returning the allocation failure as -ENOMEM.  Userspace userfaultfd
+handlers can then misinterpret an out-of-memory condition as an already
+populated page.
+
+Remove the accidentally merged hunk so that allocation failures return
+-ENOMEM again.  Keep the uffd-stress hugepage reservation change intact;
+it is the actual test-side fix for the racy allocations.
+
+Reproduced on arm64 under QEMU with an empty hugepage pool: UFFDIO_COPY
+returned -EEXIST with the destination PTE not present before this change,
+and -ENOMEM with the PTE still empty after it.  uffd-stress
+hugetlb-private 128 32 passes before and after the change.
+
+The analysis, reproducer, patch, and testing in this commit were assisted
+by an AI coding assistant.
+
+Link: https://patch.msgid.link/20261208113446.10842-1-simplemessager@163.com
+Fixes: 060b6c72ce94 ("selftests/mm/uffd-stress: make test operate on less hugetlb memory")
+Signed-off-by: Mingyu Li <limy83@chinatelecom.cn>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-7c419b15-b76f-4716-a7e2-14621e77e469
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: <stable@vger.kernel.org>
+
+ mm/hugetlb.c |    5 -----
+ 1 file changed, 5 deletions(-)
+
+--- a/mm/hugetlb.c~mm-hugetlb-restore-enomem-on-uffdio_copy-allocation-failure
++++ a/mm/hugetlb.c
+@@ -6657,11 +6657,6 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
  
- 	if (bdev_is_partition(bdev))
- 		sector += bdev->bd_start_sect;
- 
--	granularity_aligned_sector =
--		round_up(sector, discard_granularity >> SECTOR_SHIFT);
--
--	/*
--	 * Make sure subsequent bios start aligned to the discard granularity if
--	 * it needs to be split.
--	 */
--	if (granularity_aligned_sector != sector)
--		return granularity_aligned_sector - sector;
--
- 	/*
--	 * Align the bio size to the discard granularity to make splitting the bio
--	 * at discard granularity boundaries easier in the driver if needed.
-+	 * Align the bio size to the discard granularity to make splitting the
-+	 * bio at discard granularity boundaries easier in the driver if needed.
-+	 *
-+	 * If the current sector is not aligned, shorten the range so that the
-+	 * next one is aligned.
- 	 */
--	return round_down(BIO_MAX_SIZE, discard_granularity) >> SECTOR_SHIFT;
-+	div_u64_rem(sector, discard_granularity >> SECTOR_SHIFT,
-+		    &unaligned_sectors);
-+	return (rounddown(BIO_MAX_SIZE, discard_granularity) >> SECTOR_SHIFT) -
-+		unaligned_sectors;
- }
- 
- struct bio *blk_alloc_discard_bio(struct block_device *bdev,
--- 
-2.53.0
+ 		folio = alloc_hugetlb_folio(dst_vma, dst_addr, false);
+ 		if (IS_ERR(folio)) {
+-			pte_t *actual_pte = hugetlb_walk(dst_vma, dst_addr, PMD_SIZE);
+-			if (actual_pte) {
+-				ret = -EEXIST;
+-				goto out;
+-			}
+ 			ret = -ENOMEM;
+ 			goto out;
+ 		}
+_
+
+Patches currently in -mm which might be from limy83@chinatelecom.cn are
+
+mm-hugetlb-restore-enomem-on-uffdio_copy-allocation-failure.patch
 
