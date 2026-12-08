@@ -1,59 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747615;
-	b=YASrFfhhGar0JHdT6P5xzfCHUFvapWW4NAqLrr9wPc5qOMSTl4UxprIz6h7dPSJjldoV
-	 6TNkguUTXrLD2j3STKjKNwjiSt52CpTUTDMGsRFpizE8ZGtetdFJJuc6tjVq9eKs0U1Yc
-	 HaLlSyb7oRvtHWl7nRXHLcV6VPruLSLEQZuahC5AKep7r2APNdehQHUTg8PhNTI/ymp0c
-	 54xBwL0Mat1cAcRbBrCjQfOG5FAvMA1Qiaw/kFtD8EMO2KvxUOT7KhgOKxZpfMsrLar+G
-	 lZnOLVdG1b8j5dYiY5mkDGz3t3Dg5SuCAImR41ipmL3823GCAvYcz7+RkfkAZIW0EGw==
+	t=1796747617;
+	b=mhqxiPPwQ1srUwbqncqVqNnKIpWD1fe/O2rCPEtdZvFU648iZ+ZGWFAS1P3xbQbIo/nh
+	 bvr5aVyzcqifDE5MhFE14+1Wdt470maFryR7t4Rfs+oe+GxyjnBMNmbMnzNcKNsju1++c
+	 zQIRyOTSNnNDRjkFRspYJaic9gFikVP1pbVZDMMznARG2LxxK6EDPcsbOUtJvaay7Z7jU
+	 hpEkg1E7cyS5FhB7DO7ulKsz9s2jJru/d7tZcbOt4DWAzQRVU+l3YLXVQsR0cSEvFjHOF
+	 4IhyM38ac9um8iFLx5E7oEP9FkWLOyaxMFJKmrEmkEGXGEFCcuX+9lNmUSiUc2Lo0aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747615;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=3boP9+nj/GPBdm2FDIqutLTc+7IYAJsaKinPStWEeJE=;
-	b=0ONGN+obhPdR5BNQQdMjGGUZBODxzzzwkd4ivuFXigP5SuXkAsydZFnaWuDVxn+DGifU
-	 ZPKJOBsxlFLqwH8E8HfpW/G+fzp87mKWQMyvwXx6q5ABdig5VLZc8PUm1HM1XBLG/2kVM
-	 LNZ79tOj4GtIn+U7QV5x/wNsbYiUGWq6GWsnRvs07H5llHN0RPFRPcdSD649YYBB/VIUp
-	 dIH15NSSC2CgQJRYpwaKjRLYkC/Lh4WJcVhrfqGk8i0u1h9asTmKaPpJ8Ba6JGiXHHd4M
-	 mU3aQfVHlJ0rujYxo1EMkYCnYIxRQmzm0cZmFl6c/pz2ef6werkCtDOaTf9ZkKlXK4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747617;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=vFCCspIKXh96RVKg0Ah1N2S5MGsUPpmPs3V1PAzFNAU=;
+	b=xKfkTw2joFmhv1zGFCtLLA0s+zpVzmoVSuDbGmT5Pf6TuCA9uI9NvrRnBVm+FbA1Y268
+	 BI1ARc7rUFwJ/DIOk+bWy6kb0VvWA470AMvp0vGfyA9FUsQJ1ub922CTz+ONYDQbpmTKn
+	 WfKNl5dndJTUT+A7ctmxYUkpTxka3sJsjtqZq7w7Q8Dl9NKfifOEVEHMBZ0r7HApEBKU/
+	 zJza+5+EPa/Dj9o4wcYq196VREAS4AfDhkAaYmy2rGbS8IZpZW7h0vgPosa14gsklleHO
+	 xw+mlvX/egdrGRMkcl2sX+dieHxmlPMyFPTvooHBYN0nh+p+T3cukBvn0izKeEj3GZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Thkdzzr5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=M7OJeWW3;
+	arc=none smtp.remote-ip=43.163.128.53
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.53])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E22606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09CE4606A33E
 	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:33:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09CE4606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Thkdzzr5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 825931F00A11;
-	Tue,  8 Dec 2026 16:33:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747614;
-	bh=3boP9+nj/GPBdm2FDIqutLTc+7IYAJsaKinPStWEeJE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Thkdzzr5wtPFHofKMYYJ7bDOPsHUXnoAoghhf3IXbxU/Mr8fYgU2AeEidDjmBp0M7
-	 1yVlooIQE2khnxPZgxJQV5vKCbC5sQZ2Qg5Ksmj84S3WYD7W/ocP74nQwYJ65BF5hS
-	 V42jeRChKlXWUaCIAxYVpfYrO/bRCpEm/davvG5EEkPOfK4ryZCnRL6Qr1QQDfXRR6
-	 6aoFsibKOfFImSsZKFhJd3izLu9i+626aUar0YPK4qyGAnNnnab1ERMvXg4Bsj0V2G
-	 GU1Zy/7pDISI2utou9gdOvIeJlaxJhRvuBXcsGNcCUPhhr5Vy+4IOF9BcthMEqxLQc
-	 Q0plnbFM+6g1A==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	Chris Mason <mason@kernel.org>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] mm/madvise: fix MADV_FREE handling for PMD-mapped THPs
-Date: Tue,  8 Dec 2026 11:33:32 -0500
-Message-ID: <20261208163259.2878071-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120724-pretty-flanked-f437@gregkh>
-References: <2026120724-pretty-flanked-f437@gregkh>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=M7OJeWW3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796747611; bh=vFCCspIKXh96RVKg0Ah1N2S5MGsUPpmPs3V1PAzFNAU=;
+	h=From:To:Cc:Subject:Date;
+	b=M7OJeWW358eaZxcc9KaIqiebqozKp0cXs8iD8/lP9fcJjQT5pElW71yjELngpGOmK
+	 OVJkAu8G9osb9qAIngtMBoh3EYOz1fi4h0/SDZBII9Bfulr3SI9zjJgedNBxW0JSH/
+	 Gb/0qeKaZxdpRV/Xs4HsNEb8IkVmnX+aXGsjrEjo=
+Received: from doubao.local ([182.90.205.23])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 85E38836; Wed, 09 Dec 2026 00:33:30 +0800
+X-QQ-mid: xmsmtpt1796747610tfdhe13su
+Message-ID: <tencent_8717C34820D427024CF9BAE1DDEC82C2060A@qq.com>
+X-QQ-XMAILINFO: NmRjDopJZVxOX/LiLmbjQLOH9mS2ath31o4kwBgE4SuxESfrFcovdj+ZOkEWYs
+	 9AHXCcCC6eyfZ1+E1ibZJLjw0P3x99jQ3Dk7OAVzy5GxqJ7YOcO3M5wnEv5JnTtbtlYpz/sabUQg
+	 nfrMQeZ/PQ5wmD61lkH0LWLMTB64a7BxjhKaN57QOfeV2N22OEmYg2asj/xohWpJ6Hb0x4eWq9EQ
+	 Mi3lpesmwv86U/QlN/LyXeJyqYxD4+28CgByYbyB5iBrTLaoOlLZ3t1kEXwbrtcxvp7jhklA5kVe
+	 NpKJS9it5oj5Phc9KRjyB3/LaVxRaUmDWnbqI+Fy0fnNi82nD5e7Er7yOhtK7iFX0EWeZpcXmRJI
+	 e0SUarTfRHU+MOGRmTfRRtlccbGl4sDybTFKflKOhjLpTe5Gwa9jWK0iPtZL5V/NXMWSsd83F9gB
+	 i0ifJlssRlJctnfmNrl0tieEM9478kryvxvOmjRKwnLvQFJwJzMblVMpG0A9a5d9BxM2lXm6DsNJ
+	 g62y0BE2lrNOorUE2ijTWtuCOpT4AmKDMqwJY+zQg1LmcvSAZE7QYiCotEK/lxTsyGXJh3HppE3T
+	 Ajx5Ghgyl9xTvnLsaejWmnBijLpedTdnDWN/2ZI1av9P60cmzABSkCyyyOAyj/+WZC8ueqqzXOEd
+	 SyCwkuod1Aau2GrWEhSmdRgwN5SCB1YOSdyhOfF5YupqDP9JMYLQuREguorNCPjUyhXHaoid3qBu
+	 7rTRvp/4Nq0Sdq5Bt/ryjnFqWDhSOmCL5XFYV5jLvvBOW6NuHNisMsStPIfaK3eL2EXon/142Ygv
+	 Gi2b/mNVlk+GevbZByAQfBLTNZm9Cs+CJRKFabb9d84TPR0SEcpQyXPxnMwcjg8T35F3lLoSWR1h
+	 0rcUhbU+8zOKg4gTbjc99Z1VBhegMQMnWic9nJZC7DWxIoTyEnuza+TZ6UsP7oSLcSvABrxvJ+zg
+	 SjPsGdDWqEpPFQWz24FWXg8BiPbsD2iSdtSZxUWuw=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: kkU1444 <1691565877@qq.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org
+Subject: Re: [PATCH] ntfs3: backport 859d777646b5 to 6.18.y and 6.12.y
+Date: Wed, 09 Dec 2026 00:33:29 +08:00
+X-OQ-MSGID: <bd68d9194b604dbe9f81f3e2b5230012@qq.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,223 +73,131 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+Hi Greg,
 
-[ Upstream commit 18d1998802d770b29ec112175e0608f6c4bb0bdb ]
+here are both, one per branch.  They are the same hunk; only the diff line
+numbers differ.
 
-After MADV_FREE cleared the dirty flag of an anonymous folio, reclaim will
-later free the folio without writing it back if no mappings are dirty.
+[PATCH 6.18.y] ntfs3: fix OOB write in attr_wof_frame_info()
+------------------------------------------------------------
+commit 859d777646b5 upstream.
 
-If our folio is still in the swap cache, the swap entries then point at
-swap slots that were never written, exposing stale content of the swap
-device. Bad.
+attr_wof_frame_info() reads the array of 4/8 byte offsets that precedes the
+compressed data of a WOF (Xpress/LZX) file.  For each offset it needs, it
+loads the page holding that offset:
 
-madvise_free_pte_range() therefore frees the swap slots first, and skips
-the folio if that is impossible. madvise_free_huge_pmd() does not, and a
-PMD-mapped THP can be in the swap cache if try_to_unmap() failed during
-reclaim, for example due to a racing mlock().
+	u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
+	u64 to = min(from + PAGE_SIZE, wof_size);
 
-Further, madvise_free_huge_pmd() checks whether the THP is mapped by
-other processes before taking the folio lock. Another process that still
-has swap entries for the THP can concurrently map it from the swap cache,
-and we might end up clearing the dirty flag of a shared folio.
+'to' is clamped to the size of WofCompressedData, but 'from' is never
+validated against it.  An image whose WofCompressedData.nres.data_size is
+not page aligned therefore reaches from > to: 'to - from' is computed as
+u64, wraps to 0xffffffffffffffff and the subsequent ntfs_read_write_run()
+writes a full page past the end of the single page folio.
 
-Fix it by factoring out the folio handling of madvise_free_pte_range()
-into madvise_free_try_prepare_folio(), and using it for PMD-mapped THPs
-as well. Hopefully this prevents further bugs.
+For example data_size = 0xfff and a frame whose offset entry lives at
+0x1000 gives from = 0x1000, to = 0xfff.
 
-For PMD-mapped THPs, this change implies:
+Reject the range instead: if the page start is at or beyond the end of the
+attribute, the record is corrupt.
 
-1. We free the swap slots of a THP in the swap cache, and skip the THP if
-   that is impossible.
-2. We check the mapcount under the folio lock.
-3. We no longer lock and check THPs that are neither dirty nor in the
-   swap cache, just like for PTE-mapped folios.
-
-For PTE-mapped folios, this means:
-
-4. We check the mapcount once before taking the folio lock, to not lock
-   folios that are mapped by other processes.
-
-Only compile madvise_free_huge_pmd() with CONFIG_ADVISE_SYSCALLS to keep
-!CONFIG_ADVISE_SYSCALLS builds working.
-
-Chris and Sashiko reported the missing swap cache handling for PMD-mapped
-THPs, the other issue was found by code inspection.
-
-This has medium urgency.
-
-Fixes: bd4c82c22c36 ("mm, THP, swap: delay splitting THP after swapped out")
+Signed-off-by: kkU1444 <1691565877@qq.com>
 Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/sashiko-outbox-202086@kernel.org/
-Acked-by: Michal Hocko <mhocko@suse.com>
-Acked-by: Usama Arif <usama.arif@linux.dev>
-Link: https://patch.msgid.link/20261119-madv_free_thp-v1-1-a312919e1ee5@kernel.org
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Placed the helper prototype beside existing folio declarations because folio_mark_lazyfree() is declared in a different header. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/huge_memory.c | 19 +++++---------
- mm/internal.h    |  1 +
- mm/madvise.c     | 65 +++++++++++++++++++++++++-----------------------
- 3 files changed, 41 insertions(+), 44 deletions(-)
+ fs/ntfs3/attrib.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 28c65d5309f35..a541432cf80b7 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -2236,6 +2236,7 @@ vm_fault_t do_huge_pmd_numa_page(struct vm_fault *vmf)
- 	return 0;
- }
+diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
+--- a/fs/ntfs3/attrib.c
++++ b/fs/ntfs3/attrib.c
+@@ -1500,9 +1500,15 @@ int attr_wof_frame_info(struct ntfs_inode *ni, struct ATTRIB *attr,
+ 		pgoff_t index = vbo[i] >> PAGE_SHIFT;
  
-+#ifdef CONFIG_ADVISE_SYSCALLS
- /*
-  * Return true if we do MADV_FREE successfully on entire pmd page.
-  * Otherwise, return false.
-@@ -2266,21 +2267,13 @@ bool madvise_free_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
- 	}
+ 		if (index != folio->index) {
+ 			u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
+ 			u64 to = min(from + PAGE_SIZE, wof_size);
  
- 	folio = pmd_folio(orig_pmd);
--	/*
--	 * If other processes are mapping this folio, we couldn't discard
--	 * the folio unless they all do MADV_FREE so let's skip the folio.
--	 */
--	if (folio_maybe_mapped_shared(folio))
--		goto out;
--
--	if (!folio_trylock(folio))
--		goto out;
--
- 	/*
- 	 * If user want to discard part-pages of THP, split it so MADV_FREE
- 	 * will deactivate only them.
- 	 */
- 	if (next - addr != HPAGE_PMD_SIZE) {
-+		if (folio_maybe_mapped_shared(folio) || !folio_trylock(folio))
-+			goto out;
- 		folio_get(folio);
- 		spin_unlock(ptl);
- 		split_folio(folio);
-@@ -2289,9 +2282,8 @@ bool madvise_free_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
- 		goto out_unlocked;
- 	}
- 
--	if (folio_test_dirty(folio))
--		folio_clear_dirty(folio);
--	folio_unlock(folio);
-+	if (!madvise_free_try_prepare_folio(folio, 1))
-+		goto out;
- 
- 	if (pmd_young(orig_pmd) || pmd_dirty(orig_pmd)) {
- 		pmdp_invalidate(vma, addr, pmd);
-@@ -2309,6 +2301,7 @@ bool madvise_free_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
- out_unlocked:
- 	return ret;
- }
-+#endif /* CONFIG_ADVISE_SYSCALLS */
- 
- static inline void zap_deposited_table(struct mm_struct *mm, pmd_t *pmd)
- {
-diff --git a/mm/internal.h b/mm/internal.h
-index bd513f35b139a..3f680c7786eb1 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -442,6 +442,7 @@ void folio_rotate_reclaimable(struct folio *folio);
- bool __folio_end_writeback(struct folio *folio);
- void deactivate_file_folio(struct folio *folio);
- void folio_activate(struct folio *folio);
-+bool madvise_free_try_prepare_folio(struct folio *folio, int nr_mappings);
- 
- void free_pgtables(struct mmu_gather *tlb, struct ma_state *mas,
- 		   struct vm_area_struct *start_vma, unsigned long floor,
-diff --git a/mm/madvise.c b/mm/madvise.c
-index c500f1cbd4987..6f9503f67b2f6 100644
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -659,6 +659,38 @@ static long madvise_pageout(struct madvise_behavior *madv_behavior)
- 	return 0;
- }
- 
-+bool madvise_free_try_prepare_folio(struct folio *folio, int nr_mappings)
-+{
-+	if (!folio_test_swapcache(folio) && !folio_test_dirty(folio))
-+		return true;
++			if (from >= wof_size) {
++				_ntfs_bad_inode(&ni->vfs_inode);
++				err = -EINVAL;
++				goto out1;
++			}
 +
-+	if (folio_mapcount(folio) != nr_mappings || !folio_trylock(folio))
-+		return false;
-+
-+	/*
-+	 * KSM folios can gain new mappings at any time, so we must
-+	 * not clear their dirty flag.
-+	 */
-+	if (folio_test_ksm(folio))
-+		goto unlock;
-+
-+	/*
-+	 * Check under the folio lock that the folio is exclusive: we own all
-+	 * mappings, and there are no references from swap entries.
-+	 */
-+	if (folio_mapcount(folio) != nr_mappings)
-+		goto unlock;
-+	if (folio_test_swapcache(folio) && !folio_free_swap(folio))
-+		goto unlock;
-+
-+	folio_clear_dirty(folio);
-+	folio_unlock(folio);
-+	return true;
-+unlock:
-+	folio_unlock(folio);
-+	return false;
-+}
-+
- static int madvise_free_pte_range(pmd_t *pmd, unsigned long addr,
- 				unsigned long end, struct mm_walk *walk)
+ 			err = attr_load_runs_range(ni, ATTR_DATA, WOF_NAME,
+ 						   ARRAY_SIZE(WOF_NAME), run,
+ 						   from, to);
+
+[PATCH 6.12.y] ntfs3: fix OOB write in attr_wof_frame_info()
+------------------------------------------------------------
+commit 859d777646b5 upstream.
+
+attr_wof_frame_info() reads the array of 4/8 byte offsets that precedes the
+compressed data of a WOF (Xpress/LZX) file.  For each offset it needs, it
+loads the page holding that offset:
+
+	u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
+	u64 to = min(from + PAGE_SIZE, wof_size);
+
+'to' is clamped to the size of WofCompressedData, but 'from' is never
+validated against it.  An image whose WofCompressedData.nres.data_size is
+not page aligned therefore reaches from > to: 'to - from' is computed as
+u64, wraps to 0xffffffffffffffff and ntfs_read_run() copies a full page out
+of a run that does not exist into the single page folio.
+
+For example data_size = 0xfff and a frame whose offset entry lives at
+0x1000 gives from = 0x1000, to = 0xfff.
+
+Reject the range instead: if the page start is at or beyond the end of the
+attribute, the record is corrupt.
+
+Signed-off-by: kkU1444 <1691565877@qq.com>
+Cc: stable@vger.kernel.org
+---
+ fs/ntfs3/attrib.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
+--- a/fs/ntfs3/attrib.c
++++ b/fs/ntfs3/attrib.c
+@@ -1482,9 +1482,15 @@ int attr_wof_frame_info(struct ntfs_inode *ni, struct ATTRIB *attr,
+ 		pgoff_t index = vbo[i] >> PAGE_SHIFT;
  
-@@ -752,37 +784,8 @@ static int madvise_free_pte_range(pmd_t *pmd, unsigned long addr,
- 			}
- 		}
+ 		if (index != folio->index) {
+ 			u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
+ 			u64 to = min(from + PAGE_SIZE, wof_size);
  
--		if (folio_test_swapcache(folio) || folio_test_dirty(folio)) {
--			if (!folio_trylock(folio))
--				continue;
--			/*
--			 * KSM folios can gain new mappings at any time, so we must
--			 * not clear their dirty flag.
--			 */
--			if (folio_test_ksm(folio)) {
--				folio_unlock(folio);
--				continue;
--			}
--
--			/*
--			 * If we have a large folio at this point, we know it is
--			 * fully mapped so if its mapcount is the same as its
--			 * number of pages, it must be exclusive.
--			 */
--			if (folio_mapcount(folio) != folio_nr_pages(folio)) {
--				folio_unlock(folio);
--				continue;
--			}
--
--			if (folio_test_swapcache(folio) &&
--			    !folio_free_swap(folio)) {
--				folio_unlock(folio);
--				continue;
--			}
--
--			folio_clear_dirty(folio);
--			folio_unlock(folio);
--		}
-+		if (!madvise_free_try_prepare_folio(folio, folio_nr_pages(folio)))
-+			continue;
- 
- 		if (pte_young(ptent) || pte_dirty(ptent)) {
- 			clear_young_dirty_ptes(vma, addr, pte, nr, cydp_flags);
--- 
-2.53.0
++			if (from >= wof_size) {
++				_ntfs_bad_inode(&ni->vfs_inode);
++				err = -EINVAL;
++				goto out1;
++			}
++
+ 			err = attr_load_runs_range(ni, ATTR_DATA, WOF_NAME,
+ 						   ARRAY_SIZE(WOF_NAME), run,
+ 						   from, to);
+
+Both apply clean here (git apply --check, no rejects); the 6.18.y hunk
+lands with a line offset only.
+
+Two deliberate details:
+
+- The hunk context stops at attr_load_runs_range() on purpose.  6.18.66
+  calls ntfs_read_write_run() on the next statement and 6.12.y calls
+  ntfs_read_run(), so keeping that line out of the context lets one body
+  cover both branches.
+
+- With the range rejected, _ntfs_bad_inode() marks the inode bad, so
+  pread() returns -EIO and logs the inode instead of writing a page into
+  the one-page offs_folio.  Same observable behaviour as 7.3.7.
+
+Reproducer image and the static pread helper are available; I can resend
+with them attached, and I can run the image against the patched 6.18.66 to
+confirm the KASAN report is gone.
+
+Thanks,
+kkU1444
+
 
