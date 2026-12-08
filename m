@@ -1,50 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757770;
-	b=txI1KTMTSHBdEgyppht0ng504SqMJ1haDbn1+tia6cuF8FA4yNJB2F1HHceLl1XG5CfE
-	 Er/KtWQgspR6PSBkVWOqzkawufAxTzfSliyFQ71mpKO0SjdHE6Eb7MG9v48qudQlHfKYP
-	 P6lbsBUkx9MewRpZe5YjBKtRRl+GKCwyPNTjp33mH5d9gN+XF+jw79OP/YdzdQTVANBjy
-	 qxxZtKQZtZA3shTsgOyyqNuSGsp803yAR23u0ArBnFgJiAqQwd8UoU6jUHrCGnLdsGiFn
-	 EmQ50oeJxgMJP+gGyUvw1561mqcVUomSOSe1NNabA021+h0NL0FHSKXypgBrCIwCoSQ==
+	t=1796757905;
+	b=yXYKx1ZSvnvkYGknlN4n8XZdyf0RWTPJLBkaxQifV0ClFg6vorX/K0wSLpLs2eatPJfe
+	 TNQvuWI5kci2RwVDhaDfOt5gQPGTqN9g58+cXaWiLbotlESFEtzz3DKywVWTSfxygj+A6
+	 54tc4Jdf6eY2W+grw1dxtAQu7nVl3g1J0rUhhGewBcNja5f/oXiiEZMUcHGMBxCUxM3FD
+	 RFikLb9A5J7TOgmcfu9f3gqHLQhgncBqPa2E31KFJKfNX0rAuNCI1+PG9janOHLkuzroO
+	 12dweMo+5TdjttwMeRWipYF7X9h1VEbmAsW9ook+jPyX9Km8kaArzHUBsY/3h0oSw7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757770;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=l3b7qFEha3A4w6GI74M5cQImCzEIM+tpogG+/xApx6Y=;
-	b=MGDrF+rv1eiOTwJph3ZCG46Shcg0ra+ae/xG0mjYEaEqInSS+QmxrTBlRcHoOqeikG7L
-	 hYgUruC5WiXivl0ivpyVJaUhiOzvhGNmUlT1ds8h1vlaoFU79UuJV6RelelOTAW4435BE
-	 RZVSc+ShdPd5pazH47iWOBfMn6swhsZqfBlKdflPHHMfImBgsbMudVILEJLoel+ykzJIj
-	 qNAWiPDhWFnktNoIvzSJ+mGECXx3hZ5+0JPRHLYow0AfdfQaVjdX+FXZHuC/i9bIktSC8
-	 3Mtg0p670nRcYe2OsvHnhgtsXbMTR6LiS6hl2aDN9jhlu+XkLuKLtFpOYDPXOHUgUHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757905;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=S6j8+4/j/plzuhZBfKo1qH1y1VEqUBzXwZWA56g2dxM=;
+	b=x+R/cJe6sN9toJceZa6DXkng13EmsPI0bq1Nr4a+yEjTJjiDcyF+MndKwFBEU/m8ic9X
+	 qRYG/suSlf0v91i72lQpyE3qnEUY2DjdY00WeoecMB4NX3T1mN7Oe/5N7ex1JXHrjUbnd
+	 8l+6o0x6IasGFCvc0Qu/ftkmijd3s9JMuX/YuwSwxzkDTrhfnWLZeZMCEUQ/A8RsF4/SM
+	 T7TBqCYEES39tdX+gV3mifCCGo4zOblq719KQMSjzBbwEzCbzakkomq/xv0vHnYuUyyyW
+	 1NfCbIVuGyJHMYssaJXhh/Qo+gKPADiHaDL+z23JHZj7427YyVgwRTNioVMmmAIEUBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZiElhEwp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evN9qqdo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5991606A31D;
-	Tue,  8 Dec 2026 19:22:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9174606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 19:25:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZiElhEwp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 189D31F0092B;
-	Tue,  8 Dec 2026 19:22:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796757770;
-	bh=l3b7qFEha3A4w6GI74M5cQImCzEIM+tpogG+/xApx6Y=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ZiElhEwphKVJvvw4beV2GpvpnpRWf1kgtanEgqiogrTH03nPuggm5zcCkjavGmEor
-	 u3NU24vAUJM+BpYr2BuNhmx0g/yc+0PlUxo1en6sDdEN7yak5UP81cxhHI3rHOGdau
-	 z4f9ObDNUGBTAGZs6GiQrCYqkRckEXIooMhIY3uo=
-Date: Tue, 08 Dec 2026 11:22:49 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,osalvador@suse.de,
-	muchun.song@linux.dev,david@kernel.org,limy83@chinatelecom.cn,
-	akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208113446.10842-1-simplemessager@163.com>
-References: <20261208113446.10842-1-simplemessager@163.com>
-Subject: + mm-hugetlb-restore-enomem-on-uffdio_copy-allocation-failure.patch added to mm-unstable branch
-Message-Id: <20261208192250.189D31F0092B@smtp.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evN9qqdo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 046331F00A04;
+	Tue,  8 Dec 2026 19:25:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796757904;
+	bh=S6j8+4/j/plzuhZBfKo1qH1y1VEqUBzXwZWA56g2dxM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=evN9qqdors7BDqJnOzbn08LJIVQy8YdvAebqYh3pZ6SypqzzRivbEsVFD8EOOo3BW
+	 685YfTWK2b/ZzIJdxvc10EHA3IcZn5myNLts1NyLZwdApXZc5kUbz2OEwTqsxsCBnb
+	 K42MNOwtrVDEPzy94loWlK2pf0ayL57uxGQkMleVKA/nIBMASnQ4Ot/sblYyJnLmRt
+	 nkdfYKt6Wx57nB0bLpvolGEHtoc5tLpsZe/rdu4mxOMh06yL6G0VUmek98E01yrPK/
+	 iiQlXjw0m+maW0LnKOS2DPmOtHknUnbQ9920SAIQQQ3D2UzDu1VrBvK3whwM7EXJCa
+	 2hMVjsup2RCUQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Kamalesh Babulal <kamalesh.babulal@oracle.com>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3.y 1/2] kho: docs: fix scratch_phys debugfs cross-reference
+Date: Tue,  8 Dec 2026 14:25:01 -0500
+Message-ID: <20261208192446.3533744-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120804-crumpled-camisole-3fcd@gregkh>
+References: <2026120804-crumpled-camisole-3fcd@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,94 +58,39 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+From: Kamalesh Babulal <kamalesh.babulal@oracle.com>
 
-The patch titled
-     Subject: mm/hugetlb: restore -ENOMEM on UFFDIO_COPY allocation failure
-has been added to the -mm mm-unstable branch.  Its filename is
-     mm-hugetlb-restore-enomem-on-uffdio_copy-allocation-failure.patch
+[ Upstream commit dc645f2db7539352404525dd1b80236520fb39eb ]
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-restore-enomem-on-uffdio_copy-allocation-failure.patch
+The scratch_phys documentation incorrectly tells users to use it
+together with scratch_phys. It should refer to scratch_len, which
+provides the length of each scratch region.
 
-This patch will later appear in the mm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+Signed-off-by: Kamalesh Babulal <kamalesh.babulal@oracle.com>
+Link: https://patch.msgid.link/20260909103001.2423403-1-kamalesh.babulal@oracle.com
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Stable-dep-of: 0e88c65680e2 ("kho: don't release incoming bootmem areas when kho_init() fails")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ Documentation/admin-guide/mm/kho.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Mingyu Li <limy83@chinatelecom.cn>
-Subject: mm/hugetlb: restore -ENOMEM on UFFDIO_COPY allocation failure
-Date: Tue, 08 Dec 2026 19:34:19 +0800
-
-Commit 060b6c72ce94 ("selftests/mm/uffd-stress: make test operate on less
-hugetlb memory") accidentally included a diagnostic hunk in
-hugetlb_mfill_atomic_pte().  The hunk uses hugetlb_walk() to classify an
-alloc_hugetlb_folio() failure as -EEXIST when it returns a non-NULL PTE
-pointer.
-
-mfill_atomic_hugetlb() calls huge_pte_alloc() before invoking
-hugetlb_mfill_atomic_pte(), so the destination PMD slot already exists. 
-On x86 and arm64, huge_pte_offset() returns a pointer for an empty PMD
-slot as well.  Consequently, the diagnostic hunk reports -EEXIST for folio
-allocation failures while the destination PTE remains empty, instead of
-returning the allocation failure as -ENOMEM.  Userspace userfaultfd
-handlers can then misinterpret an out-of-memory condition as an already
-populated page.
-
-Remove the accidentally merged hunk so that allocation failures return
--ENOMEM again.  Keep the uffd-stress hugepage reservation change intact;
-it is the actual test-side fix for the racy allocations.
-
-Reproduced on arm64 under QEMU with an empty hugepage pool: UFFDIO_COPY
-returned -EEXIST with the destination PTE not present before this change,
-and -ENOMEM with the PTE still empty after it.  uffd-stress
-hugetlb-private 128 32 passes before and after the change.
-
-The analysis, reproducer, patch, and testing in this commit were assisted
-by an AI coding assistant.
-
-Link: https://patch.msgid.link/20261208113446.10842-1-simplemessager@163.com
-Fixes: 060b6c72ce94 ("selftests/mm/uffd-stress: make test operate on less hugetlb memory")
-Signed-off-by: Mingyu Li <limy83@chinatelecom.cn>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-7c419b15-b76f-4716-a7e2-14621e77e469
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: <stable@vger.kernel.org>
-
- mm/hugetlb.c |    5 -----
- 1 file changed, 5 deletions(-)
-
---- a/mm/hugetlb.c~mm-hugetlb-restore-enomem-on-uffdio_copy-allocation-failure
-+++ a/mm/hugetlb.c
-@@ -6657,11 +6657,6 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
+diff --git a/Documentation/admin-guide/mm/kho.rst b/Documentation/admin-guide/mm/kho.rst
+index 2f339cf152812..c2e7b8579b9cd 100644
+--- a/Documentation/admin-guide/mm/kho.rst
++++ b/Documentation/admin-guide/mm/kho.rst
+@@ -104,7 +104,7 @@ stabilized.
  
- 		folio = alloc_hugetlb_folio(dst_vma, dst_addr, false);
- 		if (IS_ERR(folio)) {
--			pte_t *actual_pte = hugetlb_walk(dst_vma, dst_addr, PMD_SIZE);
--			if (actual_pte) {
--				ret = -EEXIST;
--				goto out;
--			}
- 			ret = -ENOMEM;
- 			goto out;
- 		}
-_
-
-Patches currently in -mm which might be from limy83@chinatelecom.cn are
-
-mm-hugetlb-restore-enomem-on-uffdio_copy-allocation-failure.patch
+ ``/sys/kernel/debug/kho/out/scratch_phys``
+     Physical locations of KHO scratch regions. Kexec user space tools
+-    can use this file in conjunction to scratch_phys to determine where
++    can use this file in conjunction to scratch_len to determine where
+     it should place its payload images.
+ 
+ ``/sys/kernel/debug/kho/out/sub_fdts/``
+-- 
+2.53.0
 
