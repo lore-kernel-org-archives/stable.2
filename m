@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752377;
-	b=wWVbhkZsG83K8KFOqZoWIVpYl/eOc4BJOJtyDVm5tgflt0ia2RtNTZUPffmNBymTmm+7
-	 LhXkZ/FMqtcLZeBzJ29U0saWn3hoeVchZ7lEM2NR0KrPZKdHXYjlMliZZMoAIWYvlpqM4
-	 oaD9dNKE++Brggnf3ejzUrW/ZBV3X1x1wtJPlz/06nHgHwo2YR5jEVe3bhD7RvQFPbudF
-	 1NHWGrDIBkwXvg3TiOu8WKP0VOHPUeg27CyeQFOL3DKKYx/p/+tsmq53eplv0S5QjeUiK
-	 o3X+OhudWZunWG7+7YBIy89Z521tASpRhJpLhXwk1aXaxLi6F8uxUnMajXmGtUHxEJQ==
+	t=1796752384;
+	b=Xl0afdO5Nk4QCEhHrONk+WjvOzFsUWpmKfdvkqu5oQ/+fZzqJcrJdI5YsqgsUKrn0Gir
+	 xof6S3+q1IPzqnXkvxfC68G2EeBqnVGyufduEuN09jexCL4QHCa6iV/LAqZop2u8CXcqk
+	 MGLp/rA68w7Z+TEE/4do3PBVHREt1aF3I7vcCVhcX2ohB68uvsOZ64Knl7QXNNf0+kR2o
+	 H/qdpYpfhYkcOWXlXX/BViVkoUAK+rIFuvO5Ce/dhgbGOT0t0E0EUekDxqbeaONQKSg2V
+	 uc7/wb4NOV+CJcmcVjXJjxR5wMTeEjYLwl+CBqSmFb+hV81H2pCvYPKo2hyAJ5U62Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752384;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=OW6e0R7Xv+ztpEeWLKVeUjHQJ1sDykm5s6CRC1bveBw=;
-	b=b5ArdH4D73C3UkG1Z1sZmYi/lurkEMdGRg4N/tD9dN9EO/7BCg4MajMk3gsz4t962H2w
-	 U4h1Ky65kL/RWtR22WD1/DOPzkWD5sAxFR0E7KgwkuJEPQL5HJPWrVcEbFpmXOX0hHRb+
-	 dHDQEpgPbYt8Syft6XRgrXhQlkzcpxGe/xpA6K/3pPRGEWouUmeLKmIpu5j0/jDhAS86D
-	 TReZhHvhp/Oex3iw84G7HVfso9iP5z+2kL0lXlG9W3NyXvadxIbkfUiH2LzZF6cIxfbsx
-	 DjsIE4CpO0B1QKrpA5H+0i3LQt7T78fol3rrS7IzOgrF/RplHzZAQHGt5sNLC1xD7UA==
+	bh=U2qE6Z8R2f/trl1NIsja4fEkDD8Luw9dZ7065oa5vIA=;
+	b=Nv9CDvkzl9x1GQQRPbR1llCBea2o9iCdJebOT133+l0kAie945XVAeJFeHPCxDDPUfib
+	 z/5G+YiQGx95b5YU7PtDY4kWvJkD34SnCpmUbRPpl0O6oWCtoGIjop2Kj35t3FaBlu0IK
+	 k3Wdnh8A3r6f7yV1DmoJWjEb/mJCFUi6dRa7u8nblUCI5N9KlGN2+zSjYn7yhLvS/UO1W
+	 kxdEaUfwM2voGBiC8BezseWpB6QU6gyKHhMaYQA6p3QN7upY7dJbhShkUOhS+ov5+cpWr
+	 zmRoN226LJKxBaCIh9Bv55GIfzOKHi/k18/RzasPlDa5W5Ppm5t74AA5kn6cTenx6vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXfVW6qp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBlD0BbL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC625606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:52:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B27606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:53:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXfVW6qp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C47E1F00A04;
-	Tue,  8 Dec 2026 17:52:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBlD0BbL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 303CD1F0092B;
+	Tue,  8 Dec 2026 17:53:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796752377;
-	bh=OW6e0R7Xv+ztpEeWLKVeUjHQJ1sDykm5s6CRC1bveBw=;
+	s=k20260515; t=1796752384;
+	bh=U2qE6Z8R2f/trl1NIsja4fEkDD8Luw9dZ7065oa5vIA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OXfVW6qp1OcmM8LHOYIfQaQ/lUTKnHWupdXwdRcM1TQOLZsm0nsoqbVSRyWNQDTig
-	 haYtv7emihsHGRxwG8nGyhY+BDkR5snGEqLhodTSPTo/HXElPrlO8VdXoLDnrKQZCn
-	 YksB8V+KKFxBFT7HZdH6kCT0F7tO+FnEbzE1ALczgmWGsRRlq5q3f2OZ1C+JG8HFR0
-	 W3OTiey0z6mRBifzm/RlKAU5hHV39k9KkqniR4iBoCnSUhf2RDbDTQWOj5K4Y7M5FI
-	 xse6c0GU8xUlAHLT8RMGmOXJeXpxzLk9blGiY61MoWsQdWfYx96kcLQV/EFIaDHMQe
-	 znlC3X2fXoqlw==
+	b=nBlD0BbLSubRmfw2MEtFLTmVedQxpctMqnYZWtHrsAHfOYCvrnkeD1eYMu6/lbKLN
+	 +k19i7qAw+MSvrk7mHD1BiB6XMXXBj1fyfkfdACeeHkDCPSeaC5rUGzE6VpkAVYUAY
+	 z4Xix8xs5KaLRMFcpB7qC7HTUPqS6oeIAMttbBUwi5Oq+0mOT/dc3sx5YrTE0Pfg5q
+	 NpWguvHx5963XeUFEJjVGLxVBCy0RhrtoA0noxJOoYrbj32dJv3I4udnCgFlEZDav4
+	 ftSGmOuciX9ZmkMEWiEzb1FybGZ5l87vp+pqLhFTsdm9fFT1GVOC2MXf5iZVlcukeT
+	 9sGrxzZdneqpw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
+	Chris Mason <mason@kernel.org>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Barry Song <baohua@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Zi Yan <ziy@nvidia.com>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Chris Down <chris@chrisdown.name>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 2/2] net: skbuff: limit folio refcount when splicing from sockets
-Date: Tue,  8 Dec 2026 12:52:54 -0500
-Message-ID: <20261208175236.3247733-2-sashal@kernel.org>
+Subject: [PATCH 6.1.y] mm/huge_memory: use NOFS when allocating while splitting folios
+Date: Tue,  8 Dec 2026 12:53:01 -0500
+Message-ID: <20261208175236.3250356-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208175236.3247733-1-sashal@kernel.org>
-References: <2026120756-degree-immovable-48c7@gregkh>
- <20261208175236.3247733-1-sashal@kernel.org>
+In-Reply-To: <2026120720-luckily-partition-aa1c@gregkh>
+References: <2026120720-luckily-partition-aa1c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,164 +70,108 @@ Content-Transfer-Encoding: 8bit
 
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-[ Upstream commit ee511454c59ba3d8a5a8e4118dcc659204db81ba ]
+[ Upstream commit b4f63023d7cc2cd824f982a6f76ceb462b51fed7 ]
 
-Various networking features support splicing data from sockets into
-pipes (TCP, AF_UNIX, KCM, kTLS), whereby spd_fill_page() takes an
-additional page reference for each fragment, while the skb keeps its own
-reference until it was fully consumed. This allows for exceeding folio
-refcount limits.
+Splitting a file folio might allocate memory for the xarray and call
+filemap_release_folio(). If either ends up in direct reclaim or
+compaction with __GFP_FS, we can deadlock on the folio lock.
 
-This is not specific to large pagecache folios, but with them it is a
-lot easier to reach the refcount limit, as page table mappings can cheaply
-create many references.
+For example, when reclaim evicts the inode through the dcache shrinker
+it can wait in truncate_inode_pages_final() for the folio that we hold
+locked:
 
-Let's use try_get_page() in spd_fill_page() and stop splicing with
--EFAULT if that fails. To propagate the error, add an "err" output
-parameter to spd_fill_page(), __splice_segment() and __skb_splice_bits().
+    try_split_folio()
+      folio_lock(A)
+      split_folio_to_list(A)
+        xas_split_alloc()
+          try_to_free_pages()
+            super_cache_scan()
+              prune_dcache_sb()
+                iput_final()
+                  evict()
+                    truncate_inode_pages_final()
+                      folio_lock(A)
 
-If we could not splice anything, return the error from skb_splice_bits():
-returning 0 would make the callers (TCP, AF_UNIX, KCM, kTLS) report EOF,
-although data is still queued. The callers already handle errors.
+This example requires that nothing else holds a reference on the inode,
+and can be triggered most easily with FUSE, which evicts inodes on the
+last reference.
 
-Use -EFAULT, consistent with splice_folio_into_pipe().
+We really must not allocate with __GFP_FS while holding a folio lock. As
+Willy explains [1], direct compaction can also trigger deadlocks.
 
-Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
-Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
-Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
+Further, xas_split_alloc() charges the XArray nodes to the memcg, and on
+cgroup v1, memcg reclaim waits for file folios under writeback if
+__GFP_FS is set. That can deadlock if writeback waits for a folio lock
+that we hold, for example with ext4.
+
+Let's fix it by splitting folios in a NOFS scope, so callers don't have
+to care. A NOFS scope also covers allocations that filesystems make with
+their own gfp flags, for example in filemap_release_folio().
+
+On NFS, splitting folios with pending writes or ongoing writes to
+fscache might now fail slightly more often, until these writes have
+completed. On netfs, only folios that are being written to fscache are
+affected. All fairly irrelevant.
+
+This has medium urgency.
+
+Fixes: 6b24ca4a1a8d ("mm: Use multi-index entries in the page cache")
+Fixes: eef88fe45ac9 ("s390/uv: Split large folios in gmap_make_secure()")
+Fixes: 789763523fb4 ("xarray: honor XA_FLAGS_ACCOUNT in xas_split_alloc()")
 Cc: stable@vger.kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Link: https://lore.kernel.org/r/awSgk1VTUsiVQOAT@casper.infradead.org [1]
+Link: https://patch.msgid.link/20261124-migrate_reclaim_deadlock-v2-1-03cc147e1e36@kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-4-a6f600a5634a@kernel.org
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ sashal: Moved the NOFS scope from __folio_split() to split_huge_page_to_list(), after the writeback check. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/skbuff.c | 38 +++++++++++++++++++++++---------------
- 1 file changed, 23 insertions(+), 15 deletions(-)
+ mm/huge_memory.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 6711f0e423efc..9f3d96578ad7e 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -2923,11 +2923,12 @@ static bool spd_can_coalesce(const struct splice_pipe_desc *spd,
- }
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 08ea68bcf7461..8d94fc8d9e567 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -2698,6 +2698,7 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
+ 	struct mem_cgroup *memcg, *old_memcg;
+ 	struct anon_vma *anon_vma = NULL;
+ 	struct address_space *mapping = NULL;
++	unsigned int nofs_flags;
+ 	int extra_pins, ret;
+ 	pgoff_t end;
+ 	bool is_hzp;
+@@ -2714,6 +2715,14 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
+ 	if (folio_test_writeback(folio))
+ 		return -EBUSY;
  
- /*
-- * Fill page/offset/length into spd, if it can hold more pages.
-+ * Fill page/offset/length into spd, if it can hold more pages and we can
-+ * take a page reference.
-  */
- static bool spd_fill_page(struct splice_pipe_desc *spd, struct page *page,
- 			  unsigned int *len, unsigned int offset, bool linear,
--			  struct sock *sk)
-+			  struct sock *sk, int *err)
- {
- 	if (unlikely(spd->nr_pages == MAX_SKB_FRAGS))
- 		return true;
-@@ -2941,7 +2942,10 @@ static bool spd_fill_page(struct splice_pipe_desc *spd, struct page *page,
- 		spd->partial[spd->nr_pages - 1].len += *len;
- 		return false;
- 	}
--	get_page(page);
-+	if (!try_get_page(page)) {
-+		*err = -EFAULT;
-+		return true;
-+	}
- 	spd->pages[spd->nr_pages] = page;
- 	spd->partial[spd->nr_pages].len = *len;
- 	spd->partial[spd->nr_pages].offset = offset;
-@@ -2954,7 +2958,7 @@ static bool __splice_segment(struct page *page, unsigned int poff,
- 			     unsigned int plen, unsigned int *off,
- 			     unsigned int *len,
- 			     struct splice_pipe_desc *spd, bool linear,
--			     struct sock *sk)
-+			     struct sock *sk, int *err)
- {
- 	if (!*len)
- 		return true;
-@@ -2973,7 +2977,7 @@ static bool __splice_segment(struct page *page, unsigned int poff,
- 	do {
- 		unsigned int flen = min(*len, plen);
- 
--		if (spd_fill_page(spd, page, &flen, poff, linear, sk))
-+		if (spd_fill_page(spd, page, &flen, poff, linear, sk, err))
- 			return true;
- 		poff += flen;
- 		plen -= flen;
-@@ -2985,11 +2989,12 @@ static bool __splice_segment(struct page *page, unsigned int poff,
- 
- /*
-  * Map linear and fragment data from the skb to spd. It reports true if the
-- * pipe is full or if we already spliced the requested length.
-+ * pipe is full, if we already spliced the requested length, or on error.
-  */
- static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 			      unsigned int *offset, unsigned int *len,
--			      struct splice_pipe_desc *spd, struct sock *sk)
-+			      struct splice_pipe_desc *spd, struct sock *sk,
-+			      int *err)
- {
- 	struct sk_buff *iter;
- 	int seg;
-@@ -3004,7 +3009,7 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 			     skb_headlen(skb),
- 			     offset, len, spd,
- 			     skb_head_is_locked(skb),
--			     sk))
-+			     sk, err))
- 		return true;
- 
++	/*
++	 * We might allocate memory while holding the folio lock. Direct
++	 * reclaim or compaction could try evicting the inode, isolating and
++	 * locking our folio, or wait for writeback on cgroup v1, to then
++	 * deadlock on folio locks.
++	 */
++	nofs_flags = memalloc_nofs_save();
++
  	/*
-@@ -3015,7 +3020,7 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 
- 		if (__splice_segment(skb_frag_page(f),
- 				     skb_frag_off(f), skb_frag_size(f),
--				     offset, len, spd, false, sk))
-+				     offset, len, spd, false, sk, err))
- 			return true;
- 	}
- 
-@@ -3025,10 +3030,10 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 			continue;
- 		}
- 		/* __skb_splice_bits() only fails if the output has no room
--		 * left, so no point in going over the frag_list for the error
--		 * case.
-+		 * left or on error, so no point in going over the frag_list
-+		 * for the error case.
- 		 */
--		if (__skb_splice_bits(iter, pipe, offset, len, spd, sk))
-+		if (__skb_splice_bits(iter, pipe, offset, len, spd, sk, err))
- 			return true;
- 	}
- 
-@@ -3037,7 +3042,8 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 
- /*
-  * Map data from the skb to a pipe. Should handle both the linear part,
-- * the fragments, and the frag list.
-+ * the fragments, and the frag list. Returns the number of bytes spliced,
-+ * or an error if splicing failed.
-  */
- int skb_splice_bits(struct sk_buff *skb, struct sock *sk, unsigned int offset,
- 		    struct pipe_inode_info *pipe, unsigned int tlen,
-@@ -3052,12 +3058,14 @@ int skb_splice_bits(struct sk_buff *skb, struct sock *sk, unsigned int offset,
- 		.ops = &nosteal_pipe_buf_ops,
- 		.spd_release = sock_spd_release,
- 	};
--	int ret = 0;
-+	int ret = 0, err = 0;
- 
--	__skb_splice_bits(skb, pipe, &offset, &tlen, &spd, sk);
-+	__skb_splice_bits(skb, pipe, &offset, &tlen, &spd, sk, &err);
- 
- 	if (spd.nr_pages)
- 		ret = splice_to_pipe(pipe, &spd);
-+	else if (err)
-+		ret = err;
- 
+ 	 * switch to folio's memcg as xarray node allocation can happen and
+ 	 * needs to charge to it.
+@@ -2854,6 +2863,7 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
+ 	set_active_memcg(old_memcg);
+ 	xas_destroy(&xas);
+ 	count_vm_event(!ret ? THP_SPLIT_PAGE : THP_SPLIT_PAGE_FAILED);
++	memalloc_nofs_restore(nofs_flags);
  	return ret;
  }
+ 
 -- 
 2.53.0
 
