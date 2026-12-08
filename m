@@ -1,94 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716409;
-	b=HqS/TlJqX91OsyZsWCDYWkmU1LiaaEbNwHfPf6xBT+EV/r5hwtp72mOFyYXMyd9wrdMY
-	 IfGUQniv4jl95Qm09vbAXuNV/D5lnbpoqA4Y8aAoRBAUqjG4TcAPn8CeHAcXjc33a7Y11
-	 5rSU/7Wh4of/xiFLazfmoOD6Au1eEz0VR5I+1FiB6SDjoE1h8uN1OSt8UFaJIfvrfpiXH
-	 vgpUn3PKJHhGufB50/dnVDE+dzUmfYAqA9BK5hk6jygZwxYIr3cCnnkDtLX879+kRJcE4
-	 oDs8x50daP1MtWZikoQAJYwCOnD4/BwIKpEIlBlKo0nruOv5Peerm+8T1OHNuFrpzHw==
+	t=1796716410;
+	b=p5YqFcgwHZOmKneMvXQfK0nr/oA4GjcBEtxz1wg/yN7BTz6S6EWNK+qwiSHfSnYy2J3J
+	 Re8ukfW/R5IDXkcNAKp6qcmTLSsmbEegLAu6gCJr5v4kjPg3UC1H/PWxSAB2NGRFLQX+O
+	 3ZRvuzBPcv6YeHv135VGfgiSChuL86NP9rL6STnNkfnaEV94MJ3d3eeTcEwsON3bgF2nV
+	 xftdCb7keRkqVWqufugloOOTov8m/J74rln7ojaRtMt7OharvdFEzG8/yBxTTWiL+ksG4
+	 UxEgrmsp/2sTMq3qYjS8P+JORouNLuGoHFEMSkHAJxHIQ9zRTXNycIsaUOZoNODMIAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716409;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=J8HUIqXAN6sVwJTFkIFYtrLDtGNnZ5adu1F3rEctQJc=;
-	b=W3CHEGwE2suJlfUJt0qCnvR8eIkhYklw4lUJVbQwTGo8EbHU85knoQvb2UxIt4aCmTo1
-	 R8mvLBxxg30KAA6Zb8YPNmfkjtl59FsBC4MIQ1zLMtnm0peC4BH52P5cGa3cigdsoHjGK
-	 95y34sUO8V11Yg8STIkuNSPkLUZPKzN9Af2h9/OK56VdmrPEsf4BS+x01ZFEj1V3A0LhM
-	 NDQGAjg7ACqQQvzEhO2VU2Uv7U34KEE2M7+Sy5HVknmLBiuljG6Y55FhcJDJVWlkiwv5a
-	 X32qxGWugrpvsYlkT39pToaMxJUcGkkGpuBQMqTpt5ybqvnrIPfJ5zRMtILATKFF1sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716410;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Q5EdyOTmJxbwktcXJplMWgPVMiKQTUo9lnKt4SaQxAA=;
+	b=K9FsFofU0toSewPfX/neLLmUDljjPQEE6j4pD8j3XUqwCKBhV03zEZq/Jww59sz1hbIh
+	 fNNU/eN6FGl4+8czDSKqA1UL1zCmWUMkIudOVTpFj9hkZ/qbE60RL+tt9JEWgty0JQMe1
+	 QfC96nL/i3MuxnEcnFRLVcKDjlOG0vfEO45AnrXBd0CZgfUEb9kPHyim9uzFgYgoK+IJg
+	 5MOGHBGmKdvVPvNkbPuh0ez7xm+pOiEZxWGk86H9ZyRApzr1I211V7evMfBLV/CFLqm/1
+	 alfGAAmralhaorR28WujN+nGc2dEcO6TieLWxPo3ljiHLIznJIbc4gtPbgViivgsAew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=EqVRaZ+m;
-	arc=none smtp.remote-ip=209.85.222.225
-Received: from mail-qk1-f225.google.com (mail-qk1-f225.google.com [209.85.222.225])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KitV07Ed;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D7A606A339
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 07:53:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05D7A606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97D96606A338
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 07:53:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97D96606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=EqVRaZ+m
-Received: by mail-qk1-f225.google.com with SMTP id af79cd13be357-9496317b730so491865385a.1
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 23:53:28 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796716408; x=1797321208;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J8HUIqXAN6sVwJTFkIFYtrLDtGNnZ5adu1F3rEctQJc=;
-        b=WLfBGg6apl9cZ29PZKu3MPXPqRgMviRDr4LqR+2PiZq6i/KHHyaB+NZp8wIy0OkUHf
-         ByiK/k0vCkrqcvQUr3RYuQ/Og0qFFA+SxugKOLq3X9kPaGMRQ+zhMG5h9b+Z3LuDIWgQ
-         Kt3BVOLlNaKK9NEBdNyIQw01ipZIYM+xWDQ0avCgMBZ4ytqOxvO887d0s5Lh5OGQnmsL
-         5g6klHYMx8AXSNtQm/qfVcH334J3yYwCexE3t5rjD6MEW/hI8vLJeFJjDdRUK1AjqNAa
-         cVQH65ICW55hWheRbBZldxOMFLM5nq/B7itTmt57lRIukQXYkIHeff4B5XxZmBCWV0+k
-         uNIQ==
-X-Forwarded-Encrypted: i=1; AL+hErEotR1iE6BSmo3PBs7AYCM01jCggyEepy8VRh2y2Ds6DU/AF35QesrU2JIg+Rup24nFj+MGaZs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ChgxtJICdc5updVRYAILfyPYOsQjtHWrnAO27FYg8O5A9XIVN
-	XMUox0ZxvVojTVZGMyZRClG3hmWM1qwvUvzJCkLK+6o13cuTbLU8sVtiJdUN0sYYTMIBk9+JcDU
-	MxxbyMveaa++T0Z9RFH2MsfcWIFFL2WjNVrF5Tr6kww3l4d1VuK2nKU/fJLZwJbuVTfhJM7dQdy
-	Pf0vAgyZ1IkR3BmV8PrvUBnD8MPIUxo9zesOUsDhJqv0r+Zz9H1Z5odew8MNb9dJYE/Fcxhd9kD
-	f9ctAz43tE=
-X-Gm-Gg: AZFdTZegGuHttxcg3JREW6I0w6k6Ock/gN8RSv8Y3sc8HgW1SW7nqsahj2500OAd4BY
-	ARoJBLRO3L2N3MjbZb/TPXUdClKI4/jEWhIaNxgRsIiHFak8tGpXHkJ1ZuL7uFL7RfZa3qoxc3J
-	zIoKqhVZpU98FqiD1+AI682OfohmGSuVNAeIAkojZJN1QveAsPDLS6uxXRQXrtwEEadiWGmZG55
-	dV3ZhP+70dd0u/Xe17a6499fOXfY1tXzmIghAAoMLRoXQKKU/YdEvkQml2GU222p6/EypWzMZIq
-	sz+k15GWdek1ssnHmS4fvRzRv9pl50FQ5DrWOgMktpfYNH6dgKB9vJyvJ89a/7S/40hXgn551me
-	5JZt3cQcvLMrjcGb9nRQJ5lQI7aRkfHb99hwSnkWQ2hFZ+WJLa95NYnYmQ/v882L9sGsDvMUtWJ
-	LRyDD9q0hhu6VNCk1aF7D5tb2LydYsf0YpqHc=
-X-Received: by 2002:a05:620a:1727:b0:939:f49c:1b30 with SMTP id af79cd13be357-94a827b875emr2171588085a.13.1796716407808;
-        Mon, 07 Dec 2026 23:53:27 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id af79cd13be357-94a7e7a771dsm89627985a.14.2026.12.07.23.53.26
-        for <stable@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 07 Dec 2026 23:53:27 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-ed1-f69.google.com with SMTP id 4fb4d7f45d1cf-6b6fb975053so591342a12.0
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 23:53:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KitV07Ed
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f05bc71e01so26555555ad.0
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 23:53:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796716405; x=1797321205; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J8HUIqXAN6sVwJTFkIFYtrLDtGNnZ5adu1F3rEctQJc=;
-        b=EqVRaZ+mftOhLf3UV0VNfW3czX23kssIL+7LzhW4rycyiV8a3sd6I1qLBJjewVi+BM
-         jeDjoDLkucgUEoYuuHwrfRuvRosTVHVaYkjbvUzn4hSZaKWvHhGudFbmPdJVHj9m70uF
-         VbLnA0fdrh6OxdCgiGuWcorrP+DLui9qV70aw=
-X-Forwarded-Encrypted: i=1; AL+hErElKFjJEaFmkxKGjTSpfrIoD/HyCAujcsBVKNfH6V+0qCPZQ2JFAFodkTD+5k5wDUvdWPT4UlM=@vger.kernel.org
-X-Received: by 2002:a05:6402:2714:b0:6ba:144f:ae49 with SMTP id 4fb4d7f45d1cf-6bcc213f1d4mr6995784a12.27.1796716405620;
-        Mon, 07 Dec 2026 23:53:25 -0800 (PST)
-X-Received: by 2002:a05:6402:2714:b0:6ba:144f:ae49 with SMTP id
- 4fb4d7f45d1cf-6bcc213f1d4mr6995775a12.27.1796716405284; Mon, 07 Dec 2026
- 23:53:25 -0800 (PST)
+        d=gmail.com; s=20260707; t=1796716409; x=1797321209; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q5EdyOTmJxbwktcXJplMWgPVMiKQTUo9lnKt4SaQxAA=;
+        b=KitV07Edyw7WGZSUNBDtOGCbesRMnb4ZmktpgfQCILc8yJfRBTtVBsQ1cpl3spMMox
+         TkOd4mlPhSpYYsiuBlCsdgnimaJ7IHytljfnX1QNZOll5w4XOG8be8ykJPtcx3YrH899
+         DXtSICuSFlzLthN5a284vJlP5r1cISw9HPf06pCfvYzdYo/rZbawZsLIt6Kc5FSLoDLM
+         Bf2zGlCwhq/PD061gLp/mkqOfQeRl9fED+GWcukb/SVvVPOAcGgG5o1glTw2C3gOAGII
+         q8Tr89Lfk3byVrbTXYJsQoaF1OIBQtI/FJAzlXQxQJ4T/gO7A2GT/7CJZlDYo90fbH1i
+         SfSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796716409; x=1797321209;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q5EdyOTmJxbwktcXJplMWgPVMiKQTUo9lnKt4SaQxAA=;
+        b=DrgUcxVM1clN5ZAg7OXf9RbA4+T+csul2pmXSuT2uwNOja7lsAeEhmnV1kbciInJ2v
+         g9qr45NrZ1kDPfv/3kgqffRC8Sr9kkc48WydG/LK02lclK1n2cmc6O2WmEAeReEHGxgY
+         Hu+xV1iitby4fQOXn+l3K9ekurig6J9JJDL8phpJtfJKaA/N5F3PNUnYY+DvSHS3HLcS
+         05K4wA1jAF7Mg3I1IVzzB8pLzIfOTJY5CGJ1bwJoL9wJbINAn/QjOhBFsxUyKxDluFfB
+         Q6uC1OGreUtKdm+TV32KQdUpwr7FWG6PBF/BzaS8XravlYsrfKMWT4Ck8WkVa+a8rg5n
+         PPCg==
+X-Forwarded-Encrypted: i=1; AL+hErGIUbt3FLi7efBb3jWQHzbYHf2vaXKzgwvX5W0CFmigExVcVIut83ViejLNNkt8RlSokCLHncY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3AOnXFWplAo3lXoCeBWCPWD9wqZfyJRvJfA38KuTZhWxSDF04
+	QrydGw4Lv04/bzg9GRKgVSLUIogL0aYqAS2qNRKA3LfAyIXgbKmAZTtY
+X-Gm-Gg: AZFdTZd5OIjGz5ndC8mnrUH4gHuHaM1dvxwWCiE3mQcESZfleTrs7cDVd4qmT3l0m4U
+	c26eOaZcO4ofP60Ieo8k/Pm2uK3Fk35HLQQ7UDMDNvn8GMqQ0CkfprZzBHpvlV80WwjO+PIihyx
+	QCjEG2Z8leTSk40sxleegVNul5Vqwo45BGQMwV/L8cuw4CxfN30HnWyIFUmqwOQyJLF2iQ0kK6O
+	yc1FM8de3gP48uFZ2b4s/M5WQ5Efm29JZks3a2LY4PVatv4ezlynUwRmSXkuW0cHVONRhCKtJS9
+	v/OgJal8nhYvc1Fi6Fg5MpmI3VshyqOWtNYgcWwCBK0nTwddDSTOog9zxD2fJeP3eQgqLLKQOqK
+	JxWB/SAUPyR2hFLNZqh1mxWdpgu4KibnoPkXCFeOkULBLA/Z/fu020EAARu7whAbN5sHgnHqTE1
+	sBXdbXaeJqBIsNHsVzd2WOKlyFplhrGJhcQ+YYEJ5zOArWeUdMBaGDiuNyJp/Yx6zJeD49KcLsZ
+	hBrDx/MNgDFjqgzdzTsS+q70DkRHovYpwqej/mpgKqZk9oTpISHXOHuBqAlKPlujKosR3+2OWQV
+	c5j7c5SeLWf7New9RQIBKQwaRaPBRBNBZaklU0gO3a2OorJ6PIjWjA==
+X-Received: by 2002:a17:903:944:b0:2eb:a1b:e9e5 with SMTP id d9443c01a7336-2f1ba232808mr124635755ad.52.1796716408590;
+        Mon, 07 Dec 2026 23:53:28 -0800 (PST)
+Received: from ysq-QiTianM428-A376 ([111.201.209.250])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78fac23sm63832425ad.18.2026.12.07.23.53.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 23:53:28 -0800 (PST)
+From: Shuoqi Yu <yusq77@gmail.com>
+To: Andreas Hindborg <a.hindborg@kernel.org>,
+	Lyude Paul <lyude@redhat.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>
+Cc: FUJITA Tomonori <fujita.tomonori@gmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	rust-for-linux@vger.kernel.org,
+	Thomas Gleixner <tglx@kernel.org>,
+	John Stultz <jstultz@google.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Anna-Maria Behnsen <anna-maria@linutronix.de>,
+	Georgios Androutsopoulos <georgeandrout13@gmail.com>,
+	stable@vger.kernel.org,
+	Shuoqi Yu <yusq77@gmail.com>
+Subject: [PATCH v5 1/2] rust: time: keep Instant invariant when adding/subtracting Delta
+Date: Tue,  8 Dec 2026 15:52:59 +0800
+Message-ID: <20261208075259.10310-1-yusq77@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,175 +107,152 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208054141.95947-1-narcisav.kernel@gmail.com>
-In-Reply-To: <20261208054141.95947-1-narcisav.kernel@gmail.com>
-From: Michael Chan <michael.chan@broadcom.com>
-Date: Mon, 7 Dec 2026 23:53:13 -0800
-X-Gm-Features: Aa3M54o48Pquu-1Np9xnRBIcWuQNQMF16x-r2ffWGpsWUqF-wRmBMRf61MJcO28
-Message-ID: <CACKFLi=a-y81DFFKDjaZKU_F6HBnOZsd-Jtsn1jA_DJ2GkSpuw@mail.gmail.com>
-Subject: Re: [PATCH net v5] eth: bnxt: split TX buffers that don't fit in a
- single BD
-To: Narcisa Vasile <narcisav.kernel@gmail.com>
-Cc: Pavan Chebbi <pavan.chebbi@broadcom.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Coco Li <lixiaoyan@google.com>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Joe Damato <joe@dama.to>, netdev@vger.kernel.org, 
-	stable@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="000000000000231a4606621aa3e5"
+Content-Transfer-Encoding: 8bit
 
---000000000000231a4606621aa3e5
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Instant documents inner in 0..=KTIME_MAX, but Add/Sub<Delta> only
+asserted non-negativity under CONFIG_RUST_OVERFLOW_CHECKS. With checks
+disabled, a negative result can be returned, and an addition past
+KTIME_MAX silently wraps. A later Instant-Instant subtraction relies on
+the invariant and may no longer be overflow-safe.
 
-On Mon, Dec 7, 2026 at 9:41=E2=80=AFPM Narcisa Vasile <narcisav.kernel@gmai=
-l.com> wrote:
->
-> The TX BD length field is 16 bits wide. Since BIG TCP raised
-> tso_max_size to GSO_MAX_SIZE, skbs can exceed 64KB.
-> A single frag can be 64KB or larger, e.g. with MSG_ZEROCOPY from a huge
-> page or in the case of a frag filling a whole 64KB page on arm64.
->
-> The driver silently truncates the length of these oversized buffers.
-> For example, a 65536 byte frag becomes a zero length BD, so the NIC sends
-> malformed LSO packets or stalls the TX queue.
->
-> Split these buffers over multiple BDs, at the largest 4KB multiple that
-> fits a BD (0xF000), so that a 64KB frag (e.g. a full page on 64KB-page
-> systems) becomes 60KB + 4KB rather than ending with a 1-byte BD.
->
-> Splitting can add up to 8 BDs to a GSO_MAX_SIZE skb. Raise the minimum
-> TX ring size (BNXT_MIN_TX_DESC_CNT) and the point at which the TX queue
-> is stopped, so that a packet of the largest size always fits. With
-> MAX_SKB_FRAGS at 17, the minimum TX ring size grows from 19 to 27 BDs.
->
-> With CONFIG_MAX_SKB_FRAGS raised above the default, an skb can need more
-> data BDs than a packet can have, either because splitting added BDs or
-> because it has more than TX_MAX_FRAGS frags. Clear the GSO features of
-> such skbs in bnxt_features_check() so the stack segments them.
-> Also linearize skbs that still need more than TX_MAX_FRAGS data BDs in
-> bnxt_start_xmit(), so that the BD count in the long BD never wraps.
-> The check in bnxt_features_check() is not enough, since the skb size can
-> be modified afterwards. For example, validate_xmit_vlan() can push a
-> 4-byte VLAN tag into the head after bnxt_features_check() has counted the
-> BDs.
->
-> Found by enabling BIG TCP on a Broadcom NIC host.
-> Tested on x86_64 with the tso.py selftest and with tcp_mmap sending
-> MSG_ZEROCOPY BIG TCP traffic with frags larger than 64KB.
->
-> This patch relies on commit 3cb430e62c83 ("net: bnxt: Use dma_unmap_len
-> for TX completion unmapping"), so it can only be backported to stable
-> trees as far back as 7.1.
->
-> Fixes: b6488b161ab2 ("bnxt: Use generic HBH removal helper in tx path")
-> Cc: stable@vger.kernel.org # 7.1.x
-> Signed-off-by: Narcisa Vasile <narcisav.kernel@gmail.com>
+Keep the existing behaviour under CONFIG_RUST_OVERFLOW_CHECKS and panic
+if the result is out of range. Without overflow checks, use checked
+arithmetic and clamp into 0..=KTIME_MAX, printing a warning once for both
+a negative result and a saturation at KTIME_MAX, so the invariant is
+preserved without crashing the kernel.
 
-Thanks.
-Reviewed-by: Michael Chan <michael.chan@broadcom.com>
+Document the panic and clamping conditions in the operators' rustdoc.
 
---000000000000231a4606621aa3e5
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+Fixes: 22b65a40574e ("rust: time: Implement Add<Delta>/Sub<Delta> for Instant")
+Cc: stable@vger.kernel.org
+Reported-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+Closes: https://github.com/Rust-for-Linux/linux/issues/1272
+Suggested-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+Signed-off-by: Shuoqi Yu <yusq77@gmail.com>
+---
 
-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
-DPVtLUtep/P3evQuAtTQRaKedjamBcUpJ7qUhBuv/Z07LlLIlB/vfNSPWe1V+njTezc8m3VfvNEC
-qEpXasPSfDgfcuUhcPR+7++oUDaTt9iqGFOjwiURxx08pL6ogSuiT41O4Xu7msabnUE6RY0O0xR5
-5UGwbpC1QSmnBq7TAy8oQg/nNw4vowEh3S2lmjdHCOdR270Ygd7jet8WQKa5ia4ZK4QdkS8+5uLt
-rMMRyM3QurndiZZJBipjPvEWJR/+jod8867f3n0CAwEAAaOCAd0wggHZMA4GA1UdDwEB/wQEAwIF
-oDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3Nl
-Y3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEF
-BQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1Ud
-IAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIB
-FiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAy
-hjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJAYDVR0R
-BB0wG4EZbWljaGFlbC5jaGFuQGJyb2FkY29tLmNvbTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNV
-HSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAdBgNVHQ4EFgQUJbO/Fi7RhZHYmATVQf6NlAH2
-qUcwDQYJKoZIhvcNAQELBQADggIBABcLQEF8mPE9o6GHJd52vmHFsKsf8vRmdMEouFxrW+GhXXzg
-2/AqqhXeeFZki82D6/5VAPkeVcgDeGZ43Bv89GHnjh/Vv0iCUGHgClZezpWdKCAXkn698xoh1+Wx
-K/c/SHMqGWfBSVm1ygKAWkmzJLF/rd4vUE0pjvZVBpNSVkjXgc80dTZcs7OvoFnt14UgvjuYe+Ia
-H/ux6819kbi0Tmmj5LwSZW8GXw3zcPmAyEYc0ZDCZk9QckL5yPzMlTAsy0Q+NMVpJ8onLj/mHgTk
-Ev8zt1OUE8MlXZj2+wgVY+az2T8rGmqRU2iOzRlJnc86qVwuwjL9AA9v4R13Yt8zYyA7jL0NiBNP
-WaOSajKBB5Z/4ZVtcvOMILD1+G+CVZX7GUWERT9NRXw/SyIEMU59lFbuvy4zxe3+RbOleCgp3pze
-q8HE2p9rkOJT3MkCNLxe+ij4RytIvPQXACsZeLdfTDUnjeXCDDJ9KugVhuqMelAZc4NissPz8FOn
-2NK++r5/QamlFqYRhsFxSBIvhkh2Q/hD3/zy4j17Yf/FUje5uyg03FblSBOk2WYpRpXEuCpyn5pb
-bYVIzfhQJgwGfO+L8BAeZIFjO1QL3s/zzn+RBlTl4wdDzh8L9eS+QEDhMcSsqb4fFRDbsoVuRjpx
-R5MunSUzk4GcmmM19m7oHhPGeKwIMYICVzCCAlMCAQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UE
-ChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMfR2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0Eg
-MjAyMwIMZh03KTi4m/vsqWZxMA0GCWCGSAFlAwQCAQUAoIHHMC8GCSqGSIb3DQEJBDEiBCCPz/Z8
-Tu+gFbobLqhx+KkY7w6HoDCxMT3R3to4i8JI6DAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwG
-CSqGSIb3DQEJBTEPFw0yNjEyMDgwNzUzMjVaMFwGCSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEq
-MAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCG
-SAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQBIDzkicCWrN8+3bke76Vm7w8dAJvJvGSM/fIrF6A8F
-PAJFMHw+b6g8ADIDvYf5dhkAjDTcDK4RbbQglc1VazCstn+h4xyBnOCqDU71RTgtHgpLlovhgr2G
-+UouW4C/H5l85OSk8RuC4cQcShJA/HRrNrnGMcjdmV06iTYkb3fBE5FF5r08BryNvImj1W2dTTNq
-MMHFkJGp348v16BYTEpFgq6w9uc2IOWm2B6GckpEZRQJEByRGuQlLbV5JMCrqSSpxWRUSVyx9MMg
-OLwHLhJ80Hn1VUyAapwwS5N7Iat6hz3QVPbSeZgcL9tHD+JeT8aDl1c0Zivj4OpXYR88F4wF
---000000000000231a4606621aa3e5--
+Changes in v5:
+- Use checked_add/checked_sub with from_checked() (Tomonori).
+- From / Signed-off-by: Shuoqi Yu (real name).
+
+Changes in v4:
+- (unchanged arithmetic relative to v3; see v4 cover for test-only notes)
+
+Changes in v3:
+- Document panic/clamp in rustdoc; hybrid OVERFLOW_CHECKS behaviour.
+
+v1: https://lore.kernel.org/rust-for-linux/179610727734.137620.3884652165779521586@gmail.com/
+v2: https://lore.kernel.org/rust-for-linux/20261202080227.898512-1-yusq77@gmail.com/
+v3: https://lore.kernel.org/rust-for-linux/20261203092101.63850-2-yusq77@gmail.com/
+v4: https://lore.kernel.org/rust-for-linux/20261204092843.253726-1-yusq77@gmail.com/
+
+ rust/kernel/time.rs | 76 +++++++++++++++++++++++++++++++--------------
+ 1 file changed, 52 insertions(+), 24 deletions(-)
+
+diff --git a/rust/kernel/time.rs b/rust/kernel/time.rs
+index 0782fdb06bfc..29041afd9b4f 100644
+--- a/rust/kernel/time.rs
++++ b/rust/kernel/time.rs
+@@ -256,6 +256,42 @@ pub fn elapsed(&self) -> Delta {
+     pub(crate) fn as_nanos(&self) -> i64 {
+         self.inner
+     }
++
++    /// Create an [`Instant`] from a checked [`i64`] arithmetic result.
++    ///
++    /// The [`Instant`] operand is in `0..=KTIME_MAX`, so `None` means the result went above
++    /// `KTIME_MAX`. A `Some` value below 0 means the result fell below zero.
++    ///
++    /// # Panics
++    ///
++    /// Panics if `CONFIG_RUST_OVERFLOW_CHECKS` is enabled and `res` is out of range.
++    #[inline]
++    #[track_caller]
++    fn from_checked(res: Option<bindings::ktime_t>) -> Self {
++        let inner = match res {
++            Some(res) if res >= 0 => res,
++            _ if cfg!(CONFIG_RUST_OVERFLOW_CHECKS) => {
++                panic!("Instant arithmetic produced an out-of-range value")
++            }
++            _ => {
++                crate::pr_warn_once!(
++                    "Instant arithmetic produced an out-of-range value, clamping\n"
++                );
++                // `None` is above `KTIME_MAX`; `Some(negative)` is below zero.
++                if res.is_none() {
++                    bindings::ktime_t::MAX
++                } else {
++                    0
++                }
++            }
++        };
++
++        // INVARIANT: `inner` is in the range from 0 to `KTIME_MAX`.
++        Self {
++            inner,
++            _c: PhantomData,
++        }
++    }
+ }
+ 
+ impl<C: ClockId> ops::Sub for Instant<C, Nsec> {
+@@ -273,40 +309,32 @@ fn sub(self, other: Instant<C>) -> Delta {
+ impl<T: ClockId> ops::Add<Delta> for Instant<T, Nsec> {
+     type Output = Self;
+ 
++    /// # Panics
++    ///
++    /// Panics if `CONFIG_RUST_OVERFLOW_CHECKS` is enabled and the result is negative or greater
++    /// than `KTIME_MAX`.
++    ///
++    /// Otherwise, the result is clamped to the range from 0 to `KTIME_MAX` and a warning is
++    /// printed once.
+     #[inline]
+     fn add(self, rhs: Delta) -> Self::Output {
+-        // INVARIANT: With arithmetic over/underflow checks enabled, this will panic if we overflow
+-        // (e.g. go above `KTIME_MAX`)
+-        let res = self.inner + rhs.value;
+-
+-        // INVARIANT: With overflow checks enabled, we verify here that the value is >= 0
+-        #[cfg(CONFIG_RUST_OVERFLOW_CHECKS)]
+-        assert!(res >= 0);
+-
+-        Self {
+-            inner: res,
+-            _c: PhantomData,
+-        }
++        Self::from_checked(self.inner.checked_add(rhs.value))
+     }
+ }
+ 
+ impl<T: ClockId> ops::Sub<Delta> for Instant<T, Nsec> {
+     type Output = Self;
+ 
++    /// # Panics
++    ///
++    /// Panics if `CONFIG_RUST_OVERFLOW_CHECKS` is enabled and the result is negative or greater
++    /// than `KTIME_MAX`.
++    ///
++    /// Otherwise, the result is clamped to the range from 0 to `KTIME_MAX` and a warning is
++    /// printed once.
+     #[inline]
+     fn sub(self, rhs: Delta) -> Self::Output {
+-        // INVARIANT: With arithmetic over/underflow checks enabled, this will panic if we overflow
+-        // (e.g. go above `KTIME_MAX`)
+-        let res = self.inner - rhs.value;
+-
+-        // INVARIANT: With overflow checks enabled, we verify here that the value is >= 0
+-        #[cfg(CONFIG_RUST_OVERFLOW_CHECKS)]
+-        assert!(res >= 0);
+-
+-        Self {
+-            inner: res,
+-            _c: PhantomData,
+-        }
++        Self::from_checked(self.inner.checked_sub(rhs.value))
+     }
+ }
+ 
+-- 
+2.55.0
+
