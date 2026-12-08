@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755097;
-	b=cToVaHA8NfFYRJHeUZaXCOK4SNKDb/AYvXrcJac+0QQlNV5PFuya6myvi3LlwYxc92bC
-	 OgrXm010ZrlLxCx5cx96IeUM+bvSurb027pPgqhhamsPV3lga9oBEp0aqxt7rcSTGqEzI
-	 EEHNVWd7jEPUseHC78/znivzrJubXrgxl853VDEO/OS4qls1rJNbXSqaIKh50sea3Sd6a
-	 ueWqRfgcIZJHykJaAgH8T4zmOxHos3cQ0MipIhBeCbZwHHLgeDI7BqkN+2P1Et8h6fuet
-	 7mLPT1QYF5+vJQw3Tt4cRfdN1tqasrdYuB9cxX0wOrt4/rAVfku6a/BwhclYhwa0cPQ==
+	t=1796755353;
+	b=fDSD45Vcnac+FUVo+XoIiAZSpxNKdr2lJ292BULCVkoJqV8wGHMXdgmFapDTC3H/uOlt
+	 RFXF1RaXxxU7fIuoADmahb0zHLMqK7NPPjkhJi7o2dXo2+/3Te5jnZ73lQ1p2p6t2TRjH
+	 2cGgeFbDkgcBkRgIrM2qAQG6XC6hStIq3Z9/r4PMhF1oeIbZdPM1EmwAqZ7YQetWBHgw+
+	 Vh4YB0L+KWHYjzPfBVNJQM+dz+9WhW3N+nKcriwr+fYk4wyPdtlwoifVtl6dN0QJ/aafQ
+	 IKjLKsuVaDYIIkfg79BMTYPhZPeBNT3/bNgGzzdgGbYQFOOgs4RpwEs0bgun3ihGUbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755353;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=y29TR792Xdm3OB5750rZDFrnC5l7FHtsLfWJhVVv5pQ=;
-	b=bbRiKcx4w8hfVE7eR9bxbs7w5F6JNLgD678bXqM741v89FVHDR07uIBXxJwU2bNuTK5y
-	 TGEPHwIU8wy1i7er2GAlj4JbFBFNhzEKNVZK59WVe7kXsrNXDJZ+C7lm5GTz9dW5qna+S
-	 HXkhZEjSt+CieBlpPlvtwFHZJGL4BY803oN7IrvWU0nnR4HNLU+XRk0eK4QyGsakJ9VhQ
-	 Rbem0NH3RduFM2M8jzB3NDwhqWaSlYhcwyS5QxflhyORPg+ZOFYo4+TTJYm166YhtLFf7
-	 qHyoc3LAd27gcMcXGaDFPvepAH/AgTEcC7LRFOCARkXGfI5M75neLOYH+716sgMCsBw==
+	bh=eiBuJob96m5/Nk4B4cSbKIHEzhBzE4BfAuM5MOY2nq4=;
+	b=LAfYbXe31mTj9ub1sJyMolIJ3YtsOJhwglFY+oWTvfejaVcQbNJnAvADNiO8kITa1rVM
+	 USPjKNwyO2o2qFdBY//9e7OJO/5/HlN6wmZaTmq/l/rdmhwqIgTNF6FoITh+1x6+fonPT
+	 a6S3tteFkFvbSZ6r4oNECm4tFYUkmH30WYH119DhxnjiXszaJz98VnL6BP3T3Q+0TYs6c
+	 cdii73ZcrQqHKC8aZef9omaz766gpSXwZmKKxkRA6Gx8Fz3o36kSo3fYwT+r1My8ERx0E
+	 oQ3EIG93apW2IYlnQI6sK6pYC3amjl8sCYuIjvWQd2N6dXv7J1M+oRVTMtzSldreWrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCCILlnz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FV3wSNDA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A3B606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:38:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C83B606A68A
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:42:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCCILlnz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3F691F00A06;
-	Tue,  8 Dec 2026 18:38:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FV3wSNDA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 357041F0092B;
+	Tue,  8 Dec 2026 18:42:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796755096;
-	bh=y29TR792Xdm3OB5750rZDFrnC5l7FHtsLfWJhVVv5pQ=;
+	s=k20260515; t=1796755353;
+	bh=eiBuJob96m5/Nk4B4cSbKIHEzhBzE4BfAuM5MOY2nq4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BCCILlnzlKXfCl/F/jutKGLfhhptYX+Mq4de/tpGNi7eZp2G604fTOyqW8n6a5w3p
-	 C0sFL7nKolZvQIHvdmqAX/6u2s4tEEkoA1WA9arxLtz4Ie6Mo+r8TozMGjzninS3pw
-	 njrM/A1AZ7wALPoaUR6Rgh54rx3PrlCizQU5jn9S787Y+fduYZG/pVd47Sshrym80s
-	 X2h02LvHasxEvlMwTnK3aFHj63hLWxJRV+azpa2bwju2teB1+YglpHsttgOQynpOie
-	 N/g2ve0w1TQfMqLyxZvCJnvig+YMVk64PLJWcmmCf4+36Q3OjwMFzLo7zHHtrohCq5
-	 uIxk/hP1BsnzQ==
+	b=FV3wSNDA5d8V0ZGrWfsVh5Uw51G8cQ00qEX/ggDyIGXWyBtyoYVbNYykMiStGM624
+	 zNM/t+Ws/B1F64hzLc+GkAKKY0Bv6R2e4BB2I5tfzh7XQdKiaNLXwQQgqVjnk+xgu9
+	 ZfQtoKyTy2WPC7CxTjb2mdX756ax6uH79riI+HSv+7eat1jTNYoAuPeU9LgsXo+TYR
+	 jXlYRJ5+WjpMcivp4ruy+zJX2IX+k+eLadULZLsL8moqvzBkblMJAdLvRWmyBtNsb/
+	 AurJwuMPDZm0ZXUK1zZtqdxa2r31p+l/Ubxgq53ob8qYoyxUUJBiryvN/32E2FUWeT
+	 FepuX2b9AaiMw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Christian Brauner <brauner@kernel.org>,
@@ -47,12 +47,12 @@ Cc: Christian Brauner <brauner@kernel.org>,
 	Kuniyuki Iwashima <kuniyu@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y] net: don't leak pidfds through a short SO_PEERPIDFD optlen
-Date: Tue,  8 Dec 2026 13:38:14 -0500
-Message-ID: <20261208183758.3418941-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] net: don't leak pidfds through a short SO_PEERPIDFD optlen
+Date: Tue,  8 Dec 2026 13:42:30 -0500
+Message-ID: <20261208184213.3429207-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120800-undrafted-evolution-89b4@gregkh>
-References: <2026120800-undrafted-evolution-89b4@gregkh>
+In-Reply-To: <2026120801-ignore-juncture-02a4@gregkh>
+References: <2026120801-ignore-juncture-02a4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,17 +100,17 @@ Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
 Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
 Link: https://patch.msgid.link/20261117-work-net-peerpidfd_short_optlen-v1-1-a93f56288501@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Applied the length check directly in the SO_PEERPIDFD case of sk_getsockopt() because the shared helper is absent. ]
+[ sashal: Moved the length check from sk_getsockopt_peerpidfd() into the SO_PEERPIDFD case in sk_getsockopt(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  net/core/sock.c | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/net/core/sock.c b/net/core/sock.c
-index 47d5040be2103..4e109878b042c 100644
+index ccf0aa630326e..cf9f7242d9625 100644
 --- a/net/core/sock.c
 +++ b/net/core/sock.c
-@@ -1923,8 +1923,10 @@ int sk_getsockopt(struct sock *sk, int level, int optname,
+@@ -1907,8 +1907,10 @@ int sk_getsockopt(struct sock *sk, int level, int optname,
  		unsigned int flags = 0;
  		int pidfd;
  
