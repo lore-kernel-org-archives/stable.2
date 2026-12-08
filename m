@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719286;
-	b=FLyB+5E0mJR3a0aQ/vdGB4b0OAbXKGTtb3xtAWGTeDwsY4ObLLsnTjSgHp2/QLlLqLxd
-	 sDVBwpy+9FJt6JsGX7qSIKAaoAwbMa8vubKUkuIJA2doeyBkMZ1i5APYTIYJF3Vig0c15
-	 QnlW+cw8Elc2vCf8NxGMuNivPWDTNw8KcAIfArxPfo5lQ2GKwXc4STtJsge60DFCWXrZG
-	 B29lYvS7VSTbVGnjfdyIeJGMGTdKY7h2VD2bFIwXhrwmHzbBdsTpfPdWZcrdAPgwbwUzz
-	 IwaxarJFsDc68Iua+CCKhNACB8QrLSoNrfjWgccYwoln81fw7nBq/2sZu+tZ/zdov7Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719286;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=opYZOxOYwotpZTdaWTCCBAuwEMF1bwZdZkvLp33TOkQ=;
-	b=4Ihj6eYxxa3wvtXOf4ZTFNbxNFk/w+cci3Le7KnrBxTmm1/zXgGn6vNkVrtkFdIPawob
-	 z4cEs0/DgrAYykjL+TIbkr9xxEZ1nSJ/Zqp1+kTMJBm6gGDo/K0+2rIu2eEE58AyYl6b8
-	 qmLYlUTJtmx96AP5Mr2Br/iDWeujlTlNpCwfqH9UxvFAVQ+kUImCvoXn6Cdd2ceKg45at
-	 kgHTbKvOD/57qailxY02awRIuqQsUlDH/+/eLIyJYASRiVgVYbwebU8PcEO9+hZqsajhW
-	 AMoWJR+oEWDwenIaOy9cRk5D594uuLt12vpiFZdd4vsFeU3unWUaB8Z/Oxxcxk6liWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=KONuUldV;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796719331;
+	b=jMy5cXhb8ogsmNsE+yR3KuqPWcA5mE6jOeKNGPIamw+5t0PsaClbIn+g7OP1hROMWU0C
+	 5O4oMxILtJZKwFpbYUSFmlJJFjduoaPTayDezP8pDFq6i3SwWKK1v/ABSytRH9eHBiIU5
+	 yG03aN3hNQW64q8j1x+Dg4t231/bpQVb3ded6o6grZefBB9LnHVcTNm5romT0yiZ36Iio
+	 gdEOOZOzevpV3Bu6w/Trby06YeuJe5Np7k/LcHa+pgzJDd2hf6ciJ7Luuh/g+n/9P6pL/
+	 zEXd4NkxQP2Bo/M/CGxiuEypXue9Q7pmLfj24AYK7knptkRwOvTMT5ENXm7FDsxTl9w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719331;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GOEZCCPr2Ij33RN3PsXd0NyuNnipC2XdLt5AvRV+hBM=;
+	b=r6+3WIl9Yn0/k8pFcdFArU/rDCSOcO/SmoYGH/Pi3WUnJgww7ze5tOMqmEl/85MAcqki
+	 1E5ckLM8ycLEGNFzlDdf7xCROdwsHSAaevuF3XAMfOV7sXS1bflhg/72J+6IhMcy9hwZp
+	 i6foOUOrQuvgqJRSDzGQkXhzaB/+mY5IdBt+nnM43sOCYyiZvgWRAroi6jQBPocVmidt8
+	 HuiGcwXpTKNrHNAa56/aRrzQ2wphCKWVpy4PIURQZ84Xtoxdhh9ZG7XCBwMHORQZ/7ZF+
+	 QfMa5SVU7WozRDd47tMxCPRPFKdsVVZ225HIa4/4fO1E/dRLYjiykDBfvHPaW0bu1iQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K1q/k/mf";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AF0606A31D;
+	Tue,  8 Dec 2026 08:42:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1q/k/mf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796719331;
+	b=W8RWYw5UiojZBKfWP9OsrM04/v7SP5LFmpk+Ug8vUfvy7zFGQZdQ7D9IZrb74SkglRU5
+	 SpP0cC5hbJdkr786EuT/uJTZCQsaXA8DDPxcbRLCsBlFN8Zfh33+xu9kMC5BLhE6r02e1
+	 xq+mnlAf17uJlzFz/BOvDo986sXkRtFZbI56YJobcbQreqvayxhgxrqexZ7hf9yl+4hpP
+	 /Qp/EbvRJOM7yEWgkLWrNdtAW5LWoCYgyiVF7M2+0ES/XBqY3ouedB/fttC7+M2Xqmo15
+	 5WHrll1MhWuLpJBDBohs3D8RzlklttX60gc2glul7WWabOwWsj7+1EAgZXskXeB7wIg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796719331;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GOEZCCPr2Ij33RN3PsXd0NyuNnipC2XdLt5AvRV+hBM=;
+	b=seJsTPG3yI3lGJPnimRj/NJloiF5C7o61puNnEnCQMpnCZqPWLdZINaXYFigDegnhx9R
+	 R4yW7rxee7Bf5NXxfhTWXWbgUMacmujU1W9Wgqona80Kp1PE/jS9VylrS3hBmFYe0uxMW
+	 +gdBCoYYDoeG8aBtJjl/G4FsEYx6SFDkgp0Xnv9M40YjuZ0BTxY5wL87geDDYTpJZQg/n
+	 eUQ5egkGt9n5umV9XQbxPdmYMouqStmuKszZNEv/0wRTl6NrnBYrHk/UTS6zVTl1oBCFJ
+	 xQsfr0Y5e/ws4Km3vDp1870K1jF1QsfGQ+JdY58uUn21A3RjvJB4CMEDKIAuuP1yVHg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF385606A688;
-	Tue,  8 Dec 2026 08:41:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF385606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=KONuUldV
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7022d3b6d;
-	Tue, 8 Dec 2026 16:41:19 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: stable@vger.kernel.org
-Cc: abelvesa@kernel.org,
-	peng.fan@nxp.com,
-	shengjiu.wang@nxp.com,
-	mturquette@baylibre.com,
-	sboyd@kernel.org,
-	linux-clk@vger.kernel.org,
-	imx@lists.linux.dev
-Subject: [PATCH 6.12.y 6.18.y] clk: imx: audiomix: Prevent a double free on reset device add failure
-Date: Tue,  8 Dec 2026 16:41:18 +0800
-Message-ID: <20261208084118.2613916-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 8100B1F00A04;
+	Tue,  8 Dec 2026 08:42:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796719331;
+	bh=GOEZCCPr2Ij33RN3PsXd0NyuNnipC2XdLt5AvRV+hBM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=K1q/k/mfNYcehvpoaWQrYe1y+jZTS68bsw4Gq/+9SBd9jFXJQT1+yXZIrJV4l5z/R
+	 1Rp+GBXhQQWrkQUyaff5edsjEgIPwh58n4U7ye9BvOfIIhDcJNpPJhll/eVE947F2z
+	 tlUIYQIloLp2ObkojSKe1ENpIpLQtBmzqIkxum/OMC0V+aifGbT7X/REafHqnqj0Ht
+	 juX1VXGSdVE5FCndlWUftWJxtuGDirD3zpLhqn5bie0QrBQiLwtQLWBYxbxvohRG/J
+	 sRJoCIKgQVnsCIAfIn97z5tE1IYYszpIAO226OFYAF0EezaZh6K9FO13iQceh5zTCs
+	 sZFI3AfW6SErQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0E7F851201;
+	Tue,  8 Dec 2026 08:42:10 +0000 (UTC)
+From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 16:42:06 +0800
+Subject: [PATCH] get_maintainer: avoid double-encoding UTF-8 in --json
+ output
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,45 +83,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-patch-get-maintainer-json-utf8-v1-1-5911b1310956@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWOQQ6DMAwEv4J8rlWIKEX9SsUhCYYElYDs0FZC/
+ L0JPfgwq9WsdxBiTwKPYgemtxe/hATVpQDrdBgJfZ8YVKmaSpUtrjpahyNFnLUPMR0xTrIE3OL
+ QYl2bm21VY+49QZKsTIP/ngPP7s+ymYlszNbcMFoIDetgXY7yE/Q55a/kvs5aIjEcxw9QBVAAq
+ wAAAA==
+X-Change-ID: 20261208-patch-get-maintainer-json-utf8-44b5c826b7de
+To: Joe Perches <joe@perches.com>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Sasha Levin <sashal@kernel.org>, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Pavee Zheng <pavee.zheng@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796719329; l=2927;
+ i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
+ bh=cD+UwdMNKiddt0uY+qeHZx2OSyY+O3N5fSodD9Vj/9g=;
+ b=PpEaAyPEjv+EaCOi/+3NNOL7cMRyE66GmLHu1Z412VzaAGklDH/bA2ZiHgAUZUJJGK3zh5IZp
+ az352/2Is9hAQRGVFu+zstBYGi/frhHnXwWxM23UjJmvslY6xW1L1Tj
+X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
+ pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
+X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
+ auth_id=1729
+X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
+Reply-To: pavee.zheng@gmail.com
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa254d07b9103a1kunm668dbd3b155b47
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSUgaVklCH01PThodGB8fGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=KONuUldVHM2WvJ04q5X3qemtMuVYYsdAaPG6n7vU7++U0+FmyRYRA2O3+rskYZ7odQ/aiRSX9gg7Fudhd2uDizGRYCCe1I4n/G4nKahvgBmhgzYHgxKtxHeNPAsQztyJf+toe2mP/kD2Fhf3geaRg4AQ745oxSNepr6PAl5GRYY=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=opYZOxOYwotpZTdaWTCCBAuwEMF1bwZdZkvLp33TOkQ=;
-	h=date:mime-version:subject:message-id:from;
 
-[ Upstream commit 9d97a2fe48ae77976baff441edd5b30ea4e179c0 ]
+From: Pavee Zheng <pavee.zheng@gmail.com>
 
-If auxiliary_device_add() fails, auxiliary_device_uninit() drops the
-device reference and the release callback frees the reset device. The
-scope cleanup also frees the same allocation on return.
+scripts/get_maintainer.pl enables the :encoding(UTF-8) PerlIO layer on
+STDOUT via "use open qw(:std :encoding(UTF-8));". When --json is used,
+JSON::PP->new->canonical->utf8 encodes Perl character strings into raw
+UTF-8 byte sequences, and print() then encodes those bytes as UTF-8 a
+second time.
 
-Upstream uses devm_auxiliary_device_create(), which is unavailable in
-6.12.y. Both 6.12.y and 6.18.y still use the original registration
-sequence. Pass no_free_ptr(adev) to auxiliary_device_uninit() so only
-the release callback frees the device.
+As a result, non-ASCII names from MAINTAINERS and git history are
+corrupted into mojibake in --json output; for example, the U+00DF ("ß")
+in "Thomas Weißschuh" is encoded as U+00C3 U+009F (0xc3 0x83 0xc2 0x9f).
 
-Fixes: 6f0e817175c5 ("clk: imx: clk-audiomix: Add reset controller")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Drop ->utf8 from the JSON::PP encoder so encode() returns a Perl
+character string and STDOUT performs UTF-8 encoding once.
+
+Fixes: 09d8b39563e8 ("get_maintainer: add --json output mode")
+Cc: stable@vger.kernel.org
+Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
 ---
- drivers/clk/imx/clk-imx8mp-audiomix.c | 2 +-
+Found and prepared with the assistance of an AI coding assistant.
+
+Based on v7.4-rc5 (fe6ff8d5d675); also verified to apply cleanly to
+linux-next (next-20261202).
+
+Verification (Linux container: Debian 12 aarch64, Perl 5.36.0,
+JSON::PP 4.07, LC_ALL=C.UTF-8; and local macOS Perl 5.34.1):
+- perl -cw scripts/get_maintainer.pl: syntax OK, 0 warnings.
+- --no-git --json -f tools/include/nolibc/nolibc.h: emits valid UTF-8
+  JSON with "Thomas Weißschuh" (U+00DF, validated with python3 -m
+  json.tool and json.loads(); previously double-encoded as U+00C3
+  U+009F).
+- Verified 39 diverse non-ASCII MAINTAINERS entries (27 unique
+  non-ASCII characters across Latin-1 Supplement and Latin Extended):
+  39/39 were corrupted before the fix and 39/39 match plain-text UTF-8
+  output verbatim after the fix with 0 stderr warnings.
+- --git --no-m --no-r --no-l --git-since=2-years-ago --json on
+  tools/include/nolibc/nolibc.h ("Thomas Weißschuh") and
+  drivers/hwmon/k10temp.c ("René Rebe"): valid UTF-8 JSON.
+- Verified TTY (PTY) vs piped stdout (default and with --scm --status
+  --subsystem --web --bug): byte-for-byte identical JSON output with
+  unchanged keys.
+
+Scope limitations:
+- Tested with Perl 5.36.0 (Linux) and Perl 5.34.1 (macOS) under UTF-8
+  locales; non-UTF-8 locales and older Perl versions were not tested.
+---
+ scripts/get_maintainer.pl | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/clk/imx/clk-imx8mp-audiomix.c b/drivers/clk/imx/clk-imx8mp-audiomix.c
-index 775f62d..e8eab3c 100644
---- a/drivers/clk/imx/clk-imx8mp-audiomix.c
-+++ b/drivers/clk/imx/clk-imx8mp-audiomix.c
-@@ -268,7 +268,7 @@ static int clk_imx8mp_audiomix_reset_controller_register(struct device *dev,
+diff --git a/scripts/get_maintainer.pl b/scripts/get_maintainer.pl
+index 265245e568c6..7ac70698aa05 100755
+--- a/scripts/get_maintainer.pl
++++ b/scripts/get_maintainer.pl
+@@ -685,7 +685,7 @@ if ($json) {
+     $result{web} = \@web if ($web);
+     $result{bug} = \@bug if ($bug);
  
- 	ret = auxiliary_device_add(adev);
- 	if (ret) {
--		auxiliary_device_uninit(adev);
-+		auxiliary_device_uninit(no_free_ptr(adev));
- 		return ret;
- 	}
- 
+-    my $json_encoder = JSON::PP->new->canonical->utf8;
++    my $json_encoder = JSON::PP->new->canonical;
+     print($json_encoder->encode(\%result) . "\n");
+ } else {
+     output(@maintainers) if (@maintainers);
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261208-patch-get-maintainer-json-utf8-44b5c826b7de
+
+Best regards,
+--  
+Pavee Zheng <pavee.zheng@gmail.com>
+
+
