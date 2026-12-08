@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749298;
-	b=DzdnHCXg25obdrQb6W3Wzp60Wzm2oi16Q7GjspjCfR0R7hki2mYOzCYt/5Djg6+jzDP/
-	 /Z8qMTwdOHdTvh8V3y77iJ5lBDQlZvqkYC2/9HyEzO4JRKLA6YBGMgijQd/jyv5Y913KD
-	 J2cQecYf6A82iVRS9d13MbM7jE7K5mTOH77Hne0RPOBa+B84XF9lou7A7hSveEeptdHnB
-	 atUDRodUwuNzSe8oO28KzTO4X6gCc9wLNj4puqGyS0zmn7mtkzg0YcE5hZUR7OS5DhwyK
-	 gpSfho9zNYu6L0SwhiH3ts69BL3qC/bbgU8FCa3wvS/Z3Ozsls4jesttrNUbt25kR1A==
+	t=1796749303;
+	b=HctocFadwX2CLC9jGXLdf2uKrnvKe4Z7yfUBH8dH8PcgN5ddKYk/SJ0wBbgKAXo+9896
+	 Zskg1QK1tC4K8O0EZj38rGa9aI3XwT068D3VAQelmpY+BXSV3eVudkm7JJzK+va3J2HL7
+	 hbzD91z0FEE5+xba4sLyMIKWdJ6+2U6xFe11Cjbro5mch85mJYor1aUOJLvfC752SWrVP
+	 MSOE1dmIv1wOEdz93yxrsfKbpufKGGPAvizaHji12h4+V0bBYiiY9hzRE5wT+k/AejmRV
+	 OCwSlTppjrZGFldLAASqHJm1HZZ88JSUmXWYcgLUN1qfGgN3L9KGwy0e4SLy1kYeDTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749303;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=t8bEBKr589CgovAL7Slu5ZcJ0DJy/OEgfF4eL2xFsk4=;
-	b=T0DpdYXngdRNWqgSZvISpWeU9Zj/N1nFZ5BG4byfRIo+aRGNAx0IzwTWPEu87N/zuYd4
-	 m7iuErfGwURl344OpNZ36iAlwdu8n+9KUs4IZ7ztSCll9DjasFpEO7qrTcNx8aoTFLSi8
-	 Glzkdsx6Zau6zLjeOAYKaZbuQV1h8A2q2hU9Fcui17aY4XwHxT9VL8B+XsNm2fIaV3CxF
-	 CrBGRoMc8UwYk9yWFRQ7p8JTJHvCXFbaiwWkWGouYk/i4TNHQDYpEHPTjkYVUnorI3Ihj
-	 OJjKe7r2XVhRChjhjuVE349Q+BN9EYh306h3qbCEnLZsE+EwU1xPkU4+TNIs5oczCHg==
+	bh=OnV8fWQhYAOq5Vq6LwMf1ohX+GUPXq0idpAiOLx+Pp0=;
+	b=sVJ7dMD+pSNWxsoY8U9cYChrVHa9Q/w9NOeNTnxCvg69qcKNjS0wxnGNBzIA1WLM7xAJ
+	 LUeLQRLw47pF0Mkb6rcVN1o5PIgggzxL6RagI2ivITd3GQv/2UMCEB2eUetj750DxjOyz
+	 bDMlizmrDQyvjqV8RmQiuKENPdJkxneHpBSwe4FfNJB49OdcOYI1zoO2or8Fnh2/s6b2p
+	 ZO9pbMl8JdqG0O39HeL8T26w1kR/Of+J0GW16q4zpVh0wb6+/G1mSj3RsHc423h+RD1MJ
+	 soeN3AHjDsoAY5yR+ivZ7/xbYb0o8jMPKENDjUOpuZ6TsEgPRDvwgaEn4sjGms6JgVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYXf5+GY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cA7x1h7K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 689B8606A68A;
-	Tue,  8 Dec 2026 17:01:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F18606A33C;
+	Tue,  8 Dec 2026 17:01:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYXf5+GY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 826E01F00A04;
-	Tue,  8 Dec 2026 17:01:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cA7x1h7K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A731F1F00A10;
+	Tue,  8 Dec 2026 17:01:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749298;
-	bh=t8bEBKr589CgovAL7Slu5ZcJ0DJy/OEgfF4eL2xFsk4=;
+	s=k20260515; t=1796749303;
+	bh=OnV8fWQhYAOq5Vq6LwMf1ohX+GUPXq0idpAiOLx+Pp0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EYXf5+GYIf8eTt0eBahogi5ryJI1PcxwIqvVayCOhrT9MC+RxkPkSeUdo1gEHc/KU
-	 DicC5jfzdmaBgqRFFKDqXBrZUihSKSXkVst/iIb2uMJDPVbBkm2IvQkOH+CapdPQ+q
-	 Ef6Hv0RRNF42FxpbVUS8PsZUXFpAR2ULVi/oSjjLwKhDLNitzNyDyrSykR2uTv6aFf
-	 a8Hm8SpkuGXOcrQosNE7YhTuDRb+I7LfnGDKLXdVWWKZMk8SBhDi3zdJeNlbG3YJuL
-	 xbxgylbgvBOgPV3/MnXTqoOTuCd5kHm4ncfx0iqlmavwkRhCc+WAfgQaelr/EFHNWn
-	 xvaV5hCiBEh/Q==
+	b=cA7x1h7KrT9q2sJShIkU9COkS3fjYZQTdRlZV2bXdiTXp8HiRSVnJkYNy/nFq6k3/
+	 7YJnFhe8c6+RJg76oMa2/NyGao06UTdlCPM48EA0Vq/fHeRz2Hv1zz4UIpcL/XZXxK
+	 bELDOEfRGYEfwaJVcR09o2o5BVzCO2M3HlAX45VOI8+0xy7K1yrPKeA5xnnT28OOyv
+	 ivMp6rOXCQ33p3fqzk2Te4NF5ii4ae3P0LKBwmlGvwoLfGZbc5B7Ds/qgkm33IYCmr
+	 upttTvjIdEdgsVQMy6XwOJUp141sUbo7whQwQC/WGvwy+oSs4XoMX5myRLNb6BO0va
+	 /VeFIKG52ddGw==
 From: Sasha Levin <sashal@kernel.org>
-To: gregkh@linuxfoundation.org
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org,
-	kuba@kernel.org,
-	linux-hams@vger.kernel.org,
-	Bernard Pidoux <bernard.f6bvp@gmail.com>
-Subject: Re: [stable request] ROSE memory-safety fixes for 7.0.y and earlier (merged out-of-tree in linux-netdev/mod-orphan)
-Date: Tue,  8 Dec 2026 12:01:10 -0500
-Message-ID: <2026-12-08-1-daily-reply-0007@kernel.org>
+	Greg KH <gregkh@linuxfoundation.org>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zhao Li <enderaoelyther@gmail.com>
+Subject: Re: [PATCH 6.1.y v2] wifi: mac80211: fix use-after-free when MLO link setup is rolled back
+Date: Tue,  8 Dec 2026 12:01:14 -0500
+Message-ID: <2026-12-08-1-daily-reply-0011@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAFAa3YDtvGOSw4Mo2nMpEv_+75r6pC3o=wgcHqs2exCN28ZbQw@mail.gmail.com>
-References: <CAFAa3YDtvGOSw4Mo2nMpEv_+75r6pC3o=wgcHqs2exCN28ZbQw@mail.gmail.com>
+In-Reply-To: <20261207143544.51890-1-enderaoelyther@gmail.com>
+References: <20261207143544.51890-1-enderaoelyther@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,9 +64,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Here is v4, for 6.12.y and 6.18.y.
+> commit a155ef2ef79531c139244289c5b8f15c05d16a0e upstream.
 
-Queued all three for 6.18 and 6.12, thanks.
+Queued for 6.1, thanks.
 
 -- 
 Thanks,
