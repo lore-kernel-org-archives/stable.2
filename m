@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740711;
-	b=YtP9CldSMBLW5poSYIB/xKei4eZ9cXJsYftUW1R7n6L9IjvvwpycpbAFvavC1YgZTDwg
-	 iVftwirU4a1EihVxrhB8nRgyabIMlNqM5HNbKSDGLS6aHm6GCD1uHM4MuUbcpwiqp8sv6
-	 r+peXJCNod5uHg/tkSwecsnXnuvlCL1ZJ7C4V7203+m5lJuVSqBBR6IMY7Qmf34dwMcUD
-	 H1Va379FlQJFKmyS71RsLZoL9X2UsAen1VDP6+4MmZLEnMc+IyR47f6y8ugNvGr/RhEy6
-	 +EyqqH9jRsgR/d4U29rTyBf+/57Myne+FHnh09H71cZDud5lof7nolhT36heTmLSrMg==
+	t=1796740718;
+	b=i8ZpwSFk3bp1LgF/iXJTJJAz31Zl5+/QXtLAIv9omseAQOa/OHca5RGJHW3AIGzSgGcJ
+	 c5uRjrPGBefQP+VNaIx52iStjz5lQssXHZibzm3+RDttPpFawuWrJSaodgsFQ/UmTdEGA
+	 dd8+/ZBgQnAhbSeW/MJ+ueGjMuljAffzgtUQamP8Bn+f/2pANfRAHonjUPzVae0HDTMaf
+	 O3UXuU+4AUFKvkFNlkkndA93WOdT+YhsD9AufNLePvfIpzURLpKlQVLAbcV/0rth7H87I
+	 z5A/PVnrJtOqdlEGGIjEzDp0pOrHchpEsfUMX7Ivu4PV8Ut4wsGrlCM0fCzl/APDlrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740718;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=sb8P93Wx5UxuShWaBNpIvQlJ+mCLVQQezrh/zx+eiiM=;
-	b=IFi17X6XWTpGzO0yVs+BqUPYQRM0pl/xBMfmcmb7Q9leR1UE0LdWB4I/0khDaABInV/R
-	 x/Wj6WmP4hD2wrFg2fT8f5RXFLEKRysNwf+Jfe7t4+3ENN6UhIw+3QCkXxmMCcjaRywjh
-	 3yFTEHhlbK9XdqW5X2LxqlLBC2vYJS7IRy0pls0IKqfkmsvDzfQSeSSa0ZTcH3qheu28Z
-	 ocBowk/GDNyd0cwaY4iG6bXVnDgETcrvyNEB013NhZSR5zdSVo0vF6TrG6eFn0FLsVRIZ
-	 sPyP2b6ZtoQp+Nf2QTIVQK2NEOQw4pkAOqre00koU/DjXfs7/q39ac/1shs20fQJeQA==
+	bh=7eWDk/zEhdWdrTNvLX2AfZpWsHPsB7nJhdDhFm+9lHI=;
+	b=xHUr8kOi8BHf0RGFPo/BSVQqyROUQCH9CoNYWC1Mxj9jsM9dr9cpRr5rWINM0NvSwzFx
+	 bMp/8KVT3B6ah0prhKUkrb3gFerO/tuVU1jx7rBDX+fY4zv30E0PlT/lVK8NBEQLUNoIv
+	 IN3ByKBjH0fktKKvmlBlTtNY9I3LC3eiYp54HE70jpWgETITEQUg6nG7GQ3B2sQ4tZ0C/
+	 OG6Q5dSlUirYoh+qG53MHp+iHqfu4/67/BDlxtN40On2OsYjQ4o23lwjI2Uk6OgdPwpGP
+	 cFbxbV5+g0N+N0T/Aax3ALBG8Po+/9/yg1vc5CC4KjMjuDvrdmAoyEWvRMB8Ia2jssA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjIaMGF4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nDBFwCEI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB39606A32F;
-	Tue,  8 Dec 2026 14:38:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B71B606A32D;
+	Tue,  8 Dec 2026 14:38:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjIaMGF4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1EFC1F0092B;
-	Tue,  8 Dec 2026 14:38:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nDBFwCEI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAF531F00A14;
+	Tue,  8 Dec 2026 14:38:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740711;
-	bh=sb8P93Wx5UxuShWaBNpIvQlJ+mCLVQQezrh/zx+eiiM=;
+	s=k20260515; t=1796740718;
+	bh=7eWDk/zEhdWdrTNvLX2AfZpWsHPsB7nJhdDhFm+9lHI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HjIaMGF4JAnz5UTNAxqsJzMl8XRtQvrAOEmbBeDgVP5W3eFvpOq6ejb+C3IFSnyLk
-	 mBm9Jn4e1YX140MnRy1nqzQUxyLydNZ8f3ItBNOMWf2eShD4LNxcO3O67V3YzIAvKj
-	 u83cDU9jxDdG5PRmY6oe2btjzamM86FPnjHPJQDwoz7ufua37houPKw4zRkTQApZrE
-	 luoYjhhJOTIQJHLbUyaJKGEY+y3jDlnfCRRS1cjAPjK6rkJMSWM/dawQvtMebkLkvy
-	 smPpir65vSZp1UJiEDTT1i2E2lF9e6nL4y4y0ZWZd8wX+bs7MPY+y4KMTGnMsF4hlM
-	 sTzY3W97mq7Rg==
+	b=nDBFwCEIjjJHbWchnHRVwZLnbi4wxYb/SzSXAfuyvL4i2K1rn1qBbRn8hfmzAtcKP
+	 rkESiyO4QAcBVk2wa/XhhXuKzYsvKF+81WJ0X3edsP3a4eUN1niQ0SAPHYCnR/hbLv
+	 GurxBAxYHJnRxbkVpM1/VPJD0LEdhOjv2YHG05jbnHSdM25ubJDWxnFbqxejXYuC0S
+	 7A40oUI7ZlARvDDcbc1x4Lj865tlTPLOVgQWATq/MWb+1svnw2sK7BURYRFuC3LK47
+	 b3WAddjesZmSA/0Cd9himRfgovDkEuSoPm3rW9X31VfKPVtQ4e6tPcYMAvmWQ5L5QW
+	 1ofXb53WNP77w==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
-	Asmaa Mnebhi <asmaa@nvidia.com>,
+	Peter Korsgaard <jacmet@sunsite.dk>,
+	Song Hui <hui.song_1@nxp.com>,
+	Laurentiu Tudor <Laurentiu.Tudor@nxp.com>,
+	Alex Marginean <alexandru.marginean@nxp.com>,
 	linux-gpio@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 6/9] gpio: mlxbf2: Embed context save registers to prevent suspend NULL dereference
-Date: Tue,  8 Dec 2026 14:36:26 +0000
-Message-ID: <20261208143729.732005-7-lee@kernel.org>
+Subject: [PATCH v2 7/9] gpio: mpc8xxx: Drop stale remove callback and mask IRQs before free_irq()
+Date: Tue,  8 Dec 2026 14:36:27 +0000
+Message-ID: <20261208143729.732005-8-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261208143729.732005-1-lee@kernel.org>
 References: <20261208143729.732005-1-lee@kernel.org>
@@ -64,65 +67,144 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-struct mlxbf2_gpio_context declares csave_regs as a pointer that is
-never allocated during probe.  Both mlxbf2_gpio_suspend() and
-mlxbf2_gpio_resume() unconditionally dereference gs->csave_regs,
-causing a NULL pointer dereference on system suspend.
+mpc8xxx_probe() switched from a chained IRQ handler to
+devm_request_irq() with IRQF_SHARED, but mpc8xxx_remove() still calls
+irq_set_chained_handler_and_data(mpc8xxx_gc->irqn, NULL, NULL), which
+corrupts the shared parent IRQ descriptor for sibling controllers on
+unbind.
 
-Embed struct mlxbf2_gpio_context_save_regs directly inside struct
-mlxbf2_gpio_context.
+Drop the stale mpc8xxx_remove() callback and register a devm cleanup
+action right after devm_request_irq() to set a teardown flag under
+mpc8xxx_gc->lock, mask GPIO_IMR, and acknowledge GPIO_IER before
+free_irq() detaches from the shared parent interrupt.  Guarding
+mpc8xxx_irq_unmask() with the teardown flag prevents a concurrent
+child IRQ consumer from re-enabling GPIO_IMR during unbind while
+keeping devres LIFO teardown freeing the IRQ before gpiochip_remove()
+and irq_domain_remove().
 
-Fixes: bc0ae0e737f5 ("gpio: add driver for Mellanox BlueField 2 GPIO controller")
-Closes: https://sashiko.dev/#/bug/linux-a27fa304-ac63-43b1-94b8-0b30e7a2e1bc
+Fixes: 698b8eeaed72 ("gpio/mpc8xxx: change irq handler from chained to normal")
+Closes: https://sashiko.dev/#/bug/linux-0a7973a1-38dd-4b19-9120-a3aa08d02cda
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Rebase onto next-20261207 (no functional change)
+ - Add a devm teardown action right after devm_request_irq() to set irq_teardown under mpc8xxx_gc->lock, mask GPIO_IMR, and acknowledge GPIO_IER before free_irq()
+ - Guard mpc8xxx_irq_unmask() with irq_teardown so a concurrent consumer cannot re-enable GPIO_IMR during unbind
 
- drivers/gpio/gpio-mlxbf2.c | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ drivers/gpio/gpio-mpc8xxx.c | 54 +++++++++++++++++++++++--------------
+ 1 file changed, 34 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/gpio/gpio-mlxbf2.c b/drivers/gpio/gpio-mlxbf2.c
-index c9e08a7c5eba..9c772ebf0514 100644
---- a/drivers/gpio/gpio-mlxbf2.c
-+++ b/drivers/gpio/gpio-mlxbf2.c
-@@ -72,7 +72,7 @@ struct mlxbf2_gpio_context {
- 	void __iomem *gpio_io;
- 	struct device *dev;
+diff --git a/drivers/gpio/gpio-mpc8xxx.c b/drivers/gpio/gpio-mpc8xxx.c
+index 54ac69f96628..c3c72b3949dd 100644
+--- a/drivers/gpio/gpio-mpc8xxx.c
++++ b/drivers/gpio/gpio-mpc8xxx.c
+@@ -43,6 +43,7 @@ struct mpc8xxx_gpio_chip {
  
--	struct mlxbf2_gpio_context_save_regs *csave_regs;
-+	struct mlxbf2_gpio_context_save_regs csave_regs;
+ 	struct irq_domain *irq;
+ 	int irqn;
++	bool irq_teardown;
  };
  
- /* BlueField-2 gpio shared structure. */
-@@ -440,10 +440,8 @@ static int mlxbf2_gpio_suspend(struct device *dev)
+ /*
+@@ -134,11 +135,12 @@ static void mpc8xxx_irq_unmask(struct irq_data *d)
+ 
+ 	raw_spin_lock_irqsave(&mpc8xxx_gc->lock, flags);
+ 
+-	gpio_generic_write_reg(&mpc8xxx_gc->chip,
+-			       mpc8xxx_gc->regs + GPIO_IMR,
+-		gpio_generic_read_reg(&mpc8xxx_gc->chip,
+-				      mpc8xxx_gc->regs + GPIO_IMR)
+-		| mpc_pin2mask(irqd_to_hwirq(d)));
++	if (!mpc8xxx_gc->irq_teardown)
++		gpio_generic_write_reg(&mpc8xxx_gc->chip,
++				       mpc8xxx_gc->regs + GPIO_IMR,
++			gpio_generic_read_reg(&mpc8xxx_gc->chip,
++					      mpc8xxx_gc->regs + GPIO_IMR)
++			| mpc_pin2mask(irqd_to_hwirq(d)));
+ 
+ 	raw_spin_unlock_irqrestore(&mpc8xxx_gc->lock, flags);
+ }
+@@ -320,6 +322,26 @@ static const struct of_device_id mpc8xxx_gpio_ids[] = {
+ };
+ MODULE_DEVICE_TABLE(of, mpc8xxx_gpio_ids);
+ 
++static void mpc8xxx_irq_mask_all(struct mpc8xxx_gpio_chip *mpc8xxx_gc,
++				 bool teardown)
++{
++	unsigned long flags;
++
++	raw_spin_lock_irqsave(&mpc8xxx_gc->lock, flags);
++	if (teardown)
++		mpc8xxx_gc->irq_teardown = true;
++	gpio_generic_write_reg(&mpc8xxx_gc->chip,
++			       mpc8xxx_gc->regs + GPIO_IMR, 0);
++	gpio_generic_write_reg(&mpc8xxx_gc->chip,
++			       mpc8xxx_gc->regs + GPIO_IER, 0xffffffff);
++	raw_spin_unlock_irqrestore(&mpc8xxx_gc->lock, flags);
++}
++
++static void mpc8xxx_irq_teardown(void *data)
++{
++	mpc8xxx_irq_mask_all(data, true);
++}
++
+ static void mpc8xxx_irq_domain_remove(void *data)
  {
- 	struct mlxbf2_gpio_context *gs = dev_get_drvdata(dev);
+ 	struct mpc8xxx_gpio_chip *mpc8xxx_gc = data;
+@@ -434,15 +456,11 @@ static int mpc8xxx_probe(struct platform_device *pdev)
+ 						   MPC8XXX_GPIO_PINS,
+ 						   &mpc8xxx_gpio_irq_ops,
+ 						   mpc8xxx_gc);
+-
+ 	if (!mpc8xxx_gc->irq)
+ 		return 0;
  
--	gs->csave_regs->gpio_mode0 = readl(gs->gpio_io +
--		YU_GPIO_MODE0);
--	gs->csave_regs->gpio_mode1 = readl(gs->gpio_io +
--		YU_GPIO_MODE1);
-+	gs->csave_regs.gpio_mode0 = readl(gs->gpio_io + YU_GPIO_MODE0);
-+	gs->csave_regs.gpio_mode1 = readl(gs->gpio_io + YU_GPIO_MODE1);
+-	/* ack and mask all irqs */
+-	gpio_generic_write_reg(&mpc8xxx_gc->chip,
+-			       mpc8xxx_gc->regs + GPIO_IER, 0xffffffff);
+-	gpio_generic_write_reg(&mpc8xxx_gc->chip,
+-			       mpc8xxx_gc->regs + GPIO_IMR, 0);
++	/* Mask and ack all IRQs before requesting the shared parent IRQ. */
++	mpc8xxx_irq_mask_all(mpc8xxx_gc, false);
  
+ 	ret = devm_request_irq(dev, mpc8xxx_gc->irqn,
+ 			       mpc8xxx_gpio_irq_cascade,
+@@ -454,6 +472,11 @@ static int mpc8xxx_probe(struct platform_device *pdev)
+ 		return ret;
+ 	}
+ 
++	/* Ensure all GPIO IRQs are masked before free_irq() runs on unbind. */
++	ret = devm_add_action_or_reset(dev, mpc8xxx_irq_teardown, mpc8xxx_gc);
++	if (ret)
++		return ret;
++
+ 	ret = devm_device_init_wakeup(dev);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to init wakeup\n");
+@@ -461,14 +484,6 @@ static int mpc8xxx_probe(struct platform_device *pdev)
  	return 0;
  }
-@@ -452,10 +450,8 @@ static int mlxbf2_gpio_resume(struct device *dev)
+ 
+-static void mpc8xxx_remove(struct platform_device *pdev)
+-{
+-	struct mpc8xxx_gpio_chip *mpc8xxx_gc = platform_get_drvdata(pdev);
+-
+-	if (mpc8xxx_gc->irq)
+-		irq_set_chained_handler_and_data(mpc8xxx_gc->irqn, NULL, NULL);
+-}
+-
+ static int mpc8xxx_suspend(struct device *dev)
  {
- 	struct mlxbf2_gpio_context *gs = dev_get_drvdata(dev);
+ 	struct mpc8xxx_gpio_chip *mpc8xxx_gc = dev_get_drvdata(dev);
+@@ -502,7 +517,6 @@ MODULE_DEVICE_TABLE(acpi, gpio_acpi_ids);
  
--	writel(gs->csave_regs->gpio_mode0, gs->gpio_io +
--		YU_GPIO_MODE0);
--	writel(gs->csave_regs->gpio_mode1, gs->gpio_io +
--		YU_GPIO_MODE1);
-+	writel(gs->csave_regs.gpio_mode0, gs->gpio_io + YU_GPIO_MODE0);
-+	writel(gs->csave_regs.gpio_mode1, gs->gpio_io + YU_GPIO_MODE1);
- 
- 	return 0;
- }
+ static struct platform_driver mpc8xxx_plat_driver = {
+ 	.probe		= mpc8xxx_probe,
+-	.remove		= mpc8xxx_remove,
+ 	.driver		= {
+ 		.name = "gpio-mpc8xxx",
+ 		.of_match_table	= mpc8xxx_gpio_ids,
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
