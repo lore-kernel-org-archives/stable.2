@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796730961;
-	b=qh9cAt5h/DeHsQ39m49iLpuD3Ste4vbIVQjuKLdQ2aKVKQVsrz7NtQ4/32XM961yd0hJ
-	 ubGlv//oPWovvFGM38TFO8ltmhK3+5yxjMwdeWvihqSh8MpbNVF86OY0KOUeXHwEkli+h
-	 SpqX5wmm4GuTNqruA6dbznDG6/UKStMMF9V5QLngDDfRe0unFCI1ysvEfKVOxlK/aVJI3
-	 00bzvtAC9tJ0OfRZpump9iOG+0CNEDb0elvqZPpn/teG5hhDrWYwUDL2aYqxyzZIt/Kc9
-	 ykFw+7eTBR96NuJ99ep82IoWSUWvR9UTKbA0fru61zHQi+peMcYkzP9I7EByYKmqmQg==
+	t=1796731014;
+	b=xYaOYdMKWe4sY0VE2DrAg/t1jVffaWZhZ3iSyOokijTN7KPV2Pk6MySEzrGdhH7TFqUQ
+	 tnOPxBKWBcDz4RxOIqYZH3mrthrzcmuuhtQhsWEYCfKJ99qauUADbtZsxbus1NsBlUf3W
+	 p+SK7slCeT8OuBwP4hLCkffysNXy2tOEu4cPjnQH+kw4z/AQ3YjL/aVbPfijnrgHsh00s
+	 HrnM+lawJIEQ7RZYjgPEPxlH/24k8hgJQfD17T3qwdhBbMCQDj+XxCzhFtfhDg5jGEeXc
+	 EyP9CGsY/OzmqOCKnyx6AWavyAZID18+3TrAP3bZBycrK7mzOLZExssS7NiXdzmB7oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730961;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=GIVe0+LqZ6DtlP9skaw2hdAzGeRczXMOb497mUh8eNw=;
-	b=OGdmCSBNBVRKKVQJBrpBugQF+d7GTTFiBQe0dZdjGIB7nFeqsYIFmZAoZMJWjm6AoBKH
-	 mUa47eB85EHRmeb5sIrYVP7b1sa7WQsD3ld9ZbpdjUXSdBpNBKovIQgW01ETKyiJVMFqc
-	 0qb+ol81sPEypgLuKdQJgeyXIehDNXZ3n6egQih+XJk+1prmHftxXRZ33jXTk+nZyvW2G
-	 GwlxhVvnGUw6XehXJ6SZjV9bY+m8bAlnG81s+DFcN+Yru6/eKKvRNkqKyBpiWyk/BhBd8
-	 x6YcjTMv9lrwPULBV0mvVcRmxzPRAPFVWdPJgD9g9LrD/fAJoZW0+WY7pNCvwKw7t0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731014;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=HCDLe027Fi43CyLpnwofdijz3L9Y0iX15tr/u3W0gWo=;
+	b=qyzdYYQmmWokvNxRe8ks6NL3lOcbdyDVuIi4WGCoMsDLWqxxojX6DeOETdcqQOwRVQuY
+	 4EKsLwTsspJIFxy5/mh9pxyP1ph2aAwB4JG8HnrTmCSkQ0ePTV99gPLTD680DCqU2C/Jj
+	 C9CmvjYIoBQfC4x1wlV4Jaq+tDLdMy8zbnQc5fVO99JjsdWd7JlNFi0OHmaExtJlyX66a
+	 0479zCMNQpLmdwTe4WP/u/QuOceBcanortE0RDGTLRVor53MozR8W5Z/a8FXz6cT5JdKy
+	 2wIbrpsaMDhHa1OgCUsiDFvSWi+EVcBe7vQZs/95XX6cmN+75DU0hBtXP/6nh8zLS1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=gbYNQbmT;
-	arc=none smtp.remote-ip=79.135.106.98
-Received: from mail-10698.protonmail.ch (mail-10698.protonmail.ch [79.135.106.98])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C6FrABdU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC458606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 11:56:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC458606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357CA606A32F;
+	Tue,  8 Dec 2026 11:56:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=gbYNQbmT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796730958; x=1796990158;
-	bh=GIVe0+LqZ6DtlP9skaw2hdAzGeRczXMOb497mUh8eNw=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=gbYNQbmT/UYdpP7Vf1oyXrFHCG/3YaYExUBilPaPa9cMudbi1bMk+9zIiJ4jD3S+O
-	 /qYsdv0NCk61IgyiTQTEGX7bAmxoClSmYhPCSlgkg7vfzZrWCgvQOmtEFyva2tyW57
-	 5edUoIILvQ6MXapHmSt7rHKipfd5ZjQLkZOj9c+uStABfJPqh0muOKO6jbq9AVC5G3
-	 243QplFKaHSpIeCHD3WdRDQczGIz7IBI8+jDY0w7DQMsF0d7Y61UXv9FSozFQLWuX4
-	 M7Y/oo58TxnsbMGQznm4zl9Qj3+UEoIytMHhqTlQgDbhNuki3xDbVyy9NpyHBKen4C
-	 XF4JKsuQ5pOVQ==
-Date: Tue, 08 Dec 2026 11:55:52 +0000
-To: liubaolin <liubaolin12138@163.com>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH] ntfs: write new sizes before freeing clusters when shrinking
-Message-ID: <179673094470.3313857.7785109108206959620.b4-reply@b4>
-In-Reply-To: <c9f4b22b-ac16-48d0-b390-483e58615483@163.com>
-References: <20261208-ntfs-shrink-size-order-v1-1-37df51d006a7@proton.me> <c9f4b22b-ac16-48d0-b390-483e58615483@163.com>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: 71cac2412a9762528f775b728ec16318358cdd74
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C6FrABdU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7CAC1F0092B;
+	Tue,  8 Dec 2026 11:56:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796731014;
+	bh=HCDLe027Fi43CyLpnwofdijz3L9Y0iX15tr/u3W0gWo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=C6FrABdU3pjuM5GKCG0YTYa7H5ijJG4IaqGbqWJZNeDnPIk8xqgyrNTTlJup9dyiY
+	 iXMtl54XiTgORIJLNs5GdfeWfRIUIjf1jizkdvYSLt6V0hVbcQ48BDEfwwVbtuRNTI
+	 KaOreiY9peN0zqoECAgDAYzC48w7SQRK9ciucBBBnUArPNbMGtqX7Hq0ROtxomSjQB
+	 l70hdHBLD2lQ5rpX97g1gZtcYjeiHMOSX9D3nGhstdJCC6MInYji/NQ6tiIQ5mCJyR
+	 5JdUzgbmh0nQdd/7nq3RXX6HqqNIGswweo1F/FvlHrfmMZsyxFryCC2p/6jwoKES3+
+	 bG/i6ru2tHOPw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Jukka Rissanen <jukka.rissanen@linux.intel.com>,
+	Alexander Aring <alex.aring@gmail.com>,
+	linux-bluetooth@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/8] Bluetooth: 6lowpan: Ensure dispatch byte is linear in recv_pkt()
+Date: Tue,  8 Dec 2026 11:55:52 +0000
+Message-ID: <20261208115641.3436920-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261208115641.3436920-1-lee@kernel.org>
+References: <20261208115641.3436920-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,26 +63,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Baolin,
+recv_pkt() only checks skb->len before dereferencing
+*skb_network_header(skb) and calling skb_pull(skb, 1).  If the incoming
+skb is non-linear with skb_headlen(skb) == 0, reading the dispatch byte
+accesses uninitialised or out-of-bounds headroom and skb_pull() triggers
+BUG_ON().
 
-Thanks for the review. In v2, the failed lookup is logged with
-ntfs_error(), but the shrink still returns 0. By that point the new
-sizes are written and the clusters past the new size are freed, so the
-truncate itself has succeeded. Only the optional step of making the
-empty attribute resident is skipped, and the attribute stays valid as a
-non-resident one. Returning an error here would make the caller report
-a failed truncate even though the file size has already changed.
+Call skb_share_check() first, then pskb_may_pull(skb, 1) to pull the
+dispatch byte into linear storage before resetting the network header.
 
-v2 also addresses two comments from the automated review of v1:
+Fixes: cefdb801c807 ("bluetooth: 6lowpan: use lowpan dispatch helpers")
+Closes: https://sashiko.dev/#/bug/linux-51d0a43c-af7d-44dc-9d5d-32f331e05f06
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
-- The shrink now never raises the data and initialized sizes, only
-  lowers them.
-- On error, ntfs_attr_truncate_i_locked() sets the attribute inode size
-  to the data size in the record, as ntfs_setattr_size() does.
+v1 => v2:
+ - Rebase onto next-20261207 (no functional change)
 
-Thanks,
-Ernest
+ net/bluetooth/6lowpan.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
+index 31c336da3a7b..862c0f7f3105 100644
+--- a/net/bluetooth/6lowpan.c
++++ b/net/bluetooth/6lowpan.c
+@@ -277,15 +277,18 @@ static int recv_pkt(struct sk_buff *skb, struct net_device *dev,
+ 	if (!netif_running(dev))
+ 		goto drop;
+ 
+-	if (dev->type != ARPHRD_6LOWPAN || !skb->len)
++	if (dev->type != ARPHRD_6LOWPAN)
+ 		goto drop;
+ 
+-	skb_reset_network_header(skb);
+-
+ 	skb = skb_share_check(skb, GFP_ATOMIC);
+ 	if (!skb)
+ 		goto drop;
+ 
++	if (!pskb_may_pull(skb, 1))
++		goto drop;
++
++	skb_reset_network_header(skb);
++
+ 	/* check that it's our buffer */
+ 	if (lowpan_is_ipv6(*skb_network_header(skb))) {
+ 		/* Pull off the 1-byte of 6lowpan header. */
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
