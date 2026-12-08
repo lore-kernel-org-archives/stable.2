@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796761613;
-	b=N9j0XpSPVpmJyABT8SUPtWxJnjUKSn5BBpNkdkT0o/TMS6yASTmmy063TTuZ2vZdK46Y
-	 ED2MxeXmYTHHHTpTH9+Y0ahv+QSTdYeQmWSOVxSR1KdJML1XsTuqq3mLBicNFYrowK5hx
-	 iWEVetISVdLnMMNQ3VFikroSuJb0ge+Zjazb45+VojogkJ8dIOj98aKuE9XmMJozLsQGU
-	 l2MGfgX2XFWn4FpbyzS0vOMbgLp8feF80gdHrDL2ffB8fFBHVLaoBFjIJCxysI8qfCEKd
-	 pOFB+WOVV9p33mhi73vam6OIFfODupy7i9kxx2VawDq59AtehhqBuXDmGP+5oDfUoKQ==
+	b=eMXMOQJDuzz5V3chs8K5iHDD02Gu1NIGyC56MDdxyKwe2ukcP3dOEdpQWY3A7dCCFkHv
+	 xNz8vbx70VSi6tTu5VpCj1yVqNY1qPualjq1+OTZwPRq6VQGcL3Z4NF6iuJ2dHa/btDSM
+	 KGpYl1XQC3NFh1APvy7o5XoIbcCR5sFpLNsQZ4Cqh8CSVQB7QDRkXSw9AGt3WV9C4v2W5
+	 Sa8kCN0fHWGwYo9puF1qBUqpd+95DXElyWFJzeyO5+4+ftEi3U4jn9QPjkks+vnTrANIA
+	 3WtLiBEijti8bZUp3+qWDEL791hiLODhCodrJzEfznLxyTNA8Pjus0edAWeaVAenpwQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796761613;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=wIG+w3fjBUcv4O5jM5DXye4aat9at2MkBwX6DlDy0q4=;
-	b=mC/UrqT8y9uRa0MDOZAW6KFQD5oPT4GMe2k/tbzD7tp4vOfljdS272Q1//a7Iseqyx/E
-	 oi1g3WGK89tztb4ByAM40Sa705JtuLs3TRo3G0acPweAg3VFcpBVpBaRGCOtILB/QwKlK
-	 H1bApK90GyiL7vjLYADlcLDlSzbFACm2eV/U2fqMb6yj/syXHT71vxsxlXV7Md1rtGcY5
-	 8uwW5EbIwxbPlH3Np0L0n6MwerhKaSB2Hmqb3+U/36t6deyPBHPj08r6DlV3XSE2ZbCTj
-	 wZgc3woEpOTOpj69205X3au0KavU0VXqVtlOxC5kw0pKauiERQURx+rT30fb3ehFkxw==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=C6XemyFXh6LXroWzH31OcV3VquQzn9Lzcpy6Yz1pejU=;
+	b=wJa8Hg71X6S8xOzcm8S66l1RGzq2JR78SnTZOGlTjDLoGATrPJsEbFGWqUatajZVo1Ja
+	 rqzRlwSlitZj1i4R1ehToQ8PVxySEtRLWk+VwWP6FmH/kyaBcX91KLBfmQc6OCrRbCfu7
+	 iUNNNfNK9n5Yff1ZAG7tJdcRVnDPBF0wnNTrdFqXlc1x1npH0a+4EPKvnz/EIYB24JP/r
+	 TM1JbhEImXhfm9qOEzv7WgRnrchTMISFXbmw8pbfkeKhIMhF6c48ccA0KNRkwIqO4Z1lu
+	 LTNpF3D8DSHHTJKJ4D05x6PX6KvjNAvniVGiYppG43YB9iW6YEUGjZSj9CS21K/efFw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H3ywcp5n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcKdIpP3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77DCF606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B721F606A335;
 	Tue,  8 Dec 2026 20:26:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H3ywcp5n
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcKdIpP3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796761613;
-	b=sZ/wysDmir/UglXM76cfI9sK25KcB5HI7y3Mpx5XQ1kX3HaztBZ5W5UTAk7ZDsPiTx+b
-	 fQfbRsd7zBuBG6QN8fKHXiV38zTYoqkTcT9TKRHmNbZJIYZUM4O/8PZ7fD2CWBy0+Q9H9
-	 iINFSm9zhTpXzqCN0oNui6JZMfDWNlOD4ZGk47YSiIKuFfCBJulHtd6iOeSS5RNRs0RXP
-	 oVQ1A2cG9/TOH9CfkY3Xi4T8IChrCMqmWvRDa5mDSYsg9xG71fxanp2lMvRPA9ZEdjF8g
-	 C70V4ZuJJET4prjHR5WCWsWHPiVdc7HZxQbGa9g12IMc9e4fyksBALWXPGEX78u+L5A==
+	b=Uncz7/rm3pIm5xGL90j6rzUM4KsLExHZK+DpcKB8CXt07JAg8an1Z0f8fPFd1UDdWUj5
+	 8WrfV4tz9Wm/wEtDz6C9Vc4MrTYL+U8sWrZ1Jv0VEF1Htwzm4E9Yir+GmNvfC+Ff3iD6K
+	 QwarwhB3UtPnTBJUdHnuhTnCAWrFxycczTi9w4E620G/eeVcxOcDxMKhekEHOw9ZxhEJq
+	 3mw7fa9sgvAN0TsX3FEDQB9VXNy+Ktf3+jWx6Bbe3LsaBiuEOI7hhwTC2BF3AuHaodp3Z
+	 IViofYoFeOg03m6HKsRx5L6XyrSV4sqdw96RQY+hzmuxB7bJeDQ0MyPQVzg4x38Z5sg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796761613;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=wIG+w3fjBUcv4O5jM5DXye4aat9at2MkBwX6DlDy0q4=;
-	b=1pJ1i/21GucBV071nbmjtFq/Te24IOre0IQHrFCHBE+14rzHieG5HALyNY5j3eLHd5NS
-	 UwmF+Eo+1GoCDhZ+JcfaVTsuNbp/mtdQpJRrrYgnbkEphkaHRHTVNp2MJNyNf7OoQPa9c
-	 BC4JDLIWN/wSpV73nyO0Amy27eiwXVVWX7hmC8FxuJp2pTpixXs2xjYQJdXmPJZnVt71X
-	 MnBXV8szwxzG0Sqzt7qkuNzcsZnf/7BBO/Pjx5TBV08EhoOnNxOAlAevC5g9S0ETnqbzG
-	 p1tF6Rg8Ox71hhlpqLkHODeVWYmbNeEP3tatZnvaaCpOo1OyJP7DFZu7bEUc/GHumag==
+	bh=C6XemyFXh6LXroWzH31OcV3VquQzn9Lzcpy6Yz1pejU=;
+	b=TYzjofRhJGClGpL5iuULTE0OFuFHZThF5U2TbLc7ji4QFlne4tKCsqtzxCX3GIMclhTu
+	 zZW5dDgskL6qLeAQS/G8KGLc7goOBU3P27ed8GiMcPbIKPN76/cvhK5HfeRXYr58kgspq
+	 iKKMCOJZNxGpiGfrVEdUjZzB08ODUVma78I5AyHxhjcIqwJAek4x+bQj5ihE1l+8RvVKc
+	 +zcBLktLyO7oh9IaZsOw79Cu+8dB0Dya49q4OimfS+zaRVmQHdvCdtY/Wm7NAVG/hPN1L
+	 DHCfIAQObJF3PBPXNICD7sF+TBJVEXLPVOrqJL424MMkmHsoVhSrnJ9iH7ex9dqy6uA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 81BB31F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id BB1641F00936;
 	Tue,  8 Dec 2026 20:26:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796761613;
-	bh=wIG+w3fjBUcv4O5jM5DXye4aat9at2MkBwX6DlDy0q4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=H3ywcp5nHEaaUqVD7HBWD0/4/K4olKIOj97e4AcEQZT3Ez9Vethsla+cKqLyyXoL7
-	 z+cnqJ1WWcaik67992toYI0785ULqkOyx0WrhXSKbKEL3P9F/Qfxz8ShAXo8UhFJA2
-	 qQzrF68R7NF4fSLowOsgsobazVn14vqTawySVndouO/IASpzVBgDZg2OXhOY7Nd6Ru
-	 41TTjvLcWQPgwg8UqW9e6w4Du6Crxrl0QJ5vd6+dUC65fKUdSoi5Uz00K+2q2C46NN
-	 bczJkihSRGGFo6DfM744X9Y3qnfUFnsnMxDQOeEEniwV+HPyqSTTcR33C2b9HBYiZ1
-	 dC3A//tsPQjrQ==
+	bh=C6XemyFXh6LXroWzH31OcV3VquQzn9Lzcpy6Yz1pejU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=TcKdIpP39UcxHSgdHvbvilIgtG0/lEVeor8sb+ALR4CO2XViyxEKOX4lts+kB2sQi
+	 qucvaBXrIAYjbtSMNuDg8A9TH+/JdU3XlYZMqVOn6lh17ohuuIYEDYbyEOotkSbNZT
+	 Ff0Y4C2GBVoNAM4Jf2StcySrDH5ZPeJMnmHlpHViKCTdET+Df2stZZ3To108GaQbxU
+	 ChOPLo7tr3ECh6lDFs/ClqYnyDoVndA2p6w1pf7zFSbtSQ9Tt+qNgH3YNuyplmur6a
+	 TJWtoI+cwspLCmAv9VC/woYJH0JMbKXpqxgbffsMPaqhSTRnXCxBGbndFFSTe7gGZl
+	 CL3rU3awP1uYA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0CC0E51558;
+	by lkml.kernel.org (Postfix) with ESMTP id 49B055156B;
 	Tue,  8 Dec 2026 20:26:52 +0000 (UTC)
 From: James Buck via B4 Relay <devnull+jbuck2005.gmail.com@kernel.org>
-Subject: [PATCH RESEND 0/2] hwmon: (scmi) Keep sensors on platforms without
+Date: Tue, 08 Dec 2026 15:26:52 -0500
+Subject: [PATCH RESEND 1/2] firmware: arm_scmi: sensors: Report a missing
  SENSOR_CONFIG_SET
-Date: Tue, 08 Dec 2026 15:26:51 -0500
-Message-Id: <20261208-scmi-cfg-v1-0-d5c3308f348d@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,19 +85,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-scmi-cfg-v1-1-d5c3308f348d@gmail.com>
+References: <20261208-scmi-cfg-v1-0-d5c3308f348d@gmail.com>
+In-Reply-To: <20261208-scmi-cfg-v1-0-d5c3308f348d@gmail.com>
 To: Sudeep Holla <sudeep.holla@kernel.org>, 
  Cristian Marussi <cristian.marussi@arm.com>, 
  Guenter Roeck <linux@roeck-us.net>
 Cc: arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Buck <jbuck2005+linux@gmail.com>, stable@vger.kernel.org, 
- Marek Vasut <marek.vasut@mailbox.org>
+ James Buck <jbuck2005+linux@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761611; l=2074;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761611; l=3023;
  i=jbuck2005@gmail.com; s=20261208; h=from:subject:message-id;
- bh=sr2M7JS7+X9eg5JhlprHMo5DLe1Cw9ALhN4y//fVW0o=;
- b=6fh9vFexbgiHEZwjtHUREfdUgEA/G4RC7Iv69lbs/HmLdby6ljWU9YGEICnIvGu9nr+1O2xAn
- ZnRXQ4ahGvWAr7J6rNVmmpnE6p7hYouy9q70f1rgjXV/pmBS1DmQLoc
+ bh=KIXRPVgcJovmS0Qnhl9cgwA3AyGVJYZDoqJ7Y8BHZJQ=;
+ b=N8LMC1aqi1gZLXHA981JerFUxx5XjFdDmhl0TYfbZMHYtRt7MZ6bztjV8R3hmEyeOoiwMRC/R
+ B/84O1A2sioCkF5OX1biDbomm4ybOePyTLyeDGZk9ht7aL4NnbP9rLk
 X-Developer-Key: i=jbuck2005@gmail.com; a=ed25519;
  pk=LmNzr/W1tT/QVymgnQF1QVNS3MKhPSgg38UOQ0gYYGw=
 X-Endpoint-Received: by B4 Relay for jbuck2005@gmail.com/20261208 with
@@ -106,53 +107,84 @@ X-Endpoint-Received: by B4 Relay for jbuck2005@gmail.com/20261208 with
 X-Original-From: James Buck <jbuck2005@gmail.com>
 Reply-To: jbuck2005@gmail.com
 
-Resending: the first posting misspelled the linux-hwmon and linux-kernel
-addresses, so neither list received it. No other changes.
+From: James Buck <jbuck2005+linux@gmail.com>
 
-Since v7.4-rc3 (and 7.3.7 in stable), scmi-hwmon enables every sensor
-with SENSOR_CONFIG_SET before it exposes the channel, and leaves the
-sensor out when that fails. Platforms whose firmware does not
-implement SENSOR_CONFIG_SET (it only exists from version 2.0 of the
-sensor protocol) fail it for every sensor, so they lose all of their
-SCMI hwmon channels and thermal zones. The thermal zones have been
-lost since 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they
-can be read"); 68af85b730f9 extended that to the hwmon channels.
+SENSOR_CONFIG_SET was added in version 2.0 of the SCMI sensor
+protocol. Platforms that implement an older version of the protocol,
+or leave the command out, still get the request from
+scmi_sensor_config_set() and fail it with whatever error their
+firmware picks. Callers cannot tell that apart from a real failure to
+configure a sensor.
 
-The CIX Sky1 firmware on my Orange Pi 6 is such a platform.
+That matters since scmi-hwmon started to enable every sensor with
+SENSOR_CONFIG_SET at probe and to drop the ones where that fails: on
+such a platform it now drops all of them.
 
-Patch 1 makes the sensor protocol ask the platform once, with
-PROTOCOL_MESSAGE_ATTRIBUTES, whether SENSOR_CONFIG_SET is there, and
-return -EOPNOTSUPP instead of sending it when it is not. Patch 2 keeps
-the sensor in scmi-hwmon in that case.
+Ask the platform once, with PROTOCOL_MESSAGE_ATTRIBUTES, whether it
+implements SENSOR_CONFIG_SET, and return -EOPNOTSUPP from
+scmi_sensor_config_set() without sending anything when it does not.
 
-Patch 2 needs patch 1, so it may be simplest to take both through one
-tree.
-
-Tested on an Orange Pi 6 (CIX Sky1, sensor protocol 1.0) with 7.3.8:
-all 20 SCMI sensors and 13 thermal zones are registered and follow the
-load.
-
-Based on v7.4-rc6, as fixes for the current cycle; both patches also
-apply to hwmon-next. On Sudeep's for-next/arm_fw/updates, where SCMI
-moves to drivers/firmware/arm/scmi/, patch 1 conflicts in one context
-line only (devm_kcalloc() vs devm_kzalloc_objs()). I can send a version
-on that branch if that is preferred.
-
+Fixes: 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they can be read")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Buck <jbuck2005+linux@gmail.com>
 ---
-James Buck (2):
-      firmware: arm_scmi: sensors: Report a missing SENSOR_CONFIG_SET
-      hwmon: (scmi) Keep sensors the platform cannot configure
-
  drivers/firmware/arm_scmi/sensors.c | 12 ++++++++++++
- drivers/hwmon/scmi-hwmon.c          |  7 ++++++-
  include/linux/scmi_protocol.h       |  3 ++-
- 3 files changed, 20 insertions(+), 2 deletions(-)
----
-base-commit: a881f0a88e12fc971c84ea699875540ecc3681e0
-change-id: 20261208-scmi-cfg-fabd8b2a1ea9
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
-Best regards,
+diff --git a/drivers/firmware/arm_scmi/sensors.c b/drivers/firmware/arm_scmi/sensors.c
+index 8cc78393c..6ff377e35 100644
+--- a/drivers/firmware/arm_scmi/sensors.c
++++ b/drivers/firmware/arm_scmi/sensors.c
+@@ -216,6 +216,7 @@ struct scmi_sensor_update_notify_payld {
+ struct sensors_info {
+ 	bool notify_trip_point_cmd;
+ 	bool notify_continuos_update_cmd;
++	bool config_set_cmd;
+ 	int num_sensors;
+ 	int max_requests;
+ 	u64 reg_addr;
+@@ -809,6 +810,9 @@ static int scmi_sensor_config_set(const struct scmi_protocol_handle *ph,
+ 	if (sensor_id >= si->num_sensors)
+ 		return -EINVAL;
+ 
++	if (!si->config_set_cmd)
++		return -EOPNOTSUPP;
++
+ 	ret = ph->xops->xfer_get_init(ph, SENSOR_CONFIG_SET,
+ 				      sizeof(*msg), 0, &t);
+ 	if (ret)
+@@ -1164,6 +1168,14 @@ static int scmi_sensors_protocol_init(const struct scmi_protocol_handle *ph)
+ 	ret = scmi_sensor_attributes_get(ph, sinfo);
+ 	if (ret)
+ 		return ret;
++
++	/*
++	 * SENSOR_CONFIG_SET only exists from version 2.0 of the protocol,
++	 * so ask the platform whether it implements it.
++	 */
++	sinfo->config_set_cmd =
++		!ph->hops->protocol_msg_check(ph, SENSOR_CONFIG_SET, NULL);
++
+ 	sinfo->sensors = devm_kzalloc_objs(ph->dev, *sinfo->sensors,
+ 					   sinfo->num_sensors);
+ 	if (!sinfo->sensors)
+diff --git a/include/linux/scmi_protocol.h b/include/linux/scmi_protocol.h
+index 3f7cc35eb..c64803863 100644
+--- a/include/linux/scmi_protocol.h
++++ b/include/linux/scmi_protocol.h
+@@ -510,7 +510,8 @@ enum scmi_sensor_class {
+  *			     supports it and if the @reading array size of
+  *			     @count entry equals the sensor num_axis
+  * @config_get: Get sensor current configuration
+- * @config_set: Set sensor current configuration
++ * @config_set: Set sensor current configuration; returns -EOPNOTSUPP if the
++ *		platform does not implement SENSOR_CONFIG_SET
+  */
+ struct scmi_sensor_proto_ops {
+ 	int (*count_get)(const struct scmi_protocol_handle *ph);
+
 -- 
-James Buck <jbuck2005@gmail.com>
+2.53.0
 
 
