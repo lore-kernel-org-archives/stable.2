@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738628;
-	b=cBXanoGvpiNktJpuk+ur7bGKv0xe13El6kSR3h96QHbmen8LDsLx5wiTxR0+ZSBnRrM/
-	 t3VqxpgsrrdaQb7tMp61Z7tDGVNbhLm2gBXDLaIsq5dJ4HK5iB+pd25Om6HAqICRZ128c
-	 4cONYb5VBZPmQTbj0mWXqOLhD8mBdakplc6plNy02H5J0QwborGYoXD7zcu74RoG/PRC5
-	 e9ib2jbKVbg/T2nvJDIjnfJGvyEAHMBlfluFF/IsS7EQjjYahLK+IOKqwnqnYqogJlgS3
-	 FgwKv+HdyT/E+pfBN1Y7V5rwq6j+afpMoP7Mm53idnbxSZ6xSnxkN4Yx6raOEGCqu/Q==
+	t=1796738746;
+	b=sb6Gcx0v/ec7pyVHsdLOlqTnGG2wQvje55Vrxtem701BWI8TljfSxNSDvXNU1rw4ZZlb
+	 SUQZhYs+7NIWUnKV3uG3jm4VWJlfKaSOrIN54ODLEYAm7S8Bs7dBpTj1xJFFlMDDXkLvb
+	 EAlNnE4lvXi2r3dVg7Q/9wC8AeE/dpTRlAmg6rc+9MLzaPA0s7Xl8PG+JwYME1CBHHU8m
+	 IrX/XR/msa/H67s+gqj2eQ/NXcu9QdnBq4EWycOIIRUmGpDWOPSSYHGNJY8uQSAChz/cC
+	 ju7pg8gag0lu+Syb8BW/iZzNybfY7jgD2jBupxeZE4bZ+Bc4fKqM7FN0DtNN546Xohw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738746;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zkzI7E7dj55IaO6Ma4UDy9LWbS1kOSF3rW8XcREJMPM=;
-	b=T9ioJMoYHQs1m55xQD0ysT15O9JNB1OIsdkZe0cSoP/3vI81URLfVxg8m7qbUzLty55h
-	 WlHBuPQ1wN8YHWKF7XTus//1ckoQ/HeLKNq6sBjch24NBNL/tUYqJNe7cWdlG+VHT8/qC
-	 w+r4WlBiF6WOiGO4C+WlTQjfY+wXgolzeHGlJuhRp5SnMJz7mzSYrWYThwecG/ChYoChT
-	 SuBbDtYkChB0/EbhhlY73RklfJDM6GqU6pn7V31e/V7jX1sWPl6hfgB7h7/vo1zlLGBcB
-	 HfAzQ1b+lEkH3KSr/YNrP9eq6JtaKh0REepm+7DpzVUIpotRTOaIxMjihkIwVZpxaLw==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=kXqgeVc0Mn+DzOoFlRj42dA6CTqnPfAophhWVSmzRpE=;
+	b=l7NKPv1YeF7bwTcI7fJMRFvKStuIF+//tGpeSP62+CfUP8YxY7ZtkdLyNVFXocMPjNf/
+	 6t80AR1aRNJMEATKc0cAJP5HO+wMr9yft8MS/DmXbRfY0ux4p+mtmaRwv1IZWJcjl5fRN
+	 +RBB/d/B3aXuffCjjMQzvAQzz2qLg2kj6wtwXRUzs766UU8excQH545LgZ3vStAE0y1yy
+	 QqaS71ofdHXWRu3mATvW69oQkXSrj3j15cPZtE9JOAyBik8xRzNHeK7mG5q0Va4Okwvns
+	 ZVzbZ9qn3OoUm8XQl9mSsw5UQZ+jjy2N9dObDceDlVUs6y/R/7OTn+FdxiR2NJY3NlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7plzkyj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiOznXrC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FEA6606A31D;
-	Tue,  8 Dec 2026 14:03:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85E84606A690;
+	Tue,  8 Dec 2026 14:05:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7plzkyj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD1C71F0092B;
-	Tue,  8 Dec 2026 14:03:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiOznXrC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59D3A1F0092B;
+	Tue,  8 Dec 2026 14:05:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796738628;
-	bh=zkzI7E7dj55IaO6Ma4UDy9LWbS1kOSF3rW8XcREJMPM=;
+	s=k20260515; t=1796738746;
+	bh=kXqgeVc0Mn+DzOoFlRj42dA6CTqnPfAophhWVSmzRpE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=j7plzkyj+52BBHgQEzJ9kmntWT7HzWnlQhVE1PCuCx5hCINDiFVHyoCTAWgtO0hP6
-	 SQKLfcNku5QwFJ/4kaSF9k+ToYow/JaNm5Qs4yThJ906FRdkP/MER4KvwvCW61Qdzl
-	 phucplek3adocifV5GNAyXZvLXkbJ3D9nkYuz2X1BndabQyBJWVgSgS0DKMKKKlZTd
-	 sAfDndIhjQFV4Xc34Dkj+R3TUqC/yMicrevvQwEL9lqXxlbELj2y1ZZJ/oU/i+rMjn
-	 jSWjK3cUhLes4b8Uv0eGETWfbOOQZlT0c3f/vhFyBTZ8YXoX2v7EsarAgECTRl9rzg
-	 Gm2PMHeLeSPhw==
-Date: Tue, 8 Dec 2026 14:03:42 +0000
+	b=QiOznXrCjk87qLmMgBSj3fw6n8JnLkuM/zuC8oiPly/1REytJ3U3rkUyb4CItgW75
+	 iqc/swMplMFvqEX0NHrY3LIV8XqtECxqI4C/Ang6yeYI15YCawSManzwGJd8REpICu
+	 81YYn+d3moAz0P0/L8OMutku225KkQLjEBEynK5WAafddR/x+/oylD00f+lNRdeLaA
+	 67hT7rXyIZQG25tSOcO59ApWvMRV6WL9P5VP2WpZ+2Rc6/Svzp8rP7UUhylWJoiAZ6
+	 7rDUmw/my4LAplOMtMVu71EMn4L7FWCM3v0pfyFsrDVrwSoj4EQ4+7LE592kXJd2i0
+	 S4S6cLTp96bAQ==
+Date: Tue, 8 Dec 2026 14:05:41 +0000
 From: Lee Jones <lee@kernel.org>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Josua Mayer <josua@solid-run.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Phil Blundell <pb@handhelds.org>,
-	Samuel Ortiz <sameo@openedhand.com>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+To: Paul Cercueil <paul@crapouillou.net>
+Cc: Harvey Hunt <harveyhuntnexus@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	linux-mtd@lists.infradead.org, linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 12/13] mmc: renesas_sdhi: Fix SDIO manual tap correction
- in SDR104 mode
-Message-ID: <20261208140342.GT12361@kernel.org>
-References: <20261123191703.179283-1-lee@kernel.org>
- <20261123191703.179283-13-lee@kernel.org>
- <axgBPsrL-DnP9gzt@shikoro>
+Subject: Re: [PATCH 01/10] mtd: rawnand: ingenic: Fix BCH_BHERRn register
+ offset in jz4725b_correct()
+Message-ID: <20261208140541.GV12361@kernel.org>
+References: <20261207133948.3527519-1-lee@kernel.org>
+ <20261207133948.3527519-2-lee@kernel.org>
+ <b83e68eb65e18e29afa80fc69d964ecbd3dcdd35.camel@crapouillou.net>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,45 +64,37 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <axgBPsrL-DnP9gzt@shikoro>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <b83e68eb65e18e29afa80fc69d964ecbd3dcdd35.camel@crapouillou.net>
 
-On Tue, 08 Dec 2026, Wolfram Sang wrote:
+On Tue, 08 Dec 2026, Paul Cercueil wrote:
 
-> On Mon, Nov 23, 2026 at 07:15:56PM +0000, Lee Jones wrote:
-> > Commit 30fa7d53afd4 ("mmc: host: renesas_sdhi: Fix incorrect auto
-> > retuning for an SDIO card") switched SDIO cards from automatic to manual
-> > SCC tap correction so that DAT1 SDIO interrupts would not spuriously
-> > shift the sampling tap, but exposed two logic errors in the manual
-> > correction path:
+> Hi Lee,
 > 
-> These are two seperate issues in my book?
-> 
+> Le lundi 07 décembre 2026 à 13:38 +0000, Lee Jones a écrit :
+> > Each 32-bit BCH_BHERRn register holds two 13-bit bitflip indices, so
+> > the even-iteration branch in jz4725b_correct() reads one register per
+> > two errors.  Using BCH_BHERR0 + (i * 4) advances by 8 bytes per
+> > register
+> > instead of 4, reading the wrong BCH_BHERRn and adjacent interrupt
+> > registers for i >= 2 and corrupting NAND data.
 > > 
-> > 1. renesas_sdhi_manual_correction() checks !priv->card_is_sdio instead
-> >    of priv->card_is_sdio before ignoring DAT1 mismatches, so the SDIO
-> >    DAT1 check never executes for SDIO cards.
+> > Index the error register at BCH_BHERR0 + (i / 2) * 4.
+> > 
+> > Fixes: 3e6ac2ad90b3 ("mtd: rawnand: ingenic: Add support for the
+> > JZ4725B")
+> > Closes:
+> > https://sashiko.dev/#/bug/linux-b26b7ca0-2e90-4e2c-8a1d-90642d1ffb85
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
 > 
-> Looks correct to me. But I wonder why this if-block returns false (no
-> retune) while the comment in renesas_sdhi_sdio_irq() says that it must
-> retune when an SDIO irq happens? Shouldn't it return true? Or is the
-> comment wrong?
+> I just checked with the manual and that's a valid fix.
 > 
-> > 2. renesas_sdhi_check_scc_error() already returns early when running in
-> >    4-tap HS400 mode, yet still passes the hs400_4taps quirk flag as
-> >    use_4tap to renesas_sdhi_manual_correction(), halving the 8-tap
-> >    SDR104 and HS200 tap index when writing SH_MOBILE_SDHI_SCC_TAPSET on
-> >    SoCs with hs400_4taps.
-> 
-> I need a break. I am currently confused why we even have
-> sdhi_quirks_4tap_nohs400() if 4taps are only for HS400. That doesn't
-> make sense so I am probably missing something I knew a few years ago.
-> I'll be back.
+> Reviewed-by: Paul Cercueil <paul@crapouillou.net>
 
-Let me look into your review comments.
-
-Thanks Wolfram, I hope all is well with you.
+Thank you for the effort, Paul.  Much appreciated.
 
 -- 
 Lee Jones
