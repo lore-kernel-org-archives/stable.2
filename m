@@ -1,60 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745778;
-	b=iXAwCPmO83zQ6TlZRw2BROeF5iLVN7ecpZHUd7hx3BaaKhn9h8jFJOXOhGy/SkB/2kF/
-	 EK+9X9tYB1T36PrTKn76/g/jfiIUMKC8GmSf+iWhxKR2qfRh8JoIDGXHHqJCKSb0gYaN/
-	 BSxw7sCoMagEb+5jPNLI5d2u7bu1IJr8rZyq/y8fkkvfVlZXQGjYKb45+jjpYsJvzHhFv
-	 Gd39CJYj8qlhUL8WMXhf2MpxWg7/JwMaZ64uGIbSozPQgjMk6dm4/bYdeMJdIsdMurbYm
-	 1kWMQPG2zTqTvFsCymVKhTsbf/rzeAIyJmM6kr60L2aXHhkLIcL/S4pyopTi1gNUoCQ==
+	t=1796745816;
+	b=bEnzrd1+HPJp6dbHNWGqlX3PG8QNmvYzZd3k/VDm7HzREB0BLt/Q1I2mzHDQ9zr+G+gN
+	 kl03vKk1Z89gFz4K7V8jW0wL26lvTawy33y0/o0+r8txCBGxTLvgJJ3kP+q4QX7Dl4LxJ
+	 WEpH0GuZlitunR+wcszW3xHuiuGVVmWbL8lhYZuxevp48iC9PTeOY7H5a3Q51Xo5pm0k5
+	 BMHU7G9Lk9DBmahPa8BpsIbHS3Lg0vLxYV+bro83sgpochvn3Bdc3gVoQJ2dPZPXIHUh9
+	 p0o6+fNktsrsZFzz4KaLs9taXGhmSrjlv6YerQBwExHNj0g6J6w2sZ3nmu/2B1SMQ7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745778;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=93cbPdNWicz6xW8372NTnaHgMiuhxmKrk41zDWZ0qTA=;
-	b=kr6CcEW+XbheSacbCcj13g43i8iE8CIHXETbLRVKdQRyKNVbg7D3aP3TepO8geLBVVZa
-	 Ndv8Eiy+IbuqDu0pUNLLxxPCqeS2hj0e2hbLYhkz634/Mqpxalk9sOr5/Hd7X3qSPeYiJ
-	 5n7QcT7c8zVdAjFsyixPy4e0OxvkoAM7KH529Nlgu6/mZxNwA8m562BVUF4YJr1HHa70N
-	 0LmnH6s5FK2Gc97VAWV22C+EMVi5p3+0/q9sHzqj0oWMm5PQKJPcyQ5nQG77IYR0LSdB2
-	 0+QZO/JUC100fIZVIq0ijE0aqEZyFz6tRhcnEVp5BNGtJdhF5tKa+vArKiU3q+gX50A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745816;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=PkaAIMIdjqM//DDlSva+6mB2JLBiHm7D8ktKnDAbUWc=;
+	b=09o4vLX54pvkIhELu2gENymuVJ7Q/KnPf8gHLmtgA/TI0axVWc2WnK9cGh3I/iu7Kv0e
+	 x1N+z7qy55yu6KUN2s97qFSAnA3AeJfzMNzeO6q3TyYLSNA5jFbYboTPFCM/Jg9RwwfBG
+	 s0gUwrl4PEikz46Y7C8sFmsI6CSV2nhC++fHjr8bRJUf3REJAGVzOEQWJWbLnqk2hAfQZ
+	 mQypI5HNARxTc7TsXW6L3BkCwn/NqHdglD+vJe7yKaQKmSRYuZROa7Or8LdidCVO7lTE0
+	 1bOtG6qHZUsvYc8+0U+Q6Ui6m+aWHVSOrLvfdBVJ/CkAbEIllqEGC3mjDJ5jWiYB2ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hPsKOPwk;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KGm0l4Ab;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35018606A6BC;
-	Tue,  8 Dec 2026 16:02:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35018606A6BC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D71606A338;
+	Tue,  8 Dec 2026 16:03:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D71606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hPsKOPwk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=93
-	cbPdNWicz6xW8372NTnaHgMiuhxmKrk41zDWZ0qTA=; b=hPsKOPwkMSs2R0To7T
-	wIve7+qs4Y/USB9Yhlq6Ha/OTrVYa0Y3MqK2FbYfMqw5TCl++O99nEMAbCdqOSso
-	DOkcnou9ke7GifVZs/+XmIX3/uaXkNWU1SU7WRk68FshctnB7IF/uAbg50XYjIRD
-	4N1eUbFT+er2N52qp2v9qrcQA=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3P4AmKhhrih4iNg--.44152S2;
-	Wed, 09 Dec 2026 00:02:46 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] media: saa7134-go7007: defer freeing hpi_context until v4l2_dev release
-Date: Wed,  9 Dec 2026 00:02:13 +0800
-Message-ID: <20261208160213.2223176-3-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208160213.2223176-1-zihengw03@163.com>
-References: <20261208160213.2223176-1-zihengw03@163.com>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KGm0l4Ab
+Received: from smtpclient.apple (unknown [124.126.141.224])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 702e050aa;
+	Wed, 9 Dec 2026 00:03:31 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,145 +48,142 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3P4AmKhhrih4iNg--.44152S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3XFW8WFWDZF4kCw17XryxXwb_yoW7XFy3pa
-	4rGa4Sya15JF4UCw4xWa1jkw1UKrs3X3y3u3yxuaySkFyrJryUWF40q34UKF9xG34xJF40
-	kr45CrsrAr4qkw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jQ6p9UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QZ0xGsYKib+tAAA3u
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] media: rcar_jpu: set drvdata before video_register_device()
+Message-Id: <12C0CD25-A3FF-4640-B928-81B633EB607E@stu.pku.edu.cn>
+Date: Wed, 9 Dec 2026 00:03:21 +0800
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Nikita Yushchenko <nikita.yoush@cogentembedded.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ linux-media@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25665566603a1kunm47a163fe7d5b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHh0ZVhoaQh9MS09MSE5IGFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSklNVUpPSlVJSU9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQ0xVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=KGm0l4AbUtYamaY+/bwixALevFlJs0DxqOAsseC1kLRrI79OU3e1bG88Pse9UXlGaowlyTG4tQcbYptFtR+vCSNY7GiPLER2CciTXroH4J6Oxv95YdSm+sRZ9LLKW9YeLq37SJHSCNaz974wYwukLJuPkHrSVFZv3FpQiuUTNsI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=PkaAIMIdjqM//DDlSva+6mB2JLBiHm7D8ktKnDAbUWc=;
+	h=date:mime-version:subject:message-id:from;
 
-saa7134_go7007_fini() frees saa->top, saa->bottom, and saa before calling
-vb2_video_unregister_device(&go->vdev).  While streaming is active or a
-video device fd remains open, stream_stop() and
-saa7134_go7007_irq_ts_done() dereference the freed go->hpi_context and DMA
-pages.  In addition, saa7134_go7007_stream_stop() unmaps the DMA pages
-without synchronizing against an in-flight saa7134_go7007_irq_ts_done(),
-which can race with both VIDIOC_STREAMOFF and vb2 teardown.
+jpu_probe() registers both video devices before it stores the driver
+data on either of them: video_register_device() for the encoder is at
+drivers/media/platform/renesas/rcar_jpu.c:1639 with video_set_drvdata()
+at :1645, and video_register_device() for the decoder is at :1658 with
+video_set_drvdata() at :1664 (master 292ac9b693fa).
 
-Track active streaming in saa->streaming, clear it and synchronize the PCI
-IRQ in saa7134_go7007_stream_stop() before dma_unmap_page(), and in
-saa7134_go7007_fini() clear dev->empress_dev with WRITE_ONCE() and
-synchronize the PCI IRQ before unregistering the video device.  Read
-dev->empress_dev once via READ_ONCE() in saa7134_go7007_irq_ts_done() and
-move freeing saa and its DMA pages into go7007_hpi_ops.release, matching
-go7007-usb.
+Once the encoder node is registered it can be opened and jpu_open() runs
+with video_drvdata(file) still NULL.  It stores that NULL in ctx->jpu
+(:1223) and passes jpu->m2m_dev to v4l2_m2m_ctx_init() (:1231), a read
+through the NULL pointer; mutex_lock_interruptible() (:1241) would fault
+on the same NULL further down.
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+Trace from a v7.3 KASAN test kernel with an unmodified rcar_jpu module.
+The open() came from a second CPU while the probe thread was held for
+1.2 s right after __video_register_device() by a kretprobe test module:
 
-Fixes: 452015de2e2a ("[media] saa7134: add saa7134-go7007")
+ BUG: KASAN: null-ptr-deref in jpu_open+0x10d/0x320 [rcar_jpu]
+ Read of size 8 at addr 0000000000000eb0 by task sh/81
+ CPU: 1 UID: 0 PID: 81 Comm: sh Tainted: G           O        7.3.0 #1 =
+PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  jpu_open+0x10d/0x320 [rcar_jpu]
+  v4l2_open+0x11a/0x250
+  chrdev_open+0x159/0x370
+  do_dentry_open+0x253/0x850
+  vfs_open+0x5a/0x1b0
+  path_openat+0x96d/0xe40
+  do_file_open+0x17c/0x2a0
+  do_sys_openat2+0xbe/0x160
+  __x64_sys_openat+0xd0/0x140
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000eb0
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+
+0xeb0 is the offset of m2m_dev in struct jpu; the faulting instruction
+is the load of jpu->m2m_dev for v4l2_m2m_ctx_init() at :1231.  On a
+kernel without KASAN the same read faults in jpu_open() and the opening
+task is killed by the Oops.
+
+Store the driver data on each video device right before it is
+registered, so that an open() always finds a set up jpu.  The rollback
+paths already unregister the devices in the right order; they need no
+other change.
+
+Fixes: 2c42cdbaec56 ("[media] V4L2: platform: Add Renesas R-Car JPEG =
+codec driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Changes in v2:
-- Add saa->streaming and call synchronize_irq() before dma_unmap_page() in
-  saa7134_go7007_stream_stop() to prevent IRQ/DMA-unmap races.
-- Clear dev->empress_dev and call synchronize_irq() before
-  vb2_video_unregister_device() in saa7134_go7007_fini() so the IRQ handler
-  cannot race with vb2 teardown.
-- Split out Patch 1 to pin the HPI driver module while /dev/videoN is open
-  (both issues reported by sashiko-bot on v1).
-- v1: https://lore.kernel.org/r/20261208151148.2158506-1-zihengw03@163.com
+ drivers/media/platform/renesas/rcar_jpu.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
- drivers/media/pci/saa7134/saa7134-go7007.c | 39 +++++++++++++++++-----
- 1 file changed, 30 insertions(+), 9 deletions(-)
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+rcar_jpu module built from an unmodified v7.3 source: an open() of the
+video node from a second CPU while the probe thread was held for 1.2 s
+right after __video_register_device() by a kretprobe test module
+produced the report above in 3/3 runs.  With the same change applied --
+the negative-control module was built from a copy of the driver source
+in which the two video_set_drvdata() calls had been moved by hand, not
+from this patch file -- the same test gave no KASAN report or Oops in
+1/1 run; the open() reached the driver's normal paths and both nodes
+registered normally once the probe continued.  The probe order is the
+same on master 292ac9b693fa, where the patch applies, and checkpatch
+--strict is clean.
 
-diff --git a/drivers/media/pci/saa7134/saa7134-go7007.c b/drivers/media/pci/saa7134/saa7134-go7007.c
-index fd4c29109..32745211b 100644
---- a/drivers/media/pci/saa7134/saa7134-go7007.c
-+++ b/drivers/media/pci/saa7134/saa7134-go7007.c
-@@ -54,6 +54,7 @@ struct saa7134_go7007 {
- 	u8 *bottom;
- 	dma_addr_t top_dma;
- 	dma_addr_t bottom_dma;
-+	bool streaming; /* written under queue_lock, read in IRQ */
- };
- 
- static const struct go7007_board_info board_voyager = {
-@@ -219,10 +220,16 @@ static int saa7134_go7007_read_interrupt(struct go7007 *go)
- static void saa7134_go7007_irq_ts_done(struct saa7134_dev *dev,
- 						unsigned long status)
- {
--	struct go7007 *go = video_get_drvdata(dev->empress_dev);
--	struct saa7134_go7007 *saa = go->hpi_context;
-+	struct video_device *vdev = READ_ONCE(dev->empress_dev);
-+	struct go7007 *go;
-+	struct saa7134_go7007 *saa;
+A reproducer is available privately on request.
+
+diff --git a/drivers/media/platform/renesas/rcar_jpu.c =
+b/drivers/media/platform/renesas/rcar_jpu.c
+index 93d54325e420..e8df1376bfaf 100644
+--- a/drivers/media/platform/renesas/rcar_jpu.c
++++ b/drivers/media/platform/renesas/rcar_jpu.c
+@@ -1636,14 +1636,14 @@ static int jpu_probe(struct platform_device =
+*pdev)
+ 	jpu->vfd_encoder.device_caps	=3D V4L2_CAP_STREAMING |
+ 					  V4L2_CAP_VIDEO_M2M_MPLANE;
+=20
++	video_set_drvdata(&jpu->vfd_encoder, jpu);
 +
-+	if (!vdev)
-+		return;
-+	go = video_get_drvdata(vdev);
-+	saa = go->hpi_context;
- 
--	if (!vb2_is_streaming(&go->vidq))
-+	if (!READ_ONCE(saa->streaming) || !vb2_is_streaming(&go->vidq))
- 		return;
- 	if (0 != (status & 0x000f0000))
- 		pr_debug("saa7134-go7007: irq: lost %ld\n",
-@@ -288,6 +295,8 @@ static int saa7134_go7007_stream_start(struct go7007 *go)
- 	saa_writel(SAA7134_RS_PITCH(5), 128);
- 	saa_writel(SAA7134_RS_CONTROL(5), SAA7134_RS_CONTROL_BURST_MAX);
- 
-+	WRITE_ONCE(saa->streaming, true);
-+
- 	/* Enable TS FIFO */
- 	saa_setl(SAA7134_MAIN_CTRL, SAA7134_MAIN_CTRL_TE5);
- 
-@@ -319,6 +328,9 @@ static int saa7134_go7007_stream_stop(struct go7007 *go)
- 	/* Disable TS interface */
- 	saa_clearb(SAA7134_TS_PARALLEL, 0x80);
- 
-+	WRITE_ONCE(saa->streaming, false);
-+	synchronize_irq(dev->pci->irq);
-+
- 	dma_unmap_page(&dev->pci->dev, saa->top_dma, PAGE_SIZE,
- 			DMA_FROM_DEVICE);
- 	dma_unmap_page(&dev->pci->dev, saa->bottom_dma, PAGE_SIZE,
-@@ -365,6 +377,17 @@ static int saa7134_go7007_send_firmware(struct go7007 *go, u8 *data, int len)
- 	return 0;
- }
- 
-+static void saa7134_go7007_release(struct go7007 *go)
-+{
-+	struct saa7134_go7007 *saa = go->hpi_context;
-+
-+	if (!saa)
-+		return;
-+	free_page((unsigned long)saa->top);
-+	free_page((unsigned long)saa->bottom);
-+	kfree(saa);
-+}
-+
- static const struct go7007_hpi_ops saa7134_go7007_hpi_ops = {
- 	.owner			= THIS_MODULE,
- 	.interface_reset	= saa7134_go7007_interface_reset,
-@@ -373,6 +396,7 @@ static const struct go7007_hpi_ops saa7134_go7007_hpi_ops = {
- 	.stream_start		= saa7134_go7007_stream_start,
- 	.stream_stop		= saa7134_go7007_stream_stop,
- 	.send_firmware		= saa7134_go7007_send_firmware,
-+	.release		= saa7134_go7007_release,
- };
- MODULE_FIRMWARE("go7007/go7007tv.bin");
- 
-@@ -485,14 +509,11 @@ static int saa7134_go7007_fini(struct saa7134_dev *dev)
- 
- 	saa = go->hpi_context;
- 	go->status = STATUS_SHUTDOWN;
--	free_page((unsigned long)saa->top);
--	free_page((unsigned long)saa->bottom);
--	v4l2_device_unregister_subdev(&saa->sd);
--	kfree(saa);
-+	WRITE_ONCE(dev->empress_dev, NULL);
-+	synchronize_irq(dev->pci->irq);
- 	vb2_video_unregister_device(&go->vdev);
+ 	ret =3D video_register_device(&jpu->vfd_encoder, VFL_TYPE_VIDEO, =
+-1);
+ 	if (ret) {
+ 		v4l2_err(&jpu->v4l2_dev, "Failed to register video =
+device\n");
+ 		goto m2m_init_rollback;
+ 	}
+=20
+-	video_set_drvdata(&jpu->vfd_encoder, jpu);
 -
-+	v4l2_device_unregister_subdev(&saa->sd);
- 	v4l2_device_put(&go->v4l2_dev);
--	dev->empress_dev = NULL;
- 
- 	return 0;
- }
--- 
-2.43.0
+ 	strscpy(jpu->vfd_decoder.name, DRV_NAME, =
+sizeof(jpu->vfd_decoder.name));
+ 	jpu->vfd_decoder.fops		=3D &jpu_fops;
+ 	jpu->vfd_decoder.ioctl_ops	=3D &jpu_ioctl_ops;
+@@ -1655,13 +1655,13 @@ static int jpu_probe(struct platform_device =
+*pdev)
+ 	jpu->vfd_decoder.device_caps	=3D V4L2_CAP_STREAMING |
+ 					  V4L2_CAP_VIDEO_M2M_MPLANE;
+=20
++	video_set_drvdata(&jpu->vfd_decoder, jpu);
++
+ 	ret =3D video_register_device(&jpu->vfd_decoder, VFL_TYPE_VIDEO, =
+-1);
+ 	if (ret) {
+ 		v4l2_err(&jpu->v4l2_dev, "Failed to register video =
+device\n");
+ 		goto enc_vdev_register_rollback;
+ 	}
+-
+-	video_set_drvdata(&jpu->vfd_decoder, jpu);
+ 	platform_set_drvdata(pdev, jpu);
+=20
+ 	v4l2_info(&jpu->v4l2_dev, "encoder device registered as =
+/dev/video%d\n",
 
