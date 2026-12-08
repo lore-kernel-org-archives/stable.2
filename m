@@ -1,73 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.71
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720658;
-	b=RfhPyzuvYgB3BQRzHlz5FyZMEJS+HWEvqeOWLOmnxgRM3F5db85zPDMttVDc9pcgnBgJ
-	 kUNxWUy3FrygOQxgbwbZLnKldJ1/SIxfHe1LekhD2L1rh9kjtRmE7J7h1+VdIsVK5zlxi
-	 Cix5ceeQmHldmWfrMIb4rwX4q480ocwG8YiAYB/+xqirJbP4W7o2Tmis5zgNHrc5uQzOj
-	 XpoOof6S4ot/7Xl6Me9tAeLTlcqCLkIaxb8ceK/XQemUyS5UAY/iWfYdJrx+YPjWUIKFL
-	 m4Tl7zDtWeiRvFoPEGP3oxG2F1pnVr9aQSZKiKhqOSEnr2aAFaigXREqTHSE5vn3Uqw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720658;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=BXQQN78j38pMYyHI5u4u4W7Q1/wBwmjsROr1UtX7l8c=;
-	b=qvgZ/UA1jLwlRkz43nZUfS+7lTKZG/hi3AueE6ayVwfMFEepLOs5rLdXh0GBfaye56Kn
-	 NVUUt0IhL+lFIz4CgpYirV8Si3AHhGvNoRiFF7EBU9ryKBSpWLji+KyZewtPJGf7UK+6/
-	 X4HbBTILJcojilW8YQk7eu3+GsXcB2o4eFvJTSXCw1IuC2nwHWDOkTXMSK723n0rsPgY8
-	 vuuVKvCLABjlSr8bUqk9PQY1oB/0kkCeypdj/6BjlIfTfDNIJytsTxBkbbwCX3cLEfs69
-	 jOyJ8g2jhdL4bc9yoOCX1epziTN3AcwaK15MbHXUFKsJktpg94qtWqRNvGrHFozlHVQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vylugcjn;
-	arc=none smtp.remote-ip=209.85.218.71
-Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com [209.85.218.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796720718;
+	b=mmm45LAHLIW3fgtzMCBzpgFGnAmWZ3ISSGSbjMIuzm3BGyCNgszUwNIkCzbpYu4Z3nYP
+	 TFmHQcGN9UK1SsB+NWSd4M5Bt7zxBwqNiqOFPEKmOdPvL0jC9MSFkSQCdOMgP5HqyhM22
+	 4/sxNV2mckbJ8mBhIlkYPRlxB/4HQKgxTIsPNdbfGiLdyY0+gNgwamRkZFJsyGHHy7C0s
+	 W295rD/U35TkmLlD/wgqtpdSQzo88q3QWxR8gMUSSkdfxQgx0u9faYDlgTqnwKUyiQw74
+	 9jC0Q76w8PC/SuDy1VydxEsQ8VMB3CWLYLWOSSHqKb+qVzQXDBp5+bPcaZoDLkxprDg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720718;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=5ovQZpCsXKOXtCH4NBlb5/DolA9Rg42O02vmJwMPsfE=;
+	b=Jf7vwVklDWtqbUAQKFBIqFmojrRHg/1Tl4I6Fl0FrfzlKu2xSiDABI8TJYEUYGFhQXd3
+	 50d36mm0Agfy4pn26+g1qPdy535ErJtpB7cInRvF+EdHZhCYalyXqcFxtSCdlG8X+lLg2
+	 X4I5f2VIWEv3x0PYbefNY0yunMeh1mi/7vYwpJTF3ETCpHJRbA8cnPtgTCNn1BuUG9Gpm
+	 7bG1XyRI4BETukU6aVx81pIxHSrisYxGRbC2t/U3r7pCygjTul/TLlFmx3SL4yjhGBaIL
+	 BCoeaCJ9sJGEzXJmkOYOtTGV+S4vbkMUS4v9a5/uQZkiu/qkJoo4A30e0z0x8dLO17w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bam3brNC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7228E606A31D;
+	Tue,  8 Dec 2026 09:05:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bam3brNC
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796720718;
+	b=mTE4F6q8z8TohitGt1NW+mZXqyRetA4qzoAKzH1LtGspTpGJmLOF87nbHW5iW0NwWVyA
+	 MY53SJkobt+Xyl/+Ktb04eR2g0xOrn8fD+pTXXTQqvckZ94roUET8XdUhSj9RGP8ADiEG
+	 ENfbwETC3Rcnh8gwJUcakhiyeiq4WgxiBCU5LfxC6Xp5EWKd8FTmtKddKy1rmW6dTtH+q
+	 tpQQvJyN9pF3/kCis/OtLe005SiQwK3Azwbb3NkotuXBFFpYpKdDsmkTK8/pvWNXDfB0l
+	 i3tn6HAOyZls/eKxNPcYNZ+G/j1jvcIYeECfOc92/B+HfnPs9yc8TejY6jJdZ9AIzmw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796720718;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=5ovQZpCsXKOXtCH4NBlb5/DolA9Rg42O02vmJwMPsfE=;
+	b=OIHMlR69p69B3NgR5496I4a1UsQy9qzwluQSFNytRM4wetYz2FKbss7k13tE9e3XwtEI
+	 /vfVh3QgxZlu24qy+yJ0LVWtgRqc/yE1X3C69KE6/cYMUWvSaCLcpHsiJlMG9GTN+ZIcF
+	 s7P4bkc5QrkrD/D/lTCBXUHMwqINzVOCJEZJAbmt8URiMg1uNTXkgEDUf6L+Jqjw90e41
+	 7KfCbmYuRW/z240mTV0VuAumlMwW3tO/p6XDdo3ThgVqhFUHk9IKQgSHBg/vbWcTGj/qm
+	 zGRzWhwCvmzYXJvvVlpKkb3/MeKj8IOoeEKXRhxaVcGuaAapjLUi7yiStzU0B1fDjLQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B851606A68D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 09:04:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B851606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vylugcjn
-Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c5276e8e301so388624266b.3
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 01:04:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796720657; x=1797325457; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BXQQN78j38pMYyHI5u4u4W7Q1/wBwmjsROr1UtX7l8c=;
-        b=Vylugcjnu7uiOBpD2IKd7YAD1Vx+AAMpz6MJF47x9TVx9UjCAyWI4yh3L2HEdXHfsD
-         ehVaRFY8kZ2AUrWrL86/Qzw/v1yOPHtvGNw4wQvL3ypH/0UQAs/ppqF1Pn6aC4ukousY
-         G/sWbr27f2T6Z54Sr7iI468QS64+99El1uxSVNTO3F6tdHa/bAr2T3LQNxfJc4YR4wl7
-         aSd/Z8+XZaL+0XETrWGcM0dPn9DKT+YyOTsgSRD2DDyoZHUxVhApPtnC+450jy7HWl81
-         1CMdppGg0am1LRrAj+HzF+7u77p+24PtWETGuiEIGyZOvj0ZwlFkanIcenYCAlz3jaoa
-         YQoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796720657; x=1797325457;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BXQQN78j38pMYyHI5u4u4W7Q1/wBwmjsROr1UtX7l8c=;
-        b=lhld7qL2ygU+XgwegUnf1Wnyg/cPVpJGi/WyYjhJNjP36zeS132TFfct3TbaRyMLWH
-         kKylOcjML0vi0pQkiKBF+bcapEvA+JPZXM4zqt2xNpH1GrdYygXfsuj5czuvYDPfGpce
-         FHZsS8RZkYAgjyXZqiMtAzM98Ss45cMPbRVLbuRtoYWp0i77p66ccwcoidkbSjZOJhdT
-         wUeXNevDnoQNx69HDGBdheFL+fTQmaLTcTxvI7Wnowyg6djo5cUNHf2/vn9VFdfGW2al
-         b38ztVdATVOn7rb0NEbZmFKLa37TA0wTvvoF7JPkpD9GNksVNGrgpqqe6D61j4zeNPal
-         phkg==
-X-Forwarded-Encrypted: i=1; AL+hErEVhy/Z2jl2sHN2IUzftmHy53ZbpjSck69/T1k8uvZ/6Rr2KZhZJ6qo9WWwvJZEbVLBw6SFxwQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+I/0NqhpX44crRatRYiAOUEeKdfnxyiTyBLSdn796bJwCsfw7j
-	Xn97NyhTY/QzZlaUoyl7Q3ucUEnQcFCHA0qRxceMjidTKoit0hDwjj1OwFGE4vKq5Jq8cemQAU+
-	NTCCmvNqOuCZkp5gtaw==
-X-Received: from wrpt7.prod.google.com ([2002:adf:f607:0:b0:48d:f22e:ef1f])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:906:c4a:b0:c52:7015:5e88 with SMTP id a640c23a62f3a-c52701563b2mr513986466b.33.1796720656596;
- Tue, 08 Dec 2026 01:04:16 -0800 (PST)
-Date: Tue, 08 Dec 2026 09:04:07 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id 77F991F0092B;
+	Tue,  8 Dec 2026 09:05:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796720718;
+	bh=5ovQZpCsXKOXtCH4NBlb5/DolA9Rg42O02vmJwMPsfE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Bam3brNCsHOQ9IA7Wkj1CMmtEdreDJK8OfkbJnRc69a1UTHaLLSybYJLgguOtN/l2
+	 /3jwDMkxrNEr2AQmKalLQeUeDF3o1ewGhv5Y6CZibj5vgPX2yuxl/CGBwjfAAKtD9x
+	 Fw5BONoE3tzLfCYiGCZBacyerxReT20TCWem4cW6yVZ93ZrUVqh8oTnpvWpvkp4GG2
+	 u76CcW80bpZTz4Mvxj52itZr3nCcTlmESTzYPuMloehF6SW2Pl2YULEWJWH97/jB/D
+	 61uv+apkbtHzALZItO2NNpWswB5paiiBbNlSBZWzWu9CmV8mZa/J0rA0SMJ0A2Y6Kd
+	 s4oBI3+benKvg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E933A51232;
+	Tue,  8 Dec 2026 09:05:16 +0000 (UTC)
+From: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
+Subject: [PATCH v2 0/3] kunit: add attribute API tests and fix two
+ filtering bugs
+Date: Tue, 08 Dec 2026 17:06:00 +0800
+Message-Id: <20261208-kunit-attr-v2-v2-0-f40884465e4c@qq.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,112 +83,109 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAbIF2sC/x3MQQqEMAxG4atI1gZsUalzFXHRxl8NgiMNyIB49
- ykuv8V7NxmywuhT3ZRxqen3KHB1RbLFYwXrXEy+8b3zTeAZV4ZxFIEZywbZue1C8IO4FFKiUp4 Zi/7e6zg9zx/pZ4DsZQAAAA==
-X-Change-Id: 20261208-devres-access-check-458829c1b8bb
-X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3067; i=aliceryhl@google.com;
- h=from:subject:message-id; bh=TpVXJPRiu4DvztbkRWS49cxw8jCjwChgcSEkrPydal4=;
- b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrF8gKRUokY+BvSdz4yIO5NGTu5AYF7pC9LP99x
- 1ROEV6MCMGJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaxfICgAKCRAEWL7uWMY5
- RujeD/4+ObUzdrUiQCEA74bl18VRLR1S1bczhEZcuGAjzX7grq6WGSclcNhEAcIekWsFfxRV3H/
- dqzr9feHionCVHoQcM+iOmbQ1NReiSWPvXyFcwM10cAVPsd+kUouF4suDlAbI8E7QmUMkVyLaXa
- u0ErDatttqVz3JqwNIYtXyephLVmACDjKIDDGyKoRE1vKD3v6IrdBOIq5Z1T+JMDcg1phCTMMFB
- R6szHkGaZKzexHAAkRuzRMMVDGHjr6wFKwfpinlnmEzYrw9xxzVHiT60V1kHb4ey33RFHfqMAHO
- ZyUZskJsl+5eDJ+Zfem4Tdj4Tpd9hmF8rr0e0jQ7qL1LmZcmNioS0K7ZYuKf8mkC99NZzU/BRnZ
- fxtMKBNHR+1Ry+2Gnf/SyJHPe9UU5nQRmoVXd+eSp4DN5ZccnMWMZTpv6IS7/S7jl7Y8ebKy155
- KSxITdeZrG1IwIu92jMaC8o9lJARjV/tLBn2b2bOEGE7Lb992Z8OPMikxGljabu9nLciz/4f42c
- 6v6GD3fbPSGexl/sSwv1ffvC3poSESX04KobGl9yvOFYxzKkGDM/QGuFn0m00Mri3UL8vs0InWd
- nCm3+TnujYpsvegpjC9hriUQjXTg+cN9ASBkI9Z/4rww1S2RSVrhFKES5CFBsrsA0Mne9vmm3+N 75ka6mjYycBBlNw==
-X-Mailer: b4 0.14.3
-Message-ID: <20261208-devres-access-check-v1-1-7df0e77b38e9@google.com>
-Subject: [PATCH] rust: devres: check that data is still valid in Devres::access()
-From: Alice Ryhl <aliceryhl@google.com>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Johan Hovold <johan@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, 
-	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, "=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, 
-	Joel Fernandes <joelagnelf@nvidia.com>, Christian Schrefl <chrisi.schrefl@gmail.com>, 
-	driver-core@lists.linux.dev, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Alice Ryhl <aliceryhl@google.com>
+MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqEMAxA4atI1gZqwN+rDC5qTTUKnaGtIoh3t
+ 6PLb/HeCYG9cIAuO8HzLkG+LoHyDMys3cQoYzKQoqog1eC6OYmoY/S4E7ZFZcu61taoFlLz82z
+ leH6f/nXYhoVN/E/gum7DSulTcQAAAA==
+X-Change-ID: 20261208-kunit-attr-v2-916f577afc09
+To: David Gow <david@davidgow.net>, 
+ Brendan Higgins <brendan.higgins@linux.dev>
+Cc: linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>, 
+ kunit-dev@googlegroups.com, Aveline Noir <jm5905938@gmail.com>, 
+ Rae Moar <raemoar63@gmail.com>, linux-kernel@vger.kernel.org, 
+ Miao Tianzhong <3514767322@qq.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796720760; l=3484;
+ i=3514767322@qq.com; s=default; h=from:subject:message-id;
+ bh=3q2rKKkJQuHf6OGXiOFQaVQdjQn95F9Ui0LmGmcrVJo=;
+ b=/NQpqgOOMSZOD/zjKqLQp+SlSYgSYl9ELqo9uwoulmbCP9muZfv3vnu5Fbxg3g9qXlJXxL5Im
+ iBt4QpPFZwlCZjiMr6KakOvyOIz2dQnjzCmzZYLzgrWsF3CzS7gCvan
+X-Developer-Key: i=3514767322@qq.com; a=ed25519;
+ pk=VaXiL+9MRiErF9XrJB+1t1IDrfFIVne11twJP7ImNgY=
+X-Endpoint-Received: by B4 Relay for 3514767322@qq.com/default with
+ auth_id=1791
+X-Original-From: Miao Tianzhong <3514767322@qq.com>
+Reply-To: 3514767322@qq.com
 
-Devres::access() currently assumes that presenting a bound reference to
-the same device guarantees the encapsulated data has not been revoked.
-However, if the device is unbound (or probe fails) and later re-bound
-while the Devres instance is still alive, the device pointer matches
-even though the data has already been revoked, resulting in a
-use-after-free. Thus, check that the underlying Revocable is still
-available and return EINVAL if it has been revoked.
+This series fixes two bugs in the test attribute API and adds unit tests
+for it.
 
-Cc: stable@vger.kernel.org
-Fixes: f301cb978c06 ("rust: devres: implement Devres::access()")
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+Patch 1 fixes parsing of the kunit.filter= list when it ends with a
+comma, e.g. "kunit.filter=speed=slow,".  kunit_get_filter_count()
+counted the empty last segment as an extra filter, and
+kunit_next_attr_filter() then left the cursor at the start of the string
+instead of ending the list, so the same filter got parsed and applied
+twice.  Empty segments are skipped now, and the executor stops parsing
+on the first error.  It also rejects a list that the parser did not
+fully consume, like "kunit.filter=speed=slow,,", and a non-empty list
+that has no filter in it.
+
+Patch 2 fixes a NULL dereference when filtering on the module attribute.
+kunit_filter_attr_tests() looks at the attribute of the test, the suite
+and the default value.  A test case without a module_name gives a NULL
+value, and attr_string_filter() passed it to strcmp().  The handshake
+tests and the Rust KUnit tests in the tree leave module_name unset, so a
+kernel with those tests built in panics when it is booted with
+kunit.filter=module=<name>.
+
+Patch 3 adds lib/kunit/attributes_test.c.  It tests filter parsing,
+including the error paths and the trailing comma case, and the speed,
+module and is_init attributes, including the fallback from the test case
+to the suite to the default value.  It also adds a regression test for a
+malformed filter list to executor_test.c.  The executor tests already
+cover the integration path through kunit_filter_suites(), so this adds
+the missing unit level coverage.
+
+Tested with:
+
+  $ ./tools/testing/kunit/kunit.py run --kunitconfig=lib/kunit
+  ...
+  Testing complete. Ran 134 tests: passed: 127, skipped: 7
+
+Both patches and the tests are clean with checkpatch --strict.  Without
+patch 1 the four regression tests fail, and without patch 2 the module
+name tests panic.
+
+Thanks to Aveline Noir for the review and for testing patch 2.
+
+This is my first series for KUnit, so please tell me if anything here
+does not follow the usual conventions. :)
+
+v2:
+ - Fix the parameter name: it is kunit.filter=, not kunit.filter_attr=.
+ - Stop parsing the filter list on the first error, so that a list like
+   "kunit.filter=speed,=" cannot pass a NULL cursor to
+   kunit_next_attr_filter().
+ - Reject a list that the parser did not fully consume, e.g.
+   "kunit.filter=speed=slow,,".
+ - Drop Cc: stable from patch 1; applying the same filter twice is
+   harmless.
+ - Mention the handshake and Rust KUnit tests in patch 2 and add the
+   Reviewed-by and Tested-by tags.
+ - Use hweight32() instead of a private helper, give the parameterized
+   tests unique descriptions, and drop the print smoke test.
+ - Add a regression test for a malformed filter list to executor_test.c.
+
 ---
- rust/kernel/devres.rs    | 11 ++++++-----
- rust/kernel/revocable.rs |  5 +++++
- 2 files changed, 11 insertions(+), 5 deletions(-)
+Miao Tianzhong (3):
+      kunit: fix filter list parsing with a trailing comma
+      kunit: fix NULL pointer dereference when filtering on module
+      kunit: add tests for the test attribute API
 
-diff --git a/rust/kernel/devres.rs b/rust/kernel/devres.rs
-index d2924aaae008..691394fda8f4 100644
---- a/rust/kernel/devres.rs
-+++ b/rust/kernel/devres.rs
-@@ -309,7 +309,7 @@ pub fn device(&self) -> &Device {
-     /// # Errors
-     ///
-     /// An error is returned if `dev` does not match the same [`Device`] this [`Devres`] instance
--    /// has been created with.
-+    /// has been created with, or if the encapsulated data has already been revoked.
-     ///
-     /// # Examples
-     ///
-@@ -335,13 +335,14 @@ pub fn device(&self) -> &Device {
-     /// }
-     /// ```
-     pub fn access<'a>(&'a self, dev: &'a Device<Bound>) -> Result<&'a T> {
--        if self.dev.as_raw() != dev.as_raw() {
-+        if self.dev.as_raw() != dev.as_raw() || !self.data().is_available() {
-             return Err(EINVAL);
-         }
- 
--        // SAFETY: `dev` being the same device as the device this `Devres` has been created for
--        // proves that `self.data` hasn't been revoked and is guaranteed to not be revoked as long
--        // as `dev` lives; `dev` lives at least as long as `self`.
-+        // SAFETY: `dev` matches `self.dev`, so `&'a Device<Bound>` prevents `self.dev` from
-+        // unbinding for `'a`, and `&'a self` prevents `Devres::drop()` for `'a`. Thus, no
-+        // revocation can occur between the `.is_available()` check and the end of `'a`, so
-+        // `self.data()` has not been revoked and will remain available for `'a`.
-         Ok(unsafe { self.data().access() })
-     }
- 
-diff --git a/rust/kernel/revocable.rs b/rust/kernel/revocable.rs
-index 0e55e2a0fb37..bc754ab3fc38 100644
---- a/rust/kernel/revocable.rs
-+++ b/rust/kernel/revocable.rs
-@@ -150,6 +150,11 @@ pub fn try_access_with<R, F: FnOnce(&T) -> R>(&self, f: F) -> Option<R> {
-         self.try_access().map(|t| f(&*t))
-     }
- 
-+    /// Returns whether the wrapped object is still available (i.e., has not been revoked).
-+    pub(crate) fn is_available(&self) -> bool {
-+        self.is_available.load(Relaxed)
-+    }
-+
-     /// Directly access the revocable wrapped object.
-     ///
-     /// # Safety
-
+ lib/kunit/Makefile          |   1 +
+ lib/kunit/attributes.c      |  27 ++-
+ lib/kunit/attributes_test.c | 449 ++++++++++++++++++++++++++++++++++++++++++++
+ lib/kunit/executor.c        |  20 +-
+ lib/kunit/executor_test.c   |  55 ++++++
+ 5 files changed, 544 insertions(+), 8 deletions(-)
 ---
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
-change-id: 20261208-devres-access-check-458829c1b8bb
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261208-kunit-attr-v2-916f577afc09
 
 Best regards,
--- 
-Alice Ryhl <aliceryhl@google.com>
+--  
+Miao Tianzhong <3514767322@qq.com>
+
 
