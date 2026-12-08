@@ -1,61 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796700632;
-	b=Pwn3m2xpJcLbpGRM8M0wnBkmxdHrahfM+48YrgYnA6XUgCU7DeD0N51DG5teCoUFjHIm
-	 FYUBMHoegpN6l3BAc5uZJMWKkf8VMXaVo+Lh25haudaA2Wxvq0LYldjtTE/b8C7RdP+KR
-	 w9Umy8w0ZQ1HjJRc8D7sZFHk+Jyczcj7l0C45ASzaMEAHH8LyhsfpVtWoOkg8T9EJodYq
-	 JWoKu0GBahpNHroATlRID6ZxWRHtBN3Kd8HKVFtyVVLK27az1jwRDXWbLVS57sMdPFsUA
-	 zGTBoBHd0VylOYGdRBqIvwuaND6P9/n9+mSkS+Zg0FLA1D8WGGHZ//CF17XcXMRJhtg==
+	t=1796700947;
+	b=qVnliF1qPcfHsBVaB2x9OCYas4ZIv4AP7vMkNUyB9OobVLbL7MewqwFDQCA1ZphtoOAQ
+	 MoTYG60YmZ3mIRoeDa4nRbGFLYHE6flgDLm1G0lkLfGjjeMFS+bLAgWjd0Ryw3y+j5HzN
+	 MTI0ew+fE1zRCOfLjMDsX1rQ6w0Q2INqwshVK/8k3U2j4mEONIxllJwtPYlWxqAPH5SUz
+	 lJxU0RYvnJ8cSu0WJs2m91cZzV5EGIm0FBeVvxrrbGT6UYMgZo/X5qqfFyaLWIOcNXmwy
+	 5S1WTshuWAvz6G8khV6dUZy5zm/kpNO/IZWMCtmOSMflL3RQvh0AVEBY19UatsWItug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700632;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=5fLZQqDTmVOK/tkSG+iey5+qaq0J1eoHgVdlnlAXCUI=;
-	b=OurKG+ULML9LrXpX01tbdTFWgGdU1YO2V3QiOp7C7zj5U98D1mtqV8dNLUh1FyUFEgxj
-	 2jxoZ5vfAmzzSq1r4noJKUMK+aWE0kgUBWD5HjE3o32uTm+O7iszysMo03TJSwLxvfi1w
-	 ax2tZcQ9cS4mluPnil+2HNMhpNBTfRB2wf5EhNtBaoPG1m/NjBoBS5CHBaEHJ2ZSCdXeh
-	 WdARrmwpDPx9ooXiJhSn7MjaJ8A75YLUkOfOjH/MR3wiUN+2cKhM2KuZWxjKcvO+tZSXl
-	 20V1dAv/q85kP3z54SvvR4TkMqZFfPapqDfvTk8A8wZ4n/UVnkmJjfNA+qeeO7CPKMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796700947;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Pe021QohI+hrenM7n5s9KGP1iWdgCoVEDrjPIKVseAE=;
+	b=dqV7eduWmtDvxNlJ4VEeNL5jeHGAJwsUuz5vj/baM8s7GwaZrHG9ga/PMU0szQPvZBsJ
+	 Ic9N71/cWfEL/jp+RgNv/+jUlXGiPtxKq40bwUb/V1ZAW6ojP0Io4+ZwCMUn0hSeuX01b
+	 qqe6uSJbXViH+1eRYGSF4jeIE9D1T+2RbMdac6Lu6hRIXuphcWQ7hwp8KvV1wDgtiwaOB
+	 JJyy3cYiDn78IvImVrqo8OoA+60SN9YSCZBUQtmbp9XV0/pu/YIQ3e99uQNEWKTJZGTVS
+	 CBdCaBq+OQMolCYRvwqvBGnyoUg5TNBAZJ8mVA+bbGJvIRyZ0Z2Zt9YqBBWgeNjy31g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=flK8Qcdb;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xGNRII15;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D67606A32F;
-	Tue,  8 Dec 2026 03:30:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3D67606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1115606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 03:35:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1115606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=flK8Qcdb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5f
-	LZQqDTmVOK/tkSG+iey5+qaq0J1eoHgVdlnlAXCUI=; b=flK8Qcdb2/m3VbP29k
-	wmDWWJJm7eXdmM+4/bnIW5IqA+FS+EA3zbJdNKBt66nwLACEADh8WYzpaJSkmyQe
-	kCwlaCKFLMs8VamjAOsALTjFQQPcbMLQan32cah+htekyxlWI09Kyh0Gbin02GFo
-	spFecfEaEuhZOWVh2rqJAeI9s=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wAH5SG4eRdrY_rZNA--.45248S2;
-	Tue, 08 Dec 2026 11:30:01 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Manivannan Sadhasivam <mani@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Kishon Vijay Abraham I <kishon@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>
-Cc: Frank Li <Frank.li@oss.nxp.com>,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] PCI: endpoint: check epf->epc and epf->sec_epc under locks in pci_epc_add_epf()
-Date: Tue,  8 Dec 2026 11:29:59 +0800
-Message-ID: <20261208032959.50429-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xGNRII15
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796700938; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=Pe021QohI+hrenM7n5s9KGP1iWdgCoVEDrjPIKVseAE=;
+	b=xGNRII15g7RuqHUC96kJTkkxGiJWlm70NhPnIq/DGiqUoInNbCaBCsqRONgK8VaKaXMoNHRTLi5KR9D8pOdBjGfJuU7rM4T8uF6mEip02XIkjmZCxc3UVIcjCJ5k9z5lCX48iFQPzOmnK2iJuWxRxGPqsmfExB7iu8rUKch0Vhs=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R631e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=13;SR=0;TI=SMTPD_---0XGejJso_1796700936;
+Received: from 30.74.144.138(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGejJso_1796700936 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 08 Dec 2026 11:35:37 +0800
+Message-ID: <f28b1f73-c0ed-4f13-a4df-af705ac3535d@linux.alibaba.com>
+Date: Tue, 8 Dec 2026 11:35:36 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,120 +53,153 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAH5SG4eRdrY_rZNA--.45248S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAr4DXr1kCr4UJF1xCr48Zwb_yoW5trW5pF
-	y3AFyxGr4kGw48Jw47Xr4Du3Zavw1kWFy09r17C3sIkr12vF4IkF1Yv3W0gFyrtrZrZw48
-	tF4Yg345Z3yqy3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jXjjkUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RotfWsXebqErQAA3x
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/mincore: use correct swap entry for large swapped out
+ shmem folios
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Hugh Dickins
+ <hughd@google.com>, David Hildenbrand <david@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, Hang Zhengyang <hang.zhengyang1010@gmail.com>,
+ stable@vger.kernel.org
+References: <20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-pci_epc_add_epf() checks epf->epc and epf->sec_epc before acquiring
-epc->list_lock or epf->lock.  Concurrent calls binding the same EPF via
-configfs can both pass the unlocked check, allocate two function numbers,
-and call list_add_tail() twice on the same list_head, corrupting
-epc->pci_epf.
 
-Acquire epc->list_lock followed by epf->lock using guard(mutex) (matching
-the lock order in pci_epc_linkup() and the other EPC notification helpers)
-before checking and updating epf->epc and epf->sec_epc, and hold epf->lock
-symmetrically in pci_epc_remove_epf().
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+On 12/8/26 4:16 AM, Lorenzo Stoakes (ARM) wrote:
+> A swapped out large shmem folio is stored in the page cache as a single
+> multi-index entry, which however contains the swap entry of its first page
+> only.
+> 
+> mincore_page() as a result incorrectly looks up this entry for every page
+> in the folio's range and checks the swap cache for the first entry only,
+> thus misreporting residency.
+> 
+> This is an issue as the swap cache may contain only some of the folio's
+> pages if it is partially swapped in.
+> 
+> For instance, madvise(..., MADV_WILLNEED) could read in only the first page
+> of a folio, after which mincore() reports the entire range as resident.
+> 
+> Fix this by introducing shmem_swap_entry() and using it in mincore_page().
+> 
+> This function looks up the entry and its order under the i_pages lock and
+> offsets the swap entry to that of the page at the specified index.
+> 
+> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+> Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+> Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> ---
 
-Fixes: 5e8cb4033807 ("PCI: endpoint: Add EP core layer to enable EP controller and EP functions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-Changes in v2:
-- Use guard(mutex) in pci_epc_add_epf() and pci_epc_remove_epf() to avoid
-  the goto label (suggested by Frank Li).
-- Link to v1: https://lore.kernel.org/r/20261206082942.1296-1-zihengw03@163.com
+Thanks for taking over this fix. I also think the shmem-related logic 
+should be moved into the shmem.c file.
 
- drivers/pci/endpoint/pci-epc-core.c | 27 +++++++++++----------------
- 1 file changed, 11 insertions(+), 16 deletions(-)
+>   include/linux/shmem_fs.h |  1 +
+>   mm/mincore.c             |  5 ++++-
+>   mm/shmem.c               | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
+>   3 files changed, 53 insertions(+), 1 deletion(-)
+> 
+> diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
+> index f89b4b151133..fecdc466a614 100644
+> --- a/include/linux/shmem_fs.h
+> +++ b/include/linux/shmem_fs.h
+> @@ -171,6 +171,7 @@ static inline void shmem_uncharge(struct inode *inode, long pages)
+>   #endif
+>   extern unsigned long shmem_partial_swap_usage(struct address_space *mapping,
+>   						pgoff_t start, pgoff_t end);
+> +softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index);
+>   
+>   /* Flag allocation requirements to shmem_get_folio */
+>   enum sgp_type {
+> diff --git a/mm/mincore.c b/mm/mincore.c
+> index 0fe50f8a7e62..1e4e8ab3bc57 100644
+> --- a/mm/mincore.c
+> +++ b/mm/mincore.c
+> @@ -107,9 +107,12 @@ static unsigned char mincore_page(struct address_space *mapping, pgoff_t index)
+>   		return 0;
+>   
+>   	if (xa_is_value(folio)) {
+> +		softleaf_t entry;
+> +
+>   		if (!shmem_mapping(mapping))
+>   			return 0;
+> -		return mincore_swap(radix_to_swp_entry(folio), true);
+> +		entry = shmem_swap_entry(mapping, index);
+> +		return mincore_swap(entry, true);
+>   	}
+>   	present = folio_test_uptodate(folio);
+>   	folio_put(folio);
+> diff --git a/mm/shmem.c b/mm/shmem.c
+> index a5713109c843..cf2ac194df49 100644
+> --- a/mm/shmem.c
+> +++ b/mm/shmem.c
+> @@ -1238,6 +1238,54 @@ static bool shmem_free_swap(struct address_space *mapping,
+>   	return nr_pages;
+>   }
+>   
+> +/* Get raw softleaf entry at specified index, and the order of the entry. */
+> +static softleaf_t __shmem_softleaf_entry(struct address_space *mapping,
+> +		pgoff_t index, int *order)
+> +{
+> +	softleaf_t softleaf = softleaf_mk_none();
+> +	XA_STATE(xas, &mapping->i_pages, index);
+> +	void *entry;
+> +
+> +	*order = 0;
+> +
+> +	xas_lock_irq(&xas);
+> +	entry = xas_load(&xas);
+> +	if (xa_is_value(entry)) {
+> +		softleaf = radix_to_swp_entry(entry);
+> +		*order = xas_get_order(&xas);
+> +	}
+> +	xas_unlock_irq(&xas);
+> +
+> +	return softleaf;
+> +}
 
-diff --git a/drivers/pci/endpoint/pci-epc-core.c b/drivers/pci/endpoint/pci-epc-core.c
-index 831b40458..08b9dd26d 100644
---- a/drivers/pci/endpoint/pci-epc-core.c
-+++ b/drivers/pci/endpoint/pci-epc-core.c
-@@ -6,6 +6,7 @@
-  * Author: Kishon Vijay Abraham I <kishon@ti.com>
-  */
- 
-+#include <linux/cleanup.h>
- #include <linux/device.h>
- #include <linux/slab.h>
- #include <linux/module.h>
-@@ -792,29 +793,25 @@ int pci_epc_add_epf(struct pci_epc *epc, struct pci_epf *epf,
- {
- 	struct list_head *list;
- 	u32 func_no;
--	int ret = 0;
- 
- 	if (IS_ERR_OR_NULL(epc) || epf->is_vf)
- 		return -EINVAL;
- 
--	if (type == PRIMARY_INTERFACE && epf->epc)
--		return -EBUSY;
-+	guard(mutex)(&epc->list_lock);
-+	guard(mutex)(&epf->lock);
- 
--	if (type == SECONDARY_INTERFACE && epf->sec_epc)
-+	if ((type == PRIMARY_INTERFACE && epf->epc) ||
-+	    (type == SECONDARY_INTERFACE && epf->sec_epc))
- 		return -EBUSY;
- 
--	mutex_lock(&epc->list_lock);
- 	func_no = find_first_zero_bit(&epc->function_num_map,
- 				      BITS_PER_LONG);
--	if (func_no >= BITS_PER_LONG) {
--		ret = -EINVAL;
--		goto ret;
--	}
-+	if (func_no >= BITS_PER_LONG)
-+		return -EINVAL;
- 
- 	if (func_no > epc->max_functions - 1) {
- 		dev_err(&epc->dev, "Exceeding max supported Function Number\n");
--		ret = -EINVAL;
--		goto ret;
-+		return -EINVAL;
- 	}
- 
- 	set_bit(func_no, &epc->function_num_map);
-@@ -829,10 +826,8 @@ int pci_epc_add_epf(struct pci_epc *epc, struct pci_epf *epf,
- 	}
- 
- 	list_add_tail(list, &epc->pci_epf);
--ret:
--	mutex_unlock(&epc->list_lock);
- 
--	return ret;
-+	return 0;
- }
- EXPORT_SYMBOL_GPL(pci_epc_add_epf);
- 
-@@ -854,7 +849,8 @@ void pci_epc_remove_epf(struct pci_epc *epc, struct pci_epf *epf,
- 	if (IS_ERR_OR_NULL(epc) || !epf)
- 		return;
- 
--	mutex_lock(&epc->list_lock);
-+	guard(mutex)(&epc->list_lock);
-+	guard(mutex)(&epf->lock);
- 	if (type == PRIMARY_INTERFACE) {
- 		func_no = epf->func_no;
- 		list = &epf->list;
-@@ -866,7 +862,6 @@ void pci_epc_remove_epf(struct pci_epc *epc, struct pci_epf *epf,
- 	}
- 	clear_bit(func_no, &epc->function_num_map);
- 	list_del(list);
--	mutex_unlock(&epc->list_lock);
- }
- EXPORT_SYMBOL_GPL(pci_epc_remove_epf);
- 
+shmem already has a similar function: shmem_confirm_swap(). Could we 
+reuse it?
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
+> +/**
+> + * shmem_swap_entry() - Look up the softleaf entry backing a page of a
+> + * swapped out shmem mapping.
+> + * @mapping: The shmem mapping.
+> + * @index: The page offset within @mapping.
+> + *
+> + * Large swapped-out folios comprise single entries in the mapping spanning the
+> + * folio's range, so account for this by offsetting into the entry as necessary.
+> + *
+> + * Return: The swap entry of the page at @index, a swapin-error marker if one is
+> + * present there, or an empty entry if it is not swapped out.
+> + */
+> +softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index)
+> +{
+> +	int order;
+> +	const softleaf_t entry = __shmem_softleaf_entry(mapping, index, &order);
+> +	const unsigned long nr_pages = 1UL << order;
+> +	pgoff_t offset;
+> +
+> +	if (!softleaf_is_swap(entry))
+> +		return entry;
+> +
+> +	/* The entry is that of the first page in the range, so offset it. */
+> +	offset = swp_offset(entry) + index - ALIGN_DOWN(index, nr_pages);
+> +	return swp_entry(swp_type(entry), offset);
 
+Logic is correct. But shmem_swapin_folio() has similar logic. Seems we 
+can factor out a small helper.
+
+/* index may point to the middle of a large entry, get the sub entry */
+if (order) {
+	offset = index - round_down(index, 1 << order);
+	swap = swp_entry(swp_type(swap), swp_offset(swap) + offset);
+}
