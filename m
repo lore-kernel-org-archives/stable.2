@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720303;
-	b=UifQSqqlABvoN7dQCy/OaSt5fGVWRKzws1O/GAdQOl/6UV2iNYSEPhq2S6kevTHtU/XN
-	 JwJF3d1mBmuciHUnJvoDhxqtSeoJLocm+C95mN+dkglXWMtX4ZL5wUA+h5YFGKZXaWS5a
-	 jVMWAcEz9yC7nlWPfxfh2GcDgMzaHJdrsQ26cx0Zbobaprv60TmDNfsiCkSGFvp2YxhRE
-	 p+cHFwvTVqzqfkAE5KV87Fg/owg77AFaRhBwl0acEqfh2UCFP+Qnx+gglk6HFLjA/1eFa
-	 wRmU7UcSoYtTqJnHKW4L317YPOsPsVe0BKlwecNTCgfcY0vlgfrVbOxUFl6ass9RAcg==
+	t=1796720308;
+	b=k9DoSTI43BJrc/8Ntnfx29P3ZflP0j2wqU4Bk77khejcF12ksJss3CUyCNj6DZFmqNEW
+	 1JiKI47XSg1gXtuCPLKNxwfPTT0hpy9oWl1vZjw3mJ2PTHyaPrpLZVMeBa1uw+EmBVN02
+	 oN1i1PgTDLg9fimu9MWZXkO7MSE0Mg/A0XVc+VwGm0HiOZFFKi+tqIaQL1mB+j4mbWdkD
+	 nLHIRQ3AqaW96qwXic+pdR1Mo8L1kiBSmjAK6b3o+p359wPQHBgUzQ2QONt3W52ZZGOvN
+	 YkURzpmeYWxI801XIMNhmTn3ZIuPXSKhWrxBOXV1LKEH0Y/Sw7HYBaR5c1rKcZKSOyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720308;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BmSEKSuXEX559msv7Df0PF6fgwcBcaEZrvwx8vH1KLE=;
-	b=3JcFJ8WA5knqeEWPF/k3klB5YySNPp8nvfHVneVqt0qguMt+5nDNMcqSHjoUwqga52/R
-	 YnPltcHlrln+Dgt1LNp0BOGLMYgeFkxan+PByDrjalXxVc4tm4v4fTRrNMXR0fbulblfb
-	 yj6DmsJ9HacXBDhnsFpcBLuniifi/adZENBI5R0U6eg0fNL6M/wxb2D5X7W6z2n84sp9I
-	 uH7MMp1zs3cofm9ie2Cs5+0toSUbVjf3S4yp+Uj1l+G7QVvPZUgcFN1heR/hzf5hkOwoI
-	 yasSa7iol3uKvPmY5/IUOlMfnLvc7tp1MHnCP/XqC+aHWuixcppDLiaLpygaiu3YzIQ==
+	bh=Vb6X1DvNa4+SltOne5I1KRsgpq4+JdtCieRiIX3Q9+4=;
+	b=Joaf16bSryo66Ta2Zc3denLnN7BkEmgUf685sP5xh8bORdC7+nqwU9/n7V078Z6gR3sP
+	 SuJEuDx1KRhhU8cBDNGtws7WvJgXAczgppPNYRMnGBeBi2ENwwOl1bTBFbVHWNHjdXBCY
+	 e/lr5S5obQIxXCLRzFKwYoFOcrYtYaTXQISISL/+6UlzQLSrjYbd/PU9IlUh4n7D8wG55
+	 jAKBrG2deCwQLu0+hbq1QMSdPRv3pGuSCvaEOuujq8C4ruN/6XG8OutzaOqnBHRXnLo+q
+	 3LNBtt702GFZ/LMmkoOGHMkeZ33u1kM7A4SD8wPrfVDc/NyoCAqp0LqGBBwzEHOdC5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUGaDFT3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6K0OZb4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C56B606A32D;
-	Tue,  8 Dec 2026 08:58:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42342606A333;
+	Tue,  8 Dec 2026 08:58:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUGaDFT3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1B6D1F00A06;
-	Tue,  8 Dec 2026 08:58:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6K0OZb4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B6CD1F00A15;
+	Tue,  8 Dec 2026 08:58:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796720302;
-	bh=BmSEKSuXEX559msv7Df0PF6fgwcBcaEZrvwx8vH1KLE=;
+	s=k20260515; t=1796720308;
+	bh=Vb6X1DvNa4+SltOne5I1KRsgpq4+JdtCieRiIX3Q9+4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iUGaDFT3msYDXopSB/T8/Q8dKkKDJahYoLFUygwiye1F8inwV4r9T9U23cZgdgrI8
-	 YbCcis/w2qHDSCmf2BI0gtYHuuXnYXzIZv+WtNiHIoy8VE+IYXe9vkgJfMdicUZHMQ
-	 b+I6o5aIng5UVrHCZKbYnlFptaDhk4GlW/+nFu8hKgU9FWLvTwofHmCEiOvKDgMiUN
-	 MsDeu5VhgjRmBhBj5jItj+s7/TGf2f/NXs2UBZ1118VUCeUd7rEtdd/SV7LaejaXwn
-	 xChhBi1DRatTZ2a+0X63BQB+Qn4Q4Wi562flFMoXZ6QysbdQ4hLuBmrWRXmcLQ9aK3
-	 ndrfTB87OntQw==
+	b=d6K0OZb4piRqk5ayS96j/yfnR8ljJiZLO7EoVblIQCXfAb2DWzjZzteZJRbQePa/K
+	 +q9KuoVPP8aiS1aryMfKZmu4Y675RID7yNyK/1WN61fGnMDQgAQMq6X4sq1mNGM+wC
+	 17zQz/9tmvsdc3EAlfMu+k+qGdnYEWWphosm5HZ4GU9hHDR+lieJk2MN0xF3IiIl2N
+	 fRoy7Giwj4bqSrGTy7Wim397lZJPRXD+uYiRxcGSu+V+AWMlI8BCy8J9/BrPzMoyWj
+	 Yh19gvjSvOTZyWHCf1PNcnJcw7GP7ThSJ3pmvJXvT0q2KDxRz0Gpxe9MZ6d/G8xKWo
+	 j5Ufs1F1c5uJA==
 From: Chao Yu <chao@kernel.org>
 To: jaegeuk@kernel.org
 Cc: linux-f2fs-devel@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org,
 	Chao Yu <chao@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/6] f2fs: quota: fix to recheck quota flush after taking node_change in checkpoint
-Date: Tue,  8 Dec 2026 08:58:16 +0000
-Message-ID: <20261208085814.1779213-8-chao@kernel.org>
+	stable@vger.kernel.org,
+	Daeho Jeong <daehojeong@google.com>
+Subject: [PATCH v2 6/6] f2fs: atomic: fix to disallow shrinking atomic file via truncate
+Date: Tue,  8 Dec 2026 08:58:20 +0000
+Message-ID: <20261208085814.1779213-12-chao@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261208085814.1779213-7-chao@kernel.org>
 References: <20261208085814.1779213-7-chao@kernel.org>
@@ -64,98 +65,91 @@ Content-Transfer-Encoding: 8bit
 
 From: Chao Yu <chao@kernel.org>
 
-block_operations() flushes quota until __need_flush_quota() returns
-false, then takes node_change and rechecks F2FS_DIRTY_IMETA. However,
-block allocation w/ F2FS_GET_BLOCK_PRE_AIO only holds node_change, so
-it can dirty quota in between, and the F2FS_DIRTY_IMETA recheck misses
-it once the inode is synced:
+In f2fs_setattr(), truncating an atomic file to a smaller or the same size
+calls f2fs_truncate() on the original inode, which can't be rolled back by
+aborting the atomic write:
 
-checkpoint                          write (F2FS_GET_BLOCK_PRE_AIO)
-block_operations
- f2fs_lock_all
- __need_flush_quota
- : return false
-                                    prepare_write_begin
-                                     f2fs_map_lock(node_change)
-                                     f2fs_reserve_block
-                                     : dirty dquot, update i_blocks
-                                     f2fs_map_unlock(node_change)
-                                    f2fs_write_inode
-                                    : clear F2FS_DIRTY_IMETA
- f2fs_down_write(node_change)
- F2FS_DIRTY_IMETA is 0, go on
-do_checkpoint
-: persist new i_blocks w/ stale quota,
-  CP_QUOTA_NEED_FSCK_FLAG is not set
+1. It zeroes and dirties the partial last block via the original inode,
+   while the folio may hold uncommitted data and have lost its atomic flag
+   after it was written back to the COW inode, and it frees committed
+   blocks beyond the new size:
 
-After a sudden power-off, fsck.f2fs reports "Quota file is missing or
-invalid quota file content found." w/o quota_need_fsck flag in the
-checkpoint. It was hit by f2fs consistency test (fault injection +
-fsstress/fio/atomic write + periodic shutdown).
+   write 10000 bytes of 0x41, fsync       committed data
+   ioctl(F2FS_IOC_START_ATOMIC_WRITE)
+   pwrite(904 bytes of 0x55, 4096)        uncommitted data
+   sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
+   ftruncate(5000)
+   sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
+   ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
 
-Fix it by rechecking quota after taking node_change, and retrying the
-quota flush if quota is dirty, or quota_sem is held, e.g. quota file
-is written by f2fs_dquot_acquire(). The retry is still bounded by
-DEFAULT_RETRY_QUOTA_FLUSH_COUNT, and the recheck is skipped once
-SBI_QUOTA_SKIP_FLUSH is set.
+   After the abort, the original file has 904 bytes of aborted 0x55, and
+   one 4KB block of zeroes, w/ 4KB or 16KB blocks.
 
+2. In atomic replace mode, i_size only covers the new data, so even
+   truncating to the current i_size frees committed data:
+
+   write 512KB, fsync                     committed blocks 0..127
+   ioctl(F2FS_IOC_START_ATOMIC_REPLACE)   i_size = 0
+   pwrite(0, 100000)                      written to COW inode
+   ftruncate(100000)                      frees committed blocks 25..127
+   ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
+
+   After the abort, 103 of 128 blocks of the original file are zeroes,
+   w/ 4KB blocks.
+
+SQLite, the major user of atomic write, never shrinks the database file
+in an atomic write, it only shrinks it after commit. So let's return
+-EOPNOTSUPP for shrinking an atomic file, as commit 06dfe4a7eb69 ("f2fs:
+disallow mmap write and data-modifying fallocate on atomic files") does
+for FALLOC_FL_PUNCH_HOLE and FALLOC_FL_COLLAPSE_RANGE, and skip
+f2fs_truncate() when truncating it to its current size. Extending an
+atomic file is still allowed. Then ftruncate() returns -EOPNOTSUPP in 1.,
+and the original data is intact in both cases.
+
+Fixes: 3db1de0e582c ("f2fs: change the current atomic write way")
+Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
 Cc: stable@vger.kernel.org
-Fixes: db6ec53b7e03 ("f2fs: add a rw_sem to cover quota flag changes")
+Reviewed-by: Daeho Jeong <daehojeong@google.com>
 Signed-off-by: Chao Yu <chao@kernel.org>
 ---
 v2:
-- no changes.
- fs/f2fs/checkpoint.c | 30 +++++++++++++++++++++++++++++-
- 1 file changed, 29 insertions(+), 1 deletion(-)
+- add RVB tag of Daeho.
+ fs/f2fs/file.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/fs/f2fs/checkpoint.c b/fs/f2fs/checkpoint.c
-index a8c98a2acc53..a5efc2a82224 100644
---- a/fs/f2fs/checkpoint.c
-+++ b/fs/f2fs/checkpoint.c
-@@ -1522,6 +1522,29 @@ static bool __need_flush_quota(struct f2fs_sb_info *sbi)
- 	return ret;
- }
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+index 5ad772a41f9b..fcf326e3d19b 100644
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -1279,6 +1279,14 @@ int f2fs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 				F2FS_BLK_TO_BYTES(sbi, CAP_BLKS_PER_SEC(sbi))))
+ 				return -EINVAL;
+ 		}
++
++		/*
++		 * Shrinking an atomic file would change the original inode,
++		 * which can't be rolled back by abort, as for fallocate().
++		 */
++		if (f2fs_is_atomic_file(inode) &&
++		    attr->ia_size < i_size_read(inode))
++			return -EOPNOTSUPP;
+ 	}
  
-+/* Like __need_flush_quota(), but don't clear SBI_QUOTA_NEED_FLUSH. */
-+static bool __quota_flush_pending(struct f2fs_sb_info *sbi)
-+{
-+	bool ret = false;
-+
-+	if (!is_journalled_quota(sbi))
-+		return false;
-+
-+	/* we gave up flushing quota, don't retry */
-+	if (is_sbi_flag_set(sbi, SBI_QUOTA_SKIP_FLUSH))
-+		return false;
-+
-+	/* quota is being updated, e.g. by f2fs_dquot_acquire() */
-+	if (!f2fs_down_write_trylock(&sbi->quota_sem))
-+		return true;
-+	if (!is_sbi_flag_set(sbi, SBI_QUOTA_NEED_REPAIR) &&
-+	    (is_sbi_flag_set(sbi, SBI_QUOTA_NEED_FLUSH) ||
-+	     get_nr_caches(sbi, F2FS_DIRTY_QDATA)))
-+		ret = true;
-+	f2fs_up_write(&sbi->quota_sem);
-+	return ret;
-+}
-+
- /*
-  * Freeze all the FS-operations for checkpoint.
-  */
-@@ -1574,7 +1597,12 @@ static int block_operations(struct f2fs_sb_info *sbi)
- 	 */
- 	f2fs_down_write(&sbi->node_change);
+ 	if (is_quota_modification(idmap, inode, attr)) {
+@@ -1338,7 +1346,12 @@ int f2fs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		}
+ 		truncate_setsize(inode, attr->ia_size);
  
--	if (get_nr_caches(sbi, F2FS_DIRTY_IMETA)) {
-+	/*
-+	 * F2FS_GET_BLOCK_PRE_AIO allocates blocks w/ node_change only, so it
-+	 * may have updated i_blocks and quota since the checks above.
-+	 */
-+	if (get_nr_caches(sbi, F2FS_DIRTY_IMETA) ||
-+	    __quota_flush_pending(sbi)) {
- 		f2fs_up_write(&sbi->node_change);
- 		f2fs_unlock_all(sbi);
- 		err = f2fs_sync_inode_meta(sbi);
+-		if (attr->ia_size <= old_size)
++		/*
++		 * Nothing to truncate for an atomic file w/ the same size, and
++		 * f2fs_truncate() would change the original inode.
++		 */
++		if (attr->ia_size < old_size ||
++		    (attr->ia_size == old_size && !f2fs_is_atomic_file(inode)))
+ 			err = f2fs_truncate(inode);
+ 		/*
+ 		 * do not trim all blocks after i_size if target size is
 -- 
 2.49.0
 
