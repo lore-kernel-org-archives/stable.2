@@ -1,116 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718852;
-	b=aom7Ca3X62xfPt19O+mNvJAaKIuRpKwC8wf1VQu7BwjqNItH7OeORXxOfBckOXGOX8kP
-	 PG1CNSD72huT7UfIiZ6x7lci/rRIrUM9oKDpujxn1Hvg6Kb80czC4yEuJAIhEb7DdwQwL
-	 UA0kDnF3eZ2Or3/tgZgxjSLUxAjhxzus+qhHPIAmMnNHuCYqxqF6i8y8ogNzZZ3dZnUIr
-	 wlR2y/QzqSZvL6JdbginegsAQYGtnCECwtNw6U1AHHGCwMlzdJI+fEjiVnbv1WJ8E3ZlK
-	 26KhDUW1s2uGm+kNoV3SUCr0Q1Fmk58iqQrc3fWx+05PvSSFLAEwK8Z3X8+FZn8/mJw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718852;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=YMskjNHbIQhS6tCnD/neyVoJ8YNlq7Z06bC0EI9ajU8=;
-	b=OS5XsnVz5TXgxxSGAtN+OdShipN56vdhve0Jh8bLtX/LOmEGcqK+YsIftCbrZHCvJoZy
-	 LotDE5Nq3edOyGkLvijz2OZcL7LSZaQAeDpWteSZ0cpp5xo5ViNLyDQcXMSogWwRh8grU
-	 TT5S0lpYtHSB5qYnD1j7q7M0vzTn+J5IX+kk3oh70oISU/TqFF/z683e4DLlSxpAfwHTD
-	 VDa6Ru1VKteyASrKaQrH6vYeydV2P8Nhcj/ZSQokpZiVSkhwUJbTw+fFAxdgoTkK6WUCW
-	 mdesUiMRSj5nAOU7iirn2gn6sqnc72JW7EHCdxAgRX3d9rx1JGij8gHklBdwzbj/0Ew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=IWcbc+Gt;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=f0jnmwdW;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=IWcbc+Gt;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=f0jnmwdW;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796718959;
+	b=lz/QsAipq1aXh25Z2jesAjkeF8HIlrlNwGiTGpHhlzT4NC9oWq7fcvEm0tsQE9ptd3X8
+	 sWOa7h/sxdXusjVNrlIzFd+e624orFM21PuFkHQcwymIV4uDaGCTH27VmmA/+ovpR8V6Q
+	 s0A0kWjml2IcC1a7qQKgRx1DDTKK5CH0gjoBr1iNNbb4oIbNv5gJDOeWqmgo1x+N0oXgu
+	 XokOafipyKSUa924IHe2SXrMgaA34PJiHz6GTx6TVIyH82EEajmf25uEXC2lmJrUmVXIE
+	 pVo/yOMfzwHXQGgSPDfszNEylJEjI2aMZgpGaDbhUI2SEIy8wK3g5gzHyt98vD5myhA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718959;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=lAx5iXfeZ3ZNXiLuwDtsxkZBd0nPXAXO1EBrOjUOeRU=;
+	b=H7cP5YC+elEaTXy4gUaE4F9zI4WZLTnptptz5Jff2yr+agdqMEH838Kv8grx4N2I50iR
+	 OjjcNoqor9hBi8YqR1pSJDIRFKjeFt5G4i2b88MMmRqPciObYTJkRs2PmE6ZYUf6UhYsD
+	 rMistL87IXIdA77KUqWGhP2O6MM55gbLQ1CNMlK0O/2m9wkENrepak9CkJE+mbZiAUwyD
+	 U8timoD9HdUUYaAHd5m6dgmStYn6cuXzwZlDih3QuVICiFqdBcYbOaHNT2TnBlhuYDiyy
+	 fiYJWZW7lPQ4rN9w2hllixvpE7oeaNfaW1JdXlqsJ8Fp/zO5PSHZy6zzXtdaB22jb1A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="uAmya/Nv";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.6
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010006.outbound.protection.outlook.com [52.101.193.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8389D606A6A4;
-	Tue,  8 Dec 2026 08:34:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8389D606A6A4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 029DD606A690
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:35:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 029DD606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=IWcbc+Gt;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=f0jnmwdW;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=IWcbc+Gt;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=f0jnmwdW
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 7F1FE33687;
-	Tue,  8 Dec 2026 08:34:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796718842; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YMskjNHbIQhS6tCnD/neyVoJ8YNlq7Z06bC0EI9ajU8=;
-	b=IWcbc+GtImErQrgjRxL8MelWJreEueLZUpxyZNYVt5FG3ricM4/I1YrHho5zXSbWsQRpQi
-	yb9AFmaiv61XK5Z/7049aXGVsNwJrlrPVueiMws3sxCtqa5OQ9izumBNlLTaBR5AoSflX/
-	ZHSd9TyAGjQdbAKbLhaNGsgkwobFLVM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796718842;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YMskjNHbIQhS6tCnD/neyVoJ8YNlq7Z06bC0EI9ajU8=;
-	b=f0jnmwdWX3ChcicU/VGV/BDwNzEgFkLYNHIc+QHXwyseJBOvpkNeq9LDhpxwJAFw9XnJBm
-	7sFw2Fh9qH01vjDw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=IWcbc+Gt;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=f0jnmwdW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796718842; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YMskjNHbIQhS6tCnD/neyVoJ8YNlq7Z06bC0EI9ajU8=;
-	b=IWcbc+GtImErQrgjRxL8MelWJreEueLZUpxyZNYVt5FG3ricM4/I1YrHho5zXSbWsQRpQi
-	yb9AFmaiv61XK5Z/7049aXGVsNwJrlrPVueiMws3sxCtqa5OQ9izumBNlLTaBR5AoSflX/
-	ZHSd9TyAGjQdbAKbLhaNGsgkwobFLVM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796718842;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YMskjNHbIQhS6tCnD/neyVoJ8YNlq7Z06bC0EI9ajU8=;
-	b=f0jnmwdWX3ChcicU/VGV/BDwNzEgFkLYNHIc+QHXwyseJBOvpkNeq9LDhpxwJAFw9XnJBm
-	7sFw2Fh9qH01vjDw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2A1DF134C6;
-	Tue,  8 Dec 2026 08:34:02 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id KvkYAfrAF2vLKgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 08:34:02 +0000
-Date: Tue, 08 Dec 2026 09:34:01 +0100
-Message-ID: <87jylkp3wm.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Lee Jones <lee@kernel.org>
-Cc: Takashi Iwai <tiwai@suse.de>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Uros Bizjak <uros@kss-loka.si>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 6/9] ALSA: opl3: Synchronise patch table updates with voice_lock
-In-Reply-To: <20261208081008.GN12361@kernel.org>
-References: <20261207125829.3434236-1-lee@kernel.org>
-	<20261207125829.3434236-7-lee@kernel.org>
-	<87cxrdqk1a.wl-tiwai@suse.de>
-	<20261208081008.GN12361@kernel.org>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=uAmya/Nv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ATLrpY8F08yMZSp2xO0aSFLCPkTigRDf+yuK2ibV+sWb+aJLdZ1n7Js7POww7FZCpflYLWdnyRA8fs0sb3mZ6WxnD0wS2mLhWtPk5NpaSywXOp/D9YWHQspjVLaMrMtrkfXB6IHQys807stdb10RsMUZp5f557HxTX+irC4Zf+1aq3RlQm1fl8by7gJpTZExJ7xF5Q/j+rBV/ZQhCjjfw8MceSVo2XigI/7umcLdr+mrgdWRHT/nEkQMVS0rAKzQRcs6uNJ4YVd4/qi37M+vGiaEb4tkD++tcQ+JQtULuBX90cowoyMRsxwBLgOGmcTxFBq2QypHGzrMrTCaanIZPQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lAx5iXfeZ3ZNXiLuwDtsxkZBd0nPXAXO1EBrOjUOeRU=;
+ b=KCCqd7NfL9TOGgYrVHWTGwOhc+C6h96DzEj0J08nUDmMSw3MsBgot7TuH4OywDOT2qG8r8UfFs8bJhp0eYaV9xGmErDLs+Gux7U+U3YC6IyGV16daLSMWtx8LTKM3/iHd7RhMF0FMGGCdHmv/emareADQmJiMoiA1vhAzE/dhB3NHhsF3gAkbj+5KM7McEygTiUrNaLWxlkKyHPC/YPXNCi5PlpFywZoZCls4QE/B9vGB3xSQNbv7MMNVuCkESUScfqXN9wL4/V1Qij0gQGm1zA4rkqAHRUf5k597zAoGFt1SBTaJTtZdw9iYlVz35aLhSvV9HBKVAGb3eKOPinuJA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lAx5iXfeZ3ZNXiLuwDtsxkZBd0nPXAXO1EBrOjUOeRU=;
+ b=uAmya/Nv8avVDpi4H+/aqJbnGslxjMCQJhm2b3rTBBAWnPM9z3EETZBsYdmFYrki159JX40vHg/q0FMtlxG7/ue3/OMbIFycL3UXkO5YCaFNB1p1ovtsZa9W9hb5c8qzkb0knXzqji80PSkkRdp7JFkkveq7n9YAGoD++Vcgm+Q=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by LV8PR12MB9205.namprd12.prod.outlook.com (2603:10b6:408:191::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 08:35:54 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 08:35:53 +0000
+Message-ID: <5b549efb-577e-4721-aab9-d66b565b6077@amd.com>
+Date: Tue, 8 Dec 2026 09:35:46 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Revert "drm/ttm/pool: Try harder for beneficial orders"
+To: Matthew Brost <matthew.brost@intel.com>
+Cc: Rogerio Lucas <rogeriolucas@gmail.com>,
+ Natalie Vock <nat@pixelcluster.dev>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>, Huang Rui
+ <ray.huang@amd.com>, Matthew Auld <matthew.auld@intel.com>,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, regressions@lists.linux.dev,
+ stable@vger.kernel.org
+References: <20261205024457.1581691-1-rogeriolucas@gmail.com>
+ <20261205024457.1581691-2-rogeriolucas@gmail.com>
+ <c07206c0-bf5c-459a-b4e1-529dc9ca1cf2@amd.com>
+ <axdHLT36cCyl7AND@gsse-cloud1.jf.intel.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <axdHLT36cCyl7AND@gsse-cloud1.jf.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: FR2P281CA0114.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:9d::6) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,150 +107,163 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-13.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	DWL_DNSWL_LOW(-1.00)[suse.de:dkim];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	FREEMAIL_CC(0.00)[suse.de,perex.cz,suse.com,gmail.com,kss-loka.si,vger.kernel.org];
-	DKIM_TRACE(0.00)[suse.de:+];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[sashiko.dev:url,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -13.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 7F1FE33687
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|LV8PR12MB9205:EE_
+X-MS-Office365-Filtering-Correlation-Id: 38a0266d-c8ff-4561-ca61-08df550645a2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|7416014|1800799024|376014|11063799006|4143699003|18002099003|22082099003|261026140227099003|261026121527099003|261028144727099003|56012099006|261022075727099003|261021123027099003|261021121427099003|261022105027099003|261009221727099003|261009223327099003|261009220027099003|261009223027099003|261009221227099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	SlMRVTHWOOnRE4sGnXDlYai2VIGC8hae74Rvin0bM47mdAUodmQ94BGAuWUG2fMGLCjrLXe9NpLxtqNe7vQC2d04zkyNzqz3FcXBLS/akoFTWA0FkWcoG1n9jBkuv7V33JmmwIuQm3YL4sNjmB03DihNb8gQNcAbqzb30+2yAxkt8Kg+Ngkrig+HPAsriunt9Jg+y/VOQGDlNekj9CGTSNVxAZzCtS0DvGA0Gv+hKwAhHyW3mdx/thDmuEzYZkZnLTZJFoh5oWIjq+DZ2CqE9AQes50qK68zJLaxk0VJukIsAK52w7Ptc8+s6w7LhcOMlksIaTO4Uv6jC0jv+uE+ts6BeG8KSbl2WJFEk+VKkpKpP6n3drOL/bjZfX9dpuuZF0/gQAWWZOuTErZdIf5I2o9SVpBp5OS9VHkV28oUE4xFb902amndcCNYw5fdBuJpWqBQOen4hm6g1YXtkM9h+0JwdXzoEvj/wIP/445+AkXTFZ+ycbbJSPHuvRelPxN40owwPKWnk+JJ4mrch//ONSHIAzPEQsAsdG2JWifmASy3HU4Pxbvd4ZH3pr74YAkQEncyg6vcgoQf2lZD9mRFnMA1AdJGpgd8qXkmkkVlJ9Ol1lBgg3+TJs5CQzCEO/u4
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(1800799024)(376014)(11063799006)(4143699003)(18002099003)(22082099003)(261026140227099003)(261026121527099003)(261028144727099003)(56012099006)(261022075727099003)(261021123027099003)(261021121427099003)(261022105027099003)(261009221727099003)(261009223327099003)(261009220027099003)(261009223027099003)(261009221227099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OEE0Y2V6OXVUeFFSTUtzRndqVHBYSlpHV3BiUWEyc292TXpjNElmeFgwM1Ju?=
+ =?utf-8?B?eXMxeldJbHh0dGR1eERvSlFRcUpKMldveklMMDkwWmVrU0k0UkZIY2ZDeExh?=
+ =?utf-8?B?dzFkTUFJMmJ6YkVKOXpQYUdMa1FoWXpXaWpvek9nV3R0VjJXWDNreThaMllp?=
+ =?utf-8?B?WFN0RkxxalV3ZVpYbFk3bXpPZ0F5dGFnbk5IWWdCWjZoSFR0YW5VMkFDWURO?=
+ =?utf-8?B?KzQ2Y29PK0F2akRkeVo1NnBwbnNqaFBMZmh4REcxRmhPRE9jZVBUKzU0Sk1m?=
+ =?utf-8?B?L1MvdFV0a3NBZ3VRa21YWXdRVS9hWEVLUXFhZmxUZnNUNlFlU3ljMkNCZWFI?=
+ =?utf-8?B?aVpHMjZXVi9BTElCc1NCY0ZoSXVONHo2OGxLY2UvTXRzZ2R1eFFQMWdBbmlV?=
+ =?utf-8?B?WWtLTkxGSnRqbEFrRFkrYmRUcGxZV2o3VTAxVjFMUVYyWndVVS8xanZpRVho?=
+ =?utf-8?B?cFpiR28zNkxRazRkaFpDRlhmNllPUWFqYjQxVDlac3gweXFXMEJKZVdJM1Nv?=
+ =?utf-8?B?Y0tmam53bWUvbHNrYS9mTHNvMUgyQ3ZzMWdIQ3VUYlZlc21ua3U5eU15S2VP?=
+ =?utf-8?B?MEkrN0crSEhQWkRjNGNNdmZkblgyV3RzY01lTHZRZ3YxZFJSRTljRlkzR3RM?=
+ =?utf-8?B?a3BaR3JCWmdNRVBVTHdEWGsvNHJLd2pnNk90SFF1OUtxY21sSUlraFFnZU5U?=
+ =?utf-8?B?UUg0NTBQTzY5T3lJb1dTejEwN2RURHUrdG8yVk9ZOU9JNDFoMStuRXR5QURv?=
+ =?utf-8?B?d2Y1dm1WOUo0a0NoMWZHUG03THVNRjNjM3RIcnRzLzZLcVVZd3JCQitKcE14?=
+ =?utf-8?B?ZEE1ZXFtS0p3SHhhZy85QTgyQ0Yzdy83bmk1M1F0cEVXSzVBSGRkd3k1YU5y?=
+ =?utf-8?B?V0VuenFxeGdrS1hJWkxiWE9ZcEJoTE1nUVFjTnErMEwxaERNdUNWZUFiZEdP?=
+ =?utf-8?B?K04yUEdzYmNObmsrVWZuaTBvYzR1dEtESDNrNFZRMk1DRWRLeHMxZnpOT0Z5?=
+ =?utf-8?B?KzFoU2lvMjRNTzZOKzJrczFseVVXTSt2MzBqREQ0cnVTNjlUeUtWc29pTDMv?=
+ =?utf-8?B?c055QVZONXRyeEluOUNZWFd0RFd0b0xHOVVKUzlJeU5hUXFHTnpUNFkxVGpZ?=
+ =?utf-8?B?YVJVOGpMN28rWlZoR2tTRWU4b2hFUlJLUnk3NjNvZ1BRMURPV2RQTXYzdDJT?=
+ =?utf-8?B?YTlzMkZhaEdnS2VuNFV2OUNsWCtxRHc2a3FuRE15aE5sb1cyRno5TmJrbTFP?=
+ =?utf-8?B?S3lLaTlLMW1VZE5UalRlSDBISkU4d3cwRjNZRWt6WXdvd1RXZ015OEoxWUFm?=
+ =?utf-8?B?dlV4NVpXWmVjWG9nWjgzak1aa2dHdnpUQ1BreEI2MWg0anhUOGQ1eThQOVRY?=
+ =?utf-8?B?TFV1QzNaa2xpZ2QrYUYreVJSSE1rczVkaTZKa3ZYTVZrRGVzQXFKMmdPWHRQ?=
+ =?utf-8?B?WkpSMlA3ZDg0eU45dituZ1RTaklrM2pkRkIwTFhEZWI4UDFGM20vZWRNSnF6?=
+ =?utf-8?B?OUJsK3duL1VGendaaEt6MStLdDlHR1dIYkxpaGRMMjZPNHFvUmpkTUNMby9P?=
+ =?utf-8?B?QWFiNUJmdlFWQWR6NkI5T2Y1Uk1WeHMxOXNhdDBIeWR2OGo3ZDVQMExPN3ha?=
+ =?utf-8?B?UHNBQVErVzd4YjVxNE83VFdPdVpOVVdORUVBOGcxc2ZOQzVDbEZxWk1MQ2RV?=
+ =?utf-8?B?VG5WRzJNSlpvbnp4TmV3Tm9EOGFwQ09OM3IyRVRjUFIwcUVMRXg3a3RoL2ph?=
+ =?utf-8?B?VXNSTEUxcFlGMW5NNFpwZ2M5aURTQmJud2xMQThFTDN2aDFmYkN0Nkd0Mnd5?=
+ =?utf-8?B?YmNrUjZXTGZwajRQMmpjSzNmSkNOWG13V0tSbU9HcGpzRzRTcnVuV29ZUzVH?=
+ =?utf-8?B?Nmt6bnFUNEdtUzhYZkRWaVFwOUdqbzlXNnM1RHorU1lRcmJCMUdjbzJobDJm?=
+ =?utf-8?B?MElURGhMNkxQVjRtRFZlL3RQZFQxZFhpQkZ5ZXRBdVNqVXBvdWVjK1g2T3I1?=
+ =?utf-8?B?MjVsQkVBMlN4TkJtWXhWcGF2VUova0VzNCtnSUhGQTFYR2phYUlSZ1A1Umt4?=
+ =?utf-8?B?RW5XQmthUm9HMGZZeDIxQ1pBNFRqcHRGLzRjaTBVMlNNMVRGYzlYK2FnYU5q?=
+ =?utf-8?B?MDBsWjNxS2RSQkNCQlJnMzRWU2pnc3VwME82M2pNRkNGM2had1RSNWl3YlRh?=
+ =?utf-8?B?SWtHRDB5bTVTWEdOU01lcVRXMmRCTkd0SW1ISTdhNVcrTGU0aE40OGlBTDNi?=
+ =?utf-8?B?L2Vhci9rdDdBREljZzduS3B1dStFR1E0WUpwaXBobDdYODNrdWNqOGkraEFn?=
+ =?utf-8?Q?GumVwhb4Wb8gtZJoSr?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 38a0266d-c8ff-4561-ca61-08df550645a2
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 08:35:53.8363
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: MBATmuK0RtQzYvWVhRzcOKsBZ1O7s0gcebVRTnPtuegs4VWnkpkUbLdEqjrgQJ9+
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9205
 
-On Tue, 08 Dec 2026 09:10:08 +0100,
-Lee Jones wrote:
+On 12/8/26 00:54, Matthew Brost wrote:
+> On Mon, Dec 07, 2026 at 09:24:54AM +0100, Christian König wrote:
+>> On 12/5/26 03:44, Rogerio Lucas wrote:
+>>> This reverts commit dd8dde5745eaf7509d5565d539d0c0bf4148bfe7.
+>>>
+>>> With __GFP_RETRY_MAYFAIL instead of __GFP_NORETRY, an allocation at the
+>>> beneficial order no longer fails fast when compaction cannot form a
+>>> block. It enters direct reclaim and the reclaim/compaction retry loops,
+>>> for every chunk of every new BO.
+>>>
+>>> amdgpu sets the beneficial order to 2 MiB, and on APUs most BOs are
+>>> system memory. On a Radeon 610M with fragmented memory, the compositor
+>>> enters direct reclaim at order 9 from amdgpu_gem_create_ioctl(), and the
+>>> cursor and window switching stall. Seen on distribution kernels, with
+>>> kwin_wayland and plasmashell on 7.3-rc4 and with gnome-shell on 7.3.5:
+>>> 87 direct reclaims in 15 s, all order 9 with gfp_flags 0x386dc2, the
+>>> gnome-shell cgroup spending up to 514 ms of each second stalled on
+>>> memory with its main thread running in reclaim and compaction rather
+>>> than blocked.
+>>>
+>>> With one page pinned per pageblock on 7.3-rc6, 64 order-9 allocations
+>>> with the TTM flags took 12 ms at the median and up to 321 ms with this
+>>> commit, against 0.1 ms without it. Each run reclaimed about 280 MiB
+>>> directly, pushed about 0.4 GiB to swap, and the retries got one 2 MiB
+>>> page in 128 attempts.
+>>
+>> Clear NAK from my side. This is perfectly intended behavior for amdgpu.
+>>
 > 
-> On Mon, 07 Dec 2026, Takashi Iwai wrote:
+> I will say we have seen this on some Googlebook products based on Intel
+> devices, which is the entire motivation behind this large TTM/Xe series
+> [1]. This series should provide all the necessary TTM hooks for AMDGPU
+> to implement a defragmenter similar to Xe's, which I highly recommend.
+> Doing so allows reclaim to be moved entirely out of the foreground path
+> (i.e., page flips will not be missed due to reclaim activity). In the
+> background, memory that is not ideally placed can then be iteratively
+> shuffled around, with reclaim entered in a way that avoids impacting
+> page-flip deadlines.
 > 
-> > On Mon, 07 Dec 2026 13:57:36 +0100,
-> > Lee Jones wrote:
-> > > 
-> > > snd_opl3_clear_patches() and snd_opl3_load_patch() mutate and free
-> > > entries in opl3->patch_table without locking, racing with each other
-> > > and with snd_opl3_note_on() (which holds opl3->voice_lock) to cause
-> > > use-after-free and double-free.
-> > > 
-> > > Initialise opl3->voice_lock in snd_opl3_new() so it is ready before any
-> > > hwdep ioctl or write arrives, pre-allocate new_patch before acquiring
-> > > opl3->voice_lock in snd_opl3_load_patch(), and detach opl3->patch_table
-> > > under opl3->voice_lock in snd_opl3_clear_patches() before freeing the
-> > > entries outside the lock.
-> > > 
-> > > Fixes: 224a033252bb ("[ALSA] opl3 - Use hwdep for patch loading")
-> > > Closes: https://sashiko.dev/#/bug/linux-1685fe73-aa88-46fa-82a5-597daef0fdf2
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Lee Jones <lee@kernel.org>
-> > > ---
-> > >  sound/drivers/opl3/opl3_lib.c   |  3 +++
-> > >  sound/drivers/opl3/opl3_seq.c   |  2 --
-> > >  sound/drivers/opl3/opl3_synth.c | 36 ++++++++++++++++++++++++++-------
-> > >  3 files changed, 32 insertions(+), 9 deletions(-)
-> > > 
-> > > diff --git a/sound/drivers/opl3/opl3_lib.c b/sound/drivers/opl3/opl3_lib.c
-> > > index ea9b258b1e4b..977d3918307a 100644
-> > > --- a/sound/drivers/opl3/opl3_lib.c
-> > > +++ b/sound/drivers/opl3/opl3_lib.c
-> > > @@ -332,6 +332,9 @@ int snd_opl3_new(struct snd_card *card,
-> > >  	opl3->hardware = hardware;
-> > >  	spin_lock_init(&opl3->reg_lock);
-> > >  	spin_lock_init(&opl3->timer_lock);
-> > > +#if IS_ENABLED(CONFIG_SND_SEQUENCER)
-> > > +	spin_lock_init(&opl3->voice_lock);
-> > > +#endif
-> > >  
-> > >  	err = snd_device_new(card, SNDRV_DEV_CODEC, opl3, &ops);
-> > >  	if (err < 0) {
-> > > diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
-> > > index 1004a7df1b8c..85fdd8736c64 100644
-> > > --- a/sound/drivers/opl3/opl3_seq.c
-> > > +++ b/sound/drivers/opl3/opl3_seq.c
-> > > @@ -213,8 +213,6 @@ static int snd_opl3_seq_probe(struct snd_seq_device *dev)
-> > >  	if (opl3 == NULL)
-> > >  		return -EINVAL;
-> > >  
-> > > -	spin_lock_init(&opl3->voice_lock);
-> > > -
-> > >  	/* Initialize the timer before an attached port can receive events. */
-> > >  	timer_setup(&opl3->tlist, snd_opl3_timer_func, 0);
-> > >  	spin_lock_init(&opl3->sys_timer_lock);
-> > > diff --git a/sound/drivers/opl3/opl3_synth.c b/sound/drivers/opl3/opl3_synth.c
-> > > index 47a2486be46d..21e9aec66d05 100644
-> > > --- a/sound/drivers/opl3/opl3_synth.c
-> > > +++ b/sound/drivers/opl3/opl3_synth.c
-> > > @@ -5,6 +5,7 @@
-> > >   *  Routines for OPL2/OPL3/OPL4 control
-> > >   */
-> > >  
-> > > +#include <linux/cleanup.h>
-> > >  #include <linux/slab.h>
-> > >  #include <linux/export.h>
-> > >  #include <linux/nospec.h>
-> > > @@ -242,13 +243,28 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
-> > >  			const unsigned char *ext,
-> > >  			const unsigned char *data)
-> > >  {
-> > > -	struct fm_patch *patch;
-> > > +	struct fm_patch *new_patch, *patch;
-> > >  	int i;
-> > >  
-> > > -	patch = snd_opl3_find_patch(opl3, prog, bank, 1);
-> > > -	if (!patch)
-> > > +	new_patch = kzalloc_obj(*new_patch);
-> > > +	if (!new_patch)
-> > >  		return -ENOMEM;
-> > >  
-> > > +	guard(spinlock_irqsave)(&opl3->voice_lock);
-> > > +
-> > > +	patch = snd_opl3_find_patch(opl3, prog, bank, 0);
-> > > +	if (patch) {
-> > > +		kfree(new_patch);
-> > > +	} else {
-> > > +		unsigned int key = (prog + bank) % OPL3_PATCH_HASH_SIZE;
-> > > +
-> > > +		new_patch->prog = prog;
-> > > +		new_patch->bank = bank;
-> > > +		new_patch->next = opl3->patch_table[key];
-> > > +		opl3->patch_table[key] = new_patch;
-> > > +		patch = new_patch;
-> > > +	}
-> > 
-> > Since this was the only caller of snd_opl3_find_patch() with
-> > create_patch=1, it's cleaner to change snd_opl3_find_patch() to only
-> > look up the entry, and drop the element creation, too.
+> With that, I don't think a revert here is the right solution.
+
+Yeah essentially I think we need to move this out of the drivers into common functionality.
+
+But saying that I absolutely don't like the approach XE is taking here.
+
+We need to push the pressure down into the core memory management and not start defragmenting allocations in the driver.
+
+Regards,
+Christian.
+
 > 
-> Wilco.  Thank you.
+> Matt
+> 
+> [1] https://patchwork.freedesktop.org/series/180217/ 
+> 
+>> Regards,
+>> Christian.
+>>
+>>>
+>>> Fixes: dd8dde5745ea ("drm/ttm/pool: Try harder for beneficial orders")
+>>> Cc: stable@vger.kernel.org # v7.3+
+>>> Cc: Matthew Brost <matthew.brost@intel.com>
+>>> Cc: Christian Koenig <christian.koenig@amd.com>
+>>> Cc: Huang Rui <ray.huang@amd.com>
+>>> Cc: Matthew Auld <matthew.auld@intel.com>
+>>> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+>>> Cc: Alex Deucher <alexander.deucher@amd.com>
+>>> Cc: dri-devel@lists.freedesktop.org
+>>> Cc: amd-gfx@lists.freedesktop.org
+>>> Signed-off-by: Rogerio Lucas <rogeriolucas@gmail.com>
+>>> ---
+>>>  drivers/gpu/drm/ttm/ttm_pool.c | 5 -----
+>>>  1 file changed, 5 deletions(-)
+>>>
+>>> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+>>> index 1bf37023..48a7d5b6 100644
+>>> --- a/drivers/gpu/drm/ttm/ttm_pool.c
+>>> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+>>> @@ -183,11 +183,6 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
+>>>         if (order && beneficial_order && order != beneficial_order)
+>>>                 gfp_flags &= ~__GFP_RECLAIM;
+>>>
+>>> -       if (beneficial_order && order == beneficial_order) {
+>>> -               gfp_flags &= ~__GFP_NORETRY;
+>>> -               gfp_flags |= __GFP_RETRY_MAYFAIL;
+>>> -       }
+>>> -
+>>>         if (!ttm_pool_uses_dma_alloc(pool)) {
+>>>                 p = alloc_pages_node(pool->nid, gfp_flags, order);
+>>>                 if (p) {
+>>> --
+>>> 2.56.1
+>>>
+>>
 
-Meanwhile I applied all patches except for this one to for-next
-branch.  Please resubmit only this patch.
-
-
-thanks,
-
-Takashi
