@@ -1,45 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733139;
-	b=22tCXLopKBxzL4LAf6n+0nEAg+sIx1laBb+i+kdcn+Ui/I1sLir0hR/84Ul0YANXeCbW
-	 5pYUN6MSjBHLVclHlqiR15ibMBgDGWzEp4sf5Lb+bxWK3NP6Eau4r0wVZj6Pn8NhpJXCe
-	 Ovs3jz3+ZuUnChzFMFGCfB9vKPVrYmEUpUCCAgp2p6H0qNVRMeiLdLMP2Z8vYfGCWMdJZ
-	 Trd5wEcr5lxoImpSOxF3daxYDyniKERYwEnDGYoccPin4A18Am/ZGYs0mp4+0qn3NQ/Pd
-	 zc6hXDkdGQsj8ahvz+UP8uOL1NCY9dxMxXJsY9SBOLp6yALF1+0AUezJhASjZmOKYHw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733139;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=RZ1/2IH8e4VmPnIAOWe5e50jfHjEdGKj2Tu6ovSfFSc=;
-	b=BJewXzsm2qpomffg89z/UNX/G4CLW9XluCZD3zxPySeUJBIuYn9G4bEhxsnfvxgU/djI
-	 r9lYGqiqzSb/GbPZ4fXYJTtmAi+v9dysHliN2tFOqIx6VDGKLOSbRwn0Def41R2TjIblE
-	 WtZ5AZE9IbLZ3FgdohUcEL/7fMHYODrs5Rr/EN0CvDC67Y9m50sW4SZSOO6AjKos0/umw
-	 jc2jK57yUQyu65olZr9vmnl45p5vi2eOSdDHLW31os/p++gwvmDoZKLpXUTAfovcCsbKF
-	 7SsaeUt7dYTiec9oY9I1nkMEn9QRBpmARvtEoVeSDO6AYgCsXCQR9jxmHSfGYXjb6tg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=OC8CrYgI;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796733163;
+	b=MFz2XARHNPK2KfPG9DiG6V7LSgSXj43P70kEfaiXaAp1KxknvwanjbeDmbhvZd8pCx1Y
+	 2v7O+vywQbFQbwvKzwAtwPh3XtO4hzVWNMWzXreXp3Jzd0z40t/dNkr1wQ8tPQv48u9Q/
+	 gTm9e2QBT4Jei/cU8vOCXHraFr10olPzgIgDJAdxtsQbo5rffzTcGRhCaQ2XJSZ3Jdsa7
+	 mBPtXvacxrlkVpPIjcCIr8PYwLhNzV/P//zSOFeHFLmzpDiYq1hWmuKZKgv65jqttMVyC
+	 PbJDIb9K1SVm5tELP26y5QK9xIYkpsq1JOZZcaiaausxrvwB6Ah4dMQ7aaCDXq8P+bQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733163;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Date:MIME-Version:User-Agent:
+	 X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
+	bh=S0YOGhIm8B1u0P7mMmH6b0V4/EBNj2bQoZBviMYKSW0=;
+	b=p7TcV1/IgcAAD6WtvaKEeR2hz6I8VlOfP1a8Zgjor9gNZcHvpK2/82C4YksDOf0R7hGq
+	 DqzCht53Dd2pACV8hjmGyMTmTB+K+0rX/fPTQUgRAf9gnJdqunyiQy51U7FRB8lOQru6S
+	 8AwYyeaGEzWbLntecasS5cihl2BHBoL3nowyIXrCZG3kAkyyd10i0kxYCipMyBVPQ56US
+	 w5iqHU3TOL1VB4e9CfVnJHKjfpyalS2wfwneM+xTTjelXZiFiwpr5efneK1/c7+5gykSi
+	 CgdsjHm6qOq73aSm7grhfk1XdD9g5VLtDPxI6HCwYr/oS8XP5xA3tr/bpoQBlqWIhrQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=WOeGOcbW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
+Received: from sender5-op-o12.zoho.com (sender5-op-o12.zoho.com [165.173.182.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CC4606A336;
-	Tue,  8 Dec 2026 12:32:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10CC4606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A312606A31D;
+	Tue,  8 Dec 2026 12:32:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A312606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=OC8CrYgI
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702a1a6ad;
-	Tue, 8 Dec 2026 20:32:14 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=WOeGOcbW
+ARC-Seal: i=1; a=rsa-sha256; t=1796733138; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=QhEO2bviho9I3TmamKDFCdU60LPZgbNwv2HItB/3yQOH2fxXaSA7wd54yyITBwYbgSzeMU/uLo2SLBH9snd8fQXXFawIZqrwtu7iYpZ/vfTUK2dwkm/M67aw42Q7wTpdpAPr2e6SdluMVuvzlOWwI3Su5ocmJZ2PSd6AK9w2ogo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796733138; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=S0YOGhIm8B1u0P7mMmH6b0V4/EBNj2bQoZBviMYKSW0=; 
+	b=SYKnmWZC6za8Ac6JRu0B/MK/Kr5jIfZmWN+CSDMqFDGcZG7bdWIOyKOup088coiU7i3oJBw1NL326OY9LZdzVbthQvGs+kMk0v9WZjey7BNxQMrGo5UxlNCJEYoDQbcHs1asqeTsEs524kHYCgzuNoWPFmltlOH7YLJ68lPQmFc=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=WOeGOcbW1BXfEOuntE5mmD18uDRBIpHly96fmfRmUuEcu9mKC438QAEr3aASf8RnBQ+CJPoh3G0Cv9POLSnvomTormwUs11IWHH9+U774fLJePR8JnCTO9TMqU9l4R/qFjQmCUKxrPGcjcr6K2T6dUo+ZsEqffxBAlcqNuXqYWttyjHYbXQGn/jT6nYMVt+SAjdtXDMwZlwL6WY35O0uZaiC4Q6sKld5R0aFhjNoKa89ld9+8evt4fA2+x3GiV5b/NMNRDWiFLa8C3fCKrjkNv8BSMdHL/zAlhNb/Otq2zVsgP5jd0VFIQBw8NrIxKb94byuohL1NQuOOcmSTg0EVw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=S0YOGhIm8B1u0P7mMmH6b0V4/EBNj2bQoZBviMYKSW0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179673313510921.427406647134944;
+	Tue, 8 Dec 2026 04:32:15 -0800 (PST)
+Message-ID: <a4da758e6ede676db923e426cd8508614a751cd7.camel@rong.moe>
+Subject: Re: [PATCH 2/3] leds: multicolor: Refuse multi_intensity writes
+ while sysfs is disabled
+From: Rong Zhang <i@rong.moe>
+To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Jiri
+ Kosina <jikos@kernel.org>,  Benjamin Tissoires	 <bentiss@kernel.org>,
+ Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
+ <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, David Lee
+ <david.lee@trailofbits.com>, James Ye <jye836@gmail.com>, Armin Wolf	
+ <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
+ <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
+	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+In-Reply-To: <20261207210156.3639516-6-aambrozewicz@nvidia.com>
+References: <20260709101210.104975-1-david.lee@trailofbits.com>
+	 <20260709103011.60FE51F000E9@smtp.kernel.org>
+	 <20260723112813.GA3363113@google.com>
+	 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
+	 <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com>
+	 <9657f122c07b9a933632d2447112b9c5707a79ff.camel@rong.moe>
+	 <20261207210156.3639516-6-aambrozewicz@nvidia.com>
+Content-Type: multipart/mixed; boundary="=-f5UhV9LWrKXZm+zkhrLO"
+Date: Tue, 08 Dec 2026 20:26:31 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -48,122 +82,121 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] media: stm32: dma2d: set drvdata before
- video_register_device()
-Message-Id: <3C4009AA-18F2-4662-A137-90DAA92A2FCA@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 20:32:04 +0800
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
- linux-media@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa255a3e6c303a1kunmbeb81758164f13
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDThpLVkpPHU4fH0lOSEIdSFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=OC8CrYgILY+r+GB5BMf3HZ7T/V5KeROf4AXCmQjkdxLJkCPC6zi/LIz2GHsSot3XkQq0ppB4LqW5ukArZwPq2L6nyG34uds2E86qgszXQ+7LeHxZ5Zeh+GRmAMXfVSt0QBGz3HgjKO7Rkp3+qWKUDfqHUs/GMtdsxKPfjkGmfsw=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=RZ1/2IH8e4VmPnIAOWe5e50jfHjEdGKj2Tu6ovSfFSc=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+User-Agent: Evolution 3.62.2-1 
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.721.71
+X-ZohoMailClient: External
 
-dma2d_probe() registers the video device before it stores the driver
-data and before it sets dev->vfd: video_register_device() is at
-drivers/media/platform/st/stm32/dma2d/dma2d.c:666, video_set_drvdata()
-at :672 and dev->vfd =3D vfd at :673 (master 292ac9b693fa).
+--=-f5UhV9LWrKXZm+zkhrLO
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Once video_register_device() has returned, /dev/video0 can be opened and
-dma2d_open() runs with video_drvdata(file) still NULL (dma2d.c:279).  It
-then evaluates &dev->mutex for mutex_lock_interruptible() (:293).  The
-lock is the dev->mutex that the probe initialised earlier (dma2d.c:609),
-but the open never reaches it: with dev =3D=3D NULL the address is
-offsetof(struct dma2d_dev, mutex) past NULL.
+Hi Adrian,
 
-Trace from a v7.3 KASAN test kernel with an unmodified stm32_dma2d
-module.  The open() came from a second CPU while the probe thread was
-held for 3 s right after __video_register_device() by a kretprobe test
-module:
+On Mon, 2026-12-07 at 22:01 +0100, Adrian Ambrozewicz wrote:
+> Hi Rong,
+>=20
+> On Tue, Dec 08, 2026 at 12:21:35AM +0800, Rong Zhang wrote:
+> > I am actually planing to submit a series to align the behavior between
+> > multi_intensity and brightness. Since it will anyway conflict with
+> > yours, could you kindly integrate my patches into your series?
+>=20
+> Thanks for sending it [1]. Both series change multi_intensity_store(),
+> so one has to go on top of the other.
 
- BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
- Read of size 8 at addr 0000000000000120 by task cat/89
- CPU: 1 UID: 0 PID: 89 Comm: cat Tainted: G           O        7.3.0 #1 =
-PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  __mutex_lock+0x109/0x1500
-  dma2d_open+0x23f/0x380 [stm32_dma2d]
-  v4l2_open+0x11a/0x250
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_file_open+0x17c/0x2a0
-  do_sys_openat2+0xbe/0x160
-  __x64_sys_openat+0xd0/0x140
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000120
- Oops: 0000 [#1] SMP KASAN NOPTI
+Sashiko found some flaws [2] in my series' PATCH 3. I've had some ideas
+on improving the LED trigger core to address them, but they aren't likely
+to get into this cycle anyway. I don't want to postpone your series, as
+the cycle is about to close.
 
-0x120 is 0xc8 past NULL, the offset of the mutex in struct dma2d_dev,
-plus 0x58, the offset of the mutex's magic field that __mutex_lock()
-checks first.  On a kernel without these debug options the same open()
-still dereferences the NULL-derived lock address in
-mutex_lock_interruptible() and the opening task is killed by an Oops.
+Could you please arrange them like:
 
-Store the driver data before the video device is registered, so that an
-open() always finds a set up dma2d_dev.  dev->vfd moves with it; it is
-only read by dma2d_remove(), which the driver core calls only after a
-successful probe, so the failure path of video_register_device() needs
-no change.
+   My PATCH 1-2
+   Your PATCH 1-3
+   My PATCH 3 with only `guard(mutex) led_update_brightness()' and no Fixes=
+:
+   tag, see the attachment
 
-Fixes: 002e8f0d5927 ("media: stm32-dma2d: STM32 DMA2D driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/media/platform/st/stm32/dma2d/dma2d.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+I really want the led_update_brightness() behavior to enter this cycle so
+that in the next cycle I can continue on improving multicolor LED drivers
+(especially pdx86 ones) to get rid of subled_info[].intensity
+manipulation.
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-stm32_dma2d module built from an unmodified v7.3 source: an open() of
-/dev/video0 from a second CPU while the probe thread was held for 3 s
-right after __video_register_device() by a kretprobe test module
-produced the report above in 3/3 runs.  With this patch applied the same
-test gave no KASAN report or Oops in 1/1 run, and the device registered
-normally once the probe continued.  The module builds with this patch
-and checkpatch --strict is clean.  The probe order is the same on master
-292ac9b693fa, where the patch applies.
+>=20
+> Our three patches are Cc stable, and our 2/3 backports to 6.12 and 6.18
+> with no change to its lines. Rebased onto your series, it would also
+> depend on your 2/3 there, and your 3/3 cannot stand in for it in those
+> trees: it calls led_trigger_remove_hw_control() and
+> led_trigger_is_hw_controlled(), which they do not have.
 
-A reproducer is available privately on request.
+Since both calls have to be stripped away, there should be no blocker I
+guess? You can add Cc: stable to my PATCH 1-2 so that they are backported
+as needed.
 
-diff --git a/drivers/media/platform/st/stm32/dma2d/dma2d.c =
-b/drivers/media/platform/st/stm32/dma2d/dma2d.c
-index a3ad19256859..e5d562d45a31 100644
---- a/drivers/media/platform/st/stm32/dma2d/dma2d.c
-+++ b/drivers/media/platform/st/stm32/dma2d/dma2d.c
-@@ -663,14 +663,15 @@ static int dma2d_probe(struct platform_device =
-*pdev)
- 		goto rel_vdev;
- 	}
-=20
-+	video_set_drvdata(vfd, dev);
-+	dev->vfd =3D vfd;
-+
- 	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
- 	if (ret) {
- 		v4l2_err(&dev->v4l2_dev, "Failed to register video =
-device\n");
- 		goto free_m2m;
- 	}
-=20
--	video_set_drvdata(vfd, dev);
--	dev->vfd =3D vfd;
- 	v4l2_info(&dev->v4l2_dev, "device registered as /dev/video%d\n",
- 		  vfd->num);
- 	return 0;
+>=20
+> So I would rather keep this series to the three fixes and suggest that
+> yours goes on top of it. Rebased, your 2/3 would turn our check into a
+> plain "return -EBUSY;", and your 3/3 would drop its own copy of it.
+> Lee, Pavel, if you prefer another order, please let us know.
+>=20
+> [1] https://lore.kernel.org/r/20261208-mcled-brightness-get-v1-0-d21cdff4=
+8269@rong.moe
 
+[2] https://sashiko.dev/#/patchset/20261208-mcled-brightness-get-v1-0-d21cd=
+ff48269@rong.moe?part=3D3
+
+>=20
+> Adrian
+
+I think I forgot to do so: For this patch, taking the advantage of
+guard():
+
+Reviewed-by: Rong Zhang <i@rong.moe>
+
+Thanks,
+Rong
+
+--=-f5UhV9LWrKXZm+zkhrLO
+Content-Disposition: attachment;
+	filename*0=0003-leds-multicolor-update-brightness-when-reading-multi_int;
+	filename*1=ensity.patch
+Content-Type: text/x-patch;
+	name*0=0003-leds-multicolor-update-brightness-when-reading-multi_intensi;
+	name*1=ty.patch; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+RnJvbSAtIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBSb25nIFpoYW5nIDxpQHJvbmcu
+bW9lPgpEYXRlOiBUdWUsIDA4IERlYyAyMDI2IDE5OjM5OjIyICswODAwClN1YmplY3Q6IFtQQVRD
+SCB2MiAzLzNdIGxlZHM6IG11bHRpY29sb3I6IFVwZGF0ZSBicmlnaHRuZXNzIHdoZW4gcmVhZGlu
+ZyBtdWx0aV9pbnRlbnNpdHkKTUlNRS1WZXJzaW9uOiAxLjAKQ29udGVudC1UeXBlOiB0ZXh0L3Bs
+YWluOyBjaGFyc2V0PSJ1dGYtOCIKQ29udGVudC1UcmFuc2Zlci1FbmNvZGluZzogN2JpdApNZXNz
+YWdlLUlkOiA8MjAyNjEyMDgtbWNsZWQtYnJpZ2h0bmVzcy1nZXQtdjItMy05OGFlMTc5YWIwYzhA
+cm9uZy5tb2U+CgpSZWFkaW5nIG11bHRpX2ludGVuc2l0eSBkb2VzIG5vdCBjYWxsIGxlZF91cGRh
+dGVfYnJpZ2h0bmVzcygpLCBjYXVzaW5nCmEgbG90IG9mIGRyaXZlcnMgdG8gaGF2ZSB0byBkaXJl
+Y3RseSBtYW5pcHVsYXRlIHN1YmxlZF9pbmZvW10uaW50ZW5zaXR5Cm9uIGV2ZW50IHdpdGhvdXQg
+YW55IHByb3BlciBzZXJpYWxpemF0aW9uLCByYXRoZXIgdGhhbiBjYWNoaW5nIHRoZSBldmVudAph
+bmQgZGVmZXJyaW5nIHRoZSB1cGRhdGUgdG8gdGhlIGJyaWdodG5lc3NfZ2V0KCkgY2FsbGJhY2sg
+KG9yIHF1ZXJ5aW5nCnRoZSBoYXJkd2FyZSBpbiB0aGUgc2FpZCBjYWxsYmFjaykuCgpOb3RlIHRo
+YXQgd3JpdGluZyB0byB0aGUgYXR0cmlidXRlIGdvZXMgdGhyb3VnaCBsZWRfc2V0X2JyaWdodG5l
+c3MoKSwgc28KdGhlIGRpdmVyZ2VuY2UgYmV0d2VlbiB0aGUgc2hvdyBhbmQgc3RvcmUgY2FsbGJh
+Y2tzIGlzIHF1aXRlIGNvbmZ1c2luZwphbmQgaW5jb252ZW5pZW50LgoKQnkgY2FsbGluZyBsZWRf
+dXBkYXRlX2JyaWdodG5lc3MoKSBvbiByZWFkLCBkcml2ZXJzIGNhbiBzdG9wCm1hbmlwdWxhdGlu
+ZyBzdWJsZWRfaW5mb1tdLmludGVuc2l0eSBhbmQgZ2V0IHJpZCBvZiByYWNlIGNvbmRpdGlvbnMu
+CgpTaWduZWQtb2ZmLWJ5OiBSb25nIFpoYW5nIDxpQHJvbmcubW9lPgotLS0KVGhpcyBzZXJpZXMg
+aGFzbid0IGNvbnZlcnQgYW55IGRyaXZlciB5ZXQuIEkgcGxhbiB0byBzdWJtaXQgYSBmb2xsb3ct
+dXAKc2VyaWVzIHRvIGdldCByaWQgb2YgZXhpc3Rpbmcgc3VibGVkX2luZm9bXS5pbnRlbnNpdHkg
+bWFuaXB1bGF0aW9ucy4KLS0tCiBkcml2ZXJzL2xlZHMvbGVkLWNsYXNzLW11bHRpY29sb3IuYyB8
+IDQgKysrKwogMSBmaWxlIGNoYW5nZWQsIDQgaW5zZXJ0aW9ucygrKQoKZGlmZiAtLWdpdCBhL2Ry
+aXZlcnMvbGVkcy9sZWQtY2xhc3MtbXVsdGljb2xvci5jIGIvZHJpdmVycy9sZWRzL2xlZC1jbGFz
+cy1tdWx0aWNvbG9yLmMKaW5kZXggNTczMTlmNjNjN2ZkLi42NTk4ZTRiZmMyMTAgMTAwNjQ0Ci0t
+LSBhL2RyaXZlcnMvbGVkcy9sZWQtY2xhc3MtbXVsdGljb2xvci5jCisrKyBiL2RyaXZlcnMvbGVk
+cy9sZWQtY2xhc3MtbXVsdGljb2xvci5jCkBAIC0xMTMsNiArMTEzLDEwIEBAIHN0YXRpYyBzc2l6
+ZV90IG11bHRpX2ludGVuc2l0eV9zaG93KHN0cnVjdCBkZXZpY2UgKmRldiwKIAlpbnQgbGVuID0g
+MDsKIAlpbnQgaTsKIAorCWd1YXJkKG11dGV4KSgmbGVkX2NkZXYtPmxlZF9hY2Nlc3MpOworCisJ
+bGVkX3VwZGF0ZV9icmlnaHRuZXNzKGxlZF9jZGV2KTsKKwogCWZvciAoaSA9IDA7IGkgPCBtY2xl
+ZF9jZGV2LT5udW1fY29sb3JzOyBpKyspCiAJCWxlbiArPSBzeXNmc19lbWl0X2F0KGJ1ZiwgbGVu
+LCAiJXUgIiwgbWNsZWRfY2Rldi0+c3VibGVkX2luZm9baV0uaW50ZW5zaXR5KTsKIAoKLS0gCjIu
+NTUuMAo=
+
+--=-f5UhV9LWrKXZm+zkhrLO--
