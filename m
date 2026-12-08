@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692803;
-	b=KLwIFht6ntXJg8467Kv3x4TINjhmfzE8E242Pvq/RS9U3DTQDK5cZlmYD1NPwo+DcWiv
-	 Ujkzlt+lW4LIdxwY3yxw7WgfhvzpmmdSRM0JW+fkqRnBDqNN++Kvy75MAOiGKV5CHvJBc
-	 QYK7IfEt4PCe2FIzJKzI7+aSzIm9O5KNlDWQwH4G/4YDh3eTZS7nZa5zQWBCMo1H8vI8M
-	 Ds/UlVb38NPG/8EYTer+I5t0c98AmoEltucDfY13DRZrFJNZg8GSIiN2023wXrcJz3DDH
-	 VL5dsmMkOaXANP5BImqt3NGQ6gD4j6Fgf2mpxZI3DRJyfE6cIZGj7oEpFPpNqWitQuQ==
+	t=1796692806;
+	b=dk/t7T9Nh1Gi1KZSnXhQ6A7TTLJz3bJg14FuRUjORXPKqbJJGKiYF18NyElYNgvIWNUZ
+	 bKoV9NuRuttWeOhlhMh3zaMAZS9F+2v6Lyo/5aDibcnb88CW8oMlX0aES5lFKXwCM4VIH
+	 mEkz7V6HEsScwjS3YsMoFILK+qvNWAJaMW5sB6CnE+keulM+xuHQtBd4ZGhG2hlrKzb6R
+	 sHR8MqJ+DAcbg+gL34FLA/sPBUwuLpydtFcxpPYos21m8lZp9O4JPx+lzO+OOCjiwZKqQ
+	 sS8iWE5IajJa38xxskG63/b/BK4YE3rt9mLorEzjeazgMUUHjXwClUcYI8JbGm7xjQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692806;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=uR5fuNGALn+c8kqYFuHK4KTsFRhy8s8zexJ/Kohx6Q8=;
-	b=MFhuyQncHjOxS5Pc2nwB/I3RikWrl12pOLULs1g/1NkWTiDd4cbktSr0dxoxSxUf+BMf
-	 4cVXXdAuHs8HSgzwKUezInfKDeeuIcrvg+gFGNRx35+loBzB1IkFHTHViKxXwOYVWQabJ
-	 zZiKcuJaEupbD4tKoS5RlCwJ4OVTlRYbj9z0k6JfD2IfKipQhBwlum3U1Qc3A3dNyDmlr
-	 Y/z8f+haCfAztbjTYawNJV7DXmd27fcPBO1B/ESllMmvF8n0x4KppSvn48RyUReIZsxGz
-	 mTaVNtFrin1H0oFq2ZUTpqFzVaFKw9oPQn3pCzWHAtRP/T0dhABEm9NljeeXqXofLzA==
+	bh=o6aYXWfmCpj4093h8VhRQ8jllWlsHvwfxcLkxl5Dj4I=;
+	b=jQl0ZSnzxYHwWju57MU7DjX9oosFcCkjSoY0FjHxoTRly8QW5oj1rlB/Wo78RV0rg5ww
+	 80psoSu1iUw3V8OPBHAojPkujPHkqi0a86e2EnsRf+xEO2aEfSEXvWBLuXzExKAwmCzTT
+	 9S0Gr8KYIXoe0MD2DaxGs1+Vy0jZpfW0OTM0wcO2mTkP2AUQZ8kprhnhcJUeP55mxQJkk
+	 6636IzAPv5rBL5TRgkHPzc63mYogVKcEiMO6IW8cYBR4SYrAETGpWFJVaT40qA4X5uSI7
+	 PEESuSJBc3w76I14j2HmZ2xsj28hmX2wOM9x20Mrh3dLsjdrZ9fDdF2w928XDFmVhLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=03Zk9ENq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qWinJPTO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1191606A338
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:20:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE7A7606A685
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=03Zk9ENq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE6701F0092B;
-	Tue,  8 Dec 2026 01:20:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qWinJPTO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37E371F0092B;
+	Tue,  8 Dec 2026 01:20:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796692803;
-	bh=uR5fuNGALn+c8kqYFuHK4KTsFRhy8s8zexJ/Kohx6Q8=;
+	s=korg; t=1796692806;
+	bh=o6aYXWfmCpj4093h8VhRQ8jllWlsHvwfxcLkxl5Dj4I=;
 	h=Subject:To:Cc:From:Date;
-	b=03Zk9ENq2OcA/kOOgEvWQ3ZY/mFt7oB2jdo0c2IWOK6BBZf/nABpwLwRizy7P6q/L
-	 LhFumSveaQutYBaFHOmjQZ0lNScLm73qS5s5qPQnIyYyGkaVA3gvxaaZrz+htudJis
-	 90vFbifrLq05xCMi1vbqBBLntCKMMX6gwtums6QE=
-Subject: FAILED: patch "[PATCH] net: don't leak pidfds through a short SO_PEERPIDFD optlen" failed to apply to 7.3-stable tree
+	b=qWinJPTO7pBa1g7jx6/MKHg7R046z53bwnxrqzykC0FEnwGrOQjvO3y6sLM0EJm+U
+	 F4Ogob//wMEfyNm2IgXkYDBB9HdFk7fPQSaWetcy7HOFCPcRyCnExz1QL90jqTe6SR
+	 lvtlvWdd8stmzGXQhe5brkziXMazYNGieAjKwK1o=
+Subject: FAILED: patch "[PATCH] net: don't leak pidfds through a short SO_PEERPIDFD optlen" failed to apply to 6.18-stable tree
 To: brauner@kernel.org,alex@amutable.com,kuba@kernel.org,kuniyu@google.com,sashiko-bot@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 10:20:00 +0900
-Message-ID: <2026120800-undrafted-evolution-89b4@gregkh>
+Date: Tue, 08 Dec 2026 10:20:01 +0900
+Message-ID: <2026120801-ignore-juncture-02a4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x fa827805a62967723f5a962da1849c627f8ad509
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120800-undrafted-evolution-89b4@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120801-ignore-juncture-02a4@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
