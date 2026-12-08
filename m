@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796773508;
-	b=XVqTGIRddPsgSoVahZSMNuWSdTUbaMeRzhlG4RErSn5satZQ18fNN+H0JhjCAvsnWP20
-	 GzmypgJPrVCUQ2T2tsSaaSSuaHCTpm/Ar9EJJfjoA1GeUNYYMqcLiNbKIPRclGXp8PMpB
-	 gwWcURR7XhWtvs+TDLbj6SBgNUKK3WTKIL8SspyP5pc/bCmJNe/ahI67v6q/hDQhTmx8k
-	 7q+r/+0eDtZEUqL9dza+reowK0WwTOv3I/5dEGn4Q/20HLcmgFblq1dRCYM3ah93cOHvW
-	 eMIW9WI0aSssWk3UBp67Pbe6B9LjLLCwel3btHjuzlu2F332vfc9AZNu6aCVdZ85Wnw==
+	t=1796773511;
+	b=VXq2+0TKXt+UO46pVgLjWG5YeDIYC6YLKkoGhIN4NRv8ZHvYy9U8Wy5b2vRbVbjlpnpI
+	 94NVKlLLndyAAA+ckSKyfkYknINVSRFNZACvp8/qFRwAZ03T52wFWijEztuheONiddGlI
+	 bJP+PLoIWTiMgTge1Yd6cucqss8Du56qpZWOjFAJ4jfgoN2jZrYceNATY2R8LcXb4Rr/d
+	 3+cq44X6BgHA38sCYk87+Nhhq/EC9ThOjpscF0MMIyv0rr5RYp1zoqra2y0T/uydN1sTh
+	 bNd7bQ0L3CEwHpVobefIW3HvG6iN10r3MxUf4pc3cN/KhKixjd0cfMq98ZFeK1jgArw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796773508;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=+Vzs6J4LOdIH/HA1Nm93mu6/Njn7xQjlUdyEOzISt10=;
-	b=LCpCsPmxXBT27ZDuStxlSWnPpeAIB0x9sZZek+VZ5/aYBlWLhlJPkp9ZiwGbTGkcK/zk
-	 XL24ygB1Z7TYK60RmLGKoPXpyfX1ASDMs/2tsF85GK/2SZ/PLnnJeQbNwWQm7rpLsLbiD
-	 0p0i4Jj1qnTdN5DsZSmXeuz8cD3bli0IWTCDq/MWEafGLGUeuC4V9h33AFhEYRPKtMDlX
-	 HGwa/LK0Ir2/Plf1IzMDjALVy7LQJzl9iJrYCy/LRt28TMoEB97W2NowRQgvyDZbgKLEL
-	 YSH6to8lCi2qQ9dK0pKZ6wdOQXOprONv1qEKjUGE/GeAkqT+8WKURdZWH5BBF5PRIxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773511;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=wKmsNhj8k+xXK/aa4Dlhc9izm1uQH9ZOaF/WWymAa3Q=;
+	b=xXZ7IkyrI69Vq2ATJuNJHlqXGONM8XCGPmWwUUFAfEUea5yoNSFfDIDEEiZwpoDTNwDk
+	 k1zWbUJGMECzpewVJrSsUAN0C25EHymBTCkFkOQkNWuJ8Cs/xYaXNJTWgsnbE29RQMZ7J
+	 rAKY5eie3sa/Su6uTdPZBq1Yj4YUGqE5hAkZN8vPds20PEdo7J+GEjetuUwPUnmCNgMG2
+	 MqJRUskGdz6ttuHtU4AgkOwMyWyu4B9vP7CGw1IhN1dMe32mPmgrY0n3YQHxwwubRmxui
+	 7qqk4sjerS+lnLISn4hXtvyERIuwCm+7gv2LFsRPOD+8MifZDO6jDYglZ8Xkil6b9uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=tLRsT0gY;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Xrua4Dsp;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38169606A339;
-	Tue,  8 Dec 2026 23:45:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38169606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F67606A330
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 23:45:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2F67606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=tLRsT0gY
-Received: from [IPV6:2a02:830a:f787:8f00:5035:7c75:a0f5:29c5] (unknown [IPv6:2a02:830a:f787:8f00:5035:7c75:a0f5:29c5])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id BC00653402A1;
-	Wed, 09 Dec 2026 00:45:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1796773504;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=+Vzs6J4LOdIH/HA1Nm93mu6/Njn7xQjlUdyEOzISt10=;
-	b=tLRsT0gYcyuYAcOpnc5+LCHhW22/KV8byYoZKlKQ7SJFdMCVFrDY30CV+GRPHKixOQ/sNQ
-	A/UPDN154vIrm91LWbksN+IOOiZyBeOwNdA1nQj+dDWwIq7W4MOJCSdoF/0zv0Gfr2DIfJ
-	0p7GOUV9UkdpzDYISDqCp7KI6lqAbN4=
-Message-ID: <9bac467f-d3d4-4c02-8c8b-b307237f1529@ixit.cz>
-Date: Wed, 9 Dec 2026 00:45:04 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Xrua4Dsp
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33713e5e6daso613245eec.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 15:45:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796773510; x=1797378310; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wKmsNhj8k+xXK/aa4Dlhc9izm1uQH9ZOaF/WWymAa3Q=;
+        b=Xrua4DspCwD7T2bwvmNw0e9vbuF28Tv1GlLYQJtTuMIEePQmgm5Y1o+5NTL5m6FRys
+         7tILPhnlvsfyesvYHZsSdG08pgsaMpYomxgUr92YPK8CBfvBDRKBWGfePMYHKAguhVob
+         U+cZRQsJoMf/3TPQvAdu35oQQKFdUwsQ2DFbq8cNmtmiSiHf75N8CbTFNjimpDMjkoYW
+         Euw6VO5su4Ag9BTIEKQqb4Qy8rr+MTYwwb9gcI/MXV62elQbqgr7szy2xxzb7A5cJh1p
+         LCnUBYL43hw+pLk8LBozR2ljlsqnXfFB+W6jXC/nD+PFVFDVgToiX5zpd6l1HSz0+SfQ
+         EwuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796773510; x=1797378310;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wKmsNhj8k+xXK/aa4Dlhc9izm1uQH9ZOaF/WWymAa3Q=;
+        b=zDXycxp158mdo36PSTelMQScyO7fpaeEwUHnE0FznIAyu/ciYBS5PzM0/iqOqNuQlc
+         tFvfrN+1MLY5I5Xtfgu1jktHv/lWxDuEOPgZujhxIEV1dOXffwRepObZkLOKKet1QZk5
+         c0hwbMcnd5Gx+iWDWpADxwMNwN1O1RKYLUJPdPI49osqt1eOZmX9vNs7+So/Zpx+T8SY
+         cf/tyNFMRJIhqQWsr4CmEvggdMgGiHYDxcMWPvknW7DcGtEX4ggzmfhhViN4UmZDn+hY
+         jyEanezOab158dJg+uXMN7ICz4vDw2X8LSNopxTZ6kyYpjS6JPvyaEc5/B+pRdsDkOfR
+         NohQ==
+X-Forwarded-Encrypted: i=1; AL+hErFU5BiC2p8XsWorhPUOt4VAUnHdGObYW45a4kbWy/qd0XehKUbnnezY+dy9TfvVxexsXThI/a8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEnnTo4tRsdvH0/x6y47K19lSEBQBoVI3nHRHVLE6yq8uDJJAqO
+	Xhkfcfhbotb/TLAuo8uIx8Myo6MRJTRQ9nI0C0SfqFx9qdbXI8p3sv2tcuGdqnFeopewz92a2tp
+	QzA==
+X-Received: from dybmh6.prod.google.com ([2002:a05:7301:f06:b0:386:e30f:2e14])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:488a:b0:386:de41:be4e
+ with SMTP id 5a478bee46e88-389bc61e879mr855484eec.27.1796773509647; Tue, 08
+ Dec 2026 15:45:09 -0800 (PST)
+Date: Tue,  8 Dec 2026 23:45:08 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,114 +75,105 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/5] power: supply: core: report simple-battery
- temperatures in 0.1 deg C
-To: Linus Walleij <linusw@kernel.org>
-Cc: Sebastian Reichel <sre@kernel.org>,
- Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
- Dimitri Fedrau <dima.fedrau@gmail.com>,
- Thomas Antoine <t.antoine@uclouvain.be>,
- Matti Vaittinen <mazziesaccount@gmail.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- linux-pm@vger.kernel.org, stable@vger.kernel.org, phone-devel@vger.kernel.org
-References: <20261208-max1720x-fixes-v1-0-8fd6760bc8dd@ixit.cz>
- <20261208-max1720x-fixes-v1-1-8fd6760bc8dd@ixit.cz>
- <CAD++jLm-QVcpKDnXaf0d9CeJ+k0S+S0yN4vKUtnaR07RHREFgA@mail.gmail.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
- 9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
- lZxQaOl+1bY/7ttd7DapLh9rmBXJ2lKiMEaIpUwb/Nw0d7Enp4Jy2TpkhPywIpUn8CoJCv3/
- 61qbvI9y5utB/UhfMAUXsaAgwEJyGPAqHlC0YZjaTwOu+YQUE3AFzhCbksq95CwDz4U4gdls
- dmv9tkATfu2OmzERZQ6vJTehK0Pu4l5KmCAzYg42I9Dy4E6b17x6NncKbcByQFOXMtG0qVUk
- F1yeeOQUHwu+8t3ZDMBUhCkRL/juuoqLmyDWKMc0hKNNeZ9BNXgB8fXkRLWEUfgDXsFyEkKp
- NxUy5bDRlivf6XfExnikk5kj9l2gGlNQwqROti/46bfbmlmc/a2GM4k8ZyalHNEAdwtXYSpP
- 8JJmlbQ7hNTLkc3HQLRsIocN5th/ur7pPMz1Beyp0gbE9GcOceqmdZQB80vJ01XDyCAihf6l
- AMnzwpXZsjqIqH9r7T7tM6tVEVbPSwPt4eZYXSoJijEBC/43TBbmxDX+5+3txRaSCRQrG9dY
- k3mMGM3xJLCps2KnaqMcgUnvb1KdTgEFUZQaItw7HyRd6RppewARAQABzSBEYXZpZCBIZWlk
- ZWxiZXJnIDxkYXZpZEBpeGl0LmN6PsLBlAQTAQgAPgIbAwULCQgHAgYVCgkICwIEFgIDAQIe
- AQIXgBYhBNd6Cc/u3Cu9U6cEdGACP8TTSSByBQJl+KksBQkPDaAOAAoJEGACP8TTSSBy6IAQ
- AMqFqVi9LLxCEcUWBn82ssQGiVSDniKpFE/tp7lMXflwhjD5xoftoWOmMYkiWE86t5x5Fsp7
- afALx7SEDz599F1K1bLnaga+budu55JEAYGudD2WwpLJ0kPzRhqBwGFIx8k6F+goZJzxPDsf
- loAtXQE62UvEKa4KRRcZmF0GGoRsgA7vE7OnV8LMeocdD3eb2CuXLzauHAfdvqF50IfPH/sE
- jbzROiAZU+WgrwU946aOzrN8jVU+Cy8XAccGAZxsmPBfhTY5f2VN1IqvfaRdkKKlmWVJWGw+
- ycFpAEJKFRdfcc5PSjUJcALn5C+hxzL2hBpIZJdfdfStn+DWHXNgBeRDiZj1x6vvyaC43RAb
- VXvRzOQfG4EaMVMIOvBjBA/FtIpb1gtXA42ewhvPnd5RVCqD9YYUxsVpJ9d+XsAy7uib3BsV
- W2idAEsPtoqhVhq8bCUs/G4sC2DdyGZK8MRFDJqciJSUbqA+5z1ZCuE8UOPDpZKiW6H/OuOM
- zDcjh0lOzr4p+/1TSg1PbUh7fQ+nbMuiT044sC1lLtJK0+Zyn0GwhR82oNM4fldNsaHRW42w
- QGD35+eNo5Pvb3We5XRMlBdhFnj7Siggp4J8/PJ6MJvRyC+RIJPGtbdMB2/RxWunFLn87e5w
- UgwR9jPMHAstuTR1yR23c4SIYoQ2fzkrRzuazsFNBF5v1x4BEADnlrbta2WL87BlEOotZUh0
- zXANMrNV15WxexsirLetfqbs0AGCaTRNj+uWlTUDJRXOVIwzmF76Us3I2796+Od2ocNpLheZ
- 7EIkq8budtLVd1c06qJ+GMraz51zfgSIazVInNMPk9T6fz0lembji5yEcNPNNBA4sHiFmXfo
- IhepHFOBApjS0CiOPqowYxSTPe/DLcJ/LDwWpTi37doKPhBwlHev1BwVCbrLEIFjY0MLM0aT
- jiBBlyLJaTqvE48gblonu2SGaNmGtkC3VoQUQFcVYDXtlL9CVbNo7BAt5gwPcNqEqkUL60Jh
- FtvVSKyQh6gn7HHsyMtgltjZ3NKjv8S3yQd7zxvCn79tCKwoeNevsvoMq/bzlKxc9QiKaRPO
- aDj3FtW7R/3XoKJBY8Hckyug6uc2qYWRpnuXc0as6S0wfek6gauExUttBKrtSbPPHiuTeNHt
- NsT4+dyvaJtQKPBTbPHkXpTO8e1+YAg7kPj3aKFToE/dakIh8iqUHLNxywDAamRVn8Ha67WO
- AEAA3iklJ49QQk2ZyS1RJ2Ul28ePFDZ3QSr9LoJiOBZv9XkbhXS164iRB7rBZk6ZRVgCz3V6
- hhhjkipYvpJ/fpjXNsVL8jvel1mYNf0a46T4QQDQx4KQj0zXJbC2fFikAtu1AULktF4iEXEI
- rSjFoqhd4euZ+QARAQABwsF8BBgBCAAmAhsMFiEE13oJz+7cK71TpwR0YAI/xNNJIHIFAmX4
- qVAFCQ8NoDIACgkQYAI/xNNJIHKN4A/+Ine2Ii7JiuGITjJkcV6pgKlfwYdEs4eFD1pTRb/K
- 5dprUz3QSLP41u9OJQ23HnESMvn31UENk9ffebNoW7WxZ/8cTQY0JY/cgTTrlNXtyAlGbR3/
- 3Q/VBJptf04Er7I6TaKAmqWzdVeKTw33LljpkHp02vrbOdylb4JQG/SginLV9purGAFptYRO
- 8JNa2J4FAQtQTrfOUjulOWMxy7XRkqK3QqLcPW79/CFn7q1yxamPkpoXUJq9/fVjlhk7P+da
- NYQpe4WQQnktBY29SkFnvfIAwqIVU8ix5Oz8rghuCcAdR7lEJ7hCX9bR0EE05FOXdZy5FWL9
- GHvFa/Opkq3DPmFl/0nt4HJqq1Nwrr+WR6d0414oo1n2hPEllge/6iD3ZYwptTvOFKEw/v0A
- yqOoYSiKX9F7Ko7QO+VnYeVDsDDevKic2T/4GDpcSVd9ipiKxCQvUAzKUH7RUpqDTa+rYurm
- zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
- fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
- ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-In-Reply-To: <CAD++jLm-QVcpKDnXaf0d9CeJ+k0S+S0yN4vKUtnaR07RHREFgA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208234508.1912433-1-elkin@google.com>
+Subject: [PATCH] platform/x86/amd/pmf: clear TEE pointers on init unwind and deinit
+From: Elkin Cruz <elkin@google.com>
+To: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>, Hans de Goede <hansg@kernel.org>, 
+	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org, llvm@lists.linux.dev, 
+	irogers@google.com, linux-kernel@vger.kernel.org, 
+	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+Commit 93103d56650d ("platform/x86/amd: pmf: Prevent
+amd_pmf_tee_deinit() from running twice") cleared dev->tee_ctx on
+tee_client_open_context() failure and in amd_pmf_tee_deinit(), but left
+the remaining unwind labels and shared-memory pointers uncleared:
 
+1. In amd_pmf_tee_init(), if amd_pmf_ta_open_session(),
+   tee_shm_alloc_kernel_buf(), or tee_shm_get_va() fails, the out_shm,
+   out_sess, and out_ctx paths leave dev->tee_ctx, dev->fw_shm_pool,
+   and dev->shbuf holding freed handles or ERR_PTR() values. During
+   hibernation restore, amd_pmf_restore_handler() ignores the return
+   value of amd_pmf_reinit_ta(), so a failed re-init leaves stale
+   pointers in struct amd_pmf_dev that later callers (such as
+   amd_pmf_tee_deinit() on freeze/remove or amd_pmf_invoke_cmd_enact())
+   double-free or dereference.
+2. In amd_pmf_tee_deinit(), freeing dev->fw_shm_pool without clearing
+   dev->shbuf and dev->fw_shm_pool leaves a dangling virtual address in
+   dev->shbuf; userspace IOCTL_AMD_PMF_POPULATE_DATA calls into
+   amd_pmf_populate_data(), which only checks if (!pdev->shbuf) before
+   dereferencing it.
 
-On 09/12/2026 00:38, Linus Walleij wrote:
-> On Tue, Dec 8, 2026 at 5:35 PM David Heidelberg via B4 Relay
-> <devnull+david.ixit.cz@kernel.org> wrote:
-> 
->> From: David Heidelberg <david@ixit.cz>
->>
->> struct power_supply_battery_info stores the temperature limits parsed
->> from simple-battery ("alert-celsius", "ambient-celsius" and
->> "operating-range-celsius") in degrees Celsius.
->> The power supply class ABI, however, defines all POWER_SUPPLY_PROP_TEMP*
->> properties in tenths of a degree Celsius.
->>
->> The core serves these properties directly from the battery info when a
->> driver does not implement them itself (e.g. max1720x for TEMP_MAX or
->> TEMP_ALERT_MAX). The values are passed through unconverted, so with:
->>
->>    operating-range-celsius = <0 55>;
->>
->> userspace reads temp_max = 55, i.e. 5.5 °C, instead of 550.
->>
->> Convert from 1 °C to 0.1 °C in power_supply_battery_info_get_prop() for
->> all six temperature properties. struct power_supply_battery_info keeps
->> using degrees Celsius, so drivers consuming the fields directly are
->> unaffected.
->>
->> Fixes: 27a2195efa8d ("power: supply: core: auto-exposure of simple-battery data")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: David Heidelberg <david@ixit.cz>
-> 
-> First I thought "it can't be true", but of course it is true :/
+Clear dev->fw_shm_pool, dev->shbuf, dev->session_id, and dev->tee_ctx
+across all error paths in amd_pmf_tee_init(), and clear dev->shbuf
+before tee_shm_free() along with dev->fw_shm_pool and dev->session_id
+in amd_pmf_tee_deinit().
 
-IMHO, this format is cursed. I get why it makes sense to use it, but it's tricky 
-to work with it mentally.
+Fixes: ac052d8c08f9 ("platform/x86/amd/pmf: Add PMF TEE interface")
+Cc: stable@vger.kernel.org
+Signed-off-by: Elkin Cruz <elkin@google.com>
+---
 
-I guess the only reason this got noticed is the Pixel 3, which has two fuel 
-gauges (so I could see the numbers side by side).
+I am trying out new Clang static analysis checks for kernel bug
+classes, and they flagged this code as possibly buggy. The findings
+were triaged/fixed and commit descriptions were drafted with help of AI,
+then checked against linux-next (not runtime-tested on hardware).
 
-David
+Thanks,
+Elkin
 
-> 
-> Reviewed-by: Linus Walleij <linusw@kernel.org>
-> 
-> Yours,
-> Linus Walleij
+ drivers/platform/x86/amd/pmf/tee-if.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/platform/x86/amd/pmf/tee-if.c b/drivers/platform/x86/amd/pmf/tee-if.c
+index 2ed2ea4abeb6..d14215adcdf1 100644
+--- a/drivers/platform/x86/amd/pmf/tee-if.c
++++ b/drivers/platform/x86/amd/pmf/tee-if.c
+@@ -508,6 +508,7 @@ int amd_pmf_tee_init(struct amd_pmf_dev *dev, const uuid_t *uuid)
+ 	if (IS_ERR(dev->fw_shm_pool)) {
+ 		dev_err(dev->dev, "Failed to alloc TEE shared memory\n");
+ 		ret = PTR_ERR(dev->fw_shm_pool);
++		dev->fw_shm_pool = NULL;
+ 		goto out_sess;
+ 	}
+ 
+@@ -515,6 +516,7 @@ int amd_pmf_tee_init(struct amd_pmf_dev *dev, const uuid_t *uuid)
+ 	if (IS_ERR(dev->shbuf)) {
+ 		dev_err(dev->dev, "Failed to get TEE virtual address\n");
+ 		ret = PTR_ERR(dev->shbuf);
++		dev->shbuf = NULL;
+ 		goto out_shm;
+ 	}
+ 	dev_dbg(dev->dev, "TEE init done\n");
+@@ -523,10 +525,13 @@ int amd_pmf_tee_init(struct amd_pmf_dev *dev, const uuid_t *uuid)
+ 
+ out_shm:
+ 	tee_shm_free(dev->fw_shm_pool);
++	dev->fw_shm_pool = NULL;
+ out_sess:
+ 	tee_client_close_session(dev->tee_ctx, dev->session_id);
++	dev->session_id = 0;
+ out_ctx:
+ 	tee_client_close_context(dev->tee_ctx);
++	dev->tee_ctx = NULL;
+ 
+ 	return ret;
+ }
+@@ -535,8 +540,11 @@ void amd_pmf_tee_deinit(struct amd_pmf_dev *dev)
+ {
+ 	if (!dev->tee_ctx)
+ 		return;
++	dev->shbuf = NULL;
+ 	tee_shm_free(dev->fw_shm_pool);
++	dev->fw_shm_pool = NULL;
+ 	tee_client_close_session(dev->tee_ctx, dev->session_id);
++	dev->session_id = 0;
+ 	tee_client_close_context(dev->tee_ctx);
+ 	dev->tee_ctx = NULL;
+ }
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
