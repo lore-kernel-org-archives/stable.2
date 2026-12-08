@@ -1,79 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796719331;
-	b=jMy5cXhb8ogsmNsE+yR3KuqPWcA5mE6jOeKNGPIamw+5t0PsaClbIn+g7OP1hROMWU0C
-	 5O4oMxILtJZKwFpbYUSFmlJJFjduoaPTayDezP8pDFq6i3SwWKK1v/ABSytRH9eHBiIU5
-	 yG03aN3hNQW64q8j1x+Dg4t231/bpQVb3ded6o6grZefBB9LnHVcTNm5romT0yiZ36Iio
-	 gdEOOZOzevpV3Bu6w/Trby06YeuJe5Np7k/LcHa+pgzJDd2hf6ciJ7Luuh/g+n/9P6pL/
-	 zEXd4NkxQP2Bo/M/CGxiuEypXue9Q7pmLfj24AYK7knptkRwOvTMT5ENXm7FDsxTl9w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719331;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GOEZCCPr2Ij33RN3PsXd0NyuNnipC2XdLt5AvRV+hBM=;
-	b=r6+3WIl9Yn0/k8pFcdFArU/rDCSOcO/SmoYGH/Pi3WUnJgww7ze5tOMqmEl/85MAcqki
-	 1E5ckLM8ycLEGNFzlDdf7xCROdwsHSAaevuF3XAMfOV7sXS1bflhg/72J+6IhMcy9hwZp
-	 i6foOUOrQuvgqJRSDzGQkXhzaB/+mY5IdBt+nnM43sOCYyiZvgWRAroi6jQBPocVmidt8
-	 HuiGcwXpTKNrHNAa56/aRrzQ2wphCKWVpy4PIURQZ84Xtoxdhh9ZG7XCBwMHORQZ/7ZF+
-	 QfMa5SVU7WozRDd47tMxCPRPFKdsVVZ225HIa4/4fO1E/dRLYjiykDBfvHPaW0bu1iQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K1q/k/mf";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AF0606A31D;
-	Tue,  8 Dec 2026 08:42:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1q/k/mf
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796719331;
-	b=W8RWYw5UiojZBKfWP9OsrM04/v7SP5LFmpk+Ug8vUfvy7zFGQZdQ7D9IZrb74SkglRU5
-	 SpP0cC5hbJdkr786EuT/uJTZCQsaXA8DDPxcbRLCsBlFN8Zfh33+xu9kMC5BLhE6r02e1
-	 xq+mnlAf17uJlzFz/BOvDo986sXkRtFZbI56YJobcbQreqvayxhgxrqexZ7hf9yl+4hpP
-	 /Qp/EbvRJOM7yEWgkLWrNdtAW5LWoCYgyiVF7M2+0ES/XBqY3ouedB/fttC7+M2Xqmo15
-	 5WHrll1MhWuLpJBDBohs3D8RzlklttX60gc2glul7WWabOwWsj7+1EAgZXskXeB7wIg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796719331;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GOEZCCPr2Ij33RN3PsXd0NyuNnipC2XdLt5AvRV+hBM=;
-	b=seJsTPG3yI3lGJPnimRj/NJloiF5C7o61puNnEnCQMpnCZqPWLdZINaXYFigDegnhx9R
-	 R4yW7rxee7Bf5NXxfhTWXWbgUMacmujU1W9Wgqona80Kp1PE/jS9VylrS3hBmFYe0uxMW
-	 +gdBCoYYDoeG8aBtJjl/G4FsEYx6SFDkgp0Xnv9M40YjuZ0BTxY5wL87geDDYTpJZQg/n
-	 eUQ5egkGt9n5umV9XQbxPdmYMouqStmuKszZNEv/0wRTl6NrnBYrHk/UTS6zVTl1oBCFJ
-	 xQsfr0Y5e/ws4Km3vDp1870K1jF1QsfGQ+JdY58uUn21A3RjvJB4CMEDKIAuuP1yVHg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796719372;
+	b=gi1V3WEruEe6yw+G2NanBcZM2vI/SwkZg9WV4wUJTb0OdR7yTY2YOjfYkxd3MrUn+JZT
+	 KTReC9moxnj8pgOSSwg8F2LquqqUeav5Trny+qd82eQqSdDQUphkvSfjvCqqM4JB0jMM+
+	 VHGcriJInMDFty5+ZAYJH+NWnltnlFfQ9oT/O0DepJzJqHyngnSaH701FceB6WOIju2jC
+	 eyUJQyAXBOMmdPZb2rpSkmoofVVDLWRzlbfVGhGbGRyWw/+v8xmSbP4nlr1OIpgbEjZYw
+	 3w6sV7xYaU+eV3Pc/Y6aObhTXR4p6sEMKRtvFM7Pt2nX+MlZLtzhxPdtLLPaHQRIgBQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719372;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:
+	 X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
+	bh=zaMQN8ECCSUJTsve2oNVpazIPEIGlfTYS+Js2juuu44=;
+	b=s87HtnPahHdjxSQpuFunkguyhekUJ8v3kpFHRrgHHNzj6utn15cEksweRhUbV9f7yrwh
+	 ildjUSDKkn73+nrjndYDq1lsE886/cIAp5s5ntU8NzWhpn3oZjxy3iL7GpnpgmKMvKZUA
+	 OmkP84vZvBOw715iHB6ADv7/K8Y2OWS0T0tKLL+2MoHIM2Opfe9w1rQuv5PDqEYlmDCv2
+	 z58fcdGn0r4GdsU2026/bDXrnwka6eiCCC3tC8yeYxxRhhQ6B/el38ZfvYQihjr/pOQMY
+	 GEkrVlHz4QRMJUWPsH0tAQlzFV0EG3cXVxxfrtoYOVgAh4aO1hCisyKih8RTj7gKwCg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=LFOT8dLD;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZZSTHxuU;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=LXvSEy3D;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=5h7dkG3W;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8100B1F00A04;
-	Tue,  8 Dec 2026 08:42:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796719331;
-	bh=GOEZCCPr2Ij33RN3PsXd0NyuNnipC2XdLt5AvRV+hBM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=K1q/k/mfNYcehvpoaWQrYe1y+jZTS68bsw4Gq/+9SBd9jFXJQT1+yXZIrJV4l5z/R
-	 1Rp+GBXhQQWrkQUyaff5edsjEgIPwh58n4U7ye9BvOfIIhDcJNpPJhll/eVE947F2z
-	 tlUIYQIloLp2ObkojSKe1ENpIpLQtBmzqIkxum/OMC0V+aifGbT7X/REafHqnqj0Ht
-	 juX1VXGSdVE5FCndlWUftWJxtuGDirD3zpLhqn5bie0QrBQiLwtQLWBYxbxvohRG/J
-	 sRJoCIKgQVnsCIAfIn97z5tE1IYYszpIAO226OFYAF0EezaZh6K9FO13iQceh5zTCs
-	 sZFI3AfW6SErQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0E7F851201;
-	Tue,  8 Dec 2026 08:42:10 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 16:42:06 +0800
-Subject: [PATCH] get_maintainer: avoid double-encoding UTF-8 in --json
- output
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7ADE606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:42:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7ADE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=LFOT8dLD;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZZSTHxuU;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=LXvSEy3D;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=5h7dkG3W
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id E307933A49;
+	Tue,  8 Dec 2026 08:42:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796719363; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zaMQN8ECCSUJTsve2oNVpazIPEIGlfTYS+Js2juuu44=;
+	b=LFOT8dLDpBYXdyDrsEOx0RPWxayLkv2NcZy+r+EYr2Us7K5n+X9vAs71Wlb93w/D3mA3Y1
+	4v6Q4jS4panKCz3ig957iUc1RtlQ0x+TVIYvzz3nuaPVAYcMoR8ny3LEv6TQOoLxI8Q7+S
+	e2cfGBah5Z2zxGjTr0OMFG4x2CmqFK0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796719363;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zaMQN8ECCSUJTsve2oNVpazIPEIGlfTYS+Js2juuu44=;
+	b=ZZSTHxuUai8XOH068guOGoxD8PejKy/IPex27ak3XgI5cnfEVKr9PPRZEA7aZQpJv+RkOc
+	0VhT0kvNwiXFhLDg==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=LXvSEy3D;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=5h7dkG3W
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796719362; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zaMQN8ECCSUJTsve2oNVpazIPEIGlfTYS+Js2juuu44=;
+	b=LXvSEy3DjT8BQwp9/XOg8wErq7x0LRR3gNPhBLDorkhP8uG85PUirsnagyhu25goeqAbQV
+	Ilhqvl/kudOsMKlwIUIfpLv1V5FfEfhmi72sl6o+kWoncOTgxYlJP4G69huS7MfILwr9ID
+	FC3rvzawuR18fmKqUt3sazRuU/a53GM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796719362;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zaMQN8ECCSUJTsve2oNVpazIPEIGlfTYS+Js2juuu44=;
+	b=5h7dkG3W/Jr9Y747EDyCuI19YZGuqqPbUDjrNPtPFPJLokNHXKD8OW5JsqrMbRee/49sXF
+	hT677Kx6ubKEizCQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 924CF134C6;
+	Tue,  8 Dec 2026 08:42:42 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 5sUjHALDF2vZMwAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 08:42:42 +0000
+Date: Tue, 08 Dec 2026 09:42:42 +0100
+Message-ID: <878q20p3i5.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: luob87709@gmail.com
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3] ALSA: serial-u16550: shut down buffer_timer on teardown
+In-Reply-To: <20261208044628.524-1-luob87709@gmail.com>
+References: <20261208044628.524-1-luob87709@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,101 +113,121 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-patch-get-maintainer-json-utf8-v1-1-5911b1310956@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWOQQ6DMAwEv4J8rlWIKEX9SsUhCYYElYDs0FZC/
- L0JPfgwq9WsdxBiTwKPYgemtxe/hATVpQDrdBgJfZ8YVKmaSpUtrjpahyNFnLUPMR0xTrIE3OL
- QYl2bm21VY+49QZKsTIP/ngPP7s+ymYlszNbcMFoIDetgXY7yE/Q55a/kvs5aIjEcxw9QBVAAq
- wAAAA==
-X-Change-ID: 20261208-patch-get-maintainer-json-utf8-44b5c826b7de
-To: Joe Perches <joe@perches.com>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Sasha Levin <sashal@kernel.org>, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796719329; l=2927;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=cD+UwdMNKiddt0uY+qeHZx2OSyY+O3N5fSodD9Vj/9g=;
- b=PpEaAyPEjv+EaCOi/+3NNOL7cMRyE66GmLHu1Z412VzaAGklDH/bA2ZiHgAUZUJJGK3zh5IZp
- az352/2Is9hAQRGVFu+zstBYGi/frhHnXwWxM23UjJmvslY6xW1L1Tj
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
-Reply-To: pavee.zheng@gmail.com
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Rspamd-Queue-Id: E307933A49
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FREEMAIL_TO(0.00)[gmail.com];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[6];
+	RCVD_COUNT_TWO(0.00)[2];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.51
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+On Tue, 08 Dec 2026 05:46:28 +0100,
+Bin Luo via B4 Relay wrote:
+> 
+> From: Bin Luo <luob87709@gmail.com>
+> 
+> In polling mode (uart->irq < 0), snd_uart16550_write_buffer() and
+> snd_uart16550_io_loop() arm uart->buffer_timer to periodically drain
+> buffered MIDI bytes into the UART FIFO.  However, the driver never
+> synchronously shuts down uart->buffer_timer on teardown, and
+> snd_uart16550_buffer_timer() does not check whether any substream is
+> still open:
+> 
+> 1. snd_uart16550_do_close() runs while holding uart->open_lock and only
+>    calls non-synchronous timer_delete(&uart->buffer_timer).  If
+>    snd_uart16550_buffer_timer() is already executing on another CPU and
+>    waiting on uart->open_lock, it acquires the lock after do_close()
+>    returns, calls snd_uart16550_io_loop(uart) without checking the open
+>    bits in uart->filemode, and can re-arm uart->buffer_timer if
+>    uart->buff_in_count > 0.
+> 
+> 2. If snd_rawmidi_output_trigger() races with
+>    snd_rawmidi_dev_disconnect(), SERIAL_MODE_OUTPUT_TRIGGERED (or
+>    SERIAL_MODE_INPUT_TRIGGERED) can remain set when
+>    snd_uart16550_output_close() (or snd_uart16550_input_close()) clears
+>    only the OPEN bit, skipping snd_uart16550_do_close() and leaving
+>    buffer_timer active while snd_card_free() frees uart->rmidi.
+> 
+> 3. When the platform device is unbound or the module is unloaded (or if
+>    snd_card_register() fails after publishing the rawmidi device),
+>    devres releases the sound card, UART I/O region, and struct
+>    snd_uart16550 without ever calling
+>    timer_shutdown_sync(&uart->buffer_timer), leaving an active timer on
+>    freed memory:
+> 
+>      ODEBUG: free active (active state 0) object: ...
+>        object type: timer_list
+>        hint: snd_uart16550_buffer_timer+0x0/0xb0 [snd_serial_u16550]
+>      Call Trace:
+>       debug_check_no_obj_freed+0x4b7/0x600
+>       __free_pages_ok+0x5c1/0xdc0
+>       release_nodes+0xbe/0x120
+>       devres_release_all+0x105/0x170
+>       device_unbind_cleanup+0x76/0x260
+>       unbind_store+0xd6/0xf0
+> 
+> Fix this by:
+> - Checking SERIAL_MODE_INPUT_OPEN | SERIAL_MODE_OUTPUT_OPEN under
+>   uart->open_lock in snd_uart16550_buffer_timer() so a late timer
+>   callback returns immediately once all substreams have closed without
+>   touching uart->rmidi or re-arming the timer.
+> - Clearing uart->midi_input[substream->number] /
+>   uart->midi_output[substream->number] first in the close callbacks and
+>   clearing the direction's OPEN and TRIGGERED bits once no other
+>   substream in that direction remains open (avoiding both the
+>   disconnect race and premature teardown on multi-port adaptors).
+> - Registering a devm action right after timer_setup() in
+>   snd_uart16550_create() to call
+>   timer_shutdown_sync(&uart->buffer_timer).  In LIFO devres order,
+>   snd_card_register()'s trigger_card_free() closes all substreams and
+>   clears the OPEN bits first, then snd_uart16550_timer_shutdown()
+>   permanently shuts down buffer_timer before the IRQ, I/O port region,
+>   and uart object are freed (including on snd_card_register() failure).
+> 
+> Tested in QEMU KVM (v7.4-rc4, KASAN + LOCKDEP + DEBUG_OBJECTS_TIMERS)
+> against an emulated 16550A UART (port=0x2f8 irq=-1):
+> - Reproduced ODEBUG: free active on unpatched v7.4-rc4 during
+>   concurrent polling writes and sysfs unbind (with an mdelay(5) window
+>   before del_timer() in do_close()); 0 ODEBUG/KASAN with this patch
+>   under the same test.
+> - Verified clean across 25 module load/write/unload cycles, 10 sysfs
+>   unbind/bind cycles, and multi-substream concurrency (adaptor=4
+>   outs=2 closing substream 0 while substream 1 remains active), with
+>   0 KASAN, 0 ODEBUG, and 0 Lockdep warnings.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bin Luo <luob87709@gmail.com>
 
-scripts/get_maintainer.pl enables the :encoding(UTF-8) PerlIO layer on
-STDOUT via "use open qw(:std :encoding(UTF-8));". When --json is used,
-JSON::PP->new->canonical->utf8 encodes Perl character strings into raw
-UTF-8 byte sequences, and print() then encodes those bytes as UTF-8 a
-second time.
-
-As a result, non-ASCII names from MAINTAINERS and git history are
-corrupted into mojibake in --json output; for example, the U+00DF ("ß")
-in "Thomas Weißschuh" is encoded as U+00C3 U+009F (0xc3 0x83 0xc2 0x9f).
-
-Drop ->utf8 from the JSON::PP encoder so encode() returns a Perl
-character string and STDOUT performs UTF-8 encoding once.
-
-Fixes: 09d8b39563e8 ("get_maintainer: add --json output mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
----
-Found and prepared with the assistance of an AI coding assistant.
-
-Based on v7.4-rc5 (fe6ff8d5d675); also verified to apply cleanly to
-linux-next (next-20261202).
-
-Verification (Linux container: Debian 12 aarch64, Perl 5.36.0,
-JSON::PP 4.07, LC_ALL=C.UTF-8; and local macOS Perl 5.34.1):
-- perl -cw scripts/get_maintainer.pl: syntax OK, 0 warnings.
-- --no-git --json -f tools/include/nolibc/nolibc.h: emits valid UTF-8
-  JSON with "Thomas Weißschuh" (U+00DF, validated with python3 -m
-  json.tool and json.loads(); previously double-encoded as U+00C3
-  U+009F).
-- Verified 39 diverse non-ASCII MAINTAINERS entries (27 unique
-  non-ASCII characters across Latin-1 Supplement and Latin Extended):
-  39/39 were corrupted before the fix and 39/39 match plain-text UTF-8
-  output verbatim after the fix with 0 stderr warnings.
-- --git --no-m --no-r --no-l --git-since=2-years-ago --json on
-  tools/include/nolibc/nolibc.h ("Thomas Weißschuh") and
-  drivers/hwmon/k10temp.c ("René Rebe"): valid UTF-8 JSON.
-- Verified TTY (PTY) vs piped stdout (default and with --scm --status
-  --subsystem --web --bug): byte-for-byte identical JSON output with
-  unchanged keys.
-
-Scope limitations:
-- Tested with Perl 5.36.0 (Linux) and Perl 5.34.1 (macOS) under UTF-8
-  locales; non-UTF-8 locales and older Perl versions were not tested.
----
- scripts/get_maintainer.pl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/scripts/get_maintainer.pl b/scripts/get_maintainer.pl
-index 265245e568c6..7ac70698aa05 100755
---- a/scripts/get_maintainer.pl
-+++ b/scripts/get_maintainer.pl
-@@ -685,7 +685,7 @@ if ($json) {
-     $result{web} = \@web if ($web);
-     $result{bug} = \@bug if ($bug);
- 
--    my $json_encoder = JSON::PP->new->canonical->utf8;
-+    my $json_encoder = JSON::PP->new->canonical;
-     print($json_encoder->encode(\%result) . "\n");
- } else {
-     output(@maintainers) if (@maintainers);
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261208-patch-get-maintainer-json-utf8-44b5c826b7de
-
-Best regards,
---  
-Pavee Zheng <pavee.zheng@gmail.com>
+Applied to for-next branch.  Thanks.
 
 
+Takashi
