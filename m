@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697338;
-	b=Z12x0Xj7e+L0VbfyY13v+ALay0PJeN1PJ3e+IPVJAwIyTeiwfEaxacNooPAjqcecYyCq
-	 yFBDamTBTaZRFKIzdyELd2+VFiGUNqh2vdgOUMyIxUqoKhTxRS1taRZpl/PpFR8QayJGT
-	 Atmaw+Nr5L3ad3YYLg6qza/XlEpBdIM9fOyP8xGnOhOXTShwFM6GkjxzVkromAgCse3Cj
-	 okipT90SZ+wC2yMKOp2/iRHwl/h6ipGkHOIdxr6b0YZsAx72VeY7YT9x6RuVBeItt5Kti
-	 0I9VePN+q1v8zPFd2awkPduj+/uRxZNVkQyiaK413D4sfMeXEZlj28Ulhvnnw4JeIpQ==
+	t=1796697394;
+	b=uk/GYelzhY14AZ5EnZYC3g9sfxPlGgmHOBOVphv9pGCtMrRlCdZXRAmVv/UQOOPOj3Gi
+	 NXn27MldEozne9Gq9FYODGGvGHg07+0bJ2USER0wBtBLAtDT9FwVnf+vYv7RUOpQqs76y
+	 CZfyYFkVJVKVcVcAYpSmLkDgCQrCe2o7ZujUDmWFsOUi+BZB79U4nxL+oFP9dwwMB31lV
+	 lniNuea5ER4Ib9HPHyHDPzXCBki9UAyFlN9NB0drKNEt7sS3YXCfx2iSHmfHS8Lh/ooKk
+	 umP5PyP7rddII8KUWLkG9rigDvfGg44fnzwaOIheG6WFeNFDF5/1YhDzkqxuRoO62uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697338;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=tbDdJ3CAcVBeqktBYgAWVyI2S8Ys9PI5wXqEPXCQESE=;
-	b=mb+MrdGa+y/TkM6gYgQ2tsxpFCGlRpnr/5KdmueJ+FQYkwoE3HzmllA7UjVjX0LB0vlq
-	 Uwj2fFS0PLLg+sz8uhV8KndgRkF/wnrKQwq7PvCVoLnHjNAMk4hnzKN/+7doQK+lx4iUR
-	 Mc26B89sdfJ+/B23KhSXHI1FtjzVIC/k2LSAkkLDqCYpEm+ZmeXVVCMO9SD0+mbgqnrAw
-	 F19HEiM2Vt2IhqMucQX8mHE+RYNEHQMGpg49sPXldtKT1FOmFASuq5sEZ4D2QLGQk4fyx
-	 cl25qVlnV3Ob+pc0lrI9LYYzim95Zb8L0MVgAzlW4u2oy3hhKNASrFRIfaod7huukCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697394;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:Cc:
+	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=bJR8WBQ5BC9nntkroxQHlmJ3FLOhqSGmWOcDjiP1HUw=;
+	b=BXO7aNiQcCYhiXo7nw2uK+kL+q3BcU1G2/9o3VOfxYSWjqDXn+8F/uVGiYlhZGI4VrKs
+	 uJt8brN19JGP5OATKfHrKzNHSwiF8q3yzXJ/rgO8wCK66YNsNywAHvD+kDIgdcdk37+0Y
+	 OQbrFuuVzhuq7g5ACTYm3WhK6dlLI3UQvksgLzChfgY9Qm3+oZ7VazwnGAUNm5d19zDtt
+	 zzrOlxpvjW5YqM8qOGZ3Gkh0RFjAhIGuqc36RROCnDDedSngCmbic92vLnN9hSE0Aj3lO
+	 +v9/BfRhw8+IMDQGxhF15R9AEZn3hOeK1KjdFK96LHFBYR9Pu0R1QYEfnnus3zxTqkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kY6339Ts;
-	arc=none smtp.remote-ip=95.215.58.195
-Received: from mta1.migadu.com (out-195.mta1.migadu.com [95.215.58.195])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xYIL6GBG;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1297606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 02:35:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1297606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6928606A32D;
+	Tue,  8 Dec 2026 02:36:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6928606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kY6339Ts
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vnRs9grqSJ2GpPujbmv7Be0gngqB140yuUu8b90jJhM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796697336; v=1; x=1797302136;
- b=kY6339TsboxvOBdjcfTTIVvbnaiccU3BiGKf/zZfmJzwgYFEfjdVxVy6N4lSYnM/111DK5BM
- +ZQxwymhdVxaOtmahndbBdxKiS0evcG1xXyWr1aW37urych7uY7u5HWva5hymwnieRq221uhYnm
- T0H9Fm/vYcS7hbq9frqp6BX8=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e1b6060bfc3b4a1d;
-	Tue, 08 Dec 2026 02:35:28 +0000
-X-Mizu-Trace-ID: e1b6060bfc3b4a1d
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xYIL6GBG
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796697385; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=bJR8WBQ5BC9nntkroxQHlmJ3FLOhqSGmWOcDjiP1HUw=;
+	b=xYIL6GBGkcXPHeC3kSacunFro22FE05lqGzKU+a/F2amwnGWuXfTyAabkQkrO3hQz6fqH/GIYBMfwd/690hesuGLVBgaZj5VZyUIlV1Vxf1Qv2TnCAGssvtAXzvhzDyewCmgOpaSgfC/Js2bHrirKPspuMuljQQHzaV4sRNJsYI=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R561e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=chengyou@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XGejKN._1796697383;
+Received: from 30.221.120.113(mailfrom:chengyou@linux.alibaba.com fp:SMTPD_---0XGejKN._1796697383 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 08 Dec 2026 10:36:24 +0800
+Message-ID: <039eab78-9650-d2e2-5191-eeed9e757b0e@linux.alibaba.com>
+Date: Tue, 8 Dec 2026 10:36:23 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,157 +52,60 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
- reparenting for all zones
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <axdh31IhAVHrPvkS@fedora>
-Date: Tue, 8 Dec 2026 10:35:09 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Harry Yoo <harry@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>,
- Barry Song <baohua@kernel.org>,
- Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- David Hildenbrand <david@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- kernel-team@meta.com,
- linux-mm@kvack.org,
- cgroups@vger.kernel.org,
- stable@vger.kernel.org,
- Chris Down <chris@chrisdown.name>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <7F23A447-9C76-496C-8982-E14AB2A6F3CB@linux.dev>
-References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
- <axctWWujs0DKWQF4@thinkstation> <axdh31IhAVHrPvkS@fedora>
-To: Baoquan He <baoquan.he@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:102.0)
+ Gecko/20100101 Thunderbird/102.15.1
+Subject: Re: [PATCH 04/10] RDMA/erdma: Check ib_umem_find_best_pgsz() return
+ value in erdma_mem_init()
+Content-Language: en-US
+To: Lee Jones <lee@kernel.org>, Kai Shen <kaishen@linux.alibaba.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ Bernard Metzler <bernard.metzler@linux.dev>,
+ Yang Li <yang.lee@linux.alibaba.com>, Wei Yongjun <weiyongjun1@huawei.com>,
+ linux-rdma@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261207115153.2995616-1-lee@kernel.org>
+ <20261207115153.2995616-5-lee@kernel.org>
+From: Cheng Xu <chengyou@linux.alibaba.com>
+In-Reply-To: <20261207115153.2995616-5-lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
 
 
-> On Dec 8, 2026, at 09:48, Baoquan He <baoquan.he@linux.dev> wrote:
->=20
-> On 12/07/26 at 10:12pm, Harry Yoo wrote:
->> On Mon, Dec 07, 2026 at 09:07:25PM +0000, Harry Yoo (Meta) wrote:
->>> When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale =
-batch
->>> updates after memcg reparenting") made the MGLRU page table walker =
-apply
->>> its deltas to the first non-dying memcg to make sure they are not =
-lost
->>> on a child memcg whose memory might have been reparented already.
->>>=20
->>> This implies that the parent of a dying memcg may have inconsistent
->>> lrugen->nr_pages[] until the child is reparented. The deltas are =
-applied
->>> to the parent first, and then the child's folios and nr_pages[] are
->>> moved to the parent at memcg offlining, so the stats become =
-consistent
->>> again.
->>>=20
->>> However, if either 1) MGLRU is turned off or 2) all memory of a zone =
-is
->>> offlined while the child memcg waits for offlining with its deltas
->>> already applied to the parent, nr_pages[] stay inconsistent and will
->>> never recover. This also leads to inconsistent Active/Inactive LRU =
-stats.
->>>=20
->>> This shows up as a warning in lru_gen_exit_memcg() when freeing the
->>> child (it triggers even when MGLRU is off) due to a non-zero value
->>> in lrugen->nr_pages[]:
->>>=20
->>>  WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: =
-kworker/2:0/32
->>>  Workqueue: cgroup_free css_free_rwork_fn
->>>  RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
->>>  Call Trace:
->>>   <TASK>
->>>   mem_cgroup_css_free+0xc0/0x190
->>>   css_free_rwork_fn+0x121/0xfa0
->>>   process_one_work+0x98b/0x18b0
->>>   worker_thread+0x4e6/0xdb0
->>>   kthread+0x314/0x3f0
->>>   ret_from_fork+0x5dc/0x770
->>>=20
->>> Split __lru_gen_reparent_memcg() into __lru_gen_reparent_folios() =
-and
->>> __lru_gen_reparent_size(), and add lru_gen_reparent_size() to move =
-only
->>> the sizes. Move nr_pages[] during reparenting even when MGLRU is =
-turned
->>> off at runtime.
->>>=20
->>> As pointed out by Sashiko [1], walk all zones (not just managed =
-ones)
->>> during reparenting. This means __lru_gen_reparent_folios() will now =
-go
->>> through all zones, but the reparenting path should not be frequent
->>> enough for that to matter in practice.
->>>=20
->>> Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg =
-reparenting")
->>> Cc: stable@vger.kernel.org
->>> Link: =
-https://lore.kernel.org/linux-mm/sashiko-outbox-253315@kernel.org [1]
->>> Reviewed-by: Chris Down <chris@chrisdown.name>
->>> Tested-by: Chris Down <chris@chrisdown.name>
->>> Acked-by: Kairui Song <kasong@tencent.com>
->>> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
->>> ---
->>> This was found while testing Kairui's MGLRU-FG v8 series. The series =
-did
->>> not introduce the problem but patch 7 made it much easier to =
-reproduce
->>> the problem as it exposes a new path (folio_mark_accessed()) to the =
-race.
->>> ---
->>>=20
->>> Changes in v2:
->>> - Skip gens with zero nr_pages in __lru_gen_reparent_size() (Qi =
-Zheng)
->>> - Walk all zones instead of managed ones only when moving nr_pages[] =
-(Sashiko)
->>>  - I was able to reproduce the issue (quite artificially by =
-inserting
->>>    delays) without disabling MGLRU and confirmed it's fixed by this =
-patch.
->>> - Collect tags (Chris Down, Kairui Song)
->>> - Link to v1: =
-https://patch.msgid.link/20261207-mglru-reparent-fix-v1-1-b089a00a960b@ker=
-nel.org
->>=20
->> Now Sashiko looks happy, good.
->>=20
->> I'm bit less happy because I feel like I'm overcomplicating the fix =
-to
->> optimize things prematurely.
->=20
-> After fighting with Sashiko for a while, I personally feel that we =
-should
-> not follow Sashiko's threats and suggestions completely. We need to =
-find a
-> balance between maintainability, readability, and closing every gap to =
-make
-> the code bulletproof in theory. Sometimes, when a scenario is very =
-unlikely
-> to happen in practice but closing it would greatly increase code =
-complexity,
-> we should have the courage to say no to Sashiko. Personal opinion.
+On 12/7/26 7:51 PM, Lee Jones wrote:
+> erdma_mem_init() passes the result of ib_umem_find_best_pgsz() directly
+> to ib_umem_num_dma_blocks() without checking for zero.  When userspace
+> supplies an unaligned virtual address or an overflowing range,
+> ib_umem_find_best_pgsz() returns 0 and triggers a divide-by-zero panic.
+> 
+> Return -EINVAL via err_free_mem when ib_umem_find_best_pgsz() returns 0.
+> 
+> Fixes: 155055771704 ("RDMA/erdma: Add verbs implementation")
+> Closes: https://sashiko.dev/#/bug/linux-4672ab35-0ab6-4ab4-9963-e4a1520e8c74
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>  drivers/infiniband/hw/erdma/erdma_verbs.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
 
-My personal view is that if this is a frequent path, we should do =
-everything
-we can to resolve all the race. If it is an uncommon path, I think we =
-can loosen
-the rules.
+Thanks,
 
-Thanks.=
+Reviewed-by: Cheng Xu <chengyou@linux.alibaba.com>
+
+> diff --git a/drivers/infiniband/hw/erdma/erdma_verbs.c b/drivers/infiniband/hw/erdma/erdma_verbs.c
+> index ed33e83051e0..230a5dd87937 100644
+> --- a/drivers/infiniband/hw/erdma/erdma_verbs.c
+> +++ b/drivers/infiniband/hw/erdma/erdma_verbs.c
+> @@ -803,6 +803,10 @@ static int erdma_mem_init(struct erdma_dev *dev, struct erdma_mem *mem,
+>  
+>  		mem->page_size = ib_umem_find_best_pgsz(
+>  			mem->umem, attr->req_page_size, attr->virt);
+> +		if (!mem->page_size) {
+> +			ret = -EINVAL;
+> +			goto err_free_mem;
+> +		}
+>  		mem->mtt_nents =
+>  			ib_umem_num_dma_blocks(mem->umem, mem->page_size);
+>  		break;
