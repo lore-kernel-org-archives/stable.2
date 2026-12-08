@@ -1,85 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743825;
-	b=NHnfIAL3llH5sPkZmHv8Okteiy8/UxvfGB7qn0k5NYNDXLEGzoES6fjrPjxGQ3KbdKD7
-	 s47LIgOPCD1jbbeQCtM4Yrzz913FYaZLTq+QE0EGiZCciSFY01DIAEkHyIeEwMuh5ACCR
-	 C5GkwBSakj04TGUfiHvtgzlMza5PKNBT8/rWt2fe4eLkDYWxxm0CKLbvYBMEcvJcoVKU/
-	 3ypuQNAefWjWtpezjYknSGcS2FZVqdXTMJlc10grVgiAN/2v/bV0PU8jONas9R9mcfC2B
-	 1T6Y0BdjIlNllIuh+1RcBH5Hi34xBxHGw+78011917eh06WJRwSAhQBxyBiufKlkcPA==
+	t=1796743828;
+	b=447IBl6sASk9a4WKHFin/H8kivDvBSJHQ+5L1RMzs83lJMikgg4OkGEQFfBgsYzWoMF1
+	 4myZTO68YRlIMmFOWFm9sypbHZFzAAtnKEckaW/E+CzPE5lPNGv3c9wfHXcdaAw1AmpYM
+	 2i7PsPKUYMxLrct3toKsN2GepmKs++wTWiQ0iyxAijFDKugOYSvNLtlHHdujYU8i+xAFk
+	 /NNU682dpahjVd4Lec/C1PjPHO50aoBPRn9Mn0R/kAoCztYGq8kAXQpNYWmJcqiR7zgdo
+	 FVaetVDLheh9QEfwzY3FmIH8GQVB9Sq3531V5wz+GISNp4SbUD7cOWn/x+oZ5LkspsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743825;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=qY1sHEgVNlTSIcf1nd+5teszzyjMXlv7cZ7AtcxyaBE=;
-	b=VuHeExkwB7rNlHs08qCZzj6oIY8bo9qMKmKJJE8BodvN8kqJeO9QQhEhVeH0bYgEur+1
-	 aOrGIXLB3+Lw5vlC4MTvcLmIIIvMZGp6Kol8J13M+8Ukyu+KVSf6TC5qKmBK66kxNip5q
-	 qp9nkP8tVZ1l1W+afvVGeBonIY0jSliakR4aJjuL+UZeWqh4KRaemqHTiGdCmYtHaKcGI
-	 m/eC19deY1JGO2OBh1fpPHQT6WwIJQdLBkQBqMwfeM5tbgVKBmWnVKgyQlbN7sAQRGhQ4
-	 Z8kJ67xLzBWqM3whavkkTyVlkegxxXWlX8nsVL+XJKqsml4tbXCnAOplqtij6S6phxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743828;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=WzfEpRrMgj6MIxNmcqRU5B0DVUQiYTNVIqLkK3gMaws=;
+	b=BO+EArfXOBeEb5rqSShCla2byEPD8pQTj4RBlUpoMkLsmmdwcS4J2zXvr7ldQZ+lnunM
+	 5918LQ159YnDbrnk521DqFkSc3Y2lGgkd7+kCsYYZ51tIvRMUX88p8NKd9OTvGehid1rC
+	 u932LPLvRPL86JjUlsL3qpe6CLNf1hXou1tAv+sVT3LpQy4qhNHrs+gprwJ4UoXfPdRIr
+	 XOTvP64sN4w4RytHBhxItd1piEZuaEcqG1qrJT8MTrMoHu5+Un5O30Xm2AkOfk8KICuxO
+	 42BTDDS4SEZ4Vv12pfRgXITiqnBgMUEkSw/+Xu2pFtHYbgaL+sahU18evFCnJHyIrsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=XOgS4xoV;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLciIbWK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED06F606A335
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:30:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED06F606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A287606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:30:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=XOgS4xoV
-Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
-	by cmsmtp with ESMTPS
-	id ab1jxKH9OX1kwax96xpMl3; Tue, 08 Dec 2026 15:30:24 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id ax94xuXE4qJ31ax95xyRfY; Tue, 08 Dec 2026 15:30:23 +0000
-X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b182290
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=c92rfblmAAAA:8
- a=VwQbUJbxAAAA:8 a=601xgJYqw_oMrx_JFpIA:9 a=CjuIK1q_8ugA:10
- a=GvGzcOZaWPEFPQC_NcjD:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=qY1sHEgVNlTSIcf1nd+5teszzyjMXlv7cZ7AtcxyaBE=; b=XOgS4xoV2J9iRJxlNotu1S/VBh
-	0I4+FIUYaEZqEvd2LK+pKKw0OmP98Xhn8Dkm5SBJhYgajpKNBBqzHH99lcLbAS1VXrqI+Tnyyi3Xr
-	3hy0/A8pJEjNRGT9iQdZRdusvrQbib+iyqFiumXe2VFxUpp92apVw58YPOf+B+yvmhY+pMkeA6R9d
-	q2M4Q1CF3w6O9VsCUqJ/B0xyKt8WAo4GXQHS+U1fz8KrTOI7q6ThHM23A+UNtVFo5zkrfjUNfq+l6
-	ox9t3MiD3g/ezaVAV6T+tHeX+6IvFLAhSOaAdbhmkcOsN+mpWgVSnEHKeLgi6AH3HO9SqWidHEsal
-	IFw8SaSA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:58400 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xax94-00000004Lbj-2g4n;
-	Tue, 08 Dec 2026 21:00:22 +0530
-Date: Tue, 8 Dec 2026 07:30:21 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Lee Jones <lee@kernel.org>
-Cc: Support Opensource <support.opensource@diasemi.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Mariusz Wojtasik <mariusz.wojtasik@diasemi.com>,
-	Adam Thomson <DLG-Adam.Thomson.Opensource@dm.renesas.com>,
-	Primoz Fiser <primoz.fiser@norik.com>,
-	linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] watchdog: da9063: Stop ping worker on system
- suspend
-Message-ID: <3121da61-ea52-491d-91c4-eb679042576e@roeck-us.net>
-References: <20261208125014.4059679-1-lee@kernel.org>
- <20261208125014.4059679-2-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLciIbWK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E3641F0092B;
+	Tue,  8 Dec 2026 15:30:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796743828;
+	bh=WzfEpRrMgj6MIxNmcqRU5B0DVUQiYTNVIqLkK3gMaws=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KLciIbWKSZstPLkiMlM9oDEcC3D14U2aqa4Ea5gUrfc67Ot6Te0yEh6STJ3/SfJCi
+	 Ngc5MdLzpB9un3eX7J6FOiZQcFXdASuLvNdnO+Sf9ciW5sbxrbsKMYPbjiJORyo/Mp
+	 I29g8k3KtVBElhiX0wOuzhVmVXYo7oy1ZUiulhCSvBqiXULOYuLpMn/SFhnZSDGhGG
+	 ppmH3UoKMZ6zAuU0UMsXWFw6bmnlYfxUFF7JuvSmpCRfsQYJ/Sidb5CNLZHbv2eknG
+	 cu8TV/KeXokQXn90jmeh8tX3Hbp/qau+79SWA3ZxbSXVchaVc6m3CHVYUD0pagd938
+	 BEKQ88Tx/3lLw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Breno Leitao <leitao@debian.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] bootconfig: Exclude alignment padding from bootconfig max size
+Date: Tue,  8 Dec 2026 10:30:26 -0500
+Message-ID: <20261208153009.2648267-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120724-corporate-daycare-8853@gregkh>
+References: <2026120724-corporate-daycare-8853@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,51 +59,220 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208125014.4059679-2-lee@kernel.org>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xax94-00000004Lbj-2g4n
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:58400
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 15
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfJJccdFCLJNWpQgnPn2HQBJfxF/b1PTvtTnNZBA+G+edOiLyDLE0/yI4+GlyKN03knMlyqqo+h63FByS1SvFT/CokGeqiC5HwgQrrqbfJ+IaQuL/+Rv8
- q9YQG5u52VMLFaoJSmkxw52Ynvq6C0VuHQ6/HjTl3mJpuIR5DSJ3tWgRDkLPb8DVkjvkCvWc4dZyS70o3ha2imc0w0pKzWD7Xim4xESZO7ksjpOa6RXD4/Pi
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 12:49:55PM +0000, Lee Jones wrote:
-> da9063_wdt_probe() sets min_hw_heartbeat_ms and may set WDOG_HW_RUNNING,
-> and da9063_wdt_suspend() stops the watchdog when dlg,use-sw-pm is set,
-> but watchdog_stop_ping_on_suspend() is never called.  Because
-> system_state only switches to SYSTEM_SUSPEND after dpm_suspend() has
-> already suspended the I2C bus and returns to SYSTEM_RUNNING before
-> dpm_resume() restores it, the non-freezable watchdog kworker can issue
-> I2C transfers over a suspended bus.
-> 
-> Call watchdog_stop_ping_on_suspend() in da9063_wdt_probe() before
-> registering the watchdog device, and record the restart timestamp via
-> watchdog_set_last_hw_keepalive(wdd, 0) after da9063_wdt_start() in
-> da9063_wdt_resume() so watchdog_dev_resume() respects the 256 ms
-> reset-protection window on resume.
-> 
-> Fixes: a7ceca4398bc ("watchdog: da9063: optionally disable watchdog during suspend")
-> Closes: https://sashiko.dev/#/bug/linux-896288e5-bcfa-4a54-b0d6-ddb5d024eff1
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
-Applied.
+[ Upstream commit a89ca0d6e5c03f1b9fcd076fa0cef2c2505b6aab ]
 
-Thanks,
-Guenter
+When attaching a bootconfig to an initrd image, apply_xbc() appends 0-3
+null padding bytes to align the total image size to 4 bytes and includes
+those padding bytes in the footer size field. As documented in
+Documentation/admin-guide/bootconfig.rst, the maximum bootconfig size
+(XBC_DATA_MAX, 32767 bytes including the terminal null) is not supposed
+to include these padding null characters.
+
+However, both load_xbc_from_initrd() in tools/bootconfig and
+get_boot_config_from_initrd() / xbc_init() in the kernel check the raw
+footer size directly against XBC_DATA_MAX. As a result, a valid
+32766-byte config (size = 32767 with the terminal null) gets a footer
+size of 32768..32770 when alignment padding is added, and is rejected
+with "bootconfig size is too big" depending on the initrd size.
+
+Define XBC_DATA_MAX_PADDED (XBC_DATA_MAX + BOOTCONFIG_ALIGN - 1) for the
+raw trailer size check, and add xbc_exclude_padding() to strip up to
+BOOTCONFIG_ALIGN - 1 trailing null padding bytes (keeping the terminal
+null byte) before checking the unpadded bootconfig size against
+XBC_DATA_MAX and passing it to xbc_init(). Keep using the raw footer
+size when truncating or trimming the initrd so that both the bootconfig
+and its alignment padding are removed.
+
+Also expand test-bootconfig.sh to verify applying, reading back, and
+deleting a maximum-size bootconfig across all 4 alignment paddings.
+
+Link: https://lore.kernel.org/all/179495925054.237695.2777053796977822521.stgit@devnote2/
+
+Fixes: e1cef2d4c379 ("tools/bootconfig: Align the bootconfig applied initrd image size to 4")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Reviewed-by: Breno Leitao <leitao@debian.org>
+[ sashal: Adapted padding handling to the existing le32_to_cpu() footer read and the bootconfig tool's direct xbc_init() call. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ include/linux/bootconfig.h          | 24 ++++++++++++++++++++++++
+ init/main.c                         | 23 +++++++++++++++--------
+ tools/bootconfig/main.c             | 14 ++++++++++----
+ tools/bootconfig/test-bootconfig.sh | 16 ++++++++++++++--
+ 4 files changed, 63 insertions(+), 14 deletions(-)
+
+diff --git a/include/linux/bootconfig.h b/include/linux/bootconfig.h
+index ade862f813074..ec1d1bdbdba49 100644
+--- a/include/linux/bootconfig.h
++++ b/include/linux/bootconfig.h
+@@ -59,6 +59,30 @@ struct xbc_node {
+ #define XBC_VALUE	(1 << 15)
+ /* Maximum size of boot config is 32KB - 1 */
+ #define XBC_DATA_MAX	(XBC_VALUE - 1)
++/* Maximum size of padded boot config in initrd trailer */
++#define XBC_DATA_MAX_PADDED	(XBC_DATA_MAX + BOOTCONFIG_ALIGN - 1)
++
++/**
++ * xbc_exclude_padding() - Exclude trailing null padding bytes from size
++ * @data: Bootconfig data (including padding).
++ * @size: The size of @data from the bootconfig footer.
++ *
++ * Exclude up to BOOTCONFIG_ALIGN - 1 trailing null padding bytes while
++ * keeping the terminal null byte of the bootconfig data, and return the
++ * unpadded bootconfig size.
++ */
++static inline __init uint32_t xbc_exclude_padding(const char *data, uint32_t size)
++{
++	int i;
++
++	for (i = 0; i < BOOTCONFIG_ALIGN - 1; i++) {
++		if (size <= 1 || data[size - 1] != '\0' || data[size - 2] != '\0')
++			break;
++		size--;
++	}
++
++	return size;
++}
+ 
+ #define XBC_NODE_MAX	8192
+ #define XBC_KEYLEN_MAX	256
+diff --git a/init/main.c b/init/main.c
+index 902b4f7f6e886..2f3c194727913 100644
+--- a/init/main.c
++++ b/init/main.c
+@@ -265,7 +265,7 @@ early_param("loglevel", loglevel);
+ #ifdef CONFIG_BLK_DEV_INITRD
+ static void * __init get_boot_config_from_initrd(size_t *_size)
+ {
+-	u32 size, csum;
++	u32 size, raw_size, csum;
+ 	char *data;
+ 	u32 *hdr;
+ 	int i;
+@@ -291,24 +291,31 @@ static void * __init get_boot_config_from_initrd(size_t *_size)
+ 	if ((unsigned long)hdr < initrd_start)
+ 		return NULL;
+ 
+-	size = le32_to_cpu(hdr[0]);
++	raw_size = le32_to_cpu(hdr[0]);
+ 	csum = le32_to_cpu(hdr[1]);
+ 
+-	if (size > XBC_DATA_MAX) {
++	if (raw_size > XBC_DATA_MAX_PADDED) {
+ 		pr_err("bootconfig size %u is greater than max size %d\n",
+-			size, XBC_DATA_MAX);
++			raw_size, XBC_DATA_MAX);
+ 		return NULL;
+ 	}
+ 
+-	if (size > ((unsigned long)hdr - initrd_start)) {
++	if (raw_size > ((unsigned long)hdr - initrd_start)) {
+ 		pr_err("bootconfig size %u is greater than initrd size %lu\n",
+-			size, initrd_end - initrd_start);
++			raw_size, initrd_end - initrd_start);
+ 		return NULL;
+ 	}
+ 
+-	data = ((void *)hdr) - size;
++	data = ((void *)hdr) - raw_size;
++
++	size = xbc_exclude_padding(data, raw_size);
++	if (size > XBC_DATA_MAX) {
++		pr_err("bootconfig size %u is greater than max size %d\n",
++			size, XBC_DATA_MAX);
++		return NULL;
++	}
+ 
+-	if (xbc_calc_checksum(data, size) != csum) {
++	if (xbc_calc_checksum(data, raw_size) != csum) {
+ 		pr_err("bootconfig checksum failed\n");
+ 		return NULL;
+ 	}
+diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
+index 4c569c83c5b10..edfb6ba3e8673 100644
+--- a/tools/bootconfig/main.c
++++ b/tools/bootconfig/main.c
+@@ -154,7 +154,7 @@ static int load_xbc_fd(int fd, char **buf, int size)
+ {
+ 	int ret;
+ 
+-	if (size < 0 || size > XBC_DATA_MAX)
++	if (size < 0 || size > XBC_DATA_MAX_PADDED)
+ 		return -EINVAL;
+ 
+ 	*buf = malloc(size + 1);
+@@ -213,7 +213,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ {
+ 	struct stat stat;
+ 	int ret;
+-	uint32_t size = 0, csum = 0, rcsum;
++	uint32_t size = 0, data_size, csum = 0, rcsum;
+ 	char magic[BOOTCONFIG_MAGIC_LEN];
+ 	const char *msg;
+ 
+@@ -246,7 +246,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ 	csum = le32toh(csum);
+ 
+ 	/* Wrong size error  */
+-	if (size > XBC_DATA_MAX ||
++	if (size > XBC_DATA_MAX_PADDED ||
+ 	    size > stat.st_size - BOOTCONFIG_FOOTER_SIZE) {
+ 		pr_err("bootconfig size is too big\n");
+ 		return -E2BIG;
+@@ -260,6 +260,12 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ 	if (ret < 0)
+ 		return ret;
+ 
++	data_size = xbc_exclude_padding(*buf, size);
++	if (data_size > XBC_DATA_MAX) {
++		pr_err("bootconfig size is too big\n");
++		return -E2BIG;
++	}
++
+ 	/* Wrong Checksum */
+ 	rcsum = xbc_calc_checksum(*buf, size);
+ 	if (csum != rcsum) {
+@@ -267,7 +273,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ 		return -EINVAL;
+ 	}
+ 
+-	ret = xbc_init(*buf, size, &msg, NULL);
++	ret = xbc_init(*buf, data_size, &msg, NULL);
+ 	/* Wrong data */
+ 	if (ret < 0) {
+ 		pr_err("parse error: %s.\n", msg);
+diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
+index 42bac54e74b25..d2e9ddc40769a 100755
+--- a/tools/bootconfig/test-bootconfig.sh
++++ b/tools/bootconfig/test-bootconfig.sh
+@@ -108,9 +108,21 @@ dd if=/dev/urandom bs=768 count=32 | base64 -w0 >> $TEMPCONF
+ echo "\"" >> $TEMPCONF
+ xfail $BOOTCONF -a $TEMPCONF $INITRD
+ 
++truncate -s 32765 $TEMPCONF
++echo "\"" >> $TEMPCONF	# 32767 bytes + terminal ('\0') = 32768 (> max)
++xfail $BOOTCONF -a $TEMPCONF $INITRD
++
+ truncate -s 32764 $TEMPCONF
+-echo "\"" >> $TEMPCONF	# add 2 bytes + terminal ('\"\n\0')
+-xpass $BOOTCONF -a $TEMPCONF $INITRD
++echo "\"" >> $TEMPCONF	# add 2 bytes + terminal ('\"\n\0') = 32767
++# Test max size across all 4 alignment paddings (0..3 bytes)
++for sz in 4096 4097 4098 4099; do
++  dd if=/dev/zero of=$INITRD bs=1 count=$sz 2>/dev/null
++  xpass $BOOTCONF -a $TEMPCONF $INITRD
++  $BOOTCONF -l $INITRD > $OUTFILE
++  xpass cmp $TEMPCONF $OUTFILE
++  xpass $BOOTCONF -d $INITRD
++  xpass test $(wc -c < $INITRD) -eq $sz
++done
+ 
+ echo "Adding same-key values"
+ cat > $TEMPCONF << EOF
+-- 
+2.53.0
+
