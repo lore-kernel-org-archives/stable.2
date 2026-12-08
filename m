@@ -1,127 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743235;
-	b=orTuoIA2btuK7m0pK/eW2Fyrla3pf9nJiWuWtwYpsiYX55+ZfXSWrt1NWkOqHJ3f4TEf
-	 EXMLX1OXhaLW9h7Lk7cQ1nzPnHQlXQ/H5PQwk5y6JFeb6QJp5FoakMgczhkEHhEdAF8JG
-	 mrRohu1pKV0CU9MyIpu76Btm4Ln5P8iBXrbL+/0DIfVF4wG1GzVBlNsm48UuBVScevZ+R
-	 WREHI93oHyFd9x38NzNHimzkIHJWfNAbriHnVZVW+2Wk8cUP90PGUT62RbR+lrdIpKwQ0
-	 SZHJIY5PdpbKj4rvbbesTwLHqmpYx9ce8vKZ+Cqz3D15MvW9h9uIcN/YUpiXYfVrqWg==
+	t=1796743254;
+	b=Zjo4/AhMMENbbsL3sNNklT/GubEiLztI7NhNxEy8brS2lhXlW96hj/NNpYQohGaep5Vv
+	 01cRVzUoyjTs+oWvMfBpwQyDJaRf6uE+wzVFpPJUZTyHGOHD8mhIfsRM6P3+a8MLxG7qu
+	 a/iSJz6kHFW/hJ4sPZ81a3uQ94I/M41i8BcZKPrx16EH7zIH/0h5RRkNF5ZrYZGYc1QIP
+	 BNt2D129zP4W2ijgdX+koDHtnpxKIFuuZJ3htj3bitakE5/3gtWyErTAdISwsYiGkMmqB
+	 IW3d6J54cvdJdNNOgwhds2V2yDYGxNWJEF+oEsbBC56G+q7xDshRHmDEgLre17sgUlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743235;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=IuDIiwFzyDuTj4kH/NYJnbMVnIVegfMH3qht2qdXCU4=;
-	b=HUfF2AJYO8tZSUmsL44Ol5Z3M+UB/yTgTpVlPx24HGaiolqjIwGAiAgOTI+3G7inj6VH
-	 ATUH8jIz/zAYG+ZGo8W/QuWwvVc1cCC4JuTjiwqTOiCqkp307KniulwFFnsUDPXLEm9Pv
-	 o02ehi4kgGxagk/M+Xw2oHpnJyy7w+kXWbSYROU0zB63IuXAOKnRxygr/lLBIyi2Vy2nP
-	 D59MuGzO4OpNmLfZI6AONykUInmadaiiZd8jHyo2aCyvPg5WdK6qel0QbY8cnRDDE8REM
-	 Vl3X+W7FXg3tlWcewShpgvdGuoK2L/OXn7ypwLqF/3yRUGmJak1oVpL5L/hwQHdnlDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743254;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=9fb24pIW5Mpem/3dRsuOC+atrSRA50VROk6cdOHQvE0=;
+	b=Bg1vIJKXBmvBQoIAolsMreHqcH/CBRipVIq/0XxVQ+wUBqk4lh88cqcLoCCiUDE26Ddy
+	 7Ogk4rF2QiCqGWAYCxH5OE7E64FbnitUz8/oYQGTyNidHdpZgvyP38+Xpz3oRZZEsKkQN
+	 jBUrDLMrsjMDfGY5dNUWd9LCcBfaK+fQRQ8NKJqCxUV6VmdAqp2PEanejdmRHTM2+JYqS
+	 gPGuky1Lh8JjcDVUrwF+ExSZVHuuFTlQlQ3O9cNkreT9A1C2W1ov7+rYtR/DirMj+62Rw
+	 nVS8pL8L6V7QJ/ZEFUWVFqFPHJrIDFernUJjHCzXSbKnuZhNp6tq/6M/XcNdbzoroWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=AfJikDkc;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VkTZZ2qO;
-	arc=none smtp.remote-ip=202.12.124.149
-Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUgE2JMi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12773606A330
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:20:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12773606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 894CA606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:20:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=AfJikDkc;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VkTZZ2qO
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.stl.internal (Postfix) with ESMTP id 75FD01D0012B
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 10:20:33 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Tue, 08 Dec 2026 10:20:33 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1796743232; x=
-	1796829632; bh=IuDIiwFzyDuTj4kH/NYJnbMVnIVegfMH3qht2qdXCU4=; b=A
-	fJikDkcQVnvRUwC04vska0DOA6wvcbLTf9Ezz24JR3MB+PZJKpFhnmb7rsSr94Al
-	TA4AKGFj1EnOxPbcRd12LxNYIb1SkirEntgrhitHWDTMcxAgZmfccpGgdPbJrEcf
-	mlckDqGw/6gGd7NgyP7l4aAj1JPRATMbhpf2w927Wm5mGoJNfM5vSNtuty0e3j9y
-	Ylznlp3G/UgGFn64UDKl87aByFOCF3bXOzLZ5Uwmkyhti2glC9RWL7UOnkiK8FxG
-	gvEXztvZM5Q0+/a9cdd97JD6KuJKLnVh25/2Ilz502zXmKFh8b6rNPhjPaQhtOjP
-	9+fyYG4Exrcem133ijPKw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796743232; x=1796829632; bh=I
-	uDIiwFzyDuTj4kH/NYJnbMVnIVegfMH3qht2qdXCU4=; b=VkTZZ2qOCrvQgYcGu
-	noWTl8m72FGv9/UnPyF2fP2UH4wWfwEz+4ssyhAKOvx26NwZdPRSQ9yiUV7irGJt
-	wFgk5Y6ORHV5Y51IibT86W761pMlujMUVrE3jKAnqpcjrBZjNDTg4uCGVfp9zzkX
-	2v9S+4WB+spsp6QjmhNhtxATXLSXUDExRDHy0pmUaJcFeKwSWNYgTIlJG6CHw5dv
-	Ouv99GC72TbItZXT9JPOnI9mvWn8tbu2C1DcuuHtzQt/UwTWFrXIeLbv1MvRDjub
-	3ws80glcN44/wggzS1X54Lv3dRtX+QsBZmdol39s7GJeb41G2eR97h7MqZ6AgOBm
-	LDAMQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796743232; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Gl+GxUZ1Jx99UwbFIFEU5tqVzyGBf4yVOUu9RW4JnnYRajs
-	1efqsJFEtW1dn8n7Lk2NOfcd7WdgkvRE+Yw3kII0zJ8+MK30Q8hL3UhwTbe7LYxB
-	8XU35bYEDIc0oT8/7StrroOvkLvkUxYauk4H+pO9wayEcQXE+6Uvwg+TXHKUWtto
-	CuCX0lI5fy7p1GGk3/LN8RJmaWslglRAdJLtdqdd2DXqTNHlp9QrYOwSboS78JEB
-	wZfdw0kIjID4RGvkudL5etWiyZ2+wzXEjoJVqaN1NpzbrtUzxNu3G6XHUwjAezXU
-	RQ2geEYxJgOazs2R71z9dChdJcOzcREHMin1Ypw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:vYIxP0Ucms31EcmquuHPLwb5YwwvIakW1HFZaHjQaSw=:IuDIiwFzyDuTj4kH/NYJnbMVnIVegfMH3qht2qdXCU4=;
-X-ME-Sender: <xms:PyAYa1qAhHowTXTJsUqZ_ATd27E8XyI80YiwTuQL_QpHVH81wQtk2Q>
-    <xme:PyAYa8k3QKKw_XuOIhno-19oC9hTJL_IPFWcQSc3N6aL4vxm6FDVTp5uGMDJSsGHW
-    2gsikiikuNZZGxrpFPvSXVOqcp9KeMhK7mXUJksE-SA_IS8bi3WWGxc>
-X-ME-Received: <xmr:PyAYa2eGQgSlw6e9GXfcX2wdjh8py6NXOy5fOcyH0jzpz1g3L237beq6Jd9VHNXh>
-X-ME-Proxy-Cause: dmFkZTFiE/zP9nz7RrA0dbiUH59tA5hix8df9C8BxTd4G3PEJ2qqds0oZbOx2efF+UAIGZ
-    FENnlMjkkcpKItQeAF0bxnLuBRVGZb8EIdA1LBmPhB789RFVSxPOJUiRGqljoK2ZsqrB/Y
-    00bbkxGzA8OrTQW+t6ryd+S3OBR8KOlLPVn65jGbOPWbnU2+avbUDnADEF+SaMsJOuZyjm
-    pNQunBN5E9RwwtlUmOZoIb0ESl6JYBs6FtAFtzUqXkWSH3K9fWRXt/Ab+ZSkHPB2lL+im9
-    CDEgxicmZLRGiypmS8WJ6SNVrUhYgUeZtzyeD6kVMF4zi2gZALhgOZu8CbCIujryUIfQga
-    b+QNK8O0ZIR+EX3ECPxDosFza75loPNS2iuzQ+Vc3RvHMLdyyFILFG9MJtPccbgz5f9jiW
-    l6nJ+35rdxvQUBrNJeAvPHzN3YDyAOpHt26CSIxjEv5STHS4HyXKt1CbeT+KBLlo4jQq0d
-    EyAJ6UOFgT6driGVSqidiYvn1azfSZziamrK1avclEW1177za+AURRW84nPvPvQTttQ3oW
-    CfiSoyNX9xNTFiYQayqW8aH097jHcgntkyZd+jXl31HDp9ZTTXzPxM+Ug9BO+YlKMN+CZq
-    havbI6wr/Qe62TIpV6gmIFWw68Wz2HlKHTm2FjP1D4Pl5Mb0r/yJ1ETPjYTg
-X-ME-Proxy: <xmx:PyAYawp6qd8GBXiM_cSEya2pquiVd-6DUP_FsQYLttprCLk8U0LG_A>
-    <xmx:PyAYa4PuDHWpYvqkSLkJCw-QYcVjnGER0i6iH0UdOxV0MmRkx5X9jQ>
-    <xmx:PyAYa7gmW2fW8JPGvI8oSATyKxhkqi0ukQbjIazJNQS11WfkpXBaDg>
-    <xmx:PyAYazsF35u7kITtXIl5l04o_AuVFyDQsIZiTPMb-pVoGXPNZUHsEg>
-    <xmx:QCAYa5zAaqBwBAibzyuT5sNi64T-h0rUXq3sARaEv4fu0kwtiu0dw-eZ>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 10:20:30 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	Gael Blivet <gael.blivet@gmail.com>,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH v4] ksmbd: delete only the stream whose handle has delete-on-close
-Date: Tue,  8 Dec 2026 09:20:22 -0600
-Message-ID: <20261208152022.17338-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207234003.5659-1-mike.michalo@gmail.com>
-References: <20261207170958.3058447-1-icb@fastmail.org> <20261207234003.5659-1-mike.michalo@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUgE2JMi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 046131F00A07;
+	Tue,  8 Dec 2026 15:20:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796743254;
+	bh=9fb24pIW5Mpem/3dRsuOC+atrSRA50VROk6cdOHQvE0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jUgE2JMiSAeVrNWPzFWWDcr+5NYU7p2Qn0KAWjnxRZI8cGG+9m8gZBr5kjt4MKaZX
+	 ncSKJxdsiWifyCaVVQPeH89b/ehJAOE2YZQZtXztH2u9lcY6PYxAfslSbZikwrjDVk
+	 hgY/OTU7Myj27ncMOOUx2fXNgxIVel/bBZiqo+8dWskhJNSd0DESaoHwwWZiABwoPI
+	 n7kRk99/D4QerZC5qSQOVFjlVPGVY405TJeTpmDQ7a2Ai2c5nAbNULqtZ0J0fRrS+k
+	 Mo0rieZXBZP/5eoDqnGtGIbQl85AsdOG/4TywsQnqG3E1igP+GpJWkByhPZ37J+8yp
+	 3qugb1g4oueww==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y 1/2] tools/bootconfig: Consolidate xbc_init() to error message wrapper
+Date: Tue,  8 Dec 2026 10:20:51 -0500
+Message-ID: <20261208152038.2622118-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120723-musket-unsliced-393e@gregkh>
+References: <2026120723-musket-unsliced-393e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -133,27 +60,172 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 12:40:03AM +0100, Michail Andreas Michalopoulos wrote:
-> Tested-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
-Thank you for testing it.
+[ Upstream commit 78715511921cc8f331a2de79655f9850a71ae48c ]
 
-> I can send a fix on top of v4 that does the rename under
-> m_stream_lock, or you can fold it into your series if you prefer.
-> Let me know which works better.
+Use init_xbc_with_error() for all bootconfig initialization in the
+bootconfig tool instead of showing errors in different way.
 
-I'll leave this decision to Namjae. The rename bug is older than this
-patch, so any fix should have its own Fixes tag. I will review it when
-it is on the list.
+This simplifies the code logic and make it easy to maintain.
 
-> A minor point on v4: ksmbd_vfs_may_remove_stream() follows
-> xattr_permission() and may_write_xattr(), but not
-> security_inode_removexattr(). An LSM that denies the removal still
-> fails only at close. That may be fine to leave as is.
+Link: https://lore.kernel.org/all/178913599508.248794.10388592925402087434.stgit@devnote2/
 
-I'd argue for leaving it as is. security_inode_removexattr() is not
-exported, so ksmbd cannot call it when it is built as a module.
-Such a removal fails at close with and without the patch.
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Stable-dep-of: a89ca0d6e5c0 ("bootconfig: Exclude alignment padding from bootconfig max size")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ tools/bootconfig/main.c | 100 +++++++++++++++++-----------------------
+ 1 file changed, 43 insertions(+), 57 deletions(-)
 
-Thanks,
-Ian
+diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
+index 8516caddf2c1e..86bce277a968b 100644
+--- a/tools/bootconfig/main.c
++++ b/tools/bootconfig/main.c
+@@ -21,6 +21,39 @@
+ #define BOOTCONFIG_FOOTER_SIZE	\
+ 	(sizeof(uint32_t) * 2 + BOOTCONFIG_MAGIC_LEN)
+ 
++static void show_xbc_error(const char *data, const char *msg, int pos)
++{
++	int lin = 1, col, i;
++
++	if (pos < 0) {
++		pr_err("Error: %s.\n", msg);
++		return;
++	}
++
++	/* Note that pos starts from 0 but lin and col should start from 1. */
++	col = pos + 1;
++	for (i = 0; i < pos; i++) {
++		if (data[i] == '\n') {
++			lin++;
++			col = pos - i;
++		}
++	}
++	pr_err("Parse Error: %s at %d:%d\n", msg, lin, col);
++
++}
++
++static int init_xbc_with_error(char *buf, int len)
++{
++	const char *msg;
++	int ret, pos;
++
++	ret = xbc_init(buf, len, &msg, &pos);
++	if (ret < 0)
++		show_xbc_error(buf, msg, pos);
++
++	return ret;
++}
++
+ static int xbc_show_value(struct xbc_node *node, bool semicolon)
+ {
+ 	const char *val, *eol;
+@@ -216,7 +249,6 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ 	int ret;
+ 	uint32_t size = 0, csum = 0, rcsum;
+ 	char magic[BOOTCONFIG_MAGIC_LEN];
+-	const char *msg;
+ 
+ 	ret = fstat(fd, &stat);
+ 	if (ret < 0)
+@@ -268,52 +300,9 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ 		return -EINVAL;
+ 	}
+ 
+-	ret = xbc_init(*buf, size, &msg, NULL);
+-	/* Wrong data */
+-	if (ret < 0) {
+-		pr_err("parse error: %s.\n", msg);
+-		return ret;
+-	}
+-
+-	return size;
+-}
+-
+-static void show_xbc_error(const char *data, const char *msg, int pos)
+-{
+-	int lin = 1, col, i;
+-
+-	if (pos < 0) {
+-		pr_err("Error: %s.\n", msg);
+-		return;
+-	}
+-
+-	/* Note that pos starts from 0 but lin and col should start from 1. */
+-	col = pos + 1;
+-	for (i = 0; i < pos; i++) {
+-		if (data[i] == '\n') {
+-			lin++;
+-			col = pos - i;
+-		}
+-	}
+-	pr_err("Parse Error: %s at %d:%d\n", msg, lin, col);
++	ret = init_xbc_with_error(*buf, size);
+ 
+-}
+-
+-static int init_xbc_with_error(char *buf, int len)
+-{
+-	char *copy = strdup(buf);
+-	const char *msg;
+-	int ret, pos;
+-
+-	if (!copy)
+-		return -ENOMEM;
+-
+-	ret = xbc_init(buf, len, &msg, &pos);
+-	if (ret < 0)
+-		show_xbc_error(copy, msg, pos);
+-	free(copy);
+-
+-	return ret;
++	return ret < 0 ? ret : size;
+ }
+ 
+ static int show_xbc(const char *path, bool list)
+@@ -405,9 +394,8 @@ static int apply_xbc(const char *path, const char *xbc_path)
+ 	char *buf, *data;
+ 	size_t total_size;
+ 	struct stat stat;
+-	const char *msg;
+ 	uint32_t size, csum;
+-	int pos, pad;
++	int pad;
+ 	int ret, fd;
+ 
+ 	ret = load_xbc_file(xbc_path, &buf);
+@@ -418,6 +406,13 @@ static int apply_xbc(const char *path, const char *xbc_path)
+ 	size = strlen(buf) + 1;
+ 	csum = xbc_calc_checksum(buf, size);
+ 
++	/* Verify the data format */
++	ret = init_xbc_with_error(buf, size);
++	if (ret < 0) {
++		free(buf);
++		return ret;
++	}
++
+ 	/* Backup the bootconfig data */
+ 	data = calloc(size + BOOTCONFIG_ALIGN + BOOTCONFIG_FOOTER_SIZE, 1);
+ 	if (!data) {
+@@ -426,15 +421,6 @@ static int apply_xbc(const char *path, const char *xbc_path)
+ 	}
+ 	memcpy(data, buf, size);
+ 
+-	/* Check the data format */
+-	ret = xbc_init(buf, size, &msg, &pos);
+-	if (ret < 0) {
+-		show_xbc_error(data, msg, pos);
+-		free(data);
+-		free(buf);
+-
+-		return ret;
+-	}
+ 	printf("Apply %s to %s\n", xbc_path, path);
+ 	xbc_get_info(&ret, NULL);
+ 	printf("\tNumber of nodes: %d\n", ret);
+-- 
+2.53.0
+
