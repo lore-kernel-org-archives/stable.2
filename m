@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796750875;
-	b=jQ+migPuGVKdp1xOLCuepiC4nfuH0QUFBeJAL2z0khS1ZdwYxZCxl73Jp2VrvBUgs8T4
-	 HDWbNDNfIw+vx1lzqqlpk97zHDiOc/NSofoFz3cZ1diQQu87QKhUTZ2bjKyslaAhYGFcE
-	 8irdgLAM1wtoOUwwO+sYHsPlnAr5pke6qGiALxcog1XJ6YXitBS6uEPcK8MiSNgK/x77E
-	 5SPdqj2q/Vei3ndYVkvjF/IkZs173hjC0FZr8HhhbtGfr4rj2sT/+Z5q8DfQCObqPOFXU
-	 VuhAr3b5OP9Q+NXsqHV904hHZ70J6Lb97C1KD99ZlzasHY5nghwpRlS7MP2xtzJEA9w==
+	t=1796750884;
+	b=xkHN4f67Fn/6SZaJgMpr+4PfdbhPhLlf1QXrSVmMUsQDW27oRYFJ8vA/C4E3YZefUVbZ
+	 ti3qHM0Q+YNpqxnAz+WLDR/zC0saJT7ezk6R7zc6Od9FsD6MR5BFfRDlOHjxrrlr4LU1v
+	 2vJPAb6a4Q4zxU3B4z98gzOiZdRUCzb4ePY6fBAkDVrI1OXk0TuwBiQDqpSsKzOX5Uf4q
+	 Qu/EOM4iJTXXH6Sox1KtkCxfX3WnlOaIVHiOcN66JUAVRtwJfdoHLnxO3hCoOQjCE25SR
+	 Q6/dASL9FAEYJimHGsBN/SFhCuOUxDhjBmExJe/9SJBY93E/x4pe5FUP4NBP62f52sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750884;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YDcLx3nL+2liMqY4h/qB8EXIB2JT5BTyTeXXmPENpUo=;
-	b=Fx4XLSru88LPHaxd6e+cuHfNvGVcSMgEn10Dp1Zjjwc389Vz9g5xPjktmKo6m16KOR0K
-	 IjfkJwzmgoZNXWj7PPzD0hZY5JcVZFNnnxZIUhNg1jRpKtbNhvP6CFAH6GFPg9msJl8FQ
-	 LzGYibQfbJlQK4J77T9z+/EnSTHUuOlk7ce1De7BfF2rpkyyvPrKoj5odWWwzlet2n6XN
-	 G6+afDR8bCAwXRKn87s9FXyxnwlkQ/ALS9DSzQwTUqCiiBreqiXAp7cbOCZP4YHbnN+iC
-	 LRHjvm4lqFaEpcrZfbZActg+jEYRliDYYeh8StJLrmeg0n71ECPGHr91FGgD025beBQ==
+	bh=dTjuh9aUbpq5+NvH2bIiOxLAH7lgW1PqOidX6doXQQc=;
+	b=VNQbGHuqyo1N+bZY+OVMNJxBFmHPHYbl3dg+YiZy3gPMJdelLR+JhU+yVsYbyxPaabKy
+	 v257bDdPIMX7NpKXkVYPLwxml1TxVeMqCCQDcLJK1YID1/idKLo/3tJhLRqwNplgggmkL
+	 XQMNzz6+fnYtVB+Cym05qYa3uICtC/v6VumGQyKb6SQle6nNTnE9oV42kAZ89xFynDV/6
+	 cEmY0jAI43Pib774yXxaxDpzuVRqUV9Bg+ClhGZoB04F5mcJJzoVFztvJj+XwvIk1ASkK
+	 ufHehw9EiJcl801/14IWuaVi9O3v7zuv04iQ9jIGJsRU3gym2/qqXxPw4uB70U9+4TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LD71ML9l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1TUf27I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D91606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:27:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0190B606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:28:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LD71ML9l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B8B01F0092B;
-	Tue,  8 Dec 2026 17:27:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1TUf27I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9683E1F0092B;
+	Tue,  8 Dec 2026 17:28:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796750875;
-	bh=YDcLx3nL+2liMqY4h/qB8EXIB2JT5BTyTeXXmPENpUo=;
+	s=k20260515; t=1796750883;
+	bh=dTjuh9aUbpq5+NvH2bIiOxLAH7lgW1PqOidX6doXQQc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LD71ML9lA2WNML4ZfLCiqdBCV3j4qoVbncI+zrawEvgVXG62vNXy+8nKKOF9NtMLX
-	 J80ZYavazX17MMCI1JmtekEHRgSbKJrl5L3pFo1joxEFPXf3gSe4aOGXlIaTPdmMMb
-	 k0rEiBayBQmCYp/HZMoFX2Bj6Q561Exb74VgzEmMuo9cTsW81E6QA3kafH61gSUCLm
-	 iyM/1L5Np29JIoOhvJgLZTyME1DinRWUfCI09+JCZernpwpamIunx7pyHNKvrRrx5Q
-	 +bJHp17686kqi25br93OXNRVQLmzTOmAAL1anH6Ps50h+uqWQzeSh4Jt0yeY9aOlLT
-	 S5OnPiMdFb9TA==
+	b=N1TUf27Is8v4N6nAyqLmV14kbMqvzeuTEFt3WZWY/t9PSVWTRiiuJ0lJhQQ5zeEwT
+	 Yx4Nu2kaEPOAn64x1AqaLYfpy9CmQYpYK+9fB1Bi778K1blcau8ydJ8RfwaRTuBxUG
+	 ttRbR4bk9e9tV/A9kemoAPhT6Jt9LuOBpwCMfB4SVsszqfwqdA0f6gltswZk2oyqLW
+	 59tX0AEOGjPDIXRbStbHAE0oM59togJEVlRMIWEfby7ekuxJ2qRKDtanaOtBKgGMG4
+	 gCAknJ4zKh6PblRq66wnR6ewb95B7Gg/ZtrcSfWa41QQC21CHV1Abf3XWmm6A5XfO8
+	 IhyMvbebDGSjg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Chris Mason <mason@kernel.org>,
-	Zi Yan <ziy@nvidia.com>,
+Cc: Chris Mason <mason@kernel.org>,
 	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Balbir Singh <balbirs@nvidia.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
 	Chris Down <chris@chrisdown.name>,
 	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Alistair Popple <apopple@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] mm/migrate_device: fix use-after-free of the anon rmap
-Date: Tue,  8 Dec 2026 12:27:53 -0500
-Message-ID: <20261208172729.3160655-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] mm/migrate_device: fix ksmd oops on a migrated KSM page
+Date: Tue,  8 Dec 2026 12:28:01 -0500
+Message-ID: <20261208172736.3161823-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120743-valium-small-e8fe@gregkh>
-References: <2026120743-valium-small-e8fe@gregkh>
+In-Reply-To: <2026120729-simple-heave-3d4c@gregkh>
+References: <2026120729-simple-heave-3d4c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,128 +66,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 11990871862e699dd41f16a77cd5bcefe33883db ]
+[ Upstream commit 0f41c57aae7fb679e77e8a36f22acc34bc097fe8 ]
 
-A munmap() of anonymous memory can result in a use-after-free of the
-anonymous rmap if a concurrent device memory migration occurs and the
-migration runs without the mmap_lock held.
+After a KSM page is migrated to device private memory, ksmd can oops,
+and KSM then stops until reboot. A process that maps the page can also
+loop in page faults when it next accesses the page.
 
-This can occur for a long-term pin of device-coherent memory, or a driver
-evicting its device memory by PFN.
+The problem arises because KSM doesn't know not to try to look at device
+private memory that does not exist in the direct map.
 
-Consider:
+In addition, ksmd skips all device pages when it scans, so it drops its
+rmap of a KSM page which was migrated to device private or device
+coherent memory.
 
-    eviction                        munmap()
-    ========                        ========
-    migrate_device_range()
-      migrate_device_unmap()
-        try_to_migrate()
-                                    zap the migration entry
-                                    unlink_anon_vmas()
-                                      last VMA: free the anon_vma
-    migrate_device_finalize()
-      remove_migration_ptes()
-        /* locks and walks the freed anon_vma */
+Disallow migrating a KSM page to either by explicitly testing for this
+in __migrate_device_pages().
 
-If munmap() runs before try_to_migrate() instead, the folio is no longer
-mapped and gets no migration entry. The walk still runs, and follows the
-stale folio->mapping to the freed anon_vma.
-
-Resolve this by pinning the anon rmap of each folio which possesses one in
-migrate_device_range(), migrate_device_pfns() and
-migrate_device_coherent_folio() before its PTEs are replaced, and
-unpinning it once the walk is done.
-
-A folio which is no longer mapped cannot be pinned and has no migration
-entries to remove, so skip it rather than migrating it.
-
-Reported-by: Chris Mason <mason@kernel.org>
-Fixes: e778406b40db ("mm/migrate_device.c: add migrate_device_range()")
+Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
 Cc: stable@vger.kernel.org
-Reviewed-by: Zi Yan <ziy@nvidia.com>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ ljs: tweak commit message, comment, also refuse device coherent ]
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Acked-by: Balbir Singh <balbirs@nvidia.com>
+Reviewed-by: Alistair Popple <apopple@nvidia.com>
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Reviewed-by: Chris Down <chris@chrisdown.name>
 Tested-by: Chris Down <chris@chrisdown.name>
 Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Alistair Popple <apopple@nvidia.com>
-Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-9-50a2ed382b61@kernel.org
+Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-8-50a2ed382b61@kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Moved anon_vma pinning from the shared PFN-locking helper into migrate_device_range() and migrate_device_coherent_page(), where pages are locked directly. ]
+[ sashal: Replaced folio_test_ksm(folio) with PageKsm(page) and goto next with continue. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/migrate.h |  1 +
- mm/migrate_device.c     | 22 ++++++++++++++++++++++
- 2 files changed, 23 insertions(+)
+ mm/migrate_device.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/include/linux/migrate.h b/include/linux/migrate.h
-index 711dd9412561f..b9abfcb71318e 100644
---- a/include/linux/migrate.h
-+++ b/include/linux/migrate.h
-@@ -162,6 +162,7 @@ static inline int migrate_misplaced_page(struct page *page,
- #define MIGRATE_PFN_VALID	(1UL << 0)
- #define MIGRATE_PFN_MIGRATE	(1UL << 1)
- #define MIGRATE_PFN_WRITE	(1UL << 3)
-+#define MIGRATE_PFN_ANON_RMAP	(1UL << 5)	/* mm internal */
- #define MIGRATE_PFN_SHIFT	6
- 
- static inline struct page *migrate_pfn_to_page(unsigned long mpfn)
 diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-index 1ec278a529b40..93c289d9c5b18 100644
+index 1ec278a529b40..f51f8203d7083 100644
 --- a/mm/migrate_device.c
 +++ b/mm/migrate_device.c
-@@ -421,6 +421,8 @@ static unsigned long migrate_device_unmap(unsigned long *src_pfns,
+@@ -729,6 +729,11 @@ static void __migrate_device_pages(unsigned long *src_pfns,
  
- 		folio = page_folio(page);
- 		remove_migration_ptes(folio, folio, false);
-+		if (src_pfns[i] & MIGRATE_PFN_ANON_RMAP)
-+			put_anon_vma(folio_anon_vma(folio));
- 
- 		src_pfns[i] = 0;
- 		folio_unlock(folio);
-@@ -849,6 +851,8 @@ void migrate_device_finalize(unsigned long *src_pfns,
- 		if (!folio_is_zone_device(dst))
- 			folio_add_lru(dst);
- 		remove_migration_ptes(src, dst, false);
-+		if (src_pfns[i] & MIGRATE_PFN_ANON_RMAP)
-+			put_anon_vma(folio_anon_vma(src));
- 		folio_unlock(src);
- 		folio_put(src);
- 
-@@ -916,6 +920,16 @@ int migrate_device_range(unsigned long *src_pfns, unsigned long start,
- 		}
- 
- 		src_pfns[i] = migrate_pfn(pfn) | MIGRATE_PFN_MIGRATE;
-+		/* Keep the anon_vma alive until remove_migration_ptes(). */
-+		if (PageAnon(page) && !PageKsm(page)) {
-+			if (!folio_get_anon_vma(page_folio(page))) {
-+				unlock_page(page);
-+				put_page(page);
-+				src_pfns[i] = 0;
+ 		if (is_device_private_page(newpage) ||
+ 		    is_device_coherent_page(newpage)) {
++			/* KSM does not scan or track device pages. */
++			if (PageKsm(page)) {
++				src_pfns[i] &= ~MIGRATE_PFN_MIGRATE;
 +				continue;
 +			}
-+			src_pfns[i] |= MIGRATE_PFN_ANON_RMAP;
-+		}
- 	}
+ 			if (mapping) {
+ 				struct folio *folio;
  
- 	migrate_device_unmap(src_pfns, npages, NULL);
-@@ -938,6 +952,14 @@ int migrate_device_coherent_page(struct page *page)
- 
- 	lock_page(page);
- 	src_pfn = migrate_pfn(page_to_pfn(page)) | MIGRATE_PFN_MIGRATE;
-+	if (PageAnon(page) && !PageKsm(page)) {
-+		if (!folio_get_anon_vma(page_folio(page))) {
-+			unlock_page(page);
-+			put_page(page);
-+			return -EBUSY;
-+		}
-+		src_pfn |= MIGRATE_PFN_ANON_RMAP;
-+	}
- 
- 	/*
- 	 * We don't have a VMA and don't need to walk the page tables to find
 -- 
 2.53.0
 
