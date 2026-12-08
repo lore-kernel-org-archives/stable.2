@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755654;
-	b=GlcGkdFYzK9r3mU+8BtXEFKxpjpw9icwZUusvvc+1LbGTukSHS4UD7A+487LctDi20OE
-	 s+v8N4fLZk93h3ZsMupuZcpYztpsRTKGIwveyl4uk6+zJ3hsp7yVHYxf9PNU2jlJG7yrT
-	 P56/N8lU1vDgq0sSrH0UX2kd2a2LVCetqRR3ZyiUii9MRmp3KKH2UFJcLUn3fHMr33N3U
-	 cVnCviyaDT0/bMiIeBzRREb6Yr6H0GPi871cV/fJSoaB+F5shLXcdtpIxtpuYVkueuGND
-	 IJ+HvM/9PHPrxSQkfrjsvpMDdBqPrBa1tYCdapBU+TMsiga7ftORR4gA7oOhBchJyeQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755654;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6meNRCeQ5Ea0LdE2mu81uB0ziMpWlmkmEqABdANoT1E=;
-	b=s6cOV8ljc4xDknLgbazhsefMbDXk8S7ZmG5povGLvg4G84IdutyW2bu0BUWwGil/GU0U
-	 BDewErqsaj9Aj1s4EgIpPqTQhJKgKM7dOiyimSOVksYgikVIXhEVkFZAga8+oyag/yS4K
-	 7o6qRfU3oB7GKC5RfmiJzoVVrbcOdj9Ih7bkTdOar8sS1zxveKvgKu6X3g8vkMFZZOmo7
-	 R2VQBQPeDBSsezALioEWTulabFBjzLtM8XFY9c4mh3l0+F/okiyzVkY/5o90xyJ6PiVV5
-	 VFzJqqgqh4EDLl72cvnszulcjTBMSr1jM7UpIQ15hrnngdfbOzXDiOBH9FBXNgua2gQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=PoDcUT3p;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796755671;
+	b=LRk0ENz0Umu1+bpY/jU0V78JT0XQKlCNSYdle5YtSpprBs6KybMiQx+d0RffC+SUoiOF
+	 R7t/20Z71t8U+YUQLX1U9GKXbF2bOZk8GzSUfKnSm4phE2FKq1sFUcXYDkBubw4NkbSTX
+	 pZaIBB9Xel7UPuer342DLqoGjZBvWRTQqYT5AOR2ux7Ohx1L9w2i/S9ctg84YcxE3L9vl
+	 wQ2385e2ICNXiq60UnNaHs0Eb7xGcGSsP2OhQMdPR2PC4pzFQSkdunOKON1WP5SgVlo9/
+	 fr48U2SsrtjXTfclDCoozI98FSX9t9QJx6YfFbEkWOJYyuf2eH9fXEVPPKBdoWa077Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755671;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NCTOPNJQ+m4xkd0/uSoR6nHdZDiauCvyMnrF46TX660=;
+	b=5Su25Il6ugL7Fna5475YIoRvKQIgIhoTl1eOiN2Qw2ElmC3GUHA/UjzHCncvm8aa9dKB
+	 kfImRJ8AlBKR17W5DywsWur+8rIwMTJoV2jIqcmkNNw6ZU820YLO8RYvv+2VlbUlLV2QR
+	 QcWPbuZwzndNTq25Xfv4yOocID7rIw5rwLkZOjgTyR4fSB+1RfmAXsPLDzYX8Tgc13kl/
+	 gY8wSlcPT45woXmKCn36W91VRMTo+7iqBJvEBbYQ837bWvdhZ/csSeJ6IUsfD+N+WS9DZ
+	 k2taqpuC6DEoheN2hYLnQ2/fSbm8p9SF30K23NneKTbfzSiS5kHRrhQg8GvXcSvm36g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOAvYROB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1838606A31D;
+	Tue,  8 Dec 2026 18:47:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOAvYROB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796755671;
+	b=Zd7rbSinRc/ps+Omm6tX0kTnFQewBXP7HdbsUO2eHh1JjtCYqIl0VPWMog4vluQfRT9M
+	 DXOk2JIIOpGjgf8Q5oXcT6+odiyfsUmbYV0GKL4puXKXiSX0VQdsUy/cObXYQxGUpfYWg
+	 i3jEcSQgC+pTqOK0xutJjeRmeuvmcJdWheK6JtoLgRVHP/qihGsndGvbD+xiLFQoYvqGe
+	 wygElYPhz6BnuG81Q+05Tj++5xMVRce5ush8X+vzggLLdMR3rzcA9ukx/eWgU1mEBOt69
+	 rjvfaqy6zU0tyMr+nDtvpeZiE413yvCnkXbwRbyCNm1wAgzWMTNuiV9AmsD+Ifowzuw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796755671;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NCTOPNJQ+m4xkd0/uSoR6nHdZDiauCvyMnrF46TX660=;
+	b=zQbsxa27KSCsKzbfWavPyWMMo6oDZHyvBucv28TUpacQfwxTBVOdhcZsPLLjCKNqKrF3
+	 +mGf6AvbnefYqfYFqK+lDzIkWykcpZeGBmDVsZSoNjTMUBMcTYf+m7E0KLoGOI5NVghGP
+	 iX4ejBwvHMCUoMHGfCx4US9aTRDxs25cV8KEElhb+tj+PaJkSrEfGkbPgf9Yqmz0tgD2j
+	 KGhDRkd1K4GFtk1q/LXTIRjlwYMJ/cMxtGu3zNzjA1I0mAu82wF5kyyMNdoY5YxAhak3t
+	 zUcM+azVmbT9aRw6cY/xbAzkHHtYkcjASfk9kl6C3j1fUMdM81MDo6Dwie4EGOWWmWg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBAFF606A32F
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:47:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBAFF606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=PoDcUT3p
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-389b2887035so54587eec.1
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 10:47:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796755653; x=1797360453; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6meNRCeQ5Ea0LdE2mu81uB0ziMpWlmkmEqABdANoT1E=;
-        b=PoDcUT3pti1+S9OjSyglbsIhg450Ucav2jarg0A5vyW2Vi6TGeVxQbAx9JPOdjMFi1
-         fzxFQRn3AZ+T62+ASmVbL0jBqRE5I/Ik3CJPkYsnCsLM9TJ2ZecCPCrLs6Q8Solt6TZk
-         /RoXjEJMG5gVaw6TKXISujrlhVGCftnJexf60=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796755653; x=1797360453;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6meNRCeQ5Ea0LdE2mu81uB0ziMpWlmkmEqABdANoT1E=;
-        b=HUFi9ikxZVjmZ0qeIgFxafCVRssLydozbtqPn2wuAJj/RZcAMm1FBz8Aj/2K8ja383
-         5wqq3QL33VVQsyy+6msAblhKnZzxG1A41kaJwY7/E1VtVVzvXj0QDP3r4Fg84eqvhJRT
-         juLoOhiApPldFO+zqF2U5EK2YFOc8LSlKz5Ah3TKju5m6Wreb2bqhT4vQvjPylcYKlSc
-         wNkeIvCi30kZN8CdG6Bfd6nG4zoYJfyGuiftHCrVHgL623lk0GE5hMx3zsyW/yeQU0uX
-         CK/pxmg1Dx4H3GvYlBJcTGlNw+HxxL/ZFE8jbkGugrrS4gZljugBdulho9/fhXEiKCAQ
-         fwgA==
-X-Gm-Message-State: AB4q+uHzNM/yMJefh2vZjH4xJ9PevVlogmqEJVUeHvfoDHdnnteXBPwd
-	9yavA/vxXwEeH40Cn6fooZI9lECAMsaryHkAldd0dGL8Ue4HLi/jBfjT6+g55afdit7wMcUshYT
-	Y1+NJuzqH
-X-Gm-Gg: AZFdTZfQBFiK9S43zjt0fV8MqE5vqdaEaXI90qsQk6apb9dtSzsVGmgC4/DHkec0Al4
-	jlF7WBS4M1RDmcL0lAhT5YGZNA6ljICmacEtutoF7Y+DcUYibMKAIlFKCLnJvrE6OaBswx63KgJ
-	jNCIsmsS47r/uoa1e/3i+iZfZpUqGoyYtBmis4Nk44pHx3CODaNLPcnGtZHblAL/nV6aiT/dnjB
-	fzX7Zicz5j3MG+ndkrFbehq75ONJQkX6UvBqNBZLSOU0rzShjKdHGJNDBqDOzVVFxMbnGnebYAg
-	ywpN2W0TV/SIaiDdrs8ZVs6397Wbn7yvlxTLcfYJTeLuB4L+Zd8N+ZJUp47MPavJvqvc7vbDeqL
-	0FT2+Bndxw0hXwi0MCW2u4Gw4/MvZyWvFIBd4l+b4lqEZALZ2CGC/iFpKUvL4waPGtAjgyJ9Fi0
-	q/fTRJPPXxYWW1XOegc5Et1T/LMnm51Auui8nAPnxKKnG6wi2KPBdz6mKXA2nfNK0RtELu949ar
-	WaThsIiMvzbl8imnEeBcQlvaNYeTiRHU+GC56coZyRUiC1SSuvr9tY+hZJCCHsrTvgXvI/O5lHI
-	w/2eXnpiAD9f8rSdiFEeEopZQXTHXhpY8p0RlAGw+y9qwdBJReoJS/oxw7XHcVmmBPEyXL2LFcS
-	3NO3HSJr6ZVJE6mU=
-X-Received: by 2002:a05:693c:88d1:20b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-389bc5c9809mr308508eec.32.1796755652792;
-        Tue, 08 Dec 2026 10:47:32 -0800 (PST)
-Received: from dianders.sjc.corp.google.com ([2a00:79e0:2e7c:8:1aa0:6b6f:5f49:4726])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875221a4a3sm56082575eec.24.2026.12.08.10.47.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 10:47:32 -0800 (PST)
-From: Douglas Anderson <dianders@chromium.org>
-To: stable@vger.kernel.org
-Cc: Douglas Anderson <dianders@chromium.org>,
-	Rong Xu <xur@google.com>,
-	Snehasish Kumar <snehasishk@google.com>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Han Wang <nesthanwang@google.com>,
-	Yabin Cui <yabinc@google.com>,
-	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 7.3.y] kbuild: AutoFDO: Disable Profi (-fno-sample-profile-use-profi)
-Date: Tue,  8 Dec 2026 10:47:07 -0800
-Message-ID: <20261208184707.4096647-1-dianders@chromium.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <2026120845-doable-leotard-1e4c@gregkh>
-References: <2026120845-doable-leotard-1e4c@gregkh>
+	by smtp.kernel.org (Postfix) with ESMTPS id EFF991F0092B;
+	Tue,  8 Dec 2026 18:47:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796755671;
+	bh=NCTOPNJQ+m4xkd0/uSoR6nHdZDiauCvyMnrF46TX660=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=KOAvYROB4Le8JwU2lgAiVNfDAdp6qnWTdcyNB9IpRxx29nYESjCa4UzJs+LRBM9rT
+	 Ij5zJ+WTLvrVx7VXzp4qLMnQvBpMHP1TMrJPuFL2Bi3o0QsklTv81LTrdO8Nr/DSgl
+	 WXf1aN46g6Jkt9jmDyjypPROOjYIQJQhIefXPBeLRA7RmPJviayxqX1nyvyowgR2Dr
+	 vh9OjUUA8pRO+B/I4U3ZP6Wn98F6LOAfWn0sBmV2QPBgVu8CNnUKkz0O36ig26FYni
+	 CdnlAnz1RsASgii3rHo+vM7epCb85atXvsEuz3CaJf7a6VjQkfXPy94OMRgCZC1H+t
+	 RO81DcTyDDBUg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7DBC351485;
+	Tue,  8 Dec 2026 18:47:50 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Date: Tue, 08 Dec 2026 19:47:50 +0100
+Subject: [PATCH v5] btrfs: do not split COW direct writes at old extent
+ boundaries
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,83 +83,201 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-btrfs-cow-dio-extent-split-v5-1-c90a64922702@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43OTW7DIBCG4atErDsVYPyXVe9RdcHAuKZqwQLqp
+ op890KysbKwuvxGo0fvlSWKjhI7n64s0uqSC76M9unEzKz9O4GzZTPJZSckV4A5TglM+AHrAtA
+ lk8+Qlk+XQXcTtxoFR2tZAZZIk7vc8Ne3+07f+EEmV7F+oE4EGLU3cz3d7SlE8AWuD7NLOcTfW
+ 94qKvSvklWAgN5y7EmiRNO9LDHk4J+/iNWSVe6p9pCSheKNUQKbUU8tPlLNnuoOqQY4GBxJqX4
+ cRjM+UmpPDYeUKlWD1RLbYeoHa/fUtm1/slu+WdgBAAA=
+X-Change-ID: 20261204-btrfs-cow-dio-extent-split-a6f0dab10bdd
+To: linux-btrfs@vger.kernel.org
+Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
+ Qu Wenruo <wqu@suse.com>, Filipe Manana <fdmanana@suse.com>, 
+ stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7047;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=a62oH/AGJTZcP2XZGDOiNj+iR1NvGK6Tc4FFfEQ4W0M=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyJgKtf7TnXKHMEhafLa6qkRebNzUqP25o8V6Jk3U32T
+ 0ssshZ2lLIwiHExyIopsnT8vxHiE/Lt07I4rT6YOaxMIEMYuDgFYCKCvowMZ32SbQxzs06vlPn3
+ QsNjTv7mss9yOTOVugsOL2K4kRB6nuF/+L0tyoLn13AYslvbX+7MP6glFe1dcZjlJofe7TjFwnA
+ +AA==
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
+Content-Transfer-Encoding: 7bit
 
-Starting in Clang 21 (LLVM commit 2fc4a4a9d3a8 ("[Driver][SamplePGO]
-Enable -fsample-profile-use-profi (#146795)") [1]), the Clang driver
-automatically passes -mllvm -sample-profile-use-profi whenever
--fprofile-sample-use is specified, enabling LLVM's flow-based profile
-inference algorithm (Profi) by default.
+From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-However, as Rong Xu noted [2], the kernel's AutoFDO implementation uses
-flow-sensitive discriminators (FS-AFDO), and Profi has known issues with
-FS-AFDO that degrade runtime performance compared to LLVM's original
-profile propagation algorithm. In addition, Profi's min-cost max-flow
-solver (applyFlowInference) can hit pathological compile times (30+
-minutes or hangs) on certain kernel control-flow graphs when profiles
-drift slightly or when combined with GCOV [3].
+btrfs_dio_iomap_begin() caps every mapping at the end of the extent map
+that contains its start. Reads and NOCOW writes need this, but COW
+writes allocate a new extent for the whole mapped length. A sequential
+direct IO rewrite of a fragmented file therefore allocates one small
+extent per old extent, and pays for an extent reservation, an ordered
+extent and a bio each time.
 
-Pass -fno-sample-profile-use-profi to disable Profi and restore the
-original profile propagation behavior that kernel AutoFDO was tested
-with. Guard the flag with clang-min-version 210000 since it was
-introduced in Clang 21 alongside the default change, whereas
-CONFIG_AUTOFDO_CLANG supports Clang 17+. Note that cc-option cannot be
-used to probe for the flag because cc-option invokes Clang with -Werror
-but without -fprofile-sample-use, causing Clang to fail the probe with
--Werror,-Wunused-command-line-argument.
+Commit f85781fb505e ("btrfs: switch to iomap for direct IO") introduced
+this limit. Checksummed files avoided it from 6.15 to 7.2 because
+of commit 968f19c5b1b7 ("btrfs: always fallback to buffered write
+if the inode requires checksum"), and hit it again in 7.3 because
+of commit e9b7b9d9e78e ("btrfs: use IOMAP_DIO_BOUNCE flag instead
+of falling back to buffered IO").
 
-Although SampleProfileUseProfi currently defaults to false in the LLVM
-backend and is only enabled by the Clang driver, explicitly pass
--Cllvm-args=-sample-profile-use-profi=false in RUSTFLAGS_AUTOFDO_CLANG
-and --mllvm=-sample-profile-use-profi=false in KBUILD_LDFLAGS as well so
-that C, Rust, and ThinLTO flags remain consistent even if rustc or LLVM
-defaults change in the future. Unlike the Clang driver flag
--fno-sample-profile-use-profi (added in Clang 21), the underlying LLVM
--sample-profile-use-profi option was introduced in LLVM 14, which
-predates the LLVM 17+ requirement of CONFIG_AUTOFDO_CLANG, so no version
-checks are needed for the Rust or linker flags.
+Allow COW writes to extend their mapping across later extent maps,
+stopping at a preallocated extent or at fs_info->max_extent_size.
+Compressed extents do not stop the mapping, since the write replaces
+whole blocks and never reads them. Keep the single-extent limit
+for reads, NOCOW writes, and writes without a data space reservation
+(NOWAIT or no space left).
 
-Cc: stable@vger.kernel.org
-Fixes: 315ad8780a12 ("kbuild: Add AutoFDO support for Clang build")
-Suggested-by: Rong Xu <xur@google.com>
-Reviewed-by: Rong Xu <xur@google.com>
-Reviewed-by: Snehasish Kumar <snehasishk@google.com>
-Link: https://github.com/llvm/llvm-project/commit/2fc4a4a9d3a87a9e11c48ef25522aa17c2a71003 [1]
-Link: https://lore.kernel.org/r/CAF1bQ=S52KWHopqxksctbBirFEr5Mz1dKKMAoWh-dqLHii3Nig@mail.gmail.com [2]
-Link: https://github.com/ClangBuiltLinux/linux/issues/2188 [3]
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
-Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
-Reported-by: Han Wang <nesthanwang@google.com>
-Reported-by: Yabin Cui <yabinc@google.com>
-Link: https://patch.msgid.link/20261106113800.v2.1.I0b27923381ef34cc99cdf8b65fea2e1bafce6370@changeid
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-(cherry picked from commit 3df238d7a9f5ac7d78115958fd7a36139f61ca34)
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
+Using 1 MiB direct writes to rewrite a 256 MiB file fragmented into
+65536 extents allocates 256 data extents instead of 65536, and leaves
+256 file extent items instead of 65536.
+
+Fixes: f85781fb505e ("btrfs: switch to iomap for direct IO")
+Cc: stable@vger.kernel.org # 7.3+
+Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- scripts/Makefile.autofdo | 3 +++
- 1 file changed, 3 insertions(+)
+Test btrfs/366, in the fstests series sent after this patch, covers this
+change. At 16 KiB and 64 KiB node sizes the test fails without the patch
+and passes with it.
 
-diff --git a/scripts/Makefile.autofdo b/scripts/Makefile.autofdo
-index 32c18df237f1..f5312711883f 100644
---- a/scripts/Makefile.autofdo
-+++ b/scripts/Makefile.autofdo
-@@ -13,13 +13,16 @@ endif
- ifdef CLANG_AUTOFDO_PROFILE
-   CFLAGS_AUTOFDO_CLANG += -fprofile-sample-use=$(CLANG_AUTOFDO_PROFILE) -ffunction-sections
-   CFLAGS_AUTOFDO_CLANG += -fsplit-machine-functions
-+  CFLAGS_AUTOFDO_CLANG += $(if $(call clang-min-version,210000),-fno-sample-profile-use-profi)
-   RUSTFLAGS_AUTOFDO_CLANG += $(if $(call rustc-min-version,110000),-Cprofile-sample-use,-Zprofile-sample-use)=$(CLANG_AUTOFDO_PROFILE) -Zfunction-sections=y
-   RUSTFLAGS_AUTOFDO_CLANG += -Cllvm-args=-split-machine-functions
-+  RUSTFLAGS_AUTOFDO_CLANG += -Cllvm-args=-sample-profile-use-profi=false
- endif
+A COW direct write that starts on a compressed extent still falls back
+to buffered IO, as before this patch.
+---
+Changes in v5:
+- Stop capping later mappings at the length of a short allocation, and
+  drop the zoned special case with it (Qu). With free space in 4 KiB
+  holes, a 128 MiB rewrite now looks up extent maps 137422 times instead
+  of 34553 and takes 0.21 to 0.25 s instead of 0.18 to 0.19 s (3 runs
+  each).
+- Compressed extents no longer end a COW mapping, since the write
+  replaces whole blocks and never reads them (Qu). Only a preallocated
+  extent ends it now. The inline extent check is gone too, since
+  the tree checker only allows an inline extent at offset 0.
+- Keep only the first paragraph of the function comment, and add a short
+  comment at the preallocated check (Qu).
+- Rebased onto for-next 37494188799.
+- Link to v4: https://patch.msgid.link/20261208-btrfs-cow-dio-extent-split-v4-1-8da2b58f78dd@proton.me
+
+Changes in v4:
+- Sent on its own, without the nbytes fixes of v3.
+- On a zoned filesystem, do not cap the later mappings of a write after
+  a short allocation: the allocation may only have filled the rest
+  of the active zone.
+- Commit message: re-measured file extent item counts. The v3 counts
+  also included key pointers in internal nodes.
+- Rebased onto for-next c1cd84c09d57.
+- Link to v3: https://patch.msgid.link/20261206-btrfs-cow-dio-extent-split-v3-3-cb9e447989c9@proton.me
+
+Changes in v3:
+- Cap a COW mapping at fs_info->max_extent_size.
+- After a short allocation, cap the later mappings of the same write
+  at that length (a 128 MiB rewrite into 4 KiB free space holes:
+  35318 extent map lookups, against 294169 in v2 and 32768 unpatched).
+- cond_resched() in the extent map walk.
+- Extent counts instead of throughput in the commit message.
+- Link to v2: https://patch.msgid.link/20261205-btrfs-cow-dio-extent-split-v2-1-03c41b39af5b@proton.me
+
+Changes in v2:
+- Fixes: points to f85781fb505e instead of e9b7b9d9e78e (Qu).
+- Shorter commit message; no code change.
+- Cc: stable stays at 7.3+ (the patch uses extent map helpers renamed
+  in 6.16).
+- Rebased onto for-next 14c2fa7e3d.
+- Link to v1: https://patch.msgid.link/20261204-btrfs-cow-dio-extent-split-v1-1-7d0b7e2b2bc6@proton.me
+---
+ fs/btrfs/direct-io.c | 59 +++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 58 insertions(+), 1 deletion(-)
+
+diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
+index ca0311e352a..9976bb50b02 100644
+--- a/fs/btrfs/direct-io.c
++++ b/fs/btrfs/direct-io.c
+@@ -371,6 +371,51 @@ static int btrfs_get_blocks_direct_write(struct extent_map **map,
+ 	return ret;
+ }
  
- ifdef CONFIG_LTO_CLANG_THIN
-   ifdef CLANG_AUTOFDO_PROFILE
-     KBUILD_LDFLAGS += --lto-sample-profile=$(CLANG_AUTOFDO_PROFILE)
-+    KBUILD_LDFLAGS += --mllvm=-sample-profile-use-profi=false
-   endif
-   KBUILD_LDFLAGS += --mllvm=-enable-fs-discriminator=true --mllvm=-improved-fs-discriminator=true -plugin-opt=thinlto
-   KBUILD_LDFLAGS += $(call ld-option,-plugin-opt=-function-splitting=all,-plugin-opt=-split-machine-functions)
--- 
-2.56.1.987.g2ec0ab4260-goog
++/*
++ * Return how much of the range [@start, @start + @len) a COW direct write can
++ * map in one go, given the extent map @em that contains @start.
++ *
++ * A COW write allocates a new extent for the whole mapping, so it does not
++ * have to end where the extent map at @start ends. Ending there makes the new
++ * extents copy the boundaries of the old ones: a sequential rewrite of a file
++ * that was fragmented by small random writes allocates one small extent per
++ * old extent and stays as fragmented as it was.
++ */
++static u64 btrfs_dio_cow_write_len(struct btrfs_inode *inode,
++				   const struct extent_map *em, u64 start,
++				   u64 len)
++{
++	u64 cur = btrfs_extent_map_end(em);
++	u64 end;
++
++	/* Map no more than the largest extent a buffered write allocates. */
++	end = min(start + len,
++		  max(cur, start + inode->root->fs_info->max_extent_size));
++
++	while (cur < end) {
++		struct extent_map *next;
++		bool stop;
++
++		next = btrfs_get_extent(inode, NULL, cur, end - cur);
++		/* The next mapping will look up the extent map again. */
++		if (IS_ERR(next))
++			break;
++		/*
++		 * A preallocated extent may be written without COW, which needs
++		 * a mapping of its own.
++		 */
++		stop = next->flags & EXTENT_FLAG_PREALLOC;
++		if (!stop)
++			cur = btrfs_extent_map_end(next);
++		btrfs_free_extent_map(next);
++		if (stop)
++			break;
++		cond_resched();
++	}
++
++	return min(cur, end) - start;
++}
++
+ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
+ 		loff_t length, unsigned int flags, struct iomap *iomap,
+ 		struct iomap *srcmap)
+@@ -512,7 +557,19 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
+ 		goto unlock_err;
+ 	}
+ 
+-	len = min(len, em->len - (start - em->start));
++	/*
++	 * Reads and NOCOW writes (into a preallocated extent or an extent of a
++	 * NODATACOW inode) use the existing extent and must stay within it. A
++	 * COW write gets a new extent and can go past it. It needs the data
++	 * space reserved above: without it (a NOWAIT write, or no space left)
++	 * only a NOCOW write can succeed, see btrfs_get_blocks_direct_write().
++	 */
++	if (dio_data->data_space_reserved &&
++	    !(em->flags & EXTENT_FLAG_PREALLOC) &&
++	    !(BTRFS_I(inode)->flags & BTRFS_INODE_NODATACOW))
++		len = btrfs_dio_cow_write_len(BTRFS_I(inode), em, start, len);
++	else
++		len = min(len, em->len - (start - em->start));
+ 
+ 	/*
+ 	 * If we have a NOWAIT request and the range contains multiple extents
+
+---
+base-commit: 37494188799bfe4da990920396a7e2f9cefcf0d9
+change-id: 20261204-btrfs-cow-dio-extent-split-a6f0dab10bdd
+
+Best regards,
+--  
+Ernest Borowski <ernest.borowski.git@proton.me>
+
 
