@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749624;
-	b=zC+Of3AGrgSiEO+zlac85LJ40t0J3u0dv9DysX7CV6m1+7YziGhuIJsgXwTro1q6/Aqg
-	 o9EdfeObfZYxSCQ6mP3GqEUgsNwE/yosSGiwokQkpJbWrK8VtdO5fIGP5uKX/bTd9PhBb
-	 tCSeOgEHuhL6dNxm6n0fEJ+PyG7j4JhAHf3HuWsXOxvJGPLtqSovQYbLd3nC5nqi6ZtpJ
-	 Qer+37V69sFcZptylktgSHKGViGT+uZRRRNrJJeL6bPALcfP/7gUsLUqQznNGP1yTsWnH
-	 VG4VlGx2SSDUl0FCmeuTdblwNUSzkn7kL9VrT52x95A6VA3FK9FrCWZLFGY14aqMj+w==
+	t=1796749642;
+	b=kgfNslDv7lyG2o5oechfsi18HjJ0aAnwOvAQ+VN0CCSmvBYoXHmlI2IEiMlpPPt/3uIl
+	 7XMJbOpzpMG69SrTrasoR73QE202BLW4KNan17/ZuA0fsAuwuarZdsrsrhvj+p/X1TDrZ
+	 kBMwkXoOuEEm1QZ3y+UNxru72rP0NU2kK3tpqFibPMPk5/+0UxVURGLmIeyxFbPe85ezq
+	 JrGPCTBKNjRbUoMc1lxia+0jUxyAYxJI2tnB/r6UwWoz8/jc6ogvk1GXs7/U88UydHNWY
+	 JU5c7r9zGGjGNp/mvb3W2hg3kUWLYAmarGFmxafySJ32hC8S5QvBsra3Jk1zOw/9/PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749642;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3OZpgFhlp3UXcLiQMql+jeSHUUizuAMBsnzPyAgDP2w=;
-	b=NiJoYi/R72lrnyau0cwpdvI89SNZviHJeLXKl/DAxMx3bVlY7dKiAJbJq3u6zXkyaBk/
-	 zIWpzf6zkvVHhowPt+QTVEMlcRPvpg2F2xvQTUfzxd3z4SFhzVH8DfhYIbTYhPckIYemg
-	 zj3mwrV1yRwKMtEO1MSAFxWfuDhxnjdNkUnx3JcqZtgU/CxnctMcMN3XJXDAcSSXI/e3P
-	 lHlS2YZM+PrMWLlJb4bcyIrRkMYPtHWoNMDfN5QWLbVumXvEXhJA4vOjQfikUBEFC8fQL
-	 YmtiX6I8elscn5vREGS593ipVMBeCaEeb18Z3tItbR1MUXVcxXr+LzSkwhKI1J4h3Jg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Gr84W4i4w0dHfC+uaPAiST+cdHyoIwfq/08bPEpR+J4=;
+	b=H7PKdgizGKHBYF+d0XaAnL5MPtPTnQHYnRyzHpNOYb2PafY1jeye5ypGLiRTIoQ3BQSq
+	 4TdlswMu4SJ8BMsRL06EJINbhthB9TUGG3Nb/wKhN7R+gAbv3TUFU5+/1duL/VL5DeQVh
+	 Z1jTU6zwXPpLDIYVx0nu8c83U+h3rtq2G740CGys4LlxZNmY6l6MJ3/Z47C2IjHZc3jnW
+	 0w+EK0z4OO64nFPPe3VIql16NtuW1UeReBdZLgNzOT4vgZSoIvMKqlgQkjVGhocc9z8N5
+	 yK6QT4o7WMZkuVU6DCp/M9V3AMus+RFri/OobKOQGmMIvT0Tul7/oZm7zIJ3iV68OJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9fv30ps;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eQR4/kGT";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F87606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:07:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C139606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:07:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9fv30ps
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F21BA1F0092B;
-	Tue,  8 Dec 2026 17:07:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQR4/kGT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 644DE1F0092B;
+	Tue,  8 Dec 2026 17:07:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749623;
-	bh=3OZpgFhlp3UXcLiQMql+jeSHUUizuAMBsnzPyAgDP2w=;
+	s=k20260515; t=1796749642;
+	bh=Gr84W4i4w0dHfC+uaPAiST+cdHyoIwfq/08bPEpR+J4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y9fv30ps42ma0vSZGH05cOjibAflhWuSKbDC2AaVSj6y6ZogmTr4SZ7qsrH4uAt2T
-	 KaGYZp/2HCHYB3PrKpV9AZ6lI7tisUN18h6gKOw7Lq01lSbLdv66ajJKOEW0TljXHp
-	 MYxfjJm68iat+41h5cSBBqBtQHsPnWarfBmm8LeSUB+tKCSKTUvrWI3c9C1Ybt7N0J
-	 jVsuOhLWoeTirE1cp5qZJ68dbgqmou0q3Wp8B0W/whFJJTSfjxrNz+Pk+gdKob3FN9
-	 RbOjkNcoAZJ0z6li8hcXu+fn7LuGmyf0EEtssF7Oy/DopcCC4Z+0w/UW0oUm7Bz52E
-	 wCPcK/d1cYpNA==
+	b=eQR4/kGTAUV5nQE+m/PpnfbKDCBCutziL86Gnz6xGYhSAyoWcgBcARcAHXKCL91z7
+	 37zidjSm6TsfqbW3AU5xD/qs8IBqk9lmOlawEwxQIsogOBoZ/pbhdT477uGgE3Dc2g
+	 ZR49+vgeBvMC9UgXEh3s1xPObvJTUhYvq0YQevlzzfWAokBbDvDu5wAIPY1WUKEgnB
+	 6Ohf0miSud820xKF0DRcK8TD7Uz+S/s1flVH1A1k273HEtsqcp5fUXVtbBEgFjcVlh
+	 i0Qx+SkPIvEDSnwtkE8UBapU756ToFmJwmWk0QnzM6+uVKK2AQ2FQ/XggrDHZV2fGX
+	 stfkje48fKE5Q==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	=?UTF-8?q?Cenk=20Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
 	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
 	Zi Yan <ziy@nvidia.com>,
 	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] mm: flush stale TLB entries before installing a CoW'ed folio
-Date: Tue,  8 Dec 2026 12:07:01 -0500
-Message-ID: <20261208170620.3011743-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] mm/vmscan: flush deferred writable TLB entries before unlocking the folio
+Date: Tue,  8 Dec 2026 12:07:20 -0500
+Message-ID: <20261208170635.3011910-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120703-remote-eggshell-9283@gregkh>
-References: <2026120703-remote-eggshell-9283@gregkh>
+In-Reply-To: <2026120753-handstand-submersed-2890@gregkh>
+References: <2026120753-handstand-submersed-2890@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,100 +62,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-[ Upstream commit a643a82e27eeb681cff6f8c1270eb565579d6157 ]
+[ Upstream commit ca13678be3c2a07a903210d92c1ad8f4a9bf1c66 ]
 
-Zapping PTEs in zap_pte_range() defers the TLB flush until after dropping
-the PTL for clean page-cache folios.
+try_to_unmap() with TTU_BATCH_FLUSH transfers the PTE dirty bit to the
+folio and defers the TLB flush.
 
-A concurrent write fault in a MAP_PRIVATE mapping can then CoW the
-page-cache folio and install a new anon folio without a prior TLB
-flush:
+Reclaim must flush the TLB before unlocking the folio, otherwise stale
+writable TLB entries might be left behind temporarily: writeback started
+by other mechanisms (e.g., fsync) will not find any mappings in
+folio_mkclean(), so it will neither write-protect nor flush anything.
 
-	CPU0				CPU1
-	LOAD(ADDR)
-	 -> #PF
-	    installs R/O PTE -> A
-					fuse_open()
-					 -> invalidate_inode_pages2()
-					    -> zap_pte_range()
-					       clears R/O PTE
-					       // delayed flush
-	// Other CPUs (incl CPU0) still cache ADDR -> A
-	STORE(ADDR)
-	 -> #PF
-	    do_cow_fault()
-	    copies A to B, installs R/W PTE -> B
-	    // no TLB flush: PTE was none
+A write through a stale TLB entry after the folio was cleaned gets lost
+once the folio is reclaimed.
 
-CPUs with stale TLB entries will still read from the old folio while writes
-go to the new folio, until the TLB is flushed.
+However, reclaim currently does not flush the TLB if the now-dirty folio
+does not get written back (e.g., gets activated or kept instead). Fix it
+by flushing right after try_to_unmap() if the folio is dirty, which makes
+the existing flush before pageout() unnecessary.
 
-We really must process pending TLB flushes if we are not faulting the
-same folio back in.
+For dirty page-cache folios that reclaim activates, we will now flush the
+TLB immediately after unmapping them instead of batching the flush, which
+is the right thing to do. Performance-wise, it shouldn't really matter
+much, because folios with dirty PTEs are usually young and reclaim won't
+even try to unmap them.
 
-Fix it by flushing the TLB before installing an anon (CoW'ed) folio in
-set_pte_range() if a TLB flush is pending. Zapping itself stays as fast
-as before.
-
-Other faults are not affected: unmap_mapping_*() users only remove
-folios from the page-cache after their own TLB flush, so until then, a
-refault maps the same folio again. The exception is a concurrent
-invalidation that removes the already-unmapped folio from the
-page-cache before the zapper flushed the TLB; that is an unlikely corner
-case that we'll not handle for now.
-
-Note that we don't care about MADV_DONTNEED followed by a new read
-fault, as MADV_DONTNEED only guarantees its semantics once the operation
-completed. CoW faults will flush the TLB either way.
-
-For example, imagine that MADV_DONTNEED zaps a page-cache folio and
-doesn't flush the TLB (but still holds a reference). If the page-cache
-replaces the folio, a new read fault might map the new folio without
-flushing the TLB. That's okay, as MADV_DONTNEED did not complete yet.
-Same applies to MADV_DONTNEED of CoW'ed folios when re-faulting the
-page-cache folio.
-
-Memory reclaim, which removes folios from the page-cache before performing
-its own batched TLB flush, will be handled separately.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: Cenk Yılmaz <cenk@deepfinresearch.com>
-Debugged-by: Cenk Yılmaz <cenk@deepfinresearch.com>
+Fixes: d950c9477d51 ("mm: defer flush of writable TLB entries")
 Cc: stable@vger.kernel.org
-Tested-by: Cenk Yılmaz <cenk@deepfinresearch.com>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Link: https://patch.msgid.link/20261118-file_folio_flush-v1-1-e9e739ed14e0@kernel.org
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Link: https://patch.msgid.link/20261118-file_folio_flush-v1-2-e9e739ed14e0@kernel.org
+Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Adjusted the context in set_pte_range() to place the upstream lines between the single-page assertion and the three-argument folio_add_new_anon_rmap() call. ]
+[ sashal: Adjusted the deletion context to match the existing pageout(folio, mapping, &plug) call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/memory.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ mm/vmscan.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/mm/memory.c b/mm/memory.c
-index 35a9457042bad..376f163f9d09a 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -4420,6 +4420,12 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
- 	if (write && !(vma->vm_flags & VM_SHARED)) {
- 		add_mm_counter(vma->vm_mm, MM_ANONPAGES, nr);
- 		VM_BUG_ON_FOLIO(nr != 1, folio);
-+		/*
-+		 * Concurrent zapping might have dropped the PTL but not flushed
-+		 * the TLB yet. Flush before installing a new folio.
-+		 */
-+		if (mm_tlb_flush_pending(vma->vm_mm))
-+			flush_tlb_page(vma, addr);
- 		folio_add_new_anon_rmap(folio, vma, addr);
- 		folio_add_lru_vma(folio, vma);
- 	} else {
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index d099623bd3ceb..8c22e8d0b0ebb 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -1958,6 +1958,12 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 				flags |= TTU_SPLIT_HUGE_PMD;
+ 
+ 			try_to_unmap(folio, flags);
++			/*
++			 * Flush deferred writable TLB entries before we could
++			 * drop the folio lock and others could start writeback.
++			 */
++			if (folio_test_dirty(folio))
++				try_to_unmap_flush_dirty();
+ 			if (folio_mapped(folio)) {
+ 				stat->nr_unmap_fail += nr_pages;
+ 				if (!was_swapbacked &&
+@@ -2014,12 +2020,6 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 			if (!sc->may_writepage)
+ 				goto keep_locked;
+ 
+-			/*
+-			 * Folio is dirty. Flush the TLB if a writable entry
+-			 * potentially exists to avoid CPU writes after I/O
+-			 * starts and then write it out here.
+-			 */
+-			try_to_unmap_flush_dirty();
+ 			switch (pageout(folio, mapping, &plug)) {
+ 			case PAGE_KEEP:
+ 				goto keep_locked;
 -- 
 2.53.0
 
