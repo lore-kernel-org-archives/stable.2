@@ -1,104 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716371;
-	b=A4y7OvhmJt4gEFKgJjaPVtJLk78fia6uyRpMlSRH5b7V/0cAHBLyCwi21q+5DwXCbkfg
-	 XglRF8Xzppkbhg7PRzsoQdeWZXGIclpwlfMtjtzuE/OtCPZ0MLcMNkZ2iq4yJD05sRKzy
-	 yK3+5CVjTgJRhdyGJ3q3zCP4/unH7Ee+lgsRFu/AI9icTjlQTplVLaOUtQ/2OK0ms4LH6
-	 9kdwbDLL34Wcyb/SHn/MsL6rZAqkn7eZcZ04zS5j/6YdqeO8Z10BnStwvExdQ+2h8fYmf
-	 hpfmAj79E1CU9VvKBXxscvW57aM5YgZ+Dq8wAAVAzi53gXxCl5bGNUXBaEAnaYwIJRw==
+	t=1796716409;
+	b=HqS/TlJqX91OsyZsWCDYWkmU1LiaaEbNwHfPf6xBT+EV/r5hwtp72mOFyYXMyd9wrdMY
+	 IfGUQniv4jl95Qm09vbAXuNV/D5lnbpoqA4Y8aAoRBAUqjG4TcAPn8CeHAcXjc33a7Y11
+	 5rSU/7Wh4of/xiFLazfmoOD6Au1eEz0VR5I+1FiB6SDjoE1h8uN1OSt8UFaJIfvrfpiXH
+	 vgpUn3PKJHhGufB50/dnVDE+dzUmfYAqA9BK5hk6jygZwxYIr3cCnnkDtLX879+kRJcE4
+	 oDs8x50daP1MtWZikoQAJYwCOnD4/BwIKpEIlBlKo0nruOv5Peerm+8T1OHNuFrpzHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716371;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=mUmedrkDnplD4mRDWF4StwODeYlPRqS9hqXDcpdpF80=;
-	b=zXmPX3ZrADXVzE6zLJrlrD8wSKokeymTFmG30e1Fc9MsSAOcyfZeNd3ms1i5R1UwYEQV
-	 oiOoYGOmKkxo/5MERaxEy4BWkY+0J/CfYZ8lw75D6SZhLag6fp3eYY6etUK/eqgkq30g6
-	 u4SpGTuYAY8KQzcrsN+tev73D8jSj0Ys2ab0G2NHAxbEWs2jx0iGQBNAtYqoiFAfGsndl
-	 1ylasT3WQGpjdJeQo080uFXzjHrHyoxtj+t0TwG32iJTkvhupoHst45+nHZkTM30SSnCJ
-	 mFIaPfQD6W0LKvxT+GvAUfX+HNrTl/E8TbYXmIxqEYlhyJcnrpVdlO6WM3r+NDkYJ8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716409;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
+	 Content-Type;
+	bh=J8HUIqXAN6sVwJTFkIFYtrLDtGNnZ5adu1F3rEctQJc=;
+	b=W3CHEGwE2suJlfUJt0qCnvR8eIkhYklw4lUJVbQwTGo8EbHU85knoQvb2UxIt4aCmTo1
+	 R8mvLBxxg30KAA6Zb8YPNmfkjtl59FsBC4MIQ1zLMtnm0peC4BH52P5cGa3cigdsoHjGK
+	 95y34sUO8V11Yg8STIkuNSPkLUZPKzN9Af2h9/OK56VdmrPEsf4BS+x01ZFEj1V3A0LhM
+	 NDQGAjg7ACqQQvzEhO2VU2Uv7U34KEE2M7+Sy5HVknmLBiuljG6Y55FhcJDJVWlkiwv5a
+	 X32qxGWugrpvsYlkT39pToaMxJUcGkkGpuBQMqTpt5ybqvnrIPfJ5zRMtILATKFF1sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ecAKCVS2;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=EqVRaZ+m;
+	arc=none smtp.remote-ip=209.85.222.225
+Received: from mail-qk1-f225.google.com (mail-qk1-f225.google.com [209.85.222.225])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D81F1606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 07:52:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D81F1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D7A606A339
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 07:53:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05D7A606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ecAKCVS2
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce14e15a4b4so745095a12.1
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 23:52:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796716370; x=1797321170; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mUmedrkDnplD4mRDWF4StwODeYlPRqS9hqXDcpdpF80=;
-        b=ecAKCVS2FPlyU3R3q2inBDfQapguy6B8zeWcrDbGn4WQbohALE2o2BQHGaRwSCQ+Ak
-         W83zCmT4jHx3zYC4EttG3nmMxrsJ1A3HRkTmRSe+KaWIrj9Rv78HcJtqZoIvmWqwSkq7
-         10aIOc5nAuskY5lfsRh+cu84Akfa/WVXo0CnUz/+srdJdyOz1f1+Bfoz2Pu6f8jGEib4
-         AWpUu/Ghk4JIh6o3xoxfj6SWIaIIla9Vr1/UHy8XvcwHY03KlDKo2mWYV3znua6ZTFZR
-         7BOQaCoLJgndpXdcxr2QXJo4Vj5gOJKHcJIkLByKWbMuWHCtI7fGyICRFV8uIcRgLDEe
-         kwwg==
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=EqVRaZ+m
+Received: by mail-qk1-f225.google.com with SMTP id af79cd13be357-9496317b730so491865385a.1
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 23:53:28 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796716370; x=1797321170;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mUmedrkDnplD4mRDWF4StwODeYlPRqS9hqXDcpdpF80=;
-        b=1HPCjZiJZyxIHRIsQNv1VNtNrH1elEzzFLmjxCGw3PyxbISusUvjZjvQRzenwBYToN
-         vatDIakY5L3LOSAUzjySKzEO3CTpQ94PoXB1s7igbBEZuktqSdpbYDF4B8xXbq0NeQqG
-         4sHtRX57CB8nyHHoOxpi6yzUUVOjZfB4tgEw6Hd9/Ao1H20vSaYrJ9fpxt9WxawLTgW8
-         NmUQW8KUisSFAzfqUqTxIEhXzk0eYMoOz3Sm2ijzsI+hfEsn2dhndsl3KgDnLDfc5ewA
-         WH6vEQyR6OYICg6F19ZN1MjDM98ybBPIn182+yz2iELYsuJljz3xFtfbWrIn6Eej1RB4
-         I1BQ==
-X-Forwarded-Encrypted: i=1; AL+hErGwCVpOq87qgvOz1bLxKNGG0RYNzZEMIN3JX6if/V0kZgs7RZ1VScwgX4Kld/oEoW/o1lv2V3A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGT5Rgm+xALW1glD8Q0T8kE4SBVfNx1zF+/SqRmE3JEjN5O0chy
-	NbVmRtWn/kDXqo1Ea34LDzYp3COhvx8dRfGKnJRDwF1vgSKPRhdxm3jfYJkVaP/6
-X-Gm-Gg: AZFdTZcec5GfJjHrS4cCUh5oIGclevKQ4VSw/vOALFxCuQTqeWB4Z+jtOGtIuPQG1ZV
-	/vozaZa1I3c6ZbyB1NseJzt4Wa7fAfmQ/PxX6C/WB0l+geN++f1zyP8+HlQcCpWI7u8cSsBG/uU
-	WpB+dRatWjzQdXQpPrQw9jHzF7JtOc2z4kELaQBQyE999U3xXjIns56Jhfv7N211w0v+yPhwluD
-	8BpYSEvIoAqz2XnYZyWV/+Z0qUjVEBgZso8hARh5sszrFyvJE7XAb65gHwWsrlXf2qfT4bRYHLK
-	2+FleQOschYTjQKR4Clxc2J6fYdEjA7+Kd9Z1QWsiMIfb4YLSHwvg0Or7/3uFcaSIJdqTnJ5uE2
-	Dy7KSFy3fO284CB+qqTXUj9y+vSK1rjOycn5XGffZSRgxi5HrEHtRkFAXq1fnGK0sDFF3qmm1Eb
-	jKobaLGQwjTG1cl8DWHhbro6GR+BLZ5TT0npnrSKB+52Ztw74Ly2GKxjU3u38DtwSWUO2i3pcAH
-	BG4Rm9qfoWiRUvA+SgkeQk56lxcLZnnzY4NsFs2wT9v+9L2Bn9ZLUA5bYcWEu9K3kXyC8ru1NN7
-	xD7oNedtAhTokV9XG2WwEmhbK0TvZde8Xk1xMw==
-X-Received: by 2002:a17:90b:4d8c:b0:3b5:35eb:5e88 with SMTP id 98e67ed59e1d1-3b5e064c9b5mr10806406a91.27.1796716370052;
-        Mon, 07 Dec 2026 23:52:50 -0800 (PST)
-Received: from ysq-QiTianM428-A376 ([111.201.209.250])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd40701sm2972456a91.11.2026.12.07.23.52.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 23:52:49 -0800 (PST)
-From: Shuoqi Yu <yusq77@gmail.com>
-To: Andreas Hindborg <a.hindborg@kernel.org>,
-	Lyude Paul <lyude@redhat.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>
-Cc: FUJITA Tomonori <fujita.tomonori@gmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	rust-for-linux@vger.kernel.org,
-	Thomas Gleixner <tglx@kernel.org>,
-	John Stultz <jstultz@google.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Anna-Maria Behnsen <anna-maria@linutronix.de>,
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>,
-	stable@vger.kernel.org,
-	Shuoqi Yu <yusq77@gmail.com>
-Subject: [PATCH v5 0/2] rust: time: keep Instant invariant when adding/subtracting Delta
-Date: Tue,  8 Dec 2026 15:52:25 +0800
-Message-ID: <20261208075225.10280-1-yusq77@gmail.com>
-X-Mailer: git-send-email 2.55.0
+        d=1e100.net; s=20260707; t=1796716408; x=1797321208;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=J8HUIqXAN6sVwJTFkIFYtrLDtGNnZ5adu1F3rEctQJc=;
+        b=WLfBGg6apl9cZ29PZKu3MPXPqRgMviRDr4LqR+2PiZq6i/KHHyaB+NZp8wIy0OkUHf
+         ByiK/k0vCkrqcvQUr3RYuQ/Og0qFFA+SxugKOLq3X9kPaGMRQ+zhMG5h9b+Z3LuDIWgQ
+         Kt3BVOLlNaKK9NEBdNyIQw01ipZIYM+xWDQ0avCgMBZ4ytqOxvO887d0s5Lh5OGQnmsL
+         5g6klHYMx8AXSNtQm/qfVcH334J3yYwCexE3t5rjD6MEW/hI8vLJeFJjDdRUK1AjqNAa
+         cVQH65ICW55hWheRbBZldxOMFLM5nq/B7itTmt57lRIukQXYkIHeff4B5XxZmBCWV0+k
+         uNIQ==
+X-Forwarded-Encrypted: i=1; AL+hErEotR1iE6BSmo3PBs7AYCM01jCggyEepy8VRh2y2Ds6DU/AF35QesrU2JIg+Rup24nFj+MGaZs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ChgxtJICdc5updVRYAILfyPYOsQjtHWrnAO27FYg8O5A9XIVN
+	XMUox0ZxvVojTVZGMyZRClG3hmWM1qwvUvzJCkLK+6o13cuTbLU8sVtiJdUN0sYYTMIBk9+JcDU
+	MxxbyMveaa++T0Z9RFH2MsfcWIFFL2WjNVrF5Tr6kww3l4d1VuK2nKU/fJLZwJbuVTfhJM7dQdy
+	Pf0vAgyZ1IkR3BmV8PrvUBnD8MPIUxo9zesOUsDhJqv0r+Zz9H1Z5odew8MNb9dJYE/Fcxhd9kD
+	f9ctAz43tE=
+X-Gm-Gg: AZFdTZegGuHttxcg3JREW6I0w6k6Ock/gN8RSv8Y3sc8HgW1SW7nqsahj2500OAd4BY
+	ARoJBLRO3L2N3MjbZb/TPXUdClKI4/jEWhIaNxgRsIiHFak8tGpXHkJ1ZuL7uFL7RfZa3qoxc3J
+	zIoKqhVZpU98FqiD1+AI682OfohmGSuVNAeIAkojZJN1QveAsPDLS6uxXRQXrtwEEadiWGmZG55
+	dV3ZhP+70dd0u/Xe17a6499fOXfY1tXzmIghAAoMLRoXQKKU/YdEvkQml2GU222p6/EypWzMZIq
+	sz+k15GWdek1ssnHmS4fvRzRv9pl50FQ5DrWOgMktpfYNH6dgKB9vJyvJ89a/7S/40hXgn551me
+	5JZt3cQcvLMrjcGb9nRQJ5lQI7aRkfHb99hwSnkWQ2hFZ+WJLa95NYnYmQ/v882L9sGsDvMUtWJ
+	LRyDD9q0hhu6VNCk1aF7D5tb2LydYsf0YpqHc=
+X-Received: by 2002:a05:620a:1727:b0:939:f49c:1b30 with SMTP id af79cd13be357-94a827b875emr2171588085a.13.1796716407808;
+        Mon, 07 Dec 2026 23:53:27 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
+        by smtp-relay.gmail.com with ESMTPS id af79cd13be357-94a7e7a771dsm89627985a.14.2026.12.07.23.53.26
+        for <stable@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 07 Dec 2026 23:53:27 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-ed1-f69.google.com with SMTP id 4fb4d7f45d1cf-6b6fb975053so591342a12.0
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 23:53:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796716405; x=1797321205; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=J8HUIqXAN6sVwJTFkIFYtrLDtGNnZ5adu1F3rEctQJc=;
+        b=EqVRaZ+mftOhLf3UV0VNfW3czX23kssIL+7LzhW4rycyiV8a3sd6I1qLBJjewVi+BM
+         jeDjoDLkucgUEoYuuHwrfRuvRosTVHVaYkjbvUzn4hSZaKWvHhGudFbmPdJVHj9m70uF
+         VbLnA0fdrh6OxdCgiGuWcorrP+DLui9qV70aw=
+X-Forwarded-Encrypted: i=1; AL+hErElKFjJEaFmkxKGjTSpfrIoD/HyCAujcsBVKNfH6V+0qCPZQ2JFAFodkTD+5k5wDUvdWPT4UlM=@vger.kernel.org
+X-Received: by 2002:a05:6402:2714:b0:6ba:144f:ae49 with SMTP id 4fb4d7f45d1cf-6bcc213f1d4mr6995784a12.27.1796716405620;
+        Mon, 07 Dec 2026 23:53:25 -0800 (PST)
+X-Received: by 2002:a05:6402:2714:b0:6ba:144f:ae49 with SMTP id
+ 4fb4d7f45d1cf-6bcc213f1d4mr6995775a12.27.1796716405284; Mon, 07 Dec 2026
+ 23:53:25 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,37 +98,175 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+References: <20261208054141.95947-1-narcisav.kernel@gmail.com>
+In-Reply-To: <20261208054141.95947-1-narcisav.kernel@gmail.com>
+From: Michael Chan <michael.chan@broadcom.com>
+Date: Mon, 7 Dec 2026 23:53:13 -0800
+X-Gm-Features: Aa3M54o48Pquu-1Np9xnRBIcWuQNQMF16x-r2ffWGpsWUqF-wRmBMRf61MJcO28
+Message-ID: <CACKFLi=a-y81DFFKDjaZKU_F6HBnOZsd-Jtsn1jA_DJ2GkSpuw@mail.gmail.com>
+Subject: Re: [PATCH net v5] eth: bnxt: split TX buffers that don't fit in a
+ single BD
+To: Narcisa Vasile <narcisav.kernel@gmail.com>
+Cc: Pavan Chebbi <pavan.chebbi@broadcom.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Coco Li <lixiaoyan@google.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Joe Damato <joe@dama.to>, netdev@vger.kernel.org, 
+	stable@vger.kernel.org
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
+	boundary="000000000000231a4606621aa3e5"
 
-Hi Andreas, Miguel, Tomonori,
+--000000000000231a4606621aa3e5
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This is v5 of the Instant + Delta invariant series.
+On Mon, Dec 7, 2026 at 9:41=E2=80=AFPM Narcisa Vasile <narcisav.kernel@gmai=
+l.com> wrote:
+>
+> The TX BD length field is 16 bits wide. Since BIG TCP raised
+> tso_max_size to GSO_MAX_SIZE, skbs can exceed 64KB.
+> A single frag can be 64KB or larger, e.g. with MSG_ZEROCOPY from a huge
+> page or in the case of a frag filling a whole 64KB page on arm64.
+>
+> The driver silently truncates the length of these oversized buffers.
+> For example, a 65536 byte frag becomes a zero length BD, so the NIC sends
+> malformed LSO packets or stalls the TX queue.
+>
+> Split these buffers over multiple BDs, at the largest 4KB multiple that
+> fits a BD (0xF000), so that a 64KB frag (e.g. a full page on 64KB-page
+> systems) becomes 60KB + 4KB rather than ending with a 1-byte BD.
+>
+> Splitting can add up to 8 BDs to a GSO_MAX_SIZE skb. Raise the minimum
+> TX ring size (BNXT_MIN_TX_DESC_CNT) and the point at which the TX queue
+> is stopped, so that a packet of the largest size always fits. With
+> MAX_SKB_FRAGS at 17, the minimum TX ring size grows from 19 to 27 BDs.
+>
+> With CONFIG_MAX_SKB_FRAGS raised above the default, an skb can need more
+> data BDs than a packet can have, either because splitting added BDs or
+> because it has more than TX_MAX_FRAGS frags. Clear the GSO features of
+> such skbs in bnxt_features_check() so the stack segments them.
+> Also linearize skbs that still need more than TX_MAX_FRAGS data BDs in
+> bnxt_start_xmit(), so that the BD count in the long BD never wraps.
+> The check in bnxt_features_check() is not enough, since the skb size can
+> be modified afterwards. For example, validate_xmit_vlan() can push a
+> 4-byte VLAN tag into the head after bnxt_features_check() has counted the
+> BDs.
+>
+> Found by enabling BIG TCP on a Broadcom NIC host.
+> Tested on x86_64 with the tso.py selftest and with tcp_mmap sending
+> MSG_ZEROCOPY BIG TCP traffic with frags larger than 64KB.
+>
+> This patch relies on commit 3cb430e62c83 ("net: bnxt: Use dma_unmap_len
+> for TX completion unmapping"), so it can only be backported to stable
+> trees as far back as 7.1.
+>
+> Fixes: b6488b161ab2 ("bnxt: Use generic HBH removal helper in tx path")
+> Cc: stable@vger.kernel.org # 7.1.x
+> Signed-off-by: Narcisa Vasile <narcisav.kernel@gmail.com>
 
-v4: https://lore.kernel.org/rust-for-linux/20261204083408.229840-1-yusq77@gmail.com/
-v3: https://lore.kernel.org/rust-for-linux/20261203092101.63850-1-yusq77@gmail.com/
+Thanks.
+Reviewed-by: Michael Chan <michael.chan@broadcom.com>
 
-Changes in v5:
-- Rewrite Instant±Delta with checked_add/checked_sub and a shared
-  from_checked() helper (Tomonori / sashiko on v4 1/2).
-- Do not restore Instant::from_ktime() for the tests; build fixtures in
-  the KUnit module with an assert that ns is in 0..=KTIME_MAX (Tomonori
-  and the 0day dead_code warning on v4 2/2 under CONFIG_KUNIT=m).
-- From / Signed-off-by now use my real name Shuoqi Yu (Franklin-Qi was a
-  GitHub nickname).
+--000000000000231a4606621aa3e5
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
 
-Tested:
-- LLVM=1 rust/kernel.o with CONFIG_RUST_OVERFLOW_CHECKS=n and =y.
-
-Shuoqi Yu
-
-Shuoqi Yu (2):
-  rust: time: keep Instant invariant when adding/subtracting Delta
-  rust: time: add KUnit tests for Instant Delta clamping
-
- rust/kernel/time.rs | 130 ++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 106 insertions(+), 24 deletions(-)
-
--- 
-2.55.0
-
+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
+DPVtLUtep/P3evQuAtTQRaKedjamBcUpJ7qUhBuv/Z07LlLIlB/vfNSPWe1V+njTezc8m3VfvNEC
+qEpXasPSfDgfcuUhcPR+7++oUDaTt9iqGFOjwiURxx08pL6ogSuiT41O4Xu7msabnUE6RY0O0xR5
+5UGwbpC1QSmnBq7TAy8oQg/nNw4vowEh3S2lmjdHCOdR270Ygd7jet8WQKa5ia4ZK4QdkS8+5uLt
+rMMRyM3QurndiZZJBipjPvEWJR/+jod8867f3n0CAwEAAaOCAd0wggHZMA4GA1UdDwEB/wQEAwIF
+oDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3Nl
+Y3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEF
+BQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1Ud
+IAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIB
+FiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAy
+hjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJAYDVR0R
+BB0wG4EZbWljaGFlbC5jaGFuQGJyb2FkY29tLmNvbTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNV
+HSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAdBgNVHQ4EFgQUJbO/Fi7RhZHYmATVQf6NlAH2
+qUcwDQYJKoZIhvcNAQELBQADggIBABcLQEF8mPE9o6GHJd52vmHFsKsf8vRmdMEouFxrW+GhXXzg
+2/AqqhXeeFZki82D6/5VAPkeVcgDeGZ43Bv89GHnjh/Vv0iCUGHgClZezpWdKCAXkn698xoh1+Wx
+K/c/SHMqGWfBSVm1ygKAWkmzJLF/rd4vUE0pjvZVBpNSVkjXgc80dTZcs7OvoFnt14UgvjuYe+Ia
+H/ux6819kbi0Tmmj5LwSZW8GXw3zcPmAyEYc0ZDCZk9QckL5yPzMlTAsy0Q+NMVpJ8onLj/mHgTk
+Ev8zt1OUE8MlXZj2+wgVY+az2T8rGmqRU2iOzRlJnc86qVwuwjL9AA9v4R13Yt8zYyA7jL0NiBNP
+WaOSajKBB5Z/4ZVtcvOMILD1+G+CVZX7GUWERT9NRXw/SyIEMU59lFbuvy4zxe3+RbOleCgp3pze
+q8HE2p9rkOJT3MkCNLxe+ij4RytIvPQXACsZeLdfTDUnjeXCDDJ9KugVhuqMelAZc4NissPz8FOn
+2NK++r5/QamlFqYRhsFxSBIvhkh2Q/hD3/zy4j17Yf/FUje5uyg03FblSBOk2WYpRpXEuCpyn5pb
+bYVIzfhQJgwGfO+L8BAeZIFjO1QL3s/zzn+RBlTl4wdDzh8L9eS+QEDhMcSsqb4fFRDbsoVuRjpx
+R5MunSUzk4GcmmM19m7oHhPGeKwIMYICVzCCAlMCAQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UE
+ChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMfR2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0Eg
+MjAyMwIMZh03KTi4m/vsqWZxMA0GCWCGSAFlAwQCAQUAoIHHMC8GCSqGSIb3DQEJBDEiBCCPz/Z8
+Tu+gFbobLqhx+KkY7w6HoDCxMT3R3to4i8JI6DAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwG
+CSqGSIb3DQEJBTEPFw0yNjEyMDgwNzUzMjVaMFwGCSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEq
+MAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCG
+SAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQBIDzkicCWrN8+3bke76Vm7w8dAJvJvGSM/fIrF6A8F
+PAJFMHw+b6g8ADIDvYf5dhkAjDTcDK4RbbQglc1VazCstn+h4xyBnOCqDU71RTgtHgpLlovhgr2G
++UouW4C/H5l85OSk8RuC4cQcShJA/HRrNrnGMcjdmV06iTYkb3fBE5FF5r08BryNvImj1W2dTTNq
+MMHFkJGp348v16BYTEpFgq6w9uc2IOWm2B6GckpEZRQJEByRGuQlLbV5JMCrqSSpxWRUSVyx9MMg
+OLwHLhJ80Hn1VUyAapwwS5N7Iat6hz3QVPbSeZgcL9tHD+JeT8aDl1c0Zivj4OpXYR88F4wF
+--000000000000231a4606621aa3e5--
