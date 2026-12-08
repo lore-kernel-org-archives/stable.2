@@ -1,75 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744768;
-	b=oepqgYv9gIUvGvFYTqmnjHOfQt9kM4cl+ArTqx+IGzo2LP5EFfKGWKsMGzYYnbR9LImr
-	 WNmsJOQJce943zPQtImNvQfH9lWpeHlK1OGAEMoyZz+3akqJydUYTMpUfKRdAI1i2FTjT
-	 zjR8aMTScAgY+B8K2rRmtV8DWlZ/af1O08M4h3vD8laVyyvSNqzOcRj5ZIVX+wYTfADWL
-	 Edr19WXx84slU8Hnezt+bvbRrX3g5zUY57Xtsd/DUaWG6MEHUY0uHXlrQ1XktvsBrOpBB
-	 bmbyI4G9XTCzqcNHr/szzGCu6XJfBpz5nh8h2xFTB4JiOhCtGjL4yOMMjob04nLoz7w==
+	t=1796744801;
+	b=HgnGaAHq3FgZsfsXcdxvMsYyGLiIKDICU6nnr9ez1JibvbE5PZDK8cetYW3CfZLFXsnA
+	 QZrkrIsWxJyvGkpSfJA2ATkPlcWwo1bp9bcozwe3i8sVplH23IKlyBgrCUtTk2+psmz8/
+	 gzaOykRAtG8Ox5d5wqMttoIOm5yJ/w4JMbDFBIGRSbT8sxR3aiD/N/9Gs4I5RiSPxbitX
+	 6c16ezHPmJdCDDASJGI4vO5f5/QiDD+BhC6PE12b6ToI1fAiXMP08THBMXI5P5H/t9Dko
+	 lzSuyV/bfJ2LIbxd4/x5tXmbvcFEgEQ0SKdsxycgv/ExRfDgau85ySXiQkXsQkYQxag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744768;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=P6BASZEm/UHe7qrBEqxP9oabWrZa67qrboGtS0WL9Z0=;
-	b=H0fEKJEjzcabsheQdufib4V2c3TDdjFg8ScZoWRIASJVdz3lZjT9X9dLcCB3EDgTO/6m
-	 UW+Kts2w9XpnbfzWe1wKi2kvCxc3Gh/75NLXTbCMJx8lb2gW4zIDf41f5lyEpplN8aOMc
-	 ZwWP9B2ZOGBpF0oNQIRNmiBQOEupgmRBJzzlz/2m1A4DV31sbnX/bUShT0jmBqJvFp+FF
-	 08SBoeKxB/UlPaZLuaGnpwz/l9CzbhmsqRH9dJBrbw55Mj8sCC1ISZXsdMdzAwhO/Gm0R
-	 DLGs1KLEoXCLvDkz++F+4yoJS+OMlPwfxuRXt/O41J3nOTw1gpBZFlj7fJ5P8aw82QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744801;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=fIza3Djr/TOjZxEcomtmDYr7jRerFFLphghCC6UzRkA=;
+	b=i4/WyaLARsnrDGkjXNVGQDS/qbW+EVli9NfGbwNc35yR85zYP5lql/7ryCs+fNOtF7+Z
+	 p4CoU9+T0arW6MHO0ac/f7kh9VnLf+/IKCztw5r3P/gmg34MISZRV67CG/TBqhmvQEBTQ
+	 EF/SG89x+HNHnLTW8qvdO8ogcOqJFwwaeawHYtZaLCcTHSO+As7H7UWyldNro3dFmhym9
+	 7jAhZ647iz5+56rdUigny7EocgBYbM9QusZBtTXZeIFgu4PFVnRb8UBuQmfQnQ83Pasko
+	 kJJ+0gjOwxnBexjGExuhoFRg7GY0yfeRcIli3zeRmO+d4067gieRscpV7Dm8FUo5iiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="ZOEzu/Y0";
-	arc=none smtp.remote-ip=209.85.218.72
-Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRvhoRFZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA5B606A33A
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:46:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA5B606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC10F606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:46:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZOEzu/Y0
-Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c5101fd59e3so485084966b.0
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 07:46:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796744766; x=1797349566; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P6BASZEm/UHe7qrBEqxP9oabWrZa67qrboGtS0WL9Z0=;
-        b=ZOEzu/Y0SCapX1T/Y272CepzFUNUSXADYDBXp1SaHXDc7efp1539Baa2ZgAoPPA+dg
-         UzwiFLaK9Ce6mQBQDFv2rdtRb59nvVrPtn+44EXClEoRyH9cR6vdcco/fL/kbsASMWUL
-         JAU7kh73pLc6mPoI2ttPhKCzPsVaYlbNHyCYrTYJ1pIO63+6c0ALUHg9TXYanvBF6eHL
-         ISjzxyKYsiG5f76OwOpc50/ciT8jtx/IVhaeXqG8M/94xyUB7cbvrVEhwoPdpiNxN20D
-         9/D9+5H1s5a28u4XCthwAUGQzL/uqbf53LiSnS/lL8agth4y9hm96YAXMllikVE80vR1
-         6ADA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796744766; x=1797349566;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=P6BASZEm/UHe7qrBEqxP9oabWrZa67qrboGtS0WL9Z0=;
-        b=I0BlqOQeQ4fybKZvbYeOqJg2QubI/ZdY/OMzz3Zb9gsEgh+wheApQ/zSgwJ5fbjmhL
-         gH8FznlrPZBrv2bpQT2+v62mp1wIi+AMyLbwDoBBjdfO/Ob/MIQpfug7U+LMKzRXZDXW
-         mhcB3qpI3NPefysN/f86d46de/57UdBVjOTHrPyTnXeoflhaFIyXCAXVf0x78S5EAIuE
-         m5hzBQuuJkEXQvOdM94xemG4ZMhSVY6kFdtCDussRmCyv4hTR6ey/Pm32i6mqviuU4CQ
-         nB38fBTcBnNDGLm9fUHiGuq78yqa2TfNzV1kUXbF9e0hVj/F+Ws0OC+v6CkXEdloxTBa
-         /nrw==
-X-Forwarded-Encrypted: i=1; AL+hErEHWYuCgeodo9hFIOhqw4O5xcP5IvntA/L4pgjftLcKySRDHcPeR2haB/kGAXylgRMIWGxgdhQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z85F7bVb16PGAF8lgy5ZA5ry8H6fQ92rE2fErCefBgR6WwjKukD
-	PINFzFFT5Q11Gw3DIPN8mYdJYt7QNALS7DnGsD6Kc7Jklaz9ktZw9qfHu78uA4vGVeVWRkTwOD3
-	BZLCBT6oK3mQvl6f33TXpRg==
-X-Received: from ejcdp13.prod.google.com ([2002:a17:906:c14d:b0:c55:9076:da8a])
- (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:907:d0b:b0:c49:9383:a28 with SMTP id a640c23a62f3a-c5585c68299mr143109866b.35.1796744765548;
- Tue, 08 Dec 2026 07:46:05 -0800 (PST)
-Date: Tue,  8 Dec 2026 15:46:01 +0000
-In-Reply-To: <20261208154602.828769-1-vdonnefort@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRvhoRFZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3475F1F00936;
+	Tue,  8 Dec 2026 15:46:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796744801;
+	bh=fIza3Djr/TOjZxEcomtmDYr7jRerFFLphghCC6UzRkA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=iRvhoRFZd6KD2gFjh65PifOMDN2bKS4Pjxs6wj44NZEoQ9SnrJ+/iuZLy4cLkqnQi
+	 lgEaH/94kL07ekN18LTLOYR7xbBe2JaAEfMuFqSsHDZ/XGkve9UUn0EPUJHt+9NvTM
+	 Dpzc62+SOzcCxa7GVBOgwXwoB3C0YyAGLiCa9xESe5YKuUa5xfp6Vg9mZFt5QjZwcf
+	 AfKJ1TMtG18XRGPjKtrH5p+GUt6Q3ctB1NBqOHJx1TBmruRZhvwCBEBG+johXw8w92
+	 4tDw89joZMXN624hUy2xgGNV482UHJuPB37n841Q37afR82UBK/lQYb+oNPGH0yQwz
+	 4MGpLRexYaWyQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	syzbot+38fdbb551940270021f1@syzkaller.appspotmail.com,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Cen Zhang <zzzccc427@gmail.com>,
+	Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Heming Zhao <heming.zhao@suse.com>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Jan Kara <jack@suse.cz>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] ocfs2: unregister the JBD2 shrinker before journal shutdown
+Date: Tue,  8 Dec 2026 10:46:38 -0500
+Message-ID: <20261208154620.2708372-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120713-compile-array-7d40@gregkh>
+References: <2026120713-compile-array-7d40@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,180 +65,85 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208154602.828769-1-vdonnefort@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208154602.828769-2-vdonnefort@google.com>
-Subject: [PATCH v2 1/2] ring-buffer: Let the reader spin on head page update
-From: Vincent Donnefort <vdonnefort@google.com>
-To: rostedt@goodmis.org, mhiramat@kernel.org, 
-	linux-trace-kernel@vger.kernel.org
-Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com, 
-	linux-kernel@vger.kernel.org, leitao@debian.org, 
-	Vincent Donnefort <vdonnefort@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-When a writer hits the head page, it needs to move it. The update
-happens in two steps: first it swaps the HEAD link for UPDATE and then
-swaps the following from NORMAL to HEAD. However, if a stale
-cpu_buffer->head_page sits past the UPDATE link, rb_set_head_page() will
-find HEAD directly and allow swapping.
+From: Andrew Morton <akpm@linux-foundation.org>
 
-This is where things get hairy. If an outer update is interrupted before
-setting HEAD, a nested writer finishes the update first. Another CPU
-running trace_pipe can swap that newly installed head page with its
-reader page. Now back to the outer writer. It resumes and tries to swap
-the following link from NORMAL to HEAD. It sees PAGE_MOVED which is
-fatal for the ring buffer.
+[ Upstream commit 3ed969df4756067a7bf633b48a173a2bb3d9b683 ]
 
-To prevent the race, mark the newly moved head links with HEAD_UPDATE
-(HEAD | UPDATE) and only convert the final link to PAGE_HEAD when the
-outer writer exits rb_handle_head_page(). This effectively keeps the
-reader spinning.
+sysbot reports a lockdep cycle through shrinker_mutex, filesystem reclaim
+and osb->journal_shutdown_sem.  Unmount holds the superblock's s_umount
+exclusively, while the OCFS2 reclaim path must first get its read side
+with super_trylock_shared().  That excludes the two paths for the same
+superblock; the report does not establish a runtime deadlock.  Still, the
+lock ordering is visible to lockdep and produces the warning.
 
-Fixes: 77ae365eca89 ("ring-buffer: make lockless")
-Reported-by: Breno Leitao <leitao@debian.org>
-Closes: https://lore.kernel.org/all/20261105-ring-buffer-head-moved-v2-1-05da40cebccc@debian.org/
-Cc: stable@vger.kernel.org
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+The write side of journal_shutdown_sem must cover all of
+jbd2_journal_destroy(): ocfs2_clear_inode() can otherwise release a JBD2
+inode through a journal that is being destroyed.  Move only the JBD2
+shrinker unregister operation before taking the semaphore.
+shrinker_free() waits for active shrinker users, so the journal and its
+checkpoint counter remain alive while they finish.  A successfully
+initialized JBD2 journal always has a checkpoint counter.  Destroy it
+after unregistering the shrinker, whether unregistering happened here or
+before taking the OCFS2 semaphore.  The semaphore continues to protect
+JBD2 destruction, removal of osb->journal and freeing the OCFS2 journal.
+
+The userspace-visible result is removal of this lockdep warning during
+OCFS2 unmount; the report does not demonstrate a hung unmount.
+
+Link: https://lore.kernel.org/6b0257ca.6ccd1e40.868ea.001a.GAE@google.com
+Fixes: f277230d002d ("ocfs2: serialize inode journal access with shutdown")
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: <syzbot+38fdbb551940270021f1@syzkaller.appspotmail.com>
+Closes: https://syzkaller.appspot.com/bug?extid=38fdbb551940270021f1
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+  Link: https://lore.kernel.org/20261122093400.b726ecddf154f493dec1c892@linux-foundation.org
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Cen Zhang <zzzccc427@gmail.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: Theodore Ts'o <tytso@mit.edu>
+Cc: Jan Kara <jack@suse.cz>
+Cc: <stable@vger.kernel.org>
+[ sashal: Replaced jbd2_journal_unregister_shrinker() calls with direct unregister_shrinker() calls on the embedded j_shrinker. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/ring_buffer.c | 67 ++++++++++++++++++++++++++++----------
- 1 file changed, 49 insertions(+), 18 deletions(-)
+ fs/jbd2/journal.c  | 6 ++----
+ fs/ocfs2/journal.c | 1 +
+ 2 files changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-index a5a0adc934fa..f9283aca2468 100644
---- a/kernel/trace/ring_buffer.c
-+++ b/kernel/trace/ring_buffer.c
-@@ -1306,6 +1306,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_normalize_time_stamp);
- #define RB_PAGE_NORMAL		0UL
- #define RB_PAGE_HEAD		1UL
- #define RB_PAGE_UPDATE		2UL
-+#define RB_PAGE_HEAD_UPDATE	(RB_PAGE_HEAD | RB_PAGE_UPDATE)
- 
- 
- #define RB_FLAG_MASK		3UL
-@@ -1455,6 +1456,15 @@ static int rb_head_page_set_head(struct ring_buffer_per_cpu *cpu_buffer,
- 				old_flag, RB_PAGE_HEAD);
- }
- 
-+static int rb_head_page_set_head_update(struct ring_buffer_per_cpu *cpu_buffer,
-+					struct buffer_page *head,
-+					struct buffer_page *prev,
-+					int old_flag)
-+{
-+	return rb_head_page_set(cpu_buffer, head, prev,
-+				old_flag, RB_PAGE_HEAD_UPDATE);
-+}
-+
- static int rb_head_page_set_normal(struct ring_buffer_per_cpu *cpu_buffer,
- 				   struct buffer_page *head,
- 				   struct buffer_page *prev,
-@@ -3708,18 +3718,23 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
- 	type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
- 				       RB_PAGE_HEAD);
- 
-+	/* We have interrupted an update */
-+	if (type == RB_PAGE_HEAD_UPDATE)
-+		type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
-+					       RB_PAGE_HEAD_UPDATE);
-+
- 	/*
- 	 * type can be one of four:
--	 *  NORMAL - an interrupt already moved it for us
--	 *  HEAD   - we are the first to get here.
--	 *  UPDATE - we are the interrupt interrupting
--	 *           a current move.
--	 *  MOVED  - a reader on another CPU moved the next
--	 *           pointer to its reader page. Give up
--	 *           and try again.
-+	 *  NORMAL      - an interrupt already moved it for us
-+	 *  HEAD	- we are the first to get here.
-+	 *  UPDATE |    - we are the interrupt interrupting a current move
-+	 *  HEAD_UPDATE
-+	 *  MOVED	- a reader on another CPU moved the next pointer to its
-+	 *		  reader page. Give up and try again.
- 	 */
- 
- 	switch (type) {
-+	case RB_PAGE_HEAD_UPDATE:
- 	case RB_PAGE_HEAD:
- 		/*
- 		 * We changed the head to UPDATE, thus
-@@ -3782,8 +3797,8 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
- 	new_head = next_page;
- 	rb_inc_page(&new_head);
- 
--	ret = rb_head_page_set_head(cpu_buffer, new_head, next_page,
--				    RB_PAGE_NORMAL);
-+	ret = rb_head_page_set_head_update(cpu_buffer, new_head, next_page,
-+					   RB_PAGE_NORMAL);
- 
- 	/*
- 	 * Valid returns are:
-@@ -3794,7 +3809,7 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
- 	 *               the page forward again.
- 	 */
- 	switch (ret) {
--	case RB_PAGE_HEAD:
-+	case RB_PAGE_HEAD_UPDATE:
- 	case RB_PAGE_NORMAL:
- 		/* OK */
- 		break;
-@@ -3808,7 +3823,7 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
- 	 * set the head up, then more interrupts came in
- 	 * and moved it again. When we get back here,
- 	 * the page would have been set to NORMAL but we
--	 * just set it back to HEAD.
-+	 * just set it back to HEAD_UPDATE.
- 	 *
- 	 * How do you detect this? Well, if that happened
- 	 * the tail page would have moved.
-@@ -3825,15 +3840,11 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
- 		    buffer_tail_page != next_page)
- 			rb_head_page_set_normal(cpu_buffer, new_head,
- 						next_page,
--						RB_PAGE_HEAD);
-+						RB_PAGE_HEAD_UPDATE);
+diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+index 36c940001249e..e71bb12a15dbe 100644
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -2199,10 +2199,8 @@ int jbd2_journal_destroy(journal_t *journal)
+ 		brelse(journal->j_sb_buffer);
  	}
  
--	/*
--	 * If this was the outer most commit (the one that
--	 * changed the original pointer from HEAD to UPDATE),
--	 * then it is up to us to reset it to NORMAL.
--	 */
--	if (type == RB_PAGE_HEAD) {
-+	/* If this commit set the UPDATE link, reset it to NORMAL */
-+	if (type == RB_PAGE_HEAD || type == RB_PAGE_HEAD_UPDATE) {
- 		ret = rb_head_page_set_normal(cpu_buffer, next_page,
- 					      tail_page,
- 					      RB_PAGE_UPDATE);
-@@ -3842,6 +3853,26 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
- 			return -1;
+-	if (journal->j_shrinker.flags & SHRINKER_REGISTERED) {
+-		percpu_counter_destroy(&journal->j_checkpoint_jh_count);
+-		unregister_shrinker(&journal->j_shrinker);
+-	}
++	unregister_shrinker(&journal->j_shrinker);
++	percpu_counter_destroy(&journal->j_checkpoint_jh_count);
+ 	if (journal->j_proc_entry)
+ 		jbd2_stats_proc_exit(journal);
+ 	iput(journal->j_inode);
+diff --git a/fs/ocfs2/journal.c b/fs/ocfs2/journal.c
+index 880ef27e6d2b7..b9f4ad2069aac 100644
+--- a/fs/ocfs2/journal.c
++++ b/fs/ocfs2/journal.c
+@@ -1086,6 +1086,7 @@ void ocfs2_journal_shutdown(struct ocfs2_super *osb)
+ 			mlog_errno(status);
  	}
  
-+	/*
-+	 * If this was the outer most commit, it can now reset HEAD_UPDATE back
-+	 * to HEAD, effectively releasing the reader.
-+	 */
-+	if (type == RB_PAGE_HEAD) {
-+		struct buffer_page *prev_page = next_page;
-+
-+		do {
-+			/* Interrupts might have moved the head further  */
-+			while (!rb_is_head_page(new_head, &prev_page->list)) {
-+				prev_page = new_head;
-+				rb_inc_page(&new_head);
-+			}
-+
-+			/* Try to release the reader */
-+			ret = rb_head_page_set_head(cpu_buffer, new_head, prev_page,
-+						    RB_PAGE_HEAD_UPDATE);
-+		} while (ret != RB_PAGE_HEAD_UPDATE);
-+	}
-+
- 	return 0;
- }
- 
++	unregister_shrinker(&journal->j_journal->j_shrinker);
+ 	/*
+ 	 * Exclude the final JBD2 inode cleanup in ocfs2_clear_inode() while
+ 	 * the journal is destroyed and freed.
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.53.0
 
