@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796747751;
-	b=aV/rDs/x6Pj1wmyLIf4JJr7sf1HBaof3xnd9uNjK2cxVa46tnrIrecpROWjdA4MsMtjx
-	 QoFIsvMD/O4oXmOMsG8VYK5MpZah19HCQT6AAeP1ajBmwgcCj7sp+B1FSIpq6j9wZA2eC
-	 Z++GUsPJHO94526rAneehCJKggoVKKAdnOSRb6vxhWptq/Gh9X6FA8N+SSMrJsciZKFIQ
-	 UPh6wyUhNCPpWdagyLFJjIohGtcS+252Uw7/hpv9fcRqlHan9FLgRNQUsoFgMG6vY4Tt9
-	 JSBGicvgb8AQuneMGJwMIlB9pQYx244m7bAHx4K+xtvy9bG6RJ/ynY0tlMQKjCMAasQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747751;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=l+GQy839Vu+8NgV3GYmdxysWElvxpQkgLnuw91yYKRw=;
-	b=37UOlh0d6nrZQ2cGA6h1v9oVfOU2QT+l4b+TVQLQ3TCC8HvAdp2quU6HTXbbGK9C5Mwc
-	 mVo63T7nsV1IXIaCzX0/MzMkCfNQ/EzpPlWFqJJRGKuZEozGnymlhllZcgioZB0xN/bmj
-	 Biayg7M1zQVVUqOsRhetJyILgXa4KdsVorA4E0J5/QgpcDk8fx/m6xSPEV2U0Q0OSfWf3
-	 YUrBytXcdQ9DjP4Y1WGlPHFUIqHOz8IgJlaSw8zzHdrAS7+1ghaYN3NsrzXA2I/RxcJrw
-	 IAcFiHjXXiRLr3R9d6DKh4AWn18Zzj3RKKmjNZRKKK9BpBtFpaZOjZhRmjit8ct0M+g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pwfyd2JN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 365B6606A680;
-	Tue,  8 Dec 2026 16:35:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pwfyd2JN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796747750;
-	b=nFnx91XsCM0zNOOv8s9bAErUfeoTLCf4UPncfnRH7+Cv5XWi3w3m8JcjNBTVAv9cPqt0
-	 2L7xkynrxlmyUrf3aygxyEwgYyhz7bGyI+DyJU1U3dRzKNJ0RHDGoDs6UNP02cgndb3iL
-	 L7pTcGOQoRSNvKD5qlpz+pcCw/FKWmjFMWURH3yiQU/vu4kaOF8Qy5ucDB9cfCEV6UK0s
-	 svywgmuOqyBIoA5AtzxFQDl3wAu2NCP+94SegcAmnnfLSf0XdJwlcUEAes9hnS93IS9bC
-	 5clvBIclb8Za6AvwsY6BqPuQY2Y7ulg2Te7j1WfXsDRZAHc9GUDnCpHXukF1j2E8Jfw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796747750;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=l+GQy839Vu+8NgV3GYmdxysWElvxpQkgLnuw91yYKRw=;
-	b=JuB0bjfgjhG1pFJlV1WTEd38TphoRezfng1fs6g+GfIqUODi1vN8Jvj+ABJqFdCp16Dz
-	 9hyeiP8yXpt6s0Gpv+RVkBHq6APJDMJyI4UJY2Fd4GTh40iM88z49kBCPV6Yfr36pUTdf
-	 ODqDwS3t+64sxjNeT+mAELWlBEh6qGP5AD3+nLVegki0iyOpooH+Rg4WfNvytLU6bSPok
-	 FtNbBASWFqmVw5RSyAhRG6LtmdiCK9HreGIN/zDHSDBBSh//5A+zC8IvyYcqqvwgwLSMP
-	 6C8cLmAeOmNY+6b8kD7HS7o15tGqMrWkNJXipqnN3yeI94ZVmfzEL3Qb5KZHl8b0g4A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796747773;
+	b=kuwPGzy83KSwpE9xCAkza+UILqC6z57PE+PNBTKZXOttAmt5l0Xecv3Hnopu+Xq37bMw
+	 fTr2ajaJT84StPxePtUOKBerCbw1Ni9znTX89Gf01YJMdtVqI6JmAFPHqwR14fxxmtQyt
+	 BUqjI6XuGIFa19p8edxFOY67jh5Mh0tRKygPj05ThNqoCMRLsW/T5Www6dwduQXIMyY9L
+	 kouRtsnYwuuIc9jMeZAJ5CP4NerTY6tFnH47PCPRoMpS8xcJBf52pb86atUt8DV75BJ54
+	 WXkc8eApUWAHz490MBttCf51retXp24E1qMRMIiwByThhXx3toLtgMc+0hNRfEOJ57Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747773;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=zKXSaGJ3r3RfK3Yufh8TRqpga7uWsFs1XWqVPWHhpgM=;
+	b=iHTXbwGnzZDxqmXswfrHZyUOXt6EJJA9eUxOSWU20eNRi3jA9dAAWJMAhvyUU04XnsTA
+	 4iUOfpndMHyJHRb4l/Rvpbmbky4hYL1CXeunV+9WTUFkhJgWcfzaUjcSdahO0E0WHl1ap
+	 26SGBuKFL7uvd0KLGnpKzPiV5vAl33amnpzqIiT3v8b1wFStOQk8dEaXpnUmwNHtHI2nX
+	 5H4PsPMXS3xMqsB2c16+dtd2xjIaeEy9ERAruAyz9wsc/MN9hX9uTI/L85Cy+Ey6lbyzD
+	 GWcPwEaJEbbe2TRyzlg7/LGtA/g8XL3iugcC0RZxvxWyGg/3IQUxH49BNC/tjpSiWOQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OjyaUTab;
+	arc=none smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 242F11F00A11;
-	Tue,  8 Dec 2026 16:35:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747750;
-	bh=l+GQy839Vu+8NgV3GYmdxysWElvxpQkgLnuw91yYKRw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Pwfyd2JNIpApQadlLsABaO+s2xMBqLWApcdAS4X4PBERgyOObfh7vvSojp3ToM2wn
-	 7urm8kXiy3yMylfgI0K1M1gka7dmtJr7atS5HmUrDJT8UjaG3brLyn/bjQL2wr/8HO
-	 FLsR3Eng8gu1vcWqz5mB513faJ/1bjyXdKHk6Keu5Z9bupXtrxiwNg1XQADXbZArc9
-	 OgOXLlbnb4fh0D5sGU4NtIcdJQX1RCu546ddr8vLTnFGATIb6F15ju4xXBDKhQJW0t
-	 VMLXDMNR/17C+huMz8nLoZs+uCfkSDzbd/d3UyS7hZIWRmlDXLE49bZEoorB3CaPMF
-	 xdYEl8aCv9fug==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A5C2851416;
-	Tue,  8 Dec 2026 16:35:49 +0000 (UTC)
-From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Tue, 08 Dec 2026 17:35:47 +0100
-Subject: [PATCH 2/5] power: supply: max1720x: fix clearing health alert
- flags
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D05606A339
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:36:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8D05606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OjyaUTab
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67be4f2f4d4so5189737d50.2
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 08:36:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796747772; x=1797352572; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zKXSaGJ3r3RfK3Yufh8TRqpga7uWsFs1XWqVPWHhpgM=;
+        b=OjyaUTabMV2+qHd6lInUmfhqNsI7DQVaptSaoHQ0NckuyptcFTfM3wZowUm5SwnsAm
+         9QcEHqp7QQZlYMZqEx8iRiDBWmwMVhmKXmFxQBTts+l9MPKTqfi2nwkM5BJLkkN0r4MS
+         +JwL3BmBe/vFqvzaSmINUUWdS5e79DTOEx66TlSS0bgKz1k4OluhRBwCo4jGH/aP0+C8
+         IRRBzlUqrqTHLF7mlsL/z2ME2VKkt7l0kqy8QlJz+21cTbt1U9kVxdb81D0Xq0A/Rnj9
+         2zV+DZCa3gJNmnWnzOL/U28MgYb/haAnxg+IWqRDr5gKoFJOPYyExqq0dfSuwPtUXvpA
+         dG+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796747772; x=1797352572;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zKXSaGJ3r3RfK3Yufh8TRqpga7uWsFs1XWqVPWHhpgM=;
+        b=a1IP0OhgtHrFgLyk7pUiQuK4r1emaKljFLrQa3SakD3Fr7sDcMOISMB39f8IFOUHO/
+         s8f7OhgnUl0XF9gml1Z5QKgTPrX9i341CeHAM6rfdyx1rLKuF5Qgw4NRmHZ6Hw1nPjx9
+         CegZOvBYQX3yR52MxRn0UjB4ZX6seg8yshzboKELUgDO8/hSpb5MSQGPZD0p9dASrlZy
+         ypxqZ/DtnB2juZLx3b6zQ7nQzeJUrplw0qBSYAXPgppi0jP2WrVH2gCxYz160/GPg++X
+         gOalxxpjVjEtjnI3y4H/yuUNVlbJiuB4HEvSwj15FEFH37PMZd8TqTLVq+uuX2bMsZti
+         VqDA==
+X-Forwarded-Encrypted: i=1; AL+hErGVyhyBmRkuNQP+51KhN7rR9rUFYeRAjC3VgsX5ZjeikK1Nji4fDMCZZcNzKQSSPD2TsjGozyY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcdYStaCIIbsS8SkZ1LfBu3RlKLi8TKJ1rdP9J0reqrcQcHc05
+	adXpc4ZaVYjYGNQmn8Hzu9vq32F+MjYHKs8vQHpOZvIZgBB80XMjeyNT
+X-Gm-Gg: AZFdTZeQNwW7sWFYteE8J0Ol2T973bwN0+rQIZvVyR3ZKQZjPqpYcnOkjXbAcTbzWdR
+	LyOZr5eeH2ARZdamKhFC0XANn+NuG71/Sn7u8Kz15KzcVPp94ak8eTid5cGC1HAIkLtmypbDz53
+	ziJ1QR2NWnbLeIOF3ZuRYjxco4Il6o6LGOTIfTIJubwliLuySRlnpzCrpboSv+wTcVSJPFJL2FS
+	2TKrcZme8utH5+zivmogf4Xhu3Q4gCC2Ca+k8JdSLKEoswdofpBYrkzec0nu0lDmZJhWOpNbu9K
+	K9WGcgC0e8vSDVxrVon9wZBX3qMhDvL7m3SdCR8E9fWgmNDHdVaBxydOOBaA7TwUJytmxkceL2f
+	dnaXpymRMozVdJh8M5eBzDVrPYmgiTUQOJg4bP335/07rUuLTBI0PjxTHsZ3bqr+CzwrZVbuwXJ
+	Abkg9kX4+nf9gD5h0wH+B+go/2ugTB4Murru8MSBbxeORW468C7bJI027PkBA6jYOdtPCwN8bEQ
+	wbiPFYCBnP+ZjnBR96NpZ4ZNgjBmgUziyObOLsPQr4JipS3ALkC6ROouaqDHYxDmX2L1eCR3k1+
+	1bBlEN43oueUyixGofQIiHHRSzqrfVbnYB6vO40OiINa5FukD5EHXjjaZO+m9w==
+X-Received: by 2002:a05:690e:11cd:b0:67e:d925:f584 with SMTP id 956f58d0204a3-67f7245e3bcmr4935821d50.93.1796747771598;
+        Tue, 08 Dec 2026 08:36:11 -0800 (PST)
+Received: from mm-saas.. ([162.142.111.32])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cadd53esm8008d50.13.2026.12.08.08.36.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 08:36:11 -0800 (PST)
+From: James Widner <jameswidner2@gmail.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Kevin Tian <kevin.tian@intel.com>
+Cc: James Widner <jameswidner2@gmail.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	iommu@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH] iommufd/selftest: Reject real devices before mock_dev conversion
+Date: Tue,  8 Dec 2026 16:36:09 +0000
+Message-ID: <20261208163610.1069158-1-jameswidner2@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261208011000.GT1074888@ziepe.ca>
+References: <20261208011000.GT1074888@ziepe.ca>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,114 +103,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-max1720x-fixes-v1-2-8fd6760bc8dd@ixit.cz>
-References: <20261208-max1720x-fixes-v1-0-8fd6760bc8dd@ixit.cz>
-In-Reply-To: <20261208-max1720x-fixes-v1-0-8fd6760bc8dd@ixit.cz>
-To: Sebastian Reichel <sre@kernel.org>, 
- Dimitri Fedrau <dimitri.fedrau@liebherr.com>, 
- Dimitri Fedrau <dima.fedrau@gmail.com>, 
- Thomas Antoine <t.antoine@uclouvain.be>, 
- Matti Vaittinen <mazziesaccount@gmail.com>, 
- Linus Walleij <linusw@kernel.org>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>, 
- linux-pm@vger.kernel.org, stable@vger.kernel.org, 
- phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2490; i=david@ixit.cz;
- h=from:subject:message-id;
- bh=a+1C/eXrpxx88U427tU+JHEM7Kaz9B5PaTj1S9Fw8Rw=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGDHkSuHlUW5OQF06WcxZzodsIu6NrzTwi2+ih
- 0Jlz8ejQ7qJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxgx5AAKCRBgAj/E00kg
- cvX+D/wIZ2SS0cZ0OyqtlwHJL3K2OWyqjQg5Kzk7TJaKQ/T/hTumPAB4Zi5bw0HVwWe/LVkSoEU
- 1Iqil2ehmP9qSpbb+z5qvjcDLnXbF/qT8y591Iz4X+6w6/ymbYNcOivdmI2U1C6DxcC1nWurawa
- D0qBr3upeTCobNh2NJbNvTbxPrs8hk15nowewSzIhdouEmygiJeIPUgJR2vmyioasZHU9HnEPrd
- WQEix0i5USqTy3Q6G4brkssuXfKkXClXHCHKIh2tg+2BjMDoygwCd0L0EweNOEChb33S+YhUVWB
- 4GirmunODbnDXIKCyxlxG1INGicxpvKZrIXGJypf1S+VYdg2uDmHdjFc7YW253O+VztNv6GnCn3
- 14QWbWrEvaCQ7FiMzwxrSjcg5zcco3EZBGto1C3xa0viiufxMrLZzbcVwhhqA6LX25vtIsjVLsw
- qUa7UjhH6x23ww4mmyRV2PPzHIH3hPIXt1EieZdMenOnZiFoOrMhA4yKhr8tuUd5yiawCE9W5js
- ukRapPPgAdO2S/nqEgiU9Q5qDUva/QkAJ8j7lWDSBrgGxKlTvO5zzPvpbZvNOTBzUPFExO8wie0
- WHy2iRssPFWp7CS4GyuFLKBTN999kJY4yayAYK+WMHnzNJWYq4mxYmIPaFMnlGHuy+VtZUjXIOX
- 728iMBMphQAI6CA==
-X-Developer-Key: i=david@ixit.cz; a=openpgp;
- fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
-X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
-X-Original-From: David Heidelberg <david@ixit.cz>
-Reply-To: david@ixit.cz
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: David Heidelberg <david@ixit.cz>
+IOMMU_TEST_OP_DEV_CHECK_CACHE and IOMMU_TEST_OP_TRIGGER_VEVENT resolve a
+user-supplied iommufd device ID and convert the resulting struct device to
+struct mock_dev without first checking that it belongs to a selftest mock
+device.
 
-Alert flags in the MAX1720x Status register (0x00) are cleared by
-writing 0. max172xx_battery_health() mistakenly called regmap_set_bits(),
-which writes 1s to VMN, VMX, TMN and TMX whenever any non-IMX status bit
-(such as POR or dSOCi) is set, permanently latching VMN and causing
-POWER_SUPPLY_PROP_HEALTH to report Dead.
+A real VFIO PCI device embeds struct device in struct pci_dev instead. The
+mock-only field accesses then overlap unrelated PCI state. On the tested
+x86-64 debug-kernel layout, TRIGGER_VEVENT changed BAR0 metadata from
+0xfeb80000-0xfeb9ffff to 0xfeb80000-3.
 
-Use regmap_clear_bits() instead, and only write to the status register
-when at least one of those non-self-clearing health alert bits is
-actually set.
+Reject non-mock devices before either conversion and release the held
+iommufd object before returning an error. Use to_mock_dev() after the check
+for consistency with the other selftest paths.
 
-Fixes: 4ad5c726706f ("power: supply: max1720x: add health property")
+The change passed an exact-current full-kernel vulnerable/fixed A/B. The
+vulnerable kernel accepted both unsafe paths and reproduced the BAR0
+mutation. The patched kernel returned -EINVAL, kept BAR0 intact, retained
+VFIO usability, and produced none of the relevant warnings.
+
+This finding, its tests, this fix, and this changelog were prepared with
+substantial assistance from language-model-based coding tools.
+
+Fixes: 576ad6eb45d6 ("iommufd/selftest: Add IOMMU_TEST_OP_DEV_CHECK_CACHE test command")
+Fixes: b3cc0b7599cc ("iommufd/selftest: Add IOMMU_TEST_OP_TRIGGER_VEVENT for vEVENTQ coverage")
 Cc: stable@vger.kernel.org
-Signed-off-by: David Heidelberg <david@ixit.cz>
+Signed-off-by: James Widner <jameswidner2@gmail.com>
 ---
- drivers/power/supply/max1720x_battery.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ drivers/iommu/iommufd/selftest.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/power/supply/max1720x_battery.c b/drivers/power/supply/max1720x_battery.c
-index 4686b871be680..7ce6aac5e4d55 100644
---- a/drivers/power/supply/max1720x_battery.c
-+++ b/drivers/power/supply/max1720x_battery.c
-@@ -319,17 +319,17 @@ static int max172xx_current_to_voltage(unsigned int reg)
- 	int val = (int16_t)reg;
+diff --git a/drivers/iommu/iommufd/selftest.c b/drivers/iommu/iommufd/selftest.c
+index 25387969ab75..6ca2a1ef9067 100644
+--- a/drivers/iommu/iommufd/selftest.c
++++ b/drivers/iommu/iommufd/selftest.c
+@@ -1303,7 +1303,11 @@ static int iommufd_test_dev_check_cache(struct iommufd_ucmd *ucmd, u32 idev_id,
+ 	idev = iommufd_get_device(ucmd, idev_id);
+ 	if (IS_ERR(idev))
+ 		return PTR_ERR(idev);
+-	mdev = container_of(idev->dev, struct mock_dev, dev);
++	if (!iommufd_selftest_is_mock_dev(idev->dev)) {
++		iommufd_put_object(ucmd->ictx, &idev->obj);
++		return -EINVAL;
++	}
++	mdev = to_mock_dev(idev->dev);
  
- 	return val * 156252;
- }
+ 	if (cache_id > MOCK_DEV_CACHE_ID_MAX || mdev->cache[cache_id] != cache)
+ 		rc = -EINVAL;
+@@ -1788,6 +1792,10 @@ static int iommufd_test_trigger_vevent(struct iommufd_ucmd *ucmd,
+ 	idev = iommufd_get_device(ucmd, cmd->trigger_vevent.dev_id);
+ 	if (IS_ERR(idev))
+ 		return PTR_ERR(idev);
++	if (!iommufd_selftest_is_mock_dev(idev->dev)) {
++		iommufd_put_object(ucmd->ictx, &idev->obj);
++		return -EINVAL;
++	}
+ 	mdev = to_mock_dev(idev->dev);
  
- static int max172xx_battery_health(struct max1720x_device_info *info,
- 				   unsigned int *health)
- {
--	unsigned int status;
-+	unsigned int status, clear_mask;
- 	int ret;
- 
- 	ret = regmap_read(info->regmap, MAX172XX_STATUS, &status);
- 	if (ret < 0)
- 		return ret;
- 
- 	if (status & MAX172XX_STATUS_VMN)
- 		*health = POWER_SUPPLY_HEALTH_DEAD;
-@@ -340,22 +340,21 @@ static int max172xx_battery_health(struct max1720x_device_info *info,
- 	else if (status & MAX172XX_STATUS_TMX)
- 		*health = POWER_SUPPLY_HEALTH_OVERHEAT;
- 	else if (status & MAX172XX_STATUS_IMX)
- 		*health = POWER_SUPPLY_HEALTH_OVERCURRENT;
- 	else
- 		*health = POWER_SUPPLY_HEALTH_GOOD;
- 
- 	/* Clear events which are not self-clearing to detect next events */
--	if (status > 0 && status != MAX172XX_STATUS_IMX) {
--		ret = regmap_set_bits(info->regmap, MAX172XX_STATUS,
--				      MAX172XX_STATUS_VMN |
--				      MAX172XX_STATUS_VMX |
--				      MAX172XX_STATUS_TMN |
--				      MAX172XX_STATUS_TMX);
-+	clear_mask = status & (MAX172XX_STATUS_VMN | MAX172XX_STATUS_VMX |
-+			       MAX172XX_STATUS_TMN | MAX172XX_STATUS_TMX);
-+	if (clear_mask) {
-+		ret = regmap_clear_bits(info->regmap, MAX172XX_STATUS,
-+					clear_mask);
- 		if (ret < 0)
- 			return ret;
- 	}
- 
- 	return 0;
- }
- 
- static int max1720x_battery_get_property(struct power_supply *psy,
-
+ 	down_read(&mdev->viommu_rwsem);
 -- 
-2.55.0
-
+2.43.0
 
