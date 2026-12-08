@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745995;
-	b=D2Fn9yIPdUtOeKjgmLqtfyG5zbEft0wcx8mkKFC4A9oyMRqqqpW0bgdqRpKFVC8IFP8v
-	 XQSCB4tYeN5B0qYQoppj8TX2LDQz9Yj7QkRBY40ztihm8ZLVEIQDxTb+PAeqNzzZxA7h1
-	 rpJdiCB02nS7JozirW97BGS461gIs4r5jSa+0Senqd7u3BknYbfJcSBycrLXgKDM+zXCh
-	 Z94G9JoijRaqkJuAml443U9T2clNZe1aSaEtdzPzikRm87nYLQd0JnGkrJj6/WiM38h33
-	 SrUCdfSHCHE23DnEQk1+C0DUCcsIlOWHJAdj1axXiIXq0LoHrJLcC17nmY1yrD7SlPg==
+	t=1796746047;
+	b=NI6cLhriJlA4ItOjU6YQ94TSx6qAK1FaaYDK7IDXoBpdbzw27AywXaU/rBF3FRhfvLh0
+	 sqcWknQTn/ZZG+M3zzX4JE6hpngHiWtpBWOr7xvQbuvvuEQAQRSYdZVZKmpv9MTPG9GMa
+	 chbOZ9y1GVBZ2nv9ZOvM6Yz3o6ikZHfEXltD2dzmeo5US8P1LCO2Bnakn10RedGo36bj5
+	 2RvfKwha9JgbB1xWPnkaRtzCwQ2B0Bc4LOjKwS4CAkpDzWdb7wOqxT9V10ShYrZeapZvt
+	 ZLM1m7afEOq+qraEv1mKar4dB4LmlUt/cG9vF/Se7pd376P4uY9bxx2LDTJkOVbO45w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746047;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=TDkCVQ0rfaAs13mINTfiS7bguTKCuh66JA0xylJjxo4=;
-	b=lqeOTzxG2sgEIaJDPhC7oa82ZeTIO/wFwYv7YnZCceFtB9hbKD1MtjX9XY5FmfBHb3jR
-	 zwGPwSvPjlyCn4GwkwyHcbWnM49mafVCbn5lLQp34DZYu75kCQvBlOxrfhdnCCac5dI22
-	 97GKphdFlLM+pTa5MRswkVXcGG5PlTSSKZL0sPovlrCP49K3Who/+qClAq6/jklEqZSQK
-	 Rb8dUOtRrg/nTyVr9EEgXu1YIEEz5P4/RxIz7C5Q6eeYOf33KsWtuiO1YLEgiDGbsju3A
-	 72NpjXSjHdXC12Ik+2V7/vRkOK5HhSDkJPAJ68216nCWk24/aSOlYP0W9tG5sqaXchg==
+	bh=RQKksPk7otU7sh2Okxo3YDdet7hU1yw+8QQ9WKEgt/8=;
+	b=hT9ncrvdTBqVCNZ/FHcRM8SQnfI35wYMY7p1TKlMmHdhANuB72FSmPql+tcMjqdKYIGe
+	 fACuFd4ryZUN5fQfObx8VhwxUIg5nfc/R43u0fC4WBnfRzR5MOw19HvK8q/WOISLnuqMN
+	 VBRu4qA6wa6f4tb7l/BqidOXZ/gCqHd8zVqFf8ScuwWAAtxbXTsMZKf25/sDa1YfqpVrI
+	 Ls9qDs4MsSIF4Fp7SmUZbM9y2nlbGUrih7YK4CGBl7CNMO1+g9ALe5JeI0jPi0u2e/NAx
+	 dezrcuZuu+4pTyhXKApiHODEWwCvUf8fALyxAq7Kn5bgkhy/rGfs+WO6rtDJh2QdpoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bUCZLJg/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOpZ7510;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6690860A261A
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:06:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA5BF606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:07:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUCZLJg/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50EF01F00A11;
-	Tue,  8 Dec 2026 16:06:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOpZ7510
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B90DF1F0092B;
+	Tue,  8 Dec 2026 16:07:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745995;
-	bh=TDkCVQ0rfaAs13mINTfiS7bguTKCuh66JA0xylJjxo4=;
+	s=k20260515; t=1796746047;
+	bh=RQKksPk7otU7sh2Okxo3YDdet7hU1yw+8QQ9WKEgt/8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bUCZLJg/Zyu+Uw1qnMWwQgzh+971frJD+g8B4F9pdROUotMD+fA9yAb/AZu26iRYE
-	 8x5T3dhm5MROBO27vCUTOgSQ1BxOgP/Fggmx1HAy7UHKI4p288DJafSyv/59yrsqH8
-	 beiHZRMuah1qUjG6c9LiSMLBPd3WHcUDNR006qgYh8g2DRaaPVx0tEsjIO0sqy6SO6
-	 3LMUJuv4vxc60B+JFIGmr1CiMPvoYSrewxef+fnfp9/KHRCaIBnbWvClZoiql8kKRy
-	 xTTIdvA/rjDOOaHnt+2LFFWkDBLxl7vwAT+Yiz6G5ZY0yhwx7zaAR1f0p148F9LWXm
-	 bMGY0iyMLbJMQ==
+	b=aOpZ75101UIHh7UnsZeRoUnRREGX6NhpscltzVcDRbXR2UtEJb6Lf6fls3L0p7KPk
+	 nOiaxWhv7pAu1C6AwvN1yVI429jc+NlgUdKSBTiP5mVl/MFcBJHrB9VfZ2nCdT/BSL
+	 I9qT+MDe+oMsTP8sIYyriYUwSkvvdO7ePgz05JNz/lZCvbNCWZVzpSR36nxLIFftIB
+	 KU9wyQlwMFaJQ9Fu5TqkH38MhTGRkjtmj2faN5tU+zqPEdnGWuBJ4L1RQRpjvqRLFe
+	 Bge15WNCC7OMEWTq4EUSPH2omxqAeuFERlS5JTI7+fSoJxksyNk1ZdtbxfSEyZpeZV
+	 c+Ktf3hnU7PKA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Chris Mason <mason@kernel.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
+Cc: Willem de Bruijn <willemb@google.com>,
+	Hassan Sultan <hassansultan@google.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 3/3] tcp: drain the queues of a listen() that fails
-Date: Tue,  8 Dec 2026 11:06:31 -0500
-Message-ID: <20261208160607.2757280-3-sashal@kernel.org>
+Subject: [PATCH 6.1.y] net: gso: fall back to skb_segment when fraglist cannot satisfy checksum
+Date: Tue,  8 Dec 2026 11:07:25 -0500
+Message-ID: <20261208160701.2749414-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208160607.2757280-1-sashal@kernel.org>
-References: <2026120747-prism-fondling-100c@gregkh>
- <20261208160607.2757280-1-sashal@kernel.org>
+In-Reply-To: <2026120700-hacked-flaccid-311d@gregkh>
+References: <2026120700-hacked-flaccid-311d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,88 +62,154 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <mason@kernel.org>
+From: Willem de Bruijn <willemb@google.com>
 
-[ Upstream commit 90fecf4749729166fc823ffe101d27e595cb5fde ]
+[ Upstream commit ab5b219a7340b0083fca4ea4d55409d126512856 ]
 
-If listen() fails on a TCP socket that has listened before, the sockets
-of connections from the earlier listen() can leak, together with their
-network namespace.
+skb_segment_list() keeps the original headers and checksum state of the
+frag_list members. It ignores the checksum features and does not set up
+the SKB_GSO_CB() checksum state. This breaks:
 
-inet_csk_listen_start() sets TCP_LISTEN before it calls get_port() and
-hash(), and its error path sets TCP_CLOSE again, then purges the Fast
-Open RST queue since commit 342e62fd34c2 ("tcp: purge Fast Open RST
-queue when listen() fails"), but not the accept queue. Pending request
-socks outlive an earlier listen() and still point to the socket, so in
-TCP_LISTEN, inet_csk_reqsk_queue_add() adds them to the accept queue,
-with their new child. These entries, and the sockets that they hold,
-are never freed, since close() drains this queue only in TCP_LISTEN and
-the next listen() stores NULL in rskq_accept_head.
+1. Outer tunnel checksums. __skb_udp_tunnel_segment() and
+   gre_gso_segment() compute these with gso_make_checksum(), which
+   reads stale SKB_GSO_CB() state, and needs an inner payload sum that
+   skb_segment_list() does not compute.
 
-The fix used here is to call inet_csk_listen_stop() after the error path
-sets TCP_CLOSE, which also purges the RST queue, except for an MPTCP
-subflow, which needs mptcp_subflow_queue_clean() first: only its RST
-queue is purged here, and mptcp_listen() has to drain its accept queue,
-which is done in the next patch, "mptcp: drain the queues of a listen()
-that fails".
+2. CHECKSUM_PARTIAL packets, e.g., from veth or tun, sent to a device
+   without checksum offload. Unlike skb_segment(), skb_segment_list()
+   does not resolve these.
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch,
-run as an unprivileged user: listen() failing with EADDRINUSE in a loop,
-while the connections of an earlier listen() complete. Without this
-patch, sockets were leaked, and network namespaces too when each round
-was in its own one, without any message from the kernel:
+Extend the existing fallback to skb_segment() for modified geometry and
+SKB_GSO_DODGY, from
+commit 17bd3bd82f9f ("net: gso: fix tcp fraglist segmentation after pull
+from frag_list"), to when:
 
-  result: request socks: 10000 made, 2535 left. Sockets: 33373 made, 5070 left
-  [...]
-  result: namespaces: 1000 made, 694 taken down, 306 left
+- skb_tnl_header_len() is non-zero: UDP, GRE and MPLS tunnels (case 1).
+- the features cannot checksum a CHECKSUM_PARTIAL packet (case 2).
+- skb->encapsulation is set: encapsulations not seen by
+  skb_tnl_header_len(). For example, ESP with xfrm offload in transport
+  mode, as skb_segment_list() does not copy the ESP header and IV to
+  the frag_list members. IPIP and SIT are excluded too, for simplicity.
 
-Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
+Share this test between TCP and UDP in skb_gso_fraglist_ok().
+
+This moves some correctly handled tunnel traffic to the slower
+skb_segment(). Fraglist GRO is off by default.
+
+Discovered through analysis by an LLM. Reproduced on an unmodified
+kernel and verified with LLM-generated reproducers in virtme-ng.
+
+Fixes: 9fd1ff5d2ac7 ("udp: Support UDP fraglist GRO/GSO.")
+Fixes: bee88cd5bd83 ("net: add support for segmenting TCP fraglist GSO packets")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comments. Commit message: how the issue was found, and its
-  symptoms. On top of commit 342e62fd34c2, with a Fixes tag for the
-  accept queue. ]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-1-278042217e8d@kernel.org
+Reported-by: Hassan Sultan <hassansultan@google.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261120044733.222627-3-willemdebruijn.kernel@gmail.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Placed skb_gso_fraglist_ok() next to can_checksum_protocol() because the dedicated GSO header is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/inet_connection_sock.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ include/linux/netdevice.h | 32 ++++++++++++++++++++++++++++++++
+ net/ipv4/tcp_offload.c    |  5 ++---
+ net/ipv4/udp_offload.c    |  5 +++--
+ net/ipv6/tcpv6_offload.c  |  5 ++---
+ 4 files changed, 39 insertions(+), 8 deletions(-)
 
-diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index 968023b55b9f3..2728303ff3395 100644
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1346,8 +1346,8 @@ int inet_csk_listen_start(struct sock *sk)
- 
- 	/* There is race window here: we announce ourselves listening,
- 	 * but this transition is still not validated by get_port().
--	 * It is OK, because this socket enters to hash table only
--	 * after validation is complete.
-+	 * This socket enters to hash table only after validation is
-+	 * complete, but reqs of an earlier listen() may queue children.
- 	 */
- 	bound = !!icsk->icsk_bind_hash;
- 	inet_sk_state_store(sk, TCP_LISTEN);
-@@ -1371,9 +1371,13 @@ int inet_csk_listen_start(struct sock *sk)
- 
- 	/* A Fast Open child accepted before a previous shutdown() of this
- 	 * listener might have queued its request in rskq_rst_head while
--	 * we were transiently in TCP_LISTEN state.
-+	 * we were transiently in TCP_LISTEN state. The accept queue of an
-+	 * MPTCP subflow is drained by mptcp_listen().
- 	 */
--	reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
-+	if (sk_is_mptcp(sk))
-+		reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
-+	else
-+		inet_csk_listen_stop(sk);
- 	return err;
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index 5ef240eec4458..4c615043a5570 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -4871,6 +4871,38 @@ static inline bool can_checksum_protocol(netdev_features_t features,
+ 	}
  }
- EXPORT_SYMBOL_GPL(inet_csk_listen_start);
+ 
++/**
++ * skb_gso_fraglist_ok - test whether skb_segment_list() can segment an skb
++ * @skb: SKB_GSO_FRAGLIST skb to segment
++ * @features: features for the output path
++ * @hdrlen: transport header length
++ * @proto: network protocol, for checksum offload
++ *
++ * Return: false if the skb must be passed to the more general skb_segment().
++ */
++static inline bool skb_gso_fraglist_ok(const struct sk_buff *skb,
++				       netdev_features_t features,
++				       unsigned int hdrlen, __be16 proto)
++{
++	/* Geometry modified, e.g., by a pull from frag_list */
++	if (skb_pagelen(skb) - hdrlen != skb_shinfo(skb)->gso_size)
++		return false;
++
++	if (skb_shinfo(skb)->gso_type & SKB_GSO_DODGY)
++		return false;
++
++	/* Tunnel headers and outer checksums are not rebuilt */
++	if (skb->encapsulation || skb_tnl_header_len(skb))
++		return false;
++
++	/* Checksums are not resolved in software */
++	if (skb->ip_summed == CHECKSUM_PARTIAL &&
++	    !can_checksum_protocol(features, proto))
++		return false;
++
++	return true;
++}
++
+ #ifdef CONFIG_BUG
+ void netdev_rx_csum_fault(struct net_device *dev, struct sk_buff *skb);
+ #else
+diff --git a/net/ipv4/tcp_offload.c b/net/ipv4/tcp_offload.c
+index f21a35019ae45..bb5d1e298ef4a 100644
+--- a/net/ipv4/tcp_offload.c
++++ b/net/ipv4/tcp_offload.c
+@@ -104,11 +104,10 @@ static struct sk_buff *tcp4_gso_segment(struct sk_buff *skb,
+ 		return ERR_PTR(-EINVAL);
+ 
+ 	if (skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST) {
+-		struct tcphdr *th = tcp_hdr(skb);
+ 		int err;
+ 
+-		if ((skb_pagelen(skb) - th->doff * 4 == skb_shinfo(skb)->gso_size) &&
+-		    !(skb_shinfo(skb)->gso_type & SKB_GSO_DODGY))
++		if (skb_gso_fraglist_ok(skb, features, tcp_hdrlen(skb),
++					htons(ETH_P_IP)))
+ 			return __tcp4_gso_segment_list(skb, features);
+ 
+ 		err = skb_cow_head(skb, 0);
+diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+index 0197156ca406e..5d603ca808c67 100644
+--- a/net/ipv4/udp_offload.c
++++ b/net/ipv4/udp_offload.c
+@@ -357,8 +357,9 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 		 * the frag_list skbs still have the IP family we segment for,
+ 		 * as their network headers are not rebuilt.
+ 		 */
+-		if ((skb_pagelen(gso_skb) - sizeof(*uh) == skb_shinfo(gso_skb)->gso_size) &&
+-		    !(skb_shinfo(gso_skb)->gso_type & SKB_GSO_DODGY) &&
++		if (skb_gso_fraglist_ok(gso_skb, features, sizeof(*uh),
++					is_ipv6 ? htons(ETH_P_IPV6) :
++						  htons(ETH_P_IP)) &&
+ 		    ip_hdr(skb_shinfo(gso_skb)->frag_list)->version == (is_ipv6 ? 6 : 4))
+ 			return __udp_gso_segment_list(gso_skb, features, is_ipv6);
+ 
+diff --git a/net/ipv6/tcpv6_offload.c b/net/ipv6/tcpv6_offload.c
+index e47880625bde6..feaad80382744 100644
+--- a/net/ipv6/tcpv6_offload.c
++++ b/net/ipv6/tcpv6_offload.c
+@@ -106,11 +106,10 @@ static struct sk_buff *tcp6_gso_segment(struct sk_buff *skb,
+ 		return ERR_PTR(-EINVAL);
+ 
+ 	if (skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST) {
+-		struct tcphdr *th = tcp_hdr(skb);
+ 		int err;
+ 
+-		if ((skb_pagelen(skb) - th->doff * 4 == skb_shinfo(skb)->gso_size) &&
+-		    !(skb_shinfo(skb)->gso_type & SKB_GSO_DODGY))
++		if (skb_gso_fraglist_ok(skb, features, tcp_hdrlen(skb),
++					htons(ETH_P_IPV6)))
+ 			return __tcp6_gso_segment_list(skb, features);
+ 
+ 		err = skb_cow_head(skb, 0);
 -- 
 2.53.0
 
