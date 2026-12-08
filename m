@@ -1,49 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796700005;
-	b=Yucw7jQL8g3MNZI/g2HROOF5gqQUz6QntP4SOxhejuvhLV4IHQLYXI7YQ0IFkPOcoqTu
-	 Ny50nPVJ/doej6BI6aG6ehauq79hVTFkg8BuBXnkX/r3Ls26au0PmDIMlk3+GTO+phmeR
-	 zmHAC4g5AZbSOGJWHY7gxmbZ2uyIEGQf6xdFdJi/+7oDt+t9H12YQ979M5HhDMzWhY5Pk
-	 C9gJxpYIKfWAhILq3SwOFXpmQ6na7T3Lco9u+JXIo28PNA0hUvVcIEiq9o+tPJNq44H4h
-	 5ePtdxkcMTBV1uRDrSO10S6S3KRi99a3RYxISjEMtHljjgEyKoiHysQmRKwpOyw+GOQ==
+	t=1796700126;
+	b=r//bpiG8dVIp2aS4LO6lYCex7s8+sIVv74radpRfQW82E0B3TBz+0/AoR2gPaoLmmnFz
+	 Ix3eN8awz2DkEKWWI00hbDfpHShHqoy7vzeHfYTdNmMC+X1vpCyoO2bMOJuI5LYet+Fha
+	 HcpNXX3BCg/bYT0HyFFX5WvYz2z6w4MNk8+twc/EmiKjHEfvHP8c8ymCqSM5LCRh+YzF9
+	 bI/AVCT4xPq5npzOTweuClqsbGkQJLDwpSEji4YPZw8Jzni3UFG2VM25iewuFlTIQ92R7
+	 ByEiEQopaIXz81dJ3xZuyXszFA19WFu0NuNda96iBLBSC+mQaydgjImPtYJULjjDuPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700005;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=VWPZCsv0O/OGizLJtQDj7QiSTfINFX9kKgF5Gm8dWcw=;
-	b=T5G26GaxkHrdQqM49sGxPNof+LLygxncqBMVz9uhBd6iiWsTNQD52DA4tOsAKo+k7wWr
-	 1xHz8LmsRa24IGRkQGJclak/hb59DIRHESdlHIvTjZoor+8gLBXyEeHnrwHWMNOX1ngCB
-	 JDN0KR2/fiVKVkiBSW6ASlYRBcn5zkF7VArePuIyr4eQzI/MomFeb8G71C9C/a7EZgQ6J
-	 GumOs22WTrO0XNBeOU3s0Ssetk8rjIDkBqkxU/Qx5BrVUap+KYChE/k07YhuyhpmxfyzQ
-	 VupQubqvI5t/Z367BcxkRc4iWuzXmuRfku+Fgb6ZV+00QS3l6ng/WLP/wLco8/TPg6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796700126;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Mqe6QA3fiIyVzDT8gs6PbkOTBiMRJGaBFjiFonemhhU=;
+	b=3FtAaZCA/ngZwkbV4lGCNOY8TuA10bYKYWmPhHfiLpdEKlJtXPbvyMzTY+9DeEBwPr5f
+	 tYx+VjTtmSSUrm61XrpvARHYb7UA+G3iltY8oQBwBKOosh/RSk0BgoHgbCo8rjPX+boyE
+	 7CGxUqEvQ+/Ts2tYRqwyKPL/Y7ch1y3Ykv2Mt51elwgqqc0yEte2+uchRTxGU1ubXO0uL
+	 Yqo8MD7XEO4Ob2WHXkE9kvphZqAiMO8Cu4luLpDU65hjCfrxzsv7fwAGX0weX5bmWUbYK
+	 zOWAp+r2HmG0NwZs4+2RaV0FTbcFCYu21p8i+fpCthqq0uobRNVpwNeoN7Q3T9HTAyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5oSbr7a;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FQ77FOSs;
+	arc=none smtp.remote-ip=91.218.175.156
+Received: from mta0.migadu.com (out-156.mta0.migadu.com [91.218.175.156])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8549606A31D;
-	Tue,  8 Dec 2026 03:20:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EAF606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 03:22:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3EAF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5oSbr7a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6598D1F0092B;
-	Tue,  8 Dec 2026 03:20:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796700005;
-	bh=VWPZCsv0O/OGizLJtQDj7QiSTfINFX9kKgF5Gm8dWcw=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=f5oSbr7awwG0nUXwk4x3bTNO7dTNOSo8fn4fil6JXBlyVC51mEq+jo/rOW8vtOqPm
-	 QFe8iI0XeUace0Ar13SYpDzFBuTZJi8cw8V8dJnWOpInsEf3qXvlpGpAFoHGpGX/bf
-	 Hvw9UhqrK/iykbdKdPDujKqkSIjyqnauwNbYa0K0g6B3kWYCdUCPMi65Vk/ioLmfff
-	 LKzcdAO1NuPxm9Xx8mRWapgZN+JKui+vmn7RzIXqzbifz8TYvkegGpu4ZqsXC6ryWL
-	 IhAKWApzjdBqMy4qosVU7PMq34UkLYltUIYTWMdb7XiRCM5AzU076iDp8a8oIra9RR
-	 XKAv56vJpg2aQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59AC03924A6D;
-	Tue,  8 Dec 2026 03:20:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FQ77FOSs
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=0W3O7vpmtzuFq5ctiWrhogAZDnDHC6+Xp9O90tIjaSw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796700124; v=1; x=1797304924;
+ b=FQ77FOSsmW/peOuXs/vur5GNeWc/P/9u/x3J2ua6ZJ3xdwQOJckJc4cQDWoFLtScJjoYP9z4
+ ryBbuDToacOhwAA6jcQD/UGli9/Pvb7PaLXlJArPHkGZzoBWS27YtXQZJarNJjP9A1K8eIQFvy6
+ 3S2kEdLKJPa0hXD+csn1luBU=
+X-Envelope-To: stable@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id dfe318a062e0908a;
+	Tue, 08 Dec 2026 03:22:03 +0000
+X-Mizu-Trace-ID: dfe318a062e0908a
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 8 Dec 2026 11:21:58 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Harry Yoo <harry@kernel.org>, Kairui Song <kasong@tencent.com>,
+	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com,
+	linux-mm@kvack.org, cgroups@vger.kernel.org, stable@vger.kernel.org,
+	Chris Down <chris@chrisdown.name>
+Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
+ reparenting for all zones
+Message-ID: <axd31pIk6XCEwOsM@fedora>
+References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
+ <axctWWujs0DKWQF4@thinkstation>
+ <axdh31IhAVHrPvkS@fedora>
+ <20261207185951.a0ed404bf5ae3510967811c8@linux-foundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,45 +80,35 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] tcp: Skip congestion control updates for the same
- instance
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179670000415.439357.10310015883955796781.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 03:20:04 +0000
-References: <20261204064347.1236840-1-p@1g4.org>
-In-Reply-To: <20261204064347.1236840-1-p@1g4.org>
-To: Paul Moses <p@1g4.org>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, edumazet@kernel.org,
- ncardwell@google.com, kuniyu@google.com, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- martin.lau@kernel.org, kuifeng@meta.com, ast@kernel.org,
- stable@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207185951.a0ed404bf5ae3510967811c8@linux-foundation.org>
 
-Hello:
-
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Fri, 04 Dec 2026 06:44:11 +0000 you wrote:
-> bpf_struct_ops_map_link_update() invokes the subsystem update callback
-> even when the link already uses the new map. For TCP congestion control,
-> tcp_update_congestion_control() then adds and removes the same list
-> entry, which can corrupt tcp_cong_list.
+On 12/07/26 at 06:59pm, Andrew Morton wrote:
+> On Tue, 8 Dec 2026 09:48:15 +0800 Baoquan He <baoquan.he@linux.dev> wrote:
 > 
-> Return success without changing the list when the old and new
-> congestion control ops are identical.
+> > > Now Sashiko looks happy, good.
+> > > 
+> > > I'm bit less happy because I feel like I'm overcomplicating the fix to
+> > > optimize things prematurely.
+> > 
+> > After fighting with Sashiko for a while, I personally feel that we should
+> > not follow Sashiko's threats and suggestions completely. We need to find a
+> > balance between maintainability, readability, and closing every gap to make
+> > the code bulletproof in theory.
 > 
-> [...]
+> Please yes, it's advisory - don't make undesirable changes just to shut
+> it up.
+> 
+> > Sometimes, when a scenario is very unlikely
+> > to happen in practice but closing it would greatly increase code complexity,
+> > we should have the courage to say no to Sashiko. Personal opinion.
+> 
+> Well.  "unlikely to happen in practice" isn't the threshold nowadays. 
+> Another question is whether LLM-using bad actors who are using
+> LLM-crafted code with 16 CPUs for an hour can hit it and cause trouble
+> when they do so.
 
-Here is the summary with links:
-  - [net,v2] tcp: Skip congestion control updates for the same instance
-    https://git.kernel.org/netdev/net/c/39920e20d7e3
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Fair enough. Will remember this and quote your saying when we meet the
+case with potential risk. 
 
