@@ -1,81 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796699566;
-	b=hEMuenG9n1zCwetDezUgh3rSZ+MeSW1zy86dEbsbDjBEKkEBM8ffQP2JJrer7y8633uF
-	 oBFYmppO9WNDo6gUssjAXzgx5FNyY3LGaTFiAa4pGnANiPODJ3lQRhxV7LM24adN77YGZ
-	 dOk5XjjHjYnUg+1z9Rh/yhcjN0ZSPMONhDwBTN7Sm0/Tv5znmyQo6Gx9drNPrDbuJBiQ4
-	 xlIsP+3icjXydCuYlebolqbY8pJL/GB7ODO3v3THoXNwrPEeWjNZQKkqTkwccQ6Camb7I
-	 ZmjldSlNWYJdsE3wdgFl74apbGd3keEodgQgMqs/h9QZrbZwi44WZamuJaF/e3txv/g==
+	t=1796699753;
+	b=hmnkuFlyRZJ8m9CR/xNJMa+AGq8DnmtMPgH3YvalOx0oytzzDM2Ks1O/+PTDEUGIJPtY
+	 0bzacVU7NseCwkBgq+/IowFWALYWBpjYHulqu9A4TZ4MUOhd70/+Pq8dJCOSCOnasRVGw
+	 o7YLpAJtWdJ2Vd8X63KTWgavpgyv3vzNPCVmSSdGuBUHCd/pQxPFIDonrTE2NFXEwP2/R
+	 sxMiaf9FEqQ4U71gVkKKSQ6NYNQ9clq+eRhdHDQu5vSsFkiOjcN7xUAIgmRx6VJBCNCS+
+	 fZpOKZe7mVEwxsOEv7+rj+VhAaBIHao8Z68hEuJJ7Z7zT+3Nj+hT/9tiBOFcW23XCkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796699566;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xhLrFE4GUTsDQv3BHUXf+RRIf6oGE/N5MD1WpiMlMA8=;
-	b=tHhE85Rb+uQytr4Y1Fw+mlNq6wvp+bvKS1BGbsw5UKvFIwJSBfF3/BvbQJBoBn8LSrlm
-	 Sc8R3glPgffXJcSQQHMfivteeLJF6/6c2b3BKQ2x32Gt66T/xpRkV6yOkzGdQfsBgT3VM
-	 JAbhjVg0JFMuoq8pMQbewQeCiCa05Owvc/R6mazNoUq1O2oGZvdbJNNnBaxPSyYhR1wGf
-	 Pkf+nVVuMRdtTJUHJEE+Vx4mDa1XYgjixQ4uibfmvpLvGeYu7jTdEe/HAREI0p44sgDsR
-	 KOAjvwy9OCxb/WtZ7pPwkqs5HP6SYEgsnktLeTCQAhop9dbRSNIAF8YWa4Hj5VKXmzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796699753;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7EUfaz7AUKAxeAEx5a2BxmmBMWkqfDa7hJCC+yFn1RM=;
+	b=z75AVsEniz5KlvCxagLe9ENnnpORh7lM/FmlYLIgmmjUf3KP3fJPTn2uYpeoJ0flWCAb
+	 /S0sy3VSLBV8hknWpRZE8zFglqBXcHdETircViSxUvgYwfO+5q8LRuBuTny/EsYlugM90
+	 MtX0njcIqn2wAuWC9zDYDeg3PHMVOP1khL6jEFlUTdlx54rqBV+ng34LiWLYI+lghnND+
+	 fjidthUAPyqjSMDwjQnlvL9Q5SVnbYxYP4qmPOeEhQjDRZ0V08QybSImguNIdordfXIpl
+	 R8kPaOkH45TL/GvI5fNGeGB3NIvLsAvqBza0ZxLK60+vNapTpU/yreG5oXX1BMbBjkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cg5GkDC1;
+	arc=none smtp.remote-ip=91.218.175.97
+Received: from mta0.migadu.com (out-97.mta0.migadu.com [91.218.175.97])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F098606A31D;
-	Tue,  8 Dec 2026 03:12:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F098606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 3722ee80f2b511f19a56ed5b684f684d-20261208
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
-	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NAME
-	IP_UNTRUSTED, SRC_UNTRUSTED, IP_UNFAMILIAR, SRC_UNFAMILIAR, SA_TRUSTED
-	SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS
-	DMARC_NOPASS, CIE_BAD, CIE_GOOD, CIE_GOOD_SPF, GTI_FG_BS
-	GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:a496cb06-1bfe-45fd-b14a-c07e3978ea1a,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:a496cb06-1bfe-45fd-b14a-c07e3978ea1a,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:04211f0465eba0bd46827edd762279f0,BulkI
-	D:261208111238BL0W4EN5,BulkQuantity:0,SF:17|19|38|66|78|102|127|153|850|86
-	5|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk:ni
-	l,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE
-	:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 3722ee80f2b511f19a56ed5b684f684d-20261208
-X-User: maguicai@kylinos.cn
-Received: from localhost.localdomain [(106.47.122.176)] by mailgw.kylinos.cn
-	(envelope-from <maguicai@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1955157621; Tue, 08 Dec 2026 11:12:35 +0800
-From: Guicai Ma <maguicai@kylinos.cn>
-To: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>
-Cc: Phil Sutter <phil@nwl.cc>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 663AC606A330
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 03:15:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 663AC606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cg5GkDC1
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=/7SdISe2ioTpzTIJ627eC9iNOoahRk/VBjCvjkD2v0I=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796699750; v=1; x=1797304550;
+ b=cg5GkDC1ZWklK6k+Up1FNNIDyVBtLrGzmibsZHhqYssk/hGogl9L3Z+BzMbVAYMRPHAM2AaB
+ V/AofWZ6ssSePp4ziJz3DfhMYuMvATwsocctqRKUccmXmB5HfebMK3iCl1DKKIcDEFJibhEuP2+
+ J8w6hwH9DyH5QuReDVv2buKU=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 6495a89cc9217d79;
+	Tue, 08 Dec 2026 03:15:50 +0000
+X-Mizu-Trace-ID: 6495a89cc9217d79
+X-Migadu-Flow: FLOW_OUT
+From: Lingxing Guo <lingxing.guo@linux.dev>
+To: linux-ext4@vger.kernel.org
+Cc: tytso@mit.edu,
+	adilger.kernel@dilger.ca,
+	harshadshirwadkar@gmail.com,
+	libaokun@linux.alibaba.com,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com,
+	rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com,
+	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Guicai Ma <maguicai@kylinos.cn>
-Subject: [PATCH nf] netfilter: nft_set_rbtree: do not cross interval start during GC
-Date: Tue,  8 Dec 2026 11:12:32 +0800
-Message-ID: <20261208031232.1638568-1-maguicai@kylinos.cn>
-X-Mailer: git-send-email 2.47.3
+	Lingxing Guo <lingxing.guo@linux.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH] ext4: reject fast commits for non-extent inodes
+Date: Tue,  8 Dec 2026 03:15:01 +0000
+Message-Id: <20261208031501.1917290-1-lingxing.guo@linux.dev>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,73 +77,119 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Both nft_rbtree_gc_elem() and nft_rbtree_gc_scan() pair an expired start
-element with its preceding end element, relying on priv->root storing
-nodes from highest to lowest key.
+Fast commit replay assumes that file block mappings use extents.
+However, ext4_fc_track_range() and ext4_fc_track_inode() do not check
+whether the inode uses extent-based mapping.
 
-Neither stops when crossing an unrelated start element in between.
-nft_rbtree_gc_elem() keeps walking backward with rb_prev() past inactive
-end nodes and intervening start nodes until it reaches and deletes the
-active end node of a higher live interval. Likewise, nft_rbtree_gc_scan()
-leaves rbe_end set when skipping an inactive or non-expired start node,
-so a later expired start node without its own active end steals that
-earlier end node. Once the live interval loses its end element,
-nft_rbtree_commit() rebuilds priv->array with an open-ended [start, +inf)
-range or overwrites it with the next higher interval.
+On a filesystem with fast_commit enabled but without the extents
+feature (e.g. an ext3 filesystem upgraded in place), writing to an
+indirect-mapped file and calling fsync() can generate ADD_RANGE
+records. After a crash, fast commit replay interprets the inode's
+indirect block pointers as an extent tree and may overwrite them
+while reconstructing the mappings.
 
-Stop the rb_prev() search in nft_rbtree_gc_elem() when an interval start
-element is encountered, and reset rbe_end in nft_rbtree_gc_scan() on any
-inactive or non-expired start element.
+This can corrupt the inode and cause journal recovery to fail,
+leaving the filesystem unmountable.
 
-Fixes: 8d8540c4f5e0 ("netfilter: nft_set_rbtree: add timeout support")
-Fixes: f718863aca46 ("netfilter: nft_set_rbtree: fix overlap expiration walk")
+Tracking inode updates without block allocation is also unsafe,
+as replay may process the INODE record using extent-specific
+operations.
+
+Mark transactions involving non-extent inodes as fast commit
+ineligible in both ext4_fc_track_range() and ext4_fc_track_inode().
+This forces a full journal commit instead of generating fast
+commit records that cannot be safely replayed.
+
+The issue was reproduced on an ext4 filesystem created with
+-O ^extent,^64bit,fast_commit. A write followed by fsync()
+and a simulated crash caused journal recovery to fail.
+
+With the fix, the filesystem mounted successfully and the
+file contents were preserved. Metadata-only updates on indirect
+inodes also recovered successfully, while extent-based files
+continued to use fast commits.
+
+Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
 Cc: stable@vger.kernel.org
-Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
+Signed-off-by: Lingxing Guo <lingxing.guo@linux.dev>
 ---
- net/netfilter/nft_set_rbtree.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ fs/ext4/fast_commit.c       | 13 +++++++++++++
+ fs/ext4/fast_commit.h       |  1 +
+ include/trace/events/ext4.h |  4 +++-
+ 3 files changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/net/netfilter/nft_set_rbtree.c b/net/netfilter/nft_set_rbtree.c
-index 9d685899da701..ffa632be94175 100644
---- a/net/netfilter/nft_set_rbtree.c
-+++ b/net/netfilter/nft_set_rbtree.c
-@@ -223,6 +223,10 @@ nft_rbtree_gc_elem(const struct nft_set *__set, struct nft_rbtree *priv,
- 	 */
- 	while (prev) {
- 		rbe_prev = rb_entry(prev, struct nft_rbtree_elem, node);
-+		if (nft_rbtree_interval_start(rbe_prev)) {
-+			prev = NULL;
-+			break;
-+		}
- 		if (nft_rbtree_interval_end(rbe_prev) &&
- 		    nft_set_elem_active(&rbe_prev->ext, NFT_GENMASK_ANY))
- 			break;
-@@ -900,19 +904,20 @@ static void nft_rbtree_gc_scan(struct nft_set *set)
- 		next = rb_next(node);
+diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+index 9beb423b208f8..eaddb59b3e195 100644
+--- a/fs/ext4/fast_commit.c
++++ b/fs/ext4/fast_commit.c
+@@ -588,6 +588,12 @@ void ext4_fc_track_inode(handle_t *handle, struct inode *inode)
+ 	if (!ext4_fc_eligible(inode->i_sb))
+ 		return;
  
- 		rbe = rb_entry(node, struct nft_rbtree_elem, node);
--		if (!nft_set_elem_active(&rbe->ext, NFT_GENMASK_ANY))
--			continue;
--
- 		/* elements are reversed in the rbtree for historical reasons,
- 		 * from highest to lowest value, that is why end element is
- 		 * always visited before the start element.
- 		 */
- 		if (nft_rbtree_interval_end(rbe)) {
--			rbe_end = rbe;
-+			if (nft_set_elem_active(&rbe->ext, NFT_GENMASK_ANY))
-+				rbe_end = rbe;
- 			continue;
- 		}
--		if (!__nft_set_elem_expired(&rbe->ext, tstamp))
-+		if (!nft_set_elem_active(&rbe->ext, NFT_GENMASK_ANY) ||
-+		    !__nft_set_elem_expired(&rbe->ext, tstamp)) {
-+			rbe_end = NULL;
- 			continue;
-+		}
++	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS)) {
++		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
++					handle);
++		return;
++	}
++
+ 	/*
+ 	 * Fast commit snapshots inode state at commit time, so there's no need
+ 	 * to wait for EXT4_STATE_FC_COMMITTING here. If the inode is already
+@@ -648,6 +654,12 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
+ 	if (!ext4_fc_eligible(inode->i_sb))
+ 		return;
  
- 		/* end element needs to be removed first, it has
- 		 * no timeout extension.
++	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS)) {
++		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
++					handle);
++		return;
++	}
++
+ 	if (ext4_has_inline_data(inode)) {
+ 		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_XATTR,
+ 					handle);
+@@ -2726,6 +2738,7 @@ static const char * const fc_ineligible_reasons[] = {
+ 	[EXT4_FC_REASON_MIGRATE] = "Inode format migration",
+ 	[EXT4_FC_REASON_VERITY] = "fs-verity enable",
+ 	[EXT4_FC_REASON_MOVE_EXT] = "Move extents",
++	[EXT4_FC_REASON_NON_EXTENT] = "Inode doesn't use extents",
+ };
+ 
+ int ext4_fc_info_show(struct seq_file *seq, void *v)
+diff --git a/fs/ext4/fast_commit.h b/fs/ext4/fast_commit.h
+index 2f77a37fb1018..2e13c17a4a59d 100644
+--- a/fs/ext4/fast_commit.h
++++ b/fs/ext4/fast_commit.h
+@@ -100,6 +100,7 @@ enum {
+ 	EXT4_FC_REASON_MIGRATE,
+ 	EXT4_FC_REASON_VERITY,
+ 	EXT4_FC_REASON_MOVE_EXT,
++	EXT4_FC_REASON_NON_EXTENT,
+ 	EXT4_FC_REASON_MAX
+ };
+ 
+diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
+index 92048da9dae43..3f52f73b60bf5 100644
+--- a/include/trace/events/ext4.h
++++ b/include/trace/events/ext4.h
+@@ -105,6 +105,7 @@ TRACE_DEFINE_ENUM(EXT4_FC_REASON_ENCRYPTED_FILENAME);
+ TRACE_DEFINE_ENUM(EXT4_FC_REASON_MIGRATE);
+ TRACE_DEFINE_ENUM(EXT4_FC_REASON_VERITY);
+ TRACE_DEFINE_ENUM(EXT4_FC_REASON_MOVE_EXT);
++TRACE_DEFINE_ENUM(EXT4_FC_REASON_NON_EXTENT);
+ TRACE_DEFINE_ENUM(EXT4_FC_REASON_MAX);
+ 
+ #undef EM
+@@ -141,7 +142,8 @@ TRACE_SNAP_ERR
+ 		{ EXT4_FC_REASON_ENCRYPTED_FILENAME,	"ENCRYPTED_FILENAME"}, \
+ 		{ EXT4_FC_REASON_MIGRATE,		"MIGRATE"},	\
+ 		{ EXT4_FC_REASON_VERITY,		"VERITY"},	\
+-		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"})
++		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"},		\
++		{ EXT4_FC_REASON_NON_EXTENT,	"NON_EXTENT"})
+ 
+ TRACE_DEFINE_ENUM(CR_POWER2_ALIGNED);
+ TRACE_DEFINE_ENUM(CR_GOAL_LEN_FAST);
 -- 
-2.47.3
+2.34.1
 
