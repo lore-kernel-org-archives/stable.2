@@ -1,54 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.207
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796710223;
-	b=gtAuBg3AVe55olveIZMdGq5mcyKf1EThbW7hy4qteet+07iZN1GFUwxKIGgyzRh46xCq
-	 r9fPNFJmos22XXRpfDUb/ki/5DPMXdKvZ/LwntYatjDsvZoTujygDCRNb/JL6mwhebO5G
-	 catasm4rKlgzpvFk6n44q/Yr781J7rIkw27e/4ViJSLiinaDiCHCHboIynQUa1lECoCyg
-	 dRHXrEYgTPqACn9p/WK1NpH5AkyTtDGml6hNLAZRUfj4ah/vHLX54j0g4NB85RqxZP7Tw
-	 zeWFFwuyCLj6gYFi74UnaH/62TBFktm0FyYjR9gHImiSFHcUEBdIgb2mY2CC9/AieQg==
+	t=1796710364;
+	b=N14K20id3kCpH23k86r4rcxMGDmzNm2p5duxFalMo1xQZIxTBdm7Ag2dOeS4Y6OTvoNO
+	 MaSR1n//+YF793w4e/m4P0x5Xrg9QaBJQ5IFsnT1wDBQneNbUivdVIQfnyoVXeM8tunU4
+	 0BaA77CrQSkSTdo1Q0eywJ6G54V4sPfSgWhc53Blr35S43cBwcGcb0cFFgKh5CAUhwNAE
+	 PibnSJRtiXTKz7Dq6lbVkl5Hd27u7hT8dHWHTZa1NY8ivH6pujPnTZpveAGLNVWRetP0X
+	 92dPo8mv9F3XrpqppWowXmhh4xD6v7+M5i6/B7limzQbw/v6wlhpu/tyiXE3BYlWdvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710223;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=hjIbe/IJBTDdllFkLAuq4Twn1wzUpNQlpheTW/AMTaY=;
-	b=r6c8/MHRj/zCIrRmahLRGiMSX/pGwneUTENBhTI6UJVd57zfKFaJfkWr4ILipOMC/GeX
-	 Vzy7OU6DwHSZqAUQsy1GVakcBVG47+0F7PwvxU8x49N8050YvUmekcWk7WnjfTLAx6UYL
-	 2gnSemYpk3Gl/ByofXs6sZH0+/16Y54wQvgjz+4PFD0B0FX3lqzLdNaKS4MZaC+9eBCsj
-	 C3KricukXCs+ZQjqsqT+UM3uG0tmqoopOrm5baGEI3XXYlHUclErFeI3UP2Ycs10CFz1j
-	 NOF3Uuikj9fC8InhzqvtS+BvrtMqxrZe8bCN8sysD9HHYnztMCwHMF3Z7z8uRFdeN/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710364;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uFpeXe4XQ5xKdTmxybFrtpQYdk44ivPM1m1iDFtARGE=;
+	b=0terE8bPh94wwe0Gh7SH6CVI/MrwzTR1zCFUDP2TDhduwu0XBZWo3WIXStkQ5MjPnkDV
+	 jxv3ZWczZR6dVSNZzwZ2ZgZh+ZLW6fZ9B7uAxBv6ua5ODnGUDLr2mlP2ngwLywYQjB9Jg
+	 bEtP7Zk8EJBaaXpx3F6OKAUi3TKs18U0y2/sMqDaLSlwITsAZLJb34FSk2NgNmzgTsbI+
+	 DJ0AMZQe/xPG3HbwdT0lcbLBtlrCC4hpuOIwVJn31HgPJ6TLR1KN9CkZqkY4Snc8ZOF6G
+	 e30MdXbk978zta1iIU2BWU43CZOJspmpqHq0vAmd6gx2ByGaiPP870ogUJg8nV4uczA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CSPsMmXW;
-	arc=none smtp.remote-ip=95.215.58.207
-Received: from mta1.migadu.com (out-207.mta1.migadu.com [95.215.58.207])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F753606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 06:10:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F753606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dOuJ7vRz;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6CF9A606A31D;
+	Tue,  8 Dec 2026 06:12:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CF9A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CSPsMmXW
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Qa/55PsUxB1Jg35zrocwbvkbxvLRPr5kO8INFdjGCN4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796710221; v=1; x=1797315021;
- b=CSPsMmXWpZ/rbAzmV3aIJ/5m5NnUBDOmIfhpv4wJqf/pmGzPsZszGkuAkE8AU7U8jfdJCP8P
- MgNLDlPDYqHwfbk/oJuAb/lDN28hZgwfkQgJ1U+tl6taAN59pj5EMDrIfFeiklme5/pRRHy1x9r
- mHCou2gr9S2m3hlEq5eefgnw=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6fa1d2b0d674cab1;
-	Tue, 08 Dec 2026 06:10:19 +0000
-X-Mizu-Trace-ID: 6fa1d2b0d674cab1
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dOuJ7vRz
+Received: by linux.microsoft.com (Postfix, from userid 1134)
+	id DBD3120B717A; Mon,  7 Dec 2026 22:12:41 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com DBD3120B717A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796710361;
+	bh=uFpeXe4XQ5xKdTmxybFrtpQYdk44ivPM1m1iDFtARGE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=dOuJ7vRzb/i1z1SpTxnxWt2ZhbE0DevziRLLDSBBOGIhZ4m1CX5w+/M68Ng9LHSMj
+	 lDIJEU5pVEoTtaD2cyFwyOLf+6Ox3kcjGQEoZUocI0km8vComYtCiYflUI56+1j12p
+	 zaobOHsN5c96wD8LLoSSJFwoRZkFDuINpQ6MqEtY=
+From: Shradha Gupta <shradhagupta@linux.microsoft.com>
+To: "K . Y . Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <martin.petersen@oracle.com>
+Cc: Shradha Gupta <shradhagupta@linux.microsoft.com>,
+	linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	stable@vger.kernel.org,
+	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Michael Kelley <mhklinux@outlook.com>,
+	Naman Jain <namjain@linux.microsoft.com>,
+	Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+Subject: [PATCH 1/2] Drivers: hv: vmbus: Prevent overflow of ring buffer write size
+Date: Mon,  7 Dec 2026 22:12:36 -0800
+Message-ID: <20261208061240.755167-1-shradhagupta@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261208061221.755016-1-shradhagupta@linux.microsoft.com>
+References: <20261208061221.755016-1-shradhagupta@linux.microsoft.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,49 +71,56 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] hugetlbfs: don't update i_size and ctime when fallocate()
- is interrupted
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261208-for-fallocate-v1-1-171b44e94598@kylinos.cn>
-Date: Tue, 8 Dec 2026 14:10:03 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>,
- Mike Kravetz <mike.kravetz@oracle.com>,
- Hillf Danton <hillf.zj@alibaba-inc.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- linux-mm@kvack.org,
- Hongfu Li <lihongfu@kylinos.cn>,
- stable@vger.kernel.org
-Content-Transfer-Encoding: 7bit
-Message-Id: <36BEBEA8-284C-47FF-B7F8-25856CE74395@linux.dev>
-References: <20261208-for-fallocate-v1-1-171b44e94598@kylinos.cn>
-To: Hongfu Li <hongfu.li@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+hv_ringbuffer_write() sums the caller-supplied kvec lengths into a u32
+and compares the total with the free space in the outbound ring. The
+kvec lengths are size_t and the sum is not checked, so a large length
+can wrap the total to a small value. The free-space check then passes
+and the copy loop writes past the end of the ring.
 
+No in-tree caller passes such lengths, but hv_ringbuffer_write() is the
+single path through which all outbound VMBus data is copied and should
+not rely on its callers for memory safety. Compute the total with
+check_add_overflow() and return -EINVAL if it does not fit in a u32.
 
-> On Dec 8, 2026, at 12:43, Hongfu Li <hongfu.li@linux.dev> wrote:
-> 
-> From: Hongfu Li <lihongfu@kylinos.cn>
-> 
-> hugetlbfs_fallocate() returns -EINTR when a signal arrives, but it only
-> breaks out of the allocation loop: the post-loop metadata update still
-> runs, so i_size is grown to offset + len and ctime is bumped even though
-> that part of the range was never allocated. Faulting in the unbacked
-> range afterwards can fail with SIGBUS under memory pressure while the
-> file claims to be allocated.
-> 
-> Take the error path instead, leaving the metadata update to the case
-> where the loop ran to completion.
-> 
-> Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+Fixes: 011a7c3cc3aa ("Drivers: hv: vmbus: Cleanup the packet send path")
+Cc: stable@vger.kernel.org
+Reviewed-by: Naman Jain <namjain@linux.microsoft.com>
+Co-developed-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
+---
+ drivers/hv/ring_buffer.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-
-Thanks.
+diff --git a/drivers/hv/ring_buffer.c b/drivers/hv/ring_buffer.c
+index 592a9601faaa..7bde90796908 100644
+--- a/drivers/hv/ring_buffer.c
++++ b/drivers/hv/ring_buffer.c
+@@ -19,6 +19,7 @@
+ #include <linux/prefetch.h>
+ #include <linux/io.h>
+ #include <linux/export.h>
++#include <linux/overflow.h>
+ #include <asm/mshyperv.h>
+ 
+ #include "hyperv_vmbus.h"
+@@ -290,8 +291,11 @@ int hv_ringbuffer_write(struct vmbus_channel *channel,
+ 	if (channel->rescind)
+ 		return -ENODEV;
+ 
+-	for (i = 0; i < kv_count; i++)
+-		totalbytes_towrite += kv_list[i].iov_len;
++	for (i = 0; i < kv_count; i++) {
++		if (check_add_overflow(totalbytes_towrite, kv_list[i].iov_len,
++				       &totalbytes_towrite))
++			return -EINVAL;
++	}
+ 
+ 	spin_lock_irqsave(&outring_info->ring_lock, flags);
+ 
+-- 
+2.43.0
 
