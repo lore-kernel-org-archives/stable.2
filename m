@@ -1,73 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796712721;
-	b=vJ05o3xE+V9G89tJZB3+V2QvCMOWw2NLYZMmWKp35VLlvHSPEver3AU1knyDiyOx4Sfe
-	 wny/piJD0f+VzppNlGafAcGOmBMdPcfzAzIBLemrqDHweE6CQhIY/SHVZ9GI65ZjD8KmZ
-	 A9GmVqJ3OP97gCiYg6U0ettGC5hS3fDrgWtAIWYfKHRu/TbCJpwrr07xSqPBtEwxajB16
-	 C7ChhiQpNPYEZbYrwGBiH8EVtERjfDVjg3e4qW58CYbzni0LPkZ4T1NvL0BmwFgTqb95L
-	 hX7IwgtAgGCG5rokNnwKXmMThjodDOoIbw84uZRFTaGpp8jZNQS44pc+tXSPEYpBj/g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712721;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received;
-	bh=redh7z/r4BngQYRfpMnBWKICH4ubAUcSEWLitl+ji7c=;
-	b=i+jCOnvxa5jXiz2CYjV+w2TRiPVe8Qjgn3zPhvFXHn+cHBksPe732K4aYuLC4Y0qW1+d
-	 lLEz5/x1BN6fcmUq+AfenjsUw28fjcLfS8Ce34nhPskjB1UPJ6jfx5bCa4j1TbEf+91dR
-	 TWAB71xAY3CnlwEgerqnYkgiO7zs0PHE4NmAO65gzTMfOmsSuYuQHN1tX0nhNY7uCNdGP
-	 rQ4y1H0GReIcWKhAIVb1jb6BMwhMggYH3zc+9N1efO/eTwYkjnlwVi5T7hRMvb51xgv46
-	 g7hWCXdAZbcVmTThRY9CWQ0WTUVgZLJwXzy+PjUCzzpA9cdmByKlRmLweRbn6PN05/w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b="GrKk78/P";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BEED606A31D;
-	Tue,  8 Dec 2026 06:52:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=GrKk78/P
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796712721;
-	b=0Ow4+9b7goTPIH9TCLAvc1zzR5YViSYDhRLkLm4K1W2JWmOFsoNh3aKu3q4bLOsWpPJO
-	 3F1kOMbQ7nKmqGIxAeWXfwOHQbD5v4btyWNi3LyjTf/IPkZNagVLq51ILyG1qMx5mPrmv
-	 u4wpytKVO9aSD04JfVvgANmZxkiTjgQ7GFcCEX6QmXjJ2VzmvoAJTDheJcB70VO8bLw5+
-	 2FRgiZ0hTL3t8J4gKd7xj4oKtT6RwWoQ1H/dW0HuF7QN7Omwe/woujBni4fDhaPvPMLkI
-	 BBLG/QU3aaKYgwx7As37s8yo8ljJs9p6lA7UU8qDO2Z+uow5cLoyO/rQDIvZTEOWgIA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796712721;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
-	bh=redh7z/r4BngQYRfpMnBWKICH4ubAUcSEWLitl+ji7c=;
-	b=OTMA3hmKr/ICkDn4LOqW+dDDnkfewN4UX/U7UhRLhwXHUZoAIZHQ8gL08jcJwRHw0wcx
-	 QjXKPgrJJO/YaWY4JrhZoEBa7ZGg8iuorDPCuDCel0kx6bcCvaYvF2r+Y+5lEEQ0Z4rOv
-	 +wgtgMoWIL3RVFl2K77ToE+O6d17ad7cjaC361OQ4HWSPD8EQcm0BdDY310YcTVrLkytw
-	 VREkRjm20osjlOrt2UwldMorooAuAhh2YzWSlG5gAVtGZGoYQBFYdsTCOJevrwBIexRUY
-	 G5gFvF359ZM3ozW7tUgXgppuSYm0Z2QyUM8zMIoBzDKSs9Ziypg2iKXddLKtbCjda0Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796712782;
+	b=Rn+SOPYd4jRXjhNh4+YqwAH7lP+ElKTXiZ8EgV1Mf8AHKVpD6VydmqGvOl212mE5n7DO
+	 TgAb+uyMzp4kajYHOa5IDwVc8POw/wwddkJ1dn6K/BGxTDfmEOSA/FJgjRNfL2Ft2Gr9O
+	 jdPIOJAuiW1MQ8xsnuF/SuhFO5X/seVnZylTk1c57RajBPKD4+kHuzB/CP2Qfkp/EZbtU
+	 jUELmnTFXvzeop82A3W7XS6yh7SnkvQp7bALQ4ZJvMhiY6FjxYDRktwZjWGsvF3UOGZvP
+	 yHhmr+ojH2qz0qWgNyzKLqEu3+4IUt1IAMEPY5jP244y873i3b9T3WuP1N3a/BYIyag==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712782;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=udV5jMn3pDFERgylZz0xYe2D+cU9t3SH9+NdRIVwILc=;
+	b=asvAMnxJ+T4n0syFzUwagsCdA2Xu5HKMNidOMh3tYmUOTkVF9HUWNvGBEJeNqLmvzOfi
+	 /BY1GY3HTCQ2aUgSuw7apKbBK53aAudyvYy1tEx9xd3kROyBYcItOdPj+FuCKIDJOlpPC
+	 gDkfkwqDSy3aTUd5PpppLPzhJbC1ZUg3RvoQ3WZ/lXwCwfCeDo8Fq/MfYiBh9YHEAQaU6
+	 n+G1itecq2dpZG81CRywgCZwvlKWUM3nJU5ZTYxy9RcjHUfDpTbhJmzusAFNlixVfTUKz
+	 40tN4vJ6lNGUCY5ENoPiz2NXQc5bUb4UW5f78PNfAZyDqkqeqnKuRjpSi01koy8r4Dg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IXHRaonb;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7BD081F0092B;
-	Tue,  8 Dec 2026 06:52:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
-	t=1796712721; bh=redh7z/r4BngQYRfpMnBWKICH4ubAUcSEWLitl+ji7c=;
-	h=From:Date:Subject:To:Cc;
-	b=GrKk78/P0yTVJBKrEiyoKXFguAjisMcGpKjSi57JFzjytb+xgY7YmT4y2F8ZpJgFx
-	 uVn6p4D3x1e4SuBGcVOCv0fhsdbgcFVLS4kLl2gBuRcZVcwzKz55dSd5+5JdWwFX/8
-	 5banVdERJ+L3AhWPgN73DMjt/FI0P86bjb+7YxTA=
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EC7A5511AF;
-	Tue,  8 Dec 2026 06:51:59 +0000 (UTC)
-From: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
-Date: Tue, 08 Dec 2026 14:51:49 +0800
-Subject: [PATCH] ALSA: usb-audio: apply quirk for TTGK Technology ECHO-A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF76606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 06:53:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BF76606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IXHRaonb
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-385c497bf94so4157014eec.1
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 22:53:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796712781; x=1797317581; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=udV5jMn3pDFERgylZz0xYe2D+cU9t3SH9+NdRIVwILc=;
+        b=IXHRaonbJlXH0gsRqGf8wHd6I/iGMfUZtcp4bT5s1Zv/CsqwtTKzUmp/ymvIfBGGHO
+         m2i5rZ3OshmbeRS5UE96cP87apwlRCLt76X4LydC1vQxT6UnWhIR7VBypnPUfil12qmb
+         GSByDLl6f80IOBJuP/y74YIC2xnqA2eH5yMsvgJVuHzpGXjWot41WR2zLkFlyh1WJel8
+         /N0ll7p4B2V9zHpZyWY83L6GTl6lXwK7BT9HT1YehJngp5CIV+EUhak2NQKBQV0ou1nq
+         lp0oqAdnYIWE+R7mQjHWxOOkRFO4KH8EW5aZJ7rHrFzFG5tbCw2mYi8X6i5YzsIwrk9d
+         /Ygg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796712781; x=1797317581;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=udV5jMn3pDFERgylZz0xYe2D+cU9t3SH9+NdRIVwILc=;
+        b=l9kRKRLlezMGIkiA6W6W3SI9F1GPy9eqwzwop/UaqA/d9o71o85S0KQ/XJAhKFqD9B
+         vIMANtWVaWbz5heXjqWDuTw73AOMr5lkl8MxD4lKYvfJh+sTFVMEFfMNnxHX3qLxz9Xl
+         72op9L2C5lKhfC1Kn7JiufKkf/nKqz6hv4C/m1J9QBEfrw0stpECSdf6eJDOMg59oJVG
+         glQJaMiwH63/yV3+oKCNN7GqGAscHpnpFpQx0EPOYKzHACN/tXGgcUhOjrLwmjVj5wD2
+         HyD75WUq/9wkNV27q4lvERvIePPqDCcAVxkOrPmnrIGWbIiIDGEVnYw5bZScWhjQ4w2I
+         fBcA==
+X-Forwarded-Encrypted: i=1; AL+hErEqlJuAv1x+wYkVGMedoQ/IOUXTbn6MPS3QcNKF/eQ63Urm5LQ9MxqViDqWCYI5nYNpykxf5jw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNYr/mRXOWT3LbUnpYA8blnyMf8sSo5U57mUSHRnEe8tLzg1Wj
+	mKdvxcmt5ej0lCjs6kVFwluEUof6XouCJ625Y4DMIKuPJrwt3L8+bQPP
+X-Gm-Gg: AZFdTZfqjp/rO57FNUbG12xnTZX2WgNAB8tgWu6uFwMA/W1Z29sna9pXbvt6sKrOK+5
+	raFFwer1PDHi279XhUwDhMjQ5uT4bNy8Cd+krHYJAcxI8Zi/4Z1HvT0w14WHVHtCX3JhdtE/TfK
+	Sf2N0p3CZFDx+I9ft7mL4jeYwiFEO6fMJP2uvREAs2ks8FnGdPh6nGOXJ1VHC+O0fnzWdjbsnwx
+	/3H+VFm0lLuGzziC8FA3AcfKqkHmRytQYrNDN6CmTrClMyv5lY7nFq6iMb5LWRYP13I113dL3Wj
+	Ao4++wILCQjXCQvtfdN55UwzevdUCHSbyEwxw/Kyv1vBKQ8Fb89kpIjh34KAVgIRWd+gKZKiAHy
+	8+FtW78R+d5rjKfKJb2bG0Nj2ZB8LjzONrFgSPKxOnpXpsh/b7x300O/CyZZhWgJQk/qFzz2/AA
+	kft3YPTye5h/nulTd2+gj17aYn1/S2YqndVqqcx1pGVFxyHqrUUFNDQYmzsk3n7Vcph7yFQW+ZR
+	01fAtd0D0L/Oo4ILJBg8MsJwI8rwl0MP4iy5Jq6bJRu3lKnhR2PXRAHWmFutmFOGghJopvmTTWI
+	TIDE40IYlDov6Oy68PyCtVL6WgZA+rnTxutfuZHVE34KprUbgG/BwyYfWoTP+Atn6wYpbJiL8g=
+	=
+X-Received: by 2002:a05:693c:60c6:b0:387:30df:333 with SMTP id 5a478bee46e88-387521697bdmr13668693eec.11.1796712781089;
+        Mon, 07 Dec 2026 22:53:01 -0800 (PST)
+Received: from localhost.localdomain ([123.215.20.10])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389ad8c132fsm5251336eec.10.2026.12.07.22.52.58
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 22:53:00 -0800 (PST)
+From: Jiwoong Wi <dwdnlzj@gmail.com>
+To: Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>
+Cc: NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>,
+	linux-nfs@vger.kernel.org,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org,
+	bobtobabz@gmail.com
+Subject: [PATCH] SUNRPC: discard RPCSEC_GSS reply placeholders on RPC errors
+Date: Tue,  8 Dec 2026 15:52:51 +0900
+Message-ID: <20261208065251.39230-1-dwdnlzj@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,90 +102,121 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-sound-v1-1-07249d6ccc40@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwML3eL80rwUXTMz05Q0S0tLc2NjEyWg2oKi1LTMCrA50bEQfnFpUlZ
- qcglIs1JtLQBpzwTPaQAAAA==
-X-Change-ID: 20261208-sound-665df9997334
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, Kagura <me@mail.kagurach.uk>, 
- stable@vger.kernel.org, Cryolitia PukNgae <cryolitia.pukngae@linux.dev>, 
- zhanjun@uniontech.com, kernel@uniontech.com
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796712719; l=2257;
- i=cryolitia.pukngae@linux.dev; s=20260401; h=from:subject:message-id;
- bh=jQIdmbWnyfYh6ALz9JD9dWG/8wueCtYEfgSKgLUz18I=;
- b=atDQZq1c3mEx0ih7dMZ+t2Ax8NInIjghHHohZzzxev+e0utLXJa+mJPGIq4BoOPfETwoxvZxp
- wtWE3PqLDyZCbHYDRY8tMxiC5rucSWmpKDKIyoSMDw3U5oPYglpy6Ar
-X-Developer-Key: i=cryolitia.pukngae@linux.dev; a=ed25519;
- pk=kF6wBkp7j9167keuk8Q9RvPgMRPuHlJztbLy0vbJ3K0=
-X-Endpoint-Received: by B4 Relay for cryolitia.pukngae@linux.dev/20260401
- with auth_id=712
+Content-Transfer-Encoding: 8bit
 
-It(ID 3302:12c5 ECHO-A) reports a MIN value -15360 for volume control, but
-will mute when setting it less than -14464.
+RPCSEC_GSS DATA replies using integrity or privacy reserve two words
+after accept_stat for the wrapped body length and sequence number. On
+an accepted RPC error, svcauth_gss_prepare_to_wrap() skips wrapping,
+but those words remain in the reply. A client with a valid GSS context
+can receive eight bytes of stale reply-page data after the error.
+Moving accept_stat into the authentication methods removed the old GSS
+truncation, and the later rejection fix put early errors on this path.
 
-Thanks to my girlfriend Kagura for reporting this issue.
+Truncate accepted error replies immediately after accept_stat. Do so
+before encoding the version range for RPC_PROG_MISMATCH so the required
+two words remain in that response.
 
-Cc: Kagura <me@mail.kagurach.uk>
+On nfsd-testing 02b8b9287718, an x86-64 kernel built with GCC 13.3
+and booted under QEMU. With a fixed RPCSEC_GSS context, 400 integrity
+requests for an unknown program returned 60-byte replies, including
+eight trailing bytes, before the patch and 52-byte replies after it.
+An integrity-protected version-mismatch reply retained the required
+supported-version range.
+
+With a local Kerberos KDC and gssproxy, RPCSEC_GSS INIT established a
+context. A privacy request for an unknown program returned 60 bytes
+before the patch and 52 bytes after it. An NFSv4.1 sec=krb5p mount and
+read succeeded on both kernels.
+
+The vulnerability research and validation were conducted by members of
+the Tobabz team as part of the Best of the Best 15th program.
+
+Fixes: 4bcf0343e8a6 ("SUNRPC: Set rq_accept_statp inside ->accept methods")
+Fixes: 29cd2927fb91 ("SUNRPC: Fix encoding of accepted but unsuccessful RPC replies")
 Cc: stable@vger.kernel.org
-Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+Signed-off-by: Jiwoong Wi <dwdnlzj@gmail.com>
 ---
-I suspect this issue is much more widespread than the number of
-existing kernel quirks suggests. Many affected users probably just
-look for workarounds on forums or IRC, rather than investigating the
-underlying hardware behavior and reporting it to the kernel developers.
+ net/sunrpc/svc.c | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-The ArchWiki [1] even documents this symptom and recommends bypassing
-hardware volume control entirely. Interestingly, the device reported
-in the referenced PipeWire issue [2] (0d8c:0012) is now covered by
-QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE.
-
-Would it make sense to introduce a per-device module parameter to
-override the minimum playback volume, similar to the existing
-quirk_flags parameter?
-
-This would allow users to verify the correct minimum volume without
-rebuilding the kernel, and give us a more appropriate workaround to
-recommend to downstream users instead of disabling hardware volume
-control altogether.
-
-[1] https://wiki.archlinux.org/title/PipeWire/Troubleshooting#No_sound_from_USB_DAC_until_30%_volume
-[2] https://gitlab.freedesktop.org/pipewire/pipewire/-/work_items/1117
-
-Cc: zhanjun@uniontech.com
-Cc: kernel@uniontech.com
----
- sound/usb/mixer.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
-index 7512df1c964b..696991ee1934 100644
---- a/sound/usb/mixer.c
-+++ b/sound/usb/mixer.c
-@@ -1292,6 +1292,13 @@ static void volume_control_quirks(struct usb_mixer_elem_info *cval,
- 			cval->min = -10880; /* Mute under it */
- 		}
- 		break;
-+	case USB_ID(0x3302, 0x12c5): /* TTGK Technology ECHO-A */
-+		if (!strcmp(kctl->id.name, "PCM Playback Volume")) {
-+			usb_audio_info(chip,
-+					"set volume quirk for ECHO-A\n");
-+			cval->min = -14464; /* Mute under it */
-+		}
-+		break;
- 	}
+diff --git a/net/sunrpc/svc.c b/net/sunrpc/svc.c
+index 48518c3f11..73bafe4186 100644
+--- a/net/sunrpc/svc.c
++++ b/net/sunrpc/svc.c
+@@ -1504,6 +1504,16 @@ void svc_stat_free_counts(struct svc_stat *statp)
+ }
+ EXPORT_SYMBOL_GPL(svc_stat_free_counts);
+ 
++static void svc_truncate_reply_to_accept_stat(struct svc_rqst *rqstp)
++{
++	struct xdr_stream *xdr = &rqstp->rq_res_stream;
++	size_t len = (u8 *)(rqstp->rq_accept_statp + 1) -
++		     (u8 *)rqstp->rq_res.head[0].iov_base;
++
++	/* Discard the unused RPCSEC_GSS body words on error replies. */
++	xdr_truncate_encode(xdr, len);
++}
++
+ /*
+  * Common routine for processing the RPC request.
+  */
+@@ -1516,7 +1526,6 @@ svc_process_common(struct svc_rqst *rqstp)
+ 	struct svc_serv		*serv = rqstp->rq_server;
+ 	struct svc_process_info process;
+ 	enum svc_auth_status	auth_res;
+-	unsigned int		aoffset;
+ 	int			pr, rc;
+ 	__be32			*p;
+ 
+@@ -1603,8 +1612,6 @@ svc_process_common(struct svc_rqst *rqstp)
+ 		serv->sv_stats->rpccnt++;
+ 	trace_svc_process(rqstp, progp->pg_name);
+ 
+-	aoffset = xdr_stream_pos(xdr);
+-
+ 	/* un-reserve some of the out-queue now that we have a
+ 	 * better idea of reply size
+ 	 */
+@@ -1621,7 +1628,7 @@ svc_process_common(struct svc_rqst *rqstp)
+ 		goto err_bad_auth;
+ 
+ 	if (*rqstp->rq_accept_statp != rpc_success)
+-		xdr_truncate_encode(xdr, aoffset);
++		svc_truncate_reply_to_accept_stat(rqstp);
+ 
+ 	if (procp->pc_encode == NULL)
+ 		goto dropit;
+@@ -1676,6 +1683,7 @@ svc_process_common(struct svc_rqst *rqstp)
+ 	if (serv->sv_stats)
+ 		serv->sv_stats->rpcbadfmt++;
+ 	*rqstp->rq_accept_statp = rpc_prog_unavail;
++	svc_truncate_reply_to_accept_stat(rqstp);
+ 	goto sendit;
+ 
+ err_bad_vers:
+@@ -1685,11 +1693,8 @@ svc_process_common(struct svc_rqst *rqstp)
+ 	if (serv->sv_stats)
+ 		serv->sv_stats->rpcbadfmt++;
+ 	*rqstp->rq_accept_statp = rpc_prog_mismatch;
++	svc_truncate_reply_to_accept_stat(rqstp);
+ 
+-	/*
+-	 * svc_authenticate() has already added the verifier and
+-	 * advanced the stream just past rq_accept_statp.
+-	 */
+ 	xdr_stream_encode_u32(xdr, process.mismatch.lovers);
+ 	xdr_stream_encode_u32(xdr, process.mismatch.hivers);
+ 	goto sendit;
+@@ -1700,6 +1705,7 @@ svc_process_common(struct svc_rqst *rqstp)
+ 	if (serv->sv_stats)
+ 		serv->sv_stats->rpcbadfmt++;
+ 	*rqstp->rq_accept_statp = rpc_proc_unavail;
++	svc_truncate_reply_to_accept_stat(rqstp);
+ 	goto sendit;
  }
  
 
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261208-sound-665df9997334
-
-Best regards,
---  
-Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
-
+base-commit: 02b8b9287718caa4586b0919d8b95ad86e17fb21
+-- 
+2.50.1 (Apple Git-155)
 
