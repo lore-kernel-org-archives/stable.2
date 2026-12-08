@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740973;
-	b=4bra8cmuNyRK7MVRkjn1REzMa1mIl5KeDdIF+JInHB+zteAv1C7VGevw4ndyhvQQxS7f
-	 g4YXDaS+qFLV2JBMtVXBG/c2qAdwAoXV+F4r/2DSxm6JdX33GaKwG8Z2EnJiCJdOmXUwC
-	 Fo+gE9zRZXz97t0QQ/AVrDFH3rBsYopQ3xZt0wCVpDE52Fx7z+X7aE3JznH5G5F782IFA
-	 kAUPCfpQIboJsAaQavCKOtkgfzPdX/VJL2oaIkAxaXyvvWFLNIFB9R2WuGN56M5fEXZ7v
-	 TbAZd++Wq+kqiIiqBdB3a/hwebMe7QJ3k56kf4PodnLKrb/Ro1a4OjXNAzdfrNEIhDg==
+	t=1796741012;
+	b=btDYXVP2kPsoHx3dMIdKnjTSBaw8GMIKM400cjT5eSU9ZnesiMF6Ajg6gUBGPlB5QGbt
+	 EXOajC+f2z5OaAs4IcSs+EJN4ZnRg0ERx54HCiRFFapyCkJ3j4s3FMQR+f3EKTjOhu6R8
+	 v6YfGOsdS1zOO0wP/iASv/uJ/VFsFzv1q8Irwg3K0dxNkkimxNlpdJlwptorb1nboz1PO
+	 BK0VL6RQUdd5rMorolhxydUtTE8QVh7Wmj0GFcQM2HJDMZO1W2CCyvLSIZL6XtO0jpIzi
+	 IntBQBsoR2W38q3Bb+O5MIN1Bq5TBfA3sL9wx9uxBgtxjX8bV3CyferMl4eb5oYgYEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740973;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=B0bQeQBS4w5BIgYhIsPBAEho0I6vgT6AJgA/SXblSoQ=;
-	b=TnLYLq6rZqh/B2sW/fkeHqzVB/LkM8XjIyElWMKzvmbcT04bTdbQetRxtyUjHhPUe7Yz
-	 pEPvhz4QdSp45rcVM/41MzqZ36CjICFGX0xHvKBjJB4IMTF7ddDKYAKrbPnqowBh8rpcn
-	 9fgH9PD4C6vl63RJiKqCOTb9SJUTBp9SV5eR/4vq63e8oJP7kUuMmqFFR9p7lid/zaEvr
-	 +YkQKBTrZ+KFh3kaxpkvKc/Xnmw5YhwwxYgp8Ru0W9zvB8sxigibxR36neluC5zXoVh8/
-	 u1C8t8x28HzHtTNLC8xqKkWQ6liQ5XYGBveomymE/4ScflL/75/HLzWG20JsfNhLd7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741012;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qGRv/nRyh1N8RnImp1dGeNjW8+2SHGIR7+bR4Alv3WU=;
+	b=OKdU1IMlh/Ajaq9/c/2h3mQq8B6wxu/pHMEQXz2B9P5pSqSgy0UZtqw+w5LmAsv2y5ly
+	 LR/dkI24rp5x+LVoyWExcm9LDm3GvqQIeDjzfhqzEMcKW1SVa8FtZrCage7hMBoQixvaj
+	 UiLXGV9BujB0+GNydTzBvNxAZjh6/fwJUxKCFAes88KQeKiy4shCDNIIfPTY74UtJxp73
+	 DJbMbV877kR+gQRnLHkWf6P56mHP/+gcJcmIMu2oCWpbzz4lxkiLMIOLnEg4/ssaO2yIN
+	 ejESXE5vWXALNeVJ9wiUWkC6gdos3IA2r8EminnsepSDMnqGClGszKfsD0ZHfArfWwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z60ZN56P;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="irpKtVP/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B51E3606A330
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 14:42:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B51E3606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EC491606A31D;
+	Tue,  8 Dec 2026 14:43:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z60ZN56P
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-49412eb1474so2596463f8f.3
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 06:42:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796740971; x=1797345771; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=B0bQeQBS4w5BIgYhIsPBAEho0I6vgT6AJgA/SXblSoQ=;
-        b=z60ZN56PL9kfC0fltBCASmUY8ldUy3gI9/I/ZtDrFh4w/bWAN62PKGlq2inTStSfLq
-         MkkIn/kOE2GD3LmIAPC9Cpz/OGLORlHF0lSJUvUT3OPvBRSVTC24nDP6g9dOA2yKlCRQ
-         4DHXITiUJFF7B0jqDk1x+mxrY0n6RFzvp5mYyfgselBLfMgYXvBE4SxptXcS1uKNT4uZ
-         yuFRhIOVSinZCphtQJ96vgSF+TW5WwI2mb6aBSwLWhkh8nZrSfzU5Bub0SXmuZcLRlAm
-         jmxB1c9Lqrh2id4I+E7N7MUZR/80/b3Y8pCHN4jLpPQZkTeIoMvcI2KrPQ3T5YwXUCNr
-         n7RA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796740971; x=1797345771;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=B0bQeQBS4w5BIgYhIsPBAEho0I6vgT6AJgA/SXblSoQ=;
-        b=Cato9NqUumwDxHTehn1aog0BDqOt0D/oV9fwMxb49mVIGZvR5c0bh2GAx5qJdEcvP+
-         TLtsb4lI3YO4ZzwcHZiIfPfez5idj0iRO5j0xl4ZmIwlTbse8186zgTDQ1Q7WkMENRV2
-         +Fj1jRKSGhOiACK+kBN06STwokLKdN3UF5Qowc5zbQB+LpWZVC9IG62RXNBTw8x/433K
-         Nlqmj2IkI8fwY7wzEkK2Qb95K67P6RhdYyQHlJdu3NtA+aVhbpJkPxP3RDyNiXkSqi2S
-         yS8RIIMl8XanPW8T+K2NYsJ1+u9QoL/ZGoOst1J/WgAyFxftpvSHbvUbwei6vPAYT8az
-         pTfA==
-X-Forwarded-Encrypted: i=1; AL+hErGFvWGpOgaHPZbYT8MwykwsPk3Wr4/M+pe7LkIqurYn36BmgwvjwULUQLFtBngsXS3FBvrD8a0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+2ZEoXdAOn5elOMAoxowFYr4wAsAmRSTmRlqNll5uFO8WYN3Wy
-	nvfgEHuYoKz7DsEf+BrF/O5hkRf7GMZ9O70fxhZIecUGIuFOLxPxabND
-X-Gm-Gg: AZFdTZdIdYzFHsEseT8uC+By0S6sNAl0uyyh3USjK7BTzVJpzTm/LyB/e2FQMJIp3OR
-	dcb3QqxLkd6qsd4I9qy1mpVxwzWQkiuPMivND6ArJsxfqpq53u1Y5EGCF44wCmf5DIxDumzzkk2
-	bWlyP9J+uakaapA+32szsgggj/vXJOG9dCSs8JiQ/CcvB/4EP2HcfFmXD3IQce7EuEqSNGnk4LI
-	Gk5wOnc036ezUsUfr/uDpuN/IVQMGK0G1b+QJT2Z8VLkKUtr0CQwcfTEwQaRXv6iotR4HjGtkin
-	zSGRESZw12a64GLCdhtIxeOqmHP97H4sT1ejgvU+DeK8tPUGYGnhUULQwcjR2EmFxoaPp/ijSjl
-	pZnlexTPq0qrJHknL75Cd0bWm+hnT2YbeOX8IM/GZu5XbXYT+rZW3q32I74YFafQivVIVrjPcXw
-	xoE9jJNthEeBjA66BJiL52cktr0I4DDVxXdoGkQzludv7fZi0nhDnTsAxyl6QH+ctwW9C94hoJ8
-	aD4lPJuvYU/AQovoz3Axpg+6yINMU1WD+buWAhJ8kmt4vOmIpNUi3nCDkLoZLgfkmul9yhBTbNj
-	MMFBfSP4Hvb+9ktC+mUc+Jvq/R/grg6dDyEBUMgDkNjXPbUJBec=
-X-Received: by 2002:a05:600c:46c9:b0:4bb:5f07:10d7 with SMTP id 5b1f17b1804b1-4bbeb8eb672mr311622805e9.26.1796740971147;
-        Tue, 08 Dec 2026 06:42:51 -0800 (PST)
-Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c51f77sm134635775e9.12.2026.12.08.06.42.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 06:42:50 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	linux-spi@vger.kernel.org
-Cc: Ryan Wanner <ryan.wanner@microchip.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Radu Pirea <radu.pirea@microchip.com>,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irpKtVP/
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B75E91F0092B;
+	Tue,  8 Dec 2026 14:43:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796741011;
+	bh=qGRv/nRyh1N8RnImp1dGeNjW8+2SHGIR7+bR4Alv3WU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=irpKtVP/ukoH5R+4y3l9grKvHda/DYRhigW3YneqT780KHrD+VYgO2X+jR3P6CzuR
+	 HLwysN5KoHpAa4BpSmMebxAxbRMzX6baV/NMjXIN5ePnGKyLJbRFMUw2vVXR8Oux4g
+	 otVgmesESgiN5REz7IwV4hVOeR8hrOQWKV7z5bEewnx973Ob5bMLXTFySBOLXhbMhv
+	 YLotTdXptPtINkBjdr5JBADCxdKTX+lmpU+15lrz4Z9yJhhmxHvbhhCFrN1x7lIwU1
+	 3VEgqsK2jKq9l9cgAga4HLtKlQMVjM7G5z8CjS4CqadGh/8A6Exj6/tbRj52QNf35k
+	 jICbgvuuf75ww==
+Date: Tue, 8 Dec 2026 15:43:27 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Linus Walleij <linusw@kernel.org>, Benson Leung <bleung@chromium.org>, 
+	Guenter Roeck <groeck@chromium.org>, Stephen Boyd <swboyd@chromium.org>, 
+	patches@opensource.cirrus.com, linux-gpio@vger.kernel.org, chrome-platform@lists.linux.dev, 
 	stable@vger.kernel.org
-Subject: [PATCH v3 2/3] spi: atmel: limit transfers to the bounce buffer size
-Date: Tue,  8 Dec 2026 15:42:45 +0100
-Message-ID: <20261208144246.2309050-3-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208144246.2309050-1-angelo.compagnucci@gmail.com>
-References: <20261208144246.2309050-1-angelo.compagnucci@gmail.com>
+Subject: Re: [PATCH 0/6] gpio: fix firmware node reference count underflows
+Message-ID: <fr7g3fq5k32ihedzaalm64swytomkn2to25n3fvmnbqh2txou6@zv32bma5dr4f>
+References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
+ <axFcB-FEomsVgqOe@ashevche-desk.local>
+ <76b37401fb46d112333b5490740b6dd1@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,68 +61,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <76b37401fb46d112333b5490740b6dd1@gmail.com>
 
-On SAM9 SoCs (CONFIG_SOC_SAM_V4_V5) a DMA transfer from or to a vmalloc
-buffer goes through bounce buffers of SPI_MAX_DMA_XFER bytes. The whole
-transfer is copied in them though, whatever its length, and nothing
-limits the length of a transfer: a longer one is copied past the end of
-the buffer.
+On Thu, Dec 03, 2026 at 11:58:10AM -0800, Dmitry Torokhov wrote:
+> Hi Andy,
+> 
+> On Thu, Dec 03, 2026 at 02:09:43PM +0200, Andy Shevchenko wrote:
+> > On Wed, Dec 02, 2026 at 10:45:45PM -0800, Dmitry Torokhov wrote:
+> ...
+> > > Commit 6dbe6c07f94f replaced gpio_chip.of_node one week before
+> > > gpio_chip.fwnode was added in commit 990f6756bb64, making
+> > > gpio_chip.fwnode the direct mechanism for passing a firmware node to
+> > > gpiolib. Leaving the platform device's of_node unset also keeps its
+> > > uevent MODALIAS as platform:<name> and avoids pinctrl_bind_pins()
+> > > conflicts on rebind.
+> >
+> > I'm not sure how it's possible. If you look at the Git history you can
+> > see that 990f6756bb64 was the first one followed by 6dbe6c07f94f.
+> 
+> I compared author dates instead of commit dates. When you wrote
+> 6dbe6c07f94f on Dec 6, Bart had not written 990f6756bb64 yet (Dec 13),
+> even though he applied his first on Dec 17, so the timeline still makes
+> sense.
+> 
+> > > Update arizona, tps6586x, tps65910, twl6040, and wm831x GPIO drivers to
+> > > pass the firmware node directly via gpio_chip.fwnode while keeping the
+> > > platform device as gpio_chip.parent, since MFD core already propagates
+> > > any parent ACPI companion to those direct children. Because cros-ec
+> > > sits behind an intermediate cros-ec-dev device that does not propagate
+> > > an ACPI companion, set gpio_chip.fwnode explicitly in cros-ec and keep
+> > > attaching the protocol device's firmware node with a devres-managed
+> > > reference cleared on unbind to preserve acpi_gpiochip_add() behavior.
+> >
+> > As for the series, 5 out of 6 are the culprit of my single commit (sorry
+> > for the troubles), would it make sense to combine? Otherwise it's easy
+> > to have one in some (custom) kernel and not others.
+> 
+> I'll leave the decision on combining them to Bart.
+>
 
-The MIPI DBI panel drivers send a whole frame from the framebuffer, a
-vmalloc buffer, in one transfer: 153600 bytes for a 320x240 ILI9341
-panel. On an Arietta G25 (SAM9G25), once the driver accepts their 16 bit
-transfers, the first frame oopses:
+We can keep them split. Do you want to address Andy's comments in
+another revision? I'm fine taking this series as is.
 
-  Unable to handle kernel paging request at virtual address c8915000 when write
-  PC is at mmiocpy+0x34/0x2a0
-   mmiocpy from atmel_spi_one_transfer+0x4f0/0x77c
-
-When the bounce buffers are in use, report SPI_MAX_DMA_XFER as the
-maximum transfer size, so that longer transfers are split.
-SPI_MAX_DMA_XFER is even, so the split transfers keep whole 16 bit
-words.
-
-Fixes: a9889ed62d06 ("spi: atmel: Implements transfers with bounce buffer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
----
-Changes v2 -> v3:
-  - No change
-
-Changes v1 -> v2:
-  - SPI_MAX_DMA_XFER is now even, see the previous patch [Mark Brown]
-  - Rebased on spi/for-next
-
- drivers/spi/spi-atmel.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/drivers/spi/spi-atmel.c b/drivers/spi/spi-atmel.c
-index 6343686d1a5b4..93d5971ac57bd 100644
---- a/drivers/spi/spi-atmel.c
-+++ b/drivers/spi/spi-atmel.c
-@@ -594,6 +594,12 @@ static void atmel_spi_release_dma(void *data)
- 	}
- }
- 
-+/* Transfers from vmalloc buffers are copied in the bounce buffers */
-+static size_t atmel_spi_max_transfer_size(struct spi_device *spi)
-+{
-+	return SPI_MAX_DMA_XFER;
-+}
-+
- static int atmel_spi_configure_dma(struct spi_controller *host,
- 				   struct atmel_spi *as)
- {
-@@ -640,6 +646,8 @@ static int atmel_spi_configure_dma(struct spi_controller *host,
- 			err = -ENOMEM;
- 			goto err_release_dma;
- 		}
-+
-+		host->max_transfer_size = atmel_spi_max_transfer_size;
- 	}
- 
- 	err = devm_add_action_or_reset(dev, atmel_spi_release_dma, host);
--- 
-2.53.0
-
+Bart
