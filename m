@@ -1,66 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796731064;
-	b=k4JVMY613MzXhLFeXE1gBwGDhQhk/IJ2OR3wkvxcHqeZibYJ3gnPItxQdmavP0jHpUa/
-	 rPH8Q7J9KjZkypbF4H+IBm0wZbt9dnCAeJagzVDdxysgqJRBQUJ77vFUsCSozxX5Hclu7
-	 X//NlwtBvA/LrhL65TYIsjXBBFJfRRf9MpkmHBXHOgXLxCe3Gxh/UWMCGgxQu++X+f41s
-	 Yxe2HNVvWoQWbQVy5p+yEiO6TEuf5dixyhscPd2DwpNSaKQNkYZfT1sAJPHUKjAglzlNM
-	 c5h7jwBNFp8O65ieTFuToQH5ejHjxmslGgDnnALauflzEe03SheYcRmNkqeynho+Uag==
+	b=ZH19qxr/7UyVcAZwmE2Gvd8ljbJpzDAdCIr9gsD4RKxYFQQT2yubZV+kEUkpufdmh7Mf
+	 7+sqKiQMUTmHVMRlQAgyXW+ZyI82IbzglifjM61i2Xxi6Yu2y6ZhEIGRwjP4pkBXr+KjM
+	 GUiglzZGnHUeZN/qTLgFqz+7YK0YyJJM6aeHUgyiU3P8AY0JyjEGO9h8IFElml3Qyxa4Z
+	 ccI0xZE9sDVJiHulnVIta6WYkqkbZCDCg4bwkO2J/EbPcbPmD4HDo/Sh6ENUQlXY9ZFnv
+	 cV2P9NEJ9Xc+KnySaowpAEScjJJ2b+k5Qi59QNPx8D2IptfNY0aTqsavFnMvSYo6IGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796731064;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=/V8zdbIGIWlgcUOTwn9ZSfMr/eA8BvMpCm+SyOFTpkE=;
-	b=QAGtDdNYQXsBf3kZjxcRLAT4YPuDUIf2Rka8T55wmoSAyjNBdq5LVWl0eVODz0oWfMvb
-	 QuD6UGTWO1S/wLiKgkeuAa7wGgiKMcRZbdTqzQm80YbqF69w+cTaKB6VE2y18oI9gdhno
-	 kRQRvhffksaXQNRrqYOcYeFR2Tv9cMPGNHEbUGZDhvX1XY55zZv91HBx1yIdmnzLysgxi
-	 YNNqMNtdjJ/anReUxh36En9+J++uwbIm9NAwu8OY0rQEh2f52demmAzi31z8GRGpsZBRX
-	 MPrKIwDuqhlgYuf93lQp4U0+Whlic4A5KcXjwtAgYWD+B29HbHxoNFrNRM+ronX69dQ==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=tpIW2fsIQrJYrdmf1/ykZeI3OV0Qq69h00XIylVh2VY=;
+	b=g/8O75/o6SXagBA5dnAHrMCf2WboF4a3+FdKc1AOkET5Odx9R0mY99BaN1SW9WFY7shN
+	 fks+svJqQXNtv5U/NAMjIjp9pYsXQy9oAsG22ZfcuJYXGz7g/B2NKcgxBNBhGc/xoWL6Z
+	 cu3Epov/6nUenSDy8uBRHKwi3wkrnIedDJm6hGON+lgCKpjW2QxkiMEXtjSjQqdYXoEv/
+	 U1vpMUOnNUjaf+8g4I/EDSFsWTheMwMSCm5b04Xw6X/zx8dMl9qXqst52R7S1yDgX8P36
+	 vDuxLIv3ZOIjcZN/EoiaxS35xfnYgsd8pO6rSnqR5PlFhGYBot1bRTwSUdIk9JAoGgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=c0h+HYHz;
-	arc=none smtp.remote-ip=160.30.148.34
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjtDtFSM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932DC606A335;
-	Tue,  8 Dec 2026 11:57:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 932DC606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E874606A31D;
+	Tue,  8 Dec 2026 11:57:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=c0h+HYHz
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jkHXH1PKQz4yjSh;
-	Tue, 08 Dec 2026 19:57:35 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796731055;
-	bh=VBV0NxUfY37RbJZbFWPZK/SZLhaHqoACAvSqzjEL36U=;
-	h=Date:From:To:Cc:Subject;
-	b=c0h+HYHzH50VEhpNrc9+NLsCMUbBO9sf3ltd+XBUcHOpR+irAFqkBRVf08qqxcvQu
-	 9HGji2Pb3HSvfG/gxMl6fc4b/NpE0ZXFOZVTD83xctd5soNMHQdOCT9XtBO0wMgXcw
-	 lo5mbmNn5IXDosrnGuOByvZ9vITHDsYyX4+yP5/weaexBncX+0nsDnMt06Ipd+c2hk
-	 p0FjQ+6HJ60Xgtn1g1ffVzawfLvUaoaiFO9Rr3MpIymOG6g4zI1+FvCidYG79HkyeQ
-	 L6sbbGRm8PXKkp3Wg3uSjqz/ZKgNGq1JjvMp5Cy2BBFDIh14q6hd1AD0JyCmGK/NMj
-	 3baOqC/aw2LSw==
-Received: from xaxapp04.zte.com.cn ([10.99.98.157])
-	by mse-fl1.zte.com.cn with SMTP id 6B8BvTqq033505;
-	Tue, 8 Dec 2026 19:57:29 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp05[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Tue, 8 Dec 2026 19:57:32 +0800 (CST)
-X-Zmail-TransId: 2afc6b17f0acfd4-2cdb9
-X-Mailer: Zmail v1.0
-Message-ID: <20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn>
-Date: Tue, 8 Dec 2026 19:57:32 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjtDtFSM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C16B1F00936;
+	Tue,  8 Dec 2026 11:57:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796731063;
+	bh=tpIW2fsIQrJYrdmf1/ykZeI3OV0Qq69h00XIylVh2VY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DjtDtFSMBnqOJi1gy7tz2a7Ok0pD5aKe7+yiLlB3VmmqAJD7qqDtuh9UjLYzjjF49
+	 hgPKi/v3SgMlGnS5SggvtfH8gK+09j5W7w87EEOipVX0/fg3egU4sr0mDIcvM+KwZ4
+	 HuVSukWoodY3o7vi0veniqcyL/Jr5W4s+0izau2mu9VdZuYEKrGdND0QY9SG4kkZib
+	 5OlHXS083lerz2S5vqeHTLU8thjmGbsWQpZisxWI2IJ/E3h3ptUV/MI236gvnc8Ngj
+	 kB+jGRiYqNG6oaspJ3v9tsnL3ZUOsBvKJ86N/iQAoqykkPsbYrEKpdU3blYHzHV8St
+	 Ru85s3AxBRL4w==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Ohad Ben-Cohen <ohad@bencohen.org>,
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 8/8] Bluetooth: hci_qca: Cancel memdump work items in qca_close()
+Date: Tue,  8 Dec 2026 11:55:59 +0000
+Message-ID: <20261208115641.3436920-9-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261208115641.3436920-1-lee@kernel.org>
+References: <20261208115641.3436920-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,64 +65,44 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <dsterba@suse.com>, <linux-btrfs@vger.kernel.org>
-Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>, <neelx@suse.com>
-Subject: =?UTF-8?B?W1BBVENIIDAvNF0gYnRyZnM6IHNtYWxsIGZpeGVzIGZvciBkZWZyYWcsIGZzbGFiZWwgYW5kIHN1YnZvbHVtZSBzeW5j?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6B8BvTqq033505
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Tue, 08 Dec 2026 19:57:35 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B17F0AF.000/4jkHXH1PKQz4yjSh
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-This series fixes four independent defects in btrfs.  Each patch is
-small and self-contained, and there are no dependencies between them,
-so they can be applied in any order.
+qca->ctrl_memdump_timeout is a delayed_work queued on qca->workqueue
+whose pending timer (MEMDUMP_TIMEOUT) is not cancelled by
+destroy_workqueue(qca->workqueue).  If the timer fires after qca_close()
+destroys the workqueue and frees qca, it attempts to queue work onto a
+freed workqueue and triggers a use-after-free.
 
-The patches are ordered by importance, with the two two-line fixes
-first; the one that needs the most context is last.
+Cancel ctrl_memdump_evt first (so qca_controller_memdump() cannot re-arm
+the timeout) and then cancel_delayed_work_sync(&qca->ctrl_memdump_timeout)
+before destroying qca->workqueue and freeing qca.
 
-Patch 1 fixes a defrag with BTRFS_DEFRAG_RANGE_COMPRESS_LEVEL.  The code
-that sets the compression incompat feature compares the raw union value
-(type | level << 8) instead of the decoded type, so "defrag -c zstd:9"
-writes ZSTD extents without setting COMPRESS_ZSTD in the superblock and
-the feature set no longer describes the extents.  Regression from
-fc5c0c582587; two lines.
-
-Patch 2 fixes FS_IOC_GETFSLABEL, which copies only strnlen() bytes and
-returns a label without its trailing NUL, leaving the caller's buffer
-unterminated.  ext4, xfs and erofs all copy len + 1, and erofs fixed
-the same bug in d6250d49da4d.  Two lines.
-
-Patch 3 fixes the swapped PEEK_FIRST and PEEK_LAST of
-BTRFS_IOC_SUBVOL_SYNC_WAIT: the two peek modes read from opposite ends of
-the FIFO dead-roots list, so a caller that waits for the id returned by
-PEEK_LAST returns while newer deletions are still queued.
-
-Patch 4 makes BTRFS_SUBVOL_SYNC_WAIT with WAIT_FOR_ONE return success
-when the waited subvolume has just been deleted; it reports -ENOENT
-today, which is indistinguishable from an id that never existed and
-breaks the delete-wait-reclaim flow of backup tools.
-
-Testing: each patch was verified with an unpatched and a patched kernel
-under QEMU/TCG on next-20261204 (7.4.0-rc5); the observed values and the
-test setup are in the individual patches.  Patch 2 was also re-run
-independently with a second setup.
-
-Shao Mingyin (4):
-  btrfs: defrag: set the compression incompat flags with a compression level
-  btrfs: return a NUL-terminated label from FS_IOC_GETFSLABEL
-  btrfs: fix swapped PEEK_FIRST and PEEK_LAST of subvolume sync wait
-  btrfs: return success when the waited subvolume is gone
-
- fs/btrfs/defrag.c |  4 ++--
- fs/btrfs/ioctl.c  | 36 ++++++++++++++++++++----------------
- 2 files changed, 22 insertions(+), 18 deletions(-)
-
+Fixes: 7c2c3e63e1e9 ("Bluetooth: hci_qca: Bug fixes while collecting controller memory dump")
+Closes: https://sashiko.dev/#/bug/linux-b888e444-3309-4faa-8310-4c2228c7ee3b
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+
+v1 => v2:
+ - Rebase onto next-20261207 (no functional change)
+
+ drivers/bluetooth/hci_qca.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index 08a3498e712c..492db07b967b 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -735,6 +735,8 @@ static int qca_close(struct hci_uart *hu)
+ 	 */
+ 	timer_shutdown_sync(&qca->tx_idle_timer);
+ 	timer_shutdown_sync(&qca->wake_retrans_timer);
++	cancel_work_sync(&qca->ctrl_memdump_evt);
++	cancel_delayed_work_sync(&qca->ctrl_memdump_timeout);
+ 	destroy_workqueue(qca->workqueue);
+ 	qca->hu = NULL;
+ 
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
