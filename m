@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757600;
-	b=kn1/uiq359E1/LrCPu7iTlMVlX4SbtSRTqdTqKNZ7nRR2NEBcVX1WInQQgISLnMH7htl
-	 BzVUZCjB331wOMtK8wywL9dNJxE2TPxdjoggERHcny6ep/7Devt+wHr+8gx86BuhC+xGd
-	 T/ErhYiYIBF24NOM+QryWynFSMT4fwaoSE+iG1mObFTj40qgusISXW9kHYu4l7Ji8ehjW
-	 MRFWUHR9NMPxZbNAKENkZy3F4IBi1x3POeKo0Nj9vEermt55+GPVjQ1iyjlaSOilSUNJG
-	 fTBjLC1DawN2erJU8hSfmfBJGMursfpwPzba8mgIKkLZXxJYnrWhBADY015Ohu/rbDg==
+	t=1796757601;
+	b=m9ys08pK+5kisyCKKDS1kDgDbTgzqEuFieasWHiqMoIufsGWTXxjxmv5Av7EMH0tWwJD
+	 rEMrg7dWWDK0OsOzv/sk1agmdQeDf3PmBQQ53G3nHZm13myYRjZB6Oq07dvEFabgmFuF+
+	 9/8NZ3UKnF6LCjDbdOKBypf8yg4Pk4b3NZk44Vr8KwopxyYuAXwNbP2CFvm8SZFT9BxtR
+	 NhRYn9moxZ7EcJLRLZgw86Xj9i8ahc60QaEqRjajFfEHupSX9rg9VciNU7Wu1Ks/+ejEy
+	 vrUhfwD7OmtxINMc6HC3gaHLxihZcpnrhkBg+HADXgX7ehtq05B75OzUYsNgG9yTOAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757600;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uopl9gjwEVHX47jc2ss3X5fvcZW9a30hP7zK6ADbi5c=;
-	b=OxchDyuTzW2puNcUWasQdv9CJ63Mh6H7mgdRzZRjoyGa49Yt3JPjNFTBkYvaNuMIvGMk
-	 ISpvLWNTuppTH0Usk1r+XSZFPezUC/WXPGUfjDjMPYlrQc7MfvvsEfrkGX+4eSrWSvlXn
-	 2y3jCPeV6Brz+kM8EZ+ucUAmtj6o0y9qLM+vVge3VnYQP29I0xdzyLfAgV/8f5edeWB/W
-	 dhwiYmnBvzCp+lQV+lTpz947vyO9YhFfmmKeVqb4WvFMRItKWM5nQBZ7l0tmoiGVBYnMC
-	 ApIoowN8JzepLzozjMUdHXeiNywGvhffXiaxzBLgYetgcQl6sjQs85H0XmVaVOWpLWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757601;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=ciFZCpwOSjZCCQsa8wmtgfMXFoAvglkoZ5jeLvInTzw=;
+	b=hgrFCR2UYpGZufF/UdU46HGUOTNNjfKca8JD496ZwCIKDWAfGkfBvbdCQTMnWC9aRx2r
+	 SL9OYXv8hG242aT/2dpRJr8yonhefq59+2Wm2tTb6OP2Qwo6A0TJ0k0DzlI/xXKi1guYz
+	 Z8HfpVOoVprqXr8+a2rapxIXn/hZ8I4ZK548l5bTcJ+5VfFA3XnzcG+JMIIGTW/vfHdOY
+	 TMyptmOXnvOxgpJypSQYbYtazSknsUnSuxhwCsLZnY5TW4X9A6wzocmGGkVGWIdaayhdJ
+	 cl1e9hpqaqjn81P3RrcaKZJLqWks1YeNjv2N11z733nfPGIRYhHWMTVA92ZozZZi55A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ON3Q6J65;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="o2/e2qpg";
+	arc=none smtp.remote-ip=209.85.210.198
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D008F606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9DD8606A335
 	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 19:20:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9DD8606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ON3Q6J65
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 118FB1F0092B;
-	Tue,  8 Dec 2026 19:19:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757600;
-	bh=uopl9gjwEVHX47jc2ss3X5fvcZW9a30hP7zK6ADbi5c=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ON3Q6J65VppUyLdktcA4Bx61RiFDmfvrgZzzLxkCJOyxgeWPslVA0lzQWd5CwPHqH
-	 0bCowUtyMN/sBUVfkiqSjL3rbJPPoJSHJ2fWcjSTeiojskytpH41Nqh3hYlDJZ9QCp
-	 0Q0OLRabLjqvSwCNpMj7vzbNdMC3GpqYooIDmrr2zuyXACmg/+XAWpothcFwVDP8V2
-	 GGgPuujrR+UjGxJSCbvufvjsB74IWreySB16rNajaySf5PLnWFtULspylCqH6bT0JD
-	 3/1JmQAYaao54Fgf66FlK1OUxjbIUCr++IbkkZ2Pc9I6MWWohBnN1Xq3NuJDFus+oR
-	 yaWCeauPGS3aQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Christoph Hellwig <hch@lst.de>,
-	"Martin K. Petersen" <martin.petersen@oracle.com>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Anuj Gupta <anuj20.g@samsung.com>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 1/2] block: add a BIO_MAX_SIZE constant and use it
-Date: Tue,  8 Dec 2026 14:19:56 -0500
-Message-ID: <20261208191950.3511664-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120847-unbuckled-liberty-6b39@gregkh>
-References: <2026120847-unbuckled-liberty-6b39@gregkh>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o2/e2qpg
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e0bd3dbdd1so89341b3a.3
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 11:20:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796757600; x=1797362400; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ciFZCpwOSjZCCQsa8wmtgfMXFoAvglkoZ5jeLvInTzw=;
+        b=o2/e2qpgkxsGFjGATLVBryBg4fLu5sPLHZuByD1GDGip/pz25OcFVOBy2SmBVVfHvT
+         57EWnOv3qozz0xe3u2mmkH+5UWSm7ZrhBKuQIhQb62JHp/0iLtq1nUW0e1YsTaKxkBY/
+         t6I5xLXYxxOmbeAIzmWQ08iPIW/MXvVT7M8V2kFHTYp8gIX35iZgquAhozo2mDEkV8Qu
+         e79XcM6ayCnCLX+JyMcPPudDui93SZGNKMpvPvl+bFENcGTS/8uoE0lFs0D8e/pdnjYj
+         x/DXzx/V07GmvKmQpgGhEfCmgma1zd77g5HuXbo7nsyTrZxm+PxwVtBxVekCHcch7+hj
+         As2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796757600; x=1797362400;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ciFZCpwOSjZCCQsa8wmtgfMXFoAvglkoZ5jeLvInTzw=;
+        b=Kk++qmUHze8AbRg3CZy3T7r8N8NdxQCoJvs30S6drW5MUf5OYAb79fgijqBLfspDRI
+         0NHbougc14BmFajGAT9pVTWF64mn48aiIT8/o5HI3n0NZq4NTEWDyb10sy+SFuXQsi8P
+         dD619VbdWEkxmZ2dtDdPWjT1UONjf7VHv67JZWaShDklyVEB2uR73C3psW2F8gc04mkv
+         WPFE3rKWC1QxSNM8+Aqm5sxuWyPHi/sK4q1QuGGNbMjUkC/8xeIx/S3LiTuxBt8nnao/
+         7FADb0OXJhVLiD+XD3j/IqbH7VDDkEF06bbemnMDYXmgpUlYjjeD6W5rsO5/VdGAll+A
+         dizw==
+X-Forwarded-Encrypted: i=1; AL+hErFEUZ/7bldfg4t3kUJ9BaYfrEUX0GjkZIu3Ls14uGFcyL1eo59hDoSn9DYocTz7I52b2C9sc+o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFEioezIeXArTzCBTu04On7FU47cwozwgQzYbbO9FpMjJLGSAq3
+	Ujpun0Mm25GpElB8D/lD8ryi0TKmNkOVeI4GeWFEByNf8cr0iQAzTyVlv77oynG0FDpO5FZmOs8
+	09X1NoxPTSie7me4qXDib8Q==
+X-Received: from pfbfb41.prod.google.com ([2002:a05:6a00:2da9:b0:8a0:ecf:f0fa])
+ (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a00:9290:b0:8e1:899b:ebf8 with SMTP id d2e1a72fcca58-8e4fb4c02e1mr578790b3a.5.1796757599780;
+ Tue, 08 Dec 2026 11:19:59 -0800 (PST)
+Date: Tue,  8 Dec 2026 19:19:43 +0000
+In-Reply-To: <20261208191945.2481980-1-jthoughton@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,164 +78,66 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261208191945.2481980-1-jthoughton@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208191945.2481980-2-jthoughton@google.com>
+Subject: [PATCH 1/3] vfio/type1: Don't unpin pages on iommu_unmap() failure in vfio_iommu_replay()
+From: James Houghton <jthoughton@google.com>
+To: Alex Williamson <alex@shazbot.org>
+Cc: Cornelia Huck <cohuck@redhat.com>, Samiullah Khawaja <skhawaja@google.com>, 
+	James Houghton <jthoughton@google.com>, kvm@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Christoph Hellwig <hch@lst.de>
+In vfio_iommu_replay()'s error unwind path, iommu_unmap()'s return value
+is ignored before calling vfio_unpin_pages_remote(). If iommu_unmap()
+fails or only partially unmaps the range, pages that are still mapped in
+the IOMMU get unpinned (risking DMA UAF), and because pos is not
+advanced when iommu_iova_to_phys() remains non-zero, the unwind loop
+spins indefinitely and repeatedly unpins the same pages.
 
-[ Upstream commit fa0bdd45d7e3703826ea75f5fe3359865d75c319 ]
+Only unpin the pages that were actually unmapped, and WARN_ON_ONCE and
+break out of the unwind loop if unmapped != size, matching the error
+handling pattern used in unmap_unpin_slow().
 
-Currently the only constant for the maximum bio size is BIO_MAX_SECTORS,
-which is in units of 512-byte sectors, but a lot of user need a byte
-limit.
-
-Add a BIO_MAX_SIZE constant, redefine BIO_MAX_SECTORS in terms of it, and
-switch all bio-related uses of UINT_MAX for the maximum size to use the
-symbolic names instead.
-
-Signed-off-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Martin K. Petersen <martin.petersen@oracle.com>
-Reviewed-by: Darrick J. Wong <djwong@kernel.org>
-Reviewed-by: Anuj Gupta <anuj20.g@samsung.com>
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Stable-dep-of: f6ce3d09d648 ("block: fix discard alignment for non-power-of-two granularities")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: aae7a75a821a ("vfio/type1: Add proper error unwind for vfio_iommu_replay()")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- block/bio.c               | 10 +++++-----
- block/blk-lib.c           |  9 ++++-----
- block/blk-merge.c         |  8 ++++----
- include/linux/blk_types.h |  3 ++-
- 4 files changed, 15 insertions(+), 15 deletions(-)
+ drivers/vfio/vfio_iommu_type1.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/block/bio.c b/block/bio.c
-index a081e2ddf9cf8..2053bc973e682 100644
---- a/block/bio.c
-+++ b/block/bio.c
-@@ -912,7 +912,7 @@ static inline bool bio_full(struct bio *bio, unsigned len)
- {
- 	if (bio->bi_vcnt >= bio->bi_max_vecs)
- 		return true;
--	if (bio->bi_iter.bi_size > UINT_MAX - len)
-+	if (bio->bi_iter.bi_size > BIO_MAX_SIZE - len)
- 		return true;
- 	return false;
- }
-@@ -1152,7 +1152,7 @@ int bio_add_page(struct bio *bio, struct page *page,
+diff --git a/drivers/vfio/vfio_iommu_type1.c b/drivers/vfio/vfio_iommu_type1.c
+index f7addfbe1aab..00d4d2a6e977 100644
+--- a/drivers/vfio/vfio_iommu_type1.c
++++ b/drivers/vfio/vfio_iommu_type1.c
+@@ -1919,7 +1919,7 @@ static int vfio_iommu_replay(struct vfio_iommu *iommu,
+ 		while (pos < dma->size) {
+ 			dma_addr_t iova = dma->iova + pos;
+ 			phys_addr_t phys, p;
+-			size_t size;
++			size_t size, unmapped;
+ 			dma_addr_t i;
  
- 	if (WARN_ON_ONCE(bio_flagged(bio, BIO_CLONED)))
- 		return 0;
--	if (bio->bi_iter.bi_size > UINT_MAX - len)
-+	if (bio->bi_iter.bi_size > BIO_MAX_SIZE - len)
- 		return 0;
+ 			phys = iommu_iova_to_phys(domain->domain, iova);
+@@ -1938,9 +1938,14 @@ static int vfio_iommu_replay(struct vfio_iommu *iommu,
+ 				i += PAGE_SIZE;
+ 			}
  
- 	if (bio->bi_vcnt > 0) {
-@@ -1178,7 +1178,7 @@ void bio_add_folio_nofail(struct bio *bio, struct folio *folio, size_t len,
- {
- 	unsigned long nr = off / PAGE_SIZE;
+-			iommu_unmap(domain->domain, iova, size);
+-			vfio_unpin_pages_remote(dma, iova, phys >> PAGE_SHIFT,
+-						size >> PAGE_SHIFT, true);
++			unmapped = iommu_unmap(domain->domain, iova, size);
++			if (unmapped)
++				vfio_unpin_pages_remote(dma, iova,
++							phys >> PAGE_SHIFT,
++							unmapped >> PAGE_SHIFT,
++							true);
++			if (WARN_ON_ONCE(unmapped != size))
++				break;
+ 		}
+ 	}
  
--	WARN_ON_ONCE(len > UINT_MAX);
-+	WARN_ON_ONCE(len > BIO_MAX_SIZE);
- 	__bio_add_page(bio, folio_page(folio, nr), len, off % PAGE_SIZE);
- }
- EXPORT_SYMBOL_GPL(bio_add_folio_nofail);
-@@ -1202,7 +1202,7 @@ bool bio_add_folio(struct bio *bio, struct folio *folio, size_t len,
- {
- 	unsigned long nr = off / PAGE_SIZE;
- 
--	if (len > UINT_MAX)
-+	if (len > BIO_MAX_SIZE)
- 		return false;
- 	return bio_add_page(bio, folio_page(folio, nr), len, off % PAGE_SIZE) > 0;
- }
-@@ -1355,7 +1355,7 @@ static int __bio_iov_iter_get_pages(struct bio *bio, struct iov_iter *iter)
- 	 * the iov data will be picked up in the next bio iteration.
- 	 */
- 	size = iov_iter_extract_pages(iter, &pages,
--				      UINT_MAX - bio->bi_iter.bi_size,
-+				      BIO_MAX_SIZE - bio->bi_iter.bi_size,
- 				      nr_pages, extraction_flags, &offset);
- 	if (unlikely(size <= 0))
- 		return size ? size : -EFAULT;
-diff --git a/block/blk-lib.c b/block/blk-lib.c
-index 8cb2987db786f..dd34079f82bb5 100644
---- a/block/blk-lib.c
-+++ b/block/blk-lib.c
-@@ -32,7 +32,7 @@ static sector_t bio_discard_limit(struct block_device *bdev, sector_t sector)
- 	 * Align the bio size to the discard granularity to make splitting the bio
- 	 * at discard granularity boundaries easier in the driver if needed.
- 	 */
--	return round_down(UINT_MAX, discard_granularity) >> SECTOR_SHIFT;
-+	return round_down(BIO_MAX_SIZE, discard_granularity) >> SECTOR_SHIFT;
- }
- 
- struct bio *blk_alloc_discard_bio(struct block_device *bdev,
-@@ -107,8 +107,7 @@ static sector_t bio_write_zeroes_limit(struct block_device *bdev)
- {
- 	sector_t bs_mask = (bdev_logical_block_size(bdev) >> 9) - 1;
- 
--	return min(bdev_write_zeroes_sectors(bdev),
--		(UINT_MAX >> SECTOR_SHIFT) & ~bs_mask);
-+	return min(bdev_write_zeroes_sectors(bdev), BIO_MAX_SECTORS & ~bs_mask);
- }
- 
- /*
-@@ -336,8 +335,8 @@ int blkdev_issue_secure_erase(struct block_device *bdev, sector_t sector,
- 	int ret = 0;
- 
- 	/* make sure that "len << SECTOR_SHIFT" doesn't overflow */
--	if (max_sectors > UINT_MAX >> SECTOR_SHIFT)
--		max_sectors = UINT_MAX >> SECTOR_SHIFT;
-+	if (max_sectors > BIO_MAX_SECTORS)
-+		max_sectors = BIO_MAX_SECTORS;
- 	max_sectors &= ~bs_mask;
- 
- 	if (max_sectors == 0)
-diff --git a/block/blk-merge.c b/block/blk-merge.c
-index 68dc8076d8cbc..7ea1f19745f58 100644
---- a/block/blk-merge.c
-+++ b/block/blk-merge.c
-@@ -96,13 +96,13 @@ static inline bool req_gap_front_merge(struct request *req, struct bio *bio)
- }
- 
- /*
-- * The max size one bio can handle is UINT_MAX becasue bvec_iter.bi_size
-- * is defined as 'unsigned int', meantime it has to be aligned to with the
-+ * The maximum size that a bio can fit has to be aligned down to the
-  * logical block size, which is the minimum accepted unit by hardware.
-  */
- static unsigned int bio_allowed_max_sectors(const struct queue_limits *lim)
- {
--	return round_down(UINT_MAX, lim->logical_block_size) >> SECTOR_SHIFT;
-+	return round_down(BIO_MAX_SIZE, lim->logical_block_size) >>
-+			SECTOR_SHIFT;
- }
- 
- static struct bio *bio_submit_split(struct bio *bio, int split_sectors)
-@@ -479,7 +479,7 @@ unsigned int blk_recalc_rq_segments(struct request *rq)
- 
- 	rq_for_each_bvec(bv, rq, iter)
- 		bvec_split_segs(&rq->q->limits, &bv, &nr_phys_segs, &bytes,
--				UINT_MAX, UINT_MAX);
-+				UINT_MAX, BIO_MAX_SIZE);
- 	return nr_phys_segs;
- }
- 
-diff --git a/include/linux/blk_types.h b/include/linux/blk_types.h
-index f535a86aafcd6..9d471723f5d99 100644
---- a/include/linux/blk_types.h
-+++ b/include/linux/blk_types.h
-@@ -278,7 +278,8 @@ struct bio {
- };
- 
- #define BIO_RESET_BYTES		offsetof(struct bio, bi_max_vecs)
--#define BIO_MAX_SECTORS		(UINT_MAX >> SECTOR_SHIFT)
-+#define BIO_MAX_SIZE		UINT_MAX /* max value of bi_iter.bi_size */
-+#define BIO_MAX_SECTORS		(BIO_MAX_SIZE >> SECTOR_SHIFT)
- 
- /*
-  * bio flags
 -- 
-2.53.0
+2.56.1.987.g2ec0ab4260-goog
 
