@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743255;
-	b=eOf3axLyEtArGwKG1XaehpzCPhCjfXhzrygQLuZacJ/Ha2Lpw65Xj3npLKVaORMeck+p
-	 H7knIXiJqF56Kv66idgQLxsTZ0OIsNcONWpNoTjnGu5O2LjhRxQxcH4WF3uKinO13QMXd
-	 Rgl4lWB6Vvh6V3IS8fIfuU+FWVA9wMrlWrGY6XkSjcfOxWFZkDb4yvKbLk+x1/6icKd0s
-	 Iz8TWJPlxv0CwLwPGyDAUWw3yS/tN7zwirDyGz4qLlnebf92BbORADrHxqhm5Ga6t/+4R
-	 A0mDF5CIsnpIgs407VBcPBo/d0AbdecVRKbLctz3EF80sWA4imjaPXceaATLsru5D8A==
+	t=1796743271;
+	b=Vz5cE8VtOPjsKZPPhz8uNn0KMkJy8Cwp3HhwoXTACCcpfzG+sWbLYZYMaRcMDSQqCTT1
+	 s2UmriMsiVTMyyv4207ZyWtr49GJK/WsekyoLZEkt+h5KGrAvzwkDKCoYjjiKVkku4tb+
+	 ONlGQvKB7P09ACeA1H2eCMPjFThQ1Ibne8ZXVAPXWPALVfaUOwMulkoe0XmJVc/d0lJsr
+	 Vhu43WWlI1uwIG/C2BJj1CCA5kos6UC+i2r8HLUgOEiRwGqa0wx19jC4hBNfoCiW2qICi
+	 5RV1XBuU7XyFzorQ8UjGePKQaF1VW8h98fPzhooHsSM7Pn80CnIBMvX68ZcWE/Of9FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743255;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ajK1Jsf0LMsNR23FsOK/JMHH8f67SnJQnsaezNgW01Q=;
-	b=pPUEVhbIkw6N/exn4q8qfIm5MQOlvmL8DLiYrGbsxOMRexQsPzr17n6ybCLBEEeUIts/
-	 QrkHMjN38tocYW2nBsbs9SmAjr2J/O7cAH07teuxgk1jsKyfb2NM40zSsK0W24F3U24rv
-	 EE+QInnMwIiCJR0igf5rfC6KXS+oz1IRdidH9kxzkXoNh+eYqNg/4epfhQLMdZMt3iD2L
-	 ILmVvcaSKyyMSW0AkuQ9LqLnWSaiQSUYP92AHgZPB0rlxrZjGP12Ir94q0hdEBy4DfLk9
-	 hGJIxY8+fWKE4ImxGB/IbKSmLWYURiXqYDGZgnukHaM9F1j/zCr84kfRRQ/hkJT3X2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743271;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2/KkURVY3cns48Ppn7EkuAoCw8FbHoG6E1BTA91BPTo=;
+	b=bU6l6AnXsdbwkmqiL8dHcEUI1849UrfE51B5X6XsXjXWuW8h9H7pUJrr5ZQi/rytuMSj
+	 pSGlnlgevYtei31Z7jszvMkrACZoqpmoL1i+FZ1pLnih6M1ZRMjYCDq4e95n9rO8prAsu
+	 K6/wfzYiDavaD5NrrPEcWqzfufcDXKfxhSSU6hqUMZERITMXbUansAGGIGTuTmixZDViu
+	 nEgD2Gra36fiyL2x5tHo3bjNVDTfDScyO6vodew8OYQIz7SAy3TWWHc7ljyi8iRt58e7M
+	 Wb8o9RIZlINFYcwFVcFI97PSTnd24uXICMyJoJftk1tiPCsPCTU8GCn4cvC6uyiIwIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTdT+tm2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=USKS+iwn;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524D6606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:20:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E0F606A680
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:21:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2E0F606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTdT+tm2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7BCA1F00A11;
-	Tue,  8 Dec 2026 15:20:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743255;
-	bh=ajK1Jsf0LMsNR23FsOK/JMHH8f67SnJQnsaezNgW01Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gTdT+tm2D5MpuNrJvnb3nyn5wl0hLTiHM7AC+E+MyBCBxTGNSCLI2llDhLM8z5CR0
-	 NWwkP8UWuEGDAMmRLK/InEkhSD4XLDqX4mIXqMg5cGaQaBUa/WLHWLpMdrnsWawinf
-	 bMu4Iec/DDkUhbC6i1G19MIXB/aC6+zuDSkkSY1+XN5mFPv5Obuer6lrzoWhkz+VTT
-	 jLGo/GKm++AgIoq4iKrK7WZIYz3E7C9s2tjT9J4zVgnix2liOq67qf16VIGF/kXHep
-	 sq7E1Mt3Wb0tb2hqpJl7F86mVyvhEczTRb8wvqh8kALAuTlKy6aZvLsRkC3RxM/gNd
-	 dxYPzD0NBuhng==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Breno Leitao <leitao@debian.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 2/2] bootconfig: Exclude alignment padding from bootconfig max size
-Date: Tue,  8 Dec 2026 10:20:52 -0500
-Message-ID: <20261208152038.2622118-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208152038.2622118-1-sashal@kernel.org>
-References: <2026120723-musket-unsliced-393e@gregkh>
- <20261208152038.2622118-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=USKS+iwn
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so7218475e9.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 07:21:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796743269; x=1797348069; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2/KkURVY3cns48Ppn7EkuAoCw8FbHoG6E1BTA91BPTo=;
+        b=USKS+iwnYczf782LLUEOi9q7T5HfgFIw6V8rcjQ9CJ2T3bVfRjjxUrMPFdEFHhqKUI
+         K0UfqkVZ0NJZPo0Y49lZnaew7W8hiE2o7b/5en+JoH6rvoWuSoL55JtbF3Si1RaTPLCd
+         7edE2d8auZW3NGHPANyvremYUUaT8b6gjYWvIvAuhJKaIaFcf9e6ZrnpNBddc0bospwd
+         K+78ekVxoNfbYZ/KeryUmMoqeHTvj6t8oQjcM4MsFf2swCcPFPYA2PCYeWA/iZJ7Mau8
+         zM7Hw0brJ+UYNhVLMo1vEwlEpnJOyPhMNMRDv+5niqBY2FN5Yn7ipU+xopJrjRjxH686
+         M8vQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796743269; x=1797348069;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2/KkURVY3cns48Ppn7EkuAoCw8FbHoG6E1BTA91BPTo=;
+        b=2WI9A0Ag1NFhd+IC0xW2MHtXsbCHO2+TERB8a3a8UeiYS2FvFkv4QrTtqKp0ngRwkw
+         Fs0vsfuTRo0nqv5q9N1zsLscluiOhCIhmMon3fBvyhzoE5BvINpiAaqE0jj74HP62t9I
+         gwF+/GaDDs2D8R/WJt5Asgf7UmW9qJjLEXyZhsN8SQ1snXsk+Ias9jooFYACfLzeH9fK
+         xZK460g8dZFJIxNXN6isNWf28J8wa+9AvAWJzAeSxj8NR22oVemMEaDO2OosAQJbUSME
+         MK0vIGJERuyBAPFnVzMb5vlGXz0ehPGxPm6OQiFmtrusRAftO+B3nN3ErduM8duKONFy
+         zDDA==
+X-Forwarded-Encrypted: i=1; AL+hErEWM9NySNSZKuwcKkqcHog8BXWitS6xAe+Vq9yxK07+wM0onhlY0Ow1UVafwGURK7kgcZSGMXo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/uj9FK5qZasbHsSraOln2vJ2PXrUHO++7brD3wOkMVOobphUoK
+	xKGT0TD/EV9u8kaSSX+B0eSVal215wbMNq0wknSIaYp67GZmca/r3W2B
+X-Gm-Gg: AZFdTZcnhkn53zXRQeiEXp3Ouq2u5uBCB0c89t692KEqpJ6KOL5EmMBEXQT2rykGwXD
+	OH6IuPfgBAdqJGM4c8VulHU/JQCq4BsOz/XWSMDjglMdf9sJE+ElaA2LSMYyFaXF/YxdVuLFssh
+	OQCJ74p8gLBFaic2X0zTkHzu/R1CxZouvEHXcSKQiYd2rc8uZVyrMvF2wyWR2gR/KNXSc7izUeH
+	QXGzCawIEb6vmTCGh28cPmkT1guWDXNADd3vlKqYo+UdNicZqtKm37NV5xDxxu3VXi7oki0GAEl
+	bq1/whbGvDSRFSvcY/sSmXsCfJoXc0wlYiufa9SYhopwO7xDuGlTWPO0odxgVu6Z2sRgC076gdi
+	DSxKvPgrRu8WWrSz2vXxcsFDrvZTlLSYD4S7FyQsq/ZwPVqoy+EpHj6ZFIyj1lfBHckOHvZr27U
+	AYMJvIR6XYh4BDwGasz/mDtlNODgHUx5jx67bEU3wzQAJdj6g709sYo/BHCIm+4RcOu3wNKL2n2
+	L2CafW6WSdyh34nKIztZ1eK9pQ+7ktvVUG+uF8rm0ZPhW1bXy09h7tFtvMC6z/24E6B9ejyuP0f
+	6oL67xsAoyyzAmuIalfX+77Nn+V8gYRr75memP9fhihW5aME6bhjiqvt1vSm9ZSK6cERPRJ8xOI
+	fBPlUkd1mzmL1uKDBN4EfOJaJRTMeatZXAU0bkaazAvmERKR+jj1Ab/7o6SOOOLqEqP9ynyHfrv
+	uL4QE=
+X-Received: by 2002:a05:600c:4595:b0:4bb:c483:ec99 with SMTP id 5b1f17b1804b1-4bbeb6ec489mr273866945e9.4.1796743268690;
+        Tue, 08 Dec 2026 07:21:08 -0800 (PST)
+Received: from MYL150-3871.localdomain (57.11.28.93.rev.sfr.net. [93.28.11.57])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bd2e70sm78381735e9.8.2026.12.08.07.21.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 07:21:08 -0800 (PST)
+From: Nicolas Thibert <nithibert@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Heiko Schocher <hs@denx.de>,
+	stable@vger.kernel.org
+Subject: [PATCH v4] serial: 8250_of: set UART_CAP_NOTEMT for the RS485 emulation
+Date: Tue,  8 Dec 2026 16:20:59 +0100
+Message-Id: <20261208152059.1280771-1-nithibert@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,219 +101,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Since commit 0c11b88883db ("tty: 8250_of: Use software emulated RS485
+direction control"), 8250_of uses the software RS485 emulation (em485).
+At the end of a transmission, em485 releases the direction line only
+once the transmitter is empty (TEMT). A 16550 has no interrupt on TEMT,
+so when the last THRE interrupt comes before the shift register is
+empty, __stop_tx() returns and nothing releases the direction line
+later: it stays asserted and the board cannot receive the answer from
+the other RS485 node.
 
-[ Upstream commit a89ca0d6e5c03f1b9fcd076fa0cef2c2505b6aab ]
+8250_dw solves the same problem by setting UART_CAP_NOTEMT, which makes
+__stop_tx() release the line one frame time later instead. Do the same
+in 8250_of, from its rs485_config callback: it runs with the port lock
+held, each time RS485 is enabled, including from uart_configure_port()
+before the port is published when RS485 is enabled at boot. The
+capabilities of the port type are already set at that point, so
+UART_CAP_FIFO is kept.
 
-When attaching a bootconfig to an initrd image, apply_xbc() appends 0-3
-null padding bytes to align the total image size to 4 bytes and includes
-those padding bytes in the footer size field. As documented in
-Documentation/admin-guide/bootconfig.rst, the maximum bootconfig size
-(XBC_DATA_MAX, 32767 bytes including the terminal null) is not supposed
-to include these padding null characters.
+UART_CAP_NOTEMT is only used by the em485 stop path, so ports without
+RS485 are not affected.
 
-However, both load_xbc_from_initrd() in tools/bootconfig and
-get_boot_config_from_initrd() / xbc_init() in the kernel check the raw
-footer size directly against XBC_DATA_MAX. As a result, a valid
-32766-byte config (size = 32767 with the terminal null) gets a footer
-size of 32768..32770 when alignment padding is added, and is rejected
-with "bootconfig size is too big" depending on the initrd size.
+Tested on a QCA9531 board (ns16550a UART, no fifo-size property) with a
+CA-IS2092A RS485 transceiver whose DE/RE pins are driven by a GPIO
+(rts-gpios, linux,rs485-enabled-at-boot-time) and a Modbus RTU meter.
+Without this patch the GPIO stays high after the first transmission and
+no answer is received. With it, the GPIO goes low after each
+transmission, the answers are received, and rx_trig_bytes still shows
+the FIFO trigger level.
 
-Define XBC_DATA_MAX_PADDED (XBC_DATA_MAX + BOOTCONFIG_ALIGN - 1) for the
-raw trailer size check, and add xbc_exclude_padding() to strip up to
-BOOTCONFIG_ALIGN - 1 trailing null padding bytes (keeping the terminal
-null byte) before checking the unpadded bootconfig size against
-XBC_DATA_MAX and passing it to xbc_init(). Keep using the raw footer
-size when truncating or trimming the initrd so that both the bootconfig
-and its alignment padding are removed.
+The problem was analysed and this patch written with the help of an AI
+coding assistant (Claude, Anthropic); the tests were run on hardware.
 
-Also expand test-bootconfig.sh to verify applying, reading back, and
-deleting a maximum-size bootconfig across all 4 alignment paddings.
-
-Link: https://lore.kernel.org/all/179495925054.237695.2777053796977822521.stgit@devnote2/
-
-Fixes: e1cef2d4c379 ("tools/bootconfig: Align the bootconfig applied initrd image size to 4")
+Fixes: 0c11b88883db ("tty: 8250_of: Use software emulated RS485 direction control")
 Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Reviewed-by: Breno Leitao <leitao@debian.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Nicolas Thibert <nithibert@gmail.com>
 ---
- include/linux/bootconfig.h          | 24 ++++++++++++++++++++++++
- init/main.c                         | 23 +++++++++++++++--------
- tools/bootconfig/main.c             | 14 ++++++++++----
- tools/bootconfig/test-bootconfig.sh | 17 +++++++++++++++--
- 4 files changed, 64 insertions(+), 14 deletions(-)
+v3: https://lore.kernel.org/r/20261207155924.1192573-1-nithibert@gmail.com
+v2: https://lore.kernel.org/r/20261202111032.981532-1-nithibert@gmail.com
 
-diff --git a/include/linux/bootconfig.h b/include/linux/bootconfig.h
-index 1f6e9c54a2a5e..cb56179058090 100644
---- a/include/linux/bootconfig.h
-+++ b/include/linux/bootconfig.h
-@@ -59,6 +59,30 @@ struct xbc_node {
- #define XBC_VALUE	(1 << 15)
- /* Maximum size of boot config is 32KB - 1 */
- #define XBC_DATA_MAX	(XBC_VALUE - 1)
-+/* Maximum size of padded boot config in initrd trailer */
-+#define XBC_DATA_MAX_PADDED	(XBC_DATA_MAX + BOOTCONFIG_ALIGN - 1)
-+
-+/**
-+ * xbc_exclude_padding() - Exclude trailing null padding bytes from size
-+ * @data: Bootconfig data (including padding).
-+ * @size: The size of @data from the bootconfig footer.
-+ *
-+ * Exclude up to BOOTCONFIG_ALIGN - 1 trailing null padding bytes while
-+ * keeping the terminal null byte of the bootconfig data, and return the
-+ * unpadded bootconfig size.
-+ */
-+static inline __init uint32_t xbc_exclude_padding(const char *data, uint32_t size)
-+{
-+	int i;
-+
-+	for (i = 0; i < BOOTCONFIG_ALIGN - 1; i++) {
-+		if (size <= 1 || data[size - 1] != '\0' || data[size - 2] != '\0')
-+			break;
-+		size--;
-+	}
-+
-+	return size;
-+}
- 
- #define XBC_NODE_MAX	8192
- #define XBC_KEYLEN_MAX	256
-diff --git a/init/main.c b/init/main.c
-index ddad5e5490630..225904e380809 100644
---- a/init/main.c
-+++ b/init/main.c
-@@ -268,7 +268,7 @@ early_param("loglevel", loglevel);
- #ifdef CONFIG_BLK_DEV_INITRD
- static void * __init get_boot_config_from_initrd(size_t *_size)
- {
--	u32 size, csum;
-+	u32 size, raw_size, csum;
- 	char *data;
- 	u8 *hdr;
- 	int i;
-@@ -294,24 +294,31 @@ static void * __init get_boot_config_from_initrd(size_t *_size)
- 	if ((unsigned long)hdr < initrd_start)
- 		return NULL;
- 
--	size = get_unaligned_le32(hdr);
-+	raw_size = get_unaligned_le32(hdr);
- 	csum = get_unaligned_le32(hdr + 4);
- 
--	if (size > XBC_DATA_MAX) {
-+	if (raw_size > XBC_DATA_MAX_PADDED) {
- 		pr_err("bootconfig size %u is greater than max size %d\n",
--			size, XBC_DATA_MAX);
-+			raw_size, XBC_DATA_MAX);
- 		return NULL;
- 	}
- 
--	if (size > ((unsigned long)hdr - initrd_start)) {
-+	if (raw_size > ((unsigned long)hdr - initrd_start)) {
- 		pr_err("bootconfig size %u is greater than initrd size %lu\n",
--			size, initrd_end - initrd_start);
-+			raw_size, initrd_end - initrd_start);
- 		return NULL;
- 	}
- 
--	data = ((void *)hdr) - size;
-+	data = ((void *)hdr) - raw_size;
-+
-+	size = xbc_exclude_padding(data, raw_size);
-+	if (size > XBC_DATA_MAX) {
-+		pr_err("bootconfig size %u is greater than max size %d\n",
-+			size, XBC_DATA_MAX);
-+		return NULL;
-+	}
- 
--	if (xbc_calc_checksum(data, size) != csum) {
-+	if (xbc_calc_checksum(data, raw_size) != csum) {
- 		pr_err("bootconfig checksum failed\n");
- 		return NULL;
- 	}
-diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-index 86bce277a968b..ebb2b3da8a8fe 100644
---- a/tools/bootconfig/main.c
-+++ b/tools/bootconfig/main.c
-@@ -188,7 +188,7 @@ static int load_xbc_fd(int fd, char **buf, int size)
- {
- 	int ret;
- 
--	if (size < 0 || size > XBC_DATA_MAX)
-+	if (size < 0 || size > XBC_DATA_MAX_PADDED)
- 		return -EINVAL;
- 
- 	*buf = malloc(size + 1);
-@@ -247,7 +247,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
- {
- 	struct stat stat;
- 	int ret;
--	uint32_t size = 0, csum = 0, rcsum;
-+	uint32_t size = 0, data_size, csum = 0, rcsum;
- 	char magic[BOOTCONFIG_MAGIC_LEN];
- 
- 	ret = fstat(fd, &stat);
-@@ -279,7 +279,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
- 	csum = le32toh(csum);
- 
- 	/* Wrong size error  */
--	if (size > XBC_DATA_MAX ||
-+	if (size > XBC_DATA_MAX_PADDED ||
- 	    size > stat.st_size - BOOTCONFIG_FOOTER_SIZE) {
- 		pr_err("bootconfig size is too big\n");
- 		return -E2BIG;
-@@ -293,6 +293,12 @@ static int load_xbc_from_initrd(int fd, char **buf)
- 	if (ret < 0)
- 		return ret;
- 
-+	data_size = xbc_exclude_padding(*buf, size);
-+	if (data_size > XBC_DATA_MAX) {
-+		pr_err("bootconfig size is too big\n");
-+		return -E2BIG;
-+	}
-+
- 	/* Wrong Checksum */
- 	rcsum = xbc_calc_checksum(*buf, size);
- 	if (csum != rcsum) {
-@@ -300,7 +306,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
- 		return -EINVAL;
- 	}
- 
--	ret = init_xbc_with_error(*buf, size);
-+	ret = init_xbc_with_error(*buf, data_size);
- 
- 	return ret < 0 ? ret : size;
+v4:
+- Set UART_CAP_NOTEMT from the rs485_config callback, with the port
+  lock held and before the port is published, instead of after
+  serial8250_register_8250_port(), which raced with the live port
+  (reported by the Sashiko review).
+- TIOCSERCONFIG still resets the capabilities, as it already does for
+  UART_CAP_FIFO and UART_CAP_AFE set from the device tree; enabling
+  RS485 again with TIOCSRS485 restores UART_CAP_NOTEMT.
+
+v3:
+- Set UART_CAP_NOTEMT after serial8250_register_8250_port(), so that
+  UART_CAP_FIFO from the port type defaults is kept on ports without a
+  fifo-size property (reported by the Sashiko review).
+- Set it for all ports, not only with rts-gpios: em485 also drives the
+  native RTS signal (reported by the Sashiko review).
+
+v2:
+- Rewrite the commit message.
+- Drop the code comment.
+- Put Signed-off-by last.
+
+ drivers/tty/serial/8250/8250_of.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/tty/serial/8250/8250_of.c b/drivers/tty/serial/8250/8250_of.c
+index b41ca604083f..cd559a420581 100644
+--- a/drivers/tty/serial/8250/8250_of.c
++++ b/drivers/tty/serial/8250/8250_of.c
+@@ -116,6 +116,20 @@ static int lpc32xx_handle_irq(struct uart_port *port)
+ 	return 1;
  }
-diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index 615f5f72ff1a5..9d7a86d8ff7fd 100755
---- a/tools/bootconfig/test-bootconfig.sh
-+++ b/tools/bootconfig/test-bootconfig.sh
-@@ -108,10 +108,23 @@ dd if=/dev/urandom bs=768 count=32 | base64 -w0 >> $TEMPCONF
- printf "\"\n" >> $TEMPCONF
- xfail $BOOTCONF -a $TEMPCONF $INITRD
  
-+dd if=$TEMPCONF of=$OUTFILE bs=1 count=32765
-+cp $OUTFILE $TEMPCONF
-+printf "\"\n" >> $TEMPCONF	# 32767 bytes + terminal ('\0') = 32768 (> max)
-+xfail $BOOTCONF -a $TEMPCONF $INITRD
++/*
++ * A 16550 has no interrupt on TEMT: tell em485 to release the RS485
++ * direction one frame time after THRE instead of waiting for TEMT.
++ * Called with the port lock held, also before the port is published.
++ */
++static int of_platform_serial_rs485_config(struct uart_port *port,
++					   struct ktermios *termios,
++					   struct serial_rs485 *rs485)
++{
++	up_to_u8250p(port)->capabilities |= UART_CAP_NOTEMT;
 +
- dd if=$TEMPCONF of=$OUTFILE bs=1 count=32764
- cp $OUTFILE $TEMPCONF
--printf "\"\n" >> $TEMPCONF	# add 2 bytes + terminal ('\"\n\0')
--xpass $BOOTCONF -a $TEMPCONF $INITRD
-+printf "\"\n" >> $TEMPCONF	# add 2 bytes + terminal ('\"\n\0') = 32767
-+# Test max size across all 4 alignment paddings (0..3 bytes)
-+for sz in 4096 4097 4098 4099; do
-+  dd if=/dev/zero of=$INITRD bs=1 count=$sz 2>/dev/null
-+  xpass $BOOTCONF -a $TEMPCONF $INITRD
-+  $BOOTCONF -l $INITRD > $OUTFILE
-+  xpass cmp $TEMPCONF $OUTFILE
-+  xpass $BOOTCONF -d $INITRD
-+  xpass test $(wc -c < $INITRD) -eq $sz
-+done
++	return serial8250_em485_config(port, termios, rs485);
++}
++
+ /*
+  * Fill a struct uart_port for a given device node
+  */
+@@ -207,7 +221,7 @@ static int of_platform_serial_setup(struct platform_device *ofdev,
+ 		goto err_pmruntime;
  
- echo "Adding same-key values"
- cat > $TEMPCONF << EOF
+ 	port->type = type;
+-	port->rs485_config = serial8250_em485_config;
++	port->rs485_config = of_platform_serial_rs485_config;
+ 	port->rs485_supported = serial8250_em485_supported;
+ 	up->rs485_start_tx = serial8250_em485_start_tx;
+ 	up->rs485_stop_tx = serial8250_em485_stop_tx;
+
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
 -- 
-2.53.0
+2.34.1
 
