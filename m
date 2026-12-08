@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743996;
-	b=mWpW33S3XJTd3gRZiNO+hbcL5H6AWS8j0kObo6MsmRA+Vr4cFyQR+EJehQpDhHEZvnrZ
-	 Spn2OuUJJ2u+xhwGRBAPe9K2YAL8OhL1i0DXiraz/msnJtezHKb9JACUsWOZevGND+Hoi
-	 5LXB7kJgRodI3t9y4M66wKZJhJgEhcNokg8sfZT42+eIu0Q1ZW18uew4SoLeQx2YRj+Mj
-	 4kOOGSWklx67nPTGHWRltSojyqrbRTw7M0EelN81s96J3GgRPZ42Ekxy7gTQGH9zkyx0B
-	 CEgZqfLb5HxVali3FKvwgHUkEcS9a8sJIrbCCioucTrC1pDhwcJk7x0Rokbw582vHAw==
+	t=1796744004;
+	b=V6DzzWinDulGylWX7yWHNkEoKnh5vQzL0E1BdlqnCRRtdOVTKEEJAuFI6OfO2ljuVIa8
+	 gqK3Ge3i0J42SnEBfcr03eeHKqizGzBxNBtTA+4baYx1yWwPqBa/VYI0BakM/53VMcKE1
+	 ZitW+vaPQzuOZyGKy7qCBdhWLLrPZNMniyDPQjC2pIUn3s3pc/kWm0Hi53MyCOBmP6QN6
+	 dGpTc3yplKFK4vQQ50wxpcYzgApS+Hj7OTw8dYdN1s7DkEJvxXWixCL4BMc1bK4B8USnK
+	 edQpMsUt8Bx668cOI7J/vGND+tQX+Xog9ZfIjhux3H42L5T2gYIuWNTStzhMW0Lh9Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744004;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=c1YCX3z/Hy40NWkwHCe5NuJ7CSGmKoRzhbLNjdfHzJ8=;
-	b=Bzi6qPYhPMJXL92BUTpZitwzva8LK8NUmdvi978XMmq1hOn31ROukCJ4h+X3j0+MAwbr
-	 GH+NQD9wXIp2RhB2EOQN3ipHDyr+Eb4nIyeJZrlb5CjMk8P55qmoOcmTbpJv5hEVtIWhr
-	 4njNE2AtJ7Y00KF+DEM10MtpVN0KHq1HEUqyJxIUlHLzYhjOyJHP5IKobX3S02clfJHWO
-	 zamRxS2/SkTttvb1SriDfnjIMctGh/X0bTrE3RsSaECaXvXl2ewSOM+7Mg0OgQgrI+n5o
-	 gdTufc+EqvKIHDehW9sHoLJve9MsvpbBqbuj3b43NfUUBCDPT0BdeltDpuBeQnDWTBQ==
+	bh=+KknL/dbX0w9TIutTnLHA9WXHPi3zjnu4FVuKk8s+Ds=;
+	b=OXMs7LzM8P530b5D3bGeWLZ3LZ11Fc/k1bWz4cMIihx9q6nmMgFR2nlZb8C2+dGy0u3E
+	 S4rZCOhuScSt2EglVc52yMSli5a1k0TlgsxwRIx9q3SFfv+DjxrIm/W1FvSEnoPig2B+G
+	 ZbLnd+8A5Vg2Tph9gvvKEWfO4pKxUJJHdoTdXbS/iiDGaBNIlFLL0Bb5EE9x1wZ2UiSpM
+	 YD4L6TPxr4pRiDzxicnOUhqWzyCPspa+F/Unrb+U62wowhBjJX59FU5Tpi2rLirKKWEEo
+	 AKcK7IjeGb9wtMZZK+n5vNbzkgJnTxLaVX/Uw52Nn4qu2sMIR5SFiG/6Gtynhh6YFNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lLgAQMk/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nacY76Q6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB7D606A698;
-	Tue,  8 Dec 2026 15:33:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE04606A32F;
+	Tue,  8 Dec 2026 15:33:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLgAQMk/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B6F71F00A10;
-	Tue,  8 Dec 2026 15:33:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nacY76Q6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A6921F0092B;
+	Tue,  8 Dec 2026 15:33:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743996;
-	bh=c1YCX3z/Hy40NWkwHCe5NuJ7CSGmKoRzhbLNjdfHzJ8=;
+	s=k20260515; t=1796744004;
+	bh=+KknL/dbX0w9TIutTnLHA9WXHPi3zjnu4FVuKk8s+Ds=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lLgAQMk/zhZTZWLyKFIJRrxeD309PZbjyLBRxNyLJYLysL2TWSYDZOc7t8YOnPDc2
-	 2r2V80hyjaqTlDb3DRidfuG4fI0yrECSbKtjjRjiSsdwb2hqcjpLh8JCEPLw4KvyKR
-	 7qVIp44RGbPYiAmFwDeuIha4yYM6td3yrE3b7V9W4qb2JBxDYi799RJzztbaa120Wx
-	 MhpU7rdNmj7Mk3Kbt8FeJq3kvVI3R4ryhtdIm0nQdJNDrq8rt+UMk/f0yxZmzywj/Z
-	 jxUDa6oIEYhdg90spUoza9nw7tPaC1oG8DLEx8+tjgRtRzqfQfl9SkpvbIy4YUAXcK
-	 Z4HxWGW3WLmLA==
+	b=nacY76Q6g4ccswN5lPEhXMc6lnDJh6JiXExfY+s8lBO/IUelXXsAl8zQcLg3VQQ6X
+	 rJ+SAp7qQx1joaM2nO5agEtTnwTYhwQp65PkgLJyRLRqVt5OjMgKX8iZcDVFvVVl3Z
+	 U8mW/nTkFb1ERep0GhYdCYNtMvoOkaTQu7UtcFtiOyasDbLj3LEhrj/LvUFYaZ2DFj
+	 b7xHDxqe5Wa9350+MlTi2u3Q64TlQXjiJPhQgq1WnW3Rdd4wyCYc944JaH1VHl3FMV
+	 fbP2YzpJs0nyhmvd6m84WhGNqZq7xXHlmAD8+MHGGMvTQkwlTdpXpMcfghxNMa3jv8
+	 XVW+f24UmrY0w==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Linus Walleij <linusw@kernel.org>,
-	Husaini Zulkifli <muhammad.husaini.zulkifli@intel.com>,
-	Vijayakannan Ayyathurai <vijayakannan.ayyathurai@intel.com>,
-	Sowjanya D <lakshmi.sowjanya.d@intel.com>,
-	Mark Gross <mgross@linux.intel.com>,
-	"Vineetha G. Jaya Kumaran" <vineetha.g.jaya.kumaran@intel.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Nishanth Menon <nm@ti.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Rob Herring <robh@kernel.org>,
+	Lokesh Vutla <lokeshvutla@ti.com>,
 	linux-gpio@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 08/11] pinctrl: keembay: Check src before calling keembay_find_free_slot()
-Date: Tue,  8 Dec 2026 15:30:22 +0000
-Message-ID: <20261208153145.1241156-9-lee@kernel.org>
+Subject: [PATCH v2 09/11] pinctrl: ti: iodelay: Protect generic group addition with pctldev->mutex
+Date: Tue,  8 Dec 2026 15:30:23 +0000
+Message-ID: <20261208153145.1241156-10-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261208153145.1241156-1-lee@kernel.org>
 References: <20261208153145.1241156-1-lee@kernel.org>
@@ -67,18 +67,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-keembay_gpio_irq_enable() passes the return value of
-keembay_find_free_src() straight into keembay_find_free_slot() before
-checking whether src is negative.  When all interrupt sources are busy,
-keembay_find_free_src() returns -EBUSY, which is implicitly converted to
-a large unsigned int in keembay_find_free_slot() and causes an
-out-of-bounds MMIO read.
+ti_iodelay_dt_node_to_map() calls pinctrl_generic_add_group() and
+pinctrl_generic_get_group() without holding iod->pctl->mutex.  Both
+helpers expect the caller to hold pctldev->mutex to serialise radix
+tree mutations against concurrent consumer probes and pinctrl core
+debugfs readers.
 
-Return early when src is negative before calling
-keembay_find_free_slot().
+Acquire iod->pctl->mutex around pinctrl_generic_add_group() and the
+subsequent pinctrl_generic_get_group() deduplication check.
 
-Fixes: ffd4e739358b ("pinctrl: Add Intel Keem Bay pinctrl driver")
-Closes: https://sashiko.dev/#/bug/linux-fa91d78e-0d29-4c89-ac5c-9e6a3af3096b
+Fixes: 003910ebc83b ("pinctrl: Introduce TI IOdelay configuration driver")
+Closes: https://sashiko.dev/#/bug/linux-3aaee4c1-6bf8-47f0-b590-fb336372c247
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -86,27 +85,43 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 v1 => v2:
  - Rebase onto next-20261207 (no functional change)
 
- drivers/pinctrl/pinctrl-keembay.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/pinctrl/ti/pinctrl-ti-iodelay.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pinctrl/pinctrl-keembay.c b/drivers/pinctrl/pinctrl-keembay.c
-index cf2a81c3c2cc..78f02693b4fa 100644
---- a/drivers/pinctrl/pinctrl-keembay.c
-+++ b/drivers/pinctrl/pinctrl-keembay.c
-@@ -1375,9 +1375,11 @@ static void keembay_gpio_irq_enable(struct irq_data *data)
+diff --git a/drivers/pinctrl/ti/pinctrl-ti-iodelay.c b/drivers/pinctrl/ti/pinctrl-ti-iodelay.c
+index 4a48cebbf2b3..f52d0af0794d 100644
+--- a/drivers/pinctrl/ti/pinctrl-ti-iodelay.c
++++ b/drivers/pinctrl/ti/pinctrl-ti-iodelay.c
+@@ -13,6 +13,7 @@
+ #include <linux/init.h>
+ #include <linux/io.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+@@ -550,9 +551,12 @@ static int ti_iodelay_dt_node_to_map(struct pinctrl_dev *pctldev,
+ 	g->ncfg = i;
+ 	g->config = PIN_CONFIG_END;
  
- 	/* Check which Interrupt source and slot is available */
- 	src = keembay_find_free_src(kpc, trig);
-+	if (src < 0)
-+		return;
-+
- 	slot = keembay_find_free_slot(kpc, src);
--
--	if (src < 0 || slot < 0)
-+	if (slot < 0)
- 		return;
++	mutex_lock(&iod->pctl->mutex);
+ 	error = pinctrl_generic_add_group(iod->pctl, np->name, pins, i, g);
+-	if (error < 0)
++	if (error < 0) {
++		mutex_unlock(&iod->pctl->mutex);
+ 		goto free_data;
++	}
  
- 	gpiochip_enable_irq(gc, pin);
+ 	/*
+ 	 * The core deduplicates groups by name and keeps the first for the
+@@ -566,6 +570,7 @@ static int ti_iodelay_dt_node_to_map(struct pinctrl_dev *pctldev,
+ 		devm_kfree(iod->dev, g);
+ 		g = grp->data;
+ 	}
++	mutex_unlock(&iod->pctl->mutex);
+ 
+ 	(*map)->type = PIN_MAP_TYPE_CONFIGS_GROUP;
+ 	(*map)->data.configs.group_or_pin = np->name;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
