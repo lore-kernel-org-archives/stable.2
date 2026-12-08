@@ -1,50 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722621;
-	b=x7r5+HRW1ZjGNE6z/aQbX42oIC4cl585mtsYLeOVoGKY9VcxfrSn3lcpr+jkObYURX02
-	 5JNkD675DdmvdiVWhb7Ytxp+DdEy3LCoztt36s/S2oWv0qfP4HCBT8gjNoDmNAgU/Vhz3
-	 8gfcvhgV/TjC5fFEqJyRoLeQbJUlIf9sE/ikbKjIpMuKyxnjgd8cy6O7jswGWr9DTMByi
-	 Xsgo5TgCZnWz5a+M2ehBevOpaqeBVVkdF22AQ4229H82NZ6aRSyIPkt4QdT+82JlcdJIG
-	 zgTKRamGRdlfahcPcwOFQwuQ/06HIJ6uEMVXL0vAVA5uNFSpVR/56i+w1gd3cOZqVew==
+	t=1796722665;
+	b=zrcY0VchUxegmymsvqEvY8WREL8Yb8aQsCcG2LiHvob4oh4T/VjpN6vVqrYwP+yQUXwt
+	 K/tDJTnMLxfQcCrAHXVx/ag5e2v+dbewK7Jp8UazhMCSnoFrAiZG81ib2XMGZ9W4horPV
+	 VeUVUI5pLAcFrb4+sqQBw/X0FLBze9DBWuRAqyKVTPZUcy4ZsaT+aTN/XmobvApbGpOcV
+	 nlgahdJ69df1DWhD+IXPiUi5ZXaKgLSd9wLfPEJD8IpFVKE115EDbCTrrBXkk6YOJ9ZEk
+	 6k7fW/usit1Y0xUQZVbyFXnTQOkpMEPn4FEzjfDdRafd/pGw/w7g9kZatSlk+wVGQXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722621;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
-	b=W25G0RyJmeMMS40+6ixuN5Wa7pCjrpBpFvAaHm85Piri2xTTbz4s7j15XO3ZMmQCZi/X
-	 wywrIPX6o1gGEnhoB4LR79CNqIvmde544Kbc0W/pfCXG+SxNjmOARK542yL7ynXv+4yJt
-	 xO0NSVbkUeIOrqVL2rSqae4jV3B35hnI44L6XZ1kO3X8nNlmkEU3EKF0tqH5MQwDo8FLq
-	 +WbDQqg/mJxv5V+inEiJpC3Ck/gLbAj3fj95fQtddXuoqxXaeMgLbsktscYYj9784DFiE
-	 22gmWtVrmr8NAdr2beGEggRBpqO7m6pxBrDA9yV8a9f/cDC4TVtc9ZX9dStRwUx8Qjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722665;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=oItG3iYvzxozYdDbalv351WF814HnVK6Mtbq/0Eva6c=;
+	b=2+CuXInOkARKA0q6DamSQgg59B2zbpfnNYqZp2NIhpQ6zkBPimLVN4Ld1XbAe3pW2R3n
+	 RfLjA+sg/FJVvOVR0QZSsLkmY7ZKfhsBo9AAz3i1pytQ7wxt0wKls42arpuBV0ng5i+n2
+	 0ebHpEmx3I2i3ORyPJ4Dn5R2kz7iz5wNoyGHYUaZQngkWyox/Ox0xQKqVs7wlBB/lMlm9
+	 Mnwt2N2mI3apQGjKsisRPqSOey84CEk1ISec8AiWOc4LQEpgqpPZhYUyZfiXMeg+9VABu
+	 mzecfFF+dL2qacdbseXcWStd4BKBfHGVFnjCQlm2ua3+KCaPcezZ9VMJAlpmjigcWcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NHJ+APTO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 985F7606A682;
-	Tue,  8 Dec 2026 09:37:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 985F7606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id DCEE468CFE; Tue,  8 Dec 2026 10:36:54 +0100 (CET)
-Date: Tue, 8 Dec 2026 10:36:54 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Lee Jones <lee@kernel.org>
-Cc: Justin Tee <justin.tee@broadcom.com>,
-	Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
-	Paul Ely <paul.ely@broadcom.com>, Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Jay Freyensee <james_p_freyensee@linux.intel.com>,
-	Johannes Thumshirn <jthumshirn@suse.de>,
-	James Smart <jsmart2021@gmail.com>, linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 03/10] nvmet-fc: Preserve SG count and handle DMA map
- failure in alloc_tgt_pgs
-Message-ID: <20261208093654.GB2592@lst.de>
-References: <20261207145416.3697979-1-lee@kernel.org> <20261207145416.3697979-4-lee@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D8D606A31D;
+	Tue,  8 Dec 2026 09:37:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NHJ+APTO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 979091F0092B;
+	Tue,  8 Dec 2026 09:37:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796722664;
+	bh=oItG3iYvzxozYdDbalv351WF814HnVK6Mtbq/0Eva6c=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=NHJ+APTOwv/8OmcrvwRpUmEVE0EtQE77U3xmJoknj53eLFRSO2griaPyggr9lDqBv
+	 YMJD5AQdzl7Vi17oAfGj3AmZpUHE0dUsNOpx6EJbCyteq6PN4K9ozje3aZ4SuyHrqO
+	 yPV8BTozwXdyOVi5OZfYJ61wuytMec9Ir9PPCTu8tW6nK0vVb9ckLzSjXVcC7hRxXb
+	 Tj/2EunLBH6lwh6zxT0Ar6XPDI3sZ+zjIf2ow8ezgQvsbkT2/4ECoX2xZoEWB5CsnP
+	 9Thba35SidmLuNZKXUx7Q64L/KGb9XsioJlB0dKMoPJc01A3qd0Iwxq7tsmRRBeRzI
+	 8RzjOXtqy7NWw==
+From: Niklas Cassel <cassel@kernel.org>
+To: Damien Le Moal <dlemoal@kernel.org>, 
+ Praneeth Balasubramanian <praneethb2002@gmail.com>
+Cc: stable@vger.kernel.org, linux-ide@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261205063914.2524991-1-praneethb2002@gmail.com>
+References: <20261205063914.2524991-1-praneethb2002@gmail.com>
+Subject: Re: [PATCH] ata: pata_parport: fix FIFO drain to read 4 bytes at a
+ time
+Message-Id: <179672266336.3179555.10732414991714899078.b4-ty@kernel.org>
+Date: Tue, 08 Dec 2026 10:37:43 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,11 +60,26 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207145416.3697979-4-lee@kernel.org>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.14.3
 
-Looks good:
+On Fri, 04 Dec 2026 22:39:14 -0800, Praneeth Balasubramanian wrote:
+> pata_parport_drain_fifo() flushes incoming data on the error recovery
+> path by calling the protocol driver's read_block() with count = 2. The
+> kbic driver requires count to be a multiple of 4. Modes 1 and 5 of
+> kbic_read_block() loop count / 4 times. With count = 2 the loops do
+> nothing and no data moves. DRQ never clears and the drain loop runs to
+> its 64K limit. It reports 65536 bytes drained even though nothing was
+> read.
+> 
+> [...]
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+Applied to libata/linux.git (for-7.5), thanks!
+
+[1/1] ata: pata_parport: fix FIFO drain to read 4 bytes at a time
+      https://git.kernel.org/libata/linux/c/d931ef03
+
+Kind regards,
+Niklas
+
