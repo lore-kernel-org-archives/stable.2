@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796730632;
-	b=HXqWdqOe8WgLjcmMdbMVcjd61/oFQkvR8JM4OfpjpRJJrAxnNwR1La81QsP2WTjeIXrM
-	 lyVtqcAfeQrR5Ng4OPT96qAhZBf40ZTLIVmCNIAhtJaGgS5Xes8uK55Ke/MPGOgI4ranu
-	 wMiotY5JTgtChO/HaV37w5jz3A0Ra9ES744aQpQnCLJD+a2JYNksaNG4FGa2R2KevAVNy
-	 XawiqJNzqwT//Ne8SDv3A0NaHQgZ9BFPpfp6dI9DNFq0u8LVCj/H+sEoPdGq+kF3DR3QJ
-	 vyydduCdOKUuQ3jAh8SKMBoeM5YBP7xXxRrPqtzweYGQVdTvhr6O7/OtW7X7Ij2U90g==
+	t=1796730631;
+	b=w4P1gDknkPko2bFAVcskoAjkRxrKth9eDBySBC3s4MUFNao1S1nGLsILiZX+/Q1rhmHP
+	 OHd5JI6PeqMWXP2OtNcm/dXOXlMa79Os9hsAH3OLQ1nQD9Dz+by/Ar9xVq1aeVcVLl6j+
+	 /cqV7YqlhvG4Z3o5dE50mWt3sAt1sXS+lKrfkYPftMrizL23XBjcG4NLniE6bMSlTjfsS
+	 jn/dKuH9S2lelWh5pawm5YaErHcr29vV9noLRSug7XxWhn5vL5lldEtdJJnTE4XCibNmL
+	 SLKW9y3ZNW5z6uW06QX0lrIVu/ex4LWHiml4egC4EATSSSjFXcz5w4AsO0WRcohE+Iw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730632;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kl8G63k7RbMkMYJ2H974PGmavJRs+7n2MCPFB1N/BAk=;
-	b=dA6OMZucYfQpNz/StZ3il+jLZok5qrvFf9givyAfCG8YQviCAeiUJL/7JcUqivmL/TpV
-	 ImuS5C8wCAGM2Om148J06iHLIA4+XTeWx6a8zjj14YFQYA9UP6pHeFaI0+9LC9nyb4LPy
-	 fAHMuB+SXXDVDeCuKVObAO+jjwwtQ01ByJH7Ifuv7yF02LJzY9sPUkZY4QU+X1rl1yf8d
-	 LY4bAWL/Ps0lZ9SRR4WbJ9IEAoL0mxQDAjlmGlPzT1TlO7inoUbR08eBAeU/AkDYroawg
-	 1ylegiCgKjcAnsTDOzirkov9K8k4xPC6eEI5aAKxcxZH/YEMtRQEBEp4yqxyounyJ0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796730631;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=SQAohQLcM48qqnB8lSAdl3FmWN1QMcHaML6OVgO9BSk=;
+	b=y3KYPu6L/+/VOdAtiYYT4L8yfZYzzC35p6J4tGFLfuQvIk/DjFR/03zUKFKj+wNYmiZ9
+	 bUDRs9ik8q07pUkXzMoQOHnAV8o1Np2q3P3GjGAzBL7Bzyi4xQzm/ChRum2X1Ejrg2c3P
+	 kl5JXOiDVG4qqfmcOT8YqqLkZdcShIB3RLRAfOypCUs9qKKhwUmHT4XbMvBh0N4D1RToc
+	 FvLvxyIFdGEu0maGr96dWifIUZpAif6E+XOVFlOUYOd5J9jYIUiZyv/IaZwYuHaLGoQLZ
+	 b4G2EcaTTS51W6JB2Svmoj5Z78KjtTZgzel48HJMyI4sws9da8N+RSuH4UKnlOfHJlg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1wCgW+A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iB+BmTBI;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F31E0606A338;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76DFA606A31D;
 	Tue,  8 Dec 2026 11:50:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1wCgW+A
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iB+BmTBI
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796730631;
-	b=LGapvgU1dj0T/SPB1gHGAVPllnETfUMkhb7IIbNnA6yljUxZNz8u8RHl9RL0n4Jp8Uph
-	 9jNwqU7RWqYZtvQKONYM440RgdiVndbClH5iPA16DKxhPryo1Eaalu7wCIHWVEsaxje/m
-	 /MihToAeveSXNcV62E5l3i/VM3xyYBkW2zVqd0ePQVnRvCrXaFrrpMUqFN2Q1SS213wln
-	 /Ir/7RoPc8nZTMSowSBNOaVBxVRRPOKAVA41vMj3HoLvyamnOxzANBlT6TUPJ6wvMSZU+
-	 Ia1HZmoHSSu/tv+8vlSAxzvQ0BOdaMhVbzj6jJ4E/q1utZJTpgLiPcff82RWxDLoxXA==
+	b=eGG0Sz8ORa90rLgTHC0ZCEtP+puRx8YconzDT18XtYJgtVswaZjwMovnPnihI/J4jwfE
+	 Clr/XWgESKUxPIp/qKCfCfkxVMTzxqU1Ux4Ngwp73hsqX+OGX21fEF2t/4ClynUxDVG2g
+	 83c6d6HbwemT9IR0OKTaYWG2HlzG+O7WB/zCdbjR24+4TVkcRGVmBnlzBowhq+UaDp6/c
+	 lETK5bPP9QqLLbv/RajLhntiUrZAodEBpTqv0p1D3b8+OgCB/l03fGHWftym+1BBACdsz
+	 Cu7N00zEnrppv47CIJ/X0xQ9KrVxtb2aVM6miYmUZjzr2o3LANfmfNRmpPkX2DYEOHw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796730631;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kl8G63k7RbMkMYJ2H974PGmavJRs+7n2MCPFB1N/BAk=;
-	b=gESVU6hFINTMZ2nZpQM+m8yLj5FutmTzBdghiWraXuJs5TCmbLoBvnj86U/Dh5CLPd9k
-	 iSxbKw67gYqNHwKcM9+N4NH2HlBmJkX6UpjlsHdCubwYsQVOLLSCG8Ph5Jsu9oEWDkpM1
-	 h2cvmmA3/erHzKGXzF/zwNvbSkpQu5YzsUuiLraKyiuXuRD5KMhxIwkukWrvQkrHybwmJ
-	 Qi9pOeUvyBqni7g9U0V0P/hpvAEQRwPMv1zYyu0thyrdpgmyG4jEErD+gZ+RKquKkOFVL
-	 lPniLbWXoD132xe93q13ZQW7BcTYg7nQI4gvW31rNSAz6gOYsfpG1oSVJEGKQLmM8Sg==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=SQAohQLcM48qqnB8lSAdl3FmWN1QMcHaML6OVgO9BSk=;
+	b=JPJQSXRPUSoOovE5fp4yMAErNnxoWD+bMqWZiLfBj/L7+QZdX/0SB0S3KD8mhIi2W0gM
+	 zgSHSh++9mirojG3iRV/2MP9L1xa5ZuyjV8gQsBQlQYY4q8VS2Mw19GmIf3uBKdA/ZASX
+	 1Xzj8VdK2Ne8k/t4Iik6iPNXFFjBmWvx/RvigO6lUuD1u3UR6QTJ1DzeicsY21YsR/bbB
+	 l8q7iY2+283dGRmnmcRbV7QvSJFz4lN1wPQuaKiS73W1J2zfwmuc9hKwfeHo3d6kHw8h0
+	 LTXERxBwkvRNWGR1imIUm+BU+1RBiMty2i6GV06l/O5twBrIn/6QkdcQXn0NPVQkWmQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4ED571F00A06;
-	Tue,  8 Dec 2026 11:50:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8E7D71F00936;
+	Tue,  8 Dec 2026 11:50:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796730631;
-	bh=kl8G63k7RbMkMYJ2H974PGmavJRs+7n2MCPFB1N/BAk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=T1wCgW+AOZPL0xVfad5aX0gIzSRgyY5rmCZLoKPMp/IV0RkH+ZQEj/JFmDHYAgcfk
-	 +NbAHydlzAm6X08HGFN3J6WHm76RYYHXwUBZMPD54Hykt1uCQUBm3EoKIhM/OxIQ9R
-	 RFRPr/RJCyzXrYddi4ZbTy86rtzs0YvQQQ7X9/mGvHxeHtZLClu9R3Kc/Nx+BxoYNI
-	 QwHR3/m6QqumHFaqpBT/2Xrpmmtb6A71J4jiNZfX29HTk348qjWgPyQBvLuqwAHr91
-	 tzCftSGFYNs3fUC8NvljRr21EmlBWyjx52fByP5oyl5TSkgcQJt8A/sxNIxEVyguzV
-	 zyq1GxIZxQDqQ==
+	bh=SQAohQLcM48qqnB8lSAdl3FmWN1QMcHaML6OVgO9BSk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=iB+BmTBIWJs6O5hHUNkLQBVrQBvvqBvHct9jhvESIoDSn1dhqit5V6Ob3ntV2F+Tg
+	 0WNGI4iKkEATB7HBn3AA97AbPieQU1Fqt5bYUz31vc7gbVxKVBofCSfHmGS9J8a5ev
+	 ebnjDQdhEF98YTMl91VpgQ679lk9g/XsuL9rHOYfE+58Ipv28ki13/3UMyJA+/3jC2
+	 BzVKhwoMdyB0IMK2epe2tH120QMGgPLxjY3hBg/2vsa26HW2EuDbdT9TfeAaH7J/Zu
+	 KjoKOe2lMhdvy3bY3U11FYcvbJGhks17uP7QJarwuOf9RhGWTdY3sHRZKEV9xOap07
+	 WCNXhbYmlH/xQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CBFCC512FD;
+	by lkml.kernel.org (Postfix) with ESMTP id 084C6512F9;
 	Tue,  8 Dec 2026 11:50:30 +0000 (UTC)
 From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Tue, 08 Dec 2026 12:50:29 +0100
-Subject: [PATCH 2/2] arm64: dts: qcom: sdm845-shift-axolotl: Fix battery
- minimum design voltage
+Subject: [PATCH 0/2] arm64: dts: qcom: sdm845: Fix battery minimum design
+ voltages
+Date: Tue, 08 Dec 2026 12:50:27 +0100
+Message-Id: <20261208-sdm845-battery-min-voltage-fixes-v1-0-5146981795fd@ixit.cz>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,9 +85,11 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-sdm845-battery-min-voltage-fixes-v1-2-5146981795fd@ixit.cz>
-References: <20261208-sdm845-battery-min-voltage-fixes-v1-0-5146981795fd@ixit.cz>
-In-Reply-To: <20261208-sdm845-battery-min-voltage-fixes-v1-0-5146981795fd@ixit.cz>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBCF4auQWTtJKcWgVzEsSjvqGCmmU4mEc
+ HdGXf55L98KQplJ4FytkGlm4Slp1IcKwt2nGyFHbbDGHmtrWpQ4dq7FwZdCecGRE87Ts3h9Xvl
+ Dgl10xhE14dQ4UOaV6Teocun/Le/hQaF8Xdi2HVVy8pGEAAAA
+X-Change-ID: 20261205-sdm845-battery-min-voltage-fixes-8d404ee3c934
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -101,74 +104,46 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
  phone-devel@vger.kernel.org, stable@vger.kernel.org, 
  David Heidelberg <david@ixit.cz>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1685; i=david@ixit.cz;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=781; i=david@ixit.cz;
  h=from:subject:message-id;
- bh=bQ5sQaXsDhDZ6AmTC3oOCsA4vtPtYkQoFHPWiRNQgXk=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrF+8EcJCxuD2a0zfHPgJn9wUlFcWv/7gOYYrAy
- JlrWjQ9l2yJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxfvBAAKCRBgAj/E00kg
- cnfdEACk/qDr6jvHADlRFqLYyRrs3jGchYmyoWnJBxZy1EudkIbUoJFLjiMG0Ao1rndGY9ksbiI
- R7OVRmjWZEwdrdo61Eeu4f/eIcA350bFbK9A3yPz53ts7hm0F+hBj6vscKiZxNI2tCs95MMYKu5
- GH7rW/dmIg7reywaUvb1r/zqDh0tT7ZpA/rof5oARhDvp0KLKTTvB7rfikr17uF5f7A2iF3RnFv
- 3mJJX5i/y3jga2zESykd4q3ts6LOtH+84Gw9T/mnvPZqqWBnGHSGxi0qMJJi5WcNfpgzcjSLcFI
- y4dJYt4LAf6WtEX2BhreOufkO0FC2HdMpOQrTq95XrgDP1oJebZ2PAJ0X75l0RXxhWyglSfZgfK
- RQUjJnKghV4uTRas2V0uaQ3Rg+QrZGHTxp1AXgXgzr+SdSW9YJo1EHf2e9GUMVwWUuRPtR9lMg8
- gTaDVDXOknWVTxBFr5I6LMixrnn5PFNVpsAOg9MuIsYMiMLaiW+wHyQ1g6u4kQn/JVe7DF1LoSm
- l+/YZRru2Px05xsjs3HZ8Lr/25QXaRwZoAcwSRMuEGhcZa79GQ4ayTZDKFN92zl/RVzDxxRTFT3
- p0dokPK1cwq919nzEl8m5DLGyK4hZvkHWKDGEsPGgjlbP9v1ISTMBUAkO95bLY0Zoa4vC5R0QFY
- Jnas5msKjS2xUiQ==
+ bh=hjeCF5ZUCPbU3dbHvm+8QbG2FzhK+UcmIpzjlzzXtWo=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrF+8Ec14FEE0Yaa4CRQai4XwBNGvIYRPbwSfF/
+ itTUScPIeCJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxfvBAAKCRBgAj/E00kg
+ cn/BD/9bwJKqNwa3kxkxWS8Z7Pj54O9nzcjTfasDOxp6cAgCS0FvPxQ9I1spyrmqaF+VqOpkcUn
+ p2hVPvS/xd0bxuvZ1LKdTzaYRBESUHZwZM358Fd7VISHSBYas6cQJt2ktRihmA219Dhro2kngbJ
+ zu+rn1Ixr1ftpQ/lf8HXzFNCyFXunBtwB5cNWe/0WZRjA0ro6W6bs84jYqSupoLHj+0NnA4n55y
+ VLJl6YFDwo5Y6QftBkpa0c2cKRvmbmpbEZaXZzf3o+N4Q9EIaV/Tgr1lrWBdJ4UN2zk7vJGCO2X
+ VoUZm92bQWJra9akqB3p3ExdTd8E40VtyZfq9Ejq8610+vetCymkbRn9Av75o2P7aiznBUynh7Z
+ MKbh27SLCFaGi3cbEN900M3My2wzqkcangXyVi/Pe/FtM7wYdP/IUXKSSVlOO2bVC5V/Dx71u3n
+ nuaYPvyvJBiJFdhZg2fm922UrdO4zwgebQKna8NXPRBDqXYFqGsGAH6fTSeoiQcrGPbXXgnG4VQ
+ GWIkWSNG2S8Ih0Oi097IDU7qXqngqa0y5NH57WYhwOkdokausKWZZsTnO7etT13eh3zCCq2QoyF
+ ahm6Pzcvk1ez9hUKyYgmkm5qfh4nDjSZScmNH6vpXDv7+X6+7NzYe0TON4bcbyQrSONqS9YTHA1
+ SueeAi+MtAGsFRg==
 X-Developer-Key: i=david@ixit.cz; a=openpgp;
  fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
 X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
 X-Original-From: David Heidelberg <david@ixit.cz>
 Reply-To: david@ixit.cz
-Content-Transfer-Encoding: 7bit
 
-From: David Heidelberg <david@ixit.cz>
+Fix inaccurate voltage-min-design-microvolt values (3.6 V instead of the
+real 3.2-3.3 V fuel gauge cutoff voltages).
 
-The SHIFT6mq (axolotl) downstream battery configuration uses the
-PMI8998 fuel gauge default cutoff voltage of 3.2 V. Setting
-voltage-min-design-microvolt to 3.6 V causes fuel gauge drivers that
-program cutoff thresholds from simple-battery to prematurely report 0%
-capacity and trigger low-battery shutdown while substantial charge
-remains.
-
-Update voltage-min-design-microvolt to 3200000 uV to match Android
-values. In the future, after careful testing and verification, we could
-potentionally go even lower to 3.0 V, but let's play safe to not
-accidentally shorten the battery life.
-
-Fixes: 45882459159d ("arm64: dts: qcom: sdm845: add device tree for SHIFT6mq")
-Cc: stable@vger.kernel.org
 Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+David Heidelberg (2):
+      arm64: dts: qcom: sdm845-google: Fix battery minimum design voltage
+      arm64: dts: qcom: sdm845-shift-axolotl: Fix battery minimum design voltage
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts b/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
-index 7d3a81fb35a03..174830dfda2c4 100644
---- a/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
-+++ b/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
-@@ -80,17 +80,17 @@ ramoops: ramoops@b0000000 {
- 			ecc-size = <0x0>;
- 		};
- 	};
- 
- 	battery: battery {
- 		compatible = "simple-battery";
- 
- 		charge-full-design-microamp-hours = <3850000>;
--		voltage-min-design-microvolt = <3600000>;
-+		voltage-min-design-microvolt = <3200000>;
- 		voltage-max-design-microvolt = <4400000>;
- 	};
- 
- 	vph_pwr: vph-pwr-regulator {
- 		compatible = "regulator-fixed";
- 		regulator-name = "vph_pwr";
- 		regulator-min-microvolt = <3700000>;
- 		regulator-max-microvolt = <3700000>;
+ arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts   | 2 +-
+ arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts | 2 +-
+ arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts     | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+---
+base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+change-id: 20261205-sdm845-battery-min-voltage-fixes-8d404ee3c934
 
--- 
-2.55.0
+Best regards,
+--  
+David Heidelberg <david@ixit.cz>
 
 
