@@ -1,74 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796760481;
-	b=mcoOevHohsq9qar/bh370YkraBlktYNLbG0ySk5znNmuARjc9aHi0isXtlldzVdbI9hx
-	 Z8X2LBaJIksnex9kRTFs9MjIbQhGVJjYAH3qjWNnrTtcZrPEGbztIyfivFgvPOhzU4rhv
-	 jYkI/ijpYKhiCUPtCWVFLr2z8SgpWFiHlBQR0RzxsvrUd+dLi4CZMWiYBQcZpfzu/wY6C
-	 FTqIuHP2KdW18zkLjW2QbhmO6iflQmgLw4WnNJc5V5zT+72KEaM8ofvQxUmOGbHpxkmpk
-	 ex63ZonyxrGI2nvTy6Aq1kZNhxaSWgrEvrsaHF9mZDkABt2/jBD3ii80wi8/8IEwgcA==
+	t=1796760482;
+	b=LnRL3fOn8DIV919Gt9WfTEBZHE1F2v6j4V56ka1Mr4xzQ6MN7pWvyfs4CJOk3Fl4NGv/
+	 Q7YRndrwhY1WgqhvsSShjvwWUj831CtiqKwId4gpcVOYivjDMtZDLGc+lQGcvjD5eMAZE
+	 W4MWAjk7idou6DORh8DfWkeyYyzyk7kGCvQcP/SHr5l3MXKARmFMsHScqBGf4fH4u87PD
+	 Uhi49pZNkBTnDjzvosbxPGPm20AdBKCjmZYZF+PNaRtgrV7Bis6b9RoDXKFvkBU7S3rj9
+	 wTHWx/o5h3RLaJzS+Hj3ae2TXUh/TkTyaHvVZTtSJT4RMYBdVSiw9huqyt2AQSRWk8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796760481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760482;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=f+UaemKT0aGimlKhnGehhBP3/tTkEquZdWe4ayYyqF8=;
-	b=ajNoLTnX88lO6JQjcdYZbLkRO7NSg46xCC2Fm8reF0RwP3y490VQ7qPmNemzW90Y1Yi9
-	 preNc2o0JtHERd3jThZdIlteU8Qu5OJqKCOTJ9bazb7P4cNFkB+57Hlun36I0QKzsMjx7
-	 pCQda+ptof041I+pUpVB3KgedpLWdiii2VVhBK4KZvskw44ABCo6t2ZC/LCTTwXGXjCGw
-	 HTfS8m3YocI0iH/xRRWQWyeZs22OF0nyElKG8hjea++QncrcRRdzVO4ufn+3ouh0wz8Ko
-	 dHgHy5vTT3yjcJlGtPbr068fwC5zDPoeY5YcGoJlXhrKZUbQx7LeHjMsdV111y6Ybog==
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=dThC4Mm/yFiaKIoBDdkLM9lZGSa8iRc6wwPYGHxMsxg=;
+	b=ew8usdNpR7X6cLkMUgJlY3zW2nI0uR0xJQBMhXaORA+LylgakQxZ09iKqczcZbs+LFO8
+	 bi4FnZPajq3Xid/R3GczEx56nObZu20K3LDVBFOOpQcoO4U1XHK524qNcN2m1dZ4xnNRK
+	 MyvB56KX+/tLanCHom11E2UFQ+ltdzpE1DDpedUFJJsCMwjDTK1TGqiOBF/co4rj//6eF
+	 rjQFjXQTJUh4pxE/MGKSyOZ9SaQ80DrYR50XHQfnphMgCp9vVOM5ILgre9twXtIm6Q+pC
+	 yCZQ4a6/4R786eMzT9rWXoK1yvbk6XfO53CMMDWE8QzSYvGj9Ia6yBNrOLSNO6Z2HEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--treapking.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UDcm0u8k;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MeVOVV2b;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0363A606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 20:08:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0363A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61EC9606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 20:08:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61EC9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--treapking.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UDcm0u8k
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4ab8b4887d4so56914b6e.1
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 12:08:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MeVOVV2b
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b5361fb600so131198a91.1
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 12:08:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796760480; x=1797365280; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f+UaemKT0aGimlKhnGehhBP3/tTkEquZdWe4ayYyqF8=;
-        b=UDcm0u8kr8QRljnp2stkKi8O8SyUeSA6TDuMK31xf0EJbNuctSnX+RqadncWUACsfZ
-         GLqkgZVdkH3+4kS6eTeJjjXxCmMBABRD6rPk66JomDYxGXNwk8PS548jhEgo+UpyUGZR
-         mVDN6FYWBexjWmn4jCVImEeOQoIBpo2wB3XYWajrcTpQ+aTTDitjknkx9ZaYpIKCC2Gc
-         McQVcHyGwe1jZfQVP4DmKIofkH0fnBFdaBEXDa+hwYzJGMIJDyekXPi446wsutdWf+Cx
-         xDbTruuuc/xdp5oP5krFUJftpgYQN5XGz6o7FjGdEQYWKvAO6wwSZOhO9I1Ho3jcDwFz
-         N7fQ==
+        d=google.com; s=20260707; t=1796760482; x=1797365282; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dThC4Mm/yFiaKIoBDdkLM9lZGSa8iRc6wwPYGHxMsxg=;
+        b=MeVOVV2bCOp4ZYnsNE2IY7hBOwx/Ehpqm93A8Io+vIVttrH6CQAMa/lvoTPTawx/EM
+         gJnSEehpQrxdfKKeRMe20XVrRYuP3Nn2soMcm7cGY8GLU1Xn5voJwMzmRRK/42btSi5q
+         VzD9eEO0UiT8HqUFIXpoHDQSLnyJ0+58UzUI4hjSndnMHAIY6gSgxiqdsUkjsuO+hF7v
+         6JutU5j4Xcj3ST27cKKMJo+2NxzZfP1ygNJW6dHv9dWjJqxYi9lHYV5d8YIYqikZWDzD
+         aYUTWEs4qJgV9VFEz1cUPqOiHpSZRVoBNMSXRVZHjqwnbUDqPtd5XQresr1sODgnYkB7
+         K9iQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796760480; x=1797365280;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=f+UaemKT0aGimlKhnGehhBP3/tTkEquZdWe4ayYyqF8=;
-        b=HLfz78cUTWQzJ0DC0EK9opP40uGj/Drtr4HMIttgPHZPZ3Rs5t0GBC4G5tJL1Hn/ga
-         NGrOqtR5vq/gF+9B4czQlSbhGZKoXDEc9nHgNMJFIjNckihqK046yYLLHoRvqrjUW90p
-         VxY3NNPSeNoHp4g9VW8Km59CC55bzfRPrkiPeEbwIstj8DElU17VHaaUi2EwGQR7yQYa
-         C/lA/ujeothK/XjtjOz88qNZvToSqCuzS58n5cC43H3zKekMTVDs7B7UjZwKls6m1RPE
-         WFBEP31t+U/azuyKixq6lWqzZfazMEry0P4POZpRX2pvAjsXEAIe6p6pw75gglV6wKgu
-         bI2g==
-X-Gm-Message-State: APuU4Z9OtKF0w54sg+Bf1nNjx74GLTwho+vmeRxSP5TDgiGYWDad5UOH
-	ehKCdAwXzTN+4ukkWS9VZpGxxhs7DYOEOGL0Qg2jwG4gmivMoB/Uj8jRbq9GfAPrO5rifgLIidA
-	QE+U5d0MWinxl4rS+KWKXkq/X2se8XCYUXTWS1MkVpDD70np79ulGaAFiMW93XGtV3eYRhqr7dC
-	7XmP3rLxGL+uGZU7qq9kOxEO3LFxfQ1mbasBmPKKDvxXJqdieejcX4
-X-Received: from ilmz1.prod.google.com ([2002:a92:da01:0:b0:53d:20f2:6884])
+        d=1e100.net; s=20260707; t=1796760482; x=1797365282;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dThC4Mm/yFiaKIoBDdkLM9lZGSa8iRc6wwPYGHxMsxg=;
+        b=MmzMJZrfY2GGccg1qIxmHxh/ZaS6w8O/rp1M502mLQqSRODzFTa+B+jFrRZi+GT1Xo
+         2di8piGgdKS5CmTkAVeskE8Zsl51tK3BhUrHDTQIt3M+tJftZp6gZBwKVgcB878ZovHb
+         AnR2LpcZo7QarkevA/1inVptaTUJbaxkds9AyfPzYLqdKu0ltuaJf4qqVM/XsJBBY/73
+         mjYWmoR5zfwtJAhyJQJuoMeJkZaOUQ8ByjT/wzXwqgtRMo5w1njYPhZBfPw8B21oOJgA
+         aPDCxnL84PogjKoPfKbcZCdwwuYDlw6CpZU3tf3gmjEGp+6LpM73SA+/1F/qXCj/5ZHa
+         kg/g==
+X-Gm-Message-State: AB4q+uE+So3v/ZZPSG5RKdnPaEkGaa28TLsLjOP730Z8R0PhSVy5WtlN
+	kDgLvgl1SrvB3haPgbTN8S+9eBTEZWPSE6xGe7bu2syeEpa1gCYSi3N2V8XgxxlrBeaUWCVwpwj
+	lPn2EneQMIh5zDU08s26VHiAhhCsxGErIoyHvBUwC8BbvG1vUlHq8CsREaas4tCj/oeyyjH145m
+	QYILb4ztHBPZdPHRQiq5tUNqakGNrqIej+xTJ8RQ2TCy0f0yPVr2W9
+X-Received: from pjez9.prod.google.com ([2002:a17:90a:149:b0:3b4:c0b:389d])
  (user=treapking job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:c124:b0:4e4:86b1:f7a0 with SMTP id 5614622812f47-57f93f66ca3mr328111b6e.53.1796760479571;
- Tue, 08 Dec 2026 12:07:59 -0800 (PST)
-Date: Tue,  8 Dec 2026 12:07:52 -0800
-In-Reply-To: <20261208200752.1471802-1-treapking@google.com>
+ 2002:a17:90b:5201:b0:3b4:ca86:8bc4 with SMTP id 98e67ed59e1d1-3b86f35ba4dmr675670a91.46.1796760481547;
+ Tue, 08 Dec 2026 12:08:01 -0800 (PST)
+Date: Tue,  8 Dec 2026 12:07:56 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,157 +76,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261208200752.1471802-1-treapking@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208200752.1471802-3-treapking@google.com>
-Subject: [PATCH 6.12.y 2/2] gve: Fix link flap after ethtool ops
+Message-ID: <20261208200800.1472249-1-treapking@google.com>
+Subject: [PATCH 6.6.y 0/3] gve: backport fixes to 6.6.y
 From: Pin-yen Lin <treapking@google.com>
 To: stable@vger.kernel.org
 Cc: kuba@kernel.org, hramamurthy@google.com, joshwash@google.com, 
 	Pin-yen Lin <treapking@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-[ Upstream commit b1a53c452457d003909ea5a55fb8190012dac947 ]
+This series backports three gve fixes from mainline that did not apply
+cleanly to 6.6.y, in mainline order:
 
-When modifying device features via ethtool, GVE causes a short link-down
-after the ethtool command completes, which can break scripts that use
-the network interface right after the ethtool command.
+  7de69da15088 ("gve: Fix race between stats query and queue reconfig")
+  6752dfc316b9 ("gve: Fix backward stats when interface goes down or
+  configuration is adjusted")
+  b1a53c452457 ("gve: Fix link flap after ethtool ops")
 
-This issue was discovered and actually triggered by the
-drivers/net/ping.py selftest. Modifying checksum offload features via
-ethtool caused a transient carrier drop ("Lost carrier", DHCP lease lost),
-causing the immediate ping invocation to fail.
+It answers these FAILED notices:
 
-Fix it by calling gve_turnup_and_check_status() in gve_queues_start()
-instead of deferring the link status update to the service task, so the
-carrier status is updated synchronously before returning to userspace.
+  https://lore.kernel.org/stable/2026112502-punctured-pleading-a0d5@gregkh/
+  https://lore.kernel.org/stable/2026112554-dyslexic-canteen-943e@gregkh/
 
-Take netdev_lock() around the link status update in gve_service_task(),
-so that it is serialized with the synchronous update. All other callers
-of gve_handle_link_status() already hold the instance lock.
-Still queue the service task after the synchronous update, so that a
-reset requested while the service task was disabled during gve_reset()
-or suspend is handled once the queues come back up.
+Patch 2 was not attempted for this tree, but the counters reported by
+ndo_get_stats64 go back to zero on link down here as well; it depends on
+patch 1.
 
-This change was tested using the DQO RDA queue format.
+Each patch carries a [ Pin-yen: ... ] note describing how it differs
+from the upstream commit.
 
-Cc: stable@vger.kernel.org
-Fixes: 3b7cc73628ff ("gve: Use link status register to report link status")
-Signed-off-by: Pin-yen Lin <treapking@google.com>
-Reviewed-by: Joshua Washington <joshwash@google.com>
-Signed-off-by: Harshitha Ramamurthy <hramamurthy@google.com>
-Link: https://patch.msgid.link/20261109182036.2910559-5-hramamurthy@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ Pin-yen: no ctrl_ops or instance lock; read device_status directly and
-  hold rtnl_lock() for the service task's link update ]
-Signed-off-by: Pin-yen Lin <treapking@google.com>
----
- drivers/net/ethernet/google/gve/gve_main.c | 63 ++++++++++++----------
- 1 file changed, 36 insertions(+), 27 deletions(-)
+Tested on GCE c3-standard-8 (gve DQO RDA) and n2-standard-4 (GQI, for
+XDP) VMs with KASAN and lockdep, stable 6.6.164 vs. 6.6.164 + this
+series: the KASAN use-after-free in gve_get_stats() under concurrent
+/proc/net/dev reads and link down/up is gone; counters no longer go
+backwards across link down/up, -L and XDP detach; no carrier drop after
+ethtool queue reconfiguration (0/70 vs 50/70); dmesg clean.
 
-diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
-index 34e1e421cef8..892bed5000a2 100644
---- a/drivers/net/ethernet/google/gve/gve_main.c
-+++ b/drivers/net/ethernet/google/gve/gve_main.c
-@@ -1399,6 +1399,34 @@ static void gve_queues_mem_remove(struct gve_priv *priv)
- 	gve_queues_mem_free(priv, &tx_alloc_cfg, &rx_alloc_cfg);
- }
- 
-+static void gve_handle_link_status(struct gve_priv *priv, bool link_status)
-+{
-+	ASSERT_RTNL();
-+
-+	if (!gve_get_napi_enabled(priv))
-+		return;
-+
-+	if (link_status == netif_carrier_ok(priv->dev))
-+		return;
-+
-+	if (link_status) {
-+		netdev_info(priv->dev, "Device link is up.\n");
-+		netif_carrier_on(priv->dev);
-+	} else {
-+		netdev_info(priv->dev, "Device link is down.\n");
-+		netif_carrier_off(priv->dev);
-+	}
-+}
-+
-+static void gve_turnup_and_check_status(struct gve_priv *priv)
-+{
-+	u32 status;
-+
-+	gve_turnup(priv);
-+	status = ioread32be(&priv->reg_bar0->device_status);
-+	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
-+}
-+
- /* The passed-in queue memory is stored into priv and the queues are made live.
-  * No memory is allocated. Passed-in memory is freed on errors.
-  */
-@@ -1460,7 +1488,7 @@ static int gve_queues_start(struct gve_priv *priv,
- 			  round_jiffies(jiffies +
- 				msecs_to_jiffies(priv->stats_report_timer_period)));
- 
--	gve_turnup(priv);
-+	gve_turnup_and_check_status(priv);
- 	queue_work(priv->gve_wq, &priv->service_task);
- 	priv->interface_up_cnt++;
- 	return 0;
-@@ -1603,23 +1631,6 @@ static int gve_add_xdp_queues(struct gve_priv *priv)
- 	return err;
- }
- 
--static void gve_handle_link_status(struct gve_priv *priv, bool link_status)
--{
--	if (!gve_get_napi_enabled(priv))
--		return;
--
--	if (link_status == netif_carrier_ok(priv->dev))
--		return;
--
--	if (link_status) {
--		netdev_info(priv->dev, "Device link is up.\n");
--		netif_carrier_on(priv->dev);
--	} else {
--		netdev_info(priv->dev, "Device link is down.\n");
--		netif_carrier_off(priv->dev);
--	}
--}
--
- static int gve_set_xdp(struct gve_priv *priv, struct bpf_prog *prog,
- 		       struct netlink_ext_ack *extack)
- {
-@@ -2015,15 +2026,6 @@ static void gve_turnup(struct gve_priv *priv)
- 	gve_set_napi_enabled(priv);
- }
- 
--static void gve_turnup_and_check_status(struct gve_priv *priv)
--{
--	u32 status;
--
--	gve_turnup(priv);
--	status = ioread32be(&priv->reg_bar0->device_status);
--	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
--}
--
- static struct gve_notify_block *gve_get_tx_notify_block(struct gve_priv *priv,
- 							unsigned int txqueue)
- {
-@@ -2285,7 +2287,14 @@ static void gve_service_task(struct work_struct *work)
- 	gve_handle_status(priv, status);
- 
- 	gve_handle_reset(priv);
-+
-+	/* Serialize with the synchronous link status updates, which all run
-+	 * under rtnl_lock.
-+	 */
-+	rtnl_lock();
-+	status = ioread32be(&priv->reg_bar0->device_status);
- 	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
-+	rtnl_unlock();
- }
- 
- static void gve_set_netdev_xdp_features(struct gve_priv *priv)
+Debarghya Kundu (1):
+  gve: Fix backward stats when interface goes down or configuration is
+    adjusted
+
+Pin-yen Lin (2):
+  gve: Fix race between stats query and queue reconfig
+  gve: Fix link flap after ethtool ops
+
+ drivers/net/ethernet/google/gve/gve.h      |   6 +
+ drivers/net/ethernet/google/gve/gve_main.c | 143 +++++++++++++++++----
+ 2 files changed, 121 insertions(+), 28 deletions(-)
+
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
