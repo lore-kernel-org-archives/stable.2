@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692658;
-	b=KZ01fyb2pyB6yhxa6gVhL38WTuiQiH5ks5DWJ2/syYtOOnwX6KacMxgK8I+QyrYavIkY
-	 wlshtV7L4v9SPk3XN5s12kJtFhLsVLnhc0YFad4nIORmQdGCgtIgbidQ7qYKf9VhCcRvV
-	 LoBiJGk5XDCPyB6JdOztbVdPCLo468rN3KPMD6YgKZcQnyJ+flNt/wmI8v7xLkF6Ylr8U
-	 0VGSyCSChO6iMCSCgCJebrEW+2GV3ziQ6Tyt8V6aSaXhVcnPJDRQK+s0rX/0E9x+xCaMb
-	 DMHjBHzzaLpu7Hi2Gyyu15XC8eRKxuC+oHvT1fTHTM1sFMt2cjxBuzq27yGlzd+9Ndg==
+	t=1796692662;
+	b=XkxNhyWatKH8mJtb0VyX3QBerc1MtTNfrf80Sb1DmROmTmwWyr6Gyc1tpuDfrj/6czMO
+	 SmMke6t5rB3tUfSfpyeBtN5uxjZH4FLs6lERIgMXjN8zTX+pYRK8jmUazDHwXT5qeXac1
+	 XXQcHITjPDdAFJOO/ezg/TwnGOZuvAPys3unhsswM3rhxzbbw+Sa6QMPA/GMOraLjEbWL
+	 I3UTUiaHTP7c4a/dborCNMea1qpkeinusXAqNj12X9IkWuIpXv6gFrfXSwePwEkarODEZ
+	 lg1HoWPuj0l+dDpK7epKyUp/7jCtu6fHATj4SHMngOZtLaYoYmpkWL8V+LXppyOQ8qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692662;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pKgC5nfnZ2rDrKFXAIFxSAFASbBnutdoK1CygefxDLk=;
-	b=HcVTHUIva3k9z2QYJp2PHuCQOpKL8cG+FZfyNpje8DTqs/eMvGUb66Cs7ttZSDWlEp1M
-	 zMxXPUVB0QCARxa+3Xz03lfSBVV/yTuOhrLS3L1qqvld2OdwyENkjVYfPbZUqyDGm51XU
-	 DliYJMjUriMjgS27Pw9xLTKLqIpk9BaqnlnPSRKOiusu17FCH2H87BkMvaNlAg5dn7LyH
-	 G2EfOk/taB4q3HCaSEbkdTXQEPpshICikpPcrwmpKA/ph7MLqFGLTJWQ/wdE0cctorhVo
-	 j+24RY1x/th1jdJn/NfxaKX7/gnyRnEAES2Ao3pa5FqkwF2O+9W5IYGeiddQ9FOd6SA==
+	bh=L3Imb6dsxc9UQuygmax9V53/+sStzrtqRjfPi1a/yRE=;
+	b=3peLMvg7wXyQX6564mzlu0jlsWfN61coOOb4IwsMfPb1gSeGbvFDsd2bxG+UZQ8DRGup
+	 Kan23DTpX1vDdQe8aGnM+7/yBzo1dcN+19xG9RVzi3FZoiD7/CIJHl+wfMxlwsunioThv
+	 sbWgox1e1iEfh4jRRJGi3Yu6VZWhtBlmVJpSy7YBwj9z5SsWBqlIGimxWURnilxJIbrcz
+	 qFnwD5Y0tJddQWF7HxLQ5SM+lEvC/Rl1dVjz+KOIZPXPOA1gcbEDzr5Qpu9S2LMJIBksG
+	 V4pcOlo8MomQZgN/75uTmel83h9cbW8hj9KBd9BRbo9HZ2/U3k47C2T9D5rGHnmVLuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cLQUMeXu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aq7Ym+5j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA06606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:17:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A36606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:17:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cLQUMeXu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C2261F00936;
-	Tue,  8 Dec 2026 01:17:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aq7Ym+5j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AAC91F0092B;
+	Tue,  8 Dec 2026 01:17:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796692658;
-	bh=pKgC5nfnZ2rDrKFXAIFxSAFASbBnutdoK1CygefxDLk=;
+	s=korg; t=1796692662;
+	bh=L3Imb6dsxc9UQuygmax9V53/+sStzrtqRjfPi1a/yRE=;
 	h=Subject:To:Cc:From:Date;
-	b=cLQUMeXun+JqEy1IqDGcECq+FJZ4Ti1zGOCrjR3gY+t+fJ8CNWofMqSPL2tZGoq+5
-	 8Tmbzc+FJI1tqOrgImZ6hMW7ZUfDeCsgHPx8/6xHKxuy92BfVVhe9fAv7KvGTH3697
-	 qiaoIAp8upjPXmisKcmVdaObzKx4hYAPewwtFDo4=
-Subject: FAILED: patch "[PATCH] fs: reintroduce SB_I_MULTIROOT" failed to apply to 6.18-stable tree
+	b=aq7Ym+5jGRAFVRy2H3athSAgc9+eL2kw1qjfz06xA+kETiCHT3a7g7PPIf4ElAvRD
+	 DyHJ4TIQE73TTrwnRD7pJSlrCK5boZILt3avDN+UZVjVuPG1m4tPFvx+sp78MT9QJf
+	 1njV6IkY+N19aQvAqKwpd9wF/tfSS7kipySXxfvM=
+Subject: FAILED: patch "[PATCH] fs: reintroduce SB_I_MULTIROOT" failed to apply to 6.12-stable tree
 To: brauner@kernel.org,anna.schumaker@hammerspace.com,jlayton@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 10:17:35 +0900
-Message-ID: <2026120835-magical-goofiness-65ee@gregkh>
+Date: Tue, 08 Dec 2026 10:17:37 +0900
+Message-ID: <2026120837-argue-mom-aa62@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x a9f0be2c5cb901d6a3df1aa59f8fa21bd327c1c5
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120835-magical-goofiness-65ee@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120837-argue-mom-aa62@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
