@@ -1,66 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713995;
-	b=jGGi13+9wApPrA1sszndy4LjipZvnQjMGBwyhhyS2b6akF8hbRnhWYQdgRb2PV4RXH2F
-	 TZvfiBU+iCK3X/9CDuM4DH7Hpm7mDJE4YChpnLji7Y/NKQAqPID8CzqCQyyGQkF4/8MuC
-	 3Yu0OHngZR26kF3P0R/W7IGfs7tAwdj/jZRqWqllBifqp4vz1f8IIllJja/YCK5tqy9mz
-	 nDDFkAoRwvkwBz3aDoVTj8wEsUSlpgREsump2INOwJfAAFiNdCDZsFZMhdErjafXwTKw7
-	 8El2Oo6outyGkWKVNKAoAW36WIPSflwnixt7Kdyzgl8pDVj7e2wzjxm3B8Gxi5jH9jQ==
+	t=1796714814;
+	b=JeAQyskXqkMMatRruoqlQGAhqc3j2AhPrUizAWaodynWI8hBYcUM1/iRYWcConS0QyEr
+	 UymUzd+KCO7NsCcGCmV/1BUnSFE1DC1uZ2bQokM+Spdhp0GwS4xAlilbibv0e90gI7FBI
+	 /BcFTG16BLunXwcJnsl35VobaJfK0stEiums8PGFuKf0af+sJeWPLJy0Azyc/juImbdkM
+	 GafGdQ2sXWZqNL+LwLP7VmQukbDJEReYF6utvp+/QjJBfM7+g1ifTnnDm5c0vnaBiIXhI
+	 EbHDwqC1COOb5okZg/IudQm5t0LDFemeakUfcQ69JzErQFsMHh3ANaZ2A5/sHTgbHkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713995;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Originating-IP:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info;
-	bh=Uw0GcxDhqkncizwJa4iiE3jvRJ9NxGCKvzba37jttfI=;
-	b=TsNBwE4OPvAejMoT+XzPDsLInT92UFwl4mt/ZzhqOnrjSPwoqbCcrBwL0fmHK0XVfV8l
-	 sQdHNHHRj+mvT8ojig1WRb1ZZ3xCVd6weMq9p45Zrli43udsRldm5xE2X5WjDg5iX3y+S
-	 1O3gJLZsFVe0ETGirJuHVokpM4UQ18bXT9sWM7O7UHnf0oztb/s20T61DbSO4vIGElOLZ
-	 9YYt2vsESbpfAxe5SVqn9bjPnU7B/c14PSJAPhKh5IJ44nzTJk5ilTCvrjAxc8aBNPuKw
-	 dR9+0WqJQ1H87YuKYiOpcY0cspIsdGxEPhV0rD5FVp1JzIDgEPPdvHB/rNa3UYJs1Gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796714814;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-MTK;
+	bh=ij/T2KZ9GcVm+GcRSgXQ8WjbaZP8vCuLxm4a1BQC8+M=;
+	b=cXb6Rqn4uEIxFFxXnyKcuunE+obi2Ze9pG4utNDaxas5Xlmv932apfdghhovzTAbjyuy
+	 bMDE6QGoSpevcqmaP+RSLqFtquxQpyHDqObBNmNoFp9j2p0sZUibF3BDQ4B+5r7d/zYtf
+	 rDrgWYzN3WlvxqgHWmX3cxModYOYI/Qp8H4bgVPgKISwJuAwW/vkskGDrthRh41XigWS8
+	 aVkmNv8mFSY2vOYLwZL54TzHtBIGXefTwSBlJ0CZcuUa/0fwUpTOxVeDFlhRieDikEXWS
+	 TMF0PRR3RqF8VJH8cYq+gMxFkHQeYoNr5uycVD2NVzGAaIuAL0NGqR9+/HUYlUrEw+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=imgtec.com;
-	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b="CJHvlA/F";
-	arc=none smtp.remote-ip=91.207.212.86
-Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=isP8I0FA;
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70A79606A31D;
-	Tue,  8 Dec 2026 07:13:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70A79606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A07606A31D;
+	Tue,  8 Dec 2026 07:26:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8A07606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=CJHvlA/F
-Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
-	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B86CRcE2388559;
-	Tue, 8 Dec 2026 07:12:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=dk201812; bh=Uw0GcxDhqkncizwJa4iiE3j
-	vRJ9NxGCKvzba37jttfI=; b=CJHvlA/Ft3R9IPmgYgzqdks7HuShXe1Z6m3QhzD
-	6xcsKvODxE5JPFgxKTKGO5TxwRRIjftJ++hO54sFp68WZs+kPYxltT/bNCA3fw9f
-	8Dz3JJhatJsYGiN4CR0Wr9dIGez5MfAbxUKeRm8HB5huDbDQYeoPqyddGuDHqMg9
-	uzTttIrw8X4mVapu7yhkEn9VxMoSXchgEswvoP5djhfzvt8c/LFdxwKRpc36HXW/
-	pJ6zAAwPjYCl+dYeQ51PsAMcZ/afhVNX6cZiyesVXziRymjzHVmq0qXFno+3qbQL
-	vXtHq1StNhAWgyBtM2hhVfGthP9PKhhLJKQ1YteR38IPa3A==
-Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ff0dxa-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Tue, 08 Dec 2026 07:12:52 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.128.158) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 07:12:48 +0000
-From: Brajesh Gupta <brajesh.gupta@imgtec.com>
-Subject: [PATCH v2 0/2] drm/imagination: Zero padding field check for GPU
- info in dev_query IOCTL
-Date: Tue, 8 Dec 2026 12:42:19 +0530
-Message-ID: <20261208-dev_query_ioctl_fix-v2-0-7a878323c189@imgtec.com>
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=isP8I0FA
+X-UUID: b8a08f9ef2d811f1b9cf3d4034dccee2-20261208
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=ij/T2KZ9GcVm+GcRSgXQ8WjbaZP8vCuLxm4a1BQC8+M=;
+	b=isP8I0FA6lwNIqQLKRSsppmWa6YWZsCJNsQkSjKcXdX9EL9K0Fabb9SifMvxjegiaH4jlD45u03M/UQnQNEMX/ke9uFyXRSRoKx9bl4KRgIXDeglP5PSN8cKYgOWHcNeFcXLzDIpx9wIZkiLvPd8T53yaBhlVaDthX9glm5Ca+A=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:f89be631-7488-41b2-b433-d875146dc2d5,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:286c5467-4b51-4c95-bb1b-80ac6aad9c96,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|836|865|888|898,TC:-5,Content:
+	0|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: b8a08f9ef2d811f1b9cf3d4034dccee2-20261208
+Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw01.mediatek.com
+	(envelope-from <peter.wang@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 797542704; Tue, 08 Dec 2026 15:26:44 +0800
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 8 Dec 2026 15:26:43 +0800
+Received: from [10.233.130.16] (10.233.130.16) by mtkmbs13n1.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Tue, 8 Dec 2026 15:26:43 +0800
+Message-ID: <e55473ab606d59d1efc0ca537359ce11721bdffc.camel@mediatek.com>
+Subject: Re: [PATCH] scsi: ufs: core: Validate CQE_UCD_BA before completing
+ CQE
+From: Peter Wang <peter.wang@mediatek.com>
+To: Po-Wen Kao <powenkao@google.com>, <linux-scsi@vger.kernel.org>
+CC: Konstantin Vyshetsky <vkon@google.com>, Randall Huang
+	<huangrandall@google.com>, <stable@vger.kernel.org>, Alim Akhtar
+	<alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, Bean Huo
+	<beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, "James E.J.
+ Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
+	<mkp@kernel.org>, vamshi gajjela <vamshigajjela@google.com>, Chanwoo Lee
+	<cw9316.lee@samsung.com>, Kiwoong Kim <kwmad.kim@samsung.com>, "Hyeoncheol
+ Jeong" <hyenc.jeong@samsung.com>, Stanley Chu <stanley.chu@mediatek.com>,
+	"Bao D. Nguyen" <quic_nguyenb@quicinc.com>, Can Guo <quic_cang@quicinc.com>,
+	open list <linux-kernel@vger.kernel.org>
+Date: Tue, 8 Dec 2026 15:26:43 +0800
+In-Reply-To: <20261208034459.2086771-1-powenkao@google.com>
+References: <20261208034459.2086771-1-powenkao@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,88 +93,26 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIANOtF2sC/32Nyw6CMBBFf4V0bQ0tb1f+hyENDCOMEaptaSSEf
- 7fg3s1Nzs19rMyiIbTsEq3MoCdLegogTxGDoZl65NQFZjKWuQjCO/TqPaNZFGlwT3WnD49LqGT
- VZCJPUxaaL4PBPlZv9Y/t3D4Q3D61JwayTpvluPViz/1/8IILXmYJQJyURdoWVxp7h3AGPbJ62
- 7YvueS9nMkAAAA=
-X-Change-ID: 20261202-dev_query_ioctl_fix-08c929a51644
-To: Alessio Belle <alessio.belle@imgtec.com>,
-        Luigi Santivetti
-	<luigi.santivetti@imgtec.com>,
-        Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Frank Binns <frank.binns@imgtec.com>,
-        "Matt
- Coster" <opensource@mtcoster.net>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>,
-        Brajesh Gupta
-	<brajesh.gupta@imgtec.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=847;
- i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
- bh=ig0iqaRTgmTi5p+RFq1lC1ysfvcu8r9NGQyAd8K2x+U=;
- b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrF63uMuCzl7xekjNJ3F4D4xOf564TSxBZGDSSz
- vsaeUdHTUaJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCaxet7gAKCRDQJndZfgLx
- cPt+D/9WhrkeB6L3hCkVuInRkXOqXtfgVt45hxztWqdqfRG6XevM0w4G5kx8Sy4Ln1Iqn+3wAmx
- WIUrUefyDKbJodQ+RSxqYc11IipAAGTFcf/WY6okNh7V/gfYFBRD5HXtKsex1gWGPCH79NOjF/U
- H8IqA0eaXmh/rTGUdBq7JliPgc2a6P3/tJ6lnTNg7nCEsYkNDdSKt6KAvf6exPv+HYXUWtZXuNU
- Mntd7naxwvdmQBT6JMfDLv1Swl1YnmB9jzZj8L2/mctoQ75StFllqzOhDPMevlsKXy9/3FTL+tZ
- EYJktc4tsRe7p1xYq9sG1rprJt5Cu+03zKqGUtFrqR6S9bX3RZjFwWB7fGoi4gMi5xZpYqBR2B0
- xNWdh/fVaug4RnsQ5AmW3YFkQqP/qw/QLlcMlweC+1FNlBBfpT0EIc4LwSH1P1ZyZaM0aiJLpwA
- qi2V6flTtV8fAiRr1e5gbdsTS5/F6IQTxeDLQLL4NYjGa+ItbhQwEIRM+dwfmPgrWPVeazFpaIV
- eKxB5JMxsgfIQ9AgHKpcCtACBNBiIG9L8Cdd2fgiA3JcGY6kJV1TdvI9is1xMlGD2q6FvV75qXR
- rQWkMVYcMhlyqGyfHCoTZjTgYC93U8ZJFFeNMYOkDqhZqMc2fZCx3KrFAdXdVj8V+t1hJW6cyDj
- HPDyhbIL1UqPl6A==
-X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
- fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
-X-Authority-Analysis: v=2.4 cv=dtZOmFg4 c=1 sm=1 tr=0 ts=6b17adf4 cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=x1VBDH5lXswA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
- a=bC-a23v3AAAA:8 a=r_1tXGB3AAAA:8 a=zKCsWUtxrBWCoqWNUSMA:9 a=QEXdDO2ut3YA:10
- a=FO4_E8m0qiDe52t0p3_H:22 a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyNSBTYWx0ZWRfX783aO09i+dgU
- 1kMzGAybj74o1b8UR7PwgysnPhFAH0vttwMqNHjxLQZ2bfztxYd5UCaolY90nfIXGmb2ITMXfpb
- Gx38NRO6BALWmSng2hT+6scy3mpD26Kri1vCT9CJNswz0ZW5uZc+asLeZSugYWgYBxx5FLAVRtC
- 32+kczJ+4jdUsoCWEvvGx/y5uXAGNjofFEbUoJSd7aBIVAlzsi49uCOB104fxJO6AObGmkMJWmW
- CNJg2aA2Fsm9Tb/g6MbvmoXrGqHm6fLSZup9z+7LKVWK0xrhyGHOYxuOScOwbkn7STjnoism/AN
- etzCXTuk44p0FjWQL4wodpURRsPCzbe/VqY8SweqgyWg3hvvBjt2lUs6PvjjdZyEUr9r7MJ0A9H
- zDHbO0Jl+rV0HbyVLUXsq4ugM5chk2kDtz8FKn9Tj5ZO7X7zLFzWm4YpLTJMIMT/zGyHhgiKDsk
- Dg6itv232D0Gn1CjF3A==
-X-Proofpoint-GUID: 7IeArxeeZOEIjVbseS1tpOX4bDFPYBTA
-X-Proofpoint-ORIG-GUID: 7IeArxeeZOEIjVbseS1tpOX4bDFPYBTA
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyNSBTYWx0ZWRfX1Oov/+danYF+
- oLAtklFnQmMWWEAg/JRPQDa4m/BddvPUKFYXZAmPyed/aKgk7gIosf+DMfTFIK5Gp3AcRhXol5c
- +qnTvyL7LjQI7hMLY5O2+UyKVwQ3Et8=
+X-MTK: N
 
-Update GPU info type handling under dev_query IOCTL to enforce
-zero padding field expectation.
+On Tue, 2026-12-08 at 11:44 +0800, Po-Wen Kao wrote:
+> -	if (cqe->command_desc_base_addr)
+> +	if (le64_to_cpu(cqe->command_desc_base_addr) & CQE_UCD_BA)
+> =C2=A0		ufshcd_mcq_compl_cqe(hba, cqe);
+> =C2=A0	else
+> =C2=A0		dev_err(hba->dev, "Abnormal CQ entry!\n");
 
-Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
----
-Changes in v2:
-- Resolved the issue raised by Sashiko related to GPU info input reading.
-- Link to v1: https://patch.msgid.link/20261202-dev_query_ioctl_fix-v1-1-853cc03874b7@imgtec.com
+Hi Brian,
 
----
-Brajesh Gupta (2):
-      drm/imagination: Read complete input struct for runtime info query
-      drm/imagination: Add padding field check for GPU info query
+A malformed CQE (zero UCD base address, non-zero SQID) is now skipped
+but never cleared, unlike a completed CQE which gets its
+command_desc_base_addr zeroed. Is leaving it in the queue acceptable?
 
- drivers/gpu/drm/imagination/pvr_drv.c | 6 ++++++
- drivers/gpu/drm/imagination/pvr_drv.h | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
----
-base-commit: c88084027d0e922dd925b96e5a0d184ba04a8f43
-change-id: 20261202-dev_query_ioctl_fix-08c929a51644
+Also, "Abnormal CQ entry!" now also fires for this case. Could you
+print
+the raw command_desc_base_addr value so the two cases can be told
+apart?
 
-Best regards,
---  
-Brajesh Gupta <brajesh.gupta@imgtec.com>
+Thanks,
+Peter
 
