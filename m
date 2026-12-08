@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759208;
-	b=dxUUtVCfHLIf5fZui9P70VkcmDWE26QWuY15lVprpBYHD3dkStLw4CmH6/XmnXuDiO+P
-	 THwb5UZUTTANb+kqsJ3ItMKFvCz9K3ZEZ4NlUO7/2l0g103po8KM5evEN+gJz3ufeEUEf
-	 ilEA6nkxNcDtb36XWxwJLPZsyNYZZEUe7YWFStzEWDepmyUas8wne2FE/usJZayCF5x2j
-	 DH6LZKXq6exQHhzHcO4p0jlVGK37LVk2D5JwvyzEXW6uwDasaVn7nRuf/ZJaD+AeJgtu7
-	 pzQCcwaqW0GzG2003rHXr9XU23OmZ1ZXpXUGX8CuY4k9gQZ39E2IT1zWF0b83vKaphg==
+	t=1796759231;
+	b=HLmpkYX8+TOthzRT4AFzDX1wgWGb+i7qyY1TzGJgxgRTaMmTp26fIUOkJHRilWlV4GY+
+	 Oj6QQnMuc0T6bdqR+twNM2JykpG5ty8zT/NfJBx3Q+08kw/ANFaqgAgEaWxcHTbDO2O7B
+	 P1Ypoz/2ffm7qW8l6kTErxJRh9K/zsbVPFbZRIqpKwm39QzZBc7IPWQ92Olj2QwSpxRJ8
+	 HtTl18NPhYdjR038edNEqFYKxzn70uIyEpppY/FVUsVyhQWai5BGFBbxEGgh05PTZvw38
+	 5c16hy8aGLp5a0kfxElMe6aImcA12Xsl9Cp/0AisF+AQGSuun5JhBh/MpcmTOJTppVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759231;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=N6wUq8DWG3eu0Sym8p6HXysRHfvE5bQaixFfSBT1Le4=;
-	b=W9SLei6NIAzRhexGXzRaSoQpO/GC0iz/1vSYXHYvIona2Cc98ZoYRFxXyG5VFbI6D3+s
-	 X/3FhOYoHoleSRhjj5BbS4YpIJVXK8gSwdWLlVWLr4HcLyafay4EXdcXT2lOB6EEjBj8i
-	 bp0SRzEgepeSl3XN504vDE9L+IAB4wqtrhigSy+adRqrLje5SiKNeqXHxKqCRJjmrxJVP
-	 76RR3aaO8LbLtbA/fIDYFzCo4rMxWID95dpkSJTVEoP7F6R2Od2WZcRZIP0RW/GTQuFee
-	 s+bLNpLXLlUehQMG5YWg2pFnNnlsMeS/ruexYczWwO2AyIJRqLNI+ORGkIsXsBU8/aQ==
+	bh=k+HX+Mi9LoLhUQxUwnlu6XZhgs3xUqGQ7VDfxwvUUWc=;
+	b=b8hHVQNdQ///zmTUCLL/TCKpHwdJQw3L6jNq8O/aP2hDeqcvrt4Frbcbc1hVP5ArXUYf
+	 jnm7koHYcjl0clOGwqegEemaBcKqNQsuqag0aQXK8ab/xllnfWJ+Oe7KjBy6ttTIK4LXD
+	 U3xT8MxDg7HfeCNrJ76US3+RD5pDHMPaflPBEuP143lSJMJdjDZuiS72vyTSWyu3acefD
+	 tS2yog7ep7ORu56DzniFYtSrCi1QiuUgQSGU96Qqy1XmWkH/ZZSWoWdBUpHm3odpxyuZs
+	 MwMQ8F2NfNrsVa8h4N7p3U70Frzu2bhKoeFXxk+D+xggziWMwDLFDeNqNabaAbWWIDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e7/CeLcS";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JokUZltf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93019606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 19:46:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF547606A336
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 19:47:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7/CeLcS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A43971F0092B;
-	Tue,  8 Dec 2026 19:46:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JokUZltf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF5B01F00A06;
+	Tue,  8 Dec 2026 19:47:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796759208;
-	bh=N6wUq8DWG3eu0Sym8p6HXysRHfvE5bQaixFfSBT1Le4=;
+	s=k20260515; t=1796759231;
+	bh=k+HX+Mi9LoLhUQxUwnlu6XZhgs3xUqGQ7VDfxwvUUWc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e7/CeLcS4dSQ5Znppqx2Bm4zRs83JtYAAKLIAEJdIuk7F1Qv+AXgFax9uvYMTbfm7
-	 kfh4x90WlA7EmQ8tA4xVVE8ZH3TlEiY6Ru/wZhWD9jBvUSNDYJIp63FldXAiB+ORku
-	 otqp1fk5BabTZ/JiAN/eaBTIBn8jj+G/8T4Mwu/n/GAqx4tI1AeO2EATh8KxWgNnVo
-	 3FZUauz8YJhJl3o8rjEbbdp6ZyURcV2tsmp4eTJ/ArsBDkz//zTuLlzZJ+Zr1fNn2w
-	 ArBf7nE4VLCd/a4KYStsjqSxEwzRQhgHkb8tCH5+slipLou+XmBBQ41zCbGQvCMFon
-	 ZeWndSoVIulvg==
+	b=JokUZltf6jn/yGszfRKqJz01XVx3AzTMZHXZoUXxb0xnBHm4qpIOqzkE1gM9Tu3GX
+	 DmnM/qlj1613sZhyDmvjTsvHyN4V+kEYZcDBiQs3w0eXaYO4vvA2iMt2aT5QgFUFPT
+	 T0bOsjRY3EjVVJaDalluxObUmPSUJ+LpotLizpEpvJ8/vvd+zjYiJrXIXiDLGIXxcb
+	 +vIRVRWT0NW0rd7bfwFbfIvnS7epZfZoy9vktFu/s+90zP1vTHd6D+VuR+TmAp3Jmq
+	 mI7rO9qhRQ/mSIP5GBhB2rSqC6jrSCthfIsw8uEuGgU3C7LX3Tc/jdgIB1MBIQO+Yl
+	 cqK5zt5N7Owqg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Chris Mason <mason@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Paul Moore <paul@paul-moore.com>,
+Cc: Vineet Gupta <vineet.gupta@linux.dev>,
+	Borislav Petkov <bp@alien8.de>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Nathan Chancellor <nathan@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] lsm: put the copy up creds when an LSM hook fails
-Date: Tue,  8 Dec 2026 14:46:46 -0500
-Message-ID: <20261208194628.3588460-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] kbuild: move gcc's -Wconstant-logical-operand to W=2
+Date: Tue,  8 Dec 2026 14:47:09 -0500
+Message-ID: <20261208194648.3578694-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120828-veto-playhouse-f002@gregkh>
-References: <2026120828-veto-playhouse-f002@gregkh>
+In-Reply-To: <2026120837-wham-trifocals-a616@gregkh>
+References: <2026120837-wham-trifocals-a616@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,77 +63,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <mason@kernel.org>
+From: Vineet Gupta <vineet.gupta@linux.dev>
 
-[ Upstream commit 1868b4bac64325bf0059bd141d0185c0de5469c7 ]
+[ Upstream commit 4d8996081dd19c177c44a83e74715ddf220e3452 ]
 
-security_inode_copy_up() leaks a struct cred when one LSM allocates new
-creds for an overlayfs copy up and a later LSM then denies the copy up.
-One such pair is SELinux and a BPF LSM program that denies
-inode_copy_up. Enabling both LSMs and loading the program requires
-root. After that, each denied copy up leaks one struct cred, no matter
-which user triggers it.
+GCC 17 adds -Wconstant-logical-operand to -Wall. It warns when an operand
+of && or || folds to a constant other than 0 or 1. Unlike clang's version,
+it also checks constant left operands and operators that come from a
+macro expansion. With CONFIG_WERROR=y, an x86 defconfig build fails in
+prepare0:
 
-The hook calls each enabled LSM in turn. SELinux or Smack allocates the
-creds and returns them through a pointer argument of the hook. A later
-LSM can still return an error, and the hook then returns that error with
-the creds still allocated. Its kernel-doc does not say that the caller
-owns them on error, and the only caller, overlayfs, does not put them.
+  arch/x86/include/asm/cpufeature.h:72:36: error: use of logical '&&' with constant operand '4194304' [-Werror=constant-logical-operand]
 
-Reproduced with SELinux and such a BPF LSM program: 36000 failed opens
-and chmods by an unprivileged user on an overlayfs mount left 36000
-struct cred objects allocated, which kmemleak reported.
+The warning is meant to catch && written for &. Kernel history has no
+such catch. Of the 13 earlier kernel fixes for clang's version, only
+commit dd7fe5d9fd6a ("rtc: max31335: Fix comparison in
+max31335_volatile_reg()") fixed a bug that the warning found. Commit
+394b52462020 ("drm/i915/gem: fix bitwise and logical AND mixup") fixed a
+& written for &&, which the warning cannot see. The other fixes rewrote
+correct code. In GCC's own tree, the warning found two sites since it
+was added, and both were false positives.
 
-Fix this by putting the creds in security_inode_copy_up() when the hook
-fails, so the caller gets either creds that it owns or none.
+Disable the warning for GCC unless W=2 is given. Keep clang's version,
+which skips macros and constant left operands.
 
+Suggested-by: Borislav Petkov <bp@alien8.de>
+Link: https://lore.kernel.org/all/20261104160722.1637541-1-vineet.gupta@linux.dev/
+Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
 Cc: stable@vger.kernel.org
-Fixes: d8ad8b496184 ("security, overlayfs: provide copy up security hook for unioned files")
-Signed-off-by: Chris Mason <mason@kernel.org>
-[amir: put the creds in security_inode_copy_up() instead of in overlayfs]
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
-[ sashal: Retained the explicit 0 default return value required by call_int_hook() in security_inode_copy_up(). ]
+Acked-by: Nick Desaulniers <ndesaulniers@google.com>
+Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+Link: https://patch.msgid.link/20261105175748.3057520-1-vineet.gupta@linux.dev
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+[ sashal: Used cc-disable-warning in a GCC-only else branch of the existing W=2 check because the upstream Kbuild files are absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- security/security.c | 22 +++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+ scripts/Makefile.extrawarn | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/security/security.c b/security/security.c
-index 86c7659fc203b..388d6b802b963 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -1498,9 +1498,29 @@ void security_inode_getsecid(struct inode *inode, u32 *secid)
- 	call_void_hook(inode_getsecid, inode, secid);
- }
+diff --git a/scripts/Makefile.extrawarn b/scripts/Makefile.extrawarn
+index 0971b1222e47d..7d2b6910ac0a5 100644
+--- a/scripts/Makefile.extrawarn
++++ b/scripts/Makefile.extrawarn
+@@ -89,6 +89,10 @@ KBUILD_CFLAGS += $(call cc-option, -Wunused-macros)
  
-+/**
-+ * security_inode_copy_up() - Create new creds for an overlayfs copy-up op
-+ * @src: union dentry of copy-up file
-+ * @new: newly created creds, must point to NULL on entry
-+ *
-+ * A file is about to be copied up from lower layer to upper layer of overlay
-+ * filesystem. Security module can prepare a set of new creds and modify as
-+ * need be and return new creds. Caller will switch to new creds temporarily to
-+ * create new file and release newly allocated creds.
-+ *
-+ * Return: Returns 0 on success or a negative error code on error, in which
-+ *         case @new is left pointing to NULL.
-+ */
- int security_inode_copy_up(struct dentry *src, struct cred **new)
- {
--	return call_int_hook(inode_copy_up, 0, src, new);
-+	int rc = call_int_hook(inode_copy_up, 0, src, new);
+ KBUILD_CPPFLAGS += -DKBUILD_EXTRA_WARN2
+ 
++else ifdef CONFIG_CC_IS_GCC
 +
-+	/* An earlier LSM may have prepared creds before a later one failed */
-+	if (unlikely(rc < 0) && *new) {
-+		put_cred(*new);
-+		*new = NULL;
-+	}
-+	return rc;
- }
- EXPORT_SYMBOL(security_inode_copy_up);
++KBUILD_CFLAGS += $(call cc-disable-warning, constant-logical-operand)
++
+ endif
  
+ #
 -- 
 2.53.0
 
