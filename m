@@ -1,49 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796700947;
-	b=qVnliF1qPcfHsBVaB2x9OCYas4ZIv4AP7vMkNUyB9OobVLbL7MewqwFDQCA1ZphtoOAQ
-	 MoTYG60YmZ3mIRoeDa4nRbGFLYHE6flgDLm1G0lkLfGjjeMFS+bLAgWjd0Ryw3y+j5HzN
-	 MTI0ew+fE1zRCOfLjMDsX1rQ6w0Q2INqwshVK/8k3U2j4mEONIxllJwtPYlWxqAPH5SUz
-	 lJxU0RYvnJ8cSu0WJs2m91cZzV5EGIm0FBeVvxrrbGT6UYMgZo/X5qqfFyaLWIOcNXmwy
-	 5S1WTshuWAvz6G8khV6dUZy5zm/kpNO/IZWMCtmOSMflL3RQvh0AVEBY19UatsWItug==
+	t=1796700982;
+	b=xsyt+EF1O6DwlsVz+qpOyOfam+X0PJrucaaLn3lYp5viMF2O9v++eFZil4XdE/hb+V6u
+	 W9xAaOraV4ohG+p3zZZBzwDOHd+CqK7TjvP86f4OHqxbk6L3x0HN5Lr4TcV2hpWVtFkJX
+	 tayGTrV34IWgnksf6AvC8PDZxlhdiUObLYhZngsbCgNGr1mm2fNo+p4SrFLD1C0GKb1lI
+	 HhppFrwMl4/8BGImHGI5qAUOoNSyxegFwDJXm++5zFf8NtZplbBtXzihoNLyninc3bQea
+	 VKIrB7dVhslAzSADzeqT4j/ezMlVsRGqLXyCIl5S/EuxUieXlDW+MWusXFwKc1J230w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700947;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Pe021QohI+hrenM7n5s9KGP1iWdgCoVEDrjPIKVseAE=;
-	b=dqV7eduWmtDvxNlJ4VEeNL5jeHGAJwsUuz5vj/baM8s7GwaZrHG9ga/PMU0szQPvZBsJ
-	 Ic9N71/cWfEL/jp+RgNv/+jUlXGiPtxKq40bwUb/V1ZAW6ojP0Io4+ZwCMUn0hSeuX01b
-	 qqe6uSJbXViH+1eRYGSF4jeIE9D1T+2RbMdac6Lu6hRIXuphcWQ7hwp8KvV1wDgtiwaOB
-	 JJyy3cYiDn78IvImVrqo8OoA+60SN9YSCZBUQtmbp9XV0/pu/YIQ3e99uQNEWKTJZGTVS
-	 CBdCaBq+OQMolCYRvwqvBGnyoUg5TNBAZJ8mVA+bbGJvIRyZ0Z2Zt9YqBBWgeNjy31g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796700982;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4XejPzgc1OM5+ETmIhhrvxG8MbwTccYvTRDtF8rduTQ=;
+	b=T8flYKkPf3uXN4Hga5XaT63yzNelAvRwyGIXN2RCa230UI4+l3VMabjqNBM34W9cTpsr
+	 jC16Lv0PJ0/NGS1Et5sUi1B1GI1gWlEgk51vleSAZSSkf1heZGRYOBCFzXDYUtILfTtll
+	 1ihB4K0wUQZaaHxplYpQ8LAI6a564w3UQZuhI1KV5vCpxc4N5K+cLPPO9yKA3GN9rFdhi
+	 KmhsLYpnuPFMnuhgM5xf+vYxBIOUT/4YUwKQ8jKk25v3BOIhD1l1v6FNfy3t2MlHuFvlT
+	 znPT+1Y7C32abdjruOTXj/Syw0JXVncfTNfVvIXH+bcMW4SYp62iu0lvsC1wHLq6FJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xGNRII15;
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aMJ651pU;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1115606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 03:35:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1115606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 734A4606A689
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 03:36:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 734A4606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xGNRII15
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796700938; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=Pe021QohI+hrenM7n5s9KGP1iWdgCoVEDrjPIKVseAE=;
-	b=xGNRII15g7RuqHUC96kJTkkxGiJWlm70NhPnIq/DGiqUoInNbCaBCsqRONgK8VaKaXMoNHRTLi5KR9D8pOdBjGfJuU7rM4T8uF6mEip02XIkjmZCxc3UVIcjCJ5k9z5lCX48iFQPzOmnK2iJuWxRxGPqsmfExB7iu8rUKch0Vhs=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R631e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=13;SR=0;TI=SMTPD_---0XGejJso_1796700936;
-Received: from 30.74.144.138(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGejJso_1796700936 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 11:35:37 +0800
-Message-ID: <f28b1f73-c0ed-4f13-a4df-af705ac3535d@linux.alibaba.com>
-Date: Tue, 8 Dec 2026 11:35:36 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aMJ651pU
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-389ac2a1c91so237629eec.0
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 19:36:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796700981; x=1797305781; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4XejPzgc1OM5+ETmIhhrvxG8MbwTccYvTRDtF8rduTQ=;
+        b=aMJ651pUEY+b/6Hgm3VdcfDYQs0bdHgoboVULJDdBoSbQtHGnd7EM2kjVOrx6Tm+yN
+         XzCbneR48kYOgrv4YYK+VOnfmUcE9kl7AKiaEvmsbPhoFJPcZv/sMePucinaDm0Nu26C
+         J/MSqqVFvpYwPJKo7PSZGZIpZr1jGqGOMMKS62ptpVfntlacld8E47aXVyTlPvBO9EG7
+         m2pSIW9f5nYGD9RTDMTWU8M7a06qmBMZ0FObpkb6GKSaO0B41Ks0+BLDn/EC8LAOgtaT
+         Co1MaS+FKw33I0FSnJEPdxuML+y0r3xf6noSYO2gUDrYxhddBRcTcyJjPio55Mbh37k1
+         Vy1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796700981; x=1797305781;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4XejPzgc1OM5+ETmIhhrvxG8MbwTccYvTRDtF8rduTQ=;
+        b=AUWPevUPKrmkjlDR9H03qmZC/2HTHGrss3oQN/H5+QK/kMPideyQMi6QocPAnxrhWc
+         rEfhXf7xQ6xDRUSBOLLecFc/NmeCbccCGmYdMvs+/gsoEiCZwFDrWFYPTBnrJe7t5H+k
+         5i4wivHQPjnizJZl/I2ZOwrdTlwfPGc92JLEwQ1XCk4ZLbL/WJzLbORl6klYDNBL1jsS
+         rAYTQPEa89C6s4fyvmZmf3lxXm6douE0cRymJM06hGqPjz6Ig2QIZNd4wMbqYURnf44V
+         1i8gwjI88sLRS4+ztZqFt6I3Edb2eqsDS/strCxaPygD/sAIr9xal1zwxrjPL0QfInEJ
+         VySg==
+X-Forwarded-Encrypted: i=1; AL+hErGl8vvHzbY71BS+EN4VH4XdJ6IuWD/xwgkeKFvsqQjq5cFsDy4SYgG8XG1Onqv28ySTFh6gIDE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+KB+jDX8Lv5s4lt+Hc6fzSFnIVcl0lDDVossjQxoL5U5ofeNXC
+	i1VX9DMZ7p3nvTq2Ti12ZpuCCU8HWwykdTrQdI8LqIIyymhiJUOVQFZJypdILcXU
+X-Gm-Gg: AZFdTZeEEzMrtq2leVkU9/Hh5sv4CIlh/9l6PhGTXVtS0x+7SS7J5mNklPYV5tdMMSd
+	o2FpScbFlJOyo4RJeFMZhKmgPA/Y/KluJ9qvk5likzTEuHyw9njcGzzSDl0h1d5xLktqZ03mzRb
+	vLIB2nQBr1wT8iVaih3ag0JNK2Ye9rRROi1LtyyLz1CQmIn/035k0z3r3VGm8nuVL2BienG5yT2
+	mip7RefBn8Fo9W8swIHx2JIzqlES7d0tsrNJG1hdDxbEbNLP566o3r9V5Wag2yGr+CN2uaQ1AIX
+	uEa/1LZjIxCkOrIUNweuR+zSXHZz9KWAHk72UmSXEoA3w1JTs0TsULG61kAwQuLVhzEk0Ww9YU8
+	q1w5Kz0zA6KFqvH51e7A2YqRK2mbeMxVsys8IOnI3ElQKwZTjdNu6t9P8wpDG8lWHyzqqLbUDs6
+	vMg/wyORs+FbITPztufGYCZ7RwHHBcYd5LIcTvb/zh3nrS+hp1lVHG6DAn5mvf7vYdo/XO1G0wv
+	qpuRFIvJ40isc/OLUdHzUuJ32y0hs6UpjRcH9fs8Rf0qVoRGjzfkkE8xZCHAr3AWg8vyR9lAAhj
+	9qH8UwPawAp2TKlxIuO8ofbXV0y2wL949ebD5cm1XLIaospn9Fautk+byWwu65kNriso4YxkXMh
+	Am3A73ic3/Ho4oCYl4ie/m5yyGV4Ar/VrpCmiR/xVOZ/SGE5GUjckZtmgVixOFhISjRlFmXy9Ne
+	GI8t/cVukB6tvkCus7S1o=
+X-Received: by 2002:a05:701b:220f:b0:1b5:330f:6232 with SMTP id a92af1059eb24-1b5d7104ae6mr11494617c88.12.1796700981391;
+        Mon, 07 Dec 2026 19:36:21 -0800 (PST)
+Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646ce0fsm37345803c88.12.2026.12.07.19.36.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 19:36:21 -0800 (PST)
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+To: Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Wim Van Sebroeck <wim@iguana.be>,
+	Guenter Roeck <linux@roeck-us.net>,
+	linux-watchdog@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	stable@vger.kernel.org,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jonathan Corbet <corbet@lwn.net>
+Subject: [PATCH] watchdog: it87_wdt: remove documentation references to removed module parameters
+Date: Mon,  7 Dec 2026 19:36:11 -0800
+Message-ID: <20261208033612.54289-1-enelsonmoore@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,153 +103,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/mincore: use correct swap entry for large swapped out
- shmem folios
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Hugh Dickins
- <hughd@google.com>, David Hildenbrand <david@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>,
- Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, Hang Zhengyang <hang.zhengyang1010@gmail.com>,
- stable@vger.kernel.org
-References: <20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Documentation/watchdog/watchdog-parameters.rst documents the parameters
+nogameport, nocir, and exclusive for the it87_wdt driver, which were
+removed in commit 1d7b80394c48 ("watchdog: it87: Convert to use
+watchdog core infrastructure") and commit 893dc8b5c978 ("watchdog:
+it87: Drop support for resetting watchdog though CIR and Game port").
+Remove these parameters from the documentation.
 
+Fixes: 1d7b80394c48 ("watchdog: it87: Convert to use watchdog core infrastructure")
+Fixes: 893dc8b5c978 ("watchdog: it87: Drop support for resetting watchdog though CIR and Game port")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+---
+ Documentation/watchdog/watchdog-parameters.rst | 7 -------
+ 1 file changed, 7 deletions(-)
 
-On 12/8/26 4:16 AM, Lorenzo Stoakes (ARM) wrote:
-> A swapped out large shmem folio is stored in the page cache as a single
-> multi-index entry, which however contains the swap entry of its first page
-> only.
-> 
-> mincore_page() as a result incorrectly looks up this entry for every page
-> in the folio's range and checks the swap cache for the first entry only,
-> thus misreporting residency.
-> 
-> This is an issue as the swap cache may contain only some of the folio's
-> pages if it is partially swapped in.
-> 
-> For instance, madvise(..., MADV_WILLNEED) could read in only the first page
-> of a folio, after which mincore() reports the entire range as resident.
-> 
-> Fix this by introducing shmem_swap_entry() and using it in mincore_page().
-> 
-> This function looks up the entry and its order under the i_pages lock and
-> offsets the swap entry to that of the page at the specified index.
-> 
-> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
-> Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-> Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> ---
+diff --git a/Documentation/watchdog/watchdog-parameters.rst b/Documentation/watchdog/watchdog-parameters.rst
+index 348229ffcb43..140cae872cf2 100644
+--- a/Documentation/watchdog/watchdog-parameters.rst
++++ b/Documentation/watchdog/watchdog-parameters.rst
+@@ -267,13 +267,6 @@ it8712f_wdt:
+ -------------------------------------------------
+ 
+ it87_wdt:
+-    nogameport:
+-	Forbid the activation of game port, default=0
+-    nocir:
+-	Forbid the use of CIR (workaround for some buggy setups); set to 1 if
+-system resets despite watchdog daemon running, default=0
+-    exclusive:
+-	Watchdog exclusive device open, default=1
+     timeout:
+ 	Watchdog timeout in seconds, default=60
+     testmode:
+-- 
+2.43.0
 
-Thanks for taking over this fix. I also think the shmem-related logic 
-should be moved into the shmem.c file.
-
->   include/linux/shmem_fs.h |  1 +
->   mm/mincore.c             |  5 ++++-
->   mm/shmem.c               | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
->   3 files changed, 53 insertions(+), 1 deletion(-)
-> 
-> diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
-> index f89b4b151133..fecdc466a614 100644
-> --- a/include/linux/shmem_fs.h
-> +++ b/include/linux/shmem_fs.h
-> @@ -171,6 +171,7 @@ static inline void shmem_uncharge(struct inode *inode, long pages)
->   #endif
->   extern unsigned long shmem_partial_swap_usage(struct address_space *mapping,
->   						pgoff_t start, pgoff_t end);
-> +softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index);
->   
->   /* Flag allocation requirements to shmem_get_folio */
->   enum sgp_type {
-> diff --git a/mm/mincore.c b/mm/mincore.c
-> index 0fe50f8a7e62..1e4e8ab3bc57 100644
-> --- a/mm/mincore.c
-> +++ b/mm/mincore.c
-> @@ -107,9 +107,12 @@ static unsigned char mincore_page(struct address_space *mapping, pgoff_t index)
->   		return 0;
->   
->   	if (xa_is_value(folio)) {
-> +		softleaf_t entry;
-> +
->   		if (!shmem_mapping(mapping))
->   			return 0;
-> -		return mincore_swap(radix_to_swp_entry(folio), true);
-> +		entry = shmem_swap_entry(mapping, index);
-> +		return mincore_swap(entry, true);
->   	}
->   	present = folio_test_uptodate(folio);
->   	folio_put(folio);
-> diff --git a/mm/shmem.c b/mm/shmem.c
-> index a5713109c843..cf2ac194df49 100644
-> --- a/mm/shmem.c
-> +++ b/mm/shmem.c
-> @@ -1238,6 +1238,54 @@ static bool shmem_free_swap(struct address_space *mapping,
->   	return nr_pages;
->   }
->   
-> +/* Get raw softleaf entry at specified index, and the order of the entry. */
-> +static softleaf_t __shmem_softleaf_entry(struct address_space *mapping,
-> +		pgoff_t index, int *order)
-> +{
-> +	softleaf_t softleaf = softleaf_mk_none();
-> +	XA_STATE(xas, &mapping->i_pages, index);
-> +	void *entry;
-> +
-> +	*order = 0;
-> +
-> +	xas_lock_irq(&xas);
-> +	entry = xas_load(&xas);
-> +	if (xa_is_value(entry)) {
-> +		softleaf = radix_to_swp_entry(entry);
-> +		*order = xas_get_order(&xas);
-> +	}
-> +	xas_unlock_irq(&xas);
-> +
-> +	return softleaf;
-> +}
-
-shmem already has a similar function: shmem_confirm_swap(). Could we 
-reuse it?
-
-> +/**
-> + * shmem_swap_entry() - Look up the softleaf entry backing a page of a
-> + * swapped out shmem mapping.
-> + * @mapping: The shmem mapping.
-> + * @index: The page offset within @mapping.
-> + *
-> + * Large swapped-out folios comprise single entries in the mapping spanning the
-> + * folio's range, so account for this by offsetting into the entry as necessary.
-> + *
-> + * Return: The swap entry of the page at @index, a swapin-error marker if one is
-> + * present there, or an empty entry if it is not swapped out.
-> + */
-> +softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index)
-> +{
-> +	int order;
-> +	const softleaf_t entry = __shmem_softleaf_entry(mapping, index, &order);
-> +	const unsigned long nr_pages = 1UL << order;
-> +	pgoff_t offset;
-> +
-> +	if (!softleaf_is_swap(entry))
-> +		return entry;
-> +
-> +	/* The entry is that of the first page in the range, so offset it. */
-> +	offset = swp_offset(entry) + index - ALIGN_DOWN(index, nr_pages);
-> +	return swp_entry(swp_type(entry), offset);
-
-Logic is correct. But shmem_swapin_folio() has similar logic. Seems we 
-can factor out a small helper.
-
-/* index may point to the middle of a large entry, get the sub entry */
-if (order) {
-	offset = index - round_down(index, 1 << order);
-	swap = swp_entry(swp_type(swap), swp_offset(swap) + offset);
-}
