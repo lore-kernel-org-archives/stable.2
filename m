@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749306;
-	b=g/GPhPCyLz5V0SKYM6GZw52Kua9y5bZHAfG3V2aITSmltruKbcsudxq6Ptj6W54IwL+2
-	 ErUi4w8r3x8cpUKTlCDl0zPA0BPRl+zLc6q3QlfgarlQTrCyAyr5et/nZ8XW8wtN+7K2s
-	 fKV/nXMSl0TIAkaVKgjtgmMyYsRc66MaU6EftrC9HmVkrwZ/eLr6/iLvVGk85D9sSu9B/
-	 HNvC8kXnv3Vs/2m0YxnKNRfrM04px49msa34M6eVqAx3Mggb/NdUo+iQbvqSXNXyieibE
-	 CHxRy0JlkugwkNI1m5sGZgLZAb2eIvfyhu1adJc0o3FJ846L2/xzPP9xr5o640toXKw==
+	t=1796749307;
+	b=GgN78jdr3pz0ykUOLd5oyGmAlKjO/h2a3UcAAh/xILak60rGpDOhrp90hk6Ea3fHi+Hm
+	 roQpgWXf0lJbjah1NAMLkaym8nXsJa0IyFQQgcmdqQo9yY3x4beR8rGNEvDzPRjLkCWav
+	 lm5mvtdjaG4+6jAzq5u6Yx7gT/bQMC+G6gAZmChOyGt5KAAvQx5HRUQ7h4JBI5lZIHtZ5
+	 9HBRA9EC/XNraQoerMPRgVua5YLfMxyLP0tUbBxu/+xP1L3iPnkihh7jOS1PQMynsfnON
+	 OgfJDFN69IZHKiQLycycI9uPxgelxhGeS1yrlg5JrAUdlSl3sXi4WJRJKKKxF/jioFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749307;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WwqJbRhvTlwl1cmjCs4Pjp5ukZC1FRwOAGP0Nim8S/w=;
-	b=iIE6vC6+JupU0y2/QraEKGjgwjDMvKiKN1ov6KcbKgdYLuOUF6qBCSAY1EswZuOTFp4/
-	 ajKYM7V2B0uLN7Ifg8FjVF4t7Y0FfQYYoNEZH4Io5IywbksIXvuSMptu9QO7rBUL8UezC
-	 hmqgtMEV2PlhbMeV/UIg+v0VOdJ56XygdlHw0xuQfr0x65LnTFxkIwyibfAOrQKVSr5QN
-	 tU636YsAIs5RTbkaJrMOQ03hUplcKZsRCMy1+r9ou2Tx/KIk/ApbcjmmM4yv5S4S4MO0j
-	 cPHfINb/zDu+oMLQxNU97wbsrueUX364KeXu8/fGDeno2nz7DPkMtT9sBeUdC2BI2QQ==
+	bh=ju/hY1csamKtgoaapyoG2yNORvpvQVE+ZLSuchXpfNo=;
+	b=w7H8xS8v3remz999038DcKtOtWIMDC2rlxRSeVSRrlrVtDCynt0lokgKSWNqP/2TaN0V
+	 CUKm7bf7+0qbB1iCMG/U2COrsiU+VpoQ2ZRyppzJUsYVPSYMmOmj2+WDS+2IzNMMcCgSz
+	 /8U3IwuLK2qC8DPJutpFyCoxftv9Lo5eLV4xmwZh6uLvZ8+cSAYoxgJlUc4XqghAF7W1p
+	 jVUYFRNqus6RK2nx+LjPiYVnyF6tmHKMel287fc21z4Fvtw3jJm/yOEzC/RpIRm8ww0uK
+	 XBfbzOy4l27VnoXVS/rmkIApxGkF92m42uWHY/pg7lwr1YXdWAtAxlZAgKKcrzEbv6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y895ia5G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpyl+JDp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17720606A336
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:01:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC7A606A32F;
+	Tue,  8 Dec 2026 17:01:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y895ia5G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BCE31F00A10;
-	Tue,  8 Dec 2026 17:01:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpyl+JDp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38D591F00A15;
+	Tue,  8 Dec 2026 17:01:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749305;
-	bh=WwqJbRhvTlwl1cmjCs4Pjp5ukZC1FRwOAGP0Nim8S/w=;
+	s=k20260515; t=1796749307;
+	bh=ju/hY1csamKtgoaapyoG2yNORvpvQVE+ZLSuchXpfNo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y895ia5Glsbx9vSiZTwvDyyC8H8/Cx9CjebXms9+CDZDzHz1HMYr43h0uo7+AoUkf
-	 bVsuiz5j5+ziKt+BUe/dGQvBlhxzy/7rPyi77KyhBu0MsqfA7dzU+yTRhbpp/oIxo4
-	 P4r+2oyclZCpzQ4Q9SAfBMWkpuBfglzH94KHmO12Euz5RGHQHaIvKT2ryDWiFiUEqB
-	 5xoIJ6XUKHSSUxcetIcg2pn3ue51uzzmfHtOQCHxtu5PmnEbGCg8OSy0o6RgFWPEWs
-	 42gj+gl4WlRbU3Jtvf5DthpMPRBUN4Lt5uJxtRiQcG7BYR9kxM+6O1ZPGR8qcn0vTR
-	 76SMFy1DH3zvA==
+	b=bpyl+JDp416YFLbLbUxO5RWuvBo4RMbXFvgBQb+8GIUM/40TREKIkZ0YIa36qZGT1
+	 HpcHc5k0yB4/2txDya4Xzwb7jjgVHHHjRS7DECqehb3qcXqzx8wVXpaLMWp4L3wobw
+	 VaSLYuJ+wEoMBjgRCokOBMEr6agbSi/Ig3jDnkZCffTu2NEeaCheB0p3pPIu83RAjr
+	 XsL549WSUaVshxT9eUmiE9Pk23hrB4hGOQ9LUE8206rqJ1SE6EYgKGkzXh5x0iqM8D
+	 xF3NkyZhZ19WZAhC9j2VjxPFZPJ6ewPqE7YI0usYAFTDRLtk/vZhSrEUTnVuWSMUKk
+	 EgWmjJCFuV2gg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Shung-Hsi Yu <shung-hsi.yu@suse.com>,
-	Mahe Tardy <mahe.tardy@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>
-Subject: Re: [PATCH stable 6.12] selftests/bpf: add cgroup skb direct packet access test
-Date: Tue,  8 Dec 2026 12:01:17 -0500
-Message-ID: <2026-12-08-1-daily-reply-0014@kernel.org>
+	abelvesa@kernel.org,
+	peng.fan@nxp.com,
+	shengjiu.wang@nxp.com,
+	mturquette@baylibre.com,
+	sboyd@kernel.org,
+	linux-clk@vger.kernel.org,
+	imx@lists.linux.dev,
+	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Subject: Re: [PATCH 6.12.y 6.18.y] clk: imx: audiomix: Prevent a double free on reset device add failure
+Date: Tue,  8 Dec 2026 12:01:18 -0500
+Message-ID: <2026-12-08-1-daily-reply-0015@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208062148.63971-1-shung-hsi.yu@suse.com>
-References: <20261208062148.63971-1-shung-hsi.yu@suse.com>
+In-Reply-To: <20261208084118.2613916-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261208084118.2613916-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,9 +67,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Commmit 9aef3aaa7059c4dd0cc875107e05bb3198a7fc33 upstream.
+> [ Upstream commit 9d97a2fe48ae77976baff441edd5b30ea4e179c0 ]
 
-Queued for 6.12, with the "Commmit" typo in that line fixed, thanks.
+This is a one-line stable-only fix, but 9d97a2fe48ae ("clk: imx:
+imx8mp-audiomix: use devm_auxiliary_device_create() to simple code") is a
+different and larger change that only removes the bug in passing, so with this
+tag 6.18 and 6.12 would read as having a commit they don't have.
+
+Could you resend it as a stable-only fix without that tag, saying why
+the upstream commit isn't backported, and get a maintainer ack?
 
 -- 
 Thanks,
