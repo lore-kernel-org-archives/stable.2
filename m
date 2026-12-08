@@ -1,64 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743982;
-	b=dHZRi2deA38rttcmsy8rmSQgzCAakIpOfFDJDnCldK+q9asmk0SV1bg1xzRpdHQMBrQG
-	 Fysh2kB518c7znE/UD2abcTV+xoTsYw6fFejp8GtYd8fyeI/XdoIeb4twj/iKI9pftXJx
-	 oKYiAaKEAF4eeqRLQfD62G2adgSsxS9PwRN+v8y6MGgpkpFUszIcm72MFmadBdnSglZcA
-	 9rwqe3wemFYMn19OmFN4+x0Vbq9yrB6VpUcfElE/CNCUjkR8xd3HAV062EvgYlmKJtrs8
-	 ipsvPuIVoJLPZNjyS53T8sV7uINjOm4lsGaQxj28k8/4/3cbOcNBRCsPR5zdTPT9RNw==
+	t=1796743989;
+	b=d3onWMV9d9dmLTXUwdcGDyGbVMig7XUJQ3MEH4lJSNr1IM6LUZJ8JmYdDblWj1SBRM6X
+	 zz64paEZpg8Fce8ZM/VV6jBW0W7uPq0yD7Ir7rKcT6IQ2aBMaulVFc0RtAO87iw9yVd0j
+	 RmUOlip9N892K6V5ndlT5dAe6WHbsMSjXfRYsyvvgnv8V0z4ku6aPHL+bmDISJzXCqJoB
+	 vVQFn90qJdHV+blDJAR5lTHzq71OWq6oTCzuJgHbUoEgmd2uo766GLQriZ8FVdA2Dsy25
+	 zorvquilOQtdN54ixIM0r1C3NxXnPsWydj8nEBNX35q61NOJcmsm4dsfqlQLgslK6hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743989;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=P1AT7oz2yaix14bADBzVQ/zwkzIqxbNaccl4m4hCwOw=;
-	b=gtL2ByECGANshEM28F83U6bAaKrcSXXXrmEl4TF9qPaKlbz1lP/kTBVyDLvJJnczaWD+
-	 xMSONzUMxWzjLb87YuZw4jbiBL2qAxr7tH/CYFWfwgdOndmeUvM3RGly3Y1l4Vt0cm75v
-	 tbKgC7SLVPxTqYAjejmZKJnXF2MSlS30AE7l4gGw3BXWQqoDo/YSg9GqPBTVMmxXeUu0y
-	 hkV/J1HgTBBrpOQgprIXftxpTXLz242C3jsh209PjAdCsiRqLkMRTSZZbIDcdoA64xRGJ
-	 0oq3v6bJp20/jqOBibE9MdqvfsLc03tUI5p9JAe2nlyD0Qu8REJWu0vdv6iJK2cZZbw==
+	bh=7EiUVqTiyd0T47ElFal3AreKqQAE+JhVmyARd75QIbg=;
+	b=z7JxRlWxg4RNz6LrbduVb39KNZRMLLtPb5QbWZXO1J8ZGxufOIviJQ/KEzx1607qw9Wp
+	 nVQ4kh4QRayFHdCRMBWdVF+nTgsfwJIOQupQWfx0Dh6Vg1I93R5nwLV7BXSiycGC46VnM
+	 RVJA/eSbTeLM6UG91ja5yYGu82bxYZOGMKSRlxHn7OHFkCD7ted/R4qBhEaZtVr4T8uJ1
+	 HhEgbbXT30jy7S3+8GXha1pUjALbozHSIMO2ONeCbYzCmFhlvwoarzbcNGfHxIV6+XSY4
+	 BUJ/kDUEedsSwDuTlNn0FIY3Mj+ngxvNChmF516Va5afkx7+1qhGJkFt0fS1N1CJkQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3fe3X3L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTOLJWhx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7877E606A330;
-	Tue,  8 Dec 2026 15:33:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA39E606A32D;
+	Tue,  8 Dec 2026 15:33:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3fe3X3L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF2D91F0092B;
-	Tue,  8 Dec 2026 15:32:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTOLJWhx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E18D81F00936;
+	Tue,  8 Dec 2026 15:33:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743982;
-	bh=P1AT7oz2yaix14bADBzVQ/zwkzIqxbNaccl4m4hCwOw=;
+	s=k20260515; t=1796743989;
+	bh=7EiUVqTiyd0T47ElFal3AreKqQAE+JhVmyARd75QIbg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I3fe3X3LMOqY+DuHzP7Wj6nOpw+Y0LCChqaJdc9c5S1iTs349Sog1CFAJ30P6C0pY
-	 BetXQStySNsNywqR4CJgdZRKJdXWgJHcCTBj+Wo330lVkaJMs1Bup8/k9dxxAdmoNW
-	 oiNzx8098aJRSPReMe1qzpJrQL4EXDmfcBEPLo9hEKbgRT9N27SZo5VuW0Qy4oOk04
-	 tEdxrmGa3F5D/tdqg48k2bdRD65eC3fSNvsnpxIoRm71/axXf5Jlld+WAGq+g/C/b3
-	 P/FJbEBZ8mWujIS69wivy2c9kfjDEMJ9jZ5Oll1SvYr7uDRDu/VDouKnG7E87qb5Ay
-	 Y7VuvHYruaRbw==
+	b=TTOLJWhxcLHdihQ7S9dZCB0BOMEevVMTYSim0pEp28kiB8560PLzdzDEtwND/5gvY
+	 AbV+NpvFnOsCqGfBmL4rGVPXttkhKvLs2mtwQ10hC5YOwgOpe87wHXTfFIrhUYNQIh
+	 is54ryzKvvW2GzdrJ7WUE57krOUXTMvuQIZgRFmvmynRiyU4/FMFN1Tq18+FUlwjys
+	 idC3uY0+QETAnIU42KSZAgSbM3MTze9uGbD6GZHFb+XyaixOPrVlosaTlGyAg/LMER
+	 uXhrpOmcmCNwjZoUT8vW2mXupLHC1ZuogVT7W3/6Q6l9ukmb9HAQLR32lKaaQu4kw+
+	 NYl2h82cRxUuQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Jacky Bai <ping.bai@nxp.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	NXP S32 Linux Team <s32@nxp.com>,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
 	Linus Walleij <linusw@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Shawn Guo <shawn.guo@linaro.org>,
-	linux-gpio@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 06/11] pinctrl: imx: Serialise MMIO register updates with a spinlock
-Date: Tue,  8 Dec 2026 15:30:20 +0000
-Message-ID: <20261208153145.1241156-7-lee@kernel.org>
+Subject: [PATCH v2 07/11] pinctrl: nuvoton: ma35: Avoid double free of shared pin configs
+Date: Tue,  8 Dec 2026 15:30:21 +0000
+Message-ID: <20261208153145.1241156-8-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261208153145.1241156-1-lee@kernel.org>
 References: <20261208153145.1241156-1-lee@kernel.org>
@@ -73,195 +65,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The pinctrl core does not serialise .set_mux() and .pin_config_set()
-callbacks against one another or against concurrent .set_mux() calls.
-On i.MX platforms that share mux and configuration registers via
-SHARE_MUX_CONF_REG or share general-purpose select-input registers,
-concurrent read-modify-write sequences in imx_pmx_set_one_pin_mmio(),
-imx_pinconf_set_mmio(), and the GPIO direction callbacks can race and
-overwrite each other's updates.
+ma35_pinctrl_parse_groups() allocates a single configs array via
+pinconf_generic_parse_dt_config() and assigns the same pointer to every
+pin in the group.  ma35_pinctrl_dt_node_to_map_func() then copies that
+shared pointer into every PIN_MAP_TYPE_CONFIGS_PIN map entry.  Because
+ma35_pctrl_ops uses pinconf_generic_dt_free_map(), tearing down the
+pinctrl mapping frees the same configs pointer once per pin, causing an
+immediate double free and leaving dangling pointers in the group data
+for subsequent mappings.  The configs array is also leaked on error
+paths in ma35_pinctrl_parse_groups().
 
-Add a raw_spinlock_t to struct imx_pinctrl and hold it across MMIO
-read-modify-write register updates.
+Manage the lifetime of the shared configs array with a devm action
+registered right after pinconf_generic_parse_dt_config(), and use a
+dedicated dt_free_map callback that frees only the map array.
 
-Fixes: 94176faf279b ("pinctrl: imx: work around select input quirk")
-Closes: https://sashiko.dev/#/bug/linux-ccaf34b8-b920-49e6-a8b2-363ee2e9785b
+Fixes: f805e356313b ("pinctrl: nuvoton: Add ma35d1 pinctrl and GPIO driver")
+Closes: https://sashiko.dev/#/bug/linux-ec1cf664-4937-4cb3-831c-e2c7838a1aae
 Cc: stable@vger.kernel.org
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Collect Reviewed-by tag from Frank Li
+ - Rebase onto next-20261207 (no functional change)
 
- drivers/pinctrl/freescale/pinctrl-imx.c     | 10 ++++++++++
- drivers/pinctrl/freescale/pinctrl-imx.h     |  2 ++
- drivers/pinctrl/freescale/pinctrl-imx7ulp.c |  3 +++
- drivers/pinctrl/freescale/pinctrl-imx8ulp.c |  3 +++
- drivers/pinctrl/freescale/pinctrl-vf610.c   |  3 +++
- 5 files changed, 21 insertions(+)
+ drivers/pinctrl/nuvoton/pinctrl-ma35.c | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pinctrl/freescale/pinctrl-imx.c b/drivers/pinctrl/freescale/pinctrl-imx.c
-index 1f127b1b91d3..c5a9409a7f1b 100644
---- a/drivers/pinctrl/freescale/pinctrl-imx.c
-+++ b/drivers/pinctrl/freescale/pinctrl-imx.c
-@@ -168,6 +168,7 @@ static int imx_pmx_set_one_pin_mmio(struct imx_pinctrl *ipctl,
- 	const struct imx_pinctrl_soc_info *info = ipctl->info;
- 	struct imx_pin_mmio *pin_mmio = &pin->conf.mmio;
- 	const struct imx_pin_reg *pin_reg;
-+	unsigned long flags;
- 	unsigned int pin_id;
+diff --git a/drivers/pinctrl/nuvoton/pinctrl-ma35.c b/drivers/pinctrl/nuvoton/pinctrl-ma35.c
+index c20350bc1cdb..b9b34b8b84c6 100644
+--- a/drivers/pinctrl/nuvoton/pinctrl-ma35.c
++++ b/drivers/pinctrl/nuvoton/pinctrl-ma35.c
+@@ -17,6 +17,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+ #include <linux/regmap.h>
++#include <linux/slab.h>
  
- 	pin_id = pin->pin;
-@@ -182,10 +183,12 @@ static int imx_pmx_set_one_pin_mmio(struct imx_pinctrl *ipctl,
- 	if (info->flags & SHARE_MUX_CONF_REG) {
- 		u32 reg;
+ #include <linux/pinctrl/pinconf.h>
+ #include <linux/pinctrl/pinctrl.h>
+@@ -236,12 +237,18 @@ static int ma35_pinctrl_dt_node_to_map_func(struct pinctrl_dev *pctldev,
+ 	return 0;
+ }
  
-+		raw_spin_lock_irqsave(&ipctl->lock, flags);
- 		reg = readl(ipctl->base + pin_reg->mux_reg);
- 		reg &= ~info->mux_mask;
- 		reg |= (pin_mmio->mux_mode << info->mux_shift);
- 		writel(reg, ipctl->base + pin_reg->mux_reg);
-+		raw_spin_unlock_irqrestore(&ipctl->lock, flags);
- 		dev_dbg(ipctl->dev, "write: offset 0x%x val 0x%x\n",
- 			pin_reg->mux_reg, reg);
- 	} else {
-@@ -217,10 +220,12 @@ static int imx_pmx_set_one_pin_mmio(struct imx_pinctrl *ipctl,
- 		 * The input_reg[i] here is actually some IOMUXC general
- 		 * purpose register, not regular select input register.
- 		 */
-+		raw_spin_lock_irqsave(&ipctl->lock, flags);
- 		val = readl(ipctl->base + pin_mmio->input_reg);
- 		val &= ~mask;
- 		val |= select << shift;
- 		writel(val, ipctl->base + pin_mmio->input_reg);
-+		raw_spin_unlock_irqrestore(&ipctl->lock, flags);
- 	} else if (pin_mmio->input_reg) {
- 		/*
- 		 * Regular select input register can never be at offset
-@@ -390,11 +395,15 @@ static int imx_pinconf_set_mmio(struct pinctrl_dev *pctldev,
- 
- 	for (i = 0; i < num_configs; i++) {
- 		if (info->flags & SHARE_MUX_CONF_REG) {
-+			unsigned long flags;
- 			u32 reg;
++static void ma35_dt_free_map(struct pinctrl_dev *pctldev,
++			     struct pinctrl_map *map, unsigned int num_maps)
++{
++	kfree(map);
++}
 +
-+			raw_spin_lock_irqsave(&ipctl->lock, flags);
- 			reg = readl(ipctl->base + pin_reg->conf_reg);
- 			reg &= info->mux_mask;
- 			reg |= configs[i];
- 			writel(reg, ipctl->base + pin_reg->conf_reg);
-+			raw_spin_unlock_irqrestore(&ipctl->lock, flags);
- 			dev_dbg(ipctl->dev, "write: offset 0x%x val 0x%x\n",
- 				pin_reg->conf_reg, reg);
- 		} else {
-@@ -852,6 +861,7 @@ int imx_pinctrl_probe(struct platform_device *pdev,
- 	imx_pmx_ops.gpio_set_direction = info->gpio_set_direction;
- 
- 	mutex_init(&ipctl->mutex);
-+	raw_spin_lock_init(&ipctl->lock);
- 
- 	ipctl->info = info;
- 	ipctl->dev = &pdev->dev;
-diff --git a/drivers/pinctrl/freescale/pinctrl-imx.h b/drivers/pinctrl/freescale/pinctrl-imx.h
-index 8fa7e1e2521d..0d33584fa710 100644
---- a/drivers/pinctrl/freescale/pinctrl-imx.h
-+++ b/drivers/pinctrl/freescale/pinctrl-imx.h
-@@ -12,6 +12,7 @@
- #define __DRIVERS_PINCTRL_IMX_H
- 
- #include <linux/pinctrl/pinmux.h>
-+#include <linux/spinlock.h>
- 
- struct platform_device;
- 
-@@ -79,6 +80,7 @@ struct imx_pinctrl {
- 	struct imx_pin_reg *pin_regs;
- 	unsigned int group_index;
- 	struct mutex mutex;
-+	raw_spinlock_t lock;
+ static const struct pinctrl_ops ma35_pctrl_ops = {
+ 	.get_groups_count = ma35_get_groups_count,
+ 	.get_group_name = ma35_get_group_name,
+ 	.get_group_pins = ma35_get_group_pins,
+ 	.dt_node_to_map = ma35_pinctrl_dt_node_to_map_func,
+-	.dt_free_map = pinconf_generic_dt_free_map,
++	.dt_free_map = ma35_dt_free_map,
  };
  
- struct imx_pinctrl_soc_info {
-diff --git a/drivers/pinctrl/freescale/pinctrl-imx7ulp.c b/drivers/pinctrl/freescale/pinctrl-imx7ulp.c
-index 063805daee03..b44bbc77ab4a 100644
---- a/drivers/pinctrl/freescale/pinctrl-imx7ulp.c
-+++ b/drivers/pinctrl/freescale/pinctrl-imx7ulp.c
-@@ -263,18 +263,21 @@ static int imx7ulp_pmx_gpio_set_direction(struct pinctrl_dev *pctldev,
+ static int ma35_pinmux_get_func_count(struct pinctrl_dev *pctldev)
+@@ -1028,6 +1035,11 @@ static const struct pinconf_ops ma35_pinconf_ops = {
+ 	.is_generic = true,
+ };
+ 
++static void ma35_free_configs(void *data)
++{
++	kfree(data);
++}
++
+ static int ma35_pinctrl_parse_groups(struct fwnode_handle *fwnode, struct group_desc *grp,
+ 				     struct ma35_pinctrl *npctl, u32 index)
  {
- 	struct imx_pinctrl *ipctl = pinctrl_dev_get_drvdata(pctldev);
- 	const struct imx_pin_reg *pin_reg;
-+	unsigned long flags;
- 	u32 reg;
+@@ -1043,6 +1055,13 @@ static int ma35_pinctrl_parse_groups(struct fwnode_handle *fwnode, struct group_
+ 	if (ret)
+ 		return ret;
  
- 	pin_reg = &ipctl->pin_regs[offset];
- 	if (pin_reg->mux_reg == -1)
++	if (configs) {
++		ret = devm_add_action_or_reset(npctl->dev, ma35_free_configs,
++					       configs);
++		if (ret)
++			return ret;
++	}
++
+ 	count = fwnode_property_count_u32(fwnode, "nuvoton,pins");
+ 	if (!count || count % 3)
  		return -EINVAL;
- 
-+	raw_spin_lock_irqsave(&ipctl->lock, flags);
- 	reg = readl(ipctl->base + pin_reg->mux_reg);
- 	if (input)
- 		reg = (reg & ~BM_OBE_ENABLED) | BM_IBE_ENABLED;
- 	else
- 		reg = (reg & ~BM_IBE_ENABLED) | BM_OBE_ENABLED;
- 	writel(reg, ipctl->base + pin_reg->mux_reg);
-+	raw_spin_unlock_irqrestore(&ipctl->lock, flags);
- 
- 	return 0;
- }
-diff --git a/drivers/pinctrl/freescale/pinctrl-imx8ulp.c b/drivers/pinctrl/freescale/pinctrl-imx8ulp.c
-index 88af25b0d48e..a869de92aeba 100644
---- a/drivers/pinctrl/freescale/pinctrl-imx8ulp.c
-+++ b/drivers/pinctrl/freescale/pinctrl-imx8ulp.c
-@@ -222,18 +222,21 @@ static int imx8ulp_pmx_gpio_set_direction(struct pinctrl_dev *pctldev,
- {
- 	struct imx_pinctrl *ipctl = pinctrl_dev_get_drvdata(pctldev);
- 	const struct imx_pin_reg *pin_reg;
-+	unsigned long flags;
- 	u32 reg;
- 
- 	pin_reg = &ipctl->pin_regs[offset];
- 	if (pin_reg->mux_reg == -1)
- 		return -EINVAL;
- 
-+	raw_spin_lock_irqsave(&ipctl->lock, flags);
- 	reg = readl(ipctl->base + pin_reg->mux_reg);
- 	if (input)
- 		reg = (reg & ~BM_OBE_ENABLED) | BM_IBE_ENABLED;
- 	else
- 		reg = (reg & ~BM_IBE_ENABLED) | BM_OBE_ENABLED;
- 	writel(reg, ipctl->base + pin_reg->mux_reg);
-+	raw_spin_unlock_irqrestore(&ipctl->lock, flags);
- 
- 	return 0;
- }
-diff --git a/drivers/pinctrl/freescale/pinctrl-vf610.c b/drivers/pinctrl/freescale/pinctrl-vf610.c
-index 77d077618782..930e414ca8d7 100644
---- a/drivers/pinctrl/freescale/pinctrl-vf610.c
-+++ b/drivers/pinctrl/freescale/pinctrl-vf610.c
-@@ -295,6 +295,7 @@ static int vf610_pmx_gpio_set_direction(struct pinctrl_dev *pctldev,
- {
- 	struct imx_pinctrl *ipctl = pinctrl_dev_get_drvdata(pctldev);
- 	const struct imx_pin_reg *pin_reg;
-+	unsigned long flags;
- 	u32 reg;
- 
- 	pin_reg = &ipctl->pin_regs[offset];
-@@ -302,12 +303,14 @@ static int vf610_pmx_gpio_set_direction(struct pinctrl_dev *pctldev,
- 		return -EINVAL;
- 
- 	/* IBE always enabled allows us to read the value "on the wire" */
-+	raw_spin_lock_irqsave(&ipctl->lock, flags);
- 	reg = readl(ipctl->base + pin_reg->mux_reg);
- 	if (input)
- 		reg &= ~0x2;
- 	else
- 		reg |= 0x2;
- 	writel(reg, ipctl->base + pin_reg->mux_reg);
-+	raw_spin_unlock_irqrestore(&ipctl->lock, flags);
- 
- 	return 0;
- }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
