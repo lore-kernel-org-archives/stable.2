@@ -1,76 +1,146 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.199
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796696573;
-	b=iF5Cu63o0ZkvnopkTHkie0RS21TSv4nQAVfr8Vbv1pFxRT5FtmEQ9cuOthNUdYh1L4nS
-	 sW7G3EHmjQh/Q2DcwzA/D6taTuG2ycKg32OpVI85OBlqpfWgnYzymbPGx6jbiQZrnOLne
-	 dFIiqDYqFgslrfO1+j59VUM3V9YnbGyNzOMVwQuI1vObkPf7PY69zE998WaPrQoVU4MlR
-	 AQ/g6/dbooB6Prn+knrF5bXcrIdJRiXr8OOCNsmr1JLuMbHmNK0ywqVvF7LgxBmIlk0Iq
-	 y3AC/O7gu3J+B3a7U1kb8eefCQNl8M51P0wwQmQ8QZa2lyKLfGqpyN3OzGC9tZ3jSQw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696573;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0SZkBEiqdLHF53c2/tDTrFmbN0xkNrOSMfOXAOepTaQ=;
-	b=iLr9eDmoBHo2kUYXMUsroz+s3n/44JdLqa0RM/6+fEAEwSFNjnlYG6emp7djdGc+5j3p
-	 zMjRvrLlEJQ43XbWv7+B7FLSCBwkVpRHcqPvOqfcVGDN1Rf53YcNVY21yB0MGohpwhv9N
-	 1cTtVXRR4wsrVpjmxcwHCc5G4glX0aJaLDwZHonXdkhP2UvH7KxxjLDKo8bzqIRV3T1kV
-	 9Nm5j7/Y7pi1luPIfB7x9giqWpujBb1Xpa6DGlnxNGUOyT6Pwhfx0BkfucupVJI5A9F3G
-	 4U04HuGIGXzU5ZSe5QzZKdzrWAnvrGZfyOkwMZsaO1V1yn8e1g39wa9V/fWYx3d5++g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="X3IyR/ph";
-	arc=none smtp.remote-ip=209.85.160.199
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.22
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796696644;
+	b=l9F6QfHTIavyUcRXh+Cbt0sq9YoaB59Abd8Y/RhVT5xl2sLNdi4vE6gNhB/4LxeAq9XW
+	 0Bl3E8/wEE2zDL3mcT51eHvtOGDrWbufpX1qa7vG+NKk07rR7ACGRmcyWj8R8DPGxzR85
+	 C5Erv4uU1G+MUA0G0horvCQZ2t1wCjzb+QCBRmdSLpXw+leca3qYpllnz4pq5Dmikyxbg
+	 aeiwsvoopEJtBXFYv5KXo+ws3TmoLtN2WvcnruDEpzJQJzC7aHtE9+t7U072RuSQOVHyS
+	 0YhN+e9r71sGwtrFh3IFbzD5aMmYHpvp1Dfb4cV/j1b75CJEQn0UdhD4hQRo2lgshbA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696644;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=e5NtdYVKkTg2u0PsHB3qTXYxa8LhLAfB/dg9JG5DpZw=;
+	b=j95tleFXInjL8/jPoisCMJ3WNoJT0eE8V45FXfdDXPgXDY9ulzqc2QfA7lwkHZKZOohV
+	 /Ii7OnXidkpb+ZpMvVaUEzqzO5ZSAuP0tOyJSjmVbrGx3LMWoi2givB5Qh77lUIHtk42+
+	 khwWSS+lNEO9Tr/+jj25E0d9lzW3wYfA8RdXPh9QZEyFqb9THWISD2Rk62NvoUD4Av17E
+	 MRyFmPXMn0bRw/8ubyFJnhF7ysCUqUTQ5AX6PU238faLplbiyp7Ca5F3wBoaEswtu+EeF
+	 aZnNhucKJoBPUccb4ijNP+Xle/sPpeFQrzUMit/iJqkUdC8+RN9hiUZ+D/6XQlmEmMA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TotXnjJX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.22
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011022.outbound.protection.outlook.com [52.101.57.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82234606A33E
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 02:22:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82234606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD053606A32F;
+	Tue,  8 Dec 2026 02:24:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD053606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X3IyR/ph
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55e498d47efso49455471cf.0
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 18:22:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796696572; x=1797301372; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=0SZkBEiqdLHF53c2/tDTrFmbN0xkNrOSMfOXAOepTaQ=;
-        b=X3IyR/phVqNBO/hbC/LNrXjeu023A14GwyaNXNimEt31d9AwOE6eX3uto5k02eU14G
-         X9K66cCuU23e+QvBAPF0awAoBq+2V/jQ7HvXX/RfmP+uFAP8UVGt29QZ7J27sxTcvga1
-         2edf3ycFvhtD7hU5ZC3YjShhdmWJI50jOGo6GziAyNnCzjMkhdCAdlVrs6eAMPV4nZCU
-         JY6nNWHjfPFyDTtEiuVY/mPjZg1KRkpyLJ3Td9tkDsyEpSuOv7hCgmPf1I/eWOWjCu2s
-         TGGwqBEIB0mdcFDBWhlYqdzYPSOgGqbEm3mMWkV70D0PSLScxBgeU/s4yWklHeWgdbPU
-         ewcg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796696572; x=1797301372;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0SZkBEiqdLHF53c2/tDTrFmbN0xkNrOSMfOXAOepTaQ=;
-        b=BU2WtO6GYHcIPtqWHJejg7O9RFDfMpH2WyG2K4sKZSa6ZzAskibDoH72EbvDNsAUTQ
-         wUdYvojaqJIv+2pFuZu0vSnXsfJ5Kr5HEYplfYv0snSklPG/xBNnCFbilUvRXOVqI/SE
-         jswj5enqWNYDV6hAWbYKUEpx8B8pNq0AnhPEQvyGIpNRSnG4YXraONy7FwN3gty2YF0c
-         RMwrrgmOLpeff7KWPk3haaydUWFwOGAw7rjHYecFnR24y4jT3fG3LNdL1b8Zf7Os4o3z
-         P3HuIwi6qYs4EpKQvcH8DD4nSyoGXpp2nMXUkxFEUTS1rb2lIwszDOWY4SK3zSjb7uq7
-         0PqQ==
-X-Forwarded-Encrypted: i=1; AL+hErGd+8cJHhbnyHoG8l9KDJBc9XpQWbUf1Xb7PCTUjqp2D0Wl6lqD0F9Zl8eMAz4SE3fp7lzPdL0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/F1X0o9E6swFg798W1xVjBVcGaHgynUBfn6fgaNnvX81vk+1dJ
-	8YjuHfc49+8JvFStpJ8ORnh1Hr01cBqaQ5fmI1BazhndsqlL6EdnChjN/xO1JfNFNAyNn/++kzN
-	dw9cW6lzWkQ==
-X-Received: from qvbbz8.prod.google.com ([2002:ad4:4c08:0:b0:921:c28e:1776])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:5e19:b0:537:5818:185
- with SMTP id d75a77b69052e-55e385b0187mr175312281cf.8.1796696572271; Mon, 07
- Dec 2026 18:22:52 -0800 (PST)
-Date: Mon, 07 Dec 2026 21:22:51 -0500
-In-Reply-To: <179608303318.3146.3152537105022972219@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TotXnjJX
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ydfIzkd6td2+pFbo1qFeALIbN22bn3TipP+Lh3JOE3aHAh57D59SN3cFCGGdn/DE83xcu0T0W7GcFyupozPylUF5uXcaZXa3FtUJV94UOvGHyb8wxbleB1El7IWB7CIAkLMqNtOSWsuJbHWHl4GyTzbhVjjIEjgk6RdVStPaWHYMY9yhNXSLgf1ltoXwVfwC8kpk4BN9STj+rKH744azfmqzYDLOeHL+L4jpv1IhFfIPy+dsph/jtIvxVAzx1zlie3WGQBTxww3t4JK5Jv/rhuRfq+iwlkSPNZy55tDRR/ACESsl/+m9TwOfikBeN3TNlTu5V8QouruSYVl3IshkGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=e5NtdYVKkTg2u0PsHB3qTXYxa8LhLAfB/dg9JG5DpZw=;
+ b=bSlJz3OsEBnl0tZHTYpHcM8ffLVy1Ank8wzIJu5+Ixnhug7LWXaDf4dl/8NKGC7cV2fxL1t7gHwZvOKBirDyqBOqKzjUIcHRDDJ5ntEKspJ3dbz0vw23LVbhPk9CEvR076tiVAnfFXk0m/YwhBcNRYggpKCOn7xCkjh1t/755ThyC6ZRJKpKPC8khDRSkhCi1zubGqTHWDEq515uIcfeJg6JBWZipsg4h8CT1ftzLvaT6hyM0taZB2Zd5tEwt6ANPss9+uDFPxnnORwNXswYFI9f5Y40SOvn4Y736fq/iqgXgCYBZ9tt9qLn4P5Xvq5m71NhboHW/+99ZV33ZRijaA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=e5NtdYVKkTg2u0PsHB3qTXYxa8LhLAfB/dg9JG5DpZw=;
+ b=TotXnjJX6Qltjx9xMbQr8/Zq256xL6/Cqt4fI01/OlXZv1s83EyM4bzyOuKjGxfV/3GyQO1WIiKbhFG58LJI8syszG1NOfpzXnEZvNHYMW2vlUKVPbIQ4v2pSXOL1gSoUTD7uY7O8GZKYyJwSt8VQ5kdTb/fuhBonCyiFJacriarhBl4xf6qFjUo/E6tdmNYcZUzan7reQXmjoqWso/BxbxtZSNe5pG0sEdiym2HU4UViFB3bdbG6xQw0ltrZqovb9nh/9J+md3R/2DzZRbeM326q7+sxsbdLZUHg1izhwwt42rsFpdzIPBB5I2fa/yf4V2NcZJvpq4OjdrnVvHXTQ==
+Received: from CY8PR12MB7290.namprd12.prod.outlook.com (2603:10b6:930:55::13)
+ by LV8PR12MB9419.namprd12.prod.outlook.com (2603:10b6:408:206::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Tue, 8 Dec
+ 2026 02:23:59 +0000
+Received: from CY8PR12MB7290.namprd12.prod.outlook.com
+ ([fe80::a8ce:7b9b:3e72:d1cc]) by CY8PR12MB7290.namprd12.prod.outlook.com
+ ([fe80::a8ce:7b9b:3e72:d1cc%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 02:23:59 +0000
+From: "Qiuxu (Leo) Zhuo" <qzhuo@nvidia.com>
+To: Lee Jones <lee@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, "Rafael J.
+ Wysocki" <rafael@kernel.org>, Hanjun Guo <guohanjun@huawei.com>, Shuai Xue
+	<xueshuai@linux.alibaba.com>, Ying Huang <huang.ying.caritas@gmail.com>,
+	"linux-edac@vger.kernel.org" <linux-edac@vger.kernel.org>,
+	"linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+CC: "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: RE: [PATCH 01/14] efi/cper, EDAC/ghes: Pass remaining buffer size to
+ cper_dimm_err_location()
+Thread-Topic: [PATCH 01/14] efi/cper, EDAC/ghes: Pass remaining buffer size to
+ cper_dimm_err_location()
+Thread-Index: AQHdhn/aXVC36wx9c0q7B9A+gi5Ur7dSaQqg
+Date: Tue, 8 Dec 2026 02:23:59 +0000
+Message-ID:
+ <CY8PR12MB7290B722FE0AB467F8F8B50BD1562@CY8PR12MB7290.namprd12.prod.outlook.com>
+References: <20261207191843.1919506-1-lee@kernel.org>
+ <20261207191843.1919506-2-lee@kernel.org>
+In-Reply-To: <20261207191843.1919506-2-lee@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CY8PR12MB7290:EE_|LV8PR12MB9419:EE_
+x-ms-office365-filtering-correlation-id: 9c7a2f37-9663-4c6d-98b0-08df54d2512e
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|38070700021|18002099003|921020|22082099003|56012099006|261028144727099003|261021121427099003|261102123227099003|261026140227099003|10067099003|261022105027099003|261009223027099003|11063799006|6133799003|4143699003;
+x-microsoft-antispam-message-info:
+ N4jzDxsMzV3yzrI4F+nQvaoAZLwxWAbTliggkN7FaplWtEA+D6fHs43+dCXoEKyz7f4Q7BHcEEjwsH5+yeiLE++MTnjUhHqqbQh5PKBJewCZUxMFPZcOV2I3Djxs71LXDH05EaMOKxQV8PKX6ifgxr9XILzQ8HNxb42d/8vsOVwAtvzeFJ9/pJ9A5KGchYlnvRdNu6unptvkHitq+9ZFTXnl7a+nm5+TGanYablUk9Z5nsz/zyUG9w+odU36TQ0+k5sTwlhkJ27VJdpzjlgoWN4JkoFbyu4X2mhM9NSLr/DR7gwQ6NoTf+VLKiKEa5B0p19xdGDg4vtrouhIUHxGTrHD01Jv58PiR1E+GZKKoGpBwXJI8DRKsV5ARv6Ho42s9A6teQ7iowY/qykCVrKRP+w/dMTCAO7N4VLfpXnea1onv1SpmO/k/+9cLCGk3znp5e9el6pS+w1+bxthGiZHeFoOqMgH0vT8H+b5Gn6zeMr9qYUJd0vG21TidJByN7Lg2jlcLQWthL5+RryPJoi0O6GHI7Sz896SoQJzXmmv8/4Cf6Id7xxnvvLSgg8QIRgSgEP103uIieClv1ZF0cUgF+Teg33lADrzAlJg+zP5SCTdnrxlSXu3N4xoP1KH0XCYhGp5s4fQnkHtsAnnowc+eljkJw+PINY4mfoMN+z04oJogoLEcckCnruUvDYCO4G90+A2r+imq1YVARPJnWM5bEXg4PFltF93Ifevhsc3CgCxli8NDijauUa3+gpxAylz
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY8PR12MB7290.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(38070700021)(18002099003)(921020)(22082099003)(56012099006)(261028144727099003)(261021121427099003)(261102123227099003)(261026140227099003)(10067099003)(261022105027099003)(261009223027099003)(11063799006)(6133799003)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?CPjdpNOTDfbaP3AqX3c1YPsNpqlaw35RTube3uwoTHp+rH8B5IJHjM1YiAUx?=
+ =?us-ascii?Q?/NdRgKbdD0Ep4ZLPPkFjT/xn0J4ywLV/Po4Mn5xa9HJRzKJik1cjmJX4Y91b?=
+ =?us-ascii?Q?d9CPaFIIMlHAydiRwoBEX+ZKJLhvt12wg8FZfsiL+FHavUA0kcDwcs1Xeuay?=
+ =?us-ascii?Q?C3WUf8cTitioSfHaqC5cEGrsGzrWUOhSJn7aTYjpcpD1pqx4eAwWW+dT9voT?=
+ =?us-ascii?Q?GIARb1/CzeMEXIw+rY2jRb9PK47ZX71AWrxxTvCrxBqy3ZjdIzhd6x/G46iW?=
+ =?us-ascii?Q?s6Z3jeMzgc2dxuidOQqt+dxIsSpYCtljb/CPhTLgCCJ+UzTPZB3ehOSMNrdl?=
+ =?us-ascii?Q?e2RefImJYsZ2cGIxAhLDjX7FSDp551WCkX+BOETIN2GjmxxlDzlntwIZyu4d?=
+ =?us-ascii?Q?ARe3lSayNjzHGp9Fx56O8Zg9kNnoCYWFlGlQBdfvWQNf+0bnDHAXz9bGYCCJ?=
+ =?us-ascii?Q?cIYOOtFpIK9XA+S7K8kWFQgUMmda1u83N5/+eC52jsgLmTOkHLnjLM6wTfVA?=
+ =?us-ascii?Q?2cqEUIn/kFPSeXX7mPJFqDs+FhWToA4v9Ohs+OXbKKcEv9Qrfwo+iUcyC8Jw?=
+ =?us-ascii?Q?jsB98KcSsrqVPlRxeXrZyI9QqqA8TjCnWnF1dXC5/LEB+KcCrDSrPYnTcG6v?=
+ =?us-ascii?Q?XfLTM9wMpYPenMnzcj3T+QWujZoWmmj7qhVFKzituLfI8AVQ2eyN6zVWl07Y?=
+ =?us-ascii?Q?Z4Sy1xOi/PJqGUFHYkde3rXNR4qqRGGch1Ec06tRfk6USFjNrVOh4ihDoggv?=
+ =?us-ascii?Q?BG2oLpd5xIXME0wwptggpdXywirvZR5g9EVJSnNyuzvnyjGc89yB3C+goiU8?=
+ =?us-ascii?Q?v2/wZsRUX8GunAlffsMkgFMUI9MO4P702TsZJz/Sb2fSBkgyZylLTuAcrxjO?=
+ =?us-ascii?Q?vJtIcRzHpRvaywUYkXKjD2InjGH5hzzSVLloK6BiV8G0XDaoBn8vTLkGoMi2?=
+ =?us-ascii?Q?2y7Roy2XA17ymJc/qr9tOqZvNY4b/17HDDkHluU4lFdWjliaNH+o9b1rCpNo?=
+ =?us-ascii?Q?WS60X/r7AyhWlFZYiCVgbZBUjhendZBt0Z+S2H6lTlG7plXV1DCJ+kQQqyAj?=
+ =?us-ascii?Q?FbrBel1PFd4+GW7qjuii4qbo/a75KElxcqAdKePaQYkG7fG68ZaL/hMqE4Dv?=
+ =?us-ascii?Q?e8zG3+Fu0ea/ehKSoqTq4wDJHSH/+PKtbJqzXwUUKut7eCEaId8hStN4Zo0u?=
+ =?us-ascii?Q?AWFL6Z3yXVnd1fi0New6XiiqVtyNMhoaN5VMihlfSkW0I/56INS5Fy4G33dd?=
+ =?us-ascii?Q?e4IMyawtUnMDRqC3KPKcGFTSAfri0N/NCDPdPCmW5jLDVfptFoCPG081YO6J?=
+ =?us-ascii?Q?ev190Q7/sMrJUbjyqlDlSJPild0dKeXyClhfIwBWRDzOivVkKEwrgrXlO0C9?=
+ =?us-ascii?Q?7HItRZ0hxqabad0bKyUATjsCA/1IjNXMgH5ZJ3qrNuf3LyeKFZP9y6cXRUXd?=
+ =?us-ascii?Q?lo0s+YXnaqA2hgPER14d+B9JEbdzsuzsNFlCq0W/ptMGFBGBpLfCFYTMu91S?=
+ =?us-ascii?Q?mOuNDXyi/7kkIZ9fGjGcBf+MzRqxTVUfIWyN5WxcO0HhMAPyxczqIkscGYTb?=
+ =?us-ascii?Q?Jkhrc/XTlHydZZLXatvtp7XpTa6Gt0I1jQJpSJUpvkY7tT2Kqy6pNEr6kvmC?=
+ =?us-ascii?Q?f63PW0I1X2G8gOQK4+pEMz5mTp0EDq6aMae+Ck+D0ViW0swydmaD8Ez/fe9n?=
+ =?us-ascii?Q?ewAH9mXQ/e/PGz1FpXSaNRQEcgT7LT6E3j80g+b0nG4VMDWw?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,137 +149,56 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <c3d49b69-bd8d-4c34-b02d-60b64d175610@mid.andrii.net> <179608303318.3146.3152537105022972219@kernel.org>
-Message-ID: <willemb.2492d2d4eba8@google.com>
-Subject: Re: [PATCH net] udp: drop skb extensions before deferring the free of
- a consumed skb
-From: Willem de Bruijn <willemb@google.com>
-To: netdev-bot+sashiko@kernel.org, opensource@andrii.net
-Cc: willemdebruijn.kernel@gmail.com, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, sd@queasysnail.net, 
-	steffen.klassert@secunet.com, netdev@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CY8PR12MB7290.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9c7a2f37-9663-4c6d-98b0-08df54d2512e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 02:23:59.1154
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: nLlSYqNj3OjdNa0mH4Enw20GYpxnjb1YeWT5VUT87bSWosBALj6Vpv5l+bzc4/5pyHkt7BCYqgyZ8IRkLQwWQw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9419
 
-netdev-bot+sashiko@ wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
+> From: Lee Jones <lee@kernel.org>
+> Sent: Tuesday, December 8, 2026 3:17 AM
+> To: lee@kernel.org; Mauro Carvalho Chehab <mchehab@kernel.org>; Borislav
+> Petkov <bp@alien8.de>; Tony Luck <tony.luck@intel.com>; Rafael J. Wysocki
+> <rafael@kernel.org>; Hanjun Guo <guohanjun@huawei.com>; Shuai Xue
+> <xueshuai@linux.alibaba.com>; Ying Huang <huang.ying.caritas@gmail.com>;
+> linux-edac@vger.kernel.org; linux-acpi@vger.kernel.org; linux-
+> kernel@vger.kernel.org
+> Cc: stable@vger.kernel.org
+> Subject: [PATCH 01/14] efi/cper, EDAC/ghes: Pass remaining buffer size to
+> cper_dimm_err_location()
 >=20
-> Critical: 0 =C2=B7 High: 1 (1) =C2=B7 Medium: 0 =C2=B7 Low: 0
 >=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
+> cper_dimm_err_location() assumes its destination buffer always has
+> CPER_REC_LEN (256) bytes available and uses snprintf(), whose return valu=
+e can
+> exceed the buffer size when truncated.  In ghes_edac_report_mem_error(),
+> cper_mem_err_location() first writes into the LOCATION_SIZE (256-byte) e-
+> >location buffer and advances p before calling cper_dimm_err_location(&cm=
+em,
+> p), overflowing e->location (and adjacent struct edac_raw_error_desc fiel=
+ds) and
+> allowing *(p - 1) =3D '\0'
+> to write out of bounds.
 >=20
-> - [High] The new skb_ext_reset(skb) in skb_consume_udp()
->   (net/ipv4/udp.c:1869) drops extensions only on the head skb.
+> Pass the destination buffer length to cper_dimm_err_location(), switch it=
+ from
+> snprintf() to scnprintf(), and pass the remaining space in
+> e->location from ghes_edac_report_mem_error().
 >=20
-> Pre-existing issues:
-> - [High] TCP has the same deferred-free problem this patch fixes for UDP,
->   and it is not fixed.
->=20
-> --
->=20
-> udp: drop skb extensions before deferring the free of a consumed skb
->=20
-> This patch calls skb_ext_reset() in skb_consume_udp() before a consumed,
-> unshared skb is handed to skb_attempt_defer_free(). The goal is to stop a
-> datagram's secpath, and the xfrm states it references, from waiting on a
-> remote CPU's defer list after their network namespace is gone.
->=20
-> Link: https://lore.kernel.org/netdev/20251014060454.1841122-1-edumazet@go=
-ogle.com/
->=20
-> > diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
-> > index d784faf939c3b..365d924c77c5a 100644
-> > --- a/net/ipv4/udp.c
-> > +++ b/net/ipv4/udp.c
-> > @@ -1862,6 +1862,11 @@ void skb_consume_udp(struct sock *sk, struct sk_=
-buff *skb, int len)
-> > =20
-> >  	if (!skb_shared(skb)) {
-> >  		skb_orphan(skb);
-> > +		/* A deferred skb can wait on another CPU's list indefinitely,
-> > +		 * and its secpath holds xfrm states. recvmsg() has already
-> > +		 * used the secpath for IP_CMSG_PASSSEC: drop all extensions.
-> > +		 */
-> > +		skb_ext_reset(skb);
->=20
-> [Severity: High]
-> Does this cover reassembled datagrams? skb_ext_reset() drops extensions
-> only on the head skb. Fragments that were not coalesced stay on
-> skb_shinfo(head)->frag_list, and each keeps its own skb_ext and sec_path.
->=20
-> In tunnel mode the inner packet is fragmented before encapsulation, so
-> xfrm_input() gives each fragment its own secpath. inet_frag_queue_insert(=
-)
-> only checks that the secpaths match:
->=20
-> net/ipv4/inet_fragment.c:inet_frag_queue_insert() {
->     ...
-> 	/* The reassembled skb keeps the first fragment's secpath. */
-> 	if (last && !secpath_equal(last, skb))
-> 		return IPFRAG_MIXED_SECPATH;
->     ...
-> }
->=20
-> inet_frag_reasm_finish() then links the non-coalesced fragments into
-> frag_list and leaves their extensions alone:
->=20
-> net/ipv4/inet_fragment.c:inet_frag_reasm_finish() {
->     ...
-> 			if (try_coalesce && skb_try_coalesce(head, fp, &stolen,
-> 							     &delta)) {
-> 				kfree_skb_partial(fp, stolen);
-> 			} else {
-> 				fp->prev =3D NULL;
-> 				memset(&fp->rbnode, 0, sizeof(fp->rbnode));
-> 				fp->sk =3D NULL;
-> 				...
-> 				*nextp =3D fp;
-> 				nextp =3D &fp->next;
-> 			}
->     ...
-> }
->=20
-> nf_ct_frag6_reasm() passes try_coalesce as false. With IPv6 conntrack
-> defrag active in the netns, every non-head fragment therefore lands on
-> frag_list. ipv6/reassembly.c passes true, but skb_try_coalesce() can
-> still fail.
->=20
-> skb_attempt_defer_free(head) then queues the head and its frag_list on
-> the remote CPU. The fragments' xfrm_state references are dropped only
-> when that CPU flushes its list:
->=20
-> skb_attempt_defer_free(head)
->   ... remote CPU flush ...
->   skb_release_data()
->     kfree_skb_list(frag_list)
->       skb_ext_put()
->=20
-> With a UDP datagram larger than the inner MTU, can the
-> xfrm6_tunnel_net_exit() warning and xfrm6_tunnel_destroy() use-after-free
-> from the commit message still happen?
->=20
-> Do the frag_list skbs need their extensions released here too, or
-> should skbs like these not be deferred at all?
->=20
-> >  		skb_attempt_defer_free(skb);
-> >  		return;
-> >  	}
+> Fixes: ed27b5df3877 ("EDAC/ghes: Unify CPER memory error location reporti=
+ng")
+> Closes: https://sashiko.dev/#/bug/linux-8ff31738-53ca-4e54-b907-536280c5e=
+367
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-You responded that that is not reproduced. But if it is reachable,
-let's fix this in one go.
+The fix LGTM,
 
-Also since the TCP patch is getting a respin. They can go in the
-same series.
-
-Unless there is a smarter way, detecting a frag_list and doing the
-same for those skbs is straightforward loop.
-
-pw-bot: cr
+Reviewed-by: Qiuxu Zhuo <qzhuo@nvidia.com>
