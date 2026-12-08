@@ -1,104 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755408;
-	b=Keisirk4+rCjaevzGiT8c2anZ0Z9Myq/tC+p1gswStoMMaz7vyE6gHIEvULKov43Vlfp
-	 twvoUhU4rD5YmWkp0wdats+6Ic4v5PGN43k016fYLRuXgQ8uZ1tPWbe/xQxqBzoPXpMRy
-	 CtPbdh5ERYCiWKzTxh4la25Cmp+HG8derBjHqnJmmJUSwJPtB2WDGdHjCIe5lm41jaMgi
-	 wQXZ0L1S0YhX2piUmdjf9u5PIlhozaH1okTqC3lOLibvEOKYEJ/b+kVv9m/vNgcOJcpIN
-	 F01yLxoPPuJ5cOO9GB+ewA8PbyaIqLwU542esbuAw+d7q8VycAHpPZHW5PGDyrcePnw==
+	t=1796755457;
+	b=z9PGfQ+7XfZ0ID/6hJDxMgGXhUUCX3EKnHCCabfm7go7Fo5xzX/utbIXpvdaSTdC7cYm
+	 Q1OgjpfTKmfOBQO2ntVOYmjLlk+KI3Q0/tc01wFyfr5Hly6zxkhXav8bOanKKCMfeRU3R
+	 rVLKP5iNgy2Aple2Fvzx+j2kWIeuMIQtBaShiyqIuR5EkZIxzwvUrtyP6k1/kMN9vXoQ7
+	 Yt3peB9bL+nen1EGaPCmyodb9CHIKlZQEOjAh3d+z+tGgT6rDflL3Ab1HLz7sLbETQNg7
+	 ARI1UgN+YCS8sfpC8NsQykmHBHYIcS6qWkO8hbRYqu6q9PWTIdqcqGNDC3LuG5uAQxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755408;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=pSo0c2qbG8JS7Yon53gmgfvmk7azsavSl672srHsIr0=;
-	b=03w985y7e+Q8vnrf+HdNc81q6yGtDu/R51ncZJ3jgD0jSGaLZbBOBQTGQyr22j5aeMXE
-	 1XBUpnDGsInN6lD9QBxuMUXN+prlc6w+CsRJXLLj8QJMQeCrBR64viKbWGoyagkx3Vr3B
-	 MzXrSdR6n5yQaHZWZdhZK+5gSTb+E9zG987knwgAhoAd7QBPfZsRyxRmTTVjoKRvOL3gw
-	 g2xgruLeTxa5X5Dgkb+cgz8MpkUVTEq8kOTQ40bDeBhAOjOo82ydNAcmNLD8qlCj94ZYD
-	 QsidR89pKtHILn7N5I/jb95+ASzitU0i7vl/0ygDMGuPvOIePdPlypWGO5LAwPjPNTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755457;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=fAGcK74VIhAp+9SPFAFxL2nwJ9XxPnDr8c3E2h0okkM=;
+	b=NApq5AZpmoqoJXZqGxYkgU7dUZ1s7DHKo0Z91ahlD+60WZZkdXPAXBsmcZs2Xtw7G2Dp
+	 rTrz35w3c3IcGSwIgFOQh2LgjHWpp8chf77EMfiDOJSRZA7ZUw9LbbQ8gf6J1vKpWlRYR
+	 6QvBlHBck22k+ONf9MMxpb8w+0CH6rCs/l6QTGiRX63EdQFnCPvMWBNuavoDROADHcVm3
+	 e03qU3K/YJ+nOTMkDMsA5sKVpr97Su5GnuxREVq3BEJhNwqTH362BVZnRGxzx2qdTouBP
+	 uF5yEIwJMwpyRRH01+/gQAa3iMeByTix5oTH3//Iqn1gLRCmMhZMkTJNoxsG7r3wgrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SVG+a8qb;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRV2Kqgq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A193460A2624
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:43:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A193460A2624
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47903606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:44:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SVG+a8qb
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso435605e9.0
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 10:43:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796755406; x=1797360206; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pSo0c2qbG8JS7Yon53gmgfvmk7azsavSl672srHsIr0=;
-        b=SVG+a8qbaWXxQVGw0uHy8Uvud/6y3goKkarPFxWshIyHXONO3bNmjO+msnrlWNEPpf
-         vxtQfczSYT6Pxv77cqWPF9C8s0JBEF0Kr2u2MUkhiI+mWXfD1LLtC1F9P1vQ7jUXu+wq
-         d3ubGkCEOO1B5maAS+FHQtTTQW4WT+P60hKfKKdZoadgJiBb8RYGkRdGw22du3TA6Rrz
-         D/gSDB/CmAJp0cTHluEHvWv6dYm/wi24MvVwhD41cy2jefN+jHtZfLxIX0DCEF7Pc4dz
-         yc+m9u8x8JG7WjC383L8Y3eUX+Wkyvtqx1OyGNj9muSeqpzwXAPLdxqSpwrkjT9EbMM8
-         PLZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796755406; x=1797360206;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pSo0c2qbG8JS7Yon53gmgfvmk7azsavSl672srHsIr0=;
-        b=NQDXeTkwic/11ASMesjpxCym024KEVHctKPAr87KL9h278zMTyula/mkLIRHTpY+hb
-         s/obLH7dM6bLCxl8vJaO49ZIudF1/3RfO3rVFjcDCFAZECEuM+7re1GcjXiHE4QkOkiV
-         b+tZM8TtGdieBGKxxOlfddDHz1tOfH/WPYuq3GYKqBECmCPL8mXEkgLl0ef2b57+69t2
-         FkIsvNi+cFOwGWZVLcJLCIas2BxruGp7BzA3tVrRfdAB9lE+xDevg6qqvk1IMlYyC3R5
-         N1bw/Hl7xCOUK3ueMInfdzl4sB+1s3NJIOAgVnBVEQURSp9cJSkJ6N7sJYe10lzONlRT
-         XtrQ==
-X-Forwarded-Encrypted: i=1; AL+hErEl4qTGwArogypHArC2KuNJwIajdwzeFs1rkLGfJPG3e381BGyRRxDeC1aoCmTiod0DaciCTJc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9jb78TQk0eIfn4Rv9UuXFYTCgvznoqN+yvOnTJ5hBJd/7TNwWM
-	T916wBdVQbDdw9Pnf8dVg2j4NESpK75jdXSlH1ANsYTVgO3C3RVeSUuzB5Y64xyW
-X-Gm-Gg: AZFdTZdufi5YTb0HufirKKkzrY2G1Z1+3J1BljXzwFuGWm0pTX0Kl5KuMNHBgPr8nMd
-	hyGSe6uS+FVrcmCfsUP4OyEIn+oCxQW1npWaQvtfGvG3J/bL2FDGuXSLbkQ2vF0/nTr4vNtrU18
-	G83i6wAlR0MCxtY03cos+d9QWL6Z1mrkvEVKd6dIEtFHG43AwW4ce9et11+gNwml1qHmF3dgycb
-	dzANbF2lPJZshoh8k38ZVaw6voU8kqA36X3QiIbYp4xYODCLn9ws3V2Lqt1dcD7qsr7LHPZNjhV
-	hrhbn9iMKoWtFvnXXsCW4UshmNZ4yiyanp1bTdH6lCm/65wqZYZgkVWjz7iafuIgoVMs+RV/JGv
-	tqV+TdwgP/r0iVJgdsJPXbvouQh4+zwTZ7oS3DbXb8jlGBrRXiy/85p0268zOXd3FYllfV0DtPF
-	XE2xtFWDHRCjHi9VhvCytLPbLnS3IgMHvmZFQ3uu04G54KYm6CAMtBSKXfRTjYaxDwzXxJk0Dnk
-	8isnxyj66ZEqvfEJnyS5TnsUg+e1PuRW7+CJT1V4lOMpyZDcCZ274L3vbnXKqHziedzt6YXNz+w
-	BmNpCNQ9OhkBFEPOaPaYmK/uTAHs0FymarTIQxBjXZ1iPW2O36Y+OcgE2ozPpWxocBkpOIGeTNe
-	bwvSHA5Ahu0LKXRwt9c2avkkOM4DDWe7+BSH0nuc2r+0=
-X-Received: by 2002:a05:600c:674d:b0:4bc:4a5:e2de with SMTP id 5b1f17b1804b1-4bc0ecc4345mr4945185e9.1.1796755406058;
-        Tue, 08 Dec 2026 10:43:26 -0800 (PST)
-Received: from hermes-agent.lan (233.red-83-61-65.dynamicip.rima-tde.net. [83.61.65.233])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02885b26bsm669269f8f.28.2026.12.08.10.43.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 10:43:25 -0800 (PST)
-From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 7/7] media: iris: do not lose a CAPTURE buffer that carries a stale LAST flag
-Date: Tue,  8 Dec 2026 18:42:53 +0000
-Message-ID: <20261208184253.3579777-8-ramonjesusmiranda@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208184253.3579777-1-ramonjesusmiranda@gmail.com>
-References: <20261208184253.3579777-1-ramonjesusmiranda@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRV2Kqgq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 860A11F00936;
+	Tue,  8 Dec 2026 18:44:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796755457;
+	bh=fAGcK74VIhAp+9SPFAFxL2nwJ9XxPnDr8c3E2h0okkM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KRV2KqgqzotAKL+nM+9sb3q4brkhO8oQX0pdWpkPKhUPhnQZ12hji5TdbBtQ2sLcZ
+	 0LeZtXQE7ErJg5Sn+i72+UwZc3v1y8iXt2NbZSvchTepe+Dp2fqhMqGN7y3OBHWGJ5
+	 v8Mrjd6zsUN41L2mtREgLdv/x0LH3+1xLotHQG/wnSQe+cmoacGJUjOA/E8gJ99zYU
+	 g3uDzKjxEV9ld5RsiborNSuqNvAI8gDCux1Tn4Xq0q39zM4gbb4q/NCsN4LTns1TcK
+	 i2Vz3uEbNLSBKVxvNv3r5YrWvUSOklndWtH03a5vMAhxIu4Mu1ip2sW+ukgdgyBLT9
+	 WySNUcoVJKSmg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Hyunwoo Kim <imv4bel@gmail.com>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] mptcp: fix use-after-free of the subflow context on the delegated list
+Date: Tue,  8 Dec 2026 13:44:15 -0500
+Message-ID: <20261208184356.3425111-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120818-daytime-snitch-2d83@gregkh>
+References: <2026120818-daytime-snitch-2d83@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -110,110 +62,372 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+From: Hyunwoo Kim <imv4bel@gmail.com>
 
-iris_hfi_gen2_handle_output_buffer() returns early when the firmware
-marks a buffer with HFI_BUF_FW_FLAG_LAST or HFI_BUF_FW_FLAG_PSC_LAST and
-the instance is not in the matching drain or source change state. That
-happens when the sequence was aborted by restarting OUTPUT, or when a
-second flag arrives. The buffer is then never marked as dequeued, and
-userspace never gets it back.
+[ Upstream commit 308bf0d44e1d9e3d28c668f30f81f985c30612ee ]
 
-Drop the flag that does not match the state and return the buffer
-normally. A buffer left empty this way is flagged with
-V4L2_BUF_FLAG_ERROR, like other empty buffers. Keep the flag when the
-same LAST was already announced by a session info packet.
+mptcp_subflow_delegate() links the subflow context into a per-CPU napi
+list and takes a reference on the subflow socket. The context is a
+separate allocation, reached through icsk_ulp_data, and the list holds
+no reference to it.
 
-The session info packets HFI_INFO_HFI_FLAG_DRAIN_LAST and
-HFI_INFO_HFI_FLAG_PSC_LAST have the same problem: a stale one makes
-iris_hfi_gen2_handle_session_info() return -EINVAL, and the instance is
-moved to IRIS_INST_ERROR. Log it and ignore it instead.
+inet_csk_destroy_sock() runs sk_prot->destroy() regardless of the
+outstanding references. That path ends in tcp_cleanup_ulp(), which calls
+subflow_ulp_release(). subflow_ulp_release() frees the context with
+kfree_rcu() but does not remove it from the list. Once the grace period
+elapses and the context is actually freed, the next mptcp_napi_poll()
+dequeues that entry and mptcp_subflow_delegated_next() writes to the
+freed context with list_del_init(). That is the use-after-free.
 
-The problem was found, and this change written, with the help of an AI
-coding assistant (Claude); the submitter reviewed and tested it.
+The decoded KASAN trace is:
 
-Fixes: 84e17adae3e3 ("media: iris: add support for dynamic resolution change")
-Fixes: d09100763bed ("media: iris: add support for drain sequence")
-Cc: stable@vger.kernel.org # 6.17
-Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+ ==================================================================
+ BUG: KASAN: slab-use-after-free in __list_del_entry_valid_or_report (lib/list_debug.c:49)
+ Read of size 8 at addr ffff88800cc13cc8 by task poc/88
+
+ CPU: 3 UID: 65534 PID: 88 Comm: poc Not tainted 7.2.0-rc7 #1 PREEMPT(lazy)
+ Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+ Call Trace:
+  <IRQ>
+  dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+  print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
+  ? __pfx__raw_spin_lock_irqsave (include/asm-generic/qrwlock.h:122 (discriminator 4))
+  ? __list_del_entry_valid_or_report (lib/list_debug.c:49)
+  kasan_report (mm/kasan/report.c:595)
+  ? __list_del_entry_valid_or_report (lib/list_debug.c:49)
+  __list_del_entry_valid_or_report (lib/list_debug.c:49)
+  mptcp_napi_poll (include/linux/list.h:132 include/linux/list.h:246 include/linux/list.h:318 net/mptcp/protocol.h:787 net/mptcp/protocol.c:4620)
+  ? call_timer_fn (kernel/time/timer.c:1748)
+  __napi_poll (net/core/dev.c:7735)
+  ? __pfx_delayed_work_timer_fn (include/linux/list.h:404 (discriminator 2))
+  net_rx_action (net/core/dev.c:7798 net/core/dev.c:7955)
+  ? __pfx_net_rx_action (include/net/gro.h:525)
+  ? _raw_spin_lock_irq (include/linux/instrumented.h:55 include/linux/atomic/atomic-instrumented.h:1301 include/asm-generic/qspinlock.h:111 include/linux/spinlock.h:187 include/linux/spinlock_api_smp.h:143 kernel/locking/spinlock.c:174)
+  ? __pfx__raw_spin_lock_irq (kernel/locking/spinlock.c:183)
+  ? try_to_wake_up (include/linux/spinlock.h:571 kernel/sched/core.c:4292)
+  handle_softirqs (kernel/softirq.c:622)
+  ? __pfx_handle_softirqs (include/linux/wait_bit.h:77)
+  ? __hrtimer_rearm_deferred (kernel/time/hrtimer.c:707 kernel/time/hrtimer.c:2141 kernel/time/hrtimer.c:2161)
+  do_softirq (kernel/softirq.c:523 (discriminator 20) kernel/softirq.c:510 (discriminator 20))
+  </IRQ>
+  <TASK>
+  __local_bh_enable_ip (kernel/softirq.c:450)
+  inet_stream_connect (net/ipv4/af_inet.c:756)
+  __sys_connect (net/socket.c:2154)
+  ? __pfx___sys_connect (net/socket.c:2136)
+  ? __sys_setsockopt (include/linux/file.h:63 include/linux/file.h:83 net/socket.c:2385)
+  __x64_sys_connect (net/socket.c:2160 net/socket.c:2157 net/socket.c:2157)
+  ? fpregs_assert_state_consistent (include/linux/instrumented.h:82 include/asm-generic/bitops/instrumented-non-atomic.h:141 include/linux/thread_info.h:133 arch/x86/kernel/fpu/core.c:912)
+  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
+  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+ RIP: 0033:0x4216eb
+ Code: 48 89 e5 48 83 ec 10 89 55 f8 48 89 75 f0 89 7d fc e8 b9 ec 02 00 8b 55 f8 48 8b 75 f0 41 89 c0 8b 7d fc b8 2a 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 2d 44 89 c7 89 45 fc e8 12 ed 02 00 8b 45 fc
+All code
+========
+   0:	48 89 e5             	mov    %rsp,%rbp
+   3:	48 83 ec 10          	sub    $0x10,%rsp
+   7:	89 55 f8             	mov    %edx,-0x8(%rbp)
+   a:	48 89 75 f0          	mov    %rsi,-0x10(%rbp)
+   e:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  11:	e8 b9 ec 02 00       	call   0x2eccf
+  16:	8b 55 f8             	mov    -0x8(%rbp),%edx
+  19:	48 8b 75 f0          	mov    -0x10(%rbp),%rsi
+  1d:	41 89 c0             	mov    %eax,%r8d
+  20:	8b 7d fc             	mov    -0x4(%rbp),%edi
+  23:	b8 2a 00 00 00       	mov    $0x2a,%eax
+  28:	0f 05                	syscall
+  2a:*	48 3d 00 f0 ff ff    	cmp    $0xfffffffffffff000,%rax		<-- trapping instruction
+  30:	77 2d                	ja     0x5f
+  32:	44 89 c7             	mov    %r8d,%edi
+  35:	89 45 fc             	mov    %eax,-0x4(%rbp)
+  38:	e8 12 ed 02 00       	call   0x2ed4f
+  3d:	8b 45 fc             	mov    -0x4(%rbp),%eax
+
+Code starting with the faulting instruction
+===========================================
+   0:	48 3d 00 f0 ff ff    	cmp    $0xfffffffffffff000,%rax
+   6:	77 2d                	ja     0x35
+   8:	44 89 c7             	mov    %r8d,%edi
+   b:	89 45 fc             	mov    %eax,-0x4(%rbp)
+   e:	e8 12 ed 02 00       	call   0x2ed25
+  13:	8b 45 fc             	mov    -0x4(%rbp),%eax
+ RSP: 002b:00007fbe0147b1d0 EFLAGS: 00000293 ORIG_RAX: 000000000000002a
+ RAX: ffffffffffffffda RBX: 000000000000000a RCX: 00000000004216eb
+ RDX: 0000000000000010 RSI: 00007fbe0147b200 RDI: 000000000000000a
+ RBP: 00007fbe0147b1e0 R08: 0000000000000000 R09: 0000000000000000
+ R10: 00007fbe0147b1f8 R11: 0000000000000293 R12: 00007fbe0147b1f8
+ R13: 00007fbe0157b678 R14: 00007fbe0147b1f4 R15: 00007fffd4bc16c0
+  </TASK>
+
+ Allocated by task 90:
+  kasan_save_stack (mm/kasan/common.c:57)
+  kasan_save_track (mm/kasan/common.c:78)
+  __kasan_kmalloc (mm/kasan/common.c:398 mm/kasan/common.c:415)
+  __kmalloc_cache_noprof (include/linux/kasan.h:263 mm/slub.c:5489)
+  subflow_create_ctx (include/linux/slab.h:988 include/linux/slab.h:1309 net/mptcp/subflow.c:1845)
+  subflow_ulp_init (net/mptcp/subflow.c:1977)
+  tcp_set_ulp (net/ipv4/tcp_ulp.c:146 net/ipv4/tcp_ulp.c:167)
+  mptcp_subflow_create_socket (net/mptcp/subflow.c:1806)
+  __mptcp_nmpc_sk.part.0 (net/mptcp/protocol.c:111 net/mptcp/protocol.c:143)
+  mptcp_connect (net/mptcp/protocol.c:139 net/mptcp/protocol.c:4009)
+  __inet_stream_connect (net/ipv4/af_inet.c:684)
+  inet_stream_connect (net/ipv4/af_inet.c:755)
+  __sys_connect (net/socket.c:2154)
+  __x64_sys_connect (net/socket.c:2160 net/socket.c:2157 net/socket.c:2157)
+  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
+  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+
+ Freed by task 22:
+  kasan_save_stack (mm/kasan/common.c:57)
+  kasan_save_track (mm/kasan/common.c:78)
+  kasan_save_free_info (mm/kasan/generic.c:584)
+  __kasan_slab_free (mm/kasan/common.c:253 mm/kasan/common.c:285)
+  kvfree_rcu_cb (include/linux/kasan.h:235 mm/slub.c:2677 mm/slub.c:6377 mm/slub.c:6662)
+  rcu_core (kernel/rcu/tree.c:2645 kernel/rcu/tree.c:2897)
+  handle_softirqs (kernel/softirq.c:622)
+  run_ksoftirqd (kernel/softirq.c:1076 kernel/softirq.c:1068)
+  smpboot_thread_fn (kernel/smpboot.c:160)
+  kthread (kernel/kthread.c:436)
+  ret_from_fork (arch/x86/kernel/process.c:158)
+  ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
+
+ Last potentially related work creation:
+  kasan_save_stack (mm/kasan/common.c:57)
+  kasan_record_aux_stack (mm/kasan/generic.c:556)
+  __call_rcu_common.constprop.0 (kernel/rcu/tree.c:3159)
+  tcp_cleanup_ulp (net/ipv4/tcp_ulp.c:124)
+  tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2437)
+  inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1282)
+  __tcp_close (net/ipv4/tcp.c:3299)
+  __mptcp_close_ssk (net/mptcp/protocol.c:2648)
+  mptcp_destroy_common (net/mptcp/protocol.c:3442 (discriminator 1))
+  mptcp_destroy (net/mptcp/protocol.c:3651)
+  __mptcp_destroy_sock (net/mptcp/protocol.c:3284)
+  __mptcp_close (net/mptcp/protocol.c:3386)
+  mptcp_close (net/mptcp/protocol.c:3401)
+  inet_release (net/ipv4/af_inet.c:442)
+  __sock_release (net/socket.c:710)
+  sock_close (net/socket.c:1501 (discriminator 1))
+  __fput (fs/file_table.c:512)
+  fput_close_sync (fs/file_table.c:617)
+  __x64_sys_close (fs/open.c:1511 fs/open.c:1496 fs/open.c:1496)
+  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
+  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+
+ Second to last potentially related work creation:
+  kasan_save_stack (mm/kasan/common.c:57)
+  kasan_record_aux_stack (mm/kasan/generic.c:556)
+  kvfree_call_rcu (mm/slab_common.c:1288)
+  tcp_cleanup_ulp (net/ipv4/tcp_ulp.c:124)
+  tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2437)
+  inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1282)
+  __tcp_close (net/ipv4/tcp.c:3299)
+  __mptcp_close_ssk (net/mptcp/protocol.c:2648)
+  mptcp_destroy_common (net/mptcp/protocol.c:3442 (discriminator 1))
+  mptcp_destroy (net/mptcp/protocol.c:3651)
+  __mptcp_destroy_sock (net/mptcp/protocol.c:3284)
+  __mptcp_close (net/mptcp/protocol.c:3386)
+  mptcp_close (net/mptcp/protocol.c:3401)
+  inet_release (net/ipv4/af_inet.c:442)
+  __sock_release (net/socket.c:710)
+  sock_close (net/socket.c:1501 (discriminator 1))
+  __fput (fs/file_table.c:512)
+  fput_close_sync (fs/file_table.c:617)
+  __x64_sys_close (fs/open.c:1511 fs/open.c:1496 fs/open.c:1496)
+  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
+  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+
+ The buggy address belongs to the object at ffff88800cc13c00
+  which belongs to the cache kmalloc-512 of size 512
+ The buggy address is located 200 bytes inside of
+  freed 512-byte region [ffff88800cc13c00, ffff88800cc13e00)
+
+ The buggy address belongs to the physical page:
+ page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0xcc10
+ head: order:2 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+ flags: 0x100000000000040(head|node=0|zone=1)
+ page_type: f5(slab)
+ raw: 0100000000000040 ffff888007042c80 dead000000000100 dead000000000122
+ raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
+ head: 0100000000000040 ffff888007042c80 dead000000000100 dead000000000122
+ head: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
+ head: 0100000000000002 ffffffffffffff01 00000000ffffffff 00000000ffffffff
+ head: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000000
+ page dumped because: kasan: bad access detected
+
+ Memory state around the buggy address:
+  ffff88800cc13b80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+  ffff88800cc13c00: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ >ffff88800cc13c80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                                               ^
+  ffff88800cc13d00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+  ffff88800cc13d80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ ==================================================================
+
+The freeing path cannot dequeue the entry itself: the list is per-CPU
+and only the CPU that queued the subflow may touch it, as
+tcp_release_cb_override() already notes.
+
+Delay the free instead. Add MPTCP_DELEGATE_DEAD.
+mptcp_subflow_free_ctx() sets it and frees the context only if the
+subflow is not scheduled, while mptcp_napi_poll() frees it if the dead
+bit is set when it clears the scheduled bit. Either
+mptcp_subflow_free_ctx() gets there first, sees the scheduled bit and
+leaves the free to mptcp_napi_poll(), or mptcp_napi_poll() gets there
+first, does not see the dead bit and mptcp_subflow_free_ctx() does the
+free.
+
+Also skip mptcp_subflow_process_delegated() once the dead bit is set.
+subflow_ulp_release() has already dropped the msk reference by then, so
+the pending actions must not run.
+
+Finally, move delegated_status out of struct_group(reset).
+mptcp_subflow_ctx_reset() clears that group on disconnect, and clearing
+the scheduled bit while the entry is still queued would let
+mptcp_subflow_free_ctx() free a context the napi list still points to.
+delegated_node is already outside the group.
+
+Fixes: b19bc2945b40 ("mptcp: implement delegated actions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-4-278042217e8d@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Inlined the upstream helper's atomic check in the three existing teardown paths. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../qcom/iris/iris_hfi_gen2_response.c        | 39 ++++++++++++-------
- 1 file changed, 26 insertions(+), 13 deletions(-)
+ net/mptcp/protocol.c | 17 ++++++++++++++---
+ net/mptcp/protocol.h |  8 ++++++--
+ net/mptcp/subflow.c  | 13 ++++++++++---
+ 3 files changed, 30 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
-index 0c4ee6361e40..d37e942b5dcc 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
-@@ -215,11 +215,15 @@ static int iris_hfi_gen2_handle_session_info(struct iris_inst *inst,
- 		break;
- 	case HFI_INFO_HFI_FLAG_DRAIN_LAST:
- 		info = "drain last flag";
--		ret = iris_inst_sub_state_change_drain_last(inst);
-+		/* stale after an aborted drain: not an error of the session */
-+		if (iris_inst_sub_state_change_drain_last(inst))
-+			info = "stale drain last flag (dropped)";
- 		break;
- 	case HFI_INFO_HFI_FLAG_PSC_LAST:
- 		info = "drc last flag";
--		ret = iris_inst_sub_state_change_drc_last(inst);
-+		/* stale after an aborted source change: not an error */
-+		if (iris_inst_sub_state_change_drc_last(inst))
-+			info = "stale drc last flag (dropped)";
- 		break;
- 	default:
- 		info = "unknown";
-@@ -350,20 +354,29 @@ static int iris_hfi_gen2_handle_output_buffer(struct iris_inst *inst,
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index abbc23ae3fc1e..d44e91ed30770 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -2537,8 +2537,12 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
+ 	 * reference owned by msk;
+ 	 */
+ 	if (!inet_csk(ssk)->icsk_ulp_ops) {
++		long old;
++
+ 		WARN_ON_ONCE(!sock_flag(ssk, SOCK_DEAD));
+-		kfree_rcu(subflow, rcu);
++		old = set_mask_bits(&subflow->delegated_status, 0, BIT(MPTCP_DELEGATE_DEAD));
++		if (!(old & BIT(MPTCP_DELEGATE_SCHEDULED)))
++			kfree_rcu(subflow, rcu);
+ 	} else {
+ 		/* otherwise tcp will dispose of the ssk and subflow ctx */
+ 		__tcp_close(ssk, 0);
+@@ -4224,10 +4228,13 @@ static int mptcp_napi_poll(struct napi_struct *napi, int budget)
+ 	delegated = container_of(napi, struct mptcp_delegated_action, napi);
+ 	while ((subflow = mptcp_subflow_delegated_next(delegated)) != NULL) {
+ 		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
++		long status;
+ 
+ 		bh_lock_sock_nested(ssk);
+ 		if (!sock_owned_by_user(ssk)) {
+-			mptcp_subflow_process_delegated(ssk, xchg(&subflow->delegated_status, 0));
++			status = xchg(&subflow->delegated_status, 0);
++			if (!(status & BIT(MPTCP_DELEGATE_DEAD)))
++				mptcp_subflow_process_delegated(ssk, status);
+ 		} else {
+ 			/* tcp_release_cb_override already processed
+ 			 * the action or will do at next release_sock().
+@@ -4235,11 +4242,15 @@ static int mptcp_napi_poll(struct napi_struct *napi, int budget)
+ 			 * CPU that scheduled it.
+ 			 */
+ 			smp_wmb();
+-			clear_bit(MPTCP_DELEGATE_SCHEDULED, &subflow->delegated_status);
++			status = set_mask_bits(&subflow->delegated_status,
++					       BIT(MPTCP_DELEGATE_SCHEDULED), 0);
+ 		}
+ 		bh_unlock_sock(ssk);
+ 		sock_put(ssk);
+ 
++		if (status & BIT(MPTCP_DELEGATE_DEAD))
++			kfree_rcu(subflow, rcu);
++
+ 		if (++work_done == budget)
+ 			return budget;
+ 	}
+diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
+index ce852c8bc524b..34c6949b84aee 100644
+--- a/net/mptcp/protocol.h
++++ b/net/mptcp/protocol.h
+@@ -448,8 +448,10 @@ DECLARE_PER_CPU(struct mptcp_delegated_action, mptcp_delegated_actions);
+ #define MPTCP_DELEGATE_SCHEDULED	0
+ #define MPTCP_DELEGATE_SEND		1
+ #define MPTCP_DELEGATE_ACK		2
++#define MPTCP_DELEGATE_DEAD		4
+ 
+-#define MPTCP_DELEGATE_ACTIONS_MASK	(~BIT(MPTCP_DELEGATE_SCHEDULED))
++#define MPTCP_DELEGATE_ACTIONS_MASK	(~(BIT(MPTCP_DELEGATE_SCHEDULED) | \
++					   BIT(MPTCP_DELEGATE_DEAD)))
+ /* MPTCP subflow context */
+ struct mptcp_subflow_context {
+ 	struct	list_head node;/* conn_list of subflows */
+@@ -511,11 +513,11 @@ struct mptcp_subflow_context {
+ 	u8	reset_reason:4;
+ 	u8	stale_count;
+ 
+-	long	delegated_status;
+ 	unsigned long	fail_tout;
+ 
+ 	);
+ 
++	long	delegated_status;
+ 	struct	list_head delegated_node;   /* link into delegated_action, protected by local BH */
+ 
+ 	u32	setsockopt_seq;
+@@ -551,6 +553,8 @@ mptcp_subflow_ctx_reset(struct mptcp_subflow_context *subflow)
+ 	memset(&subflow->reset, 0, sizeof(subflow->reset));
+ 	subflow->request_mptcp = 1;
+ 	WRITE_ONCE(subflow->local_id, -1);
++	set_mask_bits(&subflow->delegated_status,
++		      MPTCP_DELEGATE_ACTIONS_MASK, 0);
+ }
+ 
+ static inline u64
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index 034bc4186dc8d..2cadff63d4024 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -711,6 +711,7 @@ static void subflow_ulp_fallback(struct sock *sk,
+ void mptcp_subflow_drop_ctx(struct sock *ssk)
  {
- 	struct v4l2_m2m_ctx *m2m_ctx = inst->m2m_ctx;
- 	struct v4l2_m2m_buffer *m2m_buffer, *n;
-+	u32 hfi_flags = hfi_buffer->flags;
- 	struct iris_buffer *buf;
- 	bool found = false;
--	int ret;
+ 	struct mptcp_subflow_context *ctx = mptcp_subflow_ctx(ssk);
++	long old;
  
--	if (hfi_buffer->flags & HFI_BUF_FW_FLAG_LAST) {
--		ret = iris_inst_sub_state_change_drain_last(inst);
--		if (ret)
--			return ret;
-+	/*
-+	 * A LAST flag that no longer matches the state (the drain or source
-+	 * change was aborted by restarting OUTPUT) is dropped, but the buffer
-+	 * is still returned: bailing out here would leave it queued forever.
-+	 * A flag for a LAST already announced by a session info packet is
-+	 * kept.
-+	 */
-+	if (hfi_flags & HFI_BUF_FW_FLAG_LAST &&
-+	    !(inst->sub_state & IRIS_INST_SUB_DRAIN_LAST) &&
-+	    iris_inst_sub_state_change_drain_last(inst)) {
-+		dev_dbg(inst->core->dev, "stale drain last flag dropped\n");
-+		hfi_flags &= ~HFI_BUF_FW_FLAG_LAST;
+ 	if (!ctx)
+ 		return;
+@@ -722,7 +723,9 @@ void mptcp_subflow_drop_ctx(struct sock *ssk)
+ 			sock_put(ctx->conn);
  	}
  
--	if (hfi_buffer->flags & HFI_BUF_FW_FLAG_PSC_LAST) {
--		ret = iris_inst_sub_state_change_drc_last(inst);
--		if (ret)
--			return ret;
-+	if (hfi_flags & HFI_BUF_FW_FLAG_PSC_LAST &&
-+	    !(inst->sub_state & IRIS_INST_SUB_DRC_LAST) &&
-+	    iris_inst_sub_state_change_drc_last(inst)) {
-+		dev_dbg(inst->core->dev, "stale drc last flag dropped\n");
-+		hfi_flags &= ~HFI_BUF_FW_FLAG_PSC_LAST;
+-	kfree_rcu(ctx, rcu);
++	old = set_mask_bits(&ctx->delegated_status, 0, BIT(MPTCP_DELEGATE_DEAD));
++	if (!(old & BIT(MPTCP_DELEGATE_SCHEDULED)))
++		kfree_rcu(ctx, rcu);
+ }
+ 
+ void mptcp_subflow_fully_established(struct mptcp_subflow_context *subflow,
+@@ -1918,8 +1921,12 @@ static void subflow_ulp_release(struct sock *ssk)
  	}
  
- 	v4l2_m2m_for_each_dst_buf_safe(m2m_ctx, m2m_buffer, n) {
-@@ -388,10 +401,10 @@ static int iris_hfi_gen2_handle_output_buffer(struct iris_inst *inst,
- 	buf->attr &= ~BUF_ATTR_QUEUED;
- 	buf->attr |= BUF_ATTR_DEQUEUED;
+ 	mptcp_subflow_ops_undo_override(ssk);
+-	if (release)
+-		kfree_rcu(ctx, rcu);
++	if (release) {
++		long old = set_mask_bits(&ctx->delegated_status, 0, BIT(MPTCP_DELEGATE_DEAD));
++
++		if (!(old & BIT(MPTCP_DELEGATE_SCHEDULED)))
++			kfree_rcu(ctx, rcu);
++	}
+ }
  
--	buf->flags = iris_hfi_gen2_get_driver_buffer_flags(inst, hfi_buffer->flags);
-+	buf->flags = iris_hfi_gen2_get_driver_buffer_flags(inst, hfi_flags);
- 
- 	if (!buf->data_size && inst->state == IRIS_INST_STREAMING &&
--	    !(hfi_buffer->flags & HFI_BUF_FW_FLAG_LAST)) {
-+	    !(hfi_flags & HFI_BUF_FW_FLAG_LAST)) {
- 		buf->flags |= V4L2_BUF_FLAG_ERROR;
- 	}
- 
+ static void subflow_ulp_clone(const struct request_sock *req,
 -- 
-2.43.0
+2.53.0
 
