@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796756534;
-	b=pd9t4cwMHg38rBZtqOvPDh+gwdWBzeXU6laz0Mn1S38nR8bmyeYu8mqrVZal8jIHGDLD
-	 fW1RsSMtcIzsdfj3q8baqMndHxv60x4wmbeMNWSTim4YlpF8JZquTgEgzH/5Xpxs3c6t/
-	 lR6+iYE9txy+m3Up7K7tmGb7qTI7Fc0T2CRepYZQb11w5SjBYa1cmnx2g74KBmDtg+b27
-	 ePaCbRs+x5/jYD9GkazIUcNucx4ngrO7lWqPo+Z08IXZSWZYSPD8KhYhlBYBz6Eld5Ajt
-	 rJ6IUGyItH0XE3l2irRtayzhMJYLHstphinBxAscteiGNSnUBECrgEPewwuuvBhuuqw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756534;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=opfWYvgdj8NaBkmTDowq80S8tchX+iQgF15zyBGjLms=;
-	b=WA+u3OuoOHSwjFRnbuLcMZ8nm4djBZO8lKIZwSrCfeyqitt3lPPYssSqE+BQrkmBzlBu
-	 Th0423fCfVeLLGp4Dll6btgx20P3LfjqFhzg347rTE/6VGeyZmhravK6QeW2if5yMvYHP
-	 yRlNkcILVKTajv3AyxQRdFATpANxvK7BLZx7q1thlnfd5RhM4sL3/A9/tOJ6xPoQIX52w
-	 xWhabxrOSlGr/H87+e/RldvxZXxUWRQoo5rI1Jk1eeVz043ygGm/LMTct/bPWI0zrGzbh
-	 jSQaJiywQdOHtvkXQNseewA7/hyHqlrF69R5FBYtnZscTICIz+oCd12oyJw68a6rCog==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChVoKUWL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796756572;
+	b=I6rYegBLmIvfS5dD5HfjxERZ9AygB8Gm4KN6a8pqt3L2RCNRy8+Jkdwsj15Y+wXPNeGo
+	 WgPbuHsy39lMz+P6qOe1b3MDxrIQ3cAdAFuROB06qaPFy18GyJX2076oha/JLGEWQEwpT
+	 2UUlF+RbdUoM7FV1TXNxC0GtesOTtvNvjPCpToyaoft4CASNk4s1NmnF1VbREd7kg44Y3
+	 bCgThinsQv+EUX7tqVNotLsCyZHasYp/Sd5E1srAoTdQNMFSy4rEoZlTVHvOvjQf50mjE
+	 ZyYMNMGedwYB/Rdm+3zwIjMoo5F+Ncp8cdLA0YYFS3Vtdgj3U76z9feR1BCvWOKGs8w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756572;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=2JlBuiZtlRJRkGn/dZHJRzi/T1Y58mNnMUb5DdRZp4Y=;
+	b=eD8zvz8+nw4HiiDq7GbXY2mF2iLRp7mgxOGZ8d2ciKLkkq4wE5x7lgGVuTU9ElTskqWE
+	 FT/HMzayp5w16I/OA41vGsb5FMIpbIYu5C8Xh3+Hb2WugZENVbogw0JUuYZHC5nxEwomW
+	 OUN5vKbIQbkjnJVpF+d1JNB/arX6RXBFpfD5la0FWQ6Miocu/AFbp7Epxrvqcbdi4BD7a
+	 9+fqzk1ipTXs9+qTAW3TNeycklsCOwJEnx1LiXpECLQj3zZIEG1KlvfXIOTmwezwbkfoW
+	 VFDvqbrKBU3wFIOokGxlTOXK1Caz8TkKCX0mk3Atnwh/NVsIbMqNOdCAQXDdC4C4KAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmx.net;
+	spf=pass smtp.mailfrom=gmx.net;
+	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=f37YqatX;
+	arc=none smtp.remote-ip=212.227.15.19
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE6860A382D;
-	Tue,  8 Dec 2026 19:02:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02DC3606A68C
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 19:02:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02DC3606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChVoKUWL
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796756534;
-	b=AgeFFxF0DsHJS33Ewu6wJejcHvBfY6EPPqA7biLygy7/nqtqCGc1t+tIih1bDgJ0Fzxe
-	 7aageQ5Mq8dqGdp8Lqo+2XaQi1fmDX0Zt1IoOoL2egLuSAUoMx77Fv+WRjt2ThZmzxFdw
-	 PaSqgKdHoM/5921yY6TQoLQKKL0Xc0sBceRJDTkgyka0SFYEX4VTPh1q9hc2oLp6V/hDc
-	 KCeQpoS+EJFg90FEDETGJggTgX3/HSt8P9nwbHs3qcAKEu8/swwnTdJYoPk/AEhEvMg8c
-	 MoNabMrK6hIzSQN0W3p/y6fxqQZxS8QnsIJIpIXZDHlTS/8b0dosqDhzSl7c1xSrMsA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796756534;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=opfWYvgdj8NaBkmTDowq80S8tchX+iQgF15zyBGjLms=;
-	b=Q7PJEtbOTOd+MbcxZq+mpysN9rSezyvDDyOlYsOEbYxKTJ9fkF91M8CeXhcd7FtXedjd
-	 j0Se1b1KIHNPM+qujpk6iXFPR2C24uWD3ZTxYV6fWqssXP48Ipx6shn6jB6gT/eJ8ENSM
-	 tJFR+au6hwTBbrdr0J/HfrKguXeW8UKebGhR7tZ4g9FITdx4jxJ59yFMY/Ej3lffwgqOE
-	 pHwa5+HmYEBDrIGzVOwk1Hb0dH0ttkTbkRflQv77Z+JUDQHP8z6cq34x4wdlYJdaGMTgl
-	 acme7u+vXtg9B2UKw43SIjni6+UiPnIhKY7HwDsMHS7vx/7yYvtpzQBKroWvGmAz9UA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 991B61F00A1F;
-	Tue,  8 Dec 2026 19:02:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756534;
-	bh=opfWYvgdj8NaBkmTDowq80S8tchX+iQgF15zyBGjLms=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ChVoKUWLxnCYbu47jQh834uTXyKBv5gqS/K+9CLRGBJfhygHBQV8e4lhD8wAT5BCl
-	 0v51KX/YOWM2z0PiXJEF1kG0lRTtAYHvHaKs0IjuAoAylq3W+HJsitShPuKAyie7Kj
-	 B2C79z1N+Gpj3to/+XgUKzqJF4SVX2+0JM1wQgDhqZgzvoSeaDReTWCHCjzaFyITgg
-	 54MoIsoVBSjAqq9vLxNFnTDvpnfVgbpl0enQcYV8drWaV09k+q6hM88pVZaJW7xr/B
-	 CQNDwlxUbba9smAaljyx+EIoAByZ+1bxiB/lkhsUSZLnjJjDVf0T5UB8eFSgHaz7pI
-	 fdH4/hZyTyLoA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 20D8D514EF;
-	Tue,  8 Dec 2026 19:02:10 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Tue, 08 Dec 2026 20:02:18 +0100
-Subject: [PATCH v7 16/17] ntfs: write through the page cache when direct
- I/O hits a hole
+	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=f37YqatX
+DKIM2-Signature:  i=1; m=1; t=1796756569;
+ mf=PHdhaHJlbnN0QGdteC5uZXQ+;
+ rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.net;
+ s=s31663417:rsa-sha256:giJQK/oRIjiqlDywVYYQv5iIcOjS
+   dcmBdIIdvZldklazSXXXD5gPhoSEyR7V1NSdzVajFQFDePO/NL+lUf1kF/PpAPFw7BNGVcenLgR
+   XiwRAyNvanXh5Ao/kxDIqE73FxaAX2qGwYxhdKsVbrpgbY6sRQ6nIuTfzmJpocqNy6QOZk/2zKO
+   rz/0VWkooEY7e468xJBHCZTgJZXdCXnOf4h7fc2brUNAKT0K+EeAE49UX6eaUZQh7QvmS4rg7c7
+   wmtFQf9N/l1Ip9n0UDb20p10279Kd9VC87GcEE7tDXR3S/NhWjWqwAVDeCPZWC/QmDWdDnbE6zi
+   t9c1PIDZGOVJPg==;
+Message-Instance:  m=1;
+ h=sha256:
+   DiZMZjUfxoVyWNcFFeTDgSDTTk1QW61HTBGPieUPjW0=:
+   M/4LFfD9tF8Dang5aPt96G3pnKcfjhNSugxKf5IKvV8=,
+  sha512:
+   4DLRvp5kYzI3xW8Nqr/9o0HEtjjHm2rZpXQkQjN4bcEMzS06G0MZrGrw2k9E5n5JxWZYPfeomIsnBbZjlp70BA==:
+   z9KPDvBhr2Cz/G/qgFuSAvnaOg51fEIkE3UeeEoSUczpsj4dCXlHvZEO0zcSuKQ4dDWD1NuDYnkI/KYl0C5ZhQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
+	s=s31663417; t=1796756563; x=1797361363; i=wahrenst@gmx.net;
+	bh=2JlBuiZtlRJRkGn/dZHJRzi/T1Y58mNnMUb5DdRZp4Y=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=f37YqatXXJ2zzUXd4ghbXnOdsIT+9MsHt6oXOqpPVTpFI5wpKFYmJ83ZFRyk30kd
+	 fZpGlaZHy0fHVR8jDrJGd9JT1HHsDlwejgdI5BOKAmV5TWE8YLdyyAJsiqdyNpiXT
+	 OnS1Fo3Kjorh4gwyL61/nmCgFXo12xRoGxSU52z+rPPI86L234IDzuAD6kHce6uAz
+	 XBp6rhUPpkgD+XKVj0HvHNUEVTzKq1gl/Oy/Zl/0Y1W/fgtDF6zfnhwz8E7eS4/wB
+	 2bTpJH4c94DI3Cjf6OXhUcIALKyqtoYZ4XpaPGp5B11T5MW7aG+PyCPWC7T/KwxsA
+	 IpEzdN+KfT7VgHHeSg==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1Mdeb5-1yAcOQ0At7-00lV9s; Tue, 08
+ Dec 2026 20:02:43 +0100
+Message-ID: <b3c587c9-49d0-4974-a75a-e6216326e719@gmx.net>
+Date: Tue, 8 Dec 2026 20:02:40 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,213 +81,274 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-b4-ntfs-delalloc-fixes-v7-16-10746df5a0fa@proton.me>
-References: <20261208-b4-ntfs-delalloc-fixes-v7-0-10746df5a0fa@proton.me>
-In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v7-0-10746df5a0fa@proton.me>
-To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Baolin Liu <liubaolin12138@163.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7197;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=nh2R34uIzGAQh/yipEAuv3MIfFnsTwmwDeSiV37Ckgg=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyJEN2syDmux+O/H7nOcttHtHnmduXk2V7X2vwu583Wk
- bkSuGFxRykLgxgXg6yYIkvH/xshPiHfPi2L0+qDmcPKBDKEgYtTACZybQkjw2LWytTLH5dLvw9k
- TmFjUnj4/xt3sbyk/eFXrk0C4u7z5jIy/Ik5G8Zg16lg47qA7fCdz2EveWqmaV5nKU77cKnfROg
- GAwA=
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mmc: sdhci-brcmstb: wait for forced card detect before
+ power-on on BCM2712
+To: Artem Martus <artemmartus2012@gmail.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, Kamal Dasu
+ <kamal.dasu@broadcom.com>, Al Cooper <alcooperx@gmail.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Ulf Hansson <ulfh@kernel.org>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Andrea della Porta <andrea.porta@suse.com>
+Cc: linux-mmc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261208-bcm2712-emmc-cd-power-v1-1-15c56ffe6e74@gmail.com>
+Content-Language: en-US
+From: Stefan Wahren <wahrenst@gmx.net>
+Autocrypt: addr=wahrenst@gmx.net; keydata=
+ xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
+ IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
+ NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
+ JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
+ TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
+ f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
+ V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
+ aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
+In-Reply-To: <20261208-bcm2712-emmc-cd-power-v1-1-15c56ffe6e74@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:DRjgIfHkQaY44Zumowvym6ROC1rf3QeYPH5lU/mR3FHzzeJRZUx
+ u1UDjRZ/QANuBRb+1hM3B4qSaeGiA5UQIGtpBjrriHj7bvZCKJxZdEz+e6ZyWkrUoBq9ob+
+ FFh61t2o3gbUFkj87dP99ORtke5k/QTQInsszoLSqNyYyID9lk3oMKcbYmHTSbKqsFXkuzz
+ jUb2avj5QyxUJpxjA6fZA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:XYpT+izSVIY=;pXmMOTP/vkjlWwepOK1m4Xbbste
+ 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
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Hi,
 
-A direct I/O write into a hole allocates the clusters
-in ntfs_write_da_iomap_begin_non_resident(): ntfs_attr_map_cluster()
-puts the new cluster numbers into the runlist, and the data reaches them
-only when the bios complete. Buffered reads that do not take the inode
-lock (page faults, splice()), and any read once an asynchronous write
-has dropped it, map the new clusters in that window and read what they
-held before, data of deleted files. The partial clusters at the start
-and the end of the write are zeroed on disk only after the runlist shows
-them, which opens the same window for the parts the write does
-not cover; a reader can leave the old data in the page cache there.
-initialized_size covers the write before it is issued, so appending
-writes are affected as well.
+Am 08.12.26 um 10:41 schrieb Artem Martus:
+> On a BCM2712 Compute Module 5 the eMMC is sometimes found only after
+> ~134 seconds. Until then every command gets no interrupt and is ended
+> by the 10 s software timer; err_stats shows 13 request timeouts.
+>
+> sdhci_brcmstb_cfginit_2712() forces card presence through the SDCD test
+> override (SDIO_CFG_CTRL_SDCD_N_TEST_EN) for non-removable and polled
+> slots. A bootloader may hand the controller over with the override off.
+> U-Boot releases before v2026.07 do so for the CM5 eMMC, leaving
+> SD_PIN_SEL in SD mode and PRESENT_STATE reporting no card; U-Boot fixed
+> its side in "mmc: bcmstb: Fix non-removable check in bcm2712 init"
+> (8de24e226d74 in the U-Boot tree). After cfginit turns the override on,
+> card detect debounces for one to two milliseconds. The core switches SD
+> Bus Power on roughly 1 ms after the reset, and if card detect still
+> reads absent at that moment the controller clears the power bit again:
+> POWER_CONTROL reads back 0x0e instead of 0x0f. sdhci_set_power_noreg()
+> caches host->pwr and never writes the same value twice, so the bus
+> stays unpowered until mmc_rescan_try_freq() runs out of retries at the
+> first frequency and power-cycles the card.
+>
+> Before switching power on for a forced-present card, wait up to 50 ms
+> for PRESENT_STATE to report the card present and stable.
+>
+> Tested on a Compute Module 5 whose U-Boot predates the fix above, with
+> this change backported to the Raspberry Pi 6.13 kernel: 40 of 40 warm
+> reboots found the eMMC at 0.9-1.2 s; without it, the stall recurred
+> within a few reboots. The tested build also re-wrote the power bit if
+> it read back clear after the write; that never triggered in the 40
+> boots and is left out here. A diagnostic build caught the drop on a
+> stall-prone boot (POWER_CONTROL 0x0e right after writing 0x0f, card
+> detect not yet present); after waiting for card detect and writing the
+> bit again it brought the card up at 0.92 s instead of 133.9 s. Mainline
+> has no CM5 device tree yet; on mainline this patch has been
+> build-tested only (arm64 defconfig, W=3D1).
+>
+> The diagnosis and this patch were produced with the help of an AI
+> coding assistant (Claude, by Anthropic) and reviewed by the submitter,
+> who ran the hardware tests described above.
+Try to make it easier to read for reviewers by dropping unnecessary=20
+informations (e.g. timings, magic hex values, downstream stuff, AI note).
+>
+> Link: https://github.com/home-assistant/operating-system/pull/3700#issue=
+comment-4430229511
+> Fixes: 78d08697e393 ("mmc: sdhci-brcmstb: Add BCM2712 support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Artem Martus <artemmartus2012@gmail.com>
+> ---
+> Mainline was build-tested only (arm64 defconfig, W=3D1). The hardware re=
+sults
+> in the changelog come from the same change on the Raspberry Pi 6.13 kern=
+el;
+> a pull request for the Raspberry Pi kernel will follow.
+> ---
+>   drivers/mmc/host/sdhci-brcmstb.c | 34 ++++++++++++++++++++++++++++++++=
++-
+>   1 file changed, 33 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/mmc/host/sdhci-brcmstb.c b/drivers/mmc/host/sdhci-b=
+rcmstb.c
+> index 7c17a3cd6a6c..90474b08e9e8 100644
+> --- a/drivers/mmc/host/sdhci-brcmstb.c
+> +++ b/drivers/mmc/host/sdhci-brcmstb.c
+> @@ -293,6 +293,38 @@ static void sdhci_brcmstb_cfginit_2712(struct sdhci=
+_host *host)
+>   	}
+>   }
+>  =20
+> +/*
+> + * sdhci_brcmstb_cfginit_2712() forces card presence through the SDCD t=
+est
+> + * override for non-removable and polled slots, and card detect then ta=
+kes a
+> + * millisecond or two to report the card. If SD Bus Power is switched o=
+n
+> + * before that, the controller clears the bit again, and
+> + * sdhci_set_power_noreg(), which caches host->pwr, never writes it a s=
+econd
+> + * time: every command then times out until the core power-cycles the c=
+ard.
+> + */
+> +static void sdhci_brcmstb_wait_cd_2712(struct sdhci_host *host)
+> +{
+> +	u32 want =3D SDHCI_CARD_PRESENT | SDHCI_CD_STABLE;
+> +	u32 present;
+> +
+> +	if (!(host->mmc->caps & (MMC_CAP_NONREMOVABLE | MMC_CAP_NEEDS_POLL)))
+> +		return;
+> +
+> +	if (read_poll_timeout(sdhci_readl, present, (present & want) =3D=3D wa=
+nt,
+> +			      100, 50000, false, host, SDHCI_PRESENT_STATE))
+> +		dev_warn(mmc_dev(host->mmc),
+> +			 "forced card detect not settled before power-on (present %08x)\n",
+> +			 present);
+Is this safe against a possible log flood?
 
-Reproducer: fill the free space of a volume with a marker pattern and
-delete it, create a sparse file, and fill its holes with O_DIRECT writes
-while other processes read the clusters being written through new
-mappings and splice() after dropping the page cache. The marker shows
-up within the first two writes, with 4 KiB and with 64 KiB clusters.
+This approach looks similar to SDHCI_ARASAN_QUIRK_ENSURE_CD_STABLE.=20
+Should we move the SDIO_CFG_CTRL_SDCD_N_TEST_LEV handling into a reset=20
+callback like sdhci_arasan_reset() ?
 
-NTFS has no unwritten extents to hide the clusters until the data
-is there, so do what ext2 and gfs2 do: ->iomap_begin() returns -ENOTBLK
-for a hole instead of allocating, and ntfs_dio_write_iter() writes
-the rest of the request through the page cache with delayed allocation.
-That fallback was not reached before, and it had two bugs: it wrote back
-the wrong range, and when the buffered write failed it lost the bytes
-direct I/O had written. Use direct_write_fallback() for this fallback,
-and write back the parts of the edge clusters that the buffered write
-zeroed in the page cache. A NOWAIT write gets -EAGAIN at a hole, since
--ENOTBLK makes iomap wait for the bios it has already submitted.
-Overwrites of allocated clusters stay direct. The only clusters direct
-I/O still allocates are those of a delalloc run whose folios are gone
-(writeback failed to allocate it); zero them on disk before the runlist
-shows them, like a write fault does, instead of zeroing only the partial
-clusters at the edges after they are mapped.
-
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- fs/ntfs/file.c  | 36 ++++++++++++++++++------------------
- fs/ntfs/iomap.c | 41 ++++++++++++++++++-----------------------
- 2 files changed, 36 insertions(+), 41 deletions(-)
-
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 8454acef4cd..c67a66eec82 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -779,9 +779,11 @@ static ssize_t ntfs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
- 		goto out;
- 
- 	if (iov_iter_count(from)) {
--		loff_t offset, end;
-+		struct address_space *mapping = iocb->ki_filp->f_mapping;
-+		u32 cs = NTFS_I(file_inode(iocb->ki_filp))->vol->cluster_size;
-+		loff_t pos = iocb->ki_pos;
- 		ssize_t written;
--		int ret2;
-+		int err;
- 
- 		if (iocb->ki_flags & IOCB_NOWAIT) {
- 			if (!ret)
-@@ -789,7 +791,6 @@ static ssize_t ntfs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
- 			goto out;
- 		}
- 
--		offset = iocb->ki_pos;
- 		iocb->ki_flags &= ~IOCB_DIRECT;
- 
- 		/*
-@@ -801,22 +802,21 @@ static ssize_t ntfs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
- 		written = iomap_file_buffered_write(iocb, from,
- 				ntfs_write_iomap_next, &ntfs_iomap_copy_ops,
- 				NULL);
--		if (written < 0) {
--			ret = written;
--			goto out;
--		}
--
--		ret += written;
--		end = iocb->ki_pos + written - 1;
--		ret2 = filemap_write_and_wait_range(iocb->ki_filp->f_mapping,
--				offset, end);
--		if (ret2) {
--			ret = ret2;
--			goto out;
-+		/*
-+		 * The write zeroed the parts of its edge clusters that it does
-+		 * not cover in the page cache: write them back with the data.
-+		 */
-+		if (written > 0) {
-+			loff_t start = round_down(pos, cs);
-+			loff_t end = round_up(iocb->ki_pos, cs) - 1;
-+
-+			err = filemap_write_and_wait_range(mapping, start, end);
-+			if (err) {
-+				iocb->ki_pos -= written;
-+				written = err;
-+			}
- 		}
--		invalidate_mapping_pages(iocb->ki_filp->f_mapping,
--					 offset >> PAGE_SHIFT,
--					 end >> PAGE_SHIFT);
-+		ret = direct_write_fallback(iocb, from, ret, written);
- 	}
- 
- out:
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index 4b49ea43288..a43cb1b315c 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -742,6 +742,16 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 	zero_new = (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
- 		    (offset | length) & vol->cluster_size_mask) ||
- 		   ntfs_iomap_flags & NTFS_IOMAP_FLAGS_ZERO_NEW;
-+	/*
-+	 * Direct I/O does not fill holes: the new clusters would be in the
-+	 * runlist, readable by buffered reads, page faults and splice(),
-+	 * before the data reaches them.  ntfs_dio_write_iter() writes the
-+	 * rest of the request through the page cache instead.  It can still
-+	 * allocate a delalloc run whose folios are gone (writeback failed to
-+	 * allocate it), so zero what it allocates before the runlist shows it.
-+	 */
-+	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_DIO)
-+		zero_new = true;
- 	down_write(&ni->runlist.lock);
- 	/*
- 	 * ntfs_writeback_range() checked the uncopied range under an earlier
-@@ -757,11 +767,18 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 	}
- 	err = ntfs_attr_map_cluster(ni, vcn, &start_lcn, &lcn_count,
- 			max_clu_count, &balloc, update_mp,
--			ntfs_iomap_flags & NTFS_IOMAP_FLAGS_WRITEBACK, zero_new);
-+			ntfs_iomap_flags & (NTFS_IOMAP_FLAGS_WRITEBACK |
-+					    NTFS_IOMAP_FLAGS_DIO), zero_new);
- 	up_write(&ni->runlist.lock);
- 	mutex_unlock(&mrec_ni->mrec_lock);
- 	if (err)
- 		return err;
-+	/*
-+	 * -ENOTBLK makes iomap wait for the bios already submitted before
-+	 * ntfs_dio_write_iter() falls back, which a NOWAIT write must not do.
-+	 */
-+	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_DIO && start_lcn == LCN_HOLE)
-+		return flags & IOMAP_NOWAIT ? -EAGAIN : -ENOTBLK;
- 
- 	iomap->bdev = inode->i_sb->s_bdev;
- 	iomap->offset = offset;
-@@ -781,28 +798,6 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 
- 	iomap->addr = ntfs_cluster_to_bytes(vol, start_lcn) + vcn_ofs;
- 
--	if (balloc == true) {
--		if (flags & IOMAP_DIRECT) {
--			loff_t end = offset + length;
--
--			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
--					end < ni->initialized_size))
--				err = ntfs_dio_zero_range(inode,
--							  start_lcn <<
--							  vol->cluster_size_bits,
--							  vol->cluster_size);
--			if (!err && lcn_count > 1 &&
--			    (iomap->length & vol->cluster_size_mask &&
--			     end < ni->initialized_size))
--				err = ntfs_dio_zero_range(inode,
--							  (start_lcn + lcn_count - 1) <<
--							  vol->cluster_size_bits,
--							  vol->cluster_size);
--		}
--		if (err < 0)
--			return err;
--	}
--
- 	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
- 	    iomap->offset + iomap->length > ni->initialized_size) {
- 		err = ntfs_attr_set_initialized_size(ni,
-
--- 
-2.56.1
-
+Best regards
+> +}
+> +
+> +static void sdhci_brcmstb_set_power_2712(struct sdhci_host *host,
+> +					 unsigned char mode, unsigned short vdd)
+> +{
+> +	if (mode !=3D MMC_POWER_OFF && !host->pwr)
+> +		sdhci_brcmstb_wait_cd_2712(host);
+> +
+> +	sdhci_set_power_and_bus_voltage(host, mode, vdd);
+> +}
+> +
+>   static void sdhci_brcmstb_set_72116_uhs_signaling(struct sdhci_host *h=
+ost, unsigned int timing)
+>   {
+>   	struct sdhci_pltfm_host *pltfm_host =3D sdhci_priv(host);
+> @@ -342,7 +374,7 @@ static struct sdhci_ops sdhci_brcmstb_ops =3D {
+>  =20
+>   static struct sdhci_ops sdhci_brcmstb_ops_2712 =3D {
+>   	.set_clock =3D sdhci_set_clock,
+> -	.set_power =3D sdhci_set_power_and_bus_voltage,
+> +	.set_power =3D sdhci_brcmstb_set_power_2712,
+>   	.set_bus_width =3D sdhci_set_bus_width,
+>   	.reset =3D sdhci_reset,
+>   	.set_uhs_signaling =3D sdhci_set_uhs_signaling,
+>
+> ---
+> base-commit: 7aa13b7bc3a4d1efc0cbe3d24233db2c033cbf01
+> change-id: 20261208-bcm2712-emmc-cd-power-378bb7c4b99d
+>
+> Best regards,
 
