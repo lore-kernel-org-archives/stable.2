@@ -1,76 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796750084;
-	b=HurCZB2r1TNUT1sFPOo472su9KwKGlqevBp8IhPOBx4ebCEvUm7Edc/ZFf58uqbAwFR1
-	 qe+H3jCLU6Kr5EC0hKovg0AbrmydQmc0E30U2+BhRlMAc3OJAnV8PeqMO0uG010gdpnXX
-	 hmLl+Tac0PHdTREj57f10cGT2FwDNA2ecif1EloSQf6cVUI+KCrQ+RMUhOy+mM5t40/1B
-	 8SAEFVblaEggr7bJ89IYAldFC3lZqXgo/bc4cDWdjf1BQl6AZYfu9SruHvlbYxdgnuFo7
-	 J+9APGNWClUd9t5O/yc+mhGfeetRhCLGZrnPOL7UMWV1rFgFFakM5cfdMe78ZQaxkQg==
+	t=1796750105;
+	b=dxNVoiwiMXNyfkeuZLn11Kqf/wcmMcLuwxx/Y8R4tFywfcaPPH/L+jcCb0UN8FpJLVHB
+	 09mtE8A9FT18L7DEQZzVFvx/TuPCESJ5AQTs2AmFYneJyevxdMzJuSJlm6vkk3bGmbBBF
+	 rkc5iAdZGCD9Cnp49Q1oWwzao2yPXNy4b5GnM8AqiK2GcyiMo+bCJgzWF2hsh+e7Y2aZt
+	 pindVtr6tczVVzuOdgfZRY/hY0mCs8xGF2JhGb1Yi0d5c8LMlIp00geHwG4uDvfDfPA+j
+	 AFB+TpAaRKnA/U1xvkljX6hOV6o/dvD+UYy74Hp3OgvAX39QywbaImXyEuZhFLGQLWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750084;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=cgVzwE1wiDwK437WUFr+PXeh0VlzKJgbZMywaspeGwE=;
-	b=DbOB81CxiGXTXGTcSvgoyo22y06v2x6B9QAl/dCj/QVZ2Uq2PZNpouov4/e4QV+4B78d
-	 ss1gJBvNSveKLmkvhOQ4gW+SAsDoxMFtYtejzsaHYJNX/ZbpQlCfGAF7Ek0f+dtT6gKBc
-	 P/e22ghGZF+wCwlghTP49U72FxwfePyOwUpBW2nih7A+aF/EJ2M3PWdfZDE5eBEXRzeQZ
-	 gnAFnpCIRIYFRuNnjmjq9T584BXUc7VS2HRaewEeWKLRcQLk/+kVVD06SsyGqHqjCJsE4
-	 ypq0MUXFCXe4oFOKbJwVpH3gEyh6irWCnFRUozvoM4g9jajHS3JFyb4Sg7bKSkSO8Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750105;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0omHIplkmefR20wnm/S4k/MUNS4b05iXjS5hU+KMfpA=;
+	b=ArXgOFiGKK7UJ5rAm9tdJJqCy6AVA24w2pUUp3Romllq6wVhQFK4a2HYnYFjD8jNYU3j
+	 UudXS0+a9ukdy1ofmRvz5MXYoupY035MicdUHp7SFwih7UlLP0dwj03w1xL6qJgy6JAF1
+	 KC33IML8q4w2lpydE4eZKfg/qyhNHXIs61WN7vWKhDXp2vVDpJF9TQYw0KnLijR5hTiyH
+	 f78PGWt8CrsWUOsjZeIT23UKRazsdZpu6UxhMzCv19RmCEBnlPPsnaKcJFIMXfLYkov7/
+	 fQktUl2jbmUFkYWu1ptpZi/K9039Iy5NWfbVRkZVS+2/kRTBQ22k9fBgLvAobBNyPRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8aZl99c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ikhqF14O;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79FA4606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:14:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0860606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:15:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0860606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8aZl99c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B95161F0092B;
-	Tue,  8 Dec 2026 17:14:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796750084;
-	bh=cgVzwE1wiDwK437WUFr+PXeh0VlzKJgbZMywaspeGwE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z8aZl99cWMIDDBlshJrcbDzfPmwn5z//o7O3KlVTugV5uPoZsLGaU6uUgCvZ4PK7Q
-	 m9OlpZKjvz0A+1avV8SCf843nq+717aLuC6Q6Horx9JYCWHQXBPu1ZIyf1d80eVf9r
-	 SJL4QFL/IkZJkUBfj6mOx41GUFD+drxzs/THq3tI52NrA8A5DM8aKOrvJR6cK4uy5c
-	 HDQlU+8tG5ng5Mz06d3axz4kTEc1kzoSPJnu5oPl1JUnRgf3GRCUXSJjWy9yNtVVwv
-	 JLZGffELpB+gUk9NIT+CxNBHoDAv168NbpnmzsLgtM38r3wcg/6A5yH8sI5ThxuZUI
-	 kdd5HRuDLV5JQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Nhat Pham <nphamcs@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Christopher Li <chrisl@kernel.org>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Youngjun Park <youngjun.park@lge.com>,
-	ryncsn@gmail.com,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 3/3] mm: vmscan: allow writeout of swapcache folios without anon mappings
-Date: Tue,  8 Dec 2026 12:14:37 -0500
-Message-ID: <20261208171428.3083170-3-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208171428.3083170-1-sashal@kernel.org>
-References: <2026120724-zips-flakily-7425@gregkh>
- <20261208171428.3083170-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ikhqF14O
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3282db206d3so275267eec.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 09:15:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796750104; x=1797354904; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0omHIplkmefR20wnm/S4k/MUNS4b05iXjS5hU+KMfpA=;
+        b=ikhqF14OqqkxU2JWUmTDtK8v87qfwbu7cOPYSLrDaJEaQnvxEpGChdoGTJNZigJYsZ
+         ZU/ZAsSQ4dtqP+NxPPPhcbcpRS0v1oWrCACM1fsYfRkHRGL2Po3Hu8u2xq1eZaT+cfqR
+         jH811JdHZIjBXxi6U1i9hVcQf+uW6nb5QRo4FA6T/ObdK2VVrCZXk6jYktAbiHNYXGli
+         W99sSNsjw06Y8Rg6BvgxHOwzNRoKQtdy/pcx7MtS/Oy7Bl96RBvrq+XFuKe8qg3MKE9k
+         MjywE76uxleDamNQkfPHVNRHoS/VHIrPV2j/E63hOO6UZALLnOnF8BKV7gSfT3vYvXKk
+         9f1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796750104; x=1797354904;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0omHIplkmefR20wnm/S4k/MUNS4b05iXjS5hU+KMfpA=;
+        b=udl/JZcrFYQJCB5N8YcQz9EjVmJa64RWqhqfg8uC6XQrcThwXPEzALi2Nb7rw4boCJ
+         Px/JwP476TU9TueDErWOXLEfpbjiwZJ/Z3SoNrsJsj7frQxZd04M6i9JWS59fHpmPoFj
+         2i/632X6eH5h+ckkob/fZwW4eqdsK2F7JqudqmIUGfFXpW56fsMv5rqV7EvFS2R6QcNe
+         ROCA3CUIKqWCe08W26r2CFbI3jHIWb4OSKjaHqxU7H5cMJF5NlintdFT1LLNu+HjlHd6
+         KDfLPwiiQQPJdHAj8Zbx0msVYLiTJUzUfzVrjiGNvldnc4wiu5gY2y6z2phERjQz7sS1
+         exxw==
+X-Forwarded-Encrypted: i=1; AL+hErHu3MkvqnJG3qCwYL7Zo04muceQKGnCRSuMdMkyIeaKJA+H8JQNA+6R9pKfmZ807m3PjrWt1BI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCRir7cbtDETsGXMw2L/t/I8iKzgaCQXeDfXGLGuQHomysz9Ok
+	jxYjBJ1TZzhV1KtnnHQwmAeGphSwUD+k71Flg+b8kZkgaUB1nZqf3czm
+X-Gm-Gg: AZFdTZcx9dv3h7TW2pqK6QdVorgCoOETidmSLarUaA9FagalwdgKY2TbYNEGadCFHF/
+	f8qiccUzaS9IoaTv8aEMCINq51ls1AL6puL8Urh/MSsqQD4jtvyRTjne7y4NHL1qOixov/5a7cO
+	zfXn4G551BfqJ8/VW7MhFmncxfJ8y97I0TcAeguZrTBPXaO60XVVSLJKs+IzOcnQ2GtPyN5Aq8s
+	scUcl9swduW41HqIN3U41eoI82S65qLEBBAIw14zu7/QaflE0UUB6n5el7ITPLijAFO51TcYjZh
+	3UIyPbPrSEQYIMnH2v6E4RHnYXNvJ9Gn9TqfV2+g0J+4CAyxMxCJIBf3dWc78H5ZUWkF8mR7Vfa
+	KxDm8x4jniY5Bi3m3sV6YbvEK6bAeeTLPV8KbnnNGkh5cMi6O5G15Qd0XZbyp5SKuYOg5NFpR6Z
+	zK3CeVjBH1H1GlEOn7UmDsmOrCIDxbTAQHZLcGqXuycNXTDJyxTmx8FhsU0ewtap7ZN5QHKg/+g
+	gU8N+Vujl4f0dgkQkBdvIb3DWbcP2VQgdnxP05BCrXVXtE6gFSTQl/Bzi9vODOQTqJTp08kUzys
+	iFMLyEO4vhA0PmL6KxFl6oW0fSu8o70az06jTknNuU0/zmhx4T1Xx7ksKFarDefCU6KYPr1R8L4
+	04g==
+X-Received: by 2002:a05:7301:514a:b0:387:4cfd:2e29 with SMTP id 5a478bee46e88-389bc3a77f2mr147886eec.34.1796750103471;
+        Tue, 08 Dec 2026 09:15:03 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm62276895eec.0.2026.12.08.09.14.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 09:15:02 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Cen Zhang <cenzhang@linux.microsoft.com>,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] net/sched: fix rate estimator use-after-free when clearing NOLOCK
+Date: Tue,  8 Dec 2026 09:12:31 -0800
+Message-ID: <20261208171230.2285426-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,78 +107,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Nhat Pham <nphamcs@gmail.com>
+qdisc_create() sets up the TCA_RATE estimator before qdisc_graft() runs.
+When a lockless qdisc with per-CPU stats (such as pfifo_fast) is
+attached under a locked classful parent, gen_new_estimator() saves
+sch->cpu_bstats in est->cpu_bstats and arms est->timer, after which
+qdisc_graft() calls qdisc_clear_nolock() and frees sch->cpu_bstats.
 
-[ Upstream commit 4436e171b0a46e06c16b8eb7dcc9e7ff5436dcee ]
+Creating the dangling estimator needs CAP_NET_ADMIN in a user/network
+namespace:
 
-Patch series "mm: fix swapcache writeout and cluster table races", v2.
+  tc qdisc add dev lo root handle 1: prio
+  tc qdisc add dev lo parent 1:1 estimator 250msec 500msec pfifo_fast
 
-Reviews of vswap and v1 of this series found bugs in existing swap code.
-Allow swapcache writeout without anon mappings, publish cluster tables
-with the allocator locks held, and leave tableless clusters to the
-allocator.
+est_timer() then reads the freed per-CPU stats on every tick. Because
+per-CPU memory is not KASAN-instrumented, those reads stay silent until
+a freed dynamic per-CPU chunk is reclaimed and unmapped, at which point
+est_timer() faults in softirq context:
 
-This patch (of 3):
+  BUG: unable to handle page fault for address: ffffe8ffffa5dbc0
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:gnet_stats_add_basic (net/core/gen_stats.c:139 net/core/gen_stats.c:160)
+  Call Trace:
+   <IRQ>
+   est_fetch_counters (net/core/gen_estimator.c:69)
+   est_timer (net/core/gen_estimator.c:83)
+   call_timer_fn (kernel/time/timer.c:1749)
+   __run_timers (kernel/time/timer.c:1800 kernel/time/timer.c:2375)
+   run_timer_softirq (kernel/time/timer.c:2387)
+   handle_softirqs (kernel/softirq.c:669)
+   __irq_exit_rcu (kernel/softirq.c:786)
+   sysvec_apic_timer_interrupt (arch/x86/kernel/apic/apic.c:1062)
+   </IRQ>
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-Unfaulted zswap readahead folios can be dirty and in swapcache without
-an anonymous mapping. pageout() rejects them before swap_writeout(),
-so reclaim cannot write them out while their swap entries remain
-referenced.
+Pass the parent qdisc to qdisc_create() and clear NOLOCK right after
+qdisc_alloc(), so gen_new_estimator() sees sch->cpu_bstats as NULL and
+falls back to &sch->bstats. Keep the check in qdisc_graft() for stable
+trees predating commit bc50835e83f6 ("net: sched: Disallow replacing of
+child qdisc from one parent to another").
 
-Allow swapcache folios through the filesystem folio check. They already
-have swap entries and can use the existing swap writeout path. Anonymous
-folios outside swapcache have no mapping and already return PAGE_KEEP.
+Found with an LLM-assisted code review (also reported earlier by Cen
+Zhang) and reproduced in QEMU on an unmodified kernel. Tested with the
+reproducer in QEMU; tdc selftests were not run.
 
-Link: https://lore.kernel.org/20261110151407.789960-1-nphamcs@gmail.com
-Link: https://patch.msgid.link/20261110151407.789960-2-nphamcs@gmail.com
-Fixes: 84798514db50 ("mm: Remove swap_writepage() and shmem_writepage()")
-Signed-off-by: Nhat Pham <nphamcs@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-181078@kernel.org/
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: <ryncsn@gmail.com>
-Cc: <stable@vger.kernel.org>
-
- mm/vmscan.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 8a53e616de29 ("net: sched: when clearing NOLOCK, clear TCQ_F_CPUSTATS, too")
+Reported-by: Cen Zhang (Microsoft) <cenzhang@linux.microsoft.com>
+Link: https://lore.kernel.org/netdev/20261030030453.31928-1-cenzhang@linux.microsoft.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
 ---
- mm/vmscan.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+v2:
+  - Pick up Cen Zhang's v1 and credit via Reported-by/Link.
+  - Leave qdisc_clear_nolock() in qdisc_graft() for stable trees and
+    defer removing it to net-next (Jamal).
+  - Note the CAP_NET_ADMIN requirement and add the tc commands to the
+    commit message (Jamal).
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index d67ca39cbb431..267c601fad84b 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -688,7 +688,8 @@ static pageout_t pageout(struct folio *folio, struct address_space *mapping,
- 	 */
- 	if (folio_ref_count(folio) != 1 + folio_nr_pages(folio) || !mapping)
- 		return PAGE_KEEP;
--	if (!shmem_mapping(mapping) && !folio_test_anon(folio))
-+	/* Anonymous folios outside swapcache returned PAGE_KEEP above. */
-+	if (!shmem_mapping(mapping) && !folio_test_swapcache(folio))
- 		return PAGE_ACTIVATE;
- 	if (!folio_clear_dirty_for_io(folio))
- 		return PAGE_CLEAN;
+v1: https://lore.kernel.org/netdev/20261030030453.31928-1-cenzhang@linux.microsoft.com/
+ net/sched/sch_api.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/net/sched/sch_api.c b/net/sched/sch_api.c
+index f36c41224bcc..6e3ecd1782f6 100644
+--- a/net/sched/sch_api.c
++++ b/net/sched/sch_api.c
+@@ -1327,7 +1327,7 @@ static int qdisc_block_indexes_set(struct Qdisc *sch, struct nlattr **tca,
+ 
+ static struct Qdisc *qdisc_create(struct net_device *dev,
+ 				  struct netdev_queue *dev_queue,
+-				  u32 parent, u32 handle,
++				  struct Qdisc *p, u32 parent, u32 handle,
+ 				  struct nlattr **tca, int *errp,
+ 				  struct netlink_ext_ack *extack)
+ {
+@@ -1351,6 +1351,8 @@ static struct Qdisc *qdisc_create(struct net_device *dev,
+ 	}
+ 
+ 	sch->parent = parent;
++	if (p && (sch->flags & TCQ_F_NOLOCK) && !(p->flags & TCQ_F_NOLOCK))
++		qdisc_clear_nolock(sch);
+ 
+ 	if (handle == TC_H_INGRESS) {
+ 		if (!(sch->flags & TCQ_F_INGRESS)) {
+@@ -1817,7 +1819,7 @@ static int __tc_modify_qdisc(struct sk_buff *skb, struct nlmsghdr *n,
+ create_n_graft2:
+ 	if (clid == TC_H_INGRESS) {
+ 		if (dev_ingress_queue(dev)) {
+-			q = qdisc_create(dev, dev_ingress_queue(dev),
++			q = qdisc_create(dev, dev_ingress_queue(dev), NULL,
+ 					 tcm->tcm_parent, tcm->tcm_parent,
+ 					 tca, &err, extack);
+ 		} else {
+@@ -1834,7 +1836,7 @@ static int __tc_modify_qdisc(struct sk_buff *skb, struct nlmsghdr *n,
+ 		else
+ 			dev_queue = netdev_get_tx_queue(dev, 0);
+ 
+-		q = qdisc_create(dev, dev_queue,
++		q = qdisc_create(dev, dev_queue, p,
+ 				 tcm->tcm_parent, tcm->tcm_handle,
+ 				 tca, &err, extack);
+ 	}
+
+base-commit: 654084d994427e8c77dad06a906f851b4c1759c3
 -- 
-2.53.0
+2.56.1
 
