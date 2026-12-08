@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796710042;
-	b=gLMK6t16W5RfopJxb4MfRg6Ze6cj1afL8wHGiRRZ3KOUe99SgUwLqfm2nusuMHKRHVlU
-	 g+4q7t39Pc949O2xsyHYng2NruZ8xP4p4JSq1fZ9es09czf5PhoHd6AXHemedKEsLbSNY
-	 1N0Ri8agF4UiMboQ0y62GEINwVXzF6TtVjLexY6ZeAhB2/o9UkeAUHYwTdYg3vtQP2HH0
-	 tLgM0mZUcmT7Uea0enThn1IhZKjOug7LcZwKQxK/dpr/7s6sJ1AmuhCBjW2ILwJ+qZ1nd
-	 dcG8aHGjCU7bkw/btZmcaAtsFGB4+U6IDCeNwltJACom7PMZfQYrTmzS2AwppxazoCw==
+	t=1796710223;
+	b=gtAuBg3AVe55olveIZMdGq5mcyKf1EThbW7hy4qteet+07iZN1GFUwxKIGgyzRh46xCq
+	 r9fPNFJmos22XXRpfDUb/ki/5DPMXdKvZ/LwntYatjDsvZoTujygDCRNb/JL6mwhebO5G
+	 catasm4rKlgzpvFk6n44q/Yr781J7rIkw27e/4ViJSLiinaDiCHCHboIynQUa1lECoCyg
+	 dRHXrEYgTPqACn9p/WK1NpH5AkyTtDGml6hNLAZRUfj4ah/vHLX54j0g4NB85RqxZP7Tw
+	 zeWFFwuyCLj6gYFi74UnaH/62TBFktm0FyYjR9gHImiSFHcUEBdIgb2mY2CC9/AieQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710042;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ssPubzJbGqQOnECvfHJGyonehJSH/JmMJqpGiyoDrBY=;
-	b=hgnn/qDf4DR5QelkvxwiaDKVymXt+jhcQD1jysBpOlCs6fNTejvPBhUFWfPExY5azIh/
-	 Lof27ltriJpzwRrO16EpUmwkS4Jck4Q1X97W+ETlhB8zOc868XZ0pnQwEYzJ1G7FhzkbY
-	 +l3BeMjUR4338m9IQwBnw3F4UjSIg7sAA5p5RNBN3YpTlT+cOnhApZANuYawj3/0nV9eK
-	 q7WXsSp2Rito0kidTkQdndaLgjC+P12k25Y28tYXwxk3tnjmyefNJ11o+mI7rdOt2q2RC
-	 KNwv9bqYDkVF+2kC8ICJ4MukroXvUlcKdq2+tB0pmLnpRRTDHDlntaMsb3jViymEafw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710223;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=hjIbe/IJBTDdllFkLAuq4Twn1wzUpNQlpheTW/AMTaY=;
+	b=r6c8/MHRj/zCIrRmahLRGiMSX/pGwneUTENBhTI6UJVd57zfKFaJfkWr4ILipOMC/GeX
+	 Vzy7OU6DwHSZqAUQsy1GVakcBVG47+0F7PwvxU8x49N8050YvUmekcWk7WnjfTLAx6UYL
+	 2gnSemYpk3Gl/ByofXs6sZH0+/16Y54wQvgjz+4PFD0B0FX3lqzLdNaKS4MZaC+9eBCsj
+	 C3KricukXCs+ZQjqsqT+UM3uG0tmqoopOrm5baGEI3XXYlHUclErFeI3UP2Ycs10CFz1j
+	 NOF3Uuikj9fC8InhzqvtS+BvrtMqxrZe8bCN8sysD9HHYnztMCwHMF3Z7z8uRFdeN/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="do/AJalg";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CSPsMmXW;
+	arc=none smtp.remote-ip=95.215.58.207
+Received: from mta1.migadu.com (out-207.mta1.migadu.com [95.215.58.207])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F71606A31D;
-	Tue,  8 Dec 2026 06:07:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F753606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 06:10:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F753606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=do/AJalg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E5C41F0092B;
-	Tue,  8 Dec 2026 06:07:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796710042;
-	bh=ssPubzJbGqQOnECvfHJGyonehJSH/JmMJqpGiyoDrBY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=do/AJalgNa0kx7oZ0SvOJpjLUgil4do+BKX2HBB1D7arOYIZwb7HGLDQvEBE4EflU
-	 QY19OhjntX5q/KIwPfC35TiLuLjfg12UZfZz1k4T6Sod3rlORqF8k/6vlDZxSwSk2k
-	 gpZJgqIFMQaas9OZmmKc6mTkYLdFHBgwx3fc13fU=
-Date: Mon, 7 Dec 2026 22:07:21 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Barry Song <baohua@kernel.org>
-Cc: "Harry Yoo (Meta)" <harry@kernel.org>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Axel
- Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei
- Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
- <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, Meta
- kernel team <kernel-team@meta.com>, Linux-MM <linux-mm@kvack.org>,
- "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
- <cgroups@vger.kernel.org>, stable@vger.kernel.org, Chris Down
- <chris@chrisdown.name>
-Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
- reparenting for all zones
-Message-Id: <20261207220721.d233851aaa3539032ef61eff@linux-foundation.org>
-In-Reply-To: <CAGsJ_4yLKOUsYWuDekqLVFcw9_W3BRqYYaXrwdvXM9UoABHi0g@mail.gmail.com>
-References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
-	<CAGsJ_4yLKOUsYWuDekqLVFcw9_W3BRqYYaXrwdvXM9UoABHi0g@mail.gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CSPsMmXW
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Qa/55PsUxB1Jg35zrocwbvkbxvLRPr5kO8INFdjGCN4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796710221; v=1; x=1797315021;
+ b=CSPsMmXWpZ/rbAzmV3aIJ/5m5NnUBDOmIfhpv4wJqf/pmGzPsZszGkuAkE8AU7U8jfdJCP8P
+ MgNLDlPDYqHwfbk/oJuAb/lDN28hZgwfkQgJ1U+tl6taAN59pj5EMDrIfFeiklme5/pRRHy1x9r
+ mHCou2gr9S2m3hlEq5eefgnw=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 6fa1d2b0d674cab1;
+	Tue, 08 Dec 2026 06:10:19 +0000
+X-Mizu-Trace-ID: 6fa1d2b0d674cab1
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,63 +57,49 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] hugetlbfs: don't update i_size and ctime when fallocate()
+ is interrupted
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261208-for-fallocate-v1-1-171b44e94598@kylinos.cn>
+Date: Tue, 8 Dec 2026 14:10:03 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>,
+ Mike Kravetz <mike.kravetz@oracle.com>,
+ Hillf Danton <hillf.zj@alibaba-inc.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ linux-mm@kvack.org,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ stable@vger.kernel.org
 Content-Transfer-Encoding: 7bit
+Message-Id: <36BEBEA8-284C-47FF-B7F8-25856CE74395@linux.dev>
+References: <20261208-for-fallocate-v1-1-171b44e94598@kylinos.cn>
+To: Hongfu Li <hongfu.li@linux.dev>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-On Tue, 8 Dec 2026 16:22:28 +1300 Barry Song <baohua@kernel.org> wrote:
 
-> > ---
-> >
-> >
+
+> On Dec 8, 2026, at 12:43, Hongfu Li <hongfu.li@linux.dev> wrote:
 > 
-> Hi Harry,
-> Out of curiosity, in what scenarios do we actually need to switch between
-> MGLRU and CLRU dynamically at runtime?
-> This has turned into quite a monster, with tons of corner cases.
+> From: Hongfu Li <lihongfu@kylinos.cn>
+> 
+> hugetlbfs_fallocate() returns -EINTR when a signal arrives, but it only
+> breaks out of the allocation loop: the post-loop metadata update still
+> runs, so i_size is grown to offset + len and ctime is bumped even though
+> that part of the range was never allocated. Faulting in the unbacked
+> range afterwards can fail with SIGBUS under memory pressure while the
+> file claims to be allocated.
+> 
+> Take the error path instead, leaving the metadata update to the case
+> where the loop ran to completion.
+> 
+> Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
 
-Very good question.  Claude:
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-: You asked this in March [1] and so did Michal [2], in the thread for
-: a6a8c087dce0 ("mm/mglru: fix cgroup OOM during MGLRU state switching").
-: What I can find:
-: 
-: - Server fleets which can't reboot to change it.  Yafang said they are
-:   enabling MGLRU on Kubernetes production servers that way, and want to
-:   turn it off again where a workload gets worse [3][4].  Kairui said
-:   they keep a fix for the switch downstream, as a fallback in case
-:   MGLRU doesn't work well.
-: 
-: - Android.  init.rc writes /sys/kernel/mm/lru_gen/enabled whenever the
-:   persist.device_config.mglru_native.lru_gen_config property changes
-:   [5].  That is an experiment flag, so it happens on a running device.
-: 
-: - Distros which build MGLRU but leave it off.  openSUSE has
-:   CONFIG_LRU_GEN=y and CONFIG_LRU_GEN_ENABLED unset, so its users opt
-:   in through sysfs.  There is no boot parameter, so even "turn it on at
-:   boot" is a write to that file after the LRUs have pages on them.
-: 
-: - What it was added for: a kill switch for when MGLRU misbehaves,
-:   354ed5974429 ("mm: multi-gen LRU: kill switch").
-: 
-: So I don't think we can take it away.  A boot parameter would get the
-: distro users off the live switch, but not the first two.
-: 
-: What we didn't settle in March is how good the switch has to be.
-: "Works if the machine is quiet" is a lot less code than "hitless under
-: memory pressure", and we have been moving toward the second one bug at
-: a time.
-: 
-: [1] https://lore.kernel.org/CAGsJ_4xA3tApXCs2S-sZh2qA9RK_1masQ7nb1NYyCHXwnP9FAQ@mail.gmail.com
-: [2] https://lore.kernel.org/aaW6UwI1JuXIgz59@tiehlicka
-: [3] https://lore.kernel.org/CALOAHbBRBot0EXmzPNb2zpgC2GV5NfnzAZuosTb-iygjaw3U=w@mail.gmail.com
-: [4] https://lore.kernel.org/CALOAHbC0XbvG4OCy94j+ZUyTZt65QB0Y=p1UwKvGcsgcWKy7mg@mail.gmail.com
-: [5] https://android.googlesource.com/platform/system/core/+/refs/heads/main/rootdir/init.rc
+Thanks.
 
-But this patch isn't only about the switch - it's also about a zone
-losing all its memory before the child is reparented.
-
-That being said, the patch is quite a pain for my merging and
-scheduling plans and it seems to be churning around a bit so I'd like
-to pull it out of 7.4-rcX hotfixes and into the upcoming 7.5-rc1 merge
-window.
