@@ -1,78 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796705535;
-	b=PPW0g+dmPvlE6Uf/YOwLUkh5xZQImdriJIzzaK0S74DEfpcTrYFSWMZMWRuD7gPLXoOr
-	 Lw28GbqiaGfbBbxeJKonbz+GwUGQQp8MS9mSDI5g1kpxLGPPcAk8gCkHjg+BczH4H8K7R
-	 /lqgJE/10jZL4M1kPN74sDLiimlo6OlwBHhXvgOpq94FomeKduTwY/trGacjbFAKxPWVO
-	 5FKhqAuFCRkJEu7uH/viAP4tM0nDWmqtvH0pA40gu4ntHUfNfbdD8COTsKgPSam9THUbf
-	 pPUzI/i/7I5Yilfpt/Sgc3SiRXh562VrAXSAy+sHMV7Uyd83Gila5Wd0lUeiJueadrw==
+	t=1796705901;
+	b=CkrOJv3FZdfvAv5pRlnM7Cha2FoL+8PYp8SEIFBc2dL5CWHu2ITMQUW8ZNidX3Ljxo5f
+	 HKriECifcATW1XjzeYzTMj+RozgDK3OUv8ChZ0puO0BHfEd3YHLfwNueWUQNW+4Ey/ezV
+	 M5SMKaWtOCaCrHfKymexHQftj3yrgIfuV5SAwsTRQFkZTznBzO0SwfgUdigBl+VBwp3Iv
+	 HVApBppl8GaRlNqwQXFvi0ZlFBj9j3ECpvggT/FXQ7eVHStxlJwNwEXZEkZh0zw6GkDuU
+	 bf2I60aNUCHIWz2tg09pq/az/AMPphl+Hf8+XAmfI/GbT1Cy0dX4pQKJ+RuyI0ypLxQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796705535;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=b4aSS1wguC8iJcsJxrHep43R87c8QmpK+D3agr2ZxaE=;
-	b=DYYi+Cur/rrMiSSrBTYZs9QRpGw9UtqOcfL6z5dPF7ax4K/dq1kaLe+KHgpMLqfUCgep
-	 Id8HvQrFON+ZfeR5Z57Msk3gvbXmOlM4cqI/W7Gqo1+94d3E46nl0y2E12WC1a/3isF0E
-	 wqf5gjpIuvNsAlzK0JXBbZHxTM96z4AyW3ENXO2js38CwFJYAoEn4l6K3JHjF/uyZBjNK
-	 JIoPEeYJOTR6z3yFw4qfKW+AFMc2w9kYdgI3gcWSmNPprXYp+Ur4NHbUO7NgPRr8JiyIb
-	 fTSAakotQjhCzJkK2dTsnWltEURpw3AKaJwRIKRJ9pKV3zblErbNQmfUp5+iF6UfHIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796705901;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=PYyS33+3+FXPWKJN6PkXHfBChcKmlnAcFv/BN0l0Wws=;
+	b=XqKrWW+K/9BY+tl4suLv4dvmT4qdi3yRyb9nXPj57JuuhNpF5OW/4zeEMXeyXlpPjDdi
+	 ZfDHC9jRCMDwdIGNOGU9IkqdpYjBUISSw77vvu/tJyB4dQRO914Q0FJQftPH8eeKovSuA
+	 ybc3pyJvU5OPCboeAsM55V65bVQowYBv1DWmF9WYcGrkn5rg8NOmR1+w/KTaAQa+PB4jn
+	 Gyld4dftmlHJgNsrow/uoxBSsp4Mynt9gBEJVLtAPvcAzITDNpSNh+Wkfl+hliotfOqrF
+	 BTfEWNk+THZd/SaT6tZhl08tAQSVI5BJxJ/oMOF5EstZuqGTMfwTC1AIYDEnsNV+xxg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEH06yaV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EA7606A31D;
-	Tue,  8 Dec 2026 04:52:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEH06yaV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796705535;
-	b=mHaJMFtz7UMd4boX2dTvdF3cvqvUmwK6i3Yude3AeFVkXLS9DsifDcwe2pgiolUdVnW9
-	 ORfgbReOvgRqhwqN+yExd9T4rpUVSyUq8pjLVP89ET18RheaaMv36MZuqZt7BX2PqSNOy
-	 XqwvT+Ms9hp/sZAhucS1Hy+Zsuks4t5bOZiCer2tY6uKOub4/TsEsPY2VkWjyVCcDgrwZ
-	 pjwCTqAzV1y1zvZroiENXCzsvuGWKqxzXio0EUIeBPIuM7vFMIwAIjSFNWKrOUHTClcYn
-	 6xm3eRifAKjCg+gH9KEaPvvZc8Uo3t1CxAeTAkXsNAePYJMlqj+/HAWMvGKD1CMNy9w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796705535;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=b4aSS1wguC8iJcsJxrHep43R87c8QmpK+D3agr2ZxaE=;
-	b=F1AI6zzO//8cZkq99bdkMn7AiOsOHE0Bm4bvN/WFPiy51Id9fRxkEv3Q9SaeysMiB+0P
-	 8xWLMILsHk+2CKRX9vmLubj27PE8E/vAc6pLS5QD1j5/ToXOpjsSBM1ZDvLg9gXg6lSHQ
-	 b00CnNZaZJGpFioq0xkkA78tDBvO7io6Ca5CRDO0R0izzsOFgWaM5oHJmv47oyxsstgeb
-	 lBy1XsBJCgfEvwhkjYMDlXFXC6W1mwQVm6ncD5JU16/G4faRZ7rnJ/Ktf2p4vamHUvFep
-	 jqodqcamOsWgHTQN39wplPRbBPxh9mtWWXofvyL6Qf1egW+zJSbrRG3FS10Ixo1zI6Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 652C61F00936;
-	Tue,  8 Dec 2026 04:52:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796705535;
-	bh=b4aSS1wguC8iJcsJxrHep43R87c8QmpK+D3agr2ZxaE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WEH06yaVMYWVIKS4ZzNbziVbYaQ7nsWWSuHzFZn1BmVwBgkowzADp2nuyMYvLeAed
-	 8bTIab79jvWxPuYduP2D7T57iy/E7+FgykZH2M8lTsgs4+HGZ7tvA0hUf1wPQtNmIN
-	 ytS4EA71ZXbA7QCu4kHPCZlYssu/B3YU3UXPT/XVLGgd9YI7YWFTVbbySoSU0qHvIA
-	 +Ppslkcx3VG707G+5Zu453VD9Jx/NNjZbg9Fz7DzoucGbWcArRRNGVIl6RuOD1KHYQ
-	 e0WmrY+1OGLyZBlLKx9tItrLXY04QulbBY0JMDqV7LCELzJZXOdWffcFreD9hxFU9A
-	 pzpirvxDXbI2g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E7DE351134;
-	Tue,  8 Dec 2026 04:52:13 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Tue, 08 Dec 2026 05:52:06 +0100
-Subject: [PATCH v2 1/2] libceph: check the target tier's force resend epoch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED35606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 04:58:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED35606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c530a7692bcso382135466b.2
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 20:58:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796705893; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bxbQizj2iW5MZqGzDWAlgUm0jF/n0s6+oP1SF8MxQCp8qfh8OL3fEDNPM3C2fNs9aU
+         8/Jg4aDRYY01/Vg6m78ass6smWpc5f3an/uEzkXk1UiOUjJzbtCky6h57kstGFvBID8M
+         wImj2MYnUE7W0cF/yW2OnI+oGn3Ea1J5aIibVwCwx1flmjWnOs2RJMZXftXswKWT/je7
+         siZxV8XLMSBJIIiQReKhD7L44zYBXLzZ1dvPeuaz/cun7jmZ9laDEmvuYSaERW9TJnvT
+         ZqBFkVD5JjVUsHkOGR2/EmLMH9M99xR9FBYcEXjESnfpuXQDrdBLVpUUBpm+PjoUT4iV
+         P6Kw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=PYyS33+3+FXPWKJN6PkXHfBChcKmlnAcFv/BN0l0Wws=;
+        fh=wcXKunoulUOM+YkA/DTdBJzfNY01QysOpifwrlrXlAg=;
+        b=Y8UTtjXDMdtWUnADvomZwQPUPu+EIZZzS13hhd3X9G0lIz2FGvSg7p3m1Q2wg3Eo9M
+         KPnsjroFd8csBbx7x9xf8X9aSlCak6jNRhom7O2CzrxObuHgzRLpxGbZtH2SV7biMn5N
+         mUH68Q/8gQ+11241nUUZXs5V1Ehq6tVZr9bITjKWlqVTgjjrc5s/XnlULZl6AsOYQVYz
+         WSjSq3lp6i3xLdlJ8ok5KqmGBb9URWtuk+edy+DR5xFS9qP+kdz3GjtFjH/mz1DbJvQC
+         EXDYdJoAC2ameAqIAjIZ5ldI8MoguoaXhZNZ2NX1pzD5OtYSOqbUH3s6Yh7rJjBIYh1f
+         hcvw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1796705893; x=1797310693; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PYyS33+3+FXPWKJN6PkXHfBChcKmlnAcFv/BN0l0Wws=;
+        b=Eg0sAAQHgHQG2TXI7jjTfI7uajiW1dog+7AZjhJeWjzrVM2VZ52l8AskHTLo4OIoxS
+         YhFWkW6+F8294F2tsq8+ju/RQUtg+KA60ri4UyuR5LGOx0euDDPSdwrNUc6UuiAz6+7t
+         IFdwJJ54weVewA15/TDAGYLzLQrwgNgub0QOJHsaM3jKkPp/UM1GRWdr81ZTEHbWh28l
+         f82o/Vj2mZVChlo+frJu5iEYz0bGBdKxwpd2Ly86LTWWUVS7g8TmruF0FANkBQXjTjl3
+         sHL1ajDYgUl0XVMSX5Mc5hPRcCbqpZxMMju74tv0o5qwlm29mTs4F6z8Rl8rgBt4q4XL
+         Gwkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796705893; x=1797310693;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PYyS33+3+FXPWKJN6PkXHfBChcKmlnAcFv/BN0l0Wws=;
+        b=dq4AOFLEJPCuKjnxo48r9hF7gbhU/N4h9dvKfUX+ewwVv5ChigIGVo4xxmJ0Y52cJq
+         V18RQTWskb/INjazp5pCFiOJK20+2wPZiDm6eZLUlDNFfGjaxl67jLfFTFqlVboQKybB
+         OMtS+6Z85EfQoQZ13fqPt4RdBqQYv9CrA+8xnpHXFnAwvtYbYskjQPb9L52w5txFbOMZ
+         OAeVGRt4GhHVZh5+sR/XIBppt6RNyWLEz2TFiUzbWmbIAFzunqqNMqHhvD4GxHILQg7H
+         AbnOd7wljT3iE5B9lnTZaVLD3JmheukpElwz0eY29MzooT69lXYCfIuqfKHi+mUTETFs
+         3CGQ==
+X-Forwarded-Encrypted: i=1; AL+hErFb9vZPA+4/luG+qyQqBS5VnqwM0HoXAp450bCJqI1uxrJWm8fpaatzwwvSPDVwg3dnMGymm/E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8dts4WN7rpN9ZJgR748EkS96u65Pu90IQ/355pQl2tSj5FzQtT
+	5fFhIM8vhgesvYyT4SqK5EuhTfI32eRr51OQ+jly6wJYa8WuyEJT1W9Y6/nh8o7ikAXNU+FjvxO
+	Worh5aiBol1SZ4znwWqJGF+DXs3cjs5lw+n9tk0oLhA==
+X-Gm-Gg: AZFdTZcphdsEr24uDmP3ZNMQewuHJ1Q+6L/Jt7BIYqmFhSWzIOK2B0mxXFZLeR05y02
+	k4XvIIH8k0XzxUllg17OW92TfF0dcCUG5NwT/MKMakL5k9TOvXgJu5PBBLFVb5dss1tKwWixqiO
+	RKSp1MZB9X4v0pcR3Iym0W4O1FpxGYhGG6sn3BVFYFuK6Essxh7Wrz/3cMvbrO4ehne5Ig1TGa8
+	J5/EFx/yPN/sGjVwh8Ae/Zd9T4eh+9xCR9lVE0qL7Lj7bY5QkEfFtCMtkieHRAn3XzQTsBUAAMR
+	Rm++htEQdqpLcAidJK1arFhvzKLO9x+OVftHoT2PH/AaBVVNf0gVKAqBCpsncyMjrmS5Fq5fbgI
+	E6UzLzOGbgh9hNuOcwhS8kSj8EX5dXqlpmVQuTgcrI2dirVLuSchF6QrgTVcPXYGLI4KOFypxCn
+	AHddz324Ktmrkjz1wVNzVbnqH/OdEYcw3/AAiO8uk8e080vKqO
+X-Received: by 2002:a17:907:94cd:b0:c55:8652:d133 with SMTP id
+ a640c23a62f3a-c558652d541mr21185166b.28.1796705893335; Mon, 07 Dec 2026
+ 20:58:13 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,126 +101,27 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-libceph-pg-merge-retarget-v2-1-7ea502e5aad4@clyso.com>
-References: <20261208-libceph-pg-merge-retarget-v2-0-7ea502e5aad4@clyso.com>
-In-Reply-To: <20261208-libceph-pg-merge-retarget-v2-0-7ea502e5aad4@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: =?utf-8?q?Niclas_M=C3=BCller?= <n.mueller@mueller-it.de>, 
- ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796705531; l=3603;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=byVK31fiXd7A5uco33waUc9f//YVP6S8cGBbHy6x3JM=;
- b=pMzlxV35g8+byca+ASLmAasZzF/jfZ6Hq+YBSqMOmtRWGfLVlFbwr4cfeL/DGCn+ilZjMCxdt
- oAYEaNtkf10BMPgRusua7znRp+1S8HDBMnsYW4tFB7dhdl/Ak804xD+
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
-
+References: <20261127-libceph-pg-merge-retarget-v1-1-2427758cdd1c@clyso.com> <20261207141958.1560962-1-amarkuze@redhat.com>
+In-Reply-To: <20261207141958.1560962-1-amarkuze@redhat.com>
 From: Xiubo Li <xiubo.li@clyso.com>
+Date: Tue, 8 Dec 2026 05:58:01 +0100
+X-Gm-Features: Aa3M54q31H08g1TylQd5FR66EDtW5-36QqOsmhdH2sYvghCJgtKC63ErscxNsPI
+Message-ID: <CAOJNxRJa3ei9NwFWKtdhMM=7g_3GZuMLZ1pGcD4Ahv4ZWVXuJg@mail.gmail.com>
+Subject: Re: [PATCH] libceph: re-target OSD requests on PG merges
+To: Alex Markuze <amarkuze@redhat.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko <slava@dubeyko.com>, 
+	=?UTF-8?Q?Niclas_M=C3=BCller?= <n.mueller@mueller-it.de>, 
+	ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-calc_target() decides whether to force a resend by comparing the
-current epoch with last_force_request_resend of the request's base
-pool only.  When the request is redirected to a cache tier (read_tier
-or write_tier), the epochs at which the monitor asks clients to resend
-for that tier are never looked at.
+Hi Alex,
 
-The monitor bumps last_force_op_resend_prenautilus, which the client
-decodes into last_force_request_resend, of the pool whose PGs change.
-A pending PG merge in the tier (pg_num_pending going down, or back up
-when the merge is cancelled) starts a new interval for the merge
-source and target PGs without changing pg_num, acting or up, so the
-force resend epoch of the tier is the only thing that tells the
-client about it.  A replica OSD drops balanced and localized reads
-sent before the new interval, as it expects the client to resend
-them, but nothing in calc_target() notices:
+Good catch, thanks.  Reproduced it with balanced reads on a cache tier
+whose pending merge gets backed off: the reads on the replica hang
+both with and without this patch.  The base-pool-only check predates
+it, so v2 adds a separate patch in front that also checks the target
+tier's force resend epoch; with it all reads complete.
 
-- the base pool's last_force_request_resend is not bumped,
-- the acting set doesn't change, so legacy_change stays false,
-- pg_num doesn't change, so neither split nor merge is detected.
-
-If the merge is cancelled, pg_num never changes and the read is left
-outstanding forever.
-
-Check the target pool's force resend epoch too, keeping the base pool
-check.
-
-Cc: stable@vger.kernel.org
-Fixes: 63244fa123a7 ("libceph: introduce ceph_osd_request_target, calc_target()")
-Reported-by: Alex Markuze <amarkuze@redhat.com>
-Closes: https://lore.kernel.org/ceph-devel/20261207141958.1560962-1-amarkuze@redhat.com/
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
----
- net/ceph/osd_client.c | 33 +++++++++++++++++++++++++--------
- 1 file changed, 25 insertions(+), 8 deletions(-)
-
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index 22a793a4bdc8..c3c1c290f14e 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -1582,6 +1582,21 @@ enum calc_target_result {
- 	CALC_TARGET_POOL_DNE,
- };
- 
-+static bool target_force_resend(struct ceph_osd_client *osdc,
-+				struct ceph_osd_request_target *t,
-+				const struct ceph_pg_pool_info *pi)
-+{
-+	if (osdc->osdmap->epoch != pi->last_force_request_resend)
-+		return false;
-+
-+	if (t->last_force_resend < pi->last_force_request_resend) {
-+		t->last_force_resend = pi->last_force_request_resend;
-+		return true;
-+	}
-+
-+	return t->last_force_resend == 0;
-+}
-+
- static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 					   struct ceph_osd_request_target *t,
- 					   bool any_change)
-@@ -1609,14 +1624,7 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 		goto out;
- 	}
- 
--	if (osdc->osdmap->epoch == pi->last_force_request_resend) {
--		if (t->last_force_resend < pi->last_force_request_resend) {
--			t->last_force_resend = pi->last_force_request_resend;
--			force_resend = true;
--		} else if (t->last_force_resend == 0) {
--			force_resend = true;
--		}
--	}
-+	force_resend = target_force_resend(osdc, t, pi);
- 
- 	/* apply tiering */
- 	ceph_oid_copy(&t->target_oid, &t->base_oid);
-@@ -1633,6 +1641,15 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 			ct_res = CALC_TARGET_POOL_DNE;
- 			goto out;
- 		}
-+
-+		/*
-+		 * The monitor bumps the resend epoch of the pool whose
-+		 * PGs change, e.g. on a pending PG merge in the tier, so
-+		 * check the tier as well as the base pool.
-+		 */
-+		if (t->target_oloc.pool != t->base_oloc.pool &&
-+		    target_force_resend(osdc, t, pi))
-+			force_resend = true;
- 	}
- 
- 	__ceph_object_locator_to_pg(pi, &t->target_oid, &t->target_oloc, &pgid);
-
--- 
-2.53.0
-
-
+Thanks,
+Xiubo
