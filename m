@@ -1,60 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796690407;
-	b=AQhIU4DqId4FOLUwvSneIUCVkqIJskmhvv2G9Zyb2P90xLYQDtDTgR+eEQoPP3emw7Zv
-	 VOHL0eW0ET8ZklhUAvAMF0r6VabZBD9QTbzkpLXT4dbZdIPxiya4RDJpxZSZQw4pyr7s/
-	 fAMtGZdUWmVeuzaqg97ErnlLf3iqz2ArBtdyEA6leRobI1JU0o/i0zq+r7R/qmTvR6HhW
-	 fPuxNyiR4dIep/MEoulTUFi1/PUFfydJKUo2pfRTf5NsDsB9iKhlPjcI8Y8B5GUfC7h+g
-	 84s3wubRwROVXEjamy0JGQvtezD31GHYU7XcwweHzHMi2Q0op2OyUiB+OZJ3htaqAYQ==
+	t=1796690586;
+	b=XeIquPfQ1ScU6J0VlHUq/zAtfSnL8IvPzPAaS8VsisxygQXfvOj1pXFDIqrrVza4OxFV
+	 tnsxWL9T4r18jUlwFWjFqL2oWJiu0Wk4QSvQp1CmtTSybTT5BHX5DT3JF9+N6e4NtWLs0
+	 DX6JK+/Df5k0d+6FxCbjr4nyIB1HaZxKge8A6MpS6hxkwjlj68ZDLtvI9bBRSHckAqsAd
+	 btDWFI58cmVeuXjKAPjrwy0Ce/QvO//q2RCznl1NMkZ9mL2RN7h+CVu4YJe8WxtahMCFH
+	 pF5/sLEtvM4NiHNrKMMA5iB6whXrkoPhRQ+ncvYi4ZYXyQiaSUINZPZN6s0/9OSKdKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690586;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AZwzVtbZ5snF9oiJJcTLUuaiBTmlOxu8yuGunJ5GlEY=;
-	b=JuSOOzh4sgqOHbQBevRm2YXnbqTt+EZ6vU638j8U93A1mS+DEktKS7smRjjZMYROe02V
-	 ljCIS0k6ojpEFWidD0RihbUIdmXm0J8rTlblV+9DYxKUxyTFthiUFGRFUn8nKRI5qz73Y
-	 xf4C3F2TqNnV3nrG9suxtE1sjfJBKa7FOnXrtPNePPXLpLU7fyDHjsrj4MZ7CkP9yrGNq
-	 1nVVJhoioOI8gVtzz8mpNUMJHio1B2zqr5lc7bws03lgzbev3bB+4SphNAk8J9HISohs1
-	 OaKU0Cd6M0cSatvXZvSr0ocZxf97y6djYHhdGoTziXDzs6oxKohX/oWyWOu3XK0V/rg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=odvIIpzsLbFPpp9KdWzN2LAWHIhThHtaGF3R3shWv44=;
+	b=NBptl3UsR+EKz1s4vlCltbpWO0n5ZzUXJ4OkXUH8xSvBXGLC5SJRPed4156bSblaBrWR
+	 r30hL9Fx9bjxytki/0jH5xWQd9uQqO3v2cL14O9ND8cYKCpDE6esMCogMxmdtgoCauHpN
+	 kG1DE7Mf4yETx/SeglEOOfZm/zIpPmogXlqgnaGdUaYc2mNaK70HafYwfQah75psEyER2
+	 VLHNhG1ePeJJ/k5uWyD3rFeMWQBbK2/x9CTYp+RdfxfYCGNg+780x3nkYot8RUtKDIyVL
+	 tSxCzueeKg89vHqD5EgQ9FFIfXxJyVIZKqaaZ++f4Bi/BsGYfs0mV95AHHDbHrS8Tsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GF2g4waV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="s0/BFk4F";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD1A606A32F;
-	Tue,  8 Dec 2026 00:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87003606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 00:43:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GF2g4waV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 063E01F0092B;
-	Tue,  8 Dec 2026 00:40:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796690406;
-	bh=AZwzVtbZ5snF9oiJJcTLUuaiBTmlOxu8yuGunJ5GlEY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=GF2g4waV0VIRQ52DaqrKqmN6gsNkTqGE3R4BOdFfekPkmmpLMfNZHX7MU6tg14gHL
-	 ZLAHltmMbFi/E1UJ727ay1SxRZYwA0F+HVokdqbq5nDf2fTFi6Zim58K4GNEgKfkOA
-	 RUDiAlbHTggqM67lCBx8GZJwe9iAa3x9OXRFlrClho3veo8GSVyriSXGjyzfbJsQVb
-	 nNSWfZJmVuB5qM9FTIQELMzLbZH+RwCOIK6AusO1R9lJ26kbU0dDm2qSiyrtcoa/CI
-	 m1HkqC6+v+Q+5thUB8KM/2ugtAtMtS44fQe5Cr3JJGQ09dbmz9OPSW0WUSc69jFJfK
-	 Fw9+eP3PbwzcA==
-Date: Tue, 8 Dec 2026 00:40:03 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Eric Westphal <bonanzaeric@gmail.com>
-Cc: Joshua Crofts <crofts@kernel.org>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2] iio: pressure: bmp280: fix bmp580 buffer channel
- order
-Message-ID: <20261208004003.56f1af6b@jic23-hlaptop>
-In-Reply-To: <CAJP9nBd0MYQC3KO9v9_rn7aq0sxcu1sm_ziXw5dG+4u0TTxU1g@mail.gmail.com>
-References: <20261206-bmp580-buffer-order-v2-1-3c1bd8b59845@gmail.com>
-	<2c067107-75fc-494d-9fac-7cb65befb5cf@kernel.org>
-	<CAJP9nBd0MYQC3KO9v9_rn7aq0sxcu1sm_ziXw5dG+4u0TTxU1g@mail.gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s0/BFk4F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 997C21F00936;
+	Tue,  8 Dec 2026 00:43:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796690586;
+	bh=odvIIpzsLbFPpp9KdWzN2LAWHIhThHtaGF3R3shWv44=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=s0/BFk4FnqZY1jT9dsBdbdBVgQBKRbyA9TVf4Febof1WCj7+zFhK0JoPsO021MGb2
+	 nTZ16aEjO6j0vD7Z/8jcjwrkwwI3nYxdw1fn6kmwqJ5wdEiEZ41z05GPBR2x8bkRnu
+	 PTyxh10EQHJpa/gm6t4V2tz63yjP4OP6UgJJLeY4=
+Date: Tue, 8 Dec 2026 09:43:03 +0900
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Mario Limonciello <mario.limonciello@amd.com>
+Cc: "stable@vger.kernel.org" <stable@vger.kernel.org>,
+	"Gong, Richard" <Richard.Gong@amd.com>,
+	"Lin, Leo" <Leo.Lin@amd.com>
+Subject: Re: ACPI UID handling changes
+Message-ID: <2026120855-district-impose-154f@gregkh>
+References: <1d44eb6b-11a3-4acb-adb4-49bd6e37701e@amd.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,65 +54,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1d44eb6b-11a3-4acb-adb4-49bd6e37701e@amd.com>
 
-On Mon, 7 Dec 2026 06:27:01 -0600
-Eric Westphal <bonanzaeric@gmail.com> wrote:
+On Mon, Dec 07, 2026 at 02:12:07PM -0600, Mario Limonciello wrote:
+> Hi,
+> 
+> A commit I did in 7.4 was reported to also affect some older remaining
+> stable kernels too.
+> 
+> Can you please backport
+> 
+> commit 3107a9a3241d6 ("ACPI: utils: Ignore leading root scope prefix in
+> string _UID match")
+> 
+> to 7.3.y, 6.18.y and 6.12.y?
 
-> Thanks, Joshua. The suggestion to use b4 was very helpful.
->=20
-> On Mon, Dec 7, 2026 at 2:42=E2=80=AFAM Joshua Crofts <crofts@kernel.org> =
-wrote:
->=20
-> > On 07-Dec-26 1:05, Eric Westphal wrote: =20
-> > > bmp580_channels[] declares pressure at scan_index 0 and temperature at
-> > > scan_index 1, which is also the order of enum bmp280_scan. Before
-> > > commit 872c8014e05e ("iio: pressure: bmp280: drop sensor_data array"),
-> > > bmp580_trigger_handler() filled the scan buffer in that order: pressu=
-re
-> > > first, then temperature.
-> > >
-> > > That commit replaced the array with an on-stack scan struct, but
-> > > declared its fields as comp_temp followed by comp_press. The memcpy()
-> > > calls still target the right fields, so the buffer pushed to userspace
-> > > now has temperature in the pressure slot and pressure in the
-> > > temperature slot.
-> > >
-> > > This is visible with triggered-buffer capture on a BMP581 (chip ID
-> > > 0x50, IIO name bmp580). On a Raspberry Pi 5, running kernel 6.18.65,
-> > > the buffered samples decoded as about 26800 Pa and 98 degC, while the
-> > > sysfs in_pressure_input and in_temp_input attributes at the same time
-> > > reported 100601 Pa and 26.2 degC.
-> > >
-> > > Put comp_press before comp_temp so that the scan layout matches
-> > > scan_index.
-> > >
-> > > This only affects the BMP58x triggered-buffer path. The scan struct is
-> > > local to bmp580_trigger_handler(), which is used only by
-> > > bmp580_chip_info (chip IDs 0x50 and 0x51, BMP580 and BMP581). The
-> > > BMP085/BMP180, BMP280, BME280 and BMP380/BMP390 families each have
-> > > their own trigger handler and are unchanged. The sysfs read_raw path
-> > > is also unaffected.
-> > >
-> > > Fixes: 872c8014e05e ("iio: pressure: bmp280: drop sensor_data array")
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Eric Westphal <bonanzaeric@gmail.com>
-> > > --- =20
-> >
-> > Much better!
-> >
-> > Reviewed-by: Joshua Crofts <crofts@kernel.org>
-Applied to the testing branch of iio.git. That means it is lined up for
-the rapidly approaching merge window.
+Now queued up, thanks.
 
-Thanks,
-
-Jonathan
-
-> >
-> > --
-> > Kind regards,
-> > Joshua Crofts
-> > =20
-
+greg k-h
