@@ -1,111 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.50.58.190
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796748475;
-	b=e2LgXYJ7E9OS1pC/gpALE7TGESshGjXKQAgzEaaLNPLDry5hqUM60lypdQU2muqPdD15
-	 FT3KEni2/CiMgKzpgYAAhq0N7R5oRdTbKHQxZcQy9J3Xen4Dy7zAyHGd83pJLXcbnYlx+
-	 aOY1NPssEIvn5YedvVzLag4E10QEjuJhcgzzP55mV9WM5x5gf+2g+wZ0T5lEHCE3Zh4RG
-	 kaAyZHzTyqM+VI+bM3O86u4ibOaCmDAXn41CFOs14yZ4VC1ZW1WM5VaD0tOiz0E5VE39M
-	 DXjpleIueAtHSFTpReLXHnQIUWdxIeF9Z+8UzFe9IzD9r8zneqZsgZuiq7RfAo8Ox7A==
+	t=1796748668;
+	b=1ftd+WCDehUqbGWZF1kNU0QtccUDh0ZBRbCp/R4kjrLgFYQbmif53G2B9DRW7gG/SGv0
+	 36XG8FPOBEv5yqre9rwSZG5GOkDrSBjTwZ6Bi40Hlcvc507Vzjih2mP+RE13aFeJmVSeJ
+	 tRecuaQClym8QW2rn6PanHEwCklYRPrbln1nMvDSw2N1dFOLTbfLl0cIvqMR/KXZYgSzp
+	 odDC27qI0IGs/pjgqcbTHi3VNMt6MusaUTZlh5iCwsM+LFyhogHPKM3vpPLI95SsfT59F
+	 XtI3SNT6XJodIerKrxhccpxX6+oIQEtuCyjfZdrmjotkaAnUInYXREIxhmCajqjUscA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796748475;
-	h=DMARC-Filter:Received:Received:Received:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-MailControlDKIMCheck:
-	 X-Forcepoint-DLP-Email:X-MailControl-OutInfo:X-Scanned-By:
-	 X-Mailcontrol-Refers-To:DKIM-Signature;
-	bh=LpPB1S9l81dvDWwVeG8m58m8x1lJaj88ZPc3OKwsoFQ=;
-	b=g9pwF8bsh/Mohfz0UixByAnZFbBbeMp6cuNucVUq7kmSWC8cV1URS9/GnyyjB/e3inrs
-	 iiCbVpWggx7Ci4e/Gg+2R6fzQKSNaa4+47HMAqaSwktgjXPGMVoIMzsyT8x5TvqLSncIP
-	 AKwpLGG7IfcGLsB2OsGodGEXfJpQi0xt3H0zRJ21pW6XIfOD1yi9SqnT4hHbpg0hy25Qq
-	 dwHoOg5OepskjuBWeZIfW9PS964zfjAR44z26V7sb0V41WSgkTL4mIrIbzHQFyEzEo1Cj
-	 gY39OQrU0eBVo1vvcLvkUhLRWIe1/S5QrRlRPcUDMGfQJOCe+v+seEHh4DY78VaWnxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748668;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rs1Yf3/fm1GBKaG6y68TV/iE/pa56UAHfXwvX8gE5IE=;
+	b=tCHFDao6v1HzaEBolzAxech+rkaiz31pHnTFUzNDdUzJBx+4PlyZ5SIGeA9wQTtBrQhX
+	 wgHRPXVIvpP9lqck2ITZpiBOouXWNWhkm+YkmhWKWUv9ViCRivmusbOoBcFiU16T9EAQC
+	 IiJ8AV9hERep8U667gwplZ6LEHIOEhgWafrbaAW0cWnx5ziT1b3w3WNYYXwrH5lEX/j0j
+	 mjhdv6zUXYVtTfkNR6SI3xN26NMq7s0qhJBhoXsLo+CqHJ4nDYg69RnEfPUBzYQnBuN3d
+	 8D7ynoVuymL57UXcKvQDLZLQkw8/gkF9Ww+us63Fv8eu1Of02OhyZthXJA5rKJkzXqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linecorp.com;
-	spf=pass smtp.mailfrom=lycorp.co.jp;
-	dkim=pass header.d=linecorp.com header.i=@linecorp.com header.a=rsa-sha256 header.s=google header.b=kqrWsU72;
-	dkim=pass header.d=lycorp.co.jp header.i=@lycorp.co.jp header.a=rsa-sha256 header.s=fpkey82084-1 header.b=Q5B5T1BQ;
-	arc=none smtp.remote-ip=116.50.58.190
-Received: from cluster-m.mailcontrol.com (cluster-m.mailcontrol.com [116.50.58.190])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bb6yRfWm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E9D6606A330
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:47:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E9D6606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linecorp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lycorp.co.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7BE5606A31D;
+	Tue,  8 Dec 2026 16:51:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linecorp.com header.i=@linecorp.com header.a=rsa-sha256 header.s=google header.b=kqrWsU72;
-	dkim=pass (2048-bit key, unprotected) header.d=lycorp.co.jp header.i=@lycorp.co.jp header.a=rsa-sha256 header.s=fpkey82084-1 header.b=Q5B5T1BQ
-Received: (from mailcontrol@localhost)
-	by rly15m.srv.mailcontrol.com (MailControl) with ESMTP id 6B8Glgij3983963
-	for stable@vger.kernel.org; Tue, 8 Dec 2026 16:47:42 GMT
-Received: from rly15m.srv.mailcontrol.com (localhost [127.0.0.1])
-	by localhost (envelope-sender kenta.akagi@lycorp.co.jp) (MIMEDefang) with ESMTP id 6B8GlYDt3983586
-	(TLS bits=256 verify=OK)
-	for stable@vger.kernel.org; Tue, 08 Dec 2026 16:47:42 +0000 (UTC)
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by rly15m.srv.mailcontrol.com (MailControl) id 6B8GlY663983569
-	for stable@vger.kernel.org; Tue, 8 Dec 2026 16:47:34 GMT
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by rly15m-eth0.srv.mailcontrol.com (envelope-sender kenta.akagi@lycorp.co.jp) (MIMEDefang) with ESMTP id 6B8GlPok3981441
-	(TLS bits=256 verify=OK)
-	for stable@vger.kernel.org; Tue, 08 Dec 2026 16:47:34 +0000 (UTC)
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386a65fca25so7491927eec.0
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 08:47:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linecorp.com; s=google; t=1796748445; x=1797353245; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LpPB1S9l81dvDWwVeG8m58m8x1lJaj88ZPc3OKwsoFQ=;
-        b=kqrWsU72ipau9qmgt6HhFFhpn/qbU/uHjb/qO3EYRq0FyDUNYsPd8bV7cUCykXBJ7r
-         LSSQMxe85tGVNSQ1EXvaAsQDQyiRL18IzwJ9+/w/csWD11ayO5gp2UTRLYP7gokSwlTV
-         0WBC+kfjod3D40yCBn9I6mGSmM90AoZ2lnf+s=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796748445; x=1797353245;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LpPB1S9l81dvDWwVeG8m58m8x1lJaj88ZPc3OKwsoFQ=;
-        b=asGo9xEgfdl2CiWr1CKuEr9q1D49rnfKFVYlqEAk+lNeP5IbUvaQVzrkd1wacRzzVv
-         d3IqeQZpDdZy2xuJ3XoreD4kSNkpYKG4wjXRvaIq+bHLYkNljeNbqI4s9doFHITBJysd
-         8QeATM9NGAd3UkXOJccKiADlGxk94RHSaqJPQPFEuaOHlvAlJaNhmxlKX2mROGnPnFVP
-         EUs1TE14dcUIN8mm1nwfRc/b+98uGrs6z/mHZLYiYXscB2vWKnW+yLtefW94f9lrZkz0
-         wj9xuvyPabhhdXtOEzJ54qNgMry0s6O/1ayue3dDVKTUNlLnETq+eZ8JWsXvbZ/0eQpK
-         IRrA==
-X-Forwarded-Encrypted: i=1; AL+hErH34jTBBhwXwGp/c21A74wDWvXPd84OlyBxAl55u3gAOfBCAfBvHMiq5Vqsx93Hx91G80rKjrc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8jFCIeBcooqyZP5p5RfTOUU3x8jBZ5TJdXG/3XzjA3MYg4Lf3q
-	Wbjj5pxZ/clfHa4094ydA65sGXuQnpDYTnP5QO5d5P6/KAEj4HJ5VXZYdXYSEaIuMU+s3ljAn0j
-	YWHflnCL2k+1sUf9lg0EuKGP2XVKsWEyyaL1HabAugkIm+pvKWrCMbDltfiPh/7GlWBVOrvoxjy
-	ROt/2yw4vk
-X-Gm-Gg: AZFdTZdB1hvQqVPl6R+NO3yJ1j0z3HhWS54FpXlMpojYjKFhgf4uhdnloSjY+YVS9Y2
-	+9P9fQTRwcZmBVPw/mDz0WJ8Wohr7v/zEoquqF42kyuNd0Zkp7LAH3emis3coD/SuK87wvCtFbi
-	4tXliahQSMpa3fSs7IEmYmq7kgEddENTEyCTUD7VvAZU023BZ1bdgj6N3LeDol3WlUJgD64PXmu
-	xZE2VLHx8Rbale8xbJOUsJ1cpwcZ5565u6Pohwj4O1f3gJHufSYlbOgBdeIKHB3Z8IqR7Qf1R+K
-	FOshtS7wGrgDqZMhgMVpYtsmicdYozsLINDhZMRJf2kREvDWPxlYM0SiIVK/eOhd6hDc/pQ9zfP
-	wLcuDCT+MmTAj9zMt4D4fWR9Su6pimvzJ5nTyWuUEbbXQswYSkGrc4yXITVw+6qY=
-X-Received: by 2002:a05:701a:845a:20b0:189:d6bf:7eaa with SMTP id a92af1059eb24-1b5d70e16c8mr14562334c88.16.1796748444731;
-        Tue, 08 Dec 2026 08:47:24 -0800 (PST)
-X-Received: by 2002:a05:701a:845a:20b0:189:d6bf:7eaa with SMTP id a92af1059eb24-1b5d70e16c8mr14562299c88.16.1796748443878;
-        Tue, 08 Dec 2026 08:47:23 -0800 (PST)
-Received: from [127.0.0.1] ([103.2.246.231])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6487115sm43770170c88.15.2026.12.08.08.47.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:47:23 -0800 (PST)
-From: Kenta Akagi <kenta.akagi@linecorp.com>
-To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-        Chaitanya Kulkarni <kch@nvidia.com>,
-        Ibrahim Hashimov <security@auditcode.ai>,
-        Keith Busch <kbusch@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-        gerencia@idkmanager.com, mlombard@arkamax.eu,
-        Kenta Akagi <kenta.akagi@linecorp.com>, stable@vger.kernel.org
-Subject: [PATCH v3 1/2] nvmet-tcp: fix stale comment on NVMET_TCP_MAXH2CDATA
-Date: Wed,  9 Dec 2026 01:47:12 +0900
-Message-ID: <20261208164713.9536-1-kenta.akagi@linecorp.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bb6yRfWm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 490F71F0092B;
+	Tue,  8 Dec 2026 16:51:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796748668;
+	bh=rs1Yf3/fm1GBKaG6y68TV/iE/pa56UAHfXwvX8gE5IE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=bb6yRfWmMoPL2vUMGYSrf7K9yMbU0ygkMrxOG9S914bq60J1cJWfq+OmfwbC3TvCN
+	 latpS8gJ2vRRyFgOnBmNrk5cbmtK8HyKrlu4/sAO66iagfqk0R+PMEazUYn7+OSkmC
+	 QocVe2PXRx9wTpq4h1mbnuUt0a4REawCIZ+98yM4pqmY1Xc5K6eFSoEOTOmgIQlbSC
+	 nG+EZNs1Lo2KP621Q4wXkCX2V5EiCzOJaXetxiXe4eDJMo9NJ77cZn4AmJ/9qoLDuD
+	 svgivC2AaKA4UL0ICrqCZDrDQJNr1K4RmgCP1qyY0LaOW/8bWfXtTbplOjb0mkBj8C
+	 NuJ8jkGHjKA5Q==
+Message-ID: <f8c7c99d-6454-43b5-bc58-95863bf9168d@kernel.org>
+Date: Tue, 8 Dec 2026 17:50:56 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,62 +51,104 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-MailControlDKIMCheck: cGFzcyBsaW5lY29ycC5jb20gW3Bhc3Nd
-X-Forcepoint-DLP-Email: DLP-Accept
-X-MailControl-OutInfo: MTc5Njc0ODQ2MjpGUEtleTEucHJpdjpEXLybARgrDDjsdcH4F+hFiRfKvI2hKGRHJEjhZkQVp8StrUfx8NaTJxg7ukzkCfFio3mUEesyzzAVfrS94PtqVrHognHy2+uqkYo6eGl8HPt0ZG1P9IHUWlAM3ToegVsBs6L0qC36gLEuPxRFHHjbQb5pqf2+9u0lo0uO4Ma9TMlAQ48GhEFOh1Kcw3FC5ZFFXRX6/KiGRX1vSgOSnN9/tQR6tONfhUN9ulJF/hjsjC1b8ct6uAS2g14SDkdnSVxstA3OeQe5e1N/Zn4ym3ERybA0HMHn8xlMORIwYroZ6OZghAA0OL24Zu7jCU1yzSd4iZheP+Il52+iqev5q9M4
-X-Scanned-By: MailControl 20261030100711 (www.mailcontrol.com) on 74.125.82.198
-X-Mailcontrol-Refers-To: 6B8GlYDt3983586
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lycorp.co.jp; h=from:to:cc:subject:date:message-id:mime-version:content-transfer-encoding; s=fpkey82084-1; bh=LpPB1S9l81dvDWwVeG8m58m8x1lJaj88ZPc3OKwsoFQ=; b=Q5B5T1BQElHgpv4MShTF0GXVbdgmvvwURtXfZwja2IIfPFkwA+yUCdB8kv5kiAn75zfi/3tmQ9CMFR0lvVXzrw85w1KyAGAfBif33oBcicy2Xc2I8aEUM8wbxttwSEy3KyH/cFcmHhAB4vNAhRU9W0UCVU0d0pGUVt3BDciCwLUHPacrA+dSGpm1ZyIDT+d9BS+e/OPYiNJY4nhGdLZNlxOdnfeGglEc15h0dFkW0yMn/dvj0U5XeM2lkP/cYpMW94bcax1Zl/RzFR7wtAb3PM6344f8jjWDgrcIL37ejPKmPLfquCXM5EjldVh1D86oXcSH6oqlX5RhRPHLFbVkmQ==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm: set bit 0 of _nr_pages so that it never reads as an
+ objcg
+To: Zi Yan <ziy@nvidia.com>, daejun7.park@samsung.com,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Matthew Wilcox <willy@infradead.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ Harry Yoo <harry@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, cgroups@vger.kernel.org,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+References: <20261208-kpagecgroup-alloc-v1-1-8e17e17687dc@samsung.com>
+ <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The constant is 0x400000, 4 MiB, but the comment next to it said 16M.
-Use SZ_4M instead of a value and a comment that can drift out of sync
-with each other.
+On 12/8/26 04:53, Zi Yan wrote:
+> On Mon Dec 7, 2026 at 8:11 PM EST, Daejun Park via B4 Relay wrote:
+>> From: Daejun Park <daejun7.park@samsung.com>
+>>
+>> page_cgroup_ino() can see a free page as a folio and then load its
+>> memcg_data after prep_compound_page() made it a first tail page. There
+>> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
+>> objcg pointer. Reading /proc/kpagecgroup as root then oopses.
+>> print_page_owner_memcg() can oops the same way.
+>>
+>> A PageTail() recheck after the load misses a folio that is freed
+>> again in between. Set bit 0 (MEMCG_DATA_OBJEXTS) in _nr_pages
+>> instead, so the reader gets no memcg. Make _nr_pages an unsigned long
+>> to keep the bit in bit 0 of memcg_data on 64-bit big endian.
+>> page_owner tests the same bit to print "Slab cache page", so also
+>> check PageSlab() there.
+> 
+> Alternatively, can we limit the changes at reader side? 
 
-The limit is unchanged at 4 MiB.
+Yes please. I replied to v2 (that had its name changed and still does something
+similar).
 
-Cc: stable@vger.kernel.org
-Link: http://patch.msgid.link/179013720383.9364.11263428288753603011@idkmanager.com
-Suggested-by: Alfonso Kuen <gerencia@idkmanager.com>
-Signed-off-by: Kenta Akagi <kenta.akagi@linecorp.com>
-Reviewed-by: Alfonso Kuen <gerencia@idkmanager.com>
----
-v2: https://lore.kernel.org/linux-nvme/20261207102116.70518-1-kenta.akagi@linecorp.com/
-Changes from v2:
-- keep the "arbitrary limit" part
+https://lore.kernel.org/r/adc09181-d09c-4235-ad35-0d65780f4a7e@kernel.org
 
-v1: https://lore.kernel.org/linux-nvme/CAHAfc0cDXFSNcm-ekhMLjw6VfCV+3P_MfmxEFSXGvByjdMyrvQ@mail.gmail.com/
-Changes from v1:
-- Use SZ_4M based on review comments.
-  - This is mostly a resend of Alfonso's work, except the include placement has
-    been adjusted so it can be backported cleanly to v6.12 and earlier.
-- Cc'ing stable for context on the subsequent commit.
----
- drivers/nvme/target/tcp.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+We don't want debug features to affect core-mm operations like that.
 
-diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
-index 8a2e0e056131..3a6ac459c583 100644
---- a/drivers/nvme/target/tcp.c
-+++ b/drivers/nvme/target/tcp.c
-@@ -5,6 +5,7 @@
-  */
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- #include <linux/module.h>
-+#include <linux/sizes.h>
- #include <linux/init.h>
- #include <linux/jiffies.h>
- #include <linux/slab.h>
-@@ -24,7 +25,7 @@
- #include "nvmet.h"
- 
- #define NVMET_TCP_DEF_INLINE_DATA_SIZE	(4 * PAGE_SIZE)
--#define NVMET_TCP_MAXH2CDATA		0x400000 /* 16M arbitrary limit */
-+#define NVMET_TCP_MAXH2CDATA		SZ_4M /* arbitrary limit */
- #define NVMET_TCP_BACKLOG 128
- 
- static int param_store_val(const char *str, int *val, int min, int max)
 -- 
-2.56.1
+Cheers,
 
-
+David
