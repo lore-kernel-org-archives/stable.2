@@ -1,50 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796760931;
-	b=QBzueUONCk9E6I22tZSJ4S9inzgR/0SBzJokMucdLdUYN9bNQOJMf+rSMBWr7fFSlKEC
-	 +OljhwiefdiA0sCqrn+i18hDR3ZYeWhmWrbaWZ/E6XWDVJYQ2420r/nHeeSPYGC9NvRTI
-	 RtPOaerrCUJHB1qkKBqlP2vexyamTyQxwh88n8qDXX35KT3Um9r/+eozTzgrLp/cYOcXe
-	 xfeTrGRpFkS7TulHv7wMx31oOrkBHzOnIWJgZU6HUfV8cGuSDLMkPgBcKRQslyOGEYicG
-	 gaNdpDAx8izLKWGrgkANJivcQtbr3gk8cK65fwECutvp2Ap55PsGfxxGRFy1EAP7y8w==
+	t=1796760981;
+	b=FOPjMV8vjeHP4bOUuc0vhOijZh5WnW3tZIs/J+CXRNJ+a0IlJEziOcwwDfQhazl/5usc
+	 e0un8mBeJOYaH2XkJEUPS8QiDhLqXF8SKyqtV9k6LxwhpxvBGrOiDrEgHcAfHZfzMn/cr
+	 mPUeO5MZzexCwO8psiE6CIbj9Yv4UalgwSICII34sI9UyU8YFmvROIa1QUd1nmnz4l5+p
+	 EVfT5k9k17tyOngdeP6QMfpOCRgl1fsSZy+XpCl2G0mGTMBUUVB2NatWXWrpgspziQjLy
+	 86aAPrEJJiYJ+Ycd6p/q8sPaeAsjM8hXvj0yD9kxIXH9t+y2pNZCXFGldVgSs3cUmnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796760931;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=j4B73Vev1uQq1Lrm5MjBj9PBgD/Gcr02MbNQZ9gM4aQ=;
-	b=rcZmB9ESOvzoVJtoGB8LLHFo6OFQolrAo1BHwbcf+XWVcmmDwLfarCY3GHzuG2HSZ7L+
-	 ImHuj9RTqw6NEXMhn0X6ja8MLautstEG4PRZv1WueuETz2OByNY3kRubJZ6a3Gekx0xI8
-	 GlE2ibUUDLTCPmDsOQz1QuP/qN5e6NWlt0VtrZA6vlnC18OKVowzm+hU8YSlbdq3VQZ+q
-	 xcQTrddJcfaveI4UwjxAAOScN8VovZF4SZ22DDfCY4atSz17sPkjsZX4SLjqO1GH10EhD
-	 JK1hDuL/ENNeVonVOSoP7ejzwtue4wU9Zkplv2P3gqzE+f6nO+aXswws5qXUib6FF0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760981;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zF/hKpN3zJBg4PKQAsPZx0LJwAB5XUfPLfQPTIYP+HA=;
+	b=WL3ulpCEPfib61LF/CNu21z1HtByjhrKecYCCZf1RbAZhooJQegLUZSj6v7Ebl92sRac
+	 2YJn5df68FmFhd+E/KsfSysAqZBk0VdbcyVlV7wpD/vAoyGgRo2+paYvG9VVtZ7EbelJv
+	 qz0ZH8wXLb6lPRrCdyiHfrTaPgJHOG0U4R93RGfrqPEqRSqMkMXHCUSVsC3CYgp0J9qUb
+	 zWFTUCmJIzsQTFeotVFCF/X1kHFfnrBHsuBWutKZo0WeCS3f9x62QHN9IZrgjDKH1MimQ
+	 UDxrByjkGlTBwGAbbYG/lDXnqsrkwEngONmQRKLnt2L32c9MDRvHCfoZuXe+7PSamPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2gupCyEH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b="P/uKy61R";
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56680606A31D;
-	Tue,  8 Dec 2026 20:15:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBBA606A32D;
+	Tue,  8 Dec 2026 20:16:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BBBA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2gupCyEH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AE091F0092B;
-	Tue,  8 Dec 2026 20:15:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796760931;
-	bh=j4B73Vev1uQq1Lrm5MjBj9PBgD/Gcr02MbNQZ9gM4aQ=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=2gupCyEH+xVB295LBN/EmlpQApaUATlcxCXVIKevAykmCVM8jPd4eojIs4Q8B3R2f
-	 kF4eXiliidzZYRHsrusLuqydqjbf7sKbf/flQhhBqg/pun4vnxMqCXaIIuUXhHI7dJ
-	 vzMM5Kg8E9YTw4NOsmAGFnj4cSkHrhBqNwXKtP/E=
-Date: Tue, 08 Dec 2026 12:15:30 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,
-	mporter@kernel.crashing.org,gregkh@linuxfoundation.org,error27@gmail.com,
-	alex.bou9@gmail.com,james010kim@gmail.com,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261207090027.619224-1-james010kim@gmail.com>
-References: <20261207090027.619224-1-james010kim@gmail.com>
-Subject: + rapidio-mport_cdev-fix-use-after-free-on-repeated-rio_free_dma.patch added to mm-nonmm-unstable branch
-Message-Id: <20261208201531.0AE091F0092B@smtp.kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=P/uKy61R
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=zF/hKpN3zJBg4PKQAsPZx0LJwAB5XUfPLfQPTIYP+HA=; t=1796760980; x=1797970580; 
+	b=P/uKy61RCu7tMkKfrjlWfhd+Kr55Xv/g/EZo1fQOFHauAMX0rzJKeh9Ta/KM7GXt3MpDWPyDHPr
+	NUUGkuD3t3Z3ErGuvQwpB07ejmDbK7Mc8W/8gl4G0FgNIzXpV9+BWEdKU4hRP9+g3CFpaok1c2LRn
+	AY3B56XVDTBd9crawXBklR/5b2cT7jwqvZyfSsmY7iTmbUmY/PnL1gj1oKX7QBrS0cOipqiHIlGXp
+	dDNVk5bSNcmZe2l4lgbTW7/PyWNOhbA61v+6pSbYqFxQyMNDhGZSGjvYKb2LtfVL2500CqSzIHKm3
+	R5IbyE1bk5T5WYIEUhnq0kzMTnYXQ5hB5SOw==;
+Date: Tue, 8 Dec 2026 21:13:56 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: "A. Sverdlin" <alexander.sverdlin@siemens.com>
+Cc: linux-i2c@vger.kernel.org, Vignesh R <vigneshr@ti.com>, Aaro Koskinen
+ <aaro.koskinen@iki.fi>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony
+ Lindgren <tony@atomide.com>, Kevin Hilman <khilman@baylibre.com>, Roger
+ Quadros <rogerq@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Shubhrajyoti D <shubhrajyoti@ti.com>, Felipe Balbi <balbi@ti.com>, Wolfram
+ Sang <wsa@kernel.org>, Alexander Kochetkov <al.kochet@gmail.com>,
+ linux-omap@vger.kernel.org, Lukas Stockmann <lukas.stockmann@siemens.com>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH 2/4] i2c: omap: Never move more bytes than the message
+ has
+Message-ID: <20261208211356.26114c7a@kemnade.info>
+In-Reply-To: <20261203080245.572992-3-alexander.sverdlin@siemens.com>
+References: <20261203080245.572992-1-alexander.sverdlin@siemens.com>
+	<20261203080245.572992-3-alexander.sverdlin@siemens.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,101 +68,31 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
+On Thu,  3 Dec 2026 09:02:38 +0100
+"A. Sverdlin" <alexander.sverdlin@siemens.com> wrote:
 
-The patch titled
-     Subject: rapidio: mport_cdev: fix use-after-free on repeated RIO_FREE_DMA
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     rapidio-mport_cdev-fix-use-after-free-on-repeated-rio_free_dma.patch
+>  
+>  		if (stat & OMAP_I2C_STAT_RRDY) {
+>  			u8 num_bytes = 1;
+> +			int ret;
+>  
+>  			if (omap->threshold)
+>  				num_bytes = omap->threshold;
+>  
+> -			omap_i2c_receive_data(omap, num_bytes, false);
+> +			ret = omap_i2c_receive_data(omap, num_bytes, false);
+> +			if (ret < 0)
+> +				break;
+> +
+>  			omap_i2c_ack_stat(omap, OMAP_I2C_STAT_RRDY);
+>  			continue;
+>  		}
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/rapidio-mport_cdev-fix-use-after-free-on-repeated-rio_free_dma.patch
+What is the idea behind not acking it on error?
 
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: James Kim <james010kim@gmail.com>
-Subject: rapidio: mport_cdev: fix use-after-free on repeated RIO_FREE_DMA
-Date: Mon,  7 Dec 2026 18:00:27 +0900
-
-rio_mport_free_dma() drops the owner's reference on a DMA mapping but,
-unlike rio_mport_obw_free() and rio_mport_inbound_free(), leaves map->filp
-set.
-
-The initial reference taken by kref_init() belongs to the file that
-created the mapping, and map->filp is the only record that this reference
-is still held.  When something else also holds a reference (a vma set up
-by mmap(), or a DMA transfer that is still in flight), the mapping
-survives the first RIO_FREE_DMA, stays on md->mappings and still matches
-the caller's filp.  A second RIO_FREE_DMA on the same handle then drops a
-reference the caller does not own:
-
-  RIO_ALLOC_DMA    kref_init()                      ref = 1
-  mmap()           mport_mm_open() -> kref_get()    ref = 2
-  RIO_FREE_DMA     kref_put()                       ref = 1
-  RIO_FREE_DMA     kref_put()                       ref = 0
-                     mport_release_mapping()
-                       dma_free_coherent()
-                       kfree(map)
-  munmap()         mport_mm_close()
-                     map->md                        <-- use-after-free
-
-The coherent buffer is released while it is still mapped into the process,
-and mport_mm_close() later reads map->md and drops map->ref on the freed
-object.  With a DMA transfer holding the extra reference, the same happens
-in dma_req_free().
-
-Fix this by clearing map->filp before dropping the owner's reference, as
-the outbound and inbound free paths already do.  A repeated RIO_FREE_DMA
-then no longer matches and returns -EFAULT, and mport_cdev_release() skips
-mappings whose owner reference is already gone.
-
-The bug is reachable from userspace via the RapidIO mport character
-device interface.
-
-This was reported as a pre-existing issue by the Sashiko AI review of
-the dma_req_free() fix [1].
-
-Link: https://patch.msgid.link/20261207090027.619224-1-james010kim@gmail.com
-Link: https://lore.kernel.org/20260723235220.588424-1-james010kim@gmail.com [1]
-Fixes: e8de370188d0 ("rapidio: add mport char device driver")
-Signed-off-by: James Kim <james010kim@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Matt Porter <mporter@kernel.crashing.org>
-Cc: Alexandre Bounine <alex.bou9@gmail.com>
-Cc: Dan Carpenter <error27@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: <stable@vger.kernel.org>
-
- drivers/rapidio/devices/rio_mport_cdev.c |    1 +
- 1 file changed, 1 insertion(+)
-
---- a/drivers/rapidio/devices/rio_mport_cdev.c~rapidio-mport_cdev-fix-use-after-free-on-repeated-rio_free_dma
-+++ a/drivers/rapidio/devices/rio_mport_cdev.c
-@@ -1139,6 +1139,7 @@ static int rio_mport_free_dma(struct fil
- 	list_for_each_entry_safe(map, _map, &md->mappings, node) {
- 		if (map->dir == MAP_DMA && map->phys_addr == handle &&
- 		    map->filp == filp) {
-+			map->filp = NULL;
- 			kref_put(&map->ref, mport_release_mapping);
- 			ret = 0;
- 			break;
-_
-
-Patches currently in -mm which might be from james010kim@gmail.com are
-
-rapidio-mport_cdev-fix-use-after-free-on-repeated-rio_free_dma.patch
-
+Regards,
+Andreas
