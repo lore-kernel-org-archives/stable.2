@@ -1,47 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719397;
-	b=fom4FeQy+3hiQPz6b6T19rezUgrA+sJqsC7ZkOD5g6WwqGLRxehI1UFtG9L7PILc0iJ2
-	 edl3N7ZVWJs4GI5NXCv2H6kmUihCVb9s5VchCc5s0EU9zVVbCe6XD+PqqT3m1+2oko+zU
-	 G7TvC8jRmrY+gcQXgVzQiJd66YYsKR1E+/8YqBfQQJgEzvmo8K9DYxaTM36PzfaYOntfm
-	 Kxvpg7MhJof+D8Kyc1jyoTVZeHdQxZ7y4eSShGEX7e/eXkMAyKMehPOoeRG2iVsxwjZNY
-	 lyw7FIQtOFq5LaI9LhzqPE3mjYv+GwXFQ0UMuvZIzjkvtFP9OOsIrWVMmgLjaTUHmGA==
+	t=1796719406;
+	b=16mmDqbCyfL5ApiCt9uOAqutz7d1F4DjoJyxhk3OKGEV3PW7gL6Ij1VD3l50r1r2j585
+	 /5QlmrRKbSdeMLlyNwA6pyQR+ief4o0QDmVQGLTJPOuXFVIBMZHRmH4kgNjBe4i/i61li
+	 rmunO1i/fUkurnLh0NoQ36DQbsfSVdpodsSJquLKhQmF4spkSIh8ZSDklhu3F73U5JBlf
+	 4jBtGcSY9q0eHZi04n/q4d7w+nEIh2MtCkKP3cwysShtx/E45cX3HNmLSfU2AdR4MuivJ
+	 6ym97gKwf8Wf37LeBO6Fbl16Ra1h9l97h6XcTxT7gpA7XW0y9arwCbWmm2e/VjRN91Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719397;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=mvbNgXwwYbV4tdSSGVShSq3G9vl3Rxib+nrYq4VP0AY=;
-	b=YhvY34aoZq/dZm3hgqmJGhFUd/zjFKOnfgMCYxA3naRSmUTS/BLK5czwPse0CFJL0SFp
-	 V/ocgQkFyUo/Iy6R5i3YUYoRAmk/irrc7a+OkdCI63pD0r9E9NBp1UF0n8Jcmi2S9hz3U
-	 N3cNiVUB1ryET2Glcg7lrIy5UP4+pZ3Wn81SSOl/ehvuCqu77XLQeyQWByKOQQjGFKxnu
-	 aM5LYiE2PhP+IOdS0cD6F6KvOTlcdBfRhRZZnzMClAqZyJX73eFmLtESFOQqunv8NJ2Ny
-	 s6nr/qs8xwaAcRkvZ7lvSlqWv93YG/4DqMH9iRYubMkmeKc0/I9VvgFWZHdaUwqCmsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719406;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=sQtdAh595OxCqYyA7Ngs5rR2arNzpxkSRxZ/2+STLZE=;
+	b=PDu+ubO0up2J91PLfoQtWKKVpq1AKDtnt/GZrv7qzXpJvDIE14xTInj4HMheAeDyrx4i
+	 05C857UFGPEEF9Wn6Sliig8vGFPBIpxEB9d9KmwlslEfADmVUD2E5J0xrQHcCTRnMVRZv
+	 iV4CBO4Xiu72bavkgYsBKRA5kN72Sgt09SNqtuxvU9lc2tFnlnTcSbRqVTOcMnKJe2o1O
+	 uaFGFzD96kAw1GELxZZPXo2EpGhbIquK/W0l3JmR1Dt2AIHLabiHSsJTUFvoBTE4ZE7if
+	 0s9c/6Ztz23/lCmqbVWeECIrxQTVJ7Hm8T9pbGk8vsA0Njs+YGoBCuSyrGCYo5wxqmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zekZh0CO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JYEVMVjS;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D87606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:43:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62DFC606A31D;
+	Tue,  8 Dec 2026 08:43:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62DFC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zekZh0CO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CB401F0092B;
-	Tue,  8 Dec 2026 08:43:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796719396;
-	bh=mvbNgXwwYbV4tdSSGVShSq3G9vl3Rxib+nrYq4VP0AY=;
-	h=Subject:To:Cc:From:Date;
-	b=zekZh0CO4mBqPY0MJ/A8KeRFJh951trEqkfTNNEefShCudiRr9pQ6TGpj5bfQ05Ij
-	 tvYsXAcL6tVJNmnIl9rRqfJkHrDlWR/ujkvWfXIDmt41i5iAq6TiUIhz2QWJoy+bUk
-	 703D0t9IliyYPqK1P/jGerXhpqxpURPx5LniRCdE=
-Subject: FAILED: patch "[PATCH] kho: don't release incoming bootmem areas when kho_init()" failed to apply to 6.18-stable tree
-To: chris@chrisdown.name,pasha.tatashin@soleen.com,rppt@kernel.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 17:43:05 +0900
-Message-ID: <2026120805-runway-sauna-cd9f@gregkh>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JYEVMVjS
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JUoLm3040026;
+	Tue, 8 Dec 2026 08:43:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=sQtdAh
+	595OxCqYyA7Ngs5rR2arNzpxkSRxZ/2+STLZE=; b=JYEVMVjSXPaCjha+MgDA2/
+	CgrCb72/U2UWxH6awEuNtrM5C9HX5JVtnwmzq0B0TYSTKFeGCPfN7yD2rDBGmTDX
+	MfyRkNb2BAQrF4zdoCPspMcadjF3GNrlg6RaaARiQyIvk7nCJaHncSUhfy0ORgWW
+	6ZygEBjsCyzyksHUNZcWL6nV5h9tK3vZXk91I6QVMvPZe+dOWvUGB3MmK+dRMBBg
+	QlsC13LfCWycYKlCc1Od5b1HeY7wedir/PY0pw3Pnb6bjcZJUPsgkqtFF+rZyfH2
+	ULG5+GNeLh/tmoWHA4KcCW6IT07cP+GZbNEIFKEldYw+hhAGPGUIcVsuV0sIp0aA
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab3w70c-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 08:43:03 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B834rAU4102854;
+	Tue, 8 Dec 2026 08:43:02 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh9jes-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 08:43:02 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B88h1sA66978088
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 08:43:01 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id ABDB45804E;
+	Tue,  8 Dec 2026 08:43:01 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 67CA85803F;
+	Tue,  8 Dec 2026 08:42:58 +0000 (GMT)
+Received: from [9.61.22.61] (unknown [9.61.22.61])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  8 Dec 2026 08:42:58 +0000 (GMT)
+Message-ID: <37d5f200-a42f-420d-ad61-170d5b9b6120@linux.ibm.com>
+Date: Tue, 8 Dec 2026 14:12:56 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,106 +85,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 05/10] nvmet: Free namespace via kfree_rcu_mightsleep()
+To: Lee Jones <lee@kernel.org>, Christoph Hellwig <hch@lst.de>,
+        Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
+        Keith Busch <kbusch@kernel.org>, Hannes Reinecke <hare@suse.de>,
+        linux-nvme@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261207145416.3697979-1-lee@kernel.org>
+ <20261207145416.3697979-6-lee@kernel.org>
+Content-Language: en-US
+From: Nilay Shroff <nilay@linux.ibm.com>
+In-Reply-To: <20261207145416.3697979-6-lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyOSBTYWx0ZWRfXxgh9YdXPXuKD
+ ATgbTwGPcKaN/BHnMoHovty0IXmsHQrJppsqEa/10tCEU27w+Kv5aI7voWToqeFrTjoIWYP5poE
+ CoFy1YwspD5zUYDHExarKU2PfGAEKfKh60X2bSEHUBdVq5liBPvuq+tsi/2R3zdxKFUMTdBY61S
+ 0GdXcZrXw3RpGZRQnlLt165wVY9MVNEloCaXdlAFX7vczwv/VE6dreOdn9TiYUhsC+DUGD3fwNT
+ KDcQ//n2pmWYhRE24ZvEPEgOXJ1OyNhJyMXpFVSRzZNEzQzeEtRS9P9iT12TZkW2AH5Uo4/9AWA
+ 6hu1tIuP4QchgPO+jktT1/U64SGiPdYS5vkHYPh7j4IKn2UypGH0GqfkbbFq6asQ0HceUfhtg9/
+ HreaHOhU2vKFs2/dbKn6Js+t45U6/cyf8Fl6eGDtICyt/IS/zohFBiJZMvFHeSfyY/Y7pR+tvOK
+ iywXNyYWZr16aJc7I8A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyOSBTYWx0ZWRfX7ukiwghCeoha
+ c1mR0nNMpgvjqsPrGU0Xvg7Jpl6cLxwCG3F0ei5IdrCZsC/FDeKtNzj+wKipjw3j3OIcuna+lLH
+ YTA0a4S6c4LwhbwPTufxK2m3ZSfZMtk=
+X-Proofpoint-GUID: UxA1vYN6KmNq4onDODFF_wPGvWgABg4w
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b17c317 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=c92rfblmAAAA:8
+ a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=cpLiYRlf1tNWTXR4FcYA:9 a=QEXdDO2ut3YA:10
+ a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-ORIG-GUID: UxA1vYN6KmNq4onDODFF_wPGvWgABg4w
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080029
 
+On 12/7/26 8:23 PM, Lee Jones wrote:
+> nvmet_ns_free() erases ns from subsys->namespaces and frees ns
+> immediately with kfree() without waiting for an RCU grace period.  A
+> concurrent nvmet_req_find_ns() under rcu_read_lock() can load ns just
+> before xa_erase() and dereference ns->flags or ns->ref after kfree(ns).
+> 
+> Free ns with kfree_rcu_mightsleep() so RCU readers complete safely
+> without stalling per-namespace configfs removal with synchronize_rcu().
+> 
+> Fixes: 408232680707 ("nvmet: Fix crash when a namespace is disabled")
+> Closes:https://sashiko.dev/#/bug/linux-a674b331-ed9a-4029-b6d0-2a1abec4aaf0
+> Cc:stable@vger.kernel.org
+> Signed-off-by: Lee Jones<lee@kernel.org>
 
-The patch below does not apply to the 6.18-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Looks good to me:
 
-To reproduce the conflict and resubmit, you may use the following commands:
-
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
-git checkout FETCH_HEAD
-git cherry-pick -x 0e88c65680e2d0afd0abc557d138aed52ed43593
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120805-runway-sauna-cd9f@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 0e88c65680e2d0afd0abc557d138aed52ed43593 Mon Sep 17 00:00:00 2001
-From: Chris Down <chris@chrisdown.name>
-Date: Sat, 28 Nov 2026 01:21:49 -0800
-Subject: [PATCH] kho: don't release incoming bootmem areas when kho_init()
- fails
-
-On a non-KHO boot, kho_reserve_bootmem() reserves the bootmem areas in
-memblock, and they stay reserved until kho_init() releases them as CMA.
-
-On a KHO boot, the bootmem areas are inherited from the previous kernel.
-kexec loads the new kernel into them. kho_populate() adds them to
-memblock as free memory, because early allocations are made from them.
-Whatever is still free afterwards goes to the buddy allocator like any
-other memory.
-
-Unfortunately however, if kho_init() fails, err_free_bootmem currently
-frees every area with free_reserved_area() on both kinds of boot. On a
-KHO boot this frees pages that are still in use, the kernel image among
-them, and frees buddy pages a second time.
-
-With CONFIG_KEXEC_HANDOVER_DEBUGFS=y, kho_init() fails if debugfs is
-disabled, so a KHO kexec into a kernel with debugfs=off added to its
-command line is enough to hit this. In a VM, the new kernel then oopses
-in kho_init() and panics.
-
-    BUG: kernel NULL pointer dereference, address: 0000000000000008
-    RIP: 0010:free_pcppages_bulk+0x10f/0x280
-    Call Trace:
-     free_frozen_page_commit+0x1fa/0x430
-     __free_frozen_pages+0x205/0x600
-     __free_reserved_area+0x7b/0x120
-     free_reserved_area+0x89/0xe0
-     kho_init+0x301/0x3e0
-     do_one_initcall+0x89/0x260
-     kernel_init_freeable+0x1e0/0x250
-     kernel_init+0x1f/0x140
-    Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000009
-
-To fix this, let's only free the areas when this isn't a KHO boot,
-because that's when kho_reserve_bootmem() reserved them.
-
-With this applied, kho_init() still fails after the same kexec, but the
-kernel boots and the bootmem areas are left alone. A non-KHO boot with
-debugfs=off still frees the areas it reserved.
-
-Fixes: c609c144b0e8 ("kexec: add KHO parsing support")
-Cc: stable@vger.kernel.org
-Reviewed-by: Pasha Tatashin <pasha.tatashin@soleen.com>
-Signed-off-by: Chris Down <chris@chrisdown.name>
-Link: https://patch.msgid.link/c9c7b0465b1b27312eaa170692836dd30541bba0.1795835884.git.chris@chrisdown.name
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-
-diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
-index 42c6609a1766..663dd22e7172 100644
---- a/kernel/liveupdate/kexec_handover.c
-+++ b/kernel/liveupdate/kexec_handover.c
-@@ -1899,11 +1899,13 @@ static __init int kho_init(void)
- 	kho_radix_destroy_tree(tree);
- err_free_bootmem:
- 	kho_out.fdt = NULL;
--	for (int i = 0; i < kho_bootmem_cnt; i++) {
--		void *start = __va(kho_bootmem[i].addr);
--		void *end = start + kho_bootmem[i].size;
-+	if (!is_kho_boot()) {
-+		for (int i = 0; i < kho_bootmem_cnt; i++) {
-+			void *start = __va(kho_bootmem[i].addr);
-+			void *end = start + kho_bootmem[i].size;
- 
--		free_reserved_area(start, end, -1, "");
-+			free_reserved_area(start, end, -1, "");
-+		}
- 	}
- 	kho_enable = false;
- 	return err;
-
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
