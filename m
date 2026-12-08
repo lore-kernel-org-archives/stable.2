@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718708;
-	b=Rg0JYPBAx3+zL7EZEhhYm5PgYYeQQH6fD3CqIyPE9QP8LhB0rnt4TcE4A7QfF2TKE2we
-	 CCOxeF2wEmlU8qrIf7iAa5ylkAGjo5p6QPpqXHzHOSiQaADNPoolBbzqnmrkWcVkggGte
-	 GUgzHzZd7Jvw80UcGwnjpU6JrAxEuAsUNeJfCEuciQ0dpWR4PH1YZjWycpqPCRN9JV8hu
-	 SuV8y5BmPuQwWyqh+a7+U2geYlM9YIZZQqIyCgvx8x2VN0uZDKBbRZqwgmCkR4HlBuoRY
-	 Ogj2KcGJrjPLguJW8WruD1iMNRTZhccooVk1qIN4Bous0BAwv60STHF2IHE4O7kWvlA==
+	t=1796718717;
+	b=lt36afhoHQ4AHC7aPfF3DFilx+GXeaA73ShZyR7iEV2Uf5XiNJAGkYMZGaxH5IN3S8xh
+	 0ysmQHpFBt+Tm+xKuk8krQSCqlzUzNFZZkRldTYSsnSnmb+f2jzGSJmOgHpWsmFyAM0gL
+	 1qKiPgYkdAOqXtFgWg5uXdO5/t8WoFRPYsaqvPU8nxaFwOev83pkZVPZqD/saB3/6AM4Z
+	 R7P/HnPMfaXSNscvMItc/LQDmf2ZuzRkr1MhFniG0e39EroDTRBYY0tLDKLINC4wLFG+v
+	 6olSl9GFpYEZxWHEzHv/q8FfJ077qU8L5NYbaSA6FHgfLDfGEQDcRQj4IrEQu+LzxgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718717;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=b2CVTiNKoix268f97uq6bHbkQ64lMRTF/Eu7Wno9loU=;
-	b=d74gRPw8tHeVnH6TniQqc7fSyO3cZBUQrRvtbCAZKyPRQ+Q5Gw4xQ2E++yO76RQ0pUFW
-	 6eyz+GA9OShiNLlmTcKpj6l3rmCD9Mba7nIY05o2FGofQk6fTqXs5gyGA/KsJvmdMzHSc
-	 FUzuyANoHz7GKLLCwSqoEn4AYyM5cCrHpbTklmVBWI5a0/VRH4iSMygRunO+uTeTU0tHb
-	 zORVojBsnP1DkiorGxKe6Rl3up7PxgbgiPUC0xUKkQnFOpUX3k/o4MrHaW/0jTx49kJPW
-	 vQxpe3jTnV8VCu0DhuYFyGluyeT1LJHWkOVfAbIhVmmJoLydWMC4QkR8D8EfO6Fj74w==
+	bh=ETngbk0ToXL1Sdtr8GokEj90QK0s7akApYB7127nwJc=;
+	b=2KWQFXqvL13JR43MjemKGg/KjHbEiuLS9o4uqOERBwp5Vz9mnIIzQsSfBqnAhFTbKdbA
+	 aJuEpMuHiOHFsbSgadH2zv0I3eNWhRROt7pGimEGyNjOMk1TsZyFT0CPvk1IXb/Cwd9ZD
+	 7g+RNHXdGKFfwcdkgie3T4L0lNiFMWfDUGi9rhtTsc7uQWf/M7+4HRu3W3xCRC7N7YpCh
+	 1phynPdkAijCcd4wBi90O3BBm9mY6QHCT/wwqN+spH0ZMmU/C6ZEZ2PhOnXUC/Tfw44q8
+	 n0GiQiNgw91WDiXp0dH06GpK4CNQPrrxBPPlVsuovIdvERjGc6wFHU/nFStxvRr9pRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KfRUtno1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="R9/jzwbi";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30EF9606A690
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:31:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2445606A68A
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:31:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KfRUtno1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85EF91F0092B;
-	Tue,  8 Dec 2026 08:31:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R9/jzwbi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D2CF1F00936;
+	Tue,  8 Dec 2026 08:31:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796718707;
-	bh=b2CVTiNKoix268f97uq6bHbkQ64lMRTF/Eu7Wno9loU=;
+	s=korg; t=1796718716;
+	bh=ETngbk0ToXL1Sdtr8GokEj90QK0s7akApYB7127nwJc=;
 	h=Subject:To:Cc:From:Date;
-	b=KfRUtno1M/q1F83EyO6jXpy1o4xtoAZLkjJHRJD+lJEmXjvG4eEHFnqB7+j0QdPtO
-	 gaZYwdvuiCuqtAvRJ+u4FCymWHVDbj95Qww/f1vZVlqW8nVowh411fPfmkiGVz9VNY
-	 3jfp9+wirlkHFZJjf/nIV2YmES9k7xT89eEiYXcg=
-Subject: FAILED: patch "[PATCH] kbuild: AutoFDO: Disable Profi" failed to apply to 7.3-stable tree
+	b=R9/jzwbiOhrptjg2WiCgpk7NcdNURRNWW6wshI5riJjE6btUmtfHpBsfzGZFR/d8N
+	 1zxEnh8ajMET6kOxJ82ewnDSKIcjidXU+vWKqSitgWO0OzvAcMLlil1vTXvV4qTl4N
+	 wvyyCBQjsxOwt+PECqvYlYgE6JujHxTZ49jhSaFw=
+Subject: FAILED: patch "[PATCH] kbuild: AutoFDO: Disable Profi" failed to apply to 6.18-stable tree
 To: dianders@chromium.org,nathan@kernel.org,ndesaulniers@google.com,nesthanwang@google.com,snehasishk@google.com,xur@google.com,yabinc@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 17:31:45 +0900
-Message-ID: <2026120845-doable-leotard-1e4c@gregkh>
+Date: Tue, 08 Dec 2026 17:31:46 +0900
+Message-ID: <2026120846-skimpily-stapling-6169@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x 3df238d7a9f5ac7d78115958fd7a36139f61ca34
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120845-doable-leotard-1e4c@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120846-skimpily-stapling-6169@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
