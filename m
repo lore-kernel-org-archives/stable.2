@@ -1,61 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721845;
-	b=ARxW3vuyA5+7duYmq01f90UYoNrdXj99a/eZZ/NtNm2DsoRAU2EBH6cUxQaMIgmx/zs6
-	 eR0RMOFszQvR9tbEcYxSgex2ELjYWsuEqEF1jUVLadUNPMhDI5Rogm3HkbVpYV2mCbkpO
-	 32fMoE6pzscNDN5j/7xmWRvkPfbYpUxqGEi+OPIiUyTykhLsrPaJUbod+yJH4pA43xWyP
-	 2uXxSfNIimj/kyePXRWgD3OXtZ8ZWYBj10kQ8tqWiNDJJ19NzxGaybWfd1TiRRZ77K9Su
-	 z03V2/ErwdEAkbDRemDHOamCH8wrMXp5GUlNjLBfdhwjVcagETLscaxrRtV8sZ51Ebw==
+	t=1796721918;
+	b=vQDrkBwCRUOKqLeT2zQyIo/2JThXNJmPy5tSSJZ/Y/eR/hc5mxETlYv72bxltpTa7dZb
+	 jTJjMr9ZOoeLQyCKaqz4X7cHpV9xygrxp587c2bf4IOrGq84swlODWvB4tVVcAnirbCaq
+	 y6oKmdFXukiTHCbK1oEmQDfavT8/qOffDT8H3edGMPUxE+ybI74i8gxBAmGxb/436CepA
+	 V1JZWlbmBXUkp+ShPrxMMC8962M5FfpCDSjflbM4iTkWg/kF6RpJBD98FtiZ0xbHw8fsa
+	 CJbCCQ2CIxnBMnoz29UDYNVbvsMXj2xheHXv98xPNJ0PjsIatKtCRW7JPIEas5/hgZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721845;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
-	bh=5rgfmbtafUIHRFLkWlz1giJe37FxUVQx9zeG+1spohk=;
-	b=YXXBeskA0dgw9GeF7uEP43sRBvaQ1bhvvvCGU+/Vkv+lLCFcwGizibIl+Vrd1BXEsD/X
-	 KDN3gO1tKVgpWDMCZXY+0d+yXrGGgKrtof4RW+HcDVDePdCFbuoXTVNCTrxaKLs+xYOtd
-	 VHhFrdcxduiATe37oMoS7WV9bsZuQhvuxGqE5A2xvccyWebFY6YKJvO/EkjmhvQsdfY1F
-	 wRya/GPJPAGJIPz3V6qRg6q744YT99uNGIByws7nj2CbzymyC87j9Ic+2hPiUHBLU+OPZ
-	 DRbERKiUNPr4eRSc7M4eKM5eZnoVl85WpDiEdHvfxjY0v3rOQNg9HAvnFyWHczigdQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721918;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=qO1O4iN8KYy+COAk/1NhBXSiW4LRsInoNBnbcNuKJgs=;
+	b=VsZqKr2Eggsl7ZbLXfPL1qK61JQxn92t8I/MdBpeNuHWkf1mIm9q2zoBl8jtklGEO9pV
+	 nnNa3KgNJrFr0N1o37zx4kYw68Jb56ZzE6vvqAwgpQzl28PYk3bEUA8MYv0AcWA7fksra
+	 hMVdrqcuD+eGShfwzvnyWRjjDnPRqHFcIBCGhpHqRysl8ay6W3IDdsoYHSfT0GsxmI6n1
+	 jPFJjyQjg+ZuPSIb3XSGY9tL/ktR8jUPAlKrjZR6676/AIJG/pn5DrR+vKq+em38ORFlp
+	 BoHCTQQ0iK2qUPfBhzBA6d+5Z7alFdKPc/xqr3+mw+XPRexmgIxsIeXQ2PTZ2u3166g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=JA02zxbP;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 256E8606A31D;
-	Tue,  8 Dec 2026 09:24:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 256E8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=JA02zxbP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796721841;
-	bh=5rgfmbtafUIHRFLkWlz1giJe37FxUVQx9zeG+1spohk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=JA02zxbPOQ59lpVz22r8epssf+dgsxe1D51z4ANuHZE5oKuhU/f5MMhGmUwnFqwkh
-	 Me9I3JluGSbJ2w08wqA7yjvhLuuBQlHQ/YJiNOGWbLjlDnylHNQan2pj2c8vWs5E0E
-	 /fBPzNrrS/mNj9yYlHLCGdHhBs+N85wqJcV4N2fu3/CAWhPkWAvvp1pqG9PT8EerSk
-	 udtsf32obFcM0Fz1gKyKWO5+j8j9gtivATx6nz+ZoDTdVJWZEDTekxhmmpn6hgC5y8
-	 zrJYyUXgwB3pW+5iz5OAoEppqZOwn7V59IKUd8izBTLWGBNEC8P21hbQvuG9PVCszh
-	 u9K1I9VZdIJbw==
-Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 5C64D6033E;
-	Tue,  8 Dec 2026 10:24:01 +0100 (CET)
-Date: Tue, 8 Dec 2026 10:23:58 +0100
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: Guicai Ma <maguicai@kylinos.cn>
-Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH nf] netfilter: nft_set_rbtree: do not cross interval
- start during GC
-Message-ID: <axfMrrevKq-65Cou@chamomile>
-References: <20261208031232.1638568-1-maguicai@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E6EF606A31D;
+	Tue,  8 Dec 2026 09:25:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E6EF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id D302B68CFE; Tue,  8 Dec 2026 10:25:13 +0100 (CET)
+Date: Tue, 8 Dec 2026 10:25:13 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: mostafa.amin@windriver.com
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	Armen Baloyan <armenx.baloyan@intel.com>,
+	Ming Lin <ming.l@ssi.samsung.com>,
+	Jay Freyensee <james.p.freyensee@intel.com>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+	syzbot+2398b0f6924a70b7de12@syzkaller.appspotmail.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] nvme-fabrics: drop nvmf_dev_mutex in nvmf_dev_show()
+ to avoid deadlock
+Message-ID: <20261208092513.GA2267@lst.de>
+References: <20261206-fix-krn-2026-0010-v1-1-2b3188ac1d78@windriver.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,85 +54,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208031232.1638568-1-maguicai@kylinos.cn>
+In-Reply-To: <20261206-fix-krn-2026-0010-v1-1-2b3188ac1d78@windriver.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-Hi,
-
-On Tue, Dec 08, 2026 at 11:12:32AM +0800, Guicai Ma wrote:
-> Both nft_rbtree_gc_elem() and nft_rbtree_gc_scan() pair an expired start
-> element with its preceding end element, relying on priv->root storing
-> nodes from highest to lowest key.
+On Sun, Dec 06, 2026 at 10:08:17PM -0500, Mostafa Amin via B4 Relay wrote:
+> From: Mostafa Amin <mostafa.amin@windriver.com>
 > 
-> Neither stops when crossing an unrelated start element in between.
-> nft_rbtree_gc_elem() keeps walking backward with rb_prev() past inactive
-> end nodes and intervening start nodes until it reaches and deletes the
-> active end node of a higher live interval. Likewise, nft_rbtree_gc_scan()
-> leaves rbe_end set when skipping an inactive or non-expired start node,
-> so a later expired start node without its own active end steals that
-> earlier end node. Once the live interval loses its end element,
-> nft_rbtree_commit() rebuilds priv->array with an open-ended [start, +inf)
-> range or overwrites it with the next higher interval.
-> 
-> Stop the rb_prev() search in nft_rbtree_gc_elem() when an interval start
-> element is encountered, and reset rbe_end in nft_rbtree_gc_scan() on any
-> inactive or non-expired start element.
+> syzbot reported a circular locking dependency involving nvmf_dev_mutex,
+> sockfs inode_lock, generic netlink cb_lock, IMA iint->mutex, and
+> seq_file->lock (&p->lock):
 
-We keep receiving patches like this. We already mentioned this is not
-fixing anything real.
+Yikes.   iint->mutex is such a pain.
 
-Maybe post it for nf-next.
+> 
+>   CPU0 (write /dev/nvme-fabrics)    CPU1 (read /dev/nvme-fabrics + IMA)
+>   ------------------------------    -----------------------------------
+>   nvmf_dev_write()                  seq_read_iter()
+>     mutex_lock(&nvmf_dev_mutex)       mutex_lock(&p->lock)
+>     nvmf_create_ctrl()                nvmf_dev_show()
+>       nvme_tcp_create_ctrl()            mutex_lock(&nvmf_dev_mutex)
+>         nvme_tcp_alloc_queue()
+>           __fput_sync(sock->file)   /* coupled via IMA FILE_CHECK:
+>             __sock_release()         *   sockfs inode_lock -> cb_lock
+>               inode_lock(inode)      *   -> iint->mutex -> &p->lock
+>                                      */
+> 
+> Because seq_open() shares a single lockdep class (&p->lock) across
+> seq_file instances, acquiring nvmf_dev_mutex inside nvmf_dev_show()
+> orders nvmf_dev_mutex below seq_file->lock and every lock that reads a
+> seq_file (such as IMA measuring a sysfs or tracefs file during firmware
+> loading), while nvmf_dev_write() holds nvmf_dev_mutex across
+> nvmf_create_ctrl() (which creates and tears down transport sockets,
+> sysfs attributes, and queues). Holding nvmf_dev_mutex in nvmf_dev_show()
+> also stalls readers of /dev/nvme-fabrics behind unrelated slow or
+> timing-out connect attempts.
 
-> Fixes: 8d8540c4f5e0 ("netfilter: nft_set_rbtree: add timeout support")
-> Fixes: f718863aca46 ("netfilter: nft_set_rbtree: fix overlap expiration walk")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
-> ---
->  net/netfilter/nft_set_rbtree.c | 15 ++++++++++-----
->  1 file changed, 10 insertions(+), 5 deletions(-)
-> 
-> diff --git a/net/netfilter/nft_set_rbtree.c b/net/netfilter/nft_set_rbtree.c
-> index 9d685899da701..ffa632be94175 100644
-> --- a/net/netfilter/nft_set_rbtree.c
-> +++ b/net/netfilter/nft_set_rbtree.c
-> @@ -223,6 +223,10 @@ nft_rbtree_gc_elem(const struct nft_set *__set, struct nft_rbtree *priv,
->  	 */
->  	while (prev) {
->  		rbe_prev = rb_entry(prev, struct nft_rbtree_elem, node);
-> +		if (nft_rbtree_interval_start(rbe_prev)) {
-> +			prev = NULL;
-> +			break;
-> +		}
->  		if (nft_rbtree_interval_end(rbe_prev) &&
->  		    nft_set_elem_active(&rbe_prev->ext, NFT_GENMASK_ANY))
->  			break;
-> @@ -900,19 +904,20 @@ static void nft_rbtree_gc_scan(struct nft_set *set)
->  		next = rb_next(node);
->  
->  		rbe = rb_entry(node, struct nft_rbtree_elem, node);
-> -		if (!nft_set_elem_active(&rbe->ext, NFT_GENMASK_ANY))
-> -			continue;
-> -
->  		/* elements are reversed in the rbtree for historical reasons,
->  		 * from highest to lowest value, that is why end element is
->  		 * always visited before the start element.
->  		 */
->  		if (nft_rbtree_interval_end(rbe)) {
-> -			rbe_end = rbe;
-> +			if (nft_set_elem_active(&rbe->ext, NFT_GENMASK_ANY))
-> +				rbe_end = rbe;
->  			continue;
->  		}
-> -		if (!__nft_set_elem_expired(&rbe->ext, tstamp))
-> +		if (!nft_set_elem_active(&rbe->ext, NFT_GENMASK_ANY) ||
-> +		    !__nft_set_elem_expired(&rbe->ext, tstamp)) {
-> +			rbe_end = NULL;
->  			continue;
-> +		}
->  
->  		/* end element needs to be removed first, it has
->  		 * no timeout extension.
-> -- 
-> 2.47.3
-> 
+Honestly, I think the proper fix here in IMA.  int->mutex shows up
+everywhere, and they really need to stop forcing otherwise unrealistic
+cycle breaking on everyone.
+
