@@ -1,102 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796770715;
-	b=LK5anwKvqs9fgKddfG6eO+frXLQy7CICNMeKwxqMkL0jbQQDoGbZJ8SkwMxSQMzFT4Sc
-	 sliwA4LIG4nlqU6eXM2eeSMg9ILLN4GpV108tD2eAVgCcKVqPbGus+3PbTUQIMTQfC8rF
-	 xVXUGlWqbLYSR5HC7vifnuIDQJVusiWsJ4/rdBshHHHYUpz7fXsrS2P7zmkeczOhOj87T
-	 +aR2m32lIq+tL0M7mf+Pn3iKj3TiHp2ZqhI8h30pFEXquoulgDo4/YT3pa5g5ShxFxMpc
-	 YAZZLp4evgreCegXUdgx19xNpyoWYu1KEj9GFazoWD/gDDZQ07kYeQf9SQqzWjAtrrg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796770715;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796771871;
+	b=42F/aR9fdDND1m4PsJieFOAAoHayvQkMPRSbtRV0lvj0q4dCUJBavRa4xuXQjP0YeXEI
+	 26bTtW9U2ugn032tG57puvB3S9+bIHSGFJjERdF5cUIPlnarGQoAttw99UXf0tAUBP0kW
+	 v0nzJ84qBJufhzKJJ8iVd5HI6AXu4qGxPXAL9NbXDFXu9rZAIJW+USxiNNmMWv5OC7vSe
+	 PqO4aDG1vnj2SObtboCcvQyLfegU2XANIvFxBgzzsadFiMCKDlEYVXQEXI5sQYnk5qF0q
+	 e7TPLx86X8z8TB5vo4jDSL0obdkyoaw00J/rPqJHT7KjxTe+wZKyh6xpahkvVsBtOOg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796771871;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=N6Ilhv36LywXTpLfjOat/ddx5gZ1fWSvX14v+WD/Hv8=;
-	b=sjP5//uFXn2ZV6LMWjf7MI9jjEBHNonwAi0AQ+zdxL9Nf8IXPc0j8yetKloqXAdM8cYY
-	 LZF5UtMPxQZRZ4sEH9PuV1jCyRSxNmZq0kmSkFvqXeR2LC7Tx/TZdj21DYY8O9diViLFR
-	 Rxr9utpgXFrIodh0lvmir09cr76wKFQSUtOkFk7AD6i2L4r26+sUWU5vFsNK6HZXfI2Py
-	 UU621P3/wDcVUwquu2HHLUm3jbz19v5b1/nJSJmIyRywKI0hhU2hEyHx1VuYSYHF/k76x
-	 CsD0I9QHS/Pl2nH2WZRIfMqOsR5t8OCQbyMXqca3gDdHX0pSgeF9wsgU2FJJGzsOiWQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTL56mX8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.48
-Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=oCFfKz5RjNx5xr5s56tWH+H4WQHmyVr4I3ScEYolLNQ=;
+	b=hZk1QdKuA781lfZeD6Ycs55fjfhmjmWdrKUehTFotmbIRU8AGhX7jlwUaNViC3euPGMf
+	 /Oaq1XnmsQrv+CO2UjHfQBfQxyKNysqqI3FKfR8fdrqdlZckpLIcfMdlTWoQdYI67VPec
+	 exiRrkgrDMGcmm6skX3pdkgPnuoaCH7bPFujsGG3OUhAVWddkN0MpOSqrVJl9R+lF2zgw
+	 Qv5ZuPF8baF9JqCMDq6zpIYjI2KU+a8qZPKAs3LWXLrbcd2sl25WG0dqlqqytAUVBEak1
+	 fBhaAs1T9HKrpB6q/x8c+JRYORVNkBmK8YSWTI2ZUYplt1KuNix2KuqlyW1l82bm9mA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OhT+HQFg;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29EA5606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 22:58:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29EA5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36EF6606A681
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 23:17:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36EF6606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTL56mX8
-Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-9a0f2916d29so83144241.1
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 14:58:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796770714; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gikz9Ej9kXOjpFcY2znZR1y3zZ4Q2TJr73fs7U0E/FvHHgg97AeYE1p4f3C1bnLtFU
-         G/NRxqDawz84aoq6wzK7+uVi1HfnrKdwS5C8+4Vsz0LKLCT9UdCGWQGk/xHzpQ4XkRtL
-         E/5c+EqSe6pg2PmhfH9kGSiS93VpFo+GbQE2nuylzWW2SkUmR+AFmIGigLy6z2BSeEAR
-         ZBOTEL19IG6XlpDbjEu+pVX4h5wU3roGHGV3E2HEv55xHAe9asQA8HPFFzxvD4xIJ7Ry
-         Jtzm9H0JVMJRva1zRMgwEhp5Zjl9B3XpORvIv3OUAggXvX9u1aSP8tyI/AJZ0koMIscf
-         EcnA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=N6Ilhv36LywXTpLfjOat/ddx5gZ1fWSvX14v+WD/Hv8=;
-        fh=Y/179LZFWRmuvENOchsPZPY/zX5vYoAP4vWCVVw81bI=;
-        b=hSSU3yh9dCoZUTxUQz0yBkgYl44NdUzs2kuCJdUIfVTe/BV4/ceokqNv6hEIOnxj45
-         Mz4K6JRbNUHjb+UZbcDOonmX3UrZxl5p4drc5KBK5OvL1SuhECaKwqC0TO9mq88VwkPG
-         Xf47oARcPVG1E/1Jo/NM/G9obAwa5T8bavQRFC8huIMeA0dVq/4xFZH/QjVhaOiPt/G2
-         uVbIqzTYKncsx0/28lL1+mUtCjjdMekF3woMFk6ZOH61DNionPPyQxvidlvJNAfy1Grf
-         /fyI0i4KKjmFNwV0MedJkdAL5C1TJnVWmW6GibkgwkbwICuHZRgh9kX4dd5H1x9eFB0M
-         5YCA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OhT+HQFg
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-387568f8f14so409991eec.1
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 15:17:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796770714; x=1797375514; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=N6Ilhv36LywXTpLfjOat/ddx5gZ1fWSvX14v+WD/Hv8=;
-        b=OTL56mX8Wuep7pJkNcV+S3AYaYCt77x+VjrByXGV2kcZ8pmkSHyn1goktb2/BdzzVh
-         UzFQ4dRDYYtiD4+ecHB4eEAh/48DDTxA+u+dwhXFpRg8Ih6Nh7+M2XKK+LnVmPJ8ZUO1
-         cxzxSFLeZKZNxVnNycAXy6XGmN1tYYUPQUhuNPSSJ9nRJWZfmTVioF8EKrBPRujJK1q1
-         H2NgpnYyhLF2b+xwwA7wGVxA4hfmFsmDl2xX+C5wH4zLRgXtANchKM49c/QEulj40KAY
-         igiiZB0u/7CVYCWhD+xHOmdx/0VAxQHapV6XWCo/gVDcXyfACNXCK5Ek/VDTPpQdmlC6
-         NzWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796770714; x=1797375514;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796771869; x=1797376669; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=N6Ilhv36LywXTpLfjOat/ddx5gZ1fWSvX14v+WD/Hv8=;
-        b=ma+sdMKpxku8e6UGBzpvpjzJ1pTfrkFmSksnQmFtkiuKIhh46rrBtmV2u8mOcuz/Ej
-         UZWsFv2n3q6QchZIGBry5XzhV53ym/GAeMoONyR/xPnTLzuxW6jRYgZ8aLJj4O5ZA9of
-         OM+7Gmlf60kiaM9n/OQP42F7sv1UW0DrVpoHYQG9KPs0sg2BoDhaLdKFrr0npseYq4hG
-         pnuh3gN/0mEUiXVP4abunDJvbeTnQovIDeLh2uZGCGlfpz+yT3yNaJQy8EY6uGp5iTXk
-         bc1Gi6vmyFkx4Bh6YPyyikODOBHAVEnr1F/o75t68L2VDqjO44bvDzT5d8qwxKY+QgTJ
-         xBPg==
-X-Forwarded-Encrypted: i=1; AL+hErH147zZ6/pLLrruEMld9j4GqUeHUqwllqyXjbvQmXnqZphDLP+yL4PWpLlz4vlUiXcmtdDhXuE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEj2fjmi2oOoA2valuvRSYqlY2HkhNSrCtWJ8zurYnMipAEUrCx
-	cXyNgr+LuNQ5T9fxFp0INpYQOfX3VLx25Najbtn+6/hRpwibOAn+SRKjT8N6eYf42XBGt6cULNA
-	agVnj3KEbp2M/w/EWINZoJGpBJb9FiyIv/O7O/i8=
-X-Gm-Gg: AZFdTZfL/5LfIg018JYJ/fnnSJPlNAVkEZDmbgtoGqG4kxpOBxNMj0ACmPMfdiwiwV2
-	7bsMAVscA9QZA+gCOrHcvAeUShTFf+zCE2gR/sQ8ssMFrSvAjWuFyPhRCeeT1qWdryHFSZHswXD
-	A4f97Yx1iymlsHnLnzIFVEoRWs38s0O6oIwq3hAwc2/hWQ6XITSJdAzHpPG6EdgpjgSYba/VRtc
-	4Vy9910MCCpw7AQ9VwSLM6LGpx0+e3pjrmjNQ++hUmxIkad9R+gT44g74uUyTeiVipWrlGSJRX0
-	24YmxJopSj5kB/K8GKgNqpLY91wxnnipEyzDUL1Nbb9xWYG9QIyKea4hFzHOqcrkU8DkWAh7uKO
-	jeV+T2uCP7CBvcvXbLiGIbToiIpOr2VUokewLr6D8evfJLluSE9kYPJqFvwg0AhYkIufAPAOCYt
-	9YL/pbOwVDnGgIfZL1gS49+kuOMmO/MVDhwCNo2DV53z9xBQxmBtSx0EiN4kIHoFWzpSFzEsHXO
-	uNOTB8tx5t5ZyjdwBdl3zMuF5C63y8=
-X-Received: by 2002:a05:6122:390f:b0:5ef:f645:f785 with SMTP id
- 71dfb90a1353d-5f05312e251mr328675e0c.3.1796770714071; Tue, 08 Dec 2026
- 14:58:34 -0800 (PST)
+        bh=oCFfKz5RjNx5xr5s56tWH+H4WQHmyVr4I3ScEYolLNQ=;
+        b=OhT+HQFgqkkQ2eQfAQtp01eWpNj9gauRq+MOO4qknTIgR66EtFdYpB+I9TQ3rxUqJK
+         MEYhJY9RO1GChI/h4/RKcslDdD5PKlA8ZWpDXJ/POs9cwTUNarYeAbqZlX7OEdazUVS3
+         p7KXEZGOe3QX3YRjiKp3NRatUo20Rh6ICLv1ceGAxXdDzFBrqvAZwi1xQKBNMOV1utKm
+         SEe/yFwi/X7NkGZU5Y8vrscVURFEDl/Cgvffh0ZqU/ORo0W7387d9o0qUsRv+IMUs5Yf
+         P/8ZeMSQhEQemyEghSlHuLl8OpZZ4vXp6giUV82f9Qlme0iVDeJXOOhjpChKFoeFXrN5
+         YDug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796771869; x=1797376669;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oCFfKz5RjNx5xr5s56tWH+H4WQHmyVr4I3ScEYolLNQ=;
+        b=hDDIJhfs/yLlp09rlQJRr/qjByPhq65of5/XZQz50JHqlBiYqozpM9SOgba5BzwTyq
+         0T1dpXiks9p9xuT9fsmB8LtUxbiDdme6fqTJ01EM2Cwt1y0nkozfGsIdkERyaeZq6kbV
+         MbLz8S5D1+l3NG73CwA75xL6rDBQQrLJhx5NQUaIIob8j6KMPjVKZN5SfDUaiPImwsh+
+         HBtnq6Y0Md5+gJSz7hYrwkHsedNDpU0XyaCz4afxQ01wcRlclJGu/YXCx7RMtUkPjgmH
+         46qGF8PdoNToufEmmGq4X1PjBFvYr7gfhc/5HS3KFgSMBGlC+yWF4qjP6jjJtmbZ3jDF
+         rQqw==
+X-Forwarded-Encrypted: i=1; AL+hErH24Orz4teJAgCvhzpg8wPSFPNeiJq/ePtTAuuv/udL3WaYI1yQNUUriT/VpPsEngORFVy/KIs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWnjZNAj3LYZaZY87BtpjvUnKI0Exm1gKGmXtU5PJ0H8ZX4YEa
+	z/X0JsZXBaRb3p/Hd0W4tkxNT0lpfsCT2LiYlJMQppt2Bk7uwBZgaCYSiXi9dSwrPEQ6D02ifGQ
+	wCw==
+X-Received: from dyboy14.prod.google.com ([2002:a05:7300:ed0e:b0:386:b9bf:ecab])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:69c5:b0:386:d2a2:135b
+ with SMTP id 5a478bee46e88-389bc40ca7fmr857989eec.39.1796771868873; Tue, 08
+ Dec 2026 15:17:48 -0800 (PST)
+Date: Tue,  8 Dec 2026 23:17:40 +0000
+In-Reply-To: <20261208231741.1857255-1-elkin@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,66 +78,89 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261206-submit-mtdchar-page-chunking-v1-v4-0-5b23c7487d38@gmail.com>
- <20261206-submit-mtdchar-page-chunking-v1-v4-5-5b23c7487d38@gmail.com> <87o6av5rzi.fsf@bootlin.com>
-In-Reply-To: <87o6av5rzi.fsf@bootlin.com>
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 8 Dec 2026 15:58:22 -0700
-X-Gm-Features: Aa3M54rDuvjPfCZQPaLUb_icoRXk_bXD8Hsa_a6gJajgG9UOr3Nvlh63obgbSpo
-Message-ID: <CADvTj4rzDvaBb9kSosZ+yYSM73sx2zLS96PpVABQBQ+9tz7uCw@mail.gmail.com>
-Subject: Re: [PATCH v4 5/9] mtdchar: keep MEMREAD data and OOB on their
- backing pages
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
-	=?UTF-8?B?TWljaGHFgiBLxJlwaWXFhA==?= <kernel@kempniu.pl>, 
-	Thomas Gleixner <tglx@cruncher.tec.linutronix.de>, Robert Jarzmik <robert.jarzmik@free.fr>, 
-	Kyungmin Park <kyungmin.park@samsung.com>, linux-mtd@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Mime-Version: 1.0
+References: <20261208231741.1857255-1-elkin@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208231741.1857255-2-elkin@google.com>
+Subject: [PATCH v2 1/2] usb: chipidea: udc: clean up bounce buffer and DMA
+ mapping on enqueue error
+From: Elkin Cruz <elkin@google.com>
+To: Xu Yang <xu.yang_2@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Xu Yang <xu.yang_2@oss.nxp.com>
+Cc: Peter Chen <peter.chen@kernel.org>, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
+	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 8, 2026 at 3:26=E2=80=AFPM Miquel Raynal <miquel.raynal@bootlin=
-.com> wrote:
->
-> On 06/12/2026 at 02:58:50 -07, James Hilliard <james.hilliard1@gmail.com>=
- wrote:
->
-> > A MEMREAD can return the same spare bytes twice if a chunk reads past
-> > its last data page
->
-> I don't think so. I'm sorry, I'm not gonna bother reading the rest. If
-> that happens, then the fix should be to prevent it.
+In _hardware_enqueue(), sglist_do_bounce() allocates a bounce buffer and
+scatterlist table in hwreq->sgt and swaps hwreq->req.sg and
+hwreq->req.num_sgs to point at the bounce table. If
+usb_gadget_map_request_by_dev(), prepare_td_for_sg() /
+prepare_td_for_non_sg(), or hw_ep_prime() subsequently fails,
+_hardware_enqueue() returned without unwinding the bounce table, DMA
+mapping, or allocated TD nodes. Because failed requests are never added
+to hwep->qh.queue, _hardware_dequeue() and _ep_nuke() never clean them
+up, leaking the bounce buffer and leaving hwreq->req.sg corrupted.
 
-It happens on SPI-NAND. mtdchar_read_ioctl() limits the data and the
-spare bytes of each chunk separately, each to erasesize bytes.
-spinand_mtd_regular_page_read() walks the pages with
-nanddev_io_for_each_page(), which stops only when both the data and
-the spare bytes are done. When a chunk's spare bytes cover more pages
-than its data, it therefore reads spare areas past its last data page.
-mtdchar then advances req.start by ops.retlen, the data bytes alone, so
-the next chunk reads those spare areas again. Raw NAND is not affected
-by this part, because nand_do_read_ops() stops at the last data page.
+Unwind allocated TD nodes, the DMA mapping, and the bounce table via
+sglist_do_debounce(hwreq, false) on error, and return 0 directly at the
+done label. No endpoint flush is needed when hw_ep_prime() fails: it
+only returns -EAGAIN on a control RX endpoint when ENDPTSETUPSTAT is
+set, and _ep_queue() already nukes any prior control request beforehand.
 
-For example, on a W25N01GV (2048-byte pages, 64 spare bytes, 64 pages
-per block), take an 8 MiB MEMREAD in MTD_OPS_PLACE_OOB mode with all
-256 KiB of its spare bytes. The first call reads the data of pages
-0-63 and the spare areas of pages 0-2047. The second starts at page 64
-and reads the spare areas of pages 64-2111. Userspace gets the spare
-areas of pages 64-2047 twice and never gets those of pages 2112-4095,
-and the ioctl succeeds with both lengths reported in full.
+Fixes: edfcc455c85c ("usb: chipidea: udc: create bounce buffer for problem sglist entries if possible")
+Cc: stable@vger.kernel.org
+Signed-off-by: Elkin Cruz <elkin@google.com>
+---
+ drivers/usb/chipidea/udc.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-A spare-only MEMREAD of more than erasesize bytes repeats pages on raw
-NAND as well: ops.retlen stays 0, so req.start never moves and every
-chunk reads the same pages again.
+diff --git a/drivers/usb/chipidea/udc.c b/drivers/usb/chipidea/udc.c
+index 98658b65b936..91caaf83eea7 100644
+--- a/drivers/usb/chipidea/udc.c
++++ b/drivers/usb/chipidea/udc.c
+@@ -705,7 +705,7 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
+ 	ret = usb_gadget_map_request_by_dev(ci->dev->parent,
+ 					    &hwreq->req, hwep->dir);
+ 	if (ret)
+-		return ret;
++		goto err_debounce;
+ 
+ 	if (hwreq->sgt.sgl) {
+ 		/* We've mapped a bigger buffer, now recover the actual size */
+@@ -719,7 +719,7 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
+ 		ret = prepare_td_for_non_sg(hwep, hwreq);
+ 
+ 	if (ret)
+-		return ret;
++		goto err_unmap;
+ 
+ 	lastnode = list_entry(hwreq->tds.prev,
+ 		struct td_node, td);
+@@ -790,7 +790,23 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
+ 
+ 	ret = hw_ep_prime(ci, hwep->num, hwep->dir,
+ 			   hwep->type == USB_ENDPOINT_XFER_CONTROL);
++	if (ret)
++		goto err_unmap;
+ done:
++	return 0;
++
++err_unmap:
++	list_for_each_entry_safe(firstnode, lastnode, &hwreq->tds, td) {
++		dma_pool_free(hwep->td_pool, firstnode->ptr, firstnode->dma);
++		list_del_init(&firstnode->td);
++		firstnode->ptr = NULL;
++		kfree(firstnode);
++	}
++	usb_gadget_unmap_request_by_dev(ci->dev->parent,
++					&hwreq->req, hwep->dir);
++err_debounce:
++	if (hwreq->sgt.sgl)
++		sglist_do_debounce(hwreq, false);
+ 	return ret;
+ }
+ 
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-Preventing it means stopping the spare bytes of each intermediate chunk
-at its last data page, as adjust_oob_length() already does for
-MEMWRITE, and moving req.start past the pages a spare-only chunk has
-read. v1 [0] made the first change alone, in three lines.
-
-[0] https://lore.kernel.org/r/20261106-submit-mtdchar-page-chunking-v1-v1-2=
--2973a03531bc@gmail.com/
-
->
-> Miqu=C3=A8l
