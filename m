@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719446;
-	b=IB5e6SHS2I8kgMxGFtpNwnDQeCjAY1TTS750cQx6XVqOpkv78veQVH5T3mLjayygtDXk
-	 II1ETkXTetCXBZNhVEoTfmbyRPymR6C8ykzjX/hO2caznJ/58g+MQzZR5ZwpAFZ0AYzdD
-	 CgExHFEn8OV8gcLKBDO9r8gXArmWTEC9hiYd38Z0MBkacwnNKjyBqt2BhVnv0+O9RIOO6
-	 0NqY3IqkVgr+Y4fnWW+dsd7x0xbwVuEb7J7ppRaZ09COWAmTgGLJyhhFOd59GHMl8h2+k
-	 NZv0a8pKFcK3au0OfX4WruPf2YZV6BZghYRTAF4veLYeiX5UHZrigCxGLnAfMDxY4lg==
+	t=1796719449;
+	b=SqJ+Oz6pw90ixVvu2D6ThSqkcUUZemK2WjXG27FbxW+7wqxCAvdLuSbo+xjSZTCfaUUR
+	 x2utCqVYevKpvSHYs6o8pPESeloJuckUBOjRDQ4vdTF149SMvvE5z739xJcuNtiVT6MiR
+	 rvN8P3LiiZeaJ8Ecms4NFQjC/RsuB0qg4vkH7bPbSPnhyHFydvAtUfXb30jVpMjKjQczI
+	 UDwz8c1MT9ilc1XBFSyDheTMtwMoa6rLatB+uzElA5Kusv/8D9hO/NTxldUcgN3toNj9Y
+	 dEHFgSfBWbdT/rxR3s0ItSQlvaw0FYGpj9PfhFML7c6QDJTkxvuw8Sl5jzs2nLNCPtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719449;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=zMEZo0+VqQlgJPRVLi53CVGQcnfGbVLlHbe5ZzcCmJU=;
-	b=UqYGMC6bBVcp6GbDR0Zp3f7JgoweoyoPnvvAUUmrOXI6hKe1ZKpYGE/BceAupDoER/LS
-	 5b9A1/YcDc7/vhoCEkO2wrQy2dW9cmM8Oc1Y8OP89FELZ9WsxFYJdcDXunWfwAgTyzusE
-	 FYHzCmIwX1+V6XHMWi2WKJYC5zDFSYwseANkY9bZ6WI0JvaBZ4muRjGmLOvjI7cvI9DN8
-	 wH7PAYneo6vb9A6u1pSTaP+2JMZdG4aCoH9ObqomS7g9mH+WC7Mc3B7FQ+aNUT+rdGpbE
-	 luMqmh3B175UJLKK6iWuIniohSUy6p59P2H0I97V90sd+A8mA7XLBxgupVogIJF2WxQ==
+	bh=tfUENBpKkNBpIfPGaZHWU0v9IhlxkO6h7Dwn+uTlbpY=;
+	b=NCsxBVnDZuyNEeG81JV7uaMYE+iPhlB0w8DFCdFn80r9+JxOzkLcQG6Z5ynWedxD9yy6
+	 9PGKnS1k7Gqi2XU4aGho8Q4QGB5O+FaABUrZsPICFZKfvTvsnkkHe0Bm579EVD3eAyNnd
+	 rKrAyEvLHSrUn57PPwfar09pKnUHDp3tNxPuMAOjY+2c7wTgz043W8bH3DXmy3Bvd2Pzh
+	 E+5iP1UlsP/J1xaEeI5R6wMFGZv2Dtf3RT9FXfL8gJwoBEc1pNaSXh1Z66E7OqBYGaylJ
+	 eTKdijzcGtlzOMwmSOoDu5bnNAnUkMM2oXqld7WSgMWgIpjXUhQ7n9CsBqwYPYBq6Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MMp4B8Le;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Eye/3+wR";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06132606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:44:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140D3606A333
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:44:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MMp4B8Le
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78DEB1F0092B;
-	Tue,  8 Dec 2026 08:44:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Eye/3+wR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56D361F00A04;
+	Tue,  8 Dec 2026 08:44:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796719445;
-	bh=zMEZo0+VqQlgJPRVLi53CVGQcnfGbVLlHbe5ZzcCmJU=;
+	s=korg; t=1796719448;
+	bh=tfUENBpKkNBpIfPGaZHWU0v9IhlxkO6h7Dwn+uTlbpY=;
 	h=Subject:To:Cc:From:Date;
-	b=MMp4B8Le1SBDL6/uot7LS4+1m/TcOUznAD43nIuoVq4H8/6uCa73qhPHVyAUC3Py3
-	 RTHwzY9l5L1Uyp449AzcKeNvK0UVJIeOLuhBrysPI+Mk0B6BrLDZAlj5gDrZ3EhbMd
-	 oBMutfLJZfN3FfuAKmkFtsaCoJvij1FZlfDJE5Xo=
-Subject: FAILED: patch "[PATCH] net: fix xfrm_state refcount underflow and leak in skb_ext" failed to apply to 6.6-stable tree
+	b=Eye/3+wRaHesPWMLSa8SsL1gRFyQwK6T1riX5K9ok8X7KKhwFrEjXyKy2a2b4sCv9
+	 92KUFIvkri0JDrFCtE7ysh9+XE+0LowsuvmkKXHzlqnlDo6p/DevjQw34WRLtA6sdX
+	 KI5xLY7jsqEJE5ffte3pNWZKx6+4VIMjqOZV5q+k=
+Subject: FAILED: patch "[PATCH] net: fix xfrm_state refcount underflow and leak in skb_ext" failed to apply to 6.1-stable tree
 To: bsdhenrymartin@gmail.com,pabeni@redhat.com,zerodayzhao@tencent.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 08 Dec 2026 17:43:58 +0900
-Message-ID: <2026120857-lumping-backfire-50d9@gregkh>
+Message-ID: <2026120858-vengeful-cathedral-0244@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 0f48b1d42710f417bfb005f776423cd740ca86b5
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120857-lumping-backfire-50d9@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120858-vengeful-cathedral-0244@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
