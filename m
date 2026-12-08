@@ -1,104 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753359;
-	b=KSI5ofumxj2agqF81MEAaM9RphmE+H79nhTB42jdUVKcSer5BBNNYkw25nOqZLK+Yo0e
-	 n7txyzl2VblD3qe0V21tKmooFRggVsGkL0mniMDn6CT16nblzItG53ghNqgkUhPGt9mdz
-	 CWoMAQOLhllWci8oCpC2vkCru/enK1RBUXevgNH0rnA7i+wKbaJdK3HUcS1l4PyMjRuHb
-	 TuqRNZ8aQDK76BEEScmuZkaZQAn66f6edDxtidk1R0RfpG4a6oPXXxp+7pQaDZLnzVENZ
-	 CB/uoa40sEbQoumfodaEY65gyWynEosPiTvrfC3zZxBBKyPuZ96DkXSK0hB1v/pPBEQ==
+	t=1796753442;
+	b=NDLMMM4tjfyRD29LbUiNFYfZ8E0tr/jOLQK9/A3y57G6xyoXupf7iMO64gbjtLmmwdFL
+	 oAMGP/jVZubie6Lqtrw0N9V0P7SWrWG+9ezcxkAOgBhUE0h+x1o83YSygLcKvT+HLcyni
+	 jFBTPsD2wa/mEqXjqxw05Rw6vCm1Gp5a0SpeLr1aYN2u1t58DyqLPGVntcMxocELXNCol
+	 OK0rM8qesrwjwHQiRupJlRtWxtqfTcsoXDvXlp2kCbDOqgBYgjIyhdzxhi40PNJHemwD1
+	 xnlKsHMo2S9jpXmC91ie4YXWOIN+NbgweQ/NcsT4CjHkhLc3DdqFG8smcbRwkPVadVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753442;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=TLlpTvYb/nVL26dVmw3HItRA296MejoykbKB20FH36M=;
-	b=zrhDmDqBbUSt3eK4GdwCx02PvNC1avH7U4EAmKAW0AlvqdK3cbj2yxjxDxM6gaNuMdxJ
-	 aCQ1Jo5FivzVA2W6QES+xwCxyjucpRiE2ayIVQVecMsTfIccElX7m2GT2HQvxZJM7ylDu
-	 5GHFWU25Gj5LXlc5hCFpiIbOpEK2nE9f1M9RfqwT0iWP+RTVaM/ZCJ6Eholg6hkt3vAvK
-	 qetDxBpIe1YUpebKzwbg+rVnW4zDgf4BcIQE9sfLUn2SMlqikXiqeM9UlKulu2xVl6Uii
-	 oUh5dC/4fdYUoB84HmJ/sNznxCdh/bi5tV5qNv4BWOsqfXkcFLpPf6VShAkn4mR3Miw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=PqpmE3SlAO2bE0PwlVcZTuVB7jyIT4j/vHqCuf7TB98=;
+	b=D3jk7jSypqKpA5k+wxaCVPwXAeWJvhGGg02F2aELKcSUWFJBib65rHD04Ew/vOfwjLrx
+	 5JbFGBj8Oleq/m5vBAr4gUhE0xZ4L7EjvL/TwbMYM+9MjVC5tkvkTI3B6WZU42oCQt9mh
+	 jVnqUpyXMYycQhs8Ir6sv36PSHlDq4CeULMsqiEPu0bngb6aN1zFhL77sDL3ZywfMpxa+
+	 EtIdXFGbcFbxjhJQkectRK55bcX5gdlG2tmguUQafcw+PBEkRm8AHKiSEIxJGpEiZUYQg
+	 scUd4K75m1hu009SBfGZ2Ip/Ns3J8EPvWIbkosWG2c/ZiELW7jP6ps1GdgBIiF+l6RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prO6Wkha;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mQ1h8dr7;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F4D606A338
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:09:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4F4D606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6412E606A33E
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:10:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6412E606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prO6Wkha
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso674839b3a.0
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 10:09:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mQ1h8dr7
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so190815e9.1
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 10:10:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796753358; x=1797358158; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TLlpTvYb/nVL26dVmw3HItRA296MejoykbKB20FH36M=;
-        b=prO6WkhaYhwuhxMdVsoKrFUiL+1MNcLUzfwnDfj4m65n+Y2DXC/vu32SenXDyji2kZ
-         jmmh+n/z4koA0H4CdqBYd7eEFVYQfK2u50RbVAeVGFW02P5sajoOTGHb9fiMjDCtt6Jy
-         WYDyBnDDmCBYL4QIK6xvW6mXeXszh06o/I1Igp3XRKq2nfRRMUULtr+6d28UBavyskvO
-         HVmKa58d/zBhObjkvYaqEAR3XpybpyVN3vSpWdZV0P8b3GK0B3cO9K4ICOk9VIhDNMcp
-         zRY/oXDu69n+4IhICD/Yw+71I74svLXWWCv1M0TpUInbLGKB0gm/uwQN9bSIGlt3UCK6
-         VZow==
+        d=gmail.com; s=20260707; t=1796753441; x=1797358241; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PqpmE3SlAO2bE0PwlVcZTuVB7jyIT4j/vHqCuf7TB98=;
+        b=mQ1h8dr7uenLy1gWtdlqwzWUAjQOJGVRNa4G3EEkzOtWENNNk14D7+PdPnCDREvM66
+         tAyDkydVfKkaIMMowLTW5C5G07ky7LfjvAl+JSitsl5gDN5L3NyjBXn3xbHbPF8Bx882
+         QGBf4uwNyldZzBRz3dGbCv+bfc/hz2O6jS00mXbUC+EvHQioJpDx7KmSCh9VUJaHXl7V
+         GxpMu3DOSBo0GJ32rAO805BpAXmgGZzR0xZBy9UhBbtSAGPJPxKGplqPExZRYIFVST7P
+         RlNiZWPXrYic+0WcoZoLGI8yEaENdRxDLRGpzVNx6a37OlVvTk08/ZV9fnb2+IsqvcPW
+         pBHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796753358; x=1797358158;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TLlpTvYb/nVL26dVmw3HItRA296MejoykbKB20FH36M=;
-        b=1LpcKDpjRPjC48Z4kZyTNrD5nLZh6AzhrTiJWapc/yYjDRiavQHxrSgy37xKSHH/Dz
-         6Tl25hd9oPVwjFohBb3C9XG8/P1ZR5FFvQtjziWR2otYuEkXEB2i33BuBwN8c9JKgXEu
-         3T0dPkVDoKR1aw3GDbhHJHDiHgMsxCji9NkaNRaOvrokYC8KXZap+823ryl9zIgXb64o
-         PgGwVPrdJS+X+sgYCFjP7YH2oocYjQh61X5ixDDVnqEub51/Nv5UC+Kcz6xxSd18bEaq
-         7VRNaQHIPTHZZ6ebD38VnnrlAXs9x4562ipl2ebjbOAxa2uNbb+38Ehs4S3KUV9PgI7f
-         y7EA==
-X-Forwarded-Encrypted: i=1; AL+hErG+9os6ac9kDHJJNYQ3wOVEiiUx6Z1yK1XWIjFdOLTvPuPyUAl0vv8jpqoNB2qiw64tXWHOo0s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCdkwKlazWxs/6gizoQGrn9DM1tlD/WFh3C4x4O3BYHnWMgbF/
-	6U5H+bST0r6uM5Py7R4KWB3kRJ4Or8bHRbYwnuAdUtWnvpy9alt6joyk
-X-Gm-Gg: AZFdTZemXKoK22OR3lP649a347CNUuo27EBKE4+TuviiJ9dnUVtfg9+XJbKpfhN5zHr
-	xL7xdbuO0uNnoEWE9vmt791vi2pXbt0uP4CgHO+5DT8LYIWOd+4A/c27bPVy3v4nZWHUkX1Z0tB
-	zuLHNoI/A1h6l7Bt5cJHf+dcAsXqPA1PsJoOWENEgNMm047rcX5SEkprdWlrlbdHbC3bQwKyouf
-	m2+Ccd/afHt/Z29piOo4YPnTu+ezoeyKHy5mG/hcYko9/Ev4BOhJfhkx9z4dIbuWW+P/wJEFh8e
-	w5xD73sqEp3TpI5zUoK8jsW9IlCAYC5/73FjQOgjND6kNvYr6lMXgLuA/yd9NOGJ7NtTlPApLSA
-	xq6EO3gdqj1mCRe0FllRyTfUDHvx7M01NIqun7Ta3f5gdtocy4hp3JCgODdfAe8H9a47fP4GKbj
-	VHoWZGkJpgxNKknZquA97XdctpE7K7S3PKhIvxZmHqhh83mDBinRPHjEkwCBcAC4ACmP+Xx+oKk
-	yQ63q/LFA6DHS7zvCyhX8+r4/1uJm+29Z/6IAqUEq7w3Pws1P46Tpt+hIbmZVEP/yh3YAzzmtYH
-	+LDKXH7kf6ZTvG+LrM9Htogd5x5jQms0RQNJ6TNlV4w38Q8T88OpxD/B1JU1/FNaIPty8w==
-X-Received: by 2002:a17:90b:58c8:b0:3b7:e55b:c580 with SMTP id 98e67ed59e1d1-3b86f39c556mr248561a91.34.1796753358175;
-        Tue, 08 Dec 2026 10:09:18 -0800 (PST)
-Received: from KASONG-MC4 ([101.32.222.185])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b871789f04sm38786a91.3.2026.12.08.10.09.11
+        d=1e100.net; s=20260707; t=1796753441; x=1797358241;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PqpmE3SlAO2bE0PwlVcZTuVB7jyIT4j/vHqCuf7TB98=;
+        b=pvrpT02F+hkf4vbSroYVtyyfzTp/1rhwpptK86vpNOAya+1Nl4J7r4JXwoKB1XivvT
+         PWr/6WzGcxQYofsPG2M0A5BWPOiwQAsT/NoXEAFtMDSweK6aOY4Gsa8in/iLlIXDVmc0
+         dhIdjvNrcNnhz9EkxhNztpNPjnnKNX+nq74/+EUsz0NU8f1SXDD3tqM5jx8KTppUbcWq
+         bA16rM1qW6xRzrSu4FqM88iNegO+US8s9GvTmIiUyKFLzRzKfyxR9ln/DaH/zDuIqVys
+         lAmPbt6bl//T2CZHy37xGH9s392rsWNfZbarxCFveGT/3a9prIWIR+pCDAiH+wwNp4h5
+         MZnw==
+X-Forwarded-Encrypted: i=1; AL+hErHStcXk58ixnSRuWPBwMRYyUhoxqm32oZmBScMeoc9dE+Juf8PAgZWGlzjRMok7aTP0mwNrNks=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/manna/ITGTW/+wc1zILfsSey+kHjhw/n+/AX5Jypny7kVKgJU
+	1MKGxDHGT6QytJG/P8uVkH3jAKFJL9g2xVyAALbr1nvoL11CmItMAYMY
+X-Gm-Gg: AZFdTZcMISCbCOU2z2tCvr83ZRbLCNgc9I/sEeCIIZvbDOuY65hmia00FLRd+qG+bK/
+	bfmhZLqpiq0+v341mMsJFi0bWdQg8bWy1rTM5e2nkIEGBTVzvE51+F2oS1g+boCTq9ioBkNNpMi
+	CCibK49G56K7KFFY12ocYq3FMBzC2DAGwUa1IuGO809m5CcHqqv1TZY0iBE8sg4FmUrWLu8lnFY
+	9eiAbAeesabIS/ZnsyNSHw2lh/pQeFHHMv//8zZNVqDjJ0vGMOo39p814jrcgJKlafxONm+f56W
+	nIzdFXq7u/UWili+QQ41LdH54Wc6MZcCtUuC1y1cujkXXBa4/0cP+ZsD5mhMweH4ZZ0OLrBfvfv
+	aj81WTbGKM+OVe3QKLzJJ3bQJP0/fz2HWshdNUthIGdIhUVlfFuFjihCaQsCPyqir+QyI1IB/9N
+	o5HbGULMlalDysCIPj1Ebqkd0Sh6pWNQVyRQvPmblxWED/O7plMUBmS5NYLYK36EAcKBNI7DKMe
+	tB4NIOoQJk1X0ekTugvg/RM6wnZ3UsGiiJK9FzC4ee9BVr1Vp+n3WxDDMb1lvlcKVgvFvdYgKQp
+	mS2FSlD5A0WOdK/zO1WqDwBIUWFCyCTE38c=
+X-Received: by 2002:a05:600c:620f:b0:4bb:e25c:e9f6 with SMTP id 5b1f17b1804b1-4bc0ed34186mr3024115e9.30.1796753440675;
+        Tue, 08 Dec 2026 10:10:40 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ecb97a8sm2446845e9.12.2026.12.08.10.10.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 10:09:17 -0800 (PST)
-Date: Wed, 9 Dec 2026 02:09:08 +0800
-From: Kairui Song <ryncsn@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Barry Song <baohua@kernel.org>, "Harry Yoo (Meta)" <harry@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>, Meta kernel team <kernel-team@meta.com>, 
-	Linux-MM <linux-mm@kvack.org>, 
-	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>, stable@vger.kernel.org, Chris Down <chris@chrisdown.name>
-Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
- reparenting for all zones
-Message-ID: <axezbfycwzxsFa87@KASONG-MC4>
-References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
- <CAGsJ_4yLKOUsYWuDekqLVFcw9_W3BRqYYaXrwdvXM9UoABHi0g@mail.gmail.com>
- <20261207220721.d233851aaa3539032ef61eff@linux-foundation.org>
+        Tue, 08 Dec 2026 10:10:40 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Stefan Eichenberger <eichest@gmail.com>,
+	Yao Yuan <yao.yuan@freescale.com>,
+	Wolfram Sang <wsa@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: [PATCH v4 1/4] i2c: imx: do not carry the interrupt status over to the next transfer
+Date: Tue,  8 Dec 2026 19:10:33 +0100
+Message-ID: <20261208181036.1795541-2-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261208181036.1795541-1-mehmet.fide@gmail.com>
+References: <20261208181036.1795541-1-mehmet.fide@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,76 +109,37 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207220721.d233851aaa3539032ef61eff@linux-foundation.org>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 10:07:21PM +0800, Andrew Morton wrote:
-> On Tue, 8 Dec 2026 16:22:28 +1300 Barry Song <baohua@kernel.org> wrote:
-> 
-> > > ---
-> > >
-> > >
-> > 
-> > Hi Harry,
-> > Out of curiosity, in what scenarios do we actually need to switch between
-> > MGLRU and CLRU dynamically at runtime?
-> > This has turned into quite a monster, with tons of corner cases.
-> 
-> Very good question.  Claude:
-> 
-> : You asked this in March [1] and so did Michal [2], in the thread for
-> : a6a8c087dce0 ("mm/mglru: fix cgroup OOM during MGLRU state switching").
-> : What I can find:
-> : 
-> : - Server fleets which can't reboot to change it.  Yafang said they are
-> :   enabling MGLRU on Kubernetes production servers that way, and want to
-> :   turn it off again where a workload gets worse [3][4].  Kairui said
-> :   they keep a fix for the switch downstream, as a fallback in case
-> :   MGLRU doesn't work well.
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-Honest, at least for Kubernetes, using MGLRU is just a terrible idea
-until the FG series lands. We have disabled all MGLRU deployment for
-public k8s services last year due to the workingset issue:
+A failed DMA transfer, such as a DMA write whose address is not
+acknowledged, leaves its status in i2c_imx->i2csr. The next DMA read
+then finds IIF set, returns before the address byte is sent and reads
+0xff for every byte without an error. Clear the status when a transfer
+starts.
 
-See some report from other third parts:
-https://github.com/GoogleCloudPlatform/cluster-toolkit/pull/4255
-https://github.com/kubernetes/kubernetes/issues/127844
+Fixes: ce1a78840ff7 ("i2c: imx: add DMA support for freescale i2c driver")
+Cc: stable@vger.kernel.org
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+---
+ drivers/i2c/busses/i2c-imx.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Which I also described how FG fixes these issue in the cover letter.
+diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
+index 89f2b764bbc4..f20727ffb5ce 100644
+--- a/drivers/i2c/busses/i2c-imx.c
++++ b/drivers/i2c/busses/i2c-imx.c
+@@ -1657,6 +1657,8 @@ static int i2c_imx_xfer_common(struct i2c_adapter *adapter,
+ 	if (result)
+ 		return result;
+ 
++	i2c_imx->i2csr = 0;
++
+ 	/* Start I2C transfer */
+ 	result = i2c_imx_start(i2c_imx, atomic);
+ 	if (result) {
+-- 
+2.56.0
 
-Switching the LRU at runtime is usually a even worse idea... Basically
-it shuffles the metrics and leave almost *every* folio and shadow in
-a wrong hotness status or with malformed info.
-
-So I hope we can patch it to a actually usable status and make it
-usable by default before others :/
-
-> : 
-> : - Android.  init.rc writes /sys/kernel/mm/lru_gen/enabled whenever the
-> :   persist.device_config.mglru_native.lru_gen_config property changes
-> :   [5].  That is an experiment flag, so it happens on a running device.
-
-And android don't switch it at runtime, right? I think Barry know more
-about this.
-
-> : - Distros which build MGLRU but leave it off.  openSUSE has
-> :   CONFIG_LRU_GEN=y and CONFIG_LRU_GEN_ENABLED unset, so its users opt
-> :   in through sysfs.  There is no boot parameter, so even "turn it on at
-> :   boot" is a write to that file after the LRUs have pages on them.
-
-Distros may tolerate it a bit more for desktop, but AFAIK users either
-have it on or off, on boot.
-
-> But this patch isn't only about the switch - it's also about a zone
-> losing all its memory before the child is reparented.
-> 
-> That being said, the patch is quite a pain for my merging and
-> scheduling plans and it seems to be churning around a bit so I'd like
-> to pull it out of 7.4-rcX hotfixes and into the upcoming 7.5-rc1 merge
-> window.
-
-I'll send a FG v9 very shortly, based on Harry's v3 I think, (I've just
-done the re-testing after rebase to v2 and just saw v3..). The
-conflict is purely because of code shuffle. So Harry's fix comes
-first I think? The conflict is still trivial.
