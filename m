@@ -1,99 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747398;
-	b=vm0LQgH+MmVj5ildhfZKIJXO69scXsloGFJNfICvZadhOQ8IfBBFS3F8aRFM7ABL5ZgY
-	 Mm8XPZa0sbz240gcjc0s45kGes7OnbKMMk2R0NmWwu94cAdKMKZrSpBOX5XfvLGcd6aNc
-	 17JzrAvXm+J67a02YiJ+T5RsefcFrVYyQIJVAmlkQj6Rjx8R/7ygOO72dMhVsVXMtSSZD
-	 T4IKt2T6j+nOHnX9Fqg2q9ro6UR5IjdzOEkjxGHSogEyeWzj1p7WiUs6f7yoYwv6lH+sS
-	 k6NJMpvb9qnJnU/4bsZ+sTBHq3we8LeZ9/XukEU+FJqdOuSrUB+EH0jo9l51p0+pXHA==
+	t=1796747518;
+	b=C1GXdTJgf30MFeqY4N6/KFbyqSadhtyP2najPQS8+KGyoDQD+unVjYFCH2ECv1RFLLvb
+	 8ZuWSW/wBOi7HfcGOIVbkkIiY3GK48knGUaRl+Xg5VwHe0NhhDLK22Q3gP0Xqpee/fKH4
+	 7ox60uHfhEve8yNaMMqiTGpRYqagehBJZe+6Cb3pq3A4YEFBOw0pY0yBdWUNr0ZkZDMxj
+	 Cx+ZnAxyXUorWHiplZEI7lONmVUb7/853ilBu1gvkqj/l2yI+wunArNDdQesam8wF7ur1
+	 E6khJrogtE9aBNbQwTROGsvzeM1QzQx4jzGoZS/1DqDJ1sLHPftdVvuFJbaeIT8vf/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747398;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
-	 Message-Id:Subject:From:To:Cc:In-Reply-To:References:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=5P9upo7Nx0sprU9+M+AFfTU5FBWdAa5zwQ8pBJIVT1k=;
-	b=tnmb7zhMQi6z7ChHV7MTzLK2PAGBRrBa8SAhMi8SaKgaCtwzmk+BPJP2Td7vBVe4l5SJ
-	 avz5sTH6qjqQGYNNbPskOi3biQUV/zcSYLlGKY6slasUxd4b6XNN50aLNfFRQCCHrk+GP
-	 TiJCux/V/vrjkoXUNZKlTfrc8lseWJePQ3Yl1GC2fL3Ii0wNMj8fIfbtS3t0YGzgW7zF8
-	 0gGOpnlF5jrKE2qrHlxX7oDPw/06I1W4HKqpk6I9QTDqOyCoXo00UP/p/4+bh1EqcoKfQ
-	 IKglDUYflV+qpU4J3Ilh0BmAGv2OPP7fXKx7XzLFmu3V32gegddLmEBqDo3rAVWzWXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747518;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HPtW5f8uIFkkeKh8jZwnfJZv7MvLwqTImOOB5DCgM8c=;
+	b=Ug1bPVyLiFVuwejirXCwUVNpny2YkdhInx5zvfrZPXkkbun9miqMduv3lr+rj6eoYMf6
+	 JhOLf0gULuvD9HTyvkJAJ8eXrDv06Fcl15zwishLCBrQcFQLQVxoShlwUbuCashg25Yvj
+	 SewZuqlEmSSSTZALnee0vpKJaROQjSn9JrPsIH0XUC5lGJq7j3wboSWLOypGgPHMk0IYQ
+	 w+bI5lX/hbLS11Y0bYfr+GKJuMRRigxk1aO8GalfVZmkVB3FUWJi1934d1LVDr5NLHWvo
+	 RYZ/+kJPTaK+OfCkJ/tAGt6wvmssFw2howNykkt+IlatrAGObkgM1dowDrGXJuN0d1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mLFAglXl;
-	arc=none smtp.remote-ip=209.85.222.51
-Received: from mail-ua1-f51.google.com (mail-ua1-f51.google.com [209.85.222.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F12606A32F
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:29:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69F12606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=E+7P9dt2;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EEAA6606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:31:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEAA6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mLFAglXl
-Received: by mail-ua1-f51.google.com with SMTP id a1e0cc1a2514c-9912c47367cso729603241.1
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 08:29:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796747397; x=1797352197; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5P9upo7Nx0sprU9+M+AFfTU5FBWdAa5zwQ8pBJIVT1k=;
-        b=mLFAglXlghErOddPmDh41YXOiIFgo0/kjY4s5FieOB9GUbEOmhwikB6V9ugSMN6h/b
-         jqPTjAXCwxvHuqdDX0TEN1Nlbf0pyVOCEDlXfPGVrCTZ0BL0xUqwycs7KwT5wm31wn3Q
-         gWTzCg1EBZcblo/G45wNjrRuDMUOCvw4ct6et5cH91jyQhEgodwYKcDKTEpSXXYA+b7n
-         WSw3MO/A2pi2i3B0sbirlZzq+2uEfaLTvzI0QOXK3JWvrBF49aR3lkuByxcwZP/rp1gl
-         joj/yZpNlVkvTiYsvs4LbQQPULXMr3Giq32MZQFQvujeU/mphCbhR4l930Kfc4IbSvGs
-         Prbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747397; x=1797352197;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5P9upo7Nx0sprU9+M+AFfTU5FBWdAa5zwQ8pBJIVT1k=;
-        b=kqxkpo8QQ9q7USW+EeDAGUoB3fHpz/vKa2qZ/6xD4h0sWw/9I7600JhmUdhE/3y4Qp
-         NAZExAhSSV/BuEfoYVxpYk8hZXs/oM4Auk/AK3kDkeF2RQjkiyc5cs4D+4ZJ94Sbxa20
-         UDIDSxcFtBlpCXIA+XBocMaa1FbD2XaT17Jihs2cJfNQKZhDHPLhiA4chmGRLQY28VXH
-         1cYRKpHZsZhooRKqIr9JnbNOFsgR9EPg2nLcWvrmR+zFHdL3MILmpo5yH0kWhLg1oEkB
-         0Qp8zYUzBeBQGKQDk7+8sbhrKERDRexv2BhHXG/DHbkKdVet92IP1611uBuVbf39elsA
-         O1KQ==
-X-Gm-Message-State: AB4q+uHuYNTqzzWgE258yx1oMX3xNf/c9jAj8hnGqrmhBN05OpTO/z6+
-	ZrElwCCGnqgbtI69Zm2ETuZECJ6JAWU+YQaVk6WoZi1SFFj3NTmzQZ02
-X-Gm-Gg: AZFdTZfyMgiMCRyLojbNk9cxbbGZBeGL7kBFmkOhYe8WBWHHCIP5kbk/m5u7CfkmWXX
-	NX5SQmEeN8mKoossNBP8cLh6oUnTQkoz98ENBPrAMEkItxSpfYWSbR1hnxeRbEpYIs1TOwIgAKS
-	U5EZxZ281qGJEXkM4RhVsiSbjqYabaKRQZ9mQvmHaWFThueiLCHzVzRG16CusqUBicLec66wTdt
-	pWbSixvsEykQcoTesanRJdlVeqjfLvQTlClHLxW4QHdmKGMGlrE4AJ/d5nC35vhq2Xs2ezsqLh1
-	O/lxsoUAM/x4aOwEkmTr31QUzNRhuBq0CfEWPTtoAmz2ZIitDJgybOc/CDbINncxYu1d9rirAvK
-	gykSEsSZz+3mzBRj7ifdmTglSGQUbnjtdEtYeFbxsc15d2y9kTAN5LLbO4ZdgNg5oWJ+7YGjpy9
-	sKqhHkU6JJW1r0PEIh9d+opqWR//2cX6TYxK8Aw4/kOpwh6kXaW2UKUarOIuvcNo/CZql7gK855
-	vQVBcrf3/rWAuL7XUBV3fRiL413pz4r4aNlABXYIaLy2bF+Nr6D6zBMEoEpLxUG0GFs9fwUrkHT
-	e7Np3/60vBMDYoh8bnb2zH8U2dULWWmGhf0EBD3ALfwTKKHT5jK8xiBwZUGea2nFbStn+fnCsrX
-	qqjdxRHtnGP2NJrfdpoJ9veFkOcl5+9wuXkXi
-X-Received: by 2002:a05:6122:6c0d:b0:5f0:2b92:8ae5 with SMTP id 71dfb90a1353d-5f047d7b59fmr2393879e0c.19.1796747397242;
-        Tue, 08 Dec 2026 08:29:57 -0800 (PST)
-Received: from [127.0.0.1] (251.204.73.34.bc.googleusercontent.com. [34.73.204.251])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f0354d5201sm4495581e0c.16.2026.12.08.08.29.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:29:56 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 08:29:52 -0800
-Message-Id: <DNFHSL8MPW7S.Z3WNT9XSEWZV@gmail.com>
-Subject: Re: [REGRESSION] 7.1.y: BPF programs on syscall enter tracepoints
- only run on CPUs with a perf event
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Matthias Bertschy" <matthias.bertschy@gmail.com>, "Thorsten Leemhuis"
- <regressions@leemhuis.info>
-Cc: <stable@vger.kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Mykyta Yatsenko"
- <yatsenko@meta.com>, <linux-trace-kernel@vger.kernel.org>,
- <bpf@vger.kernel.org>, <regressions@lists.linux.dev>
-In-Reply-To: <CAJr6hDSyq1wEnnB4wZDWsXk+Sv4ea52DRo2-EuGx7Ydso6rzrg@mail.gmail.com>
-References: <CAJr6hDSfRsU7vT3qyO-EzWLQAiFTet6VTrAJDY8F2E8Ur4dkww@mail.gmail.com> <684bd175-9a20-4f7e-bc28-dacdc902978d@leemhuis.info> <CAJr6hDSyq1wEnnB4wZDWsXk+Sv4ea52DRo2-EuGx7Ydso6rzrg@mail.gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=E+7P9dt2
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 892181684;
+	Tue,  8 Dec 2026 08:31:54 -0800 (PST)
+Received: from e134344.cambridge.arm.com (e134344.arm.com [10.2.212.8])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 75B4E3F86F;
+	Tue,  8 Dec 2026 08:31:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796747517; bh=B5aIvq3hGhwEu0O4sOw1GLkQxW2T50LMRiGcfGOBwSE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=E+7P9dt2/BZWG/52yE48ckll/gKb8gXpYeYhgdmufprKDZhjefc26lXh/lcxA+X1K
+	 1eb9A7J+4X4yIGHC7zUY48YydhXRfVYWwMyDL1uyWYVH3VG8ooKIAc4l3FrGWvm+e/
+	 QZidJqRRrp0ER7ZnrUpOHIx0KOXbBB2e/xgyRA28=
+From: Ben Horgan <ben.horgan@arm.com>
+To: will@kernel.org
+Cc: james.morse@arm.com,
+	ben.horgan@arm.com,
+	reinette.chatre@intel.com,
+	fenghuay@nvidia.com,
+	tan.shaopeng@jp.fujitsu.com,
+	jic23@kernel.org,
+	gshan@redhat.com,
+	andre.przywara@arm.com,
+	srivathsa.rao@oss.qualcomm.com,
+	catalin.marinas@arm.com,
+	linux-arm-kernel@lists.infradead.org,
+	Jinjie Ruan <ruanjinjie@huawei.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 08/10] arm_mpam: resctrl: Choose the mbm monitor index using the cntr_id from resctrl
+Date: Tue,  8 Dec 2026 16:31:28 +0000
+Message-ID: <20261208163130.1840164-9-ben.horgan@arm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261208163130.1840164-1-ben.horgan@arm.com>
+References: <20261208163130.1840164-1-ben.horgan@arm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,11 +72,174 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 02:26:12PM +0100, Matthias Bertschy wrote:
-> I'll report it to the distribution instead.
+From: Jinjie Ruan <ruanjinjie@huawei.com>
 
-Pls point them to this revert:
-https://lore.kernel.org/all/20260816133101.83109-1-admin@ptr1337.dev/
+resctrl assigns MBM counters per domain: mbm_L3_assignments takes a
+domain ID, a group can have a counter in one domain and none in
+another, and resctrl_arch_cntr_read() and resctrl_arch_reset_cntr()
+are given the counter to use.
 
-Alban tested it on v7.1.13.
+The driver ignores that counter and looks the monitor up in
+mpam_resctrl_mon::mbwu_idx_to_mon[], indexed by CLOSID and RMID. However,
+mbwu_idx_to_mon[] is scoped by MPAM class rather than component, which
+corresponds to resctrl domain. Whichever assignment is written last for a
+monitor group selects the hardware monitor index for every domain.
+
+On a system with a only one hardware monitor counter per domain then this
+can lead to a monitor read returning 'Unassigned' when mbm_L3_assignment
+indicates otherwise. Consider also a system where are more hardware
+counters and resctrl uses the same counter id for two different monitor
+groups, and one of them has more than one assigned counter. In that case
+monitor reads for different monitor groups will access the same monitor
+index for the same domain and so the same hardware counter. This makes the
+counters unusable as they need to be constantly running without reset to
+keep track of the total bandwidth seen.
+
+Stop ignoring the counter resctrl provides; translate the counter ID with
+assigned_counters[], which maps a counter ID to a monitor of the class and
+is valid in every domain.
+
+mbwu_idx_to_mon[] is left alone: resctrl_arch_config_cntr() still fills
+it, but the read and reset paths no longer consult it, and a future
+default mbm_assign_mode may use the array, so removing it can be
+considered separately. Unassigning a counter now resets its monitor,
+where before the lookup made the reset a no-op; the monitor is reset
+again when the counter is next assigned.
+
+Fixes: a5ff6ef2d73e ("arm_mpam: resctrl: Add resctrl_arch_cntr_read() & resctrl_arch_reset_cntr()")
+Suggested-by: Ben Horgan <ben.horgan@arm.com>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: stable@vger.kernel.org
+[Horgan: Trim the commit message and mention the user visible
+effect. Minor indentation fix.]
+Link: https://patch.msgid.link/20261124074552.1701376-1-ruanjinjie@huawei.com
+Signed-off-by: Ben Horgan <ben.horgan@arm.com>
+---
+ drivers/resctrl/mpam_resctrl.c | 49 ++++++++++++++++++++++++++--------
+ 1 file changed, 38 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+index 8c8e7d7e8ce0..a2ccd25c6727 100644
+--- a/drivers/resctrl/mpam_resctrl.c
++++ b/drivers/resctrl/mpam_resctrl.c
+@@ -465,6 +465,14 @@ void resctrl_arch_mon_ctx_free(struct rdt_resource *r,
+ 	resctrl_arch_mon_ctx_free_no_wait(evtid, mon_idx);
+ }
+ 
++static int mon_idx_from_cntr_id(struct mpam_resctrl_mon *mon, int cntr_id,
++				enum resctrl_conf_type cdp_type)
++{
++	u32 idx = resctrl_get_config_index(cntr_id, cdp_type);
++
++	return mon->assigned_counters[idx];
++}
++
+ static int __read_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+ 		      enum mpam_device_features mon_type,
+ 		      int mon_idx,
+@@ -502,19 +510,25 @@ static int __read_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_c
+ }
+ 
+ static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+-			     enum mpam_device_features mon_type,
++			     enum mpam_device_features mon_type, bool is_cntr,
+ 			     int mon_idx, u32 closid, u32 rmid, u64 *val)
+ {
+ 	if (cdp_enabled) {
++		int code_idx = mon_idx, data_idx = mon_idx;
+ 		u64 code_val = 0, data_val = 0;
+ 		int err;
+ 
+-		err = __read_mon(mon, mon_comp, mon_type, mon_idx,
++		if (is_cntr) {
++			code_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_CODE);
++			data_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_DATA);
++		}
++
++		err = __read_mon(mon, mon_comp, mon_type, code_idx,
+ 				 CDP_CODE, closid, rmid, &code_val);
+ 		if (err)
+ 			return err;
+ 
+-		err = __read_mon(mon, mon_comp, mon_type, mon_idx,
++		err = __read_mon(mon, mon_comp, mon_type, data_idx,
+ 				 CDP_DATA, closid, rmid, &data_val);
+ 		if (err)
+ 			return err;
+@@ -523,6 +537,9 @@ static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component
+ 		return 0;
+ 	}
+ 
++	if (is_cntr)
++		mon_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_NONE);
++
+ 	return __read_mon(mon, mon_comp, mon_type, mon_idx,
+ 			  CDP_NONE, closid, rmid, val);
+ }
+@@ -554,13 +571,13 @@ int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
+ 
+ 	mon_type = mpam_feat_msmon_csu;
+ 
+-	return read_mon_cdp_safe(mon, mon_comp, mon_type, mon_idx,
++	return read_mon_cdp_safe(mon, mon_comp, mon_type, false, mon_idx,
+ 				 closid, rmid, val);
+ }
+ 
+ /* MBWU counters when in ABMC mode */
+ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
+-			   u32 closid, u32 rmid, int mon_idx,
++			   u32 closid, u32 rmid, int cntr_id,
+ 			   enum resctrl_event_id eventid, u64 *val)
+ {
+ 	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
+@@ -576,8 +593,8 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
+ 	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
+ 	mon_comp = l3_dom->mon_comp[eventid];
+ 
+-	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu,
+-				 USE_PRE_ALLOCATED, closid, rmid, val);
++	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu, true,
++				 cntr_id, closid, rmid, val);
+ }
+ 
+ static void __reset_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+@@ -605,12 +622,22 @@ static void __reset_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon
+ }
+ 
+ static void reset_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+-			       int mon_idx, u32 closid, u32 rmid)
++			       bool is_cntr, int mon_idx, u32 closid, u32 rmid)
+ {
+ 	if (cdp_enabled) {
+-		__reset_mon(mon, mon_comp, mon_idx, CDP_CODE, closid, rmid);
+-		__reset_mon(mon, mon_comp, mon_idx, CDP_DATA, closid, rmid);
++		int code_idx = mon_idx, data_idx = mon_idx;
++
++		if (is_cntr) {
++			code_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_CODE);
++			data_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_DATA);
++		}
++
++		__reset_mon(mon, mon_comp, code_idx, CDP_CODE, closid, rmid);
++		__reset_mon(mon, mon_comp, data_idx, CDP_DATA, closid, rmid);
+ 	} else {
++		if (is_cntr)
++			mon_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_NONE);
++
+ 		__reset_mon(mon, mon_comp, mon_idx, CDP_NONE, closid, rmid);
+ 	}
+ }
+@@ -633,7 +660,7 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
+ 	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
+ 	mon_comp = l3_dom->mon_comp[eventid];
+ 
+-	reset_mon_cdp_safe(mon, mon_comp, USE_PRE_ALLOCATED, closid, rmid);
++	reset_mon_cdp_safe(mon, mon_comp, true, cntr_id, closid, rmid);
+ }
+ 
+ /*
+-- 
+2.43.0
+
