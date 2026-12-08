@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717091;
-	b=RWKoYYYcKZ3gYOZtOWu6jdQ16hFbz819dgLxcbaiSoOJrpa3WSpfFG9wvMJ5Alwv2GJW
-	 ux2vRL85FxUN4lqNOFtgYUNznO7OtQd6Ap7fe5bSPUNqvw5+4g0E/qVT2e8rq+xi9Ty1K
-	 MVs75loku95BTWRql3SayAuDeqoWByH1sUgstFhb4wne4bctWxK46GKfGAd8/AMjAP6ez
-	 knBBPtDB0yF5qayXo2SvW3TlqJsRbze/guxiXNi+4Gmpvm+EHVJbORWiKIJ9P0dIY21PS
-	 SQC8c2pUvv/pmfIM6oZl4OR7l062B1g+2w/VVkBggqj2ppWhFwjnDMbmyb9MmxVgUaw==
+	t=1796717151;
+	b=CBFU+EBy2VXN03dxhi8mulhnnMdsvqC8kTHS3xSYACABbrswcSdqO8h8JaxWPU7yLmrR
+	 sNO8GhxYq+Cp3QTeEMYdj4EZ/HofwSLLoHCzAVJfKnbk9MC/a575XblDc5QdqwA8rq1/P
+	 xFtYOD63Pl14840qKPmc4fT6+IBpI7GG/URJpV6peG74BAmTDEIE381mKATF7N0rvD+iw
+	 gwVsM2as9Vl5+Hu+E8mtbP7IiKPxfmjj8ec5jpT1+dJxiLixRtJXjMIOLhr7m5rka++h2
+	 z3BUbT8LAEnPgGlHuF1VP0huV8yCe7ENp7eqJlxj6FMjV8T0X2e6Y2+AQ5wbbLmNtEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717091;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717151;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=e3mA1B2weIOfGaMZ81qH1HrFaroKrBFdj8j8jtRUVMY=;
-	b=ApY9ZLW2KhVlsfxfAG8by4nOc7AMp7YYUHcLveuF94RXfnreFTDHRm0zbSBJ6TwkPD/9
-	 +Tw7RUib2k+a4UrCe3c5CgH2jzEC8n6v4stRXABTeqJlWgfhrQTasL+ffp7C7b42mIRvX
-	 HNHjPS3yJxYYn3KNuObor9WTiCNAJn3yV3RcD31D2iAdacB4JgmMbvAMm8JvG4qm92OsW
-	 QEmboDAucndCaA9EUEFt+PmHwoObkviUvipVMcTkgcdLjecBqGMidzQvqrODGDTNj0CDG
-	 mxJhUT/dBh2ot3reyYlVXp30OM3TUh5KdGAuN0RWSWv52oz0ZRZJblU1kN7mA/M+w+Q==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8u+z0DXyoMSsVMh7Mfeh/F0dIKQrjKIO1gXdtIoXUQQ=;
+	b=V5bh5syCjR5jBROiBRLN8uH96qvHwb+nzl+3tWfp/m5i8JkrI/nNmmITIKjq+FsEdUzE
+	 Ky7sAmOvy3uNjvgBUCUkEBxx8fnHL5GwyImCEFf/iiOnPouoHwydRbh9mvhL+OQOXLiny
+	 sBY7lHPcMEiXzWawHWh6keEhF9s7obgVhiwkGZ6ckcamoiJIztx7zVFJKMooLOjdmDZEM
+	 1MmJzxc2eY7AlHCLwp3qjhPQGh8TgiJeqDF8GTjXPpqRhCKDqo1n6jd45E3OB0fonOwmi
+	 v3UVTaKArsj3vS1yTV62OBxIRCdq7zBadPxuIawFAaxkvdvM8VbRxx9flMK6lhL/EAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3G7qpZU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWhuCx3l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D8DD606A32D;
-	Tue,  8 Dec 2026 08:04:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 945A4606A31D;
+	Tue,  8 Dec 2026 08:05:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3G7qpZU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DA3B1F0092B;
-	Tue,  8 Dec 2026 08:04:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWhuCx3l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E1D21F0092B;
+	Tue,  8 Dec 2026 08:05:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796717090;
-	bh=e3mA1B2weIOfGaMZ81qH1HrFaroKrBFdj8j8jtRUVMY=;
+	s=k20260515; t=1796717151;
+	bh=8u+z0DXyoMSsVMh7Mfeh/F0dIKQrjKIO1gXdtIoXUQQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=C3G7qpZUL+EKfsbnuLtVy6cR2NWuA6Ib22HozCSsfjaPGDfQs8pzTFn3s2f+Jg/BW
-	 jtqBJKjY1SJ7LNLiyRe0nIiKYqx9U2cSrt2EFYvVDFv79ExrA10Z2KI9SIZUwTsRPG
-	 SZgXqGv8Yb4W+KiuasQRhZY0vdFw5AFGqPnNcJNQmIogFxSh4Iy/drFWCDPuURG2uH
-	 +V5883Lk4Fo8Uw6PQE9UzHSNqN2rWSbsMmf+4MFsrXfOE7g5RwSFwsRj9xW/aw+FwY
-	 9hmiu5X94l+6LQWwOyvX1s/jAxaofOgN0M4pIIVIomnhJcdiKEwTxYlwOlTRWfeIAP
-	 zfdULKYwoQk2w==
-Date: Tue, 8 Dec 2026 08:04:45 +0000
+	b=WWhuCx3lpci1eJLE+IGtC/2ciOXYieVJ0i51dxCMBNfbjEGslTxVn+89A+G5y0m0t
+	 TOO69qQ7GrKPyvuhqD6vcKw/pBpIIx9wtzX/d9FrTRxR+fsuajnkZgWj6GNyIsk3GX
+	 TqYJ0v8ma9ZIFb3uvztYEhAUOrqqFxhlAINpRDqCK4NFm1xWJFsNYOAFNQ9EoPOdmS
+	 ZKn64SzlrVjumU78/DgJy4tPIO9MQkB6nkUL0hsHAu2hxI/IT0NHHfWpTx2iwpayaZ
+	 UAwNRb1X1KXCLekN6gmoUYC2WU51C7dXZVwVMgov33DIeIBaQADR2Y+wSJjNVU94xd
+	 VBNowojZcXKjQ==
+Date: Tue, 8 Dec 2026 08:05:46 +0000
 From: Lee Jones <lee@kernel.org>
-To: Selvin Xavier <selvin.xavier@broadcom.com>
-Cc: Kalesh AP <kalesh-anakkur.purayil@broadcom.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
-	Devesh Sharma <devesh.sharma@broadcom.com>,
-	Doug Ledford <dledford@redhat.com>, linux-rdma@vger.kernel.org,
+To: Bart Van Assche <bvanassche@acm.org>
+Cc: "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	Hannes Reinecke <hare@kernel.org>, linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 01/10] RDMA/bnxt_re: Validate SGE count in
- bnxt_re_post_srq_recv()
-Message-ID: <20261208080445.GJ12361@kernel.org>
-References: <20261207115153.2995616-1-lee@kernel.org>
- <20261207115153.2995616-2-lee@kernel.org>
- <CA+sbYW3q49U0_RZp_MM4bK3qweYkjHAiy-4o-iO4Zd2zus_qXQ@mail.gmail.com>
+Subject: Re: [PATCH 10/10] scsi: scsi_dh_rdac: Unlink dh_data from controller
+ list on attach failure
+Message-ID: <20261208080546.GK12361@kernel.org>
+References: <20261207105742.2643076-1-lee@kernel.org>
+ <20261207105742.2643076-11-lee@kernel.org>
+ <3dac7e5a-4ee3-4eee-838e-9daa9f3746e7@acm.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,50 +63,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CA+sbYW3q49U0_RZp_MM4bK3qweYkjHAiy-4o-iO4Zd2zus_qXQ@mail.gmail.com>
+In-Reply-To: <3dac7e5a-4ee3-4eee-838e-9daa9f3746e7@acm.org>
 
-On Mon, 07 Dec 2026, Selvin Xavier wrote:
+On Mon, 07 Dec 2026, Bart Van Assche wrote:
 
-> On Mon, Dec 7, 2026 at 5:22 PM Lee Jones <lee@kernel.org> wrote:
-> >
-> > bnxt_re_post_srq_recv() copies wr->num_sge entries into the fixed-size
-> > stack array wqe.sg_list without validating wr->num_sge against
-> > srq->qplib_srq.max_sge.  Posting an SRQ receive work request with more
-> > SGEs than supported overflows the kernel stack.
-> >
-> > Reject negative or oversized wr->num_sge values with -EINVAL and set
-> > *bad_wr before calling bnxt_re_build_sgl(), matching bnxt_re_post_recv().
-> >
-> > Fixes: 37cb11acf1f7 ("RDMA/bnxt_re: Add SRQ support for Broadcom adapters")
-> > Closes: https://sashiko.dev/#/bug/linux-226287cf-d29a-408d-acc1-de866781e4c7
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> >  drivers/infiniband/hw/bnxt_re/ib_verbs.c | 7 +++++++
-> >  1 file changed, 7 insertions(+)
-> >
-> > diff --git a/drivers/infiniband/hw/bnxt_re/ib_verbs.c b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-> > index 92d8995b5895..2237d6d37280 100644
-> > --- a/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-> > +++ b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-> > @@ -2394,6 +2394,13 @@ int bnxt_re_post_srq_recv(struct ib_srq *ib_srq, const struct ib_recv_wr *wr,
-> >                 /* Transcribe each ib_recv_wr to qplib_swqe */
-> >                 wqe.flags = 0;
-> >                 wqe.num_sge = wr->num_sge;
-> > +               if (wr->num_sge < 0 || wr->num_sge > srq->qplib_srq.max_sge) {
-> > +                       ibdev_err(&srq->rdev->ibdev,
-> > +                                 "Limit exceeded for SRQ Receive SGEs");
-> > +                       rc = -EINVAL;
-> > +                       *bad_wr = wr;
-> > +                       break;
-> > +               }
-> Similar changes were done in 7.4 cycle (commit 1894ed9a664d). Only the
-> wr->num_sge < 0 is missing in the commit. Can you update?
+> On 12/7/26 2:56 AM, Lee Jones wrote:
+> >  clean_ctlr:
+> >  	spin_lock(&list_lock);
+> > +	list_del_rcu(&h->node);
+> >  	kref_put(&h->ctlr->kref, release_controller);
+> >  	spin_unlock(&list_lock);
+> > +	synchronize_rcu();
+> 
+> This matches rdac_bus_detach() and looks good to me. However, the
+> clean_ctlr path is still broken if get_controller() fails, because
+> initialize_controller() discards that error:
+> 
+> 	h->ctlr = get_controller(index, array_name, array_id, sdev);
+> 	if (!h->ctlr)
+> 		err = SCSI_DH_RES_TEMP_UNAVAIL;
+> 	else {
+> 		h->sdev = sdev;
+> 		list_add_rcu(&h->node, &h->ctlr->dh_list);
+> 	}
+> 	spin_unlock(&list_lock);
+> 	err = SCSI_DH_OK;
+> 
+> rdac_bus_attach() then continues with h->ctlr == NULL.
+> check_ownership() dereferences h->ctlr->dh_list, and if it or
+> set_mode_select() fails, clean_ctlr runs list_del_rcu() on a zeroed
+> list node that was never added and kref_put() on a NULL controller.
+> Please add a patch that moves "err = SCSI_DH_OK" into the else
+> branch. With that, clean_ctlr is only reached when h->ctlr is set and
+> h->node is on the list.
 
-Sure.  Bear with me.
+Very detailed, thank you.
+
+I can work with this.  Leave it with me.
 
 -- 
 Lee Jones
