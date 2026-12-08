@@ -1,45 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732698;
-	b=rvVDd0zEKSB3w6pxUbk3KGsBCmMiFewK0Mv0q4HOgbKB4Eo/xYaZzfU0cBUa/f56Slwh
-	 8CqAF8ngUyW0oDiFSuiNn8BkG7e9V6O3kaHwu/uNJ7uzoyyOyFi31VlQzOqXRoJl4zU7y
-	 MOXhUdahE67zBZfTVKHhUI95einYdK5BWMSQsx7/bibc0EB6mq/dxdSed2KuC/FFHMNKS
-	 lz4hXbh9olh43YVh2m7sY9Y4n9PNW+gwX46dZSyx7edJcqJlDYWWgnDswGs3SRa36UcwL
-	 9prsZMYDm5uKMpbnkdzxcHa39qLHlXnoUY0/GdaSmEosS8aa6pxAavZ1eS8zyvenmBA==
+	t=1796732701;
+	b=WtIvMnm6uK62qvd/VvElU9D3DUe525CNCgMabZZ0Zk5CtR5HOkM6TfeAz/vak1pxDaFn
+	 ZndT0zyiPOf1RS3t4Sbi9D7/1JJlyNmOewk5yRKmEOSMGaqMGJYgq6E0pmQHjs1YNRCMv
+	 oZm6RiZVHT36cNn8zW+2jscOkrjomiH5dESAWfqTSK6jSD6RKHZCgjVXopAF5JX3eMFJn
+	 KeKkyBVvbJ4n2kZLQ3TCRdvtwlPHZg9OaaSl+MjjNAzU6R1x4D6Rt15gt+wzwgxB4oUoo
+	 yWFFk0wvNVK0SRCVhIWM8LDCBscoARyd3fsKv1fKN9N48l8djrhGArl+oneUkLO0p+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732698;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=232H+rOKsp3GDbN+U9GcQjFRhtHD/zOmMaEDPyx9dtw=;
-	b=IlnBtoqTMOtTgtpQAi0FOTylbRe8niGRD1ZFgjqZYNED5KyKF78aR4DhcBCAsbpvkON7
-	 ngaHf7tvnaED2B8H9YNvP0DgzkTH/1a3qBmyy/lvGbdMtsIpM5h0RKvKV1HdWBlzn+BWF
-	 sbpwXNW9AxRjvtxZzMrrMYCQYTgNKfo/ODeu20t+O0ifj4Mlkc1JiL1j072YOBzQ4b02r
-	 XP2DNkQ8Km5gfXsSwEauOQmUiYOkDJi02ogJV+vfSru2q51K/63UXkTemcDWV4reLAcAT
-	 9jqhRy4J0xSEAOGuMprj3j4O68UB6naTYYhwaw0OwD8F1XvU4K4zVMsQPsfIqdSg8Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732701;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0B/27Ol68g99zhU9tK8c5FxNwa09QD6nkpYDDr7wB38=;
+	b=dIuEIto9x9GSpjWg99bFTy1oODlRsQtqecXVm0rZg3MTivE/bgTTa6R9Eu30FXw8bq5P
+	 0O76hT3a1OO/wV3rTtsXEoik6Z/ZaiugM2IL8XAoQ2Mh70w/P7TgfnLDoSzHnp08fENCd
+	 3FZ2+VAtz0UeXF29ZxR3MiU9+7II3y6w7wzbiyzOZG7eoj3QUW+rrAQSgGkyrhiXnoo9g
+	 8IujS2lpsI8DAzGnprdJ0ijQhxsPbicwBOnQG6tEo+wlp2aE8aux890niybaZr2YxCvJN
+	 AWoaxW3B3dwJs9g/UOsKNOvBOFf4+of+JBt8JAYnF/lWaOMb/YFAq39o6+HnDzMLEyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=K7N5107d;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=j8ZaqkpZ;
+	arc=none smtp.remote-ip=43.163.128.53
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.53])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5716606A33C;
-	Tue,  8 Dec 2026 12:24:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5716606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BED606A31D;
+	Tue,  8 Dec 2026 12:24:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22BED606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=K7N5107d
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7029f2163;
-	Tue, 8 Dec 2026 20:24:54 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=j8ZaqkpZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796732692; bh=0B/27Ol68g99zhU9tK8c5FxNwa09QD6nkpYDDr7wB38=;
+	h=From:To:Cc:Subject:Date;
+	b=j8ZaqkpZ5PCVPgbyWX2CWlME8TCohx63RUKrYB1AYv3oN/+Xzbn7LI0gQqjT8K8vM
+	 Wt9yh12KZbaXrmMxXt3yeBNK5B9VVNPtj/EFwRUCEsOPJWOgB7NhbnDk0YDOOBpTFE
+	 eS/Vm42Vt2kz4KM6LXfXCs99PiYdRvajgdRXwjAg=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 62D0240A; Tue, 08 Dec 2026 20:24:45 +0800
+X-QQ-mid: xmsmtpt1796732685t8q0278ze
+Message-ID: <tencent_17089CC2B99FE8CE57580A21C0C7A2B1B60A@qq.com>
+X-QQ-XMAILINFO: N6IfSeM/PG+tiidgtKxf9KNStk/5eF70+inIWBLrSZGZvOXk2odw4+EAiufX7Q
+	 iC+7R1EhVTddqDSMPkxOFQdTC/INjpQWFZIrOhPzJHF8zNrqwixh5/Rvg3Mfv57kC05VEIHDd5g3
+	 GZaWG5UBo6FfuRDy0CrvqaCg36mNUvPP1gmsBsYMkLeEtJ4Rqcu/pk1RWphsWPcAi4uON19pZDMv
+	 9ziuY5UksKeylgi1enx0ZWjMcaImHZKKKdpyNxEV3LlLPRcjr1sQ2ysqXvC4vk0yGWfmuBfLKhga
+	 1z47Njb/yryU3AiLKJZUaEF2McJjHhb/HisOUZnwxH3z6WIcPXEo8A+Sq/GJ2ghrH9ewJLAHB7no
+	 I2k/a9rd6/0uJpwUSxeNWkoxNzZmyRDy+ln6TL74I+8RYLW9ukpK70H9uIAQ8ZlZ7I9N5GpdXJD5
+	 cf9dGmZPoWOxYdfaCGHXxjwVbCMcTjLW3eWcqY7gobBrXu8Mf2O9OGPDizMHT3Erq33ceiniWIzW
+	 G2J1BDePXhFX/8ciyhOSbUagXkN9RTxG8V/6i+3wTeMIMequv+anmVTwWRMTyDa9ZkzJcH6lX6+a
+	 T+g2tw5l99piXFhX3og0jrv/IZtr+tu5m8p6nfSRnVBqFflijpteA2T1sSC+rrqA5S01Ru7dxDQ5
+	 5qK6U/8J1PGNjzjDSl/gnrb5aEnmYmlJqILHkWpkNQ8NqqF1wdsNqt+PokNCAzXGLe3g5VlWYnkL
+	 OKv91ik2rXZffmBOyxMox2I0B/vPpD4fCvz3CnAvdaLDLHZeaeGhyDwei7qxHYrbUMCOd1As/yG6
+	 jjrrxnrD6A8zCHToY90D+GlxnxgYuj2otlnVRzERUYaC23UtFZUlWE8ItA8oLv6a0Pnw4Cp4hp/M
+	 pHIgSXcLeMK/mAJV9I3y7ZJ7Lj6A1VKaW8sMcP/ulOlfL2g1a9aUGKeQIbhjhCxcQHQ0xmAeccfi
+	 oB7+XC9iJc7A+y4vBxThluuUH4r+NN5/qqHTN8xTV6y2Opb39Q/GVwtKVdV6r0Uyr37YfryUns1T
+	 E6MBT3GDhGdNY8Q8FRdIpor1iRaHtOBek9tzCvYvnm2xXcpKj75EosTg+tTzojYUHkNo3B83rLoy
+	 EH5mthJSA3OaVwz8inXkB2IlZd7lijALQkJtSht+kXxiJVBC8=
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Jingyi Sun <1045704958@qq.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Horatiu Vultur <horatiu.vultur@microchip.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jingyi Sun <1045704958@qq.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: phy: micrel: avoid 32-bit truncation in lan8841_rxtstamp()
+Date: Tue,  8 Dec 2026 20:24:43 +0800
+X-OQ-MSGID: <20261208122444.39999-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -48,128 +86,50 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] drm/bridge: dw-hdmi: set hdmi->i2c before i2c_add_adapter()
-Message-Id: <83CA7BC8-2D34-4958-A67C-04254BF6D85D@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 20:24:44 +0800
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Robert Foss <rfoss@kernel.org>,
- dri-devel@lists.freedesktop.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa2559d2f7203a1kunm75e8e7f71648ba
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTk4YVhkdSBpLHUJOHkhPS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=K7N5107dANeTMtfPoF9DqzhN4lHc19mocaFtxkgXfV17zcOA1N7htRiAMVHTUKGF4l1j/3VKTuosKrGEYsPbqAWJ+CvwA98Jp4icn/u7EA8Uh8tUWMGNSFr01Jk0P9foSUbTlgdJL/HpIHu5/sktA5+rYf8BRiJom+PTDY08nmo=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=232H+rOKsp3GDbN+U9GcQjFRhtHD/zOmMaEDPyx9dtw=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-dw_hdmi_i2c_adapter() publishes the I2C adapter before it stores the
-driver's pointer to it: i2c_add_adapter(adap) is at
-drivers/gpu/drm/bridge/synopsys/dw-hdmi.c:529 and the only assignment of
-hdmi->i2c is at :536, after i2c_add_adapter() has returned (master
-292ac9b693fa).  i2c_add_adapter() -> i2c_register_adapter() adds the
-adapter device with device_add() (drivers/i2c/i2c-core-base.c:1617),
-which also attaches the /dev/i2c-N character device through the i2c-dev
-bus notifier (drivers/i2c/i2c-dev.c:732), so transfers against the
-adapter can start before drivers/gpu/drm/bridge/synopsys/dw-hdmi.c:536
-runs.  The adapter's master_xfer is dw_hdmi_i2c_xfer() (:426); it takes
-i2c =3D hdmi->i2c (:430), still NULL, and locks i2c->lock at :454.
+In lan8841_rxtstamp(), ts.tv_sec is a 64-bit time64_t loaded from
+ptp_priv->seconds (s64), which tracks the LAN8841's 48-bit hardware LTC
+seconds counter. When combining the upper seconds with the 2-bit seconds
+field from ts_header, ktime_set() masks ts.tv_sec with ~(GENMASK(1, 0)).
 
-Trace from a v7.3 KASAN test kernel with an unmodified dw_hdmi module.
-The transfer came from a second CPU while the probe thread was held for
-1.5 s right after i2c_register_adapter() by a kretprobe test module:
+Because GENMASK() produces an unsigned long, on 32-bit kernels
+~(GENMASK(1, 0)) evaluates to 0xfffffffcUL and zero-extends to
+0x00000000fffffffcULL when promoted to 64-bit, silently clearing bits
+32..63 of ts.tv_sec. This corrupts RX hardware timestamps on 32-bit
+kernels whenever the 48-bit LTC seconds exceed U32_MAX, or when the
+wrap-around adjustment at ts.tv_sec == 0 subtracts 4 to -4 (yielding
+0xffffffff instead of -1).
 
- BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
- Read of size 8 at addr 00000000000007b0 by task b43_trig/77
- CPU: 1 UID: 0 PID: 77 Comm: b43_trig Tainted: G           O        =
-7.3.0 #1 PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  __mutex_lock+0x109/0x1500
-  dw_hdmi_i2c_xfer+0x171/0x800 [dw_hdmi]
-  __i2c_transfer+0x268/0xcd0
-  i2c_transfer+0xcf/0x160
-  b43_trig_fn+0xf4/0x150 [b43_trig]
-  kthread+0x1dc/0x220
-  ret_from_fork+0x3ca/0x530
-  ret_from_fork_asm+0x1a/0x30
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 00000000000007b0
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+Observed on QEMU ARM32 by invoking lan8841_rxtstamp() on a PTPv2 L2
+frame: ptp_priv->seconds = 0x100000004 with ts_header >> 30 == 1
+produced tv_sec = 5 instead of 4294967301, and ptp_priv->seconds = 0
+with ts_header >> 30 == 3 produced tv_sec = 4294967295 instead of -1.
 
-0x7b0 is the debug-magic field of the driver's I2C mutex: with hdmi->i2c
-=3D=3D NULL the lock sits at 0x758 (R12 in the log, offsetof(struct
-dw_hdmi_i2c, lock)) and __mutex_lock() faults reading the magic at
-0x7b0.  On a kernel without KASAN the same dereference is a plain NULL
-pointer Oops and the transfer task is killed.
+Use GENMASK_ULL(1, 0) so the negated mask preserves the upper 32 bits of
+ts.tv_sec on 32-bit kernels.
 
-Store hdmi->i2c before the adapter is registered and clear it again in
-the failure branch, so that master_xfer either sees a working
-dw_hdmi_i2c or none at all.  The shared hardirq path needs no change:
-dw_hdmi_hardirq() already checks hdmi->i2c before it calls
-dw_hdmi_i2c_irq() (drivers/gpu/drm/bridge/synopsys/dw-hdmi.c:3070).
-
-Fixes: 3efc2fa3b777 ("drm: bridge/dw_hdmi: add dw hdmi i2c bus adapter =
-support")
+Fixes: cc7554954848 ("net: micrel: Change to receive timestamp in the frame for lan8841")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
 ---
- drivers/gpu/drm/bridge/synopsys/dw-hdmi.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/net/phy/micrel.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-dw_hdmi module built from an unmodified v7.3 source: a transfer against
-the new adapter from a second CPU while the probe thread was held for
-1.5 s right after i2c_register_adapter() by a kretprobe test module
-produced the report above in 3/3 runs.  With this patch applied the same
-test issued about 190 transfers against the adapter inside the hold with
-no KASAN report or Oops, and the probe completed and the adapter
-registered normally once the hold ended; the negative-control module was
-built from an earlier copy of this patch whose only difference is one
-explanatory comment.  checkpatch --strict is clean. The
-dw_hdmi_i2c_adapter() order is the same on master 292ac9b693fa, where
-the patch applies.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c =
-b/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c
-index 34c5f583e910..1cef8376ae15 100644
---- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c
-+++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c
-@@ -526,15 +526,16 @@ static struct i2c_adapter =
-*dw_hdmi_i2c_adapter(struct
- 	strscpy(adap->name, "DesignWare HDMI", sizeof(adap->name));
- 	i2c_set_adapdata(adap, hdmi);
-=20
-+	hdmi->i2c =3D i2c;
-+
- 	ret =3D i2c_add_adapter(adap);
- 	if (ret) {
- 		dev_warn(hdmi->dev, "cannot add %s I2C adapter\n", =
-adap->name);
-+		hdmi->i2c =3D NULL;
- 		devm_kfree(hdmi->dev, i2c);
- 		return ERR_PTR(ret);
- 	}
-=20
--	hdmi->i2c =3D i2c;
--
- 	dev_info(hdmi->dev, "registered %s I2C bus driver\n", =
-adap->name);
-=20
- 	return adap;
+diff --git a/drivers/net/phy/micrel.c b/drivers/net/phy/micrel.c
+index ac3a12d0e088..b35bdaa2f0cd 100644
+--- a/drivers/net/phy/micrel.c
++++ b/drivers/net/phy/micrel.c
+@@ -5322,7 +5322,7 @@ static bool lan8841_rxtstamp(struct mii_timestamper *mii_ts,
+ 		ts.tv_sec += 1;
+ 
+ 	shhwtstamps->hwtstamp =
+-		ktime_set((ts.tv_sec & ~(GENMASK(1, 0))) | ts_header >> 30,
++		ktime_set((ts.tv_sec & ~(GENMASK_ULL(1, 0))) | ts_header >> 30,
+ 			  ts_header & GENMASK(29, 0));
+ 	header->reserved2 = 0;
+ 
+-- 
+2.43.0
 
