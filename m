@@ -1,52 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.59
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723033;
-	b=46JaeoOeZkDLyEMsPp48YtDmW+ZvgCnNuoTJHqRk0Oe5DZZpP4k2T70RkovCDPft+6p6
-	 tDrWNb+DL1OhOX0Fmn4iWy5POToG3pDtwFPFToFygXkk2xsf+7t/aZgj+MB/GUZ+knumO
-	 qYvq0G8Y6MqN2fquiZTRiZDMrV5+ijQs9Otcu30ootjohBPjarhYOHhbSgtyc9FmeNJhU
-	 Z+8vO6IqEg9vG0j1528RQGGYL3qvslSvewwpgjLViRqWE06NxIJv8RWr4ITCqYiVYOWC4
-	 IVe3sAbzG//JmGdtxL0c5JdNohPsVWy8xFKtbZRPVQ2phI+C7UxiMNCTdAu3Hx9IXIQ==
+	t=1796723398;
+	b=zG+X9a3fVXJC6PnHaKdtbp4DqHDyoSKcUsSpPkATAAR7TOnzib/LyHsEhigB7BjiSA7L
+	 YWSP+0SzI0KN/pU9h6NGxpn5UW6zwXGEUO6kOXuu8niq1ZY750PEEgs8vIARf9tzjJrvr
+	 WmN2kvT6WPCtdGvo9MAjK5NQcL0wmg8m95LVRD1b0A+IVL4NW8Ecf3QByfYucoxmJ6RC4
+	 ZutV+WCogoZbHjP/rP23Ci6Z4NIOP5fjgALLXKYLRJzeF/krPX3XplYV40aUowzXfeo8M
+	 BiW3I4es/nOV+8AKjtLLM1VZ1r7NRarY92MB+qnpDMfb1Pops16MU61uIT1w0WPSdqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723033;
-	h=DMARC-Filter:DKIM-Signature:In-Reply-To:Content-Type:From:
-	 Mime-Version:Content-Disposition:Cc:Subject:Date:Received:
-	 Content-Transfer-Encoding:To:Message-Id:References:X-Original-From:
-	 X-Lms-Return-Path;
-	bh=Yc4XNKi9vmgTps4Y1f32AgkhGfZCECDecUUMKauGhLo=;
-	b=QiM4KJLxW/eX2um3DqkWSLU0xz/IRXEnHdaWp775f4WQx6w8eNMFcTCpcmGIPkjb+87c
-	 CeZNPyQwFZz67p5zLfao0+ssSIEzO9SRVgal6gxggC/1lLhMkin+Rx810gK/xEKdtjP7r
-	 8JZNci9G/USeobv0lq2cITQOfHiWbKFbgMUC0K1DV/vrbBPdgSofGmtsue2uplQ7acyzn
-	 5ovq3SHx8XpbfYmy0GAHut97vEjO9AHYlYjKl4Y8yykFjbl0Mxjm3BYWK3rdmu1JnKVHF
-	 XqXVVDlMdtEkzB6RbveuDzw+mykBEVKOkR24J56z7uFgDg2QeWeULmSpYBT2pree8tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723398;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=BbNOjGTrQuyR95sIB3gsJfao483ApkpU3VNPr02wp60=;
+	b=lS2hrUr0JHQkghmyCgv2xfry6LuphlUk2mrHw32OWAi+7ytWh6EK61VIIoecXS3IqkMa
+	 N1nY6ShSscpGFNohzC6gEuDg2AEKVfLePqqi+nYet9ZGCjO+wMt+FQHNPe77yBvx176MM
+	 1wBRg3TIs6cvSIBiZmi1Oe3Pq4h+SF6HWuYkT20JfsY697D8lPKjVRO75Sgf0CQpRJBcP
+	 aG5h5azZhryD5i3MWwUjU7OWV+4A7Tz3Tlff/UUazGWlv8U//vQ45svJRGb1NPC+BocDl
+	 mc4jYPZKWmH+5xylJtFy7z7Du0HrMxGoc+5eNPPwcogzovWs8zreErVBSWoG/HstGHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=vs1AQEwE;
-	arc=none smtp.remote-ip=209.127.231.59
-Received: from va-2-59.ptr.blmpb.com (va-2-59.ptr.blmpb.com [209.127.231.59])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=i7qqsbqi;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89EBC606A33E
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 09:43:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89EBC606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B25606A31D;
+	Tue,  8 Dec 2026 09:49:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42B25606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=vs1AQEwE
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=lark2612080907; d=fygo.io; t=1796723028; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=Yc4XNKi9vmgTps4Y1f32AgkhGfZCECDecUUMKauGhLo=;
- b=vs1AQEwEE9Gg4ybQmvonCkQSuw7+nWi7arZx8M/gGByMoCFeMLoTUnr9ujeKObNQf4YIUX
- a2H2tUEeEEelC/S2hU4w03r/zzhOj95uMRlD9Pu2D/8JeobY0zQQtie7te0RCCtfrGAuit
- gZd2yFuwLnfjdo9jrhM0juBg/AdkMdwbydE1WedEoWeHuUZd0dfB+uvucev3duvOy0F/Ak
- KbrFSb5yukTAGsagAj559+Cgn6gg57nJrQkG82PGcbrbN9Buw6d9F8cXoYQqIo2knGDeIM
- jM+h9B47h9/uEsruPaU13SsYsc9a6mo77L9yOeN0+ixbmSBCS75q/oHNMBomIQ==
-In-Reply-To: <20261205063950.2525443-1-praneethb2002@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-From: "Coly Li" <colyli@fygo.io>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=i7qqsbqi
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id A8D9E1A199E;
+	Tue,  8 Dec 2026 09:49:55 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 735AA60259;
+	Tue,  8 Dec 2026 09:49:55 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F0B2F11EA0A2C;
+	Tue, 08 Dec 2026 10:49:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796723394; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=BbNOjGTrQuyR95sIB3gsJfao483ApkpU3VNPr02wp60=;
+	b=i7qqsbqi1cCl1N6fZ0uZfXXeenJpiUNpt/eti1S3DdCNZxRIZqwsM3HEtMMzPDaNDqGScy
+	4c2E7LaSQieg8c2SDvhEGTDfryylNsthK3Z4kHREb8QB7BGtfU2rem9jSZyI9j22ZV/Z8P
+	Vd4spdvY9Agwk41wjNxXQT+XPgxF0Dik1F+O8W5GMkivy4psm66FNRrpYULyrHsSCcvEF7
+	3jLC9vH48xxR6Oy6JGF1r1hbpRaLFX1+QsjSN5Vp6hppb5tlInRi1evLt57JOXInpYzu9k
+	YbiOutr0Yrz+extHUheJ2CdtNwzjPB8o6Kc+AcSpKgScHtxBgny/YCb+vjEP6Q==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Paul Cercueil <paul@crapouillou.net>,  Harvey Hunt
+ <harveyhuntnexus@gmail.com>,  Richard Weinberger <richard@nod.at>,
+  Vignesh Raghavendra <vigneshr@ti.com>,  linux-mips@vger.kernel.org,
+  linux-mtd@lists.infradead.org,  linux-kernel@vger.kernel.org,
+  stable@vger.kernel.org
+Subject: Re: [PATCH 03/10] mtd: rawnand: ingenic: Bound byte offset in
+ jz_nand_correct_data()
+In-Reply-To: <20261207133948.3527519-4-lee@kernel.org> (Lee Jones's message of
+	"Mon, 7 Dec 2026 13:38:56 +0000")
+References: <20261207133948.3527519-1-lee@kernel.org>
+	<20261207133948.3527519-4-lee@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Tue, 08 Dec 2026 10:49:51 +0100
+Message-ID: <87fqw885kw.fsf@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,94 +75,30 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Disposition: inline
-Cc: "Kent Overstreet" <kent.overstreet@linux.dev>, <stable@vger.kernel.org>, 
-	<linux-bcache@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] bcache: hold invalidate_lock while reading the superblock folio
-Date: Tue, 8 Dec 2026 17:43:44 +0800
-Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Tue, 08 Dec 2026 09:43:47 +0000
-Content-Transfer-Encoding: 7bit
-To: "Praneeth Balasubramanian" <praneethb2002@gmail.com>
-Message-Id: <axfPqHnbdf8gynkz@studio.local>
-References: <20261205063950.2525443-1-praneethb2002@gmail.com>
-X-Original-From: Coly Li <colyli@fygo.io>
-X-Lms-Return-Path: <lba+26b17d153+b80ed7+vger.kernel.org+colyli@fygo.io>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri, Dec 04, 2026 at 10:39:50PM +0800, Praneeth Balasubramanian wrote:
-> read_super() reads the superblock folio with mapping_read_folio_gfp()
-> without holding the mapping's invalidate_lock. That function documents
-> the lock as a caller requirement. The read path allocates the folio using
-> the mapping's minimum folio order and the block layer then fills it with
-> buffers sized from the device block size. Both values must stay stable
-> while the folio is allocated, inserted into the page cache and read.
-> 
-> A concurrent BLKBSZSET on the same block device reaches set_blocksize(),
-> which under filemap_invalidate_lock() discards the page cache and installs
-> a larger block size together with a larger mapping minimum folio order.
-> If that runs between the folio allocation and the read on the bcache side,
-> the reader keeps an order-0 folio while the block size has grown, buffer
-> allocation for the folio fails, and create_empty_buffers() dereferences
-> the missing buffer head. Both racing paths require CAP_SYS_ADMIN, so the
-> impact is a local privileged kernel crash.
-> 
-> Take the shared variant of filemap_invalidate_lock() around the superblock
-> folio read in read_super(). The page-cache read paths
-> (filemap_create_folio, readahead) take it shared as well, so this matches
-> them. The lock is dropped right after the read and the folio contents are
-> parsed without it. Nothing else is locked on this path, and the lock is
-> released long before register_bcache() takes any bcache lock.
-> 
-> This was found by an LLM-based audit that checks code against the rules
-> stated in kernel comments.
-> 
-> Fixes: 39107ccbc696 ("bcache: switch from pages to folios in read_super()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+On 07/12/2026 at 13:38:56 GMT, Lee Jones <lee@kernel.org> wrote:
 
-The patch looks good for me, I take it in my for-next.
+> jz4740_ecc_correct() compares the 9-bit Reed-Solomon symbol index
+> against params->size before jz_nand_correct_data() converts the symbol
+> index into a byte offset via index +=3D (index >> 3) and accesses both
+> buf[index] and buf[index + 1].  For symbol indices 455..510, the scaled
+> byte offset reaches or exceeds params->size and reads and writes past
+> the end of buf.
+>
+> Pass params->size into jz_nand_correct_data() and validate both index
+> and index + 1 after computing the byte offset.
 
-Thanks.
+But how is that possible? Isn't this one of the cases where AI is just
+trying to cover 100% of the theoretical cases even though they just
+cannot happen? I don't know the RS maths as well as the Hamming maths,
+but with this other algorithm it's not possible, down here (inside the
+correct hook), to derive a position that does not exist.
 
-Coly Li
+I guess it doesn't hurt, besides the decrease in readability.
 
-
-> ---
-> 
-> Notes:
->     This was found by an LLM-based audit, part of research at UCSB SecLab.
->     An LLM turned a kernel comment into a rule, and three LLM votes checked
->     the code against it. The fix and changelog were drafted with GLM-5.3,
->     then checked against the source and partly rewritten with Claude Opus
->     5.5. I reviewed the patch and take responsibility for it.
->     
->     Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
->     clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
->     reproducer. I did not write a reproducer.
->     
->     Other in-kernel readers of block device page cache, for example
->     read_part_sector() in block/partitions, also call read_mapping_folio()
->     without invalidate_lock. This patch only changes bcache.
-> 
->  drivers/md/bcache/super.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/md/bcache/super.c b/drivers/md/bcache/super.c
-> index 97d9adb0bf96..50b36067d639 100644
-> --- a/drivers/md/bcache/super.c
-> +++ b/drivers/md/bcache/super.c
-> @@ -171,8 +171,10 @@ static const char *read_super(struct cache_sb *sb, struct block_device *bdev,
->  	struct folio *folio;
->  	unsigned int i;
->  
-> +	filemap_invalidate_lock_shared(bdev->bd_mapping);
->  	folio = mapping_read_folio_gfp(bdev->bd_mapping,
->  			SB_OFFSET >> PAGE_SHIFT, GFP_KERNEL);
-> +	filemap_invalidate_unlock_shared(bdev->bd_mapping);
->  	if (IS_ERR(folio))
->  		return "IO error";
->  	s = folio_address(folio) + offset_in_folio(folio, SB_OFFSET);
-> 
-> base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-> -- 
-> 2.25.1
+Thanks,
+Miqu=C3=A8l
