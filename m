@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745047;
-	b=LgFS6qX7stQOaHB8AynPJ6DkWowiMxHzTEeekPWrcVfJpLvqbqlk9xmNEdEVL+CKVA3f
-	 emWBu0Z6K/6PBNzyieX26zH8wZU4RmNZOOXXxsKfRItnc4DSi+eeXXYamdXJ8yPOR2MwL
-	 6XMM9ulaBAKuBj7A78D7CAjrnPTb6Dazv0Exyh2rR2RBHSgj/io+EiCVUqmsNWWxMKYIq
-	 GL6iuEp9rYNBoT9QwIxRo7VmPlj/8u2TomZH6kXSsUhMJubFlx4nezS3OIJ1hIWp9JowF
-	 WrCMg78g4bxEfaMfuTnsg+6zRcspgDzabiUeIjFM6EaoSLp7OGiMHignPTYeBFXFd9g==
+	t=1796745070;
+	b=vhuQtfe0anHYZYfLisSs6ggHCuJwIUCWtAf4Jofg/v526HmmmGYHZy7/QyeoeyU460Cf
+	 jZw2juUTH/DSmkp8SlTtROKCUfIS+MTpfrc6QUes8YEiuHmUZIiIud5pb6ZJ5n8mf5SiV
+	 p1Et30XpeYKq2WpKG0xvNDYYunBjTeRusxrX5DSJ/Kv1b7w5ohDxpp1wkwZ01unIrjnvc
+	 uVqq/80C4NX5QhuT4bnrdzFDFEXQkDkqlPibl7kHGyBARqUt5JnnQ0isIT30bBW5dUTkB
+	 ZBLEX/GQvnYYCeR/h0uSWZw+oSxcFXmhlK14yiKBUWAsgkN9RvfwZL/aNlo6a6mZGpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745070;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hHOJWiRPtPXj6mxtx6coqYRvKBzH5h7ZteQXv/jOQ0A=;
-	b=fsHuQY3QeNfVs5Pr9ocGb3FC4Q8/BklT7TeYfqjKXmOVg6YUJClTvIE1x4LTses65pOw
-	 TbSq/hjrhn6kQWSr4bqLwGI/dtZnxCCMSBu6bGn06ODK8H/0WWuZz669YT77Fl1w8dTQZ
-	 G26htsuVdj3fepe1+Krs7TiESW+iTsDD0tciu9tcW0T2h0VDKVR5nQfRRiyabMRCCCcol
-	 RjaWAksmupkwTzMUQZ4gl44rY8aBln8YIPkNjgRtXUdgFHz1FTfro1nhmcYwJeL7EYhmG
-	 iARc9oj/J9fI1s4RZtgT/j3lKExI64zVc/xx+EKqzoznmrpTv82bNc6ICajD773B1yg==
+	bh=/pWgipKretrduoriBXnmBXQ7GRLx/x0xezv/76MP0dQ=;
+	b=SHuXOfXWBwTU9zUCbLz/HRRkY77bgjscM3i8EheACjMTW6i60Nq3HkrfZxAlqEOGyrM/
+	 9c9fa1cl1BVI5YHhPPH90S+r6vhSgDXymep+KA490QpKBt4/z4dedRmU+XuHCzw07jC0Q
+	 3cfsrykn2M6hrmDnhRnElRhDDvZjEi6JfYCB79wO4HDZEfwNxhxY8XjbkhbcyU8Otmmw3
+	 +mnIrWU7RFprLVZv/Ql0KrGLKPLXIOGcugRQNWenCB8ECzABrTajswez/SU3WPXsTPfpU
+	 D8vKtReZd5u49h6vPfFvRSJwxZFq5vAWdVNU9UEGBwhtA2QzudQHlcalAjhepCtOwlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guCPee3U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FroP6PxH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A30606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:50:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C8DF606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:51:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guCPee3U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C75E1F00A07;
-	Tue,  8 Dec 2026 15:50:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FroP6PxH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A73651F0092B;
+	Tue,  8 Dec 2026 15:51:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745046;
-	bh=hHOJWiRPtPXj6mxtx6coqYRvKBzH5h7ZteQXv/jOQ0A=;
+	s=k20260515; t=1796745070;
+	bh=/pWgipKretrduoriBXnmBXQ7GRLx/x0xezv/76MP0dQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=guCPee3U5JEgkZuUAEefi4qW73Qg9ellc4pZrBRIx0VHy8URxvDBhWrd6c1Z7jzkg
-	 tVOhrRV5QWvX7rP/8O7JMNIfNIYK0YYsLZsrFOXBNHC8p6NucNtbK5iNlC1Gt1Jmt1
-	 XCj/VU5ZcZo3L4NwBox+EmjiVoe0DXDRhNnKmyVmWgVJy2kL9vtDwr3FRa9R9qYc2r
-	 VzU7+QyNcgb2WW9lQ0mzWM37IMgXwyAgxcZ9Q18d0IK4o60R0sMO1b23bUTgFeUuQ5
-	 8DnQrg7kqw0CDaHPPHyOUTGIMDGNp0+lPlFGcLc4khJDPG3t5rxcQt0hDYVO5OB7Dp
-	 fnTN68STftFww==
+	b=FroP6PxH8hwhUIg9L75VZoqizXk31OK2SmtZT0Dt89Ta5lXsHst7aximm2sMOoh8B
+	 1x8LBMi/xPFL5gv/14rBFDAQHSEc9h5MHMc4sYazwi8lNNVaptwIrxaGXnGrkUPTA3
+	 BKqZI4y9Ko9glCS64gcAdy9cCmMt7WzCNjhCKLzAuqpNdBUTP1cWm7lWmz2vOOfddb
+	 ikqjZH8cBdxKyXoAZPwuHEpzLye7B55btYego3Ea3H+Qp8z/7RjRWKPfTig1tChqlW
+	 UO7hI8yTzVKWsXpW7bC2bGK6KhJRBpQ3tLt6y2ipvdx97JKtjhBP5b/tFbyJXKWQjT
+	 WxXm0qfm1pzTg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Chris Mason <mason@kernel.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Breno Leitao <leitao@debian.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 3/3] tcp: drain the queues of a listen() that fails
-Date: Tue,  8 Dec 2026 10:50:43 -0500
-Message-ID: <20261208155015.2713103-3-sashal@kernel.org>
+Subject: [PATCH 6.1.y] bootconfig: Exclude alignment padding from bootconfig max size
+Date: Tue,  8 Dec 2026 10:51:08 -0500
+Message-ID: <20261208155049.2715068-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208155015.2713103-1-sashal@kernel.org>
-References: <2026120745-wackiness-moisten-c469@gregkh>
- <20261208155015.2713103-1-sashal@kernel.org>
+In-Reply-To: <2026120725-elective-ideology-8e5c@gregkh>
+References: <2026120725-elective-ideology-8e5c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,88 +61,218 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <mason@kernel.org>
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
-[ Upstream commit 90fecf4749729166fc823ffe101d27e595cb5fde ]
+[ Upstream commit a89ca0d6e5c03f1b9fcd076fa0cef2c2505b6aab ]
 
-If listen() fails on a TCP socket that has listened before, the sockets
-of connections from the earlier listen() can leak, together with their
-network namespace.
+When attaching a bootconfig to an initrd image, apply_xbc() appends 0-3
+null padding bytes to align the total image size to 4 bytes and includes
+those padding bytes in the footer size field. As documented in
+Documentation/admin-guide/bootconfig.rst, the maximum bootconfig size
+(XBC_DATA_MAX, 32767 bytes including the terminal null) is not supposed
+to include these padding null characters.
 
-inet_csk_listen_start() sets TCP_LISTEN before it calls get_port() and
-hash(), and its error path sets TCP_CLOSE again, then purges the Fast
-Open RST queue since commit 342e62fd34c2 ("tcp: purge Fast Open RST
-queue when listen() fails"), but not the accept queue. Pending request
-socks outlive an earlier listen() and still point to the socket, so in
-TCP_LISTEN, inet_csk_reqsk_queue_add() adds them to the accept queue,
-with their new child. These entries, and the sockets that they hold,
-are never freed, since close() drains this queue only in TCP_LISTEN and
-the next listen() stores NULL in rskq_accept_head.
+However, both load_xbc_from_initrd() in tools/bootconfig and
+get_boot_config_from_initrd() / xbc_init() in the kernel check the raw
+footer size directly against XBC_DATA_MAX. As a result, a valid
+32766-byte config (size = 32767 with the terminal null) gets a footer
+size of 32768..32770 when alignment padding is added, and is rejected
+with "bootconfig size is too big" depending on the initrd size.
 
-The fix used here is to call inet_csk_listen_stop() after the error path
-sets TCP_CLOSE, which also purges the RST queue, except for an MPTCP
-subflow, which needs mptcp_subflow_queue_clean() first: only its RST
-queue is purged here, and mptcp_listen() has to drain its accept queue,
-which is done in the next patch, "mptcp: drain the queues of a listen()
-that fails".
+Define XBC_DATA_MAX_PADDED (XBC_DATA_MAX + BOOTCONFIG_ALIGN - 1) for the
+raw trailer size check, and add xbc_exclude_padding() to strip up to
+BOOTCONFIG_ALIGN - 1 trailing null padding bytes (keeping the terminal
+null byte) before checking the unpadded bootconfig size against
+XBC_DATA_MAX and passing it to xbc_init(). Keep using the raw footer
+size when truncating or trimming the initrd so that both the bootconfig
+and its alignment padding are removed.
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch,
-run as an unprivileged user: listen() failing with EADDRINUSE in a loop,
-while the connections of an earlier listen() complete. Without this
-patch, sockets were leaked, and network namespaces too when each round
-was in its own one, without any message from the kernel:
+Also expand test-bootconfig.sh to verify applying, reading back, and
+deleting a maximum-size bootconfig across all 4 alignment paddings.
 
-  result: request socks: 10000 made, 2535 left. Sockets: 33373 made, 5070 left
-  [...]
-  result: namespaces: 1000 made, 694 taken down, 306 left
+Link: https://lore.kernel.org/all/179495925054.237695.2777053796977822521.stgit@devnote2/
 
-Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
+Fixes: e1cef2d4c379 ("tools/bootconfig: Align the bootconfig applied initrd image size to 4")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comments. Commit message: how the issue was found, and its
-  symptoms. On top of commit 342e62fd34c2, with a Fixes tag for the
-  accept queue. ]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-1-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Reviewed-by: Breno Leitao <leitao@debian.org>
+[ sashal: Used le32_to_cpu() on indexed u32 header fields instead of get_unaligned_le32() at byte offsets. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/inet_connection_sock.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ include/linux/bootconfig.h          | 24 ++++++++++++++++++++++++
+ init/main.c                         | 23 +++++++++++++++--------
+ tools/bootconfig/main.c             | 14 ++++++++++----
+ tools/bootconfig/test-bootconfig.sh | 16 ++++++++++++++--
+ 4 files changed, 63 insertions(+), 14 deletions(-)
 
-diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index b2d7459b9879e..2dbc60df9c2c6 100644
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1441,8 +1441,8 @@ int inet_csk_listen_start(struct sock *sk)
+diff --git a/include/linux/bootconfig.h b/include/linux/bootconfig.h
+index eb091218a285c..c1c820b0bcf33 100644
+--- a/include/linux/bootconfig.h
++++ b/include/linux/bootconfig.h
+@@ -58,6 +58,30 @@ struct xbc_node {
+ #define XBC_VALUE	(1 << 15)
+ /* Maximum size of boot config is 32KB - 1 */
+ #define XBC_DATA_MAX	(XBC_VALUE - 1)
++/* Maximum size of padded boot config in initrd trailer */
++#define XBC_DATA_MAX_PADDED	(XBC_DATA_MAX + BOOTCONFIG_ALIGN - 1)
++
++/**
++ * xbc_exclude_padding() - Exclude trailing null padding bytes from size
++ * @data: Bootconfig data (including padding).
++ * @size: The size of @data from the bootconfig footer.
++ *
++ * Exclude up to BOOTCONFIG_ALIGN - 1 trailing null padding bytes while
++ * keeping the terminal null byte of the bootconfig data, and return the
++ * unpadded bootconfig size.
++ */
++static inline __init uint32_t xbc_exclude_padding(const char *data, uint32_t size)
++{
++	int i;
++
++	for (i = 0; i < BOOTCONFIG_ALIGN - 1; i++) {
++		if (size <= 1 || data[size - 1] != '\0' || data[size - 2] != '\0')
++			break;
++		size--;
++	}
++
++	return size;
++}
  
- 	/* There is race window here: we announce ourselves listening,
- 	 * but this transition is still not validated by get_port().
--	 * It is OK, because this socket enters to hash table only
--	 * after validation is complete.
-+	 * This socket enters to hash table only after validation is
-+	 * complete, but reqs of an earlier listen() may queue children.
- 	 */
- 	bound = !!icsk->icsk_bind_hash;
- 	inet_sk_state_store(sk, TCP_LISTEN);
-@@ -1466,9 +1466,13 @@ int inet_csk_listen_start(struct sock *sk)
+ #define XBC_NODE_MAX	8192
+ #define XBC_KEYLEN_MAX	256
+diff --git a/init/main.c b/init/main.c
+index 52c3d33de40c4..e1566ac84a85c 100644
+--- a/init/main.c
++++ b/init/main.c
+@@ -270,7 +270,7 @@ early_param("loglevel", loglevel);
+ #ifdef CONFIG_BLK_DEV_INITRD
+ static void * __init get_boot_config_from_initrd(size_t *_size)
+ {
+-	u32 size, csum;
++	u32 size, raw_size, csum;
+ 	char *data;
+ 	u32 *hdr;
+ 	int i;
+@@ -296,24 +296,31 @@ static void * __init get_boot_config_from_initrd(size_t *_size)
+ 	if ((unsigned long)hdr < initrd_start)
+ 		return NULL;
  
- 	/* A Fast Open child accepted before a previous shutdown() of this
- 	 * listener might have queued its request in rskq_rst_head while
--	 * we were transiently in TCP_LISTEN state.
-+	 * we were transiently in TCP_LISTEN state. The accept queue of an
-+	 * MPTCP subflow is drained by mptcp_listen().
- 	 */
--	reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
-+	if (sk_is_mptcp(sk))
-+		reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
-+	else
-+		inet_csk_listen_stop(sk);
- 	return err;
- }
- EXPORT_SYMBOL_GPL(inet_csk_listen_start);
+-	size = le32_to_cpu(hdr[0]);
++	raw_size = le32_to_cpu(hdr[0]);
+ 	csum = le32_to_cpu(hdr[1]);
+ 
+-	if (size > XBC_DATA_MAX) {
++	if (raw_size > XBC_DATA_MAX_PADDED) {
+ 		pr_err("bootconfig size %u is greater than max size %d\n",
+-			size, XBC_DATA_MAX);
++			raw_size, XBC_DATA_MAX);
+ 		return NULL;
+ 	}
+ 
+-	if (size > ((unsigned long)hdr - initrd_start)) {
++	if (raw_size > ((unsigned long)hdr - initrd_start)) {
+ 		pr_err("bootconfig size %u is greater than initrd size %lu\n",
+-			size, initrd_end - initrd_start);
++			raw_size, initrd_end - initrd_start);
+ 		return NULL;
+ 	}
+ 
+-	data = ((void *)hdr) - size;
++	data = ((void *)hdr) - raw_size;
++
++	size = xbc_exclude_padding(data, raw_size);
++	if (size > XBC_DATA_MAX) {
++		pr_err("bootconfig size %u is greater than max size %d\n",
++			size, XBC_DATA_MAX);
++		return NULL;
++	}
+ 
+-	if (xbc_calc_checksum(data, size) != csum) {
++	if (xbc_calc_checksum(data, raw_size) != csum) {
+ 		pr_err("bootconfig checksum failed\n");
+ 		return NULL;
+ 	}
+diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
+index 3a2a244f7e2e4..b2f0b7e98f7ab 100644
+--- a/tools/bootconfig/main.c
++++ b/tools/bootconfig/main.c
+@@ -154,7 +154,7 @@ static int load_xbc_fd(int fd, char **buf, int size)
+ {
+ 	int ret;
+ 
+-	if (size < 0 || size > XBC_DATA_MAX)
++	if (size < 0 || size > XBC_DATA_MAX_PADDED)
+ 		return -EINVAL;
+ 
+ 	*buf = malloc(size + 1);
+@@ -213,7 +213,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ {
+ 	struct stat stat;
+ 	int ret;
+-	uint32_t size = 0, csum = 0, rcsum;
++	uint32_t size = 0, data_size, csum = 0, rcsum;
+ 	char magic[BOOTCONFIG_MAGIC_LEN];
+ 	const char *msg;
+ 
+@@ -246,7 +246,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ 	csum = le32toh(csum);
+ 
+ 	/* Wrong size error  */
+-	if (size > XBC_DATA_MAX ||
++	if (size > XBC_DATA_MAX_PADDED ||
+ 	    size > stat.st_size - BOOTCONFIG_FOOTER_SIZE) {
+ 		pr_err("bootconfig size is too big\n");
+ 		return -E2BIG;
+@@ -260,6 +260,12 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ 	if (ret < 0)
+ 		return ret;
+ 
++	data_size = xbc_exclude_padding(*buf, size);
++	if (data_size > XBC_DATA_MAX) {
++		pr_err("bootconfig size is too big\n");
++		return -E2BIG;
++	}
++
+ 	/* Wrong Checksum */
+ 	rcsum = xbc_calc_checksum(*buf, size);
+ 	if (csum != rcsum) {
+@@ -267,7 +273,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ 		return -EINVAL;
+ 	}
+ 
+-	ret = xbc_init(*buf, size, &msg, NULL);
++	ret = xbc_init(*buf, data_size, &msg, NULL);
+ 	/* Wrong data */
+ 	if (ret < 0) {
+ 		pr_err("parse error: %s.\n", msg);
+diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
+index 42bac54e74b25..d2e9ddc40769a 100755
+--- a/tools/bootconfig/test-bootconfig.sh
++++ b/tools/bootconfig/test-bootconfig.sh
+@@ -108,9 +108,21 @@ dd if=/dev/urandom bs=768 count=32 | base64 -w0 >> $TEMPCONF
+ echo "\"" >> $TEMPCONF
+ xfail $BOOTCONF -a $TEMPCONF $INITRD
+ 
++truncate -s 32765 $TEMPCONF
++echo "\"" >> $TEMPCONF	# 32767 bytes + terminal ('\0') = 32768 (> max)
++xfail $BOOTCONF -a $TEMPCONF $INITRD
++
+ truncate -s 32764 $TEMPCONF
+-echo "\"" >> $TEMPCONF	# add 2 bytes + terminal ('\"\n\0')
+-xpass $BOOTCONF -a $TEMPCONF $INITRD
++echo "\"" >> $TEMPCONF	# add 2 bytes + terminal ('\"\n\0') = 32767
++# Test max size across all 4 alignment paddings (0..3 bytes)
++for sz in 4096 4097 4098 4099; do
++  dd if=/dev/zero of=$INITRD bs=1 count=$sz 2>/dev/null
++  xpass $BOOTCONF -a $TEMPCONF $INITRD
++  $BOOTCONF -l $INITRD > $OUTFILE
++  xpass cmp $TEMPCONF $OUTFILE
++  xpass $BOOTCONF -d $INITRD
++  xpass test $(wc -c < $INITRD) -eq $sz
++done
+ 
+ echo "Adding same-key values"
+ cat > $TEMPCONF << EOF
 -- 
 2.53.0
 
