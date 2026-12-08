@@ -1,58 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796728289;
-	b=rM7TaoSe8vVB4tw1MU6cecrPb14/PRLG4gyNThosH2jEp1Mw2cZ+rm6uvgIj1xisad5F
-	 AXzSjpoC1P8eC7OAq13bP4K7VYwQSBdIrSXq14KVSkoBHdcGDIdC1bEsLYLatIX4Vfx14
-	 QdigwLHKNgY4HGI8dtWD5dhiWCMjKWIWBP2i4pul3VQJCaGB7or2y1oMjGavw2FxZ1mrh
-	 K35OpZaIMBvL26BUAmOeak+T045vtY5I9gsZRZe2IQdKraT4xbvNhQ4HBMCzyBwwKYb/O
-	 i5bLruTvJkIC2mwqfVSubHVLroahqVIGYE3n6ftdaJTjM/KTh3Jl5EEaepvk1K36Z7A==
+	t=1796728474;
+	b=rp3+sY4IZrzEjL15a65FYKx6/P+B2RgF6Qn507vxuWRPyKVGMzUoUpU93pogC6A0fMl9
+	 kgWVpd2YW6HpUaEWh8YW24Qb18nST/EdwDKgRfL+lpuBrZgEElo1jEGau2++SfCNXRvxy
+	 y5gdbfL9mdGxtltGbrj8vOIWhFRw+SMtSx4RTf63eDyiUYzNxElHp66kvUKZftbtrWXGV
+	 UYEvMP0aPoFD0QzkfSbgejMCuy3pPp1lXCg3yATt0wHrblgT1pc3AVWoKA0J6POikudzQ
+	 FyVkKsCQU2mpXy/uMN/9iNjSzBMq19On7PW9gvNEYdzBMmmqTPI/R+cnoXZQd3hC3/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728289;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dvCTnFRxYeQ4M7aqFl7c4joUfJ5XUyuIhyb9TdnEOQ4=;
-	b=LACU7bgYXs0jmnViGvodFCd00pE2r9hsdQ4nht5okrdrVi/HxgwXz8QZryb0klH1iOAs
-	 /MrGXIOaNB5FcPl4WIBY5FeA+zl+oDPvXlx8pd3C3yWwUqtKOOu4t4v+WHCgy4D3K1e3T
-	 9tPj/POALJV6RaQ4k95P5l/e1gWOXlj0c17bBq8dvcvf8IKzuPIG/UKR89jchFfJRx1EX
-	 YrSN5Zy/DONgCx9yatNoHnYS7I8NZNGPVt6G/hqeLWfYGqMPx0YnbHCsfWqx3+PT70rhq
-	 27MDR4VKQ9webviI8qXoec0HGEB8zgcfNOTFmS8ZdpdzeKjd+a7tuU8R0azDteEQ63w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796728474;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=DT56cJrOgORRALAx4k+sIPSJ3qUbS/5DYyQYlMBbZRQ=;
+	b=QiAJJLOztbfuyE4ve80egvpcrXnvZjF+eWgx560YSPxpeizLTbCICxp1bLbosNuDTwH8
+	 OjUEYzQ0sDxehuNHjjdCDzKyTtZz2vGJXyCAAAFIQTBtWB/pE051dT4yR2OjX96h3GqYG
+	 q1Kq4KCy4pm+aqZZtdDtmlxlKuD+A3uOGkS9UfcjOAvMIOVB3gdjLA81rcKicK7wTHsXU
+	 9gRRhVJH/L7tKsZGMrbCGF7/qkd0OLyR73XpleYw8G/If/GJkCllRJFHUR2+tH1RkvjXZ
+	 YeTVRrLdQM1/0phqHf1UBgXTukADemF3t1IY04z6SagF968lyeRplsn3lUAqlLTUjrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQyy1sII;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PXYmnkdQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB88D606A333;
-	Tue,  8 Dec 2026 11:11:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74DF0606A330;
+	Tue,  8 Dec 2026 11:14:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQyy1sII
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2F721F0092B;
-	Tue,  8 Dec 2026 11:11:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PXYmnkdQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30F711F00A07;
+	Tue,  8 Dec 2026 11:14:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796728289;
-	bh=dvCTnFRxYeQ4M7aqFl7c4joUfJ5XUyuIhyb9TdnEOQ4=;
-	h=From:To:Cc:Subject:Date;
-	b=nQyy1sIIOfrgZ0hnbpqtPMo3uOHC4z3nKqCh7XMPmHCfyP4ami8bPF89sdDl62jfV
-	 IlanOxI4k4+960UPMEH0bf7n42VN0h1oTi6DJmMwPc9QlG5k6mAkD3sF5881DgYIrk
-	 mwkgBj0Ng+ZSN8Y1G7cQsARgESJJv679MOgTfU7x2vAr4A2p1mIU8UJOjPf5STbJYC
-	 tRjVc7zR7YKuYru5Liws9f7VpZWfou2escsdVLVu/4aFhqQuvMRKwAn8C1gfHobNr6
-	 JLGjMQDyK39iytHqVdXOwqy6jOTePDOxkpth3pzaAZoYJomZqBlQZeAEyzlDaRPuXD
-	 5KnaZoAbco2Kw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Uros Bizjak <uros@kss-loka.si>,
-	Rob Hooft <hooft@chem.ruu.nl>,
-	linux-sound@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] ALSA: opl3: Synchronise patch table updates with voice_lock
-Date: Tue,  8 Dec 2026 11:10:34 +0000
-Message-ID: <20261208111125.2771875-1-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	s=k20260515; t=1796728473;
+	bh=DT56cJrOgORRALAx4k+sIPSJ3qUbS/5DYyQYlMBbZRQ=;
+	h=From:Date:Subject:To:Cc;
+	b=PXYmnkdQ0SI7SfpVAtpZFU0RoMDB8v+s8UYrwu5pIVd85EL/vgSYQLte4/32l+K2Q
+	 R1zFtx3FWTnfD3Ce9uMUHJtykkeQvhug0ifFkMe3xCtSx/JpL0R3/F6cXqpR8yZhnB
+	 0UmwXeKhdH931NMvGeN7Zu24GnbKigKCiSdhcWASZknm9K5KPCGdtWNUl6bQmEySbR
+	 KdPwa85c1OGHra878fmM0C8sTcZ3Z4iROdD2JlOrV/rg7tregLWI+ZsVMf35tKD3C0
+	 qQ9chKC78afkQIMDhGSyRGevLqiyaOcFpCZkhPAEqOUv5qYP76yPvaAN8Z/JLhDNhc
+	 ozE4ctmyoQCBA==
+From: "Harry Yoo (Meta)" <harry@kernel.org>
+Date: Tue, 08 Dec 2026 11:14:27 +0000
+Subject: [PATCH mm-hotfixes v3] mm: memcg: always move nr_pages on
+ reparenting for all zones
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,205 +53,157 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-mglru-reparent-fix-v3-1-d0de7818ba38@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAJLmF2sC/4WOyxKCMAxFf4Xp2jqhSimu/A/HRQsBqrwmBUaH4
+ d8tZeVGlyfJPTcLc0gWHbtECyOcrbN95+F0iFhe665CbgvPTICQsYCUt1VDEyccNGE38tK+eHI
+ GlFlhkkQB88GB0I+D9Mbaltf9uPN9X7rJPDAfN+12Xls39vQOL8xxCP1qm2MecwMq0wA6k2CuT
+ 6QOm2NPVWiYxX+H8A6tTJmCLJWR4suxrusHkfSp3BgBAAA=
+X-Change-ID: 20261207-mglru-reparent-fix-540e69db5580
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Johannes Weiner <hannes@cmpxchg.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>
+Cc: kernel-team@meta.com, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+ Chris Down <chris@chrisdown.name>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-snd_opl3_clear_patches() and snd_opl3_load_patch() mutate and free
-entries in opl3->patch_table without locking, racing with each other
-and with snd_opl3_note_on() (which holds opl3->voice_lock) to cause
-use-after-free and double-free.
+When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
+updates after memcg reparenting") made the MGLRU page table walker apply
+its deltas to the first non-dying memcg to make sure they are not lost
+on a child memcg whose memory might have been reparented already.
 
-Initialise opl3->voice_lock in snd_opl3_new() so it is ready before any
-hwdep ioctl or write arrives, pre-allocate new_patch before acquiring
-opl3->voice_lock in snd_opl3_load_patch(), simplify
-snd_opl3_find_patch() to a lookup-only helper that requires
-opl3->voice_lock, and detach opl3->patch_table under opl3->voice_lock
-in snd_opl3_clear_patches() before freeing the entries outside the
-lock.
+This implies that the parent of a dying memcg may have inconsistent
+lrugen->nr_pages[] until the child is reparented. The deltas are applied
+to the parent first, and then the child's folios and nr_pages[] are
+moved to the parent at memcg offlining, so the stats become consistent
+again.
 
-Fixes: 224a033252bb ("[ALSA] opl3 - Use hwdep for patch loading")
-Closes: https://sashiko.dev/#/bug/linux-1685fe73-aa88-46fa-82a5-597daef0fdf2
+However, if either 1) MGLRU is turned off or 2) all memory of a zone is
+offlined while the child memcg waits for offlining with its deltas
+already applied to the parent, nr_pages[] stay inconsistent and will
+never recover. This also leads to inconsistent Active/Inactive LRU stats.
+
+This shows up as a warning in lru_gen_exit_memcg() when freeing the
+child (it triggers even when MGLRU is off) due to a non-zero value
+in lrugen->nr_pages[]:
+
+  WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
+  Workqueue: cgroup_free css_free_rwork_fn
+  RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
+  Call Trace:
+   <TASK>
+   mem_cgroup_css_free+0xc0/0x190
+   css_free_rwork_fn+0x121/0xfa0
+   process_one_work+0x98b/0x18b0
+   worker_thread+0x4e6/0xdb0
+   kthread+0x314/0x3f0
+   ret_from_fork+0x5dc/0x770
+
+Fix this by 1) calling lru_gen_reparent_memcg() even when MGLRU is
+turned off, and by 2) walking all zones as pointed out by Sashiko [1].
+
+When MGLRU is off, its folio lists are already empty and only
+nr_pages[] and the active/inactive LRU stats are affected. This adds
+a slight overhead in the reparenting path when MGLRU is
+disabled at runtime. But let's fix the correctness problem and avoid
+optimizing it prematurely with additional complexity.
+
+Skip gens with zero nr_pages[] but only after splicing the list, as
+it may still hold folios of another generation. Document that as well
+as it is not immediately obvious.
+
+Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://lore.kernel.org/linux-mm/sashiko-outbox-253315@kernel.org [1]
+Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
+Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 ---
+This was found while testing Kairui's MGLRU-FG v8 series. The series did
+not introduce the problem but patch 7 made it much easier to reproduce
+the problem as it exposes a new path (folio_mark_accessed()) to the race.
+---
+Changes in v3:
+- Call lru_gen_reparent_memcg() also when MGLRU is off instead of
+  adding lru_gen_reparent_size() (Baoquan He, Qi Zheng).
+  - Thanks for voting for a simpler fix! I'm now happy <3
+  - And apologies for causing bit of noise at -rc6.
+- Explain why the !nr_pages check comes after splicing the list (Qi Zheng)
+- Drop tags from Chris Down and Kairui Song as the code has changed,
+  and collect tag from Qi Zheng.
+- Re-tested and confirmed the two cases described in the changelog
+  are resolved.
+- Link to v2: https://patch.msgid.link/20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org
+---
+ mm/memcontrol.c |  2 ++
+ mm/vmscan.c     | 13 ++++++++++---
+ 2 files changed, 12 insertions(+), 3 deletions(-)
 
-v1 => v2:
- - Resubmit as a standalone patch per Takashi Iwai (other 8 patches applied to sound/for-next)
- - Drop the create_patch parameter and simplify snd_opl3_find_patch() to a lookup-only helper requiring opl3->voice_lock
- - Pre-allocate new_patch outside opl3->voice_lock in snd_opl3_load_patch()
- - Initialise opl3->voice_lock in snd_opl3_new() before snd_device_new()
-
- include/sound/opl3.h            |  4 +--
- sound/drivers/opl3/opl3_lib.c   |  3 ++
- sound/drivers/opl3/opl3_midi.c  |  2 +-
- sound/drivers/opl3/opl3_seq.c   |  2 --
- sound/drivers/opl3/opl3_synth.c | 58 ++++++++++++++++++++-------------
- 5 files changed, 42 insertions(+), 27 deletions(-)
-
-diff --git a/include/sound/opl3.h b/include/sound/opl3.h
-index 052395a2f876..637b869108dd 100644
---- a/include/sound/opl3.h
-+++ b/include/sound/opl3.h
-@@ -364,8 +364,8 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
- 			const char *name,
- 			const unsigned char *ext,
- 			const unsigned char *data);
--struct fm_patch *snd_opl3_find_patch(struct snd_opl3 *opl3, int prog, int bank,
--				     int create_patch);
-+struct fm_patch *snd_opl3_find_patch(struct snd_opl3 *opl3, int prog, int bank)
-+	__must_hold(&opl3->voice_lock);
- void snd_opl3_clear_patches(struct snd_opl3 *opl3);
- #else
- #define snd_opl3_write	NULL
-diff --git a/sound/drivers/opl3/opl3_lib.c b/sound/drivers/opl3/opl3_lib.c
-index ea9b258b1e4b..977d3918307a 100644
---- a/sound/drivers/opl3/opl3_lib.c
-+++ b/sound/drivers/opl3/opl3_lib.c
-@@ -332,6 +332,9 @@ int snd_opl3_new(struct snd_card *card,
- 	opl3->hardware = hardware;
- 	spin_lock_init(&opl3->reg_lock);
- 	spin_lock_init(&opl3->timer_lock);
-+#if IS_ENABLED(CONFIG_SND_SEQUENCER)
-+	spin_lock_init(&opl3->voice_lock);
-+#endif
- 
- 	err = snd_device_new(card, SNDRV_DEV_CODEC, opl3, &ops);
- 	if (err < 0) {
-diff --git a/sound/drivers/opl3/opl3_midi.c b/sound/drivers/opl3/opl3_midi.c
-index de611214cdac..c51d9b9991bd 100644
---- a/sound/drivers/opl3/opl3_midi.c
-+++ b/sound/drivers/opl3/opl3_midi.c
-@@ -340,7 +340,7 @@ void snd_opl3_note_on(void *p, int note, int vel, struct snd_midi_channel *chan)
- 	}
- 
-  __extra_prg:
--	patch = snd_opl3_find_patch(opl3, prg, bank, 0);
-+	patch = snd_opl3_find_patch(opl3, prg, bank);
- 	if (!patch)
- 		return;
- 
-diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
-index 1004a7df1b8c..85fdd8736c64 100644
---- a/sound/drivers/opl3/opl3_seq.c
-+++ b/sound/drivers/opl3/opl3_seq.c
-@@ -213,8 +213,6 @@ static int snd_opl3_seq_probe(struct snd_seq_device *dev)
- 	if (opl3 == NULL)
- 		return -EINVAL;
- 
--	spin_lock_init(&opl3->voice_lock);
--
- 	/* Initialize the timer before an attached port can receive events. */
- 	timer_setup(&opl3->tlist, snd_opl3_timer_func, 0);
- 	spin_lock_init(&opl3->sys_timer_lock);
-diff --git a/sound/drivers/opl3/opl3_synth.c b/sound/drivers/opl3/opl3_synth.c
-index 47a2486be46d..67beb4e1a807 100644
---- a/sound/drivers/opl3/opl3_synth.c
-+++ b/sound/drivers/opl3/opl3_synth.c
-@@ -5,6 +5,7 @@
-  *  Routines for OPL2/OPL3/OPL4 control
-  */
- 
-+#include <linux/cleanup.h>
- #include <linux/slab.h>
- #include <linux/export.h>
- #include <linux/nospec.h>
-@@ -242,13 +243,28 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
- 			const unsigned char *ext,
- 			const unsigned char *data)
- {
--	struct fm_patch *patch;
-+	struct fm_patch *new_patch, *patch;
- 	int i;
- 
--	patch = snd_opl3_find_patch(opl3, prog, bank, 1);
--	if (!patch)
-+	new_patch = kzalloc_obj(*new_patch);
-+	if (!new_patch)
- 		return -ENOMEM;
- 
-+	guard(spinlock_irqsave)(&opl3->voice_lock);
-+
-+	patch = snd_opl3_find_patch(opl3, prog, bank);
-+	if (patch) {
-+		kfree(new_patch);
-+	} else {
-+		unsigned int key = (prog + bank) % OPL3_PATCH_HASH_SIZE;
-+
-+		new_patch->prog = prog;
-+		new_patch->bank = bank;
-+		new_patch->next = opl3->patch_table[key];
-+		opl3->patch_table[key] = new_patch;
-+		patch = new_patch;
-+	}
-+
- 	patch->type = type;
- 
- 	for (i = 0; i < 2; i++) {
-@@ -295,32 +311,24 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
- EXPORT_SYMBOL(snd_opl3_load_patch);
- 
- /*
-- * find a patch with the given program and bank numbers, returns its pointer
-- * if no matching patch is found and create_patch is set, it creates a
-- * new patch object.
-+ * Find a patch with the given program and bank numbers, returning its
-+ * pointer or NULL if no matching patch is found.
-  */
--struct fm_patch *snd_opl3_find_patch(struct snd_opl3 *opl3, int prog, int bank,
--				     int create_patch)
-+struct fm_patch *snd_opl3_find_patch(struct snd_opl3 *opl3, int prog, int bank)
-+	__must_hold(&opl3->voice_lock)
- {
- 	/* pretty dumb hash key */
- 	unsigned int key = (prog + bank) % OPL3_PATCH_HASH_SIZE;
- 	struct fm_patch *patch;
- 
-+	lockdep_assert_held(&opl3->voice_lock);
-+
- 	for (patch = opl3->patch_table[key]; patch; patch = patch->next) {
- 		if (patch->prog == prog && patch->bank == bank)
- 			return patch;
- 	}
--	if (!create_patch)
--		return NULL;
- 
--	patch = kzalloc_obj(*patch);
--	if (!patch)
--		return NULL;
--	patch->prog = prog;
--	patch->bank = bank;
--	patch->next = opl3->patch_table[key];
--	opl3->patch_table[key] = patch;
--	return patch;
-+	return NULL;
- }
- EXPORT_SYMBOL(snd_opl3_find_patch);
- 
-@@ -329,15 +337,21 @@ EXPORT_SYMBOL(snd_opl3_find_patch);
-  */
- void snd_opl3_clear_patches(struct snd_opl3 *opl3)
- {
--	int i;
--	for (i = 0; i <  OPL3_PATCH_HASH_SIZE; i++) {
-+	struct fm_patch *patches[OPL3_PATCH_HASH_SIZE];
-+
-+	scoped_guard(spinlock_irqsave, &opl3->voice_lock) {
-+		memcpy(patches, opl3->patch_table, sizeof(patches));
-+		memset(opl3->patch_table, 0, sizeof(opl3->patch_table));
-+	}
-+
-+	for (int i = 0; i < OPL3_PATCH_HASH_SIZE; i++) {
- 		struct fm_patch *patch, *next;
--		for (patch = opl3->patch_table[i]; patch; patch = next) {
-+
-+		for (patch = patches[i]; patch; patch = next) {
- 			next = patch->next;
- 			kfree(patch);
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index ec5acc3f8303..5f067a8e7e42 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -313,6 +313,8 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
+ 			lru_gen_reparent_memcg(memcg, parent, nid);
+ 		} else {
+ 			lru_reparent_memcg(memcg, parent, nid);
++			/* MGLRU may have left nr_pages[] behind */
++			lru_gen_reparent_memcg(memcg, parent, nid);
  		}
- 	}
--	memset(opl3->patch_table, 0, sizeof(opl3->patch_table));
- }
- #endif /* OPL3_SUPPORT_SYNTH */
  
--- 
-2.56.1.987.g2ec0ab4260-goog
+ 		objcg = __memcg_reparent_objcgs(memcg, parent, nid);
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index a44cdbb30569..5fa48a903eed 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4772,13 +4772,19 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
+ 
+ 	for (gen = 0; gen < MAX_NR_GENS; gen++) {
+ 		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
+-		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
+-		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
++		int child_lru_active, parent_lru_active;
+ 
+ 		/* Assuming that child pages are colder than parent pages */
+ 		list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
+ 				      &parent_lrugen->folios[gen][type][zone]);
+ 
++		/* nr_pages can be 0 while the list holds folios of another gen */
++		if (!nr_pages)
++			continue;
++
++		child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
++		parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
++
+ 		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
+ 		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
+ 			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
+@@ -4800,7 +4806,8 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
+ 	child_lruvec = get_lruvec(memcg, nid);
+ 	parent_lruvec = get_lruvec(parent, nid);
+ 
+-	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
++	/* Walk all zones as unmanaged zones may still have nonzero nr_pages[] */
++	for (zid = 0; zid < MAX_NR_ZONES; zid++)
+ 		for (type = 0; type < ANON_AND_FILE; type++)
+ 			__lru_gen_reparent_memcg(child_lruvec, parent_lruvec, zid, type);
+ 
+
+---
+base-commit: 1bf8555f485409fa2e71c110155a355c07664f94
+change-id: 20261207-mglru-reparent-fix-540e69db5580
+
+Best regards,
+--  
+Cheers,
+Harry / Hyeonggon
 
