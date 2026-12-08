@@ -1,81 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749321;
-	b=b5h5Rk3YcnhHd8cIkZX6D/PFdrC6w36k9oH6qa+Q+71eRivkSaZIaitIxhHZQ81HkaXF
-	 WgUQGzNIy4ZqDQ1oF5M2RdQu5aRYva0EkT5h+eNgQqqukLqu77cYB6UCjS06ht6IJ2wVO
-	 +V4kWar34IvNvFazCk+Etj/QJKFAr7VnnBWcUSVqInwqRIWZWqXu+wUodQiobMZBqoQ8S
-	 chJl1c/87c/nVXhVwkQUjK6pYA0Y/6YKKY1boZ8Ma6A84CZdg6aXqlgvSjvnW4kmKI1tb
-	 uLNzRmM/Ml9jkMUxgcGNz2zJLY0wP8GfDEqKMo2xaiaaac11kRDmOOH+uCHb/m/el8A==
+	t=1796749375;
+	b=JorPVUf5apvgEbxgq5n9N1v6yXJOG7+nsv2kLHTbhyUxLQi6NuVT0ur4+uQQJHa90aek
+	 gn0zBjYYGJ9vzAucKl4s8sQEd1tS2h1fzo5C8oP5uN/d8FJlTh4L2LcBVH++eVaJhCpAf
+	 CMiZlogFjaY1irCZswsg/jbyicowJ2ex2VTNZfGClcG/5Zy4xuoDNSeZFTAzUSkQ41BOY
+	 L6f1y3vI1hm0j9GqK+ij/AAJzfu+YXAZUE0PzPlbmG2OuJf/jawij++yd4/C0eCsQ9gRB
+	 pO+8SUOzrG9wy8mCkQY2AdcDtrEUDsXzurJ1YwBzxnhtDQi83RonvXLK7BoiH4ksGeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749321;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=jJe5G1mo3Ost6zCFIfSADP9s45fLDX+n6qM98l/L48M=;
-	b=5ASe4Uva3y4rRHS+smyh7L48rChO2cOFryfDQLcKR+/058mbveMm/o6ZvMJiXgm+lDhM
-	 wEhH0NlPnfSQFwgaE6vEDKlHu2MPnjJwHh78lw1VGeMcecCmMgxVi1rePiwiXPjeXQ7aQ
-	 KoNUt9TpJ4+TIx8dqEA5VCzZ30c2n3gZTJVz+N4ujZuosFq2++bNQtiP/D3brJSwbXkow
-	 QaRosbVWZZvIJk9nntMdxexb2SY0peF2FP9nV/yU0HM9TP4BgK3sRssW6WyjAmQwyWSBC
-	 D6ju+qh4WY6Bslti17+f5QshXay4mq4sQEHhjxfo23L/0HXNuu7uex7IUdHN7GSpCgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749375;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Es6bv/2Lad4dEtJOty9q8tdR6YFjek+ybAG45N04vig=;
+	b=tCMTBQ2uuhvI7TDOqWBLp4rHwUSkE2g4Ba4iDTXWV7fuiZquHRJL9ZWQnICaoya9/2dr
+	 dsFQi0pAc5in4jcDwMNEZkE6TWT1y/egT+jrep8SWh/mjKsxDTJx03ZSHQOSM1WrZyyqK
+	 BuEokOGpb9Mcd1g6F/ON6NRVgytyHsyxyD9YehXE0RM8TZxPGGG5IyZl5F7SqudGeku9X
+	 VPq3IMfVtfpP09WtSCbwOex5IynebDuP7SikxG4bvoXDxdIEcy5qRnUgmV+VL8v7Bbhdn
+	 gWIDCgfS5t/uerNVUX5lMcqycY1rI9XAym/nj/ywnHJZf1JTu0klFQb3yIFzoW+p15w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lZEpnKCA;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JT4Ednib;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D105606A31D;
-	Tue,  8 Dec 2026 17:02:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D105606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7BE606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:02:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lZEpnKCA
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8F06ZB3700643;
-	Tue, 8 Dec 2026 17:01:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=jJe5G1
-	mo3Ost6zCFIfSADP9s45fLDX+n6qM98l/L48M=; b=lZEpnKCAWaJD6H20VZD8wl
-	KSpr5zuY0+5RsSup7xRxmYOeX11OmBvtZtfVJUhXk+JP9BaNWkPmWaMfkGFQqbB0
-	zNxF8zB4IU+4NehljNWwAYvNq/HIWH8qNutSAB26lrCi9HMah8Of+UjMdfJDLpvR
-	RQWq22X2uU7c2iQQ0U7Dt6mgwBagnBWV3+WE4IXrVJk2JKCYeXi0GWPcTwa6Ac6s
-	IiXJdvuEYufMQ14Yokh9eocnpAfPBiO9atYJCYcFVMSU202JX98Hjobfs3tA5fIf
-	lM/14PH3zXkcI3qAhvy0dEOhH2V8fZnRmcYcxxDKiJ17iGWA3TT2HYJvMxPQWOSw
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qq5wk-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 17:01:59 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8EnGEO3548043;
-	Tue, 8 Dec 2026 17:01:58 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavua3s-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 17:01:58 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8H1vXM15532748
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 17:01:57 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 231D458077;
-	Tue,  8 Dec 2026 17:01:57 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 48CAD5805E;
-	Tue,  8 Dec 2026 17:01:56 +0000 (GMT)
-Received: from [9.61.8.178] (unknown [9.61.8.178])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 17:01:56 +0000 (GMT)
-Message-ID: <34eb07f8-17ab-48b3-b1c6-ac811fca818f@linux.ibm.com>
-Date: Tue, 8 Dec 2026 12:01:55 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JT4Ednib
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88C7A1F0092B;
+	Tue,  8 Dec 2026 17:02:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796749375;
+	bh=Es6bv/2Lad4dEtJOty9q8tdR6YFjek+ybAG45N04vig=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=JT4EdnibR72PNL0zmJYtOZIhVyGacWWJjqkxKXAvHmZPTpoPcuNDS4S/CFhcIEVwK
+	 9d0siRndIcRKtbFIUyC8bluPxhjbHDss8CcO29Nyu9OqEQb6p0JpAWd+qi54KcFnpV
+	 0t/VITb9nAof38gK6Z/znFLyujtqC+Q1cD5TmpB1SbRXT+wCkUmIThX+GjxuUbF5iP
+	 +MA/i4ApsM2WkX/sFwW+YgLaaxT9j4NumDIO4sxTrtvlMXpENZi3o+Kwsd75rItNob
+	 8tWlJLIbyS5eGbQmBGgKGRroLS778ZDT6fMzo1pMce/JalpfErVHLbm2oJicQYU+Ks
+	 q6bZKtbr1LzIg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] mm/madvise: fix MADV_FREE handling for PMD-mapped THPs
+Date: Tue,  8 Dec 2026 12:02:53 -0500
+Message-ID: <20261208170219.2973971-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120727-daunting-unsteady-414d@gregkh>
+References: <2026120727-daunting-unsteady-414d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,117 +63,222 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/7] s390/vfio-ap: Re-filter the shadow APCB when a
- guest is attached
-To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
-        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
-        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
-        jrossi@linux.ibm.com, stable@vger.kernel.org
-References: <20261208103550.408508-1-jjherne@linux.ibm.com>
- <20261208103550.408508-3-jjherne@linux.ibm.com>
-Content-Language: en-US
-From: Anthony Krowiak <akrowiak@linux.ibm.com>
-In-Reply-To: <20261208103550.408508-3-jjherne@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: ZpjXzyzEy4JLRxFHlWPnPCBJYD11tZ4c
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2MCBTYWx0ZWRfX0xDiblpJUl7V
- q3T8wGaJSJ/0EC7khZSffMCXPzCGxh+qnDTuy+8ja6uH2TzW6U/KNQ8jP4+rdALMPl5i1CDroyP
- uKUNN91MrPA1VrL3ndGNNCeH91wPNlSwE3vvlViIy1SBMQMScNP3yAhX1QNGq3aiPVo7QhN+v1R
- 2xgrsBlzQr/Fz15LITcVf8QlITpVL8VUJ9shEyWaoomhqPvfXKmSHvYH37pd/SuIqvlCMZa5D0n
- 3R9lKYS0u4SpVGy9A6NK4bsR37JeaQqyLwge/5IBh8gPxpXA+CW16okdgqjkVvUgdXDxyC9Udtb
- gUdtpwFl5XgMfkj29BBAL1VtW8V6iSX15oEphLdx28DhFE1Qs+EJpj0b9grWyfzuZ6kyKGAT/wI
- HdrgXEhmwKWZVnva+y6FZ3mThSTwntW9KRTg2m1sdtva5kwGZTgTYePDoJ50DAwW2hhOfpLXCHd
- 0kTZGwQVYYJk+KK7+/Q==
-X-Proofpoint-ORIG-GUID: ZpjXzyzEy4JLRxFHlWPnPCBJYD11tZ4c
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2MCBTYWx0ZWRfX1seq82yl7vaJ
- t/1wQQS4zKwgkp9W1Yyn22V5OKxBxz2V6ZGV9f9OVPnHRg3dwo4PEJSmqf9DlxVu0Y6gChzF7Y8
- LoYnOjcGzM+SsUOTkj0k37NQZ6IVMDo=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b183807 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=_zktLtGPTbP3E2KA:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22
- a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=Q3zMm00m_7GDCfoS9HEA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1011 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080060
+Content-Transfer-Encoding: 8bit
 
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
+[ Upstream commit 18d1998802d770b29ec112175e0608f6c4bb0bdb ]
 
-On 12/8/26 5:35 AM, Jason J. Herne wrote:
-> vfio_ap_mdev_set_kvm() pushes matrix_mdev->shadow_apcb to the guest
-> without recomputing it. The shadow APCB is only updated by
-> vfio_ap_mdev_filter_matrix(), which runs when the configuration
-> changes, not when a guest is attached. A queue whose reset was not
-> confirmed during the previous guest's teardown (reset_status is not
-> AP_RESPONSE_NORMAL) can therefore remain in shadow_apcb and be handed,
-> unreset, to the next guest that opens the mdev, breaking guest-to-guest
-> isolation.
-> 
-> Re-run vfio_ap_mdev_filter_matrix() before updating the guest's APCB so
-> a queue that is not passable is never made available to the new guest.
-> 
-> Fixes: a681226c675c ("s390/vfio-ap: handle hardware checkstop state on queue reset operation")
+After MADV_FREE cleared the dirty flag of an anonymous folio, reclaim will
+later free the folio without writing it back if no mappings are dirty.
 
-Commit a681226c675c introduces _ap_queue_passable() which modified
-vfio_ap_mdev_filter_matrix() to allow passthrough for all queues with
-reset state normal, deconfigured, or checkstopped. This is only
-peripherally related to this patch.
+If our folio is still in the swap cache, the swap entries then point at
+swap slots that were never written, exposing stale content of the swap
+device. Bad.
 
-I think these two Fixes tags would be more appropriate because they both
-introduce calls to set the guest's AP configuration using the
-shadow_apcb without filtering.
+madvise_free_pte_range() therefore frees the swap slots first, and skips
+the folio if that is impossible. madvise_free_huge_pmd() does not, and a
+PMD-mapped THP can be in the swap cache if try_to_unmap() failed during
+reclaim, for example due to a racing mlock().
 
-Fixes: 48cae940c31d ("s390/vfio-ap: refresh guest's APCB by filtering AP 
-resources assigned to mdev")
+Further, madvise_free_huge_pmd() checks whether the THP is mapped by
+other processes before taking the folio lock. Another process that still
+has swap entries for the THP can concurrently map it from the swap cache,
+and we might end up clearing the dirty flag of a shared folio.
 
-Fixes: 51dc562af09d ("s390/vfio-ap: allow hot plug/unplug of AP devices 
-when assigned/unassigned")
+Fix it by factoring out the folio handling of madvise_free_pte_range()
+into madvise_free_try_prepare_folio(), and using it for PMD-mapped THPs
+as well. Hopefully this prevents further bugs.
 
-With the above change, or if you can find even more relevant Fixes
-commits:
+For PMD-mapped THPs, this change implies:
 
-Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
+1. We free the swap slots of a THP in the swap cache, and skip the THP if
+   that is impossible.
+2. We check the mapcount under the folio lock.
+3. We no longer lock and check THPs that are neither dirty nor in the
+   swap cache, just like for PTE-mapped folios.
 
+For PTE-mapped folios, this means:
 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
-> ---
->   drivers/s390/crypto/vfio_ap_ops.c | 8 ++++++++
->   1 file changed, 8 insertions(+)
-> 
-> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
-> index 10430b9446db..dfb3928d4dc2 100644
-> --- a/drivers/s390/crypto/vfio_ap_ops.c
-> +++ b/drivers/s390/crypto/vfio_ap_ops.c
-> @@ -1832,6 +1832,7 @@ static const struct attribute_group *vfio_ap_mdev_attr_groups[] = {
->   static int vfio_ap_mdev_set_kvm(struct ap_matrix_mdev *matrix_mdev,
->   				struct file *kvm_file)
->   {
-> +	DECLARE_BITMAP(apm_filtered, AP_DEVICES);
->   	struct kvm *kvm;
->   
->   	if (!kvm_file)
-> @@ -1850,6 +1851,13 @@ static int vfio_ap_mdev_set_kvm(struct ap_matrix_mdev *matrix_mdev,
->   		kvm->arch.crypto.pqap_hook = &matrix_mdev->pqap_hook;
->   
->   		matrix_mdev->kvm = kvm;
-> +		/*
-> +		 * The queue state may have changed since shadow_apcb was last
-> +		 * computed (e.g., a reset that was not confirmed when the
-> +		 * previous guest was torn down). Re-filter so a queue that is
-> +		 * not passable is never handed to this guest.
-> +		 */
-> +		vfio_ap_mdev_filter_matrix(matrix_mdev, apm_filtered);
->   		vfio_ap_mdev_update_guest_apcb(matrix_mdev);
->   		release_update_locks_for_kvm(kvm);
->   	}
+4. We check the mapcount once before taking the folio lock, to not lock
+   folios that are mapped by other processes.
+
+Only compile madvise_free_huge_pmd() with CONFIG_ADVISE_SYSCALLS to keep
+!CONFIG_ADVISE_SYSCALLS builds working.
+
+Chris and Sashiko reported the missing swap cache handling for PMD-mapped
+THPs, the other issue was found by code inspection.
+
+This has medium urgency.
+
+Fixes: bd4c82c22c36 ("mm, THP, swap: delay splitting THP after swapped out")
+Cc: stable@vger.kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/sashiko-outbox-202086@kernel.org/
+Acked-by: Michal Hocko <mhocko@suse.com>
+Acked-by: Usama Arif <usama.arif@linux.dev>
+Link: https://patch.msgid.link/20261119-madv_free_thp-v1-1-a312919e1ee5@kernel.org
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Adapted the full-PMD helper call to pass page_folio(page) because the local path uses struct page. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ mm/huge_memory.c | 18 +++++---------
+ mm/internal.h    |  1 +
+ mm/madvise.c     | 64 +++++++++++++++++++++++++-----------------------
+ 3 files changed, 41 insertions(+), 42 deletions(-)
+
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 08ea68bcf7461..c14c62585c19f 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -1565,6 +1565,7 @@ vm_fault_t do_huge_pmd_numa_page(struct vm_fault *vmf)
+ 	return 0;
+ }
+ 
++#ifdef CONFIG_ADVISE_SYSCALLS
+ /*
+  * Return true if we do MADV_FREE successfully on entire pmd page.
+  * Otherwise, return false.
+@@ -1595,21 +1596,14 @@ bool madvise_free_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
+ 	}
+ 
+ 	page = pmd_page(orig_pmd);
+-	/*
+-	 * If other processes are mapping this page, we couldn't discard
+-	 * the page unless they all do MADV_FREE so let's skip the page.
+-	 */
+-	if (total_mapcount(page) != 1)
+-		goto out;
+-
+-	if (!trylock_page(page))
+-		goto out;
+ 
+ 	/*
+ 	 * If user want to discard part-pages of THP, split it so MADV_FREE
+ 	 * will deactivate only them.
+ 	 */
+ 	if (next - addr != HPAGE_PMD_SIZE) {
++		if (total_mapcount(page) != 1 || !trylock_page(page))
++			goto out;
+ 		get_page(page);
+ 		spin_unlock(ptl);
+ 		split_huge_page(page);
+@@ -1618,9 +1612,8 @@ bool madvise_free_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
+ 		goto out_unlocked;
+ 	}
+ 
+-	if (PageDirty(page))
+-		ClearPageDirty(page);
+-	unlock_page(page);
++	if (!madvise_free_try_prepare_folio(page_folio(page), 1))
++		goto out;
+ 
+ 	if (pmd_young(orig_pmd) || pmd_dirty(orig_pmd)) {
+ 		pmdp_invalidate(vma, addr, pmd);
+@@ -1638,6 +1631,7 @@ bool madvise_free_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
+ out_unlocked:
+ 	return ret;
+ }
++#endif /* CONFIG_ADVISE_SYSCALLS */
+ 
+ static inline void zap_deposited_table(struct mm_struct *mm, pmd_t *pmd)
+ {
+diff --git a/mm/internal.h b/mm/internal.h
+index 5ac9e0cc8774b..80969073e4cef 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -104,6 +104,7 @@ void folio_rotate_reclaimable(struct folio *folio);
+ bool __folio_end_writeback(struct folio *folio);
+ void deactivate_file_folio(struct folio *folio);
+ void folio_activate(struct folio *folio);
++bool madvise_free_try_prepare_folio(struct folio *folio, int nr_mappings);
+ 
+ void free_pgtables(struct mmu_gather *tlb, struct maple_tree *mt,
+ 		   struct vm_area_struct *start_vma, unsigned long floor,
+diff --git a/mm/madvise.c b/mm/madvise.c
+index 77dfca84d27ae..545c3bc9200b3 100644
+--- a/mm/madvise.c
++++ b/mm/madvise.c
+@@ -590,6 +590,38 @@ static long madvise_pageout(struct vm_area_struct *vma,
+ 	return 0;
+ }
+ 
++bool madvise_free_try_prepare_folio(struct folio *folio, int nr_mappings)
++{
++	if (!folio_test_swapcache(folio) && !folio_test_dirty(folio))
++		return true;
++
++	if (folio_mapcount(folio) != nr_mappings || !folio_trylock(folio))
++		return false;
++
++	/*
++	 * KSM folios can gain new mappings at any time, so we must
++	 * not clear their dirty flag.
++	 */
++	if (folio_test_ksm(folio))
++		goto unlock;
++
++	/*
++	 * Check under the folio lock that the folio is exclusive: we own all
++	 * mappings, and there are no references from swap entries.
++	 */
++	if (folio_mapcount(folio) != nr_mappings)
++		goto unlock;
++	if (folio_test_swapcache(folio) && !folio_free_swap(folio))
++		goto unlock;
++
++	folio_clear_dirty(folio);
++	folio_unlock(folio);
++	return true;
++unlock:
++	folio_unlock(folio);
++	return false;
++}
++
+ static int madvise_free_pte_range(pmd_t *pmd, unsigned long addr,
+ 				unsigned long end, struct mm_walk *walk)
+ 
+@@ -674,36 +706,8 @@ static int madvise_free_pte_range(pmd_t *pmd, unsigned long addr,
+ 			continue;
+ 		}
+ 
+-		if (folio_test_swapcache(folio) || folio_test_dirty(folio)) {
+-			if (!folio_trylock(folio))
+-				continue;
+-			/*
+-			 * KSM folios can gain new mappings at any time, so we must
+-			 * not clear their dirty flag.
+-			 */
+-			if (folio_test_ksm(folio)) {
+-				folio_unlock(folio);
+-				continue;
+-			}
+-
+-			/*
+-			 * If folio is shared with others, we mustn't clear
+-			 * the folio's dirty flag.
+-			 */
+-			if (folio_mapcount(folio) != 1) {
+-				folio_unlock(folio);
+-				continue;
+-			}
+-
+-			if (folio_test_swapcache(folio) &&
+-			    !folio_free_swap(folio)) {
+-				folio_unlock(folio);
+-				continue;
+-			}
+-
+-			folio_clear_dirty(folio);
+-			folio_unlock(folio);
+-		}
++		if (!madvise_free_try_prepare_folio(folio, folio_nr_pages(folio)))
++			continue;
+ 
+ 		if (pte_young(ptent) || pte_dirty(ptent)) {
+ 			/*
+-- 
+2.53.0
 
