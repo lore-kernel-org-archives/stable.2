@@ -1,86 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796705194;
-	b=XiCZlTcO2eLF5WmYp0sUUk36cnVWwx2tR1jRtNQQNF0LJ8Re5XpABTZ5wKGpa1SXXdsj
-	 ChtXmTsS/lLh10s7EEQKQV136oz+Nkxg2lzQvTxK4+zpQtrBwrfW7DEI/H5xJ8XBVQxDX
-	 VD/JXIUT7x6zdMRch46MiK4LvA2rzpLIdxBo8WPuhKdT7RdiLI3gwpIkwV4+itQbtVNNx
-	 pVsH8PEBLP0QLNQTJg1Jx3kY40Yr3u5XD/ihq7/4B9cCE+G4yFkPvQ1oeZcdMYcoebhYi
-	 K9uOpgDFCPu2tUzvp7vJ3u9NYkcligAYXDZInUOgffk8wgW4h8XzCr0uKip/hHSE5Kw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796705194;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=hcarhuPHFGe6nnS5LTfTfCnHfnttsG2bH5i87xXnKAI=;
-	b=IxndcKYBg1wWk0iPzSatTtGlf6Ff5xYHCPRpo+tnB0rlkemhWQH88C4Omeq7/yaBuqbb
-	 H2XbOR7Wp4u+90aIxGtWO3COXkMQpAZKXYZRvX15scUq+I23sThYxFvgNFTM6kR7GX6LL
-	 YEagiyO1fAE1lhW/W9k2gabxH0+Nc2svCk2hms+ojIgOppiFb5/GiYF1HIaqoT7zw+3wc
-	 jT3HTjkeEK5wpDu2IgVA+AJCVzIkKJ3A6CdBuBHWxN6mzcjxwA25Ne3C/A8A++CYYQIlC
-	 8NrMxA+m+qLW/L82lIj9BmsbYFLho4wCrDeK1GiySc6ADQZ9QSqHBOB/TkMYPIrAJbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NyEnVIaV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB8F606A334;
-	Tue,  8 Dec 2026 04:46:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NyEnVIaV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796705193;
-	b=MMC8Cp3IeFrfxICgychHgI36z6Dqg7PkLcs0QTuhNWxuRKlPAbFi8HiNZBIL0Rv5yfIk
-	 A3UigDnceRcbEBBWb+4Tif4ghyZOE9A02VLY6g5hSDAITeataWJkmbVLW4mDXXVPh4IkF
-	 EU78Tmmf8r3soLwH35pSuAkDeme34nB2irdwUDrrvx+x9hPZMtd4InOrpxTiI0cO3cad+
-	 j+5TLzbY3nc8K77r7BYwuiuwIYJjQrGKz8CAmFDViOFJsAeSTFxlDrEf/tySYttyQ+afF
-	 lbMWyjlozIRgBDMaOsJCrrs4C3oRRCgg6UoNy4ECsniQroh6sKljRRxrS6FA9/+nKjQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796705193;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=hcarhuPHFGe6nnS5LTfTfCnHfnttsG2bH5i87xXnKAI=;
-	b=f1FYJleJdP6qNHJ8V3kq1z8p0KGfW9Y8GLoMjs+R/zHrKAeLeDy00LtbAmbHrjnWYKuG
-	 P27ngc0+CmrVh5vxYzBpAVmr2AvBXNTFkYtY917cn8Eq0WqbW/dLUB1iS4rXz0SQldBLQ
-	 oDV/YmAa+wrCWlZME6rFb9xkXsImle/p94r17ri2ZRouNxuOyknAWM7WBj81xUXjN+2cy
-	 z7GyU+lUGfqpShQ583PaJns9oRr8WPvuvQUDcdPhSn5kh3BezcCHMu3/PrK0QLMHOGuog
-	 CatZa7hna04GriJVTvuRaAMAfi4HIX+Fb0lCHcNVRf493jF3pr/j6fX02dhk4Q+kckQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796705200;
+	b=rdPOD06+cG+eugTHGeiAznBKAlVRmFodULHJE+mdVnDHxrmJ+5btk+Kpr6wTgr7MNrQg
+	 9z1CsivyfYmAAi6WXZuZL18rQoRk29+X0ussvV6trwL/fW7JXL0x6cD+nMcOg0NGkwGyY
+	 a3zuJf301S8ceJnr8CsLqeZWEB8IzfOvNKuzf7avt/sUDVGVWeQa/0WCBTIavI4QtOqLE
+	 9TEjJL+bMHZOpSk/qF8YD1/2Al+G7RXZ6pg8SPaiuR6iYoRUEvPOHLWjqn//8CRS/2+Ya
+	 zhhLAbiy2J8ZSXa9taMkhRU5xVZJWLRipYkC6iI0GXGphNAx0MqNcn85lIaa5lDvWTg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796705200;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9N33aXfHCjHP4ogtETT8us5uGGvTPKLaVQ+8vJOvKy0=;
+	b=YH8mysBIz9xvk6rYfxXSqHzOTuReafxxmt0sZa+6GlsZJ9Ft0AYWNXDo9EmxzFvRrkGt
+	 cThYbOzFpdCDFL/I3LcHl3PtWvanttZ0Dr3zuqf+ZFQN4UZM2lM6fu8n/U+Rd6X9atMmN
+	 4GC7rVKOKrSMfEJWJaguajNDRy0GiFCzqw+wL036PXnBLmDPc4tTLK/VygL6sH4Lno7JQ
+	 zSUcbXZinqha5zYzUTfb/yX++B2AXTPKUkysMuV7wOsE3lua45xGRE6BeFw2cdnhGyIAN
+	 RP4SAyGV8T86L5THEg6I9g69EzHEtUPPNCR8ZxtOHPgRPouy9uFy+a3vgXO0eZt/w5g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=QRTypBKq;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8AF551F00A13;
-	Tue,  8 Dec 2026 04:46:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796705193;
-	bh=hcarhuPHFGe6nnS5LTfTfCnHfnttsG2bH5i87xXnKAI=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=NyEnVIaV7DblwCcyhhTWdszsCabHhT5U0Mv38wtplzMyfU2aq8IMYvdjWL7NN8ap5
-	 kVKkloklzQWgQC63IOsP5BzI2xQdMMVSxTzynJmbvFaU55yVr0KGQUW2Na7LStbCbf
-	 SBd61MIsuL8vcpVp7rst/7cCx3kYE6GdocsxxjetVoLDX9UQB59Va1uV0EaSF271WK
-	 rD9gtYaVxTNJnkIFXR9Vj0lKoWorvtaqL3DgTrpG5jncbZJ00uOqCGHJB98gpa1bAO
-	 Q81KSUQmBl7Swhrw+Y2cnRI2TbTiL+j8XHQzW0o9z8i5XCjpYH5aijdORBhkTiZHat
-	 P0/5fyNR86KBA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1BFE651130;
-	Tue,  8 Dec 2026 04:46:32 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Neill Kapron <nkapron@google.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH v3] usb: gadget: f_uac1_legacy: fix playback_work and
- endpoint teardown races
-Date: Tue, 08 Dec 2026 12:46:31 +0800
-Message-ID: <20261208044631.532-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 503E0606A338
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 04:46:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 503E0606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=QRTypBKq
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5578d07096so71317466b.1
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 20:46:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796705199; x=1797309999; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9N33aXfHCjHP4ogtETT8us5uGGvTPKLaVQ+8vJOvKy0=;
+        b=QRTypBKqgYPGiwvEptOo6XuBQmzh2RBSETIwx6XWY/DJ0UHmPJSjvy01si7/Aum3IK
+         LCKne7PYwYL5iv+ei2wSya1gcRa7rDWnji4PL+/vM+gE/iGdb+rLT6y/bqYdzR0tTCcT
+         9HsygPP8Kv2EsbN1MP27UJLiOMHFKB7srUhH2LzIqdn6D3SSvO8anley/+QVtAKCAsd3
+         cm/n7Pd72ATIO5vtSSIcakfAGvlithlKclxx6Eq3wDhCwZ3jkROcnuWzph+v2QqPpZKe
+         +qGDo1Z/RYmovA0mM89+xhWx4uvDdSi/ksgbm++5yxv02TXrK/6rFTmgbDCnG42vUGlS
+         myJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796705199; x=1797309999;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9N33aXfHCjHP4ogtETT8us5uGGvTPKLaVQ+8vJOvKy0=;
+        b=p3hvOTbwyoJTjbNm42E4JD/qhtkSFJkq6Mdp+XKNpTT++N6iZvn80LQ56J26NFt/cE
+         up+WHm7YvKW0ubb3CaWIP/L+BN1glaX9hdSfrq2XkfgDl9Ejkn5ONHE38nXr4BMl2+J+
+         2y6DUxm10BBIB58FeZqEB5v4wTQIiHROKXgFU+3BHK4iDiXUYR+9Cgq+/wjgJ+kfOrF+
+         bNk9aChobQMt/XwZYoWLYPJ+tufRNml/3YvY6Wp9e3VQhXRd2+NkOexOj6ExnhHq9OFP
+         ZJJppuREtVdnEaz6b3/hb0Wk1ENjftfHERx4r+fH5tNv6hk8Far6PoPGhAmpLjo9ztWN
+         uscg==
+X-Gm-Message-State: APuU4Z8rsz98FfMH9RUzClRV1w5nNqlT+CXj9tVCMDknwOFcUGy5DHgK
+	SMsS3nL5Ulf7Taw65n2RkMRWxaUb2Rf9yAA46vbooUXappXz7aZA1XRSltk5tCDDcUzpQxEjHxy
+	8WmoRk5E=
+X-Gm-Gg: AZFdTZcTuI1CBhR2ccd5XltdjVMglcxZubUeMMRzFR7Kg3UhHdfuZr+1/0tDNLoKB83
+	Wb2fURraJYHTKnqKxNgvcI5Kc3AS8oZxp+uH0jbAXYX8JEvwUaU5gMjVdxU68Z60yr4e0IkWLKf
+	nqTsdHO+5+aB7YWjY6AdhP+J3GswOcwezkuLhwPyL7L2Bmf61qq4ApzJjKc1RZWgfnb0l9HOfUM
+	tj9insi7V2r/jECViG1g8Rp6Fl1o99bl9cOf56jVX5swLWmnpjCD4JDGoPHT7RWKCWkXaaNX/+t
+	Iu1SC/C2SLBrJPHbdfJ1ZJdDl4HIuTl4076IejgXyX71Jso749FAehsIVpcmT2NgZKgZacC11go
+	b+XICpDedGdXR7mS/T4XLFhNgZ+heKEshe8f+Wcc4WfmTL25mnPu81V+3ZBhH38U6NOIhop53T7
+	UR1x5dtTx3yNv+liMzON20IazxIq8+1BLerVuWDF/O7VXvOA6+TedfmQGCwbvUMgodEEZiCV4hj
+	0sgXPs6oX1/rfx8YcG63bI2EwPh38C64asWf35Rlh4ZZAWaI181t26Gk8EWitNxWHjF5zcm/wNl
+	EYCR8ilVbbChBZ7dz9zJ6i6t6HSe5eboBV9hnC/6grMMlaSIQ+oQoldqt99Av3cY/U7Ussv5lde
+	3/HlQgj8OcjE7/hyPxS90UA==
+X-Received: by 2002:a17:907:db0f:b0:c48:a838:c17e with SMTP id a640c23a62f3a-c5576fab242mr77125266b.14.1796705198651;
+        Mon, 07 Dec 2026 20:46:38 -0800 (PST)
+Received: from localhost (114-140-72-247.adsl.fetnet.net. [114.140.72.247])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12eb05d3sm6971567b3a.38.2026.12.07.20.46.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 20:46:37 -0800 (PST)
+From: Shung-Hsi Yu <shung-hsi.yu@suse.com>
+To: stable@vger.kernel.org
+Cc: Shung-Hsi Yu <shung-hsi.yu@suse.com>
+Subject: [PATCH stable 6.1 v2] Revert "selftests/bpf: Update tests for new ct zone opts for nf_conntrack kfuncs"
+Date: Tue,  8 Dec 2026 12:46:26 +0800
+Message-ID: <20261208044628.55877-1-shung-hsi.yu@suse.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208042823.49025-1-shung-hsi.yu@suse.com>
+References: <20261208042823.49025-1-shung-hsi.yu@suse.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,542 +97,227 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796705191; l=17169;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=BGCb1g5565Zj4zfPho85h5M+1ZIl4dBHWJoYvXGu5Ac=;
- b=B/IG7ZTOWcEyMdZmDqt0T78oWsRxl2lN/qU4XaXuTdyLw6QB5WU3A9gJIDOIZe67tCtBRZ8fE
- 9GnDdHiu1l5BAvuvCEd1zLdCn/DJPOnTVjCeZdq/DdACdCyAPFIuDFl
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+Since 6.1.192, bpf_nf/xdp-ct and bpf_nf/tc-bpf-ct fail because
+test_bpf_nf.bpf.o can no longer be loaded:
 
-drivers/usb/gadget/function/f_uac1_legacy.c has several lifecycle,
-locking, and request-leak bugs around playback_work, out_ep, and
-copy_buf:
+  failed to resolve CO-RE relocation <byte_off> [138] struct bpf_ct_opts___new.ct_zone_id (0:4 @ offset 10)
+  libbpf: prog 'nf_xdp_ct_test': failed to load: -22
 
-1. f_audio_free() calls gaudio_cleanup(&audio->card) and kfree(audio)
-   without cancelling or disabling audio->playback_work, and
-   f_audio_unbind() never disables audio->out_ep or cancels
-   playback_work either.  If playback_work is pending or running on
-   system_wq during unbind/free, f_audio_playback_work() accesses freed
-   audio->lock / audio->play_queue and the already-closed ALSA card in
-   u_audio_playback().  Remaining f_audio_buf entries in play_queue or
-   copy_buf are also leaked.
+Upstream commit a87f34e742d2 ("selftests/bpf: Update tests for new ct
+zone opts for nf_conntrack kfuncs") was backported to both branches as a
+Stable-dep-of 5e8c349bc8d7 ("selftests/bpf: Fix flaky bpf_nf test when
+random NAT port is 0"), but the kernel feature it exercises,
+ece4b2969041 ("net: netfilter: Make ct zone opts configurable for bpf ct
+helpers"), only exists since v6.10.
 
-2. f_audio_disable() is an empty stub and never calls
-   usb_ep_disable(audio->out_ep), leaving queued OUT requests active on
-   disconnect or configuration reset.  When requests complete with a
-   non-zero status (e.g. -ESHUTDOWN) or fail to queue, req->buf and req
-   are leaked.
+Reverts 6.1.y commit 2af4d8146c6702f579178094ba44e160790438d7 to fix the
+failure.
 
-3. In f_audio_set_alt() for alt == 0, copy_buf is added to
-   audio->play_queue without holding audio->lock, without disabling
-   out_ep, and without clearing audio->copy_buf = NULL.  A second
-   set_alt(alt=0) re-queues the same copy_buf onto play_queue (causing
-   list corruption and double-free once f_audio_playback_work() frees
-   it).  Likewise, f_audio_out_ep_complete() reads, copies into, and
-   updates audio->copy_buf outside audio->lock, racing with concurrent
-   usb_ep_disable() / f_audio_set_alt() / f_audio_unbind() on another
-   CPU.
-
-4. f_audio_out_ep_complete() runs in USB completion context (with IRQs
-   potentially disabled) but uses spin_lock_irq()/spin_unlock_irq()
-   instead of spin_lock_irqsave()/spin_unlock_irqrestore(), and leaves
-   audio->copy_buf pointing to the queued buffer if
-   f_audio_buffer_alloc() subsequently fails.
-
-Fix these issues by:
-- Introducing a refcounted struct f_audio_req wrapper, a dedicated
-  f_audio_out_complete() callback for OUT requests, and an
-  out_reqs_live counter + out_ep_wq wait queue.  Holding a temporary
-  reference across usb_ep_queue() lets a racing submission safely call
-  usb_ep_dequeue() if f_audio_disable_out_ep() cleared out_ep_enabled
-  concurrently, and waiting for out_reqs_live == 0 in f_audio_unbind()
-  and f_audio_free() guarantees all OUT requests and completion
-  callbacks have finished before playback_work is stopped and audio is
-  freed.
-- Setting out_ep_enabled = true only after usb_ep_enable(out_ep)
-  succeeds in f_audio_set_alt(alt == 1).
-- Protecting all audio->copy_buf accesses and play_queue insertions
-  with spin_lock_irqsave(&audio->lock, flags) while moving
-  f_audio_buffer_alloc() and schedule_work(&audio->playback_work)
-  outside audio->lock, and re-queuing req on transient
-  f_audio_buffer_alloc() failure so a single allocation failure does
-  not drain the OUT request pool.
-- Disabling out_ep in f_audio_disable(), f_audio_unbind(),
-  f_audio_free(), and f_audio_set_alt(), cancelling/disabling
-  audio->playback_work, and draining remaining play_queue/copy_buf
-  buffers before gaudio_cleanup() and kfree(audio).
-
-Tested in QEMU KVM (v7.4-rc4, KASAN + LOCKDEP + DEBUG_OBJECTS_WORK)
-using usbip-vudc + vhci_hcd + snd-dummy + g_audio:
-- Unpatched v7.4-rc4 immediately triggers a KASAN slab-use-after-free
-  on repeated alt=1/alt=0/alt=0 without any kernel modifications:
-
-    BUG: KASAN: slab-use-after-free in f_audio_set_alt+0x7eb/0x800
-    Write of size 8 at addr ffff888007989f50 by task swapper/0/0
-    Call Trace:
-     f_audio_set_alt+0x7eb/0x800
-     composite_setup+0x1077/0x8680
-    Allocated by task 0:
-     f_audio_buffer_alloc+0x3e/0xc0
-     f_audio_set_alt+0x3c2/0x800
-    Freed by task 41:
-     kfree+0x308/0x530
-     process_one_work+0x8cf/0x19c0
-
-- With this patch, 32 cycles across four suites (repeated
-  alt=1/alt=0/alt=0, alt=0 + immediate unload, disconnect/unload while
-  out_ep active, and live ISO OUT streaming + buffer rollover +
-  disconnect/unload) all pass with 0 KASAN, 0 ODEBUG, and 0 Lockdep
-  warnings.
-
-Fixes: c6994e6f067c ("USB: gadget: add USB Audio Gadget driver")
-Fixes: 8778eb0927dd ("usb: gadget: function: fix missing spinlock in f_uac1_legacy")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
+Signed-off-by: Shung-Hsi Yu <shung-hsi.yu@suse.com>
 ---
-Changes in v3:
-- Track OUT requests via refcounted struct f_audio_req, dedicated
-  f_audio_out_complete(), and out_reqs_live / out_ep_wq; hold a ref
-  across usb_ep_queue() and call usb_ep_dequeue() if out_ep_enabled
-  became false concurrently, then wait for out_reqs_live == 0 in
-  f_audio_unbind() and f_audio_free() so no request can be stranded
-  past audio free.
-- Set out_ep_enabled = true only after usb_ep_enable(out_ep) succeeds
-  in f_audio_set_alt(alt == 1).
-- Move f_audio_buffer_alloc() and schedule_work(&audio->playback_work)
-  outside audio->lock, and re-queue req on transient
-  f_audio_buffer_alloc() failure instead of draining the request pool.
+Missing the sign-off in the last email
+---
+ tools/testing/selftests/bpf/config            |   1 -
+ .../testing/selftests/bpf/prog_tests/bpf_nf.c |   7 --
+ .../testing/selftests/bpf/progs/test_bpf_nf.c | 108 ------------------
+ 3 files changed, 116 deletions(-)
 
-Changes in v2:
-- Protect audio->copy_buf under audio->lock, free OUT requests on
-  non-requeued error paths, and use disable_work_sync() in
-  f_audio_free().
-
- drivers/usb/gadget/function/f_uac1_legacy.c | 301 ++++++++++++++++----
- 1 file changed, 251 insertions(+), 50 deletions(-)
-
-diff --git a/drivers/usb/gadget/function/f_uac1_legacy.c b/drivers/usb/gadget/function/f_uac1_legacy.c
-index 7c8d60c7e87d..f4be7c860494 100644
---- a/drivers/usb/gadget/function/f_uac1_legacy.c
-+++ b/drivers/usb/gadget/function/f_uac1_legacy.c
-@@ -11,6 +11,8 @@
- #include <linux/module.h>
- #include <linux/device.h>
- #include <linux/atomic.h>
-+#include <linux/refcount.h>
-+#include <linux/wait.h>
+diff --git a/tools/testing/selftests/bpf/config b/tools/testing/selftests/bpf/config
+index 93cd02c417fc..59cec4244b3a 100644
+--- a/tools/testing/selftests/bpf/config
++++ b/tools/testing/selftests/bpf/config
+@@ -62,7 +62,6 @@ CONFIG_NETFILTER_XT_MATCH_STATE=y
+ CONFIG_NETFILTER_XT_TARGET_CT=y
+ CONFIG_NF_CONNTRACK=y
+ CONFIG_NF_CONNTRACK_MARK=y
+-CONFIG_NF_CONNTRACK_ZONES=y
+ CONFIG_NF_DEFRAG_IPV4=y
+ CONFIG_NF_DEFRAG_IPV6=y
+ CONFIG_NF_NAT=y
+diff --git a/tools/testing/selftests/bpf/prog_tests/bpf_nf.c b/tools/testing/selftests/bpf/prog_tests/bpf_nf.c
+index fad98f01e2c0..f80660c00a1a 100644
+--- a/tools/testing/selftests/bpf/prog_tests/bpf_nf.c
++++ b/tools/testing/selftests/bpf/prog_tests/bpf_nf.c
+@@ -110,7 +110,6 @@ static void test_bpf_nf_ct(int mode)
  
- #include "u_uac1_legacy.h"
- 
-@@ -271,6 +273,15 @@ static void f_audio_buffer_free(struct f_audio_buf *audio_buf)
- }
- /*-------------------------------------------------------------------------*/
- 
-+struct f_audio;
-+
-+struct f_audio_req {
-+	struct f_audio *audio;
-+	struct usb_ep *ep;
-+	struct usb_request *req;
-+	refcount_t ref;
-+};
-+
- struct f_audio {
- 	struct gaudio			card;
- 
-@@ -281,6 +292,10 @@ struct f_audio {
- 	struct usb_ep			*out_ep;
- 
- 	spinlock_t			lock;
-+	bool				out_ep_enabled;
-+	unsigned int			out_ep_gen;
-+	atomic_t			out_reqs_live;
-+	wait_queue_head_t		out_ep_wq;
- 	struct f_audio_buf *copy_buf;
- 	struct work_struct playback_work;
- 	struct list_head play_queue;
-@@ -318,12 +333,67 @@ static void f_audio_playback_work(struct work_struct *data)
- 	f_audio_buffer_free(play_buf);
- }
- 
--static int f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request *req)
-+static void f_audio_req_put(struct f_audio_req *areq)
- {
--	struct f_audio *audio = req->context;
-+	struct f_audio *audio;
-+
-+	if (!refcount_dec_and_test(&areq->ref))
-+		return;
-+
-+	audio = areq->audio;
-+	kfree(areq->req->buf);
-+	usb_ep_free_request(areq->ep, areq->req);
-+	kfree(areq);
-+	if (atomic_dec_and_test(&audio->out_reqs_live))
-+		wake_up(&audio->out_ep_wq);
-+}
-+
-+static void f_audio_disable_out_ep(struct f_audio *audio)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&audio->lock, flags);
-+	audio->out_ep_enabled = false;
-+	audio->out_ep_gen++;
-+	spin_unlock_irqrestore(&audio->lock, flags);
-+
-+	if (audio->out_ep)
-+		usb_ep_disable(audio->out_ep);
-+	audio->as_alt = 0;
-+}
-+
-+static void f_audio_free_playback_buffers(struct f_audio *audio)
-+{
-+	struct f_audio_buf *play_buf, *tmp;
-+	struct f_audio_buf *copy_buf;
-+	unsigned long flags;
-+	LIST_HEAD(to_free);
-+
-+	spin_lock_irqsave(&audio->lock, flags);
-+	list_splice_init(&audio->play_queue, &to_free);
-+	copy_buf = audio->copy_buf;
-+	audio->copy_buf = NULL;
-+	spin_unlock_irqrestore(&audio->lock, flags);
-+
-+	list_for_each_entry_safe(play_buf, tmp, &to_free, list) {
-+		list_del(&play_buf->list);
-+		f_audio_buffer_free(play_buf);
-+	}
-+	if (copy_buf)
-+		f_audio_buffer_free(copy_buf);
-+}
-+
-+static void f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request *req)
-+{
-+	struct f_audio_req *areq = req->context;
-+	struct f_audio *audio = areq->audio;
- 	struct usb_composite_dev *cdev = audio->card.func.config->cdev;
--	struct f_audio_buf *copy_buf = audio->copy_buf;
-+	struct f_audio_buf *copy_buf, *new_buf = NULL;
- 	struct f_uac1_legacy_opts *opts;
-+	unsigned long flags;
-+	bool sched_work = false;
-+	bool enabled;
-+	unsigned int gen;
- 	int audio_buf_size;
- 	int err;
- 
-@@ -331,42 +401,104 @@ static int f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request *req)
- 			    func_inst);
- 	audio_buf_size = opts->audio_buf_size;
- 
--	if (!copy_buf)
--		return -EINVAL;
+ 	ASSERT_EQ(skel->bss->test_einval_bpf_tuple, -EINVAL, "Test EINVAL for NULL bpf_tuple");
+ 	ASSERT_EQ(skel->bss->test_einval_reserved, -EINVAL, "Test EINVAL for reserved not set to 0");
+-	ASSERT_EQ(skel->bss->test_einval_reserved_new, -EINVAL, "Test EINVAL for reserved in new struct not set to 0");
+ 	ASSERT_EQ(skel->bss->test_einval_netns_id, -EINVAL, "Test EINVAL for netns_id < -1");
+ 	ASSERT_EQ(skel->bss->test_einval_len_opts, -EINVAL, "Test EINVAL for len__opts != NF_BPF_CT_OPTS_SZ");
+ 	ASSERT_EQ(skel->bss->test_eproto_l4proto, -EPROTO, "Test EPROTO for l4proto != TCP or UDP");
+@@ -129,12 +128,6 @@ static void test_bpf_nf_ct(int mode)
+ 	ASSERT_EQ(skel->bss->test_exist_lookup_mark, 43, "Test existing connection lookup ctmark");
+ 	ASSERT_EQ(skel->data->test_snat_addr, 0, "Test for source natting");
+ 	ASSERT_EQ(skel->data->test_dnat_addr, 0, "Test for destination natting");
+-	ASSERT_EQ(skel->data->test_ct_zone_id_alloc_entry, 0, "Test for alloc new entry in specified ct zone");
+-	ASSERT_EQ(skel->data->test_ct_zone_id_insert_entry, 0, "Test for insert new entry in specified ct zone");
+-	ASSERT_EQ(skel->data->test_ct_zone_id_succ_lookup, 0, "Test for successful lookup in specified ct_zone");
+-	ASSERT_EQ(skel->bss->test_ct_zone_dir_enoent_lookup, -ENOENT, "Test ENOENT for lookup with wrong ct zone dir");
+-	ASSERT_EQ(skel->bss->test_ct_zone_id_enoent_lookup, -ENOENT, "Test ENOENT for lookup in wrong ct zone");
 -
--	/* Copy buffer is full, add it to the play_queue */
--	if (audio_buf_size - copy_buf->actual < req->actual) {
--		spin_lock_irq(&audio->lock);
--		list_add_tail(&copy_buf->list, &audio->play_queue);
--		spin_unlock_irq(&audio->lock);
--		schedule_work(&audio->playback_work);
--		copy_buf = f_audio_buffer_alloc(audio_buf_size);
--		if (IS_ERR(copy_buf))
--			return -ENOMEM;
-+	spin_lock_irqsave(&audio->lock, flags);
-+	if (!audio->out_ep_enabled) {
-+		spin_unlock_irqrestore(&audio->lock, flags);
-+		goto drop_req;
+ end:
+ 	if (client_fd != -1)
+ 		close(client_fd);
+diff --git a/tools/testing/selftests/bpf/progs/test_bpf_nf.c b/tools/testing/selftests/bpf/progs/test_bpf_nf.c
+index 2dc3ee964ee8..917234b35c68 100644
+--- a/tools/testing/selftests/bpf/progs/test_bpf_nf.c
++++ b/tools/testing/selftests/bpf/progs/test_bpf_nf.c
+@@ -9,14 +9,10 @@
+ #define EINVAL 22
+ #define ENOENT 2
+ 
+-#define NF_CT_ZONE_DIR_ORIG (1 << IP_CT_DIR_ORIGINAL)
+-#define NF_CT_ZONE_DIR_REPL (1 << IP_CT_DIR_REPLY)
+-
+ extern unsigned long CONFIG_HZ __kconfig;
+ 
+ int test_einval_bpf_tuple = 0;
+ int test_einval_reserved = 0;
+-int test_einval_reserved_new = 0;
+ int test_einval_netns_id = 0;
+ int test_einval_len_opts = 0;
+ int test_eproto_l4proto = 0;
+@@ -26,11 +22,6 @@ int test_eafnosupport = 0;
+ int test_alloc_entry = -EINVAL;
+ int test_insert_entry = -EAFNOSUPPORT;
+ int test_succ_lookup = -ENOENT;
+-int test_ct_zone_id_alloc_entry = -EINVAL;
+-int test_ct_zone_id_insert_entry = -EAFNOSUPPORT;
+-int test_ct_zone_id_succ_lookup = -ENOENT;
+-int test_ct_zone_dir_enoent_lookup = 0;
+-int test_ct_zone_id_enoent_lookup = 0;
+ u32 test_delta_timeout = 0;
+ u32 test_status = 0;
+ u32 test_insert_lookup_mark = 0;
+@@ -54,17 +45,6 @@ struct bpf_ct_opts___local {
+ 	s32 netns_id;
+ 	s32 error;
+ 	u8 l4proto;
+-	u8 dir;
+-	u8 reserved[2];
+-};
+-
+-struct bpf_ct_opts___new {
+-	s32 netns_id;
+-	s32 error;
+-	u8 l4proto;
+-	u8 dir;
+-	u16 ct_zone_id;
+-	u8 ct_zone_dir;
+ 	u8 reserved[3];
+ } __attribute__((preserve_access_index));
+ 
+@@ -241,97 +221,10 @@ nf_ct_test(struct nf_conn *(*lookup_fn)(void *, struct bpf_sock_tuple *, u32,
  	}
-+	gen = audio->out_ep_gen;
-+
-+	copy_buf = audio->copy_buf;
-+	/* Copy buffer is missing or full: flush and allocate outside lock */
-+	if (!copy_buf || audio_buf_size - copy_buf->actual < req->actual) {
-+		if (copy_buf) {
-+			list_add_tail(&copy_buf->list, &audio->play_queue);
-+			audio->copy_buf = NULL;
-+			sched_work = true;
-+		}
-+		spin_unlock_irqrestore(&audio->lock, flags);
- 
--	memcpy(copy_buf->buf + copy_buf->actual, req->buf, req->actual);
--	copy_buf->actual += req->actual;
--	audio->copy_buf = copy_buf;
-+		if (sched_work)
-+			schedule_work(&audio->playback_work);
- 
-+		new_buf = f_audio_buffer_alloc(audio_buf_size);
-+		if (IS_ERR(new_buf)) {
-+			new_buf = NULL;
-+			goto requeue;
-+		}
-+
-+		spin_lock_irqsave(&audio->lock, flags);
-+		if (!audio->out_ep_enabled || audio->out_ep_gen != gen) {
-+			spin_unlock_irqrestore(&audio->lock, flags);
-+			f_audio_buffer_free(new_buf);
-+			goto drop_req;
-+		}
-+		if (!audio->copy_buf) {
-+			audio->copy_buf = new_buf;
-+			new_buf = NULL;
-+		}
-+		copy_buf = audio->copy_buf;
-+	}
-+
-+	if (req->actual <= audio_buf_size - copy_buf->actual) {
-+		memcpy(copy_buf->buf + copy_buf->actual, req->buf, req->actual);
-+		copy_buf->actual += req->actual;
-+	}
-+	spin_unlock_irqrestore(&audio->lock, flags);
-+
-+	if (new_buf)
-+		f_audio_buffer_free(new_buf);
-+
-+requeue:
-+	spin_lock_irqsave(&audio->lock, flags);
-+	enabled = audio->out_ep_enabled && audio->out_ep_gen == gen;
-+	spin_unlock_irqrestore(&audio->lock, flags);
-+	if (!enabled)
-+		goto drop_req;
-+
-+	/*
-+	 * Keep an extra reference across usb_ep_queue() so that if
-+	 * f_audio_disable_out_ep() races with submission we can safely
-+	 * dequeue the request without req being freed underneath us.
-+	 */
-+	refcount_inc(&areq->ref);
- 	err = usb_ep_queue(ep, req, GFP_ATOMIC);
--	if (err)
-+	if (err) {
- 		ERROR(cdev, "%s queue req: %d\n", ep->name, err);
-+		f_audio_req_put(areq);
-+		goto drop_req;
-+	}
- 
--	return 0;
-+	spin_lock_irqsave(&audio->lock, flags);
-+	enabled = audio->out_ep_enabled && audio->out_ep_gen == gen;
-+	spin_unlock_irqrestore(&audio->lock, flags);
-+	if (!enabled)
-+		usb_ep_dequeue(ep, req);
-+
-+	f_audio_req_put(areq);
-+	return;
-+
-+drop_req:
-+	f_audio_req_put(areq);
-+}
-+
-+static void f_audio_out_complete(struct usb_ep *ep, struct usb_request *req)
-+{
-+	struct f_audio_req *areq = req->context;
- 
-+	if (req->status == 0)
-+		f_audio_out_ep_complete(ep, req);
-+	else
-+		f_audio_req_put(areq);
  }
  
- static void f_audio_complete(struct usb_ep *ep, struct usb_request *req)
- {
- 	struct f_audio *audio = req->context;
--	struct usb_ep *out_ep = audio->out_ep;
- 
- 	switch (req->status) {
- 	case 0:
--		if (ep == out_ep) {
--			f_audio_out_ep_complete(ep, req);
--		} else if (audio->set_con) {
-+		if (audio->set_con) {
- 			struct usb_audio_control *con = audio->set_con;
- 			u8 type = con->type;
- 			u32 data;
-@@ -630,50 +762,106 @@ static int f_audio_set_alt(struct usb_function *f, unsigned intf, unsigned alt)
- 		return 0;
- 	} else if (intf == audio->as_intf) {
- 		if (alt == 1) {
-+			struct f_audio_buf *new_buf;
-+			unsigned long flags;
-+			unsigned int gen;
-+
-+			f_audio_disable_out_ep(audio);
- 			err = config_ep_by_speed(cdev->gadget, f, out_ep);
- 			if (err)
- 				return err;
- 
--			usb_ep_enable(out_ep);
--			audio->copy_buf = f_audio_buffer_alloc(audio_buf_size);
--			if (IS_ERR(audio->copy_buf))
-+			new_buf = f_audio_buffer_alloc(audio_buf_size);
-+			if (IS_ERR(new_buf))
- 				return -ENOMEM;
- 
-+			spin_lock_irqsave(&audio->lock, flags);
-+			if (!audio->copy_buf) {
-+				audio->copy_buf = new_buf;
-+				new_buf = NULL;
-+			}
-+			spin_unlock_irqrestore(&audio->lock, flags);
-+			if (new_buf)
-+				f_audio_buffer_free(new_buf);
-+
-+			err = usb_ep_enable(out_ep);
-+			if (err)
-+				return err;
-+
-+			spin_lock_irqsave(&audio->lock, flags);
-+			audio->out_ep_gen++;
-+			audio->out_ep_enabled = true;
-+			gen = audio->out_ep_gen;
-+			audio->as_alt = 1;
-+			spin_unlock_irqrestore(&audio->lock, flags);
-+
- 			/*
- 			 * allocate a bunch of read buffers
- 			 * and queue them all at once.
- 			 */
- 			for (i = 0; i < req_count && err == 0; i++) {
-+				struct f_audio_req *areq;
-+				bool enabled;
-+
-+				areq = kzalloc_obj(*areq, GFP_ATOMIC);
-+				if (!areq) {
-+					err = -ENOMEM;
-+					break;
-+				}
- 				req = usb_ep_alloc_request(out_ep, GFP_ATOMIC);
--				if (req) {
--					req->buf = kzalloc(req_buf_size,
--							GFP_ATOMIC);
--					if (req->buf) {
--						req->length = req_buf_size;
--						req->context = audio;
--						req->complete =
--							f_audio_complete;
--						err = usb_ep_queue(out_ep,
--							req, GFP_ATOMIC);
--						if (err)
--							ERROR(cdev,
--							"%s queue req: %d\n",
--							out_ep->name, err);
--					} else
--						err = -ENOMEM;
--				} else
-+				if (!req) {
-+					kfree(areq);
- 					err = -ENOMEM;
-+					break;
-+				}
-+				req->buf = kzalloc(req_buf_size, GFP_ATOMIC);
-+				if (!req->buf) {
-+					usb_ep_free_request(out_ep, req);
-+					kfree(areq);
-+					err = -ENOMEM;
-+					break;
-+				}
-+				areq->audio = audio;
-+				areq->ep = out_ep;
-+				areq->req = req;
-+				refcount_set(&areq->ref, 2);
-+				atomic_inc(&audio->out_reqs_live);
-+
-+				req->length = req_buf_size;
-+				req->context = areq;
-+				req->complete = f_audio_out_complete;
-+				err = usb_ep_queue(out_ep, req, GFP_ATOMIC);
-+				if (err) {
-+					ERROR(cdev, "%s queue req: %d\n",
-+					      out_ep->name, err);
-+					f_audio_req_put(areq);
-+					f_audio_req_put(areq);
-+					break;
-+				}
-+				spin_lock_irqsave(&audio->lock, flags);
-+				enabled = audio->out_ep_enabled &&
-+					  audio->out_ep_gen == gen;
-+				spin_unlock_irqrestore(&audio->lock, flags);
-+				if (!enabled)
-+					usb_ep_dequeue(out_ep, req);
-+				f_audio_req_put(areq);
- 			}
- 
- 		} else {
--			struct f_audio_buf *copy_buf = audio->copy_buf;
--			if (copy_buf) {
-+			struct f_audio_buf *copy_buf;
-+			unsigned long flags;
-+
-+			f_audio_disable_out_ep(audio);
-+			spin_lock_irqsave(&audio->lock, flags);
-+			copy_buf = audio->copy_buf;
-+			audio->copy_buf = NULL;
-+			if (copy_buf)
- 				list_add_tail(&copy_buf->list,
--						&audio->play_queue);
-+					      &audio->play_queue);
-+			spin_unlock_irqrestore(&audio->lock, flags);
-+			if (copy_buf)
- 				schedule_work(&audio->playback_work);
+-static __always_inline void
+-nf_ct_opts_new_test(struct nf_conn *(*lookup_fn)(void *, struct bpf_sock_tuple *, u32,
+-						 struct bpf_ct_opts___new *, u32),
+-		    struct nf_conn *(*alloc_fn)(void *, struct bpf_sock_tuple *, u32,
+-						struct bpf_ct_opts___new *, u32),
+-		    void *ctx)
+-{
+-	struct bpf_ct_opts___new opts_def = { .l4proto = IPPROTO_TCP, .netns_id = -1 };
+-	struct bpf_sock_tuple bpf_tuple;
+-	struct nf_conn *ct;
+-
+-	__builtin_memset(&bpf_tuple, 0, sizeof(bpf_tuple.ipv4));
+-
+-	opts_def.reserved[0] = 1;
+-	ct = lookup_fn(ctx, &bpf_tuple, sizeof(bpf_tuple.ipv4), &opts_def,
+-		       sizeof(opts_def));
+-	opts_def.reserved[0] = 0;
+-	if (ct)
+-		bpf_ct_release(ct);
+-	else
+-		test_einval_reserved_new = opts_def.error;
+-
+-	bpf_tuple.ipv4.saddr = bpf_get_prandom_u32(); /* src IP */
+-	bpf_tuple.ipv4.daddr = bpf_get_prandom_u32(); /* dst IP */
+-	bpf_tuple.ipv4.sport = bpf_get_prandom_u32(); /* src port */
+-	bpf_tuple.ipv4.dport = bpf_get_prandom_u32(); /* dst port */
+-
+-	/* use non-default ct zone */
+-	opts_def.ct_zone_id = 10;
+-	opts_def.ct_zone_dir = NF_CT_ZONE_DIR_ORIG;
+-	ct = alloc_fn(ctx, &bpf_tuple, sizeof(bpf_tuple.ipv4), &opts_def,
+-		      sizeof(opts_def));
+-	if (ct) {
+-		__u16 sport = bpf_get_prandom_u32() % 65535 + 1;
+-		__u16 dport = bpf_get_prandom_u32() % 65535 + 1;
+-		union nf_inet_addr saddr = {};
+-		union nf_inet_addr daddr = {};
+-		struct nf_conn *ct_ins;
+-
+-		bpf_ct_set_timeout(ct, 10000);
+-
+-		/* snat */
+-		saddr.ip = bpf_get_prandom_u32();
+-		bpf_ct_set_nat_info(ct, &saddr, sport, NF_NAT_MANIP_SRC___local);
+-		/* dnat */
+-		daddr.ip = bpf_get_prandom_u32();
+-		bpf_ct_set_nat_info(ct, &daddr, dport, NF_NAT_MANIP_DST___local);
+-
+-		ct_ins = bpf_ct_insert_entry(ct);
+-		if (ct_ins) {
+-			struct nf_conn *ct_lk;
+-
+-			/* entry should exist in same ct zone we inserted it */
+-			ct_lk = lookup_fn(ctx, &bpf_tuple, sizeof(bpf_tuple.ipv4),
+-					  &opts_def, sizeof(opts_def));
+-			if (ct_lk) {
+-				bpf_ct_release(ct_lk);
+-				test_ct_zone_id_succ_lookup = 0;
 -			}
- 		}
--		audio->as_alt = alt;
- 	}
- 
- 	return err;
-@@ -697,7 +885,9 @@ static int f_audio_get_alt(struct usb_function *f, unsigned intf)
- 
- static void f_audio_disable(struct usb_function *f)
+-
+-			/* entry should not exist with wrong direction */
+-			opts_def.ct_zone_dir = NF_CT_ZONE_DIR_REPL;
+-			ct_lk = lookup_fn(ctx, &bpf_tuple, sizeof(bpf_tuple.ipv4),
+-					  &opts_def, sizeof(opts_def));
+-			opts_def.ct_zone_dir = NF_CT_ZONE_DIR_ORIG;
+-			if (ct_lk)
+-				bpf_ct_release(ct_lk);
+-			else
+-				test_ct_zone_dir_enoent_lookup = opts_def.error;
+-
+-			/* entry should not exist in default ct zone */
+-			opts_def.ct_zone_id = 0;
+-			ct_lk = lookup_fn(ctx, &bpf_tuple, sizeof(bpf_tuple.ipv4),
+-					  &opts_def, sizeof(opts_def));
+-			if (ct_lk)
+-				bpf_ct_release(ct_lk);
+-			else
+-				test_ct_zone_id_enoent_lookup = opts_def.error;
+-
+-			bpf_ct_release(ct_ins);
+-			test_ct_zone_id_insert_entry = 0;
+-		}
+-		test_ct_zone_id_alloc_entry = 0;
+-	}
+-}
+-
+ SEC("xdp")
+ int nf_xdp_ct_test(struct xdp_md *ctx)
  {
--	return;
-+	struct f_audio *audio = func_to_audio(f);
-+
-+	f_audio_disable_out_ep(audio);
+ 	nf_ct_test((void *)bpf_xdp_ct_lookup, (void *)bpf_xdp_ct_alloc, ctx);
+-	nf_ct_opts_new_test((void *)bpf_xdp_ct_lookup, (void *)bpf_xdp_ct_alloc, ctx);
+ 	return 0;
  }
  
- /*-------------------------------------------------------------------------*/
-@@ -943,6 +1133,10 @@ static void f_audio_free(struct usb_function *f)
- 	struct f_audio *audio = func_to_audio(f);
- 	struct f_uac1_legacy_opts *opts;
- 
-+	f_audio_disable_out_ep(audio);
-+	wait_event(audio->out_ep_wq, atomic_read(&audio->out_reqs_live) == 0);
-+	disable_work_sync(&audio->playback_work);
-+	f_audio_free_playback_buffers(audio);
- 	gaudio_cleanup(&audio->card);
- 	opts = container_of(f->fi, struct f_uac1_legacy_opts, func_inst);
- 	kfree(audio);
-@@ -953,6 +1147,12 @@ static void f_audio_free(struct usb_function *f)
- 
- static void f_audio_unbind(struct usb_configuration *c, struct usb_function *f)
+@@ -339,7 +232,6 @@ SEC("tc")
+ int nf_skb_ct_test(struct __sk_buff *ctx)
  {
-+	struct f_audio *audio = func_to_audio(f);
-+
-+	f_audio_disable_out_ep(audio);
-+	wait_event(audio->out_ep_wq, atomic_read(&audio->out_reqs_live) == 0);
-+	cancel_work_sync(&audio->playback_work);
-+	f_audio_free_playback_buffers(audio);
- 	usb_free_all_descriptors(f);
+ 	nf_ct_test((void *)bpf_skb_ct_lookup, (void *)bpf_skb_ct_alloc, ctx);
+-	nf_ct_opts_new_test((void *)bpf_skb_ct_lookup, (void *)bpf_skb_ct_alloc, ctx);
+ 	return 0;
  }
  
-@@ -974,6 +1174,7 @@ static struct usb_function *f_audio_alloc(struct usb_function_instance *fi)
- 	mutex_unlock(&opts->lock);
- 	INIT_LIST_HEAD(&audio->play_queue);
- 	spin_lock_init(&audio->lock);
-+	init_waitqueue_head(&audio->out_ep_wq);
- 
- 	audio->card.func.bind = f_audio_bind;
- 	audio->card.func.unbind = f_audio_unbind;
+
+base-commit: 4560fa720c48d7341a248bbd0d722db71ba6b421
 -- 
-2.43.0
-
-
+2.56.1
 
