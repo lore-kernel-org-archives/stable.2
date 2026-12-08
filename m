@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757087;
-	b=eFFBgyZf8eSmotXMGp91ce9DOfAMZUK6L03Q56kqdny/EFqOZ6VziOh7IItXSiAqt9CE
-	 GZ8X+vqdlk4jIvFyD1HplRy/e5xaw76KXDbPv1nUMy6LNFsEcOuR1SNpZpcUFu3XIXYgY
-	 NfapVFbLjRL5e4ASPj+J7a0aVC0GnJOL66Y0nuPt6ROMOkk4a37ItRBolUbuRX53s5MIl
-	 IWtjcmkwWMOAPsnrBklkwsCUBSrdozGqpETVX7iwuByKiiNPscYcSU7mlHM7LdjqBaVla
-	 ZrUIS45v4txHyeZQKmMbtM3cwDdvqmm45BSNIhF3GqLy26Rzy0bzioEGdAUfpXrddoQ==
+	t=1796757268;
+	b=uh8dns9i7kEBcLyZEdZXEzCH2i6/aJBz6vZNKlPE46ZBLuwKaXCcSwR8kTVH1kQRnkql
+	 7dBzyQaJRkG5aicbvJ9TxDyInVnC+Lc8H7Mv9rk+DlTDmrLd099t0k6oKDIRhr8QDVlQf
+	 Chaa/prpHYbtFWVws4pivmxuRHH43udtHSGKYX5mNRPkNylnCM3YTbgfgBu9wDLTVthzM
+	 vgGd9FoGv0ceVJZ7qwX0OKcQxmfQbIHTp6+zllWS6KgLCxHfaFgV+WptnlcUzaXoQ7AEi
+	 Xc+Uby4pKPAdb2ueDyCUshSBfc58HOwv6wLfR2j3+Vb9ymb6TxkxO2xd21CoDvYA7Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757087;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757268;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+FcAZ9Q4iqJl1dMHlLctrT0Qc0v6U7ONg035KRX0//w=;
-	b=khjursrJ2f5xu86U645oDfyTJ8yjD+tWPIrm70XRFt+hIwBLynW4ejTAwu6i8eN7PcaX
-	 hblVDe0hpZFcd3Wq054XQFRXb+AXpY6OhfCgoWIaXbC6txaXcMpGxYJAIpxq6QitkeA3p
-	 4icOHzW7yEmRNJs0GeRpsN3v3nNw0qwMBvo/Jb3hOQVUmYgBHZahgEvit4itXGnlO7bwf
-	 IaIBJfzwoF4q43TFDpqGny/9ZrAumedFfYekLDqplTRPHe+ypt5kYPBUNj0HqtbrTAyif
-	 8pnlfKkKL11z1kk7b+5ktEj64ZIe7Oj6cXBK+D4UYBpBpulMXMF9DYqfeKcHrVvpr3w==
+	bh=Z/jfm7XlXe1rir7fF5QiSD2q8MLZXM9aebDbq7CkMAU=;
+	b=dpEIGuvdRTHRyUw7bFIRSCuGtkbx0TBzx4QZss7YTQWTi63eXtCi5bnIr/uX8l8//rwS
+	 6sdZgU4r1xaIHsGp5eEsak3MP51fW/DaH8Sp/dZYz/UH2EpQdlskUVAL8m/y7zYPeMYiY
+	 pEBNjlZB1nnENLtWObSfjFXfQdZHlYL3dJQhYxn0QM2Zb6FcezAgJHD45yImesMWURh0a
+	 1Z/ejTY9M+Ig8Kz5csjnlOvN7l5BPwOTNievHU80eX6xYEBKITuG3eEKh+VyrVIHoCEfN
+	 9V0E7Zm56rkBEuJRkOrX7yu15uJCqWyxwNVnsZFA54/fSmGITV/vEk3zcHiwa/9m7Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DB7efeus;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZwmqJOD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E76606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 19:11:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 414B4606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 19:14:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DB7efeus
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0351F0092B;
-	Tue,  8 Dec 2026 19:11:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZwmqJOD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EB6E1F0092B;
+	Tue,  8 Dec 2026 19:14:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757086;
-	bh=+FcAZ9Q4iqJl1dMHlLctrT0Qc0v6U7ONg035KRX0//w=;
+	s=k20260515; t=1796757267;
+	bh=Z/jfm7XlXe1rir7fF5QiSD2q8MLZXM9aebDbq7CkMAU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DB7efeusc/DQ7+r08GTNyqwCp4DjS/eB4zpn1MSsAWpxcwjT3GJVUSCCcwNXa6RbS
-	 jJL8FZp0zB+5PmFy1q+KiYwHS77E4Ruz+wxwtYFmWcoC6Etzklneo0yqXmMW5pSAdc
-	 uzjUfRBHskFRDnacH6NoIUekNVnYULQ3aDenC43jHkx075Q1FAy8DrcWRqvxNaYGXu
-	 cJr1yZ/+nVoIZBQCX3zaS/y2oV6cEnwnqRvwm7KsdMSFhzlGN9H0sqSE6DQQH+GK+Z
-	 LmtPPjJGcc1/6T/VUIZM7PWTIj96/CJhFvbDfDMISFjxqKgrzlmJcpXx9Bb5TpXQmD
-	 7Z0RhH9jNcNgA==
+	b=nZwmqJODhyMCgqom/bJyE7k/qD6qw8mP2MLIfO8Wj07gUW9KpjwemIULBvJzf8B6S
+	 yrN+2B2GZ7Yq+fzpU6B2z/6Xh25iHdY6lXyShQUqh+6eaRVCBnPqgcG727akloQ0k/
+	 7gDBCr5W7cDLHQrFmGAHD4vA5VXi4BQXMw7NCax0/CcsYTFkHt+8SO1qT07oJwSREJ
+	 wMTVrhVSNDA+BEQVswhdiEoOcWtA5t/QOG2s5Sx1mstJWhHFnyG9C/yq8xGCy14uli
+	 1ARmjAttuLj7l55DtQq+svY8NTfzQJEr+2kl4rBf0cfj9phFvfX+DJ2dcA6qtiYeiP
+	 NzGme1W47kB+Q==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Vineet Gupta <vineet.gupta@linux.dev>,
-	Borislav Petkov <bp@alien8.de>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Nathan Chancellor <nathan@kernel.org>,
+Cc: Christian Brauner <brauner@kernel.org>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	Jeff Layton <jlayton@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] kbuild: move gcc's -Wconstant-logical-operand to W=2
-Date: Tue,  8 Dec 2026 14:11:24 -0500
-Message-ID: <20261208191104.3504770-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] fs: reintroduce SB_I_MULTIROOT
+Date: Tue,  8 Dec 2026 14:14:25 -0500
+Message-ID: <20261208191358.3416769-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120834-proxy-squeak-2c60@gregkh>
-References: <2026120834-proxy-squeak-2c60@gregkh>
+In-Reply-To: <2026120837-argue-mom-aa62@gregkh>
+References: <2026120837-argue-mom-aa62@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,56 +62,137 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Vineet Gupta <vineet.gupta@linux.dev>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit 4d8996081dd19c177c44a83e74715ddf220e3452 ]
+[ Upstream commit a9f0be2c5cb901d6a3df1aa59f8fa21bd327c1c5 ]
 
-GCC 17 adds -Wconstant-logical-operand to -Wall. It warns when an operand
-of && or || folds to a constant other than 0 or 1. Unlike clang's version,
-it also checks constant left operands and operators that come from a
-macro expansion. With CONFIG_WERROR=y, an x86 defconfig build fails in
-prepare0:
+On NFSv2 and NFSv3 ".." can walk out of a mount and out of a chroot as
+well (again).
 
-  arch/x86/include/asm/cpufeature.h:72:36: error: use of logical '&&' with constant operand '4194304' [-Werror=constant-logical-operand]
+path_connected() makes ".." fail with ENOENT when the parent isn't
+reachable from the root of the mount anymore. It was added in
+commit 397d425dc26d ("vfs: Test for and handle paths that are
+unreachable from their mnt_root") for directories that get renamed out
+from under a bind mount. To avoid calling is_subdir() for every ".." it
+takes a shortcut. If the root of the mount is the root of the superblock
+every dentry is assumed to be reachable and the check is skipped.
 
-The warning is meant to catch && written for &. Kernel history has no
-such catch. Of the 13 earlier kernel fixes for clang's version, only
-commit dd7fe5d9fd6a ("rtc: max31335: Fix comparison in
-max31335_volatile_reg()") fixed a bug that the warning found. Commit
-394b52462020 ("drm/i915/gem: fix bitwise and logical AND mixup") fixed a
-& written for &&, which the warning cannot see. The other fixes rewrote
-correct code. In GCC's own tree, the warning found two sites since it
-was added, and both were false positives.
+That doesn't hold for nfs. By default the client shares a single
+superblock between mounts of the same server filesystem, i.e. mounts
+that report the same filesystem identifier and use the same mount
+options. Those mounts can be of disjoint subtrees, e.g. two
+subdirectories of one export. NFSv2 and NFSv3 provide no way to find
+the common root of these trees so s_root is simply the root of whatever
+subtree got mounted first. For that mount mnt_root == s_root and
+path_connected() never calls is_subdir().
 
-Disable the warning for GCC unless W=2 is given. Keep clang's version,
-which skips macros and constant left operands.
+This was fixed in commit 95dd77580ccd ("fs: Teach path_connected to
+handle nfs filesystems with multiple roots."). That added SB_I_MULTIROOT
+which nfs raised on every superblock it might share, and
+path_connected() stopped taking the shortcut for such superblocks.
 
-Suggested-by: Borislav Petkov <bp@alien8.de>
-Link: https://lore.kernel.org/all/20261104160722.1637541-1-vineet.gupta@linux.dev/
-Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
+When nfs was converted to the new mount api in commit f2aedb713c28
+("NFS: Add fs_context support.") nfs_fs_mount_common() was rewritten
+into nfs_get_tree_common() and the two lines raising SB_I_MULTIROOT got
+lost on the way. The changelog doesn't mention it. Nothing else raised
+the flag so from v5.6 onwards path_connected() took the shortcut for nfs
+again.
+
+Then commit 402dd2cf46b1 ("fs: remove the unused SB_I_MULTIROOT flag")
+noticed that the flag was dead, named the fs_context conversion as the
+commit that removed its last user, and removed the flag together with
+the check in path_connected().
+
+But the flag was only unused because the conversion had dropped it by
+accident. Et voila, we're back in 2018. Mount two disjoint
+subdirectories of the same export with vers=3 and without nosharecache:
+
+    mount -t nfs -o vers=3 srv:/export/a /mnt/a
+    mount -t nfs -o vers=3 srv:/export/b/sub /mnt/b
+
+Both mounts share a superblock and s_root is the root of /mnt/a. A
+process sits in /mnt/a/D1/D. Someone with write access to both trees
+renames D into b/sub, either on the server, through another client or
+through a mount of a common parent on the same client. For a rename on
+the server it's enough that anyone looks up /mnt/b/D afterwards.
+nfs_lookup() finds the cached directory inode and d_splice_alias()
+moves the existing dentry under the root of /mnt/b.
+
+Now ".." from the old working directory lands in /mnt/b which isn't
+reachable from /mnt/a at all. That works from inside a chroot to /mnt/a
+as well. And if the root of the export is mounted too and someone walks
+down to b/sub through it then the root of /mnt/b gets spliced in below
+it and ".." climbs all the way up to the root of the exported
+filesystem.
+
+This reproduces on v7.4-rc3 with a single ext4 filesystem exported by
+knfsd and both subdirectories mounted over loopback. With this patch
+applied ".." fails with ENOENT instead.
+
+Only mounts whose root is s_root are affected, i.e. the subtree that got
+mounted first and bind mounts of its root. Mounts with nosharecache get
+their own superblock.
+
+Reintroduce SB_I_MULTIROOT and raise it again in nfs_get_tree_common()
+where nfs_fs_mount_common() used to raise it. Like before nfs raises it
+on every superblock it may share, independent of the protocol version.
+That means ".." on such superblocks always goes through is_subdir()
+again.
+
+Fixes: f2aedb713c28 ("NFS: Add fs_context support.")
 Cc: stable@vger.kernel.org
-Acked-by: Nick Desaulniers <ndesaulniers@google.com>
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
-Link: https://patch.msgid.link/20261105175748.3057520-1-vineet.gupta@linux.dev
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-[ sashal: Replaced the separate Kconfig probe with an inline cc-option check in the existing GCC-only warning block. ]
+Link: https://patch.msgid.link/20261118-work-nfs-multiroot-v1-1-66e4458b7d32@kernel.org
+Acked-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: Moved the SB_I_MULTIROOT definition from the dedicated superblock header to the general filesystem header. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- scripts/Makefile.extrawarn | 1 +
- 1 file changed, 1 insertion(+)
+ fs/namei.c         | 4 ++--
+ fs/nfs/super.c     | 2 ++
+ include/linux/fs.h | 1 +
+ 3 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/scripts/Makefile.extrawarn b/scripts/Makefile.extrawarn
-index 6af392f9cd022..d2d8b898fe80b 100644
---- a/scripts/Makefile.extrawarn
-+++ b/scripts/Makefile.extrawarn
-@@ -181,6 +181,7 @@ endif
+diff --git a/fs/namei.c b/fs/namei.c
+index 767a83566bdbe..5bca6bc93df92 100644
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -665,8 +665,8 @@ static bool path_connected(struct vfsmount *mnt, struct dentry *dentry)
+ {
+ 	struct super_block *sb = mnt->mnt_sb;
  
- ifdef CONFIG_CC_IS_GCC
- KBUILD_CFLAGS += -Wno-maybe-uninitialized
-+KBUILD_CFLAGS += $(call cc-option, -Wno-constant-logical-operand)
- endif
+-	/* Bind mounts can have disconnected paths */
+-	if (mnt->mnt_root == sb->s_root)
++	/* Bind mounts and multi-root filesystems can have disconnected paths */
++	if (!(sb->s_iflags & SB_I_MULTIROOT) && (mnt->mnt_root == sb->s_root))
+ 		return true;
  
- endif
+ 	return is_subdir(dentry, mnt->mnt_root);
+diff --git a/fs/nfs/super.c b/fs/nfs/super.c
+index 079393dc10956..42b1601657878 100644
+--- a/fs/nfs/super.c
++++ b/fs/nfs/super.c
+@@ -1339,6 +1339,8 @@ int nfs_get_tree_common(struct fs_context *fc)
+ 		error = nfs_get_cache_cookie(s, ctx);
+ 		if (error < 0)
+ 			goto error_splat_super;
++		if (!(server->flags & NFS_MOUNT_UNSHARED))
++			s->s_iflags |= SB_I_MULTIROOT;
+ 	}
+ 
+ 	error = nfs_get_root(s, fc);
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 57a9f2e1e23ca..ff99d710dd94f 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -1283,6 +1283,7 @@ extern int send_sigurg(struct file *file);
+ #define SB_I_RETIRED	0x00000800	/* superblock shouldn't be reused */
+ #define SB_I_NOUMASK	0x00001000	/* VFS does not apply umask */
+ #define SB_I_NOIDMAP	0x00002000	/* No idmapped mounts on this superblock */
++#define SB_I_MULTIROOT	0x00010000	/* Multiple roots to the dentry tree */
+ 
+ /* Possible states of 'frozen' field */
+ enum {
 -- 
 2.53.0
 
