@@ -1,49 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796760246;
-	b=P2NLja8jARijhFjpy7hd1HDI06OcJQJWhAI3pveckwIH5bsdmQoHJLmwiNBDKPXZHlSF
-	 115QoaGCaBqpb4ybpVT5+KZDNmkRSg1OOZelV8PkSsDzvFkGK1JlpzfXpUOTWEBD8FH0Q
-	 ruOztE2G97PJjJbp5/2AcbylU5nFWrmaDRfWkQSzZrn6YjHEVrbX4GaToxSZuy89PKuvB
-	 pBS0uHEV2gm1CLXAmu1JowqifJFBWpOg60AKIJOgtTQjDlPEyi2dHgVbI1sHRbeJARM83
-	 hJKSrJ/2OnKWjPSjmDZjxWuBCl1KFngj1GABXvEMLxfCEyVsMd/fb1On3MB2wGByjYQ==
+	t=1796760469;
+	b=ZjYLbT5UDxVDzzs8mfOSjrYhbI8GlJ91BeOL1dG+qbqZm8+PId4cH2T/tDF40K9oIuRR
+	 q+7CClFUc1BPSiAfMPDQ5yNCioRO9uM1x/JdIBQ+GffCb8+Nv02tniMHaanBhv7q9ASAA
+	 PzDCltTpEDrerk4ktQvUlj++Q8MiuqRgzmvnsWyP36D/rrtDTX0iHbt3k96CL+ui3OzUN
+	 WnVuraYYfJc3kyH4nScoZfCUBtFoGIejeCBJSce1p7HB4o3z0jr1racO4Zfk4MX8LhEW/
+	 xq2JKROYYTaaN+akOzP9K6agFhVhcWF95KOaVlUSiBM3SoOLuiuM2a/v7hNnus4rmPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796760246;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=4zSEPRdsgwjXKinfZYC6vI0wOFAUh2nWXQQO2UbHLQE=;
-	b=in1RMSCXaLV99g1oMOkqgHCCLCpsE0bC6fmVifY7fQAziC0HSQZ7dw2ihO3gb+OOET5v
-	 w9Eg/KZpElQSNB6qzHKn+MVnfh/k+mXj7pOfsw12Qy6J/qjqa6LoX+5iMx+EVIzPA7zSO
-	 rIW6HzsbU3WaRIZDdS9wqsyFG04Fnn1GZlupslXCHhZZXobHyylUr/zmmAr5uPcXy35LK
-	 tx+LruemevSUNWGPHVBaYZFqGmMKIxSaQRyMFhidEeildBbddhDSvTmFMq3bJudpVzwAk
-	 pghzEN236DQuYQ5auYf0cjjnTdZevrz0hi3tWm5fQsl5EnmlB1OB/00R8/NK1zA7lBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760469;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=/NC2R6YUEShU/wkW0TlaqrNJiSk3//t7F7LvE7Lpp0c=;
+	b=d/5yYOXW7cfwzkE0jnXIlgw4Pjt4034ZYTgtU+RRbycbA/3WgQb6pxKLbqmky1wbUaWB
+	 c3b6VxGj9PyBIC5taIFBVjUsrjRImTb/zZAekB6cC6T+P0TVxSsba7mLz3EqcaV5Ykyu3
+	 HcaZBBEVnu4SqLuB26QcIajGNGAVLQVVfSwAzNCbGU56ahQbhLaJpP1G6Zhe92LMXz5++
+	 pjicCpS4wFvmWvMbMO3TPCstGNDyuzfI1k+qamzAOUdzt4p0RN48cGOVJX3nOjbTo206T
+	 B3h5tQ2Urwbtv8mHgHEnC65i+BVCoFk6s2JZFS3mYi/tcjh2G2VMkvqkYFec0MZLroA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="1SYFoCc/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--treapking.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lj0YWRq2;
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB48606A31D;
-	Tue,  8 Dec 2026 20:04:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9722606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 20:07:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9722606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--treapking.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1SYFoCc/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 532BF1F00936;
-	Tue,  8 Dec 2026 20:04:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lj0YWRq2
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f17334f36fso1962795ad.3
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 12:07:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796760245;
-	bh=4zSEPRdsgwjXKinfZYC6vI0wOFAUh2nWXQQO2UbHLQE=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=1SYFoCc/19KYZphWbZ4MDDr6kTJJTM+yqBBEzA8qs4p/KY8t7OvtsnMlwx7ORQxJX
-	 SzLBq20kT7/XrUbY64eeBOnI7G4EiXqpPTsQgBkaPcy+JIOdfoejViweNig0hENkeE
-	 icSYwbz6XOLFFsoOxEvE9JgFPzwh87qzg5hXlseI=
-Date: Tue, 08 Dec 2026 12:04:04 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,sashal@kernel.org,
-	joe@perches.com,pavee.zheng@gmail.com,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208-patch-get-maintainer-json-utf8-v1-1-5911b1310956@gmail.com>
-References: <20261208-patch-get-maintainer-json-utf8-v1-1-5911b1310956@gmail.com>
-Subject: + get_maintainer-avoid-double-encoding-utf-8-in-json-output.patch added to mm-nonmm-unstable branch
-Message-Id: <20261208200405.532BF1F00936@smtp.kernel.org>
+        d=google.com; s=20260707; t=1796760468; x=1797365268; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/NC2R6YUEShU/wkW0TlaqrNJiSk3//t7F7LvE7Lpp0c=;
+        b=Lj0YWRq2mT1gKJVEcn/bo9PiKMoN2vv64/P5KQxqjPU8SQzqkSFQQgduVlZBOTI36f
+         hChbAylWCSKDjWDrWpJF54wpMGXivKlMR8ztwCh1xGvMLKotb52yIZ3bmO/HpnS1/qRZ
+         ADyNYl/NXpFcxc6nnBiXmQMaIsJ+5ebDwj49rV8cyNSPON997LAww8xyI1kMXgc4tUFa
+         KsFwF51/fv0sAPGxScFIkVY15wplg7HNSiPcZEjHlR67mvgozILrv2fQqyt1hO+ofolL
+         Y3lcmYQcHIaW1mQE1QHlxyzhwVzsRkH5m0ujwr9uvXi0RxnQw8PkoePW1LiC/FvgAPid
+         1U/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796760468; x=1797365268;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/NC2R6YUEShU/wkW0TlaqrNJiSk3//t7F7LvE7Lpp0c=;
+        b=pHHlAtUUpRgeaWmL1mEbIQPCBaNvsLrec4jXy7hx3Y5goY7IPmUKNaRKG+1pZmAG+K
+         hjjS9KpY9iq76pAL9MvECyxiK/18X+88OCpxkSQK3AoKpIjvcCgYbhBmaWEwTJ/pUTRD
+         XtAf22DxCvcpxI4Qqsbk5uJauTK6ziVNbeJRnok0GIFfbL2kf2CxJr+ydjWFAGj5XTDR
+         amK4cw1bLZggbbSh225Ny7mWz7hB9BniQ1jWw3aXXNav77K/D5eDfaHhFuixw+KiaTsb
+         rntrZL2LW0d3R1LQhEsbn+SnnPXPYrTGgAksXf7yrCkUAhst5DWV3hwDqVPA8EEs+vaY
+         1alw==
+X-Gm-Message-State: AB4q+uEit06oSrgVLCQCw4I0/O1rj9lI4aaJznQztFWmTUFYqle4nfWQ
+	deVx+NmwV6KZybX+K66d40Up3oUvKH7vu5pFq+RwMMyV6eDUB8bEeMrNGddMaTL+hLG2sAGXHdf
+	HHSv2s4ArQkRICmmEtRMYsUrqO0GTsqsGTybyzRkVS8qyw73bvSMqRXCZ5fcozr6SE4oPl9a0Pq
+	fkJ3wrZTJA9tQM4doUJL0Z+ebGAGzmorHlVSeE8V0plUsYq93eBsy5
+X-Received: from plgk5.prod.google.com ([2002:a17:902:ce05:b0:2f3:ab95:5ec0])
+ (user=treapking job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:903:26cb:b0:2f0:43fa:566e with SMTP id d9443c01a7336-2f42c34b5e2mr3836355ad.10.1796760467857;
+ Tue, 08 Dec 2026 12:07:47 -0800 (PST)
+Date: Tue,  8 Dec 2026 12:07:38 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,74 +75,49 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208200740.1470989-1-treapking@google.com>
+Subject: [PATCH 6.18.y 0/2] gve: backport fixes to 6.18.y
+From: Pin-yen Lin <treapking@google.com>
+To: stable@vger.kernel.org
+Cc: kuba@kernel.org, hramamurthy@google.com, joshwash@google.com, 
+	Pin-yen Lin <treapking@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
+This series backports two gve fixes from mainline that did not apply
+cleanly to 6.18.y, in mainline order:
 
-The patch titled
-     Subject: get_maintainer: avoid double-encoding UTF-8 in --json output
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     get_maintainer-avoid-double-encoding-utf-8-in-json-output.patch
+  6752dfc316b9 ("gve: Fix backward stats when interface goes down or
+  configuration is adjusted")
+  b1a53c452457 ("gve: Fix link flap after ethtool ops")
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/get_maintainer-avoid-double-encoding-utf-8-in-json-output.patch
+It answers these FAILED notices:
 
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+  https://lore.kernel.org/stable/2026112547-shush-lend-a03b@gregkh/
+  https://lore.kernel.org/stable/2026112553-thousand-thrash-cd71@gregkh/
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
+Each patch carries a [ Pin-yen: ... ] note describing how it differs
+from the upstream commit.
 
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+Tested on a GCE c3-standard-8 VM (gve DQO RDA) with KASAN and lockdep,
+stable 6.18.67 vs. 6.18.67 + this series: interface counters
+(/proc/net/dev, sysfs, qstats) no longer go backwards across link
+down/up, -L, -G, HW-GRO and XDP changes; no carrier drop after ethtool
+queue reconfiguration (0/110 vs 90/110); drivers/net/stats.py check_down
+and ping.py now pass; dmesg clean.
 
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+Debarghya Kundu (1):
+  gve: Fix backward stats when interface goes down or configuration is
+    adjusted
 
-------------------------------------------------------
-From: Pavee Zheng <pavee.zheng@gmail.com>
-Subject: get_maintainer: avoid double-encoding UTF-8 in --json output
-Date: Tue, 08 Dec 2026 16:42:06 +0800
+Pin-yen Lin (1):
+  gve: Fix link flap after ethtool ops
 
-scripts/get_maintainer.pl enables the :encoding(UTF-8) PerlIO layer on
-STDOUT via "use open qw(:std :encoding(UTF-8));".  When --json is used,
-JSON::PP->new->canonical->utf8 encodes Perl character strings into raw
-UTF-8 byte sequences, and print() then encodes those bytes as UTF-8 a
-second time.
+ drivers/net/ethernet/google/gve/gve.h      |   7 +
+ drivers/net/ethernet/google/gve/gve_main.c | 189 +++++++++++++++------
+ 2 files changed, 147 insertions(+), 49 deletions(-)
 
-As a result, non-ASCII names from MAINTAINERS and git history are
-corrupted into mojibake in --json output; for example, the U+00DF ("ß")
-in "Thomas Weißschuh" is encoded as U+00C3 U+009F (0xc3 0x83 0xc2 0x9f).
-
-Drop ->utf8 from the JSON::PP encoder so encode() returns a Perl character
-string and STDOUT performs UTF-8 encoding once.
-
-Link: https://patch.msgid.link/20261208-patch-get-maintainer-json-utf8-v1-1-5911b1310956@gmail.com
-Fixes: 09d8b39563e8 ("get_maintainer: add --json output mode")
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Joe Perches <joe@perches.com>
-Cc: Sasha Levin <sashal@kernel.org>
-Cc: <stable@vger.kernel.org>
-
- scripts/get_maintainer.pl |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
---- a/scripts/get_maintainer.pl~get_maintainer-avoid-double-encoding-utf-8-in-json-output
-+++ a/scripts/get_maintainer.pl
-@@ -685,7 +685,7 @@ if ($json) {
-     $result{web} = \@web if ($web);
-     $result{bug} = \@bug if ($bug);
- 
--    my $json_encoder = JSON::PP->new->canonical->utf8;
-+    my $json_encoder = JSON::PP->new->canonical;
-     print($json_encoder->encode(\%result) . "\n");
- } else {
-     output(@maintainers) if (@maintainers);
-_
-
-Patches currently in -mm which might be from pavee.zheng@gmail.com are
-
-get_maintainer-avoid-double-encoding-utf-8-in-json-output.patch
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
