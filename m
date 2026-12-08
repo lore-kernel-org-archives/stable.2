@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796718684;
-	b=oA6UnADpL0nX3yUWF3uLbPvflyUuSnfHi7mbPQLHyq7zqodWE+iPi/id9deNY+j7gHUI
-	 dTs+rib2xkODQvXXijF9Fu9s3l3VNwTNKs30ZIdDI0TsDyF4CaTrcy6p3diyZCdK9X+RH
-	 jxENktA9nHXZNDKCoOvu2T4G8Ip4Ho9GUW9vIYI2TtpBBBnDbwzVYz34iQZck5rqAfLh2
-	 K/xhS1UyLKlu+P169Bz+tvWVqmPt3CCVxivMtyOhl2jZLrQrsPt5apaUErVcpJXmEis3v
-	 lR77eio8DVSetS5FX+KHO1Kmt6zuYgf2ejfhYS0YLoqOuCJXwHZNcIVZaNiPp8mmmYg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718684;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=I5p8Obh0IujC0kVPRHxZamIKhspJWV38DuOvmoGtWRk=;
-	b=xB/H65mm7J8qd5uFb+hn1yoH8dXNa8vkIPh4FB2VvLmuHeMhXQGOEEIBzIX8EGHAM0du
-	 63ylFDA8no/sz7CUcx6juC3Q1bNycSa9XmTbyquDPakf605vKZK3DxRcY91HnQhtkFFYW
-	 8XLlEH2jyC1PKO/VAPzXPBlZeaaMNT9xUbHwX5DfZ7dYjMm8na60hXeJC3vGhI5wQCFkG
-	 nXcW6voP/gim8/JX0Bnu02CiFwgv3VLR/YLRP53U2tVxguFZWpxJX6TDY0N5IgMLDF+xB
-	 2SCgufJGT5wTXHRp1oW6Yn1CLqXB760MgWG7NfXB2itgxmwEjxbIzPX0wIxmNJFgvTA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b="nRS/zJfK";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796718708;
+	b=Rg0JYPBAx3+zL7EZEhhYm5PgYYeQQH6fD3CqIyPE9QP8LhB0rnt4TcE4A7QfF2TKE2we
+	 CCOxeF2wEmlU8qrIf7iAa5ylkAGjo5p6QPpqXHzHOSiQaADNPoolBbzqnmrkWcVkggGte
+	 GUgzHzZd7Jvw80UcGwnjpU6JrAxEuAsUNeJfCEuciQ0dpWR4PH1YZjWycpqPCRN9JV8hu
+	 SuV8y5BmPuQwWyqh+a7+U2geYlM9YIZZQqIyCgvx8x2VN0uZDKBbRZqwgmCkR4HlBuoRY
+	 Ogj2KcGJrjPLguJW8WruD1iMNRTZhccooVk1qIN4Bous0BAwv60STHF2IHE4O7kWvlA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718708;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=b2CVTiNKoix268f97uq6bHbkQ64lMRTF/Eu7Wno9loU=;
+	b=d74gRPw8tHeVnH6TniQqc7fSyO3cZBUQrRvtbCAZKyPRQ+Q5Gw4xQ2E++yO76RQ0pUFW
+	 6eyz+GA9OShiNLlmTcKpj6l3rmCD9Mba7nIY05o2FGofQk6fTqXs5gyGA/KsJvmdMzHSc
+	 FUzuyANoHz7GKLLCwSqoEn4AYyM5cCrHpbTklmVBWI5a0/VRH4iSMygRunO+uTeTU0tHb
+	 zORVojBsnP1DkiorGxKe6Rl3up7PxgbgiPUC0xUKkQnFOpUX3k/o4MrHaW/0jTx49kJPW
+	 vQxpe3jTnV8VCu0DhuYFyGluyeT1LJHWkOVfAbIhVmmJoLydWMC4QkR8D8EfO6Fj74w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KfRUtno1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2854C606A6B2
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:31:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2854C606A6B2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30EF9606A690
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:31:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=nRS/zJfK
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso5064547a12.1
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 00:31:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796718681; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OL2Bb5a9Go3a8eUMv+DZJchYvDGqSO0ZsUyjGOdkMb0RWdRHIB/ZdPLzoTjhObC+47
-         uH76qOcCAldnh1xPeLnBmKcUDMCSRik5QvlLtTOmGud7ryugK9a/T9M9/f/ngGcyMUuX
-         FeYQXnjHghOrQlf/EIP8h+8yxpasfWpkqGRbaC8QJvBR+dF/Nhqz5p+JIlYbb2gGWi02
-         QHVll7FonW39A6a5+rKORuN9waWic142s+aIdZoTfBlFnYSZzK0BckIMn4QK2CcdD/KP
-         T1K/2N7Nm596xAjcEWZAE+ydD9h5Rfg8kx9Fyic92Fu8HkGmxCfjU4RFahmmZOV+lYO1
-         Uy0g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=I5p8Obh0IujC0kVPRHxZamIKhspJWV38DuOvmoGtWRk=;
-        fh=2McbphgjhFxnDN1m9gZk/uAXMt0SSEPIfTB7uaFQF9o=;
-        b=pUwfhw+sxemLahkr/2MLuq6HgRZLVIoww8oE3RQ502zxx+56OcAltbNYbfTsBNn3rh
-         8hvnGaZylXoyTx65LAWAx4iHmbqzYLeu8fpTx2Mt9MME6FT2Zxwd/kEhiz7CJaPKGvUt
-         yoLUqmj4RpqPJ64GwpRBF7qn+/cyU4F75F13dxU3vyNTL4AkTIsW1TtEGqL7IPbTg4th
-         5/z50BBa757qV9NYjfuR6a/Oa9iaSrKEVb0MZV0kPXwOLzSlV5nRW/p0DBVPCpqE3k+w
-         WLkhzQNdtDuprE0wCOqjuCiQC7+9wz+knHYEyGw24HSX71iqgYCxkTx+FVMf3j81F+qd
-         Dd/Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1796718681; x=1797323481; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I5p8Obh0IujC0kVPRHxZamIKhspJWV38DuOvmoGtWRk=;
-        b=nRS/zJfKqyfKpOP7+UzUyzPTES4RSKz36plEiqY3YFZ7O4ti08VgsaiqQrlOAZ028/
-         9SRWLmvOJP14XznhzzUXoeqvgVkWuMxZLdFyso0B5eFtPkEygtDDahaSm++AXUVk/m4A
-         jCnHmEIoLercC/4L1Lf5shBMyuuClwuRMpXCWD7qmUtd3I5iLaQK8t4XDjtk0X6RmM+M
-         P0qKk9eEZZCZr8U+zuWtlOVEOQBsZZtbAZzBPvpOdUDNsyCglMjHAmii6oTmXEWTm0+d
-         Os9xdL7SrUzZYeYafADAZl/m5G2Z1JTYM4iF0W74Mcsn0rIo9j0xntdw6kyA8HzbS9IZ
-         Kx/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796718681; x=1797323481;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=I5p8Obh0IujC0kVPRHxZamIKhspJWV38DuOvmoGtWRk=;
-        b=vhoz85iqE1krxqBXCbJ5brElfMEwIsJtEFqUZtquof1IcrtTulshRWs1Njwtv5OxgN
-         I0ZHDS+0QSrEwQ3hVqwpQPRxDjitKUtwyD/aLBg5LBzho+P0XJEQl0ZtVwODs8Y7OboP
-         Wp8FVUPcMPc2r0wd/FLihH6D1dBQlRF9ZxyWMa1rPX3Sc66UcxvzD/zcX60H851pAoux
-         6wZLqV5YHeoIWpZ4QptYcATuUZ9jHJvzRo135rQawTXQp8uNZrKZLN5NoLW4GOmrkJz3
-         Stc2Z1Z3Ker7j01HOtXhmGZZDJLimKpk3bGSjoe+nME22RTLQzBtUPk1w/xjmZTAUAKb
-         sKQw==
-X-Forwarded-Encrypted: i=1; AL+hErHx7C2ApS/b/gaR6Bftq8SSqn0m76q0cKvVE2uEmAovcPETvW5gFQ+iTWeS3IwwhSGP6od3qUU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEhJ0ZTrbymbwdFGRrSpNYslvYNkyOhKfwxNCGNvgRO7fIlCJP
-	3UN9JBIYOcKuCzz595NxwH/DJDVGYwzUfVrrGWQeS+NdSQSpP37tdFYOzjJ+QLp2GRyEpGeVjxT
-	00M2KuHHwLTllDDiugoiFgkXUQHaCVSUfpxqbBA+FGg==
-X-Gm-Gg: AZFdTZdD3rfclJCt3fx8kIkas0v+S2KJx5cjfxEOzB7cJ+PJb6Igx6uhgm5je2ZAiSL
-	x2tUDZFL/0GR/GRJITwr3OxbA19hNW4sUQAS6wOAu2E2+WPUvWdRY48nGKHv1aaveLHhxZA7ijI
-	EqwsqiPIas/dinhJFuO1uWhJXXdcNjQuYuRA1PrOL6qcSOon+tovM1ldIlGgjreIvf0keoemZ1h
-	5oZJrxUpT/nfPveSuB6omzIQ9JhpYDWvq/5SzqtfnYmJE3Hmpa62ZEKrUkKwD0WrNc/FPBYnf2G
-	HT4Ydf9bEwMJ1vM7M2Tdqzgj0Xjm/b7a4XY5zMzR2Co3OHIrqJCkDuvqe2AUvmKgPcyEcoBtkWW
-	7a0Tc/P4Lccicye830XNHEOEHFdfvNmOYn3Lv3ImjYU3zf0jTXqNZtnUIKAw3sG6cTcghNI5Gvx
-	XhBTc67WZ44zieo0uvuAn3MP5N5xY=
-X-Received: by 2002:a05:6402:4505:b0:6bc:7784:9499 with SMTP id
- 4fb4d7f45d1cf-6bcc1142942mr7435071a12.38.1796718681360; Tue, 08 Dec 2026
- 00:31:21 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KfRUtno1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85EF91F0092B;
+	Tue,  8 Dec 2026 08:31:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796718707;
+	bh=b2CVTiNKoix268f97uq6bHbkQ64lMRTF/Eu7Wno9loU=;
+	h=Subject:To:Cc:From:Date;
+	b=KfRUtno1M/q1F83EyO6jXpy1o4xtoAZLkjJHRJD+lJEmXjvG4eEHFnqB7+j0QdPtO
+	 gaZYwdvuiCuqtAvRJ+u4FCymWHVDbj95Qww/f1vZVlqW8nVowh411fPfmkiGVz9VNY
+	 3jfp9+wirlkHFZJjf/nIV2YmES9k7xT89eEiYXcg=
+Subject: FAILED: patch "[PATCH] kbuild: AutoFDO: Disable Profi" failed to apply to 7.3-stable tree
+To: dianders@chromium.org,nathan@kernel.org,ndesaulniers@google.com,nesthanwang@google.com,snehasishk@google.com,xur@google.com,yabinc@google.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Tue, 08 Dec 2026 17:31:45 +0900
+Message-ID: <2026120845-doable-leotard-1e4c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,64 +51,108 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127-ceph-drop-stale-wanted-v1-0-763882859c5f@clyso.com> <20261207134752.1539059-1-amarkuze@redhat.com>
-In-Reply-To: <20261207134752.1539059-1-amarkuze@redhat.com>
-From: Xiubo Li <xiubo.li@clyso.com>
-Date: Tue, 8 Dec 2026 09:31:10 +0100
-X-Gm-Features: Aa3M54qGAYIetgp-oXhEFO6zo38xVvFGyHW9ZcH76Nts2c_85mWqs-uAqLptw84
-Message-ID: <CAOJNxRJ-zHuCexaxDOw1GMhvkYO26593kRvZFHTZuy2H7w3PeQ@mail.gmail.com>
-Subject: Re: [PATCH 0/2] ceph: tell the MDS when a closed file no longer wants
- Fr or Fw
-To: Alex Markuze <amarkuze@redhat.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	=?UTF-8?Q?PATRICK_B=C3=89GOU?= <patrick.begou@univ-grenoble-alpes.fr>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
 
-Hi Alex,
 
-Thanks, you are right on both points.  I reproduced with two noshare
-mounts and test-only injection.
+The patch below does not apply to the 7.3-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-1) With the close update delayed and a reopen for write in the
-window, the MDS took the reopen first and then the older update:
+To reproduce the conflict and resubmit, you may use the following commands:
 
-  wanted pFscr -> pAsxXsxFxwb
-  wanted pAsxXsxFxwb -> -
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git checkout FETCH_HEAD
+git cherry-pick -x 3df238d7a9f5ac7d78115958fd7a36139f61ca34
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120845-doable-leotard-1e4c@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
-This predates the series: the delayed check after a write-close has
-the same window since ceph_check_caps() stopped taking s_mutex.  v2
-adds a patch that queues the cap messages of an inode one at a time
-and sends the latest 'wanted', so the delayed update now carries
-pAsxXsxFxwb and the MDS keeps it.
+Possible dependencies:
 
-2) Confirmed too: after the failed allocation the requeued check sent
-nothing, and the writer stayed at ~50 ops/s for over 75 s.  This goes
-back to the original cap code.  v2 adds a patch that sets
-CEPH_I_FLUSH_FORCE and requeues the inode at the front, so the update
-reaches the MDS ~5 s later.
 
-v2 also skips caps holding Fc, which removes the one extra cap
-message per file v1 sent for cold reads.  Write workloads send the
-same number of cap messages as before.
 
-Thanks,
-Xiubo
+thanks,
 
-On Mon, 7 Dec 2026 at 14:48, Alex Markuze <amarkuze@redhat.com> wrote:
->
-> Hi Xiubo,
->
-> The wanted-only update is prepared under i_ceph_lock but sent after the
-> lock is dropped. A reopen can send new write wants and respond to a revoke
-> before the older close update is queued. If the issue sequence has not
-> changed, the MDS can then replace the new wants with the old reduction,
-> so a write can wait for caps until a later update or the renewal retry.
-> Please ensure an older update cannot override newer demand, including
-> across revoke responses.
->
-> Also, if allocating the close update fails, __prep_cap() has already
-> changed mds_wanted. The requeued check can then skip the update, leaving
-> the reader's old wants on the MDS and the other writer without buffered
-> caps. Please keep the update retryable after allocation failure without
-> losing newer wanted caps or prematurely acknowledging a revoke.
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 3df238d7a9f5ac7d78115958fd7a36139f61ca34 Mon Sep 17 00:00:00 2001
+From: Douglas Anderson <dianders@chromium.org>
+Date: Fri, 6 Nov 2026 11:38:01 -0800
+Subject: [PATCH] kbuild: AutoFDO: Disable Profi
+ (-fno-sample-profile-use-profi)
+
+Starting in Clang 21 (LLVM commit 2fc4a4a9d3a8 ("[Driver][SamplePGO]
+Enable -fsample-profile-use-profi (#146795)") [1]), the Clang driver
+automatically passes -mllvm -sample-profile-use-profi whenever
+-fprofile-sample-use is specified, enabling LLVM's flow-based profile
+inference algorithm (Profi) by default.
+
+However, as Rong Xu noted [2], the kernel's AutoFDO implementation uses
+flow-sensitive discriminators (FS-AFDO), and Profi has known issues with
+FS-AFDO that degrade runtime performance compared to LLVM's original
+profile propagation algorithm. In addition, Profi's min-cost max-flow
+solver (applyFlowInference) can hit pathological compile times (30+
+minutes or hangs) on certain kernel control-flow graphs when profiles
+drift slightly or when combined with GCOV [3].
+
+Pass -fno-sample-profile-use-profi to disable Profi and restore the
+original profile propagation behavior that kernel AutoFDO was tested
+with. Guard the flag with clang-min-version 210000 since it was
+introduced in Clang 21 alongside the default change, whereas
+CONFIG_AUTOFDO_CLANG supports Clang 17+. Note that cc-option cannot be
+used to probe for the flag because cc-option invokes Clang with -Werror
+but without -fprofile-sample-use, causing Clang to fail the probe with
+-Werror,-Wunused-command-line-argument.
+
+Although SampleProfileUseProfi currently defaults to false in the LLVM
+backend and is only enabled by the Clang driver, explicitly pass
+-Cllvm-args=-sample-profile-use-profi=false in RUSTFLAGS_AUTOFDO_CLANG
+and --mllvm=-sample-profile-use-profi=false in KBUILD_LDFLAGS as well so
+that C, Rust, and ThinLTO flags remain consistent even if rustc or LLVM
+defaults change in the future. Unlike the Clang driver flag
+-fno-sample-profile-use-profi (added in Clang 21), the underlying LLVM
+-sample-profile-use-profi option was introduced in LLVM 14, which
+predates the LLVM 17+ requirement of CONFIG_AUTOFDO_CLANG, so no version
+checks are needed for the Rust or linker flags.
+
+Cc: stable@vger.kernel.org
+Fixes: 315ad8780a12 ("kbuild: Add AutoFDO support for Clang build")
+Suggested-by: Rong Xu <xur@google.com>
+Reviewed-by: Rong Xu <xur@google.com>
+Reviewed-by: Snehasish Kumar <snehasishk@google.com>
+Link: https://github.com/llvm/llvm-project/commit/2fc4a4a9d3a87a9e11c48ef25522aa17c2a71003 [1]
+Link: https://lore.kernel.org/r/CAF1bQ=S52KWHopqxksctbBirFEr5Mz1dKKMAoWh-dqLHii3Nig@mail.gmail.com [2]
+Link: https://github.com/ClangBuiltLinux/linux/issues/2188 [3]
+Signed-off-by: Douglas Anderson <dianders@chromium.org>
+Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
+Reported-by: Han Wang <nesthanwang@google.com>
+Reported-by: Yabin Cui <yabinc@google.com>
+Link: https://patch.msgid.link/20261106113800.v2.1.I0b27923381ef34cc99cdf8b65fea2e1bafce6370@changeid
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+
+diff --git a/scripts/Makefile.autofdo b/scripts/Makefile.autofdo
+index 57a3aba6ffc2..55fda66ad960 100644
+--- a/scripts/Makefile.autofdo
++++ b/scripts/Makefile.autofdo
+@@ -13,13 +13,16 @@ endif
+ ifdef CLANG_AUTOFDO_PROFILE
+   CFLAGS_AUTOFDO_CLANG += -fprofile-sample-use=$(CLANG_AUTOFDO_PROFILE) -ffunction-sections
+   CFLAGS_AUTOFDO_CLANG += -fsplit-machine-functions
++  CFLAGS_AUTOFDO_CLANG += $(if $(call clang-min-version,210000),-fno-sample-profile-use-profi)
+   RUSTFLAGS_AUTOFDO_CLANG += -Zprofile-sample-use=$(CLANG_AUTOFDO_PROFILE) -Zfunction-sections=y
+   RUSTFLAGS_AUTOFDO_CLANG += -Cllvm-args=-split-machine-functions
++  RUSTFLAGS_AUTOFDO_CLANG += -Cllvm-args=-sample-profile-use-profi=false
+ endif
+ 
+ ifdef CONFIG_LTO_CLANG_THIN
+   ifdef CLANG_AUTOFDO_PROFILE
+     KBUILD_LDFLAGS += --lto-sample-profile=$(CLANG_AUTOFDO_PROFILE)
++    KBUILD_LDFLAGS += --mllvm=-sample-profile-use-profi=false
+   endif
+   KBUILD_LDFLAGS += --mllvm=-enable-fs-discriminator=true --mllvm=-improved-fs-discriminator=true -plugin-opt=thinlto
+   KBUILD_LDFLAGS += $(call ld-option,-plugin-opt=-function-splitting=all,-plugin-opt=-split-machine-functions)
+
