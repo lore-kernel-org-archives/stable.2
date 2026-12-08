@@ -1,75 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796771871;
-	b=42F/aR9fdDND1m4PsJieFOAAoHayvQkMPRSbtRV0lvj0q4dCUJBavRa4xuXQjP0YeXEI
-	 26bTtW9U2ugn032tG57puvB3S9+bIHSGFJjERdF5cUIPlnarGQoAttw99UXf0tAUBP0kW
-	 v0nzJ84qBJufhzKJJ8iVd5HI6AXu4qGxPXAL9NbXDFXu9rZAIJW+USxiNNmMWv5OC7vSe
-	 PqO4aDG1vnj2SObtboCcvQyLfegU2XANIvFxBgzzsadFiMCKDlEYVXQEXI5sQYnk5qF0q
-	 e7TPLx86X8z8TB5vo4jDSL0obdkyoaw00J/rPqJHT7KjxTe+wZKyh6xpahkvVsBtOOg==
+	t=1796772493;
+	b=pLNAEKF1CHNm/nhAK7v5T8zDPiGWND/8nXhwM1zWL5EaR+iSGO2BccXevky9+0guWJak
+	 0gWPywIrpXEbhRiVXRRojQ636bZ9ie2YYvHTtGz/D0vGXKG+jt1/FmPdaGiUQ8L90pNP1
+	 G6h0vvmSCQxlLO4b1R9ayVEFZTU+5NQ7q6y9H6rUfNxKPSrBZdpg7htzcGGjQ54s82GYp
+	 SqiikDEUjZLhB+Twcd+M4yv6vQ7k17+awN9adqul7W6Hmul/QFZsZGOTX+uASQHKZre/w
+	 L64pcyw/Fl4+ndEvq94Mibn+pyXLi7xOJmzMojiPi0kJysYC8fiH+J+ZJ/WZEBvCDUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772493;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=oCFfKz5RjNx5xr5s56tWH+H4WQHmyVr4I3ScEYolLNQ=;
-	b=hZk1QdKuA781lfZeD6Ycs55fjfhmjmWdrKUehTFotmbIRU8AGhX7jlwUaNViC3euPGMf
-	 /Oaq1XnmsQrv+CO2UjHfQBfQxyKNysqqI3FKfR8fdrqdlZckpLIcfMdlTWoQdYI67VPec
-	 exiRrkgrDMGcmm6skX3pdkgPnuoaCH7bPFujsGG3OUhAVWddkN0MpOSqrVJl9R+lF2zgw
-	 Qv5ZuPF8baF9JqCMDq6zpIYjI2KU+a8qZPKAs3LWXLrbcd2sl25WG0dqlqqytAUVBEak1
-	 fBhaAs1T9HKrpB6q/x8c+JRYORVNkBmK8YSWTI2ZUYplt1KuNix2KuqlyW1l82bm9mA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=OEmrUzc1oSltZk5Cl9/VF09ziOyCQX9WpIH6pCcRA+w=;
+	b=e34I8s6/bKmKugvZbYJOhc2tETR5whJqeKcSSveRk3xD4ZYuKeY+mn+VWdrEz4oinYOx
+	 nCb5/LjcYozONzNbZCvHxkPzULtl5yr2fM4gQIIEuwKkl/AnWJdKUJ7bavPogPoJ1ezuw
+	 V65x1KUKiSAsYPTsvXt/HI1TQuvfIEQX9+PB1FVCYxDPw/fhTpG1vU5VYfzxQqHU0kyvJ
+	 UaYgY8XkRkd93mkn47ZxgDkkkrOLOA/kFhHOY1OGhDUYsdblIPAMPRphX81QeqByl1RJG
+	 /Q7LpOkvqmNykXmg6vQuTKVhOAn8GBV7qmDiYvZB6woVuoD6T6X0OQs0FqOxqaCtPzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OhT+HQFg;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RbEOpoGv;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36EF6606A681
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 23:17:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36EF6606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95AD606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 23:28:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B95AD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OhT+HQFg
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-387568f8f14so409991eec.1
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 15:17:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RbEOpoGv
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-15ea896ddc8so453776c88.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 15:28:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796771869; x=1797376669; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oCFfKz5RjNx5xr5s56tWH+H4WQHmyVr4I3ScEYolLNQ=;
-        b=OhT+HQFgqkkQ2eQfAQtp01eWpNj9gauRq+MOO4qknTIgR66EtFdYpB+I9TQ3rxUqJK
-         MEYhJY9RO1GChI/h4/RKcslDdD5PKlA8ZWpDXJ/POs9cwTUNarYeAbqZlX7OEdazUVS3
-         p7KXEZGOe3QX3YRjiKp3NRatUo20Rh6ICLv1ceGAxXdDzFBrqvAZwi1xQKBNMOV1utKm
-         SEe/yFwi/X7NkGZU5Y8vrscVURFEDl/Cgvffh0ZqU/ORo0W7387d9o0qUsRv+IMUs5Yf
-         P/8ZeMSQhEQemyEghSlHuLl8OpZZ4vXp6giUV82f9Qlme0iVDeJXOOhjpChKFoeFXrN5
-         YDug==
+        d=gmail.com; s=20260707; t=1796772492; x=1797377292; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OEmrUzc1oSltZk5Cl9/VF09ziOyCQX9WpIH6pCcRA+w=;
+        b=RbEOpoGv2SCHKOFJsZ/T95thFxEc3AfnZlGySRwRZV4DeQ154DrI7z97rzw+O5oFsc
+         3cy7vIwSBOuNykalREom/HjuFXLtEuntJbjMrw+t+OGAcuk3r9HZq5ckdY9As3Yvvd3Y
+         kHfOROU69Xgn8DeeEtrMUt8TJ1U/2bUsnlGONSMAjWe2+hwkwpi+ncCVeMX+KkzZK8Md
+         /bcSTqwcCSZZvGbAe0qJp3D5eSM65ilKpjZ8mPNem9buBpzCPbayUijeFDESAdoZpZPD
+         x11w+gYOYv8bZlp8g/9SeeJOR/HdbW4tpQBsdF9UWls+od9Er76VbPSnAJ963wHQULJK
+         pDLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796771869; x=1797376669;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796772492; x=1797377292;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oCFfKz5RjNx5xr5s56tWH+H4WQHmyVr4I3ScEYolLNQ=;
-        b=hDDIJhfs/yLlp09rlQJRr/qjByPhq65of5/XZQz50JHqlBiYqozpM9SOgba5BzwTyq
-         0T1dpXiks9p9xuT9fsmB8LtUxbiDdme6fqTJ01EM2Cwt1y0nkozfGsIdkERyaeZq6kbV
-         MbLz8S5D1+l3NG73CwA75xL6rDBQQrLJhx5NQUaIIob8j6KMPjVKZN5SfDUaiPImwsh+
-         HBtnq6Y0Md5+gJSz7hYrwkHsedNDpU0XyaCz4afxQ01wcRlclJGu/YXCx7RMtUkPjgmH
-         46qGF8PdoNToufEmmGq4X1PjBFvYr7gfhc/5HS3KFgSMBGlC+yWF4qjP6jjJtmbZ3jDF
-         rQqw==
-X-Forwarded-Encrypted: i=1; AL+hErH24Orz4teJAgCvhzpg8wPSFPNeiJq/ePtTAuuv/udL3WaYI1yQNUUriT/VpPsEngORFVy/KIs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWnjZNAj3LYZaZY87BtpjvUnKI0Exm1gKGmXtU5PJ0H8ZX4YEa
-	z/X0JsZXBaRb3p/Hd0W4tkxNT0lpfsCT2LiYlJMQppt2Bk7uwBZgaCYSiXi9dSwrPEQ6D02ifGQ
-	wCw==
-X-Received: from dyboy14.prod.google.com ([2002:a05:7300:ed0e:b0:386:b9bf:ecab])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:69c5:b0:386:d2a2:135b
- with SMTP id 5a478bee46e88-389bc40ca7fmr857989eec.39.1796771868873; Tue, 08
- Dec 2026 15:17:48 -0800 (PST)
-Date: Tue,  8 Dec 2026 23:17:40 +0000
-In-Reply-To: <20261208231741.1857255-1-elkin@google.com>
+        bh=OEmrUzc1oSltZk5Cl9/VF09ziOyCQX9WpIH6pCcRA+w=;
+        b=sUBksSILte3Hh6LrDWuv2IHpuCczDJa+wGRPq99iUTui6ElnBpIV3okL5i31OJX0gX
+         UMDJdYo+LXOSyPR/xAQKPNfg+Jg4QYddNeNvq9XUzOTnF9SpwvqzBiOTogSb4tJVneDL
+         w+Bl0VWWKoXZC+29HBro/aH8a1VgwvDUL1+d/O1UFK4fC2z1tY34lu3UsXC3045obZS4
+         j85EjgqKkAAygl6XZrkSCzmkVB545PhRZyn1m7gMYfL7gO3/L67lgcDexUQEfGPn42Pl
+         Tqw7Ede9Oq6C/XdSZGVX953VjGM3wizTHRAMpvKZdXyRUjDNfqRbclkt+AAyCx5pL7EN
+         vIZg==
+X-Gm-Message-State: APuU4Z9vq46lh9SThu72+pOwjBL3fH8dtIBcrT0UIDW5EianCWRfvJHZ
+	R+P7cHwxWFyttSo2o74RcmDsw4EztS3PQ9BIUXHzw/gVgisCXRUhSk/l
+X-Gm-Gg: AZFdTZeTA+1TlWbnXUGZqydv0r5C6jHUoFVFfHpgGHYCRMGOUp/h0S0Zw9ciO/FX8pt
+	bCXiJFwV0jZKT5+EupJOfPr3q51Ef8DZrYR4osixkQv6VfcTIeG6fOSWJDKcnHNl5IQiXFAaPjD
+	lBaOUpA3IYP6Bozk3ePoKDbhOhJ8+Q1nrAaXQqnWXrLgxIlPCcwrXhMeHHneGllzNAHRKwIEsDj
+	tTzC+/Ad7OoAYOpAMXf20iVq2965fcjmC95932tjjA46aYqJdFgJFW8lqvn5MzBeJOtL5DCLZJw
+	WvrDLFdVYfzSE8W5E8nv2BPB9oKAWEHQlcOHRz3l4uHhx4Hq1KbkFJUPGodw3m4uQRlbvlTkhbg
+	CTkfz659F5KAWaxR05yGEyhtnfPgg56FAgT7BqdqduhyXN2S2Yvk+biRpPBv/oLcTRMNn+kQwZo
+	po/zX2ZkmJr7GD+/auHO8yfzysIlTzSg30vwUwloBol28sK+Wa2SEKHJuT38D9T0RjNbW5WqKRZ
+	mlQ2Ic6gB+CWoggPRF7/MTPjjTAfpWz5s9dRq+UoOz8B1ZzF9MoWxCvdjQ+bDLvrBkP9u1mZm5I
+	f5++m4RCZEZM0aaWG/7bYPhc7FmeebSU++wEa1OOYqXuoruy121Efg==
+X-Received: by 2002:a05:701b:2403:b0:1b5:49da:b969 with SMTP id a92af1059eb24-1b5fe8a0a41mr604032c88.36.1796772491553;
+        Tue, 08 Dec 2026 15:28:11 -0800 (PST)
+Received: from fedora ([103.169.241.122])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6581e9sm1785156c88.4.2026.12.08.15.28.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 15:28:11 -0800 (PST)
+From: Bharat Dev Burman <bharat.singh7924@gmail.com>
+To: Takashi Iwai <tiwai@suse.de>,
+	Zhang Heng <zhangheng@kylinos.cn>,
+	Damien Dagorn <damien.dagorn29@gmail.com>,
+	Kailang Yang <kailang@realtek.com>,
+	Eric Naim <dnaim@cachyos.org>,
+	Matej Sochan <matej.sochan@gmail.com>,
+	Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
+Cc: stable@vger.kernel.org,
+	Bharat Dev Burman <bharat.singh7924@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Denis Yakovlev <mfthesun@vivaldi.net>,
+	linux-sound@vger.kernel.org
+Subject: [PATCH v2] ALSA: hda/realtek: Enable mute LED on HP Pavilion Gaming 15 dk-2xxx
+Date: Wed,  9 Dec 2026 04:56:41 +0530
+Message-ID: <20261208232657.19592-2-bharat.singh7924@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,89 +101,34 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208231741.1857255-1-elkin@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208231741.1857255-2-elkin@google.com>
-Subject: [PATCH v2 1/2] usb: chipidea: udc: clean up bounce buffer and DMA
- mapping on enqueue error
-From: Elkin Cruz <elkin@google.com>
-To: Xu Yang <xu.yang_2@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Xu Yang <xu.yang_2@oss.nxp.com>
-Cc: Peter Chen <peter.chen@kernel.org>, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
-	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-In _hardware_enqueue(), sglist_do_bounce() allocates a bounce buffer and
-scatterlist table in hwreq->sgt and swaps hwreq->req.sg and
-hwreq->req.num_sgs to point at the bounce table. If
-usb_gadget_map_request_by_dev(), prepare_td_for_sg() /
-prepare_td_for_non_sg(), or hw_ep_prime() subsequently fails,
-_hardware_enqueue() returned without unwinding the bounce table, DMA
-mapping, or allocated TD nodes. Because failed requests are never added
-to hwep->qh.queue, _hardware_dequeue() and _ep_nuke() never clean them
-up, leaking the bounce buffer and leaving hwreq->req.sg corrupted.
+The mute LED on the HP Pavilion Gaming 15 dk-2xxx (PCI SSID 103c:88e5)
+does not work out of the box.
 
-Unwind allocated TD nodes, the DMA mapping, and the bounce table via
-sglist_do_debounce(hwreq, false) on error, and return 0 directly at the
-done label. No endpoint flush is needed when hw_ep_prime() fails: it
-only returns -EAGAIN on a control RX endpoint when ENDPTSETUPSTAT is
-set, and _ep_queue() already nukes any prior control request beforehand.
+Add a quirk entry to map this device to ALC245_FIXUP_HP_MUTE_LED_COEFBIT,
+which was verified to control the mute LED properly by a laptop owner
+via hda-verb testing.
 
-Fixes: edfcc455c85c ("usb: chipidea: udc: create bounce buffer for problem sglist entries if possible")
-Cc: stable@vger.kernel.org
-Signed-off-by: Elkin Cruz <elkin@google.com>
+Signed-off-by: Bharat Dev Burman <bharat.singh7924@gmail.com>
 ---
- drivers/usb/chipidea/udc.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ sound/hda/codecs/realtek/alc269.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/usb/chipidea/udc.c b/drivers/usb/chipidea/udc.c
-index 98658b65b936..91caaf83eea7 100644
---- a/drivers/usb/chipidea/udc.c
-+++ b/drivers/usb/chipidea/udc.c
-@@ -705,7 +705,7 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
- 	ret = usb_gadget_map_request_by_dev(ci->dev->parent,
- 					    &hwreq->req, hwep->dir);
- 	if (ret)
--		return ret;
-+		goto err_debounce;
- 
- 	if (hwreq->sgt.sgl) {
- 		/* We've mapped a bigger buffer, now recover the actual size */
-@@ -719,7 +719,7 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
- 		ret = prepare_td_for_non_sg(hwep, hwreq);
- 
- 	if (ret)
--		return ret;
-+		goto err_unmap;
- 
- 	lastnode = list_entry(hwreq->tds.prev,
- 		struct td_node, td);
-@@ -790,7 +790,23 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
- 
- 	ret = hw_ep_prime(ci, hwep->num, hwep->dir,
- 			   hwep->type == USB_ENDPOINT_XFER_CONTROL);
-+	if (ret)
-+		goto err_unmap;
- done:
-+	return 0;
-+
-+err_unmap:
-+	list_for_each_entry_safe(firstnode, lastnode, &hwreq->tds, td) {
-+		dma_pool_free(hwep->td_pool, firstnode->ptr, firstnode->dma);
-+		list_del_init(&firstnode->td);
-+		firstnode->ptr = NULL;
-+		kfree(firstnode);
-+	}
-+	usb_gadget_unmap_request_by_dev(ci->dev->parent,
-+					&hwreq->req, hwep->dir);
-+err_debounce:
-+	if (hwreq->sgt.sgl)
-+		sglist_do_debounce(hwreq, false);
- 	return ret;
- }
- 
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 768dc5b4bff5..a8b718c969b5 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8082,6 +8082,8 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x88d0, "HP Pavilion 15-eh1xxx (mainboard 88D0)", ALC287_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x88d1, "HP Pavilion 15-eh1xxx (mainboard 88D1)", ALC245_FIXUP_HP_MUTE_LED_V1_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x88dd, "HP Pavilion 15z-ec200", ALC285_FIXUP_HP_MUTE_LED),
++	SND_PCI_QUIRK(0x103c, 0x88e5, "HP Pavilion Gaming 15 dk-2xxx",
++		      ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x88eb, "HP Victus 16-e0xxx", ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x88ed, "HP Victus 16-e0xxx (MB 88ED)",
+ 		      ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT),
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.56.1
 
