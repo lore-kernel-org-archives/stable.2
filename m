@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745000;
-	b=et7c95Lyn4AwYLvJf1Lq+m+JgrrE//bMCbXtw1nYid0Aj+Bhbfzm+W9hwbrfIOr5Q/le
-	 tlHp4D8HGHV7OVf8I4SKw5SDUuQWwHJgcSAm5tZQ0EGnBjj8wjz9fpdthaPQ5XA9EFuZn
-	 2rTvb65EUN8F9JPG9dpU1feJ+3A04/TgrkWJsBzUEoUl3or4zhOFGd+GBr4VSTC+9qgeE
-	 ivsKpskZg8zxDTgIweHbyjLsdy4U0Qb2nmwuNFMDavyhPEtsg82WhnPOPsvrT4CWsExAt
-	 yVGpGbyr1QsBMRBg0k+8aQB/Vx4KSVw5Wc7CfYvCtCJQE3uDbnEYVlqvP5jMxoUEZEw==
+	t=1796745045;
+	b=N4EBIhwEqJFBiQTKg59Um5PqXLK5q9lf3bdspZt/5XJsyDCs59dsok2p27MwBTxpZO3I
+	 uy3usx4bj14BaI6XmbzdtmipXszsDuKOR+hxBDhBktr8l8Pn6ubochhS0KalX/4V7u6u3
+	 Mgu7Q6DznheGAbnuGhBWYGVyvQym7dKu2yx8euNxfpIyPklYc8AKHCNgqjjanLZVcjs6J
+	 HDiRHeCZDgZW4taYKVp2gG6YDBizpg9pU/o+TYiPTcPMgsa/HLDtgrhZfL+owacEiUSgf
+	 8WdFVY/nUF3OpOpU0Tn4EE3jSeWYSRYeiS/aIE3D4OQ06HPQyfQ7Kk2RczeInm0J/Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745000;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8E2/4HztQdtISEv5iP1zb+Y8AhsIS+HjZz2WTAIG3CU=;
-	b=GI9nLKtW5ZoCWUa0VntGIqetlLMqyjzH2nbtuuefWILpRYUbFM4TuttLN26C5EYL8s09
-	 B1yqUBB7RusgYFD+PlkhqqXI/yH565cX2nVStN6Xvan/Mb2vpLU60UzR4E5OGHS9mWrj4
-	 3knHCv6IACVFaTOpVbBNMi0c/0VKyOq7PEMrkbVrbNmC1M6cqRWXLk8Y9n73Opm8mUhTU
-	 Ge9hj+g1R99PQHgpvYHKj4NSkRWC/v+4FiQHk2VC45/BMVTihZegoZNhbFdfuv64QN6qg
-	 rbGC5LVnisc7uURf9QqnDDkpWVVYnYGIY2Mn2hm1v2RXa6tn3bLiwrtgpmRwTpylG9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745045;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=0vgvfxjqJ1Y0xrEQuYaouixwVzyaKUzh7xoCYQ+vo4k=;
+	b=fyiDaoVZRSKoFBQ/DHfhO4MALPYR0Bj2ygfS+XyTaCzzjTcMCo1tcn8CV0GAGJGCAIsM
+	 kcsftvhe+ezbKK/zXD5MHn2icIfJY+8W6LABLxMEyS/oLFlpHx6ck3yZvO9Y+RVx2xfRW
+	 nK7jwTf+kD7Z5O8JCRKvygNqrWg02PuCH6GDwRpXMqMltZ0aGQ8FYhPQxM2Z/6DyS4bA+
+	 dtqSzCM7cZMEG1RcRXP/nEZRSZVjZ9qMe99cp2icPaBv3CFYhgmfQaNDTMtuHOFIr6Zgc
+	 qJfNf4SWeIBJo/Z7y9YYQgjdHDnKU1UlhcbdIueLBxryX6DE16Rv/lO8haqYGjuacgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=es9LJoNh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZd0ypXA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF84606A31D;
-	Tue,  8 Dec 2026 15:50:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBE2606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:50:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=es9LJoNh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E14C61F00936;
-	Tue,  8 Dec 2026 15:49:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZd0ypXA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 422531F0092B;
+	Tue,  8 Dec 2026 15:50:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745000;
-	bh=8E2/4HztQdtISEv5iP1zb+Y8AhsIS+HjZz2WTAIG3CU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=es9LJoNhtwtUP7vBpqslzLt0NYHc5ulY8dE3Y13r+CrKLckHap+GavhnBTG1PdbeN
-	 kyLatZbGTSR8tMv7uXC9P3515HJia+d9UYLaLF0+Mt4IofhGpPa1Jgu279SoHuWsVq
-	 RjZn8YKlxFtfa12F5dE7+3anO0JoVSDrHc4fChdm2T9Sqb3U5Zh5DeRdQIGw1O3t/9
-	 TNxQ2cyS7qRLRXH5HA8MMIBt6dLCKcKp5rRXvvqugicm4W5s1uV9ZjNYWvdYFWcxhp
-	 CjeK8rnD02X+BQ6D0YDw3qu41VdsrYM1nCyvYd9Bhj4BI8uuUvV02I4mZqdCbogqIX
-	 z2CaRzvXETocA==
-Date: Tue, 08 Dec 2026 05:49:59 -1000
-Message-ID: <5ce23cdb007c0c5d29bc26ab04a1f624@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH v3 03/12] cgroup: refuse cgroup.kill below a threaded cgroup
-In-Reply-To: <20261204184041.1489976-4-shakeel.butt@linux.dev>
-References: <20261204184041.1489976-1-shakeel.butt@linux.dev> <20261204184041.1489976-4-shakeel.butt@linux.dev>
+	s=k20260515; t=1796745044;
+	bh=0vgvfxjqJ1Y0xrEQuYaouixwVzyaKUzh7xoCYQ+vo4k=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DZd0ypXAfGYSyZ7OQNEno5x47BAceID9yTXS5YAaRTXluUG+0SRU5gZh35avVMxpR
+	 O9fum9Qu7xzSIAwRyJyPaTVCAt/VEvEnvorQQA1IZ+dzAfjL2WNGuAo9k9+z/AZR/K
+	 x5S4AHr2BiHv82GYPume8aKs3w0mJZVO7+kOoYhxKFonL9eWoG6xMMfbZmnkeY4LPx
+	 YfUGh6TLwg4JJkvBDmsa+iRZpNiEoMmF3VmVVmKvYDjgRInlrBOsf/Xqxpn1+8OafC
+	 vHbaptnQIDN3Yd9r85QX9dnf9dMSK/1cseTMBiqnrGIMZtbVcDgEzVaj8pczMENFFJ
+	 X6bxXCjHXm5iw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Eric Dumazet <edumazet@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y 1/3] inet: move reqsk_queue_alloc() to net/ipv4/inet_connection_sock.c
+Date: Tue,  8 Dec 2026 10:50:41 -0500
+Message-ID: <20261208155015.2713103-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120745-wackiness-moisten-c469@gregkh>
+References: <2026120745-wackiness-moisten-c469@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,22 +60,94 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hello,
+From: Eric Dumazet <edumazet@google.com>
 
-On Fri, Dec 04, 2026 at 10:40:32AM -0800, Shakeel Butt wrote:
-...
-> -	if (cgroup_is_threaded(cgrp))
-> +	if (cgroup_in_threaded_subtree(cgrp))
->  		ret = -EOPNOTSUPP;
+[ Upstream commit d5c539155431cfb93d3ea8080649ea093102a490 ]
 
-Can this test !cgroup_is_valid_domain(cgrp) instead of adding a new
-helper? Then cgroup.kill works only where cgroup.type reads "domain" or
-"domain threaded".
+Only called once from inet_csk_listen_start(), it can be static.
 
-Thanks.
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20260204055147.1682705-2-edumazet@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: 90fecf474972 ("tcp: drain the queues of a listen() that fails")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ include/net/request_sock.h      |  2 --
+ net/core/request_sock.c         | 24 ------------------------
+ net/ipv4/inet_connection_sock.c |  9 +++++++++
+ 3 files changed, 9 insertions(+), 26 deletions(-)
 
---
-tejun
+diff --git a/include/net/request_sock.h b/include/net/request_sock.h
+index ccdbce49f8897..ad0d6663264a3 100644
+--- a/include/net/request_sock.h
++++ b/include/net/request_sock.h
+@@ -195,8 +195,6 @@ struct request_sock_queue {
+ 					     */
+ };
+ 
+-void reqsk_queue_alloc(struct request_sock_queue *queue);
+-
+ void reqsk_fastopen_remove(struct sock *sk, struct request_sock *req,
+ 			   bool reset);
+ 
+diff --git a/net/core/request_sock.c b/net/core/request_sock.c
+index 63de5c635842b..9832f4490d2b6 100644
+--- a/net/core/request_sock.c
++++ b/net/core/request_sock.c
+@@ -16,30 +16,6 @@
+ 
+ #include <net/request_sock.h>
+ 
+-/*
+- * Maximum number of SYN_RECV sockets in queue per LISTEN socket.
+- * One SYN_RECV socket costs about 80bytes on a 32bit machine.
+- * It would be better to replace it with a global counter for all sockets
+- * but then some measure against one socket starving all other sockets
+- * would be needed.
+- *
+- * The minimum value of it is 128. Experiments with real servers show that
+- * it is absolutely not enough even at 100conn/sec. 256 cures most
+- * of problems.
+- * This value is adjusted to 128 for low memory machines,
+- * and it will increase in proportion to the memory of machine.
+- * Note : Dont forget somaxconn that may limit backlog too.
+- */
+-
+-void reqsk_queue_alloc(struct request_sock_queue *queue)
+-{
+-	queue->fastopenq.rskq_rst_head = NULL;
+-	queue->fastopenq.rskq_rst_tail = NULL;
+-	queue->fastopenq.qlen = 0;
+-
+-	queue->rskq_accept_head = NULL;
+-}
+-
+ /*
+  * This function is called to set a Fast Open socket's "fastopen_rsk" field
+  * to NULL when a TFO socket no longer needs to access the request_sock.
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index 102f7b9a0ebf3..9b3925f59c669 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1398,6 +1398,15 @@ static int inet_ulp_can_listen(const struct sock *sk)
+ 	return 0;
+ }
+ 
++static void reqsk_queue_alloc(struct request_sock_queue *queue)
++{
++	queue->fastopenq.rskq_rst_head = NULL;
++	queue->fastopenq.rskq_rst_tail = NULL;
++	queue->fastopenq.qlen = 0;
++
++	queue->rskq_accept_head = NULL;
++}
++
+ int inet_csk_listen_start(struct sock *sk)
+ {
+ 	struct inet_connection_sock *icsk = inet_csk(sk);
+-- 
+2.53.0
+
