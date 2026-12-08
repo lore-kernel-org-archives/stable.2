@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719420;
-	b=F3/XKkDQxZHUyanCCzYoIsQmHKauW46484KVLGWwG83dm6/b9m8IZk1kLCyOgrgVXiTV
-	 FAHgpMb95QKLCH+9R8n2BhXhx1wHa0xjrX9h5pmJke1hEtF0vpzgTh5Fj5pKIpqBJjpsM
-	 fkixnrpWioy/h0WmKgcUMmEcTT/rWQXcnGHXB8NUndS2n7K0AJXAgqd9O4qQuLoS6ryYE
-	 vrrvay4tsF2vkv6u8szeKpgaoE+YVaEza1jQouNS15+zm6jEbS+1Efqxwq59uS9x55EGX
-	 c7gsTqRnKlCiXv58Imgz6kNzr0Ez4mBar3PsHAZ/FgKG0rptr+nNhI7Hk/ImG4Ppdkg==
+	t=1796719439;
+	b=r02rdGBOmiRtjouwITKV2//Qi22ew7daCpVtf6csXjnIuxNXxbTJpNBMczelM4hHEabC
+	 leayO1ny1qimtWsIDoxW8rfYElgrf+7sXl8QQdPohoalfr7KpYmanpb33Mhbha662JPvx
+	 6IZLxbJ5gJHnaDgDbj9EyMVYORIYq6ZwdJUaEh15XBQLcL3tCujSE2wOpy7k2LuiEPppS
+	 aJFHVHx+ISZkI1bg/uyn5cfgMqEDbtBU1BsZfcW3t55l5XY+G8ZI+lnCJs7tD6fbL1wYJ
+	 EktZbcrF25iGxN0ztOg9PcBggcKWbLvhxiqJPc5ZHvfIm0toTuVJKwvgbwCVOAORWSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719439;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Fitwo7w3iST9UKQ7Td4sMEX9A8DcanZoicY/hu1VCbA=;
-	b=E3J45YTsCqxipdN/JCOKrxapYCcb/stI4OULMbNwSGHNeO/vo5sL8uQuU6GWtwf6P/Od
-	 4rIg2e2h4wuWhtousM9xnl5vJsNoKQ287PKRVv9IE9TVkVmjEvtOqlnn/jsAPxyWd7TPW
-	 QpPIAYS7OXwe7kJTwE5mgvv7VtTwJlmNeCSDPJ+ZGYVZPObHF/yofmOf+qYpNWCQoC7T6
-	 sc5Ioz122FL+CJrElLqVD4CNmcoA7IB8ODfSHVFQXVCc+N087leoOvy4D9Ztw6w/WoPzZ
-	 IMpQQeexuKZ1EyN/o/Jf5HHBZ3Jrg/WDQHc83NaQIj5rLYGt+piBtweJTUEBvE7o1vA==
+	bh=+4VeOJ9ZjUQJm5TSmh4USsqKn7ujImDN3gD+DWEkkmE=;
+	b=Y9PoiD25JXc6Zqh6S6KIO8vLj9j15WbtUMKm7P/Ekioor544x2EDC/GEVGYV4NB9msA6
+	 7ioajD0O5XIOg/GR/GWT8UpTk0q6TS7MQDFvKD/Kv3xrNyJiEqeDYLcbi8e08hixpc6MP
+	 S6D26kOktHMtSivV1XEu7eD0rqcX7UEsGzG2SvGun+F3IYQbapUTXeH3zHThQDECEjSwe
+	 C9RU5BzmFtmE2mUkvpFhUT3cUfL7say5HGYuHLzIxvfXhwJTkaQbsHn2D5t1h6fl+7Hsn
+	 b+dBMghx0lho11oZ0PZJ5IpJIqVavjq0CTAmqGs18ANNXw8zCD0l8aYeCQz9mpgTeGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BS05gX+k;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jnTrH0tV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78347606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:43:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60285606A682
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:43:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BS05gX+k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61E01F0092B;
-	Tue,  8 Dec 2026 08:43:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jnTrH0tV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA24F1F00A11;
+	Tue,  8 Dec 2026 08:43:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796719420;
-	bh=Fitwo7w3iST9UKQ7Td4sMEX9A8DcanZoicY/hu1VCbA=;
+	s=korg; t=1796719439;
+	bh=+4VeOJ9ZjUQJm5TSmh4USsqKn7ujImDN3gD+DWEkkmE=;
 	h=Subject:To:Cc:From:Date;
-	b=BS05gX+k/12urNL7vD7NmiTWqEgBjmcVbAvdQJvtef/Ts9bsJPpg6YkAinJtVzlSI
-	 ZrCZQ43/YUpY4Qc1byyPxlOzF1dXC++tRg+kHyp3XcIGbqN69htxHkQ5T9dhiQhvn0
-	 63/cqhdrH1Tpgx+giRtztFSATNiGvoXukSwGwYXU=
-Subject: FAILED: patch "[PATCH] lsm: put the copy up creds when an LSM hook fails" failed to apply to 6.1-stable tree
-To: mason@kernel.org,amir73il@gmail.com,paul@paul-moore.com
+	b=jnTrH0tVlZXG5AbRPcgeoYRyHr1uWYftyP4XLvpTzFXkKd2gK8hL3Qujz6hfoYw+c
+	 we4Qu4gBnPzmxaaG/QinhYmQ2KhdAXWoYMxuceOSB/i6LtNiENJt9YIFNZmwETvsDJ
+	 rkyz3RBziHX8Z8tLL+6X/kWMQwmqegPw6kFV7F5o=
+Subject: FAILED: patch "[PATCH] net: fix xfrm_state refcount underflow and leak in skb_ext" failed to apply to 7.3-stable tree
+To: bsdhenrymartin@gmail.com,pabeni@redhat.com,zerodayzhao@tencent.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 17:43:28 +0900
-Message-ID: <2026120828-veto-playhouse-f002@gregkh>
+Date: Tue, 08 Dec 2026 17:43:55 +0900
+Message-ID: <2026120855-dingbat-docile-7e80@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x 1868b4bac64325bf0059bd141d0185c0de5469c7
+git cherry-pick -x 0f48b1d42710f417bfb005f776423cd740ca86b5
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120828-veto-playhouse-f002@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120855-dingbat-docile-7e80@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,70 +79,289 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 1868b4bac64325bf0059bd141d0185c0de5469c7 Mon Sep 17 00:00:00 2001
-From: Chris Mason <mason@kernel.org>
-Date: Fri, 20 Nov 2026 08:37:16 +0100
-Subject: [PATCH] lsm: put the copy up creds when an LSM hook fails
+From 0f48b1d42710f417bfb005f776423cd740ca86b5 Mon Sep 17 00:00:00 2001
+From: Henry Martin <bsdhenrymartin@gmail.com>
+Date: Wed, 25 Nov 2026 10:07:17 +0800
+Subject: [PATCH] net: fix xfrm_state refcount underflow and leak in skb_ext
+ COW
 
-security_inode_copy_up() leaks a struct cred when one LSM allocates new
-creds for an overlayfs copy up and a later LSM then denies the copy up.
-One such pair is SELinux and a BPF LSM program that denies
-inode_copy_up. Enabling both LSMs and loading the program requires
-root. After that, each denied copy up leaks one struct cred, no matter
-which user triggers it.
+skb_ext_maybe_cow() re-acquires the SEC_PATH xfrm_state references for a
+copied extension chunk, gated on the source skb's active bit, while the
+release side (__skb_ext_put()) is gated on the chunk's
+offset[SEC_PATH].
 
-The hook calls each enabled LSM in turn. SELinux or Smack allocates the
-creds and returns them through a pointer argument of the hook. A later
-LSM can still return an error, and the hook then returns that error with
-the creds still allocated. Its kernel-doc does not say that the caller
-owns them on error, and the only caller, overlayfs, does not put them.
+__skb_ext_del(SKB_EXT_SEC_PATH) on a shared chunk (refcnt > 1) only
+clears the skb's active bit: the chunk keeps offset[SEC_PATH] and
+sp->len, because the remaining sharers still use them.  A later
+skb_ext_add() COWs such a chunk; the copy carries the SEC_PATH data, but
+with the active bit clear no references are taken for it.  When the copy
+is freed, __skb_ext_put() puts sp->len references that were never
+acquired, underflowing the refcount of every xfrm_state in the sec_path.
+The state is destroyed while still hashed in the SAD and is dereferenced
+by later packet input.  On v7.4-rc4, as an unprivileged user:
 
-Reproduced with SELinux and such a BPF LSM program: 36000 failed opens
-and chmods by an unprivileged user on an overlayfs mount left 36000
-struct cred objects allocated, which kmemleak reported.
+    WARNING: net/xfrm/xfrm_state.c:805 at __xfrm_state_destroy
+    BUG: KASAN: slab-use-after-free in xfrm_input_state_lookup
+    ...
+    Freed by task ...:
+     xfrm_state_gc_task
+     __xfrm_state_destroy
 
-Fix this by putting the creds in security_inode_copy_up() when the hook
-fails, so the caller gets either creds that it owns or none.
+The MCTP flow slot has the same take/put asymmetry, so fix both slots:
 
+ - skb_ext_maybe_cow(): a copy of a slot that exists but is not active
+   keeps no references (sp->len = 0, flow->key = NULL); they stay with
+   the old chunk.  The slot itself is kept, since skb_ext_add() must not
+   append a second slot for the same id.
+
+ - skb_ext_add(): when it reuses such a slot, the chunk is not shared,
+   so release the references the slot still owns before reusing it.
+   Otherwise secpath_set() zeroes sp->len in place and leaks them; this
+   case predates the COW path.
+
+Nothing passes SKB_EXT_MCTP to __skb_ext_del() today, so the MCTP half
+is not reachable yet, but nothing in the code enforces that.
+
+This issue was discovered by Tencent CodeBuddy Security.
+
+Reported-by: zeroday zhao <zerodayzhao@tencent.com>
+Fixes: 4165079ba328d ("net: switch secpath to use skb extension infrastructure")
 Cc: stable@vger.kernel.org
-Fixes: d8ad8b496184 ("security, overlayfs: provide copy up security hook for unioned files")
-Signed-off-by: Chris Mason <mason@kernel.org>
-[amir: put the creds in security_inode_copy_up() instead of in overlayfs]
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+Link: https://patch.msgid.link/20261125020718.261041-1-bsdhenrymartin@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 
-diff --git a/security/security.c b/security/security.c
-index f6583d507395..ad382afbff27 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -2314,18 +2314,26 @@ void security_inode_getlsmprop(struct inode *inode, struct lsm_prop *prop)
- /**
-  * security_inode_copy_up() - Create new creds for an overlayfs copy-up op
-  * @src: union dentry of copy-up file
-- * @new: newly created creds
-+ * @new: newly created creds, must point to NULL on entry
-  *
-  * A file is about to be copied up from lower layer to upper layer of overlay
-  * filesystem. Security module can prepare a set of new creds and modify as
-  * need be and return new creds. Caller will switch to new creds temporarily to
-  * create new file and release newly allocated creds.
-  *
-- * Return: Returns 0 on success or a negative error code on error.
-+ * Return: Returns 0 on success or a negative error code on error, in which
-+ *         case @new is left pointing to NULL.
-  */
- int security_inode_copy_up(struct dentry *src, struct cred **new)
- {
--	return call_int_hook(inode_copy_up, src, new);
-+	int rc = call_int_hook(inode_copy_up, src, new);
-+
-+	/* An earlier LSM may have prepared creds before a later one failed */
-+	if (unlikely(rc < 0) && *new) {
-+		put_cred(*new);
-+		*new = NULL;
-+	}
-+	return rc;
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 6c496e881b3d..8ac7ad1378a1 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -7356,6 +7356,126 @@ struct skb_ext *__skb_ext_alloc(gfp_t flags)
+ 	return new;
  }
- EXPORT_SYMBOL(security_inode_copy_up);
  
++#ifdef CONFIG_XFRM
++static void skb_ext_put_sp(struct sec_path *sp)
++{
++	unsigned int i;
++
++	if (!sp->len)
++		return;
++
++	for (i = 0; i < sp->len; i++)
++		xfrm_state_put(sp->xvec[i]);
++	sp->len = 0;
++}
++#endif
++
++#ifdef CONFIG_MCTP_FLOWS
++static void skb_ext_put_mctp(struct mctp_flow *flow)
++{
++	if (!flow->key)
++		return;
++
++	mctp_key_unref(flow->key);
++	flow->key = NULL;
++}
++#endif
++
++/* Release the references owned by one slot of an extension chunk. */
++static void skb_ext_put_slot(struct skb_ext *ext, enum skb_ext_id id)
++{
++	if (!__skb_ext_exist(ext, id))
++		return;
++
++	switch (id) {
++#ifdef CONFIG_XFRM
++	case SKB_EXT_SEC_PATH:
++		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
++		break;
++#endif
++#ifdef CONFIG_MCTP_FLOWS
++	case SKB_EXT_MCTP:
++		skb_ext_put_mctp(skb_ext_get_ptr(ext, SKB_EXT_MCTP));
++		break;
++#endif
++	default:
++		break;
++	}
++}
++
++/* Release the references of every slot of an extension chunk. */
++static void skb_ext_put_refs(struct skb_ext *ext)
++{
++	enum skb_ext_id id;
++
++	for (id = 0; id < SKB_EXT_NUM; id++)
++		skb_ext_put_slot(ext, id);
++}
++
++/*
++ * A COW copy carries the data of every slot, but only the slots that
++ * are active on the source skb may own references.  For an inactive
++ * slot the references stay with the old chunk.
++ */
++static void skb_ext_copy_refs(struct skb_ext *old, struct skb_ext *new,
++			      unsigned int old_active)
++{
++	enum skb_ext_id id;
++
++	for (id = 0; id < SKB_EXT_NUM; id++) {
++		if (!__skb_ext_exist(old, id))
++			continue;
++
++		switch (id) {
++#ifdef CONFIG_XFRM
++		case SKB_EXT_SEC_PATH: {
++			struct sec_path *sp;
++
++			sp = skb_ext_get_ptr(old, SKB_EXT_SEC_PATH);
++			if (old_active & (1 << id)) {
++				unsigned int i;
++
++				for (i = 0; i < sp->len; i++)
++					xfrm_state_hold(sp->xvec[i]);
++			} else {
++				struct sec_path *new_sp;
++
++				new_sp = skb_ext_get_ptr(new, SKB_EXT_SEC_PATH);
++				new_sp->len = 0;
++			}
++			break;
++		}
++#endif
++#ifdef CONFIG_MCTP_FLOWS
++		case SKB_EXT_MCTP: {
++			struct mctp_flow *flow;
++
++			flow = skb_ext_get_ptr(old, SKB_EXT_MCTP);
++			if (old_active & (1 << id)) {
++				if (flow->key)
++					refcount_inc(&flow->key->refs);
++			} else {
++				struct mctp_flow *new_flow;
++
++				new_flow = skb_ext_get_ptr(new, SKB_EXT_MCTP);
++				new_flow->key = NULL;
++			}
++			break;
++		}
++#endif
++		default:
++			break;
++		}
++	}
++}
++
++/*
++ * A slot that exists in the chunk but is not active must not own
++ * references: they belong to the chunk and are dropped by
++ * __skb_ext_put() when the chunk is freed, or released by
++ * skb_ext_add() when the slot is reused.  A COW copy of such a slot
++ * must therefore not take references for it.
++ */
+ static struct skb_ext *skb_ext_maybe_cow(struct skb_ext *old,
+ 					 unsigned int old_active)
+ {
+@@ -7371,23 +7491,7 @@ static struct skb_ext *skb_ext_maybe_cow(struct skb_ext *old,
+ 	memcpy(new, old, old->chunks * SKB_EXT_ALIGN_VALUE);
+ 	refcount_set(&new->refcnt, 1);
+ 
+-#ifdef CONFIG_XFRM
+-	if (old_active & (1 << SKB_EXT_SEC_PATH)) {
+-		struct sec_path *sp = skb_ext_get_ptr(old, SKB_EXT_SEC_PATH);
+-		unsigned int i;
+-
+-		for (i = 0; i < sp->len; i++)
+-			xfrm_state_hold(sp->xvec[i]);
+-	}
+-#endif
+-#ifdef CONFIG_MCTP_FLOWS
+-	if (old_active & (1 << SKB_EXT_MCTP)) {
+-		struct mctp_flow *flow = skb_ext_get_ptr(old, SKB_EXT_MCTP);
+-
+-		if (flow->key)
+-			refcount_inc(&flow->key->refs);
+-	}
+-#endif
++	skb_ext_copy_refs(old, new, old_active);
+ 	__skb_ext_put(old);
+ 	return new;
+ }
+@@ -7443,8 +7547,11 @@ void *skb_ext_add(struct sk_buff *skb, enum skb_ext_id id)
+ 		if (!new)
+ 			return NULL;
+ 
+-		if (__skb_ext_exist(new, id))
++		if (__skb_ext_exist(new, id)) {
++			if (!(skb->active_extensions & (1 << id)))
++				skb_ext_put_slot(new, id);
+ 			goto set_active;
++		}
+ 
+ 		newoff = new->chunks;
+ 	} else {
+@@ -7466,31 +7573,6 @@ void *skb_ext_add(struct sk_buff *skb, enum skb_ext_id id)
+ }
+ EXPORT_SYMBOL(skb_ext_add);
+ 
+-#ifdef CONFIG_XFRM
+-static void skb_ext_put_sp(struct sec_path *sp)
+-{
+-	unsigned int i;
+-
+-	if (!sp->len)
+-		return;
+-
+-	for (i = 0; i < sp->len; i++)
+-		xfrm_state_put(sp->xvec[i]);
+-	sp->len = 0;
+-}
+-#endif
+-
+-#ifdef CONFIG_MCTP_FLOWS
+-static void skb_ext_put_mctp(struct mctp_flow *flow)
+-{
+-	if (!flow->key)
+-		return;
+-
+-	mctp_key_unref(flow->key);
+-	flow->key = NULL;
+-}
+-#endif
+-
+ void __skb_ext_del(struct sk_buff *skb, enum skb_ext_id id)
+ {
+ 	struct skb_ext *ext = skb->extensions;
+@@ -7505,14 +7587,7 @@ void __skb_ext_del(struct sk_buff *skb, enum skb_ext_id id)
+ 	if (refcount_read(&ext->refcnt) > 1)
+ 		return;
+ 
+-#ifdef CONFIG_XFRM
+-	if (id == SKB_EXT_SEC_PATH)
+-		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
+-#endif
+-#ifdef CONFIG_MCTP_FLOWS
+-	if (id == SKB_EXT_MCTP)
+-		skb_ext_put_mctp(skb_ext_get_ptr(ext, SKB_EXT_MCTP));
+-#endif
++	skb_ext_put_slot(ext, id);
+ }
+ EXPORT_SYMBOL(__skb_ext_del);
+ 
+@@ -7527,14 +7602,7 @@ void __skb_ext_put(struct skb_ext *ext)
+ 	if (!refcount_dec_and_test(&ext->refcnt))
+ 		return;
+ free_now:
+-#ifdef CONFIG_XFRM
+-	if (__skb_ext_exist(ext, SKB_EXT_SEC_PATH))
+-		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
+-#endif
+-#ifdef CONFIG_MCTP_FLOWS
+-	if (__skb_ext_exist(ext, SKB_EXT_MCTP))
+-		skb_ext_put_mctp(skb_ext_get_ptr(ext, SKB_EXT_MCTP));
+-#endif
++	skb_ext_put_refs(ext);
+ 
+ 	kmem_cache_free(skbuff_ext_cache, ext);
+ }
 
