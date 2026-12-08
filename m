@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741603;
-	b=V/J+tOiNewP/LCttCPbMBAZNiFcTMGutmnJnX+uGA6YEVnmOqWJlkgEVjBH07wWfvT9F
-	 Q4LV/cyJlMzDQ8+eOYeFUnyvkZcJRFVv/E65mVOK5ZOb2iIMx8BbY3e9tJob+oVA04SFr
-	 T1wVfvax/Q0lGkCkaFk33vjZRrEC8B02V2k7d5AmvgNJA51ZbQN2j+DKeaotRy6X3fy8B
-	 JpxszoG7qTyCIAxEdQH6uj0/LE+w4k85MIPzELaf1ZG1J9d8uTCgFpH9Debk6qDGclW6L
-	 QUZvU3hY0fD6gMvaieBCMBK65xymLUzRynQpeKEBZR1XBD5rq/xcMzqF3t09sWsz2PQ==
+	t=1796741631;
+	b=kjMqX6qwpi66PClETPiYMC43ErhBRLnbXLR5BhIDy99gVY6MBJ1E4BS3W2LZuyHx+FT8
+	 maF9uUPIBjh+eeVxYw/txinHABIlvoJD9V3xm9eQeRN3VzUb3yplvkdy8QCy6q6jK6+dn
+	 CFTMxT9FoxJT/ecHgRoSYGF7PTRjWU/CLIjuPQNot5JBLgByEISgAXAegWIStc6ZxElJd
+	 L+gHyXpgQrtek+a3mYaL/aE43XpFoKOrOIt06shCbMRQOLxnUt/yxYn3rMNFcuKrIs2hr
+	 BjXIyYobWTy4Md3paPt3k4kaNDXxKeViozUD/YaCCTTw54up/gYy/5H8FBgfoBQXzIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741631;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=2U1ohA0sZnRD5U5GrBZ4rMdV7lrjT3tl0D7Q+Ke0FCU=;
-	b=QS90zK4ByHn0LY8q5aJbDi4DVFbKWGYvvPG+nOW0uVnNC5Et4b5taBiGiK4tWYgZFCis
-	 6SeT0oI9ZrLLgGzYJpbyuc6bDWi1zWyooTFigYOv+tboaYy2/TaNIPj5GOQmSBYqD1X/P
-	 ZDpjQo20AVeemaKwgyUo1aIxexcQnIPIO27Ko+GhNHLwfuzU9km/OB3TY7DlnMknKWxb7
-	 SY7dQ4c7Ir1Q1cCFTRikyAPGPgNiaEPj169/ziOUMwH0Y0vSYHZyZLVVTfc5Zhc+X6Tfe
-	 HWzcQ+3VYYvJJ1CTNAqUQNcgawD8EFBAU/W3ZLBUO4Z9BE5itThgI7C7CC7cl9SQ/VA==
+	bh=X5VFjDJJX/2wJ+5w6ugUm/XYcaRUpp7lyh7uOs26l9w=;
+	b=D6MrJApkJTLX09RE/opwMgZCdDbGNLp4u/3hPJllJAzEC/OJHJQUrOGV7WzZOWiww/bp
+	 zf05rrZCK3+O9bOdmEGAsv1yQtxk+sdQSo7BXzYCdeiyteDPQJOovlUvqNQKV4Xkarw+v
+	 pFZTAoXHeGC6qx8EbLEdCGbf6GH7c0OBtrTZs7tKvEfr+UqOnAURPDmJA79yeKs8CcE1j
+	 GKkcx/EFzLwDl7rtV4pswQHXVYOeO/fHMYdA4ugk818P5ifAtBMtkS6c+PJ0CU9VdzWgV
+	 TFOKQkj4YWrtGnm2KC2v9hwrBVeSVAUAc9JSlnrmpp5R6r76dyWg1AAFf7XSw3hHIyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuedUQV6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaOtCg5w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2213D606A31D;
-	Tue,  8 Dec 2026 14:53:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF565606A335;
+	Tue,  8 Dec 2026 14:53:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuedUQV6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4122F1F0092B;
-	Tue,  8 Dec 2026 14:53:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaOtCg5w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B194E1F0092B;
+	Tue,  8 Dec 2026 14:53:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741602;
-	bh=2U1ohA0sZnRD5U5GrBZ4rMdV7lrjT3tl0D7Q+Ke0FCU=;
+	s=k20260515; t=1796741631;
+	bh=X5VFjDJJX/2wJ+5w6ugUm/XYcaRUpp7lyh7uOs26l9w=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=iuedUQV6w9fV6h7iIfCRhN1yNKmqs2HtyFfs/akUhRJmI2OR0Bueb5JMfEX1f25WV
-	 3GBwHG9MXycIxcYulvROLKcxZOfmN+gpUPRdQ5KmhkFYv4iHQmjyxicSYkv0yaHwxM
-	 TbZjoDlUTcDhmojh6gGaR/xaGYvdOm6vaTEt/Xsx6/xMqGbIF+retsixL/HD7onnzW
-	 +fNtIJgpgN8HJtkCrezerZZS2CpYgaYXFvmknko3D1wyMMVy2zjnRFAmr12kNpCH32
-	 bk/4TUTM9REKkDu2iBQeHcYReGMplTb2a0tgIQijcX6nk/lPjtccXYQx6gh+vEWbki
-	 IQWHy3QcK5UQw==
+	b=OaOtCg5wfoA+MvSbm3oix/l/ZMXzwf3Tds5muv3ugaVbSS13bS91uYphs6yBslt2w
+	 UyA3xo4xfI12o35SPqoeq1wk1tV7I9Sibtg5P+5aBjhLirEnzpHN9bbzFMXJT+uI/B
+	 9FnCP5KMqkFEQsFfzXyyNEnZdm7Z9BaLUGK1nSMKNqY/zxWOV91tz7L03itvkzqolF
+	 T6h4D98Y9LUjyDmPxBMStcLDA0oXnOzNNjWJJOcBr84LzG2nvRLchFLcP5nLAEYa+L
+	 MBPqYj5/Fz12yKtww5J5oW9KFMnjVUo6kJc6acxsEt5gXgJk8WXkupKnPjMwWtRn2g
+	 AoYN5e3zAHpnA==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:50:04 +0100
-Subject: [PATCH v3 12/33] fs/proc/task_mmu: don't clear VM_SOFTDIRTY on
- hugetlb VMAs
+Date: Tue, 08 Dec 2026 15:50:06 +0100
+Subject: [PATCH v3 14/33] hugetlbfs: don't zero poisoned pages in a hole
+ punch
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-12-c58829b0625c@kernel.org>
+Message-Id: <20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -99,68 +99,61 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  stable@vger.kernel.org, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
  "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2000; i=david@kernel.org;
- h=from:subject:message-id; bh=Lba8S/7c4V7uwlF+nHqzrj+LAO8DEBm4Gxb903aguQs=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCXcgttCHBeWqG0saH7y6tea+x/j9h/z9Y0KuNE/9
- dyuzd+udZSyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRJzYMf2WWROy8mnPAUCra
- kP9jyZ9AUW2ex+Ut2XEbhOcxH096cZ6R4VTGk/wF/R9vxsf6GBwJa+zfnmbJyNkpOm8Bm1V8e3k
- FLwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1890; i=david@kernel.org;
+ h=from:subject:message-id; bh=DA+R0LYE1WfklsQX7Mj5B02IwTiKxhDP+HYPEhsU2ws=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCVY7J+vWR4WetEr6OtJv7IbB1Tn6gY/3Ktd+EdjZ
+ bTbjG0vO0pZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZjIyx+MDB2dk5d+vX79a5v/
+ RKkrYnMXXkuS3/+y5Y2gyAOxjkV9Z2Yx/DP/8MslqFny/+Xyot2Z0n/l/79PjlpvuSV/ncjRBmH
+ rRewA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-hugetlb does not support soft-dirty tracking: since commit f96f7a40874d
-("mm/hugetlb: fix hugetlb not supporting softdirty tracking"),
-vma_wants_writenotify() ignores VM_SOFTDIRTY for hugetlb VMAs, and
-clear_refs never clears the soft-dirty bits of hugetlb entries.
+Since commit 8625147cafaa ("hugetlbfs: don't delete error page from
+pagecache"), a poisoned hugetlb folio stays in the page cache, and we
+must not access its poisoned pages.
 
-However, clear_refs still clears VM_SOFTDIRTY on hugetlb VMAs. With
-CONFIG_MEM_SOFT_DIRTY, a FOLL_FORCE write to a private hugetlb mapping
-without VM_WRITE can then loop in __get_user_pages() until the task is
-killed, with the mmap_lock held for reading:
+However, hugetlbfs_zero_partial_page() zeroes the partial folio of an
+unaligned hole punch without checking for poison, which can cause
+issues like machine-checks.
 
-    __get_user_pages()
-    retry:
-      follow_page_mask()
-        follow_huge_pmd()
-          can_follow_write_pmd()
-            pmd_needs_soft_dirty_wp() is true
-          returns NULL
-      faultin_page()
-        hugetlb_wp()
-          set_huge_ptep_maybe_writable()
-            no VM_WRITE: the entry stays as it is
-        returns 0
-      goto retry
+Let's fix it by simply not zeroing poisoned folios. We don't really care
+about their content: the folio can no longer be mapped, and read() only
+returns data up to the first poisoned page.
 
-Let's fix it by not clearing VM_SOFTDIRTY on hugetlb VMAs, so we always
-treat hugetlb pages as soft-dirty.
+Only zeroing the pages that are not poisoned would need more thought, as
+we cannot reliably identify the poisoned pages; that is future work.
 
-This has low urgency, as the loop can be killed.
+Note that a folio that gets poisoned concurrently, after we checked it,
+can still be zeroed, and sync'ing with memory failure handling is also
+left as future work.
 
-Fixes: 052ccfbcc6cd ("mm/hugetlb: support FOLL_FORCE|FOLL_WRITE")
+This has low urgency, as it requires a hole punch on a poisoned folio.
+
+Fixes: 8625147cafaa ("hugetlbfs: don't delete error page from pagecache")
 Cc: stable@vger.kernel.org
 Reported-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Jiaqi Yan <jiaqiyan@google.com>
 Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- fs/proc/task_mmu.c | 3 +++
- 1 file changed, 3 insertions(+)
+ fs/hugetlbfs/inode.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index d2a524c6ad4b9..de8eded04e32a 100644
---- a/fs/proc/task_mmu.c
-+++ b/fs/proc/task_mmu.c
-@@ -1802,6 +1802,9 @@ static ssize_t clear_refs_write(struct file *file, const char __user *buf,
+diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+index 8ac8925d7ad8b..dd0cc0384a181 100644
+--- a/fs/hugetlbfs/inode.c
++++ b/fs/hugetlbfs/inode.c
+@@ -656,7 +656,8 @@ static void hugetlbfs_zero_partial_page(struct hstate *h,
+ 	if (!end)
+ 		end = huge_page_size(h);
  
- 		if (type == CLEAR_REFS_SOFT_DIRTY) {
- 			for_each_vma(vmi, vma) {
-+				/* hugetlb does not support soft-dirty tracking. */
-+				if (vma_is_hugetlb(vma))
-+					continue;
- 				if (!(vma->vm_flags & VM_SOFTDIRTY))
- 					continue;
- 				vm_flags_clear(vma, VM_SOFTDIRTY);
+-	folio_zero_segment(folio, (size_t)start, (size_t)end);
++	if (!folio_test_hwpoison(folio))
++		folio_zero_segment(folio, (size_t)start, (size_t)end);
+ 
+ 	folio_unlock(folio);
+ 	folio_put(folio);
 
 -- 
 2.56.1
