@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796736386;
-	b=qPfW2KJJ4fFNhKYqAwsL+qNoZw8Vu+l9KIOXZh5nlVfV7LlR0AmU6BybOATRcYiaLHeD
-	 m3qIakVOH+XmwBJ9vZLq3m/wXvWBNcbC4vLdoPZecv7UFPCJEDsexP6uu/inE6D1WH4yP
-	 5XawLKBOm5s8dOBVkKbo61TBU2J97F20TRXtqkgws3t9GjHYRr6oKJ17EP45KhTThRerJ
-	 ORCVLQE8XI0vptTVBXDTMy4fo8qJZ4BTwUL2WrTkY4QVU+GRYiFs73Hv5I1WnUFAEHXwV
-	 G2s63OBb9NOwc6DWEb1vq5ztO23MiYzskB48rKsaFKowPXWQWFnsqUcGd4b57MINAZA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736386;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796736455;
+	b=bnYK+x954T4shnGA1aBxAFVQ4Mr1HE5yO3vX3I0TfhsUuYG5WNJ68etg+UFuQeOZKYuH
+	 djInvZn3Wo3csViap+FDibY+ELaelnzouitI7SjeFjDXi9juf5bxVtjjtMiWHoHtAef6O
+	 bjh1iczjCPQD0qFfxIIrxD79xzWtXH5zHJMpa6Rpgedp9QOS2u7IDIIgePLxiuRkxQFJN
+	 SXRwMDlJYa5xfDUI72f2c4cOYmxrZ4lZpf/kOGO+diN/bkeQJ8zxgWa07g/WgnJok9M6A
+	 Oi/cRso4V9OPsqZWwCLSCV+1H+QCMm8BZfUKeQBsJrvR2Gy7liruQcMaxYqWlyTjEHA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736455;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=4khDG5+KY+UR+DAJ/W4fAAsr+gIGfhyvrVOAJCACFhA=;
-	b=ruqHxMWIr+iQj0K+skIVaaWjpIrilc+QdS0fBZm8ZuQmG8faTgL4Xr+6mcuKmGswrOZN
-	 dNDAR6qInpYeEc7Y0HEhCuWThY2p97UcKmjQfgFBBL5iSt8akqlJ17ljtLrRTUWN2jheg
-	 GZMQv51wRC6ffO3rTW21nsDRuuXZs1HGGE2Z8U/yMMAzOYgHEDkRAb4IsBSfdoQPBHhc5
-	 Kx5syBlWQcPVHIiBPV7g2cLp3oKyqeATCEcXq6CpJVdrwXlJAQhvSpbc5uLgCvEMhPniG
-	 HUgQvB63bgniiIJzM39lMHLA907TcubN7HAFlxJNdEayYESVHiJ1KHg7+oETOoCYRlw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hHjqz3gC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
-Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	bh=Su+8YkQouPAMMOY2EdMXtrmDanHcnvC2MKGbYcp0g4M=;
+	b=bAJfKQNmmUKuovoqa74wwQ1gCjA2j51gaPoIpwaS2gU/ofsVh5CT2ezIWvbmsbnhdKoA
+	 njX2PWjmBK5Gx6yib3uhJfsM3cChseG1JktPu0ZKWuD44HEhcyHgIshXAF5pt2nASXSzd
+	 MVNBGZvaburwghBQD95WTsx7Tyee9uLGlc6iPM0ze0tQxTE6Q/EPvWyFQvpkILkPDDXIq
+	 GGYDkXHYWIaSuTpMLf85iMZTdq0c4kwFcoXscCecfqSmi9aWpTtuMyqa9ARdekScovMR6
+	 9YIkbjLTeMd7wJDF6VGaVQFrKqPOgjPVynKW8hmdzixJm/+9pcBb2GWBi1403eqZVOA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7d6Lfi8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 259D5606A330
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 13:26:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 259D5606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81896606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 13:27:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hHjqz3gC
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5be4b61fd3dso4875110e87.3
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 05:26:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796736384; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KtdsAruFLExhsjcHzYAkqE/RqHORdQk2EyCgRWKaLmUWyJLYv7iyy2gZaiKV/FQGWt
-         bt1a6gu+IIRYTiC1WMz1gTTAWIKq2k28v1wDstlbNp/S8n9CWTX5Sj2i/8/oPfb82PZs
-         SRjygDqRJmVdaeBgg8slfH6VU6Wo5WA73QKJAC4QCC9EjdbpNxo758u22BvwOy25WctH
-         z08B0Q7UCYCY2XkMjzqMUn1aaebDrwusvwTptTQlxSdjiWwbrgzchQw24EAPkCVk4uew
-         3AXCREJ91JtixhI/ZUpSZFlhVk81GMZjko7eDkQAUF0RJP2mffqPsO2hNEOxtz3Oy/Ge
-         x4Vg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4khDG5+KY+UR+DAJ/W4fAAsr+gIGfhyvrVOAJCACFhA=;
-        fh=PmCZfe4SpfKf3zKDV6V+JCIWtxWBhstPhrqePa8vs3s=;
-        b=AUM5ZyVBT5+YddCBpt3umvUHOHO0Gbxk+zRDfIa0SpmSIYjbAyUwidPi9+cYEtQJ0N
-         K2Cz/gqc1NCd2gSCkmLFw/Ce1/jxF19h9Q9JbStR2qehjas9Zey5uHrgut2UaD6YZEOT
-         R6c65SIoYhItFNl507gBxYtLE+Trmq/JEQge3Zp5Umo6W12NQj1uYKV5dXEOJjOM+31c
-         rUUDpuGv8NwCe/lzbSXCR1hTVsEB1zFaDKt9rOZysFoz4Mhqw2tq+dczXaUtjmxczGkS
-         khERmYe1gBaa01DE0UfFrAEePWuC4qIRocEQs2IqTbRvO7khuea8bGOYfn2HrKvTRYzf
-         5Ahg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796736384; x=1797341184; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4khDG5+KY+UR+DAJ/W4fAAsr+gIGfhyvrVOAJCACFhA=;
-        b=hHjqz3gCrCUFqzHJZxgtap76BGOoQNMlaJmGhxcyuBaNsipR6YsAyRHH5zvBJ+TINQ
-         hdvhqjSbsNjTLZdMV/jM7rV1HcJqjGSaQyYxQzrPVBl4//jV+/jec48wbSYrvmrdudJ4
-         t0IRaxKEJjYxWMso5PgOq5FKUVSN9np3h9DmBxbeRPuU72QTz0Lhxq+VxYdltSq93/ex
-         t9FKksZUTwlV3+ExCu0GnHR5FQ6U3uKKdFmChb/SYk+gqA+8GOBE0IcKgZJDmvbxOezf
-         xakNJRB0qJvfRQFtPPVbDcZ9INnaUN6CtvccjQuDaQCHb1iUud8wDXQ8nLe9pYXNjKgw
-         7cmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796736384; x=1797341184;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4khDG5+KY+UR+DAJ/W4fAAsr+gIGfhyvrVOAJCACFhA=;
-        b=EKmFJsaB5VHnk3nvK67axa7Cz1KnGLjis41klOGvuaSpmY5WrlGtP7iWVky2/tXQf/
-         uIoyI/DvqtD22D3Mh8skr7z1P4OxibmahA0DogeWg+AHdkZG+Bl+lrLLHTcUP/sycW3d
-         Ff50OFSMV2QLyprkbQmJShELxqkWFun3BWJE443H6ZqrwRkfvwy8onkoCqKGsLbSPFtV
-         NfdlC3G1vL+zRSIJn7mJGClbqas/DvmoeALGSfT32Rh1HF3vPW0/N1u0HOq4Sgeke01h
-         QXDxaopog0F7A+s92sgfMGT/R9YGGGMAj/DcqcAWTrzZCSE0PacGdQABqdirXnnHw0LK
-         WVVA==
-X-Gm-Message-State: AB4q+uF+C0RTogFwnicqogE3DHobEkHl3TOR5VBj0LCXEn7Mc/7ONwAS
-	6Fb0A3OKqCVlztYyUOwXukebhDVVMgZMNaJrD8PjN2EeGHjzrLhNVqttM5Kzfu7Ge7GuEBQ6ooZ
-	/sEIcXwOh/cJ0gHltGdKD0p8+nf1ZCGI=
-X-Gm-Gg: AZFdTZdMDsItgLMRq2NIvprlypcYV/ZoJNcm91xcSaaWiB0oU+mkRGC0rGjllGRsDfR
-	wU9m9t6pCURHW2fiO6XIk8ZC5aZwuu9BaN1b5Aht6BDRzdeHjlNLBOkLvY1yAKVUSA0lJ6dAbXn
-	lWlsJ5YdWf58rnV7UM84YSTIjtcN8bvYF1TAPQRO33hCUiX6/rdkUMS0mD3fWeX4C/Zvc7mPZF2
-	kKtYfFT/JsQk9Ut3utR1qsNnfHOGXr8zsaK44d29fUYWHTeApxXHh3Za2TpFpf33t8RCNN8G0Rz
-	taowTddz925QnlJSq9gWaxPyWC+wU0pfwSbdQY7Cn0GgXSe9M7Iur6Sctrgw0C06QaTkfBnQOjq
-	1essEMhWWjWX0H9wxkmc/PmSKyhcOZsZobIV5nYf+RFT8pylZUiZwLYZBwB70jApDVJ1lY5cIcP
-	Pu/hvtb/p3DrmkKAPmKVMdjcIuthFqY09ry5eCSyTDQ9zXm7A3
-X-Received: by 2002:a05:6512:3b1f:b0:5c3:a326:5e80 with SMTP id
- 2adb3069b0e04-5c3a32660admr1516790e87.4.1796736383904; Tue, 08 Dec 2026
- 05:26:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7d6Lfi8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E943F1F0092B;
+	Tue,  8 Dec 2026 13:27:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796736455;
+	bh=Su+8YkQouPAMMOY2EdMXtrmDanHcnvC2MKGbYcp0g4M=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=X7d6Lfi8B9fpDhK1aBQC7+FsfFjqR+8pCDKTt8FXOXPOfd52Pr1mDSEkQDMJVaAew
+	 oOmqT0gLo+BgtgHMIonRjAEiM86ll7CNXq1rRcdNefuIMtmNcqdiQ6dQN0CQuIf4IS
+	 gSulREac3tkw369KCDYhoqSKBcXooBWIoK0qXqHdIBHJ9fBkID668sdc1BPQI0hAox
+	 W/YlZ0g1ja8CprZI//5sBLyP8OZ1yr2KwY1/tLDTbUfxp9i4+gFjjFA2ux8VZXRBOg
+	 +2gMkBBob8oQqzWWgvsluCwZGCdPMbvzyVSL8JRAQ/MSWXWwgfGJrVY1htGyFv4NsA
+	 G5Ym/wPu1YvHA==
+Message-ID: <2c17745e-e5cd-43ad-b8a8-4e6c81ded7db@kernel.org>
+Date: Tue, 8 Dec 2026 14:27:30 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,146 +51,120 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJr6hDSfRsU7vT3qyO-EzWLQAiFTet6VTrAJDY8F2E8Ur4dkww@mail.gmail.com>
- <684bd175-9a20-4f7e-bc28-dacdc902978d@leemhuis.info>
-In-Reply-To: <684bd175-9a20-4f7e-bc28-dacdc902978d@leemhuis.info>
-From: Matthias Bertschy <matthias.bertschy@gmail.com>
-Date: Tue, 8 Dec 2026 14:26:12 +0100
-X-Gm-Features: Aa3M54rMARFsHDc_WqCl1MIQe1aO5SWD-kmYVLjcsJvnC2qU-ybpG6BNc6nQ-tk
-Message-ID: <CAJr6hDSyq1wEnnB4wZDWsXk+Sv4ea52DRo2-EuGx7Ydso6rzrg@mail.gmail.com>
-Subject: Re: [REGRESSION] 7.1.y: BPF programs on syscall enter tracepoints
- only run on CPUs with a perf event
-To: Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: stable@vger.kernel.org, Steven Rostedt <rostedt@goodmis.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Mykyta Yatsenko <yatsenko@meta.com>, 
-	linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org, 
-	regressions@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/hugetlb: always wait for free_hpage_work in
+ test_pages_isolated()
+To: Hongfu Li <hongfu.li@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Andrew Morton
+ <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Ge Yang <yangge1116@126.com>
+Cc: linux-mm@kvack.org, Hongfu Li <lihongfu@kylinos.cn>,
+ stable@vger.kernel.org
+References: <20261208-for-hugetlb-patch2-v1-1-0ef4fe6c7bed@kylinos.cn>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261208-for-hugetlb-patch2-v1-1-0ef4fe6c7bed@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-You're right, sorry for the noise. I hit this on a distribution kernel
-(Parrot, 7.1.13-based) and only checked that 7.1.y upstream carries the
-same code, not that 7.1.y is still maintained. Mainline and the
-maintained stable/longterm trees order the BPF call before the
-hlist_empty() check, so they are not affected.
+On 12/8/26 14:15, Hongfu Li wrote:
+> From: Hongfu Li <lihongfu@kylinos.cn>
+> 
+> wait_for_freed_hugetlb_folios() skips flush_work(&free_hpage_work)
+> when hpage_freelist is empty, but free_hpage_workfn() calls
+> llist_del_all() first, which leaves hpage_freelist empty, and only then
+> walks the detached chain, restoring the vmemmap and freeing each folio
+> with cond_resched() in between. The list gives no indication that the
+> work is still in progress: while the worker is walking the detached
+> chain, hpage_freelist stays empty and the folios are neither in the
+> hugetlb pool nor in the buddy allocator.
+> 
+> test_pages_isolated() can therefore run in that window, find
+> PageBuddy(page) == false for the folios that are still being freed,
+> and fail with a spurious -EBUSY. cma_alloc() then returns NULL although
+> the memory is already free.
+> 
+> Flush unconditionally; flush_work() returns immediately when the work
+> is not queued or running.
+> 
+> Fixes: 67bab13307c8 ("mm/hugetlb: wait for hugetlb folios to be freed")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+> ---
+>  mm/hugetlb.c | 3 ---
+>  1 file changed, 3 deletions(-)
+> 
+> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+> index a0f25fbb1a74..6264a0495a0d 100644
+> --- a/mm/hugetlb.c
+> +++ b/mm/hugetlb.c
+> @@ -3058,9 +3058,6 @@ int replace_free_hugepage_folios(unsigned long start_pfn, unsigned long end_pfn)
+>  
+>  void wait_for_freed_hugetlb_folios(void)
+>  {
+> -	if (llist_empty(&hpage_freelist))
+> -		return;
+> -
+>  	flush_work(&free_hpage_work);
+>  }
+>  
+> 
+> ---
+> base-commit: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
+> change-id: 20261208-for-hugetlb-patch2-531c0845b3e1
+> 
+> Best regards,
+> --  
+> Hongfu Li <lihongfu@kylinos.cn>
 
-I'll report it to the distribution instead.
+It's probably best if you send multiple hugetlb fixes in one series. Easier to
+track.
 
-#regzbot resolved: only in EOL 7.1.y; reported to the distribution
+-- 
+Cheers,
 
-On Tue, Dec 8, 2026 at 2:21=E2=80=AFPM Thorsten Leemhuis
-<regressions@leemhuis.info> wrote:
->
-> On 12/8/26 13:58, Matthias Bertschy wrote:
-> >
-> > Since v7.1.6, a BPF program attached to a syscall enter tracepoint
-> > (PERF_TYPE_TRACEPOINT + PERF_EVENT_IOC_SET_BPF) no longer runs for
-> > syscalls on CPUs where that tracepoint has no perf event, when the
-> > syscall's enter event reads user memory (execve, openat, ...).
-> >
-> > Tools that attach through perf_event_open(pid=3D-1, cpu=3D0), as
-> > cilium/ebpf does for every tracepoint, now see these syscalls only on
-> > CPU 0. The exit tracepoints are not affected.
-> >
-> > #regzbot introduced: be94a3a77e7e
-> >
-> > Cause
-> > -----
-> >
-> > The 7.1.y backport of 2c2b322acdcc ("tracing: perf: Fix stale head for
-> > perf syscall tracing"), be94a3a77e7e, added this to perf_syscall_enter(=
-),
-> > inside the "if (mayfault)" block:
->
-> Help me out here please, as I seem to miss something: why do you care
-> about 7.1.y? It's EOL upstream for months now. If you are using a
-> downstream vendor kernel based on it, you have to report the problem to
-> the vendor.
->
-> Ciao, Thorsten
->
-> > /* The above may have caused a migration */
-> > head =3D this_cpu_ptr(sys_data->enter_event->perf_events);
-> > if (hlist_empty(head))
-> > return;
-> >
-> > In mainline the same check comes after the BPF program has run:
-> > 57918341dd19 ("bpf: Add sleepable support for classic tracepoint
-> > programs") had already moved perf_call_bpf_enter() in front of every
-> > hlist_empty() check. linux-7.1.y does not have 57918341dd19, so the
-> > new early return skips perf_call_bpf_enter() whenever the current CPU
-> > has no perf event for the tracepoint, even though a BPF program is
-> > attached (valid_prog_array is true).
-> >
-> > perf_syscall_exit() has no such block, so exit programs still run on
-> > every CPU.
-> >
-> > I checked perf_syscall_enter() in the published trees:
-> >
-> >   mainline, v6.19, v7.0, v7.1               OK
-> >   linux-7.1.y v7.1.1 .. v7.1.5              OK
-> >   linux-7.1.y v7.1.6 .. head (v7.1.13)      broken
-> >   linux-7.0.y, 6.19.y, 6.18.y, 6.12.y, 6.6.y   OK (no backport there)
-> >
-> > Reproducer
-> > ----------
-> >
-> > The attached tp_cpu_repro.c (no libbpf, no clang) loads two tracepoint
-> > programs that each increment a per-CPU counter. It attaches them to
-> > syscalls/sys_enter_execve and syscalls/sys_exit_execve with
-> > perf_event_open(pid=3D-1, cpu=3D<C>), runs 50 execve() of /bin/true pin=
-ned
-> > to each CPU and prints both counters per CPU.
-> >
-> >   $ cc -O2 -Wall -o tp_cpu_repro tp_cpu_repro.c
-> >   $ sudo ./tp_cpu_repro 0 50
-> >   kernel 7.1.13+parrot7-amd64, 24 CPUs, perf event opened on cpu 0, 50
-> > execve per CPU
-> >   cpu      enter     exit
-> >   0           50       50
-> >   1            0       50   <-- enter missed
-> >   2            0       50   <-- enter missed
-> >   [... same for CPUs 3-22 ...]
-> >   23           0       50   <-- enter missed
-> >   BUG: enter program missed execs on 23 of 24 CPUs
-> >
-> > With the perf event on CPU 7 instead, the enter program runs on CPU 7
-> > only. CPU 0 also counts in my run, because another tool on that host
-> > holds a perf event on the same tracepoint on CPU 0.
-> >
-> > Opening one more perf event on sys_enter_execve, with no BPF program,
-> > on CPU 5 (EXTRA_CPU=3D5) makes the enter program run on CPU 5 as well:
-> >
-> >   $ sudo EXTRA_CPU=3D5 ./tp_cpu_repro 7 50
-> >   cpu      enter     exit
-> >   0           50       50
-> >   5           50       50
-> >   7           50       50
-> >   (0 on every other CPU)
-> >
-> > The expected result, and what I would expect from v7.1.5, is
-> > enter =3D=3D exit =3D=3D 50 on every CPU. Note: I have not booted v7.1.=
-5
-> > myself. That comes from reading the source of each tag.
-> >
-> > Impact
-> > ------
-> >
-> > Inspektor Gadget records exec arguments at sys_enter_execve to detect
-> > new containers through its fanotify container hook. On affected kernels
-> > that only works when the runtime's "runc create" happens to run on
-> > CPU 0, so most new containers go undetected, and nothing reports the
-> > loss. Every tool that keeps state from a syscall enter tracepoint (exec
-> > and open tracers, for example) loses events from the other CPUs the
-> > same way.
-> >
-> > Possible fixes
-> > --------------
-> >
-> > Either drop the early return from the mayfault block in 7.1.y, keeping
-> > the existing "if (!valid_prog_array && hlist_empty(head))" check after
-> > it, or backport 57918341dd19 before be94a3a77e7e, as in mainline.
-> >
-> > Thanks,
-> > Matthias Bertschy
->
+David
