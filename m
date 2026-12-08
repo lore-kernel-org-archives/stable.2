@@ -1,79 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796733163;
-	b=MFz2XARHNPK2KfPG9DiG6V7LSgSXj43P70kEfaiXaAp1KxknvwanjbeDmbhvZd8pCx1Y
-	 2v7O+vywQbFQbwvKzwAtwPh3XtO4hzVWNMWzXreXp3Jzd0z40t/dNkr1wQ8tPQv48u9Q/
-	 gTm9e2QBT4Jei/cU8vOCXHraFr10olPzgIgDJAdxtsQbo5rffzTcGRhCaQ2XJSZ3Jdsa7
-	 mBPtXvacxrlkVpPIjcCIr8PYwLhNzV/P//zSOFeHFLmzpDiYq1hWmuKZKgv65jqttMVyC
-	 PbJDIb9K1SVm5tELP26y5QK9xIYkpsq1JOZZcaiaausxrvwB6Ah4dMQ7aaCDXq8P+bQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733163;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Date:MIME-Version:User-Agent:
-	 X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
-	bh=S0YOGhIm8B1u0P7mMmH6b0V4/EBNj2bQoZBviMYKSW0=;
-	b=p7TcV1/IgcAAD6WtvaKEeR2hz6I8VlOfP1a8Zgjor9gNZcHvpK2/82C4YksDOf0R7hGq
-	 DqzCht53Dd2pACV8hjmGyMTmTB+K+0rX/fPTQUgRAf9gnJdqunyiQy51U7FRB8lOQru6S
-	 8AwYyeaGEzWbLntecasS5cihl2BHBoL3nowyIXrCZG3kAkyyd10i0kxYCipMyBVPQ56US
-	 w5iqHU3TOL1VB4e9CfVnJHKjfpyalS2wfwneM+xTTjelXZiFiwpr5efneK1/c7+5gykSi
-	 CgdsjHm6qOq73aSm7grhfk1XdD9g5VLtDPxI6HCwYr/oS8XP5xA3tr/bpoQBlqWIhrQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=WOeGOcbW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
-Received: from sender5-op-o12.zoho.com (sender5-op-o12.zoho.com [165.173.182.12])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796733188;
+	b=SbxKuVZHy9mHRy5U8Y/sBO3fsdBfy5uuXCqK2lokR8lhVgkEG/GI2GvysGGwSkj60bIw
+	 kecS5wNoyEmJvAuSfyTxodaKtKtfGiPPglwkr4VVfM47cqXzd2j0xkBsmf5PWQQg2qEdL
+	 /u9uTnAYZWY8htdlJxw8Z3VYCyMwVbCNGb7npTZfazY00kdo6/ID3hO0mQpGO5UAuM1Vl
+	 sNxMcSDCnXU7ANrfo66t1mhf3xIosfH13zFLZ82e5ZShsnKygrKTDeaV25my0lYyL5Aai
+	 o1c+ZJQTruwabwIuTQQ3MoivOd6fSyrqD+rktLf+V5kWYDsa+86Rx3STimgRrJIMWnw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733188;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=/o9ThMLYB8AcpfG1J9QXHfyH5+lC3xNLb5yXsVqeUEc=;
+	b=tvePiUk//JJMGyxUKu3M8LeVVEMQe2i24vczGPCPay2+qmb4GrBCqc64QCYpgV2Lc4S+
+	 f0FakE2oerTnFsEutxppRLygmCI14jx/M4PNoKk1Uaz2EDbva49Z1nehZuitdEORAR2D9
+	 yseJF1O38toIyc+dFelTCUoUtvVlfP38I25bvRuQFetNlfioKXwrFdkwoAkfRaGsuM5nN
+	 LnkBsMv2FrdBdFcT6p/aSgLlUPus169rWaXfel/eZsTP31jjq30NROpvOwqSZwXLz4oMm
+	 QxGN5vZUQnXQQk3mYKUXTZs0B8O/fSnHNRx12crbCdSGZuAZkrSqynOavLoe0t/v6Uw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=DQTrYE8m;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A312606A31D;
-	Tue,  8 Dec 2026 12:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A312606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26650606A33F;
+	Tue,  8 Dec 2026 12:33:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26650606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=WOeGOcbW
-ARC-Seal: i=1; a=rsa-sha256; t=1796733138; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=QhEO2bviho9I3TmamKDFCdU60LPZgbNwv2HItB/3yQOH2fxXaSA7wd54yyITBwYbgSzeMU/uLo2SLBH9snd8fQXXFawIZqrwtu7iYpZ/vfTUK2dwkm/M67aw42Q7wTpdpAPr2e6SdluMVuvzlOWwI3Su5ocmJZ2PSd6AK9w2ogo=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796733138; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=S0YOGhIm8B1u0P7mMmH6b0V4/EBNj2bQoZBviMYKSW0=; 
-	b=SYKnmWZC6za8Ac6JRu0B/MK/Kr5jIfZmWN+CSDMqFDGcZG7bdWIOyKOup088coiU7i3oJBw1NL326OY9LZdzVbthQvGs+kMk0v9WZjey7BNxQMrGo5UxlNCJEYoDQbcHs1asqeTsEs524kHYCgzuNoWPFmltlOH7YLJ68lPQmFc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=WOeGOcbW1BXfEOuntE5mmD18uDRBIpHly96fmfRmUuEcu9mKC438QAEr3aASf8RnBQ+CJPoh3G0Cv9POLSnvomTormwUs11IWHH9+U774fLJePR8JnCTO9TMqU9l4R/qFjQmCUKxrPGcjcr6K2T6dUo+ZsEqffxBAlcqNuXqYWttyjHYbXQGn/jT6nYMVt+SAjdtXDMwZlwL6WY35O0uZaiC4Q6sKld5R0aFhjNoKa89ld9+8evt4fA2+x3GiV5b/NMNRDWiFLa8C3fCKrjkNv8BSMdHL/zAlhNb/Otq2zVsgP5jd0VFIQBw8NrIxKb94byuohL1NQuOOcmSTg0EVw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=S0YOGhIm8B1u0P7mMmH6b0V4/EBNj2bQoZBviMYKSW0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179673313510921.427406647134944;
-	Tue, 8 Dec 2026 04:32:15 -0800 (PST)
-Message-ID: <a4da758e6ede676db923e426cd8508614a751cd7.camel@rong.moe>
-Subject: Re: [PATCH 2/3] leds: multicolor: Refuse multi_intensity writes
- while sysfs is disabled
-From: Rong Zhang <i@rong.moe>
-To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Jiri
- Kosina <jikos@kernel.org>,  Benjamin Tissoires	 <bentiss@kernel.org>,
- Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
- <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, Ilpo
- =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, David Lee
- <david.lee@trailofbits.com>, James Ye <jye836@gmail.com>, Armin Wolf	
- <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
- <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
-	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
-	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-In-Reply-To: <20261207210156.3639516-6-aambrozewicz@nvidia.com>
-References: <20260709101210.104975-1-david.lee@trailofbits.com>
-	 <20260709103011.60FE51F000E9@smtp.kernel.org>
-	 <20260723112813.GA3363113@google.com>
-	 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
-	 <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com>
-	 <9657f122c07b9a933632d2447112b9c5707a79ff.camel@rong.moe>
-	 <20261207210156.3639516-6-aambrozewicz@nvidia.com>
-Content-Type: multipart/mixed; boundary="=-f5UhV9LWrKXZm+zkhrLO"
-Date: Tue, 08 Dec 2026 20:26:31 +0800
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=DQTrYE8m
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 702a1e1cc;
+	Tue, 8 Dec 2026 20:33:00 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,121 +48,109 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.721.71
-X-ZohoMailClient: External
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] media: radio-timb: set drvdata before video_register_device()
+Message-Id: <FE980E57-34F0-4E86-9B89-7D6B91F26D63@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 20:32:50 +0800
+Cc: linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+ linux-media@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa255a49af603a1kunmbeb81758164fd0
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHRkaVhgfT0MZGkxCQhgfT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=DQTrYE8mVXpuf7MPqejheFtS7zzRYE+jK+pWrocopqgX4CYNkav0lbD7WQWqB7Mk3Gt9ue/JlA9/K8olUvZKLL/uEiReXqJTTEaq4/PlkNZ3tBhDVPsGa2maddFOWiU62x0spOuRlqIfbnzar/rvF9qZnPUOwygie0JAasAA+d0=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=/o9ThMLYB8AcpfG1J9QXHfyH5+lC3xNLb5yXsVqeUEc=;
+	h=date:mime-version:subject:message-id:from;
 
---=-f5UhV9LWrKXZm+zkhrLO
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+timbradio_probe() registers the video device before it stores the driver
+data: video_register_device() is at drivers/media/radio/radio-timb.c:135
+and video_set_drvdata() at :141 (master 292ac9b693fa).
 
-Hi Adrian,
+Once video_register_device() has returned, /dev/radio0 can be opened and
+a VIDIOC_G_TUNER ioctl reaches timbradio_vidioc_g_tuner() with
+video_drvdata(file) still NULL.  The callback reads tr->sd_tuner (:44)
+for the v4l2_subdev_call(), a read through the NULL pointer.
 
-On Mon, 2026-12-07 at 22:01 +0100, Adrian Ambrozewicz wrote:
-> Hi Rong,
->=20
-> On Tue, Dec 08, 2026 at 12:21:35AM +0800, Rong Zhang wrote:
-> > I am actually planing to submit a series to align the behavior between
-> > multi_intensity and brightness. Since it will anyway conflict with
-> > yours, could you kindly integrate my patches into your series?
->=20
-> Thanks for sending it [1]. Both series change multi_intensity_store(),
-> so one has to go on top of the other.
+Trace from a v7.3 KASAN test kernel with an unmodified radio_timb
+module.  The ioctl came from a second CPU while the probe thread was
+held for 2 s right after __video_register_device() by a kretprobe test
+module:
 
-Sashiko found some flaws [2] in my series' PATCH 3. I've had some ideas
-on improving the LED trigger core to address them, but they aren't likely
-to get into this cycle anyway. I don't want to postpone your series, as
-the cycle is about to close.
+ BUG: KASAN: null-ptr-deref in timbradio_vidioc_g_tuner+0x36/0xe0 =
+[radio_timb]
+ Read of size 8 at addr 0000000000000018 by task trigger/82
+ CPU: 1 UID: 0 PID: 82 Comm: trigger Tainted: G           O        7.3.0 =
+#1 PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  timbradio_vidioc_g_tuner+0x36/0xe0 [radio_timb]
+  v4l_g_tuner+0x70/0xa0
+  __video_do_ioctl+0x317/0x650
+  video_usercopy+0x3a2/0xa00
+  v4l2_ioctl+0xd6/0xf0
+  __x64_sys_ioctl+0xc6/0x110
+  do_syscall_64+0x116/0x5f0
+  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000018
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-Could you please arrange them like:
+0x18 is the offset of sd_tuner in struct timbradio.  On a kernel without
+KASAN the same read faults in timbradio_vidioc_g_tuner() and the task
+issuing the ioctl is killed by the Oops.
 
-   My PATCH 1-2
-   Your PATCH 1-3
-   My PATCH 3 with only `guard(mutex) led_update_brightness()' and no Fixes=
-:
-   tag, see the attachment
+Store the driver data before the video device is registered, so that an
+ioctl always finds a set up timbradio.  The error paths need no change:
+a failure of video_register_device() still jumps to err_video_req, which
+only unregisters the v4l2 device, and timbradio_remove() reads the
+device data back with platform_get_drvdata().
 
-I really want the led_update_brightness() behavior to enter this cycle so
-that in the next cycle I can continue on improving multicolor LED drivers
-(especially pdx86 ones) to get rid of subled_info[].intensity
-manipulation.
+Fixes: d44d1f3bfaef ("V4L/DVB: radio: Add radio-timb")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/media/radio/radio-timb.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
->=20
-> Our three patches are Cc stable, and our 2/3 backports to 6.12 and 6.18
-> with no change to its lines. Rebased onto your series, it would also
-> depend on your 2/3 there, and your 3/3 cannot stand in for it in those
-> trees: it calls led_trigger_remove_hw_control() and
-> led_trigger_is_hw_controlled(), which they do not have.
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+radio_timb module built from an unmodified v7.3 source: a VIDIOC_G_TUNER
+ioctl on /dev/radio0 from a second CPU while the probe thread was held
+for 2 s right after __video_register_device() by a kretprobe test module
+produced the report above in 3/3 runs.  With this patch applied the same
+test gave no KASAN report or Oops in 1/1 run, and the probe continued
+and completed normally.  checkpatch --strict is clean.  The probe order
+is the same on master 292ac9b693fa, where the patch applies.
 
-Since both calls have to be stripped away, there should be no blocker I
-guess? You can add Cc: stable to my PATCH 1-2 so that they are backported
-as needed.
+A reproducer is available privately on request.
 
->=20
-> So I would rather keep this series to the three fixes and suggest that
-> yours goes on top of it. Rebased, your 2/3 would turn our check into a
-> plain "return -EBUSY;", and your 3/3 would drop its own copy of it.
-> Lee, Pavel, if you prefer another order, please let us know.
->=20
-> [1] https://lore.kernel.org/r/20261208-mcled-brightness-get-v1-0-d21cdff4=
-8269@rong.moe
+diff --git a/drivers/media/radio/radio-timb.c =
+b/drivers/media/radio/radio-timb.c
+index a6069b106fd3..779e257a1bc5 100644
+--- a/drivers/media/radio/radio-timb.c
++++ b/drivers/media/radio/radio-timb.c
+@@ -132,14 +132,14 @@ static int timbradio_probe(struct platform_device =
+*pdev)
+=20
+ 	tr->v4l2_dev.ctrl_handler =3D tr->sd_dsp->ctrl_handler;
+=20
++	video_set_drvdata(&tr->video_dev, tr);
++
+ 	err =3D video_register_device(&tr->video_dev, VFL_TYPE_RADIO, =
+-1);
+ 	if (err) {
+ 		dev_err(&pdev->dev, "Error reg video\n");
+ 		goto err_video_req;
+ 	}
+=20
+-	video_set_drvdata(&tr->video_dev, tr);
+-
+ 	platform_set_drvdata(pdev, tr);
+ 	return 0;
+=20
 
-[2] https://sashiko.dev/#/patchset/20261208-mcled-brightness-get-v1-0-d21cd=
-ff48269@rong.moe?part=3D3
-
->=20
-> Adrian
-
-I think I forgot to do so: For this patch, taking the advantage of
-guard():
-
-Reviewed-by: Rong Zhang <i@rong.moe>
-
-Thanks,
-Rong
-
---=-f5UhV9LWrKXZm+zkhrLO
-Content-Disposition: attachment;
-	filename*0=0003-leds-multicolor-update-brightness-when-reading-multi_int;
-	filename*1=ensity.patch
-Content-Type: text/x-patch;
-	name*0=0003-leds-multicolor-update-brightness-when-reading-multi_intensi;
-	name*1=ty.patch; charset="UTF-8"
-Content-Transfer-Encoding: base64
-
-RnJvbSAtIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBSb25nIFpoYW5nIDxpQHJvbmcu
-bW9lPgpEYXRlOiBUdWUsIDA4IERlYyAyMDI2IDE5OjM5OjIyICswODAwClN1YmplY3Q6IFtQQVRD
-SCB2MiAzLzNdIGxlZHM6IG11bHRpY29sb3I6IFVwZGF0ZSBicmlnaHRuZXNzIHdoZW4gcmVhZGlu
-ZyBtdWx0aV9pbnRlbnNpdHkKTUlNRS1WZXJzaW9uOiAxLjAKQ29udGVudC1UeXBlOiB0ZXh0L3Bs
-YWluOyBjaGFyc2V0PSJ1dGYtOCIKQ29udGVudC1UcmFuc2Zlci1FbmNvZGluZzogN2JpdApNZXNz
-YWdlLUlkOiA8MjAyNjEyMDgtbWNsZWQtYnJpZ2h0bmVzcy1nZXQtdjItMy05OGFlMTc5YWIwYzhA
-cm9uZy5tb2U+CgpSZWFkaW5nIG11bHRpX2ludGVuc2l0eSBkb2VzIG5vdCBjYWxsIGxlZF91cGRh
-dGVfYnJpZ2h0bmVzcygpLCBjYXVzaW5nCmEgbG90IG9mIGRyaXZlcnMgdG8gaGF2ZSB0byBkaXJl
-Y3RseSBtYW5pcHVsYXRlIHN1YmxlZF9pbmZvW10uaW50ZW5zaXR5Cm9uIGV2ZW50IHdpdGhvdXQg
-YW55IHByb3BlciBzZXJpYWxpemF0aW9uLCByYXRoZXIgdGhhbiBjYWNoaW5nIHRoZSBldmVudAph
-bmQgZGVmZXJyaW5nIHRoZSB1cGRhdGUgdG8gdGhlIGJyaWdodG5lc3NfZ2V0KCkgY2FsbGJhY2sg
-KG9yIHF1ZXJ5aW5nCnRoZSBoYXJkd2FyZSBpbiB0aGUgc2FpZCBjYWxsYmFjaykuCgpOb3RlIHRo
-YXQgd3JpdGluZyB0byB0aGUgYXR0cmlidXRlIGdvZXMgdGhyb3VnaCBsZWRfc2V0X2JyaWdodG5l
-c3MoKSwgc28KdGhlIGRpdmVyZ2VuY2UgYmV0d2VlbiB0aGUgc2hvdyBhbmQgc3RvcmUgY2FsbGJh
-Y2tzIGlzIHF1aXRlIGNvbmZ1c2luZwphbmQgaW5jb252ZW5pZW50LgoKQnkgY2FsbGluZyBsZWRf
-dXBkYXRlX2JyaWdodG5lc3MoKSBvbiByZWFkLCBkcml2ZXJzIGNhbiBzdG9wCm1hbmlwdWxhdGlu
-ZyBzdWJsZWRfaW5mb1tdLmludGVuc2l0eSBhbmQgZ2V0IHJpZCBvZiByYWNlIGNvbmRpdGlvbnMu
-CgpTaWduZWQtb2ZmLWJ5OiBSb25nIFpoYW5nIDxpQHJvbmcubW9lPgotLS0KVGhpcyBzZXJpZXMg
-aGFzbid0IGNvbnZlcnQgYW55IGRyaXZlciB5ZXQuIEkgcGxhbiB0byBzdWJtaXQgYSBmb2xsb3ct
-dXAKc2VyaWVzIHRvIGdldCByaWQgb2YgZXhpc3Rpbmcgc3VibGVkX2luZm9bXS5pbnRlbnNpdHkg
-bWFuaXB1bGF0aW9ucy4KLS0tCiBkcml2ZXJzL2xlZHMvbGVkLWNsYXNzLW11bHRpY29sb3IuYyB8
-IDQgKysrKwogMSBmaWxlIGNoYW5nZWQsIDQgaW5zZXJ0aW9ucygrKQoKZGlmZiAtLWdpdCBhL2Ry
-aXZlcnMvbGVkcy9sZWQtY2xhc3MtbXVsdGljb2xvci5jIGIvZHJpdmVycy9sZWRzL2xlZC1jbGFz
-cy1tdWx0aWNvbG9yLmMKaW5kZXggNTczMTlmNjNjN2ZkLi42NTk4ZTRiZmMyMTAgMTAwNjQ0Ci0t
-LSBhL2RyaXZlcnMvbGVkcy9sZWQtY2xhc3MtbXVsdGljb2xvci5jCisrKyBiL2RyaXZlcnMvbGVk
-cy9sZWQtY2xhc3MtbXVsdGljb2xvci5jCkBAIC0xMTMsNiArMTEzLDEwIEBAIHN0YXRpYyBzc2l6
-ZV90IG11bHRpX2ludGVuc2l0eV9zaG93KHN0cnVjdCBkZXZpY2UgKmRldiwKIAlpbnQgbGVuID0g
-MDsKIAlpbnQgaTsKIAorCWd1YXJkKG11dGV4KSgmbGVkX2NkZXYtPmxlZF9hY2Nlc3MpOworCisJ
-bGVkX3VwZGF0ZV9icmlnaHRuZXNzKGxlZF9jZGV2KTsKKwogCWZvciAoaSA9IDA7IGkgPCBtY2xl
-ZF9jZGV2LT5udW1fY29sb3JzOyBpKyspCiAJCWxlbiArPSBzeXNmc19lbWl0X2F0KGJ1ZiwgbGVu
-LCAiJXUgIiwgbWNsZWRfY2Rldi0+c3VibGVkX2luZm9baV0uaW50ZW5zaXR5KTsKIAoKLS0gCjIu
-NTUuMAo=
-
---=-f5UhV9LWrKXZm+zkhrLO--
