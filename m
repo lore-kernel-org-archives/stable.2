@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742950;
-	b=MkHW2Wtdt22L6MCJ9wSSivPzz7cUmIFGJD5LHxaGaKTvbN5kHrnUsl0HdR5VYbQ7n508
-	 hgAMh+F5+ks/9vNtpzwFwI6gSrpiatcWSaEkSCORLD9YyFoO32bXHd48IC7Gw2ORdS1Nr
-	 Lj5vuDYLJuy/pV8EsUX1C61ukYxf+8/S7N0iUXkZXPTPYEs7x9UHB6v+8/b3mOb60Gs36
-	 q4z879Hwk0NjBn0RPHgY7RWJxsw5j2sinT1tsVg1eH4HHQrpBn5ys5pGtR5VwSTnNkiqo
-	 xWUN5JEuIzUmmLpqXLxxGtbkI6LdM50dWFB8nVanjdP86Ruy9p/aJtNsW7dhdpKxGrg==
+	t=1796742968;
+	b=F8T7oVANzMsnmCKru+/qzZQO97W16ZSEC0CiF45etlbDuR5Dr8frHbEk4bUErPYVhtVc
+	 /jwnecBdoW9A49yI20jjhyMO9+3DvaUz8ZsdZDHsNSZSu1k5RHyRj9Yw4Wn5RyRo6SnMh
+	 t/rHYCKU1VFFx4ejzrpGn/Rx9NaoihAChMXdAkIGJ3ODvstzIBnRnWO0MCw26zWK0sC0K
+	 wUFQHU6JsS5zZqRJy7Zy40N+zUF4OjRqAiPHxgn+YPiO9NZDofhnTHwlm3n62r2HIG/rR
+	 GvFLJzTgW2+J/PFGwhFY14PBYmVbTdQIcaPztNk4wAN+B/TA0XjqCmYLxyz9LExtTcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742968;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tkPEcQ020h7bReeQu5DpwOuh3V+64cmoXZoq8jzeyAk=;
-	b=RHXcM+0gjuE/Mjxj+3JrxRLkHaA4bi4WgdXb70AiDeHaN9iwZXC++gjglASEjPyVLsDz
-	 1QOYihJisJ5N75rbwFhJBCX/mmmNSuzlZDVZWUdi71PRbwA4MuwBtGa+5EohvJxqC+ksJ
-	 88CtGQdi14ZK+Nf/X7qUDFJ0UJEmZkl7erM71RPRaFbu1raBB70WkoL9+SdKqbjlDbaM3
-	 AxaI/j3fnK1c52leg/GHWbhsIThjtnGlRXDCpxhI7DKzOA+oDnfoeS5WF7PifGhv8dM5D
-	 sHHqzEPJKDyn5zfUN3QirV5E7uaLfUKhJFPrSivibpXroqn13X6NV2i2imMpDH2qc0Q==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qDjKzmUDakkYTAVINIXqP58A8hLpCtffoc0IsgI0y7o=;
+	b=Z97dshEyBFHyfUS55fv3jUrGqfFOYK6P/kJqFELoOfTFjDP6OToBJGvUJcgA+nt+8wLA
+	 FpMADlRgh89/+dQTDdBlLrZlHFgycrqFeBUH25MOThsw05jZUtHJ9oUfvNlXfVAt5xtRS
+	 Fagfvt6/5p6WZ+9sqgVmV2q3WjvTa6bozLjrPl1Usv8GpmfOFj4Ek8S1py7yMX+egyUkZ
+	 NZCL6ALT7bikaKPcCnz+KsPM/zGkygnp8Z34HyjMfLKn5CtnrC8B0IiUAqY+nMuobNzn3
+	 emqPPsmyXZ8tCjVobPYbjJSH/NqlxypyFJJBLq7AexnbgkpVhdc75tjbK7O7r8gQ5xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nubcXF+4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CT66Ux8x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D5D606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:15:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C167606A32F;
+	Tue,  8 Dec 2026 15:16:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nubcXF+4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AED61F00A10;
-	Tue,  8 Dec 2026 15:15:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CT66Ux8x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0B4D1F00936;
+	Tue,  8 Dec 2026 15:16:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742950;
-	bh=tkPEcQ020h7bReeQu5DpwOuh3V+64cmoXZoq8jzeyAk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nubcXF+4OC28ucBfQeu+v70OZU4EZb01EMZPDmpPHrhqOv9kySe6Dz5HQkct/L6jT
-	 8Bqs0sUMQ8ByMXBigasfclkUpbMHZ9wZc93Ha6rHb23qf1ZukX4C4EZMVzbgSD2mLl
-	 eRU8fc3wjBbp6oXan2aOcJFGn8TFfOO15pcJh9oDrJJVUJZ6ueCAtOyV9hKO84BYqQ
-	 8kA4hSxrxA2+EWQqMpFd2AHEkFaUrf5LTkvZ9C+WLCgpWJ7VYqPCG27gA6UcMUPGxW
-	 zCgLsCVGo6qvfTjBpWs4Y4jTxc2OLfbpCNTjval0izj/dyJCHaYi8fXsY9/xzE3W46
-	 mcNXbRl+pc2Ew==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Chris Mason <mason@kernel.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 2/2] tcp: drain the queues of a listen() that fails
-Date: Tue,  8 Dec 2026 10:15:47 -0500
-Message-ID: <20261208151519.2546534-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208151519.2546534-1-sashal@kernel.org>
-References: <2026120744-repulsive-dotted-2dc6@gregkh>
- <20261208151519.2546534-1-sashal@kernel.org>
+	s=k20260515; t=1796742967;
+	bh=qDjKzmUDakkYTAVINIXqP58A8hLpCtffoc0IsgI0y7o=;
+	h=From:To:Cc:Subject:Date;
+	b=CT66Ux8xiK9PGEfUvsTe7yst//eRxMt13fIjR3g4Ps8Yee1flmW2qCXrJr69mBYSv
+	 LccLyDnqcJhl4AYEi90n0yjDdl0oZaXWfpOHaFCOShWstzw4GAfww6rh4V5fsbJOSU
+	 NLHc58b6aajdbmug3VbmeC+/efcYDbAmJuADKD9kasvq18YFtDlYbzl3+REhepn/ev
+	 z+Yh1jNGtIPvaigQj4R8ZDe+98fT0C5/eLpQ4IRROSlVu5NuhaxY0KhGJkWOIlPHsb
+	 y5tkmWmKHPA/zYDWGgJ7CtGwOHzJVf82PWv5aTbiIlV3CUOD21pKbYyr2iFCHF5c16
+	 4Oyx9OyNtNVPQ==
+From: SJ Park <sj@kernel.org>
+To: 
+Cc: SJ Park <sj@kernel.org>,
+	stable@vger.kernel.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: [RFC PATCH mm-hotfixes-unstable v3 0/2] mm/damon: fix infinite folio walk loops from PHYS_PFN() info loss
+Date: Tue,  8 Dec 2026 07:15:50 -0800
+Message-ID: <20261208151554.96430-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,88 +62,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <mason@kernel.org>
+The DAMON physical address space operation set and the core layer could
+have infinite loops under certain theoretical setups.  It requires the
+system to have different types for physical addresses and pfns.  For
+example, Physical Address Extension enabled 32-bit systems. Users should
+also use DAMON with regions that have very high addresses that cannot be
+covered by pfns.
 
-[ Upstream commit 90fecf4749729166fc823ffe101d27e595cb5fde ]
+The issue should be only rare as sane users ain't set such DAMON
+regions.  But the consequences, infinite loops, are bad.  Fix the
+problem by limiting DAMON code to use only pfns-covered addresses.
 
-If listen() fails on a TCP socket that has listened before, the sockets
-of connections from the earlier listen() can leak, together with their
-network namespace.
+Fix the issue in the core layer and the physical address space operation
+set, via patches 1 and 2, respectively.
 
-inet_csk_listen_start() sets TCP_LISTEN before it calls get_port() and
-hash(), and its error path sets TCP_CLOSE again, then purges the Fast
-Open RST queue since commit 342e62fd34c2 ("tcp: purge Fast Open RST
-queue when listen() fails"), but not the accept queue. Pending request
-socks outlive an earlier listen() and still point to the socket, so in
-TCP_LISTEN, inet_csk_reqsk_queue_add() adds them to the accept queue,
-with their new child. These entries, and the sockets that they hold,
-are never freed, since close() drains this queue only in TCP_LISTEN and
-the next listen() stores NULL in rskq_accept_head.
+Changes from RFC v2
+- RFC v2: https://lore.kernel.org/20261207153830.92070-1-sj@kernel.org
+- Fix wrong node_eligible_mem_bp type name in commit message.
+- Add one more Fixes: for paddr fix.
+- Remove unintended memblock.h inclusion and kunit change.
+- Rebase to the latest mm-new.
+Changes from RFC
+- RFC: https://lore.kernel.org/20261206214519.85869-1-sj@kernel.org
+- Increase the limit to any pfns-covered address, instead of max_pfn.
+- Fix the issue in the core layer eligible_mem handling.
+- Fix wrong Fixes:.
+- Wordsmith commit messages.
+- Rebase to the latest mm-new.
 
-The fix used here is to call inet_csk_listen_stop() after the error path
-sets TCP_CLOSE, which also purges the RST queue, except for an MPTCP
-subflow, which needs mptcp_subflow_queue_clean() first: only its RST
-queue is purged here, and mptcp_listen() has to drain its accept queue,
-which is done in the next patch, "mptcp: drain the queues of a listen()
-that fails".
+SJ Park (2):
+  mm/damon/core: use pfns covered physical addresses for eligible_mem_bp
+  mm/damon/paddr: return pfns covered address from damon_pa_phys_addr()
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch,
-run as an unprivileged user: listen() failing with EADDRINUSE in a loop,
-while the connections of an earlier listen() complete. Without this
-patch, sockets were leaked, and network namespaces too when each round
-was in its own one, without any message from the kernel:
+ mm/damon/core.c  | 15 +++++++++++++--
+ mm/damon/paddr.c |  7 ++++++-
+ 2 files changed, 19 insertions(+), 3 deletions(-)
 
-  result: request socks: 10000 made, 2535 left. Sockets: 33373 made, 5070 left
-  [...]
-  result: namespaces: 1000 made, 694 taken down, 306 left
 
-Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comments. Commit message: how the issue was found, and its
-  symptoms. On top of commit 342e62fd34c2, with a Fixes tag for the
-  accept queue. ]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-1-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- net/ipv4/inet_connection_sock.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index 3f7bf8d4f01bf..1b4cd5a968a70 100644
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1384,8 +1384,8 @@ int inet_csk_listen_start(struct sock *sk)
- 
- 	/* There is race window here: we announce ourselves listening,
- 	 * but this transition is still not validated by get_port().
--	 * It is OK, because this socket enters to hash table only
--	 * after validation is complete.
-+	 * This socket enters to hash table only after validation is
-+	 * complete, but reqs of an earlier listen() may queue children.
- 	 */
- 	bound = !!icsk->icsk_bind_hash;
- 	inet_sk_state_store(sk, TCP_LISTEN);
-@@ -1409,9 +1409,13 @@ int inet_csk_listen_start(struct sock *sk)
- 
- 	/* A Fast Open child accepted before a previous shutdown() of this
- 	 * listener might have queued its request in rskq_rst_head while
--	 * we were transiently in TCP_LISTEN state.
-+	 * we were transiently in TCP_LISTEN state. The accept queue of an
-+	 * MPTCP subflow is drained by mptcp_listen().
- 	 */
--	reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
-+	if (sk_is_mptcp(sk))
-+		reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
-+	else
-+		inet_csk_listen_stop(sk);
- 	return err;
- }
- 
+base-commit: e5c9999bfe5331f468ac88b01dc7519575b46d05
 -- 
-2.53.0
-
+2.47.3
