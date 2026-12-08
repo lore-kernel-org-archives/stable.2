@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749310;
-	b=sUK4dYHppSvYqfUJZbQCpziRjQbvxaE6lcjbCBIKtov+VCr0tZ0oTaJgIZViHYYUl4lO
-	 wVhvps/sZ46+9eHmG9P5+C+g+ZNaq3AietfbC4KZOR/TtdC/um4Fu4WAJBomaGuxf/Dmn
-	 vZstN0Hm00QeQlC1FJFTUm3e2JBJ5WhB9FxGx5Jk20Eo1KGFaGvH598YAeGH7s1PuTqnJ
-	 O0QZSMbR2YyKkvSVr0E2ogQgF6Y5cfFkgzvyy+1+KaYSB7ckjDfWVqT04W3G5A0omgPC5
-	 XuSxGOHNnzxngV1WgQtnA9H/5u0xCxvnL9RMyDGNYuMJv3Zz4vzG5rfQCmOZJSJ9d+A==
+	t=1796749312;
+	b=cNmG4WzVPZeuMgewzrTGrwnpG7kl+HUct1qfneQ8xQIWLMgzNVw4ZModLdlhBP5f77Wb
+	 wnWAsBP2IjooLkEVmMKNmwOrkwZwkIuCWg3U7qmILUDYFkKpW4Qn0KMW5IAw4CiWywFzo
+	 IFi4KDYBvdg/1RCbfvCMcdGags6DH3W6mrqTxK+OvcSuG6DEbJ/AOqVweemyDfF3KzJL9
+	 BkV1e2xiyQ47nC/3xQst6b49ZOwSGUb6A2UvAKhnknH05Syn3tuZr5EP7FiRs8zpx6Kr5
+	 MfBJXqoCBpNLtTDhwR27sPUZTylXuFXmKRkS7kZ84RrQzBVGByAKIvVXvIEqlqK68mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749312;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GW5n2+gV3Wcr78zYN/Us5mgIc0w2EuKv3paUEe1hYAs=;
-	b=sJYoKUYlGCD46LdzD5NLuJ02/lgL7QbtwedwKpvHEyW7wCc5vSbT3uZRDEQ1Jf7RjOXY
-	 LN7vHpwLmoMh4pUFWN3P6LpPsrKqq9jqmQaDXG69J05KcZVnZpikyqovNcbGvPu9OGPhe
-	 a+qg0GCuDYYVAqjHF9TbkuRieUGRk4JTTB2c2y6Kv4aIIszGm0Nh2w+CnM19/wmZuVR+0
-	 OlBm4dfNGdXgoAus/wxvGOpGS1JQtxQzsIIW5rpkEiEE5PEKJdkIQXIOpv1gj6RJw39Bu
-	 HwrXHY07oFsKAWw/ZRGUKf22pYBMQAzzNQCwWmpL0j0JPkvLbz0iwK7ejB6t7/KZp7w==
+	bh=gDcg39+t/5jOeNZbcUi1dCIAoO4FHJRMIFfNZijmvdc=;
+	b=Tf/bLQxfa8Qxhnf+a/acagJFFJ/B6F1n86u0QfpF6KS4pyUY/V60yf0nwBkBGSpA+gvx
+	 mXglTiSyo5TFVILdbJmB7GrTJ86Q4nqh3fbvHLaA2l8FK29baTJfyjnQXgrHh9okLr0br
+	 SIVXSzi//6Y++PGCsAvvJKeyKLjKqvLN2zyuPyRfWDf1KX7ZIup4ybVxM8UY2xu2QL9YX
+	 E3CSyf0gPrmz7tOAn9+fGGqkGYoY5xkW9mVCu63ndpk6NmnNzE14akz4jfROtAaBLpcEd
+	 1vL5e/v05M+n6YLBTpglQKVl+G17bJANickC1w+mTi1MdiOEBPQprN6ynne0HgX46AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hh0w7UWj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ilkd5Yfn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D1CE606A680;
-	Tue,  8 Dec 2026 17:01:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77743606A32D;
+	Tue,  8 Dec 2026 17:01:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hh0w7UWj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 897D01F00A11;
-	Tue,  8 Dec 2026 17:01:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ilkd5Yfn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96D2C1F00936;
+	Tue,  8 Dec 2026 17:01:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749310;
-	bh=GW5n2+gV3Wcr78zYN/Us5mgIc0w2EuKv3paUEe1hYAs=;
+	s=k20260515; t=1796749312;
+	bh=gDcg39+t/5jOeNZbcUi1dCIAoO4FHJRMIFfNZijmvdc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Hh0w7UWjNuIrQL2pkLLiw0yvqlb7vRtuc5Uxl3Np2AKXcWnVzVqbB2k+zzaGd5aaE
-	 E+q40lyCryf18Ob+xCNnEpcmtKOcXfstgtbbW2Bk764ZQ/wertZk9N8s3+OVMEuj0V
-	 eEfPp1mM8IKryWqNJHWjnY6VfpExmqlQ3I2dIoKq2fuK4nhF8g/AEZZtM/283btADy
-	 NuNTz42GWFUyVUU2S8jP54PvLjo1UxfFpxn6gw+XV55wAZRUDGhzB75RLX2RV+53Wn
-	 nvI6L+jWwcYc2gmpqGMf5hQUF9cI353W8xKXqZQCaOBDcRTItxNpE9xzy2urmjGgnE
-	 NXFXORVQODQNg==
+	b=Ilkd5Yfn9GSbPNvzZ9tRciBF85rUloioNITH5reC4EOJodcjTvdZl14W47le58eOo
+	 eneQ7mVX+H/lfU2p+gLFLXj1Hc1gBlHvIbykwRoGqLrXic7dvIIQwGKekWy9NzPRxQ
+	 vCFQ3gXYfui9xiFt72/vgr0vdWBchOZCZ+EXnm/6XqlPHN7eRsHzZ0FCKfYk4LeaT7
+	 ll6XKuh54F/6qefKCWNE21HGA8Pa5hs4u9qnRu25e78Nh+vNdeWgGexkO9cc+lHZmQ
+	 h3OdDwqQrruOZa3BeSB+xtKDGYpYrKYjqNykaa5f+bl85/IKw7gZf7fsBkxofQDhq+
+	 mxGW7XICRs6Uw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
@@ -46,12 +46,12 @@ Cc: Sasha Levin <sashal@kernel.org>,
 	dmitry.torokhov@gmail.com,
 	linux-input@vger.kernel.org,
 	Andrey Misiurov <andrey.misyrov@gmail.com>
-Subject: Re: [PATCH 6.12.y] Input: elan_i2c - release firmware on the too-small error path
-Date: Tue,  8 Dec 2026 12:01:20 -0500
-Message-ID: <2026-12-08-1-daily-reply-0017@kernel.org>
+Subject: Re: [PATCH 6.1.y] Input: elan_i2c - release firmware on the too-small error path
+Date: Tue,  8 Dec 2026 12:01:22 -0500
+Message-ID: <2026-12-08-1-daily-reply-0019@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208103526.781787-5-andrey.misyrov@gmail.com>
-References: <20261208103526.781787-5-andrey.misyrov@gmail.com>
+In-Reply-To: <20261208103526.781787-3-andrey.misyrov@gmail.com>
+References: <20261208103526.781787-3-andrey.misyrov@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,7 +66,7 @@ Content-Transfer-Encoding: 8bit
 > Go to out_release_fw, like the other error paths after
 > request_firmware().
 
-Queued for 6.12, thanks.
+Queued for 6.1, thanks.
 
 -- 
 Thanks,
