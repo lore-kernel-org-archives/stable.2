@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758823;
-	b=5jPkYvK3J+c4F6hdvGnTuwWfy+DB+jEdb8CFwalAhPkxpwJFg7jxCed+j11/f+moKMDk
-	 nNYEUiuVH56QQ8kTR3tnS0jjyfyFaHx01YFQXC+nPcOFMk6UBBS7FdPiUYToAImBjEFb5
-	 J2i8hFFteW5sKhKlMw2e2SGXwqsy1DUaCpAlkPdBSjFeTd0OIZxFFVhSucepQlYVCZddF
-	 jl9FTcMPbjsu9KstNjLFPw7mFCzfc1yfUdLeHjdaV6pUdPW1b++N+BJ8nBsxKWyDMQJKE
-	 8AU1JkyJ57XsQDIVqgRIC83kH9N9Cns7uqyxy7ufaK1WdHOg9niSaLHIk57+qVZNSLA==
+	t=1796759208;
+	b=dxUUtVCfHLIf5fZui9P70VkcmDWE26QWuY15lVprpBYHD3dkStLw4CmH6/XmnXuDiO+P
+	 THwb5UZUTTANb+kqsJ3ItMKFvCz9K3ZEZ4NlUO7/2l0g103po8KM5evEN+gJz3ufeEUEf
+	 ilEA6nkxNcDtb36XWxwJLPZsyNYZZEUe7YWFStzEWDepmyUas8wne2FE/usJZayCF5x2j
+	 DH6LZKXq6exQHhzHcO4p0jlVGK37LVk2D5JwvyzEXW6uwDasaVn7nRuf/ZJaD+AeJgtu7
+	 pzQCcwaqW0GzG2003rHXr9XU23OmZ1ZXpXUGX8CuY4k9gQZ39E2IT1zWF0b83vKaphg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759208;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tul1oiy+hNRRLDHnl5JVB5idYs43wgIwKaRPlsbMstU=;
-	b=voGLXiNhnuig5G8vKKTd9scva4mpqULOg+MgUZaf3Uvhfg80hsgrASpCOZvKXQrUGLZ/
-	 RZgtYc7ktoLAEgrtZQNm6nX2ZgW0p8wLS4/7G/0wh0TVbJXBfH3fSIOD/NlLU//tVC9ST
-	 hgS4suCI5zT5fYshEZRKOz6KlPR15GDtQ6k8g6dxB9kbus/aEkFy61/KwjvHstqEjCkMD
-	 bZDh3hHtk2wCyHML4UdZd2OhLPHkSkOpu8h120KOiA4ZAFFpt7dQIf/UTIQFov/breFm2
-	 G3wukKbI0tzMFzkwMSCpZHCcXGvX3r0QKyaxLHRpT+C3oaijWS4dbD8KyzOfNbeVfog==
+	bh=N6wUq8DWG3eu0Sym8p6HXysRHfvE5bQaixFfSBT1Le4=;
+	b=W9SLei6NIAzRhexGXzRaSoQpO/GC0iz/1vSYXHYvIona2Cc98ZoYRFxXyG5VFbI6D3+s
+	 X/3FhOYoHoleSRhjj5BbS4YpIJVXK8gSwdWLlVWLr4HcLyafay4EXdcXT2lOB6EEjBj8i
+	 bp0SRzEgepeSl3XN504vDE9L+IAB4wqtrhigSy+adRqrLje5SiKNeqXHxKqCRJjmrxJVP
+	 76RR3aaO8LbLtbA/fIDYFzCo4rMxWID95dpkSJTVEoP7F6R2Od2WZcRZIP0RW/GTQuFee
+	 s+bLNpLXLlUehQMG5YWg2pFnNnlsMeS/ruexYczWwO2AyIJRqLNI+ORGkIsXsBU8/aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXeaIvt8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e7/CeLcS";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F120B606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 19:40:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93019606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 19:46:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXeaIvt8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9309F1F0092B;
-	Tue,  8 Dec 2026 19:40:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7/CeLcS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A43971F0092B;
+	Tue,  8 Dec 2026 19:46:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796758822;
-	bh=tul1oiy+hNRRLDHnl5JVB5idYs43wgIwKaRPlsbMstU=;
+	s=k20260515; t=1796759208;
+	bh=N6wUq8DWG3eu0Sym8p6HXysRHfvE5bQaixFfSBT1Le4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZXeaIvt8wUSeoSC1sNE54ZgDvoXp5cLsGV6+ruXrdakQPKWQn61grsTJR5gW7ICdy
-	 3H6eP/84ZuKkoZUA2yBDbYPpHXYRf7ht2jAEvGm1dUymQ00YVxyo/alDPHqSr0vFM1
-	 s0Zrq7RAn4vEBMlbRzQ31dAXQ8WYNaUcKNN/vSSTFLyp9b43sk7+LyUBXpGID8nl68
-	 fQ55AEJBaZSLSGY6QH6gDXGAQkFxfJRacX3r/Of5rMED9RC0KQM+60QK8A84w57H+c
-	 tlDe+EEFWDq/nEAokgCbMn1eD2BNORpLNyvKY+sL/Lgsz8o4vsnhljSB1voydxkTZ3
-	 pmesadGC89hqA==
+	b=e7/CeLcS4dSQ5Znppqx2Bm4zRs83JtYAAKLIAEJdIuk7F1Qv+AXgFax9uvYMTbfm7
+	 kfh4x90WlA7EmQ8tA4xVVE8ZH3TlEiY6Ru/wZhWD9jBvUSNDYJIp63FldXAiB+ORku
+	 otqp1fk5BabTZ/JiAN/eaBTIBn8jj+G/8T4Mwu/n/GAqx4tI1AeO2EATh8KxWgNnVo
+	 3FZUauz8YJhJl3o8rjEbbdp6ZyURcV2tsmp4eTJ/ArsBDkz//zTuLlzZJ+Zr1fNn2w
+	 ArBf7nE4VLCd/a4KYStsjqSxEwzRQhgHkb8tCH5+slipLou+XmBBQ41zCbGQvCMFon
+	 ZeWndSoVIulvg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Hungyu Lin <dennylin0707@gmail.com>,
-	Ming-Hung Tsai <mtsai@redhat.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Usama Arif <usama.arif@linux.dev>,
-	Jens Axboe <axboe@kernel.dk>,
+Cc: Chris Mason <mason@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] block: fix discard alignment for non-power-of-two granularities
-Date: Tue,  8 Dec 2026 14:40:20 -0500
-Message-ID: <20261208194004.3580003-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] lsm: put the copy up creds when an LSM hook fails
+Date: Tue,  8 Dec 2026 14:46:46 -0500
+Message-ID: <20261208194628.3588460-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120849-flatworm-shine-313c@gregkh>
-References: <2026120849-flatworm-shine-313c@gregkh>
+In-Reply-To: <2026120828-veto-playhouse-f002@gregkh>
+References: <2026120828-veto-playhouse-f002@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,97 +62,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Hungyu Lin <dennylin0707@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit f6ce3d09d6480b56e357336ac080952f9525eab0 ]
+[ Upstream commit 1868b4bac64325bf0059bd141d0185c0de5469c7 ]
 
-bio_discard_limit() uses round_up() and round_down(), which require a
-power-of-two alignment. However, discard_granularity need not be a power
-of two. For example, dm-thin supports data block sizes that are arbitrary
-multiples of 64 KiB and advertises the block size as its granularity.
+security_inode_copy_up() leaks a struct cred when one LSM allocates new
+creds for an overlayfs copy up and a later LSM then denies the copy up.
+One such pair is SELinux and a BPF LSM program that denies
+inode_copy_up. Enabling both LSMs and loading the program requires
+root. After that, each denied copy up leaks one struct cred, no matter
+which user triggers it.
 
-With a 192 KiB granularity, discarding one complete block at offset
-384 KiB is split into 128 KiB and 64 KiB bios. Neither covers a complete
-thin block, so dm-thin ignores both and the mapping remains allocated.
+The hook calls each enabled LSM in turn. SELinux or Smack allocates the
+creds and returns them through a pointer argument of the hook. A later
+LSM can still return an error, and the hook then returns that error with
+the creds still allocated. Its kernel-doc does not say that the caller
+owns them on error, and the only caller, overlayfs, does not put them.
 
-Use div_u64_rem() to find the starting sector's remainder without
-modifying the sector. Round the maximum bio size down with rounddown()
-and subtract the remainder so that the next bio starts on a granularity
-boundary. This handles non-power-of-two granularities and avoids a small
-initial bio when a large discard starts at an unaligned sector.
+Reproduced with SELinux and such a BPF LSM program: 36000 failed opens
+and chmods by an unprivileged user on an overlayfs mount left 36000
+struct cred objects allocated, which kmemleak reported.
 
-When discard is unsupported or disabled, discard_granularity can be zero.
-Return BIO_MAX_SECTORS in that case so the existing bio submission checks
-can handle unsupported discard requests without dividing by zero.
+Fix this by putting the creds in security_inode_copy_up() when the hook
+fails, so the caller gets either creds that it owns or none.
 
-Fixes: 9b15d109a6b2 ("block: improve discard bio alignment in __blkdev_issue_discard()")
-Reported-by: Ming-Hung Tsai <mtsai@redhat.com>
-Link: https://lore.kernel.org/r/CALjSBEvjbiGDVewuapWKhGDtaxZwcn4=22raUiBEOyj22rY7-g@mail.gmail.com
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
 Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Tested-by: Usama Arif <usama.arif@linux.dev>
-Link: https://patch.msgid.link/20261120101758.45513-1-dennylin0707@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: Retained UINT_MAX in bio_discard_limit() in place of the equivalent BIO_MAX_SIZE. ]
+Fixes: d8ad8b496184 ("security, overlayfs: provide copy up security hook for unioned files")
+Signed-off-by: Chris Mason <mason@kernel.org>
+[amir: put the creds in security_inode_copy_up() instead of in overlayfs]
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
+[ sashal: Retained the explicit 0 default return value required by call_int_hook() in security_inode_copy_up(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- block/blk-lib.c | 28 ++++++++++++++--------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ security/security.c | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
-diff --git a/block/blk-lib.c b/block/blk-lib.c
-index e59c3069e8351..39c21afbb032c 100644
---- a/block/blk-lib.c
-+++ b/block/blk-lib.c
-@@ -3,6 +3,7 @@
-  * Functions related to generic helpers functions
-  */
- #include <linux/kernel.h>
-+#include <linux/math64.h>
- #include <linux/module.h>
- #include <linux/bio.h>
- #include <linux/blkdev.h>
-@@ -13,26 +14,25 @@
- static sector_t bio_discard_limit(struct block_device *bdev, sector_t sector)
- {
- 	unsigned int discard_granularity = bdev_discard_granularity(bdev);
--	sector_t granularity_aligned_sector;
-+	u32 unaligned_sectors;
-+
-+	if (!discard_granularity)
-+		return BIO_MAX_SECTORS;
- 
- 	if (bdev_is_partition(bdev))
- 		sector += bdev->bd_start_sect;
- 
--	granularity_aligned_sector =
--		round_up(sector, discard_granularity >> SECTOR_SHIFT);
--
--	/*
--	 * Make sure subsequent bios start aligned to the discard granularity if
--	 * it needs to be split.
--	 */
--	if (granularity_aligned_sector != sector)
--		return granularity_aligned_sector - sector;
--
- 	/*
--	 * Align the bio size to the discard granularity to make splitting the bio
--	 * at discard granularity boundaries easier in the driver if needed.
-+	 * Align the bio size to the discard granularity to make splitting the
-+	 * bio at discard granularity boundaries easier in the driver if needed.
-+	 *
-+	 * If the current sector is not aligned, shorten the range so that the
-+	 * next one is aligned.
- 	 */
--	return round_down(UINT_MAX, discard_granularity) >> SECTOR_SHIFT;
-+	div_u64_rem(sector, discard_granularity >> SECTOR_SHIFT,
-+		    &unaligned_sectors);
-+	return (rounddown(UINT_MAX, discard_granularity) >> SECTOR_SHIFT) -
-+		unaligned_sectors;
+diff --git a/security/security.c b/security/security.c
+index 86c7659fc203b..388d6b802b963 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -1498,9 +1498,29 @@ void security_inode_getsecid(struct inode *inode, u32 *secid)
+ 	call_void_hook(inode_getsecid, inode, secid);
  }
  
- int __blkdev_issue_discard(struct block_device *bdev, sector_t sector,
++/**
++ * security_inode_copy_up() - Create new creds for an overlayfs copy-up op
++ * @src: union dentry of copy-up file
++ * @new: newly created creds, must point to NULL on entry
++ *
++ * A file is about to be copied up from lower layer to upper layer of overlay
++ * filesystem. Security module can prepare a set of new creds and modify as
++ * need be and return new creds. Caller will switch to new creds temporarily to
++ * create new file and release newly allocated creds.
++ *
++ * Return: Returns 0 on success or a negative error code on error, in which
++ *         case @new is left pointing to NULL.
++ */
+ int security_inode_copy_up(struct dentry *src, struct cred **new)
+ {
+-	return call_int_hook(inode_copy_up, 0, src, new);
++	int rc = call_int_hook(inode_copy_up, 0, src, new);
++
++	/* An earlier LSM may have prepared creds before a later one failed */
++	if (unlikely(rc < 0) && *new) {
++		put_cred(*new);
++		*new = NULL;
++	}
++	return rc;
+ }
+ EXPORT_SYMBOL(security_inode_copy_up);
+ 
 -- 
 2.53.0
 
