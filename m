@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765709;
-	b=xnl1uLyxVKm0O53L14U6+F6JVW9JwuzxO/lANRO7s3cNJpaQtyQ9ZB96+xqWQUHT9mxw
-	 91AjYWgUwvvR/QNHgrbLXgYZs52ziEaxtoimHedcfhhwcZR3p4g2P/Hwd2YlP1submRVd
-	 W61z7DaiYMTbLJb60qrvN5yz4AmBPicgB9YM47eq7HQmAcEhL//ebb/RlkYiiddROfSM9
-	 NXkFQsfqUySK932EBkp9WUsayrsuQEkGbatjXE79eOjM2hAIMeO3tEKfm362BzhGx4aiG
-	 3mfwqtMikudr3AhJoGQuaqTgoI3n8ckO7HPDeZoMjtdDe1C/9yFlQZPOkp2jMQWUzQA==
+	t=1796765897;
+	b=nMQXELZhwpwIB6aia09deypASN/RE2tnb7L2ehDVaaD3371rmpKolZMRSjEi1KCAJAHC
+	 Efz9y6LLqoQKvn9LiyQBbPoXATHH1XuZjvK+OHq4ug/kSwebZPaiHgb3eKGwc9lz9tonB
+	 BgJrRgwbXa4JC7qp3FxsK8J/3kWCQw//GIqBcKKDTboytaNj7ybSoDXqZwho66UB6LRq8
+	 CK2nDtSnLGIx90FqKr4jOOux1KY0QIjjk+DRrqWePg8AEHfKNGET3IT8f87+N5usdlmte
+	 NNfho+oPdnme1R/8o0UyI4iF9V6BtI9KUAPe6d2JrdoPuy8/BjetKXmdcI34cGkV80w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765709;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=8gk8KXGdoRbE8cZfAWEktWSYbSOvkwHr4EfZIWuR8ls=;
-	b=ueN9HoGdVXLd2vrluuMXkSEYW1gPwZyMKVUW4ZmKSMRFDgzHeJp91JYz2GALrw5FOXUD
-	 lSoElsGxS5Xy+WCM7oHH4U/dv1p73q3Rm+yd/09iK28YKjZ15+9ADi8SYxvIpZKBm6+6l
-	 ubG0k9UIOYXARQIBbIr3qTxABoRucGPktDSJm6N29wBHMPQuMVoh05DK0WV3NKBWa7bFS
-	 JfFEKl45/IQYWdx99SZRnee5OFtrJ5q1d24reIgGRtFb6ep1Uuv893Z86ACQbhrD/uBzZ
-	 XXJfXa3JVLgCr9mfr5Zs+VYk1sLNJBkLZZFqfv9yU0ULJxATU6DXdTl8XajaJdzwmZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765897;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=nP73r8b+W4Q0+BgwjlO0AkLmlZLpA3D0xfTkcGSGn2Q=;
+	b=vslUYzfQcvWH2P4vACnUcg+oRJP4BtMVWgwd3q+kAjIu1ZohLG/Mhn+bPxMz33RV3ns/
+	 5w4t73pAQxdgOK+1O8nA+H/tfI/1P04G8N9wpfGUfAGt51npXn+A1ecUFBT0woK/6km96
+	 Ted3ZjYWke+Oo3gatXFhkkEUJxtzfIuOWqLq+IhqRAgr3j3+9l9TI0oqXG52mOEfwFcEu
+	 HYDay6oWfpeyYlOgdR1IuwvxAn1izs6mmYI8I6wKA+qM4oEimmd+l0v5j65WtQMvoDOzo
+	 n7VFX4W60Liql4yl1EndQV/LnyUtCeZyrXrfHykXro5fd/wkd24OkZw1CKU1Iyk5r7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=41G7JvWc;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=Fsf4P8Hp;
+	arc=none smtp.remote-ip=209.85.167.175
+Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A09606A330
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 21:35:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6A09606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD12606A68B
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 21:38:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABD12606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=41G7JvWc
-Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
-	by cmsmtp with ESMTPS
-	id azS7xW1ZZyb4Yb2q4xy7oe; Tue, 08 Dec 2026 21:35:08 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id b2q3xLnqDuGcDb2q4xjDAB; Tue, 08 Dec 2026 21:35:08 +0000
-X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b18780c
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
- a=b3CbU_ItAAAA:8 a=VwQbUJbxAAAA:8 a=xv-ZlEMVEHEm6VHCMx0A:9 a=CjuIK1q_8ugA:10
- a=Rv2g8BkzVjQTVhhssdqe:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=8gk8KXGdoRbE8cZfAWEktWSYbSOvkwHr4EfZIWuR8ls=; b=41G7JvWc00UaB0wY2IPvNeNWbl
-	W1DkfVM/de58Z9AC3wBSsBR4xsoqSunGi9gA90ExSNIR5vj23nV+uOQE7TUTuo+2ttdyjakRK2b3c
-	S2xQgRJjt+uD83Vo2GL2pbLtn5bfHiwv51gylAS05EO7R4XlUKxKA7v+/aNICeN/iLYq/OpKIfgq7
-	X04M5jI8YjJbrKWZVGutIksqaRi0M/+QQ4sXUKiSZemAWNUZXh2Z+4KmzmPMLte9Bb2k9fr8io5rE
-	971YadOZQJ12BVKlzT7x8XMW5wMfnvOf1czt7JfLpggdUyXJIxj5jgayqtPUOyCO6M97UvZnj8FRT
-	HseTgzKQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:39426 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xb2q3-00000002upe-0ECv;
-	Wed, 09 Dec 2026 03:05:07 +0530
-Date: Tue, 8 Dec 2026 13:35:06 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: James Buck <jbuck2005@gmail.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
-	James Buck <jbuck2005+linux@gmail.com>,
-	Marek Vasut <marek.vasut@mailbox.org>, stable@vger.kernel.org
-Subject: Re: [PATCH RESEND 2/2] hwmon: (scmi) Keep sensors the platform
- cannot configure
-Message-ID: <f24c2b0a-2623-47a7-8806-579e73332645@roeck-us.net>
-References: <20261208-scmi-cfg-v1-0-d5c3308f348d@gmail.com>
- <20261208-scmi-cfg-v1-2-d5c3308f348d@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=Fsf4P8Hp
+Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-57f86354295so129118b6e.3
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 13:38:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1796765895; x=1797370695; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nP73r8b+W4Q0+BgwjlO0AkLmlZLpA3D0xfTkcGSGn2Q=;
+        b=Fsf4P8Hpwo69/BuqGMzecBPFqM/yXIyC8sdwQhmHzr6CwoqKVTHFYxbZavA/mAXyFI
+         TTqfdgW615+KXnWRCGV+UXfnqY4Npso8Hqe8etqoafQwLdGrBj9n2dyYiFtetW7RYT2D
+         gP5XcDRrvL8n7OkR3WdGqZDVFfmIAviOmbRgE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796765895; x=1797370695;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nP73r8b+W4Q0+BgwjlO0AkLmlZLpA3D0xfTkcGSGn2Q=;
+        b=g99irmt+hfh6dMkfuH0lTtoo5/Sw9oZYQ2eOtsWpIuzQ52AbcUa3tAD/4GDENdrzIa
+         v4nG5RMRmVSH/02g4qLJo+G5XnOc2ohIOM7GUaxAu460wPjKi5YNHaoGoUDDes7X5sk3
+         jBCpmi22q58NFtgbMOUyxnEuuzjARKntjI3ZB13CSaI9/Vx0afeCzQPKIRN8UPQFRm+m
+         /LYFRs3wotV1A+q7ieCKAMaLBWqe/iChxU4iBHcJhLljz8iTH+gGnGmB+aeCcHwOoBq6
+         IgxH0XJ3HWwx8VgIvtMdT6FshZ2pAag7wcn5DoOSl/ypskZ/kpN1vu5OfH3m/g1eme0T
+         vAwg==
+X-Forwarded-Encrypted: i=1; AL+hErFyNDXRomy6ujersdF8O6/X/FwG8L+6VsfUVci15ER7c+dC8hTe7bXO4uXUwL4SwpAN1YsWdyY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+g5coNYGCiP4Ho20psE9qmwx2e0UM5gXHY04Jyqqr4Ek057CzF
+	w7/Bf6iF8naMzox5edj2VE9XSX6utolQ6M3hCAuRZr9i9d0Fqa+S87Lbp3prcivP9wQ=
+X-Gm-Gg: AZFdTZdVf1vqXOW+glzxTBmA89dsw/X80xue1M4H7V6JzJZJQj9vsp27r6qYeQ3fcn8
+	c61WA0WrNTJ9ocQkv2T7WMfch9Imw1kLblzfhfQAg0dji8hFm9kChJH8BQx4Kf4F2tCrKvNKY3H
+	KvF5ZnPa4WNIhcyXJVYh66tdfcAd/I9M5BzRLhLDttqZ0NG9CwGfaqU/j6qAZn2mVVfyrTbaefa
+	xTmbDIjYbyRx/aazZLZH1W9E5twV3GND0qP83vQfaIMtK4gtan8qJz0K2BRWOPfK5M589W7QQwg
+	nFmzby+wDPHFqfGc6KoqvMlzq7w7ZvS4fKwBbegOIsmU6SzZQCbcNl7kOXPrFqye47KL+2RXOVf
+	EbDKWEdk8RRJZQ1lwHcr/ygR18zFxai9GSfL2pw81zOxBYMAOyGVtBrU1vpUzs0jvjkNQi/n3sb
+	PcKIExfpXgCGFnujWBAl1zqE+1ebP9Q24FWJJI4+2mScR7ZIYmNj+wUlKvp+RHTCIehfxaL9zp7
+	0DIXdf41Yb3oLJV19GwfYnRYwlH/e6LgDQmJAv7XvUkPglpyrUzAjJkg+W/DSx26JAszy1iyJLx
+	QTIprUqRLdDLqSX2Uuf0DqAIbwGaccOZDXZUbYcBpLpTm+idUFNdXheHYQ==
+X-Received: by 2002:a05:6808:10d3:b0:573:6ee8:23b0 with SMTP id 5614622812f47-57f93d9dcf2mr671128b6e.34.1796765895629;
+        Tue, 08 Dec 2026 13:38:15 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f9609a09bsm248167b6e.14.2026.12.08.13.38.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 13:38:14 -0800 (PST)
+Message-ID: <563da14e-6409-4d8c-8b54-4eacbe762b65@linuxfoundation.org>
+Date: Tue, 8 Dec 2026 14:38:11 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -88,56 +89,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-scmi-cfg-v1-2-d5c3308f348d@gmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xb2q3-00000002upe-0ECv
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:39426
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 16
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfDtujxtK3lT0gh63Ko2YQxYqR6gGiQPOFp1j2VCzf8C0WkYQERgIHgGL+GW/BxcQ9tatIkGy9SVH5T/SiN/a7rZjz1QGSzKRvXQA0klAgQwiCrCTU/lt
- eM4Ai9HpPl5rK0dZsd3RW7WiQExdbjVLWr3prkpakw1koyRHV8vFoYpt+KzzK20Ls2W6JVafD9ptlaauYtIL9ORAFoK++pMFGyc1X33FU017QHwe1yq0a7jf
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] usbip: Stop tracking work context in event_handler()
+To: John Ernberg <j@j-ernberg.se>,
+ Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan
+ <shuah@kernel.org>, Hongren Zheng <i@zenithal.me>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Nobuo Iwata <nobuo.iwata@fujixerox.co.jp>, linux-usb@vger.kernel.org,
+ John Ernberg <john.ernberg@actia.se>, stable@vger.kernel.org,
+ Wiliam Puranen <wiliam.puranen@actia.se>,
+ Michael Grzeschik <grzeschik@puzzle.ch>,
+ Shuah Khan <skhan@linuxfoundation.org>
+References: <20261208212209.3537871-1-j@j-ernberg.se>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <20261208212209.3537871-1-j@j-ernberg.se>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 03:26:53PM -0500, James Buck wrote:
-> From: James Buck <jbuck2005+linux@gmail.com>
+On 12/8/26 14:22, John Ernberg wrote:
+> From: John Ernberg <john.ernberg@actia.se>
 > 
-> Since commit 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they
-> can be read") the driver enables every sensor with SENSOR_CONFIG_SET
-> and leaves out the ones where that fails. Since commit 68af85b730f9
-> ("hwmon: (scmi) Configure sensors before exposing channels") that
-> covers the hwmon channels too, not only the thermal zones.
+> From: Wiliam Puranen <wiliam.puranen@actia.se>
 > 
-> Platforms that do not implement SENSOR_CONFIG_SET fail the request for
-> every sensor, so they lose all of their hwmon channels and thermal
-> zones, although the sensors read fine. The CIX Sky1 firmware on my
-> Orange Pi 6 is one of them: every sensor logs "Error enabling sensor
-> ... err=-2" and no scmi_sensors channel or thermal zone is left.
+> The work queue used by usbip is not pinned to a specific context.
 > 
-> The SCMI sensor protocol now reports a missing SENSOR_CONFIG_SET as
-> -EOPNOTSUPP. Keep the sensor in that case: the agent cannot change its
-> state, so it stays as the platform set it up, as it did before the
-> driver started to enable sensors.
+> When usbip_in_eh() evaluates if the call comes from the event handler
+> it doesn't actually check if the call comes from the event handler but
+> if the call comes from the same context as the event handler was first
+> called from.
 > 
-> Fixes: 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they can be read")
-> Cc: Marek Vasut <marek.vasut@mailbox.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: James Buck <jbuck2005+linux@gmail.com>
+> This can result in "sticky" devices on the client side, due to the
+> teardown path in stub_disconnect() being lied to, and thus skipping
+> the teardown when it shouldn't, or vice versa.
+> 
+> Fixes: bb7871ad99ea ("usbip: event handler as one thread")
+> Cc: stable@vger.kernel.org # v4.6+
+> Signed-off-by: Wiliam Puranen <wiliam.puranen@actia.se>
+> Signed-off-by: John Ernberg <john.ernberg@actia.se>
+> Signed-off-by: John Ernberg <j@j-ernberg.se>
+> Reviewed-by: Michael Grzeschik <grzeschik@puzzle.ch>
+> 
+> ---
+> 
+> Fixes an issue we've seen in our CI where USB devices remain in the client
+> after the server side has been suspended, even after the USB device having
+> been removed from the server.
+> 
+> AI was used to help us track down the issue and fix drafting. All testing,
+> verification, and final patch was done by humans.
 
-Applied.
+Did you test for regressions if any in a normal use-cases or was the testing
+specific to the issue when the server side was suspended?
 
-Thanks,
-Guenter
+thanks,
+-- Shuah
