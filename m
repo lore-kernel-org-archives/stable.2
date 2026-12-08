@@ -1,47 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718645;
-	b=5BssWMaEpAQbq8g5LrjX9e4+1cBehwvBLPUXi4FcTSZdDDseHLeun9Vb7yjefprM/9wj
-	 F/u/PMX6smK26l+R/cgEFdXulVdn1jlyho5iCm20D1TPG95vd8llUJXU2gNGTRs329S45
-	 jbsWTDnQttneUw6LcpwCO2AW/dXHyeEMArjATfV6qV9DgxyB3WQ8sWk5LwyLSEEAQ3ZEF
-	 3skWNHZmP5DZTbKjXUG1T4SJhCCXnnldnowWW4SPsl+JF2KVL+UpDGVYii7mF4DOnzrdQ
-	 2tArRx53XrQImae3XDcdBBVgoUxzOEeEqJNEeNCH7fNy+qiB9yXtXSx+PVCcUjL0Qvw==
+	t=1796718656;
+	b=ZvPqPF/PJ1Q1m0EmCNqkUZN/fBNC4wmah37iM0J19M6Q1jF6pWl5uSrqF3ccJ2xEU0hp
+	 pypMKT4rHjAKv6UcGvsjwieb1/hrOzzuKzXKA5q5/5I1Em+P09Z4voWh+XkrCIvc2z82l
+	 g5m7GyD2CkT5bxi0JM7KOoSCNL2OooqrLSMS3yjFFrryTJ123kFfJfhdTTGK9ky2mNWCN
+	 P79TfKhsN3ocT/21cAuI7VnvIjK2lg++UlNS+VX9I3Tz7szbd7FFPS0u+4zqqS4gd2aHC
+	 3Z+6ZQBvPIgkE/bQKs8yh0QUqkIDDNwdhbPfN0mzskk7yooZ9RUm/CGY55LAb32rXPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718645;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6h7DpbX6KOlddiOIC6dx9Qq+GbS45kyYmiij/uOzdV4=;
-	b=cV9OAGI3nMUCtzBPXvQxRrYe1vZTEj7qR3Wcu+Sq1XPoVZ/Oj7GMRsa576IIh9DF8v5a
-	 DcvjFs7MyI+VsPWdpvTUEtmmirRK23u2Pty716T96PBoz97Kp90dvwKTmQGxnkwWYO2V6
-	 DuoUwvcBDxn0yA0/MVRPZRjOr49zxExNtuY+y0giFfftuWM1bXVCVVjryXdROcbSDpG1z
-	 3qc5Lgi6kRzS+7R0Y4RygE2IAZSiv4vj+qycF3khV9KPwQh4G6VfX/uGI7ygC01Skta/l
-	 DWff7vf95fSaC58Cr8+DmNud8aKfBGZzGXywc7d8ntZI9UpU0GSj3jryedJ7GaiXVOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718656;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=Kbi/URYeknM2rd/NrsbM6UyvnwMOXm7lX3xRMokc91I=;
+	b=MyAoRof6g9BBb3iTSZaAY6jAiGAUlbmLMb7zL6hhuaVnMQGMk5Fy7MeLuluu3tkkvbB3
+	 0QKfsU/h3aLSSlj1djX0GOmRB17ojSJQ9PsV3ysnn9Svju1O5mk3Orv8D5G1TXAmRy74n
+	 XJmAP7UV7YCnEtN/Dpdc2so+n5QTPmFExG5DUSY5EYyFioSUxOCEFaIy+LZuXtkrxiKIU
+	 xfNaqPKYOTx3ulmDlEg8oR/CO23g1DWvZYT1U9NiygdZmBZ5+rxpCKxGTl73eanAMPYZ9
+	 +xeYcZmVdKkdRLgUu56C9iKun29J0aCoSwT5SaljXyfEnUfaBohUWUXD/7R2om+pJEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h0DBV6ZG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=hYBrYont;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F597606A330
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:30:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D59606A32F;
+	Tue,  8 Dec 2026 08:30:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47D59606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h0DBV6ZG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A48711F00936;
-	Tue,  8 Dec 2026 08:30:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796718645;
-	bh=6h7DpbX6KOlddiOIC6dx9Qq+GbS45kyYmiij/uOzdV4=;
-	h=Subject:To:Cc:From:Date;
-	b=h0DBV6ZGZy03wbrxqKCekb9xwarB52jxY67xO9h8tsE6MJFBEqDgemuM56S/y6JN1
-	 52JM096YbgK+lde/si5UAlIwAR8nZuPnLzDUmoQeRgkIaXs3kCIP+6/QLEoeNasBLh
-	 xWNkq7Rcwo0t2S1p442GFRaB9YWyzWpBF82DuiLo=
-Subject: FAILED: patch "[PATCH] kbuild: move gcc's -Wconstant-logical-operand to W=2" failed to apply to 6.1-stable tree
-To: vineet.gupta@linux.dev,bp@alien8.de,nathan@kernel.org,ndesaulniers@google.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 17:30:37 +0900
-Message-ID: <2026120837-wham-trifocals-a616@gregkh>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=hYBrYont
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70225d06b;
+	Tue, 8 Dec 2026 16:30:48 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: david.rhodes@cirrus.com,
+	rf@opensource.cirrus.com,
+	tiwai@suse.com,
+	perex@perex.cz
+Cc: linux-sound@vger.kernel.org,
+	patches@opensource.cirrus.com,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ALSA: hda: cs35l41: Fix potential double free on firmware fallback
+Date: Tue,  8 Dec 2026 16:30:47 +0800
+Message-ID: <20261208083047.2609815-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,92 +58,49 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa254c6db7203a1kunmd69c9c291550ec
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTRkYVkJPGRgaHUMZTUNIGFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
+	NDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=hYBrYontrF/zEiT7mu8NfKOZgbxDx7s71kQmR9SHEUWV3ZEutTpGobbDH4dbIlxAMP1EOtsvqS6nSIbia+T7dLqEWLGGO9QFRW6jUIXJ43pUqvCgNgMcNqt198wVQo/mjavwgU1H7/xTiPTa4jsG15DvDbxB24HCARV3SASBvn4=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=Kbi/URYeknM2rd/NrsbM6UyvnwMOXm7lX3xRMokc91I=;
+	h=date:mime-version:subject:message-id:from;
 
+If the fallback coefficient file cannot be loaded, the fallback helper
+releases the firmware image and its filename. cs35l41_init_dsp() then
+releases both again through its scope-based cleanup.
 
-The patch below does not apply to the 6.1-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Leave the final pair to cs35l41_init_dsp(). Earlier attempts still
+release their firmware before trying another filename.
 
-To reproduce the conflict and resubmit, you may use the following commands:
-
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
-git checkout FETCH_HEAD
-git cherry-pick -x 4d8996081dd19c177c44a83e74715ddf220e3452
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120837-wham-trifocals-a616@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 4d8996081dd19c177c44a83e74715ddf220e3452 Mon Sep 17 00:00:00 2001
-From: Vineet Gupta <vineet.gupta@linux.dev>
-Date: Thu, 5 Nov 2026 09:57:45 -0800
-Subject: [PATCH] kbuild: move gcc's -Wconstant-logical-operand to W=2
-
-GCC 17 adds -Wconstant-logical-operand to -Wall. It warns when an operand
-of && or || folds to a constant other than 0 or 1. Unlike clang's version,
-it also checks constant left operands and operators that come from a
-macro expansion. With CONFIG_WERROR=y, an x86 defconfig build fails in
-prepare0:
-
-  arch/x86/include/asm/cpufeature.h:72:36: error: use of logical '&&' with constant operand '4194304' [-Werror=constant-logical-operand]
-
-The warning is meant to catch && written for &. Kernel history has no
-such catch. Of the 13 earlier kernel fixes for clang's version, only
-commit dd7fe5d9fd6a ("rtc: max31335: Fix comparison in
-max31335_volatile_reg()") fixed a bug that the warning found. Commit
-394b52462020 ("drm/i915/gem: fix bitwise and logical AND mixup") fixed a
-& written for &&, which the warning cannot see. The other fixes rewrote
-correct code. In GCC's own tree, the warning found two sites since it
-was added, and both were false positives.
-
-Disable the warning for GCC unless W=2 is given. Keep clang's version,
-which skips macros and constant left operands.
-
-Suggested-by: Borislav Petkov <bp@alien8.de>
-Link: https://lore.kernel.org/all/20261104160722.1637541-1-vineet.gupta@linux.dev/
-Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
+Fixes: 81d3f4015489 ("ALSA: hda: cs35l41: Use auto-cleanup for firmware loading")
 Cc: stable@vger.kernel.org
-Acked-by: Nick Desaulniers <ndesaulniers@google.com>
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
-Link: https://patch.msgid.link/20261105175748.3057520-1-vineet.gupta@linux.dev
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+ sound/hda/codecs/side-codecs/cs35l41_hda.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/scripts/Kconfig.toolchain b/scripts/Kconfig.toolchain
-index 2acbd40a38f1..1d68075f0469 100644
---- a/scripts/Kconfig.toolchain
-+++ b/scripts/Kconfig.toolchain
-@@ -233,6 +233,9 @@ config CC_OPT_WNO_FORMAT_OVERFLOW
- config CC_OPT_WNO_STRINGOP_TRUNCATION
- 	def_string "$(cc-option-str,-Wno-stringop-truncation)"
- 
-+config CC_OPT_WNO_CONSTANT_LOGICAL_OPERAND
-+	def_string "$(cc-option-str,-Wno-constant-logical-operand)"
+diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda.c b/sound/hda/codecs/side-codecs/cs35l41_hda.c
+index dd65674e7631..c8b59d84e0e9 100644
+--- a/sound/hda/codecs/side-codecs/cs35l41_hda.c
++++ b/sound/hda/codecs/side-codecs/cs35l41_hda.c
+@@ -324,11 +324,9 @@ static int cs35l41_fallback_firmware_file(struct cs35l41_hda *cs35l41,
+ 	/* fallback try cirrus/part-dspN-fwtype.bin */
+ 	ret = cs35l41_request_firmware_file(cs35l41, coeff_firmware, coeff_filename,
+ 					    NULL, NULL, -1, "bin");
+-	if (ret) {
+-		release_firmware(*wmfw_firmware);
+-		kfree(*wmfw_filename);
++	if (ret)
+ 		goto err;
+-	}
 +
- config CC_HAS_COUNTED_BY
- 	bool
- 	# clang needs to be at least 20.1.0 to avoid potential crashes
-diff --git a/scripts/Makefile.warn b/scripts/Makefile.warn
-index 556fa249ca07..03b677bdbb0a 100644
---- a/scripts/Makefile.warn
-+++ b/scripts/Makefile.warn
-@@ -167,6 +167,7 @@ endif
+ 	return 0;
  
- ifdef CONFIG_CC_IS_GCC
- KBUILD_CFLAGS += -Wno-maybe-uninitialized
-+KBUILD_CFLAGS += $(CONFIG_CC_OPT_WNO_CONSTANT_LOGICAL_OPERAND)
- endif
- 
- endif
+ err:
 
+base-commit: 4dd10fbbeb9c33709edc89916e19c03c780a0751
