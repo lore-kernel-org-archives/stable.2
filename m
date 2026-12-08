@@ -1,79 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731812;
-	b=m3kn5GkFs2+28FK2LLmPS2vmr7QXtu7kV7VhuiiMZ7JC61bopy7jaw8cGsctFUeM/Akv
-	 UOXMgqNsqxBY5BqsFp1AU1OW/VeMOOh9WM5d8/XPN1K4L/fd0moY2Ug0PCRy7/gVLODE9
-	 W4jNH/lUi5bN+As8c9VVHjTb4t1iy5O75FE9khtqe41hX1dPepOr5uYiU/4GCgbPoKs4t
-	 N+zDVTKhRJWHyA2D6/L9AHvQP7El4PXNOl9M4X93yxrdG/aheO8PQHAKKVuBtECeTVSBt
-	 GV+O5O6F0hSbBApnEcyp++buS65lzkPsOzaIBFOVGOP4Jv4D8i9YHBbiYVNtZls9Edg==
+	t=1796731857;
+	b=OmG7ANtIpJt645Kw9ospq4gEBQzvRcLSeX5DgtsWfK5bkPFzM1tjJyeozoPRmwAZSdKg
+	 EkE8PcGRHzwv1Km1PWp1YHTz4eDB3I+UWzQ2jSPHFGan3XsBJRknKxTdIcMQ/Dx9z/UPg
+	 YfvNp9fCY0QYUkndtHx7vDGd/JMhjO2AlRrCzxzZ+ULksQpGytbsmoB94mDw3C70ApMHp
+	 AeF8pvcS9V1hwmWfo9oBhkMgKJCB1SSldTEunMlT69fDU3ti1oZuKfd1HUsz/7j7Ukml2
+	 MLCB1WrUDJATIK9Hf7deOn/XvA4eX8eQGDG9gY0H0e8BuNQUnyOh2TFy4RVeFl58vIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731812;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=frwNabUCktfGQB7qo0CTCLloI0K7ygkvBiMnODS9lFU=;
-	b=YZq7OXTR+bdexcNcoKzAV8pDEr6NFKzPv8q8AwkJ0r312pkdTJKTH4mCsVMJdpnO25up
-	 jPMjHms56grPKH3FZDZZWy/XwdGJA6URdML/aJ8Uw1qmWJAC06S7DANazkXUKXTgDY46F
-	 Ux/K0d+HF2xp99CfLcMtiD36gYatETN24s2JJ+n99wSYozQ9Yy94/8f/G0rFg7+bOt+Ac
-	 EY7fXl6NGailLMpNZjXULXfwVH9LPJ/GCAFvMmMPLiNf5jqPE/9Nw9LQieD0PhB8STrcL
-	 EM71pBgwsRykJ+eHlb8xzNd1m7gbSUOgWE3mcyEg8nuA4IhY9IaYh7CqO+Qy05g0xxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731857;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=d8PiexdK9Xli2rGKkLj27N/oZnAeqyEINowgVXGV3qA=;
+	b=nSUtV9NORgvISGd9Q7YBSkb3GmZVjYqxbr5nalWQalAbD/eRWgMRgYBdN8fOgLjW6GhF
+	 u06ohDHiFpJ+3RoqnbjAnyGv+bbt5GxtwuT/H47WU+VabXkZx3v+9MDREMIGFsvmmJyHl
+	 sBCgnCYEQz6xiwQzaw7utTEB27Z/3txV5EFGdRk807k6ymm0CI+iqNGq4CvidkP5kDyho
+	 1/Svx2Lz0mF3lmBsqV/9hE6/aqm0SkAwe4m5bIYckDP2hzf7kAovxVeGvidp9FuyWkRh0
+	 9UyhqnCysF+OYWIFVBFkB7JGTazGSq8nSV4DszTsziLFYH2eZa9EhV2ofkrMp0l4U8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GoBtcAjZ;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b="DxjC/8Eg";
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 791E0606A31D;
-	Tue,  8 Dec 2026 12:10:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 791E0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B3B606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 12:10:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53B3B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GoBtcAjZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796731811; x=1828267811;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=frwNabUCktfGQB7qo0CTCLloI0K7ygkvBiMnODS9lFU=;
-  b=GoBtcAjZ8ekcPRwCoJJNZ7RjR1csqc+IE8JBVMaNjnl0QaKY8x84/zyw
-   dOYzOF/GLEjFYwW3slrJWJmBC5P2TZR2t3OFvrClzRJrZwAnRq0vT0A0r
-   bGf5UVnarPBJandB3BvSO8PXuIHs0eBNXrVdhM0BW1lvrvCJ/VceFLkSl
-   zYrvUoCZqtBJY7PkcAaTYX0H1fsW860JDoWmI6HI0Dujo1LUYvkEhQ/e/
-   I6gumc7dpASiQ1uM74LnM9LK+0u6sagn41fZcB6ANgiJebhWhueftyWcW
-   BmQFlwUm8gMmMCzh12KGVGNOI+oKOrNwtSXrIo7H8ZzJtD8JQSHrv6TKO
-   A==;
-X-CSE-ConnectionGUID: PioEW882TUqytHA82s43qw==
-X-CSE-MsgGUID: jakebwu4QmaFcgOznpzE8Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5583338"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5583338"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 04:10:10 -0800
-X-CSE-ConnectionGUID: 9A5RBXWBTfCvWJCxL9sifg==
-X-CSE-MsgGUID: 0RfojCh2SrWR6Mh15DYHjQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14973574"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.199])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 04:10:08 -0800
-Date: Tue, 8 Dec 2026 14:10:05 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Shirong Zhao <shxzhaosr@163.com>
-Cc: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
-	stable@vger.kernel.org, Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: Re: [PATCH v5] iio: adc: ad7779: reject sampling frequencies below 1
- kHz
-Message-ID: <axfznQyqu5hz6Xq8@ashevche-desk.local>
-References: <20261208101732.18-1-shxzhaosr@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=DxjC/8Eg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=d8Pi
+	exdK9Xli2rGKkLj27N/oZnAeqyEINowgVXGV3qA=; b=DxjC/8EgK+7WlwD5EaMb
+	5x7AG4NnZMtk/qpWwTjJ3aNU0+ByDAt5yt2NECgpT6e7jk5XuN8xApfMW1lGey7n
+	678REsMh4MdeumdrW/+IRkVTZpu/L6x8jfsU1KdLfkFL1Sysw68k+tWy7fbA8SgP
+	WPoK6eZvrOuWAzDWu0YcSrA8mNYNlgru/guRwTHLA5gb3y4OpaPpftZKRTG1EtST
+	rXy57FNEFxEhd/0kaKxNrmbpxc9u35jYSTFLM0qwO+FGasF43/qGoObU3/S1y2qg
+	pjSDIAVI7qXQlSIQyOm8gJTNqg3ubA1S4WI056gWZAJTIiVeYSEVJNFD2OCZxq4f
+	eA==
+Received: (qmail 2297162 invoked from network); 8 Dec 2026 13:10:54 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 8 Dec 2026 13:10:54 +0100
+X-UD-Smtp-Session: l3s3148p1@uj/mOx5ixJMujnsb
+Date: Tue, 8 Dec 2026 13:10:53 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Ulf Hansson <ulfh@kernel.org>,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
+	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 06/13] mmc: renesas_sdhi: Guard host->cmd access in
+ internal DMAC issue work
+Message-ID: <axfzyZp-fm0N20Cj@shikoro>
+References: <20261123191703.179283-1-lee@kernel.org>
+ <20261123191703.179283-7-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,56 +68,102 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="knGXi/rv7LhRHf28"
+Content-Disposition: inline
+In-Reply-To: <20261123191703.179283-7-lee@kernel.org>
+
+--knGXi/rv7LhRHf28
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208101732.18-1-shxzhaosr@163.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 08, 2026 at 06:17:31PM +0800, Shirong Zhao wrote:
-> ad7779_set_sampling_frequency() computes freq_khz = sampling_freq /
-> HZ_PER_KHZ and then divides AD7779_HIGHPOWER_DIV by freq_khz.  Only the
-> upper bound is validated, so writing a sampling_frequency between 0 and
-> 999 to the attribute makes freq_khz 0 and the following divisions raise a
-> divide error in the kernel:
-> 
->   dec  = div / freq_khz;
->   frac = div % freq_khz;
-> 
-> iio_write_channel_info() passes the parsed integer straight to
-> write_raw(), so writing the attribute can trigger this.  The driver
-> computes the divisor in whole kHz, so a frequency below 1 kHz is out of
-> range.
-> 
-> Fold the new lower bound into the existing upper-bound check and report
-> both with -ERANGE.
+On Mon, Nov 23, 2026 at 07:15:50PM +0000, Lee Jones wrote:
+> renesas_sdhi_internal_dmac_issue_work_fn() unmasks TMIO_STAT_DATAEND and
+> dereferences host->cmd without holding host->lock or checking that
+> host->cmd is still non-NULL.  If tmio_mmc_reset_work() times out and
+> clears host->cmd under host->lock after tmio_mmc_cmd_irq() queues
+> host->dma_issue, or if unmasking TMIO_STAT_DATAEND allows a concurrent
+> data-end error completion to clear host->cmd via
+> tmio_mmc_finish_request(), evaluating host->cmd->error triggers a NULL
+> pointer dereference.  Unmasking TMIO_STAT_DATAEND outside host->lock
+> also races with concurrent updates to host->sdcard_irq_mask.o
 
-...
+Doesn't that apply to the sibling as well?
 
->  	if (st->filter_enabled == AD7779_SINC5 &&
->  	    sampling_freq > AD7779_SINC5_MAXFREQ)
->  		return -EINVAL;
+> Acquire host->lock across renesas_sdhi_internal_dmac_issue_work_fn() and
+> bail out if host->cmd has already been cleared, matching the sibling
+> system DMAC implementation.
 
-Yeah, the above limits are conditional, I should have looked at the full
-context first.
+In general, this seems to be a good idea. But the sibling acts on
+host->data, not host->cmd. Or does this mean 'host'-access in general?
 
-> -	if (sampling_freq > AD7779_SPIMODE_MAX_SAMP_FREQ)
-> -		return -EINVAL;
-> +	/*
-> +	 * freq_khz below is a divisor, so the frequency has to be at least
-> +	 * 1 kHz to produce a non-zero divisor.
-> +	 */
-> +	if (sampling_freq < (1 * HZ_PER_KHZ) ||
-> +	    sampling_freq > AD7779_SPIMODE_MAX_SAMP_FREQ)
-> +		return -ERANGE;
+> Fixes: c330601c9c93 ("mmc: renesas_sdhi: take DMA end interrupts into acc=
+ount")
+> Closes: https://sashiko.dev/#/bug/linux-57271e16-2f7e-4151-a686-57ab2474f=
+e6f
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>  drivers/mmc/host/renesas_sdhi_internal_dmac.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>=20
+> diff --git a/drivers/mmc/host/renesas_sdhi_internal_dmac.c b/drivers/mmc/=
+host/renesas_sdhi_internal_dmac.c
+> index 0c3967f758c2..6831fc34cd22 100644
+> --- a/drivers/mmc/host/renesas_sdhi_internal_dmac.c
+> +++ b/drivers/mmc/host/renesas_sdhi_internal_dmac.c
+> @@ -450,6 +450,13 @@ static void renesas_sdhi_internal_dmac_issue_work_fn=
+(struct work_struct *work)
+>  {
+>  	struct tmio_mmc_host *host =3D from_work(host, work, dma_issue);
+>  	struct renesas_sdhi *priv =3D host_to_priv(host);
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&host->lock, flags);
 
-So, looking at the above now I have no clue why we have SPIMODE check
-unconditional. Otherwise the first two checks for SINC3 and SINC5 are
-completely redundant. Can you check with the datasheet to understand
-what's going on here?
+The sibling uses spin_lock_irq(). I think it should be updated to use
+spin_lock_irqsave() as well.
 
--- 
-With Best Regards,
-Andy Shevchenko
+> +	if (!host->cmd) {
+> +		spin_unlock_irqrestore(&host->lock, flags);
+> +		return;
+> +	}
+> =20
+>  	tmio_mmc_enable_mmc_irqs(host, TMIO_STAT_DATAEND);
+> =20
+> @@ -462,6 +469,7 @@ static void renesas_sdhi_internal_dmac_issue_work_fn(=
+struct work_struct *work)
+>  		if (test_bit(SDHI_DMA_END_FLAG_ACCESS, &priv->dma_priv.end_flags))
+>  			queue_work(system_bh_wq, &priv->dma_priv.dma_complete);
+>  	}
+> +	spin_unlock_irqrestore(&host->lock, flags);
+>  }
+> =20
+>  static bool renesas_sdhi_internal_dmac_complete(struct tmio_mmc_host *ho=
+st)
+> --=20
+> 2.56.1.750.gf70dc682cf-goog
+>=20
 
+--knGXi/rv7LhRHf28
+Content-Type: application/pgp-signature; name=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsX88kACgkQFA3kzBSg
+Kbbx6g//UCPl16GN49FIB7jnW+CcOhqbqkDLKfcjCrKk9LTRw1Zay3/ahH/EsQfZ
+W8HEt+MIx0cuzeexXY2fkJTDQWd3SjwSmBtgOn1vWdo5/SDqQvKiuiIHQNPY/fbp
+jPfuqKkEoOoVM6iyEmaaw6OzUAO3iZ1TVBBaR+S5PBnFQeUaDYTWS35Nfl2wwbkD
+MtfxFFb5dOIsexiCapqGiJntmfbhv2P77PVncqINmr6MAi6MOH7qeFK0OeUghR7w
+WliA0KFTD86MZ8wRfhS5mKoQtyB3T5vGlQHMu14h+mCG//dCqjZAPRaIzKPa3myD
+oFPIS2ZKFfFE04v1BSyMGplio3+E+iTRz7GhgN/F5T+eRwM/KHvBGpIemRPoaxQ9
+r5iibfXFJI97JslZTZHgXeV7HWYzbVLeM8qF/uB9xwzVQyaWP8b5JdZ6R3gq1252
+pS1JM05nM3oDEJakMqXDhQ5dLVhDti+CqEN3fj7vkHj0+2fteL/kLnjUcy01VpcI
+mqAU3b/iAwHixRw1mXlYuldtVhoGJ2IPNaVRA4vRfeYNF/oB+bRMBwqNgkHdCwrb
+ELxEI2mBJTC/sCiQW6rw5YGgJZdPT9Ni315JHxldzwCrvceGziFJaq3S6vKRfyZw
++4kU6ISdzS1gyFyKOrSDgOpIvaNjUodobubY8AZW3cxC5oZW/rI=
+=Yxe4
+-----END PGP SIGNATURE-----
+
+--knGXi/rv7LhRHf28--
