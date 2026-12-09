@@ -1,63 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818706;
-	b=sewu1Uj4E1TabgjsL9WvxuPX3uacuhSi1OoX7kriXknTEiVH3qlRI7dOLT0ayasIznjy
-	 xL7Mv7JIh77x/J54H1hEBbNwRrKQUfSnpBOhIn1kcgTZe1CVfPOSAhVmYPUSqeSnkf7y5
-	 FK+ijc1sPrFzI53dTo3YmANLVt9VZfqZL6oH+OCU5LTb2nrdjKvxirT+TaUbYlQMA2WoF
-	 DyEh868FykbEfeAxDnAMbPc67O3k8nbMv4B6psi1wPu8Tl77CoIItAcDNhB9spDgPpsd+
-	 endTuVLplUC4PmcUs2h6qP3rPucRPR1Pi+PWUf6NRnhq9pOQ3QZrnVV1k1NwfqaoeMg==
+	t=1796819002;
+	b=x89R78LnBACwYu6dZ967lErZwzItw6VuD5GxPxffL7LIMaV5iWtHxxWyQeApFJ0uSzoQ
+	 quVKDQ04VDZyNWMpyMemsErelHGuwpVCY2Rg6pCOVf5vF0ms6BrspaiW6Xuo+eOmiVJD6
+	 V8MNNNGMTHscD3IzHbJeSTHtUp37yyBEOjHYBXWVqYRFt0nqKMVFOBf8ka8WHOYngg3rx
+	 +vlmiuZQAk7PdDGSWSnOkb8C+SAy+OHowcD+B4ftP0gTNroq9vH53nEYpKmOycaJE8jDh
+	 sUB22lrKDINZ/A9lzcsqVKyzZAKNDUgMW14lvP+6OnQWjVNfo3V6sWAF4ZEqfsWPfZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818706;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=zseHXR8hel3lPXeBLRxhyv0vcfYeP8dUUYj0CRN79oY=;
-	b=GFe6n4qY0ZZBghd+bR/5X6n86ttx/UJk/rbs14s3jkQyL1e1v0H/KaNGYpwYXB7kz+XW
-	 lxJ07hm8k51NhxOUI07vOihA84ODdye857DqmG+JZndg7czJzPXcBM8jicHvM4aoviXxU
-	 kTPEJiyzeckSg5IOktOJpTJUDnry+UJ+pIYtIP3jFwWcnunONubx85PQkU195tIk+UkwG
-	 ae84zveO5GVKfGe2Zm8srbN+qiQqurMiada01qxQD/bjZds9FCbta4wDdPlutcptsp3QN
-	 6ArqaylpnIfDF3Zmc0Ce4C5n+1WGr4o6xGHFArQp19ESMT1GQ3U6GtRQQ6gD2newsUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819002;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=EFcMvGMwuRKFW9pZpGyRtkclA+5hU6H4Le7S55xKq+Y=;
+	b=H1zvcsk2BtfIM+u14tmU2/vVlOuv9u1o0rCm4YkxzBvm/PlUuvXSTbYSsdle7BXpYt1Y
+	 xVpRhHAOqX8IXsmxS4e3ZbbOaVYHVhMkC1MJM+jdjVjTD4mY46vjoqwkzivF0lXQaR8uf
+	 nxj8lGdX0K3w0aFPmMmWUvCGFgXGSsrxcjRjzGfSAAri2KCaeyQGyqz1Uu/JgQ6gelSwx
+	 JrCE+mlOSClU3nYHH0CD5DID6FC0U90+w2aA3BH8ovaqlq6WXaFXkTIjiqeLVL+4YUCA0
+	 e1Bi1/lFp3v+MDUmjV45CfmuNck5mMD36Ma/n/yS1eQzeBmljsL+zSKtxeFhnpbESMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oU5d0ySU;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=rp+qVpD0;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66128606A31D;
-	Wed,  9 Dec 2026 12:18:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66128606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0551606A31D;
+	Wed,  9 Dec 2026 12:23:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0551606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oU5d0ySU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zs
-	eHXR8hel3lPXeBLRxhyv0vcfYeP8dUUYj0CRN79oY=; b=oU5d0ySU+AhnXO7rJE
-	XOR/c3tpwR98vmqh2SGLmiu85OMZF0BNce3uVGlQhOKMq2F2PHbnev8vSvc4QdWR
-	cRKkvPsp0lIeXCSHraQYwFpYF7pga9JtUyMmWk5E6rNSR/ijdSRF+BbspXooRW2I
-	QsKbQk78hiGEHj5Bfpxg63epo=
-Received: from LUOBO-DINQG8T.hobot.cc (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgC3cZTkRhlrJXRrKw--.65306S2;
-	Wed, 09 Dec 2026 20:17:46 +0800 (CST)
-From: Rui Wang <wr574332525@163.com>
-To: ilpo.jarvinen@linux.intel.com,
-	gregkh@linuxfoundation.org,
-	jirislaby@kernel.org
-Cc: andriy.shevchenko@linux.intel.com,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Rui Wang <wr574332525@163.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] serial: 8250_dw: Handle fractional divisor rounding carry
-Date: Wed,  9 Dec 2026 20:17:37 +0800
-Message-ID: <20261209121737.1855-1-wr574332525@163.com>
-X-Mailer: git-send-email 2.53.0.windows.2
-In-Reply-To: <20261209113600.446-1-wr574332525@163.com>
-References: <20261209113600.446-1-wr574332525@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=rp+qVpD0
+Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
+	by mail11.truemail.it (Postfix) with ESMTPA id 3F68821548;
+	Wed,  9 Dec 2026 13:23:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1796818997;
+	bh=EFcMvGMwuRKFW9pZpGyRtkclA+5hU6H4Le7S55xKq+Y=; h=From:To:Subject;
+	b=rp+qVpD0TYvfizZ/POnoUtBcVl8lVCN3BhCKK2CmeDLC6hFCrl/cOJrPiLfzVUMBG
+	 tMbNUbTAIQd2ppzOXNe1bIzhBM1YSfIg2tbOCqESGo5JjkbRPOPvt570lvjRuBnXhb
+	 bg+oRmdhlVNIFsW0en+mgVDP2QYuwSM4WRZDEfGWbbzeGDpBLbE/7ur93MZsZ2Ls/A
+	 B/n8k7BpVUtPQJUXvkRg1Z0qHc79wwEKSEOXrj+LnVbm9ilgt4O4nKLzqhN/RedSQd
+	 ShptMcA2LysuK8Lu01HV0hIu44+ZE39NxXnpjoAqIZV4aen6LlLCV12ROT9a8f8uFz
+	 60VEH4RnPoGHw==
+Date: Wed, 9 Dec 2026 13:23:13 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Bough Chen <haibo.chen@nxp.com>
+Cc: Francesco Dolcini <francesco@dolcini.it>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Ulf Hansson <ulfh@kernel.org>, Frank Li <frank.li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	"francesco.dolcini@toradex.com" <francesco.dolcini@toradex.com>,
+	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, dl-S32 <S32@nxp.com>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>,
+	Luke Wang <ziniu.wang_1@nxp.com>
+Subject: Re: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
+ width validation"
+Message-ID: <20261209122313.GA73904@francesco-nb>
+References: <20261208142201.19467-1-francesco@dolcini.it>
+ <AS8PR04MB8820E6C86F3E51D20321F60490552@AS8PR04MB8820.eurprd04.prod.outlook.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,88 +74,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgC3cZTkRhlrJXRrKw--.65306S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCr48XF45tFWxJrWDXw4xJFb_yoW5CrWfpF
-	Z0kr4qyr10qF43Cw12vay3tayrJw4xJr42gr12kryY9anxtF1ayrW8Ka4jkwn8Crs8uF15
-	XF13u398CFyUZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEGYLDUUUUU=
-X-CM-SenderInfo: lzuvlkittskjqv6rljoofrz/xtbC1A3thmsZRu2QBwAA38
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <AS8PR04MB8820E6C86F3E51D20321F60490552@AS8PR04MB8820.eurprd04.prod.outlook.com>
 
-The rounded fractional divisor can equal BIT(d->dlf_size), which is
-one greater than the largest value supported by the DLF register. The
-driver writes this value directly to DLF without carrying into the
-integer divisor. Since the extra bit is outside the implemented field,
-the fractional part becomes zero while the integer part stays too low.
+On Wed, Dec 09, 2026 at 03:34:33AM +0000, Bough Chen wrote:
+> > -----Original Message-----
+> > From: Francesco Dolcini <francesco@dolcini.it>
+> > Sent: Tuesday, December 8, 2026 10:22 PM
+> > To: Adrian Hunter <adrian.hunter@intel.com>; Bough Chen
+> > <haibo.chen@nxp.com>; Ulf Hansson <ulfh@kernel.org>; Frank Li
+> > <frank.li@nxp.com>; Sascha Hauer <s.hauer@pengutronix.de>; Pengutronix
+> > Kernel Team <kernel@pengutronix.de>; Fabio Estevam <festevam@gmail.com>
+> > Cc: francesco.dolcini@toradex.com; linux-mmc@vger.kernel.org;
+> > imx@lists.linux.dev; dl-S32 <S32@nxp.com>; linux-arm-
+> > kernel@lists.infradead.org; stable@vger.kernel.org; Luke Wang
+> > <ziniu.wang_1@nxp.com>
+> > Subject: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
+> > width validation"
+> > 
+> > From: Francesco Dolcini <francesco.dolcini@toradex.com>
+> > 
+> > This reverts commit 5cfc804ba9d30322288cdb7ffc42d8c851dc6439.
+> > 
+> > The removed check was not a duplicate of mmc_validate_host_caps(). The driver
+> > sets MMC_CAP2_HS400 and MMC_CAP2_HS400_ES from the SoC data on
+> > every usdhc instance, and the check silently dropped them when the board has
+> > no 8-bit bus. Without it, every 4-bit host that does not set no-mmc, SD card
+> > slots included, now logs:
+> > 
+> >   sdhci-esdhc-imx 428b0000.mmc: drop HS400 support since no 8-bit bus
+> > 
+> 
+> This is just a warning message printed during host probe, so I don't
+> think a revert or a Fixes tag is necessary.
 
-For example, with a 29.4 MHz UART clock, 921600 baud and a 6-bit DLF,
-dw8250_get_divisor() returns an integer divisor of 1 and a fractional
-divisor of 64. The effective divisor programmed into the hardware is 1
-instead of 2, resulting in 1837500 baud rather than 918750 baud. With a
-14.6304 MHz clock at the same requested baud rate, both divisor fields
-become zero instead of programming an integer divisor of 1.
+I disagree with you. 
 
-Carry into the integer divisor and clear the fractional part when the
-rounded fraction reaches BIT(d->dlf_size).
+Giving warning to users for something that is working perfectly fine is
+not ok. Every users (and it's a lot for NXP i.MX SoC!) of such interface
+will get such a warning and waste time to figure out that can be
+ignored.
 
-The resulting integer divisor must also fit the 16-bit DLL/DLH latch.
-For a 52428795 Hz clock, 50 baud and a 6-bit DLF, the integer divisor is
-already 0xffff and the fraction rounds to 64. Carrying unconditionally
-would produce 0x10000, which is truncated to zero when programmed into
-DLL/DLH. Saturate an out-of-range divisor to UART_DIV_MAX and the largest
-representable fractional value instead. This also covers integer divisors
-that already exceed the latch width before rounding.
+The alternative approach, instead of the revert, would be to lower the
+severity of that printk, from warn to info or debug.
 
-Fixes: 701c5e73b296 ("serial: 8250_dw: add fractional divisor support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rui Wang <wr574332525@163.com>
----
-Changes in v2:
-- Saturate divisors above UART_DIV_MAX after carrying, addressing the
-  16-bit overflow reported by the Sashiko review.
-- Include serial_reg.h for UART_DIV_MAX.
-- Base on tty-linus and verify that the same patch applies to tty-next.
-- Extend arithmetic checks to the maximum divisor and beyond, including
-  the 52428795 Hz / 50 baud case.
-
-v1: https://lore.kernel.org/r/20261209113600.446-1-wr574332525@163.com
-
-Arithmetic checks cover DLF widths of 4, 5 and 6 bits, the fractional
-rounding boundary, and saturation at the 16-bit divisor limit. No full
-kernel build or hardware testing has been performed.
-
- drivers/tty/serial/8250/8250_dwlib.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/drivers/tty/serial/8250/8250_dwlib.c b/drivers/tty/serial/8250/8250_dwlib.c
-index 9bb02a4ab11f..1d76921ee43f 100644
---- a/drivers/tty/serial/8250/8250_dwlib.c
-+++ b/drivers/tty/serial/8250/8250_dwlib.c
-@@ -10,6 +10,7 @@
- #include <linux/property.h>
- #include <linux/serial_8250.h>
- #include <linux/serial_core.h>
-+#include <linux/serial_reg.h>
- 
- #include "8250_dwlib.h"
- 
-@@ -32,6 +33,16 @@
- 	quot = p->uartclk / base_baud;
- 	rem = p->uartclk % base_baud;
- 	*frac = DIV_ROUND_CLOSEST(rem << d->dlf_size, base_baud);
-+
-+	if (*frac == BIT(d->dlf_size)) {
-+		*frac = 0;
-+		quot++;
-+	}
-+
-+	if (quot > UART_DIV_MAX) {
-+		quot = UART_DIV_MAX;
-+		*frac = BIT(d->dlf_size) - 1;
-+	}
- 
- 	return quot;
- }
-
-base-commit: 9af3fc0f7ea64aeb53e17959d3249c6ff5ce6cfc
+Francesco
 
