@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854268;
-	b=tBA4KdIWkk+Za6c0EiDwkC19fMmHE/JWifc6mD1kj9Ge7eXM5XxJg7sczXqHrRiaBCdy
-	 s71ieTWB1l6fNvckeIsTFfDJJc6BycItKAK0FerB3OWjZrl34jCk8fKi37hQEge72l/dc
-	 E4SifyA/dUdRFBFgBrDcbv8zhKPr31FySfqI1C96TZA33xILBOZhHuQoVtyGOC/WrBxhe
-	 iGE0aqK1pU3FC4/RkJFOKBYhRdlgQONWcVQIstS5rjqRtWz09BA9MTDWcCW16C47jG69Q
-	 D0QnOEHhGW0U0sn8Vu4FrFPTrBwFRcFXs33owWOj9qi9w/DmpbtMvrtug0IaZZgAEmw==
+	t=1796854313;
+	b=njogvNAPRF1cF3CU5k4R6bn9hbhkkomWGngf3MTzE3s3i234+tIpVRqMxUXNxeWOhRd8
+	 WSwMstBpVroTWNy+TjHwj6SzNCWU4IqZtbVJ29kaamKdPKXPmBTHlZKPavKWNPclOOb2p
+	 jyUaB9/BbGkK/pMaD98KpLkQvnV7sCkl5AsfRDtD63LMNhYySGupTN9lP4ONICmrPJ4u5
+	 YK5d2TmEh1Jj5+aIRzKwU40x7FJ7N/GakYCmSvqS/KwpvOojDKQ8KsEjO9Yl4rZg9UiXU
+	 1jv5LuaJRIOD5za6uyC4W4NybRUPlTpp4Zq7tSH+zyMcvUDnHoEQrcH0CnshsMwtP4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854268;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TLbgiYdIYeDp/fLWtvnnYEvyj9R9cZ1VqHRNcKLPnKI=;
-	b=Q5RvOP6GjfEfTEUSwZbCRI4nSWHfplOyFTscAdRYXEJyJHRduNt9PluEjNIhwaN+WiX4
-	 FeHANLnuVaFNTO9JaKJiaHnYeZu3plTm4Ga2VEvvqDeNBrd2FQdBfkylHtq2DgUmWQo3k
-	 UL6CiHrH8j6uJOmDmVTK4mQBAGLhhL2qie7t7ta2sIhYQR8kZEpji+dMU05TjMqLLJlcS
-	 wwgAYYnVnEGoC6wZg8hiWUfSbkqpl54cVJP4aDV8Mird1yGXyLu8Ng0hjDRJZOFvmslvb
-	 4uC64+vYtmLYizZFGySEygk7XMTopKGySslSXRfM98OmH2y2lVSN3tB1lFfQgP26CTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854313;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=a8cdoH6DPvJMkGd2c2ofLupzFDQ8ByCbxoea3MWwWlk=;
+	b=FieXOaGhef3IkA7idc0YU9xLhkOdI/ZkA5GBDcmXljC05rX/Pe82Hl9hkIdjRx/hgKtw
+	 vBLZ+FGnabLLctuxPTBLvzdPZeoEYE9KSJoS91BqWLK7OZRDOBM5EH2bkHn6x5i4zk4lb
+	 3zbveEp6HmeCgn957qhRcT9x7ZJIWMQLLmbM6tivH4ooZUfUP3mckjnWzHd7U7fYVodj+
+	 K9t6iNLke8zM8cyJIUooerD0rrQSNXp20V2E/uz54srxmG1/FSlo14mRR6lN2Duu3RHER
+	 /RqlN5QLQeyejId7d3Dn5A76AxlIX+pGZdSEfz3K0n9nBFZW3j7UKfBCeu2y83XYUIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Cz8Li+4E;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+N2AYIl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3A0F606A31A;
-	Wed,  9 Dec 2026 22:11:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3A0F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9BEAC606A31A;
+	Wed,  9 Dec 2026 22:11:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Cz8Li+4E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796854268; x=1828390268;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=J+WqMcC+IbZwKa4Qr5zLhhJ/N7C75iBIda3EEBt4tpQ=;
-  b=Cz8Li+4E6MiEZwMhIujzwUGdy0zNOF5GAi6fl2noSFbUvlaWKxgaZsHN
-   lxOODXuDkouQdVKZLnSMqKAkyRXUH2iVkrqx9X7SAoUfsu11vkzBjsVGf
-   mftrw+36XryaOK9cmqpwb2XrQxpQl1OWn0um8WKRI3f/QICtZNnE8QyLf
-   pfAE43gomWJ/ELUncaCIHXgxt7UdAermxvZ5AH/GInLusQiR+wOrX9UD7
-   gJennnS345qpkD1cs8fRW7I0EJMvY8XEKuIyfIEFmdfiK/tIMJqzGhBSV
-   4LTA6v2h6gl4FmNtLUNcZdSvqDjbRrzCtvmYtpFwTYMw6KWETkI0NYkIH
-   Q==;
-X-CSE-ConnectionGUID: ofO/D1o7S7CcefTnukFkNQ==
-X-CSE-MsgGUID: fGsDaG/IT96asNY1M/2UTQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="598787"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="598787"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 14:11:07 -0800
-X-CSE-ConnectionGUID: H4vAv38+S/OiL11bQUeGHg==
-X-CSE-MsgGUID: 0A/DUO8ATPydihT4n9TsVA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="17360371"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.65])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 14:11:05 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: linux-pci@vger.kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	D Scott Phillips <scott@os.amperecomputing.com>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH 6/6] PCI: Use the saved flags to check failed resources in BAR resize
-Date: Thu, 10 Dec 2026 00:10:09 +0200
-Message-ID: <20261209221011.2413-7-ilpo.jarvinen@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+N2AYIl
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A7E241F0092B;
+	Wed,  9 Dec 2026 22:11:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796854313;
+	bh=a8cdoH6DPvJMkGd2c2ofLupzFDQ8ByCbxoea3MWwWlk=;
+	h=From:To:Cc:Subject:Date;
+	b=P+N2AYIlRC0ZBZQ3Di3THVWYnfoz6Qfl0TQ9F4xmsAE9NS14l1gjvjcFN0GsoJJUW
+	 u+y5gFHXiwXsaC+3pDEClK0SDRBPu9c8l7R7AKd6AbGJdaQ0Nodd8434ZUWzaNGhq3
+	 4xG/eU0FbhojMyWZv2OXnTVbbn7s2Eei0tBstOujfkOlLDtkbFONNmASVOV3go1xh2
+	 frRFOsweXeVW5Adf1fRfqNZ5fi+/dcBT9KhN4gnVJJWeq3NT+zC3LGA7d0CfoHUOvb
+	 p2XvQrdYnjjL7UiLewbO78MS5c/iDfFeUSzzrdgJF6jkOpcH3ZmijHEo/8dOXxwRYR
+	 Mo9ytbkEOJbWg==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Andy Lutomirski <luto@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Andrei Vagin <avagin@gmail.com>,
+	Anna-Maria Behnsen <anna-maria@linutronix.de>,
+	Dmitry Safonov <0x7f454c46@gmail.com>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	stable@vger.kernel.org
+Subject: [PATCH RESEND] vdso/timens: Publish frozen offsets after vvar initialization
+Date: Thu, 10 Dec 2026 00:11:45 +0200
+Message-ID: <20261209221145.1259129-1-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209221011.2413-1-ilpo.jarvinen@linux.intel.com>
-References: <20261209221011.2413-1-ilpo.jarvinen@linux.intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,72 +64,67 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When an enabled Expansion ROM fails to be reassigned during a BAR resize,
-reset_resource() clears its flags, including IORESOURCE_ROM_ENABLE,
-before pbus_reassign_bridge_resources() calls
-pci_required_resource_failed(). pci_resource_is_optional() then
-considers the ROM optional, pci_required_resource_failed() returns
-false, and pci_do_resource_release_and_resize() skips the rollback.
-The previously enabled ROM is left unassigned and zeroed.
+Concurrent time threads can see frozen_offsets before vvar_page is
+published. Synchronize the froze_offset update with smp_load_acquire()
+and smp_store_release().
 
-Decide the optionality of a failed resource from the flags saved into
-its struct pci_dev_resource instead.
-
-Fixes: 31af09b3eaf3 ("PCI: Fix failure detection during resource resize")
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Cc: stable@vger.kernel.org
+Cc: Andrei Vagin <avagin@gmail.com>
+Cc: Andy Lutomirski <luto@kernel.org>
+Cc: Anna-Maria Behnsen <anna-maria@linutronix.de>
+Cc: Dmitry Safonov <0x7f454c46@gmail.com>
+Cc: Frederic Weisbecker <frederic@kernel.org>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>
+Cc: stable@vger.kernel.org # v5.10+
+Fixes: afaa7b5ac7c8 ("time: Allocate per-timens vvar page")
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/pci/setup-bus.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+I found this while working on multi-threaded stategraph driven randomized
+and artificial container runs for runfd's kselftests. There was no failing
+case but out of interest I recorded syscall graphs, and was skimming the
+functions around the near proximity of CLONE_INTO_RUNFD, and spotted
+this.
 
-diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index 9ec2f257fcb5..a05a6f85df9b 100644
---- a/drivers/pci/setup-bus.c
-+++ b/drivers/pci/setup-bus.c
-@@ -390,13 +390,14 @@ static void pdev_sort_resources(struct pci_dev *dev, struct list_head *head)
+It's alien code to me i.e., false positive risk is high. I merely
+putting this out as "just in case". Be free to nack.
+ kernel/time/namespace_vdso.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/kernel/time/namespace_vdso.c b/kernel/time/namespace_vdso.c
+index 5ac7b6a6d3a8..a61e5cb63e41 100644
+--- a/kernel/time/namespace_vdso.c
++++ b/kernel/time/namespace_vdso.c
+@@ -93,8 +93,8 @@ static void timens_set_vvar_page(struct task_struct *task,
+ 	if (ns == &init_time_ns)
+ 		return;
+
+-	/* Fast-path, taken by every task in namespace except the first. */
+-	if (likely(ns->frozen_offsets))
++	/* Pairs with the release store below. */
++	if (likely(smp_load_acquire(&ns->frozen_offsets)))
+ 		return;
+
+ 	guard(mutex)(&timens_offset_lock);
+@@ -102,7 +102,6 @@ static void timens_set_vvar_page(struct task_struct *task,
+ 	if (ns->frozen_offsets)
+ 		return;
+
+-	ns->frozen_offsets = true;
+ 	vdata = page_address(ns->vvar_page);
+ 	vc = vdata->clock_data;
+
+@@ -113,6 +112,9 @@ static void timens_set_vvar_page(struct task_struct *task,
+ 		for (i = 0; i < ARRAY_SIZE(vdata->aux_clock_data); i++)
+ 			timens_setup_vdso_clock_data(&vdata->aux_clock_data[i], ns);
  	}
- }
- 
--bool pci_resource_is_optional(const struct pci_dev *dev, int resno)
-+static bool __pci_resource_is_optional(const struct pci_dev *dev, int resno,
-+				       unsigned long flags)
- {
- 	const struct resource *res = pci_resource_n(dev, resno);
- 
- 	if (pci_resource_is_iov(resno))
- 		return true;
--	if (resno == PCI_ROM_RESOURCE && !(res->flags & IORESOURCE_ROM_ENABLE))
-+	if (resno == PCI_ROM_RESOURCE && !(flags & IORESOURCE_ROM_ENABLE))
- 		return true;
- 	if (pci_resource_is_bridge_win(resno) && !resource_size(res))
- 		return true;
-@@ -404,6 +405,13 @@ bool pci_resource_is_optional(const struct pci_dev *dev, int resno)
- 	return false;
- }
- 
-+bool pci_resource_is_optional(const struct pci_dev *dev, int resno)
-+{
-+	const struct resource *res = pci_resource_n(dev, resno);
 +
-+	return __pci_resource_is_optional(dev, resno, res->flags);
-+}
-+
- static void reset_resource(struct pci_dev *dev, struct resource *res)
- {
- 	int idx = pci_resource_num(dev, res);
-@@ -616,7 +624,8 @@ static bool pci_required_resource_failed(struct list_head *fail_head,
- 		if (type && (fail_res->flags & PCI_RES_TYPE_MASK) != type)
- 			continue;
- 
--		if (!pci_resource_is_optional(fail_res->dev, idx))
-+		/* A failed resource may have been reset, use the saved flags */
-+		if (!__pci_resource_is_optional(fail_res->dev, idx, fail_res->flags))
- 			return true;
- 	}
- 	return false;
--- 
++	/* Publish the initialized vvar page to fast-path readers. */
++	smp_store_release(&ns->frozen_offsets, true);
+ }
+
+ /*
+--
 2.47.3
 
