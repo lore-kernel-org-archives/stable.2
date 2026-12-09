@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.57
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.68
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796830171;
-	b=uQYIZQ1+F3uBfXTVi8p8vOZd6pTWs1EkxWirQ6XuJoB5yPZMHkTcaC/qnF/zVuhEIp2e
-	 dcPO+B+D4hYV3gLsgYA1n+/tDWuM+eYtWOpCPbBOOgMGlohScSa/hQf9iwiaUsVVKS4CT
-	 yPNyPqc4eRciaALueJofY8KuUGWZXSPVG+nqeuaY4nvByPa3CqyjQ3E/4fWDxXYIBrUsl
-	 gBVfSwNUH19rDZdT2wKjaSPyhy8gHAP2wj71SoQ8mHUMBVFESf/UY4m3JO2lsW26iR2QQ
-	 2vnGrxlILt2tc/Wslc5q9U//SoFPzVw8nmLHEU0ZdEZ9To7q0nXdMj8Eq6QLCwifHvw==
+	t=1796830167;
+	b=xBxUv9W2z+WByNu37Jv9EAIp+/Wf9S87HdN64sNJmKJSCuMca9CzBhhzDg8yGjXF5z85
+	 YlVq9xDa299Y23olGL9dptDo1ZqUmmHDvPlBz2VXg7G31XnMi1LshqIQQW9RMLyUF6Hio
+	 Ul47M9eZ8MPBYUnfAyAq04Grv2c9HPfhbgixgGxuumtrz1DbdxK5fyXUyTZUmyehxQAKd
+	 ic9wsgm3O78O1BUOBKePuGpV0vsykMQuYLVGwKcTh9Y2L4vOzsPxGDjQtoXQwuh2a6o7l
+	 nNqnya5k7UuY6EV6HxLuiPGUDEWF9CxScmF1CTjWhNI++ZeFCCh+OM0rK5m3HJq0unw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830167;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
@@ -26,76 +26,75 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=nbiknCb+UYELjhBqtWeQcMW4tvirIn1ojmCTuzpLHnE=;
-	b=Ec+hZcMZGxNDkAMEeMy9NstyDzSPzzu0r2Gqm2W+qlx21R0sUHBZqMxByEHDaIza6stD
-	 102dvNaGax3FKaMS7myAF6Xkkt2mMyrE29CjBKskAxmVTFtx3RdLGHfpVLjfX6zuSKNu9
-	 XnmgXA3dVNnNCvxDTwHohf+8OZ3fO0uAn/vFLgby6GqPIgLmdHlD8Jy/vSvnON9sCgy/Y
-	 rHw0hnDlnNMv6lFA6RsCJbEThBKL9Jkdky8Lib5Wt1GYfkIKBiUAtkMq9vcYpI0L3g9Cn
-	 sVCOqRsFlHV9b6OnhRcPZ6om3xlQ0VQXPGC0eIR/gR5Sa6VG8iIDfRRRcDrZiw0hZYg==
+	bh=0PbofwtQxnw0OcHsoQ1rWRVnKJSf7sWVTfkmvCaeRK4=;
+	b=AP247AD1KdNZnumJBEV845B4knY6vYjEtPj50mQZbQ2d/ezFIbQeUCGdFpdFNVsFRJmW
+	 v44d9nevXxDb0oEsL8PJr28x/HvV3vdgIwI62k/3R5ONX6+NFFrAGQkp0Ej5JjnD+NfQY
+	 GIXjKj3Fz8fwnwGbmj1NQDNJVXtPfD7CfVSxbqLB4NXCugMA+znCgQ3fRP75jDkgvVzu9
+	 0JoPzisndm98daHL5XtZQ3q2ePPBWVcYKkqeCbC7yg2+d0YX9GTAlGRNNuDsjS+868tNO
+	 AyY8U5SDxeLr8tQDL8SdsH21xLcb4x/RsIzIExFMf2OBwfXlJSrEIUfcB5C/vJ6lbVA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foss.st.com;
 	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=eXySFZlz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.57
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012057.outbound.protection.outlook.com [52.101.66.57])
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=KGf6ySOx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.68
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013068.outbound.protection.outlook.com [40.107.159.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C4160A2605;
-	Wed,  9 Dec 2026 15:29:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7C4160A2605
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCAE606A693;
+	Wed,  9 Dec 2026 15:29:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DCAE606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=eXySFZlz
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=KGf6ySOx
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NlWTHCFoF7e8mraxWauZHp6x4BEBCMD6xFJ/yBsxHKfn3GWl3Uiza+mOwJdK9n9vP3WCIMpkunBrLkmkVBzIUmh6cWPwV18d4vfPpSH/gOCJb/NpDcxOsLrlANtHq5z8p+5xZXa2K5dp83OcZR90tWk0NsXw3jC+iffaLboPnuv1TPkzKeQUCnCFXgSuyORPY1hJhKQ/9nkJSJ33a9Y0Kvk0MBGl4ziSPCBYg/RawEVOCuLBCqG7Ifz8E7rqqdJh9mC7KUgBad1y5jNDvI1J2cS+u47WwTDRuPfXPbY/wEPRAHaqN/fMUg+buiydvxKlLdL+GPvCe5NaC+/+5Bodfg==
+ b=WfmYZ4vz2yOv6K5kK63ADfCx5QZx7JY7rMa8BBdPoknBqabthfrLEnRj379a3gYSBGHc1lli0iDxwkChLmTyoh62zrDwD9mX8/dxrulNkQ9mKKOpGw7ys/w6vmo/Li1ocyNC/PTd9WFMYxlUombmYkFt2kbB6F4cOlW5wtlGVgy9ZhX7otMw8RFewcqPgfBbA5wXe/t5P7Z1kr3nGwAcJ3qxdZLKwNOChi6WB4FlPy66an/roS3fJw24oDn0QTP3VpUs1LQWl+LLB7I/jCf0GEvaSKXr4u57dsEy9OeuBve7kWler+4qQk7E63HzLDADf1w3lG6Q0Gf2yHEBi/V0NQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nbiknCb+UYELjhBqtWeQcMW4tvirIn1ojmCTuzpLHnE=;
- b=cRPSZYELg3Fm3vwVn6sFL6VtIwF9dhGn/SL1XBbgqmII+80VivkuEepRPOYKryKIE43VDDh1odKJdm49vMZ2XacMUbVuhX2Uhx38T9VapE9whe1cEV2fgft6dgZx71trC+/8dlGd4ihgaSmUr42zuUfc2he2qE3sb17DXjeqrEj0FhT/txJLcZcsLglsbVuAHRnk2Z7sIxU/Bn6dQXwqtalerehGhPfbBdKISZ7rAoMkWr/qidtYZzjwFMO2LzFbvp57eOEH3963qnWs4oDzs6Gg/eP3ESHhmbLLA8R9lGcX15/EcWV2mqzMZO+ZvJ/Y5CigBAzfXmg3+p+hamNGOQ==
+ bh=0PbofwtQxnw0OcHsoQ1rWRVnKJSf7sWVTfkmvCaeRK4=;
+ b=X0rxpVCuHunDGCWL2C9J/ptkcmw+emESPF/VBLh+IujtkX72aZWnqNsXUHT//py2+Z+tZzf5YElmMfoUP7Q+hPpVHFf0RfaBhRjQMHCWS3pWC2vcNLUhlLDpBOwqxsVnSFkmGvI+8eu9M/Kz31JIAgp2qTpPMt5hgFqLmP+lJUy1poAgjEpDSyXONfFCnmVagulfkCqKF8gW1CmolDVKZakLcjZsnM8Rydfggue6hvDjrnwsbKM6YTRICO4Cts1Jirgo4rd2t+TpGM1qamqUG3/UQ282E71o3EUBB21j0xw+1N5XhSPn3ItUROAN/eaNvFvZuy/i2icld9rVgDf74Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=synopsys.com smtp.mailfrom=foss.st.com;
+ 164.130.1.59) smtp.rcpttodomain=synopsys.com smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nbiknCb+UYELjhBqtWeQcMW4tvirIn1ojmCTuzpLHnE=;
- b=eXySFZlznRsqb5s5N8mc84uCWz3Q96xFx3HVglAntIbP1Bd0b0Xg4tE3yX84jdPnrT39nDy0wH3hDGkTceKtXyY7HuNS+cHtKjpmnOTq7ZBwVVvAHjaTEmwSykKxh6xQZ8GYSkFFyr15G+75uELz/LvlS7Y9mzuEqveF1Lrtn452gX/azV5A7cegHjh82bW0IhatGZIr/BTfOvo3Fm5M80jVnddXRmmiqny4mZnYqLu2Sa/6Xk9IKgGI0UEXu4A0u1JngpeKU4Adk4oT+prFBRXZxnGhmAvrxzfJL9Py/mnsxaMV4ZNSjNOZh5UYDjb3kIz32V5T1N97gc57cIlPZQ==
-Received: from DUZPR01CA0259.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4b9::7) by PAWPR10MB7720.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:102:364::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.0; Wed, 9 Dec 2026
- 15:29:23 +0000
-Received: from DU2PEPF00028D00.eurprd03.prod.outlook.com
- (2603:10a6:10:4b9:cafe::5) by DUZPR01CA0259.outlook.office365.com
- (2603:10a6:10:4b9::7) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
- Dec 2026 15:29:23 +0000
+ bh=0PbofwtQxnw0OcHsoQ1rWRVnKJSf7sWVTfkmvCaeRK4=;
+ b=KGf6ySOxFmzFZWSlN4P8bKjaXoZ1ShvB1vFqgjr/iWDsvdZ6n3xr03x+CkNwKsHJRCEJXPAOI9je/055CmjhqPeADVmWA5wsvwhNPl48N/x9YKAecWqF7yM8fAmaQr07Egl34HhfLZLCzhnIOkMhbpoI0X9v7oaV6xI7Ts8aYmAIk7+OffHicaO8YNM50FSdkGyAhFhI7OtsZxJOH+0NUKk0s7NeWFuoZx8eM1++DiXllNH3WZ0ZMWGuDzQqr1qFnMgk6e71QX0wTI2F8LCideZHXsaSf9gzZrKNNC4mBy1C8Lem/PgZ3l9QN/A9jZRd3Sga1DBU9d2XjBWzRxOlPA==
+Received: from AS9PR06CA0771.eurprd06.prod.outlook.com (2603:10a6:20b:484::26)
+ by GV2PR10MB6549.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:bc::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 15:29:15 +0000
+Received: from AM1PEPF000C1ADA.eurprd02.prod.outlook.com
+ (2603:10a6:20b:484:cafe::9f) by AS9PR06CA0771.outlook.office365.com
+ (2603:10a6:20b:484::26) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
+ Dec 2026 15:29:15 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
 Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- DU2PEPF00028D00.mail.protection.outlook.com (10.167.242.184) with Microsoft
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ AM1PEPF000C1ADA.mail.protection.outlook.com (10.167.242.105) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 15:29:23 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 15:29:14 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
- 2026 16:30:40 +0100
+ 2026 16:30:22 +0100
 Received: from localhost (10.48.86.251) by STKDAG1NODE2.st.com (10.75.128.133)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
- 2026 16:29:16 +0100
+ 2026 16:29:11 +0100
 From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Date: Wed, 9 Dec 2026 16:27:03 +0100
-Subject: [PATCH v8 08/14] usb: dwc2: fix resume with retained internal
- power-down
+Date: Wed, 9 Dec 2026 16:26:56 +0100
+Subject: [PATCH v8 01/14] usb: dwc2: avoid device FIFO access in host mode
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,7 +106,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261209-dwc2-low-power-fixes-stm32-v8-8-d8faa41e00f2@foss.st.com>
+Message-ID: <20261209-dwc2-low-power-fixes-stm32-v8-1-d8faa41e00f2@foss.st.com>
 References: <20261209-dwc2-low-power-fixes-stm32-v8-0-d8faa41e00f2@foss.st.com>
 In-Reply-To: <20261209-dwc2-low-power-fixes-stm32-v8-0-d8faa41e00f2@foss.st.com>
 To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Greg Kroah-Hartman
@@ -123,85 +122,65 @@ X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
  (10.75.128.133)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DU2PEPF00028D00:EE_|PAWPR10MB7720:EE_
-X-MS-Office365-Filtering-Correlation-Id: 94afb213-484a-4993-1899-08df5609340f
+X-MS-TrafficTypeDiagnostic: AM1PEPF000C1ADA:EE_|GV2PR10MB6549:EE_
+X-MS-Office365-Filtering-Correlation-Id: c8d870c0-526f-4211-4f0e-08df56092ea1
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|7416014|376014|22082099003|18002099003|261102123227099003|261022075727099003|261022105027099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|10067099003|261009223027099003|11063799006|56012099006|13003099007;
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|7416014|376014|22082099003|18002099003|261102123227099003|261022105027099003|261021123027099003|261021121427099003|261026140227099003|261028144727099003|10067099003|261009223027099003|11063799006|56012099006|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	bRt80SylVRpRtHV/uVZN8ktEjUnEtZ4hSWDeGatsCZywDJg4AHajd2DJw9Y/4YiO2NcGsM2ygVk21QaCCVLJmWzPCijruE5hn++cH/p8OFNLAdQumsXARS1AIrUb2gmfiFrx8qDG5qSIQ8RlqhSp0ecemfvFUOg00QARq7uaUVyDOE2aZVErF2cEhjcoFHzArOAgOMS/061ukYuMoeopjtLlL8GjQKIlBIS4CmAnc/QnggSC25poFElvLoeX2/HgTxR1GuQl9O2Vkf+swAnMbWRZVGPjtQjKoTKBfeDr/Y4WTzko0o1Q0pURB91Byf7V4pmdqNsroifvDSPA6rnyJP5xCqVXRrvYR51tyqZDSUgfYh4w0pDLLEzBAk1zedbOdIE11U61jFQL4v1DyPNXu2qTBV1DNdxWmXIvS6EKq2bpDhw47SXOKjoQXy8wYX76orFYog1CuCbpOMXqB+6lmvX4eIWrUiRku0K3ulDv3U5ZK00qK0RAlZ4tdCu4d05uQgCTw3zH8ScxhmSv1ka2tMuEYn2Cq0bUV2dTAGNOaneybnDwqYsn3Gy5poRHIB6vJcXPwFHhoa6noQzd+1wAgE5oMaKnpK6bzgwBayvoii6L2ikCVndn8AFc3C71kiBC83oYpNVPnPwWMGc/Kh/p1DGkgnb6PuiQfQ3Tr3+h0EA=
+	BIOI571CN9T7quzCKR39QSsnMsUDzWSo67SaPF+zsLu1fhHHrS1Tienyfy8GdctQHAjxMrKjkT2JOyOLErl3DSbfzxPrte/jbDodT/zQV2oA8C7i4ekt4QIDcEHQbinwWh2Zz9SVwWnwxk70XqJ8i7hZWW11xtLPMm8aZFaQ+r12jMt495Kat+AnMEvswuzqQSPK2q7HG9YHKdRQiwzlVc2jG3x4bEVHpY7jlZWbAfDvjk9HXVMskASi9gKDZ3SQdfrKlIxe0rmDrjCRkmDhjRODhW2gRVu3m4m0GZWcbdfkYaSlTvB3DZ+bbNOAthLP7WZxclTbmceM20GKF3rr7193FY1r6hoU+9J4obDq/YzvoUdQXXpgutjlhDiae9eurSzk3y0Tq+jRKk5cz+Ux+w7ItU6n6MI/tbfZlNmfodvqYw7v8VxrUeziEbvQ+eIz1dfCrMBKW4yDnfofA+qmmpZwBKuOppZAIPUxZAERWLJnxV74B6zRmfKr1jabbUk557yYIly/rjHobZi7b7DQEDAxEwq5ZLE/cmlN5a3aWa9pgc6DFswcW7LU/9tpMiVi3vqKihKOMxaF8g0lPdnGqyKxRr9w8xej0J38/kHvAE6h5dfh0q77MBL0c2z6l8z7qxKzdWWm1WzFJ9ir4MfaFQ==
 X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(7416014)(376014)(22082099003)(18002099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(10067099003)(261009223027099003)(11063799006)(56012099006)(13003099007);DIR:OUT;SFP:1101;
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(7416014)(376014)(22082099003)(18002099003)(261102123227099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026140227099003)(261028144727099003)(10067099003)(261009223027099003)(11063799006)(56012099006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	xA6rnELqrJg7333IXKFNPUlellGrADaUFoWi2Z3VzTektpzdwDQBFhIzrEYQOiF/MN2GPUxkQG7lVu9a2GwJYOHKizJRvc4PwLSypS0RzafLcPComOxi04R0yrzMJCq2T0U5GQmlGrgvNzTKRFKq3NvsIDBMMeZyD3qiboDni4Cus6YI0eW2GNrXWSx3npSq4YUcFdyGgrhQh5VSoAfAryGHIdE7rpRngW4d6IuTl12v/s6Y/7RwlfrDmRjL7UXb/In4+ceI3trPKLUuVXqnzGjlAQZkxXt5IcVTTRBRsgub6nN4xRiRDQmNTGm9hXktbMb70fjbFDxcBULYV2yHyY3TW5q2isARGGD0BpFh+Ka3ReV1lcJah/35MfL8mvWHOWrZ/4pP8uuKdcSX/daG1eKRDy1P/2XrLSlWiqGmkI6SfV6gqlhwfj1IXKoJ3Rjn
+	fWkakfLKot3Fdt1XrjmbzZB3mCdTQo+1l+dIqXhEUP88lNuKH8b2hTwb/ViRgRRuBGMm1SakUh6g89+OIRrspJynJM9NZ5XJblwEAXIz82BDpoQX8l0Pbp49RbcR8kgcI/uHXV6j5Mvua8Vr9tXggtc4DZ+6bQ3/dAxJrPMUT1K1BXQ04fEURoOO69COSE0bsqF74myg+hZURmEqODmTcYO0aqLJnFWPX7j/OuFidY20H07/pGww3snqAf2o3eL+Th3wvU9jv2oFjHEvsA8XuK2fcfPl8u5AbYqEPxb/4JtWx2SkEuwicKhC4rajaN8jTaFz1InP0M4WqUL4Fc+BQFQZTRTABYwlgwO2tTTCLr20b/8xwPf78feWD5fXf6+UaXO4QCU74zrbngOBp0FTBSOG34Oi9DQVi1qZlgiLJLaBFY6EdlnKkgJiT4PmEzNv
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 15:29:23.6901
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 15:29:14.6137
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 94afb213-484a-4993-1899-08df5609340f
+X-MS-Exchange-CrossTenant-Network-Message-Id: c8d870c0-526f-4211-4f0e-08df56092ea1
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	DU2PEPF00028D00.eurprd03.prod.outlook.com
+	AM1PEPF000C1ADA.eurprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR10MB7720
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR10MB6549
 
-The controller may remain in hibernation or partial power-down across
-system suspend while the SoC power domain stays on. In that state,
-GUSBCFG may not be readable or may read as zero, causing the TOUTCAL
-canary check to misdetect register loss.
+On a device-to-host role change, the deferred connector-ID work
+disconnects the gadget after the core has entered host mode.
+kill_all_requests() then reads device FIFO registers, which are not
+available in host mode.
 
-Check the power-down flags and hardware state before attempting
-recovery. Leave retained power-down state to the normal USB resume
-paths.
+Skip the FIFO access outside device mode; host initialization flushes
+the FIFOs.
 
-Fixes: ba6e518d136b ("usb: dwc2: Implement recovery after PM domain off")
+Fixes: d2471d4a24df ("usb: dwc2: Improve gadget state disconnection handling")
 Cc: stable@vger.kernel.org
+Closes: https://lore.kernel.org/all/sashiko-outbox-233788@kernel.org/
 Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
 ---
-Changes in v8:
-- New precursor addressing Sashiko's retained hibernation/PPD finding.
-  https://lore.kernel.org/linux-usb/sashiko-outbox-253901@kernel.org/
+Changes in v7:
+- new patch that fixes a pre-exiting issue raised by Sashiko, also visible
+  in subsequent old role cleanup patch.
 ---
- drivers/usb/dwc2/platform.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/usb/dwc2/gadget.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/usb/dwc2/platform.c b/drivers/usb/dwc2/platform.c
-index 1476dcdf259d..832fea9eb6e5 100644
---- a/drivers/usb/dwc2/platform.c
-+++ b/drivers/usb/dwc2/platform.c
-@@ -91,6 +91,18 @@ static int dwc2_get_dr_mode(struct dwc2_hsotg *hsotg)
- 	return 0;
- }
- 
-+static bool dwc2_in_power_down(struct dwc2_hsotg *hsotg)
-+{
-+	if (hsotg->hibernated &&
-+	    (dwc2_readl(hsotg, GPWRDN) &
-+	     (GPWRDN_PWRDNSWTCH | GPWRDN_PWRDNCLMP)))
-+		return true;
-+
-+	return hsotg->in_ppd &&
-+	       (dwc2_readl(hsotg, PCGCTL) &
-+		(PCGCTL_RSTPDWNMODULE | PCGCTL_PWRCLMP));
-+}
-+
- static int __dwc2_lowlevel_hw_enable(struct dwc2_hsotg *hsotg)
- {
- 	struct platform_device *pdev = to_platform_device(hsotg->dev);
-@@ -743,6 +755,10 @@ static int __maybe_unused dwc2_resume(struct device *dev)
+diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
+index adc3df0ca7dd..6cae73cf00b7 100644
+--- a/drivers/usb/dwc2/gadget.c
++++ b/drivers/usb/dwc2/gadget.c
+@@ -3345,7 +3345,8 @@ static void kill_all_requests(struct dwc2_hsotg *hsotg,
+ 		dwc2_hsotg_complete_request(hsotg, ep, req, result);
  	}
- 	dwc2->phy_off_for_suspend = false;
  
-+	/* Leave retained power-down state to the normal USB resume paths. */
-+	if (dwc2_in_power_down(dwc2))
-+		return 0;
-+
- 	/*
- 	 * During suspend it's possible that the power domain for the
- 	 * DWC2 controller is disabled and all register values get lost.
+-	if (!hsotg->dedicated_fifos)
++	/* Only flush dedicated FIFOs in device mode. */
++	if (!hsotg->dedicated_fifos || !dwc2_is_device_mode(hsotg))
+ 		return;
+ 	size = (dwc2_readl(hsotg, DTXFSTS(ep->fifo_index)) & 0xffff) * 4;
+ 	if (size < ep->fifo_size)
 
 -- 
 2.43.0
