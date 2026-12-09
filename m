@@ -1,55 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851288;
-	b=my3vbU6Q1LDCNtutWzto+OS49O0yrPUbUryiFwOSYfFifLkDzFj1uEouoqmjGpeLjkZV
-	 4KqjMz/nf7J8KU9kDFMOQsMA/BzpDaY5wQkpLwBE6pUql6mHw7z38WgaQ3Mw4WHVrG2eW
-	 9TOFltXbilYLjmlgR6FwTkL2QV8iFEJ3AIcvSYEapOpSIVqk4Q4VL2lgyv36E4x1eIGBb
-	 7Dmwve0ueMF5Zq/iP1XcUjwblRxBKX2yvxYmXRpN8wESRJHaj2BXAFYGAV3ulb4BTShQ8
-	 Fr7Hy/xu0xPI2d/wDHwmzdffAdaOrQbXa6EpCbZsTKuG7C9uJ3GjXl1Wu7RbEQ4ZGsA==
+	t=1796851287;
+	b=bsG/80BfQhSMM6E8gxXwA9nmviFoQMRRXVMiPr1LDHus1YabrX/yAwerRr4skLBA4XeJ
+	 y56foWawd71hPm0mo72VDMXk9inpQW+wLYbouX1pYtgsC2eZlualZE4yO8h0QozKqdoh+
+	 7FqBRWlj4NNfnolw6c/CrCweLmkW6rRCN4Gjm/Ye4vYXUtxh25ZfsJ6FDiOw/EAdBGL5s
+	 uTZU2yl8w8itVl5gxU3vm1hgvmEA6YAn/Qk7EYsC0QJH+nCCBPU4ZVvMlso6XIfAABrDo
+	 2ncOLXwSd55wjo9OsDmzDeM1SKj+d4qP7lWRNlpO3xVaHYiYg+CeHmJ6NrxsuADik1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796851287;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=e2UlNZtelcl00WHLTmwdGzhJnyr8dkQsWvFKWWM53p4=;
-	b=07IyL1tfZVFxqfFypsm0uE08pxjZDw255/trGbHzRpV2AE6c/BDJRxOw5J7bhac+WzQv
-	 kFRTD0NMoaGmUiVWD2vFuRpBodumOExskW+yv1vYfeP0GFEUPXsDj23smsR3fGsvcU2WU
-	 QDyHosxjG8z/lpj7ZbRry/60kABo4p9geEr2oZL4AjphMxd1aZJPubQmqzASf+XPO85IO
-	 DrEE3NI6xLMai2E/SijOwyKEHkRfIYZju0qhArqZpmSdqJh8nICrhKax9LH+uIcLCY1Dy
-	 42qbFM6ERllYVmzX99PRwtEA7XUHWGWgnJzpJawXZuDM3ThoQb6/9QZPjspxbhbFYPQ==
+	bh=x4yYd39ba6ei813zTodZEubMJiJcrJPrebudb7IRBMQ=;
+	b=LT6d7te4AJ/SsukfVRPxZZtow7jOoxn4QWpbOOFSWWe6ly9cWUMMQvTnbtqJmSVMfzsZ
+	 8N7I5QEq7AGXhsfFEw6alqUXRoNQCBZTKDGGBqfBwQkajygirwPrxzxoVnW9djJv5mjf6
+	 Aq5DPylQtr1cA/ECK3bIVXh+PkDZFchnePp0AHtSgxUDzDU8yO3LOKYeTbtdPw4KcyxX5
+	 vbd8bx7D5BpC4YVALzGqzc+m4undH1gWA1sKwFCn3DZg6tQHITD/i+l+wxtsziZXqefe5
+	 N9O8GJi+pRWRRaXvflRzonlw4lzGBqNaEsq6cLVzERDXXj9yVFhgNwkOlvw77s7TDOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcuTQiQl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeTRIbbs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D88E0606A336
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 21:21:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EDBE606A31A;
+	Wed,  9 Dec 2026 21:21:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcuTQiQl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36B5F1F00936;
-	Wed,  9 Dec 2026 21:21:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeTRIbbs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB3081F00A04;
+	Wed,  9 Dec 2026 21:21:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796851288;
-	bh=e2UlNZtelcl00WHLTmwdGzhJnyr8dkQsWvFKWWM53p4=;
+	s=k20260515; t=1796851287;
+	bh=x4yYd39ba6ei813zTodZEubMJiJcrJPrebudb7IRBMQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PcuTQiQl9K9MKjIpYYWOp3qZBc0UTACPOsUe+xL430eCgsCdEq8sukL5j6Mj0ggf8
-	 XrTREHwcEMbyG/C+W/lwf3byaE+lQUf58oqz+MjXlU31FS7M/8wI8TyPsEtMS5iQBk
-	 7KZnvX2A9MOWhZdErn9UK26KDgisP9n8G4SvJGCQhJRDfmA+LWpSkElQoattRvvSU7
-	 iFs57oZeAFs9aCvNlzTRr7m1YTTRMQT6Wc4h8rJ2FVJAkIETD7zQn3f3aZ5c9XanSA
-	 hACKv0L9krU2Sm7g0l06XUY7TDvNqR8Sle72mkbZagES0gTCN4hXYc0Ag/R6wO+sbL
-	 p8vW5hHzlDauw==
+	b=XeTRIbbsIoyMAiLeKR/dyxy5c817oI7MMEFv9om7Msv2BXhF1WsGUPiAwMZwXE0Wc
+	 6ThQjO6yzf+kJWJONmFJPbs73Tub6y1BSrG3fRf4VvnsogbAtgILyF9npHx5vEdUms
+	 UU28o4xCz0ekyqVJLkQHJQBYIebgb0cCtEhNXHs0S5tw7EA3PzAGz+MgREw1b6YrNI
+	 pxpWQOm5uVcLmJjO/8PXJBvkjjo5tpp2koYe5/uQGJUI44NEVsFJlsJKRQVJkO+ztt
+	 B8JzQ7tXnetftHX07nkZtAOoMiiiJbZSsdPrOggMQkegchV+HXrBdo3vniiplFBFbY
+	 a5x8a47whuO3Q==
 From: Sasha Levin <sashal@kernel.org>
-To: Greg KH <gregkh@linuxfoundation.org>
+To: Simon Horman <horms@kernel.org>,
+	Ivy Lopez <skunkolee@gmail.com>
 Cc: Sasha Levin <sashal@kernel.org>,
+	ionut@badula.org,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	skulkarni@mvista.com
-Subject: Re: [PATCH 6.6.y 7/7] nfsd: RCU-protect cl_cb_session to fix use-after-free on session teardown
-Date: Wed,  9 Dec 2026 16:21:10 -0500
-Message-ID: <2026-12-09-1-daily-reply-0015@kernel.org>
+	Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Subject: Re: Missing from stable Re: [PATCH net-next v3] net: starfire: fix ioaddr sign-extension causing ioremap() failure
+Date: Wed,  9 Dec 2026 16:21:08 -0500
+Message-ID: <2026-12-09-1-daily-reply-0013@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <11dff016-061d-4cf2-bf7e-12c02e8498ae@mvista.com>
-References: <11dff016-061d-4cf2-bf7e-12c02e8498ae@mvista.com>
+In-Reply-To: <bbf1a2b9-5fc7-475b-9d70-efb969bd37a1@gmail.com>
+References: <bbf1a2b9-5fc7-475b-9d70-efb969bd37a1@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,13 +70,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> This commit is already part of 6.12.y & above. But is not yet merged in
-> 6.6 & lower. Can you please merge the patch series 1 to 7 in the
-> remaining stable branches to fix the associated CVE.
+> It's commit f5f0fcfcb30c ("net: starfire: fix ioaddr sign-extension
+> causing ioremap() failure") in mainline.
 
-Queued for 6.6 and 6.1, thanks. Patch 4/7, 999595a651a8 ("nfsd: handle
-NFS4ERR_BADSLOT on CB_SEQUENCE better"), is left out since it doesn't build
-on these trees.
+Queued for 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
+
+> Is there a process for forwarding someone else's commit to stable
+> without destroying the attribution?
+
+What you did here is the way: a mail to stable@ naming the mainline
+commit. We cherry-pick the commit itself, so the authorship stays as is.
 
 -- 
 Thanks,
