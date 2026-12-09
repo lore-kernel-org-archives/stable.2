@@ -1,59 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831253;
-	b=ALS+ZBUb3kuF2brBrmpkgPof94TL1ReqATwX2IextMxPY4/iYXLNP/e9zewuLzHsvf4f
-	 d4j9OIWYUXahl6WoeR+qqDgjWb83q+RqvLhMYhOb8pcbFYLFlACDGQbza0V3zlSLaSwkp
-	 qJr00EUjJIxAPfU0Oo3Ni1TH4GjyZNM20kkfAWW+rE2ehaKGnv3N3rG/WqIaSmAsO89u9
-	 YklmyYTaPKiT2eK3ZZmnIycRLaDYV1AWymXGvF6ggu9t2R8dVFj+5bjHtwCr06O5UPAw/
-	 ZVHmInZzMmJL989RSyFagD5Oumb1MqzeJpRRIwTUteOCDzrbYJngHFLALrDhtFUSSZA==
+	t=1796831453;
+	b=r/hFJxVkK4nagqLt6DQ4bRj5apiyHE6tBPfFGCz48dRnOtMCkC62Nfk+Gqu2cp5mDDcr
+	 u2aB3lcz5vw+VHySdwRQDaWiKiA64AUc/XxF4LYTZXVsxrmprb0j4gKdWpJPOznkjthTd
+	 Ly9ceRci+VCaeIVkEM4CS0t+esJIviak3Lux6tft6VFjtaSJiKT4Gcu+d2Ch0kgR5YIJP
+	 zSnAyjieo+r8UDucgPA86QLpmM4rbjL7CQdrBBQJik5XO2l6rVD7EHzdiwRbSx64EI3Vs
+	 hCCOMjlhVPHJJ+wBnRrGeYAxQsz7Eg7em9SZvGKKoYS1zL/yMWsGf8NSFKJWF55r2cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831253;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=C1Bt5uOrW0GdxZKvI4201oVpRXJsXY4+dpMMhsl3W4U=;
-	b=ozSzpe8rSUVelmxydYvd3AuzHwNXPblxmdt11RBjDX2R+i/DtLdUrnDipyAg3y4qlOK2
-	 ZVm6kHWfMNf0Tq1oaU7d9ANl5CrwtgvIkPBQSn6tPRFzBTttrKcLTib7orscJn6AGqrlQ
-	 7df9qXPfKMykgYJeqvkmOocKZVoalm1cEgb4MuxKdpx9IE1DGbUBkW8yrjcMHU4jcwBZW
-	 QRiKT6W4E8pxNuNIZrrZ+ojfWvkZif0NtV1a6Rc22UvCWcvj6Nd41azRniKRpxa5gc6y6
-	 XihQn/zjIqvM+oUQxCspBAzTf7ZZ2xSE0E+k7qCH4VwhiZPy7i6pfx5y6dxC+difP0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831453;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=uGxKWk24fAue+eMEgUM3DuRBCZb0OIkk3yX64KjgkgA=;
+	b=TFAOirAinHimhzPeytUoatss7p2OKeccivETlOdiuKerERw5xGF6mkGx9E0AV1N6bFD/
+	 SAppbaXEtFWQ3z1niedQQgd/BO4/UlT0j/7wK2iaLybjpKVJYOirRr9AC510XEfb/edhM
+	 AM8v0ak3b7nzzRA2EKYdg84r0E7QtygIB1oi3gt0k+jA2TlCKgTOUuQyAIqJKT483U6yA
+	 Wsm15ulyj+5AkNUQbb//4rBCBnNaHE8eLfcrrNyUPBIAYJA7DgSXs9lWFV2rIkvRhhIf/
+	 9iupuJ+vy94lDw0dCkxnPvGNHK16I55dxhRQdAAcF+KjVkmU/a7wd+1dgDNvE/UohRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBRn9dav;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZAicxbLN;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RXRoZnUN;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF6D9606A33C;
-	Wed,  9 Dec 2026 15:47:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFAE0606A682
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 15:50:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFAE0606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBRn9dav
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E21C71F0092B;
-	Wed,  9 Dec 2026 15:47:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831253;
-	bh=C1Bt5uOrW0GdxZKvI4201oVpRXJsXY4+dpMMhsl3W4U=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EBRn9davUD6T1dGugV7s4R4doJyhoT+IVgdzcaGZ4wZeRP05BE6jDkhRoYgX/QEo1
-	 mI9Cq5vMxoKwnLXUwXZpR1XoGPOJF3SE7tP91o5wyHRHpCpnwbXt3yX8Tjr5v5V6Am
-	 EahWEZ+vGBv0p2BaTKbz3hRXWmJmCs2SjNoSYhbvVQjvUEoeExpAj7IQp1BjUKQReZ
-	 WxHjyEbQF2YnZZp/bBsbUe1ITOahrP5pvtlPM1IfWhlA3WW1eETfZRxaKgHKbk7zi/
-	 8r3Gz4J4Yz60yhhmau6kEnJQnQCXR/cwRODovb2K9dXM7SZDQu6J981LMtNA/IflG2
-	 qmnh9h3hZoW/w==
-Subject:
- Re: [PATCH net 2/2] sctp: admit remote error notifications like received data
-From: netdev-bot+sashiko@kernel.org
-To: kq5y@proton.me
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- linux-sctp@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 09 Dec 2026 15:47:32 +0000
-Message-ID: <179683125243.3148.15522037471336125915@kernel.org>
-In-Reply-To: <20261205144434.28458-2-kq5y@proton.me>
-References: <20261205144434.28458-2-kq5y@proton.me>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZAicxbLN;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RXRoZnUN
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASR0j3665738
+	for <stable@vger.kernel.org>; Wed, 9 Dec 2026 15:50:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	uGxKWk24fAue+eMEgUM3DuRBCZb0OIkk3yX64KjgkgA=; b=ZAicxbLN8MnOWDS/
+	QQoL33sxNtU3+hHfjaHfkbkLhbCvG3g7c+aJC1W7o1Lvz5I2nysPNTuaVl688XOM
+	G9gqjcmzRW+aZdN6REURLhVzVZOCGRSq3K0CAcIvddCFp1GmPgYxTY4NVqIJgs40
+	RTrXiFLmMJZUr1o3jemTdijBfbq6OSA7Y3r4HLhg9YTVL0S8Lr3AywmSOf768QJf
+	SB4IBn89DBrP/1bHrmcb+55rvsQL2i3QxiHeEqD2+3PoE2KJVC1qvhP9ilBINkV9
+	fC1VYrkyrZFPCHv7gNpsyn+vB1lp+tMJINIcrLvG2z5vJrNLbau3cvPO+SU/WcNI
+	MKeE8g==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jev9abhan-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Wed, 09 Dec 2026 15:50:52 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55e7c8ba388so2313301cf.0
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 07:50:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796831452; x=1797436252; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uGxKWk24fAue+eMEgUM3DuRBCZb0OIkk3yX64KjgkgA=;
+        b=RXRoZnUNdi4dNOZpjCNcRmm/kJBxDCg+wj3WmWeISc+zgXneUQSBi4KUmiS3vy9hdb
+         WIVZ54guHVEgB8OQv1VikK9pTN/W3tivKF0Y0B/CSuzpxi7WpJ9SUgORbboASdWHiDfy
+         gEETAH55gMz6SQyWpSL0W37o85N5BPXzJUMjAZw4A/4Rj3B70CFOHldZGcniCKQBSPus
+         VHNQuzDCsw++ht9E2esEuNbc/uf90NhMxqJ8rWl2m7NkPSyC4x/SPdElSHNbO/8FCAdc
+         f1CAft5E+NXsWsjwQ590f56iieH+8DT+3AVWsH5LacasIpYXpJRnvmf9sLzg/ervVGtp
+         XGpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796831452; x=1797436252;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uGxKWk24fAue+eMEgUM3DuRBCZb0OIkk3yX64KjgkgA=;
+        b=JPyyaibfllpYw6QTZwnAKOv1L35JUu55VrIqEHUW7lup1iAnZhKdn2KsNnOXojM+4O
+         oCPYxt7KjNIrmTJIa7BGPCDyVdqXvo+J6Xk9BC0PohHZjiVWY7bezrkhsWh7e8PC50rf
+         hjcckL5Py3vsEFJ7cLZ0FT1mDePEnjSxoMb64pkzHLLhn0F88wDfwNWRlXkqqpnp6AuQ
+         viAlYY3GbpeBfGeqc6Nrq/o2aRCZg8EuOIcQZbqANaLNOR8UHV5DTHTcqkSNcSguX3Ec
+         V+OZQCRfUJI9qCHheR5fLmXLs7hTxHb0xOCrB+uBbR/PN1ceNZkweGFLcodNV451sVis
+         ujuw==
+X-Forwarded-Encrypted: i=1; AL+hErH3U7d4uRcXvoviGZT3W+o2En+5XQxXC+8Hctd+S0ZzLxvp1WiA7dR4+QT1/Mgt/UKPZuF5zqE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDHef4kq/buNtlGzobvfvifI2nEPeRJwVG3Yx7qLqg3slV8RyA
+	OVo6L5NqeLrBFbZPto8qyY3+yzrb1Ko8BJfdSPWymG/L1zEGObear6yHr+PBj5Vn7ChijGBFvo/
+	HrNaIOVXF+ou4aVywgjofsZYHVjuIpJtz8r6NLlBCeT+BB4Pa5jDINqg9hCQ=
+X-Gm-Gg: AZFdTZefCSvYdKKs1IxKPkau4e8xMot8MxCSE+AWptA2On+aF5fn2b/kJ4ROQ9X5Hwb
+	yhJY+cdrTNFnsx6OlmptF/m8ljNnV33foR+NOnON1LRlcgiy6yz9uFCqvAYz/AnI4A3hPTbGhLR
+	ypXcX7ZtoGTGdzi5oizyTUUCsSPfhD2yLpKsIMaSRl9Oy1pwMEK0VN39/93uMRCVtUd8RxEcSIn
+	cVLaPzPGa5Tn7StWvqFkAVlEHUI/q3RqRXoxVRA1eolSVmcYAg2PpgFZxko567T5ZEs9aywfpkD
+	TnYTLrODR0p/zwOdaMfZ2toAQ/SGKg6VmNrVNnBH/4B0Pt4SjB/wgHFcVaVe/fXFntQgYJ/w/7x
+	bgEn0aqcE/t1Ha72lfcwXjKEWakYs0jzdAmIGDWDaTZUdUy8zv2tYGv0VCgFTsxIIs4eUXg==
+X-Received: by 2002:a05:622a:e116:10b0:55d:bbaa:fd0b with SMTP id d75a77b69052e-55e7d93bc91mr40990891cf.1.1796831451451;
+        Wed, 09 Dec 2026 07:50:51 -0800 (PST)
+X-Received: by 2002:a05:622a:e116:10b0:55d:bbaa:fd0b with SMTP id d75a77b69052e-55e7d93bc91mr40990381cf.1.1796831450914;
+        Wed, 09 Dec 2026 07:50:50 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bf7c25sm90932866b.33.2026.12.09.07.50.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 07:50:50 -0800 (PST)
+Message-ID: <f6e937f7-89f6-42c3-917b-eea5bf989936@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 16:50:47 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,198 +115,116 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] soc: qcom: llcc-qcom: reset global drv_data on IRQ lookup
+ failure
+To: Elkin Cruz <elkin@google.com>, Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org,
+        llvm@lists.linux.dev, irogers@google.com, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org
+References: <20261208234604.1914264-1-elkin@google.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261208234604.1914264-1-elkin@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=aLVlOr9m c=1 sm=1 tr=0 ts=6b1978dc cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=VwQbUJbxAAAA:8 a=1XWaLZrsAAAA:8 a=EUspDBNiAAAA:8 a=kGLJNCJRpUMKqb5lr-sA:9
+ a=QEXdDO2ut3YA:10 a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-ORIG-GUID: OHEHH1ZDtJe5FJ1CcS79l1nk5NCAvzQJ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1OCBTYWx0ZWRfX5+jTZIWckrhf
+ 0mY3d+2jXHtVKpgP21F0IacrMLxeScGURUgDGz8EIXsC0E2uQnsmbKbb6brTegkBCit46LGrgcZ
+ fmZLtGzP7MJWNa117Va1cXx569ciUENQJNa+r/SgFVtF7nUr/ifB64eu2iKvU84SQGwnNURmloh
+ wwuV/FvSZfmIwV/30U3A8wuyiz9Ghox5UExNbRbRSmoowVd3t1zsScehwzavmr5Lha7eHxz4m7d
+ +3B2Wy5suz18bCGQvPZI1O0Tk+/PqyC/IIDxRx2lir9JaOb1Xopak8DALvVKvVlosDXbuvQPyqR
+ q6RR5AuUNAc3hjldizuzJ8Da+ADogTULLFuZV98vL/qgV5uQIP7bfx0LSu+9HPP6t7+paWktldu
+ 0TPFIGuFFifINArbd8zn3EdDAfZ6Dw==
+X-Proofpoint-GUID: OHEHH1ZDtJe5FJ1CcS79l1nk5NCAvzQJ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1OCBTYWx0ZWRfXwzUqDe3ecGp4
+ GItlm/G0XJXbqBPn+ViBQbJvihuaaxRn6vBFGiMSyVgV1C2sX4tCRvEPDuNg2HafvDNRXaUSUpr
+ inY73WIuobPmghSOIxOM4h+IIHvw6hI=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
+ adultscore=0 suspectscore=0 classifier=typeunknown authscore=0 authtc=
+ authcc= route=outbound adjust=0 reason=mlx scancount=1
+ engine=8.22.0-2612040000 definitions=main-2612090058
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 (1) · Medium: 2 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] sctp: sctp_ulpevent_make_remote_error() thrashes memory on
-  unsubscribed sockets
-- [Medium] sctp: per-cause skb alloc and memcg reclaim loop under memory
-  pressure
-
-Pre-existing issues:
-- [High] The patch adds receive-buffer admission (the sk_rcvbuf check
-  plus sk_rmem_schedule()) to only one place:…
-
---
-
-sctp: admit remote error notifications like received data
-
-This commit adds a receive buffer check and sk_rmem_schedule() to
-sctp_ulpevent_make_remote_error(), matching how DATA is admitted, so that
-SCTP_REMOTE_ERROR notifications no longer go past sk_rcvbuf. It also makes
-sctp_cmd_process_operr() keep walking the error causes when a notification
-can't be built, so causes such as an unrecognized ASCONF still get handled.
-
-> diff --git a/net/sctp/ulpevent.c b/net/sctp/ulpevent.c
-> index da899e8168d91..394f776c71d13 100644
-> --- a/net/sctp/ulpevent.c
-> +++ b/net/sctp/ulpevent.c
-
-[ ... ]
-
-> @@ -389,16 +391,29 @@ sctp_ulpevent_make_remote_error(const struct sctp_association *asoc,
->  	/* Pull off the ERROR header.  */
->  	skb_pull(chunk->skb, sizeof(*ch));
+On 12/9/26 12:46 AM, Elkin Cruz wrote:
+> In qcom_llcc_probe(), if platform_get_irq_optional() fails with an error
+> other than -ENXIO (for example -EPROBE_DEFER), probe returns directly
+> instead of jumping to the err label. Because devres frees the allocated
+> llcc_drv_data on probe failure, the global drv_data pointer is left
+> dangling at freed memory: subsequent llcc_slice_getd() calls hit a
+> use-after-free, and deferred probe retries fail immediately with -EBUSY
+> at the if (!IS_ERR(drv_data)) guard.
+> 
+> Additionally, resetting drv_data unconditionally to ERR_PTR(-ENODEV) at
+> the err label turns a deferred probe into a permanent -ENODEV error for
+> concurrent consumers calling llcc_slice_getd() before probe retries.
+> 
+> Jump to err on platform_get_irq_optional() failure and restore drv_data
+> to ERR_PTR(-EPROBE_DEFER) when ret == -EPROBE_DEFER.
+> 
+> Fixes: c708b7141c6a ("soc: qcom: llcc-qcom: Handle errors from optional IRQ lookup")
+> Fixes: 72d1cd033154 ("qcom: soc: llcc-slice: Clear the global drv_data pointer on error")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Elkin Cruz <elkin@google.com>
+> ---
+> 
+> I am trying out new Clang static analysis checks for kernel bug
+> classes, and they flagged this code as possibly buggy. The findings
+> were triaged/fixed and commit descriptions were drafted with help of AI,
+> then checked against linux-next (not runtime-tested on hardware).
+> 
+> Thanks,
+> Elkin
+> 
+>  drivers/soc/qcom/llcc-qcom.c | 10 ++++++----
+>  1 file changed, 6 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/soc/qcom/llcc-qcom.c b/drivers/soc/qcom/llcc-qcom.c
+> index d0d83a317adf..74ff016e9cd0 100644
+> --- a/drivers/soc/qcom/llcc-qcom.c
+> +++ b/drivers/soc/qcom/llcc-qcom.c
+> @@ -5877,9 +5877,11 @@ static int qcom_llcc_probe(struct platform_device *pdev)
+>  	}
 >  
-> +	/* One notification is queued per cause.  Admit it to the receive
-> +	 * queue as sctp_ulpevent_make_rcvmsg() admits DATA.
-> +	 */
-> +	if (asoc->ep->rcvbuf_policy)
-> +		rx_count = atomic_read(&asoc->rmem_alloc);
-> +	else
-> +		rx_count = atomic_read(&sk->sk_rmem_alloc);
-> +	if (rx_count >= READ_ONCE(sk->sk_rcvbuf))
-> +		goto drop;
-> +
->  	/* Copy only this cause into the notification, not the rest of the
->  	 * chunk.
->  	 */
->  	event = sctp_ulpevent_new(sizeof(*sre) + elen, MSG_NOTIFICATION, gfp);
-> -	if (!event) {
-> -		skb_pull(chunk->skb, elen);
-> -		goto fail;
-> -	}
-> +	if (!event)
-> +		goto drop;
->  
->  	skb = sctp_event2skb(event);
-> +	if (!sk_rmem_schedule(sk, skb, skb->truesize)) {
-> +		kfree_skb(skb);
-> +		goto drop;
+>  	drv_data->ecc_irq = platform_get_irq_optional(pdev, 0);
+> -	if (drv_data->ecc_irq < 0 && drv_data->ecc_irq != -ENXIO)
+> -		return dev_err_probe(&pdev->dev, drv_data->ecc_irq,
+> -				     "failed to get IRQ resource\n");
+> +	if (drv_data->ecc_irq < 0 && drv_data->ecc_irq != -ENXIO) {
+> +		ret = dev_err_probe(&pdev->dev, drv_data->ecc_irq,
+> +				    "failed to get IRQ resource\n");
+> +		goto err;
 > +	}
-> +
-
-[Severity: Medium]
-What happens here when the socket is still under sk_rcvbuf, but the
-global SCTP memory limit or the socket's memcg is exhausted?
-
-The rx_count check passes and sctp_ulpevent_new() allocates the skb
-with GFP_ATOMIC. sk_rmem_schedule() then fails, firing
-trace_sock_exceed_buf_limit(), and the skb is freed again.
-
-sctp_cmd_process_operr() no longer returns on a NULL event, so the
-loop does the same for the next cause, and the next. A maximum size
-ERROR chunk can hold roughly 16k 4-byte causes. One chunk from the
-peer becomes up to 16k alloc_skb() / __sk_mem_schedule() /
-kfree_skb() cycles with the socket lock held. Nearly all of those
-notifications will be rejected too, since the memory situation is
-unlikely to change between two causes.
-
-In the backlog path (__release_sock() -> sctp_backlog_rcv())
-softirqs are enabled, so gfp_memcg_charge() returns GFP_KERNEL. Each
-failed mem_cgroup_sk_charge() can then go into try_charge_memcg()
-direct reclaim. The process that owns the socket would stall for the
-whole chunk.
-
-Before this patch the first failure ended the walk, so this
-amplification could not happen. The cost was that the ASCONF
-handling got skipped, which you rightly want to keep.
-
-sctp_ulpevent_make_rcvmsg() checks sk_rmem_schedule() before it
-clones anything, while here the check comes after the allocation.
-Could the admission be done before sctp_ulpevent_new()?
-Alternatively, sctp_cmd_process_operr() could stop building
-notifications for the rest of the chunk once one is rejected, and
-still walk the causes for the SCTP_ERROR_UNKNOWN_CHUNK handling.
-
-[Severity: Medium]
-Does this need to check whether the association actually wants
-SCTP_REMOTE_ERROR before doing any of this work?
-
-sp->subscribe starts out as 0 in sctp_init_sock(). On a default
-socket, every cause in an ERROR chunk still builds a notification
-here. enqueue_event() then throws it away in sctp_ulpq_tail_event()
-or sctp_enqueue_event() when sctp_ulpevent_is_enabled() fails.
-
-Before this patch that cost an alloc, an sk_mem_charge() and a free.
-sk_forward_alloc dipped to -truesize and came back to 0.
-
-Now sk_rmem_schedule() runs first. With sk_forward_alloc at 0 it
-goes through __sk_mem_schedule() and __sk_mem_raise_allocated().
-That bumps the global sctp_memory_allocated, calls
-mem_cgroup_sk_charge(), and may call sk_enter_memory_pressure().
-
-When the event is freed right after, the path is sctp_sock_rfree()
--> sk_mem_uncharge() -> sk_mem_reclaim(). It sees a full page of
-forward alloc and calls __sk_mem_reclaim(). sk_forward_alloc is
-back to 0 for the next cause, and the whole cycle repeats.
-
-A peer can pack roughly 16k minimal 4-byte causes into one 64KB
-ERROR chunk. That is up to 16k charge/uncharge round trips per chunk
-against the global counter and the memcg, for notifications nobody
-asked for.
-
-The chunk may be processed from the backlog via __release_sock() ->
-sctp_backlog_rcv(). There softirqs are enabled, so
-gfp_memcg_charge() hands GFP_KERNEL to mem_cgroup_sk_charge(). Each
-round trip can then enter memcg direct reclaim while the socket is
-owned.
-
-One possible fix is to check
-sctp_ulpevent_type_enabled(asoc->subscribe, SCTP_REMOTE_ERROR) right
-after pulling the error header, and go to drop when it is not set.
-That would skip the allocation, the copy and the accounting on
-unsubscribed associations. Would that work, or is there a reason the
-notification has to be built anyway?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the same problem exists in
-other notification builders that a peer can trigger. The admission check
-only lives in this one builder. Should the other peer-triggered builders,
-or the shared notification path, get the same treatment?
-
-In sctp_sf_eat_auth() in net/sctp/sm_statefuns.c, every authenticated AUTH
-chunk whose key id is not the active one builds a notification:
-
-	if (asoc->active_key_id != ntohs(auth_hdr->shkey_id)) {
-		struct sctp_ulpevent *ev;
-
-		ev = sctp_ulpevent_make_authkey(asoc, ntohs(auth_hdr->shkey_id),
-				    SCTP_AUTH_NEW_KEY, GFP_ATOMIC);
-
-Nothing updates active_key_id here. A peer using a valid non-active key can
-therefore queue one SCTP_AUTH_NEW_KEY event per packet.
-sctp_ulpevent_make_authkey() calls only sctp_ulpevent_new() and
-sctp_ulpevent_set_owner(), with no sk_rcvbuf or sk_rmem_schedule() check.
-
-sctp_process_strreset_outreq() in net/sctp/stream.c has the same issue. It
-builds a stream reset event for each RECONF out-request whose request_seq
-matches strreset_inseq, and strreset_inseq is then incremented:
-
-	asoc->strreset_inseq++;
-	...
-	*evp = sctp_ulpevent_make_stream_reset_event(asoc,
-		SCTP_STREAM_RESET_INCOMING_SSN, nums, str_p, GFP_ATOMIC);
-
-The peer controls request_seq, so it can step it forward without limit. The
-other sctp_ulpevent_make_stream_reset_event(), assoc reset and stream change
-call sites in stream.c look similar.
-
-sctp_ulpq_tail_event() only checks the subscription and RCV_SHUTDOWN before
-it splices the event into sk_receive_queue.
-
-sctp_skb_set_owner_r() only calls sk_mem_charge(). It never raises
-sk_memory_allocated or charges memcg.
-
-So a subscriber to SCTP_AUTHENTICATION_EVENT or SCTP_STREAM_RESET_EVENT that
-doesn't read its socket would still keep notifications beyond its receive
-buffer and outside the SCTP memory limits. That is the failure the commit
-message describes for SCTP_REMOTE_ERROR.
-
->  	sre = skb_put_zero(skb, sizeof(*sre));
->  	skb_put_data(skb, chunk->skb->data, elen);
 >  
+>  	drv_data->edac_reg_offset = cfg->edac_reg_offset;
+>  	drv_data->ecc_irq_configured = cfg->irq_configured;
+> @@ -5909,7 +5911,7 @@ static int qcom_llcc_probe(struct platform_device *pdev)
+>  
+>  	return 0;
+>  err:
+> -	drv_data = ERR_PTR(-ENODEV);
+> +	drv_data = ERR_PTR(ret == -EPROBE_DEFER ? -EPROBE_DEFER : -ENODEV);
 
-[ ... ]
+nit:
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205144434.28458-1-kq5y%40proton.me
+foo ? foo : bar
+
+can be written as
+
+foo ?: bar
+
+otherwise
+
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+
+Konrad
