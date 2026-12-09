@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811606;
-	b=TFrHQ6TsYnGGGpBVHo8wvug5+kNoINYlGBoDYJITFUPggvajzW5Vuo0u4ExpJxU0K42O
-	 5U6zxFgQpO5BUjdAVXkTRhuR5aMcQDbIwvecCtARLJvxD5tRtbTkercLH9L10BH9o/33e
-	 IZBgB8jKMhgjMxiG2BLksBB80D2MKMG3t5ZYm+LNrTIKbBDghWFoFEZqe7TM6OHISVqZ1
-	 xz0VSyO+9eR2NwspWrwkiPTNLIc0wU6I/Wv/kq7GSrhAmbp5izIKYvTY7nXb5CJc09aTH
-	 RT6dubfVMTosh+LUJMSfe34DuhInvXMDFXHRsYVTTzGvMG8o8sS+ussB6lJnwSjd1UQ==
+	t=1796811797;
+	b=iiFS8sbhwF6vTH5F1cDZz46Bd5RFpoRb43BNdPPvsJB0TQKUYzb1R+6MxvCd/rmW04FK
+	 6/Bfe//7tMpjWRvDAhEHv8kTWBGps5CPYOCWpkMmFASP+oOJapMZLfPfFgq6X1LUaMmaf
+	 8vImJgEiNkXsn/34tmRYNHhjku6Y6kxQIWRPNCUVCXUf+lgbhZuj0FZOsCl4Tfn0PQzph
+	 g45QmKUWqgpwrcRcMSC0d9VL6y3N6k+e1o4RsOzlGj6ABUaJYTzYPUG2lyRIO8FMKIWRa
+	 pA7xlFJFEpjCRQv0Q8NNUqDkrk7eXhWDsrk+geCWGW72kGn/z0vIzTtkX5sPeCiY0dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811797;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KqBrV1C8+2yjDS5YBAIsPKrDFsi7F1ivNKcLo0TEBDg=;
-	b=bgrI3vU3U296fzl++4M76njZDmY+f7LH+r6/mKQ8h3lMK3w5tdZIRjMvd5lLRJAR8GyS
-	 2jNXh23OmmTpHizIiZnqR1MSepI2QeBz1hq95mpK2Z6Vns/2mgfhSyz0tklxU/3eJttV/
-	 JA75J0NlUG0CcX0YNqWGourWiwi70kOj4jJXyTilvT3UkUqFGy5Pc7Wyn78yG1LdeFlcf
-	 gwB7z5Km6JCPqFfmrJ1i3KAcUYZ6GX/Roa06YWp5rtALAYkzkTvu/BVmXa4zQvjHb3OcD
-	 hyl82KRtY0IVIiHBtKDDMLoTep/Fmhf2p4aXynRZsRvSighkS3qrgRUOm5QmjNnY0cg==
+	bh=jEf71iT1XX5iFlF5WXp6x1cJF2yGkid9NcyH7TVBGQ4=;
+	b=jLPsavTTC/Q/sZLUJfUI/swmiDDuvgxPCdBqsuQPOWRoADUvb87WrY30/CGe0orDTMBn
+	 skETTBK/t0G75fgPGIeqObdPB3UQ2Y1V/wkMF7ZTkeCx0Cz/qmfzAUFiWmHg0RJESOESC
+	 L4hlFU8oeaOOeCqBSxI7PvraNWO33dYmdqQW+kpAT4f+kvOtQrZBF5afciqBGb7RXxWk8
+	 oqChi6V+wqxyTAmhgYgxWPaTozWqhzD9yf1v5/DRUOHBWNrQD8hQtokVB09nHApCzK/Ik
+	 d6jIC5TVI2YBMjXQl7UVoDZZLfx1fwKtGaMDZO2fIibU+56MvSAySPbtB2E/T8TlexQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n0wLR+my;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rZ8k50m0;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F867606A33A
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 10:20:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F867606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9DCE606A335
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 10:23:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9DCE606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n0wLR+my
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c54f99933e8so111151366b.0
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 02:20:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rZ8k50m0
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5587af3de8so117760166b.2
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 02:23:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796811604; x=1797416404; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796811795; x=1797416595; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=KqBrV1C8+2yjDS5YBAIsPKrDFsi7F1ivNKcLo0TEBDg=;
-        b=n0wLR+myXHTwT7v8PUCiX5fpZFqei2h5FzSmopaCqt+vxNv0g+4lFoeUWMWBVvahNz
-         silYAakUoTboX+p7/6m9rK23TRnX1fByzBzZQeU9hgOiD+RFSId5dohf4My43mpR40AF
-         HLLo+TCbBKigechEYMb5TXMXF6fczlgh85QPoaH0YzQPr0asF4ze/2dsv21F+/w/mK7s
-         DdjYLOxqmAG0Qnq0rbU/sM0NV6JSidxaoXgRh6AHoAfwYKlpHQiNf7U6+e64ZD0vyKJR
-         D3EL3ji6NG3gp015XWEWtQKieYkzq2eHNvtIof8CpvC7ZQliZ4oN3XeylJZB1OCSTN6v
-         bsWw==
+        bh=jEf71iT1XX5iFlF5WXp6x1cJF2yGkid9NcyH7TVBGQ4=;
+        b=rZ8k50m0q30lytyGG9+MVpG2493heWGnG05DOuomBrPNz9+pIbi2/UiOM89c+lAC5v
+         UFYZN/devEI7TlwgcPbqdjdb5CxKxe5AOXwx1+hONlUfIRZPW66duW3TjuhKyp5Vsuqz
+         8+mJAOcGjGCzC9xCZ1n3m+CeOFZgh6KQPNlWlhcEa4jvOdk1jPnUhmeuU2QDxbYOZLqD
+         gJStoNePfy/ZUi3SZYEWQ9CVc+P4m9gDFSD/PBv5WzjqMrPsEUUWeSFCnqEkDD8FwzDv
+         JPanxveCM4UNyXkWskqZgVzCCh+Upb4Sj0gZ5wzl1+LACMY74SPTzO1AMLEDyTXBkJKB
+         YwzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796811604; x=1797416404;
+        d=1e100.net; s=20260707; t=1796811795; x=1797416595;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KqBrV1C8+2yjDS5YBAIsPKrDFsi7F1ivNKcLo0TEBDg=;
-        b=1E+6NtJeBLGjB5KsTPKSPRO0jV/5gSkhEhlC17WFxSvzvLLOR/De+/nJruU8TVwRRF
-         5KmlqoPadlmlpRNqEC94v/BuQpZS/XYHamYFr1BxPS8KC7qCjNPD+P1MM+4Jb957gFJh
-         MpRrygbG41pfKd9OjgWslOfimHCsKV51I703A684yQHKuRRFID8jHkvYBFyX9/Tn11sf
-         liYnX299lJtshHyNS8SHS+0eczhRNb3Ws1fche1331KV9pj3mA5yzpKXQH4xeocXeJOw
-         fo8kbAHq+7KFszUClvX6hopwHg1f09jY5axP9auBaBQsuuZn1VdvswmeLyP9Z87GC/EO
-         lEPw==
-X-Forwarded-Encrypted: i=1; AL+hErHzRBg5IDPLGMvQN84+6k4u6D9eT/aEr0ZU7zivUl0U9dMUUV1qnjSE09njlnH7svwfw/6bjWg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGgV8fuCdTOBCIvq9ae+0YnyvofYK9N3zMwRMi3jp7RdIYiEkTF
-	wyiY7Dvh9Mi2ua/y1gHIwF3PQBBRH93Xxl8YLoVqWklChX3562DHF2M8
-X-Gm-Gg: AZFdTZdreeu+wnpMMshm+uEgyjtn+x8JwbOQf42M9SEI5G5ctUphGgCZP9fQHBgGgD7
-	9+f8OF+y+RkyvWKdv3QSk8XVXm1jLQl7jCBYKA/qIrmzyReLtEliiOKZjEWlD778/J5xWNaKPOU
-	62sHSpsGdLKqrN5bfYVWk+/MqFg0zdkJt4okgh43Mk89GiFaQBLdsYQQVIHKKK5l+V6OorTTgLI
-	inxFJ4rfyndN+GMWm90/cg9+/8PzxEHqVOJQtpZaXoBmDBlhXpORSsanyDQMcmIqSCS1PwBTbbu
-	1xHjmKjSPyZC6IOOchtF0ThJmxbBpeR3IMUqC7EL7MPkbKwUlFcXAef2UOh+V7cgSHIwGlcA5LV
-	rFGPUj3bLEUHXnfo1RPmlhHmQd7FlBDdE1jbw4T4NLW4DsKrrZhftOhmVpEE90sqME4kaJe5z4E
-	nMn5D/ewsyQAU3WOB93De+B/UuKAidrEYzQf/SnEvOu8TZXm+k8K+Ql3JNV8XcTfZZzoi8FtKAw
-	YRzeFyAoXHU8LwAB9PIHW/DdnEfqohNdvg1P+ToX//YvbDiKvPEmnrydnfBlpvCj21wGR9VBK63
-	b8lkzT4b7NFqPQ==
-X-Received: by 2002:a17:906:5184:10b0:c50:f0fe:438a with SMTP id a640c23a62f3a-c55960f5b99mr164005066b.8.1796811603541;
-        Wed, 09 Dec 2026 02:20:03 -0800 (PST)
+        bh=jEf71iT1XX5iFlF5WXp6x1cJF2yGkid9NcyH7TVBGQ4=;
+        b=KAek4it3A7WZv4FWWHwDdBQUtc0NbO7SuT1UjjLxgt+I1d6nwlFJk8SLrMq8UPPLQs
+         qZ8BGU5kIoaZsAYSZBiPiwAMpNx/QYeJvyar1HYKUq7wUKw6QjUo3o/l3wG3TC0rcoNP
+         fZt9VLFCOJOWtFgwzq7b2AX57AlrxODaMETJ7GTQDroxRj9gVldESD7jMsr4dUNkj/9H
+         /4DYImwuKojjkMA/mAX95ZfNy1DIdccBbmAgT3//B+aQxsQpPJWaI7f0wTOijnavaI1d
+         ZuXeQt+h4gHUJGgUwhF5VQhxeQamSQo6lfRp1Nv7KmTijAotqN7SwIWGANSD7/N4Gy7u
+         brmQ==
+X-Forwarded-Encrypted: i=1; AL+hErHE8FYa+S4gBWGFwIEL8LkCklVNYg2COYP9y0cszKUp7tHUSm5qE/mh0gzhFvJx0qotdMcjPzg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMUajiRGoshN+FuNEJjm7MQa6nz5/nF10PvKXeV7I8X7regR76
+	oUcB/r8xWTWTrHOPJtMT8qhOoa8RAXu8J3fFfU7WW71QqICOzvVip5kR
+X-Gm-Gg: AZFdTZcD2hOmTE0Tw2wbeTP7XPsvm0oWomlzbK++paQFAqNp4ZQtqQn7si+1XAemcD7
+	AbRjWTer/i8658gYtKm8cCMfQ9L/IHP0lHF99gVULI3WBlN68g6l0rlFn+PFBpqG8bxHgdubldf
+	/tyLsZus6pV1WJnyh+UpPPhL0jQqY1VQ5lu5zulVcncImMfvQ5t8GmE+m8bRGSctu3VX6RYDNXD
+	eI5LJ//ppCuy59uzV4to0WMGAHKWZ+HJhDYQjU017pbEwdQEGoLiZvde9wySh/Z3LYMLXoRDWJu
+	uMEctHtLgX4wgL0jafaCHy0S5PjMyquvNKKrOEor5uyW1jNWcFeUhyU8qqlA4blb+1IldYnRt/W
+	flVUv8lVVpMVsTnttgeBGdKCjdFWv0SLy2xPfCGfFV4FLRHRnlmVSgnyCBwZqylg9sheBijWNKK
+	TGhSqy1GT1POuBl0DPFy5GVA4Qzq+SmyMbNjP5p2uRmhCs5zxOx8iKMbtAduOT2D0ni0SXQv6y1
+	t7u6MEefp4U+qkOqJEXooEpPE4xTGvG69OHEkGESqZKAyjzv0wbRkJfMILywtn9IZbz
+X-Received: by 2002:a17:907:3da3:b0:c55:93b8:9deb with SMTP id a640c23a62f3a-c55964789damr181180166b.20.1796811794776;
+        Wed, 09 Dec 2026 02:23:14 -0800 (PST)
 Received: from milan ([2001:9b1:d5a0:a500::24b])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c559c30b688sm44204866b.78.2026.12.09.02.20.02
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c8dfbfsm64768166b.74.2026.12.09.02.23.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 02:20:03 -0800 (PST)
+        Wed, 09 Dec 2026 02:23:14 -0800 (PST)
 From: Uladzislau Rezki <urezki@gmail.com>
 X-Google-Original-From: Uladzislau Rezki <urezki@milan>
-Date: Wed, 9 Dec 2026 11:20:00 +0100
+Date: Wed, 9 Dec 2026 11:23:11 +0100
 To: Hao Ge <hao.ge@linux.dev>
 Cc: Suren Baghdasaryan <surenb@google.com>,
 	Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>,
@@ -99,11 +98,10 @@ Cc: Suren Baghdasaryan <surenb@google.com>,
 	Christoph Lameter <cl@gentwo.org>, linuxppc-dev@lists.ozlabs.org,
 	kasan-dev@googlegroups.com, linux-mm@kvack.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v6 03/10] mm/vmalloc: fix a typo in the
- __vunmap_range_noflush() comment
-Message-ID: <axkrUIjwIelxPTPa@milan>
+Subject: Re: [PATCH v6 04/10] mm/kmsan: fix the metadata cache flush ordering
+Message-ID: <axksD0r1AqjKsBUx@milan>
 References: <20261203092728.157806-1-hao.ge@linux.dev>
- <20261203092728.157806-4-hao.ge@linux.dev>
+ <20261203092728.157806-5-hao.ge@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,44 +113,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203092728.157806-4-hao.ge@linux.dev>
+In-Reply-To: <20261203092728.157806-5-hao.ge@linux.dev>
 
-On Thu, Dec 03, 2026 at 05:27:21PM +0800, Hao Ge wrote:
-> The comment asks the caller to call flush_cache_vmap() before calling
-> this function. flush_cache_vunmap() is meant here, the old comment that
-> commit 4ad0ae8c64ac ("mm/vmalloc: remove unmap_kernel_range") replaced
-> said flush_cache_vunmap(), and Documentation/core-api/cachetlb.rst and
-> vunmap_range() both use flush_cache_vunmap() before the page tables are
-> torn down.
+On Thu, Dec 03, 2026 at 05:27:22PM +0800, Hao Ge wrote:
+> kmsan_vunmap_range_noflush(), kmsan_iounmap_page_range() and the
+> error cleanup of kmsan_ioremap_page_range() all call
+> flush_cache_vmap() after the page tables were cleared.
+> Documentation/core-api/cachetlb.rst is explicit about the order.
 > 
-> Fixes: 4ad0ae8c64ac ("mm/vmalloc: remove unmap_kernel_range")
+>     6) void flush_cache_vmap(unsigned long start, unsigned long end)
+>        void flush_cache_vunmap(unsigned long start, unsigned long end)
+> 
+>        The first of these two routines is invoked after vmap_range()
+>        has installed the page table entries.  The second is invoked
+>        before vunmap_range() deletes the page table entries.
+> 
+> Switch the teardown paths to flush_cache_vunmap() before clearing
+> the PTEs, and before the metadata pages are freed: a dirty cache line of
+> a freed page may be written back after the page has been handed out to
+> somebody else. The iounmap side does the flush inside
+> kmsan_iounmap_pages(). The successful install path of
+> kmsan_ioremap_page_range() keeps its flush_cache_vmap(), as it runs
+> after the install.
+> 
+> Fixes: b073d7f8aee4 ("mm: kmsan: maintain KMSAN metadata for page operations")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Hao Ge <hao.ge@linux.dev>
 > ---
->  mm/vmalloc.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  mm/kmsan/hooks.c | 16 ++++++++++------
+>  1 file changed, 10 insertions(+), 6 deletions(-)
 > 
-> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-> index 1fe81a7e617b..1580b2c72727 100644
-> --- a/mm/vmalloc.c
-> +++ b/mm/vmalloc.c
-> @@ -506,7 +506,7 @@ static void vunmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned long end,
->   * vunmap_range_noflush is similar to vunmap_range, but does not
->   * flush caches or TLBs.
->   *
-> - * The caller is responsible for calling flush_cache_vmap() before calling
-> + * The caller is responsible for calling flush_cache_vunmap() before calling
->   * this function, and flush_tlb_kernel_range after it has returned
->   * successfully (and before the addresses are expected to cause a page fault
->   * or be re-mapped for something else, if TLB flushes are being delayed or
+> diff --git a/mm/kmsan/hooks.c b/mm/kmsan/hooks.c
+> index 69008b085658..f2d6a598ad3c 100644
+> --- a/mm/kmsan/hooks.c
+> +++ b/mm/kmsan/hooks.c
+> @@ -139,12 +139,12 @@ static unsigned long vmalloc_origin(unsigned long addr)
+>  void kmsan_vunmap_range_noflush(unsigned long start, unsigned long end,
+>  				bool can_resched)
+>  {
+> +	flush_cache_vunmap(vmalloc_shadow(start), vmalloc_shadow(end));
+> +	flush_cache_vunmap(vmalloc_origin(start), vmalloc_origin(end));
+>  	__vunmap_range_noflush(vmalloc_shadow(start), vmalloc_shadow(end),
+>  			       can_resched);
+>  	__vunmap_range_noflush(vmalloc_origin(start), vmalloc_origin(end),
+>  			       can_resched);
+> -	flush_cache_vmap(vmalloc_shadow(start), vmalloc_shadow(end));
+> -	flush_cache_vmap(vmalloc_origin(start), vmalloc_origin(end));
+>  }
+>  
+>  #define KMSAN_IOREMAP_META_ORDER 1
+> @@ -162,6 +162,10 @@ static void kmsan_iounmap_pages(unsigned long start, unsigned long end)
+>  	nr = (end - start) / PAGE_SIZE;
+>  	v_shadow = shadow_start;
+>  	v_origin = origin_start;
+> +
+> +	flush_cache_vunmap(shadow_start, shadow_end);
+> +	flush_cache_vunmap(origin_start, origin_end);
+> +
+>  	for (int i = 0; i < nr;
+>  	     i++, v_shadow += PAGE_SIZE, v_origin += PAGE_SIZE) {
+>  		shadow = kmsan_vmalloc_to_page_or_null((void *)v_shadow);
+> @@ -171,6 +175,7 @@ static void kmsan_iounmap_pages(unsigned long start, unsigned long end)
+>  		if (origin)
+>  			__free_pages(origin, KMSAN_IOREMAP_META_ORDER);
+>  	}
+> +
+>  	/* ioremap metadata mappings are always GFP_KERNEL, so resched is safe. */
+>  	__vunmap_range_noflush(shadow_start, shadow_end, true);
+>  	__vunmap_range_noflush(origin_start, origin_end, true);
+> @@ -235,9 +240,10 @@ int kmsan_ioremap_page_range(unsigned long start, unsigned long end,
+>  
+>  		if (mapped_end > start)
+>  			kmsan_iounmap_pages(start, mapped_end);
+> +	} else {
+> +		flush_cache_vmap(vmalloc_shadow(start), vmalloc_shadow(end));
+> +		flush_cache_vmap(vmalloc_origin(start), vmalloc_origin(end));
+>  	}
+> -	flush_cache_vmap(vmalloc_shadow(start), vmalloc_shadow(end));
+> -	flush_cache_vmap(vmalloc_origin(start), vmalloc_origin(end));
+>  	kmsan_leave_runtime();
+>  	return err;
+>  }
+> @@ -249,8 +255,6 @@ void kmsan_iounmap_page_range(unsigned long start, unsigned long end)
+>  
+>  	kmsan_enter_runtime();
+>  	kmsan_iounmap_pages(start, end);
+> -	flush_cache_vmap(vmalloc_shadow(start), vmalloc_shadow(end));
+> -	flush_cache_vmap(vmalloc_origin(start), vmalloc_origin(end));
+>  	kmsan_leave_runtime();
+>  }
+>  
 > -- 
 > 2.25.1
 > 
-LGTM:
-
-Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
-
-But Fixes tag looks odd.
+It would be good to get some input from KMSAN maintenance.
 
 --
 Uladzislau Rezki
