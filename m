@@ -1,85 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.122
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796821981;
-	b=X20Mty1Y1aIduYmpG0MS0ZP9xAqVaCxgws1ihtiQ+47XmUiIVq5tU5Lxp/qdFVJSn9ne
-	 Jxxwm1zC978O0er/egdEQPIPjMMglx1Cj9ZPygqVLVkIYK1crvAAyOp1ZnqfyByKrNTeP
-	 rjMaUF29EQsfw0XTZPlp5+W4x6oTrGBNBz2t/usrdEtGKNO5swS4adc3Tk07b2gqwLLpD
-	 FuZ6VthncGIqp6aLYspo6E1bqOSez3jx44eanAiCw9E8+ZoUQC+IeKwnk/7MBSQyCcbhG
-	 lv5Fjui+Q6TNeZJloHQXcAUyR/tXhcZIXAxZf+DZGGH/X5CpCb56LByT8Kl/RBWtByA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821981;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=+DUiEiLb0VVc9I/EG8YKeUMujo9H1tMXpft+W3brRqY=;
-	b=o44ifbJFd9M62RfDy02yR79DKdkJRTP6JakGGeVQ5p8OHpRRtkg7n3cMtYIjgLBGf0h8
-	 WWj+EPNcIm+LQwHLYOWeV42Y/LVFapw2l8fmhz7jWo2jpgb+6jdPuMiMKhSL4vwkQ5b2Y
-	 mIPqxe4/dZBfmKTr9DBXyMXmFm011MUMBchtvK2xHXIdIhnGMIYz1gprHIaUNFequQMwz
-	 lkbkEQgsKkZcY04fkX4zSyibcrNy+cjXo4Tofs8wTzolaYmk12XFZ0JZ3TipgAiyIETMY
-	 /+dLq3R9VzDliUrbyJcjYQw46vrlRcG5w0lgn4nnsos+sVryWdb9BqixDhFt5kmiHaQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=EduNGaCw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.122
-Received: from sender5-pp-g122.zoho.com (sender5-pp-g122.zoho.com [165.173.182.122])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.157
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796822016;
+	b=d/V+jbQCzvDshGLrgR77iKR+k4kenEfgBPCgn1FS2DZ1dsLKUh3s2pkhkKyJxtcYBaUc
+	 9D6hPWcZowwYIKyFJopxsQq5vUEF4x1d53ay0z9PQWLyM5xEDM+dv9MMc7JCARNT3rM3j
+	 c/4WuUm+oW5MIpVaT+PRmurPWXa7CBtUIpotkbWvpD/zBsbjbXdn3lqomRifhHNlGM/qJ
+	 uXYOKUWBvAIeUIWpvKGBqiyVGk+Cat7rkgQQy+s7+WoTmosC8GCcF0mbMWiScyDqeuPrH
+	 CwwwBlJvRLTjUa4HkQn3tq3f3Xvl0KSmwlvZyv2qbkQOaOc5w2NC9MDJqvZN2KUlYXg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822016;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 From:Subject:To:Cc:References:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qn1SLgaLQoCNUx0S7eIFPn7/stgyys/UU+uEKqfVnZY=;
+	b=k9C7Gn8OaMFhtmnCiNLaLvgYxfaOPIbGzAY/fl0kdZbpz/FCcEXVq4JC0XeLD54o37q4
+	 /VjvEjFYpl3TloscZfQcpqWV6ldP/43h02/E6IAfYKQIrP8HnTwsWU1I0pAcHHorX8ceb
+	 r1BCjcWVy2wK902QxXrGOQUTS6clT+K9iW+ZUpPJ9dGOxw7IYNxhXbkrBbMeSHVSdnS6R
+	 cBoU8DyIXcq+khZWjoaZhdyipZrrjvANaXN17rMkoVhmRQ00iMorXpECwvwb3UJyZSQ/I
+	 cPgldIoUyZdoP822loNX1rf4mrRS16XlXf8Z/ngraaPGgogojBMUOpylVGoLiq3UMrA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="NK3e/1lW";
+	arc=none smtp.remote-ip=91.218.175.157
+Received: from mta0.migadu.com (out-157.mta0.migadu.com [91.218.175.157])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C25606A32D;
-	Wed,  9 Dec 2026 13:13:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71C25606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC4EB606A31D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 13:13:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC4EB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=EduNGaCw
-ARC-Seal: i=1; a=rsa-sha256; t=1796821957; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=cHu4ovRpDsF0fnghRsVq+AmF+YSJVr5MjpbDwCA0IsZ0Kq3HoVF04kd1W/8TJ/qEeGP/Sb2ar2X7sDxSoeMoCK950Ym/7Vi1rBaZME+qtLLcGl2pZBcoAVrxMBf7G/eQ28VzpUBw1T4P4Tl8HP1WmNZvWuZdD8y5Ru2JXf0ASDg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796821957; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=+DUiEiLb0VVc9I/EG8YKeUMujo9H1tMXpft+W3brRqY=; 
-	b=VpoUmkXAFpEBIdfuZjVFolQjeV7qUzqG27OGVBMNMw2c4dpSswQwoXJx0gBXaWV1CblpPGJ9KkpPPOyYUKeUxDi8vW/C/MCwf6yH5YkhAhAc7fgS51AJOTxqldss+FIlDFEWP0efYYDZRgohfpfxsW3R6UE/1++WQzkmHiEeiUg=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=EduNGaCwzmpBUloXsvCg4pJ4SbVgvLSCXzXR3WVhFJhnKA+lYiRD3zT/J0pKtXtCXip/dtnS96LaNDmCJTWujvmykKI2+MYRNiiWuKPy2ealkpIGD+aWlSJF1pym2O8xWlQV2WKsFx28ufFhk5oSfZvNFjZk4Fv/+ZjRnm2ePWa6yhL8OH+p+BeV+khRWXwbs+tyZAklgADsVFy/Z4KLqRTVodrZ2+Bash643ewpSsRQgaB+J/Rlhkd7Ynz/DzXbRjJpd7A7q/WoXi7VsfAvq2bou0czMi+IPOZqyMd1j2N+XDDnFv/7dM2NMxOmpjR/xtQmvMF0jL9xaz0aeMS0zA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=+DUiEiLb0VVc9I/EG8YKeUMujo9H1tMXpft+W3brRqY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796821952677788.7213417144138;
-	Wed, 9 Dec 2026 05:12:32 -0800 (PST)
-Message-ID: <2284caa5e5ac7b6a6365a39ec176615e03528d42.camel@rong.moe>
-Subject: Re: [PATCH 2/3] leds: multicolor: Refuse multi_intensity writes
- while sysfs is disabled
-From: Rong Zhang <i@rong.moe>
-To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Jiri
- Kosina <jikos@kernel.org>,  Benjamin Tissoires	 <bentiss@kernel.org>,
- Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
- <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, Ilpo
- =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, David Lee
- <david.lee@trailofbits.com>, James Ye <jye836@gmail.com>, Armin Wolf	
- <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
- <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
-	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
-	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-In-Reply-To: <20261209115344.454496-2-aambrozewicz@nvidia.com>
-References: <20260709101210.104975-1-david.lee@trailofbits.com>
-	 <20260709103011.60FE51F000E9@smtp.kernel.org>
-	 <20260723112813.GA3363113@google.com>
-	 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
-	 <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com>
-	 <9657f122c07b9a933632d2447112b9c5707a79ff.camel@rong.moe>
-	 <20261207210156.3639516-6-aambrozewicz@nvidia.com>
-	 <a4da758e6ede676db923e426cd8508614a751cd7.camel@rong.moe>
-	 <20261208172701.523788-2-aambrozewicz@nvidia.com>
-	 <875145c3aafc573cffe893080fca59de7b65e804.camel@rong.moe>
-	 <20261208203832.1813551-2-aambrozewicz@nvidia.com>
-	 <20261209115344.454496-2-aambrozewicz@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 09 Dec 2026 21:07:28 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NK3e/1lW
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DY7pPSWg8DMRXVMqeH+TijeD6Ul2QNHd/FzyNRaMhn4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796822013; v=1; x=1797426813;
+ b=NK3e/1lWU5lHMJVqCZ9wWv5JTtgEPUJi1TxPL8yBQSauznv64iv7Ivr0O1Xh8qziR3qipel5
+ glYXS7w8qLD08uTaGzYqGQocj8CyWx2Nr76VhXtG0nZmPBqQE8SiRQYZ7Ll3MUzF7DpkkgY73mv
+ 2IiqbV6jaY2uBGEveUx3XI0s=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f96c20b9da1916b2;
+	Wed, 09 Dec 2026 13:13:33 +0000
+X-Mizu-Trace-ID: f96c20b9da1916b2
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <1933175c-dfe7-4bab-a867-4fb864842fca@linux.dev>
+Date: Wed, 9 Dec 2026 22:13:23 +0900
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,61 +58,114 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+Subject: Re: [PATCH v1] printk: clear saved_console_loglevel on
+ /proc/sys/kernel/printk writes
+To: Petr Mladek <pmladek@suse.com>
+Cc: printk@lists.linux.dev, John Ogness <john.ogness@linutronix.de>,
+ Steven Rostedt <rostedt@goodmis.org>,
+ Sergey Senozhatsky <senozhatsky@chromium.org>, linux-kernel@vger.kernel.org,
+ Xuanqiang Luo <luoxuanqiang@kylinos.cn>, stable@vger.kernel.org
+References: <20261127071548.333115-1-xuanqiang.luo@linux.dev>
+ <axhNCyVB6UzOxJe9@pathway.suse.cz>
+ <12c516ca-d2a3-4ad5-9f55-addd7b5de5cd@linux.dev> <axlJaOx63VQDAkeM@pathway>
+In-Reply-To: <axlJaOx63VQDAkeM@pathway>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Adrian,
+> Right, these paths would need to clear force_minimum_loglevel as well.
+> 
+> In fact, these paths were buggy even before because they did not
+> reset saved_console_loglevel. They suffered by the same bug
+> which we try to fix by this patch.
+> 
+>> One more thing I noticed is a user-visible difference on reads: today,
+>> after dmesg -D, reading /proc/sys/kernel/printk shows
+>> minimum_console_loglevel as the first value (which also matches
+>> man 2 syslog). If we leave console_loglevel untouched, reads will keep
+>> showing the original value unless we also override the first field on
+>> reads in printk_sysctl_set_loglvl().
+>>
+>> I'm honestly a bit unsure which way is better. Would you rather go with
+>> force_minimum_loglevel and handle those cases too, or stick with
+>> saved_console_loglevel and a spinlock?
+> 
+> I think about introducing a helper function:
+> 
+> /**
+>   * set_console_loglevel_force - update console_loglevel and prevent
+>   *	other limitations
+>   * @level: new console_loglevel value
+>   *
+>   * Use this function when the user clearly wants to set another
+>   * console_loglevel and remove existing limitations, e.g.
+>   * a temporary minimal loglevel.
+>   *
+>   * Note that ignore_loglevel always have a precedence.
+>   */
+> void set_console_loglevel_force(int level)
+> {
+> 	console_logevel = level;
+> 	force_minimum_loglevel = false;
+> }
+> 
+> We could use it in the sysctl, sysrq, and console_verbose() interface.
 
-On Wed, 2026-12-09 at 12:53 +0100, Adrian Ambrozewicz wrote:
-> Hi Rong,
->=20
-> Two points on your "leds: multicolor: Update brightness when reading
-> multi_intensity" before I send v2. Neither is new: brightness_show()
-> already calls led_update_brightness(), so both can happen today through
-> a brightness read; your patch adds a second way in. Both are from
-> reading the code, not reproduced.
+Yeah, introducing set_console_loglevel_force() sounds good to me. And
+you're right, fixing those paths together is much cleaner.
 
-Thanks for pointing these out. My two cents:
+Just to make sure I have this right: in printk_sysctl_set_loglvl(),
+since proc_dointvec() already updates console_printk[] directly, I can
+just clear force_minimum_loglevel = false on a successful write, and
+call set_console_loglevel_force() from SYSLOG_ACTION_CONSOLE_LEVEL,
+sysrq, and console_verbose().
 
->=20
-> 1. With a blocking setter and a getter (the G13 in hid-lg-g15), a read
->    while a brightness write is queued stores the old level in
->    led_cdev->brightness, and the next multi_intensity write applies it.
+> In addition, console_loglevel is updated in:
+> 
+>    + kdb_show_stack(), kdb_dumpregs(): I would replace the
+> 	console_loglevel manipulation with
+> 	printk_force_console_enter()/exit(), like we already
+> 	do in __handle_sysrq(). I think that it actually better
+> 	handles the purpose.
 
-This is not an issue. Writing to multi_intensity always reapplies the
-latest led_cdev->brightness. It doesn't care where the latest value comes
-from. A led_update_brightness() beforehand (no matter through
-brightness_show() or multi_intensity_show()) does not violate the
-definition of "latest".
+I checked kdb_bt.c, kdb_main.c, and kdb_io.c, and replacing that with
+printk_force_console_enter() might break kdb logging. Both functions
+run with kdb_trap_printk++, so printk() already gets diverted in
+vprintk() into vkdb_printf() and printed via kdb_msg_write(). When kdb
+logging is enabled, vkdb_printf() intentionally sets console_loglevel
+to CONSOLE_LOGLEVEL_SILENT before calling printk() so it only records
+to the log buffer without printing to consoles again. If
+printk_force_console_enter() is active around it, vprintk_store() tags
+the record with LOG_FORCE_CON and bypasses CONSOLE_LOGLEVEL_SILENT. So
+I'm inclined to leave those two kdb paths as is.
 
-OTOH many drivers have been overriding led_cdev->brightness on event to
-provide the latest value, due to their legacy design...
+>    + debug_kernel(), quiet_kernel(), loglevel(): I would keep it
+> 	as is because they just set some default during early boot.
+> 
+>    + vkdb_printf: I would keep it as is as well. The code just wants
+> 	to silent the console which is similar to
+> 	force_minimul_loglevel.
+> 
+>    + uv_nmi_dump_state(): Here we might need to clear/restore
+> 	force_minimul_loglevel. But honestly, I believe that
+> 	the console_loglevel manipulation does not have any
+> 	effect here because this code is called in NMI context
+> 	and the console handling is always deferred there,
+> 	see is_printk_legacy_deferred().
+> 
+> How does this sound, please?
 
->=20
-> 2. silicom-platform's getter writes subled_info[].brightness, which its
->    setter uses as scratch. A read during a set can change what the
->    setter writes,=C2=A0
->=20
+Also, about reading /proc/sys/kernel/printk while dmesg -D
+(force_minimum_loglevel) is active: I'm leaning toward overriding the
+first field to minimum_console_loglevel on reads in
+printk_sysctl_set_loglvl() (passing a local copy to proc_dointvec()
+when force_minimum_loglevel is true). It's simple, keeps the existing
+userspace and man 2 syslog behavior, and avoids showing the old level
+when console logging is actually muted.
 
-My patch protects multi_intensity_show() with led_cdev->led_access,
-doesn't it? brightness_show() is also protected due to a patch of mine a
-few cycles ago.
-
-> including the final off in led_classdev_unregister().
-
-If you are concerning about this, you can also harden the LED core in a
-follow-up series after this one.
-
->=20
-> I plan to keep your patch in v2 as is,=C2=A0
->=20
-
-Please go on.
+If those two points sound reasonable to you, I'll prepare v2 once the
+proc_dointvec() discussion with Joel settles.
 
 Thanks,
-Rong
-
-> unless you would rather change
-> it or leave it for later.
->=20
-> Adrian
+Xuanqiang
