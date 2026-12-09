@@ -1,54 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836121;
-	b=iE+Ovy8nTB7FdByo8pKDvzxCugAZHOA+Nv8BEURyv3GjhN6Yc8362zXg9nGFGRdqHFjp
-	 7h3v38rVL+JX6GJUZilubamMXOQBjc7gnedkWUcb6LKMDvTjcuh0Av0Ima93smWLPvXDg
-	 8KshRKhMWw10IZRfyfyzwAx9u9/3Ux9UEwphMrShdHf/th3P/bhcIS7+Z+AWiFqdRLyYL
-	 jQi+CgmHuGtT8WI1nhJR9wqyKjaIFYPQhI7p2d037Iy/L9rNtKAZcB5bCBFauSGsBMJWy
-	 QNDoBL0wPVmYgKngztFJZskz/Z50IYOcKZyK4zwQQgWH+gzmfIkLkfjJbOUH04vJmZw==
+	t=1796836204;
+	b=1ka+NMgl3KQOYcBu1BU1QV7wDuE5ji10w8KLAgKhKlJpPanIWTm3OaNMfp8abhcMydQi
+	 8ZASjy7qsyhHGf5GpsbySHaKmmWTqqwQqYLskhCoUyhTOVtH8IwDC9VdHPasXG1UbKST4
+	 23UyPQWcqtdSfjB8mor+Pp7rke+IQb07LrtaSGXyOJLyIsa/Id08JR9mH4COrh5F9VV3t
+	 OrS5Ob6WYtF6wGzebdFhWIl094Hu0jGHKa2jQfXuRWNNMcEG+WeQJ0uVjW86HVim7AfTJ
+	 cgyl+/9eVzkyf2n+Td6jx0MgKDRCkQNP9VhZ/6u/F4YhWYrbnbAYXUhFjGln0Z6q73g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836121;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-AI-Review-Draft;
-	bh=pCCFfjBHheDt+pIprTUWmr5mSke7stgPiao160P8r3k=;
-	b=u3KT0ujQQfGpRyE2412rj63aYg5bKTcTBtQazDOR6EEd0epTf+p+bDKlKdjfvwypQgBH
-	 ahTnfItfbDVVNXk1ZEuIBNNsWG/6yTywjQd2ptgfM37rnFygWbDA5CX+M+LHI8m1XYNge
-	 nqaVklvGCA4Av6nImsATl311bmTvmVK3wmUwOXBGCQtj76rJlssgnMkL2wUCWMA1bswgH
-	 +640UyoRgC7+rKiNR25867MhqXqItn4U6l5Y0gHBsfymVFcy+8KOZxyzEaHQcYcHbzK+/
-	 +fnkgx79swVR2mpW18JEAzRwTcWlOI+f/hjhDQJvbngPsAO3s/7o0iY7b5zNzAp+UyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836204;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=BqzdNvQ4m3aaXBpLaMXjht27HMxhOu8FJp7lkXc++uA=;
+	b=cfhqXjpbvGYWGPL/GNplGYMYuYEGkJquh90PdWQRddDawwm4Fr3koYK4oQmvcc4yLkkn
+	 hlMOhsKPuwMTyW+Tfm3nY6IvouD8XV5tH6YZ/H1z2TZg0bL8CBMngSoVhgl/65xk7C8/P
+	 cJEwZ8jMtBHEcdtPqmkM46yNDKzOKnM1RCylQe7xUzumPCJZr7+UbPO+oeyCo64xYL2T6
+	 41BACCbmE7eQNb8bgL//P58wTYqXFIveV85pnaotPrNNFG93UcvrrOT6LVJl6dLAo/l93
+	 IatGq0dsQXI30nGjFCJBIrjIBA73TM6NoxwiE8MEhZ+9/Pz5fbP7+PyCDrGsOLXshww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NywGLsuP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtojE6fd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73857606A31D;
-	Wed,  9 Dec 2026 17:08:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EA6606A31D;
+	Wed,  9 Dec 2026 17:10:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NywGLsuP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCCFF1F0092B;
-	Wed,  9 Dec 2026 17:08:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtojE6fd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D7FE1F00936;
+	Wed,  9 Dec 2026 17:10:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836121;
-	bh=pCCFfjBHheDt+pIprTUWmr5mSke7stgPiao160P8r3k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NywGLsuPEG1g3oIeIUgyLUdhR8MpDqxqGvghMglHaiUrjtVXQdy9TGHw6ig0+udb7
-	 WqY5/8E957EQrZ7EJT4L/7tRbsVOiDKvztfrLCrQfQFjdjMjq8CSVL2/rWX8VA64wm
-	 NBCgVHXgk+UWVKcRAT2w+jWBgsoVqkrQnaPX+zOoZYXVKwwGp/wBFwZ2tcZeaoz+7W
-	 y9cO7SLpQ4NcsDsvexuGJLKVPaSlnpLmRzz1/AHpeCOkrtfytsDqqeiLgl1sDNOCxP
-	 cmgykgQEgsSNvnKshOxFdFaucmYJOkslOKTe3frDu6NF8iskf1r/tc5TxJsmW+k9k6
-	 zf47cO1Bk86Ow==
-Date: Wed, 9 Dec 2026 17:08:37 +0000
+	s=k20260515; t=1796836203;
+	bh=BqzdNvQ4m3aaXBpLaMXjht27HMxhOu8FJp7lkXc++uA=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=XtojE6fdhOISVyuexdCHOPNxF5q1zQN4JGSdeCtqV25DE2UfRftmNHv5KuD2x8wr4
+	 FPufO44MQeeyzMTsuRxbinHGbfeuEzyEexH/AlNdjdjowo9dPgJP7w4ReBS53NOqbw
+	 yOoEJGQHSpHHXwQPqvkupm2OFyaFcHomWTLUiHhvP0xkz1k4zjKoqx8zBG702Wul9k
+	 0TQjgYiBcgLdQULwvJkj1Rl1emPw5gGALvWCxPZSuPn6tNdO1KmUs92Y3ySmn/F1+N
+	 yC/uO0NAd7tdRXa2k/BNa8nUU4l5v+mQsb9GD7juSQl8IrHZxK/F6JrgEYnB1Ni0EO
+	 zkwXrNXZfs8GA==
 From: Lee Jones <lee@kernel.org>
-To: Romain Gantois <romain.gantois@bootlin.com>
-Cc: Pascal PAILLET-LME <p.paillet@st.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	mfd@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH] mfd: stpmic1: Do not ignore main IRQ mapping failure
-Message-ID: <179622729872.84330.5432911497731383038@kernel.org>
-References: <20261130-stpmic1-main-irq-v1-1-a3b05b289abc@bootlin.com>
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Priyanka Mani <priyankamani2100@gmail.com>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Florian Eckert <fe@dev.tdt.de>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-leds@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <ee85f4614c5e030d7636ad60502249478d3c6469.1796024108.git.priyankamani2100@gmail.com>
+References: <ee85f4614c5e030d7636ad60502249478d3c6469.1796024108.git.priyankamani2100@gmail.com>
+Subject: Re: (subset) [PATCH] leds: ledtrig-tty: Fix memory leak in
+ ttyname_store() on timeout
+Message-Id: <179683620031.1625.15526674363861485182.b4-ty@b4>
+Date: Wed, 09 Dec 2026 17:10:00 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,58 +62,25 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-stpmic1-main-irq-v1-1-a3b05b289abc@bootlin.com>
-X-AI-Review-Draft: <20261130-stpmic1-main-irq-v1-1-a3b05b289abc@bootlin.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-On Mon, 30 Nov 2026, Romain Gantois wrote:
+On Mon, 30 Nov 2026 07:59:50 +0000, Priyanka Mani wrote:
+> ttyname_store() duplicates the user supplied name with kmemdup_nul()
+> before waiting for the trigger work to complete. If the wait times out,
+> the function returns -ETIMEDOUT without freeing the duplicated name, so
+> every timed out write to the ttyname attribute leaks that buffer.
+> 
+> Free the buffer before returning on the error path.
+> 
+> [...]
 
-> The PMIC's main IRQ is found and mapped with of_irq_get(). The driver only
-> errors out if this function returns a negative error code. However, a
-> return code of 0 indicates an IRQ mapping failure, as indicated by this
-> function's documentation.
->
-> Treat a return value of 0 as an error case, when calling of_irq_get().
->
-> Fixes: 51908d2e9b7c7 ("mfd: stpmic1: Add STPMIC1 driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Romain Gantois <romain.gantois@bootlin.com>
-> ---
->  drivers/mfd/stpmic1.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/mfd/stpmic1.c b/drivers/mfd/stpmic1.c
-> index 7904f4d5b2b49..0120059125b1e 100644
-> --- a/drivers/mfd/stpmic1.c
-> +++ b/drivers/mfd/stpmic1.c
-> @@ -164,9 +164,10 @@ static int stpmic1_probe(struct i2c_client *i2c)
->  		return PTR_ERR(ddata->regmap);
->
->  	ddata->irq = of_irq_get(np, STPMIC1_MAIN_IRQ);
-> -	if (ddata->irq < 0) {
-> -		dev_err(dev, "Failed to get main IRQ: %d\n", ddata->irq);
-> -		return ddata->irq;
-> +	if (ddata->irq <= 0) {
-> +		ret = ddata->irq ? ddata->irq : -EINVAL;
-> +		dev_err(dev, "Failed to get main IRQ: %d\n", ret);
-> +		return ret;
+Applied, thanks!
 
-Since of_irq_get() can return -EPROBE_DEFER, we should use
-dev_err_probe() here.
+[1/1] leds: ledtrig-tty: Fix memory leak in ttyname_store() on timeout
+      https://git.kernel.org/lee/leds/c/78dade4e33cb
 
->  	}
->
->  	ret = regmap_read(ddata->regmap, VERSION_SR, &reg);
->
-> ---
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> change-id: 20261130-stpmic1-main-irq-fcad681fd3c0
->
-> Best regards,
-> --  
-> Romain Gantois <romain.gantois@bootlin.com>
->
+--
+Lee Jones [李琼斯]
 
--- 
-Lee Jones
