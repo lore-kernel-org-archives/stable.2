@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796784401;
-	b=qy6d4YLgCgtZkTc7/0iZBc9tiFUscdSFyjN99OkFeg9KgJ8sCrzPk9ZP4TNU2D0xGVKU
-	 Eo1ZeTPWdhXGD2EmFRUD8t2ubylfVPy6UAykzSNDL5ANwoxtDVGIaAikID6JbgyUlwKLF
-	 DcLw0zKoS8wUWmXiwEft7rIiFdIEQiZ0MvDuNy43L+4nfWdpjDg/xqnG2Ayw4sl+hl463
-	 ax2bqBnCLwPC/ppi/y8NPjK0gK1CIsV/i8Az8YhuhtSvfJqMA/N4d/Hd65irHLLitHwjf
-	 bBXRXj+L3zDxO2mWbrnJWcSjwgqPefHYMavLFs99lM5Iv4DgF0LL+GRM6T4wN5ibfkg==
+	t=1796784659;
+	b=I+1/rGgoHGjR+XBP53T34Lulm/OoWO4GgbMaHleMMwg429D9C4JgGgPm8Qo3oBtc5E/i
+	 KtaLSBYf83a5aqI0uSy3Y3/SaIAgLOnffWM8YcfsytsIMiTtXWrBk0ZCIzMxkjcaYyd+s
+	 3ksk6d2e+5j9EHLBfTdhQ5dEwQnjLUBcifJ/DDzGqTqJyIzArsWW0Is/ItG9BfynTqJ/J
+	 SLqD4+SdOjYxPkXqDg1RLAAmJga6HQbApqIK48zjrCBO0VSodJIBq939LMzS9obw1ug0K
+	 twErEsr0Q5WWwEHxKlKsMRHdKSRODf3EDy7l4xTEkjFZT1+aecNz8hoiM4J4InE2f/w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784659;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F4bQMK5hAF2O/d1vxDgQVch2WwLJbGuZYWc+NZtHIsY=;
-	b=pE4akEc2lUBywuAA28f8sOlcXAcLc+VZXDmMeGffLRBhlakU7ySfq10TnWRkGZ5vfesC
-	 Ixcd9pSj+Z/MPg1F/YeeLJjCu/m5FerFpOZCZ88PnR9T8/6S7e3uaAH4MYIqaFJ/5r3FG
-	 hVRtnSdbK3i+BOiFRbPY1vEBEUCydpSQxftDYntKudVShvUaojgXEQyv3/6+EyHpcWGE+
-	 y9FdmcD0K9A3f1SLSkxEoxGQVwEktOI+y5T2ZmXlwPxmmawTjb/s0PpUVoIY1mPmjATSB
-	 MWpYA5FUQznIU17pyydq+ATUB/bjObEU7PYZa4TUPxRCQmeSZp7IPd4LggziRCW253Q==
+	bh=bUCKYc6NY7NoXgWs0bRT+3qtRL9l9OjZC/+Qy7o+Pmo=;
+	b=1eZQpyCObXYOZNqXBqyQolwyq4I/aTM2LKqU0sTQEdywX8VQ8UpqEIyzasvsQ052kpdn
+	 YTYpUtOvvNdtgKmPcKfuXKKjuOYbfTPjTyFiay/7L8tW9aOXuMvTFMzEdUYieSEiAiA0E
+	 Yaf1JuetbiKjd+F4TgrlBD/NHa5jb3XXwu2d5upTJEE1H2r7b45zMn7qDtA1h91jDu5Y9
+	 evwMog3/O4O7EQ9t13Q8BvLHv4lwJBf7K3zPKbV8X7WbVD98uE9RacdRHtPt330boteaj
+	 d9QwfnYU81pR5qdmz2UiA7bjYe4WsT/SSaVWRiBrX8zUDTPGxGDwtUbvKyE1n0kmb/Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+7hh7GI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NdWreXzc;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 038D1606A320;
-	Wed,  9 Dec 2026 02:46:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F10B606A31D;
+	Wed,  9 Dec 2026 02:50:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+7hh7GI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NdWreXzc
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796784400;
-	b=ky3jvPHLIdsPSxr7aH4a1JfNA/UCovBTRG5E9GqrVKxFC2z1etMhgBiKcFj0IYB0EdSu
-	 Kf44e8FTJcIIH+nYBvMDjWf5K3S526AULXjPwA1V44Ah/V6QdXA248Vq1IXa61ioQZWa/
-	 CoI//uqercTj7nA6EUHMnsM0rY5W8ePsfX5By7hfp4cDk37RRgplE1Gpx/kqDBrUnRjsh
-	 ZEusPzsqxR3/+4+mWE05LQs+IAksyBapKKGMKqs7/wV7+JADOootGKSc0+YozzGg10QQW
-	 2ZlZWkoovtw7RoirlGJ6RdHALtvxglhqZRSnv8fO7FTl/eSxfmOlEF6C22Uk9UhAexA==
+	t=1796784658;
+	b=TWItdCHGLwkoRJI7edCMP06Xbfzy1Oe4IlFWBTbP6MVrt2FVoO4p9K9hcqObRUYyx/l+
+	 lHvoaeQUm/YUUByd4uJRH5vqU0Mm1BInsiW0M5sKlCRBvD42rpB2Qx4cKdFnKt4XAayXK
+	 3KUiacBcXns4KE1kPQTlLlyU/mR7hpBZFz9hGizhWSbTKrcVqQ8Hc5OxT8lss6GP6bTyj
+	 xaUu3LUo402i3q2lPS/0lPdFvSVvMJNniGNOuNWtbqi65BDnADaowimWSah7QTFLnO4kN
+	 B8zd4UEf/DqcckcGG2FBUWyBUld/Xhnq6saYC0eUvIUAmxIV5KFQUJ/dmItvKihLmxQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796784400;
+	c=relaxed/relaxed; t=1796784658;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F4bQMK5hAF2O/d1vxDgQVch2WwLJbGuZYWc+NZtHIsY=;
-	b=oEJ2lZ16pH6Jek/sSmOwm96dwCN91TFnXK2TOMT7oX1eLc9LfD9lkmEivAdoFYGZ2SK5
-	 ORD2TbTW09WbpOBSZiThfr+BahQfWx/Rt9h70UiX5RK7xjw+3Jkg6Yd93GnOHH+hWLctK
-	 EStMSrPdhkC1NhwCCh2dDskunQPqpj9DQd9HmSbwf8ueB+wkgTl+Zv70tqnfwtcc+zgys
-	 MDlOp10KkYmt8Sdw2E880/Uo8NyFI3ibA1ArEz2pVpEAhF6Sq4d7m0BIr/ez73ml6jRfy
-	 0dWc0wW4keFO/s/HJKCvC+H+aGYXunLMY9lKCsfyVoyOXDO2tZusShiS37RkBnEQ7oQ==
+	bh=bUCKYc6NY7NoXgWs0bRT+3qtRL9l9OjZC/+Qy7o+Pmo=;
+	b=LA8xypgmAUsGoFpmaoArMmPJd5xRM4YsOd4pddKCcXdVcQ9O3bo5c9VQm5guzxBoPUME
+	 JxX8o4+GImoYvKCrEvt1QfoyEWo/Nvg24puvRniBOtV6D5otMjdWnihIyiLgvuY1sS1dx
+	 jFoFKqiAm43oS/Pd9GFz8HuXXANN+RTOFxs3X9Cqs144DcVrF4pzYy42udrWyumqLeBte
+	 PYvioMWr84kr7PnCcHm+2vJcVhRqsLizIcvSsG/StXHBxaPzSWC1LMocKaHRUZUkIH8ds
+	 TJOu1kYbqhVkXVywrNzk3A8GzluoyFXqXa5HJb8wuTuK0TDIMhycdcIjnEsB/2YTdDQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 07A751F0092B;
-	Wed,  9 Dec 2026 02:46:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E6BC81F00936;
+	Wed,  9 Dec 2026 02:50:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796784400;
-	bh=F4bQMK5hAF2O/d1vxDgQVch2WwLJbGuZYWc+NZtHIsY=;
+	s=k20260515; t=1796784658;
+	bh=bUCKYc6NY7NoXgWs0bRT+3qtRL9l9OjZC/+Qy7o+Pmo=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=B+7hh7GIFvT2KPdGOrFGfVWSZsefGEzoGZ/4KeeIsULWrpK4h5ZqnPN9ogH4kU+Ru
-	 d+2L4/kb5mDL+4ReTvaVu1bWLMyfVU4qxaVl8dyu/9bPYeXxj5JVsO/uujWkrby5YV
-	 qihxuxODq8jplSNhC8KpKz5Ot7z91T3c3W0waUK0Ejbdgy0j9GRxFpvr/Qm8YdRWxY
-	 7zhcdjtbsw99xvc1QQ8jgNFcnehmDZbHLl4q+mIO4vz96kD12HEnYB7pS5Bvk3aY9U
-	 XljnYq2lHpetMQDS8WI5hHpBBI1QgXhT3P0+qxBKhDpniL64y8u772fJ40zEnxdy+R
-	 CDEk4uMhrLGxA==
+	b=NdWreXzcyY9udXm/ZDbziBlb5DLd3DStrHtsaLT0gxSX2oh11aW6CP8afl/3glQd1
+	 sKnVNDv3V5R60LGOK5mfXCCIHE3OxKSJwO9Zbhntb/M88UWmnO83e/9RhtPemoocBE
+	 Z3+XxVB8zzxi7TKEytc77aRrpMZ75s2iXqV1qdtocFe4vuIz/6J6IZ2lXz1n2FnY41
+	 96E8ebq0IBaGLZcvsYOxs441Qr6MuNOqXxk1owMzaVIgjfrWelED9OYyGF01SIYweg
+	 bWhTVKmi3EZP3OQLdkBnLivcRo4gYqncd2a5Fh4ABiJqjD6AHXrQaOGkbiIALiUo/k
+	 jI6F3pmuMuBcQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 53E08516C0;
-	Wed,  9 Dec 2026 02:46:39 +0000 (UTC)
-From: Anubhav Gupta via B4 Relay <devnull+anubhav.gupta.rubrik.com@kernel.org>
-Date: Wed, 09 Dec 2026 02:46:39 +0000
-Subject: [PATCH] serial: 8250: always disable IRQ during UART_BUG_TXEN
- startup test
+	by lkml.kernel.org (Postfix) with ESMTP id 451A8516C2;
+	Wed,  9 Dec 2026 02:50:57 +0000 (UTC)
+From: Junho Cha via B4 Relay <devnull+junho.cha.xcena.com@kernel.org>
+Date: Wed, 09 Dec 2026 11:50:55 +0900
+Subject: [PATCH] dax/device: Fail open of a disabled device
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,128 +83,77 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-fix-uart-bug-txen-race-v1-1-4a900343d70a@rubrik.com>
-X-B4-Tracking: v=1; b=H4sIAA7BGGsC/yXMQQqDMBCF4avIrDtgpiKtV5EukjjR6SKVSVIE8
- e5NdfnBe/8OiVU4wdDsoPyVJJ9YYW4N+MXGmVGmaqCWekPtHYNsWKxmdGXGvHFEtZ7RuGeYQvc
- g8g7qeVWuyzM8vi6n4t7s878Gx/EDG/PXlHoAAAA=
-X-Change-ID: 20261203-fix-uart-bug-txen-race-1b9fdf4822cb
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- Peng Zhang <zhangpeng.00@bytedance.com>, stable@vger.kernel.org, 
- Anubhav Gupta <anubhav.gupta@rubrik.com>
+Message-Id: <20261209-junhomax-fix-dax-open-disabled-device-v1-1-e00f57ea93b7@xcena.com>
+X-B4-Tracking: v=1; b=H4sIAA7CGGsC/yWNwQ6CMBBEf4Xs2Y1Qo6C/Yjxs2wWWSEu6YEgI/
+ 27R0+RNJm82UE7CCo9ig8QfUYkhQ3UqwPUUOkbxmcGU5laZ8o7DEvo40oqtrOhzxokDelGyb/b
+ os8Mx1nXZVNdLa6luILumxHn/+3m+/qyLHdjNh/xYWFJGmyi4/qhikk7CeSSdOcG+fwFs00c4q
+ QAAAA==
+X-Change-ID: 20261209-junhomax-fix-dax-open-disabled-device-7708153fba78
+To: Vishal Verma <vishal.l.verma@intel.com>, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>
+Cc: nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+ stable@vger.kernel.org, Junho Cha <junho.cha@xcena.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796784399; l=4274;
- i=anubhav.gupta@rubrik.com; s=20261203; h=from:subject:message-id;
- bh=35ap8SwDvYKwhE0h34xa7pKHZjGIqGVmZ1th4hekwgk=;
- b=DXEev/XwTqMmHa23c6wAC7wjhoI9qZ6kiyOU/ofSmAtScjFxpgpDJWyua3pXM7C+VZlMpdXx4
- 2pos0YJa/D/B9Sd72oWx+U7jTAjN4w2SVWpjiJI/tMXIZ1I6unfPlRg
-X-Developer-Key: i=anubhav.gupta@rubrik.com; a=ed25519;
- pk=SrvaJv28vz+1w046msUeF6SgDLZ6dshk9u9HNx0hy6g=
-X-Endpoint-Received: by B4 Relay for anubhav.gupta@rubrik.com/20261203 with
- auth_id=1730
-X-Original-From: Anubhav Gupta <anubhav.gupta@rubrik.com>
-Reply-To: anubhav.gupta@rubrik.com
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796784656; l=1661;
+ i=junho.cha@xcena.com; s=20261113; h=from:subject:message-id;
+ bh=IXGeCWQCikw4YZwFYL+jMAxjsWROOxxK4z4bFzfJbj4=;
+ b=Xmu05akSZvWAcp0z+UeRSFHeWmOir5Yf+YUK0cWLO4C5DocufZkQTxUeCimXwRhLr9bNvzccc
+ 6Ay6G4XOAlbC3BFfegFLgwSVZLtvuqvOjZJSt807mERDBN9EJmb/b+S
+X-Developer-Key: i=junho.cha@xcena.com; a=ed25519;
+ pk=OkFm4PnuJSze1AVqDdvnpHO7nnDQIheH2qYwg2a6Dyc=
+X-Endpoint-Received: by B4 Relay for junho.cha@xcena.com/20261113 with
+ auth_id=1507
+X-Original-From: Junho Cha <junho.cha@xcena.com>
+Reply-To: junho.cha@xcena.com
 Content-Transfer-Encoding: 7bit
 
-From: Anubhav Gupta <anubhav.gupta@rubrik.com>
+From: Junho Cha <junho.cha@xcena.com>
 
-Commit 039d4926379b ("serial: 8250: Toggle IER bits on only after irq
-has been set up") ensured port->irq is registered and enabled before
-serial8250_do_startup() runs its hardware self-tests. Commit
-24b98e8664e1 ("serial: 8250: always disable IRQ during THRE test")
-subsequently added unconditional disable_irq(port->irq) / enable_irq()
-around serial8250_THRE_test() because the live interrupt handler races
-with the test's UART_IIR reads on SMP systems.
+Mapping a device-dax file opened after the device is disabled can
+cause a NULL pointer dereference in __check_vma(). An existing open
+keeps the cdev reachable, allowing dax_open() to succeed with NULL
+private data from dax_get_private().
 
-However, the second startup self-test immediately below it --
-serial8250_iir_txen_test(), called from serial8250_initialize() --
-toggles UART_IER_THRI and reads UART_IIR in the exact same way without
-disabling port->irq:
+Return -ENXIO from dax_open() when dax_get_private() returns NULL.
 
-	serial_port_out(port, UART_IER, UART_IER_THRI);
-	lsr_temt = serial_port_in(port, UART_LSR) & UART_LSR_TEMT;
-	iir_noint = serial_port_in(port, UART_IIR) & UART_IIR_NO_INT;
-	serial_port_out(port, UART_IER, 0);
+Tested with cxl_test and dax0.0 held open across "daxctl
+disable-device dax0.0". Before this change, a new open succeeded but
+mmap() oopsed. With it, open fails with -ENXIO. Opening and mapping
+an enabled device still work.
 
-guard(uart_port_lock_irqsave)(port) only disables interrupts on the CPU
-calling open(), while serial8250_default_handle_irq() on the IRQ-owning
-CPU reads UART_IIR before acquiring port->lock:
-
-	iir = serial_port_in(port, UART_IIR);
-	return serial8250_handle_irq(port, iir);
-
-When open() runs on a CPU other than the IRQ owner, enabling
-UART_IER_THRI legitimately asserts THRE and fires port->irq. If the
-IRQ-owning CPU executes its lockless serial_port_in(port, UART_IIR)
-before the startup CPU reads UART_IIR, that read clears the pending
-THRE interrupt in hardware (0xc2 -> 0xc1). The startup CPU then reads
-UART_IIR_NO_INT (0xc1) with UART_LSR_TEMT (0x60) and falsely sets
-up->bugs |= UART_BUG_TXEN for the remainder of the boot.
-
-While spurious UART_BUG_THRE merely arms a backup timer, spurious
-UART_BUG_TXEN is fatal on Supermicro X11DPT-B servers with an Aspeed
-AST2500 eSPI virtual UART (ttyS1, 0x2f8, IRQ 3): writing THR before
-UART_IIR is read (~1.04% of write-first bursts: 1,872 stalls across
-300,000 Workaround-Mode bursts, 100% with internal IIR=0xc2 pending, vs.
-0 / 150,000 stalls in normal read-first mode) leaves the edge-triggered
-eSPI Virtual Wire stuck HIGH, permanently silencing IRQ 3 and blocking
-PID 1 once the 4 KB console xmit buffer fills.
-
-Empirical hardware verification on Supermicro X11DPT-B / AST2500:
-  - Startup probe (different CPU, IRQ 3 enabled): 146 / 10,000 (1.46%)
-  - Startup probe (same CPU as IRQ 3):              0 / 10,000 (0.000%)
-  - Startup probe (with IRQ 3 disabled):            0 / 30,000 (0.000%)
-  - Full OS reboots (unpatched, bugs=0x0):          0 /  6,026 hangs
-  - Full OS reboots (bugs=0x2, natural + forced):  79 /    136 hangs
-  - Full OS reboots (patched, warm + cold soak):    0 / 10,118 hangs
-    and 0 / 10,118 false UART_BUG_TXEN flags (7,107 warm + 3,011 cold).
-
-Disable port->irq around the scoped_guard(uart_port_lock_irqsave, port)
-block in serial8250_initialize(), matching serial8250_THRE_test() in
-sleepable open() context.
-
-Fixes: 039d4926379b ("serial: 8250: Toggle IER bits on only after irq has been set up")
+Fixes: 9567da0b408a ("device-dax: Introduce bus + driver model")
 Cc: stable@vger.kernel.org
-Signed-off-by: Anubhav Gupta <anubhav.gupta@rubrik.com>
+Signed-off-by: Junho Cha <junho.cha@xcena.com>
 ---
- drivers/tty/serial/8250/8250_port.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+Also tested on CXL Type 3 hardware with a v7.0-based distro kernel
+(open only). With a holder across disable, the new open succeeded
+with the stock module and failed with -ENXIO with this change.
+---
+ drivers/dax/device.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 36b2b0a2c0..7a5b5fd92a 100644
---- a/drivers/tty/serial/8250/8250_port.c
-+++ b/drivers/tty/serial/8250/8250_port.c
-@@ -2319,11 +2319,18 @@ static void serial8250_iir_txen_test(struct uart_port *port)
+diff --git a/drivers/dax/device.c b/drivers/dax/device.c
+index e52f4886fbaa..e5e3cd30362f 100644
+--- a/drivers/dax/device.c
++++ b/drivers/dax/device.c
+@@ -336,6 +336,9 @@ static int dax_open(struct inode *inode, struct file *filp)
+ 	struct inode *__dax_inode = dax_inode(dax_dev);
+ 	struct dev_dax *dev_dax = dax_get_private(dax_dev);
  
- static void serial8250_initialize(struct uart_port *port)
- {
--	guard(uart_port_lock_irqsave)(port);
--	serial_port_out(port, UART_LCR, UART_LCR_WLEN8);
-+	if (port->irq)
-+		disable_irq(port->irq);
++	if (!dev_dax)
++		return -ENXIO;
 +
-+	scoped_guard(uart_port_lock_irqsave, port) {
-+		serial_port_out(port, UART_LCR, UART_LCR_WLEN8);
-+
-+		serial8250_init_mctrl(port);
-+		serial8250_iir_txen_test(port);
-+	}
- 
--	serial8250_init_mctrl(port);
--	serial8250_iir_txen_test(port);
-+	if (port->irq)
-+		enable_irq(port->irq);
- }
- 
- int serial8250_do_startup(struct uart_port *port)
+ 	dev_dbg(&dev_dax->dev, "trace\n");
+ 	inode->i_mapping = __dax_inode->i_mapping;
+ 	inode->i_mapping->host = __dax_inode;
 
 ---
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261203-fix-uart-bug-txen-race-1b9fdf4822cb
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261209-junhomax-fix-dax-open-disabled-device-7708153fba78
 
 Best regards,
 --  
-Anubhav Gupta <anubhav.gupta@rubrik.com>
+Junho Cha <junho.cha@xcena.com>
 
 
