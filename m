@@ -1,85 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796856344;
-	b=2aBwNp24d2ID+VGyTqA7ctnugL4VAQhjrdaLdqsjeBtqBZmyCV8YXwjleDq0N3/ZNZB1
-	 aGe5tdiv7WyJ2AwtH3vNa6JqK3ZbnJ7+MyfPpNBJYRbpKUPlgrdxIMY6sC0mFPapi9ZLu
-	 G/x39oM0kN+zylY7PtU863wzrQpNgTBpSddaITHyhFIt5ycILe8n+Ub6M6+lw5DrKvWEX
-	 NozMAKxrcQwd0688uYnPVnxkH8gmfIJOz8rz/zYHqyY0yBhS3+IgMxbEIhh8X7iZyrMTW
-	 9/aV1JtmsWzi4wMwhqvIFa3ksVLAX7Qw3oLgYBJ5zf4IFNiWxq/S7JT41rzBnQiMozQ==
+	t=1796856415;
+	b=j46uJAWU1+Q4I58aXLDr9oL7/hw7fLGwoAix2CSeK7WJQpA+GH6+HxkeqQBrDcwW5VVP
+	 2QgYECr9+9NhyIwyKDt/ebAJGrzj4o+ELPc2S9D9D8f+MqTBwKmeIEYYYqmmuR1wH1dqy
+	 n1jG5rhXxPKayYpLoBRnx1KVt12MkiSwcGqoaKLg4FA4XOPquZOUYOCD3UmE3lLMQzYAg
+	 G7i/a/GJeN8B5zjmFVlke2hVdveEhYnTNicvidDaDSbZwCd+veaTIfPA+pOisv/H+1iu3
+	 mR4N45LVG657g9PT3Z0UjHBsop/1WkYO+BHQRrxw2F95UxD+xL9KymshhFVMgfMKnuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796856344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796856415;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=ounY2iWxU8c8rD6R25UMkMnyDq8uEFyZLU4k6oZpOUg=;
-	b=xP2b4zeuhLnyA6sqb0dVU1amNNpp6L3/ABREKjB1bnYzuPcnxxgh114ZxS2Mqr9A6wgS
-	 VfJDs3r8iUbPQHVO9cNr55oa/QOLHML4CMby7a+pq7xTS3u8CNhy0HxbdY8A7mc4QSsKf
-	 o6FzXzvju+lmV8Qi8JiWFeex7bdJpU2gD2+yrZbgm4lpv2TtGXyO+JgHSX6ZKPEHA2mFL
-	 1pVrtokrY94gc429bCD4LytqMugtx7Hhh70caxJYA1P7bCBZNOlnApEIiNaROKeyKwOU7
-	 MbKCrYtK1n1L0wD9yCucybKLoEsgVfL4qwGZ6r8H8+f+wiI+y7dwZMGWBLphk+m8GNw==
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=afofDBhttN5eXif24VGRF04Dtu6SLb4ZczUuOpcXEeI=;
+	b=GyLhV50sXnplROWkls+g41m5pm8PsDgvbxpSgFKDtYAykiOMhRzkPAvLriw3pLgO1GCk
+	 TxbXFE3yvoLmzjyjVPSuKf3+kxxQN+t9dF6Jcx/G6sVkRL65q6WzO7srMq7sDFpKWOtgL
+	 pdreHaePpF8Y2b6EmvM/DxwXjJ7rZsY2fopr9QFCFwgskYZQhGPYcBtQmNOPMwzTCeGKo
+	 W+1mXK8E6o10J+WGVUBCWSmHZRtfvfbizOksKLsQ3Ktm1uUop1qzQg8WbgOIE0B0CJftn
+	 9EnZdHMjK37SQKk6TuQ348vz9ndXx+f+W0XDop+KoMtNxQrmbdBY712n/Rt5tiOPrwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=l08XslbD;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=csgz5uDg;
+	arc=none smtp.remote-ip=209.85.210.228
+Received: from mail-pf1-f228.google.com (mail-pf1-f228.google.com [209.85.210.228])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B420606A31D
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 22:45:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B420606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D3B6606A334
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 22:46:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D3B6606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=l08XslbD
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55e31e33b00so13908121cf.1
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 14:45:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=csgz5uDg
+Received: by mail-pf1-f228.google.com with SMTP id d2e1a72fcca58-8e0efd1bd5aso867395b3a.3
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 14:46:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796856343; x=1797461143; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ounY2iWxU8c8rD6R25UMkMnyDq8uEFyZLU4k6oZpOUg=;
-        b=l08XslbDOPhicQI8Q7N6Pqu7hdHNKxs3hk2x5d7DrW04U8onqbiJpGIfawe3wG1/1u
-         /AVNz0cabHt/6Un6yqioKxxoRPr+8o/Ao325nSorhYapgU25ZKMRkcDtLthA1i9D2pwm
-         OeNEIHMcMkFmL1gbJj57IuGvviXETzOjhIrsbUMsr3JWR5oP8+SKurvXeT3RS8jOZ67J
-         7gNJ8Aqjh3y9EuRiKoQmVt4KGXRzjg7qGUPNEGeS9yKdoeFaemhyVLLlol8UuQCg/4rp
-         2eg/IzxbAUBKEjPmP8uAelhX0MlmkdSDF5jVs1ccMpfTvcK+kr9QnbfImhBl/V8iSf9Y
-         bDow==
+        d=andrii.net; s=gmail-2025; t=1796856414; x=1797461214; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=afofDBhttN5eXif24VGRF04Dtu6SLb4ZczUuOpcXEeI=;
+        b=csgz5uDgs2laOPQZhMOWpTsRqTQFQZORukQZ9JIDhQcsgNrA3Bh0IDxzWT6nZtCkbv
+         Y0GuFPeHXYD3x0lYWV60e9ftFsbYKT3VNDyNfpjLGPBesBguoXvt2Ncsd9lWt0GlOJoQ
+         MI3pX2Q9UG23ZeaAm2iS1qpm5zLiWX6RvVB+VJGK5+BJ7yQuiz4b/t/ZkvQvawjmJiSs
+         An/DgZtsZnWzxwoIqy7s3p9BzEOKoVaIKLc9oCXbw3r15fxWj2lATNAdVro7AwfGzJnk
+         GDn0jFnct1q2HyjCP1cb/V3Iwp1qEw26RchFDkMnmD7qJGvjmqO11zBYKitmnkkcFAU2
+         FTKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796856343; x=1797461143;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ounY2iWxU8c8rD6R25UMkMnyDq8uEFyZLU4k6oZpOUg=;
-        b=YcIxxjsn0g8Af412XLGmZoSdeobwXXzmADFQi886b3ODRZ/yTIuBY9BZbmpd3Tqu0A
-         q5GtPycSf6tHjlPVa+cRhfVcydMeGKPNghXmL8HqmyFRcKNUYjGbBAnNSTrsOemxLA5I
-         RtOc1KPEEML8X0zYcFyFPdQpNp7Ci9lKJN49+dV8lrAKI9PLFrbDL7rTPvlvOt4yjn3r
-         wnMgO7L5Vx17zgmINRXLDtrWvSy7DNBb9TlUGN0Mn9rPWWEr+0luOnCpwPTB5Z4J99Xe
-         ANfPGPH8mzGqFnCRaG8ucSEFQS8MaOBqafcBOC5uAeM0ZnHoGTQ2F+18HnG2DDR5UbCE
-         0Ipg==
-X-Forwarded-Encrypted: i=1; AL+hErGe8Fp84ugijfLcB4bynu2YMmHohHiNTrmPFYqKZzuwiLprE7x18tTlklwL5Mc/FF8FzSQ7iYo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ts4zMiPs/YGjJfDFK7PZWgHkLDKXLEYLCspijhflpcTIFBjHP
-	nzSKsBDhEVL0eSbEPKuMQ9X7Ds2r151c2CYcKIXVpM3oPhIi46Bo4VhOKB0Rz4P5zfQ=
-X-Gm-Gg: AZFdTZeKJGc20Y7XL+VPZKd7vcYUqbI2S9vwF1Pt9d54ckOKK1wxTXOmuFwiuxQlkdg
-	dHQrcRVDaXDzH+HP8AxyuxGdzuSO0g2rifgKpVt3kciHb2KPeW5epLcaJFyFkwk/bebSXwDpbpI
-	5aITCl9xUJAVJAs5G1pndUtVDJjHAncEpWItkwyfuae6PvViKxr7CVWJahZS0HInCUtBw6wArAa
-	6o0uv92BBK+zms/NA5dMQSjBkepdKq5PUeDY7bLB7Qpi0pMH3k7LiH5mSF2TRFR/SRq/9zWQBzF
-	TqEDfhIm1GuzuB964kNM5mj0vkTDvhXBtq+5js4aEN1ZxmAzaQ9/IaiD6PhmNsOL+N5vcHqoTsu
-	iaoa+0rY/TTLvUW3g2dY3E35jF6FZQOmR0TVzPGILkd2EVQ2cc+bzBN4hFgb1ezUBZA6EXTpbbM
-	sJv56+3MA/uck64cNzr1wapETMJSai6PHSlKO9bUsJe1AWRsLYMOYSECaFF/ChmCQTK9Puw/rrw
-	as0RZc2Vp6zhVDhiD8bspNgu4c6bJrFIwV1lE6PbGi5sOyPSGSX86rQInjDhdUduUlvXZh1rXRF
-	ef8EYwbobKn9VV96zgjq5S6YOynv+G/4kbBIFkc3Q55/TowENyKvv19NC6VYXE5yRtPoLIG9wqE
-	2GvXogrI=
-X-Received: by 2002:a05:622a:2296:b0:536:5004:6347 with SMTP id d75a77b69052e-55e7da43065mr62012671cf.25.1796856343196;
-        Wed, 09 Dec 2026 14:45:43 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c318bc62sm28111496d6.40.2026.12.09.14.45.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:45:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796856414; x=1797461214;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=afofDBhttN5eXif24VGRF04Dtu6SLb4ZczUuOpcXEeI=;
+        b=1uFeKPOLMc87es1ya4KyIt5uGA1Q4UBmgzOllSPcvstBcwGpGEqWAoHXqjonwFspuY
+         nCwc7r5czc3LkNGhKkVI7bRaCcUWgNYtYKclSacMZkeerlg6fQmPz9TcMlSpReyuOJo+
+         prWwvM4apXavW1DJ49tVi4V64z/3TQwXqJx72BQc3qi8hluyYV1QVuQiXw33S8UJF+R6
+         c41acIeKACVsIP/dcmTmrR5u09coRyHMPvcgPNamVvq3iyp2tLXZsNwjVNv05wK8uZ8I
+         6Si/PUIAMSPI3QS4H1Vpjq6tChxezTROHIFsGFagsCuVBbncMJB26aY4jr5ank7CHwHN
+         OHZQ==
+X-Forwarded-Encrypted: i=1; AL+hErFWc9QkvgqntyBJwN6FSrs1VTRscxxD1MsMm3/5Z9ZADEVIQvOywQsOmYJEUMZl3TCFC6qNoiY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6+ZJHH1+N+jVqrLgRO6zvCpWf5zCmYBndBLlyeSsUf3l48Gmv
+	yZVkvRUN+a9w3ROafAzab9Znn58d6YeGvthr4qDHypzdRr0d6mJTBcMYS9he41yT6zkJsPs9kX1
+	+KjpOnWxlIUOzI8rPvlUoTfyx2dmXI+gO4EnqFnaarqSND5LmZBuN
+X-Gm-Gg: AZFdTZdZshIU2j4ScjZKz959afMpoG7Tm2ueNeqN/crfSWIboPvyAoUbzQ+tPKpyijM
+	OKduqm1BK3IUUBfOh4yVGNOpJrVfgVP7Em0l+MkQF6WNGqhyDNnhSYFtYFpTsI2VE/1NHBjFagN
+	pTohRakUg2K2UP+Dn/fv3IrxwjRiSmF/Iz7AVf/WJPv1axYUg9tGaVh7LGA1Tl5YlGUXndGaFnw
+	ZWWY2+prottJ0LWmomgb6mEtM7H5WS5wwdVxajt4yuCrEKARcaF08VDuQ10Nrgr3wh+7G316kx0
+	g8I0D3vo63qAPVQJUa2PtSr0lDqfo8QVMEAhx74L1oAfgKauW2LhrmTQkfIrK629QRP/V6OpMb7
+	zS251S3NgQ1AUphl1dc4JqKwNJyo=
+X-Received: by 2002:a17:90b:1c06:b0:3b8:6d65:d43b with SMTP id 98e67ed59e1d1-3b86f70c2efmr4104201a91.50.1796856414285;
+        Wed, 09 Dec 2026 14:46:54 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8a0503291sm198419a91.8.2026.12.09.14.46.53
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 14:46:54 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Mat Martineau <martineau@kernel.org>,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 0/2] KEYS: Refuse two keyring cycles that are never freed
+Date: Wed,  9 Dec 2026 14:46:51 -0800
+Message-ID: <7ddda417-d788-418b-bdce-b36940c772c8@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,63 +99,37 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/4] mm/compaction: call set_page_refcounted() after
- preparing the new page
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>, 
- Jan Kara <jack@suse.cz>, Kiryl Shutsemau <kas@kernel.org>, 
- John Hubbard <jhubbard@nvidia.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org, 
- linux-cxl@vger.kernel.org, Chris Mason <mason@kernel.org>, 
- stable@vger.kernel.org
-In-Reply-To: <20261209-set_page_refcounted-v1-2-9608eebc4f7d@kernel.org>
-References: <20261209-set_page_refcounted-v1-0-9608eebc4f7d@kernel.org>
- <20261209-set_page_refcounted-v1-2-9608eebc4f7d@kernel.org>
-Date: Wed, 09 Dec 2026 17:45:41 -0500
-Message-Id: <179685634185.3270528.1208161136593763430.b4-reply@b4>
-X-Mailer: b4 0.17-dev
 
-On 2026-12-09 21:20 +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> Speculative references, such as GUP-fast through a stale PTE, must not
-> succeed on a page that is not fully prepared yet. For this reason,
-> we changed the buddy to set the refcount to 1 (unfreeze) after
-> prep_compound_page().
-> 
-> compaction_alloc_noprof() still sets the refcount before
-> prep_compound_page(). Consequently, GUP-fast can pin a large folio while
-> compaction is still preparing it, which can corrupt the _pincount and
-> leak folio references.
-> 
-> Let's fix it by similarly unfreezing the folio through
-> set_page_refcounted() after prep_compound_page().
-> 
-> This has low urgency, as the race window is tiny. Still CC stable, as it
-> is rather unpleasant if hit.
-> 
-> Fixes: 733aea0b3a7b ("mm/compaction: add support for >0 order folio memory compaction.")
-> Cc: stable@vger.kernel.org # v6.14+
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Two ways to build a cycle of keyrings that the cycle check lets
+through. The collector frees neither, so the keyrings stay
+allocated, and charged to their owner's quota, after the owner's
+last process has exited. Both take add_key(2) and keyctl(2) and no
+privilege. What is lost is the caller's own, up to its key quota, so
+I send this as an ordinary fix.
 
-Reproduced with a bunch of concurrent allocation, free, and compaction
-with probe that explicitly does a bunch of speculative references.
+1/2: a link that closes a cycle through an invalidated keyring.
+     Since v3.13.
+2/2: a cycle made of one link and one restriction. Since v4.12.
 
-LGTM
+Both were reproduced on mainline d14d00a5fea1 and are tested there
+together (KASAN, panic_on_warn=1, and again with lockdep). The
+reproducers gave the same on 36727e33dc6a, without and with the
+series. They are not posted; maintainers can have them on request.
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+This series was produced with an AI coding assistant and reviewed by
+the submitter.
 
+Andrii Tereshchenko (2):
+  KEYS: Check for link cycles through invalidated keyrings too
+  KEYS: Check for keyring cycles through restrictions
+
+ security/keys/internal.h |  2 +
+ security/keys/keyring.c  | 95 ++++++++++++++++++++++++++++++++--------
+ 2 files changed, 79 insertions(+), 18 deletions(-)
+
+
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
 -- 
-~Gregory
+2.53.0
 
