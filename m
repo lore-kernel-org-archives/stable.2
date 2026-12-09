@@ -1,52 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.148.134.188
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854109;
-	b=5DU+3UPBXIU6ZEo0g9ZZNibpBPa+5C2/zAUxbs0awwur+9xsquQzBPSd9gNJigKrsxds
-	 r4zQqP/Vk4ukL/pqy9ZmdODITI3k2bjhhaOSMFXxdduMHrlZ/O/OmKCpmKFeUXsuM95IO
-	 jjtU9T3ujKxrAHLvMwNIhhwU/clSoWyYQ9Sk82YT0CwP5kV1Qh4bFg0Ganr51jqwj24Xo
-	 MV3lcd6Z82YucbdFGu/1KMNYwF2YH7/ZJhgZpzxwiFpplOYi+jWobmTUh2NRDr2P3Nhr/
-	 GgEse5qboyNJnAFXLD/T1GhFyfgwgX9w1wz4pQ4QyUyqmHuR03mi6ExJ5yEBbsqxpXA==
+	t=1796854230;
+	b=SfxbypPCamZdavxC0Cx20u8A7AW5JHwmV0YfZT9Ieea6CsX+eXZSAa3zY3vWXHUUYwiD
+	 qv58uYsYYa8BCyTM39QzMGSIq5hUScJWBYmjCt0oA7OZhGHYRmuZrvdXNo5zdtyQpWXDn
+	 f3ZeJ9IMgDbNZGQh0e2iTFXuT3eEclySh5lBPiJe+68KtY3IKYONvv4d3JHo5KMqSXMu2
+	 2L/VQCPX2JDqf3KQ16Qpl4FJ/RX28kjpRTDoD0qjBZy1GihYALOHcfY101p5HT9Tewxjy
+	 VNTFDdBo/8b3jSCT8OOEfM0FLkTdV8/ur0TNbBrw3PheDzgG7QGmHOyFlhm4H/FKi1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854109;
-	h=DMARC-Filter:Content-Type:DKIM-Signature:MIME-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:X-MS-Reactions:
-	 Message-Id:References:To;
-	bh=JvcnOMc442CSEG+JkWtUOLUlLCja6mJwMoRGukPJuUs=;
-	b=d9uyIX2ZdXY1IIINrpJBxDqQ3EkCnT6nHn6QEqokjnIEtBnu9EWdU5LOd1EUX5AvQc6K
-	 csWQlD2t/NLByV8TTWZI/VJ202VSbidgp0UOAdBqBYOvp885W+ZL9kTefYjKkyzaQGW9e
-	 B54NJj7BIcefVdoTr5X19GSqsa5cdppHonO14qKhfgaHgfSMYzrna33jZOiV+9F9OavB2
-	 HGE0Q/EjzNC1D1sWR05XSbbdal6RTM7llsnA0LBRuJUx/udcTEwq40c/LIrjxi89sf8xy
-	 hzLmkMmzQKBcsOdRp3rEfpENxyOmuHb7eiWcTckmmoxSqW/raD/MU2oC3+SDkkPNUEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854230;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=i+4m2crTeTbv7ZsvAYI2a9O0I5gphuCSFHoSQF6iJsg=;
+	b=rx2xcmqN4LimbPiudetfOgJ6cPH20coQYk5fhXnFHZ36N7a1KC+t+ErnYTGCMIeN15vI
+	 C88x9Y4QbbCwpqDGmJhbootkcCgJwXgsMhRj8bcYTJt7NOc3CGcpUQEYoE8Ol7XOJPi19
+	 uzBylLy7UBlpxkZ5Ldo5NMUts0ElnoWFo58XS00R6jXHADR759Bxlbj7kTSB7cNynIGDg
+	 RakjmhuM7Gt5YUPeLRRxLR5vRve4multqzltQO3nXX3ZvDocULbiemTqinVOIfO/Q5A1p
+	 TSsQ7EStiCWec9IvidX6VW7xMr4JJ/I3QPgDBwSCpMOVQpzDmgVjtfTIa0E4JchRtkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=beerstra.org;
-	spf=fail smtp.mailfrom=beerstra.org;
-	dkim=pass header.d=beerstra.org header.i=@beerstra.org header.a=rsa-sha256 header.s=mail header.b=ycH+YUVj;
-	arc=none smtp.remote-ip=217.148.134.188
-Received: from mail.beerstra.org (mail.beerstra.org [217.148.134.188])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OldFqffj;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D30E4606A687;
-	Wed,  9 Dec 2026 22:08:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D30E4606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=beerstra.org
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=beerstra.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13530606A31A;
+	Wed,  9 Dec 2026 22:10:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13530606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=beerstra.org header.i=@beerstra.org header.a=rsa-sha256 header.s=mail header.b=ycH+YUVj
-Content-Type: text/plain;
-	charset=us-ascii
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=beerstra.org;
-	s=mail; t=1796854100;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=JvcnOMc442CSEG+JkWtUOLUlLCja6mJwMoRGukPJuUs=;
-	b=ycH+YUVjdzO+xeoSUZIeHuDrK3Dhh0ICKkMdQDBofHGQl/t7g6dpupi2mFkztEFZ83J8S7
-	V+gOIdy+aEW5g219oKePmOFIP7qI6ThJJJqH7uBgkNYCVvu1Iat5dKulGC5utVf9woRpnz
-	KlYzHL4VYuf4+mKiJJpT1MRGT4bH5AatZEoKxgQZFLOzecAS1knI7uBPdpj/d9+L/8ySVb
-	4U/641QfASR4T8NY6CaY9P4Ec4Qh6nO4kn2xYX1J8dayB92R1ngdZ3YhefegVf0TjVQhRu
-	yMjXIMaDlJIvtnV3jBHoXhVMkn7Jm5SNsUNzKjUDScP4z8QP/m+8Tp8mLcOZ/g==
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OldFqffj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796854230; x=1828390230;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=i+4m2crTeTbv7ZsvAYI2a9O0I5gphuCSFHoSQF6iJsg=;
+  b=OldFqffjsQK7Cx8kr0aT0J6U1VJYnb5pT4SQn7auaOVUx+gXEU0nGp7I
+   KtdEHm6OmZYDVfdYZVgitmpupzaCLqLf650OkGdBRbfm1EbJYv7+k8Wa1
+   z4i+SxWCagTa3R/Rv2+P7XW1Un4q+af2m8R0u+ZDjiJkknCgI1F+Cavhj
+   pfUZzY2js6LVyfDQf0A8AscrJiJrN1Mc3Zoe72ERbE0QYPsTHhmQUWIrM
+   gavae8PfhxPottSqgriaQZ1jW5NyOi0Q+0O1Tr1asAq2OJBSmeHlADchs
+   r12Ma6i/8unszgyx7f7vIOy+yZCeTKY/3GTJjLU9roIHcyiCIBcRTZluW
+   Q==;
+X-CSE-ConnectionGUID: KI/YBcagTaiFPdBBXatJQg==
+X-CSE-MsgGUID: oSZ7W7+vRACQLb8ia6/8Xw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5691376"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5691376"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 14:10:30 -0800
+X-CSE-ConnectionGUID: SMi5ErWiSUm870a9pRUVQw==
+X-CSE-MsgGUID: 4LOq2b0IRNiBfc78AyT/TA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15584243"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.65])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 14:10:27 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: linux-pci@vger.kernel.org,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	linux-kernel@vger.kernel.org
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/6] PCI: Rename pci_dev_resource min_align to add_align
+Date: Thu, 10 Dec 2026 00:10:04 +0200
+Message-ID: <20261209221011.2413-2-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261209221011.2413-1-ilpo.jarvinen@linux.intel.com>
+References: <20261209221011.2413-1-ilpo.jarvinen@linux.intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,142 +82,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [REGRESSION] Suspected amdgpu graphics regression on Ryzen 9
- 7950X since 6.18.58
-From: Jeroen Beerstra <jeroen@beerstra.org>
-In-Reply-To: <2026-12-08-1-daily-reply-0024@kernel.org>
-Date: Wed, 9 Dec 2026 23:08:09 +0100
-Cc: Thorsten Leemhuis <regressions@leemhuis.info>,
- amd-gfx@lists.freedesktop.org,
- stable@vger.kernel.org,
- regressions@lists.linux.dev,
- linux-xfs@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-X-MS-Reactions: disallow
-Message-Id: <40B5B6E2-BB1C-421E-BC33-E5D9BC4922D5@beerstra.org>
-References: <47B92250-6DD8-43ED-9822-DC5F514189A7@beerstra.org>
- <2026-12-08-1-daily-reply-0024@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Op 8 dec 2026, om 18:01 heeft Sasha Levin <sashal@kernel.org> het =
-volgende geschreven:
->=20
->>> hmmm, a xfs commits is a bit odd, but definitely possible. Just to =
-be
->>> sure: could you first verify if latest 6.18.y is still affected and =
-if
->>> reverting that commits there fixes the problem
->=20
-> A note on the bisect result:
-> 4b963fddf470 ("xfs: factor out xfs_attr3_leaf_init")
-> only adds a function and its prototype, and nothing calls it at that
-> point, so a kernel built at that step behaves like its parent. The
-> first caller is the next commit,
-> 7ea3850b9ce0 ("xfs: close crash window in attr dabtree inactivation").
->=20
-> So the bisect most likely went wrong at a step where the lockup didn't
-> show up reliably. Could you test the parent of
-> 4b963fddf470 ("xfs: factor out xfs_attr3_leaf_init")
-> and
-> 7ea3850b9ce0 ("xfs: close crash window in attr dabtree inactivation")
-> several times each? If the lockup follows the second one, please add
-> linux-xfs to Cc.
->=20
-> --=20
-> Thanks,
-> Sasha
+The min_align member of struct pci_dev_resource is only used by the
+optional resource lists to track the alignment of the resource with
+the optional additional size. The name does not convey that and leaves
+room for confusion when the base alignment needs to be tracked too.
 
-Ofcourse: 6.18.67 (latest) seems stable, it boots, its reboots and it =
-runs the Windows 11 VM and can halt it and start it again.
-I could say: problem solved but that sounds a bit as the easy way out :)
+Rename min_align to add_align.
 
-Pretty sure 4b963fddf470 was the last one I booted and marked as bad, =
-7ea3850b9ce0 does has the problem (system locks up completely at the =
-moment gdm should exit). This time I attached a netconsole to capture =
-kernel messages, which probably confirms it is xfs related:
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Cc: stable@vger.kernel.org
+---
+ drivers/pci/pci.h       |  2 +-
+ drivers/pci/setup-bus.c | 18 +++++++++---------
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-[  523.972409] XFS: Assertion failed: new_size <=3D XFS_ISIZE(ip), file: =
-fs/xfs/xfs_inode.c, line: 1051
-[  523.972499] kernel BUG at fs/xfs/xfs_message.c:102!
-[  523.972511] Oops: invalid opcode: 0000 [#1] SMP NOPTI
-[  523.972518] CPU: 26 UID: 0 PID: 176 Comm: kworker/26:0 Kdump: loaded =
-Tainted: P           O        =
-6.18.57-2.bisect.g7ea3850b9ce0.el9_9.beerstra.x86_64 #1 =
-PREEMPT(voluntary)=20
-[  523.972526] Tainted: [P]=3DPROPRIETARY_MODULE, [O]=3DOOT_MODULE
-[  523.972530] Hardware name: ASUS System Product Name/ProArt =
-X870E-CREATOR WIFI, BIOS 2503 09/18/2026
-[  523.972534] Workqueue: xfs-inodegc/dm-2 xfs_inodegc_worker [xfs]
-[  523.972699] RIP: 0010:assfail+0x34/0x40 [xfs]
-[  523.972783] Code: c9 48 c7 c2 60 a3 82 c2 48 89 f1 48 89 fe 48 c7 c7 =
-5d 9d 81 c2 e8 7c fd ff ff 80 3d 4d c8 dc fe 00 75 07 0f 0b e9 57 c4 43 =
-ca <0f> 0b 66 2e 0f 1f 84 00 00 00 00 00 90 90 90 90 90 90 90 90 90 90
-[  523.972788] RSP: 0018:ffffcbae807f3d50 EFLAGS: 00010202
-[  523.972794] RAX: 0000000000000000 RBX: 0000000000000001 RCX: =
-000000007fffffff
-[  523.972801] RDX: 0000000000000000 RSI: 0000000000000000 RDI: =
-ffffffffc2819d5d
-[  523.972802] RBP: ffff8a4d62e22400 R08: 0000000000000000 R09: =
-000000000000000a
-[  523.972804] R10: 000000000000000a R11: f000000000000000 R12: =
-0000000000000000
-[  523.972812] R13: 0000000000001000 R14: ffffcbae807f3db0 R15: =
-0000000004208060
-[  523.972815] FS:  0000000000000000(0000) GS:ffff8a6a6e0b6000(0000) =
-knlGS:0000000000000000
-[  523.972819] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[  523.972822] CR2: 00007f89940899f0 CR3: 000000023d5b0000 CR4: =
-0000000000750ef0
-[  523.972826] PKRU: 55555554
-[  523.972828] Call Trace:
-[  523.972836]  <TASK>
-[  523.972841]  xfs_itruncate_extents_flags+0x28b/0x410 [xfs]
-[  523.972919]  xfs_attr_inactive+0x1e2/0x2b0 [xfs]
-[  523.972996]  xfs_inactive+0x3a3/0x410 [xfs]
-[  523.973076]  xfs_inodegc_worker+0xb9/0x190 [xfs]
-[  523.973165]  process_one_work+0x19d/0x3d0
-[  523.973175]  worker_thread+0x196/0x300
-[  523.973180]  ? __pfx_worker_thread+0x10/0x10
-[  523.973185]  kthread+0x10a/0x200
-[  523.973190]  ? __pfx_kthread+0x10/0x10
-[  523.973194]  ? __pfx_kthread+0x10/0x10
-[  523.973199]  ret_from_fork+0x139/0x1a0
-[  523.973207]  ? __pfx_kthread+0x10/0x10
-[  523.973211]  ret_from_fork_asm+0x1a/0x30
-[  523.973221]  </TASK>
-[  523.973224] Modules linked in: netconsole nft_queue uinput =
-nfnetlink_queue rfcomm snd_seq_dummy snd_hrtimer xt_nat vhost_net vhost =
-vhost_iotlb tap xt_addrtype xt_mark ip6t_REJECT xt_comment xt_CHECKSUM =
-veth xt_MASQUERADE xt_conntrack ipt_REJECT rpcrdma rdma_cm iw_cm ib_cm =
-ib_core xt_NFQUEUE nft_compat overlay tun bridge stp llc nf_nat_tftp =
-nf_conntrack_tftp nft_masq nf_conntrack_netbios_ns =
-nf_conntrack_broadcast nft_fib_inet nft_fib_ipv4 nft_fib_ipv6 nft_fib =
-nft_reject_inet nf_reject_ipv4 nf_reject_ipv6 nft_reject nft_ct =
-nft_chain_nat nf_nat nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 =
-nf_tables nfnetlink qrtr bnep binfmt_misc vfat fat snd_hda_codec_alc882 =
-snd_hda_codec_realtek_lib essiv snd_hda_codec_generic =
-snd_hda_codec_atihdmi dm_crypt snd_hda_codec_hdmi snd_hda_intel amd_atl =
-intel_rapl_msr snd_hda_codec intel_rapl_common snd_hda_core btusb =
-edac_mce_amd snd_intel_dspcfg snd_intel_sdw_acpi btrtl nouveau snd_hwdep =
-btintel snd_seq btbcm snd_seq_device btmtk kvm_amd eeepc_wmi i2c_piix4 =
-asus_wmi snd_pcm bluetooth kvm
-[  523.973326]  snd_timer sparse_keymap mxm_wmi asus_ec_sensors snd =
-i2c_smbus cp210x pcspkr wmi_bmof rfkill k10temp drm_gpuvm rapl soundcore =
-joydev i2c_designware_platform gpio_amdpt i2c_designware_core =
-gpio_generic nfsd auth_rpcgss nfs_acl lockd grace sunrpc xfs amdgpu =
-drm_buddy crc16 amdxcp i2c_algo_bit drm_client_lib drm_ttm_helper ttm =
-drm_exec drm_panel_backlight_quirks gpu_sched drm_suballoc_helper sr_mod =
-sd_mod drm_display_helper cdrom sg drm_kms_helper hid_logitech_hidpp =
-hid_logitech_dj ahci drm atlantic libahci nvme video ghash_clmulni_intel =
-ccp libata cec sp5100_tco igc nvme_core macsec wmi zfs(PO) dm_vdo =
-dm_bufio lz4_compress dm_mod spl(O) vfio_pci vfio_pci_core irqbypass =
-vfio_iommu_type1 vfio iommufd ip_tables wireguard libcurve25519 =
-ip6_udp_tunnel udp_tunnel ip6_tables nct6775 nct6775_core hwmon_vid =
-i2c_dev fuse binder_linux(O)
-
-Kind regards,
-
-Jeroen Beerstra
-
-
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index 77efa4c5c960..8b0640540376 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -536,7 +536,7 @@ void pci_configure_ari(struct pci_dev *dev);
+ 
+ int pci_dev_res_add_to_list(struct list_head *head, struct pci_dev *dev,
+ 			    struct resource *res, resource_size_t add_size,
+-			    resource_size_t min_align);
++			    resource_size_t add_align);
+ void __pci_bus_size_bridges(struct pci_bus *bus,
+ 			struct list_head *realloc_head);
+ void __pci_bus_assign_resources(const struct pci_bus *bus,
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index ed16ef7c26fa..3f1b9fa8c0a3 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -45,7 +45,7 @@ struct pci_dev_resource {
+ 	resource_size_t start;
+ 	resource_size_t end;
+ 	resource_size_t add_size;
+-	resource_size_t min_align;
++	resource_size_t add_align;
+ 	unsigned long flags;
+ };
+ 
+@@ -65,11 +65,11 @@ static void pci_dev_res_free_list(struct list_head *head)
+  * @dev:	Device to which the resource belongs
+  * @res:	Resource to be tracked
+  * @add_size:	Additional size to be optionally added to the resource
+- * @min_align:	Minimum memory window alignment
++ * @add_align:	Alignment of the resource with the additional size
+  */
+ int pci_dev_res_add_to_list(struct list_head *head, struct pci_dev *dev,
+ 			    struct resource *res, resource_size_t add_size,
+-			    resource_size_t min_align)
++			    resource_size_t add_align)
+ {
+ 	struct pci_dev_resource *tmp;
+ 
+@@ -83,7 +83,7 @@ int pci_dev_res_add_to_list(struct list_head *head, struct pci_dev *dev,
+ 	tmp->end = res->end;
+ 	tmp->flags = res->flags;
+ 	tmp->add_size = add_size;
+-	tmp->min_align = min_align;
++	tmp->add_align = add_align;
+ 
+ 	list_add(&tmp->list, head);
+ 
+@@ -448,7 +448,7 @@ static void reassign_resources_sorted(struct list_head *realloc_head,
+ 
+ 		res_name = pci_resource_name(dev, idx);
+ 		add_size = add_res->add_size;
+-		align = add_res->min_align;
++		align = add_res->add_align;
+ 		if (!resource_assigned(res)) {
+ 			resource_set_range(res, align,
+ 					   resource_size(res) + add_size);
+@@ -645,7 +645,7 @@ static void __assign_resources_sorted(struct list_head *head,
+ 		if (!(res->flags & IORESOURCE_STARTALIGN))
+ 			continue;
+ 
+-		if (addsize_res->min_align <= res->start)
++		if (addsize_res->add_align <= res->start)
+ 			continue;
+ 		/*
+ 		 * The "head" list is sorted by alignment so resources with
+@@ -654,13 +654,13 @@ static void __assign_resources_sorted(struct list_head *head,
+ 		 * need to reorder the list by alignment to make it
+ 		 * consistent.
+ 		 */
+-		resource_set_range(res, addsize_res->min_align,
++		resource_set_range(res, addsize_res->add_align,
+ 				   resource_size(res));
+ 
+ 		list_for_each_entry(dev_res2, head, list) {
+ 			align = pci_resource_alignment(dev_res2->dev,
+ 						       dev_res2->res);
+-			if (addsize_res->min_align > align) {
++			if (addsize_res->add_align > align) {
+ 				list_move_tail(&dev_res->list, &dev_res2->list);
+ 				break;
+ 			}
+@@ -1238,7 +1238,7 @@ static bool pbus_size_mem_optional(struct pci_dev *dev, int resno,
+ 		dev_res = res_to_dev_res(realloc_head, res);
+ 		if (dev_res) {
+ 			*children_add_size += dev_res->add_size;
+-			*add_align = max(*add_align, dev_res->min_align);
++			*add_align = max(*add_align, dev_res->add_align);
+ 		}
+ 	}
+ 
+-- 
+2.47.3
 
