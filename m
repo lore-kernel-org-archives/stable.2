@@ -1,112 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796779138;
-	b=Yd6Jw9d5D3yo6ilwOOqZxZ6QH1oy6+okFqJk/WRKzbQ9Z895QUFMziDdKBrMtvV198rg
-	 C3mt0UANOwRANlQNiS3q1yC2yAg8AVwzgBKlLoZ/RGAKOod/Ax0v47qQ7six8V/+kHMfV
-	 UeZ7iZPkB9JUqsLFKAUCyJJnon/sykZmp/Tn8h3sW/8nnsx/G2sytJUDlN0kfs5RVPHSm
-	 i/Ll7zOjrD67iTSFYeE9JUy48KEsXU+gn+sUT61FVIWeT8N2PHUW9mLUaIzbIql17J1o9
-	 +rlLU/gbsJ3NDNggZ7PH8g+2p5EpYpJ/DidSKXFxBtj31QpvGX6Ud5dct+CpGVC+zSQ==
+	t=1796780417;
+	b=3DW1DhxhXCgnQMOhIlmZjHTUcPVhMY5mGkpCaeddn12UDb2g8hpp/doTH6vDaG8E9y2L
+	 rZwE+lqHYm84w39E/BBe3z/XKxXlbwoyxXJySrc66MffBopkHEK/3pD7XOUgJmNh2emS7
+	 seHH7on5OOaA/xCNMx0mlthgJptPsjU+dfxJ24x1Vytq2w1+1GxH4GKun9aSKpoTKAi+I
+	 +osyqARfSo5dra/SkZfi7VVX77YRmwXbxl0p3gaVMtuHQgPkrD54DgwV0VZ+U7VwFFMvM
+	 p0Btvy/YBddxwz6MxDT+UtXvA9Gr+IIFKEatppxuGhqmNTQhZJMZ2hG3aFNw3gRHFhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796779138;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=eySsKj8pdCdavLftxXHqm1s5beT+hSdOcz2SdE1Fw+M=;
-	b=LbJ8XOdClinRi0Yc7vYml3EVAtqIAXuNIfBWbP+OxsXiT/+tT4sx/BriqzFncI9HCVS1
-	 WhEtCVjf/zvme0tri40LG/C0gO6EgzZ/Kyq0Iuz7USH1LlX/qNgf69QnumUy6BpNer/dH
-	 DLEBtb9/2LGIoEHD2r9jw29hyT8/RmI/NZBNtL2mg3RZCVtkn6CHWSjo1rHZQ/V8tIJLf
-	 vkN0mbqAwIiy5ZD6xuLmfg3FApdkoeaXRb2LjGoo+/Dnn/Ibjs14jH7Iugu3vxEOvfjvT
-	 uYYPVKspbH1iCwFgcgWlANrt+mPhFYmox3aXSD78Q785rvUbdwZ763ftXyDspYUZy7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796780417;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=jGF9HLdFIel5cGYYDabtdDPfgcQxjAxggmmX51I3TRE=;
+	b=rUTxxSbPqwtx4aK53ntBgXq5AU+ctUffZRCBrktOJ9496a/yjKhJvJ7+esRs5s96EXTZ
+	 zVerOXBqs7pCDn6TkFAf/iN8Mjo+SKX0t32yADt1rBUmDcGjW4fthNVXAqGp1rQu9Ej67
+	 G5+nvVVnVC6/aMNXFgyq2pSVLVycUiwzyNWEr4QROoPkng0DX8s4q64dYk6gyj/JyTdO2
+	 y/26c3fzZmsSqarzYe9ySbF6aZNzQoHfpTXUeVyhkiQisRsfZxsJk8+SMQaVKSFGfJahV
+	 pfWnaYmFUA2KujOoZibEKLW7i5kM3PdKsgU/hxi7+HUSNkaIyRMuM722xWoGDVFgvBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=NJcfTJxS;
-	arc=none smtp.remote-ip=185.125.188.123
-Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R7+Kjecr;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C08606A32D
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 01:18:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05C08606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F795606A31D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 01:40:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F795606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=NJcfTJxS
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id D88C23F16D
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 01:18:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1796779128;
-	bh=eySsKj8pdCdavLftxXHqm1s5beT+hSdOcz2SdE1Fw+M=;
-	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
-	b=NJcfTJxSpSe4QQSrjaB0h8fZdNS6QH3W5b88fWDcuta6H1nJPHAZtWE5gBe1usuCy
-	 5dJAf4vAgDyhfupussJnhAhH2A394w2Yl6G5EqfVkuPM73P4JXcIJ0vNfmRI6PWTvj
-	 T3dNJgb0KORpccFLTGjiTwvnlnIdo9Ihhjec9g39IP88++uAGhUcKvcTl4ZFmVk2lG
-	 GTpjBwH7vIsIAGZadx1F0sDMdmfPqHne8M7wW8l5Dp2CEtTNEqswuU1qASdtsCnB88
-	 bW0Uvmvcnc8vkvvtbFsWgVkbB4Uvvx44fma/Sg/pOGB48q9ENzNIcedTPtGzRFuFdY
-	 y1SFQYe+YdjC28SaVZgdklyJYBQQucszBzhipIg/8hLVF0FH75rmWeGver5CVyBYSA
-	 PPu+RWrhbi52QRzBhK4k/Y3XepVa5UYiiflViL01M3hZS09dpgf2r1NwoXQ+rIGhnf
-	 4oSStJV2V5KS78dgzJsHd6Sqp/kxwY/LNPihBzg4TjiJTky2EEvDdQjrEekdgdtmtN
-	 +vtcu663T8fd8EARQ3P27INdGeOO02TwHxGO3PTR3g/VjPe3f5Sb5nKtaepWLPqadc
-	 IEaZTbexXNzr4e0zZPg0FRmmM6zP9BOZLOKpkpq5rslBmxlkmpp+0ljiuODgbkFOVC
-	 ERC/KdFWl9pJqsqL3LAVZ7/M=
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8ad6daa61b0so66423b3a.3
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 17:18:48 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796779127; x=1797383927;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eySsKj8pdCdavLftxXHqm1s5beT+hSdOcz2SdE1Fw+M=;
-        b=OUm8UcYaeSHd0MnTjGhHxwL6ROjZiU9uxyU13uvyTDttLJB/9kU5YeaKDqKJB8p7CW
-         NtwCpufrCAg3UGdPIM//t6V/kyKXLhB5ZI726xfkt8Op3drvm3tWvpATJr0y7CafUoyO
-         kxJmIkm0xkMm7laFdWhZ6Oz09gAKKnW2VFad2srsB81+naz0nIoV5YAYxNJfEFnnmKcN
-         EEBzdm7VJX5G4ZYc7gr9cpfI3bS3+Ilk+Y58jLVy8CdVWQaXYUJBxIsbNv5Znvyb7Ohz
-         vTMA3tn28Gg7uboBo0/dMHjtaOArG6z8XHMkklod2RGStj8BqHEy1/owXVLTg0qvf0sV
-         YsjA==
-X-Forwarded-Encrypted: i=1; AL+hErGMc488KsBf7W2I1H3/soR7Us6S2xzfb+XhWi3sLMqmpgbNrnlPWduoiUlK3t2sjAVI4IozJQY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZGBVK3BSO7L1uruYMqVvfwkWe1Ubho9HqwS+tVj74SCmMztnM
-	6UBQ6PwhMU9TJEND10btQuep/PhJ+EWcNSEVl5W2q6i5RG39UPl2kkjYr+fH4+bhFwmH+32REA9
-	PrVW8yp1ZXgkhEEeyp0oleldvv7Y/0ZwFHeTKh/dtjyley4WfIcvrglC9Izd2iskTqKGxXU0oNQ
-	==
-X-Gm-Gg: AZFdTZfu2HW2pys6DykT+PPu3MM8IzXpKH9yLGycPMAHM7FPzJfCLYBPm4agT/e7FAM
-	4v3Dx/XnjoQaznukQwwfgjS9c9dguhsOXjK1Y8Jdf4tMwvvwLrpvnLPiopfYfcg/Ktv9I3L+wgP
-	U/OMR+VPVoXEXfkJ7tt0DB9sBALMNbGfu2hzsLWWsoMetavwavyFXiiebDRWCWwwZ1//HLZKfF5
-	A48LM5OMsOpE95n4ey/Q0bcFT07GQ5ASCaGEkSSyN0yjGOf4/M7IDpQU3oCWAU1T0mlfq9zYJKU
-	9UDG/cROiIdTDanFvJCKHZdshgWcJ6lSNwsmKEZ9YRZVo8GQTpr3IzJdPMT3JBzZFNNOjG66qdZ
-	shDNc1HHv+bkoP2mkGuHHfKe0xtXMDhlu1JYexA5qPTrpJF6v+/5M9NkGXKgE1twewhaLcywrKu
-	aEAf3Qq5juSwj8KVFnyMyDFCp+QF+NNEHzveVZ59RnooAD3GEKefFXUZWt5+thIXm+wK0U6l8Ps
-	kboEgAG/rJOw5vAetJ3p9Okf60f7tY0SXbavTXHFYAnVBJ6wuf4H8LCq1E6lf+UY+RF7VOKfj8V
-	UZNHNOZIQQWasXQU
-X-Received: by 2002:a17:903:26c5:b0:2ef:c13f:5e78 with SMTP id d9443c01a7336-2f42c7307d2mr17681375ad.4.1796779126862;
-        Tue, 08 Dec 2026 17:18:46 -0800 (PST)
-X-Received: by 2002:a17:903:26c5:b0:2ef:c13f:5e78 with SMTP id d9443c01a7336-2f42c7307d2mr17681045ad.4.1796779126501;
-        Tue, 08 Dec 2026 17:18:46 -0800 (PST)
-Received: from localhost.localdomain (2001-b011-2008-63d2-409e-34fe-2919-cea1.dynamic-ip6.hinet.net. [2001:b011:2008:63d2:409e:34fe:2919:cea1])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17471ea7csm376043a12.18.2026.12.08.17.18.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 17:18:46 -0800 (PST)
-From: ChunAn Wu <an.wu@canonical.com>
-To: pmenzel@molgen.mpg.de,
-	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH iwl-net v2] e1000e: add Dell Pro 14 systems to disable K1 list
-Date: Wed,  9 Dec 2026 09:18:31 +0800
-Message-Id: <20261209011831.445883-1-an.wu@canonical.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R7+Kjecr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=jGF9HLdFIel5cGYYDabtdDPfgcQxjAxggmmX51I3TRE=;
+	b=R7+KjecrWydeAnd8j8mm0g2eiwvxBj2txxNDnCBXayD2R21tLpB4C1p68d3ivg
+	iuU6pEIFfYMq3GpNtLXAaiP9+sRMLl7BGEDl5IAEhKT28c0uBZ6rvYtGafqJzJsq
+	D20Claf4BCGdJEeuGGGL6+Efo/pag1KqK4a3/GQKSQIGM=
+Received: from [IPV6:2409:8900:1a97:b353:811f:ee8:12a9:71f0] (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgDHt6VesRhr6nwMKw--.58719S2;
+	Wed, 09 Dec 2026 09:39:46 +0800 (CST)
+Message-ID: <d5b7debb-aac6-4d05-b5d8-88c037f89897@163.com>
+Date: Wed, 9 Dec 2026 09:39:41 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,113 +54,273 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] ntfs: write new sizes before freeing clusters when
+ shrinking
+To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: ntfs@lists.linux.dev, stable@vger.kernel.org
+References: <20261208-ntfs-shrink-size-order-v2-1-ab7afffc5b10@proton.me>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261208-ntfs-shrink-size-order-v2-1-ab7afffc5b10@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgDHt6VesRhr6nwMKw--.58719S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JrW3Ww4rCF4rXw18tw43KFg_yoWftr1fpr
+	ZxCr9xt3s2qwnrKrnIy3Wjq3WY9wn5K342v345WF1xC395uw1IgF9xKrWrWrWIyrZ5J3Z8
+	tFWDJwsrWr90vF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U24iUUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QNlMGsYsWP6hgAA3i
 
-On the Dell Pro 5 14 P514270 (Nova Lake, I219-LM [8086:57b9], BIOS
-0.1.23, kernel 7.3.0-9004-oem), the onboard Ethernet port does not get
-an IPv4 address by DHCP when the cable is plugged in after the system
-has booted. With the cable connected before boot, the port works. The
-vendor reports this on every attempt.
 
-K1 was re-enabled by default for Meteor Lake and newer by
-commit 578294b8b60d ("e1000e: Reconfigure PLL clock gate timeout and re-enable K1 on Meteor Lake"),
-which applies to this device. Disabling K1 at runtime with
-"ethtool --set-priv-flags <if> disable-k1 on" makes the port get a DHCP
-lease after hot-plug. A kernel with this patch, which disables K1 on
-this system by default, was verified on a Dell Pro 5 14 P514270.
 
-Default (K1 enabled), cable plugged in after boot:
+在 2026/12/8 19:55, Ernest Borowski via B4 Relay 写道:
+> From: Ernest Borowski <ernest.borowski.git@proton.me>
+> 
+> ntfs_non_resident_attr_shrink() first frees the clusters past the new
+> size and writes the smaller allocated size to the attribute record.
+> After that, it allocates a new search context and looks up the attribute
+> record to write the data and initialized sizes. If that allocation or
+> lookup fails, the record is left with the old data size larger than the
+> new allocated size. After a remount, the inode is rejected as corrupt
+> with -EIO, and ntfsck reports the corruption. A truncate reaches this
+> path through ntfs_setattr_size(), and a failed buffered write through
+> ntfs_write_rollback().
+> 
+> Write the new data and initialized sizes to the attribute record before
+> freeing the clusters, and only lower them. The rollback of a failed write
+> can pass a size larger than the data size to keep the clusters allocated
+> before the write, so these sizes must not be raised. If freeing the
+> clusters fails afterwards, the attribute is left with more clusters than
+> its data size needs, which is valid.
+> 
+> Truncate the page cache past the new size after updating the sizes in
+> the attribute record and before freeing the clusters. Because a shrink
+> can now fail after the data size is updated, make ntfs_setattr_size()
+> and ntfs_attr_truncate_i_locked() set the inode size on error to the
+> data size in the record, as ntfs_write_rollback() already does. If
+> looking up the attribute again before making it resident fails, log the
+> error and leave the attribute non-resident.
+> 
+> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> ---
+> Tested with tests/truncate_shrink_failure.sh from
+> https://github.com/xerrni/linux-ntfs on a debug kernel (KASAN, lockdep).
+> It injects a failure at each allocation of a shrinking ftruncate(),
+> remounts and runs ntfsck. On ntfs-next the file then fails to open with
+> EIO; with this patch it opens with the old or the new size, and ntfsck
+> is clean at 512 to 65536 byte clusters.
+> ---
+> Changes in v2:
+> - Only lower the data and initialized sizes in the shrink. A rollback
+>    can pass a size above the data size, and a later failure left the
+>    file longer than before.
+> - Set the attribute inode size from the data size on error in
+>    ntfs_attr_truncate_i_locked() too.
+> - Log a failed lookup before making the attribute resident (Baolin).
+> - Link to v1: https://patch.msgid.link/20261208-ntfs-shrink-size-order-v1-1-37df51d006a7@proton.me
+> ---
+>   fs/ntfs/attrib.c | 132 ++++++++++++++++++++++++++++++++++---------------------
+>   fs/ntfs/file.c   |   7 ++-
+>   2 files changed, 87 insertions(+), 52 deletions(-)
+> 
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 54335472048..550e2a3db38 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -4480,6 +4480,59 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+>   
+>   	if (first_free_vcn < 0)
+>   		return -EINVAL;
+> +
+> +	/*
+> +	 * Write the new sizes before freeing the clusters past them.  A
+> +	 * failure after that leaves the attribute with more clusters than its
+> +	 * size needs, which is valid.  Freeing first left the old data size
+> +	 * above the new allocated size when the size update failed, and the
+> +	 * inode then failed to load as corrupt.
+> +	 */
+> +	ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
+> +	if (IS_ERR(ctx)) {
+> +		ntfs_error(vol->sb, "%s: Failed to get search context", __func__);
+> +		return PTR_ERR(ctx);
+> +	}
+> +
+> +	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
+> +			       CASE_SENSITIVE, 0, NULL, 0, ctx);
+> +	if (err) {
+> +		if (err == -ENOENT)
+> +			err = -EIO;
+> +		ntfs_debug("Eeek! Lookup of first attribute extent failed.\n");
+> +		goto put_err_out;
+> +	}
+> +
+> +	/*
+> +	 * Update data and initialized size.  A rollback can pass a size
+> +	 * above the data size to keep preallocated clusters, so never raise
+> +	 * them.
+> +	 */
+> +	if (newsize < ni->data_size) {
+> +		ni->data_size = newsize;
+> +		ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
+> +	}
+> +	if (newsize < ni->initialized_size) {
+> +		ni->initialized_size = newsize;
+> +		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(newsize);
+> +	}
+> +	mark_mft_record_dirty(ctx->ntfs_ino);
+> +	ntfs_attr_put_search_ctx(ctx);
+> +
+> +	/* Update data size in the index. */
+> +	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
+> +		NInoSetFileNameDirty(ni);
+> +
+> +	/*
+> +	 * Drop any page-cache folios that now lie beyond the shrunk
+> +	 * attribute. The clusters backing them are freed below and the
+> +	 * runlist truncated, so leaving stale dirty folios around makes a
+> +	 * later writeback map a vcn past the new allocation, which fails with
+> +	 * -ENOENT and loses the write.
+> +	 */
+> +	if (!pagecache_truncated)
+> +		truncate_inode_pages(VFS_I(ni)->i_mapping, newsize);
+> +
+>   	/*
+>   	 * Compare the new allocation with the old one and only deallocate
+>   	 * clusters if there is a change.
+> @@ -4551,63 +4604,36 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+>   			up_write(&ni->runlist.lock);
+>   	}
+>   
+> -	/* Get the first attribute record. */
+> -	ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
+> -	if (IS_ERR(ctx)) {
+> -		ntfs_error(vol->sb, "%s: Failed to get search context", __func__);
+> -		return PTR_ERR(ctx);
+> -	}
+> -
+> -	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
+> -				CASE_SENSITIVE, 0, NULL, 0, ctx);
+> -	if (err) {
+> -		if (err == -ENOENT)
+> -			err = -EIO;
+> -		ntfs_debug("Eeek! Lookup of first attribute extent failed. Leaving inconstant metadata.\n");
+> -		goto put_err_out;
+> -	}
+> -
+> -	/* Update data and initialized size. */
+> -	ni->data_size = newsize;
+> -	ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
+> -	if (newsize < ni->initialized_size) {
+> -		ni->initialized_size = newsize;
+> -		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(newsize);
+> -	}
+> -
+>   	/*
+> -	 * Drop any page-cache folios that now lie beyond the shrunk
+> -	 * attribute. The clusters backing them have just been freed and the
+> -	 * runlist truncated, so leaving stale dirty folios around makes a
+> -	 * later writeback map a vcn past the new allocation, which fails with
+> -	 * -ENOENT and loses the write.
+> +	 * If the attribute now has zero size, make it resident.  This is
+> +	 * optional, so a failure leaves it non-resident.
+>   	 */
+> -	if (!pagecache_truncated)
+> -		truncate_inode_pages(VFS_I(ni)->i_mapping, newsize);
+> -
+> -	/* Update data size in the index. */
+> -	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
+> -		NInoSetFileNameDirty(ni);
+> -
+> -	/* If the attribute now has zero size, make it resident. */
+>   	if (!newsize && !NInoEncrypted(ni) && !NInoCompressed(ni)) {
+> -		if (!runlist_locked)
+> -			down_write(&ni->runlist.lock);
+> -		err = ntfs_attr_make_resident(ni, ctx);
+> -		if (!runlist_locked)
+> -			up_write(&ni->runlist.lock);
+> +		ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
+> +		if (IS_ERR(ctx)) {
+> +			ntfs_error(vol->sb, "%s: Failed to get search context",
+> +				   __func__);
+> +			return 0;
+> +		}
+> +		err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
+> +				       CASE_SENSITIVE, 0, NULL, 0, ctx);
+>   		if (err) {
+> -			/* If couldn't make resident, just continue. */
+> -			if (err != -EPERM)
+> +			ntfs_error(vol->sb,
+> +				   "Lookup of the shrunk attribute failed (%d), leaving it non-resident",
+> +				   err);
+> +		} else {
+> +			if (!runlist_locked)
+> +				down_write(&ni->runlist.lock);
+> +			err = ntfs_attr_make_resident(ni, ctx);
+> +			if (!runlist_locked)
+> +				up_write(&ni->runlist.lock);
+> +			if (err && err != -EPERM)
+>   				ntfs_error(ni->vol->sb,
+>   					"Failed to make attribute resident. Leaving as is...\n");
+> +			mark_mft_record_dirty(ctx->ntfs_ino);
+>   		}
+> +		ntfs_attr_put_search_ctx(ctx);
+>   	}
+> -
+> -	/* Set the inode dirty so it is written out later. */
+> -	mark_mft_record_dirty(ctx->ntfs_ino);
+> -	/* Done! */
+> -	ntfs_attr_put_search_ctx(ctx);
+>   	return 0;
+>   put_err_out:
+>   	ntfs_attr_put_search_ctx(ctx);
+> @@ -5410,8 +5436,12 @@ int ntfs_attr_truncate_i_locked(struct ntfs_inode *ni, const s64 newsize,
+>   					ni, newsize, locked_ni, false);
+>   	} else
+>   		err = ntfs_resident_attr_resize(ni, newsize, 0, holes);
+> -	if (!err && NInoAttr(ni))
+> -		i_size_write(VFS_I(ni), newsize);
+> +	/*
+> +	 * A failed shrink can come after the new size was written, so stay
+> +	 * on the size in the record.
+> +	 */
+> +	if (NInoAttr(ni))
+> +		i_size_write(VFS_I(ni), err ? ni->data_size : newsize);
+>   	ntfs_debug("Return status %d\n", err);
+>   	return err;
+>   }
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 31ff35176e0..de82f9de3f9 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -515,7 +515,12 @@ int ntfs_setattr_size(struct inode *vi, struct iattr *attr)
+>   		err = ntfs_truncate_vfs(vi, attr->ia_size, old_size);
+>   	}
+>   	if (err) {
+> -		i_size_write(vi, old_size);
+> +		/*
+> +		 * A shrink writes the new size before it frees the clusters
+> +		 * past it, so a failure can come after the size changed.
+> +		 * Stay on the durable size, as ntfs_write_rollback() does.
+> +		 */
+> +		i_size_write(vi, ni->data_size);
+>   		goto out_unlock_mapping;
+>   	}
+>   
+> 
+> ---
+> base-commit: dfefdcb22d581ba4606caf43720efbca72d6dd59
+> change-id: 20261208-ntfs-shrink-size-order-93cf36f360fb
+> 
+> Best regards,
+> --
+> Ernest Borowski <ernest.borowski.git@proton.me>
 
-  $ ethtool --show-priv-flags enp0s31f6
-  Private flags for enp0s31f6:
-  s0ix-enabled: on
-  disable-k1  : off
 
-  DHCP: no lease
+Looks good to me.
 
-With this patch (K1 disabled), cable plugged in after boot:
-
-  $ ethtool --show-priv-flags enp0s31f6
-  Private flags for enp0s31f6:
-  s0ix-enabled: on
-  disable-k1  : on
-
-  DHCP: lease obtained
-
-The dmesg messages "NIC Link is Up 1000 Mbps Half Duplex", followed by
-"NIC Link is Down" and "NIC Link is Up 1000 Mbps Full Duplex", are also
-seen at boot with K1 disabled, so they are not related to this failure.
-
-The vendor's bug report lists the Dell Pro 7 14 2-in-1 P704270 and the
-Dell Pro Precision 5 14S PW514270 as affected by the same problem, on
-the same Nova Lake platform. Those two systems were not tested with
-this patch.
-
-Power consumption on a Dell Pro 5 14 P514270 with and without this
-patch, as reported by the vendor's lab (1 minute average; the lab did
-not state the unit):
-
-                  K1 enabled   K1 disabled
-  Short idle        5.5832       5.5269
-  Long idle         1.2573       1.3306
-  S3                1.2120       1.0093
-
-Long idle is about 5.8% higher with K1 disabled, while short idle and
-S3 are lower.
-
-Add the three systems to disable_k1_list, in the same way as
-commit 1d6500523b8d ("e1000e: add system to disable K1 list") did for
-other affected systems.
-
-Fixes: 578294b8b60d ("e1000e: Reconfigure PLL clock gate timeout and re-enable K1 on Meteor Lake")
-Cc: stable@vger.kernel.org
-Signed-off-by: ChunAn Wu <an.wu@canonical.com>
----
-v1 -> v2:
- - Describe the change, K1, and the BIOS version (Paul Menzel).
- - Add the power consumption data.
- - Explain which systems were tested and which were only reported.
- - Add Fixes: and Cc: stable tags.
- - Show K1 on/off results, and note that the half/full duplex link
-   messages are unrelated.
-
-v1: https://lore.kernel.org/netdev/20261202021543.119996-1-an.wu@canonical.com/
-
- drivers/net/ethernet/intel/e1000e/netdev.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
-
-diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index 6f85dab5c55c..7d50cbe5f249 100644
---- a/drivers/net/ethernet/intel/e1000e/netdev.c
-+++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -67,6 +67,27 @@ static const struct dmi_system_id disable_k1_list[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 16 Plus PB16250"),
- 		},
- 	},
-+	{
-+		.ident = "Dell Pro 5 14 P514270",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 14 P514270"),
-+		},
-+	},
-+	{
-+		.ident = "Dell Pro 7 14 2-in-1 P704270",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 7 14 2-in-1 P704270"),
-+		},
-+	},
-+	{
-+		.ident = "Dell Pro Precision 5 14S PW514270",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro Precision 5 14S PW514270"),
-+		},
-+	},
- 	{
- 		.ident = "Lenovo ThinkPad P14s Gen 5",
- 		.matches = {
--- 
-2.34.1
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 
