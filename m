@@ -1,79 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796826486;
-	b=nKDgojAOjgcqAOL9LBUPiQk+ogr1N5c2U3euNZLj92pi/zPGL1yAVkQPNBRcD1Uq9f+b
-	 gB635J6cTlj7q/Ek4p54lfRaEgs16HpT2HSMZB1iR0tfWLs6iYDPAathYTfqjeoec/X4M
-	 wre5wp+jmQzOm5n36jp46JFxaFE7sDKTtjwFSCB3YTZF/TjQJ4vkb8vsexP7yyaITns4u
-	 i/uzj1uZ3rV96YKO0uRg7fugp9rB3IS2to975YEeb4T4wMv+RjM8vEChb6OZPHZy1VQ4I
-	 AJnCOoEGTkVUU+BHMlfbRTewIwq7/EWDweRxYQwZA0DjYmHk3BDUmhS4BDYt6ysM/jw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826486;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/AIpgd552hXEnkXCTYcYMgePgfwZMfEG9LH0Co0HpSQ=;
-	b=Ey69za3k6+/8T/3HG9O5GfM0nnwLDWXsnB2p4VpXsdZJEiWxOlLW2P6oOi8x5Q0iY5Ub
-	 uWli4qKeWDGB+/TJ00vel2izUrOQko9fjMKzJUdzWz9Jr9rPMBBQ66pL8q8iJZSvrpKvP
-	 F6qa2Dn281Le5eiyM2hEw08Ug0OE7xCwhsziXP7qyNkzovnqsNI1q6N6uBqsX+qatOXxH
-	 5AJwrtBL/+Rpv0q04GLvHlZpXQM3rT7sKOUYE2YsHMzKAJIbiJQkK9Fi3AtMe5SRYsXAZ
-	 4CYDuAjIYaoUkf8W4HSfhBmKnh4JLZRQIxv/e07rvi0Nnn+d2fmJgj/U4N4C9HPdcqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuAzn3hT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796826681;
+	b=e0BEK2LF74gY85OHj9lySHsv/zY6bXIa0e7kofR0/whHOfs2hZOnaOF3HhhOge5796NQ
+	 GM1pbOtROWcHfPdJ9phvvck8ML0c9mtwmCkHeqn2Rde9MvoKi8Y0qCuF56MJrsvYXQZ24
+	 ZH4CYCUIxELYd8ry5goOyZekUHlm7+s9eiWfCsXlBUpxqqs7EnwXanfq3/kZPu/gBK6sa
+	 xZDoVAH9i6BE0wKJf0suPaOhGRQHaA+EvwMQHFlxqJ67NpksCyhr0CQMWeuGOVbuYQnk7
+	 p9YHrJ3FRU0yx4gjOxyeywBaZ/V3kUJw+K+lSxQfjVfe6s2ZXFYgMe9GfNONAOVT2bw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826681;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=SCyEbIrb4EwY6TMYc5+Og88gxCqs4XqyUPyQpCRWmhs=;
+	b=5Nm4aaOmKijCzDjdp+YUgznUZuxbHepAAeILn2wsDSNF+wRvORRet/wEsLTD5IcFg4z3
+	 OhRMMfZWoLUYCCet6/N7JQ6LkK6DRrn9SalYUKLri7o81TmQ/51JZ61FSWf0OtUsQCg4l
+	 IR6GmxHexm1AMrViYcMi7I7PZYjpu82DaoF4xIYcwO8s4VAhe1e0MuNyxDEETkp3yMSV+
+	 io1DXvZdS3aJWn4VSdo8fvUzBw1iY9QVa/QXjncpugXx3j8XEGHcBDtH8jz3HnM8GZhvA
+	 9oezVW4BA++rOMO4hGo/930ypMV72gvMLbvHr0ZKuKF77oJK7xBIExyaCowF8cqAINw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNPh0+aF;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43454606A31D;
-	Wed,  9 Dec 2026 14:28:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ECF0606A334;
+	Wed,  9 Dec 2026 14:31:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuAzn3hT
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796826485;
-	b=Nci1xv3YGeCpB7n65YiUfkTgnkoEANOLxdm06HwJulU4gHOoQK2OwXgtigmE41BEh4A2
-	 al1SOY2oZiDklc/I1pmogEjVkZGQ5h5RXx05O3V9u8ckzNbZLgefuk/AF5rsO23//Y8eO
-	 7D9DBm6Yh6HkagSGaPJHb0Iq/sLZIQV7Qk/h6zUz2BSIMez4VVuOa2oEzwZvsSkJqtmZi
-	 2hl5qd2HqmiLKQyTzleCJ+GIYE3XEiGMIjLOJIeoUKoB9wqghA8NkvfPAjZqBbOWGsUlP
-	 3FXDSW4LNOPBztNUrmWSr+Lob/C4eErhEklEh4KE3dqMUy5dXCRQIrI3QTCzdcNJv+Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796826485;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/AIpgd552hXEnkXCTYcYMgePgfwZMfEG9LH0Co0HpSQ=;
-	b=K3aQuWceGKmyJMjpGSK8dwybWWdQjsRHUPBEoxVRFKBxqHH7hYuj3W2qkw3WBdk6lg+4
-	 9BiBvj516R4OPFfrFTxpdX/q8kLEML9eilPzjUDQ+dpjABP9P8UNXkYGOZBT+j0cIiCAy
-	 WgRUAS4Mpe2EVnm1K8d7pPmAJNLSKL1tzta559Kq3DocNLAyHgbrLuDABSOPzwRHksd9S
-	 PxkdEev8TSo48tjDx27P7o+WE1n7GwtlUKzehjnAvVVHb5PEcxcrKrUpL6UlO0sCbI0Al
-	 Oce500DG+nJ5VuxxeVvbUWU5yGsh+Ic+E2HTtAGZWQJ0KTH4pdBnx/UqRJaOnJRLTXg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 54B4B1F0092B;
-	Wed,  9 Dec 2026 14:28:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNPh0+aF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C24271F00936;
+	Wed,  9 Dec 2026 14:31:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796826485;
-	bh=/AIpgd552hXEnkXCTYcYMgePgfwZMfEG9LH0Co0HpSQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=TuAzn3hTHir//L23HCkVodqp8mRWv19qENUbo5SwBnbooNLV64UPwAzFHpUzrwF/E
-	 Ja1jk9xXm73LVBAvxbvimdR1zBeVnIlsOJhG/PgotFwF2ZS8wW/oEMBj9HeoQZgLd/
-	 sfqCsyqxbnR+5nKE/aOB654e/OXRRuRjfuIkn4o/3uiygo8BlVwdqfn/YOvshfMcLY
-	 Rt6Q0ak2j9OVLO5pnOz4wvEIz9bkjNWs0hPf5x91TRqrDY3b3eDJ3yObxWQgfbxWOm
-	 4gaknKW4bEaqPmLe9S3ulxLLneTtkByWA/Z8g+OuCBBWC6oCUNgSLM48DxUzsNvU53
-	 54m2GIX3va4Lg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DC4B3519AB;
-	Wed,  9 Dec 2026 14:28:04 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Wed, 09 Dec 2026 14:28:02 +0000
-Subject: [PATCH v2] ceph: bound the split lists in a snap message before
- skipping them
+	s=k20260515; t=1796826681;
+	bh=SCyEbIrb4EwY6TMYc5+Og88gxCqs4XqyUPyQpCRWmhs=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=PNPh0+aF/DAf5ftq2eQXKwHbL3vGbB1z+hMyqdFPS8BBKUzw+vXxUzcWS4GoTvCpM
+	 C/mUkRdGIjVVJR2WsQqFHDuMO1kFSbkdQXYfwX8fMZRY7TzLBqueuO1dePbIKV9lEj
+	 KTBXrMBTwQGx3FPCtyzGu50/zZ4zGZZafxPPbL11U7HRM79Ka/RWRSY0vHQmKKEfho
+	 y4wnWUZMRKaQe6xHSFVKGHfPa2LopDjcOUwb1psVAIDwB674rC/+0S+ApjwRpY3gqr
+	 E6RIq+AO1kjNZqyNWAszj0xxHZk4+tlQNy3tCnsAE/ZVFlybuWkfUy40BC+nAid0aA
+	 OjXFOgpQI6bjw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 33D5278006B;
+	Wed,  9 Dec 2026 09:31:20 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 09:31:20 -0500
+X-ME-Sender: <xms:OGYZa2rOA-2slzg9jtTDKyz7dzkggsGvIazudwECVIULIUCKHtCOCA>
+    <xme:OGYZa_fyWGeJlAbYHGof-mZbV3mFpxFh7-sQIvFdS-JYKcy3de9nOUvFrxj5maKm4
+    pRqhEL1Zc6u-oVVQoslDjDAJMxZV6VUoL6RcDrBqjFpUxQV_CuhuHku>
+X-ME-Proxy-Cause: dmFkZTGmm0GzSz5/5njXvJUQ2iZVErq+BawYnmjPb/XbwB7LJa4q2yPAY+EXDURn65fdHZ
+    74RRq9UNuw3exUfVWhTIpcUHSTbLdMXIKIxqiTotOzP9q8EBJGcM64jXM1YmZze/yZfyKs
+    xR8oou2eF9/wzTYkO1CC9gri1JA6Rx6npdu1SLOKgXQeJhPPVv4o6AFUCsbE5y/9Ld6GnQ
+    wzHFHvfu3Pf+5ROdrmDpyogVVy5YqMNda3/K7ixrM81JJhVte77JPHFqdVGqqOUuhQfTDq
+    SfQ3S7wilJzGDY3BdvmB4L8ZP7iMWxR7t7kuhZYKSMN1wQVNuaPdybUQwX6ucx5dnNzcOw
+    f5dzAQQa3C5DM/LamY81SYFsyOe2N1S7tT6mF9JqlPMe6zndxbrcmwHNOce3isNhV7oIdq
+    CKILOaFiqXd9wzTpdKIA8s/t4Qf0PrbQ/2SvcF023twmCqhxmjiVRuyr9Ln9oDc/26VoqN
+    6kkmTgr3QJZ06xCy2Gusr4SQbm8WnKpNQJ328npyFqCXJPDFgR0/SmmbYNuTcQtYKucPAt
+    xkn8NMse5cx12INgl6anK3sC2gNa0rfPL0eaYnIKtBAHvOj6z9yn8Tjunph2+P6iZHO9FM
+    yA+BiA9mGfrcBLsiNNSXhME4TEqhS7q3gOOsA8KF0J2DO5AUT+skNznORaOw
+X-ME-Proxy: <xmx:OGYZaxQUgIncq-uK41sWVSbR4nobcuGu4Qbw6DuF7_rcedlC0nQ1Bg>
+    <xmx:OGYZaw6JMRPYOks1D16PZ3fS39MavtkPukJBWRWYLbcegJDSF_Zb9w>
+    <xmx:OGYZa8aW3dRDPvrjqmWSXLAVFJ8Dp8bPhxOCkLGvPcxek829HWMtEg>
+    <xmx:OGYZa8azfLAybEbLdG1VfmzcO7y6YdVPxJQ55xHEfbbwfupRPL6rjA>
+    <xmx:OGYZa302kbh9fvhW3ALiwb4GeW7Sy86hqPDFRMehf8hxsf9evW9JY4aK>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id E98ACF60088; Wed,  9 Dec 2026 09:31:19 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,134 +77,84 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-ceph-snap-split-bound-v2-1-af9b14c7ed23@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNTQ6CMBBGr0JmbUnbBBBX3sOwaMsgRW2bDqCEc
- HcLHsDly/fzViCMFgku2QoRZ0vWuwTylIHplbsjs21ikFyWQvKaGQw9I6cCo/C0I9N+ci3Tnak
- 0FkZzVULahoid/Ry/t+bHNOkBzbif7Y3e0ujjcohnsff+OWbBRIp4q4pzUWusroN6IZF6Lxhz4
- /PpAc22bV/X/Cmc1AAAAA==
-X-Change-ID: 20261209-ceph-snap-split-bound-bfc7be5cb0a6
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Michael Bommarito <michael.bommarito@gmail.com>, 
- ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796826484; l=4302;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=4+rGcEKHtA1h1rz6sN0Z0+OBRP5hlNrU9M+QDQxPkiI=;
- b=gARfABHzmAkOWU3KWQpZ7OgimUDKOLcsq6sLi8lFy2K+bn3zMo/ETdUVcZkXRLxpxNoagiWD9
- WdeBplUh5qWAWV8aXzRx49+M7R1gvaGUK3t/+0th0uJfSXbUmcFw5sH
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
+X-ThreadId: AYdJPS_l6_-o
+Date: Wed, 09 Dec 2026 09:30:59 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Rishikesh Jethwani" <rjethwani@purestorage.com>
+Cc: netdev@vger.kernel.org, "Jakub Kicinski" <kuba@kernel.org>,
+ "Sabrina Dubroca" <sd@queasysnail.net>,
+ "John Fastabend" <john.fastabend@gmail.com>,
+ "David S. Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Simon Horman" <horms@kernel.org>, "Andrew Lunn" <andrew+netdev@lunn.ch>,
+ "Willem de Bruijn" <willemb@google.com>, "Tariq Toukan" <tariqt@nvidia.com>,
+ "Shuah Khan" <skhan@linuxfoundation.org>, "Jonathan Corbet" <corbet@lwn.net>,
+ "Stanislav Fomichev" <sdf@fomichev.me>, "Joe Damato" <joe@dama.to>,
+ "Alice Mikityanska" <alice.kernel@fastmail.im>,
+ "Randy Dunlap" <rdunlap@infradead.org>, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <1796814038.1.18709.0@kernel.org>
+In-Reply-To: <20261209030310.1207320-2-rjethwani@purestorage.com>
+References: <20261209030310.1207320-1-rjethwani@purestorage.com>
+ <20261209030310.1207320-2-rjethwani@purestorage.com>
+Subject: Re: [PATCH net v4 1/7] tls: device: keep tls_sw_fallback() from encrypting its
+ own output
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
+On Tue, Dec 8, 2026, at 10:01 PM, Rishikesh Jethwani wrote:
+> Make tls_sw_fallback() pass unmarked skbs through unchanged, and clear
+> skb->decrypted on its output. Backport commit 7a4b2f431908 ("net: don't
+> fragment decrypted skbs") first: otherwise fragments of offload
+> plaintext can also arrive unmarked.
 
-ceph_handle_snap() reads num_split_inos and num_split_realms from the
-MDS message into plain ints and moves the decode cursor over both lists
-without checking them against the message:
+Hi everyone,
 
-	split_inos = p;
-	p += sizeof(u64) * num_split_inos;
-	split_realms = p;
-	p += sizeof(u64) * num_split_realms;
-	ceph_decode_need(&p, e, sizeof(*ri), bad);
+This intersected with some TLS fixes claude was making and it flagged
+the patch.   The bots claim they made a reproducer, but I'm not sure if
+the race they mention below is expected.
 
-(and the same two additions in the non-split branch).
+[ ... ]
 
-A count with the top bit set is negative, so the size_t multiply moves
-p backwards, up to 16 GiB below the message. ceph_decode_need() cannot
-catch that: ceph_has_room() checks "end >= *p && n <= end - *p", which
-holds for any p below end. ceph_update_snap_trace() then reads realm
-info through the wild pointer.
+> +	/* Pre-offload data or tls_sw_fallback() output */
+> +	if (!skb_is_decrypted(skb))
+> +		return skb;
 
-Opposite-signed counts can also cancel out, leaving p back inside the
-message. The sizeof(*ri) check then passes, and the split loop reads
-split_inos[0..num_split_inos-1] past the end of the front buffer.
+It looks like TLS data can also be in an unmarked skb, and this lets it out in
+the clear.
 
-Treat both counts as u32 and check that both lists fit in the message,
-using saturating arithmetic so 32-bit builds cannot wrap, before either
-branch moves p.
+If one thread enables TLS while another one is still in send(), the data from
+that send() goes into a new, unmarked skb.  The next TLS record is then added
+to the same skb, because tcp_sendmsg_locked() doesn't look at the mark.
 
-Reproduced on a stock 7.0 kernel with a fake MDS. In the non-split
-case (op UPDATE, num_split_inos = 0x80000000) ceph_update_snap_trace()
-faulted with the cursor 0x400000000 below the message. In the split
-case (num_split_inos = N, num_split_realms = -N) the split loop read
-past the front buffer and faulted in ceph_handle_snap(). With this
-patch both messages are rejected with "corrupt snap message from mds0".
+The bots tested this with a module that makes veth claim TLS offload.  With
+patches 1-3, the TLS data was readable on the wire.  Without them, these
+connections hang instead.
 
-This issue was found and the fix written with AI assistance.
+The same race can also trigger the new warning in patch 3.
 
-Fixes: 963b61eb041e ("ceph: snapshot management")
-Fixes: 4cafd0400bcb ("ceph: force updating the msg pointer in non-split case")
-Reported-by: Michael Bommarito <michael.bommarito@gmail.com>
-Link: https://lore.kernel.org/all/CAJJ9bXzUcYt5hT8ejxbFW0QwwHdQS=N_RmG8ZnU07=E2_L_P1g@mail.gmail.com/
-Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Notes for reviewers (not for the commit):
-- This takes over Michael Bommarito's patch from May, with his agreement
-  (https://lore.kernel.org/all/CAJJ9bXzUcYt5hT8ejxbFW0QwwHdQS=N_RmG8ZnU07=E2_L_P1g@mail.gmail.com/).
-  It follows Slava's suggestion in that thread: one combined size_add()
-  check over both lists, done before either branch moves p.
-- On the points raised on that version: it does not change the loop
-  variable i, and the counts become u32, so a negative value can no
-  longer move p backwards. I have not added a KUnit test. I'm happy to add
-  one in a follow-up if you want it.
-- Found and fixed with AI assistance, per
-  Documentation/process/coding-assistants.rst. The fake-MDS harness and the
-  stock-kernel reproductions are available on request.
----
-Changes in v2:
-- Add the missing Signed-off-by. No code change.
-- Link to v1: https://patch.msgid.link/20261209-ceph-snap-split-bound-v1-1-ce0da5859be7@jamessawyer.co.uk
----
- fs/ceph/snap.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+With the change below on top, the peer gets all the data, and the TLS part is
+encrypted.
 
-diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-index 895968ab6a1f..d9771856fd66 100644
---- a/fs/ceph/snap.c
-+++ b/fs/ceph/snap.c
-@@ -1030,7 +1030,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 	void *p = msg->front.iov_base;
- 	void *e = p + msg->front.iov_len;
- 	struct ceph_mds_snap_head *h;
--	int num_split_inos, num_split_realms;
-+	u32 num_split_inos, num_split_realms;
- 	__le64 *split_inos = NULL, *split_realms = NULL;
- 	int i;
- 	int locked_rwsem = 0;
-@@ -1051,6 +1051,16 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 	trace_len = le32_to_cpu(h->trace_len);
- 	p += sizeof(*h);
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 80de376a9d2ef..63b91b8403e4f 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -1253,8 +1253,14 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
  
-+	/*
-+	 * Both the split and non-split paths below step over the two
-+	 * lists, so make sure they fit in the message before either
-+	 * moves p.
-+	 */
-+	ceph_decode_need(&p, e,
-+			 size_add(array_size(num_split_inos, sizeof(u64)),
-+				  array_size(num_split_realms, sizeof(u64))),
-+			 bad);
-+
- 	doutc(cl, "from mds%d op %s split %llx tracelen %d\n", mds,
- 	      ceph_snap_op_name(op), split, trace_len);
+ 		trace_tcp_sendmsg_locked(sk, msg, skb, size_goal);
  
++		/* TLS offload data needs an skb of its own. PSP marks its skbs
++		 * without the flag.
++		 */
+ 		if (copy <= 0 || !tcp_skb_can_collapse_to(skb) ||
+-		    unlikely(skb_frags_readable(skb) != !binding)) {
++		    unlikely(skb_frags_readable(skb) != !binding) ||
++		    unlikely(skb_is_decrypted(skb) !=
++			     !!(flags & MSG_SENDPAGE_DECRYPTED) &&
++			     !psp_sk_assoc(sk))) {
+ 			bool first_skb;
+ 
+ new_segment:
 
----
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
-change-id: 20261209-ceph-snap-split-bound-bfc7be5cb0a6
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
-
+-chris
