@@ -1,94 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801328;
-	b=wwXQ7+7Nv95rENBeGrK2X/jHKiCX02PLw6Op46O0UP5xYgqxUqIoD7xIkclXmCE4Vsa/
-	 bN+m4ittAKezco2gUq63GxwI1nWjgPksMYdp12du+XzXFf3DofOdvoJTMVPAJZO7hKYt+
-	 aeEnij/If/ZEjks+vECAaUxYAoDhoYOqckzdo60FNcwLZM9ars2tIR7nuPebkkSPFhCl8
-	 Mw4c4XD5V6DssWxb3hVlulqn8eoyNQ8IzDk7/L2ZROwn0hh1EaBXBYV1DNBKesttrl4bQ
-	 WTYj4wrflaJdF8mD8Nk4T+fHjo7/e6QWW/PxcLBktqRry3+Nt1rDPtfr6W9ZsuAaL6Q==
+	t=1796801569;
+	b=ItdZQ8ILsF2C/6Qjf9SkhhjelD4TRtm5svWNXARdBs4kzOrW8HMvB1jSoVv0hZLc0r5S
+	 E8HYkvKVvBiWUfo7OiZV2RITIRfywIBxYUDAdWN/ETAMBb+li+kDiXPWWydnZUbzVKYY5
+	 oSRaiHLl8OPPumRL0DEzY0fPSf5musn26Rm4/lW94/EL0Z5/oSiirFOFvSrhqN8DPJV4I
+	 VaMXobzC8GltSvLwHsCBEgAOGwT2SHJB+5AH4DAIukzXhgxOiEScbKoQa1wDwY+Ko96eb
+	 8xGNXQwUrPt4N4yNUH0pTz/gJ8iR4rdHrUTpjJxud3m2WlZlKLQ/k6k1gEBnBI8Xnrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801328;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6hmSMc/zAozjfZqubU6xEGRYAVdOwnacRoqyHnRVnlo=;
-	b=OYYBqk+gKfl3L/V+0oeq0XnjCCkySdeCntiTm2tak7eyM7TlNe8g7n/AX4H15bBXvam8
-	 FTVGul5PDpieb3e5xN7n967GFEnLXY+OKDA2PBUhn23OTr/J2CCa1T6Vt35hKON+ljK5M
-	 Dqwv3jT5qlAGeFmC+0ZJDIMzBSNCJ4kcyd2+0OqQOr7aqKM/Y6q4PKE8pBEMEjafK43Qt
-	 szE9kvztbHsKlQ0PtqE/IY3uUveAjOWqe47xCKo+1i0pzAog7uMJiax8SHUmiPUdOKWJ8
-	 TDTrIIeW1bHxNbrgrlZTHaQzWaG1h5Gg1XSkHewFKz+mlWIAU2ytcBcH3T8KgrIJ72g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801569;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy;
+	bh=oTLCZUlUmmv3v+kLq6pTaysUz1CZpfEpp9EwbheNJE4=;
+	b=K+h2EInYz6dPlMnEYzAETN17bif4R74aREgLqy+fdBl4ZuIRYUKtKiMlCVlZ9+KWUCS9
+	 aBzY6bVbB4evFnjzQ/QWaYudUq7wgesT54ppyXQZEnRY290pxcxvwPyH8Q74Il96zE2S3
+	 fTYnnhdcMqb0veuQppan3XebvYW8rQ2+T53GfnX7LGshOl6oGRDiQMiKWurKYa9U1Rdin
+	 YClo7K5HWhI4ThAKtetQv4QM9nmlHrGkjWWitsnkyv6t2bV3WJiEqVLVl2UrA6Ff3aPn7
+	 9zm8cHd3G27WSSD2m2LW+u8n3i9YXGT/kShO8pJMssb0b1McOpOjY6wF4iMic89vOuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="IVkvKhi/";
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=UqqziRVg;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC55606A686
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 07:28:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CC55606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B66D606A32D;
+	Wed,  9 Dec 2026 07:32:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B66D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVkvKhi/
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so299912b3a.3
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 23:28:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796801328; x=1797406128; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6hmSMc/zAozjfZqubU6xEGRYAVdOwnacRoqyHnRVnlo=;
-        b=IVkvKhi/g0+TMQlA8kX0EUHNpOOWGuAvfqZFa4WIEQp5FXQcGuY3vauqEfJvwb3yB2
-         qA5b1j2QKipywV3iJlirXXp7bDpMrbnEhl92Cb1uQFwhv313GvO49t5tkwnrFYMmZnck
-         IlmzcISxwRT8btD6eFuPnT9+hj338ILggp/ma4Q0mgsMsMm33/6xx9UmVi1lFN4Bb9A8
-         4iWwZPW8W+1Hr42I0yyvAV8GHstgWw3ITxnRnEGPxQkn0kQxir/EXuhtvuw6yr4ZAwgM
-         Py6N5IDzu7CEcfFLVZwzriqpe8w1/q6pXF4mYW36+6ulXjVwqgbfhrP7fTBwdLSYaOsZ
-         5/eQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796801328; x=1797406128;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6hmSMc/zAozjfZqubU6xEGRYAVdOwnacRoqyHnRVnlo=;
-        b=LM9LjudvKManFvMGN+AyDKlFLGE0u+pVTZDA7NWVmvmoWykRFZVcACgplo5cBlc68t
-         FIjc4ED17GNGDPZ2p7uFBO9iBZam2c0CqKiFPvjksUg0S91HdFQD5/09KvA/YSVPWpQr
-         +yrYV/j+iKI4ZryE/173xb+TS3vcTUI7IaJKyTap8J78CgkeLkd0COhLxgqEGRVtmUH2
-         sgCYE/bYB78gg7brXVntd9pqxlbi56jSCkhqx0ZuOnLSBp5igf1T/YwepMR8yFIHYOCG
-         wVMYoKmFMKWNkIh9qgNxdbs4UIHw6rnU4t0eiT3wRXjYZvVL4oFBDRVi7Lx6NLHoDMZ2
-         7ngg==
-X-Forwarded-Encrypted: i=1; AL+hErF3draYwRZtqmXeanLSgemyky+TcsAQTPTs9iKzyM7KhvoWUD4NeMOFoJB+02wX5+khDXc0WWU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgLPz6ATycHjmTij3lTJI7un/akTS49xy2xIUtqMsi550NJ/R4
-	Xc7QKEjjhnEdisc6xstU5rNc8RIAWpXXuRYu6HNSGAuUI5ybzG3ntA8=
-X-Gm-Gg: AZFdTZf7D7r/G3kqeMDyCFSv2/SZKx3+AOL6lempAq9IGBbmF6gqmZEGbEMMEOwWesN
-	vHxFWGSJgfbMdvEUBNTjP7x7f4fezErUHJlW63h51nUk7qrbVhhufoFNRxTYCVQQynU49KHc9iQ
-	6AxYVm2BN795hBl3WaNecQMbGfPOB9IZLS3GyJmKkT2aS9FNKTwd/dcbUpUmfPmPBSm3JKX4xPm
-	yt13caR2kKAhZLOnGGoPlr//4a1KBF3QAeSODQA5Db5RFlxLaaQcmf4vsuDAKuN/wKuUsw53AZR
-	Lx6HYwvVUdX2pH/1Ck0BnHarn2fSf6t1n8RKzH3LfmhtKrFjDsyxtgAiPAqGZJoZ+6eIkHn0Ww6
-	JMuGX5c+9csjv4LMqsOrFXy79k2VKUuBVIMOrpyLc32M6tqSeoZnlCIUxZctDc/wDP+hYunpZe5
-	qEos5ZV3buo/XXvD3PQG9HAYSCcRkJSMEiDT8FACJPMTeGFUWk77R9KK97NL7Vm8f70wLEPJzXj
-	6Hn2L9S6O5o0G+vAFcyaU47cRg38oEh5+eG1NDW1zH1ZoBi3wK6qj6BVrpNUgu8YGcKrF85pKnS
-	QrTO05LM0izQUjGpk4LLSg+sMGScdZZdfdxFYIDCx8XHoStmt5LgTkRF6ZuVFXIldE5irp0AFHw
-	zWS5vMSk68VYQDQ==
-X-Received: by 2002:a05:6a00:2885:b0:8e1:8f12:314d with SMTP id d2e1a72fcca58-8e4fb2cc83emr1874534b3a.20.1796801327456;
-        Tue, 08 Dec 2026 23:28:47 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4f88fcef6sm1150168b3a.1.2026.12.08.23.28.45
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 23:28:47 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Ralph Metzler <rjkm@metzlerbros.de>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: ngene: delete I2C adapters and free IRQ on buffer config failure
-Date: Wed,  9 Dec 2026 15:28:42 +0800
-Message-ID: <rc-900-20261201-vc-459-d0712707e067@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=UqqziRVg
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id 73129206D0;
+	Wed,  9 Dec 2026 08:32:47 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id YTOv3ipm_3il; Wed,  9 Dec 2026 08:32:46 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id AAA742053D;
+	Wed,  9 Dec 2026 08:32:46 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com AAA742053D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796801566;
+	bh=oTLCZUlUmmv3v+kLq6pTaysUz1CZpfEpp9EwbheNJE4=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=UqqziRVgQeC0M2eTSn9QbmGnZJFqwbMtM6ZmBjfMIRX/tWqiqtjI167BE0EwNNPAZ
+	 qGed85cA8/rDe7aiMhW1NMudW6XUQ10nferDqMLJx5Ao6zgeBAV8AWoPpxs5BaHhF4
+	 sBOoBTe5Sjdi7sJzRaxE/uskVqsIXA2+v3idUV7BYtaERF+Rk12/a2eSfR1RiTUvcP
+	 Y1rr3O/GNTHqtdH7DunCmpzPNxqwhysFQrpGdYK4EFd5mtFl/QCsH+Xz9lSPDcdJ3L
+	 fsZC04BbLzYQY7Qw9zCW4BBdwJaCAcCaRVdzlxI6sTpdetXU2cBTs35M/rD4DZ5ik2
+	 M4IxeZqXMbmSA==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 9 Dec
+ 2026 08:32:45 +0100
+Received: (nullmailer pid 2786131 invoked by uid 1000);
+	Wed, 09 Dec 2026 07:32:45 -0000
+Date: Wed, 9 Dec 2026 08:32:45 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: Andrii Tereshchenko <opensource@andrii.net>
+CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+	<willemb@google.com>, Simon Horman <horms@kernel.org>, Christian Hopps
+	<chopps@labn.net>, <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <security@kernel.org>,
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH ipsec v2] xfrm: iptfs: don't modify skbs it doesn't own
+ when aggregating
+Message-ID: <axkEHXJ1OrfDnEYK@gauss4>
+References: <d6f4d771-7235-460b-9a6d-dc2348a24f83@mid.andrii.net>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,65 +85,36 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <d6f4d771-7235-460b-9a6d-dc2348a24f83@mid.andrii.net>
+X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-When ngene_buffer_config() fails in ngene_probe(), the code jumps to
-fail1, where ngene_release_buffers() vfree()s the struct ngene, without
-calling ngene_stop(). Both I2C adapters added by
-ngene_start() stay registered with their struct device embedded in the
-freed memory, the interrupt handler stays installed with the freed
-struct as its cookie, and the CXD2099AR client and module reference
-taken by cxd_attach() are never released. Later accesses to the
-adapters, such as reading their sysfs name attribute or registering
-any I2C driver, then use freed memory. The path is taken when the card
-loads its firmware but does not answer the buffer configuration
-command in time.
+On Thu, Nov 26, 2026 at 07:43:24PM -0800, Andrii Tereshchenko wrote:
+> iptfs_output_queued() aggregates inner packets into the first skb,
+> writing to its shared info and relinking frag_lists. But a first skb
+> can share those with someone else: a clone (the original TCP keeps
+> for retransmission), a frag_list shared without cloning (skb_cow(),
+> pskb_copy()), or a nested frag_list (conntrack). The result is memory
+> corruption, a CPU-hanging list cycle, or leaked skbs:
+> 
+>   skbuff: skb_over_panic: ... len:-340 put:-340 ...
+>    skb_copy+0xfc/0x180
+>    esp_output_head+0x38a/0xb40
+> 
+> Aggregate only into what IP-TFS owns: unclone the first skb, send a
+> first skb that has a frag_list on its own, and stop at a following
+> skb that has one. Nothing is un-nested any more, so
+> iptfs_rehome_fraglist() goes.
+> 
+> The two frag_list cases were found by an AI code review agent after
+> v1 was posted. The patch was written with an AI coding assistant and
+> reviewed by the submitter.
+> 
+> Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
+> Link: https://lore.kernel.org/all/179171627713.434549.11629734394381610294@kernel.org/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
 
-Add a fail3 label for this failure that releases the CXD2099AR client
-with dvb_module_release() and then falls through to ngene_stop().
-cxd_detach() cannot be used here because dvb_ca_en50221_init() has not
-run yet. The client is released before ngene_stop() because
-i2c_del_adapter() would otherwise unregister it first.
-
-Fixes: dae52d009fc9 ("V4L/DVB: ngene: Initial check-in")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_DVB_NGENE=m (object only, no new warnings).
-Not runtime-tested.
-Trigger: the nGene card accepts its firmware but does not answer CMD_CONFIGURE_BUFFER/CMD_CONFIGURE_FREE_BUFFER within 2 s; the device controls this, and any local user can then read the stale adapters' sysfs name.
-Found with static refcount analysis and LLM-assisted code review; the patch was drafted with LLM assistance.
-
-Guangshuo Li's November 16 patch, "media: ngene: Fix potential stale
-I2C adapter on initialization failure", handles a failure inside
-ngene_start(). This patch handles buffer configuration failure in
-ngene_probe() after ngene_start() has succeeded.
-https://lore.kernel.org/r/20261116-c29ba55625-media-ngene@mail.sdu.edu.cn
-
- drivers/media/pci/ngene/ngene-core.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/media/pci/ngene/ngene-core.c b/drivers/media/pci/ngene/ngene-core.c
-index db6796240bce..2bd261db5ee1 100644
---- a/drivers/media/pci/ngene/ngene-core.c
-+++ b/drivers/media/pci/ngene/ngene-core.c
-@@ -1691,7 +1691,7 @@ int ngene_probe(struct pci_dev *pci_dev, const struct pci_device_id *id)
- 
- 	stat = ngene_buffer_config(dev);
- 	if (stat < 0)
--		goto fail1;
-+		goto fail3;
- 
- 
- 	dev->i2c_current_bus = -1;
-@@ -1703,6 +1703,8 @@ int ngene_probe(struct pci_dev *pci_dev, const struct pci_device_id *id)
- 
- 	return 0;
- 
-+fail3:
-+	dvb_module_release(dev->channel[0].i2c_client[0]);
- fail2:
- 	ngene_stop(dev);
- fail1:
-
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+Applied, thanks a lot Andrii! 
