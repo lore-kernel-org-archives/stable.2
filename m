@@ -1,60 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796790765;
-	b=A7oMM2KscrXZMOxNofcbK4R4CQXygpsJPHsvnubgYbkDBHRunSIa3uGiZD+pUAuv51qj
-	 D5/8UiyFPHrSzmjGFXWVQuhMxekxsu5claME9fxo9TeCTyq9xotrPiMi7B+YKgFmYfeKc
-	 VoFwwViPMCOwoen20rDAN5+1qZQ12re3dj9dKXvLS5IFNLW0A6aGoQDbza0v7YgPORnhF
-	 raetuI/qd1IlCmLh5Qu7rT2JicGMNRn7u52ipj6iE4BbWQVSQtUfI5Yf3ggjZduVwMFej
-	 nIwCNlCoyoG/7PuLeku4+ZU9YTxYlytUYMLXqLYLSwLqia9Y0GQ/aQUFq0PpfboiR6w==
+	t=1796791009;
+	b=T66985MCl2Es46ywMP9aoV7FAUd4Z+wFkZagPTGgf6sbxwCdd3fDv4Rtr4Z8z1/wcS9D
+	 4KFwEsoFkljtxf1FaXR+gN7Vc89dQ7IYCkf0O5fCfLdNOPzdHKnJBOgsK5/pxRfdUJ/a7
+	 7UjYJprh+gn1TUCSnTSGUrnZXCTJVsAatSfkQJce5GbW2RJkrZLzArp+Wber3I75Aqsu7
+	 J/DByhKSrKknF8cc3NqLRBgf62zbNvvpHi90V4KFPOYSlZ4E8kaH5WsBsW//InJ3/bGFk
+	 r5nQJTM2UXsfn/LjNNMpdaHF3SDvFpYLCBjRK6HI03CkMvyXgg/BbSxOowyhionTM7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796790765;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=qsxbsanseML6vZ+So0oK5g7hqsOAwvjMsActdPAlHjE=;
-	b=G3kxzgnpwakZIzCrtKukz//e3LDUX56q2DVxhwcSZ+1qli0JMjVldrmdWMzvCVCxkc6B
-	 I5uWabZZSAgm1VDnEPUMJEvbReoy8QNOiES6l2AAgYGI0wlm5ruFbyqxeRTdGL/74BBUf
-	 o/gLL3eTj545nmaxPrKkYz1V3gkJEELoPbA7kkqxn3e2MfOgOLNB/BzBNb/VhfdYpHWbh
-	 129WGs0GHkslwUk057GtEWhgDcoH2KhsFS61Sh293oaCjaAqa7cZ5Z+V+uba+A4yjk2Za
-	 u9RIBYn+rcKVO/zfVqpzZoQEifOaFOeta/YCnXr4HAkCBHFd6nkxw8sRSdX5CRA991A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796791009;
+	h=Received:DKIM-Signature:Date:To:Cc:From:Message-Id:In-Reply-To:
+	 References:Subject;
+	bh=910T9ONEwhtuxj9ldeqkOVuBkOdScEaw+o9Q8SC+bGQ=;
+	b=VuWT9OoKFIYVB904ISUb57UKJuwZfDHkL4qQqxa3io1Yr9gzn+GqTW5bJFuJmyUa5SUl
+	 ZGmrOWI4VTUqX3ibjdoNVnwiD/AQa6yacAosGjY7SyJAOrqjikn1LyNuW0d2ml/f3AjX7
+	 sQyPQCcQZi/gLNxyM1uw0RN3TIjKDyX+9F0Az7uXsV7Z+DkQvhzw4cS9KF8OW9N1xUYDo
+	 Dq1wa969ORUIlpyvH+aeaSQI9aD0NfqZu2pI4DJZdQ/gDsaeif0eji/aKvYx4M0IuZE2v
+	 FFrqz/Y8MOEjhU/YLdqmntaFhaao1DHeaQ6HRSRbAOcgY1G2ZIbwtnyvPVfa7ejJ3bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQmUcE7g;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="0/Wm0Cnb";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7762606A320;
-	Wed,  9 Dec 2026 04:32:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A01606A333;
+	Wed,  9 Dec 2026 04:36:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQmUcE7g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1D741F0092B;
-	Wed,  9 Dec 2026 04:32:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796790764;
-	bh=qsxbsanseML6vZ+So0oK5g7hqsOAwvjMsActdPAlHjE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jQmUcE7gDflNZItIDzd2ihTfALX6I1JmQCjtcgCw1zik3MLOUesUdIekxmvRnh4F/
-	 PMECAXQARdBpPfM6uUxp9zRHQvPZFInTEWMyoGW6VE4v5W7os4ThknpC3wBtmXfKQP
-	 r5e+0PTKApW7KYjDC/zkFoHcjVUoBia3tDIvxWeVwUymTB+QDeAGX65GXx8Gdq4br+
-	 WzM7L+Uyug5YecEmKtZ0Uspo8xCsp8bSGIbYDi5hCoVBUozcr7re/vRktfFSsIBLum
-	 3ruWwLgVk092VQoUmJUralCZWpnOnVV0/Z4PFTGnds/CI+9yoYPFPWKtuRcTsiuKbr
-	 VdrYHSYt3YS7w==
-Subject: Re: [PATCH ipsec v2] xfrm: iptfs: give a runt-started inner packet a
- MAC header
-From: netdev-bot+sashiko@kernel.org
-To: opensource@andrii.net
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, chopps@labn.net, netdev@vger.kernel.org,
- ipsec@lists.linux.dev, stable@vger.kernel.org
-Date: Wed, 09 Dec 2026 04:32:43 +0000
-Message-ID: <179679076346.3148.303514404159719269@kernel.org>
-In-Reply-To: <1c38647f-c20d-4046-9956-ee0a926c9778@mid.andrii.net>
-References: <1c38647f-c20d-4046-9956-ee0a926c9778@mid.andrii.net>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0/Wm0Cnb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8AE61F00A04;
+	Wed,  9 Dec 2026 04:36:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796791009;
+	bh=910T9ONEwhtuxj9ldeqkOVuBkOdScEaw+o9Q8SC+bGQ=;
+	h=Date:To:Cc:From:In-Reply-To:References:Subject;
+	b=0/Wm0CnbsaOEZ4AhRqNjZleRPxzuyxUTqZYOnE2icPeJKC2tGZigXUpsbYlk0G2d6
+	 Gb4Gg/vZq6FNcxx0QIyqFp4Z0F/reXOmkIaPbfOOE675lYFZDa8wPMTUJ2QQdWbcSB
+	 wRokVsS6VhOSc5J5XkUOKfAty3+/jEekiR2t5lZc=
+Date: Tue, 08 Dec 2026 20:36:48 -0800
+To:
+ Masami Hiramatsu <mhiramat@kernel.org>, Matt Wu <wuqiang.matt@bytedance.com>
+Cc: linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Shashank Mohan Jain <jain.sm@gmail.com>, stable@vger.kernel.org
+From: Andrew Morton <akpm@linux-foundation.org>
+Message-Id: <11c3ffcb95c54bd7a67b19d3f0ae678e.1@linux-foundation.org>
+In-Reply-To: <11c3ffcb95c54bd7a67b19d3f0ae678e.0@linux-foundation.org>
+References: <11c3ffcb95c54bd7a67b19d3f0ae678e.0@linux-foundation.org>
+Subject: [PATCH 1/2] objpool: keep objpool_push() correct when a push from NMI nests in it
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,206 +55,171 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+From: Shashank Mohan Jain <jain.sm@gmail.com>
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+objpool_push() adds an object to the slot of the local CPU with
+interrupts disabled. It reserves an entry with a cmpxchg() on
+slot->tail, writes the entry, and publishes it with
+smp_store_release(&slot->last, tail + 1).
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+A push from NMI context can still interrupt it and push to the same
+slot. kretprobes may run in NMI context since commit e03b4a084ea6
+("kprobes: Remove NMI context check"). At the time, kretprobe instances
+came from a CAS-based lockless freelist, which tolerates that. Commit
+4bbd93455659 ("kprobes: kretprobe scalability improvement") moved
+kretprobes and rethook to objpool.
 
-- [Medium] xfrm: iptfs: h_proto write corrupts non-Ethernet or tagged L2
-  headers
-- [Low] The comments added to iptfs_reassem_cont()
-  (net/xfrm/xfrm_iptfs.c, around lines 849-856) point at things that do…
+With rethook, rethook_trampoline_handler() recycles instances with
+objpool_push() after the user handler has run, when no kprobe is marked
+running anymore; rethook_flush_task() does the same. An NMI that arrives
+during such a push and runs a function probed by the same kretprobe takes
+an instance in pre_handler_kretprobe(), and when the function returns
+inside the NMI, pushes it back to the same slot. This needs a kretprobe
+on a function that runs both in NMI context and outside it, for instance
+one that perf calls from the PMU NMI handler on x86. Before v6.14, fprobe
+also used rethook and could push from NMI the same way, with one pool
+shared by all functions of an fprobe.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch adds
-  headroom and ETH_HLEN guards to the runt path and leaves the same MAC-…
+kretprobes without rethook are not affected: kretprobe_trampoline_handler()
+and kprobe_flush_task() run under kprobe_busy_begin(), so a kprobe hit in
+NMI context is counted as missed.
 
---
+If the NMI lands between the reservation and the publication of the
+interrupted push, it reserves the next entry, writes it and moves
+slot->last past the entry of the interrupted push, which is not written
+yet:
 
-xfrm: iptfs: give a runt-started inner packet a MAC header
+  CPU0 (irqs off)          CPU0 NMI              CPU1
+  ---------------          --------              ----
+  reserve entry t
+                           reserve entry t+1
+                           write entry t+1
+                           last = t+2
+                                                 pop: t < last,
+                                                 returns entries[t]
+  write entry t
+  last = t+1
 
-When an inner packet's IP header is split across two outer packets (a
-runt), iptfs_reassem_cont() allocates a new skb but never sets its MAC
-header, so packet taps and GRO push or read past the skb head. This patch
-rebuilds the MAC header on the new skb from the outer packet. It grows
-the headroom with pskb_expand_head() when mac_len exceeds it, and writes
-h_proto only when mac_len >= ETH_HLEN.
+This has three effects:
 
-> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-> index 76272b0a18296..2564e1c74c78b 100644
-> --- a/net/xfrm/xfrm_iptfs.c
-> +++ b/net/xfrm/xfrm_iptfs.c
+- A pop on another CPU can take entry t before it is written. It gets
+  whatever the ring held at that position: NULL, or a stale pointer to
+  an object that was popped earlier and may still be in use, so the same
+  object is handed out twice. The object pushed at t can never be popped
+  again, so it is lost to the pool.
+- The interrupted push moves slot->last backwards. If both entries were
+  popped in between, head is now ahead of last, and
+  __objpool_try_get_slot() spins with interrupts disabled until the next
+  push to that slot. Only the owning CPU pushes there, so a pop on that
+  CPU never comes back.
+- Even without a concurrent pop, the entry of the NMI stays invisible
+  until the next push. The WARN_ON_ONCE() sanity check can also fire
+  spuriously, because it compares a snapshot of tail taken before the
+  NMI with head read after it.
 
-[ ... ]
+During the review of objpool, nested pushes were assumed not to happen
+because the push runs with interrupts disabled. kretprobes push from NMI
+context, though.
 
-> @@ -845,6 +846,31 @@ static u32 iptfs_reassem_cont(struct xfrm_iptfs_data *xtfs, u64 seq,
->  		}
->  		xtfs->ra_newskb = newskb;
->  
-> +		/* Rebuild the mac header from the outer packet, as
-> +		 * __input_process_payload() does for the skbs it allocates;
-> +		 * packet taps push back to it on receive.
-> +		 */
-> +		if (skb_mac_header_was_set(skb)) {
-> +			/* C1 grows this headroom centrally; stay safe when
-> +			 * this fix lands first.
-> +			 */
+Publish the entries in order instead:
 
-[Severity: Low]
-Could these comments be reworded so they still make sense once this is
-merged?
+- A push advances slot->last only while last points at its own entry,
+  meaning all earlier entries are written. It then also publishes the
+  entries of pushes that interrupted it, which have completed by the
+  time it resumes.
+- A push that interrupted another one leaves slot->last alone. The
+  interrupted push publishes both entries when it resumes.
+- This needs a cmpxchg(). Masami sketched a plain-store version of
+  this catch-up loop during the objpool review [1]. With a plain store,
+  a nested push can take over as soon as last reaches its entry and
+  publish it, and the store of an older tail by the interrupted push
+  then moves last backwards, below head if a remote pop took the
+  entries meanwhile. A pop from NMI on this CPU would then spin
+  forever, as the interrupted push cannot resume to repair last.
+- Read head for the sanity check only once the entry is reserved.
 
-"C1 grows this headroom centrally" seems to refer to an unmerged
-companion patch. Nothing in the tree grows the receive-side headroom.
-iptfs_alloc_skb() with l3resv == false always does:
+Without nesting, the push now costs one cmpxchg() and one extra read of
+tail instead of one store.
 
-	resv = XFRM_IPTFS_MIN_L2HEADROOM;
+Found with a TLA+ model of the push and pop paths (sequentially
+consistent memory, one level of nesting), with a task push that an NMI
+push can interrupt at every step and pops on another CPU. TLC finds pops
+of unwritten entries, objects handed out twice and last moving backwards
+with the current code. With this change it finds no violation for up to
+five objects, four task pushes, three nested pushes and five remote
+pops. In the same model, the plain-store variant hands out no bad
+objects but lets last fall behind head.
 
-and that is a fixed 64 or 80 bytes. The words "when this fix lands first"
-also stop making sense once either patch is merged. The v2 notes say the
-C1 dependency was dropped, but this comment still refers to it.
+On 4-CPU UML, the KUnit test added in the next patch lets an hrtimer
+push while a task push is in progress. Before this change, it leaves
+6960 to 7053 entries unpublished in 5 seconds. With a popper on another
+CPU, it hands out objects twice and loses them until all 30 objects of
+the task are gone. After this change, none of these happen (3 runs
+each).
 
-The comment above, "as __input_process_payload() does for the skbs it
-allocates", suggests the two sites are equivalent. However, the rebuild
-in __input_process_payload() has neither the headroom growth nor the
-ETH_HLEN check.
+Link: https://lore.kernel.org/20260928084125.67104-1-jain.sm@gmail.com
+Link: https://patch.msgid.link/20260928084125.67104-2-jain.sm@gmail.com
+Link: https://lore.kernel.org/all/20231012230237.45726dfad125cf0e8d00ba53@kernel.org/ [1]
+Fixes: b4edb8d2d464 ("lib: objpool added: ring-array based lockless MPMC")
+Signed-off-by: Shashank Mohan Jain <jain.sm@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Matt Wu <wuqiang.matt@bytedance.com>
+Cc: <stable@vger.kernel.org>
 
-Two behaviour changes from v2 are described only below the "---":
+ include/linux/objpool.h |   37 +++++++++++++++++++++++++++++--------
+ 1 file changed, 29 insertions(+), 8 deletions(-)
 
-- the reassembly is abandoned and LINUX_MIB_XFRMINBUFFERERROR is
-  counted when pskb_expand_head() fails
-- h_proto is written only when mac_len >= ETH_HLEN
-
-This patch is tagged for stable. Would it be worth moving these into the
-commit message so they end up in git history?
-
-> +			if (skb->mac_len > skb_headroom(newskb) &&
-> +			    pskb_expand_head(newskb, skb->mac_len -
-> +					     skb_headroom(newskb), 0,
-> +					     GFP_ATOMIC | __GFP_NOWARN)) {
-> +				XFRM_INC_STATS(xs_net(xtfs->x),
-> +					       LINUX_MIB_XFRMINBUFFERERROR);
-> +				goto abandon;
-> +			}
-> +			skb_set_mac_header(newskb, -skb->mac_len);
-> +			memcpy(skb_mac_header(newskb), skb_mac_header(skb),
-> +			       skb->mac_len);
-> +			if (skb->mac_len >= ETH_HLEN)
-> +				eth_hdr(newskb)->h_proto =
-> +					(xtfs->ra_runt[0] >> 4) == 6 ?
-> +					htons(ETH_P_IPV6) : htons(ETH_P_IP);
-> +		}
-
-[Severity: Medium]
-The mac_len >= ETH_HLEN test keeps the store inside the copied header,
-but does it guarantee that bytes 12-13 are an EtherType?
-
-skb->mac_len here is whatever the ingress device left between
-mac_header and network_header. The new pskb_expand_head() branch exists
-so that headers longer than an Ethernet header can be copied. For any of
-those headers, eth_hdr(newskb)->h_proto can land on some other field.
-
-IPoIB is one concrete case. ipoib_ib_handle_rx_wc() calls
-skb_add_pseudo_hdr(), which does three things:
-
-- pushes a zeroed 20-byte ipoib_pseudo_header in front of the 4-byte
-  ipoib_header
-- resets the mac header to the start of the pseudo header
-- pulls IPOIB_HARD_LEN
-
-__netif_receive_skb_core() then ends up with mac_len == IPOIB_HARD_LEN
-(24). Offset 12 is inside ipoib_pseudo_header.hwaddr, so this store
-writes ETH_P_IP or ETH_P_IPV6 into the pseudo address. The real
-protocol field at offset 20 keeps whatever the outer packet carried.
-
-A frame that still has an 802.1Q or 802.1ad tag in front of the network
-header has a similar problem. The TPID at offset 12 is replaced, so a
-tap would parse the TCI as the start of the L3 header.
-
-The inner IP data is not touched. However, AF_PACKET taps on the device
-see a corrupted link-layer header for runt-started inner packets, and
-the rewritten bytes are the ones gro_list_prepare() compares.
-
-Would it be better to rewrite h_proto only when skb->dev->type ==
-ARPHRD_ETHER and skb->mac_len == ETH_HLEN, and otherwise copy the
-header unchanged? Or is there a reason to fix up the protocol field at
-a device-specific offset instead?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the same MAC header
-rebuild in __input_process_payload() has neither of these guards:
-
-net/xfrm/xfrm_iptfs.c:__input_process_payload() {
-    ...
-			skb->protocol = protocol;
-			if (old_mac) {
-				/* rebuild the mac header */
-				skb_set_mac_header(skb, -first_skb->mac_len);
-				memcpy(skb_mac_header(skb), old_mac, first_skb->mac_len);
-				eth_hdr(skb)->h_proto = skb->protocol;
-			}
-    ...
-}
-
-The skb there comes from iptfs_pskb_extract_seq() or
-iptfs_pskb_add_frags(). Both call iptfs_alloc_skb(..., false), so the
-headroom is only XFRM_IPTFS_MIN_L2HEADROOM.
-
-When mac_len is 0, does the h_proto store overwrite bytes 12-13 of the
-inner IP header? A point-to-point GRE ingress device is one way to get
-there:
-
-  __ipgre_rcv()
-    skb_reset_mac_header()   /* header_ops != &ipgre_header_ops */
-  ip_tunnel_rcv()            /* network header at offset 0 */
-  __netif_receive_skb_core()
-    skb_reset_mac_len()      /* mac_len == 0 */
-
-In that case eth_hdr(skb) is skb->data, so the store lands on the inner
-IPv4 saddr or on IPv6 source address bytes.
-
-iptfs_complete_inner_skb() sets CHECKSUM_NONE, so inner IPv4 packets
-fail the header checksum in ip_rcv_core() and are dropped. IPv6 packets
-are either dropped by L4 checksum checks or delivered with a wrong source
-address.
-
-This affects every inner packet that takes the allocate path, for
-example every non-first inner packet in an aggregated outer packet.
-
-When first_skb->mac_len is larger than the headroom, can skb->mac_header
-(a u16) wrap so that the memcpy() writes outside the skb head? With
-ipgre_header_ops, skb_pop_mac_header() sets mac_len to the outer IP
-header plus the GRE header, which can be up to 76 bytes. The headroom is
-only 64 bytes when L1_CACHE_BYTES > 64:
-
-  #define XFRM_IPTFS_MIN_L2HEADROOM (L1_CACHE_BYTES > 64 ? 64 : 64 + 16)
-
-The reuse path a little earlier in __input_process_payload() uses yet
-another check:
-
-				skb_mac_header_rebuild(skb);
-				if (skb->mac_len)
-					eth_hdr(skb)->h_proto = skb->protocol;
-
-The commit message doesn't mention the sibling path. A stable backport
-of this patch alone would leave the non-runt path open to both problems
-that the v2 notes call Issue 1 and Issue 2.
-
-Should the rebuild in __input_process_payload() get the same headroom
-and ETH_HLEN guards?
-
-> +
->  		/* Copy the runt data into the buffer, but leave data
->  		 * pointers the same as normal non-runt case. The extra `rrem`
->  		 * recopied bytes are basically cacheline free. Allows using
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/1c38647f-c20d-4046-9956-ee0a926c9778%40mid.andrii.net
+--- a/include/linux/objpool.h~objpool-keep-objpool_push-correct-when-a-push-from-nmi-nests-in-it
++++ a/include/linux/objpool.h
+@@ -194,19 +194,40 @@ __objpool_try_add_slot(void *obj, struct
+ 	struct objpool_slot *slot = pool->cpu_slots[cpu];
+ 	uint32_t head, tail;
+ 
+-	/* loading tail and head as a local snapshot, tail first */
++	/*
++	 * Only the local CPU pushes to its slot, with irqs disabled, but a
++	 * push from NMI context (a kretprobe'd function returning in NMI)
++	 * can interrupt this one at any point.
++	 */
+ 	tail = READ_ONCE(slot->tail);
++	while (!try_cmpxchg_acquire(&slot->tail, &tail, tail + 1))
++		;
+ 
+-	do {
+-		head = READ_ONCE(slot->head);
+-		/* fault caught: something must be wrong */
+-		WARN_ON_ONCE(tail - head > pool->nr_objs);
+-	} while (!try_cmpxchg_acquire(&slot->tail, &tail, tail + 1));
++	/*
++	 * fault caught: something must be wrong.  Read head only after the
++	 * reservation: a nested push and a pop on another CPU could have
++	 * moved head past an older snapshot of tail.
++	 */
++	head = READ_ONCE(slot->head);
++	WARN_ON_ONCE(tail - head > pool->nr_objs);
+ 
+ 	/* now the tail position is reserved for the given obj */
+ 	WRITE_ONCE(slot->entries[tail & slot->mask], obj);
+-	/* update sequence to make this obj available for pop() */
+-	smp_store_release(&slot->last, tail + 1);
++
++	/*
++	 * Update 'last' to make this obj available for pop(), in order:
++	 * 'last' must never move past an entry that is not written yet.
++	 * If this push interrupted another push to this slot, the entry of
++	 * the interrupted push comes first and is not written yet: leave
++	 * 'last' alone, the interrupted push publishes both when it resumes.
++	 * Pushes that interrupted this one have completed by now, so publish
++	 * their entries too.  A plain store is not enough: another nested
++	 * push can take over publishing as soon as 'last' reaches its entry.
++	 */
++	while (try_cmpxchg_release(&slot->last, &tail, tail + 1)) {
++		if (++tail == READ_ONCE(slot->tail))
++			break;
++	}
+ 
+ 	return 0;
+ }
+_
