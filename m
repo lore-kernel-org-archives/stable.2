@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796835410;
-	b=FByxcs1MVQk8cfUX0ThupvJG/nDHTj60Qwa3IngmoSE7kITEzDRO/CC/g03+1/1Ci2vT
-	 0Qy9cdgBNEztSb+J4KOgDjZ1nGsMbEhF8xiEqB0lanuiURmSL92w1QH1AYOGJ8Kon0q5D
-	 LZR3+8oNkqCFeUn/clb6q3iih2sYzMHmhvmauMNQZ0sbpmu/5NWseh6mZbrf1Wg0j3wTO
-	 VvOge/dxcqqcfObyq/r33jKIatVPp/tPwd7owmAd3YaNvSJIMS07bJ3XIfpF+n4Z3nReB
-	 rAiW27RtTEQBPXWKFc1O2lqp66SFiMBOzkQ7Q/cdBHsnyng1BbkeSuNh8Yi8iQWw3Sg==
+	b=Oz9Kaze9tm0KcSPKlp3GnbUmj8NdqZg6tLoI/8lJUNnyjOiR1amFWbgxtlSwnH+dviiC
+	 QHf0Q6EtI3TbkvJ8rbJN6MxZbcatCbbEV3OSqj5FnpfHW+bAFPPwrmCGQs+cup2zWv25z
+	 xmdMlpluj6FU5ig/qQZeK5QCkK2okux3a0R+Vc6hT8K8u7O2RwlXxbxD13XgtqyVTWPIR
+	 QnWGLGqpXDNlnYNZC5/v2rW7ilwfV9iMwaZ6f6tg0jT9d2naVfOzEGXyBBmIqtQJMNnBP
+	 2fmZwNKxU/puM5TnyXYsAup0Z+QmX/kX4rhhjQQO6H5xvI2HHAOKojBjoU7wIlD0huw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796835410;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Q49yGJyFyG8PkqxZZShNOSkm5Gp5Q6QT0faIrntKIyM=;
-	b=5Nso5YdqOR2tiib1mGihSzsdcMQYFBxUJS+hjkMaApfVqdto74U7Re/CwAC3VJeL0wkb
-	 efLVszBO5micndf2lSFfLYokhwpD9cR3f+4fOKoxQkt18N47F9M9ri+7TIQmkZgOR6zee
-	 LVl3MW7OWA0IUkU7i1vX1UM1kSiRCmOOoaT/i5MHG0pItK8kVkqkk+UgpClZ4yC8BBHRf
-	 5VqfK7aUT6qXT8s63IHaqZ6UE0FG9w7LbDXeX/S0YpGZkl8m0260UGIOMHe/v7hiKGDa6
-	 Na5FTm+isbvNeN/qeZKtdMnMDACIAhb6xTORJ91jDV1pW4MGn8qjCL9IuVLxxCoPF3g==
+	bh=Z78Zipan/eJKjNd7H3QInV7pDqnQF42NwTiGo/O3ojc=;
+	b=gQsy3fE/dVFm+JxaBnVSKX3aIg1rPun2/Fe2Jh0jY71x8XpM1JPtiW4LHZhXkfSm/pO8
+	 YcuxRfCFfAA5gPtDZGNfBSmt19pp/Jl8+UIUEHT33Iq2mfMvfotK0RY7/dlrEPkysL6R4
+	 nh+T6sg+FbZvADWsXOFNqJFihEwZ0WseUvIUE64mYQCDNlUUBKlfSbTbCJZ/RpskJEyiM
+	 44M+tULXOUWx3p6UVSK8pfbHNA0Mjy91DuuHwcOuXPG3sUqRowesuBSi5c47R3slCINaF
+	 T+xA1RWEMfe3fmn6DxqfKla9Pjg0eo2no1FganmSn0jaS/CVIjWxPiGoy1bUCBvxSYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=NryaBkaK;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="pFUjCDq/";
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776FF606A334;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777DC606A33A;
 	Wed,  9 Dec 2026 16:56:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 776FF606A334
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 777DC606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=NryaBkaK
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pFUjCDq/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1796835402;
-	bh=Q49yGJyFyG8PkqxZZShNOSkm5Gp5Q6QT0faIrntKIyM=;
+	bh=Z78Zipan/eJKjNd7H3QInV7pDqnQF42NwTiGo/O3ojc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=NryaBkaKmVyCnmVWp4w60mCMuGzc7ARuDOFr2uREw2kHOege74fWgG7cyFAnAyaM1
-	 j9OSPDFiuyF0xFE6f88aQ+hnc32ocKDZm7kM//okALif0+ZSkuFVACfyXskbW5gioN
-	 aEBLyrN/z/2OWzUu2kGGTacDmYKBAKqiWtC0+dtDWd2j1sVTHaqi+KL8xDY631V7nb
-	 lykjOn5g5EjRQ2Q5+h4RUkMhrK7uTt5XPlvf27xBsTMI003qVZCz9bAjA6ds0ROd+k
-	 t3LLD7toY4uvKKyBvcnV/5W/811DM3UX5j6RcN/qH90O2SsIvxCT5IKzhqN4cZ3/EW
-	 60wbTErL+8amA==
+	b=pFUjCDq/rHSTK4KgYapUCyQjh1Ltht9D9CLgKrRd7Kkb44xpFmrcQMhayb/YuZfGy
+	 cmW1bUeuwUqAQ+65HLVn7Qipwl9537cn+Y5dGY0EalOdVeG/l/oUOFdLet0BaK+cs7
+	 ed/ISxNRa/fJNIigY/fmaZhe6creWKsnioZbA0loCtPfP4IadRhonLBPEgHFGHsDG7
+	 UOkBZIi3+sS7kZTr18Si26nZiTrJrW/xGW8H9L76/E14j9cdi+AjG3WJB/NNKfWogh
+	 NFcA3kBd0slQgztElJV22KyTypwmaELAFT9EHRUsrUuK5fkBjiy62u5iV6hW962K2g
+	 SolhbDobTlnig==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jl26x6s8CzbpG;
-	Wed, 09 Dec 2026 11:56:41 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jl26y1mytzcmc;
+	Wed, 09 Dec 2026 11:56:42 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: peterz@infradead.org,
 	tglx@kernel.org,
@@ -66,9 +66,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	linux-kselftest@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 2/8] locking/rtmutex: Initialize the ww_mutex context of a waiter
-Date: Wed,  9 Dec 2026 11:56:31 -0500
-Message-ID: <20261209165638.570115-3-mathieu.desnoyers@efficios.com>
+Subject: [PATCH v3 4/8] locking/rtmutex: Do not stop the chain walk at an owner whose top waiter changed
+Date: Wed,  9 Dec 2026 11:56:33 -0500
+Message-ID: <20261209165638.570115-5-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
 References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
@@ -83,56 +83,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rt_mutex_init_waiter() does not set rt_mutex_waiter::ww_ctx. Only
-__rt_mutex_slowlock_locked() sets it. So the waiters of PI futexes
-and rtlocks keep the 0x11 poison of CONFIG_DEBUG_RT_MUTEXES, or
-random garbage without that option.
+rt_mutex_adjust_prio_chain() stops the walk at an owner when the top
+waiter of the lock just walked is not the top pi waiter of that owner.
+It assumes that this lock does not set the owner's priority, so there
+is nothing to pass on. But the step at that lock can lower the owner's
+top pi waiter below a waiter on another lock. The owner's priority
+then drops, and the walk does not pass it on.
 
-The futex code for FUTEX_LOCK_PI performs a RT_MUTEX_FULL_CHAINWALK
-during locking:
+For example, O and M are SCHED_OTHER tasks. W is a SCHED_FIFO 50 task,
+and Z a SCHED_FIFO 20 one. At the start:
+- O holds L2.
+- M holds L1 and L1', and waits on L2.
+- W waits on L1', and Z waits on L1. M and O run at 50.
 
-  futex_lock_pi()
-    rt_mutex_init_waiter()
-    __rt_mutex_start_proxy_lock()
-      task_blocks_on_rt_mutex()
-        rt_mutex_adjust_prio_chain()
+Then another task switches W to SCHED_OTHER. The walk from W gives M
+the priority of Z, 20, and stops at M. O keeps running at 50 until it
+releases L2. It runs ahead of real-time tasks of priority 21 to 49
+meanwhile.
 
-With PREEMPT_RT, rt_mutex_adjust_prio_chain() then wrongly assumes
-that it is a ww_mutex, due to the garbage in rt_mutex_waiter::ww_ctx.
-It does not report a deadlock, but expects the caller to handle it.
-Two threads that each block on a PI futex the other holds then sleep
-forever. Without PREEMPT_RT, the second one gets EDEADLK.
-FUTEX_LOCK_PI also blocks on a chain deeper than max_lock_depth,
-instead of returning EDEADLK.
+Fix this by removing that check. The next check still stops the walk
+when the waiter of the owner on the next lock already has the owner's
+priority. Then there is nothing to pass on.
 
-Fix this by clearing rt_mutex_waiter::ww_ctx in
-rt_mutex_init_waiter().
+With deadlock detection on, the check only stopped the requeueing for
+the rest of the walk. The walk now requeues there too.
 
-With this patch, FUTEX_LOCK_PI returns EDEADLK in both cases. The
-futex_lock_pi_inherit selftest added later in this series found
-this, with PREEMPT_RT and CONFIG_DEBUG_RT_MUTEXES. Its deadlock and
-max_lock_depth cases cover it.
+The case top_waiter_moves of futex_lock_pi_inherit fails without this
+patch and passes with it, with and without PREEMPT_RT.
 
-Fixes: 6467822b8cc9 ("locking/rtmutex: Prevent spurious EDEADLK return caused by ww_mutexes")
+The Sashiko AI review of a series on SCHED_DEADLINE found this bug.
+
+Fixes: 23f78d4a03c5 ("[PATCH] pi-futex: rt mutex core")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Cc: stable@vger.kernel.org
 ---
- kernel/locking/rtmutex_common.h | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/locking/rtmutex.c | 22 ++++++----------------
+ 1 file changed, 6 insertions(+), 16 deletions(-)
 
-diff --git a/kernel/locking/rtmutex_common.h b/kernel/locking/rtmutex_common.h
-index c38b7bdea7b3..1f56d40c3e66 100644
---- a/kernel/locking/rtmutex_common.h
-+++ b/kernel/locking/rtmutex_common.h
-@@ -218,6 +218,7 @@ static inline void rt_mutex_init_waiter(struct rt_mutex_waiter *waiter)
- 	RB_CLEAR_NODE(&waiter->tree.entry);
- 	waiter->wake_state = TASK_NORMAL;
- 	waiter->task = NULL;
-+	waiter->ww_ctx = NULL;
- }
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 11dfa67352d5..1e87d177b502 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -806,23 +806,13 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
+ 	 * Drop out, when the task has no waiters. Note,
+ 	 * top_waiter can be NULL, when we are in the deboosting
+ 	 * mode!
++	 *
++	 * Go on when top_waiter is not the top pi waiter of @task. The
++	 * requeue [11] at the previous lock can have lowered the priority of
++	 * @task.
+ 	 */
+-	if (top_waiter) {
+-		if (!task_has_pi_waiters(task))
+-			goto out_unlock_pi;
+-		/*
+-		 * If deadlock detection is off, we stop here if we
+-		 * are not the top pi waiter of the task. If deadlock
+-		 * detection is enabled we continue, but stop the
+-		 * requeueing in the chain walk.
+-		 */
+-		if (top_waiter != task_top_pi_waiter(task)) {
+-			if (!detect_deadlock)
+-				goto out_unlock_pi;
+-			else
+-				requeue = false;
+-		}
+-	}
++	if (top_waiter && !task_has_pi_waiters(task))
++		goto out_unlock_pi;
  
- static inline void rt_mutex_init_rtlock_waiter(struct rt_mutex_waiter *waiter)
+ 	/*
+ 	 * If the waiter priority is the same as the task priority
 -- 
 2.47.3
 
