@@ -1,95 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.2
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796828020;
-	b=5krxFRWCtOomrDRlBTHQOf1kusubFS7EWah3QjuWuOVsRh9AJIys+9mhgVpoZxUMLnE4
-	 zUTp0lcuAtK9p9r99rdmFDEZMSBfwQVpXc1a+ND3mD3uor4KOIdZHnGAqpGgZw2+mHCE1
-	 R2GvrQ3IjEfMzDuxVBd9BlzWW5X9G60iMCfZbe16H9EPd51pZtDWnmJUDSAZ8lcB2Rn81
-	 FNhGqVTaKCwt3aMwUt6GPqNCY/QinEPB+Qinizm9fklfJ/PphW9vR2EnZHIEtD5BgmkT4
-	 K3qOvqb4VC4MZnLG/YZw7FQbJJbc0C9JeUCuPrmGkHyfR6oMP9msnlB7/YFTHrfjq1g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828020;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=evH5acXmRVC//K/sl6axAPQPlBj07Zw2bKxl5vAtTNw=;
-	b=JMQ2ouj1ifD2erDiLM5jtsR2pRS+scowHWwoI6ibZrsivMtmXiVyPFFFWpb1cLiK82QF
-	 KzpxtNWjXj2ObAgj3eKoVANU80XHz0QqwNAz7DU98YdRbpT07M1kdd7zLJ+Jl2JRzoFmY
-	 zsoNzdDdxA0fmxtMeh3WYfKh4EFaqDPkfJiFF0TNFmJPn3ymvYcOS96zz006PMAzqn5B0
-	 4JC68sxSIqQC7Sk6OR0eDclGqTK5vSk+yTIkQ1d3oHu0Yyz5P21SjDoo1FOFD1K4bdquL
-	 tAN6Vc2kIaRSeZ7MijWJOKfcYMCn2SG1oYo7bdxBP+tuD8lgPIyhVJ3d1LSasBnBEUQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MLPvObxO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.2
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010002.outbound.protection.outlook.com [52.101.56.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796828015;
+	b=j/4v2ID6IIHvPpqf6tQsdZEMj5s7bZs+XxI+6K6pfYqUxbF1PqzXpuxir905HOdMs29e
+	 UVnbLjs7uJKcXXTtm5FwqAlCB0cdfwImg1ihp9XNescF4K1o9tJ3cVV/yWujLcL5qWbp6
+	 OV4ABVlwkz7eHVm3yq6XFpqNf0/yLwnpfQn5IhhHbHH25Mwlq3V7VdLZ3FPBNP2zVtDTo
+	 3rViJEEMSDQr264OOul3vrZWp0sKPxRbHpDx2ddObOv5xinOEYUcLgOO6PBum++vKvBPD
+	 NIX2lBrjWZbXIrAvWQaLCPhpsoOfQmClMgKGIRcoSaBP9r0xwnkuSARzMXRL3Z+OElA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828015;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=E+GmoikyvcPbLgMwpi7XsdTsI6hPR09ctLdKHINFOxc=;
+	b=EKyPQbhO2Im+ibSHadhVU745GS10CLcOVW5aNFl9u3zYX3oU7NF4hAUWeVOeQrKw3rVm
+	 Sz/hBtrQGr30qAHNdDWVl3F349dT7WwvkmtyYUwRRx58gqmVCI+pf0oZjkdp3NwP0g+Pb
+	 SRp0VrLgp+BUP5rYCCVE2oJsXuZiRt/8/Ma0fZJL93d3osl8NGyb1c5kxQUGRSevt9b5R
+	 yrNKManizeGREUX6sBWZtZk1WNhL+LsbK17YgddvXAPyoNJOHeW2cyBJX3BvfcDqP9SZb
+	 XM0ADuD7MQzbdReHbFqBLnGul3VcSAjAndNEfwhWRuQHXsqy84zSjCzxSqcrYOCtv3A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNXJOPRw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E8D160A3808;
-	Wed,  9 Dec 2026 14:53:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E8D160A3808
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAAC4606DE0C;
+	Wed,  9 Dec 2026 14:53:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MLPvObxO
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HFF0S+NXH16DvCFen3IQ5ZgrfMebvhKTafEf5wzYTdmVHkQDbo6d/fCELsT0PpxO/EF3dwCP2IiMNTNSddnbpZEJECDsdw/++LvyeRwmsT3mjgatZvyxJKQ3GsXIsfToQZJ4eEwHV/Q+a3Y+FFUalUqWzJBrYPd3oOxPUaUje7DN5tO3UKdkb3PLr7Vu0CgUU+TfZGR04z8Cl0FENkfJfmNGv8mBCSsuu7GsA0w9Cps+jW0zx9PAQB2Fs/TJ2KuxX1y8u9S5xpKnGL323J/1J9mdiq1twfbzxDB7OvPqY+Gek3fOkdqbSyPp3s2kvWEfkWiLz7N1+MK9oEkwYG2EhQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=evH5acXmRVC//K/sl6axAPQPlBj07Zw2bKxl5vAtTNw=;
- b=ceN6Im/dNpM++8tzZTj7OLQrGHy0od9cBU45UbCzAY5cl72bSoNGYcKNq8CuCCc4e1tbSsPFaGTofaFATu/k2hhjU+DLexhu4FvMJzN+HMYSaOET/Dn9GsHoZVnTjkwmAt/RZ9ynDJU8+RxRm/GYjfG9Pry2tMawOCofFpvPiqvcx21kQPlR9EHKLCdgjY8HO5WaCpWmVbSJDuJ4R/Tksk8a0rfbuFQ6XT52oke1GFYwKS+7xzIepNj/8u9uSvpYk5hnJeaKZiNSkMUHAmmqD+3Hx5Sin+/dlCdzu+GD+5l1g9KXhEOirOPFCW8jchOwlLZSjwu1Aco2kC/MXi9l4g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=evH5acXmRVC//K/sl6axAPQPlBj07Zw2bKxl5vAtTNw=;
- b=MLPvObxOpgF8FUX1/ICV30I/QGZsfdgeYQWQS1LfMBnn0GcNj3Sa65OSBUpjiFbSBQ3yw5iqoBODSH8FNeRrFLJjioF3AqxaTDsyveLFKeA8RC9FFtYy4vLDJMTGvcC8Ie57XxOyjNCrt3oFDhkaxeciYD9ah3ZS48rFN7X9pSKxxKvfhUVxZO2k2RPovyYxJ0M5tMH5coVcN/vD+F0bJiZiwLfVsaBavap3srdI0e1ki//Y0kCS6eH/ciRL4gJWuSi9REvgTp8tLmBg7a7DMY9a2y+VyxWEo0H+E76pxzFFx+tiMo7xUFaOe5DcYQxysNFD6K6IYtM6T0desleVKw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by CY8PR12MB7657.namprd12.prod.outlook.com
- (2603:10b6:930:9d::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 14:53:34 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 14:53:34 +0000
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>, Kevin Tian <kevin.tian@intel.com>, 
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
- YanXin Li <fadouse@pm.me>
-Cc: Robin Murphy <robin.murphy@arm.com>, Nicolin Chen <nicolinc@nvidia.com>, 
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261122-b4-04-iommufd-mmap-uaf-v2-a67fd4229347-v2-1-5c108f208c89@pm.me>
-References: <20261122-b4-04-iommufd-mmap-uaf-v2-a67fd4229347-v2-1-5c108f208c89@pm.me>
-Subject: Re: [PATCH v2] iommufd: reject mmap() of not-yet-finalized objects
- with iommufd_try_inc_users()
-Message-Id: <179673966464.849735.2672822518891324765.b4-ty@b4>
-Date: Tue, 08 Dec 2026 10:21:04 -0400
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-ClientProxiedBy: YT3PR01CA0116.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:85::6) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNXJOPRw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31CBA1F00A17;
+	Wed,  9 Dec 2026 14:53:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796828015;
+	bh=E+GmoikyvcPbLgMwpi7XsdTsI6hPR09ctLdKHINFOxc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=oNXJOPRwbgwiEX6eEHCZEBtYTSjbXe34RG3NTUiAP+Jzyn+BijWBHMvwUpitoX1iU
+	 DPjL0jAiRgRb1/qxQwwUGxd2KiE9lGi9pQw3TwYXifVgjYhKcJbN+ZMbN35YLolZeL
+	 ajW5BuNuLebQ/oPbA52RWrPsQAaRR8koQsp+TPDxsPizeMFG3AinXyDeCdYUd/S1F+
+	 pV7EaVs8TrDn7QIHgAUKoFlnG47GHBWTG8iEsOad99AFuUyqCKH0JyMB2jBV1ZH0cz
+	 Fe3V+hwwErw1LMrMjxfcSV/KCSaHb5AOrVNBI82kP6W4xZF7nTno7jqXphgy5o0ERM
+	 VDPDLZPX/yM0Q==
+From: Christian Brauner <brauner@kernel.org>
+Date: Wed, 09 Dec 2026 15:51:55 +0100
+Subject: [PATCH RFC v3 12/26] selinux: revalidate inherited files before
+ taking exec_update_lock
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,80 +53,208 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CY8PR12MB7657:EE_
-X-MS-Office365-Filtering-Correlation-Id: 27dd80c0-bf5b-430f-f20c-08df560431ff
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|18002099003|22082099003|10067099003|56012099006|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	wvpSLLiO63XvGYhOZ9P8gdCBvHHiYYhG9n3vNs+GJGIMt2FK1AvmTZz1Wwyu/ViEzopJqvRSJ5s9EcpDlgjaN1j4vvBkJfv34PFHOH+SWr2ilqH/vsbyfCMzxeuMdI5vD9hGEb1m3qGryglOmQBW6wxnkWRzIZjqrN65/4s3McRrQwoLSznPEjXwINHvY71mcHFiqZh2kql/oYFhJ2BBO0JMtVwfZ7ADKOr0gZHPunyDZjjiNK50eJrQzh2ZmMRGyU5AU8u+wlMnfIsAI7RTMShD5CeRaO6DPf6QP4+IaXAk1xgVunNCAxzW6shkOa9ZnaIT6OLcKj4MZy98m9CMybBB4qo80UgbUAf7qhSSiUBp4uo8BpNHgL83s+F2GNB6XFZBebG3MXbzteLDPMIc2g2aaKeTRiJDJArp0ZA+iJBHSSlEOcgBJrisem34ZnerjrxVhKbr3ptQIYEbl1nkk+yYz/OGeTHAXpCxyIRhK6u6mpphUObC6od3wncEvUHPTVxBHp9wW/JoTr3qe8Z4mY7nyej86559syNCGOhzTZ0NBxu+WDgKYr2mukSlR7FCd04UWCUBmQfyiQV3Hn0bNvOzMlUu4skcfTbO1z2Fk0G8n96nKaf9zW9W5AtqfG+nXZ0E9kW20reS6qZIfg3YtOYjuZVblOZK2vaBWOpspwc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(18002099003)(22082099003)(10067099003)(56012099006)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?YlN0dWxkQTJ5L2pjRUhWenVybHVoUEhtR3krY3FvVzFwT3JyVFN2OHdsSlJT?=
- =?utf-8?B?eVBwczZUZnA5YTEzcUFMbXc2MklzRkdmSE9NOHJPd0tWMmsrTWVoditOZklQ?=
- =?utf-8?B?S2YveGd4Zjhpblduc3djZGtoOGx1NnEwTHBzeUoweWJiYXdxVzhQb3kxN0VL?=
- =?utf-8?B?RUdQbjRuNmpyek5OS1kwckVUdDYxZWJkV1JyQ0tuclpWVGVQTU1FcUlVcFFi?=
- =?utf-8?B?bkk4dmIyZmF1UWlTT1JUdUcxQjB2ZUYzMk1pdmtOZXNiNVlBMzB0L2h2QkZy?=
- =?utf-8?B?dm1BMzNsT2RrZFU2U3BCd1Y1dVdFYUVWSjFldm1CYWk0ZWV2bzNPRi9TRHJO?=
- =?utf-8?B?UzF0MXRTY2lCK2FnOE5LSy9oM3VlamZCc1lzUmNZY0dtQVVXb2JZTUducUQx?=
- =?utf-8?B?cGU2Z2pDZlB2alRxOW5QV0pFRzNwN2laV2NOM1dMQXhSbUxYNytVQ1ZZdmZZ?=
- =?utf-8?B?WjJsVGNsZHJzWnN0Qitsd3czcWd5RWx5S29BeHFUZHBBL3lQa2ZoOStQK241?=
- =?utf-8?B?eE44Ym9wc3U2RXQ4Z2pleldjb01Bc01WUHdoekpYS09QQVJBOW5CZDJIcGhH?=
- =?utf-8?B?VWI4TUtwb0s5Zm14VDc4ODhuSk5ObkVMQ3hTK3pmbDJIaXc1OTJLek10OW9x?=
- =?utf-8?B?UjM3VFoyT1JFbWR1T3EzZkRiZzBoekFJZVdFVW5qRGdqNnN2YXN0TmV3NGZa?=
- =?utf-8?B?a2pUR3hTRmg0R0lRcnM5QUxSQzRnTUpKdmMwNzJmcHBLdFJseFc3N1QvWUNG?=
- =?utf-8?B?eDVHWjIzVVprMFIydzc2c0VNYldVY2MrU0ZGUVJ2QlhVbTdQSENhdXNDdDBZ?=
- =?utf-8?B?N1lRMzNOdHpwTlZ3QlJQaWFaOHVzWDk2WUcrVTZCdERScGdtYWFlc08raXBX?=
- =?utf-8?B?UHIvSzdPRlJSQXc1WHZKcFFPazVhNm1Td3RhQkZPK2QxVmduQkdIS3J1d1JW?=
- =?utf-8?B?aVVKc2lGM0NOZUdyVFg5emNoZlhGUjVyVDA5NG4vUjNNSno5VE1nbnBBNmxH?=
- =?utf-8?B?dFRXR3p0azA5eEkyQVdwMmlqR3ZXQyszalVzWnBoSGc3YUxuYnJXa3ZoVG8y?=
- =?utf-8?B?OEsxQXNkQlVIa1hadEZLSEc5VHQrRTR3VmxvTGk0UDlRdHZiandxQXRFdDhB?=
- =?utf-8?B?N0ZEMkgyRGNzM1FCRUNHL3Z0VjRsaG9rK09JZFZsYjk3NzdGd0hLdzJaUkNq?=
- =?utf-8?B?N3NMQlcvMHcvMzFJLy9GUGNQQkVFaVlPVG5UQTFKNTUvL2hBa2E3eGcyRHZz?=
- =?utf-8?B?NGRHa1k2RUdpNHJMMVdVU3FDOTJTb1N2ckRBcFZoR3F2b1RDQ3V2WVN5YWRV?=
- =?utf-8?B?VU5aUS9raGlJNzBib1liOXdPVWNIU1psMW5SdlJkVUFKNCtIUzlsV3hCcFYv?=
- =?utf-8?B?Q25jN3hvQUQwM1FUU0ZYcDlzTk8vVXJxNkMyL1A5SkRtbG9WVEh6bmJJREQ5?=
- =?utf-8?B?Rngwd3JYNjJxdUkycHFNT0NyVUJna2dlOEVpczFoY1YzcVFidGI4bGk1SjJ0?=
- =?utf-8?B?eTg4Y1dHSXl0YWs5UEdnVEVRR2M4T2krbEFsOXpjdHp3RGJKRXJnbnFBSVRk?=
- =?utf-8?B?WHFVTUREUXh0eGxZdGdHb3JNNERvRTBJSC9XQUNRWVUrOUJ3Qi9MWHZ3dEZm?=
- =?utf-8?B?NGR4WlpvYzJjTlhuOHhCR1dleWdJVXp6T2l0bkpzcitkaU40YW1nWFlHTVBF?=
- =?utf-8?B?ejdzeVZhWU5XbEw5OTl3ZFh0OXpJT1pqRWZYOUpGV3Y3UHYwSSt5UUV2UUZY?=
- =?utf-8?B?ZTVKM1FNQVlHTFZlV2Q3NTBJTjZQbE1RZEI1bUd6SHNGbU1NTCtKdk9rSEgv?=
- =?utf-8?B?dmxlRCtpMUtaTXIxUU5sbXJyVnVJa2FGK0pING5Tby9zcDAraHNCQ2dkUnZj?=
- =?utf-8?B?NS9JRDRqYVVUVVZFYVA4ZkpqVjJlc3p6Sk9iOTBrbWtUZFg0bmRRdEpoc1d6?=
- =?utf-8?B?aGdJN0NXMFdxTGxxSDdyenExUEpaTGgvNk1wdHhJVyt6N0IxbDAvUGU0WUZz?=
- =?utf-8?B?cmtqWERmZUZ6SWRsaXdHTGI0RUdLUEdiQ1RtL0pqb3dlb1RoN0R3eTNkQTBl?=
- =?utf-8?B?S0gxTk5FQ1liaTEvdTAreGpHZUhkQlhYSitwSk1EOVR1VnNhNU51NGs3eVF6?=
- =?utf-8?B?UUR5aW50MnRaZDBRdVhpc0QvalI3WWRwdEVJZkxZNnhuOXJFam1Hdll0V3hm?=
- =?utf-8?B?bUdleHF2TWFtYk9tM1FKMDBoQUZUQXNTUEtUNm1MaUpuZVdaTDdib1Ryb3Bj?=
- =?utf-8?B?SG85enNtN3czY3ViRGFJQnVhOERrbkZOYXBsVkRJZENOZ3pCcDZmV2ZVazkx?=
- =?utf-8?Q?QYzjVQ1BpW8GkuFq3t?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 27dd80c0-bf5b-430f-f20c-08df560431ff
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 14:53:32.9662
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: K7OFCuvFnN0jvYxRrtc9p3wXdWGCQW2NcWlfs/RvOV3c9Ffjoc0c3bRUpbXKECLf
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7657
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-work-exec-update_lock-v3-12-c581732d7247@kernel.org>
+References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
+In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: Jann Horn <jannh@google.com>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
+ selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
+ linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
+ David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6343; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=udUcaRc3DH/+bBb4OFkfUO7YoTBQRnYe4YLeIiShRIo=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsm2Gp0elN8yYKneCnyjxzsmR2aNKRQAV0wO
+ TfNFeUQAjqJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrJgAKCRCOsFbVPuyx
+ LQjQEACA8+0oTDzBED0nQXA3XdiZKD9fVhXcJ4p7ujU6lfK/6+1BwJ7M+OSfHNVLCL200ek6HYe
+ W6QmZw6nF9MbMkPTWBsPd/cMD9yX2VjBAR6DRy3GyM8XYRwiMqPZhE6anKp5SOhX65v9kwnhvkt
+ 2d6bfQGBBBbaBdQMbV+2mHTOpEZ+YiTM5UTuMtCkq/tlLkTnaVGrdPN+h9gr1yNCg4ylZZ6FBze
+ yZUm1WOuf5ktB6IHBUusdn28fmlsRkrCORhSraouvwoCJjnp9QPi4kO18nzEo7yF2/UYPnlfm8E
+ d030pxkyymms8Da7pGo7V0+MsOJt4A/XQwe2QpXMqpvL3OXkMy268myIVHbpzKTvzDo9mT3xLc8
+ KKWLuq/yptYYr8cInDU9cIFIHks5a0UrmyKIrQtBTSRkj3GGCiWo3lBB/jpyKexbqJFHtPOoBW1
+ wntvEx0irMgtHw+PxyVaY7u16MsB3mxp6JRuV/EjfPbzHpuEVwkmcBuUi+R3yOIIfwTcaFPmwS8
+ +LWI5GzP07nmiRMd2Z1tLbGe3P4bpoq++ZnLHuP2ISBRnWsut0Y4i7HDSQsSSdBuzV/u7YcMQbr
+ f0pawxmQvxubQs+peXYVO038cnFBcr4GvsXWYVUO0M0yKMtO3jE4GeCVhTzjkM6Y9ZjMDQwVE2Q
+ +vTS7SHMm35xs7A==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
+When an exec transitions to a new SID flush_unauthorized_files()
+revalidates the controlling terminal and the inherited files against the
+new SID. Files the new SID isn't allowed to use are replaced with the
+null device. This is done from selinux_bprm_committing_creds() which
+runs with exec_update_lock held for writing.
 
-On Sun, 22 Nov 2026 20:46:37 +0800, YanXin Li wrote:
-> iommufd: reject mmap() of not-yet-finalized objects with iommufd_try_inc_users()
+Replacing a file closes the old one and so calls its ->flush() method
+which can block waiting on the filesystem. So a hung filesystem blocks
+everyone who needs the exec_update_lock of that task. And a FUSE server
+that looks at the task it serves the flush request for deadlocks:
 
-Applied, thanks!
+  exec                                 FUSE server
+  begin_new_exec()
+    exec_mmap()
+      down_write(exec_update_lock)
+    security_bprm_committing_creds()
+      flush_unauthorized_files()
+        replace_fd()
+          filp_close()
+            fuse_flush()
+                                       do_task_stat()
+                                         down_read(exec_update_lock)
 
-[1/1] iommufd: reject mmap() of not-yet-finalized objects with iommufd_try_inc_users()
-      https://git.kernel.org/pub/scm/linux/kernel/git/jgg/iommufd.git/commit/?id=0119a233c42845c49a3d6a112deded6715c54ae3
+With a FUSE server that reads /proc/<pid>/stat of the task that sent the
+flush request the exec hangs until the server is killed:
 
-Best regards,
+  task:se-target       state:S pid:143
+  Call Trace:
+   __schedule+0x53e/0x13f0
+   schedule+0x36/0x100
+   request_wait_answer+0x1a9/0x320
+   fuse_chan_send+0x110/0x250
+   fuse_flush+0x1af/0x1f0
+   filp_flush+0x33/0x90
+   filp_close+0x12/0x30
+   do_dup2+0xbf/0x1b0
+   replace_fd+0x7e/0xd0
+   selinux_bprm_committing_creds+0x1a7/0x2d0
+   security_bprm_committing_creds+0x1e/0x30
+   begin_new_exec+0x6dc/0xf90
+   load_elf_binary+0x12a/0x1990
+   bprm_execve+0x39d/0x870
+   do_execveat_common.isra.0+0x165/0x180
+   __x64_sys_execve+0x38/0x50
+   do_syscall_64+0x110/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+  task:se-fuse         state:D pid:142
+  Call Trace:
+   __schedule+0x53e/0x13f0
+   schedule+0x36/0x100
+   schedule_preempt_disabled+0x11/0x20
+   rwsem_down_read_slowpath+0x186/0x5f0
+   down_read_killable+0x78/0x1b0
+   do_task_stat+0x87/0x10c0
+   proc_single_show+0x67/0xe0
+   seq_read_iter+0x11c/0x480
+   seq_read+0x127/0x1c0
+   vfs_read+0xd8/0x4a0
+   ksys_read+0x7c/0x110
+   do_syscall_64+0x110/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+The flush is a forced request so the exec can't even be killed while it
+waits for the reply.
+
+This is the same problem that commit e780259b54e6 ("exec:
+do_close_on_exec() before taking exec_update_lock") fixed for
+close-on-exec files.
+
+Fix this by moving the revalidation of the inherited files into the new
+bprm_revalidate_files hook which is called before exec_update_lock is
+taken.
+
+Note that the files are now revalidated before exec resets the signal
+handlers. If the new SID may not inherit the signal state a signal that
+the old image handles and that arrives in between is now flushed instead
+of killing the task. That's what already happens to such a signal if it
+arrives a moment earlier during exec.
+
+Fixes: 6650527444da ("proc: protect ptrace_may_access() with exec_update_lock (part 1)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ security/selinux/hooks.c | 40 +++++++++++++++++++++++++++++++++-------
+ 1 file changed, 33 insertions(+), 7 deletions(-)
+
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index ebad9760038b..5c964602b110 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -2480,14 +2480,12 @@ static int match_file(const void *p, struct file *file, unsigned fd)
+ 	return file_has_perm(p, file, file_to_av(file)) ? fd + 1 : 0;
+ }
+ 
+-/* Derived from fs/exec.c:flush_old_files. */
+-static inline void flush_unauthorized_files(const struct cred *cred,
+-					    struct files_struct *files)
++/* Reset the controlling tty if the new task SID isn't authorized to use it. */
++static void flush_unauthorized_tty(const struct cred *cred)
+ {
+-	struct file *file, *devnull = NULL;
+ 	struct tty_struct *tty;
++	struct file *file;
+ 	int drop_tty = 0;
+-	unsigned n;
+ 
+ 	tty = get_current_tty();
+ 	if (tty) {
+@@ -2512,6 +2510,14 @@ static inline void flush_unauthorized_files(const struct cred *cred,
+ 	/* Reset controlling tty. */
+ 	if (drop_tty)
+ 		no_tty();
++}
++
++/* Derived from fs/exec.c:flush_old_files. */
++static inline void flush_unauthorized_files(const struct cred *cred,
++					    struct files_struct *files)
++{
++	struct file *devnull = NULL;
++	unsigned n;
+ 
+ 	/* Revalidate access to inherited open files. */
+ 	n = iterate_fd(files, 0, match_file, cred);
+@@ -2531,6 +2537,20 @@ static inline void flush_unauthorized_files(const struct cred *cred,
+ 		fput(devnull);
+ }
+ 
++/*
++ * Close files for which the new task SID is not authorized. Called before
++ * exec_update_lock is taken as closing files may block in the filesystem.
++ */
++static void selinux_bprm_revalidate_files(const struct linux_binprm *bprm)
++{
++	const struct cred_security_struct *new_crsec = selinux_cred(bprm->cred);
++
++	if (new_crsec->sid == new_crsec->osid)
++		return;
++
++	flush_unauthorized_files(bprm->cred, current->files);
++}
++
+ /*
+  * Prepare a process for imminent new credential changes due to exec
+  */
+@@ -2544,8 +2564,13 @@ static void selinux_bprm_committing_creds(const struct linux_binprm *bprm)
+ 	if (new_crsec->sid == new_crsec->osid)
+ 		return;
+ 
+-	/* Close files for which the new task SID is not authorized. */
+-	flush_unauthorized_files(bprm->cred, current->files);
++	/*
++	 * A session leader that loses its controlling tty hangs up its
++	 * foreground process group and so itself. That has to happen after
++	 * the signal handlers have been reset so the tty isn't revalidated
++	 * together with the inherited files.
++	 */
++	flush_unauthorized_tty(bprm->cred);
+ 
+ 	/* Always clear parent death signal on SID transitions. */
+ 	current->pdeath_signal = 0;
+@@ -7695,6 +7720,7 @@ static struct security_hook_list selinux_hooks[] __ro_after_init = {
+ 	LSM_HOOK_INIT(netlink_send, selinux_netlink_send),
+ 
+ 	LSM_HOOK_INIT(bprm_creds_for_exec, selinux_bprm_creds_for_exec),
++	LSM_HOOK_INIT(bprm_revalidate_files, selinux_bprm_revalidate_files),
+ 	LSM_HOOK_INIT(bprm_committing_creds, selinux_bprm_committing_creds),
+ 	LSM_HOOK_INIT(bprm_committed_creds, selinux_bprm_committed_creds),
+ 
+
 -- 
-Jason
+2.53.0
 
