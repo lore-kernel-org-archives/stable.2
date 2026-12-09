@@ -1,93 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834240;
-	b=ER25XxJd+wtaBcPHbyaG4Oftz2bqUUb5952tKWMA/WjwoLjztW63uFmz+jtvrk66S0hm
-	 7Ex4qLI4/1P6QvvMDyE/WsGP31rV74k8gu+kHvrbnnPQPaWd0Rj0wt7Se+7koRw30Gz/M
-	 4uSZDKFLTGD/M8xfoDISx06mXR0teSR1f6xRIOfcWPTV7D9YpefhQ0rPDvCD/X0yVG/JW
-	 DxqcFJGpwvEP6qlcbhX8WYnfJe3uz/vPGEP7A4jjcZ+qLb23IsHBIoeGmfiAjznfs0puw
-	 BlCOEedgUV4e7SAew47g+4GkcSj2plWaQGjaJ4jWKbmmjNQAIq9loay9ljOYXg5VBJw==
+	t=1796834250;
+	b=T++pn6aQwM3NjRFXReUQHG6JsiGPKbioe9H0PCuO4Z7IK0lZQbRhUvDKPectMuA3RBUU
+	 o+ZBdaYrXIBktOhTiJZDmYW3XZGppK83lt/VXLsekKifQMoosKnHyxscCA003Fzoc+aHO
+	 1g2revKBD6S185RwlVfEjM/SmoX2Bip/bz0Dfhb8Y7ISQogi5TTJ/ayPxpzKLANDNznfg
+	 xFa6ycK/+yjHPfwQ6S8uYiBhFNQQW9xUQZ3NyFu4tBt+RgapGb6SAjjUO7Mpe3inO2xop
+	 3HVc48A1mJXYyCS4el7xu7Xfc3I8T8T11JBWOYOxDfCghTBHMyjYLjLqzxxmKPpQQKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834250;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=qvvzN79+j3BPJuFRxFER2Qb+/P3CMO4+vr0UNllBnbI=;
-	b=TzmcDpITWChTuet8V26AwLioXwQ1KAMXwecTINEetzqOSlzi/XDjliaLufA+UBkZpe0Q
-	 8+726eW95wXeefBFqgFldG/rdV/KJ6yB8YNWNcai1Y5dLfZFia9IdIglusUhpT8/mtY/O
-	 4aDNeL0ymTiv4qnSob6lhjx3vC4oaCsckGWsJJ+it7YT7JNsndXCN32P5MS8k9S0N/kO6
-	 XW2is77th50kLEln+Y4O/+IYFXUB9kCdRz7vtnonERS6/O2zRwcGOxavAjSVsPbh+PWoJ
-	 HX31pUMWyuQlopUwYHUCQmCfhD+LI9hZXgPq6EZf/wezza60i7lRjJVIDU9jtfzuoBA==
+	bh=HwuB9bH8NQqCcGIXJO59G4mK4MpkuZ9pSdckln4cEl8=;
+	b=DW4Bt7tuuMJFpbNOtkKEDqJ81yVVk9U0MFrUwHWxPQgvqtg9ncCQkrTR4WaWUIKpZv4r
+	 gR1gQMdES1nXobz+iwVvBDc4SE8tqs8qW0pUo6pN9eLfStRCGBCB3P+4JHyuO+qARIk3U
+	 NLY7aWzK3ZbDDkePvUDVIxT44HzzEyiW1JPK28vANNhWD6FcBARjHObEH4YGntNNQq52W
+	 Yg1RjZcl6Fp2x0UQh6zT6BNQpN6GXNmBhiZ41u+sXvlY7fxMDNYiGtdHw43SHcEwdX6Xx
+	 pJx0i9lR6gigGK1GqnTpSXhJg+O/xNeHsaZQZIY/LNpoMIEHwgS6fKZA69amn2DKDKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DhXI0HFo;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DW6d4+qE;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D7E4606A32D
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 16:37:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D7E4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09497606A335
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 16:37:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09497606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DhXI0HFo
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cc751eddf25so739841a12.3
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 08:37:19 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DW6d4+qE
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso815525f8f.2
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 08:37:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796834239; x=1797439039; darn=vger.kernel.org;
+        d=suse.com; s=google; t=1796834248; x=1797439048; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qvvzN79+j3BPJuFRxFER2Qb+/P3CMO4+vr0UNllBnbI=;
-        b=DhXI0HFooMrAKT2kGZuRI8JBd1dp+sAa27ZFe/1u8ubiT5b6U60mDMow+reVJv2vEd
-         /6C4rol6DxucepLfyD9sHqAfONsQongR1SRjljuetx2CTteQcVWf8maNcp7Pp0VkKJZk
-         tnloqDJlhHNL8tiWRIWKS1g7GETXqknIr0VvaYT7hXawKyRJt7L82sqexusJaUCdlRIV
-         vU3tkitkxtiaglCfLwIIpjBlmBqSzqbAsQJY2b/zSK1yYgyYxzjuO3rIjNwrATDZj6Ne
-         EVBfusoA7f0eOb2crlLn/Q1i0pq/WWBua3Hzhz6aurK2JtKBnThP9uWLktxdKVh/2IvK
-         cgCg==
+        bh=HwuB9bH8NQqCcGIXJO59G4mK4MpkuZ9pSdckln4cEl8=;
+        b=DW6d4+qEQdzVnFNwETsBdN/vwSIYQ9jsTWmqSu3q5GMr11+ryOkKpMNLwQiJ6WRBBa
+         H2sy/ZC4ER4EaU+zKAIbLAbOSQ7Ih2DCORf2MUSpvJwocCp+7TdB3aEh0wa6rMbWdMLr
+         IVwgUJ/fmoDRLKZzj2AkOCDSV6xsO+D2TOHtmxRe19aAwpm/yAdBnpBwAvuqUtebamcj
+         sAmz6Lw6gqYExMyEzqw/Uo2f/yngDVyZZcLjWZzQMEU+NekTHMvG6qdpA+VXt8fX3eCJ
+         YpY6ULA/aXT3M64G96OcZxZFzMjjyq8LTzMAcn+Ju04meft4Ch8qFjUOZyVBMrjK2l3Z
+         6y/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796834239; x=1797439039;
+        d=1e100.net; s=20260707; t=1796834248; x=1797439048;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qvvzN79+j3BPJuFRxFER2Qb+/P3CMO4+vr0UNllBnbI=;
-        b=Sq8zvdDk/JH/IMfGZFW4IWDgjsoqJcr598hLqrCAsv3msb/uB+sbdaEhPuUTiR66s7
-         GzHVjmclY6BqKcrw4gE+ybVdjUchPnouG3ss50D8TvL+tM9AM45n0msGbKCc6BoirNp/
-         gDrS3cUTSM9H5EKYk81Pb/dZYZ682iPnCagkRFCrY/4CS32xo0kgh8Sew7Cm6mvxKprG
-         7tPdo94mWg2+wy24yHrr5lxRdy5CMHJfv7tQJrg36i3u3fU/zD2wRD/l2ZgnLUMIsOVa
-         1EEUj2djWtOXMUVbQAQ3Fklg513FhZiHlbJyl+czzn6nt6BKTaclp9tkQlua7iD96XJ/
-         jk+Q==
-X-Forwarded-Encrypted: i=1; AL+hErFjKqUJatu4zv8AVFdWF71XMLKD9OQfIqx/WGoXOGvD6bsQalCxBeoey1bs9+sCKl6tVYWHJkE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9uFiXHBtfrtB+cNx+bqoCm/1bbocpoxJiulAvBqarNsE1KflfV
-	YFvMiIBnDq5ZxFKmbhPh4GC6fazp92H4i8kab9AUNsncnC5zdxUQet1LLuQrRqB9wRg=
-X-Gm-Gg: AZFdTZdH1tnKtLSrYZuHf9EJ+32QaWGxfr9vBcqE0wHdnbBTw4QcKqZ1mFzW1N4Ya2J
-	kRtCmBxwzWuvzVSDiJ0iGtFgYoQeWWH/so+dBbnLgPRj0sPO+9bsGk1jZ8boxEionxzsEbgctFN
-	b2aLO2xJ9TRTTHL83OqBpF0DAqEKyA7xEqWhra1QT+YiRLeq+23H7o+C55VFXpTYUKyErjCZZO+
-	iihOyablYxPNrZY8adNrCB+SGm0cLHEC4/E0WtwqsbDp7/VdCO/yFMQ98WOU+sGpVeEjgwcbckJ
-	aXqvgxlgrzTHLslkQuQAp6pI7O8Lb1yAEABQLk1sZTJA6y33ZoiDgqQPiJp+kpG9pR4gNg7cjQI
-	bOxc8Gh/nKTAu0sEfcvpDza8lJJwznHB/Kx3LJ/U8oYan0M6x6KOuJ3lJGQ5NSqxmuuwlewBOKZ
-	eXbnnbWxwTFpCrO4xCqxz7zCM+TgIihxxH1V4O+fneVYGmyQlvjLhQGYpnGMEG+GkQPLSmwF/U3
-	M1xkBcXmevpRC+JNSmuBalEJUL+fd1OXLQXLXVFpJrZs8xYzcJGK5qjL6C2sf5AvSPuzPrDCETp
-	icVXTsLL/AK1il+tPc17Y7EUyvAL5BtkwckYtwg9T1ICrq6AtDxS
-X-Received: by 2002:a05:6a21:9102:b0:414:254c:866a with SMTP id adf61e73a8af0-41c5c9a0a26mr3353809637.73.1796834238577;
-        Wed, 09 Dec 2026 08:37:18 -0800 (PST)
-Received: from p14s ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce174704b96sm1812035a12.13.2026.12.09.08.37.17
+        bh=HwuB9bH8NQqCcGIXJO59G4mK4MpkuZ9pSdckln4cEl8=;
+        b=1Rpe3JvhfgD2Gb5s8B22yEokF31vy9hA43LYlnD85LTCqtTfLdX5KVZTC8xZwf8a9g
+         Ybxru9Stp7QsxC21YiaNdyD3v5N29WuyJXC0Rhugeaw9XMqn4i6/vJJLjdTlcrKGucwr
+         WXH6edJt6kBB2LBnHNztbkY4S20a1PLC28sfyRumD4R5/4zUsvSVhJkD3d+DJ4sGBov5
+         1ttx26Wvnq+yJ5OCOUOMW6i2JNuhKhqguV6rTHkEGBVaJ0c2Xx0CtKkXu7z949CNKIlo
+         r9OXtlPU/e9pA4VicxChA8F5v42+I/ODbXIUbYWnkmiPWu3W4v5i9yiqzD4n9adpouoS
+         srRg==
+X-Forwarded-Encrypted: i=1; AL+hErF36INxv1ULaXm/pZ+MavtrlsLBPghs76Ly185Y4+N3fH3rHknUPPJ31XHdZopuE8xAWvCMmkQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFo9wAPxFfJPGkNW7SR+VaoQbBOSaEjerpPCOPXqSY6f+BrdtNq
+	3MSJ0SGekV8Wu+2qxec1XvA/H1PMh0/MVr8yWi+FgApBqRF2GZpNTCm1rI+yyMpGYwBGuF1hDkR
+	Uw0YxT3w=
+X-Gm-Gg: AZFdTZeDRfqJfLG489l6qlfUZ5XF1o0L/GHd3Bg0sNt+O44q/QqQ7SB5DrmqyMP1e7c
+	iu7125xxp+u2llgmrUi6TaNbZIyTo+I77NraAKk0qqjyS2X1fQr33sQuexjSwiLY7XXoj0aEFkC
+	4l2CxhkvhTYkQ0cSuoZ17DE/f+EZEXmwroM7Em/eTtWNF+LugGCMEo4T3rgcOipjQVWRxkdQQaT
+	J/oiqU7lsPxkskfuVJJD+oZ1wE/w9/avf4k6MT6b+VyEkaCqXxJcLKG6xsbNV4zIbOsXJlET/oO
+	SzV5QQG12ZonXsW+X5erROkg8DpDhmnmk3+/342xFHs4JtK2csDuzgP9pBHZ/falUMGd0uk1kAn
+	4NcoG24GJd4rZyUpfTMW8vAbCR607RHc5cdzG3jnWvB8G9DB8aidr3lro/UMemR1/JymqcPc4VG
+	0eCJ/M/L/g+hN8jrfAjp0wcF2QJLypr9cGdqvgbdbO2qq6vRZXX6G7wbmNJyaMLulGtJeyCF3Fk
+	+1RxYOYwXnZczFdw5h+7qWQwyzng1Bm2L5tMJMFksZZo+dPsj4KH3mmo1D0R4BWznzEGttBCBQe
+	2W8qmSymZZ3RrCWiNycZ
+X-Received: by 2002:a05:6000:2902:b0:492:7efe:3fc4 with SMTP id ffacd0b85a97d-4e0495f61edmr5350242f8f.21.1796834248073;
+        Wed, 09 Dec 2026 08:37:28 -0800 (PST)
+Received: from pathway ([176.114.240.130])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0295c5036sm7357827f8f.43.2026.12.09.08.37.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 08:37:18 -0800 (PST)
-Date: Wed, 9 Dec 2026 10:37:15 -0600
-From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: weidongw@illinois.edu
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, Zijie Zhao <zijie4@illinois.edu>
-Subject: Re: [PATCH] remoteproc: elf_loader: Bound the program header table
-Message-ID: <axmDuw7WeryMh4CA@p14s>
-References: <20261111-c3-n021-v1-1-17c9151d0245@illinois.edu>
+        Wed, 09 Dec 2026 08:37:27 -0800 (PST)
+Date: Wed, 9 Dec 2026 17:37:17 +0100
+From: Petr Mladek <pmladek@suse.com>
+To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+Cc: printk@lists.linux.dev, John Ogness <john.ogness@linutronix.de>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	linux-kernel@vger.kernel.org,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH v1] printk: clear saved_console_loglevel on
+ /proc/sys/kernel/printk writes
+Message-ID: <axmDvff6zyh0d4Bj@pathway>
+References: <20261127071548.333115-1-xuanqiang.luo@linux.dev>
+ <axhNCyVB6UzOxJe9@pathway.suse.cz>
+ <12c516ca-d2a3-4ad5-9f55-addd7b5de5cd@linux.dev>
+ <axlJaOx63VQDAkeM@pathway>
+ <1933175c-dfe7-4bab-a867-4fb864842fca@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,108 +107,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261111-c3-n021-v1-1-17c9151d0245@illinois.edu>
+In-Reply-To: <1933175c-dfe7-4bab-a867-4fb864842fca@linux.dev>
 
-On Wed, Nov 11, 2026 at 11:30:25PM -0600, Weidong Wang via B4 Relay wrote:
-> From: Weidong Wang <weidongw@illinois.edu>
+On Wed 2026-12-09 22:13:23, Xuanqiang Luo wrote:
+> > Right, these paths would need to clear force_minimum_loglevel as well.
+> > 
+> > In fact, these paths were buggy even before because they did not
+> > reset saved_console_loglevel. They suffered by the same bug
+> > which we try to fix by this patch.
+> > 
+> > > One more thing I noticed is a user-visible difference on reads: today,
+> > > after dmesg -D, reading /proc/sys/kernel/printk shows
+> > > minimum_console_loglevel as the first value (which also matches
+> > > man 2 syslog). If we leave console_loglevel untouched, reads will keep
+> > > showing the original value unless we also override the first field on
+> > > reads in printk_sysctl_set_loglvl().
+> > > 
+> > > I'm honestly a bit unsure which way is better. Would you rather go with
+> > > force_minimum_loglevel and handle those cases too, or stick with
+> > > saved_console_loglevel and a spinlock?
+> > 
+> > I think about introducing a helper function:
+> > 
+> > /**
+> >   * set_console_loglevel_force - update console_loglevel and prevent
+> >   *	other limitations
+> >   * @level: new console_loglevel value
+> >   *
+> >   * Use this function when the user clearly wants to set another
+> >   * console_loglevel and remove existing limitations, e.g.
+> >   * a temporary minimal loglevel.
+> >   *
+> >   * Note that ignore_loglevel always have a precedence.
+> >   */
+> > void set_console_loglevel_force(int level)
+> > {
+> > 	console_logevel = level;
+> > 	force_minimum_loglevel = false;
+> > }
+> > 
+> > We could use it in the sysctl, sysrq, and console_verbose() interface.
 > 
-> rproc_elf_sanity_check() checks that e_phoff lies inside the image, but
-> not that the e_phnum program headers after it do.
-> rproc_elf_load_segments() then walks all of them, so an image that
-> declares more program headers than it contains is read past the end of
-> the firmware buffer. Both fields come from the image.
+> Yeah, introducing set_console_loglevel_force() sounds good to me. And
+> you're right, fixing those paths together is much cleaner.
 > 
-> Commit b32177ead5f8 ("remoteproc: elf_loader: Bound the section header
-> table") added the same bound for section headers. Do the same for the
-> program header table.
-> 
-> Found by an AI code review agent (an LLM-based bug-finding tool
-> developed by Zijie Zhao and the submitter) and confirmed on an
-> unmodified kernel, without error injection, on x86_64 under QEMU with
-> KASAN, using an out-of-tree test module that registers a remote
-> processor with the stock ELF helpers (rproc_elf_sanity_check,
-> rproc_elf_load_segments, rproc_elf_get_boot_addr) and a da_to_va backed
-> by a kernel buffer. Booting it with a 120-byte ELF64 image whose header
-> claims 64 program headers at e_phoff 64 gives
-> 
->   BUG: KASAN: vmalloc-out-of-bounds in rproc_elf_load_segments+0x4e5/0x6a0
->   Read of size 4 at addr ffffc90000035078 by task run/72
-> 
-> i.e. the first byte past the image, in the buffer allocated by
-> kernel_read_file(). The same image with e_phnum 1 boots cleanly.
-> 
-> With this patch the oversized image is rejected with "Program headers
-> are out of bounds", and the e_phnum 1 image still boots.
-> 
-> The reproducer, fix and changelog were drafted with AI assistance
-> (Claude), then reviewed and tested by the submitter.
-> 
-> Fixes: 400e64df6b23 ("remoteproc: add framework for controlling remote processors")
-> Cc: stable@vger.kernel.org
-> Cc: Zijie Zhao <zijie4@illinois.edu>
-> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
-> ---
-> Tested on v7.4-rc1 (05441d697f7f), x86_64, KASAN, QEMU/KVM, with an
-> out-of-tree test module that registers a remote processor using the
-> stock ELF helpers and a da_to_va backed by a kernel buffer. Firmware
-> is a 120-byte ELF64 image, program headers at e_phoff 64:
-> 
->                e_phnum 64                      e_phnum 1 (control)
->   unpatched    KASAN vmalloc-out-of-bounds     boots
->                read in rproc_elf_load_segments,
->                first byte past the image
->   patched      "Program headers are out of     boots
->                bounds", -EINVAL
-> 
-> No KASAN/UBSAN reports on the patched kernel. The code is unchanged in
-> mainline, linux-next (next-20261111) and rproc-next.
-> 
-> The reproducer is not attached (AI-found issue, see security-bugs.rst)
-> and can be shared on request.
-> ---
->  drivers/remoteproc/remoteproc_elf_loader.c | 9 ++++++++-
->  1 file changed, 8 insertions(+), 1 deletion(-)
->
+> Just to make sure I have this right: in printk_sysctl_set_loglvl(),
+> since proc_dointvec() already updates console_printk[] directly, I can
+> just clear force_minimum_loglevel = false on a successful write, and
+> call set_console_loglevel_force() from SYSLOG_ACTION_CONSOLE_LEVEL,
+> sysrq, and console_verbose().
 
-Applied.
+Sounds good.
 
-Thanks,
-Mathieu
- 
-> diff --git a/drivers/remoteproc/remoteproc_elf_loader.c b/drivers/remoteproc/remoteproc_elf_loader.c
-> index da3cddbe7..54e1fd4bd 100644
-> --- a/drivers/remoteproc/remoteproc_elf_loader.c
-> +++ b/drivers/remoteproc/remoteproc_elf_loader.c
-> @@ -46,7 +46,7 @@ int rproc_elf_sanity_check(struct rproc *rproc, const struct firmware *fw)
->  	struct elf32_hdr *ehdr;
->  	u32 elf_shdr_get_size;
->  	u64 phoff, shoff;
-> -	size_t shend;
-> +	size_t shend, phend;
->  	char class;
->  	u16 phnum, shnum, shstrndx;
->  
-> @@ -126,6 +126,13 @@ int rproc_elf_sanity_check(struct rproc *rproc, const struct firmware *fw)
->  		return -EINVAL;
->  	}
->  
-> +	/* rproc_elf_load_segments() walks all e_phnum program headers */
-> +	phend = size_add(size_mul(elf_size_of_phdr(class), phnum), phoff);
-> +	if (phend > fw->size) {
-> +		dev_err(dev, "Program headers are out of bounds\n");
-> +		return -EINVAL;
-> +	}
-> +
->  	dev_dbg(dev, "Firmware is an elf%d file\n",
->  		class == ELFCLASS32 ? 32 : 64);
->  
+> > In addition, console_loglevel is updated in:
+> > 
+> >    + kdb_show_stack(), kdb_dumpregs(): I would replace the
+> > 	console_loglevel manipulation with
+> > 	printk_force_console_enter()/exit(), like we already
+> > 	do in __handle_sysrq(). I think that it actually better
+> > 	handles the purpose.
 > 
-> ---
-> base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
-> change-id: 20261111-c3-n021-7607944e28a6
+> I checked kdb_bt.c, kdb_main.c, and kdb_io.c, and replacing that with
+> printk_force_console_enter() might break kdb logging. Both functions
+> run with kdb_trap_printk++, so printk() already gets diverted in
+> vprintk() into vkdb_printf() and printed via kdb_msg_write(). When kdb
+> logging is enabled, vkdb_printf() intentionally sets console_loglevel
+> to CONSOLE_LOGLEVEL_SILENT before calling printk() so it only records
+> to the log buffer without printing to consoles again. If
+> printk_force_console_enter() is active around it, vprintk_store() tags
+> the record with LOG_FORCE_CON and bypasses CONSOLE_LOGLEVEL_SILENT. So
+> I'm inclined to leave those two kdb paths as is.
+
+Me too.
+
+> >    + debug_kernel(), quiet_kernel(), loglevel(): I would keep it
+> > 	as is because they just set some default during early boot.
+> > 
+> >    + vkdb_printf: I would keep it as is as well. The code just wants
+> > 	to silent the console which is similar to
+> > 	force_minimul_loglevel.
+> > 
+> >    + uv_nmi_dump_state(): Here we might need to clear/restore
+> > 	force_minimul_loglevel. But honestly, I believe that
+> > 	the console_loglevel manipulation does not have any
+> > 	effect here because this code is called in NMI context
+> > 	and the console handling is always deferred there,
+> > 	see is_printk_legacy_deferred().
+> > 
+> > How does this sound, please?
 > 
-> Best regards,
-> --  
-> Weidong Wang <weidongw@illinois.edu>
-> 
-> 
+> Also, about reading /proc/sys/kernel/printk while dmesg -D
+> (force_minimum_loglevel) is active: I'm leaning toward overriding the
+> first field to minimum_console_loglevel on reads in
+> printk_sysctl_set_loglvl() (passing a local copy to proc_dointvec()
+> when force_minimum_loglevel is true). It's simple, keeps the existing
+> userspace and man 2 syslog behavior, and avoids showing the old level
+> when console logging is actually muted.
+
+Sounds good to me.
+
+> If those two points sound reasonable to you, I'll prepare v2 once the
+> proc_dointvec() discussion with Joel settles.
+
+Yes, please. And give Joel time to respond. All upstream maintainers
+and reviewers are overloaded these because it is much easier to
+generate new code using AI.
+
+Best Regards,
+Petr
