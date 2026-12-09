@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815679;
-	b=A3hS6XoHrH9vQk/LHnAKAVpogut+8WtFuZmDlRrU1Avi8GbX52Yd2j+183BpF5xHO8IJ
-	 mSTAm9lMjIAMkiDOjGydd5vRZnVHpiCjOQ4tw5VSKO0zjWc+f2ChjnZObyxBpmAmBFBBA
-	 Xp+aOSwDYL1Av8h20k+qWRog3D+JVtsOF8bJHPR2894Akl8ZFRVSDFrxLg21A0iEM5uHY
-	 y1H5NDHJrVTOMSNzGK+OIB5GzJna6ZDrU1k/a7wniyuXOeqKPY3YhwIVuTamEYGoF2f9i
-	 NFZQDVEoot3IAs6t0yPWyOMUuN1K7CVY+M1mQUgvE3sEz/Xj8Te4irvlSoNOjNwULtA==
+	t=1796815681;
+	b=oFGJ6kpWJq11A0IU+C3qEzV7wo9r8bUbxEYWfMZEYuzrmspghN2+UL4EMc3OKacBjZL1
+	 zZshmaA2t8NnFajkPHj2GrAcMOYS3qr/4siFGlQ+/lxlQUHhgbZEjVnKFiPEF1AgdljIv
+	 0rGSF5zOmfyxXW23TDvcJKJkXnxVYEqG0K3BI7+yFOJbD8N0p+EWyhF3DYGQ03YagyKKd
+	 lzmcMn2TUAffhrQiVhyNGHQJwooYL5ttQ+MxH02dlz7K+AL3fQGt2QelounkrA1DAexqK
+	 mI1eX3jdwBpCUBWvv3Wg4aultmpFrCsG5dE/D1l1CHQwsqiolTKcp9eutFob4twn7EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815681;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=d+xG9Bw9mN1i0Z5difGYYhlLTwPeiG95vRbeKjhf/8o=;
-	b=JPeKym7zc/V7Yqyydb4YB0QIZ2DB4wepwD6At1Ff+mLgqBNbxplxqT3uHv7Uh1BVhLvP
-	 nqnxYspftmb2etaAiiO7h1DIsZLtxFmIxG54EI0N8b71SQZEvuZzlrmiP67wVdFe0kP5p
-	 3uWGacnEqVhtsMivJArcUSCbrpIwwlkAK3VKd2D7EG2Fs373K4Si73ImEn74rMcPw93uO
-	 LdZmZn0v8iImL+nQxZw+f1z098ewmGZE8uOpDsy+UEXwGyE8hvq8UuSEm2ed8Hq386njz
-	 oD9MkYrug41Fwu17XyEru8xN/YIn8Cmjn12ARAvHj19P1D7Bqvou7rDJlp0THbtVYAw==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=/RkEwAmYmFAKQeHXhh3TyJLA8qc7Rt7ARODpshcg+F4=;
+	b=LAHGwUyrM0Kz3lWpHJPYL1eil8JM/SL2DQTNcwC5pgc7OdA54/CxpWtxEcc0eWIqwp1b
+	 Wf5cAi0LJ4EwM1J6nSFeZFIbE1OLx/TwZRbUz1SxJXuCk+hrbty++0wJYgvTOqA1G7L9x
+	 RoSdNAfgBRmnFjISyiZZbxU0JKaMVE8GP1xqnYN3Z8Wwi9PMMSoLSDyzFnf6N8QORuz6N
+	 HEDu8Oh4mrFKSO+wbw3VfUYv/tmJEOXuQyM1bil00nDmKA5kud7atEUoxIiOneUbJrVE6
+	 a5MGkZ69Q7EisXcj6Fkw4Re42sXIcyDaJeZ6L2qU9LbRFhtQV4pY3jmmY99aU+SS2JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=t+RNAA19;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="u+Ri4i/T";
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57312606A330
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 11:27:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57312606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57214606A334
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 11:28:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57214606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=t+RNAA19
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso907255a12.1
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 03:27:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u+Ri4i/T
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso1028452a12.3
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 03:28:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796815677; x=1797420477; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=d+xG9Bw9mN1i0Z5difGYYhlLTwPeiG95vRbeKjhf/8o=;
-        b=t+RNAA19ykA0onOSRWT9ybMj9Gj8+YsG7I/TZVH7r+z0w5ho38snqmjBNR5tJWYRjw
-         eOkMCBltsfcKJT/OYrZpDxVblqcr7z/i448YC+qQn7dUjE8Lx1BIL3SP5uCsU2f5nxMq
-         dFq7SkIHILel5z0J4MA6GOH95kwljtFZ2QQVldbDiF3t/1q5C9chVbKASwU8ECtMZMOf
-         mieTzAD6H+YWm0H9yHPauEnUDdt6+bFquPqKsoKq5h93ltlTFMPvF1ivt+wXJlu2y8Nk
-         U2uSSNGGkmehxmlH5MbZZqR+G/jNwVnA3ICpKmw8BUM616aBZSAkscs+vr5CWZi80W5/
-         81vg==
+        d=linaro.org; s=google; t=1796815679; x=1797420479; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/RkEwAmYmFAKQeHXhh3TyJLA8qc7Rt7ARODpshcg+F4=;
+        b=u+Ri4i/TSZUKj8FGK3fl1QyIjmPKmtR4SAZRlw2bNrIlw6OvEDNVPyvspZrmb916Kk
+         Nr/D8wS34c2QFj7jX1WLIGXWNfjOEgRqToyyCmnHvyxA91RFP2hZLGHWXBqOfHtD2+Xm
+         yQ1URowlRq0SicCXfGEMrqF6T+wEXhUHu6YK/PdwJpAgAm7rH1OhTUkxkAGDcdJFA/n/
+         3BJ+m/zXrL8EGbR0Q00Q7WODy3yDHIU5cdHy4Nf4hT6QY2KnlwqZ3V4STxBjWbktwDNL
+         CyDuh05JiVZbWjB5Ggr4I9dPTk9vZR5RAOVNEONLG39PvMLSrSESGXhAWv68OdOwVrVD
+         lj/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796815677; x=1797420477;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=d+xG9Bw9mN1i0Z5difGYYhlLTwPeiG95vRbeKjhf/8o=;
-        b=AbkRKwpjTbdP8D6CK1cXdHjaweryW0usLSmrk0l9n2mW8Fs09iwlDNIc98WTYOOuTz
-         /IipwvLnCZX/cbUnFXO/Z7B1fYml1Q6BPwmuIl/c4GPhE8OJZ8ggBd0u5u7Mp0KKWJkc
-         RZXbJi97ozLQ6aROOA9NKDo7ro+kGD4SX/OmSoosIwbNaudnUvSUnZScuI81hm5+G8dS
-         abyffF7Er/0LjDVLCf0U2f5pR2GTwVLUNGtRzx/s9GjE+Sz73XSt30bdUdCENH82h+sW
-         nmm5Rcq3/X9KDudDl4aZDQrWNk+rFsbV0K0mjkML/ipi91xCjHCXZsU16A73OEmRXc7O
-         YNvg==
-X-Forwarded-Encrypted: i=1; AL+hErHRYvSpACcEy+RaLf1ETP+OCDcrFRRlVrqn2Zgv85js+J1ZwAeNB9bHO3DP6+FD2BurbyBt6uQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnAsH1052W7kB9PaQiTfU86RFmPXtlCmHXthlMYgtWjUNLNYpV
-	99NqBfmnWPT/0kwpLXkMI5rwi3IlGPMFyZ7IVGD7Nacam9NRV0zPBpdrWWFvJjn10ic=
-X-Gm-Gg: AZFdTZdl8Z9TRhSAdRKKFD1DN96JTR6XJY7CECLCRkAxYYyrJhad3oHlIp+lop57gBh
-	AJNyEaXtQgIegYAvozviRIKqHfwTX+A+HKw1GWCyRRtit4Jc7CeNs5oox7KZzl3gAX1NY92QlvQ
-	0FOiKPpvqbkbCaxICCWMIy8jxXcBh+LbR6b/1Viy4636yti63ft8mQPLOF3NTKgyW9vsRnC5CG5
-	h7ron0PsJVBBSWvkWW+YN15Dez14o/KQMrPoZcsW+EFpn24zM8SYCREYekOCynQXN7EIL6gXcLw
-	ltziW10jZU5ZPrJXa/7ZHde1A8DUfSLOahhVuOVBTdJkvdPBgZTHTWth/hDxGLg4YncTyvibLjJ
-	xqPvkSXbSoy1Mv24bOJO5Rxk9RIxRU2DVhiWS95VeCn4gxfwKCUBROBmLzscyZVISp8xMrlClEh
-	F8RUmg83c882CRK+GolwfgfaSJ03ECaiqzEG3xCbU4f5tKTC8bC/y6mvs/YVk7squ/45oIh7rMX
-	SiHYpYfswG/5FmHHryYl4AZ8QsrAhHXRzpHv2fqOspTNiGC5xb7pa66tQBScv1jaataW1rGNe0I
-	1uo1dIv9nnRuWeataqMlLDIZmVvhgwGG7D6GIPGotbm+U0yKcbUnoL7x6f+B3Tj0cTLEnmqlDO7
-	rd/n3HR5JINUj1ygofeSQmkBjsrx1AMf/GDa4QnE=
-X-Received: by 2002:a05:6402:42d3:b0:6bb:2a86:1a58 with SMTP id 4fb4d7f45d1cf-6be65fd74femr1415924a12.43.1796815677478;
-        Wed, 09 Dec 2026 03:27:57 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796815679; x=1797420479;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/RkEwAmYmFAKQeHXhh3TyJLA8qc7Rt7ARODpshcg+F4=;
+        b=phxfrEi9Im0zRR5Wp4wmYlPPCKaZhzMpfQ4+56ZfC3ZcwbqYTqbH9BgwNhldfjwURW
+         95w6Tg2mu7A/zFGWwMuvLtpEMxL80qHjYmChjyQRbyGwW0AQbfzSty8CjpTOOtzndYhK
+         89Yb8DS8TTKe51WRxj1b0abpRop0m/i3sOCTQrHaOphgFjObIKYB7++MvrEGorX27BGq
+         6cENZouJI7i00lp4J1/ZU+5hi8x/+xxypd9ZKAqdmuf4mB1+G5dMs1UhK2Vp5U2rKzMu
+         bt5qwmNQZkyszbp6WeOXK5FkSTcAUYbEgbdvW82v0q/v5cLUdoSm8Pu2VK+BeqC5y/Eg
+         kFZg==
+X-Forwarded-Encrypted: i=1; AL+hErEBQD7fObF2AOGrpGTb8gZ2LgXvLQSxVAvyS0MAAM6DHZNo3m7dzssFaS89LOuUO+0rXs6SVSk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSCbJEu644PPS+YmadivHMJb7GMB769PrpARhXOx1MDn8dI7S8
+	YWWW1JSdIE/mp9q77M9/e2WObeBk+bt1EceqhhLNJFsEQWQp8q4yqThOqxpAzC3WnKA=
+X-Gm-Gg: AZFdTZfx8qYDHg+AKIvttweKXvXZYnUnXT8TRGMGPUaU8R9AU/VzlauS2/LOdnqLdJi
+	GafgdCvY/Fht69+JJBc7ENHiLXq00VPrJBb9YEMi9VH2J7eFvVhizT2BZnLlp68w4XXhzyRUztp
+	2i7abd4CseEkygFa7HpPBxpe9e+op9TGUfqi/FSoY7DsJTMUMA204zneo67IbIMC58iyOa6slFB
+	4XBy9ykaeG/cNbuPfBbpVsifXake+UCGDyiIeWbXDbW4+sIi6PEqOZ7VIxtCowyKP+O361DYNbi
+	X/atEXg9d4p7F1KcTddFxrRJa2YSvCGDWKg/SVcM6xBPnqx5a6eryirEKFVHvP+BdMhZG+YdnhW
+	fL/xCqDGHX9kds14XHo1qRpPJ237b0qRDKSWXkFkctuCxL5KfbzXW3wApeXgO4OoBMqfLgltCkW
+	HKgWl+pULMyIX9e8lu4dG6E079pSxnfLLfVaWuSnh/nbBxDDHnxnS3X4FdEEBaPnlo2DOPs24vI
+	gtAl+bFM4HbtG7D8gPDcKlgPqT05Ew5Sq0rRZE3DRAHo3FFf2uWMJjrzlI0Eteja5lQElyLnixM
+	IrUJGG6RWD0SesKoomuqNl57pIeNAEmLHNNQcyzZJ+HGAO/ue4wMftSI4+ugxZrajZOqL3nE+Bm
+	9W/0csF+evwySCN59/A==
+X-Received: by 2002:a05:6402:5188:b0:6bc:a422:faa8 with SMTP id 4fb4d7f45d1cf-6be6660cd7amr1767760a12.43.1796815678718;
+        Wed, 09 Dec 2026 03:27:58 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be69ce4d38sm609876a12.36.2026.12.09.03.27.56
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be69ce4d38sm609876a12.36.2026.12.09.03.27.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:27:57 -0800 (PST)
+        Wed, 09 Dec 2026 03:27:58 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Subject: [PATCH v2 0/3] phy: samsung-ufs: fix gs101 OOB read and use
- counted config tables
-Date: Wed, 09 Dec 2026 11:27:51 +0000
-Message-Id: <20261209-gs101-ufs-phy-oob-v2-0-ae799b9ac9a5@linaro.org>
+Date: Wed, 09 Dec 2026 11:27:52 +0000
+Subject: [PATCH v2 1/3] phy: samsung: gs101-ufs: terminate pre_pwr_hs
+ config
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,11 +95,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIADc7GWsC/22NQQqDMBBFryKz7pSZJFrpynsUF9FGHShGklYqk
- rs3Fbrr8j347+8QXRAX4VrsENwqUfycQZ0K6Cc7jw7lnhkUqYpZlThGJsbXEHGZNvS+w5o0aVu
- VPJgO8m4JbpD30by1mSeJTx+242Llr/3VLn9qKyMhG9ORI9NrWzcPmW3wZx9GaFNKH3yIyIWzA
- AAA
-X-Change-ID: 20261125-gs101-ufs-phy-oob-80303a651f4b
+Message-Id: <20261209-gs101-ufs-phy-oob-v2-1-ae799b9ac9a5@linaro.org>
+References: <20261209-gs101-ufs-phy-oob-v2-0-ae799b9ac9a5@linaro.org>
+In-Reply-To: <20261209-gs101-ufs-phy-oob-v2-0-ae799b9ac9a5@linaro.org>
 To: Peter Griffin <peter.griffin@linaro.org>, 
  Tudor Ambarus <tudor.ambarus@linaro.org>, Vinod Koul <vkoul@kernel.org>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -119,65 +117,58 @@ Cc: Kees Cook <kees@kernel.org>,
  stable@vger.kernel.org
 X-Mailer: b4 0.14.3
 
-Hi,
+Booting a gs101 platform with KASAN triggers a global-out-of-bounds
+read during UFS PHY calibration:
 
-Booting a gs101 platform with generic KASAN enabled triggers a
-global-out-of-bounds read during UFS PHY calibration because
-tensor_gs101_pre_pwr_hs_config[] omits the END_UFS_PHY_CFG sentinel.
+    BUG: KASAN: global-out-of-bounds in
+     samsung_ufs_phy_calibrate+0x144/0x530
+    Read of size 1 at addr ffff8000825a894d by task (udev-worker)/179
+    Call trace:
+     kasan_report+0xb0/0x108
+     __asan_load1+0x98/0xa0
+     samsung_ufs_phy_calibrate+0x144/0x530
+     phy_calibrate+0x70/0xc0
+     exynos_ufs_pre_pwr_mode+0x280/0x2b0 [ufs_exynos]
+     exynos_ufs_pwr_change_notify+0x208/0x2b8 [ufs_exynos]
+     ufshcd_change_power_mode+0x58/0xd0
+     ufshcd_config_pwr_mode+0xf4/0x1f0
+     ufshcd_post_device_init+0x2fc/0x4c8
+     ufshcd_init+0x12bc/0x18a0
+     ufshcd_pltfrm_init+0x200/0x3d0
+     exynos_ufs_probe+0x48/0xa0 [ufs_exynos]
+    The buggy address belongs to the variable:
+     tensor_gs101_pre_pwr_hs_config+0x2d/0x40
 
-This series starts with the minimal fix suitable for backporting to
-stable kernels, followed by two hardening patches to prevent missing
-sentinels and out-of-bounds config table accesses in the future:
+samsung_ufs_phy_calibrate() iterates through each configuration table
+with for_each_phy_cfg(), stopping only when cfg->id is 0.
+tensor_gs101_pre_pwr_hs_config[] omits the END_UFS_PHY_CFG sentinel,
+so the loop reads past the end of the two-element array into adjacent
+memory (offset 0x2d is cfg[2].id).
 
-- Fix the global-out-of-bounds read on gs101 by adding the missing
-  END_UFS_PHY_CFG terminator (tagged for stable).
-- Embed the per-SoC config pointer arrays in struct
-  samsung_ufs_phy_drvdata with fixed bounds and move them to .rodata.
-- Replace END_UFS_PHY_CFG sentinel iteration with ARRAY_SIZE()-counted
-  tables annotated with __counted_by_ptr().
+Add the missing END_UFS_PHY_CFG terminator to
+tensor_gs101_pre_pwr_hs_config[].
 
-On arm64 (non-debug build), the two refactor patches shrink
-phy-exynos-ufs.o by 144 bytes overall (.text -160, .data -176,
-.rodata +192).
-
-Note that exynosautov9_ufs_phy.wait_for_cdr is never called (before or
-after this series), because exynosautov9 defines neither a
-CFG_POST_PWR_HS table nor hibern8 tables - this series preserves the
-existing wait_for_cdr behaviour.
-
-Tested on Pixel 6 (gs101) with generic KASAN and UBSAN_BOUNDS enabled,
-including UFS hibern8 enter/exit cycles.
-
-Cheers
-Andre'
-
+Fixes: c1cf725db106 ("phy: samsung-ufs: ufs: Add support for gs101 UFS phy tuning")
+Cc: stable@vger.kernel.org
+Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
-Changes in v2:
-- commit message typo in patch 3/3
-- rebase onto next-20261208
-- collect tags
-- Link to v1: https://lore.kernel.org/r/20261127-gs101-ufs-phy-oob-v1-0-144b0e04c3a8@linaro.org
+ drivers/phy/samsung/phy-gs101-ufs.c | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-André Draszik (3):
-      phy: samsung: gs101-ufs: terminate pre_pwr_hs config
-      phy: samsung-ufs: embed cfgs arrays in drvdata
-      phy: samsung-ufs: use counted config tables
+diff --git a/drivers/phy/samsung/phy-gs101-ufs.c b/drivers/phy/samsung/phy-gs101-ufs.c
+index a15e1f453f7f..d4af94f3fed4 100644
+--- a/drivers/phy/samsung/phy-gs101-ufs.c
++++ b/drivers/phy/samsung/phy-gs101-ufs.c
+@@ -98,6 +98,7 @@ static const struct samsung_ufs_phy_cfg tensor_gs101_pre_init_cfg[] = {
+ static const struct samsung_ufs_phy_cfg tensor_gs101_pre_pwr_hs_config[] = {
+ 	PHY_TRSV_REG_CFG_GS101(0x369, 0x11, PWR_MODE_ANY),
+ 	PHY_TRSV_REG_CFG_GS101(0x246, 0x03, PWR_MODE_ANY),
++	END_UFS_PHY_CFG,
+ };
+ 
+ /* Calibration for HS mode series A/B */
 
- drivers/phy/samsung/phy-exynos7-ufs.c        | 17 ++++------
- drivers/phy/samsung/phy-exynosautov9-ufs.c   | 14 +++-----
- drivers/phy/samsung/phy-exynosautov920-ufs.c | 25 +++++++--------
- drivers/phy/samsung/phy-fsd-ufs.c            | 23 ++++++-------
- drivers/phy/samsung/phy-gs101-ufs.c          | 26 ++++++---------
- drivers/phy/samsung/phy-samsung-ufs.c        | 48 ++++++++++++++--------------
- drivers/phy/samsung/phy-samsung-ufs.h        | 26 ++++++++++++---
- 7 files changed, 87 insertions(+), 92 deletions(-)
----
-base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
-change-id: 20261125-gs101-ufs-phy-oob-80303a651f4b
-
-Best regards,
 -- 
-André Draszik <andre.draszik@linaro.org>
+2.56.1.987.g2ec0ab4260-goog
 
