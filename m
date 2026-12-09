@@ -1,93 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796782507;
-	b=CEIMM8mywufEdmVj5jT83hAymE5lFva6V31ZoIMTbsrV2gzgGONtb/PbIUiM/w/42Mw8
-	 1addhb4icLIt9R1SfovtfcKbaZ7A1Fe+8m1bKktCz6w/ZkhzXUUSA2v095xNnqcOPE0Zk
-	 2JdyB3VSDbSCgYCcNVImkHGhZM5Ar4Cg2v0JXJVBpgERVslfExqIqrVRrBW2cXhK9nZR0
-	 8EZn2JRsjl26yRkS7zKbSV30jQKNQWgBfKyv8aF6s7GY3+bbkGzG4PRGr9AKB+f7PoUS1
-	 SPfzfzeiJWYUKLG+wf/OOzb9Bm5WAkAqxE51dFvZ3Xr7R+7uJauAZSGCsG72MYuw1ZA==
+	t=1796782665;
+	b=I69A18mjxuqc5a0CVDMsr5IlvX5vqdw8f0RXEqo0beTZljln/fl+jc+Amhi6cLICg812
+	 Cp9+/xSIoJbHgiGmhOyG2uRbaIhG8A2QAFBp1onLMRt5QsKO6jURo/qChXehfocEcXurW
+	 CG2HPkFGGTaEopY4viwm2uw6RNue+XpLZoStdifEZPCTdMfwN5K0h+QDOLsVpLcJur1nV
+	 ogQAVt38JxKGDx9tShGX1PDyX7+VjkIzTnc4bYDUo/WnRWQcwiHAn/gJbCjNaS/2B+3UP
+	 Tv6KjW5hYwmvwg4Q3cWTrbT6/q9WHC/jeJ7vZPQBnbMpePTec2vL+6Cn1Zgd8gUYnDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782507;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=dEioqc/Yo7BC2cySFpW8qdKnWHOttnM8Vzq0BHNPZC4=;
-	b=4pi1OBKuG6ukCcJCD61UWi6B8W74EnqYSXTshpir0kSIRx6w1gF+0aC30KWpRdcaSEKk
-	 iubCn/Tz6v+e2+Eo3iXIwcTA1L9g4uqykO0zEUzhPgC4UHbnaqyGHmEKEN4TqSbQK0Ldz
-	 HfIUiH92GBhT0BRhB5xOOZendonKcAVbobcSljcvpaDBpaELIx1HCpWpZ4K7yPFad+GW7
-	 wWbL1SJeb3WPIpA2OIMpKOLlDMaG6qSr+utUrTvdemnriQrVk1ri7ZPg6sUbjUK7/c/yH
-	 t2FrbUwu0pkFlbG6VwfEf87V7IgbSHHR5krsyl7ZyCNfXamBbGYygD5UVkQa6gtITJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782665;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=mZ3wNcOdbsn6sydUMIY/4ErIVFK21AMWdsf6Jsx8W4o=;
+	b=jEsVgpooGczjOLrw3nmFFvx7j5IIcujnx97vJdi2CneIz9gUANzWOmdIGSYXV5H60c7w
+	 pp6ft4XTCZGbdlGHu7Ff79tZooNNa9WroPXP/cpf+xjBFbN4ONIVUr1yRBDNMQHX4yjWd
+	 rorvKEHeo5KHjzwk2JFXjksWFjSGhI+bkX/UuSxkQ8ojM/fhdO/VgR7cY9m0BYwSyFweT
+	 qxDBlU6iBRCR+AqeAamrBaMcO/BRpa5gvHOEUujvwRSTdExBlmSY2Rc9tjGjIgeIq1fr/
+	 8bcjWhJNG9U3s/a5YBagtaeMlZ6dNxzAbGdC/9OOuTixNHNYQcqFKOPea8Jpv6WVFYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2c3qqhv;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TVDCFlYW;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E86F606A31D
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 02:15:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E86F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 037FE606A330;
+	Wed,  9 Dec 2026 02:17:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 037FE606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2c3qqhv
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so618369c88.1
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 18:15:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796782506; x=1797387306; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dEioqc/Yo7BC2cySFpW8qdKnWHOttnM8Vzq0BHNPZC4=;
-        b=A2c3qqhv7YcKi2UvcaWe0drjVfu+RIt40/DcsRknmVyOWuFskYIpPr1argNA4TLPmW
-         FkEmpkw8/zuHBqkZ/hRSp2CyXvCkuU8RJU7ZZfizwO9k22hxHMPG3U3fpOAI71051585
-         zDulPGbkCXB5GWHil/T0m9F6TWt1vfOQUcd060/x0qBAEMy28/n7Nl9yKdYHAB6tbi45
-         FiYrjDOsHBJmh1H6xe+bzctxz0JfRGDsWSXgAgftAuNvcpttF1lpYf/PUzVHQY2knsvz
-         XmKo9AupNaFlzI9NowKRl8seFFQF+poemmxmIb7ip1SfgoNQAh4MWVXhZiMXd+PiUyT5
-         t07Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796782506; x=1797387306;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dEioqc/Yo7BC2cySFpW8qdKnWHOttnM8Vzq0BHNPZC4=;
-        b=KYS8GZOlX2bZm4OUcYXQwUgnOqgs0s2i3y2XFouHO5RZNTcLKMzsZVABYjWkwphSg7
-         6eJ/A2FP2YWKw8GlRMyZ4KuOIEjkDnFPPk7xrVIbnV0dQ6xZhFG3EZT+pAtirEYdwtXF
-         jE3UBvZyeBQzdANssqZ8NcJezTjh/8CBgHrRYPz/pZGwPObk+4JBMmdQD6ViOsrfiSmp
-         wA1/NE37vn4o/rkh1q8me+BMH/D4OUUQmwTgpAz9H7loC3gUfwb8YWavWqkOnv932H2y
-         yYSSFKVV9NaK0F93IY/Yl5Zb7p81h7BNpcfUh6ow3EG/D2deUVhBHjNkMSuJ52UkL409
-         PvFA==
-X-Forwarded-Encrypted: i=1; AL+hErEJtQJwTu30gLBFwVEuwWXju5zBANgMb/DdoIP2aZqeGZbQGA8vBwJ2ApkM7wGRn7xiTVzxyio=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zHiN37GPdPZ4e1X4uopQoU5apUAYgoIwURlrP9GVapcFgziSz
-	LWcUZQNsAD+iC5VV2u22M4TfcxujCZVHouDccqWqt+yihqVyGaBWgBaRX2Qe/w==
-X-Gm-Gg: AZFdTZeEcSpK/q5ma/Qo3R/D/qneDgsyEJmEgRutNLq2AQnX/v1TeyfFoJi9+ZiCkpk
-	ONNlZIHGWxroUgOa2HxJz9g9ozBkOd0Qq4sLfHMG7n2c34AOrA0qIHBWZXZdpegd7RxQLGa3j1d
-	N5yf3AUpjnmDYyCxsn09E/U7uOAwh7dmko/Z25hOk6loqODbEUs/LAW2n/Kq4Ss6pCgwR65oBdk
-	MKjPQk1sqxO2co83Nn5C3xqkJ05smpqIqeXzqI1fWSaMypZ0IdgJTjc8sObXt4HPcZ4sZHE/2JB
-	H5Iwyq3X2ukdecJ4QJP27ToNeYHU5u9NmWzz+LE1s5MXBQeUw435uaIlwtRDo6otY/dVMpUOz9N
-	wwcSBuFjYDcIiAACHWs+Yfwzv/xlFU0kkIPmZRtTjeXG+nVa32HqZOd4PInfXSoJGArDfp1h3KC
-	7ys64k/Cv+GXner3dycQ4TdOVsrBuYJv9TgGWItKHlYLEmWfQiz8nIEKa0v29lKAOun3bsuzi/w
-	UlslNGXatPAsUv32a651hIxs1mLelykz4s44ZKGcrjI/f6NKIKqq87/huSC3mIK2mlgJDCoZM3z
-	kRkz8Fi7BLQj1myU+EbKlV2KbNtSIII=
-X-Received: by 2002:a05:701b:4292:10b0:1b5:1ee6:b6a1 with SMTP id a92af1059eb24-1b5fe89e74fmr941854c88.38.1796782506244;
-        Tue, 08 Dec 2026 18:15:06 -0800 (PST)
-Received: from kernel ([45.251.35.19])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe693ea6sm2822976c88.11.2026.12.08.18.15.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 18:15:05 -0800 (PST)
-Date: Wed, 9 Dec 2026 07:45:00 +0530
-From: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: herbert@gondor.apana.org.au, davem@davemloft.net,
-	linux-crypto@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] crypto: cryptd - fix cryptd_aead_queued() return value
-Message-ID: <axi5pAW4A8eJufja@kernel>
-References: <20261207065540.16376-1-raizudeen.kerneldev@gmail.com>
- <20261207200822.GC1010416@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TVDCFlYW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=mZ
+	3wNcOdbsn6sydUMIY/4ErIVFK21AMWdsf6Jsx8W4o=; b=TVDCFlYWE5cNf7ehrS
+	dKq7p9DkHniAtIsUrogHHs5KwGCGbIuqEMsRH9SntPu8jAsMm1WT986gru2W4fIa
+	cQ7aj2Bn6b+MJxyHWPNwTL7z65CMCGZ1Xhsjx6Hy29oZsf022IIwLcKZznUR/9r3
+	iNlMSJMK1VF/loc8FHUzdglZc=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD31xU2uhhryNRsNg--.52423S2;
+	Wed, 09 Dec 2026 10:17:27 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Shuah Khan <skhan@linuxfoundation.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Valentina Manea <valentina.manea.m@gmail.com>,
+	Hongren Zheng <i@zenithal.me>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] usbip: vudc: check ep0->req_queue before list_last_entry() in get_gadget_descs()
+Date: Wed,  9 Dec 2026 10:17:25 +0800
+Message-ID: <20261209021725.2273365-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <f64f4417-c930-46c0-b41b-54bd41971962@linuxfoundation.org>
+References: <f64f4417-c930-46c0-b41b-54bd41971962@linuxfoundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,52 +67,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207200822.GC1010416@google.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD31xU2uhhryNRsNg--.52423S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxuF1DZF1ruFW7KFWkZw43ZFb_yoW5Ww13pr
+	yvganakr4kJFZY9ryvvry7uw12vrsrCasrGr18KF47Z3W5Jw47Zr40q34FyF4IyFZ7A347
+	CF4DGanayFyjvaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jOL05UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hec7GsYujdyHAAA3Z
 
-On Mon, Dec 07, 2026 at 08:08:22PM +0000, Eric Biggers wrote:
-> On Mon, Dec 07, 2026 at 12:25:40PM +0530, Mohamad Raizudeen wrote:
-> > cryptd_aead_queued() subtracts 1 from the refcount to account for the
-> > caller's reference. If the refcount is zero, this causes an underflow
-> > and the function incorrectly returns true.
-> > 
-> > Fix this by removing subtraction and checking whether the refcount is
-> > greater than 1. This make sure the function returns the correct result,
-> > even when the refcount is zero.
-> > 
-> > Fixes: 81760ea6a95a ("crypto: cryptd - Add helpers to check whether a tfm is queued")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
-> > ---
-> >  crypto/cryptd.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> > 
-> > diff --git a/crypto/cryptd.c b/crypto/cryptd.c
-> > index d8dbf07ab426..fe03376916ac 100644
-> > --- a/crypto/cryptd.c
-> > +++ b/crypto/cryptd.c
-> > @@ -974,7 +974,7 @@ bool cryptd_aead_queued(struct cryptd_aead *tfm)
-> >  {
-> >  	struct cryptd_aead_ctx *ctx = crypto_aead_ctx(&tfm->base);
-> >  
-> > -	return refcount_read(&ctx->refcnt) - 1;
-> > +	return refcount_read(&ctx->refcnt) > 1;
-> >  }
-> >  EXPORT_SYMBOL_GPL(cryptd_aead_queued);
-> 
-> This is no longer used and is being deleted:
-> https://lore.kernel.org/linux-crypto/20261203080333.145409-3-ebiggers@kernel.org/
-> 
-> Also as pointed out by Sashiko, even if this were still used, this
-> didn't really fix anything.
+On Tue, Dec 08, 2026 at 02:03:50PM -0700, Shuah Khan wrote:
+> On 12/3/26 20:14, Ziheng Wei wrote:
+> > Found by LLM-assisted static analysis. Compile-tested on x86_64.
 >
-> - Eric
+> What happens without this fix? How did you reproduce this? Also
+> compile testing isn't testing. :(
 
-Yes, now I understood. Thanks for the pointer. Since these functions are
-being removed by your series, I am withdrawing this patch and I
-apologise for sending this patch without checking the changes in this
-file.
+You are right -- I should have runtime-tested this in QEMU before
+sending, especially for a virtual UDC driver.  I have now reproduced it
+on v7.4-rc1+ with CONFIG_USBIP_VUDC, CONFIG_USB_RAW_GADGET, KASAN,
+DEBUG_LIST, and PROVE_LOCKING enabled.
+
+Reproducer (using upstream raw-gadget + usbip-vudc):
+1. Open /dev/raw-gadget, bind to driver "usbip-vudc" / device
+   "usbip-vudc.0" via USB_RAW_IOCTL_INIT, and call USB_RAW_IOCTL_RUN.
+2. Write "disconnect" then "connect" to
+   /sys/class/udc/usbip-vudc.0/soft_connect.
+
+Actually running this also uncovered a second crash along the same path:
+
+1) On "disconnect": during USB_RAW_IOCTL_RUN, raw-gadget is still in
+   STATE_DEV_REGISTERING so gadget_setup() returns -ENODEV.
+   vgadget_pullup() logs "Unable go get desc: -19" and skips
+   usbip_start_eh(&udc->ud), but leaves udc->pullup = 1.  The subsequent
+   "disconnect" then calls usbip_event_add() and usbip_stop_eh(&udc->ud)
+   on an uninitialized ud->eh_waitq:
+
+     KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+     Workqueue: usbip_event event_handler
+     RIP: 0010:__wake_up_common+0x9b/0x1f0
+     ...
+     usbip_stop_eh+0x17f/0x1e0
+     vgadget_pullup+0x1d1/0x260 [usbip_vudc]
+
+2) Once udc->pullup is reset to 0 on get_gadget_descs() failure, the
+   subsequent "connect" calls get_gadget_descs() while raw-gadget is in
+   STATE_DEV_RUNNING.  raw-gadget's gadget_setup() queues the control
+   event to userspace and returns 0 without queueing an ep0 request.
+   get_gadget_descs() then takes list_last_entry(&ep0->req_queue) on an
+   empty list, calls list_del() on the list head, and invokes
+   usb_gadget_giveback_request() on the bogus struct vrequest pointer,
+   jumping to a garbage completion callback:
+
+     BUG: kernel NULL pointer dereference, address: 0000000000000031
+     #PF: supervisor instruction fetch in kernel mode
+     RIP: 0010:0x31
+     Call Trace:
+      ? get_gadget_descs+0x320/0x4d0 [usbip_vudc]
+      ? vgadget_pullup+0x175/0x280 [usbip_vudc]
+      ? usb_gadget_connect_locked+0x141/0x370
+      ? soft_connect_store+0x1bb/0x490
+
+With both fixes applied (clearing udc->pullup on get_gadget_descs()
+failure and checking list_empty(&ep0->req_queue) in get_gadget_descs()),
+the same reproducer logs "Unable go get desc: -71" and exits cleanly
+with no KASAN/lockdep warnings.
+
+> Sorry - I won't take this patch.
+
+Understood, and thank you for the feedback.  If you are open to it,
+would you like me to send a runtime-tested 2-patch v2 series fixing both
+issues with the reproducer details included in the commit messages?
 
 Thanks,
-Mohamad Raizudeen
+Ziheng
+
