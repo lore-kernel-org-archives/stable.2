@@ -1,164 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796821082;
-	b=34ECj5g0XnBAhc6MXEle9WzaMsOrwTx17jFPzlbBik+CUi73o2VkTzJmatRUC3WmCMZs
-	 TRyJ6MLcP9NOk9dNnB/+50Baekh57/dxEhpsPYcR/sHC3CFV7mLJUkVvJnEesMzUdBAET
-	 40axaRL2q2StB2lUQCz4FOPGZwBehCk3D3ZQ9+arI7K3PiAYWrAVg7g0AEhSvqpiqQ/73
-	 ZCzTbDpUg40NlXUv++Mowc5R/KJ0vGdSo24cxaG07h1eK6+B96qlo/Yf0c2b0XdD+dHNg
-	 xt90JXZ2Yv7zk1JNNumNgubfWxlz2uVNLTFC00+4fmSnxlAfDAKrcqIS7l5AP6qIyjg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821082;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 user-agent:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-atpmessageproperties:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0MIYf9xrmKRTl22g7FFiu5fd06i8oIDfopEdl6IvmKI=;
-	b=V5xuZXlVO1uIX+Tc80ukb5Iu8bMffHK8LaRiAnjRuKtkc1sV8vUDPfMwda4B/gmCab65
-	 AzYqMhLNr87oslNbQoi57luQpG54rk7X051q7F3dxnVdudMiciU+m/mRakTYdNIjoKDWh
-	 wfDoJCq4vgTYfbYgu6tj0QgqDh5gt4HUV5ySz9LTsRGvDlxcPSFUFazPCXsvFszBKEET2
-	 AEj9q7Q55vCGC68sLwycsXAUvuCY91YRBbx6tE0hQlFzY+dAAJ0+0h/idf1t+Dst2pt9Z
-	 +0zuJa6GVHs1jD37txpB2+HVRQgJp8oLAqktLuCN2AzsW594aK03I0tEfi3CdqJL+LA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=siemens.com;
-	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=SVWz2C31;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.48
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013048.outbound.protection.outlook.com [52.101.72.48])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796821145;
+	b=yxvY8fjiw0Oia7D8TQAOuNf4z7HNRx+f9+5JW2drlRp4W+1unkBlOh3AfYzmO15FGku5
+	 UIgHr+Wk5mvQrNFxQyBT+2K+6c2yhu3G9PIkssyKj6a5WL+l13MgMnuPoTdg5a0ylAfZn
+	 JEDwBG8FwJgLQ5TfWPJslZa7JVy7g9d0uIH+zsmSYSJ3MCa7C8gPXdky8vokoWURCFeo1
+	 xZWpgYUg7tJxV9/KNe1XSnFvRmVteW+wnQQWFuFzXggw5BP6AXhiiGwWNyEMZXgA94qbX
+	 tUJnivjKvdRFVXphh32mFvl/AyHGsQtstOxSLUBPsOQ/UCb6jDa4UkeTcqoleEh+2fw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821145;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=mSQak5DdPAWTyZOCw3R49FmdldNRLrtSfZuEtNxRg3o=;
+	b=UAbItcWC0jv2eoE6zHCgFqKViM7h692C888ak17BSC64ZzZ2f7tvjlsowaXFj6K8TvAb
+	 m2j0nKbII48cfAn1MSVAV5OX3bSUrTc37AM1HObQl4NZ9PlwaaSnvxfwwQAIJYF55OA+H
+	 k7rZb6YNRswZsUWhNLwFomgHdDUJ5DP7J0HYT+wd6SRqjFeqvMlgI3Y983BvkzhWcmc4D
+	 W99gQ4QHUx564t+WT0o3huzncWTNpGmgrhSGsy+TNv8TJLXLb66D6cNmdGcqTIenp0HoV
+	 Nc4wF2XAuSH8sGwCtWPBvQB+I3xy+X17l2nTWdkNSUJa4kqh9EtcAnbFdcvF7bk3lxA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mAK6ITMa;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HQdSpyKP;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C8B606A682;
-	Wed,  9 Dec 2026 12:58:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C8B606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FD3F606A31D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 12:59:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FD3F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=SVWz2C31
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lQumX4TfV73hQ3SL6YkOEQj1ALknGHZ1x7D+o9CRWWGB2LWhkI4uTgKuqHHiDbdBLPZtFtgrk1VRmKvfzGRMGBtIHWg315NTq4Zh9p93NnZOfNOy5DGJ7dsLH1n6quCbYw6RKL7fK8BCypE/wiE6WcT9huDseTi3Ns+D/bDyPZkiQLhBwoyMX650x5ysOgyxWo5zAbopmlTUWBZJa1EVoiSmvEt4Wlz0Fteffl8UI3t3rqKGNanDsWZI7v5F1T5fR+HqZ7f1GW8VMlqTxtYLYT9R1RgNmNPT7QS9LSNhqX+gfmtdxh3I6PtwJ+UURZvSrXWdxDpEPVS2HyrkmdSkVQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0MIYf9xrmKRTl22g7FFiu5fd06i8oIDfopEdl6IvmKI=;
- b=ghqKR+POCiWgFZR9e58Y3iTW7Za06oKyop21yvZcNROHtXT+oW9jjnhRr/ChqRVi3wfbIS9cSTvjDeu3zYta5z+sm+i7MnNPkyytun7WVIxyfgX+Kfz21OSq+2TEJgSpdKzG6IJXaE+5EQcRX5x253PHJNAbOWFBOW9OTmbOgCSMqJl3BkLLwb3UIIg7JPNahXf0AiXFrHlKUgEzLnLZi3IoiMgR+nQnJ4iYafBrUai3JgAqupiEtvTmmDeqhvBqYn60xM3YCg/28lBq6zWeDH/1zDplbeCS5/0BhSbst5OkH0KYcCgj8zY4ozA+7wTdRBxcLNBe2KRADL4i9R+kCg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
- dkim=pass header.d=siemens.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0MIYf9xrmKRTl22g7FFiu5fd06i8oIDfopEdl6IvmKI=;
- b=SVWz2C31VoKHxEqoLQmbgcyOK92ZHA03P7ljI7OhuFPFfIfP6Yh+caQ+3OMjR3oVMi9NTZB97FfPqofk8kvElDnVwx1hWotooN7M7n1iLY4KxCFUzqhF7wFeNidW2625ebU1wToxS6gKzrS1Tt9EF+F+o7465Bjiaq1mCtx4U+Ya9F5F84oNFDpMQREpC1OoHtx39Pw5pM8ZpygoBbS25pPp/Nzru8QZhdGcyj/kIxE7hLxvyYJlz2h1Pdavdso9eJNMmLSRPvN1CZE/L5YDXnT4SMFTzJQdVh+8doSx1K9CnO0gic5Y/lcrr4nDAddOZ5R/abYskgjg5uy8kcWsig==
-Received: from AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:5b6::22)
- by MMZPR10MB839895.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 9 Dec
- 2026 12:57:55 +0000
-Received: from AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::9126:d21d:31c4:1b9f]) by AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::9126:d21d:31c4:1b9f%3]) with mapi id 15.21.0731.000; Wed, 9 Dec 2026
- 12:57:55 +0000
-From: "Sverdlin, Alexander" <alexander.sverdlin@siemens.com>
-To: "andreas@kemnade.info" <andreas@kemnade.info>
-CC: "shubhrajyoti@ti.com" <shubhrajyoti@ti.com>, "aaro.koskinen@iki.fi"
-	<aaro.koskinen@iki.fi>, "wsa@kernel.org" <wsa@kernel.org>,
-	"al.kochet@gmail.com" <al.kochet@gmail.com>, "balbi@ti.com" <balbi@ti.com>,
-	"jmkrzyszt@gmail.com" <jmkrzyszt@gmail.com>, "tony@atomide.com"
-	<tony@atomide.com>, "Stockmann, Lukas" <lukas.stockmann@siemens.com>,
-	"andi.shyti@kernel.org" <andi.shyti@kernel.org>, "vigneshr@ti.com"
-	<vigneshr@ti.com>, "khilman@baylibre.com" <khilman@baylibre.com>,
-	"rogerq@kernel.org" <rogerq@kernel.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>, "linux-i2c@vger.kernel.org"
-	<linux-i2c@vger.kernel.org>, "linux-omap@vger.kernel.org"
-	<linux-omap@vger.kernel.org>
-Subject: Re: [PATCH 2/4] i2c: omap: Never move more bytes than the message has
-Thread-Topic: [PATCH 2/4] i2c: omap: Never move more bytes than the message
- has
-Thread-Index: AQHdgvyz9ePvaEx3m0KDm/X9mQlSPrdTm1QAgAEYgQA=
-Date: Wed, 9 Dec 2026 12:57:55 +0000
-Message-ID: <a318ebbc851f0b19ef498950bcdec2154bdd1a88.camel@siemens.com>
-References: <20261203080245.572992-1-alexander.sverdlin@siemens.com>
-		<20261203080245.572992-3-alexander.sverdlin@siemens.com>
-	 <20261208211356.26114c7a@kemnade.info>
-In-Reply-To: <20261208211356.26114c7a@kemnade.info>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-user-agent: Evolution 3.60.2 (3.60.2-3.1.fc44) 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=siemens.com;
-x-ms-traffictypediagnostic: AS8PR10MB6867:EE_|MMZPR10MB839895:EE_
-x-ms-publictraffictype: Email
-client-request-id: bf61cdc1-e196-4381-824e-60962f8d1ba8
-request-id: d103064e-2b3d-48a2-f683-08df55f40b2f
-x-ms-office365-filtering-correlation-id: d103064e-2b3d-48a2-f683-08df55f40b2f
-x-ms-exchange-atpmessageproperties: SA
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|22082099003|18002099003|55112099003|38070700021|10067099003|56012099006|261026140227099003|261022105027099003|261026121527099003|261028144727099003|11063799006|4143699003;
-x-microsoft-antispam-message-info:
- tFNGl1XiTVDim6CFLHRxsNotYDmy5z5K53uc42gYc4nkgWS5XP3YrirWp2tuJj8ZCNFXvkYSFx8zlK3p6k5LGKelJEy2l0co1ESyh8zZR63VIJZsW/2+oD1ZMqBBIn1jf+U6cgZJrfa+TKSAZmaYNAkLvfPBNGsifB5HRj5sfoopeFF1SLPViSNmExmtTXu0R14QAl5i7zw8+jqW0IQ1sM8bd51Wu9DIwbM25qwpkZe0w1HOe8UPL5SKLGA3osGIjBThyQidvnTPlnTkniz6DJ7eSG+IQOMbxahKtH0YNdNGM1zSjBoNohPJMRvuawCmHnf4laVx0Rej5XXJMJ0Cel3fM9QDKDzM+IMhKRL90q7sZWCtmJmi4rtbmB+/QBo//C2nmaXajqc/hIDLq5vPa7YdX0XrD0iuDhK9+OEgj6H9R0oYO/4lVyGTIEnFRxW5EH6vDXprg293IdWjoeEG4x81b2PQmSHqj7Msoh9M/oIYG0AYGHk+0bVNelq3ouiJZYjVgfLOdfKZLTaWoV+7IsbXjAhImI2yHYf/JsiEGbje7xgcXpt9tXg4Vc7kjvqoG15M7xQRC/14zHKYdWaFFWesPPpGJjUQPSgygMjS94XJVF8ZZhB3eLiGrqS6oRA+I1Mfoz0ZhLf5a/vdFE5p8UBzcvOuA7nV0ydoLh7dN6w=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(22082099003)(18002099003)(55112099003)(38070700021)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?azlyTEdFcW1tWVhIbTBKVVpNWU5zSGFpQlIxU0pZV3E5N2FQVnNrTTRRWFJR?=
- =?utf-8?B?aWs0U3JIeTZFYTdOdENCSkFsaUsyNEhXcU5tT2ZxN0wvdGllNCtYQmRhT1dI?=
- =?utf-8?B?QU1BMzJFaDhNTmp5TTFhVHlkQkJGZG1OWGJ6Tk5qRFM4SDNsUjZZbHVBVllD?=
- =?utf-8?B?V0dWYmIwK0J5eFY3dDh0MHdvbkRKVzFqQThZamMzTGg2NFVNbTZCUHdHL0xI?=
- =?utf-8?B?c2tIdjh1L0M3b3BhQ2lySHRrZ3E1SnFLUk11VWNwUjVNeFdSRGxLSzg4RTg1?=
- =?utf-8?B?YW1uaHMxNFB6L2xjcEllaHJaN0c4NW04TGRIVkFMNm1LdS9lUVNqQWRIdFVP?=
- =?utf-8?B?TWdJUmt3VUltMkJ3c3M1WUpaKzdsbDIxcmxHQUJNVklJNnZpNEZCdHNHYmZk?=
- =?utf-8?B?RlZBVDhBUXpiNGJnUjlYNmVjcnhCVHlYbENQY0RTVUhCT0k2NDNOZTRQVksw?=
- =?utf-8?B?eGVJZUVIV1pzOUFDZlVCMGZXSHd6eWc3NnNLK0wvd1EzL1hCMXpjV1NRQlM0?=
- =?utf-8?B?N0tVMUZkakhaZ2FCRzdaMjhadEdEVWhVY1dJRU9aTms3R0FCdVNOZzdsTmk5?=
- =?utf-8?B?dS9VdnFEb0kzNUdCa1FnSXJWV3Y4bDhEZHljeEg0MU5yYzdvckRRZGIveW1U?=
- =?utf-8?B?ZzFOaUo3ZDczenV1bDhYMitZaCthM2ZTSHNMcVZuV1dLUDh5dGl3UVVMOXFj?=
- =?utf-8?B?N096RjdBOUdVZ2duUlBsNXl1TW9NRFBkWmV2OTZTbEIxM2JSdnRLcTQ3bXRu?=
- =?utf-8?B?MW52M2c0RU13ckhnRHdRRGJ0akZsTmprbUZ1MXpwNjBjSjdoTnl4Nkx4aUda?=
- =?utf-8?B?NnRINjFtWGgwWHZyOEZlc3R0aFBUUzMwcjgzOXd3eCtwbWZITGJ1d253YUtU?=
- =?utf-8?B?QVZHSXhRU0NHTWhNd3FBbWRQSDlyZ1lURjdCTVhrU2phYkxjcFcxVm1ENnB6?=
- =?utf-8?B?aE1OU3d5T2kzQ05EbnVkUzRnQnlaUnovSHFKRkRxdk14eldhYlR1TXg2dWlZ?=
- =?utf-8?B?SllpMUEydWI3L252QzluVnN5N3Zxdko1RGVTMzNkeEpLNXlmZDMzQ3VvZDY1?=
- =?utf-8?B?L1BVVzdxalFXbDlXZXdHdkpGT1F4V1l6aTN4ZDM3bThtWU54bVRRalYrSWNB?=
- =?utf-8?B?VkRQVDBBak91NFM2bm13OU1rVEFNa0VObjBkSEN3SXBaeVcrNWt6VWZPaEJG?=
- =?utf-8?B?andWWUdZN2VMOFpJeVZna1hjSDQxMzhJNDVaK2V5YUhwbVA0K3gwdSs1OG1s?=
- =?utf-8?B?U1ZMWWh3aGNPMnlpTlY2SmVvZTRibnJ5R2NWU1dKK0JBaUprS2JoVG5tSnUz?=
- =?utf-8?B?bE9UVzJCb0NGZTk1Skp3aHEwMDllUndXaE1EZjNPZkdydzJ0QWFaN0ptWDhr?=
- =?utf-8?B?L3MvY29CR3dPeUJjc2tzTnZlbzVKUkIvZHRyT0hXanV0ZUJQUkx2VGU1QzNl?=
- =?utf-8?B?bHlKWHlRSDlpYXgvR3lBWlhla3d2REh4QkVUeklaUTc0OXZ3ZFUyOG9PVmV4?=
- =?utf-8?B?OVRNYnY0NWFVU2VDRngrWG1Yd2EyQlV1VTZWSVNqZklsb2tiM0tEQmxBTEF0?=
- =?utf-8?B?b1dHS2pVbjRpa0NnU24rd2pMYVVIODR5NHZCM0FZRUFpTEJQTFhZd3NQRzQ2?=
- =?utf-8?B?a2o1OHU0M08wcnNkTEdXZlZoeWNic0ViMVc0akYrOFowS0hROFAxbVNWOC9B?=
- =?utf-8?B?TDMwQmppdkdoblNSMzRxZ2R6aUV1T0xxL2wwd1Irajc1cy8wVXlhY0pTNnIy?=
- =?utf-8?B?b0gyaUJ5MHIxcmJGanl2bjNOTjFRQm5kR2tBNXNMa2NBUmY4Zkp3V0NMMUpa?=
- =?utf-8?B?VzlMcTNNZDZZT0xNTVRyb3BXNFA2VkRDRmprVGlHSnVUY1dlVDZ2OWFkODVP?=
- =?utf-8?B?Ty9lakZEa1FxaFE3YWpqSHB5Nzhlb3BaSk5QalZVOGVrY2RZWHk5c1JHL3N4?=
- =?utf-8?B?ejRVbklkUzVFcEZIZ1VyQXFkN3FtOUkyZzBCck1JaUdBVzZSSW5xekVMNktw?=
- =?utf-8?B?VEszcW00d3hoSXZPNDBmOU1ncm9EcHZJcmxQYnBEajhvcWJVNCt0bDRpM0ZH?=
- =?utf-8?B?K3JLTVJrSUdaazRVcDM3Z09VaGJId3YyaGZwR2U5emZ3alV6bmZTRFJqMEtB?=
- =?utf-8?B?bG1ZR2Y5aC8rTytSUXk0L09VK0dxbk4xTHF6VTJQSi9Ocml2TFZsUTlpNElC?=
- =?utf-8?B?THV4R0tGSC9SRzZRNWtQbEtmcHpVTm85Z3hVN2xhcjNhV2pnWHQxTHVVTTBB?=
- =?utf-8?B?WmFGZU9WcVgrbHJLZllYcURJMzF1Tzk2SXpXWXZzSnNIWlNpTkh1a3h4OEtt?=
- =?utf-8?B?ekNkMnFRS3pFak84MTI2R1ZlSHFWV2l2ODA2UnlkbHUwZzMvU3YvbThUdUJG?=
- =?utf-8?Q?5ur1/IyMsS/Lq2yo=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <99B99E17852AAB45876FC1A41B38E351@EURPRD10.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mAK6ITMa;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HQdSpyKP
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASR1b3665745
+	for <stable@vger.kernel.org>; Wed, 9 Dec 2026 12:58:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=mSQak5DdPAWTyZOCw3R49F
+	mdldNRLrtSfZuEtNxRg3o=; b=mAK6ITMaIWh8tB1Nsx3Ywc3iG3yXdwsa/0eplM
+	pC+z/wiD/ADrK5XAJkKlMRoL7eEXlJwaj/AT2DtLaWt8KnY2Fkoy0Ym/smK27xt5
+	Cg3NWUwrSbjnhRjFVvoArs7dSVzElRnTatHvqH0uPRJB9iLD2qTnNFsMGR4Dd/G7
+	gEOYYQ7J2tp+hVKFFspxfTIF1vS7zXT7Yu3OU0o4p3zyW24HpdE3sBxL8v89VIp4
+	uoihdCVVI97XoKa1/Y543A8HRx3oexnE9M/EKuTqzPSwvaGManI6Wi4vibVT5Iny
+	XbZV4JJcU6QDOZVBL+ywnjjY4f1xMTMvX+ligmI51lxW2ngg==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jev9aajk8-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Wed, 09 Dec 2026 12:58:58 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55c950b47ffso14841851cf.2
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 04:58:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796821138; x=1797425938; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=mSQak5DdPAWTyZOCw3R49FmdldNRLrtSfZuEtNxRg3o=;
+        b=HQdSpyKPI1iZ2Mn8dKZV6R1E0WsQQ6IuFzapx6Kx3Hufge3kUWXq0mJHp3Nh6S19j6
+         waBV2qc8h2q4fyzOelu2A4SYtmbq5//L6kQcNuH0DSXaeJtpqPx3sTkWRhsW8+54LINX
+         cCavmA70WEf7dMvomQD3XDcS6KE/seVO0jEPoiEXtX9aPhqY14eA50v+FVuoY70gsXdW
+         uDA9x2Pz3ABmB4tu66YsOpsMd1ST6OJfCGztd5Zm7z82uux+LYT9Wkek/ku/j2lWpoiE
+         O0ducs+YjO1Rw4GspyqxH291EvXKgp7ZK+0ZnvmcGI1uLcQ1Pp/74QFk2jLgn6D2Kyjn
+         8pTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796821138; x=1797425938;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=mSQak5DdPAWTyZOCw3R49FmdldNRLrtSfZuEtNxRg3o=;
+        b=zZmSizYlAPpTadKO40lx1RIwgrU98qApb06+LtYSOiEM/l4jAlcaGuJS36MO/C+mFK
+         XyY7PANegBCglUaZD8cAH4D8nVihCodlDkKa53BhDBtWq5EebI7GiWoqjIg4ngJwR0Ia
+         v0hH7Zl/nxH0pRO05tGL4izJKw574bwjBVzm3z5m015i4kI1o2JvWsKGxfPuJYKU/HGG
+         yAR7hWdu2niGmKW5qbZ2ZU2TLVyql70m/PLJG3OiybJYlkoFcl0swWAdZat04NgjrdWH
+         hJwUvB1Ms3B/30la88F/WoJCHPV/ezCBxFm7A9BJAc9h6LLiv4pTzZWFgFguAwZSCD1s
+         7tWg==
+X-Forwarded-Encrypted: i=1; AL+hErHPopzYci25ZRwPuc0Q5V9yya24QN3kLbDWpqggb7XRubOvj8IhLPETWsQ7R084uxf/cQoiZic=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8VLGOCcA3GxNYY51/2fJs0fi2/12nLpad9DaHO7UnkC1ma2WMI
+	wCXrh6RLF31MfZMXBK/wAZ2M4ImWHnA/TRnUF649cNoQjG3k9Fi9fmc412vs1gfWtfkDUaQBJ6G
+	uwuefIElzPovDrMbvTVsaYeXZ4Kh8lLmu3EjOXAjGM6umLrNRdCPZKX7ReLY=
+X-Gm-Gg: AZFdTZdg4A+Z5kZUd+gNiaVbGROe+iodEXIopMPZKbwup9TgKtov6chWIGdfk+KZPWl
+	7uPvqSjR1yen5c6QUdSUZtor304e4EToh9TVd0R++OvlcNdUWhFSnVKkBH6p0PxWlqy9zaeuUqw
+	ZCIHNohNDOMmQsOJ7QJ0eZN+pUsJ5RsZMMmh5qRDU2x+x0F9ODSvyHD/DAZ4Fy5KXwacPcSPRK8
+	+UPRubZnHfaKycL1aDrOGtgxcE+QyH5exjTeNGTZO6hV1nm1GBZt/9Eq3O1gnB7n9uUfVy3UbnP
+	+nEQM6AgOPsD/tf9jMbqK8PeDdL/WQ/5ZHZxYozGAolaRmp1YGUIKWXn6wXuKAmOC5qiAfBX5V+
+	UB2I48fF/TKM5Sm4Ml9AMb9HF7mtbF8dDQTEyGQaD1bzANxa1vRDqlQxtQ6qutj5ei5AUhcaHKB
+	Kti1PteyuA6xWiAUZp0PuK9xbX4uXLfcjAZ3/yxJPKMKnq7XKHzlB7Qsy85rEsD1sjQhjs14teT
+	Fw=
+X-Received: by 2002:a05:622a:2506:b0:54d:ac62:b7f5 with SMTP id d75a77b69052e-55e7d8ca179mr32959601cf.3.1796821137711;
+        Wed, 09 Dec 2026 04:58:57 -0800 (PST)
+X-Received: by 2002:a05:622a:2506:b0:54d:ac62:b7f5 with SMTP id d75a77b69052e-55e7d8ca179mr32958951cf.3.1796821136981;
+        Wed, 09 Dec 2026 04:58:56 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:e0a:830:450:b245:c39b:c5be:3ca9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d8ffd9sm34468085e9.3.2026.12.09.04.58.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 04:58:56 -0800 (PST)
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Date: Wed, 09 Dec 2026 13:58:43 +0100
+Subject: [PATCH v2] net: wwan: core: don't expose ports before their driver
+ is ready
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -168,36 +116,325 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: d103064e-2b3d-48a2-f683-08df55f40b2f
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 12:57:55.7653
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: xt9nNxNehiUS7PR6deL9KcwOAyBZ5vkSENZ8iVmZ+utHX3hNwgW+hQysssARfhD0lL1b4EU8W5Uu/pLruXFwJacEeU6u0/npHoHYVE/+MXs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MMZPR10MB839895
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-wwan-port-ready-v2-1-82cea1f50547@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNzQ6CMBCEX4X07JK2BAVPvofhUJZFaoRilx8J4
+ d0tePYyyZfMfLMKJm+JxTVahafJsnVdAH2KBDamexDYKrDQUp+VlheYZ9NB7/wAnky1AGFaqiS
+ XaZKjCKveU20/h/Fe/JjH8kk47Jq90VgenF+Oy0ntvf/2SYEC1LLMEKXKdH1zzPF7NC90bRuHE
+ MW2bV+Y+O0VxwAAAA==
+X-Change-ID: 20261207-wwan-port-ready-ec5b1390539c
+To: Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+        Johannes Berg <johannes@sipsolutions.net>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Stephan Gerhold <stephan@gerhold.net>,
+        Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
+        Liu Haijun <haijun.liu@mediatek.com>,
+        Ricardo Martinez <ricardo.martinez@linux.intel.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: netdev@vger.kernel.org, linux-remoteproc@vger.kernel.org,
+        linux-usb@vger.kernel.org, stable@vger.kernel.org,
+        Sashiko AI <sashiko-bot@kernel.org>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Authority-Analysis: v=2.4 cv=aLVlOr9m c=1 sm=1 tr=0 ts=6b195092 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=c92rfblmAAAA:8
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8
+ a=stkexhm8AAAA:8 a=J1Y8HTJGAAAA:8 a=20KFwNOVAAAA:8 a=j8Cu_9a8AAAA:8
+ a=QyXUC8HyAAAA:8 a=mpaa-ttXAAAA:8 a=ag1SF4gXAAAA:8 a=YfSWaImZXQGf4DxRwF8A:9
+ a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22 a=GvGzcOZaWPEFPQC_NcjD:22
+ a=FO4_E8m0qiDe52t0p3_H:22 a=pIW3pCRaVxJDc-hWtpF8:22 a=y1Q9-5lHfBjTkpIzbSAN:22
+ a=A2jcf3dkIZPIRbEE90CI:22 a=Yupwre4RP9_Eg_Bd0iYG:22
+X-Proofpoint-ORIG-GUID: sjR6mtu7NtpHVUiDau8mN8hQVrTlfqan
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA0OCBTYWx0ZWRfX0LxVupxtBqUc
+ O/9V0DnEX0eTUe3m1ru+5iGQNupnoPuGhgnalER1rTr1UHb0jwuX2rc0I+f1tmio8AHwWClCLXo
+ gpVgazjGHRjbyEF0eP+pdzuZbm19A4Yn3OJVVd1UFloSUVO9KtwiDn80iF2NfEPmSTSY/qI2Gvm
+ pD5sTV50F5IzSx7be5o/Z+xeEsVw4S5pKqP9imkYJ1IoBysSx/lIratKaDPbhkdzD+pdvXjlCK9
+ hKxNvBlZNezrBQcIt01Z6LpOdZmuJXZ/px/KUWzdVfJBDQ0xcgwhD6xhnaV6UTra3Br2VEl39ku
+ F66DQvGagQnsPYOSwzH5/6Vzy79BHpmhUecCQVlqXJM+nGzqOAudTC6iPRyJpjpl3Kpw0LVPMHB
+ gVr1XtMaobNq35NDOe/q7+MoZpV10drGumqqDAwb3HIWAPBYnl2cnnD6HarY6eJWuaqPXTn1a4x
+ fDHdk6WN59XcvhT+qBA==
+X-Proofpoint-GUID: sjR6mtu7NtpHVUiDau8mN8hQVrTlfqan
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA0OCBTYWx0ZWRfXzdRxQzS+DPX7
+ qTUMiLFZaSCdsOof6FaznXfBzCs4x1BAzgsKAr+w5IMF4luNidVswO7pNfHNrH+b6RnEac1tXMV
+ JufUoXOvREIijncn673QG+bfjltSJcs=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 priorityscore=1501 clxscore=1015 impostorscore=0 phishscore=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090048
 
-SGkgQW5kcmVhcyENCg0KT24gVHVlLCAyMDI2LTEyLTA4IGF0IDIxOjEzICswMTAwLCBBbmRyZWFz
-IEtlbW5hZGUgd3JvdGU6DQo+IE9uIFRodSzCoCAzIERlYyAyMDI2IDA5OjAyOjM4ICswMTAwDQo+
-ICJBLiBTdmVyZGxpbiIgPGFsZXhhbmRlci5zdmVyZGxpbkBzaWVtZW5zLmNvbT4gd3JvdGU6DQo+
-IA0KPiA+IMKgIA0KPiA+IMKgwqAJCWlmIChzdGF0ICYgT01BUF9JMkNfU1RBVF9SUkRZKSB7DQo+
-ID4gwqDCoAkJCXU4IG51bV9ieXRlcyA9IDE7DQo+ID4gKwkJCWludCByZXQ7DQo+ID4gwqAgDQo+
-ID4gwqDCoAkJCWlmIChvbWFwLT50aHJlc2hvbGQpDQo+ID4gwqDCoAkJCQludW1fYnl0ZXMgPSBv
-bWFwLT50aHJlc2hvbGQ7DQo+ID4gwqAgDQo+ID4gLQkJCW9tYXBfaTJjX3JlY2VpdmVfZGF0YShv
-bWFwLCBudW1fYnl0ZXMsIGZhbHNlKTsNCj4gPiArCQkJcmV0ID0gb21hcF9pMmNfcmVjZWl2ZV9k
-YXRhKG9tYXAsIG51bV9ieXRlcywgZmFsc2UpOw0KPiA+ICsJCQlpZiAocmV0IDwgMCkNCj4gPiAr
-CQkJCWJyZWFrOw0KPiA+ICsNCj4gPiDCoMKgCQkJb21hcF9pMmNfYWNrX3N0YXQob21hcCwgT01B
-UF9JMkNfU1RBVF9SUkRZKTsNCj4gPiDCoMKgCQkJY29udGludWU7DQo+ID4gwqDCoAkJfQ0KPiAN
-Cj4gV2hhdCBpcyB0aGUgaWRlYSBiZWhpbmQgbm90IGFja2luZyBpdCBvbiBlcnJvcj8NCg0KQmFp
-bGluZyBvdXQgaGVyZSBtZWFucyB0aGF0IHRoZSBjb250cm9sbGVyIGFza2VkIGZvciBtb3JlIGRh
-dGEgdGhhbg0KdGhlIG1lc3NhZ2UgaGFzLCBzbyB3ZSd2ZSBnaXZlbiB1cCBvbiB0aGlzIHRyYW5z
-ZmVyOg0KDQpvbWFwX2kyY19kYXRhX21pc21hdGNoKCkgbWFza3MgYWxsIGludGVycnVwdHMgYW5k
-IGZsYWdzDQpPTUFQX0kyQ19DTURfRVJSX1JFU0VULCBhbmQgb21hcF9pMmNfeGZlcl9tc2coKSB0
-aGVuIHJlc2V0cyB0aGUNCmNvbnRyb2xsZXIuIEFja2luZyBpdCB3b3VsZG4ndCBoZWxwLCB3aGls
-ZSB0aGUgRklGTyBzdGlsbCBob2xkcyBkYXRhDQp3ZSBkaWRuJ3QgcmVhZC4NCg0KVGhpcyBpcyB0
-aGUgc2FtZSB0aGluZyB0aGUgWERSL1hSRFkgcGF0aHMgaGF2ZSBhbHdheXMgZG9uZSB3aGVuDQpv
-bWFwX2kyY190cmFuc21pdF9kYXRhKCkgZmFpbHMgKGk0NjIpLg0KDQotLSANCkFsZXhhbmRlciBT
-dmVyZGxpbg0KU2llbWVucyBBRw0Kd3d3LnNpZW1lbnMuY29tDQo=
+Since it was added, wwan_create_port() registers the port device, so the
+port can be opened and started before the function returns. Port drivers
+only store the returned port pointer after that, and their RX and TX
+completion paths read it from that field. A port opened in this window
+can complete a transfer while the field is still NULL, e.g. in
+mhi_wwan_ctrl:
+
+CPU 0                               CPU 1
+=====                               =====
+mhi_wwan_ctrl_probe()
+  port = wwan_create_port();
+                                    open()
+                                    write() -> mhi_wwan_ctrl_tx()
+                                    mhi_ul_xfer_cb()
+                                      port = mhiwwan->wwan_port;
+                                      wwan_port_txon(port); // NULL deref
+  mhiwwan->wwan_port = port;
+
+All in-tree callers follow the same pattern: mhi_wwan_ctrl and cdc-wdm in
+their TX completion and RX paths, rpmsg_wwan_ctrl, iosm and t7xx in their
+RX paths, and wwan_hwsim in its NMEA emulator.
+
+Add wwan_port_set_ready(), which the driver calls once it has finished
+setting up the port. Until then, opening the port fails with -EAGAIN and
+its ADD uevent is held back, so userspace waiting for the uevent never
+sees a port that is not ready.
+
+Call wwan_port_set_ready() from all port drivers once the port driver is
+ready (e.g the port pointer is stored).
+
+Fixes: 9a44c1cc6388 ("net: Add a WWAN subsystem")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko AI <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-417e8399-9176-44af-a374-208edd94f882
+Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+---
+Changes in v2:
+- iosm: mark the port ready only once it is stored in
+  ipc_imem->ipc_port[], which the RX path reads it from (Sashiko)
+- Link to v1: https://patch.msgid.link/20261207-wwan-port-ready-v1-1-c20b8cc0182f@oss.qualcomm.com
+
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+To: Sergey Ryazanov <ryazanov.s.a@gmail.com>
+To: Johannes Berg <johannes@sipsolutions.net>
+To: Andrew Lunn <andrew+netdev@lunn.ch>
+To: "David S. Miller" <davem@davemloft.net>
+To: Eric Dumazet <edumazet@kernel.org>
+To: Jakub Kicinski <kuba@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+To: Stephan Gerhold <stephan@gerhold.net>
+To: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+To: Liu Haijun <haijun.liu@mediatek.com>
+To: Ricardo Martinez <ricardo.martinez@linux.intel.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: netdev@vger.kernel.org
+Cc: linux-remoteproc@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
+---
+ drivers/net/wwan/iosm/iosm_ipc_imem.c  |  8 ++++++--
+ drivers/net/wwan/mhi_wwan_ctrl.c       |  2 ++
+ drivers/net/wwan/rpmsg_wwan_ctrl.c     |  2 ++
+ drivers/net/wwan/t7xx/t7xx_port_wwan.c |  2 ++
+ drivers/net/wwan/wwan_core.c           | 32 ++++++++++++++++++++++++++++++++
+ drivers/net/wwan/wwan_hwsim.c          |  2 ++
+ drivers/usb/class/cdc-wdm.c            |  2 ++
+ include/linux/wwan.h                   | 14 ++++++++++++++
+ 8 files changed, 62 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wwan/iosm/iosm_ipc_imem.c b/drivers/net/wwan/iosm/iosm_ipc_imem.c
+index 998493b730b0..1f67e27d0603 100644
+--- a/drivers/net/wwan/iosm/iosm_ipc_imem.c
++++ b/drivers/net/wwan/iosm/iosm_ipc_imem.c
+@@ -608,11 +608,15 @@ static void ipc_imem_run_state_worker(struct work_struct *instance)
+ 				continue;
+ 			}
+ 			if (chnl_cfg_port.wwan_port_type != WWAN_PORT_UNKNOWN) {
++				struct iosm_cdev *port;
++
+ 				ipc_imem_channel_init(ipc_imem, IPC_CTYPE_CTRL,
+ 						      chnl_cfg_port,
+ 						      IRQ_MOD_OFF);
+-				ipc_imem->ipc_port[ctrl_chl_idx] =
+-					ipc_port_init(ipc_imem, chnl_cfg_port);
++				port = ipc_port_init(ipc_imem, chnl_cfg_port);
++				ipc_imem->ipc_port[ctrl_chl_idx] = port;
++				if (port && !IS_ERR(port->iosm_port))
++					wwan_port_set_ready(port->iosm_port);
+ 			}
+ 		}
+ 		ctrl_chl_idx++;
+diff --git a/drivers/net/wwan/mhi_wwan_ctrl.c b/drivers/net/wwan/mhi_wwan_ctrl.c
+index 387ab1bb0c41..af294c9554cc 100644
+--- a/drivers/net/wwan/mhi_wwan_ctrl.c
++++ b/drivers/net/wwan/mhi_wwan_ctrl.c
+@@ -374,6 +374,8 @@ static int mhi_wwan_ctrl_probe(struct mhi_device *mhi_dev,
+ 
+ 	mhiwwan->wwan_port = port;
+ 
++	wwan_port_set_ready(port);
++
+ 	return 0;
+ };
+ 
+diff --git a/drivers/net/wwan/rpmsg_wwan_ctrl.c b/drivers/net/wwan/rpmsg_wwan_ctrl.c
+index cadc02fd13a4..170baeb30759 100644
+--- a/drivers/net/wwan/rpmsg_wwan_ctrl.c
++++ b/drivers/net/wwan/rpmsg_wwan_ctrl.c
+@@ -134,6 +134,8 @@ static int rpmsg_wwan_ctrl_probe(struct rpmsg_device *rpdev)
+ 
+ 	rpwwan->wwan_port = port;
+ 
++	wwan_port_set_ready(port);
++
+ 	return 0;
+ };
+ 
+diff --git a/drivers/net/wwan/t7xx/t7xx_port_wwan.c b/drivers/net/wwan/t7xx/t7xx_port_wwan.c
+index d2529df7592a..73b894fdd537 100644
+--- a/drivers/net/wwan/t7xx/t7xx_port_wwan.c
++++ b/drivers/net/wwan/t7xx/t7xx_port_wwan.c
+@@ -164,6 +164,8 @@ static void t7xx_port_wwan_create(struct t7xx_port *port)
+ 							&wwan_ops, &caps, port);
+ 		if (IS_ERR(port->wwan.wwan_port))
+ 			dev_err(port->dev, "Unable to create WWAN port %s", port_conf->name);
++		else
++			wwan_port_set_ready(port->wwan.wwan_port);
+ 	}
+ }
+ 
+diff --git a/drivers/net/wwan/wwan_core.c b/drivers/net/wwan/wwan_core.c
+index 7097b58dafde..0efe4b122597 100644
+--- a/drivers/net/wwan/wwan_core.c
++++ b/drivers/net/wwan/wwan_core.c
+@@ -47,6 +47,7 @@ static struct dentry *wwan_debugfs_dir;
+ /* WWAN port flags */
+ #define WWAN_PORT_TX_OFF	0
+ #define WWAN_PORT_EXCLUSIVE	1
++#define WWAN_PORT_READY		2
+ 
+ /**
+  * struct wwan_device - The structure that defines a WWAN device
+@@ -476,6 +477,9 @@ static int wwan_port_register_wwan(struct wwan_port *port)
+ 	mutex_lock(&wwan_register_lock);
+ 
+ 	__wwan_port_dev_assign_name(port, namefmt);
++
++	/* It's too early for ADD uevent, port driver may not be ready */
++	dev_set_uevent_suppress(&port->dev, true);
+ 	err = device_add(&port->dev);
+ 
+ 	mutex_unlock(&wwan_register_lock);
+@@ -587,6 +591,9 @@ static int wwan_port_register_gnss(struct wwan_port *port)
+ 
+ 	port->gnss = gdev;
+ 
++	/* It's too early for ADD uevent, port driver may not be ready */
++	dev_set_uevent_suppress(&gdev->dev, true);
++
+ 	err = gnss_register_device(gdev);
+ 	if (err) {
+ 		gnss_put_device(gdev);
+@@ -683,6 +690,26 @@ struct wwan_port *wwan_create_port(struct device *parent,
+ }
+ EXPORT_SYMBOL_GPL(wwan_create_port);
+ 
++void wwan_port_set_ready(struct wwan_port *port)
++{
++	struct device *dev;
++
++	scoped_guard(mutex, &port->ops_lock) {
++		if (test_and_set_bit(WWAN_PORT_READY, &port->flags))
++			return;
++	}
++
++	if (port->type == WWAN_PORT_NMEA)
++		dev = &port->gnss->dev;
++	else
++		dev = &port->dev;
++
++	/* announce port device availability */
++	dev_set_uevent_suppress(dev, false);
++	kobject_uevent(&dev->kobj, KOBJ_ADD);
++}
++EXPORT_SYMBOL_GPL(wwan_port_set_ready);
++
+ /* Raise DTR/RTS when an AT port is first opened, as a TTY does on open.
+  * Unlike a TTY the termios baud rate is not used. Called with ops_lock held.
+  */
+@@ -785,6 +812,11 @@ static int wwan_port_op_start(struct wwan_port *port)
+ 		goto out_unlock;
+ 	}
+ 
++	if (!test_bit(WWAN_PORT_READY, &port->flags)) {
++		ret = -EAGAIN;
++		goto out_unlock;
++	}
++
+ 	if (test_bit(WWAN_PORT_EXCLUSIVE, &port->flags) &&
+ 	    !capable(CAP_SYS_ADMIN)) {
+ 		ret = -EBUSY;
+diff --git a/drivers/net/wwan/wwan_hwsim.c b/drivers/net/wwan/wwan_hwsim.c
+index 34eea3edc824..92743964d8df 100644
+--- a/drivers/net/wwan/wwan_hwsim.c
++++ b/drivers/net/wwan/wwan_hwsim.c
+@@ -340,6 +340,8 @@ static struct wwan_hwsim_port *wwan_hwsim_port_new(struct wwan_hwsim_dev *dev,
+ 	debugfs_create_file("destroy", 0200, port->debugfs_topdir, port,
+ 			    &wwan_hwsim_debugfs_portdestroy_fops);
+ 
++	wwan_port_set_ready(port->wwan);
++
+ 	return port;
+ 
+ err_free_port:
+diff --git a/drivers/usb/class/cdc-wdm.c b/drivers/usb/class/cdc-wdm.c
+index 1745d9f51a1c..0a0241c43a5f 100644
+--- a/drivers/usb/class/cdc-wdm.c
++++ b/drivers/usb/class/cdc-wdm.c
+@@ -946,6 +946,8 @@ static void wdm_wwan_init(struct wdm_device *desc)
+ 	}
+ 
+ 	desc->wwanp = port;
++
++	wwan_port_set_ready(port);
+ }
+ 
+ static void wdm_wwan_deinit(struct wdm_device *desc)
+diff --git a/include/linux/wwan.h b/include/linux/wwan.h
+index 23a8a8ee473d..02a5d00d034a 100644
+--- a/include/linux/wwan.h
++++ b/include/linux/wwan.h
+@@ -106,6 +106,9 @@ struct wwan_port_caps {
+  * drvdata will be placed in the WWAN port device driver data and can be
+  * retrieved with wwan_port_get_drvdata().
+  *
++ * The port is not announced to user, and cannot be opened, until the caller
++ * marks it ready with wwan_port_set_ready().
++ *
+  * This function must be balanced with a call to wwan_remove_port().
+  *
+  * Returns: a valid pointer to wwan_port on success or PTR_ERR on failure
+@@ -116,6 +119,17 @@ struct wwan_port *wwan_create_port(struct device *parent,
+ 				   struct wwan_port_caps *caps,
+ 				   void *drvdata);
+ 
++/**
++ * wwan_port_set_ready - Allow user to use a WWAN port
++ * @port: WWAN port created with wwan_create_port()
++ *
++ * Announce the port to user and allow it to be opened. Before this call,
++ * opening the port fails with -EAGAIN. The port ops can be called as soon as
++ * this function is called, so the caller must be done setting up anything
++ * they use.
++ */
++void wwan_port_set_ready(struct wwan_port *port);
++
+ /**
+  * wwan_remove_port - Remove a WWAN port
+  * @port: WWAN port to remove
+
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261207-wwan-port-ready-ec5b1390539c
+
+Best regards,
+--  
+Loic Poulain <loic.poulain@oss.qualcomm.com>
+
