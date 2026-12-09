@@ -1,97 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.6
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796844640;
-	b=P/n+7IfppjqfrQqyzaz1nSO4bQgiJxIYf8cPbcTTUP9D2jROmbcqKHdUrGI0PLu3Zd6n
-	 FDbHOwSPyXP4qEr60vQI4EzJKVVLLQZjhOZ2SnB2h4ghpFy9U4uYDlxB3XdvRJJLKR4n/
-	 QL/m6JPjyiwT9Xb40Q7lFj1FUnV0GRt8t2A3IInS8m1fgA2rJ3xg+rT8kloECRkJXHBvE
-	 fXtf39D8FGBjt6ohazZR8nFZyp5bjwaa2k75mxrV0zFJfVFkuDsDP5fC2KPt8Eqv8YLZB
-	 dfXYO07Zo1Vr0U9b+KUqa35GNvkRGj63wjBbVtKeVdKn1JxgvHVx1tfLldPyz5fA54Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844640;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=NCYcbaNj6k2UjB7fT2kSSPZaZOHHpVPXR6CPGNwkLfs=;
-	b=rPpaTP+tedhVRRjh5Jb7e0FRnBqGe8PgtOGaZ6n6ux1sNynH1zsAYJKS9vngeH2nKsLx
-	 ocWNcN+iVzHRX9Ko5E0H42GDyL2beczLEaEVW4VFwtRWw8Xtck+DLi5dhMFARieFr9xrP
-	 jfFiJX9ynGRohbS+8W1ZrVl52AgvZw3aSA566KoqZgkKBllIvkg9pejtyMilT0TJPYMeJ
-	 scDdKK5mR+LfIGiIlKktSgvmlMCgsE/0/TfuNWreOhYodipoGzz0wyeBo+BLdhTM04JgG
-	 PGpjSyGorUPkgAGEUrzfSIC76gSzylsK0G2YnX/JnVL+vzZ0+JScttUDB/EA/BVLLLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=jaa8pSmi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.6
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011006.outbound.protection.outlook.com [52.101.65.6])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796844723;
+	b=pHnfOfHNEfR+kf9xmmO6VeOBOLydWjy63vZjWUOpE5XgcfP8/jg5nmT/EK1cH2wb9NAX
+	 P+zdSbCOx7Yd9hmGdh8i8a7+cCFlsqZ5fmw+WkCLuJGZ+FhG3kw4lgdfqvXu8c+a9ixH7
+	 ozQ+Eje1QsQc6L5ErKCzKGQQDNrPvr9n+vK3R7kDX5oFFVfoScEc2b0qhbz2Jss9c0+M5
+	 Z87Uf3JTQv+MwkYia9kpyGZuRneiN/leX/rBhmbEjzLIIiUyMfhxPCY88BSdJpXiQU+pN
+	 38e4O+R6OAOCa7jm3N/2aIIQqyc01QS3VaugSj07i/aJcOTRjA2QJxDKUDDwvcOEXuQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844723;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version;
+	bh=UlfWD5qY1/UA5MEENQvoPifrqNjNBdDi7wBz0H2cRRA=;
+	b=qhZ3geU17USMktC7AwPlbmJI9unaWdJKkg+xjvk+qghiryYsQil7yx1269mRNSObgnIE
+	 DdXsbMMu79yBMeZpfd3L9GDWoTOlUnn9WguVFsoxqv+8xA9H37Ls3EtCIFwtfBCqgME+N
+	 Th27gItU+/38KxwENQwXKWMyRc4MP8XLCBKC3vaIa7wwxBhqSRYH8SydVcLl/jgM/Vp7w
+	 nTSdVBI7dFAkvgn3RnRVfARwZX8AblEqkOfb3aGW9Ot2/oLCwHYg4ijHB2GaGQpieoSDC
+	 tIHIndyI5McPrmLTnkRB0KSAfskrIUZdwaunY8PKrCOA0vnu31tQ0GAtnDCUccN18Jg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="HJKP+/9Y";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EQj7J9W2;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92421606A31D;
-	Wed,  9 Dec 2026 19:30:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92421606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B1B8606A331
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 19:32:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B1B8606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=jaa8pSmi
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xiDuyptExLyTlG9Pq8atGrb8MdkJ5aXCKZAeLOvuYhg996S0Ez+kPxCawS1rjRVzHJZPA3KusV9vSI0Ovz3tOv38wLqD4Sdzz9s3qmDGA0rCciq6E0v/VGrafFTTvZErblhaO2gCC7s/Ra29Ee7Q6gJILLw1XAp3VxOPrxblbPolD/rNEu+ufpgimnM5DmvthvV3N+7A9Hz0LhoBZgvF5rLlDsAUH3wycx8AzWKGRWmn9gFk3+6fI3U/g0hhEINEX0vh8ZsxPlZkOo/ldSkecwCOos0pfy81DvLqu1A4nDp6Pes8YnCcEqVlsTgJt756cApaJpLnKAXbb9zV1YfYxA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NCYcbaNj6k2UjB7fT2kSSPZaZOHHpVPXR6CPGNwkLfs=;
- b=oVldLV1MvUj2g+W9NjM+hNnCEATYMt4tqKv/AMFd/Nq8yX2o+1FRqTcezqlqcGYEnbnRNEjK7W0mXAc4ym/yQdQ2CD3Pn07nilVMJJGPp0yPb2wCREyzKrWeLE5KhS2U7Vi0CHlWRGHdZ6yxFdXwVxv7X2fMTLM5SOAqH08XJEPLb5YhrzLfLRNDZ6no62HS41CO2uP6rfiP99P2aLlpte743S7Fw3F3AjNRXJXzwYMHRcLnHMaBXD5Z4b1tvxxiq8AUqOQr2Hd11NMGfQ7LHJo8KD6EjZDNSmEY/cRBWCxIkWNHs3f3v7mPAoBn5cKfvALi76kYIJE1p8J0Er31/Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NCYcbaNj6k2UjB7fT2kSSPZaZOHHpVPXR6CPGNwkLfs=;
- b=jaa8pSmiglVmaQ3PyT/nHoTpbQqFrFnyfme6/Q5385+eUFqI7D/i4qmXufqQAht2eSPkZxT+TnWQnemjcB+KYl+ajQJEueL3afpVUGhigBH4H6hNRLxzkFW9589Byf1xPkOCURDhbeq79TnZEUTrnNC9uVxNKTjvNvO1nLNM70qn+udq+hB5/VlGKAqFoEiwo7GoDF8b8ToUrnclsvwtBoqrb9ybcaKZ1kb1eM6SFGvMYUR23m98UoI+cAKFKTIotFlyh1Dzl3OdYll8xFXGnEplugkpddszjN7wCZSpUSH21Yx62K4rVDOPc77HmcsnjKLLCVceJxo+6G6r4ZWwAg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AM9PR04MB8524.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
- 19:30:35 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 19:30:35 +0000
-Date: Wed, 9 Dec 2026 13:30:24 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Rob Herring <robh@kernel.org>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>,
-	sashiko-bot@kernel.org, stable@vger.kernel.org,
-	devicetree@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ARM: dts: nxp/imx6: Fix imx6qdl pico dwarf and nymph
- includes
-Message-ID: <axmsUEEBn5whTl0x@SMW015318>
-References: <20261109161812.3629546-1-robh@kernel.org>
- <20261209192411.GD3758839-robh@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209192411.GD3758839-robh@kernel.org>
-X-ClientProxiedBy: PH7P221CA0069.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:510:328::27) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HJKP+/9Y;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EQj7J9W2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796844721;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UlfWD5qY1/UA5MEENQvoPifrqNjNBdDi7wBz0H2cRRA=;
+	b=HJKP+/9Y7FdL7gGNrqe+Lh4vrOzO/L3PhYlw5VDLXR+qya0YNQlB9el8ko4v2DLuC8o+dM
+	0SMUvN4hMgwzKAFnYME2aMsLG1pDnPkpRNI4sxohjshs09olvOl0AwGmwNZHOmObGjoIjG
+	vwTrwejY+Uy1VSDK4/LHJugn6Jl8feM=
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-490-ZoTsOR_1OsahvotOwzmp7w-1; Wed, 9 Dec 2026 19:31:57 +0000
+X-MC-Unique: ZoTsOR_1OsahvotOwzmp7w-1
+X-Mimecast-MFC-AGG-ID: ZoTsOR_1OsahvotOwzmp7w_1796844717
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f26dd2165so308141685a.3
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 11:31:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796844717; x=1797449517; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=UlfWD5qY1/UA5MEENQvoPifrqNjNBdDi7wBz0H2cRRA=;
+        b=EQj7J9W2D58zdJLOszpF9iRfwnNuC+4JK5RUh6X8dNaEfjwMWIYJMpoBZ4zvo0FjbP
+         wnLNvWrSIaTKRsy9pVUKFKJ358mau3oFhmiuoVwNMB0K2s/vEUGTCUiMUNtgYCEB0dFy
+         kDGaAAQq+mfKKVghAt86AnRSi3tT+g+LhRYpOTv+dR84iRSyQvVtdRl2fyXbg/QjHfl2
+         6uFwCjY3pSBfRcjyQlQdkwso2jmyLxUtOH2C8OamFt5XG9m2lr1ZZ7lDNxn0swOwHiMl
+         EzcEBR2lkTsypJlwcawpFGL0J7NL6DJIWvP+Zea5DOCtalqdRhw0LZkPdo/9b+nYurvV
+         XfVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796844717; x=1797449517;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UlfWD5qY1/UA5MEENQvoPifrqNjNBdDi7wBz0H2cRRA=;
+        b=kKu4dopeZwGqIXeuH7rf34tRrSbCdfnxRUz7/E/x1Mdbru5IpIl9fZLQgQHtdiv36M
+         av0F0IWEAwgsjREMQL6gCtFrpN9w1EI+ZK4PyyIhHXN5ZYLz7v++CSl9B5JHDFQeAjMv
+         zbnlHNaLKI44hVTGvwLOcXGVkkTj1YcXOl6ldT2lf4lukrmsGWKEQ9mGQezdPOvZqTAT
+         v498NeHcv6rWobipOX5e0JNDOUTOV2wbfcOnycxISN0qzvVO0VpGN40UIPIf9y9uXC2v
+         Zw/y6HD5cYm9VtcUco9Q2SFLDsQr28+rz3t3ylZ1KBsRyYlVLgMg/jCOCHqQP1mzU0cf
+         zyYA==
+X-Forwarded-Encrypted: i=1; AL+hErHcE89oKnw8caZupre2DDsV4UPajAqf1cucSD3KncETTaZ6mIU2DVpaRb4WperQ/9GDECswE4Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9SY1om/gQFsL5xyDfgJnPSxvqmEYlyW8vAoF/i6kJW6UR8cQRY
+	gBm2FvXjn0vZyXHgm3i+he1IwLGgcb/LjBEYz1uc0N5lM7BfJGbJrW0V2/hlChaPXHDqYkvPC0n
+	hFrIA3jbkod9DdweFxpBTHfQ9JeyRtNiAdNDa4Y4jrW0x6FhofUCy6+7KAg==
+X-Gm-Gg: AZFdTZd7W51trgetppzXviyDyOgLEV708imMe6be/iGF4Wkm3hL2jkVJ5EnFH7Np4km
+	mv/L+pyLns4nEmg8jxwxBlbeP6GbRI9sKxedzEfAWSKetfPHbM6K2eQURBvMZXgJM8cfA1UnEAN
+	JPAaT8QmV55QH7doiTdyQPOZKRKwfE9Eb4EAjwNcZvbczhMZrNKr6yFWaVwTi7VMmLnNzlrCSG1
+	M4bYWj611Ovk89yjnhVBEK3Z0t0qyOmX42QXoFuwBw7ULVkSmRHwkWTtMS5/0/NMtoliOR442/j
+	yNAknXnRQCRXOTUG+kS/rCCeDa1JOI42poJ5PnP2B+QprTxjbypQNbaOVVC41ZZ3CblP2U2Xxm9
+	uuyc+v3eOy8xNxI5FbloWgqGnfW5g2yvPps3LovJqJf7EFu2lJslqH0u7qnoZmWINnCYYHsz8F4
+	150na59tqHFq82TdJ8vCDu7ZzmcQEUGZhbK6DTiW38gT456gfexHE6aBcQjOuUg8aEQTLpE2I=
+X-Received: by 2002:a05:620a:1b94:b0:94a:b576:ee1e with SMTP id af79cd13be357-94ac2e80dc8mr691905085a.67.1796844716921;
+        Wed, 09 Dec 2026 11:31:56 -0800 (PST)
+X-Received: by 2002:a05:620a:1b94:b0:94a:b576:ee1e with SMTP id af79cd13be357-94ac2e80dc8mr691896585a.67.1796844716219;
+        Wed, 09 Dec 2026 11:31:56 -0800 (PST)
+Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac441f01bsm252102085a.16.2026.12.09.11.31.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 11:31:55 -0800 (PST)
+Message-ID: <8320d1b66f20fbeefda908fe0367e2c168925e4a.camel@redhat.com>
+Subject: Re: [PATCH] scsi: core: Fix cdl_enable sysfs write reporting
+ success on failure
+From: Laurence Oberman <loberman@redhat.com>
+To: Nick Spooner <nicholas.spooner@seagate.com>, "Martin K . Petersen"
+	 <mkp@kernel.org>, "James E . J . Bottomley"
+	 <James.Bottomley@HansenPartnership.com>, linux-scsi@vger.kernel.org
+Cc: Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>, 
+ Hannes Reinecke
+	 <hare@suse.de>, linux-ide@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 09 Dec 2026 14:31:54 -0500
+In-Reply-To: <20261209181739.10532-1-nicholas.spooner@seagate.com>
+References: <20261209181739.10532-1-nicholas.spooner@seagate.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,180 +125,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM9PR04MB8524:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 981ec619-2708-4560-91b8-37b2b8e19634
-request-id: b8091c73-c2cd-42d5-d08e-08df562ae5ce
-X-MS-Office365-Filtering-Correlation-Id: b8091c73-c2cd-42d5-d08e-08df562ae5ce
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|23010399003|366016|376014|1800799024|19092799006|10067099003|261021123027099003|56012099006|261102123227099003|261009223027099003|261022075727099003|261021121427099003|18002099003|22082099003|11063799006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	X0tmBGn8a2IvYcWYhVPUhoacIz1IwmsjV9kfcXcJr1T0t+Jp87cKlhaecNCjhwBNXAy67vWBhO8lRlu2TaQCabLb3NOzkXCxwRHvodLRzw+1FjaCmJLgq6yc1fQWIZ5Z7PpBJlYfJFGgI2W8q7dty4rX3QV8ltuGZy20BAzsrlE8kyrbXmBmt1ngRicR/4qkXMxWD2/fTOQq0cuQmD56F+kKYS1x3LYHsm4Q7W+GKjy4SUCudg+ofwTDelTa8gZzFAH9GQKIgrrbDf0LdOroqVr41CPBkCNu/u5u7KmnlQ/3kazb6AsNi73LCDPqQSyLpzacXt+9M2CwdjuUhbWbZTKmkWfEFxr36xoiwSKoEXIUgnpY/xlMoqeckQaYZRaGqWG6aXWvVdWWxZHgrgMkktYskmV9dTeCqn7HXExZuEzQK8FuxkFQ70RxR0IgyXu1rQ0ZbwpDRX5IX1dzYDgPSJKSKVJ56BAzLqTAoWqAhx7Rbbj9Atk+aTVjmX5zqZkfVV140SeLB5ZnT40/Gp0pDiH50RgnUtZotkPDWTLMSnhhl/IyX3vUGjI+0tIz21TIEJsI5sPzHzyfk4RSbbv+qchkV/D9l57iJk3ujqkEzfc8qB7n7M0sUc1YiAqQGOOr
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(366016)(376014)(1800799024)(19092799006)(10067099003)(261021123027099003)(56012099006)(261102123227099003)(261009223027099003)(261022075727099003)(261021121427099003)(18002099003)(22082099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?yQUInI1L0L/8Rzkv2uvkSVj+IfzzSXQgCiqUz453g/6Q4P2FVFF5stmDeznb?=
- =?us-ascii?Q?dID/ZSlrCY12hq3LKqnpRjh1OpVNSoLGAT5rmW8hVKaOB0appf/iitg04R0d?=
- =?us-ascii?Q?GXz2rjVVx4n19YIYF1IdbDMYxgN6HXu8BeM3kH1fVbXEOZQgEeK8j3sgv7S3?=
- =?us-ascii?Q?mmw8+k1WcANQb7PWXJu3ZjGSQqIzKxN+gW2if2VOLycNpRm3DWtBkopKqRtd?=
- =?us-ascii?Q?BUqVUu+j2s2P5YuVM6ULVTwkZg8t/QbL2mTV1DKid8MeaytdLmcBeL2UBGtz?=
- =?us-ascii?Q?1o7ZjjlzLZKEwC/W2aZoCnjOiPmeCsfeI7TI9ApN6YZUkoG+wZSnqGb5UG0h?=
- =?us-ascii?Q?jFDtu+byH9whHsNvzE+hNP9FJOU1x2yPmhge8VFbpLamEqUmS9IMBkRODaZ3?=
- =?us-ascii?Q?Z5EH9L0TgaYKlarfKD0x42Pz+UV61ZT+lQDVUnsJq1lC6s+XOt66slq5X0Qq?=
- =?us-ascii?Q?7S1cZIHJA/7n1il81Ag+Aafw7I5CFrfrt9B4PXlLA2C5+G9T8sH3DrFd/Tmi?=
- =?us-ascii?Q?jCKR+6Ip49c2mJT8eslJvCwfI0HDWqsqj1kBIBo8ylaclV2jF1D8U+6Kk+va?=
- =?us-ascii?Q?sT67CAl0S2yQ/1eFmFsVW5IA1LRY6sBneRU+qIYYlmG4OB9ohj2+pvRpqma/?=
- =?us-ascii?Q?yg5Dz7Tb0Su23gxXo58aE8xOvpPB4IMfdUlgZH+Othz4/kaA00cRnyHDLf1k?=
- =?us-ascii?Q?aH/T+USCHH0X8g79SouJmzPKiUcu5fe5p+97q1nvrgF8LEuQKPqxf8mgqKJF?=
- =?us-ascii?Q?GGX6g+yx45n/xHJomQ4+WqPqNDNRus93iJs/g7GVK2VmK7lCt5KvNMsb7Rzf?=
- =?us-ascii?Q?KaNtp6GnOVYagZQEAzSzTbqwIS0CSCboQnJqpdrR43mxaKeloS0gaEcixtAn?=
- =?us-ascii?Q?nW2wyzV7z/8WW17fL6dWvZ0JiQx2fIvmKmEcYX1cV/8ksJkNN86Xc7Jq/KE+?=
- =?us-ascii?Q?Tw4ZogqcPTV2x4UkvJZF9zdGK/fgH+gYGkv1UGT8/ycv5sUn7X20fx30IDy8?=
- =?us-ascii?Q?6l1gWFZbZYeJgqi4bvSOnsUqm3yrggi38eqUSCA8bdKLBds0DsJYovEls5St?=
- =?us-ascii?Q?OF+X+/8/QIrBCW1evLlQ2rQyDJHc1t5JJdxLlnpcZsfHXU8UN0/ku5lBybVz?=
- =?us-ascii?Q?xq+WxyxjBbliexj/UxeHun5I1Z9Hba2Mvx9FpzbDOFA1T8yZ2ExVRbcLKLrM?=
- =?us-ascii?Q?daG5ebUuB1D9RInpeG9Jo1iEqPw1y8d7OfUbS3n2RtAH2p/47sAlKAJHaooH?=
- =?us-ascii?Q?FJQQE49+yswBVUoxSKZhrdFYHNoT8wAVRCAEDeOvLP6hfWK9goFl55IJ/6eV?=
- =?us-ascii?Q?Kc+sPPsWvR9NUgw1iOUFLymCWI5+60UH3wtIkKSLWeSnpU4UCIIP3M54c2J6?=
- =?us-ascii?Q?ie05U6thwb+u1W6vYwU4JyZNXheuw1rvgSu64hwDQOw/OgfliFI8enEimC/J?=
- =?us-ascii?Q?RrwcvIpls/uuUP3IAOAHPJoi1lguMj4bbSg1yucswEJE0NClyLpwB6FILtTt?=
- =?us-ascii?Q?CDkXhaDAmKRo/erC1EWlr5mr/IWZhre2KjQJQi8CFYEokjWNvlAI9dpopkhs?=
- =?us-ascii?Q?R7qPaq5VnntuF6I8xhIBXIE54oQiWudjZI00f2SZtxcJFTgrqyzTVHyBAstG?=
- =?us-ascii?Q?rKskQ/G1kjQshnKKB5EW4LsAsp1M+DLE3f2/RLRiglhkiMlKSxJ1HhoOIGAE?=
- =?us-ascii?Q?S9b5tX/hY62jFK3l45UzgBovEljohgAPj4Dr0ltuuIZ5SE+Js8imWOpqGS5a?=
- =?us-ascii?Q?OALZwQvGbjDVZ572esUBW7ifBVjB3H7AD8w0x2w0lh4Yic/KNAZM?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b8091c73-c2cd-42d5-d08e-08df562ae5ce
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:30:35.6545
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8/ZBA8Qhej5VDja/AiEn3arJVOtkDJvmnmlv2NcNABU49viiCIViZ5+SLm/ea1YGoX7Lz358dyN/m0sjLO9LZ5YOHygYcyraeErLmcp/gIgKGi7g2wmTraoZ5Cf1F7s6
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8524
 
-On Wed, Dec 09, 2026 at 01:24:11PM -0600, Rob Herring wrote:
-> On Mon, Nov 09, 2026 at 10:18:09AM -0600, Rob Herring (Arm) wrote:
-> > The imx6q/dl pico dwarf and nymph boards appear to have a copy-n-paste
-> > error including the imx6qdl-pico-pi.dtsi by mistake. The
-> > imx6qdl-pico-dwarf.dtsi and imx6qdl-pico-nymph.dtsi were otherwise unused.
-> >
-> > Fixing the typos introduces some DT schema warnings, so fix them. The
-> > supplies for MPL3115 are a guess based on other dwarf variants.
-> >
-> > Reported-by: sashiko-bot@kernel.org
-> > Link: https://lore.kernel.org/all/sashiko-outbox-199279@kernel.org
-> > Fixes: 98670a0bb0ef ("ARM: dts: imx6qdl: Add imx6qdl-pico support")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
-> > ---
-> >  arch/arm/boot/dts/nxp/imx/imx6dl-pico-dwarf.dts   | 2 +-
-> >  arch/arm/boot/dts/nxp/imx/imx6dl-pico-nymph.dts   | 2 +-
-> >  arch/arm/boot/dts/nxp/imx/imx6q-pico-dwarf.dts    | 2 +-
-> >  arch/arm/boot/dts/nxp/imx/imx6q-pico-nymph.dts    | 2 +-
-> >  arch/arm/boot/dts/nxp/imx/imx6qdl-pico-dwarf.dtsi | 3 +++
-> >  arch/arm/boot/dts/nxp/imx/imx6qdl-pico-nymph.dtsi | 1 +
-> >  6 files changed, 8 insertions(+), 4 deletions(-)
->
-> Ping!
+On Wed, 2026-12-09 at 11:17 -0700, Nick Spooner wrote:
+> When the MODE SELECT command issued by scsi_cdl_enable() fails with a
+> SCSI
+> error, scsi_mode_select() still returns a positive SCSI result value
+> and
+> scsi_cdl_enable() passes it back to the caller unchanged. The
+> positive SCSI
+> result ends up being reported to user space as the number of bytes
+> written
+> since sdev_store_cdl_enable() returns any non-zero value it gets from
+> scsi_cdl_enable(). Therefore, the write appears to succeed even
+> though the
+> CDL state of the device was not changed.
+>=20
+> For example, attempting to enable CDL on an ATA drive while NCQ
+> priority is
+> enabled gives a zero shell exit status and no error message:
+>=20
+> =C2=A0 # echo 1 > /sys/block/sda/device/ncq_prio_enable
+> =C2=A0 # echo 1 > /sys/block/sda/device/cdl_enable
+> =C2=A0 # echo $?
+> =C2=A0 0
+> =C2=A0 # cat /sys/block/sda/device/cdl_enable
+> =C2=A0 0
+>=20
+> The failure is only visible in dmesg:
+>=20
+> =C2=A0 ata2.00: NCQ priority must be disabled to enable CDL
+> =C2=A0 sd 1:0:0:0: [1:0:0:0] Sense Key : Illegal Request [current]
+> =C2=A0 sd 1:0:0:0: [1:0:0:0] Add. Sense: Invalid field in parameter list
+>=20
+> Fix this by converting a positive return value of scsi_mode_select()
+> into
+> -EINVAL in scsi_cdl_enable(). Negative error codes are still returned
+> unchanged. The only other caller, scsi_cdl_check(), ignores the
+> return
+> value and is not affected. With this change, the example now fails
+> with
+> "write error: Invalid argument" and a non-zero exit status.
+>=20
+> Fixes: 1b22cfb14142 ("scsi: core: Allow enabling and disabling
+> command duration limits")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nick Spooner <nicholas.spooner@seagate.com>
+> ---
+> =C2=A0drivers/scsi/scsi.c | 2 +-
+> =C2=A01 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/scsi/scsi.c b/drivers/scsi/scsi.c
+> index 05232ab6366f..69a182c8bf42 100644
+> --- a/drivers/scsi/scsi.c
+> +++ b/drivers/scsi/scsi.c
+> @@ -780,7 +780,7 @@ int scsi_cdl_enable(struct scsi_device *sdev,
+> bool enable)
+> =C2=A0			if (ret > 0 && scsi_sense_valid(&sshdr))
+> =C2=A0				scsi_print_sense_hdr(sdev,
+> =C2=A0					dev_name(&sdev-
+> >sdev_gendev), &sshdr);
+> -			return ret;
+> +			return ret > 0 ? -EINVAL : ret;
+> =C2=A0		}
+> =C2=A0	}
+> =C2=A0
+>=20
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 
-Sorry, I miss understand your "give up"
 
-Frank
+Looks good. scsi_cdl_enable() should only return 0 or -errno, and the
+positive SCSI result was leaking out of the sysfs store as a byte
+count. -EINVAL is consistent with the existing MODE SENSE failure path
+in the same function.
 
->
-> >
-> > diff --git a/arch/arm/boot/dts/nxp/imx/imx6dl-pico-dwarf.dts b/arch/arm/boot/dts/nxp/imx/imx6dl-pico-dwarf.dts
-> > index d85b15a8c127..dd8ce2df876c 100644
-> > --- a/arch/arm/boot/dts/nxp/imx/imx6dl-pico-dwarf.dts
-> > +++ b/arch/arm/boot/dts/nxp/imx/imx6dl-pico-dwarf.dts
-> > @@ -9,7 +9,7 @@
-> >  /dts-v1/;
-> >
-> >  #include "imx6dl.dtsi"
-> > -#include "imx6qdl-pico-pi.dtsi"
-> > +#include "imx6qdl-pico-dwarf.dtsi"
-> >
-> >  / {
-> >  	model = "TechNexion PICO-IMX6 DualLite/Solo Board and Dwarf baseboard";
-> > diff --git a/arch/arm/boot/dts/nxp/imx/imx6dl-pico-nymph.dts b/arch/arm/boot/dts/nxp/imx/imx6dl-pico-nymph.dts
-> > index 32ccfc5d41ce..4ce0d0d0756c 100644
-> > --- a/arch/arm/boot/dts/nxp/imx/imx6dl-pico-nymph.dts
-> > +++ b/arch/arm/boot/dts/nxp/imx/imx6dl-pico-nymph.dts
-> > @@ -9,7 +9,7 @@
-> >  /dts-v1/;
-> >
-> >  #include "imx6dl.dtsi"
-> > -#include "imx6qdl-pico-pi.dtsi"
-> > +#include "imx6qdl-pico-nymph.dtsi"
-> >
-> >  / {
-> >  	model = "TechNexion PICO-IMX6 DualLite/Solo Board and Nymph baseboard";
-> > diff --git a/arch/arm/boot/dts/nxp/imx/imx6q-pico-dwarf.dts b/arch/arm/boot/dts/nxp/imx/imx6q-pico-dwarf.dts
-> > index 479a63ed42af..5e1f8b79593d 100644
-> > --- a/arch/arm/boot/dts/nxp/imx/imx6q-pico-dwarf.dts
-> > +++ b/arch/arm/boot/dts/nxp/imx/imx6q-pico-dwarf.dts
-> > @@ -9,7 +9,7 @@
-> >  /dts-v1/;
-> >
-> >  #include "imx6q.dtsi"
-> > -#include "imx6qdl-pico-pi.dtsi"
-> > +#include "imx6qdl-pico-dwarf.dtsi"
-> >
-> >  / {
-> >  	model = "TechNexion PICO-IMX6 Quad Board and Dwarf baseboard";
-> > diff --git a/arch/arm/boot/dts/nxp/imx/imx6q-pico-nymph.dts b/arch/arm/boot/dts/nxp/imx/imx6q-pico-nymph.dts
-> > index e8ad4c12b263..d688b5bb6c6a 100644
-> > --- a/arch/arm/boot/dts/nxp/imx/imx6q-pico-nymph.dts
-> > +++ b/arch/arm/boot/dts/nxp/imx/imx6q-pico-nymph.dts
-> > @@ -9,7 +9,7 @@
-> >  /dts-v1/;
-> >
-> >  #include "imx6q.dtsi"
-> > -#include "imx6qdl-pico-pi.dtsi"
-> > +#include "imx6qdl-pico-nymph.dtsi"
-> >
-> >  / {
-> >  	model = "TechNexion PICO-IMX6 Quad Board and Nymph baseboard";
-> > diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-pico-dwarf.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-pico-dwarf.dtsi
-> > index 3a968782e854..feaadacfe7ff 100644
-> > --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-pico-dwarf.dtsi
-> > +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-pico-dwarf.dtsi
-> > @@ -22,6 +22,8 @@ &i2c1 {
-> >  	mpl3115@60 {
-> >  		compatible = "fsl,mpl3115";
-> >  		reg = <0x60>;
-> > +		vdd-supply = <&reg_3p3v>;
-> > +		vddio-supply = <&reg_3p3v>;
-> >  	};
-> >  };
-> >
-> > @@ -31,6 +33,7 @@ io-expander@25 {
-> >  		reg = <0x25>;
-> >  		gpio-controller;
-> >  		#gpio-cells = <2>;
-> > +		interrupt-controller;
-> >  		#interrupt-cells = <2>;
-> >  	};
-> >
-> > diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-pico-nymph.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-pico-nymph.dtsi
-> > index 3d56a4216448..a13f4d49c05d 100644
-> > --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-pico-nymph.dtsi
-> > +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-pico-nymph.dtsi
-> > @@ -30,6 +30,7 @@ io-expander@25 {
-> >  		reg = <0x25>;
-> >  		gpio-controller;
-> >  		#gpio-cells = <2>;
-> > +		interrupt-controller;
-> >  		#interrupt-cells = <2>;
-> >  	};
-> >  };
-> > --
-> > 2.53.0
-> >
->
+Reviewed-by: Laurence Oberman <loberman@redhat.com>
