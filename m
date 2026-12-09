@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796785288;
-	b=M+kRU8dI6n9lcriFG2A7r9ROvnKAg6KcwPtp+QvnZdZDvKqBhQtaF7cG5SaYVJrfzTJi
-	 pxcKCD2Xt4UZjODY/TI+VCAAI54CuimhuBAdz7bfBvwSDbh6LFrH82ZcbbrM8QPesBHJm
-	 IBOMUKDtLK6Ddp9cKys/86rJO3fKTmIp0NGnTWq9yXJ0tOaD+UC7lPGACVbJcCnO7FHnA
-	 vrvGrfOsBO+juKa0Di4bvTfY9iJYMTbYa2pYlwCePgkfS++wKG1YBLi6EpM9xDc2sU/Zl
-	 HPpW4MLQTBS3PiKLAZi0ySlSO8+CbDLdIm6+eDC9y2yMcO8eAglwKpvIRVeguIHRTFQ==
+	t=1796785290;
+	b=IBMAEYxbAUqQMdlOp1+Y4q6A/gKWykSMkA3VjRHDB8st26VwNI5HXVSzpBhsmEluWmYN
+	 1tPcsBsA9kBz0YUM6L6axy+YQTnbPTDvPqbtMyTMWvLAknuhNmgp72cOyMGNQ2LUsHQ8O
+	 SUHcXomzd8d2bO82fnnw04JI2tkiKmbxPvs4BG98hVBuKKEHOKXMfimEAwIFyk4Ya89ET
+	 gyKyKLkSgIx0TW0aXr1naunGVOFI5pyVBgCtxuIoeUU9kGeH/CHmdn8JBkBZ19VtUQgVg
+	 LwHzztDWb1M1vF60urMIDDsXV/bLAgCTmgb81dvkmGpg5XPZ8Dd48Zd1KJlB1JEG0fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796785290;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=aMIRUVjYorgU9OZGDfP2yVo5Goyv/hCf3d/B8+pmQNc=;
-	b=4RLowZ4pWZRDmbiWiMKxUlYwhAZQVDHloX9zJuEsb+eCmDYj8FELQHJ2mBID0FJHDQio
-	 FwaU1GS3Ge1t7fNeqJK8/GCVe33uQB9rS1Jx6hWJnJdl9fKy06/4Y1YoGqmkGccyNdoXu
-	 p1KbNZiB3OLeVEuU4ftchG+B/1AxJgLYZEIghe9PKFoUZPF7ZnIhul/vfd1HmDIa+UENs
-	 SyOkOR9rAejNTcabbaKvfgZRT6fgoaCC04MChZsPzX4KwuYfFJ501XK/toOfNEpncjHwm
-	 AUNfg9h3xsxV5NO+RQ5tt3fREs+ES9ik1att0wTiO2zDIozwWVLIDULWJRp1IWesjCg==
+	bh=fQGSqw0DKHVbv4ZKDih01tQTg1kZ+XUS8k/Gg2IffhQ=;
+	b=XBmGt8WRuMkqlY2a40YtMSSShEgyAlQd0AhuLdFc6vDTQQ1liXrcLHwYTG2iCSa2xv+M
+	 LizEZuRUMXWe6C0t3a5Plnx4fQbnpI378gdDc54vPB4piKXt5g6TbwhqHPuO1e984MWlo
+	 MJQhNiW9cFeEusxmkMkdTAzgK4NrXkKd4MnLc6Ccps4varBT+FjMe8O0HO93pYFAs1BtM
+	 XMnNtwDCBo2mKkxB0rhOLuSkwDK3P7gdMrTo+NU1NUg/5VfwSH8k0pJylLxWWa7C85d2h
+	 lCgIsh7Kcn8hGTm0Y5MCidP+XIdONMnY+ANOVJpTkBuuyrVDQ8Du0YW21dDKJtNqFbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=solveintelligence.com;
 	spf=pass smtp.mailfrom=solveintelligence.com;
-	dkim=pass header.d=solveintelligence.com header.i=@solveintelligence.com header.a=rsa-sha256 header.s=google header.b=crCIre96;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=solveintelligence.com header.i=@solveintelligence.com header.a=rsa-sha256 header.s=google header.b=Vp0yi3Io;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EF7C606A32D
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 03:01:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EF7C606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B1BE606A339
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 03:01:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B1BE606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=solveintelligence.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=solveintelligence.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=solveintelligence.com header.i=@solveintelligence.com header.a=rsa-sha256 header.s=google header.b=crCIre96
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so2740185e9.3
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 19:01:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=solveintelligence.com header.i=@solveintelligence.com header.a=rsa-sha256 header.s=google header.b=Vp0yi3Io
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so291691f8f.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 19:01:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=solveintelligence.com; s=google; t=1796785287; x=1797390087; darn=vger.kernel.org;
+        d=solveintelligence.com; s=google; t=1796785289; x=1797390089; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=aMIRUVjYorgU9OZGDfP2yVo5Goyv/hCf3d/B8+pmQNc=;
-        b=crCIre96cIrVAgcYvqqdZJOIb1nl4d45o7mN7R/6dxvmGwSYlbfTaUSqoLPRhG5Dul
-         GWpewj6gj33Lte1CQn35h5/w4jvYFIYs39eq04b7YEb8T/Ys7TAuK2l6mGDyuT/5bgP6
-         L1c2GFa0A5m6Dgl9VxgRvtSElIW/jk4yu2aq2uGdbm7OgnatrZb/X83wNndJDCO7Hz1x
-         D9llgXSgc1RPudw2CrjNA7rl6jtThHjGngmLUQBFA76YOxRqjiI2++St6JpAkb6cQybA
-         +rbQuZrQ7QE4MuYyahFESBJ1ukJylxoRyelOtm7h0FhlxHBNR7Jd25OrlbpGVOzHLBx0
-         kYEg==
+        bh=fQGSqw0DKHVbv4ZKDih01tQTg1kZ+XUS8k/Gg2IffhQ=;
+        b=Vp0yi3IouM/fkpdc0CFLMk7iQfGiUsEUkHIReOdSbBltdeHzfuO3YyLxZQPJjvcerK
+         XyUrRb+Ysc0q9blG/0/nQTfiPO1WvrHHCoF1gbFZMuNr/TGHGdCqZMLXpCe43Ke1ePT8
+         LdWJf7SEOnHx5+mmveiMuyOEt9XdX+v78NhbNl2OS9PbmSfKnXONJF811eENoG2sjjVE
+         gB6a2CshaNzIDSVWneZuZkRqGPpj70XIj2ywwWB/GZLO6F9veNM83qvxH7uEahtf5zoa
+         8DpOsHpqzII/56mB26wGPr9qj97cED+7lj/Qxn1gPqr+YMF+p08AnwsKm+KtAARIMoqi
+         sibA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796785287; x=1797390087;
+        d=1e100.net; s=20260707; t=1796785289; x=1797390089;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aMIRUVjYorgU9OZGDfP2yVo5Goyv/hCf3d/B8+pmQNc=;
-        b=qfKU3j2q2/x4mR2WsbRxtSIJfLQwY/4RgKdq88vth1jAgWjUn3CU6OYXaYUgLP1SSg
-         iCc21Mo7lPHHmCSUyFFTjE+Krs4I8EogHo5EClMCR47mC5OETba5bzX0oBfA/g+6hewx
-         +htKYSSAiLX19x9GMyx9d9XazweHqmofsC5lJb6pY29XdYMfGWQZ+DQkBNDaQoSxp5jJ
-         yxVeBXfPMcoDXvCQDDaaElxFIKBEBvuU1GzTv/xSSJxD1oJ+NPWFKXUTm4dvvkxOTUmw
-         RIAJPCLPUERHbcx8JxXIXOz18JYRGol44JHBReD6+dqQoDCiMHfXcn9fj76H0EDkxKxU
-         neVw==
-X-Forwarded-Encrypted: i=1; AL+hErELvPC8DqYNadxS5DdRJGP2ZLJsP80Nou4Rw0s1P44IuvqQvuwYRkymsCYrCkqdjTyR4uVq2Bs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8dGi1fzIBwlykaGgBv7c0Pg/ffRp8EUy2VlODvaZEXPf7SjpS5
-	+nzcKPj8IpGaCqwCItwDvliM6AAM5ciIquTbOLV+zq2CblJfpO+Bv9A5Q4bspdoNWnM=
-X-Gm-Gg: AZFdTZcqsZx8GcptUEuuz0iyHTkqt9clH5Nyy2ZISa5LihzLt4Vjzo3g9oyWkTGSgXe
-	qDfqKMTg0kLMBu5J8zqximvNulB7qRvraPsJX10z4t5T/r7xdoAOTUI8gmuTcvvC78F0pIMc6eQ
-	PkUMkUH1vml51J6taBeys01fwaXibCTh8k7M3lyx6lXC1v/pqR6OD3c1c8lDczxms9asfKnxI++
-	fBFK/mMI0i6jSomF5S6Kky+jjI58pu+de/fqpFhcLioXOF+Rw/mwbc/Jnh5JbVKKFtF5R0ZtlM9
-	0uPoIa7pedBpHcbnSRZ7SjWd95eFEAyLfhPLtgeMlq9m1fR2nBWVKemh4zhWm78s7LYKQhkvmBb
-	zLuTx7IjUgN4Khp80CS0IVeei2sMf7Mj3dQLTjeGCqGZKvjQJOnZAsVRTBwjHr3udtMZ4chvip2
-	l7Da7UMGd9d1IX6nGGc8W+xgQu+EhSppSRVU0ax/0oeINeLv6srRvqopaAuXEqMfPrSJyZ4KDKG
-	PZjVFiYzN1Zn6Q1KEiPqXis3VY7H1mC/kp/HaD7MWInXgeOKzXuECtdk9b+ssm37dFPWL0owDH0
-	HbdQIDX8Yw8jucxuhNqz9Xp+b1fGA9T5uSEN6FQIElYgYzmo1cynOthpcQi1ICLMp2upb15My5K
-	VUQGd34cZ4ztIWHRXzYItoEOd6LXhMs+55029x/UD/zfFt0/seWq9ocvk2q8hRiI+R11ppH6YDV
-	4UGnqYGqnf4lorh+6BWrmSNrpIvQ==
-X-Received: by 2002:a05:600c:3b18:b0:4bb:6687:5394 with SMTP id 5b1f17b1804b1-4bc0ed14a7emr28560885e9.9.1796785286879;
-        Tue, 08 Dec 2026 19:01:26 -0800 (PST)
+        bh=fQGSqw0DKHVbv4ZKDih01tQTg1kZ+XUS8k/Gg2IffhQ=;
+        b=BCU4OU7whgN6ZavglDyn1g3HigFaQLZTK5ftDUJcxLaRGLJzBxLq4+b3kfTeT9/bu5
+         4D0yLWmzt7REmesJm3mHu9oj9RrQSorYNyWhIuktJFoPEnSeALGlMzfKRYzWZvaT5hUL
+         L8Ka86wzeafA7brpPIehdZZ0HCWpM34qVUiQ3W6eD7Czbao9+eGRz6PRDVJcLFydDf5e
+         RxRrTjgYne9tt9DW/ta8/NKA4KyA8DIROXnbUCi+3CpTOjoH8QIJUMKHoGML0z/1EUrZ
+         NMVo/jgUHvX9vSRTDHRrfav9/QdiD0pabPfxZZXQXVrxAQdaYqFHw4WoOkrDnMLaP1Zr
+         rJnQ==
+X-Forwarded-Encrypted: i=1; AL+hErFZw0c2nJgh+9RUR4V1D5S/jH2lFvqguClleE9UsbOG/FEmXIl90ZIIw6KflRGqPgMpd6rkSpM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3U/cf1ncUByydHA53ctVU3eY50RH0qVbE1pqsAi70Zsov7RPf
+	+v5O7RHSNlAF7PgdJ7sHu6SzlP0MsxqKuPl7UHtuJstltYRhHC62pK0O86V1xtvQOgI=
+X-Gm-Gg: AZFdTZeY4TtiLEn2VqYmCr53IE/Y29FSA62NUHTD3mfJDQF2MZBi95fO8489x/s3AaO
+	0gaLVDjeD9+RvM8IoNwaRRBMOFa/WjuCLVDoKMz0tF6jo31r+xte7uCjgnmCQgZ6DRUG3m7+oBx
+	dD8jZiH+TJEVoFMB9eFahviPTrpHqrdjUqcVTmuQZABb5h4UZpBfJhDBguWE5g34X0Mc5v22dpS
+	804EZABJDdAKQ5gz+w3TxVXJqZil4XRhsuCfxnJE0C41RtbVkXpcm9DTEUzZPjI4A7hShnWY/uc
+	VtRbOauvwgnfSQYuzApRHPwVjPfWcszDwb48RPuVUw6dhIVKM5XxgomtzSKHkmG+ggDAooQCrUu
+	0tyme2F08RegiSS2y0NQq1NsR1BqZsythgD5ZpwuapVMEtfRjY6hXy8JmRsH11tX75KH8qPmT/h
+	SAgxu6pn2XkJZ0m69N3X5CUoYouc4Y3Sya+MDwUlp+QczJsScLXkhlVRq0D/Jl5gAquaZzoXf2X
+	H+h/MiWnHZ7T7utiO4KjrQ0pjkviG+PUoD/paNuWJSzx5wzp2r3BSGPmVnzS6XHbw+oO8L29ior
+	vF2WRt2BKhp7+0VPVqJfHl1CMcyrHiUmYn6oPjZewdtW0uDlB0M19MasXi7fbbzf5vts/5ONQm7
+	4M3FJNEAHVHBfjdvboZ+i9sDiPt/v8Q58EvWPGfLEXVImZx9cEbNmrX9OiJDToge2tpEff0FG9a
+	5VPV25E9ols5Mgaeq3JmwU8XNq6A==
+X-Received: by 2002:a05:6000:2483:b0:4a5:a777:b5df with SMTP id ffacd0b85a97d-4e03aa12641mr2898874f8f.0.1796785289079;
+        Tue, 08 Dec 2026 19:01:29 -0800 (PST)
 Received: from localhost.localdomain ([213.86.244.133])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e028671642sm2846664f8f.26.2026.12.08.19.01.24
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e028671642sm2846664f8f.26.2026.12.08.19.01.27
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 19:01:25 -0800 (PST)
+        Tue, 08 Dec 2026 19:01:28 -0800 (PST)
 From: =?UTF-8?q?Tom=C3=A1s=20Perestrelo?= <tomas@solveintelligence.com>
 To: mkp@kernel.org,
 	sagi@grimberg.me,
@@ -91,9 +91,9 @@ Cc: linux-scsi@vger.kernel.org,
 	linux-rdma@vger.kernel.org,
 	=?UTF-8?q?Tom=C3=A1s=20Perestrelo?= <tomas@solveintelligence.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/3] scsi: target: iscsi: keep the SendTargets key across Text continuations
-Date: Wed,  9 Dec 2026 02:55:41 +0000
-Message-ID: <20261209025542.89773-3-tomas@solveintelligence.com>
+Subject: [PATCH v2 3/3] scsi: target: iscsi: free the previous part of a SendTargets response
+Date: Wed,  9 Dec 2026 02:55:42 +0000
+Message-ID: <20261209025542.89773-4-tomas@solveintelligence.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261209025542.89773-1-tomas@solveintelligence.com>
 References: <20261209025542.89773-1-tomas@solveintelligence.com>
@@ -109,101 +109,34 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-iscsit_setup_text_cmd() frees cmd->text_in_ptr for every Text Request,
-including the empty one that asks for the next part of a SendTargets
-response, because iscsit_process_text_cmd() takes a missing text_in_ptr
-as the sign of a continuation.  For SendTargets=<name> the TX thread
-still needs that text to select the target, and
-iscsit_build_sendtargets_response() passes the NULL pointer to
-strchr():
+iscsit_build_sendtargets_response() allocates a buffer of up to 32 KiB
+for every part of a SendTargets response and stores it in cmd->buf_ptr.
+The buffer of the previous part is still there and is leaked.
 
-  BUG: KASAN: null-ptr-deref in strchr+0x1c/0x7c
-  Read of size 1 at addr 0000000000000000 by task iscsi_ttx/135
-   strchr+0x1c/0x7c
-   iscsit_build_sendtargets_response.constprop.0+0x10c/0x520
-   iscsit_build_text_rsp+0x94/0x2c0
-   iscsit_response_queue+0x330/0x8e0
-   iscsi_target_tx_thread+0x1c8/0x2dc
-
-An initiator that follows the protocol gets there when the portals of
-the target it asks for do not fit into its MaxRecvDataSegmentLength.
-
-Keep text_in_ptr and recognize a continuation by its Target Transfer
-Tag.  isert_handle_text_cmd() stored its local pointer, which is NULL
-for an empty request, unconditionally; only store it when the request
-carries data.
-
-Seen on 7.3.8 and on mainline a881f0a88e12 with a target that has 24
-portals and an initiator using MaxRecvDataSegmentLength=512; with this
-change the response arrives in three parts.  isert was tested over
-soft-RoCE.  The analysis and this change were done with the help of an AI
-assistant (Claude).
+The next part is only built once the previous Text Response has been
+sent and, with isert, unmapped (see the first patch of this series), so
+free the old buffer before storing the new one.
 
 Fixes: e4f4e8016e68 ("iscsi/iser-target: Support multi-sequence sendtargets text response")
 Cc: stable@vger.kernel.org
 Signed-off-by: Tomás Perestrelo <tomas@solveintelligence.com>
 ---
- drivers/infiniband/ulp/isert/ib_isert.c |  6 +++---
- drivers/target/iscsi/iscsi_target.c     | 18 ++++++++++--------
- 2 files changed, 13 insertions(+), 11 deletions(-)
+ drivers/target/iscsi/iscsi_target.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/infiniband/ulp/isert/ib_isert.c b/drivers/infiniband/ulp/isert/ib_isert.c
-index 222cf0cef..4a38c49f3 100644
---- a/drivers/infiniband/ulp/isert/ib_isert.c
-+++ b/drivers/infiniband/ulp/isert/ib_isert.c
-@@ -1214,10 +1214,10 @@ isert_handle_text_cmd(struct isert_conn *isert_conn, struct isert_cmd *isert_cmd
- 		text_in = kzalloc(payload_length, GFP_KERNEL);
- 		if (!text_in)
- 			return -ENOMEM;
--	}
--	cmd->text_in_ptr = text_in;
- 
--	memcpy(cmd->text_in_ptr, isert_get_data(rx_desc), payload_length);
-+		memcpy(text_in, isert_get_data(rx_desc), payload_length);
-+		cmd->text_in_ptr = text_in;
-+	}
- 
- 	return iscsit_process_text_cmd(conn, cmd, hdr);
- }
 diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
-index fa12b209f..06b8e3702 100644
+index 06b8e3702..5652f2506 100644
 --- a/drivers/target/iscsi/iscsi_target.c
 +++ b/drivers/target/iscsi/iscsi_target.c
-@@ -2165,8 +2165,6 @@ iscsit_setup_text_cmd(struct iscsit_conn *conn, struct iscsit_cmd *cmd,
- 	cmd->cmd_sn		= be32_to_cpu(hdr->cmdsn);
- 	cmd->exp_stat_sn	= be32_to_cpu(hdr->exp_statsn);
- 	cmd->data_direction	= DMA_NONE;
--	kfree(cmd->text_in_ptr);
--	cmd->text_in_ptr	= NULL;
- 
- 	return 0;
- }
-@@ -2179,15 +2177,19 @@ iscsit_process_text_cmd(struct iscsit_conn *conn, struct iscsit_cmd *cmd,
- 	unsigned char *text_in = cmd->text_in_ptr, *text_ptr;
- 	int cmdsn_ret;
- 
--	if (!text_in) {
-+	/*
-+	 * An empty request with a valid Target Transfer Tag asks for the next
-+	 * part of the response.  The command keeps its text_in_ptr, which
-+	 * names the target a SendTargets=<name> request asked for.
-+	 */
-+	if (hdr->ttt != cpu_to_be32(0xFFFFFFFF)) {
- 		cmd->targ_xfer_tag = be32_to_cpu(hdr->ttt);
--		if (cmd->targ_xfer_tag == 0xFFFFFFFF) {
--			pr_err("Unable to locate text_in buffer for sendtargets"
--			       " discovery\n");
--			goto reject;
--		}
- 		goto empty_sendtargets;
+@@ -3462,6 +3462,8 @@ iscsit_build_sendtargets_response(struct iscsit_cmd *cmd,
  	}
-+	if (!text_in) {
-+		pr_err("Unable to locate text_in buffer for sendtargets discovery\n");
-+		goto reject;
-+	}
- 	if (strncmp("SendTargets=", text_in, 12) != 0) {
- 		pr_err("Received Text Data that is not"
- 			" SendTargets, cannot continue.\n");
+ 	spin_unlock(&tiqn_lock);
+ 
++	/* The previous part of the response has been sent. */
++	kfree(cmd->buf_ptr);
+ 	cmd->buf_ptr = payload;
+ 
+ 	return payload_len;
 -- 
 2.47.3
 
