@@ -1,77 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808353;
-	b=D+qDnfG0bdo7KnKt4WD2J78HT/0O916cdM874cIaAhFmoYflV2Bk9gyywdjj35VSq0LQ
-	 kX+P3rarZ2WBpQiAnrcL07JPC3vWm+8wRYOiXUvO5VkxQuwYDExxNqSnxKjG40339sYR4
-	 ilwygEZjiZPN0/2akSeQ3nyVqog0wsqxR6LxV3M0/PoYLot+juQ6OhMKWRATKinFucmgP
-	 J02U7/Rf/ULd8rBmItIxEBKPq4Fz6EwmHxLoiuI+5rIJEsNPV/eFCk/X/rCmrZbp8O1w8
-	 nQ6GHzzr1jf9aUB/xl2/LteYQJ9EIPJcfZbnND0UoTkY011Zolnwd3AQaWTs29Upe+w==
+	t=1796808811;
+	b=1TGPt3FMIIdb1RtBXRhXwAm6PPZj9k+Zp7RrDM/f/C9hTXPQAC5Fc2ECONCCEEtNiDox
+	 l74nCCSg2iVLmA21tabXBiFMxTlGHvZwbSZWF3rWf3AeVxI8RuBo7h7DXeLi7uSl11w7p
+	 pzvMo2/GNKnDUsI8AIRyQPiA2gYcHyXU2v4li/TCwVdHdnB7N9v0DM5XHHddeXerNcEMG
+	 rlsfEPe8TE36x/d9D17rJtLUUd67E4JZeO6kZRLdYsxWeoQgebFU3fXpA4sB3ZGPR7D44
+	 WTrNmOHY/m4SN+743JOSLkZ0qa7piqAw9YYexLkuAuLPptC6TEAqXpZsNAZl0l07cJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808353;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=qakV9BziegF8FYIZVeIaE9QOEeKqVaGZR46OWo3taVE=;
-	b=5oLG6rTWu27h8tz56HOEZdcBno8w+wFrMcL6Zhb5bjZ6uU5lf4kW34TG//vfDxlbrN0C
-	 sLNjaoOjvX9gxaILYGr1kZ75H+Lv90l6a9G++UYB8yQVtP21uFqlUQsAeMQrsxI7uRa/T
-	 sQ0TatLoqwGHbJvyKKRm5Eh9ojIsUTMZ/tcVgh6An37GEHNGsWJIFmMoTWbqQHdUOc80/
-	 8pQtQkDNsW/9fnVGzkWLRAjuzkLvQP6Xxq6lu9t1iDIzoapgLAXbxYZUUPwQCIHyL5NL0
-	 vdlK5cZ3Ew+bCDhcFGNlUSVC5y0qrA2hOuOpjuOi2epWV+KYT88GfbVtAmof6k6J17w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808811;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=75RLfWsThMYh/UZCzKj+xXLe5ePO+sGST8aThHXxrmo=;
+	b=ccm4btN/hxiUBb3DRJ6gVOzt1CSmEFbj403g/2oto456hJmnyhkHQ2/A7kL8IE64lp0L
+	 H+gDrfCH4SzRzAEPvecUaFOys/roQCJBJ4yolepVgvN2qUhO1TEvJxsuXwpL9EVeD3uXK
+	 hErYrjsBu4sFGN8B2+XcvBcHgMGKg61ipYfM2S2xlMscYFozjC8w5VgjA0j58ynaQMNpd
+	 TxQsszP8nvnJpndDlgz7Qmn/Z/2zdyx7KkpuggEZhMH2JFvlFL2/8wn73uK6XQqulTgDc
+	 jEj5UY4zHhafFnD5O/6uRx3oAFzbR/83ViozTlh0n8boSZ3+vGWai0xmesLqIQnb+qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdMQqhbJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=C8++3w0a;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C497606A32F;
-	Wed,  9 Dec 2026 09:25:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E437606A334
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 09:33:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E437606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdMQqhbJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 666A21F00A10;
-	Wed,  9 Dec 2026 09:25:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796808352;
-	bh=qakV9BziegF8FYIZVeIaE9QOEeKqVaGZR46OWo3taVE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UdMQqhbJunwyzZhnMP7Fk30DKAmngCKek7arQ5hOXVvF/6BXqWYfBsLDRNPhWD7P7
-	 3zGBWPRcE0wlNcZ7ViKN2omM6n4rrZevUns5izzh36YOJi2bJ4462UILrWVO+Ua6Nv
-	 k9v7JEL6egcUBb2j+Bl3qtIUSomgayfWn/7H9DNYuFkvf3GXkgSrJ42s/AJjHMciXC
-	 9iWvQybhhUlqsbx/S/zBR5tLH6GZFQSCkVXrWM8tgmYyul+C3vaBndRwRB2q+quu4n
-	 Q0/vPvAAFL6xbAzw9oyNit9k3mvXBP2Plx6BFXfFDUmneiCF+X1mwMDFCE8P9+hBeD
-	 Tctznnk4o2ozQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xbDvp-000000091rR-3tJT;
-	Wed, 09 Dec 2026 09:25:50 +0000
-Date: Wed, 09 Dec 2026 09:25:49 +0000
-Message-ID: <864icmx0te.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: sesame_h@qq.com
-Cc: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	James Morse <james.morse@arm.com>,
-	Ben Horgan <ben.horgan@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	Minhang Zhang <zhangminhang@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/3] KVM: arm64: Fix RAS trapping, DISR state and MTE_frac validation
-In-Reply-To: <20261209-kvmarm-resend-v2-20261208-v3-0-ff55f7fc1709@qq.com>
-References: <20261209-kvmarm-resend-v2-20261208-v3-0-ff55f7fc1709@qq.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=C8++3w0a
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=75RLfWsThMYh/UZCzKj+xXLe5ePO+sGST8aThHXxrmo=; t=1796808810; x=2112168810; 
+	b=C8++3w0ac4sPzUFSQoNn2WBJ4Tgml/Lwi/7USMA6x/Ns4O+OtQoCYMJY4d7Hm0wOHWGuVMIrDq0
+	CJUoMd/DRMG/a5OtK6kQd34eNIUvVbmfgB5Yk8ZXJGYhMiepQX7/prBoqxpzSQxWaUzsr2/zdDu/X
+	uRB3mLDDeSN1qkNpwga2D3AtTfSxROFOoN7DqXZ6SaJt31Sj21WsBOLlGbVImPFx0fa2+R/SJe/Sj
+	HkD4EfXUgnV55ypaIiPwZt4k40L70ZUa67ytB/X570V9iTNlovmdeNYocPK+oyku1qvFiEzv/6kGR
+	o/LufZhqYX6DPEffyoR+/1Fb2yncQqGCV9Kw==;
+Received: from [81.79.79.1] (helo=[192.168.0.116])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(envelope-from <tvrtko.ursulin@igalia.com>)
+	id 1xbE3B-00000003qQj-1cc7;
+	Wed, 09 Dec 2026 10:33:25 +0100
+Message-ID: <72b87606-92bb-4979-b56f-fce1c7684846@igalia.com>
+Date: Wed, 9 Dec 2026 09:33:24 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,92 +58,69 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: sesame_h@qq.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, james.morse@arm.com, ben.horgan@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, zhangminhang@kylinos.cn, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
-
-On Wed, 09 Dec 2026 06:10:15 +0000,
-Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org> wrote:
->=20
-> v3 reworks the host RAS check in patch 2 following review of the resent
-> v2. The code changes are limited to patch 2. The cover still starts a
-> new thread and each patch replies to this cover.
->=20
-> Previous v2:
-> https://lore.kernel.org/kvmarm/tencent_1EE9D143682071CF561664BC2FB95E0DFA=
-08@qq.com/
->=20
-> This series fixes RAS trapping, virtual deferred SError state switching,
-> and MTE_frac validation in arm64 KVM.
->=20
-> Patch 1 traps RAS error record accesses whenever the host's sanitised
-> ID registers report RAS, even with CONFIG_ARM64_RAS_EXTN disabled. Both
-> host and protected-mode hyp HCR initialisation are covered.
->=20
-> Patch 2 is a separate fix requested by Fuad Tabba. It saves and restores
-> VDISR_EL2 based on host RAS support, rather than the configuration-gated
-> ARM64_HAS_RAS_EXTN capability. With HCR_EL2.AMO set, guest DISR_EL1 uses
-> VDISR_EL2, so leaving it unswitched can expose syndrome state between
-> vCPUs scheduled on the same PE, including vCPUs belonging to different VM=
-s.
->=20
-> Patch 3 only applies the MTE_frac compatibility rewrite when KVM's
-> sanitised MTE field reports MTE2. It retains Fuad's Reviewed-by.
->=20
-> The fixes address separate paths. Patch 3 is independent of the RAS fixes
-> and can be picked independently. Patch 2 does not depend on a source
-> change introduced by patch 1.
-
-Frankly, when it comes to RAS, this series goes the wrong way.
-FEAT_RAS is mandatory from ARMv8.2, and that covers most of the useful
-HW out there (yes, I do have museum pieces as well, but still...).
-
-I'd rather have something like the hack below.
-
-	M.
-
-=46rom 942e5c9ae2258497bef978ecd6ebee631cbb182b Mon Sep 17 00:00:00 2001
-From: Marc Zyngier <maz@kernel.org>
-Date: Wed, 9 Dec 2026 09:13:03 +0000
-Subject: [PATCH] KVM: arm64: Mandate CONFIG_ARM64_RAS_EXTN for KVM support
-
-When running on HW that supports FEAT_RAS without in-kernel support for
-it, we end-up in the weird situation where some registers need to be
-trapped because the guest cannot be shown any of the FEAT_RAS registers,
-but the kernel doesn't know how to do that since CONFIG_ARM64_RAS_EXTN
-is not selected. Bad emulation and side channels follow.
-
-Rather than going after each and every register and complicate the code
-to deal with this nonsense, mandate CONFIG_ARM64_RAS_EXTN when KVM is
-enabled. Snowflakes that can't stomach the added kernel code can disable
-KVM altogether, and I get some peace of mind.
-
-Reported-by: Minhang Zhang <zhangminhang@kylinos.cn>
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-Cc: stable@vger.kernel.org
----
- arch/arm64/kvm/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/arch/arm64/kvm/Kconfig b/arch/arm64/kvm/Kconfig
-index cecea0820e523..ed574d42700d7 100644
---- a/arch/arm64/kvm/Kconfig
-+++ b/arch/arm64/kvm/Kconfig
-@@ -34,6 +34,7 @@ menuconfig KVM
- 	select GUEST_PERF_EVENTS if PERF_EVENTS
- 	select KVM_GUEST_MEMFD
- 	select KVM_GENERIC_PRE_FAULT_MEMORY
-+	select ARM64_RAS_EXTN
- 	help
- 	  Support hosting virtualized guest machines.
-=20
---=20
-2.47.3
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] drm/etnaviv: Release context id on failure
+To: dri-devel@lists.freedesktop.org
+Cc: kernel-dev@igalia.com, Lucas Stach <l.stach@pengutronix.de>,
+ Russell King <linux+etnaviv@armlinux.org.uk>,
+ Christian Gmeiner <christian.gmeiner@gmail.com>,
+ etnaviv@lists.freedesktop.org, stable@vger.kernel.org
+References: <20261203143607.7351-1-tvrtko.ursulin@igalia.com>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+In-Reply-To: <20261203143607.7351-1-tvrtko.ursulin@igalia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
---=20
-Without deviation from the norm, progress is not possible.
+Gentle reminder if anyone is anyone on the entaviv side would be able to 
+give these fixes a smoke test and r-b.
+
+Thanks,
+
+Tvrtko
+
+On 03/12/2026 14:36, Tvrtko Ursulin wrote:
+> Cleanup on the etnaviv_open() failure path is incomplete in that the
+> context id is left allocated. Fix it by adding proper onion unwind.
+> 
+> Failure mode is that when more than ETNAVIV_PTA_ENTRIES files are opened,
+> subsequent open attempts leak kernel memory via dangling XArray entries.
+> 
+> Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+> Fixes: d306788b6e1b ("drm/etnaviv: allocate unique ID per drm_file")
+> Cc: Lucas Stach <l.stach@pengutronix.de>
+> Cc: Russell King <linux+etnaviv@armlinux.org.uk>
+> Cc: Christian Gmeiner <christian.gmeiner@gmail.com>
+> Cc: etnaviv@lists.freedesktop.org
+> Cc: <stable@vger.kernel.org> # v6.3+
+> ---
+> Compile tested only.
+> ---
+>   drivers/gpu/drm/etnaviv/etnaviv_drv.c | 4 +++-
+>   1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_drv.c b/drivers/gpu/drm/etnaviv/etnaviv_drv.c
+> index ec1352c1b09f..7bd7aef723c3 100644
+> --- a/drivers/gpu/drm/etnaviv/etnaviv_drv.c
+> +++ b/drivers/gpu/drm/etnaviv/etnaviv_drv.c
+> @@ -79,7 +79,7 @@ static int etnaviv_open(struct drm_device *dev, struct drm_file *file)
+>   					      priv->cmdbuf_suballoc);
+>   	if (!ctx->mmu) {
+>   		ret = -ENOMEM;
+> -		goto out_free;
+> +		goto out_id;
+>   	}
+>   
+>   	for (i = 0; i < ETNA_MAX_PIPES; i++) {
+> @@ -98,6 +98,8 @@ static int etnaviv_open(struct drm_device *dev, struct drm_file *file)
+>   
+>   	return 0;
+>   
+> +out_id:
+> +	xa_erase(&priv->active_contexts, ctx->id);
+>   out_free:
+>   	kfree(ctx);
+>   	return ret;
+
