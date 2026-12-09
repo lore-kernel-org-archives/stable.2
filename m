@@ -1,153 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.139
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796782797;
-	b=nVlTuc9tEUhBlx2oV/iNsL1z7B//qNsGvE12/MjlQD3+diqoksEK+RpN9S9KcjVbmfn4
-	 XIy90OUxPH9n8lTSnLkX7/uREhLi+J9oRT2njjFzv4yl1qVxz7yV7KdRj6ShxnZyseICS
-	 Bu5keKj0l6Xxo45ha218aFv7WneQy2Aq94w32snsJHuqCWcgkiwia7YXVAFt+eMPGh9Ws
-	 gBRFr0oRm6seGGJ5g2yIf8bnBsx4RG5jIKCuw2qM2P0LL4B2e1QLKD9iVGhzUFzhFM+v0
-	 m5lM7ok4CT/7Qs1aasqREdPcg171G35Etwpcy/7OYemBooUdSvN5/XonmYUm0zWogLg==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=192.198.163.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796782830;
+	b=VUJ3WmJAmwitN4/bc08ZtpV6GS4SiXYOisJegUSJrExsAD0yF9g/F99CBu+loO5NfkFI
+	 XPRxdEwiwjnnvL0wpwzGRIU2mstFy3iCzVRyHYK/yvr15QRklxlL6nhfw801wn9X73AaA
+	 7jtJPRaVGofoSilkyxoOdMOyHdB175jmH7oRSbY6bG/DmT1ThzFW95e91DNFcecHGvGHL
+	 qy3/0SE3w84k1BrJaQMvnLtFSaNCKF3bTUamkALxkMQpIBznlcltb1S+1JzJ919ZAgy7l
+	 zEREVW9CMVzYa9sR7NnHIl+im7BZ8Stb6J0rL3Hf3/WhC/tVcbyr8kYgoWqH3TkeSXg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782797;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782830;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=6NIx9iIvt46Hv+wbe6HzetTz2ML5zooCubqa8eirivk=;
-	b=obp8/K7tX+l/1G8JE2+Q16398ZD4oOw3weMSidcIroSKKg0FS/I209xdYSek/zyX6qdv
-	 36zPw0668D55HIFMeK2PJ+3jIDA2gc3YL0TWroPmqGuzfrnRmFm4LxaYfIWPrPYqKhnUZ
-	 JgsKVKUsd7+GUiQdLTuGHTs5N9Zs+vQz7kvgCsTqn6Gs3j974iK9ksYoy6ulsmGSNmPqn
-	 mrBKip4tsuRey/hwNxgvTG5K8ji/634RkTf5STy7Qi/XBd3gDhML7V6gpBtIFKraWfdq9
-	 5esECC9Kjivo/qMYMdi89K5mNfd1qzeInNb6Uk6H7H7ctYzkFZ/mZAcJHb1jCV+LBkA==
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=TvL+24BDjMTuClQLP9kMcae2GEv2y/MWIQTsc7HSNUo=;
+	b=od0ATqH+nBLEL8gdfGS1rCfRiPR4q76Bux9UUGS8ekhccf+Q7zXgfhSiXoMFMmAZmwQ8
+	 OTuLqC7ciU7VuRQiuQ648z6Ju8Z+g2g9qany/d2AEnTb95HMXLsPlQ66YQZ5Yxl5kNzyR
+	 rCJDIQpimrHpTehM+kjWeZldr/BGaw5V2azVotyaSa5NVbfxhb4R9xEjcO90fGTTqmZQf
+	 y7RQZRnaXje0iGkjSj/3q7vuvmFGLZxffdT5cVWI5UD9kldOfXPZsU4bjzn8wtdQ9KwpT
+	 kJ+e0AXTROrAtBxGZojSG7qILfApHPvuw4a8lxsT+75iyVHQ0e6zcG8spQ2ks8Popaw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=smu.edu.sg;
-	spf=pass smtp.mailfrom=smu.edu.sg;
-	dkim=pass header.d=smu.edu.sg header.i=@smu.edu.sg header.a=rsa-sha256 header.s=selector1 header.b=eSnFw0yR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.139
-Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazon11022139.outbound.protection.outlook.com [40.107.75.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nNbnqgjC;
+	arc=fail smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D29E606A31D;
-	Wed,  9 Dec 2026 02:19:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D29E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=smu.edu.sg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smu.edu.sg
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9440F606A320
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 02:20:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9440F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=smu.edu.sg header.i=@smu.edu.sg header.a=rsa-sha256 header.s=selector1 header.b=eSnFw0yR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nNbnqgjC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796782832; x=1828318832;
+  h=date:from:to:cc:subject:message-id:references:
+   content-transfer-encoding:in-reply-to:mime-version;
+  bh=TvL+24BDjMTuClQLP9kMcae2GEv2y/MWIQTsc7HSNUo=;
+  b=nNbnqgjCUw8lgWWk8QPPRy6DimYD9REToN/f1tvik6Nf2A9VXs//UGOT
+   S6/zTCadWmCFZ+IMYFxFJl436n4qqlnHVjms7W3tNgdwzXic2tTBcADKS
+   tVR1hyhpmZOPyVcnwu0OOMegbgAmBz4Pzbmbge4UZluY0Zw2lTqr2Gkua
+   n/gpd49yMOTi+sGlp4bvIVhUHWdKb/1O4NopTGCAIJwlmHk2F+RqlGwhF
+   Qpydg9KbqA3FUaI6cSsb2mQAy986T+9xDIG5V5RhSEtXJQA3mYlkKcNaL
+   pAsBKTzgdlAEaBnPw7R4xb4hdB9oRFOb4ZPkuJ3DbjqwB+A0l9qaBNZIU
+   w==;
+X-CSE-ConnectionGUID: NY8guSzoSUuBKQ2vPAPnZA==
+X-CSE-MsgGUID: lcIlk0Y4TaKbtivRRWeQ9A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5632044"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5632044"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 18:20:32 -0800
+X-CSE-ConnectionGUID: Gzz41L6IQyO12AhXx38ZKQ==
+X-CSE-MsgGUID: a5nA/hhMStukuwDO9LHrrw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15555870"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 18:20:29 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 18:20:28 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 18:20:28 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.43) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 18:20:30 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TPxy2kL0P3nt3AndaiJ3WosEE3Tughfjaezw2QnvUE0I/bTdtYxnVkos+le1kL6smod+s4lO/oz0+/QR+KPWVeBkO547pC6IzoE2eG3ar0bN/ZmVw6JmNSCbS+WHaqZuzCsEgbe1soX0egp+98ab2wJyE8ZQ8v7ZzwwIikOgkNpE0YzW67eiBII9P4YEuH7fs1fKLtouu8f1tQ+GX8xMrstdHaesnfWIoclwlGox+66PHUhYS7pxJAEcc6L/bbnwCuus3Mm0lTQJgNNAJq07XatbsnGQWPlZ1MpR54lFn6r75EnPB//evKUMwF03svSI8Sg/05GgvLgyx1oENnnVcw==
+ b=cyOWZhum5oOKu1xeiMvLRVnFJ4Wx+Z7xD+iRUi6SLuIEqmzImPM0/h2SyY3/PGmKjHbH3nQYGdKELvHgBIWAvLL0MUt5E2dMKzSHKrtclxls3d441/g+nCFMEaypGwItSg79pgyg91z5NU/bAoqFCJga4UkNNrgVYC7Iedx2C/hmikrquZR7TgIJ9V2pxFzyO2IiwjekVvSjdoE3fREYZWU8kVVLpAcnZWvi8X0ywZnK5+F3ingsvwLbSz8OxXGyQSsjoNYnOLuKXJ0RDLcQHC4CnY27eIgZqh7tvJ9osVFHrUNvLFFSuCt5MAT7dniW9OD9d3jrqmdgo1/IPjuucw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6NIx9iIvt46Hv+wbe6HzetTz2ML5zooCubqa8eirivk=;
- b=gfEIPp12XKkIzQm+Jg28PkmEwCeO+VyZUhDWrygTOWutSHIXnD6u7yI3RAeJhsQPNUJkG4IbXwC2Cr+J+WeEf+V/C/h/TGVWLCvA7y9efC2nN10lhg6F/hZtF8WE5rFMw3jhuEn0Wyg5QQIzViMKIroGysR1q4/eRxaWdJvzgwVYfG36SaaDBaa4NpQYVv34PiMNx3NWrjSTbYI7H6pwYdatHQsAeG3MApI/HEfdTR6akDhrPFMDuDY/CuNWXvfgYQwsacA1EVW89j4IO0J90xnTvXghJsg0bntes7xO3KTCm5Gh+NHNdnUx4GH3jW7ECsi6jIMXNCivjoB/Spqixw==
+ bh=GNSNXvNmYI4ey+YDwKM9omS2N/GeVD5Bp+hqfrOmWlE=;
+ b=phUY704PN9AJ7AUR430zjLQBwqoDMzo6kFIM7OpK6+ETedwAkyKxix+swJ94abHHWo3JnOtd9Tf/8T9Sje92VlzLfjmpBc9jvtfJkV+//fbsjS6B1Lt1EFxCdIFAvdkuXsFR0c5VQCQYZycT2rgPkAHP3wtbepT9TGSJgenIb+onuY3XODCPgoej6H+VHroD3GSLtrZiScupOAxJ/PVbhBCT+IKGzmj8xDKXrZ4PWEaxlUvfs9u3SIjh7UqsFPMEk72wHFaVcvFE058eaYAtpW0TPHJMjvTFtrnOrpoOPgcT14XzIP2eDo/c6Exvj9tVB1km6VjTJtENdk0T+o1RcQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=smu.edu.sg; dmarc=pass action=none header.from=smu.edu.sg;
- dkim=pass header.d=smu.edu.sg; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smu.edu.sg;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6NIx9iIvt46Hv+wbe6HzetTz2ML5zooCubqa8eirivk=;
- b=eSnFw0yR4e4RCQQWX7GFSH/t+ntKK1yfC62nk5BnsjgTeAsTn8np8YK7xuwxMQ3u9D9IZeerYlFVrw9jjgO81C/CkT6WNHn9ka5uXO5wdhuL6dDBtBq4uOciaHeYwjx29yh9DxkYy2zY04NdM3wGLjqAtRNGcI8c7+uhrhatU5Fx/aVK/14lk0l6+AcPltcqKWSh/4VOSEuc8/dhfkWwgE7EVbS+BHlzgb6DFaNwN+jfeiV1lQOXiVumrKkgUvOG+vU0e5WROCQOXgUwJrOVXmGa9vzx+mpngTSKM1JDoF++O9hOWaeWmPkWrqGVD31F5obo5evd7Eh3QHFOkic8Zw==
-Received: from TYZPR01MB5603.apcprd01.prod.exchangelabs.com
- (2603:1096:400:428::10) by SEZPR01MB4445.apcprd01.prod.exchangelabs.com with
- HTTP via P2P; Wed, 9 Dec 2026 02:19:51 +0000
-Received: from TYZPR01MB5603.apcprd01.prod.exchangelabs.com
- ([fe80::a76b:733b:2048:39a9]) by TYZPR01MB5603.apcprd01.prod.exchangelabs.com
- ([fe80::a76b:733b:2048:39a9%3]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 02:19:51 +0000
-From: HAN Ruidong <rdhan@smu.edu.sg>
-To: Sasha Levin <sashal@kernel.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
-	"brcm80211-dev-list.pdl@broadcom.com" <brcm80211-dev-list.pdl@broadcom.com>,
-	"SHA-cyfmac-dev-list@infineon.com" <SHA-cyfmac-dev-list@infineon.com>,
-	"aspriel@gmail.com" <aspriel@gmail.com>, "franky.lin@broadcom.com"
-	<franky.lin@broadcom.com>, "hante.meuleman@broadcom.com"
-	<hante.meuleman@broadcom.com>, "duoming@zju.edu.cn" <duoming@zju.edu.cn>,
-	"rob_garcia@163.com" <rob_garcia@163.com>, Ruidong Han via B4 Relay
-	<devnull+rdhan.smu.edu.sg@kernel.org>, "arend.vanspriel@broadcom.com"
-	<arend.vanspriel@broadcom.com>
-Subject: Re: [PATCH 6.1.y] wifi: brcmfmac: shut down the coexistence timer on
- detach
-Thread-Topic: [PATCH 6.1.y] wifi: brcmfmac: shut down the coexistence timer on
- detach
-Thread-Index: AQHdhZUH6eyNoWdhXUGZMCi+1MQqdrdTYEmAgACa2Bo=
-Date: Wed, 9 Dec 2026 02:19:51 +0000
-Message-ID:
- <TYZPR01MB5603083E6760CFC273E57C5380552@TYZPR01MB5603.apcprd01.prod.exchangelabs.com>
-References: <20261206-brcmfmac-6-1-v1-1-f56ad0e483f0@smu.edu.sg>
- <2026-12-08-1-daily-reply-0008@kernel.org>
-In-Reply-To: <2026-12-08-1-daily-reply-0008@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_6951d41b-6b8e-4636-984f-012bff14ba18_Enabled=True;MSIP_Label_6951d41b-6b8e-4636-984f-012bff14ba18_SiteId=c98a79ca-5a9a-4791-a243-f06afd67464d;MSIP_Label_6951d41b-6b8e-4636-984f-012bff14ba18_SetDate=2026-12-09T02:19:50.971Z;MSIP_Label_6951d41b-6b8e-4636-984f-012bff14ba18_Name=Restricted;MSIP_Label_6951d41b-6b8e-4636-984f-012bff14ba18_ContentBits=1;MSIP_Label_6951d41b-6b8e-4636-984f-012bff14ba18_Method=Standard;
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=smu.edu.sg;
-x-ms-traffictypediagnostic: TYZPR01MB5603:EE_|SEZPR01MB4445:EE_
-x-ms-publictraffictype: Email
-client-request-id: 93214433-0d0a-4baf-9dff-84f54b960faf
-request-id: e7c4787e-d954-465f-2008-08df559ae801
-x-ms-office365-filtering-correlation-id: e7c4787e-d954-465f-2008-08df559ae801
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|786006|11063799006|4143699003|22082099003|18002099003|56012099006|261028144727099003|261026140227099003|261102123227099003|10067099003|261026121527099003|261022105027099003|261021123027099003|261021121427099003|261009223027099003|38070700021;
-x-microsoft-antispam-message-info:
- rlL4c7obgG93sCN9QOa81BZjP8x52KAwm2jKlEh0S/uWQtw5stlr9RKn85eJOtXELCRIGC4WkYnk4rQbPTmQv/+/2tyN9rVN2Ias02zRzQ2iR28GuKrRRkEwsmIg0ZWijQc8ughwnyjMSdD/lz76L2T2qvnBNyl6VFO945IRij3LUXNFDHAo/pB+UvIJFftCqGMfnCgwwrjGdbOt7fsJ99G+0ynRSHjQX5ONRHZP07NMG3UisApqL9MtQyqI23ycHXThdcIUBGSMzLEPra0ztazzCgkFSFO0U0MvBonaOcnVlOJ31RcPzUiL3LkZO7On7GAHqMvvWTSyl8FaTyDBOlsPdEyHfactSDgxvTdU1pvwNrLmCxaL1CL72twY6b2WCICTsWdf1o7+9ltORCcT0UWk9r0xlp6/OZHGHMkRKhMQH7KVUWp7gzGDJG3HF0Nf/S4MNHuE7TID8f1zT9ZuGLM5siSLJu2VVGoZ+Stdwzn0GEEsyRVljeEJhfB78PHVLetC2FRs50KgzV9e6ruP8iFMnRZY/6MaBg56qZMtHIRrKwUrt8AcnWoNGMnDwBrASjcr005pumZRKHMK8qb36STW9TB/3xr/lDVIWwr3AcczxWlj1HpE1K2D/UYtRX1aiYHq+/t+7H5BC6OfNFNHpitTgb7PM6oZs/llWz4yc7z4PJL9gw2z39GfO7jqP6CRc+LrsFPUQZN0EncA8mWAWaPjzIFWASAMaKsVptmB9/s=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(786006)(11063799006)(4143699003)(22082099003)(18002099003)(56012099006)(261028144727099003)(261026140227099003)(261102123227099003)(10067099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021121427099003)(261009223027099003)(38070700021);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?bbqn5B25RqBp0e/y2eZ9uockogW+4b2YUQaR97ELREbjWc1kCDxOf1r37V?=
- =?iso-8859-1?Q?5qAglZX+TVJyRYDORnhHPrI2Kr8TTk9tTeM1BJLqT4D95/WdxBjPP+iw2Z?=
- =?iso-8859-1?Q?veMyLPcndtiQ0lhmELEpdLMYcYijvfTKgA/sgFGIWaQfJ1X4v5INNiJWoy?=
- =?iso-8859-1?Q?jgxf4G6ZS0y62cqemxsoFrkm4efLtWqVrVsVyVEJdiF4YbXwXIqI1Tf8AJ?=
- =?iso-8859-1?Q?SN+YlLKK6im77N4T+w0ZoOMlalzwYwysk0zmfEeDAnD1dqK/h0DtKSGYwB?=
- =?iso-8859-1?Q?EpWcbsJnwEHWSJv8hQ852pMOGw0bEYb4X/wLaunj3ke8iZnR0Gtz6EVizR?=
- =?iso-8859-1?Q?L4LHyWSqs1m0S0M0e31bdOVOtVbN2ty2nrfFG0ZZ9u5N108xXRDrKOOxYb?=
- =?iso-8859-1?Q?I4YaCTsx94j0wTx4uBLVoI0IRl2ivuufRTxSfVxKZwVLNSwUZWdzX31hF+?=
- =?iso-8859-1?Q?2jFwycs+POitMcPfzx3aQQO9Ubsn+UeLnCx/JHvPxcGFIrJjrPdkDADW6i?=
- =?iso-8859-1?Q?e7zUC8VcKopx3is3HLl4zP5tLXzJ3GGNA2HFl9viRM9Wp3/qzUNkFkKsCy?=
- =?iso-8859-1?Q?MK0rg0uL1tTca2x/aogw/L7Ymn7YE6OPQHKuTnKo0Lb7Y5aQ4Vbsa3C6gf?=
- =?iso-8859-1?Q?8OqLSqNOavBfbFCmSUPVv48KT3ipG2zlZwv8PAT+kmhe4pYxjWxkpC8u0p?=
- =?iso-8859-1?Q?ZndRDZbMNgad69E0bz4ySI6CD9xX5+aCdo+Mb3vSMOHDBkjNitR+I7V3lP?=
- =?iso-8859-1?Q?4pqTSuXi3h076Vw4yMiSQi33HZIdnjfGeAoxiAAbjJs8ybcT1OXj1Zi38P?=
- =?iso-8859-1?Q?PxbOUbm9nDqx3jAZhV8g5MjKKJlnA0x6H+efKvIIe7jxIyQ1VFxNcEOHn6?=
- =?iso-8859-1?Q?d/OX/LMy6PDKyOPhrvrPJvA6nGy4CFWjqclcj39xgAs9ouSaflFfzfj850?=
- =?iso-8859-1?Q?7JNO5OQpxMV5BnSFdo98iOduG06uaT85B1UWXwAv4oROxF9ZAsgvAeDAhf?=
- =?iso-8859-1?Q?0TmDKyXkZSdfqMszCFc+vyIMj2ofLue4JTQ1iha4/zsklzxQZbj+HuHxd4?=
- =?iso-8859-1?Q?xtVFbd2RM4PgnwL5Bks5UD0YGpNvxrp+HYSaW95CVG11E4oidkxCl4ZrMk?=
- =?iso-8859-1?Q?VEQSJ+WndqpeHKWp3OQ6QoDce/IlOPQQ2VUDtD4LokZI0JlJBBVarrZX4S?=
- =?iso-8859-1?Q?xoNyo4Fv+pqTY04QDsCZtCDP91nMWcg3Mo7UWpU3oCIgi300FIN+rmVVRs?=
- =?iso-8859-1?Q?i8WXY7hxt45phof2ByuzIP7x8QuWpBhU+rPsQn2/mEXw7XrEXYeam5LAeZ?=
- =?iso-8859-1?Q?rBgd1lVllnwX935+TZUww/4rr1iC5ucVvVdDSb2S7/vPCtfA+2/FPS8IVE?=
- =?iso-8859-1?Q?/A/7ly1c1QxGs1cCGZXDuNR3fAsTN7t/coS5HMKD2P+kF8hCX5C+ZkM4Ll?=
- =?iso-8859-1?Q?aSJwIaFigaBzYqBgNLRBxbeMsB2dHyE01vzfWr5W97yNdBheb1f86ujo9+?=
- =?iso-8859-1?Q?z14FYJq9qwmMVq8xf4cPkSmQXowlObYXaKEdsZb0dJdh06Ynk4JcuhXhwF?=
- =?iso-8859-1?Q?XuaGrUJlX26NXK5MEDnKeeNmaGzmDFI7yy8iRvLn+0JQd1FGDeQTcUyMqT?=
- =?iso-8859-1?Q?nCcQS248KkZQjytOrZqBJ68W6pLaWejz7aH3HXWGmrC+Dz3JM5h2NFKxw6?=
- =?iso-8859-1?Q?H8w3HmNC741wlV776eE6b+2FnlfmM2kfvxQF+zh62SQszs1/OJA3v12XJk?=
- =?iso-8859-1?Q?H/tCr/j0xRNeqytyJXwPajLEg61pjEKcZtSPLUk6ngsDKb?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by DSVPR11MB9719.namprd11.prod.outlook.com (2603:10b6:8:352::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 02:20:20 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 02:20:20 +0000
+Date: Tue, 8 Dec 2026 18:20:18 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>
+CC: Rogerio Lucas <rogeriolucas@gmail.com>, Natalie Vock
+	<nat@pixelcluster.dev>, Arun Pravin <arunpravin.paneerselvam@amd.com>, "Huang
+ Rui" <ray.huang@amd.com>, Matthew Auld <matthew.auld@intel.com>, Thomas
+ =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, Alex Deucher
+	<alexander.deucher@amd.com>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, <dri-devel@lists.freedesktop.org>,
+	<amd-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>,
+	<regressions@lists.linux.dev>, <stable@vger.kernel.org>
+Subject: Re: [PATCH] Revert "drm/ttm/pool: Try harder for beneficial orders"
+Message-ID: <axi64jll2w2eZv6F@gsse-cloud1.jf.intel.com>
+References: <20261205024457.1581691-1-rogeriolucas@gmail.com>
+ <20261205024457.1581691-2-rogeriolucas@gmail.com>
+ <c07206c0-bf5c-459a-b4e1-529dc9ca1cf2@amd.com>
+ <axdHLT36cCyl7AND@gsse-cloud1.jf.intel.com>
+ <5b549efb-577e-4721-aab9-d66b565b6077@amd.com>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <5b549efb-577e-4721-aab9-d66b565b6077@amd.com>
+X-ClientProxiedBy: MW4PR04CA0128.namprd04.prod.outlook.com
+ (2603:10b6:303:84::13) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -157,35 +143,284 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: smu.edu.sg
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|DSVPR11MB9719:EE_
+X-MS-Office365-Filtering-Correlation-Id: 98dc8cb6-faab-4b04-dcca-08df559af8f5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|18002099003|22082099003|10067099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022075727099003|261021121427099003|261022105027099003|261021123027099003|261102123227099003|261009221227099003|261009223327099003|261009220027099003|261009223027099003|261009221727099003|6133799003|11063799006|5023799004|4143699003|13003099007;
+X-Microsoft-Antispam-Message-Info: LKVnSmQaz1xNVVrY+rGELpNKNe2RnICPRItCKUUTpGSqw7UIqIN7ftVXCtpob/TwYv9AKfROejPG6gGUTLZuBsN9SfoHaluY6mhJIxRoXfUQJVuTdh8LmiTsQIZ3TotM2GRHYiWoOniQ1Q+Yt4Ioi8kj6ynYjnMffBPBxuzMFTybBk1viatqmClrjEFgpROZTDQMOCCoceYvsXXsaThUb+bkb67YsxLyMblNCWoyoQr5ohOZ84k4qqaOzsMo8brAB311g0QrAvV3lgUSAGDhnLtBAgNUyBOoXkmjWk8dMMH6Mpn+a8ExU9cjZzUIrck788ZuzRanrA+gQGBlNUcL4XzgXtimIyMajaKbQwSIpduNfWinGWd6dmP+wVhgKs6eyQRvtkJBAXoNQS0DBmlPLdXxDR/L8snJBR0ErCI+seFJ7wO/FcJI4tUOVYLBidBxHXjUqxITO6v94zaTAESEyQkq2HxgkmylHXug4qHELPDgMd6m1Q+40pQ96iYqMH6dPZgUNkFJrKG+1ijeopRX+o6FPYn+xbCIz4FjxtobmLXECNnXSIty1Px1Uk37obU9qScvqaGwnyG5xSiiZw+6zXPA+lBwhZabvDylL8uhra1MCu9+Ycdk1BY1NjYGdseZ
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(18002099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022075727099003)(261021121427099003)(261022105027099003)(261021123027099003)(261102123227099003)(261009221227099003)(261009223327099003)(261009220027099003)(261009223027099003)(261009221727099003)(6133799003)(11063799006)(5023799004)(4143699003)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?8W0TurPcWFScMgtgI+Ku05hEXYHPHCmEoMD14EFw+IZmdB6P/uNBZwspxa?=
+ =?iso-8859-1?Q?vxLP9gBxeZmM8SUMzeWmmUeZomQOvsOGiNvVTMq7HiTzia2a/o3pzUdM9R?=
+ =?iso-8859-1?Q?ubsJ7io5sXbocYWAXKJquIXiknMkB+J+aDtGeZ89Hib2Vjhr+D2zyCAEqc?=
+ =?iso-8859-1?Q?fSwam2/a/F/w+qTrFi937inwS9ZHRwMa758wBkZ0IX7LglFWAUlx3yScZj?=
+ =?iso-8859-1?Q?PwQlyQ6DUD1yhTPOuTRNxIMuzwfCZOLYW+Ls1VR3TQl6fLTsmbM2intY4Q?=
+ =?iso-8859-1?Q?7dwDU1vjdMpSDX3SLpjfbbK6abKpxuyq34oIJcm1mCf5IDTVe5Bll+E3Sg?=
+ =?iso-8859-1?Q?PiGrhkNM0yLTldWqprOK3Ae5idU9q67XNkLe7sDGR5JFJ7ew/oxNkJ9bTX?=
+ =?iso-8859-1?Q?dRTUbgUUaOEyAw1z57ThCw0uzJ/wLyRixMc1xJ0zOAx6eObC49+2BU+pWJ?=
+ =?iso-8859-1?Q?5nTCxzxLd3medG0WfGeKdE/OmdJe54mJAkyGbmVyX6RGOAv1xITnga/5uH?=
+ =?iso-8859-1?Q?ZM+O4ANNfH6/L5DUHRJ+juNmxuxy6nfD3DHZ0gcAC7SxS/99Pf7SJQqx+k?=
+ =?iso-8859-1?Q?oJNrdN3Nmfdvx1eVQb7QvzGt4dUaVf/IKG5ydLlI2JVZCmzucpHa7TJ9/s?=
+ =?iso-8859-1?Q?egmz9lMgdO+g4U11mA0e9CMFGhC7v496YHe6h6wzptMwv3N1/HqsuFZZXG?=
+ =?iso-8859-1?Q?uvqEMB1RGEiugE0FgJtM0yTcEpLRj4fSNsSx+WCpeo1dkVkrF81935NAKG?=
+ =?iso-8859-1?Q?+Q4W/TQvAwzSMNWPDUORaKLpJEKHGaIz/OdsZBcHYjEd4Y2ldrI4YXslMa?=
+ =?iso-8859-1?Q?q3JWztOldxCgE+N4+wfDeCQPBHPy43YTNvBsL1igkLREY090A0ia5USpzq?=
+ =?iso-8859-1?Q?ohL/Plq3xPRvK6yAbOSg5rGLo+L1BezLJYMwtr8KnV7VWDpCAMCJefHNhy?=
+ =?iso-8859-1?Q?ehaA4rmPBc2BhVUOtkMSh+Yjo9MMd2OuQ1LQfno6aJX/igII+g6e/FA+Wf?=
+ =?iso-8859-1?Q?T6kqzCusUPaMq+doA/qJryVRMm0BCJNHtSKesl/B33HtWcfntUrB41n22j?=
+ =?iso-8859-1?Q?GjYRdRozNh/zuiPRcgIKGuG2o193Krz01BtuktwcaLANMYHb/iQZLu9L9A?=
+ =?iso-8859-1?Q?E8/T4KVRjL6Vmu4Y93gCwPJRx+LMRElTANuODLPcr9WgUyxo8e91lw6xL9?=
+ =?iso-8859-1?Q?9eRd+8o547OWqsNfodKdDk1hGtWNgklt+hySzDFx6TVLsuRK7Y60fSzPgh?=
+ =?iso-8859-1?Q?yAtoWi0DhMjCBh4VtQyy5+asTOcma3WgPVmpEDPRNEu8VK/dLV6h9z+0XR?=
+ =?iso-8859-1?Q?CvpC4LgAjIHit1NhGiYlmFmWRpYnDUwNZNaopyiU1u7Pxh32JRavNXdUOX?=
+ =?iso-8859-1?Q?tBkmhMVcoAR4hxKmNegWqd8hN9eIw8YUc75Ckz9k6fhad7lxyFtdGVob6f?=
+ =?iso-8859-1?Q?yGNKIttdqRHBhqztt5Lji29Pbcno09QNE51+SonaBb0Jqleyp0YcMCJc/o?=
+ =?iso-8859-1?Q?DRk4TtQ4/BoUq//vrtyb6KS4dEs3THvHXxRoKifoOyM0jtZ2iGi8enQFt3?=
+ =?iso-8859-1?Q?j8oq3+iygqQygGg6nKrtHq3MGjLDscmpT0sB6t8BfKJ5e4mYuAuYbRh4j0?=
+ =?iso-8859-1?Q?2Xg6ApYlMfsNPJjg2mIJvjS0N3tXeToJFaVTnaLlO8dmkP4Rh0w+2v5XTY?=
+ =?iso-8859-1?Q?jbVWp3AZXJzT1iG4xpqG2fT5nKXzeZ0hq1DAysGFovmGld560UVwCiDv+a?=
+ =?iso-8859-1?Q?47eVvsRzXNCj1JaPL5MgTAZxfdVmAmTYsyNd55LPahFHvfKvlIvZEEG1kp?=
+ =?iso-8859-1?Q?v9GfDeDIqg=3D=3D?=
+X-Exchange-RoutingPolicyChecked: W7bG2mhXVJ0fpb2xrPmixLP+AETEx6hnl231+d5f6tuojdV8xbmgRQ2bJ4OKy4JJxxap6mua3WwtPcTe7Wp8f8AtWotQKWSxA6KwdhIvXuhz17WfHxHsZoz52dRe1xLSUeweuNgkEwrZvS39C34Od1FamcslkDbEYOphshVb89hK/QYzuT7Ke0ow/NEIDlYw27vn2rkvMisG92pPMWurSwzRkGa4EPSCt/+nRgt25zmNudT71VJa2Bi9BuEIqOzk74KnXgyWfa4qjAgin7glsy6F/5dS3kvekexmRA2fmPWH3CIr2J764q9pej1NRqYNFvC44ak6eX47koy1gDSmzg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 98dc8cb6-faab-4b04-dcca-08df559af8f5
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYZPR01MB5603.apcprd01.prod.exchangelabs.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e7c4787e-d954-465f-2008-08df559ae801
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 02:19:51.5346
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 02:20:20.2379
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: c98a79ca-5a9a-4791-a243-f06afd67464d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 6ZYymJQFVZLXCe7aALhRwSInBRydURcb/ohHE6RwypxcxQel7Tc1sE7mCIOiujsf2UUVVGMR6iSKk0OQARqnQQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR01MB4445
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: qeReEq51mFU4et7LfwBgE7e7BoGeO+lmG581qPKIVh4JmA27pEqw2HQ0srFJlLZWLTEZZMraO0M38pDx/1Wf2A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR11MB9719
+X-OriginatorOrg: intel.com
 
-Hi Sasha,=0A=
-=0A=
-Thanks for pointing this out. I will drop the `[ Upstream commit ... ]`=0A=
-tag and resend this as a 6.1.y stable-only fix once I have an Ack from=0A=
-the maintainer.=0A=
-=0A=
-Hi Arend,=0A=
-=0A=
-Could you please review this change for linux-6.1.y (replacing=0A=
-del_timer_sync() with timer_shutdown_sync() in brcmf_btcoex_detach()=0A=
-to complete the fix from commit ae58f70bde04) and let me know if I may=0A=
-add your Acked-by?=0A=
-=0A=
-=0A=
-------------------------=0A=
-Sincerely,=0A=
-=0A=
-HAN Ruidong=0A=
-Singapore Management University=0A=
-=0A=
+On Tue, Dec 08, 2026 at 09:35:46AM +0100, Christian König wrote:
+> On 12/8/26 00:54, Matthew Brost wrote:
+> > On Mon, Dec 07, 2026 at 09:24:54AM +0100, Christian König wrote:
+> >> On 12/5/26 03:44, Rogerio Lucas wrote:
+> >>> This reverts commit dd8dde5745eaf7509d5565d539d0c0bf4148bfe7.
+> >>>
+> >>> With __GFP_RETRY_MAYFAIL instead of __GFP_NORETRY, an allocation at the
+> >>> beneficial order no longer fails fast when compaction cannot form a
+> >>> block. It enters direct reclaim and the reclaim/compaction retry loops,
+> >>> for every chunk of every new BO.
+> >>>
+> >>> amdgpu sets the beneficial order to 2 MiB, and on APUs most BOs are
+> >>> system memory. On a Radeon 610M with fragmented memory, the compositor
+> >>> enters direct reclaim at order 9 from amdgpu_gem_create_ioctl(), and the
+> >>> cursor and window switching stall. Seen on distribution kernels, with
+> >>> kwin_wayland and plasmashell on 7.3-rc4 and with gnome-shell on 7.3.5:
+> >>> 87 direct reclaims in 15 s, all order 9 with gfp_flags 0x386dc2, the
+> >>> gnome-shell cgroup spending up to 514 ms of each second stalled on
+> >>> memory with its main thread running in reclaim and compaction rather
+> >>> than blocked.
+> >>>
+> >>> With one page pinned per pageblock on 7.3-rc6, 64 order-9 allocations
+> >>> with the TTM flags took 12 ms at the median and up to 321 ms with this
+> >>> commit, against 0.1 ms without it. Each run reclaimed about 280 MiB
+> >>> directly, pushed about 0.4 GiB to swap, and the retries got one 2 MiB
+> >>> page in 128 attempts.
+> >>
+> >> Clear NAK from my side. This is perfectly intended behavior for amdgpu.
+> >>
+> > 
+> > I will say we have seen this on some Googlebook products based on Intel
+> > devices, which is the entire motivation behind this large TTM/Xe series
+> > [1]. This series should provide all the necessary TTM hooks for AMDGPU
+> > to implement a defragmenter similar to Xe's, which I highly recommend.
+> > Doing so allows reclaim to be moved entirely out of the foreground path
+> > (i.e., page flips will not be missed due to reclaim activity). In the
+> > background, memory that is not ideally placed can then be iteratively
+> > shuffled around, with reclaim entered in a way that avoids impacting
+> > page-flip deadlines.
+> > 
+> > With that, I don't think a revert here is the right solution.
+> 
+> Yeah essentially I think we need to move this out of the drivers into common functionality.
+> 
+
+Agreed, and I've put together a PoC of what that could look like (last
+13 patches on new patches rebased on my public series):
+
+https://gitlab.freedesktop.org/mbrost/xe-kernel-driver-svn-perf-6-15-2025/-/commits/defrag-rebase.12.3.26.feedback.amdgpu
+
+To be clear, this is intended as a follow-up once the baseline series
+[1] is in, not a blocker for it. The baseline series only adds the TTM
+hooks the defragmenter needs (beneficial-order fallback tracking, pool
+preallocation, TEMPORARY placement moves, ...) plus the Xe user, and
+stands on its own.
+
+On top of the baseline series, the branch is structured as:
+
+ 1. An amdgpu defragmenter implemented directly in the driver, mirroring
+    Xe's, to show the TTM hooks are sufficient for a second driver.
+ 2. A common TTM component (struct ttm_defrag: tracking list, worker,
+    budget/backoff, the per-BO prealloc -> validate flow) with driver
+    policy behind a small ttm_defrag_ops.
+ 3. amdgpu, then Xe, converted to it. The amdgpu glue ends up at ~180
+    lines (eligibility, which pool, reset / buffer-funcs / runtime PM
+    gating).
+
+I'm aware 2/3 is a midlayer, and midlayers have historically been
+frowned upon in DRM, so I've kept it as a separate step. If the
+consensus is that each driver should own its defragmenter and only
+share the TTM hooks and helpers, we stop after step 1 and lose nothing.
+If it is acceptable, both drivers converge on one implementation. I
+don't have a strong opinion either way and would like to hear what you
+and others think.
+
+The amdgpu parts are compile tested only - I don't have AMD hardware -
+so I'd appreciate it if someone on your side could give it a spin on an
+APU. A few ways to do that, from easiest to most realistic:
+
+ - TTM fault injection: the baseline series adds a
+   beneficial_order_fault_inject attribute under
+   /sys/kernel/debug/ttm/ that fails beneficial-order allocations on
+   demand. With it you can make BOs fall back to small pages without
+   actually fragmenting memory and watch the defragmenter (debugfs
+   stats / dmesg) upgrade them.
+
+ - Port the Xe defrag IGT [2] to amdgpu (a decent LLM should be able to
+   this): https://patchwork.freedesktop.org/series/169723/
+
+ - Real-world A/B: I can share the programs I use to fragment memory.
+   Fragment the system, run various 3D benchmarks, and watch the
+   defragmenter go to work. Then compare scores between the
+   defragmenter on and foreground reclaim off with no background
+   defragmentation (the "off_backoff" mode in the branch). The
+   difference is the cost of running on 4K pages, which is exactly
+   what the defragmenter wins back without stalling the foreground.
+
+> But saying that I absolutely don't like the approach XE is taking here.
+> 
+> We need to push the pressure down into the core memory management and not start defragmenting allocations in the driver.
+>
+
+I don't think the core MM can do this, for a few reasons.
+
+1. TTM pages aren't movable.
+
+   Pool pages are allocated without __GFP_MOVABLE, have no
+   movable_operations and are not on the LRU, so compaction cannot
+   migrate them at all. Every unmovable GPU allocation landing in a
+   pageblock is part of the fragmentation problem, not something
+   compaction can fix.
+
+   Making them movable isn't a small step either. Migrating a GPU page
+   means waiting on the dma-fences of every BO the page backs,
+   invalidating GPU PTEs (PPGTT / GART) and IOMMU mappings, and then
+   rebinding. That is a dma-fence wait in the migration path - the same
+   reason long-term pinned pages are kept out of ZONE_MOVABLE / CMA.
+
+2. Compaction only creates free blocks; it cannot upgrade a BO.
+
+   Even if compaction succeeds perfectly, the BO that already got 4K
+   pages stays on 4K pages. Turning that BO into 2M-backed memory
+   requires allocating a new 2M page, copying into it, and rebinding
+   the GPU mapping - all under the BO's dma-resv. Only TTM / the driver
+   can do that. The core MM has no notion of "this 2M of physical
+   memory should be backing these 512 pages of this BO at this GPU
+   alignment".
+
+3. Only TTM knows where higher order is worth it.
+
+   TTM knows each BO's beneficial order, how many of its pages are
+   below it (ttm_tt_suboptimal_pages()), whether it is pinned,
+   imported, userptr, scanout, purgeable, etc. A BO whose size isn't a
+   multiple of 2M (say 3M) has a tail that can never use a 2M page, so
+   reclaiming or compacting on its behalf is pure waste. The core MM
+   sees an order-9 request and nothing else.
+
+4. Direct reclaim/compaction in the allocating context is the problem,
+   not the solution.
+
+   Rogerio's numbers are what "push the pressure down to the core MM"
+   looks like today: __GFP_RETRY_MAYFAIL at order 9 from
+   amdgpu_gem_create_ioctl() -> ~280 MiB reclaimed and ~0.4 GiB pushed
+   to swap per run, up to 321 ms per batch, one 2M page in 128 attempts,
+   and the compositor stalled for up to ~0.5 s/s. We saw the same on
+   Intel-based Chromebooks with missed page flips. Allocation latency in
+   the ioctl path ends up directly on the compositor's frame deadline.
+
+The defragmenter doesn't avoid the core MM, it changes *when* and
+*from where* we ask it. The foreground allocation fails fast at the
+beneficial order (as before dd8dde5745ea) and falls back. A background
+worker - budgeted, backing off on failure, suspended while the device
+is suspended - later asks the page allocator for 2M pages with reclaim
+allowed, outside any latency-critical context. The copy and rebind run
+on the GPU copy engine, pipelined behind the BO's fences. This is the
+same split the core MM uses for THP: no compaction in the fault path,
+with khugepaged collapsing to huge pages in the background.
+
+Both halves of this are hard requirements for products like
+Googlebooks. A missed page flip because the compositor is sitting in
+direct reclaim in the allocation ioctl is completely unacceptable. It is
+equally unacceptable to launch a game on a fragmented system and lose
+FPS for the rest of the session because its BOs ended up on 4K pages and
+we are now eating GPU TLB and IOMMU TLB misses. Failing fast in the
+foreground alone gives you the second problem, and trying harder in the
+foreground gives you the first. A background defragmenter addresses
+both.
+
+So I think the right solution is a defragmenter built on common TTM
+support functions - what the baseline series adds, plus the few amdgpu
+follow-ups in the branch above - and possibly a common defrag component
+on top if people are OK with that. If you have a concrete core MM
+mechanism in mind that addresses 1-3 above, I'm happy to look at it,
+but that's a much bigger project involving mm folks, and users are
+hitting these problems now.
+
+Matt
+
+[1] https://patchwork.freedesktop.org/series/180217/
+
+> Regards,
+> Christian.
+> 
+> > 
+> > Matt
+> > 
+> > [1] https://patchwork.freedesktop.org/series/180217/ 
+> > 
+> >> Regards,
+> >> Christian.
+> >>
+> >>>
+> >>> Fixes: dd8dde5745ea ("drm/ttm/pool: Try harder for beneficial orders")
+> >>> Cc: stable@vger.kernel.org # v7.3+
+> >>> Cc: Matthew Brost <matthew.brost@intel.com>
+> >>> Cc: Christian Koenig <christian.koenig@amd.com>
+> >>> Cc: Huang Rui <ray.huang@amd.com>
+> >>> Cc: Matthew Auld <matthew.auld@intel.com>
+> >>> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+> >>> Cc: Alex Deucher <alexander.deucher@amd.com>
+> >>> Cc: dri-devel@lists.freedesktop.org
+> >>> Cc: amd-gfx@lists.freedesktop.org
+> >>> Signed-off-by: Rogerio Lucas <rogeriolucas@gmail.com>
+> >>> ---
+> >>>  drivers/gpu/drm/ttm/ttm_pool.c | 5 -----
+> >>>  1 file changed, 5 deletions(-)
+> >>>
+> >>> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+> >>> index 1bf37023..48a7d5b6 100644
+> >>> --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> >>> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+> >>> @@ -183,11 +183,6 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
+> >>>         if (order && beneficial_order && order != beneficial_order)
+> >>>                 gfp_flags &= ~__GFP_RECLAIM;
+> >>>
+> >>> -       if (beneficial_order && order == beneficial_order) {
+> >>> -               gfp_flags &= ~__GFP_NORETRY;
+> >>> -               gfp_flags |= __GFP_RETRY_MAYFAIL;
+> >>> -       }
+> >>> -
+> >>>         if (!ttm_pool_uses_dma_alloc(pool)) {
+> >>>                 p = alloc_pages_node(pool->nid, gfp_flags, order);
+> >>>                 if (p) {
+> >>> --
+> >>> 2.56.1
+> >>>
+> >>
+> 
