@@ -1,127 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805898;
-	b=Te0NSsQh5V2WQziiHE9bX6asV2KlUoJ60lPVKCSXTOyjYwljZ5M8tGETT63yqEoWqawd
-	 SPrjLYPZiyw2VaxngJHMA2qu5p6a0z7F2VCdY9m+bgZT4gHWNzpppPhtrTxQrR5WdTlDb
-	 pbZYE7zUzjtzpc/njtgJqkaEz8vPWZgo/pzJajN1B0AIY/O6tKPFhP5rVfBpUKvTjF54i
-	 uHxD1/CvCbWakTvnTWEeIyxqG8jYfUiNZ9w6HnxsHAamPsu6m5pfSxLUhN0lRI9JYafzg
-	 bXdaGp13zD2eO+JbXT2kHml2sHkIIKsqosSqLHp+fxO+cmcuV4QDcgEUk8bmtTa3H8w==
+	t=1796802957;
+	b=mbss95XVl+gjU1AEKGf5922NOiRciQyiiderDBhWlMa5INdPuUcLTGWmIK+ylZr7SES2
+	 0gpn9xy+Ts7VWTiZhzWST557vlLcDznlhLoEiVAuLxEYqlTVsAXKUvCZ6Ht8DrpZR5CQM
+	 N+PsBZyfHJWd4lRFAjPxp/oXGJxjsggEGWR/5u+y1Cmx6n+gc/l58GiiUGVMm3qugqaL+
+	 sE61I8Fy5rXFkNpgOpzQla1OvLxPET457TX2uGxtG9LbIa6i/e9Fxo86J0s9rVmXk5oR1
+	 PI/m/gwcnaYOe+yY6gWS3aT4XMKSUZ3h1E/1MhDqKjyRV3Ohh5sBNf3ehEp6bKPqO8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805898;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=TOXy9YzVBsFAMeQu8I1zEPYhDWYlV2VepdynnYnYX94=;
-	b=CeMzWkvyUXeGdbvktKV8hDS4ZzbY+EK52EJKDBMwQhfik+qXWK20Y4Ahci1dfVrwyC51
-	 nInswdtufWFb1Cp5FFq5g4YYDujA/AkyRIeRIeVFh3j+TSqCMJwJk/gz6VchGBub0ls8J
-	 iemBaR/Tv4JjJL6uPz54WsgQwlDt01SrTHTXXBFzFu4F8OOXBM8B+XLC9KcM5AUcGnJ8c
-	 X7pVZHcOjayzV3yxY4cUUa27vnYWZvGd5+n9aHT2dllHdQIuMC8dbBWAyr3YfwjSTssFm
-	 jEhdj3X4I6lKTgn6LGzShJSr3UENSPE7V/eey+k2vj5GncFC4sckpMEU+8lVfE4fMeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802957;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:Received;
+	bh=D2cYhMARK6IdZMxeOQ+lXEVTSnS2V95sxBFBGoSfrcU=;
+	b=u+n6cZtnxX0nfn89xtcPcWMt86aScCT4o9u/8ziVfwQVZmHm8c1Sq8h6vZ70VNkT2THK
+	 kDwYE26vDP7SCf9rUY6FaFxBFnCpTH0ukoIePUdZQbJxSw14GzH+5qpfd3YCD/w+U108A
+	 WDyvLjHwz86gIUuOrs5X+se7SXgzb36CpZZhrxD7uZzOmBGbwRaKe8cfp1Howzq+VFhjN
+	 RDH+C2+uyyo+QGImzLDZ4zrxV2C/W4GW/YhimFseYgPZMyfzBUfniN3Mp8KtdSOKYt2NP
+	 YuRzrT39ZyHwSU5cxouBu9Y82nTjqCkaeJw48ikcm0NGuncGA7cgCdD6Jh44Aqj/NMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=scrivano.org;
-	spf=pass smtp.mailfrom=scrivano.org;
-	dkim=pass header.d=scrivano.org header.i=@scrivano.org header.a=rsa-sha256 header.s=fm1 header.b=LZa7pNKX;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dK0eItH2;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=chromium.org;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=R4Jt6hR3;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAC3606A336
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 08:44:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AAC3606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=scrivano.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scrivano.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F3A9606A31D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 07:55:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F3A9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=scrivano.org header.i=@scrivano.org header.a=rsa-sha256 header.s=fm1 header.b=LZa7pNKX;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dK0eItH2
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id F0A987A0209
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 03:44:56 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Wed, 09 Dec 2026 03:44:57 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=scrivano.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796805895;
-	 x=1796892295; bh=TOXy9YzVBsFAMeQu8I1zEPYhDWYlV2VepdynnYnYX94=; b=
-	LZa7pNKXEq2oY2k3vfpQvygp19vmfOaFkVsrKPUjeXHehhYKYoIzwO5NrsVSs+lE
-	MDFDsJNdK5NwTbq37ADPtlnkSYRkdt5zq30rJCv0gmyi7Fw6lnjMdSvwHpi9sCW2
-	/Vu8pw5DLLBm7qmIOI/DqDs5iX/eYz1hJDsBD4cFyqfLueJqFj0IqxKaXPLQVwmV
-	lzl9BqkDXBvAgxc9V0ukPHFy4E7a/GNneiVrH4uvMjVsQNa1mgEkJ2Q9XKvaje2a
-	lu+JJ8JoMx41gAPKSkeGAwUoPyzUxRmtdU37xN6WHyA/ggRU/bgk7C2tcJ8nogq0
-	w/1DLWL7iszJliaq+PSJbA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796805895; x=
-	1796892295; bh=TOXy9YzVBsFAMeQu8I1zEPYhDWYlV2VepdynnYnYX94=; b=d
-	K0eItH2r18QEwXzykv1qj0xfGYcueqS86CWzWThQbDZAESq+QjUcMEc5RL0ykL2u
-	D2ConLtQ5XChK/B5LXb0DvMkosozj95jC2FNm3dxJVHnqXLWC6CPq/FSdNLX0OC0
-	uneMVNdTU595GEBqigV4yGaFLDjJqlzjJJR1LRhkXzeGEc21V7hd/NM21FIds20E
-	q92PGhkipnTIlKN5l257YXgY/xeJOBO3gv+RSUrHmSk5Irg7sDxNhYwivJGN66Yr
-	FP3ENPl59059C7bDd+DwSCnDE9PTYzaxyNUjyYzZMkodwJyqdMbVllEueumHNQPT
-	LNIq3avC7DZeczPkhoPFw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=scrivano.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796805895; d=scrivano.org;
-	mf=PGdpdXNlcHBlQHNjcml2YW5vLm9yZz4=;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:XnvxsInvPkufPXGOczGUK3pp0lPRk/iBOtnBCfyDpCU47Mk
-	3LKpx2MUCLU9ZqkOSBOpn5f1EiYZGnFsz6+IaFWBwQJi6DWS0mohJRwSGj45YR8l
-	6wjdrikvAmPbdls/4xBddHNnA6G/kjpEi+R5R/zZi8cEuF6ay8GT/J8khw9cSW7V
-	ZyN2mgrLgQo74pfo57JXfA2Ya7spKDuxwiC3t0q7DpAQkqhpplBmlYJAfLd5wiWK
-	B77XQ6pG7ARRC96VLzBaMdoUOl6KPScat22INFu638vc8/SrRMpq9C0ukblQNNhA
-	CKuPIwnlJhbu9CdwwZ68FX2OOFVFmQD77LfAKMg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to,
-	user-agent;
-Message-Instance: m=1; h=sha256:MyWrKqTqEA8qSOQCpUtUqJe3UZWMxjm+817tIfZ3+Bg=:7rdLS92kFCMM9ZXUb3lIgY71PhEkg/avsXaQgXdImxM=;
-X-ME-Sender: <xms:BxUZa1StxDa41Xyq2Xsx4bI7U8e1eugARxPvcnmO5neTgughhfOi8A>
-    <xme:BxUZazv6c7QZAmGHD3gq3Rhj5YKMBf-sY1YdOmeIfY9W4fAy63basscevtgdPunMW
-    ClDZHNl2FKDjHSLO1kFd9Vg1AMTMlG5TLW2C5BaurRpmyMEo9jNyjM>
-X-ME-Received: <xmr:BxUZa_G8FmJ-Y4fYzqeCy3ELazsiwqI41ww8wBzK9IYYg_o6YfG8kG2qWll_8FEP7bDgovAf_zMhzLqBurUBbX0ODhV8>
-X-ME-Proxy-Cause: dmFkZTEz4hpnFGZcdBBT7pVEXK1e26jlFky916xRWbHZ5yWsI4dTufAYN57gdHthkZ2tp9
-    i7/+xyzuiN80JAqd1o9a8/yenNXLq7GfNIAQQRdqNdmWbWLJk+smANPTEPwpU9AgoP0va/
-    U2YRDqAS9QpCgvNGjT5Qd0MJN9TZw2Bvp10IzdbIPlRMsBUz+UBPjaTU+/jTIbkqUr2fm6
-    mGGFFklvwhzGVGR8s89DGxB52wprgQE+yMm7XNs83H1Z9pBUES1vwIl/EOOLdJ6QxPt6I4
-    IzI6g60tanXCKK2/ycpLO3CntQc0RqHhgMdkgA+lxmt6t69clqVYYcbrhi+7znSdrG7yhL
-    7iJx5eDYCC6wGbj8rPojAp387CIVi9zqTACdoq+6dGYMLgeUtxU6tUaE2p8Q2f6+eagq2S
-    etZZW2U9KgBJ5v4+nydv3NPmCFwnOcA9oC7FdQoNxnlmWRIkwNb1kJ5Zmp2Dc0pcm8000l
-    TT7iMV3r/GxX/psjFVTeoy4nsxGS2vLzS0IHQbLcPfxUCMyEBKvhaVxKdd8CQCFo21CkS6
-    7WGcaNmJmQE+2z61AkjBLsf4uC1A04qOt2kS98X+uNZqcoztwfUtev2ZQTxflmsWv8VZbj
-    yVpmRapHw96EFuBLWJpe/ue0bnTZX940hmW7Ekt1nWVkRmxobN9aMllAU00Q
-X-ME-Proxy: <xmx:BxUZa8yuPG-7rKBC-7VM2HN43d-4ArKa5kP5p4i2yDBi4Hbcid5scg>
-    <xmx:BxUZax2x-LZG3QCVUWwLjmtUqjdYzwSADPkHX2clSnx4IZXwCX0mWA>
-    <xmx:BxUZa0peizsu9n4-vL7g9z_eMU4sqvmQA0kQsrvtRs_wiBQ3zs8D-Q>
-    <xmx:BxUZa2Xa6xzJXYixKjDVv8KaEiBVn31KFftIADUnK-nxApisxYuXuw>
-    <xmx:BxUZa7zIGciiCXN-5qZScCaiBGeipylvtdT2cZMpeuhVyzvMnlq_T_p9>
-Feedback-ID: i8e6e4897:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 03:44:54 -0500 (EST)
-From: Giuseppe Scrivano <giuseppe@scrivano.org>
-To: Alexander Mikhalitsyn <alex@amutable.com>
-Cc: Amir Goldstein <amir73il@gmail.com>,  Christian Brauner
- <brauner@kernel.org>,  Miklos Szeredi <miklos@szeredi.hu>,
-  linux-unionfs@vger.kernel.org,  linux-fsdevel@vger.kernel.org,
-  =?utf-8?B?SsOpcsOpbXk=?=
- Jean <Jeremy.Jean@oss.cyber.gouv.fr>,  stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] ovl: compare lower idmaps by their mappings
-In-Reply-To: <1ff67cb4b6cb49a4b3f988a8ae44bc8a25b62147.camel@amutable.com>
-References: <20261208100808.1221072-1-amir73il@gmail.com>
-	<20261208100808.1221072-2-amir73il@gmail.com>
-	<1ff67cb4b6cb49a4b3f988a8ae44bc8a25b62147.camel@amutable.com>
-Date: Wed, 09 Dec 2026 09:44:52 +0100
-Message-ID: <87h5gmx2pn.fsf@scrivano.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=R4Jt6hR3
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e1e3569cf9so240148b3a.1
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 23:55:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796802956; x=1797407756; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=D2cYhMARK6IdZMxeOQ+lXEVTSnS2V95sxBFBGoSfrcU=;
+        b=R4Jt6hR3iUzpgDzorYQTCZLsv+u0YxpoN5gaKlb4XCD+OJ7F3PCdQSJsFL71iFNgPw
+         aUa0U9FzBmys1Ks4to5eWoCZ5/6J+LgFXv77psoo7P3Qu0WBIxmDO81zsVxG5PqTNJXh
+         NYsRrrOCfpjbpddoSeBfwSJYzjXCU3IruzQVl+R0WSiyr4ZUA5AOTL8gOtuof7fdQpnp
+         ozLzslORF9pQasofnpm8qAMSrwvMas8xIbOgfWGCkEZnJCE++o8VFWN7nanU+ZHotmCd
+         vSW13JtqG9sl/TGL1IWWJH3XWzwnSHNRX4TfhTv+eGAWfjz+0+8OM+NY8aeDdnEg3QIH
+         hASg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796802956; x=1797407756;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D2cYhMARK6IdZMxeOQ+lXEVTSnS2V95sxBFBGoSfrcU=;
+        b=XOrCVIfSJnwmOkGcyEPhQ3BrmQurppkVm1OrhWmyIurgJnHpcQhyKUkogi9N79n+Xi
+         fJ1XF3+khQK7dS3TxLcJ2nMVjhTJGDV79aQoRBZp1B3HOYGBSvMmVZels/2BqggDjfDX
+         FvCRbl/GfJYTVFUO46ZzLHvdPunyo/TvaOKJueIXBcDExvE5b/S27JcfM7AFTm0kaycA
+         cpA+oBn1HbsUpeHwvngA8oG51ZEB3VSjAl/wFYkAnV24Xw9ycx9JXyX/JKvmbSq9DsKl
+         w0P8NI54tATgES8/GMeNukWEO2RQsxmR1xsqPC1vj5wi4BMY4MtkdP9356TvvYHMwE4I
+         LXAg==
+X-Forwarded-Encrypted: i=1; AL+hErGQbfp5t8cpsPByXWU3wYsNSQcU1OU6KkQ0LQAX8BOe9hWxv0YS7vo99/ygSmVVHz2ch7vvWT8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2/jfDiQUs4hholCnpBFS7TepHQ07buYyjdAz+fOngj2nLiA4C
+	uZ2YlWLoQlWomcFZWgEzv0R3lkzMOoRwcYMysxbZf1r3KCsMCenA2wad22PGXXhfXg==
+X-Gm-Gg: AZFdTZftFl/CwaCqT5XUbl5fWci/bi9f4NljBv1NVNwY+rIar6HD7/WKxbypwDpZvEH
+	MQrhzYdEdPCaVLqUNhyEbC3BmxXp7z9zVpCVZa2GcDRfTSZgPLklrohyENmdF/pmdTIHXPv3qLf
+	lEC0wEXANYUnKoz0V2PqZZXCZbJpCmwgFDSyuLL4YUu/a8oWAoKbYP9xxXKyoVRQt/9VCGa1nXN
+	+DJ0hfKmrmJozmnc4lntHaiVtLDabLoe4O3HASK1hh9bAlPFouIt5HlghRSYGnTVOYwxWR9wIZy
+	H734+J0mYilep+hR6S0e4kNqB2fUDgDN0blXVPkKin9ysCfl5wI2bhTyls7YQ1aBHATBS7sQ5Jb
+	ADoXTIBulCNGA2WmygXl0FJLj4O5D5vFB3VgZ7O3ShQW/Bukg4ih9DxchmHctMxPPA1vPpbjFzz
+	aacI+X3Jbq7nWvMNfqWr+uwQxHsqUAo/fFAJkWYDH1OfKH4w5KnC3RSMu3TroI1FroWCm3NzRx6
+	oASHNlFe7g4+rt33BDx5YNY4bcyKsyIiDWaRZ9NNzgIaDcyNGoD8gDXorHZjztYlNfXCV8B0JCu
+	06bOhIWlLTDDVBE/b6D/UnmIIo3OZ48ftgVjZknCq+FnhoBzP/w0LPbOegqknf9eIt6lIenh1HG
+	+9iSO9INKai0wUi0SooB/v5rkWzGfNLcHO3uTnI66w9TAfb2YKyp9miSXxuAi7MqcbymsB/A+kj
+	czFw2rP11+uLdOBuENFCp4/Udum7PaB0cX
+X-Received: by 2002:a17:90b:1f8e:b0:3b0:a7b5:c046 with SMTP id 98e67ed59e1d1-3b86f7529a5mr2497318a91.54.1796802955170;
+        Tue, 08 Dec 2026 23:55:55 -0800 (PST)
+Received: from google.com (196.126.197.35.bc.googleusercontent.com. [35.197.126.196])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc2760e3sm1191046b3a.38.2026.12.08.23.55.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 23:55:54 -0800 (PST)
+Sender: Benson Leung <bleung@google.com>
+Date: Tue, 8 Dec 2026 23:55:51 -0800
+From: Benson Leung <bleung@chromium.org>
+To: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+Cc: chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, Benson Leung <bleung@chromium.org>,
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Jameson Thies <jthies@google.com>,
+	Andrei Kuchynski <akuchynski@chromium.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Guenter Roeck <groeck@chromium.org>, shivakumarmar@google.com
+Subject: Re: [PATCH v2] platform/chrome: cros_ec_typec: Re-register cable on
+ late SOP' discovery
+Message-ID: <CANLzEkts7y42ZXm+YqM2MvRqZuXSWhzSpope_PYvje+vfrztdw@mail.gmail.com>
+References: <20261204093848.3212079-1-shivakumarmar@chromium.org>
+ <20261207074915.918809-1-shivakumarmar@chromium.org>
+ <axkGfaoLRS2avq39@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -131,144 +107,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="emE70W35k918i48U"
+Content-Disposition: inline
+In-Reply-To: <axkGfaoLRS2avq39@google.com>
+Received: from 913411032810 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 8 Dec 2026 23:53:56 -0800
 
-Alexander Mikhalitsyn <alex@amutable.com> writes:
+--emE70W35k918i48U
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-> On Tue, 2026-12-08 at 11:08 +0100, Amir Goldstein wrote:
->> With index=3Don or nfs_export=3Don, overlayfs fails the mount if two
->> lower
->> layers on the same filesystem have different idmaps.=C2=A0 It compares t=
-he
->> idmap objects, but every mount_setattr(MOUNT_ATTR_IDMAP) call
->> allocates
->> a new idmap object, even for the same user namespace.=C2=A0 Container
->> runtimes, such as podman with --userns=3Dauto, idmap each lower layer
->> with its own mount_setattr() call, using the same user namespace, so
->> their mount now fails, although all the layers map the same ids.
->>=20
->> Add mnt_idmap_equal(), which compares the uid and gid mappings of two
->> idmaps, and use it to compare the lower idmaps.
->>=20
->> Fixes: 720f40c05b27 ("ovl: reject different lower idmaps on the same
->> fs")
->> Closes: https://github.com/podman-container-tools/podman/issues/30442
->> Cc: J=C3=A9r=C3=A9my Jean <Jeremy.Jean@oss.cyber.gouv.fr>
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Hi Shiva,
+
+On Wed, Dec 09, 2026 at 07:45:38AM +0000, Benson Leung wrote:
+> > -		goto sop_prime_disc_exit;
+> > +		return rey;
 >
-> Hi Amir,
->
-> LGTM, please feel free to add:
->
-> Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+> Looks like you introduced a typo. You meant return ret; here.
 
-Thanks!
+A few quick additinoal follow-ups for v3 (otherwise the code and commit
+ message look good to me):
 
-LGTM.
+1. Please make sure to compile-test v3 against chrome-platform/for-next
+   before sending it out, so typos like "return rey;" get caught first.
+   For a quick single-file build test (keeping the tree clean):
 
-Reviewed-by: Giuseppe Scrivano <giuseppe@scrivano.org>
+   make O=/tmp/build allmodconfig
+   make O=/tmp/build -j$(nproc) drivers/platform/chrome/cros_ec_typec.o
 
->
-> Kind regards,
-> Alex
->
->> ---
->> =C2=A0fs/mnt_idmapping.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 | 37
->> +++++++++++++++++++++++++++++++++++
->> =C2=A0fs/overlayfs/super.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0 |=C2=A0 2 +-
->> =C2=A0include/linux/mnt_idmapping.h |=C2=A0 1 +
->> =C2=A03 files changed, 39 insertions(+), 1 deletion(-)
->>=20
->> diff --git a/fs/mnt_idmapping.c b/fs/mnt_idmapping.c
->> index bed57094cef00..70c3ff74933f7 100644
->> --- a/fs/mnt_idmapping.c
->> +++ b/fs/mnt_idmapping.c
->> @@ -340,6 +340,43 @@ void mnt_idmap_put(const struct mnt_idmap
->> *idmap)
->> =C2=A0}
->> =C2=A0EXPORT_SYMBOL_GPL(mnt_idmap_put);
->> =C2=A0
->> +static bool uid_gid_map_equal(const struct uid_gid_map *a,
->> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 const struct uid_gid_map *b)
->> +{
->> +	u32 nr_extents =3D a->nr_extents;
->> +
->> +	if (nr_extents !=3D b->nr_extents)
->> +		return false;
->> +	if (nr_extents <=3D UID_GID_MAP_MAX_BASE_EXTENTS)
->> +		return !memcmp(a->extent, b->extent,
->> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 nr_extents * sizeof(a->extent[0=
-]));
->> +	return !memcmp(a->forward, b->forward,
->> +		=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 nr_extents * sizeof(a->forward[0=
-]));
->> +}
->> +
->> +/**
->> + * mnt_idmap_equal - check whether two idmappings map the same ids
->> + * @a: the first idmapping
->> + * @b: the second idmapping
->> + *
->> + * Each idmapped mount created by mount_setattr() gets its own copy
->> of the
->> + * idmapping, so two mounts idmapped with the same user namespace
->> have
->> + * different idmapping objects.=C2=A0 Compare the mappings themselves.
->> + *
->> + * Return: true if @a and @b map the same ids, false otherwise.
->> + */
->> +bool mnt_idmap_equal(const struct mnt_idmap *a, const struct
->> mnt_idmap *b)
->> +{
->> +	if (a =3D=3D b)
->> +		return true;
->> +	/* The nop and invalid idmappings have empty maps */
->> +	if (!is_valid_mnt_idmap(a) || !is_valid_mnt_idmap(b))
->> +		return false;
->> +	return uid_gid_map_equal(&a->uid_map, &b->uid_map) &&
->> +	=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 uid_gid_map_equal(&a->gid_map, &b=
-->gid_map);
->> +}
->> +EXPORT_SYMBOL_GPL(mnt_idmap_equal);
->> +
->> =C2=A0int statmount_mnt_idmap(const struct mnt_idmap *idmap, struct
->> seq_file *seq, bool uid_map)
->> =C2=A0{
->> =C2=A0	const struct uid_gid_map *map;
->> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
->> index e61aab1999d36..36a9d7e1372b9 100644
->> --- a/fs/overlayfs/super.c
->> +++ b/fs/overlayfs/super.c
->> @@ -1157,7 +1157,7 @@ static int ovl_get_layers(struct super_block
->> *sb, struct ovl_fs *ofs,
->> =C2=A0
->> =C2=A0			if (!fs->lower_idmap) {
->> =C2=A0				fs->lower_idmap =3D idmap;
->> -			} else if (fs->lower_idmap !=3D idmap) {
->> +			} else if (!mnt_idmap_equal(fs->lower_idmap,
->> idmap)) {
->> =C2=A0				pr_err("lower layer '%pd2' conflicts
->> with idmap of another lower layer on the same fs, mount with '-o
->> index=3Doff,nfs_export=3Doff' to override.\n",
->> =C2=A0				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 l->path.dentry);
->> =C2=A0				iput(trap);
->> diff --git a/include/linux/mnt_idmapping.h
->> b/include/linux/mnt_idmapping.h
->> index 78eeef4c29965..79f159ae20e34 100644
->> --- a/include/linux/mnt_idmapping.h
->> +++ b/include/linux/mnt_idmapping.h
->> @@ -123,6 +123,7 @@ int vfsgid_in_group_p(vfsgid_t vfsgid);
->> =C2=A0
->> =C2=A0const struct mnt_idmap *mnt_idmap_get(const struct mnt_idmap
->> *idmap);
->> =C2=A0void mnt_idmap_put(const struct mnt_idmap *idmap);
->> +bool mnt_idmap_equal(const struct mnt_idmap *a, const struct
->> mnt_idmap *b);
->> =C2=A0
->> =C2=A0vfsuid_t make_vfsuid(const struct mnt_idmap *idmap,
->> =C2=A0		=C2=A0=C2=A0=C2=A0=C2=A0 struct user_namespace *fs_userns, kuid_=
-t kuid);
+2. Please send v3 as a new top-level email thread rather than passing
+   "--in-reply-to" referencing v1/v2. Keeping the "Link to v2:" line
+   under "---" is sufficient to link the previous revision.
+3. On mailing list replies (like your reply on the v1 thread), please
+   avoid top-posting and use trimmed, inline (interleaved) plain-text
+   replies instead.
+
+Thanks,
+Benson
+
+--emE70W35k918i48U
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQQCtZK6p/AktxXfkOlzbaomhzOwwgUCaxkJhwAKCRBzbaomhzOw
+wpCrAP98KVx+y+svWisuGoDt+ofZLrcNnHQFYaXYrm2pNQlsGgEA0jM8+sdBgG/m
+UH46yLkz2UMRveXE3kZMUvoFyQ5k+wk=
+=lufP
+-----END PGP SIGNATURE-----
+
+--emE70W35k918i48U--
