@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796789686;
-	b=kj2VOQG1C+ZX1GpaTZrPlDOkGQPnj9BhGaOfsejHq5dczm7lZslcjksXRpvyRpMwFNXN
-	 3FWxv/izfoWvGPXk0YL6PNal/LOvyPXJyNMpQC+jpvGcvj7whLx7hOCv7gpMdbQJYXpGh
-	 +3UwwHFFxJUiMuBMD7LAR9Jm1r+hQToaVbrMWalJZH/2t00kMqZdYPuMZ+NKXYJKGr6cl
-	 TH/L0s6aOzAgkZDgpnTzAZ+gv5jNm64jgeXirpxV7BhSLAsLQPIJorJMXv7pKxk4pafAL
-	 XRTTfSJZr7wHQu2KlPVy+dJJkPhaZWd5QAsM10oqN6UkE3/ZEhcnmc98i5w36GXp0Ug==
+	t=1796790187;
+	b=jKmqHz+dyW9pP+fxsJ1gazKVS9TNH58A/oiDVAVhFl/RPGy+GTispZHe2ZGxoq6NKlWf
+	 e+pFb0CrZZqc5Iw4BjD8RMuMALnvpQX91vKYPe/YPDUju92cAS34L+WhvcZ7OmYGr0P0Z
+	 9cfmG0jxHOhBGlFt7GOvrGvMiuQKQP4NbuszBw7RmxHSaxLF/CSgHu2LsXiWK55uVEoCq
+	 BakmtC8PsTy735b6XDMs0bZtrQ+VgkMZEhVsnUH9SyxabRUhFkI7N/I+8sqkd5VgG6M8S
+	 dkvHAxnGN9ndtkMQ53JazAFUS3hDJMPU89doex1E8WMjvUoHtdx3gEw5f/dXXTMfaug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796789686;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=CUHMWalWg+z3LFlRMgMNDFIRFZpuWM0LY0cK4oQmgHQ=;
-	b=djsf8rw8nEKatyw1YuDDLexFdtl10/oL6WCR4gM303LIun10DbQdOkkGZgZ0/mKHIHqw
-	 M0Y8P2/CrpVAnY+hZHUR80DUFgWFv7T9RPVOdAQz7h0O3jBdi4KgNiP4XilqlaunL9tjU
-	 7ItPwYjTgA4YyNd86QXxnI2FBcYLo/zKk6WHD4yvMUBHH+Oz4BNy8laO371pkRrSJOwgf
-	 meOKr1+98lVnpwo60J6QGmCvsPqr5WJvJ6Vu4gluKndIvbmH6bI+gCDJNTzUqK7BnrKVK
-	 IReqOV2pBa0m0lsKSFyEUTr1L0NT7uWcqBTA845xXzU5XgkZqlxtoV7tbwHJWdzX7TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796790187;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=yeRAE2XjA8I8T47Wxv0I/AmlZolXGRuDFBCz9wKseUc=;
+	b=b6MXlBSSHcBA+gM+ozxNVPURRlP1WqwCficbo4pO80XvKB/FRsGmK6xWM4MW+DRAxEvq
+	 63QMjfRYRwzf5G7csHSJw2zDstZgsns8j/OpAARuFbumyy7MgLgKUX+ICVb5q5x4H1VgA
+	 tuAXznGx29OCnAhk3rz7uSoGCPho/JrArGPgAWMkojt/jcWzFf62+Iu6+khGrHMGz3kab
+	 3+/+bi6x7aZwwUCqT5Sctiy+zRy5GVWCxUJyKCo6ytbBPBgT3Kf9ZNYXbGNW82r+IckZw
+	 pHOK1EgMQq3AE+T1vr3La/FT0aoxLJ/58HfzWrESkd7amswkyuiSuHwAjSSLoJAlqpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sifive.com;
-	spf=pass smtp.mailfrom=sifive.com;
-	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=dKVSxp+K;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k++K4BzS;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 138D1606A333
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 04:14:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 138D1606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44373606A31D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 04:23:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44373606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=dKVSxp+K
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce175672d40so121058a12.0
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 20:14:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1796789684; x=1797394484; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CUHMWalWg+z3LFlRMgMNDFIRFZpuWM0LY0cK4oQmgHQ=;
-        b=dKVSxp+KxNQGnHvZL62i7JZySLhBzc8xT0BSeXf+0Y+SSgaPrqs3y3mzc7WzSziAZP
-         UO2dbpEjZSEswHtQFwPtqQ+K26SD7BQssa4tmr303AuWb05aCIeb3MT7m33YUtE/2CW8
-         wfEvHiHrlyKj2JQ9j/OH/OsyEEJBmvVnd5z/G27YrquSEnEMYu1p+sU80BV0k/Y73u47
-         ELDQ3FINRVygF93uFyRWVH/g60X5oIl6soFXyjNlmzx204rlmqVpT/g6zKFA4iqshtO/
-         C4FHr6T9InvNjirIHRXIYUQ+JlPigLAkixBfC8768XlLbxtoniBkmrsBpRXFuggLrFTx
-         pcUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796789684; x=1797394484;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CUHMWalWg+z3LFlRMgMNDFIRFZpuWM0LY0cK4oQmgHQ=;
-        b=ChwAm1sF/YVY1NzyCqnJ0bB3OHL3w88OoSMTBOuy0VnHzLpO89qNZWP402ISzwTg8g
-         0mIJPJPF5D2HCxwcwnhMVgMCZYyzDnrs5D1LEL8I7kw6QBkdoy2+2OIdvfWFSlLiLyUL
-         1nyFWI1UNyf/P/6fpf28HJgXOUtfQ1Ls6IEyLEmU8JazSyrzvlmX3TgmltXnVzznnJ6C
-         C7yb9yYfaM2/oHxJ5XSkCNtKIqZ3kml02S20cAcf/Ur8vM/RuuthkvtFoabITI54ZXq5
-         M2UAbXctt3hoyCaLe96wOHSpRYzyfZpDh35wEALANGFqL53iCUpQW+/MkD02Pdn5pDdA
-         8QZg==
-X-Forwarded-Encrypted: i=1; AL+hErHD5h3rdqvpUp6w0osZzszAaV0og1p6XGRw8k72UGuIc3CIHbQDv84sWQkZ+HkAWRQ7E1by+NI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEn0uagV3LsZHFdZYcdypmaQvIKlGY5Z6UBbJxsaQnLmighIs0M
-	NfIaeMuPuGxXERRzzqLqdr1gwx/DQm+u7lZSDV8rSqEcijz5qT7500+xe5uuDxlXe3g=
-X-Gm-Gg: AZFdTZf6wuyH+wOg2gK/ILmGItnewLe9r6f0Bm0m3u8E1++1NGMaBpWU/yj52+qjQq2
-	Sf0HFQ/FYGoRWmtNu0YSMh8fXTVufZx4bvIbDLflYR3aTJNDaao/qhmRonr9Z0KITZ5vRuULA+Z
-	79SJZy1MPZ3m+bt9VR+Cn1ZU6QMvj9b+QtVUes+l3pUl0TqpIPmYRveNgZSD8/FYzcE2aHko8G9
-	WFyu0p4pA1wDK9Yt+uK/U7+QbQaIO4JpZgvHTgvt5BqNvL46wo8OXdcVgzZMRAchQqN8GAtSs6z
-	VFMI5X0+dodkJQuJ0+LZxn4RlYBLICW62vEc8lJqEzDL7KdMT27wGxEILAivNbdxeLOE8JAkGSX
-	wbDGO1dNiXE5JTPcmUbglJKuPw9QT3X8CwQJ/yjpxcm3izr0M5bxUk40TM0IIx8xnLx9vaQ2rTf
-	wHnCvdmALa/Zx1Wr7b8GsYsJ/ZRKVNf+grX6LwuIdYb3wcfMW8qUkjPryG2Rnc5PZjpn1emMydE
-	amoFngPba0fGI4SMrS0tDCya0r0/cSFem9EbFIrXWWGGQYExF1iMGMI9M6rnkagia+nwnMWAetl
-	thtF+48ivYR7kiY29GeIjxUdk+Znnwex0VAubVxtasY3
-X-Received: by 2002:a17:90b:3848:b0:3b3:a1fc:136e with SMTP id 98e67ed59e1d1-3b86f378f89mr1826906a91.58.1796789684278;
-        Tue, 08 Dec 2026 20:14:44 -0800 (PST)
-Received: from lliang-1876.localdomain ([136.226.240.166])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8848218c8sm147794a91.2.2026.12.08.20.14.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 20:14:43 -0800 (PST)
-Date: Wed, 9 Dec 2026 12:14:38 +0800
-From: Leo Liang <leo.liang@sifive.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Raul E Rangel <rrangel@chromium.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v4] serial: 8250_dw: preserve BUSY-safe fractional
- divisor programming
-Message-ID: <axjVrjG9_njPxGfJ@lliang-1876.localdomain>
-References: <20261027-submit-serial-8250-dw-divisor-v1-v4-1-41714a75e15a@gmail.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k++K4BzS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ye
+	RAE2XjA8I8T47Wxv0I/AmlZolXGRuDFBCz9wKseUc=; b=k++K4BzSCQX0Y76rez
+	IfcUciMUrKP68Pbm2jK3l/wui8fJzka7nFp+Bg372tTrfWiHZIH4om7vxAaS/dge
+	AYLJBrwbg0axndSIf+EgVUtX3BEuV5cZX8bSslJAvPuoUj0NeUyzsVB4OrylPESW
+	vOdTllMLijzhgWa3YmhNwXZ6A=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgBH+gl_1xhrtuOFKA--.42206S2;
+	Wed, 09 Dec 2026 12:22:23 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	dri-devel@lists.freedesktop.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH v3] drm/omap: reject one-line planes on interlaced managers
+Date: Wed,  9 Dec 2026 12:22:21 +0800
+Message-ID: <20261209042221.18-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,66 +64,120 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261027-submit-serial-8250-dw-divisor-v1-v4-1-41714a75e15a@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgBH+gl_1xhrtuOFKA--.42206S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZr13CryDuFy7Kw4fGFyDZFb_yoWrur15pF
+	Wqyas8Wr1DGF4xJ397Z3WqvFWfuanakFWIgFy7Aw1I9a1YvrW3Ar1YqF9xuFy8GrW7Cw10
+	qFsrAF9IqFy5AaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zibdb5UUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7gH2NWsY14Gu7AAA3L
 
-On Tue, Oct 27, 2026 at 11:10:57AM -0600, James Hilliard wrote:
-> dw8250_probe() installs a divisor setter that makes the UART idle and
-> checks DLAB before writing DLL and DLH. When dw8250_setup_port() detects
-> fractional-divisor support, it replaces that setter with the library's
-> callback. The replacement writes DLF and uses serial8250_do_set_divisor(),
-> bypassing the divisor setter's idle sequence and DLAB readback.
-> 
-> If the LCR update fails to set DLAB, the subsequent divisor writes can
-> reach TX and IER instead of DLL and DLH.
-> 
-> Expose the library's fractional-divisor calculation and DLF write as
-> shared helpers. Install the BUSY-safe setter after hardware discovery and
-> use the shared DLF helper to program the fractional field only after DLAB
-> has been confirmed, alongside DLL and DLH. Keep fractional-divisor
-> detection and calculator selection in the library, preserving the core
-> calculation for integer-only ports. Let the shared DLF setter check for
-> fractional-divisor support so callers can use it for either kind of port.
-> 
-> Fixes: a7b9ce39fbe4 ("serial: 8250_dw: Ensure BUSY is deasserted")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-> ---
-> Changes in v4:
-> - Leave fractional-divisor calculator selection in dwlib, removing the
->   platform driver's DLF capability check and getter assignment.
-> - Preserve dwlib's existing getter callback through a static wrapper
->   around the shared calculator, as requested by Andy.
-> - Link to v3: https://patch.msgid.link/20261026-submit-serial-8250-dw-divisor-v1-v3-1-7dbd194e1f38@gmail.com
-> 
-> Changes in v3:
-> - Move the fractional-divisor support check into the shared DLF setter,
->   allowing the BUSY-safe platform setter to call it directly, as requested
->   by Ilpo.
-> - Rebase onto current tty-next.
-> - Link to v2: https://lore.kernel.org/r/20261024-submit-serial-8250-dw-divisor-v1-v2-1-032ca5338359@gmail.com
-> 
-> Changes in v2:
-> - Share the fractional-divisor calculation and DLF write through exported
->   dwlib helpers, and use them in the platform driver as requested by Andy.
-> - Select the fractional calculator only when DLF is implemented, preserving
->   the existing core calculation for integer-only ports.
-> - Link to v1: https://lore.kernel.org/r/20261023-submit-serial-8250-dw-divisor-v1-v1-1-f452d4bb1b1f@gmail.com
-> 
-> Previously included in the DMA cancellation series v4:
-> https://lore.kernel.org/r/20261023-submit-serial-8250-dma-cancel-v1-v4-0-e759de1839de@gmail.com
-> 
-> Changes in DMA cancellation v4:
-> - Keep DesignWare's BUSY-safe divisor setter after fractional-divisor
->   discovery, writing DLF and DLL/DLH only after confirming DLAB.
-> - Link to v3: https://patch.msgid.link/20261023-submit-serial-8250-dma-cancel-v1-v3-0-d78f9e4c4932@gmail.com
-> ---
->  drivers/tty/serial/8250/8250_dw.c    |  5 ++++-
->  drivers/tty/serial/8250/8250_dwlib.c | 24 +++++++++++++++++++++---
->  drivers/tty/serial/8250/8250_dwlib.h |  2 ++
->  3 files changed, 27 insertions(+), 4 deletions(-)
+For an interlaced manager, dispc_ovl_setup_common() converts the
+destination to field lines by halving it:
 
-Tested with HiFive Premier P550 board.
+	if (ilace) {
+		if (fieldmode)
+			in_height /= 2;
+		pos_y /= 2;
+		out_height /= 2;
+	}
 
-Tested-by: Leo Yu-Chi Liang <leo.liang@sifive.com>
+omap_plane_atomic_check() accepts a destination height of one
+(crtc_h == 1), which halves to zero, and the scaling code then divides by
+out_height, e.g.
+
+	decim_y = DIV_ROUND_UP(DIV_ROUND_UP(height, out_height), maxdownscale);
+
+for a downscaled plane, and the FIR increment computation in
+dispc_ovl_set_scaling_common() for an unscaled one.  A DRM master can
+trigger this division by zero with a SETPLANE or atomic commit on an
+interlaced mode.  The earlier
+"out_height == 0 ? height : out_height" fallback runs before the
+halving, so it does not help.
+
+Clamping out_height back to one is not a fix: it leaves in_height at
+zero for an unscaled plane, so the commit fails after the check has
+passed, and it renders two frame lines for a scaled plane.
+
+Reject a destination height below two for interlaced modes in
+omap_plane_atomic_check(), so userspace gets -EINVAL at check time.
+Since floor(y/2) + floor(h/2) <= floor((y + h)/2), the existing
+crtc_y + crtc_h <= vdisplay check then also keeps the halved plane
+inside the field window.
+
+Also reject a sub-pixel source size (src_w or src_h below 1 << 16).  The
+scanout info truncates those to zero with src_w >> 16, which leaves
+in_height or in_width zero after the field halving and would trip the
+WARN_ON_ONCE() guard added below.  drm_atomic_helper_check_plane_state()
+accepts such sizes, e.g. src_h == 0x8000 with crtc_h == 2, because the
+vertical scale is still 1/4.  This check applies to progressive modes as
+well, where such planes previously failed later, in the commit path.
+
+The WARN_ON_ONCE() is now only an internal invariant check and cannot be
+reached from userspace.  Planes rejected here returned -EINVAL from
+dispc_ovl_calc_scaling() at commit time before this change; the failure is
+now reported from atomic_check, which is where DRM expects invalid
+configurations to be caught.
+
+Fixes: 80c397120fd2 ("OMAP: DSS2: DISPC")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-258107@kernel.org/
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+v3:
+ - Also reject sub-pixel source sizes.  src_w/src_h below 1 << 16 are
+   truncated to zero in the scanout info and would make the new
+   WARN_ON_ONCE() guard reachable from userspace, as pointed out by
+   Sashiko.
+v2: https://lore.kernel.org/all/20261209034517.18-1-shxzhaosr@163.com/
+v1: https://lore.kernel.org/all/20261206031358.80-1-shxzhaosr@163.com/
+
+ drivers/gpu/drm/omapdrm/dss/dispc.c  |  3 +++
+ drivers/gpu/drm/omapdrm/omap_plane.c | 16 ++++++++++++++++
+ 2 files changed, 19 insertions(+)
+
+diff --git a/drivers/gpu/drm/omapdrm/dss/dispc.c b/drivers/gpu/drm/omapdrm/dss/dispc.c
+index 2a23b4c..29a1a03 100644
+--- a/drivers/gpu/drm/omapdrm/dss/dispc.c
++++ b/drivers/gpu/drm/omapdrm/dss/dispc.c
+@@ -2625,6 +2625,9 @@ static int dispc_ovl_setup_common(struct dispc_device *dispc,
+ 			pos_y /= 2;
+ 			out_height /= 2;
+ 
++			if (WARN_ON_ONCE(!in_height || !out_height))
++				return -EINVAL;
++
+ 			DSSDBG("adjusting for ilace: height %d, pos_y %d, out_height %d\n",
+ 				in_height, pos_y, out_height);
+ 		}
+diff --git a/drivers/gpu/drm/omapdrm/omap_plane.c b/drivers/gpu/drm/omapdrm/omap_plane.c
+index e3f6004..7852676 100644
+--- a/drivers/gpu/drm/omapdrm/omap_plane.c
++++ b/drivers/gpu/drm/omapdrm/omap_plane.c
+@@ -267,6 +267,22 @@ static int omap_plane_atomic_check(struct drm_plane *plane,
+ 	if (new_plane_state->crtc_y + new_plane_state->crtc_h > crtc_state->adjusted_mode.vdisplay)
+ 		return -EINVAL;
+ 
++	/*
++	 * An interlaced manager splits the destination into two fields, so a
++	 * one-line plane would leave an empty field and divide by zero later.
++	 */
++	if ((crtc_state->adjusted_mode.flags & DRM_MODE_FLAG_INTERLACE) &&
++	    new_plane_state->crtc_h < 2)
++		return -EINVAL;
++
++	/*
++	 * A sub-pixel source size truncates to zero in the scanout info
++	 * (src_w >> 16), which the scaler setup cannot handle.
++	 */
++	if (new_plane_state->src_w < (1 << 16) ||
++	    new_plane_state->src_h < (1 << 16))
++		return -EINVAL;
++
+ 	/* Make sure dimensions are within bounds. */
+ 	if (new_plane_state->src_h > max_height || new_plane_state->crtc_h > height)
+ 		return -EINVAL;
+-- 
+2.53.0
+
