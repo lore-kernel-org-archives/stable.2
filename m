@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796791270;
-	b=ZOsSCnu+ZWe5/SXG40Jm4Ijuzc69SXwOZe3zbq9/yJH6+BrMamlXqhd8PcImIXBUO4Xi
-	 SqssffR6YX4mEfze4yZY3OVxR/OK0ARHWMHgqYn2wuxvXbcGVg0mM68Ful/I3V01mfHeb
-	 sjldnH1iIwr4UIu15TVLSWvwutxaumdrbih/BHtOpepgS0gn8cXadPMCawOX/EPBd2bMJ
-	 loE9MADUBHqiQfUsr0/ZQtJGaSzO7RuaDS5C6j8WjbLHTISUqAvlT5KGiznpty3tow/NA
-	 dgi5zf/xNzJ4nn+JCbD1a0LuzMabgwU/JOILNvn3MzCnx9NGmL5bN3M/TO9vEEIwtNQ==
+	t=1796791268;
+	b=xE7Isps0qhPYStrDMnLecz2V+nFmJ5ZKyar4Y19FYlHGs9sRm0GDZlnc+axRRuULwPw7
+	 t4AQ/umLTLLnfs9lx0FnqCKhY7OqLkrYPsyiCVOleMrSvQobu1FdsuRGfO4C4a6XWiDAc
+	 0am/tBGebEzWrhIS7OqvvIX/ksw1RdMlK9KKjTYWt3rRU14dx5/1G7O1y6tU2u7vJ7ffc
+	 gtL9gy+oFphTozsN6EfvVxZuvO0eRg7iaFsPeAtK+0PpERM4QMNh6EsBEClf3toLsVTi5
+	 tDjEHa2peRAdx5TH8oWZe4o5EW1GT6kfatzg0MpQlA8ruMRqBXpAFcHBPVDJ4gUB3Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796791270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796791268;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=qru+f3PH8XkuaM9Q4O4BlDe8MHdQ6SGzW3k99o65qWM=;
-	b=ehu4UM7GO4ZXy5XjVcBRUqgNuhc0AqZj5UWpojXeOgkI3J3WNtLo40th2Uq9cm/14BNz
-	 D10YtaPaKBhOAZtD2oQIqeU+9vGo+hK5M/2eM2diRunMTsrApr67a0Vsis/u6L8Ja9gT0
-	 7JSPoo8qWE1hzUnrpzZLoZu8bUwPxRaWV2QxRzmkYQZ3lKz1UVy3WbB934jMUra31bTOw
-	 B+yGH9V+4E/8em4wmBnwahG+itTbaXxpMq8Mb6PMXwrU3UZv76u6OMeeHvKoc9dSJKAlJ
-	 dakuBuey9hVvBojXRNUvxfsi774FgrDEVovVf/8T0zoTq9BbDCn/pjqsxOClf/mXUbQ==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=SWpj95dZPHhPvS4Wzl9KPf+KsScatzGKQhjcYdd5zMM=;
+	b=05ZhPq1+6whfOvH1q5UcrDi3b5B4zGfg2z1W5wX+yUa+vFHgit6CaapFFRMP071ZATq6
+	 dp3yzty8NOWO0YOh/IlA1Oi87OA5INob990grFa/c1f2jqMw/mx54MxUuOL2f5zwM4FuG
+	 D2YsLSBXkrA6dAgo6H/uv3rLx44cw0OD2vquNef8YeRRXNlaDC/eeqy6vlOnbYas8Mm2d
+	 Pj24SRlWiAt2eZCBSFYMan/6/WRldY09bCi1kA+FsBZbXk2RA/h2Md4dML0ixAUaet1oi
+	 LNLyd+c/A8mbMsY4XtVdqZlVtYRDl20S7X7U0KktQvV4Dl87mRBGAZjU0blRC6X4NEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t2oxJdgY;
-	arc=none smtp.remote-ip=209.85.160.44
-Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EmzSucuM;
+	arc=none smtp.remote-ip=209.85.161.45
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C384F606A68A
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 04:41:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C384F606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6262D606A32F
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 04:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6262D606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t2oxJdgY
-Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-483c607ccb4so309899fac.0
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 20:41:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EmzSucuM
+Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-70b875f6f13so447334eaf.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 20:41:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796791269; x=1797396069; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qru+f3PH8XkuaM9Q4O4BlDe8MHdQ6SGzW3k99o65qWM=;
-        b=t2oxJdgYZzrwNNjyqDbiLnpV/CaO2ppS9RD2SY6VSGt9ZFeSYMmNm7ebaG4nwg+u+d
-         yTNTXiMucv9+qyHn4zDy1XwHKh/ELnhIfuc2j4Q0s/rIl13+n43PmVJUx6CI4/Kh4PIm
-         x7A3eC4MQFW9f9dqvN7C/ZvbZ5n/3JpGyeAsT4EzBYRdED6BEHcdJwEuktKipIgIv79C
-         TuXIO2q49D79Op5TPX6KiHppYgKRExHB/OBpL3KQuPTwwECfhj9yvHhdqBfOuTbS8h5T
-         wW2akLo3x9d3zZCzgNwMTY1Lk/pwTEB9lrqSNJ/te0+gxRZ8u3rtA03Jp8PwxbEexjms
-         EDcw==
+        d=gmail.com; s=20260707; t=1796791267; x=1797396067; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=SWpj95dZPHhPvS4Wzl9KPf+KsScatzGKQhjcYdd5zMM=;
+        b=EmzSucuMyAFdNkNqPt7KLfpkMkJF3C2G8synf221rK67gEUy0Wbjp3kB0f6IA51skg
+         mExJJArJ+jbrEjky2IwDlZif5jcY7b3sXOW/qo6dwWkdpVyUSoBp8FzWBcfOKnhaTCxL
+         3GxTNDgZOmH5sshNqFrdQNHcMI6XO3D/Z6U6sVITjKNCLWjDBJn0rcvrfuBYxsgX8CqX
+         V9PQkoywgSLyJPe0vT+kdqb7yTc0GsihoKT3vjSgeyEb8LBbN2rJ/olQpsc8oBb17Kb7
+         LPowY5rl6vIiQCac25c2gOza2DsbMrbfX5zc/MG3jI3Ief5SRBQWBDPlZocwB/bC0uL4
+         vR+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796791269; x=1797396069;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qru+f3PH8XkuaM9Q4O4BlDe8MHdQ6SGzW3k99o65qWM=;
-        b=ijb4E2CS2/eorlemdmsvuKvgKKnY1QBn/OMlIsw0ZdViYofcy1tmEV65ohoad/ztpY
-         zA1ejDJhleqXb6T+9guHdmmVX0oYiODI//ydcL/Fso6zAXGwL+7lFGZ5fkIcU92V6bHP
-         +BQ6jTJIpAo88qm0lk4+ArxoognSrCGSN1zqdWc70GsA9cOBd2XMYNV7QAjnI7V+BB7J
-         P/dvCWw1YrEqcmrJ6Ci0IKvaIN/0A21uZpVy7h5muAiWpGhMvJPUXDFQ2Bva9MtP+OUO
-         zdrGZx95XRi5d+um16E+8Ahiwdj3qOcONDI4C/nFFidPzSxxDNnStne0gW+RqtcoPLbB
-         QzZA==
-X-Forwarded-Encrypted: i=1; AL+hErGJsszUHxIfxNHrx4PV4l6fEE8Z+vwMULM+KI+/6bLINU2Sa01TWEhenediWjJ5NBZMr8JtTFE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVVOAxwQo3RWaEU+UGEj/9Km1tQDuHCoMFHdiow/EfGbNlkUpD
-	wwTXruyvy+zSCibTT9+1W4HBN5Zxew6ZY6e3BXJYpUKfItS4iaRjb2Cx
-X-Gm-Gg: AZFdTZdPxTnRz2NQoYMauSy31AeBllUAUwnGjRlzpgiQGLGF9JElgARl3KgbUmwbyJa
-	rDNTJJGVz8cQkCbiMOlqU9wMO2q/Q5XIDmXGVnAMd5X50+616hQ+gxcOvuh9UWmsoPe6J/z5O9V
-	qMYF6bdAVXgX/tfpNH6OkKP6iuWzrBy3a0WIGqltftegFAzl/6jPnXHU0S1+5AH5NGkdEMiJnjv
-	JCDX1Z1wj3/zHuexXsaf+PGOpoLEWGNiB8roCTlq/Li5xKCZnpfTmEt87jyqz98qrG9lbAuJSY8
-	erJeZVNPV57h0bvhFqBlRuqGpAaf5ODFtK1nxEazsRFW/MxcMW5a2j9Eg8JJSn8eFaps0uy83xP
-	moH1RW0m+BLWE1Kdmvi2Vzj+Plw5crowIoyCswsCptEriIjucZNDBJWIUjWToNXXyrmpu7OigS/
-	+DMZaeRxNg+UKxPrjGJIl227Ezuck4dKrFBiyScZEOLtwTwfLdDm0B3Oau76E1gYP7AKN3fMToJ
-	rqO5POe6pUEcUkdObvIUYjJDilgT3D0tYF2wGxSCzMHRIhJyAArJ9Dtkmif6rvYIyF3NykNpROK
-	HnCubMs36K7lcQM2nDYwM1rFazZ7jpWAjumnaXStfe6MabzkihqJtS4/jwx2xlj0IKuESqqAUl1
-	X0YVEpAF7alwAIuM2fQkaiLTjLsdNTiwQxNSt8/n0peYwrdr5wpFrw5eCZocPeDX+sgUwYS1kaX
-	ACBomRbsAhvbg1wYv4cBHY1+dkFjFiEqn+eIOx7ro5jN0QouWznBfWcVY=
-X-Received: by 2002:a05:6870:7192:b0:493:5dc4:e58e with SMTP id 586e51a60fabf-4f514871180mr876473fac.37.1796791268728;
-        Tue, 08 Dec 2026 20:41:08 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796791267; x=1797396067;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=SWpj95dZPHhPvS4Wzl9KPf+KsScatzGKQhjcYdd5zMM=;
+        b=eTNNfy0iYlyxLlYFY/wR/xhNiCkQa6w4x+sgNM4iO7CJJtgerhF7ZOU5gkXPqgvla4
+         wTScZGNB3C4WDSCW9c5UY9Vl9o7ZUU3YSml9M7B5Ayh/UfhI1CiMkcNChCvmHY5YobtF
+         CIHJKtjLqIiUR7fy70c1Tejh7/50pn/L1pycsJ0oDQBTgvPJ88b1l3ZTMKW+v/XO6jVO
+         D86ECGLvtoRUZ+C5nt19LDlr3eVuADkxs9MPoWwqL6H0Y9walJTKRDRo6SqKGQ8qWXy8
+         Dhij8MhUFTb7T9mIUDDhz93U6TFD+WgZNx8EbxoocJNkwe4zj3UwWxz8be0jySIBSQJm
+         TqQg==
+X-Forwarded-Encrypted: i=1; AL+hErHmMcQdHr1z2EA1SSaoiiOchdkdGgLvdXGSeUUFckaBWA79WjplG/iO1z2aIWT8ktkf2yuO23c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z82scqROSGdvZGtG1MywOzXz5826i6ZbNsHef8wUVOybrB41ZSM
+	+JtJuFzJIkR2/Xd9UuXytqtYv2c353ze5kI+LXGtRcTP44bV23NT66bb
+X-Gm-Gg: AZFdTZczFKRQxTVxFD8l18jIKcdh8l4umibEFvw2UypIEg1ta5lNed48749+bk4P19K
+	MTBbzLUvOwag96kXTSYPs4eedLkK6/mi90AZipipH3kuw1vm3sU0o92Wv2FHusa/HeF37bVQ9+P
+	xRAqO5uN0cWnEByCR0sXSJbNGpTSUqBBTECkzPnR+7SdYoMZBNAyj11yLL/UHSNxmGDucnB8Yds
+	fN/O4xyi43jBrdWfWWRwNEWmfEQtRekMA+s9t5g4XiI/jA2yv856LvdjnIxqLSr/ozPhUQZ9Alq
+	xjmWnoaRof1JK1M0yTfDdNdz30qbJG5g9yGro+z5taDlZTezsAFFx4syPnAo++BOOSkeFDERmAJ
+	5Z/bzuwmkAiwiML0XxbviiLFCT23v+XNtQC2q4K/eIGoLvnPTT7hq5y6Jwusrmx19HLacFuWGmR
+	cuRKu4vQ0p2rgqol7HeRD1tXOxte2nC50Kb/MbtuPKk/WzKnCVEKGtRDjcPwOfvEa6H/XA/pRVV
+	OoFXWhgG5oF+dikzFnHyeTE2hB2zpEtOxw3eSGDcAJ4D66Z66MRAv7GjXH4dgpkyjmkSovpyUwV
+	FVSvZvJ0I2oJ0YRkydybcFcASHMEGjmA3Ea6YYDi3/pNAJULbImxLqNNUVztlbFA2cZ9YhcYX91
+	+/LKu8N64/FSRzDMKUbZQBoHn6E9mlpVLVxVgyzHoRX9BlqQRgXRwLMSCckG9cyOLeuT38TLyVO
+	ADhUr9FqQ8vF6XpIHxWPuJ6/dTD84+rV9jQniEc1uG2c+rWfe3Me5HtPM=
+X-Received: by 2002:a05:6820:a65e:20b0:71b:3f10:c4ce with SMTP id 006d021491bc7-71c29a1cdb1mr819978eaf.41.1796791267294;
+        Tue, 08 Dec 2026 20:41:07 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c230c5cdsm1303798fac.17.2026.12.08.20.41.07
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c230c5cdsm1303798fac.17.2026.12.08.20.41.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 20:41:08 -0800 (PST)
+        Tue, 08 Dec 2026 20:41:06 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 08 Dec 2026 21:40:59 -0700
-Subject: [PATCH v4 1/3] mtd: serialize dynamic partition registration with
+Subject: [PATCH v4 0/3] mtd: serialize dynamic partition registration with
  removal
+Date: Tue, 08 Dec 2026 21:40:58 -0700
+Message-Id: <20261208-submit-mtd-partition-publication-v1-v4-0-75c711c0a746@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,9 +96,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-submit-mtd-partition-publication-v1-v4-1-75c711c0a746@gmail.com>
-References: <20261208-submit-mtd-partition-publication-v1-v4-0-75c711c0a746@gmail.com>
-In-Reply-To: <20261208-submit-mtd-partition-publication-v1-v4-0-75c711c0a746@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XOyW7EIAwG4FcZcS4tJktDT32PqgcWZ+JqsgiYq
+ NUo716TuUQ9TSWQ+A3+8E0kjIRJvJ1uIuJKieaJQ/10En6w0xklBc5CK90CqE6mqxspyzEHudi
+ YKXODXK7uQt7u5xVk3Wrj0NThFVvB0hKxp+/9l4/Pe2bmC30udHnhbELpop38UEqsv5R97+L7g
+ VKe488+5grF+d9EvEB61/daOagawPfzaOny7OdRlIlWfTC1eszUbHbKdD6gAtPCX7M6muYxs2L
+ ThqBCaJre+e5obtv2C5xyFTGwAQAA
+X-Change-ID: 20261108-submit-mtd-partition-publication-v1-4629be94d7e6
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
  Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
 Cc: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>, 
@@ -108,108 +111,70 @@ Cc: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>,
  James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-If a BLKPG partition update runs while the flash driver is being
-removed, a new partition can stay registered after the driver frees the
-master, or removal can free it while the ioctl is still adding its sysfs
-files.
+A BLKPG partition update that runs while the flash driver is being
+removed can leave a new partition registered after the driver frees the
+master, or removal can free the partition while the ioctl is still
+adding its sysfs files. Patch 1 accepts BLKPG updates only after
+mtd_device_parse_register() has succeeded and until
+mtd_device_unregister() starts. It does not depend on the other two
+patches.
 
-mtd_add_partition() links the partition into the master's list before
-registering it and adding those files. Removal can unlink it before it
-is registered, leaving the ioctl to register it afterwards, or delete
-it before the files are added. An update that starts after removal has
-deleted the existing partitions is not refused either. With
-CONFIG_MTD_PARTITIONED_MASTER, a partition added while the master's
-partitions are still being parsed can be left behind in the same way
-if registration then fails.
+Virtual concat devices are registered without going through
+mtd_device_parse_register(), so their partition list and locks are never
+initialized, and every ioctl on them locks an uninitialized chrdev_lock.
+Patch 2 moves that initialization into mtd_init_master() without
+functional change, and patch 3 calls it for virtual concat devices.
 
-Accept BLKPG updates only after mtd_device_parse_register() has
-succeeded and until mtd_device_unregister() starts. The native and
-compat ioctls hold the master's chrdev_lock across BLKPG and every other
-command, so removal takes that lock to wait for an ioctl in progress on
-the master or its partitions, then refuses new updates with -ENODEV.
+Patch 3 conflicts with Yuqiang Sun's pending rework of
+mtd_virt_concat_create_join() [1]. On top of that rework, the
+mtd_init_master() call goes right before add_mtd_device(mtd).
 
-Fixes: 5daa7b21496a ("mtd: prepare partition add and del functions for ioctl requests")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+[1] https://lore.kernel.org/r/20261103143953.69642-1-izaiahsun@gmail.com
+
 ---
- drivers/mtd/mtdchar.c   | 5 +++++
- drivers/mtd/mtdcore.c   | 9 +++++++++
- include/linux/mtd/mtd.h | 4 ++++
- 3 files changed, 18 insertions(+)
+Changes in v4:
+- Split into three patches, with the BLKPG fix first
+- Check the gate in the BLKPG ioctl, which already holds chrdev_lock,
+  rather than in locked variants of mtd_add_partition() and
+  mtd_del_partition()
+- Keep add_mtd_device() and del_mtd_device() as they are. Initialize
+  virtual concat devices with the new mtd_init_master() instead, and
+  keep BLKPG disabled on them
+- Leave plat-ram registration unchanged
+- Shorten the commit message of the BLKPG fix
+- Link to v3: https://patch.msgid.link/20261129-submit-mtd-partition-publication-v1-v3-1-add0dd55fbc8@gmail.com
 
-diff --git a/drivers/mtd/mtdchar.c b/drivers/mtd/mtdchar.c
-index bf01e6ac7293..5bde1973559c 100644
---- a/drivers/mtd/mtdchar.c
-+++ b/drivers/mtd/mtdchar.c
-@@ -541,6 +541,7 @@ static int get_oobinfo(struct mtd_info *mtd, struct nand_oobinfo *to)
- static int mtdchar_blkpg_ioctl(struct mtd_info *mtd,
- 			       struct blkpg_ioctl_arg *arg)
- {
-+	struct mtd_info *master = mtd_get_master(mtd);
- 	struct blkpg_partition p;
- 
- 	if (!capable(CAP_SYS_ADMIN))
-@@ -549,6 +550,10 @@ static int mtdchar_blkpg_ioctl(struct mtd_info *mtd,
- 	if (copy_from_user(&p, arg->data, sizeof(p)))
- 		return -EFAULT;
- 
-+	lockdep_assert_held(&master->master.chrdev_lock);
-+	if (!master->master.partition_updates_allowed)
-+		return -ENODEV;
-+
- 	switch (arg->op) {
- 	case BLKPG_ADD_PARTITION:
- 
-diff --git a/drivers/mtd/mtdcore.c b/drivers/mtd/mtdcore.c
-index b170c3144ca8..3033e19ae35a 100644
---- a/drivers/mtd/mtdcore.c
-+++ b/drivers/mtd/mtdcore.c
-@@ -1180,6 +1180,10 @@ int mtd_device_parse_register(struct mtd_info *mtd, const char * const *types,
- 		register_reboot_notifier(&mtd->reboot_notifier);
- 	}
- 
-+	mutex_lock(&mtd->master.chrdev_lock);
-+	mtd->master.partition_updates_allowed = true;
-+	mutex_unlock(&mtd->master.chrdev_lock);
-+
- out:
- 	if (ret) {
- 		nvmem_unregister(mtd->otp_user_nvmem);
-@@ -1206,6 +1210,11 @@ int mtd_device_unregister(struct mtd_info *master)
- {
- 	int err;
- 
-+	/* BLKPG runs under chrdev_lock: let it finish and refuse new updates */
-+	mutex_lock(&master->master.chrdev_lock);
-+	master->master.partition_updates_allowed = false;
-+	mutex_unlock(&master->master.chrdev_lock);
-+
- 	if (master->_reboot) {
- 		unregister_reboot_notifier(&master->reboot_notifier);
- 		memset(&master->reboot_notifier, 0, sizeof(master->reboot_notifier));
-diff --git a/include/linux/mtd/mtd.h b/include/linux/mtd/mtd.h
-index 8d10d9d2e830..f08cc9d5497e 100644
---- a/include/linux/mtd/mtd.h
-+++ b/include/linux/mtd/mtd.h
-@@ -224,6 +224,9 @@ struct mtd_part {
-  *		     not only the master partition list, but also all
-  *		     sub-partitions.
-  * @suspended: set to 1 when the device is suspended, 0 otherwise
-+ * @partition_updates_allowed: set while BLKPG may add or delete partitions,
-+ *			       from successful registration until removal
-+ *			       starts. Protected by chrdev_lock.
-  *
-  * This struct is embedded in mtd_info and contains master-specific
-  * properties/fields. The master is the root MTD device from the MTD partition
-@@ -233,6 +236,7 @@ struct mtd_master {
- 	struct mutex partitions_lock;
- 	struct mutex chrdev_lock;
- 	unsigned int suspended : 1;
-+	bool partition_updates_allowed;
- };
- 
- struct mtd_info {
+Changes in v3:
+- Use chrdev_lock to serialize BLKPG and direct partition updates with
+  unregister. Keep the existing partition-list lock scopes.
+- Open dynamic updates only after registration succeeds, including on
+  masters exposed before parsing. Preserve the locks on a second call.
+- Handle the virtual concat master's direct registration and teardown
+  through the shared MTD publication paths.
+- Link to v2: https://patch.msgid.link/20261120-submit-mtd-partition-publication-v1-v2-1-8098cde01961@gmail.com
 
--- 
-2.53.0
+Changes in v2:
+- Use mutex guards to keep publication and teardown lock scopes explicit.
+- Link to v1: https://patch.msgid.link/20261108-submit-mtd-partition-publication-v1-v1-1-cbff20b1351e@gmail.com
+
+---
+James Hilliard (3):
+      mtd: serialize dynamic partition registration with removal
+      mtd: core: initialize master partition state in a helper
+      mtd: virt_concat: initialize the master state of the concatenated device
+
+ drivers/mtd/mtd_virt_concat.c |  1 +
+ drivers/mtd/mtdchar.c         |  5 +++++
+ drivers/mtd/mtdcore.c         | 20 ++++++++++++++++++++
+ drivers/mtd/mtdcore.h         |  1 +
+ include/linux/mtd/mtd.h       |  4 ++++
+ 5 files changed, 31 insertions(+)
+---
+base-commit: 14b6830335eb6d70dec7a235094d66c22d38eb07
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git mtd/fixes
+change-id: 20261108-submit-mtd-partition-publication-v1-4629be94d7e6
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
