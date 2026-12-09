@@ -1,119 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796785398;
-	b=EgGCHM6RtrhP/NPOrj/DyhRb4Bl8AioNR321qNuKgWKGx3rnfHZXXrLJb2wAQ95ddXpH
-	 2la/pocMDtMCX9jMsHYxryuSC/inops8+XZYaljmmlxRaUtwIG9GbzHzeRW6DLIe5zS77
-	 odQQGws5psSq76V9/Avv5fhHhwUQ/a9oKuLhRETHz5//6gvaxEjfLymcMiuRcacD+Szvn
-	 rUjZCXJ+m7+fZof0XynS8WKkEdOMDSOBwOSsZLJ7BSRyTgn23iL4K0TXdOSW7arJHG2pi
-	 ZyVSjFDffm6n2dGO5JFIkgxc2GO8JTiPivlxfolPPxXN6+FYXHVYSZnMk+dZHqqYroQ==
+	t=1796785885;
+	b=CMdJJA1GY+aIjVVwzUg1AlkXjLMrmTB8eQfztdAddfpDipwBrVdzWfA9mLQlCnpNQnu4
+	 MhjUcbuAHYd34sJVaChGbs8vM/Amo48Ok/ZShIQywRj94xSX4qhsynH2gVBPXoMDHQApV
+	 mHO7tW+QfMWuoEBsvrLUq0AeTMvTXHkGvA1Fi0T16u2U0eLnh9NzC4KByb5sl64P/qpTl
+	 nCj0ufzLoQbz3Urp6NudsIYr+u3IGwtT+iQeHxhpVeiitAd2iWn44uV/L2UF9NRPvvK4F
+	 Xa2LqdM1ir7/upTqg4tzHBQnmgIlVspJeJ1NXVDt9eGs1AL18gROX3HoqBXZZL0n1cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785398;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pi6U9NjJgGBASIEYOcPP3oHrhKIxM+T3SE20EgJX6Dw=;
-	b=YZPdr2i2uOsd5uRDAsBImu9JviwE7+NSwIU+xdsDz5aOTPjEk5yWO+1bIs9Ro7x0bmUr
-	 wvdfxQypq9yGGvIZiPKSlCH3/laW9WExlpnDlyN88/XANn4af46McwWWvDJMCJxeQGh+B
-	 qUHtvkB6aLw8sWsObe8wGmYVj+zhrWL6s5tFYItm8BNfIhknjOOsvxtigSTGLxRbDqh7C
-	 gcKS3BvxIB5qX1RGqgus07+NOK3tQ8MB3NQM2sGKewDr8pPemhP7P+jgA0H+XMt6FRq6o
-	 Q2Q7sIS8+35UkhkmzfwfmuFyuIbiAExwH8264SJ5SxcyDWyj1re+G3d95jQhdGYmd8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796785885;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=NAWDtwye+PG2rHrSt4rPl2UC+Ul4/5hzqEKdlw5+EOA=;
+	b=frAGYyov+LkJGcVLr3K2Lq/m9sc0ptSWGIvPhBs/N5XeUyvszWs3nzZH95X41VjjJsrM
+	 sben68rbtyrWUM6fEKTAdNM/9LsIK/9t1qEhiAL6qaqql8QmjIlISWnUawUz5ApEFp09m
+	 PdT4D8Oen7h/N8B3NqSdyv/TmbHonfVnbcfinCV6Hy+Xl50pyqAC9Wy1D7/pdWF6iBQST
+	 VWJwchvMNUrprE//8LAvLmy7h2a5HcXhJeXZDRVIReRRLAsJDKpggFJ5hoZ0AEyFfVuUo
+	 6NdQyG2dd1vcfqcpzq01gZOGp3sJvhqUbOzrgnjEpvw716uNUFb8CzYgiONZVxjON8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=IqnIgBzd;
-	arc=none smtp.remote-ip=209.85.160.99
-Received: from mail-oa1-f99.google.com (mail-oa1-f99.google.com [209.85.160.99])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=p3H1JEpM;
+	arc=none smtp.remote-ip=220.197.31.8
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.8])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8644B606A691
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 03:03:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8644B606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0DB7606A31D;
+	Wed,  9 Dec 2026 03:11:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0DB7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=IqnIgBzd
-Received: by mail-oa1-f99.google.com with SMTP id 586e51a60fabf-4877837890fso265278fac.2
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 19:03:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1796785397; x=1797390197; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pi6U9NjJgGBASIEYOcPP3oHrhKIxM+T3SE20EgJX6Dw=;
-        b=IqnIgBzdUSUTOkF/ivB8LbG1ZSrdClVD7nuFFxgjurMgHL575/gvIHhUmbiYp2ep0Y
-         LT/br5Ntcnlj8qsRGl2RtTyOOvP0zwH44hp8NX+fx3rkHJPtS0mnJlIw/8vuCFs4uszR
-         Bt8xnmjommSP4R0roPYiKzzM5qm7FpaHYyohcHpp7gexKdXv8vgw9X31vKaI2XYbq31r
-         zHYKUVJRGd6ThdO8AyCXzCrrB2wN2H699r1DN2Xvl2Hg1KB90gG9wwaHie1WCG+wegi5
-         2sRlToGpFfd+KFRhjN2UhALnPQn9OenhJuavYVkL60LRgXuGFhQYSE/5DAtTeoog1kOg
-         OG2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796785397; x=1797390197;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pi6U9NjJgGBASIEYOcPP3oHrhKIxM+T3SE20EgJX6Dw=;
-        b=2TG3LTinEkE/uW+qQhJKnbaFT0KmhXiQWTnHBqENC2H7ahr90Ula9/l8J+/gShbfBR
-         lXsErhEHETKZLbth7i0aGsmAdCAP3RXHcuaQUKQuiO0K5SNoOIcuhcQy8JWiUX4HGFkD
-         HahrJkBqfW49GPF548AYTeFwN7ZHKF0NsQ/IpsBHQqDphyIGVURYl0aFLPqy22y9c77S
-         nS6S50N/B635A7OdtMnB7dnGJVPqAc1/wqgtLDwSe8+ltWdEgBLmshVB7tRYD5DOqYQm
-         izWiO0mvlG2RuXrx7Xlh0ymMlrfa7r6WIaqnjnAYU6DWdptulArvs9zu/0VzusvfphHv
-         JLCQ==
-X-Forwarded-Encrypted: i=1; AL+hErEMlUTU2g1hbQDp4RqNNpcYhyIA0FninHLEXeqeqEIUAFp7sJa0UC4NsfAiQXE+wiH/NPAUkNU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxdA4hTG8ffrj7g0JWCr+jEzGmBVba6t9rlONyrQvUk7IPEjY5
-	hKb6IjRHmBndrfyPt9mt4k0KYiuxt7FPuEzWnmSHYxEknoaeJ8n016b+MqoNeGjrfyAEIc+JFLL
-	BRXPN2Q8LIKntcO2lstjbWfhYOkfGiJmsvPZ7PuQXILcK2UxIex9i
-X-Gm-Gg: AZFdTZcgChxMfyCkcPsQIl9961+d7Ei/366KtQpuN+1dHE9nlL6OSk/dwHVYsjtNXWJ
-	hFqaXF8EhFmUSElNoE0DymxwtGTdjS8xJzyd8zBmzx7t5gHno4sDH1TUwmEQtdxGG5IqF9AS8QD
-	7DK/9AR/EXXaWMVDLPMKkirQCCiqdDQRxuUv26kYzqr0HTmwTsf5EkJvHqrJ1hlu+nkRGEHKFOo
-	dDxLmLklvJSbnpSmkNJUixcytpbAYmowrGWZjs3XhejguTXc4mFXB85RxkSwuOTfb5QkMohxRqk
-	3ip7KQ12zDRhBOUYOe+2PhQUW9rRRFiSIfdspiEwNh8vTiptmNkH1orGCfICsGZnra8X/h8EMEg
-	S78c6c5Br3pncbrfGOpQ=
-X-Received: by 2002:a05:6870:142b:b0:4a8:ffd4:9a6c with SMTP id 586e51a60fabf-4f512fc9095mr831170fac.45.1796785397357;
-        Tue, 08 Dec 2026 19:03:17 -0800 (PST)
-Received: from c7-smtp-2026.dev.purestorage.com ([2620:125:9017:12:36:3:6:0])
-        by smtp-relay.gmail.com with ESMTPS id 586e51a60fabf-4f4becb58e6sm8351fac.11.2026.12.08.19.03.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 19:03:17 -0800 (PST)
-X-Relaying-Domain: purestorage.com
-Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [10.17.2.234])
-	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 57D2A40117;
-	Tue,  8 Dec 2026 20:03:16 -0700 (MST)
-Received: by dev-rjethwani.dev.purestorage.com (Postfix, from userid 1557719937)
-	id 54B13DCE148; Tue,  8 Dec 2026 20:03:16 -0700 (MST)
-From: Rishikesh Jethwani <rjethwani@purestorage.com>
-To: netdev@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=p3H1JEpM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=NA
+	WDtwye+PG2rHrSt4rPl2UC+Ul4/5hzqEKdlw5+EOA=; b=p3H1JEpMNO/r6MH1bO
+	wsT46tLVK6yFkP5Fp4ioVK0EhYC2RMMPxaep8KRWUmL2Etx7aiZ6Rpxo6ctJp+Yf
+	/CBt9+E9GifnI8hE1wQ1466kHSMAZQG9ZlM7MMTM9IJ1Z5ub2ImR3c2MczeaiWpa
+	5VfkE1qHddyWH3Cs94/nRJgjE=
+Received: from pbo.. (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3N+mqxhhrAYG9Ew--.30373S2;
+	Wed, 09 Dec 2026 11:10:35 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: "D . Wythe" <alibuda@linux.alibaba.com>,
+	Dust Li <dust.li@linux.alibaba.com>,
+	Sidraya Jayagond <sidraya@linux.ibm.com>,
+	Mahanta Jambigi <mjambigi@linux.ibm.com>,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Tony Lu <tonylu@linux.alibaba.com>,
+	Wen Gu <guwen@linux.alibaba.com>,
 	Simon Horman <horms@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Willem de Bruijn <willemb@google.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Joe Damato <joe@dama.to>,
-	Alice Mikityanska <alice.kernel@fastmail.im>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Rishikesh Jethwani <rjethwani@purestorage.com>,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	netdev@vger.kernel.org,
 	stable@vger.kernel.org,
-	Aviad Yehezkel <aviadye@mellanox.com>,
-	Ilya Lesokhin <ilyal@mellanox.com>,
-	Boris Pismenny <borisp@mellanox.com>
-Subject: [PATCH net v4 2/7] tls: device: don't let the NIC encrypt fallback output again
-Date: Tue,  8 Dec 2026 20:01:12 -0700
-Message-ID: <20261209030310.1207320-3-rjethwani@purestorage.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261209030310.1207320-1-rjethwani@purestorage.com>
-References: <20261209030310.1207320-1-rjethwani@purestorage.com>
+	Zizhen Liu <pointerliu@126.com>
+Subject: [PATCH net] net/smc: validate peer CDC cursors to prevent sndbuf overflow
+Date: Wed,  9 Dec 2026 11:10:14 +0800
+Message-Id: <20261209031014.909327-1-pointerliu@126.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -124,82 +74,190 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3N+mqxhhrAYG9Ew--.30373S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3XF4xXry5CFWrAr1fJF4xWFg_yoW3Xw13pa
+	n0qFy3ArWUXFn8ZFsIqwsrXrWFgw1vvF18Gr1UWF1fCa95Krnrtw40kF42vFWqqr429r10
+	qrWkJFn5C3W5u37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U5R6wUUUUU=
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBqwy9RWsYxqwL7QAA3g
 
-Software fallback output still belongs to the offloaded socket. A
-driver that checks only the socket can therefore encrypt ciphertext
-again, exposing plaintext.
+In smc_cdc_msg_recv_action(), incoming peer CDC cursors (cons and prod)
+are converted to host format and applied to conn->peer_rmbe_space,
+conn->sndbuf_space (in SMC-D dmb_nocopy mode), and conn->bytes_to_rcv
+without validating cursor bounds or enforcing the buffer-size invariants.
 
-Require skb_is_decrypted() in tls_is_skb_tx_device_offloaded().
-Fallback output then takes the ordinary TX path, as does data queued
-before TLS_TX was enabled. This relies on complete_skb() clearing
-skb->decrypted, which the previous patch ("tls: device: keep
-tls_sw_fallback() from encrypting its own output") added. Without it,
-fallback output stays marked and this check does not stop the second
-encryption.
+In SMC-D, smcd_cdc_msg_to_host() copies peer->cons directly without any
+monotonicity or range check. Because smc_curs_diff() only checks
+`old->wrap != new->wrap`, a malicious peer can toggle cons.wrap or send
+out-of-range cons values across repeated CDC messages so that
+atomic_add(diff_tx, &conn->sndbuf_space) inflates conn->sndbuf_space far
+beyond conn->sndbuf_desc->len.
 
-Bonding and cxgb4 queue selection use the same helper, so pure ACKs,
-pre-offload data and fallback output are now steered like other TCP
-traffic rather than pinned to the device crypto path. None of them
-needs device crypto. Update the helper's description in
-tls_set_device_offload() and tls-offload.rst to match.
+When smc_tx_sendmsg() subsequently copies user data into the ring buffer,
+copylen exceeds conn->sndbuf_desc->len, causing the second ring-wrap
+chunk `chunk_len = copylen - chunk_len` to exceed conn->sndbuf_desc->len
+and overflow past the end of the compound-page sndbuf_desc allocation in
+memcpy_from_msg(). On a kernel with CONFIG_HARDENED_USERCOPY=y, an
+unprivileged uid=1000 user (with CONFIG_SMC=y and CONFIG_DIBS_LO=y)
+deterministically triggers a kernel BUG(); with hardened usercopy
+disabled, this results in a linear heap out-of-bounds write:
 
-Found by manual inspection. On two mlx5 hosts with TLS 1.2 AES-GCM-128,
-the macvlan reroute test returned a mismatched echo without the fix
-and passed with it. The other drivers were checked by inspection only.
+    usercopy: Kernel memory overwrite attempt detected to page alloc (offset 32, size 40880)!
+    kernel BUG at mm/usercopy.c:102!
+    RIP: 0010:usercopy_abort+0x6a/0x80
+    Call Trace:
+     <TASK>
+     __check_object_size+0x612/0x650
+     smc_tx_sendmsg+0x4a2/0x780
+     smc_sendmsg+0xbd/0x180
 
-Fixes: e8f69799810c ("net/tls: Add generic NIC offload infrastructure")
+Validate peer cons and prod cursor bounds and ensure diff_cons, diff_tx,
+and diff_prod cannot push peer_rmbe_space, sndbuf_space, or bytes_to_rcv
+past their respective buffer lengths before committing rx_ctrl; abort the
+connection on invalid cursors. As defense in depth, clamp writespace in
+smc_tx_sendmsg() to conn->sndbuf_desc->len.
+
+Discovered by an LLM-driven Linux kernel vulnerability discovery tool
+developed for academic research, and reproduced in QEMU on v7.4-rc6
+(36727e33dc6a) as an unprivileged uid=1000 user in a user+net namespace
+using SMC-Dv2 over dibs_loopback. With this fix applied, the forged CDC
+cursor is rejected without advancing tx_curs_fin or triggering
+usercopy_abort(), while normal SMC-D traffic continues to pass.
+
+Fixes: cc0ab806fc52 ("net/smc: adapt cursor update when sndbuf and peer DMB are merged")
 Cc: stable@vger.kernel.org
-Signed-off-by: Rishikesh Jethwani <rjethwani@purestorage.com>
+Assisted-by: deepseek-v4-flash
+Signed-off-by: Zizhen Liu <pointerliu@126.com>
 ---
- Documentation/networking/tls-offload.rst | 4 ++++
- include/net/tls.h                        | 3 ++-
- net/tls/tls_device.c                     | 4 ++--
- 3 files changed, 8 insertions(+), 3 deletions(-)
+ net/smc/smc_cdc.c |   64 +++++++++++++++++++++++++++++++++++++++++++----------
+ net/smc/smc_tx.c  |    6 +++--
+ 2 files changed, 56 insertions(+), 14 deletions(-)
 
-diff --git a/Documentation/networking/tls-offload.rst b/Documentation/networking/tls-offload.rst
-index cf0e599c06a1..1c4becb6d3ea 100644
---- a/Documentation/networking/tls-offload.rst
-+++ b/Documentation/networking/tls-offload.rst
-@@ -138,6 +138,10 @@ through the driver and which belong to the offloaded socket will be after
- the expected sequence number and will have kernel record information.
- In particular, already encrypted data may have been queued to the socket
- before installing the connection state in the kernel.
-+Such segments do not have ``skb->decrypted`` set, and
-+``tls_is_skb_tx_device_offloaded()`` returns false for them, as it does for
-+the output of the software fallback. Drivers must not apply TLS offload to
-+them.
+diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+index 32d6d03df321..000000000000 100644
+--- a/net/smc/smc_cdc.c
++++ b/net/smc/smc_cdc.c
+@@ -332,14 +332,52 @@ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
+ {
+ 	union smc_host_cursor cons_old, prod_old;
+ 	struct smc_connection *conn = &smc->conn;
+-	int diff_cons, diff_prod, diff_tx;
++	int diff_cons, diff_prod, diff_tx = 0;
++	struct smc_host_cdc_msg rx_ctrl;
  
- RX
- --
-diff --git a/include/net/tls.h b/include/net/tls.h
-index 0b001b8ab1c3..9998b5582091 100644
---- a/include/net/tls.h
-+++ b/include/net/tls.h
-@@ -365,7 +365,8 @@ static inline bool tls_is_skb_tx_device_offloaded(const struct sk_buff *skb)
+ 	smc_curs_copy(&prod_old, &conn->local_rx_ctrl.prod, conn);
+ 	smc_curs_copy(&cons_old, &conn->local_rx_ctrl.cons, conn);
+-	smc_cdc_msg_to_host(&conn->local_rx_ctrl, cdc, conn);
++	rx_ctrl = conn->local_rx_ctrl;
++	smc_curs_copy(&rx_ctrl.prod, &prod_old, conn);
++	smc_curs_copy(&rx_ctrl.cons, &cons_old, conn);
++	smc_cdc_msg_to_host(&rx_ctrl, cdc, conn);
++
++	if (rx_ctrl.cons.count >= conn->peer_rmbe_size ||
++	    rx_ctrl.prod.count >= conn->rmb_desc->len)
++		goto out_abort;
  
- 	return sk && sk_fullsock(sk) &&
- 	       (smp_load_acquire(&sk->sk_validate_xmit_skb) ==
--	       &tls_validate_xmit_skb);
-+	       &tls_validate_xmit_skb) &&
-+	       skb_is_decrypted(skb);
- #else
- 	return false;
- #endif
-diff --git a/net/tls/tls_device.c b/net/tls/tls_device.c
-index fa7170cd4fd1..65478b5089cc 100644
---- a/net/tls/tls_device.c
-+++ b/net/tls/tls_device.c
-@@ -1198,8 +1198,8 @@ int tls_set_device_offload(struct sock *sk)
- 	up_read(&device_offload_lock);
+ 	diff_cons = smc_curs_diff(conn->peer_rmbe_size, &cons_old,
+-				  &conn->local_rx_ctrl.cons);
++				  &rx_ctrl.cons);
++	if (diff_cons > conn->peer_rmbe_size -
++			atomic_read(&conn->peer_rmbe_space))
++		goto out_abort;
++
++	if (diff_cons && conn->lgr->is_smcd &&
++	    smc_ism_support_dmb_nocopy(conn->lgr->smcd)) {
++		if (rx_ctrl.cons.count >= conn->sndbuf_desc->len)
++			goto out_abort;
++		diff_tx = smc_curs_diff(conn->sndbuf_desc->len,
++					&conn->tx_curs_fin, &rx_ctrl.cons);
++		if (diff_tx > conn->sndbuf_desc->len -
++			      atomic_read(&conn->sndbuf_space))
++			goto out_abort;
++	}
++
++	diff_prod = smc_curs_diff(conn->rmb_desc->len, &prod_old,
++				  &rx_ctrl.prod);
++	if (diff_prod > conn->rmb_desc->len -
++			atomic_read(&conn->bytes_to_rcv))
++		goto out_abort;
++
++	conn->local_rx_ctrl.common.type = rx_ctrl.common.type;
++	conn->local_rx_ctrl.len = rx_ctrl.len;
++	conn->local_rx_ctrl.seqno = rx_ctrl.seqno;
++	conn->local_rx_ctrl.token = rx_ctrl.token;
++	smc_curs_copy(&conn->local_rx_ctrl.prod, &rx_ctrl.prod, conn);
++	smc_curs_copy(&conn->local_rx_ctrl.cons, &rx_ctrl.cons, conn);
++	conn->local_rx_ctrl.prod_flags = rx_ctrl.prod_flags;
++	conn->local_rx_ctrl.conn_state_flags = rx_ctrl.conn_state_flags;
++
+ 	if (diff_cons) {
+ 		/* peer_rmbe_space is decreased during data transfer with RDMA
+ 		 * write
+@@ -355,12 +393,6 @@ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
+ 		 */
+ 		if (conn->lgr->is_smcd &&
+ 		    smc_ism_support_dmb_nocopy(conn->lgr->smcd)) {
+-			/* Calculate consumed data and
+-			 * increment free send buffer space.
+-			 */
+-			diff_tx = smc_curs_diff(conn->sndbuf_desc->len,
+-						&conn->tx_curs_fin,
+-						&conn->local_rx_ctrl.cons);
+ 			/* increase local sndbuf space and fin_curs */
+ 			smp_mb__before_atomic();
+ 			atomic_add(diff_tx, &conn->sndbuf_space);
+@@ -372,9 +404,6 @@ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
+ 			smc_tx_sndbuf_nonfull(smc);
+ 		}
+ 	}
+-
+-	diff_prod = smc_curs_diff(conn->rmb_desc->len, &prod_old,
+-				  &conn->local_rx_ctrl.prod);
+ 	if (diff_prod) {
+ 		if (conn->local_rx_ctrl.prod_flags.urg_data_present)
+ 			smc_cdc_handle_urg_data_arrival(smc, &diff_prod);
+@@ -421,6 +450,17 @@ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
+ 		if (!queue_work(smc_close_wq, &conn->close_work))
+ 			sock_put(&smc->sk);
+ 	}
++	return;
++
++out_abort:
++	conn->local_rx_ctrl.conn_state_flags.peer_conn_abort = 1;
++	smc->sk.sk_err = ECONNRESET;
++	conn->local_tx_ctrl.conn_state_flags.peer_conn_abort = 1;
++	smc->sk.sk_shutdown |= RCV_SHUTDOWN;
++	smc_sock_set_flag(&smc->sk, SOCK_DONE);
++	sock_hold(&smc->sk); /* sock_put in close_work */
++	if (!queue_work(smc_close_wq, &conn->close_work))
++		sock_put(&smc->sk);
+ }
  
- 	/* following this assignment tls_is_skb_tx_device_offloaded
--	 * will return true and the context might be accessed
--	 * by the netdev's xmit function.
-+	 * will return true for skbs marked decrypted, and the context
-+	 * might be accessed by the netdev's xmit function.
- 	 */
- 	smp_store_release(&sk->sk_validate_xmit_skb, tls_validate_xmit_skb);
- 	dev_put(netdev);
+ /* called under tasklet context */
+diff --git a/net/smc/smc_tx.c b/net/smc/smc_tx.c
+index 0f0c6df3bf2c..000000000000 100644
+--- a/net/smc/smc_tx.c
++++ b/net/smc/smc_tx.c
+@@ -221,7 +221,8 @@ int smc_tx_sendmsg(struct smc_sock *smc, struct msghdr *msg, size_t len)
+ 		if (msg->msg_flags & MSG_OOB)
+ 			conn->local_tx_ctrl.prod_flags.urg_data_pending = 1;
+ 
+-		if (!atomic_read(&conn->sndbuf_space) || conn->urg_tx_pend) {
++		if (atomic_read(&conn->sndbuf_space) <= 0 ||
++		    conn->urg_tx_pend) {
+ 			if (send_done)
+ 				return send_done;
+ 			rc = smc_tx_wait(smc, msg->msg_flags);
+@@ -232,7 +233,8 @@ int smc_tx_sendmsg(struct smc_sock *smc, struct msghdr *msg, size_t len)
+ 
+ 		/* initialize variables for 1st iteration of subsequent loop */
+ 		/* could be just 1 byte, even after smc_tx_wait above */
+-		writespace = atomic_read(&conn->sndbuf_space);
++		writespace = min_t(int, atomic_read(&conn->sndbuf_space),
++				   conn->sndbuf_desc->len);
+ 		/* not more than what user space asked for */
+ 		copylen = min_t(size_t, send_remaining, writespace);
+ 		/* determine start of sndbuf */
 -- 
-2.50.1
+2.43.0
 
