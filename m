@@ -1,54 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808347;
-	b=IKW4JjaIQzDWe3yzT32o1u1nflcHJqgQnZj0KYGk3QF8SOrn/YtK4j2OVfC7s/jpsLs+
-	 +3pXHbBeCrUJm8CKro6BIoMFEfvbcM571Vbd54rqJ5Dlz/A3KN6P1dUVW96Lo8Yzc43bK
-	 m88A8mPU54fP7QoPr/8xLjPB6dGhqV1HihoGWFLPF9QaTkqeQSyJyEZLxAtapiiqO/r0b
-	 LQ3luFzDP+YRY3G8xtjhc8CltK+moK9BisIe51jveBk2iWhbZU36Xn30JKCqnoO6lL6bP
-	 SRguQozddNHnegVvnmuuKgJ8BaV2YQVToo9iUzeeFF9WOvfxiKoTE7JPaFN7MxysYvw==
+	t=1796808353;
+	b=D+qDnfG0bdo7KnKt4WD2J78HT/0O916cdM874cIaAhFmoYflV2Bk9gyywdjj35VSq0LQ
+	 kX+P3rarZ2WBpQiAnrcL07JPC3vWm+8wRYOiXUvO5VkxQuwYDExxNqSnxKjG40339sYR4
+	 ilwygEZjiZPN0/2akSeQ3nyVqog0wsqxR6LxV3M0/PoYLot+juQ6OhMKWRATKinFucmgP
+	 J02U7/Rf/ULd8rBmItIxEBKPq4Fz6EwmHxLoiuI+5rIJEsNPV/eFCk/X/rCmrZbp8O1w8
+	 nQ6GHzzr1jf9aUB/xl2/LteYQJ9EIPJcfZbnND0UoTkY011Zolnwd3AQaWTs29Upe+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808347;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=T3jA0htmcoQ4ZB/Guv78m2blILphSrTgFhPriemnBPM=;
-	b=Idt6wtKo7Gmhta6QtzenPnckP/dq/o3SvzcoRDKM+mEuS+wJ/i1SSTyihUHCTlNYFD1F
-	 wdnOJtawsyR1xAX7vKSXAYhmt+bfrtYZyVsLxfAQJaRl7QxG3xFpYKL2FpgMJzAHThjuW
-	 IVj78V46D/o7HKxtB4xMe7b83UXL1lXuCOYPOSDFmi+e31ttfii1GMJqqtsHGhJF401g9
-	 Fy2MOwnHhzlo9rwC6TQEfj2YWMXl/m0n+J0jbJK7N6CK3AD0L/3H0LGOl+IzwZij+1Ycm
-	 TJBYXV4dSR2McuHDJn3Lo7NoEPAoYxCbxbHGbXKGH2nCzaLuS4eukgcM3Eo+Qbu3bMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808353;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=qakV9BziegF8FYIZVeIaE9QOEeKqVaGZR46OWo3taVE=;
+	b=5oLG6rTWu27h8tz56HOEZdcBno8w+wFrMcL6Zhb5bjZ6uU5lf4kW34TG//vfDxlbrN0C
+	 sLNjaoOjvX9gxaILYGr1kZ75H+Lv90l6a9G++UYB8yQVtP21uFqlUQsAeMQrsxI7uRa/T
+	 sQ0TatLoqwGHbJvyKKRm5Eh9ojIsUTMZ/tcVgh6An37GEHNGsWJIFmMoTWbqQHdUOc80/
+	 8pQtQkDNsW/9fnVGzkWLRAjuzkLvQP6Xxq6lu9t1iDIzoapgLAXbxYZUUPwQCIHyL5NL0
+	 vdlK5cZ3Ew+bCDhcFGNlUSVC5y0qrA2hOuOpjuOi2epWV+KYT88GfbVtAmof6k6J17w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qnP0fjzW;
-	arc=none smtp.remote-ip=95.215.58.251
-Received: from mta1.migadu.com (out-251.mta1.migadu.com [95.215.58.251])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdMQqhbJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EFE9606A32F
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 09:25:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EFE9606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C497606A32F;
+	Wed,  9 Dec 2026 09:25:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qnP0fjzW
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=T3jA0htmcoQ4ZB/Guv78m2blILphSrTgFhPriemnBPM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796808345; v=1; x=1797413145;
- b=qnP0fjzWw5Fjg9oHVkOPN3bm/PMW+JiEosZ8lz3YPKFy7GwnqZjFRRMBLLJKkBrBWo9NZnWY
- 0nG7L7AJt3A6LZ/MrvamLqBlpcx2+5VSUnZ/WF+BODv9ocCzVZSv2FL4FyGZIS5kzMDSI8UD0++
- PCk9/b1ci0bCtL5U8MBmXxi8=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9a26bf6d2d43963d;
-	Wed, 09 Dec 2026 09:25:21 +0000
-X-Mizu-Trace-ID: 9a26bf6d2d43963d
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdMQqhbJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 666A21F00A10;
+	Wed,  9 Dec 2026 09:25:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796808352;
+	bh=qakV9BziegF8FYIZVeIaE9QOEeKqVaGZR46OWo3taVE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=UdMQqhbJunwyzZhnMP7Fk30DKAmngCKek7arQ5hOXVvF/6BXqWYfBsLDRNPhWD7P7
+	 3zGBWPRcE0wlNcZ7ViKN2omM6n4rrZevUns5izzh36YOJi2bJ4462UILrWVO+Ua6Nv
+	 k9v7JEL6egcUBb2j+Bl3qtIUSomgayfWn/7H9DNYuFkvf3GXkgSrJ42s/AJjHMciXC
+	 9iWvQybhhUlqsbx/S/zBR5tLH6GZFQSCkVXrWM8tgmYyul+C3vaBndRwRB2q+quu4n
+	 Q0/vPvAAFL6xbAzw9oyNit9k3mvXBP2Plx6BFXfFDUmneiCF+X1mwMDFCE8P9+hBeD
+	 Tctznnk4o2ozQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xbDvp-000000091rR-3tJT;
+	Wed, 09 Dec 2026 09:25:50 +0000
+Date: Wed, 09 Dec 2026 09:25:49 +0000
+Message-ID: <864icmx0te.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: sesame_h@qq.com
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	James Morse <james.morse@arm.com>,
+	Ben Horgan <ben.horgan@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	Minhang Zhang <zhangminhang@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 0/3] KVM: arm64: Fix RAS trapping, DISR state and MTE_frac validation
+In-Reply-To: <20261209-kvmarm-resend-v2-20261208-v3-0-ff55f7fc1709@qq.com>
+References: <20261209-kvmarm-resend-v2-20261208-v3-0-ff55f7fc1709@qq.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,131 +80,92 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3 27/33] mm/hugetlb: don't unshare PMDs without PMD table
- sharing
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-27-c58829b0625c@kernel.org>
-Date: Wed, 9 Dec 2026 17:24:57 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>,
- Mina Almasry <almasrymina@google.com>,
- Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>,
- Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>,
- Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>,
- Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>,
- James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>,
- Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>,
- Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>,
- Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>,
- Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>,
- Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- linux-mm@kvack.org,
- linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>,
- linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org,
- Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>,
- Jiaqi Yan <jiaqiyan@google.com>,
- Sashiko <sashiko-bot@kernel.org>,
- stable@vger.kernel.org
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <B1413AE6-4B7E-4670-A565-B7366352D9B3@linux.dev>
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
- <20261208-hugetlb_fixes_2-v3-27-c58829b0625c@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: sesame_h@qq.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, james.morse@arm.com, ben.horgan@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, zhangminhang@kylinos.cn, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+
+On Wed, 09 Dec 2026 06:10:15 +0000,
+Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org> wrote:
+>=20
+> v3 reworks the host RAS check in patch 2 following review of the resent
+> v2. The code changes are limited to patch 2. The cover still starts a
+> new thread and each patch replies to this cover.
+>=20
+> Previous v2:
+> https://lore.kernel.org/kvmarm/tencent_1EE9D143682071CF561664BC2FB95E0DFA=
+08@qq.com/
+>=20
+> This series fixes RAS trapping, virtual deferred SError state switching,
+> and MTE_frac validation in arm64 KVM.
+>=20
+> Patch 1 traps RAS error record accesses whenever the host's sanitised
+> ID registers report RAS, even with CONFIG_ARM64_RAS_EXTN disabled. Both
+> host and protected-mode hyp HCR initialisation are covered.
+>=20
+> Patch 2 is a separate fix requested by Fuad Tabba. It saves and restores
+> VDISR_EL2 based on host RAS support, rather than the configuration-gated
+> ARM64_HAS_RAS_EXTN capability. With HCR_EL2.AMO set, guest DISR_EL1 uses
+> VDISR_EL2, so leaving it unswitched can expose syndrome state between
+> vCPUs scheduled on the same PE, including vCPUs belonging to different VM=
+s.
+>=20
+> Patch 3 only applies the MTE_frac compatibility rewrite when KVM's
+> sanitised MTE field reports MTE2. It retains Fuad's Reviewed-by.
+>=20
+> The fixes address separate paths. Patch 3 is independent of the RAS fixes
+> and can be picked independently. Patch 2 does not depend on a source
+> change introduced by patch 1.
+
+Frankly, when it comes to RAS, this series goes the wrong way.
+FEAT_RAS is mandatory from ARMv8.2, and that covers most of the useful
+HW out there (yes, I do have museum pieces as well, but still...).
+
+I'd rather have something like the hack below.
+
+	M.
+
+=46rom 942e5c9ae2258497bef978ecd6ebee631cbb182b Mon Sep 17 00:00:00 2001
+From: Marc Zyngier <maz@kernel.org>
+Date: Wed, 9 Dec 2026 09:13:03 +0000
+Subject: [PATCH] KVM: arm64: Mandate CONFIG_ARM64_RAS_EXTN for KVM support
+
+When running on HW that supports FEAT_RAS without in-kernel support for
+it, we end-up in the weird situation where some registers need to be
+trapped because the guest cannot be shown any of the FEAT_RAS registers,
+but the kernel doesn't know how to do that since CONFIG_ARM64_RAS_EXTN
+is not selected. Bad emulation and side channels follow.
+
+Rather than going after each and every register and complicate the code
+to deal with this nonsense, mandate CONFIG_ARM64_RAS_EXTN when KVM is
+enabled. Snowflakes that can't stomach the added kernel code can disable
+KVM altogether, and I get some peace of mind.
+
+Reported-by: Minhang Zhang <zhangminhang@kylinos.cn>
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+Cc: stable@vger.kernel.org
+---
+ arch/arm64/kvm/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm64/kvm/Kconfig b/arch/arm64/kvm/Kconfig
+index cecea0820e523..ed574d42700d7 100644
+--- a/arch/arm64/kvm/Kconfig
++++ b/arch/arm64/kvm/Kconfig
+@@ -34,6 +34,7 @@ menuconfig KVM
+ 	select GUEST_PERF_EVENTS if PERF_EVENTS
+ 	select KVM_GUEST_MEMFD
+ 	select KVM_GENERIC_PRE_FAULT_MEMORY
++	select ARM64_RAS_EXTN
+ 	help
+ 	  Support hosting virtualized guest machines.
+=20
+--=20
+2.47.3
 
 
-
-> On Dec 8, 2026, at 22:50, David Hildenbrand (Arm) <david@kernel.org> =
-wrote:
->=20
-> When we split a hugetlb VMA, __split_vma() calls hugetlb_split()
-> between vma_prepare() and vma_complete(), and hugetlb_split() unshares
-> PMD tables in the PUD_SIZE interval surrounding the split address. =
-When
-> we register a hugetlb VMA with userfaultfd, hugetlb_unshare_all_pmds()
-> unshares PMD tables in all PUD_SIZE intervals that the VMA fully =
-covers.
->=20
-> However, on ARM and PA-RISC, vma_prepare() takes =
-flush_dcache_mmap_lock(),
-> which is xa_lock_irq(), and hugetlb_unshare_pmds() calls
-> mmu_notifier_invalidate_range_start(), which might sleep. On s390, =
-user
-> space can make ALIGN(vma->vm_start, PUD_SIZE) in =
-hugetlb_unshare_all_pmds()
-> overflow to 0.
->=20
-> None of these architectures supports PMD table sharing, so there is
-> nothing to unshare in the first place.
->=20
-> Consequently, splitting a large shared hugetlb VMA on ARM or PA-RISC
-> might sleep in atomic context, and registering a hugetlb VMA in the
-> topmost PUD_SIZE interval with userfaultfd on s390x stalls for a long
-> time with locks held. It doesn't make any sense to try unsharing.
->=20
-> Let's fix it by returning early from hugetlb_unshare_pmds() if PMD =
-table
-> sharing is not supported.
->=20
-> This has medium urgency, as unprivileged user space can stall the =
-system
-> for a long time on s390x.
->=20
-> Fixes: 081056dc00a2 ("mm/hugetlb: unshare page tables during VMA =
-split, not before")
-> Fixes: 809cbe72ace8 ("mm/hugetlb: disable PMD sharing for UFFD missing =
-mode")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-
-Thanks.
-
+--=20
+Without deviation from the norm, progress is not possible.
