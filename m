@@ -1,59 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807652;
-	b=Fjr33YdvalR+iu02gXMFD62O7F7dw/gcqSZlWDLwvQrGjT2DsBEIuim/KddjM5okEdR2
-	 0aiRbOwolOGd91wkyAxUWUfFIfLBjya5TMNPTydB9yNDj7p+AwDkzVrgTXT178mJ22ShY
-	 Hm1bucRbaSq7Sc6u94kSiJxYtyxMUTOBzNnUxfZOacPhpTPx5+V1eD2lMLpDqyKQ2x9TF
-	 CCuuGIWXUSyYTHm3ZEy8k7TINvTubI4Qdtnav45cUNxw5sGh6Y5DN9woZ99b+dqw3uMNC
-	 r/vJSjFd1KD7cHR1SVROqZgq+We5vhJ+KjmMmBKe278HfB6/E0eOhAjfUiloYXYTVMA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807652;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=z/pDJ6vTrRUkYwNHLyRgXCllhd3fzYMtHkR5bX5+1jo=;
-	b=DtLMa+j9kWKVYHIj64G3fcWpB/VSmzKcmSLOABpYV0d3cKylRdvKrIc943AB8QNccrAd
-	 +bkcMcqIAQwA5WQRFrLEGK/xHsogz5/MNeDhErnCkJ6LqPYBq2DIXkT3KaZe7FzIB7udl
-	 5ParP34yFH96WXfictU/oA+xaias45aLAJnAhbCVQvbH5xuP4vrTk3D/G2gXlMFdQOvWF
-	 cRzkKigaoQ8f59tRcdNioOGkBtCbJdhxno1xeOLoQi7ml2oSbQuXy3Fm+ZYoAzQoJ8v/W
-	 LJdoeFwnfjaAa1oXYudEnx58bujHncumY97MVIzUsCotX5OrlvgE8wmSS67WzJub+5g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZeshT/XO";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796807743;
+	b=TLB+MLGNocBgBk4ZloK7vzdCx+viy2NH8PZKpRXog0XN5KOmYQC5S3rQc4YVghyTGI1w
+	 rwgFp1KbncT1+4zVhrzYIJov7stMI2LikF7a2GIIJvObenj3EUaOm5+MW0lLKdg5m1nf6
+	 Fd5RJR+1/Ryfs3i8FniFdYjPEicEyJVwMWc+Y7TXwNzIwbHDwgk9C4OUWWSke8RmiLcXq
+	 F4V4+ecikbZQUM+wuMjwIIj+kDeFN1tMUvlE9gfE/paTHN1ifeeKrw4qcSPCZThK42EDb
+	 qQ3evb++Jze9YkrWCuSm7ta7FaIgFqDItfTw2agJ/sWad49KS6ZuKk7OdA0KblyZnRg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807743;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=WNNiDSnfZn9qBA/3tFEKLt7nP4NpTYmTiM1WHLXXulo=;
+	b=ac71qDuIBcDqFj5hp26lWACGvmW8R09t2Nwdf0GqBXqr+LeYanc6MiHtV3opWBSQUF87
+	 jGZhYPGqsi9BmwkothbB9xP08MtbLS8r2jj4jmFf9VDT1h0jnpaW/Te6HGzFUQWo6JW32
+	 o7AsVice2yjMcjjwxQFIk/qPMwbkenSaSu2JTww74vxiBki9II8ux/5VLmuzKrD3dhw6f
+	 uYkMFb64hko7ShMDuS7yNyJ0g2Ms3i8vRUWNI27iyNXXF8cAN8xyBcZPwN/3VTE7SSj3c
+	 mLXxJV5kcsX599Isu5lNtj9dV8hHItN+yqJ+LimUB7QaD64Uxz/Vcwx7i4XoXevE0jg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ia8K7PHk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A3892606A31D;
-	Wed,  9 Dec 2026 09:14:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F751606A31D;
+	Wed,  9 Dec 2026 09:15:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeshT/XO
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 560FF1F00936;
-	Wed,  9 Dec 2026 09:14:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ia8K7PHk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796807743;
+	b=WneD6VFdJVD6B+qAu9KhaDv3ruiRdodl2xittk8spy7ShDU8Yc3S9PO8a1BrFAmmZN8n
+	 fjcNijTGQumhePK8o2xvMbv8wQTkbh/L3r2E1oFS7V7cV58I7uxHpKT8mD+vcJ3qPyOY4
+	 uw8H1q0ttRsBg5x+6DXjgvF2Z1v/SAeL4zNs2cveKEz39k1viRnknklURIF04WFA+uCsk
+	 cRVRoWhXwWD0LWgmycvXMcaPFff32zi9iUVCaYutHr0k40pfwcALSbwTBHff3ebT1mjtZ
+	 e3hg7XDQLjfSQm7jumsIOun76jUos+nXfzQhrlgAah8yyBmEtL1c5yemaPamts4wgZw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796807743;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=WNNiDSnfZn9qBA/3tFEKLt7nP4NpTYmTiM1WHLXXulo=;
+	b=UIwWzN/mZ+eDd6GSJh4A6CIYHKIpqlB8KCw3yNWTXxdF4SnUN72+mJZakEQ+Xm7KgclE
+	 JoNz+q3bYazAdE2PB5oQyNyya9I0bH+iGrocSiBhbXSm+5o0CVyZ4496bdhfYCFcpqrel
+	 7D1UM0/Zg0WpiAP+UoDqos20GDgXQcPmJt/JHgGKygSyWady0O7epYpItiknAomU7WrZt
+	 6SKi85y2o5kiYBcMTTg/uv3xbg5kV4+KDo22ix756scN/HVQgywD3rYQFNP3CmtK3WgyX
+	 1I8TVHEo1f4UuwvfvR8Tn7Pa+fUpSEkaPS0ktAkF76gxqOTgSVit4lBLSBcCGeOpNvw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AAD3E1F0092B;
+	Wed,  9 Dec 2026 09:15:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796807652;
-	bh=z/pDJ6vTrRUkYwNHLyRgXCllhd3fzYMtHkR5bX5+1jo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZeshT/XOaej77xneMCXgkRCNhzou/WWCshovdeF+sUfk5TWZG003Ack1dFe42r6go
-	 VQoTGBGNUHlEbrgnOlYOX5zyQ8TQD01OdUZGzfbjMeCqXN1pSTMomfNqwpg19JbKM4
-	 WtlEbz2UUKajqooHpfVUtouF0K49E4G6SXKzTgk4XLPzWAeNaE5SyfVZkIVpoXNs6j
-	 nRe6zeljHd85vrlKklehVYzuEZ54fLX8RtgHFFGoIRwh/zM0sn54CI2eylmXdvbdZS
-	 TcnOJbtkW98WbNE8dBP7i+nG3RQMPGggjygPpeXV1NlvYlThyC63iQRKF9yQfEeMN4
-	 B4J9MthQoBoLA==
-Date: Wed, 9 Dec 2026 10:14:08 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Linus Walleij <linusw@kernel.org>, Benson Leung <bleung@chromium.org>, 
-	Guenter Roeck <groeck@chromium.org>, Stephen Boyd <swboyd@chromium.org>, 
-	patches@opensource.cirrus.com, linux-gpio@vger.kernel.org, chrome-platform@lists.linux.dev, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH 0/6] gpio: fix firmware node reference count underflows
-Message-ID: <euxmula4n6fkp4qrlouv7tbdnypkjtsldydbflwwqkvmb57d7f@pt3swmapg7lj>
-References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
- <axFcB-FEomsVgqOe@ashevche-desk.local>
- <76b37401fb46d112333b5490740b6dd1@gmail.com>
- <fr7g3fq5k32ihedzaalm64swytomkn2to25n3fvmnbqh2txou6@zv32bma5dr4f>
- <064ce56003fd08a2e4c8b5bb3326c001@gmail.com>
+	s=k20260515; t=1796807743;
+	bh=WNNiDSnfZn9qBA/3tFEKLt7nP4NpTYmTiM1WHLXXulo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ia8K7PHkROnnARm9aNf9KoKTUqIMfXx5mfC2uVVVsAfbrFZ5EDINme4y/UDTIJ711
+	 8ho48Mj9cgG8E3ay0owN/ux11mqIOeoZX4Ydq8ESLCON4zLxEb8Bsj8OqREXNM0UE5
+	 o1dgE16IxObGTjzotl1s5knAZ4t9z+qWJVu4+ju1jAPOa2sNOMevIt0vDB/DzwM2VG
+	 3j9QE05msnru9aT8Jn593yTb+veByu5WW5WB7WEsVYlZyug7cstIO0IypHwLSzVGYB
+	 yLBF1rFJZXHW8d57w+q5N0NGJ2QlWA/mL7apropujAakCDGLGWJ0iQsh+FB2RvKSOc
+	 oI52NfAKWn8sQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2DCCE517EA;
+	Wed,  9 Dec 2026 09:15:42 +0000 (UTC)
+From: Ian Dempsey via B4 Relay <devnull+i.ijd.io@kernel.org>
+Date: Wed, 09 Dec 2026 01:15:42 -0800
+Subject: [PATCH v2] drm: panel-orientation-quirks: Add Chuwi MiniBook X
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,28 +82,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <064ce56003fd08a2e4c8b5bb3326c001@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-minibook-x-v2-v2-1-6b7a1a93b69c@ijd.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwNL3dzMvMyk/Pxs3QrdMiNdY8tEI0OLJENjc0MLJaCegqLUtMwKsHn
+ RsRB+cWlSVmpyCcgQpdpaAJtMHRBxAAAA
+X-Change-ID: 20261209-minibook-x-v2-39a218b13718
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Hans de Goede <hansg@kernel.org>, 
+ Ibrahim Burak Yorulmaz <iburaky.dev@gmail.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Ian Dempsey <i@ijd.io>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796807741; l=2053;
+ i=i@ijd.io; s=20261209; h=from:subject:message-id;
+ bh=liYCIVT3J3j662+aLOmdBviBlTzBaMGA46jmIHPizf0=;
+ b=K2CYF/bRVHlTZNLst3TNWLOAfuUUjX261YtFDkblt/JlYHt3YA2NJfWeqLCCGrKfA6+ljikVN
+ 9O8Gc9j7+8YCcBQILpt1rsGGBelIj7toeLmrdMNFltqVqhA9UYuOwt2
+X-Developer-Key: i=i@ijd.io; a=ed25519;
+ pk=59PwwNIHL2gReUEzF0nszVmEC9EPlp+2S5qVnhY+RgE=
+X-Endpoint-Received: by B4 Relay for i@ijd.io/20261209 with auth_id=1810
+X-Original-From: Ian Dempsey <i@ijd.io>
+Reply-To: i@ijd.io
 
-On Tue, Dec 08, 2026 at 09:18:46AM -0800, Dmitry Torokhov wrote:
-> Hi Bartosz,
-> 
-> On Tue, Dec 08, 2026 at 03:43:27PM +0100, Bartosz Golaszewski wrote:
-> > On Thu, Dec 03, 2026 at 11:58:10AM -0800, Dmitry Torokhov wrote:
-> ...
-> > > I'll leave the decision on combining them to Bart.
-> > >
-> >
-> > We can keep them split. Do you want to address Andy's comments in
-> > another revision? I'm fine taking this series as is.
-> 
-> Please go ahead and take it as is. The only code comment was a line-wrap
-> nit in patch 6/6, which does not seem worth a respin.
->
+From: Ibrahim Burak Yorulmaz <iburaky.dev@gmail.com>
 
-It seems, there's a comment from sashiko too?
+The Chuwi MiniBook X (CWI558) uses a tablet screen which is oriented
+incorrectly by default. This adds a DMI quirk to rotate the panel into
+the correct orientation.
 
-  https://sashiko.dev/#/patchset/20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1%40gmail.com?part=6
+The match also covers the MiniBook X U300 (2026), which reports the
+same DMI product name and uses the same 1200x1920 portrait panel,
+mounted the same way.
 
-Bart
+Signed-off-by: Ibrahim Burak Yorulmaz <iburaky.dev@gmail.com>
+Cc: stable@vger.kernel.org
+Tested-by: Ian Dempsey <i@ijd.io> # MiniBook X U300
+Signed-off-by: Ian Dempsey <i@ijd.io>
+---
+v2:
+- Use the drm: panel-orientation-quirks: subject prefix (v1 used
+  platform/x86:).
+- Mention that the match also covers the MiniBook X U300, and add a
+  Tested-by from that model: on 7.3.7 with this patch and no video= or
+  fbcon= parameters, DSI-1 reports "panel orientation: Right Side Up"
+  and the console and desktop come up upright.
+- Add Cc: stable.
+- Resent on Ibrahim's behalf, with his authorship kept.
+
+v1: https://lore.kernel.org/all/20250708004739.9792-1-iburaky.dev@gmail.com/
+---
+ drivers/gpu/drm/drm_panel_orientation_quirks.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/gpu/drm/drm_panel_orientation_quirks.c b/drivers/gpu/drm/drm_panel_orientation_quirks.c
+index 813a204cd..1b30f6669 100644
+--- a/drivers/gpu/drm/drm_panel_orientation_quirks.c
++++ b/drivers/gpu/drm/drm_panel_orientation_quirks.c
+@@ -283,6 +283,12 @@ static const struct dmi_system_id orientation_data[] = {
+ 		  DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Hi10 pro tablet"),
+ 		},
+ 		.driver_data = (void *)&lcd1200x1920_rightside_up,
++	}, {	/* Chuwi MiniBook X (CWI558) */
++		.matches = {
++		  DMI_MATCH(DMI_SYS_VENDOR, "CHUWI"),
++		  DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "MiniBook X"),
++		},
++		.driver_data = (void *)&lcd1200x1920_rightside_up,
+ 	}, {	/* Dynabook K50 */
+ 		.matches = {
+ 		  DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Dynabook Inc."),
+
+---
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+change-id: 20261209-minibook-x-v2-39a218b13718
+
+Best regards,
+--  
+Ian Dempsey <i@ijd.io>
+
+
