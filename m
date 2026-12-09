@@ -1,55 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796822699;
-	b=zne+tC92QYLuxuPZwNzstzuTb2TDFcJwZ4OAZ8HCS6/kZKliQ141PGaexeUj1Xy3T9mC
-	 +ebgL1IdXlZFzmzlugBMJxoXZYMRhiRHmKVxxTKZ1EORTUk2tUfZgqZNofMUrQndYqdoX
-	 CElplOcnH4pHVbwPuf54XWNwD88TWiRlEO0vPF2VTBKJz3zJoXVWsn4A+Uf17wV7dhQiu
-	 cpVQEdV+shk4Jpkx6iIALPRoUqwK6dxD82NKh1N/D6jt75wk/l2gybP+XHbqlLH/0dKSL
-	 BT4LMC+R4BWdw4gjgmsgHxpCbT2+fefF1bTpsRUQP6J7hvq0CByrf7QiV1SWnuk2v0w==
+	t=1796822747;
+	b=uABOkmU3cNyVVlg9C44GT7NjG38B+e/cV8tbSTXDOX5GzYZ2neBzZlb7VmCfgNhZQF/Q
+	 wouMgvbpudp50xSD+YLh2PmZzvYYh9N7AT1asZQxNR+pnUmXhYbhYbNDyF/Jui2+kWhGX
+	 sTAS/jC/hsSnRhQrQgoV5JSh+bcZ8J7xLgI4J0yih0htNNo294jaVozBnMx8DKnflN/Mr
+	 QcGgW+AmXRuZXWLTdsNqNpN/lYZwD+fvB2ravyJzB/5eECvCyLq1N0IEcT0UAs+0wBYgk
+	 0Go2tzEGSHGhUnHN3isFYW3CA0jJIG7QkvTcw8EwWMoIMQL8XxZICllfns2BrssD7oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796822699;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=V8i+sigocVfbemB8QzAO5/bY0FqBMjuR7Thovt8fdEw=;
-	b=1orExlmFrPEQkzF12B9ZeYXzmO6q6hF0KQ05p6MuSX3nvj4vk5uDgq2vvhh2w11X5CmI
-	 KOCm48L5HHKzREQKADilCoiA3Yr/u0C1Ax62p3dUCDxOMhMttIpwEQaMSqc0B+VL7T59s
-	 3OFdDMi6kBFh+fWWMx+hdJJrS0Q8xotXANt2x1r1c9LRX77Q7Q+MOkaqfx5pYas+O/ETm
-	 owrcAeI4KnUpAp6Lr5vWgOJ2CtqiIF+1V51/RdwrdCf+xje0NJ6q/13E8YhCdx2EPFdXy
-	 +RbOIvCSLALDvMONgg06xiy7UlkupfkdXk5Pz3rXdn++NKYUB72maxx6MSphMle7BcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822747;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=caFirnzwvm0UkA6+Ai4psd4Ptok9oeMfTTMA7ZcFy8I=;
+	b=JTyhHKweWkbozbYjjeZzf/RLGxVMoQ12YSMSBiHkI5MZl4O99Y+/arEJqw3yiUoSTyYm
+	 4mYEM/kE5gIoIEoGOcnVDDMzOP0tgfLQrYmTwG1S+933AeySrvyDegOly+1etqYmhRlqx
+	 5G+TSK1aS7quySk4VPKo+fm1vRQGWuxUrJK0+YWp7AvGlKmjByUOjfe1JX1eHbbLcIXfT
+	 9Acbe8jA0Va6JdLleDIRKCnl5/Gz4o0OqNT9miAdJraRMUpRhD/NrSvo7b7SXWtTT361K
+	 18L8nRWLqTqm0qocYCUy0nX/1SdtL3E8PRzwcRJORALBIUGhw2dstiIv2tv5QRt/OHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jh+kRhDG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=h4Mp5HZH;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SCDrHt4J;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6ABE606A31D
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 13:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D824606A681
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 13:25:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D824606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jh+kRhDG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80F8A1F00A10
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 13:24:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796822699;
-	bh=V8i+sigocVfbemB8QzAO5/bY0FqBMjuR7Thovt8fdEw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Jh+kRhDGIyXhqGQZr2e+Y7+qozNLS4Spd1SSpLP6Dri5t0UwRVt8kkwJMoyrjRQ5y
-	 CZ1U40LdCjPqsqYOfSxZi/uA8Yt1/Zb6Bg3BVqpEN4pc0FwKQXYUhJI/eNA8oefqHW
-	 BDV3M7yct84w15sG4Atm87NbWZCGOtzSHXz6Mj5YJaZ8424U4ko2GRGK8UE3BtcBdw
-	 iuPqqxwGZlr4pp7t6oiHdMsxyvWYMYnE9Ske161CS6hL4ac5BiA7CwRHG3X5fPyAdS
-	 /iTJM1/r5SqGN1g7PU+sjPh6Z2G9nxKVlWDAmmqkfM2klxg9AMDJFqNE9mdugXxciV
-	 9QqvKlSPak/NQ==
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b040694fe2so6642671fa.0
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 05:24:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGgskUKckAsUB4RHSKkPd/QZMk0g/bvOEsyoqR2BVZOsg6z0S2QgBDp3lAoZFpeftdOUjxpvgg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEonFZ2F6OTA13gWeZCBNzKb+gWQXnzNMwEQuEfXy42ce+sHHAe
-	fpdEDqSb2lVFt7Z0Ae5kDIB89KnqS8hwoRE8Cqp+5NYyjGtwHBdeOIsrZQv6ZnI2yp47LcDTjdr
-	7uakjPCRsB4q2b/iOmCsza0fvDl0XBQU=
-X-Received: by 2002:a05:6512:308e:b0:5c3:a38e:cb03 with SMTP id
- 2adb3069b0e04-5c3b4bb2d5bmr701445e87.18.1796822697953; Wed, 09 Dec 2026
- 05:24:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=h4Mp5HZH;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SCDrHt4J
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9BEhtf1062889
+	for <stable@vger.kernel.org>; Wed, 9 Dec 2026 13:25:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=caFirnzwvm0
+	UkA6+Ai4psd4Ptok9oeMfTTMA7ZcFy8I=; b=h4Mp5HZH9YpTxez3bVz4AT6OUkX
+	N6O1ZhbxxH58oztRZSvw2MPTAq9GVkbXqZ0532R+y5R7t3H8sZk4WrxPci4DEyKq
+	svVwCEzk0ZX1WRqxYf7R15KgNR08Qi24z5gKEYodZBYFeo5HOfPqwN3yol0g80sF
+	29jSjm6t6vhWvlMj8P7G0980xZjUWAt1usC1kfdeuRaKqMihonpNJTRjBbNnm0jo
+	swYQOb/CAdQt0Uz5U4+epaao1XPlPbaDqfRfj6MDMOBjrwSZyn9oKOq2ktQbc1f7
+	XVjZtwNThASQufGAzU3b3ShYqg2ptCIlO/NLomwCfcS99VLzjsJd/+z4HmQ==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf5xqrev9-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Wed, 09 Dec 2026 13:25:45 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5364f562140so18904611cf.0
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 05:25:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796822745; x=1797427545; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=caFirnzwvm0UkA6+Ai4psd4Ptok9oeMfTTMA7ZcFy8I=;
+        b=SCDrHt4Jn8C5+bH80hfFndZNvFMJwIuBs1wYRZBQL99m//4M8+x/FhivNbkcej7vGc
+         skV3lu/yU+gSbPP8JtUBRVVzaFAkpmHlwVf7T0WiTjXwM9Fkkxci+jKMgtgQD5LO01PA
+         mefxqKesz9mps3uCzPalA2KNIRBeduO43doxF2Ahfg8kmuMLZEUQTTSL+xQjbwrp/1Uv
+         VZyGxWinXeTf9NT6HJ+fKX+6VnXI4/2owj+ZwARLSguOa+8gKn9RiDtZrdml8nATo8uX
+         i3hLzKUm0R+X1QzDliIChxU8Rp25/QssWX+52bzLDW0rA930sYnRcHDLmjM7uFlzHClC
+         LlEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796822745; x=1797427545;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=caFirnzwvm0UkA6+Ai4psd4Ptok9oeMfTTMA7ZcFy8I=;
+        b=vAmYde1wM0fSqmQj7O6s0EZGnNWVIhlO0Fpq//fch2fMkpE3hAtcik3amiJyMPV+OI
+         dShQ16PAh/PpmwqEUjHMw8ilfv6mwPJTrXZ49l9Ro2TuUNPZEp4VceFR2FJ/DTaiR2mK
+         mg2aAd7PmuJdXFC21rcK70f+NovDJ/64+P7cxXvWM+7LhjpN71sL3kYQHUYs8op2DQrQ
+         mjvedWkZKOm+hpvw6SelKfAnyFJRVDFTNBOuoBkXxBIP3t6xy7+XFeySDBbxM0lWOzlM
+         ewmJCOuLh6WaMCgX6s2LIEWdjSQkJFiPJc/EQGdsrrCMVs+oiToAJ4JLuyEAzB7RSJAu
+         Nr4g==
+X-Forwarded-Encrypted: i=1; AL+hErE2Fdco3Yj/zPjhnsvVA8r9FkAZMU8mOLWa3bsjEKQm45RkLFl5X2EEzhsixc2DIBLMy1J/HNw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+KAyU+8TGwwFmGpR6aDvEQiUbTk4foq7TN/AOZXGtQQwBa9oHS
+	8GicEiecWPQjELMwVbjsvUI9ol9xECBLYTWApCbzf3tLeHZ6lK1IWi4T7HYo/LBNHcA1Ti50Stc
+	tRZaccYBAg6z6yKbh6oERUMs7KHjcELsf5a9T4Z0snEuk27RclK0LB8BH/vg=
+X-Gm-Gg: AZFdTZeE4X9NQT5g4hXqhgCK88DYw9I5YwfYpVodhyjE5yof6t0nfw/Hbyb1YusheP+
+	lMmB8LYoLy7Um6hmHlWRwZUbyzRKHYTiT6SiD8QuZ8Ub8ZLqg1m9S3v3eQj5OhG6j97T6DR9322
+	90YC1W2C1RFlpKrY8PO4JEpP5mWBlqSSG28a1G3yt4SqN/4ECIOLnOhqTcxe5rr4CBMnAU/zr2d
+	zAULOoDajxt4bdbCCYEDmt6mWWyFk5KMUJYeMa9XPd7gbSciFHcaiOCS6z0wWVXax3P1Lz07oXD
+	GAoXCdh/eCjOtFZHaIAy54OWsNRYZ1+elr3ij7MgH7S/KrUM0bCWZAKoqNEeOgDruJzooNV20eC
+	MQOKmzn/YeWa/WCJLBQuNcB5eVR89I1pzgYfN+V648JJ+ZxZVXdT8XgTPMEH0FYuQQUrYPb7DOl
+	Wz3lMWGfgQsrdtwceGeHr6TyC2SAUunN0=
+X-Received: by 2002:ac8:5e12:0:b0:536:54b3:157 with SMTP id d75a77b69052e-55e67b61967mr89799831cf.26.1796822744435;
+        Wed, 09 Dec 2026 05:25:44 -0800 (PST)
+X-Received: by 2002:ac8:5e12:0:b0:536:54b3:157 with SMTP id d75a77b69052e-55e67b61967mr89799481cf.26.1796822743851;
+        Wed, 09 Dec 2026 05:25:43 -0800 (PST)
+Received: from uffe-tuxpro14.. (h-178-174-189-39.A498.priv.bahnhof.se. [178.174.189.39])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66630454sm678873a12.7.2026.12.09.05.25.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 05:25:42 -0800 (PST)
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+To: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+        Saravana Kannan <saravanak@kernel.org>,
+        "Rafael J . Wysocki" <rafael@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        driver-core@lists.linux.dev
+Cc: Geert Uytterhoeven <geert@kernel.org>, Brian Masney <bmasney@redhat.com>,
+        Ulf Hansson <ulf.hansson@oss.qualcomm.com>, linux-pm@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org
+Subject: [PATCH 1/2] driver core: Fix race between sync_list flush and driver cleanup
+Date: Wed,  9 Dec 2026 14:25:24 +0100
+Message-ID: <20261209132530.168320-2-ulf.hansson@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
+References: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,114 +126,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn> <20261208195746503ELuv9mAP0O4BIZSHwMmVi@zte.com.cn>
-In-Reply-To: <20261208195746503ELuv9mAP0O4BIZSHwMmVi@zte.com.cn>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Wed, 9 Dec 2026 13:24:21 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H4c-+=rSWdZCw9pyCA2QZojYLykvSijX1_e9-Dhf6xmbQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qrWLW7j3Q-8abInQ1SbbZhCow5FO635_TTV0LYrSlhNZG3hnlKvmhoBeo
-Message-ID: <CAL3q7H4c-+=rSWdZCw9pyCA2QZojYLykvSijX1_e9-Dhf6xmbQ@mail.gmail.com>
-Subject: Re: [PATCH 4/4] btrfs: return success when the waited subvolume is gone
-To: shao.mingyin@zte.com.cn
-Cc: dsterba@suse.com, linux-btrfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, neelx@suse.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=OJWyTiaB c=1 sm=1 tr=0 ts=6b1956d9 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=h7aNHqOhPKB91FvYUefsSA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=a0YK67629HgDkHqZEj8A:9 a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfXw7yheGWgbYPQ
+ ZF+yMcL6s5C/Zcxqc9Zz04Un9afktKY+f0JINuqpUHmd7/nGE0i6P0kQA1jXmaXL3d3Tqats2bd
+ d4T3XbEPf/pV9ZsA/oMUvRnlm1FqSM0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX6tUjFEnROmjs
+ 8HyTMa0+wYOxR+cbi/yS2UphjtmGMFK7dOKSkD1pEPqK0NGdCIa3y/EgIss+/TOmtck3p2mQWAF
+ Wgecu3eKOc97bX0/t6RrNlwFln+gEBAKohDL58mJskNYkxumNVTJ0irmMWntY/AeVRxMByHhGLd
+ cRm6C56jNSWH++srSib0ka4c6WBkvUeGTsT4xZU37BtdPtHmYTBM8BJhMLp/6eZs9clXVVbU0EO
+ HC3TCNI7cSyRSal4xlw5l9hYwcTyJ93gzZ3UTegTdvOZsQsDASRwykqeIjCbDz+mZfhwCknwgKd
+ mnqgoH/lfci0o22SvGnqmCcAzM+8OY+O6Fp0UIBpBkkmXScBJqv48QjFAVCzU+tNUyLA7NrBb/N
+ duYO2aUJclgQjXYvbzX1hCTUSga/+nyeuiRqMOV8CcSDMW5CZ4sjsZCyiUii1uUAMMxTCneGJO3
+ 0ibiGF6eP/dzFqtQUvw==
+X-Proofpoint-ORIG-GUID: g4Z0PMhMgHIGcnUDpIFSR_bp3oEJqUi_
+X-Proofpoint-GUID: g4Z0PMhMgHIGcnUDpIFSR_bp3oEJqUi_
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 suspectscore=0 bulkscore=0 adultscore=0 spamscore=0
+ priorityscore=1501 malwarescore=0 impostorscore=0 lowpriorityscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090050
 
-On Tue, Dec 8, 2026 at 11:57=E2=80=AFAM <shao.mingyin@zte.com.cn> wrote:
->
-> From: Shao Mingyin <shao.mingyin@zte.com.cn>
->
-> BTRFS_IOC_SUBVOL_SYNC_WAIT with BTRFS_SUBVOL_SYNC_WAIT_FOR_ONE is meant
-> to block until the cleaner drops the deleted subvolume and then report
-> success, with the waited subvolume id copied back to user space.  The
-> branch that does that checks `wait_for_deletion && refs =3D=3D -1`, which
-> can never be true: `refs` is initialized to -1 and only set when the
-> root is found in fs_roots_radix, and the `!root` case returns -ENOENT
-> before the check is reached.  When the root is found, `refs` holds the
-> value from btrfs_root_refs() and a subvolume queued for cleaning has
-> refs =3D=3D 0, never -1.
->
-> As a result the ioctl returns -ENOENT after the cleaner is done, which
-> is indistinguishable from a subvolume id that never existed.  This
-> breaks the main use case of the ioctl: backup applications delete a
-> subvolume, wait for the cleaning to finish and check the freed space;
-> they get an error instead of success and cannot tell a completed wait
-> from an invalid id.
->
-> Return success when the waited subvolume is gone, and keep returning
-> -ENOENT for an id that does not exist when no wait was started.
->
-> Fixes: 6c83d153ed86 ("btrfs: add new ioctl to wait for cleaned subvolumes=
-")
-> Cc: stable@vger.kernel.org # 6.13+
-> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+The device_links_flush_sync_list() operates on the transient sync_list and
+without holding the device_links_lock. In parallel, it's perfectly possible
+that device_links_driver_cleanup() unlinks a device from the transient
+sync_list, while the flusher may be iterating over it, because the
+dev->links.defer_sync node is being used for both the deferred_sync list
+and the transient sync_list.
 
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
+In this scenario, the flusher would typically fail to drop the reference to
+the device that was bumped earlier by __device_links_queue_sync_state().
+More importantly, if the unlinked device happens to be the entry that the
+flusher has already cached as the next one, the transient list would become
+corrupted, leading to even worse problems.
 
-I will push this to the for-next branch soon, thanks.
+Let's fix this by removing a device only if it's on the deferred_sync list
+in device_links_driver_cleanup().
 
-> ---
-> Tested on QEMU x86_64 (TCG, 1 GiB, 2 vCPU, panic=3D-1) with a 2 GiB btrfs
-> image created by mkfs.btrfs 5.4.1, using a static init as PID 1 that
-> creates a subvolume, fills it with 8000 small files so that the cleaner
-> has work to do, deletes the subvolume and immediately calls
-> BTRFS_IOC_SUBVOL_SYNC_WAIT with BTRFS_SUBVOL_SYNC_WAIT_FOR_ONE:
->
->   base:  waited 32.7 s for the cleaner, then ret=3D-1 errno=3DENOENT
->   fixed: waited 31.7 s for the cleaner, then ret=3D0
->
-> The elapsed time is spent inside the ioctl (1 s poll interval), so both
-> runs did reach the waited-then-gone path; the subvolume id and the payloa=
-d
-> were identical in both runs, each run used a fresh image created the same
-> way.
->
->  fs/btrfs/ioctl.c | 21 ++++++++++++---------
->  1 file changed, 12 insertions(+), 9 deletions(-)
->
-> diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
-> index 570f794..8f2a32d 100644
-> --- a/fs/btrfs/ioctl.c
-> +++ b/fs/btrfs/ioctl.c
-> @@ -5177,20 +5177,23 @@ static int btrfs_ioctl_subvol_sync(struct btrfs_f=
-s_info *fs_info, void __user *a
->                 up_read(&fs_info->subvol_sem);
->
->                 /* Subvolume does not exist. */
-> -               if (!root)
-> -                       return -ENOENT;
-> -
-> -               /* Subvolume not deleted at all. */
-> -               if (refs > 0)
-> -                       return -EEXIST;
-> -               /* We've waited and now the subvolume is gone. */
-> -               if (wait_for_deletion && refs =3D=3D -1) {
-> -                       /* Return the one we waited for as the last one. =
-*/
-> +               if (!root) {
-> +                       if (!wait_for_deletion)
-> +                               return -ENOENT;
-> +                       /*
-> +                        * We've waited for the cleaner and the subvolume=
- is
-> +                        * gone now.  Return the one we waited for as the=
- last
-> +                        * one.
-> +                        */
->                         if (copy_to_user(argp, &args, sizeof(args)))
->                                 return -EFAULT;
->                         return 0;
->                 }
->
-> +               /* Subvolume not deleted at all. */
-> +               if (refs > 0)
-> +                       return -EEXIST;
-> +
->                 /* Subvolume not found on the first try (deleted or never=
- existed). */
->                 if (refs =3D=3D -1)
->                         return -ENOENT;
-> --
-> 2.27.0
->
+Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+---
+ drivers/base/core.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/base/core.c b/drivers/base/core.c
+index 44f79f427b6b..ff64fa20b693 100644
+--- a/drivers/base/core.c
++++ b/drivers/base/core.c
+@@ -1565,6 +1565,7 @@ void device_links_no_driver(struct device *dev)
+ void device_links_driver_cleanup(struct device *dev)
+ {
+ 	struct device_link *link, *ln;
++	struct device *pos;
+ 
+ 	device_links_write_lock();
+ 
+@@ -1587,7 +1588,17 @@ void device_links_driver_cleanup(struct device *dev)
+ 		WRITE_ONCE(link->status, DL_STATE_DORMANT);
+ 	}
+ 
+-	list_del_init(&dev->links.defer_sync);
++	/*
++	 * If the device is on a transient sync_list leave it there to be
++	 * processed later on, but delete it from the deferred_sync list.
++	 */
++	list_for_each_entry(pos, &deferred_sync, links.defer_sync) {
++		if (pos == dev) {
++			list_del_init(&dev->links.defer_sync);
++			break;
++		}
++	}
++
+ 	__device_links_no_driver(dev);
+ 
+ 	device_links_write_unlock();
+-- 
+2.43.0
+
