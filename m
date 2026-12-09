@@ -1,69 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.236.127.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800245;
-	b=sf5Madu654LEBNlIckdIx/TbBL9iErv1sdBENiX3oSx7B66Mtgb89zXk6AhbX7iDn/Vk
-	 PaUnfsCL2rSnNaT4PcDZu3Wa5FMQkmSfuJJmzvIadMwQN2q0l5j9QnCz4b+VioozfYaZ/
-	 H8NjMXJ2e9Z9fU6QaM07eLLOH3cK+Hipq17P9mAqQLjrtjKaBjT48fLJkwsci/3L1j/w4
-	 ZEE0FHASCAfM9j6BgZMamfVLTw9RfBZx5XoCstAMACQpjJHW3QaUdIabVIBhk06CGJZwv
-	 /ZRy2GH/EP979IRVtW8lZhfYpnqRzkHs0bEhDpf7mtFKS8Zkwnsp3QQBOefF0toxixQ==
+	t=1796800277;
+	b=UeK6ebTVHVZtpJwwkYc+QRl8Rz+m0lzWTkfB6traPoldPGq0HMEfdMkIANq3MsoH1XYu
+	 ZHgMy3E5Nv5cNeCcrdENRABN24wpI94DXfw0hqGPkZryCHSnLHHiEnGb1BCqK3MeA+Svh
+	 CxBeEN/OkBLJS19WnjKoSoAQ0wdDsEuUhlEsRtZyPqy5vbmWPYwLfRtXdPt+WJf5A7szm
+	 29EvUw999r8aZot1MWiguCqoUhaYh5LqYQx9/K1I0tCfAi44oITI5eVrmXbT7TPJ0DAK1
+	 V/NBfPHv+wQaOTB7LBtUkRO/XvVTZSjy38LXT50Be1iNDiwnjmv89gKz6mEGlCRx35A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800245;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=362LXoAmzX3ofgBLZsKNzLmOYhO5Nq0yvLVieXsD1/g=;
-	b=drq4JBUJTeWv6EfLayYHl8BJZC3qatHfqqz4PQbdehidSdgA4MrdO+1UrVCmq3zbjug9
-	 gL1WHSoVQ/J9AIFARskquoW3B7MiWpA49cV0bAP7Ylk3BKvs/fw7/hfEZT7/OopHKoxyD
-	 IUwn8vjEq9tMvb7rCfX9exn4vE8ji8YQP4kC6RhO5seXm7TWRSSyOsMmdgITwfOfL57eV
-	 Bj8j9JdzpH9R9fPkJcnRogDnT+OlmxlUcFhTb0fDzEv0yUMlK+3ApiJ1L42769GFyNZzZ
-	 5qMhJhaylit2/bKwmnikv5kTzzKwK4SntypNdUAViR6F42YlfTNnDC43VEBbCW1O6TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800277;
+	h=DMARC-Filter:Content-Type:Content-Transfer-Encoding:Message-ID:To:Cc:
+	 Subject:X-Priority:X-Mailer:X-Originating-IP:In-Reply-To:References:
+	 MIME-Version:Received:From:Date:X-HM-Tid:X-HM-MType:X-HM-NTES-SC:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=zBPvwpPD7O9SdVTHY16UYmlayPeoNPmGNSKj/gjvmWw=;
+	b=UjVgBbmBITbUgkWgidnS+J65wuPpLRVWyIB/Pt7StwkltIINhUZ3BXkvm/ZDWwh3OcV9
+	 FRq62KkTdP5vDMFbiZX1U2ni5/+mY7dDXp1X6Ji8lrHhGPBfcX9miBonWKjrS9q3zSmXo
+	 hzu7G9ao89y2ZTdk/TqEg3p7EOf1rkT2wyaAhXJb4jFjD0jVUmeWNjUC1VerS606tOFSv
+	 xq0YTW3xUAPTcwZW/+mjLUhAukoqj3Bt/1y3H9MN4EH9j7huefrSFJf/P/PjJW7loC1YE
+	 zXo/kYWo/04lru5QKM74R8aV/EdkE8qH2kk5MOFPIWXU5DOjF4Zd6SkjEKF/SsUD3lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=A+T1yuUv;
-	arc=none smtp.remote-ip=111.22.67.135
-Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B165606A31D;
-	Wed,  9 Dec 2026 07:10:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B165606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=D6LZty5n;
+	arc=none smtp.remote-ip=115.236.127.41
+Received: from mail-m12741.qiye.163.com (mail-m12741.qiye.163.com [115.236.127.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBEE4606A32D;
+	Wed,  9 Dec 2026 07:11:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBEE4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=A+T1yuUv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=A+T1yuUv4Ed51uE5Bx8YLVylfmSkC7j/LQsFJZ/3DF/ET3iQUCuhxQPRUrrtPkM/cihpwN5ZOBrLr
-	 bKuYKzxp0E9iFYJ2pH5iAcEad9ihZKl7gWny6PeKjVZiBHIlKkjCCzcDWdDLUd42IrIs2vGbS1j2Xk
-	 bcMLQQtO36G1tqU4=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b18feeace7-cf9b9;
-	Wed, 09 Dec 2026 15:10:34 +0800 (CST)
-X-RM-TRANSID:2ee76b18feeace7-cf9b9
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from desktop-c950f82eaac8410e-20260515094303939 (unknown[10.55.1.71])
-	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b18fee83ad-4c51f;
-	Wed, 09 Dec 2026 15:10:34 +0800 (CST)
-X-RM-TRANSID:2ee16b18fee83ad-4c51f
-From: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-To: amit@kernel.org
-Cc: mst@redhat.com,
-	arnd@arndb.de,
-	gregkh@linuxfoundation.org,
-	rusty@rustcorp.com.au,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-Subject: [PATCH] virtio_console: don't leave dangling virtqueues after a failed restore
-Date: Wed,  9 Dec 2026 15:10:29 +0800
-Message-ID: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.53.0.windows.1
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=D6LZty5n
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: base64
+Message-ID: <AM*A6QCZLYkXJlSf8qK6xaq8.3.1796800265993.Hmail.202321181@mail.sdu.edu.cn>
+To: Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org, Sasha Levin <sashal@kernel.org>, abelvesa@kernel.org, 
+	peng.fan@nxp.com, shengjiu.wang@nxp.com, mturquette@baylibre.com, 
+	sboyd@kernel.org, linux-clk@vger.kernel.org, imx@lists.linux.dev
+Subject: =?UTF-8?B?UmU6UmU6IFtQQVRDSCA2LjEyLnkgNi4xOC55XSBjbGs6IGlteDogYXVkaW9taXg6IFByZXZlbnQgYSBkb3VibGUgZnJlZSBvbiByZXNldCBkZXZpY2UgYWRkIGZhaWx1cmU=?=
+X-Priority: 3
+X-Mailer: HMail Webmail Server V2.0 Copyright (c) 2016-163.com web
+In-Reply-To: <2026-12-08-1-daily-reply-0015@kernel.org>
+References: <20261208084118.2613916-1-liguangshuo@mail.sdu.edu.cn> <2026-12-08-1-daily-reply-0015@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,132 +55,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Received: from 202321181@mail.sdu.edu.cn( [101.76.249.61] ) by ajax-webmail ( [127.0.0.1] ) ; Wed, 9 Dec 2026 15:11:05 +0800 (GMT+08:00)
+From: =?UTF-8?B?5p2O5bm/56GV?= <liguangshuo@mail.sdu.edu.cn>
+Date: Wed, 9 Dec 2026 15:11:05 +0800 (GMT+08:00)
+X-HM-Tid: 0aa259a38de6d0cdkusya332d0ba2ac1
+X-HM-MType: 1
+X-HM-NTES-SC: AL0_4z5B86Wr4Tz9jdMF+bhXMVHpP02bZAKsMEiErRSAekjx+ys+KNZNl0PLwl
+	f2MeqR5lbiqKsoq8sm3hZVy9q3VZbEOMDFEZa4X+UkMOBlAr+n1bFFLM0Kg8ILeWXrRW/rGOUvqZ
+	Eh7uCCMTC928ucgy+if+96ezVFUMzxZ2fMYm4=
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUJJVkofTkMfTRofQ0tDGlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0
+	lITkNDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=D6LZty5n658ihslMgvIRTl/f5caqgvQ6Xvy2eMCc6/jSamY3Rg7wmG9BHfqp9UhbGfKst5a11K57Ud48705yBKJu9xWvVZt8LFqxP5eBoDeSKRQ9mKA/Wxdika7LaGSl6H61gDIJTV0Pj/qzlDcOv0EBp+rcQp1l7Auxc8dhDBo=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=zBPvwpPD7O9SdVTHY16UYmlayPeoNPmGNSKj/gjvmWw=;
+	h=date:mime-version:subject:message-id:from;
 
-virtcons_freeze() tears down the virtqueues with remove_vqs(), but the
-ports and the portdev keep their queue pointers.  When
-virtcons_restore() then fails in init_vqs(), the driver stays bound and
-the pointers keep referencing the freed queues: closing a port sends a
-control message through portdev->c_ovq, unbinding the device drains the
-queues again through get_inbuf() and reclaim_consumed_buffers(), and
-remove_vqs() itself is called a second time, freeing portdev->in_vqs and
-portdev->out_vqs again.
-
-Clear the queue pointers along with the teardown, make remove_vqs() a
-no-op once the queues are gone, and let the buffer paths return empty
-instead of touching a freed queue.
-
-Fixes: 2b8f41d84699 ("virtio: console: Add freeze and restore handlers to support S4")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
----
- drivers/char/virtio_console.c | 32 +++++++++++++++++++++++++++-----
- 1 file changed, 27 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-index b1b1aaf43e07e..4c3aba0b82b3b 100644
---- a/drivers/char/virtio_console.c
-+++ b/drivers/char/virtio_console.c
-@@ -478,6 +478,8 @@ static struct port_buffer *get_inbuf(struct port *port)
- 	if (port->inbuf)
- 		return port->inbuf;
- 
-+	if (!port->in_vq)
-+		return NULL;
- 	buf = virtqueue_get_buf(port->in_vq, &len);
- 	if (buf) {
- 		buf->len = min_t(size_t, len, buf->size);
-@@ -559,6 +561,9 @@ static ssize_t __send_control_msg(struct ports_device *portdev, u32 port_id,
- 	if (!use_multiport(portdev))
- 		return 0;
- 
-+	if (!portdev->c_ovq)
-+		return 0;
-+
- 	vq = portdev->c_ovq;
- 
- 	spin_lock(&portdev->c_ovq_lock);
-@@ -600,6 +605,8 @@ static void reclaim_consumed_buffers(struct port *port)
- 		/* Device has been unplugged.  vqs are already gone. */
- 		return;
- 	}
-+	if (!port->out_vq)
-+		return;
- 	while ((buf = virtqueue_get_buf(port->out_vq, &len))) {
- 		free_buf(buf, false);
- 		port->outvq_full = false;
-@@ -1193,7 +1200,8 @@ static ssize_t get_chars(u32 vtermno, u8 *buf, size_t count)
- 		return -EPIPE;
- 
- 	/* If we don't have an input queue yet, we can't get input. */
--	BUG_ON(!port->in_vq);
-+	if (!port->in_vq)
-+		return -EPIPE;
- 
- 	return fill_readbuf(port, (__force u8 __user *)buf, count, false);
- }
-@@ -1955,6 +1963,9 @@ static void remove_vqs(struct ports_device *portdev)
- 	struct virtqueue *vq;
- 	bool multiport = use_multiport(portdev);
- 
-+	if (!portdev->in_vqs)
-+		return;
-+
- 	virtio_device_for_each_vq(portdev->vdev, vq) {
- 		struct port_buffer *buf;
- 		unsigned int len;
-@@ -1980,6 +1991,8 @@ static void remove_vqs(struct ports_device *portdev)
- 	portdev->vdev->config->del_vqs(portdev->vdev);
- 	kfree(portdev->in_vqs);
- 	kfree(portdev->out_vqs);
-+	portdev->in_vqs = NULL;
-+	portdev->out_vqs = NULL;
- }
- 
- static void virtcons_remove(struct virtio_device *vdev)
-@@ -2203,7 +2216,7 @@ static int virtcons_freeze(struct virtio_device *vdev)
- 
- 	virtio_reset_device(vdev);
- 
--	if (use_multiport(portdev))
-+	if (portdev->c_ivq && use_multiport(portdev))
- 		virtqueue_disable_cb(portdev->c_ivq);
- 	cancel_work_sync(&portdev->control_work);
- 	cancel_work_sync(&portdev->config_work);
-@@ -2211,12 +2224,14 @@ static int virtcons_freeze(struct virtio_device *vdev)
- 	 * Once more: if control_work_handler() was running, it would
- 	 * enable the cb as the last step.
- 	 */
--	if (use_multiport(portdev))
-+	if (portdev->c_ivq && use_multiport(portdev))
- 		virtqueue_disable_cb(portdev->c_ivq);
- 
- 	list_for_each_entry(port, &portdev->ports, list) {
--		virtqueue_disable_cb(port->in_vq);
--		virtqueue_disable_cb(port->out_vq);
-+		if (port->in_vq) {
-+			virtqueue_disable_cb(port->in_vq);
-+			virtqueue_disable_cb(port->out_vq);
-+		}
- 		/*
- 		 * We'll ask the host later if the new invocation has
- 		 * the port opened or closed.
-@@ -2226,6 +2241,13 @@ static int virtcons_freeze(struct virtio_device *vdev)
- 	}
- 	remove_vqs(portdev);
- 
-+	list_for_each_entry(port, &portdev->ports, list) {
-+		port->in_vq = NULL;
-+		port->out_vq = NULL;
-+	}
-+	portdev->c_ivq = NULL;
-+	portdev->c_ovq = NULL;
-+
- 	return 0;
- }
- 
--- 
-2.43.0
-
-
-
+SGkgU2FzaGEsCgpUaGFua3MgZm9yIHRoZSByZXZpZXcuCgpGcm9tOiBTYXNoYSBMZXZpbiA8c2Fz
+aGFsQGtlcm5lbC5vcmc+CkRhdGU6IDIwMjYtMTItMDkgMDE6MDE6MTgKVG86ICBzdGFibGVAdmdl
+ci5rZXJuZWwub3JnCkNjOiAgU2FzaGEgTGV2aW4gPHNhc2hhbEBrZXJuZWwub3JnPixhYmVsdmVz
+YUBrZXJuZWwub3JnLHBlbmcuZmFuQG54cC5jb20sc2hlbmdqaXUud2FuZ0BueHAuY29tLG10dXJx
+dWV0dGVAYmF5bGlicmUuY29tLHNib3lkQGtlcm5lbC5vcmcsbGludXgtY2xrQHZnZXIua2VybmVs
+Lm9yZyxpbXhAbGlzdHMubGludXguZGV2LEd1YW5nc2h1byBMaSA8bGlndWFuZ3NodW9AbWFpbC5z
+ZHUuZWR1LmNuPgpTdWJqZWN0OiBSZTogW1BBVENIIDYuMTIueSA2LjE4LnldIGNsazogaW14OiBh
+dWRpb21peDogUHJldmVudCBhIGRvdWJsZSBmcmVlIG9uIHJlc2V0IGRldmljZSBhZGQgZmFpbHVy
+ZT4+IFsgVXBzdHJlYW0gY29tbWl0IDlkOTdhMmZlNDhhZTc3OTc2YmFmZjQ0MWVkZDViMzBlYTRl
+MTc5YzAgXQo+Cj5UaGlzIGlzIGEgb25lLWxpbmUgc3RhYmxlLW9ubHkgZml4LCBidXQgOWQ5N2Ey
+ZmU0OGFlICgiY2xrOiBpbXg6Cj5pbXg4bXAtYXVkaW9taXg6IHVzZSBkZXZtX2F1eGlsaWFyeV9k
+ZXZpY2VfY3JlYXRlKCkgdG8gc2ltcGxlIGNvZGUiKSBpcyBhCj5kaWZmZXJlbnQgYW5kIGxhcmdl
+ciBjaGFuZ2UgdGhhdCBvbmx5IHJlbW92ZXMgdGhlIGJ1ZyBpbiBwYXNzaW5nLCBzbyB3aXRoIHRo
+aXMKPnRhZyA2LjE4IGFuZCA2LjEyIHdvdWxkIHJlYWQgYXMgaGF2aW5nIGEgY29tbWl0IHRoZXkg
+ZG9uJ3QgaGF2ZS4KPgo+Q291bGQgeW91IHJlc2VuZCBpdCBhcyBhIHN0YWJsZS1vbmx5IGZpeCB3
+aXRob3V0IHRoYXQgdGFnLCBzYXlpbmcgd2h5Cj50aGUgdXBzdHJlYW0gY29tbWl0IGlzbid0IGJh
+Y2twb3J0ZWQsIGFuZCBnZXQgYSBtYWludGFpbmVyIGFjaz8KPgo+LS0gCj5UaGFua3MsCj5TYXNo
+YQo+CgpVcHN0cmVhbSBjb21taXQgOWQ5N2EyZmU0OGFlIGNvbnZlcnRzIHRoZSByZWdpc3RyYXRp
+b24gY29kZSB0bwpkZXZtX2F1eGlsaWFyeV9kZXZpY2VfY3JlYXRlKCksIHdoaWNoIGlzIHVuYXZh
+aWxhYmxlIGluIDYuMTIueS4KRm9yIGJvdGggc3RhYmxlIGJyYW5jaGVzLCB0aGUgZG91YmxlIGZy
+ZWUgY2FuIGJlIGZpeGVkIHdpdGggYQpvbmUtbGluZSBjaGFuZ2Ugd2l0aG91dCBiYWNrcG9ydGlu
+ZyB0aGUgbGFyZ2VyIGNvbnZlcnNpb24uCgpJJ2xsIHJlc2VuZCB0aGlzIGFzIGEgc3RhYmxlLW9u
+bHkgZml4IHdpdGhvdXQgdGhlIHVwc3RyZWFtIGNvbW1pdAp0YWcgYW5kIGV4cGxhaW4gdGhpcyBp
+biB0aGUgY29tbWl0IG1lc3NhZ2UuCgpUaGFua3MsCkd1YW5nc2h1bw==
