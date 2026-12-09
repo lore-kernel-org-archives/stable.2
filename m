@@ -1,45 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.1.76.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836655;
-	b=OJ1aiz0KYrdhSrI6Fvg1HOJFjrs0PHBQcsIvnEZMV15aoxJOutBgUth/9p3zuDgr5i6r
-	 weGrNi4ptd2ddP1sTOotMjCi5rXLoo0Qi/oEdpKqHtDOHT3ztvOD18Yt8ucp4W64vHKNA
-	 8VnBHAimVVEqjjUDuLD16CB05NyGsThFbIeW+tW+pw+2QbLNzpeAuOLCUgs7okzOLmCw4
-	 SJI9W8WivH62dJV7o69riuEnjxstu1aoyVhVBH6QN6YTrdq9E3yQLhOrTv+ZgqUltzuVP
-	 RAhiurOvLzWy3JniTIj58REvRpq2EujHXgnLHVgTCubpTao+s1gK/EPSbxUd7lqvSFQ==
+	t=1796836912;
+	b=ZUMpja99AXFrMgtvTAfuOdY1eZgv83NsuMW1xR9cPa8YeChT84Gcn8nEHUNVzuS39XOy
+	 1Pdf5UsPLUwcc9+1YTTakwoph29sV688UzdYNf5CYfg62AiwHU288+jOlvEaCcbvx6F+q
+	 9yfRj07zmad7FAY0ip0O6wlG128BTVjPmEntAjZWIwuOnYxPqJocB75WzsLEVONmcwKFf
+	 IlRdaVM33f2Wn/euo9N5h0r8hobR6lo7uz/fAnljMOQg9VIDMJJ72PF19LSFVcLQv3a+c
+	 JQ3XRJQHvRhnh+xLFZk+bLuxNH8CR2oTxroLDHshjxhWvN4T2H19UEeOizEfNcinCqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836655;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=6IHCdjTs7Rx8nFuqDnxt9BvDlmyETU0RW+MMLaAuaFQ=;
-	b=d3z9FytpdMeNoHEAZ4FT4T1FIA5h6XBSKz5LIc1+zxMjJXCcuSeXB3ndXFVuJhxBcAHz
-	 YG5EtI2rpAiZ6CvHZV+WQd5tEHQDlPMAxti4ygLKEBz2XDlO3uHooQXuDhQ0fEtpQg6Vs
-	 F3Mxrm9W6kbypnX6mnMOepuKQ3q/xslGJiX9AHaIrPGpJkRyEsCboMcYVB7cM5JbNDd+p
-	 wJ53/BMD6VHX1yCNF1RpKzAcTgZExDSutRKOjifY+JCD6GUwLVrmFfw1jdGXR/ute0Xwx
-	 HaUJaKdVvfToADvhnsf7S0iorXOjoFLHSGQfbvGR0AXmnoU4AvYvGVR4ksVtusSJZVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836912;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Content-Type:
+	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To;
+	bh=B2mYoBxsr0eovz2syyYHzNXPCzBG1SyB/zF26xJFrTA=;
+	b=Czeqz+pBlB73pqIvlJuqL5vaGc38AmyQAT1fvAQj7LkHXIbfDMhDckuTflCR5+3A+tN4
+	 RJsqx/WQS9Ge6gzBqaDGHkx4o91Sson7M+pHokJ5T8+k/M1YxBvR65ymxYYvMF5GnV7EE
+	 SnK/9FpgSF+Lpz+rcWsjulrQrTXPtnE039bIncqrD73z+K60fhcdQjCAVESZF3q2izgJc
+	 IQWjutMSC8cd/9dotoWErwJSNE/iN+gVX112OgbQVnrXbNN1HweWym08SjHVutIkVV1s1
+	 RLEbTAN1hlJNhoSH/rtKn8YcLwt9CqsPzp3Y05jkdfJOTbVPSGQ1Z3+AcLYDxUgSMLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQMm0KNc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=terraplex.net;
+	spf=pass smtp.mailfrom=terraplex.net;
+	arc=none smtp.remote-ip=5.1.76.202
+Received: from hosted.mailcow.de (hosted.mailcow.de [5.1.76.202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B41606A31D;
-	Wed,  9 Dec 2026 17:17:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQMm0KNc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8423B1F00A04;
-	Wed,  9 Dec 2026 17:17:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836655;
-	bh=6IHCdjTs7Rx8nFuqDnxt9BvDlmyETU0RW+MMLaAuaFQ=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=YQMm0KNc+uvH5FvkqCCaE3bJeqznxph5+9PIlrzmWcOYhtKQqVta9XCji3jMi4dFD
-	 YcFgYwvvVg8XTIt5KYXUoH//Eepel2JmTLc5iWpoLmJnFxADX9YtWya7niXXzVap8Q
-	 bNQDGDkL1UX/9LMK85LdstXq1lucw8sedf20DO9LM9rwm0mOvWClBPxqsF7MKFZgny
-	 /D7zKlrHfzp0WAEXkFhPh+OqZWJDY31lv3LQEl2HiyH/kZC7bI5oOR+kzo3mPQJT3g
-	 aSIFjXC/gkWh4R68AxmRbl+Z4+zGtsiJvmhaKZvpZG/kqzZUCzR9JoCZ5VmL2Fp5Mq
-	 N+wZlbuQn9ZNg==
-Content-Type: multipart/mixed; boundary="===============0761648592483735517=="
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 204F3606A31D;
+	Wed,  9 Dec 2026 17:21:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 204F3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=terraplex.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=terraplex.net
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=terraplex.net;
+	s=default; t=1796836902;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=B2mYoBxsr0eovz2syyYHzNXPCzBG1SyB/zF26xJFrTA=;
+	b=SBePB1mVp7/nCzzq2tq1ilvhn2CqNJluAD7xtAsSSZl5Zl/wCqTm9xiF+JulfvXS7L1Ofh
+	Nc35jsYjaHqeLp/HFTIGVl1fPppPGsY9AoYndx4Uk1H1g5lCEwQy0tLLYxo9sDOyPXtIYW
+	5I1n0XpwIVf4RGQHgvwios6S2jtXA1U=
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 75EBC5C004A;
+	Wed,  9 Dec 2026 18:21:42 +0100 (CET)
+From: Denis Marc Windisch <marc@terraplex.net>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -48,95 +50,36 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-Id: <bebae30ad1c86873b94ff81f011ae4da1a01773077e26f3f6c1389be73d16dac@mail.kernel.org>
-In-Reply-To: <20261209163830.476066-4-jthoughton@google.com>
-References: <20261209163830.476066-4-jthoughton@google.com>
-Subject: Re: [PATCH v3 3/9] bpf: Fail sleepable user copy helpers when current->mm is NULL
-From: bot+bpf-ci@kernel.org
-To: jthoughton@google.com,akpm@linux-foundation.org,viro@zeniv.linux.org.uk,arnd@arndb.de
-Cc: seanjc@google.com,pbonzini@redhat.com,jmattson@google.com,axboe@kernel.dk,chleroy@kernel.org,david.laight.linux@gmail.com,david@kernel.org,chris@zankel.net,jcmvbkbc@gmail.com,dinguyen@kernel.org,schuster.simon@siemens-energy.com,dsterba@suse.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,kpsingh@kernel.org,matt@bobrowski.net,peterz@infradead.org,mingo@redhat.com,acme@kernel.org,namhyung@kernel.org,rostedt@goodmis.org,mhiramat@kernel.org,linux-mm@kvack.org,linux-fsdevel@vger.kernel.org,linux-block@vger.kernel.org,linux-btrfs@vger.kernel.org,bpf@vger.kernel.org,linux-trace-kernel@vger.kernel.org,linux-perf-users@vger.kernel.org,linux-kernel@vger.kernel.org,kvm@vger.kernel.org,io-uring@vger.kernel.org,jthoughton@google.com,stable@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed,  9 Dec 2026 17:17:34 +0000 (UTC)
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [STABLE REQUEST] mmc: sdhci-esdhc-imx: wait for data transfer
+ completion before reset
+Message-Id: <2F7121C6-1A26-4BC6-9A43-61FEE3D094E3@terraplex.net>
+Date: Wed, 9 Dec 2026 18:21:32 +0100
+Cc: Luke Wang <ziniu.wang_1@nxp.com>,
+ Haibo Chen <haibo.chen@nxp.com>,
+ Ulf Hansson <ulf.hansson@linaro.org>,
+ linux-mmc@vger.kernel.org
+To: stable@vger.kernel.org
 
---===============0761648592483735517==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Hi,
 
-> bpf: Fail sleepable user copy helpers when current->mm is NULL
+Please consider the following upstream commit for the 6.18.y stable =
+tree:
 
-TL;DR: Behaviour question: with current->mm NULL, bpf_copy_from_user() and the
-dynptr variant may now return -EFAULT for zero-length copies instead of 0,
-unlike the _str and task variants. Not memory unsafety, but the patch is Cc:
-stable.
+  8ceb70c9f970 ("mmc: sdhci-esdhc-imx: wait for data transfer completion =
+before reset")
 
-> diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-> --- a/kernel/bpf/helpers.c
-> +++ b/kernel/bpf/helpers.c
+The commit message describes the problem on i.MX7ULP, but it is not =
+limited to that SoC. On an i.MX7D based board (Toradex Colibri iMX7 with =
+eMMC) running 6.18.y, a data or full reset issued during manual tuning =
+while a transfer is still in flight clears the DMA address registers. =
+The data then lands at the wrong memory address and the board hangs.
 
-[ ... ]
+We are carrying the commit as a backport on top of 6.18.59. It applies =
+cleanly, and with it applied the hang no longer occurs on our boards.
 
-> @@ -664,7 +664,11 @@ const struct bpf_func_proto bpf_event_output_data_proto =  {
->  BPF_CALL_3(bpf_copy_from_user, void *, dst, u32, size,
->  	   const void __user *, user_ptr)
->  {
-> -	int ret = copy_from_user(dst, user_ptr, size);
-> +	int ret = -EFAULT;
-> +
-> +	/* Sleepable programs may run without an mm, e.g. on kernel threads. */
-> +	if (likely(current->mm))
-> +		ret = copy_from_user(dst, user_ptr, size);
->  
->  	if (unlikely(ret)) {
->  		memset(dst, 0, size);
+The commit carries neither a Fixes: nor a Cc: stable tag, which is =
+presumably why it has not been picked up for 6.18.y so far.
 
-Does this change the result of a zero-length copy when current->mm is NULL?
-
-bpf_copy_from_user_proto declares the size argument as ARG_MEM_SIZE_OR_ZERO,
-so the verifier accepts size == 0.  Before this patch, a call such as
-bpf_copy_from_user(dst, 0, ptr) from a bpf_wq callback running in a kworker
-reached copy_from_user(dst, ptr, 0), which returns 0.  Now ret stays
--EFAULT and the helper returns -EFAULT.
-
-The dynptr path behaves the same way:
-
-kernel/trace/bpf_trace.c:copy_user_data_sleepable() {
-    if (!tsk) { /* Read from the current task */
-        if (unlikely(!current->mm))
-            return -EFAULT;
-    ...
-}
-
-so bpf_copy_from_user_dynptr(dptr, off, 0, ptr) now returns -EFAULT without
-an mm, even though bpf_dynptr_slice_rdwr(dptr, off, NULL, 0) hands back a
-slice and the copy size is 0.
-
-The zero-length result now depends on which variant is called:
-
-- bpf_copy_from_user_str() checks "if (unlikely(!dst__sz)) return 0;"
-  before the new mm check.
-- copy_user_str_sleepable() checks "if (unlikely(size == 0)) return 0;"
-  before its new branch.
-- bpf_copy_from_user_task() returns 0 for !size before it looks at the mm.
-- The tsk branch of copy_user_data_sleepable() returns 0 for size 0
-  without an mm, because access_process_vm() returns 0, which equals
-  size.
-
-This is an edge-case change in the return value, not memory unsafety, but
-the patch is Cc: stable.  Would it make sense to do the size == 0 early
-return before the mm check in these two places?  That would keep the old
-result for them, and it would also avoid the warning that the later uaccess
-patch in this series would trigger if a zero-length copy reached
-copy_from_user() without an mm:
-
-ba06d4e01a1a ("uaccess: Refuse and warn on user copies when current->mm is NULL")
-
-No later commit in the range 322f85d41002..1efb8e5831e0 changes this.
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48354561412
---===============0761648592483735517==--
+Many thanks,
+Marc
