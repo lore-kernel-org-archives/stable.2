@@ -1,63 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835880;
-	b=byxXpIoqlW3LBH7JfKVOfwDmdE/xmtXwlpi+0Cy+/76aLr4ufjvwxPcVFd4U3gwXnbvM
-	 BKetET9/KMCSjbHE/y78o6k1K8pY0bXUnggk85qHushsjoaN1CETluzX5cj5XueDciXv8
-	 DZlz8v0Irua31tospMw5DCkUJAXY/jRpMAw9ATGUGqvw4+9th/z9BBwSIAHkWJXLACInA
-	 HDPemgBgJvBpf0UySKaR0ByqyxUgzoZtr6PewngRayOKZPG+Jk8xVafCfCzFrTlkgd1Y3
-	 oNsDRT314aXcwJzlXTIeovXU/QCz4madX+zZT2f3+Yldvet/h7++40cJpiOldyiBj+Q==
+	t=1796835965;
+	b=4O6wkKVFF0E6t+ycwCIGq0eYKzzmiPDqFYm3kxLJVgCx3r9Icu3ZHdNUPC6MOqRNBZ28
+	 ZezRTw0f+9L1o5mJjEXzh1cHu/Po3+POpf82MpnL4DRS9oTOoEKQMdssyefJwFEwyHssV
+	 agBaMdRWvl8Pn6sFsFhCHGFfJ86sPuDRMfAInX2F+0Zshuze2DMWoVd+7DLQMJxs5MWik
+	 LRj/pnrj0ps7ZgnjT2grgl+2nhs7bVcJyUmTUgZrazlfiFfclWaVzDy/xZ286QXxt++Ty
+	 JvH1PZf6Cgn+1WbxDmNe0U3zDHgZ1YvYPaebqHtRFb0PuDxC+rLQ/+HcrC3G4kekNUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835880;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xcYwQkqObjd7O70pihCr3Sq8SGNL+WBVrcFBjdUF3So=;
-	b=uy+nPYMoBGlwQO10VL8sUbj1dvKuj1vyLGZy7/0XNWafVQA7Aiv9RCAmz7YSXKoX1OWJ
-	 EtlRDUXIDoElu0PxI1MyUWDyfuZi1WyP85EiBF/si+d4SKgVB7OrLdqhrqUsFa8DmzCu/
-	 lYfQvsmCER0LR6vTB4Kx/kJOt7zigyKYvDu1ZlYa4Z9wXWCmp9D+rXELacJfExbxYWxle
-	 43qtzMEf+AcoRmyUugoBsPaEsUTKuERuxPtYADOCwxe1mGo4/VeOiNYAL1Ko0H+/i3R3z
-	 z2BP94+D9PBbgOpxJ+fvoahKmiJBbL/6iiZnr/Y7IS2o4WaWMCGUlp7numWqfncdmxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835965;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=tdhF7iHcpRG1bamXgdgI/eGmG3e9e0T9b9LuqR2SLxE=;
+	b=pckc/sVixhi+5Ti+z6cEd00e0jyP7sKVMA/Fde5rBmh2ITXj+OwkVm+TLeaK5LcLZ9K0
+	 5Agn5jjc2qpyzjL3pwNFRpCzqczAbxUTOmhqOTqMhMdB+QOhFBmqN5+z5dOK5LyCE4z1b
+	 vMxJryO2VUdvqHfespF/7UUbmc/VI8Z4/sIoSHonhvemDYvR1LXTOcSExVT6kQy6faAzV
+	 yUs50X2klhtxF8Du4/YZAowKN70ordBv4BiBHT2MZ/pQKPU14IkrH9ru4NWD32OWINOqV
+	 1irNzeXk4+ZXAh0npIHPGiMtnsW9RETOX4ob7vP06EzZvQVyU77FK0NrrVnVpxDN7uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUEijNcW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=strlen.de;
+	spf=pass smtp.mailfrom=strlen.de;
+	arc=none smtp.remote-ip=91.216.245.30
+Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F84A606A32D;
-	Wed,  9 Dec 2026 17:04:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUEijNcW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 340AE1F0092B;
-	Wed,  9 Dec 2026 17:04:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796835880;
-	bh=xcYwQkqObjd7O70pihCr3Sq8SGNL+WBVrcFBjdUF3So=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YUEijNcW8GY8xaaBOF6LhWpFN+IMGrn1bJqNFeTDk8bJMHcBeVyWpna0SjrEqQ25c
-	 Pbq3M6jx433YHXryZy/I84sX7AfzVPJsgUUdqQtrS0nbjWO2QxFmkbNLZJJIsZqWxD
-	 CHbsAoDLmouQTMl1Jb1kqLMRiY7VhhzXEgQDpG3b8nj2eEetx6mkBhobZiaCc19i4q
-	 Poh5kfTroFDqUPlMAF7607EDsVrsS4VABHzFNSp8N6CihfVMRHSlUP66ml8DbNf7Sl
-	 QJpbJlAsRygx1v6sFR1NIK7SMiK7CRkTqNSrulEzhWyeyGVR/B3S96xRmr4oUnHGB/
-	 fqYFmL4Octexg==
-Date: Wed, 9 Dec 2026 17:04:34 +0000
-From: Lee Jones <lee@kernel.org>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Carlos Munoz <carlos@kenati.com>,
-	Niklas =?iso-8859-1?Q?S=F6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
-	linux-renesas-soc@vger.kernel.org, linux-i2c@vger.kernel.org,
-	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 3/9] i2c: sh_mobile: Terminate DMA before freeing
- bounce buffer in sh_mobile_xfer()
-Message-ID: <20261209170434.GU12361@kernel.org>
-References: <20261208163248.1658285-1-lee@kernel.org>
- <20261208163248.1658285-4-lee@kernel.org>
- <axmF0oMsCPJ5B_12@shikoro>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A49AA606A31D;
+	Wed,  9 Dec 2026 17:06:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A49AA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=strlen.de
+Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
+	id DED4E60CC5; Wed, 09 Dec 2026 18:06:01 +0100 (CET)
+Date: Wed, 9 Dec 2026 18:06:01 +0100
+From: Florian Westphal <fw@strlen.de>
+To: pg.radadia@gmail.com
+Cc: netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+	pablo@netfilter.org, phil@nwl.cc, stable@vger.kernel.org
+Subject: Re: [PATCH nf] netfilter: xt_physdev: avoid module load deadlock
+ under nft_compat
+Message-ID: <axmKeao2a31oQ4Ic@strlen.de>
+References: <20261209164303.36486-1-pg.radadia@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,94 +51,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axmF0oMsCPJ5B_12@shikoro>
+In-Reply-To: <20261209164303.36486-1-pg.radadia@gmail.com>
 
-On Wed, 09 Dec 2026, Wolfram Sang wrote:
+pg.radadia@gmail.com <pg.radadia@gmail.com> wrote:
+> br_netfilter_init() registers a netdevice notifier, which takes
+> rtnl_lock().  A concurrent netdevice event, for example a device
+> rename, holds rtnl_lock() and calls nf_tables_netdev_event(), which
+> waits for the same commit_mutex.  The result is a three-way deadlock:
+> 
+>   iptables-nft: commit_mutex -> request_module -> wait for modprobe
+>   modprobe:     br_netfilter_init -> rtnl_lock -> wait for RTNL
+>   rename:       rtnl_lock -> nf_tables_netdev_event -> commit_mutex
+> 
+> Let nft_compat defer the module request.  struct xt_mtchk_param gains an
+> optional request_module_fn callback, set by nft_compat to a wrapper
+> around nft_request_module().  When it returns -EAGAIN, nfnetlink aborts
+> the batch with NFNL_ABORT_AUTOLOAD, which drops commit_mutex, runs
+> request_module() and replays the batch.  The rule therefore becomes
+> visible only after br_netfilter has been initialised.
 
-> On Tue, Dec 08, 2026 at 04:31:46PM +0000, Lee Jones wrote:
-> > sh_mobile_xfer() calls i2c_put_dma_safe_msg_buf() before checking
-> > time_left and calling sh_mobile_i2c_cleanup_dma(pd, true).  On timeout
-> > or early NACK (ICSR_TACK), the DMA bounce buffer is freed while the DMA
-> > channel is still active or its callback is running, causing a
-> > use-after-free.  In addition, sh_mobile_i2c_cleanup_dma() reads
-> > pd->dma_direction before dmaengine_terminate_sync() and without
-> > re-checking it afterwards, which can race with
-> > sh_mobile_i2c_dma_callback() to select the wrong channel or double
-> > unmap the buffer.
-> 
-> That are two different issues then?
-> 
-> > 
-> > Select the DMA channel from the immutable message direction flag rather
-> > than mutable pd->dma_direction, terminate and synchronise the channel
-> > on timeout or NACK before calling i2c_put_dma_safe_msg_buf(), and
-> > re-check pd->dma_direction after dmaengine_terminate_sync() to avoid
-> > double unmapping.  Normal completions continue to unmap in
-> > sh_mobile_i2c_dma_callback() before advancing pd->pos and
-> > pd->stop_after_dma without incurring dmaengine_terminate_sync()
-> > overhead.
-> > 
-> > Fixes: cebc07d84ad7 ("i2c: sh_mobile: fix leak when using DMA bounce buffer")
-> > Closes: https://sashiko.dev/#/bug/linux-af86edab-c752-40c1-9d09-2abb42f140f3
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> > 
-> > v1 => v2:
-> >  - Call sh_mobile_i2c_cleanup_dma(pd, true) only on timeout or NACK so normal DMA completions avoid dmaengine_terminate_sync() overhead
-> >  - Preserve original sh_mobile_i2c_dma_callback() ordering so DMA unmap finishes before SW_DONE can wake sh_mobile_xfer()
-> > 
-> >  drivers/i2c/busses/i2c-sh_mobile.c | 15 ++++++++++-----
-> >  1 file changed, 10 insertions(+), 5 deletions(-)
-> > 
-> > diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-> > index 0d10742a8ec0..cf4552c61df4 100644
-> > --- a/drivers/i2c/busses/i2c-sh_mobile.c
-> > +++ b/drivers/i2c/busses/i2c-sh_mobile.c
-> > @@ -445,12 +445,17 @@ static irqreturn_t sh_mobile_i2c_isr(int irq, void *dev_id)
-> >  
-> >  static void sh_mobile_i2c_cleanup_dma(struct sh_mobile_i2c_data *pd, bool terminate)
-> >  {
-> > -	struct dma_chan *chan = pd->dma_direction == DMA_FROM_DEVICE
-> > +	struct dma_chan *chan = (pd->msg->flags & I2C_M_RD)
-> >  				? pd->dma_rx : pd->dma_tx;
-> >  
-> >  	/* only allowed from thread context! */
-> > -	if (terminate)
-> > +	if (terminate) {
-> > +		if (IS_ERR_OR_NULL(chan))
-> > +			return;
-> >  		dmaengine_terminate_sync(chan);
-> > +		if (pd->dma_direction == DMA_NONE)
-> > +			return;
-> > +	}
-> 
-> Basically OK, but I think this logic is easier to understand:
-> 
-> 	if (terminate && !IS_ERR_OR_NULL(chan))
-> 		dmaengine_terminate_sync(chan);
-> 
-> 	if (pd->dma_direction != DMA_NONE) {
-> 		unmap();
-> 		direction = NONE;
-> 	}
-> 
-> >  
-> >  	dma_unmap_single(chan->device->dev, sg_dma_address(&pd->sg),
-> >  			 pd->msg->len, pd->dma_direction);
-> > @@ -682,15 +687,15 @@ static int sh_mobile_xfer(struct sh_mobile_i2c_data *pd,
-> >  					pd->sr & (ICSR_TACK | SW_DONE),
-> >  					pd->adap.timeout);
-> >  
-> > +			if (pd->dma_buf && (!time_left || (pd->sr & ICSR_TACK)))
-> > +				sh_mobile_i2c_cleanup_dma(pd, true);
-> > +
-> 
-> Hmm, instead of handling all these corner cases when to do cleanup, why
-> not move i2c_put_dma_safe_msg_buf() to a later point when we know that
-> the cleanup has definitely been done?
-
-I'll look into all of these.  Thanks Wolfram.
-
--- 
-Lee Jones
+Can you explain why you can't just replace this with
+request_module_nowait() or with a MODULE_SOFTDEP() annotation?
