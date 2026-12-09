@@ -1,70 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819002;
-	b=x89R78LnBACwYu6dZ967lErZwzItw6VuD5GxPxffL7LIMaV5iWtHxxWyQeApFJ0uSzoQ
-	 quVKDQ04VDZyNWMpyMemsErelHGuwpVCY2Rg6pCOVf5vF0ms6BrspaiW6Xuo+eOmiVJD6
-	 V8MNNNGMTHscD3IzHbJeSTHtUp37yyBEOjHYBXWVqYRFt0nqKMVFOBf8ka8WHOYngg3rx
-	 +vlmiuZQAk7PdDGSWSnOkb8C+SAy+OHowcD+B4ftP0gTNroq9vH53nEYpKmOycaJE8jDh
-	 sUB22lrKDINZ/A9lzcsqVKyzZAKNDUgMW14lvP+6OnQWjVNfo3V6sWAF4ZEqfsWPfZQ==
+	t=1796819215;
+	b=hOJkmzX5kZIrUHKFFpobH7pxkULF8S0rj9gb8Z7D5OS1P8/eE78gJUjMJ3pM1kbaI0ss
+	 jVW7jHOejLFYReOlBenlUHvv+VE1trJ4CVGtg59d+ltrasSTDG225gkkGk5a5UiAVu+aY
+	 /NXQwiVZDtH2aNOPvsSjKLd2ktap34RjqqA4IWxVT1d5uSy0egnWNSNhS5PUEYc3LVVad
+	 SHZCdf1yMnJ0dNNiEBkslppWiEzeX+e1EWWew6swy9UNhwMnNzgFVVIard4AAbnH+Kmcg
+	 WfmIAJ4fiUuLen/9GzMA1ZvFwsBp7YvXKscl5ga/SXG0OU9G2rj3uspXJ3kKYJNQUWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819002;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=EFcMvGMwuRKFW9pZpGyRtkclA+5hU6H4Le7S55xKq+Y=;
-	b=H1zvcsk2BtfIM+u14tmU2/vVlOuv9u1o0rCm4YkxzBvm/PlUuvXSTbYSsdle7BXpYt1Y
-	 xVpRhHAOqX8IXsmxS4e3ZbbOaVYHVhMkC1MJM+jdjVjTD4mY46vjoqwkzivF0lXQaR8uf
-	 nxj8lGdX0K3w0aFPmMmWUvCGFgXGSsrxcjRjzGfSAAri2KCaeyQGyqz1Uu/JgQ6gelSwx
-	 JrCE+mlOSClU3nYHH0CD5DID6FC0U90+w2aA3BH8ovaqlq6WXaFXkTIjiqeLVL+4YUCA0
-	 e1Bi1/lFp3v+MDUmjV45CfmuNck5mMD36Ma/n/yS1eQzeBmljsL+zSKtxeFhnpbESMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819215;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=KizH+yDiE8QLz/btRgq0kW8lsCLAW9KwtNbPMiO0sQw=;
+	b=iv9CvP+OhwYN6z1IGIYJbixq1zFHLQ+LKS/94jOlX9v5EknJVKOwCP/WLY1mjt17z/1G
+	 2pBa+pHMPtuieaoeW+iOZLv5xooPiqD5tp+Awk30SWpUOySfHf5Z47MUA/b5sQqH9EypN
+	 /WTM+G9qXvw0BvUaaUgLvgOAbe+DoIKqosQwtBSRMiYlQOpqXSp0bysL6qk9j6EQ+ry6V
+	 +3ei59nzYGuBCdwGuGG0NQAHl2KhfTTtDU3mM1Zg8oejDwjgrJihaQysRxy0qFN7k0Fpt
+	 GqaZcLo/BvC7BukOfK4nujnXVi2mOC5jwcFNEImzR2waOl2r6yM95QCvDfKlUtyApmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolcini.it;
-	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=rp+qVpD0;
-	arc=none smtp.remote-ip=217.194.8.81
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lsqp/aLN";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0551606A31D;
-	Wed,  9 Dec 2026 12:23:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0551606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA419606A31D;
+	Wed,  9 Dec 2026 12:26:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=rp+qVpD0
-Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
-	by mail11.truemail.it (Postfix) with ESMTPA id 3F68821548;
-	Wed,  9 Dec 2026 13:23:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1796818997;
-	bh=EFcMvGMwuRKFW9pZpGyRtkclA+5hU6H4Le7S55xKq+Y=; h=From:To:Subject;
-	b=rp+qVpD0TYvfizZ/POnoUtBcVl8lVCN3BhCKK2CmeDLC6hFCrl/cOJrPiLfzVUMBG
-	 tMbNUbTAIQd2ppzOXNe1bIzhBM1YSfIg2tbOCqESGo5JjkbRPOPvt570lvjRuBnXhb
-	 bg+oRmdhlVNIFsW0en+mgVDP2QYuwSM4WRZDEfGWbbzeGDpBLbE/7ur93MZsZ2Ls/A
-	 B/n8k7BpVUtPQJUXvkRg1Z0qHc79wwEKSEOXrj+LnVbm9ilgt4O4nKLzqhN/RedSQd
-	 ShptMcA2LysuK8Lu01HV0hIu44+ZE39NxXnpjoAqIZV4aen6LlLCV12ROT9a8f8uFz
-	 60VEH4RnPoGHw==
-Date: Wed, 9 Dec 2026 13:23:13 +0100
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Bough Chen <haibo.chen@nxp.com>
-Cc: Francesco Dolcini <francesco@dolcini.it>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Ulf Hansson <ulfh@kernel.org>, Frank Li <frank.li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	"francesco.dolcini@toradex.com" <francesco.dolcini@toradex.com>,
-	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, dl-S32 <S32@nxp.com>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>,
-	Luke Wang <ziniu.wang_1@nxp.com>
-Subject: Re: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
- width validation"
-Message-ID: <20261209122313.GA73904@francesco-nb>
-References: <20261208142201.19467-1-francesco@dolcini.it>
- <AS8PR04MB8820E6C86F3E51D20321F60490552@AS8PR04MB8820.eurprd04.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lsqp/aLN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84CC81F0092B;
+	Wed,  9 Dec 2026 12:26:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796819215;
+	bh=KizH+yDiE8QLz/btRgq0kW8lsCLAW9KwtNbPMiO0sQw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=lsqp/aLNm17vils8N9stpy4C/fjVjYEdulBga3u1CIJsibhIydAsqevv2pGH5Uy6o
+	 qU4+XFAib4PnCT3xh9Vs3DeWCafNrj0S6tw6se9HNXEOBKObTZ4kRYJ+3NgE7f/+3A
+	 2k67Nn8R7JnHVTvb1b9t+RrVbSuTb3g5kQOpIEXOv+K8xPXyngLFw/YeKQnr4FH0GQ
+	 jd1um1SjolzL/j7e2lM6hgVTffzLWHal3knaBAajOW9JXhcLbNMv1xVNWjhVtnpaVf
+	 iensfiBxtw8Xcwj/GbLehOzbGCJNw40ktsy3fCgwVsk0DwZmJsXXHPWD7jaFwTZFua
+	 QldGkhlaPZcpQ==
+Subject:
+ Re: [PATCH net v2] tcp: fix scheduler starvation in tcp_sendmsg_locked()
+From: netdev-bot+sashiko@kernel.org
+To: tahsin@meta.com
+Cc: netdev@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com,
+ kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, sgzhang@google.com, joe@dama.to,
+ stable@vger.kernel.org
+Date: Wed, 09 Dec 2026 12:26:54 +0000
+Message-ID: <179681921405.3148.17358329146890884648@kernel.org>
+In-Reply-To: <20261206112432.2391601-1-tahsin@meta.com>
+References: <20261206112432.2391601-1-tahsin@meta.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,50 +64,152 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <AS8PR04MB8820E6C86F3E51D20321F60490552@AS8PR04MB8820.eurprd04.prod.outlook.com>
 
-On Wed, Dec 09, 2026 at 03:34:33AM +0000, Bough Chen wrote:
-> > -----Original Message-----
-> > From: Francesco Dolcini <francesco@dolcini.it>
-> > Sent: Tuesday, December 8, 2026 10:22 PM
-> > To: Adrian Hunter <adrian.hunter@intel.com>; Bough Chen
-> > <haibo.chen@nxp.com>; Ulf Hansson <ulfh@kernel.org>; Frank Li
-> > <frank.li@nxp.com>; Sascha Hauer <s.hauer@pengutronix.de>; Pengutronix
-> > Kernel Team <kernel@pengutronix.de>; Fabio Estevam <festevam@gmail.com>
-> > Cc: francesco.dolcini@toradex.com; linux-mmc@vger.kernel.org;
-> > imx@lists.linux.dev; dl-S32 <S32@nxp.com>; linux-arm-
-> > kernel@lists.infradead.org; stable@vger.kernel.org; Luke Wang
-> > <ziniu.wang_1@nxp.com>
-> > Subject: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
-> > width validation"
-> > 
-> > From: Francesco Dolcini <francesco.dolcini@toradex.com>
-> > 
-> > This reverts commit 5cfc804ba9d30322288cdb7ffc42d8c851dc6439.
-> > 
-> > The removed check was not a duplicate of mmc_validate_host_caps(). The driver
-> > sets MMC_CAP2_HS400 and MMC_CAP2_HS400_ES from the SoC data on
-> > every usdhc instance, and the check silently dropped them when the board has
-> > no 8-bit bus. Without it, every 4-bit host that does not set no-mmc, SD card
-> > slots included, now logs:
-> > 
-> >   sdhci-esdhc-imx 428b0000.mmc: drop HS400 support since no 8-bit bus
-> > 
-> 
-> This is just a warning message printed during host probe, so I don't
-> think a revert or a Fixes tag is necessary.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-I disagree with you. 
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-Giving warning to users for something that is working perfectly fine is
-not ok. Every users (and it's a lot for NXP i.MX SoC!) of such interface
-will get such a warning and waste time to figure out that can be
-ignored.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The alternative approach, instead of the revert, would be to lower the
-severity of that printk, from warn to info or debug.
+- [Medium] The commit message says the fix calls cond_resched() at least
+  once per drain "without restoring the old per-SKB frequency".
+- [Low] The commit message limits the upstream caveat to "PREEMPT_NONE is
+  unavailable on arm64 starting with v7.0, so this arm64 reproducer does…
+- [Low] The subject "tcp: fix scheduler starvation in
+  tcp_sendmsg_locked()" understates the scope.
 
-Francesco
+--
 
+tcp: fix scheduler starvation in tcp_sendmsg_locked()
+
+This patch changes __release_sock() in net/core/sock.c so that
+cond_resched() is called at least once for every non-empty backlog drain.
+If the first backlog batch has fewer than 16 SKBs, cond_resched() is
+called when that batch ends, and later calls are spaced 16 SKBs apart.
+
+> tcp: fix scheduler starvation in tcp_sendmsg_locked()
+
+[Severity: Low]
+This isn't a bug, but the only change is in __release_sock() in
+net/core/sock.c, which is not specific to any protocol. It changes yield
+behaviour for every release_sock() and __sk_flush_backlog() caller, in
+every protocol that uses sk_backlog (TCP send and receive, MPTCP, SCTP,
+TLS and others), not only tcp_sendmsg_locked().
+
+The two earlier commits that changed these lines, 16c610162d1f and
+c4e4056b2135, both used the "net:" prefix.
+
+Would a "net:" subject that names the __release_sock() change be more
+accurate for reviewers and stable backporters?
+
+> PREEMPT_NONE is unavailable on arm64 starting with v7.0, so this arm64
+> reproducer does not apply to current upstream. The fix remains relevant to
+> affected stable branches.
+
+[Severity: Low]
+Is this limitation really specific to arm64? In kernel/Kconfig.preempt,
+PREEMPT_NONE depends on ARCH_NO_PREEMPT and PREEMPT_VOLUNTARY depends on
+!ARCH_HAS_PREEMPT_LAZY. sched_dynamic_mode() also accepts only "full" and
+"lazy".
+
+Under CONFIG_PREEMPTION, _cond_resched() does nothing:
+
+include/linux/sched.h:
+#else
+static inline int _cond_resched(void)
+{
+	return 0;
+}
+#endif
+
+x86, arm64, riscv, powerpc, s390 and loongarch all select
+ARCH_HAS_PREEMPT_LAZY, so this patch seems to change nothing on those
+architectures upstream. Upstream, it would only have an effect on
+ARCH_NO_PREEMPT architectures (alpha, hexagon, m68k without COLDFIRE) or on
+non-lazy architectures built with PREEMPT_VOLUNTARY.
+
+Could the message state this more broadly? As written, it suggests that
+only arm64 lost the reproducer.
+
+> diff --git a/net/core/sock.c b/net/core/sock.c
+> index 5ed63d2d8976f..8dfe80ed7f6c2 100644
+> --- a/net/core/sock.c
+> +++ b/net/core/sock.c
+
+[ ... ]
+
+> @@ -3350,10 +3354,22 @@ void __release_sock(struct sock *sk)
+>  
+>  			skb = next;
+>  
+> -			if (!(++nb & 15))
+> +			if (++nb - last_resched_nb == 16) {
+>  				cond_resched();
+> +				last_resched_nb = nb;
+> +			}
+>  		} while (skb);
+>  
+> +		if (!last_resched_nb) {
+> +			/* The first batch had fewer than 16 SKBs, so
+> +			 * cond_resched() was not called. Call it now to ensure
+> +			 * at least one call, even if the backlog is not
+> +			 * refilled.
+> +			 */
+> +			cond_resched();
+> +			last_resched_nb = nb;
+> +		}
+> +
+
+[Severity: Medium]
+For small drains, does this bring back the yield that 16c610162d1f removed
+on purpose? The commit message says the fix works "without restoring the
+old per-SKB frequency". However, this block runs every time the first batch
+holds 1-15 SKBs.
+
+At this point the socket is still owned by the user. release_sock() drops
+ownership only after __release_sock() returns:
+
+net/core/sock.c:release_sock() {
+	spin_lock_bh(&sk->sk_lock.slock);
+
+	if (unlikely(sk->sk_backlog.tail))
+		__release_sock(sk);
+	...
+	sock_release_ownership(sk);
+	...
+}
+
+__sk_flush_backlog() never drops ownership at all.
+
+So every non-empty release_sock() or __sk_flush_backlog() now yields once
+while the socket is owned. This covers the release_sock() at the end of
+tcp_sendmsg() and tcp_recvmsg(), the one in sk_wait_event(), and this
+caller in tcp_recvmsg_locked():
+
+		if (copied >= target) {
+			/* Do not sleep, just process backlog. */
+			__sk_flush_backlog(sk);
+
+For a one-SKB drain, such as the coalesced pure-ACK pattern described in
+c4e4056b2135, the yield rate is now the same as before 16c610162d1f.
+
+16c610162d1f showed that yielding while the TCP socket is owned lets
+packets pile up in the backlog while the peer's TLP/RTO timers fire. That
+caused spurious retransmits and DSACKs with "super_netperf 4 -H srv -T,10".
+c4e4056b2135 reported no regression on that workload, but this patch has
+no similar data.
+
+Could the commit message describe this trade-off? Could that workload also
+be re-tested on a !CONFIG_PREEMPTION kernel?
+
+>  		spin_lock_bh(&sk->sk_lock.slock);
+>  	}
+>
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206112432.2391601-1-tahsin%40meta.com
