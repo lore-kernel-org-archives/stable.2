@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851275;
-	b=gsIWYsNzuF83xXR5AyelYiNWdgij+ZzDGQr0pWNizlBiYwnV17VLWVVZfqXBh8RezdWd
-	 j6ZRAlEAZdSoJNymj0U3JHsrxNtPHJuZHjwf/hzeHANV2Nq/QK2ObjMLCfChzDp4+z4Rn
-	 /L2CUagiFYKvR25W/nKcA5O4rUdfX/BFvN7e+jyFM1GMfI+9EhqNkwWA4KkAx24cHmzWq
-	 JZwwxP96hJxrBqPkJwySgjD8NnETkUwP1r4ikaPPi76eelUe3ZY0NoBXIiznLNvDkburF
-	 R6QZzWhl2UlFnC+8vxAk06Ap2mzisuOEsQ52l4iVr/PmNRgrL1zaI//wvOnxr/ZGAhQ==
+	t=1796851276;
+	b=fR/rFRiQQsl+FLdcDYWu4zrPUlOGA3WwnG3jg4vpe3flX75WTnoFeivGx6ajp95GXI+m
+	 I7PtDytaRoUS3SV6V/fW/Rs/fnLJdedyUAqRSiNIF+t/PAWreUacaOqg59ydh3+Zm6Gd2
+	 Cc8qm2+5Qo4mhmRd5XcZHO2+GH3DHpz3SbpiZmy5Up9BxcdufQMZ9MIneA4AwVRfENtrm
+	 dE7Jvh/HEJaWErJVeTfrGe28KNJWRylb8raBUz2kUgRNCiD8kv2P4LZWb38myRKa83Seo
+	 IMFueU5iGZr6jfqksIaw0phAh35GFKef/4uOI/WcWHlmRFcmWQThA+EhNuPNKJmmIkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796851276;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RHLiu846B9CQsqTK8kr6vvHNcoxX1GnOn+eV+xJgfXU=;
-	b=b6y+Xdkvt2SWK93Gb5HmKnUSvwb7jvh+tNMATTiwvuNKL7Qy/9kVqDRHMhxV5l/acVX/
-	 7CkOdaN8E7Vx4tJiOUMrv2xuDSkCmX3Gv1467qFy8u6WWafvMxS5nV6t/8u6BHqUn9Njx
-	 E4eW5BALiRKCeyrOma4os12DAnoPuWXJSf5aTdLLWIznDfpGA4VDc3lFbSWJWMEslOdkv
-	 saXybS6cVhEvklpkRtmVwyyrvKZALvua5o9STW0FrVA6RFY6kQW7gtd7IPrnpMWdPcNwC
-	 CIb3Y8F19RGdnKl8suKfkzWfM61johBZeNFbSOfoDPJkXQiTNsltZtCnb/ecWH56Z1w==
+	bh=Dmtrivzo6L9X5H9UiwARIVdKZZvSdGwnSD69SB4Ssk4=;
+	b=w+X3CvJ+N2WKDrFvtEP5hikhxO+N4aGT8XHAoaI8BEZw0XH7Pox1hh+W2E8j7dT9Gs/f
+	 XsyR+BuxPTYoFRupfQ2a9Q/T8M+ddSfyAe12p2zYMQLHTz7kEnN6S7zqGNHZCTR/NmndF
+	 FjpMuQNKJd2jB7SSY8LKsKYSOPUYJu5UmmVgy14eIV6ZlDFRvscEMrE6g6YHjXM/5s4DM
+	 19KDFp+pTvv9+T/UAegrp6zpLdqIHtdYxotWwj4MvdHKwxLOjOgI4bLkfa1nhDNMhhwhQ
+	 nE0xSqUoNTlB6u4nDEePXvB7SFdOrfVUd/xkZu/Jqep09isuMhNP8Kihm4jTzvpzcQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQfL75BM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUWPb7EK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815AB606A31A;
-	Wed,  9 Dec 2026 21:21:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 602E5606A327;
+	Wed,  9 Dec 2026 21:21:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQfL75BM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3E761F00936;
-	Wed,  9 Dec 2026 21:21:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUWPb7EK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B5661F00A07;
+	Wed,  9 Dec 2026 21:21:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796851275;
-	bh=RHLiu846B9CQsqTK8kr6vvHNcoxX1GnOn+eV+xJgfXU=;
+	s=k20260515; t=1796851276;
+	bh=Dmtrivzo6L9X5H9UiwARIVdKZZvSdGwnSD69SB4Ssk4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QQfL75BMkT4NQYTQUDSb/vzBa7lkxR9m56kFncb6fSRCXX3cayEot+VfrEsMSbbvG
-	 wZbfbvuYmN5sJhCiXq4MawG6NbwYmqcrrwX4J/qOcnsQaVdx4kQ0JFr41/K/ghYEjS
-	 sad2rAJqe1L4app95Y7wwrykmJHHwUToVl33UuX9XA1CRCElJNPl+QHzSznJhDJkc3
-	 Pi2GfVHMX4/CcM1XoSuWyyFedAHe/YeLFF2a/op6TxhDdSS6eP//fpf5Z3/wcL2jNV
-	 q58UdK1Hixa8hQctvTuqRmR1ZSPCKvP/umnAxynrXXaht0yAZzfED7uZIpzLr/L7RZ
-	 ++SeLdyeYB39Q==
+	b=jUWPb7EKg5seyTSfsJXUBD8c7BkPxrYn4s9d6r3OUg5AyiJn1e/Sy0FIf8fX30k/K
+	 RK1wHrNBXwJPSxu40Vgr5ftaYVhEWME9eXWAu0i1qtjSvUXPErCqhmriPZEBgHPJw6
+	 WUj4RolsmkQ4933F6vNv5BWKd+gQO+tWlK9xgShS5jFwqKJo30fa4L4R01A950+ymU
+	 UdHoW/Deoa6SuaASYoyb6jsI8bDSNDJD/GYufuGq6dkoYNFZoj9+L/ZhCP6EX+1VA9
+	 OUn4flKVH027TWsmQ0rZXk9HikimS3Ymv+7TY8k/GbI1JP4qJq7NnmoJ1qhVI/TGrd
+	 RJbD3pvmtwjxw==
 From: Sasha Levin <sashal@kernel.org>
-To: =?UTF-8?q?Christian=20P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Augusto Caringi <acaringi@redhat.com>,
-	linux-acpi@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	mika.westerberg@linux.intel.com,
 	regressions@lists.linux.dev,
-	stable@vger.kernel.org,
-	"Rafael J. Wysocki (Intel)" <rafael@kernel.org>,
+	Mark H Weaver <mhw@netris.org>,
+	"Wysocki, Rafael J" <rafael.j.wysocki@intel.com>,
 	Salvatore Bonaccorso <carnil@debian.org>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power, EC.PUBS power resource left off
-Date: Wed,  9 Dec 2026 16:20:57 -0500
-Message-ID: <2026-12-09-1-daily-reply-0002@kernel.org>
+Subject: Re: [REGRESSION] 6.12.y: broken USB since "ACPI: scan: Stop calling acpi_bus_init_power() early"
+Date: Wed,  9 Dec 2026 16:20:58 -0500
+Message-ID: <2026-12-09-1-daily-reply-0003@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com>
-References: <CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com>
+In-Reply-To: <c3d35829-a4ae-47d2-a4eb-4f541c2f35c6@intel.com>
+References: <c3d35829-a4ae-47d2-a4eb-4f541c2f35c6@intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,22 +63,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> So my recommendation would be to drop
->
-> 5b9a6f177d60 ACPI: PM: Avoid initializing power management for
->                absent devices
->                (upstream b91ad39f29ce, 6.12.121, fixes the one below)
->   4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
->                (upstream 2f4ddf2bd1ba, 6.12.119)
->
-> from 6.12.y because they in fact depend on the mainline behavior not
-> present there.
+> I think that dropping both 4c20b872f666 and b91ad39f29ce from 6.12.y is
+> the way to go as they turn out to depend on additional changes in
+> behavior present in the mainline.
 
-Queued reverts of both for 6.12, thanks.
-
-6.6 and 6.1 carry the same pair, and Salvatore sees the same thing on Debian's
-6.1.y (https://bugs.debian.org/1156818), so both get the reverts too. They can
-come back on top of the wakeup power resource rework once that lands.
+Queued reverts of both for 6.12, and for 6.6 and 6.1, which carry the same
+pair, thanks.
 
 -- 
 Thanks,
