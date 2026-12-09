@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.23
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.60
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796830157;
-	b=dNYD0yTfJQscfWR49NdOZmLO0dET14bO6oLVFg28tkrt+VNEjZ0KbzmvprKq7W5m92jl
-	 8ehQJKGMdKFDE7BS5fKJQJTGuoOIyidsajAfSa55EDtu6OJ7LLKnFPwXLY/z7ZB95zoxL
-	 QRuZ6gtyeqMtkV8I52fTEGRf/iUAd1G3oYa0icXWyvd4o7pK3ASECdWKvTE1iUOvqd5uR
-	 g1vhCuMg93ND64AmTEOaCxQ5M/eJHr5OqeRuBGLRqVZXoCnamp41hkWHegEUXKNj8Oy4z
-	 4C67V/UmfA6N8PxVcA89lz1qAGU69XijP/huM1XF/mPE0zmRlKcTZUe612VqOED+Kfg==
+	t=1796830161;
+	b=sX97PfuZx4So1/qdALkjep9zQ4dddvNkNqPrUcUY1vg+X50FlNu3lA/7OKALLngAm/PY
+	 si4fWkDnPqLBTg9WNftMMZazzPGDRhfpN9gJ865OGq2rNdf0/dtk3ZIbOjxJ4GJ/8D71i
+	 0+K0QkDoGWqcukO1PZeqbCu0Z1PsPZF1IzOLDkaisogDprei0lqi/MnpvSk2t1aqU7QMK
+	 xS2mKC8f4UiFRSdnh+MCNf1Ah3I4xLYA3WeZUGUZLTPEZg9WGCVhpBFDeg0+WI+c6sUZ1
+	 0OVUhAv9ap3tMkSfHRhl47XRNo3TUG4mArrCdXDd5D+cZUeH+Zk0lTfrBa5kqY+Z9PA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830161;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
+	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rmfWai9+XkSJbrVOoD41C19sHGU0Xuj9qFgkjLZ1fk4=;
-	b=h0nAlOBe58AYuIxGMsrPPbA7kU+sO15ZyKNZ880i6Wl3VB48Bt1ZPrxFl183E9r1f6Jy
-	 5WSHMPdzGNYqVMI8IpSbDVMnk+R+AXK5bC65VApx1YKqyE5Usgu86+X38l9WOyEF21DT8
-	 21jsgTB5sSNCF9rS3R0wyF4dXEhXXlXpibe15/IuRlMOK/UcFv3REhTUtF5iJH4x7Cl0M
-	 IKfx7gl9B7hffPEVwBJOB4oeqEDCPDcqSCocyv9x/eU9JzCkpqcArGnLJjhUh//F6zg0F
-	 q9foVtmQWVxrwNEVji65a0dZPvgPOwZo/AUnc1U/vTnRLlza8lT0opcFWq49+323nTg==
+	bh=6uWAQIhypk/aevSjFkfUYIrJkF8JOuy2Yoz7WOcXs34=;
+	b=FwL3P+3BQs0gUftOrYp5udEqQRn7Cv4GviAvf6olPeOQ/I0eqfVccqzHnL0sRIzyyqxz
+	 uZgARdzEUhYC48dpirf0RbShzDTALx3XbvF21/j088p5E9RgrDtXDH7dY/MUR2zGo6wTb
+	 ybvNv7JIDty4jjOQAVtTHGJQLQTWAQMIKPY3GuODtig6Gu0lwECXHwYgaOGhHaahMHd16
+	 z0Xt/Jh+j1dqVHa4scf2YSG7FadQlp+sTebSvEcWFgztD4OY+zkWCD/+RvngdfdS9NbQH
+	 6Kz1Mk4IYFmEfGL4yQi38lNnCy30b0gwYHO4LFMCsiEbJEcRRgj5+3OsvexWYi2N+Og==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foss.st.com;
 	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b="Ee6CDs/e";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.23
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010023.outbound.protection.outlook.com [52.101.84.23])
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=TGNMOVdp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.60
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011060.outbound.protection.outlook.com [52.101.70.60])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E760A606A68A;
-	Wed,  9 Dec 2026 15:29:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E760A606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA41F606A68C;
+	Wed,  9 Dec 2026 15:29:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA41F606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Ee6CDs/e
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=TGNMOVdp
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ufkhTPw9xZdYORHBpK20kAAyzoL5K9/tBdHJj+lSE3KbK5hxCxPetJW18UihYnOqNVK42ZCkvsXsl9mAXRDRKOhRYQuorJrV4lzyAO5d+2XIqCL1Pbi038/22KPrXHJW6KGLzzd4zJEs1P7kDUxqh0H99+Q7tXqS25O9jfWTKpFNZAx33MKHlGU2muxAhUOp7CKCFeL8UkA+97Mgmzl4KYC+xcDwBKtbU0FKLRt68VxtE6Rpo5uySqsIQeZeuiMYylX6DJeLPRBYex2am/GmIpP3ydOtLZVaBgwUrixeLEgSsT0zNyrjnzqY4KYQ6Sz808LDOIha93WOK3bNfj4viQ==
+ b=aAf5Eom/aJGvbqbzgxPygpqhoGRLN740Ix04CLhSk9EAZIJfgXGEYKcR02fMxRJDDpuRFQNWenNuIl2zlIQTp+DTaoSzekRt734SjtijgfXgQ1nAxW/JB2KOf8dI3EODRZqk7EMd0X/mzW2kCl46FUmZH65j++7q8od16n1dalaLWo9c0Swmb6NHR8OCWfk43I2nBii7Zl0IBSY+2hZaQPPE8RSDZBpAyeJVoTO6FJKuEJvLX55c3O693cLSUdq6Bf2aBgPsW9BpUYbHeZJ+3BAOP7vmG0IguhVCh7ITK9abj1hvzWhxWPVt1qct1b5QY2aOAMDizQHHtCvmH4J+7g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rmfWai9+XkSJbrVOoD41C19sHGU0Xuj9qFgkjLZ1fk4=;
- b=yEQA7Dd5xOEwFrPhaSHBAze0f1jdDojvjnc0KaogF+AjfEfyg0pfu86hVBkvaKQEYWPdEuuTkNtKRKfTJ/ujg0LOAchOM9Nx1WQOjZmvTr0d2wXg6YXdOjoOMzTGzQXe8G55Naakt3MBuq+jcRI9lxnkjChF0Loyk9aFVcg2G8C60pXEc1ADGtiNuKpeX7HcFpLu+cwaFeMc7VLHvDCNnvFPONzwOXy5iGcAFUu1nCaSb8i02wQvn6Oksh8VaivehDKjpwyumhyVphXXFYjJvK+5rPDY6lDHbSaTHpL+tc0/vYpV7B4E8alvNLqmUJrSkJdnkuttxG64X5tVmTKOIw==
+ bh=6uWAQIhypk/aevSjFkfUYIrJkF8JOuy2Yoz7WOcXs34=;
+ b=HP10oWXTvDeBWpphRU6QP5nrSM384S8fB+gBDUz7Xtd+UFsUNPZgdP95hSeh/HNwPSXd1a+vJWjnNQ1iXeYDWXWRx26FS1tMWSMNpKdebtXnkmOj+FrjOowgvZV2IJBraDEiRVJ/tlAFU4woysYxytz3p3QH/ZMgrBzCxRQXcYuOiTr/5cNJiBBhAL3oT9RsTJ+CZ/8TyFmFtKHTav2s1ktNmoJfZrgMeRaLGjzi/c2VkqwJDYf5ZdAhDKG4jnZJi8re3YKC30NwaxS2pYRReFqyi1MC+t87/IZ8iqxjHH0nsY7aWFtw8UMjnGW8iH/lDUiczQ1StzZL2S+9YthIQQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
  164.130.1.60) smtp.rcpttodomain=synopsys.com smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rmfWai9+XkSJbrVOoD41C19sHGU0Xuj9qFgkjLZ1fk4=;
- b=Ee6CDs/e6VlBt4roU0QG1+EOo+0OxUiOSQySgZ9Y2wRBBuZS7bXZqDrPMDbz8SzcoJet24zUdIOkH6TZRcppRY3rLWQmyIbA8GWSn2dskks+3JQs713+Z1h5aIB0i/mCgFZG5neoaRZF7y5N8IOgNrxVNpbNtY+yk0hamVT+GGwNWOaCIO+Ov/bQUzbHK5N7iPax7OfJ0PQK5qzejxM7xm3PYlIU1K5biS66Ee5+gwsdcLi+XrjEyAqNgLzazCxiSEq99ENGwyzyskfzoQhyVsSo/8VzR+SmXoLQr7rig/RAOacNuUiQ8ca1p5xR7xta/F35qZ/b/Cl3eXoHeB6zaA==
-Received: from DUZPR01CA0278.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4b9::23) by CPHPR10MB119360.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:380:104::18) with Microsoft SMTP Server (version=TLS1_2,
+ bh=6uWAQIhypk/aevSjFkfUYIrJkF8JOuy2Yoz7WOcXs34=;
+ b=TGNMOVdpYf0x7mCgeybSyq/ahfVmhiSYwTzBAK2Jk3gdtvVamIrEz2Oh9AqVoMktCNfalXmNNJ9XbbRhfce1vnyPs7gqdMg9Aleka/Ly3a/IcunHNAb+f0W+tUL/fja5JGZ9rFwZRTZ64xOILR67Ze3tHbrGHOJs9DCUUbS377oyRG3ntr083QRwraFTspQ+NVXJmxxGsdinZ5ZslIcGzBhYnvSkxW3bjFNa0Te4yGNaoe1hpBMeOkAyWgFkH/dAg0xWau8DHtZ94TeSYBbpq2nMwJkWXaZ/nB24xm3fZ2IBrPuSlqY0btywBJrX+SSHBG7wSs8MC2moS0tGKHwmwA==
+Received: from DUZPR01CA0262.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b9::24) by GV4PR10MB017102.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:150:41c::24) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.0; Wed, 9 Dec 2026
- 15:29:12 +0000
+ 15:29:14 +0000
 Received: from DU2PEPF00028D00.eurprd03.prod.outlook.com
- (2603:10a6:10:4b9:cafe::ad) by DUZPR01CA0278.outlook.office365.com
- (2603:10a6:10:4b9::23) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
- Dec 2026 15:29:12 +0000
+ (2603:10a6:10:4b9:cafe::98) by DUZPR01CA0262.outlook.office365.com
+ (2603:10a6:10:4b9::24) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
+ Dec 2026 15:29:14 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
  is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
@@ -83,19 +83,19 @@ Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
 Received: from smtpO365.st.com (164.130.1.60) by
  DU2PEPF00028D00.mail.protection.outlook.com (10.167.242.184) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 15:29:11 +0000
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 15:29:13 +0000
 Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
  (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
- 2026 16:30:34 +0100
+ 2026 16:30:36 +0100
 Received: from localhost (10.48.86.251) by STKDAG1NODE2.st.com (10.75.128.133)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
- 2026 16:29:11 +0100
+ 2026 16:29:12 +0100
 From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Subject: [PATCH v8 00/14] usb: dwc2: fix low power issues found on stm32mp1
-Date: Wed, 9 Dec 2026 16:26:55 +0100
-Message-ID: <20261209-dwc2-low-power-fixes-stm32-v8-0-d8faa41e00f2@foss.st.com>
+Date: Wed, 9 Dec 2026 16:26:57 +0100
+Subject: [PATCH v8 02/14] usb: dwc2: drd: restore overrides when no role is
+ set on resume
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,13 +107,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAD9zGWsC/4XSy27DIBAF0F+JWJeIhxkgq/5H1QWPoXHVhMi4d
- qvI/16cqopVV+5yxHDuleBKCnYtFnLYXUmHQ1vafK6DediRcHTnF6RtrDMRTABnTNM4BkHf8kg
- vecSOpvYDCy39SQrKAkeFYLxQglTg0uHtuN5/ev6ey7t/xdDP4rxxbEufu89b+sDnvZ8gsxU0c
- Mqo8pLJmDQIhMeUS9mXfh/yicxRg1hgXG5itTjV1oByTeIe5BqTd4wz2MRkxcBE4Rha7/wfzZo
- F9k+zpmLMOBMsVNDiGlNLbPNxBjVjiVuNDEGCWGOwwITaxKBiUcUkpbcSXVpj+o6J7W8z6IqlW
- Dsxp6xiv7Bpmr4ACfGAXKYCAAA=
-X-Change-ID: 20261007-dwc2-low-power-fixes-stm32-0c1e5e68b252
+Message-ID: <20261209-dwc2-low-power-fixes-stm32-v8-2-d8faa41e00f2@foss.st.com>
+References: <20261209-dwc2-low-power-fixes-stm32-v8-0-d8faa41e00f2@foss.st.com>
+In-Reply-To: <20261209-dwc2-low-power-fixes-stm32-v8-0-d8faa41e00f2@foss.st.com>
 To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Greg Kroah-Hartman
 	<gregkh@linuxfoundation.org>, Douglas Anderson <dianders@chromium.org>,
 	Stefan Wahren <wahrenst@gmx.net>, Artur Petrosyan
@@ -127,147 +123,104 @@ X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
  (10.75.128.133)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DU2PEPF00028D00:EE_|CPHPR10MB119360:EE_
-X-MS-Office365-Filtering-Correlation-Id: 213f71c8-8249-4c75-9e0d-08df56092d02
+X-MS-TrafficTypeDiagnostic: DU2PEPF00028D00:EE_|GV4PR10MB017102:EE_
+X-MS-Office365-Filtering-Correlation-Id: a0d6785f-0f05-40d5-4f45-08df56092e31
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|7416014|82310400026|18002099003|56012099006|261026140227099003|261028144727099003|261102124527099003|261026121527099003|10067099003|261021123027099003|261021121427099003|261102123227099003|261022075727099003|261022105027099003|261009223027099003|6133799003|11063799006|13003099007|3023799007;
+	BCL:0;ARA:13230040|23010399003|82310400026|1800799024|7416014|376014|36860700016|56012099006|11063799006|3023799007|13003099007|22082099003|261022105027099003|261028144727099003|261026140227099003|10067099003|261021121427099003|261102123227099003|261009223027099003|18002099003;
 X-Microsoft-Antispam-Message-Info:
-	GxEbNT85e3JFZlUAD12jlt8C88YODcXZF0Xky4vESmg7vt6mikBr/PDmd4TF8NrSIj6m0SeP3oJ3wQEdTliyqKVUYJ0XNe6PIRAkd2Qfz9I1YYlaxsW5iws2zh6naFfAMdKSLg/AfR7zxWVbCR36x3W+nCu9DBoXB+uOo8ZGSVSRnIAmIMp7XUKNVi/nGZ/Qhrs3o/uBcXa6X/YnaVC7em8A3VnLpWjluEFprcxua9PNkepDKFjtroA5Vn7jDfuPd3dlcJuD0jC3yJtbJOC7AvI0uL+/pb1D4zGzZ3iaBOcRi71Nfh8vQ02vZ515OzCO33UryQBub8SvgHb82bfbJDbfSLEJXv5jdZYnAK2Le401ntKDAwHFzmu7oo04ImkaiFocc2q4tYgWHtScGJkZJZ54jJbA+buSOQLgxzXvCVb0+MlRLTt0czMsfNuLXQqbkKo1+GqI+kV+jCd++vYTmm87JCEibah2vpVvhJkGSO5tcU5pKrXjuGOUL3BeFByC+LSLLeMLaP0tCWPsvKfHZ9OumbHMCtfQ805FtlgoVaIas6JRP+7lcDYP9dBCzHg59iqjuo+kpz0rRrwqKB1m1SPIc1e7b3qrnVVt9D2aKtAdTHZFr2/VxhZ7VFa7Z9H4/x0BKIgLuC8n7o16LfhD2w==
+	QgcJlUSdXnRIajcrYrwWuUhrZKsRsw5OHCmT7F1Ncu9NnAP/mrE/x9SBot9pjkzS/K9akrikeQAqGpZPJr8oKKIE8nL1Pn6M1f6zLOMB/Yi1lJrsLb4CRQdPfWSYFEHNoh6HZnZB9AjR0MT90pvBN3aysf1ScKUg33g4VKix2k3+uf2VqKzMTG30+ajRyXYBUwe/zA3rEyawiWoi+efmy5zx8pl37pmJ4oXVmDdRLS5SAhkpzPPGVD//P+wSLXoTwJkRDawVs+ioQqUt50+7rica86bqRau7N/2V7yakbDqyxjkqtd6jgai0u6PYo8F0DJzSO/0hvmdCNeSGcp36v5VIO8ZhBtBSH5vgSCUiyCSlGslI57YeZ0FwMV1tyI9uczHEkvupxdSkMes+9/0tp7rLGx5uYPUK2Ccc+JYRvBZkni5JpGH6MiHLP+U48v6pLFrcquZZPNHd4FiouLv9Z0QfV01k/YmvRVUsr0DeX+of1S6YtrznoVBRoiH1mwz+6nhlfoYFSF9ui/LW9Ot/xAak2JjJiXxQhfutruqhfabE0ELp2PFBHXGgQCK0+rc4cdKTVm0HgFnZstNW1/yr69VXeGEnQCds9ffICoXQxWUoF1NLX8FvQZCk++43u512ypBzlHE2sgf4UC6w4NhnKw==
 X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(7416014)(82310400026)(18002099003)(56012099006)(261026140227099003)(261028144727099003)(261102124527099003)(261026121527099003)(10067099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022075727099003)(261022105027099003)(261009223027099003)(6133799003)(11063799006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(7416014)(376014)(36860700016)(56012099006)(11063799006)(3023799007)(13003099007)(22082099003)(261022105027099003)(261028144727099003)(261026140227099003)(10067099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	pGTkB6AKPgo85aACtdzW/R2F3MK2cjyCYMxkV6Q+NuhaAcnEBaC58h3TfkZ6a2nuLkE6Si4rF2keCixPyZ0X7gtVcNwzJ/la3GJZUn2xU63avU8OTDk3CLpFW+gMd6iY1W9eQSpwKBrUE+zvGUhVmRqNvdVNzE3c4BUOm8mV5ewKtJRnwtT8gko6znWTW5kt1rmsMn8m7ms5ullrVLeOxWPL9NgGwnRYYg+HbewwOn8SJ5Aho0gOwAGZ09Sj3XWmmh+Vq8ur6F47m1IwXjtV+OegMlBEo7lLzdMzrycxbyl6Dprg2SzIamHymD40s6Rg5Wclop07Z8MS8dGrZ2SxGKIETbAVOmvIHhRbjt0yMs23bvQb+pT8xoHxETjcK39hL18Xd5QahaXBpzJUy9yGj10GLALBQ0hAHvNEV2UtOsAzVfYisqKz9tTwsVovHgMG
+	foGF4/ECkoZ2AWN9YUVXD/k95vGIbdOWrl6NUrlr+1ymtJFIHIXoPc9apDaofR2yYEDK1l5SS7JQscY03g2toInBhiBJESu1z9vJvSy27lPIhnZ7WtWDw4IGRX5wganCCzwK5jjAjJicZsNACBtlKHln8ZsTp9bnRWcV8bC7cZq+3YmIv6/u7LVd7TI58Oq57cvxcBI0Q3LePmq0a1f8WI9oxqSd/DUw9rOiwP0+fzyXEGvQ8WzOu4N7IqgwpZ0mCs+ThcH3+uG3n6ZYNzR19IFt1eceF6dPqvvwPdYeSUQjEYvksyF7bZtDtdFJrYq0b3MDE98WWUm/oYqJquSdYycmQhgLBiIOmVC8zQMW00iDEUhq+T6mTPWvoi114zDkxoOCx5xcHi2rnk9EGzHk7DveyHV9hpqsGjwgaGhQhIR5SEpcrVSsBHb6cWcI62Le
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 15:29:11.8610
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 15:29:13.8449
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 213f71c8-8249-4c75-9e0d-08df56092d02
+X-MS-Exchange-CrossTenant-Network-Message-Id: a0d6785f-0f05-40d5-4f45-08df56092e31
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	DU2PEPF00028D00.eurprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CPHPR10MB119360
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR10MB017102
 
-This series addresses several hang, bad_irq or re-initialisation issues
-found on stm32mp1 when going to system low power (stop mode):
-- First fixes can be reproduced on stm32mp13 DK board, stm32mp15 DK
-  and EVAL boards.
-- Subsequent fixes can be reproduced on stm32mp15 EVAL board that uses
-  an external Vbus regulator and stm32 dedicated detection logic.
+With usb-role-switch, dwc2_ovr_init() enables the GOTGCTL overrides at
+probe. After register loss, dwc2_drd_resume() restores them only for a
+host or device role. With USB_ROLE_NONE and no default mode, they stay
+disabled and the core reads the raw PHY session signals.
 
+Re-enable the overrides with no valid session in that case, as at probe.
+
+Serialize the GOTGCTL override updates for all roles with hsotg->lock
+to avoid losing updates from the interrupt handler or role-switch
+callback. Release the lock before dwc2_force_mode(), which can sleep.
+
+Fixes: 3ad02e0e5241 ("usb: dwc2: drd: restore role and overrides upon resume")
+Cc: stable@vger.kernel.org
+Closes: https://lore.kernel.org/all/sashiko-outbox-233807@kernel.org/
 Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
 ---
 Changes in v8:
-- Add two patches: preserve retained hibernation/partial power-down state
-  on resume, and restore role-switch overrides even when session status
-  already matches.
-- Harden PM-domain recovery error handling and avoid sleeping under the
-  gadget spinlock.
-- Move recovery interrupt enables under the lock and clear stale gadget
-  state before disconnect callbacks.
-- Track lost endpoint state for deferred disable after a role change.
-- Protect resume override updates with the spinlock.
-- Enable STM32 detection before restoring role-switch overrides.
-- Retain the HPRT0 power guards to avoid introducing a VBUS race.
-- Update the STM32MP1 interrupt-storm Fixes tags.
-- Link to v7: https://patch.msgid.link/20261207-dwc2-low-power-fixes-stm32-v7-0-fd6360a5950f@foss.st.com
+- Protect resume override restoration with spin_lock_irqsave(), releasing
+  the lock before dwc2_force_mode(), as reported by Sashiko.
 
 Changes in v7:
-- Reorder independent pre-existing fixes before the PM domain recovery
-  patch to ease review and backporting.
-- Return to v5-style register-loss reinitialization instead of platform
-  register backup/restore; keep normal low-power restore paths unchanged.
-- Resume the host PHY and disconnect pending URBs before HCD
-  reinitialization; clear stale state before enabling interrupts.
-- Squash stale-state cleanup into the PM domain recovery fix.
-- Drop redundant global interrupt disables after register loss.
-- Factor dwc2_resume_mode() in the peripheral-mode restore patch.
-- Avoid device FIFO register access in host mode in a new patch.
-- Clean up endpoints in software during gadget role-loss recovery.
-- Restore role-switch overrides for USB_ROLE_NONE in a new patch.
-- Link to v6: https://patch.msgid.link/20261125-dwc2-low-power-fixes-stm32-v6-0-d5df33b93eaf@foss.st.com
-
-Changes in v6:
-- Instead of reworking the PM off recovery, rather add registers backup
-  when in clock gating mode, and rely on already bakc'ed up registers
-  upon recovery, as discussed with Stefan.
-- Split PM off recovery fix into several patchs to ease the review.
-- Address Sashiko findings seen in v5.
-- Link to v5: https://patch.msgid.link/20261117-dwc2-low-power-fixes-stm32-v5-0-0f197e0e6362@foss.st.com
-
-Changes in v5:
-- Address Sashiko comments on first and last patch
-- Added one separate patch as last issue raised by Sashiko appears in
-  current patchset but pre-exists.
-- Link to v4: https://patch.msgid.link/20261113-dwc2-low-power-fixes-stm32-v4-0-08a8c962a09e@foss.st.com
-
-Changes in v4:
-- Address Sashiko feedback on register-loss recovery: add
-  dwc2_hcd_restore() to reinitialize the host and clear stale state;
-  disconnect the gadget and clear stale endpoint and low-power state.
-- Fix the HCD resume race by holding hsotg->lock with interrupts disabled
-  across global interrupt enable and dwc2_hcd_reinit().
-- Rework VBUS handling: track the regulator enable reference with
-  vbus_supply_enabled and a mutex, keep external VBUS enabled across
-  system suspend, and drop dwc2_vbus_supply_restore().
-- Track STM32 ID/VBUS detection enablement with
-  stm32_id_vb_detection_enabled.
-- Link to v3: https://patch.msgid.link/20261106-dwc2-low-power-fixes-stm32-v3-0-68d2a0e9bab6@foss.st.com
-
-Changes in v3:
-- Update since Sashiko comments
-- Add a paramter (need_restore) to gadget resume function based on
-  canary detection to avoir possible race on lx_state as raised by
-  Sashiko
-- Add a dwc2_vbus_supply_restore() to check regulator enable state
-  during hcd resume, to enforce it gets restored along with PWR bit
-  if it has been turned off earlier.
-- Introduced a new patch for a possible race in hcd resume, with
-  HCD_FLAG_HW_ACCESSIBLE not being set, but host interrupts are active.
-- Refactor stm32 vb/id detection, to rool back in case of regulator
-  disable fails.
-- Link to v2: https://patch.msgid.link/20261013-dwc2-low-power-fixes-stm32-v2-0-79865a4f1b63@foss.st.com
-
-Changes in v2:
-- Several fixes or commit messages updates since Sashiko review (see
-  changelog in each patch).
-- Add Thinh instead of Minas to the recipients
-- Link to v1: https://patch.msgid.link/20261008-dwc2-low-power-fixes-stm32-v1-0-5b303df762e6@foss.st.com
-
+- new patch that fixes a pre-exiting issue raised by Sashiko
 ---
-Fabrice Gasnier (14):
-      usb: dwc2: avoid device FIFO access in host mode
-      usb: dwc2: drd: restore overrides when no role is set on resume
-      usb: dwc2: fix a possible interrupt storm in hcd resume
-      usb: dwc2: fix a possible interrupt storm on stm32mp1
-      usb: dwc2: hcd: fix possible successive vbus supply enables
-      usb: dwc2: hcd: don't disable external vbus in system suspend
-      usb: dwc2: keep TOUTCAL canary valid after PHY init
-      usb: dwc2: fix resume with retained internal power-down
-      usb: dwc2: fix recovery after PM domain off
-      usb: dwc2: clean up old role on mode change during suspend
-      usb: dwc2: drd: restore overrides even if session is valid
-      usb: dwc2: restore peripheral mode on low-level enable
-      usb: dwc2: platform: fix stm32mp15 detection logic power management
-      usb: dwc2: drop redundant ll_hw_enabled checks in suspend/resume
+ drivers/usb/dwc2/drd.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
- drivers/usb/dwc2/core.c      |  17 ++-
- drivers/usb/dwc2/core.h      |  27 +++-
- drivers/usb/dwc2/core_intr.c |   9 +-
- drivers/usb/dwc2/drd.c       |  40 ++++--
- drivers/usb/dwc2/gadget.c    |  82 +++++++++++--
- drivers/usb/dwc2/hcd.c       | 126 ++++++++++++++++---
- drivers/usb/dwc2/platform.c  | 286 ++++++++++++++++++++++++++-----------------
- 7 files changed, 427 insertions(+), 160 deletions(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261007-dwc2-low-power-fixes-stm32-0c1e5e68b252
+diff --git a/drivers/usb/dwc2/drd.c b/drivers/usb/dwc2/drd.c
+index 1ad8fa3f862a..bfbec02b3efd 100644
+--- a/drivers/usb/dwc2/drd.c
++++ b/drivers/usb/dwc2/drd.c
+@@ -39,6 +39,15 @@ static void dwc2_ovr_init(struct dwc2_hsotg *hsotg)
+ 				(hsotg->role_sw_default_mode == USB_DR_MODE_HOST));
+ }
+ 
++static void dwc2_ovr_session_none(struct dwc2_hsotg *hsotg)
++{
++	u32 gotgctl = dwc2_readl(hsotg, GOTGCTL);
++
++	dwc2_ovr_gotgctl(gotgctl);
++	gotgctl &= ~(GOTGCTL_BVALOVAL | GOTGCTL_AVALOVAL | GOTGCTL_VBVALOVAL);
++	dwc2_writel(hsotg, gotgctl, GOTGCTL);
++}
++
+ static int dwc2_ovr_avalid(struct dwc2_hsotg *hsotg, bool valid)
+ {
+ 	u32 gotgctl = dwc2_readl(hsotg, GOTGCTL);
+@@ -216,6 +225,7 @@ void dwc2_drd_suspend(struct dwc2_hsotg *hsotg)
+ 
+ void dwc2_drd_resume(struct dwc2_hsotg *hsotg)
+ {
++	unsigned long flags;
+ 	u32 gintsts, gintmsk;
+ 	enum usb_role role;
+ 
+@@ -230,11 +240,17 @@ void dwc2_drd_resume(struct dwc2_hsotg *hsotg)
+ 				role = USB_ROLE_DEVICE;
+ 		}
+ 
++		spin_lock_irqsave(&hsotg->lock, flags);
++
+ 		/* restore last role that may have been lost */
+ 		if (role == USB_ROLE_HOST)
+ 			dwc2_ovr_avalid(hsotg, true);
+ 		else if (role == USB_ROLE_DEVICE)
+ 			dwc2_ovr_bvalid(hsotg, true);
++		else
++			dwc2_ovr_session_none(hsotg);
++
++		spin_unlock_irqrestore(&hsotg->lock, flags);
+ 
+ 		dwc2_force_mode(hsotg, role == USB_ROLE_HOST);
+ 
 
-Best regards,
---  
-Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+-- 
+2.43.0
 
