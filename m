@@ -1,65 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.203.112.117
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850799;
-	b=BuurcW5ptF9lKpZib++F/q8Gf5ZzY/6qLDZfhsYvQu2MnnNII74DOUqgvIhoMW4k7SX5
-	 4uWrIkBMtq9Em4CFpVIOGnmSUF7PCrSDy63IqYTXfLpFQS5c18c707GbW3EMLw+03SxU2
-	 Tq0BAtbuvc2vISMEYmI3knaBqk07bOirtBA7ts1ZhMBZV7C13JIbt7IV+Lc2oxIPXCf2M
-	 fb04xaq64SkeY4iT7/YRY4bAGYdg7oAlQ9uBlpRVYhLnDVc/XJ2Q8QW9da3DAq9zYPsKk
-	 3/dCOTiMDrQdRP153LSWHM1UkW1cwuvio31NrHTDE1wt1ks6mbaZw6VEfVC3TL+Akbw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850799;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=8INIRf6nhrEUuTK0Y/dFUYItmJuU3H6OvwfXSi9XCqY=;
-	b=5rRWs1i2P9/fhnKT6plrVf1OT2+pfExU2nXbn1RZevNkvO5RxcxbDeOMlE0hdN6jOHH0
-	 U+t/PXHqKnAaN5K1zn6ThgYVnLI21P66wCG75OgmcEbo9vxSqedQkf4ZBM5i80XX4Ea4R
-	 g66Uega3OaPA/Myqnjx+WxCruGxUAvS9heHvpHfT7tehTHkNM43AiH60CvXleEPco8mtn
-	 oD4IPNXhNu6bRyGbZDrfb/cixzm8z6GCaeadF7/EWu0qcl3BpS+pBCbsqboI68jC2HxGE
-	 GUj8xc1ZSPQR7EkMfoywPeA+HVsKULChzq/rFqKpVVEIKXMo3gn5UY/1ZaINmTNRmcg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=naghdbishi.com;
-	spf=pass smtp.mailfrom=naghdbishi.com;
-	dkim=pass header.d=naghdbishi.com header.i=@naghdbishi.com header.a=rsa-sha256 header.s=mail header.b=PlRVxJqa;
-	arc=none smtp.remote-ip=116.203.112.117
-Received: from box.abkenar.net (box.abkenar.net [116.203.112.117])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796851023;
+	b=f6DG+bUeWQjMKZUh947seoMRYJgoU1ns6YBpVG8h1CwEyn0dAUGysYIiosC0LToM0Fkj
+	 ln5u44o/SxyZp16dnPZ5sgpxbCp06goJFrUbnFeKR8Wp9PHPVh8YTodgOXNhW4+bmnRXM
+	 TpE2tZaNfHv3dSkNTZ/hRJ8nYC5PyAVrNdUSVKi/akpUFf/wkbKto+0XnnfP9dorofpCm
+	 YXC2DZmAeOcD7cZSZ/dBsphbXFevlbjl/TMkJkf+/90nG/sZE2V0Uk/61j3eZj3yNWbGY
+	 K81Gy2wMakFUkomDs79c3Osu1nhIYMQdXwAeVE4cDhbdXTcMYrHEZgdLg/RdmnaLi3Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796851023;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-MS-Reactions:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LtQraPd+YZZIuksrSs+7zR41Q/uno0ykYDVijb8jbOo=;
+	b=F2G4TzXm6wxPJbKrZr2W++/UZxprNnCI/9WsopgGReNyVltqXevpEYMJKNxkHolNWYXg
+	 38s6qEeBgdIKX6ASpsNP7MMeAiBBN9DpoOOjxxKpPpAWyqd0v9ETyr9xvOARirJEz9tFG
+	 U5cbJ6zPOnGP5wYoC/mj1CWfWcQGpPQ/6+l0oHHZAVLnxHYb3jCf6xjDWy1ocUOdgnmLq
+	 2SsGtiWILvQuSNwOlIBtHld6o505me9feg/TOT7m5AIg47jkkT/Xl4yiT7Ow6eyRguDOC
+	 i4N+SRkfb7yPkatb5ykW/8Cvd31v35qQ3d1a5jKC+h5VAjWGZg7mTC86x0W2+0PJFXg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Vn8Bfb4l;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.10
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011010.outbound.protection.outlook.com [52.101.57.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE860606A323;
-	Wed,  9 Dec 2026 21:13:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE860606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=naghdbishi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=naghdbishi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A72606A31D;
+	Wed,  9 Dec 2026 21:17:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1A72606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=naghdbishi.com header.i=@naghdbishi.com header.a=rsa-sha256 header.s=mail header.b=PlRVxJqa
-Received: from authenticated-user (box.abkenar.net [116.203.112.117])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
-	(No client certificate requested)
-	by box.abkenar.net (Postfix) with ESMTPSA id 3C4AC3F52F;
-	Wed,  9 Dec 2026 22:13:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=naghdbishi.com;
-	s=mail; t=1796850790;
-	bh=DCt0k11vZsfgptM/clW2vgu3CzWBBhFvUaWn1DgZQNU=;
-	h=From:To:Cc:Subject:Date:From;
-	b=PlRVxJqa6fPQkxvW0/3BCq9NRSeLrClQsXrefEm0GMlNwsKbZjG6vIvvgTQ96l6Zd
-	 OC2vJrt4eCaIeT8frNZtNfxgk55pcSLZnJ0rpFUi4UMDjwgZqlfRlmhC0smhSwK5Hw
-	 yXRuBVJvA1oTCRB6fjwdXYr5zG4ixbwb4g855aT+uJW28zuPWL9vfrAOFA9wpP4zzS
-	 MPydvUGcO5ASPUx+wHCVaJjy8K42ev8jQMO6OC+3R1fBDn0h74YdelQYKz69Yk+Rq6
-	 LwpBai821C3+ePiTH+kWxMwfRmFYj08PR4VO6jW46nSgguLP40F9Cqpd79MvYW7pQg
-	 EZ4N5n/Z44ktA==
-From: Hossein Naghdbishi <hossein@naghdbishi.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Maxime Ripard <mripard@kernel.org>,
-	Alistair Francis <alistair@alistair23.me>,
-	=?UTF-8?q?Myl=C3=A8ne=20Josserand?= <mylene.josserand@bootlin.com>,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hossein Naghdbishi <hossein@naghdbishi.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] Input: cyttsp5 - enable regulators before registering cleanup
-Date: Wed,  9 Dec 2026 22:12:50 +0100
-Message-ID: <20261209211251.22607-1-hossein@naghdbishi.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Vn8Bfb4l
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=HKRkkicEvuVPgSMTfP2IEvRbIRnBeaHBa04wqEGDCdkr20x2K7WN83MTN2Yeu29zigQ43FAOiNSMbiYU8E2j1lgKgk0oeoCxNJ6pE4L002qYysoief6MQMjX8ziCHdpic6Z8b7T783rrkyD2+wDYjf/rqBInCVlP/RNv1XOs5qFUzw73L0shVuxZHql5GV3ozrDMlCY5Kvvp0v2wsSDeX0urvZ/w4bb+BarHfo92G5jJ7EMDqrdx5523UM1Uy3xQVNEfBwnSXEVFRgm/Rtd2gv/Z1tYTFsamhFyH9xlUQ6w3uj9cadlk9cd8rGstdqg1ZdYSuOyf7Esbe6h7sm5znw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LtQraPd+YZZIuksrSs+7zR41Q/uno0ykYDVijb8jbOo=;
+ b=kGV+qfsdwp9A1lIFyopQkEF81shyXcOjvzVKzhhrTaPqGQdF3Z2AIVjcjRrUlux+MvGpsqGHDfc7i8WWA7b59PQXrMGk4FUWwLg9p5ivfGTjt8hPvwLIbAB4+OYTjSBsc750HXYVq2P98RVcM01qJdUb7Mi/bac9wEOqAEeXe8uH/J1oWEdEaxLVsE7Xgb/evYLkNxbCUH31E2Ek6ENvahRUlEBYIKkX2+9pQQoRHF+HQXyFEDBrHUXWfoBR0cvaxovZXiH6g9b7aaaAY2ReBClgLTIzXsT7dvXQNTDzB0GRHgoOQ/NUF+trk9qMsK4rjrDpm1oAFBGGtncE+qIHKQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LtQraPd+YZZIuksrSs+7zR41Q/uno0ykYDVijb8jbOo=;
+ b=Vn8Bfb4lqvmy1l7uadkG4gVhBE3yIF8nFON9yeAguTtHoOOEk8UnBXExQgojPzjTDrcp+RmdrupvQFVjVcp1qkqgD++MhI5dSo1DMgaTvleUX/6ddB65HKjjns0Xj/SjpGP00ZaPeH6lqGi+yqEu2xHq4GrSDoBupTxBxpJ6jNuaLeSyyWP/1fm6/LBO5Qb4an6PYQ6oVVxFJ/D4jMMG0WsxHjLuqDGX0cYTgZTYPVq8DgnIgfSI2DDB5uBoQFKwTHGeiI0NkEZRRtDTngySbBrCA9pKbDmuwrhSHPkopj6eE+b/qcgIKvuaILhLLX1C1u7ZIOMyt0JEO+j9iTAmAw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by DS7PR12MB6214.namprd12.prod.outlook.com (2603:10b6:8:96::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 21:16:54 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
+ 21:16:54 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Jan Kara <jack@suse.cz>,
+ Kiryl Shutsemau <kas@kernel.org>, John Hubbard <jhubbard@nvidia.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org,
+ linux-cxl@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] mm: use release semantics in set_page_refcounted()
+Date: Wed, 09 Dec 2026 16:16:52 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <B7B70271-A517-4096-BDCD-285D8FA79989@nvidia.com>
+In-Reply-To: <20261209-set_page_refcounted-v1-1-9608eebc4f7d@kernel.org>
+References: <20261209-set_page_refcounted-v1-0-9608eebc4f7d@kernel.org>
+ <20261209-set_page_refcounted-v1-1-9608eebc4f7d@kernel.org>
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
+X-MS-Reactions: disallow
+X-ClientProxiedBy: MN2PR05CA0061.namprd05.prod.outlook.com
+ (2603:10b6:208:236::30) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,59 +106,157 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|DS7PR12MB6214:EE_
+X-MS-Office365-Filtering-Correlation-Id: e75a19e2-25d3-4abf-f031-08df5639c029
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|56012099006|261021123027099003|261021121427099003|261026140227099003|261026121527099003|261022105027099003|10067099003|261028144727099003|261102123227099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	uE6Nm4WXL2Rj/YjCbRuWF3ApmOdyPrwnDXnwLsgpNJI/D9AUpjCCdsjnlVs4SvWYWPSCGnjqMP++95pB2zkHLI2ptOmYCPCyqwVZXR8P2BgPx5ytkv2JT45WtWHMgHx51Skjqx1xL64unPn15MBuyE3L1AzeYwf3r74WRy3FeJPLaiFa32YbEgeWjxeAWzUtrK0VJgdfTw16DE2S31GpL/ZOAj7tRo92HPj0qSbJWyuCR1bD/52t1DC9Ut/xPji+tLZmS+YdJzhveurJKfFXHeyZv/cb0AfK7p86K76V1jVmSMJcBIxwt3K1TXbjJZUri1pU3RrlUy25MYyrdx5ugZxPnlpHI2P0wO4LbS/ixB2F5KV/fsslCT53lmOvzJ+Y6QN7m7xUJLBzlDsxApCBs8fGnc/b8u7vi1hsmVkqHwZOumrNt0yjatUOtVZ0K0VJFGXQO3rLuCRb2u8qeJrQiVOR+x+DiGvqNXYYBLEMw3At0Myp25ZFKSZ6NI8uEO7M8m9zCIJVp577R03UJwwapl/3iiDXefc6DJxBLj0A9p6FI4J8Z5fWc1hw15Ydp74QMTSswz6mijiss0rE7EuOnFVZPIdsBhhPwrlPeD3mDSPzBcjVH79TEB/OgH9RSy/NQZ4NKAFJlhLeca4X69aBCIGzL/kCAKYxse1lAeqFbGI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(56012099006)(261021123027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261022105027099003)(10067099003)(261028144727099003)(261102123227099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?ETSXQCKuYwusUojkZqS5/UQE1dIhX1mWNFM98iayBLEuHPTy0GPd0cBK7jlL?=
+ =?us-ascii?Q?/616l333irfL5kcRrhZCP9BW70n1O348mm9Po2gDR/BIFU1VkUhdVjHCs7rH?=
+ =?us-ascii?Q?cyiJR0zPjErisJWkwF4Z6j5nFdQilgSAQ4aEEUykiB/V2MfQ+wvm5/ENpa7/?=
+ =?us-ascii?Q?BQIxwgae9xhc2M+BiAaPXlQTHU8TVByRRcsgQOekQN6rspRhFRiB3zY39ALe?=
+ =?us-ascii?Q?XdQGlk7H++hoPJGnuSnmNnvKa4GX78ONpId/cOCrsYWoqkZwKSlGRJ/ucdQM?=
+ =?us-ascii?Q?Idel7GDjEK0STIAE7nP2Xf5Wylkq2hDOH/d08vyCq9sEPXvfWnY7POGIoQ9L?=
+ =?us-ascii?Q?YBRyBl1dI28KMEibWqIT0nLF9J3ywqqCsjtZBsHoDp5kAcBc5UnjSNTOPX5J?=
+ =?us-ascii?Q?oph6CHKyNPjEHzasArXBOIHeSBNuXRxj163lsft3gZrLtanLf2XviOkBip0Q?=
+ =?us-ascii?Q?//gLbdJSU5ls7XVo5C1yCZqlEhq1XpsjsRzfdCLnFKE1sigENIG/YJfVwo95?=
+ =?us-ascii?Q?aSoV9o/ZvoP1/5j1SkUtPC3eJX0T4zwODGqS0S6zyE52TxTwXEtXQFaB8SGL?=
+ =?us-ascii?Q?5jiLoEigLkReEANYFBwnWtsImMZRvnrg61GJtggQuodf6XEYm/ax0uJHDrcF?=
+ =?us-ascii?Q?X5tVkSb/upp+Vnnxv0pjLkzLzjbe9P+aEly3BHsi2D32QufBe3bNaW0vEedt?=
+ =?us-ascii?Q?E27i3VckaOJwD2PjjtxGAhU2aqZPkF5Ik9MiWwPE5IMnmf8CYWO8FA6CEO4g?=
+ =?us-ascii?Q?XXo9qfWB09jfk1SSMUZ1E9byxxNgAo3ahM0A9rQoewPC29S2Ats8/zCUyWmy?=
+ =?us-ascii?Q?gWERsJpx7Q3V7KW4yRVTXAu84VaALGv2G1ooiYvDKWMZu2WD6ho3ojSRTy27?=
+ =?us-ascii?Q?M8jeMim2HQ36ZquSo8aRyFI8FvIQIssoSSwnRq9j9mVP3QyNsRBpg3iDwBru?=
+ =?us-ascii?Q?uwzf994XJ4+AWjgmTOf3ttcIbJlCpDJex4QvwDvqadKSWH+U2lxDexx8n24i?=
+ =?us-ascii?Q?8drQOaIDk1+7fVxoNWAQe7hWQOwo4JXz8ijSVh9OKuout+I+FmACqUtIIv2X?=
+ =?us-ascii?Q?pFxmPeutHcTXIKSEl6cVnPidcqcIWGBtdUbgTe2k97XXNlYi7UNFnlmwNkdJ?=
+ =?us-ascii?Q?y+XfJushV+AwuThpwwclVA2Uy3wqN3c2mGOPx9BRoKRtpmyJJ2q+8uhj2u/7?=
+ =?us-ascii?Q?6mHL6TlSheETP6p5dUip9nhp2fGPsQof1AoOonC/9pCj9VeakDYuwmOXqRFy?=
+ =?us-ascii?Q?TDb8vyRy3nH/78KjvTU8LwqQojhmkcBqZf+9qSrgEdPk6bOAP2y+2Zwukv+e?=
+ =?us-ascii?Q?XitXc9XS0dq0L5pQnLcWXF9mXHnsevtHSc99lCXG1G6WqX1SZZwMV2feqFQN?=
+ =?us-ascii?Q?lVwwnBQDVmQtoRv0qs3yJi/+v9zQjqAt6mx3s9/ze5TTvjgEgcG6qx1OOh9S?=
+ =?us-ascii?Q?jS8cTM8xcPjv8wEy3ul/e12ojkZvSWHZj6adZtcTRePppLFvi2J1fGDGc43y?=
+ =?us-ascii?Q?z47HrXXUvHubGrcniK9yam6aBcEWbs6SPDTsFCT+trO+ytVk/a0A9DRG61wV?=
+ =?us-ascii?Q?Cb2SKJlf3ddPvtj+VjeSfNCB1UcmBM5kATazkwYYrvwI4wrFIlzmoT37CjhD?=
+ =?us-ascii?Q?udIT9lbu35HTTR/OH6HXsnzffW5c34l0xNDvjLxHIMJTzHHl9acLU5DysX2g?=
+ =?us-ascii?Q?5PrmhclWs256GwB7S2/UR690TPt2VFsPZjbN66+YP3jwBK7V?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e75a19e2-25d3-4abf-f031-08df5639c029
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 21:16:54.7925
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: tnmsPgyrHdqtUQxZfKrOSyPFoFMRJ9OoNkwkH5ryI6kQBqcOVsdFnHTMsWSDPYps
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6214
 
-cyttsp5_probe() registers cyttsp5_cleanup() with devm_add_action_or_reset()
-before calling regulator_bulk_enable(). This causes unbalanced regulator
-disables on two error paths:
+On 9 Dec 2026, at 15:20, David Hildenbrand (Arm) wrote:
 
-1. If devm_add_action_or_reset() fails (e.g. -ENOMEM), the _or_reset
-   helper invokes cyttsp5_cleanup() immediately even though the supplies
-   were never enabled.
-2. If regulator_bulk_enable() fails, the regulator core unwinds any
-   partially enabled supplies before returning an error, and devres
-   teardown then invokes cyttsp5_cleanup() a second time.
+> When we hand out a refcounted page from the page allocator, we can get
+> speculative references as soon as we set the refcount to 1
+> ("unfrozen").
+>
+> Users like GUP-fast expect the page to be fully initialized at that
+> point. For example, they assume that a compound page is fully
+> set up (especially _pincount initialized and can be modified).
+>
+> However, set_page_refcounted() uses a plain atomic_set(). Consequently,=
 
-Enable the regulators before registering the disable action so that
-devm_add_action_or_reset() only runs cleanup when enables are held, and
-failed enables return without triggering an extra disable.
+> on weakly-ordered architectures, we can get a speculative reference on
+> a page before initialization finished; for example, GUP-fast can then
+> corrupt the _pincount, or leak references on large folios.
 
-Compile-tested for arm64 (W=1); error paths verified by code inspection.
-This issue was initially spotted and the commit message drafted with AI
-assistance; the fix, kernel call paths, and build were verified manually.
+Good to know this. After discussing with LLMs, I will add one more
+preparation patch to my PG_folio series to change folio allocation code
+to allocate a frozen page, page_rmappable_folio(), then unfreeze the
+folio to make the folio public. Otherwise, PG_folio, set in
+page_rmappable_folio(), will change a refcounted page to a refcounted fol=
+io.
+That is probably also good for moving folio field initialization from
+prep_compound_page() to page_rmappable_folio() in the future.
 
-Fixes: 5b0c03e24a06 ("Input: Add driver for Cypress Generation 5 touchscreen")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hossein Naghdbishi <hossein@naghdbishi.com>
----
- drivers/input/touchscreen/cyttsp5.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+>
+> Let's fix it by using page_ref_unfreeze(), which uses atomic_set_releas=
+e(),
+> just like we do when unfreezing frozen folios.
+>
+> We'll now trigger the page_ref_unfreeze tracepoint instead of the
+> page_ref_set tracepoint.
+>
+> The release is free on x86 and costs a store-release instead of a plain=
 
-diff --git a/drivers/input/touchscreen/cyttsp5.c b/drivers/input/touchscreen/cyttsp5.c
-index 82209bfdf82..4fd94a3a8d7 100644
---- a/drivers/input/touchscreen/cyttsp5.c
-+++ b/drivers/input/touchscreen/cyttsp5.c
-@@ -847,14 +847,14 @@ static int cyttsp5_probe(struct device *dev, struct regmap *regmap, int irq,
- 	if (error)
- 		return dev_err_probe(ts->dev, error, "Failed to get regulators\n");
- 
--	error = devm_add_action_or_reset(dev, cyttsp5_cleanup, ts);
--	if (error)
--		return error;
--
- 	error = regulator_bulk_enable(ARRAY_SIZE(ts->supplies), ts->supplies);
- 	if (error)
- 		return dev_err_probe(ts->dev, error, "Failed to enable regulators\n");
- 
-+	error = devm_add_action_or_reset(dev, cyttsp5_cleanup, ts);
-+	if (error)
-+		return error;
-+
- 	ts->input = devm_input_allocate_device(dev);
- 	if (!ts->input) {
- 		dev_err(dev, "Error, failed to allocate input device\n");
+> store on arm64. Even when setting the refcount of many pages, for examp=
+le,
+> in alloc_contig_range(), this should not be relevant. If it ever is, we=
 
-base-commit: 0d4a5266e498ac7c25511cb1fa40d5f3c0a600bc
--- 
-2.53.0
+> can optimize in set_pages_refcounted().
+>
+> This has low urgency, as the race window is tiny. CC stable, as hitting=
 
+> it is rather unpleasant.
+>
+> Before commit ee66e9c34fd3a ("mm/page_alloc: move set_page_refcounted()=
+
+> to callers of prep_new_page()"), the page allocator set the refcount ev=
+en
+> before prep_compound_page(), so kernels without that commit require a
+> different fix.
+>
+> Fixes: 47e29d32afba ("mm/gup: page->hpage_pinned_refcount: exact pin co=
+unts for huge pages")
+> Cc: stable@vger.kernel.org # v6.14+
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>  mm/internal.h | 9 ++++++---
+>  1 file changed, 6 insertions(+), 3 deletions(-)
+
+LGTM.
+
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+
+>
+> diff --git a/mm/internal.h b/mm/internal.h
+> index b8b16ec8fa0a7..db4c7aff2e365 100644
+> --- a/mm/internal.h
+> +++ b/mm/internal.h
+> @@ -691,13 +691,16 @@ static inline bool folio_evictable(struct folio *=
+folio)
+>
+>  /*
+>   * Turn a non-refcounted page (->_refcount =3D=3D 0) into refcounted w=
+ith
+> - * a count of one.
+> + * a count of one. Fully initialize the page before this call.
+>   */
+>  static inline void set_page_refcounted(struct page *page)
+>  {
+>  	VM_BUG_ON_PAGE(PageTail(page), page);
+> -	VM_BUG_ON_PAGE(page_ref_count(page), page);
+> -	set_page_count(page, 1);
+> +	/*
+> +	 * Speculative references (e.g., GUP-fast) must observe a fully
+> +	 * initialized page once they observe the refcount.
+> +	 */
+> +	page_ref_unfreeze(page, 1);
+>  }
+>
+>  static inline void set_pages_refcounted(struct page *page, unsigned lo=
+ng nr_pages)
+>
+> -- =
+
+> 2.56.1
+
+
+Best Regards,
+Yan, Zi
