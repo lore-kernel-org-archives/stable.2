@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796789508;
-	b=tYDBkziAwaWPP5JOU+P+VbyKyxUN3ESnvHMRHFj0B9ijWxnnxqPVmtVjsIdTgQaMPNXk
-	 trF8HgjVX2yITFyXG4RsXnhTVuzqSawo/+4pNIHVRYkLEHdJuMkVtou7Zd13hd+dPaZrv
-	 u69ZwpZOFZG/qcJWBhxp3JpzdqmE7coFSpYqt3IFABiL0cLktBALCu5HFokgeQLGyfkfJ
-	 8jGZLJsT3Nc3hJxfwSth4DJqUpcPc62BZDABYZzPZyGgzUcw8rENYJaq9HqCxqehTf00G
-	 uFBGvv4VsOrsjRtqdJkaxHWe1CgRPojFvgIEOMMRPaAgE5GverxRYT+la6wmBSpDyLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796789508;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796789686;
+	b=kj2VOQG1C+ZX1GpaTZrPlDOkGQPnj9BhGaOfsejHq5dczm7lZslcjksXRpvyRpMwFNXN
+	 3FWxv/izfoWvGPXk0YL6PNal/LOvyPXJyNMpQC+jpvGcvj7whLx7hOCv7gpMdbQJYXpGh
+	 +3UwwHFFxJUiMuBMD7LAR9Jm1r+hQToaVbrMWalJZH/2t00kMqZdYPuMZ+NKXYJKGr6cl
+	 TH/L0s6aOzAgkZDgpnTzAZ+gv5jNm64jgeXirpxV7BhSLAsLQPIJorJMXv7pKxk4pafAL
+	 XRTTfSJZr7wHQu2KlPVy+dJJkPhaZWd5QAsM10oqN6UkE3/ZEhcnmc98i5w36GXp0Ug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796789686;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Ls6HfwYPZsoyQ1b8dfvQRlWdmnenfZWksyqqe/kIWUs=;
-	b=qc0BnhvAdH84AZbkDngz6fXdV9aUmvRUtN3Vofgdk/ylgKEipRxed/sE7IUiPqaxf/ay
-	 8MO4zUm6iaXWN6iJ1ZVy05wjFhKRMx/PbDaGZvfxyqRu9dyrs7atQywHHnzPEaWNbzEaJ
-	 kgytwjbYLw/N9khx42Dp5j+PkWukNT/qgG7zm3UOGyB0WCtvR184JjWBOoM+YA+ApUYS7
-	 loT3+otQrlUhRMkmVQbSMr+zlNEi2Id2oA2vz79lK3kjncFwP5FfE6n1gJ29Ln/xE8RoI
-	 I2VRaKUNPNOrCeoEDbSnVLTFoRn7Y0T9+NY/+Dz5064ozpeuA1eDiGN02iFCUTEppeg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=mKjY0GDi;
-	arc=fail smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=CUHMWalWg+z3LFlRMgMNDFIRFZpuWM0LY0cK4oQmgHQ=;
+	b=djsf8rw8nEKatyw1YuDDLexFdtl10/oL6WCR4gM303LIun10DbQdOkkGZgZ0/mKHIHqw
+	 M0Y8P2/CrpVAnY+hZHUR80DUFgWFv7T9RPVOdAQz7h0O3jBdi4KgNiP4XilqlaunL9tjU
+	 7ItPwYjTgA4YyNd86QXxnI2FBcYLo/zKk6WHD4yvMUBHH+Oz4BNy8laO371pkRrSJOwgf
+	 meOKr1+98lVnpwo60J6QGmCvsPqr5WJvJ6Vu4gluKndIvbmH6bI+gCDJNTzUqK7BnrKVK
+	 IReqOV2pBa0m0lsKSFyEUTr1L0NT7uWcqBTA845xXzU5XgkZqlxtoV7tbwHJWdzX7TQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sifive.com;
+	spf=pass smtp.mailfrom=sifive.com;
+	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=dKVSxp+K;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8604606A32D
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 04:11:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8604606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 138D1606A333
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 04:14:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 138D1606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=mKjY0GDi
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b5c0d8a835so6060667b3.2
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 20:11:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796789507; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OflVA7i6dPzd3M7GMGsPes3UAJBbElT3THlRTbHTq7M9LmiR86qKVtC+1+ReRO2t7Z
-         bdaSCqGX9RTrLRLN7boqxUnMZGrT+aLOVicsW62yN1O2HWniAEkRtYB+E8X6yFdTLHko
-         nGrmrhvCs+MgXOm1dYn9XuBX/eCOwD4tysFNrGgL2EpVANP6n5OFtc73etYdP+brR7WY
-         ixVJRL7rU8YW1iyjXgAo7JjSfcIhhGKkv4NgQTeKEr0l8JXPELYVQKpcVTX1MxX6fWqF
-         /zCFbI1XN0NPYcLp0uvrQ29RHZiRgSU2Z5p99iFRpIXP+wIdwlJWPS1PbJPgqYgido1n
-         2LPQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Ls6HfwYPZsoyQ1b8dfvQRlWdmnenfZWksyqqe/kIWUs=;
-        fh=CyBylzaK9K8QMKX0EJh7OheT8TPo1ocssoxh9qNtASs=;
-        b=aOGSiFIyYv52h7socxP6D1Ym23nDrWGtRUOg1WMMdjdojZloIT/IwdIm0lKlisD4BR
-         SjyL46xo9RN9BvkoaTYzD4kOvK3z6KZJSKHca82y3fzYhOg9NUMGVXfDmCTU9u4xureh
-         B5FEc9NMPsNEDVWHMfZqzsZQxCdSrWF0ypvwI7lbCizJVKxOEGJ6O+hG0ZPMQnQUneUN
-         WheAvZbSYVVFuku1lwCGSgpO3vQFL68+a6PPwwkoWdP4Mg+sw7aqke8QUolIGLAENGRm
-         JkVy1/av27rel7WyeObHQ1UiTqLi89dyZp8Bv+HTIZ6xTVncK6ltz7zSJZbnGcmRAEBM
-         cLAw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=dKVSxp+K
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce175672d40so121058a12.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 20:14:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796789507; x=1797394307; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=sifive.com; s=google; t=1796789684; x=1797394484; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Ls6HfwYPZsoyQ1b8dfvQRlWdmnenfZWksyqqe/kIWUs=;
-        b=mKjY0GDif4W2LfWPMWaZp+mgMAYm1/O2kinVg/LhjtIMVYhQR3iNNQW1v2EEByQc1J
-         d6aPca7QcNOpGiv7blknw0x1T2lYngGJWQM1bYezSptaZ3BovTgvQe1XtuTvqd2xgWlC
-         Kf/LIYSzpoqEKzD7jBMtZ3XvU1meL6tH09leg=
+        bh=CUHMWalWg+z3LFlRMgMNDFIRFZpuWM0LY0cK4oQmgHQ=;
+        b=dKVSxp+KxNQGnHvZL62i7JZySLhBzc8xT0BSeXf+0Y+SSgaPrqs3y3mzc7WzSziAZP
+         UO2dbpEjZSEswHtQFwPtqQ+K26SD7BQssa4tmr303AuWb05aCIeb3MT7m33YUtE/2CW8
+         wfEvHiHrlyKj2JQ9j/OH/OsyEEJBmvVnd5z/G27YrquSEnEMYu1p+sU80BV0k/Y73u47
+         ELDQ3FINRVygF93uFyRWVH/g60X5oIl6soFXyjNlmzx204rlmqVpT/g6zKFA4iqshtO/
+         C4FHr6T9InvNjirIHRXIYUQ+JlPigLAkixBfC8768XlLbxtoniBkmrsBpRXFuggLrFTx
+         pcUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796789507; x=1797394307;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796789684; x=1797394484;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ls6HfwYPZsoyQ1b8dfvQRlWdmnenfZWksyqqe/kIWUs=;
-        b=g2NtAG84ax+7GNCU0Gpq67bBsGrHjYYJs86rtFexp9rw4RyHtDNVUrsQGgFtfnKMQC
-         NnD09/Z0iJrxsTHGRGuuEoJtNUhk+IzXct+3tJLpEJu9OpgUqK94WzOTgW46RQVmwIGT
-         Xl1OKpe6HkVcHMVExkuucKA3L0+75kIme33gV+YTTFaCbr97RgJBBQpyw2VrmJQ8RVu2
-         xD1P4NlsNPGdWNnfw3GLhOatTtIPNJV9xlAzvacZ10fDViD11Wa5DLyX1a7MlGuS+Mwc
-         /jlr7HwaOUNrUx9RfatVlWoSENLpRIXPiBhxTKwHTHDVYB2+xxK7UzlcPvpZNxYetWFb
-         wE/w==
-X-Forwarded-Encrypted: i=1; AL+hErG133B0mytEIGJRs+qp8s29kUSqASbImzKrPk06Bsk0hfru/gVZRQ4BiSb/3cQzvvbt8xsm06U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFiP6RNDGrtsOPJCFiEzk0fLWWOwhm+x/cCvlGjtmg2L16r0jLm
-	etnkIjkM9XAggSh53EXYG/tIZnclP3gzNRJB/YOgaZaQEdRjNnWPjcmS/qNbfiy+JbmPD5aV04m
-	FgQVuBEzwM70GLkPMd7bqod4fjExXYrwAH26WvkYT
-X-Gm-Gg: AZFdTZch7Jq3IyS5GpmrK00h6WsyvmIwG88r7VUzbg5gCCz3CVC2mdgEFRkriaKXZya
-	eptGyycRtbanb7cI2w7WDiG2Dge0gsahSgVfRG87ofkfkQC8cJCuBd8em97pTbehKNjonGlcle9
-	BPs6lvwMJlPso4QtNi9mu1DYZh0O2ttEgqwEzJtzL3pLUkFakIuc6U7RITInet43QGGoHxyGTSd
-	lbtUbtLiXJj9vyTdNPuzBrGn8oG+5vqED+SOlgjNYtpggaqo8Hd9MwVQWOwjr0jZoaZi4HofUze
-	eK7CMdCSHGLccXKCvAbBGM3HPd6kgX91iymNPOAlSt8QpRA05mz8wt3ZqGjRZBAV79T+6puhupr
-	YUqR9vKr1TteQH8/Xt7JHYkNLSq3+D/1lED/2
-X-Received: by 2002:a05:690c:6602:b0:8b4:ccfc:e397 with SMTP id
- 00721157ae682-8b7359e56b3mr6976967b3.11.1796789506786; Tue, 08 Dec 2026
- 20:11:46 -0800 (PST)
+        bh=CUHMWalWg+z3LFlRMgMNDFIRFZpuWM0LY0cK4oQmgHQ=;
+        b=ChwAm1sF/YVY1NzyCqnJ0bB3OHL3w88OoSMTBOuy0VnHzLpO89qNZWP402ISzwTg8g
+         0mIJPJPF5D2HCxwcwnhMVgMCZYyzDnrs5D1LEL8I7kw6QBkdoy2+2OIdvfWFSlLiLyUL
+         1nyFWI1UNyf/P/6fpf28HJgXOUtfQ1Ls6IEyLEmU8JazSyrzvlmX3TgmltXnVzznnJ6C
+         C7yb9yYfaM2/oHxJ5XSkCNtKIqZ3kml02S20cAcf/Ur8vM/RuuthkvtFoabITI54ZXq5
+         M2UAbXctt3hoyCaLe96wOHSpRYzyfZpDh35wEALANGFqL53iCUpQW+/MkD02Pdn5pDdA
+         8QZg==
+X-Forwarded-Encrypted: i=1; AL+hErHD5h3rdqvpUp6w0osZzszAaV0og1p6XGRw8k72UGuIc3CIHbQDv84sWQkZ+HkAWRQ7E1by+NI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEn0uagV3LsZHFdZYcdypmaQvIKlGY5Z6UBbJxsaQnLmighIs0M
+	NfIaeMuPuGxXERRzzqLqdr1gwx/DQm+u7lZSDV8rSqEcijz5qT7500+xe5uuDxlXe3g=
+X-Gm-Gg: AZFdTZf6wuyH+wOg2gK/ILmGItnewLe9r6f0Bm0m3u8E1++1NGMaBpWU/yj52+qjQq2
+	Sf0HFQ/FYGoRWmtNu0YSMh8fXTVufZx4bvIbDLflYR3aTJNDaao/qhmRonr9Z0KITZ5vRuULA+Z
+	79SJZy1MPZ3m+bt9VR+Cn1ZU6QMvj9b+QtVUes+l3pUl0TqpIPmYRveNgZSD8/FYzcE2aHko8G9
+	WFyu0p4pA1wDK9Yt+uK/U7+QbQaIO4JpZgvHTgvt5BqNvL46wo8OXdcVgzZMRAchQqN8GAtSs6z
+	VFMI5X0+dodkJQuJ0+LZxn4RlYBLICW62vEc8lJqEzDL7KdMT27wGxEILAivNbdxeLOE8JAkGSX
+	wbDGO1dNiXE5JTPcmUbglJKuPw9QT3X8CwQJ/yjpxcm3izr0M5bxUk40TM0IIx8xnLx9vaQ2rTf
+	wHnCvdmALa/Zx1Wr7b8GsYsJ/ZRKVNf+grX6LwuIdYb3wcfMW8qUkjPryG2Rnc5PZjpn1emMydE
+	amoFngPba0fGI4SMrS0tDCya0r0/cSFem9EbFIrXWWGGQYExF1iMGMI9M6rnkagia+nwnMWAetl
+	thtF+48ivYR7kiY29GeIjxUdk+Znnwex0VAubVxtasY3
+X-Received: by 2002:a17:90b:3848:b0:3b3:a1fc:136e with SMTP id 98e67ed59e1d1-3b86f378f89mr1826906a91.58.1796789684278;
+        Tue, 08 Dec 2026 20:14:44 -0800 (PST)
+Received: from lliang-1876.localdomain ([136.226.240.166])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8848218c8sm147794a91.2.2026.12.08.20.14.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 20:14:43 -0800 (PST)
+Date: Wed, 9 Dec 2026 12:14:38 +0800
+From: Leo Liang <leo.liang@sifive.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Raul E Rangel <rrangel@chromium.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v4] serial: 8250_dw: preserve BUSY-safe fractional
+ divisor programming
+Message-ID: <axjVrjG9_njPxGfJ@lliang-1876.localdomain>
+References: <20261027-submit-serial-8250-dw-divisor-v1-v4-1-41714a75e15a@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,58 +103,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-gl9763e-lpm-ordering-v2-1-85e6bfac7f62@chromium.org>
- <TYZPR01MB42608E41EAF3CEFF8C611B7FD74B2@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
- <CAMdUbCNRWm6RTmAF3Hj319ri1Sg_pnoHku_BTzEZwiz9SBr6qA@mail.gmail.com>
- <TYZPR01MB426037CC656711F45A2818EED7572@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
- <CAMdUbCPA4uk-ZyRGaKJZwLvpBtpJEdjkYZD0qwUF7EPTci8D=Q@mail.gmail.com> <TYZPR01MB4260BE328B5DBEB196641F90D7562@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
-In-Reply-To: <TYZPR01MB4260BE328B5DBEB196641F90D7562@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
-From: Athira Palliprath <palliprath@chromium.org>
-Date: Wed, 9 Dec 2026 09:41:34 +0530
-X-Gm-Features: Aa3M54q28DSzRXDjIAK-edsjYs7-BjkGHnmEVXinR9pwpILASsRCpmUtlqlPeDg
-Message-ID: <CAMdUbCMzPm3WeEj5XVtK3q2fFdB3EU3=RC50423szfjWexieBw@mail.gmail.com>
-Subject: Re: [PATCH v2] mmc: sdhci-pci-gli: GL9763E: Fix LPM ordering and
- restore hw settings on resume
-To: =?UTF-8?B?QmVuQ2h1YW5nW+iOiuaZuumHj10=?= <Ben.Chuang@genesyslogic.com.tw>
-Cc: Adrian Hunter <adrian.hunter@intel.com>, 
-	=?UTF-8?B?U2VhbkhZQ2hlblvpmbPlrqPku7Bd?= <SeanHY.Chen@genesyslogic.com.tw>, 
-	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>, Sven van Ashbrook <svenva@chromium.org>, 
-	Tomasz Figa <tfiga@chromium.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"stable@vger.kernel.org" <stable@vger.kernel.org>, Seth Coulter <seth.coulter5@gmail.com>, 
-	"ulfh@kernel.org" <ulfh@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261027-submit-serial-8250-dw-divisor-v1-v4-1-41714a75e15a@gmail.com>
 
-Hi Ben,
+On Tue, Oct 27, 2026 at 11:10:57AM -0600, James Hilliard wrote:
+> dw8250_probe() installs a divisor setter that makes the UART idle and
+> checks DLAB before writing DLL and DLH. When dw8250_setup_port() detects
+> fractional-divisor support, it replaces that setter with the library's
+> callback. The replacement writes DLF and uses serial8250_do_set_divisor(),
+> bypassing the divisor setter's idle sequence and DLAB readback.
+> 
+> If the LCR update fails to set DLAB, the subsequent divisor writes can
+> reach TX and IER instead of DLL and DLH.
+> 
+> Expose the library's fractional-divisor calculation and DLF write as
+> shared helpers. Install the BUSY-safe setter after hardware discovery and
+> use the shared DLF helper to program the fractional field only after DLAB
+> has been confirmed, alongside DLL and DLH. Keep fractional-divisor
+> detection and calculator selection in the library, preserving the core
+> calculation for integer-only ports. Let the shared DLF setter check for
+> fractional-divisor support so callers can use it for either kind of port.
+> 
+> Fixes: a7b9ce39fbe4 ("serial: 8250_dw: Ensure BUSY is deasserted")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+> ---
+> Changes in v4:
+> - Leave fractional-divisor calculator selection in dwlib, removing the
+>   platform driver's DLF capability check and getter assignment.
+> - Preserve dwlib's existing getter callback through a static wrapper
+>   around the shared calculator, as requested by Andy.
+> - Link to v3: https://patch.msgid.link/20261026-submit-serial-8250-dw-divisor-v1-v3-1-7dbd194e1f38@gmail.com
+> 
+> Changes in v3:
+> - Move the fractional-divisor support check into the shared DLF setter,
+>   allowing the BUSY-safe platform setter to call it directly, as requested
+>   by Ilpo.
+> - Rebase onto current tty-next.
+> - Link to v2: https://lore.kernel.org/r/20261024-submit-serial-8250-dw-divisor-v1-v2-1-032ca5338359@gmail.com
+> 
+> Changes in v2:
+> - Share the fractional-divisor calculation and DLF write through exported
+>   dwlib helpers, and use them in the platform driver as requested by Andy.
+> - Select the fractional calculator only when DLF is implemented, preserving
+>   the existing core calculation for integer-only ports.
+> - Link to v1: https://lore.kernel.org/r/20261023-submit-serial-8250-dw-divisor-v1-v1-1-f452d4bb1b1f@gmail.com
+> 
+> Previously included in the DMA cancellation series v4:
+> https://lore.kernel.org/r/20261023-submit-serial-8250-dma-cancel-v1-v4-0-e759de1839de@gmail.com
+> 
+> Changes in DMA cancellation v4:
+> - Keep DesignWare's BUSY-safe divisor setter after fractional-divisor
+>   discovery, writing DLF and DLL/DLH only after confirming DLAB.
+> - Link to v3: https://patch.msgid.link/20261023-submit-serial-8250-dma-cancel-v1-v3-0-d78f9e4c4932@gmail.com
+> ---
+>  drivers/tty/serial/8250/8250_dw.c    |  5 ++++-
+>  drivers/tty/serial/8250/8250_dwlib.c | 24 +++++++++++++++++++++---
+>  drivers/tty/serial/8250/8250_dwlib.h |  2 ++
+>  3 files changed, 27 insertions(+), 4 deletions(-)
 
-Thanks for confirming the 0x888 behavior and for being okay with handling
-it in a separate follow-up patch!
+Tested with HiFive Premier P550 board.
 
-On Tue, Dec 8, 2026 at 3:28 PM BenChuang[=E8=8E=8A=E6=99=BA=E9=87=8F]
-<Ben.Chuang@genesyslogic.com.tw> wrote:
-> I haven't noticed any obvious issues with the v2 changes.
-> Could you also confirm whether the PCIe configuration
-> space has been verified to be properly restored after
-> D3cold resume?
-
-On both system resume (pci_pm_resume_noirq()) and runtime resume
-(pci_pm_runtime_resume()), the PCI core runs pci_pm_default_resume_early()
--> pci_restore_state() to restore standard PCI/PCIe config space (BARs,
-PCI_COMMAND, PCIe capability, MSI, etc.) before gl9763e_resume() or
-gl9763e_runtime_resume() is invoked. Our patch then restores the GL9763E
-vendor config registers (AXI_REQ, HS400_SLOW, L1DLY, HS400_RXDLY) and the
-AER replay-timer-timeout mask via gl9763e_hw_setting() right after
-disabling LPM negotiation.
-
-On hardware (brya/taniks Chromebook with d3cold_allowed=3D1), I verified
-across 10x s2idle + 32 MB direct I/O cycles that PCIe config space,
-0x8a0, 0x8e0, and the AER replay-timer-timeout mask remain intact with
-zero I/O errors. To be completely transparent, our brya/taniks test unit
-typically stays in D3hot during s2idle rather than cutting Vcc in the lab,
-so while standard s2idle and runtime D3hot were tested directly on
-hardware, the full Vcc-off D3cold restore path is verified by inspecting
-the PCI core + driver resume sequence above.
-
-Best regards,
-Athira
+Tested-by: Leo Yu-Chi Liang <leo.liang@sifive.com>
