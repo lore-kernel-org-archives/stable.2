@@ -1,101 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834250;
-	b=T++pn6aQwM3NjRFXReUQHG6JsiGPKbioe9H0PCuO4Z7IK0lZQbRhUvDKPectMuA3RBUU
-	 o+ZBdaYrXIBktOhTiJZDmYW3XZGppK83lt/VXLsekKifQMoosKnHyxscCA003Fzoc+aHO
-	 1g2revKBD6S185RwlVfEjM/SmoX2Bip/bz0Dfhb8Y7ISQogi5TTJ/ayPxpzKLANDNznfg
-	 xFa6ycK/+yjHPfwQ6S8uYiBhFNQQW9xUQZ3NyFu4tBt+RgapGb6SAjjUO7Mpe3inO2xop
-	 3HVc48A1mJXYyCS4el7xu7Xfc3I8T8T11JBWOYOxDfCghTBHMyjYLjLqzxxmKPpQQKA==
+	t=1796834317;
+	b=FGI3Q+WX6m6RRjna9qGnELDJTow/9AafxrWeFR+iclbkeAdZjCPPtdnpThlQpPR09VoW
+	 4DcLTcheQxsvCcZQMSAv9Y/qS4278dUgQKyorea3AsEDtAwMA5apMfq/StSf9xNhFopyY
+	 CDu05O8Hq6rZZQX6McsNZ04pkRiat46zSMLL3QqOd/F4lha5JXxG3CJDTnq9VowuTgW3f
+	 6807WPAtiTBnIk2hsR0farl6iwHTYu8/IKzNwxKw86VynLyl0ENfY8nWB7i7+Q4xroUOx
+	 bSbxXEK+kE6EATwlaMu02fe6vr/CoGXf/sxStLNURmbka93uXmxXmsDcBLBM6oipEIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834317;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=HwuB9bH8NQqCcGIXJO59G4mK4MpkuZ9pSdckln4cEl8=;
-	b=DW4Bt7tuuMJFpbNOtkKEDqJ81yVVk9U0MFrUwHWxPQgvqtg9ncCQkrTR4WaWUIKpZv4r
-	 gR1gQMdES1nXobz+iwVvBDc4SE8tqs8qW0pUo6pN9eLfStRCGBCB3P+4JHyuO+qARIk3U
-	 NLY7aWzK3ZbDDkePvUDVIxT44HzzEyiW1JPK28vANNhWD6FcBARjHObEH4YGntNNQq52W
-	 Yg1RjZcl6Fp2x0UQh6zT6BNQpN6GXNmBhiZ41u+sXvlY7fxMDNYiGtdHw43SHcEwdX6Xx
-	 pJx0i9lR6gigGK1GqnTpSXhJg+O/xNeHsaZQZIY/LNpoMIEHwgS6fKZA69amn2DKDKQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=zL80qH7x42L8I11NFwxu+EgdjXiHVv0FPC5zY3YWJl0=;
+	b=uV4LCVJkc7B0GqJ/I9M1dACD3IlxNShxS6Iao+5BCfMK79tQ5w4UBHX+BM3M0TBOozq8
+	 9ch6UKKAU39s6R0zqK5venf0JnnDD+5NcA8IPEUOfvEUQWzxWiNfDjGJHOmLAf0z3I8Y/
+	 Nw0c0kWYwKfPG+Hd9i75AmWPOidUQprTkHdgbjrbcGxLzY1wYFEX/3no/6+H3VuCkXCTL
+	 78HHqY70JJkEwR8ykmUFogucFbPO0aV+gkeJahMNzbK92vdmpngA5BmaiKH4YJVBOhf7w
+	 Fi7IHHgKecf3bK2ia4Kz7TC/5saOUsC/n34WZj55HEkXS954AVwMjbE4QAfu7NO0zDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DW6d4+qE;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f9ptOOEh;
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09497606A335
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 16:37:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09497606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FAA660A260B
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 16:38:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FAA660A260B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DW6d4+qE
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso815525f8f.2
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 08:37:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f9ptOOEh
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f03aa5ff3bso16022225ad.1
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 08:38:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796834248; x=1797439048; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HwuB9bH8NQqCcGIXJO59G4mK4MpkuZ9pSdckln4cEl8=;
-        b=DW6d4+qEQdzVnFNwETsBdN/vwSIYQ9jsTWmqSu3q5GMr11+ryOkKpMNLwQiJ6WRBBa
-         H2sy/ZC4ER4EaU+zKAIbLAbOSQ7Ih2DCORf2MUSpvJwocCp+7TdB3aEh0wa6rMbWdMLr
-         IVwgUJ/fmoDRLKZzj2AkOCDSV6xsO+D2TOHtmxRe19aAwpm/yAdBnpBwAvuqUtebamcj
-         sAmz6Lw6gqYExMyEzqw/Uo2f/yngDVyZZcLjWZzQMEU+NekTHMvG6qdpA+VXt8fX3eCJ
-         YpY6ULA/aXT3M64G96OcZxZFzMjjyq8LTzMAcn+Ju04meft4Ch8qFjUOZyVBMrjK2l3Z
-         6y/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796834248; x=1797439048;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796834317; x=1797439117; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HwuB9bH8NQqCcGIXJO59G4mK4MpkuZ9pSdckln4cEl8=;
-        b=1Rpe3JvhfgD2Gb5s8B22yEokF31vy9hA43LYlnD85LTCqtTfLdX5KVZTC8xZwf8a9g
-         Ybxru9Stp7QsxC21YiaNdyD3v5N29WuyJXC0Rhugeaw9XMqn4i6/vJJLjdTlcrKGucwr
-         WXH6edJt6kBB2LBnHNztbkY4S20a1PLC28sfyRumD4R5/4zUsvSVhJkD3d+DJ4sGBov5
-         1ttx26Wvnq+yJ5OCOUOMW6i2JNuhKhqguV6rTHkEGBVaJ0c2Xx0CtKkXu7z949CNKIlo
-         r9OXtlPU/e9pA4VicxChA8F5v42+I/ODbXIUbYWnkmiPWu3W4v5i9yiqzD4n9adpouoS
-         srRg==
-X-Forwarded-Encrypted: i=1; AL+hErF36INxv1ULaXm/pZ+MavtrlsLBPghs76Ly185Y4+N3fH3rHknUPPJ31XHdZopuE8xAWvCMmkQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFo9wAPxFfJPGkNW7SR+VaoQbBOSaEjerpPCOPXqSY6f+BrdtNq
-	3MSJ0SGekV8Wu+2qxec1XvA/H1PMh0/MVr8yWi+FgApBqRF2GZpNTCm1rI+yyMpGYwBGuF1hDkR
-	Uw0YxT3w=
-X-Gm-Gg: AZFdTZeDRfqJfLG489l6qlfUZ5XF1o0L/GHd3Bg0sNt+O44q/QqQ7SB5DrmqyMP1e7c
-	iu7125xxp+u2llgmrUi6TaNbZIyTo+I77NraAKk0qqjyS2X1fQr33sQuexjSwiLY7XXoj0aEFkC
-	4l2CxhkvhTYkQ0cSuoZ17DE/f+EZEXmwroM7Em/eTtWNF+LugGCMEo4T3rgcOipjQVWRxkdQQaT
-	J/oiqU7lsPxkskfuVJJD+oZ1wE/w9/avf4k6MT6b+VyEkaCqXxJcLKG6xsbNV4zIbOsXJlET/oO
-	SzV5QQG12ZonXsW+X5erROkg8DpDhmnmk3+/342xFHs4JtK2csDuzgP9pBHZ/falUMGd0uk1kAn
-	4NcoG24GJd4rZyUpfTMW8vAbCR607RHc5cdzG3jnWvB8G9DB8aidr3lro/UMemR1/JymqcPc4VG
-	0eCJ/M/L/g+hN8jrfAjp0wcF2QJLypr9cGdqvgbdbO2qq6vRZXX6G7wbmNJyaMLulGtJeyCF3Fk
-	+1RxYOYwXnZczFdw5h+7qWQwyzng1Bm2L5tMJMFksZZo+dPsj4KH3mmo1D0R4BWznzEGttBCBQe
-	2W8qmSymZZ3RrCWiNycZ
-X-Received: by 2002:a05:6000:2902:b0:492:7efe:3fc4 with SMTP id ffacd0b85a97d-4e0495f61edmr5350242f8f.21.1796834248073;
-        Wed, 09 Dec 2026 08:37:28 -0800 (PST)
-Received: from pathway ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0295c5036sm7357827f8f.43.2026.12.09.08.37.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 08:37:27 -0800 (PST)
-Date: Wed, 9 Dec 2026 17:37:17 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-Cc: printk@lists.linux.dev, John Ogness <john.ogness@linutronix.de>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	linux-kernel@vger.kernel.org,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH v1] printk: clear saved_console_loglevel on
- /proc/sys/kernel/printk writes
-Message-ID: <axmDvff6zyh0d4Bj@pathway>
-References: <20261127071548.333115-1-xuanqiang.luo@linux.dev>
- <axhNCyVB6UzOxJe9@pathway.suse.cz>
- <12c516ca-d2a3-4ad5-9f55-addd7b5de5cd@linux.dev>
- <axlJaOx63VQDAkeM@pathway>
- <1933175c-dfe7-4bab-a867-4fb864842fca@linux.dev>
+        bh=zL80qH7x42L8I11NFwxu+EgdjXiHVv0FPC5zY3YWJl0=;
+        b=f9ptOOEhSdlxhcPPtAjczj+398v/OtGi73C9wUxvW+AJXOtgQZiQR5VQwVAh0B81Ta
+         nUmJXdDkEKbetEJUyFF0qaaWqDT7mN9S/qzCX2Z0LSWsl88RFm8V3faRnRMWAVeFUR+9
+         ZqqWUmKvv5tuy3lYZow+dmSnc8Rp+8gHhiFw65RpNyHrxFkhHXi67csUioLi5mtgchST
+         gB0pVEjk/6JTej5Uaex0Np9FtsPdkth4Rjmt4TQxpjnb5GAf9u1K7ckd5jpLwXyOZrLQ
+         2n96hLoWS0d/sKfg6+QoIupy5ixzemutYdmTTUsb4mIZNAuYZZ9nI0nvIcb9dvuWP2dH
+         s5Xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796834317; x=1797439117;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zL80qH7x42L8I11NFwxu+EgdjXiHVv0FPC5zY3YWJl0=;
+        b=CZn3bbAzyRYiJmQ2hP5SjUY5yQ6s/PTkgSq1VcNfnPtRCubMa8l229HpIan/C+Gput
+         beoJtYYF91vbYRRU048Ily53fUw2akG5GRCwXK0DjQGC3CpU9SRHXwHqDJ7DU6RpuIog
+         RoqR4r+MWV6Mlu0HMwDcZ9+K1mFEmlHbnAne/T0m+AjRv5vhF44zuMcMpVdV33zk+5hb
+         aEuF9FKZ1tl+pcdZf2oJ2hWIe9xPE7ErP0gqH0caZ6mMDfnngerMiRvNbVpsl/U7O3aB
+         dXsdyVlPkCh1xrcV9CORy0wh9QXsCIOCPM02XijVVr0s2QK54tfkZkDAgZsaAm2ikDLe
+         /lfw==
+X-Forwarded-Encrypted: i=1; AL+hErFK0HIml1wHsON2uw0GgdBlTqDytuk9+ilYpLzoe574j14tDWKcKdOgzyPdRTh5Qf+Zadt91Xw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFDhWKN5jD6gl3yEx9lwBbcaXYZ7NYoRrkvpyK8Jkh31WcDqRn
+	3eqqelb2jw2mYkEQiRDQ4VB2eX5pNjBJ2J9x95l17tZFR2AaCIt4yTaVtIlIwPr3KCOujeeUiwI
+	2JV/CTLOJ4qd5+zJt1D4/WA==
+X-Received: from plpp17.prod.google.com ([2002:a17:902:c711:b0:2f0:2f04:d740])
+ (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:903:c12:b0:2f0:d976:651d with SMTP id d9443c01a7336-2f42c42f50amr22729315ad.14.1796834316365;
+ Wed, 09 Dec 2026 08:38:36 -0800 (PST)
+Date: Wed,  9 Dec 2026 16:38:22 +0000
+In-Reply-To: <20261209163830.476066-1-jthoughton@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,114 +78,77 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1933175c-dfe7-4bab-a867-4fb864842fca@linux.dev>
+Mime-Version: 1.0
+References: <20261209163830.476066-1-jthoughton@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209163830.476066-3-jthoughton@google.com>
+Subject: [PATCH v3 2/9] btrfs: Don't copy encoded read data to user memory
+ when canceled
+From: James Houghton <jthoughton@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>
+Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Laight <david.laight.linux@gmail.com>, 
+	David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
+	Dinh Nguyen <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>, 
+	David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
+	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org, 
+	James Houghton <jthoughton@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed 2026-12-09 22:13:23, Xuanqiang Luo wrote:
-> > Right, these paths would need to clear force_minimum_loglevel as well.
-> > 
-> > In fact, these paths were buggy even before because they did not
-> > reset saved_console_loglevel. They suffered by the same bug
-> > which we try to fix by this patch.
-> > 
-> > > One more thing I noticed is a user-visible difference on reads: today,
-> > > after dmesg -D, reading /proc/sys/kernel/printk shows
-> > > minimum_console_loglevel as the first value (which also matches
-> > > man 2 syslog). If we leave console_loglevel untouched, reads will keep
-> > > showing the original value unless we also override the first field on
-> > > reads in printk_sysctl_set_loglvl().
-> > > 
-> > > I'm honestly a bit unsure which way is better. Would you rather go with
-> > > force_minimum_loglevel and handle those cases too, or stick with
-> > > saved_console_loglevel and a spinlock?
-> > 
-> > I think about introducing a helper function:
-> > 
-> > /**
-> >   * set_console_loglevel_force - update console_loglevel and prevent
-> >   *	other limitations
-> >   * @level: new console_loglevel value
-> >   *
-> >   * Use this function when the user clearly wants to set another
-> >   * console_loglevel and remove existing limitations, e.g.
-> >   * a temporary minimal loglevel.
-> >   *
-> >   * Note that ignore_loglevel always have a precedence.
-> >   */
-> > void set_console_loglevel_force(int level)
-> > {
-> > 	console_logevel = level;
-> > 	force_minimum_loglevel = false;
-> > }
-> > 
-> > We could use it in the sysctl, sysrq, and console_verbose() interface.
-> 
-> Yeah, introducing set_console_loglevel_force() sounds good to me. And
-> you're right, fixing those paths together is much cleaner.
-> 
-> Just to make sure I have this right: in printk_sysctl_set_loglvl(),
-> since proc_dointvec() already updates console_printk[] directly, I can
-> just clear force_minimum_loglevel = false on a successful write, and
-> call set_console_loglevel_force() from SYSLOG_ACTION_CONSOLE_LEVEL,
-> sysrq, and console_verbose().
+btrfs_uring_read_finished() copies the data of an io_uring encoded read
+to the submitter's buffers with copy_page_to_iter(). It runs as io_uring
+task work, but io_uring may also run it with tw.cancel set from other
+contexts when the submitting task can't run it: from a kworker when the
+submitting task has exited (io_tctx_fallback_work()), or from
+io_cancel_local_task_work() when a DEFER_TASKRUN ring is torn down.
 
-Sounds good.
+In a kworker, current->mm is NULL, and the copy does not reliably fail:
+the user half of the address space belongs to whatever mm happens to be
+lazily loaded, if any, so the data may be written into an unrelated
+process.
 
-> > In addition, console_loglevel is updated in:
-> > 
-> >    + kdb_show_stack(), kdb_dumpregs(): I would replace the
-> > 	console_loglevel manipulation with
-> > 	printk_force_console_enter()/exit(), like we already
-> > 	do in __handle_sysrq(). I think that it actually better
-> > 	handles the purpose.
-> 
-> I checked kdb_bt.c, kdb_main.c, and kdb_io.c, and replacing that with
-> printk_force_console_enter() might break kdb logging. Both functions
-> run with kdb_trap_printk++, so printk() already gets diverted in
-> vprintk() into vkdb_printf() and printed via kdb_msg_write(). When kdb
-> logging is enabled, vkdb_printf() intentionally sets console_loglevel
-> to CONSOLE_LOGLEVEL_SILENT before calling printk() so it only records
-> to the log buffer without printing to consoles again. If
-> printk_force_console_enter() is active around it, vprintk_store() tags
-> the record with LOG_FORCE_CON and bypasses CONSOLE_LOGLEVEL_SILENT. So
-> I'm inclined to leave those two kdb paths as is.
+Don't copy the data when the task work is canceled, and complete the
+command with -ECANCELED.
 
-Me too.
+Fixes: 34310c442e17 ("btrfs: add io_uring command for encoded reads (ENCODED_READ ioctl)")
+Cc: stable@vger.kernel.org
+Reviewed-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: James Houghton <jthoughton@google.com>
+---
+ fs/btrfs/ioctl.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-> >    + debug_kernel(), quiet_kernel(), loglevel(): I would keep it
-> > 	as is because they just set some default during early boot.
-> > 
-> >    + vkdb_printf: I would keep it as is as well. The code just wants
-> > 	to silent the console which is similar to
-> > 	force_minimul_loglevel.
-> > 
-> >    + uv_nmi_dump_state(): Here we might need to clear/restore
-> > 	force_minimul_loglevel. But honestly, I believe that
-> > 	the console_loglevel manipulation does not have any
-> > 	effect here because this code is called in NMI context
-> > 	and the console handling is always deferred there,
-> > 	see is_printk_legacy_deferred().
-> > 
-> > How does this sound, please?
-> 
-> Also, about reading /proc/sys/kernel/printk while dmesg -D
-> (force_minimum_loglevel) is active: I'm leaning toward overriding the
-> first field to minimum_console_loglevel on reads in
-> printk_sysctl_set_loglvl() (passing a local copy to proc_dointvec()
-> when force_minimum_loglevel is true). It's simple, keeps the existing
-> userspace and man 2 syslog behavior, and avoids showing the old level
-> when console logging is actually muted.
+diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
+index ba239d0d1a6d..51ac911c8afd 100644
+--- a/fs/btrfs/ioctl.c
++++ b/fs/btrfs/ioctl.c
+@@ -4633,6 +4633,16 @@ static void btrfs_uring_read_finished(struct io_tw_req tw_req, io_tw_token_t tw)
+ 		goto out;
+ 	}
+ 
++	/*
++	 * If the request is being canceled, e.g. because the submitting task
++	 * has exited, this may run from a kworker or in a different task, so
++	 * don't copy the data to the submitter's buffers.
++	 */
++	if (unlikely(tw.cancel)) {
++		ret = -ECANCELED;
++		goto out;
++	}
++
+ 	if (priv->compressed) {
+ 		index = 0;
+ 		page_offset = 0;
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-Sounds good to me.
-
-> If those two points sound reasonable to you, I'll prepare v2 once the
-> proc_dointvec() discussion with Joel settles.
-
-Yes, please. And give Joel time to respond. All upstream maintainers
-and reviewers are overloaded these because it is much easier to
-generate new code using AI.
-
-Best Regards,
-Petr
