@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795075;
-	b=3z8vLYFB7qzQOz8KZ86kU4jtB67h4at9VWI3hddpzSoDOt5Z4axDPMeTFbonve1O+lea
-	 KKrbc/eQ1H3PuiDz7fRtRZ/CdONtIZfAkhoS0Uw34PmepIjHRT5gi+4QIBj/nictg73aZ
-	 FnEAedO1OXX6+aYKd/XRmeKffv5VjvHW0yCLu8gpPLRQCWi4LMfXAh44pPpVNdxJxgdVP
-	 xVSV/a9RMoPUJd0DXhgFwz0MoLLyD33IM1KhH5n9mR5V1g5pR8fyAKTvQ9rt+1T+s6taG
-	 PHQ5KlxVIzo7somKKp3YjIjAzxkd5SySX6G29tuaWqMBvF2eHmzOSUjt+0OnVFsAKNg==
+	t=1796795083;
+	b=q5JRhof+GlUilKqvrX7/DpKvha/S1bd9VSvnert+OAgt4/eWsiwBuqMxH+QXeF2Blmhq
+	 hZsHsw7F8cD1/GYbI3IFqzXB45Tx0ySEZX4teQ+6wfU1gclktowcHnmIUCiejeMVRncDt
+	 DyZXZTftLRaEtdcU8Vu2zmL5aXrdxrN/tbnQtXtWEyomedsn0H97T5ougoEZlyWfaB2oO
+	 wh5Q22uXGTe5R5IhSvV/p3iyv1rs+tazTdpdosIYpIGUFusL9wogOddg0AVR2urxYkbSq
+	 vn+O6z+JKiYVyXJ5aMEHAox6B5Na8/qWv710QVME77sDH5ZZP9NsWCkCiLPPIqNqKvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795083;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=rJpWeutuBHg8zEHIImY4/1jFHL2SfNF6TH804tDf+2Q=;
-	b=RLJuepfnemC0gL0pt7raL6NVnQqFd/RQytbxKybt8YG0xNv8R4aByrjq49q85gwVCCFj
-	 5cRQpmKcC4kjsas0l9cWn5WpN/ehCFXNvzkw1QnIVcspJxJk87hx1vB4OJ47EyK3d3ElT
-	 hr8iUzS9vOg+v69UmeQ2mCxSKrziZfhCGoy/53jImZ4LzNLWIahnVOp89iCx99M48nCCA
-	 JqnWaVYyFJRKYnqqXw2R/R1LLCjkw8TwyqxODJ3ViwZakApPqNiUiW7OH5W0tD0hLTr1T
-	 KYodoqDt4Tr9MCIguLpeCfRaBkkOWjTu69TZBSNeeJ8Mwp5//MjIbVNq1WSArp0iL3A==
+	bh=+p313Ent2RR6hOmnjbTJgoRwIDcmWP5y/haKGVEhH6U=;
+	b=raM/HLCPGYhzZyLSyyqGCXuU2JXqOyyJJfX7R9f4RFOsWYM/MD5OPAvomf0xrKt17dgy
+	 8JSp0T5/lP5TTMG01L8gGpb/KFUfTcNdpi+ScxLQMV69OdfajCheGTSHyT0H6z3QLbaF7
+	 stDKsiZj+CMkLOdTUXU91BY85uXqKk2wmafMJc9t/oWGNvU/EH4KF94fxAJJ3natEzyvO
+	 0ilenpXEB15r3HFW8a7MCCxfF6uskAGHVQu81FRZRcK1qHA3O+ppEvKENAE4FzMlussa0
+	 bZbjyxV5++KDkI73wYNDLjnvVpwTaTeSkto73Qg5t/MgQDgHNuiczQ608gSwQp44RiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EXu6OAe+;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=z+suh7rx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE26606A32D;
-	Wed,  9 Dec 2026 05:44:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0DE0606A320;
+	Wed,  9 Dec 2026 05:44:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EXu6OAe+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 097BD1F0092B;
-	Wed,  9 Dec 2026 05:44:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=z+suh7rx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAE121F00936;
+	Wed,  9 Dec 2026 05:44:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795075;
-	bh=rJpWeutuBHg8zEHIImY4/1jFHL2SfNF6TH804tDf+2Q=;
+	d=linux-foundation.org; s=korg; t=1796795082;
+	bh=+p313Ent2RR6hOmnjbTJgoRwIDcmWP5y/haKGVEhH6U=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=EXu6OAe+RYKgBskEAbUfRT7ym3yvT3TM5IHMAYS5LUymFXN5SWV2HwNLDBsJpa0bw
-	 6GmsuNphx5VJcnSOWwl7Y5pcLr4nqvbkrxkbieHD5C/i1MVwUQMCaeh24zzQ9Xf/Ju
-	 5O99TzUdJKfwjCR6rPtJrFZx7RWwGiTIqyhbDDkc=
-Date: Tue, 08 Dec 2026 21:44:34 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
-	stable@vger.kernel.org,shuah@kernel.org,rppt@kernel.org,peterx@redhat.com,
-	osalvador@suse.de,muchun.song@linux.dev,mhocko@suse.com,ljs@kernel.org,
-	liam@infradead.org,david@kernel.org,azpijr@gmail.com,
-	akpm@linux-foundation.org
+	b=z+suh7rx+jw1AbXWpy6D2U+BCkXyDy4Eye4kRtFISKT6J+8G8wIkuOX3UiKriWSYr
+	 AeU503Ro01iYvI5K8joiWrRkmdYVN74GPRFaNCKHhy60MRldvsD95VMTB7xABLw62m
+	 jw8Eo0e4DTNgAhs1lrIA1VFb2KhNyBoaP8uS+Nqg=
+Date: Tue, 08 Dec 2026 21:44:42 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,stable@vger.kernel.org,
+	sarthak.sharma@arm.com,pfalcato@suse.de,osalvador@suse.de,
+	muchun.song@linux.dev,ljs@kernel.org,liam@infradead.org,jannh@google.com,
+	david@kernel.org,azpijr@gmail.com,akpm@linux-foundation.org,
+	josef@toxicpanda.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261103102840.68903-2-azpijr@gmail.com>
-References: <20261103102840.68903-2-azpijr@gmail.com>
-Subject: [merged mm-stable] mm-userfaultfd-recheck-wp-registration-in-the-hugetlb-uffdio_copy-retry.patch removed from -mm tree
-Message-Id: <20261209054435.097BD1F0092B@smtp.kernel.org>
+In-Reply-To: <20261105-b4-mremap-pre-split-v3-1-f8789de76849@toxicpanda.com>
+References: <20261105-b4-mremap-pre-split-v3-1-f8789de76849@toxicpanda.com>
+Subject: [merged mm-stable] mm-mremap-fix-hugetlb-reservation-leak-on-partial-move.patch removed from -mm tree
+Message-Id: <20261209054442.AAE121F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,91 +58,152 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/userfaultfd: recheck WP registration in the hugetlb UFFDIO_COPY retry
+     Subject: mm/mremap: fix hugetlb reservation leak on partial move
 has been removed from the -mm tree.  Its filename was
-     mm-userfaultfd-recheck-wp-registration-in-the-hugetlb-uffdio_copy-retry.patch
+     mm-mremap-fix-hugetlb-reservation-leak-on-partial-move.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: mm/userfaultfd: recheck WP registration in the hugetlb UFFDIO_COPY retry
-Date: Tue, 03 Nov 2026 11:28:35 +0100
+From: Josef Bacik <josef@toxicpanda.com>
+Subject: mm/mremap: fix hugetlb reservation leak on partial move
+Date: Thu, 05 Nov 2026 14:02:03 +0000
 
-Patch series "mm/userfaultfd: recheck WP registration in the hugetlb
-UFFDIO_COPY retry", v3.
+Patch series "mm/mremap: fix accounting on a partial move", v3.
 
-The urgent fixes made hugetlb_fault() tolerate uffd bits left in VMAs
-that are no longer registered for them, and asked for follow-ups that
-remove the sources [1]. This is one: a hugetlb UFFDIO_COPY_MODE_WP copy
-that has to fault in its source page doesn't recheck the WP registration
-before retrying, so re-registering the range without WP in that window
-leaves a uffd-wp PTE behind.
+This fixes a hugetlb reservation leak and two Committed_AS bugs in
+mremap().
 
-Patch 1 adds the missing check. Patch 2 adds a uffd-unit-tests case for
-it, which fails on hugetlb without patch 1.
+If you move part of a private hugetlb mapping we take the reservation map
+away from the whole old VMA before the part that's moving is split off, so
+the parts that stay never give their reservations back.  The first patch
+splits hugetlb VMAs ahead of the move, the way Lorenzo did for the mlock()
++ MREMAP_DONTUNMAP case, and it's tagged for stable.  The second is a
+selftest for it.
 
-The other source 6/10 of [1] mentions, UFFDIO_COPY in MODE_WP racing
-with UFFDIO_UNREGISTER [2], is closed by "mm/userfaultfd: write-lock the
-VMA before waking waiters when unregistering" [3].
+The next two fix the accounting for when the unmap at the end of a move
+fails, we either charged memory that was never accounted or lost track of
+the charge for the whole VMA.  There's also a test for an old size of 0,
+which nothing covered.
+
+Everything that isn't hugetlb still splits at the end of the move.
 
 
-This patch (of 2):
+This patch (of 5):
 
-mfill_atomic_hugetlb() drops its locks to copy the source page with page
-faults enabled and then looks the VMA up again. The retry doesn't check
-that the VMA is still registered for WP, so if the range is re-registered
-without WP in that window, a UFFDIO_COPY_MODE_WP copy installs a uffd-wp
-PTE in a VMA without VM_UFFD_WP.
+Moving a part of a private hugetlb mapping with mremap() leaks the huge
+page reservations of the parts that stay.  They are not returned when the
+mapping is unmapped, when the process exits or when the pool is resized.
 
-Recheck VM_UFFD_WP for UFFDIO_COPY_MODE_WP copies after looking the VMA
-up again, and fail with -EINVAL if it is gone.
+fixup_hugetlb_reservations() takes the reservation map away from the old
+VMA while that VMA still spans its whole range, because the moved part is
+only split off by the unmap at the end of the move.  hugetlb_vm_op_close()
+then finds no map in the parts that remain and returns nothing for them:
 
-Link: https://lore.kernel.org/20261103102840.68903-1-azpijr@gmail.com
-Link: https://patch.msgid.link/20261103102840.68903-2-azpijr@gmail.com
-Link: https://lore.kernel.org/20261015-urgent_fixes-v1-0-42796911043b@kernel.org [1]
-Link: https://lore.kernel.org/20261015-urgent_fixes-v1-6-42796911043b@kernel.org [2]
-Link: https://lore.kernel.org/20261031-fixes_core-v3-23-d6437171ecc3@kernel.org [3] (in linux-next)
-Link: https://lore.kernel.org/sashiko-outbox-194303@kernel.org [4]
-Fixes: 6041c6917903 ("mm/hugetlb: take care of UFFDIO_COPY_MODE_WP")
-Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+    mmap() of 4 pages, MAP_PRIVATE | MAP_HUGETLB    HugePages_Rsvd: 4
+    mremap() of the second page to a new address    HugePages_Rsvd: 4
+    munmap() of all of it                           HugePages_Rsvd: 3
+
+The source is unmapped in this case, so the number of VMAs ends up where
+it did before and the check against sysctl_max_map_count stays as it is.
+
+Fix by splitting a hugetlb VMA in prep_move_vma() before a part of it is
+moved, as commit 597e4b9ab48a ("mm/mremap: fix locked_vm leak by splitting
+VMA for MREMAP_DONTUNMAP") does for an mlock()'d VMA.  A backport needs
+that commit, which is tagged for stable itself.
+
+Link: https://lore.kernel.org/20261105-b4-mremap-pre-split-v3-0-f8789de76849@toxicpanda.com
+Link: https://patch.msgid.link/20261105-b4-mremap-pre-split-v3-1-f8789de76849@toxicpanda.com
+Fixes: 550a7d60bd5e ("mm, hugepages: add mremap() support for hugepage backed vma")
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+  https://lore.kernel.org/20261105185943.3d6f4b34fbdbba8599bc7360@linux-foundation.org
 Cc: Liam R. Howlett <liam@infradead.org>
+Cc: David Hildenbrand <david@kernel.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
+Cc: Jann Horn <jannh@google.com>
+Cc: Pedro Falcato <pfalcato@suse.de>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Sarthak Sharma <sarthak.sharma@arm.com>
 Cc: <stable@vger.kernel.org>
 
- mm/userfaultfd.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ mm/mremap.c |   27 ++++++++++++++++++---------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
---- a/mm/userfaultfd.c~mm-userfaultfd-recheck-wp-registration-in-the-hugetlb-uffdio_copy-retry
-+++ a/mm/userfaultfd.c
-@@ -814,6 +814,10 @@ retry:
- 		if (vma_hpagesize != vma_kernel_pagesize(dst_vma))
- 			goto out_unlock_vma;
+--- a/mm/mremap.c~mm-mremap-fix-hugetlb-reservation-leak-on-partial-move
++++ a/mm/mremap.c
+@@ -1023,7 +1023,7 @@ static void vrm_stat_account(struct vma_
+ }
  
-+		/* The range may have been re-registered without WP meanwhile. */
-+		if ((flags & MFILL_ATOMIC_WP) && !(dst_vma->vm_flags & VM_UFFD_WP))
-+			goto out_unlock_vma;
+ static bool __check_map_count_against_split(struct mm_struct *mm,
+-					    bool pre_split,
++					    bool source_stays,
+ 					    bool before_unmaps)
+ {
+ 	const int sys_map_count = get_sysctl_max_map_count();
+@@ -1077,14 +1077,14 @@ static bool __check_map_count_against_sp
+ 	 */
+ 	map_count += 2;
+ 
+-	/* If pre-split, the -1 observed above doesn't apply. */
+-	if (pre_split)
++	/* If the split off source stays, the -1 observed above doesn't apply. */
++	if (source_stays)
+ 		map_count++;
+ 
+ 	return map_count <= sys_map_count;
+ }
+ 
+-static bool needs_pre_split(struct vma_remap_struct *vrm)
++static bool split_source_stays(struct vma_remap_struct *vrm)
+ {
+ 	/*
+ 	 * An MREMAP_DONTUNMAP of a mlock()'d VMA needs to unlock the
+@@ -1094,11 +1094,23 @@ static bool needs_pre_split(struct vma_r
+ 		vma_test(vrm->vma, VMA_LOCKED_BIT);
+ }
+ 
++static bool needs_pre_split(struct vma_remap_struct *vrm)
++{
++	/*
++	 * fixup_hugetlb_reservations() takes the reservations away from the
++	 * source VMA.  The parts of it that do not move have to keep theirs.
++	 */
++	if (vma_is_hugetlb(vrm->vma))
++		return true;
 +
- 		/*
- 		 * If memory mappings are changing because of non-cooperative
- 		 * operation (e.g. mremap) running in parallel, bail out and
++	return split_source_stays(vrm);
++}
++
+ /* Do we violate the map count limit if we split VMAs when moving the VMA? */
+ static bool check_map_count_against_split(struct vma_remap_struct *vrm)
+ {
+ 	return __check_map_count_against_split(current->mm,
+-		needs_pre_split(vrm), /*before_unmaps=*/false);
++		split_source_stays(vrm), /*before_unmaps=*/false);
+ }
+ 
+ /* Do we violate the map count limit if we split VMAs prior to early unmaps? */
+@@ -1147,10 +1159,7 @@ static unsigned long prep_move_vma(struc
+ 	if (err)
+ 		return err;
+ 
+-	/*
+-	 * To account mlock()'d pages correctly in the MREMAP_DONTUNMAP
+-	 * case perform any split ahead of time for an mlock()'d VMA.
+-	 */
++	/* Perform any split ahead of time if the source VMA has to be distinct. */
+ 	if (needs_pre_split(vrm)) {
+ 		VMA_ITERATOR(vmi, vma->vm_mm, old_addr);
+ 
 _
 
-Patches currently in -mm which might be from azpijr@gmail.com are
+Patches currently in -mm which might be from josef@toxicpanda.com are
 
-documentation-userfaultfd-document-rwp-behavior-when-the-pte-is-dropped.patch
-mm-mlock-make-a-zero-length-request-a-no-op-whatever-the-alignment.patch
-mm-mlock-reject-ranges-that-cannot-be-represented.patch
-selftests-mm-test-mlock-and-munlock-range-normalisation.patch
+mm-hugetlb-keep-surplus-folios-when-the-pool-shrinks.patch
 
