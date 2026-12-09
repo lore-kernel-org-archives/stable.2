@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829650;
-	b=HPuoFUqgBkVdpDHbkNA2C7IYvehcyGh53qXvjIa+NqJLLI14waLIXNEYnNrwT35vSHsY
-	 UimNDWZuKIkTim3CNpkkders8uOj+VPZsXYd0pU3GUASS/zPoELs+qfswSwYGs1o0iRT2
-	 /yXeeBudMYujUHoNKCga66ZBL3Oc9LSxkPe3QGULZB45wkQruQbBYQ/D0LNMIrYv3XYdE
-	 zaxFhLtREHRoju/+5fdciSf531/tLDD4T0DCzOz6+4xzgtS3VM4Ay0OFE+faS+Gw/fRfW
-	 0TMJNvayY8r9iC7n3bo21nJZy5lBAbQcJkUo2kD5ehxF3PAXy5BwJic9E2MnQ+pNL2g==
+	t=1796829670;
+	b=F2L2jRln2I02zbIjWtj7iDLGP/V4UvWuD+nFhnEe3EGdg+llEjvfaycipT3Yc+5psjoK
+	 4a7Y1IKYELm2V0ZgaybdPEezs8kwiziHGlP5H3zyIno0Inxoe7HfugdH3Z4a+155ln74L
+	 wqLoT2Q3VdFpjGquKhGykkcZJdp9RjfBziFBQbrUvZiyjgUuJNn5xb7OnuX2C7q55Dn3g
+	 TYyD8oxBaBIfcX07LslgLUFjK+pCXJ01Hp9gQnT7skDv1VVX2Nqsf/8IZCBCVbzuhHDkm
+	 9ER9+NSXtr7mEPk+go5LYcgyNKM5Pw5SHL8l2lO4iGvCJLlqvLL/NFC9Y+lyAsXT4+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829650;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829670;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=7otzRCoNKdrnB+HC1OyNLvtf5l/KdD5RHQXeb1fcwts=;
-	b=X09Iv5BvFkqXMECDlhcpU371obDoWgVh/9/bpc2SLU1yvb7ohKc6sq/cephXak8OkVDH
-	 Gz4UqKB7GC1BtS5l/icqGeTAcjZCp4Axq86RHuQ1cuHgjmLPAfOipgr9G7/aXX2N40KKJ
-	 MCHtyIUI5vXTKqnqvvCNm/l5RnIfo4pGEwy6rwN8FoB7CAr3EfmnpqgUQHGFZJdGBYH4C
-	 subt/po4MTwRo5OGGiE+OSXNR7ApUSwHcgNUINvhTVd9XLdkDRoWV8FvwuG5u6DN41VIa
-	 E3bwiRpbx9/OCrCGcutwHHcxTf1mELG6CK1QX72IG+CjYrRVST2FRPfIKI7TDBwZeoQ==
+	bh=D9ns97f/54C0Q5cBY+je0MRg/1ykD+szOA4MDbo1U+s=;
+	b=OfrVWD6EZr2gwbLIvZ98d55C8e5o4JMZgofvGtDMD6Ba6FOkMY1zPBU/UVTQmAjCQ/5k
+	 qxR/1ca01I5O6KYFCs0zheB5zZ6NwYjOULERRC3JydLmhiQAX9vyQK112/9slA7/J8U/a
+	 s5CQv9FrhqeltEgNWoKRvXaqJR2+F+epRpLujoyrbxRsuX3QqD+da1O8ke4BDpgyZvJ3I
+	 DEKF327RMCGeXgHaSemz3GFNoIBC/q/eejCaspa6bwS6SVG04F9FPCWsSc8FUIWXVJFvQ
+	 /7R9W4jsH6vFYbcFZ+mUupCMBt2hT1SJl00t56NoYcpfr1zkc3j4YUHG4h4rAfKqwCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdY83edL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIKPFXHD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D3B3606A32D;
-	Wed,  9 Dec 2026 15:20:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDCBD606A686;
+	Wed,  9 Dec 2026 15:21:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdY83edL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B3741F0092B;
-	Wed,  9 Dec 2026 15:20:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIKPFXHD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 644C31F00936;
+	Wed,  9 Dec 2026 15:21:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829649;
-	bh=7otzRCoNKdrnB+HC1OyNLvtf5l/KdD5RHQXeb1fcwts=;
+	s=k20260515; t=1796829669;
+	bh=D9ns97f/54C0Q5cBY+je0MRg/1ykD+szOA4MDbo1U+s=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=IdY83edLCnw41XOihsNoK5F508qGDF1SCA5eNCjbarG+RDx8vqC0DtWz8c83FGI4P
-	 iXlwDBIVY92vpvrwctJ/xDqWqYufP8QapjD4OsPaQWLz1hFjk1aSd0e/y1CyLG53xL
-	 90032C7kjY4IPxDgzVTXnhzLakI6R8p+glJRcBOBMgqN6i+k1JYO2riHviq5rIqRGI
-	 MbY5JYc9TXOSX2awuUSvrkRmxDfypRUAXvCCCmzKvC01mIH8PDJXd2SEgDWhrUqhiO
-	 DHFT3s09pOGLiOpl1MmZtTWHEq+/sWM1+0rYfppXRfzErdmZH92nNZCPJ2aigNVHJV
-	 +dJHfq1pOICSA==
+	b=aIKPFXHDkXJJtUS//cGaUKSMfm9aCfAtRLuuB+MWjvPrT6OdlyDGVZzmjo6xnzs1l
+	 aregvNKVpCksaRB93iNV+Kdf5puz9LRmqw37lk3z1gfE/GVLH8ThyUEmeHkl6gP2CC
+	 UyhFGWluygfcrwZatfGotvyEEV2H8LKBuXUX7RTHLhyibevt20JhS8TCmEKGmtrdqj
+	 NaKXZ8dWlnK412imPUD4z5DRW23u5EBwgylgpu5gDDMKyz+4hztGLnWpvsiiu9zjvh
+	 7PXiywcYC2gmSKolxyEjLBXUNWWrqh2i1Hp3OmjsZ8e4/DpNm+rQaP6YKRI4YMMCs3
+	 Bd+g9RgNlffqA==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
- Hongyan Xu <getshell@seu.edu.cn>
-Cc: Marc Zyngier <maz@kernel.org>, 
+To: Hou Zhiqiang <Zhiqiang.Hou@nxp.com>, 
  Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=E9=91=B9=E5=8D=BBki?= <kwilczynski@kernel.org>, 
- Rob Herring <robh@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Vishal Satle <vishalsatleit24@gmail.com>
+Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+ Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+ linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <179474326811.103840.15695658964160156282@seu.edu.cn>
-References: <179474326811.103840.15695658964160156282@seu.edu.cn>
-Subject: Re: [PATCH v2] PCI: apple: Prevent module unloading without IRQ
- teardown
-Message-Id: <179682964573.650866.18009482246295701519.b4-ty@b4>
-Date: Wed, 09 Dec 2026 20:50:45 +0530
+In-Reply-To: <20261118093731.43980-1-vishalsatleit24@gmail.com>
+References: <20261118093731.43980-1-vishalsatleit24@gmail.com>
+Subject: Re: [PATCH v2] PCI: mobiveil: Drop unnecessary msi-parent check in
+ ls_g4_pcie_probe()
+Message-Id: <179682966598.650958.6171457858259303540.b4-ty@b4>
+Date: Wed, 09 Dec 2026 20:51:05 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,25 +69,22 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Sun, 15 Nov 2026 19:47:48 +0800, Hongyan Xu wrote:
-> The driver suppresses userspace bind attributes but still registers
-> a module exit callback. Unloading it leaves the PCI hierarchy and
-> unmanaged IRQ domains and handlers referring to released resources
-> and unloaded driver code. Removing only the root bus does not make
-> the remaining IRQ state safe.
+On Wed, 18 Nov 2026 15:07:31 +0530, Vishal Satle wrote:
+> ls_g4_pcie_probe() calls of_parse_phandle(np, "msi-parent", 0) solely as
+> a boolean existence check without releasing the returned device_node via
+> of_node_put(), leaking a reference count on probe.
 > 
-> Register the driver without an exit callback so a normally loaded
-> module cannot be unloaded. This follows the maintainer's suggested
-> first step while complete controller removal remains unsupported.
-> Keep the tristate option, so loading the driver as a module remains
-> possible. This change addresses module unload, not dynamic removal
-> of the platform device or existing probe-error cleanup.
+> Instead of keeping the check with of_node_put(), drop the check
+> altogether. The driver does not use the phandle directly (the irqchip
+> layer handles it), other PCI controller drivers do not enforce this
+> check, and without "msi-parent" INTx still works even though MSIs will
+> not, so probing does not need to fail.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] PCI: apple: Prevent module unloading without IRQ teardown
+[1/1] PCI: mobiveil: Drop unnecessary msi-parent check in ls_g4_pcie_probe()
       (no commit info)
 
 Best regards,
