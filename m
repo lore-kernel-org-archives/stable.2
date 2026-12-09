@@ -1,59 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819829;
-	b=QfGeR9zxAYaEG7zJy9rg/XRk8q5YcJWNHTmBSEOp06OIEx95+QfTIO8nKQEm/i3Tn4MC
-	 Zzrbpj913lTXWcLAqAOKvGQhksaTAbucyNTITUjbBl92ROyoD/7Y8uaMAFfAQwMLgqnHr
-	 bUJ53cg0mSCGCqU5BwHfumHQNac60rmYZ79gBLSnTmuSpH1TR06ULnzKDEylp3TLG4g/d
-	 4Fz8XQ+2reWYyFKF2ep9V6w65ixB3nWqqmvoHgJ8qUe4cvM0nsDlMmVomI0lJjGCdQ7Pg
-	 VDwu8hW9pkYslFYJPxBE3vRxgzGn0RMppmvAbSsRbkT2INNUORWS3gj0xL+8RNxkIdw==
+	t=1796820118;
+	b=M44bakwy60LJQj1ryQ/SU6/LHE8c/hUA8YXC7/jOZlmWRqybmy5IA8jfywCFPo+UneNa
+	 yy5935cSnr3Uz/yvcHo1Mk/FDpGUEjD9FmKXJB+gB/LtVd3kd+/ThAT1tySQBC0OHU65j
+	 h17W4sYxuHNEkxtgK8SImqBEmT7teGWeFIs8EIBnjhGVj8KDc7xw6oCVhOQL9RVV7N1NN
+	 VQ4z5qDtrP1cNoEg5SadbXYAGynGovdu+RVa9viz0A+OQOnSzGAtr2tHYrZ7gG03HiH8Z
+	 X/hJf9xyFjJD9OrZNKCbje9jOwGGsh/DiMlss6ZsRU9laN0HB7phjYte58z98hA5Jwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819829;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=s6kmpZ20UzWEsttLuZpMzgb84et9PBpWr1358U2j13Y=;
-	b=0wRI3EJ5riMUj4/+SurwuRe/+kmsIe2HGCTbuTvnQlC43KqW6dGtdyW7VkQUcfz/MvxK
-	 vpq/PhURxoOGV2tuyhXsxZJKx5P1ao1phNToDFzqUMb8TsOzP4jHtWvgXkulOPaoKIy18
-	 tHPxpkh264ix/oKhiK1meZ0+yZi4rdmstaOR/+7Sx34wTtQdvs4BeYEkQLQJMbifvfraV
-	 pSm5/kbFVNva3JUNRUZMkKMtjTv/vjxTmCDiKEh85hkWpzYAP8/5UgNbLxC9r9ltolIuz
-	 CMtAnCxVxA3mDhxSqJ0O3WSnSO8x91RRkUQG9MEFKmPGqCECmLQJkuCtEaL7hpt0Rog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820118;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=AAC8OC2wSmvm4F/abuXYZEzF3n9CxoCvZkWpL4wd+M0=;
+	b=eom6yf1CF6CsRIXYy+7R3pGBPEKAUhmP7lneiIorr0frOR6Zg4U/VjJolXe13bqfkdgo
+	 +9pskMJKiSg0tmmoKDSjnvURkbgMt+lLJzI8MVOeBRjj6oJ6pdjdNa6Pbp/d3DuABuLXW
+	 w1CPYE0jOh1VGtqEaFaPR250Br0zarvE+Zf1EERYGY0KBtZzop1//y9+8PvUNCkggplvK
+	 MPxbDjF6l4ub9OaBAi6lhpRA0LvUU407OHNfeFIXr8QElwEEoPPU4RoLPq2WT76xXLIwI
+	 PwCeXRZnt3knpnKmqnpDKoOcjJq8TuUB1a17oKuwxMmfcplaQ/IyANxz8vo6FEInbig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=KeKhp+1H;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=GNLsCdac;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=bpbsIKlO;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A79C3606A33B
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 12:37:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A79C3606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8BE0606A31D;
+	Wed,  9 Dec 2026 12:41:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8BE0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=KeKhp+1H;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=GNLsCdac
-DKIM-Signature: a=rsa-sha256; b=KeKhp+1Huvzhpr6UAxBsYLDyvAb2lfrydDpq9T1Ox/JRkiWhY8uQfn6jQiUL/+1jr74ZYbNHVSmx3ga6PuVVM1L2MF+9sfddR594Eb3DWVOZTUYOi9zkTdp4gukgtfNLTuTtIJiHxpjPXJCsz3vxgTgfIgDKRCQvlUM+kyJN5LL88FAJge5ppris+fSfWhNcDkFC4BAhNiE23bZM9FS4YXv95t1+9JBfeSDyDL3yJMAxEhhM1dyGMDgpawv7m9ewfAs7Y+YWept+Tou46BixMVwRzYMZA+Wik0137RPHLHTm8n2BrKyrgCFI6WS3PlzjkY2A2MrLhcupKEaJjdHSZg==; s=purelymail1; d=atomlin.com; v=1; bh=J142eNbn9OQ417sx59RbmaAG85NE2JGmSngtUxW0/rw=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=GNLsCdacrpQj3g9qtUhLAZ4RHAtM9v8D8etZ5BrWETfjsNd9aOtlBKvhLyXDnX1sJqtL0ArIGtfq6e3fJacrBS9mqG3M1XMd9ISBI+ORmaFHddu/txBzlMX26EChv7WfTM0PKVJ6Bm0h92/VtrFKobAC4tQHcwGcHpYlCBRLRYz6fViDDOAUW9ACW2O9AR1AwIF48b9G43z+NjJLzdfCjsCRvhPeb5eS86vjS+pU5bRbufusLwa0o/knGo/cLlnNOOv46vcqrXUXfSY8hRSxOXpKbdTu3UgoLuRytn4zwtAdZRA3dPuMDnkP5Tr1lrazdkwcn8weJ+12KP+IRqVbnw==; s=purelymail1; d=purelymail.com; v=1; bh=J142eNbn9OQ417sx59RbmaAG85NE2JGmSngtUxW0/rw=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: stable@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1765877235;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Wed, 09 Dec 2026 12:36:35 +0000 (UTC)
-Date: Wed, 9 Dec 2026 07:36:34 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: Jia Zhu <zhujia.zj@bytedance.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Lance Yang <lance.yang@linux.dev>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Petr Mladek <pmladek@suse.com>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Muchun Song <muchun.song@linux.dev>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] Partially revert "hung_task: dump blocker task if it is
- not hung"
-Message-ID: <nnrexj3r44mrfthfk2rf5aptmna4oimq6g5pz3fa6t6opk4lw3@xqnkgg4twfv5>
-References: <20261209115056.58598-1-zhujia.zj@bytedance.com>
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=bpbsIKlO
+Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
+	by mail11.truemail.it (Postfix) with ESMTPA id 6CCC421548;
+	Wed,  9 Dec 2026 13:41:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1796820115;
+	bh=AAC8OC2wSmvm4F/abuXYZEzF3n9CxoCvZkWpL4wd+M0=; h=From:To:Subject;
+	b=bpbsIKlOhVwfE2WrKC04CPGAhDCq6W0+Zaf5UDTmxi+Gyt2JoGsaLdcx7983gLAYZ
+	 GKgDgIIfr/1jWiuEmtFXjJQAhzLTf2J11AxCctmlxWjaafVVLCZFvlZ6vAajaZoVrA
+	 0qzy44uzzVPRkOIIvXBM1tdFmKjzB4Gz7J2hy76r6oOOCRETb8aQFSweQn1/ZKCI/L
+	 LZdj8FUETqP9iCh4K9QNWSFbezBLamPugZ4oMKwNsWw1vlC4mUpw9nbGOiu1yrUpV9
+	 1BVAwwqVk+unLnQKcyA36o4Urtt9uazBHCW9BcM9m0L14XgSwwF2atUdoOdqvaGuEz
+	 7OH1LZsFnmgJw==
+Date: Wed, 9 Dec 2026 13:41:54 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Francesco Dolcini <francesco@dolcini.it>
+Cc: Bough Chen <haibo.chen@nxp.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Ulf Hansson <ulfh@kernel.org>, Frank Li <frank.li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	"francesco.dolcini@toradex.com" <francesco.dolcini@toradex.com>,
+	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, dl-S32 <S32@nxp.com>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>,
+	Luke Wang <ziniu.wang_1@nxp.com>
+Subject: Re: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
+ width validation"
+Message-ID: <20261209124154.GB73904@francesco-nb>
+References: <20261208142201.19467-1-francesco@dolcini.it>
+ <AS8PR04MB8820E6C86F3E51D20321F60490552@AS8PR04MB8820.eurprd04.prod.outlook.com>
+ <20261209122313.GA73904@francesco-nb>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,103 +75,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209115056.58598-1-zhujia.zj@bytedance.com>
+In-Reply-To: <20261209122313.GA73904@francesco-nb>
 
-On Wed, Dec 09, 2026 at 07:50:56PM +0800, Jia Zhu wrote:
-> This partially reverts commit 1440648c0fee ("hung_task: dump blocker
-> task if it is not hung").
+On Wed, Dec 09, 2026 at 01:23:13PM +0100, Francesco Dolcini wrote:
+> On Wed, Dec 09, 2026 at 03:34:33AM +0000, Bough Chen wrote:
+> > > -----Original Message-----
+> > > From: Francesco Dolcini <francesco@dolcini.it>
+> > > Sent: Tuesday, December 8, 2026 10:22 PM
+> > > To: Adrian Hunter <adrian.hunter@intel.com>; Bough Chen
+> > > <haibo.chen@nxp.com>; Ulf Hansson <ulfh@kernel.org>; Frank Li
+> > > <frank.li@nxp.com>; Sascha Hauer <s.hauer@pengutronix.de>; Pengutronix
+> > > Kernel Team <kernel@pengutronix.de>; Fabio Estevam <festevam@gmail.com>
+> > > Cc: francesco.dolcini@toradex.com; linux-mmc@vger.kernel.org;
+> > > imx@lists.linux.dev; dl-S32 <S32@nxp.com>; linux-arm-
+> > > kernel@lists.infradead.org; stable@vger.kernel.org; Luke Wang
+> > > <ziniu.wang_1@nxp.com>
+> > > Subject: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
+> > > width validation"
+> > > 
+> > > From: Francesco Dolcini <francesco.dolcini@toradex.com>
+> > > 
+> > > This reverts commit 5cfc804ba9d30322288cdb7ffc42d8c851dc6439.
+> > > 
+> > > The removed check was not a duplicate of mmc_validate_host_caps(). The driver
+> > > sets MMC_CAP2_HS400 and MMC_CAP2_HS400_ES from the SoC data on
+> > > every usdhc instance, and the check silently dropped them when the board has
+> > > no 8-bit bus. Without it, every 4-bit host that does not set no-mmc, SD card
+> > > slots included, now logs:
+> > > 
+> > >   sdhci-esdhc-imx 428b0000.mmc: drop HS400 support since no 8-bit bus
+> > > 
+> > 
+> > This is just a warning message printed during host probe, so I don't
+> > think a revert or a Fixes tag is necessary.
 > 
-> Skipping the blocker dump in debug_show_blocker() when the blocker is
-> also hung assumes the outer scan will report it later. However, if
-> earlier tasks exhaust hung_task_warnings_budget first, the hung
-> blocker's stack trace is never printed (~21%-60% of hung-owner scans in
-> our production logs).
-> 
-> Since hung_task_warnings already bounds total output per stall, always
-> dump the blocker in debug_show_blocker() again, while keeping the
-> task_is_hung() helper now used by check_hung_uninterruptible_tasks().
-> 
-> Fixes: 1440648c0fee ("hung_task: dump blocker task if it is not hung")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
-> ---
-> Link: https://lore.kernel.org/r/20261207051706.25100-1-zhujia.zj@bytedance.com
-> 
->  kernel/hung_task.c | 15 ++++++---------
->  1 file changed, 6 insertions(+), 9 deletions(-)
-> 
-> diff --git a/kernel/hung_task.c b/kernel/hung_task.c
-> index b8554aedc589b..04376028e7968 100644
-> --- a/kernel/hung_task.c
-> +++ b/kernel/hung_task.c
-> @@ -146,7 +146,7 @@ static bool task_is_hung(struct task_struct *t, unsigned long timeout)
->  }
->  
->  #ifdef CONFIG_DETECT_HUNG_TASK_BLOCKER
-> -static void debug_show_blocker(struct task_struct *task, unsigned long timeout)
-> +static void debug_show_blocker(struct task_struct *task)
->  {
->  	struct task_struct *g, *t;
->  	unsigned long owner, blocker, blocker_type;
-> @@ -223,14 +223,12 @@ static void debug_show_blocker(struct task_struct *task, unsigned long timeout)
->  			       t->pid, rwsem_blocked_by);
->  			break;
->  		}
-> -		/* Avoid duplicated task dump, skip if the task is also hung. */
-> -		if (!task_is_hung(t, timeout))
-> -			sched_show_task(t);
-> +		sched_show_task(t);
->  		return;
->  	}
->  }
->  #else
-> -static inline void debug_show_blocker(struct task_struct *task, unsigned long timeout)
-> +static inline void debug_show_blocker(struct task_struct *task)
->  {
->  }
->  #endif
-> @@ -238,13 +236,12 @@ static inline void debug_show_blocker(struct task_struct *task, unsigned long ti
->  /**
->   * hung_task_info - Print diagnostic details for a hung task
->   * @t: Pointer to the detected hung task.
-> - * @timeout: Timeout threshold for detecting hung tasks
->   * @this_round_count: Count of hung tasks detected in the current iteration
->   *
->   * Print structured information about the specified hung task, if warnings
->   * are enabled or if the panic batch threshold is exceeded.
->   */
-> -static void hung_task_info(struct task_struct *t, unsigned long timeout,
-> +static void hung_task_info(struct task_struct *t,
->  			   unsigned long this_round_count)
->  {
->  	trace_sched_process_hang(t);
-> @@ -274,7 +271,7 @@ static void hung_task_info(struct task_struct *t, unsigned long timeout,
->  		pr_err("\"echo 0 > /proc/sys/kernel/hung_task_timeout_secs\""
->  			" disables this message.\n");
->  		sched_show_task(t);
-> -		debug_show_blocker(t, timeout);
-> +		debug_show_blocker(t);
->  
->  		if (!hung_task_warnings_budget && !hung_task_call_panic)
->  			pr_info("hung_task: further per-task details suppressed until warning budget is reset (see sysctl kernel.hung_task_warnings)\n");
-> @@ -351,7 +348,7 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
->  			 */
->  			atomic_long_inc(&sysctl_hung_task_detect_count);
->  			this_round_count++;
-> -			hung_task_info(t, timeout, this_round_count);
-> +			hung_task_info(t, this_round_count);
->  		}
->  	}
->   unlock:
-> -- 
-> 2.39.5 (Apple Git-154)
+> I disagree with you. 
 
-Thank you Jia Zhu!
+To add some context, this exact warning on this exact driver was already
+fixed twice, both times with Fixes and Cc stable:
 
-Reviewed-by: Aaron Tomlin <atomlin@atomlin.com>
+  1ed5c3b22fc7 ("mmc: sdhci-esdhc-imx: Propagate ESDHC_FLAG_HS400* only on 8bit bus")
+  81dce1490e28 ("mmc: sdhci-esdhc-imx: make "no-mmc-hs400" works")
 
-Kind regards,
--- 
-Aaron Tomlin
+Some previous comments on the topic from Ulf [2]
+
+  "No, when drivers are working properly they are quiet, this needs to be
+  dev_dbg()."
+
+From Greg [1]
+
+
+[1] https://lore.kernel.org/r/2024012405-stung-freckles-e196@gregkh
+[2] https://lore.kernel.org/all/CAPDyKFpYDSS04bbWC4AKv-O+tEwdeqWNWrENGo-j2nWOcaQWzw@mail.gmail.com/
+
