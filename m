@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794932;
-	b=3hAGjq3C6q+WmTGD36NkOmTg+wqxXiS6yaIFGZ8Y/WMt9f1edCu5kKlzweGgPVwF02G4
-	 n/uYxPUgm+rZl1RbMR5DTrpXxVGcagiYCSxPmMATRDzaTDk9OgPg3yaXcRpz5CpJeh5c0
-	 pUSVaGliU9F5uJCG+1P4v+7UHcTtg+su3ySWbCTm/eIr+A5kzwR4y52mfbmnHE0Fp0Irg
-	 SvoiodAw0enj28COJ6i4An3tEA8ySQw4dltzsKHugqniUKWRyvisA1qOh8P9cTY41MQIK
-	 IqEvUD3qrR8A4CWtXtFdwD4PKzY93ZDGgh7t0R6IUYVHYJvm7ffl3q0BgoTtJfzcK0Q==
+	t=1796795017;
+	b=VvdnLrcmb+cSb2HFphi/B2ZfzfQ5X6Nx45jHkivOInE0Ww4wCSIBIaWpIkQmPPh65uPa
+	 hxL0wElCgVYE1csWCz/7cSjlC6pDtlGNeqGuRcQro7rGpRRzgfQENEMdNXXJL/06O2cD5
+	 6G74zgsjbxS1TJgfR2OR6EUKS0lhyG7luJFkzqUpabXnKv46uhBJrvZXr9psJjPYqLnHg
+	 r8usSMWR+gXY+EsUmP0zMgCwY4HOitXm9vlBM+BC6+SXZzj5400+6OSkZdsEz9ygPzsyV
+	 QfppyWWYCYtA+mZ3+wo13LlJDw2TX/megEjYUhsegud+VnkwuMmdw0j+7tCBD2XfTrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795017;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=3eLfrUHHoMQ1bbP5HklCQRVojIZOJ/Tt8E3bP801gJ8=;
-	b=K/ulVPhNXWBsyKWfHyURTS2XkEcGDTXHYC3Xjf6t4kos3R4g7LCqho4T5KwASMbjNfAK
-	 MXpN8NAofLyGFJUOCzWyvnFiOJ2/d/52jCUHXS/mU6S4pr1CnzgI9Qh6nQxmk7vgQ+VcU
-	 WNH2N2B99Izbp2WEiGYupU7pw3z+dx2lSrqC+/n1/R/zvvBo7fSe+GMnO8Zt58/VtR4cM
-	 p6v3FtlnKA31i11b1uO6M8pJLB9jwNYrysx3Mz4r8qLoUjx52j6GNdvE06fMxcf8UnJSq
-	 mq0LG82EAycp3gpon6JM0fn45fbZFulex2TKTnUz1WU1BdOPo1tIHPpfkxhl9jOxLQw==
+	bh=nQ6svNVs+0AIaKYD94N+XAc6QumDMID+FJIG5M8XckA=;
+	b=hJOIEq+laRrCMShF7tnAh+mzv2rJxX3t4qmZtyQx6UtNrXRyds1iqrMdUs1IjPVjr3Iz
+	 U/LkKaJJQeLnQnjj+F/cA8ZuGlaVAFsj59GKHFGNbLUqu3kOU10RU9qy0pmnyNkArGzTt
+	 K3l/vdTbqaHdSG+xDDuIzACXqkdfCxp/rVN3v4TfFcXa2xyAO+4fY9bXCjrCTca1TPwtL
+	 5hwallmpjb18CMc1vprbUQbeFJYucjD5FCoHoTYyP6m5/exGO0E+kaW1EO18DlEnhlj50
+	 CGc+WKBXuWNZMNS80LF8wZrU33twmis8fnX/AQf4dA9D9E0Uuk/ZtxIE9f8TLhUjzzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wv1Rce6F;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JiPf6avu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54064606A320;
-	Wed,  9 Dec 2026 05:42:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6732A606A31D;
+	Wed,  9 Dec 2026 05:43:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wv1Rce6F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C29A31F00936;
-	Wed,  9 Dec 2026 05:42:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JiPf6avu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 383F61F0092B;
+	Wed,  9 Dec 2026 05:43:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794931;
-	bh=3eLfrUHHoMQ1bbP5HklCQRVojIZOJ/Tt8E3bP801gJ8=;
+	d=linux-foundation.org; s=korg; t=1796795017;
+	bh=nQ6svNVs+0AIaKYD94N+XAc6QumDMID+FJIG5M8XckA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=wv1Rce6FgvMzrx1NSn5zjAL/AEevmixApKMfOa007PpV7K6Mg830MuvPzEH72TEQD
-	 762GNFe6famwyTcysXJDGDpNUyFdAbOZb4iLIgTtlzHlI3sRzvDtGJ3YVWzE49beqx
-	 rT6ee+E1heIqpN1h201yBkcM/wbaVKQC9Ve5ITxs=
-Date: Tue, 08 Dec 2026 21:42:11 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,pjw@kernel.org,
-	muchun.song@linux.dev,glider@google.com,elver@google.com,dvyukov@google.com,
-	aou@eecs.berkeley.edu,alex@ghiti.fr,liuyun01@kylinos.cn,
+	b=JiPf6avuG6WMXwCD7st5E7LvAUR9PbQJ/cLoMl5A9B3/JC2cDvZ13mKOaHcSaKbh/
+	 Vt3u5stnKf5K707Y3tgf9ftZdx/07i0R/4YgQymMmmLfPrZtJChJdkYmqmt7nYJ4KL
+	 eLVdomE0L1IiqkK7rwqVuXs70vMhnb8JQ2EkQqe0=
+Date: Tue, 08 Dec 2026 21:43:36 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,stable@vger.kernel.org,
+	shakeel.butt@linux.dev,rppt@kernel.org,roman.gushchin@linux.dev,
+	qi.zheng@linux.dev,osalvador@suse.de,nao.horiguchi@gmail.com,
+	muchun.song@linux.dev,mt4022@columbia.edu,mhocko@kernel.org,
+	linmiaohe@huawei.com,joshua.hahnjy@gmail.com,hannes@cmpxchg.org,
+	fvdl@google.com,david@kernel.org,chris@chrisdown.name,
+	baolin.wang@linux.alibaba.com,chengkaitao@kylinos.cn,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <7e0fc28c73fbb594c296f6121ca506392511ba5e.1793242457.git.liuyun01@kylinos.cn>
-References: <7e0fc28c73fbb594c296f6121ca506392511ba5e.1793242457.git.liuyun01@kylinos.cn>
-Subject: [merged mm-stable] kfence-fix-pool-cleanup-on-metadata-allocation-failure.patch removed from -mm tree
-Message-Id: <20261209054211.C29A31F00936@smtp.kernel.org>
+In-Reply-To: <20261106100521.30099-3-kaitao.cheng@linux.dev>
+References: <20261106100521.30099-3-kaitao.cheng@linux.dev>
+Subject: [merged mm-stable] mm-hugetlb-preserve-persistent-flags-when-returning-folios-to-the-pool.patch removed from -mm tree
+Message-Id: <20261209054337.383F61F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,72 +61,106 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: kfence: fix pool cleanup on metadata allocation failure
+     Subject: mm/hugetlb: preserve persistent flags when returning folios to the pool
 has been removed from the -mm tree.  Its filename was
-     kfence-fix-pool-cleanup-on-metadata-allocation-failure.patch
+     mm-hugetlb-preserve-persistent-flags-when-returning-folios-to-the-pool.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Jackie Liu <liuyun01@kylinos.cn>
-Subject: kfence: fix pool cleanup on metadata allocation failure
-Date: Thu, 29 Oct 2026 10:57:41 +0800
+From: Kaitao Cheng <chengkaitao@kylinos.cn>
+Subject: mm/hugetlb: preserve persistent flags when returning folios to the pool
+Date: Fri, 06 Nov 2026 18:05:19 +0800
 
-Patch series "kfence: fix pool allocation failure handling", v2.
+add_hugetlb_folio() returns a folio to the HugeTLB pool when vmemmap
+restoration fails. It clears folio->private and restores only
+HPG_vmemmap_optimized, losing other flags that must survive the rollback.
 
-Fix the cleanup address and page reuse window in failed late KFENCE
-initialization. Also let RISC-V boot if the early pool reservation fails.
+Clearing HPG_cma causes a later free to bypass the CMA release path,
+leaving the CMA allocation bitmap set. Clearing HPG_raw_hwp_unreliable
+loses the indication that the locations of poisoned subpages are unknown,
+undermining the checks that prevent freeing or unpoisoning such folios.
 
-Patch 2 depends on patch 1. Patch 3 can be applied independently.
+Preserve the existing flags instead of resetting folio->private. Callers
+already clear HPG_restore_reserve, HPG_migratable and HPG_freed before
+returning a folio to the pool. Clear HPG_temporary in free_huge_folio()
+before attempting to free a temporary folio, so a failed vmemmap restore
+does not leave that flag set on a folio returned as surplus.
 
+Add a VM_WARN_ON_ONCE_FOLIO() check for flags other than
+HPG_vmemmap_optimized, HPG_raw_hwp_unreliable and HPG_cma to detect
+incomplete transient flag cleanup.
 
-This patch (of 3):
+akpm: add cc:stable to this because the later "mm/hugetlb: clear the
+hugetlb flag before leaking a hwpoisoned folio" series requires these
+changes.
 
-kfence_init_late() saves __kfence_pool in addr before allocating the pool,
-so addr is still NULL if metadata allocation fails. The error path then
-tries to free pages using that address.
-
-Set addr after pool allocation so cleanup frees the allocated pool.
-
-Link: https://lore.kernel.org/cover.1793242457.git.liuyun01@kylinos.cn
-Link: https://patch.msgid.link/7e0fc28c73fbb594c296f6121ca506392511ba5e.1793242457.git.liuyun01@kylinos.cn
-Fixes: cabdf74e6b31 ("mm: kfence: allocate kfence_metadata at runtime")
-Signed-off-by: Jackie Liu <liuyun01@kylinos.cn>
+Link: https://patch.msgid.link/20261106100521.30099-3-kaitao.cheng@linux.dev
+Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism of raw error pages")
+Fixes: d2d786714080 ("mm/hugetlb: enable bootmem allocation from CMA areas")
+Signed-off-by: Kaitao Cheng <chengkaitao@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Marco Elver <elver@google.com>
-Cc: Alexander Potapenko <glider@google.com>
-Cc: Dmitry Vyukov <dvyukov@google.com>
-Cc: Paul Walmsley <pjw@kernel.org>
-Cc: AlexandreGhiti <alex@ghiti.fr>
-Cc: Albert Ou <aou@eecs.berkeley.edu>
-Cc: Muchun Song <muchun.song@linux.dev>
+Closes: https://sashiko.dev/#/bug/linux-5363eb09-9c3c-4f8b-9f3c-a998a8c4b258
+Suggested-by: David Hildenbrand <david@kernel.org>
+Suggested-by: Muchun Song <muchun.song@linux.dev>
+Suggested-by: Zi Yan <ziy@nvidia.com>
+Acked-by: Muchun Song <muchun.song@linux.dev>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Acked-by: Qi Zheng <qi.zheng@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Mani Tofigh <mt4022@columbia.edu>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Miaohe Lin <linmiaohe@huawei.com>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Frank van der Linden <fvdl@google.com>
+Cc: Chris Down <chris@chrisdown.name>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
 Cc: <stable@vger.kernel.org>
 
- mm/kfence/core.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ mm/hugetlb.c |   10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
---- a/mm/kfence/core.c~kfence-fix-pool-cleanup-on-metadata-allocation-failure
-+++ a/mm/kfence/core.c
-@@ -999,7 +999,7 @@ static int kfence_init_late(void)
- {
- 	const unsigned long nr_pages_pool = KFENCE_POOL_SIZE / PAGE_SIZE;
- 	const unsigned long nr_pages_meta = KFENCE_METADATA_SIZE / PAGE_SIZE;
--	unsigned long addr = (unsigned long)__kfence_pool;
-+	unsigned long addr;
- 	unsigned long free_size = KFENCE_POOL_SIZE;
- 	int err = -ENOMEM;
+--- a/mm/hugetlb.c~mm-hugetlb-preserve-persistent-flags-when-returning-folios-to-the-pool
++++ a/mm/hugetlb.c
+@@ -1450,6 +1450,12 @@ void add_hugetlb_folio(struct hstate *h,
  
-@@ -1032,6 +1032,7 @@ static int kfence_init_late(void)
- 						 GFP_KERNEL | __GFP_SKIP_KASAN);
- #endif
+ 	lockdep_assert_held(&hugetlb_lock);
  
-+	addr = (unsigned long)__kfence_pool;
- 	if (!kfence_metadata_init)
- 		goto free_pool;
++	/* Callers must clear transient flags before returning to the pool. */
++	VM_WARN_ON_ONCE_FOLIO((unsigned long)folio->private &
++			      ~(BIT(HPG_vmemmap_optimized) |
++				BIT(HPG_raw_hwp_unreliable) |
++				BIT(HPG_cma)), folio);
++
+ 	INIT_LIST_HEAD(&folio->lru);
+ 	h->nr_huge_pages++;
+ 	h->nr_huge_pages_node[nid]++;
+@@ -1460,9 +1466,6 @@ void add_hugetlb_folio(struct hstate *h,
+ 	}
  
+ 	__folio_set_hugetlb(folio);
+-	/* Clear all folio->private flags except hugetlb_vmemmap_optimized. */
+-	folio->private = NULL;
+-	folio_set_hugetlb_vmemmap_optimized(folio);
+ 
+ 	arch_clear_hugetlb_flags(folio);
+ 	enqueue_hugetlb_folio(h, folio);
+@@ -1750,6 +1753,7 @@ void free_huge_folio(struct folio *folio
+ 		h->resv_huge_pages++;
+ 
+ 	if (folio_test_hugetlb_temporary(folio)) {
++		folio_clear_hugetlb_temporary(folio);
+ 		remove_hugetlb_folio(h, folio, false);
+ 		spin_unlock_irqrestore(&hugetlb_lock, flags);
+ 		update_and_free_hugetlb_folio(h, folio, true);
 _
 
-Patches currently in -mm which might be from liuyun01@kylinos.cn are
+Patches currently in -mm which might be from chengkaitao@kylinos.cn are
 
 
