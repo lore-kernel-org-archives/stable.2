@@ -1,81 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824051;
-	b=kUt+pZACn/IVTv7U+cM6t6W2pPAJlOsPd48MGzR/UP8igH0STvthiFwa13hDFhRa045M
-	 AWZ8TLjxWxexjucoHFE5yrZDqC2ckdjiBXTN/ncExXdjSys/z0E/p8Qu3OLu/Z2enp82i
-	 1YVbI2WiQ4l6eZrf3NRiLaHttB8I20PO6HdLXhxcX2JePeJD+7gfRMa5EXEewW70oH75S
-	 6Oej9WWWXupc0ytXo8PrDGJMP/1vcNFKK6gIkLOAIBByywM8dO6rSCpx40hS82Wk5914v
-	 Q0Pusl+2jHOvVati47GxoBVkhLqo1zL9Ry4Mv5T534ZXncDR70ds/ggWW1pQuICIIRw==
+	t=1796824089;
+	b=uaVs/MaomQNgdyU49b9mpYCXuP9X5oTuYplANmucUzJmMjXr1oN3EcMUApsZOeaTZi6V
+	 5deIAuKciQKwbKqvuu4vT5Eg3NWwzYuUl0j6kjPNPeABhQPQGHNg/RMKpCU8lPD9/mN/d
+	 9nGycC5351Nw7mHyR3VSsS9iCJ+WThOVzMXyjAyIRwJF0ybBTV+hSBAZutYZ7Deo2dvAk
+	 ZcyhKZxr0miPZb/qT02BmKHg3B2IinwEueiKy4ghK5ISShX7aeav7n6VJ8X9CuOniYyGj
+	 EYlBgsR4+qbhllQrwp15ZkRUv/A/mtUEqI1cd2sS8MHFIIr45WJ/QrtlFtdqdkY6wMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824051;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=iETUvlDFtq8s9JE/E2ffYmtbAecqZORzHdnJdSGhCqE=;
-	b=cxxikz2MPgeJk61SIg1h+I/vXvyLHGXya0pQp9TOLQnD2aRtACbGNguytJqZ09Gwc0rD
-	 iKdCvvzTf5Ej+pyCxy3QsTWyiZqNGO7Dhd4eaOfFSjC53tqGg75A7ifk0mp916F/kIhrB
-	 t1I+Ie0NBwna/h8DWZHS0ft9dX3uKxkKn+YpqWxVilGOIYms6y8i4/pZgr83nYANrQPhc
-	 DP7ScuzOB6rf0sSaScWR6lciEuvi9PHMvNOtIgv1M/WMQ/FqRwebdN6XapZsfCNHH2vjJ
-	 96kLXuowp436JSxEDRcOH8W/aqrcU0m5HZQcZZJpE1VkfldJye/koJZxIjFMOy5idIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824089;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dn3RfDDSwZjwj/u6lPAzMWG1144usY+UTfEurKRo4Hc=;
+	b=srrWq0dTQeMSDEj6/0a5/rSLejml6lL8qAwKoDC0G6FrTD/4bV06q5XusEu4zF6m/lZu
+	 OCY2tPf3PK/9eQ/nNL11rx31rFhdyTVjKDgjsjGz6SI56pbXiSejZN2uNOKXlryXFXOjQ
+	 Ec/pfnenK47PX70loihojWaNCcJqge57EjqUhVh2K/dpWtoqr+B4tqq7N0z9llbwCpxIh
+	 af+ON8kT0PFQ8ZPIWzKA7YRqgzZ9Gj4Wzeh9N7aDkXEFW7XkBCXp3hBesi3w1xCA/wLlI
+	 YN8X2HR5l8NvOFmRt5xc6J/RuD9y3F1SVBn3Bt3SJB1Gfz8o+NGPr0WBJERaZFNhFEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jRCV+q5P;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=bCsT86sR;
+	arc=none smtp.remote-ip=115.124.28.74
+Received: from out28-74.mail.aliyun.com (out28-74.mail.aliyun.com [115.124.28.74])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F86606A32D;
-	Wed,  9 Dec 2026 13:47:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6F86606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA7B606A33F;
+	Wed,  9 Dec 2026 13:48:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEA7B606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jRCV+q5P
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AUDkk3645478;
-	Wed, 9 Dec 2026 13:47:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=iETUvl
-	DFtq8s9JE/E2ffYmtbAecqZORzHdnJdSGhCqE=; b=jRCV+q5PQDXcgMWq89DS4V
-	ZMWA30RxGr4zmSAuRlaww+P6eZEnGEU3lYB84Bz07zRUpQEAOy6VvNMAWd2D5XuK
-	b668CPSAXGP7uJOa2qUyyq4iaUxnFglKAKWh7yqE1+r2wGOtVrLERQCVwj+CuIgh
-	VN89pSlOkYIkjKz7NVrJ7lpPbxxQ9rLXyA8MUJWx+lv+SRtnNTkceSxRGqb0PD9j
-	+j/Kw/jwCbRdepyQ8G96m45Rz6NCpeXht5wgTVBzukC0/RoMxFAQzD7OpWe74xUf
-	7ffW06BFmvnjHHbtyJPDsSxslJQPJlxciGXEkMD8OYtOjeKX7ONtbzL4+wQzAoyg
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca43by0v-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 13:47:29 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYCtW656501;
-	Wed, 9 Dec 2026 13:47:28 GMT
-Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j69j54-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 13:47:28 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9DlRbM46334410
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 13:47:27 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6D84C5806C;
-	Wed,  9 Dec 2026 13:47:27 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A826658060;
-	Wed,  9 Dec 2026 13:47:26 +0000 (GMT)
-Received: from [9.61.24.183] (unknown [9.61.24.183])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 13:47:26 +0000 (GMT)
-Message-ID: <99dbab5c-6770-44cc-a3f5-1ae35e93d0da@linux.ibm.com>
-Date: Wed, 9 Dec 2026 08:47:26 -0500
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=bCsT86sR
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796824071; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=dn3RfDDSwZjwj/u6lPAzMWG1144usY+UTfEurKRo4Hc=;
+	b=bCsT86sRA1m6UXfIskAfr4LiGbRtqTlpU2Uh8bQrauhZSH7E+C3WsURZxu1K2yDJiVOIUoI2xVG1+MevfcSpVH8kimqeGH1Ya2BoylBjjgUy7UFv2v8qnUKNTksJ35gsdtTPdgbt7EaXms7RFNl6WuFFB/Fl/oPrN/utXx5I0pI=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04611435|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0171187-0.0027263-0.980155;FP=3261796619831813862|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037026024;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kK3AyLY_1796824069;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kK3AyLY_1796824069 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 21:47:50 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] mtd: mtdpart: use parent_size consistently in the bounds check
+Date: Wed,  9 Dec 2026 21:47:48 +0800
+Message-ID: <20261209134748.71300-1-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,273 +62,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/7] s390/vfio-ap: Hold a private NIB page reference
- when a reset is unconfirmed
-To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
-        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
-        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
-        jrossi@linux.ibm.com, stable@vger.kernel.org
-References: <20261208103550.408508-1-jjherne@linux.ibm.com>
- <20261208103550.408508-5-jjherne@linux.ibm.com>
-Content-Language: en-US
-From: Anthony Krowiak <akrowiak@linux.ibm.com>
-In-Reply-To: <20261208103550.408508-5-jjherne@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX4zJItehuM362
- khjgbNYCjcVSggfJmSisqEWDAT8PE7eEAbvO+UJs2LcxcfMW/BUaHE0aZK69upCvf6Hto74Cj95
- vtKjQSH+K8jVu50GUrRGIkZ2vymneBCoT+gCbJMlepBElbB2jYsEelzsSlFv1/cyeHH+M1Yscb7
- WPVP2vVLyITfKkYBNtmHevuE93j0zsHK0kOWB2Zh270fmYHkkxEjJYVieyiQz51+aei1wGp5WVT
- wPx0lgkmVQA4y8n0SNq/0TMUs2l4Jvi7Jy7hGlfAIZ95Bs2WEZJrkdg50G1G3Cde2bUDzj8BFk7
- N+TDeTxHFqVQ4b6KVN4SY5J2AyybgII0vQEpK1vJo4OpAyYThR9wdqGfJJn8BSxUUjr4AWQlAud
- fXCNm0RBLyr6XTrvq3lVgW+cjjnG1zbvjcLgTCMihCmBHMbFuikKGFtUZqggJBNN9n2OtsWMgGP
- KauqKDnf6Ce9MGsNO7A==
-X-Proofpoint-GUID: BZrIT2edSsjneITmr3oh8mgZIaPlIf-g
-X-Proofpoint-ORIG-GUID: BZrIT2edSsjneITmr3oh8mgZIaPlIf-g
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b195bf1 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=dzqxYXk-TiCgdiES:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=tLxck8NJIiettA2hbk0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX7qiskAmmvndo
- ZEvQfjfpjNZBwa4uLqxvSNXXZ/exOh7zpJcp0RO2lOVuY7uJn1AFvzRh4DPgViV9TcPFycnc3CO
- p1hjqVLjHiMnvOnoFbHlrd5K6dRz4mg=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090050
+Content-Transfer-Encoding: 8bit
 
+allocate_partition() validates a partition against parent->size, but
+the surrounding checks and the truncation itself work on parent_size
+since commit 9e3307a16953: with SLC emulation, add_mtd_device()
+shrinks mtd->size while part.size keeps the original value.  This
+leftover condition mixes the two size domains, can fire for a
+sub-partition that fits, and its u64 addition can overflow.
 
+Compare the size against parent_size - child->part.offset instead,
+which the preceding offset check guarantees not to underflow.  The
+practical impact is limited; this is mainly a small fix to keep the
+boundary handling consistent.
 
-On 12/8/26 5:35 AM, Jason J. Herne wrote:
-> When a queue reset times out or returns an unrecognized TAPQ or ZAPQ
-> response, the hardware may still write to the NIB. Previous behavior
-> left the NIB pinned in VFIO to protect the page, but VFIO requires
-> drivers to unpin on a DMA unmap callback. The pin is also orphaned when
-> the queue is freed. A later VFIO_IOMMU_UNMAP_DMA of that range then makes
-> type1 loop until BUG_ON(++retries > 10), which panics the host if
-> panic_on_oops is set or hangs the container otherwise.
-> 
-> Take a reference of our own on the NIB page before unpinning it from
-> VFIO, and never drop it. VFIO gets its unpin, and the page cannot be
-> freed and reused while the hardware might still write to it. The cost is a
-> leaked page (the whole folio if the page is part of a large one) per
-> distinct NIB on an unconfirmed reset.
-> 
-> Use this in apq_reset_check() for the timeout and invalid-TAPQ-response
-> cases that previously skipped the free. Also use it in
-> vfio_ap_mdev_reset_queue() for an invalid ZAPQ response. That case queues
-> no reset work and previously left the NIB pinned, so the pin was orphaned
-> when vfio_ap_mdev_remove_queue() freed the queue.
-> 
-> Also use it in vfio_ap_irq_disable() when AQIC still returns BUSY or
-> RESET_IN_PROGRESS after the last retry, but only when called from
-> unmap_iova(). That path used to free the resources, including the unpin,
-> even though interruption may still be enabled, and it cannot return busy
-> because VFIO requires the unpin.
-> 
-> Do not leak when vfio_ap_irq_disable() is called from handle_pqap() for a
-> guest PQAP(AQIC) with IR clear. A guest can issue PQAP(RAPQ) and
-> PQAP(ZAPQ) without interception, so it could keep the queue busy or
-> resetting across the retries and repeat this to leak host memory, since the
-> leak releases the pin and its RLIMIT_MEMLOCK accounting. Instead keep the
-> pin and the saved NIB state and return the busy status so the guest can
-> retry. The resources are released later by the reset, unassign and remove
-> paths, or when the guest enables the interrupt again.
-> 
-> Fixes: ec89b55e3bce ("s390: ap: implement PAPQ AQIC interception in kernel")
-> Cc: stable@vger.kernel.org # 6.6.x
-> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
-> ---
->   drivers/s390/crypto/vfio_ap_ops.c     | 58 ++++++++++++++++++++++-----
->   drivers/s390/crypto/vfio_ap_private.h |  2 +
->   2 files changed, 51 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
-> index 39bf15480437..aac457eb5256 100644
-> --- a/drivers/s390/crypto/vfio_ap_ops.c
-> +++ b/drivers/s390/crypto/vfio_ap_ops.c
-> @@ -272,7 +272,7 @@ static void vfio_ap_wait_for_irqclear(int apqn)
->    *
->    * Unregisters the ISC in the GIB when the saved ISC not invalid.
->    * Unpins the guest's page holding the NIB when it exists.
-> - * Resets the saved_iova and saved_isc to invalid values.
-> + * Resets saved_iova, saved_isc, saved_page.
->    */
->   static void vfio_ap_free_aqic_resources(struct vfio_ap_queue *q)
->   {
-> @@ -286,12 +286,38 @@ static void vfio_ap_free_aqic_resources(struct vfio_ap_queue *q)
->   	if (q->saved_iova && !WARN_ON(!q->matrix_mdev)) {
->   		vfio_unpin_pages(&q->matrix_mdev->vdev, q->saved_iova, 1);
->   		q->saved_iova = 0;
-> +		q->saved_page = NULL;
->   	}
->   }
->   
-> +/**
-> + * vfio_ap_leak_aqic_resources - release the AQIC resources of a queue that may
-> + *				 still be able to store to the NIB
-> + * @q: The vfio_ap_queue
-> + *
-> + * VFIO requires the driver to unpin pages when it is told to invalidate a DMA
-> + * mapping, so the NIB page cannot stay pinned by VFIO. Take a reference of our
-> + * own on the page before it is unpinned and never drop it. The page can then
-> + * not be freed and reused for something else while the queue may still write
-> + * to it. This leaks the page (the whole folio if it is a large one).
-> + */
-> +static void vfio_ap_leak_aqic_resources(struct vfio_ap_queue *q)
-> +{
-> +	if (q->saved_page) {
-> +		pr_warn_ratelimited("vfio_ap: APQN %02x.%04x: leaking NIB page to prevent reuse while the queue may still write to it\n",
-> +				    AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn));
-> +		get_page(q->saved_page);
-> +		q->saved_page = NULL;
-> +	}
-> +	vfio_ap_free_aqic_resources(q);
-> +}
-> +
->   /**
->    * vfio_ap_irq_disable - disables and clears an ap_queue interrupt
->    * @q: The vfio_ap_queue
-> + * @must_unpin: true if the NIB page must be released even if the interrupt
-> + *		could not be disabled (DMA unmap), false if the caller can
-> + *		retry (guest PQAP(AQIC)).
->    *
->    * Uses ap_aqic to disable the interruption and in case of success, reset
->    * in progress or IRQ disable command already proceeded: calls
-> @@ -300,14 +326,19 @@ static void vfio_ap_free_aqic_resources(struct vfio_ap_queue *q)
->    * with the AP interrupt handling.
->    *
->    * In the case the AP is busy, or a reset is in progress,
-> - * retries after 20ms, up to 5 times.
-> + * retries after 20ms, up to 5 times. If the queue is still busy or resetting
-> + * after the last retry, the interrupt may still be enabled. If @must_unpin is
-> + * set, the NIB page is leaked by vfio_ap_leak_aqic_resources() instead of being
-> + * released. Otherwise the resources are kept and the busy status is returned so
-> + * that the guest can retry; this keeps a guest from leaking host memory.
->    *
->    * Returns if ap_aqic function failed with invalid, deconfigured or
->    * checkstopped AP.
->    *
->    * Return: &struct ap_queue_status
->    */
-> -static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q)
-> +static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q,
-> +						  bool must_unpin)
->   {
->   	union ap_qirq_ctrl aqic_gisa = { .value = 0 };
->   	struct ap_queue_status status;
-> @@ -338,6 +369,9 @@ static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q)
->   
->   	WARN_ONCE(1, "%s: ap_aqic status %d\n", __func__,
->   		  status.response_code);
-> +	if (must_unpin)
-> +		vfio_ap_leak_aqic_resources(q);
-> +	return status;
->   end_free:
->   	vfio_ap_free_aqic_resources(q);
->   	return status;
-> @@ -493,6 +527,7 @@ static struct ap_queue_status vfio_ap_irq_enable(struct vfio_ap_queue *q,
->   		/* See if we did clear older IRQ configuration */
->   		vfio_ap_free_aqic_resources(q);
->   		q->saved_iova = nib;
-> +		q->saved_page = h_page;
->   		q->saved_isc = isc;
->   		break;
->   	case AP_RESPONSE_OTHERWISE_CHANGED:
-> @@ -641,7 +676,7 @@ static int handle_pqap(struct kvm_vcpu *vcpu)
->   	if ((status >> (63 - 16)) & 0x01)
->   		qstatus = vfio_ap_irq_enable(q, status & 0x07, vcpu);
->   	else
-> -		qstatus = vfio_ap_irq_disable(q);
-> +		qstatus = vfio_ap_irq_disable(q, false);
->   
->   out_unlock:
->   	memcpy(&vcpu->run->s.regs.gprs[1], &qstatus, sizeof(qstatus));
-> @@ -1874,7 +1909,7 @@ static void unmap_iova(struct ap_matrix_mdev *matrix_mdev, u64 iova, u64 length)
->   
->   	hash_for_each(qtable->queues, loop_cursor, q, mdev_qnode) {
->   		if (q->saved_iova >= iova && q->saved_iova < iova + length)
-> -			vfio_ap_irq_disable(q);
-> +			vfio_ap_irq_disable(q, true);
->   	}
->   }
->   
-> @@ -1986,15 +2021,17 @@ static void apq_reset_check(struct work_struct *reset_work)
->   		if (elapsed >= VFIOAP_RESET_TIMEOUT) {
->   			/*
->   			 * Reset timed out. The queue could still be active so
-> -			 * leak AQIC resources rather than risk wild DMA write.
-> +			 * leak the NIB page rather than risk a write to memory
-> +			 * that has been reused.
->   			 */
-> -			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: leaking NIB page to prevent host crash\n",
+Link: https://lore.kernel.org/linux-mtd/20261204154447.49925-1-fangxy@xiaopeng.com/
+Fixes: 9e3307a16953 ("mtd: Add support for emulated SLC mode on MLC NANDs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+---
+Base: mtd/next (4e5457fcb); the condition is unchanged since
+9e3307a16953.
 
-This message was added in patch 3/7, so why not just use the message
-below in that patch rather than changing it here. On the other hand,
-it may be a good thing to notify that the NIB page is being
-deliberately leaked.
+Changes since v2:
+- Rebase onto mtd/next so the patch applies after the printk ->
+  pr_warn conversion on mtdpart.c (506282bef).  No code or wording
+  change.
 
-> +			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x\n",
->   					    AP_QID_CARD(q->apqn),
->   					    AP_QID_QUEUE(q->apqn));
->   			memcpy(&q->reset_status, &status, sizeof(status));
->   			if (!q->reset_status.response_code)
->   				/* Record BUSY status so queue is not passable. */
->   				q->reset_status.response_code = AP_RESPONSE_BUSY;
-> +			vfio_ap_leak_aqic_resources(q);
->   			return;
->   		}
->   		msleep(AP_RESET_INTERVAL);
-> @@ -2004,11 +2041,12 @@ static void apq_reset_check(struct work_struct *reset_work)
->   		if (ret == -EIO) {
->   			/*
->   			 * Invalid TAPQ response code. It is unknown whether the
-> -			 * queue can still write to the NIB, so leak the AQIC
-> -			 * resources rather than let the NIB page be reused.
-> +			 * queue can still write to the NIB, so leak the NIB page
-> +			 * rather than let it be reused.
->   			 * Record the status so the queue is not passable.
->   			 */
->   			memcpy(&q->reset_status, &status, sizeof(status));
-> +			vfio_ap_leak_aqic_resources(q);
->   			return;
->   		}
->   		if (ret == -ENODEV) {
-> @@ -2068,6 +2106,8 @@ static void vfio_ap_mdev_reset_queue(struct vfio_ap_queue *q)
->   		     "PQAP/ZAPQ for %02x.%04x failed with invalid rc=%u\n",
->   		     AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn),
->   		     status.response_code);
-> +		/* Unknown whether queue was reset, it may still write the NIB */
-> +		vfio_ap_leak_aqic_resources(q);
->   	}
->   }
->   
-> diff --git a/drivers/s390/crypto/vfio_ap_private.h b/drivers/s390/crypto/vfio_ap_private.h
-> index 9bff666b0b35..cd8fc1fba151 100644
-> --- a/drivers/s390/crypto/vfio_ap_private.h
-> +++ b/drivers/s390/crypto/vfio_ap_private.h
-> @@ -132,6 +132,7 @@ struct ap_matrix_mdev {
->    *			  vfio_ap device driver
->    * @matrix_mdev: the matrix mediated device
->    * @saved_iova: the notification indicator byte (nib) address
-> + * @saved_page: the host page holding the nib while it is pinned by VFIO
->    * @apqn: the APQN of the AP queue device
->    * @saved_isc: the guest ISC registered with the GIB interface
->    * @mdev_qnode: allows the vfio_ap_queue struct to be added to a hashtable
-> @@ -143,6 +144,7 @@ struct ap_matrix_mdev {
->   struct vfio_ap_queue {
->   	struct ap_matrix_mdev *matrix_mdev;
->   	dma_addr_t saved_iova;
-> +	struct page *saved_page;
->   	int	apqn;
->   #define VFIO_AP_ISC_INVALID 0xff
->   	unsigned char saved_isc;
+Boundary analysis: the preceding check guarantees
+child->part.offset < parent_size, so parent_size - child->part.offset
+cannot underflow.
+
+Testing: built and booted v7.4-rc5 with and without the patch on a
+debug-only harness (fake MLC master, 256 KiB eraseblock, two pairing
+groups); a sub-partition of an slc-mode parent partition keeps its
+requested size with the fix in place and is resized by the truncation
+path without it.
+---
+ drivers/mtd/mtdpart.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/mtd/mtdpart.c b/drivers/mtd/mtdpart.c
+index df93f198b..ec31ce643 100644
+--- a/drivers/mtd/mtdpart.c
++++ b/drivers/mtd/mtdpart.c
+@@ -144,7 +144,7 @@ static struct mtd_info *allocate_partition(struct mtd_info *parent,
+ 			part->name);
+ 		goto out_register;
+ 	}
+-	if (child->part.offset + child->part.size > parent->size) {
++	if (child->part.size > parent_size - child->part.offset) {
+ 		child->part.size = parent_size - child->part.offset;
+ 		pr_warn("partition \"%s\" extends beyond the end of device \"%s\" -- size truncated to %#llx\n",
+ 			part->name, parent->name, child->part.size);
+-- 
+2.50.1 (Apple Git-155)
 
