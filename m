@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842697;
-	b=d+cbFKl23NHPq/gRZLY18/ufrexraYmBQGmIMsHa6EHH8XmKoo6p+sqKfy+ydjBKgwcd
-	 MKOonomCi8U+pJEQJ90xxw+JPF38qGgJWr7xEp3GhGWtAM+XM3LpfDlQyuUJKjORt9u7Z
-	 Y/Wp63L+bLYPTVJzoJf+puaobpmUlQF/jL1zRusZrug5lf6XLwuf8h9WCShNXcbXmZdaC
-	 BQ3+p1qF8OFZUR0c6oUhe077X4A17u9YHlIqZHt73gmxcN/axDAdgL1K8fjtDAL2X6Ikv
-	 OdtJBRB1ItbY6we9QgwwKVHGr+NhyLmqHIhgXwkDhsLyOyLb0CmQJkYino8gCLOU3yg==
+	t=1796842783;
+	b=hofwXz/GokPWsIucB3DNid++1caocREYU6+wy1QUcuRyxqeYvDr3BRuLB2q5E0LiWRXM
+	 Yb2lRxtjNAXgmY8FyP/un90nkevqCbqK7Ad1JuO1btNyxAOdffxtXOhzxuYCPEd8eaGTB
+	 NT0vPwa6hzfhMmA781sDzcNPu6Kc7Wdu6Vd4QhwbyYOTS94f2sEppXiSdd4F0p8EY0Nm0
+	 1JFmJVi+HMZ5Sy37icYeH4aymgkjGgSdeThyKPhBAjVqNZKITC3cOUoYjzzVYetYFu1BZ
+	 uhPrf6/wkxpYwlhBCZBxRsTTG4X3RHWPd/Z3ExA4v9eYJ24ytDMNsIGh1aYp5PCLMkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842697;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
-	bh=r3z7P9lYKwGkcOkdNnBfDozUdDW0Dv3bQsMaj28ucNs=;
-	b=VvrbEOYbu4v8BZh2zDS7N5S4a4tfZCYp1t3hm9qYGEmJHvDtthGVNbPEyVHllaiwmTsg
-	 74tu2a60uRPERIse2XADxZtRxK91K4/5YZRCO8yT2fUyqgOA7tv8BjKljlMXFklElxdMf
-	 CTaUJvDslYohnA0t9C2ReAg5e39EDNI7M1E2BRj+NpgxBPsNlc5e31WZqCryr1Da5RCIL
-	 KNwfKze9I916L11gQu1XRbyHJoYu/6K68KzyZ+zHNRDZjyKa39BhP90VLLEGf0KS7cXxJ
-	 HFd9hVD3pUNKpdUTtJD4Z/FB5gN6xAndZ3KCJYkt/qaVBf3yENdGRtb4mYbaDnH6oYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842783;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=HOrRZF9ztvRbYTe31nuGpeQ4XQozrOjTP4y3/slccbU=;
+	b=p8OD8EDppw3mH2Tx6+cDXdsuYQOajeiIL9b2aVrtCx5ToHMxQ8sdSfPKXHvuKWN65d6k
+	 85wljB6uqsQc96xjiyh8qRP9ajBwqn40EwvaZ92DuKf155WtIogTf62hWda2UPL1A+NGL
+	 7+Kj3YaLgKMY7pgOQiQycrWqaJ3dKA7Tru2vuXQbERcHEktfW+3W4qjh/+9SI2CdzrcO+
+	 rSptIQh1+YfBIHGJxC4RfpXcZ7TTMzH8RB9apCCxttmsmQmaSNu9+acgwQFEeFCFZtXAb
+	 RhvUAVTdykPhO3n7540zbPL3ZEcXjZ2abWxFjrxaC7w/huyIDxLa20yP0fSiw1rXVqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=RURmkIur;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=N1SJX8iS;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id F1865606A31A;
-	Wed,  9 Dec 2026 18:58:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1865606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7524606A325
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 18:59:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7524606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=RURmkIur
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796842693;
-	bh=r3z7P9lYKwGkcOkdNnBfDozUdDW0Dv3bQsMaj28ucNs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=RURmkIurgTfMIXz4oVhkgTq41rzLcgfDZThceaGtki6i25m+OurxbDQLi4c2kaFZn
-	 0sE7xrciPFTFOg252W7SKFsttPLkswBvcug3GbLQkzXs98ZY0KVlO7zH69Lbm7DZ1M
-	 KzzzpdzOyz4dkyCALSdS8pfRF/MxO/8M4LcLpnPswD86/39xb5jbhn4tjdZTpt4hRn
-	 owy6Z0WhxeDmEWhW2p0BaiwaVwb18bQHQYip/lsTfHNx5zTDVujOFEDinvgT/V5SZI
-	 M5iO9i5HhgjBAH4U1+3/A7FYSzaJ72BB7GxMaByrqdJqSUZcIn+4Z6hQ/DD9sDkoov
-	 +U4B7mwpTiquw==
-Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 0876360052;
-	Wed,  9 Dec 2026 19:58:13 +0100 (CET)
-Date: Wed, 9 Dec 2026 19:58:10 +0100
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: pg.radadia@gmail.com
-Cc: netfilter-devel@vger.kernel.org, coreteam@netfilter.org, fw@strlen.de,
-	phil@nwl.cc, stable@vger.kernel.org
-Subject: Re: [PATCH nf] netfilter: xt_physdev: avoid module load deadlock
- under nft_compat
-Message-ID: <axmkwtYAsBVIdS5k@chamomile>
-References: <20261209164303.36486-1-pg.radadia@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=N1SJX8iS
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55e717f7c9fso10676201cf.1
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 10:59:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rowland.harvard.edu; s=google; t=1796842782; x=1797447582; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HOrRZF9ztvRbYTe31nuGpeQ4XQozrOjTP4y3/slccbU=;
+        b=N1SJX8iSBHH1k9j1/HcBdFf2XpCDvbCOF4s/N4TvQtCno4awNdnh/YbYRt49IkD+sN
+         am7g05sZWsOLLmZ9JCneEycxNAogsscgl+2nND7H9nOaCVCGNhHNQp09urbxqZatk67A
+         lSXOJob2XjCDLZsiN3VDZemlCy63ZuGm4NYilj5Ff72zwaekxRmQLZMw17qJZzfUngda
+         7wekKPIkB22kadlOCx/w6CoeeYu9tM8rsgEe9LxhXGXNNC1jV1PfaY9H5Uizqqk0lWUB
+         WUUTIWPrp+6IoZtKfFuA0CWxdBE9bhel3Tj76VRW3GrYuMcHjvM8KfUeh81vQvcN/R/J
+         XgvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796842782; x=1797447582;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HOrRZF9ztvRbYTe31nuGpeQ4XQozrOjTP4y3/slccbU=;
+        b=j3xXfm5KvE9e3MbYo9hYkmPJrj6uRKQmHvlH3/0VKc1nLYbtBy1/J8hZEbagNAfR2F
+         1LllYmzURUjlxphOrV3nAtPNUJLq4hNRlgpN5hW6WAhZK5hTaAzJbofrxxrfdm/J3nxD
+         QoLeb5mc+D2BjqUhsVQ3T2vTMZkdk0P8i1Sjwu2J1oK3/gETzPEABFtEUGy7PzKrD7Xt
+         JXsJrPS/rk1UHaPRSohKZ/6OcQpqd+47O+39YwIzb5ptq4d/ZXaKy9mzQaKCBtuNFbw8
+         8CPEArfFaoGJEd5EigY+3CRv8V8Aw0LwcBYI/MdSOUT6owj9CUMpdornfXmOnXH7dHo8
+         nPEA==
+X-Forwarded-Encrypted: i=1; AL+hErF/mGFtv5Xwnn4a813vCz/3KP7YlEhCcu5M9zPckMpoLsTNjFenZH6kzSOa3WFW+NlVz9gA5tA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z97GM55xRAtARi8U8vvSvIrprf9NMahpa+frBN0Yg1OuD6AN6eo
+	phTKt6X9/cBv/fPgbzxA9A1uVL9kpzHB1rrLLnVjIQejqtGGc3kkDhlURUiwU+SLrg==
+X-Gm-Gg: AZFdTZcE9YsnkW8cOC+ItrGG8MwmEWwVm/1HVhsKXM9kJAm5ijUqandhiDDKWIDyRaT
+	wpd2C8TOYCbdLw8dMYVvbMjAGsSUDB8wdEiW+q5UvorkSeGZ8Pwp/UMpLOzuiUuGKnMbVE4hj+o
+	nhr/sXyhDadkejhL/MQZ6U6aA9fCMUG4R6u4ariPVR3+IPRO9BhIUHTx2bRnxDsuRPAZ/NV9vgP
+	5WDJYvVMyC4pdJIDZkkBezDR3BeJbsI/QU10ZxfVCd69gqP2n8WUL0cpQjmy2Tc7U0wZeKI50yA
+	z1mM4xTeV8JrNZPDjhs/4MpwkVR+a1pU/nIIwIL5Q9voqdVE14q+merg/Ik7hE5VCBCeayk1vKZ
+	nquxVRPCXpcfgZ644SgY61P1vnE/zr11fIV2xtT9H9AGTsBzrbVPzsouZs178N072INo/hJl7/r
+	PVB5kUVJgmd2PqpRfHYmiPuJcgb2gQuR24oxF+bJijYzuzVasjBss7sr+CaKIRpOCrNP59orhYk
+	RZJt1ao94yfr3NhXggTuCB2ZtBkp9ajM9RCPC4XAdMKRdb+7r1Yp1yFWeCfotPSlTPrICFi6BaW
+	XKDpOLrv3/8j5sNN4BO4I9a8K4AEZSyLT3XH4vvNJ+Z3/sNls8hl/Pgbx3pWVbOsmQHJNQM=
+X-Received: by 2002:a05:622a:401b:b0:55d:3721:872c with SMTP id d75a77b69052e-55e7da79ed1mr58964951cf.72.1796842781730;
+        Wed, 09 Dec 2026 10:59:41 -0800 (PST)
+Received: from rowland.harvard.edu ([2607:fb60:1011:2006:2008:aeb7:73d7:d8ff])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c46d438sm28017661cf.19.2026.12.09.10.59.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 10:59:41 -0800 (PST)
+Date: Wed, 9 Dec 2026 13:59:38 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: kayano050408@gmail.com
+Cc: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v10 2/6] usb: gadget: gadgetfs: isolate ep0_write()
+ buffer and reduce setup race
+Message-ID: <bf96954b-9eb5-4af3-9e50-fcb7b9d17b60@rowland.harvard.edu>
+References: <20261126-gadgetfs-ep0-v10-0-8add6d9cace2@gmail.com>
+ <20261126-gadgetfs-ep0-v10-2-8add6d9cace2@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,151 +101,127 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209164303.36486-1-pg.radadia@gmail.com>
+In-Reply-To: <20261126-gadgetfs-ep0-v10-2-8add6d9cace2@gmail.com>
 
-On Wed, Dec 09, 2026 at 10:13:03PM +0530, pg.radadia@gmail.com wrote:
-> From: Pragnesh Radadiya <pg.radadia@gmail.com>
+On Thu, Nov 26, 2026 at 09:44:52PM +0900, Jing Lin via B4 Relay wrote:
+> From: Jing Lin <kayano050408@gmail.com>
 > 
-> physdev_mt_check() calls request_module("br_netfilter") from its
-> ->checkentry() callback.  nft_compat runs that callback with the
-> nf_tables commit_mutex held, so this synchronous request waits for
-> modprobe while holding the mutex.
+> For a delegated control-IN request, ep0_write() prepares dev->req and
+> copies the response from userspace with copy_from_user() after dropping
+> dev->lock.  A control request that arrives during that unlocked copy can
+> point req->buf at dev->dev or dev->config, letting copy_from_user()
+> overwrite a descriptor buffer, or supersede the transfer that userspace
+> is responding to.
 > 
-> br_netfilter_init() registers a netdevice notifier, which takes
-> rtnl_lock().  A concurrent netdevice event, for example a device
-> rename, holds rtnl_lock() and calls nf_tables_netdev_event(), which
-> waits for the same commit_mutex.  The result is a three-way deadlock:
-> 
->   iptables-nft: commit_mutex -> request_module -> wait for modprobe
->   modprobe:     br_netfilter_init -> rtnl_lock -> wait for RTNL
->   rename:       rtnl_lock -> nf_tables_netdev_event -> commit_mutex
-> 
-> Let nft_compat defer the module request.  struct xt_mtchk_param gains an
-> optional request_module_fn callback, set by nft_compat to a wrapper
-> around nft_request_module().  When it returns -EAGAIN, nfnetlink aborts
-> the batch with NFNL_ABORT_AUTOLOAD, which drops commit_mutex, runs
-> request_module() and replays the batch.  The rule therefore becomes
-> visible only after br_netfilter has been initialised.
-> 
-> The legacy ip_tables, ip6_tables and ebtables paths are unchanged:
-> they zero-initialise struct xt_mtchk_param, so request_module_fn is NULL
-> and the synchronous probe is kept.
-> 
-> Only -EAGAIN is propagated.  Other failures still let the rule be
-> inserted, matching the previous unchecked request_module() call; this
-> also covers CONFIG_MODULES=n, where nft_request_module() returns
-> -ENOENT and br_netfilter is built in.
-> 
-> Tested with a QEMU reproducer against 7.4.0-rc4 and netfilter/nf.git:
-> without the change three tasks deadlock, with it the batch replays and
-> commits once br_netfilter is live.  The legacy ip_tables path was also
-> tested.  CONFIG_MODULES=n was compile-tested only, and only the
-> NETDEV_CHANGENAME event was used to trigger the inversion.
-> 
-> AI assistance: the bug analysis, reproducer and patch draft were
-> produced with an AI coding assistant (DeepSeek V4.1 Flash Free via
-> OpenCode), starting from the Bugzilla report and the netfilter sources.
-> The submitter reviewed and tested the result.
-> 
-> Fixes: f102d66b335a ("netfilter: nf_tables: use dedicated mutex to guard transactions")
-> Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221013
+> Copy non-empty control-IN payloads from userspace into a private buffer
+> with memdup_user() before leaving STATE_DEV_SETUP or modifying dev->req,
+> and count setup callbacks in dev->setup_generation so ep0_write() can
+> discard a superseded response after retaking dev->lock.  This eliminates
+> the copy_from_user() race window, leaving only the unavoidable window
+> after dev->lock is dropped to call usb_ep_queue().
+
+A few comments below...
+
+> Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
+> Suggested-by: Alan Stern <stern@rowland.harvard.edu>
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Pragnesh Radadiya <pg.radadia@gmail.com>
+> Signed-off-by: Jing Lin <kayano050408@gmail.com>
 > ---
->  include/linux/netfilter/x_tables.h |  6 ++++++
->  net/netfilter/nft_compat.c         |  6 ++++++
->  net/netfilter/xt_physdev.c         | 24 +++++++++++++++++++++++-
->  3 files changed, 35 insertions(+), 1 deletion(-)
+>  drivers/usb/gadget/legacy/inode.c | 65 +++++++++++++++++++++++++++------------
+>  1 file changed, 46 insertions(+), 19 deletions(-)
 > 
-> diff --git a/include/linux/netfilter/x_tables.h b/include/linux/netfilter/x_tables.h
-> index 25062f4a0..63e3bc733 100644
-> --- a/include/linux/netfilter/x_tables.h
-> +++ b/include/linux/netfilter/x_tables.h
-> @@ -80,6 +80,11 @@ static inline u_int8_t xt_family(const struct xt_action_param *par)
->   * @family:	actual NFPROTO_* through which the function is invoked
->   *		(helpful when match->family == NFPROTO_UNSPEC)
->   * @nft_compat:	running from the nft compat layer if true
-> + * @request_module_fn:	optional non-blocking module request.  When set, the
-> + *		checkentry callback must use it instead of request_module():
-> + *		it queues the module request and returns -EAGAIN, so that
-> + *		nf_tables can autoload the module after dropping the
-> + *		commit_mutex and replay the batch.
->   */
->  struct xt_mtchk_param {
->  	struct net *net;
-> @@ -90,6 +95,7 @@ struct xt_mtchk_param {
->  	unsigned int hook_mask;
->  	u_int8_t family;
->  	bool nft_compat;
-> +	int (*request_module_fn)(struct net *net, const char *name);
->  };
+> diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
+> index 911419a4e..a0dc350a7 100644
+> --- a/drivers/usb/gadget/legacy/inode.c
+> +++ b/drivers/usb/gadget/legacy/inode.c
+> @@ -142,6 +142,7 @@ struct dev_data {
+>  	unsigned			setup_wLength;
+>  	bool				ep0_req_queued;
+>  	void				*ep0_req_buf;
+> +	unsigned int			setup_generation;
 >  
->  /**
-> diff --git a/net/netfilter/nft_compat.c b/net/netfilter/nft_compat.c
-> index 88ddaf47f..4ea475fe3 100644
-> --- a/net/netfilter/nft_compat.c
-> +++ b/net/netfilter/nft_compat.c
-> @@ -481,6 +481,11 @@ static const struct nla_policy nft_match_policy[NFTA_MATCH_MAX + 1] = {
->  };
+>  	/* the rest is basically write-once */
+>  	struct usb_config_descriptor	*config, *hs_config;
+> @@ -1319,27 +1320,50 @@ ep0_write (struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
 >  
->  /* struct xt_mtchk_param and xt_tgchk_param look very similar */
-> +static int nft_compat_request_module(struct net *net, const char *name)
-> +{
-> +	return nft_request_module(net, "%s", name);
-> +}
+>  		len = min_t(size_t, len, dev->setup_wLength);
+>  		if (dev->setup_in) {
+> -			retval = setup_req (dev->gadget->ep0, dev->req, len);
+> -			if (retval == 0) {
+> -				dev->state = STATE_DEV_CONNECTED;
+> -				++dev->udc_usage;
+> +			unsigned int	generation = dev->setup_generation;
+> +			bool		zero = len < dev->setup_wLength;
+> +			void		*kbuf = NULL;
 > +
->  static void
->  nft_match_set_mtchk_param(struct xt_mtchk_param *par, const struct nft_ctx *ctx,
->  			  struct xt_match *match, void *info,
-> @@ -521,6 +526,7 @@ nft_match_set_mtchk_param(struct xt_mtchk_param *par, const struct nft_ctx *ctx,
->  	}
->  	par->family	= ctx->family;
->  	par->nft_compat = true;
-> +	par->request_module_fn = nft_compat_request_module;
->  }
+> +			if (len > 0) {
+>  				spin_unlock_irq(&dev->lock);
+> -				if (copy_from_user(dev->req->buf, buf, len))
+> -					retval = -EFAULT;
+> +				kbuf = memdup_user(buf, len);
+>  				spin_lock_irq(&dev->lock);
+> -				--dev->udc_usage;
+> -				if (retval < 0) {
+> -					clean_req(dev->gadget->ep0, dev->req);
+> -				} else {
+> -					if (len < dev->setup_wLength)
+> -						dev->req->zero = 1;
+> -					retval = queue_ep0_req(dev, true);
+> -					if (retval == 0)
+> -						retval = len;
+> -				}
+> +				if (IS_ERR(kbuf))
+> +					return PTR_ERR(kbuf);
+> +			}
 >  
->  static void match_compat_from_user(struct xt_match *m, void *in, void *out)
-> diff --git a/net/netfilter/xt_physdev.c b/net/netfilter/xt_physdev.c
-> index a388881c6..cbec74c20 100644
-> --- a/net/netfilter/xt_physdev.c
-> +++ b/net/netfilter/xt_physdev.c
-> @@ -133,8 +133,30 @@ static int physdev_mt_check(const struct xt_mtchk_param *par)
->  #undef X
->  
->  	if (!brnf_probed) {
-> +		/*
-> +		 * The nftables compat layer runs ->checkentry() with the
-> +		 * nf_tables commit_mutex held and hands us a non-blocking
-> +		 * module request helper.  Waiting for modprobe there
-> +		 * deadlocks: br_netfilter_init() takes rtnl_lock(), while a
-> +		 * concurrent netdevice event holds rtnl_lock() and waits for
-> +		 * the same commit_mutex.  Deferring the request lets
-> +		 * nf_tables load the module with the commit_mutex dropped
-> +		 * and replay the batch afterwards.
-> +		 */
-> +		if (par->request_module_fn) {
-> +			int err = par->request_module_fn(par->net, "br_netfilter");
-> +
+> -				return retval;
 > +			/*
-> +			 * Only -EAGAIN asks for a replay.  Other failures
-> +			 * must not prevent the rule from being inserted,
-> +			 * same as the unchecked request_module() below.
+> +			 * Reject the write if a new control request arrived
+> +			 * while dev->lock was dropped for memdup_user().
 > +			 */
-> +			if (err == -EAGAIN)
-> +				return err;
-> +		} else {
-> +			request_module("br_netfilter");
+> +			if (dev->setup_generation != generation) {
+> +				kfree(kbuf);
+> +				if (dev->setup_abort) {
+> +					dev->setup_abort = 0;
+> +					if (dev->state == STATE_DEV_SETUP)
+> +						dev->state = STATE_DEV_CONNECTED;
+> +				}
 
-Maybe move this to physdev_mt_init?
+Why not do these two assignments unconditionally?
 
-> +		}
->  		brnf_probed = true;
-> -		request_module("br_netfilter");
->  	}
+> +				return -EIDRM;
+> +			}
+> +			if (dev->state != STATE_DEV_SETUP || !dev->setup_in) {
+> +				kfree(kbuf);
+> +				return -ECANCELED;
+>  			}
+> +			if (dev->setup_out_ready || dev->ep0_req_queued) {
+> +				kfree(kbuf);
+> +				return -EBUSY;
+> +			}
+
+I have the feeling that some of these tests can never succeed.  If the 
+generation hasn't changed then setup_in and setup_out_ready can't change 
+either, right?
+
+> +
+> +			dev->state = STATE_DEV_CONNECTED;
+> +			dev->ep0_req_buf = kbuf;
+> +			dev->req->buf = len ? kbuf : dev->rbuf;
+> +			dev->req->length = len;
+> +			dev->req->zero = zero;
+> +			dev->req->complete = dev_req_complete;
+
+What's wrong with calling setup_req() instead of doing all this by hand?
+
+> +			retval = queue_ep0_req(dev, true);
+> +			if (retval == 0)
+> +				retval = len;
+> +			return retval;
 >  
->  	return 0;
-> -- 
-> 2.43.0
-> 
+>  		/* can stall some OUT transfers */
+>  		} else if (dev->setup_can_stall) {
+
+Alan Stern
