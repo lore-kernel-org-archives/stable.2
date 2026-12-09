@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808811;
-	b=1TGPt3FMIIdb1RtBXRhXwAm6PPZj9k+Zp7RrDM/f/C9hTXPQAC5Fc2ECONCCEEtNiDox
-	 l74nCCSg2iVLmA21tabXBiFMxTlGHvZwbSZWF3rWf3AeVxI8RuBo7h7DXeLi7uSl11w7p
-	 pzvMo2/GNKnDUsI8AIRyQPiA2gYcHyXU2v4li/TCwVdHdnB7N9v0DM5XHHddeXerNcEMG
-	 rlsfEPe8TE36x/d9D17rJtLUUd67E4JZeO6kZRLdYsxWeoQgebFU3fXpA4sB3ZGPR7D44
-	 WTrNmOHY/m4SN+743JOSLkZ0qa7piqAw9YYexLkuAuLPptC6TEAqXpZsNAZl0l07cJg==
+	t=1796808882;
+	b=sFaMSASnEsn/nHXxlj/Aph48kcxLmsU2pzAgUPoiElEzokWmRaE/xy3X+TPzb8k4xZ8L
+	 b1R9v/g7vNSD/mvG6XS57D0YBPWZoYX9Aa0xH238wBdSBcNDa1QA9RrSbisdsLoqeqxuG
+	 KBLesGgpFxGkW5pbOs9zErfttoMLhdhZyNCPnB6rjb7xuGcyPAzLnvT7JZYo9A9m3I7H0
+	 OeNYisY5TK0SxgZ2axNwL2rUk340CXiVFvcEhYXTKOz6DD92fpWxGJ72TDE9kH6a+RnHc
+	 zrb8IHTMaGEL0cw4DT7AIqjTq7KoIOOz6eFWWah3tUK0CvVYAimQ89pHi9SB/uuSGlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808882;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=75RLfWsThMYh/UZCzKj+xXLe5ePO+sGST8aThHXxrmo=;
-	b=ccm4btN/hxiUBb3DRJ6gVOzt1CSmEFbj403g/2oto456hJmnyhkHQ2/A7kL8IE64lp0L
-	 H+gDrfCH4SzRzAEPvecUaFOys/roQCJBJ4yolepVgvN2qUhO1TEvJxsuXwpL9EVeD3uXK
-	 hErYrjsBu4sFGN8B2+XcvBcHgMGKg61ipYfM2S2xlMscYFozjC8w5VgjA0j58ynaQMNpd
-	 TxQsszP8nvnJpndDlgz7Qmn/Z/2zdyx7KkpuggEZhMH2JFvlFL2/8wn73uK6XQqulTgDc
-	 jEj5UY4zHhafFnD5O/6uRx3oAFzbR/83ViozTlh0n8boSZ3+vGWai0xmesLqIQnb+qQ==
+	bh=kF5ECytf3GN/hAdrLBZAKn95tl5Gvo2NGf7ZOGQRX/4=;
+	b=K+qLyG7md+QaFMIFtVYAdppXSR9PADzUnEUIadmElZVcleeNF8Xlqy0V78Q4Du9T+ER1
+	 2sOCCVAfzODj4Va9a5tq4VkkPuWAWmX3GIcaOHl8Jbc7xKAQoDfvtnYYXJwTFXOk9rqkN
+	 6z5H5C1lsZ9aXZ5MkQbLSfuXXCyAbzfGG9nJmCQuv+XooC73EU+yIWfJn21J/2lWchGup
+	 Cyz1KIRRGVD4lvYzXhlapSR6dnSD9BstEXX7mIevyBZY9MvhTYnKwmjAagK+RTls+UjZh
+	 wvPHPlobjop+ckx10KAmZb7A5HJXUScGJGmBaXUJu0K4EewYufHABItOWrqxQ09sWTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=igalia.com;
 	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=C8++3w0a;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Zo9JLrPM;
 	arc=none smtp.remote-ip=213.97.179.56
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E437606A334
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 09:33:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E437606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 965D8606A32F;
+	Wed,  9 Dec 2026 09:34:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 965D8606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=C8++3w0a
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Zo9JLrPM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
 	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=75RLfWsThMYh/UZCzKj+xXLe5ePO+sGST8aThHXxrmo=; t=1796808810; x=2112168810; 
-	b=C8++3w0ac4sPzUFSQoNn2WBJ4Tgml/Lwi/7USMA6x/Ns4O+OtQoCYMJY4d7Hm0wOHWGuVMIrDq0
-	CJUoMd/DRMG/a5OtK6kQd34eNIUvVbmfgB5Yk8ZXJGYhMiepQX7/prBoqxpzSQxWaUzsr2/zdDu/X
-	uRB3mLDDeSN1qkNpwga2D3AtTfSxROFOoN7DqXZ6SaJt31Sj21WsBOLlGbVImPFx0fa2+R/SJe/Sj
-	HkD4EfXUgnV55ypaIiPwZt4k40L70ZUa67ytB/X570V9iTNlovmdeNYocPK+oyku1qvFiEzv/6kGR
-	o/LufZhqYX6DPEffyoR+/1Fb2yncQqGCV9Kw==;
+	bh=kF5ECytf3GN/hAdrLBZAKn95tl5Gvo2NGf7ZOGQRX/4=; t=1796808881; x=2112168881; 
+	b=Zo9JLrPMMdDQEeqqBe71NIRvWK5cynWBhJ3LUtLOzxDuSAxr3fArDHDeY167YxPWTJdxBM99neF
+	X2q0UjdSTs2lCz0bUMjS7zK/MXUATDUnX4bNy4LTOFFmf6JNEG2wsfJlWlErRqfuiQsyuIgiDgvfU
+	oNi61EveCwcWX593L6hHS0JhVYdLiG6N+otrKwnH/vNP8t1WmJv1suOQcB73EPY64BH5wJPPCbi8V
+	qK0yDbkO5X+FV230IgTq/OHOMfzRJ/TNwsXQVOMLYm1KrDn2eaJY35ecfJJnDtBE9b0xoz5aZgakO
+	txDNAUZUNTz6a845igkvv/F58Z5uQLiobTgg==;
 Received: from [81.79.79.1] (helo=[192.168.0.116])
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
 	(envelope-from <tvrtko.ursulin@igalia.com>)
-	id 1xbE3B-00000003qQj-1cc7;
-	Wed, 09 Dec 2026 10:33:25 +0100
-Message-ID: <72b87606-92bb-4979-b56f-fce1c7684846@igalia.com>
-Date: Wed, 9 Dec 2026 09:33:24 +0000
+	id 1xbE4M-00000003qTe-2Bs8;
+	Wed, 09 Dec 2026 10:34:38 +0100
+Message-ID: <c7791206-5bc0-469d-802f-377c4721be8b@igalia.com>
+Date: Wed, 9 Dec 2026 09:34:37 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,67 +60,63 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] drm/etnaviv: Release context id on failure
+Subject: Re: [PATCH] drm/msm: Check drm_sched_entity_init() return value
 To: dri-devel@lists.freedesktop.org
-Cc: kernel-dev@igalia.com, Lucas Stach <l.stach@pengutronix.de>,
- Russell King <linux+etnaviv@armlinux.org.uk>,
- Christian Gmeiner <christian.gmeiner@gmail.com>,
- etnaviv@lists.freedesktop.org, stable@vger.kernel.org
-References: <20261203143607.7351-1-tvrtko.ursulin@igalia.com>
+Cc: kernel-dev@igalia.com, Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, linux-arm-msm@vger.kernel.org,
+ freedreno@lists.freedesktop.org, stable@vger.kernel.org
+References: <20261203143807.7404-1-tvrtko.ursulin@igalia.com>
 Content-Language: en-GB
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-In-Reply-To: <20261203143607.7351-1-tvrtko.ursulin@igalia.com>
+In-Reply-To: <20261203143807.7404-1-tvrtko.ursulin@igalia.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
-Gentle reminder if anyone is anyone on the entaviv side would be able to 
-give these fixes a smoke test and r-b.
+Gentle reminder if anyone on the msm side would be able to give this fix 
+a smoke test and r-b.
 
 Thanks,
 
 Tvrtko
 
-On 03/12/2026 14:36, Tvrtko Ursulin wrote:
-> Cleanup on the etnaviv_open() failure path is incomplete in that the
-> context id is left allocated. Fix it by adding proper onion unwind.
-> 
-> Failure mode is that when more than ETNAVIV_PTA_ENTRIES files are opened,
-> subsequent open attempts leak kernel memory via dangling XArray entries.
+On 03/12/2026 14:38, Tvrtko Ursulin wrote:
+> Check drm_sched_entity_init() return value since ever since commit
+> fd177135f0e6 ("drm/sched: Account entity GPU time")
+> drm_sched_entity_init() can fail with -ENOMEM regardless of the sanity of
+> the input parameters.
 > 
 > Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-> Fixes: d306788b6e1b ("drm/etnaviv: allocate unique ID per drm_file")
-> Cc: Lucas Stach <l.stach@pengutronix.de>
-> Cc: Russell King <linux+etnaviv@armlinux.org.uk>
-> Cc: Christian Gmeiner <christian.gmeiner@gmail.com>
-> Cc: etnaviv@lists.freedesktop.org
-> Cc: <stable@vger.kernel.org> # v6.3+
+> Fixes: fd177135f0e6 ("drm/sched: Account entity GPU time")
+> Cc: Rob Clark <robin.clark@oss.qualcomm.com>
+> Cc: Dmitry Baryshkov <lumag@kernel.org>
+> Cc: linux-arm-msm@vger.kernel.org
+> Cc: freedreno@lists.freedesktop.org
+> Cc: <stable@vger.kernel.org> # v7.2+
 > ---
 > Compile tested only.
 > ---
->   drivers/gpu/drm/etnaviv/etnaviv_drv.c | 4 +++-
->   1 file changed, 3 insertions(+), 1 deletion(-)
+>   drivers/gpu/drm/msm/msm_submitqueue.c | 9 +++++++--
+>   1 file changed, 7 insertions(+), 2 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_drv.c b/drivers/gpu/drm/etnaviv/etnaviv_drv.c
-> index ec1352c1b09f..7bd7aef723c3 100644
-> --- a/drivers/gpu/drm/etnaviv/etnaviv_drv.c
-> +++ b/drivers/gpu/drm/etnaviv/etnaviv_drv.c
-> @@ -79,7 +79,7 @@ static int etnaviv_open(struct drm_device *dev, struct drm_file *file)
->   					      priv->cmdbuf_suballoc);
->   	if (!ctx->mmu) {
->   		ret = -ENOMEM;
-> -		goto out_free;
-> +		goto out_id;
->   	}
+> diff --git a/drivers/gpu/drm/msm/msm_submitqueue.c b/drivers/gpu/drm/msm/msm_submitqueue.c
+> index 8d550d281704..16852cf0c081 100644
+> --- a/drivers/gpu/drm/msm/msm_submitqueue.c
+> +++ b/drivers/gpu/drm/msm/msm_submitqueue.c
+> @@ -227,8 +227,13 @@ int msm_submitqueue_create(struct drm_device *drm, struct msm_context *ctx,
 >   
->   	for (i = 0; i < ETNA_MAX_PIPES; i++) {
-> @@ -98,6 +98,8 @@ static int etnaviv_open(struct drm_device *dev, struct drm_file *file)
+>   		queue->entity = &queue->_vm_bind_entity[0];
 >   
->   	return 0;
+> -		drm_sched_entity_init(queue->entity, DRM_SCHED_PRIORITY_KERNEL,
+> -				      &sched, 1, NULL);
+> +		ret = drm_sched_entity_init(queue->entity,
+> +					    DRM_SCHED_PRIORITY_KERNEL,
+> +					    &sched, 1, NULL);
+> +		if (ret) {
+> +			kfree(queue);
+> +			return ret;
+> +		}
+>   	} else {
+>   		queue->ring_nr = ring_nr;
 >   
-> +out_id:
-> +	xa_erase(&priv->active_contexts, ctx->id);
->   out_free:
->   	kfree(ctx);
->   	return ret;
 
