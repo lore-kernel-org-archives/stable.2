@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794289;
-	b=tU+JHxAOSV/YKt6kNfaSsCykkbM1w0nFXPGLmRBmlWRqBY7cYBsk3FGQU//8RMrZvzVd
-	 MCdGc0tPHTf4Yu7D+f/mPup2d8HMfY0t7EZ5sklXhri7GQxuD6NZPwXZRDe2Wwaq4BApa
-	 B1vRr4pGE/zLJHslFv3nXdnnOotyxBOAktuhED1EcRcXi3csRsaTqTHuoX1SHoKQY62cQ
-	 5qt6zWysRx27H9qhwiPWRNzYarLv3WAe6kzw0+n5ngc8U8cTJUCFnPQjpiehjTWr7cGjd
-	 l8uJ4LnHN5HiNtx4uw1oL2KdgIGr5aV3WnNQ54t7yAYTcrFrcDSVgG2LmPmDJixRMZQ==
+	t=1796794297;
+	b=vz9ZR0hNqmRh4UEeXuc0Y1cVwWsehISHBuZrxZTj9H65PgknryoYZFZtKYi3k2XBbLx9
+	 Ef7W4sRk582Y0U89MBPaPHne4y1Lkv73o/dNfDlnbfl1ki1KqSX1+wQXyzagObxDAmkug
+	 wl0TqnJBlI/mX/Ccdy67qRUc9XFNe1ld2NUxs7t1zIv2JvsUPL32h8c7G6UkESaTXTv7J
+	 bx4uL34V3Ti1YJl1yxV+gkjDx1EzfcV2MBHvs2jBaGhZvulT6vc+yPedbKIHjexG2ID2B
+	 bApfy/HeuTuHBAe/Kt9acw3SJrJZhJ0OPYYvA/Qauh1xBsd5v0jzPQMSPY+9RREwN3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794297;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GiFQuthW5Zk3Rn+oVpVfxzXNSUKTzVa5sWLX0Fhzs2k=;
-	b=twBpkB+m06/GMnFUvOB2ih9LizBjYyD6JvAkXDQn3V3dhGoS1y7qmr5cGWkx825NA4g1
-	 h9QQDUPvcZ7muxDXoc7/lWRnY3bftJgUCj0VXEgLjQS3P1DwKViIpRzgxAdrHdt3ApHWp
-	 yHg/NIwD7lKZRy9dtGv8o9FQZDoES+7rO3RlLrml0W+V4prNnKLk7lFYlxGxRU1dFiLxT
-	 ZUAc/nmjk5MugnEGztHAk2mCwbAEAO+D4XQK3xBv9YrKgAzWluacKzOL9KSnjosGijVJS
-	 7i2ZrbKq/bxa3jLmZOIREJjgvbk1eI2EqXq2jYoU6ktdUJJV8snIe3kF3NLnJwc75mw==
+	bh=Ba3f6UuTcJjFc0katuwIqirw97AA+8zSTyvf5zGOnXQ=;
+	b=QRyIIOvG7Sou8lu4Yp2I5bdW92NMwiPJrKPNPo3A2F6X244qaDhs0wQBDshckZ08l6xB
+	 D6Z6sO4QB/WfFf9wkpJwl8QmOTtllbpf8z4HZAujDt8o0huZJlmlrc5wEgK4w8zXKUxH3
+	 k/7AmKXQMmKLP6G4u1gIQ8OQnvDvjDDR/f13iXj09oVUrYHnVyD3yXFDbd0jJaZdT0+rz
+	 HTri2o7qHYaVI+FNnd58AS6w8y324wtE8XSLAcu7Faaanc4o+Dii7Rmzoys+k507twNfO
+	 wiwMUUVs6gU9KE8Fl9uYeIJDFcc99xKBNm1557zguk7ABZIrakUtblZ8xmUanxSLTPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M9ytk7Ky;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mnmI7U55;
 	arc=none smtp.remote-ip=192.198.163.7
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DFCE606A31D;
-	Wed,  9 Dec 2026 05:31:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DFCE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60477606A31D;
+	Wed,  9 Dec 2026 05:31:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60477606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M9ytk7Ky
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mnmI7U55
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796794290; x=1828330290;
+  t=1796794298; x=1828330298;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=GiFQuthW5Zk3Rn+oVpVfxzXNSUKTzVa5sWLX0Fhzs2k=;
-  b=M9ytk7KysQo1ENOTwfwKpOsivYtOF6iLPfXUjQqIScrmbNF6W5jvjunQ
-   38tTrDq4xd3DCcWFqjBnDvf5vpWYwlxYjF/1sGOv8hgR3u403yYJj/wc5
-   1DEdCvesxNwOitrobFF6vppyZ2Lp7yhrdm77IQHysx1QfRLwsYBDG0d/7
-   WZ+OxOqwAULVjwJOF4gQt3BfvtmYl45Fh11YEHYchYaWl7vybREcBAWRO
-   CCkzaIX7MmTF1uGl3XTube0LIprceG0CSATKkScGpSx9HCh7fY0atdSTn
-   /yiz9sLHKRj1aBoHCgAQuCUrC4zk+1MCwbjvuqdGiQfEpAR25Mv0XmTH6
-   Q==;
-X-CSE-ConnectionGUID: zpau2kNHQt+87P3Ksnwm0g==
-X-CSE-MsgGUID: 4qWZFo4lSIG8tZ4Fk6g7sg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5607906"
+  bh=Ba3f6UuTcJjFc0katuwIqirw97AA+8zSTyvf5zGOnXQ=;
+  b=mnmI7U55nox5otrz/ck9wto6r27ZurL/uR365sxPYIfW6c1ye3YI/+Iz
+   iAcWV6eNpvsWzLf3TUXhVJ4mCGlkMUvL4RUuHf7vzm2QIp/OfoYA8cilb
+   LAjLWvupvq8k3mV8LLvrlCmz3bZgLHGLqo/ZSIFppyCnJSGYaEoTactO7
+   7H7/K7gq1uFUXOpbXc7u1Z7eWLqlbDqf6342sYQTGmM1Vkt290kBmkqSK
+   O89Z8kIMn5btl+Ppgh4gh2JFXQ3Pp8saK7HFX+eN4CnYTbcaTiQ+KTULo
+   DQySLF6BpGjVulWgr4+iwrg1C32yRCwxe9q2KvFsxtvJqTsvUx7bZynDP
+   g==;
+X-CSE-ConnectionGUID: BHoDkgxCQLSvPab+6iXYYA==
+X-CSE-MsgGUID: KVmpVJ0GT8KGIPbaejiDsA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5607916"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5607906"
+   d="scan'208";a="5607916"
 Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 21:31:29 -0800
-X-CSE-ConnectionGUID: UVDfmPBLT3aC5N5ttVGIcQ==
-X-CSE-MsgGUID: Y4GJ6TI1QLG9s4DCsMq3mg==
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 21:31:37 -0800
+X-CSE-ConnectionGUID: 9xugcX8mTu6mgksAuUc2mA==
+X-CSE-MsgGUID: zsN8N/DRSdWLEImFPlJPmA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15277494"
+   d="scan'208";a="15277515"
 Received: from ygaur-x299-aorus-gaming-3-pro.iind.intel.com ([10.223.75.72])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 21:31:26 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 21:31:34 -0800
 From: Yogesh Gaur <yogesh.gaur@intel.com>
 To: Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
@@ -69,9 +69,9 @@ Cc: Xi Pardee <xi.pardee@linux.intel.com>,
 	Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
 	"David E . Box" <david.e.box@linux.intel.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/5] platform/x86/intel/pmc/mtl: Put devices in D3 during suspend
-Date: Wed,  9 Dec 2026 11:01:05 +0530
-Message-ID: <20261209053109.981058-2-yogesh.gaur@intel.com>
+Subject: [PATCH 2/5] platform/x86/intel/pmc/arl: Put devices in D3 during suspend
+Date: Wed,  9 Dec 2026 11:01:06 +0530
+Message-ID: <20261209053109.981058-3-yogesh.gaur@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209053109.981058-1-yogesh.gaur@intel.com>
 References: <20261209053109.981058-1-yogesh.gaur@intel.com>
@@ -86,54 +86,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driverless GNA, IPU and VPU devices are put in D3hot only at init
-and on resume. A runtime resume, for example writing "on" to
-power/control as TLP does on AC power, brings them back to D0. The PCI
-core does not lower the power state of unbound devices on runtime or
-system suspend, so they stay in D0, and the next s2idle cycle misses
-PC10 and S0ix.
+The driverless NPU and GNA devices are put in D3hot only at init and on
+resume. A runtime resume brings them back to D0, and the PCI core does
+not lower the power state of unbound devices on suspend, so the next
+s2idle cycle misses PC10 and S0ix.
 
-Put them in D3hot from the suspend callback as well.
+Put them in D3hot from the suspend callback as well, on both ARL-S and
+ARL-H.
 
-Fixes: 336ba968d3e3 ("platform/x86/intel/pmc/mtl: Put GNA/IPU/VPU devices in D3")
+Fixes: 83f168a1a437 ("platform/x86/intel/pmc: Add Arrow Lake S support to intel_pmc_core driver")
 Cc: stable@vger.kernel.org
-Closes: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2173730
-Reviewed-by: Xi Pardee <xi.pardee@linux.intel.com>
 Assisted-by: LLM
 Signed-off-by: Yogesh Gaur <yogesh.gaur@intel.com>
 ---
- drivers/platform/x86/intel/pmc/mtl.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ drivers/platform/x86/intel/pmc/arl.c | 24 ++++++++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/platform/x86/intel/pmc/mtl.c b/drivers/platform/x86/intel/pmc/mtl.c
-index 9abeabd3dbe2..41019d6f9345 100644
---- a/drivers/platform/x86/intel/pmc/mtl.c
-+++ b/drivers/platform/x86/intel/pmc/mtl.c
-@@ -981,6 +981,16 @@ static void mtl_d3_fixup(void)
- 	pmc_core_set_device_d3(MTL_VPU_PCI_DEV);
+diff --git a/drivers/platform/x86/intel/pmc/arl.c b/drivers/platform/x86/intel/pmc/arl.c
+index 11609d593383..4ecaf95f07cd 100644
+--- a/drivers/platform/x86/intel/pmc/arl.c
++++ b/drivers/platform/x86/intel/pmc/arl.c
+@@ -695,6 +695,16 @@ static void arl_h_d3_fixup(void)
+ 	pmc_core_set_device_d3(ARL_H_GNA_PCI_DEV);
  }
  
-+static void mtl_suspend(struct pmc_dev *pmcdev)
++static void arl_suspend(struct pmc_dev *pmcdev)
 +{
 +	/*
 +	 * A runtime resume of a driverless device leaves it in D0, so put
 +	 * the devices back in D3 before entering s2idle.
 +	 */
-+	mtl_d3_fixup();
++	arl_d3_fixup();
 +	cnl_suspend(pmcdev);
 +}
 +
- static int mtl_resume(struct pmc_dev *pmcdev)
+ static int arl_resume(struct pmc_dev *pmcdev)
  {
- 	mtl_d3_fixup();
-@@ -1002,7 +1012,7 @@ struct pmc_dev_info mtl_pmc_dev = {
- 	.regmap_list = mtl_pmc_info_list,
+ 	arl_d3_fixup();
+@@ -702,6 +712,16 @@ static int arl_resume(struct pmc_dev *pmcdev)
+ 	return cnl_resume(pmcdev);
+ }
+ 
++static void arl_h_suspend(struct pmc_dev *pmcdev)
++{
++	/*
++	 * A runtime resume of a driverless device leaves it in D0, so put
++	 * the devices back in D3 before entering s2idle.
++	 */
++	arl_h_d3_fixup();
++	cnl_suspend(pmcdev);
++}
++
+ static int arl_h_resume(struct pmc_dev *pmcdev)
+ {
+ 	arl_h_d3_fixup();
+@@ -729,7 +749,7 @@ struct pmc_dev_info arl_pmc_dev = {
+ 	.regmap_list = arl_pmc_info_list,
+ 	.map = &arl_socs_reg_map,
+ 	.sub_req_show = &pmc_core_substate_req_regs_fops,
+-	.suspend = cnl_suspend,
++	.suspend = arl_suspend,
+ 	.resume = arl_resume,
+ 	.init = arl_core_init,
+ 	.sub_req = pmc_core_pmt_get_lpm_req,
+@@ -745,7 +765,7 @@ struct pmc_dev_info arl_h_pmc_dev = {
+ 	.regmap_list = arl_pmc_info_list,
  	.map = &mtl_socm_reg_map,
  	.sub_req_show = &pmc_core_substate_req_regs_fops,
 -	.suspend = cnl_suspend,
-+	.suspend = mtl_suspend,
- 	.resume = mtl_resume,
- 	.init = mtl_core_init,
++	.suspend = arl_h_suspend,
+ 	.resume = arl_h_resume,
+ 	.init = arl_h_core_init,
  	.sub_req = pmc_core_pmt_get_lpm_req,
 -- 
 2.53.0
