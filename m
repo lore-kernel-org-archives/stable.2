@@ -1,99 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.60
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796826993;
-	b=h72E6zEU/PQ+723Ng+WCVO5JKSWTa7m21WZUm0fJWwZAe1Q2/qQwvaJSxIGmoqBwXRpX
-	 FlhMJZ3s1QpqMet9q77DKXZOA8fhYg8yUO+GLAoQQ08RFbOp/Nq3sgfS/By2l1GUG75IN
-	 ALE/HU7Fy9O48LOYH4UKzXkBUeXPHTsZABw3XrF0oDoWnmC6er2/RDNlHMGwfKjAEFl5M
-	 1Wlq7EaClAt5UIyzb2qvAVoZzE/exXoo1hlyU0jQ3HK8gpHGcGgmRt4nmOtM/kbpE6Q90
-	 9WmLlFVb6mZU0i8IJDhYugkkM3T6/qioPHmaQfKNp783198kNCLiYg/Cuw3D+oX3fIQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826993;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=DaDwdnAMglZqjbGFlxpQudNTRqQgHZkuyxVnH7P8QoY=;
-	b=w8z9KWHWmNNuCYe1nxf/W1MMhcnMuBzdoLZSRGbnMIhEEOuY5NWmncAshTO+OnkxkMsV
-	 DGAafIHXDPcIZx8MLevDQ+yGcNEONis5V8lD4xkeYf3oHsl+3BqWJaxAokcKtHxFTnS5k
-	 QDmURWP8LkoXxOC4FVZbhSecuhglatH2K0JDmOwpWdYuaI4UsRwpmq9KgeDG6uWTs4nPK
-	 +EVcRK2jUuZfOzmwsebnV5aaWTSsG3dhUkTebqE7+0hMwhzbGb2bSceO8cuMxIdD4Ei6T
-	 PnOVOHdrKbl/MhfvBASulIL/GvmTOXNTufOIwKib0sitJzZPaX52U6hRkLqWtjz7IHQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Kskjal+F;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.60
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011060.outbound.protection.outlook.com [52.101.70.60])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796827065;
+	b=suup4+4pGxEKBDwhd/kcDLjJzcsLOzjVBPvbIX0FaHsx3jHTzOjLPgFMt92WmmgdIPyb
+	 KahMpHV6tk9tkQk+z/x3cUT+6GZpSAq/cdnvex2ioCKWTNL6aXd1ZrXy1iG9I4XzDbT2p
+	 aISsFsLadHD7F3Q7UEhXbFF1qn+euFkgAjWGpfVOsNxQH17FBR1zVoO7IcMSQT+rs9NPi
+	 E00GBRnMkYfPP556TNahfgCwuXbUF4FnZ3CORCGKzTNMBI6gQUiJ6vJurAz6AWbx7Jdu9
+	 djlQVWdzi90oXB4rswZS395RWiDtSvqk4GlLtMFdbwV6NAjt1cdLrrwZekNMLYn74Sw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827065;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=cUUOUmu3SIXAWvJm6qrTJwzIgxi5JtfJ0R8lw6SiuDY=;
+	b=DjxQuCrdOTZHSP1lsC8dOso3wofYHxItIkc6ZLSY5nOWDvKmb2WLVYLU1pu8EETOyPVf
+	 8vYVUXav41MVkzMHMjBgE1Tje/xbwPn3TUNzZmLT2k5mrR6TyZi79y0n8lTIYY9iFza0E
+	 +piqRKNtDtz1TWyuRH4TjvJPBJWgFD0yc7N0K7QKRMy++im18CNLLumB7MzsuzvxyC8LK
+	 l0ZkO1VPaDqT7X2H2uDcGjOHtr9GKpmwSGJeUDkVc/buK3r4pCr/5FJZk0+f7D4c/b9f+
+	 kgBo/JXkg0dZ2JX2Zjbb/myRTMZ/IWM4K6MpllHlyAzwGiZbGNPFxbdRhlNAAk+6FUQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=jannau.net;
+	spf=pass smtp.mailfrom=jannau.net;
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b="IWkYB/gx";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="P/3vUC6h";
+	arc=none smtp.remote-ip=202.12.124.157
+Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50396606A32F;
-	Wed,  9 Dec 2026 14:36:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50396606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27802606A31D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 14:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27802606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Kskjal+F
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TP172g0ajhnkX+GDd52N/K7GCwIFpu8FyYpRslCcV5gWZRQzGzAyNr2xArYCpR/71NTcNgFwQrsjG2f2/rH0KnBrImhQYZ4h8VmeaSdayH+Hd25f707R1yUtOIchazKZWfE1ScF7SP9SxHXNDcNyiI8WDOqJ+tDvZhlPH5kMybrqL5RwtGmSa3FpVZKjpxwhE74ftAaM6TW8WeEDv9umUvz9lL56LVy73tuG4aVxgcAUbyx7Oc/VHF6usDFuVaZmKf3gjsCXciWwhvKhpnUf97DayRQEkev7tl9W867OifnbSD0Pq5Ut7RUOWBQCU+WjgKNjfgsj6M3r/64UFZFbSQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DaDwdnAMglZqjbGFlxpQudNTRqQgHZkuyxVnH7P8QoY=;
- b=uvLWlDY7WrYenhrziJO2H3XfPjoj3If48NI1USkec055TmI2QwjSt0kad8UfBrGZvTP+Y0sQClIKYwA9VThzFLQqb3GWLX0Ilo6tatVaeQtqoswOmxz1jlHY2HLGJ6KwW9/eIivwpNpURxurliauiaFWgnOgWS+minIeCr0ld4ZfE2ciZTyxlEbMM8j96VoupYmIczePEONdnnBgUTlWCs7ucdaZryzWEChX/Xlwf+j4GJtBjjyQxiVn4Bo+ckeCQJqlTBoyP+eOiKPxJHaifOMjOXLnkrlFoRam6K0gTwM2WZmck2LpVgNqr5HZRa+vuvY5eyjGosyFmjUFkq1GTQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DaDwdnAMglZqjbGFlxpQudNTRqQgHZkuyxVnH7P8QoY=;
- b=Kskjal+F9tiAeqxdvW1gCR+QiiFgcknHG0JHBoc4ciVTJo5HQ9aQ2JDN+BFYJe6OR8JhL/OGR/wUMsl/mKAIDO4y+dVIWOLLB2ZbpD38esf9ywAWSsYIZ5nf0BlM4FNhde6IS7f1heDE5ReMERporSoyjEx6Zulf7EFlIMJWpgzV4D394NP3Zb6aWP4G3VHU+6QYsDhF144E+96yiytDa4ckZv3iEsSrCghQDHuygjFBhoZftrxLTNpPzlVCcLcN3rfxqadHn58Xps5zYswG5mnh3sCBFvmz5s3Uyuf985SozpXHENvwZdJeGDhJBWn2kSpPwJFKjPpWGeL45ShZ5w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
- by DUYPR04MB12644.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
- 2026 14:36:28 +0000
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 14:36:28 +0000
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
-To: Wei Fang <wei.fang@nxp.com>,
-	Clark Wang <xiaoning.wang@nxp.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	LnxRevLi@nxp.com,
-	imx@lists.linux.dev,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Stefan Ghetu <stefan.ghetu@nxp.com>
-Subject: [PATCH net] ptp: netc: Clear TMR_OFF when reinitializing the timer
-Date: Wed,  9 Dec 2026 16:36:15 +0200
-Message-ID: <20261209143615.312548-1-stefan.ghetu@nxp.com>
-X-Mailer: git-send-email 2.53.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: AS4P192CA0016.EURP192.PROD.OUTLOOK.COM
- (2603:10a6:20b:5e1::11) To AM6PR04MB4472.eurprd04.prod.outlook.com
- (2603:10a6:20b:23::20)
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=IWkYB/gx;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P/3vUC6h
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 4448D7A0076
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 09:37:44 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-09.internal (MEProxy); Wed, 09 Dec 2026 09:37:44 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm2; t=1796827063; x=1796913463; bh=cU
+	UOUmu3SIXAWvJm6qrTJwzIgxi5JtfJ0R8lw6SiuDY=; b=IWkYB/gxpVnay4Suos
+	pBLlZuQRHnLltq3xAaI38+YaHHuUiYKvjG/qd2ffItZewUeP0lc157AUZp3KMTqk
+	9GmS4UhO4bfVkgP0ixj+PBTMpJoNQknAIfFLG84hMqyXkx8S+EGGQjQlH778nbEu
+	I4bNd6JA0zNRDo6eLhgWus2kQBmnfsDY78VAVdFyuTDhiewHUQyupzG6dtfhm3/v
+	8HsSr5rI3wau3Fnr9ki8yCfakHO8maTPNhpBBJx8jLvP3beMErYWTfZwxSSj3IOt
+	LaO21+Q6svsf1H6eDy5uezTjN9uzyaXwPhQQyCGYZV8Hc44Qwv7RT3TiFPhR69/Z
+	5HBg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796827063; x=1796913463; bh=cUUOUmu3SIXAWvJm6qrTJwzIgxi5
+	JtfJ0R8lw6SiuDY=; b=P/3vUC6h0SQkADIFXlLFfg4Wi/32r+QIOh36Po4259sp
+	B2ecMZp5JVfWs9ZYXAtlwj96c3U8FRTAx4FLQLSdFKd7qwLco/YBB+eXEF+PY2KC
+	xXS9aZVKtb8OKR/gZrQ1OF6aSimJ3mt+diSUQ2L1hcTw/XxfnbieQXg2qnyQqu7B
+	qJE+VfMBugnmMdCZporCRTSDoXyHMRk359/Ub7DiJ32ikmml934iKUVksV6jviGE
+	H5H5MxmkHOa9WQVuRZd7FabLADU7gXmDMx9AsgK3j6HFVT7wWLzo3WRU7qTzlG0s
+	z4rAXPUBZDC5MHicwS62E4ckl7pLwidBoM4cO12l0w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796827063; d=jannau.net;
+	mf=PGpAamFubmF1Lm5ldD4=; rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:DQh/JQqD8V1Pafk3mqsDK2OeM8OipweXIMOzb8cttrnbJr8
+	EWL18WuSjNH3b8ZxpPZE6WuatigKS/hnxCR4459LZNBiDX1XYoXyYpA2TWXjqIp2
+	Sagr/LV52PBV46cAClSTj2E5QxQlf8IiZp1AoH21ckmk32xjm2PZCCgJFdrJfP+E
+	RE9sJoGpUcWid6yATyS7Blt1b5RhIIXXUSxr+7HjwlWN9ZZogb8+3ZzBGXSczwaE
+	WUkptaXapffJn+GgBLY8l5xCE1ClLSwfYiI1E0TgLaI1nkQ2UFQRodRF7F7cnlAh
+	HdKZH3WFEtinSEJXHMwL/1Z4g2fXhK9wQwBt+uA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:Ykk+MmijCaxNcfvLoBabXYiboD9acQKBOGxGvBu/FsA=:dI6CbqRGwhBW9HYDMSidlGa/0e+L7Kq+k8WVgcq19cE=;
+X-ME-Sender: <xms:t2cZay64s0zchnVkglcva6ucA3dk5NIj_DsZdywgfyCZaQ9XSkKybA>
+    <xme:t2cZa9law2GVRo2E9X7r652iX9cPR9i56OFt4UvqGi_G6_EDHVqptUdRRF_4tjnfB
+    GplVci0jYGWHu--j9WlyCtnvIXXO0Fk6zEcwZUPVjrAu82fLeOzLFAl>
+X-ME-Received: <xmr:t2cZa05V1w4XZs9rlACd0_zY_l31dnbKMvpzFgyBP4xXUbITpRgUlX2aIlzGsh_eHcKcXxF_4v7xqMlhtvVzD0I9UzADN_eAhiC2>
+X-ME-Proxy-Cause: dmFkZTEshcILIzVvU44ffYMPaWMqQUgfMfFY1x1VvfNRi94LktNKqafeKkw8CPFlby4Jiz
+    DqNk8GQAsPEtvZfHJSHyCFKGKHlDoz1IOEftY9nQ06TjIbKvWNslC0eka4r62IYppTehZj
+    Eu2vAiv92n7puVSZHS9wJOyP9UqE97sz3kjaDWaik8RYXmwDdLbumvRZAGInDzeYQAFZcw
+    2UnQWJpCV+gGLjdD1KzwYi+ZPE9TUAL+UE/rjVgCAJAOQBAc1EZcYmm0TJIucYRD/A6M5M
+    teg7cTfrbHYGXwlbFnpX5lGPIerT/w239kXfdq7JFhHd3bZe+Km2r07k2NZUB9fPTAgXEq
+    uPXAIA/mhAFNrnoeJXLC0jeZoIQP2Vk2acv3XEqC9hLHKaGCjFwC7t1tAF3z0n906z8fal
+    ZXoUoxl4lAyOdL2fmAa9ZQ+vkOxg7jYzK0z4R6b7kqYGXPwnHRv87TOhVFODnD8OgfvyU2
+    R3s9C6d65NHoSA0aiME/UjCcE6wsrR5Pj7kEjhq2qBTsUBpP10QfYw31iq7c81lTF1F27i
+    +pV2VcYdy7I8XfqVTe3z+mYuMJiVqEwtHCk9O7gJvFP9q7CPUWO9hlT7aiKqmDhi0TJVTz
+    0xrCBFY3nz20K/IH0biqwU0oFQGLTrkjgWeJ4Xhay4k7NhLHaThBZCFhpqww
+X-ME-Proxy: <xmx:t2cZa-9bqmkxd4PMLcdDToT8xfhBFYQyLbK7yovQp6kcNNIvI9o1mw>
+    <xmx:t2cZa8g74hJfmxJy-5G_Awq-K5CSZ-TtaK2zxFK7DYU1TUikjdgCRA>
+    <xmx:t2cZa06jS_lLulqfcBG-cxmyVSaVK4xNgT2yaZWxD-WEWWQZ9e2L1A>
+    <xmx:t2cZaxajrKA6fc8s9QMC6LrnqA6WQFrK9ENdD1OYEqUyDwFNdQ0JUg>
+    <xmx:t2cZaxxCTDU5XeI4qF22jw1iutPTCK2eptsmcxnJWgOiXPMv7Yz_52ri>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 9 Dec 2026 09:37:42 -0500 (EST)
+From: Janne Grunau <j@jannau.net>
+Date: Wed, 09 Dec 2026 15:37:33 +0100
+Subject: [PATCH] compiler_types: Disable __counted_by_ptr for bindgen
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,96 +117,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|DUYPR04MB12644:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 5db3573c-754d-4aa4-b7e0-b6fbab9adde7
-request-id: fd64329c-152e-4a1a-c0b6-08df5601cf06
-X-MS-Office365-Filtering-Correlation-Id: fd64329c-152e-4a1a-c0b6-08df5601cf06
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|366016|23010399003|376014|7416014|1800799024|56012099006|11063799006|6133799003|18002099003|10067099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	XerB8j9N9EEEjtfuts3GrIEtHYvfAB/hv5APF9hQSU79wkXgwE5xVedd+V2M0ee3ODl2jQzAhrO6I/cl2pOgWXXhpevYyzWVqb7h5lQyoQsVos3j088cF0KCjYwjOPJ0kfHnTI64A4WvBsG9iDIPszxbalf3oqLnMjX7jEtP1mk5hpra8s4gGw6G1J9eoemnck9xQ2Jhc2b+Bd+faKfSXDwEVLoY+oIRUV+UdouAnpupoR2Z46rt42AqZw8IdlIqM93GTqM+8diRDJIYqW8RanCjJN4sKBJlq0H5y7zQ8dA7RKvCtyRs+zeon2t3peMJSS2FFQExE55zijVy3hVJukHF8VeBbmER+eZE1jB3Ks6slHvFkajq69dkvObeau1QnqslPRx6IcpBhUCYkJptryrTSq1bMlQYdi3htvMxw2NCpx0t2Q3eT8KWKjDyCHxg+ScnlsJyL26vCAS81hyqwLASMSzP/oHGhqdvIeYXacM/Ih28IpJUo8FfmPI4T2PqJ6QElA1/pBaj7QHFdi++W2liLm8Y/d68P3yp/AFGZ3aFkauyh9FAfcaLD8LvWFvDm7N6HGJLabCZK6fEra+94G9CXZP4QJSkZ/49mPhEDw+pzPIoMYTwKOXcSKTp1fsoWeO7BdL1X3feaGvt1vuoEaVkXIscHzvb49sVJwWMsKg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(376014)(7416014)(1800799024)(56012099006)(11063799006)(6133799003)(18002099003)(10067099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?iT7zVmgc7jxwgyN5u6z41HDtp2MOFpy6iK61scNtBFSfyCC4zMfPpRqHFSsC?=
- =?us-ascii?Q?CXtuasS70LdPcN5KZVa+dnytO3gHu/DlwpOl8vj1c3K7C4/+952zIbxgCCTU?=
- =?us-ascii?Q?leTkDrsdMXcykPVqPkd+azVFjeZHFmGKgHxGnn8tlRHtap5oc3b+5C4FinVg?=
- =?us-ascii?Q?HTzAglJnF7OsyM7io6rAYX2e7uAemO0C87RPBb0zEDf3PkC7X1wYuXPcm4V9?=
- =?us-ascii?Q?G32qMskt5zmjp7S4ULmlNGAfl3LSWxLOaiyytV6OOPiA2/0k9Dch61LuWn2y?=
- =?us-ascii?Q?4kCSJtmFG5Xad3QcIacfDmkYcQ7YRc7qnjB5DBKrscjik40Go6Zt5kJ8Ck8r?=
- =?us-ascii?Q?JS/h92IklkZCe/8uw1Tzud+8/DRkhyp7KPJygIG9AOox2My8fNOYEFI5RliY?=
- =?us-ascii?Q?q+oMLslXweOnBzQmRSymvDiTcjRcVEhjAkRisrDY+qxpLpxSLmTR03vGliki?=
- =?us-ascii?Q?hSOyCeyTiME5MWVLeSWleSL+E+khqIcWdxsDwpuTklVgnsvxXTvpACvFZFkP?=
- =?us-ascii?Q?xJ3MH1+GLC6Zko6D1RKOJrypyv02rxUoPRxKQ9u/5aunLClAzea8JYTo9dIQ?=
- =?us-ascii?Q?OQPepxyK812J1fU8mqU2q/z6hlYE3NhzLl4uv05VzWLYRU0bDceHDOssJxn7?=
- =?us-ascii?Q?YAKMycnJhSaS/HOiONuqIU4ZI2N82nn8txAkk+d0LBu8bEu3IR4wCmA9rmAZ?=
- =?us-ascii?Q?0/z7E6coBacU5JUjOJHsglDPOrW49JlKamn15XMyTI/t/QCwH8H9gu1QXQVl?=
- =?us-ascii?Q?FWtBX3By9yME4qacJtTg8RCIGy76uvyCYinD52a+2EjU7KE2sTWGTFRNzDkC?=
- =?us-ascii?Q?Hsq2e1TNsAwTc2Cuir0+ZqYunfdrAR3nKM1uYrc0bjf216YCAAkRDdElV3cT?=
- =?us-ascii?Q?ZLFIAtZKK2IGkUafdBfJkPVH3RaGoXziyjPs2wrOK5hTKx+QfGfDjEVFFNpU?=
- =?us-ascii?Q?PqFB5Dwj+hrveI1S3CJdCpuQhFAEsj9CmxwEgZEsRc7t0ZWsQWTjipo9bdZa?=
- =?us-ascii?Q?tKt66wOsMCsPyzFJ/g7sh5sjBnmwKHOF7QGeeoaGciqonjquSpftzFPg4+Ys?=
- =?us-ascii?Q?8PFIN0ChEIHzxzbNBzzNvo1dMq3Wz1wXfWvAIWh9LZnMHTtRS6J5/mLWZWd+?=
- =?us-ascii?Q?S7FI2B0dV8uckQN85H+FuezjgxISB3R0QgoTraKx0dlaDUv1ME91vxo/ym1c?=
- =?us-ascii?Q?ukANK5cXU6ulWf0Ixcr/VNB5PHW0aUPtsE9TSei1YdreE4XuifKTkKhmGNIi?=
- =?us-ascii?Q?AasH/zZapBDFIINYtlFZIEMPcR91IxxUG4YNlG79PnqjoqHDM95bdKAKBCip?=
- =?us-ascii?Q?kXSoXCcaNB2mqKwIqoRMKAyNi9jWzcMYj64Hxzj1bTBkR8uogfcD5pkQuJ9K?=
- =?us-ascii?Q?FX5TTxRpoUaVWqmQpNe3QucuTWYkDk5tjw2QDN28VMYTzjl7nZ2HS0ftueOT?=
- =?us-ascii?Q?05j0KToXRK8rAKht+un493lF4Ba6I9H6JBVnTMjvHL7m1XAdaOrj9Mql9KHD?=
- =?us-ascii?Q?g0pqZps7oZPMrmOfJoLXf4FuFGFWNoupFsRtmDwMyiBdZ5iM++BAmGYkLq/L?=
- =?us-ascii?Q?1+C4ndQHpko6PkjLLm6iyAbzWV1wZPyNUOFVc8XqfDOyNCjXT8CNaqHSsY3g?=
- =?us-ascii?Q?tT6AFoByxwuRa6VKTZSyJTEAr/oMdPJKk14XbGf4bm2gI5JN1sKwq6cnEa3r?=
- =?us-ascii?Q?szF5S6zMOieFNUg13fPEEsWKgZLnZ8LvZbI641WLpCtdthIw?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fd64329c-152e-4a1a-c0b6-08df5601cf06
-X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 14:36:27.9695
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 86JrVYzJkmmrcFXke33mhTJL6fRRGXvXCx8ez4go8K13M9hCl6rjYntJLiTwq9GsMJcGjw8G7/JeUrNZo5Lj7g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DUYPR04MB12644
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-bindgen__counted_by_ptr_fix-v1-1-28c9b78d6773@jannau.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqDMAwA0KuUfFtoMhDWq4wRrIkuP1FaNxTx7
+ gPfAd4JTatpgxxOqPqzZotDDtgFGD+DzxpNIAegRD1SesZiLrM687h8fVPhcvC6VZ5sj0iSBnw
+ UJRToAqxVJ9vv/fW+rj8/sTM2bQAAAA==
+X-Change-ID: 20261209-bindgen__counted_by_ptr_fix-12d0a13be21d
+To: Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Nathan Chancellor <nathan@kernel.org>, 
+ Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>
+Cc: linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+ rust-for-linux@vger.kernel.org, llvm@lists.linux.dev, 
+ stable@vger.kernel.org, Janne Grunau <j@jannau.net>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2595; i=j@jannau.net;
+ s=yk2025; h=from:subject:message-id;
+ bh=dI6CbqRGwhBW9HYDMSidlGa/0e+L7Kq+k8WVgcq19cE=;
+ b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmzJ9C1yxS2Lror6hjV7zzH9tUxm472nTnHqhTvrrcz2i
+ mu2TbzRUcrCIMbFICumyJKk/bKDYXWNYkztgzCYOaxMIEMYuDgFYCL/jzIytPQenqy65nfiNXbx
+ Xx3rJZdv6zkdo9B9ZKny0ZInWeVbvRj+cB/d75xmaSjOtNYsyPL3sTvS2kesv069tf/Sm/UfbX9
+ 6cAIA
+X-Developer-Key: i=j@jannau.net; a=openpgp;
+ fpr=8B336A6BE4E5695E89B8532B81E806F586338419
 
-From: Clark Wang <xiaoning.wang@nxp.com>
+rust-bindgen fails with "use of undeclared identifier" if the counter
+field is declared after the field annotated with "__counted_by_ptr". This
+became apparent after commit a1b818879100 ("iio: add __counted_by_ptr
+attribute to channels in struct iio_dev") added
+__counted_by_ptr(num_channels). The num_channels declaration follows
+channels and results in following error:
+```
+include/linux/iio/iio.h:663:56: error: use of undeclared identifier 'num_channels'
+Unable to generate bindings: clang diagnosed error: include/linux/iio/iio.h:663:56:
+    error: use of undeclared identifier 'num_channels'
+```
 
-After a warm reset, the NETC timer clears TMR_OFF, TMR_CNT and
-TMR_CUR_TIME, but the timer clock domain keeps an internal copy of
-TMR_OFF. When software re-enables the timer, TMR_CNT restarts from the
-value programmed by software, while TMR_CUR_TIME still tracks the stale
-offset until TMR_OFF is written again.
+This is not the only occurrence of __counted_by_ptr annotations followed
+by the counter field declaration in include/linux/. Work around this by
+expanding __counted_by_ptr only when __BINDGEN__ is not defined. Bindgen
+does not seem to make use the attribute.
 
-netc_timer_init() writes TMR_OFF before reprogramming TMR_CNT, so the
-stale internal copy is not refreshed. This can bring the PTP clock back
-with an old offset on reinitialization paths such as resume.
+Reported as bindgen issue in [1].
 
-Write 0 to TMR_OFF again after TMR_CNT has been programmed, so
-TMR_CUR_TIME follows the freshly initialized counter value.
-
-Fixes: 87a201d59963 ("ptp: netc: add NETC V4 Timer PTP driver support")
-Signed-off-by: Clark Wang <xiaoning.wang@nxp.com>
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Link: https://github.com/rust-lang/rust-bindgen/issues/3570 [1]
+Fixes: 150a04d817d8 ("compiler_types.h: Attributes: Add __counted_by_ptr macro")
+Cc: stable@vger.kernel.org
+Signed-off-by: Janne Grunau <j@jannau.net>
 ---
- drivers/ptp/ptp_netc.c | 1 +
- 1 file changed, 1 insertion(+)
+This seems to be the least obtrusive workaround for the bindgen issue.
+If __counted_by_ptr had a #ifndef guard it would be possible to override
+it without source code modifications with `-D'__counted_by_ptr(x)='` in
+bindgen's CFLAGS.
 
-diff --git a/drivers/ptp/ptp_netc.c b/drivers/ptp/ptp_netc.c
-index 1a327a7..0cf34ec 100644
---- a/drivers/ptp/ptp_netc.c
-+++ b/drivers/ptp/ptp_netc.c
-@@ -787,6 +787,7 @@ static void netc_timer_init(struct netc_timer *priv)
- 	ktime_get_real_ts64(&now);
- 	ns = timespec64_to_ns(&now);
- 	netc_timer_cnt_write(priv, ns);
-+	netc_timer_offset_write(priv, 0);
- 
- 	/* Allow atomic writes to TCLK_PERIOD and TMR_ADD, An update to
- 	 * TCLK_PERIOD does not take effect until TMR_ADD is written.
+This currently not a problem since the problematic pattern is not used
+in any of the headers bindings are generated for. There are downstream
+drivers which use bindings from linux/iio/iio.h and there have been iio
+related changes submitted to rust-for-linux recently.
+---
+ include/linux/compiler_types.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/include/linux/compiler_types.h b/include/linux/compiler_types.h
+index c5921f139007..99c1c24e03b2 100644
+--- a/include/linux/compiler_types.h
++++ b/include/linux/compiler_types.h
+@@ -388,7 +388,7 @@ struct ftrace_likely_data {
+  *   gcc: https://gcc.gnu.org/pipermail/gcc-patches/2025-April/681727.html
+  * clang: https://clang.llvm.org/docs/AttributeReference.html#counted-by-counted-by-or-null-sized-by-sized-by-or-null
+  */
+-#ifdef CONFIG_CC_HAS_COUNTED_BY_PTR
++#if defined(CONFIG_CC_HAS_COUNTED_BY_PTR) && !defined(__BINDGEN__)
+ #define __counted_by_ptr(member)	__attribute__((__counted_by__(member)))
+ #else
+ #define __counted_by_ptr(member)
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261209-bindgen__counted_by_ptr_fix-12d0a13be21d
+
+Best regards,
 -- 
-2.53.0
+Janne Grunau <j@jannau.net>
 
