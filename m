@@ -1,55 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795017;
-	b=VvdnLrcmb+cSb2HFphi/B2ZfzfQ5X6Nx45jHkivOInE0Ww4wCSIBIaWpIkQmPPh65uPa
-	 hxL0wElCgVYE1csWCz/7cSjlC6pDtlGNeqGuRcQro7rGpRRzgfQENEMdNXXJL/06O2cD5
-	 6G74zgsjbxS1TJgfR2OR6EUKS0lhyG7luJFkzqUpabXnKv46uhBJrvZXr9psJjPYqLnHg
-	 r8usSMWR+gXY+EsUmP0zMgCwY4HOitXm9vlBM+BC6+SXZzj5400+6OSkZdsEz9ygPzsyV
-	 QfppyWWYCYtA+mZ3+wo13LlJDw2TX/megEjYUhsegud+VnkwuMmdw0j+7tCBD2XfTrw==
+	t=1796795032;
+	b=p2PwogBRvLFuh6AuB/b4U+a9wlFEabIAaGKMyXhafOCzO24iNLluk2ILbDJqkAXGaWpE
+	 IFRv7iVQTOZQWLu9LOWj85kevLRYLwaUqgkHbZlYIJ3NFkNaz3yn3dAPSNNqoH8a9iIEo
+	 h1RwkbB+xqMXWSu9oR15QelNv96JPlTCRnLst+KyrNlsSsS2jXK5D4gQrTPQAjn5RaBco
+	 B9eCXIz00oxWU4GCu3JvOP/7pbWb0l2Kxs1gGwNCVHa43bnlzyl+ljasQcERO0QJBbK0C
+	 LQbQ0nklckfS9Y22Sb/uF7CEopSfYf+g5p6AejFBU3O9mbJxsbJeQqq8G/ehx3pP6yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795032;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=nQ6svNVs+0AIaKYD94N+XAc6QumDMID+FJIG5M8XckA=;
-	b=hJOIEq+laRrCMShF7tnAh+mzv2rJxX3t4qmZtyQx6UtNrXRyds1iqrMdUs1IjPVjr3Iz
-	 U/LkKaJJQeLnQnjj+F/cA8ZuGlaVAFsj59GKHFGNbLUqu3kOU10RU9qy0pmnyNkArGzTt
-	 K3l/vdTbqaHdSG+xDDuIzACXqkdfCxp/rVN3v4TfFcXa2xyAO+4fY9bXCjrCTca1TPwtL
-	 5hwallmpjb18CMc1vprbUQbeFJYucjD5FCoHoTYyP6m5/exGO0E+kaW1EO18DlEnhlj50
-	 CGc+WKBXuWNZMNS80LF8wZrU33twmis8fnX/AQf4dA9D9E0Uuk/ZtxIE9f8TLhUjzzA==
+	bh=nd6Xii9U2cjE3C8MC/Dreu/y8JqzIkxBnokwx9MXegY=;
+	b=BdDJNl0aloiVMSnly7StQ+hJBJqOef5qSWx1viloTFveqlvkKGz7I61ai9jN4S2zfAJi
+	 AimIsOBR83yBW6bR64bG4l+6ESHBd9BLhIMknNG99y0ENmuVP7pPko600P4BuuEM40Jwt
+	 awQkic8eHWAOuFP5w1AhkHDOeJ4gDsyh19wERFeeKdE4Qy1dhnziEiyFtT1pvTALs0WaU
+	 Eo8YolnJ+oJTtaBS0kPF3+OYaLgLiLmRbxMStJSYS0kjDM7dim+T6DMBaxLUoEiF2ov2b
+	 gogFAK7GhWFRMy9nBFHO+KDsi2QyLGyEyM+dzeiH+POtY7wbHYkSLAjY/A0p2B2JB/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JiPf6avu;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=c07Hi54H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6732A606A31D;
-	Wed,  9 Dec 2026 05:43:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E30606A31D;
+	Wed,  9 Dec 2026 05:43:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JiPf6avu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 383F61F0092B;
-	Wed,  9 Dec 2026 05:43:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=c07Hi54H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E21601F0092B;
+	Wed,  9 Dec 2026 05:43:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795017;
-	bh=nQ6svNVs+0AIaKYD94N+XAc6QumDMID+FJIG5M8XckA=;
+	d=linux-foundation.org; s=korg; t=1796795032;
+	bh=nd6Xii9U2cjE3C8MC/Dreu/y8JqzIkxBnokwx9MXegY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=JiPf6avuG6WMXwCD7st5E7LvAUR9PbQJ/cLoMl5A9B3/JC2cDvZ13mKOaHcSaKbh/
-	 Vt3u5stnKf5K707Y3tgf9ftZdx/07i0R/4YgQymMmmLfPrZtJChJdkYmqmt7nYJ4KL
-	 eLVdomE0L1IiqkK7rwqVuXs70vMhnb8JQ2EkQqe0=
-Date: Tue, 08 Dec 2026 21:43:36 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,stable@vger.kernel.org,
-	shakeel.butt@linux.dev,rppt@kernel.org,roman.gushchin@linux.dev,
-	qi.zheng@linux.dev,osalvador@suse.de,nao.horiguchi@gmail.com,
-	muchun.song@linux.dev,mt4022@columbia.edu,mhocko@kernel.org,
-	linmiaohe@huawei.com,joshua.hahnjy@gmail.com,hannes@cmpxchg.org,
-	fvdl@google.com,david@kernel.org,chris@chrisdown.name,
-	baolin.wang@linux.alibaba.com,chengkaitao@kylinos.cn,
-	akpm@linux-foundation.org
+	b=c07Hi54Hh5yuBWkeziouFDepQIaMhUU+cxAnBXMsN5SNipuYUBSCCICgiS7EWw7pp
+	 emhePkOSlGs9OkVCc9w4DQdEeWLvGDaiLGZeeysiC3Gf6TRa3liUHbCEOXyI655k80
+	 7Bv6obHIdlQMxcEIAdjrC4tHH/7c8GFNIgyFSttY=
+Date: Tue, 08 Dec 2026 21:43:51 -0800
+To: mm-commits@vger.kernel.org,willy@infradead.org,stable@vger.kernel.org,
+	shr@devkernel.io,jack@suse.cz,akpm@linux-foundation.org,
+	dennylin0707@gmail.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261106100521.30099-3-kaitao.cheng@linux.dev>
-References: <20261106100521.30099-3-kaitao.cheng@linux.dev>
-Subject: [merged mm-stable] mm-hugetlb-preserve-persistent-flags-when-returning-folios-to-the-pool.patch removed from -mm tree
-Message-Id: <20261209054337.383F61F0092B@smtp.kernel.org>
+In-Reply-To: <20261103193627.71959-1-dennylin0707@gmail.com>
+References: <20261103193627.71959-1-dennylin0707@gmail.com>
+Subject: [merged mm-stable] mm-page-writeback-avoid-overflow-when-reporting-bdi-byte-limits.patch removed from -mm tree
+Message-Id: <20261209054351.E21601F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,106 +56,59 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: preserve persistent flags when returning folios to the pool
+     Subject: mm/page-writeback: avoid overflow when reporting BDI byte limits
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-preserve-persistent-flags-when-returning-folios-to-the-pool.patch
+     mm-page-writeback-avoid-overflow-when-reporting-bdi-byte-limits.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Kaitao Cheng <chengkaitao@kylinos.cn>
-Subject: mm/hugetlb: preserve persistent flags when returning folios to the pool
-Date: Fri, 06 Nov 2026 18:05:19 +0800
+From: Hungyu Lin <dennylin0707@gmail.com>
+Subject: mm/page-writeback: avoid overflow when reporting BDI byte limits
+Date: Tue,  3 Nov 2026 19:36:26 +0000
 
-add_hugetlb_folio() returns a folio to the HugeTLB pool when vmemmap
-restoration fails. It clears folio->private and restores only
-HPG_vmemmap_optimized, losing other flags that must survive the rollback.
+bdi_get_bytes() multiplies unsigned long operands before assigning the
+result to u64.  On 32-bit kernels, the intermediate product wraps and
+min_bytes and max_bytes report incorrect limits.  For example, with
+vm.dirty_bytes set to 104857600 and max_ratio set to 100, max_bytes
+reports 268 instead of 104857600.
 
-Clearing HPG_cma causes a later free to bypass the CMA release path,
-leaving the CMA allocation bitmap set. Clearing HPG_raw_hwp_unreliable
-loses the indication that the locations of poisoned subpages are unknown,
-undermining the checks that prevent freeing or unpoisoning such folios.
+Convert the page count to bytes in u64 and use mul_u64_u32_div() to avoid
+overflow in the subsequent multiplication.  This also handles large dirty
+limits on systems with larger pages.  Combining the two divisions keeps
+the existing rounding behavior.
 
-Preserve the existing flags instead of resetting folio->private. Callers
-already clear HPG_restore_reserve, HPG_migratable and HPG_freed before
-returning a folio to the pool. Clear HPG_temporary in free_huge_folio()
-before attempting to free a temporary folio, so a failed vmemmap restore
-does not leave that flag set on a folio returned as surplus.
-
-Add a VM_WARN_ON_ONCE_FOLIO() check for flags other than
-HPG_vmemmap_optimized, HPG_raw_hwp_unreliable and HPG_cma to detect
-incomplete transient flag cleanup.
-
-akpm: add cc:stable to this because the later "mm/hugetlb: clear the
-hugetlb flag before leaking a hwpoisoned folio" series requires these
-changes.
-
-Link: https://patch.msgid.link/20261106100521.30099-3-kaitao.cheng@linux.dev
-Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism of raw error pages")
-Fixes: d2d786714080 ("mm/hugetlb: enable bootmem allocation from CMA areas")
-Signed-off-by: Kaitao Cheng <chengkaitao@kylinos.cn>
+Link: https://patch.msgid.link/20261103193627.71959-1-dennylin0707@gmail.com
+Fixes: 00df7d51263b ("mm: add bdi_get_max_bytes() function")
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-5363eb09-9c3c-4f8b-9f3c-a998a8c4b258
-Suggested-by: David Hildenbrand <david@kernel.org>
-Suggested-by: Muchun Song <muchun.song@linux.dev>
-Suggested-by: Zi Yan <ziy@nvidia.com>
-Acked-by: Muchun Song <muchun.song@linux.dev>
-Acked-by: Zi Yan <ziy@nvidia.com>
-Acked-by: Qi Zheng <qi.zheng@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Mani Tofigh <mt4022@columbia.edu>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Frank van der Linden <fvdl@google.com>
-Cc: Chris Down <chris@chrisdown.name>
-Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+Reviewed-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Stefan Roesch <shr@devkernel.io>
 Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |   10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ mm/page-writeback.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-preserve-persistent-flags-when-returning-folios-to-the-pool
-+++ a/mm/hugetlb.c
-@@ -1450,6 +1450,12 @@ void add_hugetlb_folio(struct hstate *h,
+--- a/mm/page-writeback.c~mm-page-writeback-avoid-overflow-when-reporting-bdi-byte-limits
++++ a/mm/page-writeback.c
+@@ -665,7 +665,8 @@ static u64 bdi_get_bytes(unsigned int ra
+ 	u64 bytes;
  
- 	lockdep_assert_held(&hugetlb_lock);
+ 	global_dirty_limits(&background_thresh, &dirty_thresh);
+-	bytes = (dirty_thresh * PAGE_SIZE * ratio) / BDI_RATIO_SCALE / 100;
++	bytes = mul_u64_u32_div((u64)dirty_thresh << PAGE_SHIFT, ratio,
++				100 * BDI_RATIO_SCALE);
  
-+	/* Callers must clear transient flags before returning to the pool. */
-+	VM_WARN_ON_ONCE_FOLIO((unsigned long)folio->private &
-+			      ~(BIT(HPG_vmemmap_optimized) |
-+				BIT(HPG_raw_hwp_unreliable) |
-+				BIT(HPG_cma)), folio);
-+
- 	INIT_LIST_HEAD(&folio->lru);
- 	h->nr_huge_pages++;
- 	h->nr_huge_pages_node[nid]++;
-@@ -1460,9 +1466,6 @@ void add_hugetlb_folio(struct hstate *h,
- 	}
- 
- 	__folio_set_hugetlb(folio);
--	/* Clear all folio->private flags except hugetlb_vmemmap_optimized. */
--	folio->private = NULL;
--	folio_set_hugetlb_vmemmap_optimized(folio);
- 
- 	arch_clear_hugetlb_flags(folio);
- 	enqueue_hugetlb_folio(h, folio);
-@@ -1750,6 +1753,7 @@ void free_huge_folio(struct folio *folio
- 		h->resv_huge_pages++;
- 
- 	if (folio_test_hugetlb_temporary(folio)) {
-+		folio_clear_hugetlb_temporary(folio);
- 		remove_hugetlb_folio(h, folio, false);
- 		spin_unlock_irqrestore(&hugetlb_lock, flags);
- 		update_and_free_hugetlb_folio(h, folio, true);
+ 	return bytes;
+ }
 _
 
-Patches currently in -mm which might be from chengkaitao@kylinos.cn are
+Patches currently in -mm which might be from dennylin0707@gmail.com are
 
+hugetlbfs-report-inode-limits-without-a-memory-subpool.patch
+delayacct-preserve-delay-extrema-when-aggregating-taskstats.patch
+shmem-clamp-negative-used-block-samples-in-statfs.patch
 
