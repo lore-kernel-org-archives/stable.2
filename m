@@ -1,75 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800996;
-	b=ZS5u+riGgDRN51urTDsO0nEA/55+UnW1a36DKM5K/n25QQY+XXMl6ufMXkm4x4qghFNh
-	 qTAGPCC2J2ep82nQckumNZl7dYlNjiHzCpwrafHhELNTMU/cO4f9ldWykEVFGpWMapVrx
-	 47/Hjui8pz/IalE47yjvi1XUK4z8Su0LdW5R4tJXWdfkB0kPchLNHh9+tOXCl49bA2o/1
-	 ETQ5DI61FhkMR3UI+wWeiBDb32CQ9CXVPfk+mGFpKkwzMcxIEjXAGBfOutxgfV4ZkYbr/
-	 i1v82rtfvv4Ph9SekZqotN2SQKnc31aSut+FAVJilQ8RjJ4UD00MMlFzUHNXAgsbj2g==
+	t=1796801328;
+	b=wwXQ7+7Nv95rENBeGrK2X/jHKiCX02PLw6Op46O0UP5xYgqxUqIoD7xIkclXmCE4Vsa/
+	 bN+m4ittAKezco2gUq63GxwI1nWjgPksMYdp12du+XzXFf3DofOdvoJTMVPAJZO7hKYt+
+	 aeEnij/If/ZEjks+vECAaUxYAoDhoYOqckzdo60FNcwLZM9ars2tIR7nuPebkkSPFhCl8
+	 Mw4c4XD5V6DssWxb3hVlulqn8eoyNQ8IzDk7/L2ZROwn0hh1EaBXBYV1DNBKesttrl4bQ
+	 WTYj4wrflaJdF8mD8Nk4T+fHjo7/e6QWW/PxcLBktqRry3+Nt1rDPtfr6W9ZsuAaL6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800996;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:In-Reply-To:References:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding:Message-ID:Date;
-	bh=jd8mPSYcRFe2z8EfZLtPvbOesQY5H/AT7VlG7SaQvSM=;
-	b=3NcfY6b6MJy9W2u/MTwLc5hkInMmqa6UJsXBRH36GlE65Y3xZAue7lVW7IJBI/cEJXxz
-	 qfhjpN2PWMmjY0JAU2sY3MUllmnKFvhXuQxRjqisZTTVGLByq9qqH7goJUcj5zEjdv+l4
-	 qXh1j95sGHPmywBs9zpa7uvj1zUBJHepvWmb1vkK5NccSy0pSSudhE3Hb3BGaYwTWlIIo
-	 rxnWhgzcefeu2wPuROu1+swWB5lKNx7/1qgpFveTtU5q1Por3RGY4mEe7VuJw67QYY+3u
-	 IAEpTaV43iyPHZlyV+kxfNfC06n2q5RqZUYTdl5ystmqBQ6WqGAODQY5+2FzWZByN/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801328;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6hmSMc/zAozjfZqubU6xEGRYAVdOwnacRoqyHnRVnlo=;
+	b=OYYBqk+gKfl3L/V+0oeq0XnjCCkySdeCntiTm2tak7eyM7TlNe8g7n/AX4H15bBXvam8
+	 FTVGul5PDpieb3e5xN7n967GFEnLXY+OKDA2PBUhn23OTr/J2CCa1T6Vt35hKON+ljK5M
+	 Dqwv3jT5qlAGeFmC+0ZJDIMzBSNCJ4kcyd2+0OqQOr7aqKM/Y6q4PKE8pBEMEjafK43Qt
+	 szE9kvztbHsKlQ0PtqE/IY3uUveAjOWqe47xCKo+1i0pzAog7uMJiax8SHUmiPUdOKWJ8
+	 TDTrIIeW1bHxNbrgrlZTHaQzWaG1h5Gg1XSkHewFKz+mlWIAU2ytcBcH3T8KgrIJ72g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=rvIrKfIa;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="IVkvKhi/";
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A829B606A31D;
-	Wed,  9 Dec 2026 07:23:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A829B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC55606A686
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 07:28:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CC55606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=rvIrKfIa
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B97MxluE2560781, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796800980; bh=jd8mPSYcRFe2z8EfZLtPvbOesQY5H/AT7VlG7SaQvSM=;
-	h=From:To:CC:Subject:In-Reply-To:References:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Message-ID:Date;
-	b=rvIrKfIa0gBa83oKafMsHTIzwIXnp/7epmFHDR4Ncp8IM6p00bmY9vLp0Gy/ex5+w
-	 6g+2xeLiz2LuGPF+h6U0hatDeHs3VngYryNB2ba9Y4V/Kj4cV6QOUqbJVdty6JVei3
-	 XqRr0BhwJOxZPO90ro29ZLkeYbvY3NfmfYaTwjbUg2ZVe+eM5A50lsXncBGXMojjz+
-	 B1/3Jwn7O+Wi9HPd/MA68/nwl/fbg8u1931EtFQrgVCbclNMfm1i+EHAIhQXB0XFla
-	 OV68Pgj5OGcF8S7z8U3mJopyj87V6ouBCdcU/ehtioZtPM9BVmkSAQNPxhMQ/1tBV1
-	 j2DsYeFFXjcjA==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B97MxluE2560781
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 9 Dec 2026 15:22:59 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 15:22:59 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 15:22:59 +0800
-Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS06.realtek.com.tw
- (10.21.1.56) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56 via Frontend
- Transport; Wed, 9 Dec 2026 15:22:53 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Luka Gejak <luka.gejak@linux.dev>, Ping-Ke Shih <pkshih@realtek.com>
-CC: Kalle Valo <kvalo@kernel.org>, Yan-Hsuan Chuang <yhchuang@realtek.com>,
-	<linux-wireless@vger.kernel.org>, Luka Gejak <luka.gejak@linux.dev>,
-	=?utf-8?b?UGFibG8gTWFydMOtbmV6IFLDrW9z?= <pabloriosmartinez@gmail.com>,
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH rtw-next v2] wifi: rtw88: fix coexistence setup for 5 GHz authentication
-In-Reply-To: <20261207073351.774514-1-luka.gejak@linux.dev>
-References: <20261207073351.774514-1-luka.gejak@linux.dev>
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVkvKhi/
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so299912b3a.3
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 23:28:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796801328; x=1797406128; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6hmSMc/zAozjfZqubU6xEGRYAVdOwnacRoqyHnRVnlo=;
+        b=IVkvKhi/g0+TMQlA8kX0EUHNpOOWGuAvfqZFa4WIEQp5FXQcGuY3vauqEfJvwb3yB2
+         qA5b1j2QKipywV3iJlirXXp7bDpMrbnEhl92Cb1uQFwhv313GvO49t5tkwnrFYMmZnck
+         IlmzcISxwRT8btD6eFuPnT9+hj338ILggp/ma4Q0mgsMsMm33/6xx9UmVi1lFN4Bb9A8
+         4iWwZPW8W+1Hr42I0yyvAV8GHstgWw3ITxnRnEGPxQkn0kQxir/EXuhtvuw6yr4ZAwgM
+         Py6N5IDzu7CEcfFLVZwzriqpe8w1/q6pXF4mYW36+6ulXjVwqgbfhrP7fTBwdLSYaOsZ
+         5/eQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796801328; x=1797406128;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6hmSMc/zAozjfZqubU6xEGRYAVdOwnacRoqyHnRVnlo=;
+        b=LM9LjudvKManFvMGN+AyDKlFLGE0u+pVTZDA7NWVmvmoWykRFZVcACgplo5cBlc68t
+         FIjc4ED17GNGDPZ2p7uFBO9iBZam2c0CqKiFPvjksUg0S91HdFQD5/09KvA/YSVPWpQr
+         +yrYV/j+iKI4ZryE/173xb+TS3vcTUI7IaJKyTap8J78CgkeLkd0COhLxgqEGRVtmUH2
+         sgCYE/bYB78gg7brXVntd9pqxlbi56jSCkhqx0ZuOnLSBp5igf1T/YwepMR8yFIHYOCG
+         wVMYoKmFMKWNkIh9qgNxdbs4UIHw6rnU4t0eiT3wRXjYZvVL4oFBDRVi7Lx6NLHoDMZ2
+         7ngg==
+X-Forwarded-Encrypted: i=1; AL+hErF3draYwRZtqmXeanLSgemyky+TcsAQTPTs9iKzyM7KhvoWUD4NeMOFoJB+02wX5+khDXc0WWU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgLPz6ATycHjmTij3lTJI7un/akTS49xy2xIUtqMsi550NJ/R4
+	Xc7QKEjjhnEdisc6xstU5rNc8RIAWpXXuRYu6HNSGAuUI5ybzG3ntA8=
+X-Gm-Gg: AZFdTZf7D7r/G3kqeMDyCFSv2/SZKx3+AOL6lempAq9IGBbmF6gqmZEGbEMMEOwWesN
+	vHxFWGSJgfbMdvEUBNTjP7x7f4fezErUHJlW63h51nUk7qrbVhhufoFNRxTYCVQQynU49KHc9iQ
+	6AxYVm2BN795hBl3WaNecQMbGfPOB9IZLS3GyJmKkT2aS9FNKTwd/dcbUpUmfPmPBSm3JKX4xPm
+	yt13caR2kKAhZLOnGGoPlr//4a1KBF3QAeSODQA5Db5RFlxLaaQcmf4vsuDAKuN/wKuUsw53AZR
+	Lx6HYwvVUdX2pH/1Ck0BnHarn2fSf6t1n8RKzH3LfmhtKrFjDsyxtgAiPAqGZJoZ+6eIkHn0Ww6
+	JMuGX5c+9csjv4LMqsOrFXy79k2VKUuBVIMOrpyLc32M6tqSeoZnlCIUxZctDc/wDP+hYunpZe5
+	qEos5ZV3buo/XXvD3PQG9HAYSCcRkJSMEiDT8FACJPMTeGFUWk77R9KK97NL7Vm8f70wLEPJzXj
+	6Hn2L9S6O5o0G+vAFcyaU47cRg38oEh5+eG1NDW1zH1ZoBi3wK6qj6BVrpNUgu8YGcKrF85pKnS
+	QrTO05LM0izQUjGpk4LLSg+sMGScdZZdfdxFYIDCx8XHoStmt5LgTkRF6ZuVFXIldE5irp0AFHw
+	zWS5vMSk68VYQDQ==
+X-Received: by 2002:a05:6a00:2885:b0:8e1:8f12:314d with SMTP id d2e1a72fcca58-8e4fb2cc83emr1874534b3a.20.1796801327456;
+        Tue, 08 Dec 2026 23:28:47 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4f88fcef6sm1150168b3a.1.2026.12.08.23.28.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 23:28:47 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Ralph Metzler <rjkm@metzlerbros.de>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: ngene: delete I2C adapters and free IRQ on buffer config failure
+Date: Wed,  9 Dec 2026 15:28:42 +0800
+Message-ID: <rc-900-20261201-vc-459-d0712707e067@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,25 +98,65 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Message-ID: <867332f3-5605-41d0-b9b7-fd2da00357f5@RTKEXHMBS06.realtek.com.tw>
-Date: Wed, 9 Dec 2026 15:22:53 +0800
+Content-Transfer-Encoding: 8bit
 
-THVrYSBHZWphayA8bHVrYS5nZWpha0BsaW51eC5kZXY+IHdyb3RlOgoKPiBydHc4OCBzZWxlY3Rz
-IHRoZSAyLjQgR0h6IGNvZXhpc3RlbmNlIHBhdGggYmVmb3JlIGF1dGhlbnRpY2F0aW9uIGV2ZW4K
-PiBvbiA1IEdIei4gVGhpcyBjYW4gcHJldmVudCBhdXRoZW50aWNhdGlvbiwgYXMgc2VlbiBvbiBh
-biBSVEw4ODIyQkUuCj4gCj4gU2VsZWN0IHRoZSBzdGFydCBub3RpZmljYXRpb24gZm9yIHRoZSBj
-dXJyZW50IGJhbmQuIE9uIGNvbXBsZXRpb24sCj4gQ09FWF9BU1NPQ0lBVEVfRklOSVNIIGNsZWFy
-cyB0aGUgY29ubmVjdGlvbiBmbGFncyBhbmQgcnVucyBjb2V4aXN0ZW5jZQo+IHdpdGggQ09FWF9S
-U05fMkdDT05GSU5JU0guIFRoYXQgcmVhc29uIHVzZXMgdGhlIGN1cnJlbnQgYmFuZCwgc28gdGhl
-Cj4gZmluaXNoIHBhdGggYWxyZWFkeSBzZWxlY3RzIDUgR0h6IGNvZXhpc3RlbmNlIG9uIDUgR0h6
-Lgo+IAo+IEZpeGVzOiA0MTM2MjE0ZjdjNDYgKCJydHc4ODogYWRkIEJUIGNvLWV4aXN0ZW5jZSBz
-dXBwb3J0IikKPiBSZXBvcnRlZC1ieTogUGFibG8gTWFydMOtbmV6IFLDrW9zIDxwYWJsb3Jpb3Nt
-YXJ0aW5lekBnbWFpbC5jb20+Cj4gQ2xvc2VzOiBodHRwczovL2xvcmUua2VybmVsLm9yZy9saW51
-eC13aXJlbGVzcy9DQUxUdmlEa0VXRVJQcnRjNTFXRkIxSzNTbjd3TGR0NlloQj1fQ2s0UHdCUGRM
-Y29qQlFAbWFpbC5nbWFpbC5jb20vCj4gQ2M6IHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmcKPiBTaWdu
-ZWQtb2ZmLWJ5OiBMdWthIEdlamFrIDxsdWthLmdlamFrQGxpbnV4LmRldj4KPiBBY2tlZC1ieTog
-UGluZy1LZSBTaGloIDxwa3NoaWhAcmVhbHRlay5jb20+CgoxIHBhdGNoKGVzKSBhcHBsaWVkIHRv
-IHJ0dy1uZXh0IGJyYW5jaCBvZiBydHcuZ2l0LCB0aGFua3MuCgozN2VmOTBmNDc3Mjggd2lmaTog
-cnR3ODg6IGZpeCBjb2V4aXN0ZW5jZSBzZXR1cCBmb3IgNSBHSHogYXV0aGVudGljYXRpb24KCi0t
-LQpodHRwczovL2dpdGh1Yi5jb20vcGtzaGloL3J0dy5naXQKCg==
+When ngene_buffer_config() fails in ngene_probe(), the code jumps to
+fail1, where ngene_release_buffers() vfree()s the struct ngene, without
+calling ngene_stop(). Both I2C adapters added by
+ngene_start() stay registered with their struct device embedded in the
+freed memory, the interrupt handler stays installed with the freed
+struct as its cookie, and the CXD2099AR client and module reference
+taken by cxd_attach() are never released. Later accesses to the
+adapters, such as reading their sysfs name attribute or registering
+any I2C driver, then use freed memory. The path is taken when the card
+loads its firmware but does not answer the buffer configuration
+command in time.
+
+Add a fail3 label for this failure that releases the CXD2099AR client
+with dvb_module_release() and then falls through to ngene_stop().
+cxd_detach() cannot be used here because dvb_ca_en50221_init() has not
+run yet. The client is released before ngene_stop() because
+i2c_del_adapter() would otherwise unregister it first.
+
+Fixes: dae52d009fc9 ("V4L/DVB: ngene: Initial check-in")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_DVB_NGENE=m (object only, no new warnings).
+Not runtime-tested.
+Trigger: the nGene card accepts its firmware but does not answer CMD_CONFIGURE_BUFFER/CMD_CONFIGURE_FREE_BUFFER within 2 s; the device controls this, and any local user can then read the stale adapters' sysfs name.
+Found with static refcount analysis and LLM-assisted code review; the patch was drafted with LLM assistance.
+
+Guangshuo Li's November 16 patch, "media: ngene: Fix potential stale
+I2C adapter on initialization failure", handles a failure inside
+ngene_start(). This patch handles buffer configuration failure in
+ngene_probe() after ngene_start() has succeeded.
+https://lore.kernel.org/r/20261116-c29ba55625-media-ngene@mail.sdu.edu.cn
+
+ drivers/media/pci/ngene/ngene-core.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/pci/ngene/ngene-core.c b/drivers/media/pci/ngene/ngene-core.c
+index db6796240bce..2bd261db5ee1 100644
+--- a/drivers/media/pci/ngene/ngene-core.c
++++ b/drivers/media/pci/ngene/ngene-core.c
+@@ -1691,7 +1691,7 @@ int ngene_probe(struct pci_dev *pci_dev, const struct pci_device_id *id)
+ 
+ 	stat = ngene_buffer_config(dev);
+ 	if (stat < 0)
+-		goto fail1;
++		goto fail3;
+ 
+ 
+ 	dev->i2c_current_bus = -1;
+@@ -1703,6 +1703,8 @@ int ngene_probe(struct pci_dev *pci_dev, const struct pci_device_id *id)
+ 
+ 	return 0;
+ 
++fail3:
++	dvb_module_release(dev->channel[0].i2c_client[0]);
+ fail2:
+ 	ngene_stop(dev);
+ fail1:
+
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
