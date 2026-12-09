@@ -1,94 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796774327;
-	b=yGh9yAKT/Y1nH/P0iOkRLyqxpRD8dKguGawOqJHRzcTt6ASQn/ivsdNIZmoD7/UuTHXd
-	 A1y5IJn7xZ5STxJ3zPp9vamCOPgxOpufF/SFL0k7zPwokzVoVJt36EUh2QTgS0jhM3hzN
-	 lWxtuq6+l/BMyS9iNxqNR4IrI7G5jWcw8tkv4cQkOwClTiZ3s/92+rQ1SNyEP6uCpKYxZ
-	 7J09HkSLr8ntIAYnz9gsKfW7hr21P1c/3+b36W65Y4w0wS+9wfOhs9f1TtCf4DHUAOQ3E
-	 lwywukk60lHFuSKPmon0OCGnfB9y4RAcAKMVKw8b/79e01zxXSpduOGm8sEOM4xe4YQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796774327;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796774811;
+	b=XVKsxzsXoK4cTOZ3UaR+WIqAwUpPgjf+aEQDFyZ9gW4/phwf3ohUIBXfMKzdHBOX0zoz
+	 45FgODCfb5GI+z2rFXmtHknqn6FsVEFwcbWf5eNchfkT6VK05nFED7DuD/YfvePkBQbFR
+	 ol9tHxouATphIPliVq4fw3aqiw/hZluIJVRLxkSZmg93K+rYH5PNzvb/W23+duMH4bmHA
+	 ysJAMDosGjtvkD7bhrvi3oW9UW8lIhghWfGCT9fYqfWja3HuYbx8sK7Z3Zxt1e+Qbzqwg
+	 FS7r+G33JZI8iAvsaaKFsTetD3Fq3dmzcPhcHyaCnYWzHQjuNPRDQQWhYT8Y+AqHtsA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796774811;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=MPLFM/44gBsBQ/9M9b2V3iLN2pJ/pMGHkPBk9uhtLP0=;
-	b=A72H9ZD0UFCEjLRS3rk6aY1Kzg0NGNhamnTi6CXv/uTqEeOH83hL8J1TafzNivfLWuO/
-	 v6JIf1INfol2zpNsFmOB5xJ/JQxVtnNHKFmOzmYlaYs9GbP3mCkTy23Fw4WUkT5pJFvcQ
-	 YI2GTTgKgVXCvtyNCSPm/Q5t7RJyeyfgL15v1FQD6ESR6HulFUN0C5IoCh67m3B190oD9
-	 hRkM/Zon1Nwtya8kotL2sBXTd4PqnLpe29dZCwG9GPpwh/cQojCeXXeE7ibU29iVoitPa
-	 1RjfR5lUsjMO0+JobbOsUUwB5hvA6eY67WJzoutJ5+bxPPRzK4lAAvXjuUaWIq8iSUg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=k6BIKblQ;
-	arc=none smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=3E5FqsQOn0R3XSl1lPJAoPC3YhYDRgrUh5+HdKsuT2I=;
+	b=NL9uUyhaHfVXDBKNEL9sjPXeoI4t/nuhOePOqoBv3LILYIu9w6UDFGOGR1i9u9Bc2JDa
+	 k3QaFkiUTWt2g4nRC8ZMtvhnyshcffyZj2oQYJSWEohsFPoWSzHgN2f5NcfsWmzkkD79I
+	 ExuTwH1KsmJvgEiWLc9ZxcbVK2rkBOsye6vidxeryB9AQwXPXcMDOKdfEFrYx2Whn3Nyb
+	 h3nDLKgVfu1lqMqzo4u/giQBsx3ejVehFVJDB/24FBWRIBSqHs7DMaK2UWDbZFjgYWOEj
+	 OBbKI6oa6BiX6btqFTgAtl1ZSDOQcgQiheyO4HeNvVXyeFPd6YklDLdhkXGpTqwEmgQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jT3BJuLL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEEF9606A333
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 23:58:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEEF9606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3AA7606A32D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 00:06:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3AA7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=k6BIKblQ
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67c58f18765so260291d50.1
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 15:58:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jT3BJuLL
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b887ca9f5cso508798a12.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 16:06:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796774809; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NyeWQniNAapTBrxsSGn4E2eKHRLI+5Zh4acCvXovpApI5bklppYeDqtumMlUPrumt+
+         7GUwNmKF3pxD6mt19NzafT+mC2ERaYLe/kCY92x67O8x1IqpBs90JKBATuSYs6TTlgj7
+         CaDBt0EBbXrHAbIcDNsWTZRxJTvoMzmaWYmeBoqxozMPClzHgdbHpkkSOh8Zx/4BmJIY
+         7GGvtTxp6feR/qBExqkrS1SS4qaNGRhnrefe5SWlwSWXdbtkeMQVu38fAL7SJpbKvngZ
+         8X3LY82I+TAlr6hG7YBatlUksQDo44M0tXU7Bs1yjSXWamxBcN79pSYGf2woInCqdGbF
+         Ylmg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=3E5FqsQOn0R3XSl1lPJAoPC3YhYDRgrUh5+HdKsuT2I=;
+        fh=16n53kgcwpU9HECa+NQzA3FQ96BeqZt5n8otihLioOo=;
+        b=M9LNAsS9L4EZLfUf0Rr6ynjgXBVVeTt94DxGZte02eepapbkt1Js8II6z+004C/D3K
+         6pPvPo2znspeCZz+GBu0/Q8hTmmhBYxmMRoc+uAypzAMjmyVAWVlmKotDE8gwc4Em2FZ
+         z6g6BqxfbURlbLZ3u7G+2PtLzIncLyCFlS3Qkh28oqtO0gi3lWW6ptumbPyHXlkzUr7K
+         YomsuQaGVS17gWvzLsBZerImz1I54Us5p1zW16x6KVuczo63ZR8dP+0HbPLq95znerQh
+         +hgsmCa0/uLk1N5Msv7zMXfVBNwFBGvj/0DHziMNmI2kWDo8c+/kWhubfAEo4iHapDMI
+         3Zfg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796774326; x=1797379126; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=google.com; s=20260707; t=1796774809; x=1797379609; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=MPLFM/44gBsBQ/9M9b2V3iLN2pJ/pMGHkPBk9uhtLP0=;
-        b=k6BIKblQwSQY06Osce376X6olBcjtsjuv22PDOjDDRowWrxHr07FWr5Cox6gELgsjw
-         P3KHdiAW1SrU8CCqDvYJZwkc3fLT+83suM887JTIsmd129yXwSIKRxakh9qTiVgYc1NP
-         JT1deJ6GAYhhKtx95Ab5yF4Wri/QkJ43VUqPgxoBEsi4P/aNqZEUGE5lXSzRB1DCG1SN
-         KQ2QWzdHIq16bDQFfJj1yMOKZZ7NAafnsTrdrhYn1YgCn+rJpciI7aFsGTyv+EAbyFfq
-         rSMii33XikfVAVkEf6uUtjTPoDoHfcMXUXemhc8JguYMOCrolD7poPuFnbxtg5olp6dA
-         ACRA==
+        bh=3E5FqsQOn0R3XSl1lPJAoPC3YhYDRgrUh5+HdKsuT2I=;
+        b=jT3BJuLLEnzOX3EpuCTTt+hQ5KP6Tf3QhCmDGMfRICaaRwUcuR41ov8djz8IqUIJ5L
+         HgLZWRCzYOASkH/UZEn7VI+qKkjTCEt1PzjGdDCts46ViTFFoTEn9jBJXsJ+44ZSVKKl
+         sBY+L/QtQ5ADYASUDYCUmohQ+ChFIQVSVnVd1CWCahLYzTqQdFNmkri/Hyy9GZxkVvfy
+         +mJ7UxAfNGd6GZobsBnYGLnxN0Ma18esONnjfaAapTkw2FHMvzkKbzPZgbZGqlakhpUU
+         b3aN1CVpzksPRY6le4HXqg5k6NiMx0iayiK1UyPSu85jB5B99+h7Z+0PBYV9PPIR1o7v
+         s7Bg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796774326; x=1797379126;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796774809; x=1797379609;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MPLFM/44gBsBQ/9M9b2V3iLN2pJ/pMGHkPBk9uhtLP0=;
-        b=Hs1fQA7injQzO927kkgABSJJDWpexnvzhJ2kuDZrnR7wviNtm76Nbrzn3tlp1+Wdny
-         hFDBetK/4djIs8yNEXUourVHzippqjVfEet//kIvf+LNkF/yj+htF4xqpkrUkXuRWiIY
-         J0VkITg6mNiig+f3zn1YqxesOmo4U+j8SuPHSECKyxKT10h45s9wJ+OYaGUBi+mfhm5t
-         TJEY9bl69tdGlOyVCSAiA9l4LohxnZvViO6Fa2OaIaGzhNaA1c3kj4f5bk0/qM0dEUHg
-         88yBneXaIYao+JUOzV83a6zIuKl6Aq28pfTESRp66IBbGry9oXQVbU0UUcJFmYox7mAw
-         lPDw==
-X-Forwarded-Encrypted: i=1; AL+hErFUMoa7iwX+iGMg/6cK/tMGf/xIHnejq1EOOS5PKbszHx5NCHZqFQ0iogTMokaeKhpkTUVIdrY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGi9LWLVbsl2HjPPVJ47J3zibj6UxCQMZAz4Y6APwCEDr7yqmoM
-	y0qKUr37xUxN7oJ2crwPZyk743tPW/Ck3VlRhrg1aHTUHVnB2nma+jzAe84FJDmb3oNo7kMaAnA
-	F+fRqxA==
-X-Gm-Gg: AZFdTZf6b8BrE152cmUuPBegBG7fZn91DiR4PHVUECO6lwi9MR67xdfw6LA9bjVmhvW
-	1pOpd1LmqjgSWyozChUVZjvBI99m/ILCdw9mVVpmo+VinuIZc+ZEdWHgyTuRHcjGzO5hvsHwxzg
-	8OnNrz7LJ+F407CVCDi5pGBATJAmrrx76opLq6UdBdVL9QEVHmi1gpH9TaAOuSyOI8Nf4n89i7d
-	2qdrWenibwxVnDhCW+nAyQLHFlPM4iGzb9CcusyASDMluiNXXWntL/CNi6Ie3h5lZYCywCsLIIG
-	D10ttDplDZfPqfORHyazSvgvUJfho6PsZlaxKDaHGS3eBfJkTgf+Tfq1MWw3gIrBe0oGGTBbN1Z
-	i7WWv1pHLXnFCOTCQCFfEqvrBX2j35SCVQSZWVCg5Q7/TyKLAF+BdgpQ78tAm4NMUmrIp8Hp83I
-	Tdi56a3HtPkkwUwkQlFDt7hXURq7irdNwVJEBaBMB7uwVZBgLef9U5FN6Lf2PA+L4hqA95m3u7/
-	tj6vYMop6xWttxVol0imuyhqDrpMqid6OQOPRPGQnylPFV3epLXXfF3V8zQOf4WRF3Hxvnteln2
-	jYrGfEZfLS8HV2+QSpIVTnnDQRa/D0YB2tk8IS+VaDbiN2SkRHW3u+yt8msALO92W+UfYky3
-X-Received: by 2002:a05:690e:1382:b0:67e:8104:6765 with SMTP id 956f58d0204a3-6802dae3386mr293491d50.89.1796774325582;
-        Tue, 08 Dec 2026 15:58:45 -0800 (PST)
-Received: from toolbx (104-53-165-62.lightspeed.stlsmo.sbcglobal.net. [104.53.165.62])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802c36a06fsm558362d50.3.2026.12.08.15.58.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 15:58:45 -0800 (PST)
-Date: Tue, 8 Dec 2026 17:58:43 -0600
-From: Andrew Halaney <andrew@amutable.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Jiri Slaby <jirislaby@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] tty: don't spin in set_termios() when a signal is pending
-Message-ID: <axiWsNJmlqQSpsFN@toolbx>
-References: <20261208-work-tty-set_termios-v1-1-508f9914b7b0@kernel.org>
+        bh=3E5FqsQOn0R3XSl1lPJAoPC3YhYDRgrUh5+HdKsuT2I=;
+        b=p2ZGLACh0IikKefytTg29NivssRE4FuotNa3CcEQOBUY9MAaZSalNEutIOjS87Z4dz
+         VvBVWuMUHj3Q6e1y6KjPZ7LnPsI99zrPs5R4/bQhgIYSZDbAQNSgjd7D4G7/KuujgvIl
+         U1Uab0qOZySEPF0pbfLQ0d3S6kNfvLZX7k90+mVNeqK2KUvVa8NRqnG87irCERQlYfWf
+         Xz2k8AoSda2nX/w17jCiNCpz9VNW7iW5APQa+lplwJIWkAy4byLz5n3t8H/6ZbXzr3fV
+         OPKsegyZ7gasM5UuCKUkqVXfslaoSZzhCIY7vYnfS/I2veNvdiuUAPnBDRqqtCN2ABX7
+         7g/A==
+X-Forwarded-Encrypted: i=1; AL+hErHLI5H+Si+xH+UD0Vb3fAfl7QCRNtFu1xcWAogLpoCu1ktmd4/9P1z/QI0jlM2hD5s/sEtwGMo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFlO1WH4xUCZPwNdGRYDu1XjorO3unjedij5YHUDmg08T5Fl/Gb
+	K7lK3YSEOgoRWAxPXxvK4/ZMJkw9838dtYdJQmYPrVrb8yl5KfpxagWf/bPTFfAhHrtV3XInC7T
+	9OID5SsK22c8FR2KhFxIzPIv/ykeZoW/SAoRataIH
+X-Gm-Gg: AZFdTZdsJkbZMes8uQZc0pR01T9yZWeG4LlgDRqRTjo7IniPNAH4/oRr4Y46D+umgX9
+	CauhcMyHxabSMWE2Tx2IDTY+CUNK0qA60HgJGW5zSRB9qnxLI5uy5YDsSJX6TzS7/RRh4zIYeq/
+	SAtQGal3pIehXMT5tF/DBMKfPcP6PC2MKhmFJwU6QyyV1Cxu2W11ag09xc+b4YtFpaxzhSMdHmO
+	MDKoP+VdzYpThLw95bdsMHd5sU5KAtPlPMVMtQUy8uAwXndt7ck34Dq/oIXLtO3rqo7xtqJpGMT
+	tb2D3au+4liP2Q0hmWMgRPvpNidKeE9GpPnPPcQ3gUelqzCrQvKJTH9yWYMFZa+LVpJOBbbDjw7
+	ozmvzlDQCmpQrLdcw+XunXgTh+QXxi9TXkBtpkAWGKGar9omYfvhTKjEO6KfyytnbWNuti9T5sf
+	LVX6/p5CjS2K8qnx4X+R7z1nWREcjPA6MsdxVQqZooEo/S7nQ86kV5yixhtI+tBeKeRdkXF5QZY
+	Mv4MGNehI5DzelRH5oJCxAalsBgmFKh
+X-Received: by 2002:a05:6402:2807:b0:6b7:bffa:6f24 with SMTP id
+ 4fb4d7f45d1cf-6be5d5c83fdmr512885a12.0.1796774808795; Tue, 08 Dec 2026
+ 16:06:48 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,71 +106,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-work-tty-set_termios-v1-1-508f9914b7b0@kernel.org>
+References: <20261208191945.2481980-1-jthoughton@google.com>
+ <20261208191945.2481980-2-jthoughton@google.com> <20261208164257.39d9b859@shazbot.org>
+In-Reply-To: <20261208164257.39d9b859@shazbot.org>
+From: James Houghton <jthoughton@google.com>
+Date: Tue, 8 Dec 2026 19:06:11 -0500
+X-Gm-Features: Aa3M54osJut5hUVz7r7PPj5KcsWF2db9DMLgmInIbAAlWNqm6h0HUgVRw3GTjUY
+Message-ID: <CADrL8HXU_uYHGFtGv_iftJcQNWBwEBzJg-WnJw=BnUKhHFHkNA@mail.gmail.com>
+Subject: Re: [PATCH 1/3] vfio/type1: Don't unpin pages on iommu_unmap()
+ failure in vfio_iommu_replay()
+To: Alex Williamson <alex@shazbot.org>
+Cc: Cornelia Huck <cohuck@redhat.com>, Samiullah Khawaja <skhawaja@google.com>, kvm@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 08, 2026 at 12:37:27AM +0100, Christian Brauner wrote:
-> TCSADRAIN and TCSAFLUSH make set_termios() take the tty's write lock so
-> no writer can sneak in while the termios is changed. If someone else
-> holds the lock we sleep in mutex_lock_interruptible() and if
-> tty_write_lock() fails we jump back to the top:
-> 
->     retry_write_wait:
->             retval = wait_event_interruptible(tty->write_wait,
->                             !tty_chars_in_buffer(tty));
->             if (retval < 0)
->                     return retval;
-> 
->             if (tty_write_lock(tty, false) < 0)
->                     goto retry_write_wait;
-> 
-> But wait_event_interruptible() only looks at signals when it actually
-> has to sleep. If the condition is already true it returns 0 right away.
-> And for ptys and virtual consoles it is always true. Neither implements
-> ->chars_in_buffer() so tty_chars_in_buffer() always returns 0.
-> 
-> So once a signal is pending wait_event_interruptible() returns 0,
-> mutex_lock_interruptible() fails right away because of the pending
-> signal, and we go around again. We never return to userspace so the
-> signal is never delivered. That includes SIGKILL. The task spins in the
-> kernel at 100% CPU until the writer drops the lock.
-> 
-> Freezing doesn't work either. The freezer sets TIF_SIGPENDING as well,
-> so the task starts spinning instead of freezing and freezing its cgroup
-> doesn't complete until the writer lets go.
-> 
-> And the writer can hold the lock for as long as it wants. A writer holds
-> atomic_write_lock for the whole write() and sleeps with it held when
-> there's no room. That's the case when the output is stopped with Ctrl-S
-> or when nobody reads the master side of a pty. So any unprivileged user
-> can do:
-> 
-> (1) Open a pty pair and never read from the master.
-> (2) Fill the slave from one task. It sleeps in write() holding
->     atomic_write_lock.
-> (3) Call tcsetattr(TCSADRAIN) on the slave from another task. It sleeps
->     in mutex_lock_interruptible().
-> (4) Send that task a signal.
-> 
-> and end up with a task that burns a CPU and can't be killed. That's a
-> DoS. It can also happen by accident. stty(1) uses TCSADRAIN and
-> getpass(3) uses TCSAFLUSH. A signal that hits either while another
-> process is blocked writing to the same terminal is enough.
-> 
-> There's nothing to retry. tty_write_lock() is called with ndelay set to
-> false so it can only fail because of a signal. Return its error like
-> its other callers do. The signal is then delivered on the way out:
-> SIGKILL ends the task, with SA_RESTART the ioctl is restarted and goes
-> back to sleep, and otherwise tcsetattr() fails with EINTR.
-> 
-> Fixes: 094fb49a2d0d ("tty: Prevent writing chars during tcsetattr TCSADRAIN/FLUSH")
-> Cc: stable@vger.kernel.org # all LTS kernels
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+On Tue, Dec 8, 2026 at 6:43=E2=80=AFPM Alex Williamson <alex@shazbot.org> w=
+rote:
+>
+> On Tue,  8 Dec 2026 19:19:43 +0000
+> James Houghton <jthoughton@google.com> wrote:
+>
+> > In vfio_iommu_replay()'s error unwind path, iommu_unmap()'s return valu=
+e
+> > is ignored before calling vfio_unpin_pages_remote(). If iommu_unmap()
+> > fails or only partially unmaps the range, pages that are still mapped i=
+n
+> > the IOMMU get unpinned (risking DMA UAF), and because pos is not
+> > advanced when iommu_iova_to_phys() remains non-zero, the unwind loop
+> > spins indefinitely and repeatedly unpins the same pages.
+>
+> But this is suggesting that there's a mapping that we can't unmap, is
+> that really possible?
 
-This makes sense to me and is easy to reproduce based on your
-commit details. I can easily repro in qemu and with this I no
-longer can:
+I think normally no, it isn't possible (unless there's a bug in one of
+the IOMMU drivers). So I think I'll drop cc:stable from this patch
+given that. (Let me know if you think I should also drop the Fixes:
+tag.)
 
-Reviewed-by: Andrew Halaney <andrew@amutable.com>
-Tested-by: Andrew Halaney <andrew@amutable.com>
+> > Only unpin the pages that were actually unmapped,
+>
+> I can get behind that.  We could probably even trust the IOMMU to
+> advance pos by unmapped.
+>
+> > and WARN_ON_ONCE and
+> > break out of the unwind loop if unmapped !=3D size, matching the error
+> > handling pattern used in unmap_unpin_slow().
+>
+> But the existing code already handles unmapped < size.  We step through
+> iova_to_phys, advancing pos, to the point where we find an entry and
+> continue from there.  The WARN_ON+break at the first slightly
+> unexpected unmap is actually reducing the robustness.
+>
+> Is the better WARN_ON+break condition (!unmapped)?  Thanks,
+
+Yeah, you're right. I'll change the WARN_ON+break condition that
+`!unmapped` and then advance `pos`. Thanks, Alex! I'll send a v2
+tomorrow.
