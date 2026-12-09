@@ -1,108 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796814191;
-	b=R8884XTyTFvd7K044i20CyetcRvIRFWg0EcT8Z7r46UbZxum7NhN1puT8dMt4cw1p1EW
-	 rIjs5n15C4oFUzdMh6ywK2W+aoP/2Q+1EDvff0pGV2dIXYV90u02iTDp3Ea0PXPS9lLHd
-	 teWf9ZNsa7C6NEifwsW6fBYQ0Qaa5o+MxIDrYMrw0b2Sr9ghyW7LdtXJyQlz/mpFU2uCC
-	 akHNwmaECdsySy72DdITqJd7+fMizhmX0TfJ7uTpUAj3xEz//ZcypsUyJQEKIC5PN9IsF
-	 l3nxFxctZUWYNvNDjpnMsR8PcceT+4bh6Ue/EvS1xGjksx6yBsQsroNoTSqndx/AIxw==
+	t=1796814445;
+	b=Jra7Xyltdq8DRoa07G5+MPR81uhXWmfBuiAErSVWVvMe2X3h9eSknbQJpm3QCkjxhGw4
+	 /MySCrsipPj5ESJmTgvGJyMnoSGjy8iOVbC9DPiyyVz0uyCBXhHj4uy+dCWO2hgk/ZZRO
+	 erLG7ufmYoCrO3RFGgw43nPlpVPTL/zqL6LRY74pKRtbjTkjycHQMGBjR0go6NneAQik4
+	 HaEF9VJdjO6cIcM3VPFfw5UfGIXjEelbx92jG+wjzF3xYPsHuJYgKFRUrEV5RM0z5pidz
+	 SQttr2kS9QexT9k/Ks0z/ezqIEySGxWgA2MpSqskTBSkVvLoatFuEcG2+kzw0riqCkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814191;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zpqBEgubClFF5NEZ+i4Os0SsafQjuYNuWIQGMlvXMA0=;
-	b=n+wAH4gXogA6i+rkbGPS8eA7KPoh+WcErJ5IRsYkPrv0PMEf8mytL8ZvbcTYj+zc09Lg
-	 bztxZ6aOKezjV2hYm6Uba686QjG6yWXqQjC36knBSl6vQv2f/djv//ncSYVHmxz7Ue6J3
-	 L+DjiY0bnGhe+SkREod7xYkh0P8xaKOgrALi4BeHFs7NJnQ3yyQ4JcU7RQcz6n1pejqNl
-	 gJdwIDLONUkgbTE2MxkKSFPyTFQ7gIWK0FTFKwp/oQFxmbHohkQUOB28MXPdrtx6tgfUw
-	 55JdzRvgn2XceuH2//Wsk0J7ZAD5UFsWmnjRLq+ut9Cnfr2JpdEoJlR0lc+8VYENZ/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814445;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=2ssq7vPxq1GrVasSv4AYQjmhWMePtv7iyXqQGDfjHMs=;
+	b=mqDZjJh+4ZSrcFL6sf1OwCVlu4CgJNI1jPHzFONIdcTgtu9mfV1WPQHgMY5K8OplhVaZ
+	 rHd1BO3qmtJGaZr2NwhPgW8tNk+qaP6adP+gms9eZNDoMF35EhcSz9CNeymBcV0nFz6xB
+	 k/6gIoKNUfdlKc9Gbb+wvWQw8hQ8GXVoci1eaUAcADqLtEuS1suqVbMzEqJK4Z/pwlU57
+	 nVqcLbnSPRPkxbAcd1y+WdSrkwyjLjXItSgzAEGygFKwGDV651caO42RCgpwwjuSBy01Z
+	 KH6lNIuSHCBxFI57x40Q/jxM6OtDPRUqyAgLOA0KnRJvqZMSdVnCPt6I1Pqvf8Ybk8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z7e4AU4d;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="rlqGKd/9";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=cgpN+FzB;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EC5A606A336
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 11:03:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EC5A606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BADF2606A31D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 11:07:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BADF2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z7e4AU4d;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rlqGKd/9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796814190;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zpqBEgubClFF5NEZ+i4Os0SsafQjuYNuWIQGMlvXMA0=;
-	b=Z7e4AU4dXkvwvdNjmHi1FQ3hgu0jyWlqUgT8OE+Oa1q9v68RyNKFsA9zmcKkt08OLkg+Jl
-	dsAxSD06soE9GtSXh0peNUjis67NR8qnqXGw9KCMsnfqj3Rg34Flplq/hn2l8nZLMIy+iH
-	JvuP+ViI0AXiiY2qtWjI5Qgu1tdcWwY=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-104-yBP2nKJAOuuBXJFAPgsPww-1; Wed, 9 Dec 2026 11:03:08 +0000
-X-MC-Unique: yBP2nKJAOuuBXJFAPgsPww-1
-X-Mimecast-MFC-AGG-ID: yBP2nKJAOuuBXJFAPgsPww_1796814187
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a359c7f47bso6451845e9.2
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 03:03:08 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=cgpN+FzB
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so6438855e9.2
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 03:07:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796814187; x=1797418987; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zpqBEgubClFF5NEZ+i4Os0SsafQjuYNuWIQGMlvXMA0=;
-        b=rlqGKd/9H0UX81vIDI71u3IQKu8lpd2cP+BZBkEMsuge1S3chDSMbSNb/myRdfb+Ji
-         e7HEAbnicTq75izkgKBDVdyf2/XCeXv6EGcxB0Pj9o58x0UjJM7Fzwfn3Djlk6UAashM
-         ptiyfF0PQJOtHc7TAur1lM0R22dYsHrmr7FsMK1fupj9gO+Bs0Hu5JLPFItEAlZQ6dlf
-         qyhuJBXs2331VjOMem71oMVPPJsyrdtXzR3hCtrHOiWvl6ZZ4OUl0R9P+8+rgh6J0h1X
-         5yuMVE4xFCZrAh9NF0tAAciH0RKFdNBv6f6wWOGt8Xcqlm0HzZ3opz7dLJIAw0v+cvLF
-         O9GQ==
+        d=flipper.net; s=google; t=1796814443; x=1797419243; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2ssq7vPxq1GrVasSv4AYQjmhWMePtv7iyXqQGDfjHMs=;
+        b=cgpN+FzBS3C+Zb86+S6qkDT/x5n1NPAnS5yh0WTTGHyaPVlnxJLWBFYVAA+ARk6qww
+         gilpbc0Y6Bp6vBA+P4q2Ya0qfqFEoYrlBUxYTFRQ/qyi88pDNCDFwnUAfdGvS8h4r7IN
+         I2dwhhNFyHbZ3Xpop9SYVSS2JPN8koapl39NVaycZh1sS4x5TwB+044bBZwcymi1f2g6
+         rSwxF9OBLBRViCdpOVGhkmF3h1dKxwanEJp0iDLJCcY9UYStR5sWIVeh4QT7nXLMG3Na
+         RTu8YjKzyvoCJraqTuyVzhf4wQIrz6kg7G76oqqQ55vHdRZLW/vslKvNe9Qbo3BDGiMM
+         kIdQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796814187; x=1797418987;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zpqBEgubClFF5NEZ+i4Os0SsafQjuYNuWIQGMlvXMA0=;
-        b=v8F0iCn2TWrHo4u6qbk+5459m0/51f9gC7UEbriBIPkBDs+gjABvczX4z9QyvQHNsq
-         vIeIS3JbiJKjVxtquV3W0pCc+fDX0VlpLtxqc7OYbexTVATldLFcoaCUtmh/QUF9oGW0
-         v0SEtHy/JYRumFTbVAFexOuiJCB6Q+/nzusALmul41f9wLwh21+Mt4tAj3PERtosncfV
-         wrbqCiG5vDmTfgbI3XmXqxEwSj1OespbjlvSngZ9dddp3G1oCIWD2ISsoiix1Rmx/AW4
-         IuaHyayqzYIAjZ0SQpsKsHclmmYoOrsNw6lp//KebK0jXNf4tOUqYG9qAEH5akuvOYp7
-         rYSg==
-X-Forwarded-Encrypted: i=1; AL+hErFUJK619/q/gQ1HN8BHDUsL5gAPWjHrWCEP8DD/XZQfcWlj+yLLn1RnJekJxnhR78nC2iMrQ10=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/5q5QzPx0APVBejNcAYqpG2MGIU15duEaOO1oOZccgkz9MYCTc
-	7T+RohU06ObBj94IlHiek58creOmdPNkgTCgsz+Wfw5tDTyuXJlESsC+v0yj9QhLhwrTIJOEs48
-	bT9+2ZlRlYN8rFjXQaAR+WQ0HIr0RSayXahNUuDTSTQDknAFTTBLnryiZjw==
-X-Gm-Gg: AZFdTZflziZoTTpyKl0rFk6RvbunSKt7WuwRWzl1Eqc33JhkcPpDbgsfR9MyVh2pdNf
-	gBJvDIeTgbGYEIq4qsEedXxKzPEJt/geWmxP5SfTHjBVryRay1h5TqlVwGPUINh/8jzjdEyX2BG
-	P4Vb3hImWHzqZBczYwq8WEGE2clWfjhyNaDeyFVfvk9IngcvbEM/0CbZtGpEXLdwwWBIRyb9za3
-	kP9SaCryqQ8Kk1Ei2fxPwkSD68K6SBWtHlPvw4ml6PUj6osRmeoDcD/YjBPGes7ikJK+5W8OPnP
-	G4htgFlaVHUnGHiCkaq5Jm5NEVJLa0OdO2dXqJIudi7aXORCQbudtOUJ+SNQLPApTNofK3L9q9d
-	fxdG8UNrQYwNK8vPSU+Iw/o2lnJ/JHvvaBqIdYJKgfp8DgvPay97m72zRMq8N3UlheC14ZazS0a
-	zARbT0KJLxqu+RoTqOH0arCXD7pGt+3Ji79MEbe/Gf/ac=
-X-Received: by 2002:a05:600c:19c8:b0:4bb:5dbf:af06 with SMTP id 5b1f17b1804b1-4bc0ed2802emr46170715e9.9.1796814186894;
-        Wed, 09 Dec 2026 03:03:06 -0800 (PST)
-X-Received: by 2002:a05:600c:19c8:b0:4bb:5dbf:af06 with SMTP id 5b1f17b1804b1-4bc0ed2802emr46170125e9.9.1796814186448;
-        Wed, 09 Dec 2026 03:03:06 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e05c5fdeabsm4744692f8f.0.2026.12.09.03.03.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 03:03:06 -0800 (PST)
-Message-ID: <595c7b2b-ddf7-4ef4-8e90-ecb878dbf19d@redhat.com>
-Date: Wed, 9 Dec 2026 12:03:04 +0100
+        d=1e100.net; s=20260707; t=1796814443; x=1797419243;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=2ssq7vPxq1GrVasSv4AYQjmhWMePtv7iyXqQGDfjHMs=;
+        b=OsxyHCg4VFqF/XwaK6pf2qTZrbRS4AQaBenuCj4qNZTo6GezzlSNeJGVXAh9Bcoz1I
+         CZOxy/O8JL8oN0tXlKFF+puWhdGviDs3jb9rBsxk3DlksYd1ZwGy53cTwFDg4FwK1j3Y
+         2CtvULGizvrPuJUjb4nMTazb161IoUWxJW1AP/Ky8AbsOHKP3YqxYDmF3RRTNA2MImzS
+         GTIBi07Vs5TROIcfDK2EJkPsoDsvCm/1g6RB/VLkOpTsrOB3gbUOZ7PnaFBXNcpqnBPk
+         /9ubmCxTqDvMKq+wNyVg4tccSmW5HLfSz/ukHKg/gQRR2y7WqnBLYxFG7oWDrQyY3aPA
+         Y4jw==
+X-Forwarded-Encrypted: i=1; AL+hErG9bCi0he79R1kp5hLZ/LQNgywbwyER0ye2TDjbcvmSAkcfoqzVapucmCG7GuyqXvIuq6C6lrA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+JA3WtfUrBP+3dYJJxAPTEhL9V7db8sWVpJRjblI6xDbHb4BLG
+	kEoS+Oagy6bxNblLsH+pvNgn1gbd4GGSINksnO3KkSIrkBl/RZcXaz790eTNieZ6pb4=
+X-Gm-Gg: AZFdTZf+LCYDlM6PwdENTWHP41CHyGgrQvtJDcuAPlpRzbKlZCrInWqnR2eQVPL7fTn
+	g1ba45hZb6fqN52mm5oqO5ikJ0FM/4lj1YtN9Azrhw439ELorTEa9bTAKMxX2rMCj0H7yzMhgtr
+	yJb/z9l/bELSKoa0jjSmpIA2/23/snzmbIbYMXk4IXGzxuU6MzhzAz0gcdJ6k0aEVI7nT0wEXx5
+	043VGcU3nZyJj0d+WH2gJtBWTGlgKgpJoYdGo6ZOE2VPEL5mDgydjDBnxRKjg33lFA8oJrlRr7F
+	bLaAC8KbsXSsWep4A+tYpgRP/h/5pA+KOLLWCxtu49SLb/GR7jWU/GoBd8LS5BCR1/82ISKtmhU
+	d69iBo8cY0oq9uvAPe9nf/Juy6J1woMugB6aipJsY8ltjFMKqTv1MA07piNMNAWaIaeHxttLbZa
+	rioJnirQgqOSmRFux+/CNAhGUf/5hmPUj2XScTPtofTTHq0TA1MIDFmm0KC6/bqBch9LodovEGp
+	B6jwrx9g821n9Eo1gs5l4b9D0rejYYYoUrTt11fWTCgykOcfHHzALQcJt+D0zfreGi4CNJvJRJM
+	BTbrlGO/nkAx+P9MsbhTGFTrLVJ+NX60g160rvaOLFzdNwiUG2ZacWIDhtvOTPQmncgxyQbDOCj
+	Ioi+DOosR
+X-Received: by 2002:a05:600c:4e55:b0:4b8:4af2:88b3 with SMTP id 5b1f17b1804b1-4bc0ed3d200mr47121135e9.22.1796814443077;
+        Wed, 09 Dec 2026 03:07:23 -0800 (PST)
+Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ed0bfd8sm41355325e9.0.2026.12.09.03.07.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 03:07:22 -0800 (PST)
+From: Alexey Charkov <alchark@flipper.net>
+Date: Wed, 09 Dec 2026 15:07:10 +0400
+Subject: [PATCH net] net: stmmac: dwmac-rk: Stop the DMA on shutdown
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -112,79 +92,105 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] ice: Fix page fault on XDP_PASS skb allocation
- failure
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Jacob Keller <jacob.e.keller@intel.com>,
- Michal Kubiak <michal.kubiak@intel.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- bpf@vger.kernel.org, kernel-team@cloudflare.com,
- Jakub Kicinski <kuba@kernel.org>, stable@vger.kernel.org,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- John Fastabend <john.fastabend@gmail.com>,
- Jesper Dangaard Brouer <hawk@kernel.org>, Alexei Starovoitov
- <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Frederick Lawler <fred@cloudflare.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Stanislav Fomichev <sdf@fomichev.me>
-References: <20261202-ice-xdp-fix-upstream-v1-1-31a1d5d26e87@cloudflare.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261202-ice-xdp-fix-upstream-v1-1-31a1d5d26e87@cloudflare.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QrCMAwAf2Xk2UBap6C/Ij50aeai2EnTucHYv
+ 1v18Q7uVjDJKgbnZoUsbzUdUwW3a4CHkG6CGiuDJ390nk6YHxjnZ2C0YSpxnBPuOw7UEnF/cFC
+ 7V5Zel9/zAkkKXP/Spu4uXL432LYPaKVTtHoAAAA=
+X-Change-ID: 20261209-rk-dwmac-shutdown-3bca0400cf51
+To: Heiko Stuebner <heiko@sntech.de>, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Roger Chen <roger.chen@rock-chips.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, netdev@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com, stable@vger.kernel.org, 
+ Alexey Charkov <alchark@flipper.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2788; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=ZgxTrm8zyNro6BKk9TjF4rhMrEAQjeMHTn0s4HAgISQ=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRLmqVyvD7z895dr02rFO6oO1/cLPVRuzPfOlbsQUTl0
+ aiv+/dt6JjIwiDGxWAppsgy99sS26lGfLN2eXh8hZnDygQyRFqkgQEIWBj4chPzSo10jPRMtQ31
+ DI10jHWMGLg4BWCqFxgy/HeZatnEYTtnYv/67utVLvr+WV7XN9Uv5qzX+qruuHjX+zUMf7jDq2b
+ 6FLUvm8k43XWZtD+7WeGBaIXw2NyqjR84T5zbxQEA
+X-Developer-Key: i=alchark@flipper.net; a=openpgp;
+ fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-On 12/3/26 00:01, Frederick Lawler wrote:
-> In the XDP_PASS receive path, xdp_build_skb_from_buff() can return
-> NULL when it cannot allocate an skb head. ICE currently clears
-> xdp->data before checking for that failure, then passes the buffer to
-> libeth_xdp_return_buff_slow(). The return helper needs xdp->data to
-> find and recycle the page-pool buffer, so the NULL pointer can cause
-> a page fault instead.
-> 
-> Leave xdp->data intact on the failure path so the helper can recycle
-> the buffer; it clears the pointer afterward. On success, clear the
-> pointer only after the skb has taken ownership of the buffer.
-> 
-> Observed on a real machine. Patch not yet tested on a real machine.
-> 
-> BUG: unable to handle page fault for address: ffc0e085fa000010
-> PGD 0
-> Oops: Oops: 0000 [#1] SMP NOPTI
-> RIP: 0010:libeth_xdp_return_buff_slow+0x33/0x50 [libeth_xdp]
-> Code: 53 48 89 fb f6 47 34 01 74 16 8b 47 30 48 8b 57 18 31 f6 48 8d bc 02 c0 fe ff ff e8 d7 fd ff ff 48 8b 3b e8 bf ed ff ff 31 d2 <48> 8b 78 10 48 89 c6 e8 61 fd ff ff 31 c0 48 89 03 5b e9 a1 3e 5b
-> RSP: 0018:ff80ef514ccb7ba0 EFLAGS: 00010246
-> RAX: ffc0e085fa000000 RBX: ff80ef514ccb7c20 RCX: 0000000000000000
-> RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000080000000
-> RBP: ff80ef514ccb7ca0 R08: 0000000000000246 R09: 0000000000000000
-> R10: ffbe1c5fb6497e01 R11: 0000000000000003 R12: ff4ef6240d34a6a0
-> R13: 0000000000000000 R14: ff4ef62bd9abe400 R15: 0000000000000536
-> FS:  0000000000000000(0000) GS:ff4ef629f203f000(0000) knlGS:0000000000000000
-> CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-> CR2: ffc0e085fa000010 CR3: 00000034082dd004 CR4: 0000000000771ef0
-> PKRU: 55555554
-> Call Trace:
->   <TASK>
->   ice_napi_poll+0xd6f/0xf10 [ice]
->   __napi_poll+0xbf/0x200
->   bpf_trampoline_6442499332+0x79/0x123
->   __napi_poll+0x5/0x200
->   net_rx_action+0x325/0x7c0
->   handle_softirqs+0xd3/0x270
->   run_ksoftirqd+0x25/0x30
->   smpboot_thread_fn+0xf3/0x220
->   kthread+0xfd/0x240
->   ret_from_fork+0x12e/0x190
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
-> 
-> Fixes: 93f53db9f9dc ("ice: switch to Page Pool")
-> Cc: stable@vger.kernel.org # 6.18+
-> Signed-off-by: Frederick Lawler <fred@cloudflare.com>
-As per recent process discussion, I'm taking this one directly
-into the 'net' tree.
+Close a running interface on shutdown, so that the GMAC stops its
+receive DMA before kexec hands its memory to the next kernel. Do it in
+the glue driver, as it lacks a .shutdown callback and nothing else on
+the platform bus stops the controller: received frames otherwise keep
+landing in buffers the old kernel had posted, until the next kernel
+probes the GMAC and resets it.
 
-/P
+Don't rely on userspace taking the interface down first, as kexec-tools
+does by default but not with --no-ifdown, nor an initramfs loader that
+issues the kexec syscalls itself: on an RK3576 board with the link up
+and LAN traffic flowing, the next kernel then fails to unpack its
+initramfs ("ZSTD-compressed data is corrupt") or oopses later, with
+frames sent after the handover found in its memory.
+
+Cc: stable@vger.kernel.org
+Fixes: 7ad269ea1a2b ("GMAC: add driver for Rockchip RK3288 SoCs integrated GMAC")
+Signed-off-by: Alexey Charkov <alchark@flipper.net>
+---
+ drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+index 01fec12aa16a..8cdcad7887e3 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+@@ -14,9 +14,11 @@
+ #include <linux/phy.h>
+ #include <linux/of_net.h>
+ #include <linux/module.h>
++#include <linux/netdevice.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/regulator/consumer.h>
++#include <linux/rtnetlink.h>
+ #include <linux/delay.h>
+ #include <linux/mfd/syscon.h>
+ #include <linux/regmap.h>
+@@ -1789,6 +1791,18 @@ static int rk_gmac_probe(struct platform_device *pdev)
+ 	return devm_stmmac_pltfr_probe(pdev, plat_dat, &stmmac_res);
+ }
+ 
++static void rk_gmac_shutdown(struct platform_device *pdev)
++{
++	struct net_device *ndev = platform_get_drvdata(pdev);
++
++	/* Stop the DMA before kexec hands its buffers to the next kernel */
++	rtnl_lock();
++	netif_device_detach(ndev);
++	if (netif_running(ndev))
++		dev_close(ndev);
++	rtnl_unlock();
++}
++
+ static const struct of_device_id rk_gmac_dwmac_match[] = {
+ 	{ .compatible = "rockchip,px30-gmac",	.data = &px30_ops   },
+ 	{ .compatible = "rockchip,rk3128-gmac", .data = &rk3128_ops },
+@@ -1813,6 +1827,7 @@ MODULE_DEVICE_TABLE(of, rk_gmac_dwmac_match);
+ 
+ static struct platform_driver rk_gmac_dwmac_driver = {
+ 	.probe  = rk_gmac_probe,
++	.shutdown = rk_gmac_shutdown,
+ 	.driver = {
+ 		.name           = "rk_gmac-dwmac",
+ 		.pm		= &stmmac_simple_pm_ops,
+
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20261209-rk-dwmac-shutdown-3bca0400cf51
+
+Best regards,
+--  
+Alexey Charkov <alchark@flipper.net>
+
