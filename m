@@ -1,79 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.64
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796831908;
-	b=rLKxJ/dviiUejWHK9wyOzP6JuLOfIxBVZE7VJI1ShgBR+X4IcKmwSrdsrVmqtROCZlEE
-	 yedOPJFcRsica0UbZDljkDCLpGwtdJueCdWNPPv4X7PvUSygxuwg9U/1SODYgAypcpLp7
-	 6Z7egEuQm5dyaSsrIdeO0G9V2hOXCAnkG1ynra81uIScRYjL9u/2D3cCaV+36SckxP4kZ
-	 WwxveFxcJ1zjZuT3f7YkkO+jI4fuq5Ylu2lxi9jAMGyD2/2Mufjgt1nPAN0ngCYs2L5NC
-	 PW8bh2UBN5IuxNYzLq47wVdjKodxehUkzuCJKnX/5GGrhn910VSWa1yVNOS/g6HGk4Q==
+	t=1796832027;
+	b=rngEHdKDaJHm1eqQhxGTDV7gCQ/K2Io2PR/bzl4CGKHGyzhOS5zTke9MzNKwBQgju6HS
+	 ikp8jCNapxJmYshYBcrz8qOs6sl7A0oHul8TSH6jPS7xCwR44M2eRyX9mLc03Vz3PlR+p
+	 mhCSOSiFh8DLDKaLATovbSYWQBDmQTDL1LMjmeibtxwL24RvMsErcux/4u1MAKS8LxfZH
+	 1H9AQJre00OfHrHa7hH/0AvZR1ZnzEtcCK2jj54dL85XDSnB0qTS8CU66WCYosDW4Zd5d
+	 8xROpgAVuHofLtl1oDQCOAZpCcECsYm5IOjdbGYKhZiMrvaSejxHSgojUJibp4QZvUg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831908;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=m5jj1O8r3xy6b/L3N+v9QGEYKCgTSUd7NExn4BHLvL4=;
-	b=3cP0bTL2s5oPCX5ui50s0Nc5lVoEgFAZfjhilqF1lmSdPqFJy7NN/OaIaOQpYErO7EUG
-	 mhsfQL13zm/AKkCCTiMxqTPSKmWDwnz0A1ng1NdqkgPsWg/cWnOfyLq8C3W9hFS21YR7H
-	 K+bZ395uUNlwqCohZSDdOFdk/+zdQa/w2TP8hRdkT2unqpzYuLJmVTr5NPSXiNLYpPkhP
-	 hIobSJAlYWdoQhGOSJL7HqTxpqGtMriUQrkpTpz+uj3P/TlIU/bbsLu5wITYNDxVv4/ta
-	 PboYVNKZWS0k47PCJaU3+OkiRZ4flfd/tTVdf2Ssv+mgs8ckeKEA2KtF8mxVuTgOpNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832027;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dVvzYpYOZRHxBKUjPlDDk4fhZXj4uCfxcICBRTkEtmM=;
+	b=iGdXecwDziKZYxITOmSjUtC+4/uSUhEsuZ668nJMD4IQWYss5vKK4mmyti+G7VO/aQYj
+	 VGYq6Z3ylTPKz119Uc1q3fPfCGTBPPflTJJ507JFP+718SDEIZThwoO9QCfyoQOGmWKHx
+	 23VbEO3QCp7nZAxcPXVO6q5m6m2GpzYO/Vokyi5/cnbx5bTXed734jXEQVPxk436i9zX7
+	 5XpLBUHpfaQRMuUxkDSqOb/+Uw4GxBC9GyOnoMgkDKzhJdasrJnWDVx0QnnEpzZWlWwxt
+	 BW+rhgpIy8FPOHRjifeMTAcMlHeROKcXMX3W+lY1MxVMY0Ate1q1WbmHwXJyBc3rXrw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a+v/B+Jd";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=i8Y4nVbe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.64
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010064.outbound.protection.outlook.com [52.101.69.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A5D7606A31D;
-	Wed,  9 Dec 2026 15:58:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5AAE606A32D;
+	Wed,  9 Dec 2026 16:00:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5AAE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+v/B+Jd
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796831907;
-	b=HCoyFVnbip6IufBqLTooXp+u1VK7mdnmd/nG7ydb3rbO1EEyx0rA58eBhYkHkQMnIAdB
-	 ToEI/LdAHClyTCeE5Bz8mZWaE8WMHJG40oN3B6TJ+r3e0uFanZMwRU/t4lzxv9dBUq5EW
-	 eK2Hr8wIjx3HXBL6e58e3vNV8LJFarVu+J/Zy3Aal+0MpjxlpSxQ31SQoznJnQzUxuZm5
-	 wfWkQK9rKuvbpMa07q7C/u+RVNTJR9s0eGLF113r314VY45TRb2Y7A736fQti3mbpE/Qa
-	 WWKX1hh/qWfDlJSuDVfld182UYrozxx4KExsOxbhLsNXWk9r7QaRN3kUp3jwsRZcEqw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796831907;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=m5jj1O8r3xy6b/L3N+v9QGEYKCgTSUd7NExn4BHLvL4=;
-	b=Z8yxsVeqGGH/tp1QR6KyZ9FV0B/a+evFQPTTdFlWaRgw0NgSA+oMVjhdqDHIZGzvk/50
-	 zVw0zX70P4X2gXEI07T6uxiLvAOcCx3QrjYp/zonwplRrp0ebSqvVplZjwh9WbfUWzNAj
-	 fVaM/fIftz+ITkCrdG2um7I2Ytcjt822WJJMbu7wMDkF5NHRfgOSV/HwsKXXrCJvAP8Sy
-	 E14+qvgQoVpakEaMn1NSXG8PRpbvfIipX+AHUgHp79Q1iuw7bATLI5R5vU0Jib7UYg84p
-	 Va4A7IyvBgxDPtgX9LliKVtv2EWnmX0pGc2i5PDZkm0THPwmPms6KhfwrIW++f+tdZQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E1C781F00936;
-	Wed,  9 Dec 2026 15:58:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831907;
-	bh=m5jj1O8r3xy6b/L3N+v9QGEYKCgTSUd7NExn4BHLvL4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=a+v/B+JdZh95CmHwQ0PQn1OOQ+AXA0fUnSzdWCpy5n+G2h7fwTyn9M82OEI290xKt
-	 gJBWcGZJUjySsqu/LrFogNMzVEg7nj1SC6diySjlAXJ/wVT3EifR61nzmP3/dbKI6E
-	 HJRBKAPN+LC/dSHvbgS98+l4r169rn+aokF8uXz0G4Bor+1t1+a3KtwDpVsIiHWThG
-	 vjWW5bh/fg6ju/ktqL0HSugF889irMA/4MZh0BZxTfN9ha3Vx95VaBDOClL4W3vJdv
-	 JTAhO/4ykso5pyOze0X88iyPshM7jY95JENvhxuyiizCw9XXEONlRpo9/lkSOQBCj+
-	 NDrZcv2zCaFCw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5613F51A11;
-	Wed,  9 Dec 2026 15:58:26 +0000 (UTC)
-From: Ben Zweber via B4 Relay <devnull+codemunkie.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 09:58:26 -0600
-Subject: [PATCH v2] HID: steelseries: Fix Arctis 7 (2018) receiver lockup
- on status poll
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=i8Y4nVbe
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=d4rkgqO/iPE8675yUoL7fqOl3mL7STTD/c86TgQ6JDYXDpvLUVB7tnmclmhm9FQLUGuQqRa+eyGglu4NMa1ybJUwf5T4goeibBJqfzN8QVWol3gybMyAsTEWuAXmx7OZ594SGWuQ4vSrLC8fDlb0GJxYxLdubLl63y2rlfociISk0d0qAXNw6wm00I7F8967C/6Usbqq6dXXJltLb+VcudnxqoEDivGIyjX9t8YV9f0XpA3V56WMiG7PomGpVnMfGCdTtxFiKGiyelLsj+LJkI/t2kq4hcI+Zurymddinpu5/gSIiSc/NEcUw9OWd6oFwA623I3U8xI1+4yyvqZ7rg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dVvzYpYOZRHxBKUjPlDDk4fhZXj4uCfxcICBRTkEtmM=;
+ b=ekDU5bq6QnPPoKU+rShpnwpE+5Yt8q23+DM2zgV7YgFtWqHIHNfNHiCVmh+hQLs72PMdbmKysOB7R3yCzVaOYh/cdUHQoA6OL5+/XFg5oRSDAGgrtjvxduFXcGm0PAyIJpTLVVmshp4PmRrY1NJDyFD6DWdX1RuOBdc3PnqUzFqSJnJG/9BV2H4J7aH/FA+XXrQUG6n/mz3dtX5zmwfN29msGP8QHt22oniQK2bCswtCiPNTZbldj8WAbi+oSdY9WQOKcRp7QxpFWQSNlsXqmdMVNZGNeQc3T2Uuy4fJjofuCaUOCYIeo1mW0lYLi633MW1uLZh/G9vu5D/tF2acwg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dVvzYpYOZRHxBKUjPlDDk4fhZXj4uCfxcICBRTkEtmM=;
+ b=i8Y4nVbe8xFPH2eZsHDLHFi30ocOXdqnuwYMHTtAtL1yX7b8+TI7p51W+hhLbtPp+/+wp75ObD+qfn+fH0aHPpD3POzg9+5EU217cIy4cYR+Y2/w1+HRm/6PbEOk+EWJJRSCBYYpbiKE1JYaR92FVr9TKTPw218Auds++ev+LbZ1hnHiAYeIoku06oseOOrbsoJ1LzmiCkqzEducFlcdsq5P8aznD8zhkwdLcDEimGVvaxeZ+ir1pZD/0CTEFVUXpDMtm6U7OpjyCp93K4NEAAjcBwHy9Ex7dqnSZhu8CT2uB6f0WCxj6XswM2Qd4l4ymIvh3BZpsCTgE+YoH6g0Zw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by VI0PR04MB10662.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
+ 2026 16:00:22 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 16:00:22 +0000
+Date: Wed, 9 Dec 2026 10:00:10 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
+	"Miquel Raynal (Schneider Electric)" <miquel.raynal@bootlin.com>,
+	Kieran Bingham <kieran.bingham@ideasonboard.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney@redhat.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Leonardo Costa <leonardo.costa@toradex.com>,
+	Frieder Schrempf <frieder.schrempf@kontron.de>,
+	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-pwm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>,
+	stable@vger.kernel.org,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: Re: [PATCH v4 2/8] of: property: fw_devlink: Follow GPIO nexus maps
+Message-ID: <axl7CnoPO_HZjXj4@SMW015318>
+References: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
+ <20261209-fw-devlink-nexus-ready-v4-2-f3b591e01f1e@toradex.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-fw-devlink-nexus-ready-v4-2-f3b591e01f1e@toradex.com>
+X-ClientProxiedBy: CPAP307CA0006.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:3::14) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,191 +111,186 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-arctis7-2018-status-fix-v2-1-931d3a5ada26@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4WNSw6CMBQAr9K8Nc/QorRh5T0Mi9oPPCNi+grBE
- O5uwAO4nGQyswKHRIGhESukMBPT+IJGqEKA6+2rC0geGgGqVLVUpUGbXCbWqEppkLPNE2OkBSv
- njQxVbXQ8QyHgnUKk5Sjf2h/zdH8El/fcbvTEeUyfYz3L3ft/mSVKtFr76M1FV0Zfu8HS8+TGA
- dpt275h6rxN0AAAAA==
-X-Change-ID: 20261208-arctis7-2018-status-fix-3cd81e3687f4
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org, 
- =?utf-8?q?Erik_H=C3=A5kansson?= <erikhakan@gmail.com>, 
- stable@vger.kernel.org, Ben Zweber <codemunkie@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796831906; l=5984;
- i=codemunkie@gmail.com; s=20261208; h=from:subject:message-id;
- bh=CDFA9gx6W047Z9qkXbyPQaSqoA6tuJIk9LhvpJevBDA=;
- b=gNNYMuURtkGbx2IPUkyx3T2I0A3e8FwnrtrXGG7Z/hdoRwEkTuYBRcZ18ij6SIAKqJrP1tWfU
- HnyH1LIfliGDMa6vLIA3aFqNaZUNLMKOGoZHeBLh7OFLeapEd5fcsKw
-X-Developer-Key: i=codemunkie@gmail.com; a=ed25519;
- pk=E/Y/0OzMx7oo+NKbQJqBiDzHIp0BbcL2SHGDumIET4U=
-X-Endpoint-Received: by B4 Relay for codemunkie@gmail.com/20261208 with
- auth_id=1802
-X-Original-From: Ben Zweber <codemunkie@gmail.com>
-Reply-To: codemunkie@gmail.com
-Content-Transfer-Encoding: 7bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB10662:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: ce18818d-d2bc-4a5e-9eda-6369ee6e1335
+request-id: a9741590-64d5-49c1-d7bc-08df560d87a2
+X-MS-Office365-Filtering-Correlation-Id: a9741590-64d5-49c1-d7bc-08df560d87a2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|23010399003|366016|1800799024|376014|7416014|11063799006|4143699003|56012099006|18002099003|6133799003|22082099003|260925021911599003|261026121527099003|260925022911599003|260925021311599003|261022075727099003|261022105027099003|261028144727099003|261026140227099003|10067099003|261021123027099003|261102123227099003|261009223027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	cnUbkDzttZVGa0ZbNL/heelHHs7NF6xMxz+Zr6WzNeRTKjsd2/E6I9Dee/unCfeehEU0hyjCG05ZhFoFwfVd+0wHSfDaWeOB/F2EWzF0SNi7vvsZ+tfWiPys+VaeA0m3RxppmuKn6fjmMbPbWi3bezmvqPkNBsxO/ORdT3yGeOFKIJU9oJMNsHDR5bIS/YclIc78BhkNxcq9oled3qXwSl6K0VgPXiAdsfxlszXHOCUruuNDa0tg2GUv/JGi7BLDXsoE/9vvXDJ4rlwjrh0/4JR85VwfnaVKEfY9zZWxBtVhyTd+IrAHuOlQQvLfEIkFrEcwM5txEbTx3fFLeJObI5CGY4DmrjQNvTI5jtfhzxVGhknfrObHbbe8Q38gLE1ZcKFvpB5yf2XCRAQQX6k8k0TQxMEdydKnytpJSzrTijawR6biwTdyoKDhTzUGh1TSlKNBzYritPMCjhOfrRjMm/527LDX7uVMu0CCiMTPUt5FwiPUIV72G/1lza0u1NXf/cpAR+WB8sXR3Jc7ryAs5TFOJBeKZysSZc+Tr1k10T5VzRumShrcOeeXKiSOp1ZPpMxI4ut/Oast8ugy/qoEoMfDM4bGB29mYRMq01RtbRo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(376014)(7416014)(11063799006)(4143699003)(56012099006)(18002099003)(6133799003)(22082099003)(260925021911599003)(261026121527099003)(260925022911599003)(260925021311599003)(261022075727099003)(261022105027099003)(261028144727099003)(261026140227099003)(10067099003)(261021123027099003)(261102123227099003)(261009223027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?VeqK+EHi/2G/mjs6QP1tDqVHOC6ibuUgUTMNqhrCd1NGz5QR8EW3/4wzWtE6?=
+ =?us-ascii?Q?NIkpIxudOYUuItvKLcD5RsKE5Bv7TJV4PqxR7HfAW9czmDQA608/C0lvcdlZ?=
+ =?us-ascii?Q?b+OrqD8i/5yN+TXjpTgzNSfNvWETLlCGYfC8Bkr6V/P0uUCsvX6wj1Kg1i94?=
+ =?us-ascii?Q?S1mRjpa3uhOFKRGVOgWxCJp4G8sQWQjqcTf60u4DGc6sQOwWsyue8+6aLt0l?=
+ =?us-ascii?Q?lTMB4Wta0C1e6poEJUz4EtOqBjrAfSTdqbFwFDtU4YBEEMq9q+WZ0taHQ62y?=
+ =?us-ascii?Q?eArqXWjfXpryKhtdfYbfCxwzk/zQWqlZF7Ylg+g/surO0zDK1CI2tYgpRRmm?=
+ =?us-ascii?Q?wGaOdYQ/gbMlYwuYAFNlfst2/YdEekkkj3Sf3dNo7I32BHkJ6KBKK6evFwx1?=
+ =?us-ascii?Q?sEsGpIqG+WyQLJ7QMdC1eIUmuIf65a317uLiXOrerJT3zUfN0Y5sQj135pLI?=
+ =?us-ascii?Q?sAywHqEsOo/ZMqyJhMEe7bMeterE7OX52xqgI24Qfr/m3g/DkVpK2FfAV+iC?=
+ =?us-ascii?Q?0KABXQcyoOXmBtCMFMpzBeXi8dN7+yz0aS92l6H1Ip9TBV4xaApvSSSCoMGW?=
+ =?us-ascii?Q?sdEg3lf7+t+Yud+100OAeKayXTwz09jYNbqtSciPeXwyEoSig+qoNCUxg3Bg?=
+ =?us-ascii?Q?sY6hWBH9o8BRgr5cqFmjkt7eDf15kZBKNffN81oZAnJW2xn0D+nECA/5QlMT?=
+ =?us-ascii?Q?FzDFUKT97Mg70GkC55fRoqWhfPszEet1NgxJQxqJ7nNr399zRg3HEgjoiVT5?=
+ =?us-ascii?Q?LBqEiM/ajeK/dszvjSJYQRE9dGluPaoBykog2YGR/VYc5DP91Lef0FNdCc5x?=
+ =?us-ascii?Q?9pprRER2RAMndsOCwKf/H+gRoqNRfivAlMZzc1Jjr2O7d0izqXGNAIMdCRuj?=
+ =?us-ascii?Q?TRIKxFG5KnzeMvJHITKhQRMAntZf01OSNJXsksZvkUVFIyCcIv5jhijAA+Rt?=
+ =?us-ascii?Q?G+JEWlQpk1uYkjsVAFLvg/Ca7eC3a6THEwA8tb+acP2zACkV9gWxGMW0f3Qc?=
+ =?us-ascii?Q?1FF3o/s5J/HhL3GIcK3ZPn+DaYXaiTy81dhnx9N8K2YltnrpyGVxHAYHjLKg?=
+ =?us-ascii?Q?UG8GWvi9VSIrAI9ffUUI0Dc55uH1kZ45kVFuLqzbZFwcU/XgRQpYeepHdthR?=
+ =?us-ascii?Q?wb4KjuBxRmmfhCylgGGiPo4jxRgYXgw9qu5BAxWamkQNRAv73Rew758BIl04?=
+ =?us-ascii?Q?R3NwNqpXjxN0gnhD9fm3V5UE3fIdof68Qq6Tq/iW5Xj6JAWSpO/5tOE/+VLF?=
+ =?us-ascii?Q?1oxTOoCgic/h/IguMtTl3c6jBjWSEkTaI/2hnbqvgvuD9kFru7camcY+IJft?=
+ =?us-ascii?Q?2QsWBbQYjgNWanhycoUARy17577EAaO6uOx+WfVBWXecKniJ7e1vfquDgFYU?=
+ =?us-ascii?Q?6u+5EWKEvodFcBKkscoAV0zJTME+6Pg85zLv9ikgiQNXs3lmr6ly8vv0HuGH?=
+ =?us-ascii?Q?99JiiGuax8bd720lbJGoauiTaVNHOMDOgCfgBQgwT78Y4oD+QufVGKmxQ34N?=
+ =?us-ascii?Q?Njn0Wd/WxxtuXML/BbP4caSWk+Cm02iuwFLNa1vFTaI2sUKklnvXSiTgqhTv?=
+ =?us-ascii?Q?XZI+FLX3/jxC1y72TjreTyAECJGA3+QpnmTIYH4JCF6j292sr1Rj4gf6k1yP?=
+ =?us-ascii?Q?a68ZysnjM7KzGWnVRtjasbRTJ64Ga+/gObrOvCGg6XGjGB5LVUpJV3HAcQJM?=
+ =?us-ascii?Q?xZ6bcra/JAeUCIa3Ovfklu14TBPcD3A35NWxpfL5B07XjVwbqk5Q7XBYQGxv?=
+ =?us-ascii?Q?G8YBaK4DjrPJYItDu3TEUux9H+YyRi8wIW9aZLfJqReWmBVQ53id?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a9741590-64d5-49c1-d7bc-08df560d87a2
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:00:22.2986
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: oHu7PDAG0kZHJ+CT7vRY9DzuFPOOdY1FPHMVpoTOCl/WU11nv5GX/kjDC+i5NLgWKmLgE/zBrhjo6ZxffjgN8GZYlaKs0XpNy+paVriLfDHuovTaRhCwTPWjOVEERDL2
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB10662
 
-From: Ben Zweber <codemunkie@gmail.com>
+On Wed, Dec 09, 2026 at 11:24:17AM +0100, Ernest Van Hoecke wrote:
+> From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+>
+> GPIO consumers use of_parse_phandle_with_args_map() to resolve
+> specifiers through gpio-map properties. fw_devlink instead parses GPIO
+> properties as direct phandle references, so it records the nexus node as
+> the supplier rather than the mapped GPIO provider.
+>
+> A nexus is a translation node, not the GPIO provider, and need not be
+> populated as a device. The resulting fwnode link can therefore remain
+> unresolved and indefinitely defer the consumer while
+> device_links_check_suppliers() waits for the nexus.
+>
+> Use the map-aware parser for all supported GPIO property spellings. This
+> makes fw_devlink resolve the same provider as the GPIO consumer API.
+> Direct GPIO references continue to work because the map-aware parser
+> returns the original provider when no gpio-map property is present.
+>
+> Fixes: 7f00be96f125 ("of: property: Add device link support for interrupt-parent, dmas and -gpio(s)")
+> Reported-by: Leonardo Costa <leonardo.costa@toradex.com>
+> Link: https://lore.kernel.org/all/juuc4af7ndbajcl7gzf4tg5qz2q2j5tt3rvql4jbauradujrre@gc5nbdhhixaf/
+> Tested-by: Leonardo Costa <leonardo.costa@toradex.com>
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Linus Walleij <linusw@kernel.org>
+> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> Reviewed-by: Herve Codina <herve.codina@bootlin.com>
+> Reviewed-by: Saravana Kannan <saravanak@kernel.org>
+> Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+> ---
 
-Requesting the battery level while the headset is not linked to the
-receiver breaks the receiver until it is replugged. Right after
-plug-in, the hub disables the port:
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-  usb usb1-port9: disabled by hub (EMI?), re-enabling...
-
-With the headset switched off, the interrupt endpoint starts failing
-at the polling rate:
-
-  usb 1-9: input irq status -75 received
-
-The connection and battery requests are also sent back to back, so the
-receiver often relabels the connection reply as a battery reply and
-the driver reports 3% battery.
-
-Send the connection request, wait for its reply, and request the
-battery level only when the headset is linked.
-
-Commit e0d28119a909 ("HID: steelseries: Add support for Arctis Pro
-Wireless") handles a similar problem by waiting a fixed 100 ms between
-the two requests. A fixed delay is not enough here: whether the battery
-request may be sent at all depends on the content of the connection
-reply, so the driver has to wait for that reply.
-
-The bug was found and this fix written with an AI coding assistant
-(Claude Code, Claude Opus 5.5).
-
-Fixes: 7e749a797282 ("HID: steelseries: Add support for Arctis 7 (2018)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ben Zweber <codemunkie@gmail.com>
----
-Tested on v7.3.6 with an Arctis 7 receiver (1038:12ad, bcdDevice 1.19):
-plug-in and headset power cycles no longer break the receiver, and the
-3% readings are gone. Applies to hid/for-next.
----
-Changes in v2:
-- Arm and clear the reply wait under sd->lock, and complete only an
-  awaited reply, so a late connection reply cannot race
-  reinit_completion() (Sashiko review).
-- Wake a waiting poll in remove() and check sd->removed around the
-  wait, so teardown does not wait out the 500 ms timeout (Sashiko
-  review).
-- v1 was posted three times by mistake; this supersedes all copies.
-- Link to v1: https://patch.msgid.link/20261208-arctis7-2018-status-fix-v1-1-a77dfd857387@gmail.com
----
- drivers/hid/hid-steelseries-arctis.c | 50 +++++++++++++++++++++++++++++++++++-
- 1 file changed, 49 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/hid/hid-steelseries-arctis.c b/drivers/hid/hid-steelseries-arctis.c
-index aa51234278..e44e410573 100644
---- a/drivers/hid/hid-steelseries-arctis.c
-+++ b/drivers/hid/hid-steelseries-arctis.c
-@@ -6,6 +6,7 @@
-  *  Copyright (c) 2026 Sriman Achanta
-  */
- 
-+#include <linux/completion.h>
- #include <linux/delay.h>
- #include <linux/device.h>
- #include <linux/hid.h>
-@@ -40,6 +41,9 @@ struct steelseries_device {
- 	const struct steelseries_device_info *info;
- 
- 	struct delayed_work status_work;
-+	/* Guarded by lock; set while request_status waits on status_reply. */
-+	bool status_awaiting_reply;
-+	struct completion status_reply;
- 
- 	struct power_supply_desc battery_desc;
- 	struct power_supply *battery;
-@@ -102,14 +106,48 @@ static int steelseries_arctis_1_request_status(struct hid_device *hdev)
- 	return steelseries_send_output_report(hdev, data, sizeof(data));
- }
- 
-+#define STEELSERIES_ARCTIS_7_2018_REPLY_TIMEOUT_MS	500
-+
-+/*
-+ * A battery request while the headset is unlinked breaks the receiver until
-+ * it is replugged, and overlapping requests get mixed-up replies.
-+ */
- static int steelseries_arctis_7_2018_request_status(struct hid_device *hdev)
- {
-+	struct steelseries_device *sd = hid_get_drvdata(hdev);
- 	const u8 connection[] = { 0x06, 0x14 };
- 	const u8 battery[] = { 0x06, 0x18 };
-+	unsigned long timeout =
-+		msecs_to_jiffies(STEELSERIES_ARCTIS_7_2018_REPLY_TIMEOUT_MS);
-+	unsigned long flags;
-+	bool connected;
- 	int ret;
- 
-+	spin_lock_irqsave(&sd->lock, flags);
-+	if (sd->removed) {
-+		spin_unlock_irqrestore(&sd->lock, flags);
-+		return -ENODEV;
-+	}
-+	reinit_completion(&sd->status_reply);
-+	sd->status_awaiting_reply = true;
-+	spin_unlock_irqrestore(&sd->lock, flags);
-+
- 	ret = steelseries_send_output_report(hdev, connection, sizeof(connection));
--	if (ret)
-+	if (!ret && !wait_for_completion_timeout(&sd->status_reply, timeout))
-+		ret = -ETIMEDOUT;
-+
-+	spin_lock_irqsave(&sd->lock, flags);
-+	if (sd->removed)
-+		ret = -ENODEV;
-+	else if (ret == -ETIMEDOUT && !sd->status_awaiting_reply)
-+		ret = 0;	/* The reply came right after the timeout. */
-+	sd->status_awaiting_reply = false;
-+	connected = sd->headset_connected;
-+	spin_unlock_irqrestore(&sd->lock, flags);
-+
-+	if (ret == -ETIMEDOUT)
-+		hid_dbg(hdev, "No reply to connection status request\n");
-+	if (ret || !connected)
- 		return ret;
- 
- 	return steelseries_send_output_report(hdev, battery, sizeof(battery));
-@@ -195,6 +233,10 @@ static void steelseries_arctis_7_2018_parse_status(struct steelseries_device *sd
- 	case 0x14:
- 		/* 0x03 means that the headset is connected to the transmitter. */
- 		sd->headset_connected = data[2] == 0x03;
-+		if (sd->status_awaiting_reply) {
-+			sd->status_awaiting_reply = false;
-+			complete(&sd->status_reply);
-+		}
- 		break;
- 	case 0x18:
- 		if (!sd->headset_connected)
-@@ -570,6 +612,7 @@ static int steelseries_arctis_probe(struct hid_device *hdev,
- 		sd->hdev = hdev;
- 		sd->info = info;
- 		spin_lock_init(&sd->lock);
-+		init_completion(&sd->status_reply);
- 		INIT_DELAYED_WORK(&sd->status_work, steelseries_status_timer_work_handler);
- 
- 		ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
-@@ -660,6 +703,11 @@ static void steelseries_arctis_remove(struct hid_device *hdev)
- 	if (interface_num == sd->info->sync_interface) {
- 		spin_lock_irqsave(&sd->lock, flags);
- 		sd->removed = true;
-+		/* raw_event now drops replies; do not leave a status poll waiting. */
-+		if (sd->status_awaiting_reply) {
-+			sd->status_awaiting_reply = false;
-+			complete(&sd->status_reply);
-+		}
- 		battery = sd->battery;
- 		sd->battery = NULL;
- 		spin_unlock_irqrestore(&sd->lock, flags);
-
----
-base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
-change-id: 20261208-arctis7-2018-status-fix-3cd81e3687f4
-
-Best regards,
---  
-Ben Zweber <codemunkie@gmail.com>
-
-
+> v4: Rename the helpers to DEFINE_SUFFIX_MAP_PROP() and parse_map_prop()
+>     (Saravana)
+> ---
+>  drivers/of/property.c | 38 ++++++++++++++++++++++++++++----------
+>  1 file changed, 28 insertions(+), 10 deletions(-)
+>
+> diff --git a/drivers/of/property.c b/drivers/of/property.c
+> index 51db25cbcd4e..3237361704d6 100644
+> --- a/drivers/of/property.c
+> +++ b/drivers/of/property.c
+> @@ -1311,6 +1311,19 @@ static struct device_node *parse_prop_cells(struct device_node *np,
+>  	return sup_args.np;
+>  }
+>
+> +static struct device_node *parse_map_prop(struct device_node *np,
+> +					  const char *prop_name, int index,
+> +					  const char *stem_name)
+> +{
+> +	struct of_phandle_args sup_args;
+> +
+> +	if (of_parse_phandle_with_args_map(np, prop_name, stem_name, index,
+> +					   &sup_args))
+> +		return NULL;
+> +
+> +	return sup_args.np;
+> +}
+> +
+>  #define DEFINE_SIMPLE_PROP(fname, name, cells)				  \
+>  static struct device_node *parse_##fname(struct device_node *np,	  \
+>  					const char *prop_name, int index) \
+> @@ -1361,6 +1374,15 @@ static struct device_node *parse_##fname(struct device_node *np,	     \
+>  	return parse_suffix_prop_cells(np, prop_name, index, suffix, cells); \
+>  }
+>
+> +#define DEFINE_SUFFIX_MAP_PROP(fname, suffix, stem)			     \
+> +static struct device_node *parse_##fname(struct device_node *np,	     \
+> +					const char *prop_name, int index)    \
+> +{									     \
+> +	if (!strends(prop_name, suffix))				     \
+> +		return NULL;						     \
+> +	return parse_map_prop(np, prop_name, index, stem);		     \
+> +}
+> +
+>  /**
+>   * struct supplier_bindings - Property parsing functions for suppliers
+>   *
+> @@ -1416,7 +1438,7 @@ DEFINE_SIMPLE_PROP(pses, "pses", "#pse-cells")
+>  DEFINE_SIMPLE_PROP(power_supplies, "power-supplies", NULL)
+>  DEFINE_SIMPLE_PROP(mmc_pwrseq, "mmc-pwrseq", NULL)
+>  DEFINE_SUFFIX_PROP(regulators, "-supply", NULL)
+> -DEFINE_SUFFIX_PROP(gpio, "-gpio", "#gpio-cells")
+> +DEFINE_SUFFIX_MAP_PROP(gpio, "-gpio", "gpio")
+>
+>  static struct device_node *parse_pinctrl_n(struct device_node *np,
+>  					   const char *prop_name, int index)
+> @@ -1436,8 +1458,10 @@ static struct device_node *parse_gpios(struct device_node *np,
+>  	if (strends(prop_name, ",nr-gpios"))
+>  		return NULL;
+>
+> -	return parse_suffix_prop_cells(np, prop_name, index, "-gpios",
+> -				       "#gpio-cells");
+> +	if (!strends(prop_name, "-gpios"))
+> +		return NULL;
+> +
+> +	return parse_map_prop(np, prop_name, index, "gpio");
+>  }
+>
+>  static struct device_node *parse_iommu_maps(struct device_node *np,
+> @@ -1452,8 +1476,6 @@ static struct device_node *parse_iommu_maps(struct device_node *np,
+>  static struct device_node *parse_gpio_compat(struct device_node *np,
+>  					     const char *prop_name, int index)
+>  {
+> -	struct of_phandle_args sup_args;
+> -
+>  	if (strcmp(prop_name, "gpio") && strcmp(prop_name, "gpios"))
+>  		return NULL;
+>
+> @@ -1464,11 +1486,7 @@ static struct device_node *parse_gpio_compat(struct device_node *np,
+>  	if (of_property_read_bool(np, "gpio-hog"))
+>  		return NULL;
+>
+> -	if (of_parse_phandle_with_args(np, prop_name, "#gpio-cells", index,
+> -				       &sup_args))
+> -		return NULL;
+> -
+> -	return sup_args.np;
+> +	return parse_map_prop(np, prop_name, index, "gpio");
+>  }
+>
+>  static struct device_node *parse_i2c_parent(struct device_node *np,
+>
+> --
+> 2.43.0
+>
