@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796842840;
-	b=V+/8o4AO7fOp4aoOML4XVksCMn9gS6F7XyL3bi7cq3/qwDsAU4sNzZk8weNf2QvwgtMm
-	 c5Y4SNLGhP+NSKHjGdkqIb/tek8ck5FkV6Ui+BAgIAbostkmk/qAurzoxF4GqLIgd37Hv
-	 7QzOvhyC17qC/ky/5byuAwE5WPywuhtn0J8PviBiTqFPPwCgoK6PkzdFlrriqXBsnanql
-	 hJhWQ//HEkMnRhlExv8hC/kyC0tXz2Ep7xGsY44LPi6FxHv0g55uK4VcGdQYBzVAxOfWC
-	 lqTYgFrgX0g5VGYJql/lT2IpPLEO+c3FZ65x80jQ9gb1TwuI6QPuT28J6RMtQUuEpeg==
+	t=1796842852;
+	b=ADdDgn6jn//4RiTpYUHGdUUtuzTbyx2aTJbVQ4D1riP3BwRSCDK6lnC5RIqBVNzEj+Su
+	 BE0KKiDfJ0hMsYw3Rb8h2k/xzSvIgFLotCtsb097G7tr+ekGio8AD8+iXbzwEKq52wAIo
+	 S1hTxpf9qWtyH90+osFohf3POO0NyZDH0fiWjLhoop+oFOyg2Yn52NNRVvJSC/+4PXEYv
+	 iWx8QCIdHkEw8eD0BhJ1DHX0H64JPgDecbjLSPD7nMhntyDSWBUW9d027vngcyElIvXT8
+	 OPcZq/dybKAJ8lwKp/ftik+IMtC56vl6FN/ZeRyBxxxUpRCETS/oSo75uWYdZwKy3/Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842840;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GdM9fyrd1+nA35ouwM2Ani4vXY7hPKillZsvwZfNuZI=;
-	b=A5XFH/q0NEv8FgT22/EhM5VkwKkUL6heTztUFdZdoHaCGKWI5usMUHFDaIquXGg5t5cx
-	 qeGUc/uHhQEvIKBOqGapVRKMUrB2X3MyrfR2INa51+Pv0p3pzw6TLj3EXfxy3/UzhG1Ea
-	 Dsr4yBbKA4wSyhXtFRrHnydAJNN5Jd788y+Pb6oeSpv2Rur2lfNjZLpqUisCW/EAOd6CA
-	 YdmfRVBQrDlQxLLgIDvr3Wl+mQWCHpB13NRyaCU93+cxaFpB6Q+JPN3xCe0MApjLAN4pS
-	 hqcxosEHX8OxdOqJ8aGiEqq8D49ssTLc5z2RLKwEiNwcCFREC9OOjgtE3f1i9wBECIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842852;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=nlIlubv19BvZi3xjdLTNy6WNhk9KP/Nup1/TNRLjKCY=;
+	b=TaImZrCkVNhXDlUne9DMAmf6rqIXmpVHafcXSTV3T/dDwEhxUsXg83G88whvUZh8aDrS
+	 egFDqGRZCHpDjjod1QiEk6gvLsIXigQPtcd4vxoLorc0F1czs7o/bsQTed5tbjvVCN+nW
+	 mw1tm00F719WoMKIwiZCaOV939xLaW1tadiZ7FBNWnWEYuWRWMujsCUO0eoHPcGUni5gO
+	 a0oXuYWgGa4dZKwAXuTtMwmMCmB4I8xoRe3oUsKkAI1zhc/ylqbvj34LZb8qlQwwmT36A
+	 6ER1PMJKqcla5pazqoYb67qS0frNIcXg5VHDLiQknOr+IcwYOcFm58fnMmavmedGuIg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRXqomHy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD803606A323;
-	Wed,  9 Dec 2026 19:00:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRXqomHy
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796842840;
-	b=h7nMW1jPFimBkilnNlPh7ftRZX9YCHDf7l51YSLgIjOhRV9QiBpN1xA/NCKN0CD79H3l
-	 T4Jm41nzsiWysgythhtqZ+FQiRZGBJLHqaevo545A8GbeQf/vjjZl4BA5zJ/rHrnkavG7
-	 6XEx/WsSFmTqTLhpnXxNYTUjy/M+KqSzaplX6yG6/s299IhhwhPUzS1QiT2lLl0is0b4e
-	 7q6frS3T+JSd9ZMSAB1d2cHASPjXHSzCgkTvbo9kSsmHqkYAaUtkHMZQ2AKb6hJQqmA5V
-	 CNppp3SmxQP+1J7of4McsWKw1rqLWtNTCKKIskhFdUYv/rvzOQ3Srlq4+joAXL0UDgA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796842840;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GdM9fyrd1+nA35ouwM2Ani4vXY7hPKillZsvwZfNuZI=;
-	b=CsNusIIK9TduskmGBnSeXiD8GV0Zj+sr8nAGFARPo9WMjBdu027Joa6hslOTx4+KjTHg
-	 y2sX0eMkG0YZlIY5tfpWrHK3+sPbLYzdASkeGQOwQmNo6WHwm/cNbPHKy6iBEbzGRt17K
-	 B/rB0GWxLmz1tTwBiMOPXLN7IxEk48McZFGfS4wPge7jRq/gDB7wZ6F1VCWvCbrOwIKvc
-	 lSmbsx16Je85kdC4hWEfbG50mqC9Lm/Hlw3zs4YmlGose0/nerpiEasUsAjS6F4VJFfSK
-	 3H7ADum66kfOBXktndyc8i+jPiQr4a8XLEJE3CVdj1pMFe1VcEZdZ/nvkxzf0EpRrHw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vtt2sT+L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 38B0F1F00A12;
-	Wed,  9 Dec 2026 19:00:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842840;
-	bh=GdM9fyrd1+nA35ouwM2Ani4vXY7hPKillZsvwZfNuZI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=CRXqomHyzhymRoqUpKoxU2kvXYpryfG1OKJYzXTeNyD3TGeFaOfRETyZh+VzgTObz
-	 lVYO3tk1F7TckrvYl5x87NSqL/X+7RmCM98Hn8QICf/GbgwVfCUYw/p7fSl3WLKg2a
-	 AiSUpygc/NqC+GOqv7RjE3lhcmyO6oAHuVzNvDCNbv+0uq1Ag99B+H1etnHCZ5ygR+
-	 yhP2dWA77uWlaf3S7t4seyUaKYqiWOtXeh1HZ/qWREoOFRReVlVp+q1StVATd6lDBF
-	 LTgHyHLQCPTAj6CQYMwdj0CoaHGYR52xGWz8qagqmwEqlImOZMMyS1dKlVb/1MHzoo
-	 IQ8gFX3xYtZwA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8CFC451B0E;
-	Wed,  9 Dec 2026 19:00:34 +0000 (UTC)
-From: Ken Tobias via B4 Relay <devnull+l1a-kernel.proton.me@kernel.org>
-Date: Wed, 09 Dec 2026 11:00:31 -0800
-Subject: [PATCH] ASoC: tas2783-sdw: restore speaker volume and amp gain on
- resume
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 275E0606A688
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 19:00:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 275E0606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vtt2sT+L
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b503e2a87bso13965337b3.3
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 11:00:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796842851; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p9lxZEM4NXHToHV9yDnDL2SSM8+Of+HcrZFDxRiQSXVtrdCLmrWAf5nH+PWsHqTVii
+         R0q6ku0JPmEyeJ6vU4Sw/BfguSDaRaB+TSEzk28CPSu1ObTDoPgii83LocJPXsk79y4O
+         UESfdTKsUFrL/QnSxUOACtsKKekMqs2zb+uvtd25oaMLmTE4cXWP7qeOHwLA1jJ3p4rt
+         v2elNWPzg+pE6s8xwkcTNDCO38VuRah/2MmduwvxWi4OeXu2OX0ZhqWGMnET6QtiyjnO
+         qR2QrX2FIVG0r+ZbYBhpl4ZRscF+ykyJuV5FqF7/uHM5SXXwpAl8q4nXFPzbv8j6vSNd
+         cQZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=nlIlubv19BvZi3xjdLTNy6WNhk9KP/Nup1/TNRLjKCY=;
+        fh=iEGLXW3O7XHvkmr9J7XFqpNyg/jn6To8BD+koLqidg0=;
+        b=mVmJcrfA3UFDEpTC5wALVL1YZ8997dV7jgYNvRS3U+Gbru8biSEIuYyGsiAkhZbfHI
+         ukssggFgFt0An/DijBv4x2iZyvAWGfl4yAfNAJcKyyF4gpl93ACD3Big0jXKlDOvnvm2
+         VdsP0f9V0Mrv3UuzRx0nmnECWJm279TX6oL+yr5kX6H57/uFpzOQJ2p6fRMfnltE+Kgk
+         uwUXOkxMvr23lUCD7ExQkXijynYH3Ev6RE7RYrljwSIyelyrvGBRprwbeKDUuGBP/KaL
+         2Efm4X08PnpNt4sR8g+2M+0N2IJJkAWHSaAMRYsS74/7cd/zij1RJfjKLrMwWVnLDLGn
+         gJMQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796842851; x=1797447651; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nlIlubv19BvZi3xjdLTNy6WNhk9KP/Nup1/TNRLjKCY=;
+        b=vtt2sT+LKo+5JErq5KDI62o9UySqbdyEKE2VsdWInE5X/OTcZC/bWZXgfea1sCOwQy
+         +4Qo4hjsnLev8JtqBz8W3kVSW/zcMxjqHJvSn+euj27jJnVI2+KDroj4cv+YdJ7HDkz/
+         7gafP/82KoIyA90qi+pBHPRjpUdgh+izoJOeAkkeMuI6ZnElCirfWExIFM+e4Y9C3FCJ
+         FjAiOI6gH9RSJHPDIThCiMFnYoe6XyY/T4F8TF91eA9Uku1GeUVrfPqkK2Cwgo09auGW
+         7IblFGtJCofRkpBvNIBKGRl69FBhidhXyTzPKl1Ysl2rGko9fTwlr8vdLlTGz7DBCklQ
+         GhfA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796842851; x=1797447651;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nlIlubv19BvZi3xjdLTNy6WNhk9KP/Nup1/TNRLjKCY=;
+        b=cA5RoSgpyB9UNmAZe7NmH2l0+KP3sjsHnFQIGj9wwAwELjPzeT8xS1apCrdH6RF4qU
+         XqPzggTyilH8A//ADNAg+7gY82ERmatRIq9XDZJVleF+KnwN/A8OEvxTsmXXbBQ3ZFF1
+         oGP++bIWg1jZLEoUnaWuI8DCdm+mxpDdEI/vc3MXeM7PbgIujzyVGFzcSK74VG0VPwDn
+         o4G8sb90hRPt0/f5FR5L7ZGISRyGmjwT1OfMVkHeuzx8pZfLSyv316ypj7V9XXNETIIZ
+         OZVLVke2jxzJ1eMNaCrZg8Ag1ub2d9ZmX26W0Uaa8uxFd15wVQtMxJlYJ1e2I8LrFhUI
+         PCbA==
+X-Forwarded-Encrypted: i=1; AL+hErHJ7HD54MXF3TxBgZurJ24HuzqeFc8x4fIKE010FsDI4dHjmT+BDOv/0O/KKlPmIsncKyptnLY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+zJh/fNJFjz2w+JyNJjwTPs+F26V5/oNXkUPgPhQDK8GknnUfD
+	P4sHqFe8QFq5gbifX2yVv7px/AvSkyIcSlaJ1SlTmQ9kk1r6DGOovo1t8KVC/hc9Lf+vrwaWRB5
+	KjQP2soBouzBITw6NAQK6fuSMXZdqoxM=
+X-Gm-Gg: AZFdTZcGvJnGwjqr/9J8wTNIMoEYv+P0H0QweL954BNSBhD+wE182k9SCUgR1p8kpqn
+	N9kQWnTezaN9rFXK/Wr28tXwzn19uU9fR8fvwg40/xzkqsTEVBCASN8h4bshXqv+/he/1Pxp4Xp
+	UYErJNqxNq2Mg0BplTad2FXVXCA3kqATnHQ8olDp118maas/Q/zQqLX10v18JgiDMr0a9HCKTQ0
+	eYzlLGaTlMDi7Lt2c7KFGg4vj+0QVSjM75LbnTEIIg/0JqXjBNyF//9wxdv9Nj2VMEt9IWPHNNH
+	Ts9fNljZ0e4oPyDD1ttQ7amGROkuh7fdIFRdB3qNmCbwnJhQsJAAKC3t8GAgbEnkkbHG5zE5eEk
+	t1bRXJl8+drm+J3/RPfMoKrR/jBtv8Ww5UTV3/Tc=
+X-Received: by 2002:a05:690c:7001:b0:8b5:6e9:2182 with SMTP id
+ 00721157ae682-8b735bb8ccbmr20957887b3.58.1796842850995; Wed, 09 Dec 2026
+ 11:00:50 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,290 +104,99 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-fix-tas2783-restore-volume-on-resume-v1-1-b9d51918e50d@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3NwQqDMAyA4VcJORuw3VxnX0V2qC5qYGtH4kQQ3
- 3242893+Xc0VmHDCDsqr2JSMkZwFeAwpzwxyRMjoK/9zfm6pVE2WpL5cL+Qsi1Fmdby+r6ZSj7
- lrGvoUzO41IemxQrwozzK9t90j+P4ATsCSbl2AAAA
-X-Change-ID: 20261209-fix-tas2783-restore-volume-on-resume-47ba5c1ab759
-To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
- Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Andrey Golovko <andrey.golovko@gmail.com>
-Cc: linux-sound@vger.kernel.org, Lee Mann <leepaulmann@gmail.com>, 
- stable@vger.kernel.org, Ken Tobias <l1a-kernel@proton.me>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796842834; l=9412;
- i=l1a-kernel@proton.me; s=20261209; h=from:subject:message-id;
- bh=JoJdFS16dAQKthoRwVcCsEmXDsfFbdtobQY8CMACTZk=;
- b=WTnb0rKYd7dQy9hRcSuhiOX6fG2VKTy7vTOz+Wtq07c3O9YKbLtpHtjKQe+FuD4WxNyUpPa/8
- xGH0Da5xHeqCVVNdxEgOkvOhjs2qBnLijUnbccVEdj94sM300fvFJlK
-X-Developer-Key: i=l1a-kernel@proton.me; a=ed25519;
- pk=uxn6RP09DIvpQtCeQpNZXGrr34vZnNregMDQ7MZiHMI=
-X-Endpoint-Received: by B4 Relay for l1a-kernel@proton.me/20261209 with
- auth_id=1813
-X-Original-From: Ken Tobias <l1a-kernel@proton.me>
-Reply-To: l1a-kernel@proton.me
-Content-Transfer-Encoding: 7bit
+References: <20261207073351.774514-1-luka.gejak@linux.dev> <867332f3-5605-41d0-b9b7-fd2da00357f5@RTKEXHMBS06.realtek.com.tw>
+In-Reply-To: <867332f3-5605-41d0-b9b7-fd2da00357f5@RTKEXHMBS06.realtek.com.tw>
+From: =?UTF-8?B?UGFibG8gTWFydMOtbmV6IFLDrW9z?= <pabloriosmartinez@gmail.com>
+Date: Wed, 9 Dec 2026 19:00:39 +0100
+X-Gm-Features: Aa3M54rhI4qAhMeZgrJJE42f6F9vmb2Qv3B_kIDLRjYxt-WcBjFKu7uJbbS8EkM
+Message-ID: <CALTviDkHCR6ZP9XfD2prjMPo5uZ1=BRPXY3he83fcVVj5OnDaw@mail.gmail.com>
+Subject: Re: [PATCH rtw-next v2] wifi: rtw88: fix coexistence setup for 5 GHz authentication
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Luka Gejak <luka.gejak@linux.dev>, Kalle Valo <kvalo@kernel.org>, 
+	Yan-Hsuan Chuang <yhchuang@realtek.com>, linux-wireless@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Ken Tobias <l1a-kernel@proton.me>
+Hi Luka, Ping-Ke
 
-When the TAS2783 loses power during s2idle, tas_update_status() drops the
-stale regcache via regcache_drop_region(0, UINT_MAX) and tas_io_init()
-issues TAS2783_SW_RESET (followed by firmware load and init writes). That
-resets Speaker Volume (TAS2783_DVC_LVL) to 0x00 (0 dB) and Amp Volume
-(TAS2783_AMP_LEVEL) to 0x28 (+21 dB), while userspace / PipeWire still
-retains its lower pre-suspend mixer setting. Playback on wake therefore
-starts at full gain until the next volume change.
+Here are the 2.4 GHz uploads Luka asked for. Ubuntu 26.10 live,
+7.3.0-9-generic, stock modules, Bluetooth and power save left as they
+are (iw says "Power save: on"). Order: upstairs, then next to the router,
+then upstairs again (the live system clock jumped back about an hour
+between phases, so ignore the absolute times in my log).
 
-Replaying the entire regcache via regcache_sync() after reset is not
-suitable here because tas_update_status() and tas2783_fw_ready()
-intentionally drop the cache across TAS2783_SW_RESET and firmware/init
-writes. Instead, mirror the pattern already needed for cluster state:
+Method: 15 s upload on the 2.4 GHz BSS (a TLS POST to
+speed.cloudflare.com/__up from python; if TCP fails it falls back to a
+UDP flood to the gateway), while logging "iw station dump" once per
+second. Throughput =3D delta of /sys/class/net/wlo1/statistics/tx_bytes
+over the run. coex_info was dumped twice per phase (t=3D5 s and t=3D13 s).
 
-- Compute the raw register value directly from validated ucontrol inputs
-  in tas2783_digital_putvol() and tas2783_amp_putvol(), serialize the
-  ALSA put and tas2783_restore_user_state() under user_state_lock, and
-  record the shadow value only when snd_soc_put_volsw() returns >= 0.
-  (regmap-sdw-mbq uses sdw_{read,write}_no_pm() only, so holding
-  user_state_lock across those writes cannot deadlock with PM.)
-- Re-apply TAS2783_DVC_LVL via regmap_write() and TAS2783_AMP_LEVEL via
-  regmap_write_bits(..., TAS2783_AMP_LEVEL_MASK, ...) after
-  tas_io_init(), preserving non-gain bits in register 0x03 while still
-  forcing a bus write.
-- Split a tas2783_sdca_dev_system_resume() wrapper for SYSTEM_SLEEP_PM_OPS
-  that restores shadow state when hw_init is already true, covering cases
-  where power loss occurred without passing through UNATTACHED re-init
-  while avoiding redundant SoundWire writes on runtime PM wakes.
+UPSTAIRS #1: signal -66 to -95 dBm (changing second by second); tx
+bitrate "6.5 MBit/s MCS 0" in 14 of 15 samples ("1.0 MBit/s" once); rx
+mostly 6.5 MCS 0; tx failed 1. Upload: the TLS handshake timed out, 0.08
+MB in 18.5 s (0.03 Mbit/s). iw station dump at t=3D9: signal avg -76,
+beacon signal avg -91 dBm, expected throughput 5.7 Mbps.
 
-Testing and tool disclosure
-(per Documentation/process/generated-content.rst):
-- Compile-tested this patch with W=1 on broonie/sound for-linus under
-  both PM_SLEEP=y and PM_SLEEP=n, and verified clean application onto
-  for-next.
-- Booted and live-tested this rebased tree (7.4.0-rc6 without DKMS) on
-  an ASUS ProArt PX13 HN7306EAC running Fedora 45 x86_64 across a
-  2-minute s2idle cycle, confirming stereo playback and preserved low
-  speaker volume on wake with no SoundWire/tas2783 kernel errors, in
-  addition to multi-cycle s2idle testing of the equivalent DKMS
-  backport on Fedora kernels 7.3.7 and 7.3.8.
-- Gemini 4 Neon assisted with code hardening (ucontrol bounds
-  conversion, mutex serialization, masked AMP_LEVEL write,
-  SYSTEM_SLEEP_PM_OPS split), build verification, and drafting this
-  changelog; the human author reviewed the patch and performed the
-  hardware suspend/resume tests.
+NEXT TO THE ROUTER: signal -32 to -54 dBm; tx bitrate "78.0 MBit/s MCS
+12" in 11 samples, "104.0 MCS 13" in 3, "117.0 MCS 14" in 1; rx
+VHT-MCS 5-8 NSS 2 (104-156 Mbit/s); tx failed 0. Upload: 98.4 MB in 15.9
+s =3D 49.6 Mbit/s on the interface. iw station dump at t=3D9: expected
+throughput 68 Mbps. coex_info: "TP {Tx,Rx} =3D {38,0}" and "{53,0} Mbps".
 
-Fixes: b627da430357 ("ASoC: tas2783-sdw: drop stale regcache on uninitialized re-attach")
-Link: https://github.com/ftoleedo/px13-audio-fix/pull/7
-Cc: stable@vger.kernel.org
-Signed-off-by: Ken Tobias <l1a-kernel@proton.me>
----
- sound/soc/codecs/tas2783-sdw.c | 128 +++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 123 insertions(+), 5 deletions(-)
+UPSTAIRS #2: signal -67 to -90 dBm; tx bitrate 6.5 MCS 0 in 9 samples,
+1.0 in 5, 13.0 MCS 8 in 1; tx failed 0. Upload: TCP write timed out, UDP
+fallback, 0.39 MB in 20.1 s (0.15 Mbit/s).
 
-diff --git a/sound/soc/codecs/tas2783-sdw.c b/sound/soc/codecs/tas2783-sdw.c
-index 0dcc0e64b963..a76ec5f78c3f 100644
---- a/sound/soc/codecs/tas2783-sdw.c
-+++ b/sound/soc/codecs/tas2783-sdw.c
-@@ -20,6 +20,7 @@
- #include <linux/firmware.h>
- #include <linux/init.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <sound/pcm_params.h>
- #include <linux/pm.h>
- #include <linux/pm_runtime.h>
-@@ -84,6 +85,18 @@ struct tas2783_prv {
- 	struct calibration_data cali_data;
- 	struct sdw_slave *sdw_peripheral;
- 	struct sdca_function_data *sa_func_data;
-+	/*
-+	 * Last userspace mixer values written to the codec, re-applied after
-+	 * every (re-)initialisation or system resume: uninitialized re-attach
-+	 * drops the regcache and replays TAS2783_SW_RESET, which leaves DVC
-+	 * and amp gain at hardware defaults (0 dB / +21 dB) while userspace
-+	 * still expects its pre-suspend volume.
-+	 */
-+	struct mutex user_state_lock;
-+	unsigned int user_dvc;
-+	bool user_dvc_set;
-+	unsigned int user_amp;
-+	bool user_amp_set;
- 	enum sdw_slave_status status;
- 	/* calibration */
- 	struct mutex calib_lock;
-@@ -536,10 +549,48 @@ static s32 tas2783_digital_getvol(struct snd_kcontrol *kcontrol,
- 	return snd_soc_get_volsw(kcontrol, ucontrol);
- }
- 
-+static int tas2783_volsw_to_raw(const struct soc_mixer_control *mc,
-+				long uval, unsigned int *raw)
-+{
-+	unsigned int val;
-+
-+	if (uval < 0 || uval > mc->max - mc->min)
-+		return -EINVAL;
-+
-+	val = mc->invert ? (unsigned int)(mc->max - uval) :
-+			   (unsigned int)(uval + mc->min);
-+	*raw = val << mc->shift;
-+	return 0;
-+}
-+
- static s32 tas2783_digital_putvol(struct snd_kcontrol *kcontrol,
- 				  struct snd_ctl_elem_value *ucontrol)
- {
--	return snd_soc_put_volsw(kcontrol, ucontrol);
-+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-+	struct tas2783_prv *tas_dev = snd_soc_component_get_drvdata(component);
-+	struct soc_mixer_control *mc =
-+		(struct soc_mixer_control *)kcontrol->private_value;
-+	unsigned int raw;
-+	s32 ret;
-+
-+	ret = tas2783_volsw_to_raw(mc, ucontrol->value.integer.value[0], &raw);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * Serialize the codec write + shadow update against
-+	 * tas2783_restore_user_state() and only cache values accepted by ALSA.
-+	 * regmap-sdw-mbq uses sdw_{read,write}_no_pm() only, so holding
-+	 * user_state_lock here cannot deadlock with runtime/system PM.
-+	 */
-+	guard(mutex)(&tas_dev->user_state_lock);
-+	ret = snd_soc_put_volsw(kcontrol, ucontrol);
-+	if (ret >= 0) {
-+		tas_dev->user_dvc = raw;
-+		tas_dev->user_dvc_set = true;
-+	}
-+
-+	return ret;
- }
- 
- static s32 tas2783_amp_getvol(struct snd_kcontrol *kcontrol,
-@@ -551,7 +602,49 @@ static s32 tas2783_amp_getvol(struct snd_kcontrol *kcontrol,
- static s32 tas2783_amp_putvol(struct snd_kcontrol *kcontrol,
- 			      struct snd_ctl_elem_value *ucontrol)
- {
--	return snd_soc_put_volsw(kcontrol, ucontrol);
-+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-+	struct tas2783_prv *tas_dev = snd_soc_component_get_drvdata(component);
-+	struct soc_mixer_control *mc =
-+		(struct soc_mixer_control *)kcontrol->private_value;
-+	unsigned int raw;
-+	s32 ret;
-+
-+	ret = tas2783_volsw_to_raw(mc, ucontrol->value.integer.value[0], &raw);
-+	if (ret)
-+		return ret;
-+
-+	guard(mutex)(&tas_dev->user_state_lock);
-+	ret = snd_soc_put_volsw(kcontrol, ucontrol);
-+	if (ret >= 0) {
-+		tas_dev->user_amp = raw & TAS2783_AMP_LEVEL_MASK;
-+		tas_dev->user_amp_set = true;
-+	}
-+
-+	return ret;
-+}
-+
-+/* Re-apply what userspace asked for, after init or system resume reset it. */
-+static void tas2783_restore_user_state(struct tas2783_prv *tas_dev)
-+{
-+	int ret;
-+
-+	guard(mutex)(&tas_dev->user_state_lock);
-+
-+	if (tas_dev->user_dvc_set) {
-+		ret = regmap_write(tas_dev->regmap, TAS2783_DVC_LVL,
-+				   tas_dev->user_dvc);
-+		if (ret)
-+			dev_warn(tas_dev->dev, "dvc restore failed: %d\n", ret);
-+	}
-+
-+	if (tas_dev->user_amp_set) {
-+		ret = regmap_write_bits(tas_dev->regmap, TAS2783_AMP_LEVEL,
-+					TAS2783_AMP_LEVEL_MASK,
-+					tas_dev->user_amp);
-+		if (ret)
-+			dev_warn(tas_dev->dev, "amp level restore failed: %d\n",
-+				 ret);
-+	}
- }
- 
- static const struct snd_kcontrol_new tas2783_snd_controls[] = {
-@@ -1178,8 +1271,29 @@ static s32 tas2783_sdca_dev_resume(struct device *dev)
- 	return 0;
- }
- 
-+static s32 tas2783_sdca_dev_system_resume(struct device *dev)
-+{
-+	struct tas2783_prv *tas_dev = dev_get_drvdata(dev);
-+	s32 ret;
-+
-+	ret = tas2783_sdca_dev_resume(dev);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * Belt-and-suspenders: if the amp lost power during s2idle without
-+	 * going through UNATTACHED -> tas_io_init(), the clean regcache would
-+	 * skip DVC_LVL/AMP_LEVEL and leave full gain in hardware.
-+	 */
-+	if (tas_dev->hw_init)
-+		tas2783_restore_user_state(tas_dev);
-+
-+	return 0;
-+}
-+
- static const struct dev_pm_ops tas2783_sdca_pm = {
--	SYSTEM_SLEEP_PM_OPS(tas2783_sdca_dev_system_suspend, tas2783_sdca_dev_resume)
-+	SYSTEM_SLEEP_PM_OPS(tas2783_sdca_dev_system_suspend,
-+			    tas2783_sdca_dev_system_resume)
- 	RUNTIME_PM_OPS(tas2783_sdca_dev_suspend, tas2783_sdca_dev_resume, NULL)
- };
- 
-@@ -1272,11 +1386,13 @@ static s32 tas_io_init(struct device *dev, struct sdw_slave *slave)
- 
- 		/* Re-active AMP after resume. */
- 		regmap_write(tas_dev->regmap, TASDEV_REG_SDW(0, 0, 2), 0);
--		if (ret)
-+		if (ret) {
- 			dev_err(tas_dev->dev,
- 				"init writes failed, err=%d", ret);
--		else
-+		} else {
- 			tas_dev->hw_init = true;
-+			tas2783_restore_user_state(tas_dev);
-+		}
- 	}
- 
- 	return ret;
-@@ -1451,6 +1567,7 @@ static s32 tas_sdw_probe(struct sdw_slave *peripheral,
- 	tas_dev->sdw_peripheral = peripheral;
- 	tas_dev->hw_init = false;
- 	tas_dev->fw_version = 0;
-+	mutex_init(&tas_dev->user_state_lock);
- 	mutex_init(&tas_dev->calib_lock);
- 	mutex_init(&tas_dev->pde_lock);
- 
-@@ -1478,6 +1595,7 @@ static void tas_sdw_remove(struct sdw_slave *peripheral)
- 	tas_remove(tas_dev);
- 	mutex_destroy(&tas_dev->calib_lock);
- 	mutex_destroy(&tas_dev->pde_lock);
-+	mutex_destroy(&tas_dev->user_state_lock);
- 	dev_set_drvdata(&peripheral->dev, NULL);
- }
- 
+So the rate the firmware reports does rise next to the router (MCS 12-14)
+and stays at MCS 0 / 1 Mbit/s upstairs. For comparison, a browser speed
+test from the same spot on Windows gave 15.8 / 21.3 / 21.6 Mbit/s down
+and 5.4 / 5.8 / 6.2 up on this 2.4 GHz BSS.
 
----
-base-commit: 29993a4d8c8d0338246ffd01e99e40221fa64d9e
-change-id: 20261209-fix-tas2783-restore-volume-on-resume-47ba5c1ab759
+coex_info upstairs (all 4 dumps): Coex Mode 2G1PORT, "TDMA =3D 61 3a 03 11
+10 (case-7)" with "Table 11(11)" at t=3D5 s, and "TDMA =3D 61 30 03 11 11
+(case-3)" with "Table 10(10)" at t=3D13 s; reason "WLSTATUS" (once
+"LPS"); "BT status =3D non-conn", Hi-Pri/Lo-Pri TX/RX 0/0, GNT_WL/GNT_BT =
+=3D
+1/0; "[Tx Rate] =3D MCS0" and RSSI about -88 dBm. Next to the router:
+"TDMA =3D 00 00 00 00 00 (case-0)", "Table 0(0)", [Tx Rate] MCS12/MCS13,
+RSSI -52/-59 dBm. Also in all dumps: "Mech/ RFE =3D Shared/ 5", "WL FW =3D
+30.20", "BT Rpt =3D 0x00000000 (Mismatch)".
 
-Best regards,
--- 
-Ken Tobias <l1a-kernel@proton.me>
+I do not know if the TDMA slots upstairs are a cause or just a reaction
+to the low RSSI. If you think it is useful, I can repeat the upstairs
+upload with coex_enable=3D0 (Secure Boot off) on this kernel; just tell
+me. The full log is available if you want it.
 
+Thanks,
+Pablo
 
+El mi=C3=A9, 9 dic 2026 a las 8:23, Ping-Ke Shih (<pkshih@realtek.com>) esc=
+ribi=C3=B3:
+>
+> Luka Gejak <luka.gejak@linux.dev> wrote:
+>
+> > rtw88 selects the 2.4 GHz coexistence path before authentication even
+> > on 5 GHz. This can prevent authentication, as seen on an RTL8822BE.
+> >
+> > Select the start notification for the current band. On completion,
+> > COEX_ASSOCIATE_FINISH clears the connection flags and runs coexistence
+> > with COEX_RSN_2GCONFINISH. That reason uses the current band, so the
+> > finish path already selects 5 GHz coexistence on 5 GHz.
+> >
+> > Fixes: 4136214f7c46 ("rtw88: add BT co-existence support")
+> > Reported-by: Pablo Mart=C3=ADnez R=C3=ADos <pabloriosmartinez@gmail.com=
+>
+> > Closes: https://lore.kernel.org/linux-wireless/CALTviDkEWERPrtc51WFB1K3=
+Sn7wLdt6YhB=3D_Ck4PwBPdLcojBQ@mail.gmail.com/
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
+> > Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+>
+> 1 patch(es) applied to rtw-next branch of rtw.git, thanks.
+>
+> 37ef90f47728 wifi: rtw88: fix coexistence setup for 5 GHz authentication
+>
+> ---
+> https://github.com/pkshih/rtw.git
+>
