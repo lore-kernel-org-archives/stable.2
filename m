@@ -1,73 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846112;
-	b=BCRu2F+fWibjjkn46aGIHLxEy3AjeptJaRVWP2sI2ZxP+U+t/HpWW6CePZGgwfCtuIqX
-	 VxKfHk6wISPcElFI2aqQnTxgCNNt061MPn9+EiKB6VJFqyAF8XSY3m0WHH+mUqcbs970o
-	 An9Xyr4Znns9HKb5rUn9I3rPMNc+pxA5mu7q58wQ/uDr3wGnXyzI5zbhEGfat5HawPb46
-	 Fo+bESj+IMx0vIcfOaq2AI5hTm+f9O6bvBVNdmH1LQbZzobZ7q7gO6d3A6lUpow3rEDrl
-	 QYdY2g7etuxioHKE7+fNyifAISOO5TxlM6KLGCtkg2+Iga07JVwlkuWucaAWP+/CV2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846112;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=tbbMOae2i3j++NNEy+j2/uiCv7JEsAZ15+3LqvuEBEQ=;
-	b=jrsvqbMMNLOrXCctNUsEz5VYszzRpYGaGiX8U2zfEj4CkWPPacMPRgACIcoUq1ZsI1NH
-	 ukJ2kCi2EpGiNerZ5ifGNhNDT8WR8zK9yTw8m/v7g7J2BKWP91pZsYMtx7v7986jz1Z6v
-	 x/PWr1VCF/Vw1Ly2YmHWkVeG7/M+i/FM0fj4Mzp43JusvMHPiLEF1JSz1e+AX/SS0+B7L
-	 SUvHLbNzmq8e7nCjBDPw/lCBMUbhGUe7M/OOTUTE1yW5ctOsrPwM5Ycpye+h47MGpWlkJ
-	 WsgcEWTPtfkFBdvc2eLn6g+ApJu7MmVRtm7C9Gck2xU4NXYMeKcRwlPZI8ZhQwCt0sA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KFG9TmVy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796846352;
+	b=i4NPMB5z8aWY5Xn/JJRyqIHhL4c3pqHrNhEbYTcCjDOTSyiUB4KlQIgeSr9QfKkGW8S4
+	 JSmroCjw5LTh1kijg74mROmDYyPt5hEbHtcNneYg8oEamSTNZCvwfMNCrMIO0wJQ6f5WY
+	 UZzsDdWwGZTcQhrQx7LShDOyoNY2UcdC/XL4CdZkQ3ughfJetDPFC1oOlrLv2F5niyKg2
+	 jC24jyNz3t3fVSXng5Pxd7y5VE0AkGw6BJtn2+bXEmdGrzaY9D+TdPuGdUHcOtstct/gN
+	 dC/3lLzcgVBjvtRT3ni5xZOB47B0XcahHLNaMVyLDYcX7awlepmXWAwMV9FxPQmlGIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846352;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=BMkNhuhI0QKgIOvoBTW/BzguwHClvtuw6Se/V9cku1k=;
+	b=A8PLRkwxymkYudI15ikElPbaon9gGXj8nOkHT7ZJwypUfAVux5GdHjDMWrMBHdPXJnnS
+	 BWDAsUGBOiCLov2bdiZ3HdTRTXFBI8r4vDsQcf0/2vXmHot5DAfUaOco3u9Yv9uYx8Xg4
+	 28SJCMxR6oyvW0V1RZcoe33tQqqj75OUCjLTJNQaR+4gsXPe/pIjxGfwmbJo4NO90eYao
+	 QZzbU1mQOSgjtD1QJt2YgPb2oW/WDWtgvFAJtPx6cw9DIPizHOMSFYXszz1gwBtpKEwDD
+	 epcTv9kbK94Lqxc/aa6gcfo3X3WnK07ljCrPPeUQskrqfvXKZWxrs0Q9GWmxPOXpguw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=AaE7q3rD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.11
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011011.outbound.protection.outlook.com [40.93.194.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62857606A31D;
-	Wed,  9 Dec 2026 19:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 993F4606A31D;
+	Wed,  9 Dec 2026 19:59:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 993F4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KFG9TmVy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ABCD1F00936;
-	Wed,  9 Dec 2026 19:55:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796846112;
-	bh=tbbMOae2i3j++NNEy+j2/uiCv7JEsAZ15+3LqvuEBEQ=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=KFG9TmVy7yYxvovD1kv7msqWiRMQltczU9LHP5cSv9R886B2s6havnZGXWnnLakKq
-	 Wwlh1mgHcendsl8c0kYW6qPh7QGnDWsGbiTThFll2J4kBXHHVIUkteDxjXqF7ZF2mr
-	 AOX77C9R3hBbN5FKBPnY4rwhJ3Qxt8+WbA2DGKjYFKuqZ7DIaMq2L1XGi9aLyWgYU/
-	 XJDGgoadT3gnBpscDm0lvo3nT5Ma62AwQVrjb6lO+Lu5650qs/uoZxoNes3bDWb8RL
-	 LOlYsuhsYUQo6CwkuOjl6s12/O+o25t+vBwdeMN8+AtcQpR9NYggVu9So1HoDTZD8L
-	 K7O2UrW0ysAtA==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 73572198003A;
-	Wed,  9 Dec 2026 14:55:09 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Wed, 09 Dec 2026 14:55:09 -0500
-X-ME-Sender: <xms:G7IZa3cKa13Rbt-Pi_7ael5Hh7tO9M8c3MIMGcrM6RfvtI3Oc2V1KQ>
-    <xme:G7IZa4AyPaXzWPQAvgH2wdH4hMfSGeAXO3O9Nlm_k1JTc6SxTvDLLpxY5cj8_J9s9
-    EXKFav7-iVixqhIUZ1NCPV2rkInk-h0h_AzKPUo2q309-kwN3MVWGks>
-X-ME-Proxy-Cause: dmFkZTGWJMleeywRXl/NM0IQmGD5+gDIZ2dSomGALResJpZfHRpFenYwThY9m8czKjwN5y
-    N6CJnr8QtZffvea50kTadYDBP8qCEVgtv11lUU2CQeBnw+ftchQF54NDnsfUg+gzHKq2je
-    NNEC+yFnLxqpJ1PlblwO8SOdmYGunV9XxC8yDLDh5Mxld/dg8t0ClDA+hJcCxIA8fE2h4p
-    HW7ivG4UxbzK0bEUf1DRHFGGJoNCZVz+X+rd185rZk4ItOLu2PoiSSYQ6ZLi7C0ndFGr1R
-    CuUbFgz72nyQcSZ0N8/05ALwx3mMdLGnqwTDmXFYllq4pEjt9NmiGsPtEcIHKAD2oGrBKO
-    jU0cbw0wMFauG1wzam73gc6jHIljieimk+V8/xY18e8vto2bMpBCtu8otMzVNYQMQjwyfy
-    kbcXvDj3kdDsK0He36cR5Ryd5Z8l5H/aYY2Sf3hZf4XK2ZXx0gQi8POkX4Y+bSwnoverJ5
-    zypW46We8gv6f/3gYM1uvvF4qsdFFpCDQSo86u3u2XV0JO+NvqJSWXZTbRSwPw1tA3+/t6
-    axfAuxfF9HWGa4ZoLILibJOsOPweGtpiHpaA8EpRcTOHbjyoA6BJDa6ntWbQi137rGr+Nx
-    oYBqf9UM8jBVziPBXQnakdIpUG448cdCg9n1I9PSNWwrg6RZpKTKZJUQ5Orw
-X-ME-Proxy: <xmx:HbIZa48ueGbQkCUggtMjx7yjs-Fd9NHD2iJT-FUJ_Q2PLwU6LIm92Q>
-    <xmx:HbIZa7prBBi08ulBP6GLPW467fp1PXUxb3qYRqB_D_kTKjWSgDGD5w>
-    <xmx:HbIZa9BwK9z95lemJuIXBQVJRQEzWzAOEYZs6LDGTuWenh8ttOc0lA>
-    <xmx:HbIZa9zsZyScvGMxXT4VPh8De3RMWyexYhGVFWi3DdpHgJ70MyJMxw>
-    <xmx:HbIZa61dIe22TShhm0kjDAB2q2MXaYlXpKKFMCcgBlrTake4HErivjYG>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id CCD54F80093; Wed,  9 Dec 2026 14:55:07 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=AaE7q3rD
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZZgyE69e83nclLpM4WsalieqJvufr3P6y5x5mlmYS1Ud+XQLJn9URekd3ThvBA/QFL8jFeUQ1TalSwNoNX1tA6BT1LYO5krpDl3qyKC9XncHtWzhdTUD2Oj56ULEOzt5hOVPKoUGLUT0rKCBP+rnrWFLlBppBqMpp2G0mb7WrC6Z5Iy+DUYy6c0XkehcukVKRjqcsqcR+FcHW2w8F1JN0v3ZZb1XIdZy+wDOiS0HPSSIhm1W7kbmchdCZGpF5g5mecrWWbev4rwFBs73R2T6JwOk36f0amwyx+U7fr9+yYoc0gf+e2uZKrQNFoaaYGEcDogXrDoYms30IW/HUG15ag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=BMkNhuhI0QKgIOvoBTW/BzguwHClvtuw6Se/V9cku1k=;
+ b=qmJJ7HedVsRyMBzO8CfQ2FqKUdv8dUwkAWerw/g3T3o/HzDeW3QtV9k4uM4bgB/Lcdbn2L5v55layHapKClvf9wQrM7AhLLQHCyjeWOivfvZGdOFOrZkok92TE4VBhU8IxsC/wPHMpOs4z5h07ezVRyRPAUiblK5NBshsbE6p8cG1r02DqKFRZmMFE6FPnqoOQyS8kkCSCdvVl7jNWD0FYKYGNDVq41QFsyK4i20+bYEaFLUcDfvcnssTC9RGOyRKqDes82Ati5kfJPAKdQ0ud4VHlR0C+yUOfxbquSuRKRFn4sQ1WEjbAGxsIvv5m6AwCQ2AqeXJmEpBi0qYfbUpQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=linux.beauty smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=BMkNhuhI0QKgIOvoBTW/BzguwHClvtuw6Se/V9cku1k=;
+ b=AaE7q3rDkTtcdjs0xU4DI68mOIa1Mfx2rEa9uJFHwETJe7qBwgLDZQhTEc6Py52a6+0nZtYA0dc4IatJxS/BBXE1PUt5jHpw8vdYdKbWVIWVHIHQI+/SLQ92VMo8K0D073k5FNr6AO9GCAcI+w0Zg040IiNRrusfHIT2RqFmWCY=
+Received: from BL1PR13CA0265.namprd13.prod.outlook.com (2603:10b6:208:2ba::30)
+ by CY1PR12MB9603.namprd12.prod.outlook.com (2603:10b6:930:108::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 19:59:03 +0000
+Received: from BN6PEPF00000071.namprd03.prod.outlook.com
+ (2603:10b6:208:2ba:cafe::2) by BL1PR13CA0265.outlook.office365.com
+ (2603:10b6:208:2ba::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.1 via Frontend Transport; Wed, 9
+ Dec 2026 19:59:03 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BN6PEPF00000071.mail.protection.outlook.com (10.167.248.198) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:59:03 +0000
+Received: from [10.236.184.29] (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
+ 2026 13:59:01 -0600
+Message-ID: <26290177-052e-4765-be2d-26fc380781cd@amd.com>
+Date: Wed, 9 Dec 2026 13:59:00 -0600
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,115 +99,112 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 20:54:47 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Nathan Chancellor" <nathan@kernel.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
-Cc: "Catalin Marinas" <catalin.marinas@arm.com>,
- "Eric Biggers" <ebiggers@kernel.org>, stable-commits@vger.kernel.org,
- stable@vger.kernel.org
-Message-Id: <10739acc-5c60-45a0-9e01-cedea43c1080@app.fastmail.com>
-In-Reply-To: <20261202212459.GA2007483@ax162>
-References: <2026120251-scarce-wrongdoer-3631@gregkh>
- <20261202201303.GA3614410@ax162> <20261202212459.GA2007483@ax162>
-Subject: Re: Patch "arm64: Drop stdint.h type overrides from asm/neon-intrinsics.h" has
- been added to the 6.18-stable tree
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] cxl/edac: Reject patrol scrub cycles above the device
+ maximum
+To: Li Chen <me@linux.beauty>, linux-cxl <linux-cxl@vger.kernel.org>
+CC: Davidlohr Bueso <dave@stgolabs.net>, Jonathan Cameron <jic23@kernel.org>,
+	Dave Jiang <dave.jiang@intel.com>, Alison Schofield
+	<alison.schofield@intel.com>, Vishal Verma <vishal.l.verma@intel.com>, Dan
+ Williams <djbw@kernel.org>, Ira Weiny <iweiny@kernel.org>, Li Ming
+	<ming.li@zohomail.com>, Richard Cheng <icheng@nvidia.com>, Shiju Jose
+	<shiju.jose@huawei.com>, stable <stable@vger.kernel.org>
+References: <1a25996f0f2.251cce27595568.2377007315698467094@linux.beauty>
+Content-Language: en-US
+From: "Cheatham, Benjamin" <benjamin.cheatham@amd.com>
+In-Reply-To: <1a25996f0f2.251cce27595568.2377007315698467094@linux.beauty>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN6PEPF00000071:EE_|CY1PR12MB9603:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4d2c2418-f1f0-437d-2fbb-08df562edff9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|7416014|36860700016|376014|82310400026|22082099003|18002099003|10067099003|56012099006|261021123027099003|261028144727099003|261022105027099003|261026140227099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	QL+VB5w7UaeRNITnZlWXGdlRX97E+P5zrxEa1Al+Z9lHLaH5xyqy5pfyaI7pwfdY2e+DTYu2P9o4/Zz5F0GSk0TKdofhcKNr6i1rAFBJ2aRCuBcBJ46m082iR0StUQ0RmKLEnl3F3b7RCNg1PnETYi2vHEG2iq0lww9NeL5mSe10MBYDJ//4d63vtvy9kgTG3YBi4ZbG6Dyl5XGZqcOF69Ywbhy765ZdmRNgJJLpxSF6FJ6W+JGgETPo6ktIOzFQtVYgL8avzhIZ9+dnXMD5onLP65wjvrhNbtrq+2+IvV5Ct0Z8WvIzdA5T329mF5BFrwDR8vO14fYA4iE6T7FwiSbfrvOt7epADe2AdmVcniolm+lqQY02OQLUfj9sYOCqy9173m+45+BBe+naRvhGohObmB21xH+KQ/JQafYLKo7Go3id/FpgdJ1KVApO3MWKR5NgfqDp3iMuMfIr2aCQuo+SaBulu7CjV7p9rnAN3MkKn2pkYSDT/qgkq2Iwc09KocSWJxkDUn+bzYDJ5aV6xO718CcVaGUgwqgXsF4vHIwTZShoD0OqU2RDDVBNgW7MLhclOcnndiE81VhQ+EDHGEGS3nLOnqVpXyOShwkAZhzKV8oONnLE/gR/lpGCYZRUYTILLubpTATeFMI+FL3jIvt0KDw+mTHiEPsCzCkCEeokFDlnDis5Js0J3zInlEuS682Bx8op20+6Rg401HX14g==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(7416014)(36860700016)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(56012099006)(261021123027099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	TG6FReIH3cTs4TNqkupfRr18Sf2fVApVhTr9fVLpVfba1tsEQVnJWnSJWnbYBJtsf3u3H7KET0nJQj71TVe9lBgn7c96HCXtc5q93cmIIl50MgD5E4yiHdgvA9CoA+KEbWv/L3cRtIQwwfAHfMbMFo2CpQuJZMlEPskksqu043a6zHCv0MR+G+LPCiOhCW5BOWU3nJFg+Xk6fahWQ7KqzJHPYaUI+x4PH2EEJ7LVsjArSzZTm/CY3kdusqCTqKZTdLXBUHQ1Sg+AJcts5ojXGyMGHzNF5/Zadd6FNrrYMFyaKG7NuIxqW71Ft6OAqToLGU/n7YTrovmmR9oRb/LVqm2c5HVsJq63hi5YpVdjALj48PIf/n53Q3YQmFtfbnixCInL6GOy6nRouGrIqAHCU8snUzMvzxPlRk3ycRFi7G9qiHS64BW0ZQlY+Apx9sT1
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:59:03.5606
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4d2c2418-f1f0-437d-2fbb-08df562edff9
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN6PEPF00000071.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY1PR12MB9603
 
+On 12/9/2026 12:56 AM, Li Chen wrote:
+> The CXL patrol scrub feature encodes the cycle as an eight-bit number
+> of hours. Converting the sysfs value to u8 before validating it lets
+> an out-of-range write program a much shorter cycle. On a QEMU CXL
+> Type 3 device with a one-hour minimum, writing 925200 seconds (257
+> hours) succeeds and reads back as 3600 seconds. The advertised maximum
+> is 918000 seconds.
 
-On Wed, 2 Dec 2026, at 22:24, Nathan Chancellor wrote:
-> On Wed, Dec 02, 2026 at 01:13:12PM -0700, Nathan Chancellor wrote:
->> Hi Greg,
->> 
->> On Wed, Dec 02, 2026 at 05:15:52PM +0100, gregkh@linuxfoundation.org wrote:
->> > 
->> > This is a note to let you know that I've just added the patch titled
->> > 
->> >     arm64: Drop stdint.h type overrides from asm/neon-intrinsics.h
->> > 
->> > to the 6.18-stable tree which can be found at:
->> >     http://www.kernel.org/git/?p=linux/kernel/git/stable/stable-queue.git;a=summary
->> > 
->> > The filename of the patch is:
->> >      arm64-drop-stdint.h-type-overrides-from-asm-neon-intrinsics.h.patch
->> > and it can be found in the queue-6.18 subdirectory.
->> > 
->> > If you, or anyone else, feels it should not be added to the stable tree,
->> > please let <stable@vger.kernel.org> know about it.
->> > 
->> > 
->> > From a041bdbe1f3a8efa8a527a89c84d3771232b4942 Mon Sep 17 00:00:00 2001
->> > From: Ard Biesheuvel <ardb@kernel.org>
->> > Date: Thu, 29 Oct 2026 14:50:23 +0100
->> > Subject: arm64: Drop stdint.h type overrides from asm/neon-intrinsics.h
->> > 
->> > From: Ard Biesheuvel <ardb@kernel.org>
->> > 
->> > commit a041bdbe1f3a8efa8a527a89c84d3771232b4942 upstream.
->> > 
->> > None of the users of NEON intrinsics include <linux/types.h> anymore,
->> > and so there is no longer a need to override __INT64_TYPE__ and
->> > __UINT64_TYPE__ in order to make the definitions of int64_t and uint64_t
->> > provided by the compiler's freestanding <stdint.h> compatible with the
->> > kernel's. So drop the overrides.
->> > 
->> > This also means that uint64_t now matches the type that Clang uses for
->> > 64-bit quantities in the prototypes of its NEON builtins, and so the
->> > -Wincompatible-pointer-types warnings that are currently being disabled
->> > for all NEON intrinsics code will no longer occur. So drop the pragma
->> > that disables them as well.
->> > 
->> > Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
->> > Tested-by: Nathan Chancellor <nathan@kernel.org>
->> > Reviewed-by: Eric Biggers <ebiggers@kernel.org>
->> > Cc: <stable@vger.kernel.org>
->> > Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
->> > Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
->> > ---
->> >  arch/arm64/include/asm/neon-intrinsics.h |   24 +++++-------------------
->> >  1 file changed, 5 insertions(+), 19 deletions(-)
->> > 
->> > --- a/arch/arm64/include/asm/neon-intrinsics.h
->> > +++ b/arch/arm64/include/asm/neon-intrinsics.h
->> > ...
->> 
->> This cannot go to 6.18 without an adaptation of
->> 
->>   14e346032143 ("xor: arm/arm64: Move NEON xor_gen() dispatch into the glue code")
->> 
->> for arch/arm64/lib/xor-neon.c; otherwise, the build just breaks in a
->> different way for everyone:
->> 
->>   In file included from arch/arm64/lib/xor-neon.c:11:
->>   In file included from arch/arm64/include/asm/neon-intrinsics.h:23:
->>   In file included from .../lib/clang/24/include/arm_neon.h:33:
->>   .../lib/clang/24/include/stdint.h:100:24: error: typedef redefinition with different types ('long' vs 's64' (aka 'long long'))
->>     100 | typedef __INT64_TYPE__ int64_t;
->>         |                        ^
->>   include/linux/types.h:116:15: note: previous definition is here
->>     116 | typedef s64                     int64_t;
->>         |                                 ^
->>   In file included from arch/arm64/lib/xor-neon.c:11:
->>   In file included from arch/arm64/include/asm/neon-intrinsics.h:23:
->>   In file included from .../lib/clang/24/include/arm_neon.h:33:
->>   .../lib/clang/24/include/stdint.h:102:25: error: typedef redefinition with different types ('unsigned long' vs 'u64' (aka 'unsigned long long'))
->>     102 | typedef __UINT64_TYPE__ uint64_t;
->>         |                         ^
->>   include/linux/types.h:114:15: note: previous definition is here
->>     114 | typedef u64                     uint64_t;
->>         |                                 ^
->> 
->> Ard, I guess that would be something like this for 6.18 at least? I
->> don't mind sending full patches if it looks right.
->
-> Whoops, that one had modpost problems (didn't let my build finish before
-> sending...), this one should be better.
->
+This can get cleaned up to remove the part about the minimum, it doesn't have anything
+to do with the actual change.
 
-Yeah that looks like it should work: the intrinsics calls are separated from
-the module init code that integrates with the kernel APIs, so that the former
-can omit <linux/types.h>
+> 
+> Keep the hour count in u32 and validate the upper bound in seconds
+> before encoding it. This rejects even one second above the advertised
+> maximum and preserves whole-hour rounding for in-range requests.
+> 
 
-Can you send it out as a patch please? I guess it is still a backport of
-said commit, only applied to a previous incarnation of that driver.
+First sentence isn't needed (see below), and second sentence can be shortened
+to "Validate scrub_cycle_seconds against the device advertised maximum".
+
+> The issue was found and the fix developed with OpenAI Codex while
+> testing patrol scrub controls. QEMU tests covered both cycle limits
+> and verified the stored value after a rejected request.
+> 
+> Fixes: 0c6e6f1357cb ("cxl/edac: Add CXL memory device patrol scrub control feature")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Li Chen <me@linux.beauty>
+> ---
+>  drivers/cxl/core/edac.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/cxl/core/edac.c b/drivers/cxl/core/edac.c
+> index 2eceee68c..1f88a2adb 100644
+> --- a/drivers/cxl/core/edac.c
+> +++ b/drivers/cxl/core/edac.c
+> @@ -327,7 +327,7 @@ static int cxl_patrol_scrub_set_scrub_cycle(struct device *dev, void *drv_data,
+>                          u32 scrub_cycle_secs)
+>  {
+>      struct cxl_patrol_scrub_context *ctx = drv_data;
+> -    u8 scrub_cycle_hours = scrub_cycle_secs / 3600;
+> +    u32 scrub_cycle_hours = scrub_cycle_secs / 3600;
+
+I don't see the point of this change. The change below uses scrub_cycle_secs directly, and the pre-existing
+check works with this as a u8 since min_cycle is also a u8.
+
+Thanks,
+Ben
+>      u8 cap, wr_cycle, flags, min_cycle;
+>      u16 rd_cycle;
+>      int ret;
+> @@ -342,7 +342,7 @@ static int cxl_patrol_scrub_set_scrub_cycle(struct device *dev, void *drv_data,
+>      if (!CXL_GET_SCRUB_CYCLE_CHANGEABLE(cap))
+>          return -EOPNOTSUPP;
+>  
+> -    if (scrub_cycle_hours < min_cycle) {
+> +    if (scrub_cycle_hours < min_cycle || scrub_cycle_secs > U8_MAX * 3600) {
+>          dev_dbg(dev, "Invalid CXL patrol scrub cycle(%d) to set\n",
+>              scrub_cycle_hours);
+>          dev_dbg(dev,
+> 
+> base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+> 
+> 
+
