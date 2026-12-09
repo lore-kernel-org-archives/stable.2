@@ -1,73 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820447;
-	b=BKzIw5V+NndRNjd65GN6xQ/eD5mmT4/KtwWSOAH7ZhmdAId1LRhA3kXSAk/baL+aEtL3
-	 9nmfBTRSIxelIcLUVNTBUo7vOessPKiJzZiRN3AELDHMulR1zYJi5p9FQlA1x51ZX3b4N
-	 O2izV1STkQNI3t9dOgGCZPXgRSIs1ymrXEIKiOqiMD3wqu6Q0TRo0Lafo1B3ER2SAC+9B
-	 iROKUr6feB6PTjirU3S5DMI/GORjTqpNUljwrJniFq6kGgdOiOG0Kpdjgx2kc1dMKfLdj
-	 6N/DZPS58RuD8aG/XXva7yzrDLcIpvDzp2eFj7DDX2PxXUOx+GEMHko1pqHxekSlzkw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820447;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=M2iKzWhcRRk7FOevEI0fPLpJdMfcAqBAkXjI3VPsxjw=;
-	b=VtsMY4Xn4C8gTivnc8ET4GhW5zliR/n2ptTUi2HvMnTq/fwbu0QRDwdi3Lf4FmOP0qrZ
-	 ztoPdLOa5f33OO0dOG5kttKtBUmzuFaXaoFcVr9ebP6fE+0xj9KjcvBzJVwvHow+89yM9
-	 i+Bn6zbXyMsIr+ngWK19VIoqBtTfBf637SybZz+Hyj48+7UF1hGWoqsP8OK2dgBPNXQJ8
-	 Mbber05bPTFU+a+Nwd81Ge0erPanl4IFr4tABbOuGyhvWrk5CpJFSoF6Z9MCQEGQAXCzT
-	 9Rp10M8vmVN7dycKG8QIjrUn0ev88sy2uqF4t4PIi6gEhXxL06gSskait1tGBCsBkSw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mjy+rzcG;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796820576;
+	b=ZE6ACj8mxnNl65/zLm9SC/36hOsZizCdkq/iBPmZavuXpgTeARcbynIpTiGMnZ5/KVaa
+	 Ko0KiOk1DPUvXq9zsF+HCn3oGHPfQIdgVvu4eZGkO1QABxKRXka8BBtfTqHXzJ4UXyg85
+	 LBrVrqAQoDgXcR/7mWlqWyLdguZE6HiOwCqs2vQnbMfmfhgNRwGVU9+Cd7FtGmCIEUO4U
+	 y6ysbIZ9EJeanOVyI/VIWUPL9xlC3uoZvbGiWJ5OKga5gkvEFXJfnIK0jVKizdPcbZp9H
+	 qafJxRKZhMD9VgJkK/XbBFZFkLzMDvHoYAyiCo5p8AJGlUZROuUSgsjqp6SCjeq3/qQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820576;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=dhWXMIfRtG8wS0a2nVFmUI/iwtzxdAS/7KCPALbhx9w=;
+	b=KnT9XmnmE7Gx3B277AQOU20CnhDbHc9MBPvLx0LvnWPtG6gt1a/ZMRgtImoiJQJQklsb
+	 ZjOce5OHD+7LQKpqkcRelYOdRcWBDI92uRpG1zrtHFwABjqmrF6Wux28A6ZF6PfVDPuG6
+	 RYoLTLn3yLwFyJbLKAlnRFpYcmeZFyClEZ9R16T3x8nB0A+EF0DV0cnMDgv073nQBGXov
+	 wLYw3ZdvsoRrHx3kIzRnNwgAFrn3TME87q2MTpizb6QoppYNPvdEqxQqXqw6MIZlMN3wq
+	 7gaml4viEpBibTr9JNfaGg0f1eYf/fWLTYs3icosyrkk7453g0YgDcGVHYuV/ujB2Jg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bp028651;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 004E9606A696
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 12:47:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 004E9606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7295F606A695
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 12:49:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7295F606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mjy+rzcG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796820446;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=M2iKzWhcRRk7FOevEI0fPLpJdMfcAqBAkXjI3VPsxjw=;
-	b=Mjy+rzcGOHGWUOlOf9HuyPKDaIcyb8g3Pms5ZacDB2eYdR7+L41xE34mxdTR5DENr4qYXK
-	8SubHM8X1VJoSy0F67jG3zpoNgIrd2VYVCCgGtF12SblF90RzvwHkBKDpfgcvHNm7cMJrb
-	XawVjzylLFsck58GuBvAcemYrKrmP/k=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-333-xPggWU9XMcu3b05gn3zDPw-1; Wed,
- 9 Dec 2026 12:47:21 +0000
-X-MC-Unique: xPggWU9XMcu3b05gn3zDPw-1
-X-Mimecast-MFC-AGG-ID: xPggWU9XMcu3b05gn3zDPw_1796820440
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 928A2184552F;
-	Wed,  9 Dec 2026 12:47:19 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 3386C19560B1;
-	Wed,  9 Dec 2026 12:47:15 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org
-Cc: Sean Christopherson <seanjc@google.com>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Kai Huang <kai.huang@intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH stable] KVM: x86/mmu: Reload MMU on *every* page pre-fault attempt/iteration
-Date: Wed,  9 Dec 2026 13:47:14 +0100
-Message-ID: <20261209124714.200120-1-pbonzini@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bp028651
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5ffcf160dso582127c88.1
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 04:49:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796820574; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YYH2E5qe4dEdmmPY26mAoIaLWOt7z+YWvju4f1Rl5x+lqkPU9OGVOZfY+RsamBZqj3
+         sKqtbSP0SrgqoSCB5l/XkO8FsZlTBGuTjNCn+cOIvYM7z6+jApTTrcbFlpjR4I/1sTEu
+         sRdN95IPGVMQ4JPCMClSvlSoORQrhHrT3BJeLA8Du5CJ1kqQV3Yvf3Pi+X0JoC45TbTn
+         aGdp8lWdhP07ez3D5ZEvwMUyy6YUBYg6dZteiqXERMv0mNPHcgP1El9+4Fy7TJ8HvIKF
+         t1L395Tc4T87IzXdvM+WrAv5K97jSlHLNktqEfHPodsd28aFLfe7oJ5Z77mXH/CoiDyl
+         d3+g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=dhWXMIfRtG8wS0a2nVFmUI/iwtzxdAS/7KCPALbhx9w=;
+        fh=GAGXwV5MPx6pcd04dCnORqEdisiy2jqSMJmp1mSDC30=;
+        b=BNl0vWo3EofOpc/sqC0pyJ2KqsFSC0HPkS5mu0zZlBdH5Znr6GHrbpRPA1Dsoij1hB
+         l1GpygVhLyySdItOm2dCEeiJeR/ElP8c49d2iLGy9laW2iQHMA50y6eRMtCyL4zGUz0u
+         eT+EsSUiYi7/hbnJxmrU8hwhsQ8EUBK9f0i4saYNveTGeB8rZsXJ1SE9xC0ZadwcQ56w
+         YqlfL+rxk3vQKpn/w7LCo7yKtGJ2y7QUXx89uTR3sSQmyU28zJSUdG8bRPfwD9gECzNY
+         JGFyRR2xoUORqykyr+F0vV9yNxuLfcgC/70SF6FDhcJBp8f9J1dg/gLWn1/y3OEv/nrX
+         IHrg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796820574; x=1797425374; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dhWXMIfRtG8wS0a2nVFmUI/iwtzxdAS/7KCPALbhx9w=;
+        b=bp028651cIOM6uoXcnXS6t9EmKEudOxwJzkjyBq00QqyxxVoxNG6mTRRY01pgoFmt8
+         V8XUZO/bn4tAfeBE9nBS0m47FBsz7PzBIpZFYBk/yk+xYfsg7b6fhpYpsjyVm3A0i5tn
+         v5MdAIhgOZD1S3P0cpA48sgtXel6og3pO6naozwGBy06fDeHvDXRy6aY2egZyNnsrEO/
+         wW6qoOM4E82HSNWdrNMEE9WE+cLMj1fgLhJqytfcGJz8IQAym6128hIm4TlYQjPcBDEU
+         FbX2HThEWXhKd4YSFdqrCSUWkN9pzDXALQcy5ShySAz26TkKhUmKbjaMzUoE40vfabs/
+         zdOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796820574; x=1797425374;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dhWXMIfRtG8wS0a2nVFmUI/iwtzxdAS/7KCPALbhx9w=;
+        b=bp34ZuPDf1WS9OQ556+KW9uifKCPs7AQx5E0UjE1wz2wZyNoGBCnj65FtFqePDmPha
+         r0GWAI+MsX3+ZhCM69G6ZJPybK0IBS4xivS6lSBeVl6lDi2bhj8yq/dG8le4y8eCZeZx
+         aoHytOqxtucBjiu+Mamk1SLQiex2doGW91n6lKTn4MIleWJa87MTyIYoFRJiDpkd7Z/0
+         8QC8hsx4VpsjD39djpxKkgZ7o2rIAnO+h9UEVhY8B6tI4H7/i2QCCZNoptZqjYz3sHZ7
+         LKJf2KhodJJIpAuroj0y2or/mpIcfXDCO6erRW8OZJg7HyyEkQi+LR4FvZnOPPHne0dc
+         5x+g==
+X-Forwarded-Encrypted: i=1; AL+hErHpIYoztn9qAC9rqqmCK0iyMVOHh3jnHcGD6BIOIv9a2oD1f1J8n688FhITTSNbK763kA82uJA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8z396z4av/X/c4d7K1FH1BVMT0O34HM2L0FZfaE80KrCU00SzP
+	YmslreUcQbBCNZNE+1lVL7RqeOkP5qCO5Kmf81ZmYUTNJUYCulJoXOCKFMzPC1zMUKLoPl86wUZ
+	NYzh6mhqFlVAJG3Y/qkP6C6/EVpm/t+X8BpgFoDJL
+X-Gm-Gg: AZFdTZfuXt6uz/qLCpHwfjSTyXYY5SaEzVi8DtolLy26Jr98mcJdXQjwUvjMI9M75QI
+	IwivqagLxH1CDsblc4cDT96GrLmxRhm3jd32ygCJfR7BFqZrnwZlL8IBgYRqw6TXxQofSRokBJc
+	KbhoSYQ68ZdlN44WFVhT2nTQfSjsrJRf9ZD5sZNHv3dSM7gfHTvzpAV2scZHz0Xke9C4IlzVz48
+	5v2vpYzBlPsl7sZ5osKRlnqd28N8+BYvIRZXYT7d8kFE874Jnja+j6J2WdgD80Y0NToo/+5Bcp6
+	E9fONLb+LQ+XiBn7HqLBbuwXHeUBPuEyRmDOOhvWXmTuCl5CfyjQZ1E5ScOdyJEr75Qgh0n3eMG
+	F3lv5txbNFNN2FXY8vH+WeMp3oKlyRc7Fmk+GaKuwmkASwN3H/aFULtwGox37VfRsE6Fx8RMhkM
+	TnSWD8nW2ZS78K
+X-Received: by 2002:a05:701b:250e:b0:1b5:c931:c2e with SMTP id
+ a92af1059eb24-1b5fe82cf48mr2116158c88.17.1796820573528; Wed, 09 Dec 2026
+ 04:49:33 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,100 +105,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+References: <20261203092728.157806-1-hao.ge@linux.dev> <20261203092728.157806-5-hao.ge@linux.dev>
+ <axksD0r1AqjKsBUx@milan>
+In-Reply-To: <axksD0r1AqjKsBUx@milan>
+From: Alexander Potapenko <glider@google.com>
+Date: Wed, 9 Dec 2026 13:48:55 +0100
+X-Gm-Features: Aa3M54pwo0t6_g6hOTKrSUrEE2WKNsFRNBT_Wpy_9tU-dzdsBEZc3FKwYnbXXgs
+Message-ID: <CAG_fn=X4=u-84Gbc7yj-78+qv5KnO4-giKVyx22mZ5bwm6BGtA@mail.gmail.com>
+Subject: Re: [PATCH v6 04/10] mm/kmsan: fix the metadata cache flush ordering
+To: Uladzislau Rezki <urezki@gmail.com>, Hao Ge <hao.ge@linux.dev>
+Cc: Suren Baghdasaryan <surenb@google.com>, Dev Jain <dev.jain@arm.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
+	Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>, 
+	Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>, linuxppc-dev@lists.ozlabs.org, 
+	kasan-dev@googlegroups.com, linux-mm@kvack.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Sean Christopherson <seanjc@google.com>
+On Wed, Dec 9, 2026 at 11:23=E2=80=AFAM Uladzislau Rezki <urezki@gmail.com>=
+ wrote:
+>
+> On Thu, Dec 03, 2026 at 05:27:22PM +0800, Hao Ge wrote:
+> > kmsan_vunmap_range_noflush(), kmsan_iounmap_page_range() and the
+> > error cleanup of kmsan_ioremap_page_range() all call
+> > flush_cache_vmap() after the page tables were cleared.
+> > Documentation/core-api/cachetlb.rst is explicit about the order.
+> >
+> >     6) void flush_cache_vmap(unsigned long start, unsigned long end)
+> >        void flush_cache_vunmap(unsigned long start, unsigned long end)
+> >
+> >        The first of these two routines is invoked after vmap_range()
+> >        has installed the page table entries.  The second is invoked
+> >        before vunmap_range() deletes the page table entries.
+> >
+> > Switch the teardown paths to flush_cache_vunmap() before clearing
+> > the PTEs, and before the metadata pages are freed: a dirty cache line o=
+f
+> > a freed page may be written back after the page has been handed out to
+> > somebody else. The iounmap side does the flush inside
+> > kmsan_iounmap_pages(). The successful install path of
+> > kmsan_ioremap_page_range() keeps its flush_cache_vmap(), as it runs
+> > after the install.
+> >
+> > Fixes: b073d7f8aee4 ("mm: kmsan: maintain KMSAN metadata for page opera=
+tions")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Hao Ge <hao.ge@linux.dev>
 
-[ Upstream commit 355323a4dc945d0176f54c324aa44943820f932f ]
+Hi Uladzislau, Hao,
 
-Reload the MMU (which is a nop if the MMU doesn't need to be reloaded) on
-every attempt to pre-fault a guest page, i.e. when the page fault path
-signals that the caller should retry.  If the synchronize_srcu_expedited()
-in kvm_invalidate_memslot() completes before kvm_vcpu_pre_fault_memory()
-grabs SRCU, but kvm_mmu_reload() in the pre-fault path completes before
-kvm_invalidate_memslot() triggers x86's "fast zap all", then the pre-fault
-task will reach kvm_tdp_page_prefault() with an invalid root.
+The code change looks good to me: calling flush_cache_vmap() after
+unmapping was a copy-paste mistake.
 
-Attempting to fault-in memory with an invalid root ultimately puts
-kvm_tdp_page_prefault() into an infinite (breakable) retry loop, which
-manifests most obviously as a hang in the pre_fault_memory_test selftest,
-but also eventually causes RCU (SRCU?) to complain.
+But since KMSAN currently only supports x86_64 and s390, where both
+flush_cache_vmap() and flush_cache_vunmap() are no-ops, we probably do
+not need Cc: stable@vger.kernel.org (and you can mention in the patch
+description that there's no current bug per se).
 
-  INFO: rcu_tasks detected stalls on tasks:
-  000000000cda47bd: .. nvcsw: 6/6 holdout: 1 idle_cpu: -1/25
-  task:pre_fault_memor state:R  running task     stack:12696
-  pid:95588 tgid:95588 ppid:95584  task_flags:0x400000 flags:0x00080801
-  Call Trace:
-   <TASK>
-   lock_release+0x4e/0x320
-   __get_user_pages+0x546/0xcd0
-   up_read+0x1b/0x30
-   get_user_pages_unlocked+0xee/0x350
-   hva_to_pfn+0xd3/0x3d0 [kvm]
-   lock_release+0x4e/0x320
-   xa_load+0x5c/0x170
-   xa_load+0x14c/0x170
-   __kvm_faultin_pfn+0xd9/0x130 [kvm]
-   lock_acquire+0x65/0x2b0
-   lock_release+0x4e/0x320
-   kvm_mmu_faultin_pfn+0x1e1/0x690 [kvm]
-   gup_fast_fallback+0x63e/0xdf0
-   kvm_tdp_page_fault+0xeb/0x140 [kvm]
-   kvm_mmu_do_page_fault+0x12e/0x200 [kvm]
-   kvm_arch_vcpu_pre_fault_memory+0x16e/0x200 [kvm]
-   kvm_vcpu_pre_fault_memory+0xc1/0x1f0 [kvm]
-   kvm_vcpu_pre_fault_memory+0x116/0x1f0 [kvm]
-   kvm_vcpu_ioctl+0x3a4/0x6b0 [kvm]
-   clockevents_program_event+0x5d/0x170
-   __se_sys_ioctl+0x6d/0xb0
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-   do_syscall_64+0x10a/0x480
-   __irq_exit_rcu+0x8e/0x140
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-   </TASK>
+With Cc: stable dropped:
 
-Fixes: 6e01b7601dfe ("KVM: x86: Implement kvm_arch_vcpu_pre_fault_memory()")
-Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
-Reviewed-by: Kai Huang <kai.huang@intel.com>
-Link: https://patch.msgid.link/20260826164214.756512-2-seanjc@google.com
-Cc: stable@vger.kernel.org # 6.11.x
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
----
- arch/x86/kvm/mmu/mmu.c | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+Acked-by: Alexander Potapenko <glider@google.com>
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 87518f238e5e..786ddbc30dd5 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -5061,6 +5061,10 @@ static int kvm_tdp_page_prefault(struct kvm_vcpu *vcpu, gpa_t gpa,
- 		if (kvm_check_request(KVM_REQ_VM_DEAD, vcpu))
- 			return -EIO;
- 
-+		r = kvm_mmu_reload(vcpu);
-+		if (r)
-+			return r;
-+
- 		cond_resched();
- 		r = kvm_mmu_do_page_fault(vcpu, gpa, error_code, true, NULL, level);
- 	} while (r == RET_PF_RETRY);
-@@ -5101,14 +5105,6 @@ long kvm_arch_vcpu_pre_fault_memory(struct kvm_vcpu *vcpu,
- 	if (kvm_is_gfn_alias(vcpu->kvm, gpa_to_gfn(range->gpa)))
- 		return -EINVAL;
- 
--	/*
--	 * reload is efficient when called repeatedly, so we can do it on
--	 * every iteration.
--	 */
--	r = kvm_mmu_reload(vcpu);
--	if (r)
--		return r;
--
- 	direct_bits = 0;
- 	if (kvm_arch_has_private_mem(vcpu->kvm) &&
- 	    kvm_mem_is_private(vcpu->kvm, gpa_to_gfn(range->gpa)))
--- 
-2.56.1
-
+Thanks,
+Alex
