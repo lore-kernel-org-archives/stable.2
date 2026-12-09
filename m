@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841339;
-	b=dCGEYMra6OrrnRBVVmZd0ZNX6qHKgZazzPfXCy4mJiA/b2uuZYZMoTuTiSAHEP8ng2tB
-	 9eQcBkCZRHSC3k1tyJbTvx6pX3wIOvgN5NEhvNF6j33gApamq/bA96UOAb8IIDzgMAT2e
-	 o4EEfcT//28jWMZ/arrsMsh3RI5mXeF5JBXkZQ4QkdRbJGNC7GGq2fxtiI5PM4T4RUXR9
-	 oriIV7wDfEQkkrOGkleuvMelhdXPaiogOKcb3vzBWPA1bysSKYFUZmsI3XEPzniqOT10o
-	 CkwRFL488SMzWV8uDxAw0MgUEt9cywmMskmJfLDOcrNwIjKnp/1PbzJaw6Udg8/2FOA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841339;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=h4mwVIBI15pnG/smOJaEdPkqmrrJM3Jpb4kDiGwjtqA=;
-	b=y2QsnzIz63HlYoPN08Qky4RLdcs9sdfcGljMWXsbivNGLisGoSSeQkRu5q3czST7umot
-	 MCK2MuxFJXc6Q9Q0nGW0IR+gdYWf/po9QlqmiU9TZMk/mMJidGa47GIhZ+Z70dR0MGH8s
-	 yQfBhYKwWjPL0by9rMu/ZVSCUhS3ivymqCbxI50D0YPQmRLOwlmCVX1eRRN4B4bBV/zGJ
-	 DWil2BTV4hBO1cUeciIt/TfOkqsDEtq+xu5Q1AzTdzVGrN8muO3aR/5N8h4xVEeg0n6G8
-	 Cmc9gEcD5gmbtLosgtruojqUd3elurxRuB/F3D9xBuc4PasivgYS+/JHX5KMgb664Wg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PYjwCmrN;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796841584;
+	b=pnMVBaB7KORPRDtOV+E/H4S/sFHKa4eckaUwsXLiNI1FYaKQXY/sJt85MeJg/HXnVmgg
+	 lZNRCkypxHa51bPO8xs0YhKH4BS0+SrRE39Jbmd/uPpIrXeBE8MYSs/bfvY5edxHyqVDj
+	 Yj/oVMVKtYgAc4UFLtR29TXfXQJSlarSJPMCMmdlrAC7XrEcPDQqFpF88U5+KGtpJ7dKA
+	 Juz6BdtmyukIRZIpgyGuDOexfK7t07MyMBzOsSW7Rvgha+IC/Kr0JolyVrbUSBBujmNjc
+	 jj1SOBqwBZjxg03NdvmmAzZc8iMTjE4T07WkQ/+mTAt9uFPPSTvNA1ZNDp8ugJ1Ztxw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841584;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vewXkYh73IaNREB5XrfjgScPmIE27G1sc0u3KxihXb4=;
+	b=cJR9dpQtDHx6lLpK8rFiH3rviY5bGCZlj7v8gxCbyz+vspDcgq8oRCARpXA2Els68Ek4
+	 LaFPhjG0huzeFRAoWEPWkMACngnjR/uC1TCszlKgBelSWVT7Q2Bqc+4OzSpb/ij9QAHk5
+	 my2xUMDblgQOAHvo2VlfKRb4ilOJTfS5sPlf7isrzUzqL7klqfs35J52tdLrvcEi5Pa/9
+	 Poxxb9nY8ZZ0J/e/I3sM1fhm46pMHkbBejoe2bhARGdXSnFU4cWMZYbaxXb4ScjIFtrxU
+	 7NZRwGiJP3veXpWXppi2DjgZb9crQFm9DPNuVubgkfR4JXmK/rk7j5ZfB/fHM96NdLg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIt0xgKV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F985606A31A;
+	Wed,  9 Dec 2026 18:39:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIt0xgKV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796841584;
+	b=ENtU5YrrVVqaD7q0lx6IJpK4qzsG2Mx8bSU6S/a6JwoHoQMjzrrEkjl1gta3jl2ePkD7
+	 mr7CMDx7PEqt++Gd7pPDR9B/jOa69PAkybnayexRh2TB8Ey6ibw5x246HrdJqO2sED1/E
+	 Lr8zTTakXPu6jJUn8J0nJt1x8zP90EQKjcsojzvliChvxosaoqVElRttVH1rvOS8YJUU8
+	 dG9k9zjw6xvY2/WVmeUThQaxZmfe5qHNUP59PIV83slKWDh3ehPcgrb1MjmSpFbz3mXwL
+	 df7VfjK82e7Qxwb/a3Q98npjNQO7ggh6aPWuNffEiqlMeGxsljmxyDzgAITY6t9SN4A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796841584;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vewXkYh73IaNREB5XrfjgScPmIE27G1sc0u3KxihXb4=;
+	b=XifZ66hEsuPEMizkWiMYQxAJVOt1BOIzBQ5rH8pMW0d1xN76cffxhA4F0zuV8fnaskB9
+	 v5hFDWdfYwapSW5HlgWrrEvvPPZoOaaQ+75HzSu+dwMhLcXCng56zrTMN0AlwJO81qgvc
+	 cazaA8Ta07PYdiys3gNBKNmrLdkUD+rTdRUAjO+sqgxjhveXYbOFVmUfEW/7SzBdRSSg9
+	 wqUv1SIKZw2MQ4iC7j7USwVTBQ6hWk7L7bjtZFryE35z/YbnjXTvIXhR7Maw+utByC/8O
+	 +e6Z2LRM46lQWxtx+MJCG4NDWjyXRHzeOQLK62zsF1QdR8069UMKeFKVh3f6Xw/zAnw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF50606A686
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 18:35:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDF50606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PYjwCmrN
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38190551625so1947017eec.1
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 10:35:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796841338; x=1797446138; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h4mwVIBI15pnG/smOJaEdPkqmrrJM3Jpb4kDiGwjtqA=;
-        b=PYjwCmrN6aC5RN++e6eG2u6zSomOH94Rwq37bdUBeJsakuZyNSRHQabx3pEB4GIoKs
-         KH+H50S+CXITU2Fub3wLmLg6NKZxTvliNpN9tzoF0q6c/TEk0w2v+bEGU5PvBv78fqhh
-         dDQ/wc5NE56nav/BSEGB+cRT4ss4eIRggEp2G+e0fNmPUrpyYpSYTBNPykzsgZLm9deG
-         T8JmMKHi7De+geqeI78ZCsyRlQzPQF+0mVGJqscJ0H/w00Mb0gREdR/9EMt3CnBrILHs
-         PeBS6t9C9uDUj+EJdfXCctDjExT2gqe23T4mnSRBY2XogXaOhmrHiDWsKFyBphLz0ui8
-         yKGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841338; x=1797446138;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h4mwVIBI15pnG/smOJaEdPkqmrrJM3Jpb4kDiGwjtqA=;
-        b=bS89ziL6IUc/Yqg8yPjN+CmXdN5ghoTX916myDmPnCFSdtr0Nt7Qx7GDmNO3gJrSFU
-         v2u42WKyC7IWudFY2OBS1lEOwa9LG8PIaRXUrjZL22ByA1ZTyv5JmQt2W3kFt+EGuxRh
-         06jvaY8vNW0YJ8DeIRarji7CIXH8116CQcQJ0jQKN6+t252PFzkyFlBQlfKlQMBf+GRK
-         dYLKnoTXKHZwI6ZViKRH0wfv3bNKJsiEzH/zz39/2faEhuzAq+vYNiL3PYOaGuqC0izq
-         lCvnEGXN1FPh+ohusZEs09RtLNhjKy5QQSLZ1qLn5ikRMVJr++dK/1VNHrAeunbIch1a
-         qAag==
-X-Forwarded-Encrypted: i=1; AL+hErEDTh7jgeQESMljxLoMyBjbbO/ipExiiDSP/9gabbmgO1LSMQcmcfA28P3d11k29T66Hcm0hH0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPXtO0980hgE+XCFS7gNVx/VOSmFQo4C38gpYJdZODgwrPeRwf
-	t/oB0wDhfdIL5z4wr2Smsw5KwBx4iBrOIHFYA2Q4u490YBQ/ghUWqnHV
-X-Gm-Gg: AZFdTZfkec+rbwWumqE6Y0t89YwyHQTBLnHtacTRglSCAvHVJAKVhyWghW0bK6wEV92
-	cdH++Gz4TxZ7Sp0IvYGv1cHFlTmxUZHTgQevpww4SjYvLXkDlAM7qzPN02SxwG0Stec+ZJ1joYc
-	L/AdIIkNEzdX31bZ085bfVOA9Vj8WXel2mq36KjiYrBTFdvWoXy834TWRf2JuOGkGmQJOexQPjz
-	aWNIQ0m6KmN3iiUn6lFkQwNzEgionloaMCU/1y4+LFn2tbQ3Vj+CUQrEbiGU6fI+5jE2JsReXFS
-	TXvO1msOCcAluX1HpvnYUa4IPUsqtuYW5nOcg2y5bcTZAm6Zna1ckztQ6VmF9ALILxBrKQoafBJ
-	DoE+RPebBWo/nrfqzUKDG6POm7jtq17XA4+w6BZeDAXiEH5nju69BKQvzN0yjZ93faMgz0zsuLg
-	SEFK/bzQBvkqB8EXfKTn/+GN5MD9oLtx0YMRidP8hT/dpGsJyYBbdMz4/Luvr0+I5TWPT19GH11
-	rQSOYVBWWa9qETMu6eMcEBBjJuJIKK0Es4PVRQvahF/ZWr/+p4TsI/AAG9GsdFFS8FeDN/7Z8NF
-	25FBI+KAZ0jqEYXDKc4wyJ/bEv84Q1CrvRHWFtHuTh60
-X-Received: by 2002:a05:7301:fa18:b0:389:cbf4:eb31 with SMTP id 5a478bee46e88-389cbf4f57dmr694077eec.8.1796841337794;
-        Wed, 09 Dec 2026 10:35:37 -0800 (PST)
-Received: from jin-INTEL.cs.utah.edu ([155.98.68.8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6b06bsm11302471eec.12.2026.12.09.10.35.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:35:37 -0800 (PST)
-From: Jin Huang <studyjinhuang@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Harry Yoo <harry@kernel.org>,
-	Dmitry Rokosov <ddrokosov@salutedevices.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	Jin Huang <studyjinhuang@gmail.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] samples/cgroup: fix iterating over inotify events
-Date: Wed,  9 Dec 2026 11:35:08 -0700
-Message-ID: <20261209183508.704693-1-studyjinhuang@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id A92831F0092B;
+	Wed,  9 Dec 2026 18:39:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796841584;
+	bh=vewXkYh73IaNREB5XrfjgScPmIE27G1sc0u3KxihXb4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=dIt0xgKVUo74JN1bqjt4oiPxmu7fmP5W1dxw9zRzR2MZBnwIYz4/UUOyNanHWxIwC
+	 IOIZSMGkqi040bp6QLGW+7011v2u8ews0+tlFCx68xJhGcI1aTME6rZrtQWC6gJAej
+	 oB/pfzct2LGxRwEtfS+iQZBbg63RHQqEUczbGRDxHnO/XkVXJWsVU7dU2Qz+qt72sI
+	 bYyaQur+gv+cPUbJid/FFi9kfG/SlMwi5zURtf1APvZ0rE7KMitHPJdy91r65z3Cop
+	 6QBHWxNS/hi0gJtappJfkd8DZ58Gw4zHxrJ6kCiU3SBeKisA8K2FZNNygv1Evv8khE
+	 sYO6QIfMjG7Tg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0D78151AD2;
+	Wed,  9 Dec 2026 18:39:43 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Date: Wed, 09 Dec 2026 19:39:43 +0100
+Subject: [PATCH] ntfs: write-protect the end-of-file page when a write
+ extends the file
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,73 +83,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-ntfs-write-pagecache-extend-v1-1-d637b8a31106@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNwQ7CIAzG8VdZeraRcWCbr2I8ACujHuoCqEuWv
+ bswj/8vza87ZEpMGW7dDok+nPklNfpLBz5aWQh5rg1aadNrNaKUkPGbuBCudiFvfSSkrZDMOOj
+ RTGoyQx8CVGFNFHg79fvj3/ntnuRLI9uFs5nQJSs+tqnh1/ODVBKO4we9mig0oAAAAA==
+X-Change-ID: 20261208-ntfs-write-pagecache-extend-7286909671ff
+To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Baolin Liu <liubaolin12138@163.com>
+Cc: ntfs@lists.linux.dev, stable@vger.kernel.org, 
+ Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2172;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=VKtqvWl/hdeEWKJAat0PhjMjzf+34gNZiloulgISsVE=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzJBXmf9HWYlJZtP7REp35ix7f5XXVVGeEzHAUn7fz38
+ doS0WnpHaUsDGJcDLJiiiwd/2+E+IR8+7QsTqsPZg4rE8gQBi5OAZiIoxsjw3On1b9zWUyatCY9
+ t8wVebHRJ81/S76d2n6r/lImtQr5lQx/hRo+vVkVtVT9KvcTyUCr2827DkQs6TtUGXW0LEt1gns
+ tCwA=
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
+Content-Transfer-Encoding: 7bit
 
-monitor_events() walks the events returned by read() on the inotify file
-descriptor with:
+From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-	event = INOTIFY_EVENT_NEXT(event, length);
+ntfs_expand_for_write() raises i_size through ntfs_attr_expand() before
+the write copies its data, but does not call ntfs_pagecache_extend()
+as an extending truncate and fallocate do. The page that held the old
+end of file can then keep a writable PTE, so a store through a shared
+mapping into that page past the old end of file does not go through
+->page_mkwrite(). With 512-byte clusters the stored byte reads back
+as zero after a remount.
 
-INOTIFY_EVENT_NEXT() decrements length by the size of the current event,
-but evaluates to (event)++, i.e., to the address of the current event,
-which is then assigned back to event. So event never advances: the first
-event is processed once for every event in the buffer, and the other
-events are never processed. Moreover, incrementing the pointer skips the
-struct inotify_event, but not the name that follows it, if any.
+Call ntfs_pagecache_extend() once the size is raised.
 
-The listener watches a single file for IN_MODIFY, and inotify merges an
-event with the last queued event if they are identical, so read() only
-returns several events if an IN_MODIFY is followed by IN_IGNORED,
-IN_UNMOUNT or IN_Q_OVERFLOW. For example, if memory.events gets modified
-and then the cgroup gets removed before the listener reads the events,
-it reads IN_MODIFY and IN_IGNORED, but it processes IN_MODIFY twice
-(failing to open memory.events of the removed cgroup each time) and
-never reports the IN_IGNORED event.
-
-Make INOTIFY_EVENT_NEXT() evaluate to the address of the next event,
-which follows the name of the current event.
-
-Fixes: becf65296035 ("samples/cgroup: introduce memcg memory.events listener")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-931fcb88-b5ed-442e-a32b-f2bdfd007822
+Fixes: fbd74e665e18 ("ntfs: file extension before write submission")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
+Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
-Tested on x86_64 (virtme-ng guest running mm-hotfixes-unstable): the
-listener is stopped while an OOM kill in the watched cgroup modifies
-memory.events, and the cgroup gets removed, so that after SIGCONT it
-reads IN_MODIFY and IN_IGNORED at once. Without this patch, it processes
-IN_MODIFY twice; with it, it processes IN_MODIFY once and then reports
-the IN_IGNORED event ("No IN_MODIFY event, skip it"). Likewise, with
-fs.inotify.max_queued_events=1 and two OOM kills, it reads IN_MODIFY and
-IN_Q_OVERFLOW: without this patch, it processes IN_MODIFY twice; with
-it, it reports the changed counters once and then the overflow event
-("Unknown inotify event -1, should be 1"). A user space test that walks
-a buffer of events with and without names using the macros from this
-file visits each event once with this patch, and the first one eight
-times without it. The patch applies to mainline as well.
+The reproducer is tests/mmap_store_after_extend.py
+in https://github.com/xerrni/linux-ntfs
 
-This patch was prepared with the help of an AI coding assistant (Claude
-Code), which also wrote the reproducer and the test.
+On ntfs-next it loses the store in six cases at 512-byte clusters, and
+with this patch all 95 checks pass. The patch also applies on top
+of v7 of the delalloc fixes, with the same results.
+---
+ fs/ntfs/file.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
- samples/cgroup/memcg_event_listener.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/samples/cgroup/memcg_event_listener.c b/samples/cgroup/memcg_event_listener.c
-index 41425edbd88a..a74ad2d1f549 100644
---- a/samples/cgroup/memcg_event_listener.c
-+++ b/samples/cgroup/memcg_event_listener.c
-@@ -23,7 +23,7 @@
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 31ff35176e0..d52ad509e99 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -827,6 +827,7 @@ static int ntfs_expand_for_write(struct ntfs_inode *ni, loff_t end)
+ {
+ 	struct ntfs_volume *vol = ni->vol;
+ 	struct ntfs_inode *mrec_ni = ntfs_base_inode(ni);
++	loff_t old_size = i_size_read(VFS_I(ni));
+ 	loff_t prealloc_size = 0;
+ 	int err;
  
- #define INOTIFY_EVENT_NEXT(event, length) ({         \
- 	(length) -= sizeof(*(event)) + (event)->len; \
--	(event)++;                                   \
-+	(void *)((event) + 1) + (event)->len;        \
- })
+@@ -845,6 +846,14 @@ static int ntfs_expand_for_write(struct ntfs_inode *ni, loff_t end)
+ 	mutex_lock(&mrec_ni->mrec_lock);
+ 	err = ntfs_attr_expand(ni, end, prealloc_size);
+ 	mutex_unlock(&mrec_ni->mrec_lock);
++	/*
++	 * Write-protect the page that held the old end of file, so that the
++	 * next store to it through a shared mapping goes through
++	 * ->page_mkwrite(), as after truncate up and fallocate.
++	 */
++	if (!err)
++		ntfs_pagecache_extend(VFS_I(ni), old_size,
++				      i_size_read(VFS_I(ni)));
  
- #define INOTIFY_EVENT_OK(event, length) ((length) >= (ssize_t)sizeof(*(event)))
+ 	return err;
+ }
 
-base-commit: e5c9999bfe5331f468ac88b01dc7519575b46d05
--- 
-2.43.0
+---
+base-commit: dfefdcb22d581ba4606caf43720efbca72d6dd59
+change-id: 20261208-ntfs-write-pagecache-extend-7286909671ff
+
+Best regards,
+--  
+Ernest Borowski <ernest.borowski.git@proton.me>
+
 
