@@ -1,47 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.1.76.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836912;
-	b=ZUMpja99AXFrMgtvTAfuOdY1eZgv83NsuMW1xR9cPa8YeChT84Gcn8nEHUNVzuS39XOy
-	 1Pdf5UsPLUwcc9+1YTTakwoph29sV688UzdYNf5CYfg62AiwHU288+jOlvEaCcbvx6F+q
-	 9yfRj07zmad7FAY0ip0O6wlG128BTVjPmEntAjZWIwuOnYxPqJocB75WzsLEVONmcwKFf
-	 IlRdaVM33f2Wn/euo9N5h0r8hobR6lo7uz/fAnljMOQg9VIDMJJ72PF19LSFVcLQv3a+c
-	 JQ3XRJQHvRhnh+xLFZk+bLuxNH8CR2oTxroLDHshjxhWvN4T2H19UEeOizEfNcinCqw==
+	t=1796836925;
+	b=G4LWZdfHTUDo1Tfhrn9OF47Peq8patsutjICXkN8t2KK4PlO6wV1TOnOqRMRriuImBiv
+	 g3v98M29sBhLNpUoDBfApII0ApUPP34b54HuyZup+IOUNNoiV28TBAj8VEPEtrL8QCXR6
+	 PEvj+PVOpk9j+SdOj+NtA4EQ6l3v/ebN8jiUevfyJKKqR4CM3oImA0EwYGRbi3+b3fSQo
+	 Qq7L/ZKviKwZ5jBt54gzx3FPl2jPD+igNdhle/Ir88vkbJqzZaL9jJWSjuH1VBscNtIiL
+	 Cqnk/ZImwTt+cJ/17ybFxKhDa5o8pa03UhZdmjPyGNI1l9HHBs6QutYHGEg7ncO66xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836912;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Content-Type:
-	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To;
-	bh=B2mYoBxsr0eovz2syyYHzNXPCzBG1SyB/zF26xJFrTA=;
-	b=Czeqz+pBlB73pqIvlJuqL5vaGc38AmyQAT1fvAQj7LkHXIbfDMhDckuTflCR5+3A+tN4
-	 RJsqx/WQS9Ge6gzBqaDGHkx4o91Sson7M+pHokJ5T8+k/M1YxBvR65ymxYYvMF5GnV7EE
-	 SnK/9FpgSF+Lpz+rcWsjulrQrTXPtnE039bIncqrD73z+K60fhcdQjCAVESZF3q2izgJc
-	 IQWjutMSC8cd/9dotoWErwJSNE/iN+gVX112OgbQVnrXbNN1HweWym08SjHVutIkVV1s1
-	 RLEbTAN1hlJNhoSH/rtKn8YcLwt9CqsPzp3Y05jkdfJOTbVPSGQ1Z3+AcLYDxUgSMLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836925;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=0fZaGZLuKMo8hsQFtAU+KsI9hXarDfjuRIrkibaa8Uw=;
+	b=dcP4bCWWBK8ZJgBrEEEbUP835xy0uLZXOtc2xuz5mP/NPAcx4QIs69anIFh/dizZjgiQ
+	 U5pA2/gmaen1B7M4MElQSims4SuDFr40tuzCvxui3fEcBBopzDzJJlGCyvqCh+xmcmMfA
+	 ebcuq4iQZNOdUmjKnjgGyrNfQ6YTohlmLvkJ74vp5/97Qso974XrPhgyyJz8fRQ79u85V
+	 DAhBjFGCNdFfX1Bd90tkXh1fr3U2NNYMgFTn5xraPo0+7l0+OO3h7pbLEwqXZM5IA7wq3
+	 +y+902gQ2h0+d2kOPzl7wLfQALDjN0GZCTNWJkhnHyyA5qaXurOpC82EHVNhZFX++rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=terraplex.net;
-	spf=pass smtp.mailfrom=terraplex.net;
-	arc=none smtp.remote-ip=5.1.76.202
-Received: from hosted.mailcow.de (hosted.mailcow.de [5.1.76.202])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RFbVEiif;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 204F3606A31D;
-	Wed,  9 Dec 2026 17:21:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 204F3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=terraplex.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=terraplex.net
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=terraplex.net;
-	s=default; t=1796836902;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=B2mYoBxsr0eovz2syyYHzNXPCzBG1SyB/zF26xJFrTA=;
-	b=SBePB1mVp7/nCzzq2tq1ilvhn2CqNJluAD7xtAsSSZl5Zl/wCqTm9xiF+JulfvXS7L1Ofh
-	Nc35jsYjaHqeLp/HFTIGVl1fPppPGsY9AoYndx4Uk1H1g5lCEwQy0tLLYxo9sDOyPXtIYW
-	5I1n0XpwIVf4RGQHgvwios6S2jtXA1U=
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 75EBC5C004A;
-	Wed,  9 Dec 2026 18:21:42 +0100 (CET)
-From: Denis Marc Windisch <marc@terraplex.net>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F50606A68D;
+	Wed,  9 Dec 2026 17:22:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RFbVEiif
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46361F00A12;
+	Wed,  9 Dec 2026 17:22:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796836925;
+	bh=0fZaGZLuKMo8hsQFtAU+KsI9hXarDfjuRIrkibaa8Uw=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=RFbVEiifOyirmukc1oQ2T4H1hYLipcbiLETJAT5TkhbMkzcwpdmOznUcrQ+88LKH/
+	 gJLhfVKBQwfDJ1WKTNBR/R+jVWLx4xGynczSIctip9jYLPKPg9IMG6rVLvcc9LFssN
+	 VS1qqHT4bNw/nmjV4o6/GTmObyYrwUlfoSsr34DA=
+Date: Wed, 09 Dec 2026 09:22:04 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,
+	manfred@colorfullife.com,dave@stgolabs.net,david.laight.linux@gmail.com,
+	akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20251119224140.8616-6-david.laight.linux@gmail.com>
+References: <20251119224140.8616-6-david.laight.linux@gmail.com>
+Subject: [merged mm-nonmm-stable] ipc-msg-fix-saturation-of-percpu-counts-in-msgctl_info.patch removed from -mm tree
+Message-Id: <20261209172204.E46361F00A12@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -50,36 +53,66 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [STABLE REQUEST] mmc: sdhci-esdhc-imx: wait for data transfer
- completion before reset
-Message-Id: <2F7121C6-1A26-4BC6-9A43-61FEE3D094E3@terraplex.net>
-Date: Wed, 9 Dec 2026 18:21:32 +0100
-Cc: Luke Wang <ziniu.wang_1@nxp.com>,
- Haibo Chen <haibo.chen@nxp.com>,
- Ulf Hansson <ulf.hansson@linaro.org>,
- linux-mmc@vger.kernel.org
-To: stable@vger.kernel.org
 
-Hi,
 
-Please consider the following upstream commit for the 6.18.y stable =
-tree:
+The quilt patch titled
+     Subject: ipc/msg: fix saturation of percpu counts in msgctl_info()
+has been removed from the -mm tree.  Its filename was
+     ipc-msg-fix-saturation-of-percpu-counts-in-msgctl_info.patch
 
-  8ceb70c9f970 ("mmc: sdhci-esdhc-imx: wait for data transfer completion =
-before reset")
+This patch was dropped because it was merged into the mm-nonmm-stable branch
+of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-The commit message describes the problem on i.MX7ULP, but it is not =
-limited to that SoC. On an i.MX7D based board (Toradex Colibri iMX7 with =
-eMMC) running 6.18.y, a data or full reset issued during manual tuning =
-while a transfer is still in flight clears the DMA address registers. =
-The data then lands at the wrong memory address and the board hangs.
+------------------------------------------------------
+From: David Laight <david.laight.linux@gmail.com>
+Subject: ipc/msg: fix saturation of percpu counts in msgctl_info()
+Date: Wed, 19 Nov 2025 22:41:01 +0000
 
-We are carrying the commit as a backport on top of 6.18.59. It applies =
-cleanly, and with it applied the hang no longer occurs on our boards.
+While the percpu_counter_sum() values are unlikely to be large the code
+tries to saturate them using min_t(int, percpu_counter_sum(), INT_MAX)
+This just doesn't work since the high bits are all masked and then the
+(possibly negative) value assigned.
 
-The commit carries neither a Fixes: nor a Cc: stable tag, which is =
-presumably why it has not been picked up for 6.18.y so far.
+When aggregate System V message queue usage exceeds INT_MAX, MSG_INFO
+returns wrapped statistics instead of saturating them.  At 2 GiB of queued
+data the byte count becomes negative, and at 4 GiB it becomes zero. 
+Consequently, ipcs -q -u can display an enormous used-space value or
+report no queued data despite substantial usage.  Monitoring programs
+using this interface can therefore substantially underreport or overreport
+resource consumption.  The bug affects statistics; it does not corrupt
+queued messages or alter queue-limit enforcement.
 
-Many thanks,
-Marc
+Replace the min_t() with a plain min().
+
+Link: https://patch.msgid.link/20251119224140.8616-6-david.laight.linux@gmail.com
+Fixes: 72d1e611082e ("ipc/msg: mitigate the lock contention with percpu counter")
+Signed-off-by: David Laight <david.laight.linux@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Manfred Spraul <manfred@colorfullife.com>
+Cc: <stable@vger.kernel.org>
+
+ ipc/msg.c |    6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+--- a/ipc/msg.c~ipc-msg-fix-saturation-of-percpu-counts-in-msgctl_info
++++ a/ipc/msg.c
+@@ -504,11 +504,9 @@ static int msgctl_info(struct ipc_namesp
+ 	max_idx = ipc_get_maxidx(&msg_ids(ns));
+ 	up_read(&msg_ids(ns).rwsem);
+ 	if (cmd == MSG_INFO) {
+-		msginfo->msgmap = min_t(int,
+-				     percpu_counter_sum(&ns->percpu_msg_hdrs),
++		msginfo->msgmap = min(percpu_counter_sum(&ns->percpu_msg_hdrs),
+ 				     INT_MAX);
+-		msginfo->msgtql = min_t(int,
+-		                     percpu_counter_sum(&ns->percpu_msg_bytes),
++		msginfo->msgtql = min(percpu_counter_sum(&ns->percpu_msg_bytes),
+ 				     INT_MAX);
+ 	} else {
+ 		msginfo->msgmap = MSGMAP;
+_
+
+Patches currently in -mm which might be from david.laight.linux@gmail.com are
+
+
