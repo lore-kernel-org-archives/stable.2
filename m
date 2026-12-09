@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796814684;
-	b=WGw7AqNzqS2bv8ZGGSM56nHJF5/f2FiMHQsMuXeTyzPeVCmkYXjzX5V7CovEjyrXIb3B
-	 74wBmEsdnY0vLPCgn2m/ddIikhWdmk8j4+AbD5HSGTYHTIYtvZZDcB/oBt2ddlMAiS0pW
-	 b/e4/KhwNw7mc3K94Amhlhtv9DuiGFsfJ5FkMZ+859/ECnMDCNLJHjwfn7Q3S4orXC48K
-	 caPGNpgWsxEyVNH3mpDOeBdsszbP5IrZUMd5/kfps7Mf12DQh9J2gqicT7sscGNABSS7H
-	 VPR+kY4ANSBfD4JTeX1DXITZLDQgBSwSRaEuvaapX24/dm3DSktNrVSU/b6lIoTlvSA==
+	t=1796815485;
+	b=fkIVwQMkfcyODDEHc4yAEBesu4BoR9QWT7fdoVpLHGf++NfiS8VEvuCiZthJld7IOt0D
+	 iBqFViG1qyp6J/KHqnOOhDiYhnbEVbEaQl76QxpgIp6z2PXp4rYpJhufVHqX79WZXKVPq
+	 TE8zM7/Yzp/8mRmyy2+Oi+L+gKSGhGU/2LafKznZIYn5c3CTRTfSnrE274leyElaP3lsH
+	 +4iNfIubxNHKC6RAccZHeVV/doMlYCdSePo1BVfM15Ns8fUo2Z8ccH64KgIeWD9bqHBFh
+	 qht/pr4YVPUnY/3Kg4WwpQHdKtkQsRlBYYc0B//XkIkST+HYbbuyN/Jj0jTucwAi9pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814684;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hh3Muc97m3VHansU+0OtUKUfIJu6kKA3tJMMoxZHe3o=;
-	b=puYSr7IYO64Wxy+Ej62e3wxXKBfzVofpN9t8WOpnXrWRxq9RqNTwe+SN3kFu8kU8Do/R
-	 VaGIiKjVt9kZQZtAvi3YTbas/5H40BM4KFXrHNcBR735kRsDSSJoyZN50HOhxf70hdlXZ
-	 l+LOtJ3gQdITYJy1WKEZjI3Ol2/hoxhHcEB/n+kgQGv92cJOM0ewr1QVVcArHqh3bmE5K
-	 pCQLHP002HiqsW98KV86pmfGPP/wQRm/Z8yCQhOZijzGx4hoyeXlD6S0Pbylk7cbrbZDC
-	 65ipWAoD3TwHQCuqoJI/g0JLoX14Rc+W+gPFtZW9WsCoVJg1pL1U3g+NNnwBNcZITfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815485;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=s0/EU/GT6+Ut4wirDKaCjcU1OJH7X4vsaI3/CAWEJoU=;
+	b=dFwwodgyIlqG6YRIJY9pOdzHXWfA0oqSSp+2YFp4cz3PY4Nq/VtDmwhnZNVo6EuarBh+
+	 DZNN1kt/rnKEHxc45DgShptQrbYPgQZAu+s8PgcAz+J286pQkVf1lL3IeOUf2zEZ4QBpa
+	 pjXS6yydU/VVuMJG6H54p3U6Y9bNBswc/SolbtJJowC+5gBb0B5DpiApp6dNiXVidhT2e
+	 9Mz6ltjW+1URze/SpAzAEC80ODdEMci3M/Y+FXR8CVazh/kpSYDFSVhtRRQ425jrCPEHd
+	 sMBAbYsMVNTAxqX+D9quRZvFsa3fYZjUGVjwpEDVIvh1nQpSV832ki1xiqCH9TIqHAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L0kiBN26;
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SfrjhevB;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1DD7606A335
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 11:11:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1DD7606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB117606A32D;
+	Wed,  9 Dec 2026 11:24:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB117606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L0kiBN26
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3a2d1c96dso606083e87.2
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 03:11:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SfrjhevB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796814682; x=1797419482; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hh3Muc97m3VHansU+0OtUKUfIJu6kKA3tJMMoxZHe3o=;
-        b=L0kiBN26/FEZk3Hn6J2euOx8HHTpvvusvNMLO9hsYRDB17GHD1SqpkgHvDU3Y6RY/4
-         x2+9ihiAG/gLec4XKIVItCIC4UTMnf7gx/L5UjgG/EcEdanIYI4StMescaik8kTW4620
-         oBmwOc51R7XZ+S/nxoqzFDWCQ7EnUgSLy4M03mU42Y4z6WwxDfeoRs2f+8uQhc/0yqfU
-         QoHNanPjcFrmhd0WZiZdvjrt7bm38mqEhdKI3lpwNPJoHu597YJRvzpz3PF2yqIaXMsA
-         V1eo1YEirl07vL3ZqBNcVi4oRsWqlnoxxT+4UHL7Y/VbS2brGfTDxlBU8BhsfzBmRu+/
-         guZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796814682; x=1797419482;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hh3Muc97m3VHansU+0OtUKUfIJu6kKA3tJMMoxZHe3o=;
-        b=Soyy8xISEv0NX9vjtGE+4KbEn+sY4mUiC5Byhxfoub5Hkq/iAmNv3nVuBtbLzjqPCl
-         9Fzxl/Qa2sSS5dDMjc3gBAtv8VYg9hazDmwmWsR4aasoXu7+lX2frjZJ2jWoYz6Cd1WZ
-         80ZZXzYf6TT8hzv+X6NB8YzYTPaZXPrlAQkrNcUt6ejTN54LfaVxak2UIxy1jdMlP7Uv
-         GSClV5kAUwoNlfdSwJ57ih4fGZPWLJ/pPCRrmiqxuek9zsWoGlDsZLazYCk1yTApfGDp
-         OwYPrYYfXu/M0F4BDLjM+Naw1XfMOXtJMum5PlVKV9VLiXClSVnvH/GvEef2St1nW2rM
-         wKvQ==
-X-Forwarded-Encrypted: i=1; AL+hErE6qX9hjebKQfbA6dXARDwWHqwmcvVI3qgsJ2+2r1KBUCWAa8dJLOVa8WHq+DFr44mAuHMHhAA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEDIGryuuWrulwb+VyDqM2nz7q5TQ35J1LcdQDyreHl8ZdERhp5
-	amiZdf/2XsXLkxCPEFpUtlJkC4drrX2+ZtAZYXNEG7fC8eFsuj4s7hE3
-X-Gm-Gg: AZFdTZcPfB/9LToNvmiIpMGbdB16RLg/ul93a7KMGCh40O1Ib+F8qbDc4YVNQpE/GQa
-	EHYjSkU+/kut53xib50nkLWc/4jfAjM5NzpK+1LvQNjPIRpgdfoGh75Olo2z9jXHgd5r0vzstvc
-	0LgSjKtakSdss4d39zXTqpYNRHy7lhTIwolnJKWYBvZbc19RtJtpTr2fNLRA2djpnKVUh7WLi+X
-	7t7r3G1D/kNSIgTDujgEqy/175RYckXl/f++tgitIj9SW2ljS9O6oG9mqlxSubouZaO3hu3kAbj
-	jSaqKQOAhe1i7epvIOZbISrP2FpFAyNFzvkTbkdIc5W+3xmKsqWOIF2alQjmxsmKtq2k7pRdC3p
-	+47TfAoxIWIbjTJ+AxKGLouEQ3KdD5WhJiA1dqXBZhyCdDe70KNI79pTruumZE8gulneuq5Kw8n
-	Nh5yIp9XVWdFUHWIUMUaUm3MYBgDwMf886ZIAL22RU3CJEqvtAjw3nnvvq5skP523W3e44hvSsf
-	uQPMHYVWUFCPcTH4jlDjNVnJYsJuPrK8i1KC4cgYoLpjwV7KrFKbYugTLJ/mSPwRsCyujO75BTy
-	ouXtQ3T5Ecow2QIKPhsWaWMBA7qr2fv9l3bX0bs42nyTauFmToSbYWjYsmXcVDnJtJguDQ==
-X-Received: by 2002:a05:6512:308e:b0:5c3:a326:5e70 with SMTP id 2adb3069b0e04-5c3b4ba7d24mr685520e87.11.1796814681737;
-        Wed, 09 Dec 2026 03:11:21 -0800 (PST)
-Received: from fedora.domain.name ([217.218.153.41])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b4595e4dsm484037e87.26.2026.12.09.03.11.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:11:21 -0800 (PST)
-From: Muhammad Mahdi Amirpour <ampr.mhd@gmail.com>
-To: dhowells@redhat.com
-Cc: linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	bolyki@bolyki.eu
-Subject: Re: [PATCH v2] pkcs7: Return -EOPNOTSUPP for data-taking algorithms in pkcs7_get_digest()
-Date: Wed,  9 Dec 2026 14:40:53 +0330
-Message-ID: <20261209111108.136545-1-ampr.mhd@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261106200423.37769-1-ampr.mhd@gmail.com>
-References: <20261106200423.37769-1-ampr.mhd@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796815486; x=1828351486;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=s0/EU/GT6+Ut4wirDKaCjcU1OJH7X4vsaI3/CAWEJoU=;
+  b=SfrjhevBnhKFdc+FyT825L+4OIf/90zOJVHWl1b8YfOETPQ8JO0qG6Vw
+   8LJJYw8Grgd54jbI1SiVwWNScPiGI9WmRq5jTwPtsfqChGXqHOiWzKIH0
+   UKJpkSvkywyaZMU2nLlLKC8iS88tvkyvzht8Y5ZPtV8P6sqgj6VbfYRqD
+   CGxniXdT0hgzncoKDUmmCw/uUsbnm81JKHciRaCck1KJ0L8cmpq2V2AnS
+   I74X49rhKL2c57LzK+Ecc2a4qKjQnVMqHd/BkdPh/gFadUX92BdtQnq2Z
+   fCaVrdfq0ouxnFEsvDrLiCd+aI4GsEnsfspMAQp6H6ZpryRmUN8He0pgM
+   g==;
+X-CSE-ConnectionGUID: 6YVPhd76R0mrvSGzJD5qHQ==
+X-CSE-MsgGUID: xUwhije8Rw227EWUnr4nzg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5888603"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5888603"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:24:45 -0800
+X-CSE-ConnectionGUID: ea7m4EuLQxaoq7zPokGXow==
+X-CSE-MsgGUID: zP+HqFYlR4WDlCIcbdMqyQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15638833"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.67])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:20:08 -0800
+Date: Wed, 9 Dec 2026 13:20:05 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Sean Anderson <sean.anderson@linux.dev>, linux-iio@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] iio: inkern: check info in iio_read_channel_label()
+Message-ID: <axk5ZUPeSLpiCXFW@ashevche-desk.local>
+References: <20261209-iio-inkern-label-v1-1-3058d0c51728@linaro.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,62 +83,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261209-iio-inkern-label-v1-1-3058d0c51728@linaro.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi,
+On Wed, Dec 09, 2026 at 06:33:02AM +0000, Andr� Draszik wrote:
+> When a provider is unbound while a consumer driver such as iio-hwmon
+> still holds an iio_channel, a subsequent label read through
+> iio_read_channel_label() triggers a NULL pointer dereference:
+> 
+>     Unable to handle kernel NULL pointer dereference at virtual address
+>     0000000000000030
+>     pc : do_iio_read_channel_label+0x18/0x70
+>     lr : iio_read_channel_label+0x2c/0x60
+>     Call trace:
+>      do_iio_read_channel_label+0x18/0x70 (P)
+>      iio_read_channel_label+0x2c/0x60
+>      iio_hwmon_read_label+0x30/0x48 [iio_hwmon]
+>      dev_attr_show+0x28/0x80
+>      sysfs_kf_seq_show+0x90/0x128
+>      kernfs_seq_show+0x4c/0x68
+>      seq_read_iter+0x10c/0x490
+>      kernfs_fop_read_iter+0x40/0x60
+>      new_sync_read+0xa8/0x1a0
+>      vfs_read+0x1b0/0x208
 
-I have now independently reproduced the stack-corruption issue on
-mainline commit 0fbf78feb38a (7.4-rc5) using UML, GCC 16.2.1 and
-OpenSSL 3.5.9.
+Submitting Patches documentation has a subsection to advice how to handle
+backtraces in the commit messages. Please read and act accordingly.
 
-I generated a harmless test module signed with ML-DSA-65. Its CMS
-signature verifies successfully with OpenSSL. The CMS signed
-attributes contain a custom 600-byte OCTET STRING attribute.
+> iio_device_unregister() sets indio_dev->info to NULL under
+> info_exist_lock, but iio_read_channel_label() passes chan->indio_dev
+> directly to do_iio_read_channel_label(), which dereferences
+> indio_dev->info without checking whether the IIO device is still
+> registered.
+> 
+> Lock info_exist_lock and return -ENODEV when indio_dev->info is NULL,
+> as iio_read_channel_raw() and the other consumer helpers that call
+> into the provider's iio_info callbacks do.
 
-With temporary diagnostic instrumentation immediately before the
-memcpy() in ima_eventdigest_init_common(), I observed:
+...
 
-    digestsize=735
-    buffer_size=201
-    offset=8
+>  ssize_t iio_read_channel_label(struct iio_channel *chan, char *buf)
+>  {
+> +	struct iio_dev_opaque *iio_dev_opaque = to_iio_dev_opaque(chan->indio_dev);
+> +
+>  	if (!buf || offset_in_page(buf)) {
+>  		pr_err("iio: invalid label read buffer\n");
+>  		return -EINVAL;
+>  	}
+>  
+> +	guard(mutex)(&iio_dev_opaque->info_exist_lock);
 
-The following operation therefore writes 735 bytes into a 201-byte
-stack buffer, starting at offset 8. The UML kernel subsequently
-panics in ima_eventdigest_init_common(). Register and stack contents
-contain repeated 0x4141414141414141 values from the test attribute.
++ blank line, so we see at a glance that guard()() is used.
 
-The guest was booted with:
+> +	if (!chan->indio_dev->info)
+> +		return -ENODEV;
+> +
+>  	return do_iio_read_channel_label(chan->indio_dev, chan->channel, buf);
+>  }
 
-    ima_policy=tcb|secure_boot ima_template=ima-modsig
+-- 
+With Best Regards,
+Andy Shevchenko
 
-The test module was submitted using finit_module() inside UML.
 
-The build had CONFIG_KASAN=y, CONFIG_KASAN_GENERIC=y and
-CONFIG_KASAN_STACK=y enabled. However, this particular GCC 16 UML
-run did not produce a KASAN diagnostic; I am reporting it as a
-reproduced stack-corruption crash, not as an independent KASAN report.
-
-The custom attribute produces a "PKCS7: Unknown OID" message, but
-execution continues to the vulnerable IMA digest-copy path.
-
-I can provide the complete reproducer source, signing helper,
-module source, build and boot commands, and full kernel log privately
-to maintainers. I have not attached binaries or private signing keys.
-
-Regarding attribution: my November 6 v2 patch identified the
-underlying incorrect digest handling for data-taking algorithms.
-György Bolyki subsequently independently identified and demonstrated
-the stack-overflow impact with a KASAN reproducer.
-
-If the final fix uses a different implementation, I would appreciate
-an appropriate Reported-by attribution for my original PKCS#7
-finding, while also preserving György's attribution for the
-stack-overflow report and KASAN reproduction.
-
-I have read the proposed messageDigest-based approach and am happy
-to help validate the final implementation.
-
-Thanks,
-
-Muhammad Mahdi Amirpour
