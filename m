@@ -1,62 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836943;
-	b=yMw9XjGoCi+XNhGCWsp1zoHkGVgYQHDyks00m7dSSPFd3BaaI4XGWquAE95ROVMygku/
-	 +bnK3MswBW5l7Zn/KZRF1RYXeDtWckBGHi9VLEVp1pBaCDiKwVHsyi+9SAcBy69SF1mm6
-	 REzT7to8aLqhLOB2ePCJvQap8ztV5bT/sk31cg9tS++JAWg/6Ejm6LSpE7ma3tKmScL9i
-	 ckybUB7O/G55Tl3rM+Lqj/SzXP5k1/FuB6lHun3+i4pWXydgDUaPpYpckzIgwztdqnGrZ
-	 hsnpBqDvUvYQiNU2tq18caSuZUaoL252FMod7qjP8rZkBLtUZL6aHdGLkTFwS8E5EcQ==
+	t=1796836951;
+	b=eX0xq96CED5hi+X10cmlMPH4Kk9Ey9n7OfHcVz5KJYARzNXV/sFMGvI5ISbx51NPCtq1
+	 5R1PVpLgfw4/6VN7GTbENUzyeoRdcVnhr5I970OPabINyqsbdZ0XiteWkg+sJjQFl5gP6
+	 7rNiByFDC94tSnQuEjk7lbss1xXn5aDlFETDnwq7r39wLRKryBiTGp0EA6Zb61hCdjUxn
+	 /53h3hqJU+nzAvw76Kr6tNTfm38CJzsoItL3JsKoMco2U3muFo3DmPPOXpAOyMWiAAfUB
+	 3UqXb0wMPmIJOZ2RgNBswB1+wmnktQt8/poFwlWpWLAAnj+ikAY+M6fXXoPIZ39tytQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836943;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LoK+Tn7WjX9AfbYNNHoceACFnqhDIH2CrwAWmsS/EYg=;
-	b=YHPOM3w+p4qVerz1CNN4XbTf1fRRGbHVgOXAXYgoC9W6KKfT0hznHOC1phMEWzOmBLf9
-	 hiqJx+bXnXg/VbbbhxhDGYGFqbKi3RnqWM3wMt1e6HKVWFHmp7lge8GAMFLwoEuieAu46
-	 auUqaYeKfVo3x3yRsHzL3n3drM8DNvcYa87GyUvXFaHOkojmBYrhDC8bvqOGyFPzXY/js
-	 BahIZ8uifVjME8nn+tLI5mmdlxgeSKk3G2FscNtPbCYGt8FPSsL9dFmyU6qWQzFd6ABpQ
-	 J3U3lx/+amd9Cy9LswsslpX0/RvdR9z32m72I9Q2y1A6piEjVz7sOggYfhWiLoA5oqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836951;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=kmnKvcChnO9wjycIcaw9w89mrgYNC3hRxP7cO1JMpGo=;
+	b=hU71CFAcqFRmN3vsZ2jmOlLe8sqvPAV+qCikKb4kjOsDNYb/GWbiaZrgo9f7gFgcYDCO
+	 vC4bdit+sxFNzw1XQDwx79OXNl5Y3iJuzA/WqhZaMIBLzGQPVeXQV0/PsCr+Hg9KkBI76
+	 C7bmtI1mq8hf9NKbC5GDsSX8LbIrGF/YTQXmUZ4r/nuZ3jc310OURCttLzlcvPVdDlZSo
+	 2IO3o++PCxbMFE+aWfiBMLBtrgZtfDm8kSoYVPIkkNGUDa7WRRIt3vKrLZ9VnJdp2QfUm
+	 49SE2LBmrY9loHnNZ8KQO5bEe9ojaRv0I9CPDJZNyty1mhuv37Y32NBNU0/3wUkG8Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKwTJHhI;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qiyehKq5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89526606A31D;
-	Wed,  9 Dec 2026 17:22:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74630606A31D;
+	Wed,  9 Dec 2026 17:22:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKwTJHhI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F29291F00936;
-	Wed,  9 Dec 2026 17:22:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836943;
-	bh=LoK+Tn7WjX9AfbYNNHoceACFnqhDIH2CrwAWmsS/EYg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=fKwTJHhIQM0AiAkAAo75iJcfe7BZRMHD5zQycWY7JmO20njJ19u4huREUqZ7VKD9F
-	 fCfbd8Z139MzcMgXWmNekmPz0LuZ8/polx8cR/r5gM7oV8iFv7IpqnPeThQw5a94nh
-	 kuhHLayHwJshtYmt6CrgV8OQ3rvGSBndIPaOOtiV2NyE1tpdrbd7oVargDKOV5VL2j
-	 Am9YfdpiI17WwE9s+7lmwfZ0AIHHlu2LZfYU/xWcuFUSXSVdTkWOgZwGJTs/RWFdwF
-	 oWTUVueEeLPTBNRYep7dgcptx86zGjiUibIJAm1NfJBMFGIUjes6d7tnnzUJJgctwT
-	 RcGsV1Hur88pw==
-Date: Wed, 9 Dec 2026 11:22:21 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Niklas Cassel <cassel@kernel.org>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Wilfred Mallawa <wilfred.mallawa@wdc.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	James Le Cuirot <chewi@gentoo.org>, stable@vger.kernel.org,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt before
- unmasking it
-Message-ID: <20261209172221.GA1661827@bhelgaas>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qiyehKq5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A351F00936;
+	Wed,  9 Dec 2026 17:22:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796836951;
+	bh=kmnKvcChnO9wjycIcaw9w89mrgYNC3hRxP7cO1JMpGo=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=qiyehKq55xCE78TgoYfgbyOAvk/hyevWEqHLTJadqo2pAnwCgHm5CsFjEQ2Q3QKVO
+	 0DRfJYPEiuREdnGcaoSnOkmRyyy12c9dNjeD8/ENIa9OQV54fd7/xrnOzERH4FML2Y
+	 r7+4HvmdIDJzp8phjgnbpFm3ab1QtMlpfVJ9A/Yo=
+Date: Wed, 09 Dec 2026 09:22:30 -0800
+To: mm-commits@vger.kernel.org,teel4res@gmail.com,stable@vger.kernel.org,
+	shubhang@os.amperecomputing.com,shuaibinglu@126.com,shuah@kernel.org,
+	manfred@colorfullife.com,jan.koester@tuxist.de,dave@stgolabs.net,
+	cl@gentwo.org,sh@gentwo.org,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261029-ipc-msg-qbytes-v3-1-fc3f4307c85b@gentwo.org>
+References: <20261029-ipc-msg-qbytes-v3-1-fc3f4307c85b@gentwo.org>
+Subject: [merged mm-nonmm-stable] ipc-msg-fix-msg_qbytes-truncation-in-ipc_set.patch removed from -mm tree
+Message-Id: <20261209172231.36A351F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,114 +54,204 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123121217.1107902-2-cassel@kernel.org>
 
-On Mon, Nov 23, 2026 at 01:12:17PM +0100, Niklas Cassel wrote:
-> PCIE_LINK_REQ_RST_NOT_INT is set by smlh_req_rst_not, which according to
-> the RK3568 TRM "is asserted after power-on reset until first link up".
-> The bit is thus already pending when the driver unmasks the interrupt
-> after resetting the controller, both in probe and in .reset_root_port(),
-> so the interrupt fires as soon as it is unmasked, even though the link
-> is up. Since each recovery resets the controller again, this results in
-> an endless loop, as seen on a Quartz64 Model B (RK3566):
-> 
->   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
->   pcieport 0000:00:00.0: Root Port has been reset
->   pcieport 0000:00:00.0: AER: device recovery successful
->   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
-> 
-> Clear the bit before unmasking the interrupt, and in .reset_root_port()
-> only unmask it once the link is back up, like in probe. Also keep the
-> interrupt masked while .reset_root_port() resets the controller, so the
-> link down caused by the reset itself is not reported.
-> 
-> Fixes: b376b3ff9cb0 ("PCI: dw-rockchip: Implement .reset_root_port() and use for link down")
-> Reported-by: James Le Cuirot <chewi@gentoo.org>
-> Closes: https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60b.camel@gentoo.org/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Niklas Cassel <cassel@kernel.org>
 
-Applied to pci/for-linus for v7.4, thank you!
+The quilt patch titled
+     Subject: ipc/msg: fix msg_qbytes truncation in IPC_SET
+has been removed from the -mm tree.  Its filename was
+     ipc-msg-fix-msg_qbytes-truncation-in-ipc_set.patch
 
-b376b3ff9cb0 appeared in v7.3-rc1 on August 30.  I guess there's not
-much testing of this platform.
+This patch was dropped because it was merged into the mm-nonmm-stable branch
+of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-> ---
->  drivers/pci/controller/dwc/pcie-dw-rockchip.c | 24 +++++++++++++------
->  1 file changed, 17 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> index ab2e26699409..2ef7ae97eb10 100644
-> --- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> +++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> @@ -686,6 +686,18 @@ static irqreturn_t rockchip_pcie_ep_sys_irq_thread(int irq, void *arg)
->  	return IRQ_HANDLED;
->  }
->  
-> +static void rockchip_pcie_rc_unmask_link_down(struct rockchip_pcie *rockchip)
-> +{
-> +	u32 val;
-> +
-> +	rockchip_pcie_writel_apb(rockchip, PCIE_LINK_REQ_RST_NOT_INT,
-> +				 PCIE_CLIENT_INTR_STATUS_MISC);
-> +
-> +	/* unmask hot reset/link-down reset */
-> +	val = FIELD_PREP_WM16(PCIE_LINK_REQ_RST_NOT_INT, 0);
-> +	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_INTR_MASK_MISC);
-> +}
-> +
->  static int rockchip_pcie_configure_rc(struct platform_device *pdev,
->  				      struct rockchip_pcie *rockchip)
->  {
-> @@ -739,9 +751,7 @@ static int rockchip_pcie_configure_rc(struct platform_device *pdev,
->  		return ret;
->  	}
->  
-> -	/* unmask hot reset/link-down reset */
-> -	val = FIELD_PREP_WM16(PCIE_LINK_REQ_RST_NOT_INT, 0);
-> -	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_INTR_MASK_MISC);
-> +	rockchip_pcie_rc_unmask_link_down(rockchip);
->  
->  	return ret;
->  }
-> @@ -898,6 +908,9 @@ static int rockchip_pcie_rc_reset_root_port(struct pci_host_bridge *bridge,
->  	u32 val;
->  	int ret;
->  
-> +	val = FIELD_PREP_WM16(PCIE_LINK_REQ_RST_NOT_INT, 1);
-> +	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_INTR_MASK_MISC);
-> +
->  	dw_pcie_stop_link(pci);
->  	clk_bulk_disable_unprepare(rockchip->clk_cnt, rockchip->clks);
->  	rockchip_pcie_phy_deinit(rockchip);
-> @@ -938,16 +951,13 @@ static int rockchip_pcie_rc_reset_root_port(struct pci_host_bridge *bridge,
->  		goto deinit_clk;
->  	}
->  
-> -	/* unmask hot reset/link-down reset */
-> -	val = FIELD_PREP_WM16(PCIE_LINK_REQ_RST_NOT_INT, 0);
-> -	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_INTR_MASK_MISC);
-> -
->  	ret = dw_pcie_start_link(pci);
->  	if (ret)
->  		goto deinit_clk;
->  
->  	/* Ignore errors, the link may come up later */
->  	dw_pcie_wait_for_link(pci);
-> +	rockchip_pcie_rc_unmask_link_down(rockchip);
->  	dev_dbg(dev, "Root Port reset completed\n");
->  	return ret;
->  
-> 
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-> -- 
-> 2.56.1
-> 
-> 
-> _______________________________________________
-> Linux-rockchip mailing list
-> Linux-rockchip@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-rockchip
+------------------------------------------------------
+From: "Shubhang Kaushik (Ampere)" <sh@gentwo.org>
+Subject: ipc/msg: fix msg_qbytes truncation in IPC_SET
+Date: Thu, 29 Oct 2026 12:35:50 -0700
+
+The msg_qbytes field in the struct msqid64_ds userspace ABI is an unsigned
+long.  Commit 889b331724c82 ("ipc/msg.c: consolidate all xxxctl_down()
+functions") passes that value to msgctl_down() as an int.
+
+On ABIs where unsigned long is wider than unsigned int, this narrows
+msg_qbytes before validation and assignment.  For example, an unprivileged
+queue owner can request msg_qbytes = 0x100000000.  The conversion to int
+changes this value to zero, which passes the msg_ctlmnb check.  IPC_SET
+then succeeds and sets q_qbytes to zero instead of rejecting the requested
+value with EPERM.
+
+For callers with CAP_SYS_RESOURCE, values with bit 31 set are also
+incorrectly sign-extended when assigned to q_qbytes.  In particular,
+UINT_MAX becomes ULONG_MAX rather than the requested UINT_MAX.
+
+Keep msg_qbytes as unsigned long through validation and assignment.  Also
+preserve its type in ipcctl_obtain_check(), which passes it to the
+unsigned-long audit field.
+
+Add a regression test which drops CAP_SYS_RESOURCE and verifies that
+IPC_SET with a value above UINT_MAX fails with EPERM where unsigned long
+is wider than unsigned int.  Skip the test when it is not, capabilities
+are unavailable, or System V message queues are unavailable.
+
+Link: https://patch.msgid.link/20261029-ipc-msg-qbytes-v3-1-fc3f4307c85b@gentwo.org
+Fixes: 889b331724c8 ("ipc/msg.c: consolidate all xxxctl_down() functions")
+Signed-off-by: Shubhang Kaushik (Ampere) <sh@gentwo.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Manfred Spraul <manfred@colorfullife.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Lu Shuaibing <shuaibinglu@126.com>
+Cc: Shubhang Kaushik <shubhang@os.amperecomputing.com>
+Cc: Christopher Lameter (Ampere) <cl@gentwo.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Jan Koester <jan.koester@tuxist.de>
+Cc: Cheng Yongkang <teel4res@gmail.com>
+Cc: <stable@vger.kernel.org>
+
+ ipc/msg.c                                   |    2 
+ ipc/util.c                                  |    3 
+ ipc/util.h                                  |    3 
+ tools/testing/selftests/ipc/Makefile        |    2 
+ tools/testing/selftests/ipc/msgctl_qbytes.c |   84 ++++++++++++++++++
+ 5 files changed, 90 insertions(+), 4 deletions(-)
+
+--- a/ipc/msg.c~ipc-msg-fix-msg_qbytes-truncation-in-ipc_set
++++ a/ipc/msg.c
+@@ -402,7 +402,7 @@ copy_msqid_from_user(struct msqid64_ds *
+  * NOTE: no locks must be held, the rwsem is taken inside this function.
+  */
+ static int msgctl_down(struct ipc_namespace *ns, int msqid, int cmd,
+-			struct ipc64_perm *perm, int msg_qbytes)
++			struct ipc64_perm *perm, unsigned long msg_qbytes)
+ {
+ 	struct kern_ipc_perm *ipcp;
+ 	struct msg_queue *msq;
+--- a/ipc/util.c~ipc-msg-fix-msg_qbytes-truncation-in-ipc_set
++++ a/ipc/util.c
+@@ -718,7 +718,8 @@ int ipc_update_perm(struct ipc64_perm *i
+  */
+ struct kern_ipc_perm *ipcctl_obtain_check(struct ipc_namespace *ns,
+ 					struct ipc_ids *ids, int id, int cmd,
+-					struct ipc64_perm *perm, int extra_perm)
++					struct ipc64_perm *perm,
++					unsigned long extra_perm)
+ {
+ 	kuid_t euid;
+ 	int err = -EPERM;
+--- a/ipc/util.h~ipc-msg-fix-msg_qbytes-truncation-in-ipc_set
++++ a/ipc/util.h
+@@ -180,7 +180,8 @@ void ipc64_perm_to_ipc_perm(struct ipc64
+ int ipc_update_perm(struct ipc64_perm *in, struct kern_ipc_perm *out);
+ struct kern_ipc_perm *ipcctl_obtain_check(struct ipc_namespace *ns,
+ 					     struct ipc_ids *ids, int id, int cmd,
+-					     struct ipc64_perm *perm, int extra_perm);
++					     struct ipc64_perm *perm,
++					     unsigned long extra_perm);
+ 
+ static inline void ipc_update_pid(struct pid **pos, struct pid *pid)
+ {
+--- a/tools/testing/selftests/ipc/Makefile~ipc-msg-fix-msg_qbytes-truncation-in-ipc_set
++++ a/tools/testing/selftests/ipc/Makefile
+@@ -12,7 +12,7 @@ endif
+ 
+ CFLAGS += $(KHDR_INCLUDES)
+ 
+-TEST_GEN_PROGS := msgque
++TEST_GEN_PROGS := msgctl_qbytes msgque
+ 
+ include ../lib.mk
+ 
+diff --git a/tools/testing/selftests/ipc/msgctl_qbytes.c a/tools/testing/selftests/ipc/msgctl_qbytes.c
+new file mode 100644
+--- /dev/null
++++ a/tools/testing/selftests/ipc/msgctl_qbytes.c
+@@ -0,0 +1,84 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <errno.h>
++#include <limits.h>
++#include <linux/capability.h>
++#include <stdio.h>
++#include <sys/msg.h>
++#include <sys/syscall.h>
++#include <unistd.h>
++
++#include "kselftest.h"
++
++static int drop_cap_sys_resource(void)
++{
++	struct __user_cap_header_struct hdr = {
++		.version = _LINUX_CAPABILITY_VERSION_3,
++	};
++	struct __user_cap_data_struct data[_LINUX_CAPABILITY_U32S_3];
++	unsigned int index = CAP_SYS_RESOURCE / 32;
++	__u32 mask = 1U << (CAP_SYS_RESOURCE % 32);
++
++	if (syscall(SYS_capget, &hdr, data))
++		return -1;
++
++	data[index].effective &= ~mask;
++	data[index].permitted &= ~mask;
++
++	return syscall(SYS_capset, &hdr, data);
++}
++
++int main(void)
++{
++	struct msqid_ds ds;
++	int msqid;
++	int ret;
++
++	ksft_print_header();
++	ksft_set_plan(1);
++
++#if ULONG_MAX <= UINT_MAX
++	ksft_exit_skip("requires unsigned long wider than unsigned int\n");
++#endif
++
++	if (drop_cap_sys_resource()) {
++		if (errno == ENOSYS)
++			ksft_exit_skip("capabilities are unavailable\n");
++		ksft_exit_fail_perror("drop CAP_SYS_RESOURCE");
++	}
++
++	msqid = msgget(IPC_PRIVATE, 0600);
++	if (msqid == -1) {
++		if (errno == ENOSYS)
++			ksft_exit_skip("System V message queues are unavailable\n");
++		ksft_exit_fail_perror("msgget");
++	}
++
++	ret = msgctl(msqid, IPC_STAT, &ds);
++	if (ret == -1) {
++		ksft_perror("msgctl(IPC_STAT)");
++		goto out_fail;
++	}
++
++	/*
++	 * Without CAP_SYS_RESOURCE, a value above UINT_MAX must be rejected
++	 * rather than truncated to zero.
++	 */
++	ds.msg_qbytes = (unsigned long)UINT_MAX + 1;
++	errno = 0;
++	ret = msgctl(msqid, IPC_SET, &ds);
++	if (ret == -1 && errno == EPERM) {
++		ksft_test_result_pass("IPC_SET rejects oversized msg_qbytes\n");
++		msgctl(msqid, IPC_RMID, NULL);
++		ksft_exit_pass();
++	}
++
++	if (ret == -1)
++		ksft_perror("msgctl(IPC_SET)");
++	else
++		ksft_print_msg("msgctl(IPC_SET) unexpectedly succeeded\n");
++
++out_fail:
++	msgctl(msqid, IPC_RMID, NULL);
++	ksft_test_result_fail("IPC_SET accepted oversized msg_qbytes\n");
++	ksft_exit_fail();
++}
+_
+
+Patches currently in -mm which might be from sh@gentwo.org are
+
+mm-vmalloc-reject-overflowing-vm_map_ram-page-counts.patch
+
