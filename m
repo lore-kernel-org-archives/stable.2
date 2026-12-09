@@ -1,61 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827984;
-	b=Lo8/xBO9aAyQVQRsOfidNKZgwMBd61LOPZ+ZThWYjsdlTsMaI++ChsS7e62NtNKjJPxB
-	 zyZk64pdznEEdtegb2xtz9o9bQ6lS2o1RpZP6R+wTj9yvyMZqbY5jYBGxWv5i+3CewzyF
-	 whUh6SxQMEl5z+I+ppipy7dAY3tDlHzwA1ltml57UizewY1rvKNcpZcJyjyC+CmGnNrfl
-	 oE9u+Emhp4akYKHHP2Ej7pTayneU2k9+dbkkR5XvsbmJ2b2rYBtLoLSc7ZzP66IZvJ+R5
-	 /rNUrt7dn5/FcDzQZtJHm062pBhUb1/Uyb4wLgwxL1bp8K2BNFqXgwMdaNC8nTp24Og==
+	t=1796827988;
+	b=boyyOGL1x2EMWV43RjV+WkwgSoXW1iUqc+JHTW+zzUtZI03WGcINuHXu/32emp9Z7cqn
+	 CTddRC/QA/Fynu6XrJxRSkK2zNCyrqjURKPuzUbRoRTNkyCc8s393g1yeqbvChhRQ8IHd
+	 5+1D0vYoTAcABmi8kXHOjEx6TP6GtOJw8akv0SCH3BfoBo5p+wXHdjZQTPjSQNIHnXEGH
+	 2QQB8fZrhKZUX5z/po4c9S2j4i66hCOOa5oxxj4bLO1bJZrwjU56qCZBRdFz8aVzKn1r1
+	 Ts7AfA20ojfc1PZHezgmNYfdMnEjox8DwV3Yy8kWTQ6ze6K8niIOyX1VXeANf6Hrpag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827984;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qnaSeZmA/5MPBF3j9GZUQV1jUTGF2FV9o12rMG2KprI=;
-	b=D9IUZ6GY0XvqVGFSQOL2ZY3z9poth8/ulgDwpBXEwx1W/Hghwb+oQZTEK2rG4OhYXUHD
-	 AY0U7562175pr6aFbQNKB4rFyImyrTBS0kkzd9P1hFdi7w5asy3VRAdcE0S7eLHL0X85e
-	 xoM7FSuaa4CNgFYHN6lyF7sB/FmnyBoVwOpUowpllTnR+7Fyq7vlb5+D/+ll7K0XxF2+x
-	 ohq2gZN6cZNTyseMg9Hq/c+ZQHm8tXoe+4QbQQ1nMxOrzL4qLP1QHWLfg7qAEfrviTAGm
-	 a0aIZmEcrgpBafTgpC7HQQTCJXBPNF2NIx9tGEdKCNKmACkv5Yuhm3cpj+jZ9LrWp+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827988;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=mEl1kMi+Eyj28Q4lzPi26Ax7ikgQPWPG+xySdtoBKe4=;
+	b=CElW6vkeLJoOdisWOVhg13tgE9axIwYqjaeCzOB0/uyJfgwh0eSKW/aMj9LshzIZmg2n
+	 +f+0kWAh0i95xyYiJ7RjNzDTm5gX32ddAnbvKthI/C3V6KwUuTptFtWVLfkLn4WNM3ncc
+	 FcitThcAC0cyTXQT3u1Au/UmLRYEazk1mqnii/gJtZeC69hCEw1sDjFez65+EpG5eCBH6
+	 3gHDudhisdJoFC2I9Hn1mdtDTTpzaSyMuz4IhPPERhn0jxOht1kN4zghMpjTgIoPc0HvN
+	 v+PoKIQjpCEw+knf1PpV5GAucvlo3fza9B0G4iylxo90o7fQqweILH/aOD3XSNUNO8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="QxqxV7/D";
-	arc=none smtp.remote-ip=115.124.28.5
-Received: from out28-5.mail.aliyun.com (out28-5.mail.aliyun.com [115.124.28.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jw23gUzM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78BAA606A6A2;
-	Wed,  9 Dec 2026 14:53:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78BAA606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0863E60A2603;
+	Wed,  9 Dec 2026 14:53:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=QxqxV7/D
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796827974; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=qnaSeZmA/5MPBF3j9GZUQV1jUTGF2FV9o12rMG2KprI=;
-	b=QxqxV7/DLxDoka5hT3glxHxzaTpcISbOwprnM9pc9PCkaMD85OAegSuDK8b84cw+8mRRWPeINkl2s0pyODsEGYGAIXLlkg1L4fnSP/8oi0je0VluUlQFoyabU1I1++CtvdA7gVcpi12BoDdl6BEG4wF5iFlJU/rlOCOTLXvlIMg=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04440752|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0137655-0.00103832-0.985196;FP=15538606222363657939|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kKBIlbs_1796827972;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kKBIlbs_1796827972 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 22:52:53 +0800
-From: Fang Xieyan <fangxy@xiaopeng.com>
-To: Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Matthew Maurer <mmaurer@google.com>
-Cc: Aaron Tomlin <atomlin@atomlin.com>,
-	linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] module: Require SHT_PROGBITS for the .gnu.linkonce.this_module section
-Date: Wed,  9 Dec 2026 22:52:51 +0800
-Message-ID: <20261209145251.90778-1-fangxy@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jw23gUzM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 879ED1F00A20;
+	Wed,  9 Dec 2026 14:53:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796827987;
+	bh=mEl1kMi+Eyj28Q4lzPi26Ax7ikgQPWPG+xySdtoBKe4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=jw23gUzMLs6I6D/sT5Q6PWgaQOaTim+8Dw6OwvqToDLiaLVPcVqRbdMfWnBPDjYwU
+	 XZ9tizJQpLl4ud8A3E2rZhFpSXF6J5Mw8FZFBAq169zYH70+X98z0qiADwqlu9tKkI
+	 pdpOah4lZn71sgjpTaJpghxJ9bo7a/xMgul+tnm1FiU6Tuk57XU5qXyfB3Yob80nQx
+	 EZuFhFDkJ2kAMKCYSVGZ29m1xOV+nQJbd2aQ//jhQhoK5bJObPh4dHnXzW3sr0U9GQ
+	 bHZZcxdOlQn1PeGajJhU2jJKso6JVU5pvRgzK28b//OzS+HIwXFSARHncXYEuOUX+4
+	 kR6ODvPoPMflw==
+From: Christian Brauner <brauner@kernel.org>
+Date: Wed, 09 Dec 2026 15:51:47 +0100
+Subject: [PATCH RFC v3 04/26] perf: look up address filter files without
+ ctx->mutex held
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,76 +53,440 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-work-exec-update_lock-v3-4-c581732d7247@kernel.org>
+References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
+In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: Jann Horn <jannh@google.com>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
+ selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
+ linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
+ David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=13746; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=HfDkkTzOqq7DXl2CNJPAA9FBNGx25qI12KwHaY7csZ0=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsZp5A7KVDKnc3ZcOIZixPIKoBFUIw8TfmLk
+ afIJiD8bSOJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrGQAKCRCOsFbVPuyx
+ LTKJD/0Z0to/5JbN3THxDbEFrL5g328i9YtBs1mrOddpOHD9U/xXXTYjLiikR8NLs2F3SdRfqOn
+ 3I5sn3FG1Snpduhmz9fBGLwdjT96IXV7VLjxTo3u5a1HkPdb2js6jCmNB4PpnV0vOHDv0ae1fk/
+ jAf+nA7BHFipH56lErdoyow+eemHDQS/WFyiYbBXK0DffkAyjXoMVnN5druEOPpbgtr0AWmu/0J
+ GJpTV9V5KXb5QKjJM4pr5I0cInsx/rwrXhdJUd19inWEpk4rv6lZ5r2lk2ia2vktuxYIj4tETxv
+ ZdkI2LtRrq/cJEt6uPoUY865s8zYCVfGnmMBVZENEWqQW59BeT8rS8rIeYzek5bG3m32PpxS713
+ un7tHBQbO4Q4+abfqmsTlUVxmVCOlJI+ZIsx0lnTCFwcr1c2iB94PVTFYlt0aP20W7SUMUE1cPs
+ OfpE1F2g2NvFnSi8KnUiDm6uB+nPlCtxv1rpkzpZU495f4ena3VZnPzpr32UfGunhvLbb5FiNnc
+ lKO0BEAeZgXqN0vfnLtE4TaO1Tx+oqz9C/+nLnG3iHueS2yfJECoBQIK2Htvqa++7uLqliGcxGl
+ eaLdsKcahu1byK1lYzEvsc8LuWmz8yWsZNoDGf10hpsgXv/CNOtcgwKUnMG2RNh0T+bA7K69LUt
+ nX2SJ6OK76oKaAA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-elf_validity_cache_index_mod() rejects a SHT_NOBITS
-.gnu.linkonce.this_module section, but not a SHT_NULL one:
+From: Peter Zijlstra <peterz@infradead.org>
 
-	if (shdr->sh_type == SHT_NOBITS) {
+Christian Brauner <brauner@kernel.org> says:
 
-The generic section validation skips the offset check for SHT_NULL
-too, so a SHT_NULL section with SHF_ALLOC and the right sh_size
-passes with an unvalidated sh_offset. elf_validity_cache_copy()
-turns it into the struct module pointer and early_mod_check() reads
-the module name through it, an out-of-bounds read when sh_offset is
-past the end of the module image:
+Peter posted this as a diff without a commit message (cf. [1]). So the
+commit message is mine. What I changed in his diff is listed at the end.
 
-  BUG: KASAN: vmalloc-out-of-bounds in strlen+0x8f/0xb0
-  Read of size 1 at addr ffa0000000bc6998 by task insmod/79
-  CPU: 0 UID: 0 PID: 79 Comm: insmod Not tainted 7.4.0-rc1-g6628e7d4c6b2 #1
+PERF_EVENT_IOC_SET_FILTER parses the address filters with the mutex of
+the event's context held. A filter can name a file and the parser looks
+that file up with kern_path(). So the mutex is held for as long as the
+lookup takes and on a FUSE filesystem it's the caller who decides how
+long that is.
+
+perf_event_exec() takes that mutex with exec_update_lock held. So an
+exec of the task the event counts for hangs past the point of no return
+until the lookup is done and can't be killed. And everyone who needs the
+exec_update_lock of the task waits with it.
+
+It gets worse. Since commit 6255da28d4bb ("proc: protect
+ptrace_may_access() with exec_update_lock (FD links)") looking up
+/proc/<pid>/exe takes the exec_update_lock of the task. So with such a
+file in a filter the ioctl takes the two locks the other way round:
+
+  WARNING: possible circular locking dependency detected
+  ------------------------------------------------------
+  perf-addr-filte/113 is trying to acquire lock:
+  (&sig->exec_update_lock){++++}-{4:4}, at: call_proc_get_link+0x4f/0x110
+
+  but task is already holding lock:
+  (&ctx->mutex){+.+.}-{4:4}, at: perf_event_ctx_lock_nested+0xb2/0x200
+
+         CPU0                    CPU1
+         ----                    ----
+    lock(&ctx->mutex);
+                                 lock(&sig->exec_update_lock);
+                                 lock(&ctx->mutex);
+    rlock(&sig->exec_update_lock);
+
+and an exec of the task deadlocks with it:
+
+  task:exec-task       state:D pid:114
   Call Trace:
-   strlen+0x8f/0xb0
-   module_patient_check_exists.isra.0+0x82/0x250
-   load_module+0x1515/0x71d0
+   __schedule+0x53e/0x13f0
+   schedule+0x36/0x100
+   schedule_preempt_disabled+0x11/0x20
+   __mutex_lock+0x7bf/0x11f0
+   perf_event_exec+0xb9/0x640
+   begin_new_exec+0x622/0xf90
+   load_elf_binary+0x12a/0x1990
+   bprm_execve+0x39d/0x870
+   do_execveat_common.isra.0+0x165/0x180
+   __x64_sys_execve+0x38/0x50
+   do_syscall_64+0x110/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-The section holds the initialized struct module and must carry real
-file data. Require SHT_PROGBITS; an offset bound would still accept
-an in-bounds SHT_NULL section and read unrelated image data as
-struct module.
+  task:paf-setter      state:D pid:116
+  Call Trace:
+   __schedule+0x53e/0x13f0
+   schedule+0x36/0x100
+   schedule_preempt_disabled+0x11/0x20
+   rwsem_down_read_slowpath+0x186/0x5f0
+   down_read_killable+0x78/0x1b0
+   call_proc_get_link+0x4f/0x110
+   proc_pid_get_link+0x3c/0x70
+   pick_link+0x52b/0x640
+   step_into_slowpath+0x16a/0x3a0
+   path_lookupat+0x169/0x2e0
+   filename_lookup+0x124/0x230
+   kern_path+0x2c/0x50
+   _perf_ioctl+0xbd9/0xea0
+   perf_ioctl+0x50/0x90
+   __x64_sys_ioctl+0xb4/0x100
+   do_syscall_64+0x110/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-Fixes: 0be41a9367d1 ("module: Factor out elf_validity_cache_index_mod")
+Note that the filter never contains a procfs file. kern_path() follows
+/proc/<pid>/exe to the binary and the parser wants a regular file. IOW,
+procfs is only walked through and exec_update_lock is taken in the
+middle of that walk.
+
+The parser doesn't need the mutex. So parse the filters in perf_ioctl()
+before the mutex is taken and only validate and install them with the
+mutex held. The filter of a tracepoint doesn't need the mutex either. So
+set it from there as well instead of dropping the mutex for it in the
+middle of the ioctl.
+
+The parser bumped the event's count of file based filters as it went
+along and looked at event->ctx->task. Count the file based filters when
+the new filters are installed and test PERF_ATTACH_TASK instead.
+
+This also makes the count exact. It was only ever reset when a set of
+filters was refused. So once an event had a file based filter every
+later set took the mmap lock of the task and for a task without an mm
+the new ranges were never written.
+
+I fixed five things in Peter's diff:
+
+- perf_event_set_filter() checks has_addr_filter() again before it
+  calls ->addr_filters_validate(). Only intel_pt and coresight have that
+  method so every other event ended up calling a NULL pointer.
+
+- perf_addr_filters_splice() uses list_splice_init(). perf_ioctl() frees
+  what is left on its list after the ioctl and with list_splice() that
+  was the filters that had just been installed.
+
+- perf_event_is_tracing() is only declared with CONFIG_EVENT_TRACING.
+
+- perf_ioctl() reads event->attach_state with READ_ONCE().
+  perf_event_itrace_started() updates it without ctx->mutex.
+
+- perf_ioctl() only parses the filters of an event that has address
+  filters. Every other event ended up with an error from the parser or
+  from the lookup instead of EINVAL.
+
+I also rebased it on top of commit 037a68742191 ("perf/core: Check
+perf_allow_kernel() in PERF_EVENT_IOC_SET_FILTER") and carried the check
+over to where the filter of a tracepoint is set now.
+
+[1]: https://lore.kernel.org/r/20261127091852.GD83911@noisy.programming.kicks-ass.net
+
+Fixes: 6255da28d4bb ("proc: protect ptrace_may_access() with exec_update_lock (FD links)")
 Cc: stable@vger.kernel.org
-Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+Suggested-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Co-developed-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
+ kernel/events/core.c | 157 +++++++++++++++++++++++++++------------------------
+ 1 file changed, 83 insertions(+), 74 deletions(-)
 
-Changes in v2:
-  - Fixes: tag corrected to 0be41a9367d1 (the commit that introduced
-    elf_validity_cache_index_mod and the type-agnostic lookup).
-  - v1: https://lore.kernel.org/all/20261207075229.81491-1-fangxy@xiaopeng.com/
-
-Reproducer: a normal .ko with the .gnu.linkonce.this_module section
-header rewritten to set sh_type = SHT_NULL, retaining SHF_ALLOC and
-the original sh_size. With an out-of-bounds sh_offset the load
-triggers the KASAN report above; that failure occurs before
-move_module() copies sh_size bytes from the same out-of-bounds
-address. With an in-bounds sh_offset, the loader gets past the early
-checks and later rejects the module during relocation with "Invalid
-relocation target". The patched kernel rejects both with -ENOEXEC;
-an unmodified module still loads.
-
-Tested on 6628e7d4c6b2 (v7.4-rc1), x86_64 defconfig plus
-CONFIG_KASAN_GENERIC and CONFIG_KASAN_VMALLOC, gcc 9.4.0, QEMU TCG;
-both kernels built from identical .config files, differing only by
-this patch.
-
- kernel/module/main.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/kernel/module/main.c b/kernel/module/main.c
-index 34e0204..c9920a2 100644
---- a/kernel/module/main.c
-+++ b/kernel/module/main.c
-@@ -2157,8 +2157,8 @@ static int elf_validity_cache_index_mod(struct load_info *info)
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 45b160eef6f6..319bd0aed7d6 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -6643,16 +6643,24 @@ static inline bool is_perf_file(struct fd f)
  
- 	shdr = &info->sechdrs[mod_idx];
+ static int perf_event_set_output(struct perf_event *event,
+ 				 struct perf_event *output_event);
+-static int perf_event_set_filter(struct perf_event *event, void __user *arg);
++static int perf_event_set_filter(struct perf_event *event, struct list_head *filters);
+ static int perf_copy_attr(struct perf_event_attr __user *uattr,
+ 			  struct perf_event_attr *attr);
+ static int __perf_event_set_bpf_prog(struct perf_event *event,
+ 				     struct bpf_prog *prog,
+ 				     u64 bpf_cookie);
  
--	if (shdr->sh_type == SHT_NOBITS) {
--		pr_err("module %s: .gnu.linkonce.this_module section must have a size set\n",
-+	if (shdr->sh_type != SHT_PROGBITS) {
-+		pr_err("module %s: .gnu.linkonce.this_module section must be of type SHT_PROGBITS\n",
- 		       info->name ?: "(missing .modinfo section or name field)");
- 		return -ENOEXEC;
+-static long _perf_ioctl(struct perf_event *event, unsigned int cmd, unsigned long arg)
++struct perf_ioctl_ctx {
++	unsigned int cmd;
++	unsigned long arg;
++	struct list_head filters;
++};
++
++static long _perf_ioctl(struct perf_event *event, struct perf_ioctl_ctx *ctx)
+ {
+ 	void (*func)(struct perf_event *);
++	unsigned long arg = ctx->arg;
++	unsigned int cmd = ctx->cmd;
+ 	u32 flags = arg;
+ 
+ 	if (event->state <= PERF_EVENT_STATE_REVOKED)
+@@ -6703,7 +6711,7 @@ static long _perf_ioctl(struct perf_event *event, unsigned int cmd, unsigned lon
  	}
+ 
+ 	case PERF_EVENT_IOC_SET_FILTER:
+-		return perf_event_set_filter(event, (void __user *)arg);
++		return perf_event_set_filter(event, &ctx->filters);
+ 
+ 	case PERF_EVENT_IOC_SET_BPF:
+ 	{
+@@ -6762,10 +6770,23 @@ static long _perf_ioctl(struct perf_event *event, unsigned int cmd, unsigned lon
+ 	return 0;
+ }
+ 
++#ifdef CONFIG_EVENT_TRACING
++static inline bool perf_event_is_tracing(struct perf_event *event);
++#endif
++static void free_filters_list(struct list_head *filters);
++static int
++perf_event_parse_addr_filter(int event_node, bool event_task, char *fstr,
++			     struct list_head *filters);
++
+ static long perf_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ {
+ 	struct perf_event *event = file->private_data;
+ 	struct perf_event_context *ctx;
++	struct perf_ioctl_ctx ic = {
++		.cmd = cmd,
++		.arg = arg,
++		.filters = LIST_HEAD_INIT(ic.filters),
++	};
+ 	long ret;
+ 
+ 	/* Treat ioctl like writes as it is likely a mutating operation. */
+@@ -6773,10 +6794,45 @@ static long perf_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 	if (ret)
+ 		return ret;
+ 
++	if (cmd == PERF_EVENT_IOC_SET_FILTER) {
++		int cpu = READ_ONCE(event->cpu);
++		int node = cpu == -1 ? NUMA_NO_NODE : cpu_to_node(cpu);
++		bool task = READ_ONCE(event->attach_state) & PERF_ATTACH_TASK;
++		char *filter_str __free(kfree) =
++			strndup_user((void __user *)arg, PAGE_SIZE);
++
++		if (IS_ERR(filter_str))
++			return PTR_ERR(filter_str);
++
++#ifdef CONFIG_EVENT_TRACING
++		if (perf_event_is_tracing(event)) {
++			ret = perf_allow_kernel();
++			if (ret)
++				return ret;
++
++			return ftrace_profile_set_filter(event, event->attr.config,
++							filter_str);
++		}
++#endif
++		/*
++		 * The ranges are allocated when the pmu has address filters
++		 * and stay until the event is freed.
++		 */
++		if (!event->addr_filter_ranges)
++			return -EINVAL;
++
++		ret = perf_event_parse_addr_filter(node, task, filter_str,
++						   &ic.filters);
++		if (ret)
++			return ret;
++	}
++
+ 	ctx = perf_event_ctx_lock(event);
+-	ret = _perf_ioctl(event, cmd, arg);
++	ret = _perf_ioctl(event, &ic);
+ 	perf_event_ctx_unlock(event, ctx);
+ 
++	free_filters_list(&ic.filters);
++
+ 	return ret;
+ }
+ 
+@@ -12008,9 +12064,8 @@ void perf_bp_event(struct perf_event *bp, void *data)
+  * Allocate a new address filter
+  */
+ static struct perf_addr_filter *
+-perf_addr_filter_new(struct perf_event *event, struct list_head *filters)
++perf_addr_filter_new(int node, struct list_head *filters)
+ {
+-	int node = cpu_to_node(event->cpu == -1 ? 0 : event->cpu);
+ 	struct perf_addr_filter *filter;
+ 
+ 	filter = kzalloc_node(sizeof(*filter), GFP_KERNEL, node);
+@@ -12053,8 +12108,17 @@ static void perf_addr_filters_splice(struct perf_event *event,
+ 	raw_spin_lock_irqsave(&event->addr_filters.lock, flags);
+ 
+ 	list_splice_init(&event->addr_filters.list, &list);
+-	if (head)
+-		list_splice(head, &event->addr_filters.list);
++	event->addr_filters.nr_file_filters = 0;
++
++	if (head) {
++		struct perf_addr_filter *filter;
++
++		list_splice_init(head, &event->addr_filters.list);
++		list_for_each_entry(filter, &event->addr_filters.list, entry) {
++			if (filter->path.dentry)
++				event->addr_filters.nr_file_filters++;
++		}
++	}
+ 
+ 	raw_spin_unlock_irqrestore(&event->addr_filters.lock, flags);
+ 
+@@ -12204,7 +12268,7 @@ static const match_table_t if_tokens = {
+  * Address filter string parser
+  */
+ static int
+-perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
++perf_event_parse_addr_filter(int event_node, bool event_task, char *fstr,
+ 			     struct list_head *filters)
+ {
+ 	struct perf_addr_filter *filter = NULL;
+@@ -12231,7 +12295,7 @@ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
+ 
+ 		/* filter definition begins */
+ 		if (state == IF_STATE_ACTION) {
+-			filter = perf_addr_filter_new(event, filters);
++			filter = perf_addr_filter_new(event_node, filters);
+ 			if (!filter)
+ 				goto fail;
+ 		}
+@@ -12317,7 +12381,7 @@ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
+ 				 * different processes.
+ 				 */
+ 				ret = -EOPNOTSUPP;
+-				if (!event->ctx->task)
++				if (!event_task)
+ 					goto fail;
+ 
+ 				/* look up the path and grab its inode */
+@@ -12328,11 +12392,8 @@ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
+ 
+ 				ret = -EINVAL;
+ 				if (!filter->path.dentry ||
+-				    !S_ISREG(d_inode(filter->path.dentry)
+-					     ->i_mode))
++				    !S_ISREG(d_inode(filter->path.dentry)->i_mode))
+ 					goto fail;
+-
+-				event->addr_filters.nr_file_filters++;
+ 			}
+ 
+ 			/* ready to consume more filters */
+@@ -12361,9 +12422,8 @@ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
+ }
+ 
+ static int
+-perf_event_set_addr_filter(struct perf_event *event, char *filter_str)
++perf_event_set_filter(struct perf_event *event, struct list_head *filters)
+ {
+-	LIST_HEAD(filters);
+ 	int ret;
+ 
+ 	/*
+@@ -12375,71 +12435,20 @@ perf_event_set_addr_filter(struct perf_event *event, char *filter_str)
+ 	if (WARN_ON_ONCE(event->parent))
+ 		return -EINVAL;
+ 
+-	ret = perf_event_parse_addr_filter(event, filter_str, &filters);
+-	if (ret)
+-		goto fail_clear_files;
++	if (!has_addr_filter(event))
++		return -EINVAL;
+ 
+-	ret = event->pmu->addr_filters_validate(&filters);
++	ret = event->pmu->addr_filters_validate(filters);
+ 	if (ret)
+-		goto fail_free_filters;
++		return ret;
+ 
+ 	/* remove existing filters, if any */
+-	perf_addr_filters_splice(event, &filters);
++	perf_addr_filters_splice(event, filters);
+ 
+ 	/* install new filters */
+ 	perf_event_for_each_child(event, perf_event_addr_filters_apply);
+ 
+-	return ret;
+-
+-fail_free_filters:
+-	free_filters_list(&filters);
+-
+-fail_clear_files:
+-	event->addr_filters.nr_file_filters = 0;
+-
+-	return ret;
+-}
+-
+-static int perf_event_set_filter(struct perf_event *event, void __user *arg)
+-{
+-	int ret = -EINVAL;
+-	char *filter_str;
+-
+-	filter_str = strndup_user(arg, PAGE_SIZE);
+-	if (IS_ERR(filter_str))
+-		return PTR_ERR(filter_str);
+-
+-#ifdef CONFIG_EVENT_TRACING
+-	if (perf_event_is_tracing(event)) {
+-		ret = perf_allow_kernel();
+-		if (!ret) {
+-			struct perf_event_context *ctx = event->ctx;
+-
+-			/*
+-			 * Beware, here be dragons!!
+-			 *
+-			 * the tracepoint muck will deadlock against ctx->mutex,
+-			 * but the tracepoint stuff does not actually need it.
+-			 * So temporarily drop ctx->mutex. As per
+-			 * perf_event_ctx_lock() we already have a reference on
+-			 * ctx.
+-			 *
+-			 * This can result in event getting moved to a different
+-			 * ctx, but that does not affect the tracepoint state.
+-			 */
+-			mutex_unlock(&ctx->mutex);
+-			ret = ftrace_profile_set_filter(event,
+-							event->attr.config,
+-							filter_str);
+-			mutex_lock(&ctx->mutex);
+-		}
+-	} else
+-#endif
+-	if (has_addr_filter(event))
+-		ret = perf_event_set_addr_filter(event, filter_str);
+-
+-	kfree(filter_str);
+-	return ret;
++	return 0;
+ }
+ 
+ /*
+
 -- 
-2.50.1 (Apple Git-155)
+2.53.0
 
