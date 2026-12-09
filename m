@@ -1,95 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801860;
-	b=E+cOsxOQUR+6+Odq5yn/gm0rLzgnaV4zlTa8pnx8dlPhA5hBPtiG/8YjwZQEGoyCVfNy
-	 aL5l0SFXEePaXyKSohG7BiiF7CGD5OCZ6TFy5wt63Q811xI2Crm8Hjq/RaVPjiWV1h4WB
-	 +M4/DHwNmL889B0GxUuY6akpKyYWs58aSIKrS6T4xoBUJJ9+OUEIbucM4cCDmeTLOaVOC
-	 rFBtbHTmW000qJozGTM2NfhcTTYqBzt2rXsTasfO06l79fW4MsFsftHn9cGYOLy5aZUR4
-	 t+GpzKjAvH7ogPUR3B52iTqBhdRruwyD7ropuI/h+cMxXm0RcYGSw+NMzqfQZHuedZw==
+	t=1796801863;
+	b=BH3AmfqcbKfipi+iCw4vSUJBhys8ix0Y2aYPbtYsntbFCAD3zNoGttJMdL7v0PNKh80D
+	 YNyzoRd+m0eNulL40i3O7O5a5sp4hoBJVOPg1MpErA7fNqQX+WDNzeQJyNTJ45oMtNHJU
+	 7sWlNJEwv6oWBK3l7u2Reyp9cmnKkMwsxHx7DhJPoRrkJ4sp3X40VtZ9et+jCetZE/nvh
+	 gsC0YBWzJ+6+jWBGkrbgMBl2e1/m6xTshPLOM3Fb6DB+w0HK2FADq7PiaDx7s1jjp/AaK
+	 ooWqf4CTxyVYYN3tkSRbbHU9lZnkrLDeimqi0ihDwqM12v+Y0Ur2ATo8MO/qA2Mp9vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801860;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 In-Reply-To:References;
-	bh=cL3oOCzYSQ477GBeWQKA4ltrk13gm0HLfzyU4CsTfaw=;
-	b=4EqRenKqgaha+Ul9qqXBCXR3weEGiR2vHGqFVcL7MP+fAznzAGpSGJfnEDiHSiMHh6MA
-	 i5wPgxRJiwTrYHEugUjDdK9mgN7IrtT5mXC3KMr5xUEz+8Ysc7wRBnl54U0mQyOplfHh4
-	 Uc5uhA77l5Hoqq9xxBXZ01n7mkiBB8ljJUzUNKLp3nMiIlGY1YnuINVU+SdXROePl8avl
-	 wHgEz6CoU1047XG85NT+1KgmeFPPtfhsQqic8etnkUtkRzYO2i6FGAw2GVlmsGqNhDqEJ
-	 MHMNOXKxf4U735yoezc5xedkmnfpeHHjNBetyktZ2B5awKSFI37HHaEkDKlkSWU7spA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801863;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=C5O/WHrIYrVpHNgY8dZAnNMVLHhYy0ge8YrmXrwn4MM=;
+	b=yNkbWyhLjbhzD5PZufT+PXAvjSEo7eRtlFwJEw6JQl3QITEO+jnni6gpZOYR93OOuDah
+	 TjL1IEOYQMlR/L5Lk1TAPlmFA91M/ujAIxyZrIzSUf8wG0keReBTcl1ptObc6HjTDXJKl
+	 LmOXXl8sRtymKyVSVWQkvEDp1COPyA6gXyDeOJpy/JJAxJRt4herFawqIVHcceJUo5b3x
+	 9GD9M5F4ugrDGeUHEni55cQIzL1iwoQGFyESFJEc8bdr+rcQ45kuh0A6rWQMBhgi9RxHr
+	 dHDxqawt1G8EPi0I4ixzt2ZfUqOTnSNAR3H4jlOznBnnJde0+T9YFnQ50os5UFUQ40w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rNs3Ie0v;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OmntTYWH;
+	arc=none smtp.remote-ip=115.124.30.97
+Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98103606A31D
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 07:37:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98103606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A00D4606A339;
+	Wed,  9 Dec 2026 07:37:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A00D4606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rNs3Ie0v
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso286882a12.0
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 23:37:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796801859; x=1797406659; darn=vger.kernel.org;
-        h=references:in-reply-to:mime-version:content-transfer-encoding
-         :content-type:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cL3oOCzYSQ477GBeWQKA4ltrk13gm0HLfzyU4CsTfaw=;
-        b=rNs3Ie0vaCM+NGWBQ2xzjoxYiimZTfsLwQ8MiBSWBA4rRdpOZIJfoi4LUJ9+3L2EYa
-         gj8Xl8k0s1PFoA44A0r8nBiCxosdo1O7BjoWKCNCmtzi8Cm44deKvpwsLkGTpNRzY6rc
-         B53ePOVkR1y6f8hHl95p+57tFlDEk2jy9CJFjzCyxKCWoY/SM6C2wgiXKfs4iVC8xVCW
-         1ZWaCWvKST36dIxGXjRoe3bFD9MeqewXIRFYyudxXHOeVI47aSLw7Q8wMc0+ZzYZ1xfb
-         5EanMpSNKVGtIlQxsat4wW1QyVHRmsf6kAte0D4iYCkQvwYG7c5SOI0+rvMHFqzFIDZa
-         4X2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796801859; x=1797406659;
-        h=references:in-reply-to:mime-version:content-transfer-encoding
-         :content-type:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cL3oOCzYSQ477GBeWQKA4ltrk13gm0HLfzyU4CsTfaw=;
-        b=TzicTQgetXELJRNGuCJbMJY0mqw/f8Y8LQTroSeJiS0hKtJh9kLICl577r7PbBYwPr
-         Q+5VX6Ym9Bc4DuGqJp4vkc2itWhaGyZcbdmQLXgYvMCwI9hadMHG+xn76cFGOX1GLTi0
-         9esuothNItUJSa4sZrq/npX+kjejTvh7pDQ2YBsdRijqjytFg6GX49xM4BXy73OOvpz+
-         ax6Yru/Qv9qCeGNrBRk+h8DrX2BAB1SQUr/8TLIdOIByMgkQO6f7m5Wzz1BFP31wii43
-         hIE+BMD5XI6KSAZB9OUE1UXLgpudg5rPRMazHnP/mNmTBmoNGmFYyOEaJEukhpDf4JRl
-         87HA==
-X-Gm-Message-State: APuU4Z+dZNoE74+lX83wmQjzsR/qPpVPtekT3S/+Wp0jDT1LBFUaGyS9
-	JjJZ79NShWSkTBODyAbsnZl4WEFcKwUwKxo+KMiQfnip5tp2fwWpRyAgP4WyhQ5Yy1EQ
-X-Gm-Gg: AZFdTZfpNb21PIIDqDDpuE0pk0WVGaIkq0YGAbcMY+ZrrRkyWXzGWaULnKZTs8kVvFE
-	NQB9y8voLorHFlkMufD2m+NdNVGIa9GvxsPpGthASFs93XKEbth4JpE+/2gesieTQgzoy4XeuFu
-	OJPVDDbx2HWLoww++zhCC8jADpA2iBWUKAtww5bdTrpencRjHl4stbxoBRqlHZnKDk71XHjnHZ+
-	iZouIR5A6sAFsa4QeLA4YYy5nLVD3WGt+wAvhawgX3UgqGMkWi0eQpgCIyw6W6fu9BcfaS+tMY+
-	mmjTxmr/x1ZwYxXxYLbuo+HFKSQCZF3D0lQck7yM65kkQYfGA+CxLJ5OTotL+5ryOBnBRWAxlY4
-	iS97e+HibvfHUHD14FB7QqM0AIDxiHb5tJq4msr4Lw6BaPr/OlKqtduhazUcvt+35kv8t9IHmqI
-	bV5eji862bw70YT6YVTSuEd3v3ASEu8+KWNAll4RI9naxR8SSn0Lkdo/mjCj6kOxtcPxKiHXBHn
-	ULC8YobhJicZTqzn6K/m4rgcrFinoKF0WSmJAcu6cIk8QK2CgqCp7+ceGOkXCTrWnPHkMMdMBTC
-	qYflJmmsrtosZ0avhSWyrcNT7uILE8dy2DMR+ErFf7olst4XvrDigkHD136eqh3E9kC5dFnK7DS
-	ZHwxEERad
-X-Received: by 2002:a05:6a21:7d0b:b0:41b:3e36:6179 with SMTP id adf61e73a8af0-41c5a710d81mr2142559637.23.1796801858860;
-        Tue, 08 Dec 2026 23:37:38 -0800 (PST)
-Received: from [127.0.0.1] (ec2-54-184-168-44.us-west-2.compute.amazonaws.com. [54.184.168.44])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17949c806sm270073a12.18.2026.12.08.23.37.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 23:37:38 -0800 (PST)
-From: Ibrahim Zain <zeroxjacks@gmail.com>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Sasha Levin <sashal@kernel.org>, linux-usb@vger.kernel.org
-Subject: Re: [PATCH 6.12.y] Backport request:
- de92fb3fc2bd20ac9ad267af4dfb075b8e792fbc ("usb: gadget: f_tcm: Track BOT
- command kref")
-Date: Wed, 09 Dec 2026 09:37:38 +0200
-Message-ID: <179680185802.1191.7296202344396469524@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OmntTYWH
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796801858; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=C5O/WHrIYrVpHNgY8dZAnNMVLHhYy0ge8YrmXrwn4MM=;
+	b=OmntTYWHJA/nCm8pw6AT1uATCUQLMtHNwSCbbapLjxIgkR9QrELG9WZYmXAFFp42LzmWlxZtgZtmrxMUXFABDE7zhAq7ky9vhdeDlJJrPYiWPuJ2gzEPVnZqAnqeV+bhbMQOYpM1rLEdTBEFFZTrs0SKr5dEmToswiBQT6i21R4=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R231e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGsT6Pn_1796801854;
+Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGsT6Pn_1796801854 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 15:37:35 +0800
+Date: Wed, 9 Dec 2026 15:37:33 +0800
+From: YinFengwei <fengwei_yin@linux.alibaba.com>
+To: Zi Yan <ziy@nvidia.com>
+Cc: daejun7.park@samsung.com, Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Matthew Wilcox <willy@infradead.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Nico Pache <nico.pache@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	cgroups@vger.kernel.org, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] mm: set bit 0 of _nr_pages so that it never reads as an
+ objcg
+Message-ID: <axkFPXFc1YYA_nbR@U-V2QX163P-2032.local>
+References: <20261208-kpagecgroup-alloc-v1-1-8e17e17687dc@samsung.com>
+ <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,52 +81,120 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To:
- <CAH+LAqQKAp2sex4F2CBb2S00Cwgkkhp+PPLknv2Aj-+5LL5gTw@mail.gmail.com>
-References:
- <CAH+LAqQKAp2sex4F2CBb2S00Cwgkkhp+PPLknv2Aj-+5LL5gTw@mail.gmail.com>
- <2026-12-08-1-daily-reply-0002@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
 
-A measured note on the impact of the backport requested in this thread.
+On Mon, Dec 07, 2026 at 10:53:16PM -0500, Zi Yan wrote:
+> On Mon Dec 7, 2026 at 8:11 PM EST, Daejun Park via B4 Relay wrote:
+> > From: Daejun Park <daejun7.park@samsung.com>
+> >
+> > page_cgroup_ino() can see a free page as a folio and then load its
+> > memcg_data after prep_compound_page() made it a first tail page. There
+> > memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
+> > objcg pointer. Reading /proc/kpagecgroup as root then oopses.
+> > print_page_owner_memcg() can oops the same way.
+> >
+> > A PageTail() recheck after the load misses a folio that is freed
+> > again in between. Set bit 0 (MEMCG_DATA_OBJEXTS) in _nr_pages
+> > instead, so the reader gets no memcg. Make _nr_pages an unsigned long
+> > to keep the bit in bit 0 of memcg_data on 64-bit big endian.
+> > page_owner tests the same bit to print "Slab cache page", so also
+> > check PageSlab() there.
+> 
+> Alternatively, can we limit the changes at reader side? I am not sure we
+> want to make setting _nr_pages complicated because of reference-less and
+> lockless readers.
+> 
+> I asked LLMs to come up with a reader-only fix. Since the overlaid
+> _nr_pages is always a power of two and no larger than
+> MAX_FOLIO_NR_PAGES:
+> 
+> 1. 1 << order on 64-bit little endian and 32-bit,
+> 2. (1 << order) << 32 on 64-bit big endian (the other half is 0, since
+>    memcg_data is 0 when a page enters the allocator).
+> 
+> the reader rejects memcg_data if it matches either value above. A false
+> positive is only possible on 64-bit big endian, for an objcg sitting
+> exactly at such a power of two, and then the folio just reads as
+> uncharged.
+> 
+> The patch is below (the comments need a cleanup). A test on arm64
+> similar to Daejun's has shown that oops is eliminated after the patch is
+> applied. Two udelay(200)s are used in two separate runs, one in
+> page_cgroup_ino() between page_folio() and the memcg_data load, the
+> other in __split_folio_to_order() right after clear_compound_head() of
+> head + 1.
+> 
+> 
+> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+> index 80a24aad35de1..a85952c977824 100644
+> --- a/include/linux/memcontrol.h
+> +++ b/include/linux/memcontrol.h
+> @@ -15,6 +15,7 @@
+>  #include <linux/hardirq.h>
+>  #include <linux/jump_label.h>
+>  #include <linux/kernel.h>
+> +#include <linux/log2.h>
+>  #include <linux/page_counter.h>
+>  #include <linux/vmpressure.h>
+>  #include <linux/eventfd.h>
+> @@ -24,6 +25,7 @@
+>  #include <linux/page-flags.h>
+>  #include <linux/shrinker.h>
+>  #include <linux/irq_work_types.h>
+> +#include <asm/byteorder.h>
+>  
+>  struct mem_cgroup;
+>  struct obj_cgroup;
+> @@ -508,6 +510,50 @@ static inline struct mem_cgroup *folio_memcg_check(const struct folio *folio)
+>  	return obj_cgroup_memcg(objcg);
+>  }
+>  
+> +/* Where folio->_nr_pages sits in the memcg_data word it overlays */
+> +#if defined(CONFIG_64BIT) && defined(__BIG_ENDIAN)
+> +#define MEMCG_DATA_NR_PAGES_SHIFT	32
+> +#else
+> +#define MEMCG_DATA_NR_PAGES_SHIFT	0
+> +#endif
+> +
+> +/**
+> + * memcg_data_lockless_objcg - decode memcg_data loaded without a reference
+> + * @memcg_data: page->memcg_data, loaded with READ_ONCE()
+> + *
+> + * A PFN walker that holds no folio reference can take the first tail page
+> + * of a large folio for a folio, and that page's memcg_data overlays
+> + * folio->_nr_pages. Rechecking PageTail() or similar after the load does
+> + * not help: the page can become a tail and stop being one again before the
+> + * recheck, and a split makes it stop being a tail without any free.
+> + *
+> + * Decide from the loaded value instead. Read through memcg_data, _nr_pages
+> + * is a power of two no larger than MAX_FOLIO_NR_PAGES, shifted into the
+> + * upper half on 64-bit big endian. A real memcg_data is 0, has
+> + * MEMCG_DATA_OBJEXTS set, or holds an object cgroup pointer, which is a
+> + * kernel address and so lies above that range on 32-bit and 64-bit little
+> + * endian. Should a pointer ever fall into it, the folio is only reported
+> + * as uncharged. This needs nothing from the paths that allocate, free or
+> + * split folios.
+> + *
+> + * The caller must hold the RCU read lock until it is done with the result.
+> + *
+> + * Return: the object cgroup @memcg_data points to, or NULL.
+> + */
+> +static inline struct obj_cgroup *
+> +memcg_data_lockless_objcg(unsigned long memcg_data)
+> +{
+> +	if (memcg_data & MEMCG_DATA_OBJEXTS)
+> +		return NULL;
+> +
+> +	/* The overlaid folio->_nr_pages of a first tail page */
+> +	if (is_power_of_2(memcg_data) &&
+> +	    memcg_data <= MAX_FOLIO_NR_PAGES << MEMCG_DATA_NR_PAGES_SHIFT)
+> +		return NULL;
+I wonder whether we can use memcg_data < PAGE_OFFSET here without caring
+ENDIAN and 64/32 bit?
 
-Reproduction: vanilla linux-6.12.y at 9d1a0a88d90a (6.12.121), dummy_hcd link,
-in-kernel usb-storage as the host, KASAN build. The allocation is in
-usbg_send_read_response(), the free in usbg_release_cmd() reached from
-target_put_sess_cmd() in target_complete_ok_work(), and the copy out of the
-freed buffer happens later in dummy_timer while the IN request still points at
-it.
 
-What the host actually receives, same tree built without KASAN so that the freed
-object can be reused:
+Regards
+Yin, Fengwei
 
-- 2000 READ(10) commands of one 512-byte block, with a second block carrying a
-  known pattern as a control: 1969 of the 2000 responses carried bytes that did
-  not come from the backing store. The pattern block came back with the file's
-  own bytes in place from offset 16 onward, which shows the data phase had
-  copied the file's data and that the buffer was overwritten afterwards.
-
-- With the device side keeping 512-byte objects allocated in the same slab (a
-  user key: 24 bytes of kernel header and 488 bytes of payload we control) and
-  20000 reads: 2435 responses returned one of those objects whole, the first hit
-  on the second read. The host received 24 bytes of kernel header followed by
-  488 bytes the device side had written.
-
-- On the KASAN build, where the quarantine prevents reuse, 1979 of 2000 reads
-  still returned 8 to 16 bytes of post-free bookkeeping in place of the first
-  bytes of the data, including a direct-map heap address.
-
-- Control, the same tree with only this patch applied: the pattern block came
-  back byte for byte and all 2000 reads returned the file's zeros, with no
-  foreign bytes at all.
-
-So a host, which is the side that drives a device in gadget mode, can read
-memory the device never sent: allocator bookkeeping and a heap address on every
-read, and whole objects it can shape when the device-side heap is arranged for
-it. Whether that is enough to go beyond disclosure depends on what else the host
-can arrange on the device, which I have not measured.
-
-Nothing about the patch or its applicability changes; this is impact evidence
-for the request already queued for 6.12, 6.6 and 6.1.
-
-Thanks,
-Ibrahim Zain <zeroxjacks@gmail.com>
