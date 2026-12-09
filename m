@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796917122;
-	b=VxfV/BMSHCmylnDvTAA4yY4ENCkt8LnFo5zXlRonKoienZc2AeTwAYpjrPHH6LqKE9MT
-	 hH1hP7AlCuRC1P9Yf2SRB8T/2ZO3BchTinVhzeSfCTn9gtD2fyVm/JHkzqFQBdnOKfMFL
-	 7yobmrXhxI3G5qMGBboTGQc7ewvpqEad1kNB6tDztd4KwW7S6UWp8dV9GmyOICFLleN+R
-	 1M1PztC4vA6UYJtlkH2LT/rU33SnfiEgPiG8YyvF5FFsmRmkiSbTgAkVgKaIj12zk+3+o
-	 tKx3FVvvnqFFT1mA6xLJDQwj+jrm6QO7+aQCCG+8v052Gcu8xSap++kaSfjnlMvaP8w==
+	b=pLTesgCJWBNIWgO4uIdwT+n3ve3B2SjvgeHvi7frtBkT5n/i5Z0S9P7HltmFchwPAe65
+	 yFY2t0Kwsisr3aQSXrnVDq20yRK6f/xIgCo/6X/OMapzCJwweBFUXr6PXGwZBc+cl2+xd
+	 CdhIqB9aidks2UxgRUithvVZoJzp3XAnzrqRaVentp9NIr2sdOl2uuMzXMubHjT0p5kNM
+	 Ol7ray7F78TrMjSccAxLvI915lvRmwanc0egBpGXH1AqAFIkXSWy38ogPnJIYTlSqWPql
+	 SCZn2Wjnj0rg7MdmJmqyUGb3+fx508M2atBd8hCfXgg1rdAUkmDMz/n3mlJJritpPkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796917122;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SqGLYSLCHqPSxYZY8wcCBJ4tAmImo4E18zHrTo7ATWk=;
-	b=HhQdrFrsZQnqqUqD3Ja/hD0vF1UJJ4C4y2vjY7QKaGrcpkpncqHr/fMl0gdegcpy9ijP
-	 tRuqnxu02Dp/l8S4S5q3uY8Jd2ZVRdBPwd6um95zuRvNVAFLWpYnGbjkSskBYwJlJY2mQ
-	 BnBOPFy9FeFhOEICoS/QW3mOxyJ+Gw1cedN/1CWSOpLA2r/rwmre5fiYdA6tnF1+Zg1oN
-	 cFbghZmakYsFoDsj7Z+XBmxXsCie/O4z3X+oJ5dnAsxlYq26Zj2Y93OXavYrzDkVyZCyN
-	 ezKmwZM7HKYgui+0XOkUPiuG/mF8L9u23TkYeqrxKD5KK0ASLbg86uKXavmnd+tZPzA==
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=iQYJ53fIgJaCXnffLuIQuuJURPlQwinQHSjUPXVxVRU=;
+	b=hTCpFHyZLjJB3aISR7h4p7kvmYE5+0JC0XT0GZUxoX5fW3Mi2qgWuTvzxmsSXDCd/FwQ
+	 AoBoqYUyAWSxa35wTQpg/nKsOxlo1sIULnPQgLDLEpVZQ+hsKodCfenU5hHOTa0T5GB8Y
+	 UDupQhzDdsrwmrAVJFi1x4C1XGeZS8GadpmACUFFoPQRAb1dPrOSH9UH6xLBrEjSyFPz4
+	 y8pKlrPnxOYtxwDle8VEPqh3X2Qh1jqcY6CinAyoTn1/p0W7+VL3dZa1I36NHPZuGe6Uj
+	 0xE2OkQvDjOcRkOm8DACA5gdEGxuXKVAGwZp5A4bNbuUDBGIxIT9cIAzJ1LPOieQ9kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8yfSSQH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAEkBq0C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D872606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA31A606A325;
 	Thu, 10 Dec 2026 15:38:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8yfSSQH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0DC21F00A07;
-	Thu, 10 Dec 2026 15:38:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917122;
-	bh=SqGLYSLCHqPSxYZY8wcCBJ4tAmImo4E18zHrTo7ATWk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D8yfSSQHtGnkyrkkJv6wL0fcTP1Im8h3KcUZBF7bBVIzHSlY10BBxAGm03Bep39fz
-	 AXysFWQa73yTzmkWoWCEUZP07uvviYqAT+KC/N1P8Kwqtc/63tQ+nXqYtdw588tVjf
-	 OUlYl1GpMoTGZ7IYVl1Fz41m01N+Aclv3vfGgGEU=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 119/443] xfrm: serialize SA activation with state deletion
-Date: Thu, 10 Dec 2026 14:35:22 +0100
-Message-ID: <20261210134023.189301067@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-References: <20261210134019.829754986@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAEkBq0C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A22841F00936;
+	Thu, 10 Dec 2026 15:38:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796917122;
+	bh=iQYJ53fIgJaCXnffLuIQuuJURPlQwinQHSjUPXVxVRU=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=BAEkBq0CIZgiDpXmOCRQG4FvrmArdS2xWiczTkHXtyicUhV5pAShmH5rcUE1weuEt
+	 O3Y3hXL8xe+hbciJPED8iAY2cbhzemNGf/qqXagM522YU6+cTd3GEzSQ+YWqU114UU
+	 RPJ4HcFGxjcpp3zoHUaRUDyMzNMN1h82ZdkUHQU8zKVKn+rh3L8pQWCGeRsCMWGa35
+	 6WUSrVxHrSUzjqif3rIn0vv8JAzQ8sJHpMisMD+vkVm6EDaPxXZUiPQi7M46b0L3bK
+	 AMM66l0pltfB4jdDUNyaIHJz/aSNeKau98SXOvzmPMLcOFdP2LES1CmdpDfseJXVtn
+	 9HuWuP8mL9MKg==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, bo liu <bo.liu@senarytech.com>, 
+ "qianghua.wang" <qianghua.wang@senarytech.com>, 
+ Yige Jiang <yigejiang86@gmail.com>
+Cc: Bard Liao <yung-chuan.liao@linux.intel.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <rc-b1-20261110-vc-07a-7c635620fec1@gmail.com>
+References: <rc-b1-20261110-vc-07a-7c635620fec1@gmail.com>
+Subject: Re: [PATCH 1/2] ASoC: sdw_utils: Drop rt_sdca_jack codec device
+ reference on exit
+Message-Id: <179685982906.65207.3732343931243397618.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:43:49 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,56 +64,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1282; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=n1VMQjNRCxNG06hyb/s3aff2lUD8ziLbxmyD5kUYoKs=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKljtdfX5mWxqWwvOvIlWSesI3zz12+2Tg7fo3oxRvhJ
+ fVmD0vndpSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAisosY/jvNzbm8ZbcYs7zm
+ nc1cl5WTv9/7vph7drw7p1B8o5e97DGGP9yvS9/wu0mZ8IRXHln+1aJbOn2BiJbQVdbbZrvnCU7
+ N4QQA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+On Thu, 26 Nov 2026 13:18:17 +0800, Yige Jiang wrote:
+> ASoC: sdw_utils: Drop rt_sdca_jack codec device reference on exit
 
-------------------
+Applied to
 
-From: Kyle Zeng <kylebot@openai.com>
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-[ Upstream commit d393ddcdd7e9ee247718bce0e8530759a3b89c54 ]
+Thanks!
 
-xfrm_add_sa() publishes a newly constructed state and arms its lifetime
-timer before marking it VALID. The final VOID-to-VALID test and store
-are not serialized with state deletion. If hard expiry deletes the state
-between the test and the store, the store resurrects the unlinked state.
+[1/2] ASoC: sdw_utils: Drop rt_sdca_jack codec device reference on exit
+      https://git.kernel.org/broonie/sound/c/88b61a701d5b
+[2/2] ASoC: sdw_utils: Drop senary_sdca_jack codec device reference on exit
+      https://git.kernel.org/broonie/sound/c/6c7d5d2a0556
 
-An input lookup which found the state before it was removed can then add
-it to the per-CPU cache after deletion has removed the cache entries.
-Once the remaining references are dropped, the cache points to freed
-memory.
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-Take x->lock around the conditional transition, with bottom halves
-disabled as in xfrm_state_delete(). This preserves DEAD if expiry won
-the race. The same protection covers UPDSA when it installs a replacement
-for an ACQ state.
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-Fixes: cc01572e2fb0 ("xfrm: Add SA to hardware at the end of xfrm_state_construct()")
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- net/xfrm/xfrm_user.c | 2 ++
- 1 file changed, 2 insertions(+)
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-index 9041a9885854f..a5623ec400a43 100644
---- a/net/xfrm/xfrm_user.c
-+++ b/net/xfrm/xfrm_user.c
-@@ -811,8 +811,10 @@ static int xfrm_add_sa(struct sk_buff *skb, struct nlmsghdr *nlh,
- 		goto out;
- 	}
- 
-+	spin_lock_bh(&x->lock);
- 	if (x->km.state == XFRM_STATE_VOID)
- 		x->km.state = XFRM_STATE_VALID;
-+	spin_unlock_bh(&x->lock);
- 
- 	c.seq = nlh->nlmsg_seq;
- 	c.portid = nlh->nlmsg_pid;
--- 
-2.53.0
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
-
+Thanks,
+Mark
 
