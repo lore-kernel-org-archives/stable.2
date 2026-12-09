@@ -1,95 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796786535;
-	b=eYCHGgueEqttGJdyBkrn2+Vq0U7VYeW9NRXyIvGQXcGAuCh2khNSxJ7e/DJGS63nAHuU
-	 ktrPHW950QYASxCMtDUg/uepxRSgvr+KKmMTNFQ4ccQR1GTntU9IgrfHu6AuTcV9PcrnM
-	 jtLi3GCSeHUKD6rAu6vZFIh8mgS3TyRJuxAzwDdUXR/nD9ilogCWMkvHxOhCYWc/+RHSd
-	 rL8eiQe3OVMqgnssT9GwzRGENvUEmEdJGbvd3vZH0aW9/F1VRSNR0Lz4si1kYkEyW1os2
-	 ncMJNblW3nC0uGqsZELPmj0zfislrnLwLYK+Rv0lFSMovmm6eudElaT3R8XOfFme6Ew==
+	t=1796786620;
+	b=nMvtq5x0MTjBHx6ujU+DfhZMcJKN/bYnvS45MT96Q8s4sKXz8LRTcKdDXscZkxgAjjns
+	 bPNA/wRd6qe8TwvGBEQs6iog7HTJby4umU2447UcSzL3bpT0j5EXOpeCHfKTyGzfba9ZX
+	 OyuSjlaCJuQlNITCW1J9yUI3aWSwUkPk6WDh6R7WakVmuT0TqyS2hWvq4e+Y5uJ0roG6h
+	 eQH7uDR3ckXyKggjXs1BdIrHBPIIYVcatBAK9rS9CGIYK7H84JWEpRllv613XVRwmLf+U
+	 Xmy6xmz9QSkNAnnVdoZoYfY8mNJQbxVsWiG9zbhSZ8rNyL3ES7NniIdA6yO0zLaxXQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796786535;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=Eu4xT4SStuzI8TD48qDGH1QySy8SvnSUQZgUXQ4h4iI=;
-	b=bHHhE/9watV2CKSGN4iR2e31euE5VJPqhSAEGlcNOqcM79KOC1Q6HQJReLoqsptA7qb1
-	 nsKkGnoTCio440Gx2MgfyThwdJRJ72REgHtoeXXRfgP2oXhQcBIwhZ6x3wvlZXO3AYtf0
-	 4i0sJepkd6SlNckQtwqoL2VUTin7msqjFYkKmr3TKBwe+hWe2UXP35k+idxn6NutlK8b8
-	 tGbAoaaLTv/ZEScErwii8TOui1oKY7BlPl1beHGc2OEQ5AywaQF28ruCzptqW1lVeTvhC
-	 mVzCGiDdN5bOqgocjQXXso4bJeMsXV+/CGFA+OsZ3Ev3T12mA5hNxwWqhOrMFAiNzVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796786620;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=iE32vv/xwd+TlVZKb1MgS8ysIJvNiZOaF2NXL0TrCUQ=;
+	b=mxA1T+nmIq9Jt5Cu4tm+Y6435GewLBAwL06HGb3kjyFDoHK1DCiVJzBlfQGdep4fH6kC
+	 d3LAglKNJfM6bQkw5qdBxj/PFIrpW8cYr6LpkkqxGkVqkJFaiuPSfdfLbJsDPbNtNXCZi
+	 Z2Yq/HAgmeNfy2E/FRT8BWxy7mSJ6J3QqTrQb5m94rAAwwkfmRWC/CiuqKkDBXXuzvEz3
+	 CWkm+jdlBnTyvo7/lZsWiGIaVNrO5YCWJxXBu54lDVX3ao+70ZFjxkz1JPKDFacrFl87R
+	 CLoUh5E4hAZ97gWVhbOBM84T5tX0pQ9D0Q3+74cSDy1lhhYthdSQW5xVgs//Mrt4lmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Xwvu9WoZ;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H1FL4JOT;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1303606A691
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 03:22:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1303606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4B5606A31D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 03:23:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E4B5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Xwvu9WoZ
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-385d8a00598so493520eec.1
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 19:22:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796786534; x=1797391334; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Eu4xT4SStuzI8TD48qDGH1QySy8SvnSUQZgUXQ4h4iI=;
-        b=Xwvu9WoZMHAoEoqULR32E9n5mKk7E2ahgyJRhFkjA10yGuF2L9qdDY1VjyjjC7pgpc
-         WvE0zW8eVYqTsbCpI9AZcp/E6r4FAEkUr0UmPU7qbq6V1KuvBSNR2k48wTPgd8w9ldjA
-         BXP6JKu18e8NjwMBJ5prdSeH1Jvky02fY5O2hSc0qgr8DSorwLZl8dwoJtMv9L0aH1X7
-         AVbeJFNfRkT380Y0PNK+DdSip0oVJrVrJphr+CIHBR9hGgYQyoJM1RELGhgyvO25RND2
-         b4H7bpcxeZYb+RLegr9IdZ0fj4J9a8/wNT81u6J+m+Hd/WMfy6RnCLY6/5IS50xNFHFn
-         T8hQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796786534; x=1797391334;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Eu4xT4SStuzI8TD48qDGH1QySy8SvnSUQZgUXQ4h4iI=;
-        b=QkXtZYF8VqukOfsituw7g/Rbyeti2cpDVJCONg96Xa2hPXAQOHSjXrWxKvYaflRIP3
-         7OU7mtM+EUWE830UkrZLl8j1zhgZX5CQVwEZ8EV7M0I3FfxOBA0YswfWtkfimOC/UnU7
-         guhoHvLl8l50n5NI25MgHY94LTsj9vOK5Ci3ORaNGoq8s2tQrXrMHWJqrVrjlCjcJUrj
-         irwPjw9kBf9mw8szMZDITR5wI5pdslh4xe+x5rlowNlHqF4ZxiiTNxd3lSWptNVBM2Ix
-         Ef6CvsS7J3G8SbTQ8KnIVmwc0Jc5UrlVCUjXeSqF1qjtzwzMF23y0p67OmM51fq2nTIO
-         t7fw==
-X-Forwarded-Encrypted: i=1; AL+hErHaYxXqqRSj43Y77Cs7tf7dr5ujlkxViyAjavQQ5dQe/aOP1Y/2uo0U+BWqJAjKP1KPsPwtNg4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcetAilUmoG5zt+rUuY28rJtyVLzd0LDLlM9LmO0PFx+J+11e+
-	I4vV2Yh7M8SydtWZaKh3OC4mTL8lUfUzoyfTRqR+7/yPzw7ee6Svkrd76jV2zzjEWcE=
-X-Gm-Gg: AZFdTZc62v3BPsAsWPFoPBrfHbvDKj8DU7mYMV18pW2rwa8k2BlTnFwVpHLiN00F6UG
-	yN1szJLAjCxRrqxPxreAOxW1pWHuZ8Z+TbzvjkPmeFGSYCBpzRLs3v6rneIhqcacsUiHsCDF8aC
-	GwkbcDUfSyWpHjDcV0n2Bw41zPrIv/vfTlPglChyoga2hisAEhNYCpj966eIV0l2jdNjs8QWXJW
-	rdj9MkbV2Jgvo+W2Kq3l9XEULlYPG5scVS1ay2omG6irS5wLed9OKd+fydcSNO88TOY7AgOhBVA
-	OKd/Em2T/IjGQZm05QXw8lBWus2VYItFAMj+L8sgWm3sXfTJqQdphp3AFT9B0KPxmpT64+cpKWc
-	SKvN7gZfecKj7P/TgEuaEbPoSFFw38PQfO54o2QPtkWvg6ZU+DQZhRxnLCvcJ9g283P8k9xfnWO
-	BxszDD/QY1/WiGgnXjZGZui20RK3sJouZqABzWaL945cPH0ylEDvwONNE2WpTTRDWLcqcWezA8w
-	CW8s4r2AwZ6B5n1bL/qrJ+LNgcJSYeFSRh8mbnaNDLoH8C2iM/DyfUwqJ1pkXaZYZLKesg/61hf
-	QbUTXQcimEJQlbINV7mhD/sm9ysuDu8w5sNWCyMTO3aSzUhEVXmXkJkExz5bcIKgwXXlWGdA5zo
-	vXF0DLHb09/j1qFh/bRjJjgLdaJqEpwNKuIpiGyhgHCa0AL5j
-X-Received: by 2002:a05:693c:8202:b0:386:b08e:4b7b with SMTP id 5a478bee46e88-389bc393a52mr1467591eec.29.1796786533693;
-        Tue, 08 Dec 2026 19:22:13 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becacae2sm6626247eec.3.2026.12.08.19.22.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 19:22:12 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Fengnan Chang <changfengnan@bytedance.com>
-Cc: Eric Biggers <ebiggers@kernel.org>, linux-block@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261202080930.1338801-1-changfengnan@bytedance.com>
-References: <20261202080930.1338801-1-changfengnan@bytedance.com>
-Subject: Re: [PATCH v2] blk-crypto: clear REQ_POLLED on software-encrypted
- write bios
-Message-Id: <179678653257.15559.9999007463362188088.b4-ty@b4>
-Date: Tue, 08 Dec 2026 20:22:12 -0700
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H1FL4JOT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=iE
+	32vv/xwd+TlVZKb1MgS8ysIJvNiZOaF2NXL0TrCUQ=; b=H1FL4JOTx45ca4j3ya
+	K5S0Wdk3RZfaGAkv1C5JkdmmzEZaOHxgJB0RtQ5mh+KmEp42XoA0MEsfw2LXORi9
+	4T/P2F3NvVuZf6N6jsdJDZ+DFtrZm7xvXxgsOxEGqMXrnFtPl0QaF9HzWbB49ueQ
+	jwiC6B0P9IDO1BgibVuSeU9YE=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wB3ZjiOyRhrPdp6Ng--.62185S2;
+	Wed, 09 Dec 2026 11:22:55 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Sandy Huang <hjc@rock-chips.com>,
+	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>
+Cc: linux-rockchip@lists.infradead.org,
+	dri-devel@lists.freedesktop.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH v2] drm/rockchip: vop: avoid divide-by-zero and shift UB in scaler helpers
+Date: Wed,  9 Dec 2026 11:22:52 +0800
+Message-ID: <20261209032252.36-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,32 +63,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wB3ZjiOyRhrPdp6Ng--.62185S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGrykZrykArykCw1xJF1kZrb_yoW5Kr4kp3
+	ykCrZ0yryqkF4jvws7C3W3Ar45uwnIyw42krn7tws7Zrsagan0kr12g3yFgrs0vr129F43
+	trWDtF1DCFWjya7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pitCzDUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7RF3tWsYyZGaNgAA35
 
+scl_cal_scale() and scl_cal_scale2() divide by (dst - 1) without
+validating dst, and shift a value that can be negative left without
+validating src.  Both helpers are fed userspace-controlled plane sizes.
 
-On Wed, 02 Dec 2026 08:09:30 +0000, Fengnan Chang wrote:
-> blk-crypto-fallback encrypts a write into new bios and completes the
-> source bio from their endio callback. The submitter only polls the
-> source bio, which is never queued to hardware and never gets a cookie.
-> If the encrypted bios inherit REQ_POLLED and land on a poll queue,
-> nothing polls them, and the write stalls until the request times out.
-> 
-> Let the encrypted bios use interrupt completion. Reads are not
-> affected: the source bio itself is submitted and decrypted after it
-> completes.
-> 
-> [...]
+Divide by zero:
 
-Applied, thanks!
+ - scl_cal_scale2() is called unconditionally on the non-ext VOP path,
+   even when the plane is not scaled.  A plane with dst_w or dst_h == 1
+   therefore divides by zero, and a 1x1 plane (src == dst == 1) computes
+   0 / 0.
 
-[1/1] blk-crypto: clear REQ_POLLED on software-encrypted write bios
-      commit: c392ee1c468c45a80af84a8a5c5f8e832b3fe9e1
+ - On the ext path, scl_cal_scale() divides by zero when a plane is
+   scaled down to dst == 1.
 
-Best regards,
+Negative left shift:
+
+ - scl_cal_scale() with src == 1 (a one-pixel source being scaled up)
+   evaluates (2 * 1 - 3) << (shift - 1), i.e. -1 << 15.
+
+ - scl_cal_scale2() with src == 0 evaluates (0 - 1) << 12.  This can
+   happen on the chroma planes, where cbcr_src_w = src_w / hsub
+   becomes 0 if a YUV plane with a one-pixel-wide source and hsub == 2
+   reaches this code.
+
+Both shifts are undefined behaviour and the truncated result is a
+meaningless scale factor.  (scl_cal_scale2() with src == 1 is fine: it
+evaluates to 0.)
+
+Handle both sizes in the helpers:
+
+ - In scl_cal_scale2(), return 1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT when
+   src == dst.  This is the fixed-point 1.0 factor for this register, and
+   the original formula already produces exactly this value
+   ((n - 1) << 12) / (n - 1) for every src == dst >= 2.  The test must
+   come before the dst < 2 test so that a 1x1 plane stays 1:1.
+
+ - Saturate dst < 2 to 0xffff, the largest 16-bit factor, as
+   vop2_scale_factor() does.  This is a saturation value rather than a
+   real scale ratio: with a one-pixel destination the factor only
+   affects the position of a single sample.
+
+ - Return 0 for src < 2, as vop2_scale_factor() does, i.e. replicate the
+   single source sample.
+
+ - Do the shift on u32 and clamp the result to 16 bits.  The clamp is
+   defensive: with the current atomic-check scaling limits the result
+   stays below 0xffff.
+
+Fixes: 4c156c21c794 ("drm/rockchip: vop: support plane scale")
+Fixes: 1194fffbb102 ("drm/rockchip: vop: spilt scale regsters")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+v2:
+ - add Fixes: tag for scl_cal_scale2() (Sashiko)
+ - also handle src < 2 (negative left shift) in both helpers
+ - do the shift in u32 and clamp the result to 16 bits
+ - comment on why the src == dst test must come first in scl_cal_scale2()
+ - v1: https://lore.kernel.org/all/20261205022053.19-1-shxzhaosr@163.com/
+
+Compile-tested only (allmodconfig, W=1, rockchip_drm_vop.o and
+rockchip_vop_reg.o rebuilt without new warnings).
+
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+index f04c973..679777f 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+@@ -355,12 +355,31 @@ enum vop_pol {
+ 
+ static inline uint16_t scl_cal_scale(int src, int dst, int shift)
+ {
+-	return ((src * 2 - 3) << (shift - 1)) / (dst - 1);
++	u32 fac;
++
++	if (dst < 2)
++		return 0xffff;
++	if (src < 2)
++		return 0;
++
++	fac = ((u32)(src * 2 - 3) << (shift - 1)) / (dst - 1);
++	return fac > 0xffff ? 0xffff : fac;
+ }
+ 
+ static inline uint16_t scl_cal_scale2(int src, int dst)
+ {
+-	return ((src - 1) << 12) / (dst - 1);
++	u32 fac;
++
++	/* must precede the dst < 2 test: a 1x1 plane is a 1:1 scale */
++	if (src == dst)
++		return 1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT;
++	if (dst < 2)
++		return 0xffff;
++	if (src < 2)
++		return 0;
++
++	fac = ((u32)(src - 1) << 12) / (dst - 1);
++	return fac > 0xffff ? 0xffff : fac;
+ }
+ 
+ #define GET_SCL_FT_BILI_DN(src, dst)	scl_cal_scale(src, dst, 12)
 -- 
-Jens Axboe
-
-
+2.53.0
 
