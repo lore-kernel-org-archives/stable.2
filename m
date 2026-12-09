@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796841588;
-	b=Jzx/mq9i9cJrgROrJcJobmQgw2mwfftD5utwuhZ+QMfaLwCJiioTcx7KiDGo9hn2ZTzL
-	 IIFGYKeUcXBP/M19ixo5SknPn7cf0X4TxiJYJTAkWeVXySzp9AyYe541fVx6rq/iJ5Gsj
-	 4dWMzo0yWAmrySx7JBm8o+AtEJzQvQwyo2OU8HMI5XqihN0gmyWLUlXP7lQZvwN+1UjY5
-	 ZEDq3yzXs1QNVNb0Ub2LVbID0SUQfN9r8epRNGzkFatvXLfsl57Zv9WoQ13dOZVFPWvfr
-	 A1fV1ZB0jgZ2Jq5osunG+WdCibsbGcgLFz+bdnC6iYGY+T6vmtlKVG/GBDV+G72/Zxw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841588;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wyGoh297J6BSo+70CG1P4TBw7W72WrOjP6caWj8O/Qc=;
-	b=01SLTUPpFX/gJVX0pdrhF2PKQxP4MLghE0MWoi2HU0+5aaHPt8PR/ep+CyxieTBJCO+b
-	 N4WTazyzYVgq2/PtviZEEM3Kj0vAsfVLA9xzjyBHGY8LW7ZRj7F3/KJrwOBMsgOhlZFG4
-	 oAHpLGBAgvPHdSi/nX5PS+ccSfo6/Mx76ifrVNvIdAvr/GMGkChusfrXgBtYB+LUQbb8E
-	 EZLjR1REdcrI+32a2aXu36aY9y7g3RbdpXvxJ9j+0A0fvaIxPuIEo9k1B5QoeKMrjRbAu
-	 CUmMQ9TAcoF+ifKoAIB2OP+M7AbVdCr4PgvS0XxRU4+nUn5oXAKFY1N0pjJSEcO7pMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLuonOFi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD6BD606A31D;
-	Wed,  9 Dec 2026 18:39:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLuonOFi
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796841588;
-	b=hhcyTnoM4YrxsiHr1sXci6hMvUY0lyxEQqLuIcQ8x8M6SVpvIA680/0wVrEAThXDjE2c
-	 6nc831edx5+ddHehkWerkpEqyL2fiDjIrk53pz9l6mQOg4xw8mSql9J1hUtu2ZP8sLKn+
-	 nBN9IUScSYG8k7fAUjJBAGOBaHpgUJ+1gOH+v50kVAyX87XJvCC5YoOvqkyowwj3mYmQn
-	 gEhlQskQXwK9hB+0of3NueVdEACutQxSS9uvSAUJeskI4GjQ5cWyeMF5QNAC3Zj3QXR2F
-	 Vz28QU0PkK2CATap67/QEFp0t7hKWYQyI70Lwsgy2bh6FVOz4Gx3DLA0PqpE2Xo9oQQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796841588;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wyGoh297J6BSo+70CG1P4TBw7W72WrOjP6caWj8O/Qc=;
-	b=iRbZcOrLNXFr/kx/0HFg9LsinZTA9cRMIacAt2DCpO86sidUlArpH75OAGzkASLS0iwL
-	 QtbUEdg3IiPEjSaG8DZVD+WiLmDdbbJL74HFV2y5ZYRGzAThkNagG4HfSLwNoXg08ASNe
-	 VimKOnW1KkirEeWTTg9OJ+AXBERA7JCzuXeSVSTM7bRAXmn8ADnJkGwF50AJAZYm46YXe
-	 jEW61Fwqcp0Cq0AUR6IKHBi1AcfXqJdSI32nSpHFNFjAIfHiXuZCBP14C+6LsMc11PVz5
-	 irlTj+hmr3J/NHsYJZfyu4dTEN+hI6Sb2x7GjwlPPVbtq8JKlK8CPhqAFj9brbgFsQQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796842697;
+	b=d+cbFKl23NHPq/gRZLY18/ufrexraYmBQGmIMsHa6EHH8XmKoo6p+sqKfy+ydjBKgwcd
+	 MKOonomCi8U+pJEQJ90xxw+JPF38qGgJWr7xEp3GhGWtAM+XM3LpfDlQyuUJKjORt9u7Z
+	 Y/Wp63L+bLYPTVJzoJf+puaobpmUlQF/jL1zRusZrug5lf6XLwuf8h9WCShNXcbXmZdaC
+	 BQ3+p1qF8OFZUR0c6oUhe077X4A17u9YHlIqZHt73gmxcN/axDAdgL1K8fjtDAL2X6Ikv
+	 OdtJBRB1ItbY6we9QgwwKVHGr+NhyLmqHIhgXwkDhsLyOyLb0CmQJkYino8gCLOU3yg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842697;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
+	bh=r3z7P9lYKwGkcOkdNnBfDozUdDW0Dv3bQsMaj28ucNs=;
+	b=VvrbEOYbu4v8BZh2zDS7N5S4a4tfZCYp1t3hm9qYGEmJHvDtthGVNbPEyVHllaiwmTsg
+	 74tu2a60uRPERIse2XADxZtRxK91K4/5YZRCO8yT2fUyqgOA7tv8BjKljlMXFklElxdMf
+	 CTaUJvDslYohnA0t9C2ReAg5e39EDNI7M1E2BRj+NpgxBPsNlc5e31WZqCryr1Da5RCIL
+	 KNwfKze9I916L11gQu1XRbyHJoYu/6K68KzyZ+zHNRDZjyKa39BhP90VLLEGf0KS7cXxJ
+	 HFd9hVD3pUNKpdUTtJD4Z/FB5gN6xAndZ3KCJYkt/qaVBf3yENdGRtb4mYbaDnH6oYg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=RURmkIur;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D66F71F00936;
-	Wed,  9 Dec 2026 18:39:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841588;
-	bh=wyGoh297J6BSo+70CG1P4TBw7W72WrOjP6caWj8O/Qc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SLuonOFigSd1XJi/4ndlgGA+fXu1VxqX74ACOKgGKi+niUjmSMv9dbKfVLmvXzFDM
-	 e8h5GwfIy5WNGB9P2e2xb1PU2G2KwR1ggSPKELsbbe1dBPw3zOZGl37GIczp43SlDg
-	 1O3KMW+AKwwagwY1la2YEFcijNHwcg7RLf7sKauuggqWoAJ2xJHUVO4eVGt7tZu90n
-	 MdFCarCwxj5ACcZyz62TD5tjSv4rQ4/cxH2U6fCVwITYubGjrbsK47OU4gD316j2ve
-	 NFhP7lJAh0F7PGsVp0G1MO/vBlfEWuf8T1cD90y5aDmvGe2KUSV4FaVmmAKjcuVqHW
-	 2sH5ssOI7xk3g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 63B1D51AFD;
-	Wed,  9 Dec 2026 18:39:47 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Wed, 09 Dec 2026 19:39:46 +0100
-Subject: [PATCH v6 1/2] btrfs: do not split COW direct writes at old extent
- boundaries
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id F1865606A31A;
+	Wed,  9 Dec 2026 18:58:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1865606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=RURmkIur
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1796842693;
+	bh=r3z7P9lYKwGkcOkdNnBfDozUdDW0Dv3bQsMaj28ucNs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=RURmkIurgTfMIXz4oVhkgTq41rzLcgfDZThceaGtki6i25m+OurxbDQLi4c2kaFZn
+	 0sE7xrciPFTFOg252W7SKFsttPLkswBvcug3GbLQkzXs98ZY0KVlO7zH69Lbm7DZ1M
+	 KzzzpdzOyz4dkyCALSdS8pfRF/MxO/8M4LcLpnPswD86/39xb5jbhn4tjdZTpt4hRn
+	 owy6Z0WhxeDmEWhW2p0BaiwaVwb18bQHQYip/lsTfHNx5zTDVujOFEDinvgT/V5SZI
+	 M5iO9i5HhgjBAH4U1+3/A7FYSzaJ72BB7GxMaByrqdJqSUZcIn+4Z6hQ/DD9sDkoov
+	 +U4B7mwpTiquw==
+Received: from netfilter.org (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 0876360052;
+	Wed,  9 Dec 2026 19:58:13 +0100 (CET)
+Date: Wed, 9 Dec 2026 19:58:10 +0100
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: pg.radadia@gmail.com
+Cc: netfilter-devel@vger.kernel.org, coreteam@netfilter.org, fw@strlen.de,
+	phil@nwl.cc, stable@vger.kernel.org
+Subject: Re: [PATCH nf] netfilter: xt_physdev: avoid module load deadlock
+ under nft_compat
+Message-ID: <axmkwtYAsBVIdS5k@chamomile>
+References: <20261209164303.36486-1-pg.radadia@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,188 +64,151 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-btrfs-cow-dio-extent-split-v6-1-8204ecc8509a@proton.me>
-References: <20261209-btrfs-cow-dio-extent-split-v6-0-8204ecc8509a@proton.me>
-In-Reply-To: <20261209-btrfs-cow-dio-extent-split-v6-0-8204ecc8509a@proton.me>
-To: linux-btrfs@vger.kernel.org
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
- Qu Wenruo <wqu@suse.com>, Filipe Manana <fdmanana@suse.com>, 
- stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6128;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=UKK06xTLFfAmjvArATbOz82A80OYkiS02JEoT7Wir1c=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzJBUXn1syJ9fio9fk3k1jcymV5s+IWMtZ1a8nt89g94
- WdznkBoRykLgxgXg6yYIkvH/xshPiHfPi2L0+qDmcPKBDKEgYtTACaiacDwPzX95KWjc7m5Pjdk
- hKSULbmkz/u/qmDzzv2XYyybtjo+jGf4p37rjozYrGsH/6nls7Ry21zdY+Malbxwh2jT77CZW+t
- M2AA=
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261209164303.36486-1-pg.radadia@gmail.com>
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+On Wed, Dec 09, 2026 at 10:13:03PM +0530, pg.radadia@gmail.com wrote:
+> From: Pragnesh Radadiya <pg.radadia@gmail.com>
+> 
+> physdev_mt_check() calls request_module("br_netfilter") from its
+> ->checkentry() callback.  nft_compat runs that callback with the
+> nf_tables commit_mutex held, so this synchronous request waits for
+> modprobe while holding the mutex.
+> 
+> br_netfilter_init() registers a netdevice notifier, which takes
+> rtnl_lock().  A concurrent netdevice event, for example a device
+> rename, holds rtnl_lock() and calls nf_tables_netdev_event(), which
+> waits for the same commit_mutex.  The result is a three-way deadlock:
+> 
+>   iptables-nft: commit_mutex -> request_module -> wait for modprobe
+>   modprobe:     br_netfilter_init -> rtnl_lock -> wait for RTNL
+>   rename:       rtnl_lock -> nf_tables_netdev_event -> commit_mutex
+> 
+> Let nft_compat defer the module request.  struct xt_mtchk_param gains an
+> optional request_module_fn callback, set by nft_compat to a wrapper
+> around nft_request_module().  When it returns -EAGAIN, nfnetlink aborts
+> the batch with NFNL_ABORT_AUTOLOAD, which drops commit_mutex, runs
+> request_module() and replays the batch.  The rule therefore becomes
+> visible only after br_netfilter has been initialised.
+> 
+> The legacy ip_tables, ip6_tables and ebtables paths are unchanged:
+> they zero-initialise struct xt_mtchk_param, so request_module_fn is NULL
+> and the synchronous probe is kept.
+> 
+> Only -EAGAIN is propagated.  Other failures still let the rule be
+> inserted, matching the previous unchecked request_module() call; this
+> also covers CONFIG_MODULES=n, where nft_request_module() returns
+> -ENOENT and br_netfilter is built in.
+> 
+> Tested with a QEMU reproducer against 7.4.0-rc4 and netfilter/nf.git:
+> without the change three tasks deadlock, with it the batch replays and
+> commits once br_netfilter is live.  The legacy ip_tables path was also
+> tested.  CONFIG_MODULES=n was compile-tested only, and only the
+> NETDEV_CHANGENAME event was used to trigger the inversion.
+> 
+> AI assistance: the bug analysis, reproducer and patch draft were
+> produced with an AI coding assistant (DeepSeek V4.1 Flash Free via
+> OpenCode), starting from the Bugzilla report and the netfilter sources.
+> The submitter reviewed and tested the result.
+> 
+> Fixes: f102d66b335a ("netfilter: nf_tables: use dedicated mutex to guard transactions")
+> Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221013
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Pragnesh Radadiya <pg.radadia@gmail.com>
+> ---
+>  include/linux/netfilter/x_tables.h |  6 ++++++
+>  net/netfilter/nft_compat.c         |  6 ++++++
+>  net/netfilter/xt_physdev.c         | 24 +++++++++++++++++++++++-
+>  3 files changed, 35 insertions(+), 1 deletion(-)
+> 
+> diff --git a/include/linux/netfilter/x_tables.h b/include/linux/netfilter/x_tables.h
+> index 25062f4a0..63e3bc733 100644
+> --- a/include/linux/netfilter/x_tables.h
+> +++ b/include/linux/netfilter/x_tables.h
+> @@ -80,6 +80,11 @@ static inline u_int8_t xt_family(const struct xt_action_param *par)
+>   * @family:	actual NFPROTO_* through which the function is invoked
+>   *		(helpful when match->family == NFPROTO_UNSPEC)
+>   * @nft_compat:	running from the nft compat layer if true
+> + * @request_module_fn:	optional non-blocking module request.  When set, the
+> + *		checkentry callback must use it instead of request_module():
+> + *		it queues the module request and returns -EAGAIN, so that
+> + *		nf_tables can autoload the module after dropping the
+> + *		commit_mutex and replay the batch.
+>   */
+>  struct xt_mtchk_param {
+>  	struct net *net;
+> @@ -90,6 +95,7 @@ struct xt_mtchk_param {
+>  	unsigned int hook_mask;
+>  	u_int8_t family;
+>  	bool nft_compat;
+> +	int (*request_module_fn)(struct net *net, const char *name);
+>  };
+>  
+>  /**
+> diff --git a/net/netfilter/nft_compat.c b/net/netfilter/nft_compat.c
+> index 88ddaf47f..4ea475fe3 100644
+> --- a/net/netfilter/nft_compat.c
+> +++ b/net/netfilter/nft_compat.c
+> @@ -481,6 +481,11 @@ static const struct nla_policy nft_match_policy[NFTA_MATCH_MAX + 1] = {
+>  };
+>  
+>  /* struct xt_mtchk_param and xt_tgchk_param look very similar */
+> +static int nft_compat_request_module(struct net *net, const char *name)
+> +{
+> +	return nft_request_module(net, "%s", name);
+> +}
+> +
+>  static void
+>  nft_match_set_mtchk_param(struct xt_mtchk_param *par, const struct nft_ctx *ctx,
+>  			  struct xt_match *match, void *info,
+> @@ -521,6 +526,7 @@ nft_match_set_mtchk_param(struct xt_mtchk_param *par, const struct nft_ctx *ctx,
+>  	}
+>  	par->family	= ctx->family;
+>  	par->nft_compat = true;
+> +	par->request_module_fn = nft_compat_request_module;
+>  }
+>  
+>  static void match_compat_from_user(struct xt_match *m, void *in, void *out)
+> diff --git a/net/netfilter/xt_physdev.c b/net/netfilter/xt_physdev.c
+> index a388881c6..cbec74c20 100644
+> --- a/net/netfilter/xt_physdev.c
+> +++ b/net/netfilter/xt_physdev.c
+> @@ -133,8 +133,30 @@ static int physdev_mt_check(const struct xt_mtchk_param *par)
+>  #undef X
+>  
+>  	if (!brnf_probed) {
+> +		/*
+> +		 * The nftables compat layer runs ->checkentry() with the
+> +		 * nf_tables commit_mutex held and hands us a non-blocking
+> +		 * module request helper.  Waiting for modprobe there
+> +		 * deadlocks: br_netfilter_init() takes rtnl_lock(), while a
+> +		 * concurrent netdevice event holds rtnl_lock() and waits for
+> +		 * the same commit_mutex.  Deferring the request lets
+> +		 * nf_tables load the module with the commit_mutex dropped
+> +		 * and replay the batch afterwards.
+> +		 */
+> +		if (par->request_module_fn) {
+> +			int err = par->request_module_fn(par->net, "br_netfilter");
+> +
+> +			/*
+> +			 * Only -EAGAIN asks for a replay.  Other failures
+> +			 * must not prevent the rule from being inserted,
+> +			 * same as the unchecked request_module() below.
+> +			 */
+> +			if (err == -EAGAIN)
+> +				return err;
+> +		} else {
+> +			request_module("br_netfilter");
 
-btrfs_dio_iomap_begin() caps every mapping at the end of the extent map
-that contains its start. Reads and NOCOW writes need this, but COW
-writes allocate a new extent for the whole mapped length. A sequential
-direct IO rewrite of a fragmented file therefore allocates one small
-extent per old extent, and pays for an extent reservation, an ordered
-extent and a bio each time.
+Maybe move this to physdev_mt_init?
 
-Commit f85781fb505e ("btrfs: switch to iomap for direct IO") introduced
-this limit. Checksummed files avoided it from 6.15 to 7.2 because
-of commit 968f19c5b1b7 ("btrfs: always fallback to buffered write
-if the inode requires checksum"), and hit it again in 7.3 because
-of commit e9b7b9d9e78e ("btrfs: use IOMAP_DIO_BOUNCE flag instead
-of falling back to buffered IO").
-
-Allow COW writes to extend their mapping across later extent maps,
-stopping at a preallocated extent or at fs_info->max_extent_size. Look
-for preallocated extents only when the inode has BTRFS_INODE_PREALLOC,
-as should_nocow() does for buffered writes, and look at each extent map
-once per write. Compressed extents after the start do not stop
-the mapping, since the write replaces whole blocks and never reads them.
-Keep the single-extent limit for reads, NOCOW writes, and writes without
-a data space reservation (NOWAIT or no space left).
-
-Using 1 MiB direct writes to rewrite a 256 MiB file fragmented into
-65536 extents allocates 256 data extents instead of 65536, and leaves
-256 file extent items instead of 65536.
-
-Fixes: f85781fb505e ("btrfs: switch to iomap for direct IO")
-Cc: stable@vger.kernel.org # 7.3+
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- fs/btrfs/direct-io.c | 80 +++++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 79 insertions(+), 1 deletion(-)
-
-diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
-index ca0311e352a..fa5b84cac78 100644
---- a/fs/btrfs/direct-io.c
-+++ b/fs/btrfs/direct-io.c
-@@ -19,6 +19,8 @@ struct btrfs_dio_data {
- 	struct extent_changeset *data_reserved;
- 	struct btrfs_ordered_extent *ordered;
- 	u64 data_space_consumed;
-+	/* No preallocated extent below this offset, checked in this write. */
-+	u64 cow_checked_end;
- 	bool data_space_reserved;
- 	bool nocow_done;
- 	bool updated_isize;
-@@ -371,6 +373,66 @@ static int btrfs_get_blocks_direct_write(struct extent_map **map,
- 	return ret;
- }
- 
-+/*
-+ * Return how much of the range [@start, @start + @len) a COW direct write can
-+ * map in one go, given the extent map @em that contains @start.
-+ *
-+ * A COW write allocates a new extent for the whole mapping, so it does not
-+ * have to end where the extent map at @start ends. Ending there makes the new
-+ * extents copy the boundaries of the old ones: a sequential rewrite of a file
-+ * that was fragmented by small random writes allocates one small extent per
-+ * old extent and stays as fragmented as it was.
-+ */
-+static u64 btrfs_dio_cow_write_len(struct btrfs_inode *inode,
-+				   const struct extent_map *em, u64 start,
-+				   u64 len, u64 *checked_end)
-+{
-+	u64 cur = btrfs_extent_map_end(em);
-+	u64 end;
-+
-+	/* Map no more than the largest extent a buffered write allocates. */
-+	end = min(start + len,
-+		  max(cur, start + inode->root->fs_info->max_extent_size));
-+	/*
-+	 * Only an inode with the flag has preallocated extents that a write
-+	 * fills without COW, as should_nocow() decides for buffered writes.
-+	 * fallocate() can not set it during the write, which holds the inode
-+	 * lock.
-+	 */
-+	if (!(inode->flags & BTRFS_INODE_PREALLOC))
-+		return end - start;
-+	/*
-+	 * After a short allocation the next mapping of the same write starts
-+	 * inside the range already walked. The inode lock keeps preallocated
-+	 * extents out of it, so walk only the part not walked yet.
-+	 */
-+	cur = max(cur, *checked_end);
-+
-+	while (cur < end) {
-+		struct extent_map *next;
-+		bool stop;
-+
-+		next = btrfs_get_extent(inode, NULL, cur, end - cur);
-+		/* The next mapping will look up the extent map again. */
-+		if (IS_ERR(next))
-+			break;
-+		/*
-+		 * A preallocated extent may be written without COW, which needs
-+		 * a mapping of its own.
-+		 */
-+		stop = next->flags & EXTENT_FLAG_PREALLOC;
-+		if (!stop)
-+			cur = btrfs_extent_map_end(next);
-+		btrfs_free_extent_map(next);
-+		if (stop)
-+			break;
-+		cond_resched();
-+	}
-+	*checked_end = max(*checked_end, cur);
-+
-+	return min(cur, end) - start;
-+}
-+
- static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
- 		loff_t length, unsigned int flags, struct iomap *iomap,
- 		struct iomap *srcmap)
-@@ -385,6 +447,7 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
- 	int ret = 0;
- 	u64 len = length;
- 	const u64 data_alloc_len = length;
-+	u64 checked_end;
- 	u32 unlock_bits = EXTENT_LOCKED;
- 
- 	/*
-@@ -443,7 +506,9 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
- 		}
- 	}
- 
-+	checked_end = dio_data->cow_checked_end;
- 	memset(dio_data, 0, sizeof(*dio_data));
-+	dio_data->cow_checked_end = checked_end;
- 
- 	/*
- 	 * We always try to allocate data space and must do it before locking
-@@ -512,7 +577,20 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
- 		goto unlock_err;
- 	}
- 
--	len = min(len, em->len - (start - em->start));
-+	/*
-+	 * Reads and NOCOW writes (into a preallocated extent or an extent of a
-+	 * NODATACOW inode) use the existing extent and must stay within it. A
-+	 * COW write gets a new extent and can go past it. It needs the data
-+	 * space reserved above: without it (a NOWAIT write, or no space left)
-+	 * only a NOCOW write can succeed, see btrfs_get_blocks_direct_write().
-+	 */
-+	if (dio_data->data_space_reserved &&
-+	    !(em->flags & EXTENT_FLAG_PREALLOC) &&
-+	    !(BTRFS_I(inode)->flags & BTRFS_INODE_NODATACOW))
-+		len = btrfs_dio_cow_write_len(BTRFS_I(inode), em, start, len,
-+					      &dio_data->cow_checked_end);
-+	else
-+		len = min(len, em->len - (start - em->start));
- 
- 	/*
- 	 * If we have a NOWAIT request and the range contains multiple extents
-
--- 
-2.56.1
-
-
+> +		}
+>  		brnf_probed = true;
+> -		request_module("br_netfilter");
+>  	}
+>  
+>  	return 0;
+> -- 
+> 2.43.0
+> 
