@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.8.61
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810598;
-	b=yU8jFb9aWsjZMFhgrmisiIm2bdwoRiDk+E3qvlQNcsv4mrdP9jzsTwRM4rLt7KoxIAtn
-	 SJI8bQ8vS+iv75LAQ/GzvAloXlVT0JU7YW+Bm6XAoen68OT09vsZCwtT9zkdtUyCGHAK2
-	 nFKSRiEd2OZUotzNTl4qhcDhDBYVk71artsXv3BIbDZ2c7LOu78S+veh90EjbsgGepgfz
-	 S5/f12/AzSH+4A1fm1+iXCk8jIcQmieSgVNDNDL2P1uEwU4ZHdXoXHuGj4YRRDh6832Pr
-	 tijXnI8g4gjxtLlK3rN+JuaET5bz4Ywp+D4lDcfuuIpa7/rlbhCgUt510d+9QFErp9g==
+	t=1796810610;
+	b=p6Wr/6vc8mhttULpCvLCPg9N8aMbH/FH/rnKcTF+LmMeb7kn383850k8dDzj4th3THBM
+	 nuUTC9AHUyns1yCeIfFVi86bLIuSLvVcGUtlZNLXl4RfuDFiiiNSkBJfDPX7iEBA9VOpC
+	 MV+8ckioyp/HmcNfhXw0y5wwfe/H+429LHFiz+bspEwNHEI89bHBqBSEmZmEoI3ay9gn5
+	 DGTCDfGymfs3ktVVC60H+AZCJMfTO7J9K2OdyWBNq/xAr+SZcK8GrwWd/qSIGswpA0nna
+	 2KGiWw12bp2TjVlBkgSVO396jOGsZsiVyGCE5bcrYqR1SiVBdZ+ordMG2pYZ2YFtnlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810598;
-	h=DMARC-Filter:DKIM-Signature:From:To:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID:
-	 X-SES-Outgoing;
-	bh=CGMkaPTd0DEPO7qkgnhNCzYAI3WfU+MYCvCcJWSjq6Y=;
-	b=3ZGNjN6dhtpq+DffNUVRrkrR6EkV6ODndRbj7R4TCL+AbgpLI5+fj3X9KV5EnAkCh+cV
-	 64/SQH6Z7dGhp8rnSIXjE0SAUcxeXdSyTkyiKVqOBkZ7MR9tmwl1SPKcKavQOZ706zeNe
-	 WAlVht7J5NOn1eihsTASRJ9zRmQes76Xevgg9k+x25As6srhEZHFOUR3iboYewV2BlXZN
-	 MAyHMfbyX3so5bnudxaW4HQUuEBD6/TBnlU8hbfV+Vp2M3iuCyv86PXtUY4+o1g6aIYc5
-	 ZCmA8Acof90MEdIuF/0X69/sY05H2fm37SqwQh4ZcyaxwWI61VyIQghOE5uDLOA2CLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810610;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=lAKGkK4FQ7nm56OqzaKJoG4GX2Wz6gqLg+04ewyxHG4=;
+	b=K4rMCutl3hWtlcbCzvYUXzpQCNjLN/eafbsbnccuNtL7bie8YFCzTROzFbKy1V3vDpLw
+	 8SxWkGwFWybTihT85Qwq1S4s2WmX5DkoUaToNt2B6V/0ifWhSsLJgkixt+cJxd1zxFCH6
+	 XoG2vBd0AgihSJbdK3aVJ4l9nNqejKJ3IBxwxmpmOL722MZnnZr8Ni8IORXaG9LZpP9Uz
+	 y8iArL78D5FN1kz8y3DaJluc1c4HWDHFcyrzXZsNnreYIEZ5ehtYEkRqqGc59oni23qtW
+	 YLXFezjcjFHXZheh2ErkEOv3CrRxsByVG+dSCxrv8WWh5hsAmRfSpvxcLyEGE6CtvMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mslogicmx.net;
-	spf=pass smtp.mailfrom=amazonses.com;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=BG15PYyK;
-	arc=none smtp.remote-ip=54.240.8.61
-Received: from a8-61.smtp-out.amazonses.com (a8-61.smtp-out.amazonses.com [54.240.8.61])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8C8F606A31D
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 10:03:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8C8F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mslogicmx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazonses.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AOoQNdXW;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47833606A330;
+	Wed,  9 Dec 2026 10:03:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47833606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=BG15PYyK
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796810597;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=CGMkaPTd0DEPO7qkgnhNCzYAI3WfU+MYCvCcJWSjq6Y=;
-	b=BG15PYyKLubEpWjmcDVoKxTILbcxzm5OAyls7+LmAKA9Wp3LW7LuPNbJRl1JPVvd
-	N124X0Mk4j0Dsxfl1l24FyuLW1tBiCQ1eb/6zcT3aL44Ag2V0P4wx64G2/5ty0Sh+kC
-	YVIk68vqN24URCQuh3rhnA5mESx9rFJNTWNMse8Q=
-From: Customer Billing <support@mslogicmx.net>
-To: stable@vger.kernel.org
-Subject: =?UTF-8?Q?About_your_AWS_account_(?=
- =?UTF-8?Q?suspension_12_December)=E2=80=8D=E2=80=8C?=
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AOoQNdXW
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3255E1476;
+	Wed,  9 Dec 2026 02:03:26 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8ED0F3F7B4;
+	Wed,  9 Dec 2026 02:03:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796810608; bh=fVJGz2VX/p4RMpEqYn6RBjXfTdxFhHMbOPTTnJsVCIc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=AOoQNdXWTGcqDS/GWekkCPau4Q1Huy4mRjD+sc63X3KN6GHg7dpUwo2E85fPsIR6h
+	 O3gLN6JaD79v4C4MPoFhZrTOn/MaS5eeibZ7SEWY7eiJNQSKPuglNSDHm36t+Bd0ZI
+	 ygT2cF0AY6yIkqdUJAzJU7jOd/1vMKGRlm6krCn4=
+Date: Wed, 9 Dec 2026 10:03:26 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Sawan H N <sawan.n@oss.qualcomm.com>
+Cc: will@kernel.org, mark.rutland@arm.com, anshuman.khandual@arm.com,
+	robh@kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	ganapatrao.kulkarni@oss.qualcomm.com, trilok.soni@oss.qualcomm.com,
+	ashok.raj@oss.qualcomm.com, jonathan.cameron@oss.qualcomm.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] perf/arm_brbe: fix shift-out-of-bounds in
+ brbinf_get_cycles()
+Message-ID: <20261209100326.GA8500@e132581.arm.com>
+References: <20261129200217.3193798-1-sawan.n@oss.qualcomm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,22 +64,31 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010001a25a41e3d8-12529df4-55e4-4598-9943-fc25d8b6c3e3-000000@email.amazonses.com>
-Date: Wed, 9 Dec 2026 10:03:17 +0000
-Feedback-ID: ::1.us-east-1.n+24UPVcaYZJiGnc8Dt+DsYB4MesNF1Vay6PuGlAPgo=:AmazonSES
-X-SES-Outgoing: 2026.12.09-54.240.8.61
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129200217.3193798-1-sawan.n@oss.qualcomm.com>
 
-Hello,
+On Mon, Nov 30, 2026 at 01:32:17AM +0530, Sawan H N wrote:
 
-We need to let you know that your AWS account will be suspended on 12 Decem=
-ber 2026 because a recent payment did not go through.
+> @@ -187,9 +187,13 @@ static u16 brbinf_get_cycles(u64 brbinf)
+>  	if (!exp)
+>  		return mant;
+>  
+> +	/* (mant | 0x100) << (exp - 1) exceeds U16_MAX from exp == 9 */
+> +	if (exp >= 9)
+> +		return U16_MAX;
+> +
 
-Please sign in to your AWS console to settle the balance:
+I'd use exp > 8 here because 8 is the largest exponent for which
+the decoded count fits in u16.
 
-https://us-east-2-final-notice-0ffd.s3.us-east-2.amazonaws.com/account/fina=
-l.html?ref=3Dbilling&utm_medium=3Daccount-notice
+    /*
+     * Bit layout: [ 1 : M (8 bits) : (exp - 1) zero bits ].
+     * It takes exp + 8 bits, so exp > 8 exceeds U16_MAX.
+     */
+    if (exp > 8)
+        return U16_MAX;
 
-Kind regards,
-Customer Billing Team=E2=80=8B=E2=80=8D
+Otherwise, LGTM:
+
+Reviewed-by: Leo Yan <leo.yan@arm.com>
