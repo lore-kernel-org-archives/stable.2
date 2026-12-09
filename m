@@ -1,52 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.224
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.181.117.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810176;
-	b=MBOQNselVz1fGz3fn1032tME1mlDPxq+EVAKtQBxaDZgYDjX/oGzcqV3JYwwQjmS0IkU
-	 MpO9yM+/kBi3qrHT09Jt3aYeE8RYvNXJ0VQd3zbt8aTCL88gQX6WaidOdkuTxlYFm1hh2
-	 hb3qHbXC8pS/ai7kYtBNIR+uXHA4vZOn5yBDXZWu7YUCkH9nreOqXsP2yX5dSj5C64Y3E
-	 C1v+tz84MMKbf9D42cUCdMFEY4XPy2VyQqdifzRxh+BdkmCJrauPm69OEtUZpChk7c1Hs
-	 rv62HULhL4uTzPeu20VqRGN5hIJzNq1sXAvdMXh4qzkip8on6bG9elGnZllX4LT/T/Q==
+	t=1796810236;
+	b=3hBA/bFNTaAmp12IjSP4lwKLUX7pZwFdWPJ265nPgooupmOzUSkJXbyowAAzTByAgQ/x
+	 g2RxPkUdaRZ0wfBPeyLmHB1bB+4nbbDJvaekMbY9I+OFiot3p0TnN5FaQxUy5eCpvLsfb
+	 gIWSMBN8glF/C2vzUakP5bViqfovEfT2bpcOikeeCAXQFqq/nZvWKWHveMivH8Kr2Ylgz
+	 12SDwDizD5dL181Zc+bpKTVqHD6vEm7PsOO+eYJAB2bwflSOjNDd1Cmm6pvpB6SDxOtxQ
+	 3g2gRswttHVmVI3kVzAFZOr+4TT4wBpbGHGMGXh00KkKpfyEPe8ZttkR4iKEkmQSKQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810176;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=pB9AzaLfuDZMPaS3iIXyN2GHoNOQKy2lGfVF4g/ED+M=;
-	b=NS3MiUnntXBHUgWM4Sb29ZGzOJ1sKARyaLk6Ch3Css8F1u72CkATctX0k87igTgUn77t
-	 45xGXSLuhw1vyrBgEK81ESWdrKUNCSr0eY0OY3B0M0xZpPau9ASwHK4Ds460nZHs+sBi2
-	 xIe66JBHK+ViTvANwGDvi5GWkj9Ojt/0fpxAgcwDHwA3ZOAjv0E6KW8dQ0OYsD5IPR6tK
-	 AVtIUcA1dnkM2ifU8Orr1bd8sTiM9FkM/ibgm6B+Ne3GzeCIw9cnILrGZLJlvx1/BnOHc
-	 eUHUt9/44CBXMpIYKsifKhJdreHofNSDWeN7y8fS9/PHC88BGHBgyf9arwEzz/17Yew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810236;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:CC:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy:X-EsetResult:X-EsetId;
+	bh=e7WZYe2iuNbBn7ufzZ/xx3p3vvVHPjuojloRuE98ock=;
+	b=4XAbfNeVcYXS/WU4w+q9zsBukd/M1s14v68Cv9yik0iiG1gid+nLPCWjhmZxXbOlQX9T
+	 kLOCV4R5VTQHI3itIVRr+B+8Uu4gvkGvaWtfDe+2tfX+zcWdc+CTmW9FGrAuqpGbCQGbJ
+	 /EnMCZ6vb/JwO6qUm+oBmL20GSRyXeum3Pk7orF418W8nfgb1lV2YFjRRDh2gGCcrrTSg
+	 Eux2D7zoEiB1IPSbnU+B0mLwmSUvEOW6iEIH/P0THxL0urd9Fm0wkdwp/bM8mqNuLRgLw
+	 7oAG87MwtqkitotATZ/KKpAJWztWwXJsh5JaSHn0bdRqIrfJVOu0pKJoOaCbBFROfDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OyfvN9v2;
-	arc=none smtp.remote-ip=91.218.175.224
-Received: from mta0.migadu.com (out-224.mta0.migadu.com [91.218.175.224])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=actia.se;
+	spf=pass smtp.mailfrom=actia.se;
+	arc=none smtp.remote-ip=212.181.117.226
+Received: from mail.actia.se (mail.actia.se [212.181.117.226])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9DA3606A31D
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 09:56:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9DA3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OyfvN9v2
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gobVnyvVgB5fbb8Gb7Q3Ahw0K483HlhS1v+2reqCmC8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796810173; v=1; x=1797414973;
- b=OyfvN9v2NTZd5Tvy7Giz3EvgNE1/tp3VokbE2ZQS4uOnG1sv8Cc+M+rvG+PmW9RLBAhRfQku
- gLrqhlpYeP2m82HA8SowF8IRSzilE1OaAF/H1aSULl4EGELTTdv2fmWJTnwZ/z9vxIBHQrB3Oha
- hV1WHN24eTqJ/cg2cKFfQ3uo=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d386d303fb19d5ed;
-	Wed, 09 Dec 2026 09:56:12 +0000
-X-Mizu-Trace-ID: d386d303fb19d5ed
-X-Migadu-Flow: FLOW_OUT
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52E99606A31D;
+	Wed,  9 Dec 2026 09:57:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52E99606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=actia.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=actia.se
+Received: from [10.12.12.95] (10.12.12.95) by S185ANL.actianordic.se
+ (10.12.31.116) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
+ 2026 10:57:07 +0100
+Message-ID: <e0f70952-596b-4317-b31e-94f0055eb441@actia.se>
+Date: Wed, 9 Dec 2026 10:57:07 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,69 +45,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] iio: inkern: check info in iio_read_channel_label()
-From: Siratul Islam <siratul.islam@linux.dev>
-To: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Cc: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Sean Anderson <sean.anderson@linux.dev>, 
- linux-iio@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261209-iio-inkern-label-v1-1-3058d0c51728@linaro.org>
-References: <20261209-iio-inkern-label-v1-1-3058d0c51728@linaro.org>
-Date: Wed, 09 Dec 2026 15:55:59 +0600
-Message-Id: <179681015952.17864.17643754303899864943.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1796810166; l=1525;
- i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=gobVnyvVgB5fbb8Gb7Q3Ahw0K483HlhS1v+2reqCmC8=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
- 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QFbu1pPgSXZjiAvng6pANRsNEt0MxdsBnqNpZHjCZQWR5YzaQDVsmOQROHLVP/Blx/AD2/ObPvN
- Qqf/Y0NP+swk=
-X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
- fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] usbip: Stop tracking work context in event_handler()
+To: Shuah Khan <skhan@linuxfoundation.org>, John Ernberg <j@j-ernberg.se>,
+	Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan <shuah@kernel.org>,
+	Hongren Zheng <i@zenithal.me>
+CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Nobuo Iwata
+	<nobuo.iwata@fujixerox.co.jp>, <linux-usb@vger.kernel.org>,
+	<stable@vger.kernel.org>, Wiliam Puranen <wiliam.puranen@actia.se>, "Michael
+ Grzeschik" <grzeschik@puzzle.ch>
+References: <20261208212209.3537871-1-j@j-ernberg.se>
+ <563da14e-6409-4d8c-8b54-4eacbe762b65@linuxfoundation.org>
+Content-Language: en-US
+From: John Ernberg <john.ernberg@actia.se>
+In-Reply-To: <563da14e-6409-4d8c-8b54-4eacbe762b65@linuxfoundation.org>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: S185ANL.actianordic.se (10.12.31.116) To
+ S185ANL.actianordic.se (10.12.31.116)
+X-EsetResult: clean, is OK
+X-EsetId: 37303A29379CA95B637066
 
-> When a provider is unbound while a consumer driver such as iio-hwmon
-> still holds an iio_channel, a subsequent label read through
-> iio_read_channel_label() triggers a NULL pointer dereference:
-> 
->     Unable to handle kernel NULL pointer dereference at virtual address
->     0000000000000030
->     pc : do_iio_read_channel_label+0x18/0x70
->     lr : iio_read_channel_label+0x2c/0x60
->     Call trace:
->      do_iio_read_channel_label+0x18/0x70 (P)
->      iio_read_channel_label+0x2c/0x60
->      iio_hwmon_read_label+0x30/0x48 [iio_hwmon]
->      dev_attr_show+0x28/0x80
->      sysfs_kf_seq_show+0x90/0x128
->      kernfs_seq_show+0x4c/0x68
->      seq_read_iter+0x10c/0x490
->      kernfs_fop_read_iter+0x40/0x60
->      new_sync_read+0xa8/0x1a0
->      vfs_read+0x1b0/0x208
-> 
-> iio_device_unregister() sets indio_dev->info to NULL under
-> info_exist_lock, but iio_read_channel_label() passes chan->indio_dev
-> directly to do_iio_read_channel_label(), which dereferences
-> indio_dev->info without checking whether the IIO device is still
-> registered.
-> 
-> Lock info_exist_lock and return -ENODEV when indio_dev->info is NULL,
-> as iio_read_channel_raw() and the other consumer helpers that call
-> into the provider's iio_info callbacks do.
-> 
-> Fixes: 0214b27fc949 ("iio: Add iio_read_channel_label to inkern API")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: André Draszik <andre.draszik@linaro.org>
->
+Hi Shuah,
 
-Reviewed-by: Siratul Islam <siratul.islam@linux.dev>
+On 08/12/2026 22:38, Shuah Khan wrote:
+> On 12/8/26 14:22, John Ernberg wrote:
+>> From: John Ernberg <john.ernberg@actia.se>
+>>
+>> From: Wiliam Puranen <wiliam.puranen@actia.se>
+>>
+>> The work queue used by usbip is not pinned to a specific context.
+>>
+>> When usbip_in_eh() evaluates if the call comes from the event handler
+>> it doesn't actually check if the call comes from the event handler but
+>> if the call comes from the same context as the event handler was first
+>> called from.
+>>
+>> This can result in "sticky" devices on the client side, due to the
+>> teardown path in stub_disconnect() being lied to, and thus skipping
+>> the teardown when it shouldn't, or vice versa.
+>>
+>> Fixes: bb7871ad99ea ("usbip: event handler as one thread")
+>> Cc: stable@vger.kernel.org # v4.6+
+>> Signed-off-by: Wiliam Puranen <wiliam.puranen@actia.se>
+>> Signed-off-by: John Ernberg <john.ernberg@actia.se>
+>> Signed-off-by: John Ernberg <j@j-ernberg.se>
+>> Reviewed-by: Michael Grzeschik <grzeschik@puzzle.ch>
+>>
+>> ---
+>>
+>> Fixes an issue we've seen in our CI where USB devices remain in the 
+>> client
+>> after the server side has been suspended, even after the USB device 
+>> having
+>> been removed from the server.
+>>
+>> AI was used to help us track down the issue and fix drafting. All 
+>> testing,
+>> verification, and final patch was done by humans.
+> 
+> Did you test for regressions if any in a normal use-cases or was the 
+> testing
+> specific to the issue when the server side was suspended?
+> 
 
--- 
-Best regards,
-Sirat
+I asked Wiliam who did most of the work on this patch (he can't send 
+plain-text e-mail yet).
+
+We've extensively tested the device removal path before and after fix 
+and have not noticed any negative side-effects from this patch.
+
+We've also not seen any negative side-effects in normal runtime in our 
+systems since we introduced this patch internally in June/July.
+
+Best regards // John Ernberg
 
