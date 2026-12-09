@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796789244;
-	b=VVLOfCx9xc1vzsgd5lwOm5FHvEijU0eUD26OOGgOHzK/0UZv/xMV1ByNEaofwBZfgrjR
-	 WBE0HwJUH7/qd6IG3xU5huXNGqt7Lgtr2zTh5ZUOtAbSD5jJyFz3x+mXFNre/gPkedhfX
-	 xRNMcVDyufp4zd9XCqOQcniJyXE3bsAiJPXLPwbRldERrUkquGpqwl/L4hdMI27HPJkLU
-	 hsOd6nfffsvX0wF/u6Hj2tRtzKGkX+wN3reGl4hTjKod8S9J81Qb5Pm/Pe3Pdn7FrcrZI
-	 GzcARsQr73ctKb/gHsV3MnWpLC4jh6TKfBxqsx6B7WVU5aVL4YN9pr7CO8+fc/o+2Yg==
+	t=1796789406;
+	b=p0hx/CbbT4RkqHgekeEO0Q+HnWYwHkXed3l8iGQpfCmXGkT5bykKdjDeN1mSTiNlewJc
+	 1HinkvKjIDO+OR03HFCV+b77D4faIWxzsOICqTpD5EzSTAvK+9Iyerlhj9kJTI3h4dBbD
+	 5z9T1oVPb2Z+FcMDVV0LeRjUjZ2DRMgX114p38RqNx8yLLsj0e9lE0StRJYH/XJdSmGfk
+	 s4FPNeaXOk2pzN1IoiWRqT9MlaG0J7uJCT0F9Q+uQLf8WWwzj23D0KDa2vme0T1Z5RSjB
+	 Iy5kRjzWfUOeuu0tjRQ7gR32GL4rxDC4wqAV5e4rORI4W1u4Upd3dLG5kvgE/1ryhkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796789244;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=yI8aahQ6ZAEBjX5k5Gx/jATjXzn94nCKEeKbzNcimhs=;
-	b=CqoFHO66q1NYjPsW+tqquWPV1o+GjfwA0TqfVAysfUdqf8Krq+g/+v1/EKB++qsk9YCy
-	 6Cn4Y42AxIiISZlC01LP6g6eVPymNxeuaD22lGsd95Obycs6zpDLDArGDGH6t19gxyYJH
-	 FnMWDBR4BUaWHKtVA0iBbwagEuQRFxzU2aeINoTPVTVMnzB3nMflJxuIsE5O9elEkSteN
-	 ORvv+aPJm5lxtDKQOzvOoNjsw6G3SiMlhTbBEv7FfoIZ0JT0tFpCJ8nXdBKn9cdH8QhoF
-	 2NHYexAcNNBiMwc6xiAugtmE0PEAEyXRnv17ReH2Z7EbD8n7tosexwZDP2XOFPGV/hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796789406;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=F063P+Y5QG2lcXQHerXntAAFmMK2gZHQBDkMujC/sEg=;
+	b=QF1GFpBBgoSqA57qVANuamxqHjujbmVD7jqjIFZzoiF5YVFyE6eB6GHz0ndGtoS7SVHU
+	 qk/Y3aIlicX2af8Syr4mjhk1T2TxD2RtwLIppZDDHuNiiYSa4/5vS70gCB1eHC8pumLgj
+	 LunwaGJUT49Vkty1fVjAcojIUg2QtV7aXaLsaltsA8zuI9e7eQFK5UPdz54IDuHDzHmFO
+	 qzi41N9zUoFfVlVd3yCxxuDKzhh2SrlntWnCgBwQh0h7c68EzFEdbYL0yhLLVbnc5vQ5p
+	 FZda1DxfKZvAqaq2+5Qkg0MyH8D3qCBZdu1LoW++cGjdXC9QeKVVNrV6e6qk5+UkqaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=msC5OLAw;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hglp52Md;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4FA5606A320
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 04:07:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4FA5606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBF1606A320;
+	Wed,  9 Dec 2026 04:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=msC5OLAw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=yI
-	8aahQ6ZAEBjX5k5Gx/jATjXzn94nCKEeKbzNcimhs=; b=msC5OLAwlxDaOdjBgt
-	yUNC4VZfLUfj8ve0qs52Y6nW2i1rqE7MKKt4Bw0dh6400byMmKHfUn5AucOcdUzo
-	1YscG+apZvUeEHTKnAl0sMjlKFHBgTVBzkQ35JqB6HzbnvOzQQFyDdeKr4zzFp0f
-	DtPtOqY2zuGaThw0MZkVWB9vo=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3H5PT0xhrV_qdNg--.58374S2;
-	Wed, 09 Dec 2026 12:06:44 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Sandy Huang <hjc@rock-chips.com>,
-	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>
-Cc: linux-rockchip@lists.infradead.org,
-	dri-devel@lists.freedesktop.org,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH v3] drm/rockchip: vop: avoid divide-by-zero and shift UB in scaler helpers
-Date: Wed,  9 Dec 2026 12:06:41 +0800
-Message-ID: <20261209040642.18-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hglp52Md
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 271B31F0092B;
+	Wed,  9 Dec 2026 04:10:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796789406;
+	bh=F063P+Y5QG2lcXQHerXntAAFmMK2gZHQBDkMujC/sEg=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Hglp52Mdnl9MmUVcmkBHmni6NxkNxMiKRTatiu0bIFxdwBbM6VkHGMv6Mtnt1h5gr
+	 Wc/ad7Hu1PfBbB62QCM6yXTZbDK0273J6ULMKBtkZEKipc60+XaDVpea3TGtAIJhVd
+	 T6J5hSH/4eZqxCStrb2HMsdEYee1ECqb8ixe2oc309x5lZcI9HI/KGEJHFur7IS/7P
+	 nFT+BrVJ3uWzSJrQ65XS0+2aIjmlIYHFe4yl0d8siMhqbCV77cr/j7h6WFi7zxLDgM
+	 mzgIHHqJ6oBK03A1feGs35RZKT43zR1Lu+YBEWACCqyQMUc1VzwTWuNNWc0aB3025Q
+	 DysPYRoRVZ4aw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CAC13808236;
+	Wed,  9 Dec 2026 04:10:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,147 +54,41 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H5PT0xhrV_qdNg--.58374S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3GFyfXw4kCr4rAr13CrWUCFg_yoW7CryUp3
-	95CryYvrWDKF4Ivws7G3W3ZrW5Cwnakay7Krn3twnIvF4Fgr4vyr12g3yYvwsFvr129r43
-	trZ8t34UCF4jy37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piwF4PUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7RcLSWsY09cL9AAA3w
+Subject: Re: [PATCH net] devlink: fix bus name copy size in notify filter set
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179678940490.1613294.12879302691751872631.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 04:10:04 +0000
+References: <20261201-kbug-l1233-v1-1-e42766f6d4d9@gmail.com>
+In-Reply-To: <20261201-kbug-l1233-v1-1-e42766f6d4d9@gmail.com>
+To: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Cc: jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ netdev@vger.kernel.org, stable@vger.kernel.org
 
-scl_cal_scale() and scl_cal_scale2() compute fixed-point scale factors
-from userspace-controlled plane sizes without validating them.  Several
-degenerate sizes lead to undefined behaviour.
+Hello:
 
-Divide by zero:
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
- - scl_cal_scale2() runs unconditionally on the non-ext VOP path, even
-   for an unscaled plane.  A plane clipped against the CRTC edge can
-   leave a one-pixel destination, so dst_w or dst_h is 1 and the helper
-   divides by (dst - 1).  A 1x1 plane (src == dst == 1) computes 0 / 0.
+On Tue, 01 Dec 2026 21:43:25 -0600 you wrote:
+> From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+> 
+> devlink_nl_notify_filter_set_doit() stores the bus name and the device
+> name in one buffer of data_size bytes, the sum of both attribute lengths
+> plus their terminators. The bus name is copied with nla_strscpy() using
+> the whole data_size as the destination size, and the return value plus
+> one is added to data_offset without checking it.
+> 
+> [...]
 
- - On the ext scaler path, scl_cal_scale() divides by zero for a plane
-   scaled down to dst == 1.  Both cases need DRM master, but clipping to
-   the screen edge is a normal operation for a compositor.
+Here is the summary with links:
+  - [net] devlink: fix bus name copy size in notify filter set
+    https://git.kernel.org/netdev/net/c/4f9ee510c55e
 
-Negative left shift:
-
- - scl_cal_scale() with src == 1 (a one-pixel source being scaled up)
-   evaluates (2 * 1 - 3) << (shift - 1), i.e. -1 << 15.
-
- - src == 0 shifts a negative value left in both helpers.  A sub-pixel
-   source width gives src == 0 after the 16.16 conversion, and the chroma
-   width src_w / hsub is 0 when a YUV plane has src_w == 1 and hsub == 2.
-
-Both shifts are undefined behaviour and the truncated result is a
-meaningless scale factor.  (scl_cal_scale2() with src == 1 is fine: the
-original formula already evaluates to 0 there.)
-
-Handle the degenerate sizes explicitly:
-
- - In scl_cal_scale2(), src == dst returns
-   1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT, the fixed-point 1.0 factor for
-   this register.  The original formula produces exactly this value for
-   every src == dst >= 2, so only the 1x1 case changes.  The test must
-   come before the dst < 2 test, or a 1x1 plane would be treated as an
-   overflow instead of a 1:1 scale.
-
- - dst < 2 returns 0xffff, the largest 16-bit factor, matching
-   vop2_scale_factor().  This is a saturation value, not a real ratio:
-   with a one-pixel destination the factor only affects the position of
-   a single sample.  For dst == 0 the old formula wrapped (0xf000 for
-   src == 2); it now returns 0xffff.  Neither value is meaningful.
-
- - src < 2 returns 0, which for src == 1 is what the original formula
-   already produced, i.e. every output pixel samples the single source
-   pixel.
-
-The arithmetic now uses u32 and the result is clamped to 0xffff.  For
-valid inputs the clamp changes nothing; it replaces the previous silent
-truncation and is defensive.
-
-The new 0xffff result also reaches vop2_post_config(), which shifts it:
-
-	val = scl_cal_scale2(vdisplay, vsize) << 16;
-
-uint16_t is promoted to int before the shift, so a factor with bit 15
-set shifts into the sign bit, which is undefined behaviour.  This was
-not reachable before: vsize is rounddown(vdisplay * 200 / 200, 2), so
-the quotient used to stay below 0x8000.  With the saturation above,
-vdisplay == 1 gives vsize == 0 and the helper returns 0xffff.  Cast the
-result to u32 before the shift.  The horizontal factor is OR-ed in
-without a shift and needs no cast.
-
-Fixes: 4c156c21c794 ("drm/rockchip: vop: support plane scale")
-Fixes: 1194fffbb102 ("drm/rockchip: vop: spilt scale regsters")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-257975@kernel.org/
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
-v3:
- - Cast the scl_cal_scale2() result to u32 before the << 16 in
-   vop2_post_config().  The new dst < 2 saturation can return 0xffff,
-   which a promoted signed int shifts into the sign bit (Sashiko).
- - Clamp the factor to 16 bits and mention that it replaces silent
-   truncation.
-v2: https://lore.kernel.org/all/20261209032252.36-1-shxzhaosr@163.com/
-v1: https://lore.kernel.org/all/20261205022053.19-1-shxzhaosr@163.com/
-
- drivers/gpu/drm/rockchip/rockchip_drm_vop.h  | 23 +++++++++++++++++++++--
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.c |  2 +-
- 2 files changed, 22 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
-index f04c973..679777f 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
-@@ -355,12 +355,31 @@ enum vop_pol {
- 
- static inline uint16_t scl_cal_scale(int src, int dst, int shift)
- {
--	return ((src * 2 - 3) << (shift - 1)) / (dst - 1);
-+	u32 fac;
-+
-+	if (dst < 2)
-+		return 0xffff;
-+	if (src < 2)
-+		return 0;
-+
-+	fac = ((u32)(src * 2 - 3) << (shift - 1)) / (dst - 1);
-+	return fac > 0xffff ? 0xffff : fac;
- }
- 
- static inline uint16_t scl_cal_scale2(int src, int dst)
- {
--	return ((src - 1) << 12) / (dst - 1);
-+	u32 fac;
-+
-+	/* must precede the dst < 2 test: a 1x1 plane is a 1:1 scale */
-+	if (src == dst)
-+		return 1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT;
-+	if (dst < 2)
-+		return 0xffff;
-+	if (src < 2)
-+		return 0;
-+
-+	fac = ((u32)(src - 1) << 12) / (dst - 1);
-+	return fac > 0xffff ? 0xffff : fac;
- }
- 
- #define GET_SCL_FT_BILI_DN(src, dst)	scl_cal_scale(src, dst, 12)
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-index bfb3841..bf5e842 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-@@ -1718,7 +1718,7 @@ static void vop2_post_config(struct drm_crtc *crtc, bool force,
- 	val = vact_st << 16;
- 	val |= vact_end;
- 	vop2_vp_write(vp, RK3568_VP_POST_DSP_VACT_INFO, val);
--	val = scl_cal_scale2(vdisplay, vsize) << 16;
-+	val = (u32)scl_cal_scale2(vdisplay, vsize) << 16;
- 	val |= scl_cal_scale2(hdisplay, hsize);
- 	vop2_vp_write(vp, RK3568_VP_POST_SCL_FACTOR_YRGB, val);
- 
+You are awesome, thank you!
 -- 
-2.53.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
