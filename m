@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795040;
-	b=J1aA15dVsZ15mqWRIbiOyVz2PujV7Pn9ftozVcPkcI50u1qI7+KvrNGUMNiloFv/B10I
-	 ltMt+//UsIkDFtmAbKueW1j4nf22IN9Pd8eTk7gydkzTjBIas00Kdq5iEbj55qhdHK25i
-	 /kDXoCAwdSmnngU/g3Xh17n4MNOnUY7njxrcy37N1wObVM7Zfez/qUXetrBGv8IO9payK
-	 n85myxQbaLxglLRPFBMqkP+O5OJ/j0hJYFqO0ErvRhoHDYvPPG5Ct0X1/PmWDW9k5sAzd
-	 WGa7lKlc7MMQs/haER2kO7z7OCRR9jIGHqDXOqSqbMAEpGNiqIf/snVa+U8hd8TeUQw==
+	t=1796795062;
+	b=IsxNcDwMdTRULEoWBfA0qQX/eP4DZCld29pS/rTlfzjbNmPKL8567auQvZZVcX601xLU
+	 jmVlv6xWpzkWSatdsjXLuovFwe7Q7TGABeEXhSkUD5coi2Ru2hrIhz8c3519jlpodiWVb
+	 6II6DrCt20dUdpIJvK01n62fZpcfy47kro3qBRGWaieI6rTJ6p0xE9edyHts19A6GZj9X
+	 1kJTCRtBnpoQfjDuWIOdZ2sND98gOrI4UFK4tjPZYK48HH66Gf5/8z+UZQxGdCJ16KEUL
+	 FhCNLAO+XlX2kffv8cjSWvJf6tlHyvmv4/z2wBKqEP6E3CDyTWGj3ONsJL/ER5k+Xww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795062;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Z7Lm3IL3lI8NhwFDbxcbX0jTeNmAi/gUgq0W/nrcvXk=;
-	b=i9hEG5u04OT1j7oBeX/mXgcW3+6lQ2JF4BJufqRx8rqblTwqVnNJ7r60rbeavzzTOITe
-	 h4zo6HuKvoxhLutMGwru7tbgS5G/08I7n5aRS+HMK5900nmY88P3+Tfrifn4oQr8o38Cz
-	 rcokhjKDuANQsk3aEBVV85bo+QR6A3BjEzcVfBOq3t1K3KOef0uLbD1Ng5pj1nb6VZpLV
-	 3rk+NOZ4ktu/HQ7fSqimVVJJqUcPul1WSZTXmK8N/OMDhUpnN8Zcue6zpHrho5C4plwvD
-	 jXc1VJPkaxpfwCy2yhhJ4AF9CSXcQqvmA83h0ljqY3ZwowzuGZ2imMB0lGxm8PP2p6A==
+	bh=//AZfP82SLNO/vmFJCHanm69bP63H/ncmo7jRE/oqIk=;
+	b=lv0xcKZM3sG1XvtxysOvEflUzwio0DB08L1aZp2xj7k0A3J6fXy6mtGr+2pgQc9waPco
+	 PMG30GYqeYrPYfv7Tzv3HXcOv3hVIsj6FK+tc8cAtha4FDH2I9ZKtHoV5NmomcScHZ/LU
+	 9Wc1yNt9Y1zCffYCD11r8SPEL/qNJE+5AOrMHVuAvJx7DeGBNMi4yI793CaqjQDNcE3X8
+	 StauxCCzroqMis0R1K/zz00dhKJ390Q2kIUa53WBB29y/oClBZ7E0BdvxNBLduoyX0sTX
+	 lag4338Q0akqw4cdmgdapOkHg4xN10uaHPbr+1yfMze19LJINPckcO1JNYXNKiBWUoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ut4A2U3T;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i3a8e3kf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99A83606A32D;
-	Wed,  9 Dec 2026 05:44:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7796E606A320;
+	Wed,  9 Dec 2026 05:44:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ut4A2U3T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 581EA1F0092B;
-	Wed,  9 Dec 2026 05:44:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i3a8e3kf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A6B71F0092B;
+	Wed,  9 Dec 2026 05:44:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795040;
-	bh=Z7Lm3IL3lI8NhwFDbxcbX0jTeNmAi/gUgq0W/nrcvXk=;
+	d=linux-foundation.org; s=korg; t=1796795062;
+	bh=//AZfP82SLNO/vmFJCHanm69bP63H/ncmo7jRE/oqIk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Ut4A2U3TPeggjn1SVg7/rNmhGJFuwZOW8cQKzTtSiny7N/cLDmE7arfFSotQrJGEk
-	 tN7CcrInfuXY8/BwDQ3dwpuEUb1Y7JKZ32xcg85vlN16oMvKqL3oHjbY7NwL/akZ8l
-	 XFUrVe/xOeWUAK17k2BshdtE78fgieQPltoz1yOo=
-Date: Tue, 08 Dec 2026 21:43:59 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
-	qi.zheng@linux.dev,osalvador@suse.de,osalvador@kernel.org,
-	muchun.song@linux.dev,lance.yang@linux.dev,kas@kernel.org,
-	jthoughton@google.com,david@kernel.org,chenhuacai@kernel.org,
-	zhangyili01@baidu.com,akpm@linux-foundation.org
+	b=i3a8e3kfobKy4PpxcsaW/P0I6e9LrmjkGBqzHTE7/p+p/JlDDbOZy2m2jsUsYfxy5
+	 7a65nlCdrd4MEf7pb2U43PhRkbqujtWncvvBLRBeiAOxLEfDCr79ledu15d2VdWqbe
+	 XLYGrSD/HG8Ixuw9hJpF9oRy6rOY++Veh6mhtJ/g=
+Date: Tue, 08 Dec 2026 21:44:21 -0800
+To: mm-commits@vger.kernel.org,youngjun.park@lge.com,yosry@kernel.org,
+	vbabka@kernel.org,usamaarif642@gmail.com,surenb@google.com,
+	stable@vger.kernel.org,shikemeng@huaweicloud.com,ryncsn@gmail.com,
+	rppt@kernel.org,nphamcs@gmail.com,neil@brown.name,mt4022@columbia.edu,
+	mhocko@suse.com,ljs@kernel.org,liam@infradead.org,kasong@tencent.com,
+	josef@toxicpanda.com,hch@lst.de,hannes@cmpxchg.org,hanchuanhua@oppo.com,
+	david@kernel.org,chrisl@kernel.org,chengming.zhou@linux.dev,
+	baoquan.he@linux.dev,baohua@kernel.org,mason@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261107022756.77731-2-songmuchun@bytedance.com>
-References: <20261107022756.77731-2-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-hugetlb_vmemmap-fix-oom-during-head-page-allocation.patch removed from -mm tree
-Message-Id: <20261209054400.581EA1F0092B@smtp.kernel.org>
+In-Reply-To: <20261104-swap-fixes-v2-2-204be064be5b@tencent.com>
+References: <20261104-swap-fixes-v2-2-204be064be5b@tencent.com>
+Subject: [merged mm-stable] mm-swap-fix-large-swap-in-across-swap-file-extents.patch removed from -mm tree
+Message-Id: <20261209054422.0A6B71F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,116 +62,171 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: hugetlb_vmemmap: fix OOM during head page allocation
+     Subject: mm, swap: fix large swap-in across swap file extents
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb_vmemmap-fix-oom-during-head-page-allocation.patch
+     mm-swap-fix-large-swap-in-across-swap-file-extents.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Yili Zhang <zhangyili01@baidu.com>
-Subject: mm: hugetlb_vmemmap: fix OOM during head page allocation
-Date: Sat, 07 Nov 2026 10:27:44 +0800
+From: Chris Mason <mason@kernel.org>
+Subject: mm, swap: fix large swap-in across swap file extents
+Date: Wed, 04 Nov 2026 00:18:15 +0800
 
-Patch series "mm: Decouple folio-based vmemmap optimization from HugeTLB",
-v4.
+A page fault can give an unprivileged process blocks of other users'
+files instead of its own swapped-out data. This affects systems with a
+swap file on a synchronous block device, such as brd or zram. For an
+anonymous mapping it also takes a huge page size below the PMD size
+(mTHP), such as 64 KiB, that is enabled for anonymous memory.
 
-Section-based vmemmap optimization is implemented in sparse-vmemmap.c,
-while folio-based optimization currently lives in hugetlb_vmemmap.c.
-The latter is tightly coupled to HugeTLB-specific state even though the
-underlying page-table remapping operates on one folio at a time.
+A swap area is divided into slots of one page each. A swap file is a
+regular file, so adjacent swap slots can lie in two extents, far apart
+on disk. A folio is read from swap with a single bio that starts at the
+sector of the folio's first slot. So all slots of a large folio must be
+contiguous on disk.
 
-To make these interfaces easier to maintain, the folio-based remapping
-mechanics first need a boundary that is independent of HugeTLB-specific
-state and raw address ranges. This will allow the mechanics to be moved
-into a common vmemmap optimization layer alongside the section-based
-interface.
+The swap allocator knows this: it only hands out a run of slots for a
+large folio if the swap area is a block device (SWP_BLKDEV).
 
-This series establishes that boundary through three folio-oriented
-operations, each with a distinct role:
+The swap-in path does not. On a synchronous device (SWP_SYNCHRONOUS_IO),
+one that always completes I/O in the submitter's context, do_swap_page()
+can read several swapped-out pages as one large folio (a large swap-in).
+thp_swapin_suitable_orders() makes that decision, and looks only at the
+swap offsets (the slot numbers) in the page table.
 
-  - vmemmap_optimize_folio() optimizes the vmemmap backing of a folio;
-  - vmemmap_restore_folio() restores the vmemmap backing of a folio; and
-  - vmemmap_pteify_folio() converts the vmemmap backing of a folio to
-    PTE mappings.
+Pages that were swapped out one at a time can end up in consecutive,
+aligned slots, and are then read as one large folio. If the extent of
+the first slot ends inside that folio, the rest of the folio is filled
+from the blocks that follow the extent on disk. These blocks can belong
+to other files.
 
-Together, these operations encapsulate the address-range calculation and
-remapping mechanics for a folio. HugeTLB wrappers retain policy decisions
-such as eligibility, optimized state, batching and TLB flush handling.
+Reproduced with a fragmented swap file on brd and 64 KiB folios enabled.
+After single pages were swapped out, a fault returned blocks of a
+root-owned file with mode 0600.
 
-Patch 1 is a standalone prerequisite fix for best-effort HVO head-page
-allocation. Patches 2-9 generalize the underlying vmemmap remapping
-infrastructure by removing HugeTLB-specific assumptions and simplifying
-remap control and resource handling. Patches 10-13 then establish
-folio-oriented operations for optimization, restoration and PTE
-conversion.
+Fix this by allowing a large swap-in only when SWP_BLKDEV is set.
 
-The implementation remains in hugetlb_vmemmap.c for now. A follow-up can
-move the folio-based operations into the common vmemmap optimization layer
-once the interface boundary is in place.
+Known gaps:
+- A swap file on zram, brd, pmem or btt is now read one page at a time,
+  even where its slots lie in one extent. Its swpin counters in
+  /sys/kernel/mm/transparent_hugepage/hugepages-*/stats stay at 0.
+- There could be devices with SWP_SYNCHRONOUS_IO but not
+  SWP_BLKDEV, so the new check would have to let that device pass.
 
-
-This patch (of 13):
-
-The head page used during HugeTLB vmemmap optimization is allocated with
-a bare GFP_KERNEL mask. When boot-time hugepage allocation drains free
-memory, parallel optimization workers can enter OOM handling before
-userspace exists, leaving the kernel with no killable process and causing
-a panic.
-
-hugetlb_pages_alloc_boot_node() invokes HVO on the folios accumulated so
-far when available memory reaches zero, allowing the released vmemmap pages
-to support further hugepage allocations. If allocating the HVO head page
-returns -ENOMEM, the bulk HVO path frees any vmemmap pages it has already
-accumulated and retries, while callers can continue with an unoptimized
-folio if the retry still fails. Therefore, neither an allocation warning
-nor OOM handling helps this best-effort allocation. Use GFP_KERNEL |
-__GFP_NOWARN | __GFP_RETRY_MAYFAIL to allow reclaim retries while avoiding
-both.
-
-Link: https://lore.kernel.org/20261107022756.77731-1-songmuchun@bytedance.com
-Link: https://lore.kernel.org/20261107022756.77731-2-songmuchun@bytedance.com
-Fixes: c0b495b91a47 ("mm/hugetlb: refactor code around vmemmap_walk")
-Signed-off-by: Yili Zhang <zhangyili01@baidu.com>
-Signed-off-by: Muchun Song <muchun.song@linux.dev>
+[kasong@tencent.com: simplify the note about the unmerged xswap patch]
+Link: https://patch.msgid.link/20261104-swap-fixes-v2-2-204be064be5b@tencent.com
+Fixes: 242d12c98174 ("mm: support large folios swap-in for sync io devices")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Kairui Song <kasong@tencent.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Co-developed-by: Muchun Song <muchun.song@linux.dev>
-Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+Cc: Chris Li <chrisl@kernel.org>
+Cc: Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Youngjun Park <youngjun.park@lge.com>
+Cc: Usama Arif <usamaarif642@gmail.com>
+Cc: Chengming Zhou <chengming.zhou@linux.dev>
+Cc: Yosry Ahmed <yosry@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: James Houghton <jthoughton@google.com>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Huacai Chen <chenhuacai@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Chuanhua Han <hanchuanhua@oppo.com>
+Cc: Mani Tofigh <mt4022@columbia.edu>
+Cc: NeilBrown <neil@brown.name>
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: Josef Bacik <josef@toxicpanda.com>
+Cc: Kairui Song <ryncsn@gmail.com>
 Cc: <stable@vger.kernel.org>
 
- mm/hugetlb_vmemmap.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ mm/memory.c |   16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
---- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-fix-oom-during-head-page-allocation
-+++ a/mm/hugetlb_vmemmap.c
-@@ -501,6 +501,7 @@ static int __hugetlb_vmemmap_optimize_fo
+--- a/mm/memory.c~mm-swap-fix-large-swap-in-across-swap-file-extents
++++ a/mm/memory.c
+@@ -4892,7 +4892,8 @@ static inline unsigned long thp_swap_sui
+ 	return orders;
+ }
+ 
+-static unsigned long thp_swapin_suitable_orders(struct vm_fault *vmf)
++static unsigned long thp_swapin_suitable_orders(struct swap_info_struct *si,
++						struct vm_fault *vmf)
  {
- 	unsigned long vmemmap_start, vmemmap_end;
- 	struct page *vmemmap_head, *vmemmap_tail;
-+	gfp_t gfp_mask = GFP_KERNEL | __GFP_NOWARN | __GFP_RETRY_MAYFAIL;
- 	int nid, ret = 0;
+ 	struct vm_area_struct *vma = vmf->vma;
+ 	unsigned long orders;
+@@ -4917,6 +4918,14 @@ static unsigned long thp_swapin_suitable
+ 	if (!zswap_never_enabled())
+ 		return 0;
  
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_hugetlb(folio), folio);
-@@ -527,7 +528,7 @@ static int __hugetlb_vmemmap_optimize_fo
- 	 */
- 	folio_set_hugetlb_vmemmap_optimized(folio);
- 
--	vmemmap_head = alloc_pages_node(nid, GFP_KERNEL, 0);
-+	vmemmap_head = alloc_pages_node(nid, gfp_mask, 0);
- 	if (!vmemmap_head) {
- 		ret = -ENOMEM;
- 		goto out;
++	/*
++	 * Neighbouring slots of a swap file can lie in two extents, and a folio
++	 * is read with one bio. The flag is set in swapon() and stays, so the
++	 * race is benign.
++	 */
++	if (!data_race(si->flags & SWP_BLKDEV))
++		return 0;
++
+ 	entry = softleaf_from_pte(vmf->orig_pte);
+ 	/*
+ 	 * Get a list of all the (large) orders below PMD_ORDER that are enabled
+@@ -4953,7 +4962,8 @@ static unsigned long thp_swapin_suitable
+ 	return orders;
+ }
+ #else /* !CONFIG_TRANSPARENT_HUGEPAGE */
+-static unsigned long thp_swapin_suitable_orders(struct vm_fault *vmf)
++static unsigned long thp_swapin_suitable_orders(struct swap_info_struct *si,
++						struct vm_fault *vmf)
+ {
+ 	return 0;
+ }
+@@ -5094,7 +5104,7 @@ vm_fault_t do_swap_page(struct vm_fault
+ 		/* Swapin bypasses readahead for SWP_SYNCHRONOUS_IO devices and zswap */
+ 		if (swap_entry_synchronous(si, entry))
+ 			folio = swapin_sync(entry, GFP_HIGHUSER_MOVABLE,
+-					    thp_swapin_suitable_orders(vmf) | BIT(0),
++					    thp_swapin_suitable_orders(si, vmf) | BIT(0),
+ 					    vmf, NULL, 0);
+ 		else
+ 			folio = swapin_readahead(entry, GFP_HIGHUSER_MOVABLE, vmf);
 _
 
-Patches currently in -mm which might be from zhangyili01@baidu.com are
+Patches currently in -mm which might be from mason@kernel.org are
 
+hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
+mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
+mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
+mm-vma-fix-uncharge-after-failed-stack-relocation.patch
+mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
+mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
+mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
+kfence-use-a-nofault-store-to-zero-the-guard-page.patch
+mm-filemap-update-the-folio-order-range-atomically.patch
+mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
+mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
+mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
+mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
+mm-list_lru-fix-xarray-node-leak-at-destroy.patch
+mm-list_lru-charge-per-memcg-lists-and-xarray-nodes.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
 
