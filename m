@@ -1,112 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849577;
-	b=LHJteckMf1Pfvzxy7TPJHuY3fwFuAZ3qXvzTia98VH3gsXhXQYc6wxmhXvwoV2pG2GM7
-	 epN1kuR11C9awgq+wjYTR60e9jBt5UrTwNKhvmzmJ22+PhkS4/xXf+mmDpB+wOtmWBzpT
-	 LaEAtDxZP7Hv5ghyoOQDBPh2qNvAhmwD3juKFNHQLIbJxF+ZSJBfskM0/blXdbMFIZfDF
-	 ZIeXBkV8ZdoSr86tyktfPKomZ8Fu7zGAsjGWZhT3UmGCNTQnSKsmEwxweAXTaYt8Y8LGi
-	 j00Ax9BI/CyLhbQKmZI/97uM51Yyzu2FYkZMhE1hWdFIUfK4IqqDc0B1CdgnCwDGDgA==
+	t=1796849893;
+	b=1XREBNCRqlc9y+zQYPcyzkiil4/M3JwAO+B5FNjSl22XBUJEwaW7iAe5DBivtBw7OxUN
+	 KYxCiC0sS1qWnR+VaEAsMnVmUOVXz1m6KWplHR3xaUND5WsKnzN5CrhFWTKOtSqth4gnq
+	 A0nvzm4hhTtvuRJfBrCWXrQwaqEIeJpCFv58f5dBEQ+0EYrig6MJ7J9oKOGYzI4zHZ9/2
+	 8cAM7C5zCDxTzUiXicR1qCZ2gwhveSWmpZvoS3EUOVzcN8BqPt2fs4yZUWTZa2KAfb+1P
+	 FAVmAS60Y8INenKWUlOH1axfa7MlGC/EhQUpIEHO2afZ1m2i9lCkjOiHZqCJ1bm790g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849577;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=GO44iWqbjXeCx3BskxEARv0DNMUEJQW/EIpoji7BWoY=;
-	b=ydjBTt7iwcKiyMGuKxoHDwn6QEKWvAiUc26reNmWzfneY/48fxQ3DnQ57BTP3vjDclOf
-	 xCtNW41Ttu7oPfK0sGnDHDFCgbTVb/7oOc8Qe+OuGy3BtNeGTTdqR2PPQFnfFj/PHauHi
-	 MD5zKvvdjblRGgtZUVZhy19LZPOm9q0HbfZgopMRMHVrYSemtk8yLgajq12djffqQeSfO
-	 j6PEBM0r5ndBKKgv9K6LRFP+FcW8yZtecvIS8Y7/kp2BfwvyVia1EomxYtwjB62vcv9Q0
-	 DjfpYPWgMTpP2Y1CU4I0ZGx7U3Fox/+K9O8k82Yc3NPPWjpsg+9QyRlCGQk5lQFsTyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849893;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=QuKg8qZHQyU/BPFqxUa5pCR0SaSrIaeCdpkm4tSCDCY=;
+	b=maH5vR6EkWoaSn3JvXCqnlczW+zcHM2J7r85T0axuREnPandJCmDdWjGpIoz7pw/gfnz
+	 gRoZBwBg5Fvl7r4fbQXfEXrA267eeFY3OiPaLeIy4uAxjuo+YhUOp7tiAkRobrEqvnvIs
+	 uSNDk6+Zx3qf6urzTHKu+NczhKNiEuuYhyN3Kzz7I8AzY0VvTloa1JHKMe1n3mlKv7wHs
+	 QIhn9dox0bOc1AwQlYNVXXuZjIzDO2oYFxe5qmWfByVgqlnI6/q+BWYEVKDa2o88vbB63
+	 0g9TYPgpv4KJF3IAzmGR6Aqc5hYVQOGCkzzEzom5sBqf2jA34WngWCj+pat3zBcLohw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ei6VN6te;
-	arc=none smtp.remote-ip=209.85.222.48
-Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjSUvySB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB04D606A685
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 20:52:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB04D606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F09C3606A31A;
+	Wed,  9 Dec 2026 20:58:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ei6VN6te
-Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-9828fee1b4bso456020241.3
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 12:52:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796849576; x=1797454376; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GO44iWqbjXeCx3BskxEARv0DNMUEJQW/EIpoji7BWoY=;
-        b=ei6VN6teZqQzEGmRL21VlQjZT6EM8MswN1/YwmurYP2U8+xR8qDFKzftrZngAcVvmI
-         3tnvLkCKKdY+aAI0vUg6+ojzdvGpjwROzQDQ4vtPhP2n+Qv5+5a8q+ek/jKragwDvgSj
-         8nOrPVe00+7p9cC9wCI4mRhd1LNrKo377ncVOmEK5i3XoNb59j1svtqzFyAYlydDMoj3
-         smek+KCDGqrUYvPFhrUeqR5BwY6bAqMCMLEB/Xxhskha0OKbVjcUs5biZ6RDUko4PpUR
-         apNnWpRPsubXzXiuZbW1QpN0OgphzevUB3fVLjuvC5bI77qlyB7qoJvlhhHoaYViUPYO
-         Aovw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849576; x=1797454376;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GO44iWqbjXeCx3BskxEARv0DNMUEJQW/EIpoji7BWoY=;
-        b=HsMIOr0MU00fZH/u9jogx+YLmGRvNodZG/jZn3r1uSR/WgB3ozQgzSFM+gUZNkLytz
-         0G40wTHron0Na2AKOaa4lN40CBgVgKonHJPrw1WNK/Lsz6D/DljlGD8LtncRczHnQz5p
-         zMaYAbx8Xw5uaOTRfnsIG1sd/70jwrJyIQcqOlq7Gcgfzp+3mIHj1gyue7+9dZpKYl6M
-         LjjfTOjCld/ToVvxD61e14fAJbwSldh0jf2C52oi66fHQMODaJGZm5xnnm+cFAg+12P2
-         puWkFfFixA82YSiTT4a/efgKurk+Yf9fslnS81Op7IWWsSeC9AzRCSWISq2SoP2Ms0B5
-         /MzQ==
-X-Forwarded-Encrypted: i=1; AL+hErEb8uGskYbHl9vknyxUC2dSBNFKvlmRW5Ee1Pj+aSw0fj6Fji0ae0V0qcRBxVytdXc48BSy/0c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKydVDjkl+vRmp9XEriUm3UZiY8L2vwfZ91i5IHgtk76S/SSJr
-	IddWUYpbb3cJLQKxDXWqNPGh3OJtdv/C4FWvzmSV31ZYnpPKiT2ZPi/P
-X-Gm-Gg: AZFdTZdQntNd7/rgzQgoNteMoEkV082tXtwNdmX04JusaIBR2mUxBxKcoKox1qS2sFb
-	Z6qRBftpOwvMz6pAypZQPWJRBMS5h6ufQOodjMrVZYNdFdaXxkTihsHaYMw7NiOhmVWBuCiklR8
-	8G084Wzei00DhiyJjQEGvT80SyGdANWxrbSflUoowk8qsak0nbxWvtEhFsBg8RZmVK1NKpUyYX4
-	MWXRjskKIEnE1fPkNTmwzXjpusThZSK1NDEscvgLiIzYQJgbMRq5r5p2661qOQsScNnPBkAF3S6
-	sR4uhLwGUi6Js7+V7floBEDaolPg2lDQONZE44I7jRxw2wX4xmgv6sT2HN39b8xLq2+lXaZwUVO
-	+fqvjPL67+ezC9PmISt3FF6eF8aPz++MbjQzkxO+Fx7KaRIjfak7m0tJad5FDlOd7gTad+65MkG
-	CKVOJK1N1DzTbH2uCP23k5YaozStu3ARkLzc+luD7sZ8xR91+3LD8Q7q6/88s/zskJi0t9u/awK
-	c1ZpC/sVbEmEag0clIvL9km35sLXL+Huig42BFWxoMu76O/17IoAtTKGUSa71VsHXtKPi5PMps0
-	l+YeqGGgRHgxdEuHUJSmVJFEBXTCTerII6bPsXqCS03hn+J1lb57M06GSZlJA1s7g3+HK/IJa1H
-	kiOkItD2Q5ENciUHFxXGk6+SRNZp8DL+z8w==
-X-Received: by 2002:a05:6102:390a:b0:7cc:b162:ea33 with SMTP id ada2fe7eead31-7db48f7e0e3mr1788188137.27.1796849575691;
-        Wed, 09 Dec 2026 12:52:55 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db4851d5f6sm1290768137.7.2026.12.09.12.52.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:52:55 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 12:52:52 -0800
-Message-Id: <DNGI0HTHQOYH.126408EK6MJP9@gmail.com>
-Cc: <akpm@linux-foundation.org>, <viro@zeniv.linux.org.uk>, <arnd@arndb.de>,
- <seanjc@google.com>, <pbonzini@redhat.com>, <jmattson@google.com>,
- <axboe@kernel.dk>, <chleroy@kernel.org>, <david.laight.linux@gmail.com>,
- <david@kernel.org>, <chris@zankel.net>, <jcmvbkbc@gmail.com>,
- <dinguyen@kernel.org>, <schuster.simon@siemens-energy.com>,
- <dsterba@suse.com>, <daniel@iogearbox.net>, <andrii@kernel.org>,
- <eddyz87@gmail.com>, <memxor@gmail.com>, <kpsingh@kernel.org>,
- <matt@bobrowski.net>, <peterz@infradead.org>, <mingo@redhat.com>,
- <acme@kernel.org>, <namhyung@kernel.org>, <rostedt@goodmis.org>,
- <mhiramat@kernel.org>, <linux-mm@kvack.org>,
- <linux-fsdevel@vger.kernel.org>, <linux-block@vger.kernel.org>,
- <linux-btrfs@vger.kernel.org>, <bpf@vger.kernel.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-perf-users@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <kvm@vger.kernel.org>,
- <io-uring@vger.kernel.org>, <stable@vger.kernel.org>,
- <martin.lau@kernel.org>, <yonghong.song@linux.dev>, <mason@kernel.org>,
- <ihor.solodrai@linux.dev>
-Subject: Re: [PATCH v3 3/9] bpf: Fail sleepable user copy helpers when
- current->mm is NULL
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "James Houghton" <jthoughton@google.com>, <bot+bpf-ci@kernel.org>
-In-Reply-To: <CADrL8HXptMk8uP4CBD2fjOuMXxNxQBx0+9vQ_WuUC1X=UkaAuw@mail.gmail.com>
-References: <20261209163830.476066-4-jthoughton@google.com> <bebae30ad1c86873b94ff81f011ae4da1a01773077e26f3f6c1389be73d16dac@mail.kernel.org> <CADrL8HXptMk8uP4CBD2fjOuMXxNxQBx0+9vQ_WuUC1X=UkaAuw@mail.gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjSUvySB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 047581F00936;
+	Wed,  9 Dec 2026 20:58:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796849892;
+	bh=QuKg8qZHQyU/BPFqxUa5pCR0SaSrIaeCdpkm4tSCDCY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WjSUvySBU4y6fyZY9b2oSnrbTQKU9ow/5lcIE4zwOywoGHGUxbHKTweADgmZjZUEQ
+	 Loa6uE8QiFSPXjdXF6YEi6HaXQJTIme1la5iX8dDJTflpgTetXVPPWf5u/lIsn/Fdt
+	 4SBPtJDY0UyE1aB67P7ORLLJ3DhQQs00oqYSwTTRg7S1CSkrNdmxEdxBmVmKNDRdKS
+	 mfJBnevFdqkeYTJR3Mb5duFo8VchtPNeN//5CMCOUNW036QuRp9gxqQYQi/OgXhThz
+	 DoGJyEaDhvrrjkWF/xcccbZR+VlS0/a198JVuXFsNJS38DFhlRHfkFo4eXQixxfr6a
+	 r3vXYput0svSQ==
+Date: Wed, 9 Dec 2026 13:58:05 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Nick Desaulniers <ndesaulniers@google.com>
+Cc: Janne Grunau <j@jannau.net>, Kees Cook <kees@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>, linux-kernel@vger.kernel.org,
+	linux-hardening@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	llvm@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH] compiler_types: Disable __counted_by_ptr for bindgen
+Message-ID: <20261209205805.GA795583@ax162>
+References: <20261209-bindgen__counted_by_ptr_fix-v1-1-28c9b78d6773@jannau.net>
+ <CAKwvOdkdfKomtSU-m_fbtAx=Cx2CsUJ1OTXoeyxffAKB0k9jyA@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,11 +73,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAKwvOdkdfKomtSU-m_fbtAx=Cx2CsUJ1OTXoeyxffAKB0k9jyA@mail.gmail.com>
 
-On Wed, Dec 09, 2026 at 11:02 AM James Houghton <jthoughton@google.com> wrote:
-> Thanks, yeah this is a good catch. I'm not sure if changing the return
-> value in this edge case is a genuine problem, but I'll add `size == 0`
-> checks (two of them) in v4 anyway, unless someone tells me not to.
+On Wed, Dec 09, 2026 at 09:54:58AM -0800, Nick Desaulniers wrote:
+> On Wed, Dec 9, 2026 at 6:37 AM Janne Grunau <j@jannau.net> wrote:
+> >
+> > rust-bindgen fails with "use of undeclared identifier" if the counter
+> > field is declared after the field annotated with "__counted_by_ptr". This
+> > became apparent after commit a1b818879100 ("iio: add __counted_by_ptr
+> > attribute to channels in struct iio_dev") added
+> > __counted_by_ptr(num_channels). The num_channels declaration follows
+> > channels and results in following error:
+> > ```
+> > include/linux/iio/iio.h:663:56: error: use of undeclared identifier 'num_channels'
+> > Unable to generate bindings: clang diagnosed error: include/linux/iio/iio.h:663:56:
+> >     error: use of undeclared identifier 'num_channels'
+> > ```
+> >
+> > This is not the only occurrence of __counted_by_ptr annotations followed
+> > by the counter field declaration in include/linux/. Work around this by
+> > expanding __counted_by_ptr only when __BINDGEN__ is not defined. Bindgen
+> > does not seem to make use the attribute.
+> >
+> > Reported as bindgen issue in [1].
 
-Pls stop acting over every bot comment :(
--EFAULT is fine.
+Yeah, it seems like bindgen would need to implement the equivalent of
+'-fexperimental-late-parse-attributes' to make this work?
+
+> > Link: https://github.com/rust-lang/rust-bindgen/issues/3570 [1]
+> > Fixes: 150a04d817d8 ("compiler_types.h: Attributes: Add __counted_by_ptr macro")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Janne Grunau <j@jannau.net>
+> > ---
+> > This seems to be the least obtrusive workaround for the bindgen issue.
+> > If __counted_by_ptr had a #ifndef guard it would be possible to override
+> > it without source code modifications with `-D'__counted_by_ptr(x)='` in
+> > bindgen's CFLAGS.
+> >
+> > This currently not a problem since the problematic pattern is not used
+> > in any of the headers bindings are generated for. There are downstream
+> > drivers which use bindings from linux/iio/iio.h and there have been iio
+> > related changes submitted to rust-for-linux recently.
+> > ---
+> >  include/linux/compiler_types.h | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/include/linux/compiler_types.h b/include/linux/compiler_types.h
+> > index c5921f139007..99c1c24e03b2 100644
+> > --- a/include/linux/compiler_types.h
+> > +++ b/include/linux/compiler_types.h
+> > @@ -388,7 +388,7 @@ struct ftrace_likely_data {
+> >   *   gcc: https://gcc.gnu.org/pipermail/gcc-patches/2025-April/681727.html
+> >   * clang: https://clang.llvm.org/docs/AttributeReference.html#counted-by-counted-by-or-null-sized-by-sized-by-or-null
+> >   */
+> > -#ifdef CONFIG_CC_HAS_COUNTED_BY_PTR
+> > +#if defined(CONFIG_CC_HAS_COUNTED_BY_PTR) && !defined(__BINDGEN__)
+> 
+> Why aren't these guarded by a __has_attribute guard?  (Guessing the
+> kconfig check guards buggy initial implementations?)
+
+Because there is no way for __has_attribute to probe whether or not
+__counted_by__ supports both pointer and flexible array members or just
+FAMs unfortunately.
+
+> >  #define __counted_by_ptr(member)       __attribute__((__counted_by__(member)))
+
+-- 
+Cheers,
+Nathan
