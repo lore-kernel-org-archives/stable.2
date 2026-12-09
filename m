@@ -1,87 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796797985;
-	b=zlJf8djhut5+XQTCrBobE7Y6/3uHTDYOz2N7ftXBLrIOyEytk4QoPs5kFB1jyHh5fiZV
-	 zWdopoJ4PpSlH0vYMcaIc78a+xg04IbZzbPl75AY6vFqIcY1IJiSZxApbFEWWzntahSDq
-	 u891cUAPjunzKEYbnU9wEJuQqfIaY23uOptRrxxqgQiwxmpy5F28D01AE78Z5KlfgONmp
-	 gvM4yvy33k26DpYiCfFlLeDZiGG0p2Wdsto4RsFjv69WPuua6rFVN2ibJIftYQcuZKrMZ
-	 TUkeKw/VOWJy0YUr4hdVFvBga1KL30ymiF4c1jYVAz/3f1BYFLCIWS0EN0uWvNCDkDg==
+	t=1796798418;
+	b=1tnU0xscJO0tPyvjd5mH9ffmiOl6aCA3ZWgT7ooGNZkbaQ3ktcyoPRb+cUjzneZMt4oA
+	 ShYeEjqLWjT2U6w0uK6mOTk8vSIDqhr/OPfehkooTPgbpPTGIGVAAZDV58Z03BrogeNPR
+	 1Ho7peP2NkquWRm1YeAsNOa9ciGV7TOHfdXZTJAjZTL67XJkbkt2gbBCAX71721vNfCGJ
+	 +E/P6p9Q0qdapMLrG0HWRuKcwRt4l3C1KJQd+jCCEYm5BcBdafh1vKvv0MUA9LpAIU3O+
+	 BN3+NuT30dUbJha6+y2r38gZsTLewjgxuvW729Tf+SgMeX4AjvaU8B5V8QvURn/n0pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796797985;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=lyLrvKwKjnD1ie4lU5aY373ZkGyUTZjWhuRW8Skk1Wo=;
-	b=upYVhfrm/kKO5zo57UN3pziVIhBR0E9igP0NTrIvoURX0bv7DoJLDUiUbFvyyx0r0Yof
-	 sT4X/hQHXpD7Isz5RHGST6MO2u4Bl6/EuW3Z0JUgdA4I+SbmR8NMqrRAoUS4kVEmflmSy
-	 9KX3UixjAcAm1q3VMNpR9h5jXxvTIVUpNAS2ag87DYoXC1EuUTO4dwylxUlut+HeR+MXI
-	 BHSe7+jtM+k8zSdNfRegVptoYPGmkrPx48OL/Sfjz1pDmuhc2J4v/aUTrnu7+3Vrm1CWj
-	 g91uqypRbkeZ0f34xBfH/8lKc+0kNIF0Ug6EY1n8Id+7kETJbKuXG2W7hwI6Fey1XxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798418;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=sow1TWBQG/y/6PdLzaiSc/B2dc8gDGuA4KlllW8nOAU=;
+	b=nGAJnJfzLNLE2Ad3sVq3IsNvGcymViByRFr2+hLILg+BFvjsEGLL45XJCkqSU8Wm7Dp4
+	 8Gt6F0/tugJxFnEzCTK+7rulo9pB+okGk8BpNOhE3rBmoSCBkk3VGWqpJjZFMYiH75clJ
+	 ammFTXJonUUatd5ZG6jpeSVE43g7ELE2WEPtRyAggKq1yy58N0y51N5x3NiSIEFUff/Oe
+	 g3BpzqNJX/feD5z5MUsffAvpIKpQqUBg2eA6DVeuaLHZvTHp+S6IX0MZzx2IklIeeJWmk
+	 GbczPOayqzOzYRtyB5Wkv5v5Om10ahC9IIsqCYbTixZwNWfVt4HkJhLLeQ9dLXUdsSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="KG8NGP/O";
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FIvNFcfp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED8B9606A32D
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 06:33:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED8B9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF3DC606A334;
+	Wed,  9 Dec 2026 06:40:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KG8NGP/O
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5578d07096so248748166b.1
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 22:33:04 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FIvNFcfp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A531F0092B;
+	Wed,  9 Dec 2026 06:40:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796797983; x=1797402783; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=lyLrvKwKjnD1ie4lU5aY373ZkGyUTZjWhuRW8Skk1Wo=;
-        b=KG8NGP/OtBdmQ6uJrt9KeuiEyTj73e1+8uGdEDRVcQOX0m2ZZD9UBmI0zaOA04Jh1B
-         /pDctvqSFH9WwiM30FmTbDNKFNaVKFmh7diwQp1ZVW7blHx/BhLu5V5bvuvFpZK81PVY
-         rCRnLuvA5B0OIF2qKcH6TVBnex0Lrrfsne637f+iW1gdyocfHgP+s2fNYEN2dwl4K6Qi
-         HOkb8GP5mqas9u0UgPaDtQoVibq4DbGqarzLH+z60GxfEJvDONASm90zNbZIeTxigCM2
-         HQKo+7Oh/rEokNFwxPtH4kpL1wpxYLz6ErPxMz4lGiEOmYhgrU6qlJSSnsc8kNDGFY86
-         GOug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796797983; x=1797402783;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=lyLrvKwKjnD1ie4lU5aY373ZkGyUTZjWhuRW8Skk1Wo=;
-        b=st/sKCns13Z926ApJupJBUu5pNUzy48c5+xnahJu3s/fph5ZfkhKYtM8K6Qk8cx5Jh
-         WitynX/KZCz1p5Z4PAC8X28CWja/01OWrgkSBmBpwQ1/7iWWM6ZFljgxEpqiVeXzm9Ln
-         64AtEE5YpRGq7qqRXwSKjdZyqdByN3fBQsz95CpaZ8eDV9NHP4sogA6P4FErUV+90542
-         pP3Z7CWuwyeTq+Jr8ghrQizFLpDggN9nZZ6pDevc66Sse2reuz0oaXxwBXWBnRxTn6WP
-         /c0DzJpyhxjOh5cL1T8bGcPqqJC8/18UL4K058qepX99sVadSwM+MmesD08XdGMAhnwT
-         ltRw==
-X-Forwarded-Encrypted: i=1; AL+hErFjP/bf5bFk9Wd82HeouuvOX/jiKV20zPJXPL1pZaTq4zkdastIshlvlwrI23dznFZNljrCxtU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5EqJgCScA6jE17PjegG4TxRdUWtAiGDcKsv6JI2k/UFzOJRuZ
-	IqtA1honHEXewWghgNEC6Knv6nS3hYkGWOnCcri+jsRbbxcyUnoYo9Lz0PlKBneO9jI=
-X-Gm-Gg: AZFdTZf5SiHV3T5FVStV0tWhhf1XkYCpJArS48U5shRviZQPQfY/pxCiVv6hTkhkcuz
-	j2D/8ANNG9zYRRzbP5+kwktJN+o2BTPmwT+DqlgjPUNpkvl9sNOOO0ysv6m8Ffl0//r1kid8XcH
-	pIdSp4cd59qauncTmtSUIa+W05zmmfP2f3MLNK+J5MKcXVL3fFLjl5xISTkr+FqsDAO49/fsgI9
-	Tziepb7cnQBtAELZTjCIIJhuoXMm0yued20OPLh/f7/F+sG9OzZ4TR1Ebz/mgUIWLqTy1O7Meaa
-	WKeUr/OOHusgwjxm5Vsw5a+gbmyl2l2gd5CzwWJ61NC4NVrgMdVxIHWiOFb/KmmxQ+AwNGIVHI+
-	se9tR/yRIJgVqGA6VbKBdWeTN3LzmkLiyUb5rb3Ih7GFiV+/5jdSncEUGyrnxlKYIC6M3iBPA9M
-	o0W1gNunufmyoYH4IL3dUc3Dt/7a2YIGdY4ChI7m8LSVOkxXXoakZRyNZxw+SmfPiKNunPxScnh
-	wzNX9w17aLaqH/o+eaX2JYFOancwQqRBFJeun26wY90F6u5zxsXMFaX/lKaES+nRWRN/kfZPJEU
-	x7jaqqtTu0TY69mZ/hJKdbbAb+2HHypvsN9sEjIX4sKAXPBa4/3VtmdriFl21BuZoo5Ya3Sby+5
-	MWgzPoQ4EDRYZCU2mdg==
-X-Received: by 2002:a17:907:3f28:b0:c52:7255:54b5 with SMTP id a640c23a62f3a-c5595fc0a8fmr149880666b.9.1796797983301;
-        Tue, 08 Dec 2026 22:33:03 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597983fe2sm52808966b.11.2026.12.08.22.33.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 22:33:02 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Wed, 09 Dec 2026 06:33:02 +0000
-Subject: [PATCH] iio: inkern: check info in iio_read_channel_label()
+	d=linux-foundation.org; s=korg; t=1796798418;
+	bh=sow1TWBQG/y/6PdLzaiSc/B2dc8gDGuA4KlllW8nOAU=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=FIvNFcfpXYPYSek3V2+rk6AMMni+21Tlp14t2EIL8Cb98y9b93AwSWJIpdRDIrc/n
+	 magBNhCniayp7ravdBgmmmdEnTLQIWVZdAwznLskZkAoRorc2VQrW5MhrKrCQziPzu
+	 P8e20UVGdJE3w+llpG0o+1oqGYOAmrV7BdwKIiNs=
+Date: Tue, 08 Dec 2026 22:40:18 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
+	ritesh.list@gmail.com,qi.zheng@linux.dev,pavrampu@linux.ibm.com,
+	mpe@ellerman.id.au,maddy@linux.ibm.com,lance.yang@linux.dev,david@kernel.org,
+	chris@chrisdown.name,aneesh.kumar@linux.ibm.com,songmuchun@bytedance.com,
+	akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261205032627.4745-7-songmuchun@bytedance.com>
+References: <20261205032627.4745-7-songmuchun@bytedance.com>
+Subject: + powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch added to mm-unstable branch
+Message-Id: <20261209064018.98A531F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,102 +55,155 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261209-iio-inkern-label-v1-1-3058d0c51728@linaro.org>
-X-B4-Tracking: v=1; b=H4sIAB32GGsC/x3MQQqAIBBA0avIrBuwCUK7SrTQmmooLBQiEO+et
- HyL/zMkjsIJBpUh8iNJrlDRNgrm3YWNUZZqIE19S9qgyIUSDo4BT+f5xN5oa4nmtfMGanZHXuX
- 9l+NUygdPtSsMYgAAAA==
-X-Change-ID: 20261208-iio-inkern-label-6809922cf3b8
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Sean Anderson <sean.anderson@linux.dev>
-Cc: linux-iio@vger.kernel.org, stable@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-X-Mailer: b4 0.14.3
 
-When a provider is unbound while a consumer driver such as iio-hwmon
-still holds an iio_channel, a subsequent label read through
-iio_read_channel_label() triggers a NULL pointer dereference:
 
-    Unable to handle kernel NULL pointer dereference at virtual address
-    0000000000000030
-    pc : do_iio_read_channel_label+0x18/0x70
-    lr : iio_read_channel_label+0x2c/0x60
-    Call trace:
-     do_iio_read_channel_label+0x18/0x70 (P)
-     iio_read_channel_label+0x2c/0x60
-     iio_hwmon_read_label+0x30/0x48 [iio_hwmon]
-     dev_attr_show+0x28/0x80
-     sysfs_kf_seq_show+0x90/0x128
-     kernfs_seq_show+0x4c/0x68
-     seq_read_iter+0x10c/0x490
-     kernfs_fop_read_iter+0x40/0x60
-     new_sync_read+0xa8/0x1a0
-     vfs_read+0x1b0/0x208
+The patch titled
+     Subject: powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
+has been added to the -mm mm-unstable branch.  Its filename is
+     powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
 
-iio_device_unregister() sets indio_dev->info to NULL under
-info_exist_lock, but iio_read_channel_label() passes chan->indio_dev
-directly to do_iio_read_channel_label(), which dereferences
-indio_dev->info without checking whether the IIO device is still
-registered.
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
 
-Lock info_exist_lock and return -ENODEV when indio_dev->info is NULL,
-as iio_read_channel_raw() and the other consumer helpers that call
-into the provider's iio_info callbacks do.
+This patch will later appear in the mm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-Fixes: 0214b27fc949 ("iio: Add iio_read_channel_label to inkern API")
-Cc: stable@vger.kernel.org
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
----
-Reproduced on a Pixel 6 on next-20261208 with iio-hwmon as consumer of
-the Samsung S2MPG10/S2MPG11 power meter driver (not upstream yet). With
-fw_devlink=permissive there is no device link between iio-hwmon and the
-provider, so iio-hwmon stays bound when the provider is unbound through
-sysfs:
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
 
-  echo s2mpg11-meter > /sys/bus/platform/drivers/s2mpg1x-meter/unbind
-  cat /sys/class/hwmon/hwmon7/power1_label
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
 
-Without this patch, the label read oopses. With it, the read fails with
--ENODEV, like reads of the value attributes, and sensors shows N/A.
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
 
-The patch applies to v6.18 and v7.0 with fuzz. v6.12 needs a small
-backport, because iio_read_channel_label() has no buffer check there.
----
- drivers/iio/inkern.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+------------------------------------------------------
+From: Muchun Song <songmuchun@bytedance.com>
+Subject: powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
+Date: Sat, 05 Dec 2026 11:26:26 +0800
 
-diff --git a/drivers/iio/inkern.c b/drivers/iio/inkern.c
-index 565beff763a8..dc4322d5a27d 100644
---- a/drivers/iio/inkern.c
-+++ b/drivers/iio/inkern.c
-@@ -1041,11 +1041,17 @@ EXPORT_SYMBOL_NS_GPL(iio_write_channel_ext_info, "IIO_CONSUMER");
+PowerPC radix vmemmap population can reuse an existing PMD mapping for
+a device DAX range marked HVO-enabled. The reused mapping is ordinary:
+its tail struct pages are not remapped to the shared tail page.
+
+Leaving the section marked HVO-enabled makes memmap_init_zone_device()
+treat the range as optimized and skip initializing real tail struct pages
+that remain in use. This first triggers a zone mismatch warning, then
+faults while initializing the pageblock flags:
+
+  WARNING: mm/mm_init.c:600 at __init_single_page+0xd0/0xf4
+  Call Trace:
+    memmap_init_zone_device+0x164/0x430
+    memremap_pages+0x43c/0x93c
+    devm_memremap_pages+0x3c/0xa4
+    dev_dax_probe+0x264/0x3d0
+    dax_bus_probe+0x140/0x1c8
+
+  BUG: Kernel NULL pointer dereference on read at 0x00001400
+    __set_pfnblock_flags_mask.constprop.0+0x34/0x160
+    memmap_init_zone_device+0x358/0x430
+
+Without these diagnostics, the uninitialized metadata remains latent until
+userspace accesses the device DAX range and triggers a later panic.
+
+Mark the section non-HVO when reusing a PMD mapping so its state matches
+the actual vmemmap layout and core ZONE_DEVICE code initializes all real
+struct pages.
+
+The Fixes target predates the section-based vmemmap optimization
+infrastructure, so this patch cannot be applied directly to some older
+kernels. Older kernels instead need to pass the vmemmap bounds to a
+range-aware vmemmap_can_optimize() and reject optimization on PowerPC if
+a PMD leaf overlaps the range. This reuses the existing mapping normally
+and makes core ZONE_DEVICE code initialize all real tail entries.
+
+Link: https://patch.msgid.link/20261205032627.4745-7-songmuchun@bytedance.com
+Fixes: f2b79c0d7968 ("powerpc/book3s64/radix: add support for vmemmap optimization for radix")
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Pavithra <pavrampu@linux.ibm.com>
+Closes: https://lore.kernel.org/r/97f85592bb78a273be8519e6897e7f9b9bd31469.1793070429.git.ritesh.list@gmail.com
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Tested-by: Pavithra Prakash <pavrampu@linux.ibm.com>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: <stable@vger.kernel.org> # see patch description, needs a different fix for <= 7.3
+
+ arch/powerpc/mm/book3s64/radix_pgtable.c |   11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+--- a/arch/powerpc/mm/book3s64/radix_pgtable.c~powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds
++++ a/arch/powerpc/mm/book3s64/radix_pgtable.c
+@@ -1229,7 +1229,16 @@ static int __meminit vmemmap_populate_co
+ 			return -ENOMEM;
  
- ssize_t iio_read_channel_label(struct iio_channel *chan, char *buf)
- {
-+	struct iio_dev_opaque *iio_dev_opaque = to_iio_dev_opaque(chan->indio_dev);
+ 		if (pmd_leaf(READ_ONCE(*pmd))) {
+-			/* existing huge mapping. Skip the range */
++			unsigned long addr_pfn = page_to_pfn((struct page *)addr);
++			struct mem_section *ms = __pfn_to_section(addr_pfn);
 +
- 	if (!buf || offset_in_page(buf)) {
- 		pr_err("iio: invalid label read buffer\n");
- 		return -EINVAL;
- 	}
- 
-+	guard(mutex)(&iio_dev_opaque->info_exist_lock);
-+	if (!chan->indio_dev->info)
-+		return -ENODEV;
-+
- 	return do_iio_read_channel_label(chan->indio_dev, chan->channel, buf);
- }
- EXPORT_SYMBOL_NS_GPL(iio_read_channel_label, "IIO_CONSUMER");
++			/*
++			 * Existing PMD mappings can cover the edges of a valid
++			 * HVO populate range. They are ordinary vmemmap mappings,
++			 * so the current section must not be treated as HVO-backed
++			 * when its struct pages are initialized later.
++			 */
++			section_set_compound_order(ms, 0);
+ 			next = pmd_addr_end(addr, end);
+ 			continue;
+ 		}
+_
 
----
-base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
-change-id: 20261208-iio-inkern-label-6809922cf3b8
+Patches currently in -mm which might be from songmuchun@bytedance.com are
 
-Best regards,
--- 
-André Draszik <andre.draszik@linaro.org>
+mm-hugetlb_vmemmap-fix-hwpoison-state-races-during-optimization.patch
+mm-hugetlb_vmemmap-fix-pmd-split-tlb-flush-race.patch
+mm-hugetlb_vmemmap-fix-deadlock-during-pmd-split.patch
+mm-list_lru-fix-potential-infinite-loop-on-xa-node-allocation-failure.patch
+mm-mm_init-verify-zones-for-template-initialized-pages.patch
+mm-mm_init-factor-out-common-struct-page-initialization.patch
+mm-mm_init-simplify-zone-device-page-initialization.patch
+mm-mm_init-factor-out-compound-page-initialization.patch
+mm-hugetlb-drop-boot-time-hvo-handling-for-gigantic-folios.patch
+mm-hugetlb-initialize-all-struct-pages-for-bootmem-hugepages.patch
+mm-hugetlb-use-common-compound-page-initialization-helper.patch
+mm-mm_init-make-__init_single_page-static.patch
+mm-cma-centralize-cma-pageblock-initialization.patch
+mm-cma-localize-init_cma_pageblock-to-cmac.patch
+mm-mm_init-move-pageblock-migratetype-init-to-memmap-helpers.patch
+kmsan-encapsulate-per-page-metadata-access.patch
+mm-page_ext-fix-client-data-alignment.patch
+mm-page_ext-always-use-vmalloc-for-section-page-extensions.patch
+mm-page_ext-use-common-allocation-and-initialization-entry-points.patch
+mm-page_ext-allocate-page-extensions-early-for-sparsemem.patch
+mm-page_ext-inline-unchecked-page-extension-lookup.patch
+kmsan-fix-metadata-loss-during-hugetlb-struct-page-reinitialization.patch
+mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
+mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch
+mm-hugetlb_vmemmap-drop-the-redundant-hstate-argument.patch
+mm-hugetlb_vmemmap-open-code-free_vmemmap_page.patch
+mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
+mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
+mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
+mm-move-max_folio_vmemmap_align-to-mmzoneh.patch
+xen-grant-table-reject-compound-pages-in-xen_page_foreign.patch
+mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages.patch
+mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch
+mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
+mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
+mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
+mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
+powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
+powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
+powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
+powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
 
