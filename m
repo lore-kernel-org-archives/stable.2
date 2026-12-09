@@ -1,94 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796812466;
-	b=etVa35L4ElpFO3cVL9alaTAvIWAzcfCRin+S2ajpo18xTqIN6f4wqSGJIiXjrKhuTx+Q
-	 JQCk40DqTlFZv2oR+Qm4MWDKXOvNIChaNschcR4T9tH5blQGZ2Ssa0bDF6nTPFdVUSttq
-	 QsFZigFXSOefjtZp4XeQXobfahFp/jdCJ8/hUe2TlMz8VZzTmOuDw9O06NhEy5kj6Nd46
-	 reYlaOPCNpueaRYXrA5k2hSrxtR5SCUFcX6EahmzddpwrYdL6XaffNwvAVtRTJ79EmiRq
-	 QQcvSugMEO48isnxb1diP79qL4tKPCpliZZhItahp/q2fPn9qWaR7tXBxX0Tpp5oG0Q==
+	t=1796812760;
+	b=ynwYc0QquHb4SfvTploEIxnFJQi8o6W/m2I8iIM4AlfpbUxvqXpbGRKil2U0A+vz2G6w
+	 33HhkxscoNvcS9dlUGsOlgAfgTCgrwjNfYTkPo9xn5eKxQNQMJaVsElL0pbHysyllneTG
+	 Y04e0kzPuamcMHo9sa6mhX8MsmRBoGI8uerZtPmY0rIvaPAumk87gXwj7XsvGKxgdqNwZ
+	 6+P7SbnHuJJBsmvbLZKBELNywKeYpZDqhlZ8szG10HIqmBH8/AhXKQWXi7E6f3Oncz3tq
+	 9l7SZD9iQYUNATrAIlyfV10ie+hNSjmuTcdyoapwaSAhqxYnZV06qtdOdViBVazq5eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812466;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hsKRwo43Ek8Opmz0yy6ie/vvKo0EQL5ANreERweKCJc=;
-	b=KX7+65Ar/ZC8v88Lbfh4tlbl1QsNAisD9mqnyZnkjHZ/v9XX9vVDY5rLvOaIlaUzD9gq
-	 YrtefSVw9GQSqO5FZS5kbGQnLlkHlgtO7N6733VcyLeH//H5hfrBT2OOJkHzkWK63B0D0
-	 04/pId5jRI+iOrAJek7JxlAAQz7KO1z1eedQ+J5czN2p43WJsQJOF3BnMv5UK6FfvytDi
-	 GiLkaWzyJEiTi+4548cecOyj9qMGOpauEKihTIlxULp5ijkupQlXT9/zmBw/NpTgWgAPs
-	 oUMjL4bd5htIKGsaUO8i1wvB4+X3Btlm+T4Hhu9g8zo64EBHvmVz7hmb7GEmk5KlozQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812760;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=qEVyzaLmtFXq1vAC9zsH70QvHWl1R/EUKa1imniSmMs=;
+	b=TDzP32+Sx4T1AIdQ+Z3g1XtYlVtNKZE3CiHh1zDuBDq+NtpraW1TqfETeP4/egXX24TE
+	 kEoJZTZL5QuvWrpi1z2xd0Pj+QZ456VZ5z6DjzViGpHJ0FY0GTW8Rc+K5Ww1N4L7Gbgn+
+	 HSkLnwWpLLoEyaEj8jUYiv4JKeo2uCbkIre/ecIn0pwIz47n49g2WzVA+Zg3bAmDZIEd2
+	 F3fKv4Jo0TJvUrHWGk8Aa7xYblzNpDrf/SiODKzyLNCuRCPIDBBr0essEuPw3yr70Vfr+
+	 HE/m5djnU8R/xY8Tq4H3YrPKZA47b5okUn0rK1dUm9m719VyFVgfj4Eutl+BkIi9NYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=exein.io;
-	spf=pass smtp.mailfrom=exein.io;
-	dkim=pass header.d=exein.io header.i=@exein.io header.a=rsa-sha256 header.s=google header.b=hfCuYRyY;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="UbYuKM/M";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hqTo4z6w;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C73606A32F
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 10:34:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4C73606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=exein.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=exein.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE84606A32D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 10:39:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DE84606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=exein.io header.i=@exein.io header.a=rsa-sha256 header.s=google header.b=hfCuYRyY
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so4843225e9.2
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 02:34:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UbYuKM/M;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hqTo4z6w
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASJR12324518
+	for <stable@vger.kernel.org>; Wed, 9 Dec 2026 10:39:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	qEVyzaLmtFXq1vAC9zsH70QvHWl1R/EUKa1imniSmMs=; b=UbYuKM/MfgFqrvkY
+	UN8q3VYF9YGdN9ZyEiNFNqJ2+E4jKLcpLFyGKCq7INCg4s3kiXfZpcS4J5RFKpr4
+	o0a+YuASoUGtpHWKSrx2eetOlcYcTIElSwwRGvzeGmfjqba2KcINwIuw+7Qka98f
+	VPiq9gVUZe/VSdTUA1gzthZ3+mn5H8+UpSZo0sis7AW5vvV49UNyC7zGTbgooEsA
+	JeZMZu8oQq7nBm+tyVZmgNWt9bJGhwskw1pVjy24U7ahx6qn5X+m+KisyM0Nci7Q
+	TEgQtwE4jB14gzpREqSRw2QK+eKhKwv5ZWQnL+d88dBnrUzwV0u9RFrmfdGgxyWz
+	heb2zA==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf2amgunn-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Wed, 09 Dec 2026 10:39:19 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-9495e11a684so9259985a.2
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 02:39:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=exein.io; s=google; t=1796812464; x=1797417264; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hsKRwo43Ek8Opmz0yy6ie/vvKo0EQL5ANreERweKCJc=;
-        b=hfCuYRyYlS8VqwGBB/MJctB4U6g+sEQp0+uP4/2yayRjveL2HD62HxD1KgAxVOFQis
-         blsBMesRU21C/GVNo37iLA4TpBxlfO5Mwx4DAfz7wF8tGHVVeXGuVAJGc5G6yskhvlAx
-         02g5rWjGQWztne31TCWxcY64XZf/Zn7J1+EJQ=
+        d=oss.qualcomm.com; s=google; t=1796812759; x=1797417559; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qEVyzaLmtFXq1vAC9zsH70QvHWl1R/EUKa1imniSmMs=;
+        b=hqTo4z6w5L/VEryn8Yn7v+mB3vfMxBE3D4GW70iWV+nEEPdddiGCC7/SE3zaOAAVss
+         E92Yv7JEJYme1g+3IpF8R4EpCObJweroBBYdVRjTu+4o2Gku5HHth1oxNmDXUtc1xoYb
+         OlNADAt7Rh4EoV13r+Pp2no+GaHx2jobPYYg85tmkfdGIQvA+onpMcebYbWMpuPbHwmQ
+         Vv0V3kh7p9gmwOzS+yLBT3n2aaMyePnFLkOkagHSMPDIqWmI6uJWceL7KjrkwgPPI7Ej
+         59b6zfMf7cFWdoMpfBmHZhzqyVBqJRnOXDPAX1Wy8uUL08DeqwKiME+4o/NKJdO7CjPx
+         91PQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796812464; x=1797417264;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796812759; x=1797417559;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hsKRwo43Ek8Opmz0yy6ie/vvKo0EQL5ANreERweKCJc=;
-        b=cCZlFch5RBmB3oTwZqOZFnGxlM7lLba59G0DU1NTBJCxT5RJ0TnGR4a+GJZ+6NP7QI
-         a87F6NzKHnoRX69SeSCyy+RPRrTmZEygtc4o5XylITFgx1bBzyOqTY3e2IxebPHj6t0E
-         eCLPSI4aY9NFkQwkI7UwnhpnuUGhPVppv4SqVwelZwhz/ukseh4qvl9GXaX5WhAj31ED
-         +mK/KWbytldYOhsCPDDdIz+C0kux1d9y2rVP+5vC9DuI8A8x/+4faLKyzHxyXuZiKf2U
-         JQ4CFBAdUt4bM5ZzbZOjpbLtm7wOiCzbpicuJ2duHYAGH9YkJIHlBjbvKrHtPXwGpDeH
-         E2Zw==
-X-Forwarded-Encrypted: i=1; AL+hErGBDHhfpkOqKOLt1Nv6eRvgN+N/8IoJuAyLU14LTRJ7PSBbpXfi1Qm+pA4Br53dgKgSLyKQxm8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/OCLrAcAEIjYtQFB2ZVOFpzOmFRU+Sl4OQM+bWdISJ4NFy5eoG
-	tU8pOIgoGKIDT9s8meFUgF6cvbGjBouLLCpwBBxlApwMe6treheg5++735nJwwJtJgg=
-X-Gm-Gg: AZFdTZcnOQw359UjPcRQ0BmtyOIc318NBJXtBj9WTs8u2MsT9UfpCxvaECDUkh0H03u
-	tNIDfFXuvPD3rGob8aSadHBbDMEtlYua8+VvqECRNlz31PbRFugdbRgYofIyKdWfCvNaDgZz0df
-	IqXS+f4yHBFvzDDt+m1pAr471fg3ugo3J1t76rA0JCyfNp2mK7fk+GJkZ2EYLhyk45wpGhdIyXs
-	u6MwqNBrD4r1UvbQhUzr2x+ajKCRO3fDSDuLuxVtytkF6vQFK2LVPgc03Hsa30ZCwwYaplBSKlP
-	nqM1lXU0yD6jMZkwquw1ds4Bp5NeuRfWbwTI4iFPjS4UJvwYP32l+Ih1AYTn78eYk0N4gAaFYEK
-	cAKlEXrB7qxJUPWRG3ikHS0JwdPvYHPSGmI/vmgfC/ww2iWkUJCWXmWDwZqEv5ed91t1VSma+wT
-	qQQc8c6xHp8fL3EVYB8a7QooswlUUETgADfDjtNjLRJCPjQss7Cy2wGOEII4a4E/dwEBdvkPmMb
-	gElnqjWKEjQaZylolZDmsPmxJncrbzQRqR9ENQwkM0IOaE9ryVUXd2lNHYmZaiZQIgeU6DuS4Hp
-	h4VlWWmDxFfV4DtdYYAJtkp7648N/3CjjYv6rwMe3Ju1CYSqIQ==
-X-Received: by 2002:a05:600c:45c3:b0:4bb:8711:fcb9 with SMTP id 5b1f17b1804b1-4bc0ed3bff5mr38543825e9.33.1796812463885;
-        Wed, 09 Dec 2026 02:34:23 -0800 (PST)
-Received: from fedora ([213.233.3.178])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11cfa356sm22195955e9.10.2026.12.09.02.34.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 02:34:23 -0800 (PST)
-From: Lorenzo Colombini <lorenzo@exein.io>
-To: Russell King <linux@armlinux.org.uk>,
-	linux-arm-kernel@lists.infradead.org
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Richard Weinberger <richard@nod.at>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Lorenzo Colombini <lorenzo@exein.io>,
-	stable@vger.kernel.org
-Subject: [PATCH] ARM: ftrace: fix frame pointer slot in return_to_handler for Thumb-2
-Date: Wed,  9 Dec 2026 11:33:15 +0100
-Message-ID: <20261209103315.792266-1-lorenzo@exein.io>
-X-Mailer: git-send-email 2.56.1
+        bh=qEVyzaLmtFXq1vAC9zsH70QvHWl1R/EUKa1imniSmMs=;
+        b=uVY4HbcP2Gg5DMf4HZ1JMBrOGLmnusbErbAzawTxEMrOlHVpprWYlQta5dk5bxv/3I
+         1h+g+cIIllSQf/2f7kvn6uV4RBmkd4uhkwnW6qRtodr8DWLrS3JSQYpqHuaoxILE9EES
+         Qzh1bl+/0YSyU3GxctkHkdFxZnHoMNN2vQCeGbT2mRtrU6emUzNRKTDih4e2FSkyyhjd
+         PQhwIjSx6LGYPwalf6Et3awxtL4dZReBq9FsXU3aHjDyGfZuZObqHbctLDFx3tXOjyXh
+         DYYN3QZBE+Q1PgOn6OXjYDhkN+VFRA0saA8TEbRMaetkcPs1LfQxl6AvjK+3bK9Vw+dd
+         tZ5Q==
+X-Forwarded-Encrypted: i=1; AL+hErE8h5m45W8jf1ukYg4Ibs3V/EG3z4/PUnQm5EmsuTwjtdPWPR6d/2tb3wLrOajYKYZi2R3GGqM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z99bnaobqOXKmU4syNrKKG8NCgVhDZDtf9SS3DhUO1uAqh74kHn
+	+FBzImGssiuKY2o3mSoNf7GvyskQLwnaoPSs9luXBcp43MPGsxRMAPxVc6EQPtbULhZU1fSsJjJ
+	GfZGRjjsHhbAxbwjHo/zZyipBt74cGj/mboLEyVuMwY2v19tg0I16KgRwdnc=
+X-Gm-Gg: AZFdTZc2h8j6fhNCdHo0Fs1xnNaKcjl93oJ79nKGnklyxCPWuxSaZ52+aj00zaN9Ec8
+	NotQe9E73XvBgewwF2QwBezQOErZEVj+bCorDl6uNvANM+ncii9hI/ndJughzZIS3xd4vp5KrrF
+	HxtuuVGvA71TIjuOtaSF06x8njRWqQxLjBHKvL3YWkVKLHIc87PyiLo6WokMbLmRFKVKwYyD6NM
+	7XDwf0wL/UoAGT5M6vUfN1DRf0gXChk2WNsQUEWQec5g2WoZ5D18iDONtzSj28xWewhRtEZmcGU
+	BkIIAA0a+jdRSVJecjMIMeqUKz7yoSPxH22a9kX72hh9d7dnx6gXrMU64Vt9UER8veTnmw82oo6
+	2D4mwZu+SkQzkzp/hL2A9pv7NGDkjtKQuEFSukLaz0nh6vL6GX6wpHTUV1grZ0iF9Z2yO1g==
+X-Received: by 2002:a05:620a:8b04:b0:949:821d:98 with SMTP id af79cd13be357-94ac9481d78mr128995485a.4.1796812758641;
+        Wed, 09 Dec 2026 02:39:18 -0800 (PST)
+X-Received: by 2002:a05:620a:8b04:b0:949:821d:98 with SMTP id af79cd13be357-94ac9481d78mr128992985a.4.1796812758222;
+        Wed, 09 Dec 2026 02:39:18 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66671583sm570189a12.32.2026.12.09.02.39.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 02:39:16 -0800 (PST)
+Message-ID: <189b1f6b-f07b-4abb-bdcc-7f071b88e017@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 11:39:13 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,67 +115,82 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 00/31] drm/msm/dp: Add MST support for MSM chipsets
+To: Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov
+ <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Jessica Zhang <jesszhan0024@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+        Joonhoe Kim <26rote@gmail.com>, stable@vger.kernel.org,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Abhinav Kumar <quic_abhinavk@quicinc.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: nX6PJlIcOtP-so1IUNCUrJAtFqrDa9he
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzOSBTYWx0ZWRfXxHrwmGPovgq7
+ 5px+lUfRJU4AVvk4VsxUgAXSvHSeeOi8L2MGt/vC6Uh/vGEiORyYU6dSbG7UrNT8IFXhK8sEc0y
+ kqfmj7Zzor9rsnW1K3sxJXCaxIPkeLGHr8efOYOl+I0XgB1UYR2KshQRNDmSvCGiVRzNKZVr0o8
+ s/DPFZ1c9TFEzbtz1f7rn/2ukZFaP8VkS7/KzI+pdR25e2XXtk0M2dcSDO2JfUvTH9SBAwTjms7
+ RrmbylWgCPnU1NmHCPtOozmYjNA2TUW9lKXHWvvw3OKb6XdhMxAn5iZJ941WiTsZYAtuxw7dpa9
+ ISf2Dec/ZIHDL/Nabjay9OLUQhuDZNPD0FttmDwT8OvCUO1zW66ur0HQsZy1Jz1aak04jm4ppP+
+ iUndze87rHPJjfctvhhLaSABjH7/eqR/0nFWlrEix56uTj14JSFuoYRjpJDkdLDiDL4/0fxr2+D
+ yPp9TRjy7S3Sh9MGd5w==
+X-Authority-Analysis: v=2.4 cv=QYTzLcbv c=1 sm=1 tr=0 ts=6b192fd7 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=fp1PWjoqImtvLkb4UGsA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-GUID: nX6PJlIcOtP-so1IUNCUrJAtFqrDa9he
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzOSBTYWx0ZWRfX76Oo/PMpvDCR
+ EKV76tGqS3t4M7OxKsWiufxssX6gbAMT4hMgr14M0EMUGRioau0ZcTQof1NtEgcA2llfzvNdCXy
+ tOSz6VQLAI6AU2IQsBuWNuYCmi5ZtzU=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 impostorscore=0 spamscore=0 clxscore=1015
+ priorityscore=1501 bulkscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090039
 
-Since commit 9aa791c8d7bf ("ARM: 9457/1: ftrace: Implement
-HAVE_FUNCTION_GRAPH_FREGS"), return_to_handler stores the stack pointer
-at function exit in the ARM_fp slot of the pt_regs regardless of the
-assembly dialect. Whenever the function returns, it gets the value back
-with ftrace_regs_get_frame_pointer() which then calls
-frame_pointer(regs), and on Thumb-2 kernels that macro reads ARM_r7,
-because GCC uses r7 as the frame pointer in Thumb-2 code. The code puts
-it in the FP register slot thus the return_to_handler reads whatever
-uninitialized garbage is found in the R7 slot. Compiling the kernel with
-the FTRACE_STARTUP_TEST and booting makes the tracer go through the
-integrity checks for ftrace, one of which being
-HAVE_FUNCTION_GRAPH_FP_TEST which detects the stale frame pointer and
-returns into this panic():
+On 12/8/26 12:05 PM, Yongxing Mou wrote:
+> Add support for Multi-stream transport for MSM chipsets that allow
+> a single instance of DP controller to send multiple streams.
+> 
+> This series has been validated on sa8775p ride platform using multiple
+> MST dongles and also daisy chain method on both DP0 and DP1 upto 1080P.
+> 
+> With 4x4K monitors, due to lack of layer mixers that combination will not
+> work but this can be supported as well after some rework on the DPU side.
+> 
+> In addition, SST was re-validated with all these changes to ensure there
+> were no regressions.
+> 
+> This series depends on Dmitry's "drm: handle IRQ_HPD events correctly"
+> series [1], which adds the IRQ_HPD propagation infrastructure required
+> for Type-C MST support.
+> 
+> Overall, the patch series has been organized in the following way:
+> 
+> 1) MST controller support (patches 01-07): low-level additions for
+> multi-stream operation — ACT/VCPF packet transmission, payload slot
+> allocation, and mainlink MST mode.
+> 2) Driver refactors (patches 08-11): replace the power_on flag with a
+> per-stream bitmask, factor out panel-accepting bridge helpers, and
+> introduce link_ready for explicit link-level state tracking.
 
-  WARNING: kernel/trace/fgraph.c:747 at ftrace_return_to_handler+0x23a/0x378, CPU#0: swapper/0/1
-  Bad frame pointer: expected f0825e38, received 0
-    from func mutex_unlock return to c041edc1
-  Call trace:
-    warn_slowpath_fmt from ftrace_return_to_handler+0x23a/0x378
-    ftrace_return_to_handler from return_to_handler+0x16/0x24
-  ...
-  Kernel panic - not syncing:
+Patches 1-10 seem to be in msm-next now, good progress!
 
-Store the value in the slot that frame_pointer() reads which is
-CONFIG_THUMB2_KERNEL dependent. ARM (non-Thumb-2) kernels are not
-affected, as frame_pointer() is ARM_fp there like before.
-
-Reproduced on v7.4-rc5 with multi_v7_defconfig + THUMB2_KERNEL +
-FUNCTION_GRAPH_TRACER + FTRACE_STARTUP_TEST, booted in QEMU (virt,
-cortex-a15): the function_graph selftest panics as above without this
-patch and passes with it.
-
-Fixes: 9aa791c8d7bf ("ARM: 9457/1: ftrace: Implement HAVE_FUNCTION_GRAPH_FREGS")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lorenzo Colombini <lorenzo@exein.io>
----
-I hit this while working on DYNAMIC_FTRACE_WITH_ARGS support for
-32-bit ARM (using -fpatchable-function-entry); that series will
-follow separately.
----
- arch/arm/kernel/entry-ftrace.S | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/arch/arm/kernel/entry-ftrace.S b/arch/arm/kernel/entry-ftrace.S
-index e24ee559af81..90b9e8be033b 100644
---- a/arch/arm/kernel/entry-ftrace.S
-+++ b/arch/arm/kernel/entry-ftrace.S
-@@ -263,7 +263,11 @@ ENTRY(return_to_handler)
- 	str	r1, [sp, #S_R1]
- 	str	r2, [sp, #S_R2]
- 	str	r3, [sp, #S_R3]
-+#ifdef CONFIG_THUMB2_KERNEL
-+	str	ip, [sp, #S_R7] @ frame pointer is r7 on Thumb-2
-+#else
- 	str	ip, [sp, #S_FP]
-+#endif
- 	mov	r0, sp
- 	bl	ftrace_return_to_handler
- 	mov	lr, r0				@ r0 has real ret addr
--- 
-2.56.1
-
+Konrad
