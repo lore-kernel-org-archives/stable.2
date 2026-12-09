@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796778402;
-	b=hz6I8Lew2eM8woTNxvM73f543RmCm9aL9J21wTGcmNc/nTED6fNRhhuCKgGVJkxzpSA5
-	 5FQOAsCatezu4siacAlS+ypyp9VT0QxSeg4qTf9IakiJesG3764B5JS1yy1jEHsHh4ZlD
-	 kh8AAjsnOIlMKI+KlM1HCaMdePjqxLXIHPaC+L17L9cWJ023OYpJ/sErcK0sypFZNukee
-	 47BOny09RFYb7jMP1EHQiTvLOkHdbqoHtlAJfuVpTGg7pts165Delv20HLSehhFTJgB02
-	 Ny2rYVkyuRLqoPdhv5Bf0FLrgeMuDQVdnRcqTwaWp+8eFenFkJsWSlJ6lNZW8L6M8iQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796778402;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Nf9DSjK74T0i4HkNEzQK/Nv2ts/uPgfrDX0sX0tm4Z8=;
-	b=wUsyNUEFCN92Pcdzfh2EvMo49/vq/UrX0fySrzXdaAQutl1ASAkiY2Jvw+PwFRfHDzK+
-	 YIOiaVX8R459Uh6HGMkeWTDP9F+g8XWeDMYJwrLlqoq/HgbuzSAWq9YoPUqGeKYLV/jdO
-	 /vzCYOaBMS1Kt0h3cC60VPxIR1YG1YMK2NHrMZDfAaZ+yqxdKnUPPSayEqaLjzWDApyIs
-	 YIqTCHUmGhj7R7ENVj7yaDhvCPREyaciuVTN8L/MEt1VLqL0EoXz0ZJx9kEcr9bW35h7G
-	 CbGL9VmxluJp/7JGnS2mmMUZC1nEjdzv9H4AYwuFrxPpAiZ3WIVGksYlftq6W2Rpj/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhXlKwWd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488CA606A336;
-	Wed,  9 Dec 2026 01:06:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhXlKwWd
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796778402;
-	b=VcFGS95z0DVAmHSPnxN9/N0zAA/6O4ohlESpNJXMUz18aN20XBjf3YA+M24VL57vVGDS
-	 kyWFcPCHZ+mJIs441gN10DmfvYT968iggrVrmIn4Dq3bawAjMZc5VPGcIxyh7RRHxWrZa
-	 2YjbAfe8lGigLu5G6eYJutHavfb4zFik0NPCEF3CrbG3744KeMPtCWBMqihK1c+u3YTvn
-	 L6hfvYrxFHk7lgaSluF/j9HnqasFxbahc0oGOqAaHDVNNfzwEmcT0OSVmuY17koIv2nZz
-	 407JAKPdEw9FnH0dtDRwVwpkLuGDqnVGp3iWOrb9hviTFr0thSz9bPNEwAwsUlZkcHQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796778402;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Nf9DSjK74T0i4HkNEzQK/Nv2ts/uPgfrDX0sX0tm4Z8=;
-	b=zitEcn0iPDLkdRy26DI2bkKmTHgHiEMA4atgMLPcSuwk/i4HbOTnLYt0sn5xpckU8SER
-	 TISxcKDMOSrh3t6Vuo8VzGaQG3i9llLScU3KtPzsqWqIvJI73+P3VaiGEVaOFrrERLk6g
-	 ozh5jsMaTbiyAHI5sOJ/Yk2RvjqXrr55wErtNm6pnFYdVa9CRA+Ino6GRB6VlFtcdpkSR
-	 xTlaOkihIbY3+z3yCW+ML5ZH15qonV1LJ07WQfE0qVS0orJWwc+gPqbGvMhez0OgXa8CO
-	 3aGjBrG2DufJNRE3+ZKhmmA+Gu3OBLVyzRAJnKfe8+E/eU5GZJPM+UDNgfpKQOgAkCg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796778513;
+	b=sFzFh4KnE8xb7T3n83mnAlQ82RpgsQcFQdkqZp/JGOFDVIoKuJpuRIuV/vb6WC9nrr83
+	 jDyItFYp9eDDvj2zE8EX4zc2zSBteeWwEAFvuQtRBtNp2+ueKmUGYIkpwzFcUUJJBhLWH
+	 764X0DKPMyIXu/OsyzsniJ/gdX3WjFjB041c2c2zvqD8vFjvthAGIYfLn4D+JI5Sn5y/k
+	 Xxyho0kUsKLMff9xSADRAmuF8V7yliixL6IkqvvRnSE/Ms+mmiY10dJfJenlrmb83TQqS
+	 j4s3kTPgB8zqHsQjLRZ6HU1FYhr63I/YT2gk8k/zP1+z5TradD2ikja0oqmRY6fpQzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778513;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=js9/o81rF9KgRNpOd8DwVGA/1JDZmMFuqj59wP4Kj1o=;
+	b=cIe0K//RQns7DnqFGpoJVgOucjICXjFHag2FT3ckA4oCmv3IdIIEHGQ41tHDBjwITbFM
+	 bDhjL5pv2baLBDTgwi52P2YpK1+NrpGUKnyEi50Oo1ES+Lgxyw6dzqIXVG62p0A3B7Bkd
+	 9zYltWj+lgCjQOXAAWvmK/0xgOEWeWn+Ds1jcFZNnx/8iiIzu4X0U7aVYhrbEsceMZLrU
+	 abk+lhX3mdi3Ana22Qj5Ujdw/UB0MyAVRMVdGlhr7V/mABDkU5RDM7fBwc20Rx8qHnrzs
+	 +kx2SI/8uS7u9VfMp9bFNiYo8bE1rqo4JOwxRDLc7kH181//piUHriuA5JC2cLPuS8w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VrVJDwAd;
+	arc=none smtp.remote-ip=95.215.58.181
+Received: from mta1.migadu.com (out-181.mta1.migadu.com [95.215.58.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EDC5F1F00A06;
-	Wed,  9 Dec 2026 01:06:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796778402;
-	bh=Nf9DSjK74T0i4HkNEzQK/Nv2ts/uPgfrDX0sX0tm4Z8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hhXlKwWdp+iSCEO0/puz9lCNOjaebFkhrreMhoxmnKCdkhHYIowlVBkBJCbR+0n54
-	 hgGDXGgalBGCzFJxr4RBF3Kc8sPsEO3UGf0Nco+lJTcSDHzFLgvmrqXmuKqdiMDxl1
-	 oFMxO4iCc+7dVMkzublBeD85+Uhb/uTU+/wqormwFovjSTfGzPWAs8udB4gs51IfMC
-	 1qOySwHke833KxfzqZ14hJ2RUbMT2q6DG6GEpSu5W9C0EnM+G/on6v/LT3G/6lqnpq
-	 ao8/Z9J3yQ1IfWmldYIf+IV84s4aln6l8F67ySmNCd3x+3jyd0b6ZgM+1/AGZpKsx0
-	 0niPGp44Zahaw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7590C5166A;
-	Wed,  9 Dec 2026 01:06:40 +0000 (UTC)
-From: Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org>
-Date: Wed, 09 Dec 2026 09:06:33 +0800
-Subject: [PATCH RESEND v2 3/3] KVM: arm64: Only clamp MTE_frac when the VM
- has MTE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C2B606A320
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 01:08:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09C2B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VrVJDwAd
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=2TazF6rCi2dMjDIy484qFbR4otxNpy2PuGensMg5cY0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796778509; v=1; x=1797383309;
+ b=VrVJDwAdwmIn6hQcXJ6uGPsYyC61XhqxWZ7npYcFtR/OkAEAkE+QPybs8fXwqiGozm57P0su
+ O7r5skUuB8MBGip9hOfqIHZ80p0zLzAeaOcOfOUzBWiNUs8azMq1MmMioNay/QN3JanB28xZOYx
+ dD2Xfiw5CL3MXCQ9Czgszpuo=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4b03fc1297020e8c;
+	Wed, 09 Dec 2026 01:08:29 +0000
+X-Mizu-Trace-ID: 4b03fc1297020e8c
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <a1328b2d-e5c5-4ce9-9494-87371ac6d547@linux.dev>
+Date: Wed, 9 Dec 2026 09:08:24 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,86 +58,79 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-kvmarm-resend-v2-20261208-v2-3-d5668bd97691@qq.com>
-References: <20261209-kvmarm-resend-v2-20261208-v2-0-d5668bd97691@qq.com>
-In-Reply-To: <20261209-kvmarm-resend-v2-20261208-v2-0-d5668bd97691@qq.com>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, James Morse <james.morse@arm.com>, 
- Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
- kvmarm@lists.linux.dev, Minhang Zhang <zhangminhang@kylinos.cn>, 
+User-Agent: Mozilla Thunderbird
+Cc: hongfu.li@linux.dev, linux-mm@kvack.org, Hongfu Li <lihongfu@kylinos.cn>,
  stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796778398; l=2327;
- i=sesame_h@qq.com; s=20261208-kvmarm-qq; h=from:subject:message-id;
- bh=SKJnc3YpRWleBASZUz2hSJ8ugfo3OhT+a9vvj1eDDOM=;
- b=FNuvhTMSqKooF0CoBnkT2DrZF6R8Ac1C2eEugmm/Lnh1nx5qEHDI3cNUPwCI5ra/6Bu2jUFRJ
- Hb0xNPi+UqgAixIMlSblhNdb/2HEhxYdMu7k2eYO5rLpGzq8LfNJYIt
-X-Developer-Key: i=sesame_h@qq.com; a=ed25519;
- pk=3LJtvnpnyAoAfSPUlwnVpl5KvsgRTVX/LO+lD7i9MMU=
-X-Endpoint-Received: by B4 Relay for sesame_h@qq.com/20261208-kvmarm-qq
- with auth_id=1795
-X-Original-From: Minhang Zhang <sesame_h@qq.com>
-Reply-To: sesame_h@qq.com
+Subject: Re: [PATCH] mm/hugetlb: always wait for free_hpage_work in
+ test_pages_isolated()
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Ge Yang <yangge1116@126.com>
+References: <20261208-for-hugetlb-patch2-v1-1-0ef4fe6c7bed@kylinos.cn>
+ <2c17745e-e5cd-43ad-b8a8-4e6c81ded7db@kernel.org>
+From: Hongfu Li <hongfu.li@linux.dev>
+In-Reply-To: <2c17745e-e5cd-43ad-b8a8-4e6c81ded7db@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-From: Minhang Zhang <zhangminhang@kylinos.cn>
 
-On a host with ID_AA64PFR1_EL1.MTE == 2 and MTE_frac == 0xf,
-set_id_aa64pfr1_el1() rewrites a userspace MTE_frac value of 0 to 0xf.
-This preserves compatibility with older KVM versions that hid MTE_frac,
-without advertising asynchronous tag check faults that the host does
-not support.
+在 12/8/26 21:27, David Hildenbrand (Arm) 写道:
+> On 12/8/26 14:15, Hongfu Li wrote:
+>> From: Hongfu Li <lihongfu@kylinos.cn>
+>>
+>> wait_for_freed_hugetlb_folios() skips flush_work(&free_hpage_work)
+>> when hpage_freelist is empty, but free_hpage_workfn() calls
+>> llist_del_all() first, which leaves hpage_freelist empty, and only then
+>> walks the detached chain, restoring the vmemmap and freeing each folio
+>> with cond_resched() in between. The list gives no indication that the
+>> work is still in progress: while the worker is walking the detached
+>> chain, hpage_freelist stays empty and the folios are neither in the
+>> hugetlb pool nor in the buddy allocator.
+>>
+>> test_pages_isolated() can therefore run in that window, find
+>> PageBuddy(page) == false for the folios that are still being freed,
+>> and fail with a spurious -EBUSY. cma_alloc() then returns NULL although
+>> the memory is already free.
+>>
+>> Flush unconditionally; flush_work() returns immediately when the work
+>> is not queued or running.
+>>
+>> Fixes: 67bab13307c8 ("mm/hugetlb: wait for hugetlb folios to be freed")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+>> ---
+>>   mm/hugetlb.c | 3 ---
+>>   1 file changed, 3 deletions(-)
+>>
+>> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+>> index a0f25fbb1a74..6264a0495a0d 100644
+>> --- a/mm/hugetlb.c
+>> +++ b/mm/hugetlb.c
+>> @@ -3058,9 +3058,6 @@ int replace_free_hugepage_folios(unsigned long start_pfn, unsigned long end_pfn)
+>>   
+>>   void wait_for_freed_hugetlb_folios(void)
+>>   {
+>> -	if (llist_empty(&hpage_freelist))
+>> -		return;
+>> -
+>>   	flush_work(&free_hpage_work);
+>>   }
+>>   
+>>
+>> ---
+>> base-commit: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
+>> change-id: 20261208-for-hugetlb-patch2-531c0845b3e1
+>>
+>> Best regards,
+>> --
+>> Hongfu Li <lihongfu@kylinos.cn>
+> It's probably best if you send multiple hugetlb fixes in one series. Easier to
+> track.
 
-The rewrite also applies to VMs without MTE. For these VMs,
-sanitise_id_aa64pfr1_el1() clears both MTE and MTE_frac, so userspace
-reads MTE_frac == 0. Writing that value back changes it to 0xf, which
-does not match the sanitised value of this non-writable field.
-
-When restoring the register to a VM whose ID registers have not yet
-been finalised, this causes arm64_check_features() to return -E2BIG,
-which set_id_reg() translates to -EINVAL for KVM_SET_ONE_REG. This can
-prevent userspace from restoring a VM even though MTE is disabled.
-
-Checking the VM's MTE capability alone is insufficient: nested
-virtualisation also hides MTE and MTE_frac, even when that capability
-is enabled.
-
-Use the MTE field from KVM's sanitised ID register, which includes both
-the VM's MTE capability and the nested virtualisation restrictions.
-Only apply the compatibility rewrite when that field reports MTE2,
-leaving MTE_frac at zero for VMs where KVM hides MTE.
-
-Fixes: fe21ff5d4b46 ("KVM: arm64: Make MTE_frac masking conditional on MTE capability")
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-Signed-off-by: Minhang Zhang <zhangminhang@kylinos.cn>
-Cc: stable@vger.kernel.org
----
- arch/arm64/kvm/sys_regs.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 3eb872c11428..bdb8da50d74f 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -2364,8 +2364,9 @@ static int set_id_aa64pfr1_el1(struct kvm_vcpu *vcpu,
- 			       const struct sys_reg_desc *rd, u64 user_val)
- {
- 	u64 hw_val = read_sanitised_ftr_reg(SYS_ID_AA64PFR1_EL1);
-+	u64 vm_val = kvm_read_sanitised_id_reg(vcpu, rd);
- 	u64 mpam_mask = ID_AA64PFR1_EL1_MPAM_frac_MASK;
--	u8 mte = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE, hw_val);
-+	u8 mte = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE, vm_val);
- 	u8 user_mte_frac = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE_frac, user_val);
- 	u8 hw_mte_frac = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE_frac, hw_val);
- 
+Thanks, will do. I'll group the hugetlb fixes into one series next time.
 
 -- 
-2.25.1
-
+Best regards,
+Hongfu
 
