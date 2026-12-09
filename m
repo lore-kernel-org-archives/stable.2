@@ -1,45 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796848721;
-	b=1/n0vUDk3YlcScewYXi4YrmMVziNX6WhhsuuYKwu9nhA5q+abvspMVzss10kxCq13i0b
-	 GiMynHKzyb++OFxiRjaJ4BBRRtKsZaKtpX2sPhcz6s78/7I3cE6Cguxo1ZtJHaHl0sE6l
-	 EjLQVN0zg16rOuL60A3XJqK6jDitOIQGv+OspuP+eEO6plmkIrsbWRAbAgOE0I0HHPSXu
-	 3ezOlIbR9VMkNZuDWD0yf483T3PiN4zr+cz1xO6rfAZLTc5YiYF2fL9jV1Lg+gb32I1Je
-	 oGhg839er0YxQN0tj3YDKxGcLEDahYZVbk6pRTs4H8m6hYkfHkLxCE6hLqUqPN5gDzQ==
+	t=1796848763;
+	b=AAplNpIREKWxu2YBkZiN9thnIzTYaUdOo/1PZzFDrFnAuMoTZrgstklvfFs4HAKhAQR+
+	 qUG8xBLS5zy9EQhLkm5Ql/x2ct0HXVJjugr70dre0L7FCaiuTj/7xPSuoAGyPZN75pN5s
+	 TVIFfCXASjPr3e4bQ6+jdnVOf5LzSqpXwPbRxsrJxq5DEyk73oVQOAK6P9dtexwWYtWbb
+	 qy0KFTqKluBBouaRmdOfE6gAcLQFHBtRWd5Y/HDESUAmgcRlBFh9miAEqBh42Ruye4WVb
+	 pL2v2HBQWIe6f/KLbP/eR2RIE6ZM8HUVcya2KTShY7VEZxEry4G7/EpNWhHs4gM4B/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848721;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=U2Q/jBjkd8xNvVK5vU7fGiFyytRa8COjUFfsxDmtV+M=;
-	b=N1RC2CpkZQrY1VxBvZdlpJg/ObZK8QfyounwDDbzB1WgW9MPVeRsU80RsJ/12n+F7tqq
-	 X3FDbFfXlJA6CMkCEe2unP+pfyfk1qILmS4rLHTpb0B7iuBJHWgN7wXfCuftxu3Z13gvC
-	 BNGHFJYpiHaM4XHMGKRgIn5KgS4TiaYc9iKD93d7HPc+HlgRexz6F5M4GRoWVyqbELsKU
-	 4TrEJYjlqHdjC6oU8kKnyUfSSuYyywl869a2LhQjc279i6+lWa71hS7FEtbQuhzAF29tp
-	 mdafbs5Ngew02y4x8AhHUYtiVP5HpHozlwyFRtYbDwSN7FuiBi8q8A2bV/+QX9LTr0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848763;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=JQQTW9LUi3W/A38GenLhjrk4pcgoQNlJiVvU1Dkkmz0=;
+	b=h4YchWB26hEihEajqgvDsT/1HGjjWu4InlagAX2YXyJcDCK7UL/urg5h2sqsel1chUfw
+	 RP7AWds/FvewW9T9WcHLrT0zIeGC7yWnWJmU9IU0350uBAZ+5w72hwJI4XFrWZNusZ2LO
+	 Ym5zrWZepJnFBQ0g+/tv/KRB771BWMnSO1oIpfodPLlF6rGno6IaEm2v6d3edBpoDqK8H
+	 bL+qnD3qn7nC8rnx+J3Ahxy0DVkvxnAmNoNGCij+QV+ThYRx79WUk/qtvZGPHfAvaxqgR
+	 9/B9hEfpxS0AmQ0n6VzMX4to6EV3oDaeyo6OhcVa6stEhhlT92GMgLwTypWLB+XKyDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=QypUFLyu;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K2QEhWNk;
+	arc=none smtp.remote-ip=209.85.210.42
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A92606A33B;
-	Wed,  9 Dec 2026 20:38:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45A92606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AAFE606A689
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 20:39:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AAFE606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=QypUFLyu
-Received: from smtpclient.apple (unknown [124.126.141.224])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7058aee78;
-	Thu, 10 Dec 2026 04:38:36 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K2QEhWNk
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-862b090e41eso779095a34.0
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 12:39:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796848759; x=1797453559; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=JQQTW9LUi3W/A38GenLhjrk4pcgoQNlJiVvU1Dkkmz0=;
+        b=K2QEhWNk3ejR37h1Bu0HvFbScc5ygSjXP+Ypv2LCRRFWEvxDMd5IOsX10W6oxD8J2B
+         5pB8lbpDZjr+0FM+KEt19bKowhOVg5O5ynXksWhmd6JGDNYeYRhg9FE6A+JLQMlhDrwh
+         WopyLhVu6cE76LA2uT1M+WlZTXgUsP+NbkyW8Ewm1a7HJS34kysR5cSw9YNjet3sWQyA
+         k6ihRSStQ9qFulC1sC6bml1YmjkSw+h9PUIZ22fRgSVE9+6tfC0LdkZK2MlFg/RENth1
+         KVZfRNlfCDGKsqy481APU3YbmIi1g6lXx7QV3F0rzj8qO8ogrJU43wrqStcvbXV/rNBn
+         Jbtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796848759; x=1797453559;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=JQQTW9LUi3W/A38GenLhjrk4pcgoQNlJiVvU1Dkkmz0=;
+        b=zI21xIEkHlRsX8QqUyZITfbNXY6/A2ssmLzzsM090ujDqUZLMcd77ZHOR9h1VLh7vk
+         YfCs2FwC2SVSHt8t7/29vCCaFYVGyACvLa4/UeiuOn9Git9NXtVYlSXSWPLLV881bsYM
+         A5AGSDCr+K51NJ3cwsi6sM3KS2IO34FU0qt3Mnsf6RgdZk27453RfxaO5MVtr26SQbX5
+         P2k8znGuNv4xumFgx9KFNb+7YbUJMKwcsdjozxXBI3AauUZslNA+5k49lCsmt26Aw973
+         rfZTqKYkUyZdBGE94cnsuoxObj7p+ZTX8khbhyb/DAufvQ0I4CizJCgd+A8D36BheVF9
+         4AyA==
+X-Forwarded-Encrypted: i=1; AL+hErFntn138mKnbqo9M/aGUt2cAvYK3kbOJFQkj2akKHnFt82v4UQLJRiVDjMh6WEF/KssluYGAB8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/S808j0kfVjgRxT2f9QtJxldVfIEXekgjrjQbSfg4hFzfnCGHL
+	CUCZJaVTJ6fKycoqlb6EY7V1mCpiet9xqPv25h4w9mNFID/dhD/pSRo5
+X-Gm-Gg: AZFdTZcgRNQ4zvuGx4w7UflKmXm39EVsH5raM2bOFD5be6BjveyXyCKC6HNt1kA+73s
+	PAlBjN0yL8kw2jE62FlGau+7kpn3tlwcoWNiCo20jc/D6qxQ/O8RvT4ZswXMPcqlptmwmMioigN
+	FKp/5okMjAS9f7SvodVRkScCgMQ5BP0ia1k+mu21PN1HP6j2dhl7WXrpMrwAAUMXmlqOlUlcnUS
+	jQVVYTOzVk12/63IhSK3ys0bCCKvhwXpCaT4SuHomEAS5Npu219K2KW3ZHnjfWs2xQ6KZCH399I
+	Xu57c4+FORe36YuT477kpVzqvb3+z9jaMgTyuag/oMwC8XGEuMGyUIwyW0AqLTiRFMWs3C94UuP
+	rzCRQYBTJkQfDOeAZiR80JEu5qFLlKf4mg+RS5+1WUOpxfP64kn8ao+AXx2NevMdwIKj6r8mnt0
+	gp5njPrzMfvmLL84p78Tb0NoLYFfcmxkN7UhnLjBVZdveb//JznOkFBI+Av2/RGuyRbCf6hsmb2
+	taMX0j82dVa31rjwMM+Z2AlqOIB0+GE9iZ0ntkzKf8mWUpeBR1Ma79H4zueQ0H4HqXmz0y+HXWC
+	L1RLWpvISeCQ/2F15PTFJgzmeYCQjqSbxgBSsZJvWAWggJo3injbjVsATWoq394Uqj6IZ3iGcW6
+	s6xUaD/NbUIY8n1L/uFtetcWRXQD2HW0aK6D1hm6sOf0XKDMv/RsMKteMgp0NioYW71+oz2fW/U
+	2SeYmOYyte4m6jHIfEJM70rkLIR07OnlJ4A8F4y+Bdppzouk6c6ci3xQ==
+X-Received: by 2002:a05:6830:264b:b0:82a:bf47:a080 with SMTP id 46e09a7af769-8643c526437mr2987037a34.27.1796848759050;
+        Wed, 09 Dec 2026 12:39:19 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d98851csm3543259a34.23.2026.12.09.12.39.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 12:39:18 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Wed, 09 Dec 2026 13:39:05 -0700
+Subject: [PATCH] mtd: rawnand: match the full ID of the Toshiba TC58NVG1S3H
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -48,113 +91,63 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] leds: lp5812: fix NULL deref on early brightness write
-Message-Id: <10746364-6322-4263-B8A8-CB1DD21CE184@stu.pku.edu.cn>
-Date: Thu, 10 Dec 2026 04:38:26 +0800
-Cc: linux-leds@vger.kernel.org,
- stable@vger.kernel.org
-To: Nam Tran <trannamatk@gmail.com>,
- Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25c8789c103a1kunmd52f31495d1e2
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHUtLVhkZTEoZQx5OGhlITVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSklNVUpPSlVJSU9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
-	JDQ0xVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=QypUFLyugXJe1TR+/+73vM3oT3JYvDKQM/k+kCOTPsnwkteM0K2M936axT/pLAoW00TVOwo7d+rgzRA/k0OuX3xDQ777Q491gavAL1YcuMrcvVx4e3mk0Qe4JcXW0nl8GTwj+yt9eygmj4XyduoEbLc3kMH/RqwUXjr50UEX9nM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=U2Q/jBjkd8xNvVK5vU7fGiFyytRa8COjUFfsxDmtV+M=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-submit-toshiba-tc58nvg1s3h-id-v1-v1-1-c783ab628c0d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQrCMBCF4auUWTvQxFRSryIu0nRsRjCVTAxC6
+ d0ddfnB438bCBUmgXO3QaHGwmtWmEMHMYW8EPKsBtvbk7H9iPKaHlyxrpJ4Cljj4HNbjByTLrE
+ ZNHN0zoXRD96CZp6Fbvz+XVyuf2vjTrF+u7DvH80pUImEAAAA
+X-Change-ID: 20261209-submit-toshiba-tc58nvg1s3h-id-v1-1dc444a98582
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 
-lp5812_register_leds() creates the LED class devices one by one via
-lp5812_init_led(), which calls devm_led_classdev_register() or
-devm_led_classdev_multicolor_register().  =46rom that point on, a write
-to /sys/class/leds/<name>/brightness reaches lp5812_set_brightness()
-or lp5812_set_mc_brightness(), and both dereference led->chip.  The
-assignment led->chip =3D chip only happens after lp5812_init_led()
-returns, so a write landing in that window dereferences a NULL
-pointer.  leds comes from a zeroed devm allocation and nothing writes
-led->chip before the assignment, so the field is NULL in the window.
+Older Toshiba 2 Gbit SLC NAND chips return the same first five ID bytes
+as the TC58NVG1S3H, and are therefore identified as one. The 43 nm chip
+on the Seagate GoFlex Home, which returns 98 da 90 15 76 14 03 00, is
+then set up with a 128-byte OOB and an 8-bit ECC requirement instead of
+the 64-byte OOB and 1-bit requirement the Toshiba extended-ID decoder
+derives for it. Data written with the previous layout can then fail to
+read back.
 
-Trace from a v7.3 KASAN test kernel with an unmodified leds-lp5812
-module probing a stub I2C adapter with an OF-described ti,lp5812
-client; a test module holds the probe for 1.5 s right after
-led_classdev_register_ext() returns and a write to the new LED's
-brightness attribute lands in that window:
+These five bytes describe the density and organization of the chip,
+which are the same across generations; the process node is only
+encoded in the sixth byte. Match all eight bytes the TC58NVG1S3H
+returns, as most other Toshiba entries do, so that other chips are
+decoded as before.
 
- BUG: KASAN: null-ptr-deref in lp5812_set_brightness+0x46/0xd0 =
-[leds_lp5812]
- Read of size 8 at addr 0000000000000098 by task kworker/u8:2/36
- Workqueue: leds set_brightness_delayed
- Call Trace:
-  <TASK>
-  lp5812_set_brightness+0x46/0xd0 [leds_lp5812]
-  set_brightness_delayed_set_brightness+0x4b/0xa0
-  set_brightness_delayed+0x1d7/0x220
-  process_one_work+0x59e/0xd00
-  worker_thread+0x30f/0x5b0
-  kthread+0x1dc/0x220
-  ret_from_fork_asm+0x1a/0x30
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000098
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-
-0x98 is the offset of the led_config member of struct lp5812_chip in
-the test kernel: the first dereference is the load of chip->led_config
-in lp5812_led_brightness() (leds-lp5812.c:296, inlined into
-lp5812_set_brightness()); the guard(mutex) at :298 never runs.  On a
-kernel without KASAN the same load faults.
-
-Move led->chip =3D chip to the top of the per-channel loop, before the
-lp5812_init_led() call.  The assignment depends only on led and chip,
-both ready at the top of the loop, and the failure path (err_init_led
-returns the error; leds and chip are devm resources) is unchanged.
-
-Fixes: a0309dc699bc ("leds: Add basic support for TI/National =
-Semiconductor LP5812 LED Driver")
+Fixes: 0ee27d8e4c99 ("mtd: rawnand: add Toshiba TC58NVG1S3H")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/leds/rgb/leds-lp5812.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/mtd/nand/raw/nand_ids.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with an
-unmodified leds-lp5812 module built from the v7.3 source probing a stub
-I2C adapter with an OF-described ti,lp5812 client (the guest has no
-LP5812 hardware), and a test module holding the probe for 1.5 s right
-after led_classdev_register_ext() returns: a write to the new LED's
-brightness attribute inside the window produced the report above in
-3/3 runs; with this patch applied the same test gave no report in 1/1
-run.  On master b83b037f934ea2bc the patch applies, checkpatch --strict
-is clean and git am applies it.
+diff --git a/drivers/mtd/nand/raw/nand_ids.c b/drivers/mtd/nand/raw/nand_ids.c
+index 9b2dd246398f..ca1162ea761b 100644
+--- a/drivers/mtd/nand/raw/nand_ids.c
++++ b/drivers/mtd/nand/raw/nand_ids.c
+@@ -30,8 +30,8 @@ struct nand_flash_dev nand_flash_ids[] = {
+ 		{ .id = {0x98, 0xd1, 0x90, 0x15, 0x76, 0x14, 0x01, 0x00} },
+ 		  SZ_2K, SZ_128, SZ_128K, 0, 8, 64, NAND_ECC_INFO(1, SZ_512), },
+ 	{"TC58NVG1S3H 2G 3.3V 8-bit",
+-		{ .id = {0x98, 0xda, 0x90, 0x15, 0x76} },
+-		  SZ_2K, SZ_256, SZ_128K, 0, 5, 128, NAND_ECC_INFO(8, SZ_512) },
++		{ .id = {0x98, 0xda, 0x90, 0x15, 0x76, 0x16, 0x08, 0x00} },
++		  SZ_2K, SZ_256, SZ_128K, 0, 8, 128, NAND_ECC_INFO(8, SZ_512) },
+ 	{"TC58NVG2S0F 4G 3.3V 8-bit",
+ 		{ .id = {0x98, 0xdc, 0x90, 0x26, 0x76, 0x15, 0x01, 0x08} },
+ 		  SZ_4K, SZ_512, SZ_256K, 0, 8, 224, NAND_ECC_INFO(4, SZ_512) },
 
-A reproducer is available privately on request.
+---
+base-commit: 91d67e9cb907c85ad19e23bbb5657f467833c532
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git nand/next
+change-id: 20261209-submit-toshiba-tc58nvg1s3h-id-v1-1dc444a98582
 
-diff --git a/drivers/leds/rgb/leds-lp5812.c =
-b/drivers/leds/rgb/leds-lp5812.c
-index 3d38d45043dd..cb4e43df4ac2 100644
---- a/drivers/leds/rgb/leds-lp5812.c
-+++ b/drivers/leds/rgb/leds-lp5812.c
-@@ -385,12 +385,11 @@ static int lp5812_register_leds(struct lp5812_led =
-*leds, struct lp5812_chip *chi
-=20
- 	for (i =3D 0; i < num_channels; i++) {
- 		led =3D &leds[i];
-+		led->chip =3D chip;
- 		ret =3D lp5812_init_led(led, chip, i);
- 		if (ret)
- 			goto err_init_led;
-=20
--		led->chip =3D chip;
--
- 		for (j =3D 0; j < chip->led_config[i].num_colors; j++) {
- 			ret =3D lp5812_write(chip,
- 					   LP5812_AUTO_DC_BASE + =
-chip->led_config[i].led_id[j],
---=20
-2.43.0
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
