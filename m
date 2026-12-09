@@ -1,50 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784856;
-	b=neWsnQKRqsQO8bDgOp3MQ4fkrNUazXrgRPvc9NLBDEBCk7tlwSr9arxF/PbwOdyj//YP
-	 uAGQStAWoG3QSW5+6uus1DLEDhePnEscNYHYDlGNjIYq2eLwjGjPlw7Eyc4pzRIA3/A5o
-	 7NQjZwpkxnjotIs4lLx158IfwkkZm1mu2Q3VhN8QaRdA+JP4Q3bVgOJh0daomQvoDIJqv
-	 EOt1rfa5HZVBxReRMgbQjl51SphomL+5tW668a43+Wgnt1H7J2qKT2g0rgKJ/tN1/FMKW
-	 qiMFrIQnSSLVaa5fpqXsGP11vLLqA+Zwkpa0eLp663dLmuKjGMRR+ev06UZeQZrK3Sw==
+	t=1796785286;
+	b=huZIEpbUuZ3vm6UeyEUBLSEc8B34vWZrYvz9HGP7YrjwtzntUZATYzVTOq2AoJbhJJ6Y
+	 Zc1clD2XkehtBUr23WQnWjBXe/8dQNHAgIsbXE97g7iJHtwGyEeH2K0Dk1FdHb+16rIPd
+	 D78w80VWvv2SBCLOZ6eLQEiE4sPEgTJxqEoIhoA6woKTWzLWmSacLYCJ/Xrqv/8gbW7EY
+	 t+eF8f+l/BjWfNiDZugltodNxoj4L0EccG0/KeUDVfO74G+T+4MKuy+jze8I6hERQoubC
+	 KyMS3AFjcVAZWr1eIdLXW7mypbE/6jsQH4triqvjr9XA5XUX2Cocrd+Jw+rJEVVg85g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784856;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=oKDu6Vo4YAtr2Wwv7YVpuvGWuq2k7I4BljlaoccEd/0=;
-	b=3Tgyk+8Iv6pkkv53IpK9X3rvSDR3Q+JwBj6e2OLob1QPhv+LdtjI+kYcfr+ZjLGZ0oVO
-	 Spl+3YPpgkhaJyoDTTTxJWIbIXBsNT4dtk8tnhS6KqEo0fOW68LwHTvbdchCrTXLgvh/9
-	 wO4T88vdseTrn5kvLoertwJ6DHIFUoZON4ppAsEHiB1qgCQYOC/hys4TYyTe5gJken1ts
-	 Wwqr4iKE4S3IRWg5FYTmuoJNAfnSgLFubqv7NyHxHw3eAzoW4jGSV1RQtsw5J0N5LCjBu
-	 qPRBV5xpLy5ATRMQmZw/I7mb3RZFoTxbSkFPtk+V6duw3r2NrORHhy3b3ycUmCEg5hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796785286;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Nk9JdKOMDbidKo76ZrzWWeGOtTzw8IESxpFX62lyquU=;
+	b=ojhjcQrxB1q7CirZaQc1wmmPYu7f8lkIMsdeiGQbcMa2Q1UVNW33gdFvvUsydoBXeGab
+	 3C8ga3onhkWAGdaFrMghEdkb5MFtwl35AZLs1BLS2B/8Rdu1AwwP3RY+sLWXq6eeNqDE0
+	 4Xg8J6PWJOpJhrWAgEG6rA0fQnjQVLxTz8lpljpxQW52wxqFl5kgEp5ycByZHlLSe1F83
+	 Mv28vtLuGSi21dLOAm970Hbq02lsJrfWChXGu4VPTKWVU6tHbthnIJtfcYSYfTsh65oep
+	 +PiW3vvR36b2IWYNAdgnsEF6CpZ0CORHuK5bJdCyeU7Uqfd6PmBoKBkJCYIDFOkTHOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lsSBihfJ;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=solveintelligence.com;
+	spf=pass smtp.mailfrom=solveintelligence.com;
+	dkim=pass header.d=solveintelligence.com header.i=@solveintelligence.com header.a=rsa-sha256 header.s=google header.b=jHLvGtx3;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0B3606A320;
-	Wed,  9 Dec 2026 02:54:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA0B3606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F4FC606A31D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 03:01:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F4FC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=solveintelligence.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=solveintelligence.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lsSBihfJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=oKDu6Vo4YAtr2Wwv7YVpuvGWuq2k7I4BljlaoccEd/0=;
-	b=lsSBihfJKds3TRhUTqV4DRyIVIyqew/l/nMPFIJkldxQ+K1Ahxxmz9+opFkEwU
-	gGdCaHnliw/xsE1mg0ciJ0A7IKZMoFY7JZX7GwxwdnG8K+3dMsRBSqnt36quhjbR
-	GyadQ2xshm8Gp3MU5Ba0svf/3S0vfjDrio41USkmV2s78=
-Received: from [IPV6:2409:8900:1a97:b353:811f:ee8:12a9:71f0] (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgD3362awhhrLR0YKw--.61794S2;
-	Wed, 09 Dec 2026 10:53:17 +0800 (CST)
-Message-ID: <d9e5e344-a073-4c1b-b73d-2f2aaecf4066@163.com>
-Date: Wed, 9 Dec 2026 10:53:14 +0800
+	dkim=pass (2048-bit key) header.d=solveintelligence.com header.i=@solveintelligence.com header.a=rsa-sha256 header.s=google header.b=jHLvGtx3
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so1830465e9.2
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 19:01:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=solveintelligence.com; s=google; t=1796785284; x=1797390084; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Nk9JdKOMDbidKo76ZrzWWeGOtTzw8IESxpFX62lyquU=;
+        b=jHLvGtx3zzUB1Y1GHCExlbvyP4957nLst/D8pAxgIy/BOD+p/d33yuOfjmE6GLk4WI
+         8RzEtIW9/RggEKgd78+53cLpes7jd8Cw0JEY5fq6f3OvhwMWu6z60edQ7YP6VcTR4m78
+         X7ez8cksuzew4C16rJ+PnJJJD+DJ7q8qVawEQgTznxCH0CY9GI6HVafUCu2IuGcmt+pj
+         M31AhSp91uP0hsgnStgiwl6SzIQhWvC3ar4sWpD+AW66D+uDakSTzhjdbkd1wS0hhBYH
+         tjpUyr98eT7il5lOrYNSAj3dMqez8vbAgaULqSnTDPeyg0SpuHTjYIJeYDsu4QU56+Ex
+         vZbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796785284; x=1797390084;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Nk9JdKOMDbidKo76ZrzWWeGOtTzw8IESxpFX62lyquU=;
+        b=hM786zygcf4JcIasUprHOprszLCmpF0RRolVbLtm6RErB78QsYduZnwgjVPyU6Sp8P
+         Rwu+f3kraaco3dIYhsN9Ubkjr+8xXxia1t+BxIPAxH393JLjmV/QHgbLA/W8QwB4AMU6
+         X6BtF0z7FwToryrM+Aez/ApfuGIiafDGGGd4JQYHRyJWVwjPvxgSYNcAjMEsxFmFPIBO
+         WpOaxEj9NC5e1uDZzU3nrZw5aI/2TD0FZZFF42QKn2DH1oqVYtBF0GUhhhf1JxTTpSka
+         XvynD/3PyqbY0DutOjFn1k2ysDJ00hObAo9K770YhkmS3/fgupX4vgaJ3JGrnybYLRtZ
+         fjlA==
+X-Forwarded-Encrypted: i=1; AL+hErECvs97/wFyh2nhzW2aaF41/lCYGEhBrEKgCYufkSDXwW/GAGLV94GyYzQq2f7EYtkRY9iDx7I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8IktseGII5AKjyHbeXOI8OvWiyVlxiIJNHu9z9kT2KEcGIfIjY
+	V8KlOnCQoNvajVbJXKjasB+XVpGQLp5GptlA9y6kvEosmrB08znFvB3GMoONB+D2C9g=
+X-Gm-Gg: AZFdTZd3Ag94ffyZs8YmjIStg/REeX/XljqGyFVLaWVbgKWFKtLVpC46cCFE+vBadvo
+	M1FDq3omRwN703LGPzD/NkMaXm5H3w0zM0W6aFI6FDgS44P9TG0T+wWmjNA6Igpms3iK2t4gX1m
+	6InP2KX6fo5wqqk5CVMqQ92oc4gug24OrMnqqSMcLea2ubpqQeYpwTXI65ZJCoVKVGoaku0OyYG
+	xKzYVzv3KmCSGAQON5nye2N7u7Fwz4zR/y815Lx7U4gQQ1o2hDBS01HDfF7ssB4BxzSvniuvBb3
+	yUzCMnU0lUT0wvwLPRsi0DMxIv/7wIdlMeeiF7OdqLHDFeBoolIfKpToN1BenyHiPxGeAtQ6Cdc
+	QSkXsKrKqpYPt6NSFhxdsXMh3RmMRf7FMubsXkvfE2FpyOBuaDFbHCkvrKU19HsRK+VMAATBGg0
+	MmYdT8G6DUk06lHk3oPvKN+8ylO+nwfSiwOHOy7uRhwM94/sxemzjI0rb5OKdR+IgGV5p2dDLfl
+	75Z0s9qkk8kGqZGRQShyKLzr3puGuX6qt0PDzrpBhMY7jqJazbBROVlVFGdVqnf+WPvXoIBGO+e
+	zAOgAuKanOaGlEWwtro6iDQVuZUzSBQuizydOaT3ibvcrxsHDfgF7vgKYia/QnTjeA362xugHW3
+	zXhm2tIFO51ODx6S2DDv5HMv1zlazEYY9KXKHYg2y73k/uH2siitIjbiV1gWHw0bBMqXqMFVbtU
+	sWsZqAKg67YRD9TpLaAWY3C8DYCg==
+X-Received: by 2002:a05:600c:4747:b0:4bc:a0f:f72c with SMTP id 5b1f17b1804b1-4bc0ed26afcmr27352625e9.21.1796785284030;
+        Tue, 08 Dec 2026 19:01:24 -0800 (PST)
+Received: from localhost.localdomain ([213.86.244.133])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e028671642sm2846664f8f.26.2026.12.08.19.01.22
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 19:01:23 -0800 (PST)
+From: =?UTF-8?q?Tom=C3=A1s=20Perestrelo?= <tomas@solveintelligence.com>
+To: mkp@kernel.org,
+	sagi@grimberg.me,
+	jgg@ziepe.ca,
+	leon@kernel.org
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	=?UTF-8?q?Tom=C3=A1s=20Perestrelo?= <tomas@solveintelligence.com>,
+	James Sawyer <james@jamessawyer.co.uk>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/3] scsi: target: iscsi: only continue a Text command that is waiting for it
+Date: Wed,  9 Dec 2026 02:55:40 +0000
+Message-ID: <20261209025542.89773-2-tomas@solveintelligence.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261209025542.89773-1-tomas@solveintelligence.com>
+References: <20261209025542.89773-1-tomas@solveintelligence.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,103 +107,407 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 04/17] ntfs: do not consume delalloc reservations when
- filling holes
-To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>,
- stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
-References: <20261208-b4-ntfs-delalloc-fixes-v7-0-10746df5a0fa@proton.me>
- <20261208-b4-ntfs-delalloc-fixes-v7-4-10746df5a0fa@proton.me>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v7-4-10746df5a0fa@proton.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgD3362awhhrLR0YKw--.61794S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGFWDJFWxWryUWw17ZF1fZwb_yoW5ZF4DpF
-	ZIkw1fXws8GrnrJwsIgw1xZFyrua1rKrWUWw18Xw1rZFZxX3WSgryDKr9Yvr4IkrWrJa1U
-	Xryj9347uas8ZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U5nYwUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6h24g2sYwp2FKwAA3O
 
+A Text Request whose Target Transfer Tag is not 0xffffffff asks for the
+next part of a SendTargets response that did not fit into one Text
+Response.  iscsi_target, isert and cxgbit look the command up by
+Initiator Task Tag alone and pass whatever they find to
+iscsit_setup_text_cmd().  Nothing checks that it is a Text command,
+that its last Text Response announced that tag, that the previous part
+is done with, or that the command has not been continued already.
 
+Checking the opcode and the tag is not enough: a second request for
+the same part passes both.  Each request queues the command again, and
+depending on its CmdSN and immediate bit the TX thread then releases
+the command twice, or keeps using it after an ExpStatSN acknowledgment
+has released it.  The first case with KASAN:
 
-在 2026/12/9 03:02, Ernest Borowski via B4 Relay 写道:
-> From: Ernest Borowski <ernest.borowski.git@proton.me>
-> 
-> ntfs_attr_map_cluster() always calls ntfs_cluster_alloc() with
-> is_dealloc set, which makes the allocator skip the dirty_clusters check
-> and subtract the allocated clusters from vol->dirty_clusters. That
-> is right for writeback converting an LCN_DELALLOC run, whose clusters
-> were reserved by the buffered write, but ntfs_attr_map_cluster() also
-> fills plain holes for fallocate(), direct I/O and page_mkwrite(), which
-> never reserved anything. Those allocations release reservations that
-> belong to dirty data of other files, and can use clusters that
-> are promised to that data, so writeback of the delayed data can later
-> run out of space although every earlier check succeeded.
-> 
-> Reproducer: write 1 MiB to file A without syncing (statfs() free space
-> drops by 256 clusters), then fallocate() 1 MiB on file B: free space
-> does not drop at all.
-> 
-> Only treat the allocation as consuming a reservation when the run being
-> filled is a delalloc run. Filling a hole now fails with ENOSPC when
-> the remaining free clusters are all reserved for delayed data,
-> so a write fault into a hole of an mmap()ed file gets SIGBUS in that
-> case, as on other filesystems with delayed allocation.
-> 
-> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
-> ---
->   fs/ntfs/attrib.c | 8 +++++++-
->   1 file changed, 7 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index 3f19fd2ec76..31ee8114588 100644
-> --- a/fs/ntfs/attrib.c
-> +++ b/fs/ntfs/attrib.c
-> @@ -5557,8 +5557,14 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s64 vcn_start, s64 *lcn_start,
->   		}
->   	}
->   
-> +	/*
-> +	 * Only a delayed-allocation run holds a reservation in
-> +	 * vol->dirty_clusters for the allocator to consume.  Holes filled by
-> +	 * fallocate(), direct I/O or page_mkwrite() have none and must leave
-> +	 * the reservations of other writers alone.
-> +	 */
->   	rlc = ntfs_cluster_alloc(vol, vcn, clu_count, lcn_seek_from, DATA_ZONE,
-> -			false, true, true);
-> +			false, true, lcn == LCN_DELALLOC);
+  BUG: KASAN: double-free in iscsit_release_cmd+0x70/0x138
+  Free of addr ffff00000587b800 by task iscsi_ttx/134
+   kfree+0xac/0x320
+   iscsit_release_cmd+0x70/0x138
+   iscsit_free_cmd+0xc8/0xe0
+   iscsit_immediate_queue+0xc4/0x3e0
+   iscsi_target_tx_thread+0x144/0x2dc
+  Allocated by task 134:
+   iscsit_build_sendtargets_response.constprop.0+0xe0/0x520
+   iscsit_build_text_rsp+0x94/0x2c0
+   iscsit_response_queue+0x330/0x8e0
+   iscsi_target_tx_thread+0x1c8/0x2dc
+  Freed by task 134:
+   kfree+0xd8/0x320
+   iscsit_release_cmd+0x70/0x138
+   iscsit_free_cmd+0xc8/0xe0
+   iscsit_immediate_queue+0xc4/0x3e0
+   iscsi_target_tx_thread+0x144/0x2dc
 
-Hi Ernest,
-    There is still a race on the reservation side that might be worth
-addressing in a follow-up.
-    ntfs_write_simple_iomap_begin_non_resident() checks the available
-space with ntfs_available_clusters_count(), then adds the reservation
-with ntfs_hold_dirty_clusters() later. Two writers to different inodes
-can both pass the check before either updates dirty_clusters, so they
-can reserve more space than is available.
+Without KASAN the second free goes unnoticed for buffers of up to 8 KiB
+and the allocator hands the buffer out twice, also with
+CONFIG_SLAB_FREELIST_HARDENED.
 
-    Could we combine the check and reservation under lcnbmp_lock, with
-  the reservation released if runlist allocation or merging fails?
-    Also, ntfs_cluster_alloc() reads free_clusters before taking that
-lock.That read would need to move under the lock as well. We should keep
-the query-only helper for callers that already hold lcnbmp_lock,though,
-  to avoid taking the lock recursively.
+Text Requests are accepted in discovery sessions, which need no
+authentication by default.
 
-Thanks,
-Baolin.
+Add iscsit_find_text_cmd_from_itt() and use it in all three transports.
+It returns a command only if it is a Text command marked
+ICF_TEXT_CONT_READY whose pending Target Transfer Tag matches a request
+that is a single, empty PDU.  Claiming the command clears that flag
+and sets ICF_TEXT_CONT_CLAIMED, both under istate_lock, so a part can
+be continued only once, and the command stays out of
+ISTATE_SENT_STATUS, where an ExpStatSN acknowledgment could release
+it, until the next part has been sent.
 
->   	if (IS_ERR(rlc)) {
->   		err = PTR_ERR(rlc);
->   		goto out;
-> 
+iscsit_build_text_rsp() sets ICF_TEXT_CONT_READY for a part that is
+not the last, since the initiator may answer as soon as the part
+arrives, and clears ICF_TEXT_CONT_CLAIMED.  After a part has been sent,
+iscsit_response_queue() and isert_do_control_comp() move the command
+to ISTATE_SENT_STATUS only if no request has claimed it meanwhile.
+
+iscsi_target and cxgbit send the parts from the TX thread, in order,
+and copy the data, so a claim cannot disturb the part being sent.
+isert sends asynchronously: building the next part reuses pdu_buf_dma
+and tx_desc and frees cmd->buf_ptr, and a claiming request with an old
+CmdSN has the TX thread free the command.  Both now wait until the
+completion of the previous part has unmapped it, and that completion
+is handled as a Text Response even if a claim has changed i_state.
+The waits are interruptible; the TX thread gets SIGINT when the
+connection is closed.
+
+Reset the tag when the last part is built, so that a completed
+exchange cannot be continued; that part now carries the reserved tag,
+as RFC 7143 asks.
+
+This also rejects a Text Request that names a command of another type,
+carries data or is not final, instead of turning the live command into
+a Reject.  James Sawyer reported the data case [1], and the Sashiko
+reviews of his patch and of two patches by Andrew Stellman describe
+more ways in which such a request disturbs a live command [2][3][4].
+
+Reproduced on 7.3.8 and on mainline a881f0a88e12, arm64 under QEMU,
+with KASAN and with a non-debug configuration.  With this change the
+reproducers no longer trigger, and SendTargets exchanges in one and in
+several parts still complete, also when the TX thread is held between
+sending a part and updating the command's state, and over iSER with
+soft-RoCE.  cxgbit is compile-tested only.  The analysis and this
+change were done with the help of an AI assistant (Claude).
+
+Link: https://lore.kernel.org/r/20261203-iscsi-text-double-listadd-v3-1-75dd3ef9ce30@jamessawyer.co.uk [1]
+Link: https://lore.kernel.org/r/sashiko-outbox-247965@kernel.org [2]
+Link: https://lore.kernel.org/r/sashiko-outbox-246280@kernel.org [3]
+Link: https://lore.kernel.org/r/sashiko-outbox-250522@kernel.org [4]
+Fixes: e4f4e8016e68 ("iscsi/iser-target: Support multi-sequence sendtargets text response")
+Reported-by: James Sawyer <james@jamessawyer.co.uk>
+Closes: https://lore.kernel.org/r/20261203-iscsi-text-double-listadd-v1-1-dff966a10cf0@jamessawyer.co.uk
+Cc: stable@vger.kernel.org
+Signed-off-by: Tomás Perestrelo <tomas@solveintelligence.com>
+---
+ drivers/infiniband/ulp/isert/ib_isert.c     | 59 +++++++++++++++++++--
+ drivers/infiniband/ulp/isert/ib_isert.h     |  2 +
+ drivers/target/iscsi/cxgbit/cxgbit_target.c |  2 +-
+ drivers/target/iscsi/iscsi_target.c         | 23 +++++++-
+ drivers/target/iscsi/iscsi_target_util.c    | 49 +++++++++++++++++
+ include/target/iscsi/iscsi_target_core.h    |  4 ++
+ 6 files changed, 132 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/infiniband/ulp/isert/ib_isert.c b/drivers/infiniband/ulp/isert/ib_isert.c
+index efa8d7b78..222cf0cef 100644
+--- a/drivers/infiniband/ulp/isert/ib_isert.c
++++ b/drivers/infiniband/ulp/isert/ib_isert.c
+@@ -1287,7 +1287,7 @@ isert_rx_opcode(struct isert_conn *isert_conn, struct iser_rx_desc *rx_desc,
+ 		break;
+ 	case ISCSI_OP_TEXT:
+ 		if (be32_to_cpu(hdr->ttt) != 0xFFFFFFFF)
+-			cmd = iscsit_find_cmd_from_itt(conn, hdr->itt);
++			cmd = iscsit_find_text_cmd_from_itt(conn, hdr);
+ 		else
+ 			cmd = isert_allocate_cmd(conn, rx_desc);
+ 
+@@ -1688,6 +1688,27 @@ isert_rdma_read_done(struct ib_cq *cq, struct ib_wc *wc)
+ 		target_execute_cmd(se_cmd);
+ }
+ 
++/*
++ * While a Text Response part that is not the last one is in flight, a Text
++ * Request may claim the command and change its i_state.  The completion of
++ * that part still owns the command: it is handled as a Text Response, and
++ * nothing may build the next part or free the command before it is done.
++ */
++static enum cmd_i_state_table
++isert_ctrl_state(struct isert_cmd *isert_cmd)
++{
++	if (READ_ONCE(isert_cmd->text_in_flight))
++		return ISTATE_SEND_TEXTRSP;
++	return isert_cmd->iscsit_cmd->i_state;
++}
++
++static int
++isert_wait_text_part(struct isert_cmd *isert_cmd)
++{
++	return wait_var_event_interruptible(&isert_cmd->text_in_flight,
++			!READ_ONCE(isert_cmd->text_in_flight));
++}
++
+ static void
+ isert_do_control_comp(struct work_struct *work)
+ {
+@@ -1701,16 +1722,32 @@ isert_do_control_comp(struct work_struct *work)
+ 
+ 	isert_dbg("Cmd %p i_state %d\n", isert_cmd, cmd->i_state);
+ 
+-	switch (cmd->i_state) {
++	switch (isert_ctrl_state(isert_cmd)) {
+ 	case ISTATE_SEND_TASKMGTRSP:
+ 		iscsit_tmr_post_handler(cmd, cmd->conn);
+ 		fallthrough;
+ 	case ISTATE_SEND_REJECT:
+-	case ISTATE_SEND_TEXTRSP:
+ 		cmd->i_state = ISTATE_SENT_STATUS;
+ 		isert_completion_put(&isert_cmd->tx_desc, isert_cmd,
+ 				     ib_dev, false);
+ 		break;
++	case ISTATE_SEND_TEXTRSP:
++		if (!isert_cmd->text_in_flight) {
++			/* The last part: the command is freed. */
++			cmd->i_state = ISTATE_SENT_STATUS;
++			isert_completion_put(&isert_cmd->tx_desc, isert_cmd,
++					     ib_dev, false);
++			break;
++		}
++		/* Unmap this part before the next one can be built. */
++		isert_completion_put(&isert_cmd->tx_desc, isert_cmd,
++				     ib_dev, false);
++		spin_lock_bh(&cmd->istate_lock);
++		if (!(cmd->cmd_flags & ICF_TEXT_CONT_CLAIMED))
++			cmd->i_state = ISTATE_SENT_STATUS;
++		spin_unlock_bh(&cmd->istate_lock);
++		store_release_wake_up(&isert_cmd->text_in_flight, false);
++		break;
+ 	case ISTATE_SEND_LOGOUTRSP:
+ 		iscsit_logout_post_handler(cmd, cmd->conn);
+ 		break;
+@@ -1754,16 +1791,22 @@ isert_send_done(struct ib_cq *cq, struct ib_wc *wc)
+ 	struct isert_cmd *isert_cmd = tx_desc_to_cmd(tx_desc);
+ 
+ 	if (unlikely(wc->status != IB_WC_SUCCESS)) {
++		/* Unless a part is in flight, the command is freed below. */
++		bool text_in_flight = isert_cmd->text_in_flight;
++
+ 		isert_print_wc(wc, "send");
+ 		if (wc->status != IB_WC_WR_FLUSH_ERR)
+ 			iscsit_cause_connection_reinstatement(isert_conn->conn, 0);
+ 		isert_completion_put(tx_desc, isert_cmd, ib_dev, true);
++		if (text_in_flight)
++			store_release_wake_up(&isert_cmd->text_in_flight,
++					      false);
+ 		return;
+ 	}
+ 
+ 	isert_dbg("Cmd %p\n", isert_cmd);
+ 
+-	switch (isert_cmd->iscsit_cmd->i_state) {
++	switch (isert_ctrl_state(isert_cmd)) {
+ 	case ISTATE_SEND_TASKMGTRSP:
+ 	case ISTATE_SEND_LOGOUTRSP:
+ 	case ISTATE_SEND_REJECT:
+@@ -1992,6 +2035,10 @@ isert_put_text_rsp(struct iscsit_cmd *cmd, struct iscsit_conn *conn)
+ 	u32 txt_rsp_len;
+ 	int rc;
+ 
++	/* The next part reuses tx_desc and pdu_buf_dma and frees buf_ptr. */
++	if (isert_wait_text_part(isert_cmd))
++		return -EINTR;
++
+ 	isert_create_send_desc(isert_conn, isert_cmd, &isert_cmd->tx_desc);
+ 	rc = iscsit_build_text_rsp(cmd, conn, hdr, ISCSI_INFINIBAND);
+ 	if (rc < 0)
+@@ -2021,6 +2068,8 @@ isert_put_text_rsp(struct iscsit_cmd *cmd, struct iscsit_conn *conn)
+ 
+ 	isert_dbg("conn %p Text Response\n", isert_conn);
+ 
++	isert_cmd->text_in_flight = hdr->flags & ISCSI_FLAG_TEXT_CONTINUE;
++
+ 	return isert_post_response(isert_conn, isert_cmd);
+ }
+ 
+@@ -2203,6 +2252,8 @@ isert_immediate_queue(struct iscsit_conn *conn, struct iscsit_cmd *cmd, int stat
+ 
+ 	switch (state) {
+ 	case ISTATE_REMOVE:
++		if (isert_wait_text_part(isert_cmd))
++			return -EINTR;
+ 		spin_lock_bh(&conn->cmd_lock);
+ 		list_del_init(&cmd->i_conn_node);
+ 		spin_unlock_bh(&conn->cmd_lock);
+diff --git a/drivers/infiniband/ulp/isert/ib_isert.h b/drivers/infiniband/ulp/isert/ib_isert.h
+index 519b17e54..a5decb71e 100644
+--- a/drivers/infiniband/ulp/isert/ib_isert.h
++++ b/drivers/infiniband/ulp/isert/ib_isert.h
+@@ -154,6 +154,8 @@ struct isert_cmd {
+ 	struct scatterlist	sg;
+ 	bool			ctx_init_done;
+ 	bool			ctrl_counted;
++	/* A Text Response part that is not the last one is being sent. */
++	bool			text_in_flight;
+ };
+ 
+ static inline struct isert_cmd *tx_desc_to_cmd(struct iser_tx_desc *desc)
+diff --git a/drivers/target/iscsi/cxgbit/cxgbit_target.c b/drivers/target/iscsi/cxgbit/cxgbit_target.c
+index 3698f2eb0..e56a090fa 100644
+--- a/drivers/target/iscsi/cxgbit/cxgbit_target.c
++++ b/drivers/target/iscsi/cxgbit/cxgbit_target.c
+@@ -1244,7 +1244,7 @@ static int cxgbit_target_rx_opcode(struct cxgbit_sock *csk)
+ 		break;
+ 	case ISCSI_OP_TEXT:
+ 		if (hdr->ttt != cpu_to_be32(0xFFFFFFFF)) {
+-			cmd = iscsit_find_cmd_from_itt(conn, hdr->itt);
++			cmd = iscsit_find_text_cmd_from_itt(conn, hdr);
+ 			if (!cmd)
+ 				goto reject;
+ 		} else {
+diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
+index 2b4956f46..fa12b209f 100644
+--- a/drivers/target/iscsi/iscsi_target.c
++++ b/drivers/target/iscsi/iscsi_target.c
+@@ -3481,12 +3481,22 @@ iscsit_build_text_rsp(struct iscsit_cmd *cmd, struct iscsit_conn *conn,
+ 
+ 	if (completed) {
+ 		hdr->flags = ISCSI_FLAG_CMD_FINAL;
++		/* The exchange is over, no Text Request may continue it. */
++		cmd->targ_xfer_tag = 0xFFFFFFFF;
+ 	} else {
+ 		hdr->flags = ISCSI_FLAG_TEXT_CONTINUE;
+ 		cmd->read_data_done += text_length;
+ 		if (cmd->targ_xfer_tag == 0xFFFFFFFF)
+ 			cmd->targ_xfer_tag = session_get_next_ttt(conn->sess);
+ 	}
++
++	/* Answer any claim; a part that is not the last may be continued. */
++	spin_lock_bh(&cmd->istate_lock);
++	cmd->cmd_flags &= ~ICF_TEXT_CONT_CLAIMED;
++	if (!completed)
++		cmd->cmd_flags |= ICF_TEXT_CONT_READY;
++	spin_unlock_bh(&cmd->istate_lock);
++
+ 	hdr->opcode = ISCSI_OP_TEXT_RSP;
+ 	padding = ((-text_length) & 3);
+ 	hton24(hdr->dlength, text_length);
+@@ -3813,13 +3823,22 @@ iscsit_response_queue(struct iscsit_conn *conn, struct iscsit_cmd *cmd, int stat
+ 	case ISTATE_SEND_ASYNCMSG:
+ 	case ISTATE_SEND_NOPIN:
+ 	case ISTATE_SEND_STATUS_RECOVERY:
+-	case ISTATE_SEND_TEXTRSP:
+ 	case ISTATE_SEND_TASKMGTRSP:
+ 	case ISTATE_SEND_REJECT:
+ 		spin_lock_bh(&cmd->istate_lock);
+ 		cmd->i_state = ISTATE_SENT_STATUS;
+ 		spin_unlock_bh(&cmd->istate_lock);
+ 		break;
++	case ISTATE_SEND_TEXTRSP:
++		/*
++		 * A Text Request may have claimed the next part while this one
++		 * was being sent; the command then has to stay where it is.
++		 */
++		spin_lock_bh(&cmd->istate_lock);
++		if (!(cmd->cmd_flags & ICF_TEXT_CONT_CLAIMED))
++			cmd->i_state = ISTATE_SENT_STATUS;
++		spin_unlock_bh(&cmd->istate_lock);
++		break;
+ 	default:
+ 		pr_err("Unknown Opcode: 0x%02x ITT:"
+ 		       " 0x%08x, i_state: %d on CID: %hu\n",
+@@ -3952,7 +3971,7 @@ static int iscsi_target_rx_opcode(struct iscsit_conn *conn, unsigned char *buf)
+ 		break;
+ 	case ISCSI_OP_TEXT:
+ 		if (hdr->ttt != cpu_to_be32(0xFFFFFFFF)) {
+-			cmd = iscsit_find_cmd_from_itt(conn, hdr->itt);
++			cmd = iscsit_find_text_cmd_from_itt(conn, hdr);
+ 			if (!cmd)
+ 				goto reject;
+ 		} else {
+diff --git a/drivers/target/iscsi/iscsi_target_util.c b/drivers/target/iscsi/iscsi_target_util.c
+index c1888c42a..72d657130 100644
+--- a/drivers/target/iscsi/iscsi_target_util.c
++++ b/drivers/target/iscsi/iscsi_target_util.c
+@@ -354,6 +354,55 @@ struct iscsit_cmd *iscsit_find_cmd_from_itt(
+ }
+ EXPORT_SYMBOL(iscsit_find_cmd_from_itt);
+ 
++/*
++ * A Text Request with a valid Target Transfer Tag asks for the next part of a
++ * SendTargets response that did not fit into one Text Response.  It names the
++ * command by Initiator Task Tag only, so check that this is a Text command
++ * whose last Text Response announced that tag, that the transport has marked
++ * it ready to be continued, and that the request is a single, empty PDU, as
++ * iscsit_setup_text_cmd() would otherwise turn the command into a Reject.
++ *
++ * iscsit_build_text_rsp() sets ICF_TEXT_CONT_READY for a part that is not the
++ * last one; a transport must not build the next part before it is done with
++ * the previous one.  Claiming the command clears the flag, so a part is
++ * continued at most once, and keeps the command out of ISTATE_SENT_STATUS, so
++ * that an ExpStatSN acknowledgment cannot release it until the next part has
++ * been sent.
++ */
++struct iscsit_cmd *iscsit_find_text_cmd_from_itt(struct iscsit_conn *conn,
++						 struct iscsi_hdr *hdr)
++{
++	struct iscsit_cmd *cmd;
++
++	spin_lock_bh(&conn->cmd_lock);
++	list_for_each_entry(cmd, &conn->conn_cmd_list, i_conn_node) {
++		if (cmd->init_task_tag != hdr->itt)
++			continue;
++
++		spin_lock(&cmd->istate_lock);
++		if (cmd->iscsi_opcode == ISCSI_OP_TEXT &&
++		    (cmd->cmd_flags & ICF_TEXT_CONT_READY) &&
++		    cmd->targ_xfer_tag == be32_to_cpu(hdr->ttt) &&
++		    (hdr->flags & ISCSI_FLAG_CMD_FINAL) &&
++		    !(hdr->flags & ISCSI_FLAG_TEXT_CONTINUE) &&
++		    !ntoh24(hdr->dlength)) {
++			cmd->cmd_flags &= ~ICF_TEXT_CONT_READY;
++			cmd->cmd_flags |= ICF_TEXT_CONT_CLAIMED;
++			cmd->i_state = ISTATE_SEND_TEXTRSP;
++			spin_unlock(&cmd->istate_lock);
++			spin_unlock_bh(&conn->cmd_lock);
++			return cmd;
++		}
++		spin_unlock(&cmd->istate_lock);
++	}
++	spin_unlock_bh(&conn->cmd_lock);
++
++	pr_err("Text Request ITT: 0x%08x TTT: 0x%08x does not continue a Text Response on CID: %u\n",
++	       hdr->itt, be32_to_cpu(hdr->ttt), conn->cid);
++	return NULL;
++}
++EXPORT_SYMBOL(iscsit_find_text_cmd_from_itt);
++
+ struct iscsit_cmd *iscsit_find_cmd_from_itt_or_dump(
+ 	struct iscsit_conn *conn,
+ 	itt_t init_task_tag,
+diff --git a/include/target/iscsi/iscsi_target_core.h b/include/target/iscsi/iscsi_target_core.h
+index 5cc688b3f..bcdffd645 100644
+--- a/include/target/iscsi/iscsi_target_core.h
++++ b/include/target/iscsi/iscsi_target_core.h
+@@ -154,6 +154,8 @@ enum cmd_flags_table {
+ 	ICF_OOO_CMDSN				= 0x00000080,
+ 	ICF_SENDTARGETS_ALL			= 0x00000100,
+ 	ICF_SENDTARGETS_SINGLE			= 0x00000200,
++	ICF_TEXT_CONT_READY			= 0x00000400,
++	ICF_TEXT_CONT_CLAIMED			= 0x00000800,
+ };
+ 
+ /* struct iscsit_cmd->i_state */
+@@ -911,6 +913,8 @@ static inline u32 session_get_next_ttt(struct iscsit_session *session)
+ }
+ 
+ extern struct iscsit_cmd *iscsit_find_cmd_from_itt(struct iscsit_conn *, itt_t);
++struct iscsit_cmd *iscsit_find_text_cmd_from_itt(struct iscsit_conn *conn,
++						 struct iscsi_hdr *hdr);
+ 
+ extern void iscsit_thread_check_cpumask(struct iscsit_conn *conn,
+ 					struct task_struct *p,
+-- 
+2.47.3
 
