@@ -1,77 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835410;
-	b=Oz9Kaze9tm0KcSPKlp3GnbUmj8NdqZg6tLoI/8lJUNnyjOiR1amFWbgxtlSwnH+dviiC
-	 QHf0Q6EtI3TbkvJ8rbJN6MxZbcatCbbEV3OSqj5FnpfHW+bAFPPwrmCGQs+cup2zWv25z
-	 xmdMlpluj6FU5ig/qQZeK5QCkK2okux3a0R+Vc6hT8K8u7O2RwlXxbxD13XgtqyVTWPIR
-	 QnWGLGqpXDNlnYNZC5/v2rW7ilwfV9iMwaZ6f6tg0jT9d2naVfOzEGXyBBmIqtQJMNnBP
-	 2fmZwNKxU/puM5TnyXYsAup0Z+QmX/kX4rhhjQQO6H5xvI2HHAOKojBjoU7wIlD0huw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835410;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Z78Zipan/eJKjNd7H3QInV7pDqnQF42NwTiGo/O3ojc=;
-	b=gQsy3fE/dVFm+JxaBnVSKX3aIg1rPun2/Fe2Jh0jY71x8XpM1JPtiW4LHZhXkfSm/pO8
-	 YcuxRfCFfAA5gPtDZGNfBSmt19pp/Jl8+UIUEHT33Iq2mfMvfotK0RY7/dlrEPkysL6R4
-	 nh+T6sg+FbZvADWsXOFNqJFihEwZ0WseUvIUE64mYQCDNlUUBKlfSbTbCJZ/RpskJEyiM
-	 44M+tULXOUWx3p6UVSK8pfbHNA0Mjy91DuuHwcOuXPG3sUqRowesuBSi5c47R3slCINaF
-	 T+xA1RWEMfe3fmn6DxqfKla9Pjg0eo2no1FganmSn0jaS/CVIjWxPiGoy1bUCBvxSYA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="pFUjCDq/";
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796835586;
+	b=Ke6gePSGWNhAZlGXvbOPUHo+SY6tP/xmTL4Tc3eKnkwNs78E4YdMn9FOocA5a3ax4XvN
+	 5VKiQtfyw+D74mafsGL5J1EgTGwXsVtqiJk1EvJfz50IVb4LmxNTMbBZITr1nNnXcWNva
+	 z44yAIvPKSYaTIwztudG08SY5qfXzJhkYLCEZ3vduKZOZTujJ/sj8xTmy3MjWWXfkH/O4
+	 ozbFyLSuKp7o2SHbZkrlMy9EWrXW8A7jkUeDTSViOo9Nj+GIeLQBJ9J46HoBPTx0Xrwwg
+	 x02jzvZb6fKLxSI9YetAP14oYYlcXIhIeXS+Cuiloaz1lY5Qb+ErWWF7zABwzjSjFHA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835586;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=EVsufkOOHvliabjABADCe90c8a04A9BKfgXwQw2WtUQ=;
+	b=dv8VWoj1Ywij8IWZa0qVo8UAef9RcWHCt/sVQaocA0itZxYu9Bmvh/Sy4KDcGpOA2e52
+	 dqKk/hh5w+xIJ+rn/1rEpqsQNFyn8xGnUYyI9RE3A1NHcPSp5ABcpYVcVNxGS18a5eaEa
+	 FnajWEpxV0AcmwXv58rZdnSC9kwb4kjMN8pRG/XbsC720UIKt+sAxUS34FEa9bgho7AXz
+	 eq+KbXvEHWsljZ8o5CmRLIc4uDIYpePConqNOodhUVX7ZBidTphjNXlApMSbg6Pqdx7Rr
+	 C5Fqk+bO95avcEJwoRwYM520uthQNKZxlLYSFrg2OFcapx2334svNwVvqgOYa0Glx2w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="k0x6EWx/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777DC606A33A;
-	Wed,  9 Dec 2026 16:56:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 777DC606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38375606A32D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 16:59:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38375606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pFUjCDq/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796835402;
-	bh=Z78Zipan/eJKjNd7H3QInV7pDqnQF42NwTiGo/O3ojc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=pFUjCDq/rHSTK4KgYapUCyQjh1Ltht9D9CLgKrRd7Kkb44xpFmrcQMhayb/YuZfGy
-	 cmW1bUeuwUqAQ+65HLVn7Qipwl9537cn+Y5dGY0EalOdVeG/l/oUOFdLet0BaK+cs7
-	 ed/ISxNRa/fJNIigY/fmaZhe6creWKsnioZbA0loCtPfP4IadRhonLBPEgHFGHsDG7
-	 UOkBZIi3+sS7kZTr18Si26nZiTrJrW/xGW8H9L76/E14j9cdi+AjG3WJB/NNKfWogh
-	 NFcA3kBd0slQgztElJV22KyTypwmaELAFT9EHRUsrUuK5fkBjiy62u5iV6hW962K2g
-	 SolhbDobTlnig==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jl26y1mytzcmc;
-	Wed, 09 Dec 2026 11:56:42 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: peterz@infradead.org,
-	tglx@kernel.org,
-	mingo@redhat.com
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	will@kernel.org,
-	boqun@kernel.org,
-	longman@redhat.com,
-	rostedt@goodmis.org,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	dvhart@infradead.org,
-	dave@stgolabs.net,
-	andrealmeid@igalia.com,
-	shuah@kernel.org,
-	juri.lelli@redhat.com,
-	linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 4/8] locking/rtmutex: Do not stop the chain walk at an owner whose top waiter changed
-Date: Wed,  9 Dec 2026 11:56:33 -0500
-Message-ID: <20261209165638.570115-5-mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
-References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k0x6EWx/
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1746788c88.1
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 08:59:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796835585; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QO2cno+cedjJtPnXuDM5+gY8DLCJu2fqZKIp9IQjNCRoUg2LB54hEeDmoMmdzET2G0
+         QzB+qVADRtQtmUMfZ5oJq5k14xZUEYPsxX987PcxKn0knnyOez3G5Viq/J9NUjKy+yC5
+         y+s3q7ScBQvItV7GkJ0JrICsF1g10NfrpHtNiblAvzdVta2gbuQooCG/UUGcH0m33Ud+
+         MeGhRHCF8XNNdZogmNMVZ1X281G1c6BfYa8zE4jLazBtxKLjLTXy9L9Va4eu6zJOzUeB
+         ZV+5Qmc/Hqb7+hCCIcACamYSszjqIpsWOCVuKYycNc+/IhXvFN70ftaD9nV+2hUTU1+R
+         SL/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=EVsufkOOHvliabjABADCe90c8a04A9BKfgXwQw2WtUQ=;
+        fh=18mbW06EtfJjJes6p/E9b8GHBbnbYXtETmymsUJOyKc=;
+        b=C3007jENgl2KgwXQkSjhMc6hLrOuZtcA6XdcgAWntkL+ChXTE30eLPgbKXUfJsoMRm
+         lOHe5He49TiyW1zWjLyP5H6KjFzf6o4IasftlRWtB/WM3BgVwkuJ11J8K1UcQZXe9nxK
+         3yeECyO40Wz4gs1/4ThSPDy35fqpXse/3MeipX/bFO+30+wRI4O1QlHxY2IWXLge9QOo
+         yNAvemZHVEEbJXk4342vPmgYtxkyiOcU0reyyoklaQdpz5E4QLNo0iAnxmLV9Gr4A/3Q
+         58Nue7cx5SnF01YsmdN6WXejPQHHKBefW1LGkF/bWUHu6XhXQvvXnqdGUkeI0s2+lQ23
+         0rJg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796835585; x=1797440385; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EVsufkOOHvliabjABADCe90c8a04A9BKfgXwQw2WtUQ=;
+        b=k0x6EWx/a0v5uVdGAo3ORcR9BXIE5g92Cw4sDKFt1PNMYVCW7zaLbmivNyt99Z7ehW
+         uJlq+hud5vQlW6k2jIH9FSiG7Q+hghysPhAqll9iC2gF7rsvGyZJe8W/88r3wR3vMDyO
+         Y+wAuqF6rF8wjuH7Dh1HRvwoled636GGMRZWSJ2ncJTCqOGwe71tbnF6/xKAvCfB0Grh
+         LrSUFUg7oSEXrXfT+AqbZXNhLn0RelMm9HNFFc9bRyeyvNiyKdcze+rVQ/PjVRDlxx6V
+         uEIiu47QRec75HkAySCm9TLgrY2DuvRyEOmQUBFJNoznFQl608yO4uTv2iJgJtZIg8cb
+         K7Dw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796835585; x=1797440385;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EVsufkOOHvliabjABADCe90c8a04A9BKfgXwQw2WtUQ=;
+        b=FhqakS11RX9m6+DRTBM+KMjaCKNKWYnXcYG8TJusbD+pegE0Gm9qFRRai6GoMC0NhT
+         1NjE4+flXCFpsCXf+qdvytr4RSoEkT3BOOI1Hd2aBn8FOE8D0t8aTYy9wgCzuNvNo2OB
+         ffMN8465Np0VQaqM0dUCdfQCfyMl4zYOpxXhmWTf2vMALg4GjAyT/GLeFq3eAMPUQik2
+         TbMUHnWdDQ2t9SrVLByov5nPFUCGm1FNgeIrBAeDw+IJaDzH02BERb3+uDceFXABgLCR
+         5uezOq25ToAsQh5bCDCnyehSnn/kIh9j9RHYQDazopuU5jardA3YK+fGHRukccQ8NDG0
+         0fmg==
+X-Forwarded-Encrypted: i=1; AL+hErEIxpAY58FZE/6Kgs9ZDkp9BKAkCEgzSsVcCgQtORpmfH+s8b4Wq+ZSqp4OlclSKxHWZ91Cc4c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ifVGLB+/ewPcD0tUxBWLnQnyGHv8K6ALUB1cFazIyTHU8efOE
+	91PYZGLUl/boBnHaH3Gf3tShF5kRY6zv5z7+KifAeyBNmeOC/NOatj6MWGrXrV3gJgwRPhaOX4z
+	xaMW++UQCSMKiaWaNiC6IOn1i+0gkiGTgpKUxIWDz
+X-Gm-Gg: AZFdTZdMTPkBo8uoamltYpg2ggc/bhIQ42dv61PqIUlCe9GqHFebHiLmn4CPQCTn1Cf
+	Aqk/PIJv5/EhH0Sey1IcJrelKwGjdzWr1tcV7JZZhPvFH4L5KK4xWFaQfSrhYQ7XH8St49OwGFL
+	HjUMe19NaW3mkZnckVdJibclU+1SVDDX1dD5d+UjUAcxE1+wF5OjLhAC7Rac0k0EF1Xl5fR3SCo
+	nGQg4YZlCPSp6TQposBtzknoPxTYImZfvSxvTe7Gl1UjKg6GsvdJMAZzmxyAZADtvejhINy0AyW
+	gQthL8OeC8ajp2jiG09tf9oWGP6MmSh4aUZu93pQ2eUrT2u4MuIUAOrLhqz/JoTWManf8HRIGGi
+	gaBf/JS9lT+TG39YvsqXNnxwBgh3rvuiiwmBPMSrPMqhzb9eZnDRNltEkZmtD1k0ikisw1UBHEp
+	kOez3T3CThmFWDq0bAatqxOpG2tMQz2ZuriYLl
+X-Received: by 2002:a05:701a:ccd8:20b0:144:fa57:c617 with SMTP id
+ a92af1059eb24-1b5fe888bc2mr2621244c88.34.1796835584307; Wed, 09 Dec 2026
+ 08:59:44 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,79 +105,62 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261203092728.157806-1-hao.ge@linux.dev> <20261203092728.157806-3-hao.ge@linux.dev>
+In-Reply-To: <20261203092728.157806-3-hao.ge@linux.dev>
+From: Alexander Potapenko <glider@google.com>
+Date: Wed, 9 Dec 2026 17:59:07 +0100
+X-Gm-Features: Aa3M54rLiUkN3zoX596FJKm4Fq0ErjgtMKEP60HnUg8Fk5OCFHP_zCxq1VNK51g
+Message-ID: <CAG_fn=Xde25JscXTXTMjMAOKJySOtUFGYxeYJdhEtngq_Tax5g@mail.gmail.com>
+Subject: Re: [PATCH v6 02/10] mm/kmsan: undo the shadow mapping when the
+ origin mapping fails
+To: Hao Ge <hao.ge@linux.dev>
+Cc: Suren Baghdasaryan <surenb@google.com>, Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
+	Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>, 
+	Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>, linuxppc-dev@lists.ozlabs.org, 
+	kasan-dev@googlegroups.com, linux-mm@kvack.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-rt_mutex_adjust_prio_chain() stops the walk at an owner when the top
-waiter of the lock just walked is not the top pi waiter of that owner.
-It assumes that this lock does not set the owner's priority, so there
-is nothing to pass on. But the step at that lock can lower the owner's
-top pi waiter below a waiter on another lock. The owner's priority
-then drops, and the walk does not pass it on.
+On Thu, Dec 3, 2026 at 10:27=E2=80=AFAM Hao Ge <hao.ge@linux.dev> wrote:
 
-For example, O and M are SCHED_OTHER tasks. W is a SCHED_FIFO 50 task,
-and Z a SCHED_FIFO 20 one. At the start:
-- O holds L2.
-- M holds L1 and L1', and waits on L2.
-- W waits on L1', and Z waits on L1. M and O run at 50.
+Hi Hao,
 
-Then another task switches W to SCHED_OTHER. The walk from W gives M
-the priority of Z, 20, and stops at M. O keeps running at 50 until it
-releases L2. It runs ahead of real-time tasks of priority 21 to 49
-meanwhile.
+To confirm Suren's reply on the v5 thread, skipping the metadata TLB
+flush in kmsan_vunmap_range_noflush() on the lazy-purge path is
+intentional. Vmalloc shadow/origin pages are permanent per-page
+metadata (we do carve them out), and kmsan_vmap_pages_range_noflush()
+flushes both metadata ranges at map time.
+(FWIW, kmsan_ioremap_page_range() is missing a matching post-map TLB
+flush when ioremap reuses a lazily freed vmalloc VA after a small
+INVLPG purge; feel free to send a separate follow-up patch for that if
+you'd like, no need to add it to this series.)
 
-Fix this by removing that check. The next check still stops the walk
-when the waiter of the owner on the next lock already has the owner's
-priority. Then there is nothing to pass on.
+> kmsan_vmap_pages_range_noflush() first maps the shadow pages and then
+> the origin pages. If the second mapping fails, the first one is left
+> mapped, and the callers do not roll it back. The next vmap of the
+> same metadata range hits the stale PTEs again and fails with a
+> WARN_ON() and -EBUSY in vmap_pages_pte_range().
+>
+> Undo the shadow mapping on that error path and flush the cache and the
+> TLB for the shadow range.  The mapping may still be cached even though
+> nothing accessed it, and Documentation/core-api/cachetlb.rst requires
+> the cache flush to happen before the page table change and the TLB
+> flush after it.
+>
+> Fixes: 47ebd0310e89 ("mm: kmsan: handle alloc failures in kmsan_vmap_page=
+s_range_noflush()")
+> Cc: stable@vger.kernel.org
 
-With deadlock detection on, the check only stopped the requeueing for
-the rest of the walk. The walk now requeues there too.
+We need to consistently CC stable on all the dependencies.
+I think it actually makes little sense for these patches, as KMSAN is
+a debugging tool, but feel free to keep the CC.
 
-The case top_waiter_moves of futex_lock_pi_inherit fails without this
-patch and passes with it, with and without PREEMPT_RT.
+> Suggested-by: Suren Baghdasaryan <surenb@google.com>
+> Signed-off-by: Hao Ge <hao.ge@linux.dev>
+With the stable tag sorted out:
 
-The Sashiko AI review of a series on SCHED_DEADLINE found this bug.
-
-Fixes: 23f78d4a03c5 ("[PATCH] pi-futex: rt mutex core")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
----
- kernel/locking/rtmutex.c | 22 ++++++----------------
- 1 file changed, 6 insertions(+), 16 deletions(-)
-
-diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
-index 11dfa67352d5..1e87d177b502 100644
---- a/kernel/locking/rtmutex.c
-+++ b/kernel/locking/rtmutex.c
-@@ -806,23 +806,13 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
- 	 * Drop out, when the task has no waiters. Note,
- 	 * top_waiter can be NULL, when we are in the deboosting
- 	 * mode!
-+	 *
-+	 * Go on when top_waiter is not the top pi waiter of @task. The
-+	 * requeue [11] at the previous lock can have lowered the priority of
-+	 * @task.
- 	 */
--	if (top_waiter) {
--		if (!task_has_pi_waiters(task))
--			goto out_unlock_pi;
--		/*
--		 * If deadlock detection is off, we stop here if we
--		 * are not the top pi waiter of the task. If deadlock
--		 * detection is enabled we continue, but stop the
--		 * requeueing in the chain walk.
--		 */
--		if (top_waiter != task_top_pi_waiter(task)) {
--			if (!detect_deadlock)
--				goto out_unlock_pi;
--			else
--				requeue = false;
--		}
--	}
-+	if (top_waiter && !task_has_pi_waiters(task))
-+		goto out_unlock_pi;
- 
- 	/*
- 	 * If the waiter priority is the same as the task priority
--- 
-2.47.3
-
+Acked-by: Alexander Potapenko <glider@google.com>
