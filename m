@@ -1,45 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796803133;
-	b=35elsFT03yUe0GRWORdi5XFyPa82c+1LgRX+qBBvd/DYdc9ruMPCn8bT77KON0xM/XVc
-	 az2JSmElCd230P6NkQoyC6b2pjVlrBqi9mfz7v5GJ3i7UBSLLCpNAmlBMzTubL2FC2tQ5
-	 aygFHz0Ggd8LQQOK7/PbM/4qG/FJUjcylA5aQEjTZny2CZrouR5025FBgJkt2wZktFdOq
-	 wEOPc1/MMrVjdXocFkILnC95dq/XznPaLnkxFJs5Xc/KZWVc20DoftqpW4Q9HahVFc5Et
-	 19uaB7rSDtRR0Zn1R7+3pIGjZGHzHTXILSeSPGCuMiqJKGtZYACijPPtDWXsvLWaiQA==
+	t=1796803377;
+	b=joI2Dh982Re134wIFX/S3kkPdYVXJq7VknrBoN9Taw6DpJI453kBZ4TuEQP+vm6bqWcN
+	 G9JwSa1xZQYIFI8JCqdObIsZzPeU03Y3cup+gHYs3UpEt827lSUu8VrnAX20ZE6sC29Kn
+	 MWu0Pzo9rdSfx+Q7+9WAjy9ImR99Yb+Rpy0uvgKvDCss5n8mZ/Cayzgq9egN5ojrZ70fF
+	 Kc7yN9NBonM+1fFeXUgj2pKj5MqsF4loU5LnSWbOXkyMELpTmHi1CrLmZnD7lCmfGHAJe
+	 G18aB5WfNqLZMPS0Io+9iXRVa++wr75v5btTfJMS85DrNIPKquOGvpvG9yc3oNJirdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796803133;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=AakPu4gW9NI5e9lbtmUrg7pQrJ0hcloLNDQfrSza3AM=;
-	b=dQV/8qfxDAjybWUUVvLPaS0eGLrQnq/1Z0+bV+ByCQ/1cUJnqqrJ7/o+3dS9XTLNY7qZ
-	 tgQ1e8nyMIkSQMfVIE3V9Wt8ytmcIvPl3+SpNPUkZAmE624fk1e34sXFapsU2PxakTq30
-	 SdSFFzEIgncvdDTXwAkESFtxB2QZdTKjTHz7NxNjaS6UddYRJIHSf2eJEoe2irc7d/UN6
-	 lxCxn5cb/SWNZ2/Kgzke2yhjLaHYiQnpCADpczVKrtUKr0lBzKL3XpxtT2lMkQAN2saOl
-	 wsPfNmtaVyOQXTMpCNJ4fNngzSHLCHQeDntcBOmK5HevMsVyvbqDyUxqAEgI7oMUkbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803377;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XG3SrYrmGJuEmrdNPbZ/Y7gUJEIMCYaear0HL2h4jIQ=;
+	b=Y1Zi24DfJTtjDvOVlDsPXeYm8v7o4gnde6xhrictU9UHadKOj8S+hO5/k1PlsM+rJMos
+	 +8DRXbmTnxuG1Ca/AOiIXRtmaJqbOyXf0cREdBc3vzSelLWsX94TyxIlK8TFcblsl0BPY
+	 8orefng7T2p3twvJMf1gdOsYKi2ipTERuhaTqWw/cuG8ad8zbqn8NlEFjsX45vDFzu9y9
+	 hSgA2g0UxFVE1zG3w+Ix/izqqw2NyZ0ef7xjKnXz6w9tvHlxXT8Nb0O6YhoapASj2Btxy
+	 PqztYtmxxiOht0b3CD1PjdaHCopDJrSY69Ok77WwZRMmMTI8hquLGwYfJqjn2SljmQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJpgqnAU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6Mr6TWt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D039F606A31D;
-	Wed,  9 Dec 2026 07:58:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD5BF606A31D;
+	Wed,  9 Dec 2026 08:02:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJpgqnAU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86A561F0092B;
-	Wed,  9 Dec 2026 07:58:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6Mr6TWt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33DCB1F00936;
+	Wed,  9 Dec 2026 08:02:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796803133;
-	bh=AakPu4gW9NI5e9lbtmUrg7pQrJ0hcloLNDQfrSza3AM=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=FJpgqnAUOtxupEXfw8JGfJT8KT63Sdyebh7qt2Qv7Vwxu1rNOdRytG3JyB4DO4sK2
-	 3etVBVgwu/ly2OLVLLDM28XnJr426Vit0IGwVm7ji8Tc9UODFhZKZFG6uOIj4f4xiv
-	 XshcdXaOsl0/GRuAEwUhHa2UdxvYKnSraHvaysd2OdQJDQHD2oP4SbukzGrbj9Bvpf
-	 RwtyWFmO/JXr5zES4FOFXIoKKAagNee9OTSNzMh/d261IGxxN+GJoOdepdcbA0ZjBC
-	 wV2cFIs+rnX1w8ffLZcY5g3S+HjwsdWmZzeWjHGflSja0zyfW/BFUJV6l49JhSWlnt
-	 d6K7DBnxL3bkA==
+	s=k20260515; t=1796803377;
+	bh=XG3SrYrmGJuEmrdNPbZ/Y7gUJEIMCYaear0HL2h4jIQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=a6Mr6TWt8yoxTaK2gYiMyT5rPUXoY9ql3CPhCW6U7SkBUbKEdKi65DPWuCa0R5l2Z
+	 IC0u6ngShdEOjEnBgEDmeCmOad2csOQd4ChhP6+oJRcYFd2SDpi0Rz9Nk8iWdGNE4q
+	 uAbDl8bmCuxMhkC1LmYDEYPhtvKwljRioPKtsrmhKLsUsjNaFJUy/k37fAA937MIUl
+	 nOUsPTw71ipZwdGYF8VmWOZ6RDUnncdnljyhAkFeG61o5cZolxlvVEmADI/3L+XkA1
+	 kEB440cgw2jxLzvnffHhClT2d1ErpQN/klTaqGKdJU/m5zpowwlvletbscj3RH3lR5
+	 hiYZe47VFWSqw==
+Date: Wed, 9 Dec 2026 08:02:55 +0000
+From: Harry Yoo <harry@kernel.org>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Cc: Alexander Lobakin <alobakin@pm.me>, 
+	Mel Gorman <mgorman@techsingularity.net>, "David Hildenbrand (Red Hat)" <david@kernel.org>, 
+	David Rientjes <rientjes@google.com>, Gregory Price <gourry@gourry.net>, 
+	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Usama Arif <usamaarif642@gmail.com>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 3/4] mm, page_alloc: honour PF_MEMALLOC_PIN in
+ alloc_contig_frozen_pages()
+Message-ID: <axkKol7_i9faeAlj@thinkstation>
+References: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
+ <20261208-page_alloc-sashiko-fixes-v1-3-ee7f3bb197d4@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -49,79 +65,35 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] w1: therm: restore kstrtoint() parsing in alarms_store
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Andrey Misiurov <amisiurov@cloudlinux.com>
-Cc: krzk@kernel.org, thorsten.blum@linux.dev, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261208034905.894692-1-andrey.misyrov@gmail.com>
-References: <20261208034905.894692-1-andrey.misyrov@gmail.com>
-Date: Wed, 09 Dec 2026 08:58:47 +0100
-Message-Id: <179680312794.44902.17804080284175643619.b4-review@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-page_alloc-sashiko-fixes-v1-3-ee7f3bb197d4@kernel.org>
 
-> Commit 761fcf46a1bd ("w1: therm: Fix off-by-one buffer overflow in
-> alarms_store") fixed the overflow by dropping the strcpy() copy, but
-> it also replaced kstrtoint() with simple_strtoll() on the sysfs
-> buffer. That changed which input is accepted:
+On Tue, Dec 08, 2026 at 07:12:03PM +0100, Vlastimil Babka (SUSE) wrote:
+> With ZONE_MOVABLE, gigantic HugeTLB overcommit, and the
+> vm.movable_gigantic_pages sysctl enabled,
+> alloc_contig_frozen_pages_noprof() in mm/page_alloc.c ignores
+> PF_MEMALLOC_PIN during zone selection when faulting in a gigantic HugeTLB
+> mapping under FOLL_LONGTERM.
 > 
-> - a leading '+' is rejected: "+25 30" and "25 +30" no longer work;
-> - a bare '-' is taken as 0: "25 -" sets the alarms to "0 25";
-> - junk after the second value is ignored: "25 30abc" sets "25 30";
-> - a huge value wraps: "18446744073709551615 30" sets "-1 30".
+> This can lead to allocation from ZONE_MOVABLE and later fail
+> folio_is_longterm_pinnable(). GUP would then try to migrate the folio,
+> but alloc_migrate_hugetlb_folio() does not support gigantic hstates, so
+> the pin can fail with -ENOMEM, even if contiguous pinnable memory is
+> available in ZONE_NORMAL.
 > 
-> alarms_store() returns the full count on a parse error, so the write
-> reports success and only the kernel log shows that nothing changed:
+> Fix this by applying current_gfp_context() before gfp_zone().
 > 
->   # cd /sys/bus/w1/devices/28-665544332211
->   # echo "10 20" > alarms
->   # echo "+25 30" > alarms
->   # cat alarms
->   10 20
->   w1_slave_driver 28-665544332211: alarms_store: error parsing args -22
-> 
-> Copy the buffer with kmemdup_nul(), which leaves room for the NUL
-> terminator, and parse it with strsep() and kstrtoint() as before.
-> 
-> Fixes: 761fcf46a1bd ("w1: therm: Fix off-by-one buffer overflow in alarms_store")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
+> Fixes: 9e80e66ddaf7 ("mm, hugetlb: implement movable_gigantic_pages sysctl")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-f06466c2-0ceb-47c6-8d67-87e94eb01b8b
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 > ---
-> Found while reviewing a backport of 761fcf46a1bd.
-> 
-> Tested on 6.12 with a small 1-Wire bus master module that emulates
-> a DS18B20. Before the patch "+25 30" fails with -EINVAL and
-> "25 30abc" is accepted as "25 30". After it "+25 30" sets "25 30",
-> "25 30abc" fails with -EINVAL, and "25 30" and "-55 125" work as
-> before.
-> 
->  drivers/w1/slaves/w1_therm.c | 25 +++++++++----------------
->  1 file changed, 9 insertions(+), 16 deletions(-)
->
-> diff --git a/drivers/w1/slaves/w1_therm.c b/drivers/w1/slaves/w1_therm.c
-> index 02acf84ffec5..75a02c138603 100644
-> --- a/drivers/w1/slaves/w1_therm.c
-> +++ b/drivers/w1/slaves/w1_therm.c
-> @@ -1835,17 +1835,15 @@ static ssize_t alarms_store(struct device *device,
->  	struct w1_slave *sl = dev_to_w1_slave(device);
->  	struct therm_info info;
->  	u8 new_config_register[3];	/* array of data to be written */
-> -	long long temp;
-> -	int ret = 0;
-> +	int temp, ret;
->  	s8 tl, th;	/* 1 byte per value + temp ring order */
-> -	const char *p = buf;
-> -	char *endp;
-> +	char *args __free(kfree) = kmemdup_nul(buf, size, GFP_KERNEL);
-> +	char *p = args;
 
-Don't store cleanup memory under other variables. This does not make
-code easier to read.
-
-Best regards,
-Krzysztof
+Looks good to me,
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
 
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Cheers,
+Harry / Hyeonggon
