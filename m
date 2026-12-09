@@ -1,58 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796787962;
-	b=GhlGOJk94S/oF6A8FrIaS7hAFE0J642/iQF+N2pwx82drm/P8LvwdvfBp/Tz8MnLrOJz
-	 Vj+p9Yb+iLZe2+ieDybQrJOJyRjz/TihRdNlFN9DiVo4/WNqWJf76Oc6FwBPwIvQoTTjt
-	 GRv1LbeaNWqvIfcM3Z8WHWYWYdNz6MS9NvRjuCgyzn6ozGDGTxzj/hzL+NFXcEL745NgU
-	 rm9SFJSeuuJ7SdzGfh7NhVMjn5B8XgBhuWxSDxOF8jPQ6K2xTh4W3wmou1YuaCdKOvuNZ
-	 KYePN2l2uEjxrlLpnr+UZIHXL7Km+vvCxFlPvTg0yItWPeBVC17Msli9ZVtAVv6nv4A==
+	t=1796788223;
+	b=lucHoibIDhblRNWBBlmT6pp/6VWqY7HCu8ur0ah0WF1fjh7E9diLvaCwyEv7G3Mp3lv1
+	 Ep61XqvhOw8c/oncQaXAVOZ7BKfpCUhWQ+OTs+x515wVHvce095Mx3h1tgkjfPQ1x1T9g
+	 2O5qnh1HvRynml4ny9NV5014IhnuDI2n+U23j9kpddpiLahe6b/3Tah4BMpFqBq6D51Tb
+	 7ljWH9A2NmyrxWy4k2gmb4T/eIdOdaT7BnQOFKxYfkrVicSZlGSkC7zm4qipPlaS2eCZH
+	 u8vmd7VVpOFvO2ivahmdmkD/vym6yDy2EH6YzuHceckSRcxfEsbXcSJz/c88+CdFk0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796787962;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=KVcyyuJMtDJ0X8cQGaX6famyBrzQAwheNvEQ6AmGZN4=;
-	b=OXJu2dye6UCihgmJ1g7sawDCE4o1dPub82GOBBAos4kVUSvJHNor/zh07jTD7hpUVQgm
-	 1B4YOrM9QdjfMW5dCaMziPtIPXPNhFzhioBwy1bu2+c/eFtCcWOjP91/kkAyMFYuaVzec
-	 NTTbptxqOoiZmUMjFjGj12tCtEuHl1seE4iyR+wMT/DQBDW1b3C7qFJg+YcjR3j7EW8gF
-	 hig8K4rc6YnqBBJt7OFEiGdhYVjL1XOH6/NgP5StPFSjoUoEIQgTDFKVW5H38pCzwp89b
-	 upYpvXbsMPb4Z4CCPby4i52wc7SPxaNXZrDB5LN5zb3jjrJW5gV9IokarHBlEoSsACg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796788223;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WiNRLhT1K6fkRojgpRKzxCZDL23VMNUJUf87r6SMRq4=;
+	b=E7fvKiCJlCeJO214vk03Mmm+e62rOF+aVbUc0eLLVR7129RqGzyieyCN43DpgFYPYFSa
+	 q4eUT8LFtg5Ra+GnAFi5+q6NXXHYM8XdTA1DgNIskpeto90woo59q3myajNwzULLQxthK
+	 XShN9+AoKHY157uTkPdrPlxKvqrTrYNvmMNxCG5jXl+DdLRG1CIha3DDMwXJ14+coinio
+	 WitrSsdeHsdbjuVvh5OCckXMK9GnA/UtnfwSpY95XTVSTf5gcsbbCavvldvIp5DeUejFN
+	 gCrE566ytC/SMg1h1R68QeXzA1L8F0Zr+CS5O/fcb407RZSdq5t84gHluOqSMmD0M+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DEkpPVTb;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d6ZiAvBM;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 188DE606A31D
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 03:45:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 188DE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19841606A320
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 03:50:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19841606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DEkpPVTb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=KV
-	cyyuJMtDJ0X8cQGaX6famyBrzQAwheNvEQ6AmGZN4=; b=DEkpPVTbgWkN8he3Nc
-	FKI6ZwtCCTyRIEIY9iFb21vrzDJ0PPSssNywwUdwSFgwayaCN4UeyT1YuQu6lbAF
-	VdJE7y8Nm08iiGE2yfjxYX1rd6sr43NWKUyvkoy7oWAa/p3xEnUXupZO/CdkWiVM
-	yr6E6T6g14GcNpS8m3uaHjktA=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDnh0XOzhhrBlfKOQ--.25250S2;
-	Wed, 09 Dec 2026 11:45:19 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	dri-devel@lists.freedesktop.org,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH v2] drm/omap: reject one-line planes on interlaced managers
-Date: Wed,  9 Dec 2026 11:45:17 +0800
-Message-ID: <20261209034517.18-1-shxzhaosr@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d6ZiAvBM
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so480428b3a.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 19:50:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796788222; x=1797393022; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WiNRLhT1K6fkRojgpRKzxCZDL23VMNUJUf87r6SMRq4=;
+        b=d6ZiAvBMG8uAstKMXfpFKRTdNLItu2rvMkCdpPajoVIkN53zx++zcdJSkeWZ7faeoi
+         0ZahoNJKaAxqDas7ot3rZyS64AKs1tPiy+hIBg6Yqu1fWypLcChKPETWfUgjFpG1qw0B
+         PDgXO7UmbrjgKI/uYd0XdW1i6GbsGoJMDFLh4Z4mNDjfUMXexqm6cSe/Jdkt5m5YKUan
+         AQZe+PHq3cqxtSyHMxI1EeExzaXYrHgvqdkYHLdxZbSZzcGqd9AcebSb7oYjU06IyZ72
+         mqOWgaVJ802O6TQbOA3m07xsYyfkmdG0s5JaTjzgxtXPGL2WlexoQ2jyUtdO0Z1HuB5i
+         /A4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796788222; x=1797393022;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WiNRLhT1K6fkRojgpRKzxCZDL23VMNUJUf87r6SMRq4=;
+        b=JVuS6jfGN0Zsw694HIavuxC5rEjs5Mgpub6WAA0EKur8txIqc7qFhIlj1E9qa1fnwE
+         aWtp4ry2qqp7HplkZBWrY5ztfDqzN99gTI7PCOyGihcPPZNxVx1B6hIRaRyBWiExLZmk
+         kAFO5BiyyJWSmnARpug0Q4A8nmXb0nydAqOqOLVDijIfsEMtvJF9/VTJwd8THEmYvxUR
+         q+Az8GXvevu/mHc8yNOC9L/U+xZywD8F++/z3K0ieMijDoVPMHSLjZV3fX0FgTNvbj39
+         ba5ADvPiU6cmt5VtvZ43QcTbAH+CxwugpJ03040zkEH6pckqAMOt2qZ6GkXpPHxcEYko
+         FRBw==
+X-Forwarded-Encrypted: i=1; AL+hErE5LAGicGDewgyDANIzYNUntDfIUHKV/9OfWK8bS1VtyyKWyP/bianC1JhQs1QuaBueHm6Stvc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEurK/v7d1pKZ9r3Mg6c/aPftm/nioqZ00wGgPBsG+xQLgIjs8J
+	Lqq7nxqSenqgQTqypiGwIdJny+W2tKTav9hQyTKXzYrLM8ZyjhtT4RT+
+X-Gm-Gg: AZFdTZdhX6+iGQ5JYzDh4tqC2zBKyqwWGeTpPbyzLH+gi9qkso8t/4IJ1TXl3BEkR3g
+	nv9HGvLKB6eYpQG/gbXLeZIeMxtd3m0Cac4lhRrQzUIRm9GIOfCknIXnV7gM11R56HmiTxgb/m7
+	S+aWls6wy2WZoFpFW2VF1EjyOWee8/AJ4bbpbXeiHgraSq139kZY4/x964cq9CRx8NOCwV0CVQi
+	vEEV+jUrqzIAwNYgdt3Fis2rw/39sqt0P1JB2TD0aeKTfMj8KTGodKwtocHCw3iDCcaSISk26nh
+	UNs9+bfhqUoVmZC6esrrz0VQ4aM0kRAeyb0xD7MGKhnnlh/W17KW23LPX7fqkJ7zxyEtnw4ScRw
+	3gjGtiuMgdW4ZUfsP/hS9/ioh8UtOL0WuTGiLctt1yp+HSOxSnHY0kxoOQJiHVJfa2PxGeT8P8B
+	6H1jjcAOKCOYaghd2SqjRP07YpyHfn/5a3CEOkGUBBaZeVuKIF//8zSq62hAMi+Dp7qwiklXmyG
+	ycRO+ydr4FnD+mSDoez/gKCV/12ONqI2PC+dlPt28+h0BU1bQXIguLAKl0pfzj2aP2D1v3fdfpw
+	6dufHNKB1WBgg/6FmDri7u4VeCYvqOMUKILj6KTIn1RURIFwMWiqdSqfRg==
+X-Received: by 2002:a17:90b:2f0f:b0:3ad:5c64:c7a0 with SMTP id 98e67ed59e1d1-3b86f359c4dmr1867339a91.38.1796788222376;
+        Tue, 08 Dec 2026 19:50:22 -0800 (PST)
+Received: from localhost (211-75-139-220.hinet-ip.hinet.net. [211.75.139.220])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884b594c4sm52990a91.8.2026.12.08.19.50.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 19:50:21 -0800 (PST)
+From: "Chia-Lin Kao (AceLan)" <acelan@gmail.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Andrei Kuchynski <akuchynski@chromium.org>,
+	Benson Leung <bleung@chromium.org>,
+	Hsin-Te Yuan <yuanhsinte@chromium.org>,
+	Jacob Riff <jacob@riff.dk>,
+	Johan Hovold <johan@kernel.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	linux-usb@vger.kernel.org,
+	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v4] usb: typec: ucsi: recover from silent PPM completion in sync_control
+Date: Wed,  9 Dec 2026 11:50:17 +0800
+Message-ID: <20261209035017.382050-1-acelan@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -64,100 +103,84 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnh0XOzhhrBlfKOQ--.25250S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZr13CryDuw4fCFW8Jr4xZwb_yoW5Kw45pr
-	WDKa4DWF1DJFs2yrZ7X3Z0vFW3uwsakFW0gry7Cwn2ka1YvrW3Ary5tFZxCFykGrW7Cw4I
-	qF17AasxX3W5AaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0z_D7aUUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7RHIB2sYztEC5AAA35
 
-For an interlaced manager, dispc_ovl_setup_common() converts the
-destination to field lines by halving it:
+From: "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
 
-	if (ilace) {
-		if (fieldmode)
-			in_height /= 2;
-		pos_y /= 2;
-		out_height /= 2;
-	}
+Some firmware completes UCSI commands and sets COMMAND_COMPLETE (or
+ACK_COMPLETE for ACK_CC_CI) in CCI but never fires the ACPI notify that
+would wake ucsi_sync_control_common().  The driver then times out after
+5 seconds and returns -ETIMEDOUT, even though the EC finished the command
+successfully.
 
-omap_plane_atomic_check() accepts a destination height of one
-(crtc_h == 1), which halves to zero.  The scaling code then divides by
-out_height, e.g.
+Fix this by polling CCI once via poll_cci() on timeout.  If the relevant
+completion bit is already set, the EC finished silently; fall through to
+out_clear_bit so the normal read_cci()/read_message_in() path retrieves
+the data and ucsi_run_command() issues ACK_CC_CI as usual.  Only return
+-ETIMEDOUT when the EC has genuinely not completed the command.
 
-	decim_y = DIV_ROUND_UP(DIV_ROUND_UP(height, out_height), maxdownscale);
+Guard the poll_cci() call with a NULL check: if a backend does not
+provide the op, skip the poll and keep reporting -ETIMEDOUT rather than
+dereferencing a NULL function pointer.
 
-for a downscaled plane, and the FIR increment computation in
-dispc_ovl_set_scaling_common() for an unscaled one (where both heights
-become zero).  A DRM master can trigger this division by zero with a
-SETPLANE or atomic commit on an interlaced mode.  The earlier
-"out_height == 0 ? height : out_height" fallback runs before the
-halving, so it does not help.
+Fixes: 584e8df58942 ("usb: typec: ucsi: extract common code for command handling")
+Cc: <stable@vger.kernel.org> # 6.14+
+Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
 
-Clamping out_height back to one is not a fix: it leaves in_height at
-zero for an unscaled plane, so the commit fails after the check has
-passed, it renders two frame lines for a scaled plane, and on an
-interlaced mode with an odd vdisplay it can place the plane past the
-active field window.
-
-Reject a destination height below two for interlaced modes in
-omap_plane_atomic_check(), so userspace gets -EINVAL at check time.
-Since floor(y/2) + floor(h/2) <= floor((y + h)/2), the existing
-crtc_y + crtc_h <= vdisplay check then also keeps the halved plane
-inside the field window.  Also add a WARN_ON_ONCE() guard in
-dispc_ovl_setup_common() in case either height still ends up zero
-after the halving.
-
-Fixes: 80c397120fd2 ("OMAP: DSS2: DISPC")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
 ---
-v2:
- - Reject crtc_h < 2 for interlaced modes in omap_plane_atomic_check()
-   instead of clamping out_height, which left the plane accepted by the
-   atomic check but rejected at commit time or silently misprogrammed.
- - Use WARN_ON_ONCE() for the remaining zero-height guard in dispc.
- - Add Fixes: 80c397120fd2, which introduced both the halving and the
-   divisions by out_height.
-v1: https://lore.kernel.org/all/20261206031358.80-1-shxzhaosr@163.com/
+v3 -> v4:
+- rebased onto usb-next (applies cleanly, no functional changes)
+v2 -> v3:
+- rebase and resolve conflicts against v7.2
+- Invert the post-timeout completion check so the empty "silent
+  completion" branch falls straight through to out_clear_bit instead
+  of being an empty if {} with the real logic in the else, as pointed
+  out in Greg's review.
+v1 -> v2:
+- Add Cc: <stable@vger.kernel.org> # 6.14+ as flagged by Greg's patch bot:
+  the Fixes: tag targets a commit already in released kernels, so the fix
+  must be nominated for stable.  Scoped to 6.14+ because poll_cci only
+  exists from that release (absent in 6.11-6.13).
+- Guard the poll_cci() call with a NULL check to avoid dereferencing a
+  NULL function pointer when a backend does not provide the op.
+---
+ drivers/usb/typec/ucsi/ucsi.c | 24 ++++++++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
 
- drivers/gpu/drm/omapdrm/dss/dispc.c  | 3 +++
- drivers/gpu/drm/omapdrm/omap_plane.c | 8 ++++++++
- 2 files changed, 11 insertions(+)
-
-diff --git a/drivers/gpu/drm/omapdrm/dss/dispc.c b/drivers/gpu/drm/omapdrm/dss/dispc.c
-index 2a23b4c..29a1a03 100644
---- a/drivers/gpu/drm/omapdrm/dss/dispc.c
-+++ b/drivers/gpu/drm/omapdrm/dss/dispc.c
-@@ -2625,6 +2625,9 @@ static int dispc_ovl_setup_common(struct dispc_device *dispc,
- 			pos_y /= 2;
- 			out_height /= 2;
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index 78c3d8105522..cf5d3d2fd17a 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -92,8 +92,28 @@ int ucsi_sync_control_common(struct ucsi *ucsi, u64 command, u32 *cci,
+ 		goto out_clear_bit;
  
-+			if (WARN_ON_ONCE(!in_height || !out_height))
-+				return -EINVAL;
+ 	if (!wait_for_completion_timeout(&ucsi->complete,
+-					 msecs_to_jiffies(UCSI_TIMEOUT_MS)))
+-		ret = -ETIMEDOUT;
++					 msecs_to_jiffies(UCSI_TIMEOUT_MS))) {
++		u32 polled_cci = 0;
 +
- 			DSSDBG("adjusting for ilace: height %d, pos_y %d, out_height %d\n",
- 				in_height, pos_y, out_height);
- 		}
-diff --git a/drivers/gpu/drm/omapdrm/omap_plane.c b/drivers/gpu/drm/omapdrm/omap_plane.c
-index e3f6004..4d342b7 100644
---- a/drivers/gpu/drm/omapdrm/omap_plane.c
-+++ b/drivers/gpu/drm/omapdrm/omap_plane.c
-@@ -267,6 +267,14 @@ static int omap_plane_atomic_check(struct drm_plane *plane,
- 	if (new_plane_state->crtc_y + new_plane_state->crtc_h > crtc_state->adjusted_mode.vdisplay)
- 		return -EINVAL;
++		/*
++		 * Notification from EC did not arrive.  Poll once to check
++		 * whether the PPM actually finished without firing a notify.
++		 * If poll_cci() is missing or fails, polled_cci stays 0 and we
++		 * correctly report -ETIMEDOUT below.
++		 */
++		if (ucsi->ops->poll_cci)
++			ucsi->ops->poll_cci(ucsi, &polled_cci);
++
++		/*
++		 * If the relevant completion bit is not set, the EC has not
++		 * completed the command; report the timeout.  Otherwise fall
++		 * through to out_clear_bit, which reads CCI+data normally,
++		 * and ucsi_run_command() will issue ACK_CC_CI as usual.
++		 */
++		if (!((ack && (polled_cci & UCSI_CCI_ACK_COMPLETE)) ||
++		      (!ack && (polled_cci & UCSI_CCI_COMMAND_COMPLETE))))
++			ret = -ETIMEDOUT;
++	}
  
-+	/*
-+	 * An interlaced manager splits the destination into two fields, so a
-+	 * one-line plane would leave an empty field and divide by zero later.
-+	 */
-+	if ((crtc_state->adjusted_mode.flags & DRM_MODE_FLAG_INTERLACE) &&
-+	    new_plane_state->crtc_h < 2)
-+		return -EINVAL;
-+
- 	/* Make sure dimensions are within bounds. */
- 	if (new_plane_state->src_h > max_height || new_plane_state->crtc_h > height)
- 		return -EINVAL;
+ out_clear_bit:
+ 	if (ack)
 -- 
 2.53.0
 
