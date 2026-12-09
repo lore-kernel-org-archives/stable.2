@@ -1,50 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796790652;
-	b=f1y4Bvwr1e8D7lUT5xftxI2eK6nWg8pRZDIKI+A4rNjMggCCeicQZ5wYmM3+U8x1/ipM
-	 ZOsVWdCcSO8xn1Q1hSLxn/2UOPaInnqG8hN9/z7Ti30pmNgK9OB7dAEo2yPXl2sR4Zt/O
-	 bR8UFH0V1GP8NicZ8f5GwbgrSKT041H72kzb9wT73dG7C9RlFglXdZhTyaHDsxBJHqrzC
-	 WhwB+zTJwJmbXUfaqNDZ6RoXTHyd+LBhDFh6u9sIJGcQaix8zuLdPhadWFlWGEa1e/HwI
-	 XU4AieZWV4cuBV9jEYc9E6rriuSbfrx/5RC/NQ/K9y4snURFKp6BOVNXzFgaZ8oPsYQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796790652;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=B+f91UDqDkSfrkW8/0MdVxjJTjUL0vWgJLsFV4ZeYkE=;
-	b=WpRKnfHt2eFTnAPULyI19T5jMyYK/5r7H1Rc+FoYEtMZ9DVnuiRYK5Yl2zsdN9XwWWUR
-	 FnVCdWOnWUrdt/7djIAMaC8vU3SQOiS8XgZUjGoL+WYbXha9zb3YG/6JLvy7Y74wocvui
-	 MLKyiuw6kpWSTDKRilCRZh9GbZNdCt4BmkpzxIbl8cLk913GLup+x0cGivmtnkmR/u/Ce
-	 rEpZcGhTmkLv9MqYbbtYQmaGpXy9lAZCt2koOkUQ007eqaYx8S+Hd4bdBfrCpA7f2OoIz
-	 Vc2rhDbz80avaZwmgZ1IA3qw9WbnpUUswpRyBA2oQqvIFePM+6cowbZ4+8dXTWtQVDA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EQUKuHDt;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796790756;
+	b=NSry1cxQrJEvznRZGZuojRZ/MS0FikEnOsAdaW/FOjwF1V5FSPBnyF0eCWee0M1KL3QE
+	 y/Wv2SPgKkGgsj32FZzqB2/LvOLR6rh5kdTMA7f3GTXnEIgpscOJPRj1Od+OhrULXKqtn
+	 QrBxxLSDvdtkRjn8xGG0Yze0pjnNuLdc90FgXlzDvvQbIXXjXBYBQaXYRfjqed5O2VjzY
+	 PoFlpA90+vGT3tFONuPEM9MJ8WKRrAE0rSm2T3nNRSWbQ+2E3CM9XCh0lBHFxQ2hJl835
+	 3t15UWBg1bBq77JlLBRwOtJ/dZc4Jdn+ln+Loit1iHSq2gCdxjB+c7eCHG+i5OQLWqA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796790756;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Mo/8hPc86UyK/vAKTvpb0RpCMpybomXEytSv7/1OI1M=;
+	b=Dd0SZ8QR4vJolW6JMRF2ZDIR7hPQA0Z+lFwyghrvPc0zTHuJAR06lNJkIWd6B15WuyHW
+	 n6vXI8NhqnFLTkiOixr5+5kqGLGN1BQPouNnXNB0WukQuIPo/f/GWWlDqMNDxDlQ61fss
+	 1d7C+E35JRvBJhmRWys1hUVuZLFihw+KN9ZtPXyqp7mHGuPZsVMo8oTE8OLTJi2iruVSO
+	 lSihcm7PvE+bgJVtwKetI8xCUo6rFpxLKwx5ItZf9n83eOtSUuK5mypNEbKFYj3nooBRg
+	 gIqLgZgVRBWDiVL2yH4IrTAr3777wD9takxJwO1xpTk33K9DohPaICK83BtrTb5d1YA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKiMp70B;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E978606A31D;
-	Wed,  9 Dec 2026 04:30:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F85606A31D;
+	Wed,  9 Dec 2026 04:32:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EQUKuHDt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5C9C1F0092B;
-	Wed,  9 Dec 2026 04:30:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796790651;
-	bh=B+f91UDqDkSfrkW8/0MdVxjJTjUL0vWgJLsFV4ZeYkE=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=EQUKuHDtYzEPDSxzntKW4e/AkOLqtaFlCcggw8ndHllSRnu8/Mqs74cA1/H8xfzky
-	 3dtgI+OecwDSB5hR2T4pMcBt0UpfYgZomkllzPsq6668SQkIxkMlq3TZ/ymM2BXH1v
-	 99DsicyjhKu90CX8MXwfcAciQytzd/lQSSIyQH44=
-Date: Tue, 08 Dec 2026 20:30:51 -0800
-To: mm-commits@vger.kernel.org,wuqiang.matt@bytedance.com,
-	stable@vger.kernel.org,mhiramat@kernel.org,jain.sm@gmail.com,
-	akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20260928084125.67104-2-jain.sm@gmail.com>
-References: <20260928084125.67104-2-jain.sm@gmail.com>
-Subject: + objpool-keep-objpool_push-correct-when-a-push-from-nmi-nests-in-it.patch added to mm-nonmm-unstable branch
-Message-Id: <20261209043051.B5C9C1F0092B@smtp.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKiMp70B
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796790755;
+	b=jbkTNXQwkmv4inFmA+Ewgz9zuPWW56QLW5UmUa/+usbij8g0lk1DpIds2Bq6AUk6WwNP
+	 RiUCSUZDpKyGDays4ASnlIwNExjb98kC7Pdc6QnZj8DealijWGMoU2jkVL4zGjUjuKwFm
+	 hgPFq3OB/r9s4NJBYlLlfToOG3HALALvR1w5lt9vG6jbQBIh0QUNH0jIpr9lLy4TFN6Ia
+	 ZTKhS5zBRe3WxO4H7sYW1h32vvr2C/eEGLaLu6Gn8aUvJmPBGHRFYPq/xs8NmjyvTxByK
+	 Y6Ql9dDzQVI+qwVuaDkbl5iPKXxwXIuvM5Lb/UwOwhWg2Dy+y4xi70O3/GCDTsjMUHQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796790755;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Mo/8hPc86UyK/vAKTvpb0RpCMpybomXEytSv7/1OI1M=;
+	b=Rm1Di18tYa5mLYXQ0w8JacGm/Jsz8a/XWJ2RHWo85shOEZsgiBZVLgjOKIrKXvf07c72
+	 ved8qfSmC+pW/Xu0yntLxYmO2pkjSh9qzR61U7818YSMgMy2wJcHt0yq7cgwLBF4mZrqg
+	 Y12tD1zJRRjqCjsY6revZ3hHZJbp+e40ejrT6LuBrwlzeyyeJ2VPEhy1CQc7FDYEosXbk
+	 lzFAMPPAbNCXWulWs/gxAEQq2LXpIICKtDToMd0B/zobW4ryzP/fBNy32ewWK0eVDejIg
+	 6qwXoJePKBLfyu70rs8fFFhVSoAczjVScAan3qKb7ggwqI0n8baOtLoh7AMFouSszxw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EA9FF1F0092B;
+	Wed,  9 Dec 2026 04:32:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796790755;
+	bh=Mo/8hPc86UyK/vAKTvpb0RpCMpybomXEytSv7/1OI1M=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=fKiMp70BhPlc9CxC8mByP79vUdh8RPao01w49ytYJU1LMjqxZZn+mVfnL0BhKEeI4
+	 cqetVJsEcoGxQ9FnwmenjJKkQ5rhGMzLjaXKj/CoCYY/GCCOfDSBelxsTKokLtt24m
+	 jDG8QzwAzEaT/Q2O2ZNIcTd/Zw5tXdVvd/1eaJOVJGJm0o0yL528FXqYj0opPQYTV1
+	 LLpZ1+/AGonoPUMSGQukO8XCiqe2V1xbTnF1GbvEgej4XaCrM/069HmFV62oEAHId3
+	 /EmL4b6MZyBHR5b3DX6X50BfrdeL+ukYrJTt8hzcMnzWZ6473/0QkKrxmeR7/NXOaY
+	 EhGOdjQiu3TAg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 449DC516F8;
+	Wed,  9 Dec 2026 04:32:34 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH] tracing: sync and disable fsnotify_work before removing
+ trace instance
+Date: Wed, 09 Dec 2026 12:32:33 +0800
+Message-ID: <20261209043233.384-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,247 +90,137 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796790753; l=4743;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=LwWaZ6n40kaI71mgoQyXjhBGdO2zkqq8xshkc+8Wuu0=;
+ b=v1lzhnXuwXZksU0pTCJG9mRvC7d7opGqK+zwB1p2gCrQx1MTbb+5+Ef/O0QufCiaNg+7TwK7/
+ qJjPYqTTDFTBgdjX/bLINzjyVY2zYDVfMA5a7yfoPkNpnHzSAGBf1r6
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
+From: Bin Luo <luob87709@gmail.com>
 
-The patch titled
-     Subject: objpool: keep objpool_push() correct when a push from NMI nests in it
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     objpool-keep-objpool_push-correct-when-a-push-from-nmi-nests-in-it.patch
+Dynamic tracefs instances create a "tracing_max_latency" file via
+trace_create_maxlat_file(), which initializes tr->fsnotify_irqwork and
+tr->fsnotify_work. Whenever a snapshot or max latency update triggers
+latency_fsnotify(tr), it queues tr->fsnotify_irqwork, whose handler
+queues tr->fsnotify_work onto fsnotify_wq to call
+fsnotify_inode(tr->d_max_latency->d_inode, FS_MODIFY).
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/objpool-keep-objpool_push-correct-when-a-push-from-nmi-nests-in-it.patch
+However, __remove_instance() never synchronizes tr->fsnotify_irqwork or
+cancels tr->fsnotify_work before calling tracefs_remove(tr->dir) and
+kfree(tr). When an instance is removed shortly after a snapshot or
+latency update (for example, mkdir + echo 1 > snapshot + rmdir),
+kfree(tr) frees an active work_struct and latency_fsnotify_workfn()
+subsequently runs on the freed trace_array / removed dentry:
 
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+  [    3.687019] ODEBUG: free active (active state 0) object: 00000000d52f4277 object type: work_struct hint: latency_fsnotify_workfn+0x0/0x170
+  [    3.994370]  kfree+0x2e0/0x530
+  [    4.000631]  __remove_instance+0x6d4/0x960
+  [    4.007053]  instance_rmdir+0x94/0xd0
+  [    4.014144]  tracefs_syscall_rmdir+0xe4/0x1a0
+  ...
+  [    4.983120] Oops: general protection fault, probably for non-canonical address 0xdffffc0000000005: 0000 [#1] SMP KASAN NOPTI
+  [    5.055845] Workqueue: tr_max_lat_wq latency_fsnotify_workfn
+  [    5.065508] RIP: 0010:latency_fsnotify_workfn+0x66/0x170
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
+Add trace_destroy_maxlat_file() to wait for tr->fsnotify_irqwork via
+irq_work_sync() and disable/wait for tr->fsnotify_work via
+disable_work_sync() before clearing tr->d_max_latency. Call it after
+stopping tracers and event triggers and before tracefs_remove(tr->dir)
+in __remove_instance() and in the trace_array_create_dir() error path.
+Also guard latency_fsnotify() against a NULL tr->d_max_latency in case
+trace_create_file() fails or an early trace_array has not created its
+tracefs files yet.
 
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+Fixes: 91edde2e6ae1 ("ftrace: Implement fs notification for tracing_max_latency")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ kernel/trace/trace.c          |  2 ++
+ kernel/trace/trace.h          |  2 ++
+ kernel/trace/trace_snapshot.c | 13 ++++++++++++-
+ 3 files changed, 16 insertions(+), 1 deletion(-)
 
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Shashank Mohan Jain <jain.sm@gmail.com>
-Subject: objpool: keep objpool_push() correct when a push from NMI nests in it
-Date: Mon, 28 Sep 2026 14:11:24 +0530
-
-Patch series "objpool: fix nested pushes from NMI context".
-
-objpool_push() runs with interrupts disabled, but a kretprobe that
-returns in NMI context can push to the same per-CPU slot in the middle
-of it. With rethook-based kretprobes (and, before v6.14, fprobe) this is
-reachable since kretprobes moved to objpool in v6.7. The nested push
-publishes slot->last past the unwritten entry of the interrupted push,
-so a pop on another CPU can take a NULL or stale pointer, which hands
-an object out twice and loses another, and slot->last can move
-backwards, after which a pop on the owning CPU spins with interrupts
-disabled.
-
-Patch 1 publishes the entries in order with a cmpxchg() on slot->last.
-Patch 2 adds a KUnit test in which a pinned hard hrtimer stands in for
-the NMI. It fails without patch 1 and passes with it.
-
-The race was found with a TLA+ model of __objpool_try_add_slot() and
-__objpool_try_get_slot() on one slot: a task push that an NMI push can
-interrupt at every step, pops on another CPU, and recycled objects.
-Memory is sequentially consistent, with one level of nesting. TLC finds
-the bug in current code, no violation with patch 1 (up to five objects,
-four task pushes, three nested pushes, five remote pops), and shows that
-a plain-store version of the fix lets last fall behind head. The model
-(Objpool.tla and its .cfg files) can be posted if that is useful.
-
-No earlier report of this was found: searches of patchwork (objpool,
-rethook, kretprobe, objpool_push) and of the linux-kernel archive on
-marc.info (objpool NMI, objpool_push, rethook NMI, kretprobe NMI) turned
-up nothing related. lore was not searched.
-
-Testing is described under "---" in each patch. In short: KUnit on UML
-x86_64 (4 CPUs, 3 runs before and after, plus 1 CPU and CONFIG_SMP=n),
-W=1 builds for x86_64 and i386, checkpatch --strict. Not tested: real
-NMIs through a kretprobe on hardware, weakly ordered architectures, and
-performance in the kernel.
-
-This series was prepared with Claude Code (Anthropic), model Claude
-Opus 5.5 (claude-opus-5-5). The code, the test, the changelogs and this
-cover letter were written with the assistant; the TLA+ model checker
-TLC found the race.
-
-This patch (of 2):
-
-objpool_push() adds an object to the slot of the local CPU with
-interrupts disabled. It reserves an entry with a cmpxchg() on
-slot->tail, writes the entry, and publishes it with
-smp_store_release(&slot->last, tail + 1).
-
-A push from NMI context can still interrupt it and push to the same
-slot. kretprobes may run in NMI context since commit e03b4a084ea6
-("kprobes: Remove NMI context check"). At the time, kretprobe instances
-came from a CAS-based lockless freelist, which tolerates that. Commit
-4bbd93455659 ("kprobes: kretprobe scalability improvement") moved
-kretprobes and rethook to objpool.
-
-With rethook, rethook_trampoline_handler() recycles instances with
-objpool_push() after the user handler has run, when no kprobe is marked
-running anymore; rethook_flush_task() does the same. An NMI that arrives
-during such a push and runs a function probed by the same kretprobe takes
-an instance in pre_handler_kretprobe(), and when the function returns
-inside the NMI, pushes it back to the same slot. This needs a kretprobe
-on a function that runs both in NMI context and outside it, for instance
-one that perf calls from the PMU NMI handler on x86. Before v6.14, fprobe
-also used rethook and could push from NMI the same way, with one pool
-shared by all functions of an fprobe.
-
-kretprobes without rethook are not affected: kretprobe_trampoline_handler()
-and kprobe_flush_task() run under kprobe_busy_begin(), so a kprobe hit in
-NMI context is counted as missed.
-
-If the NMI lands between the reservation and the publication of the
-interrupted push, it reserves the next entry, writes it and moves
-slot->last past the entry of the interrupted push, which is not written
-yet:
-
-  CPU0 (irqs off)          CPU0 NMI              CPU1
-  ---------------          --------              ----
-  reserve entry t
-                           reserve entry t+1
-                           write entry t+1
-                           last = t+2
-                                                 pop: t < last,
-                                                 returns entries[t]
-  write entry t
-  last = t+1
-
-This has three effects:
-
-- A pop on another CPU can take entry t before it is written. It gets
-  whatever the ring held at that position: NULL, or a stale pointer to
-  an object that was popped earlier and may still be in use, so the same
-  object is handed out twice. The object pushed at t can never be popped
-  again, so it is lost to the pool.
-- The interrupted push moves slot->last backwards. If both entries were
-  popped in between, head is now ahead of last, and
-  __objpool_try_get_slot() spins with interrupts disabled until the next
-  push to that slot. Only the owning CPU pushes there, so a pop on that
-  CPU never comes back.
-- Even without a concurrent pop, the entry of the NMI stays invisible
-  until the next push. The WARN_ON_ONCE() sanity check can also fire
-  spuriously, because it compares a snapshot of tail taken before the
-  NMI with head read after it.
-
-During the review of objpool, nested pushes were assumed not to happen
-because the push runs with interrupts disabled. kretprobes push from NMI
-context, though.
-
-Publish the entries in order instead:
-
-- A push advances slot->last only while last points at its own entry,
-  meaning all earlier entries are written. It then also publishes the
-  entries of pushes that interrupted it, which have completed by the
-  time it resumes.
-- A push that interrupted another one leaves slot->last alone. The
-  interrupted push publishes both entries when it resumes.
-- This needs a cmpxchg(). Masami sketched a plain-store version of
-  this catch-up loop during the objpool review [1]. With a plain store,
-  a nested push can take over as soon as last reaches its entry and
-  publish it, and the store of an older tail by the interrupted push
-  then moves last backwards, below head if a remote pop took the
-  entries meanwhile. A pop from NMI on this CPU would then spin
-  forever, as the interrupted push cannot resume to repair last.
-- Read head for the sanity check only once the entry is reserved.
-
-Without nesting, the push now costs one cmpxchg() and one extra read of
-tail instead of one store.
-
-Found with a TLA+ model of the push and pop paths (sequentially
-consistent memory, one level of nesting), with a task push that an NMI
-push can interrupt at every step and pops on another CPU. TLC finds pops
-of unwritten entries, objects handed out twice and last moving backwards
-with the current code. With this change it finds no violation for up to
-five objects, four task pushes, three nested pushes and five remote
-pops. In the same model, the plain-store variant hands out no bad
-objects but lets last fall behind head.
-
-On 4-CPU UML, the KUnit test added in the next patch lets an hrtimer
-push while a task push is in progress. Before this change, it leaves
-6960 to 7053 entries unpublished in 5 seconds. With a popper on another
-CPU, it hands out objects twice and loses them until all 30 objects of
-the task are gone. After this change, none of these happen (3 runs
-each).
-
-Link: https://lore.kernel.org/20260928084125.67104-1-jain.sm@gmail.com
-Link: https://patch.msgid.link/20260928084125.67104-2-jain.sm@gmail.com
-Link: https://lore.kernel.org/all/20231012230237.45726dfad125cf0e8d00ba53@kernel.org/ [1]
-Fixes: b4edb8d2d464 ("lib: objpool added: ring-array based lockless MPMC")
-Signed-off-by: Shashank Mohan Jain <jain.sm@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Matt Wu <wuqiang.matt@bytedance.com>
-Cc: <stable@vger.kernel.org>
-
- include/linux/objpool.h |   37 +++++++++++++++++++++++++++++--------
- 1 file changed, 29 insertions(+), 8 deletions(-)
-
---- a/include/linux/objpool.h~objpool-keep-objpool_push-correct-when-a-push-from-nmi-nests-in-it
-+++ a/include/linux/objpool.h
-@@ -194,19 +194,40 @@ __objpool_try_add_slot(void *obj, struct
- 	struct objpool_slot *slot = pool->cpu_slots[cpu];
- 	uint32_t head, tail;
- 
--	/* loading tail and head as a local snapshot, tail first */
-+	/*
-+	 * Only the local CPU pushes to its slot, with irqs disabled, but a
-+	 * push from NMI context (a kretprobe'd function returning in NMI)
-+	 * can interrupt this one at any point.
-+	 */
- 	tail = READ_ONCE(slot->tail);
-+	while (!try_cmpxchg_acquire(&slot->tail, &tail, tail + 1))
-+		;
- 
--	do {
--		head = READ_ONCE(slot->head);
--		/* fault caught: something must be wrong */
--		WARN_ON_ONCE(tail - head > pool->nr_objs);
--	} while (!try_cmpxchg_acquire(&slot->tail, &tail, tail + 1));
-+	/*
-+	 * fault caught: something must be wrong.  Read head only after the
-+	 * reservation: a nested push and a pop on another CPU could have
-+	 * moved head past an older snapshot of tail.
-+	 */
-+	head = READ_ONCE(slot->head);
-+	WARN_ON_ONCE(tail - head > pool->nr_objs);
- 
- 	/* now the tail position is reserved for the given obj */
- 	WRITE_ONCE(slot->entries[tail & slot->mask], obj);
--	/* update sequence to make this obj available for pop() */
--	smp_store_release(&slot->last, tail + 1);
-+
-+	/*
-+	 * Update 'last' to make this obj available for pop(), in order:
-+	 * 'last' must never move past an entry that is not written yet.
-+	 * If this push interrupted another push to this slot, the entry of
-+	 * the interrupted push comes first and is not written yet: leave
-+	 * 'last' alone, the interrupted push publishes both when it resumes.
-+	 * Pushes that interrupted this one have completed by now, so publish
-+	 * their entries too.  A plain store is not enough: another nested
-+	 * push can take over publishing as soon as 'last' reaches its entry.
-+	 */
-+	while (try_cmpxchg_release(&slot->last, &tail, tail + 1)) {
-+		if (++tail == READ_ONCE(slot->tail))
-+			break;
-+	}
- 
- 	return 0;
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index 65b9d67647e5..072e46bfb003 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -8693,6 +8693,7 @@ static int trace_array_create_dir(struct trace_array *tr)
+ 	ret = __update_tracer(tr);
+ 	if (ret) {
+ 		event_trace_del_tracer(tr);
++		trace_destroy_maxlat_file(tr);
+ 		tracefs_remove(tr->dir);
+ 		return ret;
+ 	}
+@@ -8929,6 +8930,7 @@ static int __remove_instance(struct trace_array *tr)
+ 	event_trace_del_tracer(tr);
+ 	ftrace_clear_pids(tr);
+ 	ftrace_destroy_function_files(tr);
++	trace_destroy_maxlat_file(tr);
+ 	tracefs_remove(tr->dir);
+ 	free_percpu(tr->last_func_repeats);
+ 	free_trace_buffers(tr);
+diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
+index 1fec567e789e..33f7daa64fc8 100644
+--- a/kernel/trace/trace.h
++++ b/kernel/trace/trace.h
+@@ -891,6 +891,7 @@ static inline bool tracer_uses_snapshot(struct tracer *tracer)
  }
-_
+ void trace_create_maxlat_file(struct trace_array *tr,
+ 			      struct dentry *d_tracer);
++void trace_destroy_maxlat_file(struct trace_array *tr);
+ #else
+ static inline bool tracer_uses_snapshot(struct tracer *tracer)
+ {
+@@ -898,6 +899,7 @@ static inline bool tracer_uses_snapshot(struct tracer *tracer)
+ }
+ static inline void trace_create_maxlat_file(struct trace_array *tr,
+ 					    struct dentry *d_tracer) { }
++static inline void trace_destroy_maxlat_file(struct trace_array *tr) { }
+ #endif
+ 
+ void trace_last_func_repeats(struct trace_array *tr,
+diff --git a/kernel/trace/trace_snapshot.c b/kernel/trace/trace_snapshot.c
+index 72b8e6803144..1d1edebf6f3f 100644
+--- a/kernel/trace/trace_snapshot.c
++++ b/kernel/trace/trace_snapshot.c
+@@ -382,7 +382,7 @@ late_initcall_sync(latency_fsnotify_init);
+ 
+ void latency_fsnotify(struct trace_array *tr)
+ {
+-	if (!fsnotify_wq)
++	if (!fsnotify_wq || !tr->d_max_latency)
+ 		return;
+ 	/*
+ 	 * We cannot call queue_work(&tr->fsnotify_work) from here because it's
+@@ -408,6 +408,17 @@ void trace_create_maxlat_file(struct trace_array *tr,
+ 					      &tracing_max_lat_fops);
+ }
+ 
++void trace_destroy_maxlat_file(struct trace_array *tr)
++{
++#ifdef LATENCY_FS_NOTIFY
++	if (tr->d_max_latency) {
++		irq_work_sync(&tr->fsnotify_irqwork);
++		disable_work_sync(&tr->fsnotify_work);
++	}
++#endif
++	tr->d_max_latency = NULL;
++}
++
+ /*
+  * Copy the new maximum trace into the separate maximum-trace
+  * structure. (this way the maximum trace is permanently saved,
+-- 
+2.43.0
 
-Patches currently in -mm which might be from jain.sm@gmail.com are
 
-objpool-keep-objpool_push-correct-when-a-push-from-nmi-nests-in-it.patch
-lib-tests-add-kunit-test-for-nested-objpool-pushes.patch
 
