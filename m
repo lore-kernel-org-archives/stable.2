@@ -1,64 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796786860;
-	b=IcugmnusgsKdMcHPNj+Duk3ZviDckKqWWXGha32aIhr353fgzWaVn2BJONdFl1pK+2Ah
-	 njDzE/sNQ8JFau6YpZDgKL1JqAhVe3ypEnSvRXwXuM6lcYdJKEKOXX1azYJOVkk8UqQgv
-	 AmJevAolfMUJ1d27DjCFdAqm2Odyk1F9QVVyDL0bykcUSI1qYBGBvTS8mQTtVTJBVzCVR
-	 rEmd0JRjUzrFqf/ii5UL/KGP27mzzOHItq/HITcwgqes5JLoYSZGz3H8/Rh6C6Hg1u4px
-	 th96tn7vBWCWm8vwdUNZR6Q5h+0O+W/p1ydl0H275rBANnM2O5GmBgwqdau/29UBUyw==
+	t=1796787086;
+	b=ncooltAiLm3onnGz4dViZy/Sa+v3oTy6KLIvsvg7HO8PNmBJQPUz4RRJ0wgKDAItJ7Ih
+	 CphUjiJlOVLNzC+rAFMwbzdYNtSEMWO+jf0RAiVrRiZsCjRYjNYpfXtDQCJTk080B6FaH
+	 Ycr9WYw0S0udieYPg5qDCA1+j+4a2f0mtzGqBYKrySMMVIrzDCR5R2Whb5EqWP1HugIM7
+	 WzCTRDCzFPtBueP0T6kNf2cSpp8wMjjirD8d0hw2EXfE7Cw9t/8h0jgXXtUu4ytKsIgyJ
+	 GJlnTCuRAA0JsP/oiZC0nJfmrQ8y1T6wLPtZZSZGnSRn5fjZCPtMM3/2jg+eNKDqEPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796786860;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=tOcTykXS2pNVhfEa0jsiw4UALmi9+WV1SCQG5gkvCAo=;
-	b=PTcVQvLu8BgMTtP6vVVhXnrdqMfyhKkbimKeuI7R4bXAMwNW+o+ASJIFNjK/y2or0MYo
-	 /hGbiOs9+Dj613fMirIEj/EDN6cK2bV+4guR6RHx8a7JI6ZEH63B2OieedZj/hA+DEbOC
-	 8JEzXWOBgQiusBfxwJEMXI9iwiR8lCRrfpu1mzTat/7EilYj8vLoFo0tq/kpY2MnZFHAL
-	 shN7dG7JqkJ+zlommsPXrJaNIrK4XIB6be8vxNnP2BKeKynD5HyYovWl8bxk6+SEKekJ0
-	 dHSRZky5m3ezM7e06coRjCCzmLOzd3f2p3NLzE3oNuZUkiequc9ETXB0RJ5jIxwa+HQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796787086;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WQHB9u05vaHleQnnY5YKdom2qyRILB9DiF82y8VyVWs=;
+	b=htsQBVTmvGJSPow513WPf1kYrXjzslP7dnj0lNaAC1wQsG85f9rOrWKqXv/dPxqf91Du
+	 paFdeX9N2/ph/SXC8Q7+zFzTOak3nf5SRDNBaFckA72cU6d7njJA6dwuTVkqhcSr1KhYp
+	 qXHcQGdiXirwVtdv5opgkmb5BoyNtn/08SABfP6OJVbGlARC+UiFdvMfo2cWNaRtK95bq
+	 fH1T9BcHAkfDvbimkOzaHrLJsL7W72ErAmdTRPRFh/r27QOwfWnIVrBZDPnRKLqY8yrqQ
+	 5iB2oOav2JT2o7MAWwl896cCTfmSwTVH3tPJq9FvntanUMIt+DBM4Wcf+SmanWvrkKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="S8q/l1AR";
-	arc=none smtp.remote-ip=220.197.31.7
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.7])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TGHIYD4K;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16FBB606A320;
-	Wed,  9 Dec 2026 03:27:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16FBB606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9126606A31D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 03:31:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9126606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=S8q/l1AR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=tO
-	cTykXS2pNVhfEa0jsiw4UALmi9+WV1SCQG5gkvCAo=; b=S8q/l1ARCJWTdm+qpy
-	EVY6x/WIZOzbBHlDrZfwSClEukx3bagzXuKrPcAXQYzYtunV5aaoAwJL74cJB5IS
-	p23CmZywzhtFiFC93V2btTzqgA0rYRyexs2sBwdUjK42viuvedn4vcFrCWDgKuP9
-	Psp54m1pM0unHzwK0NeW5MMSc=
-Received: from pbo.. (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCkvCgD3f_9xyhhrWaXdEw--.29139S2;
-	Wed, 09 Dec 2026 11:26:42 +0800 (CST)
-From: Zizhen Liu <pointerliu@126.com>
-To: David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	linux-afs@lists.infradead.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	Zizhen Liu <pointerliu@126.com>
-Subject: [PATCH net] rxrpc: copy skb_mstamp_ns to stack before put_cmsg() in rxrpc_recvmsg_oob()
-Date: Wed,  9 Dec 2026 11:26:28 +0800
-Message-Id: <20261209032628.923542-1-pointerliu@126.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TGHIYD4K
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso857501eec.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 19:31:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796787085; x=1797391885; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WQHB9u05vaHleQnnY5YKdom2qyRILB9DiF82y8VyVWs=;
+        b=TGHIYD4KWIKgqwNKasymYCGT14AbnRIoO1A5wvffaRcN/4LEzDO4QmHUVJFYZuXFvx
+         TtdjHiwoWjQFo7hqLM5aPIgrIJ5D4L/Jnj8UmO4hnzz1j2W6ueOJ4PfEeFT5A6BX4fwv
+         Nf8t16Bvujmu/gEM+NKq4pVRcixuE6kUuyoPZujf2RczJKBoQd77nhpJQrUyt3EjR1Zp
+         WxhO1oS6BL9XsPu56j10+wlsgSV+VJelpBzdTHbP99iD/TCeLl9X+zAZ8QyHjrStsds9
+         oZlS6rS/1mfifsFioYQuhE49zrAi00bwxOlAMeqetdYh3X40LGi0jSq0Oyx7fjKvEyVL
+         xSpA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796787085; x=1797391885;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WQHB9u05vaHleQnnY5YKdom2qyRILB9DiF82y8VyVWs=;
+        b=ungE1npwv8f+PDq5X/WcANDt/9m/MxPxpwBBerI33oVXSG/w6X6lYQ8FD1U2mN3zjU
+         ZH7WABR40lmeV4Dl74ik1QpOJDtFMKe47nEZxMHahdAjxkJEyjCPAItsQqN92TIepXIy
+         BIH88eMTEp8zQ8o4YLdvRXrTCq4bmmwCmTVbnnT39QSegs9ZJoga3k6/lng7MeGqmabO
+         6d8SSRu+D8Ww6BLSK1YR5dQSU1hqemZcDbmWCp3lGPh56E7ByyWk2mtjhPiR3T/WGcBq
+         0ANwE+zGAKZ2ZEh9h/VAzNAzrqFCH7CewVmUsPC8wfxnGDMlbLuOt7JSEMyd+sK8XnlZ
+         +Fqg==
+X-Forwarded-Encrypted: i=1; AL+hErFr1SuhEB7lb0ofui1O1Q66BHxw5ai0o6NxJabyWEQIHC4tsX7eF0wXM4kzVe9VWgARwifETN8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwXlnafat5S9cRvE3i4twilBgneBg+EYnrf1kSfvQfMJz8LN/I
+	AEUurnTJU4BFXFj2zmIZfL5tW7ye27YSfhm/TKTy4fTaqDNuS9PEM4Qb
+X-Gm-Gg: AZFdTZdddWOVZsCwkG0BmYu5PDRiv0uBuNvHextw/jT0fPc6fDpfbQq2MMAxMkSJnKL
+	LzhntMrLjxUCMw7AOgE4lRJaQjoU4gCJEIUrS1rw8Edk1SvqiJ+pGgXSMZ3lu1nNNBPiWMdB7il
+	7KBuQNwqYokd5u6AwESk3Yo5lvV50MbjquRKtyCrqZJXRAT4hZU7/mlNQv3YlJGKW1EY3htXngQ
+	BIy5EIVJgIWVhIZizTqlQm7c/0sTJwtENkIUct5mJtYC1oaBr2yekL4cN9aObptz0jiRfbuLfF7
+	2E2qHmTE5hTdkoPYpJ9u0NEiqNOZJrecMk9HGx9M7zE4Ki33AFIkLcYMHRfFahQgfgRBBL0QGmm
+	6izMFI/JNlPjO2RePZB0s2UwzLAQ9AYydfYU+TO1nfTAmHPuh+FwKAU4r06FuCF8cTJuReaRyLg
+	sRRAF+3MoLARoDBhUe3QwYiE99cetN+p1vYhaJbsAC5pt8Jo4x/ozYBBpR80t4r3fmrA8pddQyr
+	+1CW7v1j8zGj+zeVm5qg7P+KYV4EtfJta5wwXoFBFC7APUODWmm6/Bvg5asLJyImPmFbFHtEEmi
+	l687DmBauLprx6NfGX+eOadQ4tN9dg==
+X-Received: by 2002:a05:693c:310a:b0:386:a915:8b97 with SMTP id 5a478bee46e88-389bc59b3ddmr2185178eec.27.1796787084751;
+        Tue, 08 Dec 2026 19:31:24 -0800 (PST)
+Received: from appleA3448 ([192.220.16.113])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef9b84bsm2636989eec.19.2026.12.08.19.31.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 19:31:24 -0800 (PST)
+From: Yuhan Ren <kh05ifr4nd98@gmail.com>
+To: Tom Lendacky <thomas.lendacky@amd.com>,
+	Dan Williams <djbw@kernel.org>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Lukas Wunner <lukas@wunner.de>
+Cc: linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] configfs-tsm: Return zero for absent report blobs
+Date: Tue,  8 Dec 2026 22:31:20 -0500
+Message-ID: <20261209033120.45420-1-kh05ifr4nd98@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,76 +101,38 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCkvCgD3f_9xyhhrWaXdEw--.29139S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXw4xKw47AFW8JF1rKryfJFb_yoW5Gw17pa
-	sxKry3Gr4rJF4fAF4kZFW8Zr18X3Z3J3y3GFyrZw1Fya1S9r4vyFykKr45ZF1UKan3Jw4k
-	XFs8Zw4YkF4DWaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zib18dUUUUU=
-X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlxKvN2sYynKYNwAA35
 
-put_cmsg() copies control message data to userspace via copy_to_user().
-Because skbuff_head_cache is created with kmem_cache_create_usercopy()
-whitelisting only skb->cb (net/core/skbuff.c), fields outside skb->cb
-should be copied to a local stack variable before being passed to
-put_cmsg(), as done at every other put_cmsg() call site in
-net/rxrpc/recvmsg.c.
+A regenerated report can omit a previously populated optional blob,
+leaving a NULL pointer with a stale nonzero length. Reading the blob
+then passes a NULL source to memory_read_from_buffer().
 
-However, rxrpc_recvmsg_oob() passes &skb->skb_mstamp_ns (offset 32,
-size 8 in skbuff_head_cache, outside the skb->cb usercopy region)
-directly to put_cmsg() when emitting RXRPC_OOB_ID.
-As a result, on any kernel built with CONFIG_HARDENED_USERCOPY=y, an
-unprivileged local user calling recvmsg(..., MSG_OOB) on an AF_RXRPC
-socket to receive an OOB challenge deterministically hits
-usercopy_abort() and triggers a kernel BUG() (local DoS / panic), and
-AF_RXRPC OOB reception fails:
+Return zero for a NULL blob before answering the configfs size query.
 
-    usercopy: Kernel memory exposure attempt detected from SLUB object 'skbuff_head_cache' (offset 32, size 8)!
-    kernel BUG at mm/usercopy.c:102!
-    RIP: 0010:usercopy_abort+0x6a/0x80
-    Call Trace:
-     <TASK>
-     __check_object_size+0x20d/0x2b0
-     rxrpc_recvmsg+0x14d/0xc00
-
-Copy skb->skb_mstamp_ns to a local u64 stack variable before passing it
-to put_cmsg().
-
-Discovered by an LLM-driven Linux kernel vulnerability discovery tool
-developed for academic research, and reproduced in QEMU on v7.4-rc6
-(36727e33dc6a) as an unprivileged uid=1000 user. With this fix applied,
-recvmsg(MSG_OOB) succeeds without triggering usercopy_abort().
-
-Fixes: 5800b1cf3fd8 ("rxrpc: Allow CHALLENGEs to the passed to the app for a RESPONSE")
+Fixes: 70e6f7e2b985 ("configfs-tsm: Introduce a shared ABI for attestation reports")
+Suggested-by: Tom Lendacky <thomas.lendacky@amd.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Zizhen Liu <pointerliu@126.com>
-Assisted-by: deepseek-v4-flash
+Signed-off-by: Yuhan Ren <kh05ifr4nd98@gmail.com>
 ---
- net/rxrpc/recvmsg.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Changes in v3:
+- Check for a NULL blob before the size query and drop the length resets.
 
-diff --git a/net/rxrpc/recvmsg.c b/net/rxrpc/recvmsg.c
-index 0c960f13b5fc..000000000000 100644
---- a/net/rxrpc/recvmsg.c
-+++ b/net/rxrpc/recvmsg.c
-@@ -237,6 +237,7 @@ static int rxrpc_recvmsg_oob(struct socket *sock, struct msghdr *msg,
- 	struct rxrpc_sock *rx = rxrpc_sk(sock->sk);
- 	struct sk_buff *skb;
- 	bool need_response = false;
-+	u64 oob_id;
- 	int ret;
+ drivers/virt/coco/guest/report.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/virt/coco/guest/report.c b/drivers/virt/coco/guest/report.c
+index ad400fb..83f6532 100644
+--- a/drivers/virt/coco/guest/report.c
++++ b/drivers/virt/coco/guest/report.c
+@@ -250,6 +250,9 @@ static ssize_t __read_report(struct tsm_report *report, void *buf, size_t count,
+ 		len = report->auxblob_len;
+ 	}
  
- 	skb = skb_peek(&rx->recvmsg_oobq);
-@@ -244,8 +245,8 @@ static int rxrpc_recvmsg_oob(struct socket *sock, struct msghdr *msg,
- 		return -EAGAIN;
- 	rxrpc_see_skb(skb, rxrpc_skb_see_recvmsg);
- 
--	ret = put_cmsg(msg, SOL_RXRPC, RXRPC_OOB_ID, sizeof(u64),
--		       &skb->skb_mstamp_ns);
-+	oob_id = skb->skb_mstamp_ns;
-+	ret = put_cmsg(msg, SOL_RXRPC, RXRPC_OOB_ID, sizeof(oob_id), &oob_id);
- 	if (ret < 0)
- 		return ret;
- 
++	if (!out)
++		return 0;
++
+ 	/*
+ 	 * Recall that a NULL @buf is configfs requesting the size of
+ 	 * the buffer.
 -- 
-2.43.0
+2.56.1
 
