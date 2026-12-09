@@ -1,81 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820988;
-	b=VHynI+ZRb172M3Tv1UMIQKgjaANJcXP3xABkwMBq51htLOXtRgR984fGk4igHaoQgyhJ
-	 fnPgvaHPpfFrJ1WmrlLANl+MNTTq+ic5GmwDM61tdyGmngiUXZXM3PLKGxUiIArdEf2rv
-	 yBtkmpjYhRrz+e5gzNij/SW0Y2JpnRSHHIfDEbqyRYIUVV42oj6Lsf2An+ZtT2+huUjeD
-	 3SNW+HCTGLVVhqOQfdWpU02oeXjUDPp8qEhbk3+rg/a2uPosIMUztb9tmaEqI8i05gWa2
-	 Ni91SREY+EuyW/flKUk8MRmTIQr4XvWbsa1GWqZ/0+TRX/dHRUmDJmWB3Ak3owmwDRg==
+	t=1796820994;
+	b=2zRuJSKAX+mhgLmHSsrPlWengs6d9ohVO1WHaarHYjE6ZtSRKHnn2EZRFyzdNjI5emJ7
+	 EZTzhJS7txdjn9YObQV7ytx62TUfiGaYAVcVETRFq6WxbonVnvPP9HxXwloP0xXto7SzJ
+	 UQ8REoo4Xyyear3bMtnrijjgvT8xpoSNcRfytqUATTZ2Ynofc2k8wQjyE/hcUwIzmZqzW
+	 xwwEyfYvwJygCsTSgvSbiEo7mT/n38HTfMVWGMosy+bKVHLTyXGDYg6kJmise0D/mmGua
+	 oV5HE/Nr6VRgnoIOYKdPmSl7zTG4dqQO5g7U9bFmh2bd6fy6Y2fIt2fhB+EX815cRGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820988;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=vKPPEC0gJI3NHUVsjpxYqFGs0GwbQppcm1yfFQVZEAA=;
-	b=Ge+6AExi31cbxWrhiHDk6lQqyaGaVgT4QYnC0/6s7bLC8mFJVbTQ+rHenwXMi2UhhDhk
-	 obPLovLlUh2wPnml3x44Y0fhT415uzKX31/zQgUB8wPBo6RwcT0BtB3kzpOTkJMgQ0E5t
-	 JD5MR3pYkUncPH6PzLxvkweLdQwsZvWWWziibYqz6k/qtcZjFUtiLJnyh3fpfZ8FDumnX
-	 T+0dXMyBw0ygggSKzSPd3/HUOXelYkrqUpGfYojRq6vy2ym5y43Tno2V6NrtXYxTLU6nu
-	 P/BHSzWDUq9Doh22E7EalaJCDwYNyfsPtK+0CgoGwJjpr6xPwj0YO56E2C4dcGjoUBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820994;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wAy+dMsEPq1UUTtfbJjcwoldDutLpbVIvIvORwg9LXE=;
+	b=olw0vHi4bHVWy8HFuMvkIw7GmuBNX5QEsn3yXAuAyWWzJAJ58hpo5bdMzhWwVLDgDF+O
+	 mdzAEz7Ht9Oc4iSJADLhgEQLDg+usgHKbYRP1zObkgeTQFxcma0vnRBRktlcdC3TS62lR
+	 E0Maa1eEMOgx6EovhNDzbC3GKBHZvVro6MWkm1PAjbqSub5rc7KwmjPKJrkY5+o2N9Js8
+	 dAFtngpiFf9MIbQ7zUIuaHi8NZMMwgY4dU36tdVTxj+Kgiiz0/gAcT1zLdeaiPJhAl99Q
+	 1Cq9JoodH38dE7KVonLwUqIiSwWziQfV7y1nsEZUS1fSJEGpqAZakocObjlEamUh+iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=coovtoPU;
-	arc=none smtp.remote-ip=203.205.221.221
-Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.221.172
+Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B65606A31D;
-	Wed,  9 Dec 2026 12:56:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48B65606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=coovtoPU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796820978; bh=vKPPEC0gJI3NHUVsjpxYqFGs0GwbQppcm1yfFQVZEAA=;
-	h=From:To:Cc:Subject:Date;
-	b=coovtoPUTul+7TPYWAtLkyF68FlcngY791ntAu/oVH0BusnccbRAheATVLY84oaCL
-	 /zNsnbafbgshgy19MU7YL2a9PhcsOFnKFf2aN4B+UGtTY7MndHo+SVqRQrtO65soNI
-	 B2hO2D2+1Q6at0x6529hsiVElpR70fK1wEGP8R0I=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id E0B262BF; Wed, 09 Dec 2026 20:56:11 +0800
-X-QQ-mid: xmsmtpt1796820971tn9yydb3b
-Message-ID: <tencent_637E0D4DA9C5EC14D1BD4097AD6242A81005@qq.com>
-X-QQ-XMAILINFO: N/WmRbclY25GevpqaKte0feHf5OHPXwaQpQTMJn0zxggldSt/NJOtbE4joDsi5
-	 VEk1G48ran3W7qpEsd13YrgBdZ78WiJDIYY+Yi9/tx70WnZewdnm9NXVlm3Cxu01XVDIXv6FuPeH
-	 UZSQRn4fUIEGbtFyAnoB8+t8UQDetxQ/uafd5Qub/ZLbZXDImzwTutnXDV4339djqvrjTfLcxgS5
-	 6vcFVBz5zjNbkQIDI4WaR/0Fl7TPegsoF2G2cgazcGLpnjpSBTAhdUrtJAZW+PZ6xjvV4OGrLQzM
-	 4KMe51nE/bINYbKlVZiEezqL69OYaW2ol549fqE+0/7GlyD9s4I53l9WF/IKDNjZ3HIJiMqunnUU
-	 hZSt0X9uuBQNpt4PMvdChrTNxuUDWu+UqMJuwOkTgp0o2PKY22SyBFzedfspI90kC91GHxPdIWQn
-	 eFX4dtlAMUuva+B69iPUFF1tL2mAteMeTbFetxiZOHTafbitugB3wGmaAQrmPrPVJVjEsIwSVL1i
-	 ib5GQQhM/++92/CTDGHmU2YYXQOWdGTB4I2LHmaBP/s2r6mQ/2Y9pfoLbKl4N/yCN/13o3sT7kxG
-	 XGavIOqPcgPLqFK/sR44mGYV1VKPJbIPSHt9G2Lii5q4qU0H+uYnfs1pvCA0uZ1sMnqPC4r9M1TE
-	 R3jQA5HmWDWyXTZixyZzPeBmAgv82hbhoOMhWNPlXC/XK2VFgU0l1OTRDbjk17ia/rEWZ4fh6cFU
-	 S4IlsyeJ21VpxOpnC3mEcOKp5mx6DW5hh4+lF/xju9XoAU/xSW2EyB/VKuxtPgNEHyA4qP15ApL8
-	 jN6XHyRBcrozj6Z0GaxAVjVmUF/GJ85in2z2fthNFuIngXQcInYjeioqUJCEguwcJxHcWkswp6kF
-	 0ZshrMuHpNLVmkaqTU81+iImiSLyrGUW04WKTtjmvn0LaUDTrNtRqkX4Dt32qN/gi0TB6QZ6FmUk
-	 kiiYcsAGLJUBxj9EHFstJaa3iZnTm5v0ZI1YX+KX/ZKWtTbeE1HdQZrFMAC9MXY3z13JZldHL70z
-	 gqPSbw7MRfJr/PhPcTmF7PtUz49LeJskoZkWppQhpHns1/vIwzNvP/N8/mT8hTgyNMa+Y+g52bGU
-	 hrcIFg
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: Jingyi Sun <1045704958@qq.com>
-To: Theodore Ts'o <tytso@mit.edu>
-Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	linux-ext4@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ext4: avoid 32-bit truncation of writeback_index in ext4_do_writepages()
-Date: Wed,  9 Dec 2026 20:56:07 +0800
-X-OQ-MSGID: <20261209125607.445-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52B2B606A339
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 12:56:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52B2B606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5c9e7731b34so631712e0c.2
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 04:56:34 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796820993; x=1797425793;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wAy+dMsEPq1UUTtfbJjcwoldDutLpbVIvIvORwg9LXE=;
+        b=gnFQ/HB/H68HrKfrjYSCePwhJeByFai5fq4koQYcxKFH6dGKNVeXaOed2JqpTsVPRN
+         fnnZjrmr9ZGKWSIqoDm5zFF6Y7FNwkcMrGaWW82FdZ4DDokgZ1DPGvpg19aXtV/svsn0
+         OMIeY5K+k8Xhfh+dKsi/SglvY5pNlw+QiVtxebsmMXJoWRshkobE356g0S8K41Y5V882
+         AXKfSj1C4PEqwtURsScM3uNvGhTLdbj7BiXuDITGtLmnmJxGK287+Ws5I9tmRgkHxW+z
+         Iw+PRCrF0ioFWFghnwELxtp0a7i+CSI4CxnyylEPxxNm8MtwYpBGMblGyztm8LhI6yX1
+         fZzw==
+X-Forwarded-Encrypted: i=1; AL+hErFaaWoJIRCvKqJjITMMp1x3+f729e9FUELEVh9JVOde/c+Dk3HEASH6H51kAItZqZIUTQsHhIY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uENtFlXrtXlKz63AFTq2sCNyOH5Ol5f5fLxxxmxqAyOKEoANtjE
+	p4TdpXZIfpLOVe0gHzN2Y4RhLKs77RHOC1fqV9gFq2jCLsNEmVPIwLF65CMcS6RS
+X-Gm-Gg: AZFdTZfzPHryH241c1+AZC3+KusS5SR69QSK4KQEYcZa1XapNigJnPNlUbUpE5JrIqM
+	59od+Vo0OVrk0Ef2Xc4I5GUej338ICFe13wWM0zp/Ov2pMKsOHMQIf1ieD2VBU57tOLVhJxAaqo
+	BRxdX1+eeViEa8JNAhlp+EPfNyDYDjDs430umQcTymjNOX9dXfjtWQViKJvZKwdBzPcDZUugwoF
+	I5hBnQNylTRGDEPzyp9V+I/+HPOMdRxORdy+BE6UuFwE19chHQmkNUql0ApmHGrSJaWJ4t7a3Ou
+	BcXJwQdWWZk9pQ4KDEwDve0/nl70HgiiKKHT3ZiXfaSnfsun3ow0eG9y6917k4dmAg6eSXfUoMM
+	nsAxrEq1mvam6odt/e2XpliJ3+CooK1qGFrf4+WNjE7yG/o0woQiEcnj2jR04SWbGkQBo9orFpv
+	PsChXSQIy6Rn1xUH4vLXD49gXJCulG4UwcBIq0eWajTVanZx21JF3zoJTl639Ahbpo1rNkdtbBg
+	zvRnCfmGTzFbPCC4pdXEVrktgiJAvReUt2TTlgziNH6t1ma9r7ocQ4JiAGlu8bUrYtrtutgJV2e
+	rFaXsezakbvsbdG14i3VCepj2lBS2rg20pWcqim/Pekicu/FoJSoILuzePA+8QnPEg==
+X-Received: by 2002:a05:6122:1354:b0:5f0:1641:3a7b with SMTP id 71dfb90a1353d-5f053314581mr838507e0c.11.1796820993379;
+        Wed, 09 Dec 2026 04:56:33 -0800 (PST)
+Received: from mail-vs1-f42.google.com (mail-vs1-f42.google.com. [209.85.217.42])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f0530724b7sm801356e0c.12.2026.12.09.04.56.33
+        for <stable@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 04:56:33 -0800 (PST)
+Received: by mail-vs1-f42.google.com with SMTP id ada2fe7eead31-7db1113ab5eso450871137.1
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 04:56:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEkZvMbsbCgeT+O/dNUdbPA0rPEjJ2P/uYoeENmcze//Jx+sVTEofl6l8u7tmb7SJn/pVDcubY=@vger.kernel.org
+X-Received: by 2002:a05:6102:3f45:b0:7da:c675:10cc with SMTP id
+ ada2fe7eead31-7db48ef7712mr975112137.21.1796820993160; Wed, 09 Dec 2026
+ 04:56:33 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,63 +81,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com> <20261209-fw-devlink-nexus-ready-v4-1-f3b591e01f1e@toradex.com>
+In-Reply-To: <20261209-fw-devlink-nexus-ready-v4-1-f3b591e01f1e@toradex.com>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Wed, 9 Dec 2026 13:56:20 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdXzgmdZMK7GS6YgHzh8q4mC5kGWdotdBW3WUQ0Q_cA=Ew@mail.gmail.com>
+X-Gm-Features: Aa3M54qlwGMJjKlpCYmrEHPeh4yGyZSmjW_rYIJafgrsKMH1BaZDdHc4eJKJFrU
+Message-ID: <CAMuHMdXzgmdZMK7GS6YgHzh8q4mC5kGWdotdBW3WUQ0Q_cA=Ew@mail.gmail.com>
+Subject: Re: [PATCH v4 1/8] of: base: Fix stack overflow in of_parse_phandle_with_args_map()
+To: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+	"Miquel Raynal (Schneider Electric)" <miquel.raynal@bootlin.com>, Frank Li <Frank.li@oss.nxp.com>, 
+	Kieran Bingham <kieran.bingham@ideasonboard.com>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney@redhat.com>, Linus Walleij <linusw@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <ukleinek@kernel.org>, 
+	Herve Codina <herve.codina@bootlin.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Leonardo Costa <leonardo.costa@toradex.com>, Frieder Schrempf <frieder.schrempf@kontron.de>, 
+	devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, linux-pwm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, 
+	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>, 
+	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-In ext4_do_writepages(), `writeback_index` has type pgoff_t (32-bit
-unsigned long on 32-bit architectures), while mpd->start_pos and
-mpd->end_pos are 64-bit loff_t byte offsets:
+On Wed, 9 Dec 2026 at 11:24, Ernest Van Hoecke
+<ernestvanhoecke@gmail.com> wrote:
+> From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+>
+> of_parse_phandle_with_args_map() reads the #<stem>-cells property of the
+> provider referenced by the consumer into list_size. It then copies that
+> many cells of the consumer's specifier from out_args->args[] into the
+> on-stack initial_match_array[]. Both arrays hold MAX_PHANDLE_ARGS cells,
+> but list_size is never checked against that limit. A malformed
+> Devicetree with a larger cell count therefore makes the copy read past
+> out_args->args[] and write past initial_match_array[].
+>
+> Reject a cell count larger than initial_match_array[], as is already
+> done for each provider selected by a <stem>-map entry.
+>
+> A plain reference to such a provider, without a map, now also fails.
+> Previously it succeeded with the specifier truncated to MAX_PHANDLE_ARGS
+> cells by __of_parse_phandle_with_args().
+>
+> Fixes: bd6f2fd5a1d5 ("of: Support parsing phandle argument lists through =
+a nexus node")
+> Suggested-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
+> Link: https://lore.kernel.org/all/aq1CSswlo57jZpMH@monoceros/
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Saravana Kannan <saravanak@kernel.org>
+> Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
 
-    mpd->start_pos = writeback_index << PAGE_SHIFT;
-    ...
-    mpd->end_pos = (writeback_index << PAGE_SHIFT) - 1;
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 
-On 32-bit kernels with 4 KiB pages, ext4 supports files up to 16 TiB
-(MAX_LFS_FILESIZE), so mapping->writeback_index can exceed 0xfffff
-(4 GiB). Shifting `writeback_index` left by PAGE_SHIFT without first
-casting to loff_t truncates the byte offset modulo 4 GiB, causing
-range_cyclic writeback to start at the wrong offset and wrap mpd->end_pos
-on the cycled pass (potentially skipping dirty ranges above 4 GiB).
+Gr{oetje,eeting}s,
 
-Note that ext4_iomap_wb_submit_zeroed_eof() in the same file already
-uses `(loff_t)mapping->writeback_index << PAGE_SHIFT`.
+                        Geert
 
-Observed on QEMU ARM32 (multi_v7) with a mounted ext4 filesystem and a
->4 GiB sparse file (writeback_index = 0x100010): range_cyclic
-ext4_do_writepages() computed mpd->start_pos = 0x10000 and
-mpd->end_pos = 0xffff instead of 0x100010000 and 0x10000ffff. With
-the loff_t cast, ARM32 produces exact 64-bit offsets matching ARM64.
+--=20
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k=
+.org
 
-Cast `writeback_index` to loff_t before shifting by PAGE_SHIFT.
-
-Fixes: 1bfe6354e097 ("ext4: process folios writeback in bytes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
----
- fs/ext4/inode.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d3..7b9516d9d015 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -3067,7 +3067,7 @@ static int ext4_do_writepages(struct mpage_da_data *mpd)
- 		writeback_index = mapping->writeback_index;
- 		if (writeback_index)
- 			cycled = 0;
--		mpd->start_pos = writeback_index << PAGE_SHIFT;
-+		mpd->start_pos = (loff_t)writeback_index << PAGE_SHIFT;
- 		mpd->end_pos = LLONG_MAX;
- 	} else {
- 		mpd->start_pos = wbc->range_start;
-@@ -3208,7 +3208,7 @@ static int ext4_do_writepages(struct mpage_da_data *mpd)
- 	blk_finish_plug(&plug);
- 	if (!ret && !cycled && wbc->nr_to_write > 0) {
- 		cycled = 1;
--		mpd->end_pos = (writeback_index << PAGE_SHIFT) - 1;
-+		mpd->end_pos = ((loff_t)writeback_index << PAGE_SHIFT) - 1;
- 		mpd->start_pos = 0;
- 		goto retry;
- 	}
--- 
-2.43.0
-
+In personal conversations with technical people, I call myself a hacker. Bu=
+t
+when I'm talking to journalists I just say "programmer" or something like t=
+hat.
+                                -- Linus Torvalds
