@@ -1,96 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798750;
-	b=Yy0jgSP/reZP1YbP2FKdD9fVsgDFyXGMkRLt5t4r2bgETVGNcU18M0TaFbfUlBrj+MjD
-	 sIhUU61J0KHmsQaQxHK6Ur4cFmHa+6InOHy6o+kiRTgTKTXsNbFqyfMGIBqPKyEqxUw3B
-	 dcopsd+PWoJqbOi/59HHOUJzpRuhEIEqJ+THbsj2LjQkP5ZmLzq4AA0xl7wRWBQ2bo/YE
-	 qMIemLKjTEQmj3jrV0OZMyqNSLRES5iMWgjOIf18hMHkvdhsK7IN5GCFxZY/XESCtDPMV
-	 qvshR5OuD3XERHDPBL8MtCE9GU8NNNBhgSEHQdiKMeTT2rpS19V0uTi6eS0m5IbMq7A==
+	t=1796799301;
+	b=A8CjQohYPHdk2ADoSHaW41meVD8htek8zVAUNrNzJZhVvSlR7aVVitl0ionFJOP9ogez
+	 andvqO8tu4hTffgIV8qbMlKeVsXk5D5BPoQwU4+ZHBkWALn/HJkqQkDOKFLPOAD3Tpqbh
+	 XIWEbQVYFSar8C2l6kTD8hL+rTnOFdhn2LN8ksxMbFwIrJkODzOiN/ddPtBvVnYCaEJ0i
+	 UqB42UCAC4NtVelIrXy8dfmwMPrmi3zrQz77bwc41eMZPfFWVU5ZNhg+ViFLzVXnSM+7w
+	 er41HKr8QEeSYFSETzvh6BjqjbOwtG67ETwlmyP+VPcyS3eVXr1ttzk79j0kGoAVHuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799301;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JHikxH4iI9JBcAjrdUn8Rjv0AjbwfYWHcpT58bdcV0s=;
-	b=HP7ULg4EFAl4w/iU0e5IVC6i8+zZiet68I22Ar5+reBj7kNmPnpSfhYpXaeB8pSZuiSi
-	 yzoQ/cO2KY1EzdT+ekhR5ZGDeyLDMlJgH2Td2WEs2uuwy+2pmvb9EZXtJOP9fz82j01Pr
-	 cA3TxCszWR+PjNtoA8OuJ/mZz7Gm2cyWc/JbOuK/yehZFyhZdmqMPahHou4vrir/l06tx
-	 /WSPtUABEcIiQFEoICEjMj5rqt5a5Pq8v2UqY2s/yMJbCC+rWicK+XRoCXM3Ukwi+4IT2
-	 cJqmpMxdeMjrr4eQZXVn2TN0oAp2yii4tik6z/IjS+7CaToR7x+WPT0wJK0nABs749w==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Z6DmzZD7VJrSmfKm5dNi5/gwPGMhYfYTeBsOfho2394=;
+	b=XBfhkYvGXx3fCcGfQ7MS6+Viz0J9kYpXCGGbXve4gvIzANdAbHefK7SCeG9fE49AoD3z
+	 WvzXpTg0hXMOg4qvHwsFLMyUQZ29UF1Dq1zMjJkwAAGnihv1ars5Hk5IqF9CyvZLoAFIR
+	 S/fUaKDirxu1ZDCPCgu/SxRC+Y2x8C72WKvqH+e3+97zfh0dbXu79FdRU3+3noKsMRzqW
+	 jF4X+jTOl1pFmwY9xRqWkTsjQScqclty0BeucNH/RBKrgsrE8bUQLhXOrqR2A0GO/B7wR
+	 X91DsqAZo0ZzLZweBbVNMrU5TmxbuVOVuQ+MttWXcDac6QBcBo6jzvgpw7qZ6F4PkWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v6S2dtWm;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NvAeNxEl;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A787606A32F
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 06:45:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A787606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B5F606A33E
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 06:55:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B5F606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v6S2dtWm
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso962912b3a.1
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 22:45:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NvAeNxEl
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so412899a91.3
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 22:55:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796798749; x=1797403549; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JHikxH4iI9JBcAjrdUn8Rjv0AjbwfYWHcpT58bdcV0s=;
-        b=v6S2dtWmbUYctsF7SA9Z5xwiwK2edkpl36rP6UJ/8qEhz+x86Cog6JserHGQ0SyBQc
-         xuC+FcP5/ZVFEQW2yp0CAqahdTeOcPSzy+XAHQEOgdIP83sJlHj2p6UrMI4Z0tA46snY
-         twtbfZW4RpyDxGW6dsHxK0k8uM9H0EaOfxpI/e5V4yH05eKqvRt6pNYp5PN5K2bBo957
-         KTHCcDVuQ6DPDOFIDMnNKEnt1d/jv7spPE3uLKPzRl0+KVPQi+ShoKr8z+gP8u7BGvqZ
-         acTa08lLU8JGzNIiFfqE5D1/KlEv6GJpIOiLU8608tk7ctKUYK7rTozo0usxajcsWhWY
-         XvKA==
+        d=gmail.com; s=20260707; t=1796799301; x=1797404101; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Z6DmzZD7VJrSmfKm5dNi5/gwPGMhYfYTeBsOfho2394=;
+        b=NvAeNxElqV8z7+WkHfpGxvcC4QVSlFORtTS9ls6gL0HDBl0JmQDnq6A+EB9LT6WJ2x
+         OJ/4R61XXpJ9ChwnP17pwu6BxksJG+MPnuDYTuK45VBafbXarSYp8VSaMRrpGc+siyvE
+         hTgp+Hi83CRbetAnWCZm3jiE0xQSAhL7ECkf5lEC+WtAi8atSGolR5bZoUiZkK12kt6P
+         u0k1z9XXjKeu0U/oo4iooD1qkVeJk7rUq0KfRDoa1EGmD75aLZz+9KnCqdQVd69hj9sk
+         hefQkspB717yye0Frx4s6ob5R0/rO6rPc1NoZiccQ/i25a6kYXWsLCnlQ45qvRMMnjr/
+         fQvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796798749; x=1797403549;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JHikxH4iI9JBcAjrdUn8Rjv0AjbwfYWHcpT58bdcV0s=;
-        b=xDoLM7lzyzN9b4tjAyNK0L+ugfsGehNPZfpSIMbWJEXUyWAO6acOybHfn5BwE8jDjl
-         imFZw2yF0pAX/MG//q5frRURdO433YLW1gLzTdgdAnTdt9iJBXRt0Za02ayFzTm7iNXZ
-         8zv9k+aniI9ourz7fJImx3Qb5YovrdoC7naet2e4FpH1CAEvLP/Mp+unl3fDvzS5Z8SF
-         vWUhbzkzzyk4O2rM+uECnCPgNWnhDMmoR3HFn5Z+XsFjdMpOXuJqLUVT8q8CWMXf93II
-         q35YO68byO4z9T1C55+xE6DxJ10ZwUeO5nRYJF4yGVWm3kFI/owlsfpdjI1k89E+VIlj
-         I8Xg==
-X-Forwarded-Encrypted: i=1; AL+hErEiHP8U3SOIVx7zI4KxBCEYUQ0XXH/G4hGxeTHNt/Zv5eDxioaBr8Kpwx/f/T0Gt4nvorQtqiY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTzBsqVvkfTL/Li8YbpLPxAw7CY5bGc0jru9XNqMqJ7sNDwOnz
-	QJgp12K/OYNaywJUSr9wffZ5EmLDW0ztIksVbrkE8TvApFmoxa9AvmlE
-X-Gm-Gg: AZFdTZfmnYBvWI7Ud0QzdnmsDLvNHJCtJq8k9YaqLniJq/kx0IbNfX04wfd6L59mndB
-	rATNTQ86DIsMXFE8KvoDhsHg91J059Bz7xQEo1ei2NjXsdX/MM7KeBmerDXHLxNOm2I2iefSMYS
-	a6IENakxee+IH4cp7FQHaX9hq0AOFquMeL6yd/WzTFzcdQUGRW2tCNBUf3yqGEjWiIVb2f48pet
-	21zAmp+wyWjxyjnAZ/jFgq7fvm2kOzmLOfgB7MMrmFJ01rvpvxRBnL0L02PmpTGmUIxMBvBnHgN
-	sOhb2awAPUglF3loRX/K/6l6CWOOb9TvzSRIrtnmpa+bl0WOXFn6p23NH9fZEAahfnytlQUkggg
-	RiWRW2D0byrv2p5VaxQRvKWA5AcMoamflwKSRBA1fKyB+/EVJmLNkO9JUYWZvWf1womOZU3G8aW
-	sIIVCXK+gruoDI7p9W80q5C7wI4xhAOWrQVfNjwGp6f4ekdiUAwHA/tBbCv39FgpVqJ3jWME13T
-	r2mT2JCpvW+si024iHrkdEe0KQbFU3NzpbP6Pzr5yaw92ec4CRzZuaGYGOMVorQjcrexxvGZpZg
-	dAi6NjEjDuJlwLWGm5x/JggZ68g4
-X-Received: by 2002:a17:90b:514c:b0:3b3:b142:e1cf with SMTP id 98e67ed59e1d1-3b84bf94b61mr4153289a91.29.1796798749395;
-        Tue, 08 Dec 2026 22:45:49 -0800 (PST)
-Received: from Mac ([123.215.20.10])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3319d2sm9416085ad.10.2026.12.08.22.45.47
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 22:45:49 -0800 (PST)
-From: Jiwoong Wi <dwdnlzj@gmail.com>
-To: Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>
-Cc: NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>,
-	linux-nfs@vger.kernel.org,
-	stable@vger.kernel.org,
-	bobtobabz@gmail.com
-Subject: [PATCH] nfsd: reject size changes on append-only files
-Date: Wed,  9 Dec 2026 15:45:29 +0900
-Message-ID: <20261209064529.5592-1-dwdnlzj@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        d=1e100.net; s=20260707; t=1796799301; x=1797404101;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z6DmzZD7VJrSmfKm5dNi5/gwPGMhYfYTeBsOfho2394=;
+        b=VBH1xPcxPBiglNO4WUdJgSKl8sklMTVXl0UsqSj2CoiYquryGS/OypUSeNOjnzoWdC
+         GE4g0fnRMolTWnrYZm8cknGrrtrdaN5XAYyx635KVDoCsgogAJpE4+J/a8mPRgZfGzUD
+         1G5EN0NAfo2YSRF3q/wrfVpg1ApzOUcs5/nNd6pYIXa9F/PoPdLf/UXAhOG7X+o2dyEx
+         WBs3iVnUZSGR/QF0vjiDidbDXqg41uXJ+IYUtzlotRwApSWExDGS0Jqp5uV0YVfQSudm
+         l89tDt7/DbW6cNVLFXt3/s2vbjZaFydR9P9t53hDBgB0Tz8LHNaoUF/KFgcZFmwcJSab
+         6e7A==
+X-Forwarded-Encrypted: i=1; AL+hErHgG7Y+oW3BOEicDx6nLhXT3rW6N7e4H4K3gxee5QvQaCI34czTjGSXwOwErTzokRvWUdMdTNY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrniXMOz4yCPO4d6zWaLWOVltWd62UWs4qMZb1tAhEbTuq7ZHM
+	2vmvEiukZIsWPdVz93iZQzQP6FdqDRwPuYkw6G5lIQOqqoZeD7ToDPq7yPziX5eM
+X-Gm-Gg: AZFdTZe14TMKeuv7JeXr6JRF31PLx+SunhoxzQMn56bT5ldiyPSqFbmMrwqmvgVTKye
+	RQAC/uEycVhO8KIpkYs/M0AbmY8xrfBq9QxDqy+Req00NlZPkR4LlA82BqZO1VNcUuZU6YUfJy4
+	/YBxBu44d7lyrHEt6XQU3qdW4E6gP0/HISbHcJKyRqfzhsdgrj/C25drS8fQZMQvAnMDEXBw1yO
+	oHgLKuHYec9J4WRxyr6ZaLV+sFZTjlCbAPKYK555hMVcwhVvsIUattmvJft9RDHIGHv8cAYVc+a
+	uulKHanWSSedMmDeChquNa3ey3eQ8qH1e+75TmNEh6XkNT4VvCymKRa3xrBleXuW9EvNrBRJFyL
+	4CSN86GLV0tMs6eaEgsuT5X52IrOyoEsH8xB0f0KCAa4nwhFNMufUG6kK09DQRT/PK5VdLfpchN
+	jo8jBUQI/t4AwjolIjAL5CRWHvBk7gvSDN82dGeR8dQ5zVvOweLca6xZeIz6Vfxq7/UPIu9gyjn
+	lN+tNTl4VxCYjetvtEXV40AIp7D1+2lz3JDlsFr6z5NQAvVvsm11k+WDGWNRx22+Aa020brtK5x
+	hNb4VLc/gLOnBDZQrWMYnJXtzyekzcwP8uH5Jg769Q==
+X-Received: by 2002:a17:90a:c2c8:b0:3b4:d22:8600 with SMTP id 98e67ed59e1d1-3b86f3613f5mr2269784a91.18.1796799300855;
+        Tue, 08 Dec 2026 22:55:00 -0800 (PST)
+Received: from rigel ([202.142.44.21])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b873219314sm816726a91.4.2026.12.08.22.54.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 22:55:00 -0800 (PST)
+Date: Wed, 9 Dec 2026 14:54:53 +0800
+From: Kent Gibson <warthog618@gmail.com>
+To: l1za0.sec@gmail.com
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] gpio: cdev: fix memory leak in lineinfo_changed_notify
+Message-ID: <20261209065453.GA62898@rigel>
+References: <20260922-gpio-cdev-stack-leak-fixes-v3-1-7a0c7a4299d5@oss.qualcomm.com>
+ <20261126124751.3184158-1-l1za0.sec@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,55 +98,21 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126124751.3184158-1-l1za0.sec@gmail.com>
 
-nfsd_may_truncate() skips NFSD_MAY_TRUNC when the requested size is not
-smaller than the current size. This also skips nfsd_permission()'s
-IS_APPEND check. nfsd_setattr() then passes ATTR_SIZE to notify_change(),
-allowing an NFS client with write access to extend an append-only file.
-At the ext4 size limit, subsequent local appends fail with EFBIG, so
-legitimate writers cannot append new data until the size is repaired.
+On Thu, Nov 26, 2026 at 08:47:51PM +0800, l1za0.sec@gmail.com wrote:
+> From: Haocheng Yu <l1za0.sec@gmail.com>
+> 
+> Commit 1feb5d39b05a ("gpio: cdev: fix kernel stack leak to
+> user-space in error path") made gpio_desc_to_lineinfo() return an error
+> when the GPIO chip guard cannot be acquired, introducing a new error
+> path in lineinfo_changed_notify().
+> 
 
-Check truncate permission for append-only files regardless of the
-requested size. This uses the existing IS_APPEND rejection while
-retaining the fast path for ordinary file growth.
+Resend this patch as its own thread, rather than in-reply-to the patch
+you are fixing.
 
-On nfsd-testing bed1fe55298316db40f7c1fa94fd638a398427e7, an
-x86-64 kernel built with GCC 13.3 was booted under QEMU with an ext4
-export. Before the change, NFSv4.1 SETATTR extended a 4,096-byte
-append-only file to 1 TiB; a non-owner writer extended another to
-17,592,186,040,320 bytes. A local UID 1000 O_APPEND write of one byte
-to the latter returned EFBIG, while the same write to an append-only
-control file succeeded. After the change, both SETATTR requests returned
-NFS4ERR_PERM and both sizes stayed at 4,096 bytes. A subsequent local
-O_APPEND write to the non-owner file succeeded. Ordinary file extension
-succeeded, and NFSv4.0 and NFSv4.1 mount, write, read, and unmount tests
-passed.
-
-The vulnerability research and validation were conducted by members of
-the Tobabz team as part of the Best of the Best 15th program.
-
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiwoong Wi <dwdnlzj@gmail.com>
----
- fs/nfsd/vfs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/fs/nfsd/vfs.c b/fs/nfsd/vfs.c
-index a990c76dce..1768ee1597 100644
---- a/fs/nfsd/vfs.c
-+++ b/fs/nfsd/vfs.c
-@@ -460,7 +460,7 @@ nfsd_may_truncate(struct svc_rqst *rqstp, struct svc_fh *fhp,
- {
- 	struct inode *inode = d_inode(fhp->fh_dentry);
- 
--	if (iap->ia_size >= i_size_read(inode))
-+	if (iap->ia_size >= i_size_read(inode) && !IS_APPEND(inode))
- 		return nfs_ok;
- 
- 	return nfsd_permission(&rqstp->rq_cred, fhp->fh_export, fhp->fh_dentry,
-
-base-commit: bed1fe55298316db40f7c1fa94fd638a398427e7
--- 
-2.50.1 (Apple Git-155)
-
+Cheers,
+Kent.
