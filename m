@@ -1,56 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796857343;
-	b=P4FUDyg82NxRwnBuDS9apT4Cu93HmSuJ9ow+qpQWmlv2WiKXkMlR8HbbKl2AZwSusTy6
-	 QsoEYNTgTnC+/xA3P4Js9jpHk2ZlU5izD5EeLQSvCHaIBE3HOrcbJ+dj7KyjOSDg2khOd
-	 9LlFsKps4ZhQszbEk/ZwFFFDHsvCmJ+9XHp6GkrGYPvPJO1yUyf4FD1FrG6VZnL3f8RHK
-	 0Y21y0v6RJN5KCSnUt3bHwv6COG3FdVs9M4dsWN+dH3gHFBbyiR63UklUS5/rfxgnMCbt
-	 EEJKfagTV1AAYVzGHVXE3cQNQBz2AYEIzqix78HTIfJ5AIu2HvElUqglhDGtZeQO2Zw==
+	t=1796857380;
+	b=bK+fkVYce5VnSwPdrIUM3wZmbnrw5rXkKFQnOJ31n37HFxVvrQRs7JwskSjSDFf16rdC
+	 W2cG0Pu3AqZCdkuOi4eFXzVLpCdi3a1sP6CHtvaMLm1fDfe0pM5QHDH8Pt/po6Y10DfS/
+	 zr9OMHSKxqkmwD8BOELaHx7RX2KsxQPDIiuzy3QPamRzMjHDY8QERNlKeh/dHk22pI+cg
+	 p87RbgYJ3+6NSpZE7/rxCvtOrRubP9oM9u5XenhAT30aebxju/8IZY6y6soddaFkDDbvl
+	 kXQhQ/G6ZlxYu98Pd5K5VZSkuLCP8bhphENHQdv44nPNVKFlWK4+Otaj1fnqsMvg5RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796857343;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pB7vAoUt5LgS8RSnD4wJd7wYi8aZBfQE8/Sw9l8BA6E=;
-	b=XWXwsPEqlutDwC1Usn8RtglcpcEYqSSESjUKIy7Mozl6ifdW+IySRnQs6OAmE35U2fRd
-	 Zfc+SY2DUpSclhoJxseowKBMplBL2Q+EHRCwtA90+jVCa3BVSBjAT6UtyR8z96+wIxFKx
-	 rgggBvUOzDMZXlZF3QwrWx0AonVcz1H6ZwZPDXr6ghUgT/zRHdowBpnvQB8RD2WgRF6Tk
-	 ql/3U0tTZoRtnB6f2blBFK+EMR5WRV9RVIiDZBDiu2LCRJmS7sSnDND8UsfG8Gi+PAL5u
-	 iS1TQyrpK/+d0235xgGDKV+IoqA+Bg2RvBp7sOovtcJql4NDaiu67Brbwh0fNYu6zIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796857380;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=+vYoDezEqFdwMQJ3JgOnpPm9zfjrFSPRUS5ilabWrg0=;
+	b=bJULFmIiNys2LOV99zK2aXl7FVRoUxDbpESBWxuorj+tkHFEbRPfb9pG5cLLFFJHSD1A
+	 DNn5YA1F6q3NimvSVDiiFqFdTs3kO7Fv9paBc9Iy4jcN2MocHX+pPD1qM/kbePtN3UjU3
+	 F4LU6WJt5VMnvXAwra6pq1vig2vyNFCP/10f0ERiOKZu3aqxd69DxohldzsgNi1xD+PYO
+	 Hum5+62c+sBumQTmH0Lkz4meJY1Sz9lMgSZHk0O/bYd/FvycH4TVt4bwaL46ocaaoRPOx
+	 37tdeJ6dAj6eGoW9l6kXHMehnF2fiXU2MZ1AYH6Us452ZlEio3dLuKJxekULvoA/K/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LET5+/Tg";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=hfy9q5Lo;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 17707606A31A;
-	Wed,  9 Dec 2026 23:02:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD00606A31D;
+	Wed,  9 Dec 2026 23:02:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECD00606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LET5+/Tg
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 36B5D1F0092B;
-	Wed,  9 Dec 2026 23:02:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796857342;
-	bh=pB7vAoUt5LgS8RSnD4wJd7wYi8aZBfQE8/Sw9l8BA6E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LET5+/Tg0WBtFHaBqHtskLCgbfiu+Whe+trKGvsLr8/dwJ7bYkmoWI9D2FjPTGzjV
-	 lAyRHAUbHlZz/39Xwa/jYCw5So+nnkMavEQkTnwrjTXC8JlR5rgELSV0TRBZwOpbFX
-	 LSs1e29rK30048/RZH59+uZMssULONA7URIugVTGq9/QwUvky5IzPQxtUUIWB1QzXI
-	 Rr7iQMIxI/4Z/M5FPBgi7FrIv+liwn1zxG2kt8OdqKPXc2D95hfGwTbWQQNbNUHfHY
-	 mYInhJSqvEizzRnThOi6ictZIltNvQ4x4BnvzS5oG6mtUFzW+OesHsGOCLnYHLP03M
-	 V9b+YhDeS3U6Q==
-Date: Thu, 10 Dec 2026 01:02:19 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Andrii Tereshchenko <opensource@andrii.net>
-Cc: David Howells <dhowells@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Mat Martineau <martineau@kernel.org>, keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] KEYS: Check for keyring cycles through restrictions
-Message-ID: <axnd-7O8sPSLR3VG@kernel.org>
-References: <7ddda417-d788-418b-bdce-b36940c772c8@mid.andrii.net>
- <bb2b38c4-08a1-4d4c-b1d5-ae14127caf09@mid.andrii.net>
+	dkim=pass (2048-bit key, unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=hfy9q5Lo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796857376;
+	bh=+vYoDezEqFdwMQJ3JgOnpPm9zfjrFSPRUS5ilabWrg0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=hfy9q5Lod5bnon0Wfgo0wxrE7zBYUJdE34MX0TZJQp760Vd8/vE1mcIyM5LDZJWZg
+	 Le+xiAWuLoovxuFhPw+h35OnMxUFOiXNZ9sqE8tSSrAt++F8oSQhsdIMvXiAMBMJBD
+	 5+gCNlhuoLjm937HTOxeNE4XbY7NEoHQHh3CG1VVBjhzNGG23RofqPILPlWcE0pAJf
+	 bK/LNhDiQaYtiFwt0tzx5BqCDs1CC3NErbclpM6971QVudRfjOKD/9e9/8JcSkTagn
+	 +rhF5dxKNzkBIvFCyDyJX4Thz9SVXRvXVQLqXYQxkn37jgGJ2xMY1pEhTXl9BVCeo/
+	 q7ul0OleQa2aQ==
+Received: from [192.168.68.117] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id EC0F06017F;
+	Thu, 10 Dec 2026 07:02:53 +0800 (AWST)
+Message-ID: <8a7594228415300dae98b6cbedd7f748a5c10d8c.camel@codeconstruct.com.au>
+Subject: Re: [PATCH v3 0/5] arm64: dts: nuvoton: Improve MA35D1 support
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Miquel Raynal <miquel.raynal@bootlin.com>, Jacky Huang
+	 <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, Avi Fishman
+	 <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, Tali Perry
+	 <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, Nancy Yuen
+	 <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, Rob Herring
+	 <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	 <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Steam Lin
+	 <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org, 
+	openbmc@lists.ozlabs.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, Conor
+ Dooley <conor.dooley@microchip.com>, stable@vger.kernel.org
+Date: Thu, 10 Dec 2026 09:32:53 +1030
+In-Reply-To: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
+References: 
+	<20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,39 +77,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <bb2b38c4-08a1-4d4c-b1d5-ae14127caf09@mid.andrii.net>
 
-On Wed, Dec 09, 2026 at 02:46:53PM -0800, Andrii Tereshchenko wrote:
-> A restriction that names a keyring holds a reference on it, just as a
-> link does. keyring_detect_cycle() follows links only and
-> keyring_detect_restriction_cycle() follows restrictions only, so a
-> cycle made of one of each passes both: restrict keyring A by keyring B
-> and link A into B, in either order. Once nothing else refers to them, A
-> and B hold each other and are never freed, and their owner stays
-> charged for them.
-> 
-> Make the cycle detector walk the keyring that a restriction names as
-> one more child of the restricted keyring, within the same depth limit,
-> and use it for the restriction check too: a keyring must not be
-> reachable, through links or restrictions, from the keyring that its
-> restriction would hold. keyring_restrict() now takes
-> keyring_serialise_link_lock, so that a link and a restriction cannot
-> pass each other's check.
-> 
-> Restricting a keyring by one that already links it, such as the session
-> keyring it sits in, now fails with -EDEADLK, and a chain of links and
-> restrictions deeper than the search depth with -ELOOP.
-> 
-> Fixes: 6563c91fd645 ("KEYS: Add KEYCTL_RESTRICT_KEYRING")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+On Wed, 2026-12-09 at 14:55 +0100, Miquel Raynal wrote:
+> I am in possession of an MA35D1 NuMaker board. The SPI controller has
+> been contributed, but:
+> 1- it lacks a DT description
+> 2- it does not work with current clock driver
+> =C2=A0=C2=A0 [fixed]
+> 3- it can be improved
+> =C2=A0=C2=A0 [done]
+>=20
+> This series is addressing #1.
+>=20
+> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+> ---
+> Changes in v3:
+> - No change, just resending the DT bits alone since the clock bits have
+> =C2=A0 been applied.
+> - Link to v2: https://lore.kernel.org/r/20260904-perso-ma35d1-upstream-dt=
+s-v2-0-30ce255a401f@bootlin.com
+>=20
+> Changes in v2:
+> - Edit the binding file to mention the new compatible.
+> - Add a model and a compatible for that board.
+> - Link to v1: https://lore.kernel.org/r/20260813-perso-ma35d1-upstream-dt=
+s-v1-0-bb237fd7c3c2@bootlin.com
+>=20
+> ---
+> Miquel Raynal (5):
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 dt-bindings: nuvoton: Add NuMaker compatib=
+le
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 arm64: dts: nuvoton: Add QSPI0 node
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 arm64: dts: nuvoton: Add NuMaker board
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 arm64: dts: nuvoton: ma35d1: Drop HXT cloc=
+k output name
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 arm64: dts: nuvoton: ma35d1: Add LXT cryst=
+al and clock-names
 
-Please at least write your own commit messages.
+I've applied patches 1-3 to bmc/linux nuvoton/arm64/dt as Jacky had
+already provided tags for them. I've conservatively not applied 4 and 5
+for the moment, pending Jacky's review, though I have no concern with
+them myself.
 
-Applies to all three patches that you sent. You make zero effort
-rationalizing your code changes, and this is a problem regardless
-there is a bug or not.
+Thanks,
 
-Br, Jarkko
+Andrew
