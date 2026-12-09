@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828699;
-	b=d42kuxgRXj1Lu2qq5R3ipqy+bAWyzNKqSpRiBgic3y2RbHH9FEIiCKJxoP5E+5hdsOxE
-	 p2PLgXc8FNNunApV4RujbQyY6SOBBdz+yzG6UuA+2b6PD0zwV+P9wuxycBV/F7pj0ORbo
-	 G0JVGSpf3zXPFjN/dWOBvAgaDKubXp2MWZyhYuZ83fBVbF/tD7k7oKNNak6Vz0ParX0Qi
-	 v7IAOruR614ajPfBlpAcAGleGbWLM4HKtQQc/rUdVjqs+V6nmYKrvnhyV9eosemsHkpJo
-	 KfBBCoJiS74rJcmjTvMHZDqle2iYoTjnuWoWWV/x3eIPWoqZR4a+QqizOKN1zb8Vqww==
+	t=1796829053;
+	b=OmNNlYlW57EyPk5MsDUoUGp7TdO6fRqSry/t7i9ISgERe6izYpf8pV3jypd098zHXnmk
+	 ea4/mBKhT9dJZzlLA8kM3eETyetLr94BSPj+tW+GRQZH21gSE43MqY4UFMVO2amImQCv6
+	 TNRVgTq8JNgb49pnJEl56RkkNk+Yjd/Bx9ibp7mj7CAJXfAbSKzd2NNZuqjyuWGZl2gXg
+	 W0FjUY/o4DPEb+oGQwy4havqOyDj1gGFs9L4LV2IEWNNkbJEdmp3YHAUxc2QPfFkHqau1
+	 s3rIFbU/MDb4/siW30G12hR8qn1LGTodwY8Etxhlw1eB62NDMNFIqXUK7dGO4lXC+Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828699;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=9k5yvMZvQmyDaNrcs4fOlGgah9ZSeK5TK+DRpoK5RYY=;
-	b=vYYBebdZMAEZq2V5m39mB/A2gMmSJnz7jXh8sN7ZVfCCxr8HUkvEov7cBpGq4hoT3Fua
-	 ldu4QOkOxs6PtXACPcrIqmNr4vsyJTUzraptQLHgeXtDVzIWUghPode5wCyRmTeIqrZXh
-	 JiWPVsNZS+ZrTNHQ6lgGfGzATcI5QyK1mBYAOZY6Z+Ee8Pcjb/3nQ9pJ97AUPoXvD7VkN
-	 5G7SDi5v+yq+1HYaBNsycTXlYiSyBP7ygUGHQ78E5QQNKQGntIEHNAIlgzjvZDs8REf7K
-	 jqkIHl9nSfCxv7BZsIixnXJ16+bhpcbNp/9zv7hs5xrvz/n6myxl4c5ic+3oEW57KvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829053;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=H4eazKOodTKHv4isIvbWvzUm0/BiBgq00r34Sgt+fjw=;
+	b=r7bAE4ydLJBEN/7Vs5U+o0+eSHmg6Q3u4c/x3bBCEbnUVPmJM4fvIJ7iZaHH2hOJKOkj
+	 6ngrs01ymHX4p93a1hqNAI8psDE/yLjNl5/ELRWAriSxkHHlIxMqeM4uG+icsb4Km2/Lr
+	 lsb+NKlE+xW7YaDotptA9/KLa0P7V95etJuXua7s7ntTyIxuJotSUQcd468xfqJXFUBDE
+	 E1ICfK4wLZXoO1hS658e6aU0FMaVEEFNHWyQ3wUKofI78T4twwI39eRhAKsZ03YVOngJB
+	 Znd6RfEohKDF6vOUJzxjP+2hVjT7HOh6H44NYVzj4rHNf9rFTMVwcthEiixmxSne8Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcXO2Ajr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fr1AOJ7G;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F16606A334
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 15:04:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5563E606A32D;
+	Wed,  9 Dec 2026 15:10:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5563E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcXO2Ajr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16BE51F00A06
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 15:04:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796828699;
-	bh=9k5yvMZvQmyDaNrcs4fOlGgah9ZSeK5TK+DRpoK5RYY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=VcXO2AjrxJZKxZk9jWLdnF7OH2TbnqXnWtFYs79OLDjyEdsuQ4K2UlhwR2YNP+JKX
-	 M1052Sx29+B4gLJepdMaOVYHORHHyDMVvQmvp09oXEiN93A/+jr3JruGl3sg3RzqdE
-	 4vCfkyl3ZxTFcNahWA1zdmAq2nkN/gvgndNm3l0OKAEusoY7DWpjoIBv4eJBoIVfEU
-	 OdAqqm1EPSTh/PwKRiJOXah3VKPMljzrUK7xd3h5Ry1OVqVWV5CEk0dXDHtmOdbgFt
-	 44dYNx1dpbeoCythtdtvTZC/kIHH9GqKLILrfEAU5lnqD7dIJtiJRn2kb3Ogy3PsJW
-	 AF08gtj0anlZw==
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5587af3de8so166520666b.2
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 07:04:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFsEALp0390COrPr4o/48pQBuehi5qMidfxom1MMb1aU54Jpg6iZR6DflNqTy+0QMlHBDTznoY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGaEZDLoAkDNtszjQ9NQ4Vmh05RSgvRmfduGknRorsb8rOL8OQE
-	jgJsu5/jWzCtwrWBOMYVMwne1e5qNjwh9jYvnZOPij++UWBjVJedWO12vzib6SROnA8rJG0/EEC
-	41EDoPhBsCsfMpSoH32gn4k5LFL25TuQ=
-X-Received: by 2002:a17:907:1610:b0:c51:37ec:380f with SMTP id
- a640c23a62f3a-c5595e02372mr252248366b.0.1796828698032; Wed, 09 Dec 2026
- 07:04:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fr1AOJ7G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796829054; x=1828365054;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=H4eazKOodTKHv4isIvbWvzUm0/BiBgq00r34Sgt+fjw=;
+  b=Fr1AOJ7GloIRvqK+Rbt8U9QWw7RU1rp0OK93XOEAWYjLgDxIXwUd9iei
+   MxvRmcGbRL9UmbbAWpWP6tE8BpZ2NM9himarwe1Qo3WhT6R27XihiE1XX
+   kmoQoVHO73zqcfQr9U+I7mbSU2HUmjLWJ1Vp/4DftafED0zvhMbRtrFCt
+   zJOS1/STlLvmXDRsm2kKPq9oBxZCL8WSuHm524ci8sxmUtutzEkqj3iIJ
+   Cr3TnODqdxE+y/8njRaGO5NtrFZQG0Tj4+1Jqp1VxxsSAeM4KOoEcjehw
+   3oM+q9MWh6NmULExuBmN7i5EyosMhXSovS/kUJ1/QHQLmLpCask6LRw60
+   A==;
+X-CSE-ConnectionGUID: 8XUJeOstR1OBRndoP5+SRQ==
+X-CSE-MsgGUID: x2Qh3+OPS4iwfDrBU+mxdQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5809746"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5809746"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:10:53 -0800
+X-CSE-ConnectionGUID: ly/bAo/uR9+EpVZIu8owAw==
+X-CSE-MsgGUID: 20X9mAJlTq2JsSiyrG+MnQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15315131"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.67])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:10:50 -0800
+Date: Wed, 9 Dec 2026 17:10:48 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Potin Lai <potin.lai.pt@gmail.com>,
+	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>,
+	bui duc phuc <phucduc.bui@gmail.com>, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] gpio: pca953x: Re-check level-triggered
+ interrupts that stay active
+Message-ID: <axlveP__WUTct3uJ@ashevche-desk.local>
+References: <20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,73 +83,49 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260713180153.2728382-1-yosry@kernel.org> <20260713180153.2728382-2-yosry@kernel.org>
- <CALMp9eRhWq+MXj8zax8hS48eZVE031kctfa=SC1ngT31iBtC5w@mail.gmail.com>
- <CAO9r8zPe0ONLFaL+ZLM4qs=8EeUzd+Gn+vzsOxryga3SsK4e7w@mail.gmail.com>
- <CAO9r8zOrCMqBSnxqxnqj1M1Mmr5wMU0H9uVeNuOYKLwhvQA0Sg@mail.gmail.com>
- <ampnK2k6oL79wCzV@google.com> <pg5doltrdhj45rsp2m4s6dnxjar4cz4i2yw2zsx5zxlkbhbrbo@pcxyzlxpjmru>
- <axlrOlWc8FdNKXr6@seanjc-mac.roam.internal>
-In-Reply-To: <axlrOlWc8FdNKXr6@seanjc-mac.roam.internal>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 9 Dec 2026 07:04:45 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zPr4GVQKmVDfLX5=ZqS8KPqvxsTh3Bn6235FSHeffBA=Q@mail.gmail.com>
-X-Gm-Features: Aa3M54oHYdhMY18IcobcTAbyRgwIsWaUA_XMOn7v-EfvSqgWxgpbky_wMqzkUPI
-Message-ID: <CAO9r8zPr4GVQKmVDfLX5=ZqS8KPqvxsTh3Bn6235FSHeffBA=Q@mail.gmail.com>
-Subject: Re: [PATCH v3 1/2] KVM: x86: Check EFER validity on KVM_SET_SREGS*
-To: Sean Christopherson <seanjc@google.com>
-Cc: Michael Roth <michael.roth@amd.com>, Jim Mattson <jmattson@google.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, thomas.lendacky@amd.com, kraxel@redhat.com, 
-	joerg.roedel@amd.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-> It's 100% an invalid usage of EFER.SVME=1, it just happens to be sanctioned by
-> the architecture itself.  There's a joke in here about this having a lot of
-> similarities to the current state of the US government.
->
-> Anyways, if we need to fudge around this in KVM, then I very strongly prefer to
-> strip EFER.SVME on the way in, because I don't want EFER.SVME to be set in
-> vcpu->arch.efer as that gates all of the nested code.  I.e. allowing EFER.SVME
-> to be set willy nilly is a security issue waiting to happen.
->
-> E.g. if this only needs to be done for SNP:
->
-> diff --git arch/x86/kvm/regs.c arch/x86/kvm/regs.c
-> index 3621f1a47d37..89082350602a 100644
-> --- arch/x86/kvm/regs.c
-> +++ arch/x86/kvm/regs.c
-> @@ -580,6 +580,9 @@ static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
->         int idx;
->         struct desc_ptr dt;
->
-> +       if (vcpu->kvm->arch.vm_type == KVM_X86_SNP_VM)
-> +               sregs->efer &= ~EFER_SVME;
-> +
->         if (!kvm_is_valid_sregs(vcpu, sregs))
->                 return -EINVAL;
->
-> or if we want to smother everything for stable@
->
->
-> diff --git a/arch/x86/kvm/regs.c b/arch/x86/kvm/regs.c
-> index 3621f1a47d37..08bce30371e6 100644
-> --- a/arch/x86/kvm/regs.c
-> +++ b/arch/x86/kvm/regs.c
-> @@ -580,6 +580,9 @@ static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
->         int idx;
->         struct desc_ptr dt;
->
-> +       if (!guest_cpu_cap_has(vcpu, X86_FEATURE_SVM))
-> +               sregs->efer &= ~EFER_SVME;
+On Wed, Dec 09, 2026 at 03:37:07PM +0400, Alexey Charkov wrote:
+> The pca953x-family expanders only interrupt when an input changes, so
+> the driver's emulation of level-triggered interrupts misses a level that
+> is still active once its handler has run, or once its consumer enables
+> it again. On a Rockchip RK3576 board where the interrupt of a FUSB302
+> USB PD controller goes through a TCA6416, this loses messages in most
+> USB PD negotiations. With the FUSB302 handling its interrupt in the IRQ
+> thread [1], the driver stops getting interrupts altogether after a burst
+> of USB PD messages.
+> 
+> Patch 2 makes the expander read its inputs again after handling a
+> level-triggered interrupt that is still enabled, and when one is
+> enabled, as a level-sensitive interrupt controller would raise it again
+> for as long as it stays active.
+> 
+> Patch 1 fixes a deadlock that is already there: suspend calls
+> disable_irq() with i2c_lock held, which waits for the IRQ thread, which
+> takes i2c_lock to read the inputs. Sashiko found it in review of v1,
+> which made it far easier to hit, and patch 2 relies on the fix.
+> 
+> Patch 2 does not cap the rescan. A consumer that returns IRQ_HANDLED
+> with its line still active storms on any level-sensitive interrupt
+> controller as well, and a cap would drop a level that is still active,
+> with nothing to retry it for an expander nested behind another one.
+> 
+> Tested on a Flipper One with the FUSB302 interrupt going through a
+> TCA6416: Ping floods from another board at either power role, suspend
+> to RAM woken by a single Ping and under a Ping flood, and USB PD
+> negotiation with an iPhone 17 Pro. With a 50ms delay added after each
+> nested handler to widen the window, v1 hangs in suspend under a Ping
+> flood, and v2 does not.
 
-I hate this one a little bit less.
+Do you need to add anything to the documentation?
+Documentation/driver-api/gpio/pca953x.rst
 
-> +
->         if (!kvm_is_valid_sregs(vcpu, sregs))
->                 return -EINVAL;
->
-> We could quirk either one of those as well if we want to make it abundantly
-> clear this is a hack.
->
-> > That would reduce the chances of other VMMs/projects running into similar
-> > issues.
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
