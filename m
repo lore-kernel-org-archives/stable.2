@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816979;
-	b=k6orlVRDkHTLixmqw6eqsXlQkBiGROSJ3h0PW80oqQm6bBgDCGa14Vikd71FUgox8WI3
-	 kYkkilXb8Ayx4YNFT62JrlxxuiTs3AVn4n5lBnDR6UvUBbps49OAyylo/BC5R79g3UUpf
-	 vnKGCXrmyY+RQZFxcj1jOQl/cCO/l1jWh2cc9Zlg0EqZuT1UXQPdqQKnjThlTkEKue2o6
-	 bWEA5pyL5tZiU91LhQtxzZC3k3VgUZ0Kdr+6l+/MalpN1q4xlmR3Jvxk8gGmW7d9P4oNZ
-	 ca4UQlD6HOMbde61g6NqJUY0EMcCLa/DpySWlcig/emhkqiEdKgyAaQR2g8fJgXp65A==
+	t=1796817068;
+	b=yvQgOSq1O2qjbSoG0N2bQZehlzvcJjmtfJsQyG0g3X2BEeRsDnMV0WjfWyvcQlNTBQPg
+	 fMbRND6I1eex8WLvjmwKT2F6ccE8cx20IFQ3eiIMp2cjDL81HQnnPpYtnrx9qLJxMdHRd
+	 Ii4f07tVkcLHIy9xDSR8jYSO/V/Q0i2zQRC2BPLTCN+H200nHiQwexVnWfEYq13tlyEiz
+	 nRmXpG92+QR2AFF2isDK26OpJWM3/Jdr2APRlYYxBBdUnpg1YMSDO22LSFaZsP2zvCFsw
+	 CX4l4/z6AhgAtTNZHRjeY+LfO5NRRu8/mEMd0M1RrTuQBoToG2hhdb4kc9/cKmjxgjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816979;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xhFIx6Zqeb8WmSRNHQVThR6iuP49WiRxhsmilxBngP4=;
-	b=K0CDASXZNjM+YTD3/rp3F2UYcenWjHNGUO1HMQ9ATfwC3Rn8eFzHHBZUGFsgeEQOKIAd
-	 nITpSvwxK0XeM0si9uHX5Fovgfehew4w39IPpgwNVx23WpegQQcKQQOD48tGEOgDnXvlr
-	 JrH2LA4HAvUH5q+3McTNp/VSbhSjc1QKWIHhTEFFDgLmRVXL6zj8ZI8uj6ySq0/MySTtu
-	 DObu91WzkuDYI1w78bOjgwSLp2ZLqLAVRHFD7iH30zenq+6RlKjb6gN0zY2bM2+Y5uKCI
-	 aU4g7W3LFAKDwPOOua7FcMLNyHI00n0YgT5YLCZx0bjIvNi7NEecTtTB+nu4aD4IKmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817068;
+	h=DMARC-Filter:DKIM-Signature:Subject:Content-Transfer-Encoding:
+	 X-Original-From:X-Mailer:From:Message-Id:Mime-Version:
+	 X-Lms-Return-Path:Cc:Date:Content-Type:To;
+	bh=Coj0ftOuXMhpB/ncFbYoSxaQGWg6INfK9n2eq3NCuYU=;
+	b=zmtCptftMS+VB8WWncMhE/oxS8F+2tU3GZPYueS6bFqD/YJLgZkJjC3GwGZ6E+0SYwRx
+	 qbRraxn1lHCgF6zgS5erPyQy+KR1Re/SeAJIpKSD8zZFyPGqs4HAloQ08sPNWOKf16Nt0
+	 Z3uFcMAeuF0wDFfvPd0IzeTRGwlXz8rEB1B+n/6woFI5F/7ewJi/EbAvHknBHP0y9v79I
+	 zhHSmm4wq0/6Ige+yyi2Fyn1KV9RutuM1A6QdlsYBYFvkcfhDEEBSs/ESoD5X2W1D50Ul
+	 p0vfQA51lrEwk+y69zPpsX/9rAgZgziYUwBy7+cO85G4q+NllrUTZd0ZOw+6OTu5/jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0J2cCtB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=avWEKnr6;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F7C606A32D
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 11:49:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16CBE606A31D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 11:51:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16CBE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0J2cCtB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F321D1F00A10
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 11:49:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796816979;
-	bh=xhFIx6Zqeb8WmSRNHQVThR6iuP49WiRxhsmilxBngP4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=b0J2cCtBzi9NXbAB+SPN72EAkO5bRQfrsj4TlbV//onqteDl5UqwLBlqb7WCRuTrX
-	 7LCXy403DsVTiC9WPgJUwxTjjW9KKxXOMKNCdklamB+iwm6B7nTtlfD4CPJOosUJXF
-	 DKsFV40nzlKvOYPIfe9SAbg2A/ENHKxv7lTcDV5GAa4mmUxl0eFunne75gDWGCDjjy
-	 6nUHgoIgdb3GGkgRhbCbE+0uIYnZ8hBbl3eqTiDy3hVab4zcKRLRWy2Ww6X92VxHcN
-	 H7J4eWL+FA9Cfe3RoJJg3Fxm6gNzxiG7Hv2hKyOc/HlT/VP+gTtTcaTjhbgTCywEra
-	 SdoEfFYQpIHPQ==
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c516a192844so106497866b.1
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 03:49:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE61fdMS64+MW8BDcfjQSHwysL5qDaDbIoxi3BRFRGbTzk+A7RhxLQ23mWCckcrMaNZZXWe4mQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/+zZLMgutJ2a4u9BkMMQiLsSodT/Hfv8DAGc9JRZEP+tpTze1g
-	h0pvBHwtBWrV3/jvdKiHBC+W7jeV5S+5qUa2jVDt9sK8suQtFmKn7gkKuQd5oPDaEb6fiip4BoI
-	Q9J/DOU8gB4j20oXOqp6N0bBxKq/t4Bw=
-X-Received: by 2002:a17:907:c23:b0:c55:9bbe:99d8 with SMTP id
- a640c23a62f3a-c559bbe9b4fmr121906766b.37.1796816977582; Wed, 09 Dec 2026
- 03:49:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=avWEKnr6
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796817062; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=Coj0ftOuXMhpB/ncFbYoSxaQGWg6INfK9n2eq3NCuYU=;
+ b=avWEKnr6pjwTc2Iuf5oWJKDmjxyzv29KP6yR/WzQCnKZb6o1D1qT32kbzvG4f+Y2njG/2W
+ nSpM1YV7DHTr92yagVvUSg84ZNZbXPrzFhILsF/s3Qz3c6zRUk9hfF89KTbUy7E4i+dATF
+ 8L9pDr7podbaYAa6vu/pYC0bLBmPBmMHfu0TEEC90Q7mTnKlHe4FJ25ynY4hzdkqsKI78x
+ D2KkavWqxLBaeSWvtrp3EnI0EL8tmUbZZAokDxqLcfbHd0xazQUP01rcA9OCgqHpOHvV76
+ IbrbZ+ucB+HJKsz73kQaNYiUyLu9nf0Qbl9NqRpHDtljyllOZeLejqCB5wu01A==
+Subject: [PATCH] Partially revert "hung_task: dump blocker task if it is not hung"
+Content-Transfer-Encoding: 7bit
+X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+From: "Jia Zhu" <zhujia.zj@bytedance.com>
+Message-Id: <20261209115056.58598-1-zhujia.zj@bytedance.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,53 +57,103 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261208-ntfs-shrink-size-order-v2-1-ab7afffc5b10@proton.me>
-In-Reply-To: <20261208-ntfs-shrink-size-order-v2-1-ab7afffc5b10@proton.me>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Wed, 9 Dec 2026 20:49:23 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd8Xin==1XqB+b5mEbbns3ksZN3WEdo5jE6h4_mQjXq1Kw@mail.gmail.com>
-X-Gm-Features: Aa3M54o4zcgKJaqIUyZnE_8ToRl61eXscqaQFVc4iS5VGbQpBJPmmdhL8jR_3-E
-Message-ID: <CAKYAXd8Xin==1XqB+b5mEbbns3ksZN3WEdo5jE6h4_mQjXq1Kw@mail.gmail.com>
-Subject: Re: [PATCH v2] ntfs: write new sizes before freeing clusters when shrinking
-To: ernest.borowski.git@proton.me
-Cc: Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, ntfs@lists.linux.dev, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b1940a4+58e14c+vger.kernel.org+zhujia.zj@bytedance.com>
+Cc: "Masami Hiramatsu" <mhiramat@kernel.org>, 
+	"Petr Mladek" <pmladek@suse.com>, 
+	"Sergey Senozhatsky" <senozhatsky@chromium.org>, 
+	"Aaron Tomlin" <atomlin@atomlin.com>, 
+	"Muchun Song" <muchun.song@linux.dev>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>, "Jia Zhu" <zhujia.zj@bytedance.com>
+Date: Wed,  9 Dec 2026 19:50:56 +0800
+Content-Type: text/plain; charset=UTF-8
+To: "Andrew Morton" <akpm@linux-foundation.org>, 
+	"Lance Yang" <lance.yang@linux.dev>
 
-On Tue, Dec 8, 2026 at 8:55=E2=80=AFPM Ernest Borowski via B4 Relay
-<devnull+ernest.borowski.git.proton.me@kernel.org> wrote:
->
-> From: Ernest Borowski <ernest.borowski.git@proton.me>
->
-> ntfs_non_resident_attr_shrink() first frees the clusters past the new
-> size and writes the smaller allocated size to the attribute record.
-> After that, it allocates a new search context and looks up the attribute
-> record to write the data and initialized sizes. If that allocation or
-> lookup fails, the record is left with the old data size larger than the
-> new allocated size. After a remount, the inode is rejected as corrupt
-> with -EIO, and ntfsck reports the corruption. A truncate reaches this
-> path through ntfs_setattr_size(), and a failed buffered write through
-> ntfs_write_rollback().
->
-> Write the new data and initialized sizes to the attribute record before
-> freeing the clusters, and only lower them. The rollback of a failed write
-> can pass a size larger than the data size to keep the clusters allocated
-> before the write, so these sizes must not be raised. If freeing the
-> clusters fails afterwards, the attribute is left with more clusters than
-> its data size needs, which is valid.
->
-> Truncate the page cache past the new size after updating the sizes in
-> the attribute record and before freeing the clusters. Because a shrink
-> can now fail after the data size is updated, make ntfs_setattr_size()
-> and ntfs_attr_truncate_i_locked() set the inode size on error to the
-> data size in the record, as ntfs_write_rollback() already does. If
-> looking up the attribute again before making it resident fails, log the
-> error and leave the attribute non-resident.
->
-> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
-Applied it to #ntfs-next.
-Thanks!
+This partially reverts commit 1440648c0fee ("hung_task: dump blocker
+task if it is not hung").
+
+Skipping the blocker dump in debug_show_blocker() when the blocker is
+also hung assumes the outer scan will report it later. However, if
+earlier tasks exhaust hung_task_warnings_budget first, the hung
+blocker's stack trace is never printed (~21%-60% of hung-owner scans in
+our production logs).
+
+Since hung_task_warnings already bounds total output per stall, always
+dump the blocker in debug_show_blocker() again, while keeping the
+task_is_hung() helper now used by check_hung_uninterruptible_tasks().
+
+Fixes: 1440648c0fee ("hung_task: dump blocker task if it is not hung")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+---
+Link: https://lore.kernel.org/r/20261207051706.25100-1-zhujia.zj@bytedance.com
+
+ kernel/hung_task.c | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/kernel/hung_task.c b/kernel/hung_task.c
+index b8554aedc589b..04376028e7968 100644
+--- a/kernel/hung_task.c
++++ b/kernel/hung_task.c
+@@ -146,7 +146,7 @@ static bool task_is_hung(struct task_struct *t, unsigned long timeout)
+ }
+ 
+ #ifdef CONFIG_DETECT_HUNG_TASK_BLOCKER
+-static void debug_show_blocker(struct task_struct *task, unsigned long timeout)
++static void debug_show_blocker(struct task_struct *task)
+ {
+ 	struct task_struct *g, *t;
+ 	unsigned long owner, blocker, blocker_type;
+@@ -223,14 +223,12 @@ static void debug_show_blocker(struct task_struct *task, unsigned long timeout)
+ 			       t->pid, rwsem_blocked_by);
+ 			break;
+ 		}
+-		/* Avoid duplicated task dump, skip if the task is also hung. */
+-		if (!task_is_hung(t, timeout))
+-			sched_show_task(t);
++		sched_show_task(t);
+ 		return;
+ 	}
+ }
+ #else
+-static inline void debug_show_blocker(struct task_struct *task, unsigned long timeout)
++static inline void debug_show_blocker(struct task_struct *task)
+ {
+ }
+ #endif
+@@ -238,13 +236,12 @@ static inline void debug_show_blocker(struct task_struct *task, unsigned long ti
+ /**
+  * hung_task_info - Print diagnostic details for a hung task
+  * @t: Pointer to the detected hung task.
+- * @timeout: Timeout threshold for detecting hung tasks
+  * @this_round_count: Count of hung tasks detected in the current iteration
+  *
+  * Print structured information about the specified hung task, if warnings
+  * are enabled or if the panic batch threshold is exceeded.
+  */
+-static void hung_task_info(struct task_struct *t, unsigned long timeout,
++static void hung_task_info(struct task_struct *t,
+ 			   unsigned long this_round_count)
+ {
+ 	trace_sched_process_hang(t);
+@@ -274,7 +271,7 @@ static void hung_task_info(struct task_struct *t, unsigned long timeout,
+ 		pr_err("\"echo 0 > /proc/sys/kernel/hung_task_timeout_secs\""
+ 			" disables this message.\n");
+ 		sched_show_task(t);
+-		debug_show_blocker(t, timeout);
++		debug_show_blocker(t);
+ 
+ 		if (!hung_task_warnings_budget && !hung_task_call_panic)
+ 			pr_info("hung_task: further per-task details suppressed until warning budget is reset (see sysctl kernel.hung_task_warnings)\n");
+@@ -351,7 +348,7 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
+ 			 */
+ 			atomic_long_inc(&sysctl_hung_task_detect_count);
+ 			this_round_count++;
+-			hung_task_info(t, timeout, this_round_count);
++			hung_task_info(t, this_round_count);
+ 		}
+ 	}
+  unlock:
+-- 
+2.39.5 (Apple Git-154)
