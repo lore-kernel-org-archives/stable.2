@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.171
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796852378;
-	b=svG7t6Y3Vveu/Ep1sm7GzxqJb3maZ4FNMocqkKK6o0TrROJ0UGvaso6th9+pXEm4Gt/H
-	 q0FCqm6DijqMCW8hfjOJmjHV+I0/yDCs9YCPed/31ACXxtxp9NY7mheXWP+JXu09Kjq0y
-	 4bs9xhr4OoeuqFdekUR+itdvOTC+zv6KfKGrwK/sRoLUXafoeUMvhzQ3Lbue34nBEV9P1
-	 vvyj27d5fJtRO38/j56fpHy6IqrRP0/xOamG0q2/mDsDgbVc8PTqv7/9kkFnsRGvbXSZo
-	 +Eefy0eFwCzfstb20rGbS4r2iiXZwcibcq0riADJIszdgH908150XtmWQhhkdSeakvA==
+	t=1796852472;
+	b=ODeCyG5FCW6JxtSx/MGBOYk+O1pL+wTnI9xtQj92lv6V6O9ScWbOZaSjVSoq1E2uiSc3
+	 RuglmhxjWDQeRqG9m9WJtO25CZEKY6//FGBvGpu6hlve9ZLPEQjrYlO5GQEN5DR9HsgYl
+	 OED2jZe6SAZDUsDliwLGbeL07RZxt152OGdj+DihYpCsc1QzPLCWAbzVH1/yvlLGLMsD6
+	 avSKmHPz1heQziQk420d18O11k6UPSJ38t9LuSp+fnkg76Nj7BK/ED+RustztAl+P67wZ
+	 4udF1FISkoZTynKuGeV7Eg+FGzz4i0CZoODeRu2HPyR80Ik/pB7G5iaLVf6HSO0zQVA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796852378;
-	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
-	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
-	 X-SimpleLogin-Want-Signing;
-	bh=DXrA8SrJJttKGxkNQuielQPNbGqXVo7P9WtHnEkTPOQ=;
-	b=AN6iG3UxQt2U9IXIKrSU2ad2/O0e1AUmf7gzsyRiPetGg13Ec4MpmitXb3Qsxx7l95AY
-	 VOO6IpWFCvo8mfQeqBHhO0REWOeBZjHtFUZw1NrbOW1Gh0WDrU2vNYyOBZ1jf+4HHr6Jc
-	 imE5PLgsqs00xTKqJTB2waMUaHHKCtdFBvm/SlZXcfJjdJoQ3o5zR9nwi5UW0Oty3lT2Q
-	 8+XSSeDAEp9vMIwlI1LV/GDN68EJPXMPS3I9X3TM1favJYrNgxS71qIOV3WHNhMk8sUa4
-	 hW3dLJ38E9c+g59JlFMmboBKrdbZWXgkimhvhnFgzV/Wyk8/nqDsExLVadnbnnR2EVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852472;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zi5Wx9BnTxnOTmGZWmmpZjVhc/Xj/O4ids6xxwXD5Lo=;
+	b=f4GL9owrbyQ1EkjWoR796nKTDCZPBDKogNJhmUtz1bOeZjysqkT3jPhjsrVrt+fsTrPc
+	 6VBaJolb24ACyu9G3Tf3cxDwNY4tbu91rs9uhRP7kbW3b7eo915Pl9EXLyECSMCcnPSd+
+	 H9iZhDEDHqquZg1WLPEfANkNIy/6pKaaDtm1CNA1flBsXA1u4YLnRwl0BPvplDPWLtuJO
+	 xzce9nNDW/M7mrSDRu1Q+BgPgHkwARoedCafOopRib3rKD8uigRwtxC+8ApPzjeTXsAmd
+	 ncbh+/OBpx3LGeF+0fXvQLrj8JeWOitf7A0ewnzgGkI8xrenf6gwO6N7+oJBCIz60Tw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=8alias.com;
-	spf=pass smtp.mailfrom=8alias.com;
-	dkim=pass header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=jqdf4Ucz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.171
-Received: from mail-200171.simplelogin.co (mail-200171.simplelogin.co [176.119.200.171])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNurPjMQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6DCE606A323
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 21:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6DCE606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=8alias.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8alias.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD82606A31D;
+	Wed,  9 Dec 2026 21:41:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=jqdf4Ucz
-ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1796852376;
-	cv=none; b=DFYvbQ6+1wx7TwASYa0reBYTrXayUK4xpveLu08blEGXg6+N7g7W92rY7zZ45Gh8/YRh3EuixpLexGJ316Wq0xPKOxDbwd/lmR2XT6X+nohocnv5gVy+zCx/sgYrofoySyOaUZQ9uTZb9XbBNMGSrapaFuxbsfEXXYvIhwjOH6BzgiHASQcaGVEXCqiVz6kwbLcwIX3UqWUBoGXvZ+G0HLqorUop0qfYqWOUgRtKxR3faw0N8KY76Vs/8lBBm9QZ5CzVP49dZvpLSUrXXq39aJS3OvhDH13pSbgd+2V5MKZpG/7JwXSybI+A4rOZg71RGBph9QzRmJsum25y/rcLaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
-	t=1796852376; c=relaxed/simple;
-	bh=DXrA8SrJJttKGxkNQuielQPNbGqXVo7P9WtHnEkTPOQ=;
-	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=AGdoQ2C1MSNxR5URBR2tp4h3W7goPuhikdQO3Zmx+yuM98s7uu3aL3kQGA/1WdFd4UNzn8Qs5exO6BNzy6VWTnl6BujLLV7vZ9aCFRNT3tWCNHmc7bRBFQoJnfqKYsSUJjP3e8YlaAkgivX/9yLK0qtD2MqGDVkb/Th5wVvl/wLyUel/yVmyKNrajMvLuR0BnVd3gwi6ql73L3LslAhB4d7T151xB0MMeEqrkQHLS0nHzrdoZOs96eFBFGbWyVneZyPB4RXHKPZvW+K04Bgmn+gLPtS1ieX9cQW7PIoY39dc88qQdoKZluBXlP61k126DUa9gwamLHz5yo0JxWX34Q==
-ARC-Authentication-Results: i=1; mail.protonmail.ch
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=8alias.com; s=dkim;
-	t=1796852376;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=DXrA8SrJJttKGxkNQuielQPNbGqXVo7P9WtHnEkTPOQ=;
-	b=jqdf4Ucz0LbcjlTfQMF4/FH0Li0pts9wMSMaZ8Vl7vs/IeL5qlSIXY9GtlBvKg5c5RrCBk
-	YQzOerDephbDBS20bRHmyXVrCIeZKFnQPYDniy/3b+EeoOs3DWuZe4VEPEjv0qtcMR7DrG
-	yOAYJPFaYM/1WYIQx6TLLIWhwADA7JU=
-Date: Wed, 09 Dec 2026 21:39:25 +0000
-Subject: [PATCH RESEND 6.12.y 2/2] mm/early_ioremap: Sign-extend PAGE_MASK
- when aligning the physical address
-In-Reply-To: <179685226611.7.829265824136840032.1847888462@8alias.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNurPjMQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796852472;
+	b=WTD6bfhbE8E0Z7Iw1U3K6JHj9/RRU3vqMMNWDzCoNp0CM6Ln8JxtnjzO3rKQE8P8qosg
+	 Bf/gDOLy5QuTl3LFbaEiYdsZ4kjVlArirFtYoA7HZYe0Vjt5Yt/iym7qgcBOO1vR1Urot
+	 sFFwCjsf2A2DaGfzg/EWUcWPhkge9PgUD2fo661sjGBBOBu6VUxd+/wkQWf0XcHfVbc+E
+	 0gTRUSLwVbExTnscnbtLAovRx0A13ZT7af80QWZT1Vb+kJjrU+ro807QFN5h/h5KLgY6P
+	 ov4ryEI8o82OMwDMgyEqvsyPajL9PBh1MqsbsdHUcGkW7wimrAyOBtVik8W6lNvE8rg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796852472;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zi5Wx9BnTxnOTmGZWmmpZjVhc/Xj/O4ids6xxwXD5Lo=;
+	b=FiEEm/uIwNd1BKZptc8jT6N6H9vNw9Gwu9lIstlUUftoXnKCWknQ6JJnpXXztkCFJMUY
+	 SuOPYnA/z1pyuM/pRVaz+Uz+HDbsk/QBimKVHU30KyhRg12n0dKs+i3fsvAd62zX5A8Ef
+	 lCFwWYukkOjViXCuS2bzJwozohPCjW2zU/vaWiEzEp64QyY/GFQrG1e0FsReDEkVfEwCi
+	 lqKbee3Ii3eGwjaDPwfg5P/Fo3nXy3KxoeKSu9MeiOr8QTcqfoptgOsXMPY9QlqsJZhPU
+	 sokUVTmfjrS0PgbzTX6kk5zsKk2mIwtflL/vP0vPHpRtoYc7h4ia5P3H+FCD5crCNmg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E5A3F1F0092B;
+	Wed,  9 Dec 2026 21:41:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796852472;
+	bh=zi5Wx9BnTxnOTmGZWmmpZjVhc/Xj/O4ids6xxwXD5Lo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=KNurPjMQNO0I2f+XrtSBqmQjHzxl+BV/8FjWWNpTXkF9HGe9RHEuPHXXeUj/sLPJ1
+	 F+1WKDO4/ZH232rDt3gZf5vxoYZXtUYQT58V6KV0Tlt95kviWYZpRK2zylw3CiQ1dh
+	 6hGGcFVuO7jiJxQJZrQDQZLJfvo8fjHKHHaoRFQgPUdFyMSMY/nEabpULZ0Fgx74l9
+	 TchFyOUah+zyriy5DMihm6vZWrgEEn8JFjOgS5iMZwwtlg1KWM5Mm9Iq2MA+5UApFv
+	 PjRqwHq5fAG0LziSfMvZWGqmRo34Np+gpaAS1R0oGdcU6Gefu0CGkkL/vhDQUY2x4a
+	 Mi3t3WlJ1sN4g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 41BDB51BFB;
+	Wed,  9 Dec 2026 21:41:11 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Wed, 09 Dec 2026 22:40:53 +0100
+Subject: [PATCH] arm64: dts: qcom: sdm845: DP output must have
+ sound-dai-cells property
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,64 +83,84 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: =?utf-8?q?Radek_Marci=C5=88a?= <github.unusual340@8alias.com>
-To: stable@vger.kernel.org
-Cc: Thomas Gleixner <tglx@kernel.org>,Ingo Molnar <mingo@redhat.com>,Borislav
- Petkov <bp@alien8.de>,Dave Hansen
- <dave.hansen@linux.intel.com>,x86@kernel.org,Andrew Morton
- <akpm@linux-foundation.org>,David Hildenbrand
- <david@kernel.org>,linux-mm@kvack.org,Arnd Bergmann <arnd@arndb.de>,Michael
- Kelley <mhkelley58@gmail.com>,linux-kernel@vger.kernel.org
-Message-ID: <179685237532.6.643451226334241850.1847891663@8alias.com>
-References: <179685226611.7.829265824136840032.1847888462@8alias.com>
-X-SimpleLogin-Type: Reply
-X-SimpleLogin-EmailLog-ID: 1847891693
-X-SimpleLogin-Want-Signing: yes
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-sdm845-sound-dai-cells-v1-1-10b05e531979@ixit.cz>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CQAxA4auQrm0yUwR/rmJYjNOqNTiYKRATw
+ t0ddPkt3lvAJKsYnKsFssxqOqQCv6sgPkK6CyoXAzlqPbkTGr+O+wZtmBIjB8UofW/Y1uzFUZR
+ AByjxO8tNP7/xpfvbputT4rjdYF2/Ncy9x3oAAAA=
+X-Change-ID: 20261209-sdm845-sound-dai-cells-63d1e02cea27
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ phone-devel@vger.kernel.org, stable@vger.kernel.org, 
+ David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1317; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=W/DMymWmErmJ2FFImVbZjX1Q5Whh4Wf9doT6Msw3Mrw=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGcr24pw7eHtK/RarfIRRUUF/94YPrcwoMwkn0
+ N9vNbEX5TuJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxnK9gAKCRBgAj/E00kg
+ cldSD/9xmfJhhBMmgtTN8mv7TDOX7dSALF6xtpJqPYAIZJCYlnnRoaHF3OulFzlSxP4virsjdt1
+ dCDvSKF0ahdqTqHgvmx8eRaQX6lLgnHQ2WoEBZ0Mgy6wApT/GXFEmAI5I7RBjDTnl2dZToXfNv9
+ iCD1JYhDB9hj5A3NYy+nCdnRqAyOub+3wPONxeBa9jMgAcMSd2uoMXGFQwKmUgx2/oPf9f01+7m
+ M0nsGIjX3g52IL7GfFhw6c5OIJ2px64ODCInpL9IqgLdPLAgtVuHwtVUypOOjWufAV3KHp1B7iN
+ 3/2VGO7e0Wau8hMFqMx8ofjYn4/+1UiLOB5QVldAezmw7eguGqtKs5jmpNIdKQas3n3RSrHNB0C
+ Io1m4gpjTH2lCecAEGdzSmSJk0Nq0N5MTzwfuVawVTxHyUeGOXWOxOeVozAeNRWdqIRbfnqxQIJ
+ 1517Bic2Uyrwol6sazQzlmIh41R2yo2QGFJj4s18g0g4e3wZTqFsI4cxxH0tl7Rs7wOQxg7ZSJm
+ 0ml7rg3z908sd/R/DrBCpDZyAFCeXvrYm4u9w8glLc8tqKFVb8Xa6TDhoD54se1+Bl8JIOqs2eF
+ tOw5B+h0rmxl3SCJABiXYn3rt4haXCVEPlP3TvEuulCwz7+loXzipU6AP0r/yCAhVHvwUjY1q0l
+ 3ljtPDfD9l9isjg==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-From: Radek Marci=C5=88a <github.unusual340@8alias.com>
+From: David Heidelberg <david@ixit.cz>
 
-[ Stable-only fix: mainline is not affected since v6.13, see below. ]
+As documentation says, every DP output (excluding eDP) has audio output,
+thus must have #sound-dai-cells property
 
-On 32-bit kernels with a 64-bit phys_addr_t and an unsigned long
-PAGE_MASK, which in this tree is x86-32 with PAE, __early_ioremap()
-
-=09phys_addr &=3D PAGE_MASK;
-
-clears bits 32-63, so early_ioremap() and early_memremap() of anything
-above 4 GiB map the alias at the low 32 bits instead. Cast PAGE_MASK
-to signed long so it sign-extends.
-
-Mainline lost the bug when commit efe8419ae78d ("vdso: Introduce
-vdso/page.h") and commit d4a65302dd84 ("vdso: Change PAGE_MASK to
-signed on all 32-bit architectures") made PAGE_MASK signed on 32-bit.
-Those rework PAGE_MASK for every architecture, so they are not
-backported.
-
-Fixes: 9e5c33d7aeee ("mm: create generic early_ioremap() support")
-Assisted-by: LLM
-Signed-off-by: Radek Marci=C5=88a <github.unusual340@8alias.com>
+Cc: stable@vger.kernel.org
+Fixes: eaac4e55a6f4 ("arm64: dts: qcom: sdm845: add displayport node")
+Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- mm/early_ioremap.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/arm64/boot/dts/qcom/sdm845.dtsi | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/mm/early_ioremap.c b/mm/early_ioremap.c
-index ce06b2884789..ba0acdb72396 100644
---- a/mm/early_ioremap.c
-+++ b/mm/early_ioremap.c
-@@ -129,7 +129,7 @@ __early_ioremap(resource_size_t phys_addr, unsigned lon=
-g size, pgprot_t prot)
- =09 * Mappings have to be page-aligned
- =09 */
- =09offset =3D offset_in_page(phys_addr);
--=09phys_addr &=3D PAGE_MASK;
-+=09phys_addr &=3D (signed long)PAGE_MASK;
- =09size =3D PAGE_ALIGN(last_addr + 1) - phys_addr;
-=20
- =09/*
---=20
-2.56.1
+diff --git a/arch/arm64/boot/dts/qcom/sdm845.dtsi b/arch/arm64/boot/dts/qcom/sdm845.dtsi
+index 97897dd1ecf8b..c69fe753fabe2 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm845.dtsi
+@@ -4744,16 +4744,18 @@ mdss_dp: displayport-controller@ae90000 {
+ 							 <&usb_1_qmpphy QMP_USB43DP_DP_VCO_DIV_CLK>,
+ 							 <&usb_1_qmpphy QMP_USB43DP_DP_VCO_DIV_CLK>;
+ 				phys = <&usb_1_qmpphy QMP_USB43DP_DP_PHY>;
+ 				phy-names = "dp";
+ 
+ 				operating-points-v2 = <&dp_opp_table>;
+ 				power-domains = <&rpmhpd SDM845_CX>;
+ 
++				#sound-dai-cells = <0>;
++
+ 				ports {
+ 					#address-cells = <1>;
+ 					#size-cells = <0>;
+ 					port@0 {
+ 						reg = <0>;
+ 						mdss_dp_in: endpoint {
+ 							remote-endpoint = <&dpu_intf0_out>;
+ 						};
 
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20261209-sdm845-sound-dai-cells-63d1e02cea27
+
+Best regards,
+--  
+David Heidelberg <david@ixit.cz>
 
 
