@@ -1,78 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796807743;
-	b=TLB+MLGNocBgBk4ZloK7vzdCx+viy2NH8PZKpRXog0XN5KOmYQC5S3rQc4YVghyTGI1w
-	 rwgFp1KbncT1+4zVhrzYIJov7stMI2LikF7a2GIIJvObenj3EUaOm5+MW0lLKdg5m1nf6
-	 Fd5RJR+1/Ryfs3i8FniFdYjPEicEyJVwMWc+Y7TXwNzIwbHDwgk9C4OUWWSke8RmiLcXq
-	 F4V4+ecikbZQUM+wuMjwIIj+kDeFN1tMUvlE9gfE/paTHN1ifeeKrw4qcSPCZThK42EDb
-	 qQ3evb++Jze9YkrWCuSm7ta7FaIgFqDItfTw2agJ/sWad49KS6ZuKk7OdA0KblyZnRg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807743;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=WNNiDSnfZn9qBA/3tFEKLt7nP4NpTYmTiM1WHLXXulo=;
-	b=ac71qDuIBcDqFj5hp26lWACGvmW8R09t2Nwdf0GqBXqr+LeYanc6MiHtV3opWBSQUF87
-	 jGZhYPGqsi9BmwkothbB9xP08MtbLS8r2jj4jmFf9VDT1h0jnpaW/Te6HGzFUQWo6JW32
-	 o7AsVice2yjMcjjwxQFIk/qPMwbkenSaSu2JTww74vxiBki9II8ux/5VLmuzKrD3dhw6f
-	 uYkMFb64hko7ShMDuS7yNyJ0g2Ms3i8vRUWNI27iyNXXF8cAN8xyBcZPwN/3VTE7SSj3c
-	 mLXxJV5kcsX599Isu5lNtj9dV8hHItN+yqJ+LimUB7QaD64Uxz/Vcwx7i4XoXevE0jg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ia8K7PHk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F751606A31D;
-	Wed,  9 Dec 2026 09:15:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ia8K7PHk
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796807743;
-	b=WneD6VFdJVD6B+qAu9KhaDv3ruiRdodl2xittk8spy7ShDU8Yc3S9PO8a1BrFAmmZN8n
-	 fjcNijTGQumhePK8o2xvMbv8wQTkbh/L3r2E1oFS7V7cV58I7uxHpKT8mD+vcJ3qPyOY4
-	 uw8H1q0ttRsBg5x+6DXjgvF2Z1v/SAeL4zNs2cveKEz39k1viRnknklURIF04WFA+uCsk
-	 cRVRoWhXwWD0LWgmycvXMcaPFff32zi9iUVCaYutHr0k40pfwcALSbwTBHff3ebT1mjtZ
-	 e3hg7XDQLjfSQm7jumsIOun76jUos+nXfzQhrlgAah8yyBmEtL1c5yemaPamts4wgZw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796807743;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=WNNiDSnfZn9qBA/3tFEKLt7nP4NpTYmTiM1WHLXXulo=;
-	b=UIwWzN/mZ+eDd6GSJh4A6CIYHKIpqlB8KCw3yNWTXxdF4SnUN72+mJZakEQ+Xm7KgclE
-	 JoNz+q3bYazAdE2PB5oQyNyya9I0bH+iGrocSiBhbXSm+5o0CVyZ4496bdhfYCFcpqrel
-	 7D1UM0/Zg0WpiAP+UoDqos20GDgXQcPmJt/JHgGKygSyWady0O7epYpItiknAomU7WrZt
-	 6SKi85y2o5kiYBcMTTg/uv3xbg5kV4+KDo22ix756scN/HVQgywD3rYQFNP3CmtK3WgyX
-	 1I8TVHEo1f4UuwvfvR8Tn7Pa+fUpSEkaPS0ktAkF76gxqOTgSVit4lBLSBcCGeOpNvw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796808075;
+	b=Q2pgAJo/gbAbPeAlxXnLrLpfW914KFSFnxYp8ZIpzWmr/orY+pJmF0B7MUYbvmYDNrUD
+	 OdawrcTDlnxAPk6Nei+f4NbB7/V9TkiXicm8Kt2Ol+m4r/RvAIsZXuvKGCiTZ4OPS1iel
+	 07/aYjYQKNUUXpeoxmNxHW962r3RAEskkOXjR/uyii2EkSRMGDOLujlbczsHXfagS9Ack
+	 w6mHD4jI1E9/+0+EiE92eJDaKZa9Fef6Ob0p91SMh815shkAN87omZW6IR0OaV1Dph1Qp
+	 4OfU+03c3CG5vuoboLImuDhG5kTsWqnDfSKfllPpE0Hs7VoZmINmkT7XNvsYbNw+ZfQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808075;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ovaDaBgjBTUSl4+cgC4r1ckgZeIoFJOnRkAhvtVboMY=;
+	b=oqCNqxsSN94XEAVxlbLJvadE40lnV++GxfSygddy8tyNQI+80kDeKZ7pFnmGj5J9Rk9j
+	 +4qkKMycLGfjRmNGkVTFXnpCwg0wlNJkIDED39FTSF8TgYik7BDK0cB1YVNrfzrpFtdEI
+	 t6TU2BmOzhCGvUPhZ++gGeDMmTasdTpsqlvGxyejsmO2MPSPiqJwpqUI04zEeLWBPmR1a
+	 at27Sccab25MYoWCIPTT4aXPbaG1iojN5S5cvkFq/iI1mqMYavf4yH4RDQKmj6M/yTBjt
+	 Unx9vRXuvgnjwbhKES99agxRSp4MZ8RVQQKA5cZfy7lPCzsO12WEYPVQs1vM+9QKuQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ionos.com;
+	spf=pass smtp.mailfrom=ionos.com;
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=DVqpZqKs;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AAD3E1F0092B;
-	Wed,  9 Dec 2026 09:15:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796807743;
-	bh=WNNiDSnfZn9qBA/3tFEKLt7nP4NpTYmTiM1WHLXXulo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ia8K7PHkROnnARm9aNf9KoKTUqIMfXx5mfC2uVVVsAfbrFZ5EDINme4y/UDTIJ711
-	 8ho48Mj9cgG8E3ay0owN/ux11mqIOeoZX4Ydq8ESLCON4zLxEb8Bsj8OqREXNM0UE5
-	 o1dgE16IxObGTjzotl1s5knAZ4t9z+qWJVu4+ju1jAPOa2sNOMevIt0vDB/DzwM2VG
-	 3j9QE05msnru9aT8Jn593yTb+veByu5WW5WB7WEsVYlZyug7cstIO0IypHwLSzVGYB
-	 yLBF1rFJZXHW8d57w+q5N0NGJ2QlWA/mL7apropujAakCDGLGWJ0iQsh+FB2RvKSOc
-	 oI52NfAKWn8sQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2DCCE517EA;
-	Wed,  9 Dec 2026 09:15:42 +0000 (UTC)
-From: Ian Dempsey via B4 Relay <devnull+i.ijd.io@kernel.org>
-Date: Wed, 09 Dec 2026 01:15:42 -0800
-Subject: [PATCH v2] drm: panel-orientation-quirks: Add Chuwi MiniBook X
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4354E606A32D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 09:21:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4354E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=DVqpZqKs
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so5326065e9.0
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 01:21:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ionos.com; s=google; t=1796808072; x=1797412872; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ovaDaBgjBTUSl4+cgC4r1ckgZeIoFJOnRkAhvtVboMY=;
+        b=DVqpZqKsthe5fhrFgK4pyObZQ52GEf7XnmRYOBNDTRFzlts+Bswtr1g/qIRG9wCcYx
+         yheV4T6gRXmANQsYfMj8ihTYksOkv66904+TZsvugMNVJkoaN/cwLTvYii8XFHWhvnVd
+         eb6CwI7rGZIxYw2erZX/+d3c7EPTmP6wURlceZ9M1WW/Lp6CF4qt+r8SQbTc33EE+/Kb
+         t5TpO+I9KCA7hCV0NFB3BQV7rrndT+FYUAVVCxbdHMRiMnRSjoU0XDORGSte2pRdCUA0
+         kEYJ7CCGnKn+BBH3Il1RLeHk9pwEQAIQR3YvJjtnWoxsBa3CjVEcuyG+JD9LK+ZsSazU
+         8z7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796808072; x=1797412872;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ovaDaBgjBTUSl4+cgC4r1ckgZeIoFJOnRkAhvtVboMY=;
+        b=tSBetG07/xaTJ8fybLT/wf3kfd/dXsUoSE8zoAw5yRMHpzlcqJIsZP3p9CBirU8gxI
+         RIW1CfaK+w0yy+6mzfq90NPT0FC9t0NOBbGZ+EfqnmqcHSB2AWDiUv+QJRhgbhu+0sLZ
+         AV3wa4BZ42z473jZNgfZYuShFn2bxVm/yrl5J7j2QQKLyw+t0C5nj6rsORiaAdtg6sfq
+         Yl81m6AVTXfjuwCJIbdeMXhu0Qp6uKoQPnXw7NNybl4RpwHrb9TWzNqJ0Rx5nGGJrFIm
+         HYHHZrvNDeceYD1SoEDXCuGYtNwVMKoi8MV/AX/hSLf3Gnbo2KOhVk3GOsjl06uZ8pl0
+         d0rg==
+X-Gm-Message-State: APuU4Z+Cxs4x+6BaQ9CYG3/DoGNbkdseA2Bh3xu2yiOPRuWmwxKUGf6/
+	sEPtXEPtaFr2D3qsPRJit+jMBh9ITWvkT9sfmFu2BSq5NsHtOJiliSZ8Eg3iA0KvnLg=
+X-Gm-Gg: AZFdTZeKa2mu/osoUQLXgbcd5vDOIezYoDsTdU9wo7DpPzPG7MWiB8Ebf0z3d/qPrcM
+	2ih+0gTTu0J6lhV1TkQlNWVeKewHPmtxRewqsUyY8l4/r9lFuTEY2MKfAHkwKIW9dBz7UjPkue0
+	uksBHjRZH9RIE8nX7Fr6Qn9Mz3fnUBVw/TQL5K6gb2ukYQfzjl04prwjWsmZ0inXKzMXqULQdKC
+	EKkD6QJNmFo6Ad015rEPJIkiuZp6ja6+BK2jsc2OJ6iKt2xh/muGVmZRhn0GXsftbz7hdRqFwnZ
+	CVlZGRuIFwg9C6RnknGkyBWojX8+rO19akvK5jNtTJRJDt34TEuRrjNu555JDmLHBIvMo6qwd/W
+	p9W35DUCmsNzPxoM2x4g2oZFkjklHbp/mEKlODI9K24znTh5T7ZzkvhgVi2l9V535R8dble8w94
+	ql5qaSFFUJGaiusnwS7FwSQBcw/L5fWSA+codmbNKuDAoqaQwhcksjfye9eWlnHobouwslaLr0+
+	/RMqlHQesvmNnQUz8yltsrh64AbgJHy5agdw0h52rhD1GyPVx4r2ZoNPPEvLMoZ5E/lQC0suOzG
+	meJLzLwcUBsX1BKK+epFM8MZJBa9EH+PtdH1XtY4yiEsEzVLiLQ5/gnLYX2OKVAdf9Dk+75Pear
+	6Wfdc1ws+W5aT3ba6+0qkyq1/yC4uzYw=
+X-Received: by 2002:a05:600c:81c9:b0:4bb:6871:8f21 with SMTP id 5b1f17b1804b1-4bc0ed52ca2mr37386485e9.23.1796808072511;
+        Wed, 09 Dec 2026 01:21:12 -0800 (PST)
+Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5affsm5096072f8f.13.2026.12.09.01.21.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 01:21:11 -0800 (PST)
+From: Max Kellermann <max.kellermann@ionos.com>
+To: David Howells <dhowells@redhat.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Max Kellermann <max.kellermann@ionos.com>
+Cc: stable@vger.kernel.org,
+	netfs@lists.linux.dev
+Subject: [PATCH] cachefiles: don't stop the cache when a truncate is interrupted
+Date: Wed,  9 Dec 2026 10:21:03 +0100
+Message-ID: <20261209092105.2271710-1-max.kellermann@ionos.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,86 +96,94 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-minibook-x-v2-v2-1-6b7a1a93b69c@ijd.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNL3dzMvMyk/Pxs3QrdMiNdY8tEI0OLJENjc0MLJaCegqLUtMwKsHn
- RsRB+cWlSVmpyCcgQpdpaAJtMHRBxAAAA
-X-Change-ID: 20261209-minibook-x-v2-39a218b13718
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Hans de Goede <hansg@kernel.org>, 
- Ibrahim Burak Yorulmaz <iburaky.dev@gmail.com>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Ian Dempsey <i@ijd.io>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796807741; l=2053;
- i=i@ijd.io; s=20261209; h=from:subject:message-id;
- bh=liYCIVT3J3j662+aLOmdBviBlTzBaMGA46jmIHPizf0=;
- b=K2CYF/bRVHlTZNLst3TNWLOAfuUUjX261YtFDkblt/JlYHt3YA2NJfWeqLCCGrKfA6+ljikVN
- 9O8Gc9j7+8YCcBQILpt1rsGGBelIj7toeLmrdMNFltqVqhA9UYuOwt2
-X-Developer-Key: i=i@ijd.io; a=ed25519;
- pk=59PwwNIHL2gReUEzF0nszVmEC9EPlp+2S5qVnhY+RgE=
-X-Endpoint-Received: by B4 Relay for i@ijd.io/20261209 with auth_id=1810
-X-Original-From: Ian Dempsey <i@ijd.io>
-Reply-To: i@ijd.io
+Content-Transfer-Encoding: 8bit
 
-From: Ibrahim Burak Yorulmaz <iburaky.dev@gmail.com>
+Since commit d68687564280 ("fs/open: make do_truncate() killable"),
+vfs_truncate() takes the inode lock with inode_lock_killable(), so it
+fails with -EINTR if the calling task has a fatal signal pending while
+another task holds the lock, e.g. for a DIO read or write on the same
+backing file.  Filesystems may also bail out with -EINTR when a fatal
+signal is pending, e.g. in iomap_write_begin().
 
-The Chuwi MiniBook X (CWI558) uses a tablet screen which is oriented
-incorrectly by default. This adds a DMI quirk to rotate the panel into
-the correct orientation.
+cachefiles_resize_cookie() runs in the context of the task that
+shrinks the network file, so killing that task at the wrong moment
+makes cachefiles_shorten_object() fail.  It treats every error as an
+I/O error and stops the whole cache:
 
-The match also covers the MiniBook X U300 (2026), which reports the
-same DMI product name and uses the same 1200x1920 portrait panel,
-mounted the same way.
+ CacheFiles: I/O Error: Trunc-to-size failed -4 [o=57f40c8b]
+ netfs: Cache 'mycache' stopped due to I/O error
 
-Signed-off-by: Ibrahim Burak Yorulmaz <iburaky.dev@gmail.com>
+The cache then remains unused until the daemon rebinds it.
+
+If a fatal signal is pending, invalidate only the cookie instead,
+which makes fscache replace the backing file with an empty one.
+
+Fixes: 7623ed6772de ("cachefiles: Implement cookie resize for truncate")
+Fixes: d68687564280 ("fs/open: make do_truncate() killable")
 Cc: stable@vger.kernel.org
-Tested-by: Ian Dempsey <i@ijd.io> # MiniBook X U300
-Signed-off-by: Ian Dempsey <i@ijd.io>
+Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
-v2:
-- Use the drm: panel-orientation-quirks: subject prefix (v1 used
-  platform/x86:).
-- Mention that the match also covers the MiniBook X U300, and add a
-  Tested-by from that model: on 7.3.7 with this patch and no video= or
-  fbcon= parameters, DSI-1 reports "panel orientation: Right Side Up"
-  and the console and desktop come up upright.
-- Add Cc: stable.
-- Resent on Ibrahim's behalf, with his authorship kept.
+ fs/cachefiles/interface.c | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
-v1: https://lore.kernel.org/all/20250708004739.9792-1-iburaky.dev@gmail.com/
----
- drivers/gpu/drm/drm_panel_orientation_quirks.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/gpu/drm/drm_panel_orientation_quirks.c b/drivers/gpu/drm/drm_panel_orientation_quirks.c
-index 813a204cd..1b30f6669 100644
---- a/drivers/gpu/drm/drm_panel_orientation_quirks.c
-+++ b/drivers/gpu/drm/drm_panel_orientation_quirks.c
-@@ -283,6 +283,12 @@ static const struct dmi_system_id orientation_data[] = {
- 		  DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Hi10 pro tablet"),
- 		},
- 		.driver_data = (void *)&lcd1200x1920_rightside_up,
-+	}, {	/* Chuwi MiniBook X (CWI558) */
-+		.matches = {
-+		  DMI_MATCH(DMI_SYS_VENDOR, "CHUWI"),
-+		  DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "MiniBook X"),
-+		},
-+		.driver_data = (void *)&lcd1200x1920_rightside_up,
- 	}, {	/* Dynabook K50 */
- 		.matches = {
- 		  DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Dynabook Inc."),
-
----
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
-change-id: 20261209-minibook-x-v2-39a218b13718
-
-Best regards,
---  
-Ian Dempsey <i@ijd.io>
-
+diff --git a/fs/cachefiles/interface.c b/fs/cachefiles/interface.c
+index 4a31904aaf0e..44f925ba3ac5 100644
+--- a/fs/cachefiles/interface.c
++++ b/fs/cachefiles/interface.c
+@@ -11,6 +11,7 @@
+ #include <linux/file.h>
+ #include <linux/namei.h>
+ #include <linux/falloc.h>
++#include <linux/sched/signal.h>
+ #include <trace/events/fscache.h>
+ #include "internal.h"
+ 
+@@ -152,6 +153,23 @@ static bool cachefiles_lookup_cookie(struct fscache_cookie *cookie)
+ 	return false;
+ }
+ 
++/*
++ * Handle a failure to shorten the backing object.
++ */
++static void cachefiles_shorten_failed(struct cachefiles_object *object,
++				      struct file *file, loff_t new_size,
++				      const char *what, int ret)
++{
++	cachefiles_remove_object_xattr(object->volume->cache, object,
++				       file->f_path.dentry);
++
++	if (fatal_signal_pending(current))
++		/* not the cache's fault: discard only this object */
++		fscache_invalidate(object->cookie, NULL, new_size, 0);
++	else
++		cachefiles_io_error_obj(object, "%s failed %d", what, ret);
++}
++
+ /*
+  * Shorten the backing object to discard any dirty data and free up
+  * any unused granules.
+@@ -175,8 +193,8 @@ static bool cachefiles_shorten_object(struct cachefiles_object *object,
+ 	if (ret < 0) {
+ 		trace_cachefiles_io_error(object, file_inode(file), ret,
+ 					  cachefiles_trace_trunc_error);
+-		cachefiles_io_error_obj(object, "Trunc-to-size failed %d", ret);
+-		cachefiles_remove_object_xattr(cache, object, file->f_path.dentry);
++		cachefiles_shorten_failed(object, file, new_size,
++					  "Trunc-to-size", ret);
+ 		return false;
+ 	}
+ 
+@@ -190,8 +208,8 @@ static bool cachefiles_shorten_object(struct cachefiles_object *object,
+ 		if (ret < 0) {
+ 			trace_cachefiles_io_error(object, file_inode(file), ret,
+ 						  cachefiles_trace_fallocate_error);
+-			cachefiles_io_error_obj(object, "Trunc-to-dio-size failed %d", ret);
+-			cachefiles_remove_object_xattr(cache, object, file->f_path.dentry);
++			cachefiles_shorten_failed(object, file, new_size,
++						  "Trunc-to-dio-size", ret);
+ 			return false;
+ 		}
+ 	}
+-- 
+2.53.0
 
