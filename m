@@ -1,70 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.192
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830996;
-	b=q74sC+QymawoSzIh2wf++JG/d9aeYpNK1pqzcmVx1Q7qw1vNiA9/APppbFr7UVlQLuxu
-	 D43iQDveHURTo4p5ZoxvvXF6Ml3xDe2nqBUP+LaCv/rNn32C64nWOL0xTp2fT++tgMh3N
-	 nKtfXgSzy+fU3QiMBmzDEm2wbhSbDAPqzdpQqMvRKan9gZslrcOmQ7xvnaVCZ16iwMFSz
-	 Idz1Am8dhjvo06y6YR3xMggJa+lNjNLH5XLkJdIgVywu0E42XG+BVWxZv7CxWuLB5mR50
-	 5+tNXKqBTWx384sLetmqsarcpH8krVF2cgVofH5jeNk69K3zMVl7QWeI8WZeO6c5pdg==
+	t=1796831252;
+	b=O+rlvXFBCiT/Ahi3WWpfZTQhm1+PI5B/mrPsxcPyJ5b/LPK1X2C+CBTWmMfqe7g1xkvR
+	 emGgckNLGf5RWWlkcxR8XmZ/mEycflWn1eeBWM7USWnXBVMCLFv6POHlwiN4LJYC26dJ2
+	 BqbRnL8IW1HPjcz+otduQo92ClysqlQ0PT1xf76+wekI9zBuyC5fwSng/XdQFjjaCM7BZ
+	 tWcPtBknDHWs05s+hI9MqO58o19xSbBiPvYTU5ai+iJ0niGveTQsnh3/VxwLDr51Dku34
+	 ttejH0+gfgmm6BJallLnNwX5STsbWl7gcSxnARtE+Yt8GDTurTGrR/bLqdcVukILVvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830996;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vHsYEwTvhRVIRPt02WuJ/jzgl+zIOUJP90YE8T+yy1Y=;
-	b=Lkd1UFBVnrwiHinpKDqV5w4pSnrZXDWzGSSN7iJ6QJtBqolX9aadCQze2q/KwQlGhu7j
-	 gsbZ9K+ckVYYZwWPY0pV+AgBQcoE46JXa1z4YVjvJYf8noK8Yun1nziDvxapgeMmXdLjv
-	 A+Yi6ctvund9ELCGk7Nk8MzikQTKFgP5o8PvghkeXaSVX4y/rbFkmWKqAiHpWQJmWB78k
-	 Bn23NxNVTRozUVIqIUUYV9YyShRmRZCfgnrrRAPb2y/YHbTbUoKp2uNJ/yyMzntwiINKK
-	 FNWePHEPryQJauQMHZFH0SqdVs3+p1EI1bIH70NlQ23N0hneq7D0qeE2NzwqspxSgAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831252;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=S8bZIDDRx0Hbpv71bikyTXj2Fb3OUYl4YT6QlKbRvI0=;
+	b=dm9lmASOhu+R6/lM22n4kw+6Lr7ofxA9ZvzeJjq0V3seaTCSazatoyTf9xHf14cwEFkN
+	 LyLPXntfaZU7Js2NvqaVbPeUpM7+Wv8Nv3wHYl+snFGLSAf/CaZm+D+kNVUN7XVZ0TSa6
+	 qXzLaYmS0unIMlBADpEnLsn10km9Y40HikYbuXtDb0LzFAAs2Q11kVlhZgcu28R5qevsg
+	 on6U1PndbGV0vamuY7PCKCDIGHdirdqPAhnO9xwBNhFAFiW+2xNjQwV7biwWzbMgHdFsK
+	 bDoqgiHgqOfWVspcgJmpG7j6Wnd1IRbuCXo1E9Gll8zF4sYAU9V+rk/3FpNBM7hnSOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZSg6SDqP;
-	arc=none smtp.remote-ip=91.218.175.192
-Received: from mta0.migadu.com (out-192.mta0.migadu.com [91.218.175.192])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nV06tC8T;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B8F4606A338
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 15:43:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B8F4606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F3E0606A31D;
+	Wed,  9 Dec 2026 15:47:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZSg6SDqP
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BPN7eEC4nu7tk2lhEVtmQOnGk7U7GuiIoZCnZM/vp10=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796830991; v=1; x=1797435791;
- b=ZSg6SDqP+snjmcMMvcp2MM2nd+TQ86/q0S3IfXMI8NAYtndn9qk5pcmTIrxnep9x5LzH5GuI
- I4MzB1yOkvVz/ibdGlMq72SBgc1NClFDLa6o/UB+XaEEg4PSdUgBcYjRwW3oIkYiUh1f8qUhcXB
- 28ghY7MxdI07a3T7mZ8xTe7I=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7ac59f1116f23eae;
-	Wed, 09 Dec 2026 15:43:11 +0000
-X-Mizu-Trace-ID: 7ac59f1116f23eae
-X-Migadu-Flow: FLOW_OUT
-From: Leon Hwang <leon.hwang@linux.dev>
-To: "Jia Zhu" <zhujia.zj@bytedance.com>
-Cc: Leon Hwang <leon.hwang@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Petr Mladek <pmladek@suse.com>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] Partially revert "hung_task: dump blocker task if it is not hung"
-Date: Wed,  9 Dec 2026 23:41:57 +0800
-Message-ID: <20261209154232.82285-1-leon.hwang@linux.dev>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261209115056.58598-1-zhujia.zj@bytedance.com>
-References: <20261209115056.58598-1-zhujia.zj@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nV06tC8T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92B861F0092B;
+	Wed,  9 Dec 2026 15:47:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796831252;
+	bh=S8bZIDDRx0Hbpv71bikyTXj2Fb3OUYl4YT6QlKbRvI0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nV06tC8TVFvKUQygQbr+xIsoLAr09rBmlhCJ8rR2RcaiPe/PLyYr/FekXZCpK8Wwy
+	 Fcp9TMvitkUXpnhp7canF1+UC78/MXsQac7xZg3jWWfaJMLgx3duvuXwAxe38yLQP7
+	 XndXmONL4TXkl7ufp8Z4xRyqNR7qlyg+3AIJEvM3z0qnIAqXVVOeqLvkdqbF67uxAh
+	 B5pT+6L7SYXZ85UHYqeb3U1hhnBDx8Dqz80uPmcp0UQnel/MTnz7bh+AGNprPL8JCZ
+	 X4yS4kFmg8cOiyItkZ/BIgn0jGLkSZ2uVlef0zfDdRhgMC/2r/KKd+ual/jovz9k23
+	 g+8A5Hv44VFLw==
+Subject: Re: [PATCH net 1/2] sctp: copy only the error cause into a remote
+ error notification
+From: netdev-bot+sashiko@kernel.org
+To: kq5y@proton.me
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ linux-sctp@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 09 Dec 2026 15:47:31 +0000
+Message-ID: <179683125107.3148.11485560670915267533@kernel.org>
+In-Reply-To: <20261205144434.28458-1-kq5y@proton.me>
+References: <20261205144434.28458-1-kq5y@proton.me>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,119 +63,136 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
 
-On Wed,  9 Dec 2026 19:50:56 +0800, "Jia Zhu" <zhujia.zj@bytedance.com> wro=
-te:=0D
-> This partially reverts commit 1440648c0fee ("hung_task: dump blocker=0D
-> task if it is not hung").=0D
-=0D
-Looking back at the discussion in [1], this patch reintroduces the=0D
-duplicate task dumps that commit 1440648c0fee intended to eliminate.=0D
-=0D
-I'm fine with the occasional duplicate dump. The warning budget can run=0D
-out before the blocker gets its own report, so it makes sense to print=0D
-its stack alongside the blocked task.=0D
-=0D
-We can revisit the duplicate dump issue later.=0D
-=0D
-[1] https://lore.kernel.org/all/tfzs3z7yjs6ppobm53hxwjzhhptgq2aqc2obylblz5r=
-k7mdstg@bkas4xcq66xk/=0D
-=0D
-Acked-by: Leon Hwang <leon.hwang@linux.dev>=0D
-=0D
->=0D
-> Skipping the blocker dump in debug_show_blocker() when the blocker is=0D
-> also hung assumes the outer scan will report it later. However, if=0D
-> earlier tasks exhaust hung_task_warnings_budget first, the hung=0D
-> blocker's stack trace is never printed (~21%-60% of hung-owner scans in=0D
-> our production logs).=0D
->=0D
-> Since hung_task_warnings already bounds total output per stall, always=0D
-> dump the blocker in debug_show_blocker() again, while keeping the=0D
-> task_is_hung() helper now used by check_hung_uninterruptible_tasks().=0D
->=0D
-> Fixes: 1440648c0fee ("hung_task: dump blocker task if it is not hung")=0D
-> Cc: stable@vger.kernel.org=0D
-> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>=0D
-> ---=0D
-> Link: https://lore.kernel.org/r/20261207051706.25100-1-zhujia.zj@bytedanc=
-e.com=0D
->=0D
->  kernel/hung_task.c | 15 ++++++---------=0D
->  1 file changed, 6 insertions(+), 9 deletions(-)=0D
->=0D
-> diff --git a/kernel/hung_task.c b/kernel/hung_task.c=0D
-> index b8554aedc589b..04376028e7968 100644=0D
-> --- a/kernel/hung_task.c=0D
-> +++ b/kernel/hung_task.c=0D
-> @@ -146,7 +146,7 @@ static bool task_is_hung(struct task_struct *t, unsig=
-ned long timeout)=0D
->  }=0D
->=0D
->  #ifdef CONFIG_DETECT_HUNG_TASK_BLOCKER=0D
-> -static void debug_show_blocker(struct task_struct *task, unsigned long t=
-imeout)=0D
-> +static void debug_show_blocker(struct task_struct *task)=0D
->  {=0D
->  	struct task_struct *g, *t;=0D
->  	unsigned long owner, blocker, blocker_type;=0D
-> @@ -223,14 +223,12 @@ static void debug_show_blocker(struct task_struct *=
-task, unsigned long timeout)=0D
->  			       t->pid, rwsem_blocked_by);=0D
->  			break;=0D
->  		}=0D
-> -		/* Avoid duplicated task dump, skip if the task is also hung. */=0D
-> -		if (!task_is_hung(t, timeout))=0D
-> -			sched_show_task(t);=0D
-> +		sched_show_task(t);=0D
->  		return;=0D
->  	}=0D
->  }=0D
->  #else=0D
-> -static inline void debug_show_blocker(struct task_struct *task, unsigned=
- long timeout)=0D
-> +static inline void debug_show_blocker(struct task_struct *task)=0D
->  {=0D
->  }=0D
->  #endif=0D
-> @@ -238,13 +236,12 @@ static inline void debug_show_blocker(struct task_s=
-truct *task, unsigned long ti=0D
->  /**=0D
->   * hung_task_info - Print diagnostic details for a hung task=0D
->   * @t: Pointer to the detected hung task.=0D
-> - * @timeout: Timeout threshold for detecting hung tasks=0D
->   * @this_round_count: Count of hung tasks detected in the current iterat=
-ion=0D
->   *=0D
->   * Print structured information about the specified hung task, if warnin=
-gs=0D
->   * are enabled or if the panic batch threshold is exceeded.=0D
->   */=0D
-> -static void hung_task_info(struct task_struct *t, unsigned long timeout,=
-=0D
-> +static void hung_task_info(struct task_struct *t,=0D
->  			   unsigned long this_round_count)=0D
->  {=0D
->  	trace_sched_process_hang(t);=0D
-> @@ -274,7 +271,7 @@ static void hung_task_info(struct task_struct *t, uns=
-igned long timeout,=0D
->  		pr_err("\"echo 0 > /proc/sys/kernel/hung_task_timeout_secs\""=0D
->  			" disables this message.\n");=0D
->  		sched_show_task(t);=0D
-> -		debug_show_blocker(t, timeout);=0D
-> +		debug_show_blocker(t);=0D
->=0D
->  		if (!hung_task_warnings_budget && !hung_task_call_panic)=0D
->  			pr_info("hung_task: further per-task details suppressed until warning=
- budget is reset (see sysctl kernel.hung_task_warnings)\n");=0D
-> @@ -351,7 +348,7 @@ static void check_hung_uninterruptible_tasks(unsigned=
- long timeout)=0D
->  			 */=0D
->  			atomic_long_inc(&sysctl_hung_task_detect_count);=0D
->  			this_round_count++;=0D
-> -			hung_task_info(t, timeout, this_round_count);=0D
-> +			hung_task_info(t, this_round_count);=0D
->  		}=0D
->  	}=0D
->   unlock:=0D
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
+
+Low priority / nit picks for your consideration:
+
+- [Low] Userspace-visible change in recvmsg ancillary data for
+  SCTP_REMOTE_ERROR notifications.
+
+Pre-existing issues:
+- [High] A remote peer can make the receiver queue one SCTP_REMOTE_ERROR
+  notification skb per error cause in an ERROR chunk, with no limit…
+
+--
+
+sctp: copy only the error cause into a remote error notification
+
+This patch changes sctp_ulpevent_make_remote_error(). The
+SCTP_REMOTE_ERROR notification is now allocated with
+sctp_ulpevent_new() at the size of the current error cause, and only
+that cause is copied into it. Previously the code used skb_copy_expand()
+on the remainder of the ERROR chunk and trimmed the result afterwards.
+
+> diff --git a/net/sctp/ulpevent.c b/net/sctp/ulpevent.c
+> index 8920ca92a0115..da899e8168d91 100644
+> --- a/net/sctp/ulpevent.c
+> +++ b/net/sctp/ulpevent.c
+> @@ -389,27 +389,23 @@ sctp_ulpevent_make_remote_error(const struct sctp_association *asoc,
+>  	/* Pull off the ERROR header.  */
+>  	skb_pull(chunk->skb, sizeof(*ch));
+>  
+> -	/* Copy the skb to a new skb with room for us to prepend
+> -	 * notification with.
+> +	/* Copy only this cause into the notification, not the rest of the
+> +	 * chunk.
+>  	 */
+> -	skb = skb_copy_expand(chunk->skb, sizeof(*sre), 0, gfp);
+> -
+> -	/* Pull off the rest of the cause TLV from the chunk.  */
+> -	skb_pull(chunk->skb, elen);
+> -	if (!skb)
+> +	event = sctp_ulpevent_new(sizeof(*sre) + elen, MSG_NOTIFICATION, gfp);
+
+[Severity: Low]
+
+Does this change the ancillary data that recvmsg() returns for
+SCTP_REMOTE_ERROR notifications?
+
+The old skb came from skb_copy_expand(chunk->skb, ...). That goes
+through skb_copy_header()->__copy_skb_header(), so the notification
+kept the received packet's tstamp, mark and priority. The new skb comes
+from alloc_skb() through sctp_ulpevent_new(), so all of these fields
+start at zero.
+
+Notifications have event->chunk == NULL, so sctp_recvmsg() hands the
+notification skb itself to sock_recv_cmsgs():
+
+net/sctp/socket.c:sctp_recvmsg() {
+    ...
+	if (event->chunk && event->chunk->head_skb)
+		head_skb = event->chunk->head_skb;
+	else
+		head_skb = skb;
+	sock_recv_cmsgs(msg, sk, head_skb);
+    ...
+}
+
+So with SO_TIMESTAMP or SOF_TIMESTAMPING_RX_SOFTWARE set, the
+application would now get the time recvmsg() ran instead of the ERROR
+packet's arrival time. This is because __sock_recv_timestamp() uses the
+current time when skb->tstamp is 0. SO_RCVMARK and SO_RCVPRIORITY would
+now report 0.
+
+The ABORT path in sctp_ulpevent_make_assoc_change() still uses
+skb_copy_expand(chunk->skb, ...). After this patch, the two
+notifications built from received chunks would no longer match here.
+Many other notifications built with sctp_ulpevent_new() already lack
+this metadata, so this may be acceptable.
+
+Is the change intended? The commit message says the notifications were
+"byte-identical". That is true for the payload. Since the patch is
+tagged for stable, could the commit message also mention the metadata
+change?
+
+[Severity: High]
+
+This is a pre-existing issue and was not introduced by this patch. Is
+there anything that limits how many of these notification skbs a peer
+can get queued?
+
+sctp_cmd_process_operr() builds and enqueues one notification for each
+cause:
+
+net/sctp/sm_sideeffect.c:sctp_cmd_process_operr() {
+	while (chunk->chunk_end > chunk->skb->data) {
+		...
+		ev = sctp_ulpevent_make_remote_error(asoc, chunk, 0,
+						     GFP_ATOMIC);
+		if (!ev)
+			return;
+
+		asoc->stream.si->enqueue_event(&asoc->ulpq, ev);
+		...
+}
+
+A reassembled ERROR chunk of about 64KB can hold roughly 16K 4-byte
+causes. Even with the smaller allocation here, each skb still costs a
+few hundred bytes of truesize.
+
+sctp_ulpevent_set_owner() charges each skb to sk_rmem_alloc. However,
+neither sctp_ulpevent_make_remote_error() nor sctp_ulpq_tail_event()
+checks that against sk_rcvbuf or calls sk_rmem_schedule().
+sctp_ulpevent_make_rcvmsg() does both for DATA.
+
+Suppose the application subscribes to SCTP_REMOTE_ERROR and does not
+read from the socket. Could a remote peer then grow kernel memory
+without limit by sending ERROR chunks like this?
+
+A later patch in this series, "sctp: admit remote error notifications
+like received data", appears to fix this. It checks rx_count against
+sk_rcvbuf before allocating, calls sk_rmem_schedule() afterwards, and
+keeps walking the causes when one is dropped.
+
+> +	if (!event) {
+> +		skb_pull(chunk->skb, elen);
+>  		goto fail;
+> +	}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205144434.28458-1-kq5y%40proton.me
