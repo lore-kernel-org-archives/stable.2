@@ -1,54 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796778513;
-	b=sFzFh4KnE8xb7T3n83mnAlQ82RpgsQcFQdkqZp/JGOFDVIoKuJpuRIuV/vb6WC9nrr83
-	 jDyItFYp9eDDvj2zE8EX4zc2zSBteeWwEAFvuQtRBtNp2+ueKmUGYIkpwzFcUUJJBhLWH
-	 764X0DKPMyIXu/OsyzsniJ/gdX3WjFjB041c2c2zvqD8vFjvthAGIYfLn4D+JI5Sn5y/k
-	 Xxyho0kUsKLMff9xSADRAmuF8V7yliixL6IkqvvRnSE/Ms+mmiY10dJfJenlrmb83TQqS
-	 j4s3kTPgB8zqHsQjLRZ6HU1FYhr63I/YT2gk8k/zP1+z5TradD2ikja0oqmRY6fpQzg==
+	t=1796778608;
+	b=Yexpj5YJDuUpAzulMvBanuZgWLGzP0Bzv7iXLlCz1ZdSdKcwJxlW+w/OGbrl1e9d7MKh
+	 NgUl4LefdaWjwGX17ZQMZnpl2yleMlzYuL2gsLDba5miWsrQmCpYtJx9TnRyMzYENfQw9
+	 +XzKAH16RzwFSVWrNZwmWaY7YZvsFwnnbV3YFrIlDoLeqdmEoNVLdafxknOlSZPQBKvK+
+	 bx/YKNkuiS85NxSrcoyokLzDktqhkD57ozPQVj87AGDfyKWDNbwAKROysoDMi+DAaD9ue
+	 R2GMnvyinQnvO2PbtZ+UeH+7bTuN+DIjnbmAbX8YKgWorjfdCaZQGgjQNtn4YmNkZnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796778513;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=js9/o81rF9KgRNpOd8DwVGA/1JDZmMFuqj59wP4Kj1o=;
-	b=cIe0K//RQns7DnqFGpoJVgOucjICXjFHag2FT3ckA4oCmv3IdIIEHGQ41tHDBjwITbFM
-	 bDhjL5pv2baLBDTgwi52P2YpK1+NrpGUKnyEi50Oo1ES+Lgxyw6dzqIXVG62p0A3B7Bkd
-	 9zYltWj+lgCjQOXAAWvmK/0xgOEWeWn+Ds1jcFZNnx/8iiIzu4X0U7aVYhrbEsceMZLrU
-	 abk+lhX3mdi3Ana22Qj5Ujdw/UB0MyAVRMVdGlhr7V/mABDkU5RDM7fBwc20Rx8qHnrzs
-	 +kx2SI/8uS7u9VfMp9bFNiYo8bE1rqo4JOwxRDLc7kH181//piUHriuA5JC2cLPuS8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778608;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=vc/Fsw4KLOtJqZ2ZBkvBlXkazqHx6QF2dR0CtWhnh64=;
+	b=qiPxRHAeAyUU3IVuiJySjrPQNF/PRr2pKzPyATAZMXLji+jHjHYqmIAL7izcSdVrmZVN
+	 nCwfsYWQ9KfPkmbjzokS+WIiWO0StzBKa8i8X7LiEzbwcqS/UHXnN5QQx7RK59Fx8lsbh
+	 l8DWi9mrWm67nnFlQkcy+xn3EpItblO7fRtlk8wT8Jgh4VHw9aSB6XazRLTEbtSJmmMbh
+	 lxSVnMJs6GWfJgg7IBYPFWalf7zXPwE1aqIffIDug2cMBwG1U5tqIqApa42KRNoZbL5YS
+	 w+uYEz82Vr30l9IBwP2yv2Iz81wQl7zihXNwpXp1/uHdlUaHgCiZs0VEO7+KLLbTdAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VrVJDwAd;
-	arc=none smtp.remote-ip=95.215.58.181
-Received: from mta1.migadu.com (out-181.mta1.migadu.com [95.215.58.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nh56fy6N;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C2B606A320
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 01:08:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09C2B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E60E606A320
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 01:10:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E60E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VrVJDwAd
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=2TazF6rCi2dMjDIy484qFbR4otxNpy2PuGensMg5cY0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796778509; v=1; x=1797383309;
- b=VrVJDwAdwmIn6hQcXJ6uGPsYyC61XhqxWZ7npYcFtR/OkAEAkE+QPybs8fXwqiGozm57P0su
- O7r5skUuB8MBGip9hOfqIHZ80p0zLzAeaOcOfOUzBWiNUs8azMq1MmMioNay/QN3JanB28xZOYx
- dD2Xfiw5CL3MXCQ9Czgszpuo=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4b03fc1297020e8c;
-	Wed, 09 Dec 2026 01:08:29 +0000
-X-Mizu-Trace-ID: 4b03fc1297020e8c
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <a1328b2d-e5c5-4ce9-9494-87371ac6d547@linux.dev>
-Date: Wed, 9 Dec 2026 09:08:24 +0800
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nh56fy6N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=vc
+	/Fsw4KLOtJqZ2ZBkvBlXkazqHx6QF2dR0CtWhnh64=; b=nh56fy6NcvxpDJS3Ht
+	ljRTGQ3rOJMSn6GkN0qq/aBrNFF9CJcjV8ZfrJT8MEk2cemkfo9pmq1QbjIIQ0TD
+	X33x8zJsCpl3SywVpQk8yAJLqXPtjiM4u49ecl7Zw75bsB10Z5vffs2Zlhu7RFv6
+	sFSWHYZydqw4s0ODx/BtrQXSU=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD394BFqhhrYjCKMw--.19388S2;
+	Wed, 09 Dec 2026 09:09:27 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Alain Volmat <alain.volmat@foss.st.com>,
+	Raphael Gallais-Pou <rgallaispou@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	dri-devel@lists.freedesktop.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH v3] drm/sti: avoid overflow and divide-by-zero in HQVDP scaling
+Date: Wed,  9 Dec 2026 09:09:24 +0800
+Message-ID: <20261209010924.24-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,79 +65,94 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: hongfu.li@linux.dev, linux-mm@kvack.org, Hongfu Li <lihongfu@kylinos.cn>,
- stable@vger.kernel.org
-Subject: Re: [PATCH] mm/hugetlb: always wait for free_hpage_work in
- test_pages_isolated()
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- Ge Yang <yangge1116@126.com>
-References: <20261208-for-hugetlb-patch2-v1-1-0ef4fe6c7bed@kylinos.cn>
- <2c17745e-e5cd-43ad-b8a8-4e6c81ded7db@kernel.org>
-From: Hongfu Li <hongfu.li@linux.dev>
-In-Reply-To: <2c17745e-e5cd-43ad-b8a8-4e6c81ded7db@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD394BFqhhrYjCKMw--.19388S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZr4kAr17WF1rXrWUuF1xZrb_yoW5Aw45pF
+	sxAF47ArWfAF1Utw1xCF1a93W5ta1SqFWYgryUua1Iyw1rtF4qqr9IkFWaqr18ArWFgFyr
+	tF9xGFsI9Fyjy3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEIJPZUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7Qid22sYqkixTwAA3M
 
+sti_hqvdp_check_hw_scaling() computes
 
-在 12/8/26 21:27, David Hildenbrand (Arm) 写道:
-> On 12/8/26 14:15, Hongfu Li wrote:
->> From: Hongfu Li <lihongfu@kylinos.cn>
->>
->> wait_for_freed_hugetlb_folios() skips flush_work(&free_hpage_work)
->> when hpage_freelist is empty, but free_hpage_workfn() calls
->> llist_del_all() first, which leaves hpage_freelist empty, and only then
->> walks the detached chain, restoring the vmemmap and freeing each folio
->> with cond_resched() in between. The list gives no indication that the
->> work is still in progress: while the worker is walking the detached
->> chain, hpage_freelist stays empty and the folios are neither in the
->> hugetlb pool nor in the buddy allocator.
->>
->> test_pages_isolated() can therefore run in that window, find
->> PageBuddy(page) == false for the folios that are still being freed,
->> and fail with a spurious -EBUSY. cma_alloc() then returns NULL although
->> the memory is already free.
->>
->> Flush unconditionally; flush_work() returns immediately when the work
->> is not queued or running.
->>
->> Fixes: 67bab13307c8 ("mm/hugetlb: wait for hugetlb folios to be freed")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
->> ---
->>   mm/hugetlb.c | 3 ---
->>   1 file changed, 3 deletions(-)
->>
->> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
->> index a0f25fbb1a74..6264a0495a0d 100644
->> --- a/mm/hugetlb.c
->> +++ b/mm/hugetlb.c
->> @@ -3058,9 +3058,6 @@ int replace_free_hugepage_folios(unsigned long start_pfn, unsigned long end_pfn)
->>   
->>   void wait_for_freed_hugetlb_folios(void)
->>   {
->> -	if (llist_empty(&hpage_freelist))
->> -		return;
->> -
->>   	flush_work(&free_hpage_work);
->>   }
->>   
->>
->> ---
->> base-commit: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
->> change-id: 20261208-for-hugetlb-patch2-531c0845b3e1
->>
->> Best regards,
->> --
->> Hongfu Li <lihongfu@kylinos.cn>
-> It's probably best if you send multiple hugetlb fixes in one series. Easier to
-> track.
+	lfw = mode->htotal * (clk_get_rate(hqvdp->clk) / 1000000);
+	lfw /= max(src_w, dst_w) * mode->clock / 1000;
+	inv_zy = DIV_ROUND_UP(src_h, dst_h);
+	return inv_zy <= lfw;
 
-Thanks, will do. I'll group the hugetlb fixes into one series next time.
+All the operands are int, so the divisor is evaluated in 32-bit signed
+arithmetic (undefined behaviour on overflow).  src_w/src_h and dst_w/dst_h
+come from the atomic plane state, this helper runs before the
+MAX_WIDTH/MIN_WIDTH validation, and drm_atomic_plane_check() allows crtc_w
+up to INT_MAX.  A crafted commit can therefore make the product wrap to a
+value in (-1000, 1000), which truncates to a zero divisor and raises a
+divide error.  A zero dst_h divides by zero in DIV_ROUND_UP() as well.
 
+Fix both: reject non-positive sizes up front, compute the width load in
+64-bit arithmetic, and compare inv_zy <= budget / width_load as
+inv_zy * width_load <= budget so the check no longer divides at all.
+
+Fixes: 4fdbc678fe4d ("drm: sti: add HQVDP plane")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+v3:
+ - Compute the width load in 64-bit arithmetic and turn the division into
+   a multiplication comparison, so no divisor can be zero.  The v2 version
+   only rejected a literal zero and still divided by zero when the 32-bit
+   product wrapped, as pointed out by Sashiko.
+ - Reject src_w/dst_w/dst_h <= 0 up front.
+ - Cast htotal to u64 for consistency.
+ - Delete the old line "lfw /= ...".
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/20261206031426.18-1-shxzhaosr@163.com/
+
+ drivers/gpu/drm/sti/sti_hqvdp.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/sti/sti_hqvdp.c b/drivers/gpu/drm/sti/sti_hqvdp.c
+index 360d213..8d9d9e7 100644
+--- a/drivers/gpu/drm/sti/sti_hqvdp.c
++++ b/drivers/gpu/drm/sti/sti_hqvdp.c
+@@ -9,6 +9,7 @@
+ #include <linux/dma-mapping.h>
+ #include <linux/firmware.h>
+ #include <linux/io.h>
++#include <linux/math64.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/reset.h>
+@@ -737,15 +738,25 @@ static bool sti_hqvdp_check_hw_scaling(struct sti_hqvdp *hqvdp,
+ 				       int src_w, int src_h,
+ 				       int dst_w, int dst_h)
+ {
+-	unsigned long lfw;
++	u64 budget, width_load;
+ 	unsigned int inv_zy;
+ 
+-	lfw = mode->htotal * (clk_get_rate(hqvdp->clk) / 1000000);
+-	lfw /= max(src_w, dst_w) * mode->clock / 1000;
++	if (src_w <= 0 || dst_w <= 0 || dst_h <= 0)
++		return false;
++
++	/*
++	 * Compute in 64 bits: the product can exceed INT_MAX for a huge
++	 * crtc_w, and a zero result means there is no scaling budget.
++	 */
++	width_load = div_u64(mul_u32_u32(max(src_w, dst_w), mode->clock), 1000);
++	if (!width_load)
++		return false;
+ 
+ 	inv_zy = DIV_ROUND_UP(src_h, dst_h);
+ 
+-	return inv_zy <= lfw;
++	/* inv_zy <= budget / width_load, compared without dividing. */
++	budget = (u64)mode->htotal * (clk_get_rate(hqvdp->clk) / 1000000);
++	return (u64)inv_zy * width_load <= budget;
+ }
+ 
+ /**
 -- 
-Best regards,
-Hongfu
+2.53.0
 
