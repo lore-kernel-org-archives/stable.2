@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795061;
-	b=VY1126J8IP3f3QKobAlWlYYy01udfKEHDl1E+c0yYtUDs/vZHX+jOnu3CdJIU0ug/YN6
-	 xUINt6/S7uzs3a/Agy6MTlUuiHkQPoW/30SgdjjFCg7HN2W/I66wmh5jdDyqlu+FdWONZ
-	 4Qn1xUFwyBvVm8bcmvn/scp86hjqxFB11LKxrV0DMo+HV6Po8NyI1zVtfvuXiOYLIOK7U
-	 bIB+3a/oPy9pqaLT8aVufSR8yVMuz79UzeT0GblH0ka1BSTnODEgx+MAydcznKOsjhI0t
-	 OSdDSlTcGmY/d9pDoCl/LfuwAcBp2ehS2h5Eee9OPzVoVMJfROWmCWsGyHyZxXOiwMg==
+	t=1796795075;
+	b=3z8vLYFB7qzQOz8KZ86kU4jtB67h4at9VWI3hddpzSoDOt5Z4axDPMeTFbonve1O+lea
+	 KKrbc/eQ1H3PuiDz7fRtRZ/CdONtIZfAkhoS0Uw34PmepIjHRT5gi+4QIBj/nictg73aZ
+	 FnEAedO1OXX6+aYKd/XRmeKffv5VjvHW0yCLu8gpPLRQCWi4LMfXAh44pPpVNdxJxgdVP
+	 xVSV/a9RMoPUJd0DXhgFwz0MoLLyD33IM1KhH5n9mR5V1g5pR8fyAKTvQ9rt+1T+s6taG
+	 PHQ5KlxVIzo7somKKp3YjIjAzxkd5SySX6G29tuaWqMBvF2eHmzOSUjt+0OnVFsAKNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795075;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=QWcb9JBovYvlxttqB/4cFObxDW+Al2pOl4j6r6N8qhQ=;
-	b=e1SV7ryJ7YZ92px2HUP3CgRT+IZ/hKClGGIB/W9dz68LunUdXFDauxOzkEG5h0VmcF30
-	 b8fes1UpdTxebFjZPLxqy0j4xhog0qUzzLmDakCloZb1CQ+m+Kx/C3Dt69NAHMpiwpml/
-	 1fi9QpqYBtC2ctZem+N4v4Hrb80w/wTaoKHqkVkmp6BY/h/YicRIJOlnGEJLoLOrj9JOm
-	 Rpc8wnU08itaLaVd6aLXfqx242x+/ivzWnX7EwR5e2TIRyzIuO+y82irRo3YQUki0l07R
-	 U1LXyziT7BfqU9HUYaq5DscWUa+Anwsb3/Y0PrznO/jWgD+fckQ4Q/kP7zrOVuhsiiQ==
+	bh=rJpWeutuBHg8zEHIImY4/1jFHL2SfNF6TH804tDf+2Q=;
+	b=RLJuepfnemC0gL0pt7raL6NVnQqFd/RQytbxKybt8YG0xNv8R4aByrjq49q85gwVCCFj
+	 5cRQpmKcC4kjsas0l9cWn5WpN/ehCFXNvzkw1QnIVcspJxJk87hx1vB4OJ47EyK3d3ElT
+	 hr8iUzS9vOg+v69UmeQ2mCxSKrziZfhCGoy/53jImZ4LzNLWIahnVOp89iCx99M48nCCA
+	 JqnWaVYyFJRKYnqqXw2R/R1LLCjkw8TwyqxODJ3ViwZakApPqNiUiW7OH5W0tD0hLTr1T
+	 KYodoqDt4Tr9MCIguLpeCfRaBkkOWjTu69TZBSNeeJ8Mwp5//MjIbVNq1WSArp0iL3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TjIgiQSJ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EXu6OAe+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B577606A31D;
-	Wed,  9 Dec 2026 05:44:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE26606A32D;
+	Wed,  9 Dec 2026 05:44:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TjIgiQSJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5B401F00936;
-	Wed,  9 Dec 2026 05:44:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EXu6OAe+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 097BD1F0092B;
+	Wed,  9 Dec 2026 05:44:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795060;
-	bh=QWcb9JBovYvlxttqB/4cFObxDW+Al2pOl4j6r6N8qhQ=;
+	d=linux-foundation.org; s=korg; t=1796795075;
+	bh=rJpWeutuBHg8zEHIImY4/1jFHL2SfNF6TH804tDf+2Q=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=TjIgiQSJxYIc95wevqpwHN4rUN4zFZLlr9DfrAXzXhkUWDsbxfQ1TyqFQ8YdtaUkk
-	 EbssE7uT247JQQ55rS7HGq0WvC1d+NoQGRzjNxOaShDRpjQCMRhbvp1evHGg/aXpPK
-	 9FwJYUR4DMze8TtV//DQrSHvw7W7lcaZFlq/EMtU=
-Date: Tue, 08 Dec 2026 21:44:20 -0800
-To: mm-commits@vger.kernel.org,youngjun.park@lge.com,yosry@kernel.org,
-	vbabka@kernel.org,usamaarif642@gmail.com,surenb@google.com,
-	stable@vger.kernel.org,shikemeng@huaweicloud.com,ryncsn@gmail.com,
-	rppt@kernel.org,nphamcs@gmail.com,neil@brown.name,mt4022@columbia.edu,
-	mhocko@suse.com,mason@kernel.org,ljs@kernel.org,liam@infradead.org,
-	kasong@tencent.com,hch@lst.de,hannes@cmpxchg.org,hanchuanhua@oppo.com,
-	david@kernel.org,chrisl@kernel.org,chengming.zhou@linux.dev,
-	baoquan.he@linux.dev,baohua@kernel.org,josef@toxicpanda.com,
+	b=EXu6OAe+RYKgBskEAbUfRT7ym3yvT3TM5IHMAYS5LUymFXN5SWV2HwNLDBsJpa0bw
+	 6GmsuNphx5VJcnSOWwl7Y5pcLr4nqvbkrxkbieHD5C/i1MVwUQMCaeh24zzQ9Xf/Ju
+	 5O99TzUdJKfwjCR6rPtJrFZx7RWwGiTIqyhbDDkc=
+Date: Tue, 08 Dec 2026 21:44:34 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
+	stable@vger.kernel.org,shuah@kernel.org,rppt@kernel.org,peterx@redhat.com,
+	osalvador@suse.de,muchun.song@linux.dev,mhocko@suse.com,ljs@kernel.org,
+	liam@infradead.org,david@kernel.org,azpijr@gmail.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261104-swap-fixes-v2-1-204be064be5b@tencent.com>
-References: <20261104-swap-fixes-v2-1-204be064be5b@tencent.com>
-Subject: [merged mm-stable] mm-zswap-drop-the-stale-zswap-entry-of-a-zero-folio.patch removed from -mm tree
-Message-Id: <20261209054420.D5B401F00936@smtp.kernel.org>
+In-Reply-To: <20261103102840.68903-2-azpijr@gmail.com>
+References: <20261103102840.68903-2-azpijr@gmail.com>
+Subject: [merged mm-stable] mm-userfaultfd-recheck-wp-registration-in-the-hugetlb-uffdio_copy-retry.patch removed from -mm tree
+Message-Id: <20261209054435.097BD1F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,139 +58,91 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/zswap: drop the stale zswap entry of a zero folio
+     Subject: mm/userfaultfd: recheck WP registration in the hugetlb UFFDIO_COPY retry
 has been removed from the -mm tree.  Its filename was
-     mm-zswap-drop-the-stale-zswap-entry-of-a-zero-folio.patch
+     mm-userfaultfd-recheck-wp-registration-in-the-hugetlb-uffdio_copy-retry.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Josef Bacik <josef@toxicpanda.com>
-Subject: mm/zswap: drop the stale zswap entry of a zero folio
-Date: Wed, 04 Nov 2026 00:18:14 +0800
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: mm/userfaultfd: recheck WP registration in the hugetlb UFFDIO_COPY retry
+Date: Tue, 03 Nov 2026 11:28:35 +0100
 
-Patch series "mm/swap, zswap: fix stale zswap data and swap-in bugs", v2.
+Patch series "mm/userfaultfd: recheck WP registration in the hugetlb
+UFFDIO_COPY retry", v3.
 
-There are some bug fixes found by AI and collected by David, mostly
-originally from Anthropic.  After filtering and dropping a few that are
-already being patched up by the community [1] [2], these are the 3 we
-kept.  The accounting fix is in two patches now, the second one from
-Johannes to cover asynchronous devices too.
+The urgent fixes made hugetlb_fault() tolerate uffd bits left in VMAs
+that are no longer registered for them, and asked for follow-ups that
+remove the sources [1]. This is one: a hugetlb UFFDIO_COPY_MODE_WP copy
+that has to fault in its source page doesn't recheck the WP registration
+before retrying, so re-registering the range without WP in that window
+leaves a uffd-wp PTE behind.
 
-Patches 1 and 2 are marked for stable, they affect v6.12 and later.
-Patches 3 and 4 only affect v7.3 and later, so they are not marked for
-stable.
+Patch 1 adds the missing check. Patch 2 adds a uffd-unit-tests case for
+it, which fails on hugetlb without patch 1.
 
-The zswap bug in patch 1 can return stale data instead of the zeroes that
-were written, so it is data corruption and seems critical.  The extent
-fix in patch 2 is more urgent than it might look, as it can also read in
-unexpected data, but the setup could be really rare.
-
-For the extent fix, in the long term we might actually want to detect
-extent contiguity and allow mTHP swap-in for single-extent swap files.
-We already disable mTHP allocation for swap files, so the current fix is
-trivial. It seems the most minimal and correct one for now.
-Optimization and cleanups can come later.
-
-Patch 3 gives up readahead batching for synchronous devices, as its
-changelog says; that only affects the MADV_WILLNEED and swapoff walks, the
-fault path never batched.
+The other source 6/10 of [1] mentions, UFFDIO_COPY in MODE_WP racing
+with UFFDIO_UNREGISTER [2], is closed by "mm/userfaultfd: write-lock the
+VMA before waking waiters when unregistering" [3].
 
 
-This patch (of 4):
+This patch (of 2):
 
-A folio can stay in the swap cache after zswap_store() has stored it,
-when a swapin fault gets a reference on it before reclaim can remove it.
-do_swap_page() maps an exclusive folio writable and, for a read fault,
-keeps it in the swap cache, so it can be modified and swapped out again
-to the same slot. zswap_store() handles this, it replaces the old entry,
-or drops it if the store fails or zswap got disabled, "otherwise,
-writeback could overwrite the new data in the swapfile".
+mfill_atomic_hugetlb() drops its locks to copy the source page with page
+faults enabled and then looks the VMA up again. The retry doesn't check
+that the VMA is still registered for WP, so if the range is re-registered
+without WP in that window, a UFFDIO_COPY_MODE_WP copy installs a uffd-wp
+PTE in a VMA without VM_UFFD_WP.
 
-swap_writeout() does not get as far as zswap_store() if the folio is
-zero-filled now. It only sets the zero flag of the slot, and the zswap
-entry with the previous contents stays in the tree and on the LRU:
+Recheck VM_UFFD_WP for UFFDIO_COPY_MODE_WP copies after looking the VMA
+up again, and fail with -EINVAL if it is gone.
 
-  reclaim            fault              zswap shrinker
-  zswap_store(D1)
-                     swap cache hit,
-                     map, write zeroes
-  swap_writeout()
-    zero flag set
-  folio reclaimed
-                                        zswap_writeback_entry()
-                                          swap_cache_alloc_folio()
-                                          decompress D1, uptodate
-                     swap cache hit:
-                     maps D1
-
-Swapin looks at the zero flag first, but only when it has to read the
-folio. The folio that zswap writeback leaves in the swap cache is up to
-date as far as anybody can tell, so the process gets its old data back
-instead of the zeroes it has written, until that folio is reclaimed.
-
-Invalidate the zswap entries in the zero-filled case as well. The folio
-is locked and in the swap cache, which keeps zswap writeback away.
-
-[kasong@tencent.com: fix zswap_invalidate() arguments]
-Link: https://lore.kernel.org/20261104-swap-fixes-v2-0-204be064be5b@tencent.com
-Link: https://patch.msgid.link/20261104-swap-fixes-v2-1-204be064be5b@tencent.com
-Fixes: 0ca0c24e3211 ("mm: store zero pages to be swapped out in a bitmap")
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Signed-off-by: Kairui Song <kasong@tencent.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://lore.kernel.org/20261103102840.68903-1-azpijr@gmail.com
+Link: https://patch.msgid.link/20261103102840.68903-2-azpijr@gmail.com
+Link: https://lore.kernel.org/20261015-urgent_fixes-v1-0-42796911043b@kernel.org [1]
+Link: https://lore.kernel.org/20261015-urgent_fixes-v1-6-42796911043b@kernel.org [2]
+Link: https://lore.kernel.org/20261031-fixes_core-v3-23-d6437171ecc3@kernel.org [3] (in linux-next)
+Link: https://lore.kernel.org/sashiko-outbox-194303@kernel.org [4]
+Fixes: 6041c6917903 ("mm/hugetlb: take care of UFFDIO_COPY_MODE_WP")
+Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
-Reviewed-by: Nhat Pham <nphamcs@gmail.com>
-Reviewed-by: Yosry Ahmed <yosry@kernel.org>
-Cc: Chris Li <chrisl@kernel.org>
-Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: Usama Arif <usamaarif642@gmail.com>
-Cc: Chengming Zhou <chengming.zhou@linux.dev>
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Peter Xu <peterx@redhat.com>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
 Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Michal Hocko <mhocko@suse.com>
-Cc: Chuanhua Han <hanchuanhua@oppo.com>
-Cc: Mani Tofigh <mt4022@columbia.edu>
-Cc: NeilBrown <neil@brown.name>
-Cc: Christoph Hellwig <hch@lst.de>
-Cc: Chris Mason <mason@kernel.org>
-Cc: Kairui Song <ryncsn@gmail.com>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
 Cc: <stable@vger.kernel.org>
 
- mm/page_io.c |   10 ++++++++++
- 1 file changed, 10 insertions(+)
+ mm/userfaultfd.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/mm/page_io.c~mm-zswap-drop-the-stale-zswap-entry-of-a-zero-folio
-+++ a/mm/page_io.c
-@@ -224,7 +224,17 @@ int swap_writeout(struct swap_io_ctx *ct
- 	 * acquired internally by swap_zeromap_folio_set/clear.
- 	 */
- 	if (is_folio_zero_filled(folio)) {
-+		swp_entry_t entry = folio->swap;
-+
- 		swap_zeromap_folio_set(folio);
-+
-+		/*
-+		 * The folio may have been stored in zswap before and dirtied
-+		 * again while it stayed in the swap cache. Drop the old copy,
-+		 * or zswap writeback would bring it back into the swap cache.
-+		 */
-+		zswap_invalidate(swp_type(entry), swp_offset(entry),
-+				 folio_nr_pages(folio));
- 		goto out_unlock;
- 	}
+--- a/mm/userfaultfd.c~mm-userfaultfd-recheck-wp-registration-in-the-hugetlb-uffdio_copy-retry
++++ a/mm/userfaultfd.c
+@@ -814,6 +814,10 @@ retry:
+ 		if (vma_hpagesize != vma_kernel_pagesize(dst_vma))
+ 			goto out_unlock_vma;
  
++		/* The range may have been re-registered without WP meanwhile. */
++		if ((flags & MFILL_ATOMIC_WP) && !(dst_vma->vm_flags & VM_UFFD_WP))
++			goto out_unlock_vma;
++
+ 		/*
+ 		 * If memory mappings are changing because of non-cooperative
+ 		 * operation (e.g. mremap) running in parallel, bail out and
 _
 
-Patches currently in -mm which might be from josef@toxicpanda.com are
+Patches currently in -mm which might be from azpijr@gmail.com are
 
-mm-hugetlb-keep-surplus-folios-when-the-pool-shrinks.patch
+documentation-userfaultfd-document-rwp-behavior-when-the-pte-is-dropped.patch
+mm-mlock-make-a-zero-length-request-a-no-op-whatever-the-alignment.patch
+mm-mlock-reject-ranges-that-cannot-be-represented.patch
+selftests-mm-test-mlock-and-munlock-range-normalisation.patch
 
