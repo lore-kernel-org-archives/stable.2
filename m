@@ -1,98 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835288;
-	b=GpXtpsIMiAcbQ+GEPaozQTPuhOI3C3yPSdheAOBnPqUpe8H45Qb+Uw3bTl3bsclBK3ip
-	 AyXG2+vLjfMa4ldzlT0ye7vEdhheQRx/mAYrf6qrN46T0+h7uGEzeJpl4Vgz8YEKNEUmj
-	 R7e9SEZyum5Tx98KnTcgWF/N6H8AMyiGC4GLFIZuhvwn9/8W+KOQKyeB6rxrzVzVkdi46
-	 ACOSJIfVGRbkeanmCK87iqwsCh/0fSx7egnyifxenw7Y1TI1qD6TC+HS+BcBJeZFq38IA
-	 /a9bKXgzRA5kYcJUx1fy7smskrjsMWaOFOBvbqVdwOOG1TXEGZdo0sE49it1kSaIerg==
+	t=1796835305;
+	b=KZ598tiJ9VzJNjCcb48YqTQfM2KWlDJNsk3FDdIBCkcHNnOd6XoO4QiSsI9UkZy6P4JQ
+	 R7R1J1NuJ0Foph9Wbyk5ksYWrRT6PtAXDYcCEU8OpwLwvdjwqvMAFIEPMwJqeJiMZwqiZ
+	 9vUlKGLJMyPBKoVcW1u59o8J51rCeb+eCcZfOzqOGXnjw1Qux6oWDEhTv2C2wQfG5nPCg
+	 sdAiyAoFXQ5ji1AOnYA0bRG/SINuA7sysNNj66k13111qFJbBOG5LXDcM/LumOI3PvZmM
+	 u4XpPBqG4nJCKzX7bXCA0VLl9yA96SYIABmkp7xHjsLue7HqkmLMn8R87xTMaZkW9vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835288;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wZihU5E//lao2Nif8fYL5es7VUSu94hyebAZmRmmYkY=;
-	b=iPKnUvqkEzy2Cmrj+H+nP0L8HdGsU81Uv6ikLF+xJL2uFryGr5DYIQwi1o+vFcJKx6ha
-	 N1zxAGQntII9LgBW81gNKOd0JEgw7gOAEqm4XPPEfORsH7e6XgW1aUWPyY53u3TGkXIS8
-	 XBZiOoUL3BWZxaUSTtCc7l3w/wr+RGQmjafZtk+WXG5N6N0aHpCANdHZZ3BcLl9kPgsvj
-	 SOAj46eGc9sKhcPsYTKa8ozftAmx1+gHnLdnFTAw6q/Z04yaL24E55jHZ3mqHgS/ZbFye
-	 /Ri/Pj3kVZX5Vtuf6/MZXgUg2od2I2gfCLGhIQldxoCkjMKJZGFd2nR9BGXLZRcIOEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835305;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XfT6x3CVzwY1D4PO7UfEDjsvYzVFC4lu/QSAm6TZQoE=;
+	b=p8bYeTEG83nxmXjOPSqo2wYh/Kz6xsLcnFr/6IlGiZSZ3ufehZuXdaSc11FFwC3IP8J2
+	 hWQX3XQilgDDVc7vCC9HJrfMgFbuZCQqt9inIdMeI5BVGW/u2cDhjVDtIorK+UtywblBz
+	 cyg3YOKCiPIID8NoCeH6/wY9pmi2bPb3yRjxSE75AWzLGlp7KPLpf+nmafiXMbrNZXUt8
+	 OmmCVyRscUK4JG76eoapU7gUe8IZRPFgD/IXKajABFsXFxmqnQWyxdUCT6Zot+BqZroMr
+	 2NGNudIX1b2Fs2CB5MpX/kvBREIOtkKWaRPcwrzMcAnTquFIWmdJw/imIHivGiCI3Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DMStGynb;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ysh/g7lR";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9228D606A688
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 16:54:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9228D606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA2E606A32D;
+	Wed,  9 Dec 2026 16:55:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DMStGynb
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48e47347279so679581f8f.1
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 08:54:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796835286; x=1797440086; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wZihU5E//lao2Nif8fYL5es7VUSu94hyebAZmRmmYkY=;
-        b=DMStGynbUnPMBtm1PzHvoQKRPUpYL6iNNWv3vaZrNGqt+yyS/ZLJw55XCxxuToulqs
-         ZoNF7QS1GPyrijfXqyaddbyd1OgFiLEWX9mcdM2L+VIWUi//RjBVtFKc7UibOUO10szC
-         Grp7ZbFrnUi2ljAKNNngJm+mmZsy5pIdGVPCN3Tk2d7nN5wc3hPz1JGmWXD8Nc9eaIE8
-         vaPvdb4JsKb5QE70dnmZgUgwbdTeltByc3XDuPX1tIz0HNOBqGO+dIihCgKJQvsr9M0W
-         yB+G7p9eYVzuPxdIh7cda/Hev1O6FrmybVQGfIHO9If+mqt62dyPXTYlJUznnXkFCqdw
-         dulA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796835286; x=1797440086;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wZihU5E//lao2Nif8fYL5es7VUSu94hyebAZmRmmYkY=;
-        b=OOk3bGZbePVBWw9Rk/T74Vbj6lmfFfIoYZLS+7im/5qWU5BYnNieYiidibdKdDd1yZ
-         58BV4DkNrat9t6UV5BXKWpphn/jFITd9TwXCo5S0UKiETFpz0eQ+zfenKIxKo0X12Coy
-         N14Klpdovj7qNU2wyn6nBdzclKq0S4BYlYPOnGSg5GgY6hKlMkbkin7MS2CA+JROsRL5
-         1GLWv3lY8MjpUEZuZ0EsWkzfcHESU0SXWisUAWKdxllWIjAeJsIhnGgIdeOjMYj6pnzg
-         R6PAasxKbLpC3xjBsSaHWLmj3r9JMMkt1lQWSAzW+6qlwkPNC+AjGUnbnS60Yb/sSWCC
-         IlcA==
-X-Forwarded-Encrypted: i=1; AL+hErEfIbEt9sgHQh3KJHRz4hARUNb7WEw26+401W2HLrM9z5zv0dLQhf+uiHOfSivL6zy1xVxoEcQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEzMW4wNKBcQWbYTgKTEQCA0AG5ATt5MLpDcjt6hPmAdMcq+yHj
-	BFN2TQllR/m1bZNHhMij7fMlBRIKS8P9Rk0iTrVhl4yfllYT6BGaQ4LrzVKL/2xlrq8=
-X-Gm-Gg: AZFdTZfMa66UmuF+78nx8KtLwziq1dGw+z2cZhAdfuW8Ge9+VfYbYzQW74bcjGX8mYa
-	SASMzvgo58+vEEAWEbs3UIH816ktogTJspWLOT8/49eQ82F4EpVC/mQB90WtvZC2L1vqX8Epl7v
-	6izkkFQW/tEjX2IdMPLM7Qk/tp/v8FRsoHJ5msIaVDgAAMmwHcpYE0NKD1Q9+uFFFScz61LL2Eq
-	iTxNEBDAZa/yRD7uNT8NOUmERmjSqo9S7pJLKG+7MZLbFlM1EQtDn+4vRaPJNefm8DmmEcnUazQ
-	Mw1tMzCy3z9lVro1M3SjXy+U7eCiPSineCcI+cO10GTawP2VnjKbjJSR1jOVMqfcX+Zp6kSz0CQ
-	J0S0i326YNKPu/MjL+A/zTKUy6fM8X89WJsD1OO6LKXARGxQJf4sMq7SBz9k/FW8pKtL9OMWQmD
-	8EqiCeCmCUOMJKW4Y8BahyTpWcRULyS3MN9XfAqhxxaIwgBA+i2gDAYMM1sn3b+WfL8586rhapV
-	UzhDYDJ4tgZuEI/ZKYihHSu0Vd10PCaFZzxspnxTcHH4IogJMeUSr1Q8DZAbdtsuAVt4OZyAF6i
-	lJuMlNNLbplMtHggHIYY4xFXalhC6VnysWn2Xmy+NXx87cs=
-X-Received: by 2002:a5d:528b:0:b0:4dd:66fb:a17f with SMTP id ffacd0b85a97d-4e04793aebbmr5082017f8f.23.1796835285881;
-        Wed, 09 Dec 2026 08:54:45 -0800 (PST)
-Received: from localhost.localdomain ([2a01:e0a:1264:e140:4d18:9bd3:e16:ab6f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca73ffsm7326509f8f.7.2026.12.09.08.54.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 08:54:45 -0800 (PST)
-From: Jean-Michel Hautbois <jmhautbois@baylibre.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Iuliana Prodan <iuliana.prodan@nxp.com>,
-	Chenghai Huang <huangchenghai2@huawei.com>,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jean-Michel Hautbois <jmhautbois@baylibre.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] crypto: engine - finalize a request that do_one_request() failed
-Date: Wed,  9 Dec 2026 17:54:46 +0100
-Message-ID: <20261209165444.627291-5-jmhautbois@baylibre.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209165444.627291-4-jmhautbois@baylibre.com>
-References: <20261209165444.627291-4-jmhautbois@baylibre.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ysh/g7lR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 054361F00936;
+	Wed,  9 Dec 2026 16:55:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796835304;
+	bh=XfT6x3CVzwY1D4PO7UfEDjsvYzVFC4lu/QSAm6TZQoE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ysh/g7lROfWMNnIq9PSDjbtXAhwbaDst+TO5Pa9BFoTULbnK185IoQOLVjzVmtYSU
+	 XAcz0YO1w8VcrEY1FTn3YYP/EWbDrfVkO5Z3q3u61VbOCYIQHTJK8UWsPoiZYADRhy
+	 syq/oeUiQ71Us3R0fmO3ivbwV6h+V7Wm5M4ZiMFLBTwJUT96/G3dsvuwUCr+3e9vyp
+	 nEiKsdvZMM2C5ryi5Grn5tTy5rnaLKYSb4iVkh8/MpsOIAMGWQL1biYnpJXE0a7R+R
+	 0rCld8RztAFTAef3I8rHjYHvbemSbDDwanXPYAf2kvl1tmm6LR3sIPL17YrDo8yRD0
+	 y6GFJomCkLcwQ==
+Date: Wed, 9 Dec 2026 17:54:59 +0100
+From: Niklas Cassel <cassel@kernel.org>
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Wilfred Mallawa <wilfred.mallawa@wdc.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	James Le Cuirot <chewi@gentoo.org>, stable@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt before
+ unmasking it
+Message-ID: <axmH4_PRhFT0Pdr1@ryzen>
+References: <20261123121217.1107902-2-cassel@kernel.org>
+ <179680191957.82809.8414332996685211269.b4-reply@b4>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,50 +67,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179680191957.82809.8414332996685211269.b4-reply@b4>
 
-Since commit 6a89f492f8e5 ("crypto: engine - support for parallel
-requests based on retry mechanism"), a failed do_one_request() completes
-the request with crypto_request_complete() instead of finalizing it. On
-an engine without retry support, cur_req then keeps pointing at it and
-nothing kicks the pump: the engine never starts another request. The
-completion also runs with BH enabled, outside the softirq context that
-callbacks expect.
+On Wed, Dec 09, 2026 at 01:08:39PM +0530, Manivannan Sadhasivam wrote:
+> On 2026-11-23 13:12 +0100, Niklas Cassel wrote:
+> > PCIE_LINK_REQ_RST_NOT_INT is set by smlh_req_rst_not, which according to
+> > the RK3568 TRM "is asserted after power-on reset until first link up".
+> > The bit is thus already pending when the driver unmasks the interrupt
+> > after resetting the controller, both in probe and in .reset_root_port(),
+> > so the interrupt fires as soon as it is unmasked, even though the link
+> > is up. Since each recovery resets the controller again, this results in
+> > an endless loop, as seen on a Quartz64 Model B (RK3566):
+> > 
+> >   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
+> >   pcieport 0000:00:00.0: Root Port has been reset
+> >   pcieport 0000:00:00.0: AER: device recovery successful
+> >   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
+> > 
+> > Clear the bit before unmasking the interrupt, and in .reset_root_port()
+> > only unmask it once the link is back up, like in probe. Also keep the
+> > interrupt masked while .reset_root_port() resets the controller, so the
+> > link down caused by the reset itself is not reported.
+> > 
+> > Fixes: b376b3ff9cb0 ("PCI: dw-rockchip: Implement .reset_root_port() and use for link down")
+> > Reported-by: James Le Cuirot <chewi@gentoo.org>
+> > Closes: https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60b.camel@gentoo.org/
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Niklas Cassel <cassel@kernel.org>
+> 
+> Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-Finalize it again, as the error path did before that commit, with BH
-disabled, which crypto_finalize_request() asserts since
-commit 4058cf08945c ("crypto: engine - check if BH is disabled during
-completion"). On an engine with retry support, the pump goes on to the
-next request anyway, so the work that crypto_finalize_request() queues
-only adds one pass of the pump, the same one every request completed
-by the driver adds.
+Since this is a recent bug, it would be nice if this patch could be picked
+up during this release (7.4).
 
-Reproduced on an Amlogic S905X with amlogic-gxl failing every fifth
-do_one_request(): without this, 10 of 20 requests never complete; with
-it, all 20 do, 4 with -EIO.
 
-Fixes: 6a89f492f8e5 ("crypto: engine - support for parallel requests based on retry mechanism")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jean-Michel Hautbois <jmhautbois@baylibre.com>
----
- crypto/crypto_engine.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/crypto/crypto_engine.c b/crypto/crypto_engine.c
-index 3d07dd5de4fa..c644e20ef04c 100644
---- a/crypto/crypto_engine.c
-+++ b/crypto/crypto_engine.c
-@@ -152,7 +152,9 @@ static void crypto_pump_requests(struct crypto_engine *engine,
- 	goto retry;
- 
- req_err_1:
--	crypto_request_complete(async_req, ret);
-+	local_bh_disable();
-+	crypto_finalize_request(engine, async_req, ret);
-+	local_bh_enable();
- 
- retry:
- 	if (backlog)
--- 
-2.47.3
-
+Kind regards,
+Niklas
