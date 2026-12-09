@@ -1,65 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820811;
-	b=2Knx+vYKqvvon+FHfaxsQWJEgUxKLT/s5KuvfhN3D2ro4OaxNtKHZq5TZyEvVQuRYZJz
-	 6ObH7CyH3m0VCEkU2L4o2vskFJcrgqgCr6H1KI9mOQ/Crs/+yQL0gxtWN1HVVjx2r8p96
-	 JbtRUv/7S3Ps0G3p6elE6e1+irY79v1Lj+sKz714GWMoTiu3deo/zVnjh+KWUATSDUGsS
-	 7u/jZH9NXdAKc2ytDYCNW2IDxPmRauQHd5PXW5ZcZLJynbjjor7GRqmpOJrSTx4ompEaS
-	 PKK2LYLDf6OXMPk9IeiodEHj3E8B8HNnjqbfyROilq25CRX8GVx4kgKJIIPaeN5Csmg==
+	t=1796820817;
+	b=lgkG6a5PgcMB1r6GbkWajA2b2y26VALRVR4XuOonNsfRB8ZlK4MvitQuN7eO4NP8UrY+
+	 kJl5vsjdLdGFYUGs9IM+RVJXG8Jhi3PCXpnqqRdCcMIHHCLiVwBvqHpOVLXMt2MqsnCyu
+	 IJCe4OmfiLgRRFo2RhJbjrJrLHdjRpPAlRGbc1WvNIb172CQQ13OzSSu3wKPPMrdmbHtD
+	 O0hntU3Nf/xreiWyR3PbY4kpRl5HX2oG7bua8XTlWZUSQpXAcKhgr7I8NBDgwXF0pw7N5
+	 SRQ0SXa+2yDE3ROg8nJhyUOJCV0S5IN49I6D4D39zKkKptLeuHc2xdoh2ihVgsm/FNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820811;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=4vcFHbdVLSBHvQWkNdGAAm/CyCjU5T61vOk3JiwLVrY=;
-	b=rUcK8BVLVX4HE227lDvkXUx689T1xe0I7XJonPBBY6fcUk3Z9UHuiJTCUnhc9xMcCCpV
-	 jQIIa9N+s64gEeYyL8ySCqUt9Eiv0RWVh45rpevO7gKh9V7NM+BIRhcnNLwPQW5Vv+3wZ
-	 V2nDq7tTNdWpHNclYZzHjiRCSlyZ3kmQbWSbTsMKDL6T/aAMTQYt/3N8HUHXTPiTHguNG
-	 3Tcd/cSleWv9iK8vDX1cqdhahXxfcmzNxcAPGtnnUW8xTYNnJ7Q040UOWVdeMCLBcy3IW
-	 55GIBgkeqhMchnvGk4h/By+G9chikywVa8aPoLdNucGELRMdc1M/fmvxcTH3jVM3rDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820817;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HkaIbfx7ZVSzG6WjU0AcbVaNbcWWn0VfEvPX/zfPFLE=;
+	b=RBFO+3VNwQZQ9ull7p0zvhyYTwqJXlq/SbVN3e/5D9sXTO0qUhYR7p8BWC7/f/JDrmfl
+	 2oyRdxDLPs0V/yLjRK/5JF0ISqHgjcu/wlIHEQgUQv/4KdbTH5JgXhUsOvnyO6v9rsrxh
+	 AcTFqUmXOfO6zfdX6oquTnHS5BO7hUgDGCECKvT5T8VpCock+lTrIXuNskq+r1uYRr5iS
+	 Dt8Zg/M+X5FOd+FygCGlYrUgGrubF5dghEPuMK/3eBj7c7jsJqDHgp+HeNKwehzgx4tc5
+	 17UsHGMxKm3BjByp7wTZl/omny6mf28MtVxaqU7AUfZ1bMjs9cdwmqpm0t8atxKWomg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvZydhqW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=2tpXkdFn;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF4E5606A68B;
-	Wed,  9 Dec 2026 12:53:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD217606A680;
+	Wed,  9 Dec 2026 12:53:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD217606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvZydhqW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45D051F0092B;
-	Wed,  9 Dec 2026 12:53:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796820811;
-	bh=4vcFHbdVLSBHvQWkNdGAAm/CyCjU5T61vOk3JiwLVrY=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=UvZydhqWegEmGyDrdrfZVsjVUDDV/3y+ar/67Z7FNSkjzm/1Ws4mQF4KTZ2BBOpmt
-	 CLKVBHv2uJf6zb0pp05iV2nQuoMLyJuM2nJ+2ZJ5Ctp88Gil9nihKRwoNNhWaQkeU4
-	 61Q3foy6NSxiUAH85/Iy8okE7qGebYrC1KozVQM0iNfu87MXGuklY975wX9M0sSWRP
-	 UIfSGF1d+i8buhBlzxd7UjmxPR1gvC6f0NwIKOfuBQLGfnR1bXTACVV8OChfkcsMVz
-	 ztilJ6fzT2rAUp48dsmmOiwWArACw3GdhIRsmilowmgVYM/XKo5M6n07RQRyCiK4/3
-	 SJZPfF7egWOMA==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: Shengqiang Zeng <poilandgginchi@gmail.com>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo
- <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?= Roy Baron
- <bjorn3_gh@protonmail.com>, Benno
- Lossin <lossin@kernel.org>, Alice
- Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, Danilo
- Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, Onur =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>,
- rust-for-linux@vger.kernel.org, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill
- Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- llvm@lists.linux.dev, Breno Leitao <leitao@debian.org>,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2] rust: configfs: set the module owner of attributes
-In-Reply-To: <20261208-emailbox-review-0007-v2-1-8ac544606229@gmail.com>
-References: <ktlgQTyMETHcLF2G77XpvOK1w4FZ3xNXEt2YfTItCS5UzC76ZzZAbpnmIN3Dxqrt3Ehz95RBpdc2b4BP9r6jgw==@protonmail.internalid>
- <20261208-emailbox-review-0007-v2-1-8ac544606229@gmail.com>
-Date: Wed, 09 Dec 2026 13:53:16 +0100
-Message-ID: <87zeue4nur.fsf@t14s.mail-host-address-is-not-set>
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=2tpXkdFn
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=HkaIbfx7ZVSzG6WjU0AcbVaNbcWWn0VfEvPX/zfPFLE=; b=2tpXkdFn2R/8k1QEGugzOvyuar
+	3AH/aK+iIJaq97Ga7WRQqQpJNJU/NC1pjROXpY62kDk+PMWadkeKlP7t8K3e5KHfkjCk0hhZSv6tR
+	nl/Xr4+JeWarI3uMxuZLMMWioNPQXceZSu8dw35A9oRrTDgiFRurEF96JwXaQMSuQD8QY7llRSrkj
+	qw28FZdwR+zgAq5c3PCaWaW/7b/R8MttFfpyuYkQcynHVQiOTbq4EMX/oIbq1vD3m+wTAYyeCvEiR
+	QMdfOEEMS3yYI9X1ceCp1LDNnU7Q/MtWck6DGQ1wQo0inLUPoUaP64zROO9zx+eO3uGJWH8bAkQ8i
+	2uNaCfPx6GG1aDLSec6O4c3+I1IjRiYzbFhkzKx11arGhMkDl2EQ8OvnIQc7DXy1OZ48/ycObzj1A
+	71dM5PwVl/1UEbH6p/JBJ1gni0uawaQVs8r2EW7tEFC775Yweqz92nFyK60RNLt+ek6BVBengelT1
+	GkY99yEMrLV/uRSSJZBR/zpo;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xbHAk-00000001aE2-2acQ;
+	Wed, 09 Dec 2026 12:53:26 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	stable@vger.kernel.org,
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 01/14] smb: client: don't add a decrypted mid back to an exiting server
+Date: Wed,  9 Dec 2026 13:53:01 +0100
+Message-ID: <6f2502bbfba14b6304157f1ce5bb5d8e14347536.1796819475.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796819475.git.metze@samba.org>
+References: <cover.1796819475.git.metze@samba.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,36 +75,62 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-"Shengqiang Zeng" <poilandgginchi@gmail.com> writes:
+If handle_read_data() fails in smb2_decrypt_offload(), e.g. for a
+STATUS_PENDING interim response, the mid is added back to
+pending_mid_q, unless the server needs a reconnect. The decrypt
+offload work runs on decrypt_wq, so this can happen after
+clean_demultiplex_info() completed all pending mids with
+MID_SHUTDOWN. Nobody completes the mid added back then, so the
+request waits forever, and the mid keeps pointing to the server,
+which clean_demultiplex_info() frees after its 46 second wait.
 
-> Attribute::new() initializes ca_owner to NULL. configfs uses this
-> field to pin the module when an attribute file is opened and releases
-> the reference when the file is closed. Leaving the owner unset lets
-> the module unload while one of its attribute files is still open.
->
-> This also affects attributes on a subsystem's root group, where no
-> user-created child group holds a separate module reference. With the
-> Rust configfs sample on x86_64 QEMU, opening the root message attribute
-> leaves the module reference count at zero, and rmmod succeeds with the
-> file descriptor open. After this change the count rises to one,
-> rmmod fails while the file is open, and unloading succeeds after close.
->
-> Pass the module owner from configfs_attrs! to Attribute::new(), matching
-> CONFIGFS_ATTR(). Update the expanded macro example for the new argument.
->
-> Fixes: 446cafc295bf ("rust: configfs: introduce rust support for configfs")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+While the server is exiting, complete the mid with MID_SHUTDOWN, as
+clean_demultiplex_info() does, instead of adding it back. The status
+is checked under srv_lock, and cifs_put_tcp_session() sets
+CifsExiting under srv_lock before cifsd exits, so a mid added back
+before that is still completed by clean_demultiplex_info().
 
-This looks good to me, I think we can still make it for
-v7.5-rc1. Applied:
+Fixes: 1254100030b3 ("smb3: Handle error case during offload read path")
+Cc: stable@vger.kernel.org
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+---
+ fs/smb/client/smb2ops.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-[1/1] rust: configfs: set the module owner of attributes
-      commit: 27d799e9ff9adcb86c505c819202190f856abeb7
-
-Best regards,
-Andreas Hindborg
-
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index 8783738a31ad..91a32920aeab 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -5384,6 +5384,18 @@ static void smb2_decrypt_offload(struct work_struct *work)
+ 				spin_unlock(&dw->server->mid_queue_lock);
+ 				spin_unlock(&dw->server->srv_lock);
+ 				mid_execute_callback(dw->server, mid);
++			} else if (dw->server->tcpStatus == CifsExiting) {
++				/*
++				 * clean_demultiplex_info() may already have
++				 * completed the pending mids, so a mid added
++				 * back now would never complete, finish it
++				 * like clean_demultiplex_info() does.
++				 */
++				spin_lock(&dw->server->mid_queue_lock);
++				mid->mid_state = MID_SHUTDOWN;
++				spin_unlock(&dw->server->mid_queue_lock);
++				spin_unlock(&dw->server->srv_lock);
++				mid_execute_callback(dw->server, mid);
+ 			} else {
+ 				spin_lock(&dw->server->mid_queue_lock);
+ 				mid->mid_state = MID_REQUEST_SUBMITTED;
+-- 
+2.43.0
 
