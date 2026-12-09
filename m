@@ -1,52 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795083;
-	b=q5JRhof+GlUilKqvrX7/DpKvha/S1bd9VSvnert+OAgt4/eWsiwBuqMxH+QXeF2Blmhq
-	 hZsHsw7F8cD1/GYbI3IFqzXB45Tx0ySEZX4teQ+6wfU1gclktowcHnmIUCiejeMVRncDt
-	 DyZXZTftLRaEtdcU8Vu2zmL5aXrdxrN/tbnQtXtWEyomedsn0H97T5ougoEZlyWfaB2oO
-	 wh5Q22uXGTe5R5IhSvV/p3iyv1rs+tazTdpdosIYpIGUFusL9wogOddg0AVR2urxYkbSq
-	 vn+O6z+JKiYVyXJ5aMEHAox6B5Na8/qWv710QVME77sDH5ZZP9NsWCkCiLPPIqNqKvQ==
+	t=1796795094;
+	b=vXBq4K8limhBRGyOFIpK+hOpDXqqIT3/wtD6FuvwCdzTm/59i0Oz20rVmKsgTEH/i+02
+	 06byHBx6Km3wgD6+w0bNhZZr/IoFlAa/wxoEC9iq5kSTyKmZm8S533Xk4lOhthPOPbZqV
+	 Vjyk2CljcrdHrJ5eMrnw1wqwPcmkPQqyHDXSpxHSLYiZlgQDjsZAjHOd9oZTZ1z3zleH2
+	 gl31jUJuzHdMkd8c539k5u9x7h2UedH6adURTrIivwFA36QLumzRrItTRXFX+JWkHLA5K
+	 ArY4qe8GVqjHexbpTRkeeNlr99wk30rn2V+Dc35jLmGx5bAGMJ1ScpDS+zA4t+Xfo3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795083;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=+p313Ent2RR6hOmnjbTJgoRwIDcmWP5y/haKGVEhH6U=;
-	b=raM/HLCPGYhzZyLSyyqGCXuU2JXqOyyJJfX7R9f4RFOsWYM/MD5OPAvomf0xrKt17dgy
-	 8JSp0T5/lP5TTMG01L8gGpb/KFUfTcNdpi+ScxLQMV69OdfajCheGTSHyT0H6z3QLbaF7
-	 stDKsiZj+CMkLOdTUXU91BY85uXqKk2wmafMJc9t/oWGNvU/EH4KF94fxAJJ3natEzyvO
-	 0ilenpXEB15r3HFW8a7MCCxfF6uskAGHVQu81FRZRcK1qHA3O+ppEvKENAE4FzMlussa0
-	 bZbjyxV5++KDkI73wYNDLjnvVpwTaTeSkto73Qg5t/MgQDgHNuiczQ608gSwQp44RiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795094;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=WHmhFL4ZWlTY9E75ejM4+/4qDLyAmvBzcdBWGHKVZsw=;
+	b=kOfWU3Rb7MMzb2DjjRV+d9Ee7j5NM83/x8cdit/+w5trLqFkoA+6gtG9AKPPF/SuJTqK
+	 HrAi9tMKSByCoJiZI2XCv8YI8g7lAs0DMRsmv1PJ01Is6z6iK6ROc7UhjUM/p4xQbaN5Y
+	 MEfT3rB9iM0eje7H4Poe61fAiaQNBNVicT0kUrBamjpohJHq/V2stjar/eaD0kaqYBea+
+	 ecHB4o9WpgX7+xmE/lSUB1NKam/xFdLm0XpvSg8HuqhLkV7HUCEWfi/zyVzfuxq/7TtER
+	 ZDyQ7qqM7/Z1W7q6U6oaMMFuy9hw0VX/jHJLm4Ucp1wiYTHH/jX4zCVVeF5zajm0QaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=z+suh7rx;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="o0/NMFgr";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0DE0606A320;
-	Wed,  9 Dec 2026 05:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB15606A320;
+	Wed,  9 Dec 2026 05:44:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=z+suh7rx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAE121F00936;
-	Wed,  9 Dec 2026 05:44:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=o0/NMFgr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8300A1F0092B;
+	Wed,  9 Dec 2026 05:44:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795082;
-	bh=+p313Ent2RR6hOmnjbTJgoRwIDcmWP5y/haKGVEhH6U=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=z+suh7rx+jw1AbXWpy6D2U+BCkXyDy4Eye4kRtFISKT6J+8G8wIkuOX3UiKriWSYr
-	 AeU503Ro01iYvI5K8joiWrRkmdYVN74GPRFaNCKHhy60MRldvsD95VMTB7xABLw62m
-	 jw8Eo0e4DTNgAhs1lrIA1VFb2KhNyBoaP8uS+Nqg=
-Date: Tue, 08 Dec 2026 21:44:42 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,stable@vger.kernel.org,
-	sarthak.sharma@arm.com,pfalcato@suse.de,osalvador@suse.de,
-	muchun.song@linux.dev,ljs@kernel.org,liam@infradead.org,jannh@google.com,
-	david@kernel.org,azpijr@gmail.com,akpm@linux-foundation.org,
-	josef@toxicpanda.com
+	d=linux-foundation.org; s=korg; t=1796795093;
+	bh=WHmhFL4ZWlTY9E75ejM4+/4qDLyAmvBzcdBWGHKVZsw=;
+	h=Date:To:From:Subject;
+	b=o0/NMFgrPJCBi72m1iBSE8Vshy6r6iGVnhh8ccuFM4rbjTplBDH7rH4BUwJkQ4jjF
+	 c4Wea5y3OfUW0yjTXgt8bAzVOQCILITka0Qw1oQlrjtc+12knasK3HmeST0ESFfKOp
+	 ruVn04Qh7Y34vIue9nY1fk9TschHtL77hkLUtjXo=
+Date: Tue, 08 Dec 2026 21:44:53 -0800
+To: mm-commits@vger.kernel.org,tj@kernel.org,stable@vger.kernel.org,
+	osalvador@suse.de,muchun.song@linux.dev,lihongfu@kylinos.cn,david@kernel.org,
+	4ncienth@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261105-b4-mremap-pre-split-v3-1-f8789de76849@toxicpanda.com>
-References: <20261105-b4-mremap-pre-split-v3-1-f8789de76849@toxicpanda.com>
-Subject: [merged mm-stable] mm-mremap-fix-hugetlb-reservation-leak-on-partial-move.patch removed from -mm tree
-Message-Id: <20261209054442.AAE121F00936@smtp.kernel.org>
+Subject: [merged mm-stable] mm-hugetlb_cgroup-prevent-use-after-free-during-cgroup-offlining.patch removed from -mm tree
+Message-Id: <20261209054453.8300A1F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,152 +53,144 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/mremap: fix hugetlb reservation leak on partial move
+     Subject: mm/hugetlb_cgroup: prevent use-after-free during cgroup offlining
 has been removed from the -mm tree.  Its filename was
-     mm-mremap-fix-hugetlb-reservation-leak-on-partial-move.patch
+     mm-hugetlb_cgroup-prevent-use-after-free-during-cgroup-offlining.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Josef Bacik <josef@toxicpanda.com>
-Subject: mm/mremap: fix hugetlb reservation leak on partial move
-Date: Thu, 05 Nov 2026 14:02:03 +0000
+From: Daehyeon Ko <4ncienth@gmail.com>
+Subject: mm/hugetlb_cgroup: prevent use-after-free during cgroup offlining
+Date: Thu, 22 Oct 2026 11:21:46 +0900
 
-Patch series "mm/mremap: fix accounting on a partial move", v3.
+A normal hugetlb charge obtains the current task's hugetlb cgroup with
+css_tryget(), charges its page counter, and drops the CSS reference before
+the folio is committed under hugetlb_lock.
 
-This fixes a hugetlb reservation leak and two Committed_AS bugs in
-mremap().
+The task can be migrated while the allocation is in progress.  If the old
+CSS is then offlined, its final active-folio scan can finish before the
+charge becomes visible.  The allocation can subsequently charge that dying
+CSS and commit its pointer to the folio.  Once the CSS is freed, uncharging
+the folio accesses the freed hugetlb_cgroup, including its page counter and
+per-node usage.
 
-If you move part of a private hugetlb mapping we take the reservation map
-away from the whole old VMA before the part that's moving is split off, so
-the parts that stay never give their reservations back.  The first patch
-splits hugetlb VMAs ahead of the move, the way Lorenzo did for the mlock()
-+ MREMAP_DONTUNMAP case, and it's tagged for stable.  The second is a
-selftest for it.
+Keep the reference acquired by the charge until commit or cancellation.  At
+commit time, while holding hugetlb_lock, move an uncommitted charge out of
+each dying CSS to the first live ancestor.  The hierarchical charge already
+includes every ancestor, so moving it only requires canceling each dying
+CSS's local count.
 
-The next two fix the accounting for when the unmap at the end of a move
-fails, we either charged memory that was never accounted or lost track of
-the charge for the whole VMA.  There's also a test for an old size of 0,
-which nothing covered.
+This orders commit against the offline active-folio scan: either the scan
+runs after commit and reparents the folio, or commit observes the dying CSS
+after the scan and selects a live ancestor.  The retained reference also
+keeps the originally selected hugetlb_cgroup alive through this decision.
+Reservation charges retain their existing CSS lifetime and are not
+reparented.
 
-Everything that isn't hugetlb still splits at the end of the move.
+On an unmodified v7.3 kernel with a 128-page 2 MiB pool, a
+capability-free uid 1000 allocator racing administrator rmdir reproduced
+KASAN writes to a freed hugetlb_cgroup in three of three boots.  Controller
+disable reproduced the same fault.  With this change, 5,000 rmdir rounds
+with over 1 million successful faults and 2,000 controller-disable rounds
+with over 1.6 million successful faults completed without KASAN, LOCKDEP,
+page-counter, or refcount reports.
 
+AI-assisted source review was used to identify the race and to help draft
+the reproducer and fix.  The interleaving and the resulting allocation,
+free, and use-after-free stacks were verified with tracefs and KASAN.
 
-This patch (of 5):
-
-Moving a part of a private hugetlb mapping with mremap() leaks the huge
-page reservations of the parts that stay.  They are not returned when the
-mapping is unmapped, when the process exits or when the pool is resized.
-
-fixup_hugetlb_reservations() takes the reservation map away from the old
-VMA while that VMA still spans its whole range, because the moved part is
-only split off by the unmap at the end of the move.  hugetlb_vm_op_close()
-then finds no map in the parts that remain and returns nothing for them:
-
-    mmap() of 4 pages, MAP_PRIVATE | MAP_HUGETLB    HugePages_Rsvd: 4
-    mremap() of the second page to a new address    HugePages_Rsvd: 4
-    munmap() of all of it                           HugePages_Rsvd: 3
-
-The source is unmapped in this case, so the number of VMAs ends up where
-it did before and the check against sysctl_max_map_count stays as it is.
-
-Fix by splitting a hugetlb VMA in prep_move_vma() before a part of it is
-moved, as commit 597e4b9ab48a ("mm/mremap: fix locked_vm leak by splitting
-VMA for MREMAP_DONTUNMAP") does for an mlock()'d VMA.  A backport needs
-that commit, which is tagged for stable itself.
-
-Link: https://lore.kernel.org/20261105-b4-mremap-pre-split-v3-0-f8789de76849@toxicpanda.com
-Link: https://patch.msgid.link/20261105-b4-mremap-pre-split-v3-1-f8789de76849@toxicpanda.com
-Fixes: 550a7d60bd5e ("mm, hugepages: add mremap() support for hugepage backed vma")
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://lore.kernel.org/20261022022146.506005-1-4ncienth@gmail.com
+Link: https://lore.kernel.org/20261106060347.637480-1-4ncienth@gmail.com
+Fixes: da1def55919f ("hugetlb/cgroup: add support for cgroup removal")
+Signed-off-by: Daehyeon Ko <4ncienth@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-  https://lore.kernel.org/20261105185943.3d6f4b34fbdbba8599bc7360@linux-foundation.org
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Muchun Song <muchun.song@linux.dev>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
 Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Sarthak Sharma <sarthak.sharma@arm.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Tejun Heo <tj@kernel.org>
 Cc: <stable@vger.kernel.org>
 
- mm/mremap.c |   27 ++++++++++++++++++---------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+ mm/hugetlb_cgroup.c |   34 ++++++++++++++++++++++++++--------
+ 1 file changed, 26 insertions(+), 8 deletions(-)
 
---- a/mm/mremap.c~mm-mremap-fix-hugetlb-reservation-leak-on-partial-move
-+++ a/mm/mremap.c
-@@ -1023,7 +1023,7 @@ static void vrm_stat_account(struct vma_
- }
- 
- static bool __check_map_count_against_split(struct mm_struct *mm,
--					    bool pre_split,
-+					    bool source_stays,
- 					    bool before_unmaps)
- {
- 	const int sys_map_count = get_sysctl_max_map_count();
-@@ -1077,14 +1077,14 @@ static bool __check_map_count_against_sp
- 	 */
- 	map_count += 2;
- 
--	/* If pre-split, the -1 observed above doesn't apply. */
--	if (pre_split)
-+	/* If the split off source stays, the -1 observed above doesn't apply. */
-+	if (source_stays)
- 		map_count++;
- 
- 	return map_count <= sys_map_count;
- }
- 
--static bool needs_pre_split(struct vma_remap_struct *vrm)
-+static bool split_source_stays(struct vma_remap_struct *vrm)
- {
- 	/*
- 	 * An MREMAP_DONTUNMAP of a mlock()'d VMA needs to unlock the
-@@ -1094,11 +1094,23 @@ static bool needs_pre_split(struct vma_r
- 		vma_test(vrm->vma, VMA_LOCKED_BIT);
- }
- 
-+static bool needs_pre_split(struct vma_remap_struct *vrm)
-+{
+--- a/mm/hugetlb_cgroup.c~mm-hugetlb_cgroup-prevent-use-after-free-during-cgroup-offlining
++++ a/mm/hugetlb_cgroup.c
+@@ -310,11 +310,10 @@ again:
+ 		css_put(&h_cg->css);
+ 		goto done;
+ 	}
+-	/* Reservations take a reference to the css because they do not get
+-	 * reparented.
 +	/*
-+	 * fixup_hugetlb_reservations() takes the reservations away from the
-+	 * source VMA.  The parts of it that do not move have to keep theirs.
-+	 */
-+	if (vma_is_hugetlb(vrm->vma))
-+		return true;
-+
-+	return split_source_stays(vrm);
-+}
-+
- /* Do we violate the map count limit if we split VMAs when moving the VMA? */
- static bool check_map_count_against_split(struct vma_remap_struct *vrm)
++	 * Hold the CSS reference until commit. Reservations keep it longer
++	 * because they are not reparented.
+ 	 */
+-	if (!rsvd)
+-		css_put(&h_cg->css);
+ done:
+ 	*ptr = h_cg;
+ 	return ret;
+@@ -337,9 +336,26 @@ static void __hugetlb_cgroup_commit_char
+ 					   struct hugetlb_cgroup *h_cg,
+ 					   struct folio *folio, bool rsvd)
  {
- 	return __check_map_count_against_split(current->mm,
--		needs_pre_split(vrm), /*before_unmaps=*/false);
-+		split_source_stays(vrm), /*before_unmaps=*/false);
++	struct hugetlb_cgroup *charged_h_cg = h_cg;
++
+ 	if (hugetlb_cgroup_disabled() || !h_cg)
+-		return;
++		goto out;
+ 	lockdep_assert_held(&hugetlb_lock);
++
++	/*
++	 * A task can be migrated after selecting h_cg. Once offlining starts,
++	 * redirect the uncommitted charge to a live ancestor. hugetlb_lock
++	 * serializes this decision with the offline scan, which reparents
++	 * earlier commits.
++	 */
++	if (!rsvd) {
++		while (css_is_dying(&h_cg->css)) {
++			page_counter_cancel(&h_cg->hugepage[idx], nr_pages);
++			/* The root CSS never dies. */
++			h_cg = parent_hugetlb_cgroup(h_cg);
++		}
++	}
++
+ 	__set_hugetlb_cgroup(folio, h_cg, rsvd);
+ 	if (!rsvd) {
+ 		unsigned long usage =
+@@ -352,6 +368,9 @@ static void __hugetlb_cgroup_commit_char
+ 		WRITE_ONCE(h_cg->nodeinfo[folio_nid(folio)]->usage[idx],
+ 			   usage + nr_pages);
+ 	}
++out:
++	if (!rsvd && charged_h_cg)
++		css_put(&charged_h_cg->css);
  }
  
- /* Do we violate the map count limit if we split VMAs prior to early unmaps? */
-@@ -1147,10 +1159,7 @@ static unsigned long prep_move_vma(struc
- 	if (err)
- 		return err;
+ void hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
+@@ -419,15 +438,14 @@ static void __hugetlb_cgroup_uncharge_cg
+ 					     struct hugetlb_cgroup *h_cg,
+ 					     bool rsvd)
+ {
+-	if (hugetlb_cgroup_disabled() || !h_cg)
++	if (!h_cg)
+ 		return;
  
--	/*
--	 * To account mlock()'d pages correctly in the MREMAP_DONTUNMAP
--	 * case perform any split ahead of time for an mlock()'d VMA.
--	 */
-+	/* Perform any split ahead of time if the source VMA has to be distinct. */
- 	if (needs_pre_split(vrm)) {
- 		VMA_ITERATOR(vmi, vma->vm_mm, old_addr);
+ 	page_counter_uncharge(__hugetlb_cgroup_counter_from_cgroup(h_cg, idx,
+ 								   rsvd),
+ 			      nr_pages);
  
+-	if (rsvd)
+-		css_put(&h_cg->css);
++	css_put(&h_cg->css);
+ }
+ 
+ void hugetlb_cgroup_uncharge_cgroup(int idx, unsigned long nr_pages,
 _
 
-Patches currently in -mm which might be from josef@toxicpanda.com are
+Patches currently in -mm which might be from 4ncienth@gmail.com are
 
-mm-hugetlb-keep-surplus-folios-when-the-pool-shrinks.patch
 
