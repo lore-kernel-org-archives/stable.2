@@ -1,85 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796790756;
-	b=NSry1cxQrJEvznRZGZuojRZ/MS0FikEnOsAdaW/FOjwF1V5FSPBnyF0eCWee0M1KL3QE
-	 y/Wv2SPgKkGgsj32FZzqB2/LvOLR6rh5kdTMA7f3GTXnEIgpscOJPRj1Od+OhrULXKqtn
-	 QrBxxLSDvdtkRjn8xGG0Yze0pjnNuLdc90FgXlzDvvQbIXXjXBYBQaXYRfjqed5O2VjzY
-	 PoFlpA90+vGT3tFONuPEM9MJ8WKRrAE0rSm2T3nNRSWbQ+2E3CM9XCh0lBHFxQ2hJl835
-	 3t15UWBg1bBq77JlLBRwOtJ/dZc4Jdn+ln+Loit1iHSq2gCdxjB+c7eCHG+i5OQLWqA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796790756;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Mo/8hPc86UyK/vAKTvpb0RpCMpybomXEytSv7/1OI1M=;
-	b=Dd0SZ8QR4vJolW6JMRF2ZDIR7hPQA0Z+lFwyghrvPc0zTHuJAR06lNJkIWd6B15WuyHW
-	 n6vXI8NhqnFLTkiOixr5+5kqGLGN1BQPouNnXNB0WukQuIPo/f/GWWlDqMNDxDlQ61fss
-	 1d7C+E35JRvBJhmRWys1hUVuZLFihw+KN9ZtPXyqp7mHGuPZsVMo8oTE8OLTJi2iruVSO
-	 lSihcm7PvE+bgJVtwKetI8xCUo6rFpxLKwx5ItZf9n83eOtSUuK5mypNEbKFYj3nooBRg
-	 gIqLgZgVRBWDiVL2yH4IrTAr3777wD9takxJwO1xpTk33K9DohPaICK83BtrTb5d1YA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKiMp70B;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796790765;
+	b=A7oMM2KscrXZMOxNofcbK4R4CQXygpsJPHsvnubgYbkDBHRunSIa3uGiZD+pUAuv51qj
+	 D5/8UiyFPHrSzmjGFXWVQuhMxekxsu5claME9fxo9TeCTyq9xotrPiMi7B+YKgFmYfeKc
+	 VoFwwViPMCOwoen20rDAN5+1qZQ12re3dj9dKXvLS5IFNLW0A6aGoQDbza0v7YgPORnhF
+	 raetuI/qd1IlCmLh5Qu7rT2JicGMNRn7u52ipj6iE4BbWQVSQtUfI5Yf3ggjZduVwMFej
+	 nIwCNlCoyoG/7PuLeku4+ZU9YTxYlytUYMLXqLYLSwLqia9Y0GQ/aQUFq0PpfboiR6w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796790765;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=qsxbsanseML6vZ+So0oK5g7hqsOAwvjMsActdPAlHjE=;
+	b=G3kxzgnpwakZIzCrtKukz//e3LDUX56q2DVxhwcSZ+1qli0JMjVldrmdWMzvCVCxkc6B
+	 I5uWabZZSAgm1VDnEPUMJEvbReoy8QNOiES6l2AAgYGI0wlm5ruFbyqxeRTdGL/74BBUf
+	 o/gLL3eTj545nmaxPrKkYz1V3gkJEELoPbA7kkqxn3e2MfOgOLNB/BzBNb/VhfdYpHWbh
+	 129WGs0GHkslwUk057GtEWhgDcoH2KhsFS61Sh293oaCjaAqa7cZ5Z+V+uba+A4yjk2Za
+	 u9RIBYn+rcKVO/zfVqpzZoQEifOaFOeta/YCnXr4HAkCBHFd6nkxw8sRSdX5CRA991A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQmUcE7g;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F85606A31D;
-	Wed,  9 Dec 2026 04:32:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7762606A320;
+	Wed,  9 Dec 2026 04:32:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKiMp70B
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796790755;
-	b=jbkTNXQwkmv4inFmA+Ewgz9zuPWW56QLW5UmUa/+usbij8g0lk1DpIds2Bq6AUk6WwNP
-	 RiUCSUZDpKyGDays4ASnlIwNExjb98kC7Pdc6QnZj8DealijWGMoU2jkVL4zGjUjuKwFm
-	 hgPFq3OB/r9s4NJBYlLlfToOG3HALALvR1w5lt9vG6jbQBIh0QUNH0jIpr9lLy4TFN6Ia
-	 ZTKhS5zBRe3WxO4H7sYW1h32vvr2C/eEGLaLu6Gn8aUvJmPBGHRFYPq/xs8NmjyvTxByK
-	 Y6Ql9dDzQVI+qwVuaDkbl5iPKXxwXIuvM5Lb/UwOwhWg2Dy+y4xi70O3/GCDTsjMUHQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796790755;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Mo/8hPc86UyK/vAKTvpb0RpCMpybomXEytSv7/1OI1M=;
-	b=Rm1Di18tYa5mLYXQ0w8JacGm/Jsz8a/XWJ2RHWo85shOEZsgiBZVLgjOKIrKXvf07c72
-	 ved8qfSmC+pW/Xu0yntLxYmO2pkjSh9qzR61U7818YSMgMy2wJcHt0yq7cgwLBF4mZrqg
-	 Y12tD1zJRRjqCjsY6revZ3hHZJbp+e40ejrT6LuBrwlzeyyeJ2VPEhy1CQc7FDYEosXbk
-	 lzFAMPPAbNCXWulWs/gxAEQq2LXpIICKtDToMd0B/zobW4ryzP/fBNy32ewWK0eVDejIg
-	 6qwXoJePKBLfyu70rs8fFFhVSoAczjVScAan3qKb7ggwqI0n8baOtLoh7AMFouSszxw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EA9FF1F0092B;
-	Wed,  9 Dec 2026 04:32:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQmUcE7g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1D741F0092B;
+	Wed,  9 Dec 2026 04:32:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796790755;
-	bh=Mo/8hPc86UyK/vAKTvpb0RpCMpybomXEytSv7/1OI1M=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=fKiMp70BhPlc9CxC8mByP79vUdh8RPao01w49ytYJU1LMjqxZZn+mVfnL0BhKEeI4
-	 cqetVJsEcoGxQ9FnwmenjJKkQ5rhGMzLjaXKj/CoCYY/GCCOfDSBelxsTKokLtt24m
-	 jDG8QzwAzEaT/Q2O2ZNIcTd/Zw5tXdVvd/1eaJOVJGJm0o0yL528FXqYj0opPQYTV1
-	 LLpZ1+/AGonoPUMSGQukO8XCiqe2V1xbTnF1GbvEgej4XaCrM/069HmFV62oEAHId3
-	 /EmL4b6MZyBHR5b3DX6X50BfrdeL+ukYrJTt8hzcMnzWZ6473/0QkKrxmeR7/NXOaY
-	 EhGOdjQiu3TAg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 449DC516F8;
-	Wed,  9 Dec 2026 04:32:34 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH] tracing: sync and disable fsnotify_work before removing
- trace instance
-Date: Wed, 09 Dec 2026 12:32:33 +0800
-Message-ID: <20261209043233.384-1-luob87709@gmail.com>
+	s=k20260515; t=1796790764;
+	bh=qsxbsanseML6vZ+So0oK5g7hqsOAwvjMsActdPAlHjE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=jQmUcE7gDflNZItIDzd2ihTfALX6I1JmQCjtcgCw1zik3MLOUesUdIekxmvRnh4F/
+	 PMECAXQARdBpPfM6uUxp9zRHQvPZFInTEWMyoGW6VE4v5W7os4ThknpC3wBtmXfKQP
+	 r5e+0PTKApW7KYjDC/zkFoHcjVUoBia3tDIvxWeVwUymTB+QDeAGX65GXx8Gdq4br+
+	 WzM7L+Uyug5YecEmKtZ0Uspo8xCsp8bSGIbYDi5hCoVBUozcr7re/vRktfFSsIBLum
+	 3ruWwLgVk092VQoUmJUralCZWpnOnVV0/Z4PFTGnds/CI+9yoYPFPWKtuRcTsiuKbr
+	 VdrYHSYt3YS7w==
+Subject: Re: [PATCH ipsec v2] xfrm: iptfs: give a runt-started inner packet a
+ MAC header
+From: netdev-bot+sashiko@kernel.org
+To: opensource@andrii.net
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, chopps@labn.net, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, stable@vger.kernel.org
+Date: Wed, 09 Dec 2026 04:32:43 +0000
+Message-ID: <179679076346.3148.303514404159719269@kernel.org>
+In-Reply-To: <1c38647f-c20d-4046-9956-ee0a926c9778@mid.andrii.net>
+References: <1c38647f-c20d-4046-9956-ee0a926c9778@mid.andrii.net>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -91,136 +64,205 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796790753; l=4743;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=LwWaZ6n40kaI71mgoQyXjhBGdO2zkqq8xshkc+8Wuu0=;
- b=v1lzhnXuwXZksU0pTCJG9mRvC7d7opGqK+zwB1p2gCrQx1MTbb+5+Ef/O0QufCiaNg+7TwK7/
- qJjPYqTTDFTBgdjX/bLINzjyVY2zYDVfMA5a7yfoPkNpnHzSAGBf1r6
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
 
-From: Bin Luo <luob87709@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Dynamic tracefs instances create a "tracing_max_latency" file via
-trace_create_maxlat_file(), which initializes tr->fsnotify_irqwork and
-tr->fsnotify_work. Whenever a snapshot or max latency update triggers
-latency_fsnotify(tr), it queues tr->fsnotify_irqwork, whose handler
-queues tr->fsnotify_work onto fsnotify_wq to call
-fsnotify_inode(tr->d_max_latency->d_inode, FS_MODIFY).
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
 
-However, __remove_instance() never synchronizes tr->fsnotify_irqwork or
-cancels tr->fsnotify_work before calling tracefs_remove(tr->dir) and
-kfree(tr). When an instance is removed shortly after a snapshot or
-latency update (for example, mkdir + echo 1 > snapshot + rmdir),
-kfree(tr) frees an active work_struct and latency_fsnotify_workfn()
-subsequently runs on the freed trace_array / removed dentry:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-  [    3.687019] ODEBUG: free active (active state 0) object: 00000000d52f4277 object type: work_struct hint: latency_fsnotify_workfn+0x0/0x170
-  [    3.994370]  kfree+0x2e0/0x530
-  [    4.000631]  __remove_instance+0x6d4/0x960
-  [    4.007053]  instance_rmdir+0x94/0xd0
-  [    4.014144]  tracefs_syscall_rmdir+0xe4/0x1a0
-  ...
-  [    4.983120] Oops: general protection fault, probably for non-canonical address 0xdffffc0000000005: 0000 [#1] SMP KASAN NOPTI
-  [    5.055845] Workqueue: tr_max_lat_wq latency_fsnotify_workfn
-  [    5.065508] RIP: 0010:latency_fsnotify_workfn+0x66/0x170
+- [Medium] xfrm: iptfs: h_proto write corrupts non-Ethernet or tagged L2
+  headers
+- [Low] The comments added to iptfs_reassem_cont()
+  (net/xfrm/xfrm_iptfs.c, around lines 849-856) point at things that do…
 
-Add trace_destroy_maxlat_file() to wait for tr->fsnotify_irqwork via
-irq_work_sync() and disable/wait for tr->fsnotify_work via
-disable_work_sync() before clearing tr->d_max_latency. Call it after
-stopping tracers and event triggers and before tracefs_remove(tr->dir)
-in __remove_instance() and in the trace_array_create_dir() error path.
-Also guard latency_fsnotify() against a NULL tr->d_max_latency in case
-trace_create_file() fails or an early trace_array has not created its
-tracefs files yet.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch adds
+  headroom and ETH_HLEN guards to the runt path and leaves the same MAC-…
 
-Fixes: 91edde2e6ae1 ("ftrace: Implement fs notification for tracing_max_latency")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- kernel/trace/trace.c          |  2 ++
- kernel/trace/trace.h          |  2 ++
- kernel/trace/trace_snapshot.c | 13 ++++++++++++-
- 3 files changed, 16 insertions(+), 1 deletion(-)
+--
 
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index 65b9d67647e5..072e46bfb003 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -8693,6 +8693,7 @@ static int trace_array_create_dir(struct trace_array *tr)
- 	ret = __update_tracer(tr);
- 	if (ret) {
- 		event_trace_del_tracer(tr);
-+		trace_destroy_maxlat_file(tr);
- 		tracefs_remove(tr->dir);
- 		return ret;
- 	}
-@@ -8929,6 +8930,7 @@ static int __remove_instance(struct trace_array *tr)
- 	event_trace_del_tracer(tr);
- 	ftrace_clear_pids(tr);
- 	ftrace_destroy_function_files(tr);
-+	trace_destroy_maxlat_file(tr);
- 	tracefs_remove(tr->dir);
- 	free_percpu(tr->last_func_repeats);
- 	free_trace_buffers(tr);
-diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-index 1fec567e789e..33f7daa64fc8 100644
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -891,6 +891,7 @@ static inline bool tracer_uses_snapshot(struct tracer *tracer)
- }
- void trace_create_maxlat_file(struct trace_array *tr,
- 			      struct dentry *d_tracer);
-+void trace_destroy_maxlat_file(struct trace_array *tr);
- #else
- static inline bool tracer_uses_snapshot(struct tracer *tracer)
- {
-@@ -898,6 +899,7 @@ static inline bool tracer_uses_snapshot(struct tracer *tracer)
- }
- static inline void trace_create_maxlat_file(struct trace_array *tr,
- 					    struct dentry *d_tracer) { }
-+static inline void trace_destroy_maxlat_file(struct trace_array *tr) { }
- #endif
- 
- void trace_last_func_repeats(struct trace_array *tr,
-diff --git a/kernel/trace/trace_snapshot.c b/kernel/trace/trace_snapshot.c
-index 72b8e6803144..1d1edebf6f3f 100644
---- a/kernel/trace/trace_snapshot.c
-+++ b/kernel/trace/trace_snapshot.c
-@@ -382,7 +382,7 @@ late_initcall_sync(latency_fsnotify_init);
- 
- void latency_fsnotify(struct trace_array *tr)
- {
--	if (!fsnotify_wq)
-+	if (!fsnotify_wq || !tr->d_max_latency)
- 		return;
- 	/*
- 	 * We cannot call queue_work(&tr->fsnotify_work) from here because it's
-@@ -408,6 +408,17 @@ void trace_create_maxlat_file(struct trace_array *tr,
- 					      &tracing_max_lat_fops);
- }
- 
-+void trace_destroy_maxlat_file(struct trace_array *tr)
-+{
-+#ifdef LATENCY_FS_NOTIFY
-+	if (tr->d_max_latency) {
-+		irq_work_sync(&tr->fsnotify_irqwork);
-+		disable_work_sync(&tr->fsnotify_work);
-+	}
-+#endif
-+	tr->d_max_latency = NULL;
-+}
-+
- /*
-  * Copy the new maximum trace into the separate maximum-trace
-  * structure. (this way the maximum trace is permanently saved,
+xfrm: iptfs: give a runt-started inner packet a MAC header
+
+When an inner packet's IP header is split across two outer packets (a
+runt), iptfs_reassem_cont() allocates a new skb but never sets its MAC
+header, so packet taps and GRO push or read past the skb head. This patch
+rebuilds the MAC header on the new skb from the outer packet. It grows
+the headroom with pskb_expand_head() when mac_len exceeds it, and writes
+h_proto only when mac_len >= ETH_HLEN.
+
+> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+> index 76272b0a18296..2564e1c74c78b 100644
+> --- a/net/xfrm/xfrm_iptfs.c
+> +++ b/net/xfrm/xfrm_iptfs.c
+
+[ ... ]
+
+> @@ -845,6 +846,31 @@ static u32 iptfs_reassem_cont(struct xfrm_iptfs_data *xtfs, u64 seq,
+>  		}
+>  		xtfs->ra_newskb = newskb;
+>  
+> +		/* Rebuild the mac header from the outer packet, as
+> +		 * __input_process_payload() does for the skbs it allocates;
+> +		 * packet taps push back to it on receive.
+> +		 */
+> +		if (skb_mac_header_was_set(skb)) {
+> +			/* C1 grows this headroom centrally; stay safe when
+> +			 * this fix lands first.
+> +			 */
+
+[Severity: Low]
+Could these comments be reworded so they still make sense once this is
+merged?
+
+"C1 grows this headroom centrally" seems to refer to an unmerged
+companion patch. Nothing in the tree grows the receive-side headroom.
+iptfs_alloc_skb() with l3resv == false always does:
+
+	resv = XFRM_IPTFS_MIN_L2HEADROOM;
+
+and that is a fixed 64 or 80 bytes. The words "when this fix lands first"
+also stop making sense once either patch is merged. The v2 notes say the
+C1 dependency was dropped, but this comment still refers to it.
+
+The comment above, "as __input_process_payload() does for the skbs it
+allocates", suggests the two sites are equivalent. However, the rebuild
+in __input_process_payload() has neither the headroom growth nor the
+ETH_HLEN check.
+
+Two behaviour changes from v2 are described only below the "---":
+
+- the reassembly is abandoned and LINUX_MIB_XFRMINBUFFERERROR is
+  counted when pskb_expand_head() fails
+- h_proto is written only when mac_len >= ETH_HLEN
+
+This patch is tagged for stable. Would it be worth moving these into the
+commit message so they end up in git history?
+
+> +			if (skb->mac_len > skb_headroom(newskb) &&
+> +			    pskb_expand_head(newskb, skb->mac_len -
+> +					     skb_headroom(newskb), 0,
+> +					     GFP_ATOMIC | __GFP_NOWARN)) {
+> +				XFRM_INC_STATS(xs_net(xtfs->x),
+> +					       LINUX_MIB_XFRMINBUFFERERROR);
+> +				goto abandon;
+> +			}
+> +			skb_set_mac_header(newskb, -skb->mac_len);
+> +			memcpy(skb_mac_header(newskb), skb_mac_header(skb),
+> +			       skb->mac_len);
+> +			if (skb->mac_len >= ETH_HLEN)
+> +				eth_hdr(newskb)->h_proto =
+> +					(xtfs->ra_runt[0] >> 4) == 6 ?
+> +					htons(ETH_P_IPV6) : htons(ETH_P_IP);
+> +		}
+
+[Severity: Medium]
+The mac_len >= ETH_HLEN test keeps the store inside the copied header,
+but does it guarantee that bytes 12-13 are an EtherType?
+
+skb->mac_len here is whatever the ingress device left between
+mac_header and network_header. The new pskb_expand_head() branch exists
+so that headers longer than an Ethernet header can be copied. For any of
+those headers, eth_hdr(newskb)->h_proto can land on some other field.
+
+IPoIB is one concrete case. ipoib_ib_handle_rx_wc() calls
+skb_add_pseudo_hdr(), which does three things:
+
+- pushes a zeroed 20-byte ipoib_pseudo_header in front of the 4-byte
+  ipoib_header
+- resets the mac header to the start of the pseudo header
+- pulls IPOIB_HARD_LEN
+
+__netif_receive_skb_core() then ends up with mac_len == IPOIB_HARD_LEN
+(24). Offset 12 is inside ipoib_pseudo_header.hwaddr, so this store
+writes ETH_P_IP or ETH_P_IPV6 into the pseudo address. The real
+protocol field at offset 20 keeps whatever the outer packet carried.
+
+A frame that still has an 802.1Q or 802.1ad tag in front of the network
+header has a similar problem. The TPID at offset 12 is replaced, so a
+tap would parse the TCI as the start of the L3 header.
+
+The inner IP data is not touched. However, AF_PACKET taps on the device
+see a corrupted link-layer header for runt-started inner packets, and
+the rewritten bytes are the ones gro_list_prepare() compares.
+
+Would it be better to rewrite h_proto only when skb->dev->type ==
+ARPHRD_ETHER and skb->mac_len == ETH_HLEN, and otherwise copy the
+header unchanged? Or is there a reason to fix up the protocol field at
+a device-specific offset instead?
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the same MAC header
+rebuild in __input_process_payload() has neither of these guards:
+
+net/xfrm/xfrm_iptfs.c:__input_process_payload() {
+    ...
+			skb->protocol = protocol;
+			if (old_mac) {
+				/* rebuild the mac header */
+				skb_set_mac_header(skb, -first_skb->mac_len);
+				memcpy(skb_mac_header(skb), old_mac, first_skb->mac_len);
+				eth_hdr(skb)->h_proto = skb->protocol;
+			}
+    ...
+}
+
+The skb there comes from iptfs_pskb_extract_seq() or
+iptfs_pskb_add_frags(). Both call iptfs_alloc_skb(..., false), so the
+headroom is only XFRM_IPTFS_MIN_L2HEADROOM.
+
+When mac_len is 0, does the h_proto store overwrite bytes 12-13 of the
+inner IP header? A point-to-point GRE ingress device is one way to get
+there:
+
+  __ipgre_rcv()
+    skb_reset_mac_header()   /* header_ops != &ipgre_header_ops */
+  ip_tunnel_rcv()            /* network header at offset 0 */
+  __netif_receive_skb_core()
+    skb_reset_mac_len()      /* mac_len == 0 */
+
+In that case eth_hdr(skb) is skb->data, so the store lands on the inner
+IPv4 saddr or on IPv6 source address bytes.
+
+iptfs_complete_inner_skb() sets CHECKSUM_NONE, so inner IPv4 packets
+fail the header checksum in ip_rcv_core() and are dropped. IPv6 packets
+are either dropped by L4 checksum checks or delivered with a wrong source
+address.
+
+This affects every inner packet that takes the allocate path, for
+example every non-first inner packet in an aggregated outer packet.
+
+When first_skb->mac_len is larger than the headroom, can skb->mac_header
+(a u16) wrap so that the memcpy() writes outside the skb head? With
+ipgre_header_ops, skb_pop_mac_header() sets mac_len to the outer IP
+header plus the GRE header, which can be up to 76 bytes. The headroom is
+only 64 bytes when L1_CACHE_BYTES > 64:
+
+  #define XFRM_IPTFS_MIN_L2HEADROOM (L1_CACHE_BYTES > 64 ? 64 : 64 + 16)
+
+The reuse path a little earlier in __input_process_payload() uses yet
+another check:
+
+				skb_mac_header_rebuild(skb);
+				if (skb->mac_len)
+					eth_hdr(skb)->h_proto = skb->protocol;
+
+The commit message doesn't mention the sibling path. A stable backport
+of this patch alone would leave the non-runt path open to both problems
+that the v2 notes call Issue 1 and Issue 2.
+
+Should the rebuild in __input_process_payload() get the same headroom
+and ETH_HLEN guards?
+
+> +
+>  		/* Copy the runt data into the buffer, but leave data
+>  		 * pointers the same as normal non-runt case. The extra `rrem`
+>  		 * recopied bytes are basically cacheline free. Allows using
+
 -- 
-2.43.0
-
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/1c38647f-c20d-4046-9956-ee0a926c9778%40mid.andrii.net
