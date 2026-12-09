@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796848681;
-	b=sQ9YdpEzkvwMMseThXsSb0cbiRD9DhDV9wgQx47adl7vk5/DnAycPzfHON7ZJ6VBan4G
-	 evXJbl5J5L6wsQuMO6/NwmfP73gPp8UZ0bQldmkeqpWzHFGR6gS+87/ZuyXG9DZtlNsNA
-	 A1QFXQWKJI/0z7qaMSmRQC1IDnmTTnDFT9Zs/USjYAwfg6fM+9k8cBEGVUbY0t9jOZl8f
-	 1LDFYqqCZejvlJF046T+FFYt7IRVMzPn9Wcew1l728L+HUTN8T6hWIs+4RjlQ+E8nlvR4
-	 gyC/brCQsozl8vWn5VoIxxJkd53cF6TpRRerdf++k+8IRbKs1WVedxQnOb9FOK5kpqg==
+	t=1796848721;
+	b=1/n0vUDk3YlcScewYXi4YrmMVziNX6WhhsuuYKwu9nhA5q+abvspMVzss10kxCq13i0b
+	 GiMynHKzyb++OFxiRjaJ4BBRRtKsZaKtpX2sPhcz6s78/7I3cE6Cguxo1ZtJHaHl0sE6l
+	 EjLQVN0zg16rOuL60A3XJqK6jDitOIQGv+OspuP+eEO6plmkIrsbWRAbAgOE0I0HHPSXu
+	 3ezOlIbR9VMkNZuDWD0yf483T3PiN4zr+cz1xO6rfAZLTc5YiYF2fL9jV1Lg+gb32I1Je
+	 oGhg839er0YxQN0tj3YDKxGcLEDahYZVbk6pRTs4H8m6hYkfHkLxCE6hLqUqPN5gDzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848721;
 	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
 	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
 	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=3zeGK2WfQsqHNUmZAwBoOlRsNXKPyJCPvkTRKTu7cEc=;
-	b=WpHSidlFExnvy4YaXfF4E1ikO8AeyTbWH50LJHdhruQcFhgpAXuGdeBe7jU57dq2oj6R
-	 1oItjc068K3CRBMg+2i6vIK8U48GHuL+oPySn1EqgvvAOj+89mNIhvDNawfKpjs5JyooM
-	 Ec0F8BXUfAkyIlkEkM+gCY+/vAwTgGYLgEt6uk5uu7NDrMeBy6QayQ+L7arpfhRgQn6/A
-	 RuYKkQwjkqGwyZpW0symgSvUErSocLVSxdT4xo2OLnMFlSxHGvOI6q7fOwGfepcREPsEb
-	 K3Tv53mt4TzgVumxa9PXaIvR6yuyweQ+WVULCdKt4yIfqP+EQkl9D/nWhAjVmXXONfQ==
+	bh=U2Q/jBjkd8xNvVK5vU7fGiFyytRa8COjUFfsxDmtV+M=;
+	b=N1RC2CpkZQrY1VxBvZdlpJg/ObZK8QfyounwDDbzB1WgW9MPVeRsU80RsJ/12n+F7tqq
+	 X3FDbFfXlJA6CMkCEe2unP+pfyfk1qILmS4rLHTpb0B7iuBJHWgN7wXfCuftxu3Z13gvC
+	 BNGHFJYpiHaM4XHMGKRgIn5KgS4TiaYc9iKD93d7HPc+HlgRexz6F5M4GRoWVyqbELsKU
+	 4TrEJYjlqHdjC6oU8kKnyUfSSuYyywl869a2LhQjc279i6+lWa71hS7FEtbQuhzAF29tp
+	 mdafbs5Ngew02y4x8AhHUYtiVP5HpHozlwyFRtYbDwSN7FuiBi8q8A2bV/+QX9LTr0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NXDZ0tyJ;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=QypUFLyu;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CC1606A339;
-	Wed,  9 Dec 2026 20:37:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4CC1606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A92606A33B;
+	Wed,  9 Dec 2026 20:38:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45A92606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NXDZ0tyJ
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=QypUFLyu
 Received: from smtpclient.apple (unknown [124.126.141.224])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7058abda6;
-	Thu, 10 Dec 2026 04:37:54 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7058aee78;
+	Thu, 10 Dec 2026 04:38:36 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Content-Type: text/plain;
 	charset=us-ascii
@@ -49,165 +49,112 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] SUNRPC: set sysfs back-pointers before publishing the
- kobjects
-Message-Id: <17858404-B0C8-4FF0-B3D0-9320DB4DB8E4@stu.pku.edu.cn>
-Date: Thu, 10 Dec 2026 04:37:44 +0800
-Cc: NeilBrown <neil@brown.name>,
- Olga Kornievskaia <okorniev@redhat.com>,
- Dai Ngo <Dai.Ngo@oracle.com>,
- Tom Talpey <tom@talpey.com>,
- linux-kernel@vger.kernel.org,
+Subject: [PATCH] leds: lp5812: fix NULL deref on early brightness write
+Message-Id: <10746364-6322-4263-B8A8-CB1DD21CE184@stu.pku.edu.cn>
+Date: Thu, 10 Dec 2026 04:38:26 +0800
+Cc: linux-leds@vger.kernel.org,
  stable@vger.kernel.org
-To: Trond Myklebust <trondmy@kernel.org>,
- Anna Schumaker <anna@kernel.org>,
- Chuck Lever <cel@kernel.org>,
- Jeff Layton <jlayton@kernel.org>,
- linux-nfs@vger.kernel.org
+To: Nam Tran <trannamatk@gmail.com>,
+ Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25c86e74403a1kunmd52f31495d171
+X-HM-Tid: 0aa25c8789c103a1kunmd52f31495d1e2
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSR0aVk1DGkodTUhLSU9MHVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHUtLVhkZTEoZQx5OGhlITVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSklNVUpPSlVJSU9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
 	JDQ0xVSktLVUtZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=NXDZ0tyJqrK+IbOkckPTDBbjVae9JCEnDRJ2xAj3wtpPZcnmm+Asg1dm8zO/v+FBjT+kz2wx99MRIcch92LIScanjGEDsqn5EHMxX6sMCDzzyF1Ii/4KUrHfXE5tKBcTYhD3YDx+oUYdsRLQUZXMgc+F0Y+npLkn3VhIQjSlO2A=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=3zeGK2WfQsqHNUmZAwBoOlRsNXKPyJCPvkTRKTu7cEc=;
+	b=QypUFLyugXJe1TR+/+73vM3oT3JYvDKQM/k+kCOTPsnwkteM0K2M936axT/pLAoW00TVOwo7d+rgzRA/k0OuX3xDQ777Q491gavAL1YcuMrcvVx4e3mk0Qe4JcXW0nl8GTwj+yt9eygmj4XyduoEbLc3kMH/RqwUXjr50UEX9nM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=U2Q/jBjkd8xNvVK5vU7fGiFyytRa8COjUFfsxDmtV+M=;
 	h=date:mime-version:subject:message-id:from;
 
-rpc_sysfs_client_alloc() creates the clnt-<n> kobject together with its
-attribute files (rpc_version, rpc_program, rpc_max_connect) by way of
-kobject_init_and_add(), but rpc_client->clnt is only assigned afterwards
-in rpc_sysfs_client_setup().  rpc_sysfs_client_kobj_get_clnt(), the
-helper behind the three attribute show callbacks, dereferences the
-client in refcount_inc_not_zero(&ret->cl_count); the "<closed>" checks
-in the show callbacks only run after it returns, so they cannot catch a
-client that has not been assigned yet.
+lp5812_register_leds() creates the LED class devices one by one via
+lp5812_init_led(), which calls devm_led_classdev_register() or
+devm_led_classdev_multicolor_register().  =46rom that point on, a write
+to /sys/class/leds/<name>/brightness reaches lp5812_set_brightness()
+or lp5812_set_mc_brightness(), and both dereference led->chip.  The
+assignment led->chip =3D chip only happens after lp5812_init_led()
+returns, so a write landing in that window dereferences a NULL
+pointer.  leds comes from a zeroed devm allocation and nothing writes
+led->chip before the assignment, so the field is NULL in the window.
 
-The attributes are already visible and world-readable when
-kobject_init_and_add() returns, so reading one of them, say
-/sys/kernel/sunrpc/rpc-clients/clnt-<n>/rpc_version, concurrent with
-client creation faults on address 0 while c->clnt is still NULL, and the
-kernel kills the reader with an oops:
+Trace from a v7.3 KASAN test kernel with an unmodified leds-lp5812
+module probing a stub I2C adapter with an OF-described ti,lp5812
+client; a test module holds the probe for 1.5 s right after
+led_classdev_register_ext() returns and a write to the new LED's
+brightness attribute lands in that window:
 
- BUG: KASAN: null-ptr-deref in rpc_sysfs_clnt_version_show+0x7d/0x1a0
- Read of size 4 at addr 0000000000000000 by task cat/1670
+ BUG: KASAN: null-ptr-deref in lp5812_set_brightness+0x46/0xd0 =
+[leds_lp5812]
+ Read of size 8 at addr 0000000000000098 by task kworker/u8:2/36
+ Workqueue: leds set_brightness_delayed
  Call Trace:
   <TASK>
-  rpc_sysfs_clnt_version_show+0x7d/0x1a0
-  sysfs_kf_seq_show+0x129/0x1b0
-  seq_read_iter+0x2a3/0x7d0
-  copy_splice_read+0x2e5/0x590
-  do_splice_direct+0xe8/0x160
-  do_sendfile+0x5a2/0x670
-  __x64_sys_sendfile64+0x142/0x160
-  do_syscall_64+0x116/0x5f0
-  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  lp5812_set_brightness+0x46/0xd0 [leds_lp5812]
+  set_brightness_delayed_set_brightness+0x4b/0xa0
+  set_brightness_delayed+0x1d7/0x220
+  process_one_work+0x59e/0xd00
+  worker_thread+0x30f/0x5b0
+  kthread+0x1dc/0x220
+  ret_from_fork_asm+0x1a/0x30
   </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000000
+ BUG: kernel NULL pointer dereference, address: 0000000000000098
  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
- RIP: 0010:rpc_sysfs_clnt_version_show+0x85/0x1a0
 
-(from a v7.3 KASAN test kernel running the unmodified sunrpc code, with
-a test module holding kobject_init_and_add() for 3 s per hit with a
-kretprobe while a reader loop reads the client attributes in parallel)
+0x98 is the offset of the led_config member of struct lp5812_chip in
+the test kernel: the first dereference is the load of chip->led_config
+in lp5812_led_brightness() (leds-lp5812.c:296, inlined into
+lp5812_set_brightness()); the guard(mutex) at :298 never runs.  On a
+kernel without KASAN the same load faults.
 
-rpc_sysfs_xprt_alloc()/rpc_sysfs_xprt_setup() publish the xprt-* kobject
-before rpc_xprt->xprt is set, too.  The xprt attribute callbacks happen
-to go through xprt_get(), which tolerates a NULL xprt and reports
-"<closed>", so only the client attributes crash, but the back-pointer is
-just as dangling during the window.
+Move led->chip =3D chip to the top of the per-channel loop, before the
+lp5812_init_led() call.  The assignment depends only on led and chip,
+both ready at the top of the loop, and the failure path (err_init_led
+returns the error; leds and chip are devm resources) is unchanged.
 
-Pass the owning rpc_clnt into rpc_sysfs_client_alloc() and assign both
-back-pointers inside the alloc functions, before kobject_init_and_add()
-publishes the kobjects, so that a reader which catches the window sees a
-consistent object.
-
-Fixes: 88efd79c3f1d ("sunrpc: Add a sysfs files for rpc_clnt =
-information")
+Fixes: a0309dc699bc ("leds: Add basic support for TI/National =
+Semiconductor LP5812 LED Driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- net/sunrpc/sysfs.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/leds/rgb/leds-lp5812.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Tested on a v7.3 KASAN + lockdep kernel built from the unmodified
-source: with the test package churning RPC clients and a reader loop
-reading the client attributes while a kretprobe module holds each
-kobject_init_and_add() for 3 s, the null-pointer fault above came out in
-4/4 runs (42, 151, 113 and 124 reader crashes, in
-rpc_sysfs_clnt_version_show() and rpc_sysfs_clnt_program_show()).
-With this patch applied and the
-kernel rebuilt, the same package and script read the expected values in
-all 8 held windows and produced no fault in 1/1 run; the only kernel
-output besides normal values were two unrelated refcount_t WARNs from
-readers racing the package's client teardown, which this patch does not
-address.  On master b83b037f934ea2bc the patch applies with git am and
-is checkpatch --strict clean; nothing else has touched
-net/sunrpc/sysfs.c in between.
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with an
+unmodified leds-lp5812 module built from the v7.3 source probing a stub
+I2C adapter with an OF-described ti,lp5812 client (the guest has no
+LP5812 hardware), and a test module holding the probe for 1.5 s right
+after led_classdev_register_ext() returns: a write to the new LED's
+brightness attribute inside the window produced the report above in
+3/3 runs; with this patch applied the same test gave no report in 1/1
+run.  On master b83b037f934ea2bc the patch applies, checkpatch --strict
+is clean and git am applies it.
 
 A reproducer is available privately on request.
 
-diff --git a/net/sunrpc/sysfs.c b/net/sunrpc/sysfs.c
-index e638b92b7ad1..abcb9328e39a 100644
---- a/net/sunrpc/sysfs.c
-+++ b/net/sunrpc/sysfs.c
-@@ -662,6 +662,7 @@ void rpc_sysfs_exit(void)
+diff --git a/drivers/leds/rgb/leds-lp5812.c =
+b/drivers/leds/rgb/leds-lp5812.c
+index 3d38d45043dd..cb4e43df4ac2 100644
+--- a/drivers/leds/rgb/leds-lp5812.c
++++ b/drivers/leds/rgb/leds-lp5812.c
+@@ -385,12 +385,11 @@ static int lp5812_register_leds(struct lp5812_led =
+*leds, struct lp5812_chip *chi
 =20
- static struct rpc_sysfs_client *rpc_sysfs_client_alloc(struct kobject =
-*parent,
- 						       struct net *net,
-+						       struct rpc_clnt =
-*clnt,
- 						       int clid)
- {
- 	struct rpc_sysfs_client *p;
-@@ -669,6 +670,7 @@ static struct rpc_sysfs_client =
-*rpc_sysfs_client_alloc(struct kobject *parent,
- 	p =3D kzalloc_obj(*p);
- 	if (p) {
- 		p->net =3D net;
-+		p->clnt =3D clnt;
- 		p->kobject.kset =3D rpc_sunrpc_kset;
- 		if (kobject_init_and_add(&p->kobject, =
-&rpc_sysfs_client_type,
- 					 parent, "clnt-%d", clid) =3D=3D =
-0)
-@@ -709,6 +711,7 @@ static struct rpc_sysfs_xprt =
-*rpc_sysfs_xprt_alloc(struct kobject *parent,
- 	p =3D kzalloc_obj(*p, gfp_flags);
- 	if (!p)
- 		goto out;
-+	p->xprt =3D xprt;
- 	p->kobject.kset =3D rpc_sunrpc_kset;
- 	if (kobject_init_and_add(&p->kobject, &rpc_sysfs_xprt_type,
- 				 parent, "xprt-%d-%s", xprt->id,
-@@ -731,13 +734,12 @@ void rpc_sysfs_client_setup(struct rpc_clnt *clnt,
- 		return;
+ 	for (i =3D 0; i < num_channels; i++) {
+ 		led =3D &leds[i];
++		led->chip =3D chip;
+ 		ret =3D lp5812_init_led(led, chip, i);
+ 		if (ret)
+ 			goto err_init_led;
 =20
- 	rpc_client =3D rpc_sysfs_client_alloc(rpc_sunrpc_client_kobj,
--					    net, clnt->cl_clid);
-+					    net, clnt, clnt->cl_clid);
- 	if (rpc_client) {
- 		char name[] =3D "switch";
- 		int ret;
-=20
- 		clnt->cl_sysfs =3D rpc_client;
--		rpc_client->clnt =3D clnt;
- 		rpc_client->xprt_switch =3D xprt_switch;
- 		kobject_uevent(&rpc_client->kobject, KOBJ_ADD);
- 		ret =3D sysfs_create_link_nowarn(&rpc_client->kobject,
-@@ -786,7 +788,6 @@ void rpc_sysfs_xprt_setup(struct rpc_xprt_switch =
-*xprt_switch,
- 	rpc_xprt =3D rpc_sysfs_xprt_alloc(&switch_obj->kobject, xprt, =
-gfp_flags);
- 	if (rpc_xprt) {
- 		xprt->xprt_sysfs =3D rpc_xprt;
--		rpc_xprt->xprt =3D xprt;
- 		rpc_xprt->xprt_switch =3D xprt_switch;
- 		kobject_uevent(&rpc_xprt->kobject, KOBJ_ADD);
- 	}
+-		led->chip =3D chip;
+-
+ 		for (j =3D 0; j < chip->led_config[i].num_colors; j++) {
+ 			ret =3D lp5812_write(chip,
+ 					   LP5812_AUTO_DC_BASE + =
+chip->led_config[i].led_id[j],
 --=20
 2.43.0
 
