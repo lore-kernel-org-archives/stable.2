@@ -1,99 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818391;
-	b=JMNy0Kh9lgiNZpauegBMAll33ZWiLz7r1L7SQeA2IA5Hb+vKT1IK0UcI8fbiq8ZFbvbS
-	 lyVV1pUtOUxlgtwONjJbud3EXdR1834BarkMSZFrngJX30X43HMJObJn1SpGi+eP+M3q+
-	 yBOsHTyMQnBIzV7H50Je4zU20dgBydxX/MdghGYa7j06/bRxONqjRvABAE1BhnfW6ZGcJ
-	 n7IOA1Ohj+oriqmGtZh0F3UVnZnXE1zSm2CAgQevNGX8fFwhh9DoFOVDGGUIyAcgClnDX
-	 wwfDpydE34ZW2SG/f1AWTlZQ5UNpufd0aVdwiVsHOqhYR5wXhHIDwTOoTIi5DTpmT/g==
+	t=1796818604;
+	b=26AAsPEZ1r8V1Cift1R+6QZ4LSWopw2nCMdmsHWC/O1+4XH4p2LJOJM/aGK5JFli0DEg
+	 I/74aw314/454jaOits91uT+Hb8Q8y8lNSnqvhT04ZAG0WUtnFDKpxuOSUFwvaCbFYEc8
+	 /uOXZ93o9N9wz0jgaeXgUKPnYd3k8lIxvQ62la6g+XfAtqblVBvjpHnT8uUDcotg35WY5
+	 9CD6HTIzCvy6/kTUcNL0xgxX88+fx/Mrkwp81DaMHLKQarzRfVwTuMoLlgPZRvl3F7bda
+	 TlMl5VWMAPk8PY6N5SmtKdVwJS1alf/eFEl2rce/tNAHFv7fXyvqWs/Yz1Q9tvLwjWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818604;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=ddVmlcYz40TxpdIhi5ac3uFi0r13hLb5dh60+23K4ls=;
-	b=d8Qiq41pizRupJwhF3FcwALFk6IDaBXR1faAP+cGaQOx8d1QB8ngNTN9pKOGGZCYmpHf
-	 nq5EhJiI/+4mwcDVfJO7wOpj/zzDf/SK85dWgdIG2Xi0qaE0/xOv9HfO6nmgj9y5yN/jE
-	 vekQ9WwvJihTM0vldycPB6HwNqXFLeIJyMKJXeUPCESOY3q3h3ZnIOwdg2lKm3JbpnbKP
-	 MZlz7YMRLN2cDoqH5p75vse4zpa4igr8vrwol0sZ5LXaAdzzEwTREXvjiMVLuxc08Vr9a
-	 7rRzMMeWKkrjI1eEMwmoan7lFBnYAT+x1M2WuAA4jaIjd30UgXlAg+jF6D+TEgyxmDA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6rtIfCXYi6Ygm2xt4qXAQGBj02CntSFRH9p7TFaq/nQ=;
+	b=LxxJjelPAua1oIo9FsYWJqymPBGpjycDSnbhITiW11nhSUPGeQ3lxBFcUGCabcCWONOX
+	 N+HCX/mtx9qJ6ZZ1TGE1/t3ODE4OcTVQ9HU/5i9PbHmGZVLltk32UssSiS9DGrjPDSfX4
+	 PZrJXESdnbdxcxBuOhIzyXhxlEWZGY+fFssoE9uusEc+mER35hJpmZi/nCnuzb2nIWZHD
+	 NINZoJko2qz74gZyyKkrUnwqXnUv9WPh1CipwmsQtG/nmWizoe6U7y23D3YteSX0AIjSo
+	 jslQKJLAIlVIvQzoMQze8E5fhTrjFalDUucQr1Y3KgL0AyfjZsvhrzZYcMySr3IFosQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QgVkR0uA;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dmarc=pass header.from=furiosa.ai;
+	spf=none smtp.mailfrom=furiosa.ai;
+	dkim=pass header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=BTlsyo5m;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F7BD606A32F
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 12:13:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F7BD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66066606A33B
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 12:16:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66066606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=furiosa.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=furiosa.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QgVkR0uA
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so7179195e9.2
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 04:13:11 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=BTlsyo5m
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387486ad5abso1610525eec.0
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 04:16:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796818390; x=1797423190; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=ddVmlcYz40TxpdIhi5ac3uFi0r13hLb5dh60+23K4ls=;
-        b=QgVkR0uAFRnEeJjA4GOs+lf9163xSB4v6hrErZa316lu3QaMy1sV3tOAuR1CsIUJ+a
-         FlRU520zDNw7AswlAnwaDEFKHfEVHdrGnSmblMuoR6pznZIMIC2BrU+P9XYPf8otGSZj
-         3jKLZbPOh1OMIHcxlTlulClPxRBQmBM7WFx1OPVvPhp54+vqyAXEE3SX1Rrx3b6DgNhF
-         tKu3YS4wZjTbHocK5fzR954FinehIhqIdH4Kqs/EwH+oD9R9c4hn9OkRWppU2KdDAO/j
-         KMBJ6w8Dqj4sTnKPEkahJ5cTIKa8/CMl89wIk/XeTmd3TArGFykCkI0ConC5z6XlRuLZ
-         aDBg==
+        d=furiosa.ai; s=google; t=1796818603; x=1797423403; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6rtIfCXYi6Ygm2xt4qXAQGBj02CntSFRH9p7TFaq/nQ=;
+        b=BTlsyo5mH2JBfR5SwQXCdZV+ZUe6ByPsrPI4uOaolfLJdnHyVveDSdlzqtXR8lwVDJ
+         govNVp2QTr5Hd8/XqEZc+JevQHlBXt1w55/aEbZYucoAc97yF6Tv2qlrNySHD8V3S0oH
+         dhcTLmF+eEPM8jyesq73n73UzLzvBibAw60Ss=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796818390; x=1797423190;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ddVmlcYz40TxpdIhi5ac3uFi0r13hLb5dh60+23K4ls=;
-        b=ZfRFLF+onlJXtABS8+/mdb6fRmGDrkGocfSqtERIapmtlvPi4xWXi9AYpFtD9A8GzA
-         Rgx+cuZwaVvfYOYWbzLRWooDAAs+QHIu9NCu0M+VTpZ9s7xEAM44/f5IBJwueBOJKeA8
-         SUhaKSRCVNSuFaL/juWDQFMeXBEuRqFDSfv2+lhIGdMWaRwJITtYN4Waf1r6dMhd1UHS
-         qzVG+ozjDnVrIg+y4P9qaOSv0GMIeePt27rjzHNgDRZsUAwiq4CsRDKtLOk/ifJ4fNVB
-         5syQZS+IMJxkuPuYVh5EwiQtNHWpElo4wyAzOORsXyGjnH2hsq9/NKEjgQ8zb7RT0Xap
-         WYrA==
-X-Forwarded-Encrypted: i=1; AL+hErH4dww/+9Tc7PA+c1eQkCUxL8b5TgAR68Xn1nBOIvOhmIKIF+Zprwv8Ih/wrIXFup53qV1ZulI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9LbWQ2waHUrwKDJQ1Ql+ALh+L1ycyqPpTCJ3D5B4wG7AYHoYkY
-	jacTttWkzL6WnoE+S/r75zn8wytrWnigGtrn1JxHIkc4kmU0T13CThhJwtdfsvfVAJs=
-X-Gm-Gg: AZFdTZfP5b9s+8i4rzYLrkForJR8aY9tIR24sa8jT1BcOzJT/rIy33Yin4uS/1KkOrI
-	ojdNivgggbdJnl2Z48v9l+WGxjwhj/4yxozIcWJHo8GC+jmRae2M14mNWHdjEKJPM7e6LBmGHaK
-	eg9SWEI6/ajQCNRYhhceDGfEnKHsrZZmEb7cWEDyt0FFM5JAlHcVzuA7peevhXLkoOL7juI3lOf
-	mN9bhsj+u9gPBHUlnHUL7HJi5OwxtFXybe6qWkDJd2ZtXRPrHCFVfgmJAVceMUYIQ2S8WrzkAGc
-	adYvlDh8IrMrvfmOMSyaqR9wMzTZSLM12gkRRoNvCLI6dqWsv7uEOfUu0xaHmc/AIMJBv7mOaGP
-	gL+nE0hDM/ityGVezhjSuqtAWydGhb0RxELZkMDoYpHnPHjTyB1k9kq76TsoxxxTyd71AtvBfjF
-	dDmTnpba79/MNqKSKEmDVZI5UiHLocrUmpO2zddEagQULgmF5lq5cj83HYGpTXS58ugYmnK8DIw
-	No2jmIYNOno+XH+FJdDHqs0UEj8+bo22tTuynnDSD5FaHzEEFt13FjbjJxMYRWRB3QyqzR4GoQT
-	+Kx8emwxvlvfDuMjLgY5QfXk7N5dbH/grw==
-X-Received: by 2002:a05:600c:c093:b0:4a3:5991:718 with SMTP id 5b1f17b1804b1-4bc0ed24dbfmr38375935e9.16.1796818389507;
-        Wed, 09 Dec 2026 04:13:09 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ed58c05sm44617165e9.1.2026.12.09.04.13.08
+        d=1e100.net; s=20260707; t=1796818603; x=1797423403;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6rtIfCXYi6Ygm2xt4qXAQGBj02CntSFRH9p7TFaq/nQ=;
+        b=jJ+R6awnUDRcey960OeLFNSpNJaQKGkB8TptEuAxTWulaW1IiPRiYnINibtnW4ndEH
+         b1fLcD6l+O+UFf0ZL5K0D7tbhmzLeCsnHnN+kN+3D5+3KoKw3XyuToJ6O4h0ZnjEFTGv
+         Y63VJJ7yPrf7BtYNu3++yYpSwOwdxQ4/AqIPKC940LiA83ENp+DMM+CBMt3BqnYtJdvq
+         //8hkOxCN/6inNkSQUdW4tIs8n+tyU/ZyyTona7paPKtsnbTu8qu7EO3j32FN5y7MHok
+         JU8oMkKhf8AY4xYY2l1VRwPmsHVbnQpCgJioG+wLNjgYZR13HvwaN5SsyYXVZB+WzTUt
+         EdOQ==
+X-Forwarded-Encrypted: i=1; AL+hErE1VmKdgdkUEXvoG69WTmagVWoWN6+OQUH3c13vWuXBVHiuh6uC34q/r4x3IQkX3N4NXECgkQU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHl7Ka61tiOOWc6rbNBBxsic0uPhOaxo+5t0mFoj436j64KVniU
+	8LDEbIIRpl2P4K0OBnJdCEXNzVB8VuEGKpYoK1/zw+tGzBOlXoiqDxVk4teLA6RmX28=
+X-Gm-Gg: AZFdTZeSamdyG5WGlm2cP70x+gKbtfgH+YUC12DyiwkQ73h9jUkaM/OxZx0RVG3vT4j
+	v1LmRf0ZcdLyQjZPUBns/j5ltoSbU4eK108U6NPpQ69fwCk/T/h+8z4qvW1cm8vnIN1tXCNCafz
+	QaJ6edDi9/W2vyDH7JhZXp6l2uWiwA1NC0bdUqCX4JXZXn2REPBhtq4Qrx3ydcNBF7P6MBavWpY
+	+DKkP/YvD/c6q4kmTNeSYchHufuPIGHkZzcW0zQL0NEx/75kNHS7fAJMl4xS4mH+TXCgKGmYqFz
+	PM+coSastqAbfGhSq3PEq4iEaVPnfNcy3fQeY1msthE+lcYPqo6PiM3anyxqvxTN92IHzkNAebc
+	RxRgbAWjiq9/XRWVbQxEYYl/1FO21MGETULRV5siPlO09thV+nAb5EW+7s+Fy36UIgCkwmgqAr8
+	oVWN8VUjgnvH343VftBrm4x55mPPVNzTADZgg7NyIlOxT9ksHv0whtsgXoqDwJ8b2PJyB2nNEBx
+	oyNUB/YyXU+aq/NLLMsnlXQmCrBIPp61CGyzvouiBetHTD/Cz6fdgebHfpktee6RaLw4gRit65d
+	jmkh2QYGZLVMVk1xHiIDLC83Kh5yN7x3FvI5iD76qTKHXLkLmFM8herWRWwNmLMsmMePYE04Sr0
+	mg228OsKmtNnH
+X-Received: by 2002:a05:7300:c7cb:b0:387:4c27:ccf4 with SMTP id 5a478bee46e88-389bc42bb82mr2297823eec.4.1796818603276;
+        Wed, 09 Dec 2026 04:16:43 -0800 (PST)
+Received: from rock-5b-plus ([61.83.209.48])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef23cdbsm7527897eec.4.2026.12.09.04.16.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:13:09 -0800 (PST)
-Message-ID: <8a843401b9a82b69990192ba722256db1f9af0f6.camel@linaro.org>
-Subject: Re: [PATCH] iio: inkern: check info in iio_read_channel_label()
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner
- <dlechner@baylibre.com>,  Nuno =?ISO-8859-1?Q?S=E1?=	 <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Sean Anderson	
- <sean.anderson@linux.dev>, linux-iio@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 09 Dec 2026 12:13:34 +0000
-In-Reply-To: <axk5ZUPeSLpiCXFW@ashevche-desk.local>
-References: <20261209-iio-inkern-label-v1-1-3058d0c51728@linaro.org>
-	 <axk5ZUPeSLpiCXFW@ashevche-desk.local>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+        Wed, 09 Dec 2026 04:16:42 -0800 (PST)
+From: Sidong Yang <sidong.yang@furiosa.ai>
+To: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Igor Paunovic <royalnet026@gmail.com>,
+	Midgy BALON <midgy971@gmail.com>,
+	Jiaxing Hu <gahing@gahingwoo.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v4 1/7] accel/rocket: Wait for in-flight jobs before releasing the file's BOs
+Date: Wed,  9 Dec 2026 21:16:16 +0900
+Message-ID: <20261209121618.432800-1-sidong.yang@furiosa.ai>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261206-rocket-fixes-v4-1-75a6279bce98@gmail.com>
+References: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com> <20261206-rocket-fixes-v4-1-75a6279bce98@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,66 +111,31 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Andy,
+On Sun, Dec 06, 2026 at 07:17:12AM +0000, Arun Iyengar wrote:
+> +static const struct file_operations rocket_accel_driver_fops = {
+> +	.owner		= THIS_MODULE,
+> +	.open		= accel_open,
+> +	.release	= rocket_release,
 
-Thank you for the review.
+This conflicts with the fdinfo patch [1], which adds .show_fdinfo to the
+same fops. The resolution is trivial, whichever lands second can rebase.
 
-On Wed, 2026-12-09 at 13:20 +0200, Andy Shevchenko wrote:
-> On Wed, Dec 09, 2026 at 06:33:02AM +0000, Andr=C3=A9 Draszik wrote:
-> > When a provider is unbound while a consumer driver such as iio-hwmon
-> > still holds an iio_channel, a subsequent label read through
-> > iio_read_channel_label() triggers a NULL pointer dereference:
-> >=20
-> > =C2=A0=C2=A0=C2=A0 Unable to handle kernel NULL pointer dereference at =
-virtual address
-> > =C2=A0=C2=A0=C2=A0 0000000000000030
-> > =C2=A0=C2=A0=C2=A0 pc : do_iio_read_channel_label+0x18/0x70
-> > =C2=A0=C2=A0=C2=A0 lr : iio_read_channel_label+0x2c/0x60
-> > =C2=A0=C2=A0=C2=A0 Call trace:
-> > =C2=A0=C2=A0=C2=A0=C2=A0 do_iio_read_channel_label+0x18/0x70 (P)
-> > =C2=A0=C2=A0=C2=A0=C2=A0 iio_read_channel_label+0x2c/0x60
-> > =C2=A0=C2=A0=C2=A0=C2=A0 iio_hwmon_read_label+0x30/0x48 [iio_hwmon]
-> > =C2=A0=C2=A0=C2=A0=C2=A0 dev_attr_show+0x28/0x80
-> > =C2=A0=C2=A0=C2=A0=C2=A0 sysfs_kf_seq_show+0x90/0x128
-> > =C2=A0=C2=A0=C2=A0=C2=A0 kernfs_seq_show+0x4c/0x68
-> > =C2=A0=C2=A0=C2=A0=C2=A0 seq_read_iter+0x10c/0x490
-> > =C2=A0=C2=A0=C2=A0=C2=A0 kernfs_fop_read_iter+0x40/0x60
-> > =C2=A0=C2=A0=C2=A0=C2=A0 new_sync_read+0xa8/0x1a0
-> > =C2=A0=C2=A0=C2=A0=C2=A0 vfs_read+0x1b0/0x208
->=20
-> Submitting Patches documentation has a subsection to advice how to handle
-> backtraces in the commit messages. Please read and act accordingly.
+> +	if (rocket_priv->last_job_fence) {
+> +		dma_fence_wait(rocket_priv->last_job_fence, false);
 
-Sure, will fix.
+run_job() cannot run for this entity once drm_sched_entity_destroy() has
+returned, so reading last_job_fence without a lock is fine.
 
->=20
-> > =C2=A0ssize_t iio_read_channel_label(struct iio_channel *chan, char *bu=
-f)
-> > =C2=A0{
-> > +	struct iio_dev_opaque *iio_dev_opaque =3D to_iio_dev_opaque(chan->ind=
-io_dev);
-> > +
-> > =C2=A0	if (!buf || offset_in_page(buf)) {
-> > =C2=A0		pr_err("iio: invalid label read buffer\n");
-> > =C2=A0		return -EINVAL;
-> > =C2=A0	}
-> > =C2=A0
-> > +	guard(mutex)(&iio_dev_opaque->info_exist_lock);
->=20
-> + blank line, so we see at a glance that guard()() is used.
->=20
-> > +	if (!chan->indio_dev->info)
-> > +		return -ENODEV;
-> > +
+I also ran it on a ROCK 5B+ (RK3588), backported to 7.2: SIGKILL during
+MobileNet inference gave 12 job timeouts in 10 kills before, and none in
+30 kills with this patch.
 
-All existing guard(mutex)() sites in this file (including 10 similar
-info_exist_lock + !chan->indio_dev->info checks) have no blank line
-after guard(), so I omitted it here to stay consistent with the rest of
-inkern.c.
+Reviewed-by: Sidong Yang <sidong.yang@furiosa.ai>
+Tested-by: Sidong Yang <sidong.yang@furiosa.ai> # RK3588, ROCK 5B+
 
-I'll change it in v2.
+[1] https://lore.kernel.org/r/20261120141225.789350-3-sidong.yang@furiosa.ai
 
-
-Cheers,
-Andre'
+Thanks,
+Sidong
