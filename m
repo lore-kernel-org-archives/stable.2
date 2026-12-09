@@ -1,81 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801569;
-	b=ItdZQ8ILsF2C/6Qjf9SkhhjelD4TRtm5svWNXARdBs4kzOrW8HMvB1jSoVv0hZLc0r5S
-	 E8HYkvKVvBiWUfo7OiZV2RITIRfywIBxYUDAdWN/ETAMBb+li+kDiXPWWydnZUbzVKYY5
-	 oSRaiHLl8OPPumRL0DEzY0fPSf5musn26Rm4/lW94/EL0Z5/oSiirFOFvSrhqN8DPJV4I
-	 VaMXobzC8GltSvLwHsCBEgAOGwT2SHJB+5AH4DAIukzXhgxOiEScbKoQa1wDwY+Ko96eb
-	 8xGNXQwUrPt4N4yNUH0pTz/gJ8iR4rdHrUTpjJxud3m2WlZlKLQ/k6k1gEBnBI8Xnrw==
+	t=1796801645;
+	b=Y0Oow3ZYDr/CkjlYF3jH5x2NTwvVbKAf+hN6xaPa2ROMrk286h6wWIB5rzXpBdoTc5Ae
+	 +OC4tXwyWG5WJo2XnEsGr0M0b6LyB9/az/hJUIC4OHW2W3MFJeAzmK+NmbgzI/YELdbFj
+	 FXCfsxvl+2IXuOt8hzKIYbSyX+ZXnlA2vRPHUkAwrHYwmwyfwb0HqSU8MgF5QicQPEJWQ
+	 jDWAcBNJ5HEz6SddIBUqrOqgZOqjwPMXSs2TgbZ/5gIZ5sfHYP4VGKcLoHthYPb7GZ7Qv
+	 UEiVBdW7Jlm0bLny9vuDZo5Y6efymJqwTEOGlhoLGQE9RRu90ttu+p8A75eZ3hEFVNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801569;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=oTLCZUlUmmv3v+kLq6pTaysUz1CZpfEpp9EwbheNJE4=;
-	b=K+h2EInYz6dPlMnEYzAETN17bif4R74aREgLqy+fdBl4ZuIRYUKtKiMlCVlZ9+KWUCS9
-	 aBzY6bVbB4evFnjzQ/QWaYudUq7wgesT54ppyXQZEnRY290pxcxvwPyH8Q74Il96zE2S3
-	 fTYnnhdcMqb0veuQppan3XebvYW8rQ2+T53GfnX7LGshOl6oGRDiQMiKWurKYa9U1Rdin
-	 YClo7K5HWhI4ThAKtetQv4QM9nmlHrGkjWWitsnkyv6t2bV3WJiEqVLVl2UrA6Ff3aPn7
-	 9zm8cHd3G27WSSD2m2LW+u8n3i9YXGT/kShO8pJMssb0b1McOpOjY6wF4iMic89vOuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801645;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=/nDeGzBAkja1oztGq0eaQLleuhromOwv9dDtrvFyvyw=;
+	b=hyFo6b+Khf/owWGBoRTfvZZkrURM3ytQw9wEY6vSONvPvHX94KjGQZU9X/NiuuHXUxj0
+	 +fXdvPRfza/R6JFihPrmF9v13PxoLjde10i4dWvF3UoQAGv+8sY7fVrntH0Ux38DZhTCy
+	 XclsmvrDBD0isVc4q0LQVqvbBEhGRQ8l5d8JgeBfVcb9NT8ay29AHhXw98XQFai7PWxJ1
+	 KIpJT+9qq0tfTZ9rWAPJuKP//tWe2jgBzIKpXmwTgsSOCdoeGylNokuSNmoFKf+4OYy9b
+	 BA1bw+vM9JLqZvpNhf50zFwT2FQcQoil1y/0abvM/HlIsex4BkUfWGqrML5bEZRxH7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=UqqziRVg;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h9+Iptpd;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B66D606A32D;
-	Wed,  9 Dec 2026 07:32:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B66D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E069606A31D;
+	Wed,  9 Dec 2026 07:34:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E069606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=UqqziRVg
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id 73129206D0;
-	Wed,  9 Dec 2026 08:32:47 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id YTOv3ipm_3il; Wed,  9 Dec 2026 08:32:46 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id AAA742053D;
-	Wed,  9 Dec 2026 08:32:46 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com AAA742053D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796801566;
-	bh=oTLCZUlUmmv3v+kLq6pTaysUz1CZpfEpp9EwbheNJE4=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=UqqziRVgQeC0M2eTSn9QbmGnZJFqwbMtM6ZmBjfMIRX/tWqiqtjI167BE0EwNNPAZ
-	 qGed85cA8/rDe7aiMhW1NMudW6XUQ10nferDqMLJx5Ao6zgeBAV8AWoPpxs5BaHhF4
-	 sBOoBTe5Sjdi7sJzRaxE/uskVqsIXA2+v3idUV7BYtaERF+Rk12/a2eSfR1RiTUvcP
-	 Y1rr3O/GNTHqtdH7DunCmpzPNxqwhysFQrpGdYK4EFd5mtFl/QCsH+Xz9lSPDcdJ3L
-	 fsZC04BbLzYQY7Qw9zCW4BBdwJaCAcCaRVdzlxI6sTpdetXU2cBTs35M/rD4DZ5ik2
-	 M4IxeZqXMbmSA==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 9 Dec
- 2026 08:32:45 +0100
-Received: (nullmailer pid 2786131 invoked by uid 1000);
-	Wed, 09 Dec 2026 07:32:45 -0000
-Date: Wed, 9 Dec 2026 08:32:45 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Andrii Tereshchenko <opensource@andrii.net>
-CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
-	<willemb@google.com>, Simon Horman <horms@kernel.org>, Christian Hopps
-	<chopps@labn.net>, <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <security@kernel.org>,
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH ipsec v2] xfrm: iptfs: don't modify skbs it doesn't own
- when aggregating
-Message-ID: <axkEHXJ1OrfDnEYK@gauss4>
-References: <d6f4d771-7235-460b-9a6d-dc2348a24f83@mid.andrii.net>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h9+Iptpd
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=/nDeGzBAkja1oztGq0eaQLleuhromOwv9dDtrvFyvyw=; b=h9+Iptpdv3VJZy97Ht4pvhJDiu
+	lRgv0RhL3gaUJ2/gUP5H9X3gEii2CU0+G9I2JiToqf8u3czd4P6uojyM6SrjP2PbFDP43LJGp/nvQ
+	jW4UkuJPvpOLvjjHiPmly14cIyIIyRjFyd+outLnT0kAyQilxtmxIwlvIazuN1C7hiy24j/tZIQSL
+	igGjM/iOeQ0z17o4/JWZ7+HS5FX3rPBW2uDY+FVQMvy7IIMvDOZ9dAsxfxn7MkOgzV16ja1lg8hKS
+	kRhpud/SejxCCBi4SVGCjjq18cYWFTof6dqiBifsmTuZJf9nQ92o4IyMH6BoDd4vs0Fuxp+0BPgjJ
+	NB3wwELg==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbCBe-0000000B5Mv-3zuB;
+	Wed, 09 Dec 2026 07:34:02 +0000
+Date: Tue, 8 Dec 2026 23:34:02 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Zheng Shuhao <viennaoffh@gmail.com>
+Cc: linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
+	hch@infradead.org, cem@kernel.org, djwong@kernel.org,
+	hemanth.selam@gmail.com, shinsj4653@gmail.com,
+	syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v4] xfs: fix slab-use-after-free in xrep_newbt_free()
+Message-ID: <axkEahrHPF1ywBus@infradead.org>
+References: <179674634279.5596.6057552254007214678@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,36 +66,39 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d6f4d771-7235-460b-9a6d-dc2348a24f83@mid.andrii.net>
-X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
- (10.32.0.171)
+In-Reply-To: <179674634279.5596.6057552254007214678@gmail.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Thu, Nov 26, 2026 at 07:43:24PM -0800, Andrii Tereshchenko wrote:
-> iptfs_output_queued() aggregates inner packets into the first skb,
-> writing to its shared info and relinking frag_lists. But a first skb
-> can share those with someone else: a clone (the original TCP keeps
-> for retransmission), a frag_list shared without cloning (skb_cow(),
-> pskb_copy()), or a nested frag_list (conntrack). The result is memory
-> corruption, a CPU-hanging list cycle, or leaked skbs:
+On Wed, Dec 09, 2026 at 12:12:22AM +0800, Zheng Shuhao wrote:
+> Hi,
 > 
->   skbuff: skb_over_panic: ... len:-340 put:-340 ...
->    skb_copy+0xfc/0x180
->    esp_output_head+0x38a/0xb40
+> syzbot reported a slab-use-after-free read in
+> xfs_defer_item_unpause() while online repair was rebuilding a bmap
+> btree:
 > 
-> Aggregate only into what IP-TFS owns: unclone the first skb, send a
-> first skb that has a frag_list on its own, and stop at a following
-> skb that has one. Nothing is un-nested any more, so
-> iptfs_rehome_fraglist() goes.
+>   BUG: KASAN: slab-use-after-free in xfs_defer_item_unpause+0x116/0x250
+>   Read of size 4 at addr ffff8880132c127c by task syz.0.0/5327
 > 
-> The two frag_list cases were found by an AI code review agent after
-> v1 was posted. The patch was written with an AI coding assistant and
-> reviewed by the submitter.
+> Each new btree reservation stores an autoreap pointer to a deferred
+> pending item. If deferred work fails while staging the new btree,
+> `xrep_newbt_free()` can reach its `junkit` cleanup path after the
+> pending items have been canceled and freed. Calling
+> `xfs_alloc_commit_autoreap()` there can then unpause a stale pointer.
 > 
-> Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
-> Link: https://lore.kernel.org/all/179171627713.434549.11629734394381610294@kernel.org/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+> The cleanup path is followed by transaction teardown, which cancels any
+> remaining deferred items. Remove the superfluous
+> `xfs_alloc_commit_autoreap()` call from the `junkit` path.
+> Keep the original `xfs_alloc_commit_autoreap()` implementation
+> unchanged for its other callers.
+> 
+> Testing:
+> [...]
+This doesn't really go into the commit log, but I guess Carlos can
+just drop it when applying.
 
-Applied, thanks a lot Andrii! 
+Otherwise looks good:
+
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+
