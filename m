@@ -1,61 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796806220;
-	b=Bi6JV9Kodv/tk/fKg8cCd/wMTFhIrNqYrhy9JBgZV3EwOeP/Tu8a7fpdpc8niIGEmNqJ
-	 VQ66iCUyV/M2d9QRdgH2j+f/UkWJ6j63peZzntWIiSIIbsFvCciRS/PNM+Hg1cP86h8Ft
-	 XDTvwiG+amdmUSAfVfP+xvXkNOFeKpYvdnXsdGCvG3S9TJBuCdUQjHh6PtU3NmukfEN9L
-	 ape6y5XMXhDYRO3NIMDoEKzJ8WwPP4TUOJZsE2HEQhHjbk2y2ZUp6VkKeVmHZc2VSexVt
-	 8XvVrtQrphpiwQ4sDiXiLK1jiD7KMP/jp28UQrCvZSRSy3Krpr3+RDgInrflCDAu49g==
+	t=1796806474;
+	b=N2B0ArY79OeO0yK08fTDGbFNtWkTnps/LjeDFKoxmtN3zB6R2JliQb19qXYWLGyb/b8r
+	 wFPkUdrVxS+plJxC8I80m2drTgCAGA9j8RhctZ4BpBd/fXK7zmgtzH2QmaX9whCUF0SFT
+	 IEWhPBKoRUDf92TJY28kjTLGrc1S45lD1YOhF6MtpSsBRIz5SJ8YEWbLM/fYvb2bUeTkG
+	 G2rNOsbx4KSy66QOUdDfVCjLbCCOqVIB1i5B72EVDz97bs6hzpk/SuRkxM1a781LB4GYE
+	 e9UfW+Wd+4uu0aZ4BcB28sWpGeyo4SVRGXzTqOkM4SOB2orc/9q9/xLiXjpyLaqbvSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796806220;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dsgA8CcbCjtZfzs9n0Oz3cejdoZF8Z/T+Hb+sbJXoUw=;
-	b=ODeW+97qa2eZlwKU1kCgbNkBPSaJGSr+FsW5UG3swP8ox8xHjEH9sfoKe1gEfE/lF6wT
-	 vthK7D8lsZpJU3OzjolqFGAFSHREwkGNKEkjmQ+X3RmbIutfFxocVUm0naxyFNS0fcyUT
-	 PVNsfGxelKokeZfyhZNgAF5wi07Dmoi3jOtDqM9bKOcStoJwlvotrXB/it205HmtpbuGi
-	 M8QA0BSyWLuNpW33qR++knuK3w2kvrR50sjW0u0QOaRd+7n7F4nsYFXp7wIjmjyZvFRrH
-	 DqYdJKHYCzR4YF0Qs3MkMz/7e2DDthVP2QY2v8WE+VYJUIDKU40flFhqax+IBPdklgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806474;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:To:Cc:Subject:In-Reply-To:References;
+	bh=1PM8Ehl67FyYRxEJGwre7k9dAZSs1+xUnMqU//dw1s0=;
+	b=RiGudqdj7FklbEd0LKzWAxe85uNtYbsZenWmcz8yjADqKdHFHG1y9xrwTrWGRK3Pgwjr
+	 aVP2XjhUdVY89CrTM0pvEzlNGL4csQL3HSXucLX7KxoRxy7zuy1xOSHjwhmPYIcisG5D2
+	 UwimCg0ub6aA00qnckKVCCIhuxYx2XNoUdBChG6z3X+dMvSdVv9rys+vEwM3ONU/Vww5B
+	 XIVcXyAVKnz9qa4DMqWir0TPiJh0IwOL8Y1m1lIwQaL+q25nZmLaD0oj8WhPDXATlXZ20
+	 HBnOL0wpnTwm82fbDZGu4cPgSvYj7BoSgse0WAhvMAtib+rFGw9aeARNZ8a1IQvUWbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvUQiwX2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=martontoth.dev;
+	spf=pass smtp.mailfrom=martontoth.dev;
+	dkim=temperror header.d=martontoth.dev header.i=@martontoth.dev header.a=rsa-sha256 header.s=fm3 header.b=Jr2FLjkx;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=LX2ETQbq;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F317B606A31D;
-	Wed,  9 Dec 2026 08:50:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34036606A32D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 08:54:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34036606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=martontoth.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=martontoth.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvUQiwX2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11BE61F0092B;
-	Wed,  9 Dec 2026 08:50:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796806219;
-	bh=dsgA8CcbCjtZfzs9n0Oz3cejdoZF8Z/T+Hb+sbJXoUw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bvUQiwX28fkYPw/NzSwbImS14oXPNgkXAmws8YBugMiALzzEdvNjpYwwhjo0+J3N0
-	 YZn9e1MxqSwm3K1Knm7likAbaOTZ2M+/xalZDAFL48psJdNX0a9ygEAqR6rCmmdH8o
-	 17jCNzUYE8EVmPmKfvS0TQplMBFTsrNy8ayRtO+y7Q9V8xmzfS3pAEY4PGKEG3S/xg
-	 MMsf4X/voXcZduInubzRVU33BlbwOJDiaExf71ayliIAqRXMPylP+Y2YRQtg+OLkYl
-	 ty4cj0L/N1RvtjECPw9tbOJn4i6c6pWWifhtbw9Iult9dio9swqUXjol6idT0r1uTl
-	 X2/CAE11CNfoA==
-Date: Wed, 9 Dec 2026 09:50:17 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Zhi-Jun You <hujy652@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sujuan Chen <sujuan.chen@mediatek.com>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH net v3] net: ethernet: mtk_wed: fix double free with
- mtk_wed_free_rx_buffer
-Message-ID: <axkWScPj_giztkIN@lore-desk>
-References: <20261208-doublefree-v3-1-fff4c061f74f@gmail.com>
+	dkim=temperror header.d=martontoth.dev header.i=@martontoth.dev header.a=rsa-sha256 header.s=fm3 header.b=Jr2FLjkx;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=LX2ETQbq
+Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
+	by mailfout.phl.internal (Postfix) with ESMTP id 49EF4EC0308
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 03:54:33 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-07.internal (MEProxy); Wed, 09 Dec 2026 03:54:33 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=martontoth.dev;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
+	 t=1796806473; x=1796892873; bh=1PM8Ehl67FyYRxEJGwre7k9dAZSs1+xU
+	nMqU//dw1s0=; b=Jr2FLjkx2rgXdhH/hElz28yfT/wDCDrow8C7rgawWfa/dyqH
+	lmOeWsw82Q/g2sbgLtokGkmTuEkama2B/CNxAkOblRcg5ms8I2BWrLU4WCVzqkeY
+	/WGls5U60RjQG6PBS2mBd8YLnJ8UApbQe8RGYcT4kMcRgieoElBnas32wi8wCNYn
+	XhKwPnD5anOJ7nNiPN9pEpGETya3d6Ty+/4XND0RAyINAMIvsTUM/Wk7l3TBsUjS
+	ox26MU8wEgZNtFexLhVTVl40Wqeeiz0XEoJ/Z3H4DbIgVpg71EKrHsF2RzSUMUsy
+	HDgZGaceM+TrV5qs9n5MuhxfvJKfUpysUDHi7g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796806473; x=
+	1796892873; bh=1PM8Ehl67FyYRxEJGwre7k9dAZSs1+xUnMqU//dw1s0=; b=L
+	X2ETQbqzCXUm1eunjqWaKO4/3mT4KOpvXudYVLJyGJeSB+hR+JNY0AOPzx6wEKW7
+	VefRtYkDZhlXXgrnVU5KdMPOmHAUG11c2p2qoiVoUGH6x9kSMeVnxB7Og9KXbegj
+	lMAPBgRoZX4JakCA2gUJMkE/RxpFFx82xJvS/U0paWE9fQQgnYaqxWYYHf/QtZKK
+	cv6RsUcGFHCebl6JeaQydMpVJ0XGp85NCSatoYHzpY5WJ/VX5QWUCyQngIkD3sv1
+	heM8vlCw1BBTEvFXIEC6+ohdI/NcPU1j4IlOUh4MjgYFjeg0RESk6Ds1zsEy10M8
+	CG70I9EHk3DybFCNTk7Nw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=martontoth.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796806473; d=martontoth.dev;
+	mf=PG1hcnRvbkBtYXJ0b250b3RoLmRldj4=;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:KuQVeqlDXRYFgjFl8nmoO/OC+nmL6lk2VHNKcvKVryPD7xy
+	BWg5yDqh3Eo92Ko1IvBDTcWqDbHaJjD18H1AY6dPmWUaxIbTDmo3AlvfLNLazOvW
+	9efbTBU1m2gEBRo+fDgJiFFqDuKRcFnTzOtaictZQFAr6O5n04NDJvgkorUJ0SZ2
+	PBlwuaK9qgQo/2kT5/d5hCrRE6yxeD/H7AhNDsluVfwKsHqUoevOTrHbSWR8etf3
+	955GKCrqvjlM4OEWhF+bF0dCiK9AI2W88FRFA6CoIKQ4EX798SAIHMKdw/PiazKE
+	/pGO80dlp/XVGcVvcLull24913FQh9soVeVtY+g==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:oGh4JJLyG6CDfnWrsH8SZF+8/FmVRDd59UTYOQEEPv0=:l8/vfiGtzdH/C7CoHCeSTbXd4Ztl+fOtC2iTjw3j5l0=;
+X-ME-Sender: <xms:SBcZa23xUpuJQwcnnM7yIJnI9-ioTTApb7eR1hEZYBEosXHEdudaTw>
+    <xme:SBcZa3U_LSA-aXGqFye4Fx57Q59x9yGTPXup3YKektOGBstfesDVrnXKmnFOHcyle
+    pLZvI5U6e-ef5eQUlfZvd8j8dPodHhne_tSxwVJ2GHK8WE3oYDR0BEY>
+X-ME-Received: <xmr:SBcZa4NmcUeYaYbhtNxvB_kqGjaUS1xRURCRsdo027MfbOdoel4m5wyGgVe0QrcY0w1lvOzufzh9_1Hj_9E4LE15AzHFsCCMzg>
+X-ME-Proxy-Cause: dmFkZTGqW5Zp2Jbh9UHrtNoffPHq9RSVkI6YQYTHCtDN63qMKJ/GH5XUYzmAOhAyZVEOF4
+    mICI0for9ra+/82zjsgckOJw8nJWVxEAkNQhT5G04zOcO8wsEnSOvvrhhtfeuGE40rlBFb
+    9ZNZyYm+LzmNJFjdMrFEdqKglNzMx8eDctHNz7x2OnGFwLUHnV1d13u+rxC6+hOjpq4R0a
+    wfPlyQ0hNRX8E9D+n7WfVCiYmrd5EnVBhLqmhLboRPPGVScFzaQV3P4wWt+8htLzTP+dAm
+    0qZpg9F7ocIKSRivGxj6dmKbW0txsP3oZ63pUArsJn7/EiZpmgu+9VD1S3253iSXml+Eqx
+    D2JF1X+zetPvjGT4x6dyVfAG7/EuyMiFIIWPAECF5r94y4r5jE7o4ZhMNbS97Riz4rueuE
+    bgoa0+6poaij7/7BzkFZ2u6/4w0kLtbv8BgJZKe3o5kzWNwnf7Crfimy7XwdROEkO1edpc
+    YjqRhKfBpqdEuqgyrIVeMC/5hQXXs0Ks4GSLy2k32BgfP27f4DrK5Kx9Frf1iLLBT1wlRp
+    IvWKvilofdpXmS8bE0eAiLT9nA7kWUra4df2EIM4TxlTG9yjwH3IRRx6x6RD3ReZPe0vy3
+    jc7Qz81zp9GEq4aiNAWtbgHDk3l+b4hUbsYQKVbmJ3YVs4jYCfYDZCXGePGA
+X-ME-Proxy: <xmx:SBcZa60qC18DMIQFGMXkDT7TjAmS7d__DdPVhVNVjYBH7M8Zj52W3A>
+    <xmx:SBcZa8S0X61Ca4XpjQwppzfvppyGAuC3_0ImqM_zlGcG2ztulpF1aw>
+    <xmx:SBcZa1l6CSgOus-E2z_IgiDvLjPtUH0xkSBYYQFC0twOoWsdKGT78A>
+    <xmx:SBcZa1NHUlAejdhJc-bDW6b70kyG9C-R9iOulQrAs2K2PBcP69GsPg>
+    <xmx:SRcZa7Cj5AyPdleSbIVq1tRFWMihlEZiO04I5-LitqpyvP8hjR1LV2g->
+Feedback-ID: i07814980:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 9 Dec 2026 03:54:30 -0500 (EST)
+From: Marton Toth <marton@martontoth.dev>
+Date: Wed, 09 Dec 2026 09:54:26 +0100
+Message-ID: <1796806466.fc93883136dc@martontoth.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,124 +118,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="e3/M8UuSgmQU01Po"
-Content-Disposition: inline
-In-Reply-To: <20261208-doublefree-v3-1-fff4c061f74f@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+To: Zijun Hu <zijun.hu@oss.qualcomm.com>
+Cc: Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>,
+    Greg KH <gregkh@linuxfoundation.org>,
+    luiz.von.dentz@intel.com, sashal@kernel.org,
+    stable@vger.kernel.org, patches@lists.linux.dev,
+    linux-bluetooth@vger.kernel.org, regressions@lists.linux.dev,
+    Thorsten Leemhuis <regressions@leemhuis.info>
+Subject: Re: [PATCH 7.3 0291/1005] Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path
+In-Reply-To: <b7a2e639-de3a-4023-8a1d-30f3799a7424@oss.qualcomm.com>
+References: <20261125143828.554045091@linuxfoundation.org> <axFfOf7RbS51mN8S@x1.ze-it.at> <dce6ba32-bd35-46f7-af6a-84936fa2b7b7@oss.qualcomm.com> <1796755965.e9e408db17dc@martontoth.dev> <b7a2e639-de3a-4023-8a1d-30f3799a7424@oss.qualcomm.com>
 
---e3/M8UuSgmQU01Po
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On 12/9/2026 10:10 AM, Zijun Hu wrote:
+> This looks like a controller firmware bug
+[...]
+> I don't think we should revert the change since it follows the spec.
+> Bluetooth v4.1 introduced this command and states: "For HCI host
+> transport the Host shall set them to 0."
 
-> mtk_wed_free_rx_buffer and mtk_wed_hwrro_free_buffer leave
-> rx_buf_ring.desc, hw_rro.desc and hw_rro.pages set.
->=20
-> On v3 hardware, this would lead to double free because
-> mtk_wed_hwrro_free_buffer is called twice and the NULL checks are
-> bypassed.
->=20
-> On v2 hardware, a failed mt7915_dma_start follow by unbind would also
-> lead to double free.
->=20
-> Fix this by cleaning up dangling pointer of rx_buf_ring.desc, hw_rro.pages
-> and hw_rro.desc.
-> Also remove the duplicated mtk_wed_hwrro_free_buffer call.
->=20
-> Fixes: b08134c6e109 ("net: ethernet: mtk_wed: add mtk_wed_rx_reset routin=
-e")
-> Fixes: 1543b8ff02f0 ("net: ethernet: mtk_wed: add wed 3.0 reset support")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Link: https://sashiko.dev/#/map/216156
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhi-Jun You <hujy652@gmail.com>
+Hi Zijun,
 
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+Agreed, the firmware is not spec compliant. But HFP worked on these
+controllers before 3efdadae3a25 and does not work after it, on at least
+two Intel parts (8087:0aa7 here, 8087:0a2b for Thomas). Under the
+kernel's regression rules that makes it a regression, whatever the
+spec says:
 
-> ---
-> Changes in v3:
-> - Update commit message
-> - Add anoter fix tag
-> - Link to v2: https://patch.msgid.link/20261127-doublefree-v2-1-c0c6d3da3=
-b52@gmail.com
-> ---
-> Changes in v2:
-> - set dev->rx_buf_ring.desc, dev->hw_rro.pages and dev->hw_rro.desc
->   to NULL after freeing
-> - update commit message
-> - link to v1: https://patch.msgid.link/20261104-double-free-v1-1-efa52326=
-702f@gmail.com
->=20
-> To: Felix Fietkau <nbd@nbd.name>
-> To: Lorenzo Bianconi <lorenzo@kernel.org>
-> To: Andrew Lunn <andrew+netdev@lunn.ch>
-> To: "David S. Miller" <davem@davemloft.net>
-> To: Eric Dumazet <edumazet@kernel.org>
-> To: Jakub Kicinski <kuba@kernel.org>
-> To: Paolo Abeni <pabeni@redhat.com>
-> To: Matthias Brugger <matthias.bgg@gmail.com>
-> To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-> To: Sujuan Chen <sujuan.chen@mediatek.com>
-> Cc: netdev@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: linux-mediatek@lists.infradead.org
-> ---
->  drivers/net/ethernet/mediatek/mtk_wed.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/net/ethernet/mediatek/mtk_wed.c b/drivers/net/ethern=
-et/mediatek/mtk_wed.c
-> index 0bae25247798..0f215dd3d2d4 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_wed.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_wed.c
-> @@ -880,9 +880,11 @@ mtk_wed_hwrro_free_buffer(struct mtk_wed_device *dev)
-> =20
->  	dma_free_coherent(dev->hw->dev, dev->hw_rro.size * sizeof(*desc),
->  			  desc, dev->hw_rro.desc_phys);
-> +	dev->hw_rro.desc =3D NULL;
-> =20
->  free_pagelist:
->  	kfree(page_list);
-> +	dev->hw_rro.pages =3D NULL;
->  }
-> =20
->  static void
-> @@ -896,6 +898,7 @@ mtk_wed_free_rx_buffer(struct mtk_wed_device *dev)
->  	dev->wlan.release_rx_buf(dev);
->  	dma_free_coherent(dev->hw->dev, dev->rx_buf_ring.size * sizeof(*desc),
->  			  desc, dev->rx_buf_ring.desc_phys);
-> +	dev->rx_buf_ring.desc =3D NULL;
-> =20
->  	mtk_wed_hwrro_free_buffer(dev);
->  }
-> @@ -1722,7 +1725,6 @@ mtk_wed_rx_reset(struct mtk_wed_device *dev)
->  				   false);
->  	}
->  	mtk_wed_free_rx_buffer(dev);
-> -	mtk_wed_hwrro_free_buffer(dev);
-> =20
->  	return 0;
->  }
->=20
-> ---
-> base-commit: 06fe740f7becfac128bb83c66326184e2c5ffa93
-> change-id: 20261115-doublefree-c43a6e0c0149
->=20
-> Best regards,
-> -- =20
-> Zhi-Jun You <hujy652@gmail.com>
->=20
+  https://docs.kernel.org/admin-guide/reporting-regressions.html
 
---e3/M8UuSgmQU01Po
-Content-Type: application/pgp-signature; name=signature.asc
+  "It's a regression if some application or practical use case
+  running fine with one Linux kernel works worse or not at all with a
+  newer version. [...] The "no regressions" rule forbids this to take
+  place; if it happens by accident, developers that caused it are
+  expected to quickly fix the issue."
 
------BEGIN PGP SIGNATURE-----
+Handling-regressions also covers regressions caused by bug fixes:
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxkWSQAKCRA6cBh0uS2t
-rGEqAPsEgACckKuk1/SnhMntllxsJduDU7HVSnpsnCpRJkQAXAEA4JdJxIVsuFut
-ELFcZXCKr1zUFOZbqG16jTrmsoZ43Ak=
-=Q450
------END PGP SIGNATURE-----
+  https://docs.kernel.org/process/handling-regressions.html#on-regressions-caused-by-bugfixes
 
---e3/M8UuSgmQU01Po--
+> We already have HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN, which falls
+> back to HCI_Setup_Synchronous_Connection. may try it.
+
+A quirk for the affected Intel controllers would be a fine fix, and I
+am happy to test one. But users can't "try it": btintel does not set
+this quirk for any controller and there is no module parameter for it,
+so it takes a kernel patch. Until that patch exists, every stable and
+LTS kernel that picked up this commit (7.3.7+, 6.18.66+, 6.12.120+)
+has no HFP on these machines. I am back on 7.3.6 for
+now.
+
+So, either:
+
+  1. a patch setting the quirk (or retrying with the old values on
+     0x12) for the affected Intel controllers, which I will test on
+     8087:0aa7, or
+  2. a revert of 3efdadae3a25 in mainline and stable until (1) exists.
+
+Luiz, as the Intel side: do you know which Intel firmware is
+affected, so a quirk can target it?
+
+Links for context, as requested:
+  Thomas's report:  https://lore.kernel.org/all/axFfOf7RbS51mN8S@x1.ze-it.at/
+  Thomas's btmon:   https://lore.kernel.org/all/axX5pp14eB-ackyi@x1.ze-it.at/
+  My btmon:         https://lore.kernel.org/all/1796755965.e9e408db17dc@martontoth.dev/
+
+#regzbot title: Bluetooth: HFP/SCO broken on Intel controllers since Transport_Unit_Size change
+
+Thanks,
+Marton
+
