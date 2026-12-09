@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.120.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835674;
-	b=nPamLT854Ppf0r1K1dyK3qwakKo117pSkTcrIE6Thn9rdfC4eHTf7o0lVHTARx4mL4II
-	 FTnM2ad9dRNN3vkoKFv7rxi2Q4EYr/V5HDnU8DLI6ll4zZsnlymNS8To6GH2dksv4bR/y
-	 ygFG/oaScLwSv/dM8Ja+xLL3fg0e7CTCcukO5Y52jb7lXR6O1J5dVoIlB0Xi9jrlc2dZt
-	 Qpxzl16FcwtJnYg8t1onXpyFlsEi4SWuDXFKKXN74fXpfNRHE6NJwRGuVf9R44lY1HLNO
-	 8cwE4YFCaip/P/uC7Orct+3j+kKczW1cjJE7OZl799glECzVMDymdeMmwqCdA7jQrnw==
+	t=1796835798;
+	b=4E3zya8Cfa88PdNpEhcqpzXbFEOlgyzauAi71f4ZLeFiXgRU9M437ysM/36kTA9KIh1X
+	 CWvEu1YpZkO24NJXZz2lt4wdJh7i5xrL3Udw+7AUQi2jN4a9empv2Sbcs64GPA/OPECCP
+	 IUyqioyRwU23+cGqMhJXShQWTDEIDfrKgZWDtcYppGo+OumMsDF1t46baKSep9N1LBvmH
+	 x4C6xWqUXinF3A6eq9X5TOsk0HPUSgQiukrIgPx/0kd7Si5/UR3mRhBzgOJ0jptNxfJMT
+	 uVXxkVR9vDozbQheZKVl03AvOlJhdF/HkoPXRVsMHYACOpsMN2DzMYO0Onrtnj3rUUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835674;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gkP1GIpVcFfeu8KnD/VoZ80C9RYg4GMtDF2TMGjln5A=;
-	b=OvimiA0ykBZqM2kaImdJ8XTbfcbQObTUbqIDzg5NDlI0ahyeCemDUOKJykjTWBx4UsAe
-	 jkrxv3EqglCMf1jFkcqQdpUvXt8NjrmgEnwuWhoSbSn/f6Tkd0+bN7ZnZ0cT8kxRO/ZMi
-	 Zo/fQw7UTLQi9xP0wspJzyH41rWf/fqfBZ2+eK3W3PJius5RWRsrOK1wpJRxDdfz7OXg7
-	 jCCx1gybX1voHoay+lEBJxm6Xt1mJ13o/TiJZr4prfvxMAGTOLtumNxqHB4jhmOnELWxt
-	 y9M329qglHiT5C9Bi3iq38+9xuA5M35q/s1VIqt89p8R9swI/oCPn+IgmXl+l4y3Ojw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835798;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-Id:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Spam_score:X-Spam_bar;
+	bh=XJWPeM28EDqTClv0si95RfHU+5Y29UkSGULr1xRTRwU=;
+	b=3XbrTdOazmCgSwVyqWw8GXyiO+G+KZVCDUlCZqlqdnkHpd0/CPEScvd5v1RZH+CiGc+i
+	 XBpH/ASkPbtWAZBgUoVADFI5N4De7pt9M4dx6Ua5dVhWw3ItDH/P0Xd82MZsKjaU0VZMo
+	 gKow0LX2MZcSXMbeJlVgxKlFxncN71Qq8aYktmKOy/vuw8QC+WssMC6LnPXULmEhT55c2
+	 I4b72TcCCtG/I7lRrCmWJBlGXZFm+g13UjC1pPo/o5FsVma95hISoCQAxGgqyVFKk6iP2
+	 0lySvmxdcoHTwH0bpJLiS111oIhev349WT/dQZ87v8heKfLjaseJBLl/hjo7EMMCmig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTtbNHb9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hugovil.com;
+	spf=pass smtp.mailfrom=hugovil.com;
+	dkim=pass header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=ixad5qaP;
+	arc=none smtp.remote-ip=162.243.120.170
+Received: from mail.hugovil.com (mail.hugovil.com [162.243.120.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F27606A33B;
-	Wed,  9 Dec 2026 17:01:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 427F2606A32D;
+	Wed,  9 Dec 2026 17:03:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 427F2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hugovil.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hugovil.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTtbNHb9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 552B31F00936;
-	Wed,  9 Dec 2026 17:01:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796835673;
-	bh=gkP1GIpVcFfeu8KnD/VoZ80C9RYg4GMtDF2TMGjln5A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YTtbNHb9cqVjz8EEgbrMHrapw/MKyRtWEeiRpBg4k3powtdDgBbq8yJF1PvEOpwuf
-	 wx66m0CZgDUOWtMSJZxRNs/s7SUFKSXCWhqu7GKzORo5w019aCIEfUFKwcpWMXe0F5
-	 Amy2FDAWZzRl7BDqozm40np1+VviXS6uQxmDl7TgEn3R17KWgMz4nndypJ2Xf49XCx
-	 ZLILipNWbsGsXt9VzdfAw+LwCi/aFgAv1rAdN36nO+Ocp3nKG98QuDj+wIOR8rW2HU
-	 gIh5VNA71QySPJuEaq3LzD2dwv6cvYP8pwOBKXUKMGTQbczv9kW9ph/5bveh44Pf4T
-	 gTD1OxsGiFpaw==
-Date: Wed, 9 Dec 2026 18:01:10 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	Damien Le Moal <dlemoal@kernel.org>, stable@vger.kernel.org,
-	linux-ide@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ata: pata_parport: fix FIFO drain to read 4 bytes at a
- time
-Message-ID: <axmJVt8xEudarWUY@ryzen>
-References: <20261205063914.2524991-1-praneethb2002@gmail.com>
- <CAMuHMdW+fjozYc6kNogmjNDd2AKJu8zaKQ30iEAjc3Rm=ra45Q@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=ixad5qaP
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hugovil.com
+	; s=default; h=Content-Transfer-Encoding:Mime-Version:Message-Id:Subject:Cc:
+	To:From:Date:subject:date:message-id:reply-to;
+	bh=XJWPeM28EDqTClv0si95RfHU+5Y29UkSGULr1xRTRwU=; b=ixad5qaPX+f+dGbuD+XEtjiWCL
+	A416+vptSOK/GRdg92koZ9uL4f0eXP0zWMDA/DyuLh7BD/MhhvSYE7vWbNRejwenD7TkRUb+WtHPu
+	bsPmqX82qG96zzPDUbGNy03Sa2kks/PYfD2MPMclHkxPcELu7TSPsCBMEgTkwt/2pf8A=;
+Received: from modemcable168.174-80-70.mc.videotron.ca ([70.80.174.168] helo=chambers)
+	by mail.hugovil.com with esmtpa (Exim 4.98.2)
+	(envelope-from <hugo@hugovil.com>)
+	id 1xbL4R-000000000MG-3eRN;
+	Wed, 09 Dec 2026 12:03:12 -0500
+Date: Wed, 9 Dec 2026 12:03:14 -0500
+From: Hugo Villeneuve <hugo@hugovil.com>
+To: Tapio Reijonen <tapio.reijonen@vaisala.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby
+ <jirislaby@kernel.org>, Alexander Shiyan <shc_work@mail.ru>, Andy
+ Shevchenko <andy.shevchenko@gmail.com>, linux-serial@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Hugo Villeneuve <hvilleneuve@dimonoff.com>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH 1/3] serial: max310x: fix use-after-free on remove
+Message-Id: <20261209120314.0fb7f60439c40f7b768f0d20@hugovil.com>
+In-Reply-To: <20261120-max310x-teardown-fixes-v1-1-eb52c8b612df@vaisala.com>
+References: <20261120-max310x-teardown-fixes-v1-0-eb52c8b612df@vaisala.com>
+	<20261120-max310x-teardown-fixes-v1-1-eb52c8b612df@vaisala.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,42 +66,151 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAMuHMdW+fjozYc6kNogmjNDd2AKJu8zaKQ30iEAjc3Rm=ra45Q@mail.gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Spam_score: -2.0
+X-Spam_bar: --
 
-On Wed, Dec 09, 2026 at 02:19:39PM +0100, Geert Uytterhoeven wrote:
-> > @@ -308,10 +308,14 @@ static void pata_parport_drain_fifo(struct ata_queued_cmd *qc)
-> >
-> >         ap = qc->ap;
-> >         pi = ap->host->private_data;
-> > -       /* Drain up to 64K of data before we give up this recovery method */
-> > +       /*
-> > +        * Drain up to 64K of data before we give up this recovery method.
-> > +        * Read 4 bytes at a time: some protocol drivers (kbic) require
-> > +        * count to be a multiple of 4.
-> > +        */
-> >         for (count = 0; (pata_parport_check_status(ap) & ATA_DRQ)
-> > -                                               && count < 65536; count += 2) {
-> > -               pi->proto->read_block(pi, junk, 2);
-> > +                                               && count < 65536; count += 4) {
+Hi Tapio,
+
+On Fri, 20 Nov 2026 07:33:30 +0000
+Tapio Reijonen <tapio.reijonen@vaisala.com> wrote:
+
+> max310x_remove() cancels a port's timer and work items first and
+> unregisters the port afterwards. Until uart_remove_one_port() has shut
+> the port down, an open port keeps queuing its tx_work from the
+> interrupt handler and from start_tx(), and the RS485 code re-arms the
+> delay timer and rts_work from those, so a work item or the timer can
+> still run after the cancels, on a port that is being torn down, and
+> fire after the port memory has been freed.
 > 
-> += sizeof(junk)
+> The unregister itself queues work too: the hangup it triggers clears
+> DTR and RTS through set_mctrl(), which schedules md_work, so a cancel
+> done before uart_remove_one_port() cannot cover it. Tested with the
+> port memory zeroed on free, md_work ran after the unbind on the freed
+> port and oopsed in max310x_md_proc().
 > 
-> > +               pi->proto->read_block(pi, (char *)&junk, 4);
+> The interrupt handler is a source of its own. The IRQ enable bits
+> only gate the pin, the status bits stay latched regardless, so on the
+> single-port parts, where the handler reads the port status on every
+> event of the shared line, a status bit left behind by shutdown() can
+> still queue tx_work after the cancels. With the IRQ managed by devres
+> it was released only after remove() had returned.
 > 
-> sizeof(junk)
+> Similar to commit 36672c8d7d14 ("serial: amba-pl011: cancel RS485
+> hrtimers after freeing IRQ"), stop the sources before the cancels:
+> unregister the ports, so that the shutdown() this triggers stops the
+> TX path, then free the IRQ, then cancel the timers and work items. The
+> IRQ goes second because the handler loops while a port has status or
+> RX data pending and free_irq() waits for it: freed with the ports
+> still open under traffic, the unbind blocked until the traffic paused.
+> Keep the two per-port steps in helpers; the probe error path needs
+> them too, with no IRQ handling since the request is probe's last step.
+
+You should really trim down all your LLM-generated commit messages,
+which are huge, difficult to follow and not very concise.
+
+
 > 
-> >         }
-> >
-> >         if (count)
+> Fixes: 10d8b34a4217 ("serial: max310x: Driver rework")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Tapio Reijonen <tapio.reijonen@vaisala.com>
+> ---
+>  drivers/tty/serial/max310x.c | 47 +++++++++++++++++++++++++++++++++-----------
+>  1 file changed, 36 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/tty/serial/max310x.c b/drivers/tty/serial/max310x.c
+> index a0ed70185555eed745d905b36c8b8f162468dd6f..f5b32303353208d9f85ae0b04d38a9abdd398d24 100644
+> --- a/drivers/tty/serial/max310x.c
+> +++ b/drivers/tty/serial/max310x.c
+> @@ -1856,6 +1856,28 @@ static const struct serial_rs485 max310x_rs485_supported = {
+>  	.delay_rts_after_send = 1,
+>  };
+>  
+> +/*
+> + * Unregister the port before cancelling its work: until the port is
+> + * gone, an open port can queue the work and arm the timer again, and
+> + * the hangup queues md_work itself. The caller frees the IRQ in
+> + * between where there is one. A port that was never registered has
+> + * nothing queued.
+> + */
 
-Geert,
-
-I update the commit with you suggestion:
-https://git.kernel.org/pub/scm/linux/kernel/git/libata/linux.git/commit/?h=for-7.5&id=2e200c786b9a65718ce85ea19be34c81d3cb5bec
+Seems to me like you are just repeating parts of the comments below?
 
 
-Kind regards,
-Niklas
+> +static void max310x_port_unregister(struct max310x_one *one)
+> +{
+> +	if (test_and_clear_bit(one->port.line, max310x_lines))
+> +		uart_remove_one_port(&max310x_uart, &one->port);
+> +}
+> +
+> +static void max310x_port_cancel_work(struct max310x_one *one)
+> +{
+> +	hrtimer_cancel(&one->tx_delay_tmr);
+> +	cancel_work_sync(&one->rts_work);
+> +	cancel_work_sync(&one->tx_work);
+> +	cancel_work_sync(&one->md_work);
+> +	cancel_work_sync(&one->rs_work);
+> +}
+> +
+
+It seems to me like these refactors are unnecessary for this bug fix?
+They obfuscate the review process making seing what has changed (and
+why) more difficult.
+
+
+>  static int max310x_probe(struct device *dev, const struct max310x_devtype *devtype,
+>  			 const struct max310x_if_cfg *if_cfg,
+>  			 struct regmap *regmaps[], int irq)
+> @@ -2068,9 +2090,9 @@ static int max310x_probe(struct device *dev, const struct max310x_devtype *devty
+>  		max310x_power(&s->p[i].port, 0);
+>  	}
+>  
+> -	/* Setup interrupt */
+> -	ret = devm_request_threaded_irq(dev, irq, NULL, max310x_ist,
+> -					IRQF_ONESHOT | IRQF_SHARED, dev_name(dev), s);
+> +	/* Setup interrupt, freed by max310x_remove() */
+> +	ret = request_threaded_irq(irq, NULL, max310x_ist,
+> +				   IRQF_ONESHOT | IRQF_SHARED, dev_name(dev), s);
+>  	if (!ret)
+>  		return 0;
+>  
+> @@ -2093,16 +2115,19 @@ static void max310x_remove(struct device *dev)
+>  	struct max310x_port *s = dev_get_drvdata(dev);
+>  	int i;
+>  
+> -	for (i = 0; i < s->devtype->nr; i++) {
+> -		hrtimer_cancel(&s->p[i].tx_delay_tmr);
+> -		cancel_work_sync(&s->p[i].rts_work);
+> -		cancel_work_sync(&s->p[i].tx_work);
+> -		cancel_work_sync(&s->p[i].md_work);
+> -		cancel_work_sync(&s->p[i].rs_work);
+> +	/*
+> +	 * The handler loops while a port has status or RX data pending and
+> +	 * free_irq() waits for it: unregister first, so that the shutdown()
+> +	 * this triggers masks the interrupts and stops the transmitter.
+> +	 */
+
+Simplify? 
+
+
+> +	for (i = 0; i < s->devtype->nr; i++)
+> +		max310x_port_unregister(&s->p[i]);
+>  
+> -		if (test_and_clear_bit(s->p[i].port.line, max310x_lines))
+> -			uart_remove_one_port(&max310x_uart, &s->p[i].port);
+> +	/* The handler queues tx_work from latched status regardless of IRQEN */
+
+I'm having a hard time understanding this comment... Is it necessary
+with the previous comments?
+
+> +	free_irq(s->p[0].port.irq, s);
+>  
+> +	for (i = 0; i < s->devtype->nr; i++) {
+> +		max310x_port_cancel_work(&s->p[i]);
+>  		max310x_power(&s->p[i].port, 0);
+>  	}
+
+-- 
+Hugo Villeneuve
