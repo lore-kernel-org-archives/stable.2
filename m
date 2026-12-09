@@ -1,59 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796786620;
-	b=nMvtq5x0MTjBHx6ujU+DfhZMcJKN/bYnvS45MT96Q8s4sKXz8LRTcKdDXscZkxgAjjns
-	 bPNA/wRd6qe8TwvGBEQs6iog7HTJby4umU2447UcSzL3bpT0j5EXOpeCHfKTyGzfba9ZX
-	 OyuSjlaCJuQlNITCW1J9yUI3aWSwUkPk6WDh6R7WakVmuT0TqyS2hWvq4e+Y5uJ0roG6h
-	 eQH7uDR3ckXyKggjXs1BdIrHBPIIYVcatBAK9rS9CGIYK7H84JWEpRllv613XVRwmLf+U
-	 Xmy6xmz9QSkNAnnVdoZoYfY8mNJQbxVsWiG9zbhSZ8rNyL3ES7NniIdA6yO0zLaxXQQ==
+	t=1796786860;
+	b=IcugmnusgsKdMcHPNj+Duk3ZviDckKqWWXGha32aIhr353fgzWaVn2BJONdFl1pK+2Ah
+	 njDzE/sNQ8JFau6YpZDgKL1JqAhVe3ypEnSvRXwXuM6lcYdJKEKOXX1azYJOVkk8UqQgv
+	 AmJevAolfMUJ1d27DjCFdAqm2Odyk1F9QVVyDL0bykcUSI1qYBGBvTS8mQTtVTJBVzCVR
+	 rEmd0JRjUzrFqf/ii5UL/KGP27mzzOHItq/HITcwgqes5JLoYSZGz3H8/Rh6C6Hg1u4px
+	 th96tn7vBWCWm8vwdUNZR6Q5h+0O+W/p1ydl0H275rBANnM2O5GmBgwqdau/29UBUyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796786620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796786860;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=iE32vv/xwd+TlVZKb1MgS8ysIJvNiZOaF2NXL0TrCUQ=;
-	b=mxA1T+nmIq9Jt5Cu4tm+Y6435GewLBAwL06HGb3kjyFDoHK1DCiVJzBlfQGdep4fH6kC
-	 d3LAglKNJfM6bQkw5qdBxj/PFIrpW8cYr6LpkkqxGkVqkJFaiuPSfdfLbJsDPbNtNXCZi
-	 Z2Yq/HAgmeNfy2E/FRT8BWxy7mSJ6J3QqTrQb5m94rAAwwkfmRWC/CiuqKkDBXXuzvEz3
-	 CWkm+jdlBnTyvo7/lZsWiGIaVNrO5YCWJxXBu54lDVX3ao+70ZFjxkz1JPKDFacrFl87R
-	 CLoUh5E4hAZ97gWVhbOBM84T5tX0pQ9D0Q3+74cSDy1lhhYthdSQW5xVgs//Mrt4lmg==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=tOcTykXS2pNVhfEa0jsiw4UALmi9+WV1SCQG5gkvCAo=;
+	b=PTcVQvLu8BgMTtP6vVVhXnrdqMfyhKkbimKeuI7R4bXAMwNW+o+ASJIFNjK/y2or0MYo
+	 /hGbiOs9+Dj613fMirIEj/EDN6cK2bV+4guR6RHx8a7JI6ZEH63B2OieedZj/hA+DEbOC
+	 8JEzXWOBgQiusBfxwJEMXI9iwiR8lCRrfpu1mzTat/7EilYj8vLoFo0tq/kpY2MnZFHAL
+	 shN7dG7JqkJ+zlommsPXrJaNIrK4XIB6be8vxNnP2BKeKynD5HyYovWl8bxk6+SEKekJ0
+	 dHSRZky5m3ezM7e06coRjCCzmLOzd3f2p3NLzE3oNuZUkiequc9ETXB0RJ5jIxwa+HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H1FL4JOT;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="S8q/l1AR";
+	arc=none smtp.remote-ip=220.197.31.7
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4B5606A31D
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 03:23:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E4B5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16FBB606A320;
+	Wed,  9 Dec 2026 03:27:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16FBB606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H1FL4JOT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=iE
-	32vv/xwd+TlVZKb1MgS8ysIJvNiZOaF2NXL0TrCUQ=; b=H1FL4JOTx45ca4j3ya
-	K5S0Wdk3RZfaGAkv1C5JkdmmzEZaOHxgJB0RtQ5mh+KmEp42XoA0MEsfw2LXORi9
-	4T/P2F3NvVuZf6N6jsdJDZ+DFtrZm7xvXxgsOxEGqMXrnFtPl0QaF9HzWbB49ueQ
-	jwiC6B0P9IDO1BgibVuSeU9YE=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wB3ZjiOyRhrPdp6Ng--.62185S2;
-	Wed, 09 Dec 2026 11:22:55 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Sandy Huang <hjc@rock-chips.com>,
-	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>
-Cc: linux-rockchip@lists.infradead.org,
-	dri-devel@lists.freedesktop.org,
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=S8q/l1AR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=tO
+	cTykXS2pNVhfEa0jsiw4UALmi9+WV1SCQG5gkvCAo=; b=S8q/l1ARCJWTdm+qpy
+	EVY6x/WIZOzbBHlDrZfwSClEukx3bagzXuKrPcAXQYzYtunV5aaoAwJL74cJB5IS
+	p23CmZywzhtFiFC93V2btTzqgA0rYRyexs2sBwdUjK42viuvedn4vcFrCWDgKuP9
+	Psp54m1pM0unHzwK0NeW5MMSc=
+Received: from pbo.. (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCkvCgD3f_9xyhhrWaXdEw--.29139S2;
+	Wed, 09 Dec 2026 11:26:42 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: David Howells <dhowells@redhat.com>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	linux-afs@lists.infradead.org,
+	netdev@vger.kernel.org,
 	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH v2] drm/rockchip: vop: avoid divide-by-zero and shift UB in scaler helpers
-Date: Wed,  9 Dec 2026 11:22:52 +0800
-Message-ID: <20261209032252.36-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
+	Zizhen Liu <pointerliu@126.com>
+Subject: [PATCH net] rxrpc: copy skb_mstamp_ns to stack before put_cmsg() in rxrpc_recvmsg_oob()
+Date: Wed,  9 Dec 2026 11:26:28 +0800
+Message-Id: <20261209032628.923542-1-pointerliu@126.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,114 +69,76 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wB3ZjiOyRhrPdp6Ng--.62185S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGrykZrykArykCw1xJF1kZrb_yoW5Kr4kp3
-	ykCrZ0yryqkF4jvws7C3W3Ar45uwnIyw42krn7tws7Zrsagan0kr12g3yFgrs0vr129F43
-	trWDtF1DCFWjya7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pitCzDUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7RF3tWsYyZGaNgAA35
+X-CM-TRANSID:QCkvCgD3f_9xyhhrWaXdEw--.29139S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXw4xKw47AFW8JF1rKryfJFb_yoW5Gw17pa
+	sxKry3Gr4rJF4fAF4kZFW8Zr18X3Z3J3y3GFyrZw1Fya1S9r4vyFykKr45ZF1UKan3Jw4k
+	XFs8Zw4YkF4DWaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zib18dUUUUU=
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlxKvN2sYynKYNwAA35
 
-scl_cal_scale() and scl_cal_scale2() divide by (dst - 1) without
-validating dst, and shift a value that can be negative left without
-validating src.  Both helpers are fed userspace-controlled plane sizes.
+put_cmsg() copies control message data to userspace via copy_to_user().
+Because skbuff_head_cache is created with kmem_cache_create_usercopy()
+whitelisting only skb->cb (net/core/skbuff.c), fields outside skb->cb
+should be copied to a local stack variable before being passed to
+put_cmsg(), as done at every other put_cmsg() call site in
+net/rxrpc/recvmsg.c.
 
-Divide by zero:
+However, rxrpc_recvmsg_oob() passes &skb->skb_mstamp_ns (offset 32,
+size 8 in skbuff_head_cache, outside the skb->cb usercopy region)
+directly to put_cmsg() when emitting RXRPC_OOB_ID.
+As a result, on any kernel built with CONFIG_HARDENED_USERCOPY=y, an
+unprivileged local user calling recvmsg(..., MSG_OOB) on an AF_RXRPC
+socket to receive an OOB challenge deterministically hits
+usercopy_abort() and triggers a kernel BUG() (local DoS / panic), and
+AF_RXRPC OOB reception fails:
 
- - scl_cal_scale2() is called unconditionally on the non-ext VOP path,
-   even when the plane is not scaled.  A plane with dst_w or dst_h == 1
-   therefore divides by zero, and a 1x1 plane (src == dst == 1) computes
-   0 / 0.
+    usercopy: Kernel memory exposure attempt detected from SLUB object 'skbuff_head_cache' (offset 32, size 8)!
+    kernel BUG at mm/usercopy.c:102!
+    RIP: 0010:usercopy_abort+0x6a/0x80
+    Call Trace:
+     <TASK>
+     __check_object_size+0x20d/0x2b0
+     rxrpc_recvmsg+0x14d/0xc00
 
- - On the ext path, scl_cal_scale() divides by zero when a plane is
-   scaled down to dst == 1.
+Copy skb->skb_mstamp_ns to a local u64 stack variable before passing it
+to put_cmsg().
 
-Negative left shift:
+Discovered by an LLM-driven Linux kernel vulnerability discovery tool
+developed for academic research, and reproduced in QEMU on v7.4-rc6
+(36727e33dc6a) as an unprivileged uid=1000 user. With this fix applied,
+recvmsg(MSG_OOB) succeeds without triggering usercopy_abort().
 
- - scl_cal_scale() with src == 1 (a one-pixel source being scaled up)
-   evaluates (2 * 1 - 3) << (shift - 1), i.e. -1 << 15.
-
- - scl_cal_scale2() with src == 0 evaluates (0 - 1) << 12.  This can
-   happen on the chroma planes, where cbcr_src_w = src_w / hsub
-   becomes 0 if a YUV plane with a one-pixel-wide source and hsub == 2
-   reaches this code.
-
-Both shifts are undefined behaviour and the truncated result is a
-meaningless scale factor.  (scl_cal_scale2() with src == 1 is fine: it
-evaluates to 0.)
-
-Handle both sizes in the helpers:
-
- - In scl_cal_scale2(), return 1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT when
-   src == dst.  This is the fixed-point 1.0 factor for this register, and
-   the original formula already produces exactly this value
-   ((n - 1) << 12) / (n - 1) for every src == dst >= 2.  The test must
-   come before the dst < 2 test so that a 1x1 plane stays 1:1.
-
- - Saturate dst < 2 to 0xffff, the largest 16-bit factor, as
-   vop2_scale_factor() does.  This is a saturation value rather than a
-   real scale ratio: with a one-pixel destination the factor only
-   affects the position of a single sample.
-
- - Return 0 for src < 2, as vop2_scale_factor() does, i.e. replicate the
-   single source sample.
-
- - Do the shift on u32 and clamp the result to 16 bits.  The clamp is
-   defensive: with the current atomic-check scaling limits the result
-   stays below 0xffff.
-
-Fixes: 4c156c21c794 ("drm/rockchip: vop: support plane scale")
-Fixes: 1194fffbb102 ("drm/rockchip: vop: spilt scale regsters")
+Fixes: 5800b1cf3fd8 ("rxrpc: Allow CHALLENGEs to the passed to the app for a RESPONSE")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+Signed-off-by: Zizhen Liu <pointerliu@126.com>
+Assisted-by: deepseek-v4-flash
 ---
-v2:
- - add Fixes: tag for scl_cal_scale2() (Sashiko)
- - also handle src < 2 (negative left shift) in both helpers
- - do the shift in u32 and clamp the result to 16 bits
- - comment on why the src == dst test must come first in scl_cal_scale2()
- - v1: https://lore.kernel.org/all/20261205022053.19-1-shxzhaosr@163.com/
+ net/rxrpc/recvmsg.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Compile-tested only (allmodconfig, W=1, rockchip_drm_vop.o and
-rockchip_vop_reg.o rebuilt without new warnings).
-
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
-index f04c973..679777f 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
-@@ -355,12 +355,31 @@ enum vop_pol {
+diff --git a/net/rxrpc/recvmsg.c b/net/rxrpc/recvmsg.c
+index 0c960f13b5fc..000000000000 100644
+--- a/net/rxrpc/recvmsg.c
++++ b/net/rxrpc/recvmsg.c
+@@ -237,6 +237,7 @@ static int rxrpc_recvmsg_oob(struct socket *sock, struct msghdr *msg,
+ 	struct rxrpc_sock *rx = rxrpc_sk(sock->sk);
+ 	struct sk_buff *skb;
+ 	bool need_response = false;
++	u64 oob_id;
+ 	int ret;
  
- static inline uint16_t scl_cal_scale(int src, int dst, int shift)
- {
--	return ((src * 2 - 3) << (shift - 1)) / (dst - 1);
-+	u32 fac;
-+
-+	if (dst < 2)
-+		return 0xffff;
-+	if (src < 2)
-+		return 0;
-+
-+	fac = ((u32)(src * 2 - 3) << (shift - 1)) / (dst - 1);
-+	return fac > 0xffff ? 0xffff : fac;
- }
+ 	skb = skb_peek(&rx->recvmsg_oobq);
+@@ -244,8 +245,8 @@ static int rxrpc_recvmsg_oob(struct socket *sock, struct msghdr *msg,
+ 		return -EAGAIN;
+ 	rxrpc_see_skb(skb, rxrpc_skb_see_recvmsg);
  
- static inline uint16_t scl_cal_scale2(int src, int dst)
- {
--	return ((src - 1) << 12) / (dst - 1);
-+	u32 fac;
-+
-+	/* must precede the dst < 2 test: a 1x1 plane is a 1:1 scale */
-+	if (src == dst)
-+		return 1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT;
-+	if (dst < 2)
-+		return 0xffff;
-+	if (src < 2)
-+		return 0;
-+
-+	fac = ((u32)(src - 1) << 12) / (dst - 1);
-+	return fac > 0xffff ? 0xffff : fac;
- }
+-	ret = put_cmsg(msg, SOL_RXRPC, RXRPC_OOB_ID, sizeof(u64),
+-		       &skb->skb_mstamp_ns);
++	oob_id = skb->skb_mstamp_ns;
++	ret = put_cmsg(msg, SOL_RXRPC, RXRPC_OOB_ID, sizeof(oob_id), &oob_id);
+ 	if (ret < 0)
+ 		return ret;
  
- #define GET_SCL_FT_BILI_DN(src, dst)	scl_cal_scale(src, dst, 12)
 -- 
-2.53.0
+2.43.0
 
