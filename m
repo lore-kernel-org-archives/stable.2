@@ -1,116 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819432;
-	b=aaFICK2jbO/FvqepjgyNd+3r5F1ggcAczvrnMr+uwvc8FpcyAxI9bcehEabsQv5lJSer
-	 5ddwxpRtz/sKzuHMDkHYoVi4qF2tszG4Ff+2VqTUIcMaRC/zFtpT/T2AIBlrzYgDupXOi
-	 bCRraIrU41F2ofJgypHtRYfewEmrCqiuzqv04LPtx+3znafpYDb3hDFAfQrbzv4aEM0qL
-	 JewFh7opXWCt/WCVoTUq4oja4l0Ss2yVpBWtGdsAkwzYn0QyJGjmPzfM2C8Flz7R7ir7d
-	 ZKDXVtWPy3T4R5P2kWt8jelbTBUseQuzGXrNv3wFx/x1bUOxkrYj2gM5Ifpgv9BCJNg==
+	t=1796819448;
+	b=fKwEKRZzZsxAk207WHQXYzsTBeMHlzJIrPqPopBq+/aP2Z7GQXXOp7K4Daupmkh0LZ/8
+	 XWlrNJT5awu67fTXoUzcdMsbL7dkiKv/5hbugL6fY2J4Hjt3dH+SkwiUh6cst866KCvls
+	 uqC2MPlHALFhlRWcQO3dySIQlfoQPtA6L4F53KsNWvGJZ/JBlCxgh36CWTcLbSnN7qC97
+	 4mQtHpwJW6afytHou63gwRkUjFAUH2vMz+O6ueBy/yyzVaDt+VW+rrqy8kvPLlfT3SwM6
+	 geo+XW51q1twEk1s0DOF2LsfHOQnI3WUG3ZkZ9gnJghiEBJW8E1Dc98sLZU/HHzyr4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819432;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819448;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
-	b=AGiEm5vyG66v0S1dxmbceELJFiQe2OpT4OzlYCtdBTl0syl9rw4W517soTXdteOop49T
-	 vc1lAx+YXU5BBK5vwCsDu4npi+cAjLyX5VuJpRZgg2BixCbpyJVRPtk0CybyZnhpZ/9Lw
-	 0AaxCBgLT7dAvBQn/3P9dKHOHesjIfI5K63XGF1II7kknu2kgdqIH8Q49t04y/8dvGyYo
-	 JZsszX6i4uoJVO5N0AJnBjNDv1bxz4b26Rk1Y5s6f0KSNfaRed9CEMe3mo1O8cotWeo+n
-	 JGftDx1xD/pGA/u5VH1ywHcOes3FiND4n8gZ3iBa6r/K2T5nYuVrQxV1+fRVnPlA6PA==
+	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
+	bh=Bb5VuU4dTk8GU3+rCLafX7qkdrG+q6wxfxTJYzpo0T0=;
+	b=gBDIzloQ3MQwpMuqDM1KKsBBwaifgrTIymCDW6gpDTcoml1KJ8P9g/L41fLWYZEKNcwT
+	 yiefteTWgYXFop2XqnV2f5nN9KfJ3UboeMjUdFi9mkBZYFwrOR0w6gGlqob6h5eb7DX4a
+	 zReD8rotTH8FiWIVbjQH/7BiZ4Sv8Bu7hQwt9eMCpvYPrrs13GBCBlYTzVS+2pttt/fjR
+	 MIYQi0ouemiUvDEkwcVLqdlbR0cesFOx+1B6/UpMqowPRCdbJ8yzv54N1gzHx8eFzq2gN
+	 NffnbwN8PrGJZUvZMohOhzrEmtaDPOix3ge8eK18Q+LAxaRvRoTMSkRl0cCn2WE7ezw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=Er2mUa3i;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2761606A33A;
-	Wed,  9 Dec 2026 12:30:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2761606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 69E61606A32D;
+	Wed,  9 Dec 2026 12:30:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E61606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id B21971FB30;
-	Wed,  9 Dec 2026 12:30:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796819429; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
-	b=lIJ54+UttYmwNsC4RQM6jvD+bLifaLNUfGgRxwD4AE6mpiJWZwoTJv5UhbjCGjIsLCSiUr
-	CAZ4VgbcoLpelidw4VZ+XQ457IIBLVHCZKAthiG7DBIeg7ncU0lXJgjB4uHT+6bWK71/Mr
-	7zOqXUbcfld6PfZ7miR2qv1ZNbreD5w=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796819429;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
-	b=YYP6Q8Ur7SEdcS6YHp9IEygM/LXxnvO2YhVxrMyRy4uYbKwf/NGkV9tMj0L9WhC4JLSA1M
-	YEuMHVUC7PpwxFAA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=lIJ54+Ut;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=YYP6Q8Ur
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796819429; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
-	b=lIJ54+UttYmwNsC4RQM6jvD+bLifaLNUfGgRxwD4AE6mpiJWZwoTJv5UhbjCGjIsLCSiUr
-	CAZ4VgbcoLpelidw4VZ+XQ457IIBLVHCZKAthiG7DBIeg7ncU0lXJgjB4uHT+6bWK71/Mr
-	7zOqXUbcfld6PfZ7miR2qv1ZNbreD5w=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796819429;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
-	b=YYP6Q8Ur7SEdcS6YHp9IEygM/LXxnvO2YhVxrMyRy4uYbKwf/NGkV9tMj0L9WhC4JLSA1M
-	YEuMHVUC7PpwxFAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 82633134AB;
-	Wed,  9 Dec 2026 12:30:29 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Jv+OF+VJGWuLPwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 09 Dec 2026 12:30:29 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 0C306C9FC7; Wed, 09 Dec 2026 13:30:29 +0100 (CET)
-Date: Wed, 9 Dec 2026 13:30:29 +0100
-From: Jan Kara <jack@suse.cz>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, 
-	Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
-	David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Darrick J. Wong" <djwong@kernel.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Dev Jain <dev.jain@arm.com>, exfat@lists.linux.dev, netfs@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH RFC] mm/truncate: handle large folios in
- pagecache_isize_extended()
-Message-ID: <hrlwfc7xb57agn4nzeu3vvfyvl645kcs24qtjhbpggb3p2hlcx@tdsybpbhiyzd>
-References: <20261208-isize_extended-v1-1-53c546980e16@kernel.org>
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=Er2mUa3i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1796819444;
+	bh=Bb5VuU4dTk8GU3+rCLafX7qkdrG+q6wxfxTJYzpo0T0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Er2mUa3iH3ZMVA01t77uPH9jkHuNxV+w36drEP6BODmS0MRyS7oGObPs09VAEmax6
+	 EyZgMR+FpzMhMkD7mP3uV6RNh68z5F29YlMV3Vww0Ox/wiusEj+53uD0f0RfOBADdT
+	 aDr/u+6f30ldmHSqAY42j7u95wL78bwF34nttghoB7LLc4o7GHqRcq5wUITB5Usvvu
+	 kbXKg4lmKb4JhUrImAYCbwRiWqbJwep2tdJm7ZrySSr2SV4bDlvckydr1/3MIH9Qmd
+	 UoaVfVyv+Lxz8W6kKUaiD8p/mORsxxMjYXqBYcB/8emGjJcNRAtD2yPf3a0d/ndyyZ
+	 mOdmhRcm6VWDw==
+Received: from netfilter.org (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id A37F86007B;
+	Wed,  9 Dec 2026 13:30:44 +0100 (CET)
+Date: Wed, 9 Dec 2026 13:30:42 +0100
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: Jamal Hadi Salim <jhs@mojatatu.com>
+Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Eli Cohen <elic@nvidia.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Victor Nogueira <victor@mojatatu.com>,
+	Qihang <q.h.hack.winter@gmail.com>, sashiko-bot@kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] net/sched: cls_api: unwind a failed indirect bind
+Message-ID: <axlJ8smRlaihn7Wt@chamomile>
+References: <CORE-YCVG.v3.r0.20261207115554-1@mojatatu.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -120,167 +70,334 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261208-isize_extended-v1-1-53c546980e16@kernel.org>
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_COUNT_THREE(0.00)[3];
-	ARC_NA(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[22];
-	MIME_TRACE(0.00)[0:+];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:dkim,suse.com:email]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -13.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: B21971FB30
+In-Reply-To: <CORE-YCVG.v3.r0.20261207115554-1@mojatatu.com>
 
-On Tue 08-12-26 10:13:18, David Hildenbrand (Arm) wrote:
-> When growing a file (extending i_size), pagecache_isize_extended()
-> write-protects the folio whose page the old i_size straddles, so the next
-> write access through a shared mapping will properly trigger
-> ->page_mkwrite().
+Hi Jamal,
+
+On Wed, Dec 09, 2026 at 02:33:36AM -0500, Jamal Hadi Salim wrote:
+> This is a followup of commit 1fac52da5942c ("net: flow_offload:
+> consolidate indirect flow_block infrastructure") as reported by Sashiko.
 > 
-> This is required for the filesystem to prepare blocks beyond the old i_size
-> before user space can write to these blocks.
+> The issue:
+> When an indirect bind fails, tcf_block_bind()'s err_unroll frees the
+> callbacks that the indirect provider created. flow_indr_block_cb_alloc()
+> had linked each callback on flow_block_indr_list, but err_unroll leaves
+> that link in place, so the next flow_indr_dev_unregister() walks the list
+> and reads freed memory; the cleanup it then runs touches the same freed
+> node.
+
+It looks like a notifier to drivers is missing, so they can clean up
+what they have internally allocated and registered on this error path.
+
+Would it be possible to follow that path instead?
+
+> The failed bind also leaves the flow_indir_dev_info that
+> flow_indr_dev_setup_offload() recorded on flow_indir_dev_list. A later
+> indirect-provider registration replays it and splices into the freed
+> block's cb_list.
 > 
-> As soon as the folio is dirty, we assume that the entire folio was
-> prepared and can be mapped writable without going through
-> ->page_mkwrite().
+> We observed the first on a KASAN kernel with an indirect provider:
+> "BUG: KASAN: slab-use-after-free in flow_indr_dev_unregister", allocated
+> from flow_indr_block_cb_alloc() and freed by tcf_block_bind()'s
+> err_unroll.
 > 
-> However, pagecache_isize_extended() was never updated to handle large
-> folios: it only looks at a single page straddling the old i_size, and does
-> nothing if the block size is at least PAGE_SIZE. With large folios, a
-> single folio can span multiple blocks beyond the old i_size, and we miss
-> these cases.
+> The Fix:
+> Initialise both callback lists when the callback is allocated. On the
+> failed bind, unlink the callback from flow_block_indr_list under
+> flow_indr_block_lock unless a concurrent flow_indr_dev_unregister() has
+> already claimed it; a claimed callback is left to that path, which owns
+> the free, and every claimed callback pins the block with a reference
+> until that path runs. The cleanup reads the handoff state under the
+> block's callback lock. A callback that was never played back, either
+> from a failed bind or from replaying an existing block when a provider
+> registers, is unlinked from the block before it is freed. Remove the
+> flow_indir_dev_info recorded for this bind, matched by the binding
+> device, so no later registration replays it into a freed block. A
+> callback records the bind's unlocked_driver_cb setting so the deferred
+> unbind keeps lockeddevcnt balanced.
 > 
-> Consequently, we can end up with writable PTEs mapping pages of a large
-> folio beyond the old i_size, without ->page_mkwrite() having prepared
-> the corresponding blocks. Stores to these pages don't trigger a fault,
-> the blocks remain holes, and writeback cleans the folio without writing
-> the data, resulting in data loss.
+> Conditions to recreate the bug:
+> - a shared block offloaded by a device with ndo_setup_tc(), plus a
+>   classifier without ->reoffload on the same block;
+> - bind a device without ndo_setup_tc() to that block; the bind fails in
+>   tcf_block_bind() playback;
+> - CONFIG_KASAN=y, and a device that registers an indirect provider
+>   (hardware, or a software provider built for testing);
+> - removing the indirect provider then walks flow_block_indr_list and reads
+>   the freed callback; re-registering one replays the stale record.
+> - CAP_NET_ADMIN in the device's network namespace (unshare -Urn).
 > 
-> Two examples where that can happen:
-> 
-> (1) finish_fault() maps the whole large folio writable after
->     ->page_mkwrite() prepared the folio only up to the i_size it
->     observed, but i_size got extended in the meantime. See
->     set_pte_range(). For PMD-sized folios, finish_fault() maps the
->     folio through do_set_pmd() even before commit 19773df031bc
->     ("mm/fault: try to map the entire file folio in finish_fault()").
-> 
-> (2) change_pte_range() batches PTEs of a large folio when restoring
->     write permissions, and can_change_shared_pte_writable() considers
->     all of them writable if one of them is dirty; but the other PTEs
->     might map pages beyond the old i_size that were mapped read-only
->     after i_size got extended.
-> 
-> Reproduced (1) with ext4 by racing the first write fault in such a folio
-> with a write() beyond the folio that extends the file: after fsync(), the
-> blocks beyond the old i_size remain holes, although the mapping was used
-> to write to them.
-> 
-> Reproduced (2) with XFS with 4 KiB blocks: write 64 KiB to a file to
-> get a 64 KiB folio, truncate the file to 8 KiB while holding a folio
-> reference so the folio is not split, write to the first page through a
-> shared mapping, extend the file to 64 KiB, read from the sixth page, and
-> mprotect() the mapping read-only and back to writable. Writing to the
-> sixth page then does not trigger a fault, and the data is lost after
-> writeback. With CONFIG_MEM_SOFT_DIRTY the soft-dirty bits must be cleared
-> (e.g., through /proc/self/clear_refs) before mprotect(), as PTEs with
-> different soft-dirty bits are not batched.
-> 
-> Let's fix it by write-protecting the folio straddling the old i_size
-> whenever it extends beyond the first block boundary after the old
-> i_size, independent of the block size.
-> 
-> Use the maximum folio order of the mapping to avoid the folio lookup if
-> no folio can extend beyond the first block boundary after the old i_size.
-> In particular, using this, nothing changes for mappings that don't support
-> large folios.
-> 
-> While at it, update the comments in netfs and exfat that refer to the
-> old behavior. Note that netfs_clear_stale_isize() already handles large
-> folios correctly, and exfat does not support large folios yet.
-> 
-> This has low urgency, as it is harder to trigger. Still CC stable, as we
-> can lose data.
-> 
-> Fixes: 6795801366da ("xfs: Support large folios")
-> Fixes: 19773df031bc ("mm/fault: try to map the entire file folio in finish_fault()")
-> Fixes: cac1db8c3aad ("mm: optimize mprotect() by PTE batching")
+> Fixes: 1fac52da5942c ("net: flow_offload: consolidate indirect flow_block infrastructure")
+> Fixes: 74fc4f828769c ("net: Fix offloading indirect devices dependency on qdisc order creation")
+> Reported-by: Qihang <q.h.hack.winter@gmail.com>
+> Link: https://lore.kernel.org/netdev/20261013162949.25622-1-q.h.hack.winter@gmail.com/
+> Link: https://lore.kernel.org/netdev/20261018112955.61470-1-q.h.hack.winter@gmail.com/
+> Reported-by: Sashiko (gemini) <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/patchset/20261018112955.61470-1-q.h.hack.winter%40gmail.com
+> Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
+> Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261018112955.61470-1-q.h.hack.winter%40gmail.com
+> Reviewed-by: Victor Nogueira <victor@mojatatu.com>
 > Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-
-Good catch and overall this looks OK to me except for one thing:
-
-> -	folio = filemap_lock_folio(inode->i_mapping, from / PAGE_SIZE);
-> -	/* Folio not cached? Nothing to do */
-> +	/*
-> +	 * Look up the folio containing the last byte of the old i_size.
-> +	 * Nothing to do if there is no such folio.
-> +	 */
-> +	folio = filemap_lock_folio(inode->i_mapping, (from - 1) / PAGE_SIZE);
->  	if (IS_ERR(folio))
->  		return;
-
-Why have you changed the lookup from 'from' to 'from - 1'? If the old
-i_size happened to be rounded at the folio boundary, we really want to look
-at folio at index from / PAGE_SIZE. Plus in this case we don't really need
-to zero anything which I don't think your conditions now detect (previous
-this was handled by "bail if !(rounded_from & (PAGE_SIZE - 1))".
-
-								Honza
-
-> +
-> +	/* Nothing to do if the folio does not extend beyond that boundary. */
-> +	if (folio_next_pos(folio) <= rounded_from)
-> +		goto unlock;
-> +
->  	/*
->  	 * See folio_clear_dirty_for_io() for details why folio_mark_dirty()
->  	 * is needed.
-> @@ -931,7 +948,7 @@ void pagecache_isize_extended(struct inode *inode, loff_t from, loff_t to)
->  		end = min_t(loff_t, to - folio_pos(folio), folio_size(folio));
->  		folio_zero_segment(folio, offset, end);
->  	}
-> -
-> +unlock:
->  	folio_unlock(folio);
->  	folio_put(folio);
->  }
-> 
+> Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
 > ---
-> base-commit: f29bc496032191a1ba7a827124014d40ec2eb8bc
-> change-id: 20261207-isize_extended-99b125cd577c
+> Note: this replaces the two earlier postings of this unwinding (Links above)
+> with the complete change, and folds in the stale-record cleanup from the
+> companion posting of the same failed-bind path. Both halves are one failed-bind
+> cleanup, so they ship as one patch; the diff is a full replacement, not a delta
+> on either earlier posting.
 > 
-> Best regards,
-> --  
-> David Hildenbrand (Arm) <david@kernel.org>
+>  include/net/flow_offload.h |  6 ++++
+>  net/core/flow_offload.c    | 63 ++++++++++++++++++++++++++++++++------
+>  net/sched/cls_api.c        | 49 +++++++++++++++++++++++------
+>  3 files changed, 98 insertions(+), 20 deletions(-)
 > 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+> diff --git a/include/net/flow_offload.h b/include/net/flow_offload.h
+> index 70a02ee14308..f08a31cb8c19 100644
+> --- a/include/net/flow_offload.h
+> +++ b/include/net/flow_offload.h
+> @@ -615,6 +615,9 @@ struct flow_block_indr {
+>  	void				*data;
+>  	void				*cb_priv;
+>  	void				(*cleanup)(struct flow_block_cb *block_cb);
+> +	bool				block_ref;
+> +	bool				unlocked;
+> +	bool				claimed;
+>  };
+>  
+>  struct flow_block_cb {
+> @@ -626,6 +629,7 @@ struct flow_block_cb {
+>  	void			(*release)(void *cb_priv);
+>  	struct flow_block_indr	indr;
+>  	unsigned int		refcnt;
+> +	bool			bound;
+>  };
+>  
+>  struct flow_block_cb *flow_block_cb_alloc(flow_setup_cb_t *cb,
+> @@ -640,6 +644,8 @@ struct flow_block_cb *flow_indr_block_cb_alloc(flow_setup_cb_t *cb,
+>  					       void *indr_cb_priv,
+>  					       void (*cleanup)(struct flow_block_cb *block_cb));
+>  void flow_block_cb_free(struct flow_block_cb *block_cb);
+> +bool flow_indr_block_cb_unlink(struct flow_block_cb *block_cb);
+> +int flow_indr_dev_remove(void *data, struct net_device *dev, struct Qdisc *sch);
+>  
+>  struct flow_block_cb *flow_block_cb_lookup(struct flow_block *block,
+>  					   flow_setup_cb_t *cb, void *cb_ident);
+> diff --git a/net/core/flow_offload.c b/net/core/flow_offload.c
+> index 5071d7fe6ce2..bc838453e22e 100644
+> --- a/net/core/flow_offload.c
+> +++ b/net/core/flow_offload.c
+> @@ -266,6 +266,9 @@ struct flow_block_cb *flow_block_cb_alloc(flow_setup_cb_t *cb,
+>  	if (!block_cb)
+>  		return ERR_PTR(-ENOMEM);
+>  
+> +	INIT_LIST_HEAD(&block_cb->driver_list);
+> +	INIT_LIST_HEAD(&block_cb->indr.list);
+> +
+>  	block_cb->cb = cb;
+>  	block_cb->cb_ident = cb_ident;
+>  	block_cb->cb_priv = cb_priv;
+> @@ -465,8 +468,10 @@ static void __flow_block_indr_cleanup(void (*release)(void *cb_priv),
+>  
+>  	list_for_each_entry_safe(this, next, &flow_block_indr_list, indr.list) {
+>  		if (this->release == release &&
+> -		    this->indr.cb_priv == cb_priv)
+> +		    this->indr.cb_priv == cb_priv) {
+>  			list_move(&this->indr.list, cleanup_list);
+> +			this->indr.claimed = true;
+> +		}
+>  	}
+>  }
+>  
+> @@ -523,6 +528,7 @@ static void flow_block_indr_init(struct flow_block_cb *flow_block,
+>  	flow_block->indr.dev = dev;
+>  	flow_block->indr.sch = sch;
+>  	flow_block->indr.cleanup = cleanup;
+> +	flow_block->indr.unlocked = bo->unlocked_driver_cb;
+>  }
+>  
+>  struct flow_block_cb *flow_indr_block_cb_alloc(flow_setup_cb_t *cb,
+> @@ -586,19 +592,56 @@ static int indir_dev_add(void *data, struct net_device *dev, struct Qdisc *sch,
+>  	return 0;
+>  }
+>  
+> -static int indir_dev_remove(void *data)
+> +static int indir_dev_remove(void *data, struct net_device *dev,
+> +			    struct Qdisc *sch)
+>  {
+> -	struct flow_indir_dev_info *info;
+> +	struct flow_indir_dev_info *cur;
+>  
+> -	info = find_indir_dev(data);
+> -	if (!info)
+> -		return -ENOENT;
+> +	/* A record is made once per block, by the first indirect binder; match
+> +	 * dev and sch too, or a later binder's failure removes it.
+> +	 */
+> +	list_for_each_entry(cur, &flow_indir_dev_list, list) {
+> +		if (cur->data != data || cur->dev != dev || cur->sch != sch)
+> +			continue;
+> +		list_del(&cur->list);
+> +		kfree(cur);
+> +		return 0;
+> +	}
+>  
+> -	list_del(&info->list);
+> +	return -ENOENT;
+> +}
+>  
+> -	kfree(info);
+> -	return 0;
+> +/* Drop the record of a failed indirect bind so a later provider
+> + * registration cannot replay it.
+> + */
+> +int flow_indr_dev_remove(void *data, struct net_device *dev, struct Qdisc *sch)
+> +{
+> +	int err;
+> +
+> +	mutex_lock(&flow_indr_block_lock);
+> +	err = indir_dev_remove(data, dev, sch);
+> +	mutex_unlock(&flow_indr_block_lock);
+> +
+> +	return err;
+> +}
+> +EXPORT_SYMBOL(flow_indr_dev_remove);
+> +
+> +/* True when the caller still owns the callback; false once a concurrent
+> + * unregister has claimed it and owns the free.
+> + */
+> +bool flow_indr_block_cb_unlink(struct flow_block_cb *block_cb)
+> +{
+> +	bool ours;
+> +
+> +	mutex_lock(&flow_indr_block_lock);
+> +	ours = !block_cb->indr.claimed;
+> +	if (ours)
+> +		list_del_init(&block_cb->indr.list);
+> +	mutex_unlock(&flow_indr_block_lock);
+> +
+> +	return ours;
+>  }
+> +EXPORT_SYMBOL(flow_indr_block_cb_unlink);
+>  
+>  int flow_indr_dev_setup_offload(struct net_device *dev,	struct Qdisc *sch,
+>  				enum tc_setup_type type, void *data,
+> @@ -614,7 +657,7 @@ int flow_indr_dev_setup_offload(struct net_device *dev,	struct Qdisc *sch,
+>  		if (bo->command == FLOW_BLOCK_BIND)
+>  			indir_dev_add(data, dev, sch, type, cleanup, bo);
+>  		else if (bo->command == FLOW_BLOCK_UNBIND)
+> -			indir_dev_remove(data);
+> +			indir_dev_remove(data, dev, sch);
+>  	}
+>  
+>  	list_for_each_entry(this, &flow_block_indr_dev_list, list) {
+> diff --git a/net/sched/cls_api.c b/net/sched/cls_api.c
+> index bd0d635fe3fe..205fcefa4a65 100644
+> --- a/net/sched/cls_api.c
+> +++ b/net/sched/cls_api.c
+> @@ -808,6 +808,7 @@ static void tcf_block_offload_init(struct flow_block_offload *bo,
+>  
+>  static void tcf_block_unbind(struct tcf_block *block,
+>  			     struct flow_block_offload *bo);
+> +static void tcf_block_refcnt_put(struct tcf_block *block, bool rtnl_held);
+>  
+>  static void tc_block_indr_cleanup(struct flow_block_cb *block_cb)
+>  {
+> @@ -816,17 +817,33 @@ static void tc_block_indr_cleanup(struct flow_block_cb *block_cb)
+>  	struct Qdisc *sch = block_cb->indr.sch;
+>  	struct netlink_ext_ack extack = {};
+>  	struct flow_block_offload bo = {};
+> +	bool put;
+>  
+>  	tcf_block_offload_init(&bo, dev, sch, FLOW_BLOCK_UNBIND,
+>  			       block_cb->indr.binder_type,
+>  			       &block->flow_block, tcf_block_shared(block),
+>  			       &extack);
+> +	bo.unlocked_driver_cb = block_cb->indr.unlocked;
+> +
+> +	/* bound and block_ref are written under cb_lock; read them there. */
+>  	rtnl_lock();
+>  	down_write(&block->cb_lock);
+> -	list_del(&block_cb->driver_list);
+> -	list_move(&block_cb->list, &bo.cb_list);
+> -	tcf_block_unbind(block, &bo);
+> +	put = block_cb->indr.block_ref;
+> +	if (!block_cb->bound) {
+> +		/* Never played back (failed bind, or replayed from an existing
+> +		 * block): no offload to unwind, but unlink it before freeing.
+> +		 */
+> +		list_del_init(&block_cb->driver_list);
+> +		list_del_init(&block_cb->list);
+> +		flow_block_cb_free(block_cb);
+> +	} else {
+> +		list_del_init(&block_cb->driver_list);
+> +		list_move(&block_cb->list, &bo.cb_list);
+> +		tcf_block_unbind(block, &bo);
+> +	}
+>  	up_write(&block->cb_lock);
+> +	if (put)
+> +		tcf_block_refcnt_put(block, true);
+>  	rtnl_unlock();
+>  }
+>  
+> @@ -897,8 +914,11 @@ static int tcf_block_offload_bind(struct tcf_block *block, struct Qdisc *q,
+>  	return 0;
+>  
+>  no_offload_dev_inc:
+> -	if (tcf_block_offload_in_use(block))
+> +	if (tcf_block_offload_in_use(block)) {
+> +		if (!dev->netdev_ops->ndo_setup_tc)
+> +			flow_indr_dev_remove(block, dev, q);
+>  		goto err_unlock;
+> +	}
+>  
+>  	err = 0;
+>  	block->nooffloaddevcnt++;
+> @@ -1642,7 +1662,7 @@ static int tcf_block_bind(struct tcf_block *block,
+>  			  struct flow_block_offload *bo)
+>  {
+>  	struct flow_block_cb *block_cb, *next;
+> -	int err, i = 0;
+> +	int err;
+>  
+>  	lockdep_assert_held(&block->cb_lock);
+>  
+> @@ -1653,10 +1673,10 @@ static int tcf_block_bind(struct tcf_block *block,
+>  						  bo->extack);
+>  		if (err)
+>  			goto err_unroll;
+> +		block_cb->bound = true;
+> +		block_cb->indr.unlocked = bo->unlocked_driver_cb;
+>  		if (!bo->unlocked_driver_cb)
+>  			block->lockeddevcnt++;
+> -
+> -		i++;
+>  	}
+>  	list_splice(&bo->cb_list, &block->flow_block.cb_list);
+>  
+> @@ -1664,9 +1684,18 @@ static int tcf_block_bind(struct tcf_block *block,
+>  
+>  err_unroll:
+>  	list_for_each_entry_safe(block_cb, next, &bo->cb_list, list) {
+> -		list_del(&block_cb->driver_list);
+> -		if (i-- > 0) {
+> -			list_del(&block_cb->list);
+> +		/* Unlink first: a freed node must not stay a list neighbour. */
+> +		list_del_init(&block_cb->list);
+> +		if (!flow_indr_block_cb_unlink(block_cb)) {
+> +			/* Claimed by a concurrent unregister, which owns the
+> +			 * free; pin the block until its cleanup runs.
+> +			 */
+> +			refcount_inc(&block->refcnt);
+> +			block_cb->indr.block_ref = true;
+> +			continue;
+> +		}
+> +		list_del_init(&block_cb->driver_list);
+> +		if (block_cb->bound) {
+>  			tcf_block_playback_offloads(block, block_cb->cb,
+>  						    block_cb->cb_priv, false,
+>  						    tcf_block_offload_in_use(block),
+> -- 
+> 2.43.0
+> 
