@@ -1,114 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.59
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796806474;
-	b=N2B0ArY79OeO0yK08fTDGbFNtWkTnps/LjeDFKoxmtN3zB6R2JliQb19qXYWLGyb/b8r
-	 wFPkUdrVxS+plJxC8I80m2drTgCAGA9j8RhctZ4BpBd/fXK7zmgtzH2QmaX9whCUF0SFT
-	 IEWhPBKoRUDf92TJY28kjTLGrc1S45lD1YOhF6MtpSsBRIz5SJ8YEWbLM/fYvb2bUeTkG
-	 G2rNOsbx4KSy66QOUdDfVCjLbCCOqVIB1i5B72EVDz97bs6hzpk/SuRkxM1a781LB4GYE
-	 e9UfW+Wd+4uu0aZ4BcB28sWpGeyo4SVRGXzTqOkM4SOB2orc/9q9/xLiXjpyLaqbvSA==
+	t=1796806787;
+	b=ubpE8ZmqzxDnA/t+pl4mCWOwOLhYG1j7TdzHDmIfoXegiFjFsd5bOnWw16BEIrDhXhhZ
+	 8BGwcU0mTm3rGNw5k58A+Ihj6bxUBA6gkX79aGtmiUZbD05Epj/aK0Z45pLa/FFLiASG9
+	 2HFfsG+y/LWyLnhodWK94syJqdNSBCbQBAdavMN2NNFz4th71LniVasOqOdRkgYZ96Bx/
+	 TJjYOQ6T3GzKuGVaLGKkzklxotBd3Kw81DifjY2Dei8Q/gCfZpqiS1/wbZS0Xt3mU6EWy
+	 X7NtnyGldn2JETmg44T/rX946/Ghs4iMz96tAiQ8FZpBJX/7Xe61dhDCfkgFdkQv4jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796806474;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:To:Cc:Subject:In-Reply-To:References;
-	bh=1PM8Ehl67FyYRxEJGwre7k9dAZSs1+xUnMqU//dw1s0=;
-	b=RiGudqdj7FklbEd0LKzWAxe85uNtYbsZenWmcz8yjADqKdHFHG1y9xrwTrWGRK3Pgwjr
-	 aVP2XjhUdVY89CrTM0pvEzlNGL4csQL3HSXucLX7KxoRxy7zuy1xOSHjwhmPYIcisG5D2
-	 UwimCg0ub6aA00qnckKVCCIhuxYx2XNoUdBChG6z3X+dMvSdVv9rys+vEwM3ONU/Vww5B
-	 XIVcXyAVKnz9qa4DMqWir0TPiJh0IwOL8Y1m1lIwQaL+q25nZmLaD0oj8WhPDXATlXZ20
-	 HBnOL0wpnTwm82fbDZGu4cPgSvYj7BoSgse0WAhvMAtib+rFGw9aeARNZ8a1IQvUWbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806787;
+	h=DMARC-Filter:DKIM-Signature:From:Date:X-Original-From:Message-Id:
+	 User-Agent:To:Mime-Version:In-Reply-To:Content-Type:X-Lms-Return-Path:
+	 Cc:Subject:References:Received:Content-Transfer-Encoding;
+	bh=xG7sUUWYNVXyNj4nzB3wNqQq5WO5i6HR+xim1//XAJ4=;
+	b=Jyqfa6B8f/+kObYvet3T7x0N3JNJ/REHMTMgUVX+/REuF/o52BCwGn++UgwzsjrezJLy
+	 Ec8tgAJXx9y+l57+Je1Ppt54PI3l1alN13FSOodRFa6aMYeslIc7bwcCxajq+av8VgUZp
+	 ORh8ATydLHZZFppzp4Qp1IxpKLQqKqW7z1upCRu8X7Zpp6sMvjjg/ik40D1pwVdjF+aJG
+	 qYJbw368hU8kob02Q9/nh9CdZrcxpf+VdcALTkc6welRNIWYIglBTf28ThSCSG9Rw7c7o
+	 l+kD2nCNyUP401IaithW0V75Vno2uMPEPhGWZ+KYtcDwfN4qi91kL+hOP7ANKliGVJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=martontoth.dev;
-	spf=pass smtp.mailfrom=martontoth.dev;
-	dkim=temperror header.d=martontoth.dev header.i=@martontoth.dev header.a=rsa-sha256 header.s=fm3 header.b=Jr2FLjkx;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=LX2ETQbq;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=oss.cipunited.com;
+	spf=pass smtp.mailfrom=oss.cipunited.com;
+	dkim=pass header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=7ID6eCIZ;
+	arc=none smtp.remote-ip=209.127.231.59
+Received: from va-2-59.ptr.blmpb.com (va-2-59.ptr.blmpb.com [209.127.231.59])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34036606A32D
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 08:54:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34036606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=martontoth.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=martontoth.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF21E606A31D
+	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 08:59:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF21E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cipunited.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cipunited.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=martontoth.dev header.i=@martontoth.dev header.a=rsa-sha256 header.s=fm3 header.b=Jr2FLjkx;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=LX2ETQbq
-Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailfout.phl.internal (Postfix) with ESMTP id 49EF4EC0308
-	for <stable@vger.kernel.org>; Wed,  9 Dec 2026 03:54:33 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-07.internal (MEProxy); Wed, 09 Dec 2026 03:54:33 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=martontoth.dev;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
-	 t=1796806473; x=1796892873; bh=1PM8Ehl67FyYRxEJGwre7k9dAZSs1+xU
-	nMqU//dw1s0=; b=Jr2FLjkx2rgXdhH/hElz28yfT/wDCDrow8C7rgawWfa/dyqH
-	lmOeWsw82Q/g2sbgLtokGkmTuEkama2B/CNxAkOblRcg5ms8I2BWrLU4WCVzqkeY
-	/WGls5U60RjQG6PBS2mBd8YLnJ8UApbQe8RGYcT4kMcRgieoElBnas32wi8wCNYn
-	XhKwPnD5anOJ7nNiPN9pEpGETya3d6Ty+/4XND0RAyINAMIvsTUM/Wk7l3TBsUjS
-	ox26MU8wEgZNtFexLhVTVl40Wqeeiz0XEoJ/Z3H4DbIgVpg71EKrHsF2RzSUMUsy
-	HDgZGaceM+TrV5qs9n5MuhxfvJKfUpysUDHi7g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796806473; x=
-	1796892873; bh=1PM8Ehl67FyYRxEJGwre7k9dAZSs1+xUnMqU//dw1s0=; b=L
-	X2ETQbqzCXUm1eunjqWaKO4/3mT4KOpvXudYVLJyGJeSB+hR+JNY0AOPzx6wEKW7
-	VefRtYkDZhlXXgrnVU5KdMPOmHAUG11c2p2qoiVoUGH6x9kSMeVnxB7Og9KXbegj
-	lMAPBgRoZX4JakCA2gUJMkE/RxpFFx82xJvS/U0paWE9fQQgnYaqxWYYHf/QtZKK
-	cv6RsUcGFHCebl6JeaQydMpVJ0XGp85NCSatoYHzpY5WJ/VX5QWUCyQngIkD3sv1
-	heM8vlCw1BBTEvFXIEC6+ohdI/NcPU1j4IlOUh4MjgYFjeg0RESk6Ds1zsEy10M8
-	CG70I9EHk3DybFCNTk7Nw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=martontoth.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796806473; d=martontoth.dev;
-	mf=PG1hcnRvbkBtYXJ0b250b3RoLmRldj4=;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:KuQVeqlDXRYFgjFl8nmoO/OC+nmL6lk2VHNKcvKVryPD7xy
-	BWg5yDqh3Eo92Ko1IvBDTcWqDbHaJjD18H1AY6dPmWUaxIbTDmo3AlvfLNLazOvW
-	9efbTBU1m2gEBRo+fDgJiFFqDuKRcFnTzOtaictZQFAr6O5n04NDJvgkorUJ0SZ2
-	PBlwuaK9qgQo/2kT5/d5hCrRE6yxeD/H7AhNDsluVfwKsHqUoevOTrHbSWR8etf3
-	955GKCrqvjlM4OEWhF+bF0dCiK9AI2W88FRFA6CoIKQ4EX798SAIHMKdw/PiazKE
-	/pGO80dlp/XVGcVvcLull24913FQh9soVeVtY+g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:oGh4JJLyG6CDfnWrsH8SZF+8/FmVRDd59UTYOQEEPv0=:l8/vfiGtzdH/C7CoHCeSTbXd4Ztl+fOtC2iTjw3j5l0=;
-X-ME-Sender: <xms:SBcZa23xUpuJQwcnnM7yIJnI9-ioTTApb7eR1hEZYBEosXHEdudaTw>
-    <xme:SBcZa3U_LSA-aXGqFye4Fx57Q59x9yGTPXup3YKektOGBstfesDVrnXKmnFOHcyle
-    pLZvI5U6e-ef5eQUlfZvd8j8dPodHhne_tSxwVJ2GHK8WE3oYDR0BEY>
-X-ME-Received: <xmr:SBcZa4NmcUeYaYbhtNxvB_kqGjaUS1xRURCRsdo027MfbOdoel4m5wyGgVe0QrcY0w1lvOzufzh9_1Hj_9E4LE15AzHFsCCMzg>
-X-ME-Proxy-Cause: dmFkZTGqW5Zp2Jbh9UHrtNoffPHq9RSVkI6YQYTHCtDN63qMKJ/GH5XUYzmAOhAyZVEOF4
-    mICI0for9ra+/82zjsgckOJw8nJWVxEAkNQhT5G04zOcO8wsEnSOvvrhhtfeuGE40rlBFb
-    9ZNZyYm+LzmNJFjdMrFEdqKglNzMx8eDctHNz7x2OnGFwLUHnV1d13u+rxC6+hOjpq4R0a
-    wfPlyQ0hNRX8E9D+n7WfVCiYmrd5EnVBhLqmhLboRPPGVScFzaQV3P4wWt+8htLzTP+dAm
-    0qZpg9F7ocIKSRivGxj6dmKbW0txsP3oZ63pUArsJn7/EiZpmgu+9VD1S3253iSXml+Eqx
-    D2JF1X+zetPvjGT4x6dyVfAG7/EuyMiFIIWPAECF5r94y4r5jE7o4ZhMNbS97Riz4rueuE
-    bgoa0+6poaij7/7BzkFZ2u6/4w0kLtbv8BgJZKe3o5kzWNwnf7Crfimy7XwdROEkO1edpc
-    YjqRhKfBpqdEuqgyrIVeMC/5hQXXs0Ks4GSLy2k32BgfP27f4DrK5Kx9Frf1iLLBT1wlRp
-    IvWKvilofdpXmS8bE0eAiLT9nA7kWUra4df2EIM4TxlTG9yjwH3IRRx6x6RD3ReZPe0vy3
-    jc7Qz81zp9GEq4aiNAWtbgHDk3l+b4hUbsYQKVbmJ3YVs4jYCfYDZCXGePGA
-X-ME-Proxy: <xmx:SBcZa60qC18DMIQFGMXkDT7TjAmS7d__DdPVhVNVjYBH7M8Zj52W3A>
-    <xmx:SBcZa8S0X61Ca4XpjQwppzfvppyGAuC3_0ImqM_zlGcG2ztulpF1aw>
-    <xmx:SBcZa1l6CSgOus-E2z_IgiDvLjPtUH0xkSBYYQFC0twOoWsdKGT78A>
-    <xmx:SBcZa1NHUlAejdhJc-bDW6b70kyG9C-R9iOulQrAs2K2PBcP69GsPg>
-    <xmx:SRcZa7Cj5AyPdleSbIVq1tRFWMihlEZiO04I5-LitqpyvP8hjR1LV2g->
-Feedback-ID: i07814980:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 03:54:30 -0500 (EST)
-From: Marton Toth <marton@martontoth.dev>
-Date: Wed, 09 Dec 2026 09:54:26 +0100
-Message-ID: <1796806466.fc93883136dc@martontoth.dev>
+	dkim=pass (2048-bit key) header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=7ID6eCIZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2303200042; d=oss.cipunited.com; t=1796806780;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=xG7sUUWYNVXyNj4nzB3wNqQq5WO5i6HR+xim1//XAJ4=;
+ b=7ID6eCIZUxI4Am3UbMZICCzmtVLiNbm1M9pEA8tF29bOGbgvfJ6FrRSkoJKsdskzDkRaU5
+ nclpnuh/QoZGNpfogkuJ2g5pGscWAQKyF8wQuvbLZshT+MAmF7d668lzSs3PYoTehq7ftt
+ I0wKz0vdrFvnTilXJfT8kNsvgiKIkCYziZqKXuYEtwUgsh5KGj0LvGwRyDjAVjuUO0bFfa
+ wtOX3dHZ+LA61FfmedPK3N++CpJcjDCNMswCQoN8qgGlTVg4EoqBRbWww+wvuX9CMZcTbx
+ gffrY4mf6uthQWWrvBLFCOlx/eFwr4gC8FuucJmqEN3NRiPDtSLcqqlluOs5Ig==
+From: "Rong Zhang" <rongrong@oss.cipunited.com>
+Date: Wed, 09 Dec 2026 16:54:35 +0800
+X-Original-From: Rong Zhang <rongrong@oss.cipunited.com>
+Message-Id: <f71233279e8938a453799b013cb283a520cefbd3.camel@oss.cipunited.com>
+User-Agent: Evolution 3.62.2-1
+To: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, 
+	"David Daney" <ddaney@caviumnetworks.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -117,75 +58,61 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-To: Zijun Hu <zijun.hu@oss.qualcomm.com>
-Cc: Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>,
-    Greg KH <gregkh@linuxfoundation.org>,
-    luiz.von.dentz@intel.com, sashal@kernel.org,
-    stable@vger.kernel.org, patches@lists.linux.dev,
-    linux-bluetooth@vger.kernel.org, regressions@lists.linux.dev,
-    Thorsten Leemhuis <regressions@leemhuis.info>
-Subject: Re: [PATCH 7.3 0291/1005] Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path
-In-Reply-To: <b7a2e639-de3a-4023-8a1d-30f3799a7424@oss.qualcomm.com>
-References: <20261125143828.554045091@linuxfoundation.org> <axFfOf7RbS51mN8S@x1.ze-it.at> <dce6ba32-bd35-46f7-af6a-84936fa2b7b7@oss.qualcomm.com> <1796755965.e9e408db17dc@martontoth.dev> <b7a2e639-de3a-4023-8a1d-30f3799a7424@oss.qualcomm.com>
+Mime-Version: 1.0
+In-Reply-To: <20261119-mips-kprobes-bp-v1-0-eff03ea13503@oss.cipunited.com>
+Content-Type: text/plain; charset=UTF-8
+X-Lms-Return-Path: <lba+26b19187a+90807a+vger.kernel.org+rongrong@oss.cipunited.com>
+Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>, 
+	"Icenowy Zheng" <uwu@icenowy.me>, 
+	"Jiaxun Yang" <jiaxun.yang@flygoat.com>, <linux-mips@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>, 
+	"Mike Yang" <reimu@sudomaker.com>
+Subject: Re: [PATCH 0/2] MIPS: kprobes fixes
+References: <20261119-mips-kprobes-bp-v1-0-eff03ea13503@oss.cipunited.com>
+Received: from [192.168.8.156] ([123.161.203.225]) by smtp.feishu.cn with ESMTPS; Wed, 09 Dec 2026 16:59:37 +0800
+Content-Transfer-Encoding: 7bit
 
-On 12/9/2026 10:10 AM, Zijun Hu wrote:
-> This looks like a controller firmware bug
-[...]
-> I don't think we should revert the change since it follows the spec.
-> Bluetooth v4.1 introduced this command and states: "For HCI host
-> transport the Host shall set them to 0."
+Hi All,
 
-Hi Zijun,
-
-Agreed, the firmware is not spec compliant. But HFP worked on these
-controllers before 3efdadae3a25 and does not work after it, on at least
-two Intel parts (8087:0aa7 here, 8087:0a2b for Thomas). Under the
-kernel's regression rules that makes it a regression, whatever the
-spec says:
-
-  https://docs.kernel.org/admin-guide/reporting-regressions.html
-
-  "It's a regression if some application or practical use case
-  running fine with one Linux kernel works worse or not at all with a
-  newer version. [...] The "no regressions" rule forbids this to take
-  place; if it happens by accident, developers that caused it are
-  expected to quickly fix the issue."
-
-Handling-regressions also covers regressions caused by bug fixes:
-
-  https://docs.kernel.org/process/handling-regressions.html#on-regressions-caused-by-bugfixes
-
-> We already have HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN, which falls
-> back to HCI_Setup_Synchronous_Connection. may try it.
-
-A quirk for the affected Intel controllers would be a fine fix, and I
-am happy to test one. But users can't "try it": btintel does not set
-this quirk for any controller and there is no module parameter for it,
-so it takes a kernel patch. Until that patch exists, every stable and
-LTS kernel that picked up this commit (7.3.7+, 6.18.66+, 6.12.120+)
-has no HFP on these machines. I am back on 7.3.6 for
-now.
-
-So, either:
-
-  1. a patch setting the quirk (or retrying with the old values on
-     0x12) for the affected Intel controllers, which I will test on
-     8087:0aa7, or
-  2. a revert of 3efdadae3a25 in mainline and stable until (1) exists.
-
-Luiz, as the Intel side: do you know which Intel firmware is
-affected, so a quirk can target it?
-
-Links for context, as requested:
-  Thomas's report:  https://lore.kernel.org/all/axFfOf7RbS51mN8S@x1.ze-it.at/
-  Thomas's btmon:   https://lore.kernel.org/all/axX5pp14eB-ackyi@x1.ze-it.at/
-  My btmon:         https://lore.kernel.org/all/1796755965.e9e408db17dc@martontoth.dev/
-
-#regzbot title: Bluetooth: HFP/SCO broken on Intel controllers since Transport_Unit_Size change
+Gentle ping.
 
 Thanks,
-Marton
+Rong
 
+On Thu, 2026-11-19 at 18:38 +0800, Rong Zhang wrote:
+> arch_prepare_kprobe() writes the copied instruction and a single-step
+> completion breakpoint into an out-of-line instruction slot, but does not
+> synchronize the instruction cache for it. Due to arch_arm_kprobe() only
+> flushing the probed instruction by calling flush_insn_slot(), the
+> executable slot may remain unflushed when the kprobe is hit. This
+> becomes critical when get_insn_slot() reuses a just-freed slot.
+> 
+> Fix it by calling flush_icache_range() to really finish the preparation.
+> 
+> Additionally, the breakpoint exception handler executes STI, which
+> enables interrupts even when the breakpoint is located in an
+> interrupt-disabled critical section. Such situations usually correlate
+> with kprobes, where breakpoints are used to trap into the handlers and
+> single-step the original instruction.
+> 
+> Fix it by building the breakpoint handler with KMODE to enter kernel
+> mode with interrupts left as they are.
+> 
+> Fixes: c1bf207d6ee1 ("MIPS: kprobe: Add support.")
+> Co-developed-by: Mike Yang <reimu@sudomaker.com>
+> Signed-off-by: Mike Yang <reimu@sudomaker.com>
+> Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
+> ---
+> Rong Zhang (2):
+>       MIPS: kprobes: Flush out-of-line instruction slots before use
+>       MIPS: Keep interrupts as they are in breakpoint handler
+> 
+>  arch/mips/kernel/genex.S   | 6 +++++-
+>  arch/mips/kernel/kprobes.c | 9 +++++++++
+>  2 files changed, 14 insertions(+), 1 deletion(-)
+> ---
+> base-commit: 20eef29b7c8465ac98d7dd6d6f2ac07a8d8056ca
+> change-id: c0497927-mips-kprobes-bp-eb8d4af0a685
+> 
+> Thanks,
+> Rong
