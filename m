@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796910458;
-	b=Bx37aBq4GHcR5nheCEwGFfnEDxDHAN2a/feG/EtKgcYli1FnRhTAQMria5r0Fq0jo5ok
-	 28SXga62KpK2cvS7QhJE9lnhiJPfRMgBFoU4LHJKmLsGqpXGpq0Ecd2FnErkqQ4X9L5iz
-	 uCIIQxo+7JErnLnTrUIZdOJlIdcC7H4Ku7n0l5nCwBtPiCI8OiwWstuRiTjgQvzJ8zNCa
-	 SMVOVvVIdVn+CqtYxahU1r3ngbxeDTOOpwJa9HR2U5nwg8K8rTjouiUe4oueB1MB5pdyH
-	 +e7s+6uu6OhR4h/qYMdEDuiLvoTQ/b2nA90ZXDgkIj5pS0spj/W/c/VJ95zuNvq9E4Q==
+	b=AW0jd1yvy+E0iR6FeHLJ7xKN7iUMXN9LHjl5iqL5YPR6fw6D7v/sLF3B/MUH3c3TdHeD
+	 rPcCnky996Ieo6/Y8IeMJlgUJIp6w2GnEbiQPbjJcU1oZmw1+CGkPsDLBvjq0aOpF+u1h
+	 tt7ql2puYbi03i0vslKKCWqWuhcNfDapXv9OPfe/xUo0WlUXhlp1HVcariR0LxC7oJPXr
+	 d+oYmuZS7mWoF13AbircR8uCXTtpVY/C/VJJM4L0U/SNE2qP9jXp6UQ2sdXUvjDrRFxBH
+	 /wHrNq09jsXWOyLwvoiife8UASKcN2D/JxBmszrO/gnqIfsRaKzUmruBTSb6fQ6Da/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796910458;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=eacogbazTFXu8lF5oij5FFXgVYLC6uglmrD3GcWCdFU=;
-	b=zJXVvnRHjbnR79mgK7laatvm2KYI0rrHY+1CYpQSxJDJcB+r3pUXu3XXVVZk9H2qOVl8
-	 0fRDllZt4tdq68zCyLXUHLGAMHhg3DdJcPSdsRJEkIW8siZMphJmEE/XJSEZNek3tkYtP
-	 TvGxTq/+yQrxGnVvHh4vhUVsvYbVWU83OIKWtI4PnCo2jxTZb4sGNUjaMG4+scFlqLvTP
-	 GynmpOM6Dk38t7ya7J3kXdOe/LMS5fd9sgbxpeOZaq2klVLnPmmkmeE9oJHgAidwsy9ZA
-	 btPBQJepRJmb7PictkKkb0WYsX7TUXi4oFphcJdTosJezofozsHdzPS42HKJ4GxQNbA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=DvFCafVxvwYX2fJN5S1RlTHMUwd+EHqG0n0pFiNNv5A=;
+	b=EVOha05AgSO2kMWO2m6HIdDWHURX319zZhQy0rpmca+ZOLSHUMtP+Rii9ntZG4zcx3wK
+	 sIUck8FFsLUlw9+bvgic7cuYpq/u+jpgfcuvH7q2whLiPbfS+Zkm50DZpv7H2SzF2oqI4
+	 dQPZI16I7yOylk/QrIIQYjZSbHios2EZ6LZ+TVH04KLuhYOyUU5sZd+C9hZm8oNN4c7c/
+	 dEIZZth0h7XIYZQwgdY4a/+Cvh6SSlPg7BVrjm45R5X4feFVLlgeIK5N0TOvhsOxxwIFI
+	 4akX3Kq0KwDBdfmpEV2gOlNhMZhgIg/ZVf7yZWLVkZ36BRyxr+3q6LSYm3yaGedrn6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q3UTcYiR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DEmL9yG0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B1B606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA585606A31D;
 	Thu, 10 Dec 2026 13:47:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q3UTcYiR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CCF91F00A14;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DEmL9yG0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C7F21F00A13;
 	Thu, 10 Dec 2026 13:47:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910458;
-	bh=eacogbazTFXu8lF5oij5FFXgVYLC6uglmrD3GcWCdFU=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796910458;
+	bh=DvFCafVxvwYX2fJN5S1RlTHMUwd+EHqG0n0pFiNNv5A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q3UTcYiRRUK/Z9pxEUZjqyXeOC6poQlpPP8BcMD2fvIhPfD0HpbJYOl/FMtontZda
-	 TrSilbphgUMj/TV0ZWkRlqBe6b9/QzGl5HZd87qF/Cr11AC+rzC3RRNHvTCppo9pTk
-	 z3DTO4wRd6tofu1Rh34W2OU5kIiWEsYS0kSo3U2I=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Suyuan Wang <stevewong@hust.edu.cn>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 082/509] net: reuseport: honour SO_LOCK_FILTER in SO_DETACH_REUSEPORT_BPF
-Date: Thu, 10 Dec 2026 14:33:49 +0100
-Message-ID: <20261210134025.531570111@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
-References: <20261210134023.226654407@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=DEmL9yG0O0is7q1/kAa9eGaeAvmnarS7316/cauVY7JrLoLrUwql5t24RP+SXAVsD
+	 XarsaUyBSwOMTqe22J62EeSpR4Vbm4fiSGK5z9II17WngFKPtz14/tlBNyR7iEnRAP
+	 zObHFMffcIj57076b3xVizspCO9s5Skonqn7xVFJCF8Gh2NeRnZryauKvWjeUD2Y4t
+	 GRx+mo3x6fa1LHSN1qWeQvveAzHBKE5EbV+gJQbtSMIPfBPaGVYrP16udjCJFz5G0f
+	 89gHDnJA8o/EaIiQ8PzZTRJPAE0eIfTyn9kWQSxWaX0jCVlbC47QaDg3e0BJz18KnN
+	 +Kne4PZ4BzhFQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH v2 2/9] nvmem: core: Prevent integer underflow in nvmem_cell_attr_read()
+Date: Thu, 10 Dec 2026 13:46:22 +0000
+Message-ID: <20261210134717.2443039-3-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210134717.2443039-1-lee@kernel.org>
+References: <20261210134717.2443039-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,51 +65,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+sysfs_kf_bin_read() skips its pos >= size check when the binary
+attribute has i_size == 0.  For a zero-length NVMEM cell, a userspace
+read with a non-zero offset therefore reaches nvmem_cell_attr_read(),
+where cell_sz - pos underflows as unsigned int, causing memcpy() to
+dereference ZERO_SIZE_PTR + pos.
 
-------------------
+Check whether pos is negative or at least cell_sz before computing
+read_len and copying into buf, returning 0 bytes when out of range.
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
-
-commit 2b63c96c723cad8a69dc01a40789166199c98275 upstream.
-
-SO_LOCK_FILTER lets a process lock the filters on a socket before
-handing it to a less privileged one. Once it is set, the existing attach
-and detach paths reject changes to the socket's BPF filters with -EPERM,
-but SO_DETACH_REUSEPORT_BPF does not check SOCK_FILTER_LOCKED. So an
-unprivileged process that receives a locked socket can still remove the
-reuseport program, which then changes how packets and connections are
-spread over the whole reuseport group.
-
-Return -EPERM from reuseport_detach_prog() when the filter is locked,
-like sk_detach_filter() does.
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: 99f3a064bc2e ("bpf: net: Add SO_DETACH_REUSEPORT_BPF")
+Fixes: 0331c611949f ("nvmem: core: Expose cells through sysfs")
+Closes: https://sashiko.dev/#/bug/linux-d9f2bf28-bfff-430b-88b3-f5d6e0263229
 Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261122-reuseport-lock-filter-v1-1-a3e5324c8d55@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- net/core/sock_reuseport.c |    3 +++
- 1 file changed, 3 insertions(+)
 
---- a/net/core/sock_reuseport.c
-+++ b/net/core/sock_reuseport.c
-@@ -739,6 +739,9 @@ int reuseport_detach_prog(struct sock *s
- 	struct sock_reuseport *reuse;
- 	struct bpf_prog *old_prog;
+v1 => v2:
+ - Collect Reviewed-by tag from Bartosz Golaszewski
+ drivers/nvmem/core.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index 1b09f5ee27ca..b68217c79700 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -385,8 +385,12 @@ static ssize_t nvmem_cell_attr_read(struct file *filp, struct kobject *kobj,
+ 		goto destroy_cell;
+ 	}
  
-+	if (sock_flag(sk, SOCK_FILTER_LOCKED))
-+		return -EPERM;
-+
- 	old_prog = NULL;
- 	spin_lock_bh(&reuseport_lock);
- 	reuse = rcu_dereference_protected(sk->sk_reuseport_cb,
-
+-	read_len = min_t(unsigned int, cell_sz - pos, count);
+-	memcpy(buf, content + pos, read_len);
++	if (pos < 0 || pos >= cell_sz) {
++		read_len = 0;
++	} else {
++		read_len = min_t(size_t, cell_sz - pos, count);
++		memcpy(buf, content + pos, read_len);
++	}
+ 	kfree(content);
+ 
+ destroy_cell:
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
