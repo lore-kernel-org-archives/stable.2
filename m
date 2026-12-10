@@ -1,70 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.196.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796940337;
-	b=h9NxX25O5ypNYLDqyCuVUpEO8vlTf3BuhVDNPts5D0zfHDuYT0HLU3jmkWt9o/cabdhv
-	 f5rer7hgxq8Xp/PzgYHolxzmhGtVkrBvNl6/kbmyGPEbubQJR1qvPkEbmxxmdgkK7qmev
-	 UxncUwTskD8scd97GbVMKnTlu66LamnXpUR+P13t/gdj7W58fNiD1VtOLCVtg22jPVtH4
-	 zgy/WlJKQ6pDQ/HsLEyMq4GZjTpBED9q4Q3wXhU7WZ+iLxOnSkqKqXbSbN51AcpmGDFyB
-	 +L4ArvsuFV0iUiwzwiI/0TNn3ikkxrmItWmPizKiwfHsTO6qLhnIXKNqPtJ3UFUqoNQ==
+	t=1796940450;
+	b=AOOw4GQDFcyjzxxt4eOV9LYq5Xcp5E1gfZqtY3d5bVg+gAKEsHcAKyzhcm78qGKqCBo2
+	 0Wp32dp7gqbq01T7/MKxxyU3RoTQD+LhjdZy9XAHeXjFXKhBaJK+EoFE6RWun8ibhOpCy
+	 +7tpiImMiSmbAdGm5WNZdCKYPu4gIvA8jV2LQ3WfarCCtCjU10fP6O/P7LBb9JteNvQ8e
+	 TzCAwIE4+Ob1DL04WzdeTcigSRVo2f7wQ/bAIM7zWkG5240rcXggGaypMAF4siwAqfgCc
+	 +2+KcOVZ3kltRSrNVssGT/jVsbCnZKNmr8W9Fn4r1PWQT9Wdwjc3gFkk0ZrV3Z5PMkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796940337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796940450;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=o0OzPDvtYOdfAs4p0pqOyGpSf8ZJioItfg7ioAnt0Jw=;
-	b=jMVBzQCHH6x7q/MKs2yUUkvADlIqDAt872xHNdV1as8sbj20OE/LLxO+JoqhX3P0VCZ8
-	 o6BL4HkREINrA01vJLbFtudkwzfJ5dyl8GRuNlzODicmMRsRbIsOmoF073pLW1873Lal5
-	 9dmDkaZo/Im6M/DIazaq5ae9pYK0tbFu3AW7SQSSpEm1L6eHPmcUh7P2D6nJurQjfl2Ba
-	 lhXPYwr7dIdFBZYWv5ocrKNBd8UEUl3D94HVJpOdpjVtsvCm4eWFZLAFAnsV/3JrHzgpF
-	 kPh+Wzr/hSee+4j93PcAmnRD5wW0fKojDymj6Km0axV8dNnvXO0aMiVFnVRLV6cF/cQ==
+	bh=HXIQViwnLJoQJSr4aPF2zhjsRiHP24LUTt0MJX4f0ag=;
+	b=BK1nYtha20QkOcC8PC+NaaHHbl7Y+Ha/jeWehuTvyT9SDLJwJvW6T2TKebqggwN8F5oP
+	 lhq+DuvMsOnvpsIgVP1Pp56s4zCMkAXq26r4grj2H5htoDaSXaB9hj47gUAqBtDexetnO
+	 I93yrsYYdCb5RdOXjSclqCcZ8Tv1CgWJ+Ly2VSFdlt9OWNtOG17fAuodz624TtkY2gQC6
+	 /ZjOfdQc5YfOeF/KvOdYZ+yyC7zyznnWxnVhFzm9iqM7kOxnwhJKKYfckC65XbU8Mh1ah
+	 SeC55gFFZOhY2kxqT5uImoAidUxcyd99tILm7c+ohLazX1H8lS/y13hIjOmgCZTCX3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=corebit.ru;
 	spf=pass smtp.mailfrom=corebit.ru;
-	dkim=pass header.d=corebit.ru header.i=@corebit.ru header.a=rsa-sha256 header.s=dkim header.b=T9YkbQ7y;
+	dkim=pass header.d=corebit.ru header.i=@corebit.ru header.a=rsa-sha256 header.s=dkim header.b=CxxBeJxT;
 	arc=none smtp.remote-ip=31.31.196.101
 Received: from server138.hosting.reg.ru (server138.hosting.reg.ru [31.31.196.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FD6606A31A;
-	Thu, 10 Dec 2026 22:05:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6FD6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86229606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 22:07:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86229606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corebit.ru
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corebit.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=corebit.ru header.i=@corebit.ru header.a=rsa-sha256 header.s=dkim header.b=T9YkbQ7y
+	dkim=pass (1024-bit key) header.d=corebit.ru header.i=@corebit.ru header.a=rsa-sha256 header.s=dkim header.b=CxxBeJxT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=corebit.ru;
 	s=dkim; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:
 	To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
 	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=o0OzPDvtYOdfAs4p0pqOyGpSf8ZJioItfg7ioAnt0Jw=; b=T9YkbQ7yw5EyCpwdgcMnD55rqj
-	9927uB2JvGGsfCsp+gv7A5rOpywayjB8xdVI5aCu6hXEXZaQrH6pEUEBb6z0WMxbonSQ7ibioVnOu
-	/to2eKfgNH6vZKoWgyhtEXUoeApHtvWoi6K5nMoKJW+Z4fWXdtC/X026RjKKejf5QHvU=;
-Received: from mail4.hosting.reg.ru ([31.31.194.19] helo=mail.hosting.reg.ru)
+	bh=HXIQViwnLJoQJSr4aPF2zhjsRiHP24LUTt0MJX4f0ag=; b=CxxBeJxTYMG7Nr2W7YyhW75H6v
+	9RIhYf0hf9xUIOUfTWbNmO1Y/Bk9VZ6xk9TATDc5hg9AwKuybEG/UvIvSymmVmd7iwu2F+Ubo3JDC
+	lquO7hYpgcyUzqDOw2I7L6vihYAgA7xus6oqJ8QcZWSr8RtrLGVuhcFlGLgXR1zbBl7o=;
+Received: from mail1.hosting.reg.ru ([31.31.194.16] helo=mail.hosting.reg.ru)
 	by server138.hosting.reg.ru with esmtp  
 	(envelope-from <aivanov@corebit.ru>)
-	id 1xbmGN-000000072wA-23xM;
-	Fri, 11 Dec 2026 01:05:20 +0300
+	id 1xbmIP-00000007Fjx-3kBu;
+	Fri, 11 Dec 2026 01:07:27 +0300
 From: Anton Ivanov <aivanov@corebit.ru>
-To: stable@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: lvc-project@linuxtesting.ru,
-	Ratnaker Gautam <ratnaker.gautam@kuleuven.be>,
+To: lvc-patches@linuxtesting.ru
+Cc: Ratnaker Gautam <ratnaker.gautam@kuleuven.be>,
+	stable@vger.kernel.org,
 	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Steve French <sfrench@samba.org>,
-	Paulo Alcantara <pc@manguebit.com>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 6.1/6.6/6.12] smb: client: validate NT transaction response layout and offsets
-Date: Fri, 11 Dec 2026 01:04:38 +0300
-Message-ID: <20261210220440.102109-1-aivanov@corebit.ru>
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 5.10] smb: client: validate NT transaction response layout and offsets
+Date: Fri, 11 Dec 2026 01:06:55 +0300
+Message-ID: <20261210220657.102361-1-aivanov@corebit.ru>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -106,14 +96,14 @@ Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Anton Ivanov <aivanov@corebit.ru>
 ---
 Backport fix for CVE-2026-99380
- fs/smb/client/cifssmb.c | 32 +++++++++++++++++++-------------
+ fs/cifs/cifssmb.c | 32 +++++++++++++++++++-------------
  1 file changed, 19 insertions(+), 13 deletions(-)
 
-diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
-index 3ab798341f0f0..4a06923b2efa4 100644
---- a/fs/smb/client/cifssmb.c
-+++ b/fs/smb/client/cifssmb.c
-@@ -3313,9 +3313,10 @@ static int
+diff --git a/fs/cifs/cifssmb.c b/fs/cifs/cifssmb.c
+index c60338c0e4287..f42ad416c7f47 100644
+--- a/fs/cifs/cifssmb.c
++++ b/fs/cifs/cifssmb.c
+@@ -3843,9 +3843,10 @@ static int
  validate_ntransact(char *buf, char **ppparm, char **ppdata,
  		   __u32 *pparmlen, __u32 *pdatalen)
  {
@@ -125,7 +115,7 @@ index 3ab798341f0f0..4a06923b2efa4 100644
  	u16 bcc;
  
  	*pdatalen = 0;
-@@ -3326,37 +3327,42 @@ validate_ntransact(char *buf, char **ppparm, char **ppdata,
+@@ -3856,37 +3857,42 @@ validate_ntransact(char *buf, char **ppparm, char **ppdata,
  
  	pSMBr = (struct smb_com_ntransact_rsp *)buf;
  
