@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923720;
-	b=vwvC6s7xnbkP4bmQUTlSke64V0vOee9BWEcNRcRYRKjYYRQJNknkgIu+v8mL1J4hAtTQ
-	 DZfb05wpa76eSGpUXy14Mu9+dxIa4HBBO2BBZe9FlRvNP2A30MUEwVUVspJoFXn1g8GhI
-	 YvrEY0h6QvsIx8BAuOGA/5TBlNMpVyXhJtUA8oLXLfW80K9MzkAuEfzN7kzTIAOQY58gl
-	 Hqz2lULiKVwVeboggKM8vk8ZGDMEfbndpFi5yIxyyqRhjPhQ2DPwiSOWF3iu6Vwe3JME0
-	 et6SalrTtRFkkDL485bp5pRV5Jh+EAS+RRMZ+kEL0pvlouL8FhQGt/jRM6OxLSYcnDg==
+	t=1796924066;
+	b=ZU5vDk77CsUhHrqtbubMlnCQ61XmTY9NG0mWws2/yLej3KRs6RSsx+2Gpps29ovEI5Hw
+	 usYTlPqclcb5x7Z8mDTTMGPp/Mjb2acM3zmYee01xNy2p8SSLA8W01JL3TipcyhDrMSdY
+	 DIxINeZWNkyiDnAoE21umiixGNtLrG+N7ZkjlMfwswJeJPYAe4VnMImQMRAytBCb94vH6
+	 0G/kX3LmXu1NgPpn7vFlJTfv0npxB9j7a0cv5D9Y/Bmr/fkbI5pIX2UXYUpf21z3P0saZ
+	 PcAcYSsfrvQ2bATxRE3oyLlWVmFTabQcyPGTePqPH3cr5PGNnkC7yA69OSohTXMT6Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924066;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QhM2H4vYbXDhMibehQe192B2u1/xQlERgZ5MLaRkHmU=;
-	b=00TD6iWQpCeeY3PP86l3DdBwY26tw4l/WPZeNpbcwSuPdQrSe8jnp05Z8/r8Jj2Y/mlX
-	 As2dBfKXU5i8VirSDL1mCkx0VN2Hi7YOx3Ru89/nF2r/Jjep0fZHsfMXUJx6Ful2vAKtE
-	 bOJT3rY+vIJ4r0bGO+1MZSxwW5IOO7zBhkfmS1PW6sOAc/aMlr1/wKjhfVjX4DOkPgzfh
-	 CdTMyYl50es+ZLmSgMui3hWTIj/qEpauawQa44IGqGDn4IXL2RezJr5gp57fztDYJnQpR
-	 Q2VROqKorlcvkq7gN649E9a0Y7wciupK9pHZehPO1pERvBOPBXwF0oz1mTbfsoxR9hA==
+	bh=xmH0Q4KpPNlpOHsizAegoGTDAhm6NXI/TaybgCA1xiU=;
+	b=Po5FVqRUj6NueOxS2l+90PughaUz5Im34CrLWB978HMexGr1VX4gT4IKdMWkPqfjrhv0
+	 VebuBh9C03aMxQADli6xCEAlA+30DJfhQ4pJ4cnQonthizm2feYMsSr4sjTee8iCLFp1p
+	 4x6Hy8ug1woKXf0iw4Hxb+YjtaDynglFO1+q8+5OHHowWqIYHUdKch7/k1WMhFFULucqb
+	 GmU1MZsHxj1NCux1jh3IvCMM2pA0MUWBuQEcYl/JYDOjdLy4MZz/+Lz2KxSquFzMpHDKr
+	 zZ4v0CBiUiRcBnhyJ6jUKdi++UEqL36lmkBrPxaOKnIFrUnQg9RUSxVH7d1THQxjN6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NG/Pg6rU";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6GQgYeW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76832606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 17:28:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED61606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 17:34:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NG/Pg6rU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37EC41F00936;
-	Thu, 10 Dec 2026 17:28:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6GQgYeW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0800D1F0092B;
+	Thu, 10 Dec 2026 17:34:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796923720;
-	bh=QhM2H4vYbXDhMibehQe192B2u1/xQlERgZ5MLaRkHmU=;
+	s=k20260515; t=1796924066;
+	bh=xmH0Q4KpPNlpOHsizAegoGTDAhm6NXI/TaybgCA1xiU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NG/Pg6rUJAuW6lVFYEo5WHCC26ScH8n2YibBi4GfSeRITTkWpfuzFZ1Vm+mHcVMtD
-	 fzwBwra5Gjvncvp7QB5f9oBTMtOhvjaHlPiS/MW29dJC2M4TIpRkNJckvFecTEKCxc
-	 USEzaiK2qKIieIwB8P12cL5EHYYnQSkdcSn/1GDkrBy5KKxSvw577tEFM51l5HWsFg
-	 HuC6WBp1tBAMBY+yMX5AZtDGf5Vkw0bbo9M5g3LiT88SZW3YKnVX2wgYxv/JYm8fHl
-	 ssPBGZBkr4yFQiylV1D4rPbtcXqn+FHkR+BrGDRH3mkQvpDNStzcSAUq0R1iIc/0fq
-	 KWr59LroAZEHA==
+	b=m6GQgYeWDN93E4cZ2qtTfBHn8LdXQ0JgJFfork3T4ABXCihTWJbSikPBrSquyYHYy
+	 W9nMXQxGoznnogKc9FrdMeAGb5MMdx3BzxraSpwfUk0jVsKEWYtoo/fMAFY5dY7RzZ
+	 lK2BubBHitBRQMJOrDnp6IkTSi36PxXG42uSdMMwmoEHKeo8tS9bW3I0jMjKFFWL6V
+	 gNYRsSWM5FE3UdvMdP8yOpmG+wiU8xyq99nVr2tOmgw+/qnNzVsajxHCndRg0Uiq8W
+	 0k/+GzbaheWpfsNdlrr2lPvONgvpr/CyIK+NlMhORLYFiiMabyb2N3g/DNPvct4p57
+	 L3c4O5RPHLfDg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
-	stable <stable@kernel.org>,
-	"Claude Opus 5.5" <noreply@anthropic.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Nhat Tran <nhat.tranminhk2@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] usb: dwc3: fix use of destroyed dwc->connect_mutex on gadget exit
-Date: Thu, 10 Dec 2026 12:28:37 -0500
-Message-ID: <20261210172827.3966762-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] watchdog: core: Don't report time left for a stopped watchdog
+Date: Thu, 10 Dec 2026 12:34:24 -0500
+Message-ID: <20261210173407.3913018-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121054-matcher-squid-3a92@gregkh>
-References: <2026121054-matcher-squid-3a92@gregkh>
+In-Reply-To: <2026121015-blend-among-8d38@gregkh>
+References: <2026121015-blend-among-8d38@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,89 +61,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
+From: Nhat Tran <nhat.tranminhk2@gmail.com>
 
-[ Upstream commit b2fdb6d0bb146b84479262492cc94796b4d528a6 ]
+[ Upstream commit 7ad760b1be330ae39e67fa0f405bb6518f82c861 ]
 
-dwc3_gadget_exit() destroys dwc->connect_mutex before calling
-usb_del_gadget(), which unbinds the gadget driver and ends up in
-dwc3_gadget_pullup() taking that already destroyed mutex. With
-CONFIG_DEBUG_MUTEXES this triggers the following warning on reboot:
+watchdog_get_timeleft() calls the driver's ->get_timeleft() regardless
+of whether the watchdog is running. It is reachable through the sysfs
+timeleft attribute, which is world readable with CONFIG_WATCHDOG_SYSFS=y,
+and through WDIOC_GETTIMELEFT, also after the watchdog was stopped with
+WDIOS_DISABLECARD while the device is still open.
 
- DEBUG_LOCKS_WARN_ON(lock->magic != lock)
- WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0x4bc/0xb88, CPU#1: systemd-shutdow/1
- ...
- Call trace:
-  __mutex_lock+0x4bc/0xb88 (P)
-  mutex_lock_nested+0x24/0x30
-  dwc3_gadget_pullup+0x88/0x150
-  usb_gadget_disconnect_locked+0x44/0x1f0
-  gadget_unbind_driver+0x48/0x124
-  device_remove+0x4c/0x80
-  device_release_driver_internal+0x1e0/0x23c
-  device_release_driver+0x18/0x24
-  bus_remove_device+0xe8/0x1a0
-  device_del+0x14c/0x414
-  usb_del_gadget+0x90/0xe8
-  dwc3_gadget_exit+0x40/0x9c
-  dwc3_drd_exit+0xe4/0x14c
-  dwc3_core_remove+0x140/0x17c
-  dwc3_qcom_remove+0x38/0x120
-  platform_shutdown+0x24/0x34
-  device_shutdown+0x158/0x260
-  kernel_restart+0x44/0xa4
-  __do_sys_reboot+0x118/0x24c
-  ...
+Drivers may not be able to access the hardware while the watchdog is
+stopped. omap_wdt only holds a runtime PM reference while the watchdog
+is running, so on a BeagleBone Black (AM335x) reading the counter of a
+stopped watchdog triggers an external abort. Any unprivileged user can
+hit it through sysfs:
 
-Fix this by initializing dwc->connect_mutex together with dwc->mutex in
-dwc3_core_probe().
+  $ cat /sys/class/watchdog/watchdog0/timeleft
+  Unhandled fault: external abort on non-linefetch (0x1028) at 0xf9e35028
+  Internal error: : 1028 [#1] SMP ARM
+  PC is at omap_wdt_get_timeleft+0x4/0x14
+  LR is at watchdog_get_timeleft+0x24/0x130
+  Call trace:
+   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
+   watchdog_get_timeleft from timeleft_show+0x3c/0x80
+   timeleft_show from dev_attr_show+0x18/0x4c
+   dev_attr_show from sysfs_kf_seq_show+0xa0/0x138
+   ...
 
-Fixes: 1ff77cbefe5a ("usb: dwc3: gadget: fix IRQ storm on invalid event buffer count")
-Cc: stable <stable@kernel.org>
-Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Link: https://patch.msgid.link/20261001213905.3290308-1-m.szyprowski@samsung.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Initialized connect_mutex in dwc3_probe() instead of dwc3_core_probe(). ]
+and the same happens with WDIOS_DISABLECARD followed by
+WDIOC_GETTIMELEFT on the open device, once the module has idled:
+
+  Call trace:
+   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
+   watchdog_get_timeleft from watchdog_ioctl+0x494/0x668
+   watchdog_ioctl from sys_ioctl+0x128/0xbcc
+   sys_ioctl from ret_fast_syscall+0x0/0x54
+
+If the ioctl comes before the module has idled, the read succeeds but
+reports 59 seconds left for a watchdog that is stopped.
+
+A stopped watchdog will not reboot the system, so report 0 time left
+when neither WDOG_ACTIVE nor WDOG_HW_RUNNING is set, without calling
+into the driver. This matches the software fallback for drivers without
+->get_timeleft(), which already decays to 0 once the watchdog is no
+longer pinged.
+
+Tested on a BeagleBone Black: with the watchdog stopped, both the sysfs
+attribute and WDIOC_GETTIMELEFT after WDIOS_DISABLECARD return 0; with
+the watchdog started through /dev/watchdog0, timeleft counts down as
+before (59, then 56 three seconds later).
+
+Fixes: 452fafed839e ("watchdog: omap_wdt: implement get_timeleft")
+Cc: stable@vger.kernel.org
+Suggested-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
+Link: https://patch.msgid.link/20261121052950.287506-1-nhat.tranminhk2@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+[ sashal: Changed the bare return in watchdog_get_timeleft() to return 0 to match its int return type. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/dwc3/core.c   | 1 +
- drivers/usb/dwc3/gadget.c | 2 --
- 2 files changed, 1 insertion(+), 2 deletions(-)
+ drivers/watchdog/watchdog_dev.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-index 2cdb073aff724..b371cccfe0688 100644
---- a/drivers/usb/dwc3/core.c
-+++ b/drivers/usb/dwc3/core.c
-@@ -2252,6 +2252,7 @@ static int dwc3_probe(struct platform_device *pdev)
+diff --git a/drivers/watchdog/watchdog_dev.c b/drivers/watchdog/watchdog_dev.c
+index 4190cb800cc45..fc0df6ff8b549 100644
+--- a/drivers/watchdog/watchdog_dev.c
++++ b/drivers/watchdog/watchdog_dev.c
+@@ -432,6 +432,9 @@ static int watchdog_get_timeleft(struct watchdog_device *wdd,
+ {
+ 	*timeleft = 0;
  
- 	spin_lock_init(&dwc->lock);
- 	mutex_init(&dwc->mutex);
-+	mutex_init(&dwc->connect_mutex);
++	if (!watchdog_active(wdd) && !watchdog_hw_running(wdd))
++		return 0;
++
+ 	if (!wdd->ops->get_timeleft)
+ 		return -EOPNOTSUPP;
  
- 	pm_runtime_get_noresume(dev);
- 	pm_runtime_set_active(dev);
-diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index e43071e188115..73f4f8e24bbd9 100644
---- a/drivers/usb/dwc3/gadget.c
-+++ b/drivers/usb/dwc3/gadget.c
-@@ -4891,7 +4891,6 @@ int dwc3_gadget_init(struct dwc3 *dwc)
- 
- 	init_completion(&dwc->ep0_in_setup);
- 	INIT_WORK(&dwc->err_recovery_work, dwc3_err_recovery_work);
--	mutex_init(&dwc->connect_mutex);
- 	dwc->gadget = kzalloc(sizeof(struct usb_gadget), GFP_KERNEL);
- 	if (!dwc->gadget) {
- 		ret = -ENOMEM;
-@@ -4988,7 +4987,6 @@ void dwc3_gadget_exit(struct dwc3 *dwc)
- 		return;
- 
- 	cancel_work_sync(&dwc->err_recovery_work);
--	mutex_destroy(&dwc->connect_mutex);
- 	dwc3_enable_susphy(dwc, true);
- 	usb_del_gadget(dwc->gadget);
- 	dwc3_gadget_free_endpoints(dwc);
 -- 
 2.53.0
 
