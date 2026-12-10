@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926975;
-	b=XOTaWVGF9RrAlriJxW+cmECo4ZEzwa6okytQDeKIuDluVTgEwRLlZEwOlNKDb6hkBTpv
-	 WlEZ48zRLGIYCthq7mzPNGLq+FsV4Eul6wcuQiGMh1GuVxgvmM4OFgKOBYH14jhx4C0+O
-	 XXGngLe5ef77w4MsSpTh13PXnhKGbVklwOxhg0QrxKz3hKBcGMymHR1+2NjlUE+JIhzhw
-	 JzDVdJiM2x6TpACo1jTevfmlBBjdMXjwQWFt3zsPnX3AGwX6OSunZfW20jPYcTC6C0kAa
-	 lZeOxifhDhiCnkpU2uL0WXKVJOlngJUKhSe63VeeME/yjSA2PNiukMLiGltAYDnNBkQ==
+	t=1796926984;
+	b=NEPDW/0WIqsm6O3deqXmAmm9PlVOGZ2NMSMk+NQAQ1YxTFaMfOilEniM8Annd/YLluMO
+	 2NqgSdpAk4qK3WkkL3SAe5ATzhbDWaDD/MbDfomP1pzLr2mhbNuSHcj9SKmW3+ac2K6F8
+	 8J/9qwDRmN3TySRTYcfEWRa+mPBMKcTrsjpaIUpzC6DJWk+YdkudeEspV9LaA1qBtFfF+
+	 xlS28WdZQuO/fIZKXZBBrTAZeUexudRlooNk3uVlhbbkgNHHiH2J52l0Wk+cjBIm/cfxA
+	 DyTWN6CX349b8SDNNpj0QfpEIVgr6qBxmZ2JL+4cqA9WhoR+6mq0BJs3Kbyodhf/S4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926975;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=nt6lmE2uJ7AqMUeb0xkMwoYN3XBg4bLzanaE3muU24U=;
-	b=Ku9Jb9lcM5N+HS8BQ1Zm4OBfMli/+/GRjj8/bCijsXvKtVMJeVinpE/a33wuO2bpvNpw
-	 rNAA4FVfcV8sxWtTNqwxwC515mxL5UaekaPlF3joZ8kl6NwH349XWqvj6OZSMGPMRml+y
-	 MqQyRZCl6fVjODN+qbSqX7spgKTCxV+r5GKvCA74/drxlp+GGVeL1ZAgbMM0bD5ZLrLIa
-	 LcoALfj8ThxWZuIfHEzrkVExCFZhn/R3fEPmaiEHnno0GyfAx3RO8F2lozv41JLGM9K2M
-	 Cvpptm4pOJvF5TRjWWeir21LE1z12G9WUpr5T0dY3BHA70NEBgNaNciMWHOl1dsmseQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926984;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=vSzW9k7co2if0wZ3uduqJxaL+SONjiC8BkUFu8Wm/AA=;
+	b=Qsf7Qm90LLlP/38r0/feFA+J1J6L+/SoKSMRPDVrWgEHAxlMHeS/i07UihU8ei5/It5F
+	 utOpJJ/4owYGtixF8KfYmMCfe/QHUkNTwCdMYxYKdG6SL67kziR1of9oW2Qwn/r5eTjUk
+	 C+WFrQF2YIPKi45Gj0atCeepnxb5QuwAaTXyrf+qGRZupIE8gbGoZqJHFi9vDdzV1NqZz
+	 /A8/2Mwsz+rz4Q5vnlbzd+P7/zA3Xt+sy0oeCf35K/eIgP38c2+PCQd/lWEupRwuySN/y
+	 wTsS2flbkZeuT9Z2Gf4Uo+pA227Jdv31Tzd4WQtC36L6nrgSVw9XggAF5++rWKxByUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cknow-tech.com;
-	spf=pass smtp.mailfrom=cknow-tech.com;
-	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=SQTSQhxM;
-	arc=none smtp.remote-ip=95.215.58.1
-Received: from mta1.migadu.com (out-1.mta1.migadu.com [95.215.58.1])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRftzn7w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB405606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:22:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB405606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 645B5606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:23:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=SQTSQhxM
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Xnc/qzTv0FUIl1Rjj8fR7Cbwjekf7z9Zw6f6XhocXXY=;
- c=simple/simple; d=cknow-tech.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796926971; v=1; x=1797531771;
- b=SQTSQhxMpg1pmDrR6aLlYL6gjMh/cCSVXav4taRJDaHAykSD5ckoh0YVMCHeZASDuSGXhLOn
- c7w27qq078w641El8K4Vxf81EoXUG76wf1xUZyFP5pvXfLDq4wX+9OKnJhP6FdLRd3n22rasnrU
- A/iRm4I3SL1snw3HO3IaYnYQaA82wL/qiWhUO4Rhn9RqC1GdbT3UJYBU9rVxeF0VTACgvXJpEap
- Ec5yHJ397k5hI3qaxMGEXN3jA7InsR4YhJqAycYobilF8dRCGA1osWJUywaZsph9PNi4Ej/ybds
- ueJLW1wz0ckBnsDh2lMtZFOl2kqqlcY6XFZI2GX/sbmRg==
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9c5b81b1aad5b4a1;
-	Thu, 10 Dec 2026 18:22:51 +0000
-X-Mizu-Trace-ID: 9c5b81b1aad5b4a1
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRftzn7w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D28AC1F0092B;
+	Thu, 10 Dec 2026 18:23:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796926984;
+	bh=vSzW9k7co2if0wZ3uduqJxaL+SONjiC8BkUFu8Wm/AA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=HRftzn7wYlqdysFJJKK7dsjIsk/KNG0ooKpXpz0H4qGilwXOYeS6arpEwM9CAst4H
+	 vDgMPeKAp/5B1wqBeRGqd0Z07pfaBMVEAyOREiXToVoaXoQJ5rdkPGcaj0+2/8iQd9
+	 QZhugCtI5bOZCQu2lEt/8w5orl3lEo6SFSKl3v8J2vzowHI/z/vUIGOWSyo+LKoYYM
+	 ajJoICIyTA7J7YUxn7Pav2w+o2apXlMvTle3Gl2m+L8ahBMLhQLUA44I9OUUTnhh5V
+	 uKVxN0x1kN8hm1FnjavS/Oe2VUpkbekhIKVXLF9dJaoaS2fhxg4w4LFVodC1LSiNoM
+	 7xT3gZw/LHy8w==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Tejun Heo <tj@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y 4/6] workqueue: Maintain pwq->total_in_flight
+Date: Thu, 10 Dec 2026 13:22:58 -0500
+Message-ID: <20261210181250.3919120-4-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210181250.3919120-1-sashal@kernel.org>
+References: <2026121020-starved-umbilical-8cac@gregkh>
+ <20261210181250.3919120-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,57 +58,99 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 19:22:46 +0100
-Message-Id: <DNH9G4DEJ9D5.1N15URF1YZ6XP@cknow-tech.com>
-Cc: "Lorenzo Pieralisi" <lpieralisi@kernel.org>,
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Rob Herring" <robh@kernel.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>, "Heiko Stuebner" <heiko@sntech.de>,
- "Wilfred Mallawa" <wilfred.mallawa@wdc.com>, "Sebastian Reichel"
- <sebastian.reichel@collabora.com>, "Shawn Lin" <shawn.lin@rock-chips.com>,
- "James Le Cuirot" <chewi@gentoo.org>, <stable@vger.kernel.org>, "Manivannan
- Sadhasivam" <manivannan.sadhasivam@oss.qualcomm.com>,
- <linux-pci@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
- <linux-rockchip@lists.infradead.org>
-Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt
- before unmasking it
-From: "Diederik de Haas" <diederik@cknow-tech.com>
-To: "Niklas Cassel" <cassel@kernel.org>, "Bjorn Helgaas"
- <helgaas@kernel.org>
-X-Mailer: aerc 0.22.1-1-g4d019fac5ade
-References: <20261123121217.1107902-2-cassel@kernel.org>
- <20261209172221.GA1661827@bhelgaas> <axq-Bmjwd61Qsbfw@ryzen>
-In-Reply-To: <axq-Bmjwd61Qsbfw@ryzen>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Thu Dec 10, 2026 at 3:58 PM CET, Niklas Cassel wrote:
-> On Wed, Dec 09, 2026 at 11:22:21AM -0600, Bjorn Helgaas wrote:
->> On Mon, Nov 23, 2026 at 01:12:17PM +0100, Niklas Cassel wrote:
->
-> (snip)
->
->> Applied to pci/for-linus for v7.4, thank you!
->>=20
->> b376b3ff9cb0 appeared in v7.3-rc1 on August 30.  I guess there's not
->> much testing of this platform.
->
-> The problem was reported:
-> https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60=
-b.camel@gentoo.org/
->
-> on a Quartz64 Model B, which uses the RK3566 SoC with a PCIe 2.0 x1 PHY.
->
-> This is different from e.g. the popular ROCK 5B board which uses the
-> RK3588 SoC with a PCIe 3.0 x4 PHY.
->
-> For some reason, the problem was only seen on the Quartz64 Model B.
+From: Tejun Heo <tj@kernel.org>
 
-FWIW, I have a NanoPi-R5S which uses a RK3568 SoC and I have not seen
-any problems with my NVMe drive. Could be related to RK3566 vs RK3568,
-but maybe it's also board related as the Q64-B's PCIe connector is placed,
-let's call it 'unusual' (any device would stick outside of the board).
+[ Upstream commit 31e33de1f4e159c7c6c44001fbd3398d53b0311d ]
 
-Cheers,
-  Diederik
+pwq_busy() scans all of pwq->nr_in_flight[] to tell whether anything is in
+flight. Maintain the sum in pwq->total_in_flight, which fits in existing
+padding, and test that instead.
+
+Signed-off-by: Tejun Heo <tj@kernel.org>
+Stable-dep-of: 94ff2d27fafa ("workqueue: Fix drain_workqueue() missing work items chained across pwqs")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ kernel/workqueue.c | 29 ++++++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 7 deletions(-)
+
+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
+index 6cd5d896653f3..eb3e6be17e8f3 100644
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -261,6 +261,7 @@ struct pool_workqueue {
+ 	int			work_color;	/* L: current color */
+ 	int			flush_color;	/* L: flushing color */
+ 	int			refcnt;		/* L: reference count */
++	int			total_in_flight; /* L: sum of nr_in_flight[] */
+ 	int			nr_in_flight[WORK_NR_COLORS];
+ 						/* L: nr of in_flight works */
+ 	struct list_head	flush_node;	/* FN: node on wq_flush_pnode->pwqs */
+@@ -2028,6 +2029,22 @@ static void pwq_dec_nr_active(struct pool_workqueue *pwq)
+ 		node_activate_pending_pwq(nna, pool);
+ }
+ 
++/**
++ * pwq_inc_nr_in_flight - increment pwq's nr_in_flight
++ * @pwq: pwq of interest
++ * @work_color: color of the work item being queued
++ *
++ * A work item or a barrier with @work_color is being queued to @pwq.
++ *
++ * CONTEXT:
++ * raw_spin_lock_irq(pool->lock).
++ */
++static void pwq_inc_nr_in_flight(struct pool_workqueue *pwq, int work_color)
++{
++	pwq->nr_in_flight[work_color]++;
++	pwq->total_in_flight++;
++}
++
+ /**
+  * pwq_dec_nr_in_flight - decrement pwq's nr_in_flight
+  * @pwq: pwq of interest
+@@ -2052,6 +2069,7 @@ static void pwq_dec_nr_in_flight(struct pool_workqueue *pwq, unsigned long work_
+ 		pwq_dec_nr_active(pwq);
+ 
+ 	pwq->nr_in_flight[color]--;
++	pwq->total_in_flight--;
+ 
+ 	/* is flush in progress and are we at the flushing tip? */
+ 	if (likely(pwq->flush_color != color))
+@@ -2391,7 +2409,7 @@ static void __queue_work(int cpu, struct workqueue_struct *wq,
+ 	if (WARN_ON(!list_empty(&work->entry)))
+ 		goto out;
+ 
+-	pwq->nr_in_flight[pwq->work_color]++;
++	pwq_inc_nr_in_flight(pwq, pwq->work_color);
+ 	work_flags = work_color_to_flags(pwq->work_color);
+ 
+ 	/*
+@@ -3885,7 +3903,7 @@ static void insert_wq_barrier(struct pool_workqueue *pwq,
+ 		__set_bit(WORK_STRUCT_LINKED_BIT, bits);
+ 	}
+ 
+-	pwq->nr_in_flight[work_color]++;
++	pwq_inc_nr_in_flight(pwq, work_color);
+ 	work_flags |= work_color_to_flags(work_color);
+ 
+ 	insert_work(pwq, &barr->work, head, work_flags);
+@@ -5906,11 +5924,8 @@ EXPORT_SYMBOL_GPL(alloc_workqueue_lockdep_map);
+ 
+ static bool pwq_busy(struct pool_workqueue *pwq)
+ {
+-	int i;
+-
+-	for (i = 0; i < WORK_NR_COLORS; i++)
+-		if (pwq->nr_in_flight[i])
+-			return true;
++	if (pwq->total_in_flight)
++		return true;
+ 
+ 	if ((pwq != rcu_access_pointer(pwq->wq->dfl_pwq)) && (pwq->refcnt > 1))
+ 		return true;
+-- 
+2.53.0
+
