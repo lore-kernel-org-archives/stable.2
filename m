@@ -1,60 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916905;
-	b=J0nSFh+elNv0vjs8OXwGx0IebgGEs+lqWu3yCXsQDwkGxj/spTk0FJtTLC9yFv0Iaz0Q
-	 smOdY64V9oboA70EmheXT/UT9X8khdUJTPY+lLd9fIz4sRMf+ZIagfrESWZ53clJU/P2d
-	 o611aEpb+fQ0xuT7rvGQMZgfvh10CIuGvs6eO0yZ5o5/Q3ZPNHHnIqAB/EaECvrpdR7n9
-	 UEVpCJwwSThdXqrq1MMocvzPZ26NMvzssddOT7hVv6Lg6yZyvZMtz79EoM4UdXbIU5PAy
-	 5ySmLdtDyfMVshymxo14IUVozFfr89v7JOwAyPAJ3+kllrVobdQwDPA2geyjmWDCIqw==
+	t=1796916901;
+	b=evPBWHguj6HogqsE3pXlgzY2wQJDAGW0/c2+O1P5XiF0HCe7yFMCEuc/oVtjWlnnc25v
+	 LbkGU1RnruowpscDdL4ejjyNU5FSCOngT9GsPdM61bbpWYUPdxG6tRg3NAulnF3RLbOwF
+	 n8AFPmXfjINCLvtY545pODSerL/i4h3v9DWIhUSBoetNCx1wp6JP2VP89G8qLCDSl6MOa
+	 Pi+yMRAOEiSbxo9LnwO5vI3elAnCj5/uVarAFszcATlrS/336zBaAzRUpEUDpaZw3+mDn
+	 ZdExVgEfTMetHxTE9ygxJqLVSMGmIYGQPIIrGj4S3pePZwmpJPUM2qw/H2KKBZr/qxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916905;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uuTO9niQXTZ8atkbjI2IdeIQ/NV+9sSAfGdiDMJrkY4=;
-	b=xi9enxa1ozQrzy59qrk0MjARZLpSaJ80PB53FUKzVS3zbvgyXUrhQvpNx2JGp6q21j9R
-	 Mc1nTu6iztczP6rquLeMFxwTx9l+jNNNFVLhDADkZPdfo5jci5mvzaJqRZOdr+07AxMz9
-	 RAE03fIfatM+gIi4HwswhXnoZ4QN/IzsxSfrt4BMnfiSceAw0qexBmuYZ88unBzaS71fe
-	 dsjblZRGUA/uHwGrUAvSwKiY5wBZTvPuJu6XPmpSOk6l/zBSvjNJPvgiq72++WRWB9DyR
-	 /kOfLjz13Py2/5Fx5TR8XJgsdxI5J/R/9sw93P4L1IhfLsDNomxlcYjfGvdcPk1dEGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916901;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=X5TzvtryNqzJIUw9EerXgQqUrlxznlYbOfwxJECQoVc=;
+	b=Qd6DCQidGZKWXRFfQ+SW3iE0OZh62YZAQ1S6t4h0JynCFPdBZ/iHi4j595BK0GK1XdxU
+	 xlaSOM5vP5pDOPqLVk1IiaN34jySXoVEFXwOcaB8Gj9eJWKrCbQjW9oRGbz1sDR9IzQYJ
+	 ALd7Jm2L8ZskD/Kig1EceGXro04yPZqlN4m9fCrsDb7E2ZEdojO2AwC8kh98ZnIA0vNRk
+	 vPoFv3xjnOchj2kSjlS9xul3j/woOi/yiPN1qKFt109zzAnDI9JQgOcvsWVIIiLroTTJC
+	 p1iZva+9UoRV4PjqA2ZpsGSqeHOmABXFDJBP6sprrboD7y8pcq7reWqpYpaVxP/hSNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UeDnoVbI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=sP8DL2Wa;
+	arc=none smtp.remote-ip=195.10.208.61
+Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D08606A6A2;
-	Thu, 10 Dec 2026 15:35:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4137606A336;
+	Thu, 10 Dec 2026 15:35:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4137606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UeDnoVbI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D90A91F0092B;
-	Thu, 10 Dec 2026 15:35:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916905;
-	bh=uuTO9niQXTZ8atkbjI2IdeIQ/NV+9sSAfGdiDMJrkY4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UeDnoVbItjrJxy1V5Q27KYyiu3oLg0I4Y+aio+HAgzjRAqxy+o7a8rovCDhPEY8+4
-	 ZcZUQbjODjnzOusdY/XMhGN5U2PEMsvH1HsJ/MOaFN9f48SHpbRo+ME7Qm71HZAW/e
-	 j65QgpOyGnTmHUSlUUtRgvRjHCjc7fi14wmCaesg=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Daniel Birtwhistle <daniel.birtwhistle@gehealthcare.com>,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Suyuan Wang <stevewong@hust.edu.cn>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 041/443] smb: client: fail SMB2 responses with a bad signature
-Date: Thu, 10 Dec 2026 14:34:04 +0100
-Message-ID: <20261210134020.910086322@linuxfoundation.org>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=sP8DL2Wa
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jlcG872r4zLlTh;
+	Thu, 10 Dec 2026 16:34:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796916897;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=X5TzvtryNqzJIUw9EerXgQqUrlxznlYbOfwxJECQoVc=;
+	b=sP8DL2WaGXZNOKIfB4Sf4KM1Jc1PSEZe6oXHVqryUyaDHaKaxTREv4umjfJTGI90oh3SlB
+	ehSXPsqPgVmdIZbTpZwlmN0vza3CXglxTySJThvf5MSkub/mvrAa/VhHXoucmFKAdCEgF9
+	6WE9oQ5ETnikfYiE742VQjZUQxfvX5DS02WgGuB6KBl6OaeoZkDEyrz0Deff+HYWF22xm5
+	AqvCLnlq2Tm/rM4wpzK3Pv0bk4EoeT0u9tQH56ZyJCKu6rX9C9QceTzQaVeO3MJ7EM80FX
+	nGQ/8wUoEAEku8AEOlrX2kOem7cGLt5VWNir5VjDpjsJZMvXCjhlgaGgoTnsFg==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Joe Damato <joe@dama.to>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Auhagen <sven.auhagen@voleatech.de>,
+	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v8 2/6] igb: don't touch rings that don't exist when disabling an XSK pool
+Date: Thu, 10 Dec 2026 16:34:44 +0100
+Message-ID: <20261210153450.1913294-3-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-References: <20261210134019.829754986@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+In-Reply-To: <20261210153450.1913294-1-antonio@mandelbit.com>
+References: <20261210153450.1913294-1-antonio@mandelbit.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,105 +98,128 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jlcG872r4zLlTh
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+xsk_get_pool_from_qid() checks the queue id against the stack's real
+queue counts, which can be higher than the number of rings the device
+has: on 82576, enabling VFs leaves a single Tx queue while keeping two
+Rx queues, and a runtime suspend frees all rings. Disabling the pool of
+such a queue, e.g. one bound to queue 1 before enabling VFs, then passes
+a NULL Tx ring to igb_txrx_ring_disable(), and a NULL Rx ring too if the
+socket is closed while the device is runtime suspended.
 
-------------------
+Only disable and re-enable the rings the device has: skip the queue if
+it has no Rx ring, and only the Tx part if it has no Tx ring, so that
+an Rx ring using the pool still stops using it.
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+Tested with the 82576 emulated by QEMU and a zero-copy AF_XDP socket on
+queue 1: closing it after enabling a VF no longer oopses and the Rx ring
+no longer references the pool afterwards (checked with a debug print, as
+QEMU doesn't spread traffic over the PF queues with VFs), and without
+VFs queue 1 keeps receiving after the close. Not run under KASAN.
 
-[ Upstream commit 2a5bd7a2bbb787483cd69ecf099e2b591e3633b2 ]
-
-smb2_check_receive() checks the response signature when signing is on,
-but a failed check is only logged:
-
-    rc = smb2_verify_signature(&rqst, server);
-    if (rc)
-            cifs_server_dbg(VFS, "SMB signature verification returned ...",
-                            rc);
-    ...
-    return map_smb2_to_linux_error(mid->resp_buf, log_error);
-
-The status from the response is returned as usual, and the caller goes
-on to use a response whose signature is wrong. This is the path for
-synchronous and compound requests and for smb2_writev_callback(). On a
-signed but unencrypted connection, anyone who can modify the traffic
-can change e.g. a directory listing or file attributes, and the client
-accepts it.
-
-Return the verification error instead. That alone is not enough for
-compound_send_recv(), which still hands the response buffer to the
-caller after check_receive() fails. smb2_compound_op() then maps the
-status from that buffer again and copies the payload out, and other
-callers look at the buffer on error too, e.g. smb2_open_file() parses
-a symlink target out of a STATUS_STOPPED_ON_SYMLINK response. So also
-mark the mid MID_RESPONSE_MALFORMED, and have compound_send_recv() handle
-it like a mid in a bad state: mark the earlier mids cancelled, so that a
-CREATE which did succeed gets its handle closed, and don't pass any
-response on.
-
-Unlike the SMB1 fix in commit dc96f01d54cc ("smb: client: terminate
-session upon failed client required signing"), don't reconnect: this
-runs in the thread that sent the request, and only cifsd should call
-cifs_reconnect(). And fail the request whichever side required signing,
-since a response with a bad signature can't be trusted either way.
-
-Found with a static analysis tool and checked by hand.
-
-Reported-by: Daniel Birtwhistle <daniel.birtwhistle@gehealthcare.com>
-Closes: https://lore.kernel.org/linux-cifs/SN4PR22MB28883DAF57E0B4D4BFB1C22AEEC42@SN4PR22MB2888.namprd22.prod.outlook.com/
-Fixes: 3c1bf7e48e9e ("CIFS: Enable signing in SMB2")
-Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
+Cc: stable@vger.kernel.org # 6.14+
+Link: https://lore.kernel.org/netdev/20261116153041.3002666-2-antonio@mandelbit.com/
+Reviewed-by: Janis Edvarts Lacis <janislacis06@gmail.com>
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
 ---
- fs/smb/client/smb2transport.c | 7 +++++--
- fs/smb/client/transport.c     | 8 ++++++++
- 2 files changed, 13 insertions(+), 2 deletions(-)
+v8: no changes
+v7: no changes
+v6: the message and comment name the runtime suspended case instead of
+the MSI fallback, which only reaches this check with patch 4 (Sashiko);
+no code changes
+v5: the message also mentions the runtime suspended case (no code
+changes)
+v4: also handle queues with an Rx but no Tx ring, as with VFs (Sashiko):
+tear down the Rx ring and skip only the Tx part; tested with a
+zero-copy AF_XDP socket; subject was "don't disable rings that don't exist
+..."
+v3: new patch.
 
-diff --git a/fs/smb/client/smb2transport.c b/fs/smb/client/smb2transport.c
-index b8441ffcff768..be1115c19eb3c 100644
---- a/fs/smb/client/smb2transport.c
-+++ b/fs/smb/client/smb2transport.c
-@@ -880,9 +880,12 @@ smb2_check_receive(struct mid_q_entry *mid, struct TCP_Server_Info *server,
- 		int rc;
+ drivers/net/ethernet/intel/igb/igb_xsk.c | 38 +++++++++++++++++-------
+ 1 file changed, 27 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
+index ce4a7b5..b6234e3 100644
+--- a/drivers/net/ethernet/intel/igb/igb_xsk.c
++++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
+@@ -31,15 +31,22 @@ static int igb_realloc_rx_buffer_info(struct igb_ring *ring, bool pool_present)
+ 	return 0;
+ }
  
- 		rc = smb2_verify_signature(&rqst, server);
--		if (rc)
-+		if (rc) {
- 			cifs_server_dbg(VFS, "SMB signature verification returned error = %d\n",
--				 rc);
-+					rc);
-+			mid->mid_state = MID_RESPONSE_MALFORMED;
-+			return rc;
-+		}
- 	}
++/* With VFs, the device has a single Tx queue but can have more Rx queues */
++static struct igb_ring *igb_xsk_tx_ring(struct igb_adapter *adapter, u16 qid)
++{
++	return qid < adapter->num_tx_queues ? adapter->tx_ring[qid] : NULL;
++}
++
+ static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
+ {
+-	struct igb_ring *tx_ring = adapter->tx_ring[qid];
++	struct igb_ring *tx_ring = igb_xsk_tx_ring(adapter, qid);
+ 	struct igb_ring *rx_ring = adapter->rx_ring[qid];
+ 	struct e1000_hw *hw = &adapter->hw;
  
- 	return map_smb2_to_linux_error(mid->resp_buf, log_error);
-diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-index e41cd9581cd43..53fb914ff4ad1 100644
---- a/fs/smb/client/transport.c
-+++ b/fs/smb/client/transport.c
-@@ -1310,6 +1310,14 @@ compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
+-	set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
+-
+-	wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
++	if (tx_ring) {
++		set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
++		wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
++	}
+ 	wr32(E1000_RXDCTL(rx_ring->reg_idx), 0);
  
- 		rc = server->ops->check_receive(midQ[i], server,
- 						     flags & CIFS_LOG_ERROR);
-+		if (midQ[i]->mid_state != MID_RESPONSE_READY) {
-+			spin_lock(&server->mid_lock);
-+			for (j = 0; j < i; j++)
-+				midQ[j]->mid_flags |= MID_WAIT_CANCELLED;
-+			spin_unlock(&server->mid_lock);
-+			num_processed = 0;
-+			goto out;
-+		}
- 		num_processed = i + 1;
- 	}
+ 	synchronize_net();
+@@ -47,24 +54,27 @@ static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
+ 	/* Rx/Tx share the same napi context. */
+ 	napi_disable(&rx_ring->q_vector->napi);
+ 
+-	igb_clean_tx_ring(tx_ring);
++	if (tx_ring) {
++		igb_clean_tx_ring(tx_ring);
++		memset(&tx_ring->tx_stats, 0, sizeof(tx_ring->tx_stats));
++	}
+ 	igb_clean_rx_ring(rx_ring);
+-
+ 	memset(&rx_ring->rx_stats, 0, sizeof(rx_ring->rx_stats));
+-	memset(&tx_ring->tx_stats, 0, sizeof(tx_ring->tx_stats));
+ }
+ 
+ static void igb_txrx_ring_enable(struct igb_adapter *adapter, u16 qid)
+ {
+-	struct igb_ring *tx_ring = adapter->tx_ring[qid];
++	struct igb_ring *tx_ring = igb_xsk_tx_ring(adapter, qid);
+ 	struct igb_ring *rx_ring = adapter->rx_ring[qid];
+ 
+-	igb_configure_tx_ring(adapter, tx_ring);
++	if (tx_ring)
++		igb_configure_tx_ring(adapter, tx_ring);
+ 	igb_configure_rx_ring(adapter, rx_ring);
+ 
+ 	synchronize_net();
+ 
+-	clear_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
++	if (tx_ring)
++		clear_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
+ 
+ 	/* call igb_desc_unused which always leaves
+ 	 * at least 1 descriptor unused to make sure
+@@ -148,7 +158,13 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
+ 		return -EINVAL;
+ 
+ 	rx_ring = adapter->rx_ring[qid];
+-	if_running = netif_running(adapter->netdev) && igb_xdp_is_enabled(adapter);
++	/* The stack can know more queues than the device has, e.g. while
++	 * runtime suspended, which frees the rings: skip the rings it
++	 * doesn't have.
++	 */
++	if_running = netif_running(adapter->netdev) &&
++		     igb_xdp_is_enabled(adapter) &&
++		     qid < adapter->num_rx_queues;
+ 	if (if_running)
+ 		igb_txrx_ring_disable(adapter, qid);
  
 -- 
-2.53.0
-
-
+2.56.1
 
