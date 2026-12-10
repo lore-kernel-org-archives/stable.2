@@ -1,78 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907777;
-	b=0ejqZz6pP1TcfJpcxVpKjpZUeEc0l9dgu+9HPcgqvc6qIjKp3UBUtRZsm5KftKizAc+Z
-	 LMCF7o/cAHoKIYJG9plG80sJCGXbQC0WEReRS5E7ZTQ6+d1Eu+YT+H13Ql2+7GVErQ9LW
-	 QlmooqwG4h0r8DzD0XZOZLvAGHYHc1P7aXRfqdnVealQ/6bm7BB6dbOTrYuiUwwjm/Qlr
-	 SyDlNg//vSH3nc6Gx9n+I86US6Lk8keWmupvZNkYog5vObADkUNhZ9MIbKSMXhPsDoyLP
-	 Nkr3DRL5qtuUGIuYnZwGH5y091GswPy8xdbFKUaItDgH4UkglMTKQwzYShyw+CtjYVg==
+	t=1796907821;
+	b=rywnognQJ425GgLfxQJic5l3VYx6808ISaQdJ8eV0hVX5TQukOowUv+qH5ax/WVw+hzW
+	 Pd31DGLeLe051lIY1EErUTgsqXur1k5NBNC+QkJiDl4dXPWoMZ+jkCoJhaKVt9rXbjXLy
+	 L8h3aw9FEefDUkqI2b2ft1stcUDy9LwFDuiocLUP/gPbd3YeA0xQy+H8gYfI2gEWWEF43
+	 PdragrBhas0CMe/MON9SkjamoakkNU3zMKm+nfa8axbbsI/FyqjtkUZmUGyWjy7Cwx89X
+	 kuHgjvAJ+BuVQxUYxqdgPwRvaln3xhNaVW270GoOOD3b9075YAiYxoJHwmE9rtFkQ2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907777;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Scanned-By;
-	bh=YYIkUefn7ycP+KBH1jHMUMKBhtnpBlLEcnB5gtrt0Q0=;
-	b=Dhhz3+y9YivPqW2v6tZMUS5C/5bsBFM++St45iIPJbesHjs2DIXB6NfYo8MZ7HR4F8BI
-	 SH2EOYYnmCQ0p95U3a+4nOiNqZkSYBy9A/neOgQVziXGOvt0Yr6Z7sgmY6PVA6os9Mexr
-	 37VUwEULQ0XVL6heAJuTe51W52vsjt2KlSs20QqKHU541WPD9Q7dZzBJv4j88XFvdiV9D
-	 SObr2Q4UxOxJ/+sXdW0HbXmdi1/IJF698PGXenzmvNSepE7qK6xsqtL6GUbu+3rEaDtpN
-	 eRcGKpaDXfVEJ2aAK0s8Hcpj8JS+xHMj1/PlEOYD8dfuRd6bNXY6PQaWMFEK1URzQ7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907821;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=2c5rSZ7Dzu4AiSBWHSxg8xk8hBZ/rO/zWElHuFX646o=;
+	b=SLIkTpOJTAfkYMnI9DQpFpbE5G+YyliadmxtwpAJkvCB3XIfFdcd8HzzkDSJjR/liR1w
+	 dxY44LaEavJ/S/n7O6qIZyeO2Nt7UC2waNquDztpBhteoI2pjHDxg/08vjkUUmHOJLRJS
+	 nbtnHl77C66NGqE0+xszGyqsuXfRwa5Ie87LkdJfN96dglGFQok9SdpT5zj+zNT2wlqnw
+	 A1q8UxY43NW3eUnlntedYg6cNHDtEMRUzyYZWJGHlnKhksnd6R6Fl0ucE1BTh28uOL+Zr
+	 v+wlb+PjsxmVkd7asH8xkPKdYRcPdopl2kxS74BMjLa+hCqIIPPGeZoEu4r5BnoD6IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="VBjzq/HO";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=kroah.com;
+	spf=pass smtp.mailfrom=kroah.com;
+	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=EcITStwI;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TUzX8CLr;
+	arc=none smtp.remote-ip=202.12.124.151
+Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 206E4606A331
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:02:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 206E4606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A92A606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:03:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A92A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VBjzq/HO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796907775;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YYIkUefn7ycP+KBH1jHMUMKBhtnpBlLEcnB5gtrt0Q0=;
-	b=VBjzq/HOzLAm/csVXxiH1mDy4U9M6dGiIjZfnHloTuJ2xBf0A7S92GotWUlb7JcCXK+fWB
-	Lxxgc32mdPUwUtxaYfC9DGD7UpdhBxHV8HEbTPSijg9/jfmpygVkPjzYBmswakqJdObU9S
-	uZwHZ88R1D+HLazfFHBPCPO81OxfpZE=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-523-X-J4JX4zNWyrsHYtrRIdzg-1; Thu,
- 10 Dec 2026 13:02:49 +0000
-X-MC-Unique: X-J4JX4zNWyrsHYtrRIdzg-1
-X-Mimecast-MFC-AGG-ID: X-J4JX4zNWyrsHYtrRIdzg_1796907768
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 672781889CA2;
-	Thu, 10 Dec 2026 13:02:47 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 502D6C08;
-	Thu, 10 Dec 2026 13:02:46 +0000 (UTC)
-Date: Thu, 10 Dec 2026 08:02:44 -0500
-From: Stefan Hajnoczi <stefanha@redhat.com>
-To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Jens Axboe <axboe@kernel.dk>, virtualization@lists.linux.dev,
-	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] virtio_blk: restore the cache mode after a device reset
-Message-ID: <20261210130244.GA265824@shajnocz.csb>
-References: <20261210103241.94739-1-yanhaishuang@cmss.chinamobile.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=EcITStwI;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TUzX8CLr
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.stl.internal (Postfix) with ESMTP id 5A7451D0015D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:03:40 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Thu, 10 Dec 2026 08:03:40 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1796907819; x=1796994219; bh=2c5rSZ7Dzu
+	4AiSBWHSxg8xk8hBZ/rO/zWElHuFX646o=; b=EcITStwIHyhaxvjMxC6imoL8ug
+	ovRo8zVpcechCSkkaCAoPRR7tovpSFaluPLifShQRVgCjhOVG1pbJVmI5yF4k63g
+	kDVoFr0c7cuk+FGZOmqVF+388l7vnRdRhqp43grM0I5WS22VkvtrA77SYWLJzv51
+	vm6KUkz5fRRFhkpzbY9EnMuAZmFQZgWrE7lcVWiolqPhsp0tcF3bJxLyaZQkKKLg
+	McaOYZyTt7G6/oGUbpFThCzS+BFGtkCicGKgU+hx0qwb0bX2HAIwfkwCnpXwBd7g
+	+3OlNg1KgPL8c7FO5plJPv+xwNB6QkczPQzdarWG0LgtZV96VQWrFAtROZ2A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796907819; x=1796994219; bh=2c5rSZ7Dzu4AiSBWHSxg8xk8hBZ/rO/zWEl
+	HuFX646o=; b=TUzX8CLrlG7UpZ0ZMGITlt3MBh0xFi55zs3Zb5Lz+647lKSkX5n
+	8r395LH3Y0Los/hm45tDnKB2k/GNYykzqvTCvhuFo5ZKUxGGhJBf24agMpTSBj8r
+	yMwHR+AZGmy5OZz8cqS6NxkxTDxuWA7X07XoNbP40xzauPRSLEJ3q4m+M5f6qOXJ
+	2gsECnkpgyZPqgxi2jt1cfBJAi8VFxI+tvKntmKpG4flM7+XJCHl5chleG6pJSRS
+	yGFQ7XB/uQJewuL0sW7AfTYh8p6svrDZUM6ors+3QVWLgw5LVMs2V9LTSDHtB/7Y
+	7kC0IepAqN7y6pHagOMQ7LMODvISrnH/ytg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=kroah.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796907819; d=kroah.com;
+	mf=PGdyZWdAa3JvYWguY29tPg==;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:QMNnvgSnDvva4PxpELr+oWZuEPh5ea2QqMOLNXOoljh12nh
+	sClrj4Lx6sRphKjNROmMP2KjNyXfo+qJTyTBCpy1WhgMyTS6ygxpukwFUVrn1fz+
+	VTprAw17ZjgGNwHR4GQ9qIvuB71SUXo4WGiBMdLPDCM62AM56xNPUCZK4bxaaI2r
+	yaEH8+b0b7pYzbgr0DEgjhjX6g3GsZxeHM7oIWzX3LgQWTdC7pRv7KQ/1iX+XOre
+	dVaNKqN3qBbYHaSboUOrA4Hd8+wToT3/Vn+yuEzqQoF1CiwDlVAn533b00ewQTwZ
+	zii24dFNlo/SJPpbZTrCnUdIjEuxco2Hmx9Veag==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ITDKAlndepXncaZWhltUW1BKLjI0+183/LPrQpFPOYM=:/DbuF062DCGshzxVJEKM5rDSDCdft4ez+5z8kDrAPXA=;
+X-ME-Sender: <xms:K6Maa_suaCrt-sby5yFR67qP74Yvj_OY8wyxx7mW2s7wmaROSguTUQ>
+    <xme:K6Maaw5KYr1CkgrQk5BR6OMMgqlfakp8OymfDWrhpFMafBC5hGsLkV3iTcWzBqLOJ
+    2pW0JKBn_TQzhckBLGmIDepNEwRAA_7ygWVFUPZGkVjzGxjDyA>
+X-ME-Received: <xmr:K6Maa4NfCC_f2tSYQl5BeieRla_unACXnu5W27veULfUokI2zH7lpZcAxizSIAzy8Qz4g4us9Tl9vakUuKb7NAfe>
+X-ME-Proxy-Cause: dmFkZTGGKTulphlpNdl3HS4KqEdf4B2vchAf647TH8gck3kHBHvmQFzb8n30MdAllQoKBB
+    Ija4hlizxCNUaeLId8+e9HzJtS09ZVoVN1cS60xE4LxsOE6BD9fW7pSUc9bCvJkrCp25XE
+    ECU5BP6x3EvGkpmNXNzXko2ZNs9kultlY1QL9Vigv3WH+Y4WjL9dL7czmZpJ/hIc4vK75m
+    0c/xy8ZMavjrOcEF9zQdI9N1iL0J6H3PaeHyNydyws9yYbhJM6rbGB+rwyt2k12jVBsSNX
+    0hlCmeF+T/YRf37HwXAhcVb3li0LDi5QkOfV8kzFPYSxf1sydCe7I1BAB12QXQYmbYMikT
+    q6yXjgpVgSo3DGCiHCTL15Ie7nBtJa10GOt3AbcdBJAEZESf0KiC6axyl/omzzxT21ZQGH
+    YEFWMOw8qK+nIIdU4Q2pTE9rkFMnqqENDEUZirWO9y42BxmvHw8zop0q9rqJiQTBaqcFh/
+    Vc4AKYkCe7bza5dmpb0N3Jd9XoYk3mvdEjInd7PVQRffV8mFmbg+78KrZrSNtbx3pUOiAM
+    MfVcwN7KD9Tt1uxIrPcvPg7HxDuDSX3fgrWyxe84sPjCb88Yn2dBf4/2LuvgmpJ4SVxH04
+    SdBt4agWQa9Rrr2fZ8ltjSfK4v14YObjXGXb3kK+GoCNoJqgpR+pXReHB/mg
+X-ME-Proxy: <xmx:K6Maa8KzXEmwKDAdYu6L72XpEy33tSr6dkn4WQeasDG9RLGgIbqFPQ>
+    <xmx:K6MaazxOiHC48lbcq075XhgibGAee6kmMCyzCsYT-EjYDw_zixQjfQ>
+    <xmx:K6Maa84-bJ1tvuKvxC2Pzxg4hU3KBxMLtPPuJwZEXRb_YhzCpJUiBg>
+    <xmx:K6Maaxa3LTgO6hUHuLxjttH8QP-deRSNgNqa9WY-rq3ewQ7ndNnmfw>
+    <xmx:K6MaazpNXJKQB9l8cAbM7cAJNX0fFgRO2DBitiuhZ4XjXlKDgUvRABa2>
+Feedback-ID: i787e41f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 10 Dec 2026 08:03:38 -0500 (EST)
+Date: Thu, 10 Dec 2026 14:03:36 +0100
+From: Greg KH <greg@kroah.com>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: stable@vger.kernel.org, abelvesa@kernel.org, peng.fan@nxp.com,
+	shengjiu.wang@nxp.com, mturquette@baylibre.com, sboyd@kernel.org,
+	linux-clk@vger.kernel.org, imx@lists.linux.dev, sashal@kernel.org
+Subject: Re: [PATCH v2 6.12.y 6.18.y] clk: imx: audiomix: Prevent a double
+ free on reset device add failure
+Message-ID: <2026121011-cover-gloater-6f45@gregkh>
+References: <20261210125141.181653-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,34 +125,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210103241.94739-1-yanhaishuang@cmss.chinamobile.com>
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+In-Reply-To: <20261210125141.181653-1-liguangshuo@mail.sdu.edu.cn>
 
-On Thu, Dec 10, 2026 at 02:32:39AM -0800, Haishuang Yan wrote:
-> Writing to cache_type changes the wce config field of the device. The
-> reset on suspend or PCI function reset reverts it, but the queue limits
-> keep the mode the user set. After "write through" is set on a device that
-> defaults to writeback, the device is back in writeback mode on resume
-> while the block layer still sends no flushes, so fsync() returns success
-> for data that may only be in the host cache.
+On Thu, Dec 10, 2026 at 08:51:40PM +0800, Guangshuo Li wrote:
+> If auxiliary_device_add() fails, auxiliary_device_uninit() drops the
+> device reference and the release callback frees the reset device. The
+> scope cleanup also frees the same allocation on return.
 > 
-> Write the mode from the queue limits back to the device before the queue
-> is restarted.
+> Pass no_free_ptr(adev) to auxiliary_device_uninit() so only the release
+> callback frees the device.
 > 
-> Found by code review. Tested in QEMU with s2idle and function reset:
-> before, a write and fsync() after resume reached a writeback device with
-> no flush; after, the device is in the mode set through cache_type.
-> 
-> Fixes: cd5d503862b0 ("virtio-blk: allow toggling host cache between writeback and writethrough")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-> ---
-> Tested on arm64 (TCG) only. Hibernation was not tested.
-> 
-> The issue was found with the help of an AI coding assistant.
-> 
->  drivers/block/virtio_blk.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
+> This is a stable-only fix. Mainline commit 9d97a2fe48ae ("clk: imx:
+> imx8mp-audiomix: use devm_auxiliary_device_create() to simple code")
+> replaced the registration and teardown code. The helper is unavailable
+> in 6.12.y. Although 6.18.y has it, neither branch needs the full
+> conversion to fix this error path.
 
-Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
+No, use the real patch for 6.18.y, and add the helper for 6.12.y.
+Please never do one-off patches for simple stuff like this.
 
+thanks,
+
+greg k-h
