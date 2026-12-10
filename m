@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796917385;
-	b=Cr0sQKIqDS6abdg9FnktNerzN2XOtECgGxiNMjJ0Ndvlw6ur6F1gPDBdwzTkFfAEGhkj
-	 YX7aas1BTStXyaT6A3dPnhjxh8q1C6/aBGTYXNU4u8+1kep6aD87M/61U6bwrsFCRXBWG
-	 FGhfQS4JiRB5+TRiIud/y4NbqbbADznvjZHqNjhh6/17hZjAn+VCyt6Y6NlpXSqjd1d6i
-	 42iu9aTX7aZNdna9nZ1EZlaS65KI3tgf/ZTFDje2o+pp+2zcrcdODBigVBMxwewEEHw5H
-	 uAJkY7tv/cvIJoMl5JFw9L3zkVs3n52SqZFxrtnb7tjwxscakxXj0hAlZeXlxE82gZw==
+	b=ZvDWTuoQ81G5k5REM2ZE8NS8fyQbt7jk4GRalhnUh7kcc4otcNEmB/GtXNOGUc8wBMli
+	 qzmnbY/zTmyLHnbwm542dLJRud4OtlyDQfjsH3OKn+/6DmotqGZdZe1E+RujoGd97XfDk
+	 0zmJmBy6LU2Hik35qoUwJgLlH+V6YI8s/RCYE0R2xCJOeRMlPf1MZfWTAm7UW79hsg31O
+	 YCGK6Yyem1G5iAtBPouyrmKEOsTjBkxr1YoLj4iiZf51YoQjQVknlHMRS7lBci299XNv4
+	 CHQ7F7hG7WEvK2C/3fd9xYrQExxQ3541uo+K4t8SyxtIeXd2lIJky/lFy5PHmQKkNmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796917385;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=CMXJn4i8S6z9o3xhqMWQFWDjuKfXoQrNsnu+Sj+F15A=;
-	b=ZJtV07ateds5KBTxcwgjRE5hkCYwAHhCNXhCc3xaRsXJDqdfn6geRf3deW7ltyCIWcbs
-	 PPBJw4yBwaPxBHu/2/s3IaszirH6se8YzAc3MFUwtyi5Z/eVBQmDLyf2ysVlC/4a3tTz5
-	 mFjY6sJoL8YVA/WTjcO4DagiuBXQh85sVGGE3DeZHU7XzZG9IKNd/WmJKWWbU8lse6+u7
-	 +I8qWEU1o5GVy+t7SbUu9Bwq2JAC9EtEtSl5S7qPfmVhaT0Ny/G22rQqJuzhN1O4v6kKh
-	 da2n/VyvrfH4vdfTY5/AG2ZMIukZxWMucyHgfaAW88IMJwniJeyMX+ilHEX6k0haZPA==
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CoYE0tVxIB2LvroHfeUE7EoU//sD2DQ8l+tIk8xqJt8=;
+	b=48NiFeft4N1GqrFk11iekXXtsdnql8d4ZwzDhI3ppY+UR8TZ//AgeaXDzMiHQ3geR/2y
+	 bzou7LueGhpaj0vCZ5ypS5rSg0s4xaOMFkvstQT5/p2cmZ2L2KE3W9ultiKrvVQO8nve2
+	 EF4rhwid4w0bxtwU7QjTGyGl5A4L62lkdRQr86YpKpFv7hkxQv9F5c2PVZwDYFmLaB4yE
+	 h+adtaZFsB3v0VnJwzOCXqfVLwbDxKmtvgRrNhp2XG7Z75nVqci9oApRt78AqbtrPNexG
+	 U4R5uqU4vNR8FiMWu2SFXBeMKDjR62JzmXBPY15arcZrX0S6jaCQDSI8s+61Jy49VSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mwtrfC1J;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=b190GS4Z;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C57D606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E4D7606A31A;
 	Thu, 10 Dec 2026 15:43:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E4D7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mwtrfC1J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFC9D1F0092B;
-	Thu, 10 Dec 2026 15:43:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917385;
-	bh=CMXJn4i8S6z9o3xhqMWQFWDjuKfXoQrNsnu+Sj+F15A=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mwtrfC1JEl/HhMNK1iHmzcnOx5vBfl6Z6RZ/QPACKuVyicvCPNRVL4dc2hM4HaKzF
-	 qrtY5PxmRVhre9wFAU2hKhaYEYJomCYpBnUL5/yf1daA/gQ2wV+7GVXmEFkgFHujLj
-	 Vs6ozf8H+Ec89gQgBowq61dRL8CER+t1Y1pi4Gcg=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	James Hilliard <james.hilliard1@gmail.com>,
-	Nicolai Buchwitz <nb@tipi-net.de>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 211/443] net: stmmac: take ownership of saved RX state at poll entry
-Date: Thu, 10 Dec 2026 14:36:54 +0100
-Message-ID: <20261210134025.748619660@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-References: <20261210134019.829754986@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=b190GS4Z
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=CoYE0tVxIB2LvroHfeUE7EoU//sD2DQ8l+tIk8xqJt8=; t=1796917385; x=2112277385; 
+	b=b190GS4ZOS4zkCf2xOXgdtqGYqjK/BHcVBF58BrlgUvwYEMjPksGwGO0Uhk2BAyzwxV+6d/yF9U
+	zV7nhnPj61sU2PunNK/8utBvq51TRsBxI+vifbkjLJ+lbl6rnJ/UYF3HEDHhxzcqSe0l2XH+F7A5U
+	+hR8866z5etNV6gZb1+CJMqulKrPSyr615KaWq1hGZWH9ZQn5RcOot9iN5iHwIsbEJKLxvPgrmmJD
+	4HIN+f1eiTMvRhheVOa6KwoZMXj067eF3Btb6Mf/4L/Zv8gdBeq9d6ttsSJfqwxJloeFfccEqpkNj
+	nB1wME+ZXUTZgZRr8IPNXDGmwPj6eerzx+6w==;
+Received: from [81.79.79.1] (helo=[192.168.0.116])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(envelope-from <tvrtko.ursulin@igalia.com>)
+	id 1xbgIQ-00000004Tgw-13ar;
+	Thu, 10 Dec 2026 16:43:02 +0100
+Message-ID: <0420c48b-ae45-497e-96d0-7f51b004559e@igalia.com>
+Date: Thu, 10 Dec 2026 15:43:01 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,254 +59,80 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/msm: Check drm_sched_entity_init() return value
+To: rob.clark@oss.qualcomm.com
+Cc: dri-devel@lists.freedesktop.org, kernel-dev@igalia.com,
+ Dmitry Baryshkov <lumag@kernel.org>, linux-arm-msm@vger.kernel.org,
+ freedreno@lists.freedesktop.org, stable@vger.kernel.org
+References: <20261203143807.7404-1-tvrtko.ursulin@igalia.com>
+ <c7791206-5bc0-469d-802f-377c4721be8b@igalia.com>
+ <CACSVV02YGRzEEnvz7Njp8gp8cAeCVHS+hLWUs9cnFXbK9TkvHw@mail.gmail.com>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+In-Reply-To: <CACSVV02YGRzEEnvz7Njp8gp8cAeCVHS+hLWUs9cnFXbK9TkvHw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
 
-------------------
+On 09/12/2026 14:04, Rob Clark wrote:
+> On Wed, Dec 9, 2026 at 1:34 AM Tvrtko Ursulin <tvrtko.ursulin@igalia.com> wrote:
+>>
+>>
+>> Gentle reminder if anyone on the msm side would be able to give this fix
+>> a smoke test and r-b.
+>>
+>> Thanks,
+>>
+>> Tvrtko
+>>
+>> On 03/12/2026 14:38, Tvrtko Ursulin wrote:
+>>> Check drm_sched_entity_init() return value since ever since commit
+>>> fd177135f0e6 ("drm/sched: Account entity GPU time")
+>>> drm_sched_entity_init() can fail with -ENOMEM regardless of the sanity of
+>>> the input parameters.
+>>>
+>>> Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+>>> Fixes: fd177135f0e6 ("drm/sched: Account entity GPU time")
+>>> Cc: Rob Clark <robin.clark@oss.qualcomm.com>
+>>> Cc: Dmitry Baryshkov <lumag@kernel.org>
+>>> Cc: linux-arm-msm@vger.kernel.org
+>>> Cc: freedreno@lists.freedesktop.org
+>>> Cc: <stable@vger.kernel.org> # v7.2+
+> 
+> Reviewed-by: Rob Clark <rob.clark@oss.qualcomm.com>
 
-From: James Hilliard <james.hilliard1@gmail.com>
+Thanks a lot, pushed to drm-misc-fixes!
 
-[ Upstream commit 26219e9402c22181f021034f127a8e278d40545f ]
+Regards,
 
-When a saved partial packet completes with a poll budget of one, the
-old loop can leave state_saved and state.skb pointing at an skb that
-has already been delivered or freed. The next poll then reuses that
-pointer, causing a use-after-free or double free.
+Tvrtko
 
-Take the saved state at poll entry and clear the stored ownership
-immediately. Save it again only if the packet remains incomplete,
-including when the next descriptor is still DMA-owned.
-
-Track the frame-in-progress flag independently of the status read from
-the next descriptor. The old code keyed the save on the status of the
-last descriptor looked at, so a loop stopped at a DMA-owned descriptor
-(rx status not yet valid) could drop the saved error/length bookkeeping
-in stmmac_rx_zc().
-
-Drop the saved state both when the queue parameters are reset and when
-the ring is destroyed. stmmac_reset_rx_queue() is reached from
-__stmmac_open(), stmmac_xdp_open(), stmmac_resume() and
-stmmac_enable_rx_queue(); without draining it there, a partial frame
-saved before suspend (or before a queue is disabled and re-enabled)
-survives while cur_rx and dirty_rx are rewound to zero. On the resume
-path the ring is only re-armed in place: stmmac_clear_descriptors()
-sets the ownership bits and stmmac_init_dma_engine() restores the tail
-pointer, but the RX buffer addresses are not reprogrammed. The first
-poll would then resume the stale skb against a ring position that no
-longer matches the descriptors it was built from.
-__free_dma_rx_desc_resources() releases it on teardown.
-
-Apply the same state handling to stmmac_rx_zc(), which also leaves
-state_saved set when a saved frame finishes at the budget boundary.
-That path saves only error and length bookkeeping, not an skb pointer.
-
-Fixes: ec222003bd94 ("net: stmmac: Prepare to add Split Header support")
-Fixes: bba2556efad6 ("net: stmmac: Enable RX via AF_XDP zero-copy")
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-Co-developed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261027-stmmac-xdp-fixes-v2-1-10eae8a093a8@oss.qualcomm.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Dropped the upstream FCS-trim hunk, since this tree has no such block and its existing if (!skb) { count++; continue; } is already equivalent to the new goto next. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- .../net/ethernet/stmicro/stmmac/stmmac_main.c | 68 +++++++++++--------
- 1 file changed, 41 insertions(+), 27 deletions(-)
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 48fb226aee3ab..3287a288c4929 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -1922,6 +1922,9 @@ static void __free_dma_rx_desc_resources(struct stmmac_priv *priv,
- 	else
- 		dma_free_rx_skbufs(priv, dma_conf, queue);
- 
-+	dev_kfree_skb_any(rx_q->state.skb);
-+	rx_q->state.skb = NULL;
-+	rx_q->state_saved = false;
- 	rx_q->buf_alloc_num = 0;
- 	rx_q->xsk_pool = NULL;
- 
-@@ -5093,12 +5096,12 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
- 	unsigned int count = 0, error = 0, len = 0;
- 	int dirty = stmmac_rx_dirty(priv, queue);
- 	unsigned int next_entry = rx_q->cur_rx;
-+	bool in_progress = rx_q->state_saved;
- 	u32 rx_errors = 0, rx_dropped = 0;
- 	unsigned int desc_size;
- 	struct bpf_prog *prog;
- 	bool failure = false;
- 	int xdp_status = 0;
--	int status = 0;
- 
- 	if (netif_msg_rx_status(priv)) {
- 		void *rx_head;
-@@ -5115,22 +5118,24 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
- 		stmmac_display_ring(priv, rx_head, priv->dma_conf.dma_rx_size, true,
- 				    rx_q->dma_rx_phy, desc_size);
- 	}
-+
-+	if (rx_q->state_saved) {
-+		error = rx_q->state.error;
-+		len = rx_q->state.len;
-+		rx_q->state_saved = false;
-+	}
-+
- 	while (count < limit) {
- 		struct stmmac_rx_buffer *buf;
- 		unsigned int buf1_len = 0;
- 		struct dma_desc *np, *p;
--		int entry;
-+		int entry, status;
- 		int res;
- 
--		if (!count && rx_q->state_saved) {
--			error = rx_q->state.error;
--			len = rx_q->state.len;
--		} else {
--			rx_q->state_saved = false;
-+		if (!in_progress) {
- 			error = 0;
- 			len = 0;
- 		}
--
- read_again:
- 		if (count >= limit)
- 			break;
-@@ -5175,6 +5180,8 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
- 		if (!buf->xdp)
- 			break;
- 
-+		in_progress = status & rx_not_ls;
-+
- 		if (priv->extend_desc) {
- 			/* Read the extended status after the own bit */
- 			dma_rmb();
-@@ -5251,7 +5258,7 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
- 		count++;
- 	}
- 
--	if (status & rx_not_ls) {
-+	if (in_progress) {
- 		rx_q->state_saved = true;
- 		rx_q->state.error = error;
- 		rx_q->state.len = len;
-@@ -5293,9 +5300,10 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
- 	struct stmmac_channel *ch = &priv->channel[queue];
- 	unsigned int count = 0, error = 0, len = 0;
--	int status = 0, coe = priv->hw->rx_csum;
- 	unsigned int next_entry = rx_q->cur_rx;
-+	bool in_progress = rx_q->state_saved;
- 	enum dma_data_direction dma_dir;
-+	int coe = priv->hw->rx_csum;
- 	unsigned int desc_size;
- 	struct sk_buff *skb = NULL;
- 	struct stmmac_xdp_buff ctx;
-@@ -5320,25 +5328,28 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 		stmmac_display_ring(priv, rx_head, priv->dma_conf.dma_rx_size, true,
- 				    rx_q->dma_rx_phy, desc_size);
- 	}
-+
-+	if (rx_q->state_saved) {
-+		skb = rx_q->state.skb;
-+		error = rx_q->state.error;
-+		len = rx_q->state.len;
-+		rx_q->state.skb = NULL;
-+		rx_q->state_saved = false;
-+	}
-+
- 	while (count < limit) {
- 		unsigned int buf1_len = 0, buf2_len = 0;
- 		enum pkt_hash_types hash_type;
- 		struct stmmac_rx_buffer *buf;
- 		struct dma_desc *np, *p;
--		int entry;
-+		int entry, status;
- 		u32 hash;
- 
--		if (!count && rx_q->state_saved) {
--			skb = rx_q->state.skb;
--			error = rx_q->state.error;
--			len = rx_q->state.len;
--		} else {
--			rx_q->state_saved = false;
-+		if (!in_progress) {
- 			skb = NULL;
- 			error = 0;
- 			len = 0;
- 		}
--
- read_again:
- 		if (count >= limit)
- 			break;
-@@ -5373,6 +5384,8 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 
- 		prefetch(np);
- 
-+		in_progress = status & rx_not_ls;
-+
- 		if (priv->extend_desc) {
- 			/* Read the extended status after the own bit */
- 			dma_rmb();
-@@ -5391,11 +5404,10 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 
- 		if (unlikely(error && (status & rx_not_ls)))
- 			goto read_again;
-+
- 		if (unlikely(error)) {
- 			dev_kfree_skb(skb);
--			skb = NULL;
--			count++;
--			continue;
-+			goto next;
- 		}
- 
- 		/* Buffer is good. Go on. */
-@@ -5465,9 +5477,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 						      STMMAC_XDP_REDIRECT)) {
- 					xdp_status |= xdp_res;
- 					buf->page = NULL;
--					skb = NULL;
--					count++;
--					continue;
-+					goto next;
- 				}
- 			}
- 		}
-@@ -5539,14 +5549,15 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 
- 		skb_record_rx_queue(skb, queue);
- 		napi_gro_receive(&ch->rx_napi, skb);
--		skb = NULL;
--
- 		rx_packets++;
- 		rx_bytes += len;
-+next:
-+		in_progress = false;
-+		skb = NULL;
- 		count++;
- 	}
- 
--	if (status & rx_not_ls || skb) {
-+	if (in_progress || skb) {
- 		rx_q->state_saved = true;
- 		rx_q->state.skb = skb;
- 		rx_q->state.error = error;
-@@ -7696,6 +7707,9 @@ static void stmmac_reset_rx_queue(struct stmmac_priv *priv, u32 queue)
- {
- 	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
- 
-+	dev_kfree_skb_any(rx_q->state.skb);
-+	rx_q->state.skb = NULL;
-+	rx_q->state_saved = false;
- 	rx_q->cur_rx = 0;
- 	rx_q->dirty_rx = 0;
- }
--- 
-2.53.0
-
-
+>>> ---
+>>> Compile tested only.
+>>> ---
+>>>    drivers/gpu/drm/msm/msm_submitqueue.c | 9 +++++++--
+>>>    1 file changed, 7 insertions(+), 2 deletions(-)
+>>>
+>>> diff --git a/drivers/gpu/drm/msm/msm_submitqueue.c b/drivers/gpu/drm/msm/msm_submitqueue.c
+>>> index 8d550d281704..16852cf0c081 100644
+>>> --- a/drivers/gpu/drm/msm/msm_submitqueue.c
+>>> +++ b/drivers/gpu/drm/msm/msm_submitqueue.c
+>>> @@ -227,8 +227,13 @@ int msm_submitqueue_create(struct drm_device *drm, struct msm_context *ctx,
+>>>
+>>>                queue->entity = &queue->_vm_bind_entity[0];
+>>>
+>>> -             drm_sched_entity_init(queue->entity, DRM_SCHED_PRIORITY_KERNEL,
+>>> -                                   &sched, 1, NULL);
+>>> +             ret = drm_sched_entity_init(queue->entity,
+>>> +                                         DRM_SCHED_PRIORITY_KERNEL,
+>>> +                                         &sched, 1, NULL);
+>>> +             if (ret) {
+>>> +                     kfree(queue);
+>>> +                     return ret;
+>>> +             }
+>>>        } else {
+>>>                queue->ring_nr = ring_nr;
+>>>
+>>
 
