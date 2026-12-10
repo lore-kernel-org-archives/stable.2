@@ -1,84 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917178;
-	b=I4AIovHL8eR0P8dTrxXasHgxHaV6OADwe4DCL1TXklPg5DXnvuRw59P1dx1oKDgQOt0C
-	 QGI4tVMRHy3SKLipSU6aWBZG8kJ4ItuQ/f13bwJo8OdyvYHD4fFE4vBtq2FdspUc6ZrvN
-	 tnYB66jqDhtjbnTZNkCvJopXGVMOd1G5wcGiCmaoCLTM9RUMeo1Ow3prU6H0N7Mxip7EJ
-	 8mH1EdSaVY2fhBXz5zatGXU0IhP9DVQlO7pXU0I9uDKOBBv23c4BXuWJy4ue6VFbp6bgs
-	 gq0MZb0SFCVOdBzQ1Cxe8CyDkMTrvTw8ewACzfJy9vhTBNMZeVlEz/nrtgMHPtGpTpg==
+	t=1796917179;
+	b=C+Q9Jn3N+AanFX8v3SFNDrZGbuspjz/5M5Zuduslcssp5ygXanAkoMmvyqjxBtLgH0mz
+	 A59Gk+13ivxMoxIg60g6QE5H9zEnJJ7qpp4GSxMSSgPvw2KZNoi8XGH0uHB9DfdngvM6S
+	 9GoEjy3fuL9JjGlAJTwpFwC/TiqWI4bHYrhHgV28ubKccXZV9Xz8rzXCpnQ4MhOT4jQVC
+	 B7xas/8LEDCXNcRQSW7WMr2uNJwjg9X0JRkKIeEGYf7GxG4JaWqBsHLfQVTcfG8JQ/a3A
+	 fc8hZL74Imbg4qyEhY0PQPEzoXdesO7htlUKNXsKF3mc6NwluanwrD1Kfty39JcDfHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917178;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=G25si8qPGwQjEWNo2OQdhtVyAPBcY3QC/doM7ngFgzc=;
-	b=HTODEC8AlCx2PUwRCHAZQ0n+JlftTuHLQAT0WzwqXZs4xhHkq56UYU4Igbn5wzrD51Ig
-	 JLtwjOBBhixK7dBKi4Je5SmkjbFDQhspvnT2zluOYHSS9STZY2F3rSj0BQNSgP9WTcRvW
-	 W9JuQEjUWg4uXg0FE6kjBr7n9xAx4nIbBLVmXixxCazQlGg7qTZehHBmPYTYLU5aRvaQj
-	 t0AottQvn4gog/bCivh0JFkSQTxs1m73mkA1hsG54URBoU+/P2myNtV4p9TLclYZ3IcrJ
-	 fTVaeO75iY0qhUNLuGApUeX8nokQcUfspgnWtBoe9IIM3Xu9Ie809i1zhjuVvkhPh7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917179;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=afUOqykJwjJVla6UlaYX3WvmWtNSS5/P/ElnW/cPTq8=;
+	b=fAaYonQ/XeaHrLnpqZ96kz22+6E9qfBBFkxv5aRLn1gTKWOL335u/hTVbpkda6xajqSD
+	 qVMn/t6rc+CGg4xzyOkuteFEUod180wOEgC53WNQrqXu1U/68bdMvaKTDolkOTOXtzgWi
+	 tB0iHc0kQvIOmCbLpB2qspvKukDJ/ZrSN7/sPSZ40chgFMChZJHLatDbKTISvE65KKZwq
+	 IBD1KluWfAnxEXPm2GJM3r1s0E/6KKfyzRWk+sajYBw2fI3WsCSba3cnEcWEYWElHu+W3
+	 quiuzc0P0gebrm7+Lf7koywiChfjNVSiZR0SRru2nLRxyMZ5c+txzJkGUJtIypsQqsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linbit.com;
-	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=WLQalt2g;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sHRmRmfm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E0D606A68A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5E0D606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3233F60A2600;
+	Thu, 10 Dec 2026 15:39:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=WLQalt2g
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso1320606f8f.1
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 07:39:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1796917176; x=1797521976; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=G25si8qPGwQjEWNo2OQdhtVyAPBcY3QC/doM7ngFgzc=;
-        b=WLQalt2gfDPbyKxhW2AMs+eZ/Z0zP1TuIhlIxSflBemFnEoCkMi2yaSQiN93buH4L5
-         TNbNYy+BRwz7Ok92L0mn+IrzpacSnKH6hHAaiCvjTOKLneqsqk1HQfJE/Zy0YPmOY4Xu
-         PCnM+7aWl7JCcSCsoNpWsTwhJtfZYKV2QRePaTZzAFhyNGhu8ecNpY0kp7djHC9oQIyr
-         MfXw4Zr4fZukHlWNe8cOcUQb7fBEXoPy8iPEGdeZP0yoqrux01RYjQ9kU9OgxsqVzkVd
-         +LvHBMxPRjVF+GxyNZg0viB2dSjszPpeINUXQTUIsd9qa97k0YRpNyEOzewxI7T+tBaf
-         ldQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796917176; x=1797521976;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G25si8qPGwQjEWNo2OQdhtVyAPBcY3QC/doM7ngFgzc=;
-        b=AxN94zIJ+2AQF1PUl/tIq2GwGGm4AtIHiJob8y4IjrJS66izeWSo5AdqCuBoQLcLlT
-         xr/zNmiNDL2Sur6LDYe2cQt/ohkwnHYu1ElSvCoMzVfxi2cMxQIBCXJ1BF/b8Ut9gv1T
-         Gme6TlBumMFMeUync+l/8kCAMqadYnxxZ1PuxYE6tbj5aNWdpWYx3Nn8HFuqmijoD6MJ
-         NjpjZBfMwp8fZhdQ650xg2A59Jh8Rwuf9Fcx3lkuG9A/oHUgsep3Ffx9VSEVn2nkXE4u
-         QgU2gmw4h7B/wdBXd1wG7KtWwcGeiJ4eewOTjUjl3b6kzl1+SGz8IcyDc8yvqhXZD81S
-         +wmg==
-X-Forwarded-Encrypted: i=1; AL+hErFQdr7B2r3Rd6kclYA5utwFvudIuKwbCWmXBVbQjZ3vhMKTfPEDfLJRQ6rTbVJboHyKmQvLn0I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+6kygsG7Ylp2ktUUy90MezyyEh3EqqHo85rEcrFd9DFfrride
-	IsNrzMmMzm+2e5Je7lXPrn7ptJB5TjQgrv+GZsZmZRn6bycQVLxzBGMJN5nmOI7GfVg=
-X-Gm-Gg: AZFdTZfw2caGw0C00nyrhPPur7Js1u09zXLoMZWqIqGMX72KdlFq+JrSNNT46wS5m2L
-	XChGvt7kGCWzNNbPGzzEc4nheufjRPsdCqK81X/qGYz44Y5mNQmbVYYymQ6cUo28di7Ce70dK1N
-	BgcqhvL9MMvVZcNE2huRmFEHIxeE4NjFJzOdHBdRkniLdXclUEqoygazze87xO4xnQg4nq60lNt
-	1V2vdOrYVjWqfP/++L4yHkYd2tsxxYk/PSVchLza0cwNxA5Jrz0ZEEUipvSqsAc3h6zpNFPPWlX
-	i2jSsg8iM+x9LIfxCJwcbpX5s3bUti7kJq3xTd7XYFqKoE9+2dm5IQiRpkBxL5+Fqg4on9j+IZ9
-	C/qcs2K6Viki5gIXB0o7wdAdqypsar12L+vpjfcp/SVJbaxXx91Rn50oFxCi3wXwm1qacUc/RIl
-	b4rICbv2+Xht51z9E3DlEYEyjg2oJkQgzrfsmWobePSuWh7Sx1DQQe/xMkxkAwkepbbzsCsE9UD
-	pHDhFUNoKI6283LpcgfN7V2aX8qre8mKde6EgMS+5IK2eVWtVirICZQN3yLQeF0E0gi21neiMa8
-	Fuhp2xOMipRqwsNbqZ609PIL1E8wpPl0277h3jnnfeTDEfh+yLf0wIqqrA==
-X-Received: by 2002:a05:6000:4556:b0:4ae:c8ff:2302 with SMTP id ffacd0b85a97d-4e04d62501amr7466804f8f.49.1796917175769;
-        Thu, 10 Dec 2026 07:39:35 -0800 (PST)
-Received: from localhost (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298adfc2sm13449665f8f.48.2026.12.10.07.39.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:39:35 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sHRmRmfm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85F981F00A10;
+	Thu, 10 Dec 2026 15:39:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796917179;
+	bh=afUOqykJwjJVla6UlaYX3WvmWtNSS5/P/ElnW/cPTq8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=sHRmRmfmT4dsXMAGO/Sr9Uqx7ZyrquBhT7Ly149vnGe5zLmbMnrGCnfhLLvS6PJpo
+	 qQCrVm+T2e/jLN65txk3F7DEq29JN3lvksIObgjLLpQgpJ/U993UWRVtIPbVuxaLmG
+	 My6pkvGbkfpMUEcnYhuYdYTSVlpg1TPOINT7KN0g=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Cen Zhang <zzzccc427@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 137/443] Bluetooth: RFCOMM: Close the socket before transferring its DLC
+Date: Thu, 10 Dec 2026 14:35:40 +0100
+Message-ID: <20261210134023.689487415@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,81 +61,126 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 16:39:34 +0100
-Message-Id: <DNH5Z5YAAJI4.1N1SI4K0NKDHR@linbit.com>
-Cc: <drbd-dev@lists.linbit.com>, <linux-block@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <co+4618907cccdeffa@bugs.sh>, "Xiang Mei"
- <xmei5@asu.edu>, <stable@vger.kernel.org>
-Subject: Re: [PATCH] drbd: keep discarded packet size unsigned
-From: =?utf-8?q?Christoph_B=C3=B6hmwalder?=
- <christoph.boehmwalder@linbit.com>
-To: "Jens Axboe" <axboe@kernel.dk>, =?utf-8?q?Christoph_B=C3=B6hmwalder?=
- <christoph.boehmwalder@linbit.com>, "Weiming Shi" <bestswngs@gmail.com>,
- "Philipp Reisner" <philipp.reisner@linbit.com>, "Lars Ellenberg"
- <lars.ellenberg@linbit.com>
-X-Mailer: aerc 0.22.0
-References: <20260927142033.297349-2-bestswngs@gmail.com>
- <DNH56771HJG4.YXR5FS827LTF@linbit.com>
- <a662917a-e566-46b8-bb5b-33a6ceab3d43@kernel.dk>
-In-Reply-To: <a662917a-e566-46b8-bb5b-33a6ceab3d43@kernel.dk>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Thu Dec 10, 2026 at 4:36 PM CET, Jens Axboe wrote:
-> On 12/10/26 8:01 AM, Christoph B=C3=B6hmwalder wrote:
->> On Sun Sep 27, 2026 at 4:20 PM CEST, Weiming Shi wrote:
->>> Packet lengths are decoded into an unsigned int, but
->>> ignore_remaining_packet() stores pi->size in an int.  Values above
->>> INT_MAX therefore become negative; min_t(int, ...) preserves the negati=
-ve
->>> value and drbd_recv() converts it to size_t, allowing the receive to
->>> overrun the 4 KiB rbuf.
->>>
->>> Keep the remaining size unsigned and clamp it as an unsigned value so t=
-hat
->>> each receive is bounded by DRBD_SOCKET_BUFFER_SIZE.
->>>
->>> A KASAN reproducer reported:
->>>
->>>   BUG: KASAN: slab-out-of-bounds in _copy_to_iter
->>>   Write of size 32672 at addr ffff888027129000 by task drbd_r_r0/5002
->>>   Call Trace:
->>>    _copy_to_iter lib/iov_iter.c:197
->>>    simple_copy_to_iter net/core/datagram.c:521
->>>    __skb_datagram_iter net/core/datagram.c:435
->>>    skb_copy_datagram_iter net/core/datagram.c:537
->>>    tcp_recvmsg_locked net/ipv4/tcp.c:2846
->>>    tcp_recvmsg net/ipv4/tcp.c:2949
->>>    inet_recvmsg net/ipv4/af_inet.c:896
->>>    sock_recvmsg net/socket.c:1159
->>>    drbd_recv_short drivers/block/drbd/drbd_receiver.c:322
->>>    drbd_recv drivers/block/drbd/drbd_receiver.c:331
->>>    config_unknown_volume drivers/block/drbd/drbd_receiver.c:3624
->>>    receive_SyncParam drivers/block/drbd/drbd_receiver.c:3671
->>>    drbd_receiver drivers/block/drbd/drbd_receiver.c:5366
->>>
->>> Fixes: 4a76b1612f35 ("drbd: Map from (connection, volume number) to dev=
-ice in the receive handlers")
->>> Cc: stable@vger.kernel.org
->>> Reported-by: <co+4618907cccdeffa@bugs.sh>
->>> Assisted-by: LLM
->>> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
->>> ---
->>=20
->> Looks correct, thanks.
->>=20
->> Reviewed-by: Christoph B=C3=B6hmwalder <christoph.boehmwalder@linbit.com=
->
->
-> For this and others, I suggest you just pick them up and send them
-> to me. As it stands, we're throwing conflicts with changes headed
-> to 7.5 and the for-7.5/drbd branch.
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-Sure, we can also do that. Just following up on some old patches that
-slipped through the cracks here, so some conflicts are expected.
+------------------
 
-I'll send them all to you in a single batch.
+From: Cen Zhang <zzzccc427@gmail.com>
 
-Thanks,
-Christoph
+[ Upstream commit 56bc551ef79c96a4cf6d71ea75c86109e57d7524 ]
+
+RFCOMM_REUSE_DLC changes the DLC owner and callbacks to the TTY before
+marking the old socket closed, without waiting for that socket's lock.
+RFCOMM_CONNINFO can have passed its state check before this handoff:
+
+  Socket getter                     TTY handoff / RFCOMM worker
+  lock socket; check CONNECTED
+                                    replace owner and callbacks
+                                    close and free the session
+  follow dlc->session->sock
+
+The replacement TTY callback does not serialize with the old socket, so
+the getter's socket lock no longer protects session teardown. Close the
+old socket under its lock before replacing the callbacks. Existing
+getters finish first and later getters reject the closed socket.
+
+The excerpt below retains the headline and stack traces.
+
+KASAN report as below:
+
+    KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
+
+    RIP: 0010:rfcomm_sock_getsockopt+0x60a/0x950
+
+    Call Trace:
+     <TASK>
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __pfx_rfcomm_sock_getsockopt+0x10/0x10
+     ? __might_fault+0x135/0x190
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? free_zapped_rcu+0xd0/0x1e0
+     ? __might_fault+0xdd/0x190
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __might_fault+0x14e/0x190
+     do_sock_getsockopt+0x342/0xa20
+     ? __pfx_do_sock_getsockopt+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? _copy_to_user+0x7b/0x90
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     __sys_getsockopt+0x113/0x1a0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __x64_sys_getsockopt+0xc2/0x160
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     __x64_sys_getsockopt+0xc2/0x160
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? trace_hardirqs_on+0x18/0x160
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+    RIP: 0033:0x7ff8b2e9007a
+
+     </TASK>
+
+    RIP: 0010:rfcomm_sock_getsockopt+0x60a/0x950
+
+Fixes: 08d1914293da ("Bluetooth: RFCOMM: FIX possible deadlock in rfcomm_sk_state_change")
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ net/bluetooth/rfcomm/tty.c | 20 ++++++++------------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
+
+diff --git a/net/bluetooth/rfcomm/tty.c b/net/bluetooth/rfcomm/tty.c
+index cde17eb959ff7..c2b8bb197761b 100644
+--- a/net/bluetooth/rfcomm/tty.c
++++ b/net/bluetooth/rfcomm/tty.c
+@@ -295,6 +295,13 @@ static struct rfcomm_dev *__rfcomm_dev_add(struct rfcomm_dev_req *req,
+ 			skb_queue_tail(&dev->pending, skb);
+ 			atomic_sub(skb->len, &sk->sk_rmem_alloc);
+ 		}
++
++		/* Finish RFCOMM_CONNINFO before replacing the callback
++		 * which serializes session teardown with the socket.
++		 */
++		lock_sock(sk);
++		sk->sk_state = BT_CLOSED;
++		release_sock(sk);
+ 	}
+ 
+ 	dlc->data_ready   = rfcomm_dev_data_ready;
+@@ -407,7 +414,6 @@ static int __rfcomm_create_dev(struct sock *sk, void __user *arg)
+ {
+ 	struct rfcomm_dev_req req;
+ 	struct rfcomm_dlc *dlc;
+-	int id;
+ 
+ 	if (copy_from_user(&req, arg, sizeof(req)))
+ 		return -EFAULT;
+@@ -436,17 +442,7 @@ static int __rfcomm_create_dev(struct sock *sk, void __user *arg)
+ 			return -ENOMEM;
+ 	}
+ 
+-	id = rfcomm_dev_add(&req, dlc);
+-	if (id < 0)
+-		return id;
+-
+-	if (req.flags & (1 << RFCOMM_REUSE_DLC)) {
+-		/* DLC is now used by device.
+-		 * Socket must be disconnected */
+-		sk->sk_state = BT_CLOSED;
+-	}
+-
+-	return id;
++	return rfcomm_dev_add(&req, dlc);
+ }
+ 
+ static int __rfcomm_release_dev(void __user *arg)
+-- 
+2.53.0
+
+
+
