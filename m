@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946181;
-	b=le4d99ZmTwLlzJkP0u9AMHpdBnHgMxlmyg9kCj8VHqJBsNBFD0mJvCBV6cylcjtwzn87
-	 F3JLIeXLK0G50BfML4e2Pp0+0HvoSNtOyRRL6fWfDMzZLafxd0QTHJ/uuUB6ewi6Uas0Q
-	 PrXG/ZDN3w0FQNIGKz+8uL6cUTrYzIYmaYKHy4ZD8+e4IcdJQ3fasqWcgnB4B0fYszxol
-	 bJzTSdIyED54MaiTigjY7NyNbUqyhWhYH/6UVSppm6gnfK7JRxCqMB7YnycUrMRTpPyfw
-	 frvof6dEMp6UC/YePT5q6qNJ7NWNl6H9+uykxsda7TY87jYt0oC7+sxOdBK1FoYIveA==
+	t=1796946185;
+	b=MXwkrACdRv6g92+BLH5jXb1eTuzVRattw5QIG1ac/sx62FD83eN3fsh4QVzC7n/pwsPM
+	 lDgQgU3sBm4JmmtbK5HKAaF7ROr/Jn8DIFCQUX+3oX1m4D7mF+bt1LQ54KpNQdW24eqCb
+	 wq5PNYjjjbZwliB7npUvYR9KuFtnm5qf6DfoHrbK2XiVcEB/mA15mtL0vh1PKfD6sCUqH
+	 KAxolrryre6jrLu7NfXrHooUcw6Gt3ddca+Tzbea1PnqfAKC9DeRrFHCruDgt3gJ9Wzd6
+	 BfpaYHkUAFYbqolPPqnCEf7saYEv6xTgwzwfWak9NO+JFCdMCsNMpoot7jN6bZ7i/gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946181;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=cliMu8c+liVpKh2BNojcULGQMRHsZXOITzXuEUKOApE=;
-	b=ljsncbQuTPjEkTOm0oIxmR4hTFaz+3gkof+V/34173MfB+cWcpO3lhnQNQnPzaM+Y/XV
-	 NFCUsxlDQ/Y1bbmqptMLv7oK5Ad93wfu3E7WYuLto1puQb5WZYJssz9drzV7gFs/lwlNx
-	 q+KUAjeCB+C895Bn32qmx4oJiHo6Y76QReF0y2V2WHpKcYAizbToahI49aRUiZ1PB+A1Z
-	 fe1CTahkVB4xofiRDIq6QzFrII8cEvQVhPXKGqCHx3xbYYosgSTdUyzA6DwRNZUPI5FdJ
-	 0HK8QtxFesgXKpvB5oCrKVTuUyjxcqJ5dFyN4EXUS1DPFZFzLOgbuq1mXpfTYnDfkmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946185;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=sN0TJbiCO+qjr1WoKyQZYkFsTnb1jNd3x0Kootjn/9I=;
+	b=SIG+aGjaU0wnhjbSZ2RJrahaet+toBlv9wN7ibZeiMkhZzzgq+QSZnbS6UYLE3Upp/P+
+	 tbOFekVYWyvw78zI5eVEpGfC5TPhC8Vi3lNR+fx4688pUSChHZQ5PfoZGkfmyCYWzNBUA
+	 kDNS4zkUfdpWA0VIy+FTI8oVNVHm16ifBPu/LD5vuLqV/P1qepRr3ocQXq19s0GYPznO7
+	 Ixm35BG+L4to4dly/7HoA/hjYKbFzUkdgjR92jWk3229gnwd9FkXJR0zdHURgUBxxqSFl
+	 3B+VIFp3jwx/oihdqzUchpHGU9ko6TVcZD5On4MCGv005qvOWyiWN/hi+vHdJXakXmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=J0PgpNdi;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GsJNDxvA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E77606A31A;
-	Thu, 10 Dec 2026 23:43:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB65C606A31A;
+	Thu, 10 Dec 2026 23:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=J0PgpNdi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4882A1F00A15;
-	Thu, 10 Dec 2026 23:43:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GsJNDxvA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DC681F0092B;
+	Thu, 10 Dec 2026 23:43:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946181;
-	bh=cliMu8c+liVpKh2BNojcULGQMRHsZXOITzXuEUKOApE=;
-	h=Date:To:From:Subject;
-	b=J0PgpNdi2xxXZ4cnq8TjsLlIJbqgPe6q4xhctK9IVqHxXvybsQyl35HzPOl6PBTvt
-	 kD5gVS64beiUybUBKub/g/gRXjBpN4Q81pPyF7ij73Yidttsgja1N6PkCj9bcVXpFP
-	 xEPsro7T9rjbV3qRKd/oK05SVU7EEWMsDkHjyD6U=
-Date: Thu, 10 Dec 2026 15:43:00 -0800
-To: mm-commits@vger.kernel.org,
-	syzbot+8fdf0d8e10bdde1c2e88@syzkaller.appspotmail.com,stable@vger.kernel.org,
-	peterz@infradead.org,oleg@redhat.com,npiggin@gmail.com,
-	matthias.bgg@gmail.com,ebiederm@xmission.com,bradley.morgan@linux.dev,
-	angelogioacchino.delregno@collabora.com,leitao@debian.org,
-	akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796946185;
+	bh=sN0TJbiCO+qjr1WoKyQZYkFsTnb1jNd3x0Kootjn/9I=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=GsJNDxvAH23WP8wHb1tixV+ey0GPwTBPFG82we68zUxOWtOU2tB1vghX8+vEtspwM
+	 eNkAOJtEr4hkl8VY1OKGR+42FQS4BY1XNDurp0to69n6I4KMR5MxS8Nc3EiV0lfbrR
+	 yeLzgIYAX88SAv7xl7rnBiMEF0dL+IC2lor8ZCpA=
+Date: Thu, 10 Dec 2026 15:43:04 -0800
+To: mm-commits@vger.kernel.org,wangyang.guo@intel.com,
+	tim.c.chen@linux.intel.com,tianyou.li@intel.com,tglx@kernel.org,
+	stable@vger.kernel.org,dan.liang@intel.com,bp@alien8.de,
+	Vishal.Badole@amd.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [merged mm-nonmm-stable] reboot-halt-when-power-off-fails.patch removed from -mm tree
-Message-Id: <20261210234301.4882A1F00A15@smtp.kernel.org>
+In-Reply-To: <20261114151403.1379591-1-Vishal.Badole@amd.com>
+References: <20261114151403.1379591-1-Vishal.Badole@amd.com>
+Subject: [merged mm-nonmm-stable] lib-group_cpus-snapshot-cluster-masks-to-keep-grouping-hotplug-invariant.patch removed from -mm tree
+Message-Id: <20261210234305.2DC681F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,95 +57,316 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: reboot: halt when power off fails
+     Subject: lib/group_cpus: snapshot cluster masks to keep grouping hotplug invariant
 has been removed from the -mm tree.  Its filename was
-     reboot-halt-when-power-off-fails.patch
+     lib-group_cpus-snapshot-cluster-masks-to-keep-grouping-hotplug-invariant.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Breno Leitao <leitao@debian.org>
-Subject: reboot: halt when power off fails
-Date: Tue, 10 Nov 2026 07:24:34 -0800
+From: Vishal Badole <Vishal.Badole@amd.com>
+Subject: lib/group_cpus: snapshot cluster masks to keep grouping hotplug invariant
+Date: Sat, 14 Nov 2026 20:44:03 +0530
 
-The reboot syscall calls do_exit(0) when kernel_power_off() returns.  That
-happens when no power off handler takes the machine down, since
-machine_power_off() returns to its caller on x86, arm, arm64 and sh.
+group_cpus_evenly() builds the managed-IRQ affinity spread used by
+multi-queue devices such as NVMe.  That spread is meant to be a property
+of the static CPU topology: it walks cpu_present_mask and then
+cpu_possible_mask so every hardware queue owns a fixed set of CPUs,
+including CPUs that are offline at the time.  A driver depends on that
+partition staying stable across re-computation - the CPUs a queue is given
+at probe must still describe the same queue after the device is later
+reset and its affinity recomputed.
 
-For example, an x86 kernel built with CONFIG_ACPI_REDUCED_HARDWARE_ONLY
-cannot power off QEMU's pc and q35 machines.  Their FADT is not
-hardware-reduced, so acpi_power_off() is still registered.  But the legacy
-sleep code is compiled out and the FADT has no sleep control register, so
-acpi_enter_sleep_state() returns AE_NOT_EXIST.
+On an AMD system that stability breaks across an s2idle cycle.  CPUs 3-11
+are offlined before suspend, leaving only CPUs 0-2 online.  s2idle itself
+does not offline secondary CPUs.  The NVMe controller uses the
+simple-suspend quirk, so resume fully re-initialises it and recomputes the
+affinity spread while CPUs 3-11 remain offline.  The system then hangs for
+roughly two minutes and stays sluggish afterwards, the controller only
+making progress through its command-timeout poll:
 
-On x86, arm and arm64, interrupts are disabled by then, and do_exit()
-warns. syzbot hit this on a GCE VM:
+  nvme nvme0: I/O tag 898 (3382) QID 9 timeout, completion polled
+  nvme nvme0: I/O tag 398 (618e) QID 11 timeout, completion polled
 
-  ACPI: PM: Preparing to enter system sleep state S5
-  kvm: exiting hardware virtualization
-  reboot: Power down
-  ------------[ cut here ]------------
-  irqs_disabled()
-  WARNING: kernel/exit.c:930 at do_exit+0x1cf7/0x2ae0 kernel/exit.c:930, CPU#0: init/6193
-  CPU: 0 UID: 0 PID: 6193 Comm: init Tainted: G             L      syzkaller #0 PREEMPT(full)
-  Call Trace:
-   <TASK>
-   __do_sys_reboot+0x36e/0x400 kernel/reboot.c:784
-   do_syscall_64+0x115/0x840 arch/x86/entry/syscall_64.c:94
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
+QID 9 and QID 11 are the queues whose CPUs were offline when the spread
+was recomputed.  "completion polled" means the commands did finish in
+hardware, but their interrupts were never delivered to a CPU that was
+watching the queue, so nothing reaped them until the timeout fired.
 
-If the caller is init, do_exit() then panics. Exiting does not help
-the other callers either: the devices are already shut down, and the
-task still holds system_transition_mutex.
+It happens because commit 89802ca36c96 ("lib/group_cpus: make group CPU
+cluster aware") derives the cluster groups from
+topology_cluster_cpumask(), which lists only the cluster siblings that are
+online when it is called.  The resulting partition therefore depends on
+the transient online mask rather than on the topology alone.  Recomputed
+on resume while CPUs 3-11 remain offline, it no longer matches the
+boot-time partition, and a queue is left with an affinity that does not
+cover the CPU it is meant to serve once that CPU comes back online.  The
+dependence is on the online mask, not on any AMD-specific behaviour, so
+the same stall is reproducible on Intel platforms as well.
 
-Halt instead, as the syscall already does when no power off handler is
-registered, and as most other architectures do in machine_power_off().
+Fix this by snapshotting cluster and SMT masks together under
+cpus_read_trylock() when all present CPUs are online.  Latch the first
+capture attempt, permanently using CPU-order grouping if it fails, and
+propagate later allocation errors instead of switching algorithms.  This
+keeps successful spreads stable across CPU offline/online cycles for an
+unchanged group count, present/possible CPU sets and NUMA topology.
 
-Use machine_halt() rather than kernel_halt(). kernel_power_off() has
-already run the shutdown sequence, and kernel_halt() would call the
-reboot notifiers again with interrupts disabled.
-
-Keep the fallback in the syscall.  hw_failure_emergency_action_func()
-relies on kernel_power_off() returning, so that it can try an emergency
-restart.
-
-Link: https://lore.kernel.org/20261110-reboot-make-task-dead-v1-1-af88a3f37bf7@debian.org
-Link: https://lore.kernel.org/all/20260713062332.21131-1-include@grrlz.net/
-Fixes: 001c28e57187 ("exit: Detect and fix irq disabled state in oops")
-Signed-off-by: Breno Leitao <leitao@debian.org>
+Link: https://patch.msgid.link/20261114151403.1379591-1-Vishal.Badole@amd.com
+Fixes: 89802ca36c96 ("lib/group_cpus: make group CPU cluster aware")
+Signed-off-by: Vishal Badole <Vishal.Badole@amd.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: <syzbot+8fdf0d8e10bdde1c2e88@syzkaller.appspotmail.com>
-Closes: https://syzkaller.appspot.com/bug?extid=8fdf0d8e10bdde1c2e88
-Suggested-by: Oleg Nesterov <oleg@redhat.com>
-Link: https://lore.kernel.org/all/20250404152006.GF3720@redhat.com/
-Acked-by: Oleg Nesterov <oleg@redhat.com>
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Eric W. Biederman <ebiederm@xmission.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>
-Cc: Konrad Dybcio <angelogioacchino.delregno@collabora.com>
+Reviewed-by: Wangyang Guo <wangyang.guo@intel.com>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: Tianyou Li <tianyou.li@intel.com>
+Cc: Tim Chen <tim.c.chen@linux.intel.com>
+Cc: Dan Liang <dan.liang@intel.com>
 Cc: <stable@vger.kernel.org>
 
- kernel/reboot.c |    3 +++
- 1 file changed, 3 insertions(+)
+ lib/group_cpus.c |  125 ++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 106 insertions(+), 19 deletions(-)
 
---- a/kernel/reboot.c~reboot-halt-when-power-off-fails
-+++ a/kernel/reboot.c
-@@ -791,6 +791,9 @@ SYSCALL_DEFINE4(reboot, int, magic1, int
+--- a/lib/group_cpus.c~lib-group_cpus-snapshot-cluster-masks-to-keep-grouping-hotplug-invariant
++++ a/lib/group_cpus.c
+@@ -6,11 +6,14 @@
+ #include <linux/kernel.h>
+ #include <linux/slab.h>
+ #include <linux/cpu.h>
++#include <linux/mutex.h>
+ #include <linux/sort.h>
+ #include <linux/group_cpus.h>
  
- 	case LINUX_REBOOT_CMD_POWER_OFF:
- 		kernel_power_off();
-+		pr_emerg("Power off failed: System halted instead\n");
-+		/* kernel_power_off() already ran the shutdown, only halt. */
-+		machine_halt();
- 		do_exit(0);
- 		break;
+ #ifdef CONFIG_SMP
+ 
++static cpumask_var_t *sibling_snapshot;
++
+ static void grp_spread_init_one(struct cpumask *irqmsk, struct cpumask *nmsk,
+ 				unsigned int cpus_per_grp)
+ {
+@@ -29,7 +32,7 @@ static void grp_spread_init_one(struct c
+ 		cpus_per_grp--;
+ 
+ 		/* If the cpu has siblings, use them first */
+-		siblmsk = topology_sibling_cpumask(cpu);
++		siblmsk = sibling_snapshot ? sibling_snapshot[cpu] : cpumask_of(cpu);
+ 		for (sibl = -1; cpus_per_grp > 0; ) {
+ 			sibl = cpumask_next(sibl, siblmsk);
+ 			if (sibl >= nr_cpu_ids)
+@@ -286,6 +289,84 @@ static void assign_cpus_to_groups(unsign
+ 	}
+ }
+ 
++/*
++ * Cluster and SMT sibling masks change when CPUs go offline. Snapshot both
++ * on the first spread if every present CPU is online. Latch the attempt even
++ * on failure, so later spreads cannot enable a different grouping algorithm.
++ *
++ * Without a snapshot, use CPU order without cluster or SMT preference.
++ * Successful spreads remain stable for the same group count, present/possible
++ * CPU sets and NUMA topology. The snapshot is not refreshed for CPU hot-add.
++ */
++static cpumask_var_t *cluster_snapshot;
++static bool cluster_snapshot_initialized;
++static DEFINE_MUTEX(cluster_snapshot_lock);
++
++static void capture_cluster_snapshot(void)
++{
++	cpumask_var_t *snapshot, *siblings;
++	unsigned int cpu;
++
++	/* Pairs with the smp_store_release() below. */
++	if (smp_load_acquire(&cluster_snapshot_initialized))
++		return;
++
++	mutex_lock(&cluster_snapshot_lock);
++	if (cluster_snapshot_initialized)
++		goto out;
++
++	/* Only capture when all present CPUs are online. */
++	if (!data_race(cpumask_equal(cpu_present_mask, cpu_online_mask)))
++		goto done;
++
++	snapshot = kcalloc(nr_cpu_ids, sizeof(*snapshot), GFP_KERNEL);
++	if (!snapshot)
++		goto done;
++	siblings = kcalloc(nr_cpu_ids, sizeof(*siblings), GFP_KERNEL);
++	if (!siblings)
++		goto free_snapshot;
++
++	for_each_possible_cpu(cpu)
++		if (!zalloc_cpumask_var(&snapshot[cpu], GFP_KERNEL) ||
++		    !zalloc_cpumask_var(&siblings[cpu], GFP_KERNEL))
++			goto free_snapshot;
++
++	/* Trylock: a caller may hold a lock the hotplug writer needs. */
++	if (!cpus_read_trylock())
++		goto free_snapshot;
++
++	/* Recheck with CPU hotplug excluded before copying the masks. */
++	if (!data_race(cpumask_equal(cpu_present_mask, cpu_online_mask))) {
++		cpus_read_unlock();
++		goto free_snapshot;
++	}
++
++	for_each_possible_cpu(cpu) {
++		cpumask_copy(snapshot[cpu], topology_cluster_cpumask(cpu));
++		cpumask_copy(siblings[cpu], topology_sibling_cpumask(cpu));
++	}
++	cpus_read_unlock();
++
++	cluster_snapshot = snapshot;
++	sibling_snapshot = siblings;
++	goto done;
++
++free_snapshot:
++	/* Unallocated entries are NULL, which free_cpumask_var() ignores. */
++	for_each_possible_cpu(cpu) {
++		free_cpumask_var(snapshot[cpu]);
++		if (siblings)
++			free_cpumask_var(siblings[cpu]);
++	}
++	kfree(snapshot);
++	kfree(siblings);
++done:
++	/* Publish the capture outcome, including failure, before grouping. */
++	smp_store_release(&cluster_snapshot_initialized, true);
++out:
++	mutex_unlock(&cluster_snapshot_lock);
++}
++
+ static int alloc_cluster_groups(unsigned int ncpus,
+ 				unsigned int ngroups,
+ 				struct cpumask *node_cpumask,
+@@ -307,7 +388,7 @@ static int alloc_cluster_groups(unsigned
+ 		if (cpu >= nr_cpu_ids)
+ 			break;
+ 
+-		cluster_mask = topology_cluster_cpumask(cpu);
++		cluster_mask = cluster_snapshot[cpu];
+ 		if (!cpumask_weight(cluster_mask))
+ 			goto no_cluster;
+ 		/* Clean out CPUs on the same cluster. */
+@@ -322,7 +403,7 @@ static int alloc_cluster_groups(unsigned
+ 	/* Allocate memory based on cluster number. */
+ 	clusters = kzalloc_objs(*clusters, ncluster);
+ 	if (!clusters)
+-		goto no_cluster;
++		return -ENOMEM;
+ 	cluster_groups = kzalloc_objs(struct node_groups, ncluster);
+ 	if (!cluster_groups)
+ 		goto fail_cluster_groups;
+@@ -331,7 +412,7 @@ static int alloc_cluster_groups(unsigned
+ 	cpumask_copy(msk, node_cpumask);
+ 	for (n = 0; n < ncluster; n++) {
+ 		cpu = cpumask_first(msk);
+-		cluster_mask = topology_cluster_cpumask(cpu);
++		cluster_mask = cluster_snapshot[cpu];
+ 		nc = cpumask_weight_and(cluster_mask, node_cpumask);
+ 		clusters[n] = cluster_mask;
+ 		cluster_groups[n].id = n;
+@@ -347,6 +428,7 @@ static int alloc_cluster_groups(unsigned
+ 
+  fail_cluster_groups:
+ 	kfree(clusters);
++	return -ENOMEM;
+  no_cluster:
+ 	return 0;
+ }
+@@ -354,9 +436,9 @@ static int alloc_cluster_groups(unsigned
+ /*
+  * Try group CPUs evenly for cluster locality within a NUMA node.
+  *
+- * Return: true if success, false otherwise.
++ * Return: cluster count on success, 0 if inapplicable, or -ENOMEM on failure.
+  */
+-static bool __try_group_cluster_cpus(unsigned int ncpus,
++static int __try_group_cluster_cpus(unsigned int ncpus,
+ 				     unsigned int ngroups,
+ 				     struct cpumask *node_cpumask,
+ 				     struct cpumask *masks,
+@@ -365,18 +447,20 @@ static bool __try_group_cluster_cpus(uns
+ {
+ 	struct node_groups *cluster_groups;
+ 	const struct cpumask **clusters;
+-	unsigned int ncluster;
+-	bool ret = false;
++	int ncluster;
+ 	cpumask_var_t nmsk;
+ 	unsigned int i, nc;
+ 
++	if (!cluster_snapshot)
++		return 0;
++
+ 	if (!zalloc_cpumask_var(&nmsk, GFP_KERNEL))
+-		goto fail_nmsk_alloc;
++		return -ENOMEM;
+ 
+ 	ncluster = alloc_cluster_groups(ncpus, ngroups, node_cpumask, nmsk,
+ 					&clusters, &cluster_groups);
+ 
+-	if (ncluster == 0)
++	if (ncluster <= 0)
+ 		goto fail_no_clusters;
+ 
+ 	for (i = 0; i < ncluster; i++) {
+@@ -392,13 +476,11 @@ static bool __try_group_cluster_cpus(uns
+ 		assign_cpus_to_groups(nc, nmsk, nv, masks, curgrp, last_grp);
+ 	}
+ 
+-	ret = true;
+ 	kfree(cluster_groups);
+ 	kfree(clusters);
+  fail_no_clusters:
+ 	free_cpumask_var(nmsk);
+- fail_nmsk_alloc:
+-	return ret;
++	return ncluster;
+ }
+ 
+ static int __group_cpus_evenly(unsigned int startgrp, unsigned int numgrps,
+@@ -442,6 +524,7 @@ static int __group_cpus_evenly(unsigned
+ 	for (i = 0; i < nr_node_ids; i++) {
+ 		unsigned int ncpus;
+ 		struct node_groups *nv = &node_groups[i];
++		int ret;
+ 
+ 		if (nv->ngroups == UINT_MAX)
+ 			continue;
+@@ -454,14 +537,16 @@ static int __group_cpus_evenly(unsigned
+ 
+ 		WARN_ON_ONCE(nv->ngroups > ncpus);
+ 
+-		if (__try_group_cluster_cpus(ncpus, nv->ngroups, nmsk,
+-					     masks, &curgrp, last_grp)) {
+-			done += nv->ngroups;
+-			continue;
++		ret = __try_group_cluster_cpus(ncpus, nv->ngroups, nmsk,
++					       masks, &curgrp, last_grp);
++		if (ret < 0) {
++			kfree(node_groups);
++			return ret;
+ 		}
+ 
+-		assign_cpus_to_groups(ncpus, nmsk, nv, masks, &curgrp,
+-				      last_grp);
++		if (!ret)
++			assign_cpus_to_groups(ncpus, nmsk, nv, masks, &curgrp,
++					      last_grp);
+ 		done += nv->ngroups;
+ 	}
+ 	kfree(node_groups);
+@@ -496,6 +581,8 @@ struct cpumask *group_cpus_evenly(unsign
+ 	if (numgrps == 0)
+ 		return NULL;
+ 
++	capture_cluster_snapshot();
++
+ 	if (!zalloc_cpumask_var(&nmsk, GFP_KERNEL))
+ 		return NULL;
  
 _
 
-Patches currently in -mm which might be from leitao@debian.org are
+Patches currently in -mm which might be from Vishal.Badole@amd.com are
 
 
