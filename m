@@ -1,107 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.60
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891871;
-	b=gvJPenX8bkkiVK4g4E8xgYNBvA8JhYjyE4KyyIoshNQYQlyqAMtyE4tBS/MeivCNhzVe
-	 aOeb85G2jVRGMEkoT2SmhGLMD7wH71dYe8AxaFMb4ImtNwSq2AsgStnmUESwcl/aCHuRS
-	 KFE+aK0Cl8CgQNFCVPPYddUqemac7GdjPlP0lZQ4TMz88zNrRzzp5uCEZiMa/51C7EKc0
-	 GIWxpjXQd8LBmbbOYuZeGuxC5mZLySTR13X2BF9n5Z/H5Sy0tmf8A5yNnDJ3FNZWdVJWv
-	 CrJIedB7obnONS7MfNFbCEiS4rbz38YCNv+VpZ4HQHeEkp1KUAwWol8s/YqwTjDOqbQ==
+	t=1796891967;
+	b=Hah6C0+cdugRNK+ghPr4yb5RR+YiMaDE7KHZFZVRzti70U6cNIANr9ylDVVVhTHkp9eh
+	 Fi5MKgywhXE1l/qo0cUW6md8t4r5CKRsaoEuDWJALeuJKnbr4p0G1WwK/i5NgXno5rv1/
+	 R5y2j+rD21bWlwQCMjOjoW1N8fO2gxTjr677i0bLCQsJiVNkxMoDQWK5CXmavr68QFnjf
+	 Dv099pnNz3oVdUJgqmuEnwCDl6Dj9PKPQomWEOfd72tZzHCEwcmjMySqhFenezoKrPGSh
+	 SVkcS+tHvmnrjHLqPl1IvqaptEOYWvnS/ELTocl0L3HrpaIB4S2QBr0w4pGwCCXeyKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891871;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=iasuwaHZZLsXmt2zpScl+o95lLmT+ww2nbTD+w5TgWA=;
-	b=uczbAqLu4eXEYxhOSxJIN7nDnYr0o+c0JTUCWQtzee37Crqx4O1YAI8RzWrnwFybku5Q
-	 G8OP9qLfyZz0l3jeGjYg0kYVx+WTlRVYKBBAi8nCZYuo8/CxHhUuI+rX10Piwybz4iJY4
-	 GOghagSF5qqABjR6GzwYMLcP4+RzuMdewpuQfLsBNV9wUjuvpiW20F6KV2bGiaS+bL579
-	 mCl6X4wOLy0PYeH4gMe+ag8WOQbv6utUN9iec8MAq/Ij0hNTVH7/tInEWSxml7BOFPrVR
-	 syAJnqYj9+NBaf1zHfBtKITf3zQYutpQAQOfta4N8L2WtJRiH0lu1LlxAqskpvVMYSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891967;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mabQUIfuMN/XuX0lNuPop/11ZHs8vRchHCFv2yvcBpw=;
+	b=ptMTaAZtLvwL4PywWEsrmA5zh8UVJjYMyktCvp3+yW8eYHSHn2fMQmP39nwMyFilrmfE
+	 XajveJYssPoen5tRwlLnBR5OPMVexRltunIRrPqaGfWdG70Jlfbb2/SRq75pQF+BhjMjl
+	 v4p+QVwIVn0OJJ4h9D4ZoMUNX6LI7zuwSNiy9CcKPBBohFnL2n4EenJWqWSH69Fq3BiPq
+	 p/QHI7ryi1wTTnm44NCgf0MqSFOPmQvyXBssha6h8ObSbftYdszlB/wRm9AMz1rv0jKTD
+	 ZLdKuV9TMd4doyoFqt2i2gZlAChXgkpxQVEDz9bU/x0aTlP7T+gnJYKd/NSDApm/E+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UPYqZ4jw;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4qMfnipT;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UPYqZ4jw;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4qMfnipT;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W7zvwHpI;
+	arc=none smtp.remote-ip=91.218.175.60
+Received: from mta0.migadu.com (out-60.mta0.migadu.com [91.218.175.60])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25F1C606A339;
-	Thu, 10 Dec 2026 08:37:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25F1C606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 050CC606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:39:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 050CC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UPYqZ4jw;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4qMfnipT;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UPYqZ4jw;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4qMfnipT
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 3C9C82239D;
-	Thu, 10 Dec 2026 08:37:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796891869; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iasuwaHZZLsXmt2zpScl+o95lLmT+ww2nbTD+w5TgWA=;
-	b=UPYqZ4jwHNCLdxCafzMmjKXzKvb2O+dFpBxz5S0nSQmYk9y2dnYrMJeEvb0NfhnEbbBVT/
-	l7/9X4w6LfV3NcMCrKNCs9qkdEFIlEgHlzbMueEc9DONJEiuuG9oZuprdGrmHG64Ed5FFb
-	34XPVFcIWLgnboxTBGl+MRXhEAt6Q/4=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796891869;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iasuwaHZZLsXmt2zpScl+o95lLmT+ww2nbTD+w5TgWA=;
-	b=4qMfnipT8r/NanbGDSvdXNHrV0zkeE5oS7pQxUHgkAJkdbveB/2hNy7+qFJfZMJVcL25zM
-	YrtXQWZNMr3RC7CA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796891869; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iasuwaHZZLsXmt2zpScl+o95lLmT+ww2nbTD+w5TgWA=;
-	b=UPYqZ4jwHNCLdxCafzMmjKXzKvb2O+dFpBxz5S0nSQmYk9y2dnYrMJeEvb0NfhnEbbBVT/
-	l7/9X4w6LfV3NcMCrKNCs9qkdEFIlEgHlzbMueEc9DONJEiuuG9oZuprdGrmHG64Ed5FFb
-	34XPVFcIWLgnboxTBGl+MRXhEAt6Q/4=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796891869;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iasuwaHZZLsXmt2zpScl+o95lLmT+ww2nbTD+w5TgWA=;
-	b=4qMfnipT8r/NanbGDSvdXNHrV0zkeE5oS7pQxUHgkAJkdbveB/2hNy7+qFJfZMJVcL25zM
-	YrtXQWZNMr3RC7CA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E2D6213527;
-	Thu, 10 Dec 2026 08:37:48 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id i6NRK9xkGmucbgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Thu, 10 Dec 2026 08:37:48 +0000
-Date: Thu, 10 Dec 2026 09:37:48 +0100
-Message-ID: <87zeud8rab.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Seyediman Seyedarab <imandevel@gmail.com>
-Cc: tiwai@suse.com,
-	perex@perex.cz,
-	linux-sound@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W7zvwHpI
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=+fxOuZqK35LXwmuTD9RZLmYeyM6f5GeSQLE4lwN1IS0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796891964; v=1; x=1797496764;
+ b=W7zvwHpI6hZ+Rj35/SO8i7ljcjrdvZMUAGW0SoKDO4sGDRbB1sCRLBHFV15Ne65qwHWjarir
+ 1SJ3ssDqHH8wv+qbvzy2E6zj5PJVLmcLZsKgzEpf9gXS3ptT+iRXEhpQHK4dvkdNoDQYXE9FKPN
+ tvMf6Ft+IxYhhGWMcZ88mB4c=
+X-Envelope-To: stable@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 2bf812f6b815b4f8;
+	Thu, 10 Dec 2026 08:39:24 +0000
+X-Mizu-Trace-ID: 2bf812f6b815b4f8
+X-Migadu-Flow: FLOW_OUT
+From: Hui Zhu <hui.zhu@linux.dev>
+To: Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org
+Cc: Hui Zhu <zhuhui@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] ALSA: usb-audio: Add QUIRK_FLAG_GET_SAMPLE_RATE for Razer Kiyo X
-In-Reply-To: <20261210054628.23447-1-imandevel@gmail.com>
-References: <20261210054628.23447-1-imandevel@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+Subject: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is not dying"
+Date: Thu, 10 Dec 2026 16:38:55 +0800
+Message-ID: <20261210083855.482119-1-hui.zhu@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -110,60 +69,100 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 06:46:28 +0100,
-Seyediman Seyedarab wrote:
-> 
-> The microphone of the Razer Kiyo X webcam (1532:0e06) is a UAC1 device.
-> Its capture endpoint (0x86) advertises the Sampling Frequency control,
-> but the firmware stalls every GET_CUR request on it, so each probe logs:
-> 
->   usb 1-3.3: 3:1: cannot get freq at ep 0x86
->   usb 1-3.3: 3:2: cannot get freq at ep 0x86
->   usb 1-3.3: 3:3: cannot get freq at ep 0x86
-> 
-> usbmon shows that the request is well formed (bmRequestType 0xa2,
-> GET_CUR, wValue 0x0100, wIndex 0x0086) and is sent after the alternate
-> setting is selected and a SET_CUR has succeeded. The device answers
-> with a STALL (-EPIPE) at every one of its eight fixed rates, both at
-> probe time and when the PCM is opened. SET_CUR itself is accepted:
-> capturing at 8000, 16000 and 48000 Hz returns the expected number of
-> frames, so the requested rate is in effect and only the readback is
-> unsupported.
-> 
-> Add the device to the quirk table with QUIRK_FLAG_GET_SAMPLE_RATE so
-> the readback is skipped.
-> 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Seyediman Seyedarab <imandevel@gmail.com>
+From: Hui Zhu <zhuhui@kylinos.cn>
 
-Applied now.  Thanks.
+This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
 
+The dying-memcg stat redirection relies on a synchronization
+contract: an updater that observes !CSS_DYING must land its
+per-cpu increment before reparent_state_local() moves the local
+stats to the parent.  The original code held rcu_read_lock()
+across the check and the update, and the css kill path keeps at
+least two RCU grace periods between setting CSS_DYING and
+reparenting (percpu_ref_kill_and_confirm() + queue_rcu_work()),
+which drains any in-flight updater.
 
-Takashi
+The reverted commit dropped the RCU lock from the fast path and
+only disabled preemption later, at get_cpu() inside
+__mod_memcg_state().  On PREEMPT_RCU the updater can be preempted
+between the CSS_DYING check and the update; the context switch
+reports a quiescent state, the grace period completes, and
+reparenting runs before the increment lands.  The delta is then
+stranded in the dying child and lost permanently.  This affects
+local stats only (cgroup v1 memory.stat, lruvec state_local/
+shadow), typically via workingset_refault(); v2 hierarchical
+stats uploaded through the rstat tree are unaffected.
+CONFIG_PREEMPT_NONE/VOLUNTARY are unaffected as there is no
+schedule point in the window.
+
+An alternative fix was attempted: move get_cpu()/put_cpu() into
+the helper and preempt_disable() before the CSS_DYING check, so
+no quiescent state can be reported between check and update.
+This closes the race but regresses the fast path.
+
+Testing was done in QEMU (x86_64, 10 vCPU, 8G, KVM) with
+PREEMPT_DYNAMIC + PREEMPT_RCU, CONFIG_MEMCG_V1=y, classic LRU
+(lru_gen=0) and preempt=full.  Correctness used a deterministic
+A/B race test: a debug patch widens the check->update window of
+workingset_refault() updates and counts increments that land
+after reparenting (debugfs "stranded").  The optimized kernel
+stranded 50/50 rounds (positive control); the preempt_disable
+fix stranded 0/50, confirming it fixes the race.  Performance
+used an anon churn benchmark (madvise(MADV_DONTNEED) + refault
+loop in a memcg, pages/s median of 7 runs), with an A/B/A boot
+order to cancel drift.  The fix measured ~1.2% slower than the
+optimized kernel and ~0.5% slower than this revert (1172714 vs
+1178173 pages/s).
+
+The unconditional rcu_read_lock() restored here is only a
+nesting count under PREEMPT_RCU, so reverting fixes the race at
+lower cost than the preempt_disable fix and avoids its
+overhead.  Revert the optimization.
+
+Fixes: 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is not dying")
+Cc: stable@vger.kernel.org
+Reported-by: Muchun Song <muchun.song@linux.dev>
+Link: https://sashiko.dev/#/bug/linux-af13cf54-9e88-4cbe-98b0-9232cb232a7a
+Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+---
+ mm/memcontrol.c | 14 --------------
+ 1 file changed, 14 deletions(-)
+
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 5b607a0269d9..6c5c7ef3f3d2 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -890,17 +890,6 @@ static long memcg_state_val_in_pages(int idx, long val)
+ static inline struct mem_cgroup *
+ get_non_dying_memcg_start(struct mem_cgroup *memcg, bool *rcu_locked)
+ {
+-	/*
+-	 * Fast path: the caller holds a reference to @memcg, so reading
+-	 * its CSS_DYING flag without the RCU lock is safe.  The RCU lock
+-	 * is only needed to walk up to a non-dying ancestor, which
+-	 * happens only while a memcg is actually being offlined.
+-	 */
+-	if (!memcg_is_dying(memcg)) {
+-		*rcu_locked = false;
+-		return memcg;
+-	}
+-
+ 	rcu_read_lock();
+ 	*rcu_locked = true;
+ 
+@@ -912,9 +901,6 @@ get_non_dying_memcg_start(struct mem_cgroup *memcg, bool *rcu_locked)
+ 
+ static inline void get_non_dying_memcg_end(bool rcu_locked)
+ {
+-	if (!rcu_locked)
+-		return;
+-
+ 	rcu_read_unlock();
+ }
+ 
+-- 
+2.43.0
+
