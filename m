@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916178;
-	b=4EAy/LV3/RqT4hi5CwLXbS+tO6wBexEJB2Kj7WIXHk7N3XDI7RsIbbQfwXdJfVdpx1ut
-	 zbEkl5jmDizGgDM0UUpCTYwj0FR6rgf4EdEBseJd8NVWDg0fGzIQR5rgqsozyLa4MFOmg
-	 8PUGi3PdHR9zGvlVb2XNIk5th05QNQmxPyhl5ZzWP6NEmFg2Xq9hJ20Iw0v3LL1eAlZJk
-	 a4MVy1AjlTh8aQ+FAk/07owCMDSCQ/eSfhc+nz2B/8NfvAzGXSndxjVmLN2wffdgMh42E
-	 ZNTxZmki6avAVFkkgZpZYrkyJHwaU28B9WemCJCTF6OenmLoBWd/25ygOgsgSi/uLPw==
+	t=1796916179;
+	b=UQhi9D2W3ZGU98N5CXiOVi8NXUs56MsDWN5LmyXvv6HNkWqAk+TNw/tk9xIY9UYr7BTM
+	 JoA7CyfXNcs0GjJTcBhpydqUNPi9rxL8cvXlPYbrPrCQhvr9yZz4qGzZKEPqC270UrTsf
+	 86JCnmv1iSe6535+mDr7+5EcBNktOxUUQ6LAiRRsxvqJNuFe5/RMzRTBy7ppkh446Omp8
+	 nqm/+3h1hjvKssVb+VLW/I09mY5m2FYmkX6aGOcT7phMyfo1xxoUWdU5BbbTNrWZpUyey
+	 B+/enmGLfv0zSPJhx1vfMGoKWsa9/OWHAdIgWCTXOoAE1ErObJKCCRmq+WdNV2z7yNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916179;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HViVDwDRs8RIJ4XgPPhBAdVLmZK1iklD5QzA8EHn1VU=;
-	b=uRPU6MY/hV/VmkB/JbFbReTo6/OGv0dHxHo/qilUgdZ4L+skfgCNX6Kb5bGzSIE4Kiub
-	 ESe2PDjb6MN9qJ39pwvp5PpcIvICAbtXIO2rZ44WQYuwBCyXMI8D+nDUjkb7HyepAgDEn
-	 +QBuAASolf9i9MthbeHle6lZD1P45btPtJCf/yuRbtihuyS8JkcKvmz+1PSug91MK0bfS
-	 z4i8OfGPV42uiUbOPHOu7qiAxlEuGj0b9bAZCFErALFT8c3OuHbLJqGLw5yzyLPhmLIS3
-	 wxqm0Sl6u4KC96Rv+Qm78Xb9wrAna4DlI0aVoZ9F/8/xkEgokGpHfd4BjOUzXybFhow==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=KWoZ7NWmNwKa53R1TdwmwrU7hypTjR8Xg/cvG3OswVA=;
+	b=ZNQPXaqu32UwQmrC+tNEw5nXsreJq93+8LLcsJVhzySfLeOdm3wgM/O5GBEa/gpYBUO2
+	 JpUW6HJzxw+r2LOjBN1xHxaroZ+k6UYg2rgAsGhWEiJFtfoqHUu7r1cilCwYpseDpDbj1
+	 dn9+KyZvw1rr4LrWYI5+Z1Ai7IWtsdK2vDlHPP06KVfG9IQ65xhiAnDLbPChmmlmieHLu
+	 tOGfI+S3bRySNMt7CyxniHFOWAMKX5GW138th1h10WSA0pCenbrzucEBRFXRjgDV2v/VH
+	 c3MgOcPA8sPtTHEe58a+znS+tHdoxK4WXDKfhZCBHE2J5N7IrROu1gO100uFLrCnBew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mo42q3GS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVj71ItE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40885606A31A;
-	Thu, 10 Dec 2026 15:22:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C1A606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:22:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mo42q3GS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 910AE1F0092B;
-	Thu, 10 Dec 2026 15:22:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916178;
-	bh=HViVDwDRs8RIJ4XgPPhBAdVLmZK1iklD5QzA8EHn1VU=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVj71ItE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705E51F00936;
+	Thu, 10 Dec 2026 15:22:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916179;
+	bh=KWoZ7NWmNwKa53R1TdwmwrU7hypTjR8Xg/cvG3OswVA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mo42q3GSHSDxkpqKHzrL19E1Oy3iYeCeDxCQPaDIgjlgbGCeg2wwVkuQX5bOWQax6
-	 a/iZsO6+KzNKgpJ9Lg5ZiHRBGrlEPoVHD7LC4ElOtbwoex3n6fH6A2adqfHDsOowN3
-	 86WJ0hLPTpoi8jj5yCiLNYUNg7cW8WUOj0F2tNjE=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=NVj71ItEy2H3zYnECVKIfr1QGGtwRa4vnUwJI38GL62cOM8gGixye6+2h+OVIhj5x
+	 KmsDszfK/Y+x250qCwS61FHHyuwfgrtMuF4AKM2IVNg+ZjOxQxuox+iFRUDZ+vjwOo
+	 0d0vGUkRBwBMzZRTr0ex34jcUM3zxV5SyTCwh6rxgz7t5qik0UmtiAJpBF9tUIGXA5
+	 c0nl3l6YBNcrJqkSNQu56TSLuuE9yEjkDh7ihuCxQ/c9bJv57cTJSXbQ0f9QZ1LicF
+	 4ZhyY6R32QP6HKPsCDRFdgQ4EIO5HAsfyaQwiiEOFv8V8oyvMA/f64KKW+fltXzkvm
+	 SifinzqZ8HocQ==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Andrea Parri <parri.andrea@gmail.com>,
+Cc: Henry Martin <bsdhenrymartin@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Jan Kara <jack@suse.cz>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 287/502] iov_iter: take an unsigned long segment count in import_iovec()
-Date: Thu, 10 Dec 2026 14:37:15 +0100
-Message-ID: <20261210134030.782622639@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
-References: <20261210134023.102649807@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.6.y] mm: report all-zero cachestat for DAX mappings
+Date: Thu, 10 Dec 2026 10:22:57 -0500
+Message-ID: <20261210152231.3394661-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121044-contort-portside-7805@gregkh>
+References: <2026121044-contort-portside-7805@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,97 +65,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+From: Henry Martin <bsdhenrymartin@gmail.com>
 
-------------------
+[ Upstream commit a0b98d51112dc0f369c26d0b5db0e5a787d431cc ]
 
-From: Andrea Parri <parri.andrea@gmail.com>
+filemap_cachestat() treats every xarray value entry as a workingset
+shadow.  On DAX mappings, value entries are DAX exceptional entries: same
+value bit, different bit layout (flags in the low bits, pfn above).
+Decoded as a shadow, a DAX entry yields a bogus node id; NODE_DATA() for
+it can be NULL, and lru_gen_test_recent() then dereferences it:
 
-[ Upstream commit 965e5e451146a19f69523fbcbc73d07e401a3775 ]
+  Oops: general protection fault
+  RIP: 0010:lru_gen_test_recent+0xde/0x300
+  Call Trace:
+   workingset_test_recent
+   filemap_cachestat
+   __x64_sys_cachestat
 
-readv(), writev() and their positional variants, process_vm_readv(),
-process_vm_writev(), vmsplice(), process_madvise(), vectored aio and
-the btrfs encoded I/O ioctls all take a full-width segment count, and
-all of them hand it to import_iovec() or __import_iovec().  Those take
-an unsigned int count, so on 64-bit kernels the upper 32 bits are
-dropped before iovec_from_user() checks the count against UIO_MAXIOV.
+Any writable file on a DAX mount triggers this once an mmap write fault
+has populated entries.
 
-A count of 0x100000001 is therefore imported as one segment: writev()
-on a pipe writes a byte and readv() reads it back, instead of both
-failing with EINVAL.  A count of 0x100000000 returns 0 as an empty
-vector.
+DAX mappings have no page cache, so none of the cachestat fields make
+sense for them.  Skip the xarray walk for them and report all zeros, and
+document the behaviour in the syscall's kernel-doc.
 
-import_iovec() was added with an unsigned int count, but the helper it
-wrapped, rw_copy_check_uvector(), took an unsigned long, as does
-iovec_from_user() today.  Until v4.1, readv(), writev(), preadv(),
-pwritev(), process_vm_readv(), process_vm_writev() and vectored aio
-therefore failed these counts with EINVAL, as did vmsplice() until
-v4.18.
+This issue was discovered by Tencent CodeBuddy Security.
 
-Widen nr_segs in both import helpers so the UIO_MAXIOV check sees the
-count the caller passed.  Callers with 32-bit counts are unaffected.
-
-AI assistance was used to find the bug, develop the fix, and run the
-reproducers.
-
-Fixes: bc917be81059 ("saner iov_iter initialization primitives")
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
-Link: https://patch.msgid.link/20261026180619.4147910-1-parri.andrea@gmail.com
+Link: https://patch.msgid.link/20261125030432.274396-1-bsdhenrymartin@gmail.com
+Fixes: cf264e1329fb ("cachestat: implement cachestat syscall")
+Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Adjusted the context after __import_iovec() to retain the existing import_single_range() declaration. ]
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: <stable@vger.kernel.org>
+
+ mm/filemap.c |    8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+[ sashal: Used f.file instead of fd_file(f) while keeping fdput(f) outside the dax_mapping() guard. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/uio.h | 8 ++++----
- lib/iov_iter.c      | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ mm/filemap.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/uio.h b/include/linux/uio.h
-index 42bce38a8e870..2653a623dd503 100644
---- a/include/linux/uio.h
-+++ b/include/linux/uio.h
-@@ -367,11 +367,11 @@ struct iovec *iovec_from_user(const struct iovec __user *uvector,
- 		unsigned long nr_segs, unsigned long fast_segs,
- 		struct iovec *fast_iov, bool compat);
- ssize_t import_iovec(int type, const struct iovec __user *uvec,
--		 unsigned nr_segs, unsigned fast_segs, struct iovec **iovp,
--		 struct iov_iter *i);
-+		 unsigned long nr_segs, unsigned int fast_segs,
-+		 struct iovec **iovp, struct iov_iter *i);
- ssize_t __import_iovec(int type, const struct iovec __user *uvec,
--		 unsigned nr_segs, unsigned fast_segs, struct iovec **iovp,
--		 struct iov_iter *i, bool compat);
-+		 unsigned long nr_segs, unsigned int fast_segs,
-+		 struct iovec **iovp, struct iov_iter *i, bool compat);
- int import_single_range(int type, void __user *buf, size_t len,
- 		 struct iovec *iov, struct iov_iter *i);
- int import_ubuf(int type, void __user *buf, size_t len, struct iov_iter *i);
-diff --git a/lib/iov_iter.c b/lib/iov_iter.c
-index d6620eaa95153..33838f8fe5c0f 100644
---- a/lib/iov_iter.c
-+++ b/lib/iov_iter.c
-@@ -1457,8 +1457,8 @@ static ssize_t __import_iovec_ubuf(int type, const struct iovec __user *uvec,
- }
+diff --git a/mm/filemap.c b/mm/filemap.c
+index ebac2fb355b65..4ce29cda728f7 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -4343,7 +4343,8 @@ static inline bool can_do_cachestat(struct file *f)
+  * The `flags` argument is unused for now, but is included for future
+  * extensibility. User should pass 0 (i.e no flag specified).
+  *
+- * Currently, hugetlbfs is not supported.
++ * Currently, hugetlbfs is not supported.  DAX mappings have no page
++ * cache, so cachestat() always reports all zeros for them.
+  *
+  * Because the status of a page can change after cachestat() checks it
+  * but before it returns to the application, the returned values may
+@@ -4396,7 +4397,10 @@ SYSCALL_DEFINE4(cachestat, unsigned int, fd,
+ 		csr.len == 0 ? ULONG_MAX : (csr.off + csr.len - 1) >> PAGE_SHIFT;
+ 	memset(&cs, 0, sizeof(struct cachestat));
+ 	mapping = f.file->f_mapping;
+-	filemap_cachestat(mapping, first_index, last_index, &cs);
++
++	/* DAX mappings have no page cache; report all zeros. */
++	if (!dax_mapping(mapping))
++		filemap_cachestat(mapping, first_index, last_index, &cs);
+ 	fdput(f);
  
- ssize_t __import_iovec(int type, const struct iovec __user *uvec,
--		 unsigned nr_segs, unsigned fast_segs, struct iovec **iovp,
--		 struct iov_iter *i, bool compat)
-+		 unsigned long nr_segs, unsigned int fast_segs,
-+		 struct iovec **iovp, struct iov_iter *i, bool compat)
- {
- 	ssize_t total_len = 0;
- 	unsigned long seg;
-@@ -1529,7 +1529,7 @@ ssize_t __import_iovec(int type, const struct iovec __user *uvec,
-  * Return: Negative error code on error, bytes imported on success
-  */
- ssize_t import_iovec(int type, const struct iovec __user *uvec,
--		 unsigned nr_segs, unsigned fast_segs,
-+		 unsigned long nr_segs, unsigned int fast_segs,
- 		 struct iovec **iovp, struct iov_iter *i)
- {
- 	return __import_iovec(type, uvec, nr_segs, fast_segs, iovp, i,
+ 	if (copy_to_user(cstat, &cs, sizeof(struct cachestat)))
 -- 
 2.53.0
-
-
 
