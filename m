@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919028;
-	b=e78FAGTeI6bgFFPb7yU7LGoWgr+/fK6EE6O1hiir+Gu3jqDtJtK4B9NB2PenUkvwgUyH
-	 QCcP6oDlMqlDu+OIlk+yqRAZLuvYCfd2pGQP4VKUwIWdUzfXsWVlpuDH1H3VknMHZOuEO
-	 PmP4P3EBxr+95Jznrj8426u466swfNp4ULOBis9WKHTGMzBx+gf9k5JOLXkhNXh/B7UsS
-	 hBR5EYaYLpMWxyJny8h1ywNDbVMQfWcv6jYPswj++X7MWFacIuc62eK3uD1SG4wdwhTo0
-	 9TOh8vxHgyVvBc/L3ies1zsZE3YYBHYeL43T0/07R7DDYiybfkScNXksnzt2Bup8IlA==
+	t=1796919208;
+	b=v3tFX24r3arYPHYhhPeZFcEBEZzQDp7kkG00coB2yQPsIaqIDo4nSjpH1eFMFLWArsL6
+	 CX1Gj34RvZaxthBGky43Xg9qTIY5N5bME45wpcIxR0RVYrha7M2WLatnw0X3fvjNZPUMB
+	 +2n2CiXm8DtnLLnuj1HSMHFXZlfgfdFhyDnwbbNuN6TEedcxynhZD8ulM5pLBPHViK2Rp
+	 J90WqfsJE3RGK4I4ndhlvcdFo1hYxpedXIkFKlPeV/PEGIeDPp1PPLv36AM2eH9W7F7ad
+	 67Gi6XVvUJ4fNRDDerUM5ToAV+oPGIioTILPuHvy+b3Bf4hLgKexn4bourqtqo360zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919028;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919208;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=i4rL8DriMvsCYooPoCaVBRA50+uxkzbBzGZEKlv58/Y=;
-	b=3szu0E3pxhLs8iuxHcj0688XuqLDtgFc9mDDt8Qp/QWc/YR+e+nCDluzC4j2Cix5Dgbu
-	 +DwZpFf1IGr93jGy4VteYNRkQfgfeNM9u3MXv9VSVVMPLYgZWwCG8AA3FsJlCfYezw7zn
-	 VzR6iTp2/74JZUIfvTKPGJ3l4/ryWp0q82+wiZeok23VSpJpMU5iIDxLRSWnA7V1tNz/5
-	 MHeq0wjZBtm5N9JQbO4nQbxWGtPhFedc0TYjnnYAAz0+dhistMSaviHIY0fc0tfZwS3D1
-	 wwUaFXcs2TgVtSpII9kyBOrZGjKZCzC2r0SS0rar1t7vHbOpv+m3gvdfDy8Im3nhJKg==
+	bh=5nlMRd79hteLcBy0KCoPnnq+nf/gDbJP5TYLJ/qd7Rw=;
+	b=OPyWH4fv88me8WPwRb8c5l+3b2d0VVfpD8G8ZKimjf35ngABYIxZAEesG5T6vIshc34b
+	 nfgvrhNbSMBZgnAQods5Hn6chzlWOr+E8INv26zvhH45msfQ9LVVgyJeBngg2fAO64mUj
+	 bXNcqFvuI9D1HQ73vgNr0ZqVAhh8Xc1Nw5mmxaftc8paNXViqY6doXLfMqHfR+SeMow5u
+	 JO4W0RzEYGQmKJyM26mP4q8OjKqVYEaAYwAvgKhmv0s6VNtLcyPFuOQ+cIThrd1O4DN0+
+	 O0h/4UHqcZi+6+BpM411IWJqYZVAH8IyEakv3Y/RoyTDaLfzjo5gdyE+zqGo6hcJ8pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQwqNsK7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U25/wypB";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB64606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:10:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BBF5606A329
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:13:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQwqNsK7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE1041F0092B;
-	Thu, 10 Dec 2026 16:10:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U25/wypB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 642011F00A06;
+	Thu, 10 Dec 2026 16:13:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796919027;
-	bh=i4rL8DriMvsCYooPoCaVBRA50+uxkzbBzGZEKlv58/Y=;
+	s=k20260515; t=1796919208;
+	bh=5nlMRd79hteLcBy0KCoPnnq+nf/gDbJP5TYLJ/qd7Rw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PQwqNsK7hlI0PJdQjX2ftOvFBrl/cIc8zsJG2RjmxA4yh/rlc8fNby4RwswcXZtdB
-	 0stAZTSir8uSFj/9NTK95PWOroVxT7/MAJ+pLeDmLac3AWbhv9EV1WTkbn3QI/e/pt
-	 tLpe5cKSBHBrN6hzsLvZE0RS0/M7DIpYE5bkju+KuVX8lrn24stOb6+AaFeMqYqU2r
-	 CzFrDhZgkEGUxHBtGOneAUNj45FJMHvzPHsRarijgjKGSbPtFMqHgUZ5CPNaM+ByQI
-	 ehnM5bX1z+CimuAUdhcodomBM4HLxGJvRWQmzDVA4SpAEX2X4axiD5F2YN5v6m7Qpd
-	 GkoIYS3w2uFxQ==
+	b=U25/wypBOHnWDGOktNHf2OzeQg0H6Y9Z1AUe1Xcg4I/RZK9429ww5TkSUyVwzQfOR
+	 kJ2iOQmDYevzdoZJWAgQizaRqDSu8ruuqKXjZxXzrzjjSQFmha+JwRz8mSGPO8oOL5
+	 fwtnOyU80aFYo8h+MXb6aPjEr3+nXeebcm/hairadqArve3mVXwmBTYylRxJNxDujS
+	 GnwU5uA/EjVax/JiHN4IVM7uhf4EngYM+PnerWTSRoCJOXWtx8HL48zCZg37kvm+jl
+	 Mywfbup/10O8mHlgEftwEXse9QstutBktEHeniIzCS0ZOXoL13GKbpqS8ivE8ET1Ox
+	 q7HJlu1BcJM0w==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Tina Zhang <zhang_wei@open-hieco.net>,
@@ -46,12 +46,12 @@ Cc: Tina Zhang <zhang_wei@open-hieco.net>,
 	Zhen Yang <yangzhen@hygon.cn>,
 	Qiming Deng <dengqiming@hygon.cn>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] x86/cpu/hygon: Work around XSAVES Erratum 1386
-Date: Thu, 10 Dec 2026 11:10:25 -0500
-Message-ID: <20261210161001.3575180-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] x86/cpu/hygon: Work around XSAVES Erratum 1386
+Date: Thu, 10 Dec 2026 11:13:26 -0500
+Message-ID: <20261210161256.3618205-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121037-lucid-thrill-1df4@gregkh>
-References: <2026121037-lucid-thrill-1df4@gregkh>
+In-Reply-To: <2026121037-kelp-tropical-14df@gregkh>
+References: <2026121037-kelp-tropical-14df@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,14 +104,14 @@ Reviewed-by: Zhen Yang <yangzhen@hygon.cn>
 Tested-by: Qiming Deng <dengqiming@hygon.cn>
 Cc: stable@vger.kernel.org
 Link: https://patch.msgid.link/20261127003818.1208038-1-zhang_wei@open-hieco.net
-[ sashal: Adapted the microcode table to use struct x86_cpu_desc with the existing x86_cpu_has_min_microcode_rev() matcher. ]
+[ sashal: Inlined the microcode check in init_hygon() using x86_cpu_has_min_microcode_rev() with explicit x86_cpu_desc initializers. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  arch/x86/kernel/cpu/hygon.c | 27 +++++++++++++++++++++++++++
  1 file changed, 27 insertions(+)
 
 diff --git a/arch/x86/kernel/cpu/hygon.c b/arch/x86/kernel/cpu/hygon.c
-index b6485817fb680..97817177bd6e7 100644
+index 6d3a276cbcba4..aa67686c516bc 100644
 --- a/arch/x86/kernel/cpu/hygon.c
 +++ b/arch/x86/kernel/cpu/hygon.c
 @@ -10,6 +10,7 @@
@@ -122,8 +122,8 @@ index b6485817fb680..97817177bd6e7 100644
  #include <asm/smp.h>
  #include <asm/numa.h>
  #include <asm/cacheinfo.h>
-@@ -167,12 +168,38 @@ static void early_init_hygon(struct cpuinfo_x86 *c)
- 	set_cpu_cap(c, X86_FEATURE_VMMCALL);
+@@ -295,10 +296,36 @@ static void early_init_hygon(struct cpuinfo_x86 *c)
+ 	hygon_get_topology_early(c);
  }
  
 +#define X86_MATCH_HYGON_MODEL_STEP_UCODE(model, step, ucode) {	\
@@ -145,8 +145,6 @@ index b6485817fb680..97817177bd6e7 100644
 +
  static void init_hygon(struct cpuinfo_x86 *c)
  {
- 	u64 vm_cr;
- 
  	early_init_hygon(c);
  
 +	/*
