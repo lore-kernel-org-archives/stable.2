@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796916139;
-	b=IZYoAbKtEQJ203uDpGMbpoipGlr5UV1bEz1RSVp618SPYUJQTA05Wfwz+zPuCbMlVm6u
-	 DiV4zVDwYS3hSFFo2q3z+xiyodzOJwz4BWbi73Qx3Ppg+RVfxA9C70laIOW9C594PwTDs
-	 aVfdO3Zq62PAkL+S5MTBbQQwbLQqQQRdGXLoUo/hLr1E2Zp/rqw0k9eOtWUvORG614j5P
-	 kygbVWaXD5H/2sjzzZ9FOQH8CNBFnBQajm9vWi8RVaH9m8b+JtD8/pGo+UND1JWnnRAuw
-	 NqwB6Tq3YPqptYSNY0KZuqCbuLw7SKn56yuh0v4+BZdrlADNCVj/+gJ8+aUOYGdj7OA==
+	b=s2MPKfvSsPjBYTsWdcGtopEW4WNJ/qWtqbvaW0GIUsPgn0HBVy1Kw5hX77/ADnmuAEPF
+	 KvLMMr8ZalaMe96HgGyJuJGAA8n49AH4UKJD/0tpfTcwn2H1Hn6kNLgifi6wWL9cUrwBH
+	 Hrf6Fm+stik2d8/veSOmIVAAS4CX/F9UTioqxE+XOkHffYEA+XY70v+hobbMqVWAaS/e7
+	 Le9lAWgVaIEo7VPUE3Ez/+cEFwsIIlRRwPSGCSNDtmg++/3WPitT8R+cplGzn+dwWrimN
+	 IHMvb3FutGizxPWoYTnHuPoAoM5RtLX9FHG4iKRJYisIDyfcvzGqQe+jBeR2nbDDEsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796916139;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SqEhs00Qrare2BlYWh71f7lMi6fWNyO9s9pLRwv4xks=;
-	b=ILnIrfM7sww5PzqLSv/71kD3Xrn9FnCEWykHA48kbBeWc5c18yQxKOkaw1QoFENN3WL8
-	 oU6eNyVld+3ZiHNyXcN8GVkfhSmFqHyNA6ngkhaZ9zIdNnF9CA5w/phVYt4jXIGCQEY07
-	 IHDHRy0s9f6F08sg6UgWLrt8GVRzvr1WvfNK5lvaqfeJKZ+MDzxVO3jUzKOp/SPqvn4cF
-	 RkhzHukpMYSOCALPd+AA2lDBWECOzed0dIVDyDGX5em22uDeh4GGIIsGFrrHSjTPeJrAB
-	 MjzgxezXUTU3FVFBcazgTe1lzLZ0qoSJcm4xgGhpqb5AJr+2i6ov5vylCysqmd0tyuw==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=DZ4oZO4TCLkdPKIOfeQUcvwfwGW630Dg14BK7SI33bo=;
+	b=NTeAbBOffpfUWtXpca/leVkQoxekYtk3Q8K9FaxBzQpHc7+pguZX4MOvRFXOd3/4b4mB
+	 SZlGL5eudAIigBoTqmUxwtf+tfSKlckBqS6nt0LwHTYTYiSeRZ/zto91XzJ8AKfx86Vek
+	 6cJaQAX5DR7WlJhW0F//O7bqbw/b5cyXGB24ESH48HHYxb4T9NZA8GN77IB/mlHPdZVNL
+	 AoMw+TxpOSHCFO/FgIeHZjR+h5VDV56rRSH8F8YFugvG1vEJGgaWhM2vcwP8epkbf1yxG
+	 PrMsailSNGq0+q3Ya9KSu6cXaCDcn9kDu4MeRl4LEO2xmcKFABpHlpyVitvzxaLxHQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AlzTuSup;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Axt1IyJd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD202606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:22:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C06D7606A329;
+	Thu, 10 Dec 2026 15:22:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AlzTuSup
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95DB01F0092B;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Axt1IyJd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031031F00A04;
 	Thu, 10 Dec 2026 15:22:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916139;
-	bh=SqEhs00Qrare2BlYWh71f7lMi6fWNyO9s9pLRwv4xks=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796916139;
+	bh=DZ4oZO4TCLkdPKIOfeQUcvwfwGW630Dg14BK7SI33bo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AlzTuSupeI7gtmQbBU2jVpPYGfqkeAtI7Aluh+cFgGT6VWlDkkd1Go0l+qUd/DCZF
-	 NY2QGZQmiXECemkPBa84WHOm9nJCzCbAaGF+jRIt3OxfGTbdkadHcw5xBi1+vIHCbe
-	 s+xZefrTjeRz6RrPKcLLWcVddCNeOvtymBbWiDSxKpRcnye0DMPQqlIGxaSHxrHuoV
-	 RmetHyf69NrtNOzWrIaLZb/bbbvPkCLH2THCGqb1kBwJFy52NxzKn8hUU1yc/uKt6J
-	 9DGBkxsQ8WVoP3kE8VoN9g2tvLQKmj9b4W1BtIipUMWjlxbZiurIAcktVaoeMucmT0
-	 /n42X6oPUIetg==
-From: Sasha Levin <sashal@kernel.org>
+	b=Axt1IyJdxfywsbyDlqP0zs1m30cTM0vXYrf4FsQMKmChB4vjBkfS16jMv85nkRYRt
+	 DCZEgblvSD/kn1itrIxcKbOj8FspMbb0r6OnNM67VFbDtLU589yCYkduI+3OBvZzeu
+	 VMiGu6rkVeyk1zVQm++gml8d7OTlhRzgkmmlKsi8=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Luxiao Xu <rakukuip@gmail.com>,
-	VEGA <vega@nebusec.ai>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Ren Wei <weir@nebusec.ai>,
-	Florian Westphal <fw@strlen.de>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	sungbyeongchan <tjdqudcks0424@naver.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] netfilter: bridge: detach conntrack template on invalid IP frames
-Date: Thu, 10 Dec 2026 10:22:17 -0500
-Message-ID: <20261210152208.3397002-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121011-clatter-boondocks-3df7@gregkh>
-References: <2026121011-clatter-boondocks-3df7@gregkh>
+Subject: [PATCH 6.6 267/502] virtio_ring: use shadow flags when detaching split descriptors
+Date: Thu, 10 Dec 2026 14:36:55 +0100
+Message-ID: <20261210134030.276512858@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
+References: <20261210134023.102649807@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,99 +62,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Luxiao Xu <rakukuip@gmail.com>
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 75dc1bad7897766e722e1552e5408e2497d6be36 ]
+------------------
 
-A bridge rule such as nftables `ct zone set` can attach a conntrack
-template with IP_CT_NEW to an skb before nf_ct_bridge_pre() runs. When
-a frame has an ETH_P_IP or ETH_P_IPV6 protocol, nf_ct_bridge_pre()
-performs header pull, length trimming, and nf_ct_br_ip_check() /
-nf_ct_br_ipv6_check() validation before invoking defragmentation and
-nf_conntrack_in().
+From: sungbyeongchan <tjdqudcks0424@naver.com>
 
-If any of those six checks fails, nf_ct_bridge_pre() returns NF_ACCEPT
-immediately without passing the skb to nf_conntrack_in(), which would
-normally clear skb->_nfct and drop the template reference on parse
-failure. Because nft_ct_get_eval() evaluates NFT_CT_STATE from ct and
-ctinfo before rejecting template objects, the retained template causes
-malformed, truncated, or wrong-version IP frames to match `ct state new`
-instead of `ct state invalid`.
+[ Upstream commit e498eb93f961db1a1dfdabd373500f0d4019c9a4 ]
 
-Jump to a shared error path that calls nf_reset_ct(skb) before returning
-NF_ACCEPT on all IPv4 and IPv6 header/length rejection paths so the
-template reference is released and the frame is treated as invalid,
-even on kernels without downstream template filtering in ct readers.
+Split virtqueues save descriptor flags and next indexes in desc_extra
+before publishing descriptors to the device. The detach path uses the
+shadow next index, but decides whether to continue by rereading the NEXT
+flag from the shared descriptor.
 
-[ While at it, drop packet if pskb_trim_rcsum() fails, when memory is
-  exhausted. --pablo ]
+Use the shadow flags for the continuation decision as well. This keeps
+all detach metadata in the same driver-owned snapshot and avoids an
+unnecessary shared-ring read.
 
-Fixes: 3c171f496ef5 ("netfilter: bridge: add connection tracking system")
-Cc: stable@vger.kernel.org
-Reported-by: VEGA <vega@nebusec.ai>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/3cf187b612fd78f8835fa9dad870326ce380f82f.1785479514.git.zhilinz@nebusec.ai
-Signed-off-by: Luxiao Xu <rakukuip@gmail.com>
-Signed-off-by: Ren Wei <weir@nebusec.ai>
-Acked-by: Florian Westphal <fw@strlen.de>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Fixes: 72b5e8958738 ("virtio-ring: store DMA metadata in desc_extra for split virtqueue")
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
+Assisted-by: LLM
+Signed-off-by: sungbyeongchan <tjdqudcks0424@naver.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20261008050423.32221-1-tjdqudcks0424@naver.com>
+[ sashal: Cleared the shadow NEXT bit on every direct chain’s tail at enqueue so the existing detach_buf_split() walk can rely on it even when DMA unmapping is disabled. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bridge/netfilter/nf_conntrack_bridge.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ drivers/virtio/virtio_ring.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/net/bridge/netfilter/nf_conntrack_bridge.c b/net/bridge/netfilter/nf_conntrack_bridge.c
-index e73477f5a83d2..654c1cdab5610 100644
---- a/net/bridge/netfilter/nf_conntrack_bridge.c
-+++ b/net/bridge/netfilter/nf_conntrack_bridge.c
-@@ -258,28 +258,28 @@ static unsigned int nf_ct_bridge_pre(void *priv, struct sk_buff *skb,
- 	switch (skb->protocol) {
- 	case htons(ETH_P_IP):
- 		if (!pskb_may_pull(skb, sizeof(struct iphdr)))
--			return NF_ACCEPT;
-+			goto invalid;
+diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
+index 2d189b1d12032..035e39c035a3e 100644
+--- a/drivers/virtio/virtio_ring.c
++++ b/drivers/virtio/virtio_ring.c
+@@ -643,7 +643,7 @@ static inline int virtqueue_add_split(struct virtqueue *_vq,
+ 	}
+ 	/* Last one doesn't continue. */
+ 	desc[prev].flags &= cpu_to_virtio16(_vq->vdev, ~VRING_DESC_F_NEXT);
+-	if (!indirect && vq->do_unmap)
++	if (!indirect)
+ 		vq->split.desc_extra[prev & (vq->split.vring.num - 1)].flags &=
+ 			~VRING_DESC_F_NEXT;
  
- 		len = ntohs(ip_hdr(skb)->tot_len);
- 		if (pskb_trim_rcsum(skb, len))
--			return NF_ACCEPT;
-+			return NF_DROP;
+@@ -766,7 +766,6 @@ static void detach_buf_split(struct vring_virtqueue *vq, unsigned int head,
+ 			     void **ctx)
+ {
+ 	unsigned int i, j;
+-	__virtio16 nextflag = cpu_to_virtio16(vq->vq.vdev, VRING_DESC_F_NEXT);
  
- 		if (nf_ct_br_ip_check(skb))
--			return NF_ACCEPT;
-+			goto invalid;
+ 	/* Clear data ptr. */
+ 	vq->split.desc_state[head].data = NULL;
+@@ -774,7 +773,7 @@ static void detach_buf_split(struct vring_virtqueue *vq, unsigned int head,
+ 	/* Put back on free list: unmap first-level descriptors and find end */
+ 	i = head;
  
- 		bridge_state.pf = NFPROTO_IPV4;
- 		ret = nf_ct_br_defrag4(skb, &bridge_state);
- 		break;
- 	case htons(ETH_P_IPV6):
- 		if (!pskb_may_pull(skb, sizeof(struct ipv6hdr)))
--			return NF_ACCEPT;
-+			goto invalid;
- 
- 		len = sizeof(struct ipv6hdr) + ntohs(ipv6_hdr(skb)->payload_len);
- 		if (pskb_trim_rcsum(skb, len))
--			return NF_ACCEPT;
-+			return NF_DROP;
- 
- 		if (nf_ct_br_ipv6_check(skb))
--			return NF_ACCEPT;
-+			goto invalid;
- 
- 		bridge_state.pf = NFPROTO_IPV6;
- 		ret = nf_ct_br_defrag6(skb, &bridge_state);
-@@ -294,6 +294,10 @@ static unsigned int nf_ct_bridge_pre(void *priv, struct sk_buff *skb,
- 		return ret;
- 
- 	return nf_conntrack_in(skb, &bridge_state);
-+
-+invalid:
-+	nf_reset_ct(skb);
-+	return NF_ACCEPT;
- }
- 
- static unsigned int nf_ct_bridge_in(void *priv, struct sk_buff *skb,
+-	while (vq->split.vring.desc[i].flags & nextflag) {
++	while (vq->split.desc_extra[i].flags & VRING_DESC_F_NEXT) {
+ 		vring_unmap_one_split(vq, i);
+ 		i = vq->split.desc_extra[i].next;
+ 		vq->vq.num_free++;
 -- 
 2.53.0
+
+
 
