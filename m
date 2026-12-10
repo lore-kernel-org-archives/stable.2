@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.30
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796945801;
-	b=zzYZvjHgO8WyyjwiHMxt96DmNGC29I5/WHwpVXl+HOJ+4Pyn1OoMzblGfqZt+4oBd6IK
-	 KolNIYMsxQo2WlccR1pK0NLt5dNvrTQlBxOUgZPPD8XCzyt5h3+IdmRP7fCT0k7L8ptHW
-	 LCEkR+BEPFNR75O0KG9oEdDon2YT9HuRx0KRa4Hlk/JnJSlN1daIT0NwjiYGGDYRDThiB
-	 swXz9qrS/4s0L6mDNLsQ1dcfIV4fXac49jQgGLjRhHuXKNBHSdAefPQ7roXYz78K91rht
-	 jkAdqhitE7YqgrhlqXudDfdn6svHmMar05LkiTZY7Yxg6WWsub6clQ0DdXJkHHP01UA==
+	t=1796945805;
+	b=3zphXScjrCpGehZdu+6cd5YWNs+PE99I1nokuyJmt3laskh2afFLFx3HFOF/GYGjSxTU
+	 KPrOkeFQ/X7IzuZ4yRkaPBC8fEiOwztbxEjbM+/MtIL9Hp1wJVh9qsrAEAGaxnQpT2oZu
+	 c1gGl5bdDo/mqWVqtpG75A44LDC5c36+3qCLZMWO/pR3Wq3X4UYlHG73IuFs4q4e5CL5g
+	 tkzNzShr4Bqx3TJACdPIY5c4pd1QUCXUwFc5AbZ5TSeql7s1q6Hs+LLRRHdF+dSpxeNQx
+	 eqo/YnD22CmW//SMaHEWV1BdI4ax5ZRAmI1/6KNbJbYPHTl+melBJybC+fJr688frEQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796945801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796945805;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ieSDUVBwGtK8DvAQKHXkAbVLVF/1Tfm3i1LlUm2POy4=;
-	b=w5kkdC/hZ4T2tWEVAnfXOVQ06EzfLxbLYLwetWAZxvypB+WKWFSPFCP1oQ4FNqomvBIl
-	 z11iCkJ8jjqj/3V+QaAxV5prFunppOo48KfoNd/kgBuvlN8wEvQzryZZF4Bwa5ygcAY8O
-	 5nZ23d71ti1yHS57bONRm799XmSDGuB7mLHAFdJu56XQNzBhBNirSE74DYSavx9AH3Apw
-	 Q8M9MtQwzl8ae5q64woETuZG6SwOYS94CTUTip8DM2SuMkEQ+0gbo65itXEAbRpKyoiNO
-	 1z7bPpCk9mHCc4NZksxiPv5ZPyRldYZekfxCDlyu70TRbvlz8f7CEkDZbmWglkPtZbg==
+	bh=AczktuMPAY/+uQkU1fgnbtxY1wbIe7G22lq7+djOwTc=;
+	b=zIm1KghLkC772VwaIopqiJoNE1RpwWMCCa8jsLyby4sxSCvIlFVGntjIpsaQJ7z5Pfxg
+	 c5LLsm3EvtxsMMruUSX2TOOpwa+l75gKbSWMIo1C5MTLJrSRD/sDHFbfnl2ngjgl+rB/d
+	 GQE/IgGl47VMa9zfPGQProd6ook5dAqrbdeOxDyAAbinqNdwdTqg9fzhHae3Q5ZHuZpvu
+	 YVJ526diUV+Pqx34vAclS8Bj6/CQxjyTvONUw3wtRvTblLeUECiDnxei+ydwwIpek7VfN
+	 sm9LdaCWl+gGd9lre0r9/QjB8DZXQSqdFXQShb+49nwU2JzMMh9JHiOo7ECtLXP86rw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hlStVsT6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.46
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010046.outbound.protection.outlook.com [52.101.85.46])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LSNHSMKo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.30
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013030.outbound.protection.outlook.com [40.93.201.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12437606A338;
-	Thu, 10 Dec 2026 23:36:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12437606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79BDA606A6A6;
+	Thu, 10 Dec 2026 23:36:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79BDA606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hlStVsT6
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LSNHSMKo
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=reURmPog+0iZnz4eyrZbacxKnE1u8ye7QkynwkLMebPIJtOi0EAJgnqQ6hSxz4j0j45ZtRWxwwaRbRLvwXCLv721YSBxUos1yL7ol5Jox6z8ykLX6fQzUZSlPHq7hIb/0K1PSogT4oUYHZgi21mBWvDKMrBxBY1Q3u4X7+zuF7OEuGg2LqTTmKbadnUvvqGGNcU28zUlxrSCeKF6X+zehi7wKx1Zn/l3NQTWDUeMa0vLKr/MO0+X0ysZ0VCRmDGvzxpRx/BVpxemEBOgW9xmqe/K97cguF8TDibtJlKvn43BZgsdvtOCR6QezJsOoHON2sYJPRsUTB9Nt269JwzS8g==
+ b=lBJ9Ch8Vmeki1DmBS6exomFGfc5Pbh7Da4LSLibLPyt/HC4pLEHP2gXiI59ylh4iIp/1SEzEbpVyd7O1gQpSdg7orx0GgOWnmNlElvZmREfv2iPOJ72mlPqodPzl5t2fkrK0oGKGcdf8LC+by+Es7pa6e6IcB+m2bNQ1KYF6K5GRdQtoKNMrm+zoBGDpOT2wPj8wcHYU8rEVxVWovzX9VQW9LSBgLpgHPlr/rEVzXFlb9EtQUF4YqA0Xgfns7GBW2PViu8/BNmxPQJOP8uJstUz522jGlej7AiFICSs+F0c81F590AOgYnTWwKqriiXmcMlCmpDm4YRrvFE1EydaXQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ieSDUVBwGtK8DvAQKHXkAbVLVF/1Tfm3i1LlUm2POy4=;
- b=Kr6QpCS2LTzyGzOGmbnQ/PBbR1Ww8Z8++Kwi18GlXV8Eb1t02Kgd3pvflhLCSNAEYTSPr7nzgMGIwx7svZoQlm7O35MnMHwTRdLokC+Vwk8ES+XW2Yq4d04quuM8aEwtedid/M2rgFsiB7hqPp9LtqHEhWw7w63euQLEBSxcr4TJeWWs7cHHrszw5udxjNZljGNbR+f9fb0sTiqfjXRHcXfpMSatcMbaR6AA6xth2jWrLV1pyStdc33W677cWGyP9k98I88sMI/KmSsr1I1AOy9nSW06P24R3hOwMuf/9qpRq+g5ekHdad6U/+/JDreidVtTLpwIpeBko6wmITrxbQ==
+ bh=AczktuMPAY/+uQkU1fgnbtxY1wbIe7G22lq7+djOwTc=;
+ b=hUAG+zDqSOYG9UM9gt0mYW6Q3fJqLyIcNQRMAkPjTE0x9kUADqryBQgm5npxmqF/VrDVhNyRtfKPh0c8+BJ3G/vzxnDdVozdnQN+wWIc5aMlN5VOC+157jVH71bHxLx0C3vCJtCpi1RHH00ucMF3GMZUrIg54z9fV2Tcsr32GT91WU/Y24ur5ytKoRflaWVhEYdAgZDHnHUwpD+gnSfvqYDm3AzOC0VF1XjjiJyT2vUfcD/2jUCnII5gs7LcdTZfN39+aIhjPCiRDBlbwk3fPpny3j0xANvlh4b+I7AN7c6ud0534S95kEDSPb7DyVEwE9d86Dect1AxDY2EC3P3Mw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ieSDUVBwGtK8DvAQKHXkAbVLVF/1Tfm3i1LlUm2POy4=;
- b=hlStVsT6JvHHVxgO5ZGFo67KiYD+ic/xrib3DdSi6DW7qHiad4gcusFFuY3SKFTf1JO4BT+5NGSmc3IPufPI2pWMfr3MiQNz/SGAbUhB4/Z6KuFRKdkR3OiVmrj9PDnfzRhyweXMyBhufecZ8Ggzsi59TLXcGf7YO6R3KIBV5oW/h+4tIVBF3n+gQmbs8pL45F2+tzBsxYmBwv4pSOaHSBFxf3/kBeDUDWhgh8Xw3lNOl9bhdjrtCgPg+++wXSI9uPiO2Vo99VAWdNz9GsxNp0M/4++bPyDmWirr9webmohMBWZVRL471KXCAlNCBO3gz85YD+BKYjaN3CgeUflkxw==
+ bh=AczktuMPAY/+uQkU1fgnbtxY1wbIe7G22lq7+djOwTc=;
+ b=LSNHSMKo4MhEcvAFGJRWKqI0eGc0wW8P1UIXPYHB6xwEZe5nTlWnmQ4RF+nPK/Md8GGm2tuKnzZuGeEqtobjFmuZAPQrC84vSWvjfoa7YJkZS0xuw1ugv9wd9ZLWplvvMsJ5ub+/WLpCsVGZwGW76jAaB7YF2zVwiSBWMmPAmEb3SjPpJUNaLjFS4cxmk3/YWo4D2wELIPgwDHbz5znjq9i1xPuuKPOlQ1Fxdhbw0FpSi39/ZZijXws6vSYB5nCZ0KcvaZ8QrwyrGPMd5C9b/pTUSjboZWM1UhRfhH7V/KBoQR9/dutVne+O9jCp2ubtUoltq8mshxLq3PpjHSH17w==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
  by IA0PR12MB7698.namprd12.prod.outlook.com (2603:10b6:208:432::19) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 23:36:37 +0000
+ 2026 23:36:41 +0000
 Received: from PH7PR12MB5974.namprd12.prod.outlook.com
  ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
  ([fe80::f5a5:bbc3:e9da:f8a0%3]) with mapi id 15.21.0688.011; Thu, 10 Dec 2026
- 23:36:37 +0000
+ 23:36:41 +0000
 From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>,
 	Richard Weinberger <richard@nod.at>,
@@ -83,16 +83,16 @@ Cc: Kees Cook <kees@kernel.org>,
 	linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/3] mtd: mtdpstore: Do not detach from an MTD device that was never attached
-Date: Fri, 11 Dec 2026 00:36:22 +0100
-Message-ID: <20261210233619.1830090-7-aambrozewicz@nvidia.com>
+Subject: [PATCH 3/3] mtd: mtdpstore: Set the MTD device before registering with pstore/blk
+Date: Fri, 11 Dec 2026 00:36:23 +0100
+Message-ID: <20261210233619.1830090-8-aambrozewicz@nvidia.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210233619.1830090-5-aambrozewicz@nvidia.com>
 References: <20261210233619.1830090-5-aambrozewicz@nvidia.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: TL0P290CA0002.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:5::10) To PH7PR12MB5974.namprd12.prod.outlook.com
+X-ClientProxiedBy: TL2P290CA0027.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:3::11) To PH7PR12MB5974.namprd12.prod.outlook.com
  (2603:10b6:510:1d9::19)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -105,85 +105,85 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|IA0PR12MB7698:EE_
-X-MS-Office365-Filtering-Correlation-Id: 661a7a9b-e4d2-4d67-12f3-08df57166ee2
+X-MS-Office365-Filtering-Correlation-Id: 6c2b7b1b-196c-41b6-b64a-08df5716717c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|22082099003|18002099003|10067099003|261102123227099003|56012099006|261022105027099003|261026140227099003|261022075727099003|261028144727099003|261021123027099003|261021121427099003|261009223027099003|5023799004|11063799006|6133799003;
+	BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|22082099003|18002099003|10067099003|261102123227099003|56012099006|261022105027099003|261026140227099003|261022075727099003|261028144727099003|261021123027099003|261021121427099003|261021135927099003|261009223027099003|5023799004|11063799006|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	FU2lBP12dhCffVLm4YLqEDCpXMrUhQgfL04QKp5eW5wBnC0BXHIh275xprSZMeC66Z44HONSguqMDoMjisj6TQUFqGekD40FMmqOzi9r+Aq8SUQagihsj6wu26SO8Sl3Vktp/FWlkdYPkYF4S5CirANz6M5QSqKMSrTiIwMw9Hy/QKP8a15R8ZuSMMe4vHcBMqNiT/TTU57Ig/77hcg5xVKTayDDefYCR/Ln8XLCxO6bdiNtEbSmTkfhcA8mimUIurfXEA1P49M/s86hJUUVZxwzLxPv6FX7T2C8oaqpPoOYsI5oj+qzOtkV7SswDEjzGLwzyzb/RPwJAKf/W9ZpTsMMZFEkacs4Fc33wNlrpJ7cN4fOxEBgvJ2CJMGgfy2ccoYs0tWk6bwe3cFfXrZjNZS2uDy12WriPv9lB7HQb9QiK3Fu9nh8ydlWMu45zOVvTq9czSPM3Pe60aM7lFjogEgMNZsg/hCGI+wF5i71yAO4Jk04Nj2BgjZ+7wvkweA6jEaqjGwY47+sXeyTqgMQFTNbPZSZsqeFAyqfKIz0REDHKJ/zr3xJDWZLWXOSqo3FsMTBmCDBQMWRMTtfawFFeL54X1UVVHVyFSlom/r5VNRl0fC9jT7HODm8kN/S/7cVA+tXAxHzS0/OhEL61fmASkeLv0KToTuoHCgpkONnbKs=
+	Z6MhQLtGCrZCgcxONvXzU5vwBukGR9OFwoKdqYGbQDd1AgG4idH+VnD2hvbZmzJB2h51Kt2Zh/PFd52iZe9lBePLEbSfPhijAQJV2a42l546QVE6hLnhiTcr3KVUzy4DpbfkSsy51Kr7PgcEjx/uKz5BeFUJ9RwvyAEmiLsatQym3U8h1VWbpOfK3K9I1RLDSbCBTqtaqam3T7DIEbIdAJFkSSNNBETSM1Ua2g8WiJ0TMS+v6XoidhVJDsdH+m3pYzaD2V7FnI0HYwJnavY74nyaQ+Ur1C6P+pSbZxi+yGk7rPxjL/2xXKCeuL6Qkvzq3JXAavDZPTO/O2+FEyuDa7DsPKzMhYuLA7VMl/UtPH4vKGHzxr9Jkl6yPDwdmARxGdrWXN6ObgsqkKjjo3RBeJYu7KKP/YUV20AazwcflZ+RA9xGM0RLoPG2M61pBwZ8F4+NsLatknEkGampMW+FOdCjrlNXeQo5oVy1MRddj0QvvPMT05hGoEkZrR+Rc7bIt7d72+jjKs0t8g3ehD1aGWhGeTsiQWf18vO8HNZdS4LErTqCZUOnF1VM0jhtCJ99VwS88Im5zmoAWGIzJXh8AQwDK4GOcsvecbgMFaIaA5thC0iuRyz0LfwSS9FQw+D2Eo3r28Oo7LrEN4UCQfXpeuiDBrEJfedvxVdzbwmx+fk=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261022105027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261021123027099003)(261021121427099003)(261009223027099003)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261022105027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261021123027099003)(261021121427099003)(261021135927099003)(261009223027099003)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?5PO0ikKlVpQQ4R0arRxbCtHUn4RGtffdO8IyojXxAke2TPQBpZrPSGKDWuOd?=
- =?us-ascii?Q?ntxmpzw1eHpjVmw5gikU9myt299XCvl5M0r/7yC0m0K6hg3hNuSpkR0ADs9f?=
- =?us-ascii?Q?Cqg9bBWmJ5nUs4sWiTG3Cbj0xsdlBn3MbT6xUuGT31JxQXmAiRD2pyos9JnL?=
- =?us-ascii?Q?vevosYTy8v9Q2f5AnXzKCg67koNGs6WRLgP5t2HN1mreFr2u2Cbz6ZRHH5Xs?=
- =?us-ascii?Q?Hm0defnvHqFSBg/XoR8nBxWT4gy0k6dJa1B3Ie0rn4+7MFndI1PUSU7JO5sM?=
- =?us-ascii?Q?zZkw0eY5Ia9V0sNA6FUR43W0IFlFejH/mdEbSvNwWPOd6NlJqgHVKYDjclrb?=
- =?us-ascii?Q?TzCs2d+fWIj009m4ux6Wo6CisK3JqN1t/8AZxa/QUKMPQIrDg6xNjydq5aFB?=
- =?us-ascii?Q?jpSpd705ht6V2qaoXZx1PkLrcSW7/9akocmRdyxVT/Ppqb9W/9/I8YK/e7Lx?=
- =?us-ascii?Q?zhHaFOxz6y7F+0K+NOqhlSUwnUAl+c6mJbENOXDhFvdl7UiWBp21v25ixtuQ?=
- =?us-ascii?Q?Cf1liYZCmcezkojwjgbC9A8vEVnvuzwYOv/fQrVfIicIFGxU5TZU4wyXHhxY?=
- =?us-ascii?Q?anDyMAnZCbaYF4Y1rdaPG6eavvY58F9kBQWxfpOBs3qedEUK49k+DOhe0P/o?=
- =?us-ascii?Q?xFbQRzC+NPo7RpriNAD8wFeywf7+3WX4TyTTeAxua/UAQPxFioqmyz65m2Co?=
- =?us-ascii?Q?vI3LCA9tjH2dHrsiKpPi/WupABIb/RsB9HV0Av5GbZdqdlv4stYCPCb7hiFD?=
- =?us-ascii?Q?VQu7I4iwZ7PEcAYWuBSeV1rq1QHree4h5iPg54ZVtAldZ5/HocpeopLqho7H?=
- =?us-ascii?Q?1y/f7hIoO6CSYwm1VYIgWHbT24/qvzd792ihlf94v0CZZc2PzXt5bYzWQ70P?=
- =?us-ascii?Q?mkm7Yu314MOU4lDkafb1HO1TG2/PhH00R42QcF3KOCgivc9ys2IfYN3bgGg+?=
- =?us-ascii?Q?5eP5R3JSaGOnvuX12P4ICT3WBnhOGR2WJ15FwrAQchgOax5gmzw4zTvu7Ni4?=
- =?us-ascii?Q?sFZsTwUehteyvdPBDr/xJLFOv4UCnbHDIBGl9tP6yeSgNtH+8WRjWJCz+aYY?=
- =?us-ascii?Q?xW7syp++d4uoHyO3nDslDSVfRSDxBWZVq3dJEmCIKE3boDfTUjFzCDGUpnYO?=
- =?us-ascii?Q?i65ETrPaKgnDpAkHg1+6zQZXBgwVNsNvaZ2HAPI+4wE5Y2CE/8qgCfHfiZWZ?=
- =?us-ascii?Q?VraQ+IPW4gQlA4TrEmibRE+jpu3ooLrj+lMWJramqOLwW+X1Rm0B1w+Y7HRW?=
- =?us-ascii?Q?EbWiuLkHkCRTBTf52tC+QCyHbxvhGClEwpmlqHxfuzm2M+3jqHFA4J7cwlxr?=
- =?us-ascii?Q?BaME9mJsVFDe9I6sjw3jbpk0di/yaa//OtscQaQhG3RkM+6yvEgYp5jQLEXb?=
- =?us-ascii?Q?sIoIPld9Bm+UmAIhkc5rfnNnnOGDnCkGk4/+U6Fp1/rh0pqDzlSmM49YTYLS?=
- =?us-ascii?Q?R5vDTCykunghcAjnw/v9ab75ZwjcmM24EAvY4ZJfk4bQYnTgLnmCQfh59Qxt?=
- =?us-ascii?Q?Zb1DqkgDEQNYydUqkQvV4pQipXMBUbBn3ubwrcbXdA/27SUxS8xuYh0LU84L?=
- =?us-ascii?Q?KB/MMeLRQ1/P/IQTzN7OyWcntiOwkjUoKrqvJGrzldUNkRhx+YaFPcSd2GyV?=
- =?us-ascii?Q?J1OFVS5uOEP94aWOUtpyZtxNKoV8GZ2ziIqY3oqUZIN/K2IQgyu1Ecp+u2Da?=
- =?us-ascii?Q?U2y2+1wdO777TpqX7y6XvKRxR341jwCYYCDuVWhyuwYfrLYsI8zJkIOv39Bn?=
- =?us-ascii?Q?tFCdaGWN/A=3D=3D?=
+	=?us-ascii?Q?WxvEKZ5XKtoID8aj2glqsHNMD8GBDp6ZOr4Ab+mvB+HMe/CVh/GLTEwqY+gJ?=
+ =?us-ascii?Q?u80W9LDfENKCBLnzxePaXGzLPu8g0Fkr644aFRCjpyk6mCrZO0EpeuA3W1Nv?=
+ =?us-ascii?Q?QHxsvkPiS1eTh4C3InYqIVcQ1m9de4tZkMa5E3oIlgPwI5YOpVsVnfUciS75?=
+ =?us-ascii?Q?DrEJhVHE3DiSCr3caThpJanjO5KyJf1UEsEd/D7lrCwgMJbxSXqq6eoe/xUy?=
+ =?us-ascii?Q?cv6IwGrvJkwUS5qOkjKEcf82fETYNMMSaEp74VTkwXjSpRMV7zfqOdnukx2w?=
+ =?us-ascii?Q?ZogbIR86wBz+syrvAozOtiHc6UwrtlQO9lo3mVk0Vd/13jg6LHsBTIC02Q+9?=
+ =?us-ascii?Q?n+NgIoy2ZUPmK0fighCe2ccbcX1DtE/5q0qwTd0rWPpwJWEi6fxsb56asSZv?=
+ =?us-ascii?Q?AZOrqtzzVj0WKEBZERAOcVGNWxKX16MR77/eBLdo9kYelyijZvdST1vVkPEo?=
+ =?us-ascii?Q?KiYkRAlU+2zk9bnGcwpZo1f7W5fQ+S3bmolt1Al5TQu0DaVB7x4eyMWoeHWT?=
+ =?us-ascii?Q?nR3IZ4hVemGiJ8ze554o1Kwm/dWIyraeD7vlHjt80EXDIZXP8lYzHnlHOKgP?=
+ =?us-ascii?Q?wWFBISiVRstKEAkcJrpx9XB31c1wyDaNrZxbRhjfHwBllb8kH5N5r47KXLLP?=
+ =?us-ascii?Q?D1LvOeHUhOk4cYI7eLPTzSRKCRBoHON+pOVHUYmerK/X1JG4KccrEVudWy6h?=
+ =?us-ascii?Q?nc31gonS6a6jnFb53BVHBRhyBCJnD9xXNogXB3xdy5yyCdeApB4k+PPdMIv7?=
+ =?us-ascii?Q?T4OGvSvNcuCWnYmOXjR7Nka7C0nfRNBuPHtj1YH/a68i18LgQMBNf0LPi9sJ?=
+ =?us-ascii?Q?iAgsxGiR2xfy/kGnavvsoFyJU4NUop6CqFZGExz8H7U74mu0rZJ0v7kIVk9r?=
+ =?us-ascii?Q?H1KB0Pgiu1/vBnmdjBu3uPRuspPBuuBtWKjQrFE4GXqmrw0XQjLwkDwZge6A?=
+ =?us-ascii?Q?EBAo3kOzpFzsNA+Lk07yhuAvJQw6TGtKm+hdTsQVeXJ44oA0YibXXti5PtEq?=
+ =?us-ascii?Q?kdNXq/k/zJ9stiUR4HU3s1jz1KztWx1dEZA+l4c8nzNCclC4hQPo84aPlp7E?=
+ =?us-ascii?Q?JAStw6z0OC1WwlcOb0krIger3ISh6q6dB3Bklicm1+FYy3xInBfp0altnOf+?=
+ =?us-ascii?Q?AAgCwbFgZP8IN+pnGUPdWHKcM0KIBHFOO0vmBEn7nDmHKdXYw9mLDWBFI6dd?=
+ =?us-ascii?Q?4Xpd8BYc5RuWHpT/VJxD71DYw6eTfivYKckMtx03kmF8LJJx43zbgZfV1InI?=
+ =?us-ascii?Q?ysxWwcvV+F/XRg5gYFtXJ9bkkrHqMvFjCuPS/ieEm23JDRaXw9QJAWJ+vk3E?=
+ =?us-ascii?Q?CjcSxzGd46O+lMjjQSSmCalA+lnCBjY0DdkzXt9TGDPPpplGMFzFZ6GIAJpH?=
+ =?us-ascii?Q?gkqAds7LWTCztICcCkysiFSkOM46x+PIpdc7BcdStIynCheOdb0ilMj7wKCx?=
+ =?us-ascii?Q?b9ncblno1Jz0Lspd5mVbxo8disRb/HQT8YCF1CUJe53R/ul90LtqbsCexFtZ?=
+ =?us-ascii?Q?zzE+uVykoUpwtItH0kFSFpst0M0T4x/x8q5RjeOaCML6BJaQv24MZdsl7LSH?=
+ =?us-ascii?Q?onPqkV7TrOe7sfjtiVMEG2a0mFlW+gABjX4kr1jCazJCq+QhDBu2osmM+cKL?=
+ =?us-ascii?Q?fUcI5xacHjcdF4/1xPTcuhNwnHOlGBxCr754l7xoXEXJdLsNRDTF/Ht1oBUH?=
+ =?us-ascii?Q?2MG2F296QZYETtrCfJoi5bWD16/tjpNuril6reoXH7MJaxWUEBp1zW5ZEUAf?=
+ =?us-ascii?Q?bAEwCEBjkQ=3D=3D?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 661a7a9b-e4d2-4d67-12f3-08df57166ee2
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6c2b7b1b-196c-41b6-b64a-08df5716717c
 X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 23:36:37.3549
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 23:36:41.7115
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7TX/Qu6UFBtqsbZNSG6Zr8RDlUJf017Y/X5ZAF3T7e2wYoWXk19aywzWfV66aoeMFY7NQxNK/O+FrgE3DXDw3w==
+X-MS-Exchange-CrossTenant-UserPrincipalName: +UTa8U0xVh0+6LOTV+nlUjchpvMsvzdDD8OFM3W7GFh3vK9oKeWxufvhC+O7/haUCx6/zVCAxUfHH+2Jdj9K/Q==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB7698
 
-mtdpstore_notify_add() records the index of an MTD device whose name
-matches pstore_blk.blkdev before checking its size, erase size and write
-size, allocating its maps and registering it with pstore/blk. If one of
-these steps fails, cxt->index stays set and cxt->mtd stays NULL, as for
-a device that blkdev selects by its index. Removing that device, or
-unloading mtdpstore, then matches the index in mtdpstore_notify_remove()
-and mtdpstore_flush_removed() dereferences the NULL cxt->mtd:
+mtdpstore_notify_add() sets cxt->mtd only after register_pstore_device()
+returns, but the registration can already call the zone callbacks:
+pstore_register() reads the records when pstore is mounted, and an oops
+dump can be written once the dumper is registered. The callbacks then
+dereference the NULL cxt->mtd. Loading mtdpstore with pstore mounted:
 
   KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
-  RIP: 0010:mtdpstore_notify_remove [mtdpstore]
+  RIP: 0010:mtdpstore_block_isbad.constprop.0 [mtdpstore]
   Call Trace:
-   del_mtd_device [mtd]
-   del_mtd_partitions.cold [mtd]
-   mtd_device_unregister [mtd]
-   cleanup_mtdram [mtdram]
+   mtdpstore_read [mtdpstore]
+   pstore_get_records [pstore]
+   pstore_register [pstore]
+   register_pstore_device [pstore_blk]
+   mtdpstore_notify_add [mtdpstore]
 
-Act on removal only for the attached device. On a name match, clear the
-index instead of recording it: a recorded index would outlive a rejected
-device and select a later device given that index.
+Set cxt->mtd before the registration, once the device has passed every
+check and its maps are set up, and clear it when the registration fails,
+so that only a registered device counts as attached.
 
-Reproduced with mtdram under QEMU and KASAN; with this change the
-removal is quiet and a later matching device that passes the checks
-attaches.
+Reproduced with mtdram under QEMU and KASAN; with this change the device
+attaches, and an earlier dump is read back when mtdpstore is reloaded
+with pstore mounted.
 
-This patch depends on patch 1 of this series, without which removing a
-second matching device first leaves the attached one on freed maps.
+This patch depends on patch 1 of this series: without it, a second
+matching device would set cxt->mtd and clear it on -EBUSY while the
+first device stays registered.
 
 The bug was found and reproduced with an AI coding assistant (Claude Code).
 
@@ -191,36 +191,30 @@ Fixes: 78c08247b9d3 ("mtd: Support kmsg dumper based on pstore/blk")
 Cc: stable@vger.kernel.org
 Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
 ---
- drivers/mtd/mtdpstore.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/mtd/mtdpstore.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/mtd/mtdpstore.c b/drivers/mtd/mtdpstore.c
-index 55b5b8a9bc0d..4e09dc83711a 100644
+index 4e09dc83711a..ddb128a75c41 100644
 --- a/drivers/mtd/mtdpstore.c
 +++ b/drivers/mtd/mtdpstore.c
-@@ -388,10 +388,10 @@ static void mtdpstore_notify_add(struct mtd_info *mtd)
- 	if (cxt->mtd)
+@@ -437,13 +437,15 @@ static void mtdpstore_notify_add(struct mtd_info *mtd)
+ 	cxt->dev.zone.panic_write = mtdpstore_panic_write;
+ 	cxt->dev.zone.total_size = mtd->size;
+ 
++	/* pstore may read or write the device before registration returns */
++	cxt->mtd = mtd;
+ 	ret = register_pstore_device(&cxt->dev);
+ 	if (ret) {
++		cxt->mtd = NULL;
+ 		dev_err(&mtd->dev, "mtd%d register to psblk failed\n",
+ 				mtd->index);
  		return;
+ 	}
+-	cxt->mtd = mtd;
+ 	dev_info(&mtd->dev, "Attached to MTD device %d\n", mtd->index);
+ }
  
-+	/* blkdev names a device: stop matching it as an index */
- 	if (!strcmp(mtd->name, info->device))
--		cxt->index = mtd->index;
--
--	if (mtd->index != cxt->index || cxt->index < 0)
-+		cxt->index = -1;
-+	else if (mtd->index != cxt->index || cxt->index < 0)
- 		return;
- 
- 	dev_dbg(&mtd->dev, "found matching MTD device %s\n", mtd->name);
-@@ -527,7 +527,7 @@ static void mtdpstore_notify_remove(struct mtd_info *mtd)
- {
- 	struct mtdpstore_context *cxt = &oops_cxt;
- 
--	if (mtd->index != cxt->index || cxt->index < 0)
-+	if (mtd != cxt->mtd)
- 		return;
- 
- 	mtdpstore_flush_removed(cxt);
 -- 
 2.43.0
 
