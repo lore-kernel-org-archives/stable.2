@@ -1,58 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933878;
-	b=t1u08phW2EwLYPfdB1guhQQFXQ69dJwTjaBn+BqSQIx4PUMqaooLwQvOpeVfQzp2pWqt
-	 mARMkyIMIVE92KymP/wIrzzpkHgLAMGmXysgXarzFv1frpzv6LmB7uhKNO8mlB4x5c8dn
-	 dZ7NQlLURe6DNq6N6T8OW5gyml4dZ2cZWQl/6/J8EPp972rtzKgYseammDnLQR3o30g7/
-	 Dcv5yWgBsotnCvQDiQVJmZTkwymxp5p04DqblrWRK7LKD0jJGzJlKfA4o2QpHiunOehSG
-	 RdycoTgOko71OX5udcZrYKI7wP+1x/oVF1xp/IY/jpzAWG+xDA73uz9v6GBzPIdi2UA==
+	t=1796933883;
+	b=Pc90Qw6Otql1vOE0spfbyvb0smRKDs/yzkxREGXorUIk8DmTpXIHGJ2xhF3Sub2IWp4N
+	 S3OlrEi7nCMZemBbI6fZgnltqgQgQy/PJ0TySZLFSFkgkoJmCXmHbDcsrToilpcaujWty
+	 8aLIlxibEaDQkfE5LPfkBcPPDVCLPlYHurdRp3/RdFq3cIuz2D94TtqHxypxRojQCDSqD
+	 lLgkr/N4zmgVzuHWwO8pWi9vQZib0R6BTmE5uKmXG07OFuObr5sHOgRyricZ2SF2rM8zP
+	 1zV7KKzTQNiy+KXcDxoL29Rc1fSkHxBQQNEx7aTX8unNXE2epQRT1/EwYRdTA8gsw7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933878;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933883;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QTLFz5pv+1mid5OVrDpub1nV0yEkVlL/PXZmmlq0dzw=;
-	b=E84YXeXoGr9mqtboJXlxWWEjsxZlW3XcCiE0EH0IbpXhVM4yrdYo2K039EKrpsZqXaLl
-	 krbBlY/0pHvBIVj3NQbJTnwB8pyttBVK1mWpi3y3qqKaQ1jzze4SNRamxQUMjtBTwG3Bv
-	 ARMBQTY/KY17mYNw5zelJN1W19eF8xGXVmmWbVQMQi9RZfZc+kJvMfEufZhb9oeTqF9eA
-	 lldIHLY12AhAsPxLc7/UBEGxu4UZ7L4WUjZVtcE4h1WYv5r2s55jEsaD7SGy4fIcA9fag
-	 cIDYVXrs457ZULYKnXzzuKMtdO0FZ7QFqJwQ4SsJNRlY5r/Ft3CpXfNZL1o/eOBbrEg==
+	bh=xhSDOmNea0NAeFyNZR3NK2kLQi9pdVTzQyGj0WPUpng=;
+	b=REvLhKYUNjmYC8W5RaLJALsDKGf4TU0CkJEC2sf9KDM/3zo9xl9gGw3fleyrZ4+LrwPQ
+	 /wfUG9WR8AGVAAPT/YQMIAOH/LhpC40//w3SIP5Sby7bdxzPc+4idlXu2kCwPvERxWo5N
+	 ON1s4s5AeRigkCfaGogN0ZueLhBeJlVjHwbHvFYVcIysA035QJN0l4y0amuwPu8vGERs6
+	 55rStKRiqcFeSTlpxBHdBt8Lh+7mxIx7HrKJk9ZtgmWwoHj1/Tw/DWkFIZz+hz7kn+JzD
+	 LcUSVBDexld7PW4P/1a2mMsjBM6mtNofkueTwTPpfTwJ9ROYVorPvkmACYOuYyf46Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQk86daa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RKPdRi94;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BEF8606A325;
-	Thu, 10 Dec 2026 20:17:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33C49606A31D;
+	Thu, 10 Dec 2026 20:18:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQk86daa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE8801F00A13;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RKPdRi94
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BA601F00A14;
 	Thu, 10 Dec 2026 20:17:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933878;
-	bh=QTLFz5pv+1mid5OVrDpub1nV0yEkVlL/PXZmmlq0dzw=;
+	s=k20260515; t=1796933883;
+	bh=xhSDOmNea0NAeFyNZR3NK2kLQi9pdVTzQyGj0WPUpng=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mQk86daaeh3aHvs8rdxUnWU5OyHJSqiAKyktj0W++Gq7emS2u8PsM9s0l2e2UX4cI
-	 Sc7xysgTwmrNxoBj4rOIKLzNzg1tf6eCMagTgoZMyFrpAbsBwJspc/E0W4soBNYnYS
-	 mSiVfH5agUkWqKpSjyIZx3rqYVT4e2YM9hIWEuYi/EooarTyNrlTazuNyOZaw6JKBM
-	 c3r1dHXmLONwuNW4LT+NVs8C1WqmfXArIZa3vkXOmGT6KvojXhMLbsMMjgZmtyW+mA
-	 YBoV3q3j9gGChP2YhNIKu0K8bon9Do6/KWc80TOP0/Vbg2j2h75jt6Ipe5U6euNtQm
-	 2ppQAMdxtqy6A==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Stefan Achatz <erazor_de@users.sourceforge.net>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	linux-input@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [RESEND v2 05/10] HID: roccat: pyra: Resolve USB device from parent in actual_profile
-Date: Thu, 10 Dec 2026 20:16:16 +0000
-Message-ID: <20261210201714.3623433-6-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210201714.3623433-1-lee@kernel.org>
-References: <20261210201714.3623433-1-lee@kernel.org>
+	b=RKPdRi94WEiJ18ttSkV7BUsbrclOIQkyG9Zw0h9CFyp621ltq3P0Qdm/jMveQufx+
+	 yFRkC8RGkVaQpjwXaUBPdYHs8hbuBQP2Cxhw0AVMYzaaFTCZHDaCCkQZligxAVXqLl
+	 KpkUDI6CdztiKAkhwN1uPl+NIAE5Luff+Tubtk5jFpN4QXxb38piwCYeTIfV30HLye
+	 UH2XIiFRNaT8FIoR98IJFkNHW87YZQma7MNFMeYbsc0DqLUKtelES7eHDlBBg5QxGd
+	 l9ltiGO+n3iilb8AzMz6fiY3iemy5/sU4H4eRT/xq0lvM4rxvlBAn+MwmZ60KbiEGe
+	 FPQpJv3v+sLfA==
+From: Miguel Ojeda <ojeda@kernel.org>
+To: gregkh@linuxfoundation.org
+Cc: achill@achill.org,
+	akpm@linux-foundation.org,
+	broonie@kernel.org,
+	conor@kernel.org,
+	f.fainelli@gmail.com,
+	hargar@microsoft.com,
+	jonathanh@nvidia.com,
+	linux-kernel@vger.kernel.org,
+	linux@roeck-us.net,
+	lkft-triage@lists.linaro.org,
+	patches@kernelci.org,
+	patches@lists.linux.dev,
+	pavel@nabladev.com,
+	rwarsow@gmx.de,
+	shuah@kernel.org,
+	sr@sladewatkins.com,
+	stable@vger.kernel.org,
+	sudipm.mukherjee@gmail.com,
+	torvalds@linux-foundation.org,
+	Miguel Ojeda <ojeda@kernel.org>
+Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
+Date: Thu, 10 Dec 2026 21:17:48 +0100
+Message-ID: <20261210201748.47012-1-ojeda@kernel.org>
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+References: <20261210134023.226654407@linuxfoundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,46 +77,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pyra_sysfs_show_actual_profile() is a sysfs attribute callback on the
-roccat pyra class device, whose parent is the HID device and
-grandparent is the USB interface.  While it resolves pyra via
-dev->parent->parent, it passes dev directly to to_usb_interface(),
-casting the HID device to a USB device and passing the corrupted
-pointer into roccat_common2_receive() and usb_control_msg().
+On Thu, 10 Dec 2026 14:32:27 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
+>
+> This is the start of the stable review cycle for the 7.3.9 release.
+> There are 509 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+>
+> Responses should be made by Sat, 12 Dec 2026 13:39:21 +0000.
+> Anything received after that time might be too late.
 
-Walk up to dev->parent->parent first, matching
-pyra_sysfs_show_firmware_version().
+Boot-tested under QEMU for Rust x86_64, arm64 and riscv64; built-tested
+for loongarch64 and arm32:
 
-Fixes: be34380ef818 ("HID: roccat: cleanup of pyra module")
-Closes: https://sashiko.dev/#/bug/linux-070d5d7b-29ab-4451-90bf-175ada0a81e9
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/hid/hid-roccat-pyra.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Tested-by: Miguel Ojeda <ojeda@kernel.org>
 
-diff --git a/drivers/hid/hid-roccat-pyra.c b/drivers/hid/hid-roccat-pyra.c
-index 44c2b416f2db..b3dde2998850 100644
---- a/drivers/hid/hid-roccat-pyra.c
-+++ b/drivers/hid/hid-roccat-pyra.c
-@@ -290,11 +290,14 @@ static DEVICE_ATTR(actual_cpi, 0440, pyra_sysfs_show_actual_cpi, NULL);
- static ssize_t pyra_sysfs_show_actual_profile(struct device *dev,
- 		struct device_attribute *attr, char *buf)
- {
--	struct pyra_device *pyra =
--			hid_get_drvdata(dev_get_drvdata(dev->parent->parent));
--	struct usb_device *usb_dev = interface_to_usbdev(to_usb_interface(dev));
-+	struct pyra_device *pyra;
-+	struct usb_device *usb_dev;
- 	struct pyra_settings settings;
- 
-+	dev = dev->parent->parent;
-+	pyra = hid_get_drvdata(dev_get_drvdata(dev));
-+	usb_dev = interface_to_usbdev(to_usb_interface(dev));
-+
- 	mutex_lock(&pyra->pyra_lock);
- 	roccat_common2_receive(usb_dev, PYRA_COMMAND_SETTINGS,
- 			&settings, PYRA_SIZE_SETTINGS);
--- 
-2.56.1.987.g2ec0ab4260-goog
+Thanks!
 
+Cheers,
+Miguel
