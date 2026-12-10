@@ -1,58 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916902;
-	b=4Hq4ojMRvdUhF7+6wCaxLaZ47DdP/Eq9r3Je4u1cbu+mU8eH5nO4fjoPg4/R6g6goF27
-	 jnAUE2n0E2iD6PkHa1f0/yuuvtt6xa4TrVy8wIrOcKFXvymhhPU5+VRuKx+Uy0ljjc6YG
-	 08pm1DRjPzCfazr+D7VvXyrXcty4pAq9cnznU6dbbrDE9Ho/ThbqoOAT+ytORHpDTbf7e
-	 /fplFg979mysARNs53iteTRtU3bBmM3/DcuuL0ksB006zie8jnIsadG3Qm/cZyJvhjzwZ
-	 NYa/sYcnd3G23PhoDSpddIYGgOkk+ffRzn/8CUKZAgY4DTKv+2PWBb/S2DZ1XnBg4Ow==
+	t=1796916904;
+	b=Mtb+4kSruCErPD2ZrA1oNG3qAcZguX2jOjmVGXMaK/j0y6Pms51BLt3b+LvCZWJbEmmB
+	 m8Ei+SxsAQSA02pBjbKhya158pXk4h33q5475drucA1jmyRnIll/RuVeyErLNh6z1abfl
+	 bOJQJ9ehh31IXUGdfW75SE23zvYjERbY3bPJ9fL5Qk67blbrAuphqn8cwMD9UJG11lVSA
+	 GnPXLUFlk/ortvBKnkXqR29CstD50u05WXgfBFZguPjFzGAGNPSxCTxHHv0IB4tRkTkmq
+	 iAfuyuvraluAQOSUYlUiykWNFn+4psf1HMLq4v++F2w6KeNwpnVBQErT0YjwD/U6akg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916902;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ukGpuSkY4R59VfOOUmMi9kCRwdRHgwxvtmBj/07l7i0=;
-	b=0MjDDD+wQac4WOkQ8rdDzZ6rp1ursrfTYYJ3CN+ohrnqYqx/9KKevCOkTJxwNh/70ZKw
-	 Lb68m8DowE3D8/LQslvi5WgTIHQ/9LMMnxOtJDz7KBnp7Br0p/H77UDxjiH6y+spxvqKJ
-	 IWz4li5P/ymYQMBmU5brXYcZF0Av51SsbV1i8a6JUOsFRX7SP7DBWcbxltpPnuCiWI8Pt
-	 NCIcN16Jjysvq3cSsMBPyNdZZZvKXjNpkbxhBJT95/UxrmfFQTT99DNKlq4xB6ZgB9QyS
-	 60oU0AIGf/X9+Os7r6hoJtPD5It5LTkCagYLS+0DjI7/9ry8617pPdm+9uGJ26th1Sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916904;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=ZnsGEk7hWg3pxVArXTDVCOSGGVZgSHDlUljzPQPjvIE=;
+	b=tymeGjLiIKK4fYyCrTtj2T34b6GglNDMQtrouANIaCa0G+w7wepR20osa3EwAFl4acbA
+	 Het0fFe01iCo2G0BJgKgDjFuIUoDnOpiwv7FHZVy4MahqqmTHNQZkgmSddSiNZoolbc3X
+	 vs7XLrAJwkPqFbn9GKHygqRvrh9kj/ZleOmP+m0Du3gYwzXQkEj7SmgmyrOm5AG6hsFNo
+	 YfgWdF8d2mkaNBotLIuIqT0rYb6R165GxNWZa7hG8SVuEq/pG9F07S2KbgkwC1IG+xWgf
+	 FnySwxnN1leO3bs4okfEws6M7UKGbgZqua2Qw1RELCfxzh04vj6da/2eNtbvmZqZ4aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Pf9DVm/y";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ja+Jgu96;
+	arc=none smtp.remote-ip=195.10.208.50
+Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1B97606A686;
-	Thu, 10 Dec 2026 15:35:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1FBB606A325;
+	Thu, 10 Dec 2026 15:35:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1FBB606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pf9DVm/y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 127291F00A17;
-	Thu, 10 Dec 2026 15:35:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916902;
-	bh=ukGpuSkY4R59VfOOUmMi9kCRwdRHgwxvtmBj/07l7i0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pf9DVm/ySPr0cRkfWAtLv0ENq6IU9turo3fKbVSilFgbjZyXUQgIzztUBxCTgVtMX
-	 nOBojY1nb8iWUI61GN9h8ojwczVtJWSgEwY1rTwc7Et5p3y72ZTvK2Mu/D3xBdrYIM
-	 gzSEqVbVCxuEA+iOIt8cvoZdLJZOn0gTSSBsLXwc=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 040/443] KVM: arm64: vgic: Linearise AP list pruning process
-Date: Thu, 10 Dec 2026 14:34:03 +0100
-Message-ID: <20261210134020.883724783@linuxfoundation.org>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ja+Jgu96
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jlcGD1JNXz9sT5;
+	Thu, 10 Dec 2026 16:35:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796916900;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ZnsGEk7hWg3pxVArXTDVCOSGGVZgSHDlUljzPQPjvIE=;
+	b=ja+Jgu96M3v88vHLXHUW9S/1ZN8llzu794z7pG+oWo8f5rGlj7rFzj8ttnQdM+G1HnF0wV
+	lzyZq3BSv8sdLj5L6n8syAkJrwgUzSLm3D5Jsqdr63Hy94VhD+n96N6b6xYv9YhrRrlb1U
+	0cQmn+qPQHnOpAVhJOGC0m3TVXcmh7OvZNBStK8QVKUYRFl9XRROocc4enjHxXCTWK9IVT
+	1rd70gVw/u+1iYa4kOT2ddlZl/OCQRsDgrN6IXgNwSGtkqzjm1qRZUhsXi7vKsDN+7hqXb
+	bOAv8yVyhWWvAs3XxvNQTd31mIxddrLvdqes2z4Un/FqlmIh9pzwnPTUTe319w==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Joe Damato <joe@dama.to>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Auhagen <sven.auhagen@voleatech.de>,
+	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v8 4/6] igb: keep the stack's Rx queues that still have an XSK pool
+Date: Thu, 10 Dec 2026 16:34:46 +0100
+Message-ID: <20261210153450.1913294-5-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-References: <20261210134019.829754986@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+In-Reply-To: <20261210153450.1913294-1-antonio@mandelbit.com>
+References: <20261210153450.1913294-1-antonio@mandelbit.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,241 +98,104 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jlcGD1JNXz9sT5
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+When igb lowers its queue counts by itself, after a fallback from MSI-X
+to MSI on resume or when enabling VFs, xsk_get_pool_from_qid() doesn't
+find the pool of a socket bound to a removed queue anymore. Disabling
+it then fails ("Failed to disable zero-copy!") and the pool's DMA
+mappings are never unmapped.
 
-------------------
+ethtool refuses to remove a queue that still has an XSK pool, but igb
+can't refuse a VF enable or a resume fallback. Keep the real Rx queue
+count up to the highest queue that still has a zero-copy XSK pool
+instead, so that the pool can still be disabled, and lower it at the
+next open. Copy mode pools don't need the driver to be disabled. The
+Tx count follows the device: an XSK pool is always bound to both an Rx
+and a Tx queue, and the lookup finds it through the Rx one.
 
-From: Marc Zyngier <maz@kernel.org>
+Tested with the 82576 emulated by QEMU and a zero-copy AF_XDP socket,
+bound to queue 2 when enabling a VF, and to queue 1 across a runtime
+resume forced to use MSI with a single queue (with a test hook): closing
+it warned and leaked before, not anymore.
 
-commit 504fa43c028d491fd772eb9c264d56bd68a75460 upstream.
-
-The algorithm used to prune IRQs sitting in the AP list has a quadratic
-complexity, as any concurrent change in the list results in a restart of
-the processing. The locking is also rather complicated, as we have to
-take the locks for both source and target vcpus, plus the per-irq lock.
-
-While this has served us well so far, people are finding new and amusing
-ways to abuse the locking and perform a DoS on the host. Not fun.
-
-Instead, switch to a linear approach where potentially moved IRQs are
-taken off the AP list and then dispatched onto their new targets. This
-simplifies the locking (only one vcpu lock at any given time), and only
-the interrupts that have been changed during that process are evaluated
-again. This allows the pruning process to converge much quicker.
-
-[maz: locking/freeing adapted to the older code base]
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-Reviewed-by: Oliver Upton <oupton@kernel.org>
-Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
+Cc: stable@vger.kernel.org # 6.14+
+Reported-by: Janis Edvarts Lacis <janislacis06@gmail.com>
+Closes: https://lore.kernel.org/netdev/xupy6jbpnziq2qji54zjbvm7neggrwkxg3sfrhlolmrd6ysifl@zptk6ynkbu5f/
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
 ---
- arch/arm64/kvm/vgic/vgic.c | 156 +++++++++++++++++++------------------
- 1 file changed, 80 insertions(+), 76 deletions(-)
+v8: the comment in __igb_open() mentions the kept Rx queues (Sashiko)
+v7: no changes
+v6: only zero-copy pools keep a queue: copy mode pools don't need the
+driver to be disabled (Sashiko); dropped Janis's Reviewed-by
+v5: new patch (Janis)
 
-diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
-index 7c49b113b1f60..a5c63b7f59353 100644
---- a/arch/arm64/kvm/vgic/vgic.c
-+++ b/arch/arm64/kvm/vgic/vgic.c
-@@ -610,6 +610,26 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsigned int intid, void *owner)
- 	return ret;
+ drivers/net/ethernet/intel/igb/igb_main.c | 35 ++++++++++++++++++-----
+ 1 file changed, 28 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index 3a794a8..94c8b83 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -4129,6 +4129,29 @@ static int igb_sw_init(struct igb_adapter *adapter)
+ 	return 0;
  }
  
-+/*
-+ * This helper checks the target *and* does the laundry, nuking the irq off
-+ * the ap_list when necessary, and doing the refcount drop on LPIs. -ENOENT
-+ * is returned when LPI release is warranted.
++/* ethtool refuses to remove a queue that still has an XSK pool. igb can't
++ * refuse when it lowers its queue counts by itself, so keep the stack's Rx
++ * queue instead, or a zero-copy pool couldn't be disabled anymore: lower the
++ * count once it's gone, at the next open.
 + */
-+static struct kvm_vcpu *vgic_predict_target(struct kvm *kvm, struct vgic_irq *irq)
++static int igb_set_real_num_queues(struct igb_adapter *adapter)
 +{
-+	struct kvm_vcpu *target;
++	struct net_device *netdev = adapter->netdev;
++	unsigned int rxq = adapter->num_rx_queues;
++	struct xsk_buff_pool *pool;
++	unsigned int i;
 +
-+	lockdep_assert_held(&irq->irq_lock);
-+
-+	target = vgic_target_oracle(irq);
-+	if (!target) {
-+		list_del(&irq->ap_list);
-+		irq->vcpu = NULL;
++	for (i = netdev->real_num_rx_queues; i > rxq; i--) {
++		pool = xsk_get_pool_from_qid(netdev, i - 1);
++		if (pool && pool->umem->zc) {
++			rxq = i;
++			break;
++		}
 +	}
 +
-+	return target;
++	return netif_set_real_num_queues(netdev, adapter->num_tx_queues, rxq);
 +}
 +
- /**
-  * vgic_prune_ap_list - Remove non-relevant interrupts from the list
-  *
-@@ -621,109 +641,93 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsigned int intid, void *owner)
- static void vgic_prune_ap_list(struct kvm_vcpu *vcpu)
+ static void igb_link_queue_napis(struct igb_adapter *adapter)
  {
- 	struct vgic_cpu *vgic_cpu = &vcpu->arch.vgic_cpu;
-+	DECLARE_BITMAP(pend_map, VGIC_V3_MAX_CPUS) = {};
-+	DECLARE_BITMAP(kick_map, VGIC_V3_MAX_CPUS) = {};
-+	struct kvm_vcpu *irq_target;
- 	struct vgic_irq *irq, *tmp;
-+	LIST_HEAD(culling_list);
-+	int i;
+ 	int i;
+@@ -4151,9 +4174,7 @@ static void igb_rtnl_resume_task(struct work_struct *work)
+ 	pm_runtime_get_sync(&adapter->pdev->dev);
+ 	if (!test_bit(__IGB_DOWN, &adapter->state) &&
+ 	    netif_running(adapter->netdev)) {
+-		if (netif_set_real_num_queues(adapter->netdev,
+-					      adapter->num_tx_queues,
+-					      adapter->num_rx_queues))
++		if (igb_set_real_num_queues(adapter))
+ 			netdev_err(adapter->netdev,
+ 				   "error setting real queue count\n");
+ 		igb_link_queue_napis(adapter);
+@@ -4220,12 +4241,12 @@ static int __igb_open(struct net_device *netdev, bool resuming,
+ 	if (err)
+ 		goto err_req_irq;
  
- 	DEBUG_SPINLOCK_BUG_ON(!irqs_disabled());
- 
--retry:
- 	raw_spin_lock(&vgic_cpu->ap_list_lock);
- 
- 	list_for_each_entry_safe(irq, tmp, &vgic_cpu->ap_list_head, ap_list) {
--		struct kvm_vcpu *target_vcpu, *vcpuA, *vcpuB;
--		bool target_vcpu_needs_kick = false;
--
- 		raw_spin_lock(&irq->irq_lock);
--
- 		BUG_ON(vcpu != irq->vcpu);
- 
--		target_vcpu = vgic_target_oracle(irq);
--
--		if (!target_vcpu) {
--			/*
--			 * We don't need to process this interrupt any
--			 * further, move it off the list.
--			 */
--			list_del(&irq->ap_list);
--			irq->vcpu = NULL;
--			raw_spin_unlock(&irq->irq_lock);
--
--			/*
--			 * This vgic_put_irq call matches the
--			 * vgic_get_irq_kref in vgic_queue_irq_unlock,
--			 * where we added the LPI to the ap_list. As
--			 * we remove the irq from the list, we drop
--			 * also drop the refcount.
--			 */
--			vgic_put_irq(vcpu->kvm, irq);
--			continue;
--		}
--
--		if (target_vcpu == vcpu) {
--			/* We're on the right CPU */
-+		/*
-+		 * We skip the processing of an irq in a few cases:
-+		 * - the irq is on the correct target: nothing to do.
-+		 * - the target is NULL: vgic_predict_target() will have
-+		 *   culled the irq from the ap_list.
-+		 * - we get an error back: the LPI has been deleted.
-+		 */
-+		irq_target = vgic_predict_target(vcpu->kvm, irq);
-+		if (irq_target == vcpu || IS_ERR_OR_NULL(irq_target)) {
- 			raw_spin_unlock(&irq->irq_lock);
-+			if (!irq_target)
-+				vgic_put_irq(vcpu->kvm, irq);
- 			continue;
- 		}
- 
- 		/*
--		 * This interrupt looks like it has to be migrated,
--		 * make sure it is kept alive while locks are dropped.
-+		 * Snapshot the vcpus to visit (more may be added later),
-+		 * and move the IRQ onto the culling list.
- 		 */
--		vgic_get_irq_kref(irq);
--
-+		__set_bit(irq_target->vcpu_id, pend_map);
-+		list_move_tail(&irq->ap_list, &culling_list);
- 		raw_spin_unlock(&irq->irq_lock);
--		raw_spin_unlock(&vgic_cpu->ap_list_lock);
--
--		/*
--		 * Ensure locking order by always locking the smallest
--		 * ID first.
--		 */
--		if (vcpu->vcpu_id < target_vcpu->vcpu_id) {
--			vcpuA = vcpu;
--			vcpuB = target_vcpu;
--		} else {
--			vcpuA = target_vcpu;
--			vcpuB = vcpu;
--		}
-+	}
- 
--		raw_spin_lock(&vcpuA->arch.vgic_cpu.ap_list_lock);
--		raw_spin_lock_nested(&vcpuB->arch.vgic_cpu.ap_list_lock,
--				      SINGLE_DEPTH_NESTING);
--		raw_spin_lock(&irq->irq_lock);
-+	raw_spin_unlock(&vgic_cpu->ap_list_lock);
- 
--		/*
--		 * If the interrupt is still ours and its affinity has
--		 * been preserved, move it around. Otherwise, it means
--		 * things have changed while the interrupt was unlocked
--		 * (it may even have been taken off the list with its
--		 * affinity left untouched), and we need to replay this.
--		 *
--		 * In all cases, we cannot trust the list not to have
--		 * changed, so we restart from the beginning.
--		 */
--		if (irq->vcpu == vcpu && target_vcpu == vgic_target_oracle(irq)) {
--			struct vgic_cpu *new_cpu = &target_vcpu->arch.vgic_cpu;
-+retry:
-+	BUG_ON(bitmap_empty(pend_map, VGIC_V3_MAX_CPUS) != list_empty(&culling_list));
- 
--			list_del(&irq->ap_list);
--			irq->vcpu = target_vcpu;
--			list_add_tail(&irq->ap_list, &new_cpu->ap_list_head);
--			target_vcpu_needs_kick = true;
--		}
-+	for_each_set_bit(i, pend_map, VGIC_V3_MAX_CPUS) {
-+		struct kvm_vcpu *target = kvm_get_vcpu_by_id(vcpu->kvm, i);
- 
--		raw_spin_unlock(&irq->irq_lock);
--		raw_spin_unlock(&vcpuB->arch.vgic_cpu.ap_list_lock);
--		raw_spin_unlock(&vcpuA->arch.vgic_cpu.ap_list_lock);
-+		guard(raw_spinlock)(&target->arch.vgic_cpu.ap_list_lock);
- 
--		vgic_put_irq(vcpu->kvm, irq);
-+		list_for_each_entry_safe(irq, tmp, &culling_list, ap_list) {
-+			raw_spin_lock(&irq->irq_lock);
- 
--		if (target_vcpu_needs_kick) {
--			kvm_make_request(KVM_REQ_IRQ_PENDING, target_vcpu);
--			kvm_vcpu_kick(target_vcpu);
-+			/*
-+			 * Check again, now that we hold all the locks.  If
-+			 * the irq has been moved again, leave it for later.
-+			 */
-+			irq_target = vgic_predict_target(vcpu->kvm, irq);
-+			if (IS_ERR_OR_NULL(irq_target)) {
-+				raw_spin_unlock(&irq->irq_lock);
-+				vgic_put_irq(vcpu->kvm, irq);
-+				continue;
-+			}
-+			/* Catch a potential affinity change */
-+			if (irq_target != target) {
-+				raw_spin_unlock(&irq->irq_lock);
-+				__set_bit(irq_target->vcpu_id, pend_map);
-+				continue;
-+			}
-+
-+			irq->vcpu = target;
-+			list_move_tail(&irq->ap_list, &target->arch.vgic_cpu.ap_list_head);
-+			__set_bit(target->vcpu_id, kick_map);
-+			raw_spin_unlock(&irq->irq_lock);
- 		}
- 
--		goto retry;
-+		__clear_bit(i, pend_map);
+-	/* Notify the stack of the actual queue counts. This needs RTNL: on
+-	 * runtime resume igb_rtnl_resume_task() does it.
++	/* Notify the stack of the queue counts, keeping Rx queues that still
++	 * have an XSK pool. This needs RTNL: on runtime resume
++	 * igb_rtnl_resume_task() does it.
+ 	 */
+ 	if (rtnl_held) {
+-		err = netif_set_real_num_queues(netdev, adapter->num_tx_queues,
+-						adapter->num_rx_queues);
++		err = igb_set_real_num_queues(adapter);
+ 		if (err)
+ 			goto err_set_queues;
  	}
- 
--	raw_spin_unlock(&vgic_cpu->ap_list_lock);
-+	/* Leftovers? Same player shoot again! */
-+	if (unlikely(!list_empty(&culling_list)))
-+		goto retry;
-+
-+	for_each_set_bit(i, kick_map, VGIC_V3_MAX_CPUS) {
-+		irq_target = kvm_get_vcpu_by_id(vcpu->kvm, i);
-+		kvm_make_request(KVM_REQ_IRQ_PENDING, irq_target);
-+		kvm_vcpu_kick(irq_target);
-+	}
- }
- 
- static inline void vgic_fold_lr_state(struct kvm_vcpu *vcpu)
 -- 
-2.53.0
-
-
+2.56.1
 
