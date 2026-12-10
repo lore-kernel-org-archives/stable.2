@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925269;
-	b=uhYCDQrUzxs1PuQ2E1j6s/X+uapnrk89RvlYGVL3aJ09s62J9FenuXEhX2s1upJ1qt2a
-	 VpIpuI+Dq9KeUAmMUt4aClr3WyTLH9kBAsG2mBuZ8WQWjRRcP8l2+km2AAmhUb1usvqvq
-	 AZeomAwc2gVXaUv/1PvxL+OMjlD1IQFL0Tzpa1JJ6Ede7eoixUt0fFcNTW2HHxccInUwQ
-	 kBVkmdcZHjXrpZKZQ3aCsEWNk1PDKyXEuxIDzfeCAD1xaI7mxxGh0/5W/22FhDJuLg3QJ
-	 e0MXGSyTYH4cAInnVk7LE5Jrf5RX0R0tdB7maplwu+OO+24ardabfSTWIjXP21a0DjA==
+	t=1796925389;
+	b=bn3Ku3P/4LqJ7SVQG8hp5HvhG/egmDf6LlxNmAxI4RN6mCP7CWr2JVsOVRFHxdWRdwIT
+	 lDUw39ulx2cc7N45Tl0zZSbHH7NH1Ohdx64wKSCO7lnbHnz+zACdyNf+OexK/7cnBueIU
+	 GyTEwxGoEO2s8/hR6DfG9E4wVDNd1rDSu6OhpZR9IGWI3YMcpZs8q1+nPzP/Ore7VQQoE
+	 M+gs2fFR2iR9a/t7NZx2mqZw8g6E2XwQ0oHrm7FXtds9zQnVBn3cGoh++OqbPviJWLOhN
+	 GWySbTI0NSGQyI/10wZjMn4H9VqiP3ogwxJ7tKTQrVbc07aXYf+wlB0r7hOkjw8C3pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925269;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/ZB359qppEY8mrdAAq9B2RdjvvrL034uhs6waamwKG8=;
-	b=5R0POTrvuBRzAO69735djRuawdkyv+2+0YDODMVoWlik8MyZpq7J5GvuG35C//oOVsPT
-	 +r2aSnbh4Ihfw9D42XvWvRWOuePlgoKYvzghkinvkpz+uiznIDpRKUWCf9bKOIcUz7iKC
-	 PX8/L9fraGVCjreMs6U16hW66DWbOVY7stuo2CJA1KeSPFu1sD3Jeohh5o42yfTeFok/9
-	 miw3mgSEsxdnbkyecRx8yqvO1B+oNcPLrPlEtdg6wikzmnCFjuO05CegUlRpmYwCSoGL5
-	 HptpCz3HpMtRygncCFvxSBSjbBpuztLCcRt8r30tvfwxlkCcSlrHPJ4vgADYMi4A8dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925389;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=scwlp4x+zNYyv3i7W40vpByKzJQKJtGDR9fr2k7Mduw=;
+	b=GLgtME9t+HRPZspYADuWubV+7KM5da2nV5aUnhALoRzD/OX9ZBvJq8OF6F4+3iUwW+kS
+	 9M8/6P3urTS1X536q9t6CZSnwECdoxFIzkKa5vVoyxcPv3ocJ1e6lEIb6ab/de+zWd7pE
+	 2Hr1Hv6Qk0AUQAUKhLRhKEMnLmIoddnpeCnCQfE2HzXjMXkll8L0m8JAY1HHgr6zM39fP
+	 kkehSmVHmun09EtCHK9/YoJxP5JlYrcrgRAUMKM0bZvs1Gi607cw7ogOFJMXkDWT+lbZr
+	 xefzazygbzqcmoFK0ysSiJXWUDKSu955gqRxOaH2Gwm8IAqNPTcKy0OsuXXdxIe2NEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcHnOXL2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ksg/LzTC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D0AA606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 17:54:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9594606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 17:56:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcHnOXL2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CE811F00A10
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 17:54:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksg/LzTC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CE2D1F0092B;
+	Thu, 10 Dec 2026 17:56:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796925269;
-	bh=/ZB359qppEY8mrdAAq9B2RdjvvrL034uhs6waamwKG8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=XcHnOXL2HY3UyWPlFEy9jGrKav18skI/yyMeX9ZS8L1TQwEunDO/R+4ExLHNRWCGY
-	 ugEHTdXJewxPnUoZSxnpqQoiYGYSvyr6ITs63jDLEyFx/PV6Hw1XJYBiMas4rIVQV0
-	 RYSxQA1k+enExCCDnF+9C1RGRNFh1GiNEvVWZBLEgVqkgPUG2QkDx8PORADT8Zfeys
-	 Ms8Jiu4Tep+e91SYWrS3+AeN68KxL7YuSERoTZggNSZnp2BwO1rPGvv4PMr9m91reu
-	 OKzMxkyGMcsf1kzaEohukQOccQZPZfe2O1lkpTgcTs9OEmDebMCIHfiFK5a824qkuB
-	 E2U1Le5bsRXdg==
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c55410acdb0so15996066b.1
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:54:29 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEiXRmoTshvHdzY4XyhYchkOIhKVWfAulwp/Xh5Wo2vYtUd7O8MmqS9mADPbHqCYgG3WDli7VE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRb1soeQTR3Gb0U7yvqTbdMbVguH7q3/m0y8YUsSZ1jwvwBDA8
-	BoKHzg2RxmcvD7IifCNihXMKqSbtNZmtBMEp3CEravwwIQE0V6PvALnxBp/DplkalE0gQsoay07
-	3ROQmyhUyCYnMEzveU15bVpFKAzhO3aM=
-X-Received: by 2002:a17:907:96a1:b0:c55:699c:f193 with SMTP id
- a640c23a62f3a-c55961d5963mr489081866b.48.1796925267986; Thu, 10 Dec 2026
- 09:54:27 -0800 (PST)
+	s=k20260515; t=1796925388;
+	bh=scwlp4x+zNYyv3i7W40vpByKzJQKJtGDR9fr2k7Mduw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ksg/LzTCtdawWee5clyuYjgsXX5yYlPZitRsRrtEQYZ6bW96SLRENsvqTtrznd/5z
+	 wcCBIYYDMSUu3iGxe39/rg5SSOqC3Xz90vpywin/ZRgNJtRR+912ZfRDQrGtT5pkZw
+	 e46boskT5YW8lL+TUULLg0OHA/K/T85zGpqvcLf0BsQsTlMA2J2FODOJx1+J09G3QY
+	 zqB4nldPnjEDWP9Ks1ptwkZt/ATy3X++YojTu6ZglVv1KqZYg4wRz5LGG2u67QngEX
+	 dX6jdz5bDm/SfAd460XpBzSAwsBJUS/rcKLXUvpO9rM7wuzF8msL/1INZsNEpI6M0b
+	 hppvl4fc6obnA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
+	stable <stable@kernel.org>,
+	"Claude Opus 5.5" <noreply@anthropic.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] usb: dwc3: fix use of destroyed dwc->connect_mutex on gadget exit
+Date: Thu, 10 Dec 2026 12:56:26 -0500
+Message-ID: <20261210175615.3989855-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121055-legibly-remindful-d6c9@gregkh>
+References: <2026121055-legibly-remindful-d6c9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,127 +62,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207180843.920630-1-yosry@kernel.org> <axrNLG6x8tLxjYdB@seanjc-mac.roam.internal>
- <CAO9r8zNpM31FuTdWgBFq-=dvn-ME_ShQoqKoedZocjZ79mrxyA@mail.gmail.com> <axrgvdtgxSQ7GGlj@seanjc-mac.roam.internal>
-In-Reply-To: <axrgvdtgxSQ7GGlj@seanjc-mac.roam.internal>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 10 Dec 2026 09:54:14 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNX-QgNr8=gRcXwzvTd2egDbDH=mFR5VEUqUXNzSoZvYA@mail.gmail.com>
-X-Gm-Features: Aa3M54oHvUMyNztPdgjyMUPCcP7EgEUNxzzxaIUwrgJdXr5yGNMSvj_mbY8FHno
-Message-ID: <CAO9r8zNX-QgNr8=gRcXwzvTd2egDbDH=mFR5VEUqUXNzSoZvYA@mail.gmail.com>
-Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
- and VM migration
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Nathan Tempelman <natet@google.com>, 
-	Peter Gonda <pgonda@google.com>, Marc Orr <marcorr@google.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 9:26=E2=80=AFAM Sean Christopherson <seanjc@google.=
-com> wrote:
->
-> On Thu, Dec 10, 2026, Yosry Ahmed wrote:
-> > > > Since sev_vmcbs[] can now be written/read concurrently from remote =
-CPUs,
-> > > > use READ_ONCE()/WRITE_ONCE() for accesses.
-> > > >
-> > > > Note that resetting the tracked VMCB pointers is always safe. It ca=
-n
-> > > > cause extra TLB flushes, but never missing a flush.
-> > > >
-> > > > Fixes: 54526d1fd593 ("KVM: x86: Support KVM VMs sharing SEV context=
-")
-> > > > Fixes: b56639318bb2 ("KVM: SEV: Add support for SEV intra host migr=
-ation")
-> > > > Cc: stable@vger.kernel.org
-> > > > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
-> > > > ---
-> > > >  arch/x86/kvm/svm/sev.c | 36 ++++++++++++++++++++++++++----------
-> > > >  1 file changed, 26 insertions(+), 10 deletions(-)
-> > > >
-> > > > diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-> > > > index f91a477fbbbbb..d71856b8d3235 100644
-> > > > --- a/arch/x86/kvm/svm/sev.c
-> > > > +++ b/arch/x86/kvm/svm/sev.c
-> > > > @@ -320,19 +320,30 @@ static unsigned int sev_get_asid(struct kvm *=
-kvm)
-> > > >       return to_kvm_sev_info(kvm)->asid;
-> > > >  }
-> > > >
-> > > > -static void sev_asid_free(struct kvm_sev_info *sev)
-> > > > +static void __sev_clear_asid_vmcb_tracking(unsigned int asid, stru=
-ct vmcb *vmcb)
-> > > >  {
-> > > >       struct svm_cpu_data *sd;
-> > > >       int cpu;
-> > > >
-> > > > +     for_each_possible_cpu(cpu) {
-> > > > +             sd =3D per_cpu_ptr(&svm_data, cpu);
-> > > > +             if (!vmcb || READ_ONCE(sd->sev_vmcbs[asid]) =3D=3D vm=
-cb)
-> > > > +                     WRITE_ONCE(sd->sev_vmcbs[asid], NULL);
-> > >
-> > > Doesn't this need to be an atomic RMW?  If the assertion it that ther=
-e can be
-> > > concurrent writes, then the READ_ONCE() can effectively get a false p=
-ositive.
-> > > If the "resetting the tracked VMCB pointers is always safe" is assert=
-ing that
-> > > clobbering the cache is functionally ok, then plumbing in the @vmcb i=
-s a
-> > > performance optimization that can and should go on top, especially si=
-nce it
-> > > sounds like that code is buggy.  Or we can just drop the optimization=
- entirely,
-> > > which honestly probably has my vote.
-> >
-> > I had it without the optimization first, and Sashiko (locally) shouted
->
-> This is why I dislike off-list review, even when it comes from agents.  I=
- get that
-> people want to avoid posting broken code (I am one of those people), but
->
-> > at me for how awful I am for clearing sev_vmcbs[] redundantly for
-> > every single vCPU being destroyed. I thought about it for a bit, and
-> > naturally made the decision that you wouldn't agree with (as usual).
-> >
-> > It is an optimization, but it fixes a "regression" introduced by this
-> > patch, which is why I didn't add it separately. Previously
-> > sev_asid_free() was called once per VM and cleared sev->vmcbs[asid] on
-> > all pCPUs.
->
-> > Now, it's called on every vCPU destruction
->
-> Why?  I don't understand why the fix isn't:
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-I think there's a window where the VMCB is freed but sev_vmcbs[]
-didn't clear the pointer yet, and if the freed page is re-allocated as
-a VMCB it can miss an ASID flush in the meantime. This can only happen
-if the ASID is the same, so potentially with mirroring or something
-like that. Maybe VM#1 is mirrored by VM#2, VM#1 gets destroyed while
-VM#2 is being mirrored again? I don't understand SEV enough to know
-what is possible. I do it on vCPU freed because that's when the VMCB
-is freed and can be reused.
+[ Upstream commit b2fdb6d0bb146b84479262492cc94796b4d528a6 ]
 
-New mirrors should flush on the first VMRUN as last_vmentry_cpu =3D -1,
-and new migrations should be handled by the new call in
-sev_migrate_from(). So maybe it's safe to just do it once in
-sev_vm_destroy().m
+dwc3_gadget_exit() destroys dwc->connect_mutex before calling
+usb_del_gadget(), which unbinds the gadget driver and ends up in
+dwc3_gadget_pullup() taking that already destroyed mutex. With
+CONFIG_DEBUG_MUTEXES this triggers the following warning on reboot:
 
->
-> diff --git arch/x86/kvm/svm/sev.c arch/x86/kvm/svm/sev.c
-> index b90c5f14c1ac..90fe8355e378 100644
-> --- arch/x86/kvm/svm/sev.c
-> +++ arch/x86/kvm/svm/sev.c
-> @@ -3029,6 +3029,7 @@ void sev_vm_destroy(struct kvm *kvm)
->                  */
->                 mutex_unlock(&sev_mirror_lock);
->                 kvm_put_kvm(owner_kvm);
-> +               <nuke asids>
+ DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+ WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0x4bc/0xb88, CPU#1: systemd-shutdow/1
+ ...
+ Call trace:
+  __mutex_lock+0x4bc/0xb88 (P)
+  mutex_lock_nested+0x24/0x30
+  dwc3_gadget_pullup+0x88/0x150
+  usb_gadget_disconnect_locked+0x44/0x1f0
+  gadget_unbind_driver+0x48/0x124
+  device_remove+0x4c/0x80
+  device_release_driver_internal+0x1e0/0x23c
+  device_release_driver+0x18/0x24
+  bus_remove_device+0xe8/0x1a0
+  device_del+0x14c/0x414
+  usb_del_gadget+0x90/0xe8
+  dwc3_gadget_exit+0x40/0x9c
+  dwc3_drd_exit+0xe4/0x14c
+  dwc3_core_remove+0x140/0x17c
+  dwc3_qcom_remove+0x38/0x120
+  platform_shutdown+0x24/0x34
+  device_shutdown+0x158/0x260
+  kernel_restart+0x44/0xa4
+  __do_sys_reboot+0x118/0x24c
+  ...
 
-I would honestly just do it before the is_mirroring_enc_context()
-block, then we can drop it from sev_free_asid(). WDYT?
+Fix this by initializing dwc->connect_mutex together with dwc->mutex in
+dwc3_core_probe().
 
->                 return;
->         }
+Fixes: 1ff77cbefe5a ("usb: dwc3: gadget: fix IRQ storm on invalid event buffer count")
+Cc: stable <stable@kernel.org>
+Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/20261001213905.3290308-1-m.szyprowski@samsung.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: Adjusted the patch context for dwc3_probe() in place of dwc3_core_probe() and the existing kzalloc() call in dwc3_gadget_init(). ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/usb/dwc3/core.c   | 1 +
+ drivers/usb/dwc3/gadget.c | 2 --
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+index dbddc1d45fdcc..b34aa36019bf6 100644
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -2023,6 +2023,7 @@ static int dwc3_probe(struct platform_device *pdev)
+ 
+ 	spin_lock_init(&dwc->lock);
+ 	mutex_init(&dwc->mutex);
++	mutex_init(&dwc->connect_mutex);
+ 
+ 	pm_runtime_get_noresume(dev);
+ 	pm_runtime_set_active(dev);
+diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+index bb73fdd666559..ffad8ee4209c8 100644
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -4745,7 +4745,6 @@ int dwc3_gadget_init(struct dwc3 *dwc)
+ 
+ 	init_completion(&dwc->ep0_in_setup);
+ 	INIT_WORK(&dwc->err_recovery_work, dwc3_err_recovery_work);
+-	mutex_init(&dwc->connect_mutex);
+ 	dwc->gadget = kzalloc(sizeof(struct usb_gadget), GFP_KERNEL);
+ 	if (!dwc->gadget) {
+ 		ret = -ENOMEM;
+@@ -4837,7 +4836,6 @@ void dwc3_gadget_exit(struct dwc3 *dwc)
+ 		return;
+ 
+ 	cancel_work_sync(&dwc->err_recovery_work);
+-	mutex_destroy(&dwc->connect_mutex);
+ 	dwc3_enable_susphy(dwc, true);
+ 	usb_del_gadget(dwc->gadget);
+ 	dwc3_gadget_free_endpoints(dwc);
+-- 
+2.53.0
+
