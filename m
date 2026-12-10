@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896703;
-	b=Pm1trQN4y/ghb4Umf5h9TO+at7BfQPfhDllg0kg4ZkGucuufZGE8mRrRXf6hZroy602M
-	 L/9ZOhQqSeZTHIUoHqwzygL5RepvW5BqfGYcpQh3XkWrW281VDPKHsfKk58jSHKqYQg7r
-	 cXu4RSg0NMZodvRrenHatL8XAvEz8BXNH4EUYpKnGsrvngE3WKFpg9T7oVOwG2FKo9ivQ
-	 nGhTfErooMnjjVCdj0lcrOpD6acy4t3KGpbj9IMbkL2h3GEelj2q3vfS01rqBSGepgftt
-	 7TaqfMHqQOAmOTaxPTY5rNzf2TuZeGO+dxgc67I5Q40kZYqObmvGabZRD4LVvXb6ZfQ==
+	t=1796896711;
+	b=oT67tfhZQuz9ryD/xWbw+lFy6eW2ppI4BS0sZ4+VfrSRjpX9X6ecOT+QAOidqfCIfhh5
+	 eovAZF68/c18ilYFN03ZG9Nim9oTdWZt65TjP6j0LdoF4JQ8/zSyoA6DaNwjjCNLy0aL1
+	 RXkRULWWhYaWrq/6uEB2uKOiONA7akl90ZVTdA1tpOfOPCIMxk6vsvBi18B2X80JR9YyO
+	 DHgNCPS7BefSE5Xr3L+HcETW4a+vCHdOkN+WIZqMVNoNJ4M5XWoWLUfO0qWLaJIe9UM4/
+	 +a0AutyyHvGpBMjvx+xtlwGZrXf92KTZnuoWFDoUXmy1JYwNaQpF7g2yQNhjUqS3NkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896711;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9bZJoD6zAFsL8L9/UznxIDAhS9gkEU2npz6MmlQaI9o=;
-	b=ewLtyRdw5VAX8ZZgx5gs2in3s/h7BeLmZp7X/nsoQAIQ/cAqQQa+JDtW8qrIEXcEV2os
-	 GeozUGTMdxARdPrqbw3+GlUkC7b7kn3HUNWA90K9Wam6n2Oj7jN2UMCulgwzGuOwCAUrA
-	 oy8iyxEQ7RLwG18hHfjg3QdJb6hTv4Vw66r/9ZKJlFvUs6sbsJvO4w/t0PXn9gDu78+09
-	 gh0q2XIxgT+rNKSQEIVz1on1kSgQtztb0CltwyA0fU3XouEoDJYeCRAj3aavX+4CRV15D
-	 nHSoHBxGQRHVao70QxbgAWKqSXNBg/bNTdgZGq6/KVsfc5pNI1mnASewTj4wICqNY3Q==
+	bh=W9ODjC4MuIYlBe5kxbe6kJViFs35zoVVP6bs7rR/NBI=;
+	b=azL3iktN4qUwxf3qmUznCkJzs4VUKE8amLK2ruMolp3hXKYainWW/+wYEzIjXpuTlAJH
+	 HnLzd/oZGJIPgwxis0ABrxQmRWH3Lp+rfcxYjQKGNWAPmz22SP3LiSftgzIDGVc4YMNOk
+	 os5D+cJyTubAN7z5KVBmE+sb1itJpNL/MCxSqYNlUpRgLPCj8zvkJegg9dnyi1djRIaqE
+	 TeIktVVHqdL3jV5L+CpXk6DX01jfeKyPaBVF+XzykxupOJkqN4g53DeqFWfXU0GaQEW5o
+	 joU2SANGw1eYV7dJJiiLMC0tqzyub73rwOQNvVSq+M+B3ZJy1Y1xtIZnl4sijEIAVAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GPy4+Vvl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oJEswwmr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECB2606A325
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:58:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D1C3606A331
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:58:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GPy4+Vvl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 125551F00936;
-	Thu, 10 Dec 2026 09:58:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oJEswwmr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9384D1F00936;
+	Thu, 10 Dec 2026 09:58:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896703;
-	bh=9bZJoD6zAFsL8L9/UznxIDAhS9gkEU2npz6MmlQaI9o=;
+	s=korg; t=1796896711;
+	bh=W9ODjC4MuIYlBe5kxbe6kJViFs35zoVVP6bs7rR/NBI=;
 	h=Subject:To:Cc:From:Date;
-	b=GPy4+Vvl2br0Vz0QOXZAk5lTKJ/Wc5jg6zfUVn3WKjVlUsDTO6bgJk78+qVWgWepJ
-	 GjihvSF5GpMwkuAXTMQciklnhxZqGB5rsvZYupQbtYVZgyhoa86FuzD1xMciyhzA3A
-	 g9GITMxbfQcNQ9PhEzS0v+NojfOCwOwCuY1vRjUw=
-Subject: FAILED: patch "[PATCH] workqueue: Fix drain_workqueue() missing work items chained" failed to apply to 7.3-stable tree
+	b=oJEswwmruiNUaGIEk7CVqc18XbqgKvc11pyw+JD3Q9VkrkicBDB/3Cq6dZQF83FZX
+	 2izrAJQ8Mj92jgr5ttlGtBU2QPJXAiKAex7/weKK2l7pftsDJbz0C/vcnL51b7GBDm
+	 OvjyJ6GaX4LdC7qrkAYUu4Rc9oqk/ulCIM7YYP4c=
+Subject: FAILED: patch "[PATCH] workqueue: Fix drain_workqueue() missing work items chained" failed to apply to 6.12-stable tree
 To: tj@kernel.org,torvalds@linux-foundation.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 10:58:19 +0100
-Message-ID: <2026121019-riverside-patience-6d38@gregkh>
+Date: Thu, 10 Dec 2026 10:58:20 +0100
+Message-ID: <2026121020-starved-umbilical-8cac@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 94ff2d27fafad99c63c02ab4d7e148c37e4eff80
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121019-riverside-patience-6d38@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121020-starved-umbilical-8cac@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
