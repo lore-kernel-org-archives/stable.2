@@ -1,59 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907060;
-	b=dposcWfsY/dGpr1PVeqYdNwLZKSA0pQf4gzdd1AldjdcQdogV8EmQhKmYrQGnD86WVm5
-	 f4eJAmjdx4xgtP7yer69OWsvnu0PqCbQjc14FQa0Akp/ZYbEOYlQEn+4NwQJYB1ispCT6
-	 sbZeJnKbq85vAYMO4g6Kyl72ZA9pyeEhuhM2+SWnwpq+T+9JuthHAFBgxf7/KJMNg7gaD
-	 arCFexjIVRUXIn75oS1JYhv9tfWCPgg+68T7E65u7yw2cWPD3PHzX3BZF4Igel2bVQp2Q
-	 g2s4daW+GfIxPN4CgsBOnLQf737/wR8uf1xhptYgKPsRM8zyQ5JJZzk3QzGj5UP9BOA==
+	t=1796907090;
+	b=KYkxIsmq0QTp9cPAFWuFh3yX5WL/PXwjQDD/hhbGT48fS2oyD6SzBP4FnES9f4pBBYiz
+	 mzQ46McFYjRGxpBsUwjaBp99/GJL4JyEefJSR3RVmtWI0yaeYVpXObvvymCZuokhj9lkS
+	 zRczC5mSzinLzp4yayRZQGcnLnUaybdFCgicH6PNkqHN0sK5NRyipx8tJGaSHwrOHI+Jo
+	 KpfQwTWYn+1XVOugCcDVRIfVQP+0JMuY/fod/ogyOzNobnMwYhEYkECJoTaaB2UvzzWL5
+	 rb+hmLZtGYiUOV8x7rblTFq1Csu1r+cQstP4YzxhfVWSO3JpyLREwg7DNBLr3nRJJMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907090;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=MNgpsjwaP/l2hDCRzi56bVq7BGMVl/Sl2eKbeDVxrXc=;
-	b=kCEDo7daenEvhbb96E41QuNuzx+bjwt2RgVAXWnzJlETqiZh+BRnxpjVR0KGezl7SQBn
-	 gE7JGym4FTv7/r5XGg4OQtQzXJ9bdg3Bf6FBMOEum7VxzRbmgKRVqq9rvLxU3SnW0050f
-	 aqEvQ5EcdXsuGXUXfy50LatpZPlZWlaR1jDR+4hDmNvTgSaJCLnbtbo/0yPOKm/qsa+6N
-	 p+gDKGu0rkGv/4xGyWkRPZFdnr4V1JNsaRZOs5fiaA0xW/JPhwXqh4XUIi9/xdzFrbO/p
-	 /PL6ENR+uyDRxX73PpvQpnfO2j1rpXW2k0E7bLKPh34p0IjSBxh74IQiDrrZ5Hj45dw==
+	bh=Y7qhWsQovEbUe6yULUc47MoFDqIe2VxeWnAYyl8ahCE=;
+	b=K/Q9wuCRDkSjNNfNiNafu4PAakL+o4zZtFHF/iFndqk7nPPOae4NDP+Zsiw5MQAaX9Xz
+	 3PHRMLtEvyU/cKdLJLHAiUGK3Sg/yyGqj3XhWrdBOVQmu3wEa/bB/C8tV4Vod1KKezhqL
+	 OUEBIntoYAtqaYZxbQfvloQbWwMRkcGZlCUviMaSJfKuh5pMAk+56YijTKWptONZEfqPO
+	 KL5+nqJgKZ1DpCQ9VKrNmh2KFWVT1uKPAy0qlCVdjH2jy2uBhk9fZoNK/GqPThpzkL1MI
+	 RPiiqeQtlrymdDxTeDgaroI3eSLT5CLZxmBZbgG0rD+Bgslp5fya1xBPRsaM69v/pVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=MNkGHim0;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NwxJHWHc;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44644606A329;
-	Thu, 10 Dec 2026 12:50:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44644606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F39606A31A;
+	Thu, 10 Dec 2026 12:51:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56F39606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=MNkGHim0
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NwxJHWHc
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7076c15a6;
-	Thu, 10 Dec 2026 20:50:55 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7076c317b;
+	Thu, 10 Dec 2026 20:51:26 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	kees@kernel.org,
-	hemanth.selam@gmail.com,
-	florian@openwrt.org,
-	ralf@linux-mips.org,
-	mbizon@freebox.fr,
-	jogo@openwrt.org,
+To: Jonathan Cameron <jic23@kernel.org>,
+	linux-iio@vger.kernel.org
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH net] bcm63xx_enet: init pdev and net_dev before register_netdev
-Date: Thu, 10 Dec 2026 20:50:53 +0800
-Message-ID: <20261210125054.982004-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] iio: adc: palmas_gpadc: calibrate before registering the device
+Date: Thu, 10 Dec 2026 20:51:23 +0800
+Message-ID: <20261210125124.984107-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -65,111 +57,99 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26001babd03a1kunmd9bac0ac93899
+X-HM-Tid: 0aa2600230d103a1kunmed705723938fa
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTE1PVktITktMQhoeSUweTFYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSEpPVhhMQk5JSUwaQkwdTVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=MNkGHim0Qn9LmftvJzC0uJr67LyetR092YXl95ooRWiq059eV1BCtre+JivHarqDd3z/EBub1PYNPUFd7AgTuPOYQPXWd3FDfqebKOWQPTC3GHYa0DCUxtOakXh7bPpOq004XLKrXD1qxmh0GMZL9nLxJyA2osjZ7SfHSyBNKMY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=MNgpsjwaP/l2hDCRzi56bVq7BGMVl/Sl2eKbeDVxrXc=;
+	b=NwxJHWHczto6eEkEuZRgaX1OABiRHCc9/8bHpgTE4OC5JPFq0XCsdwewcz5bzE1AnRYXO5hg5FUs60IgoJmGrUQHlUdShka/HVZBzvP86qMOQ3zpaDsLhdNOfLO6CluvYwF6VDV//iC9pVgPtN2EBZJpaOqt8twLgfdp9alyy2E=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=Y7qhWsQovEbUe6yULUc47MoFDqIe2VxeWnAYyl8ahCE=;
 	h=date:mime-version:subject:message-id:from;
 
-bcm_enet_probe() and bcm_enetsw_probe() assign priv->pdev and
-priv->net_dev only after register_netdev() returns. register_netdev()
-releases the rtnl lock before returning and the new netdev is already
-visible in the global device list at that point, so dev_open() on the
-interface can reach bcm_enet_open() (or bcm_enetsw_open()) before the
-probe assigns these fields.
+palmas_gpadc_probe() publishes the IIO device with
+devm_iio_device_register() and only afterwards runs the calibration
+loop that fills adc_info[].gain_error and .gain via
+palmas_gpadc_calibrate().  Before that loop runs, these fields still
+hold the PALMAS_TO_BE_CALCULATED (0) initialisers from the static
+palmas_gpadc_info[] table.
 
-bcm_enet_open() builds kdev = &priv->pdev->dev and passes it to
-dma_alloc_coherent(). With priv->pdev still NULL (the netdev_priv area
-comes zeroed from alloc_etherdev(), and nothing else writes these
-fields earlier), dma_alloc_attrs() dereferences the bogus device
-pointer and faults reading address 0x3e0:
+Once the device is registered, the in_voltageX_input sysfs attribute
+is immediately readable, and palmas_gpadc_read_raw() ->
+palmas_gpadc_get_calibrated_code() divides by the per-channel
+gain_error field.  A read that lands between the registration and
+the calibration loop divides by zero and takes an x86 #DE (kernel
+oops in palmas_gpadc_read_raw()).  The threshold
+paths (palmas_gpadc_get_high_threshold_raw() /
+palmas_gpadc_get_low_threshold_raw()) divide by .gain and are exposed
+the same way.
 
-  BUG: KASAN: null-ptr-deref in dma_alloc_attrs+0x7e/0x240
-  Read of size 8 at addr 00000000000003e0 by task repro/76
+  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+  CPU: 1 PID: 90 Comm: cat Tainted: G  O  7.3.0 #2
+  RIP: 0010:palmas_gpadc_read_raw+0x541/0x620 [palmas_gpadc]
   Call Trace:
-   dma_alloc_attrs+0x7e/0x240
-   bcm_enet_open+0x496/0x1120 [bcm63xx_enet]
-   __dev_open+0x231/0x460
-   netif_open+0xba/0x110
-   dev_open+0x5c/0x100
+   <TASK>
+   iio_read_channel_info+0x19c/0x1c0 [industrialio]
+   dev_attr_show+0x3b/0x90
+   sysfs_kf_seq_show+0x115/0x1b0
+   seq_read_iter+0x29d/0x790
+   </TASK>
 
-Move netif_carrier_off(), platform_set_drvdata() and the priv->pdev /
-priv->net_dev assignments before register_netdev() in both probes, so
-the netdev is fully initialized before it becomes visible to users.
-The four statements depend only on dev, pdev and priv, which are ready
-by that point, and none of them allocates a resource that the existing
-error paths would need to undo.
+Move the calibration loop ahead of devm_iio_device_register() so the
+gain/offset values are valid before the attributes become visible.
+palmas_gpadc_calibrate() only touches adc_info[] and the regmap, both
+of which are already set up at that point, so no other ordering
+dependency is affected and no failure-path unwind changes are needed.
 
-Found by a static analysis of probe() ordering in network drivers.
-
-Fixes: 9b1fc55a0500 ("MIPS: BCM63xx: Add integrated ethernet mac support.")
-Fixes: 6f00a0229627 ("bcm63xx_enet: add support for Broadcom BCM63xx integrated gigabit switch")
+Fixes: e08e19c331fb ("iio:adc: add iio driver for Palmas (twl6035/7) gpadc")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Tested on an x86_64 test kernel (v7.3, KASAN + LOCKDEP, out-of-tree
-build of this driver with platform-device stubs): with the unmodified
-driver, dev_open() inside the register_netdev() window crashes with a
-KASAN null-ptr-deref in dma_alloc_attrs() (read of address 0x3e0,
-bcm_enet_open() on the stack), 5/5 runs; with this patch the same
-trigger completes dev_open() successfully with no target splat.
-MIPS bcm63xx_defconfig builds of the unmodified and the patched driver
-(W=1 and default options) produce no new warnings. Against master
-b83b037f934ea2 the patch was only applied and checked with checkpatch.
-A reproducer is available on request.
+Tested on the v7.3 forensic kernel (x86_64 QEMU, KASAN + lockdep) and on a
+v7.4-rc6 forensic kernel built from unmodified driver sources: reading
+in_voltage0_input while probe is between device registration and the
+calibration loop raises "divide error: 0000" in palmas_gpadc_read_raw()
+(3/3 runs on each kernel).  With only this patch applied, the same read
+returns the calibrated value and no oops is seen.  To make the race
+deterministic the test harness delays the return of
+devm_iio_device_register() with a kretprobe; the driver code itself is
+unmodified in the failing runs.  The driver builds with W=1 with zero
+new warnings before and after the patch.  On master (b83b037f934e)
+the patch was applied with git am and checkpatch --strict reports
+0 errors, 0 warnings.
 
- drivers/net/ethernet/broadcom/bcm63xx_enet.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+A reproducer is available privately on request.
 
-diff --git a/drivers/net/ethernet/broadcom/bcm63xx_enet.c b/drivers/net/ethernet/broadcom/bcm63xx_enet.c
-index f6595fdc888d..a8d19a783092 100644
---- a/drivers/net/ethernet/broadcom/bcm63xx_enet.c
-+++ b/drivers/net/ethernet/broadcom/bcm63xx_enet.c
-@@ -1866,15 +1866,15 @@ static int bcm_enet_probe(struct platform_device *pdev)
- 	dev->max_mtu = BCMENET_MAX_MTU - VLAN_ETH_HLEN;
- 	SET_NETDEV_DEV(dev, &pdev->dev);
+ drivers/iio/adc/palmas_gpadc.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/iio/adc/palmas_gpadc.c b/drivers/iio/adc/palmas_gpadc.c
+index 0b1ada5696af..1b8944ce341e 100644
+--- a/drivers/iio/adc/palmas_gpadc.c
++++ b/drivers/iio/adc/palmas_gpadc.c
+@@ -970,16 +970,17 @@ static int palmas_gpadc_probe(struct platform_device *pdev)
+ 	indio_dev->channels = palmas_gpadc_iio_channel;
+ 	indio_dev->num_channels = ARRAY_SIZE(palmas_gpadc_iio_channel);
  
--	ret = register_netdev(dev);
--	if (ret)
--		goto out_unregister_mdio;
--
- 	netif_carrier_off(dev);
- 	platform_set_drvdata(pdev, dev);
- 	priv->pdev = pdev;
- 	priv->net_dev = dev;
- 
-+	ret = register_netdev(dev);
-+	if (ret)
-+		goto out_unregister_mdio;
++	for (i = 0; i < PALMAS_ADC_CH_MAX; i++) {
++		if (!(adc->adc_info[i].is_uncalibrated))
++			palmas_gpadc_calibrate(adc, i);
++	}
 +
- 	return 0;
+ 	ret = devm_iio_device_register(&pdev->dev, indio_dev);
+ 	if (ret < 0)
+ 		return dev_err_probe(adc->dev, ret,
+ 				     "iio_device_register() failed\n");
  
- out_unregister_mdio:
-@@ -2716,15 +2716,15 @@ static int bcm_enetsw_probe(struct platform_device *pdev)
+ 	device_set_wakeup_capable(&pdev->dev, 1);
+-	for (i = 0; i < PALMAS_ADC_CH_MAX; i++) {
+-		if (!(adc->adc_info[i].is_uncalibrated))
+-			palmas_gpadc_calibrate(adc, i);
+-	}
  
- 	spin_lock_init(&priv->enetsw_mdio_lock);
- 
--	ret = register_netdev(dev);
--	if (ret)
--		goto out_disable_clk;
--
- 	netif_carrier_off(dev);
- 	platform_set_drvdata(pdev, dev);
- 	priv->pdev = pdev;
- 	priv->net_dev = dev;
- 
-+	ret = register_netdev(dev);
-+	if (ret)
-+		goto out_disable_clk;
-+
- 	return 0;
- 
- out_disable_clk:
+ 	ret = devm_add_action(&pdev->dev, palmas_gpadc_reset, adc);
+ 	if (ret)
 -- 
 2.43.0
 
