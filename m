@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942363;
-	b=WDhcGUvzfl6z96C0C6sHphbjCbo8Cn77wkeynpiawx9u5qyUo+74RtOWn+uLmuynGkLS
-	 E15eFWzg/SHn+bQAiWpkxj4qTDkzIouH+m/zB3g2/rxr7BTFY1tJ5x2g0p39ksZHQ+l/m
-	 k4GB75p0RFuyMnDvQy9ILE0cL/UVRD1sEaf82gUaCns+y9d7klECNNKHu/toQ9AIBTP4f
-	 kviSPW4T6F9GFb1zFeaZ66OBbXo6YCqxMkFVpIsGYzd46eKaIOUoBUqDPz/0BYUEcMxmr
-	 /lAtT4jHeSZtSeI1kiKGq6HlgFwVYksxKk0sA8Aiib2YKqE9fxCsobY2KOM0Y9K9+SA==
+	t=1796942372;
+	b=tQ+13HRygO1kszPLbnSaNK2ICz97Ip/lUan/0wHDntu1A3uEVp1PXM7GOD0jQsfRa0S1
+	 dOy0YMvM3gNZyujmQkUtkZTToRoMinwUH1GCU0cBP0EHXl7nSQASjECKEP7oURHKsNPp5
+	 NsSwxrdYN+czmYGbZDQum0f2LmvNjH6MLQumoJoxxoBmF8Xss1gss2Hg5qeHObnwGJmF1
+	 EmQu1LBnF186td2WCIaVCUPHjRFFA9QRn66y14uHR5kdLXx7qsRAghJC7g+J8x4aY4EZ2
+	 Frq1CS3Dtgd+W2rcTr+DdOsWW0ND2kyQ2cMcNa98new7CtUwrHncHtBX/lDPqadxYKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942372;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=zFMADz16kMCo4/H9QGIq1BUW7RjETPyEQY1YEnBKlA8=;
-	b=08gU+Ys3JVEQAdZsuOf/7/V1BZeXmr76aGVQCn3kYMS570V0iGfFH9sV6Yva7l+a9k6r
-	 C7+ehyhtf/fN4lMo5/NJqv3WhVVA+h5mQhF3p4SBMVabsi9STMyXPWvH0c3xQ8bpZB1eR
-	 eRYTkMzatrn7ub6cGmJSXO4yfw9K5/x4gltWe652/fxeybwD1qX9mqqFoRV4H3ZurKhXB
-	 3d+0p4i1bI7AjVbs8Qd0ZUMRKSY+1gKPlZp6hhlqSOdH7BKjlisXP4m/iR8mRkikh6lU2
-	 hlov6CQwvJH7Kbv7KcZZlQDQxUntCXGxbVFnI682K5Czo8VhNwrvwJ7kF2EcARyOUvA==
+	bh=8Xi41q67wImwfSxNFhTxbNzt3/L1GWnbZE8/nVbr5qY=;
+	b=gwFj2Aa9rRyFD7MzN1xLVkXEIy3w/8KSPWphEl5ylb7NEK/FuKBvUtV3pAtDSjmvbnpM
+	 b+cviNS2xzYBe9waEdLU6PQ+yrXgywab2hlHjM2phVhWi/AB6SeeSJZnHsG4RFL0byNpC
+	 l3dYA36cCFU3cOFre4SrVa1qWOL/CCJY96loI1sMtv/UC2yl2Dl0/SyA7VQrHkWHujB6G
+	 uhtBfASEuX2wf37g2ztMN9Wm80v24jwHaMml+OWXfJNXid1/vuL/279aEwGrim3VC2Nie
+	 zjpHEl709B/VWbyJQfjqOzSKDMzj9yLw3ZlRp5KyHcw+QI5sfIIngVrVvbJuTeo5cJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=AVafCutn;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y+wLfZCD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2990606A329;
-	Thu, 10 Dec 2026 22:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D80F606A32F;
+	Thu, 10 Dec 2026 22:39:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=AVafCutn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DA081F00936;
-	Thu, 10 Dec 2026 22:39:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y+wLfZCD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46BE01F00936;
+	Thu, 10 Dec 2026 22:39:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942363;
-	bh=zFMADz16kMCo4/H9QGIq1BUW7RjETPyEQY1YEnBKlA8=;
+	d=linux-foundation.org; s=korg; t=1796942372;
+	bh=8Xi41q67wImwfSxNFhTxbNzt3/L1GWnbZE8/nVbr5qY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=AVafCutnFeyyhmiyrQ+0JEl41qoui2NTNHhq3ZTdUmCYds6APQTy+81c732GU7ZM4
-	 5pbsJm0w3FqWzy3N6KlHmybADFneFopdI9Kn0o8Va9ebDcMcwXPnNL3tDSyWsIIu9e
-	 IJpAHE4pf+JuMZIRAznpTZiZAzZ2frRspc7rItic=
-Date: Thu, 10 Dec 2026 14:39:23 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
-	osalvador@suse.de,osalvador@kernel.org,nao.horiguchi@gmail.com,
-	ljs@kernel.org,linmiaohe@huawei.com,joao.m.martins@oracle.com,
-	jiaqiyan@google.com,david@kernel.org,azpijr@gmail.com,
-	akpm@linux-foundation.org,songmuchun@bytedance.com
+	b=Y+wLfZCDPIz4RaaO2Dj+yZymFAWHCTznzinmhe8w65xf83uy/W+NAQCdf4c6ncNW7
+	 FGGstmjJF4Oc/wXsHrMu7G4RUq7LJ5PS5LIFBXYHkCczMTe8Wj1iiybjfjjDeYmR3Y
+	 o9TkSXFUDPgP572NNVooE10d0wDorLOWa38NisN4=
+Date: Thu, 10 Dec 2026 14:39:31 -0800
+To: mm-commits@vger.kernel.org,wangkefeng.wang@huawei.com,
+	stable@vger.kernel.org,osalvador@suse.de,osalvador@kernel.org,
+	muchun.song@linux.dev,lance.yang@linux.dev,fvdl@google.com,david@kernel.org,
+	azpijr@gmail.com,akpm@linux-foundation.org,zhengqi.arch@bytedance.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261114112523.75208-3-songmuchun@bytedance.com>
-References: <20261114112523.75208-3-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-hugetlb_vmemmap-fix-pmd-split-tlb-flush-race.patch removed from -mm tree
-Message-Id: <20261210223923.6DA081F00936@smtp.kernel.org>
+In-Reply-To: <6866920502a4eaafd99a9e272df572e3a7d3da4e.1794907279.git.zhengqi.arch@bytedance.com>
+References: <6866920502a4eaafd99a9e272df572e3a7d3da4e.1794907279.git.zhengqi.arch@bytedance.com>
+Subject: [merged mm-stable] x86-hugetlb-disable-default-cma-reservations-on-32-bit-kernel.patch removed from -mm tree
+Message-Id: <20261210223932.46BE01F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,154 +57,79 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb_vmemmap: fix PMD split TLB flush race
+     Subject: x86: hugetlb: disable default CMA reservations on 32-bit kernel
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb_vmemmap-fix-pmd-split-tlb-flush-race.patch
+     x86-hugetlb-disable-default-cma-reservations-on-32-bit-kernel.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/hugetlb_vmemmap: fix PMD split TLB flush race
-Date: Sat, 14 Nov 2026 19:25:22 +0800
+From: Qi Zheng <zhengqi.arch@bytedance.com>
+Subject: x86: hugetlb: disable default CMA reservations on 32-bit kernel
+Date: Tue, 17 Nov 2026 17:33:57 +0800
 
-Bulk HVO optimization converts vmemmap PMDs for a list of folios into
-PTE tables before issuing a single global TLB flush. After publishing
-a PTE table, a concurrent single-folio optimization can observe it and
-remap its PTEs before the deferred flush:
+Patch series "mm: hugetlb: fix CMA-related issues", v5.
 
-CPU0                             CPU1
-hugetlb_vmemmap_optimize_folios()
-  hugetlb_vmemmap_pteify_folio()
-    vmemmap_split_pmd()
-      pmd_populate_kernel()
-      /* TLB flush deferred */
-                                 hugetlb_vmemmap_optimize_folio()
-                                   vmemmap_pmd_entry()
-                                   /* sees a PTE table */
-                                   vmemmap_optimize_pte()
-                                     set_pte_at()
-  flush_tlb_all()
+This series fixes three CMA-related issues in HugeTLB reservation,
+long-term pinning and allocation:
 
-Modern MMUs permit overlapping TLB entries with different mapping
-granularities only when they translate to the same physical address. In
-this race, the stale PMD translation still points at the original vmemmap
-backing range while the new PTE can point at a shared or replacement
-vmemmap page for the same virtual address.
+ - Avoid ineffective CMA reservations on 32-bit x86 kernels running on
+   CPUs that advertise 1 GiB page support.
+ - Allow long-term pins of explicitly CMA-allocated HugeTLB folios,
+   which already own the CMA memory.
+ - Preserve the caller's GFP mask when allocating from CMA.
 
-Serialize deferred PMD splitting against PTE remapping with the HVO
-rwsem. Hold it for write across the split-only pteify batch and its TLB
-flush, then downgrade it before remapping the folios' vmemmap pages.
-This guarantees that no PTE remapper can observe a newly split PMD until
-the stale PMD translations have been invalidated.
 
-Link: https://patch.msgid.link/20261114112523.75208-3-songmuchun@bytedance.com
-Fixes: f4b7e3efaddb ("hugetlb: batch PMD split for bulk vmemmap dedup")
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+This patch (of 3):
+
+A 32-bit x86 kernel can run on a 64-bit-capable CPU advertising GBPAGES.
+arch_hugetlb_cma_order() checks only this feature and returns a nonzero
+order, although gigantic HugeTLB support on x86 requires CONFIG_X86_64.
+Specifying hugetlb_cma= can therefore reserve a CMA area that cannot
+serve the intended gigantic HugeTLB allocations.
+
+On non-PAE kernels, the folded PUD_SHIFT yields a 4 MiB order, which is
+equal to MAX_PAGE_ORDER. With CONFIG_DEBUG_VM enabled, this triggers the
+VM_WARN_ON(order <= MAX_PAGE_ORDER) check in hugetlb_cma_reserve(),
+warning that hugetlb_cma is attempting to reserve a non-gigantic order.
+
+Require CONFIG_X86_64 as well as GBPAGES when selecting the default CMA
+order to avoid these ineffective reservations.
+
+Link: https://lore.kernel.org/cover.1794907279.git.zhengqi.arch@bytedance.com
+Link: https://patch.msgid.link/6866920502a4eaafd99a9e272df572e3a7d3da4e.1794907279.git.zhengqi.arch@bytedance.com
+Fixes: cf11e85fc08c ("mm: hugetlb: optionally allocate gigantic hugepages using cma")
+Signed-off-by: Qi Zheng <zhengqi.arch@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-fbdc3410-a4cf-457e-88e6-684380fbadfe
+Acked-by: Muchun Song <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Acked-by: Oscar Salvador <osalvador@suse.de>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
-  Link: https://lore.kernel.org/20261119090050.6858fd2871d2756c6d3c809a@linux-foundation.org
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
+  Link: https://lore.kernel.org/20261119004339.98c7e39ba863695691c7b921@linux-foundation.org
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Joao Martins <joao.m.martins@oracle.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Jiaqi Yan <jiaqiyan@google.com>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: Frank van der Linden <fvdl@google.com>
+Cc: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
+Cc: Kefeng Wang <wangkefeng.wang@huawei.com>
 Cc: <stable@vger.kernel.org>
 
- mm/hugetlb_vmemmap.c |   14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ arch/x86/mm/hugetlbpage.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-fix-pmd-split-tlb-flush-race
-+++ a/mm/hugetlb_vmemmap.c
-@@ -311,6 +311,9 @@ static inline int vmemmap_restore_range(
-  * is skipped, the caller must flush TLBs after all pteify operations are complete
-  * before remapping the folio's vmemmap pages.
-  *
-+ * Note: The caller must hold vmemmap_remap_rwsem for write from the first
-+ * pteify operation through the final TLB flush.
-+ *
-  * Return: %0 on success, negative error code otherwise.
-  */
- static int vmemmap_pteify_folio(const struct folio *folio, unsigned long flags)
-@@ -321,6 +324,8 @@ static int vmemmap_pteify_folio(const st
- 		.flags		= flags,
- 	};
+--- a/arch/x86/mm/hugetlbpage.c~x86-hugetlb-disable-default-cma-reservations-on-32-bit-kernel
++++ a/arch/x86/mm/hugetlbpage.c
+@@ -45,7 +45,7 @@ arch_initcall(gigantic_pages_init);
  
-+	rwsem_assert_held_write(&vmemmap_remap_rwsem);
-+
- 	return vmemmap_remap_range(start, end, &walk);
- }
+ unsigned int __init arch_hugetlb_cma_order(void)
+ {
+-	if (boot_cpu_has(X86_FEATURE_GBPAGES))
++	if (IS_ENABLED(CONFIG_X86_64) && boot_cpu_has(X86_FEATURE_GBPAGES))
+ 		return PUD_SHIFT - PAGE_SHIFT;
  
-@@ -400,6 +405,7 @@ static int vmemmap_restore_folio(const s
- 	if (ret)
- 		return ret;
- 
-+	guard(rwsem_read)(&vmemmap_remap_rwsem);
- 	return vmemmap_restore_range(start, end, &vmemmap_pages, flags);
- }
- 
-@@ -568,6 +574,7 @@ void hugetlb_vmemmap_optimize_folios(str
- 	if (list_empty(folio_list))
- 		return;
- 
-+	down_write(&vmemmap_remap_rwsem);
- 	list_for_each_entry(folio, folio_list, lru) {
- 		int ret;
- 
-@@ -592,12 +599,14 @@ void hugetlb_vmemmap_optimize_folios(str
- 			break;
- 	}
- 
--	if (!nr_to_optimize)
-+	if (!nr_to_optimize) {
-+		up_write(&vmemmap_remap_rwsem);
- 		return;
-+	}
- 
- 	flush_tlb_all();
-+	downgrade_write(&vmemmap_remap_rwsem);
- 
--	guard(rwsem_read)(&vmemmap_remap_rwsem);
- 	list_for_each_entry(folio, folio_list, lru) {
- 		int ret;
- 
-@@ -620,6 +629,7 @@ void hugetlb_vmemmap_optimize_folios(str
- 	}
- 
- 	flush_tlb_all();
-+	up_read(&vmemmap_remap_rwsem);
- 	free_vmemmap_page_list(&vmemmap_pages);
- }
- 
+ 	return 0;
 _
 
-Patches currently in -mm which might be from songmuchun@bytedance.com are
+Patches currently in -mm which might be from zhengqi.arch@bytedance.com are
 
-mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
-mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch
-mm-hugetlb_vmemmap-drop-the-redundant-hstate-argument.patch
-mm-hugetlb_vmemmap-open-code-free_vmemmap_page.patch
-mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
-mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
-mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
-mm-move-max_folio_vmemmap_align-to-mmzoneh.patch
-xen-grant-table-reject-compound-pages-in-xen_page_foreign.patch
-mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages.patch
-mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch
-mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
-mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
-mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
-mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
-powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
-powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
 
