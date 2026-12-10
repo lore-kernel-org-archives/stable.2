@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796912505;
-	b=eluSSt/pVz8hYGPUbS1X2YDeH3ll5+O5FV79Z32ERqh4NQYUSs5kbLcM9cv2Vcc9hnaN
-	 s3dsEXA/wnc6Jh0HwysSiHn5VqTEGC4PTk1JrXwFTRudyz1xQYqjLEHOim3HAPzF4QFan
-	 Uy3O+Y4HE6BHuelYukfpG4ppQvzXX906RYc14EqBsorV95OoR5YatRYtoZw6asQ523eFW
-	 ug+y7ohNZPwnDAvTrLSCF4TNXAuKLYQGbrjgxAPgLddlZIPHx1s/ILT3t7ZnfpQhH5tTa
-	 OdaWaL9OkKRYvoz6LBlbn+jHz42L1wzK9V6LDoSgrhh1G/VsWDyYoyIRLHFK6hhk7zQ==
+	b=GkKzQkcgwG21gEbnDXJ/4zBZ5IXPbBdUyHL3DMqA0+fUClLTl3vB4JVoKbZP29bbyov6
+	 tjVOVkfEQfR2uQbpqC59/rFSjMrOZ4lfRraoQCQFAt1s0+SvUEdiSwohbBp8CRl3RjBbB
+	 wF20Mg+R/65S7TH0HOgqCXh2sImfMGrp/KjhNfDz4yPeyWva41vy2HqgwhIRBuLd4jsS7
+	 xUv+sakMeYkSbemfTim6sAHNIrprIgte64DccSetIFk12FuHm2YhzrnW4QaqkXpJY/c+L
+	 rDhYrYXQPoFEYWIHLYqVs9op6xIHfWyiGDbGyXVX/kN/n0A9a2G9E5p1H4nlN1+eBZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796912505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Dn4L04NOT3v0aWTl9UFNZ/poHpW8EF/ywsTAZ2hd6Jo=;
-	b=jVzK5Kg7rsMYTtuNSTIf50ZCbG32iNnuGSekwNdBBWFTOdKvWudxW0Pj8W6i8OS67C8j
-	 HEMdBe4HNlC5m1Ye8I7hgELei/iqu8Uii2l3Wun28pYWH0D6J1JGXQgwnctuga/LEzKwN
-	 UXCxpAAeMg1+0pT5EBYpBaP4MhtdxDhxzcRBQ4wK9LA3o+QHpyYDpP5i+9eNi01epufXF
-	 YtvpqiomOZkI6V8U3W7eEXUckdGeNRduXvqokSLLyACQo8v/IfbX4ODVxG7qIgwt4SfZu
-	 rhKdQ9TjNDhTgRuM2bP9wbV9rGer30hr6f1EjzkE7ewin6G6gbcEwdfmSgzQjw8YIfw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Dpkwjk+PzU8HXlj3It9cOMu8mH1ZS7pfwOKKKLAwXSI=;
+	b=wlJF220h+UqD86bxlt7wbsTF6ZpxTFOdP1QpbY3376nnaVuIionLoLmJwlicLkI+OHUN
+	 ZFa5ENnLrEi9CRz6ERjp+GaJrLBP4DZ8SiLgQFo+OJjOnSg9RynDy1fqAL3/UrYSYAGo+
+	 +cJRuHHAC7OZavah5YweKuOOWGkA7C4cSPLMuMiyToxvHjMVwaAWtIHbrIMM1D2YNN4v0
+	 ZkhDh/Ppi9O7POvY5OEKOrIveFCO7MRM9QyJJEjfSWP1JRUpTT8kABHNzcs5Gg5nSnKRJ
+	 ELTWrLbdHFGwq5a0opG2Uioietyywvd9lySh9Y1FeL7eR/qxPH7L/cRO1MTr5beJ1bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMP88Ji8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRE3Jjpv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59758606A33C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E88B606A6B4;
 	Thu, 10 Dec 2026 14:21:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMP88Ji8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65CE61F00A22;
-	Thu, 10 Dec 2026 14:21:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912504;
-	bh=Dn4L04NOT3v0aWTl9UFNZ/poHpW8EF/ywsTAZ2hd6Jo=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRE3Jjpv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B11121F00936;
+	Thu, 10 Dec 2026 14:21:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796912505;
+	bh=Dpkwjk+PzU8HXlj3It9cOMu8mH1ZS7pfwOKKKLAwXSI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PMP88Ji8fGR1zAa7G5iyhkq56NmTMWogOc0zJrYElO71BkBGW3o42NuF8Cr6DvnhH
-	 A6sP+t1Smxz8mNgf1uLY4Q0wL/x9+mLM3CRI1lOaMwRFVOl4O5uGUk/lp6XVxQ5/d0
-	 eQm7UHIXyvrzumiu7h2/u2ojgMMyu+QpI8tfEypE=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Yunye Zhao <yunye.zhao@linux.alibaba.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 337/588] virtio_blk: freeze the virtqueue layout at probe time
-Date: Thu, 10 Dec 2026 14:36:49 +0100
-Message-ID: <20261210134040.656534106@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
-References: <20261210134031.977578958@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=XRE3JjpvdYGvPfmKbGHWBSWDzxnSPSKDrnjddWVbOUTeN80HIl4nZrQsSh1FaJeHf
+	 2NxFlHJ7wRG6TL6n0CeSIIxPzv8jmlWnysp2W+MC8qqdvtRvyOsNS2dUMnUmjDuQoF
+	 eqUNJoHSYeJaLI82EQqOHyfifvk03SmzdF+z4rF9EZscF+9/VrCgadKjHD05+Erg7G
+	 i4w9yr6RPq3H2LHl09NdUsH2nh3oXD9nLmZ8oKVPRXPxTM4bqinoTUKwFGzFBZcTM5
+	 TMz3A46ufjVnSWn8aPVCwMUoyTw8pWEdYArw4MTujgrH4baR6Sv+JfeUcuD1Cyrzgw
+	 uD9vbIXkFLE0Q==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 7/9] mailbox: sun6i-msgbox: Synchronise IRQ during channel shutdown
+Date: Thu, 10 Dec 2026 14:20:29 +0000
+Message-ID: <20261210142101.2525555-8-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210142101.2525555-1-lee@kernel.org>
+References: <20261210142101.2525555-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,116 +67,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+sun6i_msgbox_shutdown() disables the channel receive interrupt and
+immediately flushes the receive FIFO and returns to mbox_free_channel()
+without waiting for an already-executing sun6i_msgbox_irq() on another
+CPU.  Both contexts can concurrently read MSG_DATA_REG(n) and underflow
+the FIFO, and the ISR can invoke mbox_chan_received_data() after the
+client is torn down.
 
-------------------
+Read back LOCAL_IRQ_EN_REG to flush the posted write and call
+synchronize_irq(mbox->irq) after disabling the channel receive
+interrupt and before flushing the FIFO.
 
-From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-
-[ Upstream commit d53c1a12ff1cfdb12770ddcfdf5603915d0ba0d8 ]
-
-init_vq() reads the writable num_request_queues and poll_queues module
-parameters both at probe and when recreating virtqueues after suspend
-or reset. However, virtio-blk does not update the blk-mq hardware queue
-count or queue maps on restore.
-
-Increasing poll_queues can therefore remove the completion callback
-from a virtqueue still used for interrupt-driven I/O, leaving requests
-uncompleted. Reducing the effective request queue count through
-num_request_queues can instead leave existing hardware contexts
-indexing beyond the reallocated vblk->vqs array.
-
-Determine the virtqueue count and the split between interrupt-driven
-and polling queues once at probe, and reuse this layout when
-recreating the virtqueues. Changes to these module parameters then
-affect only subsequently probed devices.
-
-Fixes: 0989c41bed96 ("virtio-blk: add num_request_queues module parameter")
-Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
-Link: https://patch.msgid.link/20261102133740.88919-1-yunye.zhao@linux.alibaba.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: Replaced kmalloc_objs(*vblk->vqs, num_vqs) with kmalloc_array(num_vqs, sizeof(*vblk->vqs), GFP_KERNEL) since the newer helper doesn't exist in this tree. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
+Closes: https://sashiko.dev/#/bug/linux-bdac10dc-aab3-41b2-a13a-eb012e1fd2f9
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/block/virtio_blk.c | 31 +++++++++++++++++++++++--------
- 1 file changed, 23 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
-index 8ee96de512395..b75b5ebbec998 100644
---- a/drivers/block/virtio_blk.c
-+++ b/drivers/block/virtio_blk.c
-@@ -963,16 +963,13 @@ static void virtblk_config_changed(struct virtio_device *vdev)
- 	queue_work(virtblk_wq, &vblk->config_work);
- }
+v1 => v2:
+ - Read back LOCAL_IRQ_EN_REG after masking interrupts to flush the posted
+   MMIO write before calling synchronize_irq()
+ - Drop Chen-Yu Tsai's v1 Reviewed-by tag following the code change
+ drivers/mailbox/sun6i-msgbox.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/mailbox/sun6i-msgbox.c b/drivers/mailbox/sun6i-msgbox.c
+index 4c5669035420..3d88b779d59f 100644
+--- a/drivers/mailbox/sun6i-msgbox.c
++++ b/drivers/mailbox/sun6i-msgbox.c
+@@ -146,8 +146,12 @@ static void sun6i_msgbox_shutdown(struct mbox_chan *chan)
+ 		spin_lock(&mbox->lock);
+ 		writel(readl(mbox->regs + LOCAL_IRQ_EN_REG) & ~RX_IRQ(n),
+ 		       mbox->regs + LOCAL_IRQ_EN_REG);
++		readl(mbox->regs + LOCAL_IRQ_EN_REG);
+ 		spin_unlock(&mbox->lock);
  
--static int init_vq(struct virtio_blk *vblk)
-+/* Keep the queue layout unchanged for the lifetime of the tag set. */
-+static int virtblk_init_queue_layout(struct virtio_blk *vblk)
- {
--	int err;
--	unsigned short i;
--	struct virtqueue_info *vqs_info;
--	struct virtqueue **vqs;
-+	struct virtio_device *vdev = vblk->vdev;
- 	unsigned short num_vqs;
- 	unsigned short num_poll_vqs;
--	struct virtio_device *vdev = vblk->vdev;
--	struct irq_affinity desc = { 0, };
-+	int err;
- 
- 	err = virtio_cread_feature(vdev, VIRTIO_BLK_F_MQ,
- 				   struct virtio_blk_config, num_queues,
-@@ -990,6 +987,7 @@ static int init_vq(struct virtio_blk *vblk)
- 
- 	num_poll_vqs = min_t(unsigned int, poll_queues, num_vqs - 1);
- 
-+	vblk->num_vqs = num_vqs;
- 	vblk->io_queues[HCTX_TYPE_DEFAULT] = num_vqs - num_poll_vqs;
- 	vblk->io_queues[HCTX_TYPE_READ] = 0;
- 	vblk->io_queues[HCTX_TYPE_POLL] = num_poll_vqs;
-@@ -999,6 +997,20 @@ static int init_vq(struct virtio_blk *vblk)
- 				vblk->io_queues[HCTX_TYPE_READ],
- 				vblk->io_queues[HCTX_TYPE_POLL]);
- 
-+	return 0;
-+}
++		/* Wait for any in-flight ISR to finish before flushing. */
++		synchronize_irq(mbox->irq);
 +
-+static int init_vq(struct virtio_blk *vblk)
-+{
-+	int err;
-+	unsigned short i;
-+	struct virtqueue_info *vqs_info;
-+	struct virtqueue **vqs;
-+	unsigned short num_vqs = vblk->num_vqs;
-+	unsigned short num_poll_vqs = vblk->io_queues[HCTX_TYPE_POLL];
-+	struct virtio_device *vdev = vblk->vdev;
-+	struct irq_affinity desc = { 0, };
-+
- 	vblk->vqs = kmalloc_array(num_vqs, sizeof(*vblk->vqs), GFP_KERNEL);
- 	if (!vblk->vqs)
- 		return -ENOMEM;
-@@ -1054,7 +1066,6 @@ static int init_vq(struct virtio_blk *vblk)
- 		spin_lock_init(&vblk->vqs[i].lock);
- 		vblk->vqs[i].vq = vqs[i];
- 	}
--	vblk->num_vqs = num_vqs;
- 
- out:
- 	kfree(vqs);
-@@ -1515,6 +1526,10 @@ static int virtblk_probe(struct virtio_device *vdev)
- 
- 	INIT_WORK(&vblk->config_work, virtblk_config_changed_work);
- 
-+	err = virtblk_init_queue_layout(vblk);
-+	if (err)
-+		goto out_free_vblk;
-+
- 	err = init_vq(vblk);
- 	if (err)
- 		goto out_free_vblk;
+ 		/* Attempt to flush the FIFO until the IRQ is cleared. */
+ 		do {
+ 			while (sun6i_msgbox_peek_data(chan))
 -- 
-2.53.0
-
-
+2.56.1.987.g2ec0ab4260-goog
 
