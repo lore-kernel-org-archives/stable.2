@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910458;
-	b=AW0jd1yvy+E0iR6FeHLJ7xKN7iUMXN9LHjl5iqL5YPR6fw6D7v/sLF3B/MUH3c3TdHeD
-	 rPcCnky996Ieo6/Y8IeMJlgUJIp6w2GnEbiQPbjJcU1oZmw1+CGkPsDLBvjq0aOpF+u1h
-	 tt7ql2puYbi03i0vslKKCWqWuhcNfDapXv9OPfe/xUo0WlUXhlp1HVcariR0LxC7oJPXr
-	 d+oYmuZS7mWoF13AbircR8uCXTtpVY/C/VJJM4L0U/SNE2qP9jXp6UQ2sdXUvjDrRFxBH
-	 /wHrNq09jsXWOyLwvoiife8UASKcN2D/JxBmszrO/gnqIfsRaKzUmruBTSb6fQ6Da/g==
+	t=1796910461;
+	b=WiDVqdRNvaUoInAjghLMagWB/yPav48IBMd7ES+C8yKqfHXaa5HBOWvHVhCtxe4c/10K
+	 jFWbh3R76HklrMgIXtHrt+mwQeMqtOSyRDFz4UhpfYq+AUpbTscwYfqnU69qPfVIk+tRK
+	 JZAUa+gWElCxtdxd824HjglbYkQ21u4iD9QleKhKcK/UUKiGo2MTJ7CWZNHEZr4BgFI0Z
+	 txcMcsCi6QwgbmXK+sls5HMAyf/9zLFtxUxnexMkEzRPako3dq/E48YqH6LW9HMTFmjus
+	 gno93fg40v2WxPvnuoY+FixvHnt7JJDdxJ+s7QOR6cKgfZoVagiGUclJJUvHaMEh+cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910461;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DvFCafVxvwYX2fJN5S1RlTHMUwd+EHqG0n0pFiNNv5A=;
-	b=EVOha05AgSO2kMWO2m6HIdDWHURX319zZhQy0rpmca+ZOLSHUMtP+Rii9ntZG4zcx3wK
-	 sIUck8FFsLUlw9+bvgic7cuYpq/u+jpgfcuvH7q2whLiPbfS+Zkm50DZpv7H2SzF2oqI4
-	 dQPZI16I7yOylk/QrIIQYjZSbHios2EZ6LZ+TVH04KLuhYOyUU5sZd+C9hZm8oNN4c7c/
-	 dEIZZth0h7XIYZQwgdY4a/+Cvh6SSlPg7BVrjm45R5X4feFVLlgeIK5N0TOvhsOxxwIFI
-	 4akX3Kq0KwDBdfmpEV2gOlNhMZhgIg/ZVf7yZWLVkZ36BRyxr+3q6LSYm3yaGedrn6A==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=otJRT3ecztHYZEgckYFfiEIRgasIZFpn5EOTQ7nmeG4=;
+	b=E6VYEmiYjY3eaH1/qn5ZABGmX8Rb2QRIzmJBbg6PZjSZaOj1kKfvWqYFT+tbtKUl45me
+	 +8jb1rsaZXMP8RwlLxy3RP4WUrkHWn+8l4uysKxoVLM2pj+6J+fRiqcTUyzoZsMyyrqdv
+	 pjWjHfAWEc6KJy6KNqJSVSSbQcyvoWk85LCTHjqbg7y1pDCBV0EI6pbsN93fgrKUVBxpD
+	 muRVchb78FP4C5hiBRoAm7DSsI2duZLO8ayDz7zbXEbFmclxw8HcYxI4x/tPh9vRUYiX5
+	 EqRNjZLNTCcTpBFxixfEgCleZ6cWuC411w7SsEg4D0RFieCBAmVazsfYDXQVOzNLtEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DEmL9yG0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bc2ZEGTf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA585606A31D;
-	Thu, 10 Dec 2026 13:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0942C606A336;
+	Thu, 10 Dec 2026 13:47:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DEmL9yG0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C7F21F00A13;
-	Thu, 10 Dec 2026 13:47:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796910458;
-	bh=DvFCafVxvwYX2fJN5S1RlTHMUwd+EHqG0n0pFiNNv5A=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bc2ZEGTf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5949A1F00A10;
+	Thu, 10 Dec 2026 13:47:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796910460;
+	bh=otJRT3ecztHYZEgckYFfiEIRgasIZFpn5EOTQ7nmeG4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DEmL9yG0O0is7q1/kAa9eGaeAvmnarS7316/cauVY7JrLoLrUwql5t24RP+SXAVsD
-	 XarsaUyBSwOMTqe22J62EeSpR4Vbm4fiSGK5z9II17WngFKPtz14/tlBNyR7iEnRAP
-	 zObHFMffcIj57076b3xVizspCO9s5Skonqn7xVFJCF8Gh2NeRnZryauKvWjeUD2Y4t
-	 GRx+mo3x6fa1LHSN1qWeQvveAzHBKE5EbV+gJQbtSMIPfBPaGVYrP16udjCJFz5G0f
-	 89gHDnJA8o/EaIiQ8PzZTRJPAE0eIfTyn9kWQSxWaX0jCVlbC47QaDg3e0BJz18KnN
-	 +Kne4PZ4BzhFQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH v2 2/9] nvmem: core: Prevent integer underflow in nvmem_cell_attr_read()
-Date: Thu, 10 Dec 2026 13:46:22 +0000
-Message-ID: <20261210134717.2443039-3-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210134717.2443039-1-lee@kernel.org>
-References: <20261210134717.2443039-1-lee@kernel.org>
+	b=Bc2ZEGTfqtusUEJKUYQS1EdWpeMplBwyIe2Cmjz+ue7m95hrrBnnuqCf9cgS3Hsax
+	 KL/7NYTx6IE3G6h+6EvGwdWi6ZioDdwWgPjcL3dm6vpYHIB0i3rXmLf/m4RasafntC
+	 75SymTT9W4m1USuXh9Op+6VVQHciw6dRbJhZH3/8=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Daniel Wade <danjwade95@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 7.3 073/509] net: af_key: fix use-after-free in dump_sp() on policy migrate
+Date: Thu, 10 Dec 2026 14:33:40 +0100
+Message-ID: <20261210134025.281740106@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+References: <20261210134023.226654407@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,46 +63,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sysfs_kf_bin_read() skips its pos >= size check when the binary
-attribute has i_size == 0.  For a zero-length NVMEM cell, a userspace
-read with a non-zero offset therefore reaches nvmem_cell_attr_read(),
-where cell_sz - pos underflows as unsigned int, causing memcpy() to
-dereference ZERO_SIZE_PTR + pos.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-Check whether pos is negative or at least cell_sz before computing
-read_len and copying into buf, returning 0 bytes when out of range.
+------------------
 
-Fixes: 0331c611949f ("nvmem: core: Expose cells through sysfs")
-Closes: https://sashiko.dev/#/bug/linux-d9f2bf28-bfff-430b-88b3-f5d6e0263229
+From: Daniel Wade <danjwade95@gmail.com>
+
+commit af6737b9066832a2017c281159950ba92385ce00 upstream.
+
+pfkey_xfrm_policy2msg_size() derives an exported policy's message length
+from xfrm_vec[].encap_family. dump_sp() derives it twice: once through
+pfkey_xfrm_policy2msg_prep(), which allocates the skb, and again in
+pfkey_xfrm_policy2msg(), which fills it in.
+
+dump_sp() holds net->xfrm.xfrm_policy_lock rather than pol->lock, so
+xfrm_policy_migrate() can rewrite encap_family between the two
+derivations. The second length is then up to 24 bytes per template
+larger than the first, and pfkey_xfrm_policy2msg() opens with
+memset(hdr, 0, size), clearing the difference into the skb's shared
+info. Four BEET templates put 80 bytes there, which reaches dataref:
+alloc_skb() had set it to 1, the memset makes it 0, and the skb_clone()
+in pfkey_broadcast_one() leaves two skbs sharing one head with a dataref
+of 1. Freeing the original releases a head the queued clone still points
+at, so recvmsg() copies freed memory to user space and consume_skb()
+frees it a second time. The CAP_NET_ADMIN that pfkey_create() and the
+xfrm netlink receive path check is namespace-relative, so an
+unprivileged user can reach this. SLUB's double-free check fires within
+a second of starting the reproducer; the oops kills a task, or panics
+the machine when the corruption lands in softirq context.
+
+Racing SADB_X_SPDDUMP against XFRM_MSG_MIGRATE as an ordinary user gave
+4585 use-after-free reports and 765 double-frees in 300s on mainline
+with KASAN and 8 CPUs. The reads reach user space (addresses trimmed):
+
+  BUG: KASAN: slab-use-after-free in _copy_to_iter+0x1d8/0x1430
+  Read of size 240 at addr ffff88810f98d140 by task pfkey_dataref_o/433
+  CPU: 3 UID: 65534 PID: 433 Comm: pfkey_dataref_o Not tainted 7.4.0-rc2
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0x66/0xa0
+   print_report+0xd0/0x600
+   kasan_report+0xc6/0x100
+   kasan_check_range+0x105/0x1b0
+   _copy_to_iter+0x1d8/0x1430
+   __skb_datagram_iter+0xf8/0x820
+   skb_copy_datagram_iter+0x6c/0x1a0
+   pfkey_recvmsg+0x1ff/0x500
+   sock_recvmsg+0x15e/0x1a0
+   __sys_recvfrom+0x182/0x260
+   do_syscall_64+0x10b/0x5f0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  Allocated by task 433:
+   kmalloc_reserve+0x108/0x2b0
+   __alloc_skb+0x123/0x5b0
+   dump_sp+0xdf/0x490
+   xfrm_policy_walk+0x1d9/0x6c0
+   pfkey_do_dump+0x61/0x420
+   pfkey_recvmsg+0x358/0x500
+
+Take xp->lock for reading across both calls, so both derivations see the
+same encap_family. xfrm_policy_walk() already calls dump_sp() under
+spin_lock_bh(), so the plain reader suffices, as in xfrm_policy_timer().
+The other callers of this pair are already serialized against migrate by
+net->xfrm.xfrm_cfg_mutex.
+
+Fixes: 80c9abaabf42 ("[XFRM]: Extension for dynamic update of endpoint address(es)")
 Cc: stable@vger.kernel.org
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Daniel Wade <danjwade95@gmail.com>
+Link: https://patch.msgid.link/20261114223529.1791-1-danjwade95@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
+ net/key/af_key.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-v1 => v2:
- - Collect Reviewed-by tag from Bartosz Golaszewski
- drivers/nvmem/core.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 1b09f5ee27ca..b68217c79700 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -385,8 +385,12 @@ static ssize_t nvmem_cell_attr_read(struct file *filp, struct kobject *kobj,
- 		goto destroy_cell;
- 	}
+--- a/net/key/af_key.c
++++ b/net/key/af_key.c
+@@ -2712,11 +2712,18 @@ static int dump_sp(struct xfrm_policy *x
+ 	if (!pfkey_can_dump(&pfk->sk))
+ 		return -ENOBUFS;
  
--	read_len = min_t(unsigned int, cell_sz - pos, count);
--	memcpy(buf, content + pos, read_len);
-+	if (pos < 0 || pos >= cell_sz) {
-+		read_len = 0;
-+	} else {
-+		read_len = min_t(size_t, cell_sz - pos, count);
-+		memcpy(buf, content + pos, read_len);
++	/* Both halves derive the size from xfrm_vec[].encap_family, so
++	 * hold xp->lock against a concurrent xfrm_policy_migrate().
++	 */
++	read_lock(&xp->lock);
+ 	out_skb = pfkey_xfrm_policy2msg_prep(xp);
+-	if (IS_ERR(out_skb))
++	if (IS_ERR(out_skb)) {
++		read_unlock(&xp->lock);
+ 		return PTR_ERR(out_skb);
 +	}
- 	kfree(content);
  
- destroy_cell:
--- 
-2.56.1.987.g2ec0ab4260-goog
+ 	err = pfkey_xfrm_policy2msg(out_skb, xp, dir);
++	read_unlock(&xp->lock);
+ 	if (err < 0) {
+ 		kfree_skb(out_skb);
+ 		return err;
+
 
