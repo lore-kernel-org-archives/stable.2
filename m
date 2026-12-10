@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896568;
-	b=hWaS+OHe+b6QfRc49oqBrzm70kfPuCw/FMgUgN06GmgJn8o2TvPy/n8uxCQ8pPWKeqAp
-	 Wqm8Mh6tz7NOeUn40kT6Dl42sfnfMJuOWX2HOyc6OjSNZQmgp+cdDNAHXJg2QYDs6A3q3
-	 eP7S1ERETHToGctJ5PXRc7OmoSivF4k1dVshMKxhAyTY6bPfwnmiWqw+vZuPzsUyE+MLI
-	 f0p1ZbtsSrcmmky6nMoFyaJyj3EBRp0gRYEQCZIn7+Yp3S9nTyD20i86een6WuLD5Chnq
-	 3SffueszndgpBG4Ow6ruNsQ7Gj0pRmpa/s1B0T5q/iARWhAQv2K5Lkl8ztb288YZ8wg==
+	t=1796896585;
+	b=MTeTNWlP3bj28vfwKMWhbn5rz2Qosa510wZghKtmo5jvQmgLPdc0d0YF4KJc2309Hoap
+	 lpIJ0RWoy7MeG2I+xHJt8mie9o+4qEjxmiHXo3iprsRsudwS9xj1H+FNg3Ml3wfz2eUBF
+	 js6Q6WNbzUlLT2Jc5dv/cTXuaFZyB68PuPcTMPwDMX6NqJh/woW0V3COu2n7XNKxpODXf
+	 Z0lK2a//nSkgtOYXUtznEZ/n2v0fUE6yEq9XnhVnM4718p13KGaLCY447FWl2XePyqy/T
+	 wkwisOPQ85MoBQGvH0pvWZB7XINt4AYn8DYOswV3wuvvDTWrzRAakUkBp406EmiZdQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896585;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Zi2sGeimNSWdF7VOYkD9311RA+Mj13CVt/6l+g9YxCo=;
-	b=MHJrua3cvyye2fpstg/C8X/Gk8stJB4uByTcxOoL/aiXEL9RiXVZrU2sHKfbqwobf0Os
-	 Z8CaxcBKzMPyBWhdALxILbPK2arwSgT3NDrdWhWuHvKl+7e4DbD/9gHYLR58dHZSVB4HQ
-	 8qwOA318cN2S5bK6t80C22W9Nz1gfW0xfB0Cq34MftA5sWdk1zJpdnfW4qK6FPcM81cFC
-	 Y/GT131QwY66Ac+5xK8/Q7wF1lcmnLytBM7IXnmt+QjytHc93KPo93IgRVMJH0+lgYH3i
-	 WoEtSiYPZxwRKS9Gri6fF0iTOSxNiuaH0UGKsMXEepYUsB0pk/aNgWOtTHSOjpITUOg==
+	bh=LyX8Y13t2V7pMIeqR9ysy2CRWe055pHkvWeHfz+gSOk=;
+	b=oJ4ZG8tncDm1zCcIH8MqUrPIYBVhpluCf4tU8y+WkyR0aFao7pSx5O3fjTH7cHIgc4Qh
+	 5TKY1E1hIxmkcqIHqr2lgREW6lWIrviDhgDP5LYTdOE4OvDgXormoVzUSj6K/SLmUrfWZ
+	 zoEU8BgFij4oz8J1C1aK1P5mp2iU/h4i6l1AlsznPk6GmzEO4BmzG4/tTrd/z0frgOESm
+	 LC8eoYWhR/+D3Zz4UYYDTwTz2GXbVpdL143j/N3zVM1+eTdWguLxHI1GTp7WeXWW+m6OT
+	 wHO6jf830drfcem1Nzc31Z5/cOubrdO7XENVMO0IhnGMPJUP+hDGxRbWb9yXRFisA1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DbccQVqL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hGA39pr4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11E78606A32F
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:56:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35372606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:56:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DbccQVqL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 515B21F00A04;
-	Thu, 10 Dec 2026 09:56:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hGA39pr4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 716791F0092B;
+	Thu, 10 Dec 2026 09:56:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896567;
-	bh=Zi2sGeimNSWdF7VOYkD9311RA+Mj13CVt/6l+g9YxCo=;
+	s=korg; t=1796896585;
+	bh=LyX8Y13t2V7pMIeqR9ysy2CRWe055pHkvWeHfz+gSOk=;
 	h=Subject:To:Cc:From:Date;
-	b=DbccQVqL0vdUPxJ/IDsxnvBRIs+pgQGW5qfAKYDPuC48ZvDubB+2QFkL/zyEJpkI0
-	 kkpFYAK59XuaBIQwCr9OSd3uoCysm6t1jDF6fmdl+oRMR4b02AOXtvORlSy321zfay
-	 cqwKd+XxPP0Yjz0BepDVDqiBq86PnH0R5/e6BXL4=
-Subject: FAILED: patch "[PATCH] scsi: target: iscsi: Run the Time2Retain handler in process" failed to apply to 6.1-stable tree
-To: yhlee@isslab.korea.ac.kr,mkp@kernel.org
+	b=hGA39pr41RUu8mw/f8m4DeY78rRqlVSms3Q7l4m19nnMUUmL+Mb0eFGCVCoPH2+nB
+	 /wzDxjODSFLM1T01Xx2xpfR0O5AmTHegb3BcCjG0fkU4+PfLEXUCk8/mn3GFV9Ss+Q
+	 9Gd9bH/aDhLmh5S9kKSDpmDHKEW8ZPX49fA3EoGs=
+Subject: FAILED: patch "[PATCH] ipv6: do not wait for a running gc in ip6_dst_gc()" failed to apply to 6.18-stable tree
+To: mason@kernel.org,dsahern@kernel.org,idosch@nvidia.com,stable@vger.kernel.org,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 10:55:55 +0100
-Message-ID: <2026121055-candle-collected-3df3@gregkh>
+Date: Thu, 10 Dec 2026 10:56:22 +0100
+Message-ID: <2026121022-goliath-had-47a2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x b30d7199af282be0a0db7f92fd8916a8ffa3d3aa
+git cherry-pick -x 5584a17feee004afa77ffb0df938011d7239de87
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121055-candle-collected-3df3@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121022-goliath-had-47a2@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,277 +79,153 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From b30d7199af282be0a0db7f92fd8916a8ffa3d3aa Mon Sep 17 00:00:00 2001
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Date: Wed, 18 Nov 2026 06:13:46 +0900
-Subject: [PATCH] scsi: target: iscsi: Run the Time2Retain handler in process
- context
+From 5584a17feee004afa77ffb0df938011d7239de87 Mon Sep 17 00:00:00 2001
+From: Chris Mason <mason@kernel.org>
+Date: Mon, 30 Nov 2026 20:55:51 -0500
+Subject: [PATCH] ipv6: do not wait for a running gc in ip6_dst_gc()
 
-iscsit_handle_time2retain_timeout() is a timer callback, so it runs in
-timer softirq context, and from there it closes the session:
+With more than net.ipv6.route.gc_thresh cached routes, CPUs that
+allocate an IPv6 route while the route garbage collector runs can stall
+for as many gc runs as there are CPUs waiting, with bottom halves
+disabled.
 
-	iscsit_handle_time2retain_timeout()	<- timer softirq
-	  iscsit_close_session(sess, false)
-	    transport_deregister_session()
-	      target_for_each_device(target_release_res, se_sess)
-	        mutex_lock(&device_mutex)
+While more than net.ipv6.route.gc_thresh cached routes exist,
+dst_alloc() calls ip6_dst_gc(), which starts a gc run, fib6_run_gc(),
+unless the last one ended less than gc_min_interval ago. A gc run holds
+fib6_gc_lock with bottom halves disabled, and sets ip6_rt_last_gc, the
+time at which the last gc run ended, only at its end. But ip6_dst_gc()
+tests ip6_rt_last_gc before it takes the lock, so each CPU that passes
+the test during a gc run spins for the lock and then starts a gc run of
+its own.
 
-transport_deregister_session() has walked the device list under
-device_mutex since commit 80647a89eaf3f2 ("scsi: target: core: Release
-SPC-2 reservations when closing a session").  The can_sleep argument that
-the handler passes as false only guards iscsit_check_session_usage_count();
-the transport_deregister_session() call below it runs either way.
+Commit 2ac3ac8f86f2 ("ipv6: prevent fib6_run_gc() contention") in v3.11
+fixed this contention, which it reported as soft lockups on a
+high-traffic router with many processors, by having ip6_dst_gc() only
+try the lock unless the number of entries exceeded max_size. Commit
+14956643550f ("ipv6: slight optimization in ip6_dst_gc") in v3.16 made
+ip6_dst_gc() wait for the lock again in all cases, on the premise that
+the number of entries always exceeds max_size at that point. That does
+not hold once gc_min_interval has passed since the last gc run.
 
-The callback also takes se_tpg->session_lock in softirq context, and it is
-the only code that does, which makes that lock SOFTIRQ-safe.
-iscsit_start_time2retain_handler() takes tpg->tpg_state_lock with plain
-spin_lock() under it, so lockdep reports an inversion as well.  Both the
-softirq acquisition and the plain spin_lock() are as old as the driver,
-commit e48354ce078c ("iscsi-target: Add iSCSI fabric support for target
-v4.1").
+The fix used here is to give ip6_dst_gc() a variant of fib6_run_gc(),
+fib6_try_run_gc(), which returns at once if another CPU holds
+fib6_gc_lock, and repeats the test of ip6_rt_last_gc under the lock.
 
-An initiator needs nothing but a session to get there: log in, then send a
-Logout with reason CLOSE_CONNECTION.  iscsit_close_connection() leaves
-session_fall_back_to_erl0 clear for a Logout, so instead of closing the
-session it arms the Time2Retain handler, which runs DefaultTime2Retain
-seconds later because the session is never resumed.  Three such logouts on
-a KASAN + PROVE_LOCKING + DEBUG_ATOMIC_SLEEP guest give three of these:
+Found and fixed with an LLM; reproduced on an unmodified kernel with an
+LLM-generated reproducer in a 16-CPU KVM guest. Verified with the
+reproducer and IPv6 route selftests (fib_tests.sh, fib_nexthops.sh).
 
-  BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-  in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 0, name: swapper/0
-  preempt_count: 101, expected: 0
-  RCU nest depth: 0, expected: 0
-  INFO: lockdep is turned off.
-  CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 7.4.0-rc2-00563-g97d73c825122 #1 PREEMPT(lazy)
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-  Call Trace:
-   <IRQ>
-   dump_stack_lvl+0x80/0xa0
-   __might_resched+0x31c/0x520
-   ? __pfx___might_resched+0x10/0x10
-   __mutex_lock+0x10e/0x24e0
-   ? target_for_each_device+0x6c/0xc0
-   ? __irq_work_queue_local+0x18e/0x370
-   ? __pfx___irq_work_queue_local+0x10/0x10
-   ? lock_acquire+0x2c8/0x300
-   ? __pfx___mutex_lock+0x10/0x10
-   ? lock_release+0x1de/0x280
-   ? vprintk_emit+0x2dd/0x3d0
-   ? __pfx_vprintk_emit+0x10/0x10
-   ? target_for_each_device+0x6c/0xc0
-   target_for_each_device+0x6c/0xc0
-   ? __pfx_target_for_each_device+0x10/0x10
-   ? __pfx_target_release_res+0x10/0x10
-   ? trace_hardirqs_on+0x18/0x160
-   transport_deregister_session+0x19c/0x250
-   ? iscsit_check_session_usage_count+0xa4/0xd0
-   ? __local_bh_enable_ip+0xa7/0x120
-   iscsit_close_session+0x20c/0x540
-   ? __pfx_iscsit_handle_time2retain_timeout+0x10/0x10
-   call_timer_fn+0x15a/0x4b0
-   ? __pfx_call_timer_fn+0x10/0x10
-   ? lock_acquire+0x18d/0x300
-   ? __run_timer_base.part.0+0x5d4/0x930
-   ? lock_release+0xc6/0x280
-   ? timer_recalc_next_expiry+0x6e/0x210
-   ? lockdep_hardirqs_on_prepare+0xa9/0x190
-   ? __pfx_iscsit_handle_time2retain_timeout+0x10/0x10
-   __run_timer_base.part.0+0x5e3/0x930
-   ? __pfx___run_timer_base.part.0+0x10/0x10
-   ? __lock_acquire+0x570/0x1b00
-   ? find_held_lock+0x2b/0x80
-   ? clockevents_program_event+0x1b8/0x860
-   ? lock_release+0xc6/0x280
-   run_timer_softirq+0x12c/0x210
-   ? __pfx_run_timer_softirq+0x10/0x10
-   ? lock_acquire+0x18d/0x300
-   ? lockdep_hardirqs_on_prepare+0xa9/0x190
-   handle_softirqs+0x1ff/0x8e0
-   ? __irq_exit_rcu+0x1b8/0x1e0
-   ? __pfx_handle_softirqs+0x10/0x10
-   __irq_exit_rcu+0x153/0x1e0
-   irq_exit_rcu+0x9/0x20
-   sysvec_apic_timer_interrupt+0x6b/0x80
-   </IRQ>
+Fixes: 14956643550f ("ipv6: slight optimization in ip6_dst_gc")
+Cc: <stable@vger.kernel.org> # 6.18.x: 12eddc685744: ipv6: annotate data-races around sysctl.ip6_rt_gc_interval
+Cc: <stable@vger.kernel.org> # 6.18.x
+Signed-off-by: Chris Mason <mason@kernel.org>
+[willemb: add lockdep_assert_held() and WRITE_ONCE() on ip6_rt_last_gc,
+ expand commit message]
+Reviewed-by: David Ahern <dsahern@kernel.org>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261201015652.38202-1-willemb@google.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 
-and, once per boot, this:
-
-  WARNING: possible irq lock inversion dependency detected
-  7.4.0-rc2-00563-g97d73c825122 #1 Not tainted
-  --------------------------------------------------------
-  swapper/0/0 just changed the state of lock:
-  ffff88800ec7c148 (&se_tpg->session_lock){+.-.}-{3:3}, at: iscsit_handle_time2retain_timeout+0x46/0x1a0
-  but this lock took another, SOFTIRQ-unsafe lock in the past:
-   (&tpg->tpg_state_lock){+.+.}-{3:3}
-  and interrupts could create inverse lock ordering between them.
-  other info that might help us debug this:
-  Chain exists of:
-    &se_tpg->session_lock --> &sess->conn_lock --> &tpg->tpg_state_lock
-
-Keep the timer and move only its body into a work item, so that nothing in
-iscsi_target takes se_tpg->session_lock in softirq context any more and the
-invalid sleep goes away with the inversion.  Arming and stopping do not
-change: mod_timer() queues on the timer base of the CPU that arms it, which
-a caller holding a spinlock with softirqs disabled cannot let expire under
-itself, and iscsit_stop_time2retain_timer() still ends in
-timer_delete_sync().
-
-What a stop can no longer wait for is the work.  Every caller holds
-se_tpg->session_lock with softirqs disabled, so it must not sleep in
-cancel_work_sync(), and a work that has started but not yet taken that lock
-would outlive the stop: ISCSI_TF_STOP does not hold it back, because a
-later iscsit_start_time2retain_handler() clears the flag again and the work
-would then close a session that has been resumed.  So the expiry itself is
-handed over.  The timer sets ->time2retain_fired, the work takes it back
-under se_tpg->session_lock and returns without it, and a stop clears it.
-Only an expiry that no stop has overtaken closes a session.
-
-iscsit_close_session() must leave neither behind.  The stop above can
-return before deleting the timer - on ISCSI_TF_EXPIRED it is the work
-itself that is closing the session - so delete it there, which also waits
-for a callback that has set the flag but not yet queued the work.  Then
-cancel the work: wait for it where this may sleep; where it may not, it is
-that work, and because a work never runs twice at once the only one it can
-have is queued, which a non-sync cancel drops.
-
-What the restart in iscsit_close_session() does when a session usage count
-is held is unchanged and still wrong: iscsit_start_time2retain_handler()
-returns without arming anything because ISCSI_TF_RUNNING is still set.
-Waiting for the count instead is not an answer either, because the thread
-that closes the session waits on the same single completion.
-
-Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
-Fixes: 80647a89eaf3 ("scsi: target: core: Release SPC-2 reservations when closing a session")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Link: https://patch.msgid.link/20261117211346.2132827-1-yhlee@isslab.korea.ac.kr
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-
-diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
-index 03d618cd7672..2b4956f46c13 100644
---- a/drivers/target/iscsi/iscsi_target.c
-+++ b/drivers/target/iscsi/iscsi_target.c
-@@ -4485,8 +4485,8 @@ int iscsit_close_session(struct iscsit_session *sess, bool can_sleep)
+diff --git a/include/net/ip6_fib.h b/include/net/ip6_fib.h
+index 232289b439c3..8d5240981284 100644
+--- a/include/net/ip6_fib.h
++++ b/include/net/ip6_fib.h
+@@ -539,6 +539,7 @@ void inet6_rt_del_notify(struct fib6_info *rt, struct nl_info *info,
+ void fib6_age_exceptions(struct fib6_info *rt, struct fib6_gc_args *gc_args,
+ 			 unsigned long now);
+ void fib6_run_gc(unsigned long expires, struct net *net, bool force);
++bool fib6_try_run_gc(struct net *net, int min_interval);
+ void fib6_gc_cleanup(void);
  
- 	/*
- 	 * If any other processes are accessing this session pointer we must
--	 * wait until they have completed.  If we are in an interrupt (the
--	 * time2retain handler) and contain and active session usage count we
-+	 * wait until they have completed.  If we are the Time2Retain work
-+	 * (can_sleep is false) and contain and active session usage count we
- 	 * restart the timer and exit.
- 	 */
- 	if (iscsit_check_session_usage_count(sess, can_sleep)) {
-@@ -4516,6 +4516,16 @@ int iscsit_close_session(struct iscsit_session *sess, bool can_sleep)
- 	sess->sess_ops = NULL;
- 	spin_unlock_bh(&se_tpg->session_lock);
- 
-+	/*
-+	 * Neither the Time2Retain timer nor its work may outlive the session;
-+	 * a work never runs twice at once, so this work finds a queued one.
-+	 */
-+	timer_delete_sync(&sess->time2retain_timer);
-+	if (can_sleep)
-+		cancel_work_sync(&sess->time2retain_work);
-+	else
-+		cancel_work(&sess->time2retain_work);
-+
- 	kfree(sess);
- 	return 0;
- }
-diff --git a/drivers/target/iscsi/iscsi_target_erl0.c b/drivers/target/iscsi/iscsi_target_erl0.c
-index 24db6b07493e..036ddc1002f6 100644
---- a/drivers/target/iscsi/iscsi_target_erl0.c
-+++ b/drivers/target/iscsi/iscsi_target_erl0.c
-@@ -741,15 +741,17 @@ int iscsit_check_post_dataout(
- 	}
+ int fib6_init(void);
+diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
+index 0d0748e31f57..c2ed54d39f9d 100644
+--- a/net/ipv6/ip6_fib.c
++++ b/net/ipv6/ip6_fib.c
+@@ -2449,34 +2449,62 @@ static void fib6_gc_all(struct net *net, struct fib6_gc_args *gc_args)
+ 	rcu_read_unlock();
  }
  
--void iscsit_handle_time2retain_timeout(struct timer_list *t)
-+void iscsit_time2retain_work(struct work_struct *work)
+-void fib6_run_gc(unsigned long expires, struct net *net, bool force)
++static void __fib6_run_gc(unsigned long expires, struct net *net)
  {
--	struct iscsit_session *sess = timer_container_of(sess, t,
--							 time2retain_timer);
-+	struct iscsit_session *sess = container_of(work, struct iscsit_session,
-+						   time2retain_work);
- 	struct iscsi_portal_group *tpg = sess->tpg;
- 	struct se_portal_group *se_tpg = &tpg->tpg_se_tpg;
+ 	struct fib6_gc_args gc_args;
+ 	int ip6_rt_gc_interval;
+ 	unsigned long now;
  
- 	spin_lock_bh(&se_tpg->session_lock);
--	if (sess->time2retain_timer_flags & ISCSI_TF_STOP) {
-+	/* A stop after the timer fired takes ->time2retain_fired back. */
-+	if (!atomic_xchg(&sess->time2retain_fired, 0) ||
-+	    (sess->time2retain_timer_flags & ISCSI_TF_STOP)) {
- 		spin_unlock_bh(&se_tpg->session_lock);
- 		return;
- 	}
-@@ -769,6 +771,15 @@ void iscsit_handle_time2retain_timeout(struct timer_list *t)
- 	iscsit_close_session(sess, false);
- }
- 
-+void iscsit_handle_time2retain_timeout(struct timer_list *t)
-+{
-+	struct iscsit_session *sess = timer_container_of(sess, t,
-+							 time2retain_timer);
+-	if (force) {
+-		spin_lock_bh(&net->ipv6.fib6_gc_lock);
+-	} else if (!spin_trylock_bh(&net->ipv6.fib6_gc_lock)) {
+-		mod_timer(&net->ipv6.ip6_fib_timer, jiffies + HZ);
+-		return;
+-	}
++	lockdep_assert_held(&net->ipv6.fib6_gc_lock);
 +
-+	atomic_set(&sess->time2retain_fired, 1);
-+	queue_work(system_dfl_wq, &sess->time2retain_work);
+ 	ip6_rt_gc_interval = READ_ONCE(net->ipv6.sysctl.ip6_rt_gc_interval);
+ 	gc_args.timeout = expires ? (int)expires : ip6_rt_gc_interval;
+ 	gc_args.more = 0;
+ 
+ 	fib6_gc_all(net, &gc_args);
+ 	now = jiffies;
+-	net->ipv6.ip6_rt_last_gc = now;
++	WRITE_ONCE(net->ipv6.ip6_rt_last_gc, now);
+ 
+ 	if (gc_args.more)
+ 		mod_timer(&net->ipv6.ip6_fib_timer,
+ 			  round_jiffies(now + ip6_rt_gc_interval));
+ 	else
+ 		timer_delete(&net->ipv6.ip6_fib_timer);
 +}
 +
- void iscsit_start_time2retain_handler(struct iscsit_session *sess)
++void fib6_run_gc(unsigned long expires, struct net *net, bool force)
++{
++	if (force) {
++		spin_lock_bh(&net->ipv6.fib6_gc_lock);
++	} else if (!spin_trylock_bh(&net->ipv6.fib6_gc_lock)) {
++		mod_timer(&net->ipv6.ip6_fib_timer, jiffies + HZ);
++		return;
++	}
++
++	__fib6_run_gc(expires, net);
+ 	spin_unlock_bh(&net->ipv6.fib6_gc_lock);
+ }
+ 
++/* For ip6_dst_gc(): neither wait for a run on another CPU, nor make a run
++ * before min_interval has passed since the last one. Only a run raises
++ * ip6_rt_gc_expire. Returns true after a run.
++ */
++bool fib6_try_run_gc(struct net *net, int min_interval)
++{
++	bool run;
++
++	if (!spin_trylock_bh(&net->ipv6.fib6_gc_lock))
++		return false;
++
++	run = !time_after(net->ipv6.ip6_rt_last_gc + min_interval, jiffies);
++	if (run)
++		__fib6_run_gc(atomic_inc_return(&net->ipv6.ip6_rt_gc_expire),
++			      net);
++	spin_unlock_bh(&net->ipv6.fib6_gc_lock);
++
++	return run;
++}
++
+ static void fib6_gc_timer_cb(struct timer_list *t)
  {
- 	int tpg_active;
-@@ -814,6 +825,7 @@ int iscsit_stop_time2retain_timer(struct iscsit_session *sess)
- 	timer_delete_sync(&sess->time2retain_timer);
+ 	struct net *arg = timer_container_of(arg, t, ipv6.ip6_fib_timer);
+diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+index 789a1f499473..824f73ef4525 100644
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -3381,7 +3381,9 @@ static void ip6_dst_gc(struct dst_ops *ops)
+ 	if (time_after(rt_last_gc + rt_min_interval, jiffies))
+ 		goto out;
  
- 	spin_lock(&se_tpg->session_lock);
-+	atomic_set(&sess->time2retain_fired, 0);
- 	sess->time2retain_timer_flags &= ~ISCSI_TF_RUNNING;
- 	pr_debug("Stopped Time2Retain Timer for SID: %u\n",
- 			sess->sid);
-diff --git a/drivers/target/iscsi/iscsi_target_erl0.h b/drivers/target/iscsi/iscsi_target_erl0.h
-index 2a877d13977d..f0e157b0a2f5 100644
---- a/drivers/target/iscsi/iscsi_target_erl0.h
-+++ b/drivers/target/iscsi/iscsi_target_erl0.h
-@@ -13,6 +13,7 @@ extern int iscsit_check_pre_dataout(struct iscsit_cmd *, unsigned char *);
- extern int iscsit_check_post_dataout(struct iscsit_cmd *, unsigned char *, u8);
- extern void iscsit_start_time2retain_handler(struct iscsit_session *);
- extern void iscsit_handle_time2retain_timeout(struct timer_list *t);
-+void iscsit_time2retain_work(struct work_struct *work);
- extern int iscsit_stop_time2retain_timer(struct iscsit_session *);
- extern void iscsit_connection_reinstatement_rcfr(struct iscsit_conn *);
- extern void iscsit_cause_connection_reinstatement(struct iscsit_conn *, int);
-diff --git a/drivers/target/iscsi/iscsi_target_login.c b/drivers/target/iscsi/iscsi_target_login.c
-index c282b6a70296..fda04eb15d3a 100644
---- a/drivers/target/iscsi/iscsi_target_login.c
-+++ b/drivers/target/iscsi/iscsi_target_login.c
-@@ -250,6 +250,7 @@ static int iscsi_login_zero_tsih_s1(
- 
- 	timer_setup(&sess->time2retain_timer,
- 		    iscsit_handle_time2retain_timeout, 0);
-+	INIT_WORK(&sess->time2retain_work, iscsit_time2retain_work);
- 
- 	ret = ida_alloc(&sess_ida, GFP_KERNEL);
- 	if (ret < 0) {
-diff --git a/include/target/iscsi/iscsi_target_core.h b/include/target/iscsi/iscsi_target_core.h
-index 51ca80abacf7..5cc688b3f7d1 100644
---- a/include/target/iscsi/iscsi_target_core.h
-+++ b/include/target/iscsi/iscsi_target_core.h
-@@ -7,6 +7,7 @@
- #include <linux/sched.h>
- #include <linux/socket.h>            /* struct sockaddr_storage */
- #include <linux/types.h>             /* u8 */
-+#include <linux/workqueue.h>         /* struct work_struct */
- #include <scsi/iscsi_proto.h>        /* itt_t */
- #include <target/target_core_base.h> /* struct se_cmd */
- 
-@@ -682,6 +683,8 @@ struct iscsit_session {
- 	struct completion	session_wait_comp;
- 	struct completion	session_waiting_on_uc_comp;
- 	struct timer_list	time2retain_timer;
-+	struct work_struct	time2retain_work;
-+	atomic_t		time2retain_fired;
- 	struct iscsi_sess_ops	*sess_ops;
- 	struct se_session	*se_sess;
- 	struct iscsi_portal_group *tpg;
+-	fib6_run_gc(atomic_inc_return(&net->ipv6.ip6_rt_gc_expire), net, true);
++	if (!fib6_try_run_gc(net, rt_min_interval))
++		goto out;
++
+ 	entries = dst_entries_get_slow(ops);
+ 	if (entries < ops->gc_thresh)
+ 		atomic_set(&net->ipv6.ip6_rt_gc_expire, rt_gc_timeout >> 1);
 
