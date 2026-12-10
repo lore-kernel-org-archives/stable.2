@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896687;
-	b=XF1MMsSG0QycmZY+0oYqlVG3wTdezGf2wYYeDpdepGb1lynJUj6LK/soshIVYYDbQiiP
-	 Aeoj9oIsUcLGUp36JD7Yixrtg2UKRR6dTAUH73AIRSAMmtIsHT8yxvMRqQ45WMitiePjR
-	 UWoSzi+SsC0faqceh2sASurCLrwoW9hWyXMLQO2TzB4fsdkYdtc9Qpb7C61l/qDMmhES+
-	 V4y02G9/Q4eeeUGiLfEP9YrJ2JTPImnX8GyzToJtFPW18PH8lzhkFSXiihvQF7dGRfYLY
-	 t+0YGgB+dA7sGfP8C8+Lr68DbTrBanJLgdVCjOua8lOyEKaSXFcpLEHwH6GOFWgwwSg==
+	t=1796896689;
+	b=cZS2nYz2yjPee/sB2/n4jy/VXeuTQ1LuxcsSXPDXjDpeL2pLUbYLp4WKVPgf+2vK06P3
+	 0DlPuvOacxcktPMMU33tVrXE47Sm62T5Zib+nOd5DzSVCY73Z+Ev/0xU7zMO3EY86g888
+	 bvr//M/91mOB/NywLISwg8sOWrjsOloMDUDNOXho/2qX4RXwwdmcgrLynhI9CyuwMCJlF
+	 XJtvwDw6lsk8gtpcYLxCzwNdzqEEoCPyzlxXBFhXUBigjF5ZknuKNbuqi5JsoZsaNBiBo
+	 uvHSokbDLhQ1bdh9nd4IvrTRprM2va91wJNvMTQHZCH3eMz6qOEuhq2auyAeuwdrNhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896687;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896689;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ldVh/T5CMx3SbpOM3g25MfeUZ5elZ2QxNCYCi9C1Jy4=;
-	b=fWWGG9/HhgPDvQWFWWmMhUyNzBq90pABZX44gGlSpc1okkuUY2gID9RmJ0yWgyw7gCsk
-	 crTf1U8Cwo5w0Zh7O2GQlkPARnKOz986sP52+2ZqTqkQdGqAMdxj3n2MI+Uu5zfCdWFL4
-	 QVw+8/r3yXqcG8KFXERSXRlFIcWjRwipsAenb+XUFynwSnDPjHUOqK2UMt1zU/LjmsCa3
-	 kzkH//o5ElMZDijl483fmHJ62fSBAQAEwIY8j9P59wJWtnPUe2kj1j/lAVt9U0gjNfH5v
-	 krEMhByqWnU0uQ1cSrvge9EjlLGcIdYosG8xXbmBSpFCJdu7jzbxsnRXFdnAKX5Zm0Q==
+	bh=yrFXEufYLh1Z7D+DWizjlwqpwczic+m3txzQfe5NyYY=;
+	b=hdC1ZFY2qyn6Kaw0MpKrpi5Klgkncs1c6jx7bRQszyWYYHU3k2Jm+yEJFuCzHJeCqgEa
+	 Vv8Il+w86znnkt1E/7kYegfjzIhzzG0V5OxB1FWDtyNTdLIgFafWvAS6fBc15t7jQ6852
+	 mrJ6ov3zqkupDzOAnpc3kSa+hXmt6k/thPeS7dTeo/OKwURvZipXXwwxlmjehg1jSi7HQ
+	 kBWO0m/6mm715O4pMvtB7Lou4J5yU28/gNVaylS5l5aUVg12DOev8zl16htbuQTQGBaqM
+	 v6lhkJyVS3GXtTsAMDZi59grPkdgVMwwL+cSHpRCCXzBuO1Kybr5ey84UVhkqwFq2YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CsiXDY7s;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FY8c3imk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F9C606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:58:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9AC8606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:58:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CsiXDY7s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AA651F0092B;
-	Thu, 10 Dec 2026 09:58:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FY8c3imk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E08021F0092B;
+	Thu, 10 Dec 2026 09:58:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896686;
-	bh=ldVh/T5CMx3SbpOM3g25MfeUZ5elZ2QxNCYCi9C1Jy4=;
+	s=korg; t=1796896689;
+	bh=yrFXEufYLh1Z7D+DWizjlwqpwczic+m3txzQfe5NyYY=;
 	h=Subject:To:Cc:From:Date;
-	b=CsiXDY7sy027wr800Y/hCIxDQYtkC90oJeUY8rNus1Ry9SprdK+HfkCE0BXk40XVi
-	 2nAqaOiRa4RGt7XoO9MuERkJPs12yHSDN+N3zShgRT6iNZB5MoUMAbxt8SrwgjH5yq
-	 rbmGiXRQpu3KAhBQYKJcMUV6yKASjvJGqExcZGSg=
-Subject: FAILED: patch "[PATCH] x86/entry: Make SafeRET robust also against NMIs" failed to apply to 6.1-stable tree
+	b=FY8c3imkSJU3X70xheTATeRtJNnrFPeI1L/ZOEVhkIAnZ37cm8MFt1fO/NbLZztmq
+	 V00vACSlR0Ae7KAOjFhnLzzJika3SlHteOBfe0cbiC4xLs84N1MKtjV/XR3vI8KNN6
+	 f+VxFVp/5NJrRzlNZefiAw8gO7JxFeD11snoxag0=
+Subject: FAILED: patch "[PATCH] x86/entry: Make SafeRET robust also against NMIs" failed to apply to 6.6-stable tree
 To: atishp@meta.com,bp@alien8.de,stable@kernel.org,tglx@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Thu, 10 Dec 2026 10:57:55 +0100
-Message-ID: <2026121055-cultural-geology-defd@gregkh>
+Message-ID: <2026121055-rectal-grab-04d3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 86d477c009ed7f3a24b420b7f4aa314fabe36be3
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121055-cultural-geology-defd@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121055-rectal-grab-04d3@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
