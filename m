@@ -1,49 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796883677;
-	b=J0i55mSh913KFZNjbXB02ifNM476phO4Cx3AZwD7l3SUm4Irq8SryGYUb6BdxaMWotnW
-	 Ahd7XVz+swPMBB0ZtD4JtZWQuhYUOE18n2KpUFWCVjRJtsNNUzJTdqfzXAg6otty4l/ER
-	 iNCp0XHoJH99hl1pqWTFBQ0giuZsVVF48fFWf1L8+LWg8koxvY3TnAN6mqaVyUdCfSvHP
-	 hvA12i83m3L34wj5ZwkApwmBeBUXWP9ZeoAPJli6jGo/lTspN2wwI/euObOlt9GKVj2s5
-	 3QT1+u+sF2SCqdfP5pmtV4z1D4OvUlC2lVs9DxQZ/w16ajbxXLqj6dCDFGmx7BgYv1w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796883677;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=c/g8Cd5JXmb41fPmXZYvMXWvxSsdJd4yn51u+7du1Ss=;
-	b=USYEPHJSv7KZUtic4vgOyXWAoVL5lFmtMManHNtNIwxnHswI/FgKHYekGX39b3cAcQad
-	 BAuhMncYpgIB+fV8GiFL6TLaRF4Ouhf+yKmvvWEsXwmZT07o32d9REHgOoDjRD9qxvlzV
-	 1EReW35KCwT2d/iITc2+/Qoh6KbLAv5VoZtsukqf0oWvLBquIe0zxSu4KZ1zJu38rhuBt
-	 R3rTkRnh90txWJ/7kv/iCSylhCwFkZd4zPUB9O5S+9kBUSGnBymHrJe8gUQfbjCwZEStB
-	 oToMKzvkVSjwE0Hp2qg93LHQhUcsdScI5IvnypSR+AL/F/7TodD3rDMPrTzp/Ekz2CQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Hz3ckaJT;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796883678;
+	b=fRJBpEwQ8ZfY5SJQNOQ1gSK/gV75maGPZq/Lyfc3iq4SM4kHkNmiy5l0jVSyEEk/Tng6
+	 vDaOBNvnF1+5KPctlZ8JtSvK8WmTR3el0g1qbWI65C2+2uO1Iux9hNM6iiwfJir1GjCOd
+	 bbQ5xS0mgRdVarNG0KQXVD+/4dVcHbB313YQLelTnbkKJWw7mhW6xQEMF/q3WGk10/CL0
+	 V0RQnzEu95EzNKQHtHK5xsfACJMO+mMbKPkT6XIsqaPSZHm8wem126CSr2GqRWrj0QBLO
+	 PSsJm2l8SZU1TWe3mDzJGtlq+KbIzJcpRxTA6DUDv2Q2/9GhhlHYm4c1vGGMwon/OWA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796883678;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=xAkYN2+p36peN9p2xZTh4oKNlPuyTqu8AiMrXshyhWs=;
+	b=gOLbgPBsUVQZgrrj8P7tqaLYpKoAF6GvxuQzhshPCu6u5aXMrP/arcVOyx22jWUhWnDo
+	 Vmq2QYBAnEK0GEZMy8B0AwC/0Jf4yBfbwbUWCZOAd0puq26jfjGFt23iwKse5fq+Kl0Z/
+	 yf0qhbSymoqinrXk5cJWtxsGo4I8jT16iOeZCKMhX0Zw40WhW8OSmLzOohJabm5qBr5Hx
+	 NVZR/Vd3NxN1oPfQw6XdBlZ6x85IhMW1haw4GOti3gFmxnzSv3X7hwTYRmfOdunMtEQ0H
+	 RrzjJMx1p5O3eBoqyDSrRUNgSpfzBdgMTfCpNdxlfj8fk1DIxCWwrPrMtz6Hy8QC7xw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9SlmvKa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 175D8606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1733E606A325;
 	Thu, 10 Dec 2026 06:21:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Hz3ckaJT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3C321F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9SlmvKa
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796883677;
+	b=AVh5keP7LvaQojrJ3KWE8CBor6cjAxA0KQv/c5PZhJkzgHZtDo6JBKey0at5NqvLtU6T
+	 ySbSlWoPpPRqSQ2EGLBggMnMvJSE5GeptXwtUl8fba9AVK/frSa3SdhsyMLR+oHHkgZbg
+	 //HQ2nXH8taX2OTiFeJo6s7vO/r8F9OOvr7k5ngQ90qyXCMLjAP/OHhxn3KpwyQXMxoiH
+	 w8f931Ug5iSHkIWRKO/IR8v9c/1jJVWhEiT2LXqm+wgGn1D+y1opc32YdStMkX2Hzj9FI
+	 ZwiWIlcVq9vfgGkIErbYV4hq0zw5anULxiZ3mTdD+dmQFOlfFlQu9c3R2imo5K9TPSQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796883677;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=xAkYN2+p36peN9p2xZTh4oKNlPuyTqu8AiMrXshyhWs=;
+	b=1GRLEAI7DSnMv91vrnqz0ukG8BswSi2mgX3uIVhRoYx7KzEIcox4Z1WkmqdE2LPzCq1v
+	 sFPjad3QwPTr5iCt6VLjlDP/2KDj/ixq7n9dIF2LApvrVU/Ryfs/4WBNOIQxc6JMfPuTc
+	 TxtTNW+zlnsg2kLBpjdd2CX6WXk7/RpwGXy8QK1NBCi3zEI17M8qLAJyw00AUHhucEFuS
+	 o0d23Wvma/eU4IPObcBszfvaDtVVdT4BgOf/MBJS5WZ0/pkgtAUnKG7+gI+0zofFHKUSl
+	 I5AnbT61ggj+tNu9TxOjl0ZAX6fDJnayOzvMAEu3PrxWklo1hmeJipAWQX8z5AOTBlA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1FF9D1F00A06;
+	Thu, 10 Dec 2026 06:21:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796883677;
+	bh=xAkYN2+p36peN9p2xZTh4oKNlPuyTqu8AiMrXshyhWs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=n9SlmvKaM1Ui7igNL7YHcC1ETedyDQGM7CuE7Lenmc4sOighasMCcAKsWtaf1Xcph
+	 C5oha2V69/kjSbyJbkbMOsj5F3ZelLrk+ITBksAbAi5De4J/Zb9AyTe7w53uQB8i7S
+	 MvzadWLXDoShFbnVivwdGl5PELRvpyU5spRsyygld/rBKJHi+L2HmXjnGGZ+e5eNDe
+	 FRYl1upcj7RuMILps9zynxNGjJ7ZlXfXzGm41ER5+7JQq6MHkI8qITeEjW7KWS+LEc
+	 ZRH+VMKfKM4QFA81/F2gekIwVxmhZ72OixoiWcrNsLRSbk6W4NT9gx7108S/Mvg/aU
+	 2ORNXBVpqcl1w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A34FB51E09;
 	Thu, 10 Dec 2026 06:21:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796883676;
-	bh=c/g8Cd5JXmb41fPmXZYvMXWvxSsdJd4yn51u+7du1Ss=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Hz3ckaJT97SNsN9B3bsAQ5N67boz9uXTKXu560FyIR8DCmOiseqdSPsQmkO/sdsBx
-	 tpFw4cRlocnhSeBOnVvdv7vEhm6OxUkNypWAEc9+jdr7ssmOe7GqqB7dD3bbCSjPrD
-	 LAtzZL7ZLF58Tzo9GXUis/2gq51KnFsxMEABfGhA=
-Date: Wed, 09 Dec 2026 22:21:16 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,ravis.opensrc@gmail.com,
-	sj@kernel.org,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209142639.87202-3-sj@kernel.org>
-References: <20261209142639.87202-3-sj@kernel.org>
-Subject: + mm-damon-paddr-return-pfns-covered-address-from-damon_pa_phys_addr.patch added to mm-hotfixes-unstable branch
-Message-Id: <20261210062116.C3C321F00936@smtp.kernel.org>
+From: David Crawshaw via B4 Relay <devnull+david.exe.dev@kernel.org>
+Subject: [PATCH v2 0/3] fuse: fix data loss when writeback races a
+ write-through extending write
+Date: Thu, 10 Dec 2026 06:21:09 +0000
+Message-Id: <20261210-b4-fuse-wt-eof-v2-0-9d4e15c43dae@exe.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,147 +83,106 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIANVEGmsC/3WNQQ6CMBQFr0L+2m9opUVdeQ/DgtJXqQswLVQM4
+ e4Crl1OMm/eTBHBI9I1mykg+ej7bgV5yKhp6+4B9nZlkrnUQsiSTcFujOD3wOgdl6YUhb6c1cm
+ A1tErwPlpD96rH8fRPNEMW2UzWh+HPnz2xyQ27288Cc4ZuVKQtdNK2hsmHC0SVcuyfAH7w1xav
+ AAAAA==
+X-Change-ID: 20261127-b4-fuse-wt-eof-7b71469853be
+To: Miklos Szeredi <miklos@szeredi.hu>, 
+ "Darrick J. Wong" <djwong@kernel.org>, 
+ Christian Brauner <brauner@kernel.org>, 
+ Joanne Koong <joannelkoong@gmail.com>, Shuah Khan <shuah@kernel.org>
+Cc: fuse-devel@lists.linux.dev, linux-kselftest@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, regressions@lists.linux.dev, 
+ Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>, 
+ David Crawshaw <david@exe.dev>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796883676; l=3305;
+ i=david@exe.dev; s=20261127; h=from:subject:message-id;
+ bh=8EPyyZFr3Ef2QoykIEFSIUrosY2HwaOsFWmER+d4LnE=;
+ b=vWcAo8fIqtejaCHdTPTVDOxHJcyVoL3KFBIs/FrI4FwBXu85l6sdFm0lJrSu8k2ui0mDWtbHR
+ BD0rl+cKvrsAsk085kWJzS2TwtKVWShdUQwWK/hxwLsTW7wXG+9NYy9
+X-Developer-Key: i=david@exe.dev; a=ed25519;
+ pk=eQfKiR9S2peqiHuuNGCAaWlxwP+RerhKT2wVxakCrjQ=
+X-Endpoint-Received: by B4 Relay for david@exe.dev/20261127 with
+ auth_id=1661
+X-Original-From: David Crawshaw <david@exe.dev>
+Reply-To: david@exe.dev
 
+Since v6.17 commit ef7e7cbb323f "fuse: use iomap for writeback",
+a write-through pwrite() that extends a file inside the folio
+holding EOF can return success and lose its data. This happens
+when that folio is dirty and writeback of it starts while the
+FUSE_WRITE is in flight.
 
-The patch titled
-     Subject: mm/damon/paddr: return pfns covered address from damon_pa_phys_addr()
-has been added to the -mm mm-hotfixes-unstable branch.  Its filename is
-     mm-damon-paddr-return-pfns-covered-address-from-damon_pa_phys_addr.patch
+The mechanism is that fuse_perform_write() unlocks the folio before
+sending the request and only updates i_size after the reply, and
+iomap_writeback_handle_eof() zeroes the folio beyond the old i_size.
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-paddr-return-pfns-covered-address-from-damon_pa_phys_addr.patch
+Patch 1 keeps a folio that straddles i_size locked over the request
+when the write extends the file within it, and updates i_size before
+the folios are unlocked, like iomap_write_iter() does.  Such a folio
+is always the only folio of its request.
 
-This patch will later appear in the mm-hotfixes-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+Patch 2 adds a deterministic selftest case for the data loss, and
+patch 3 one for the deadlock v1 had with multi-page writes.
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
+Reproduced on v6.17 and v7.4-rc4+ (9437ee8b6cf9); not on v6.16.
 
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+Data lost in the reproducer:
 
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+                                   unpatched        patched
+  WRITE delayed 200us/0/2ms        1428/1500        0/6000
+  8 mounts in parallel             3229/4000        0/4000
+  EOF in a large folio (THP)        811/900         0/900
+  selftest case (patch 2)          50/50 fail      50/50 pass
 
-------------------------------------------------------
-From: SJ Park <sj@kernel.org>
-Subject: mm/damon/paddr: return pfns covered address from damon_pa_phys_addr()
-Date: Wed, 09 Dec 2026 06:26:38 -0800
+The multi-page write beside writeback (patch 3, and a go-fuse
+version of it for 30 s at three WRITE delays) deadlocked v1 within
+seconds and runs to the end with v2, 0 data lost; it also passes on a
+lockdep/KASAN build.  fsx with mmap on, and the 48 generic mmap and
+buffered-write fstests that run on a go-fuse loopback, show no change.
 
-DAMOS action handling functions for the physical address space, such as
-damon_pa_pageout(), walks folios of the given region.  The walk start
-and end addresses are calculated entirely in the phys_addr_t.  To
-retrieve the folio in the loop, it converts the current walking address
-to pfn.  To advance to the next folio, the pfn is again converted to the
-physical address.
+(All testing done on x86_64 KVM guests.)
 
-In some systems, phys_addr_t and pfn may have different types.  For
-example, in 32bit systems having Physical Address Extension, phys_addr_t
-is 64 bits while pfns use 32bits (unsigned long).  In such systems,
-converting a high physical address to pfn may lose some information. The
-physical address that is converted back from the information-loss pfn
-could be lower than the original address.
+Changes in v2:
+- v1 kept the EOF folio locked at any position in a multi-folio
+  (big_writes) request, so fuse_send_write_pages() waited for the
+  writeback of the earlier folios with it held, while writeback,
+  which locks folios in order and sends a batch only once it has the
+  next folio, waited for its lock.  Found by sashiko and confirmed by
+  Eric Yun Lin Chiang on x86_64 and ARM32.  Now a request stops before
+  such a folio when it already holds some, so the folio starts the
+  next request and is its only folio.
+- New selftest case for that shape (patch 3), with the test server
+  advertising FUSE_BIG_WRITES.
+- Link to v1: https://lore.kernel.org/r/20261127-b4-fuse-wt-eof-v1-0-e055e2af652d@exe.dev
 
-As a result, the walk loop can continue infinitely.  The user impact is
-bad.  From the user's perspective, DAMON stops doing the expected work.
-The kdamond fully consumes the assigned CPU.  The kdamond does not
-respond to any user request.  Users cannot stop the infinite loop, until
-the system is rebooted.  The issue is not likely to happen on real
-usages. The real users would not set such extremely high address
-regions, and test their setup before deploying to the production.
+Disclosure: the bisection and the patches were produced by an AI
+coding agent (exe.dev's Shelley, using the Opus 5.5 model).
+I reviewed the work and wrote the bulk of the prose.
 
-Fix the issue by setting an upper limit of the physical addresses.  The
-limit is set to the highest address that pfn-based conversion can be
-done without the information loss.
+#regzbot introduced: ef7e7cbb323f
 
-Link: https://patch.msgid.link/20261209142639.87202-3-sj@kernel.org
-Fixes: ac733f921d4f ("mm/damon/paddr: respect folio end for DAMOS_STAT")
-Fixes: 1613ac9edf38 ("mm/damon/paddr: respect folio end for DAMOS actions except STAT")
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-05c97aa2-c84c-453e-936d-ddab87da4f5b
-Reviewed-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Cc: <stable@vger.kernel.org> # 7.4.x
+Signed-off-by: David Crawshaw <david@exe.dev>
+---
+David Crawshaw (3):
+      fuse: update i_size before unlocking the EOF folio in write-through writes
+      selftests/fuse: test a write extending the file beside writeback of the EOF page
+      selftests/fuse: test a multi-page write extending the file beside writeback
 
- mm/damon/paddr.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ fs/fuse/file.c                                     |  37 ++++-
+ .../filesystems/fuse/write_extend_eof_test.c       | 177 ++++++++++++++++++++-
+ 2 files changed, 212 insertions(+), 2 deletions(-)
+---
+base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+change-id: 20261127-b4-fuse-wt-eof-7b71469853be
 
---- a/mm/damon/paddr.c~mm-damon-paddr-return-pfns-covered-address-from-damon_pa_phys_addr
-+++ a/mm/damon/paddr.c
-@@ -19,7 +19,12 @@
- static phys_addr_t damon_pa_phys_addr(
- 		unsigned long addr, unsigned long addr_unit)
- {
--	return (phys_addr_t)addr * addr_unit;
-+	phys_addr_t pa;
-+
-+	pa = (phys_addr_t)addr * addr_unit;
-+	if (sizeof(phys_addr_t) != sizeof(unsigned long))
-+		pa = min(pa, PFN_PHYS(ULONG_MAX) - 1 + PAGE_SIZE);
-+	return pa;
- }
- 
- static unsigned long damon_pa_core_addr(
-_
+Best regards,
+--  
+David Crawshaw <david@exe.dev>
 
-Patches currently in -mm which might be from sj@kernel.org are
-
-mm-damon-core-use-pfns-covered-physical-addresses-for-eligible_mem_bp.patch
-mm-damon-paddr-return-pfns-covered-address-from-damon_pa_phys_addr.patch
-mm-damon-api-define-damon_filter_type_active.patch
-mm-damon-ops-common-implement-damon_filter_type_active-operation.patch
-mm-damon-sysfs-support-lru-activeness-based-damon-filter-setup.patch
-docs-mm-damon-design-update-for-damon_filter_type_active.patch
-maintainers-change-damon-scm-tree-to-mm-damongit.patch
-docs-mm-damon-maintainer-profile-use-damongit-for-patch-baselines.patch
-docs-mm-damon-maintainer-profile-drop-scm-trees-section.patch
-docs-mm-damon-maintainer-profile-update-key-cycle-dates-for-damongit.patch
-mm-damon-api-introduce-struct-damon_report.patch
-mm-damon-core-implement-data-attribute-report-queue.patch
-mm-damon-core-introduce-damon_submit_report.patch
-mm-damon-sysfs-add-admin-reports-directory.patch
-mm-damon-sysfs-add-reports-producers-directory.patch
-mm-damon-sysfs-add-producers-nr_producers-file.patch
-mm-damon-sysfs-implement-report-producer-directory.patch
-mm-damon-sysfs-implement-report-producer-type-and-state-files.patch
-docs-mm-damon-design-update-for-report-system.patch
-docs-admin-guide-mm-damon-usage-update-for-report-producer-sysfs.patch
-docs-abi-damon-update-for-report-producer-sysfs-files.patch
-mm-damon-core-introduce-damon_filter_type_report_made.patch
-mm-damon-core-introduce-damon_report_exist.patch
-mm-damon-paddr-support-report_made-type-probe-filter.patch
-mm-damon-sysfs-add-filter_report_type-file-under-probe-filter-directory.patch
-mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch
-docs-mm-damon-design-update-for-report_made-probe-filter-type.patch
-docs-admin-guide-mm-damon-usage-update-for-report_made-probe-filter.patch
-docs-abi-damon-update-for-report_made-probe-filter.patch
-mm-damon-api-introduce-user_report-report-type.patch
-mm-damon-sysfs-add-user_report-support-for-report-type-input.patch
-mm-damon-sysfs-implement-report-producer-addr_startend-files.patch
-mm-damon-sysfs-implement-submit-command-for-report-producer.patch
-selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch
-docs-mm-damon-design-update-for-user-report-support.patch
-docs-admin-guide-mm-damon-usage-update-for-user_report-report-support.patch
-docs-abi-damon-update-for-user_report-report-support.patch
-mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch
-mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_store.patch
-mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_show.patch
-mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch
-mm-damon-kconfig-update-for-features-other-than-access-monitoring.patch
-mm-damon-kconfig-clarify-kunit-scope-of-kunit-configs.patch
-mm-damon-vaddr-advance-migration-attempt-in-folio-level-for-filter-out.patch
-mm-damon-vaddr-use-damos-last_applied-for-migrate-action.patch
-mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action.patch
-mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check.patch
-selftests-damon-damos_apply_interval-remove-unused-variables.patch
-selftests-damon-remove-unused-imports-of-sys-and-time-modules.patch
-mm-damon-update-file-intro-comments-to-call-damon-just-damon.patch
-mm-damon-core-expose-damon_has_probe_weights.patch
-mm-damon-ops-common-use-probe-hits-weighted-sum-in-damon_hot_score.patch
-mm-damon-tests-core-kunit-drop-apply_scheme-internal-filter-tests.patch
-mm-damon-core-apply-damos-core-filter-in-__damos_valid_target.patch
-mm-damon-api-clarify-node_eligible_mem_bp-is-access-pattern-eligible.patch
 
