@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915452;
-	b=fR+TsMTqJc0fP0WQJRZzZESG4prt1zEsDNlvRtTA5WboR8Ymn6v5eqOIrU68+BPchmHC
-	 ipxDHCbIncr0Qdat6H1I3bA9OjBWltAvIIaZGI+z9inS3WHXAzOT0VEzGRvppdBXq1IO2
-	 lzmU3SdhG8MC3ISMKzTN8hc5TOo8RVSQE3uxUfGzJxCHpvBobRygqKNL+CGfEYlEfGZZW
-	 zbjRZHR7dzCoJTO2epa41ZEHKLNrDuwuXGcwMcUJal1IaUBvoqsTPV4msSaKyoT0HFK25
-	 wbXoauYvlLFC6Lcv3eckltXf7G6Cu4SXkhH/0RBe5ifNGLt3c6BCSWEEzfffDiOqiQw==
+	t=1796915453;
+	b=oiqa9deVya8FuZiSfo6BAmevGBVoQlTK2hrDYVfvyrO88eYmL3/fv+xHMkDNqDU1oAko
+	 7yV6ypSMkeRba4ptYn0UbwkabQsB3bkDHXbkseSJo1Pv31AO0bjEHzhtIpwbC5CFSGkyk
+	 smdgQh2+JVGYMhCVtx7rQf93WqIZ5jFCat3hCCliZS6Z1m+SrptZ7H9t569SZuCmK9ONu
+	 1RboUvlDN8a6eZQN+XRPIQXKMwNoH1xoRYTtARqxpZkoQ0ctWgtBNHlSVay1yjno6qSXW
+	 3t072MMhd4T5HC9dHMlH3emtIzya3ATByUgwQ4zf89IIJcm+wmUh7Wn0pler66+4kRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915453;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ql0m/xo5ylLvc1W9erPuFFvKqeoRpoUb+dxBAd9EKo8=;
-	b=3bkZ2lq8tphlEbLCnA0hSYrrSqlB8Qi6pLzNje+e8/LOmvvOT2/gVTfIDUn36LdOT+Z2
-	 5o3n3f7l5Q1GTO+D7fK8GYL7StJIcnXOaEn56un9do3Y5SJe8hnESY2Nbgd//DmBiZ9JJ
-	 P+TN7gIIGFhnWGowfVY13D+t7VfSFirts/QGqNAFBw3lXnM0EGGpEIK0XYgACaX4egKbn
-	 Ee0iFkj4dxYHP+HXW+rkr2i2E9cTkcl/frmHwt4vby/HOUXaTgJ04OdV0iAaVnihmGuoN
-	 KItaN0NIWYnE0foSxzL4F/sBf6qlukyyf89+Gc9oI8edN0b+47M10zOyW/tMLcVqPzQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=DWSm6bF7x/FIyvaoMeAJ7dTVvmrFhs45v0ViqfccAfA=;
+	b=Lkfpr2e7febS5489oqevp0+SmNFOkwU81le4p+9N9pPe6m7p53B9JsOY0wV4zByO+waS
+	 nQyWiZGDguKEz/4qstb2ew+QeKUkdMjuBnEGL+lxVBe8NwmVtY005ux4yEa25ocO6NjwG
+	 vi/IMNn5mrM9FJYky8hWG9xsd0TXysODOMCofAWaKhlyN2ylsxQV3fvAlzw/4NRy/3DWy
+	 1TeHrNtDz9V2P3yRVOV0/i//317CXsw0w2zyoRpmebb63o6fN+b2T2U+wV7bd0uJXsSjo
+	 2dphtS82BGgVqqHwUIQJMmc87IEiNNzotvRQGuWiidZu6eynBTc0a4mDscDNbb/4Vww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iAWToh2M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lT9L2Gun;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76C96606A325;
-	Thu, 10 Dec 2026 15:10:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7376606A325
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:10:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iAWToh2M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCAD61F0092B;
-	Thu, 10 Dec 2026 15:10:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915452;
-	bh=ql0m/xo5ylLvc1W9erPuFFvKqeoRpoUb+dxBAd9EKo8=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lT9L2Gun
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 116061F00936;
+	Thu, 10 Dec 2026 15:10:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796915453;
+	bh=DWSm6bF7x/FIyvaoMeAJ7dTVvmrFhs45v0ViqfccAfA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iAWToh2MRaS7JwP7ucRZ57k7oZptO4cBy8hiciYGr5lxJmUGzvcZjF4wBWOwS+GpF
-	 I2DbXcqrCnRWvOG87mNVB+uoFqvzEUcrbvIbER5JP4N0m6uM1ETvZO8GLpoFcwbXiJ
-	 vWYM+sgl+x/L45tkZUHT8bWPrV/IhXIdoRNbLpP0=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=lT9L2Gunzsj1JPu70Kqn5QZNki59hOtnB3XenFMip9NJUcxMzISfGFM3Av5TPJLlz
+	 WDNTk2hx9k1bQuotmTmiPLrnL1odXOfUin9Ic0sr7LhMIARk/zigxFSUGqSl7lggyU
+	 KifAhozh6yOcaOufWtgxt/sE4C0ce7EsnAMiVrhWWDAs/bOoyCpb6sAVsjbMVczYr5
+	 ZeVeaa7SU2Cjvft3LYNfZJDvtFFdpxDXX+Z5dFTm0XYcqDg7YGxoyuVhpOpUsNLpyv
+	 LkRSVx9cuDi3pWbKjCzDBqpFbom1Ng8XfOJM7Yo9iBCwZLR4bHVONutpkZSe7lM5OF
+	 FzufGGUUq+WJg==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	David Thompson <davthompson@nvidia.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 038/502] gpio: mlxbf2: Disable interrupts around the chip lock in direction ops
-Date: Thu, 10 Dec 2026 14:33:06 +0100
-Message-ID: <20261210134024.151833778@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
-References: <20261210134023.102649807@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.1.y] tracing/probes: Zero out faulted dereferenced fields
+Date: Thu, 10 Dec 2026 10:10:51 -0500
+Message-ID: <20261210151035.3384638-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121024-purge-anyone-4344@gregkh>
+References: <2026121024-purge-anyone-4344@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,157 +61,181 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+From: Steven Rostedt <rostedt@goodmis.org>
 
-------------------
+[ Upstream commit 23c8af89aac3feb3867c5eb47aca5b3a2dccb70e ]
 
-From: David Thompson <davthompson@nvidia.com>
+While looking at tasks global descriptor tables, I discovered the
+following anomaly:
 
-[ Upstream commit f95bdff1d53471159e3c7112c5de4f6240772521 ]
+~# echo 't:sched sched_switch prev=prev mm=(task_struct)prev->mm ppgd=(task_struct)prev->mm->pgd' > /sys/kernel/tracing/dynamic_events
 
-mlxbf2_gpio_lock_acquire() takes the generic GPIO chip lock with
-gpio_generic_chip_lock(), a plain raw_spin_lock() that leaves
-interrupts enabled. The same lock is also taken with the irqsave
-variant by the IRQ callbacks (irq_set_type, irq_enable, irq_disable),
-which run with the IRQ descriptor lock held.
+The above creates a tprobe on the sched_switch tracepoint and records the
+previous task_struct pointer, it's mm_struct and the pgd the mm_struct
+points to.
 
-This creates a possible deadlock that lockdep reports as an IRQ lock
-inversion:
+~# trace-cmd start -e tracepoints:sched
 
-  CPU0                              CPU1
-  ----                              ----
-  lock(&chip->lock)                 lock(irq_desc->lock)
-  <GPIO interrupt>                  lock(&chip->lock)
-    lock(irq_desc->lock)
+            bash-1050    [000] d..3.    90.829478: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d30b623600 mm=0xffff88d30108c600 ppgd=0xffff88d33352b000
+          <idle>-0       [002] d..3.    90.836024: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d301870000 mm=0x0 ppgd=0x0
+     rcu_preempt-15      [002] d..3.    90.836031: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d3013ad100 mm=0x0 ppgd=0xffff88d33352b000
 
-If a GPIO interrupt arrives on CPU0 while it holds the chip lock during
-a direction change, the interrupt handler spins on the descriptor lock
-that CPU1 holds, while CPU1 spins on the chip lock held by CPU0.
+The first event has is a user task that has both a valid mm_struct and a pgd.
+The second event is a kernel task where the mm_struct is NULL and so is the
+dereferenced pgd pointer.
 
-This was seen during probe of pwr-mlxbf. acpi_dev_gpio_irq_get() sets
-the pin to input through mlxbf2_gpio_direction_input(), and then
-irq_set_irq_type() runs with the descriptor lock held.
+The third event is where things looked strange. The mm_struct is NULL but
+the dereferenced pgd has a value! That is: NULL->pgd produced something
+other than zero.
 
-Use the irqsave variant for the chip lock in mlxbf2_gpio_lock_acquire()
-and its release counterpart, and pass the saved flags from
-mlxbf2_gpio_direction_input() and mlxbf2_gpio_direction_output(). This
-matches the IRQ callbacks, so interrupts stay disabled for the whole
-ModeX update.
+The reason for this is that the probe_mem_read() and probe_mem_read_user()
+do not write to the destination on failure. The process_fetch_insn_bottom()
+loop does not check the return value of the dereference (as it is the last
+one), and does not update the event. That leaves the value for that failed
+field to be whatever was in the ring buffer at that time.
 
-Fixes: 2b725265cb08 ("gpio: mlxbf2: Introduce IRQ support")
+Have both probe_mem_read() and probe_mem_read_user() set the destination to
+zero on failure to read the address.
+
+Now all pgd are zero when mm is zero.
+
+Also update the stage 2 of process_fetch_insn_bottom() to not return on
+fault but to just set the value to zero and also do not even bother
+dereferencing the address if the value is already zero. This allows the
+code to continue and fill in the zero into the memory location on the
+ring buffer.
+
+Link: https://lore.kernel.org/all/20261124092447.4dbf5233@gandalf.local.home/
+
 Cc: stable@vger.kernel.org
-Signed-off-by: David Thompson <davthompson@nvidia.com>
-Link: https://patch.msgid.link/20261113184444.3431-1-davthompson@nvidia.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Adapted the chip lock calls from gpio_generic_chip_lock*() helpers on gs->chip to raw_spin_lock_irqsave()/raw_spin_unlock_irqrestore() on gs->gc.bgpio_lock. ]
+Fixes: 533059281ee59 ("tracing: probeevent: Introduce new argument fetching code")
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+[ sashal: Replaced the upstream read and string-store wrappers with inline checks on a precomputed address in process_fetch_insn_bottom(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-mlxbf2.c | 29 ++++++++++++++++++++---------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+ kernel/trace/trace_probe_tmpl.h | 50 ++++++++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/gpio/gpio-mlxbf2.c b/drivers/gpio/gpio-mlxbf2.c
-index c03945af8538e..7c7678296767b 100644
---- a/drivers/gpio/gpio-mlxbf2.c
-+++ b/drivers/gpio/gpio-mlxbf2.c
-@@ -127,12 +127,20 @@ static int mlxbf2_gpio_get_lock_res(struct platform_device *pdev)
-  * Acquire the YU arm_gpio_lock to be able to change the direction
-  * mode. If the lock_active bit is already set, return an error.
-  */
--static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
-+static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs,
-+				    unsigned long *flags)
- {
- 	u32 arm_gpio_lock_val;
+diff --git a/kernel/trace/trace_probe_tmpl.h b/kernel/trace/trace_probe_tmpl.h
+index 5c6a3fd1bd163..978ba6038d42e 100644
+--- a/kernel/trace/trace_probe_tmpl.h
++++ b/kernel/trace/trace_probe_tmpl.h
+@@ -96,7 +96,8 @@ fetch_store_symstring(unsigned long addr, void *dest, void *base)
+ 		return -ENOMEM;
  
- 	mutex_lock(yu_arm_gpio_lock_param.lock);
--	raw_spin_lock(&gs->gc.bgpio_lock);
-+	/*
-+	 * Disable interrupts before taking the chip lock. The GPIO irq
-+	 * callbacks take this lock while holding the irq descriptor lock,
-+	 * and the irq handler takes the descriptor lock in hardirq context.
-+	 * A plain spin_lock() here lets lockdep report an inversion, and
-+	 * can deadlock if a GPIO interrupt arrives on this CPU.
-+	 */
-+	raw_spin_lock_irqsave(&gs->gc.bgpio_lock, *flags);
+ 	__dest = get_loc_data(dest, base);
+-	len = sprint_symbol(namebuf, addr);
++	/* Do not dereference NULL pointers */
++	len = addr ? sprint_symbol(namebuf, addr) : -1;
+ 	if (len < 0) {
+ 		*(u32 *)dest = make_data_loc(0, __dest - base);
+ 		return 0;
+@@ -118,41 +119,42 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 	struct fetch_insn *s3 = NULL;
+ 	int total = 0, ret = 0, i = 0;
+ 	u32 loc = 0;
+-	unsigned long lval = val;
++	unsigned long lval = val, addr;
  
- 	arm_gpio_lock_val = readl(yu_arm_gpio_lock_param.io);
+ stage2:
+ 	/* 2nd stage: dereference memory if needed */
+ 	do {
++		/* Prevent dereferencing NULL val pointer */
++		addr = val ? val + code->offset : 0;
+ 		if (code->op == FETCH_OP_DEREF) {
+ 			lval = val;
+-			ret = probe_mem_read(&val, (void *)val + code->offset,
+-					     sizeof(val));
++			if (!addr || probe_mem_read(&val, (void *)addr, sizeof(val)) < 0)
++				val = 0;
+ 		} else if (code->op == FETCH_OP_UDEREF) {
+ 			lval = val;
+-			ret = probe_mem_read_user(&val,
+-				 (void *)val + code->offset, sizeof(val));
++			if (!addr || probe_mem_read_user(&val, (void *)addr, sizeof(val)) < 0)
++				val = 0;
+ 		} else
+ 			break;
+-		if (ret)
+-			return ret;
+ 		code++;
+ 	} while (1);
  
-@@ -140,7 +148,7 @@ static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
- 	 * When lock active bit[31] is set, ModeX is write enabled
- 	 */
- 	if (YU_LOCK_ACTIVE_BIT(arm_gpio_lock_val)) {
--		raw_spin_unlock(&gs->gc.bgpio_lock);
-+		raw_spin_unlock_irqrestore(&gs->gc.bgpio_lock, *flags);
- 		mutex_unlock(yu_arm_gpio_lock_param.lock);
- 		return -EINVAL;
- 	}
-@@ -153,12 +161,13 @@ static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
- /*
-  * Release the YU arm_gpio_lock after changing the direction mode.
-  */
--static void mlxbf2_gpio_lock_release(struct mlxbf2_gpio_context *gs)
-+static void mlxbf2_gpio_lock_release(struct mlxbf2_gpio_context *gs,
-+				     unsigned long flags)
- 	__releases(&gs->gc.bgpio_lock)
- 	__releases(yu_arm_gpio_lock_param.lock)
- {
- 	writel(YU_ARM_GPIO_LOCK_RELEASE, yu_arm_gpio_lock_param.io);
--	raw_spin_unlock(&gs->gc.bgpio_lock);
-+	raw_spin_unlock_irqrestore(&gs->gc.bgpio_lock, flags);
- 	mutex_unlock(yu_arm_gpio_lock_param.lock);
- }
- 
-@@ -184,20 +193,21 @@ static int mlxbf2_gpio_direction_input(struct gpio_chip *chip,
- 				       unsigned int offset)
- {
- 	struct mlxbf2_gpio_context *gs = gpiochip_get_data(chip);
-+	unsigned long flags;
- 	int ret;
- 
- 	/*
- 	 * Although the arm_gpio_lock was set in the probe function, check again
- 	 * if it is still enabled to be able to write to the ModeX registers.
- 	 */
--	ret = mlxbf2_gpio_lock_acquire(gs);
-+	ret = mlxbf2_gpio_lock_acquire(gs, &flags);
- 	if (ret < 0)
- 		return ret;
- 
- 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE0_CLEAR);
- 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE1_CLEAR);
- 
--	mlxbf2_gpio_lock_release(gs);
-+	mlxbf2_gpio_lock_release(gs, flags);
- 
- 	return ret;
- }
-@@ -211,6 +221,7 @@ static int mlxbf2_gpio_direction_output(struct gpio_chip *chip,
- 					int value)
- {
- 	struct mlxbf2_gpio_context *gs = gpiochip_get_data(chip);
-+	unsigned long flags;
- 	int ret = 0;
- 
- 	/*
-@@ -218,14 +229,14 @@ static int mlxbf2_gpio_direction_output(struct gpio_chip *chip,
- 	 * check again it is still enabled to be able to write to the
- 	 * ModeX registers.
- 	 */
--	ret = mlxbf2_gpio_lock_acquire(gs);
-+	ret = mlxbf2_gpio_lock_acquire(gs, &flags);
- 	if (ret < 0)
- 		return ret;
- 
- 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE1_CLEAR);
- 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE0_SET);
- 
--	mlxbf2_gpio_lock_release(gs);
-+	mlxbf2_gpio_lock_release(gs, flags);
- 
- 	return ret;
- }
+ 	s3 = code;
+ stage3:
+ 	/* 3rd stage: store value to buffer */
++	addr = val ? val + code->offset : 0;
+ 	if (unlikely(!dest)) {
+ 		switch (code->op) {
+ 		case FETCH_OP_ST_STRING:
+-			ret = fetch_store_strlen(val + code->offset);
++			ret = val ? fetch_store_strlen(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_USTRING:
+-			ret = fetch_store_strlen_user(val + code->offset);
++			ret = val ? fetch_store_strlen_user(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_SYMSTR:
+-			ret = fetch_store_symstrlen(val + code->offset);
++			ret = val ? fetch_store_symstrlen(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		default:
+@@ -165,22 +167,28 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 		fetch_store_raw(val, code, dest);
+ 		break;
+ 	case FETCH_OP_ST_MEM:
+-		probe_mem_read(dest, (void *)val + code->offset, code->size);
++		if (!addr || probe_mem_read(dest, (void *)addr, code->size) < 0)
++			memset(dest, 0, code->size);
+ 		break;
+ 	case FETCH_OP_ST_UMEM:
+-		probe_mem_read_user(dest, (void *)val + code->offset, code->size);
++		if (!addr || probe_mem_read_user(dest, (void *)addr, code->size) < 0)
++			memset(dest, 0, code->size);
+ 		break;
+ 	case FETCH_OP_ST_STRING:
+-		loc = *(u32 *)dest;
+-		ret = fetch_store_string(val + code->offset, dest, base);
+-		break;
+ 	case FETCH_OP_ST_USTRING:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_string_user(val + code->offset, dest, base);
++		if (!addr) {
++			*(u32 *)dest = make_data_loc(0, get_loc_offs(loc));
++			ret = 0;
++		} else if (code->op == FETCH_OP_ST_STRING) {
++			ret = fetch_store_string(addr, dest, base);
++		} else {
++			ret = fetch_store_string_user(addr, dest, base);
++		}
+ 		break;
+ 	case FETCH_OP_ST_SYMSTR:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_symstring(val + code->offset, dest, base);
++		ret = fetch_store_symstring(addr, dest, base);
+ 		break;
+ 	default:
+ 		return -EILSEQ;
+@@ -204,11 +212,13 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 			if (s3->op != FETCH_OP_ST_STRING &&
+ 			    s3->op != FETCH_OP_ST_USTRING) {
+ 				dest += s3->size;
+-				val += s3->size;
++				/* Only update a non NULL val */
++				if (val)
++					val += s3->size;
+ 				goto stage3;
+ 			}
+ 			code--;
+-			val = lval + sizeof(char *);
++			val = lval ? lval + sizeof(char *) : 0;
+ 			if (dest) {
+ 				dest += sizeof(u32);
+ 				*(u32 *)dest = update_data_loc(loc, ret);
 -- 
 2.53.0
-
-
 
