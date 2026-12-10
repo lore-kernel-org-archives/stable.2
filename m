@@ -1,113 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937180;
-	b=ik/dZw76updoJSi+cyOUcR/MbNuXNYyn6O68vXM8FKCCmvCBDhv5poCFiTykWO/7T/eE
-	 Ypgbwr9UZaM1PEcdZ+aFwrgzYkfOqmtI1k6KzqmBE4r0+4bIvQzgoWT50FK1ThHYUY/+I
-	 7PvC6c/om0whAKcQRManbhrxEfYS9Lm8yKe2gLkRsMMNcny4R4T6djXPXjUMpXLuRHvoK
-	 rZWBwUM499yVUWSHfVmN+9tAV3zzzDbFnJisitx+QOqdX9V5FQWN2+cGno8BUem/l0ajx
-	 tolHXhnW9N5bskL6a54k5MJMaNmsbeEgnfpwPbt1D+IFXCSaNKQXRRqnvd+QGoPUFTg==
+	t=1796937273;
+	b=HzXIuNfKRj455forqS8fKE4dUekUZ2P4mYqLMB3Zel3DsIBnNy7tiMpgEURM/vOOC2HO
+	 +X5SCE7pPPk3RDBES+vU3tJrrLkC+skU6sR2ioG6+R5J7zFGBiBgt5J74SiS21Y/2PbMm
+	 wc6JTFnrDxOH5G/SSQQSMSZIdp6Ax6eoDEA/UkOLHbLofFs33Jxl6uR4aaI0UM7cvNCwA
+	 AXH/72Cq93lz6Ujqv7SE5Me/bFeJ26hJO23gO4OrVLV3+xzM6C+Nx4lb5g5VOLM5PubVX
+	 QKs0GuE2xvTCeBU88QVZmBGuRs/ivKNBAO0t/RgcTnZuf4DqbpyCMuN7FR6XY7r+hZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937180;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:
-	 X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=xcdxsFw2fXfzzlLa2pM2BhtzmbYXesd/RvmpLHTLH+Y=;
-	b=BP6V01qbe27gvhXhpEn9P9gqgHWV9zwAxG0wZRoZp2EyxJ8ehuQTNQk5cyTZZAFCsdWx
-	 4slC3HiytBt1U4UsnpdmLkZ3uX747aca7zgn0MDY+gWMEeiXqR8XFBHipBsxDNQ10hur+
-	 ZQIG3L582E6+9fSR1mLnd3RkUeIbJ0gcqG/L5LDK5oacjc1FIr1rzrA76KF5+nN6vTDf3
-	 rG/O6WlKp6ooSYWuw2LQRKjl/aeAn4706ZHBcWgOBuW15HOhJLDZdY/uXgi79+wowk0E4
-	 NAB4rUcXp6Ck0ZwRoX4AizQFZdcH8KKqvFGRIczqOB+1lQLUgeB/EvnL5771i+FenYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937273;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5hMioVKhtMOWz16YQb3xbkI7v+uokOgpw4FFeH8dUAs=;
+	b=MczNpD3d3ibdb5udXz6eoOE2vpZ42Fen3uEd43zqBMzr1Lkt/6MsfnSg3swPtXXouy7b
+	 kdfULXomFfRt0+TA7DPEV+H6yNzlLpH8SBGWKc7fbQWasKkriD6p1KfMfA+XlPjxJmyPu
+	 V6WR89aCKJinhwvz0Imua3jY2f0gHO9J0pYGwAII0ZtHf4vgsCYHJrKqNQl8Dd0yRNYDP
+	 qkSYmFlf4LYkHBHvy+cD5kX51i5sUvTFiNJaI7SnAkxxYtKxCbMPUtls/3KcbFrNtnK4v
+	 oKrNyv9pOzICfPGmgrwsX84w3vineBYAshoI2K/bBU6HHnByLwhY8+y8GKXOl7h+eTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=C9uZmlE5;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KimNg3Lp;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=C9uZmlE5;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KimNg3Lp;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecixXRy4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF122606A31A;
-	Thu, 10 Dec 2026 21:12:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF122606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5FE9606A31A;
+	Thu, 10 Dec 2026 21:14:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=C9uZmlE5;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KimNg3Lp;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=C9uZmlE5;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KimNg3Lp
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id B9EBA34123;
-	Thu, 10 Dec 2026 21:12:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796937173; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xcdxsFw2fXfzzlLa2pM2BhtzmbYXesd/RvmpLHTLH+Y=;
-	b=C9uZmlE5xOo+hNP/14djzgHBHfvQ4pS75PuwZQTS9+YRxj3cikMXXc1K3grj2qxz1sMwh4
-	U35cdC5CWppCrK9//WcGoMNhezB5rMvvXqUx0emk6gGUf7j7LtPJpxOOx5HmnKF2izl7Zq
-	EjDVTLmm+1wETOh/mjSnTTNmicXv2bo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796937173;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xcdxsFw2fXfzzlLa2pM2BhtzmbYXesd/RvmpLHTLH+Y=;
-	b=KimNg3LpqH5cAgnEUFlL9tP4TDdF5hb2E6ywxcH8yJn+L9qvtp30l7wirdH2L6DolngyP+
-	46Am5CXVjIU5H2Aw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=C9uZmlE5;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=KimNg3Lp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796937173; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xcdxsFw2fXfzzlLa2pM2BhtzmbYXesd/RvmpLHTLH+Y=;
-	b=C9uZmlE5xOo+hNP/14djzgHBHfvQ4pS75PuwZQTS9+YRxj3cikMXXc1K3grj2qxz1sMwh4
-	U35cdC5CWppCrK9//WcGoMNhezB5rMvvXqUx0emk6gGUf7j7LtPJpxOOx5HmnKF2izl7Zq
-	EjDVTLmm+1wETOh/mjSnTTNmicXv2bo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796937173;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xcdxsFw2fXfzzlLa2pM2BhtzmbYXesd/RvmpLHTLH+Y=;
-	b=KimNg3LpqH5cAgnEUFlL9tP4TDdF5hb2E6ywxcH8yJn+L9qvtp30l7wirdH2L6DolngyP+
-	46Am5CXVjIU5H2Aw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C800413682;
-	Thu, 10 Dec 2026 21:12:50 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id HI9qJ9IVG2sMGAAAD6G6ig
-	(envelope-from <pfalcato@suse.de>); Thu, 10 Dec 2026 21:12:50 +0000
-Date: Thu, 10 Dec 2026 21:12:48 +0000
-From: Pedro Falcato <pfalcato@suse.de>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Jan Kara <jack@suse.cz>, Kiryl Shutsemau <kas@kernel.org>, 
-	John Hubbard <jhubbard@nvidia.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org, 
-	linux-cxl@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/4] mm: use release semantics in set_page_refcounted()
-Message-ID: <axsTjHGM5VsEysUN@pedro-suse.tail5790ac.ts.net>
-References: <20261209-set_page_refcounted-v1-0-9608eebc4f7d@kernel.org>
- <20261209-set_page_refcounted-v1-1-9608eebc4f7d@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecixXRy4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB78B1F00936;
+	Thu, 10 Dec 2026 21:14:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796937272;
+	bh=5hMioVKhtMOWz16YQb3xbkI7v+uokOgpw4FFeH8dUAs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ecixXRy4MvEusk6jVOV/vsMwq7udMBbncR97duDP6NKPJw2mvUUyU8MWePwjAruI3
+	 RHbIyKzgdkvKmxGweS4pBua7NHfi/1JOoOmnnvUWVVf28yG3Z2p8HvoJJ9oCZo4Gii
+	 rnEOhmuOaHtCV/DTegjdtfoa8XiyFKxpf0/M40Wuub4FtqGY5KCdQ3RdDCYfyqxO/Y
+	 nuhNziBfKO5idMkloG/tIYCX2AV9jeeA/1MTPLppa0m6PXYPPr2kLJcBv/128RnvWR
+	 381h3RUpySLl64e18RaX/7kOVABVQ2dFqD5LiDbe8Rz1Y79h93U8ABtyJWjn8nMGNB
+	 Z03+nNmSGVPOQ==
+Date: Fri, 11 Dec 2026 08:14:13 +1100
+From: Dave Chinner <dgc@kernel.org>
+To: Jeroen Beerstra <jeroen@beerstra.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	amd-gfx@lists.freedesktop.org, stable@vger.kernel.org,
+	regressions@lists.linux.dev, linux-xfs@vger.kernel.org
+Subject: Re: [REGRESSION] Suspected amdgpu graphics regression on Ryzen 9
+ 7950X since 6.18.58
+Message-ID: <axsWJZRlVHgGJpm2@dread>
+References: <47B92250-6DD8-43ED-9822-DC5F514189A7@beerstra.org>
+ <2026-12-08-1-daily-reply-0024@kernel.org>
+ <40B5B6E2-BB1C-421E-BC33-E5D9BC4922D5@beerstra.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,104 +63,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209-set_page_refcounted-v1-1-9608eebc4f7d@kernel.org>
-X-Spamd-Result: default: False [-13.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[19];
-	MIME_TRACE(0.00)[0:+];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim,suse.de:email];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -13.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: B9EBA34123
-X-Spam-Flag: NO
+In-Reply-To: <40B5B6E2-BB1C-421E-BC33-E5D9BC4922D5@beerstra.org>
 
-On Wed, Dec 09, 2026 at 09:20:08PM +0100, David Hildenbrand (Arm) wrote:
-> When we hand out a refcounted page from the page allocator, we can get
-> speculative references as soon as we set the refcount to 1
-> ("unfrozen").
+On Wed, Dec 09, 2026 at 11:08:09PM +0100, Jeroen Beerstra wrote:
+> Op 8 dec 2026, om 18:01 heeft Sasha Levin <sashal@kernel.org> het volgende geschreven:
+> > 
+> >>> hmmm, a xfs commits is a bit odd, but definitely possible. Just to be
+> >>> sure: could you first verify if latest 6.18.y is still affected and if
+> >>> reverting that commits there fixes the problem
+> > 
+> > A note on the bisect result:
+> > 4b963fddf470 ("xfs: factor out xfs_attr3_leaf_init")
+> > only adds a function and its prototype, and nothing calls it at that
+> > point, so a kernel built at that step behaves like its parent. The
+> > first caller is the next commit,
+> > 7ea3850b9ce0 ("xfs: close crash window in attr dabtree inactivation").
+> > 
+> > So the bisect most likely went wrong at a step where the lockup didn't
+> > show up reliably. Could you test the parent of
+> > 4b963fddf470 ("xfs: factor out xfs_attr3_leaf_init")
+> > and
+> > 7ea3850b9ce0 ("xfs: close crash window in attr dabtree inactivation")
+> > several times each? If the lockup follows the second one, please add
+> > linux-xfs to Cc.
+> > 
+> > -- 
+> > Thanks,
+> > Sasha
 > 
-> Users like GUP-fast expect the page to be fully initialized at that
-> point. For example, they assume that a compound page is fully
-> set up (especially _pincount initialized and can be modified).
+> Ofcourse: 6.18.67 (latest) seems stable, it boots, its reboots and it runs the Windows 11 VM and can halt it and start it again.
+> I could say: problem solved but that sounds a bit as the easy way out :)
 > 
-> However, set_page_refcounted() uses a plain atomic_set(). Consequently,
-> on weakly-ordered architectures, we can get a speculative reference on
-> a page before initialization finished; for example, GUP-fast can then
-> corrupt the _pincount, or leak references on large folios.
+> Pretty sure 4b963fddf470 was the last one I booted and marked as bad, 7ea3850b9ce0 does has the problem (system locks up completely at the moment gdm should exit). This time I attached a netconsole to capture kernel messages, which probably confirms it is xfs related:
 > 
-> Let's fix it by using page_ref_unfreeze(), which uses atomic_set_release(),
-> just like we do when unfreezing frozen folios.
-> 
-> We'll now trigger the page_ref_unfreeze tracepoint instead of the
-> page_ref_set tracepoint.
-> 
-> The release is free on x86 and costs a store-release instead of a plain
-> store on arm64. Even when setting the refcount of many pages, for example,
-> in alloc_contig_range(), this should not be relevant. If it ever is, we
-> can optimize in set_pages_refcounted().
-> 
-> This has low urgency, as the race window is tiny. CC stable, as hitting
-> it is rather unpleasant.
-> 
-> Before commit ee66e9c34fd3a ("mm/page_alloc: move set_page_refcounted()
-> to callers of prep_new_page()"), the page allocator set the refcount even
-> before prep_compound_page(), so kernels without that commit require a
-> different fix.
+> [  523.972409] XFS: Assertion failed: new_size <= XFS_ISIZE(ip), file: fs/xfs/xfs_inode.c, line: 1051
 
-Ok, so I should probably destill some of my thoughts, and our off-list
-conversation about this:
+This is a bug that only exists in LTS franken-kernels because of a
+botched automated backport.
 
-Mainly, I looked at gup-fast's try_grab_folio_fast/try_get_folio(). It felt
-weird that we do so much speculative work on these folios. But there's a key
-fact that makes this ok: refcount never overlaps with any other member. Even
-in cases where it's a tail page, refcount will be safely 0.
+i.e. the recent backport of commit b854e1c4eff3 ("xfs: close crash
+window in attr dabtree inactivation") failed to include commit
+e942498385bf ("xfs: only assert new size for datafork during
+truncate extents").
 
-Could this ordering be avoided? Yes, possibly if e.g. you had tighter pte
-checks in GUP-fast. Essentially something like:
+<checks>
 
-	pte = ...;
-	page = pte_page(pte);
-	atomic_inc(&folio->refcount);
-	if (pte != ptep_get_lockless())
-		atomic_dec(&folio->refcount);
+Yup, that missing commit was pushed to the LTS kernel ~1O days ago:
 
-where you minimally touch the folio, don't require snooping around weird folio setup (the
-whole premise is that, if the pte matches, you've definitely observed the folio setup; if it
-doesn't, you shouldn't be touching it).
+https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/fs/xfs?h=linux-6.18.y&id=d4e0f75acf267a7dcb3c1c2d363315b21144d89d
 
-But it also doesn't fix every issue and it's flimsy and invasive to other
-speculative users.
+so all the 6.18 LTS kernels released between 21-10-26 and 1-12-26
+have this bug in them. The 6.12 LTS kernel has the same issue, too.
+I haven't looked any further, but I'd say all LTS kernels in this
+period have this bug.
 
-Anyway, many words just to say
-
-> 
-> Fixes: 47e29d32afba ("mm/gup: page->hpage_pinned_refcount: exact pin counts for huge pages")
-> Cc: stable@vger.kernel.org # v6.14+
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-
-Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-
+-Dave.
 -- 
-Pedro
+Dave Chinner
+dgc@kernel.org
