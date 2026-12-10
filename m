@@ -1,82 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868791;
-	b=OBQ5IXYKnUw6PQxm3v2KaQswQJDejF9rvDociie1IQaOo1dNS+CNTj1D24L6fLMZbt/w
-	 Ku4/QT8zL5j4mWtG5OKg5zpt625z4d/XkRyFgKcoczSCPU6sigvjwn/sKiNNv212ACuyR
-	 5x8J1l75TKI1emeiWHHZ2tlOo1y3+2YIM3HYhoEAPimFF7tE820cmHeo/s4h79/MQ1Ukf
-	 qAQPuYBdz71vEjlHm0eirnC7da9KyHKFXQQo1JO6IQlKq6wKz9yr2my+UPNI0BLMvVivL
-	 2iuZmBBODRg3ZptaFVmDmoidbyQ4Wyb6qkHAJ87H0E0NmWyOOsdkM/MAx45YNzv223Q==
+	t=1796869259;
+	b=Y2M7Lb1IdlRgwA7GzSuoVuj6hl8w47B4i6t8a+K+6PC0Ctgb7rPqlA36gnrqhSN8pAgt
+	 6tiSZTEaR2GziNfYkKkhuoU6COK+YtjRj7mOSw6PMlEGzZVywRf1PdC9GpRk+CjkMZFir
+	 fxmzV6MssG7EPVKfWhTSJDCzC74trGp17ZF/xcxDjXXsfSZDM0eSaRX8DU06uELvmZtQa
+	 oyOLUQwakw0/aRIBZLm2OUQM8qtM4HpQSBkXYTzk1gFbWxbB/Lj6i8CZG0eHJbS9zILoS
+	 8MC1s6vC+tXGiQT63WPadi99r44PmP6qYNgDLU0h5ShSK/8sQ3ddMmynipeIF5OU79g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868791;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=fmCOiXttPlpbCY0j+ADjQQUNzzJJXPxlMtrdyzvO9mw=;
-	b=DX9U0ARkSKyicOBzv0NfcxBHoTKmNrK4ct8M9s/nLiBzMS1vLCZL6MtEUSBdeUkNiQjc
-	 oBU2TVhIcuU8m/dJQsNJiaUOm7wNnzrFXYAZRJ9DP/aSRtxFQ3Ni9s5rq4ttf+LFrQs3B
-	 oxtR30MkuhJgA4usOvmnaKwWnwy4c2fKwDAimEl3hEhpJAbHLrkD1tkAS73Ko9onwrqh4
-	 IbBGkixIxFll9NzgOqHna2q8r77Ky0ciUGinKr+GjB6ctuOj1H3rOprkBgh4yVvQrKzS+
-	 NV0bbO5IVtzRdSWY2QNXgK2mhrIH5aH62NitC1fm4K537NRM/tGfXftjyYa4bJqQIyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869259;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=w9eodRQVcMHQ1z/OWFRgoB59UxJsfN67USD5YVYlI8o=;
+	b=EWjSvdK4vbFsqC6c3/bfNDVzdWEP1FjgZsue1HVSSyG2Tpsm7TMdP9vzQedzXCANXpYS
+	 9ZVFMOLiQ4bZCEy7NlBNvw1CunQYvnkFR2ErkoAUXPqsT0ENP/Anp3YkFW1KnwVtGF4N/
+	 MHww+KP7qzggAVe3RiWKQG0UI5gdekptp0HwiOorAWwmZo4PCA7HzSlGESdXfJs8wwHxb
+	 b1XJxehQFSXkgOwMUGvYbvQL76XXTG+v4IDjqEw7nC/pcNlcrXYakBJ0cvmWvK+mk8gtJ
+	 6S9BzWJR2fHcoSwIP/QXYZdNRLyvZmAFYxWCIx9XyfFXFmQUkjVEJBsUMRSFS6HMH9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VjnWhpeX;
+	arc=none smtp.remote-ip=203.205.221.239
+Received: from out203-205-221-239.mail.qq.com (out203-205-221-239.mail.qq.com [203.205.221.239])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F0F1606A327;
-	Thu, 10 Dec 2026 02:13:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F0F1606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 3b3ba594f43f11f19a56ed5b684f684d-20261210
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_DIGIT_LEN, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
-	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
-	HR_TO_NO_NAME, IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED, SA_EXISTED
-	SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS
-	CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU
-	AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:5642d6b0-b3b7-4094-b02d-e70d7431e372,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:5642d6b0-b3b7-4094-b02d-e70d7431e372,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:2855cd9252ab3e33e21718daf740e652,BulkI
-	D:261210101306YW03NLWZ,BulkQuantity:0,SF:17|19|66|78|81|82|102|127|153|850
-	|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk
-	:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,
-	BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 3b3ba594f43f11f19a56ed5b684f684d-20261210
-X-User: lienze@kylinos.cn
-Received: from localhost.localdomain [(39.156.73.11)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 2022444306; Thu, 10 Dec 2026 10:13:03 +0800
-From: Enze Li <lienze@kylinos.cn>
-To: sj@kernel.org,
-	shuah@kernel.org
-Cc: damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Enze Li <lienze@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 1/2] selftests/damon/wss_estimation: handle early access_memory exit
-Date: Thu, 10 Dec 2026 10:12:05 +0800
-Message-Id: <20261210021206.112209-2-lienze@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261210021206.112209-1-lienze@kylinos.cn>
-References: <20261210021206.112209-1-lienze@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12612606A31A;
+	Thu, 10 Dec 2026 02:20:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12612606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VjnWhpeX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1796869249;
+	bh=w9eodRQVcMHQ1z/OWFRgoB59UxJsfN67USD5YVYlI8o=;
+	h=From:To:Cc:Subject:Date;
+	b=VjnWhpeXrPjtb9mTJ2mPvkCoQsjxuOVmnJZeh4iOPHF7J1FSRK1QW7W4Fbzgqd2LI
+	 vKg2S59i2vaMdp1egU4C6LZAWCkUmAalKVFlsjCoEw36CzD1EE97KWKTg+a8BdReTW
+	 SrXi0X9fG5Bd3nEHz94EgPD5plfTeFfuaYPWOrxI=
+Received: from zhaodongdong ([116.128.244.169])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 52F12413; Thu, 10 Dec 2026 10:20:47 +0800
+X-QQ-mid: xmsmtpt1796869247tawey08nd
+Message-ID: <tencent_67A8B13B7406B78B42FBD59D47F1C78D9B06@qq.com>
+X-QQ-XMAILINFO: NAOky/E1C/Nc6QK/qOz0ptzu4PvWjvjzA+GJppfq49tGUKDfe89t9hBdrPcOkr
+	 HWjCa6s8YppPT62eZBEDZ3knSSxWSewm8sY0AH6i5MvFLVYGAY6dQwTD/kCQBxc1zGAeYU7gFkx0
+	 Dp7g/4bwXINE18GHej3K1IG/JfK3IbrDeTHGjnbs2PUogZUH9/laSJebM5Cft7RFwTCucwTDwevm
+	 Gh7Nyx+3DymusBNCgNgC+HBRtMWxUdI/pIdnz1gglHis6q0xvbP5+/1iirnQBMaQFOmD3dfoiTnC
+	 cYCQ1YizXDCU+4V1HaBoCCTvt5sex9E/3R5re6cJ2Wt0iUzV/cnuqlKwWK+gev3Emviy+bNRys94
+	 QgNvhKrWQROYCBreo9yjZqQ/pAyIkQQB0Nv3X8F00nsfHEtqQ8hj7hwqNf5KmtXDyMLQuINVW2zO
+	 Cq7ieXpTIBa23T6Xqvu8ab4xwkYHtnILbrsmkzFF1JpwLktToMAfJxh1rdvdD8NZaSQquQ7nc8PR
+	 Ft/MrkZynUIbQ2YQJVRrYSHJUFkYqRbbIiSwMOjRNFtohbdRSm52oTtrDsftVFduj5dSrKVl7U+R
+	 Y9RPjdLA4UgB6CxpAj4K9G2u543+SZvhze+PahFvVKlNAlqjU/GRiJ6m/IDeGEMLyPXkIZXSZ3IB
+	 qeLeTe8va/Dbw+QuLOuRApehZ9r+wany+vjV/48BDrGzktzNXriTGi4xKc3hmbMmWWddDvbneBFZ
+	 wIrw8L2vHzN3Fu3GRsIb7ssxzspjgzOoMzhbfFitv6zzBY/f1PW5ZxqgaYSBzAf/tFZWIc89g9Sy
+	 52Wcov+Jduizeykyc9Zi0UZRE2qImzi9vLLIXt5Sssc6TpnVNOzgSXoq9NVhgFKfVlAZaQMPzQfT
+	 OgP/wCM7MOW0dqhluM9eTBokhIVDUOAd/5P1jKHaw5gH0KQ8y7XJCBWb+OUpuaPP+f5RQaOGedU7
+	 ZG0xYMQSvFj7iCBw4X0GoUM+evgCwWsVjEboLi14AdawdvSFMBkz5ATG6PvQCwze2EmzZiuABd3h
+	 oiq3QNHA==
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+From: Zhao Dongdong <winter91@foxmail.com>
+To: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	linux-wireless@vger.kernel.org
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Ilan Peer <ilan.peer@intel.com>,
+	Sara Sharon <sara.sharon@intel.com>,
+	stable@vger.kernel.org,
+	Zhao Dongdong <zhaodongdong@kylinos.cn>
+Subject: [PATCH 0/2] wifi: iwlwifi: fix process-context TX dequeue (netconsole WARN)
+Date: Thu, 10 Dec 2026 10:20:39 +0800
+X-OQ-MSGID: <20261210022041.84107-1-winter91@foxmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -88,36 +83,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If access_memory exits immediately, wss_collected is empty and the
-percentile check at the end crashes with:
+From: Zhao Dongdong <zhaodongdong@kylinos.cn>
 
-    IndexError: list index out of range
+Binding netconsole to an iwlwifi interface makes the first kernel message
+trigger a mac80211 warning:
 
-Skip instead of fail when fewer than 40 snapshots were collected, since
-an early exit of access_memory in repeat mode is most likely an
-environment issue such as an OOM kill, not a DAMON failure.
+  WARNING: net/mac80211/tx.c:3988 at ieee80211_tx_dequeue+0x10db/0x11d0
+  [mac80211], CPU#3: pr/netcon_ext0/5040
 
-Fixes: b5906f5f7359 ("selftests/damon: add a test for update_schemes_tried_regions sysfs command")
-Cc: stable@vger.kernel.org
-Signed-off-by: Enze Li <lienze@kylinos.cn>
----
- .../damon/sysfs_update_schemes_tried_regions_wss_estimation.py | 3 +++
- 1 file changed, 3 insertions(+)
+netpoll bypasses the qdisc layer and calls ndo_start_xmit() in the
+context of the printk caller (a process / the nbcon kthread), so the
+mac80211 wake_tx_queue callback runs in process context. Both iwlwifi
+opmodes then call ieee80211_tx_dequeue() synchronously in that context,
+violating the mac80211 contract that softirqs must be disabled for that
+call (enforced by WARN_ON_ONCE(softirq_count() == 0)). The frames are
+still sent, but the splat pollutes the very log stream netconsole is
+collecting.
 
-diff --git a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py b/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
-index 36e7ae5f826d..06312375062f 100755
---- a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
-+++ b/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
-@@ -44,6 +44,9 @@ def pass_wss_estimation(sz_region):
-     if err is not None:
-         print('kdamond stop failed: %s' % err)
-         exit(1)
-+    if len(wss_collected) < 40:
-+        print('not enough tried_bytes snapshots collected; skipping')
-+        exit(_damon_sysfs.ksft_skip)
- 
-     wss_collected.sort()
-     acceptable_error_rate = 0.2
+This series switches both dequeue sites to ieee80211_tx_dequeue_ni(),
+the documented process-context variant. local_bh_disable() nests, so
+callers already in softirq context (the normal qdisc transmit path) are
+unaffected. rtw89 already dequeues this way from rtw89_core_txq_push().
+
+  - mvm: iwl_mvm_mac_itxq_xmit()  (reproduced on hardware)
+  - mld: iwl_mld_tx_from_txq()    (same pattern, fixed for consistency)
+
+Testing:
+  - Both fixes verified on real hardware with mainline v7.4-rc5 (this
+    tree) as a QEMU guest, the wifi card passed through via VFIO, and
+    netconsole bound to the associated wifi link. A/B with the same guest
+    (unpatched vs patched opmode module):
+      * mvm: Intel Wireless 3165 (fw iwlwifi-7265D-29). Unpatched triggers
+        the WARN (stack iwl_mvm_mac_itxq_xmit -> ieee80211_tx_dequeue via
+        netpoll/nbcon kthread); patched produces no WARN.
+      * mld: Intel BE200 (fw iwlwifi-gl-c0-fm-c0-c109). Unpatched triggers
+        the WARN (stack iwl_mld_tx_from_txq -> ieee80211_tx_dequeue);
+        patched produces no WARN.
+    In all cases netconsole still transmits after the fix.
+  - Build-tested with gcc 10.5, no new warnings; checkpatch clean.
+
+Tooling: the issue was discovered by a human; the root-cause analysis,
+reproduction, fix and changelogs were prepared with AI assistance.
+
+Zhao Dongdong (2):
+  wifi: iwlwifi: mvm: use ieee80211_tx_dequeue_ni() in itxq_xmit
+  wifi: iwlwifi: mld: use ieee80211_tx_dequeue_ni() in tx_from_txq
+
+ drivers/net/wireless/intel/iwlwifi/mld/tx.c       | 2 +-
+ drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
 -- 
-2.25.1
+2.56.0
 
