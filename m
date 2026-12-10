@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916580;
-	b=PZU3J0QdWeF+HmnHvPysB12n9sNkauoZLyouBB0O2uxAh4M5IoXS0SKijH7jaE6SsY9a
-	 FqObmUNyOkCZ4r3+4woYDnhB+8KfGEJbV0EPO1uD92xekkmhoocV/G4JZP+3BJK6QdxBZ
-	 8I6AhXuVll7r3JUtB8dKmTV/M5D/1Ryih38t5E2+f/xx1JqZP5dk60u2imb63sft+3WnA
-	 dPB3cu3D9d+j5NlkUywbCc9KoncCUX4+MYuFlV1nacxjjMGYAimx3zCHkHyTKTx1ANLAg
-	 vfmzFjBL+5czvQnTg5t8mHsT+ORH2bD7QNSMB79ixj3YYTdYIjsPIAHHSZECp2mDZWg==
+	t=1796916581;
+	b=jMlgtAVzhhK9f7NgdSc1GAavpuxQEru05ZPXHeXAs0a8pggg5x9TjPVQOfuHS04WsgTR
+	 uwujq2AothI17CgDzM8idyWodQtE+AZe4683Xh9EtFYlzv0Z+R/+DauyqAv0wfNch+OeI
+	 vbsWwlHW7JF44eUEAmnG+1eJZeEmTu3Lk5xPdzqtaT+IYJOEvUUpZBDK4Q7MJQwXV3e6m
+	 VMJ3jhCYKqv1+VjRLv6tzqlFf75C6X5maDYKRjyfz+6KHtVA0Mn3Q6slIlcpBnALvIDLV
+	 rVYaJn4vy0WHnmanHkO5Z/SyAN3UewUfUOU/+9Gzs/UA5Q7JfZJjIF0HaZ/4zKue14w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916581;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ic2tYvkOHaUJYgvbhnoho/7rTyf0hueTXtJRx9mPl50=;
-	b=oAXaMb68gJvWmLal6mGUtKGPSOg+i6PxekRKdchNSbi4uwbVRX847Ww0/GK/eqtlaBjV
-	 6eQIi7ZARbT+ufVmoODV1fY9F+obCaClA+efoRYu64CIcN61YlktHo6dg/WL5LcS7aS/h
-	 uVpSBpg+bXgxyl0pfBhECSdJnUYbMX0UowPRGJ6EdnR3//mlCEWLwA6hLV3rzfVP8zyWX
-	 B1JOKDoB7XbwwjbKBL90vf2SPx2v4Tvmjqe2AvZ1o/LPDGWGI4KBhFZO5rZigCbzqVcpq
-	 VecbFMSmluXHU65XwXQ2V4qzCYuu8/aQkS8oVlW0TUoUCGhWmdFFIe/1A7IapgDWp8Q==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=WvmAd5DIXpBTVQgIhzMjdp5s1anP0IWElSdqO2IZDfc=;
+	b=XsVamijUPQA2Jz2jTLo5X5XAv9NylqI3AkFQSaBmMNFh1nQEdugTwyNdLcBdXRLYekNN
+	 oJFieR6NjbgQ4DvlkaY8cuEMiM6/tjs0VP0Vbk3eNzFNOi4EddtI1B+i5ba3EHMejFLDK
+	 zYUOZDTN7P4e9EOIhMHJ1NZPOw+3EcgVco50MNnMibFnxcwjOlaWCniXEXuy017MpIwDd
+	 5dpwRtTTUYVrGPDt0q8Rf960SCb5sz7wMfzSI14SZ0b/AOjo609CL4tziUGFjg8EGoVK6
+	 nJtnMxSOcGvQFotoh0zMoCQVYYG9l+nnkE84uJkWzP7DBPC9W/p9pcAYmcjSK9OyO4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Cjnb3ioi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXhxSNpl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A5F606A32E;
-	Thu, 10 Dec 2026 15:29:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 624CD606A32F;
+	Thu, 10 Dec 2026 15:29:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Cjnb3ioi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA7411F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXhxSNpl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB3781F00A07;
 	Thu, 10 Dec 2026 15:29:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916580;
-	bh=ic2tYvkOHaUJYgvbhnoho/7rTyf0hueTXtJRx9mPl50=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916581;
+	bh=WvmAd5DIXpBTVQgIhzMjdp5s1anP0IWElSdqO2IZDfc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Cjnb3ioi/FEhbF+SRhWPb20IFaFe53k78h2wZLHRDTTGWnldvPAgj2Wb6HIdhAzQU
-	 oiM24CBZLDyMJgLWqJRq6Ryl1sapn8sMDcq8ZshTKRQscnxLbedhlzXDEsQWxSoBwF
-	 Zo9pikEUJZM7Pv3zZMvJTW74HEsclfcPJaY0CBmo=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Alice Mikityanska <alice@isovalent.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 425/502] net/mlx4: Remove jumbo_remove step from TX path
-Date: Thu, 10 Dec 2026 14:39:33 +0100
-Message-ID: <20261210134034.433140551@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
-References: <20261210134023.102649807@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=VXhxSNplU685r5HnLDPQziLxyGYmbETVno6ToPULqyLsUxh5H68RtQa4QsjQMES/c
+	 wgHHl3cMykzAZ5dcWOZHHcAn+QetnKmGTp0/rMJFBBY/w/1llNkitOuiVjaLOPy6Mc
+	 F/nNxxSyWT3015vUClja6+lCy99cZCxFXdtSD38bwYAN9EAjxUgva+Z01immtBZ0H7
+	 YFSzmziXTwYYzPCEY4jHcFye2+7bXUUpfaYSjzGjdxu3/xu8wWDB9cdkqAvt8cE0a9
+	 UCzZNQ4JxMrS+glrjeTmbWC02EginJAOFIrSlthQvs8kpAdf2/serVrYQh+wPLO1u5
+	 9ovA08e34yjWg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Hans de Goede <hansg@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jeff LaBundy <jeff@labundy.com>,
+	linux-input@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 5/5] Input: goodix_berlin_spi - validate SPI max transfer size
+Date: Thu, 10 Dec 2026 15:28:33 +0000
+Message-ID: <20261210152859.2691009-6-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210152859.2691009-1-lee@kernel.org>
+References: <20261210152859.2691009-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,135 +65,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+goodix_berlin_spi_probe() subtracts the SPI read and write prefix
+lengths from spi_max_transfer_size() without checking that max_size
+exceeds both prefix lengths.  A controller reporting a small maximum
+transfer size causes an unsigned size_t underflow (or zero
+max_raw_read/write), bypassing regmap transfer chunking.
 
-------------------
+Return -EINVAL if max_size is not strictly greater than both the read
+and write prefix lengths.
 
-From: Alice Mikityanska <alice@isovalent.com>
-
-[ Upstream commit 94379a588037de77b823c325d8848d3be7d801f6 ]
-
-Now that the kernel doesn't insert HBH for BIG TCP IPv6 packets, remove
-unnecessary steps from the mlx4 TX path, that used to check and remove
-HBH.
-
-Signed-off-by: Alice Mikityanska <alice@isovalent.com>
-Acked-by: Paolo Abeni <pabeni@redhat.com>
-Reviewed-by: Eric Dumazet <edumazet@google.com>
-Link: https://patch.msgid.link/20260205133925.526371-7-alice.kernel@fastmail.im
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 3aa182bbc5b6 ("Input: goodix-berlin - add SPI support for Goodix Berlin Touchscreen IC")
+Closes: https://sashiko.dev/#/bug/linux-a8b8e506-08b4-44c4-bf67-3c8ef31c6da7
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx4/en_tx.c | 42 +++++-----------------
- 1 file changed, 8 insertions(+), 34 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx4/en_tx.c b/drivers/net/ethernet/mellanox/mlx4/en_tx.c
-index 61a0fd8424a2c..35067c06d28ff 100644
---- a/drivers/net/ethernet/mellanox/mlx4/en_tx.c
-+++ b/drivers/net/ethernet/mellanox/mlx4/en_tx.c
-@@ -641,28 +641,20 @@ static int get_real_size(const struct sk_buff *skb,
- 			 struct net_device *dev,
- 			 int *lso_header_size,
- 			 bool *inline_ok,
--			 void **pfrag,
--			 int *hopbyhop)
-+			 void **pfrag)
- {
- 	struct mlx4_en_priv *priv = netdev_priv(dev);
- 	int real_size;
+v1 => v2:
+ - Drop the match_data NULL check and only validate max_size as requested
+   by Dmitry Torokhov
+ drivers/input/touchscreen/goodix_berlin_spi.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/input/touchscreen/goodix_berlin_spi.c b/drivers/input/touchscreen/goodix_berlin_spi.c
+index 01f850f484c2..c01e37aa3d94 100644
+--- a/drivers/input/touchscreen/goodix_berlin_spi.c
++++ b/drivers/input/touchscreen/goodix_berlin_spi.c
+@@ -140,6 +140,9 @@ static int goodix_berlin_spi_probe(struct spi_device *spi)
+ 		return error;
  
- 	if (shinfo->gso_size) {
- 		*inline_ok = false;
--		*hopbyhop = 0;
- 		if (skb->encapsulation) {
- 			*lso_header_size = skb_inner_tcp_all_headers(skb);
- 		} else {
--			/* Detects large IPV6 TCP packets and prepares for removal of
--			 * HBH header that has been pushed by ip6_xmit(),
--			 * mainly so that tcpdump can dissect them.
--			 */
--			if (ipv6_has_hopopt_jumbo(skb))
--				*hopbyhop = sizeof(struct hop_jumbo_hdr);
- 			*lso_header_size = skb_tcp_all_headers(skb);
- 		}
- 		real_size = CTRL_SIZE + shinfo->nr_frags * DS_SIZE +
--			ALIGN(*lso_header_size - *hopbyhop + 4, DS_SIZE);
-+			ALIGN(*lso_header_size + 4, DS_SIZE);
- 		if (unlikely(*lso_header_size != skb_headlen(skb))) {
- 			/* We add a segment for the skb linear buffer only if
- 			 * it contains data */
-@@ -889,7 +881,6 @@ netdev_tx_t mlx4_en_xmit(struct sk_buff *skb, struct net_device *dev)
- 	int desc_size;
- 	int real_size;
- 	u32 index, bf_index;
--	struct ipv6hdr *h6;
- 	__be32 op_own;
- 	int lso_header_size;
- 	void *fragptr = NULL;
-@@ -898,7 +889,6 @@ netdev_tx_t mlx4_en_xmit(struct sk_buff *skb, struct net_device *dev)
- 	bool stop_queue;
- 	bool inline_ok;
- 	u8 data_offset;
--	int hopbyhop;
- 	bool bf_ok;
+ 	max_size = spi_max_transfer_size(spi);
++	if (max_size <= max_t(size_t, ic_data->read_prefix_len,
++			      GOODIX_BERLIN_SPI_WRITE_PREFIX_LEN))
++		return -EINVAL;
  
- 	tx_ind = skb_get_queue_mapping(skb);
-@@ -908,7 +898,7 @@ netdev_tx_t mlx4_en_xmit(struct sk_buff *skb, struct net_device *dev)
- 		goto tx_drop;
- 
- 	real_size = get_real_size(skb, shinfo, dev, &lso_header_size,
--				  &inline_ok, &fragptr, &hopbyhop);
-+				  &inline_ok, &fragptr);
- 	if (unlikely(!real_size))
- 		goto tx_drop_count;
- 
-@@ -961,7 +951,7 @@ netdev_tx_t mlx4_en_xmit(struct sk_buff *skb, struct net_device *dev)
- 		data = &tx_desc->data;
- 		data_offset = offsetof(struct mlx4_en_tx_desc, data);
- 	} else {
--		int lso_align = ALIGN(lso_header_size - hopbyhop + 4, DS_SIZE);
-+		int lso_align = ALIGN(lso_header_size + 4, DS_SIZE);
- 
- 		data = (void *)&tx_desc->lso + lso_align;
- 		data_offset = offsetof(struct mlx4_en_tx_desc, lso) + lso_align;
-@@ -1026,31 +1016,15 @@ netdev_tx_t mlx4_en_xmit(struct sk_buff *skb, struct net_device *dev)
- 			((ring->prod & ring->size) ?
- 				cpu_to_be32(MLX4_EN_BIT_DESC_OWN) : 0);
- 
--		lso_header_size -= hopbyhop;
- 		/* Fill in the LSO prefix */
- 		tx_desc->lso.mss_hdr_size = cpu_to_be32(
- 			shinfo->gso_size << 16 | lso_header_size);
- 
-+		/* Copy headers;
-+		 * note that we already verified that it is linear
-+		 */
-+		memcpy(tx_desc->lso.header, skb->data, lso_header_size);
- 
--		if (unlikely(hopbyhop)) {
--			/* remove the HBH header.
--			 * Layout: [Ethernet header][IPv6 header][HBH][TCP header]
--			 */
--			memcpy(tx_desc->lso.header, skb->data, ETH_HLEN + sizeof(*h6));
--			h6 = (struct ipv6hdr *)((char *)tx_desc->lso.header + ETH_HLEN);
--			h6->nexthdr = IPPROTO_TCP;
--			/* Copy the TCP header after the IPv6 one */
--			memcpy(h6 + 1,
--			       skb->data + ETH_HLEN + sizeof(*h6) +
--					sizeof(struct hop_jumbo_hdr),
--			       tcp_hdrlen(skb));
--			/* Leave ipv6 payload_len set to 0, as LSO v2 specs request. */
--		} else {
--			/* Copy headers;
--			 * note that we already verified that it is linear
--			 */
--			memcpy(tx_desc->lso.header, skb->data, lso_header_size);
--		}
- 		ring->tso_packets++;
- 
- 		i = shinfo->gso_segs;
+ 	regmap_config = goodix_berlin_spi_regmap_conf;
+ 	regmap_config.max_raw_read = max_size - ic_data->read_prefix_len;
 -- 
-2.53.0
-
-
+2.56.1.987.g2ec0ab4260-goog
 
