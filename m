@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892533;
-	b=JzQLSRsSOUJp0v35mhSdYjryHq9kNs5VMshoQ6HGTV72ogJ3XvMDs59dHojV41P94NLc
-	 z2DHVSe+Q+KW9iQ2o2LzOZqw27ZwKZ74DKKnX4kE7RwTt/AtQdV/nCmpNFdh9G4289o+i
-	 UgtK7kYYB50tQiqSvcsWSCg1sgZP9mHYQA2JthOX6QFqKRJGcP17QlBFyg/1mJhjs9KLx
-	 nhCOXU1PEV6T92wX5ozA2tb35AFsBjCnrNX2hu6jiubUywYdE35Psuns0ycls8vvjgeQb
-	 KDnS9N6dWnSTITVNUNszQMovqZYDe/i21rdOs9Rj0u9fPrmPyBog7dJespuAOIH0/zw==
+	t=1796892543;
+	b=M6/KKeCBP53qiVdfkAGdwAFCeVgh14+S4v8/2EaO3TImLtd2vNoLnE02goVgrqpPBsUZ
+	 CNOja72D0wQILjVfw3o2N8fSPFTgXho7fp7qP6lLDoevqJN9AXxpnQeUH7GWubCs/HxX+
+	 hRjQJkLttmtZzjOgsQZfFZwUVN4YEU8+QEFEZ8yEWCl56pf0M033cqBMYLMdeoVXOi0l+
+	 G1nChiHOTmAsYBzDA7S+KDIeXuZlK0PMTUM41FYNx3XrKkaI6YJJLylxpBWBFisRh2xka
+	 D3DFkveBsVREHaksCYkGzcs5Yg2QCac2XuZYlWZ82SyUOnpHTDr1hfxQuCz2ESRPOnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892543;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=0N28of9jIy8zdfKzpN0J/8IyO6xB3QpbeCsPqSWv/ho=;
-	b=5kH7L/ty2VRmgNFuWB6DxOaGrKkeb/i1u9cb2vwXWCDDP/E6cEc6reJq7VzCx2iTKVHp
-	 EZCoB1W1EmLy83hNMX+eMHx780aHmezUYMLpfGaxlCEXujdcSJoLFe5PJDzma72AR29Is
-	 bNAxQDlHkXaUUuiEnMUXMlGQJrUNmPYZiFNyh/l0Gw/VOJqjQvKmay+K4pE2sbgxRbXnY
-	 ILBnWeXUjdbFEzPElxH1W1y8WZ1Wvw1vkBUukj3vGPdIBDxSPIygVASwz4bGGjmgDsOvd
-	 y+QGlUMfGGd1RDOlv99K9y2O672EQMcsIXeTMI33J7ilnqqX8NRKtPi6ctUgDLTqyvA==
+	bh=hj6JZZHuTaxKYO7cXL0Q29gI388ZnJAS55PpGE4i3ik=;
+	b=PdNaOcsNkFmxPXfHLL30NcQVtAC0DkKwpvJFJBom2Rv7FmRlRFmiGRAtg4sS+v48/RGZ
+	 rZzoXd89ryMGxrFIeMkrcr/KNeiD/zuxzrlZsmw/Umt/Fn31P2Z4aCB/DFMX86TDrT+a5
+	 OU8L0RbRsYHza5/W6vLHYOwKSegUsIr0IWr+fEI/958K5NAQjl7xxlrX+INnLlLYq77jB
+	 aSH6lyf4evtMFdeo6sT6zONfzAnlaX3Opj2qlo9BFl3u8Q1g5Gd1cCRL/3zgyz9VGdwz/
+	 GDkiHojQ1XyUY/9mG4++VVHQW3wSELQjGqAquBD/oc/2HGrNPhoGLDjxf23Qic572vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NhzCqPKs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="v/QTTBHe";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67620606A323
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:48:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E40606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:49:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NhzCqPKs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D3441F00936;
-	Thu, 10 Dec 2026 08:48:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v/QTTBHe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C17E91F0092B;
+	Thu, 10 Dec 2026 08:49:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796892533;
-	bh=0N28of9jIy8zdfKzpN0J/8IyO6xB3QpbeCsPqSWv/ho=;
+	s=korg; t=1796892543;
+	bh=hj6JZZHuTaxKYO7cXL0Q29gI388ZnJAS55PpGE4i3ik=;
 	h=Subject:To:Cc:From:Date;
-	b=NhzCqPKsZwUh4vs8lr4XljvSkck8f2x0mU8ePqWQ6adO1A0mvavTzsOPEkPXLOSm9
-	 wbT0dQPojTkhiiN0Xtdrd+1BgARiBPT25CjNSqwX+rrXAfATWx7DQBXEHdqQcGIEX6
-	 +8kj7VgvxYR+nWUvwtubs7HHrFf/2i240lDc4Cb4=
-Subject: FAILED: patch "[PATCH] tracing/filters: Use atomic bitops and READ_ONCE() for" failed to apply to 6.1-stable tree
-To: mhiramat@kernel.org,rostedt@goodmis.org
+	b=v/QTTBHe7BrtLwWHbPEtm8udtJ9jOxkQv3Ba2QxRHDiws/uO+oiTtPm9u9tkH3WgZ
+	 P2rLv4cusSNKtSLlHDzUREfs1lqqCQM11W07gBPhbkIeK6fUVd4LBgasFLTBzy0jaT
+	 rbxvR/zyKXfgs/ogC0KieAwGuU6WiqQSdnTbFfJY=
+Subject: FAILED: patch "[PATCH] tracing/user_events: Fail fork when event state duplication" failed to apply to 6.12-stable tree
+To: jeffbarnes@linux.microsoft.com,beaub@linux.microsoft.com,rostedt@goodmis.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 09:48:42 +0100
-Message-ID: <2026121042-thespian-ripple-853c@gregkh>
+Date: Thu, 10 Dec 2026 09:49:00 +0100
+Message-ID: <2026121000-unsuited-slogan-8bca@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 86020484c0cf36a72ab998274d051f9a14ff4f40
+git cherry-pick -x dacbba76c2d0d057772d2c4ac5f253191aa9bf46
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121042-thespian-ripple-853c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121000-unsuited-slogan-8bca@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,201 +79,160 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 86020484c0cf36a72ab998274d051f9a14ff4f40 Mon Sep 17 00:00:00 2001
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Date: Sun, 22 Nov 2026 16:17:26 +0900
-Subject: [PATCH] tracing/filters: Use atomic bitops and READ_ONCE() for
- trace_event_file::flags
+From dacbba76c2d0d057772d2c4ac5f253191aa9bf46 Mon Sep 17 00:00:00 2001
+From: Jeff Barnes <jeffbarnes@linux.microsoft.com>
+Date: Fri, 2 Oct 2026 18:26:39 -0400
+Subject: [PATCH] tracing/user_events: Fail fork when event state duplication
+ fails
 
-syzbot reported a KCSAN data race on struct trace_event_file::flags
-between filter_disable() and __trace_trigger_soft_disabled():
+Registered user events are retained across fork, but duplicating their
+state for a child with a separate mm can fail. Both user_event_mm_dup() and
+user_events_fork() currently return void, so allocation failure silently
+creates a child without the inherited registration state.
 
-  BUG: KCSAN: data-race in __trace_trigger_soft_disabled /
-  apply_subsystem_event_filter
+The child can consequently retain a stale copy-on-write enable word and
+miss later event enable and disable updates.
 
-  write to 0xffff888100172888 of 8 bytes by task 5433 on cpu 0:
-   filter_disable [inline]
-   process_system_preds [inline]
-   create_system_filter [inline]
-   apply_subsystem_event_filter+0x28f/0xcd0
-   subsystem_filter_write+0x79/0xd0
+Return an error from user_event_mm_dup() and user_events_fork(), and
+perform the duplication in copy_process() while failure can still be
+unwound. Return -ENOMEM when the child user_event_mm or any of its enablers
+cannot be duplicated.
 
-  read to 0xffff888100172888 of 8 bytes by task 5440 on cpu 1:
-   __trace_trigger_soft_disabled+0x20/0x1a0
-   trace_trigger_soft_disabled [inline]
+Add a cleanup path so successfully acquired user-events state is removed if
+a later fork operation fails. Preserve the existing CLONE_VM behavior and
+its task reference accounting.
 
-filter_disable() and event_set_filtered_flag() update
-EVENT_FILE_FL_FILTERED using non-atomic read-modify-write operations on
-file->flags and compare old_flags != file->flags to decide whether to
-call trace_buffered_event_disable() / trace_buffered_event_enable().
+A deterministic allocation-failure test on upstream master previously
+allowed fork() to succeed while the child missed an enablement update. With
+this change, the same fork fails with ENOMEM. The complete user_events ABI
+suite passes.
 
-Because other bits in file->flags (such as
-EVENT_FILE_FL_SOFT_DISABLED_BIT from event enable/disable triggers) can
-be modified concurrently without event_mutex using atomic bitops, the
-non-atomic RMW can lose concurrent bit updates or misdetect a flag
-transition and unbalance the buffered event refcount.
-
-Use test_and_clear_bit() / test_and_set_bit() on
-EVENT_FILE_FL_FILTERED_BIT in filter_disable() and
-event_set_filtered_flag(), and use READ_ONCE() / test_bit() for lockless
-readers of file->flags in the trace event fast paths.
-
-CC: stable@vger.kernel.org
-Link: https://patch.msgid.link/179533184612.139632.4029978219979965754.stgit@devnote2
-Reported-by: syzbot+1faa12be48036b80e416@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6b0234dc.44b41460.34b83f.0019.GAE@google.com
-Fixes: 0fc1b09ff1ff ("tracing: Use temp buffer when filtering events")
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Cc: stable@vger.kernel.org
+Fixes: 7235759084a4 ("tracing/user_events: Use remote writes for event enablement")
+Link: https://patch.msgid.link/20261002222639.1964370-1-jeffbarnes@linux.microsoft.com
+Signed-off-by: Jeff Barnes <jeffbarnes@linux.microsoft.com>
+Reviewed-by: Beau Belgrave <beaub@linux.microsoft.com>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 
-diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-index 321f2f3a6c8e..7a0aa23825de 100644
---- a/include/linux/trace_events.h
-+++ b/include/linux/trace_events.h
-@@ -764,7 +764,7 @@ bool __trace_trigger_soft_disabled(struct trace_event_file *file);
- static __always_inline bool
- trace_trigger_soft_disabled(struct trace_event_file *file)
+diff --git a/include/linux/user_events.h b/include/linux/user_events.h
+index 57d1ff006090..75f184126727 100644
+--- a/include/linux/user_events.h
++++ b/include/linux/user_events.h
+@@ -27,28 +27,26 @@ struct user_event_mm {
+ 	struct rcu_work		put_rwork;
+ };
+ 
+-extern void user_event_mm_dup(struct task_struct *t,
+-			      struct user_event_mm *old_mm);
++int user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm);
+ 
+ extern void user_event_mm_remove(struct task_struct *t);
+ 
+-static inline void user_events_fork(struct task_struct *t,
+-				    u64 clone_flags)
++static inline int user_events_fork(struct task_struct *t, u64 clone_flags)
  {
--	unsigned long eflags = file->flags;
-+	unsigned long eflags = READ_ONCE(file->flags);
+ 	struct user_event_mm *old_mm;
  
- 	if (likely(!(eflags & (EVENT_FILE_FL_TRIGGER_MODE |
- 			       EVENT_FILE_FL_SOFT_DISABLED |
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index 65b9d67647e5..fa65ef8d7fbe 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -1886,7 +1886,8 @@ trace_event_buffer_lock_reserve(struct trace_buffer **current_rb,
- 	*current_rb = tr->array_buffer.buffer;
+ 	if (!t || !current->user_event_mm)
+-		return;
++		return 0;
  
- 	if (!tr->no_filter_buffering_ref &&
--	    (trace_file->flags & (EVENT_FILE_FL_SOFT_DISABLED | EVENT_FILE_FL_FILTERED))) {
-+	    (READ_ONCE(trace_file->flags) &
-+	     (EVENT_FILE_FL_SOFT_DISABLED | EVENT_FILE_FL_FILTERED))) {
- 		preempt_disable_notrace();
- 		/*
- 		 * Filtering is on, so try to use the per cpu buffer first.
-@@ -1947,7 +1948,7 @@ trace_event_buffer_lock_reserve(struct trace_buffer **current_rb,
- 	 * to store the trace event for the trigger to use. It's recursive
- 	 * safe and will not be recorded anywhere.
- 	 */
--	if (!entry && trace_file->flags & EVENT_FILE_FL_TRIGGER_COND) {
-+	if (!entry && (READ_ONCE(trace_file->flags) & EVENT_FILE_FL_TRIGGER_COND)) {
- 		*current_rb = temp_buffer;
- 		entry = __trace_buffer_lock_reserve(*current_rb, type, len,
- 						    trace_ctx);
-@@ -1978,7 +1979,7 @@ static void output_printk(struct trace_event_buffer *fbuffer)
+ 	old_mm = current->user_event_mm;
  
- 	file = fbuffer->trace_file;
- 	if (test_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags) ||
--	    (unlikely(file->flags & EVENT_FILE_FL_FILTERED) &&
-+	    (unlikely(test_bit(EVENT_FILE_FL_FILTERED_BIT, &file->flags)) &&
- 	     !filter_match_preds(file->filter, fbuffer->entry)))
- 		return;
+ 	if (clone_flags & CLONE_VM) {
+ 		t->user_event_mm = old_mm;
+ 		refcount_inc(&old_mm->tasks);
+-		return;
++		return 0;
+ 	}
  
-diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-index 1fec567e789e..32997b58a8a0 100644
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -1729,24 +1729,26 @@ __event_trigger_test_discard(struct trace_event_file *file,
- 			     void *entry,
- 			     enum event_trigger_type *tt)
- {
--	unsigned long eflags = file->flags;
-+	unsigned long eflags = READ_ONCE(file->flags);
- 
--	if (eflags & EVENT_FILE_FL_TRIGGER_COND)
-+	if (eflags & EVENT_FILE_FL_TRIGGER_COND) {
- 		*tt = event_triggers_call(file, buffer, entry, event);
-+		eflags = READ_ONCE(file->flags);
-+	}
- 
--	if (likely(!(file->flags & (EVENT_FILE_FL_SOFT_DISABLED |
--				    EVENT_FILE_FL_FILTERED |
--				    EVENT_FILE_FL_PID_FILTER))))
-+	if (likely(!(eflags & (EVENT_FILE_FL_SOFT_DISABLED |
-+			       EVENT_FILE_FL_FILTERED |
-+			       EVENT_FILE_FL_PID_FILTER))))
- 		return false;
- 
--	if (file->flags & EVENT_FILE_FL_SOFT_DISABLED)
-+	if (eflags & EVENT_FILE_FL_SOFT_DISABLED)
- 		goto discard;
- 
--	if (file->flags & EVENT_FILE_FL_FILTERED &&
-+	if (eflags & EVENT_FILE_FL_FILTERED &&
- 	    !filter_match_preds(file->filter, entry))
- 		goto discard;
- 
--	if ((file->flags & EVENT_FILE_FL_PID_FILTER) &&
-+	if ((eflags & EVENT_FILE_FL_PID_FILTER) &&
- 	    trace_event_ignore_this_pid(file))
- 		goto discard;
- 
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index 7f89160aeff3..394d7cde1a70 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -707,7 +707,7 @@ void *trace_event_buffer_reserve(struct trace_event_buffer *fbuffer,
- {
- 	struct trace_event_call *event_call = trace_file->event_call;
- 
--	if ((trace_file->flags & EVENT_FILE_FL_PID_FILTER) &&
-+	if (test_bit(EVENT_FILE_FL_PID_FILTER_BIT, &trace_file->flags) &&
- 	    trace_event_ignore_this_pid(trace_file))
- 		return NULL;
- 
-diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index a9d77df3e19a..b3ac2519a62d 100644
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -1349,11 +1349,7 @@ static void free_prog(struct event_filter *filter)
- 
- static void filter_disable(struct trace_event_file *file)
- {
--	unsigned long old_flags = file->flags;
--
--	file->flags &= ~EVENT_FILE_FL_FILTERED;
--
--	if (old_flags != file->flags)
-+	if (test_and_clear_bit(EVENT_FILE_FL_FILTERED_BIT, &file->flags))
- 		trace_buffered_event_disable();
+-	user_event_mm_dup(t, old_mm);
++	return user_event_mm_dup(t, old_mm);
  }
  
-@@ -2331,11 +2327,7 @@ static int process_preds(struct trace_event_call *call,
- 
- static inline void event_set_filtered_flag(struct trace_event_file *file)
+ static inline void user_events_execve(struct task_struct *t)
+@@ -67,9 +65,9 @@ static inline void user_events_exit(struct task_struct *t)
+ 	user_event_mm_remove(t);
+ }
+ #else
+-static inline void user_events_fork(struct task_struct *t,
+-				    u64 clone_flags)
++static inline int user_events_fork(struct task_struct *t, u64 clone_flags)
  {
--	unsigned long old_flags = file->flags;
--
--	file->flags |= EVENT_FILE_FL_FILTERED;
--
--	if (old_flags != file->flags)
-+	if (!test_and_set_bit(EVENT_FILE_FL_FILTERED_BIT, &file->flags))
- 		trace_buffered_event_enable();
++	return 0;
  }
  
-diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
-index a2487ad7fef8..96203ba72ab9 100644
---- a/kernel/trace/trace_events_trigger.c
-+++ b/kernel/trace/trace_events_trigger.c
-@@ -214,7 +214,7 @@ EXPORT_SYMBOL_GPL(event_triggers_call);
+ static inline void user_events_execve(struct task_struct *t)
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 5efceb8d58a7..cdba6ba6335d 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -2328,9 +2328,12 @@ __latent_entropy struct task_struct *copy_process(
+ 	retval = copy_mm(clone_flags, p);
+ 	if (retval)
+ 		goto bad_fork_cleanup_signal;
+-	retval = copy_namespaces(clone_flags, p);
++	retval = user_events_fork(p, clone_flags);
+ 	if (retval)
+ 		goto bad_fork_cleanup_mm;
++	retval = copy_namespaces(clone_flags, p);
++	if (retval)
++		goto bad_fork_cleanup_user_events;
+ 	retval = copy_io(clone_flags, p);
+ 	if (retval)
+ 		goto bad_fork_cleanup_namespaces;
+@@ -2598,7 +2601,6 @@ __latent_entropy struct task_struct *copy_process(
  
- bool __trace_trigger_soft_disabled(struct trace_event_file *file)
+ 	trace_task_newtask(p, clone_flags);
+ 	uprobe_copy_process(p, clone_flags);
+-	user_events_fork(p, clone_flags);
+ 
+ 	copy_oom_score_adj(clone_flags, p);
+ 
+@@ -2625,6 +2627,8 @@ bad_fork_cleanup_io:
+ 		exit_io_context(p);
+ bad_fork_cleanup_namespaces:
+ 	exit_nsproxy_namespaces(p);
++bad_fork_cleanup_user_events:
++	user_events_exit(p);
+ bad_fork_cleanup_mm:
+ 	sched_cache_fork_cleanup(p);
+ 	if (p->mm) {
+diff --git a/kernel/trace/trace_events_user.c b/kernel/trace/trace_events_user.c
+index e29e1c772aa7..c561443f7947 100644
+--- a/kernel/trace/trace_events_user.c
++++ b/kernel/trace/trace_events_user.c
+@@ -868,7 +868,7 @@ void user_event_mm_remove(struct task_struct *t)
+ 	queue_rcu_work(system_percpu_wq, &mm->put_rwork);
+ }
+ 
+-void user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm)
++int user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm)
  {
--	unsigned long eflags = file->flags;
-+	unsigned long eflags = READ_ONCE(file->flags);
+ 	struct user_event_mm *mm = user_event_mm_alloc(t);
+ 	struct user_event_enabler *enabler;
+@@ -877,7 +877,7 @@ void user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm)
+ 	t->user_event_mm = NULL;
  
- 	if (eflags & EVENT_FILE_FL_TRIGGER_MODE)
- 		event_triggers_call(file, NULL, NULL, NULL);
-@@ -1692,7 +1692,8 @@ event_enable_count_func(struct event_trigger_data *data,
- 		return false;
+ 	if (!mm)
+-		return;
++		return -ENOMEM;
  
- 	/* Skip if the event is in a state we want to switch to */
--	if (enable_data->enable == !(enable_data->file->flags & EVENT_FILE_FL_SOFT_DISABLED))
-+	if (enable_data->enable == !test_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT,
-+					     &enable_data->file->flags))
- 		return false;
+ 	rcu_read_lock();
  
- 	if (data->count != -1)
+@@ -889,10 +889,12 @@ void user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm)
+ 	rcu_read_unlock();
+ 
+ 	user_event_mm_attach(mm, t);
+-	return;
++	return 0;
+ error:
+ 	rcu_read_unlock();
+ 	user_event_mm_destroy(mm);
++
++	return -ENOMEM;
+ }
+ 
+ static bool current_user_event_enabler_exists(unsigned long uaddr,
 
