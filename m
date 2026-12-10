@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912494;
-	b=Ll/NiP18xl04Wco5Hqj+f1Q/vNiqrMZwgbgS1ZQxa9U10ENWMWqnnAJUidCGYOf6ruYX
-	 m2Sc+f11LREsUGSA9219aJ7gPH9T6MT2Qk7w8PQ/zs3829sSBORlsOtW2GFVTXvgc/Q6o
-	 WNCbBxNueJqK0B8qfEEoVngCXlrR70NIOh20tHdaJgL1xT9bEGYjzsrWAy9oNMj1eu7Fi
-	 QnpNBH5CnBegF+EOZf/adyT9y5pNMH13EMe+faLzmQxYrChX9sTHt7ME9TcEewUnb6qdZ
-	 GLJRe2QUFcQSVLbt3hPV7w/Rn5UIiN/2ng/OdC1SvfS2e3CQRNOj/ZapbLd+hjXx4Nw==
+	t=1796912495;
+	b=Fn5YIzGqGgQCmyCgLsE6S25jtHZNzhV9gb7YKrRzcFJ5DWMquaEK+H9CyJC5nloJ0F0i
+	 laBRZxMRvKa+na9cgfOuPN+Rl1FWC6v23irFdzc5OPYL8eSGggF/uRsRd7XeYZaMQ1Lyg
+	 MusB2VXmTJK4mkoVTYPsocVpY7ZV7ZMtzq4x4BZQA8ePRKAuIsYDXhJMfKtKedcllKXpg
+	 RDoYkiTkYX5QAgdCzn4r0rOh+tJgs7GocSscVXXRoQtS3HFL8OQXae4ldU6L4NB1Nq8P6
+	 JMzeqKM/IrR7ftJ+wof78v5ZdIbIb4htkewC3uF5uQLbh5AUhaMUjIC6HNTHAYmbjNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912494;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912495;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=p/QDxQa5lHGc4KQggrq7ywhY6Ba27QTdaOhALyK70nQ=;
-	b=w45aOXk78M/4/19M6B7zZUS/ALYoVkii2vJUHGoquGs7iMRMO7/C6t2hkHr5ih8h9s+/
-	 JD0XhNg4saAjeySw6hZYUJMwrwp5zRVdu1m/EWeCF/1+QURDoBMGMGdM3PCicl653F7pd
-	 dlRhsjSLBhX+Ud8M9cKmxl7XuKaFRx5F3wrtABYym56/CauSUUYjNMiAQkIMXoQKco0zY
-	 ZN02OFvJYM8EuVFacfamOZeoZoQ1dYu198XCcxKQksJgc1kZDizTGbhJE0ZVXb5HaSRdd
-	 gaqHMm3SC4ZpxXGXhJC9pdfj4H+r/R1kOoiOP0MmKrEVCtFfkFGdwqZz2o2xl5woO9Q==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=jGcS4blkE2E1I1xiX49hQDI/EJr8GGo+Mr4VzK0YT/4=;
+	b=330lqYSru6pN2uvYXg1xZRfYQz4WNjXYbVcXy1bP47H/6OzEjB6uYAA/G3QyXJ9TxTGA
+	 5yLFBNFTGKhyriyzmhZtDOmTZuhdyWjVAmtMHlvA19BLNkzAfFYyMxL1RTOrcg+RiHah/
+	 IEsN+tatChyLu/SBjj7pFz/D1XoMqoawAxyf3zFFjUgfiqZNgLlgnT9c+TnItw9ZcNwva
+	 XV90FXUU68J4BqZQyq+ADJa1m3R3/EOQevdg8CjNafdFGMefQ5zJ6ORCKbolRkDgJSORu
+	 1a1BDEDhyVYguIzTWKHMt59a50jwMpgSlgH7dbeBkLPo3zcknszWdcCsH4w5y6amzzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k8wZu5bN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h38ufoDH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 248DD606A696;
-	Thu, 10 Dec 2026 14:21:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F26606A693;
+	Thu, 10 Dec 2026 14:21:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k8wZu5bN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D5741F00AC9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h38ufoDH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 251301F00AC8;
 	Thu, 10 Dec 2026 14:21:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912493;
-	bh=p/QDxQa5lHGc4KQggrq7ywhY6Ba27QTdaOhALyK70nQ=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796912494;
+	bh=jGcS4blkE2E1I1xiX49hQDI/EJr8GGo+Mr4VzK0YT/4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k8wZu5bNcyadcToc3RiYZ4VuqwRLq5og6b0UM/doF0ZO3uFVnob+IyHIA9fHrZ9wE
-	 58NbUZt89t2SK0TzeGe9dlaQ+Youz4omYmxQS2RRzPq1X76tLdMOAezY1L5EXbtI3C
-	 MY+U1AJ+US2sO9+YmmpnBbp7RDm1yLZ/AnH54f4U=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	zhangdongchuan <zhangdongchuan@eswincomputing.com>,
-	Jason Wang <jasowang@redhat.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 334/588] virtio_ring: code cleanup in detach_buf_split
-Date: Thu, 10 Dec 2026 14:36:46 +0100
-Message-ID: <20261210134040.583481826@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
-References: <20261210134031.977578958@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=h38ufoDH0pQgcPnOa2i5Y3Bd4+gdFpgn+Ou3ekSmjIGI5Og2dCqLt8o2IUJeK8/K7
+	 M48h9WVPhd7VsRwHQSJjNGDm4/2Zl1K8PfWEQPslKo/wKxe+HTLAto9s1wDtWk3Dii
+	 DgPjsgrlFAjnKcmeOhZi3arfxu2r1qPh5IkvmQkfcCxR31D61hMeyv6WHAnNPEv/1W
+	 P4NBQXJjAiZPE3xLg2oK2Y3J0dT6qbwd3jw6a7TuCV6jLIkfl5sVT5o11IfXAYopQb
+	 qE6Kz2cbQEMdfObm5dNBU09ohkQd0QoGxR34yn4uf2mnC5VSrHt8qR0XlS2OOhMyqw
+	 Wx+CTXjrdSKMA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Kumar Gutta <vnkgutta@codeaurora.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Raghavendra Rao Ananta <rananta@codeaurora.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: [PATCH v2 5/9] mailbox: qcom-ipcc: Remove IRQ domain via devm to avoid ISR use-after-free
+Date: Thu, 10 Dec 2026 14:20:27 +0000
+Message-ID: <20261210142101.2525555-6-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210142101.2525555-1-lee@kernel.org>
+References: <20261210142101.2525555-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,55 +67,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+qcom_ipcc_probe() registers qcom_ipcc_irq_fn() using devm_request_irq(),
+but qcom_ipcc_remove() manually removes ipcc->irq_domain before devres
+frees the interrupt.  If an interrupt fires during unbind,
+qcom_ipcc_irq_fn() dereferences the freed IRQ domain.
 
-------------------
+Register irq_domain_remove() via devm_add_action_or_reset() immediately
+after irq_domain_create_tree() and drop qcom_ipcc_remove() so devres
+tears down the IRQ, mailbox controller, and IRQ domain in strict reverse
+order.
 
-From: zhangdongchuan@eswincomputing.com <zhangdongchuan@eswincomputing.com>
-
-[ Upstream commit 4b7bf8d5503287ed3bd661207b9d061999ac494e ]
-
-Since the return value of vring_unmap_one_split() is exactly
-vq->split.desc_extra[i].next, 'i = vq->split.desc_extra[i].next' is
-redundant. Assign vring_unmap_one_split() to i instead.
-
-Since vq->split.desc_extra is assigned to extra, use extra[i].next
-instead of vq->split.desc_extra[i].next to improve readability.
-
-No change in functionality.
-
-Signed-off-by: zhangdongchuan <zhangdongchuan@eswincomputing.com>
-Acked-by: Jason Wang <jasowang@redhat.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-Id: <202511261140162936986@eswincomputing.com>
-Stable-dep-of: e498eb93f961 ("virtio_ring: use shadow flags when detaching split descriptors")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: fa74a0257f45 ("mailbox: Add support for Qualcomm IPCC")
+Closes: https://sashiko.dev/#/bug/linux-f9f9c7a3-ce00-42b7-9a78-843c2f3712eb
+Cc: stable@vger.kernel.org
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/virtio/virtio_ring.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
-index 63cf2a837e658..d7ee1fe4847d0 100644
---- a/drivers/virtio/virtio_ring.c
-+++ b/drivers/virtio/virtio_ring.c
-@@ -764,13 +764,12 @@ static void detach_buf_split(struct vring_virtqueue *vq, unsigned int head,
- 	i = head;
+v1 => v2:
+ - Collect Reviewed-by tag from Konrad Dybcio
+ drivers/mailbox/qcom-ipcc.c | 26 +++++++++++---------------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/mailbox/qcom-ipcc.c b/drivers/mailbox/qcom-ipcc.c
+index 19fea341bd12..7481f88527d2 100644
+--- a/drivers/mailbox/qcom-ipcc.c
++++ b/drivers/mailbox/qcom-ipcc.c
+@@ -287,6 +287,11 @@ static int qcom_ipcc_pm_resume(struct device *dev)
+ 	return 0;
+ }
  
- 	while (vq->split.vring.desc[i].flags & nextflag) {
--		vring_unmap_one_split(vq, &extra[i]);
--		i = vq->split.desc_extra[i].next;
-+		i = vring_unmap_one_split(vq, &extra[i]);
- 		vq->vq.num_free++;
- 	}
++static void qcom_ipcc_irq_domain_remove(void *data)
++{
++	irq_domain_remove(data);
++}
++
+ static int qcom_ipcc_probe(struct platform_device *pdev)
+ {
+ 	struct qcom_ipcc *ipcc;
+@@ -324,31 +329,23 @@ static int qcom_ipcc_probe(struct platform_device *pdev)
+ 	if (!ipcc->irq_domain)
+ 		return -ENOMEM;
  
- 	vring_unmap_one_split(vq, &extra[i]);
--	vq->split.desc_extra[i].next = vq->free_head;
-+	extra[i].next = vq->free_head;
- 	vq->free_head = head;
++	ret = devm_add_action_or_reset(&pdev->dev, qcom_ipcc_irq_domain_remove, ipcc->irq_domain);
++	if (ret)
++		return ret;
++
+ 	ret = qcom_ipcc_setup_mbox(ipcc, pdev->dev.of_node);
+ 	if (ret)
+-		goto err_mbox;
++		return ret;
  
- 	/* Plus final descriptor */
+ 	ret = devm_request_irq(&pdev->dev, ipcc->irq, qcom_ipcc_irq_fn,
+ 			       IRQF_TRIGGER_HIGH | IRQF_NO_SUSPEND |
+ 			       IRQF_NO_THREAD, dev_name(&pdev->dev), ipcc);
+ 	if (ret < 0)
+-		goto err_mbox;
++		return ret;
+ 
+ 	platform_set_drvdata(pdev, ipcc);
+ 
+ 	return 0;
+-
+-err_mbox:
+-	irq_domain_remove(ipcc->irq_domain);
+-
+-	return ret;
+-}
+-
+-static void qcom_ipcc_remove(struct platform_device *pdev)
+-{
+-	struct qcom_ipcc *ipcc = platform_get_drvdata(pdev);
+-
+-	irq_domain_remove(ipcc->irq_domain);
+ }
+ 
+ static const struct of_device_id qcom_ipcc_of_match[] = {
+@@ -363,7 +360,6 @@ static const struct dev_pm_ops qcom_ipcc_dev_pm_ops = {
+ 
+ static struct platform_driver qcom_ipcc_driver = {
+ 	.probe = qcom_ipcc_probe,
+-	.remove = qcom_ipcc_remove,
+ 	.driver = {
+ 		.name = "qcom-ipcc",
+ 		.of_match_table = qcom_ipcc_of_match,
 -- 
-2.53.0
-
-
+2.56.1.987.g2ec0ab4260-goog
 
