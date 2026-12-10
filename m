@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914564;
-	b=wpmUaYNfRl6BZRtArraLL1h51Yc6+NYHpNqK4l60qX1CPm8XWeE6LX9gWhOpLy6DtXSl
-	 ZjMHpxxNs152tes3d3HCYwo7tmRsB5SerodImxtzl0Cz0tO+aoS3B4qeMjdBYIaIxClY3
-	 d3yY1hhZJleBdHLiJkhTeqgLDUn0SMMjWFAMQT3MskXPPCm6Eanot++nHQ/7uot85NLOQ
-	 dmEqpXkek4vOIeQMZT7RNMdB0griNxEXnmpLfuHflBbYG9x0ta2K+3fgnr2XYReE3Cf1T
-	 SKgqvC229j6xNyW2xBjf/i2Dpas/6L0e0MZEvHEojlHAi3Z4aoAQqfzlvwlN+K/5rUg==
+	t=1796914566;
+	b=sSporSLRZhvXdca69Dpu2xIrNIOiapHoSyXxmHhp6h8X8djtx4GD/IBVyyACxW7FJk7y
+	 qz82QKIy28vh1UDeZ3IzRqtYtGFz5Vw/3Qw9JlzhePvxP/b/j8b+DBSoNULBIqGX3DgPw
+	 0/fiw5d8kJk+lytWvjOUYKbShPYtvhigx4O1OXDPTrfBLxaoIxNWUgYXwgWGyu7rj1ZWh
+	 U6qVRS/Ouhv2zc0rvBojiB6F4th8+ag/YNYntc8LBsfNo596J5Qzh1Wjgy+NcAcZRWYUL
+	 3Mo/D8Ud1Sw5eDqaIFMoTt6rFypAkgJFu8Fdi2RGJaQDVqm5OBbE3/XtqCrfQXz89LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914566;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FyhAxtGUIa5qlxuJrZ0sO0rX7ZkRYAKXJ4ssQd/6W/8=;
-	b=0hkivHreQG+dSWnj/uEcc/E7ja/i9jMhPmEcakUiE0YT4BzZiwkcrfBbKC1vNKAFKnG3
-	 d/20Y9jDD8vpJVIpBVV/NzeMP5OGxT1fbC2uyDvkHK5ztFYmlBnSoEtsFGMWixDjFVZD0
-	 aOcaMm/A9YMdm3ueqi4bOluwrwlwdg2WYp40oJFnseyUfM6NQmoD7XqfZKXShuMRvpi43
-	 XjgeLZ44lGxv8UnsIXzd5mrvmMG2rfWMzrIfVMoPdHk42JAFcpONS2slqy1+3qh7dGBsr
-	 eksteudYuoT+LiPDiJtjnWzW6Pl9xvsbs/lH0l4jSWIQpcNAO+kXIIaN46C+VoLRoxA==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=evKYWNy/+KO+lQi9CFqP4J9fVya+8EHLv9yvCC5yxTw=;
+	b=0eYeicnXgHyUK8SWMy5H0rqYRS3recivetZLP3rMd4iRJYrb8qODxCfhbU1ygXOjsEdq
+	 lv7VCm7HosBA6DmRnXTdGLzVkhpJ4qsmq2ND4b1FXG3BG9Hv7gAyww1fe4LXmZUhsxWhJ
+	 MvtyPlgO4zDUdn0I6WR28gA9ObNiqkCbikLri98A3PqSiw8tKWewnyvuTXGP71jbIhIs9
+	 T7g4uURHJFBlzphqSni09F8lb0eEa22zkDdeKqn4nT8aKEiz6KMiVG4z/CFCNriWKRD9+
+	 5Bc7WkblCR4XOjkUbuBmMc3HBHTACfGL6S9beTksqXaGDnr8clzTIHBT8dV44DksYqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiLSvvUO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOmHlC6y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5730A606A327;
-	Thu, 10 Dec 2026 14:56:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA10606A32E;
+	Thu, 10 Dec 2026 14:56:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiLSvvUO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD0AD1F00A10;
-	Thu, 10 Dec 2026 14:56:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914564;
-	bh=FyhAxtGUIa5qlxuJrZ0sO0rX7ZkRYAKXJ4ssQd/6W/8=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOmHlC6y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E3FE1F00A06;
+	Thu, 10 Dec 2026 14:56:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796914565;
+	bh=evKYWNy/+KO+lQi9CFqP4J9fVya+8EHLv9yvCC5yxTw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MiLSvvUOtBwkcapMKwwCMkTDJn2XMLH38wFErezFyTvo+WBdvdFJ7YgscGxzOKCpG
-	 VsFz4PpcWP/jlpcdC4D9jwyqXzhM8zPZEOgdz+zULQsbUJad6Sq8+dXWx+/7+/ZbFJ
-	 46hsSUuuyunpF+VwRs2F0DfoUwJLIO1sjje4NeoVbxHuYPMUCZTEb/j8FxolG4sl4L
-	 uQPLTa6J+s7AoJoABSl7oAKRL+SG/oCu7Q3nqi0f+o7a1KAsis1wGqd+yCj/FpvDN4
-	 8TGHwSr19LCr5yde5gYiw/MKyeXAukeiUfA/LNHkYBb7Uzu8iPrJXsrDzf6wOYhd67
-	 TrWIO8CxdP/FA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jerome Neanne <jneanne@baylibre.com>,
-	Mal Nadar <m.nirmaladevi@ltts.com>,
-	Esteban Blanc <eblanc@baylibre.com>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 6/9] regulator: tps6594-regulator: Bind IRQ resources to child platform device
-Date: Thu, 10 Dec 2026 14:54:21 +0000
-Message-ID: <20261210145513.2606807-7-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210145513.2606807-1-lee@kernel.org>
-References: <20261210145513.2606807-1-lee@kernel.org>
+	b=rOmHlC6yGc8IFLdXBJtxl17qs5OrUeAMSPhHmLw7r132hZP1CFcHdUbkllsQtiYEB
+	 dQBbdR/4wI2M7Di6Sde++8Pz4P5CNMBdtnJ6OrvJfGJGQA2wiYvNK+LbIX73rVruHB
+	 yYU/6JaH7JogWS130XYgtZLZ8dU7Xh8ixsHhlhSU=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 306/592] tcp_metrics: fix zero snd_cwnd_clamp from a half updated entry
+Date: Thu, 10 Dec 2026 14:36:17 +0100
+Message-ID: <20261210134040.184119648@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+References: <20261210134032.263532301@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,65 +65,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tps6594_regulator_probe() and tps6594_request_reg_irqs() allocate IRQ
-data and request threaded IRQs using devres attached to the parent MFD
-device tps->dev, while registering the regulators with &pdev->dev.  If
-probe fails partway through or the regulator platform device is unbound,
-the regulators are unregistered and freed while the threaded IRQs remain
-active with dangling rdev pointers and block subsequent probes.
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-Attach the devm_kmalloc_objs() allocations and devm_request_threaded_irq()
-handlers to &pdev->dev so LIFO devres teardown frees the IRQs before
-unregistering the regulators and freeing the IRQ data.
+------------------
 
-Fixes: f17ccc5deb4d ("regulator: tps6594-regulator: Add driver for TI TPS6594 regulators")
-Closes: https://sashiko.dev/#/bug/linux-5557312d-1058-44ee-a8e4-cb48dab3566f
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+
+[ Upstream commit fe72539089a585e6f65f9d6024096b559c0c716c ]
+
+tcp_init_metrics() takes snd_cwnd_clamp from the cached TCP_METRIC_CWND
+when that metric is locked, i.e. the route has "cwnd lock N".
+
+tcpm_suck_dst() refreshes a cached entry in place. It writes tcpm_lock
+first and only then updates TCP_METRIC_CWND from
+dst_metric_raw(dst, RTAX_CWND). Readers only hold rcu_read_lock(), so
+when an entry that had no cwnd metric (value 0) is refreshed from a
+route with a locked cwnd we can have:
+
+  CPU0                                 CPU1
+  tcpm_suck_dst()                      tcp_init_metrics()
+    WRITE_ONCE(tm->tcpm_lock, val)
+                                         tcp_metric_locked(tm, TCP_METRIC_CWND)
+                                           -> true
+                                         tcp_metric_get(tm, TCP_METRIC_CWND)
+                                           -> 0, not updated yet
+                                         tp->snd_cwnd_clamp = 0
+    tcp_metric_set(tm, TCP_METRIC_CWND,
+                   dst_metric_raw(dst, RTAX_CWND))
+
+So tcp_init_metrics() sets snd_cwnd_clamp to 0, which is what commit
+363c8c79220d ("net: ipv4: add zero check for snd_cwnd_clamp") tried to
+prevent.
+
+With an mdelay() added after the tcpm_lock write to widen the window,
+I can hit:
+
+ WARNING: ./include/net/tcp.h:1580 at tcp_init_transfer+0xc16/0xd50
+ Call Trace:
+  <TASK>
+  tcp_finish_connect+0xec/0x2f0
+  tcp_rcv_state_process+0x8ae/0x3060
+  tcp_v4_do_rcv+0xbe/0x580
+  __release_sock+0x1a2/0x1d0
+  release_sock+0x133/0x150
+  inet_stream_connect+0x5d/0x80
+  __sys_connect_file+0xad/0xf0
+  __sys_connect+0xa8/0xe0
+  __x64_sys_connect+0x42/0x60
+  x64_sys_call+0x2554/0x27e0
+  do_syscall_64+0xe4/0x470
+  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+  </TASK>
+
+Writing the value before the lock bit does not help, changing the route
+the other way (from "cwnd lock N" to no cwnd) then gives the same 0,
+since the lock bit and the value are read separately.
+
+Commit 363c8c79220d ("net: ipv4: add zero check for snd_cwnd_clamp")
+already rejects a locked cwnd of 0 from the route config, so a 0 here
+can only come from a half updated entry. Just ignore it and keep the
+current snd_cwnd_clamp, like we already do for TCP_METRIC_SSTHRESH.
+
+Fixes: 51c5d0c4b169 ("tcp: Maintain dynamic metrics in local cache.")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261127045059.142247-1-jiayuan.chen@linux.dev
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/regulator/tps6594-regulator.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ net/ipv4/tcp_metrics.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/regulator/tps6594-regulator.c b/drivers/regulator/tps6594-regulator.c
-index 1dc20aedeb64..ab7f3ba942a2 100644
---- a/drivers/regulator/tps6594-regulator.c
-+++ b/drivers/regulator/tps6594-regulator.c
-@@ -550,7 +550,7 @@ static int tps6594_request_reg_irqs(struct platform_device *pdev,
- 		irq_data[*irq_idx].type = irq_type;
- 		irq_data[*irq_idx].rdev = rdev;
- 
--		error = devm_request_threaded_irq(tps->dev, irq, NULL,
-+		error = devm_request_threaded_irq(&pdev->dev, irq, NULL,
- 						  tps6594_regulator_irq_handler, IRQF_ONESHOT,
- 						  irq_type->irq_name, &irq_data[*irq_idx]);
- 		if (error) {
-@@ -739,7 +739,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
- 
- 	reg_irq_nb = desc->num_irq_types * (desc->num_buck_regs + desc->num_ldo_regs);
- 
--	irq_data = devm_kmalloc_objs(tps->dev,
-+	irq_data = devm_kmalloc_objs(&pdev->dev,
- 				     struct tps6594_regulator_irq_data,
- 				     reg_irq_nb);
- 	if (!irq_data)
-@@ -829,7 +829,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
- 			return error;
+diff --git a/net/ipv4/tcp_metrics.c b/net/ipv4/tcp_metrics.c
+index ecec29fec56c2..52bbbd3f83bfd 100644
+--- a/net/ipv4/tcp_metrics.c
++++ b/net/ipv4/tcp_metrics.c
+@@ -494,9 +494,11 @@ void tcp_init_metrics(struct sock *sk)
+ 		goto reset;
  	}
  
--	irq_ext_reg_data = devm_kmalloc_objs(tps->dev,
-+	irq_ext_reg_data = devm_kmalloc_objs(&pdev->dev,
- 					     struct tps6594_ext_regulator_irq_data,
- 					     desc->num_ext_irqs);
- 	if (!irq_ext_reg_data)
-@@ -844,7 +844,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
- 		irq_ext_reg_data[i].dev = tps->dev;
- 		irq_ext_reg_data[i].type = irq_type;
+-	if (tcp_metric_locked(tm, TCP_METRIC_CWND))
+-		tp->snd_cwnd_clamp = min(tcp_metric_get(tm, TCP_METRIC_CWND),
+-					 TCP_MAX_SND_CWND);
++	if (tcp_metric_locked(tm, TCP_METRIC_CWND)) {
++		val = tcp_metric_get(tm, TCP_METRIC_CWND);
++		if (val)
++			tp->snd_cwnd_clamp = min(val, TCP_MAX_SND_CWND);
++	}
  
--		error = devm_request_threaded_irq(tps->dev, irq, NULL,
-+		error = devm_request_threaded_irq(&pdev->dev, irq, NULL,
- 						  tps6594_ext_regulator_irq_handler,
- 						  IRQF_ONESHOT,
- 						  irq_type->irq_name,
+ 	val = READ_ONCE(net->ipv4.sysctl_tcp_no_ssthresh_metrics_save) ?
+ 	      0 : tcp_metric_get(tm, TCP_METRIC_SSTHRESH);
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.53.0
+
+
 
