@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796910508;
-	b=ovUp5EuRECJsURyKWV/fViqyiErXwxVHirxGvN3nIEwcp18AIE5RDDxsnCmE32n1b013
-	 9WvKO3pZZGNCoyACWQb1D3AbyN1JtWEA+N7nItb4X0h/MOKNO9Qr8fOKJ81JnpM4h2daY
-	 yEPyGDfgXfM1kVEjl1iiYQHGPRwichnXekDYAwBgaNelerOqn4LzNs8miYWB/dQ+EHjPJ
-	 aCAVlqdGbiUFlQixnW9gGmxJiw3WNj3eM2qcUtHdA0S2kWMkcKhWRmJVXhAZutDMGr6Xz
-	 wLWAuD7hQdHPNGJ4h1/zXYFDqKu87asJXpLJWvq8ber+xrj7Tl8b4JlkWed6kkWNhLg==
+	b=nCxbFcogSZAfDyNsLh/nW8U5SDAv3G1VWdZF97v7P8IJbwNSq/CnLLBdn7nAlfeD1pUL
+	 bjoWrh6A3ym1Mt7Q3kmeZZwZlVy4eKGRcCFZUZp6eCJMElRgJpKRwAGG7n3j5wVzp3+QV
+	 77XywNbOKZ57cioJBcBaKHUB14hmfXvasFBGJmbs3ttsUuaQ8JptXOX2mpQy347ihdUpe
+	 8S9KmkBl12xc17sV2+61qQGeBeKicIe9ymRBsa5CoJ0mrS0eG8iN65HcGCH7wg+DxYGxO
+	 9/yrblR4qlRAUzCi6x2oVPV24yZrWdI32iIXmG2eZ3aQRSxkMTE4PuKiXWCdrwqQJBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796910508;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3D7z5qeIv+hJM1/uZUE5Tp87uLynVNwyiFfej993h9A=;
-	b=PKqrAn8cOKbLuWCUDR+gZLXF1w6PaIa/LFUoGJwSjF2SVgEeSibq9QQEJoqPZHWOWeGG
-	 5Sbk2Or8OGaZprnEt9bDuYskiLg9PsNMMbzhH0RamixeVaDk6neatLyTvA+tvrFypI2X/
-	 1qxFYxe0g+UqEPQGQILUsOTOZZCclA84AZRJnLbvY7beP+ideNcr09HHCg73H/EVCF/8V
-	 9/PcpMdInSVk5kHOeSnPi4YvWqVLCTsxOZUlG8KUDN9cPyU0BP2W2WzBCHcz1Z9YWrtCj
-	 C6GFHbfYQHYItmjSy/KkW4gFEjPPapi1c7CPB6wOAmuLCQVVMZsdeFdznD58SqyJgMw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ig383HMVOJXHR87fP4QY3NOOL+EHXY9KYVEt+zuvnQo=;
+	b=geGDF3U2DVEO2FM9Pfxs+P2Ev582PZzlrNHWcCJ3ZulxPSO9EQYxvU2X+T5Yj6Lnh/Df
+	 rjCk6HXkPvmeeTRnToo7phsjnVQxD5MO9EznRUV+r+VgE2J/ZHWPqxJ08cWf7t+3AYiQi
+	 JQlSEhdSO8Mu8/ybF0U1Dgvnz7Za9bh/BPweM3JkN600TNqU31V3aD0ELbz/TJdbF6yIc
+	 hDetv0Z8qHx0PjWZVOPwhfjw1RUlHfg+zvf+II5o+g4YwhcU3gBWW0FB2ngbbPn1kZXZ5
+	 5KLVa8O6uGseAFKiHqXsQE+LGkfM4m1sh7IC5G++ZJcreM+pF2TQPNLBKa05EM8w/bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HPQI3SJQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7B25yAw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3830D606A31A;
-	Thu, 10 Dec 2026 13:48:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8750606A31A;
+	Thu, 10 Dec 2026 13:48:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HPQI3SJQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FE041F0092B;
-	Thu, 10 Dec 2026 13:48:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910507;
-	bh=3D7z5qeIv+hJM1/uZUE5Tp87uLynVNwyiFfej993h9A=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7B25yAw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B87551F00A04;
+	Thu, 10 Dec 2026 13:48:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796910508;
+	bh=ig383HMVOJXHR87fP4QY3NOOL+EHXY9KYVEt+zuvnQo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HPQI3SJQB9iKTsbrqbqygk6ncrZfNtaLkua/BalcrQTSZRCX4I0fZw+lOkGHNdWlc
-	 iFrJJnEjLTqcnmYXvHXe8+B3Zu9CXuwovySdQamP18ncTWUNgsQfcPIFOd7TOVQySd
-	 eRk8a/Wbs/NNRMiEgn80GopiyL7DMoY3i3urXnyM=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Eduard Orehov <e.orehov@ideco.ru>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 7.3 137/509] selinux: initialize sport/dport in __ad_net_init()
-Date: Thu, 10 Dec 2026 14:34:44 +0100
-Message-ID: <20261210134027.002345172@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
-References: <20261210134023.226654407@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=H7B25yAwYaDye8vVDCJ3yko7mtD+HD//H/Xcc0g4zWRYdIClPTMB/aJ0EHUVkWKy4
+	 Op1MWRChaZ5vp3qnElrKnLR33Dn8M+8Fjhz0YXMHOFC6X+SHRhk6cOJvLn7JkrtfEj
+	 4kEDXBU3pEVnvDYQAYX/NdTfve1nwuP2WzvJ7KTiO8hnpvJ4DpSf2r25sNZtSsXCDx
+	 GUrimFNvIWimwpHCDQqo2O8zK64UydnyTiGbVE0SwVzQ+fpFu19NyW+B1Z4AyV+603
+	 7e54YEmV7+Vgvw901e0Sclp/JRvBEAqNfiPPu03l1B864S7oHgoSe5eMxHE8Qbp+ma
+	 tu3kb/ejkzxNA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Patrick Delaunay <patrick.delaunay@foss.st.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Etienne Carriere <etienne.carriere@linaro.org>,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 9/9] nvmem: stm32: Avoid OP-TEE session leak on unaligned writes
+Date: Thu, 10 Dec 2026 13:46:29 +0000
+Message-ID: <20261210134717.2443039-10-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210134717.2443039-1-lee@kernel.org>
+References: <20261210134717.2443039-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,71 +68,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+stm32_bsec_optee_ta_write() opens a TEE session via
+stm32_bsec_ta_open_session() before validating that offset and bytes
+are 4-byte aligned.  Because the parent NVMEM device registers with
+word_size and stride set to 1, an unaligned write reaches this function
+and returns -EINVAL directly without closing the opened TEE session.
 
-------------------
+Validate offset and bytes alignment before opening the OP-TEE session.
 
-From: Eduard Orehov <e.orehov@ideco.ru>
-
-commit 930025b8606765079d168e3b2451151f03ed8e3e upstream.
-
-Since commit dd51fcd42fd6 ("selinux: introduce and use lsm_ad_net_init*()
-helpers") the struct lsm_network_audit used by the SELinux network hooks
-is no longer zeroed; __ad_net_init() sets only netif, sk and family.
-The addresses are always filled in by selinux_parse_skb(), but sport
-and dport are set by selinux_parse_skb_ipv4()/selinux_parse_skb_ipv6()
-only for TCP, UDP and SCTP. For any other protocol (e.g. a raw
-socket with IPPROTO_IGMP, UDP-Lite) and for non-first fragments they
-are left uninitialized.
-
-When such a packet hits an AVC denial (e.g. with NetLabel or secmark
-peer labeling enabled), dump_common_audit_data() passes the garbage
-ports to print_ipv4_addr()/print_ipv6_addr(), which leaks up to four
-bytes of kernel stack into the audit log as "src=" / "dest=" and is
-reported by KMSAN:
-
-  BUG: KMSAN: uninit-value in common_lsm_audit+0x2196/0x2ff0
-   print_ipv6_addr security/lsm_audit.c:178 [inline]
-   dump_common_audit_data security/lsm_audit.c:373 [inline]
-   common_lsm_audit+0x2196/0x2ff0 security/lsm_audit.c:458
-   slow_avc_audit+0x17f/0x1d0 security/selinux/avc.c:773
-   avc_has_perm+0x2d6/0x360 security/selinux/avc.c:1191
-   selinux_inet_sys_rcv_skb+0x116/0x280 security/selinux/hooks.c:5326
-   selinux_socket_sock_rcv_skb+0xaae/0x1270 security/selinux/hooks.c:5408
-   security_sock_rcv_skb+0x79/0x120 security/security.c:4853
-   sk_filter_trim_cap+0x18b/0xa60 net/core/filter.c:151
-   sock_queue_rcv_skb_reason+0x46/0x1a0 net/core/sock.c:522
-   rawv6_rcv+0x1b17/0x1c20 net/ipv6/raw.c:371
-   ...
-  Local variable net created at:
-   selinux_socket_sock_rcv_skb+0x118/0x1270 security/selinux/hooks.c
-
-Initialize sport and dport in __ad_net_init(). Zeroing only these two
-fields keeps the cost low, which was the point of dd51fcd42fd6.
-
-Found by Ideco on behalf of Linux Verification Center
-(linuxtesting.org) with Syzkaller.
-
+Fixes: 6a0bc3522e74 ("nvmem: stm32: add OP-TEE support for STM32MP13x")
+Closes: https://sashiko.dev/#/bug/linux-b95e4408-6d2d-4b55-a422-f96cba011647
 Cc: stable@vger.kernel.org
-Fixes: dd51fcd42fd6 ("selinux: introduce and use lsm_ad_net_init*() helpers")
-Signed-off-by: Eduard Orehov <e.orehov@ideco.ru>
-Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reviewed-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- security/selinux/hooks.c |    2 ++
- 1 file changed, 2 insertions(+)
 
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -242,6 +242,8 @@ static void __ad_net_init(struct common_
- 	net->netif = ifindex;
- 	net->sk = sk;
- 	net->family = family;
-+	net->sport = 0;
-+	net->dport = 0;
- }
+v1 => v2:
+ - Collect Reviewed-by tag from Patrick Delaunay
+ drivers/nvmem/stm32-bsec-optee-ta.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/nvmem/stm32-bsec-optee-ta.c b/drivers/nvmem/stm32-bsec-optee-ta.c
+index f89ce791dd12..7ffeaa4258a1 100644
+--- a/drivers/nvmem/stm32-bsec-optee-ta.c
++++ b/drivers/nvmem/stm32-bsec-optee-ta.c
+@@ -211,14 +211,14 @@ int stm32_bsec_optee_ta_write(struct tee_context *ctx, unsigned int lower,
+ 	int ret;
+ 	u32 session_id;
  
- static void ad_net_init_from_sk(struct common_audit_data *ad,
-
+-	ret = stm32_bsec_ta_open_session(ctx, &session_id);
+-	if (ret)
+-		return ret;
+-
+ 	/* Allow only writing complete 32-bits aligned words */
+ 	if ((bytes % 4) || (offset % 4))
+ 		return -EINVAL;
+ 
++	ret = stm32_bsec_ta_open_session(ctx, &session_id);
++	if (ret)
++		return ret;
++
+ 	memset(&arg, 0, sizeof(arg));
+ 	memset(&param, 0, sizeof(param));
+ 
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
