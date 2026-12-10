@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897948;
-	b=ychuufpDK7yGNFFBkMw9Wrx7XQwiBn64ALPduGcbuPSaJRseyj9iOZCcSrs/XTARIgAZ
-	 f9O39+GGMv0/PtTRkpW+MV66VzVGFeqZhCGHRHfyjMm0xcoDCRWQWiZavCvg3KJi8sFnS
-	 hRX1XCFyi0fQgQQgwqqkhUHz6rHb0gxcGKnw4WNQ0aN/JSrXtaLXMh4tmFLBBx8GhkMjE
-	 aaChzAq2IWH1y/AUyQjpsPkbNQ9vN7sVbOCfra3/CcKU/o+UhxJm5NlX9AuMfCWuJg7jL
-	 ehjaMtWC5BWO433T7kSLsDvhDK5byI2TXGT7iHSUVF5S/QSyhKln3nZjd/Py2x5d32w==
+	t=1796897951;
+	b=yhQtrGUDrSxLl04/EQVzSGYlAIfRO7hD46HiBBa4piNMaSNCDywbnQ/CZtXhLlI8+vYL
+	 a+8I8Yiy3Zh5P+2JbRjXoFORIu9DJS0DOO/qFIkDuax8c6tkc8oSgZh0EXx7F96i74jgc
+	 UhDNrMdAkul8VOXs0M02bWP0CEMrxVsVRY3SpoOO5gd1vtD/0P0+/q8kwjiGwBR28ySex
+	 G7cmm8NPGG3lEDrftCHbpUx4mpSIlayVfLxlwQZ/atqPqA9TM1Mm0qfOB82wZlnJXyns0
+	 RuYc+oBKC8kX1wOsDMRP8dIf6oS1lpctzBo+cDQEgO79hpfSdA2pl9VbAG0CIGutEXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897951;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=0FfiPwbXyKhHt8124IZ6XqhNcugZy5d95/Ip1d0cr9U=;
-	b=JOkirDAjEn9Zd8u6rtHpyrjUa9WRQvawkKrLBGDZTCa/rT6FORtR2KJ65wes0KxBNcO5
-	 oTiggmTUbpvjTAnmTbCHjSDbq9TnpOl8FApwOW7Dwk1ck43QQSC77ZlCUiX6x2O8Dg4eA
-	 tsmlDnt0yxXmR+xOy1IWyY8ImQOBAzDWvkbWQV1kPznWTyi1i5uhQxJS7SHG/OZ4L7yBN
-	 mMYgPYFc5qDJ+sCebJJd/eSsg0Z8YGp+i632SvnxAGKCF3Q0bGhHWi411Gey4cck3mgsd
-	 pHS7JyzyX8ehvO+CFToPMyYzdXBiXd7YbGAkr+1o3xTt+/+S0PW8OCxMaBeGKJ0mDUw==
+	bh=kM9riJwIGlEDwsoJDD+esidev+aNPYM/xOpDGaVdWTw=;
+	b=E6OlfNAaCi0CgsL6Nnwy1WFLvzFC1tFraw6uaetdmULQ4EoiV/L0K3t4+7qYyzuhjQie
+	 rk7n61OItIUW6KB466Qy7xT8Z+/o/Iz63KBf2cRxK+zvwp6/z0/qhSXUWV/WKlX8hGMRW
+	 f38tda6+oaCfdaHGDyRMX/f1ovaNOcb8c4l2dmrVtHtGBWDqdlqqdx8GO9Ml6jSB2TkH1
+	 jLWfKZnn0dNIV9zZFmn4LxpJU+jkjaIB0JHlSWp60TIHNZmqTe19fDOBnxkRa3xsDyyCA
+	 ETy6XQfqb9fkU+qakBVfccdFPk3RalM/PqXLG5pnMCGh0jEbWoXTocuErYFKxDt6Wwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sWxwZAXE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=raGOmdu+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54186606A33C
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:19:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC5C606A33F
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:19:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sWxwZAXE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3B531F00936;
-	Thu, 10 Dec 2026 10:19:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=raGOmdu+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FA7A1F00936;
+	Thu, 10 Dec 2026 10:19:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796897948;
-	bh=0FfiPwbXyKhHt8124IZ6XqhNcugZy5d95/Ip1d0cr9U=;
+	s=korg; t=1796897951;
+	bh=kM9riJwIGlEDwsoJDD+esidev+aNPYM/xOpDGaVdWTw=;
 	h=Subject:To:Cc:From:Date;
-	b=sWxwZAXEVv6inQtqiSo1N8P9UrpG3+ums8mJm5fy27rcUmPPuUzUxapL/FCVYa7Pe
-	 PAXw03V2S65Rfoqp7Ms9Eh0uMc9VSHMA/sv2zfwogOHqkVm9BGQ3fOlCtp+6B9M5RV
-	 7qyl504rLxUC/MRMVkWf9Hc6NNOfiCS0UAnRCvzY=
-Subject: FAILED: patch "[PATCH] usb: dwc3: fix use of destroyed dwc->connect_mutex on gadget" failed to apply to 6.1-stable tree
+	b=raGOmdu+JTyGdgnNMaBLo7+hqdEZKAqWlvf+tQpFq4MDQ8sbUQorsOoEH44Um5HOY
+	 xyInswUQzKjdWjT182wh5J40QQQezbhKd+y23HvQb9u+Mw2BzJVUPprGOAX2XDb4Kw
+	 mIUpW/4zCqUk5KcF1Fj1tUgbKJc4xUvXQ1otOn8c=
+Subject: FAILED: patch "[PATCH] usb: dwc3: fix use of destroyed dwc->connect_mutex on gadget" failed to apply to 6.6-stable tree
 To: m.szyprowski@samsung.com,Thinh.Nguyen@synopsys.com,gregkh@linuxfoundation.org,noreply@anthropic.com,stable@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Thu, 10 Dec 2026 11:18:55 +0100
-Message-ID: <2026121055-legibly-remindful-d6c9@gregkh>
+Message-ID: <2026121055-refinery-ship-b2e3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x b2fdb6d0bb146b84479262492cc94796b4d528a6
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121055-legibly-remindful-d6c9@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121055-refinery-ship-b2e3@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
