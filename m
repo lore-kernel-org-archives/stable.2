@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896689;
-	b=cZS2nYz2yjPee/sB2/n4jy/VXeuTQ1LuxcsSXPDXjDpeL2pLUbYLp4WKVPgf+2vK06P3
-	 0DlPuvOacxcktPMMU33tVrXE47Sm62T5Zib+nOd5DzSVCY73Z+Ev/0xU7zMO3EY86g888
-	 bvr//M/91mOB/NywLISwg8sOWrjsOloMDUDNOXho/2qX4RXwwdmcgrLynhI9CyuwMCJlF
-	 XJtvwDw6lsk8gtpcYLxCzwNdzqEEoCPyzlxXBFhXUBigjF5ZknuKNbuqi5JsoZsaNBiBo
-	 uvHSokbDLhQ1bdh9nd4IvrTRprM2va91wJNvMTQHZCH3eMz6qOEuhq2auyAeuwdrNhQ==
+	t=1796896703;
+	b=Pm1trQN4y/ghb4Umf5h9TO+at7BfQPfhDllg0kg4ZkGucuufZGE8mRrRXf6hZroy602M
+	 L/9ZOhQqSeZTHIUoHqwzygL5RepvW5BqfGYcpQh3XkWrW281VDPKHsfKk58jSHKqYQg7r
+	 cXu4RSg0NMZodvRrenHatL8XAvEz8BXNH4EUYpKnGsrvngE3WKFpg9T7oVOwG2FKo9ivQ
+	 nGhTfErooMnjjVCdj0lcrOpD6acy4t3KGpbj9IMbkL2h3GEelj2q3vfS01rqBSGepgftt
+	 7TaqfMHqQOAmOTaxPTY5rNzf2TuZeGO+dxgc67I5Q40kZYqObmvGabZRD4LVvXb6ZfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896703;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=yrFXEufYLh1Z7D+DWizjlwqpwczic+m3txzQfe5NyYY=;
-	b=hdC1ZFY2qyn6Kaw0MpKrpi5Klgkncs1c6jx7bRQszyWYYHU3k2Jm+yEJFuCzHJeCqgEa
-	 Vv8Il+w86znnkt1E/7kYegfjzIhzzG0V5OxB1FWDtyNTdLIgFafWvAS6fBc15t7jQ6852
-	 mrJ6ov3zqkupDzOAnpc3kSa+hXmt6k/thPeS7dTeo/OKwURvZipXXwwxlmjehg1jSi7HQ
-	 kBWO0m/6mm715O4pMvtB7Lou4J5yU28/gNVaylS5l5aUVg12DOev8zl16htbuQTQGBaqM
-	 v6lhkJyVS3GXtTsAMDZi59grPkdgVMwwL+cSHpRCCXzBuO1Kybr5ey84UVhkqwFq2YQ==
+	bh=9bZJoD6zAFsL8L9/UznxIDAhS9gkEU2npz6MmlQaI9o=;
+	b=ewLtyRdw5VAX8ZZgx5gs2in3s/h7BeLmZp7X/nsoQAIQ/cAqQQa+JDtW8qrIEXcEV2os
+	 GeozUGTMdxARdPrqbw3+GlUkC7b7kn3HUNWA90K9Wam6n2Oj7jN2UMCulgwzGuOwCAUrA
+	 oy8iyxEQ7RLwG18hHfjg3QdJb6hTv4Vw66r/9ZKJlFvUs6sbsJvO4w/t0PXn9gDu78+09
+	 gh0q2XIxgT+rNKSQEIVz1on1kSgQtztb0CltwyA0fU3XouEoDJYeCRAj3aavX+4CRV15D
+	 nHSoHBxGQRHVao70QxbgAWKqSXNBg/bNTdgZGq6/KVsfc5pNI1mnASewTj4wICqNY3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FY8c3imk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GPy4+Vvl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9AC8606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:58:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECB2606A325
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:58:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FY8c3imk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E08021F0092B;
-	Thu, 10 Dec 2026 09:58:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GPy4+Vvl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 125551F00936;
+	Thu, 10 Dec 2026 09:58:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896689;
-	bh=yrFXEufYLh1Z7D+DWizjlwqpwczic+m3txzQfe5NyYY=;
+	s=korg; t=1796896703;
+	bh=9bZJoD6zAFsL8L9/UznxIDAhS9gkEU2npz6MmlQaI9o=;
 	h=Subject:To:Cc:From:Date;
-	b=FY8c3imkSJU3X70xheTATeRtJNnrFPeI1L/ZOEVhkIAnZ37cm8MFt1fO/NbLZztmq
-	 V00vACSlR0Ae7KAOjFhnLzzJika3SlHteOBfe0cbiC4xLs84N1MKtjV/XR3vI8KNN6
-	 f+VxFVp/5NJrRzlNZefiAw8gO7JxFeD11snoxag0=
-Subject: FAILED: patch "[PATCH] x86/entry: Make SafeRET robust also against NMIs" failed to apply to 6.6-stable tree
-To: atishp@meta.com,bp@alien8.de,stable@kernel.org,tglx@kernel.org
+	b=GPy4+Vvl2br0Vz0QOXZAk5lTKJ/Wc5jg6zfUVn3WKjVlUsDTO6bgJk78+qVWgWepJ
+	 GjihvSF5GpMwkuAXTMQciklnhxZqGB5rsvZYupQbtYVZgyhoa86FuzD1xMciyhzA3A
+	 g9GITMxbfQcNQ9PhEzS0v+NojfOCwOwCuY1vRjUw=
+Subject: FAILED: patch "[PATCH] workqueue: Fix drain_workqueue() missing work items chained" failed to apply to 7.3-stable tree
+To: tj@kernel.org,torvalds@linux-foundation.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 10:57:55 +0100
-Message-ID: <2026121055-rectal-grab-04d3@gregkh>
+Date: Thu, 10 Dec 2026 10:58:19 +0100
+Message-ID: <2026121019-riverside-patience-6d38@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x 86d477c009ed7f3a24b420b7f4aa314fabe36be3
+git cherry-pick -x 94ff2d27fafad99c63c02ab4d7e148c37e4eff80
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121055-rectal-grab-04d3@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121019-riverside-patience-6d38@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,272 +79,132 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 86d477c009ed7f3a24b420b7f4aa314fabe36be3 Mon Sep 17 00:00:00 2001
-From: Atish Patra <atishp@meta.com>
-Date: Wed, 18 Nov 2026 19:19:17 -0800
-Subject: [PATCH] x86/entry: Make SafeRET robust also against NMIs
+From 94ff2d27fafad99c63c02ab4d7e148c37e4eff80 Mon Sep 17 00:00:00 2001
+From: Tejun Heo <tj@kernel.org>
+Date: Mon, 23 Nov 2026 01:38:47 -1000
+Subject: [PATCH] workqueue: Fix drain_workqueue() missing work items chained
+ across pwqs
 
-On NMI entry, the kernel copies three exception frames which are used in
-crazy ways in order to be able to handle nested NMIs.
+drain_workqueue() flushes the workqueue, then checks each pwq under its
+pool's lock and returns once a pass finds every pwq empty. Only chained
+queueing is allowed meanwhile, and a chained work item can land on a pwq
+other than the one the queueing work item is executing on. The pass misses
+it when:
 
-However, when that handler interrupts a SafeRET sequence of a #VC
-exception, it would copy the SafeRET-unfixed rSP and rIP into those
-frames.
+1. The pass finds pwq A empty.
+2. A work item executing on pwq B queues a work item on pwq A.
+3. The work item on pwq B finishes.
+4. The pass finds pwq B empty.
 
-paranoid_entry() later will fix up the original frame but the IRET frame
-which is the one actually used to return from the NMI handler remains
-unfixed, leaving the two frames inconsistent.
+drain_workqueue() returns with the work item on pwq A pending, and
+destroy_workqueue() can then trip WARN_ON(pwq_busy()) and leak the
+workqueue.
 
-And because this is a #VC exception which gets to use
-__sev_es_ist_enter() to handle NMIs raised in the #VC exception entry
-code, that function will use the fixed up stack pointer from pt_regs.
+Add pwq->nr_started, which counts the work items a pwq has started
+executing, and check the pwqs twice after each flush. The drain is complete
+only if both passes find every pwq empty and no work item started in
+between. The counter is updated and read under pool->lock, and the queueing
+path is not touched.
 
-However, in doing so, it will overwrite the return address which the
-stale IRET frame still needs, leading up to the NMI returning to the
-old, now stale VC stack slot.
+Verified with reproducers of both shapes: self-requeueing work items on an
+unbound workqueue and chained queue_work_on() of another work item on a
+per-cpu workqueue.
 
-Convert the SafeRET frame fixup code to asm and change it so that it
-can get a frame passed in and it can correct it before it gets worked on
-later.
+Fixes: c8efcc258946 ("workqueue: allow chained queueing during destruction")
+Cc: stable@vger.kernel.org # v2.6.38+
+Link: https://lore.kernel.org/all/CAHk-=wjm3vbiNYsR+aHxmM3KCEgsSWb379ZQbCuZEsN1dhvbKg@mail.gmail.com/
+Originally-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 
-And because it is an asm macro, it doesn't need the LFENCE speculation
-stopper anymore.
-
-Fixes: 7e7f81cf6f5c ("x86/bugs: Make Safe-RET robust against interrupt injection")
-Signed-off-by: Atish Patra <atishp@meta.com>
-Co-developed-by: Thomas Gleixner <tglx@kernel.org>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Cc: <stable@kernel.org>
-
-diff --git a/arch/x86/entry/entry_64.S b/arch/x86/entry/entry_64.S
-index 253f0a585927..7cfc617750c5 100644
---- a/arch/x86/entry/entry_64.S
-+++ b/arch/x86/entry/entry_64.S
-@@ -937,7 +937,7 @@ SYM_CODE_START(paranoid_entry)
- 	IBRS_ENTER save_reg=%r15
- 	UNTRAIN_RET_FROM_CALL
+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
+index f2e8071a6f4e..08046ff0d697 100644
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -281,6 +281,7 @@ struct pool_workqueue {
+ 	int			total_in_flight; /* L: sum of nr_in_flight[] */
+ 	int			nr_in_flight[WORK_NR_COLORS];
+ 						/* L: nr of in_flight works */
++	unsigned long		nr_started;	/* L: see drain_workqueue() */
+ 	struct list_head	flush_node;	/* FN: node on wq_flush_pnode->pwqs */
+ 	bool			plugged;	/* L: execution suspended */
  
--	HANDLE_INTR_SAFERET 8(%rsp)
-+	FIXUP_INTR_SAFERET %rsp
+@@ -3455,6 +3456,7 @@ __acquires(&pool->lock)
+ 	 */
+ 	set_work_pool_and_clear_pending(work, pool->id, pool_offq_flags(pool));
  
- 	RET
- SYM_CODE_END(paranoid_entry)
-@@ -1044,7 +1044,7 @@ SYM_CODE_START(error_entry)
++	pwq->nr_started++;
+ 	pwq->stats[PWQ_STAT_STARTED]++;
  
- 	VALIDATE_UNRET_END
- 
--	HANDLE_INTR_SAFERET 8(%rsp)
-+	FIXUP_INTR_SAFERET %rsp
- 
- 	cmpq	$.Lgs_change, RIP+8(%rsp)
- 	jne	.Lerror_entry_done_lfence
-@@ -1205,6 +1205,9 @@ SYM_CODE_START(asm_exc_nmi)
- 	jmp	swapgs_restore_regs_and_return_to_usermode
- 
- .Lnmi_from_kernel:
-+	/* Repair the source frame before inspecting or copying it. */
-+	FIXUP_NMI_INTR_SAFERET %rsp
-+
- 	/*
- 	 * Here's what our stack frame will look like:
- 	 * +---------------------------------------------------------+
-diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
-index 1abeb9af000b..64554434320d 100644
---- a/arch/x86/include/asm/nospec-branch.h
-+++ b/arch/x86/include/asm/nospec-branch.h
-@@ -185,42 +185,39 @@
-  *
-  * The Safe-RET sequence is:
-  *
-- * CALL
-- * LEA 8(%RSP), %RSP
-- * RET
-+ *	CALL	L1
-+ * L1:	LEA	8(%RSP), %RSP
-+ * L2:	RET
-  *
-- * The two CMPs below check whether RIP points to after the CALL or after the
-- * LEA.
-+ * The C equivalent of the ASM sequence below is:
-  *
-- * The LFENCE below is to address this particular speculation case:
-+ *	if (ptr->RIP > L2)	// After RET?
-+ *		goto done;
-+ *	if (ptr->RIP < L1)	// Before LEA ?
-+ *		goto done;
-+ *	if (ptr->RIP == L1)	// At LEA ?
-+ *		ptr->RSP += 8;	// Emulate LEA
-+ *	tmp = *ptr->RSP;	// Read original return IP
-+ *	ptr->RIP = tmp;		// Overwrite interrupt return IP
-+ *	ptr->RSP += 8;		// Emulate RET
-  *
-- * 1. Userspace runs and poisons the BTB around the safe-RET routine
-- *
-- * 2. Userspace triggers some kind of exception
-- *
-- * 3. Kernel executes error_entry() and mis-speculates the branch into thinking
-- *    it actually came from kernel space
-- *
-- * 4. The kernel then further mis-speculates that the exception occurred due
-- *    to an interrupted safe-RET
-- *
-- * 5. The handle_interrupted_saferet() routine speculatively executes and
-- *    speculatively does a safe-RET. But this is unsafe since it was never
-- *    untrained.
-- *
-- * The LFENCE fixes this by ensuring step 5 is never reached speculatively.
-- * Note that this LFENCE only occurs if safe-RET was actually interrupted (so
-- * it's outside of the normal path).
-+ * This ensures that this interrupt returns to the original return IP without
-+ * resuming the interrupted safe-RET sequence.
-  */
--#define __HANDLE_INTR_SAFERET(name, pt_regs)		\
--	cmpq	$(name), RIP+pt_regs;			\
--	jb	1f;					\
--	cmpq	$(name)+5, RIP+pt_regs;			\
--	ja	1f;					\
--	lfence;						\
--	leaq	pt_regs, %rdi;				\
--	call	handle_interrupted_saferet;		\
--	1:
-+#define __FIXUP_INTR_SAFERET(name, ptr, rip_offs, rsp_offs)	\
-+	cmpq	$(name)+5, rip_offs(ptr);			\
-+	ja	2f;						\
-+	cmpq	$(name), rip_offs(ptr);				\
-+	jb	2f;						\
-+	jne	1f;						\
-+	addq	$8, rsp_offs(ptr);				\
-+	1:;							\
-+	movq	rsp_offs(ptr), %rdx;				\
-+	movq	(%rdx), %rdx;					\
-+	movq	%rdx, rip_offs(ptr);				\
-+	addq	$8, rsp_offs(ptr);				\
-+	2:
-+
- 
- #ifdef __ASSEMBLER__
- 
-@@ -305,7 +302,7 @@
- .macro CALL_UNTRAIN_RET
- #if defined(CONFIG_MITIGATION_UNRET_ENTRY) || defined(CONFIG_MITIGATION_SRSO)
- 	ALTERNATIVE_2 "", "call entry_untrain_ret", X86_FEATURE_UNRET, \
--		          "call srso_alias_untrain_ret", X86_FEATURE_SRSO_ALIAS
-+			  "call srso_alias_untrain_ret", X86_FEATURE_SRSO_ALIAS
- #endif
- .endm
- 
-@@ -339,12 +336,25 @@
- #define UNTRAIN_RET_FROM_CALL \
- 	__UNTRAIN_RET X86_FEATURE_ENTRY_IBPB, __stringify(RESET_CALL_DEPTH_FROM_CALL)
- 
--.macro HANDLE_INTR_SAFERET pt_regs
-+.macro FIXUP_INTR_SAFERET pt_regs
- #ifdef CONFIG_MITIGATION_SRSO
- 	ALTERNATIVE_2 "", \
--	__stringify(__HANDLE_INTR_SAFERET(srso_safe_ret, \pt_regs)), X86_FEATURE_SRSO, \
--	__stringify(__HANDLE_INTR_SAFERET(srso_alias_safe_ret, \pt_regs)), X86_FEATURE_SRSO_ALIAS
-+	__stringify(__FIXUP_INTR_SAFERET(srso_safe_ret, \pt_regs, RIP+8, RSP+8)), X86_FEATURE_SRSO, \
-+	__stringify(__FIXUP_INTR_SAFERET(srso_alias_safe_ret, \pt_regs, RIP+8, RSP+8)), X86_FEATURE_SRSO_ALIAS
-+#endif
-+.endm
+ 	rcu_read_lock();
+@@ -4449,6 +4451,33 @@ void __flush_workqueue(struct workqueue_struct *wq)
+ }
+ EXPORT_SYMBOL(__flush_workqueue);
  
 +/*
-+ * Note the offsets encoding below:
-+ *
-+ * The IRET frame at call site in asm_exc_nmi() starts at 8(%rsp) (NMI handler
-+ * users %rdx as a temp var so it pushes it on the stack on entry).
++ * Return 0 if any pwq of @wq is busy. Otherwise, return the sum of nr_started
++ * of all pwqs encoded as 2 * sum + 1, which is always odd, so that 0 can only
++ * mean busy.
 + */
-+.macro FIXUP_NMI_INTR_SAFERET fptr
-+#ifdef CONFIG_MITIGATION_SRSO
-+	ALTERNATIVE_2 "", \
-+	__stringify(__FIXUP_INTR_SAFERET(srso_safe_ret, \fptr, RIP-RIP+8, RSP-RIP+8)), X86_FEATURE_SRSO, \
-+	__stringify(__FIXUP_INTR_SAFERET(srso_alias_safe_ret, \fptr, RIP-RIP+8, RSP-RIP+8)), X86_FEATURE_SRSO_ALIAS
- #endif
- .endm
- 
-@@ -681,7 +691,6 @@ static __always_inline void x86_idle_clear_cpu_buffers(void)
- 
- void srso_safe_ret(void);
- void srso_alias_safe_ret(void);
--void handle_interrupted_saferet(struct pt_regs *regs);
- 
- #endif /* __ASSEMBLER__ */
- 
-diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 4ced10c6ba0d..8c2c8310f96f 100644
---- a/arch/x86/kernel/cpu/bugs.c
-+++ b/arch/x86/kernel/cpu/bugs.c
-@@ -3787,42 +3787,3 @@ void __warn_thunk(void)
++static unsigned long pwqs_nr_started(struct workqueue_struct *wq)
++{
++	struct pool_workqueue *pwq;
++	unsigned long sum = 0;
++
++	lockdep_assert_held(&wq->mutex);
++
++	for_each_pwq(pwq, wq) {
++		bool empty;
++
++		raw_spin_lock_irq(&pwq->pool->lock);
++		empty = pwq_is_empty(pwq);
++		sum += pwq->nr_started;
++		raw_spin_unlock_irq(&pwq->pool->lock);
++
++		if (!empty)
++			return 0;
++	}
++
++	return 2 * sum + 1;
++}
++
+ /**
+  * drain_workqueue - drain a workqueue
+  * @wq: workqueue to drain
+@@ -4462,8 +4491,8 @@ EXPORT_SYMBOL(__flush_workqueue);
+  */
+ void drain_workqueue(struct workqueue_struct *wq)
  {
- 	WARN_ONCE(1, "Unpatched return thunk in use. This should not happen!\n");
- }
--
--#ifdef CONFIG_MITIGATION_SRSO
--/*
-- * Called during exception/interrupt entry if interrupted during the
-- * safe-RET sequence.  The safe-RET sequence consists of 3 instructions:
-- *
-- *	CALL
-- *	LEA 8(%RSP), %RSP
-- *	RET
-- *
-- * An interrupt after the CALL or after the LEA could potentially lead
-- * to branch predictor poisoning and results in the sequence not being
-- * able to be safely resumed.
-- *
-- * Therefore, modify the regs state as if the remaining part of the
-- * safe-RET sequence executed so the interrupt returns back to the
-- * desired return target, instead of the to the safe-RET sequence.
-- */
--void noinstr handle_interrupted_saferet(struct pt_regs *regs)
--{
--	unsigned long rip = regs->ip;
--
--	if (rip == (unsigned long) srso_safe_ret ||
--	    rip == (unsigned long) srso_alias_safe_ret) {
--	    /* Modify stack pointer as if LEA executed: */
--	    regs->sp += 8;
--	}
--
--	/*
--	 * Adjust registers as if RET executed:
--	 *
--	 * 1. Read the return address off the stack and into rIP:
--	 */
--	regs->ip = *(unsigned long *)(regs->sp);
--
--	/* 2. Pop rIP off the stack: */
--	regs->sp += 8;
--}
--#endif /* CONFIG_MITIGATION_SRSO */
-diff --git a/arch/x86/lib/retpoline.S b/arch/x86/lib/retpoline.S
-index f9ca1d8eabca..376119f0bba7 100644
---- a/arch/x86/lib/retpoline.S
-+++ b/arch/x86/lib/retpoline.S
-@@ -210,13 +210,13 @@ SYM_CODE_START_NOALIGN(srso_alias_safe_ret)
++	unsigned long started;
+ 	unsigned int flush_cnt = 0;
+-	struct pool_workqueue *pwq;
  
  	/*
- 	 * Tell objtool that those are not function pointers referenced by
--	 * __HANDLE_INTR_SAFERET(). Below too.
-+	 * FIXUP_[NMI_]INTR_SAFERET(). Below too.
- 	 */
- 	ANNOTATE_NOENDBR
+ 	 * __queue_work() needs to test whether there are drainers, is much
+@@ -4479,16 +4508,16 @@ void drain_workqueue(struct workqueue_struct *wq)
  
- 	/*
- 	 * Safe-RET sequence. If you need to change it, adjust
--	 * handle_interrupted_saferet() too.
-+	 * FIXUP_[NMI_]INTR_SAFERET() too.
- 	 */
- 	lea 8(%_ASM_SP), %_ASM_SP
- 	UNWIND_HINT_FUNC
-@@ -261,7 +261,7 @@ SYM_CODE_START_LOCAL_NOALIGN(srso_untrain_ret)
- SYM_INNER_LABEL(srso_safe_ret, SYM_L_GLOBAL)
- 	/*
- 	 * Safe-RET sequence. If you need to change it, adjust
--	 * handle_interrupted_saferet() too.
-+	 * FIXUP_[NMI_]INTR_SAFERET() too.
- 	 */
- 	lea 8(%_ASM_SP), %_ASM_SP
- 	ret
+ 	mutex_lock(&wq->mutex);
+ 
+-	for_each_pwq(pwq, wq) {
+-		bool drained;
+-
+-		raw_spin_lock_irq(&pwq->pool->lock);
+-		drained = pwq_is_empty(pwq);
+-		raw_spin_unlock_irq(&pwq->pool->lock);
+-
+-		if (drained)
+-			continue;
+-
++	/*
++	 * A pass isn't atomic across pwqs, so a chained work item can land on
++	 * a pwq it already found empty. Anything slipping past the second pass
++	 * needs a work item that was in flight at its pwq's first check, or
++	 * that started between its pwq's two checks. The first makes the first
++	 * pass fail, the second changes nr_started. wq->mutex keeps the set of
++	 * pwqs stable across both passes.
++	 */
++	started = pwqs_nr_started(wq);
++	if (!started || pwqs_nr_started(wq) != started) {
+ 		if (++flush_cnt == 10 ||
+ 		    (flush_cnt % 100 == 0 && flush_cnt <= 1000))
+ 			pr_warn("workqueue %s: %s() isn't complete after %u tries\n",
 
