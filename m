@@ -1,47 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892552;
-	b=rvwsO6TFR2Mn4UkV/2W7PxthdME4jfO5z7D8lO1aKoKRQ/v7qPuz7a1sDd9I1NOjHpbG
-	 sry4jEkFY7vejNDC+nA567JFM04Dc7Lbq8Jcvg6X4d7g5c5fPizPleDtyLLaHbTDZTXmp
-	 xsIRxOi6NeM8lzEiauLkAKLF087bguDO8R8UPywOPZiUPjy6n+QIiS43Hf1npLheYU/oS
-	 xRNUuU9U6id4Co0QcEaWIp9BLO4+KQnjfNFN8Itx0gDM63PezZtNk2ZqchsCr26wIWRJq
-	 1aGcGWtTOcnvP9F7hX5rfS8rQiD/AE5jJkU/CvmLdMHSnNkWkkocTYM8DXlU8X5N79g==
+	t=1796892559;
+	b=R0mO198l6UHaNKVACQQBgMmcrzBC1AXM0r/cPn1TMGZlG8fG5DPYkLYel14aqslEK1l3
+	 7kSA9XFfA6xY79q8kWzwe2p5Ar7TnZwdZbvItGtfTORQa/fNYb9No0CngkDdz1kbTa8Bb
+	 UgyX5rirw0oUtPPxSwv8jJ8SKj5//OCnMm6oeAFKnPtn6qaLhlTPE+uAuXnji6mGlzO86
+	 8rolPyTvFhqFtjju7A1LnBShS4XK6szP3LMi/vhmKhYxlz3v/g9O8UEuCkkZf4QJsH0Dp
+	 qozMvmfPLikcAeYDPJs04VOZiQLU6pu4ssvpMWxD2kVmxH17LZ5rGUAr1ERW/40nr3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892552;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=kcCZSD67pNdQh//6798AsgL58Mah/8wq/E6HP3rar5g=;
-	b=M1Lq3APGy6wS2exPaehTpJJR1KWedvaOitDCgFrvcSlu7ssceIYHyTIVp0lWEUSTetSc
-	 q6Wh6VEwvbPqY8jmGi8GZKOpZnimOlNROAmQr50DFuDgXONGB3h8ukWJ631ew7zFGodzt
-	 MEilyc1fYUTUOcr/21mycoxW3stGrMJ+9MJqTfG3kx1vri20nTCDV763r/ST8tmi6D96A
-	 Q547uV8EFC2FvYFF6o6Vj8BOolhqKPrpv70xe0IxnNE/iViI4h3Czu8bHqayvDwbdQzOc
-	 4sF62oX2/C8DbWxEJnrA+2+tvGI1ffbmr429pZhg1klO+wHlfaBdWbQh8bceSmy3cDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892559;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=t3P7tZp/dgfOL2W9zmiF8FoiqZA93t6syC5jV1n8JeU=;
+	b=fJ7BeG/LtQPWtiA16+xUH1KNCdPR3LXbOXV0BudKlzlIqGxcD3xD4G0AXQnZSs0h6T4e
+	 tDBXOx9jKqkPWZfMmmAfJze2xRAcB3OvD6OYVEjiJ01Yq31gHv2tX9Xv+gY7AcZXXRjMP
+	 RMwvvUNrSd/hAM/5Fgk1CTZ/B9Lzo5lqSngiWeE6S9NYLaMEiOyY1YJKstDYV0iAG8ys8
+	 pCf/k3yL2Zptw9kGzx9jBeye6NA88Twcw5rfHo7XdHWzr7HfhSmSaJ2kH15J6aCnJjoMt
+	 RrZjuFJZ/zSzbt93S7uazzebD5W5Fi/3bMHfPYjaZz5wl6wTp3xnYOm3jBqh5ZLLgSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jBsvtEUc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fl0TypKf;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=zP6mPd8L;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB69606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:49:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5824C606A31A;
+	Thu, 10 Dec 2026 08:49:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5824C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jBsvtEUc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88A751F0092B;
-	Thu, 10 Dec 2026 08:49:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796892552;
-	bh=kcCZSD67pNdQh//6798AsgL58Mah/8wq/E6HP3rar5g=;
-	h=Subject:To:Cc:From:Date;
-	b=jBsvtEUcpYqj3w+bvlgJMCR82gT4gXIpksEShdx/D/a39YtWceXIOI279ZRJUdorK
-	 JHDX3B1K2wYkNRUa0Nq3/h4sUIu6BAkzZbZjdtAkrcEtZEA7E0v9BeQHTXgnqfZUlQ
-	 LOEt82s03c8ZEZ9oKjkPmzfDsFVrmpABjGCHYAHE=
-Subject: FAILED: patch "[PATCH] tracing/user_events: Fail fork when event state duplication" failed to apply to 6.6-stable tree
-To: jeffbarnes@linux.microsoft.com,beaub@linux.microsoft.com,rostedt@goodmis.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 09:49:01 +0100
-Message-ID: <2026121001-ventricle-strike-26b9@gregkh>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fl0TypKf;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=zP6mPd8L
+Date: Thu, 10 Dec 2026 08:49:15 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796892557;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=t3P7tZp/dgfOL2W9zmiF8FoiqZA93t6syC5jV1n8JeU=;
+	b=fl0TypKfZG76mqwmBBNoktCl4ONl0VWJ8rb36u+9kMR+KP2TQKrKgISxB2gkpQ5TPq+ZeF
+	0J/6KNJ4aoz5ZRhtQ3SMQ0TXrT9g04hEuY9BTY5k9zZ5sRnLNefojxIsL7ZVZeGL7v6qcU
+	wBofpkoFd1nyYv4oGGrLRCkjbcoyVQofNdtyUpYEn2c5hPphuU4f56BbLk3WgGGQdfEFjR
+	uDJli+hSKn/3zufnnQoZi16bvQM9Th649FTMJ1dtp5oMWSbFsj/tMCiPx945GJxPF8lQzc
+	F7wTrjjIaI/Ea6DfFW7eXyCYWkRh6TxYKsUCqjH3AtTPWJpRFrMz6pcGRj8Xlg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796892557;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=t3P7tZp/dgfOL2W9zmiF8FoiqZA93t6syC5jV1n8JeU=;
+	b=zP6mPd8LFZ8Y7aWJMa+rUa7SG8rJXxIc0gdIdc9cfdNOZ5f9k40HzC55Mdzn1ZIG35mVvR
+	kdH1Q0oJOT+/4nBQ==
+From: "tip-bot2 for Jingyi Sun" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject:
+ [tip: sched/urgent] sched/pelt: Avoid 32-bit overflow in accumulate_sum()
+Cc: Jingyi Sun <1045704958@qq.com>,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>, stable@vger.kernel.org,
+ x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <tencent_27B5849FC2B8DFEA5E57F80B2DC14BA3410A@qq.com>
+References: <tencent_27B5849FC2B8DFEA5E57F80B2DC14BA3410A@qq.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,188 +79,75 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+Message-ID: <179689255521.2286038.11233679348334571825.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
+The following commit has been merged into the sched/urgent branch of tip:
 
-The patch below does not apply to the 6.6-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Commit-ID:     da4a6f99fd04a91f5e27b829668a726df8bbf376
+Gitweb:        https://git.kernel.org/tip/da4a6f99fd04a91f5e27b829668a726df8b=
+bf376
+Author:        Jingyi Sun <1045704958@qq.com>
+AuthorDate:    Wed, 09 Dec 2026 20:55:44 +08:00
+Committer:     Peter Zijlstra <peterz@infradead.org>
+CommitterDate: Thu, 10 Dec 2026 09:30:04 +01:00
 
-To reproduce the conflict and resubmit, you may use the following commands:
+sched/pelt: Avoid 32-bit overflow in accumulate_sum()
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
-git checkout FETCH_HEAD
-git cherry-pick -x dacbba76c2d0d057772d2c4ac5f253191aa9bf46
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121001-ventricle-strike-26b9@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+In accumulate_sum(), sa->load_sum and sa->runnable_sum are u64 fields,
+but both `load` and `runnable` are unsigned long and `contrib` is u32:
 
-Possible dependencies:
+    sa->load_sum +=3D load * contrib;
+    sa->runnable_sum +=3D runnable * contrib << SCHED_CAPACITY_SHIFT;
 
+On 32-bit architectures, both right-hand expressions are evaluated in
+32-bit unsigned long before widening to u64:
 
+- For `runnable_sum`, `contrib` can reach LOAD_AVG_MAX (47742) and
+  SCHED_CAPACITY_SHIFT is 10. In update_hw_load_avg(), passing
+  capacity =3D 1024 overflows 32 bits as soon as contrib >=3D 4096 (~4 ms).
+  In __update_load_avg_cfs_rq(), h_nr_runnable >=3D 88 with saturated
+  contrib also overflows 32 bits.
+- For `load_sum`, on 32-bit kernels scale_load_down(w) is a no-op
+  (NICE_0_LOAD =3D 1024), so `load * contrib` overflows 32 bits with
+  >=3D 90 nice-0 tasks (or even two nice -20 tasks).
 
-thanks,
+Observed on QEMU ARM32 (multi_v7): calling accumulate_sum() with
+delta =3D 5 * 1024 (contrib =3D 4795), load =3D 1024, runnable =3D 1024
+produced sa->runnable_sum =3D 732954624 instead of 5027921920 (wrapped
+modulo 2^32). With the u64 cast, ARM32 matches ARM64 (5027921920).
 
-greg k-h
+Cast `load` and `runnable` to u64 before multiplying and shifting so
+the intermediate arithmetic does not truncate on 32-bit kernels.
 
------------------- original commit in Linus's tree ------------------
-
-From dacbba76c2d0d057772d2c4ac5f253191aa9bf46 Mon Sep 17 00:00:00 2001
-From: Jeff Barnes <jeffbarnes@linux.microsoft.com>
-Date: Fri, 2 Oct 2026 18:26:39 -0400
-Subject: [PATCH] tracing/user_events: Fail fork when event state duplication
- fails
-
-Registered user events are retained across fork, but duplicating their
-state for a child with a separate mm can fail. Both user_event_mm_dup() and
-user_events_fork() currently return void, so allocation failure silently
-creates a child without the inherited registration state.
-
-The child can consequently retain a stale copy-on-write enable word and
-miss later event enable and disable updates.
-
-Return an error from user_event_mm_dup() and user_events_fork(), and
-perform the duplication in copy_process() while failure can still be
-unwound. Return -ENOMEM when the child user_event_mm or any of its enablers
-cannot be duplicated.
-
-Add a cleanup path so successfully acquired user-events state is removed if
-a later fork operation fails. Preserve the existing CLONE_VM behavior and
-its task reference accounting.
-
-A deterministic allocation-failure test on upstream master previously
-allowed fork() to succeed while the child missed an enablement update. With
-this change, the same fork fails with ENOMEM. The complete user_events ABI
-suite passes.
-
+Fixes: 9f68395333ad ("sched/pelt: Add a new runnable average signal")
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Cc: stable@vger.kernel.org
-Fixes: 7235759084a4 ("tracing/user_events: Use remote writes for event enablement")
-Link: https://patch.msgid.link/20261002222639.1964370-1-jeffbarnes@linux.microsoft.com
-Signed-off-by: Jeff Barnes <jeffbarnes@linux.microsoft.com>
-Reviewed-by: Beau Belgrave <beaub@linux.microsoft.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Link: https://patch.msgid.link/tencent_27B5849FC2B8DFEA5E57F80B2DC14BA3410A@q=
+q.com
+---
+ kernel/sched/pelt.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/user_events.h b/include/linux/user_events.h
-index 57d1ff006090..75f184126727 100644
---- a/include/linux/user_events.h
-+++ b/include/linux/user_events.h
-@@ -27,28 +27,26 @@ struct user_event_mm {
- 	struct rcu_work		put_rwork;
- };
- 
--extern void user_event_mm_dup(struct task_struct *t,
--			      struct user_event_mm *old_mm);
-+int user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm);
- 
- extern void user_event_mm_remove(struct task_struct *t);
- 
--static inline void user_events_fork(struct task_struct *t,
--				    u64 clone_flags)
-+static inline int user_events_fork(struct task_struct *t, u64 clone_flags)
- {
- 	struct user_event_mm *old_mm;
- 
- 	if (!t || !current->user_event_mm)
--		return;
-+		return 0;
- 
- 	old_mm = current->user_event_mm;
- 
- 	if (clone_flags & CLONE_VM) {
- 		t->user_event_mm = old_mm;
- 		refcount_inc(&old_mm->tasks);
--		return;
-+		return 0;
- 	}
- 
--	user_event_mm_dup(t, old_mm);
-+	return user_event_mm_dup(t, old_mm);
- }
- 
- static inline void user_events_execve(struct task_struct *t)
-@@ -67,9 +65,9 @@ static inline void user_events_exit(struct task_struct *t)
- 	user_event_mm_remove(t);
- }
- #else
--static inline void user_events_fork(struct task_struct *t,
--				    u64 clone_flags)
-+static inline int user_events_fork(struct task_struct *t, u64 clone_flags)
- {
-+	return 0;
- }
- 
- static inline void user_events_execve(struct task_struct *t)
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 5efceb8d58a7..cdba6ba6335d 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -2328,9 +2328,12 @@ __latent_entropy struct task_struct *copy_process(
- 	retval = copy_mm(clone_flags, p);
- 	if (retval)
- 		goto bad_fork_cleanup_signal;
--	retval = copy_namespaces(clone_flags, p);
-+	retval = user_events_fork(p, clone_flags);
- 	if (retval)
- 		goto bad_fork_cleanup_mm;
-+	retval = copy_namespaces(clone_flags, p);
-+	if (retval)
-+		goto bad_fork_cleanup_user_events;
- 	retval = copy_io(clone_flags, p);
- 	if (retval)
- 		goto bad_fork_cleanup_namespaces;
-@@ -2598,7 +2601,6 @@ __latent_entropy struct task_struct *copy_process(
- 
- 	trace_task_newtask(p, clone_flags);
- 	uprobe_copy_process(p, clone_flags);
--	user_events_fork(p, clone_flags);
- 
- 	copy_oom_score_adj(clone_flags, p);
- 
-@@ -2625,6 +2627,8 @@ bad_fork_cleanup_io:
- 		exit_io_context(p);
- bad_fork_cleanup_namespaces:
- 	exit_nsproxy_namespaces(p);
-+bad_fork_cleanup_user_events:
-+	user_events_exit(p);
- bad_fork_cleanup_mm:
- 	sched_cache_fork_cleanup(p);
- 	if (p->mm) {
-diff --git a/kernel/trace/trace_events_user.c b/kernel/trace/trace_events_user.c
-index e29e1c772aa7..c561443f7947 100644
---- a/kernel/trace/trace_events_user.c
-+++ b/kernel/trace/trace_events_user.c
-@@ -868,7 +868,7 @@ void user_event_mm_remove(struct task_struct *t)
- 	queue_rcu_work(system_percpu_wq, &mm->put_rwork);
- }
- 
--void user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm)
-+int user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm)
- {
- 	struct user_event_mm *mm = user_event_mm_alloc(t);
- 	struct user_event_enabler *enabler;
-@@ -877,7 +877,7 @@ void user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm)
- 	t->user_event_mm = NULL;
- 
- 	if (!mm)
--		return;
-+		return -ENOMEM;
- 
- 	rcu_read_lock();
- 
-@@ -889,10 +889,12 @@ void user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm)
- 	rcu_read_unlock();
- 
- 	user_event_mm_attach(mm, t);
--	return;
-+	return 0;
- error:
- 	rcu_read_unlock();
- 	user_event_mm_destroy(mm);
-+
-+	return -ENOMEM;
- }
- 
- static bool current_user_event_enabler_exists(unsigned long uaddr,
-
+diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
+index d10d57b..1df3b0c 100644
+--- a/kernel/sched/pelt.c
++++ b/kernel/sched/pelt.c
+@@ -140,9 +140,9 @@ accumulate_sum(u64 delta, struct sched_avg *sa,
+ 	sa->period_contrib =3D delta;
+=20
+ 	if (load)
+-		sa->load_sum +=3D load * contrib;
++		sa->load_sum +=3D (u64)load * contrib;
+ 	if (runnable)
+-		sa->runnable_sum +=3D runnable * contrib << SCHED_CAPACITY_SHIFT;
++		sa->runnable_sum +=3D (u64)runnable * contrib << SCHED_CAPACITY_SHIFT;
+ 	if (running)
+ 		sa->util_sum +=3D contrib << SCHED_CAPACITY_SHIFT;
+=20
