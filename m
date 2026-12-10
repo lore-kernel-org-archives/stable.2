@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933620;
-	b=f8YI0dIjqDUEYV8SOBAPu0qHC/x07glx/SyFiqpbRSIqpBREBtREZIsT+DUNt2vYz7wo
-	 OajVyBXIoNoxXASEtrQyIhYMLCXcwpCGCIPsgEKndW58ND1OWOEheOMWgxvGGNDHZXtuk
-	 n2YzG/ut9Hcd3wnMToVylEsbr1HGB27CwJ8NJLoR+MNN4oTT6WDEU56qGqchZkRed70Ry
-	 aizcRfNG9+WY8LyvwjiR8nnXhHeAs752paD/bZB9Ge6QjlGMO4NldE+Sq4O3DAwRSGDXB
-	 hzHv7nrXnJxRICQDzySx4CMzpJ+QqlPpzczZGFefjmOoFc12ZHC1/QoC8AYyBIS55jw==
+	t=1796933849;
+	b=4lpz50TkucDfL2N/yBzUxhizyTffUNoiRgFOCErvdrTluduCZn7dVnV4PbSE3aDgR+fX
+	 senIntl3tYY4O1fCVW4R/N1cqu71fFykaPK4erzc/51aegITlqcvQ6w88/66YeCThED37
+	 wHGryuFrjqEr5j2DUTR0BgjLlHayxsAHXBJ7xu01W5vMe6pH6Zfov49j6L8OucuMlgvRU
+	 8/eXrjG1bTs8l3/kvaR8K6TILu8e7dfX2utrctAPiPDc2guNxv/dEb5U1KDbjmF1KtSJE
+	 NkvtE8/+6ZVH65OBer8iQGAb2kMrdPkns96e4bbORNTidT2HoG+f00IUr+4OHYIZfYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933849;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hf6kSM1pH6f0XYDmrAShcUbbCnHtuxPUG1Q64GvYWTg=;
-	b=NRGQg9o7pq6fzq1RlqPN9jrpXrzhJGCo3TlYRqat2p0mmLrp5ED3G3X/gr3w4SHIg5TE
-	 Rq8Ho/wrivDJUiUVIlP+FEfxrnUpnFLv8tvWuxA+KNzY/TrcS3aODoGwOVfhNe9SGqvAp
-	 9yDbrhtN2p/rYGqC3NEyKHZsf7SRj4Bq8z4JHmOTb/uoHVkuIHUMKK4ttq6lUxxD6TQsf
-	 OWsihbV7619T7cptDuECKvLO9+VKZIzMepybiljEqzaMLsySsLwDVAdqS+Np9cmCAnilp
-	 S/649R1+tTVq5BqPXQSAJsItCFraxiEM9Ipa/TG5WC67FZ0XTijOFQMj5hAzyaZ+6bw==
+	bh=2Lk7ekg0WFuN6sQWQwGqTxFvoBm8o8FA4Jab/HbPBQo=;
+	b=2vAAXN/tKwa+9E3MpOqRr5gz2BspoqE7GeaPdbIf3mYqTQYwUaZIP/zu2sLtSt3dRb7R
+	 0ZHleRmQrSJcetJ0mp5cCRHYG4rsIvfdj4U9NH96lGgHAU2rKUOL/vggdwQu4pK7RX1+z
+	 Ut1HYEjBlW4xFCu4HIGlCtXNWCeUtZS3PQRpZP3gO73TIOnMt1a1CLFMCuMLlOEiMDsLd
+	 qmHZQg/x3gCgzoAa51TFQVIRkKbR9oBr98SzvoLkUjwuCmIB4F57s4+I07ArT/w2YANfy
+	 pr3FawXgDvfkOspQXGHLw5TNLotlIOiuLTW3uGM2AEFetRf93ATAgu8anIw/PnzOlzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdYcrGNl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8xoj7mG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CCF2606A31A;
-	Thu, 10 Dec 2026 20:13:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF3C606A68A;
+	Thu, 10 Dec 2026 20:17:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdYcrGNl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A20D1F00A10;
-	Thu, 10 Dec 2026 20:13:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8xoj7mG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11C041F00A06;
+	Thu, 10 Dec 2026 20:17:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933620;
-	bh=hf6kSM1pH6f0XYDmrAShcUbbCnHtuxPUG1Q64GvYWTg=;
+	s=k20260515; t=1796933849;
+	bh=2Lk7ekg0WFuN6sQWQwGqTxFvoBm8o8FA4Jab/HbPBQo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TdYcrGNlRV+LvltP91hFgyjydUPxN4M2ewmZKX2gkPIFWJNABMLGorEbfzQBc0R1v
-	 aaxyc4gF8RL0r6wjctAaHgTHxxa5LuUn4WYRzOaxvo7TJmxieTdRyJD0Iu5fr/Lg5I
-	 50W5Cwa0Z6aOqSqSE6OBoCff6Ps9oyyw3dRi9NmeVfkG8A0zO66GJDT4jbhqBpOs+I
-	 MJ33ELru3O4zAfj369bggXRZf03Kbkj13Y02cmJfmdaeKGdAx0h62VLbyWGFNyTWWo
-	 KFzkby53/wpJ604RIJGTnA+JCLOlzJC82FlNYWfte0wSKOWkQfAPkXXfTCeyz/cZMr
-	 hy6PrtUGKxFlg==
+	b=e8xoj7mGYa9Wm3L09FFQyq0jWIOC0TrPlH7Sf0yG1KofQ2esBxxfsKyGhMcuWPrZ3
+	 HzP66+DfHnobk8REOsoe12cZv1cX4OTu8tDbvCV49YwL5nS0snvQQ4cm022+MSwdxK
+	 ND0VHR9tdE8clmpg6sKyv0e4ChFL14dLBry0g32h7VULmMpMhQkDLVMnKdQp9w5AU4
+	 u9Orgrkk83XwoNALPfl7CMr8aLWv63mNBggJOcDjGGG9w+uT/LjJvWHZBUB50lHcRF
+	 09Y+Pqmu9M8iolvJ4GdICEKWVzmnBbJ2vHwa+EC8nN+6uM5DtEqtFwiXfJaq+QoTGd
+	 YvykaGlijdC5w==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Alex Elder <elder@kernel.org>,
-	Rishabh Bhatnagar <rishabhb@codeaurora.org>,
-	Siddharth Gupta <sidgup@codeaurora.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-remoteproc@vger.kernel.org
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Vojtech Pavlik <vojtech@suse.cz>,
+	Michael Haboustak <mike-@cinci.rr.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	linux-input@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Alex Elder <elder@riscstar.com>
-Subject: [RESEND 2/2] remoteproc: qcom: Skip unregistering uninitialised SSR subdevice
-Date: Thu, 10 Dec 2026 20:13:09 +0000
-Message-ID: <20261210201321.3595380-3-lee@kernel.org>
+	stable@vger.kernel.org
+Subject: [RESEND v2 01/10] HID: core: Protect hid->inputs traversal in hid_check_keys_pressed()
+Date: Thu, 10 Dec 2026 20:16:12 +0000
+Message-ID: <20261210201714.3623433-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210201321.3595380-1-lee@kernel.org>
-References: <20261210201321.3595380-1-lee@kernel.org>
+In-Reply-To: <20261210201714.3623433-1-lee@kernel.org>
+References: <20261210201714.3623433-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,42 +66,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If qcom_ssr_get_subsys() fails in qcom_add_ssr_subdev(), the function
-logs an error and returns early without calling rproc_add_subdev(),
-leaving ssr->info NULL and ssr->subdev.node uninitialised.  When driver
-probe unwinds or the device is later removed, qcom_remove_ssr_subdev()
-unconditionally calls rproc_remove_subdev(), dereferencing a NULL list
-pointer in list_del().
+hid_check_keys_pressed() is invoked from USB HID interrupt URB
+completion in softirq context without holding hid->driver_input_lock.
+During driver unbind or device removal, hid_device_remove() holds
+hid->driver_input_lock and calls hid_hw_stop() -> hid_disconnect() ->
+hidinput_disconnect(), which unlinks and frees hid_input entries from
+hid->inputs before hid->claimed clears HID_CLAIMED_INPUT and before the
+low-level transport stops interrupt URBs when another user such as
+hidraw keeps the device open, leading to a use-after-free.
 
-Guard qcom_remove_ssr_subdev() on ssr->info being non-NULL, matching the
-GLINK and SMD subdevice teardown helpers.
+Guard hid_check_keys_pressed() with down_trylock() on
+hid->driver_input_lock, matching __hid_input_report().
 
-Fixes: 5abfe5cf0b83 ("remoteproc: qcom: Add per subsystem SSR notification")
-Closes: https://sashiko.dev/#/bug/linux-5594c348-0c41-4482-b001-481878256d30
+Fixes: c4c259bcc27c ("HID: consolidate connect and disconnect into core code")
+Closes: https://sashiko.dev/#/bug/linux-bf47a448-239f-4b68-ac24-60b8b6baf724
 Cc: stable@vger.kernel.org
-Reviewed-by: Alex Elder <elder@riscstar.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
+ drivers/hid/hid-core.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-RESEND:
- - Collect Reviewed-by tag from Alex Elder
- drivers/remoteproc/qcom_common.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/remoteproc/qcom_common.c b/drivers/remoteproc/qcom_common.c
-index c53190f0c537..6fd92c33392b 100644
---- a/drivers/remoteproc/qcom_common.c
-+++ b/drivers/remoteproc/qcom_common.c
-@@ -537,6 +537,9 @@ EXPORT_SYMBOL_GPL(qcom_add_ssr_subdev);
-  */
- void qcom_remove_ssr_subdev(struct rproc *rproc, struct qcom_rproc_ssr *ssr)
+diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
+index ceff3c80d996..32b3c11a7ce6 100644
+--- a/drivers/hid/hid-core.c
++++ b/drivers/hid/hid-core.c
+@@ -3221,18 +3221,26 @@ EXPORT_SYMBOL_GPL(hid_unregister_driver);
+ int hid_check_keys_pressed(struct hid_device *hid)
  {
-+	if (!ssr->info)
-+		return;
+ 	struct hid_input *hidinput;
++	int ret = 0;
+ 	int i;
+ 
++	if (down_trylock(&hid->driver_input_lock))
++		return 0;
 +
- 	rproc_remove_subdev(rproc, &ssr->subdev);
- 	ssr->info = NULL;
+ 	if (!(hid->claimed & HID_CLAIMED_INPUT))
+-		return 0;
++		goto out;
+ 
+ 	list_for_each_entry(hidinput, &hid->inputs, list) {
+ 		for (i = 0; i < BITS_TO_LONGS(KEY_MAX); i++)
+-			if (hidinput->input->key[i])
+-				return 1;
++			if (hidinput->input->key[i]) {
++				ret = 1;
++				goto out;
++			}
+ 	}
+ 
+-	return 0;
++out:
++	up(&hid->driver_input_lock);
++	return ret;
  }
+ EXPORT_SYMBOL_GPL(hid_check_keys_pressed);
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
