@@ -1,96 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796862330;
-	b=pAtJFyPCxcfGLhYxMjGExhB5JLkA7lLJAj0Yjuy+a7b+XpSH4iOK3HPM6tWFXhfcK8vG
-	 +9JB90ZKgOGtFzhC6ES+i6Xf+vmK5PuNdf7u94TpPMBNVs49U3Gtwyn09jmN8DGdLkMGe
-	 rvCGwcwetxyndB9iIGDTpY6Wh6wQaSO0hCZZ+FqbA0XaqozQyDJVqrfPM/rfmdDePYU6H
-	 hUImbgs6B8pWzwR/i44s9sWtnHOtLVJjZdiVLNGYogE1TmrwWwWqwZuJQ1Op+zAf+NaMo
-	 Be+QX638qRIgGbSOpoD4wkL0eqdmlo6Gnujqz3KmeRMgrUiF5GxGs+5lc6aFTRkERiQ==
+	t=1796862553;
+	b=HgxQSKscHGQKFI9oY8lnMuuWoc+TELay27y6JI7NeTzVZpV+G+2Hq0QYn3014E9Eu/ph
+	 D/WgAeic4vCrtWJNYlZ87mvsapowy790TbafWi4PAwzZwcfqXJOketRv903QqY2lwq/a/
+	 bd9E8AblP422qbl2Ea/btJh0bKrWiQfscRnMnZ8fyt6Ht7fuigYZxv92CSOo86xTAFCle
+	 vr5pbiWku8koms6CHK5XhduVHohjBQVh5eoWqUIDx7D1kA7UeVY7eWgGhPJxrZwz6qJ+G
+	 TmGHSCi/6M6Ex7zMTlXZRHb+4EmxpH7pnFs4DCF4ZrxAlxoyCg1Gg5jgt0ZSvhZsleQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862553;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=J4Vee5HQgiADTW1c3AeiJMW7L6K06gIy+OD1BfMQ4dk=;
-	b=y8ECo6223fnNl046nThz1sHOMOmn8OgDKEyRXGcOZwZOpGep0Eb8bATZXJ0/H+sEllNX
-	 lCDQc/7Rs23uOEANjAx2iHtzmN/yWCkRws2no6R8IC+XH9c4brlsRufyts75THccEggzK
-	 VJv4nMsXQI2bqAfsAnjc8U1WGXI+t/SSN+CNYfHNUEBjHdj2uucvkKv/ZJuxO66vs6qwr
-	 EfpX3oZrdE4G8GvIydnk8LEbgMc4Qoqf6kdx9bL1t+vFoCqyMfIk5iIUkIj8YXaIPrVGS
-	 IOk2/vr1hHNwizXM3PNjOy/SbE2dTiIoKsM57rU6wAuJ0RjvpJBhB5CoYIKpLeYccAQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=KKt8qhfW18zpKp9oNw6UeO6LrvNFpdoW6eUMSSvabg0=;
+	b=c/KnnuUv50snX2+xI+srItz31AfXn6JGlYQYgpj4x2FbSct/8VsHUhhXFxh6XCk5wftK
+	 tL8ECRPa9ojBCN5Q2Dg2sE0H/1BZvgDiu4Gu4h32+BmwLSPx1CETxq6HTt4y81wOYD0Q1
+	 twzEaxbol04EhklQ6DCeFvoxI6iC9sa1wIYTSZLvfu+FQUItl5/WJQ+ZqRQhfG9CqWbmp
+	 CPUWVIpEVGB5R8XB4sJwec38uSG+c1dBUsIizbjZttRA5FkAiv7tNK0vlqYRXFCVcJpoH
+	 Lp3PuE6VRG8D4ZO6f4772V3fu4Y4HUFSxSTg9nKlKMR9Z9rIflnwXxzU811wFJRoSYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qk8cnmJe;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fG/oOMkq";
+	arc=none smtp.remote-ip=209.85.161.49
+Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 280A4606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 00:25:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 280A4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D7DC606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 00:29:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D7DC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qk8cnmJe
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3874781f6easo242604eec.3
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 16:25:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fG/oOMkq
+Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-6b8e2d8df4fso933747eaf.1
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 16:29:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796862329; x=1797467129; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=J4Vee5HQgiADTW1c3AeiJMW7L6K06gIy+OD1BfMQ4dk=;
-        b=Qk8cnmJeCve2ZjF+ZApPR6kQJyz9+CiHSFH5ZcEkjEVNOVD+eJ7UX/XA/gvVSD20Wu
-         aYjWqkC7oC/QNR8nlhdGc0n3ftJehOq6TaqJLfUEGEoNWzxwhVLNq0t6brfmsSkdEZXL
-         fsXSj6r5+OHSVDAHGxM3QaUdtTK+1XOvYeoIp1b3ucvU3U8BTWVVWzN9JCZlvdIOZ9g+
-         tD3rkB1bi5fLv5poPQS2175B9IaPKxKblR5SD4zeiOSF2PfnxcQgRS2LmncKQt3tmrQn
-         A+eRdy+vVFx84HtGz64oge5QEjLQdxv8Q3yn+ReC+oK5EJs7dd8zskjEV75/YqNM/S6o
-         +WDw==
+        d=gmail.com; s=20260707; t=1796862551; x=1797467351; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=KKt8qhfW18zpKp9oNw6UeO6LrvNFpdoW6eUMSSvabg0=;
+        b=fG/oOMkqTZ4i3XuZsoixoKYvPF1Oiu3QqmNJZGZgXnDdq1QPghLUkkeRVy4qJOTSAR
+         0kMLvgbVSQK5VsNdQL0WH1+e6aQ+5nCWt1VLH1GnnwKXvrP9HpmJ/eIyYeLFcgnR4RQ3
+         iG0TmjKmsuahT3kDKryltWrmFVVrjihVspxLBKuvw6n/4J74gEkSe3cgcN+sJVjjVU3A
+         ipEQT3UDoHPI/XAYxHyPfbcHbQ/HwVU1UGq6P/zTlRm24UlSrjv2Xz6/aGfm/5M2jW/7
+         2q4zl3o/xROikhx3zbxI16E6ZUBUusAa/CeHQg612D7heSQMklkW3uQREU9QaLHxhd40
+         2JtA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796862329; x=1797467129;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J4Vee5HQgiADTW1c3AeiJMW7L6K06gIy+OD1BfMQ4dk=;
-        b=pqQnRaUVRwGyzXRTF0Oszriixry4Ht6oW54wvdeOMLG/CxUDovTgQAGf8ynfozKUtl
-         X1kyNmQTIzYiPzekgYSBWn7nCrzyHJUAf4uzSoPz0KvjxVkEIOyaVEnzL43E8os36jUO
-         0K8jQrn3BtDZ80/+mgQLnpNPzWrpuXpoE0DOKjMYYo4mQ4UQ0i90h+sKOs+ImJWhvbRN
-         35tEnX5DGstQXTIr33GydzGZ9Ro5AkizUBPuAGSi57iZrsnjPeePT0cL6fhbF59PsotZ
-         5d6Ec+9zoOOqccKLh00X2mT0hn5Do1aY5yy5fn+ctjh/OaUmpQB+aGdD25RMYssvB38N
-         3TOw==
-X-Gm-Message-State: AB4q+uHhiAMRmeiqd5OYHol+h8kyP57b3+nOafA23SYjHzjJWM3VTcQo
-	NDFf1ydWCGlIbpKJVgCcB0hsSYm2NK25g2N7cJJMN8/qYsIZhhxM9fNVI1yPWqTDWRM=
-X-Gm-Gg: AZFdTZeZ7CicW0Na//bMhKgWTPtHxRA2ys/hBu079yZg//HOqRLhe6DWT5zbfQ6d2WA
-	AHORi8S/nbbag4WxPUE/DNlxZDdBz7kf7ecdSYnC6c7qpkh3hQOmPMRAovxHXZ0l1gwe19ZqSbR
-	7gqI+7OgzCXjcVxQmz6Dvlse5h/nbllNZF3okZsXL6B9/weCH7f6rUhTVIYAh0yJ+YmiX64zByX
-	nbPeLNAJsqzR28YJ6gQiaStj9xuaixFLvkp7npvLH98V2Wbt7bpz0l4xLeS/rzIyMvKwayFEYvd
-	aSCQt+AQn/7iH7c04cC47KJB/fQ9XrghGOeBA5nWk4H8prGNLjA++IyYaDeVbBQ0eMXQrc26nqw
-	XbWDsf8k0bVMFjRcUnsXkE8EXDBqvd9n99bV/s3f1taXIOkLwa8+YgVUPEkv57FVnKr8Gc7lCW8
-	ra2vsr4ZNTh9/34fX1Y97mx+4GfSObbqpTfA5fbQ3X0oqhT8mz69nBYnXC+tghbZmTBJ6zyKcHC
-	y38mTjI+7Ml1c/L1U72QUHF3+WhbGu2sfwrUrs12Re2O5ZDc+0PT6TL7KNz+5Y70ltnPUJkwxIh
-	cErzAgokdVHeSTRzUuLfw14a/ixnHRgCLB96hd4NOGHlheA3FZefcDV5NlDIZcqTuBTl1iNC1Px
-	TkwW6DxIOvT3SXCxFY6tojVr/kcyfLTeKbSa2diS9za4jZB9g0lJ5cVmT
-X-Received: by 2002:a05:7300:a94e:b0:36d:cd5d:d809 with SMTP id 5a478bee46e88-389c3a8332amr5746152eec.1.1796862329065;
-        Wed, 09 Dec 2026 16:25:29 -0800 (PST)
-Received: from localhost.localdomain ([114.205.61.184])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becacae2sm26365587eec.3.2026.12.09.16.25.27
+        d=1e100.net; s=20260707; t=1796862551; x=1797467351;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=KKt8qhfW18zpKp9oNw6UeO6LrvNFpdoW6eUMSSvabg0=;
+        b=z6gnTb18NpjUtNebjV8OST6LAdU4+kOysayKomyJR2kyCRTkhOXW3i2ZY4DVmEEnBd
+         WvHOKeNkQmk6pgDpIZdcQjK9d5Xv4LWQSPIZc4t1W0gkCzfjpaVz7Km+njqu9uRfCY6N
+         3zy6+ah+KHzqQXRunxsTT/tfH4klS8HLahH93UugkVCDdaN5wQ3D+N5UIg0DsgS4nxNP
+         i/QMQl4CMnL9YrD2zLP069GsRSsgerQIRaFQWr8vFYVsFhEeoiKqHnwEpqYisz5GmsXV
+         PrGwCQSJwNMLlb2hWQoCOXPJPbO5FuHqKDKGeOp+UwzEoNpOG+iqfHQBcPanO6P7mt92
+         bu2g==
+X-Forwarded-Encrypted: i=1; AL+hErF+Uf9p1jDIoxAAZfMwgxhh3beeUUN56UJKZ4rdVIoN3HSfsYraZxZe0eUF6O+ret5yv9V+FRo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uENEB+E9w2by0yccDP+67sC8H8J47RnmU3NEMI/0+k0j0tz5JF6
+	G7zmD0m2w6vXbnkxQoUGyv7Hlii/gV29d4o6OnXg7QGEW/nhonMapSAw
+X-Gm-Gg: AZFdTZeb6kr7+DW9Rb7i9Yw+kIzW0ZYwXBzTRy46EaVGm0oiCWYadNdiql3IY14QfBM
+	QGLtWx7lk2Isn1RDO5Qmkdxk2YkqtExh1nLwPkgeo0/g2NnQ46GsLgsgFpjcgRiiq5WIitrXNIm
+	i0NVFFGoX8F/ytQbURC7jqGYgIzF4E520dTgYfubjQheyDJMa14rKEIfundNhKSRRHpHaY/oFzc
+	HTvp1E9OfoLLIcjTVubn2gudcyWJoiaoMd2RI0C6QoRTeB3i/WKyVgTAvVNn5vK6bWPQGCif/EC
+	B8Gi+PeAmxrppRgAUmbLnBQUO5AZbwvlpGX7l27d/sf2XIZSztUHwglweFezs0MSTkDoZHwhLc/
+	uyJKbBVNYNHMdHSgG621u+3XAdKf1X7bHHZmCViS91kSyJEOwc7sgSvhsyBP5NDv+3aNSvLVix5
+	aYqoTN/MaN/Pfr5emllRJron7mUpGreQkq0W9yLZ2oxGVMfjgBGIcEt0+cOtoY1MWJ92be5dszE
+	DePBMPwIQChNcAF9tfwG5OhX3L6KvgqPQRk1B7+Oj4wcchqTYe0n3OpB+Yp/wtq/tqiNIDQcYsX
+	HIqbmmm5S2+yImQ9lgV4Vy+KI59boXzpeazt8Ls07cf1uUdMT5mV7681XCAoEgzrIImIP4/Hec5
+	6ujQNRGdk5gacDSNDHN9LAu3fEYTvqpk/ee9IDIS720NJnW2E4T6nCAlDuAIvtEscVA4hJS0ORL
+	XuHQjXWnM+GdHGUcafy5xvHInTiaOHSFIolNPOMYYfHMf+ysRJGILpYfA=
+X-Received: by 2002:a05:6808:4fe9:b0:57e:581f:f2df with SMTP id 5614622812f47-57f93b48fb7mr4479894b6e.3.1796862551199;
+        Wed, 09 Dec 2026 16:29:11 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f7fb6959a5sm572096fac.1.2026.12.09.16.29.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:25:28 -0800 (PST)
-From: Sanghyun Park <z2ad0nam@gmail.com>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Guidong Han <2045gemini@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Qi Tang <tpluszz77@gmail.com>,
-	Junxi Qian <qjx1298677004@gmail.com>
-Subject: [PATCH 6.18.y] eventpoll: pin files while checking reverse paths
-Date: Thu, 10 Dec 2026 09:25:15 +0900
-Message-ID: <20261210002515.2159-1-z2ad0nam@gmail.com>
-X-Mailer: git-send-email 2.52.0.windows.1
-In-Reply-To: <2026072902-unwitting-likewise-676b@gregkh>
-References: <2026072902-unwitting-likewise-676b@gregkh>
+        Wed, 09 Dec 2026 16:29:10 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v7 0/5] mtd: keep data and OOB aligned across ioctl chunks
+Date: Wed, 09 Dec 2026 17:29:03 -0700
+Message-Id: <20261209-submit-mtdchar-page-chunking-v1-v7-0-8ea7696705cc@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,204 +93,120 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XPwW7DIAwG4FepOI8NMCHOTnuPaQcgJGFrSAVp1
+ KnKuw+6w6Jc2klwMLY+/1xJctG7RF4PVxLd4pOfQi7qpwOxgw69o77NNRFMKM6ZoulsRj/TcW5
+ zP9KTziN2OIcvH3q6cKoUKlCGGWdbkpVTdJ2/3Da8f/zWmfh0di5smTA6OWqiDnYoT1l+KTe4y
+ 1zag0/zFL9vCRdemMfD5MOoaGrQDCrgxr71o/bHZzuNpIRZxNbD+57IHgLaDhuQRqu9B3+eYPK
+ +ByVfB6qpUCuH7d6TW++B/8rsVUaArSXWLeDeq7Zec9+rsmcs6yqJQrCa7z31T09ljyM2nQJjN
+ JNbb13XH8GLXdqPAgAA
+X-Change-ID: 20261106-submit-mtdchar-page-chunking-v1-668636b0becd
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ =?utf-8?q?Micha=C5=82_K=C4=99pie=C5=84?= <kernel@kempniu.pl>, 
+ David Woodhouse <dwmw2@infradead.org>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev
 
-From: Guidong Han <2045gemini@gmail.com>
+MEMREAD and MEMWRITE transfer the data and spare bytes of a request in
+chunks. This series fixes the places where the spare bytes can end up
+on the wrong pages, be returned twice or be rejected, in mtdchar and in
+concatenated devices.
 
-commit 8b7e8245e2293078f657521236ac92c045552e5a upstream.
+Patches 1-2 make a concatenated device pass each member only the spare
+bytes of its own pages when a request continues on the next member, and
+keep the ECC statistics of every member it reads.
 
-Commit 319c15174757 ("epoll: take epitem list out of struct file")
-intentionally removed temporary file references from the reverse path
-check list. At the time, both epitems and their files were freed after
-an RCU grace period, so unlist_file() could obtain file->f_lock through
-an epitem while clear_tfile_check_list() held rcu_read_lock().
+Patch 3 rejects a request whose spare bytes run past the end of the
+device before transferring anything. Patch 4 stops the spare bytes of
+each intermediate MEMREAD chunk at its last data page, and patch 5
+advances OOB-only requests by the pages whose spare areas they
+transferred.
 
-Commit 0ede61d8589c ("file: convert to SLAB_TYPESAFE_BY_RCU") made
-struct file SLAB_TYPESAFE_BY_RCU and removed its RCU-delayed freeing.
-RCU still protects the epitem, but no longer keeps the referenced file
-from being freed and reused. A concurrent close can therefore make
-unlist_file() lock or unlock f_lock in a recycled file object.
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 
-This violates the documented SLAB_TYPESAFE_BY_RCU rule requiring a
-reference before acquiring an object's lock. The race was reproduced,
-causing a wild unlock of f_lock in a recycled file and breaking its
-mutual exclusion.
-
-Add ->file to epitems_head to remember the pinned file independently of
-->epitems. A concurrent EPOLL_CTL_DEL can empty ->epitems before the head
-is unlisted, leaving no epi->ffd.file from which to drop the reference.
-
-In list_file(), acquire the reference before adding the head to the
-check list. The caller either owns a reference or holds the ep->mtx for
-the epitem leading to the file. In the latter case, file_ref_get() can
-fail after the last reference is dropped, but eventpoll_release_file()
-must acquire the same mutex before the file can be freed. The dying leaf
-can be skipped because removing links cannot increase the reverse path
-count.
-
-In unlist_file(), epnested_mutex excludes another list_file() or
-unlist_file(), while head->next prevents a concurrent EPOLL_CTL_DEL from
-freeing the head. Save head->file locally, clear it with head->next
-under f_lock, and drop the reference after the RCU-protected operation.
-
-Christian Brauner <brauner@kernel.org> quotes:
-
-> SLAB_TYPESAFE_BY_RCU allows a slab slot to be reused while an RCU reader
-> still holds its old address. Once that address contains a new live
-> struct file, KASAN sees valid, unpoisoned memory and cannot distinguish
-> the stale object identity. CONFIG_DEBUG_SPINLOCK exposes the failure
-> instead.
->
-> The failing interleaving is:
->
-> CPU0: nested EPOLL_CTL_ADD             CPU1: close/open churn
-> ------------------------------------   ---------------------------------
-> p = hlist_first_rcu(&head->epitems)
-> epi = container_of(p, ...)
->                                        close(victim)
->                                          __fput()
->                                            eventpoll_release_file()
->                                            file_free(victim)
->                                        // the slot is free; f_lock remains
-> spin_lock(&epi->ffd.file->f_lock)
->                                        open() reuses the slot as new_file
->                                          spin_lock_init(&new_file->f_lock)
-> spin_unlock(&epi->ffd.file->f_lock)     // wild unlock of new_file's lock
->
-> CONFIG_DEBUG_SPINLOCK reports:
->
-> BUG: spinlock already unlocked on CPU#0, poc_unlist/150
->  lock: 0xffff8880067fb200, .magic: dead4ead, .owner: <none>/-1, .owner_cpu: -1
-> CPU: 0 UID: 1000 PID: 150 Comm: poc_unlist Not tainted 7.2.0-rc3-dirty #22 PREEMPTLAZY
-> Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-> Call Trace:
->  <TASK>
->  dump_stack_lvl+0x64/0x80
->  do_raw_spin_unlock+0x75/0xb0
->  _raw_spin_unlock+0xe/0x30
->  clear_tfile_check_list+0x88/0xe0
->  do_epoll_ctl_file+0x519/0xcf0
->  ? __pfx_ep_ptable_queue_proc+0x10/0x10
->  do_epoll_ctl+0x8f/0x100
->  __x64_sys_epoll_ctl+0x6f/0xa0
->  do_syscall_64+0xdc/0x520
->  ? srso_alias_return_thunk+0x5/0xfbef5
->  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-> RIP: 0033:0x42034e
-> Code: 48 c7 c1 b8 ff ff ff f7 d8 64 89 01 48 83 c8 ff c3 66 2e 0f 1f 84 00 00 00 00 00 90 f3 0f 1e fa 49 89 ca b8 e9 00 00 00 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b8 ff ff ff f7 d8 64 89 01 48
-> RSP: 002b:00007a657ff3c198 EFLAGS: 00000202 ORIG_RAX: 00000000000000e9
-> RAX: ffffffffffffffda RBX: 00007a657ff3ccdc RCX: 000000000042034e
-> RDX: 0000000000000003 RSI: 0000000000000001 RDI: 0000000000000004
-> RBP: 00007a657ff3c2f0 R08: 0000000000000000 R09: 00007a657ff3c6c0
-> R10: 00007a657ff3c1a4 R11: 0000000000000202 R12: 00007a657ff3c6c0
-> R13: ffffffffffffffb8 R14: 000000000000000d R15: 00007fffb7de0210
->  </TASK>
-> ------------[ cut here ]------------
->
-> unlist_file() does not appear as a separate frame because it was inlined
-> into clear_tfile_check_list(). This report was obtained with mdelay()
-> instrumentation immediately before spin_lock() and spin_unlock() in
-> unlist_file() to widen the two race windows.
->
-> More importantly, this is a wild unlock. The stale unlock can target
-> f_lock of a different live file and invalidate mutual exclusion for
-> state protected by that lock. Turning this into a reliable exploit
-> would require precise scheduling and same-slot reuse and is likely
-> difficult, but the primitive is potentially exploitable.
-
-Reported-by: Qi Tang <tpluszz77@gmail.com>
-Reported-by: Junxi Qian <qjx1298677004@gmail.com>
-Fixes: 0ede61d8589c ("file: convert to SLAB_TYPESAFE_BY_RCU")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guidong Han <2045gemini@gmail.com>
-Link: https://patch.msgid.link/20260718104406.27897-1-2045gemini@gmail.com
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ 6.18.y: the upstream patch does not apply because 6.18.y still has the
-  file-scope tfile_check_list instead of struct ep_ctl_ctx, so list_file()
-  keeps its one-argument form and the comment above struct epitems_head
-  is the older one. The change itself is the same: pin the file with
-  file_ref_get() in list_file(), drop it with fput() in unlist_file().
-  This backport was prepared with the help of Claude, an AI coding
-  assistant, which resolved the conflict and tested the result. ]
-Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
 ---
-Hi,
+Changes in v7:
+- Limit a concat member's spare bytes only when the request continues
+  on the next member. The member where the data ends, and one with no
+  spare area left, again receive all remaining spare bytes and reject
+  those they cannot hold, as before. Compute the member's spare
+  capacity in 64 bits, and limit the data and spare bytes passed to a
+  member in one helper. Following Sashiko's review of v6 patch 1.
+- Link to v6: https://patch.msgid.link/20261209-submit-mtdchar-page-chunking-v1-v6-0-1889f63bba04@gmail.com
 
-Commit 8b7e8245e229 ("eventpoll: pin files while checking reverse
-paths") failed to apply to 6.18-stable in July [1], and I could not
-find a 6.18.y backport on the list or in queue-6.18. 6.18.67 still
-has the old list_file()/unlist_file().
+Changes in v6:
+- Add two concat fixes: pass each member only the spare bytes of its
+  own pages, and keep the ECC statistics of every member read.
+- Add patch 3 to check the spare bytes of the whole request before
+  transferring anything, following Sashiko's review of v5.
+- Drop the zero-spare-byte guard from patch 5; patch 3 rejects such
+  requests before the loop.
+- Change the cover subject prefix from "mtdchar:" to "mtd:".
+- Link to v5: https://patch.msgid.link/20261209-submit-mtdchar-page-chunking-v1-v5-0-bc0f54822071@gmail.com
 
-This is a backport for 6.18.y. It is the same change as
-the 6.12.y backport [2]; the conflict is only the struct ep_ctl_ctx
-context, which 6.18.y does not have.
+Changes in v5:
+- Limit the series to the two failures reachable with in-tree drivers.
+  Patch 1 is the v1 change that stops the spare bytes of intermediate
+  MEMREAD chunks at their last data page. Patch 2 advances OOB-only
+  requests by the pages they transferred.
+- Drop all other patches and the DiskOnChip G3 and OneNAND
+  prerequisites.
+- Link to v4: https://patch.msgid.link/20261206-submit-mtdchar-page-chunking-v1-v4-0-5b23c7487d38@gmail.com
 
-It applies with git am on top of 6.18.67 and builds with W=1 without
-new warnings. I also ran the patched kernel in a QEMU guest with
-lockdep/DEBUG_SPINLOCK and, separately, with KASAN under an epoll
-stress test, with no reports.
+Changes in v4:
+- Check the whole data and OOB range, including each concat member,
+  before splitting a request. Use the backing page column for unaligned
+  partitions.
+- Use the DiskOnChip G3 write validator before programming any prefix;
+  keep the native DiskOnChip and OneNAND OOB fixes in separate series.
+- Keep the OOB buffer on later data chunks of a combined MEMWRITE so
+  DiskOnChip G3 cannot use a spare area staged by an earlier request.
+- Check each member's writability, NAND subpage alignment and known raw
+  write restrictions on OneNAND, raw NAND and SPI-NAND. Limit OOB-only
+  writes to one page on devices that require it.
+- Use each backing member's geometry even on data-only continuations.
+- Keep MEMREAD's returned start tied to main data. After a short read,
+  resume the remaining stream at its own offset. If both streams remain,
+  require a common restart address.
+- Return a concat member's short write to the caller before advancing.
+  Stop a mixed write if a retry would program the same page again.
+- Preserve ECC errors across clean MEMREAD chunks.
+- Link to v3: https://patch.msgid.link/20261204-submit-mtdchar-page-chunking-v1-v3-0-2f36958a6e8d@gmail.com
 
-[1] https://lore.kernel.org/all/2026072902-unwitting-likewise-676b@gregkh/
-[2] https://lore.kernel.org/all/20260809004813.874894-1-sashal@kernel.org/
+Changes in v3:
+- Rebase on mtd/next and preserve the per-chunk MEMREAD statistics
+  initialization in patch 4.
+- Link to v2: https://patch.msgid.link/20261108-submit-mtdchar-page-chunking-v1-v2-0-838cf8934ba6@gmail.com
 
-Thanks,
-Sanghyun
+Changes in v2:
+- Add a fourth patch to finish requests whose OOB extends past the data,
+  following Sashiko's review of patch 3.
+- Switch to OOB-only operations once the data runs out, including when
+  the original non-NULL data buffer has zero remaining length.
+- Advance beyond the final data page when OOB was consumed there, and
+  keep raw-NAND OOB-only writes to one page per backend operation.
+- Link to v1: https://patch.msgid.link/20261106-submit-mtdchar-page-chunking-v1-v1-0-2973a03531bc@gmail.com
 
- fs/eventpoll.c | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+---
+James Hilliard (5):
+      mtd: concat: pass each member only the spare bytes of its own pages
+      mtd: concat: keep the ECC statistics of every member read
+      mtdchar: reject OOB requests that run past the end of the device
+      mtdchar: bound OOB reads to the data in intermediate chunks
+      mtdchar: advance OOB-only requests past the pages they transfer
 
-diff --git a/fs/eventpoll.c b/fs/eventpoll.c
-index 25eaddf..d301feb 100644
---- a/fs/eventpoll.c
-+++ b/fs/eventpoll.c
-@@ -404,11 +404,13 @@ static struct kmem_cache *pwq_cache __ro_after_init;
- 
- /*
-  * List of files with newly added links, where we may need to limit the number
-- * of emanating paths. Protected by the epnested_mutex.
-+ * of emanating paths. Protected by the epnested_mutex. The ->file field holds
-+ * a reference to the associated file while the head is on the list.
-  */
- struct epitems_head {
- 	struct hlist_head epitems;
- 	struct epitems_head *next;
-+	struct file *file;
- };
- static struct epitems_head *tfile_check_list = EP_UNACTIVE_PTR;
- 
-@@ -426,6 +428,16 @@ static void list_file(struct file *file)
- 
- 	head = container_of(file->f_ep, struct epitems_head, epitems);
- 	if (!head->next) {
-+		/*
-+		 * The caller owns a reference to @file or holds the ep->mtx for the
-+		 * epitem that led here. The latter blocks eventpoll_release_file()
-+		 * before the file allocation can be freed and reused. A dying leaf
-+		 * can be skipped since removing links cannot increase the reverse
-+		 * path count.
-+		 */
-+		if (!file_ref_get(&file->f_ref))
-+			return;
-+		head->file = file;
- 		head->next = tfile_check_list;
- 		tfile_check_list = head;
- 	}
-@@ -435,15 +447,18 @@ static void unlist_file(struct epitems_head *head)
- {
- 	struct epitems_head *to_free = head;
- 	struct hlist_node *p = rcu_dereference(hlist_first_rcu(&head->epitems));
-+	struct file *file = head->file;
- 	if (p) {
- 		struct epitem *epi= container_of(p, struct epitem, fllink);
- 		spin_lock(&epi->ffd.file->f_lock);
- 		if (!hlist_empty(&head->epitems))
- 			to_free = NULL;
- 		head->next = NULL;
-+		head->file = NULL;
- 		spin_unlock(&epi->ffd.file->f_lock);
- 	}
- 	free_ephead(to_free);
-+	fput(file);
- }
- 
- #ifdef CONFIG_SYSCTL
+ drivers/mtd/mtdchar.c   | 57 +++++++++++++++++++++++++++++++++++++++++++------
+ drivers/mtd/mtdconcat.c | 47 ++++++++++++++++++++++++++++++++++------
+ 2 files changed, 91 insertions(+), 13 deletions(-)
+---
+base-commit: 921ae7b784ed3ffc2960c6d84c6f06e88f068780
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git mtd/next
+change-id: 20261106-submit-mtdchar-page-chunking-v1-668636b0becd
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
+
