@@ -1,104 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914855;
-	b=yKbGo0lVkcqbHnRlShOHvQlZ3Rw0VfCcgZ1Rq4dgbVF9wQmZx+xJ0E9DbzYWXkMheu7X
-	 T0WufS1SrfFvjjpus3pbsCuylZTO3SAZhtbam5HJjaJXoIZJ818XKMU0YuPEnp8HWCNOV
-	 lTlHcSE1OjPL8mqNIE8qGpiMfOz4DhlQwy7DyQM4Pj1lrSJUzaUd7gXddLRXDEbLHCfoc
-	 FoNbXiODd7FfAkB8a9UbQn4bzcMJGN50pavdrn8orehb1XWMZW+LmolvZCGZB2tSKIwUO
-	 btSK9GvH1gMkLpAf5a1esgSM0eSfs+wIJcZLTZMszU28eJXO+fRN9U0NpIRtF1EZb9A==
+	t=1796914856;
+	b=Oo58sii9Z6akwymKpqi/V0dQbyrVIvvIAt3FqzPYNQIiSlfj3DcX+Jaju+I793HsXkCy
+	 jHcPaKgQ38QwOS0F0KjSbEHFsa+u85F01OCMzLTfZCSeT7lUMH7vgW/iAnuDtzochC9P5
+	 /ASEv0BJPSD8LXEMboy6bj6+v6CEDDdoKFjJ/ZF0sJx9LN2YW1Rve/vSaZqzd2mCEruZ8
+	 5r5WLcKz6cTPQsgmIv0Spw9YYKVXPjOcCL91N75l/MDRsvQ35z0UxPCyWS8vhnHNU1vTR
+	 3oed0hemzHadk9z6XkP47dg9gvsLMvjWGfLhM2VhyzJdU5e7R/hlChr9ynWQmPv0XEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914855;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+MwXk1p2TT9eZxwoUPni7+I7KmSrAtW/wT4CzsGuFao=;
-	b=JLcH3u2+LfNCuxYbLZtsgqjfbeL6iM58W87a8Fm6mZiS+5KcCUKlucT/AqlX4I0LAFcW
-	 lQvpZ0Pdim9ob+UHWuLuLn79MJDB/MAfrrg3bY3llKnsqAIqnEdgXqCnHncdXvFpyh+gR
-	 aKHkxjX3HFlGIq+0QR+0s4VN94csxaFp57pAaRGIjEbfurqrvHXSV/hGTIYuCI9bXS2NC
-	 xsXvgge+ol+R1KzVILc9BEFp0cPCCL7uLK6kY8prIRB1wXy8RP792nLD34B/0xz/p+/Cy
-	 xqf2qAETKA4W4Gil0C6KayIvrTkJebvgZpiMTmxDJzDVWw80NRXCvIlxd889ZpSUy2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914856;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=UpR04k01eRhxCBuvCp2udbwQjTl7Va5ZLKc3HZYhri4=;
+	b=aoGOmu1mxHi3gasSt3jXZYeqJi7uIIVjDCGsiaUwLhZOJ4WgVn6TI9CBdQP9jLHn3tFf
+	 xzozNFYXZaap6TTy+GTYxJpv/QMVCl6y+YWJhyv1qgg2wwrn1yEny6qTSRQJ2MQT+upgj
+	 KYCYG4lhUuZzyHxzhPgR99Bmq9ti9237PfOZNlU4/vijQvcLMETDuhnmEAJ/1FLq7EK9q
+	 Kr4ee08lw3aN9UlgRFftKw4RrFNE92F2KjkHszxQEY0X1cO8ZJUE2ZXTwQuyJmKfYE3wq
+	 vbh7n2INDfcPRQayCd+63bSijZiU1zbZsGrraNLQE6/pHYqzDtHIXh/XL6VLX3Et4mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mHIE8kSe;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QjE1RWtj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FCD606A6B4
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:00:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13FCD606A6B4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 398C460A383F;
+	Thu, 10 Dec 2026 15:00:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mHIE8kSe
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce15b24ec2fso870396a12.3
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 07:00:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796914854; x=1797519654; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+MwXk1p2TT9eZxwoUPni7+I7KmSrAtW/wT4CzsGuFao=;
-        b=mHIE8kSe7y45lIp0hauFSxaPz2joqp4yJ+rsHWV9Nm3dKQDD/1k7p+Vd6Jelcc6dMo
-         N18l5hDN4eHtyjLeR0fWcmO4hiTT6IpKFeb0Ur202B1GPPSeuIYbcF+KLgDpcybomJ9z
-         SHCAZmFxffkDqy27o0UhRWpZnH04NZ/83zhDoRl6VAicP09ID1o7rBhIsHmOtJ6+eSpT
-         1ohCv2QO/WA1JthAYghTEfGXsCD9bG7muaA65BYH3W2ZaA9SnUUoa3afCSLrB7ClH5OP
-         1N73J0b4XgmBuNK+OF1e0lrdnLlLJeOEDLhDmNd+jdpY1RmKpyQ7vsBLjJ5H/kuU4y3K
-         JJnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914854; x=1797519654;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+MwXk1p2TT9eZxwoUPni7+I7KmSrAtW/wT4CzsGuFao=;
-        b=MOcOh95CcIn3kUOuhQs7IHpokNp0l0+YpPvLlB2bXPkk07iFA3B+cWBL4a1+Ntk32n
-         2atkgKAUzLutEjPVsloyh1ba0z3YhgF2eIoA3Qm4Q7EdV1slPajsf2V+vuRDuy8nEGj2
-         Ar3vbI0FrhFssLtb4B4U2s6r+y6IsBzJLC+OM256Zy5stCBru7F1ldce8REZlkEKyxTG
-         GXshwJ//IGw4c9V89ZMb8Mk0wW6btUia4rftotb6MJsqLC9LO4XlyKFhL/EjYCWIsX1G
-         U2D0q//te4XBEGK1J9DFCZnsdS9Cj5v9OSFdtahvlF6Wqk6IPGQ9DHiS4ca4zX15H+L0
-         p8hg==
-X-Forwarded-Encrypted: i=1; AL+hErG71sEyzhOtUX17D4qST2MgWRvqS6RwdgMKyKRbM0ykOJ5lbrrZFBfXrbFipMDGyu1TWAkOsZs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEH+P49RpCsftgkXiPlUXJ0X0F9KKrGEJ0Y4MNAWij438BtGHHp
-	LzeM4P5PYrP+kwUyhBypnprb60B+mollMXLHeiibNJiKgbd5FwnAtJ69
-X-Gm-Gg: AZFdTZd+g7oovE+YVKUxYGKnxYGRceFUbUBMeBLfPE1ze5JSK/J6i9kYTfs2pEjGK9P
-	Qogo+5eDPdbercNx8oIgnci+klF1na41doe/wA7UWWQhOzpdzUFSpLbTENpmBKTVOa97tpDLiyF
-	dDcz+md1xeqgYXtRL5XRtzklnACk+uWIcTsGEwm+47paUaKm5vZnFK11SihiqHrHq5rumBr1F6O
-	VcT1XiOiTOyCsE3yWuTR2o3KaivLeoQ9tQeh42kKutRCjwiXl9VwuVK7AGpawbyq+MYvj4z2v2U
-	2pr5oBnVjzdUjgdeTBEPKFShHeJWd/zML4jrjaTOY+OZjCj0PtZxvLBfLBTpNvtfshiwYYAuNnd
-	63tRKia/7NrtIyCfl7MZw2VToeITnEbiUsNUSii50QD8rr924FFr7IgLPhr5IKDriI/S5E6f2z4
-	L6s1nPNTZ4J4xZw4eYj8E8SK3NA1QS9KBqZtBgJleTLSiWu0rBZftawgd2skNrY1BQV9fW4ZVls
-	pj6b/jaHtFspoopimXA8P4xHG7kTcuivN2v8sWtwM4UR8whih7NqJCev0eChsZxAfuGT08nQRZY
-	n0kpuRDv9iYEmAYk9KY2Dy+LsWR8nUTZ4AamBws6YJlcM3VqJbn2AqXsyBEWOC3odkfzrv27+MI
-	u7WEOg8SEQZxTg2bTHVnlSntxhBFDyjKynj3Go5P4
-X-Received: by 2002:a17:90b:2b4b:b0:3ad:8a14:bc73 with SMTP id 98e67ed59e1d1-3b86f7331d9mr6587815a91.50.1796914854118;
-        Thu, 10 Dec 2026 07:00:54 -0800 (PST)
-Received: from arch.localdomain (ec2-18-162-110-22.ap-east-1.compute.amazonaws.com. [18.162.110.22])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a05273b4sm3782502a91.6.2026.12.10.07.00.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:00:53 -0800 (PST)
-From: Jun Yan <jerrysteve1101@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: mfd@lists.linux.dev,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jun Yan <jerrysteve1101@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 7/8] power: supply: bq257xx: Add platform device ID table
-Date: Thu, 10 Dec 2026 23:00:02 +0800
-Message-ID: <20261210150003.853955-8-jerrysteve1101@gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QjE1RWtj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92DFC1F00A13;
+	Thu, 10 Dec 2026 15:00:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796914856;
+	bh=UpR04k01eRhxCBuvCp2udbwQjTl7Va5ZLKc3HZYhri4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=QjE1RWtj5rigcLn5w3txJNFd4kWOk+Wf0hUsmakgTUI9GVncfQ7qu/dK75Jj3mCDq
+	 sNOrKUNybK5bns0kcMFW6jT9S155EowVxBdgGExx49A5OT5+nGYWS/fnZpz18iPbRX
+	 xj8ypzEVLMRLn5mOAAz6hOQnp3NP8+sDzQJbwGDA=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	=?UTF-8?q?Roger=20Alas=C3=A0?= <vonbloom@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Tito Duarte <duartito@gmail.com>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 416/592] btrfs: fix the fsverity callback where unexpected range is verified
+Date: Thu, 10 Dec 2026 14:38:07 +0100
+Message-ID: <20261210134042.827980244@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210150003.853955-1-jerrysteve1101@gmail.com>
-References: <20261210150003.853955-1-jerrysteve1101@gmail.com>
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+References: <20261210134032.263532301@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,41 +65,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bq257xx MFD core registers the charger sub-device as a platform
-device using MFD_CELL_NAME(), so udev reports a "platform:<name>"
-modalias. Add a platform_device_id table with MODULE_DEVICE_TABLE() so
-the driver is auto-loaded when the parent MFD device probes.
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-Fixes: 1cc017b7f9c7 ("power: supply: bq257xx: Add support for BQ257XX charger")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+------------------
+
+From: Qu Wenruo <wqu@suse.com>
+
+[ Upstream commit 254e15591ee4590064e0c55285cdcb4f4519133c ]
+
+[BUG]
+There is a bug report that on v7.2 kernel, compressed extents with
+fsverity enabled can lead to warnings like the following:
+
+ fs-verity (dm-3, inode 257): FILE CORRUPTED! pos=7471104, level=-1, want_hash=sha256:bedf0e7bc93b48694db719001a8d3e79229cc58ee638b41d4149193505090774, real_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7
+
+The read itself eventually succeeds, and no read error is returned to
+user space.
+
+[CAUSE]
+Since v7.2 btrfs has enabled large data folio support, now a folio can
+contain multiple blocks even if the page size matches the fs block size.
+And even before that, btrfs already has block size < page size support,
+thus all involved code should assume a folio can contain multiple
+blocks.
+
+However the function btrfs_verify_folio() calls fsverity_verify_folio(),
+which verifies the whole folio, even if the read range only covers part
+of the folio.
+
+This forces fsverity to verify garbage data that is not yet read from
+disk, and causes verification failure.
+
+This is a long-standing bug, but previously it only affected bs < ps
+cases which is not that common.
+Now with the large folio support, it's much easier to trigger with bs ==
+ps cases.
+
+[FIX]
+Instead of calling fsverity_verify_folio(), call
+fsverity_verify_blocks() to verify only the read range.
+
+Reported-by: Roger Alasà <vonbloom@gmail.com>
+Link: https://lore.kernel.org/linux-btrfs/CAELqY9==Ter2XQPRp=gjW5T75T+7kcZCXpn5roF2L6tY6mQNxw@mail.gmail.com/
+Fixes: 146054090b08 ("btrfs: initial fsverity support")
+Tested-by: Roger Alasà <vonbloom@gmail.com>
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+Tested-by: Tito Duarte <duartito@gmail.com>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+[ sashal: Omitted the fsverity_info argument from fsverity_verify_blocks() because the verifier retrieves it from the folio’s inode. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/power/supply/bq257xx_charger.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ fs/btrfs/extent_io.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/power/supply/bq257xx_charger.c b/drivers/power/supply/bq257xx_charger.c
-index 373e1c8dccb1..81448b565a1b 100644
---- a/drivers/power/supply/bq257xx_charger.c
-+++ b/drivers/power/supply/bq257xx_charger.c
-@@ -1351,12 +1351,19 @@ static void bq257xx_charger_shutdown(struct platform_device *pdev)
- 	pdata->chip->bq257xx_hw_shutdown(pdata);
+diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+index dbb81c58a2e3c..0ff1f156c4397 100644
+--- a/fs/btrfs/extent_io.c
++++ b/fs/btrfs/extent_io.c
+@@ -447,7 +447,7 @@ static bool btrfs_verify_folio(struct folio *folio, u64 start, u32 len)
+ 	    btrfs_folio_test_uptodate(fs_info, folio, start, len) ||
+ 	    start >= i_size_read(folio->mapping->host))
+ 		return true;
+-	return fsverity_verify_folio(folio);
++	return fsverity_verify_blocks(folio, len, offset_in_folio(folio, start));
  }
  
-+static const struct platform_device_id bq257xx_chg_id[] = {
-+	{ .name = "bq257xx-charger" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, bq257xx_chg_id);
-+
- static struct platform_driver bq257xx_chg_driver = {
- 	.driver = {
- 		.name = "bq257xx-charger",
- 	},
- 	.probe = bq257xx_charger_probe,
- 	.shutdown = bq257xx_charger_shutdown,
-+	.id_table = bq257xx_chg_id,
- };
- module_platform_driver(bq257xx_chg_driver);
- 
+ static void end_folio_read(struct folio *folio, bool uptodate, u64 start, u32 len)
+-- 
+2.53.0
+
+
+
