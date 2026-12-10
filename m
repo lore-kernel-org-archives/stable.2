@@ -1,99 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905139;
-	b=gn7hgZRbAIFyIIvTs50F76COtsHHg9NPn9JP5S2FrHNF6xz6C2VQlxB2D16vroniO5ha
-	 djMdbeWGG7nH7YXhvGyoE8Iukwv2TaU3stsXAHV4v2C5+084KM6MewBj27vYN6JGHxLHA
-	 qeh/G/D4F2+ZDhvjimDgX9LThKeQ+0V/FNK4vaQbMlhLF0faaohvMJr5MFG/AzWf0XATQ
-	 b7sxp8UuK7OkRIgQVvDvuV9np4+Q3EQdnAX5kS8IPB0dxf4TANym8TVYEbK2PdWvFGCDi
-	 4moEAC6+OlVmX+E54i4NajIPdCjGHjzNGGpsD0eCfEdVuNjI95F6DfvV3Fhmhhu13cA==
+	t=1796905565;
+	b=No2qQ7a1YYe3/KwoPGHTpC6ZI7rP9rsV9qOH+GbrDYGJQJxg86kWVa6imw/1QocPYrKq
+	 OxLOdPiF2ZGERwCqnuH3/lh5FNWB5fi20vhclQbsbl1C8CjFiEkiHzPUpdGILmw2Ugycb
+	 6nqT4aJ9+lj488CXVDQl4Y6ZN4/aJtPIEuqLthSVGOZV1Xwc3ZW3UvNlJHb/gsWSKfmgD
+	 aoPi+xKbla8VdnNvTNSU1Qsk6g+V746S2ZoVW0t+/buRDULZDHJ1gth9raZ3X/dxLPJi7
+	 7v8LUpRIAXKk7TKk0QiEIrUMt+bMBUb4iveBHd9GfkiLdJyKogXc1D6WjiUCpBzsHPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905565;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cf3ey1RxdyjZHsql4/93LNVTwZvLd7q7ouseAOiJpxw=;
-	b=I57JV0yiogbBXpSNDE1EQ+FHTgPj14jdu9jp2aXS26QgyjCntaOLDknF5XzWtTJwskAu
-	 4URiI4ml+6g9w3R6v1Rt+2o5E2BbADz1sstqv6ZvANaCV9Cxi/y7SBTrAjK1qRMy4NVwS
-	 uRVhHut8miJY+el0M740FWq67dGEFHxbVJqnyBrEDQb0Bxuq5oq97rt0jArTdBw2WeftE
-	 oqJewiHumNGZnMn3dm5RMlX8vlJNjGfZM8SKH/XlAugG5QqGajCo2I9LCgqjtEnUEyrdb
-	 nM/GDUzDAvX2CNVVtdTWFleOeMa8oMcP2gKyK2/07w7e5Tl0P1TkMzbfDN+q97ttfXw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sfl15xG2L5heBnQDAmPqGjFHmdxa48ModnpkbJBbqgc=;
+	b=Qxpxw+sGmt1jdP1+bEJt6YoHz+gLXqqKBFF6e2g5wv9dCBfDNcwS7waBrGZz8l+WH4F9
+	 b2YMNIKIXTE7tDK3EDvp7lAX1jOTdqdo2/IcVlu+1u90ATBOW6UcYtsDiGeLh4lrttYe7
+	 wAxOCbgLNcwQJpK7/cirMJ6rQML11fxdxUM5vY3dK2u7yZOuVN5HuaQieH7mHA41p8NdO
+	 Ye8lLEsZZBdqJXiLcTjde9/w7o7BZic3FcGNkgoM0TbmYD1kyD6DRCYzIdNbdxOEPKfbc
+	 av7/LSci5lnENDR1priPF6UotVMi01vwNAgYFAyhRvYwUCKmgXDjOcD3VvSSFTWwasQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p9Kf5jWc;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yyqk2IBW;
+	arc=none smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B82B606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 12:18:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B82B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C30D606A697
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 12:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C30D606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p9Kf5jWc
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-15ea896ddc8so710249c88.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 04:18:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yyqk2IBW
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b51871c5c4so6893437b3.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 04:26:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796905139; x=1797509939; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796905564; x=1797510364; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cf3ey1RxdyjZHsql4/93LNVTwZvLd7q7ouseAOiJpxw=;
-        b=p9Kf5jWclJrGxa2LQjJbzXTVyNmgMs1q+tmMFtgQnUu3ILcI3S8xGXqxHMmYWE8ZI1
-         7m8iVLxyt8+mOQDTj9PoajNuz844PGKbupEC/N9XbQPqyHaJihGJeWW8riamPO3tl5qN
-         02Ts8RAjzBHXhssR1P8r31ZQYP45l0S9XQI7ZcfenrOALzK7smd9smNMOKaFI8cH2QYz
-         /DygPuQ8SAJPEJefT3QUeNUx96ck7ch6l5Dq8Iye5GDACs7snFqjw0J1igEdEjo0LQDX
-         66pr5sUz/1OSSzXGKCwj5cM2hqbc7YPxJxkIPEr3WoEjxYyy/Nvp8j+rh8ZzPc7UvY0Z
-         1Mgw==
+        bh=sfl15xG2L5heBnQDAmPqGjFHmdxa48ModnpkbJBbqgc=;
+        b=Yyqk2IBWBFrYpNwvpBjBPYG53Y4DEpqOZon/lGsxxRKtTx/3Ba5CDZlCnDKH4JUxuj
+         VaIC+DQjqcN8OxAKwKFse4f0ygHX1DxUXZV/Zq0QBC30bGt35Pc0kOGEYWOAcpn1XLD/
+         /kmsVA+b4wK90igmKAOAIFlL3gLm8zjab8oChavYen8CX7FqqVSgenHg936O4wdk5K2j
+         qCst8MiorD/A4Eojn2yrZg/4yTdApEhAMk4v9sMDsTDnK0TpWRasiJNeb/MCzZ8H/Tn2
+         +4GW1cPkAbQuMf5ZWRmmlzuYTQ17HtUkVLeiZD5ZmHjMgqTQKrJbmI//Ug9sIj4WMJFl
+         HURg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796905139; x=1797509939;
+        d=1e100.net; s=20260707; t=1796905564; x=1797510364;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cf3ey1RxdyjZHsql4/93LNVTwZvLd7q7ouseAOiJpxw=;
-        b=HZb7zkbGc4iI5PRBvA6E94uA17EFZ+ZHyinMCjDErJOjChGWz0kJfkURTIK91HiSuM
-         8LEl+2fj4+dz05OdrvP6oWhXfGhd13/1RZOFTQAxLm/RQ73v31GcGNjp10QkfHySsSof
-         OP36dGCfWr1BJ2/AD6uHdJXhMXMU3pcA/e+aIBAunr34F490mty0GvMUF4b0S3Sc3yrI
-         QLDrplQBDoi/mUUv/LspROQc2/QsWC8FV0VQVpGZrcynrPcH2jxbczmvFN7mRag+MXdb
-         tONRZ0oGYwV7PPh0o8pUInW/BOjcrhAUZwlKUp/j+q+/NSuefQ49Ibrb+y771H1u1rNx
-         i+kw==
-X-Forwarded-Encrypted: i=1; AL+hErEXCVUANb0K3hCF/bnAtDpQTcWv3maFOOyGKeOyP3x6a7jmS5++EJXwzm85AHwAPIRRqvqJjEo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/+FR3rNm9cFrxvAKmv49Jw/jP6rcXNv0rrcCUBpcHBzWj5i6MQ
-	G9R+rPGCQQDbAjzkIjC/Ch6hXw3+VdjqQzkV/ZM6iw3ZhmU+wuDrybwD
-X-Gm-Gg: AZFdTZcwFSu3nUj7gLpryULe3kznXbPppvgcaskzeCeWEYEeefC7hBwZI9JKTli38/M
-	8Kt//7Tta2vkJGr1lM4N2wfSeP/WCfk7ni3LtO2Qv1rhhYg+/TfQjR6kzLXX7rhDktilyg+0eWS
-	bLUYWOdzmd1MdLWHOgkexNY4A4KmvfdpcQGllRA5IRO3jhVjaWeEclbspPorQL8EOSBIS9S19gE
-	0CdwqU5du6qhQ9HGqKYpYjLSOeyg+3E240NYPZ4xjGKkQDEhfAiS5ND4NkbGeXdcbgPUCcezgxh
-	oyA1o2VuK0MbOIZzUJjM6Y47Nkvnc2eKDMLxNrAk+c1WEW6CoSerzktwpqlSzX4ardFSCTLtfC5
-	I2A9Ip9wn6R7xHnIhsoQALTThVIo0o5byiEIAIoOr308yI/PtOCjbI95h5O8Z4DVIMaYmoFbx70
-	uf07iqQXo7vuex/2rrc20wDrMX7+i+ilk/5RVC0lr8TXYX2K/n/9AZP8G1M2K4wdQegXvNAzjt0
-	Exv07Ay3DF22LaWrriKiNvIEXP9yxByl/z/VG++NkE0My7jvapQvN58vCWqVGSYoidcbJw0tukQ
-	cR0N/V988GhUQ9M/V1QnxiRK2HwTOe8d9W1FuOaXOAlGhW2PbAwXR764rOKBkzyxu2iMS90xjtn
-	c
-X-Received: by 2002:a05:701b:4181:10b0:1b5:10cf:c458 with SMTP id a92af1059eb24-1b5fe85cf94mr4973594c88.23.1796905138174;
-        Thu, 10 Dec 2026 04:18:58 -0800 (PST)
-Received: from pragnesh-TP14s5AMD.. ([2405:201:1007:22d6:1c55:12c1:2281:701d])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe689c7esm21998953c88.10.2026.12.10.04.18.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 04:18:57 -0800 (PST)
-From: Pragnesh Radadiya <pg.radadia@gmail.com>
-To: netfilter-devel@vger.kernel.org
-Cc: coreteam@netfilter.org,
-	pablo@netfilter.org,
-	fw@strlen.de,
-	phil@nwl.cc,
-	stable@vger.kernel.org,
-	Pragnesh Radadiya <pg.radadia@gmail.com>
-Subject: [PATCH nf v2 1/1] netfilter: xt_physdev: defer br_netfilter request to nft autoload
-Date: Thu, 10 Dec 2026 17:48:19 +0530
-Message-ID: <20261210121819.50452-2-pg.radadia@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210121819.50452-1-pg.radadia@gmail.com>
-References: <axqCemVzNU6gMov2@strlen.de>
- <20261210121819.50452-1-pg.radadia@gmail.com>
+        bh=sfl15xG2L5heBnQDAmPqGjFHmdxa48ModnpkbJBbqgc=;
+        b=qER2xZl1RysATEBkXZ5i9/bQ3n75zfdtOD0z2SYlOldJCJdkiTmxuL626NFdrfodAU
+         1+9p+7/s3q+OhEfobk69oGwdEwTUb4rT9SOiqyq0J1zlUGaIP0OqVB8lME3B7tEhsXXm
+         O5gfYyG31nTqdRF0KhjY9MHeOKXucEcU+UiSjUv1r1aBTd+ZcthIooTjatl6Gwi7XIia
+         iaL5kQUzK24fafOK87i+KqloLlUr0o+rD7lqF4u8GHoXX7y1HDlUvl6BmjHj0lFfo/zl
+         ZHl2OSwf0+uYvojr/bWQmXUzG3RH/PEKt66BvnNSM7438EGvXgUxraYn7ynX99Yc9K0e
+         yTpg==
+X-Gm-Message-State: APuU4Z8sjpSKa1e6thpO1rozE6uh6ap9QBsQazad3NOfbzwVgLSzW0Io
+	Yvh1StLWnGHzM3TCerOqd8Bijl+HV4NqS6K3YVtMqYtpCWnWOw4SKWjD6uw9koWNxiw=
+X-Gm-Gg: AZFdTZfnVHTq3js6+rCZ/D9jxfijs2N/xEHwgH+Tafi7dJS8wi3HCZ1VM//F0LWXC4Y
+	5pUsVFi10pbrxz9WiuVJGg/FZv2w/yxZ2DWlsl+QDnEP3T+aFDgH/cIOAg7Oj0phTZwO5GnFHB8
+	m9H23VaL81y9QY5ujkDseMXRntw9d2DZLMy7DusGM3miaxbD5dndfbsWdRn4TJDoRiIYW3smxw7
+	y1GCqjMejRcuN/iXHv0r7fikr4C7ZuGWf4BE+1iH+l+lROyWOL1sXKK7ZdiXZ6/3woeUtSL9ybz
+	6YBAVgH5JsPM4wXci95996eZwkGGCbkQJ5AonLso0Urubb58zlYR+A6AN1mtfcPy6B5uK+w1K98
+	3W7x+ZS4h0uFQ+LYOZKyF4hxJ7jY99nPmx9bW9Gu0vT5RoqrYWZYN8h2UDFeUTCHU4TXVTJ8pHc
+	y1GjkXdoSieP3oMzH0H/qEX6FKrJeOKAlFHtv3f0t+u1+/uPEAFuqgj94EyJV9UUod3D7t3S6FE
+	4Yl3i902ltkt1yCd6lj2Qzxt2TD1259ZNxba2BHv934ZTncX5O9WeRXf/cejq9B2sgFi8UFvhyl
+	hD+7znBpdbD7blxlyS/T8kxn6OviN0VpdsgwGjcM8s7muQMtexirYg0yvNRsi/Kkz9B581Tcf1U
+	XoWbbGZESe7aWJtBCuleD6nrxfES2eQHCONwZrVtrjXFyP1Z/Ypc9l+5EHlAn6BiVORMJ0HWkdj
+	A3moD9GIM2KLEleKvnxJY=
+X-Received: by 2002:a05:690c:7107:b0:8b4:cbe3:292 with SMTP id 00721157ae682-8b748566063mr13434457b3.4.1796905564485;
+        Thu, 10 Dec 2026 04:26:04 -0800 (PST)
+Received: from mando.xantu-atlas.ts.net ([2600:1006:b06e:3429:3008:2ff2:3872:bb61])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366ceb7esm23312857b3.33.2026.12.10.04.26.02
+        for <stable@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 04:26:03 -0800 (PST)
+From: Jorge Barnaby <jorge.barnaby@gmail.com>
+To: 
+Cc: stable@vger.kernel.org
+Subject: [PATCH 1/1] PCI/ASPM: Release a bridge's link state when the bridge is removed
+Date: Wed,  9 Dec 2026 23:31:10 -0500
+Message-ID: <20261210122521.17130-2-jorge.barnaby@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210122521.17130-1-jorge.barnaby@gmail.com>
+References: <20261210122521.17130-1-jorge.barnaby@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,118 +100,142 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-physdev_mt_check() calls request_module("br_netfilter") from its
-->checkentry() callback.  nft_compat runs that callback with the
-nf_tables commit_mutex held, so the synchronous request waits for
-modprobe while holding the mutex.
+A pcie_link_state describes the link between a bridge and the bus below
+it.  It is released when the pci_dev of function 0 on that bus is
+removed: pcie_aspm_exit_link_state() matches the device against
+link->downstream.  If that never happens, the link state outlives the bus
+it describes.  It stays on the global link_list while the bridge is
+destroyed, and a later pcie_update_aspm_capable() walks it and
+dereferences link->pdev->subordinate after pci_remove_bus_device() has
+cleared the pointer.  That walk runs for every removal under the same
+root, so one leftover link state is enough to take the machine down.
 
-br_netfilter_init() registers a netdevice notifier, which takes
-rtnl_lock().  A concurrent netdevice event, for example a device
-rename, holds rtnl_lock() and calls nf_tables_netdev_event(), which
-waits for the same commit_mutex.  The result is a three-way deadlock:
+Reap the bridge's own link state in pci_remove_bus_device(), after its
+children are gone and before its bus is released.  At that point the
+bridge is still valid, so the link state cannot outlive its pdev however
+it was left behind; log it, because reaching the hook means the normal
+function-0 path missed it.
 
-  iptables-nft: commit_mutex -> request_module -> wait for modprobe
-  modprobe:     br_netfilter_init -> rtnl_lock -> wait for RTNL
-  rename:       rtnl_lock -> nf_tables_netdev_event -> commit_mutex
+Observed on a MacPro6,1 with an Apple Thunderbolt Display.  Hibernate
+(S4) is the only sleep state there; pciehp tears the display's bridge
+tree down after a resume and the box oopses in the pciehp IRQ thread:
 
-Reuse the existing xt_LOG pattern.  When br_netfilter is built as a
-module, physdev_mt_check() marks the probe as done and returns -ENOENT
-to the compat layer.  __nft_match_init() maps "physdev" to
-"br_netfilter", calls nft_request_module() and returns -EAGAIN, so
-nfnetlink aborts the batch with NFNL_ABORT_AUTOLOAD, drops
-commit_mutex, attempts to load the module and replays the batch.  In
-the reproducer, the triggering batch commits after br_netfilter is
-initialised.
+  BUG: kernel NULL pointer dereference, address: 0000000000000028
+  #PF: supervisor read access in kernel mode
+  CPU: 0 PID: 132 Comm: irq/46-pciehp
+  RIP: 0010:pcie_update_aspm_capable+0xae/0x120
+  Call Trace:
+   pcie_aspm_exit_link_state+0xfd/0x150
+   pci_remove_bus_device+0x112/0x170
+   pciehp_unconfigure_device+0x1a7/0x210
+   pciehp_disable_slot+0x66/0x100
+   pciehp_handle_presence_or_link_change+0x73/0x380
+   pciehp_ist+0x1bd/0x1d0
+  note: irq/46-pciehp[132] exited with irqs disabled
+  Fixing recursive fault but reboot is needed!
 
-The probe flag has to be set before returning -ENOENT: the replay
-calls ->checkentry() again, and a further -ENOENT would fail the
-batch once the completed module request makes nft_request_module()
-return 0.  As with the existing one-shot probe, a failed module
-load does not prevent a later rule from being accepted.  Since the
-flag is global and transactions are per-netns, a concurrent batch
-can also commit during the module-load window.
+The faulting instruction is the second loop of
+pcie_update_aspm_capable():
 
-The legacy ip_tables, ip6_tables and ebtables paths are unchanged:
-they zero-initialise struct xt_mtchk_param, so nft_compat is false and
-the synchronous probe is kept.  A built-in br_netfilter also keeps
-using request_module(), where a missing module is harmless.
+  mov 0x0(%rbp),%rax     ; link
+  mov 0x18(%rax),%r13    ; link->pdev->subordinate == NULL
+  mov 0x28(%r13),%rbx    ; &subordinate->devices  -> CR2 = 0x28
 
-Tested with a QEMU reproducer against netfilter/nf.git 6902a2bb7
-(7.4.0-rc5+) and against mainline 07aa4b02beee4a (7.4.0-rc6+): without
-the change three tasks deadlock, with it the batch aborts, a concurrent
-netdevice rename completes while modprobe runs, and the rule commits once
-br_netfilter is live.  The iptables legacy path was re-tested on both and
-still inserts the rule.  CONFIG_MODULES=n was compile-tested only, and
-only the NETDEV_CHANGENAME event was used to trigger the inversion.
-
-AI assistance: the bug analysis, reproducer and patch draft were
-produced with an AI coding assistant (DeepSeek V4.1 Flash Free via
-OpenCode), starting from the Bugzilla report and the netfilter
-sources.  A later review with GPT-5.6 Luna via OpenCode, using the patch
-and kernel sources, corrected the changelog and Fixes tag; no code
-was changed.  The submitter reviewed and tested the code.
-
-Fixes: 8e2f311a6849 ("netfilter: physdev: relax br_netfilter dependency")
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221013
-Cc: stable@vger.kernel.org
-Signed-off-by: Pragnesh Radadiya <pg.radadia@gmail.com>
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Jorge Barnaby <jorge.barnaby@gmail.com>
 ---
- net/netfilter/nft_compat.c | 18 +++++++++++++++++-
- net/netfilter/xt_physdev.c | 15 +++++++++++++++
- 2 files changed, 32 insertions(+), 1 deletion(-)
+ drivers/pci/pci.h       |  2 ++
+ drivers/pci/pcie/aspm.c | 44 +++++++++++++++++++++++++++++++++++++++++
+ drivers/pci/remove.c    |  1 +
+ 3 files changed, 47 insertions(+)
 
-diff --git a/net/netfilter/nft_compat.c b/net/netfilter/nft_compat.c
-index 88ddaf47f5..a1105b43a4 100644
---- a/net/netfilter/nft_compat.c
-+++ b/net/netfilter/nft_compat.c
-@@ -558,7 +558,23 @@ __nft_match_init(const struct nft_ctx *ctx, const struct nft_expr *expr,
- 
- 	nft_match_set_mtchk_param(&par, ctx, match, info, &e, proto, inv);
- 
--	return xt_check_match(&par, size, proto, inv);
-+	ret = xt_check_match(&par, size, proto, inv);
-+	if (ret < 0) {
-+		if (ret == -ENOENT) {
-+			const char *modname = NULL;
-+
-+			if (strcmp(match->name, "physdev") == 0)
-+				modname = "br_netfilter";
-+
-+			if (modname &&
-+			    nft_request_module(ctx->net, "%s", modname) == -EAGAIN)
-+				return -EAGAIN;
-+		}
-+
-+		return ret;
-+	}
-+
-+	return 0;
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index 77efa4c5c..8ab417249 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -1145,6 +1145,7 @@ void pci_restore_aspm_l1ss_state(struct pci_dev *dev);
+ void pcie_aspm_remove_cap(struct pci_dev *pdev, u32 lnkcap);
+ void pcie_aspm_init_link_state(struct pci_dev *pdev);
+ void pcie_aspm_exit_link_state(struct pci_dev *pdev);
++void pcie_aspm_remove_bridge(struct pci_dev *bridge);
+ void pcie_aspm_pm_state_change(struct pci_dev *pdev, bool locked);
+ void pcie_aspm_powersave_config_link(struct pci_dev *pdev);
+ void pci_configure_ltr(struct pci_dev *pdev);
+@@ -1154,6 +1155,7 @@ void pcie_encode_t_power_on(u32 t_power_on_us, u8 *scale, u8 *value);
+ static inline void pcie_aspm_remove_cap(struct pci_dev *pdev, u32 lnkcap) { }
+ static inline void pcie_aspm_init_link_state(struct pci_dev *pdev) { }
+ static inline void pcie_aspm_exit_link_state(struct pci_dev *pdev) { }
++static inline void pcie_aspm_remove_bridge(struct pci_dev *bridge) { }
+ static inline void pcie_aspm_pm_state_change(struct pci_dev *pdev, bool locked) { }
+ static inline void pcie_aspm_powersave_config_link(struct pci_dev *pdev) { }
+ static inline void pci_configure_ltr(struct pci_dev *pdev) { }
+diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
+index b039b57f8..d86dc1eb1 100644
+--- a/drivers/pci/pcie/aspm.c
++++ b/drivers/pci/pcie/aspm.c
+@@ -1375,6 +1375,50 @@ static void pcie_update_aspm_capable(struct pcie_link_state *root)
+ 	}
  }
  
- static int
-diff --git a/net/netfilter/xt_physdev.c b/net/netfilter/xt_physdev.c
-index a388881c68..33f88e4c00 100644
---- a/net/netfilter/xt_physdev.c
-+++ b/net/netfilter/xt_physdev.c
-@@ -134,6 +134,21 @@ static int physdev_mt_check(const struct xt_mtchk_param *par)
++/**
++ * pcie_aspm_remove_bridge - drop a bridge's link state before its bus goes
++ * @bridge: bridge whose subordinate bus is about to be released
++ *
++ * A link state normally goes away when the pci_dev of function 0 on the
++ * bus below @bridge is removed.  If that did not happen, the link state
++ * would outlive the bus it describes: it stays on the global link_list
++ * while @bridge is destroyed, and later walks of link_list dereference
++ * link->pdev->subordinate after pci_remove_bus_device() cleared it.
++ *
++ * Reap it here, while @bridge is still valid, so that no link state
++ * outlives the bridge that owns it.
++ */
++void pcie_aspm_remove_bridge(struct pci_dev *bridge)
++{
++	struct pcie_link_state *link, *root, *parent_link;
++
++	link = bridge->link_state;
++	if (!link)
++		return;
++
++	down_read(&pci_bus_sem);
++	mutex_lock(&aspm_lock);
++
++	link = bridge->link_state;
++	if (link) {
++		root = link->root;
++		parent_link = link->parent;
++
++		pci_info(bridge, "ASPM: freeing leftover link state\n");
++
++		list_del(&link->sibling);
++		free_link_state(link);
++
++		if (parent_link) {
++			pcie_update_aspm_capable(root);
++			pcie_config_aspm_path(parent_link);
++		}
++	}
++
++	mutex_unlock(&aspm_lock);
++	up_read(&pci_bus_sem);
++}
++
+ /* @pdev: the endpoint device */
+ void pcie_aspm_exit_link_state(struct pci_dev *pdev)
+ {
+diff --git a/drivers/pci/remove.c b/drivers/pci/remove.c
+index e711ac1d4..fc5724a4d 100644
+--- a/drivers/pci/remove.c
++++ b/drivers/pci/remove.c
+@@ -104,6 +104,7 @@ static void pci_remove_bus_device(struct pci_dev *dev)
+ 					 &bus->devices, bus_list)
+ 			pci_remove_bus_device(child);
  
- 	if (!brnf_probed) {
- 		brnf_probed = true;
-+
-+		/*
-+		 * The nftables compat layer runs ->checkentry() with the
-+		 * nf_tables commit_mutex held.  Waiting for modprobe there
-+		 * deadlocks: br_netfilter_init() takes rtnl_lock(), while a
-+		 * concurrent netdevice event holds rtnl_lock() and waits for
-+		 * the same commit_mutex.  Return -ENOENT so that nft_compat
-+		 * defers the module request to the nfnetlink autoload path,
-+		 * which drops commit_mutex, loads the module and replays the
-+		 * batch.  brnf_probed must be set first: the replay calls us
-+		 * again and has to let the rule through.
-+		 */
-+		if (IS_MODULE(CONFIG_BRIDGE_NETFILTER) && par->nft_compat)
-+			return -ENOENT;
-+
- 		request_module("br_netfilter");
++		pcie_aspm_remove_bridge(dev);
+ 		pci_remove_bus(bus);
+ 		dev->subordinate = NULL;
  	}
- 
+-- 
+2.56.1
+
