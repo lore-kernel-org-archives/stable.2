@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796921315;
-	b=lHf52jdQZ8q9lnVu/m7AUDAZPxhACNE07W25QYYNZ0NuL61pkB5lxnBrLKzoTWdOChPH
-	 TdUB1ihIqhjNAlxt2zpb2DRbKhsWCzvs99alpHbHby1d1FD2Dv44uzzrCN10ShhUoaaan
-	 F6THGJyngfRT9QJEUPmHyKFRH5GFvnZVn//OJ/YPMdhHqDqweYlTopYs3e1iScuk/2Qf/
-	 W8IamqA+lk+rEIXnRdsgvz+rnBTSFxHDpNfUpUeh18RA2N/w8wx5UKJJqYODo4eof76EJ
-	 Dl4Of9QRPXVoFX0xLJeGij+QLAeUujKKaSQXx4stiqIJ8o+HCvtP1eJ42zU0eKWyCOQ==
+	b=3ePhvbv8/yenPXMoErrCxkz4D1XKcHsjur/8ZDj+cGar44ayB+9btcTSLaypbVuKr26+
+	 04vUCp+QrrBMpKXO2dbwOpsVOQ9/Lp2VfU7G7EA3x+bdY36BNjzO+/ihthC+XgqDdVl7p
+	 bobPuRmyM15WYBAlz1YEFb+bI3o+0dXeT1kfHQCXXLVD+alk1VGPWF9f/wZ14vj7H9wCc
+	 Vxr90iaGIDr60jc/GyDnPiHTPPFE9CCMYmhzufaM4Jfx3pyv2wdWGdXhL5LesBnS8xBFD
+	 g8Db47zts8XCq1ERE9anqPhY0mQSsPDyNHoFhP37hiX2JuoPpmUmqcM+qWj5+bQs3KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796921315;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=g1WB9NeDVdBm5Wzyiz6frT8MWfzOavRPopj034WFyz4=;
-	b=Q9W6Ak7Oob0rWlUR8pwSc0q4/mZDkAxAWTN1IkOeiuFjvj8kRS6cFWGalU5XWXSPhaog
-	 POKn98fel1Kbnf+116ceKdWp1boh05w2PTrYsU8Ks5OfdFe9GbmwYrVk9HQYbV/+iRyxA
-	 Kq2D+DdXedgC3zk7zihAVlfXUabPBxslHftL8fX9T6orA54DsQWZv20P7FQJA0C8XJqi3
-	 juyPQJqc7m2DT+M5deKI6s0QOLe+/A2IQvUv01ack8S8u5Uhs54+N4b03NY+ypIkWr+KD
-	 x0LR6eiEgf/8mv2JAmY7swz19ICBSFk4QHmGSfGXP07WMIlehpTPyYrgYKpUBFAFzMQ==
+	bh=Bnxo3XSfFYSezJvU+GTROKz1eXLCuP5jLWIdjKbJLAs=;
+	b=FXT4DHyLw1JIPPVYt9dMBNxeZnQum6vq4D2+TqLJm89Rh+oIad2bUu0pEIxPXMyYvC4n
+	 jclxy9mR17Nb5i7CKwb7n7VFtrdTHbJRtmf/TLmQr0RCo3JEk+9zIuXpJILgJ/lNSgUqN
+	 7d+0Z5XE7eZhJd+hEeiWXuou3pgn7QbPNAZQjuAV/ZgW4NolWPAwEkXH8+XdDk2wuv6LH
+	 +dptBq07lLHnK6noqMSAsHK6rIoh6c3lT3YuD6syRu9418vzs/sv4W0beQoU+ZSQL27jl
+	 yiUbE5tO3vQ9o3fR/U78/fXpvCETy+p7pcpc6ScV1s5VVs06HXKbZ5uebWdyW0wbMUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=h5gkiAK1;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Qj7y0UcW;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=rXoH0gGy;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="mX3LXvJ/";
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8252606A327;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE21C606A329;
 	Thu, 10 Dec 2026 16:48:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8252606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE21C606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=h5gkiAK1;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Qj7y0UcW
-Date: Thu, 10 Dec 2026 16:48:32 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=rXoH0gGy;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=mX3LXvJ/
+Date: Thu, 10 Dec 2026 16:48:33 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
 	s=2020; t=1796921313;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
@@ -43,12 +43,12 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=g1WB9NeDVdBm5Wzyiz6frT8MWfzOavRPopj034WFyz4=;
-	b=h5gkiAK1MPKisKfkcQ1YkQKyKGGwBSAkDoWaj85m5T3VT5fLmsCMJ8HanLoSDlFuz9JU8Q
-	SSS1bx2u+XX5YEITzpdMgdHvcZ5k4HhjjcfQgcyRSTaG+YO5gOI8AJvF9lpE0G9+puS34V
-	3WbW+YquOtrQsRm6Fra9wXaijEPs4ga3DFg1ljp6lS9YEomdzv2s6BNjDf8vUFsAmxBcYH
-	KE/b0O370fXpy1MXDjnj3zrG/JkTYNVDwPnTwBPdFtXZNkHrw6TDmTYASyIFeLRK8a8WVp
-	aEtvzOvU4DQHYzZgTO9eyYPJdT9qsp06XYSdj+l5rucW8yNUcrw9pslsSeAtKw==
+	bh=Bnxo3XSfFYSezJvU+GTROKz1eXLCuP5jLWIdjKbJLAs=;
+	b=rXoH0gGyyWfPQnwNmjAni5LNidHMlDhGsuNl6CQEM8qwbratWHRA1bHbwmr+M2epBuzoxg
+	fqCnENGT6XxTeMccAry8GS1I2gInkEst8l4LKMVY2hnZZ3KdWSu20/tFfidQOZs/ySITrk
+	McBgHnAP3VjNjhFJMRp3cs37MkAVUsFxNewfSmrBwwLA+drNy7jojUEG9PbUaqZAufqcw6
+	AAicBn2L/iV/2nle5jFrdYqb3PUM3chvP5MxG180iann7Q5rs3FzwVcCNy0XspYDOBQCjR
+	O9iBCnO2qkHTtOiIjxoZcgl+jWX8+Inry0bQ7fAD8OWZTmYW8Cfh07bcd4X1mw==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
 	s=2020e; t=1796921313;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
@@ -56,21 +56,21 @@ DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=g1WB9NeDVdBm5Wzyiz6frT8MWfzOavRPopj034WFyz4=;
-	b=Qj7y0UcWDVHj06Wa8es3lrWL8oANwRzWkYKp4k6xKC+UuPQB0eNdelokX98GHbBc/Ro1a8
-	sKXSIyZo3YKTEwAw==
+	bh=Bnxo3XSfFYSezJvU+GTROKz1eXLCuP5jLWIdjKbJLAs=;
+	b=mX3LXvJ/0Hh8IhzgJ2UYHoqISxUi8TjAZPXgyxBYsikv291Mk45C2z+d0ge1ktLIRL3eh3
+	CE/CozZfMj32lsAw==
 From: "tip-bot2 for Sascha Bischoff" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: irq/drivers] irqchip/gic-v5: Retain the ITT when device
- invalidation times out
-Cc: Fuad Tabba <fuad.tabba@linux.dev>,
- Sascha Bischoff <sascha.bischoff@arm.com>, Thomas Gleixner <tglx@kernel.org>,
+Subject: [tip: irq/drivers] irqchip/gic-v5: Release ITS MMIO region on DT
+ probe failure
+Cc: Sascha Bischoff <sascha.bischoff@arm.com>,
+ Thomas Gleixner <tglx@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
  Lorenzo Pieralisi <lpieralisi@kernel.org>, stable@vger.kernel.org,
  x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261209-host_gicv5_fixes-v5-10-1adf97b363aa@arm.com>
-References: <20261209-host_gicv5_fixes-v5-10-1adf97b363aa@arm.com>
+In-Reply-To: <20261209-host_gicv5_fixes-v5-9-1adf97b363aa@arm.com>
+References: <20261209-host_gicv5_fixes-v5-9-1adf97b363aa@arm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,7 +80,7 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179692131262.3158169.16457094645870626036.tip-bot2@tip-bot2>
+Message-ID: <179692131318.3158169.4754118828833353170.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -90,112 +90,66 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the irq/drivers branch of tip:
 
-Commit-ID:     967f573e53e626fcf75512d9ab69bfb9d24c8f65
-Gitweb:        https://git.kernel.org/tip/967f573e53e626fcf75512d9ab69bfb9d24=
-c8f65
+Commit-ID:     06960c6091887116b001de463a7610669f2feb96
+Gitweb:        https://git.kernel.org/tip/06960c6091887116b001de463a7610669f2=
+feb96
 Author:        Sascha Bischoff <sascha.bischoff@arm.com>
-AuthorDate:    Wed, 09 Dec 2026 16:41:03=20
+AuthorDate:    Wed, 09 Dec 2026 16:41:02=20
 Committer:     Thomas Gleixner <tglx@kernel.org>
 CommitterDate: Thu, 10 Dec 2026 16:21:02 +01:00
 
-irqchip/gic-v5: Retain the ITT when device invalidation times out
+irqchip/gic-v5: Release ITS MMIO region on DT probe failure
 
-Device registration publishes a DTE pointing to the new ITT before
-invalidating the ITS device cache. If invalidation times out, clearing
-the DTE in memory does not guarantee that the ITS has discarded a
-cached reference to the ITT, and hence the hardware could still try
-and access the memory. Freeing the ITT on that path can therefore
-leave the ITS accessing memory that has been reallocated.
+of_io_request_and_map() reserves the ITS configuration frame region.
+If ITS initialisation fails after mapping it, the error path only
+unmaps the registers and leaves the region reserved.
 
-Device teardown has the same problem: it frees the ITT even when the
-invalidation issued after clearing the DTE fails to complete in the
-specified timeout.
-
-Retain the ITT on either failure path. Continue returning the
-invalidation error, and free the ITT during teardown only after
-successful completion. This deliberately retains memory on hardware
-failure because a timeout does not cancel the operation or establish
-that cached references are gone.
+Keep the resource description and release the region on that path.
 
 Fixes: 57d72196dfc85 ("irqchip/gic-v5: Add GICv5 ITS support")
-Reported-by: Fuad Tabba <fuad.tabba@linux.dev>
 Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
 Signed-off-by: Thomas Gleixner <tglx@kernel.org>
 Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20261112145814.853424-1-fuad.tabba@linux.dev
-Link: https://patch.msgid.link/20261209-host_gicv5_fixes-v5-10-1adf97b363aa@a=
-rm.com
+Link: https://patch.msgid.link/20261209-host_gicv5_fixes-v5-9-1adf97b363aa@ar=
+m.com
 ---
- drivers/irqchip/irq-gic-v5-its.c | 29 +++++++++++++++++++++++++++--
- 1 file changed, 27 insertions(+), 2 deletions(-)
+ drivers/irqchip/irq-gic-v5-its.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/drivers/irqchip/irq-gic-v5-its.c b/drivers/irqchip/irq-gic-v5-it=
 s.c
-index e6b3994..59892cc 100644
+index ab66bd0..e6b3994 100644
 --- a/drivers/irqchip/irq-gic-v5-its.c
 +++ b/drivers/irqchip/irq-gic-v5-its.c
-@@ -11,6 +11,7 @@
- #include <linux/iommu.h>
- #include <linux/init.h>
- #include <linux/kernel.h>
-+#include <linux/kmemleak.h>
- #include <linux/msi.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
-@@ -165,6 +166,23 @@ static void gicv5_its_free_itt(struct gicv5_its_dev *its=
-_dev)
- 		gicv5_its_free_itt_two_level(its_dev);
- }
+@@ -1188,6 +1188,7 @@ out_free_node:
+ static int __init gicv5_its_init(struct device_node *node)
+ {
+ 	void __iomem *its_base;
++	struct resource res;
+ 	int ret, idx;
 =20
-+/* The ITS may still reference these allocations after its_dev is freed. */
-+static void gicv5_its_itt_not_leak(struct gicv5_its_dev *its_dev)
-+{
-+	unsigned int i;
-+
-+	if (!its_dev->itt_cfg.l2itt) {
-+		kmemleak_not_leak(its_dev->itt_cfg.linear.itt);
-+		return;
-+	}
-+
-+	for (i =3D 0; i < its_dev->itt_cfg.l2.num_l1_ents; i++)
-+		kmemleak_not_leak(its_dev->itt_cfg.l2.l2ptrs[i]);
-+
-+	kmemleak_not_leak(its_dev->itt_cfg.l2.l2ptrs);
-+	kmemleak_not_leak(its_dev->itt_cfg.l2.l1itt);
-+}
-+
- static int gicv5_its_create_itt_linear(struct gicv5_its_chip_data *its,
- 				       struct gicv5_its_dev *its_dev,
- 				       unsigned int event_id_bits)
-@@ -540,8 +558,9 @@ static int gicv5_its_device_register(struct gicv5_its_chi=
-p_data *its,
-=20
- 	ret =3D gicv5_its_device_cache_inv(its, its_dev);
- 	if (ret) {
-+		/* The ITS may still have a cached reference to the ITT. */
- 		its_write_table_entry(its, dte, 0);
--		gicv5_its_free_itt(its_dev);
-+		gicv5_its_itt_not_leak(its_dev);
- 		return ret;
+ 	idx =3D of_property_match_string(node, "reg-names", "ns-config");
+@@ -1196,6 +1197,11 @@ static int __init gicv5_its_init(struct device_node *n=
+ode)
+ 		return -ENODEV;
  	}
 =20
-@@ -570,9 +589,15 @@ static int gicv5_its_device_unregister(struct gicv5_its_=
-chip_data *its,
- 	its_write_table_entry(its, dte, 0);
-=20
- 	ret =3D gicv5_its_device_cache_inv(its, its_dev);
-+	if (ret) {
-+		gicv5_its_itt_not_leak(its_dev);
++	/* Save the region to release if ITS setup fails after mapping it. */
++	ret =3D of_address_to_resource(node, idx, &res);
++	if (ret)
 +		return ret;
-+	}
 +
-+	/* Only release the ITT once the ITS has discarded its references. */
- 	gicv5_its_free_itt(its_dev);
+ 	its_base =3D of_io_request_and_map(node, idx, of_node_full_name(node));
+ 	if (IS_ERR(its_base)) {
+ 		pr_err("%pOF: unable to map GICv5 ITS_CONFIG_FRAME\n", node);
+@@ -1212,6 +1218,7 @@ static int __init gicv5_its_init(struct device_node *no=
+de)
 =20
--	return ret;
-+	return 0;
+ out_unmap:
+ 	iounmap(its_base);
++	release_mem_region(res.start, resource_size(&res));
+ 	return ret;
  }
 =20
- /*
