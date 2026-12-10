@@ -1,72 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891505;
-	b=4TYWs6NvU14R8BVQvz4cK5+6dLTFd6vLGd3OTtoXfuRyk0T4VF/pNE+H5nkKrMrUAK3x
-	 1AyNAXC3h47uoORrNlWH2c69WScQjFMtdOxg5dORteZjPOOCmp1pnvjViPUOZzX/M6l7e
-	 kHzoZgE4HDae5d+8MhHgb4LLgxBLEczjvmek7xREmdKCNW2mUE0CIVGSd6VUDjwZoYKwr
-	 vkFHxKCwwQUOS1UBIDex6eAIs++ZN5SoutGYYM4UvgLuryhLcf1/3xZemE7s1ntRjhl10
-	 d5Leo6TKg+88SXm+2ZkQozYt9SFrzc9bwn8aTSt/BqyYwOML+uD3RTu3Qlu9JxJYa+A==
+	t=1796891599;
+	b=T/rXDf5sI93Moz0vP+Bye3wHNCdFGEkgwXBA5zDAPBJRpoVgW5GYwq02DaidzxDrkOEg
+	 c4upsisSJrUDb3Su3o7keqm9ijif7o8o1vshl0ZIagu7UEyKEqPYS/6gs/aKc3rRMaY6d
+	 +pRUUtaQRbiImblnnS8KfAnxtVQuFQEv6Z6y4VnlWT3zo4hqACa2+pI+epn1M8W1eEeox
+	 8lu57R8/GKfYxw9Uc2K/WwtB9mvu1bcqYODmkTrd8OCU9W7ABa7DWkNCf80eP3FJUPEJj
+	 t3w02lo3NpvpyyoG9CzIpfNixhQ7jUBnsyxmhcQ+SNsTjPx4KttJNdXJkLJBhEnnLPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891505;
-	h=DMARC-Filter:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=RH36KhHc9qSjPs++bgCtKUH6bUBtOiprhlTi/0TYeF0=;
-	b=MUJyC/NLFv/3h6qYAQefEsWA8IgGTiwGpYVTnP9PjdWBAPhDzZWSIxdlGxC7/ruszw55
-	 0p6F6yZyH6UqxUlnV9e8c3RL7/txVa9NCgIB2wiIqm6Hl3xTdrqADvjVlHR9pFD155b4k
-	 INP2Dh2C4uFJKDjmT0pvYHG1nfhccpyRlij8Dc1bDkbOKjrn4i9MLvA3uqwnNSphy7vrb
-	 9OR/X1swqQaPHxZEwxrp+SBCzDxsCsFGh/KKnpf4uBfyOfQiVp9uJ+j6T5w1hPZ1X4hp7
-	 E/PGT7jp/1ru4qg3wLWP5ve+eu2e90mihs87dLJDZD5l3T6ZROheaMaA3c2gvi5nTyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891599;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RWGXcYZmZeFBh5PKG2XzQqC9iSxY6zt0SFEZ6HtK37k=;
+	b=O3ZM4SsADGioDAyjGleivxc1fJc2U7cY39q6f3/yE2MtlCg8xAK9HQm++bQILABe3W//
+	 h9Lx7QeP6x9dvIXBnXdjmkYaG2pR1nYaewrWDjRsP/mUnDn36VjVkpCwS56/TC0rFirQo
+	 GVH8K1mtlN6b7zGN87Gou+IiivN1IbemHLSvE55YeNtxVdCNY9ypd3B3nQhVFeYW8zI22
+	 SMuZk0R5YDtBRN0yfH0B1tMymjhHszR32Bn6mbKSuX4a8ROrVITFP/zMz9yy2ncw2PucC
+	 /v3zZXpCRMNzMW5TN28H6oOxUeqydrpZqKc08W6VSPXSaPX1+NYFJPvA3R9eIYN3k5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=korsgaard.com;
-	spf=pass smtp.mailfrom=korsgaard.com;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=x1ztbRVk;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TP34IWhz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 796E3606A33F
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:31:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 796E3606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=korsgaard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=korsgaard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816B0606A338;
+	Thu, 10 Dec 2026 08:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=x1ztbRVk
-DKIM-Signature: a=rsa-sha256; b=x1ztbRVk8p3md8h6/L2F4NHqwkoBKuj8Rx9NJeKP0Ha8+GbNIERxNSM+dn9nMf7YkTku7aRjbHfGJHQl0RcUNO7MTLaH99tFMcRalH+p1ogTbRC7LNfzzV90fQWAyDCu1Zrih55kQYhEgMJevCezYs/LaGuttKJ59Ga0I9j1p5HBGUVJKttkgGmRnkHwO7exI12iwEpdVGJ5m1ySAoOOvm6KLGfVGalUlKpvLRuP+Juds9Er6JVSD1I343T1J6GmP8rj1mqZ6mSPBFQ/ljouaE9yMj7KMzzn85jvnEHTyLlFNY4kewjT/oS3BFAATywGHpog5a1h8yLShKKXPSGKZw==; s=purelymail2; d=purelymail.com; v=1; bh=f+VWjPC3eyzVse3QdihbXu/92XRQe/PMBEypdwrbVMs=; h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 21632:4007:null:purelymail
-X-Pm-Original-To: stable@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1007661824;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Thu, 10 Dec 2026 08:31:08 +0000 (UTC)
-Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
-	(envelope-from <peter@korsgaard.com>)
-	id 1xbZYR-00000002icK-14oS;
-	Thu, 10 Dec 2026 09:31:07 +0100
-From: Peter Korsgaard <peter@korsgaard.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Jiri Kosina <jikos@kernel.org>,  Benjamin Tissoires
- <bentiss@kernel.org>,  Filipe =?utf-8?Q?La=C3=ADns?= <lains@riseup.net>,
-  Bastien Nocera
- <hadess@hadess.net>,  Ping Cheng <ping.cheng@wacom.com>,  Jason Gerecke
- <jason.gerecke@wacom.com>,  Viresh Kumar <vireshk@kernel.org>,  Johan
- Hovold <johan@kernel.org>,  Alex Elder <elder@kernel.org>,  Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>,  Sasha Levin
- <sashal@kernel.org>,  "Mario Limonciello (AMD)" <superm1@kernel.org>,
-  Kwok Kin Ming <kenkinming2002@gmail.com>,  linux-input@vger.kernel.org,
-  linux-kernel@vger.kernel.org,  linux-usb@vger.kernel.org,
-  greybus-dev@lists.linaro.org,  linux-staging@lists.linux.dev,
-  bpf@vger.kernel.org,  stable@vger.kernel.org,  Jiri Kosina
- <jkosina@suse.com>
-Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
-In-Reply-To: <20260601083642.908433-3-lee@kernel.org> (Lee Jones's message of
-	"Mon, 1 Jun 2026 09:36:11 +0100")
-References: <20260601083642.908433-1-lee@kernel.org>
-	<20260601083642.908433-3-lee@kernel.org>
-Date: Thu, 10 Dec 2026 09:31:07 +0100
-Message-ID: <877bhhy1tg.fsf@dell.be.48ers.dk>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TP34IWhz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07ECB1F00A04;
+	Thu, 10 Dec 2026 08:33:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796891599;
+	bh=RWGXcYZmZeFBh5PKG2XzQqC9iSxY6zt0SFEZ6HtK37k=;
+	h=From:To:Cc:Subject:Date;
+	b=TP34IWhzrQYirF9zSpHt0XJz4ANt9oQjVV2vHbLrl3+14PBHTifyN+RsWygKAovzy
+	 IZV8Np/CsCVBwg7rjBiDShH0nTYm7ncPksmNEOhTOQ7WafYTTqQ28oIPyxsSE20Ig4
+	 DG5T/QRkUlY3fkqrZkNiDc0eeIm58VLdzL7jX3PHZNMBZUr1zsrrGLmTaUdZUPLqBG
+	 Bl1Qs9KpbRIQnfziS87n4U144AMbpEHA7iSpxNDhzDD0Rn+Nm+CQYiutzKEouWgRga
+	 g91DRbam8KHLxobHHr7skZUTKb+A2nRK3eqOYNfZsjkuerjMGVC1WwvaZ8iJWsTisx
+	 c26Sk+BfFhfdg==
+From: Eric Biggers <ebiggers@kernel.org>
+To: linux-crypto@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Olivia Mackall <olivia@selenic.com>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Imre Kaloz <kaloz@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Eric Biggers <ebiggers@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] hwrng: ixp4xx - Remove driver providing no entropy
+Date: Thu, 10 Dec 2026 00:31:59 -0800
+Message-ID: <20261210083159.82775-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc0.2.g460126620f
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,37 +61,182 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
->>>>> "Lee" == Lee Jones <lee@kernel.org> writes:
+Per the "Intel IXP45X and Intel IXP46X Product Line of Network
+Processors Developer's Manual"
+(https://www.intel.com/content/dam/www/public/us/en/documents/manuals/ixp45x-ixp46x-developers-manual.pdf),
+the IXP45x/46x RNG is a purely digital PRNG with no physical entropy
+source (Sections 2.1.19 and 24.1).
 
- > From: Benjamin Tissoires <bentiss@kernel.org>
- > [ Upstream commit 206342541fc887ae919774a43942dc883161fece ]
+It uses a 128-bit linear feedback shift register fed by a second
+deterministic 42-bit shift register, described as a PN (pseudo-noise)
+sequence generator with maximal period 2^42 - 1, shifting into a
+16-word (64-byte) FIFO (Section 2.1.19).
 
- > hid_input_report() is used in too many places to have a commit that
- > doesn't cross subsystem borders. Instead of changing the API, introduce
- > a new one when things matters in the transport layers:
- > - usbhid
- > - i2chid
+On power-on reset, the FIFO pointers and all internal flip-flops outside
+the FIFO are initialized, and after reset clears the unit initializes
+itself and begins filling the FIFO (Section 24.4).  The hardware exposes
+only a single read-only FIFO register with no control, seeding, status,
+or health-check registers (Sections 24.1 and 24.2).
 
- > This effectively revert to the old behavior for those two transport
- > layers.
+Consequently, as documented, it provides no true entropy at all.  After
+power-on reset, it deterministically fills its 64-byte FIFO with the
+same sequence on every cold boot and every chip.
 
- > Fixes: 0a3fe972a7cb ("HID: core: Mitigate potential OOB by removing
- > bogus memset()")
- > Cc: stable@vger.kernel.org
- > Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
- > Signed-off-by: Jiri Kosina <jkosina@suse.com>
- > Signed-off-by: Sasha Levin <sashal@kernel.org>
- > (cherry picked from commit 301338b8edadc67a42b1c86add975091e66768d9)
- > Signed-off-by: Lee Jones <lee@kernel.org>
+Because ixp4xx_rng_ops left quality at 0, hwrng_register() defaulted it
+to 1024, crediting full entropy to the kernel CSPRNG from a
+deterministic PRNG.  Lowering quality is not a fix: any non-zero quality
+would still allow hwrng_fillfn() to credit 256 bits of fake entropy and
+prematurely initialize the CSPRNG, quality cannot be set to 0 to disable
+crediting, and /dev/hwrng should not expose a deterministic PRNG.
 
-What happened to this? I do not see it in linux-6.12.y yet, and without
-this USB HID devices sending reports shorter than their report
-descriptors are broken since commit 0a3fe972a7 ("HID: core: Mitigate
-potential OOB by removing bogus memset()") was backported (in v6.12.114).
+Remove the driver, its Kconfig and Makefile entries, and its
+MAINTAINERS entry.
 
-Same for linux-6.6.y since v6.6.160.
+Fixes: d7174bcb919c ("[PATCH] Add ixp4xx HW RNG driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
+ MAINTAINERS                         |  1 -
+ drivers/char/hw_random/Kconfig      | 13 -----
+ drivers/char/hw_random/Makefile     |  1 -
+ drivers/char/hw_random/ixp4xx-rng.c | 76 -----------------------------
+ 4 files changed, 91 deletions(-)
+ delete mode 100644 drivers/char/hw_random/ixp4xx-rng.c
 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 69c93db734861..9f53f19e566bd 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -3101,7 +3101,6 @@ F:	Documentation/devicetree/bindings/timer/intel,ixp4xx-timer.yaml
+ F:	arch/arm/boot/dts/intel/ixp/
+ F:	arch/arm/mach-ixp4xx/
+ F:	drivers/bus/intel-ixp4xx-eb.c
+-F:	drivers/char/hw_random/ixp4xx-rng.c
+ F:	drivers/clocksource/timer-ixp4xx.c
+ F:	drivers/crypto/intel/ixp4xx/ixp4xx_crypto.c
+ F:	drivers/gpio/gpio-ixp4xx.c
+diff --git a/drivers/char/hw_random/Kconfig b/drivers/char/hw_random/Kconfig
+index d3108991c2518..a61a227bd6dd4 100644
+--- a/drivers/char/hw_random/Kconfig
++++ b/drivers/char/hw_random/Kconfig
+@@ -178,19 +178,6 @@ config HW_RANDOM_VIA
+ 
+ 	  If unsure, say Y.
+ 
+-config HW_RANDOM_IXP4XX
+-	tristate "Intel IXP4xx NPU HW Pseudo-Random Number Generator support"
+-	depends on ARCH_IXP4XX || COMPILE_TEST
+-	default HW_RANDOM
+-	help
+-	  This driver provides kernel-side support for the Pseudo-Random
+-	  Number Generator hardware found on the Intel IXP45x/46x NPU.
+-
+-	  To compile this driver as a module, choose M here: the
+-	  module will be called ixp4xx-rng.
+-
+-	  If unsure, say Y.
+-
+ config HW_RANDOM_OMAP
+ 	tristate "OMAP Random Number Generator support"
+ 	depends on ARCH_OMAP16XX || ARCH_OMAP2PLUS || ARCH_MVEBU || ARCH_K3 || ARCH_RZN1 || COMPILE_TEST
+diff --git a/drivers/char/hw_random/Makefile b/drivers/char/hw_random/Makefile
+index 8fce2aa6cf7d0..37d48a52bf76a 100644
+--- a/drivers/char/hw_random/Makefile
++++ b/drivers/char/hw_random/Makefile
+@@ -16,7 +16,6 @@ obj-$(CONFIG_HW_RANDOM_N2RNG) += n2-rng.o
+ n2-rng-y := n2-drv.o n2-asm.o
+ obj-$(CONFIG_HW_RANDOM_VIA) += via-rng.o
+ obj-$(CONFIG_HW_RANDOM_EXYNOS) += exynos-trng.o
+-obj-$(CONFIG_HW_RANDOM_IXP4XX) += ixp4xx-rng.o
+ obj-$(CONFIG_HW_RANDOM_OMAP) += omap-rng.o
+ obj-$(CONFIG_HW_RANDOM_OMAP3_ROM) += omap3-rom-rng.o
+ obj-$(CONFIG_HW_RANDOM_PASEMI) += pasemi-rng.o
+diff --git a/drivers/char/hw_random/ixp4xx-rng.c b/drivers/char/hw_random/ixp4xx-rng.c
+deleted file mode 100644
+index 7df5e9f7519d3..0000000000000
+--- a/drivers/char/hw_random/ixp4xx-rng.c
++++ /dev/null
+@@ -1,76 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0
+-/*
+- * drivers/char/hw_random/ixp4xx-rng.c
+- *
+- * RNG driver for Intel IXP4xx family of NPUs
+- *
+- * Author: Deepak Saxena <dsaxena@plexity.net>
+- *
+- * Copyright 2005 (c) MontaVista Software, Inc.
+- *
+- * Fixes by Michael Buesch
+- */
+-
+-#include <linux/kernel.h>
+-#include <linux/types.h>
+-#include <linux/module.h>
+-#include <linux/moduleparam.h>
+-#include <linux/platform_device.h>
+-#include <linux/init.h>
+-#include <linux/bitops.h>
+-#include <linux/hw_random.h>
+-#include <linux/of.h>
+-#include <linux/soc/ixp4xx/cpu.h>
+-
+-#include <asm/io.h>
+-
+-static int ixp4xx_rng_data_read(struct hwrng *rng, u32 *buffer)
+-{
+-	void __iomem * rng_base = (void __iomem *)rng->priv;
+-
+-	*buffer = __raw_readl(rng_base);
+-
+-	return 4;
+-}
+-
+-static struct hwrng ixp4xx_rng_ops = {
+-	.name		= "ixp4xx",
+-	.data_read	= ixp4xx_rng_data_read,
+-};
+-
+-static int ixp4xx_rng_probe(struct platform_device *pdev)
+-{
+-	void __iomem * rng_base;
+-	struct device *dev = &pdev->dev;
+-
+-	if (!cpu_is_ixp46x()) /* includes IXP455 */
+-		return -ENOSYS;
+-
+-	rng_base = devm_platform_ioremap_resource(pdev, 0);
+-	if (IS_ERR(rng_base))
+-		return PTR_ERR(rng_base);
+-
+-	ixp4xx_rng_ops.priv = (unsigned long)rng_base;
+-	return devm_hwrng_register(dev, &ixp4xx_rng_ops);
+-}
+-
+-static const struct of_device_id ixp4xx_rng_of_match[] = {
+-	{
+-		.compatible = "intel,ixp46x-rng",
+-	},
+-	{},
+-};
+-MODULE_DEVICE_TABLE(of, ixp4xx_rng_of_match);
+-
+-static struct platform_driver ixp4xx_rng_driver = {
+-	.driver = {
+-		.name = "ixp4xx-hwrandom",
+-		.of_match_table = ixp4xx_rng_of_match,
+-	},
+-	.probe = ixp4xx_rng_probe,
+-};
+-module_platform_driver(ixp4xx_rng_driver);
+-
+-MODULE_AUTHOR("Deepak Saxena <dsaxena@plexity.net>");
+-MODULE_DESCRIPTION("H/W Pseudo-Random Number Generator (RNG) driver for IXP45x/46x");
+-MODULE_LICENSE("GPL");
+
+base-commit: 4a0b86f8d3026460046cf6a2177527c85737809d
 -- 
-Bye, Peter Korsgaard
+2.98.0.rc0.2.g460126620f
+
