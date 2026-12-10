@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915453;
-	b=oiqa9deVya8FuZiSfo6BAmevGBVoQlTK2hrDYVfvyrO88eYmL3/fv+xHMkDNqDU1oAko
-	 7yV6ypSMkeRba4ptYn0UbwkabQsB3bkDHXbkseSJo1Pv31AO0bjEHzhtIpwbC5CFSGkyk
-	 smdgQh2+JVGYMhCVtx7rQf93WqIZ5jFCat3hCCliZS6Z1m+SrptZ7H9t569SZuCmK9ONu
-	 1RboUvlDN8a6eZQN+XRPIQXKMwNoH1xoRYTtARqxpZkoQ0ctWgtBNHlSVay1yjno6qSXW
-	 3t072MMhd4T5HC9dHMlH3emtIzya3ATByUgwQ4zf89IIJcm+wmUh7Wn0pler66+4kRA==
+	t=1796915455;
+	b=iz8XJuQJZAvmLfS4nKKFNquMTLCTMCdevl8iFftKomEFz/+4HX5gq1ux1knKJQbSaiCC
+	 vmKKKvXUmxZvbb1eh59l1sumnyjpdNQn34St9tNe3fqSkW7G8QQjk2LXGp8Z2SzyGi4Da
+	 BT2xdRiy48u3CPm/GMn9+IcDHXwGBeBIpT+7VTUXx1GBAjmX+fQlpA/ZbqrWefAyWgvvd
+	 BdxcxxzWFL+mxNYTp8fB2xiFqgzwXTNx5WYzaGrQm9of+2B85zYMVGkMe23bnqmvjHwbE
+	 6Fsva7tI71722t95W/10+FItxir9qGg8f3IiNr0ty4hWp9o5J+XG1AK2Zul1P0wSRIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915455;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DWSm6bF7x/FIyvaoMeAJ7dTVvmrFhs45v0ViqfccAfA=;
-	b=Lkfpr2e7febS5489oqevp0+SmNFOkwU81le4p+9N9pPe6m7p53B9JsOY0wV4zByO+waS
-	 nQyWiZGDguKEz/4qstb2ew+QeKUkdMjuBnEGL+lxVBe8NwmVtY005ux4yEa25ocO6NjwG
-	 vi/IMNn5mrM9FJYky8hWG9xsd0TXysODOMCofAWaKhlyN2ylsxQV3fvAlzw/4NRy/3DWy
-	 1TeHrNtDz9V2P3yRVOV0/i//317CXsw0w2zyoRpmebb63o6fN+b2T2U+wV7bd0uJXsSjo
-	 2dphtS82BGgVqqHwUIQJMmc87IEiNNzotvRQGuWiidZu6eynBTc0a4mDscDNbb/4Vww==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=czJeZDsPP0KYdxpJEpu54DoLWXJh4EdPDzMgkfSKXIM=;
+	b=JlmM29wkVOu/NeJ5RnI/WPrM6n58DQiLxnck5jD8Nf+ww0Kebqs3MonJWju79uD0uPvQ
+	 9NQOtmCLiZ0Vx4yiJKdN05U1e91enqiRB+Z84dTsWKu1UV1UbaU8B+l1qm2qCLjlkPHKE
+	 kAUfYqC3r1+3xbPpdugPsqoaYTiAfranGGE6yv51Sjmdt/bOhJhW1PgeQH/5e7VxpLSdX
+	 Hgd+gEFsO4xkQ6J6dDB9pR2kY7acs/ZBrPOqheq7eVI+CqOJ872yrqRUWqDm0jPFH7TQm
+	 tS4nCEqAkpfHHrlE4Nhm/JPp8T5k52gYKbFSVBUEKULN0Q3xTZuZEtprSDhEyuQjwRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lT9L2Gun;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gZc5dooz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7376606A325
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:10:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F0B606A31A;
+	Thu, 10 Dec 2026 15:10:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lT9L2Gun
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 116061F00936;
-	Thu, 10 Dec 2026 15:10:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796915453;
-	bh=DWSm6bF7x/FIyvaoMeAJ7dTVvmrFhs45v0ViqfccAfA=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gZc5dooz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A623B1F00A04;
+	Thu, 10 Dec 2026 15:10:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796915455;
+	bh=czJeZDsPP0KYdxpJEpu54DoLWXJh4EdPDzMgkfSKXIM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lT9L2Gunzsj1JPu70Kqn5QZNki59hOtnB3XenFMip9NJUcxMzISfGFM3Av5TPJLlz
-	 WDNTk2hx9k1bQuotmTmiPLrnL1odXOfUin9Ic0sr7LhMIARk/zigxFSUGqSl7lggyU
-	 KifAhozh6yOcaOufWtgxt/sE4C0ce7EsnAMiVrhWWDAs/bOoyCpb6sAVsjbMVczYr5
-	 ZeVeaa7SU2Cjvft3LYNfZJDvtFFdpxDXX+Z5dFTm0XYcqDg7YGxoyuVhpOpUsNLpyv
-	 LkRSVx9cuDi3pWbKjCzDBqpFbom1Ng8XfOJM7Yo9iBCwZLR4bHVONutpkZSe7lM5OF
-	 FzufGGUUq+WJg==
-From: Sasha Levin <sashal@kernel.org>
+	b=gZc5doozLDZ/Cny/QGhXbTycQpHmNvmkzn9fyC5r8RJF76tQik7WFbW30XQImoiz+
+	 0EcKoPJQIWbmBn+NrITKJJcL4Rb3/vfmznXG+1/PKfEk/YMc9cNn/yjVnYQGatkncm
+	 GAMPCzjmUvLf1wmXCkiKEfXH1IEGpsTO9S4UOMxQ=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	syzbot+95416f957d84e858b377@syzkaller.appspotmail.com,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Fei Yu <fei.yu@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] tracing/probes: Zero out faulted dereferenced fields
-Date: Thu, 10 Dec 2026 10:10:51 -0500
-Message-ID: <20261210151035.3384638-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121024-purge-anyone-4344@gregkh>
-References: <2026121024-purge-anyone-4344@gregkh>
+Subject: [PATCH 6.6 039/502] drm/syncobj: Limit the number of handles and use kvmalloc for user-sized arrays
+Date: Thu, 10 Dec 2026 14:33:07 +0100
+Message-ID: <20261210134024.178254649@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
+References: <20261210134023.102649807@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,183 +63,222 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Steven Rostedt <rostedt@goodmis.org>
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 23c8af89aac3feb3867c5eb47aca5b3a2dccb70e ]
+------------------
 
-While looking at tasks global descriptor tables, I discovered the
-following anomaly:
+From: Fei Yu <fei.yu@intel.com>
 
-~# echo 't:sched sched_switch prev=prev mm=(task_struct)prev->mm ppgd=(task_struct)prev->mm->pgd' > /sys/kernel/tracing/dynamic_events
+[ Upstream commit 6ca87397aeebcfae3057653c3e7c008ccb0bb926 ]
 
-The above creates a tprobe on the sched_switch tracepoint and records the
-previous task_struct pointer, it's mm_struct and the pgd the mm_struct
-points to.
+The syncobj ioctls allocate several temporary arrays whose size is taken
+directly from the u32 count_handles provided by userspace:
 
-~# trace-cmd start -e tracepoints:sched
+ - handles and syncobjs in drm_syncobj_array_find()
+ - points and entries in drm_syncobj_array_wait_timeout()
+ - points and chains in drm_syncobj_timeline_signal_ioctl()
 
-            bash-1050    [000] d..3.    90.829478: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d30b623600 mm=0xffff88d30108c600 ppgd=0xffff88d33352b000
-          <idle>-0       [002] d..3.    90.836024: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d301870000 mm=0x0 ppgd=0x0
-     rcu_preempt-15      [002] d..3.    90.836031: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d3013ad100 mm=0x0 ppgd=0xffff88d33352b000
+These are kmalloc() allocations, so a count above KMALLOC_MAX_SIZE /
+element size trips the WARN_ON_ONCE_GFP() in ___kmalloc_large_node():
 
-The first event has is a user task that has both a valid mm_struct and a pgd.
-The second event is a kernel task where the mm_struct is NULL and so is the
-dereferenced pgd pointer.
+  WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x10c/0x170 mm/slub.c:5459
+  Call Trace:
+   __kmalloc_large_node_noprof+0x18/0x90 mm/slub.c:5502
+   __do_kmalloc_node mm/slub.c:5519 [inline]
+   __kmalloc_noprof+0x3f6/0x710 mm/slub.c:5556
+   _kmalloc_noprof include/linux/slab.h:995 [inline]
+   _kmalloc_array_noprof include/linux/slab.h:1211 [inline]
+   drm_syncobj_array_find+0x3a/0x440 drivers/gpu/drm/drm_syncobj.c:1241
+   drm_syncobj_timeline_wait_ioctl+0x18a/0x640 drivers/gpu/drm/drm_syncobj.c:1356
+   drm_ioctl_kernel+0x2df/0x3b0 drivers/gpu/drm/drm_ioctl.c:817
+   drm_ioctl+0x70e/0xba0 drivers/gpu/drm/drm_ioctl.c:914
 
-The third event is where things looked strange. The mm_struct is NULL but
-the dereferenced pgd has a value! That is: NULL->pgd produced something
-other than zero.
+The wait entries are 64 bytes each on 64-bit, so with a 4 MiB
+KMALLOC_MAX_SIZE a wait on more than about 64K handles already fails
+today, with a warning.
 
-The reason for this is that the probe_mem_read() and probe_mem_read_user()
-do not write to the destination on failure. The process_fetch_insn_bottom()
-loop does not check the return value of the dereference (as it is the last
-one), and does not update the event. That leaves the value for that failed
-field to be whatever was in the ring buffer at that time.
+Fix this in two parts:
 
-Have both probe_mem_read() and probe_mem_read_user() set the destination to
-zero on failure to read the address.
+ - Reject more than DRM_SYNCOBJ_MAX_HANDLES (1M) handles with -EINVAL in
+   drm_syncobj_array_find(), which every ioctl taking a handle array goes
+   through. The limit is a fixed number, so it is the same on all
+   architectures. It is above what these ioctls can handle today: with a
+   4 MiB KMALLOC_MAX_SIZE the 8-byte arrays already fail above 512K
+   handles on 64-bit, so no request that succeeds now is rejected. A
+   static_assert() makes sure that the largest per-handle allocation, the
+   wait entries, stays below the INT_MAX size limit of kvmalloc().
 
-Now all pgd are zero when mm is zero.
+ - Switch the six allocations to kvmalloc(), so that handle counts up to
+   the limit (64 MiB of wait entries for 1M handles) no longer depend on
+   physically contiguous memory.
 
-Also update the stage 2 of process_fetch_insn_bottom() to not return on
-fault but to just set the value to zero and also do not even bother
-dereferencing the address if the value is already zero. This allows the
-code to continue and fill in the zero into the memory location on the
-ring buffer.
+Using kvmalloc() alone is not enough: the reproducer asks for more than
+INT_MAX bytes, which hits the WARN_ON_ONCE() in __kvmalloc_node_noprof()
+instead.
 
-Link: https://lore.kernel.org/all/20261124092447.4dbf5233@gandalf.local.home/
-
+Fixes: 3e6fb72d6cef ("drm/syncobj: Add a syncobj_array_find helper")
+Reported-by: syzbot+95416f957d84e858b377@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=95416f957d84e858b377
+Suggested-by: Christian König <christian.koenig@amd.com>
 Cc: stable@vger.kernel.org
-Fixes: 533059281ee59 ("tracing: probeevent: Introduce new argument fetching code")
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-[ sashal: Replaced the upstream read and string-store wrappers with inline checks on a precomputed address in process_fetch_insn_bottom(). ]
+Signed-off-by: Fei Yu <fei.yu@intel.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Christian König <christian.koenig@amd.com>
+Link: https://lore.kernel.org/r/20261109014852.2127723-1-fei.yu@intel.com
+[ sashal: changed kzalloc_objs/kmalloc_objs allocation helpers to the older kcalloc/kmalloc_array calls converted to kvcalloc/kvmalloc_array, with context adjusted ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_probe_tmpl.h | 50 ++++++++++++++++++++-------------
- 1 file changed, 30 insertions(+), 20 deletions(-)
+ drivers/gpu/drm/drm_syncobj.c | 45 +++++++++++++++++++++++------------
+ 1 file changed, 30 insertions(+), 15 deletions(-)
 
-diff --git a/kernel/trace/trace_probe_tmpl.h b/kernel/trace/trace_probe_tmpl.h
-index 5c6a3fd1bd163..978ba6038d42e 100644
---- a/kernel/trace/trace_probe_tmpl.h
-+++ b/kernel/trace/trace_probe_tmpl.h
-@@ -96,7 +96,8 @@ fetch_store_symstring(unsigned long addr, void *dest, void *base)
+diff --git a/drivers/gpu/drm/drm_syncobj.c b/drivers/gpu/drm/drm_syncobj.c
+index 484ece4823b25..b8e7eddc524e4 100644
+--- a/drivers/gpu/drm/drm_syncobj.c
++++ b/drivers/gpu/drm/drm_syncobj.c
+@@ -193,6 +193,7 @@
+ #include <linux/file.h>
+ #include <linux/fs.h>
+ #include <linux/sched/signal.h>
++#include <linux/sizes.h>
+ #include <linux/sync_file.h>
+ #include <linux/uaccess.h>
+ 
+@@ -214,6 +215,16 @@ struct syncobj_wait_entry {
+ 	u64    point;
+ };
+ 
++/*
++ * Upper limit for the number of handles passed to a single ioctl. This is a
++ * fixed number so that the limit is the same on all architectures. The
++ * largest per-handle allocation is the wait entry array, which must stay
++ * below the INT_MAX size limit of kvmalloc().
++ */
++#define DRM_SYNCOBJ_MAX_HANDLES	SZ_1M
++static_assert(DRM_SYNCOBJ_MAX_HANDLES <=
++	      INT_MAX / sizeof(struct syncobj_wait_entry));
++
+ static void syncobj_wait_syncobj_func(struct drm_syncobj *syncobj,
+ 				      struct syncobj_wait_entry *wait);
+ 
+@@ -1038,7 +1049,7 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
+ 		     DRM_SYNCOBJ_WAIT_FLAGS_WAIT_AVAILABLE))
+ 		lockdep_assert_none_held_once();
+ 
+-	points = kmalloc_array(count, sizeof(*points), GFP_KERNEL);
++	points = kvmalloc_array(count, sizeof(*points), GFP_KERNEL);
+ 	if (points == NULL)
  		return -ENOMEM;
  
- 	__dest = get_loc_data(dest, base);
--	len = sprint_symbol(namebuf, addr);
-+	/* Do not dereference NULL pointers */
-+	len = addr ? sprint_symbol(namebuf, addr) : -1;
- 	if (len < 0) {
- 		*(u32 *)dest = make_data_loc(0, __dest - base);
- 		return 0;
-@@ -118,41 +119,42 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
- 	struct fetch_insn *s3 = NULL;
- 	int total = 0, ret = 0, i = 0;
- 	u32 loc = 0;
--	unsigned long lval = val;
-+	unsigned long lval = val, addr;
+@@ -1051,7 +1062,7 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
+ 		goto err_free_points;
+ 	}
  
- stage2:
- 	/* 2nd stage: dereference memory if needed */
- 	do {
-+		/* Prevent dereferencing NULL val pointer */
-+		addr = val ? val + code->offset : 0;
- 		if (code->op == FETCH_OP_DEREF) {
- 			lval = val;
--			ret = probe_mem_read(&val, (void *)val + code->offset,
--					     sizeof(val));
-+			if (!addr || probe_mem_read(&val, (void *)addr, sizeof(val)) < 0)
-+				val = 0;
- 		} else if (code->op == FETCH_OP_UDEREF) {
- 			lval = val;
--			ret = probe_mem_read_user(&val,
--				 (void *)val + code->offset, sizeof(val));
-+			if (!addr || probe_mem_read_user(&val, (void *)addr, sizeof(val)) < 0)
-+				val = 0;
- 		} else
- 			break;
--		if (ret)
--			return ret;
- 		code++;
- 	} while (1);
+-	entries = kcalloc(count, sizeof(*entries), GFP_KERNEL);
++	entries = kvcalloc(count, sizeof(*entries), GFP_KERNEL);
+ 	if (!entries) {
+ 		timeout = -ENOMEM;
+ 		goto err_free_points;
+@@ -1163,10 +1174,10 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
+ 						  &entries[i].fence_cb);
+ 		dma_fence_put(entries[i].fence);
+ 	}
+-	kfree(entries);
++	kvfree(entries);
  
- 	s3 = code;
- stage3:
- 	/* 3rd stage: store value to buffer */
-+	addr = val ? val + code->offset : 0;
- 	if (unlikely(!dest)) {
- 		switch (code->op) {
- 		case FETCH_OP_ST_STRING:
--			ret = fetch_store_strlen(val + code->offset);
-+			ret = val ? fetch_store_strlen(addr) : 0;
- 			code++;
- 			goto array;
- 		case FETCH_OP_ST_USTRING:
--			ret = fetch_store_strlen_user(val + code->offset);
-+			ret = val ? fetch_store_strlen_user(addr) : 0;
- 			code++;
- 			goto array;
- 		case FETCH_OP_ST_SYMSTR:
--			ret = fetch_store_symstrlen(val + code->offset);
-+			ret = val ? fetch_store_symstrlen(addr) : 0;
- 			code++;
- 			goto array;
- 		default:
-@@ -165,22 +167,28 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
- 		fetch_store_raw(val, code, dest);
- 		break;
- 	case FETCH_OP_ST_MEM:
--		probe_mem_read(dest, (void *)val + code->offset, code->size);
-+		if (!addr || probe_mem_read(dest, (void *)addr, code->size) < 0)
-+			memset(dest, 0, code->size);
- 		break;
- 	case FETCH_OP_ST_UMEM:
--		probe_mem_read_user(dest, (void *)val + code->offset, code->size);
-+		if (!addr || probe_mem_read_user(dest, (void *)addr, code->size) < 0)
-+			memset(dest, 0, code->size);
- 		break;
- 	case FETCH_OP_ST_STRING:
--		loc = *(u32 *)dest;
--		ret = fetch_store_string(val + code->offset, dest, base);
--		break;
- 	case FETCH_OP_ST_USTRING:
- 		loc = *(u32 *)dest;
--		ret = fetch_store_string_user(val + code->offset, dest, base);
-+		if (!addr) {
-+			*(u32 *)dest = make_data_loc(0, get_loc_offs(loc));
-+			ret = 0;
-+		} else if (code->op == FETCH_OP_ST_STRING) {
-+			ret = fetch_store_string(addr, dest, base);
-+		} else {
-+			ret = fetch_store_string_user(addr, dest, base);
-+		}
- 		break;
- 	case FETCH_OP_ST_SYMSTR:
- 		loc = *(u32 *)dest;
--		ret = fetch_store_symstring(val + code->offset, dest, base);
-+		ret = fetch_store_symstring(addr, dest, base);
- 		break;
- 	default:
- 		return -EILSEQ;
-@@ -204,11 +212,13 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
- 			if (s3->op != FETCH_OP_ST_STRING &&
- 			    s3->op != FETCH_OP_ST_USTRING) {
- 				dest += s3->size;
--				val += s3->size;
-+				/* Only update a non NULL val */
-+				if (val)
-+					val += s3->size;
- 				goto stage3;
- 			}
- 			code--;
--			val = lval + sizeof(char *);
-+			val = lval ? lval + sizeof(char *) : 0;
- 			if (dest) {
- 				dest += sizeof(u32);
- 				*(u32 *)dest = update_data_loc(loc, ret);
+ err_free_points:
+-	kfree(points);
++	kvfree(points);
+ 
+ 	return timeout;
+ }
+@@ -1246,7 +1257,10 @@ static int drm_syncobj_array_find(struct drm_file *file_private,
+ 	struct drm_syncobj **syncobjs;
+ 	int ret;
+ 
+-	handles = kmalloc_array(count_handles, sizeof(*handles), GFP_KERNEL);
++	if (count_handles > DRM_SYNCOBJ_MAX_HANDLES)
++		return -EINVAL;
++
++	handles = kvmalloc_array(count_handles, sizeof(*handles), GFP_KERNEL);
+ 	if (handles == NULL)
+ 		return -ENOMEM;
+ 
+@@ -1256,7 +1270,7 @@ static int drm_syncobj_array_find(struct drm_file *file_private,
+ 		goto err_free_handles;
+ 	}
+ 
+-	syncobjs = kmalloc_array(count_handles, sizeof(*syncobjs), GFP_KERNEL);
++	syncobjs = kvmalloc_array(count_handles, sizeof(*syncobjs), GFP_KERNEL);
+ 	if (syncobjs == NULL) {
+ 		ret = -ENOMEM;
+ 		goto err_free_handles;
+@@ -1270,16 +1284,16 @@ static int drm_syncobj_array_find(struct drm_file *file_private,
+ 		}
+ 	}
+ 
+-	kfree(handles);
++	kvfree(handles);
+ 	*syncobjs_out = syncobjs;
+ 	return 0;
+ 
+ err_put_syncobjs:
+ 	while (i-- > 0)
+ 		drm_syncobj_put(syncobjs[i]);
+-	kfree(syncobjs);
++	kvfree(syncobjs);
+ err_free_handles:
+-	kfree(handles);
++	kvfree(handles);
+ 
+ 	return ret;
+ }
+@@ -1291,7 +1305,7 @@ static void drm_syncobj_array_free(struct drm_syncobj **syncobjs,
+ 
+ 	for (i = 0; i < count; i++)
+ 		drm_syncobj_put(syncobjs[i]);
+-	kfree(syncobjs);
++	kvfree(syncobjs);
+ }
+ 
+ int
+@@ -1560,8 +1574,8 @@ drm_syncobj_timeline_signal_ioctl(struct drm_device *dev, void *data,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	points = kmalloc_array(args->count_handles, sizeof(*points),
+-			       GFP_KERNEL);
++	points = kvmalloc_array(args->count_handles, sizeof(*points),
++				GFP_KERNEL);
+ 	if (!points) {
+ 		ret = -ENOMEM;
+ 		goto out;
+@@ -1574,7 +1588,8 @@ drm_syncobj_timeline_signal_ioctl(struct drm_device *dev, void *data,
+ 		goto err_points;
+ 	}
+ 
+-	chains = kmalloc_array(args->count_handles, sizeof(void *), GFP_KERNEL);
++	chains = kvmalloc_array(args->count_handles, sizeof(void *),
++			       GFP_KERNEL);
+ 	if (!chains) {
+ 		ret = -ENOMEM;
+ 		goto err_points;
+@@ -1597,9 +1612,9 @@ drm_syncobj_timeline_signal_ioctl(struct drm_device *dev, void *data,
+ 		dma_fence_put(fence);
+ 	}
+ err_chains:
+-	kfree(chains);
++	kvfree(chains);
+ err_points:
+-	kfree(points);
++	kvfree(points);
+ out:
+ 	drm_syncobj_array_free(syncobjs, args->count_handles);
+ 
 -- 
 2.53.0
+
+
 
