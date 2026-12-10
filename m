@@ -1,58 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917176;
-	b=S6nQsDFsBfN+jYJvZRSftBLeED4EfovA58hfqsrTaZdlPif8r9/d+p/SVEkBkXo/s1fq
-	 mIyt8W1LE9NnUxw26Fcx/5fDdCjYQA5G4lXZQl52pryEekh85RLlsfsKa36NBk95baOxV
-	 Xd6dhKL/9ZTNxob/UDc+dUTt7qS6qrgPAjaLdqbaNWhrY8gJ6AVdGYYcdrBGPBa42evAh
-	 7EFPWbLG2/3pT64Hb1DD98bPvM5Ts3vHptXgdIoA+s3pSxemNINWiZuybrIVAmkTN+dM5
-	 5zTboD5OpyLn0ZYcPlsJhAaBix6xa00vVQ9ZB6w2lWrwcg/Ity274+7+3il0WxV1bzA==
+	t=1796917178;
+	b=I4AIovHL8eR0P8dTrxXasHgxHaV6OADwe4DCL1TXklPg5DXnvuRw59P1dx1oKDgQOt0C
+	 QGI4tVMRHy3SKLipSU6aWBZG8kJ4ItuQ/f13bwJo8OdyvYHD4fFE4vBtq2FdspUc6ZrvN
+	 tnYB66jqDhtjbnTZNkCvJopXGVMOd1G5wcGiCmaoCLTM9RUMeo1Ow3prU6H0N7Mxip7EJ
+	 8mH1EdSaVY2fhBXz5zatGXU0IhP9DVQlO7pXU0I9uDKOBBv23c4BXuWJy4ue6VFbp6bgs
+	 gq0MZb0SFCVOdBzQ1Cxe8CyDkMTrvTw8ewACzfJy9vhTBNMZeVlEz/nrtgMHPtGpTpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917176;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Zgn9qRj3n1VLb+qWRp7cUnddsUd83CV+nP1Ks0yY1+A=;
-	b=Z1+yFAxdAM2J7fOjqb+s2Z0sZ+n9HSvcC/9qczeK5/55ZVd1Owq2DReA8RT8pMmdWc40
-	 UC6coEEA7Om9J7mWLxmSJ9OudQk94Mj5C1HyYgkixICx688Yg1NFIyOSq67fHN7oR1BTF
-	 8MmSYHqb5lrhIHpAUa1zsgIq7rr8GFGES9h1PrES2D9ZNA0Dj5n1LBehrgnqUk6yJIBmG
-	 CdmN5NAQK5zJiLzQ/6CX5HBMMWjBpH8VZizIec4qrigYoMAzbEo6UhOTgT8yzmVgcZtj2
-	 WBjtG7WSIE3LjvVJmPFCMwSuhQ4CvKkAvAkaDrqwEOWg10xfOT9t2p3gjQwIzYt4nHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917178;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=G25si8qPGwQjEWNo2OQdhtVyAPBcY3QC/doM7ngFgzc=;
+	b=HTODEC8AlCx2PUwRCHAZQ0n+JlftTuHLQAT0WzwqXZs4xhHkq56UYU4Igbn5wzrD51Ig
+	 JLtwjOBBhixK7dBKi4Je5SmkjbFDQhspvnT2zluOYHSS9STZY2F3rSj0BQNSgP9WTcRvW
+	 W9JuQEjUWg4uXg0FE6kjBr7n9xAx4nIbBLVmXixxCazQlGg7qTZehHBmPYTYLU5aRvaQj
+	 t0AottQvn4gog/bCivh0JFkSQTxs1m73mkA1hsG54URBoU+/P2myNtV4p9TLclYZ3IcrJ
+	 fTVaeO75iY0qhUNLuGApUeX8nokQcUfspgnWtBoe9IIM3Xu9Ie809i1zhjuVvkhPh7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zaHDZomE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=WLQalt2g;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 695B1606A690;
-	Thu, 10 Dec 2026 15:39:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E0D606A68A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:39:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5E0D606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zaHDZomE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD5121F00A1A;
-	Thu, 10 Dec 2026 15:39:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917176;
-	bh=Zgn9qRj3n1VLb+qWRp7cUnddsUd83CV+nP1Ks0yY1+A=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zaHDZomExCwu/9M9JWnz4s3Fg0IZxr3arv5uyvJ5TCsJ9ZdqIQQEJd/Brqhtv5VCK
-	 qf6ZlxeXAoiVwmacUrrES7JDgfbrcrCYUuBn3B6GzoNne5N3yV7atmIkopYldTyilm
-	 50B9rwepunY3VDgZsINDgBAvkS/g/xMB/46PSIWU=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 136/443] Bluetooth: RFCOMM: Hold the listener across child unlink
-Date: Thu, 10 Dec 2026 14:35:39 +0100
-Message-ID: <20261210134023.663145252@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-References: <20261210134019.829754986@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key, unprotected) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=WLQalt2g
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso1320606f8f.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 07:39:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linbit.com; s=google; t=1796917176; x=1797521976; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=G25si8qPGwQjEWNo2OQdhtVyAPBcY3QC/doM7ngFgzc=;
+        b=WLQalt2gfDPbyKxhW2AMs+eZ/Z0zP1TuIhlIxSflBemFnEoCkMi2yaSQiN93buH4L5
+         TNbNYy+BRwz7Ok92L0mn+IrzpacSnKH6hHAaiCvjTOKLneqsqk1HQfJE/Zy0YPmOY4Xu
+         PCnM+7aWl7JCcSCsoNpWsTwhJtfZYKV2QRePaTZzAFhyNGhu8ecNpY0kp7djHC9oQIyr
+         MfXw4Zr4fZukHlWNe8cOcUQb7fBEXoPy8iPEGdeZP0yoqrux01RYjQ9kU9OgxsqVzkVd
+         +LvHBMxPRjVF+GxyNZg0viB2dSjszPpeINUXQTUIsd9qa97k0YRpNyEOzewxI7T+tBaf
+         ldQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796917176; x=1797521976;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=G25si8qPGwQjEWNo2OQdhtVyAPBcY3QC/doM7ngFgzc=;
+        b=AxN94zIJ+2AQF1PUl/tIq2GwGGm4AtIHiJob8y4IjrJS66izeWSo5AdqCuBoQLcLlT
+         xr/zNmiNDL2Sur6LDYe2cQt/ohkwnHYu1ElSvCoMzVfxi2cMxQIBCXJ1BF/b8Ut9gv1T
+         Gme6TlBumMFMeUync+l/8kCAMqadYnxxZ1PuxYE6tbj5aNWdpWYx3Nn8HFuqmijoD6MJ
+         NjpjZBfMwp8fZhdQ650xg2A59Jh8Rwuf9Fcx3lkuG9A/oHUgsep3Ffx9VSEVn2nkXE4u
+         QgU2gmw4h7B/wdBXd1wG7KtWwcGeiJ4eewOTjUjl3b6kzl1+SGz8IcyDc8yvqhXZD81S
+         +wmg==
+X-Forwarded-Encrypted: i=1; AL+hErFQdr7B2r3Rd6kclYA5utwFvudIuKwbCWmXBVbQjZ3vhMKTfPEDfLJRQ6rTbVJboHyKmQvLn0I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+6kygsG7Ylp2ktUUy90MezyyEh3EqqHo85rEcrFd9DFfrride
+	IsNrzMmMzm+2e5Je7lXPrn7ptJB5TjQgrv+GZsZmZRn6bycQVLxzBGMJN5nmOI7GfVg=
+X-Gm-Gg: AZFdTZfw2caGw0C00nyrhPPur7Js1u09zXLoMZWqIqGMX72KdlFq+JrSNNT46wS5m2L
+	XChGvt7kGCWzNNbPGzzEc4nheufjRPsdCqK81X/qGYz44Y5mNQmbVYYymQ6cUo28di7Ce70dK1N
+	BgcqhvL9MMvVZcNE2huRmFEHIxeE4NjFJzOdHBdRkniLdXclUEqoygazze87xO4xnQg4nq60lNt
+	1V2vdOrYVjWqfP/++L4yHkYd2tsxxYk/PSVchLza0cwNxA5Jrz0ZEEUipvSqsAc3h6zpNFPPWlX
+	i2jSsg8iM+x9LIfxCJwcbpX5s3bUti7kJq3xTd7XYFqKoE9+2dm5IQiRpkBxL5+Fqg4on9j+IZ9
+	C/qcs2K6Viki5gIXB0o7wdAdqypsar12L+vpjfcp/SVJbaxXx91Rn50oFxCi3wXwm1qacUc/RIl
+	b4rICbv2+Xht51z9E3DlEYEyjg2oJkQgzrfsmWobePSuWh7Sx1DQQe/xMkxkAwkepbbzsCsE9UD
+	pHDhFUNoKI6283LpcgfN7V2aX8qre8mKde6EgMS+5IK2eVWtVirICZQN3yLQeF0E0gi21neiMa8
+	Fuhp2xOMipRqwsNbqZ609PIL1E8wpPl0277h3jnnfeTDEfh+yLf0wIqqrA==
+X-Received: by 2002:a05:6000:4556:b0:4ae:c8ff:2302 with SMTP id ffacd0b85a97d-4e04d62501amr7466804f8f.49.1796917175769;
+        Thu, 10 Dec 2026 07:39:35 -0800 (PST)
+Received: from localhost (h082218129081.host.wavenet.at. [82.218.129.81])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298adfc2sm13449665f8f.48.2026.12.10.07.39.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:39:35 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,171 +87,81 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 16:39:34 +0100
+Message-Id: <DNH5Z5YAAJI4.1N1SI4K0NKDHR@linbit.com>
+Cc: <drbd-dev@lists.linbit.com>, <linux-block@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <co+4618907cccdeffa@bugs.sh>, "Xiang Mei"
+ <xmei5@asu.edu>, <stable@vger.kernel.org>
+Subject: Re: [PATCH] drbd: keep discarded packet size unsigned
+From: =?utf-8?q?Christoph_B=C3=B6hmwalder?=
+ <christoph.boehmwalder@linbit.com>
+To: "Jens Axboe" <axboe@kernel.dk>, =?utf-8?q?Christoph_B=C3=B6hmwalder?=
+ <christoph.boehmwalder@linbit.com>, "Weiming Shi" <bestswngs@gmail.com>,
+ "Philipp Reisner" <philipp.reisner@linbit.com>, "Lars Ellenberg"
+ <lars.ellenberg@linbit.com>
+X-Mailer: aerc 0.22.0
+References: <20260927142033.297349-2-bestswngs@gmail.com>
+ <DNH56771HJG4.YXR5FS827LTF@linbit.com>
+ <a662917a-e566-46b8-bb5b-33a6ceab3d43@kernel.dk>
+In-Reply-To: <a662917a-e566-46b8-bb5b-33a6ceab3d43@kernel.dk>
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+On Thu Dec 10, 2026 at 4:36 PM CET, Jens Axboe wrote:
+> On 12/10/26 8:01 AM, Christoph B=C3=B6hmwalder wrote:
+>> On Sun Sep 27, 2026 at 4:20 PM CEST, Weiming Shi wrote:
+>>> Packet lengths are decoded into an unsigned int, but
+>>> ignore_remaining_packet() stores pi->size in an int.  Values above
+>>> INT_MAX therefore become negative; min_t(int, ...) preserves the negati=
+ve
+>>> value and drbd_recv() converts it to size_t, allowing the receive to
+>>> overrun the 4 KiB rbuf.
+>>>
+>>> Keep the remaining size unsigned and clamp it as an unsigned value so t=
+hat
+>>> each receive is bounded by DRBD_SOCKET_BUFFER_SIZE.
+>>>
+>>> A KASAN reproducer reported:
+>>>
+>>>   BUG: KASAN: slab-out-of-bounds in _copy_to_iter
+>>>   Write of size 32672 at addr ffff888027129000 by task drbd_r_r0/5002
+>>>   Call Trace:
+>>>    _copy_to_iter lib/iov_iter.c:197
+>>>    simple_copy_to_iter net/core/datagram.c:521
+>>>    __skb_datagram_iter net/core/datagram.c:435
+>>>    skb_copy_datagram_iter net/core/datagram.c:537
+>>>    tcp_recvmsg_locked net/ipv4/tcp.c:2846
+>>>    tcp_recvmsg net/ipv4/tcp.c:2949
+>>>    inet_recvmsg net/ipv4/af_inet.c:896
+>>>    sock_recvmsg net/socket.c:1159
+>>>    drbd_recv_short drivers/block/drbd/drbd_receiver.c:322
+>>>    drbd_recv drivers/block/drbd/drbd_receiver.c:331
+>>>    config_unknown_volume drivers/block/drbd/drbd_receiver.c:3624
+>>>    receive_SyncParam drivers/block/drbd/drbd_receiver.c:3671
+>>>    drbd_receiver drivers/block/drbd/drbd_receiver.c:5366
+>>>
+>>> Fixes: 4a76b1612f35 ("drbd: Map from (connection, volume number) to dev=
+ice in the receive handlers")
+>>> Cc: stable@vger.kernel.org
+>>> Reported-by: <co+4618907cccdeffa@bugs.sh>
+>>> Assisted-by: LLM
+>>> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+>>> ---
+>>=20
+>> Looks correct, thanks.
+>>=20
+>> Reviewed-by: Christoph B=C3=B6hmwalder <christoph.boehmwalder@linbit.com=
+>
+>
+> For this and others, I suggest you just pick them up and send them
+> to me. As it stands, we're throwing conflicts with changes headed
+> to 7.5 and the for-7.5/drbd branch.
 
-------------------
+Sure, we can also do that. Just following up on some old patches that
+slipped through the cracks here, so some conflicts are expected.
 
-From: Cen Zhang <zzzccc427@gmail.com>
+I'll send them all to you in a single batch.
 
-[ Upstream commit 22d1972f683493227c5c07da3c90daa232e644f8 ]
-
-rfcomm_sk_state_change() saves the listener pointer, unlinks a closed
-unaccepted child, and then notifies the listener. Once the child is no
-longer on the accept queue, listener release can finish without waiting
-for that callback:
-
-  RFCOMM callback                   Listener release
-  lock child socket
-  save parent
-  bt_accept_unlink(child)
-                                    drain the empty accept queue
-                                    drop the last listener reference
-  parent->sk_data_ready(parent)
-
-Take a listener reference before unlinking and release it after the
-notification. Track that reference separately from SOCK_ZAPPED so a
-different state does not release a reference it never acquired. Drop
-the DLC lock before either socket can be destroyed.
-
-The excerpt below retains the headline and stack traces.
-
-Keep the socket reference across accept-queue unlink, as commit
-4bd0b274054f ("Bluetooth: fix UAF in bt_accept_dequeue()") does for
-the dequeued socket.
-
-KASAN report as below:
-
-    BUG: KASAN: slab-use-after-free in rfcomm_sk_state_change+0x3a4/0x3f0
-    Read of size 8 at addr ffff88810bc8b188 by task krfcommd/75
-
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     ? rfcomm_sk_state_change+0x3a4/0x3f0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __virt_addr_valid+0x20d/0x410
-     ? rfcomm_sk_state_change+0x3a4/0x3f0
-     kasan_report+0xe0/0x110
-     ? rfcomm_sk_state_change+0x3a4/0x3f0
-     rfcomm_sk_state_change+0x3a4/0x3f0
-     __rfcomm_dlc_close+0x1a6/0x6d0
-     rfcomm_run+0x1b7c/0x5390
-     ? __pfx_rfcomm_run+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_woken_wake_function+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_release+0xc8/0x280
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? trace_hardirqs_on+0x18/0x160
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __kthread_parkme+0x175/0x220
-     ? __pfx_rfcomm_run+0x10/0x10
-     kthread+0x34f/0x460
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork+0x659/0x940
-     ? __pfx_ret_from_fork+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __switch_to+0x74f/0xf80
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork_asm+0x1a/0x30
-     </TASK>
-
-    Allocated by task 513:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_kmalloc+0xaa/0xb0
-     __kmalloc_noprof+0x2d7/0x770
-     sk_prot_alloc+0x13e/0x260
-     sk_alloc+0x37/0xb40
-     bt_sock_alloc+0x40/0x3b0
-     rfcomm_sock_alloc.constprop.0+0x56/0x290
-     rfcomm_sock_create+0xe6/0x170
-     bt_sock_create+0x171/0x330
-     __sock_create+0x2c4/0x730
-     __sys_socket+0x141/0x210
-     __x64_sys_socket+0x77/0xc0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    Freed by task 515:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     kfree+0x307/0x580
-     __sk_destruct+0x64f/0x790
-     sk_destruct+0xb3/0xd0
-     __sk_free+0xdd/0x370
-     sk_free+0x51/0x80
-     rfcomm_sock_kill+0x108/0x310
-     rfcomm_sock_release+0x122/0x1a0
-     __sock_release+0xb8/0x270
-     sock_close+0x21/0x30
-     __fput+0x39f/0xa60
-     fput_close_sync+0xff/0x200
-     __x64_sys_close+0x8c/0xf0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- net/bluetooth/rfcomm/sock.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
-
-diff --git a/net/bluetooth/rfcomm/sock.c b/net/bluetooth/rfcomm/sock.c
-index 0bde8eb928e5d..71238c83259a0 100644
---- a/net/bluetooth/rfcomm/sock.c
-+++ b/net/bluetooth/rfcomm/sock.c
-@@ -66,7 +66,8 @@ static void rfcomm_sk_data_ready(struct rfcomm_dlc *d, struct sk_buff *skb)
- 
- static void rfcomm_sk_state_change(struct rfcomm_dlc *d, int err)
- {
--	struct sock *sk = d->owner, *parent;
-+	struct sock *sk = d->owner, *parent, *parent_ref = NULL;
-+	bool kill;
- 
- 	if (!sk)
- 		return;
-@@ -83,6 +84,9 @@ static void rfcomm_sk_state_change(struct rfcomm_dlc *d, int err)
- 	parent = bt_sk(sk)->parent;
- 	if (parent) {
- 		if (d->state == BT_CLOSED) {
-+			/* Keep the listener alive across unlink. */
-+			sock_hold(parent);
-+			parent_ref = parent;
- 			sock_set_flag(sk, SOCK_ZAPPED);
- 			bt_accept_unlink(sk);
- 		}
-@@ -96,11 +100,14 @@ static void rfcomm_sk_state_change(struct rfcomm_dlc *d, int err)
- 
- 	release_sock(sk);
- 
--	if (parent && sock_flag(sk, SOCK_ZAPPED)) {
--		/* We have to drop DLC lock here, otherwise
--		 * rfcomm_sock_destruct() will dead lock. */
-+	kill = parent && sock_flag(sk, SOCK_ZAPPED);
-+	if (kill || parent_ref) {
-+		/* Socket destruction takes a DLC lock. */
- 		rfcomm_dlc_unlock(d);
--		rfcomm_sock_kill(sk);
-+		if (kill)
-+			rfcomm_sock_kill(sk);
-+		if (parent_ref)
-+			sock_put(parent_ref);
- 		rfcomm_dlc_lock(d);
- 	}
- }
--- 
-2.53.0
-
-
-
+Thanks,
+Christoph
