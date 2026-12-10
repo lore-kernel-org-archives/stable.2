@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891138;
-	b=fGcJeYgXD9jyubQ4YABt6WnmrJ1pPTjGwY/EDYPLD3SRBISjsjTE6d7s73G7Ni7pRpsV
-	 UOeHvQ8b9VvDblPwr77q1pHe7k6+v0BjW4IJTbAIZs457T8399OJAj7UojHNlBOs/MBd7
-	 V8BlaEcqI1NM1noWcRvHrN5XnVZ3kv50UloOo3aOx+zrjlfV9XK6CpuTIT8bVf03jghka
-	 3FOXyaFPtwaJjS/5kNgmjF2xEyYeVvSpGUqVoCdQMfhKXfukIA0JuRcUIg0hdGQBx+q4U
-	 Hjt8n91VDBsmxkgXNq/lfaFvIb1CyHZAt29W7DwDkMwqM799yrafh94U28sK3NE4Rbw==
+	t=1796891355;
+	b=mULDStlEwYsEJizdiihVcnk5zn7fq8bXcKmrDaiyowObhp3w+46dgettYb4ksvlHZuiV
+	 1XbnEEmSuBCH+Vci1fQ+ZNQp47y2Un8H4KWeFR+kmAv26RUtQwb9OlXxR2bUcn9cfQgc9
+	 4h5j/cjMiirUn+5+yG4pT4LtXtkcrQSgZFDr2uhf84dwEehZgwSGrsZAoKUlrUjoH6go3
+	 Z/7cyaY5mp7yZkUvn2WmJqjtl6caR249/rb/kzWE9/NxwFgI18UqrD9LBbjckZHnBthsA
+	 /b+zv/xV8W5kOxQh6fmmXw00ikjHZwGzPSIIqtHTLmWNvcyYtbvZxeOaPRluh85wvaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891138;
-	h=DMARC-Filter:DKIM-Signature:Subject:Content-Transfer-Encoding:
-	 Content-Type:Date:From:Message-Id:X-Original-From:X-Mailer:To:Cc:
-	 Mime-Version:X-Lms-Return-Path;
-	bh=Ft7ktWc8yUknvd61b2jbH9wUu8qtXkLaWU3EvcwfeYM=;
-	b=hfLHY2NdqJtiAfMaDmTMnci0UtkKtyC8fRg4rQpIuYrUox8yKnpIaZ9DwcpVTVjwYkbE
-	 FRVLjCVDlJYzvzs6EoDU8e10p46z9cud7mq9dfeE/9jKgDubBgrc7Hto9UHIF2TGP10nt
-	 xihgGP5vickpM6+jDmD4NNd+iwxjmxn1HSNPeMZMEiyW1X7hqDim01grBSAerJuayvef3
-	 s2n8BCEw1UyE82k/rBtp6wH7fvoeXCGGla+UOxsBwQ2t20WbZJ/YlGxcttWiWZ5MwhX4w
-	 0UygMepsxoI/y/uvjZxVHByNqCopU6cf7NnChxc1uSYV9eJg437dbt08P9zCppiFmOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891355;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/1QHz7fvHLwL0h05TSBbfzmcNFGIriHOIC1PgEM8ROk=;
+	b=esqJfwDnyAwEyMTL40mK+ZjsJRDxNbRFlMMta7ne7PG25mmTB1UBuKHUssfdmCQokUAC
+	 H9pLzBGRqtSmdehXokAVMD2ovaOXl3snH29Ha/Fq7OV5Ls9c/XZc9wY+St0XbUbdC3mEg
+	 8NAJo0TJRY4WBxKru8h3ufPb8zBCrmOS5wfI9Mz+3g6uE9PeknywXYs5j8t2nmqIDliDO
+	 n7jotkXi/9QM8EiXSrn02fCGQPucDPBVdJ256hTo27jycFM5MktugIdph/UjvQJwo/wNO
+	 ETL2xf9ODQIf1hX6Q4ZoAgVwpqGm4hSqDV8vgb8/lpB5Yt3J/geceJc/gYehuOdmUYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Fi1x37r8;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hFJg93yW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B22B606A330
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:25:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B22B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F2A606A31A;
+	Thu, 10 Dec 2026 08:29:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Fi1x37r8
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796891129; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=Ft7ktWc8yUknvd61b2jbH9wUu8qtXkLaWU3EvcwfeYM=;
- b=Fi1x37r84AjsfOZwsKt6260Nt178pAqb/nmsIwLavTVnWCGV0ZgpPSNjbB1GQjG+ay51OE
- 4EfZvNTKSKkC8/Ru8QkK6uiEdebI1szWcaCUICJxWMuSir8sUvtFSollIUXRzfSt81X1vI
- 1E4Zps3N4vu3MtwTxQuNoLsOR6F0r5nCUE/Tk/cygYBVCiN92PWfDGWrFFPIm4csMadVbq
- +2lUm0dPcCe3Qr328+kYoabe+Bgn7wkX1Q+4wG7F0svAWh9sSjNiJFWiF3kFZyNlDEhmU3
- GKY0WH1uQAVaaazxFOS0kuZe+HGqjDctVT0+neTpiSbE1dC9Aa+YzvIyZtaPFA==
-Subject: [PATCH] rtc: test: avoid adding a pending alarm timer
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 16:24:58 +0800
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-Message-Id: <20261210082458.34924-1-zhaogongyi@bytedance.com>
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-To: "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-Cc: <linux-rtc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hFJg93yW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AE231F0092B;
+	Thu, 10 Dec 2026 08:29:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796891355;
+	bh=/1QHz7fvHLwL0h05TSBbfzmcNFGIriHOIC1PgEM8ROk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hFJg93yWn9zOhFEJq2LazFkuXLDCbqVP2XsszvQTOUBy2hrjRSu8WuZ47+zcXSDhp
+	 TZ8ByVTHCGhS8O67rpjtOqqaqZNM3gtNQ4wRE7ltebO/oGDnJLRW04bId0kN2hLqz8
+	 3Q/rWU7d7FrxLwfaBX0XWShGDZ/SrxzcoNOALe75nnD2cj+0mKxuTdQBjVrATf3c50
+	 H/o9vj4DdSR72rtG2Yquo9NK6potOTk7GYQzrA9vocaO8n31OaCD5azpcQ2FB7h7Ot
+	 wWj6wVQdjIRFYgObTZ0lOlbpFMcUZyNFmODPD2dtWFso/pvLOQep0gMaHpoKgKM3mC
+	 9e1L6/zcoJwCQ==
+Date: Thu, 10 Dec 2026 16:29:11 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+Cc: Benson Leung <bleung@chromium.org>,
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Jameson Thies <jthies@google.com>,
+	Andrei Kuchynski <akuchynski@chromium.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, shivakumarmar@google.com
+Subject: Re: [PATCH v3] platform/chrome: cros_ec_typec: Re-register cable on
+ late SOP' discovery
+Message-ID: <axpi1y__uIyQfVoh@tzungbi-laptop>
+References: <20261210064517.2061918-1-shivakumarmar@chromium.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,50 +61,27 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b1a61f7+ae5f2a+vger.kernel.org+zhaogongyi@bytedance.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210064517.2061918-1-shivakumarmar@chromium.org>
 
-test_rtc_set_alarm() arms the alarm timer when RTC_WKALM_SET enables
-an alarm. A subsequent RTC_AIE_ON calls test_rtc_alarm_irq_enable(),
-which adds the pending timer again and triggers a warning in
-add_timer():
+On Thu, Dec 10, 2026 at 06:45:17AM +0000, Shiva kumar Martalu Gachanti wrote:
+> When the EC negotiates with docks that trigger repeated VCONN swaps
+> (such as in DRP Try.SRC mode), SOP' cable discovery can be delayed.
+> Currently, cros_ec_typec registers the cable sysfs object early with
+> blank (0x0) identity VDOs and marks sop_prime_disc_done = true.
+> Subsequent SOP' discovery notifications are then ignored, leaving the
+> cable identity VDOs blank and core cable descriptor properties (active,
+> pd_revision, and plug type) stale.
+> 
+> [...]
 
-  add_timer
-  test_rtc_alarm_irq_enable
-  rtc_alarm_irq_enable
-  rtc_dev_ioctl
+Applied to
 
-Only add the timer if it is not already pending, leaving an armed
-alarm and its expiry unchanged.
+    https://git.kernel.org/pub/scm/linux/kernel/git/chrome-platform/linux.git for-next
 
-Fixes: 8be090299402 ("rtc: test: emulate alarms using timers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
----
- drivers/rtc/rtc-test.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+[1/1] platform/chrome: cros_ec_typec: Re-register cable on late SOP' discovery
+      commit: 25484d889f8eef3ca1aa5ee00b72d585569879f8
 
-diff --git a/drivers/rtc/rtc-test.c b/drivers/rtc/rtc-test.c
-index 9214497ece0a5..65d6a3c15b33e 100644
---- a/drivers/rtc/rtc-test.c
-+++ b/drivers/rtc/rtc-test.c
-@@ -83,10 +83,12 @@ static int test_rtc_alarm_irq_enable(struct device *dev, unsigned int enable)
- 	struct rtc_test_data *rtd = dev_get_drvdata(dev);
- 
- 	rtd->alarm_en = enable;
--	if (enable)
--		add_timer(&rtd->alarm);
--	else
-+	if (enable) {
-+		if (!timer_pending(&rtd->alarm))
-+			add_timer(&rtd->alarm);
-+	} else {
- 		timer_delete(&rtd->alarm);
-+	}
- 
- 	return 0;
- }
-
-base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
--- 
-2.39.5 (Apple Git-154)
+Thanks!
