@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915096;
-	b=Ai07PAPSTLItryD/91Pp4qRIb86Y1hWR59CHYYekTiYVTlDOCaIv4wze7HNNneYzhebr
-	 s9avUikR2kvocpeMcbV5zwYLGke1meTtcy6BjY9nUsFsxQ/RxrQbPNy3uEUIktpvBkb3X
-	 nlbVTL4qy8lXLphWu5e2PZVkrFFCisqe4+NZ/pHnTvRVcR8sifIXEwzROXy4CsuyvQU7V
-	 MWckJ5bTjTkoZ65ob6yrf37zwMQCOeOZsQd8WcL4eUzmj0v5Z+RYlbIiGBj/k1RKBQhdw
-	 mSV/bte4Y7GCyJh3jAmhhnc62Qtah5+WHF87sEiKf86DmV8dBJVnVkPZ8sYC1tf793A==
+	t=1796915097;
+	b=Efo5u7H9z/IHDANw5mMMlixD3pHDbmsV9RpEVmHtTeAs3aqt2UudMCKoOF4bvmoI5mgi
+	 009SwcjTS+lCuVQxawKNGgxdM3VPyEVpW0FTuUCUdOD3crSUKWfvtTMahmi0O5S+c0/al
+	 Nrc7QVgtPIFDy9E4F3qWkN7RRzHe0DPipY+PMMKn6DrUzXl/b+kA1WLGg/SbseylYNL3t
+	 0HZ1fi/aOVzVp0HWep2wOjJfP5jLvYm6PG6hnoWhpInZ26g4L5/T2wNFuVDkylLXVR969
+	 As1M/jMjCdCp1aTwOF8QBvbyaWpx/FtOm468YzdTbFNV+kqbNtjf9GSSjRjhP2Fw1xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915097;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=k1fHqRqCMbljJX1YDREVESKKYvqpw5FB902sR+gOWbY=;
-	b=ICm8yAMWbfyiXYAmJXbTLkA9z/cGgCPrOOtyNyzZJh/7ZB/hG2Kt/9uVFeGg/Fvn8t29
-	 TDC8uobSvNUpfrJLUUNxgxaaV3MIUN1U0CY3XPLP/ClKu1wMDgEAE+6hmW8vk0/yhoZ8D
-	 yFvrKxotOk+I1tuFyjQ4i40nNr+GqNgfymWrRRnCi8Pr6bmSxknPEsObBuzn5ibu4xXvb
-	 SgP7xfn5XzMF+K54fXSZFicVre/vHUzTLgvgXJPTzsPLxJ3JOuqY4mSmpOU9Eh6jQMQRh
-	 ReOS/r3EYHLggpVg7+NcYtNmLU3dfyW8SZnCtU9UrYRrDpMZzX1iy6XHU0mWnLvMJjA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=8tgY+Hh5XUn8T6HKc1Q/CNvxcKgQxMT/QaMnhrtxwtc=;
+	b=MmiSLT9bBIF4PQKkD1rWqqBqz3Qw++2QzeYnyCpD1XLKuFELWimygMvTGmw/oI60mmXq
+	 /62CPlGS8zy3V0XkWQwyI73s/JhI04Hh486oEVAVloWXjuyFsj2MW+ZEk38KjuftJAHiT
+	 uHHtEEi+r57SpGjatFsKOyJ84QOdyYTb5QgN09E5wVmcL8MMdwCE8BwkP0KZahlhJYHg7
+	 wO531kPKSQmbntFqdSYgHKuumppI3c9ov4qz9cEhxI4L8OAQlY7DSAld/mSA7fxCRdpWK
+	 sYyA/JNSjDVY84Z3alt9qWj/AjmhBTmHLd6VrPyeD7SFuXhK7V5mGC+s1NgsXTc9dvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=awOG16lQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZ9Um2ka;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB724606A31D;
-	Thu, 10 Dec 2026 15:04:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 727D2606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:04:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=awOG16lQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3616D1F0092B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZ9Um2ka
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99E691F00A04;
 	Thu, 10 Dec 2026 15:04:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915096;
-	bh=k1fHqRqCMbljJX1YDREVESKKYvqpw5FB902sR+gOWbY=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796915097;
+	bh=8tgY+Hh5XUn8T6HKc1Q/CNvxcKgQxMT/QaMnhrtxwtc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=awOG16lQYtnmtPRyCrn/tMwr8vFIMGsIdBP1B1GqQQ/5Hu45O52GADYBQXW8fTMZ0
-	 EWLc6ejfQ9MIAo7CiYwv+EalfmE/SWv6gCAV8Mn0lTLnbdnqf6ksXr+0MR0cOXUHUT
-	 k0myOWoy9EzNSZcudR49cz4m1Za7zvvehzePxSc0=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=MZ9Um2kae5A9p82iIlmk5OGIs/pRVXbFZxTgW7Wlc1xa61Cg9QsO4BDXEEDVlMGDj
+	 zmCoIdOOt5Av1CGGlkiBxqCDaUlUb1ccIxfLXA3CyGz4ffM3m7dpow4nuITeoGDAJS
+	 prm5L0lSjddNJeyqJHaBbJAy778OpLDZwLq1fgH2rbuWTZMZ4NXyEHZii8IQCcGoFT
+	 7skLT9xNX8xZLnY3gwLVxGTi8e7kWhoSaVdBtVVSDq6/eM1uDXMofZqNao3v1yW2Gp
+	 WZr+0OXxSJykqck6NXXVuCXLsWRPzYpuHAMBm5DSUCQyAOhpawHQmO+iOVuoeK/LHe
+	 CJGf38CWGIbcw==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Alice Mikityanska <alice@isovalent.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 501/592] net/ipv6: Drop HBH for BIG TCP on TX side
-Date: Thu, 10 Dec 2026 14:39:32 +0100
-Message-ID: <20261210134044.949551407@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.12.y] tracing/probes: Zero out faulted dereferenced fields
+Date: Thu, 10 Dec 2026 10:04:55 -0500
+Message-ID: <20261210150436.3350817-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121022-ducky-outskirts-cf5b@gregkh>
+References: <2026121022-ducky-outskirts-cf5b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,109 +61,181 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+From: Steven Rostedt <rostedt@goodmis.org>
 
-------------------
+[ Upstream commit 23c8af89aac3feb3867c5eb47aca5b3a2dccb70e ]
 
-From: Alice Mikityanska <alice@isovalent.com>
+While looking at tasks global descriptor tables, I discovered the
+following anomaly:
 
-[ Upstream commit 741d069aa488866ae8425f87ad270ed3815ccaac ]
+~# echo 't:sched sched_switch prev=prev mm=(task_struct)prev->mm ppgd=(task_struct)prev->mm->pgd' > /sys/kernel/tracing/dynamic_events
 
-BIG TCP IPv6 inserts a hop-by-hop extension header to indicate the real
-IPv6 payload length when it doesn't fit into the 16-bit field in the
-IPv6 header itself. While it helps tools parse the packet, it also
-requires every driver that supports TSO and BIG TCP to remove this
-8-byte extension header. It might not sound that bad until we try to
-apply it to tunneled traffic. Currently, the drivers don't attempt to
-strip HBH if skb->encapsulation = 1. Moreover, trying to do so would
-require dissecting different tunnel protocols and making corresponding
-adjustments on case-by-case basis, which would slow down the fastpath
-(potentially also requiring adjusting checksums in outer headers).
+The above creates a tprobe on the sched_switch tracepoint and records the
+previous task_struct pointer, it's mm_struct and the pgd the mm_struct
+points to.
 
-At the same time, BIG TCP IPv4 doesn't insert any extra headers and just
-calculates the payload length from skb->len, significantly simplifying
-implementing BIG TCP for tunnels.
+~# trace-cmd start -e tracepoints:sched
 
-Stop inserting HBH when building BIG TCP GSO SKBs.
+            bash-1050    [000] d..3.    90.829478: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d30b623600 mm=0xffff88d30108c600 ppgd=0xffff88d33352b000
+          <idle>-0       [002] d..3.    90.836024: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d301870000 mm=0x0 ppgd=0x0
+     rcu_preempt-15      [002] d..3.    90.836031: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d3013ad100 mm=0x0 ppgd=0xffff88d33352b000
 
-Signed-off-by: Alice Mikityanska <alice@isovalent.com>
-Acked-by: Paolo Abeni <pabeni@redhat.com>
-Reviewed-by: Eric Dumazet <edumazet@google.com>
-Link: https://patch.msgid.link/20260205133925.526371-3-alice.kernel@fastmail.im
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+The first event has is a user task that has both a valid mm_struct and a pgd.
+The second event is a kernel task where the mm_struct is NULL and so is the
+dereferenced pgd pointer.
+
+The third event is where things looked strange. The mm_struct is NULL but
+the dereferenced pgd has a value! That is: NULL->pgd produced something
+other than zero.
+
+The reason for this is that the probe_mem_read() and probe_mem_read_user()
+do not write to the destination on failure. The process_fetch_insn_bottom()
+loop does not check the return value of the dereference (as it is the last
+one), and does not update the event. That leaves the value for that failed
+field to be whatever was in the ring buffer at that time.
+
+Have both probe_mem_read() and probe_mem_read_user() set the destination to
+zero on failure to read the address.
+
+Now all pgd are zero when mm is zero.
+
+Also update the stage 2 of process_fetch_insn_bottom() to not return on
+fault but to just set the value to zero and also do not even bother
+dereferencing the address if the value is already zero. This allows the
+code to continue and fill in the zero into the memory location on the
+ring buffer.
+
+Link: https://lore.kernel.org/all/20261124092447.4dbf5233@gandalf.local.home/
+
+Cc: stable@vger.kernel.org
+Fixes: 533059281ee59 ("tracing: probeevent: Introduce new argument fetching code")
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+[ sashal: Replaced the upstream memory and string helper wrappers with inline checks using a precomputed address in process_fetch_insn_bottom(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/ipv6.h  |  1 -
- net/ipv6/ip6_output.c | 20 +++-----------------
- 2 files changed, 3 insertions(+), 18 deletions(-)
+ kernel/trace/trace_probe_tmpl.h | 50 ++++++++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 20 deletions(-)
 
-diff --git a/include/linux/ipv6.h b/include/linux/ipv6.h
-index 6f3c5d4049e24..edd9542d23057 100644
---- a/include/linux/ipv6.h
-+++ b/include/linux/ipv6.h
-@@ -176,7 +176,6 @@ struct inet6_skb_parm {
- #define IP6SKB_L3SLAVE         64
- #define IP6SKB_JUMBOGRAM      128
- #define IP6SKB_SEG6	      256
--#define IP6SKB_FAKEJUMBO      512
- #define IP6SKB_MULTIPATH      1024
- };
+diff --git a/kernel/trace/trace_probe_tmpl.h b/kernel/trace/trace_probe_tmpl.h
+index 6991ab3b9e0b9..8b80f49d840c4 100644
+--- a/kernel/trace/trace_probe_tmpl.h
++++ b/kernel/trace/trace_probe_tmpl.h
+@@ -96,7 +96,8 @@ fetch_store_symstring(unsigned long addr, void *dest, void *base)
+ 		return -ENOMEM;
  
-diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-index 855696ba0caa5..46c898c1f899c 100644
---- a/net/ipv6/ip6_output.c
-+++ b/net/ipv6/ip6_output.c
-@@ -181,8 +181,7 @@ ip6_finish_output_gso_slowpath_drop(struct net *net, struct sock *sk,
- static int ip6_finish_output_gso(struct net *net, struct sock *sk,
- 				 struct sk_buff *skb, unsigned int mtu)
- {
--	if (unlikely(!(IP6CB(skb)->flags & IP6SKB_FAKEJUMBO) &&
--	    !skb_gso_validate_network_len(skb, mtu)))
-+	if (unlikely(!skb_gso_validate_network_len(skb, mtu)))
- 		return ip6_finish_output_gso_slowpath_drop(net, sk, skb, mtu);
+ 	__dest = get_loc_data(dest, base);
+-	len = sprint_symbol(namebuf, addr);
++	/* Do not dereference NULL pointers */
++	len = addr ? sprint_symbol(namebuf, addr) : -1;
+ 	if (len < 0) {
+ 		*(u32 *)dest = make_data_loc(0, __dest - base);
+ 		return 0;
+@@ -138,41 +139,42 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 	struct fetch_insn *s3 = NULL;
+ 	int total = 0, ret = 0, i = 0;
+ 	u32 loc = 0;
+-	unsigned long lval = val;
++	unsigned long lval = val, addr;
  
- 	return ip6_finish_output2(net, sk, skb);
-@@ -275,8 +274,6 @@ int ip6_xmit(const struct sock *sk, struct sk_buff *skb, struct flowi6 *fl6,
- 	struct in6_addr *first_hop = &fl6->daddr;
- 	struct dst_entry *dst = skb_dst(skb);
- 	struct inet6_dev *idev = ip6_dst_idev(dst);
--	struct hop_jumbo_hdr *hop_jumbo;
--	int hoplen = sizeof(*hop_jumbo);
- 	struct net *net = sock_net(sk);
- 	unsigned int head_room;
- 	struct net_device *dev;
-@@ -289,7 +286,7 @@ int ip6_xmit(const struct sock *sk, struct sk_buff *skb, struct flowi6 *fl6,
- 	rcu_read_lock();
+ stage2:
+ 	/* 2nd stage: dereference memory if needed */
+ 	do {
++		/* Prevent dereferencing NULL val pointer */
++		addr = val ? val + code->offset : 0;
+ 		if (code->op == FETCH_OP_DEREF) {
+ 			lval = val;
+-			ret = probe_mem_read(&val, (void *)val + code->offset,
+-					     sizeof(val));
++			if (!addr || probe_mem_read(&val, (void *)addr, sizeof(val)) < 0)
++				val = 0;
+ 		} else if (code->op == FETCH_OP_UDEREF) {
+ 			lval = val;
+-			ret = probe_mem_read_user(&val,
+-				 (void *)val + code->offset, sizeof(val));
++			if (!addr || probe_mem_read_user(&val, (void *)addr, sizeof(val)) < 0)
++				val = 0;
+ 		} else
+ 			break;
+-		if (ret)
+-			return ret;
+ 		code++;
+ 	} while (1);
  
- 	dev = dst_dev_rcu(dst);
--	head_room = sizeof(struct ipv6hdr) + hoplen + LL_RESERVED_SPACE(dev);
-+	head_room = sizeof(struct ipv6hdr) + LL_RESERVED_SPACE(dev);
- 	if (opt)
- 		head_room += opt->opt_nflen + opt->opt_flen;
- 
-@@ -315,19 +312,8 @@ int ip6_xmit(const struct sock *sk, struct sk_buff *skb, struct flowi6 *fl6,
- 						     &fl6->saddr);
- 	}
- 
--	if (unlikely(seg_len > IPV6_MAXPLEN)) {
--		hop_jumbo = skb_push(skb, hoplen);
--
--		hop_jumbo->nexthdr = proto;
--		hop_jumbo->hdrlen = 0;
--		hop_jumbo->tlv_type = IPV6_TLV_JUMBO;
--		hop_jumbo->tlv_len = 4;
--		hop_jumbo->jumbo_payload_len = htonl(seg_len + hoplen);
--
--		proto = IPPROTO_HOPOPTS;
-+	if (unlikely(seg_len > IPV6_MAXPLEN))
- 		seg_len = 0;
--		IP6CB(skb)->flags |= IP6SKB_FAKEJUMBO;
--	}
- 
- 	skb_push(skb, sizeof(struct ipv6hdr));
- 	skb_reset_network_header(skb);
+ 	s3 = code;
+ stage3:
+ 	/* 3rd stage: store value to buffer */
++	addr = val ? val + code->offset : 0;
+ 	if (unlikely(!dest)) {
+ 		switch (code->op) {
+ 		case FETCH_OP_ST_STRING:
+-			ret = fetch_store_strlen(val + code->offset);
++			ret = val ? fetch_store_strlen(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_USTRING:
+-			ret = fetch_store_strlen_user(val + code->offset);
++			ret = val ? fetch_store_strlen_user(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_SYMSTR:
+-			ret = fetch_store_symstrlen(val + code->offset);
++			ret = val ? fetch_store_symstrlen(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		default:
+@@ -185,22 +187,28 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 		fetch_store_raw(val, code, dest);
+ 		break;
+ 	case FETCH_OP_ST_MEM:
+-		probe_mem_read(dest, (void *)val + code->offset, code->size);
++		if (!addr || probe_mem_read(dest, (void *)addr, code->size) < 0)
++			memset(dest, 0, code->size);
+ 		break;
+ 	case FETCH_OP_ST_UMEM:
+-		probe_mem_read_user(dest, (void *)val + code->offset, code->size);
++		if (!addr || probe_mem_read_user(dest, (void *)addr, code->size) < 0)
++			memset(dest, 0, code->size);
+ 		break;
+ 	case FETCH_OP_ST_STRING:
+-		loc = *(u32 *)dest;
+-		ret = fetch_store_string(val + code->offset, dest, base);
+-		break;
+ 	case FETCH_OP_ST_USTRING:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_string_user(val + code->offset, dest, base);
++		if (!addr) {
++			*(u32 *)dest = make_data_loc(0, get_loc_offs(loc));
++			ret = 0;
++		} else if (code->op == FETCH_OP_ST_STRING) {
++			ret = fetch_store_string(addr, dest, base);
++		} else {
++			ret = fetch_store_string_user(addr, dest, base);
++		}
+ 		break;
+ 	case FETCH_OP_ST_SYMSTR:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_symstring(val + code->offset, dest, base);
++		ret = fetch_store_symstring(addr, dest, base);
+ 		break;
+ 	default:
+ 		return -EILSEQ;
+@@ -224,11 +232,13 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 			if (s3->op != FETCH_OP_ST_STRING &&
+ 			    s3->op != FETCH_OP_ST_USTRING) {
+ 				dest += s3->size;
+-				val += s3->size;
++				/* Only update a non NULL val */
++				if (val)
++					val += s3->size;
+ 				goto stage3;
+ 			}
+ 			code--;
+-			val = lval + sizeof(char *);
++			val = lval ? lval + sizeof(char *) : 0;
+ 			if (dest) {
+ 				dest += sizeof(u32);
+ 				*(u32 *)dest = update_data_loc(loc, ret);
 -- 
 2.53.0
-
-
 
