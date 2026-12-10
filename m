@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916188;
-	b=TzkYGGiTDFokXXQqJrj8T3xqciPNsSsm2YrN5PoXD00SRXmWxNFszNeYOq0yAqAUbuWN
-	 Cw3fgUV78bk6i3ub+vDGrEs5qzGbRSdTJtSfPES5NsLvD3DeoPiyk0QuuGsIRoO/7LYTm
-	 zHejtxpv1iBU6/oN1xi7TT+pk+mlClZ36YOB9vWxqpxIIDVrBiSAEnxCC6WOINEssHTGt
-	 ZvXB+UHNvIJKAGsdCFyj3OLLHTUArCPy9TdFsZYV3ckX+ElZujgN6GALgaTSsY1PCOgFW
-	 l4qQUCUQ4msdTA1Tn+kziaoLqRu5Eksv3ioAuP0JQRV3N0xH+64w1j8CG2LqekpXAiw==
+	t=1796916190;
+	b=Q/I53mm5gPQ+Dx362fJCjGvv3iYPKb7WvHKMf+iWtH7hmpgh0/AuFymSgPgwf0MArM9z
+	 /vXCFcTW/Hg16E3x7VqaEszcV9KDv9Q3XE7B7OMqf+16vj+RFvs3bbKm9LHk2xKwC7eD3
+	 16mocpPw/xytkafcUapQBLXwwP8qeeI/QIHVCHJCKRNhfAIhF576JMScryNnG84itp/Uj
+	 UFvFjYI9puwoKY658RC4PL9lW+fbFvUalzrVP+yy3nUxTRxbkQDzp9Kt2ZI0GPhGfpFIA
+	 KMUGf3xusQ69Sp5Fo10q4h+WU5tlfIn/GFdmN05yvkCCJnJ3FthzFsiB/o67LBbqNGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916190;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UqGeHA5eFhGiKoG8mq9GSCuqXHzKaUkm5qgPgkQR8ME=;
-	b=1iVGq0E5OADIscikyEC5NtpW2i1a1iJGlnyrEufAPcZCPvbpSiB93cVqFIhPnZAmrH76
-	 SAalzWIp478l6w07WBWHbLrtiA5FcxbDyWyLj2YFH7V+EXDQyVIWi2SwI1GHmvCPaA39t
-	 FoMQBemfhxzPFSTpLwmPnrQ0tVlXUADGEGhglo8m2QVwDjTYzAZepjN7GMWgtnV2PY14D
-	 6rvNIY+TDYcjhT2C1akcAWSx2TZR7MOe/L3wsWKTHsjAH6HOfKwssOY+y5uoPDdqLf3Ps
-	 KSamS/vj7RQadcJpAIH3AbWdPDiZrSm2ZpzNd+VBpzcnvvxZCrP/6EwfEyeF6DO8S5Q==
+	bh=eYBtwCay43jlcoMGcI5ALKFmTAJ6DsN2QId6PHw1aio=;
+	b=UuwV69Erg1cDPorW0uqUmSc3R6bA9Pt+toKSnn32v45046ecTtX+/YFq5fryhQ7mpptK
+	 fGi0CNhdhgIiyyg6DtMQHAI1m8dk+rWqER43hu7vOgrEWBgJxOVDroykFLY8mH+TQOh78
+	 aa7hjd9bxuGc0eJmCfDIAbXE2Rp/PzDGth9L2HDi6tV48ofOt3TDJkzuQHIlkSA2odKAu
+	 ncmpniJei6dOuh99bBFGeWdBrfrxPz1oG5I+h6PNXCSH1qxA3EG9vruwQWJgijQvCvHtu
+	 H1SrvgGhbP74nRo2yXjcVuhpVKUbZBLcGQKE65eKLlxSDcnh6Rw4rjsSFuCo43rHcIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHu10hTi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfZ+onki;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93F7606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:23:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A17606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:23:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHu10hTi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A7771F00A04;
-	Thu, 10 Dec 2026 15:23:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfZ+onki
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02E0B1F00936;
+	Thu, 10 Dec 2026 15:23:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916188;
-	bh=UqGeHA5eFhGiKoG8mq9GSCuqXHzKaUkm5qgPgkQR8ME=;
+	s=k20260515; t=1796916189;
+	bh=eYBtwCay43jlcoMGcI5ALKFmTAJ6DsN2QId6PHw1aio=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EHu10hTiZpI7TRUHL7BpQkpR/T6x/XqiCWL8d+D0RTLBde6f6RdDs17y8HZ+atFbx
-	 ND0kRfjCwUQ4o1La+o7m+NRMwjUs9qesjMg6n85mnpre5MssofmFk02gf/nvrimCSu
-	 byJYFsoryfmXfoKVx5ORS/wz7hBXZrRfSbgvZa4v3flwj3W1WOMTxFxo8Nq+BKokzv
-	 Z8P0nJGWPG68G/09gwQJh+ZhQL+UB9xXzdpRJYafMatiFtwZZQB+l+l7JWboTHpSgz
-	 /WG0N8zw5imgBVUZIFyiK8LrTZmojqqbcQAkChxhfF+TuW/p2pxyd7GLnINPKh5V1a
-	 dJugRyo4uIPTg==
+	b=mfZ+onkiojIRrnaQTdbG3LIzNIlwREaQSwKOnv7RgbpcTrEqBQqAQhdGARbSwhthi
+	 vVz1rLy1HWC0PqdCrg+RVf6bMAhhHg14jEiORzXspgyjW+Z3WI6JhAXv0bbCbX7yxR
+	 l0OAOTxHVZLw8LO1m52XA68lPLG/ztJFN5FJ2oe62Ri8d+JBy9wdvfub5rCYcbFZt+
+	 pASGH1nUOGJHf6CS3fvcNTI/hfsooThUgrO7BK3OvPaeI7dIY14npnNEX0U2GSmaOu
+	 mTjzn02CYwRft6IGaz+ng/E1Dfdz7R+oh0qtXjlBbf+Hc4xITOirYV9g9u4FTMNI4f
+	 P30gvbboPdrzw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Jason Xing <kernelxing@tencent.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Jason Xing <kerneljasonxing@gmail.com>,
+	James Sawyer <jamessawyer@outlook.com>,
+	syzbot+f16c1b285c9f63994eec@syzkaller.appspotmail.com,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 2/3] xsk: fix u64 descriptor address truncation on 32-bit architectures
-Date: Thu, 10 Dec 2026 10:23:04 -0500
-Message-ID: <20261210152224.3390827-2-sashal@kernel.org>
+Subject: [PATCH 6.18.y 3/3] xsk: set network header on skb at generic transmit
+Date: Thu, 10 Dec 2026 10:23:05 -0500
+Message-ID: <20261210152224.3390827-3-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261210152224.3390827-1-sashal@kernel.org>
 References: <2026121030-siesta-vagabond-1491@gregkh>
@@ -64,191 +65,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Jason Xing <kernelxing@tencent.com>
+From: Jason Xing <kerneljasonxing@gmail.com>
 
-[ Upstream commit 203cee647f551abc87b992045cd920b117ff990a ]
+[ Upstream commit ef7bf0628915c18d9391fb0c1fa78b581ab2c4be ]
 
-In copy mode TX, xsk_skb_destructor_set_addr() stores the 64-bit
-descriptor address into skb_shinfo(skb)->destructor_arg (void *) via a
-uintptr_t cast:
+When constructing an skb in the XSK generic transmit path, neither
+xsk_build_skb() nor xsk_build_skb_zerocopy() calls
+skb_reset_network_header(). After __finalize_skb_around(), the
+network_header offset defaults to 0 (pointing to skb->head). The
+subsequent skb_reserve(skb, hr) moves skb->data forward by hr bytes,
+but leaves network_header still at 0. This makes skb_network_offset()
+return a negative value (-hr).
 
-    skb_shinfo(skb)->destructor_arg = (void *)((uintptr_t)addr | 0x1UL);
+When such an skb reaches a tunnel driver like ipgre_xmit(), the call
+chain pskb_inet_may_pull() -> pskb_network_may_pull_reason() computes:
 
-On 32-bit architectures uintptr_t is 32 bits, so the upper 32 bits of
-the descriptor address are silently dropped. In XDP_ZEROCOPY unaligned
-mode the chunk offset is encoded in bits 48-63 of the descriptor
-address (XSK_UNALIGNED_BUF_OFFSET_SHIFT = 48), meaning the offset is
-lost entirely. The completion queue then returns a truncated address to
-userspace, making buffer recycling impossible.
+    pskb_may_pull_reason(skb, skb_network_offset(skb) + nhlen)
 
-Fix this by handling the 32-bit case directly in
-xsk_skb_destructor_set_addr(): when !CONFIG_64BIT, allocate an
-xsk_addrs struct (the same path already used for multi-descriptor
-SKBs) to store the full u64 address. The existing tagged-pointer logic
-in xsk_skb_destructor_is_addr() stays unchanged: slab pointers returned
-from kmem_cache_zalloc() are always word-aligned and therefore have
-bit 0 clear, which correctly identifies them as a struct pointer
-rather than an inline tagged address on every architecture.
+The negative int from skb_network_offset() is implicitly promoted to
+unsigned int, wrapping around to a huge value. This triggers the
+DEBUG_NET_WARN_ON_ONCE(len > INT_MAX) in pskb_may_pull_reason().
 
-Factor the shared kmem_cache_zalloc + destructor_arg assignment into
-__xsk_addrs_alloc() and add a wrapper xsk_addrs_alloc() that handles
-the inline-to-list upgrade (is_addr check + get_addr + num_descs = 1).
-The three former open-coded kmem_cache_zalloc call sites now reduce to
-a single call each.
+Call trace from syzkaller:
+  ipgre_xmit+0x958/0xcd0 net/ipv4/ip_gre.c:658
+  __netdev_start_xmit include/linux/netdevice.h:5400
+  netdev_start_xmit include/linux/netdevice.h:5409
+  __dev_direct_xmit+0x4b6/0x730 net/core/dev.c:4942
+  __xsk_generic_xmit net/xdp/xsk.c:1079
+  xsk_generic_xmit+0x277a/0x40a0 net/xdp/xsk.c:1120
 
-Propagate the -ENOMEM from xsk_skb_destructor_set_addr() through
-xsk_skb_init_misc() so the caller can clean up the skb via kfree_skb()
-before skb->destructor is installed.
+Reset the network header so skb_network_offset() is valid (0). For the
+non-CHECKSUM_PARTIAL case, unlike AF_PACKET, AF_XDP does not need to
+locate the real L2/L3 boundary: an AF_XDP frame is always a complete,
+opaque blob from userspace. So resetting the network header is enough
+to restore the invariant and avoid the crash.
 
-The overhead is one extra kmem_cache_zalloc per first descriptor on
-32-bit only; 64-bit builds are completely unchanged.
+Note this is not sufficient for CHECKSUM_PARTIAL skbs, where drivers
+derive the L2/L3 split from the header offsets for checksum offload;
+that will be handled separately after this patch.
 
-Closes: https://lore.kernel.org/all/20260419045824.D9E5EC2BCAF@smtp.kernel.org/
-Fixes: 0ebc27a4c67d ("xsk: avoid data corruption on cq descriptor number")
-Signed-off-by: Jason Xing <kernelxing@tencent.com>
-Acked-by: Stanislav Fomichev <sdf@fomichev.me>
-Reviewed-by: Alexander Lobakin <aleksander.lobakin@intel.com>
-Link: https://patch.msgid.link/20260502200722.53960-9-kerneljasonxing@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: ef7bf0628915 ("xsk: set network header on skb at generic transmit")
+Fixes: 3914d88f7608 ("xsk: Respect device's headroom and tailroom on generic xmit path")
+Cc: stable@vger.kernel.org
+Reported-by: James Sawyer <jamessawyer@outlook.com>
+Reported-by: syzbot+f16c1b285c9f63994eec@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=f16c1b285c9f63994eec
+Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
+Tested-by: James Sawyer <jamessawyer@outlook.com>
+Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Link: https://patch.msgid.link/20261120073917.63158-1-kerneljasonxing@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xdp/xsk.c | 88 ++++++++++++++++++++++++++++++++-------------------
- 1 file changed, 56 insertions(+), 32 deletions(-)
+ net/xdp/xsk.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index a131a43f6cb68..674f86de1924d 100644
+index 674f86de1924d..c3e0031b5ee31 100644
 --- a/net/xdp/xsk.c
 +++ b/net/xdp/xsk.c
-@@ -732,9 +732,42 @@ static u64 xsk_skb_destructor_get_addr(struct sk_buff *skb)
- 	return (u64)((uintptr_t)skb_shinfo(skb)->destructor_arg & ~0x1UL);
- }
- 
--static void xsk_skb_destructor_set_addr(struct sk_buff *skb, u64 addr)
-+static struct xsk_addrs *__xsk_addrs_alloc(struct sk_buff *skb, u64 addr)
+@@ -860,6 +860,8 @@ static int xsk_skb_init_misc(struct sk_buff *skb, struct xdp_sock *xs,
  {
--	skb_shinfo(skb)->destructor_arg = (void *)((uintptr_t)addr | 0x1UL);
-+	struct xsk_addrs *xsk_addr;
-+
-+	xsk_addr = kmem_cache_zalloc(xsk_tx_generic_cache, GFP_KERNEL);
-+	if (unlikely(!xsk_addr))
-+		return NULL;
-+
-+	xsk_addr->addrs[0] = addr;
-+	skb_shinfo(skb)->destructor_arg = (void *)xsk_addr;
-+	return xsk_addr;
-+}
-+
-+static struct xsk_addrs *xsk_addrs_alloc(struct sk_buff *skb)
-+{
-+	struct xsk_addrs *xsk_addr;
-+
-+	if (!xsk_skb_destructor_is_addr(skb))
-+		return (struct xsk_addrs *)skb_shinfo(skb)->destructor_arg;
-+
-+	xsk_addr = __xsk_addrs_alloc(skb, xsk_skb_destructor_get_addr(skb));
-+	if (likely(xsk_addr))
-+		xsk_addr->num_descs = 1;
-+	return xsk_addr;
-+}
-+
-+static int xsk_skb_destructor_set_addr(struct sk_buff *skb, u64 addr)
-+{
-+	if (IS_ENABLED(CONFIG_64BIT)) {
-+		skb_shinfo(skb)->destructor_arg = (void *)((uintptr_t)addr | 0x1UL);
-+		return 0;
-+	}
-+
-+	if (unlikely(!__xsk_addrs_alloc(skb, addr)))
-+		return -ENOMEM;
-+	return 0;
- }
+ 	int err;
  
- static void xsk_inc_num_desc(struct sk_buff *skb)
-@@ -822,14 +855,20 @@ static void xsk_destruct_skb(struct sk_buff *skb)
- 	sock_wfree(skb);
- }
- 
--static void xsk_skb_init_misc(struct sk_buff *skb, struct xdp_sock *xs,
--			      u64 addr)
-+static int xsk_skb_init_misc(struct sk_buff *skb, struct xdp_sock *xs,
-+			     u64 addr)
- {
-+	int err;
++	skb_reset_network_header(skb);
 +
-+	err = xsk_skb_destructor_set_addr(skb, addr);
-+	if (unlikely(err))
-+		return err;
-+
- 	skb->dev = xs->dev;
- 	skb->priority = READ_ONCE(xs->sk.sk_priority);
- 	skb->mark = READ_ONCE(xs->sk.sk_mark);
- 	skb->destructor = xsk_destruct_skb;
--	xsk_skb_destructor_set_addr(skb, addr);
-+	return 0;
- }
- 
- static void xsk_consume_skb(struct sk_buff *skb)
-@@ -936,18 +975,9 @@ static struct sk_buff *xsk_build_skb_zerocopy(struct xdp_sock *xs,
- 	} else {
- 		struct xsk_addrs *xsk_addr;
- 
--		if (xsk_skb_destructor_is_addr(skb)) {
--			xsk_addr = kmem_cache_zalloc(xsk_tx_generic_cache,
--						     GFP_KERNEL);
--			if (!xsk_addr)
--				return ERR_PTR(-ENOMEM);
--
--			xsk_addr->num_descs = 1;
--			xsk_addr->addrs[0] = xsk_skb_destructor_get_addr(skb);
--			skb_shinfo(skb)->destructor_arg = (void *)xsk_addr;
--		} else {
--			xsk_addr = (struct xsk_addrs *)skb_shinfo(skb)->destructor_arg;
--		}
-+		xsk_addr = xsk_addrs_alloc(skb);
-+		if (!xsk_addr)
-+			return ERR_PTR(-ENOMEM);
- 
- 		/* in case of -EOVERFLOW that could happen below,
- 		 * xsk_drop_skb() will release this node as whole skb
-@@ -1033,19 +1063,10 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
- 			struct page *page;
- 			u8 *vaddr;
- 
--			if (xsk_skb_destructor_is_addr(skb)) {
--				xsk_addr = kmem_cache_zalloc(xsk_tx_generic_cache,
--							     GFP_KERNEL);
--				if (!xsk_addr) {
--					err = -ENOMEM;
--					goto free_err;
--				}
--
--				xsk_addr->num_descs = 1;
--				xsk_addr->addrs[0] = xsk_skb_destructor_get_addr(skb);
--				skb_shinfo(skb)->destructor_arg = (void *)xsk_addr;
--			} else {
--				xsk_addr = (struct xsk_addrs *)skb_shinfo(skb)->destructor_arg;
-+			xsk_addr = xsk_addrs_alloc(skb);
-+			if (!xsk_addr) {
-+				err = -ENOMEM;
-+				goto free_err;
- 			}
- 
- 			xsk_addr->addrs[xsk_addr->num_descs] = desc->addr;
-@@ -1070,8 +1091,11 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
- 		}
- 	}
- 
--	if (!xs->skb)
--		xsk_skb_init_misc(skb, xs, desc->addr);
-+	if (!xs->skb) {
-+		err = xsk_skb_init_misc(skb, xs, desc->addr);
-+		if (unlikely(err))
-+			goto free_err;
-+	}
- 	xsk_inc_num_desc(skb);
- 
- 	return skb;
+ 	err = xsk_skb_destructor_set_addr(skb, addr);
+ 	if (unlikely(err))
+ 		return err;
 -- 
 2.53.0
 
