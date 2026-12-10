@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910473;
-	b=TR9Nr2GuVn9WI/RB9vfuhCNIy745fBIzoKdx4avxWJoB0sJN3tH1O2pWiphLUNw3AMCg
-	 JUC3qhtn/HYed46vgJnLJD8+m8WN8bOeiCU7XMOpfSxvlKdnoj4HqUzJb0l7lU8xHPI23
-	 B1qLrer40ExBhHvQQGL1Vpw03CmE28+QSuW0J470cEaDC+1VmnFWXVv5oJ96EKKxz6HJK
-	 N+cQ7lM9hHCCYWxUyYXSMTsr5hRiaRdza/EcTLAVP8Tjtbsk5F04wNyLKfyfasaVQnJH3
-	 toUawrhVb7rb5UIN57YbxuYbJ2+n2WI8fhgqIh3m0m8MV5ywzWGmV5YDqRZaE3LL+qA==
+	t=1796910475;
+	b=QOwXG958sOhGmch8rpXkzET05L0n2pHGlkkpmnViWrkI3OessUmXsqq7HCLRk53XoNzh
+	 5v1dEhBf4u2Yw89RxyZz103hZ0MipuVWq1wHfulcUZ72bsAtSZcDVkInPNDPtUNWk5LJi
+	 j/CBSXUwsWTb4GbZNL6m9/FKX5VhtIZpDwHCaipp58xhGja2bOeddFNy8pdY8P1jKV+Wc
+	 QAh+D86atVXUdZ3qMbbtjhS9I+1E8kLBta/u/veAWVaHw6/tICoofFrmaCyL1EarX/OuG
+	 IXmNL7k8ZHGUyGJAgrz9Ta41lRMwC732IYUMWOFh9GMI/7x7+bcQ54crAEYbRmEfA1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910475;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1TKILGPSPtntJBuWtr0tGUIkcRb8UJ74NuKM++5zMm0=;
-	b=JVwQx289GBh/vOhSGpEscSKWohMyzesPF8w7aIlQUeMXBirMFE+xlntaVvMmkHKM7XxC
-	 p67oQXMrxVaMOr01KJZG5bCsTw0rrAUHldTsv6t+M/rzLOApZfvdx6my7VF+gaFXJ0PeM
-	 jCAhecDiD72vgjH5SpnmaW8aM3TzK6OaeKgIdCT4OfAxiV2gMBPtUyZMhkO9hjYmn9X3C
-	 ldN/T5+yznWYUGoTy/IpwvP/E8rzmEIMA3SK2leBt7d3jJ7Ub4IyzpnYUi9JVvde7XAVb
-	 mBXe+DqKEBe1WRskF/9vZFUAttnk6+K3k5InDNoRzrJVMXpYWTBIq8CYtyqA1AqkzjQ==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UicBsmdUuFDeNUBgNdAHadZnCA9Vp+G6qPqBPgNziug=;
+	b=q8AkeN5pNfXEub0UkZknmziyoJunaGQQslFdpBerG/t8VbGpX0WrgQMP/w6ZqOsYGCpR
+	 tzy51dU3gLuyHfaCFLZYAZfPgcS88mwhFc7D9hBbgrj8C6CTWJZUYdfivloZC0eJ3vI2+
+	 +f7T9M25ypTpMn44sqmpNikYzMDKC8ffvz3pk8jFFYpJotmy6TO3+P3buvAwCbUnyDw5F
+	 Krx5SOTlrFqixbe9aHYrZFhTVC03kXBBk0Y13oA+xHvYeFVet4UBRnjcydOEqAwyRRgmF
+	 qenxayxP9aiSQ9DCPtEstsFiY+9VfcF4qFUnO0uzqX4UoLuzQcbqzeLvPa9dZ7MhM/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T/393m/z";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mc7l+Jq1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E665A606A331;
-	Thu, 10 Dec 2026 13:47:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15734606A33B;
+	Thu, 10 Dec 2026 13:47:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/393m/z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78D8E1F0092B;
-	Thu, 10 Dec 2026 13:47:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796910472;
-	bh=1TKILGPSPtntJBuWtr0tGUIkcRb8UJ74NuKM++5zMm0=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mc7l+Jq1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66B631F00936;
+	Thu, 10 Dec 2026 13:47:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796910474;
+	bh=UicBsmdUuFDeNUBgNdAHadZnCA9Vp+G6qPqBPgNziug=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T/393m/zqble1KT7r/vHvYT1EoHdVOjnckOUcljui9QzD9mQZ35Q0Kyf2zRCZSOpO
-	 Q0Ly8rhNx3berBkxQ5rsOhwzc77KUq3+Nrx9EyE/Z9e2MCCkQQ/5phKE1yMlGkUTEd
-	 Hp7sQnZDI/2vLXbXAOn4lV8yALWqOpOT1mOpoU0wcommcUIpU9s411cg3knqYKOER6
-	 jAcex8FYsVhRndJGIXaZoAEJb3Mx4KxI4mrOd3RmnP7AUC+JSlJVB67u3k56sxlaUm
-	 ZFlWgalV22L6SiG117OL2oDgTjSsxJJtX7A4Ve5kdHXhHLIPLsnmm/NO74kchtVlTl
-	 18pj49EArDqGQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 4/9] nvmem: core: Handle multi-byte bit offsets in nvmem_cell_prepare_write_buffer()
-Date: Thu, 10 Dec 2026 13:46:24 +0000
-Message-ID: <20261210134717.2443039-5-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210134717.2443039-1-lee@kernel.org>
-References: <20261210134717.2443039-1-lee@kernel.org>
+	b=Mc7l+Jq1z2n/JeBboptOETsml2gljjUPA2J6v7vO8qC5WjrhTFfKpVONK5r7P4Q/B
+	 J74ikDbcbST6VEirmontTALDfzn6MLHkEp//Pd0lh6/k5yhS786S5h3C6Bookzg7bX
+	 NKP2jYkolJmPTxdSOtoySw7x4klfCetEvZ7WtafY=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Dominik Maier <dmnk@google.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>
+Subject: [PATCH 7.3 127/509] xattr: require inode owner or CAP_FOWNER to write user.* xattrs on sockets
+Date: Thu, 10 Dec 2026 14:34:34 +0100
+Message-ID: <20261210134026.733185605@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+References: <20261210134023.226654407@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,164 +63,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nvmem_cell_prepare_write_buffer() assumes cell->bit_offset is less than
-BITS_PER_BYTE.  When cell->bit_offset is 8 or greater, the carry right
-shift (BITS_PER_BYTE - 1 - bit_offset) uses a negative shift count,
-left-shifting byte 0 discards all payload bits (and triggers undefined
-behaviour for bit_offset >= 32), GENMASK(bit_offset - 1, 0) produces an
-oversized mask that clobbers byte 0, leading bytes are left zeroed, and
-the payload is written at byte 0 instead of bit_offset / BITS_PER_BYTE.
-In addition, the carry shift was off by one (BITS_PER_BYTE - 1 -
-bit_offset instead of BITS_PER_BYTE - bit_offset), the trailing-byte
-pointer p was left at byte 0 when bit_offset was zero, and unaligned
-1-byte reads or sub-word writes break providers with word_size > 1.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-Validate cell geometry, split cell->bit_offset into bytes_offset and
-bit_offset modulo BITS_PER_BYTE, allocate cell->raw_len bytes and
-perform a single word-aligned cell->raw_len read from cell->offset
-(matching nvmem_cell_read()) to preserve leading and trailing bits,
-zero the payload range before copying, fix the carry shift and trailing
-byte pointer, and mask the trailing byte before preserving its upper
-bits.  Also prepare and write cell->raw_len bytes in
-__nvmem_cell_entry_write() whenever a cell uses bit offsets, nbits, or
-word-aligned padding (cell->raw_len > cell->bytes).
+------------------
 
-Fixes: 7a06ef751077 ("nvmem: core: fix bit offsets of more than one byte")
-Closes: https://sashiko.dev/#/bug/linux-aad5e2e4-4b14-43ee-83a5-ed1a2760358e
+From: Dominik Maier <dmnk@google.com>
+
+commit edc664da652c4c180af0c74b810ced2c78b741d1 upstream.
+
+Commit dc0876b9846d ("xattr: support extended attributes on sockets")
+enabled user.* extended attributes on S_IFSOCK inodes so services can
+publish protocol discovery metadata (such as user.varlink=1 or /dev/log
+structured logging support) on bound UNIX domain sockets.
+
+However, connecting to a path-based AF_UNIX socket requires MAY_WRITE on
+the socket inode, so public system daemon sockets in /run and /dev are
+routinely created with mode 0666. Because xattr_permission() allows
+S_IFSOCK writes without checking inode_owner_or_capable(), any
+unprivileged local user who can connect to a 0666 socket can also call
+setxattr() or removexattr() to overwrite or delete the daemon's user.*
+attributes. Moreover, on tmpfs mounts such as /run (where unprivileged
+users normally cannot create files), shmem_xattr_handler_set() uses
+simple_xattr_set() and charges each attribute against the superblock's
+sbinfo->free_ispace pool, allowing an unprivileged user to exhaust /run
+inode space via a 0666 socket and cause -ENOSPC for privileged daemons.
+
+Require inode_owner_or_capable(idmap, inode) when mask & MAY_WRITE is
+requested for user.* extended attributes on S_IFSOCK inodes, matching
+sticky directories while keeping unprivileged MAY_READ discovery intact.
+
+This issue was discovered with an AI-assisted code review tool (ARTIST)
+and reproduced in QEMU/KVM on an unmodified v7.4-rc3 kernel without
+kernel modifications or error injection; a standalone reproducer is
+available upon maintainers' request. The fix was compile-tested with
+-Werror and checked with checkpatch.pl --strict; an equivalent fix was
+verified against the reproducer in QEMU/KVM.
+
+Fixes: dc0876b9846d ("xattr: support extended attributes on sockets")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Dominik Maier <dmnk@google.com>
+Link: https://patch.msgid.link/20261119192204.2648126-1-dmnk@google.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
+ fs/xattr.c |   10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-v1 => v2:
- - Validate cell geometry (bytes, bit_offset, nbits, raw_len) and use size_t len
- - Allocate and perform a single word-aligned cell->raw_len read-modify-write
- - Prepare and write cell->raw_len bytes in __nvmem_cell_entry_write() when
-   cell->bit_offset, cell->nbits, or word-aligned padding (raw_len > bytes) applies
- drivers/nvmem/core.c | 64 +++++++++++++++++++++++++++++---------------
- 1 file changed, 42 insertions(+), 22 deletions(-)
-
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index b68217c79700..0da4c509ad40 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -1790,36 +1790,56 @@ EXPORT_SYMBOL_GPL(nvmem_cell_read);
+--- a/fs/xattr.c
++++ b/fs/xattr.c
+@@ -152,9 +152,9 @@ xattr_permission(struct mnt_idmap *idmap
+ 	}
  
- static void *nvmem_cell_prepare_write_buffer(struct nvmem_cell_entry *cell,
- 					     const struct nvmem_operations *ops,
--					     u8 *_buf, int len)
-+					     u8 *_buf, size_t len)
- {
- 	struct nvmem_device *nvmem = cell->nvmem;
--	int i, rc, nbits, bit_offset = cell->bit_offset;
--	u8 v, *p, *buf, *b, pbyte, pbits;
-+	int i, rc, nbits, bytes_offset, bit_offset;
-+	u8 v = 0, tail_v = 0, *p, *buf, *b, pbyte, pbits;
-+	size_t copy_len;
-+
-+	if (cell->bytes <= 0 || cell->bit_offset < 0 || cell->nbits < 0 ||
-+	    (cell->bit_offset && !cell->nbits) || cell->raw_len < cell->bytes)
-+		return ERR_PTR(-EINVAL);
- 
- 	nbits = cell->nbits;
--	buf = kzalloc(cell->bytes, GFP_KERNEL);
-+	bytes_offset = cell->bit_offset / BITS_PER_BYTE;
-+	bit_offset = cell->bit_offset % BITS_PER_BYTE;
-+	if (bytes_offset >= cell->bytes)
-+		return ERR_PTR(-EINVAL);
-+
-+	buf = kzalloc(cell->raw_len, GFP_KERNEL);
- 	if (!buf)
- 		return ERR_PTR(-ENOMEM);
- 
--	memcpy(buf, _buf, len);
--	p = b = buf;
-+	if (bytes_offset || bit_offset ||
-+	    ((nbits + bit_offset) % BITS_PER_BYTE) ||
-+	    cell->raw_len > cell->bytes) {
-+		rc = nvmem_access_locked(nvmem, ops, cell->offset, buf,
-+					 cell->raw_len, false);
-+		if (rc)
-+			goto err;
-+		v = buf[bytes_offset];
-+		tail_v = buf[cell->bytes - 1];
-+	}
-+
-+	memset(buf + bytes_offset, 0, cell->bytes - bytes_offset);
-+	copy_len = min_t(size_t, len, cell->bytes - bytes_offset);
-+	memcpy(buf + bytes_offset, _buf, copy_len);
-+	b = buf + bytes_offset;
-+	p = buf + cell->bytes - 1;
- 
- 	if (bit_offset) {
- 		pbyte = *b;
- 		*b <<= bit_offset;
- 
- 		/* setup the first byte with lsb bits from nvmem */
--		rc = nvmem_access_locked(nvmem, ops, cell->offset, &v, 1, false);
--		if (rc)
--			goto err;
- 		*b++ |= GENMASK(bit_offset - 1, 0) & v;
- 
- 		/* setup rest of the byte if any */
--		for (i = 1; i < cell->bytes; i++) {
-+		for (i = bytes_offset + 1; i < cell->bytes; i++) {
- 			/* Get last byte bits and shift them towards lsb */
--			pbits = pbyte >> (BITS_PER_BYTE - 1 - bit_offset);
-+			pbits = pbyte >> (BITS_PER_BYTE - bit_offset);
- 			pbyte = *b;
--			p = b;
- 			*b <<= bit_offset;
- 			*b++ |= pbits;
+ 	/*
+-	 * In the user.* namespace, only regular files and directories can have
+-	 * extended attributes. For sticky directories, only the owner and
+-	 * privileged users can write attributes.
++	 * In the user.* namespace, only regular files, directories, and
++	 * sockets can have extended attributes. For sticky directories and
++	 * sockets, only the owner and privileged users can write attributes.
+ 	 */
+ 	if (!strncmp(name, XATTR_USER_PREFIX, XATTR_USER_PREFIX_LEN)) {
+ 		switch (inode->i_mode & S_IFMT) {
+@@ -163,13 +163,13 @@ xattr_permission(struct mnt_idmap *idmap
+ 		case S_IFDIR:
+ 			if (!(inode->i_mode & S_ISVTX))
+ 				break;
++			fallthrough;
++		case S_IFSOCK:
+ 			if (!(mask & MAY_WRITE))
+ 				break;
+ 			if (inode_owner_or_capable(idmap, inode))
+ 				break;
+ 			return -EPERM;
+-		case S_IFSOCK:
+-			break;
+ 		default:
+ 			return xattr_permission_error(mask);
  		}
-@@ -1828,12 +1848,8 @@ static void *nvmem_cell_prepare_write_buffer(struct nvmem_cell_entry *cell,
- 	/* if it's not end on byte boundary */
- 	if ((nbits + bit_offset) % BITS_PER_BYTE) {
- 		/* setup the last byte with msb bits from nvmem */
--		rc = nvmem_access_locked(nvmem, ops, cell->offset + cell->bytes - 1,
--					 &v, 1, false);
--		if (rc)
--			goto err;
--		*p |= GENMASK(7, (nbits + bit_offset) % BITS_PER_BYTE) & v;
--
-+		*p &= GENMASK(((nbits + bit_offset) % BITS_PER_BYTE) - 1, 0);
-+		*p |= GENMASK(7, (nbits + bit_offset) % BITS_PER_BYTE) & tail_v;
- 	}
- 
- 	return buf;
-@@ -1846,6 +1862,7 @@ static int __nvmem_cell_entry_write(struct nvmem_cell_entry *cell, void *buf, si
- {
- 	struct nvmem_device *nvmem = cell->nvmem;
- 	const struct nvmem_operations *ops;
-+	bool prepared = false;
- 	int rc;
- 
- 	if (!nvmem)
-@@ -1867,18 +1884,21 @@ static int __nvmem_cell_entry_write(struct nvmem_cell_entry *cell, void *buf, si
- 	if (cell->read_post_process)
- 		return -EINVAL;
- 
--	if (cell->bit_offset || cell->nbits) {
--		if (len != BITS_TO_BYTES(cell->nbits) && len != cell->bytes)
-+	if (cell->bit_offset || cell->nbits || cell->raw_len > cell->bytes) {
-+		if ((cell->bit_offset || cell->nbits) &&
-+		    len != BITS_TO_BYTES(cell->nbits) && len != cell->bytes)
- 			return -EINVAL;
- 		buf = nvmem_cell_prepare_write_buffer(cell, ops, buf, len);
- 		if (IS_ERR(buf))
- 			return PTR_ERR(buf);
-+		prepared = true;
- 	}
- 
--	rc = nvmem_access_locked(nvmem, ops, cell->offset, buf, cell->bytes, true);
-+	rc = nvmem_access_locked(nvmem, ops, cell->offset, buf,
-+				 prepared ? cell->raw_len : cell->bytes, true);
- 
- 	/* free the tmp buffer */
--	if (cell->bit_offset || cell->nbits)
-+	if (prepared)
- 		kfree(buf);
- 
- 	if (rc)
--- 
-2.56.1.987.g2ec0ab4260-goog
+
 
