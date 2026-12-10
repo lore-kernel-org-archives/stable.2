@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917398;
-	b=kkQq6r5BMwMwsDgEpWbDozjq3EVjhXdYfFSazL42C4QCyilYwCoG4ac4iWeiq6oa8JDR
-	 ZsbF3aohl2YwT4MYMtBnh2EoIzvYWdBCQOgNe1xkTmy3zhbwFgZ/7GdilndDPkJqapnNf
-	 Lo0PQkhoVdRTPjgurQVyfHnPKbxx9YFxbyTAJ9fau/CyhFT/mqqITzCGndLqWKiWPyAww
-	 15S58Ph0MZKNrrqzcuib9yxAXO5ULhr67WWSsX1RwdfbqzMKme6g7w3O4YVvwgL1WfYww
-	 UTYbn0SSj6HjS3fzT5DNW6pw4OFhMM9E0JCf9iCyxrn9gSREE3OM9CeGgYMPyUbayNw==
+	t=1796917399;
+	b=FuJqvmtNCiUCbqCMFXm2pcy6q//yhTeICpUOM8XbVW1RHAWjMDD7SdMWT72VFGuae67H
+	 5kzID50YqNgGsOPAJkM/EHXSzD/nKvppZxPwITNU57AdKGYIMkZG9u0z6KNytpIb9pEbG
+	 8qEhAZPdDL9mUdcDqalqoloOpo6obkUwYWjphq20CAlIm2MPKVnF4apVQJh6HcmqWht5G
+	 SQ1VdxyRVPfY7uPRRTXIAg/8IUlhXbi4IcVzaMrQzt+kfvGZYCvp40RUYU4KmrFaUbWo1
+	 oMnCZ2i7UbHgJ9dDB0o979rI8/iLgWWNnSgAVM8yqiIxLtEOx3xkFI3eiTEkNVvFUqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917399;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+QuPieYLnwkWKUgA/X29UsL3TKtziAOKSzOyJwBVJsY=;
-	b=umEWU26unvj8E0TibE+jti2Zm0vUOCdEgbeANVM+xUFQ2x1eGvRLkAod18epmRT98L9N
-	 fsaP6USF1tgghtG27YgiCuYJGeN8AMjuRc+X0OyBAe3A1o2eLKM5GipOG3Utd0P9FUX5q
-	 KwXkja3sSnJExn3St2mMovaSFP1iIdUxK3yWw9W1ExGPV511BsMW+uWC1mdOTKmVe2bw7
-	 NHr5iDWvl+ufrsIHH1ZNKlEVyM8TL1+nZOpWYwFqCyEfttoGnWBVHiyCx5xMpWW3c284L
-	 rrmMu1lo2diMLbz0O0k4U8GCqEiP3Kum9TpncDB2/dKcHQIPlQShx9ajXHpt3IHubrg==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=h8lvnSz6i8H8DVBxhbsiUp5dPxV4hVSz1G2oR7csOKc=;
+	b=0fl4DxYBa4C3mV9mG4MHQ9H/LD99ukA9/wvIQzi4SDeSKa2gnQfeoJlCwguS3hkvvBkR
+	 ySIUZMdLEVav2DLKOKlwTPJc4o+SNbhky2goY20NXwUYdjt8XQXxihTARmri2CJ87uak0
+	 XPywr+KkZRCj3BN6UYRQefs6ey8YKRN5NazYri+wLMEukVmIt849M37YqnwKjn01L4leV
+	 FTFoO6X0ckm28cWzmMra53uzVIXKHYDklXarhBO3Oiwlav4bJsUWHeuqDli6E7rn09QGo
+	 o+E69XLnGCVHAnWtZn8NGhBf1ziO5Fm3l+lgn7haNW1VGjLjRCtFgs/4NbXznkl3FuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EL08UepW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVo4MK8b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F217606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:43:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B5F1606A325
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:43:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EL08UepW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2C9C1F0092B;
-	Thu, 10 Dec 2026 15:43:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVo4MK8b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 841671F00A04;
+	Thu, 10 Dec 2026 15:43:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796917398;
-	bh=+QuPieYLnwkWKUgA/X29UsL3TKtziAOKSzOyJwBVJsY=;
+	s=k20260515; t=1796917399;
+	bh=h8lvnSz6i8H8DVBxhbsiUp5dPxV4hVSz1G2oR7csOKc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EL08UepWjBwFZd095thA79KbQuopjwpNFgxeTrhLUeQ0nJWGmuLyymLgJ+hu5Y/26
-	 IBMfsgDlzt3c2thUe/yc8p2slfvP8K0qtuQ7vSwUihduJCw3LI23pNOA38kpGKyqPa
-	 hDYcFmeyadU7NVHJmRY5+Ibd9AqnrFqq0UqLkqz/t2YjSdgD5u9UaAGVGdEmFW1kRV
-	 d/OPBsLpIHYxuhLlUwGjRajdBpHAEEBa/qUg13A32nHbSEn7ZdzhrN2OS0O02eDUIY
-	 /+V7xDDLhPumDkvAcpRITDi2nQxyATNozConqEjMgrwgImyJN4upTJextM2zzB9ixm
-	 fOHw51vMvqpYQ==
+	b=YVo4MK8b3MI7sH3Z7B400UiirE4mwmZ+2Eq4UpM5h9HafbQdIBA6tkBTOpIagWo8j
+	 vnpRv8YfUGd/4uQCnkcwUVYRMZZCfcDFp78BnP8HkGlhJNGGCzuxTTu6WqWH4ZcZYk
+	 pQ/bJocGvVjfj+qq0G4fG1g+7Ry4QfNSBpqFtmYdtAfTM6MxcReKjl5ILTiwboHdoP
+	 ylxVeP1Fa5Ec0JSkEp23GMDzoq4XIUlVrojFAcpSZdI+UCQ3hkKkUTeuDyeGGUpFuo
+	 w7ixYVE1rdGvxBMWr0QWAYAY/z4QNiCd36qldyaq6e2gSxFdJXHYHzh/CWNtoka8hp
+	 2/Yg3k7t1wsDQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Cosmin Ratiu <cratiu@nvidia.com>,
+Cc: Sewook Seo <sewookseo@google.com>,
+	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
+	Lorenzo Colitti <lorenzo@google.com>,
 	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 1/2] xfrm: Don't clobber inner headers when already set
-Date: Thu, 10 Dec 2026 10:43:15 -0500
-Message-ID: <20261210154251.3496652-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y 2/2] xfrm: check inner family via skb_dst for small_ipv6 DF clearing
+Date: Thu, 10 Dec 2026 10:43:16 -0500
+Message-ID: <20261210154251.3496652-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121016-wafer-halved-b965@gregkh>
+In-Reply-To: <20261210154251.3496652-1-sashal@kernel.org>
 References: <2026121016-wafer-halved-b965@gregkh>
+ <20261210154251.3496652-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,117 +63,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Cosmin Ratiu <cratiu@nvidia.com>
+From: Sewook Seo <sewookseo@google.com>
 
-[ Upstream commit fa90a3145c0340c3f624206a81637c542254ea1d ]
+[ Upstream commit fdec80191ba24cfa4f6f374156efa2dab3828bc1 ]
 
-On VXLAN over IPsec egress, xfrm{4,6}_transport_output() blindly
-overwrite inner_transport_header (== the inner TCP header saved in VXLAN
-iptunnel_handle_offloads() -> skb_reset_inner_headers()) with the
-current transport_header (== the VXLAN outer UDP header set by
-udp_tunnel_xmit_skb()).
+Commit 6821ad877034 ("xfrm: do not set IPv4 DF flag when encapsulating
+IPv6 frames <= 1280 bytes.") intended to clear the outer IPv4 DF bit in
+xfrm4_tunnel_encap_add() when encapsulating inner IPv6 frames of at most
+IPV6_MIN_MTU (1280) bytes, by checking skb->protocol == htons(ETH_P_IPV6).
 
-This was a latent bug, harmless until commit [1] added a doff validation
-check in qdisc_pkt_len_segs_init() for encapsulated GSO packets. With
-the wrong inner_transport_header set by xfrm, qdisc_pkt_len_segs_init()
-interprets inner_transport_header as a TCP header, reads doff=0 from the
-upper byte of the VNI and drops the packet with DROP_REASON_SKB_BAD_GSO.
+However, its caller xfrm4_prepare_output() overwrites skb->protocol with
+htons(ETH_P_IP) before invoking xfrm4_tunnel_encap_add(), since
+commit 0c620e97b349 ("xfrm: remove output indirection from xfrm_mode").
+As a result, small_ipv6 always evaluates to false, leaving IP_DF set on
+outer IPv4 tunnel packets even when encapsulating <= 1280-byte IPv6
+frames.
 
-Besides the use in GSO to determine the header size of segmented
-packets, inner_transport_header might be used by drivers to set up
-inner checksum offloading by pointing the HW to the inner transport
-header. A quick browse through available drivers shows that mlx5 uses
-skb->csum_start specifically for this scenario, while others either
-don't support VXLAN over IPsec crypto offload (ixgbe) or the HW is
-capable of parsing the packets itself (nfp, Chelsio).
+This issue was observed on devices in production use over IPv6-in-IPv4
+ESP-in-UDP tunnels where an intermediate IPv4 link has an MTU smaller
+than the encapsulated packet size (e.g. < 1362 bytes) and ICMPv4
+Fragmentation Needed errors are either filtered or not actionable below
+IPV6_MIN_MTU, causing encapsulated <= 1280-byte IPv6 packets to be
+dropped instead of fragmented by the outer IPv4 router.
 
-But in all cases, it is more correct to let the inner_transport_header
-point to the innermost header instead of overwriting it in xfrm.
+At the time xfrm4_tunnel_encap_add() runs, skb_dst(skb) has not been
+popped yet and still represents the inner packet destination entry, as
+already used a few lines below to set top_iph->protocol via
+xfrm_af2proto(skb_dst(skb)->ops->family), while skb->len still holds the
+unencapsulated inner packet length. Check dst->ops->family == AF_INET6
+instead of skb->protocol so small_ipv6 works as intended.
 
-So fix this by guarding all four inner header save sites in
-xfrm_output.c (xfrm{4,6}_transport_output, xfrm{4,6}_tunnel_encap_add)
-with a check for skb->inner_protocol. When inner_protocol is set, a
-tunnel layer (VXLAN, Geneve, GRE, etc.) has already saved the correct
-inner header offsets and they must not be overwritten. When
-inner_protocol is zero, no prior tunnel encapsulation exists and xfrm
-must save the inner headers itself. The tunnel mode checks are only
-added for completion, since they aren't strictly required, as
-xfrm_output() forces software GSO in tunnel mode before encap.
+Tested on User-Mode Linux (ARCH=um) with a four-namespace IPv6-over-IPv4
+XFRM ESP tunnel reproducer across a 1300-byte MTU router link with ICMPv4
+Fragmentation Needed filtered (verifying 1280-byte inner IPv6 frames fail
+before the fix and pass via outer IPv4 fragmentation with the fix, while
+larger frames still preserve outer IP_DF), and verified all tests pass in
+tools/testing/selftests/net/xfrm_state.sh.
 
-This makes the previously added test pass:
- # ./tools/testing/selftests/drivers/net/hw/ipsec_vxlan.py
- TAP version 13
- 1..4
- ok 1 ipsec_vxlan.test_vxlan_ipsec_crypto_offload.outer_v4_inner_v4
- ok 2 ipsec_vxlan.test_vxlan_ipsec_crypto_offload.outer_v4_inner_v6
- ok 3 ipsec_vxlan.test_vxlan_ipsec_crypto_offload.outer_v6_inner_v4
- ok 4 ipsec_vxlan.test_vxlan_ipsec_crypto_offload.outer_v6_inner_v6
- # Totals: pass:4 fail:0 xfail:0 xpass:0 skip:0 error:0
-
-[1] commit 7fb4c1967011 ("net: pull headers in qdisc_pkt_len_segs_init()")
-Fixes: f1bd7d659ef0 ("xfrm: Add encapsulation header offsets while SKB is not encrypted")
-Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
+Fixes: 6821ad877034 ("xfrm: do not set IPv4 DF flag when encapsulating IPv6 frames <= 1280 bytes.")
+Cc: stable@vger.kernel.org
+Cc: Maciej Żenczykowski <maze@google.com>
+Cc: Lorenzo Colitti <lorenzo@google.com>
+Assisted-by: LLM
+Signed-off-by: Sewook Seo <sewookseo@google.com>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-Stable-dep-of: fdec80191ba2 ("xfrm: check inner family via skb_dst for small_ipv6 DF clearing")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_output.c | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ net/xfrm/xfrm_output.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-index 32dd61f7f7b6e..3353205c61e46 100644
+index 3353205c61e46..6d86a54d8cce1 100644
 --- a/net/xfrm/xfrm_output.c
 +++ b/net/xfrm/xfrm_output.c
-@@ -66,7 +66,9 @@ static int xfrm4_transport_output(struct xfrm_state *x, struct sk_buff *skb)
- 	struct iphdr *iph = ip_hdr(skb);
- 	int ihl = iph->ihl * 4;
- 
--	skb_set_inner_transport_header(skb, skb_transport_offset(skb));
-+	if (!skb->inner_protocol)
-+		skb_set_inner_transport_header(skb,
-+					       skb_transport_offset(skb));
- 
- 	skb_set_network_header(skb, -x->props.header_len);
- 	skb->mac_header = skb->network_header +
-@@ -167,7 +169,9 @@ static int xfrm6_transport_output(struct xfrm_state *x, struct sk_buff *skb)
- 	int hdr_len;
- 
- 	iph = ipv6_hdr(skb);
--	skb_set_inner_transport_header(skb, skb_transport_offset(skb));
-+	if (!skb->inner_protocol)
-+		skb_set_inner_transport_header(skb,
-+					       skb_transport_offset(skb));
- 
- 	hdr_len = xfrm6_hdr_offset(x, skb, &prevhdr);
- 	if (hdr_len < 0)
-@@ -278,8 +282,10 @@ static int xfrm4_tunnel_encap_add(struct xfrm_state *x, struct sk_buff *skb)
+@@ -277,11 +277,14 @@ static int xfrm4_beet_encap_add(struct xfrm_state *x, struct sk_buff *skb)
+  */
+ static int xfrm4_tunnel_encap_add(struct xfrm_state *x, struct sk_buff *skb)
+ {
+-	bool small_ipv6 = (skb->protocol == htons(ETH_P_IPV6)) && (skb->len <= IPV6_MIN_MTU);
+ 	struct dst_entry *dst = skb_dst(skb);
  	struct iphdr *top_iph;
++	bool small_ipv6;
  	int flags;
  
--	skb_set_inner_network_header(skb, skb_network_offset(skb));
--	skb_set_inner_transport_header(skb, skb_transport_offset(skb));
-+	if (!skb->inner_protocol) {
-+		skb_set_inner_network_header(skb, skb_network_offset(skb));
-+		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
-+	}
- 
- 	skb_set_network_header(skb, -x->props.header_len);
- 	skb->mac_header = skb->network_header +
-@@ -323,8 +329,10 @@ static int xfrm6_tunnel_encap_add(struct xfrm_state *x, struct sk_buff *skb)
- 	struct ipv6hdr *top_iph;
- 	int dsfield;
- 
--	skb_set_inner_network_header(skb, skb_network_offset(skb));
--	skb_set_inner_transport_header(skb, skb_transport_offset(skb));
-+	if (!skb->inner_protocol) {
-+		skb_set_inner_network_header(skb, skb_network_offset(skb));
-+		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
-+	}
- 
- 	skb_set_network_header(skb, -x->props.header_len);
- 	skb->mac_header = skb->network_header +
++	small_ipv6 = (dst->ops->family == AF_INET6) &&
++		     (skb->len <= IPV6_MIN_MTU);
++
+ 	if (!skb->inner_protocol) {
+ 		skb_set_inner_network_header(skb, skb_network_offset(skb));
+ 		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
 -- 
 2.53.0
 
