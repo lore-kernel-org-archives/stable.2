@@ -1,118 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930469;
-	b=Me2o16jcHbTjRgIMB9EYrbxWTB3GF0Qdk9PiLIWX5XQPoiuIfVF7L11KHUyOZMYThwFj
-	 1GenSMnjhdcI2Q4UdyIfgo2fxfaMR2vZfht8SpdZLRpvFJv+ovkiB/j7iU04v88xeB4ZU
-	 gW7x4nxRelKVcObWELmL7ttOaA/uZEg6ASOrBmI2f2Y5hJTjjYFaTmg9/JwqRL22D7a2N
-	 DV40dPWiYWT1YGO2F5VGa8Ao9SkSQlqyKfm/FkP1L8iSIMY8fNpwS6BwNeGNrRVyQA11n
-	 s2s1keXB24TQeSN5NtVd9WN6RKUh4uUJ5+XD+p90/QrtzU96WRLQMKZQSTYP0/OvMFA==
+	t=1796930566;
+	b=Zpgnq3YoZSZ/NgB+Iucwr7+47E9bz8B8VVCZN9mWjIRpBz399hfPevmE2DWoZxSIgvrL
+	 E3IIQTdDlIhT8d6/rc2KyCbnKtXEdCFp5iXFEsQg13GDX24iSvbMiknjKmkWuTKoBAYP8
+	 7Lafyh1XhUMMU4GusjGIHsQ0nok1JnGVfV/T6DcPuMyQSgkHtqtQKXm66Ip6qfGRktK1y
+	 ODN9DbBbm5jv8W+B1Grsi2oR6uY9n7og2/GoALbzqIRQ97X90Pk4/dIzLHs/1g7mtGd+h
+	 bDqsvcXHdKakoKjHEYIaxJxZRb7ZK03iYwle22YIqAMVPxQuQAHgCqH0geRpKIeg72Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930469;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796930566;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dWS8VS9d9g9cTapKhffM7A5ZP1a6TextOBZ0f4Aa9H8=;
-	b=k7WAQs7VUHj2xbK0W/w9sPLUdk1SptDGYPKNR/7IXpMtVaVTpVJnTMNzKScTgihYAfhF
-	 bHx5ncXUoROW4ZU4O/5wsyubVu+cKSYKDD8kcyjTEpRIjp4VxOJQeTMe8wWJOmP68Uwpx
-	 frE3KPblgjPWPwWDHi91llybDHKdMXWTZg3zHW2WqDq4SEFaYhQA1bsdg1yzUvYYnzTu9
-	 3Id1hmHXy/Bd7mCwPDmId6OWJ6EC4+a0eK2mPQ2V9xxrDERZZyE9QQckeTPmRKnNmYsFf
-	 WCcf7PmJEHjzG5xdqNYG5Tfh8qJ2aV4E29FT2H8S5DgYYLMdBztqDh154z0O83DhD1w==
+	bh=DjmJPk01baKYv1qQSAxWBxiyIRMeaKf6d7VGyP+ApVE=;
+	b=rxhvuFxb8yUf+S5I0r5RWTtJrwVw6lcq/v5NgS3s4Pb2DByOd2C6FcjLNWXlT8386Fna
+	 NNVmckeGGHmDURiSBpfWJ75HmWc1mbr3cfNCycn5qRBJOh7oq+/l+NVkAu5IH6l54Ntq8
+	 ladczWDkR/asNehycJ02cKaBiQLh3P5x8Xh2r28BHEwLHRcTk5WCp3OdZIeUNlp9Ck9jm
+	 JSHdVfy6F5+0Q3ldlZ2xcQ+mo00VCCRmwezYJUDKux3XMJ5qyjCJi8YkaQiqCY7qCZlwK
+	 ntEozr4qIfTtnJXavgAxwy6uC1H4tsZukZYbaFvBkj53ycVnVZvvm9DwqV5Vx96RCWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=C6uojApR;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bFTew66z;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G/KS1owy";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC017606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:21:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC017606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F10606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:22:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=C6uojApR;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bFTew66z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796930468;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dWS8VS9d9g9cTapKhffM7A5ZP1a6TextOBZ0f4Aa9H8=;
-	b=C6uojApR1UmjHJeiTtwEBIyW2XTp1bE+bQM0YvQIXvel3htnwv6ys/JtzcHSbkzjsod8R4
-	HRERJXsSvOdiGknHusKgELnjpOAImeThU8gBAgulFAooZEXIaVL3vpjHdMIDX93klw2F1i
-	xXPynLtR24nN6PauNu5T9hxab1h6jUc=
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
- [209.85.160.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-696-S47qMHt-N0WmaihWj5XRBQ-1; Thu, 10 Dec 2026 19:21:05 +0000
-X-MC-Unique: S47qMHt-N0WmaihWj5XRBQ-1
-X-Mimecast-MFC-AGG-ID: S47qMHt-N0WmaihWj5XRBQ_1796930465
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55dbf67a45dso645931cf.2
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 11:21:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796930465; x=1797535265; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dWS8VS9d9g9cTapKhffM7A5ZP1a6TextOBZ0f4Aa9H8=;
-        b=bFTew66zsFDvpIGDicFO3xYKltuIB2orRTNpbkLy8eYoDq1C4Epc/9G0Uf/NYoYiwq
-         GEKuSxZkANALOyoRMwwk1Hmkf6ukcyV6B2lQ6SkU5co13YekM3vlCgOWq0Rm1z3TCgkq
-         ivGYuJkvMissqutAJ6z1U2fxDLlZZeCjKRm6bY24gSrmT2xCfCOPxJ6Ux8IZSX09A/Pd
-         iOuaggFWrWuTZW8wGbeXUjh06DlZi4XF6QOnEpfPbilmFpQtWBpTMSutA0CtiHgOfavO
-         byge6Ycm4EjS7vTFTzVt4bXNFHtSO0vMINebrPgu0OodP8T4SbY7+YGLBkl6Qya9fQTf
-         V1vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796930465; x=1797535265;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dWS8VS9d9g9cTapKhffM7A5ZP1a6TextOBZ0f4Aa9H8=;
-        b=SIJr3oAX1O7gIuVO25yLHGYkzcQbSj19xi6qHT5wNmwzt5yksmVurKjcvjZ23gyTzV
-         dVyPHjNcAMlo6Z2ga97yh+1VkQ/zHSprBLJp6XztJHYyLZITsYZwXDQj6F7rmryIZ3tB
-         TzylVW52r/IpcWmqPQb3P5PIi8MBXUYy20ltf32iTgq+jWC5nUlu1IF+c0xSGcavazo9
-         0SKJnLWmy5TWwuz/Gih5ORjLmK/QNc7ph5CRHtXpjl8paPYy/qYtDPPD0hmMXaAUVsW+
-         YKqBl4r6QQxEs6su+VP6VeAmYagnjEIn7G2KjgAHjn3zAFf5g5sJ9NZzUb0FEMUsMKW8
-         RQ5w==
-X-Forwarded-Encrypted: i=1; AL+hErGr5G1YgSaPR2VgfTYCskicoZPnu15GI2OA5gBDWLwQOuPuPp402Bsgx+U5WiEtkRAT1zE9pXY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/bpImuj8r4BrmGJ1BisCOX9dh+/GtpbDLPUwzz8GSBQA5S5XjG
-	PiQfmh5Ky5lik4wU9zzU58KcxOCi84B1h6/tiCR272hSyRZT19A6ee6z0mSNmdN3x7PnmZWfAqq
-	+BaFVKJmI9zoFdHVh5Q7v+Oz6pxMqtaE4mT/nRyrVPA1PjbBzCJUQHS+GmA==
-X-Gm-Gg: AZFdTZdLJg+R5I4qu7RazYEn5Y4GaMWTF58V3qeKQVwCJQBmFpMYQW6Kf8Ls/1ugjnM
-	p6NkyU4WaKSYY/CWiFx0F4MMvRhcCvCMy3GIo0+fF6nhMdHIW6e4Zq6hdNI4qfDZAfuI2cGlf+5
-	sCyeqqa3wSo5sHgIQsRlZb+KIbn3UdPoGFEvj8PFbeBzhGXd2psO+7LJFdR3G5lGfibLbcR9S6o
-	CnHi/OpuUSRQDJpJwA4ximZYijGjpUbJDsqOsx6VfnPCz0LbXet9zY/YDSJ7W1om5pxoOGMUCGD
-	AFpQBu+laHUbN21U7TWHR4/kSoj3bDuRWkvVrsMavYkUK7l5lFNR17RSFLvRIh+nExEBkW5T9x3
-	tgDUBNS4f1b+lDf6AeSXMDFjPvBYoWCcLhCerqM2C2MfmbR/Xibbt5ykJS/4tiSoAa0/RwC/1i6
-	Wa1Impon8hzCN4/kBRiN9Am74AXqEBTJwceid4Au7vqZNbTQOusQn6/vf/wCWWGMfteNWfpfvAz
-	QlOFe6sRm82yOe/T0KMwmO3Y4AhRf5iwnLFz49+Bi/qXfO+SM94
-X-Received: by 2002:ac8:5e0c:0:b0:55d:2e72:1a03 with SMTP id d75a77b69052e-55e990b4028mr11056601cf.27.1796930465137;
-        Thu, 10 Dec 2026 11:21:05 -0800 (PST)
-X-Received: by 2002:ac8:5e0c:0:b0:55d:2e72:1a03 with SMTP id d75a77b69052e-55e990b4028mr11056271cf.27.1796930464662;
-        Thu, 10 Dec 2026 11:21:04 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3ec37f9sm2042126d6.23.2026.12.10.11.21.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:21:04 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Xiubo Li <xiubo.li@clyso.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	=?utf-8?q?PATRICK_B=C3=89GOU?= <patrick.begou@univ-grenoble-alpes.fr>
-Subject: Re: [PATCH v2 0/4] ceph: tell the MDS when a closed file no longer wants Fr or Fw
-Date: Thu, 10 Dec 2026 19:20:56 +0000
-Message-Id: <20261210192056.3122524-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208-ceph-drop-stale-wanted-v2-0-b18e1efea946@clyso.com>
-References: <20261208-ceph-drop-stale-wanted-v2-0-b18e1efea946@clyso.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/KS1owy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 130C91F0092B;
+	Thu, 10 Dec 2026 19:22:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796930565;
+	bh=DjmJPk01baKYv1qQSAxWBxiyIRMeaKf6d7VGyP+ApVE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=G/KS1owy7DWOLUTWpHgVWt/Dj3rzHOP8gwkC1fbWmd50H7x22XfSgWoy58jQBEr1S
+	 3KoWHsiN9T6PNUDK+h965xpAxptOqts1iD47CBcy+q2JF80SR/6Q4bFE83Wqw1C+GI
+	 9pqodg4os3t7kY+lqxP17qzWJ0jVNz3bZGSPZ1MGbZU4oe5Fid5OQhhsQ0csta5eij
+	 ta9OgBuBnBwSEo5UapnlxCVDlosFqLyQSDIIHsgPrPgagCq++U4M4WY9fwD4Y1KG0B
+	 vyw5Dy/jz/D5ZcleD3MJCaT1vg3YjrXIWBSwAQvoRoXiEjxong1uw2EijqvnGXObyC
+	 HTaMY7Tz5JpUQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Manuel Knitza <manuel.knitza@googlemail.com>,
+	stable <stable@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] usb: typec: ucsi: acpi: Add DMI quirk for Dell XPS platforms
+Date: Thu, 10 Dec 2026 14:22:43 -0500
+Message-ID: <20261210191908.4115100-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121017-festivity-playable-8e28@gregkh>
+References: <2026121017-festivity-playable-8e28@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -124,16 +63,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Xiubo,
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
-In patch 2, if allocating the cap message fails, __cap_delay_requeue_front()
-puts the inode back at the head of the delayed-cap list with CEPH_I_FLUSH
-set. The current scan can pick that inode again, rather than retrying it
-on the next pass as the commit message describes. If allocation keeps
-failing, other inodes that are due for a cap check can be left waiting.
+[ Upstream commit b0baaf6cbb16bc773d0c76916aac17c44a6cd557 ]
 
-I'd keep the forced update pending but defer that inode's retry to the
-next pass. That way this pass can continue with the other inodes.
+On Dell XPS systems, the UCSI firmware incorrectly reports duplicate
+or extra DisplayPort and Thunderbolt alternate mode entries with
+conflicting and malformed VDOs when querying alternate mode details.
+This causes the kernel to retain an invalid VDO descriptor, breaking
+DisplayPort Alternate Mode functionality during hotplug events.
 
-Thanks,
-Alex
+Work around this issue by clearing the UCSI_CAP_ALT_MODE_DETAILS
+feature flag in a DMI quirk matching Dell XPS platforms so that the
+driver does not attempt to register alternate modes on these systems.
+
+Reported-by: Manuel Knitza <manuel.knitza@googlemail.com>
+Cc: stable <stable@kernel.org>
+Closes: https://lore.kernel.org/linux-usb/CAMRbua4xZfsQ0FXsrfq=SCbyZa1n=Aw5UrD3bEaU41d+J3KmXw@mail.gmail.com/
+Signed-off-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Tested-by: Manuel Knitza <manuel.knitza@googlemail.com>
+Link: https://patch.msgid.link/20260911132850.1580669-1-heikki.krogerus@linux.intel.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: Removed msg_out and msg_out_size from the Dell sync_control callback signature and its call to ucsi_sync_control_common() to match the five-argument interface. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/usb/typec/ucsi/ucsi_acpi.c | 39 ++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+
+diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
+index 0fbc13ce79237..d16746b9afa94 100644
+--- a/drivers/usb/typec/ucsi/ucsi_acpi.c
++++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
+@@ -196,6 +196,37 @@ static const struct ucsi_operations ucsi_gram_ops = {
+ 	.async_control = ucsi_acpi_async_control
+ };
+ 
++static int ucsi_dell_sync_control(struct ucsi *ucsi, u64 command, u32 *cci,
++				  void *val, size_t len)
++{
++	int ret;
++
++	ret = ucsi_sync_control_common(ucsi, command, cci, val, len);
++	if (ret < 0)
++		return ret;
++
++	if (UCSI_COMMAND(command) == UCSI_GET_CAPABILITY && val) {
++		struct ucsi_capability *cap = val;
++
++		if (cap->features & UCSI_CAP_ALT_MODE_DETAILS) {
++			dev_warn(ucsi->dev,
++				 "Firmware bug: broken altmode details reporting, disabling\n");
++			cap->features &= ~UCSI_CAP_ALT_MODE_DETAILS;
++		}
++	}
++
++	return ret;
++}
++
++static const struct ucsi_operations ucsi_dell_ops = {
++	.read_version = ucsi_acpi_read_version,
++	.read_cci = ucsi_acpi_read_cci,
++	.poll_cci = ucsi_acpi_poll_cci,
++	.read_message_in = ucsi_acpi_read_message_in,
++	.sync_control = ucsi_dell_sync_control,
++	.async_control = ucsi_acpi_async_control
++};
++
+ static const struct dmi_system_id ucsi_acpi_quirks[] = {
+ 	{
+ 		.matches = {
+@@ -219,6 +250,14 @@ static const struct dmi_system_id ucsi_acpi_quirks[] = {
+ 		},
+ 		.driver_data = (void *)&ucsi_gram_ops,
+ 	},
++	{
++		.ident = "Dell XPS",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "XPS"),
++		},
++		.driver_data = (void *)&ucsi_dell_ops,
++	},
+ 	{ }
+ };
+ 
+-- 
+2.53.0
+
