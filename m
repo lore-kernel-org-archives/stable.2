@@ -1,58 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917427;
-	b=4SH9wV97bAdXiLpBs4Ox6DhwEp1HPAai8Zsqrr33fvIxZvgnjbl60ereSJLz9TFaG0Vu
-	 COeGy5GKD5c+E9MCHMEUGTRpw18dtVX0zODfBJnB2I+n41eyyxMO8BMmfJWcLQPqPMryG
-	 w2WULthkualDk56rAx2Dbu3Gj/dDLyDQdOEPp5EXKqjIHyWvOmijcVzAyVe6FJDEwtdcm
-	 0MogPYuz2PWzy33UPc1vccIjyo7bDMXLBrNLNws80bMLAB/rQ6PNUVdjFGsxZkjimfBSa
-	 L3VuOCz/zoznsBpXXVzATSgOXA7EKttg9g9SE31rddXRXEi8i6ALTOwnjMk+m17ewaA==
+	t=1796917429;
+	b=JoxRzzit+6CfXw7h/0HKF8LvdM+rnAHNKNTDcPNvHy4+oSh0u8NwvziqfthltGFVshnq
+	 VoZF6KDke0+LYQtNefY9NjXIX+4yijcGF9TrorTNDiwIPa9TdK0iYOGmitSqOglKhV9yY
+	 6fIZu+4OR7sP+ZxG3J+o6skbFs9BOqnjPojy7MQjOlVdt5f4sMMLCYmsVxmzSLvb+vbex
+	 +hltKRlZndivpDgCcHgebZ1l8Q+AtDqbkrxpn1gOUmi+cs4rbccaGW/O5yhFJvQW4lm2j
+	 BzRWzHtL+cqM2swYhR+mK6KqV0rqJhYcNWBzB6BqLntx/IGruGj0vWbM60HScovGVVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917427;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=qZgqD5fDYV+sb21/X4Rf47b4TRVOcQmfqE1mLdJEphs=;
-	b=ohu1JWBLWEr4QvrlTkEpwv74asvSAgwEU/9Qd2x3VfXD5VWPmy8kGTX70yfhALvsdgl4
-	 oH6qQm5l76G161rv0qqkb81WPzJDrflOerEct40f2oj4IZ553ejS1pZJKaU0fvECV6CGR
-	 sG/+mOEDC+8b+xkktpaE9Gj8ymqkrGQFjRlih0MnHkYkc6SoULSACPMqBQdDz3466pjP3
-	 H9OuZD0aB0Y41ESG6m39z5DyHZgatmnO4zmp62ToHNbDH6OK58SaE+NHR9ZK6BsK2s2+s
-	 PUt38W1tsHaIXajscjim+EAtTEtzANoAw8qkBcKbTEB396zf+W8v9hHhm6xWMxGWI9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917429;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=d6Pi9LLj3tJQdD/mqVZXiVKQ6l8Wa0dXDI0DLWuyAZg=;
+	b=pA2MnRVjlIEjk5Qwxb/DdjJIOfBQ3IHLN9RjNxmP/Ys1QAfg8ue5kcSVJoAcGCaSIN/k
+	 I6MrTozML5rpIycBKQbm/qKyABrothPkVm9g9EPZOk5xaYJUTjEjvZcR9g+hmt4bCzU7x
+	 4UZ+X1Fujn2duL4mOtERWyXLqiC4oz4WaucZy3fN2vKbJTs0XqDzs9EQ2Z7lMaC8XjveR
+	 R6NwYJFouYapJJl6nI8PXwFlMoAS+o08lQNnsfFLA9pOk93O+g6HQ4HJWMrVZAKVgDCU1
+	 qQRrPmF1BI5qvbmN1/gy9Cut7WFos0Ei2AttOV7C98J/TUljuLqncnIztQUKc5JRt9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zCJRbwlA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MqNAZN3M;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C43A5606A32E;
-	Thu, 10 Dec 2026 15:43:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B77606A33A;
+	Thu, 10 Dec 2026 15:43:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4B77606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zCJRbwlA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2247E1F0092B;
-	Thu, 10 Dec 2026 15:43:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917427;
-	bh=qZgqD5fDYV+sb21/X4Rf47b4TRVOcQmfqE1mLdJEphs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zCJRbwlAjmn/xG1dNFPKSZhXRIBbQ9pp4jhg6DngT0WLoAy2YPGcIgfNpT2/cmEdj
-	 WbtqiukhX/OWfcSX2pQEcV0Jygx3//f6RxRm7QtRrBKhsc2X6hpoa+vKudfFsKhJvK
-	 YTO7C2e1kxbGlqB4yAbPIfEY3KXA5rfhGwzX65Oo=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Jia Jia <physicalmtea@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 224/443] vhost-scsi: do not count PI bytes in the data length
-Date: Thu, 10 Dec 2026 14:37:07 +0100
-Message-ID: <20261210134026.098992927@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-References: <20261210134019.829754986@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MqNAZN3M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796917429; x=1828453429;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=d6Pi9LLj3tJQdD/mqVZXiVKQ6l8Wa0dXDI0DLWuyAZg=;
+  b=MqNAZN3MiWF18cPrpTP01LVzOohfVwR1uQuZDnfyG1jg4sDC+X2ZSTRk
+   o0dY8PDHK07Peu0Y+l/G3UOkpKsXg0YbzHKvmZqH3OH4kZXhO71euzE4i
+   DEIVxD5sojfCQwNb/bMLkt/EMCvxOkpWjN9qAD4RQhG2MmH8uc0hhH7GP
+   riVgPmfRlJ8K+8HjRtt7TNkoFEfVk/crbmE4CoMb0aWmWtTbOJmywqaUO
+   821TDYGSHUrMJQeBvMlWwl+es84EtgaaGmgMQT23wuF5UKFupEINSjO5I
+   U368ungxS77lZwpl8+OVHjnzbgDdw1+3GtzHJULJmcLnS5DO0Gq8V+sks
+   A==;
+X-CSE-ConnectionGUID: 03IESo3xTvyYMf0Ht52Ofg==
+X-CSE-MsgGUID: e3vUK3gTQJSjoQEXQmpJfw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5813147"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5813147"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:43:48 -0800
+X-CSE-ConnectionGUID: D6CBfRBlRvO2ikkGVBQeNg==
+X-CSE-MsgGUID: VFUVfY3zSmS2blv5VuGF+w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="15643264"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:43:46 -0800
+Date: Thu, 10 Dec 2026 17:43:43 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Rui Wang <wr574332525@163.com>
+Cc: ilpo.jarvinen@linux.intel.com, gregkh@linuxfoundation.org,
+	jirislaby@kernel.org, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3] serial: 8250_dw: Handle fractional divisor rounding
+ carry
+Message-ID: <axrIr1ESIQmVjWMW@ashevche-desk.local>
+References: <20261210113646.418-1-wr574332525@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,79 +80,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210113646.418-1-wr574332525@163.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+On Thu, Dec 10, 2026 at 07:36:46PM +0800, Rui Wang wrote:
+> Rounding can produce a fractional divisor of 2^dlf_size, which does not
+> fit DLF. For example, a 14740000 Hz clock at 921600 baud with a 6-bit
+> DLF produces quot = 0 and frac = 64. Only the low six bits of 64 are
+> stored, so DLF becomes zero. With DLL/DLH also zero, the baud generator
+> is disabled and serial communication stops.
 
-------------------
+No, just explain the condition what will lead to this, id est the reminder
+of the division by base_baud can be bigger than half of the denominator
+and hence the close rounding saturates the result up to the 1, which is
+outside of the limits for fractional piece of the respective HW register.
 
-From: Jia Jia <physicalmtea@gmail.com>
+(Something like that using more or less plain English.)
 
-[ Upstream commit 1f5bc40e33d8b3e5e3b89047956099b0c19f1d3d ]
+> Carry into the integer part and saturate at the largest representable
+> divisor to avoid overflowing the 16-bit DLL/DLH latch.
 
-vhost_scsi_handle_vq() moves pi_bytesout or pi_bytesin into the
-protection sgl and subtracts those bytes from exp_data_len.  The length
-passed to TCM is still exp_data_len + prot_bytes.
+...
 
-prot_bytes comes from virtio_scsi_cmd_req_pi.  With
-VIRTIO_SCSI_F_T10_PI negotiated, vhost reads that header and does not
-check that the CDB is a READ or WRITE.  sbc_check_prot() replaces
-data_length from the CDB only when the protect field is non-zero.
-target_cmd_size_check() leaves a write's data_length unchanged when the
-CDB size is smaller, so a command that does not get that replacement
-keeps a data_length larger than the data sgl.
+>  	quot = p->uartclk / base_baud;
+>  	rem = p->uartclk % base_baud;
+> +
+> +	/*
+> +	 * Rounding can produce 2^dlf_size, e.g. 64 for a 6-bit DLF.
+> +	 * Only the low dlf_size bits are stored, so this would become zero.
+> +	 * Carry the extra bit into the integer divisor instead.
+> +	 */
+>  	*frac = DIV_ROUND_CLOSEST(rem << d->dlf_size, base_baud);
+> +	if (*frac == BIT(d->dlf_size)) {
+> +		*frac = 0;
+> +		quot++;
 
-The KASAN report is a MODE SELECT whose header had pi_bytesout set.
-The data sgl held only the parameter list.  spc_emulate_modeselect()
-walked data_length and read the next physical page.
+This should embed the below check, no? Or do you expect that quot
+can overflow even before this increment?
 
-Pass the data sgl length.  Protected READ and WRITE still take their
-length from the CDB in sbc_check_prot().
+> +	}
+> +
+> +	/*
+> +	 * DLL/DLH hold 16 bits, so a divisor of 0x10000 would become zero.
 
-KASAN reports:
+Does it stand for all variants of DW 8250 IP?
 
-  BUG: KASAN: use-after-free in spc_emulate_modeselect+0x145/0x380 [target_core_mod]
-  Read of size 1
+> +	 * Clamp both parts to the largest supported divisor.
+> +	 */
+> +	if (quot > UART_DIV_MAX) {
+> +		quot = UART_DIV_MAX;
+> +		*frac = BIT(d->dlf_size) - 1;
+> +	}
 
-  spc_emulate_modeselect
-  __target_execute_cmd
-  target_execute_cmd
-  vhost_scsi_write_pending
-  transport_generic_new_cmd
-  __target_submit
-  target_queued_submit_work
-  process_one_work
-  worker_thread
-  kthread
-  ret_from_fork
-  ret_from_fork_asm
-
-Fixes: 9f977ef7b671 ("vhost-scsi: Include prot_bytes into expected data transfer length")
-Signed-off-by: Jia Jia <physicalmtea@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261012103954.136698-1-physicalmtea@gmail.com>
-[ sashal: Changed the single exp_data_len + prot_bytes argument at the vhost_scsi_get_cmd() call site to exp_data_len, since this tree lacks upstream's vhost_scsi_target_queue_cmd() signature. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/vhost/scsi.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
-index 516962d53169f..969389082cc30 100644
---- a/drivers/vhost/scsi.c
-+++ b/drivers/vhost/scsi.c
-@@ -1099,8 +1099,7 @@ vhost_scsi_handle_vq(struct vhost_scsi *vs, struct vhost_virtqueue *vq)
- 				goto err;
- 		}
- 		cmd = vhost_scsi_get_cmd(vq, tpg, cdb, tag, lun, task_attr,
--					 exp_data_len + prot_bytes,
--					 data_direction);
-+					 exp_data_len, data_direction);
- 		if (IS_ERR(cmd)) {
- 			vq_err(vq, "vhost_scsi_get_cmd failed %ld\n",
- 			       PTR_ERR(cmd));
 -- 
-2.53.0
-
+With Best Regards,
+Andy Shevchenko
 
 
