@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861857;
-	b=V186btxNe3D4IdfgBZxjFy60CnqwgSMSKqLWg8WzU7nBWJ9X5/aI5lU19WozwX4kkbVM
-	 0F9EYUyKoRqbgnHZuMtFMX6vRxVwbvMRF0XRGS8KhxJmZC/QNBzyV3INWmx5+s2T2RQ83
-	 xVYSYTd1vtaSPrqoZXUpvGFPwOOHkEYEuDrH4qSQlaE9NaCXCsPUA2VjgSFbDorRo4WO8
-	 vosVGkimoH75YIM6webshOIAG/Vis7f8w6Kfn6lJQShqU3hWw22knKd61BNWXhDLPka5z
-	 ruDPqGd7oCIitD3gZ//YxLxv+xJbYOWM+/F3Tz4yYWmZ2OcOjrUN/Eanbsuh2BAQR2Q==
+	t=1796862273;
+	b=wknWqLn8cKl8/vCPs5/v01a2o+CVf1rwepYnAVHaeQP1kttMLm56uulEm73pPXFVVTsV
+	 AwwsNlf93dL9cclL1MLUs+W5SeynTULidtYzbIVyJAtX00hDNoNrW/yyvok8CjFgh68YJ
+	 vrAtorHLjXv1tBS3SapJlryabXpZQsTRDTFQdGIVIzdaEfTo94gPv9xU4Sai28H/Y2xP3
+	 JZtv2rXoikeZvvMMVYEC2oY22q6QIsfZmPeEPfUr0+jO/XQa17kaCPc/A6h8SHjhUF06L
+	 /HRjFhe59X4Utsvj6HNGUk1GYJdrN41zzySqJ7ksVbEVVaA9HHnf3XiSqsVLfstZROw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861857;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=D08+C0tpIoRsy9cywc0G9hx5QIT6ESXscvFmnwwNMMA=;
-	b=QK0rMXXyDvwszD/20iAY7Yqzwtt+lzhvIlm0LE9vC3TUR3xN4nAfXOs5027ASqQTgK97
-	 dsM0zqG588HjBhjCk2V8ZdJMemR7MiZBrEcj1YpeGBMcVhKTvc+fyvh6KOfv3icOK9WJq
-	 tYM0Mx/5qQUXP2DTlu6JvR77rGpk9AIBee+7h3O5o0l1BdaVEydcbFGxvYA3B1T6B0UWW
-	 cHqyrNmvAS7lscsHJhHz+vZpy5T3sFT+Woe4gTE6UahE8QhgVmOEsBFOf2hn/V1UvJS+b
-	 CQTGYhxzsdl+V3VvkWGT0ekDy7uSWKL9qVwMCD3PBhLSEY/CrAIXWjW0n+mSic4a8rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862273;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=veRHEX2rWGxOG5Gq08h23e1mcydedp/BgEyvq+xPLh4=;
+	b=NWJI9Piv4chfHr4r/gps523jGUKl5Hfu0DXlMm9wyHgy/zXE1iPRrZKOLaoNY/Q3FoVj
+	 34fvetzuGDLSyJ938zNGxjLWlRnY1rIqk6/5zhs1HBNQ0fnq5hbqSb9wt+sImFp+NLZtN
+	 hv3tXypnCwGf7GDu6JzkoHdCvtkt7j5DQP50gy9y8+nGciXQuH3v/5hqI8Czl8mdbmpik
+	 d5jwqftOcdxoODV4mdxjRDO65EoM4hYEewfZRmS3iUGUlBs/UPrLJUSfVfrWrfOhPlGHp
+	 1Lyg6nMElnYJFSAVw5wYIob6UQHKrctaCwD9nia42e7hvpEAKm2X50qA3Rq4RwQHV8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dtpGEmNl;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2Lit3Nl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9920606A334
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 00:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9920606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E5C606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 00:24:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dtpGEmNl
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38692f62b22so3124334eec.0
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 16:17:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796861856; x=1797466656; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D08+C0tpIoRsy9cywc0G9hx5QIT6ESXscvFmnwwNMMA=;
-        b=dtpGEmNlfi7j0ihfv0Y3RDEE9D0zN7iWA5PG2PZvswpFEc7Woy4uFHnO2NzN2j1aKU
-         8rN12iBBS298K45aQaIcZgOXBszGEYfF41q1GehnruL5fAMA+1naKrdWBq7NjF9noikD
-         JKuabD+N0dhijKQaMDByVdZuCxcS1hjVSYx8VCxFM6HSP4Qrm0uyQ9KkhwoZu71xOnA4
-         A5d/to8cT0LCxTOVbVFFDN08JSWgp4GMnenIycWmKTe1HBwsIztMMPQC5/QkjvoHJx2u
-         JPdIOfRrRi2AitROh+MxJWT3KDJylmlrCo/SIRjVhcUK0q4a8S8HyBFzOvptq5DAn9sS
-         dRtQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796861856; x=1797466656;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D08+C0tpIoRsy9cywc0G9hx5QIT6ESXscvFmnwwNMMA=;
-        b=DoHHvsLDzw+y4UlCJezgthT5/6ZA/QKtQP1+tSSMbxvqSyvvbZ5Y3t/hqxe4+tKZgC
-         Qn/lgdZIjvW9+cfdvns7k6XoYurN61zqzMYJJlg2Ovtu30sBciAClbjJ4VS3KfmrItJw
-         nogX2ajE7N430LTH2xoUxwzqIS9RmwgNRCSPpgOKQwAofd2Xs6mGAsX3J+1Qu7omYc9e
-         +c+lnUJD7qK2AB7ztobCdyxcZD0omn16Cr3LYLslex82SyzQ9uID05YNeMefqmxFEOlg
-         mDphCU/cGSrc7G0ELtT2/sUgNGVUQwanMOsVDJyesI7NMZyH5CfM7S7GQ+GnC+UTMi+S
-         2tbQ==
-X-Forwarded-Encrypted: i=1; AL+hErEJ5YPpC8t9uUS9YbEoWtpaGdEOZj3B4+T1vviBib1mWq9pS9IjvSdMNhiNpM9WQhFocAkMiv8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvcvP4bXW3tK/S9+xVD2ebIkCCrjKidoJFntG30CbsvQTAQTfk
-	ZrnNjOGlC6RVc2J+lIAtFaQbUPtUKhFHUbmffjtuM9ok6MguQoA9ojalxftGmQ==
-X-Gm-Gg: AZFdTZdBS2g23bKJEeHZKI3Tyshi+x2exR4eDbOS6ttR0HbGg2rZ0fkLKqEEMZGEMPl
-	LJo39Ht1rfHEoNS5m99aV+SW21i4Ax3070PEbAMpqy0bU+ahzLLSJpPq0YCI69WUqx3FyL9CqUE
-	VX99FW8gabi0mzvw6u1uph6qNiD0jkCAo9uu7/mRsjQHe2Xh9/YT7gzV7wuP1kqPb9c8B6HVkvI
-	2SYTsMAbL1BcP3EZ9SW3GrQS6L4ZxQ118XkuuWpA4pZeuU3rFJa/+duJhdEi6LAOcMWQEcnFDfV
-	A0B+wgrXLlOXFv7BYgByBfjSvPz7mE9dbzPdJZaBAGdZHTinVZv/q+mBqnnaWyXXPj2yj3upJNn
-	R+TexoSjky2GMp9TCbO0PlZTkr/XGu61FHUsfvfPOWdiy0Pm6Ivow8s4mltX8Yyqs2sAYAGGitv
-	yvjpvtHI8uUV/k0VDzQ7XcrwkP4Om/FNGSubPrwSUfkBYJnBRmu7Kam2synA8Bp+VdzcQROMpqr
-	vpOhLlnNHLkPymFnMK6vIBw8GV9V/fb3nyrQSScN9UDymEMy6PlDvcTRmsXhxXWsxFuKlbN6+kS
-	XKQLnuCNFdC6+79rxDVkWrcD6FmZNAbzM+nEf8oIYb/HGHyQS+2+sbxXFCvo8oOwJT0hJtXY8qM
-	ANhQTp4FrOFP53O8qXgS+iZono0rvIw==
-X-Received: by 2002:a05:693c:2212:10b0:389:b0dd:7f8e with SMTP id 5a478bee46e88-389bc5657e1mr3631363eec.32.1796861855931;
-        Wed, 09 Dec 2026 16:17:35 -0800 (PST)
-Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befeb416sm15328572eec.29.2026.12.09.16.17.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:17:35 -0800 (PST)
-From: "Derek J. Clark" <derekjohn.clark@gmail.com>
-To: jikos@kernel.org,
-	bentiss@kernel.org
-Cc: linux-input@vger.kernel.org,
-	kernel@lists.opengamingcollective.org,
-	gregkh@linuxfoundation.org,
-	linux-usb@vger.kernel.org,
-	pgriffais@valvesoftware.com,
-	derekjohn.clark@gmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH v2 7/9] HID: hid-msi: Defer RGB updates while the MCU is suspended
-Date: Wed,  9 Dec 2026 16:17:26 -0800
-Message-ID: <cdde45dd49be00dcbf7afcd52acdd77dbbfb541a.1796595081.git.derekjohn.clark@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796595081.git.derekjohn.clark@gmail.com>
-References: <cover.1796595081.git.derekjohn.clark@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2Lit3Nl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 570CD1F00936
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 00:24:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796862273;
+	bh=veRHEX2rWGxOG5Gq08h23e1mcydedp/BgEyvq+xPLh4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=A2Lit3Nl6unDZql50ZZHkBXRRyIzA4dni1GV5Fk+DI7QW0Qsx2pOpH6VX64fNjLgt
+	 dtllk6hr+firjxuvXehMcViw5K38TmXPyKynCvM8YbU8QomouFa5w19u2YX9syzdhw
+	 4jkEdjuMb4JA6i+xrCZSTV7cVzZskaA5HkpRjwGRYtEIU7/sEB9n+3G5W7GKIBI500
+	 Iq5Al77Gp25HdOz1Au/Afqp3a/EZmetVLPKEb8U6u5XRi/pUlbeVqUMoFYIJY617x4
+	 RrErJih/sd82ctkemISANsNC/ygVajjMBJkHgW3jUPaYo1fr2HVJ+e4OoadkctkUOe
+	 dYx/2x78M2IoQ==
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5545be0390so226998066b.2
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 16:24:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE10H1a9MiO1zqtxAmNel8Wnt08X0Cpu/DX+eesIAsw+Kcy/fm5DucQkQyuhS5kqzZo4gbFmkI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4EQAs0J+XBOMdovlcJhlaNUAlwPvX6YZtYe1UPpHGWZ2RMSOT
+	PcSr0gkGKAPT185oMFxEM3RAbNJuceYvYN7758dut/7/wo0X0SmJ4YthXN6ec3tS6CvG3maNzPJ
+	K9VynwV1M3kptfdSohgRFA57CCQEKt9k=
+X-Received: by 2002:a17:907:7b8b:b0:c55:a843:44f0 with SMTP id
+ a640c23a62f3a-c55a8435330mr93697966b.25.1796862272332; Wed, 09 Dec 2026
+ 16:24:32 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,227 +59,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261209194716.661271-1-yosry@kernel.org> <CAKEwX=PTbwv=FKpK9PtWvez+YVnyeMN+xKyL9dxse4dQUx-ohA@mail.gmail.com>
+In-Reply-To: <CAKEwX=PTbwv=FKpK9PtWvez+YVnyeMN+xKyL9dxse4dQUx-ohA@mail.gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Wed, 9 Dec 2026 16:24:19 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zNU4MUPqzn4nGMmFaTTR=DuX01_yQwQX2q=-5SAf3L2pg@mail.gmail.com>
+X-Gm-Features: Aa3M54psGxG78zKJW6bqHZS1LfOYh1uDEfuH1lCZASiFgfjqJ1tcE4XqgG9dCuM
+Message-ID: <CAO9r8zNU4MUPqzn4nGMmFaTTR=DuX01_yQwQX2q=-5SAf3L2pg@mail.gmail.com>
+Subject: Re: [PATCH] mm: zswap: avoid OOM kills during zswap writeback
+To: Nhat Pham <nphamcs@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org, Chris Mason <mason@kernel.org>, Alexandre Ghiti <alex@ghiti.fr>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-An RGB update that arrives while the MCU is suspended, or still coming
-back after resume, is rejected with -EBUSY and lost. The sysfs store has
-already committed the new value, so it reports a setting the MCU never
-received.
+On Wed, Dec 9, 2026 at 4:06=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wrote:
+>
+> On Thu, Dec 10, 2026 at 2:47=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wr=
+ote:
+>
+> (+Alex, who did a lot of solid work on zswap shrinker these days).
+>
+> >
+> > Zswap writeback allocates a folio in the swap cache, decompresses the
+> > previously stored page into it, and then writes it out to the backing
+> > swap device. The allocated folio is charged to the memory cgroup that
+> > the page was originally swapped out from.
+> >
+> > As the folio allocation uses GFP_KERNEL, the allocation can trigger the
+> > OOM killer if reclaim fails. This could lead to an idle cgroup getting
+> > an OOM kill somewhat randomly due to a task in a different cgroup
+> > invoking zswap writeback. This is possible in the limit-based writeback
+> > worker as well as non-reclaim shrinker paths like drop_caches, which
+> > unlike normal reclaim do not run with PF_MEMALLOC and therefore do not
+> > force the cgroup charge.
+> >
+> > Use __GFP_NORETRY | __GFP_NOWARN when allocating a folio in the
+> > writeback path, similar to readahead_gfp_mask(), to avoid invoking the
+> > OOM killer. To avoid the LRU walk hammering on memory cgroups that hit
+> > their limits, return LRU_STOP from shrink_memcg_cb() to stop the walk o=
+n
+> > -ENOMEM.
+> >
+> > zswap_writeback_entry() currently mistakenly returns -ENOMEM if a zswap
+> > entry was already invalidated, which would unnecessarily halt the LRU
+> > walk. Return -ENOENT instead.
+> >
+> > Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instantiat=
+ion")
+> > Cc: stable@vger.kernel.org
+> > Reported-by: Chris Mason <mason@kernel.org>
+> > Suggested-by: Nhat Pham <nphamcs@gmail.com>
+> > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+>
+> Mostly LGTM. I wonder though, if we should only change this kernel
+> flag for the background shrinker. The other zswap writeback mechanisms
+> already happen in PF_MEMALLOC context and would not get OOMs here?
 
-Track pending state with a dirty flag and a generation counter. An
-update sets the flag and bumps the counter. claw_write_rgb_state() reads
-the counter along with the rest of the frame and clears the flag only if
-no update arrived while its frames were going out. Clearing the flag
-unconditionally drops an update that arrives mid-loop, and if suspend
-then cancels the work item nothing replays it. State left dirty is
-replayed on resume. claw_rgb_schedule takes no mutex, so the LED path
-stays non-blocking. cfg_setup_fn skips the RGB read-back while state is
-pending, since the read would overwrite a newer change.
+I don't think it matters much. For memcg charging, PF_MEMALLOC is
+checked before __GFP_NORETRY anyway.
 
-The commit to flash covers the M-key mapping, the rumble intensity
-values and the RGB state. RGB is the only one of those paths that is
-queued, and the only one that spans more than one report, so a pending
-RGB write is the only state a commit can miss. commit_store reports
--EAGAIN while state is pending. That covers a frame write that failed
-part way through a profile and a store that races the suspend transition.
+In the page allocator, the only difference I can spot is this:
 
-Fixes: f27e2e3c80ed ("HID: hid-msi: Add RGB control interface")
-Cc: stable@vger.kernel.org
-Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
----
- drivers/hid/hid-msi.c | 65 ++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 58 insertions(+), 7 deletions(-)
+          /* Caller is not willing to reclaim, we can't balance anything */
+          if (!can_direct_reclaim) {
+                  /*
+                   * Reclaim/compaction cannot run, so defrag_mode's strate=
+gy
+                   * of enforcing ALLOC_NOFRAGMENT cannot be fulfilled. All=
+ow
+                   * fallbacks rather than failing the allocation outright.
+                   * Not for __GFP_NORETRY: those have a cheap lower order
+                   * fallback, so failing beats fragmenting.
+                   */
+                  if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
+                      !(gfp_mask & __GFP_NORETRY) &&
+                      (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
+                          alloc_flags &=3D ~ALLOC_NOFRAGMENT;
+                          goto retry;
+                  }
+                  goto nopage;
+          }
 
-diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
-index 7490d8f4f192..83b0d02f7844 100644
---- a/drivers/hid/hid-msi.c
-+++ b/drivers/hid/hid-msi.c
-@@ -377,6 +377,8 @@ struct claw_drvdata {
- 	bool rgb_registered;
- 	u8 rgb_frame_count;
- 	bool rgb_enabled;
-+	u32 rgb_gen; /* Bumped on every queued update, guards rgb_dirty */
-+	bool rgb_dirty; /* State held by the driver that the MCU has not taken */
- 	u8 rgb_speed;
- 	u16 rgb_addr;
- };
-@@ -893,6 +895,10 @@ static ssize_t commit_store(struct device *dev, struct device_attribute *attr,
- 	if (drvdata->suspended)
- 		return -EBUSY;
- 
-+	/* Pairs with smp_store_release from claw_rgb_schedule */
-+	if (smp_load_acquire(&drvdata->rgb_dirty))
-+		return -EAGAIN;
-+
- 	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
- 	if (ret)
- 		return ret;
-@@ -1301,6 +1307,7 @@ static int claw_write_rgb_state(struct claw_drvdata *drvdata)
- 	struct claw_rgb_report report = { {0x01, 0}, CLAW_RGB_FRAME_OFFSET, 0x00,
- 			drvdata->rgb_frame_count, 0x09, 0, 0 };
- 	u16 write_addr = drvdata->rgb_addr;
-+	u32 gen;
- 	int f, ret;
- 
- 	if (!drvdata->rgb_addr)
-@@ -1312,6 +1319,7 @@ static int claw_write_rgb_state(struct claw_drvdata *drvdata)
- 	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
- 		report.speed = drvdata->rgb_speed;
- 		report.brightness = drvdata->rgb_brightness;
-+		gen = drvdata->rgb_gen;
- 	}
- 
- 	guard(mutex)(&drvdata->rom_mutex);
-@@ -1329,13 +1337,25 @@ static int claw_write_rgb_state(struct claw_drvdata *drvdata)
- 		/* Serialize the rgb_report and write it to MCU */
- 		ret = claw_hw_output_report(drvdata->hdev, CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA,
- 					    (u8 *)&report, sizeof(report), 25);
--		if (ret)
-+		if (ret) {
-+			/* Pairs with smp_load_acquire from cfg_resume_fn */
-+			smp_store_release(&drvdata->rgb_dirty, true);
- 			return ret;
-+		}
- 
- 		/* Increment the write addr by the offset for the next frame */
- 		write_addr += CLAW_RGB_FRAME_OFFSET;
- 	}
- 
-+	/* An update queued during the loop needs another pass, and a suspend
-+	 * that cancels the work item replays a dirty flag on resume.
-+	 */
-+	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
-+		if (drvdata->rgb_gen == gen)
-+			/* Pairs with smp_load_acquire from cfg_resume_fn */
-+			smp_store_release(&drvdata->rgb_dirty, false);
-+	}
-+
- 	return 0;
- }
- 
-@@ -1538,10 +1558,21 @@ static void claw_rgb_queue_fn(struct work_struct *work)
- 	}
- 
- 	ret = claw_apply_rgb_state(drvdata);
--	if (ret)
-+	if (ret && ret != -EBUSY)
- 		dev_err(&drvdata->hdev->dev, "Failed to apply RGB state: %d\n", ret);
- }
- 
-+static void claw_rgb_schedule(struct claw_drvdata *drvdata)
-+{
-+	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
-+		drvdata->rgb_gen++;
-+
-+	/* Pairs with the loads in cfg_resume_fn and cfg_setup_fn */
-+	smp_store_release(&drvdata->rgb_dirty, true);
-+
-+	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
-+}
-+
- static ssize_t effect_store(struct device *dev,
- 			    struct device_attribute *attr,
- 			    const char *buf, size_t count)
-@@ -1564,7 +1595,7 @@ static ssize_t effect_store(struct device *dev,
- 	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
- 		drvdata->rgb_effect = ret;
- 
--	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
-+	claw_rgb_schedule(drvdata);
- 
- 	return count;
- }
-@@ -1632,7 +1663,7 @@ static ssize_t enabled_store(struct device *dev,
- 	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
- 		drvdata->rgb_enabled = val;
- 
--	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
-+	claw_rgb_schedule(drvdata);
- 
- 	return count;
- }
-@@ -1693,7 +1724,7 @@ static ssize_t speed_store(struct device *dev, struct device_attribute *attr,
- 	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
- 		drvdata->rgb_speed = speed;
- 
--	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
-+	claw_rgb_schedule(drvdata);
- 
- 	return count;
- }
-@@ -1741,7 +1772,7 @@ static void claw_led_brightness_set(struct led_classdev *led_cdev,
- 	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
- 		drvdata->rgb_brightness = brightness;
- 
--	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
-+	claw_rgb_schedule(drvdata);
- }
- 
- static struct attribute *claw_rgb_attrs[] = {
-@@ -1791,6 +1822,7 @@ static void cfg_setup_fn(struct work_struct *work)
- 	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
- 	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_setup);
- 	bool gamepad_ready = false, rgb_ready = false, gp_registered, rgb_registered;
-+	bool dirty;
- 	int ret;
- 
- 	ret = claw_hw_output_report(drvdata->hdev, CLAW_COMMAND_TYPE_READ_GAMEPAD_MODE,
-@@ -1803,6 +1835,13 @@ static void cfg_setup_fn(struct work_struct *work)
- 	gamepad_ready = true;
- 
- prep_rgb:
-+	/* Pairs with smp_store_release from claw_rgb_schedule */
-+	dirty = smp_load_acquire(&drvdata->rgb_dirty);
-+	if (dirty) {
-+		rgb_ready = true;
-+		goto try_gamepad;
-+	}
-+
- 	ret = claw_read_rgb_config(drvdata->hdev);
- 	if (ret) {
- 		dev_err(&drvdata->hdev->dev,
-@@ -1883,6 +1922,13 @@ static void cfg_setup_fn(struct work_struct *work)
- 	if (rgb_registered)
- 		kobject_uevent(&drvdata->led_mc.led_cdev.dev->kobj, KOBJ_CHANGE);
- 
-+	if (rgb_ready) {
-+		/* Pairs with smp_store_release from claw_rgb_schedule */
-+		dirty = smp_load_acquire(&drvdata->rgb_dirty);
-+		if (dirty)
-+			claw_rgb_schedule(drvdata);
-+	}
-+
- 	/* Pairs with smp_store_release from cfg_resume_fn */
- 	if (smp_load_acquire(&drvdata->resync)) {
- 		if (drvdata->resync_attempts < CLAW_RESYNC_MAX_ATTEMPTS) {
-@@ -1900,7 +1946,7 @@ static void cfg_resume_fn(struct work_struct *work)
- {
- 	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
- 	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_resume);
--	bool gp_registered, rgb_registered, resync;
-+	bool gp_registered, rgb_registered, resync, rgb_dirty;
- 
- 	scoped_guard(mutex, &drvdata->rom_mutex)
- 		scoped_guard(mutex, &drvdata->cfg_mutex)
-@@ -1909,6 +1955,9 @@ static void cfg_resume_fn(struct work_struct *work)
- 	/* Pairs with smp_store_release from claw_resume in process context */
- 	resync = smp_load_acquire(&drvdata->resync);
- 
-+	/* Pairs with smp_store_release from claw_rgb_schedule */
-+	rgb_dirty = smp_load_acquire(&drvdata->rgb_dirty);
-+
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
- 		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		gp_registered = smp_load_acquire(&drvdata->gp_registered);
-@@ -1918,6 +1967,8 @@ static void cfg_resume_fn(struct work_struct *work)
- 
- 	if (resync || !gp_registered || !rgb_registered)
- 		schedule_delayed_work(&drvdata->cfg_setup, msecs_to_jiffies(500));
-+	else if (rgb_dirty)
-+		claw_rgb_schedule(drvdata);
- }
- 
- static void claw_features_supported(struct claw_drvdata *drvdata)
--- 
-2.56.1
+Here, the difference would be that writeback allocations will no
+longer clear ALLOC_NOFRAGMENT in some cases and won't allow fallbacks.
+So if the memory is fragmented we'll prefer failing the zswap shrinker
+than fragmenting memory further (e.g. by falling back to a movable
+block). Practically, since the allocation has access to reserves, I
+don't think a fallback would actually be needed.
 
+>
+> (Might actually ended up being positive for performance, who knows -
+> just trying to reduce blast radius for safety's sake).
