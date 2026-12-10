@@ -1,58 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924930;
-	b=2X8bVPaeGucS5hh0X6Pf8vJf8KVc5+9t4/1FzXZq4oE7kyu5ZmYhmWWef6UwvtD9kPtx
-	 kYkxI58O4O/eyeWmJwcWw+KO/SO0aQLhjwboLPPt9BTrr/kQDGKBnJ/tEFxzTkZmrUwXm
-	 5OQSvmIKhM6k1Eg0mA4KS0XdtdPE6ggO8M7p+642TEKRPUcufeLcRJHs+1uQlL+fIlgx5
-	 ULbmwXS38KiHyIR5IxFxs2pJEP0JG8M7lzN/u2oU+mRR1DWKgD8XFVbTjHmV+C/cxWlPd
-	 1QDIs2Nuakvk/VvH6hG5loizfmiBXSjZo/rRxEr4FEtLmXQGxeGYbBi92Buy5IChTeQ==
+	t=1796925068;
+	b=MfrJP6oIzyWCQj3k9JADBCRkGsSCD3FSYWi6xQEspvJ0EgHMJR8NEF19vB2zTjMgKJB/
+	 BbD4tXFUP2bvAo+KrvS6+/kA693L3dXS7VtWJy+yfpv+FosS2t844omaOJucf9RHvsX/T
+	 RDr7mFnfoRsGBkAqFuVsxKDfV/p8YTmaIFx5AdO1qNt2kqex0YLrMg5aUhbBNRie7eS01
+	 bINWXZpSdS85LQ3JlF+XsxMRouzUdzR91ioRLxot6JlRZI74OS4uNyXGU6BGYPFtMcNBK
+	 xcnJm7UOPUQrHWKE7jKaeCFobRt7QBgQEZ6z/9N+nqaStepFQj89q+KTaIVtc7wC0mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924930;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=G1itI9jsJ7QbkFl/8ROsxsdKi5P1Kzkxsw93wdhHSuM=;
-	b=S75ZjFM7RJwBn7+eo0+Ov+3IcY6Udiotzj0GHmLsX7NYHjrtDwvxNnkwivAoNPPKVUPV
-	 md8db43m9oPBqxWQif/4CHc4EstGa44brndizoYTJhJDcxTgK9jFNz5wdm/vQeJ8I3SjL
-	 yEGUmieuEArFkHicDn0/jAi41oG2nUcq63eu9Zpkg/Ez96OMbUCouHBaF2BfGLEPrVozD
-	 j0OdSKoGJEti8MqstKKfNNSdMtZkb/B1g/1sTR39DRmwPtCr0sLOLcMKlLEj13eR9dquC
-	 81Wu/Dn2KmBy4eKVIhvcdOYTeBjw/o7y6Q1uSwgt6E+DOAa6CHssGAkrLEjEdqJLPvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925068;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5fOHGOcdrBG9UeATWyBeov6o8Cb0uXGIap4DX0ycKB8=;
+	b=TqH3N2vgySNq9ynyhkU08Ev31HDL1hThrfPG078KM2zOnUGAFkrb8wkdWSqJZS5CjIeW
+	 tMoaIMP7prQa/8Z5F7RDrZAZ9uqcwshHxjc6nhRMAKpCSKzCKaTGwcP5lsPFHc/ZZcSvM
+	 D3llKct9Cbsz2VMPVOeY6lf6Bd8CBEUs+doNC7dyo81W0fHEZNhOBnoPtQr9A1Y2QqbaX
+	 OXAWjkguLs07B3NWK6EhZl/p+yoLclbed5JB17lKaNiKDZVcw4DPMMuLL/ePrkZfvuu0H
+	 XoSkg8EZlVjPwuBmQmsEdIIyw5l7oLJLUuyjvVufpZVUhxTQhimOcsewaXW+JvPEgdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Br1jSiEs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=poorly.run;
+	spf=pass smtp.mailfrom=poorly.run;
+	dkim=pass header.d=poorly.run header.i=@poorly.run header.a=rsa-sha256 header.s=google header.b=RnfgsG2b;
+	arc=none smtp.remote-ip=209.85.221.175
+Received: from mail-vk1-f175.google.com (mail-vk1-f175.google.com [209.85.221.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D56606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 17:48:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41545606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 17:51:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41545606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=poorly.run
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poorly.run
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Br1jSiEs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F5A11F0092B;
-	Thu, 10 Dec 2026 17:48:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796924930;
-	bh=G1itI9jsJ7QbkFl/8ROsxsdKi5P1Kzkxsw93wdhHSuM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Br1jSiEsn3wHYvY+8oGfmZyABop06fpt+cgt2501HjwVZtDIoPjx0krF9LeTtKktE
-	 /94YKMOvp1w4j+yyToMEIsQlZY6wHXMbu9rugtXV7g9X5K6zaAgERvEi+MSY2YUNwL
-	 YDy1FC0bafvWYfC3/BpNH87sqWQ8xjPuVZC6yz0YCDf8lesUqKxHapcA4aFQ2tw5Ok
-	 xtsDsLIsBralCGMOMpBcTg2YOYFgpZIpxY+IJRM829LsWAk1BVOAQCbLEyOUeJMaOh
-	 H+PCcdT23RxejiMaoL59ZTBauyNOOCgrDAW8QHLrAQ0Cg77+QNLFHz1vvewmyEA22t
-	 /zy6G9lsgNTGw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
-	stable <stable@kernel.org>,
-	"Claude Opus 5.5" <noreply@anthropic.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] usb: dwc3: fix use of destroyed dwc->connect_mutex on gadget exit
-Date: Thu, 10 Dec 2026 12:48:48 -0500
-Message-ID: <20261210174836.3973287-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121055-refinery-ship-b2e3@gregkh>
-References: <2026121055-refinery-ship-b2e3@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=poorly.run header.i=@poorly.run header.a=rsa-sha256 header.s=google header.b=RnfgsG2b
+Received: by mail-vk1-f175.google.com with SMTP id 71dfb90a1353d-5f038c6f3beso22034e0c.0
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:51:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=poorly.run; s=google; t=1796925067; x=1797529867; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5fOHGOcdrBG9UeATWyBeov6o8Cb0uXGIap4DX0ycKB8=;
+        b=RnfgsG2bjRllc9WTZ9zmthQFtaf9ZLU1hQd8vfZzt5scapLqh5uVidbbBPMR7yYcPL
+         j43g5s3+o7cLPsOqFC0yoh9nwYTYoqIgUR3QfpN42wUamiwpiE34036WYq5lVT66S/TK
+         tjzMblweJ36Ky+dQNy1M7cHtCUJ1wQC3Sizkjh3tUfdHWoFZw611WSaaQwdRrpBHLTVK
+         6cpn3P7XaYzgfIvhjy564OwWHNkzLA2a1B7ujYQt505dosvyDWp0jsqV37Qnt00Tq7OQ
+         KkwDtSxTZ6T33xdjmPNMfypCCEwADfPF8Gm/Z/buFc05z6kbp59MKvT+2CNxqJCMmWoo
+         GL/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796925067; x=1797529867;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5fOHGOcdrBG9UeATWyBeov6o8Cb0uXGIap4DX0ycKB8=;
+        b=g3F+XHtV+kdk923/IO5/KFimZbpcDT2OTcUQYWrNfANSd57gvAf6iKtMJ7Odw0Sm0W
+         6BI5jB2EwrDdhaUSLLk4tPYRWuMYipNzU8FMNrJ1c/s0VLt1I4sSmv9/G+e7Vg91gHkm
+         /IEDVQJnmdImYxjF7tqNHedPNBG7Jq8QvoOK852XELBBA+8cKbhBIXVGmOtNO7wlqUsX
+         S/hJvIBN2hubW9DXTfiUJ0MGCaJN01PXo5+U/ltoFEv4C9qsfmGQ73xjeX1tW+nX46lZ
+         VVxF9PekpuDnW/0r6vtL0jmt8lCtNzBc14jg/WkdHrBpEEfqbWkWVsTyD4jtXGKtsXLA
+         YKbg==
+X-Forwarded-Encrypted: i=1; AL+hErEacZLOjqnvba0pOzfKiOtAMN4BT6BpBSUBS06U7h4gyl/kDVpoE0cDMfrwF6+yiMFJkMIqE/w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwFCpSDxHc7CFWFOJh816KNkGkvbj7cMC1+LHSr9l/PwrwIX85
+	amEgSJgWm7eUTnVJMFSMA1eVZ76bJK5XDf6sBxLeHfuprtn5nIKy45DGkw5mx3/y9Ik=
+X-Gm-Gg: AZFdTZdOj8TcFAbhEnZpMhUFlEdm8TdO22LSIi2tQeJobNGlfxYfA+KsJ13b8PvDMv5
+	2TOZAQ5uoWLJ+Ldh7+337jYolabgkU7XkLakeQ32chg6FDwNc6mm19zDqb3KMyZ/gtZT/mZ5JY9
+	vpJ2DJo5A6CpYHrs4ZBAMK6MvGtriKVwj3C6Wj59O9ei02v0j0Qp4DAPCJ8A4dRdjZREmlTyYFN
+	zhIqIExPA9E0aMkVRHhYKv835KcgsCMGVBGb+My32oII7TYgve3GSZH/ItodhFbUO9vC1pLO2hO
+	DnoSvU7L9Bhh4gG23jtbb+TGAjZ+Zm6PLZd3/hqSuHJm1DrWLrksCV898BBXQBbk8w9cs3uInw5
+	kmesxQkGV42v4gNwTd+hyTfV63OQqzWS6VZ7U4JX25fwlNYtuSu8NKFW38H3fqWR41H/rPvmpCq
+	RN4HBH8xd0EfZVMG1DRqgfPu2Y0QmI0ooJ8nRkGQGsmPAJjLigk5iAAN/H1Gysp8xBcxVSgKK2c
+	FepQyIxfm+wOsiZZau3gvKyjAwmeRNNdTexgjANL2cF1d3SsBtVNccExlDI5X6lljqlJv9p6ZeF
+	9F1dSwN50FOMoTg3O+rqoT6Pxxgx1cVyfKyIuhDYXqJOSDpQw4po6dcuzMk=
+X-Received: by 2002:a05:6123:143:b0:5f0:452a:7a14 with SMTP id 71dfb90a1353d-5f0675e9eeamr120728e0c.9.1796925066972;
+        Thu, 10 Dec 2026 09:51:06 -0800 (PST)
+Received: from localhost (15.216.85.34.bc.googleusercontent.com. [34.85.216.15])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f0530426fasm2266560e0c.7.2026.12.10.09.51.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 09:51:06 -0800 (PST)
+From: Sean Paul <sean@poorly.run>
+To: dri-devel@lists.freedesktop.org
+Cc: Sean Paul <seanpaul@google.com>,
+	stable@vger.kernel.org,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Subject: [PATCH v2] drm/probe-helper: prevent output_poll_work race on teardown
+Date: Thu, 10 Dec 2026 12:47:15 -0500
+Message-ID: <20261210175106.1651450-1-sean@poorly.run>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,89 +104,303 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
+From: Sean Paul <seanpaul@google.com>
 
-[ Upstream commit b2fdb6d0bb146b84479262492cc94796b4d528a6 ]
+drm_kms_helper_poll_fini() calls drm_kms_helper_poll_disable() to
+cancel output_poll_work before clearing dev->mode_config.poll_enabled.
+Concurrently, drm_helper_probe_single_connector_modes() (holding
+dev->mode_config.mutex), output_poll_execute(), or
+drm_kms_helper_poll_reschedule() can observe poll_enabled or
+poll_running still set and re-schedule output_poll_work after
+cancel_delayed_work_sync() returns, leaving an active delayed work
+timer embedded in struct drm_device after the device is freed.
 
-dwc3_gadget_exit() destroys dwc->connect_mutex before calling
-usb_del_gadget(), which unbinds the gadget driver and ends up in
-dwc3_gadget_pullup() taking that already destroyed mutex. With
-CONFIG_DEBUG_MUTEXES this triggers the following warning on reboot:
+Split out __drm_kms_helper_poll_disable() so drm_kms_helper_poll_fini()
+can clear poll_enabled before cancelling output_poll_work without
+triggering the uninitialized-polling warning in
+drm_kms_helper_poll_disable(), while preserving suspend/resume behavior.
+Acquire dev->mode_config.mutex when clearing poll_enabled in
+drm_kms_helper_poll_fini() (unlocking it before disabling HPD and
+cancelling output_poll_work to avoid deadlocking with
+output_poll_execute()), and serialize output_poll_work scheduling and
+poll state transitions under a per-device leaf spinlock
+(mode_config.poll_work_lock).
 
- DEBUG_LOCKS_WARN_ON(lock->magic != lock)
- WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0x4bc/0xb88, CPU#1: systemd-shutdow/1
- ...
- Call trace:
-  __mutex_lock+0x4bc/0xb88 (P)
-  mutex_lock_nested+0x24/0x30
-  dwc3_gadget_pullup+0x88/0x150
-  usb_gadget_disconnect_locked+0x44/0x1f0
-  gadget_unbind_driver+0x48/0x124
-  device_remove+0x4c/0x80
-  device_release_driver_internal+0x1e0/0x23c
-  device_release_driver+0x18/0x24
-  bus_remove_device+0xe8/0x1a0
-  device_del+0x14c/0x414
-  usb_del_gadget+0x90/0xe8
-  dwc3_gadget_exit+0x40/0x9c
-  dwc3_drd_exit+0xe4/0x14c
-  dwc3_core_remove+0x140/0x17c
-  dwc3_qcom_remove+0x38/0x120
-  platform_shutdown+0x24/0x34
-  device_shutdown+0x158/0x260
-  kernel_restart+0x44/0xa4
-  __do_sys_reboot+0x118/0x24c
-  ...
+Track initialization separately with mode_config.poll_initialized so
+concurrent callers of drm_kms_helper_poll_fini() still wait on
+cancel_delayed_work_sync() after the first caller clears poll_enabled,
+without calling it on an uninitialized output_poll_work.
 
-Fix this by initializing dwc->connect_mutex together with dwc->mutex in
-dwc3_core_probe().
+Link: https://patch.msgid.link/20261210152606.1128442-1-sean@poorly.run #v1
 
-Fixes: 1ff77cbefe5a ("usb: dwc3: gadget: fix IRQ storm on invalid event buffer count")
-Cc: stable <stable@kernel.org>
-Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Link: https://patch.msgid.link/20261001213905.3290308-1-m.szyprowski@samsung.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Placed connect_mutex initialization in dwc3_probe() instead of dwc3_core_probe(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Changes in v2:
+- Track poll_initialized separately so concurrent callers of
+  drm_kms_helper_poll_fini() still synchronize on
+  cancel_delayed_work_sync() (sashiko-bot)
+
+Fixes: d33a54e3991d ("drm/probe_helper: sort out poll_running vs poll_enabled")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sean Paul <seanpaul@google.com>
 ---
- drivers/usb/dwc3/core.c   | 1 +
- drivers/usb/dwc3/gadget.c | 2 --
- 2 files changed, 1 insertion(+), 2 deletions(-)
+ drivers/gpu/drm/drm_mode_config.c  |  1 +
+ drivers/gpu/drm/drm_probe_helper.c | 94 ++++++++++++++++++++++++------
+ include/drm/drm_mode_config.h      | 10 ++++
+ 3 files changed, 87 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-index 3ac0de8351f54..60eaafdd86a39 100644
---- a/drivers/usb/dwc3/core.c
-+++ b/drivers/usb/dwc3/core.c
-@@ -2017,6 +2017,7 @@ static int dwc3_probe(struct platform_device *pdev)
+diff --git a/drivers/gpu/drm/drm_mode_config.c b/drivers/gpu/drm/drm_mode_config.c
+index 0d814424c698..5d0e2309234c 100644
+--- a/drivers/gpu/drm/drm_mode_config.c
++++ b/drivers/gpu/drm/drm_mode_config.c
+@@ -658,6 +658,7 @@ int drmm_mode_config_init(struct drm_device *dev)
+ 	idr_init_base(&dev->mode_config.tile_idr, 1);
+ 	ida_init(&dev->mode_config.connector_ida);
+ 	spin_lock_init(&dev->mode_config.connector_list_lock);
++	spin_lock_init(&dev->mode_config.poll_work_lock);
  
- 	spin_lock_init(&dwc->lock);
- 	mutex_init(&dwc->mutex);
-+	mutex_init(&dwc->connect_mutex);
+ 	init_llist_head(&dev->mode_config.connector_free_list);
+ 	INIT_WORK(&dev->mode_config.connector_free_work, drm_connector_free_work_fn);
+diff --git a/drivers/gpu/drm/drm_probe_helper.c b/drivers/gpu/drm/drm_probe_helper.c
+index 856b40fdaac4..3648aaf33330 100644
+--- a/drivers/gpu/drm/drm_probe_helper.c
++++ b/drivers/gpu/drm/drm_probe_helper.c
+@@ -31,6 +31,7 @@
  
- 	pm_runtime_get_noresume(dev);
- 	pm_runtime_set_active(dev);
-diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index 1faa4ae8a9392..3dc6708192c8d 100644
---- a/drivers/usb/dwc3/gadget.c
-+++ b/drivers/usb/dwc3/gadget.c
-@@ -4905,7 +4905,6 @@ int dwc3_gadget_init(struct dwc3 *dwc)
+ #include <linux/export.h>
+ #include <linux/moduleparam.h>
++#include <linux/spinlock.h>
  
- 	init_completion(&dwc->ep0_in_setup);
- 	INIT_WORK(&dwc->err_recovery_work, dwc3_err_recovery_work);
--	mutex_init(&dwc->connect_mutex);
- 	dwc->gadget = kzalloc(sizeof(struct usb_gadget), GFP_KERNEL);
- 	if (!dwc->gadget) {
- 		ret = -ENOMEM;
-@@ -5002,7 +5001,6 @@ void dwc3_gadget_exit(struct dwc3 *dwc)
+ #include <drm/drm_bridge.h>
+ #include <drm/drm_client_event.h>
+@@ -268,6 +269,8 @@ static void reschedule_output_poll_work(struct drm_device *dev)
+ {
+ 	unsigned long delay = DRM_OUTPUT_POLL_PERIOD;
+ 
++	lockdep_assert_held(&dev->mode_config.poll_work_lock);
++
+ 	if (dev->mode_config.delayed_event)
+ 		/*
+ 		 * FIXME:
+@@ -304,15 +307,23 @@ static void reschedule_output_poll_work(struct drm_device *dev)
+  */
+ void drm_kms_helper_poll_enable(struct drm_device *dev)
+ {
++	unsigned long flags;
++	bool poll;
++
+ 	if (drm_WARN_ON_ONCE(dev, !dev->mode_config.poll_enabled) ||
+ 	    !drm_kms_helper_poll || dev->mode_config.poll_running)
  		return;
  
- 	cancel_work_sync(&dwc->err_recovery_work);
--	mutex_destroy(&dwc->connect_mutex);
- 	dwc3_enable_susphy(dwc, true);
- 	usb_del_gadget(dwc->gadget);
- 	dwc3_gadget_free_endpoints(dwc);
+-	if (drm_kms_helper_enable_hpd(dev) ||
+-	    dev->mode_config.delayed_event)
+-		reschedule_output_poll_work(dev);
++	poll = drm_kms_helper_enable_hpd(dev);
+ 
+-	dev->mode_config.poll_running = true;
++	spin_lock_irqsave(&dev->mode_config.poll_work_lock, flags);
++	if (dev->mode_config.poll_enabled) {
++		if (poll || dev->mode_config.delayed_event)
++			reschedule_output_poll_work(dev);
++
++		dev->mode_config.poll_running = true;
++	}
++	spin_unlock_irqrestore(&dev->mode_config.poll_work_lock, flags);
+ }
+ EXPORT_SYMBOL(drm_kms_helper_poll_enable);
+ 
+@@ -334,8 +345,12 @@ EXPORT_SYMBOL(drm_kms_helper_poll_enable);
+  */
+ void drm_kms_helper_poll_reschedule(struct drm_device *dev)
+ {
+-	if (dev->mode_config.poll_running)
++	unsigned long flags;
++
++	spin_lock_irqsave(&dev->mode_config.poll_work_lock, flags);
++	if (dev->mode_config.poll_enabled && dev->mode_config.poll_running)
+ 		reschedule_output_poll_work(dev);
++	spin_unlock_irqrestore(&dev->mode_config.poll_work_lock, flags);
+ }
+ EXPORT_SYMBOL(drm_kms_helper_poll_reschedule);
+ 
+@@ -626,6 +641,8 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
+ 	 * check here, and if anything changed start the hotplug code.
+ 	 */
+ 	if (old_status != connector->status) {
++		unsigned long flags;
++
+ 		drm_dbg_kms(dev, "[CONNECTOR:%d:%s] status updated from %s to %s\n",
+ 			    connector->base.id, connector->name,
+ 			    drm_get_connector_status_name(old_status),
+@@ -638,10 +655,12 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
+ 		 * disable itself again.
+ 		 */
+ 		dev->mode_config.delayed_event = true;
++		spin_lock_irqsave(&dev->mode_config.poll_work_lock, flags);
+ 		if (dev->mode_config.poll_enabled)
+ 			mod_delayed_work(system_percpu_wq,
+ 					 &dev->mode_config.output_poll_work,
+ 					 0);
++		spin_unlock_irqrestore(&dev->mode_config.poll_work_lock, flags);
+ 	}
+ 
+ 	/*
+@@ -781,8 +800,13 @@ static void output_poll_execute(struct work_struct *work)
+ 
+ 	if (!drm_kms_helper_poll) {
+ 		if (dev->mode_config.poll_running) {
++			unsigned long flags;
++
+ 			drm_kms_helper_disable_hpd(dev);
++
++			spin_lock_irqsave(&dev->mode_config.poll_work_lock, flags);
+ 			dev->mode_config.poll_running = false;
++			spin_unlock_irqrestore(&dev->mode_config.poll_work_lock, flags);
+ 		}
+ 
+ 		scoped_guard(mutex, &dev->mode_config.mutex) {
+@@ -797,8 +821,8 @@ static void output_poll_execute(struct work_struct *work)
+ 	}
+ 
+ 	if (!mutex_trylock(&dev->mode_config.mutex)) {
+-		schedule_delayed_work(delayed_work, DRM_OUTPUT_POLL_PERIOD);
+-		return;
++		repoll = true;
++		goto out;
+ 	}
+ 
+ 	drm_connector_list_iter_begin(dev, &conn_iter);
+@@ -869,11 +893,19 @@ static void output_poll_execute(struct work_struct *work)
+ 
+ 	mutex_unlock(&dev->mode_config.mutex);
+ 
++out:
+ 	if (changed)
+ 		drm_client_dev_hotplug(dev);
+ 
+-	if (repoll)
+-		schedule_delayed_work(delayed_work, DRM_OUTPUT_POLL_PERIOD);
++	if (repoll) {
++		unsigned long flags;
++
++		spin_lock_irqsave(&dev->mode_config.poll_work_lock, flags);
++		if (dev->mode_config.poll_enabled)
++			schedule_delayed_work(delayed_work,
++					      DRM_OUTPUT_POLL_PERIOD);
++		spin_unlock_irqrestore(&dev->mode_config.poll_work_lock, flags);
++	}
+ }
+ 
+ /**
+@@ -896,6 +928,20 @@ bool drm_kms_helper_is_poll_worker(void)
+ }
+ EXPORT_SYMBOL(drm_kms_helper_is_poll_worker);
+ 
++static void __drm_kms_helper_poll_disable(struct drm_device *dev)
++{
++	unsigned long flags;
++
++	if (dev->mode_config.poll_running)
++		drm_kms_helper_disable_hpd(dev);
++
++	cancel_delayed_work_sync(&dev->mode_config.output_poll_work);
++
++	spin_lock_irqsave(&dev->mode_config.poll_work_lock, flags);
++	dev->mode_config.poll_running = false;
++	spin_unlock_irqrestore(&dev->mode_config.poll_work_lock, flags);
++}
++
+ /**
+  * drm_kms_helper_poll_disable - disable output polling
+  * @dev: drm_device
+@@ -918,12 +964,7 @@ void drm_kms_helper_poll_disable(struct drm_device *dev)
+ 	if (drm_WARN_ON(dev, !dev->mode_config.poll_enabled))
+ 		return;
+ 
+-	if (dev->mode_config.poll_running)
+-		drm_kms_helper_disable_hpd(dev);
+-
+-	cancel_delayed_work_sync(&dev->mode_config.output_poll_work);
+-
+-	dev->mode_config.poll_running = false;
++	__drm_kms_helper_poll_disable(dev);
+ }
+ EXPORT_SYMBOL(drm_kms_helper_poll_disable);
+ 
+@@ -948,8 +989,14 @@ EXPORT_SYMBOL(drm_kms_helper_poll_disable);
+  */
+ void drm_kms_helper_poll_init(struct drm_device *dev)
+ {
++	unsigned long flags;
++
+ 	INIT_DELAYED_WORK(&dev->mode_config.output_poll_work, output_poll_execute);
++
++	spin_lock_irqsave(&dev->mode_config.poll_work_lock, flags);
++	dev->mode_config.poll_initialized = true;
+ 	dev->mode_config.poll_enabled = true;
++	spin_unlock_irqrestore(&dev->mode_config.poll_work_lock, flags);
+ 
+ 	drm_kms_helper_poll_enable(dev);
+ }
+@@ -961,12 +1008,23 @@ EXPORT_SYMBOL(drm_kms_helper_poll_init);
+  */
+ void drm_kms_helper_poll_fini(struct drm_device *dev)
+ {
+-	if (!dev->mode_config.poll_enabled)
+-		return;
++	unsigned long flags;
++	bool was_enabled;
+ 
+-	drm_kms_helper_poll_disable(dev);
++	if (!dev->mode_config.poll_initialized)
++		return;
+ 
++	mutex_lock(&dev->mode_config.mutex);
++	spin_lock_irqsave(&dev->mode_config.poll_work_lock, flags);
++	was_enabled = dev->mode_config.poll_enabled;
+ 	dev->mode_config.poll_enabled = false;
++	spin_unlock_irqrestore(&dev->mode_config.poll_work_lock, flags);
++	mutex_unlock(&dev->mode_config.mutex);
++
++	if (was_enabled)
++		__drm_kms_helper_poll_disable(dev);
++	else
++		cancel_delayed_work_sync(&dev->mode_config.output_poll_work);
+ }
+ EXPORT_SYMBOL(drm_kms_helper_poll_fini);
+ 
+diff --git a/include/drm/drm_mode_config.h b/include/drm/drm_mode_config.h
+index 545a5b684acc..828d710877a8 100644
+--- a/include/drm/drm_mode_config.h
++++ b/include/drm/drm_mode_config.h
+@@ -331,6 +331,7 @@ struct drm_mode_config_funcs {
+  * @max_width: maximum fb pixel width on this device
+  * @max_height: maximum fb pixel height on this device
+  * @funcs: core driver provided mode setting functions
++ * @poll_initialized: track whether output_poll_work was initialized
+  * @poll_enabled: track polling support for this device
+  * @poll_running: track polling status for this device
+  * @delayed_event: track delayed poll uevent deliver for this device
+@@ -557,11 +558,20 @@ struct drm_mode_config {
+ 	const struct drm_mode_config_funcs *funcs;
+ 
+ 	/* output poll support */
++	bool poll_initialized;
+ 	bool poll_enabled;
+ 	bool poll_running;
+ 	bool delayed_event;
+ 	struct delayed_work output_poll_work;
+ 
++	/**
++	 * @poll_work_lock:
++	 *
++	 * Spinlock protecting @output_poll_work scheduling and @poll_enabled /
++	 * @poll_running state transitions.
++	 */
++	spinlock_t poll_work_lock;
++
+ 	/**
+ 	 * @blob_lock:
+ 	 *
 -- 
-2.53.0
+Sean Paul, Software Engineer, Google / Chromium OS
 
