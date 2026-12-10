@@ -1,47 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896508;
-	b=QtEZ10XuM8Bugopwrq1QLHSfQ/QrMxJt0FSXoM4v7ZT9qNN3xw3Z/bl8LbrNKTTaRBFR
-	 kdCjjNpGnfN/0xpvm7K9sv2Ey+de2JjbkyTosFh6fQ4bWlkpEzCDP6Yyeg91ghf4m1sFI
-	 NK+iBoAFjznmA1Wi4RSjjF9fj5H3NKtniAj0bWmHfFTSweS87H6i52AH0EyxF+6N6G29K
-	 +2d7JaNoDdRgH92Ajp7iXsG+Rx32IDRuFv0vpx4ZBjUwkNkKF702B77QBgqrH3ap+VFIa
-	 E47lmtWazFQhRSOvsNwvkz+IyKumOt6w72jSO8GmGYsaGX8L2KjBAE2c5MAvN9ABgNA==
+	t=1796896511;
+	b=ceBXD2xrQyCmYwWJVgFzm76e79sU/xSGCff6Uy1k83wUW8awbeykC+tLiHkYx2N4Y+Ph
+	 dcm5BxtWjh7Bh3rKoyBkNtqI69LUkWCr7wp9IRDIaXSQPB6j9In2/etYh6bktgJmYLrT7
+	 G+K+i+78LVfCzPjVrZZlJNXpczPmZTr0YZe0yV1Lg8qge9m84gCf89ERVbLbekFebe4A3
+	 QRGoIBW0c8zwPzCRiREuySW1c7otU4z2RrMs09C96J5oxUMCzpEoCt78Bgl5aDjkAbVHF
+	 2Ixv/+rQw1ZtOHlBQfytMsBsPgPOmL9h3URDsUzQIIqw9BAGF5KcR5JToKyfZqeSUVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896508;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rEmkU7LWt1TDooge5AXB1FMPxQDnKp3a2oWVpayUCTQ=;
-	b=lKfWvSh8ctzZxBGDod/xPNytdcaVaDLSODzch5YhS0t1d5HB+IMt+8gg2BqIAO2HdtTq
-	 jDykdnEUDrlAIxdGayijKnlrZqPY405zO7/A/cI2X7oHRFEFpbXg0pzYjYp9/AEJgOQ0g
-	 TKOr0nEFF7L00QAkvM94DZ3RpJtJfLdN+hC66EAsfSUOWSecG0/p5zYS+FodyFyHoV5dB
-	 ZR/lGDzGDsIeOShn317XWagyc40ZiFHHqVyk8hmFVPpcLxOcDXSNcw1TpdPbERM9alLzK
-	 O+ld9VEmgEwqK6g7TPXNLvSIXz4qhCUPXdCGtvhNwd8JuAcXBpgx59Eg6q41uCoj29Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896511;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=RQdtoQ9bZVFJ9n6BH+Ad15Uc+TE8Wh99EZNQp0WuYOE=;
+	b=rpotpUcgGaeVeCAoMXXNpS0GOIxn9uVuKaas11/2GoqcYbnAlF7zkwSnHKSpEl8EBz0Z
+	 ptfgK+my9cxqAv/UF+vV0b/6EbVr4/N1h3JeKSlt6T+zFtH/rZjWSFh0l8vJks9ZibDV6
+	 MIgHpHHVM7MCLS6byYK/g56B9GG9cjutNPdr3GC/KcdtJ1q7pRK2KblglQhu9LF3WYEv4
+	 G+oMsESNVO0kBeQbMiP0P11YkMSm6E9aLreWVR/+KH4Y4pplZfUqo2QnSA+A1cRqpeP7e
+	 S51hrrZT7NgfOTUuw3y9fq+acdaM7iut6nCuULY9ww1R86j3B72h5RbTWlVfh5D2IbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r50OpUVh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2GNHiSV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD1C5606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:55:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ABA3606A31A;
+	Thu, 10 Dec 2026 09:55:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r50OpUVh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F07F31F0092B;
-	Thu, 10 Dec 2026 09:55:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896508;
-	bh=rEmkU7LWt1TDooge5AXB1FMPxQDnKp3a2oWVpayUCTQ=;
-	h=Subject:To:Cc:From:Date;
-	b=r50OpUVheFtb4KwZw4rT2s5t6WvjM5Z1N1QHtkGuaSgGS/IthU/iKnkKTxsB45e/W
-	 EOxXRQ0jinXAJr+psSYktjjBdm5vty2wtGcKJ7p8rr1BAnUWmAf+/U0CF8U79R9NAL
-	 bUIZZUg6e9MYOq8IdLWnV3gIjtMJLUwqpHYqHF0w=
-Subject: FAILED: patch "[PATCH] xfrm: espintcp: select receive path by skb protocol" failed to apply to 6.18-stable tree
-To: zihanx@nebusec.ai,steffen.klassert@secunet.com,vega@nebusec.ai
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 10:55:05 +0100
-Message-ID: <2026121005-remover-enunciate-01e0@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2GNHiSV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54E751F0092B;
+	Thu, 10 Dec 2026 09:55:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796896511;
+	bh=RQdtoQ9bZVFJ9n6BH+Ad15Uc+TE8Wh99EZNQp0WuYOE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=a2GNHiSVye48MeNvALdKHRwBEvm4OgfvUcs/kywY0VldgjxpsU1hv5UsiTrnD8pHH
+	 5r5XKzvIJwN3OB7VE3I4CE1s8igiCFxlE6EPXZhZkmIUfei7zSepywANWPl3e2houd
+	 nYlFt0s0LuMOo4XSIqWyoPrvUgsHyDMG0ynC5sSX95hvhg5Ef1AZnbuUCXGLu4hKpI
+	 VO3ULhRdCpSEJgghfcYOP4X5g/J39pbRYuh/1Tu7j6eykCzoTmsPTq26VRteLwwUkj
+	 3W59NTau07RQ3/lIIJlAasdhLynnoSxAet2qODJJiZbOvWmST9yTeO9tzVmimh5SS6
+	 8Ih5Ay+Y6j1AA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xbarl-00000009WYn-1ysg;
+	Thu, 10 Dec 2026 09:55:09 +0000
+Date: Thu, 10 Dec 2026 09:55:09 +0000
+Message-ID: <86wlphv4si.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: sesame_h@qq.com
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	James Morse <james.morse@arm.com>,
+	Ben Horgan <ben.horgan@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	Minhang Zhang <zhangminhang@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] KVM: arm64: Save/Restore guest DISR_EL1 whenever the host has RAS
+In-Reply-To: <20261209-kvmarm-resend-v2-20261208-v3-2-ff55f7fc1709@qq.com>
+References: <20261209-kvmarm-resend-v2-20261208-v3-0-ff55f7fc1709@qq.com>
+	<20261209-kvmarm-resend-v2-20261208-v3-2-ff55f7fc1709@qq.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -50,64 +81,100 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: sesame_h@qq.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, james.morse@arm.com, ben.horgan@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, zhangminhang@kylinos.cn, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
+On Wed, 09 Dec 2026 06:10:17 +0000,
+Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org> wrote:
+> 
+> From: Minhang Zhang <zhangminhang@kylinos.cn>
+> 
+> __sysreg_save_el2_return_state() and __sysreg_restore_el2_return_state()
+> gate the save/restore of VDISR_EL2 on ARM64_HAS_RAS_EXTN. That capability
+> is only registered when CONFIG_ARM64_RAS_EXTN is enabled. However,
+> HCR_EL2.AMO is part of HCR_GUEST_FLAGS and is set independently of that
+> configuration option. With AMO set, guest accesses to DISR_EL1 are
+> redirected to VDISR_EL2 on a RAS-capable host.
+> 
+> On such a host built with CONFIG_ARM64_RAS_EXTN=n, KVM skips saving and
+> restoring VDISR_EL2 when switching guest contexts. A value left by one
+> vCPU can therefore be observed by a subsequently scheduled vCPU on the
+> same physical CPU, including one from another VM. The guest's own
+> DISR_EL1 state is also not preserved correctly.
+> 
+> Use the host's sanitised ID_AA64PFR0_EL1.RAS field to decide whether to
+> save and restore VDISR_EL2, independently of CONFIG_ARM64_RAS_EXTN.
+> Introduce host_has_ras() and use it in both paths and ctxt_has_ras().
+> Both VHE and nVHE read id_aa64pfr0_el1_sys_val, the copy of the
+> sanitised ID register populated at KVM init time: VHE cannot call
+> read_sanitised_ftr_reg() from the world-switch path, as the cpufeature
+> lookup is neither cheap nor safe to instrument while running with the
+> KVM EL2 vector installed. Populate the copy in the common kvm_arm_init()
+> path so that it is also filled in VHE builds, where init_hyp_mode() is
+> skipped.
+> 
+> Fixes: c773ae2b3476 ("KVM: arm64: Save/Restore guest DISR_EL1")
+> Signed-off-by: Minhang Zhang <zhangminhang@kylinos.cn>
+> Cc: stable@vger.kernel.org
+> ---
+>  arch/arm64/kvm/arm.c                       | 10 +++++++++-
+>  arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 25 ++++++++++++++++++++++---
+>  2 files changed, 31 insertions(+), 4 deletions(-)
+> 
+> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> index a148e80d0aef..fc7ae86ca394 100644
+> --- a/arch/arm64/kvm/arm.c
+> +++ b/arch/arm64/kvm/arm.c
+> @@ -2835,7 +2835,6 @@ static u64 get_hyp_id_aa64pfr0_el1(void)
+>  
+>  static void kvm_hyp_init_symbols(void)
+>  {
+> -	kvm_nvhe_sym(id_aa64pfr0_el1_sys_val) = get_hyp_id_aa64pfr0_el1();
+>  	kvm_nvhe_sym(id_aa64pfr1_el1_sys_val) = read_sanitised_ftr_reg(SYS_ID_AA64PFR1_EL1);
+>  	kvm_nvhe_sym(id_aa64pfr2_el1_sys_val) = read_sanitised_ftr_reg(SYS_ID_AA64PFR2_EL1);
+>  	kvm_nvhe_sym(id_aa64isar0_el1_sys_val) = read_sanitised_ftr_reg(SYS_ID_AA64ISAR0_EL1);
+> @@ -3299,6 +3298,15 @@ static __init int kvm_arm_init(void)
+>  		return err;
+>  	}
+>  
+> +	/*
+> +	 * Populate the sanitised ID_AA64PFR0_EL1 copy for hyp code. Unlike
+> +	 * the rest of kvm_hyp_init_symbols(), this copy is also read by VHE
+> +	 * hyp code (host_has_ras()), so it must be filled in the common
+> +	 * path: init_hyp_mode() only runs when the kernel itself is not at
+> +	 * EL2.
+> +	 */
+> +	kvm_nvhe_sym(id_aa64pfr0_el1_sys_val) = get_hyp_id_aa64pfr0_el1();
+> +
+>  	if (!in_hyp_mode) {
+>  		err = init_hyp_mode();
+>  		if (err)
+> diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> index 4a008c8a696b..3f3bc0af09d6 100644
+> --- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> +++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> @@ -117,11 +117,30 @@ static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt)
+>  	return kvm_has_s1poe(kern_hyp_va(vcpu->kvm));
+>  }
+>  
+> +/*
+> + * Whether the host implements RAS is a property of the hardware, not of
+> + * CONFIG_ARM64_RAS_EXTN: ARM64_HAS_RAS_EXTN is only registered when that
+> + * config is enabled, yet HCR_EL2.AMO is set unconditionally, so VDISR_EL2
+> + * must be saved and restored whenever the host implements RAS.
 
-The patch below does not apply to the 6.18-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+VDISR_EL2 should be *discarded*, not preserved, if the guest can't
+observe FEAT_RAS being implemented. To the guest, there is no
+expectations that DISR_EL1 actually exists, and the fact that we can't
+even trap that is yet another architecture bug.
 
-To reproduce the conflict and resubmit, you may use the following commands:
+Thanks,
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
-git checkout FETCH_HEAD
-git cherry-pick -x 2803867cf3defa294710088a4663b434e12b5e93
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121005-remover-enunciate-01e0@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+	M.
 
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 2803867cf3defa294710088a4663b434e12b5e93 Mon Sep 17 00:00:00 2001
-From: Zihan Xi <zihanx@nebusec.ai>
-Date: Mon, 16 Nov 2026 15:52:29 +0000
-Subject: [PATCH] xfrm: espintcp: select receive path by skb protocol
-
-An IPv6 socket can accept an IPv4 connection through a v4-mapped
-address. Such a socket still receives IPv4 skbs, but espintcp selected
-the XFRM receive path from the socket family.
-
-Use the skb protocol when selecting the receive path so IPv4 packets are
-not passed to the IPv6 XFRM parser.
-
-Fixes: 26333c37fc28 ("xfrm: add IPv6 support for espintcp")
-Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Signed-off-by: Zihan Xi <zihanx@nebusec.ai>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-
-diff --git a/net/xfrm/espintcp.c b/net/xfrm/espintcp.c
-index 3e23900d6446..8412dc8eeed7 100644
---- a/net/xfrm/espintcp.c
-+++ b/net/xfrm/espintcp.c
-@@ -48,7 +48,7 @@ static void handle_esp(struct sk_buff *skb, struct sock *sk)
- 	}
- 	local_bh_disable();
- #if IS_ENABLED(CONFIG_IPV6)
--	if (sk->sk_family == AF_INET6)
-+	if (skb->protocol == htons(ETH_P_IPV6))
- 		xfrm6_rcv_encap(skb, IPPROTO_ESP, 0, TCP_ENCAP_ESPINTCP);
- 	else
- #endif
-
+-- 
+Without deviation from the norm, progress is not possible.
