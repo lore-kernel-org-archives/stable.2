@@ -1,51 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884008;
-	b=rAslKfTxkrMoS/Ea6hdCYh4VH0UFMO+rC/Jfj1FJ/9JpqS7rmfWkqmmdd1/mxgOmcDGI
-	 4QI7olpsBs2WheR6Mzwpt+kiZ6fc2vyfxfH4aNu2HXWXdwXi8c5ksr3twWHho8wznsfQP
-	 7VsxmAP1yWChnZtO0W7eaMc3Bl0enjnfpi3e2KbHQSrLjnByAhd1LryhELK74pH5dMSo6
-	 J6ebR1jHHaczldalmTqJF64U7SkT76Xg0nMxQtJONQjYz4gWrgJZuramB/hMcvmRpPsn6
-	 4FAAO52FW+kouyxLoTbjxw7zbJf4Siki+SM7kgnlKluVbybVX3vhF+/INAbGh2cb7NA==
+	t=1796884066;
+	b=BEN2yAP/yRSJY2fA132xeI+CSCSExVyRbJoNWDEyMhIzwk+zOR01y+1ctXOx76R3ZBj1
+	 soMAe6zLbiWzUBx7Nwxjpw//G3d33bQJzqvHxb3xEfYk8liIt1eiRXWAlkOjFTw4iRD1d
+	 mogkYbIwWP3yyUw45Yq7O+H5VAYza7M7S4yPcrFwoGcYh9Gv3guBQ+zXeZqvlaSbYnC0B
+	 /tnNA+Cj2luM/1tR8BDXozv6DM1wa5RwhKYvuyEaXGIES7nLaaP64D+vVzY54TSUJdw6/
+	 M2q6MrXMK1ek3BWKQ0T81braUmQNmThq9cC4cC0iUbw0ME7PDa7FsF+a0cXvDDtbFmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884008;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=hZTueHdySBXxOqR7/DY7cb0UO6nkbY5i1CJUNqrNkGs=;
-	b=AGOce2k6UPrRFKLMiow4rcEbV+8RUP75sYbNmQzBHMMy/AnfZ0f957MHqO5l/vWkJzhk
-	 1gQ2REhy9so0NMlrS0hySBM+TK065msV4nl7/A64iK6lPAEWdrGySfjwTG2AHkLL77OhA
-	 sFL9jyUSCFsImp0myVM7pqn7XFsF7bdxWfi8GrC+r2OSDOlmtRuFSffhp+QmsO+WoBuIV
-	 3nwr98H1CcDC6aciqr9GXaI3RTpJid+upJGbWnHb+Oskmq4mPwrxx53eWEwRR4abFSxF9
-	 LP8zXGlm1QYH8ufGoj1hjzpJ/fRfui6zaGn2ApVo9l2TdgFNsOLb4TtmzBLyQvMOqqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884066;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=cBEUXV1a1ZbGti3nGGD9cZFsPetA9ljXxUmd29/XlmI=;
+	b=0z6iSPY+QuhNBmeKVY2Q1Q2EfSCcw2hXon2NAy3mKBRzXxBCHp/5kD0JZqukD2DSfbsv
+	 +1xq0M3Mv5vqjtsppAu7dcy5q6V5Q/VR28V+oKvpXZhocOC+dGd9YgSvr9MTbZvFjQMzC
+	 wl0wOlF+OOxido+ORqYprYOuJB/BPOhW75ZPXyOOit7X55qYE2+SyXAKW9RIY8GknI4RS
+	 XsHmMdvdC/uXu9FpM93eyz7LXouUVfGg8gKTgc4ODiFz8ESzKn2f2FXyeTkLiSc8mHa8U
+	 A3be8NWJwfdGpyUCJ5kfLLjf2xLPjHDm3mNR/NaXiQWJTaXKGTBnAIBEAhjj32Z7OWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KJ1ZEf5B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=WYBrzQ7A;
+	arc=none smtp.remote-ip=185.125.188.122
+Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C48A606A323;
-	Thu, 10 Dec 2026 06:26:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC25606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 06:27:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC25606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KJ1ZEf5B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D3D01F00A04;
-	Thu, 10 Dec 2026 06:26:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796884008;
-	bh=hZTueHdySBXxOqR7/DY7cb0UO6nkbY5i1CJUNqrNkGs=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=KJ1ZEf5BGAKEkdn4yP6jGr1cWENz5anbS+FkmOWnnTuilfUH2yAtEjsimVddUKQbH
-	 WUEbc7Ntkh+KrHORWAQSp/bPg/edf6LQ65+TRyOj9ItnSTKOugOIfGMUHd6UAV9pBw
-	 7tEwh8LTkrQtWidlGyhKRd4J0/G08MQTG2WXQjpU=
-Date: Wed, 09 Dec 2026 22:26:47 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,
-	senozhatsky@chromium.org,pmladek@suse.com,muchun.song@linux.dev,
-	mhiramat@kernel.org,leon.hwang@linux.dev,lance.yang@linux.dev,
-	atomlin@atomlin.com,zhujia.zj@bytedance.com,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209115056.58598-1-zhujia.zj@bytedance.com>
-References: <20261209115056.58598-1-zhujia.zj@bytedance.com>
-Subject: + partially-revert-hung_task-dump-blocker-task-if-it-is-not-hung.patch added to mm-nonmm-unstable branch
-Message-Id: <20261210062648.0D3D01F00A04@smtp.kernel.org>
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=WYBrzQ7A
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 5D9BD3FE3E
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 06:27:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1796884058;
+	bh=cBEUXV1a1ZbGti3nGGD9cZFsPetA9ljXxUmd29/XlmI=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:In-Reply-To;
+	b=WYBrzQ7A5gTCcvxZR5QehWJEY0soLkWmCSax6ys+bc86i7ZKP3YqS2CPHn/uEkehL
+	 PjBnh+mrgeS6Y8tgfARF6pW9HNY83aXxmK/mAj3Tdg84kvZ4GZo35jWJWPV/1LOnkI
+	 XYGj/WGeoKm+vZChW46VgODagQEfIMxI/Tl3B2LU75Ur9woJm1pwugMfZqvlqbaQyd
+	 3V+FyO3H5lm+qqlmy9ywZL1kWInS0qp1DJ2yvUEsRn353ycYPR03Kbn7/jaJnEIHTe
+	 8pbDE7ZSO2STLtqIm1TvDuXi4oQzQN7ecVQKEwsfwPqkLAtsdLPE0RoLDrkZaMSHuj
+	 wDy7DVtWb4ZB2BxRbw4mng1GAeYQFx2Tgqm3yb8kwEVkewv47nkikH8v1MAQ/KpE1L
+	 2E3I54MP8+4juJ0g6lHGOJ/zvBlUDvvgvVobqXpsxPfMkAgvb5N3T7JKC4R8bwgvBA
+	 oft7HFI+Bh4RtozOHUtTJ7ULeOWpNTL1GF7E5lE9aIfBUfBZJmeafUoPe9KCmbGr0h
+	 vBc8JefNVf+pAcUmOk82kPkRMbgAA/yeFUP0HC0zSBZWzldcfSxiIXJftKtopVlJFB
+	 MyqxEqpCdwciQWVjqCw/773Gz66ivD+4uYzYNUcDfZh7m8E+D17kakBkpjqRzQgvR/
+	 zsrXRZc4GXOVxWgOzCyLIQaE=
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4748e93b0so315053a91.3
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 22:27:38 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796884056; x=1797488856;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cBEUXV1a1ZbGti3nGGD9cZFsPetA9ljXxUmd29/XlmI=;
+        b=pnO6UY1z4f/ia08sc4nFiewj00zcIEuYaQ/AlMkbn7FxR3GmGuXnaznDiteq3HNIcI
+         Ds1bxGg1mrvwxcHdZJXKkpqY+kMM8yJZx1SOjub1UbXo1s1JhGHSlnEWsIYoLcoaIbqc
+         jhwfJcTif6KTGyVxx3oCLU0VG0yQ53RSzSvsN4WAOXvxxUy+GEwwE44tPycK7uYSaGza
+         kdL6cOQfd9/6dXvHZY1E1rOWUd1ZNR+q+kzw+lriqS9Cn9MPMXCk7kIwDtFk5rdtVYks
+         dTt0Si8lLAVzBY/HibIP568RJ1x+oLzL3b16eE8NakkaUKEBMElQTqz+D+Zpp8ChedvA
+         Yx6Q==
+X-Forwarded-Encrypted: i=1; AL+hErHjsYjj4hIzKfdoL76FDVEGO8iklU60FOIxCeNZcz6Z+TGteHXitgQHBXKtpw6BRtf8p/m3Krg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHop970m6wxTY0kTnCiBNrmI8jf4uEI4l2LL3ps1wckcQ/OBDye
+	wBgolEoJ04+9AW/UxQodaPuf3h+3R5Gajhlc47TzlSfRDQmN7yRXLxMV5x+G2bQId0OxHtP0h1V
+	uHnrIcwNiaEh0eQ8VYqs82iAqmj3B3qv/zFxmqH4x6z+5YvVfSH7zRVR7gdvkIDdo02bDB9UI4w
+	==
+X-Gm-Gg: AZFdTZePoVIdKeu69LydFsulFSg9KvdfGfwLKQWvZQVo7tZV0r1Mwl94fhgmN88Fow2
+	ZL/Z+MbNJN3mjR0dMUcKmHTNNR3r51g+liFN0r4ZVMdRRpRRZxgARAM8jGlOJdk7uswV9+P1TbN
+	iJlqV1gE6oQgSgWJNRhIL/AqPfxq7P58CjmX6JZ0mlPBODnUQEWIPQkbt9+9MmPpijR8xqiy5ug
+	t7wFCLr74VNS4SEmz4Qb1fyMcEI8OQlfXIXH4fXgz7wH4LwHHV+u8VAhiGgqa0fRZufFuXKxIv+
+	9YZ5JVBDvQOVYrTOgNMNNoL3NvXt3BwGYexC2EwHlISWBq+U/DCHVfsGN1nZpk5skshxj/pLNbK
+	0KT6MLuiQyZ7S9qth3/StP6GwYoCRBFYJuwvDPsqbRqC4UaeoqKSJvl+QRHJWCCMoOUyJpv+9es
+	9WVp+HT/ZZhldrDKLe+m0W1mP2/mPVUjOgQ1nouTOFbocaGpuwPX5gejAsFCpFbLqKfgQA5C7BP
+	Odi6YS4Tw2gVVYoYG7AJR7lhB1vDk1CtwTBKaCoNado3EOJ3aK/4Wkzp6U/GeAJrsTI0ks/b6Y8
+X-Received: by 2002:a17:90b:2d50:b0:3ab:a188:b898 with SMTP id 98e67ed59e1d1-3b8703c8749mr8104211a91.2.1796884056514;
+        Wed, 09 Dec 2026 22:27:36 -0800 (PST)
+X-Received: by 2002:a17:90b:2d50:b0:3ab:a188:b898 with SMTP id 98e67ed59e1d1-3b8703c8749mr8104174a91.2.1796884056074;
+        Wed, 09 Dec 2026 22:27:36 -0800 (PST)
+Received: from localhost (2001-b011-2008-63d2-e2ad-839c-8d60-1b1f.dynamic-ip6.hinet.net. [2001:b011:2008:63d2:e2ad:839c:8d60:1b1f])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d35858asm2385368a91.4.2026.12.09.22.27.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 22:27:35 -0800 (PST)
+Date: Thu, 10 Dec 2026 14:27:34 +0800
+From: ChunAn Wu <an.wu@canonical.com>
+To: "Ruinskiy, Dima" <dima.ruinskiy@intel.com>, pmenzel@molgen.mpg.de
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com,
+	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH iwl-net v2] e1000e: add Dell Pro 14 systems to disable K1
+ list
+Message-ID: <axpGVq35DvkwNkBw@an-XPS-15-9520>
+References: <20261209011831.445883-1-an.wu@canonical.com>
+ <772a18fb-ba5f-4929-bf30-29f1d15218bb@intel.com>
+ <axkOu5fb0pSnve7K@an-XPS-15-9520>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,130 +115,15 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axkOu5fb0pSnve7K@an-XPS-15-9520>
 
+Hi Dima, Paul
+With the patches you provided, I got postive results from all affected platforms.
+I think we can drop this patch.
+Thank you for your patience and review.
 
-The patch titled
-     Subject: Partially revert "hung_task: dump blocker task if it is not hung"
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     partially-revert-hung_task-dump-blocker-task-if-it-is-not-hung.patch
-
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/partially-revert-hung_task-dump-blocker-task-if-it-is-not-hung.patch
-
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Jia Zhu <zhujia.zj@bytedance.com>
-Subject: Partially revert "hung_task: dump blocker task if it is not hung"
-Date: Wed, 09 Dec 2026 19:50:56 +0800
-
-This partially reverts commit 1440648c0fee ("hung_task: dump blocker
-task if it is not hung").
-
-Skipping the blocker dump in debug_show_blocker() when the blocker is
-also hung assumes the outer scan will report it later. However, if
-earlier tasks exhaust hung_task_warnings_budget first, the hung
-blocker's stack trace is never printed (~21%-60% of hung-owner scans in
-our production logs).
-
-Since non-panic per-task reports are already budgeted, always dump the
-blocker in debug_show_blocker() again, while keeping the task_is_hung()
-helper now used by check_hung_uninterruptible_tasks().
-
-[akpm@linux-foundation.org: changelog tweak, per Lance]
-Link: https://patch.msgid.link/20261209115056.58598-1-zhujia.zj@bytedance.com
-Fixes: 1440648c0fee ("hung_task: dump blocker task if it is not hung")
-Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Acked-by: Leon Hwang <leon.hwang@linux.dev>
-Reviewed-by: Aaron Tomlin <atomlin@atomlin.com>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Petr Mladek <pmladek@suse.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: <stable@vger.kernel.org>
-
- kernel/hung_task.c |   15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
-
---- a/kernel/hung_task.c~partially-revert-hung_task-dump-blocker-task-if-it-is-not-hung
-+++ a/kernel/hung_task.c
-@@ -146,7 +146,7 @@ static bool task_is_hung(struct task_str
- }
- 
- #ifdef CONFIG_DETECT_HUNG_TASK_BLOCKER
--static void debug_show_blocker(struct task_struct *task, unsigned long timeout)
-+static void debug_show_blocker(struct task_struct *task)
- {
- 	struct task_struct *g, *t;
- 	unsigned long owner, blocker, blocker_type;
-@@ -223,14 +223,12 @@ static void debug_show_blocker(struct ta
- 			       t->pid, rwsem_blocked_by);
- 			break;
- 		}
--		/* Avoid duplicated task dump, skip if the task is also hung. */
--		if (!task_is_hung(t, timeout))
--			sched_show_task(t);
-+		sched_show_task(t);
- 		return;
- 	}
- }
- #else
--static inline void debug_show_blocker(struct task_struct *task, unsigned long timeout)
-+static inline void debug_show_blocker(struct task_struct *task)
- {
- }
- #endif
-@@ -238,13 +236,12 @@ static inline void debug_show_blocker(st
- /**
-  * hung_task_info - Print diagnostic details for a hung task
-  * @t: Pointer to the detected hung task.
-- * @timeout: Timeout threshold for detecting hung tasks
-  * @this_round_count: Count of hung tasks detected in the current iteration
-  *
-  * Print structured information about the specified hung task, if warnings
-  * are enabled or if the panic batch threshold is exceeded.
-  */
--static void hung_task_info(struct task_struct *t, unsigned long timeout,
-+static void hung_task_info(struct task_struct *t,
- 			   unsigned long this_round_count)
- {
- 	trace_sched_process_hang(t);
-@@ -274,7 +271,7 @@ static void hung_task_info(struct task_s
- 		pr_err("\"echo 0 > /proc/sys/kernel/hung_task_timeout_secs\""
- 			" disables this message.\n");
- 		sched_show_task(t);
--		debug_show_blocker(t, timeout);
-+		debug_show_blocker(t);
- 
- 		if (!hung_task_warnings_budget && !hung_task_call_panic)
- 			pr_info("hung_task: further per-task details suppressed until warning budget is reset (see sysctl kernel.hung_task_warnings)\n");
-@@ -351,7 +348,7 @@ static void check_hung_uninterruptible_t
- 			 */
- 			atomic_long_inc(&sysctl_hung_task_detect_count);
- 			this_round_count++;
--			hung_task_info(t, timeout, this_round_count);
-+			hung_task_info(t, this_round_count);
- 		}
- 	}
-  unlock:
-_
-
-Patches currently in -mm which might be from zhujia.zj@bytedance.com are
-
-partially-revert-hung_task-dump-blocker-task-if-it-is-not-hung.patch
-
+BR
+  An
