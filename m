@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917029;
-	b=o/JdRn1uPO1CGQZwKhtfeQgdJmybgBsRCw3w0uWnuuS4LXimo/FOTDyJWM9MelsVOCWA
-	 3Vh3BWMjpeWm1uB3/vvARD1Ms11/Q8Cwn8oBzT3wbB/PePxp+cAZFywAdEy99tzNVeXW0
-	 xXoRRs4X8hvM4vKgFGQK82Ph6gLSyAVJD64cPOAp2pU8NWbT2CEz4r3BGk6N587UV/ucS
-	 0lDJFIxeqEfMoW5sCco4g/dRrKHjW0819zjBEBp8t2z+AkUAUC3YEKN6kghUUIVatzERL
-	 QFxx2Bz270BQ4TFH8nxJxA9ZZkg9mS/r+YZ0pWC8bfEE77vidAUGivn8JmvlDMZKJuQ==
+	t=1796917030;
+	b=F5vhRdlgXfSYyMgJf67W6TyxqBo9xIbQboyeQ7mFzHpPMRds4cC/1YP/guCPhFryr+dT
+	 gYq0jpCPOtUjjCN2CCeXP6FBMrzsY058zG0CZY9fGNLYVP7DlS5oiJmMq/Mgigm02HWW+
+	 ofIMqK8HD3kW6nghCAjGYP60MEqFxuUuyWWRUbpAtrM4ysX9BTjOERRmAUVE21WPZo24d
+	 gPG3X7XiAcCe20X+njzk7Q4fhXwuI0p5SLEVYVTYgO3H4cgpaiUnmeXbGjkj6rZZtWgJS
+	 Yps6xB8fN6b+KL1uRVTW8KGz9j10pdfQZD4FnBlY0jEkC4EWFXjGyrAcNWc5UvQA4sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917030;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=AwsN5bpfW6uoT2A91lo0JN2uOfhh7vyDPRXN9klK4zw=;
-	b=m6/tqqELHdz4gpfkjPHYBCd0FT6EWblx/cR7u9AdD3FTUiGrcqbSXnJ3E75dCc4UNltA
-	 nXfgO8XerOINMr6PKUN23sw4MBMI+fsi6JlXY+EnsbG/WnG60tFNUkrvpbpJYcw6tG5sH
-	 IFZFPyd4oxt3QXCvg12tpD1fCSxBHd1omKHMRMUK4VBZDmVwuxp6Pd3FyVb7L3AEAAvvl
-	 fGlEoH4Ar1xA/rFdzfKawGGV0D+2V4I7tDY5YeECOK99Ux5Zh6Apnbb/zwuMJwlSR9OC4
-	 TTrPYEaM5USmoMnskFHbMaZWxzKhKCNcmS1dAeSNGptEPdqTwm2C6IqOSbWwVb/JuWw==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bLVm2wjh7RzdrwAuPk1b9fajqBhBHMXOKb8/7+Hhbi8=;
+	b=vBfvYEE+tzs7bZAkZwdxtNLzrc1492zCcaYTrJE6zygXWI0lsT1pWM74HIraF/UcCr8E
+	 rBfGlz9uQBzxw9J708nV/bAkqdNGbcGcY2on5/qdPaVwA0Mfi7DscxrescoFYCygUYmPy
+	 3UJFMzcRqu/KWY9aGpAWbxOyVffsiKGlhC7lrPb805J0YLZvOHgLXBjXPoNe8GKbkeLuN
+	 CHLQSleLMpN3wLD5ZbDtT4GgB4X3x37ov65Gr5As9sY6OkCvSPtyKcu8lJUl0pScU8myS
+	 mtX7idRdmMXt940Kf+eCN14Se6kAyvblx8b5M+3OzCMdg+kvyGCi6nRYatxJezEKj7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcdQqULl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RHJN5yyT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09254606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:37:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31594606A329;
+	Thu, 10 Dec 2026 15:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcdQqULl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 377C51F00A07;
-	Thu, 10 Dec 2026 15:37:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796917028;
-	bh=AwsN5bpfW6uoT2A91lo0JN2uOfhh7vyDPRXN9klK4zw=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RHJN5yyT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7161C1F00A11;
+	Thu, 10 Dec 2026 15:37:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796917030;
+	bh=bLVm2wjh7RzdrwAuPk1b9fajqBhBHMXOKb8/7+Hhbi8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dcdQqULlItFdwgTLBFVmPcGU8jA3HCL8JZI7ZyZbXDaYVNumX94Jfm2RRjXEpyhK1
-	 yv3kS1AXnBTnBviRPt+5ObL1P+t511EI2LSFllOhQ6aoT03RjWbquglLUggte/ghhX
-	 LA9/ftJR1c11gbuGJ+xlwyKnulK66mfCHr3RTRc7hVIy/zFSw0J1vSYlb6Y/EvHlBp
-	 Oj8YSPr5IsUYM2f2BWkaexHypxhnFIUjOzjC+/WYBqG0S+zrcET+Apf9Zs+jEnnebz
-	 3bAgGXMKBXiWD0Y5Z9txGXB7vcju0x3zHwyKHzYTvuLJ57yt2zvTBDEadWUmTw5JKO
-	 cC+V2L3YWbq9w==
-From: Sasha Levin <sashal@kernel.org>
+	b=RHJN5yyTR1SyUFBuDrTxNaEsbP19qqcU7sHQ8g40p2hSZhrwlWedXHzAFlNWTVbLd
+	 G4ZTQSAqgmc5NbPS6YMIMt2SygtBWYAKl6n5TESydQLbwFNhM7LszXBy/7wV+Ly2bF
+	 Kqf+27cvHe3bUCyCoK4N5JQrM/QFjtzSYX8qRWCA=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Zhiling Zou <zhilinz@nebusec.ai>,
-	Vega <vega@nebusec.ai>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] xfrm: ipcomp: account full fragment pages in truesize
-Date: Thu, 10 Dec 2026 10:37:07 -0500
-Message-ID: <20261210153644.3479426-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121034-congenial-obituary-eb49@gregkh>
-References: <2026121034-congenial-obituary-eb49@gregkh>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Zhu Jun <zhujun2@cmss.chinamobile.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Subject: [PATCH 6.1 085/443] tools/bootconfig: Report initrd append failures
+Date: Thu, 10 Dec 2026 14:34:48 +0100
+Message-ID: <20261210134022.236332474@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,47 +63,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Zhiling Zou <zhilinz@nebusec.ai>
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 66a8ea84d849423c832910f3be3cabe1f2dd0d56 ]
+------------------
 
-ipcomp_post_acomp() allocates order-0 pages for decompressed skb
-fragments, but on input charges truesize by the decompressed byte count.
-When the output ends partway through a page, the unused tail of its final
-page is not accounted to the receiving socket. Repeated IPComp packets
-can therefore retain more memory than the socket receive-memory limits
-charge.
+From: Zhu Jun <zhujun2@cmss.chinamobile.com>
 
-Round the decompressed length up to page size when charging input skb
-truesize, matching the pages attached to the skb. Leave output accounting
-unchanged.
+commit 56bb11fe6aacc7666938e8e6765b44aa0cf1fcdd upstream.
 
-Fixes: 7d7e5a60c62e ("ipsec: ipcomp - Decompress into frags if necessary")
+The signed return value of write() is compared against a size_t.
+A negative return becomes an unsigned value and bypasses the error
+path, so applying a bootconfig can claim success without appending
+it. Check for a negative return before comparing the byte count.
+
+Link: https://lore.kernel.org/all/20261120061917.98169-1-zhujun2@cmss.chinamobile.com/
+
+Fixes: a995e6bc0524 ("tools/bootconfig: Fix to check the write failure correctly")
 Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Link: https://bugtracker.nebusec.ai/f/13830
-Assisted-by: LLM
-Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-[ sashal: Replaced the single PAGE_ALIGN(dlen) charge in ipcomp_post_acomp() with a PAGE_SIZE charge per fragment in ipcomp_decompress(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Zhu Jun <zhujun2@cmss.chinamobile.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/xfrm/xfrm_ipcomp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/bootconfig/main.c |   16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/net/xfrm/xfrm_ipcomp.c b/net/xfrm/xfrm_ipcomp.c
-index 7471f22a08ad2..2e09674cd0e6f 100644
---- a/net/xfrm/xfrm_ipcomp.c
-+++ b/net/xfrm/xfrm_ipcomp.c
-@@ -84,7 +84,7 @@ static int ipcomp_decompress(struct xfrm_state *x, struct sk_buff *skb)
- 		skb_frag_size_set(frag, len);
- 		memcpy(skb_frag_address(frag), scratch, len);
+--- a/tools/bootconfig/main.c
++++ b/tools/bootconfig/main.c
+@@ -481,14 +481,16 @@ static int apply_xbc(const char *path, c
+ 	total_size = p - data;
  
--		skb->truesize += len;
-+		skb->truesize += PAGE_SIZE;
- 		skb->data_len += len;
- 		skb->len += len;
+ 	ret = write(fd, data, total_size);
+-	if (ret < total_size) {
+-		if (ret < 0)
+-			ret = -errno;
++	if (ret < 0) {
++		ret = -errno;
+ 		pr_err("Failed to apply a boot config: %d\n", ret);
+-		if (ret >= 0)
+-			goto out_rollback;
+-	} else
+-		ret = 0;
++		goto out;
++	}
++	if ((size_t)ret != total_size) {
++		pr_err("Failed to apply a boot config: %d\n", ret);
++		goto out_rollback;
++	}
++	ret = 0;
  
--- 
-2.53.0
+ out:
+ 	close(fd);
+
 
