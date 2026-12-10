@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916160;
-	b=Ng6XwBqB4tHYAavMEqYFkTvTXP/ISll7ixGjVaCu4hd3hkU6k3f579j79cQdw9f7lEPz
-	 FNoBfgih4wxTni/dwi0UPi5At4nAa16rBJ3Y9MMotpVEBYQ7wybCCG8Nb3Z5JCT6Aq2kv
-	 P+rz5s6e/xjcitb8F5JqXflJKit+gkZjss86Lp0lSqCrdijLmv7utyW+FywyZkGR4QIM/
-	 8rZhusclXm/4eS32EcNSjqkJ06DR2oCXy5tuiF5KEhoU0BbAvIsqpUDs+a8oRnwX0GsXB
-	 bHC+2T5buspGOsS0qiGfy158iDEgt09EcOcvvbvnB2KvVU8oV5DspOqkOnA8XJ/l+cw==
+	t=1796916166;
+	b=uIyv+6IXkn9EJtMsWrvSoD6NUlFWETU9QSNZuapJlzYUCjLcnuHb3BK7CNI0/CWqMxyA
+	 kJu4ZCD9o4FZWQ15wNjUNvyZV20k53z1fhhZqktiyE66lRBEgtFczSkVWBebr9EsDyxDs
+	 81fDGWK4XNNJSwGINBnaqBrJpe8GPxEYdALZUHq5hx68ETe6/fF3zIek1dxbKOPEw8kHc
+	 AkxDhh0xyWAR5YgDtuMjEb0Va/U83jLtF1yBMOQGn5PitV6skSYGkLoRsYHV3jSN1Mqel
+	 p4ZJDU4UmTMWP1gErAWIvhVtg40bRbeKl+LeuPcDVFtNpDkRbtvMUpK6iBC0H5+F7QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916166;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DX5mEGjvhTjolliLTTbaElLTSWUfStk82KzgYXlQtjI=;
-	b=gjASHuygcTrLOkkNYpNRDd2QsuiHFV9dsOXHW8uvmBYsijzO2He7eHAwQkGNGWZth+oF
-	 QU+hUWG+mL5N9KF45uo2c3GGh0N1kcqCADb+kt0fcjJOeZTgfslVIQIZtZdGlqxAmf+Gy
-	 NPAdXSsFo6ZqhRw4jR0sdRArDzqg+J9EnB5/zV/dY1CgOh8jJPr1UzgHHucnNBDpZCXVU
-	 DPE5Ic4y3MCe7dYU90eIklFTJ5FsL5wCpAk9SKVQ+TpLqbRAcd6cs6Txo3TSSZC9EvQq5
-	 0GFN1yTHrk/ThRDjSD5V5A5YhLT+KIxfYdUOJksSCSHWCJPuNwjTZNE232n2BBJIZrw==
+	bh=MNf8tqEs1kb2h1hC6YBWq/0RPv22td/FXToBw7laIHA=;
+	b=MJUN6E/jq0ZwAQBIgFS1U/2zqPhghp6tCZUEu5o5k3/AREPdjggOtRtgqdMKRp0JaDZP
+	 UH2FbqNZBswVQaVza97xADaWIXvHm5D6sPWYEfcZ46vENq4u5ctxbIGzNNdiSMz/EoGqG
+	 zRMFP+cP7QQkE4cOmoir0BihXBWsrxNb19SNG83zxd0nguq2QwAOKedXmtyEjcl0X2VZ8
+	 4bQ3Lv3hWX4KRyasTnME7ocQsxh1mYE9OkBjBWWP+5oZ8z5rVQiVOiIMo9RfW3JUmjIxe
+	 OLKAjRdiYmhMfnFdtXcvHo3inc0TlPQdgeUL+NCmf6fD03g+0ykC1icnnZTMVNB5khQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IEEh3RWt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OEmc6pvF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F0F7606A31D;
-	Thu, 10 Dec 2026 15:22:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C85F5606A6A0;
+	Thu, 10 Dec 2026 15:22:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IEEh3RWt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDFB81F0092B;
-	Thu, 10 Dec 2026 15:22:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OEmc6pvF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CA5F1F00A18;
+	Thu, 10 Dec 2026 15:22:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916160;
-	bh=DX5mEGjvhTjolliLTTbaElLTSWUfStk82KzgYXlQtjI=;
+	s=korg; t=1796916166;
+	bh=MNf8tqEs1kb2h1hC6YBWq/0RPv22td/FXToBw7laIHA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IEEh3RWthA5vcuZN6Sl4XNSEP/KIBxrNHHcvZ/pz4xbjfkwC5YdiMjntYM5GiXIpw
-	 mOIGeX/UzRluqKlUU7g0zvhBSWXkTolP/ejHqf6nvxQZ3VA55blBjnyTlbUSu51uD6
-	 JflIA3BKiLPeNuGBOn0sO3IIJfdQoQKjT14wkg8Q=
+	b=OEmc6pvF5M8F2hN0Ffa5fx53ruEVO+Pe00V7Dwq0i2QQg7tMX42aBW6nJIXiLmnh1
+	 82cqTIEG5Hz41xR1TU1bZkw6ed9UV5VkmZtu6NrP8O8WVkaKyFs5cBsuLrAv5O+EDf
+	 hELZfmKlGqgs0HaPrijCTQOh4ZQ4UWGjzUubAOts=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Timur Stukan <timur.stukan.linux@gmail.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Xingyuan Mo <hdthky0@gmail.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 282/502] bonding: fix missing down path on speed/duplex failure after FAIL->UP
-Date: Thu, 10 Dec 2026 14:37:10 +0100
-Message-ID: <20261210134030.655166370@linuxfoundation.org>
+Subject: [PATCH 6.6 284/502] netfilter: nft_set_rbtree: check catchall_sync return before queue_done
+Date: Thu, 10 Dec 2026 14:37:12 +0100
+Message-ID: <20261210134030.705312085@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,132 +68,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Timur Stukan <timur.stukan.linux@gmail.com>
+From: Xingyuan Mo <hdthky0@gmail.com>
 
-[ Upstream commit a76ab5e733b41dede6f238a691eefb4374f99f79 ]
+[ Upstream commit 1cec19d70bc282a8e7f7c42697d44046f60dc506 ]
 
-In bond_miimon_commit(), when a slave is proposed as BOND_LINK_UP but
-bond_update_speed_duplex() fails in bonding mode that needs speed/duplex
-(802.3ad, tlb, alb), the slave is set to BOND_LINK_DOWN directly. This
-bypasses bond_set_slave_link_state(), bond_miimon_link_change() and
-failover.
+nft_rbtree_gc_queue() passes the result of nft_trans_gc_catchall_sync()
+straight to nft_trans_gc_queue_sync_done(). When the catchall path flushes
+a full GC batch and nft_trans_gc_alloc() fails, catchall_sync returns
+NULL and queue_sync_done dereferences trans->net (NULL+0x10). Guard the
+call like the pipapo GC path already does.
 
-This is fine for slave that coming from BOND_LINK_BACK, which was never
-brought up and is not in use. But since commit 1899bb325149 ("bonding:
-fix state transition issue in link monitoring") the commit phase also
-handles BOND_LINK_FAIL -> BOND_LINK_UP which means a slave that is still
-in use and may be curr_active_slave.
-
-If the link recovers within downdelay and goes down again before the
-commit phase reads speed/duplex, the slave is silently marked down while
-remaining the active slave in worst cases. In alb/tlb the bond MAC stays
-on the dead port, no failover happens and TLB/RLB state is not cleaned,
-so the bond stops passing traffic until that link comes back even though
-other slaves are up. A non-active slave is affected too, in alb, RLB
-clients assigned to it are not reassigned and become unreachable.
-
-Reproduced in tlb and alb mode with miimon=100 and downdelay=10000 by
-flapping a slave within downdelay and dropping it again before commit
-(a longer delay was added between inspect and commit to make window
-wider and easier to test):
-  bond0: (slave enp0s3): link status down for interface, disabling it in 10000 ms
-  bond0: (slave enp0s3): link status up again after 3400 ms
-  bond0: (slave enp0s3): failed to get link speed/duplex
-
-procfs then shows the active slave with "MII Status: down" and "Link
-Failure Count: 0", and all traffic is lost.
-
-Fix this by dropping the loop in bond_mii_monitor() that applied all
-proposed link states before bond_miimon_commit(). bond_miimon_commit()
-now applies each state itself: UP after the speed/duplex check, as it
-already did, DOWN in the down path, and FAIL/BACK directly. So when the
-speed/duplex check runs, slave->link still holds the previous state. If
-the check fails for a slave that is FAIL or UP, take it through the
-regular down path, including failover. DOWN and BACK slaves were
-never brought up and are still just reverted to DOWN. The down path is
-moved into bond_miimon_slave_down() so both callers share it.
-
-After the fix:
-  bond0: (slave enp0s3): failed to get link speed/duplex
-  bond0: (slave enp0s3): link status definitely down, disabling slave
-  bond0: (slave enp0s4): making interface the new active one
-
-Fixes: 1899bb325149 ("bonding: fix state transition issue in link monitoring")
-Signed-off-by: Timur Stukan <timur.stukan.linux@gmail.com>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20261101150240.66292-1-timur.stukan.linux@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Used a local link_down label to reuse the existing DOWN case in bond_miimon_commit(). ]
+Fixes: 7d259f021aaa ("netfilter: nft_set_rbtree: prefer sync gc to async worker")
+Assisted-by: opencode:deepseek-v4
+Signed-off-by: Xingyuan Mo <hdthky0@gmail.com>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+[ sashal: Moved the batch finalization guard from nft_rbtree_gc_queue() to nft_rbtree_gc(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/bonding/bond_main.c | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ net/netfilter/nft_set_rbtree.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 32b3de334ec27..b428c59e885f7 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -2783,10 +2783,19 @@ static void bond_miimon_commit(struct bonding *bond)
- 		case BOND_LINK_UP:
- 			if (bond_update_speed_duplex(slave) &&
- 			    bond_needs_speed_duplex(bond)) {
--				slave->link = BOND_LINK_DOWN;
- 				if (net_ratelimit())
- 					slave_warn(bond->dev, slave->dev,
- 						   "failed to get link speed/duplex\n");
-+				/* Coming from FAIL/UP, the slave may still be
-+				 * in use and may be curr_active_slave, so take
-+				 * it through the full down path. Coming from
-+				 * DOWN/BACK, it was never brought up, so just
-+				 * revert it to DOWN.
-+				 */
-+				if (slave->link == BOND_LINK_FAIL ||
-+				    slave->link == BOND_LINK_UP)
-+					goto link_down;
-+				slave->link = BOND_LINK_DOWN;
- 				continue;
- 			}
- 			bond_set_slave_link_state(slave, BOND_LINK_UP,
-@@ -2815,6 +2824,7 @@ static void bond_miimon_commit(struct bonding *bond)
- 			continue;
+diff --git a/net/netfilter/nft_set_rbtree.c b/net/netfilter/nft_set_rbtree.c
+index 4ea4b65a4d793..1414a27e0eb65 100644
+--- a/net/netfilter/nft_set_rbtree.c
++++ b/net/netfilter/nft_set_rbtree.c
+@@ -706,7 +706,8 @@ static void nft_rbtree_gc(struct nft_set *set)
  
- 		case BOND_LINK_DOWN:
-+link_down:
- 			if (slave->link_failure_count < UINT_MAX)
- 				slave->link_failure_count++;
- 
-@@ -2837,6 +2847,7 @@ static void bond_miimon_commit(struct bonding *bond)
- 
- 		case BOND_LINK_FAIL:
- 		case BOND_LINK_BACK:
-+			bond_commit_link_state(slave, BOND_SLAVE_NOTIFY_LATER);
- 			slave_dbg(bond->dev, slave->dev, "link_new_state %d on slave\n",
- 				  slave->link_new_state);
- 			continue;
-@@ -2873,8 +2884,6 @@ static void bond_mii_monitor(struct work_struct *work)
- 	bool should_notify_peers;
- 	bool commit;
- 	unsigned long delay;
--	struct slave *slave;
--	struct list_head *iter;
- 
- 	delay = msecs_to_jiffies(bond->params.miimon);
- 
-@@ -2895,13 +2904,8 @@ static void bond_mii_monitor(struct work_struct *work)
- 			goto re_arm;
- 		}
- 
--		if (commit) {
--			bond_for_each_slave(bond, slave, iter) {
--				bond_commit_link_state(slave,
--						       BOND_SLAVE_NOTIFY_LATER);
--			}
-+		if (commit)
- 			bond_miimon_commit(bond);
--		}
- 
- 		if (bond->send_peer_notif) {
- 			bond->send_peer_notif--;
+ 	if (gc) {
+ 		gc = nft_trans_gc_catchall_sync(gc);
+-		nft_trans_gc_queue_sync_done(gc);
++		if (gc)
++			nft_trans_gc_queue_sync_done(gc);
+ 		priv->last_gc = jiffies;
+ 	}
+ }
 -- 
 2.53.0
 
