@@ -1,58 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796910667;
-	b=qo+YTERtFHXMG9L6LPoqMJmlpBhkevRLs+tfvJ3nvRUK1W4fS7D7WMOYyvNHMXv8sWqD
-	 9DFGXxsamP3HwdDBEwARcIc9i0/QUYhD2AlibD0/jcZnFZFlNOtvTaA7rbCBWuDQk29oq
-	 tQgdBAfDCYx0KQkNQ13zJzVoi+6TBn58b2PzMDtU7JfDmRGtuXhIYv0pxqBmwEoL0n8iQ
-	 rDq8ExrsL0jE4p2Hs+ltSmPLD72dxzoWJEWom1+iwK7HktdG/XFI1GvtOYdgNls08p4fA
-	 ebZUZuwwW+NT49F7Dn/IQ02jPGp9Q65bp35KnkJIF5+eItGWwgBJCMUB+4+lF90q5lg==
+	b=j95iDorDBV8TmqHAtbvDylQJT6KQ8WD+5dAytTlxmy5lORrZsmuOjrcM6xesUueOr1R4
+	 2/uyk7x5cM21DyLGDTDmYfK17pwmnKWnmVHeVUokm/t/h7879D0Cr7jJDitmGZXCFe9ON
+	 Uu659msBposEF9L57AdK/NAEae7Txxk8PbG0BEl+VqmbSK2Rvhv0VXqYXgy9Znorhq+wN
+	 U1b+4oeZ8n+cz0iHDgRRRtsR0NoKIna3EKmraiWZ/Are82CzmJuvm4X2b6Q2o8ujk4bLX
+	 jhIvKW6pxK80i9M7SMWXAT012V9I6B8yyn8GyCDcaack6W3yEBSXJHUtYYxUG83A8qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796910667;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GqArQPEmGUQ/6ssbhklM+8vEBWYxvIiXE+bbEUmFVFg=;
-	b=TI8BAx5wmuwuVq6ZCztzpLdzyMKXVOXM8Izun5RbktGyh0fKwjnKVGwu/TGoOdhiBtvB
-	 DLetpoWRd8TrtqFskifhOhKEAfjqKU8uaq0FmwcuhApegIr4Ns0gk5wXzsrtri3/d6ebO
-	 mLpboJCbQbTU6wLznkD0hkLfja1Znx7yXTtEoR3k8HHUUHyMAU08Vn/gZmyFhT/gGsXGl
-	 oMCagldWBmwdJUf52h4lcjKcS5ceFUK6FQzDEq6xKkd/7SLBXqzwqeCLLKWYKs5heb1Ku
-	 ztfxXi2YO+QYvE4wIuxIsClLAJErE/Yeh0tpJ+Yl3WID5tRQfKCt+nzJ3TTVEnfACew==
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=G0ekFmv8FQo0Vn6hLhe76sxXTY9IiqHRqKLd1JsDU34=;
+	b=wO2LGJmn64bcoz/ju5SFgdvhiMbGt78y6lpKQ7VdWek0SgG6JlpWLUgaBWdhHpPwnYED
+	 sVdrn7siK3I+bFeblsPR5hEa8MFdGPIFncHdQyY/jhI3bRZeXOvAG0NCMuoKPjICef60K
+	 CtPmzEFkrvyji+7fILTqJ7ApRE+75fpfOaplTqp/bxNa118f7baIAAcUJqwQQZQb7IPcY
+	 HIuqYGU6Bhnb05GZ71vbOchIRPeiJRIaDDMzW2G+7+lCT+bV6j5RLBmxYNeSNPVPvxX+c
+	 ITQVkWDrbHh1kgf0YE7hVymTlLUA/zqUwdXY74Eaaeb/1mzwZltpE3OJb3Z7rjgsU5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fr9GyHql;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=daXJRHNW;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EADAC606A31A;
-	Thu, 10 Dec 2026 13:51:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C5BB606A327
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:51:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C5BB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fr9GyHql
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BCEF1F0092B;
-	Thu, 10 Dec 2026 13:51:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910666;
-	bh=GqArQPEmGUQ/6ssbhklM+8vEBWYxvIiXE+bbEUmFVFg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fr9GyHqlPxbzli0elp/939JyU9XYj2JbVXfEINBG743CMmjcBfNaZsw9eEgC6G7p2
-	 4MH5vqPYh5viOs7ckYRfiAgejVBrherY+FudVhaCwpf88xkNxM5dP+cRJSpssPD61p
-	 4OBzmhcUVam2FPuBj1QTpFDogY81zYZs0SP02g88=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Simon Mikuda <simon.mikuda@streamunlimited.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 193/509] Bluetooth: hci_event: Dont keep the handle of a failed PA sync
-Date: Thu, 10 Dec 2026 14:35:40 +0100
-Message-ID: <20261210134028.486528685@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
-References: <20261210134023.226654407@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=daXJRHNW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796910667; x=1828446667;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=G0ekFmv8FQo0Vn6hLhe76sxXTY9IiqHRqKLd1JsDU34=;
+  b=daXJRHNWo+wy0mHdAD0Ct5lZrxm1K2eoElEzW/xXZ3OMeVAHtjLu00SQ
+   WePpBkox18iqbZMPigHPGRHvXP7m3aOkv6phWGN+dEp39dj23srKLM7P0
+   H0nIFhF2fJhtZc737dvBbjy1PsB1blTzn/vbh/RGxpTsmPvvZUHx5dyNU
+   B8pRK328QBwGnOFhL65gcjac+aAsIkI2duZc1gAYJ5CPbBwiPynDutnKE
+   m9KT0SlSspLiICL2I19QnIs0pwUH8VvM++e6Ku98lTBhQQ5TtMwKXrmN6
+   IYE6v4PDwx/zALMLRXPmHgQRQMqa+CI8rmlslV92XuxPaW5IeuVFRdEc+
+   g==;
+X-CSE-ConnectionGUID: xEbmUPH7SZ2KCJa2DTx6AA==
+X-CSE-MsgGUID: LlWuWdLXRPuhVnTAXkIMAw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5781308"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5781308"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:51:07 -0800
+X-CSE-ConnectionGUID: Ps38Lr+JTbyxm6uDsLRRBQ==
+X-CSE-MsgGUID: TpUEZZw5TdOyOIJFndoPYQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="16115062"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa009.jf.intel.com with ESMTP; 10 Dec 2026 05:51:05 -0800
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Matthew Brost <matthew.brost@intel.com>
+Cc: Raag Jadav <raag.jadav@intel.com>,
+	Ramesh Babu B <ramesh.babu.b@intel.com>,
+	intel-xe@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	anshuman.gupta@intel.com,
+	badal.nilawar@intel.com,
+	stable@vger.kernel.org
+Subject: [PATCH v1 2/2] drm/xe/i2c: Fix teardown race condition in xe_i2c_remove
+Date: Thu, 10 Dec 2026 14:50:58 +0100
+Message-ID: <20261210135058.977642-3-heikki.krogerus@linux.intel.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261210135058.977642-1-heikki.krogerus@linux.intel.com>
+References: <20261210135058.977642-1-heikki.krogerus@linux.intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,62 +89,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+When tearing down the I2C module, it is possible for a
+late-firing hardware interrupt to trigger and run a handler
+concurrently with the exit sequence in xe_amc_exit(). This
+results in a use-after-free condition on AMC structures.
 
-------------------
+Fix this race condition by performing the teardown in a
+strict, safe order:
+1. Turn off I2C interrupts at the hardware level with
+   xe_i2c_irq_reset().
+2. Wait for any in-flight interrupt handlers to complete
+   execution using xe_irq_synchronize_irq().
+3. Safely tear down and free the AMC structures via
+   xe_amc_exit().
 
-From: Simon Mikuda <simon.mikuda@streamunlimited.com>
-
-[ Upstream commit 3bd17f726f20fe6bbc84d60d3c8966e6605de64f ]
-
-A failed LE Periodic Advertising Sync Established still stores its invalid
-handle, and the controller gives the same value to the next sync. The
-lookup by handle finds the failed connection first, so the PA reports of
-the next broadcaster go to it and bluetoothd never lists that broadcaster
-(btmon, shortened, on a 6.18.2 based vendor kernel):
-
-    PA Sync Established: Connection Failed to be Established (0x3e)
-        Sync handle: 0, Advertiser address: 50:1E:2D:00:42:2D
-    PA Sync Established: Success
-        Sync handle: 0, Advertiser address: 50:1E:2D:A1:5F:1C
-    MGMT Device Connected: 50:1E:2D:00:42:2D
-
-Store the handle only for an established sync.
-
-Fixes: d356c924e7a3 ("Bluetooth: ISO: Handle PA sync when no BIGInfo reports are generated")
-Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reported-by: sashiko-bot <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-e2bb2e7e-d158-4981-a226-338921893668
+Fixes: f43fa4b8522b ("drm/xe/i2c: Fix the interrupt handling")
+Cc: stable@vger.kernel.org
+Signed-off-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 ---
- net/bluetooth/hci_event.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/xe/xe_i2c.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index cb4113805cc6a..3932da760701c 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -6819,7 +6819,8 @@ static void hci_le_pa_sync_established_evt(struct hci_dev *hdev, void *data,
+diff --git a/drivers/gpu/drm/xe/xe_i2c.c b/drivers/gpu/drm/xe/xe_i2c.c
+index 27784636b7b78..ad84497fb6c29 100644
+--- a/drivers/gpu/drm/xe/xe_i2c.c
++++ b/drivers/gpu/drm/xe/xe_i2c.c
+@@ -31,6 +31,7 @@
+ #include "xe_amc.h"
+ #include "xe_device.h"
+ #include "xe_i2c.h"
++#include "xe_irq.h"
+ #include "xe_mmio.h"
+ #include "xe_sriov.h"
+ #include "xe_survivability_mode.h"
+@@ -322,6 +323,7 @@ static void xe_i2c_remove(void *data)
+ 	unsigned int i;
  
- 	clear_bit(HCI_CONN_CREATE_PA_SYNC, conn->flags);
+ 	xe_i2c_irq_reset(xe);
++	xe_irq_synchronize_irq(xe);
+ 	xe_amc_exit(i2c);
  
--	conn->sync_handle = le16_to_cpu(ev->handle);
-+	if (!ev->status)
-+		conn->sync_handle = le16_to_cpu(ev->handle);
- 	conn->sid = HCI_SID_INVALID;
- 
- 	mask |= hci_proto_connect_ind(hdev, &ev->bdaddr, PA_LINK,
-@@ -6839,7 +6840,8 @@ static void hci_le_pa_sync_established_evt(struct hci_dev *hdev, void *data,
- 	if (IS_ERR(pa_sync))
- 		goto unlock;
- 
--	pa_sync->sync_handle = le16_to_cpu(ev->handle);
-+	if (!ev->status)
-+		pa_sync->sync_handle = le16_to_cpu(ev->handle);
- 
- 	if (ev->status) {
- 		set_bit(HCI_CONN_PA_SYNC_FAILED, pa_sync->flags);
+ 	/* Stop the notifier from arming the client work before teardown. */
 -- 
-2.53.0
-
-
+2.50.1
 
