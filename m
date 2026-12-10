@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911566;
-	b=g4BbignUBGgUG6vpT3PzvZ3fhLjeg0U059htWFN6Avz6NFnbjH8Za6uaq2EgvMC/qTGD
-	 w5t47d9GrdQFwPGwACQ8JS4Ppj/0DqbF0eHnhabdAONp5tFakkIBght3QnPDzlXQFH7Bg
-	 4z2+MVRlMsy/NJZo7v715jt0qwQ929e+vrXCIzdk/jN7g9tLNWEQdh5uU0QGsFWIUagag
-	 f0E4N+dxfnOt2kfKMw9qg6rm85LzNQnBvdeNEr0qtwHCNoywdm5KgLIt+jacO3dZk3vA8
-	 oGdDJIWCpAxoUOXVmZsCNRiYXBznl8Fh8OyzrX9GmTXFAvqh0/30U7MDbnNLXtiAu6g==
+	t=1796911568;
+	b=q6yEZA/DCLpaDKYRcVoMpR8Akz/OFmVwYaHAOin1ulrp8M0UQ+Ueue7mHUdBpzrOACVU
+	 ImlzgCzDp6/3z9TfkwGh+sxnH6r10LlJ1iYkBxrvo/XHqKb/whzhotmVMp9f71ZFO32gA
+	 R+R0J1saoof/um1H4nAA+p3Lo120FsJZbj2s/syiL9fpIaACQQrtlX0OqP26tQBDPnqOt
+	 IMh5edjvCYM8NsEsh9RmoozRS+FYwQVtEsMtPllwyxjDLPQYJrvE7c4HfFUQ/sOcvsK1x
+	 dhAIa0/J2JMdGRRPzvvwtD3S2GsEzgvTen6/Y5CHrrj/9KxWsvDgyNjl28dFnNi61Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911566;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RPwx9aUBh/VPexBj4aVpwHJYaZmYst1E1Vv2JwJkgcc=;
-	b=cjGv2tnRO97JUOoK19XY4dP61Sh8obihYt6vaoTbomh4kgxTjWB8faoWKVDRqFy0GMIe
-	 dvkMkSwxW3eucd6EpkkqhC3lZeEcg5UY7c0NZ67iwLS5wSmU+Mg9OBmF4CqkoZUydRlCC
-	 nU7u3sKM/myfdIN0RJMwmY9uhSZSN8I5N7hP4mpna7+olIrzZ6AuzWzLrlRYKUt5wwdqz
-	 x6VrxmMlGS4oii/vBguhb/li9AiIWR9gMO1vPem14NvsUFPsqZIXoRwe3QZUblF4reHZw
-	 g61Qa4dJRMt8ygCDEXAA8Rch9tvqzXzbjI6au8AnQ4y7pLREGcSejPm1e49JbHeHzpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911568;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9TOVVUjxjpjE4GiBDiA7Ps6vIkMMKC8/CphfhhW8cZU=;
+	b=2kQt1bTbW6zSH3ZY6fpa20jAh6LfSifPCG6ws20Fvaa2qT69YuDaw4MRQcSrCuEPfIYE
+	 wY5shjti8hYhdTgWr+NNyf1drWB7Ug5VK8I+Qz63+efpwWW2DUY9k5E/DGW7UffwPSmle
+	 9Kl2IeOcJWThLNdNJjdw7rjRyMsqr+8mfQ2EsY82QCyN1iRqNioiiF+DiMpwrdBEVyIKy
+	 jzJsA6X5/tUDW9g4kZfMTwFmVzDY0igptQdrFQSvInuZqUtn71LK27aENr/B6/GzMfDX5
+	 Sn1RmYXWD2jtiT3Z8dobNuxUlZp13Mm5lYIgbxhtQogxr2N/FYNcsjYOz1TzDOGfoYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TKLRXCtZ;
-	arc=none smtp.remote-ip=91.218.175.135
-Received: from mta0.migadu.com (out-135.mta0.migadu.com [91.218.175.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NGn7+jDt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00BA9606A690
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 14:06:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00BA9606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0CA6606C28B;
+	Thu, 10 Dec 2026 14:06:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TKLRXCtZ
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=SbFkouCs/OtwGBwCdI8vDIuUg8enVQ58iBsTUJYXLSs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796911562; v=1; x=1797516362;
- b=TKLRXCtZxX0qbGmXxjvxTwUBGT8AA+KIRqkM8u0enNDwHCX+TJLnh1spbGg/nAk8TXoXhBoK
- 2PqCvbbeOJ+aPwOcAYyEsfDFZl9pHDI7FG+FuvTWaGyN35yqjGLiIZs1dmTsHXZm+s8sZDqUYbC
- ehitXztUf8wzH3eB+/BfEmJo=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0858b47c8b779bfc;
-	Thu, 10 Dec 2026 14:06:02 +0000
-X-Mizu-Trace-ID: 0858b47c8b779bfc
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <6b867455-4ae5-4b85-abe9-378f2715c381@linux.dev>
-Date: Thu, 10 Dec 2026 14:05:57 +0000
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NGn7+jDt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5DDD1F0092B;
+	Thu, 10 Dec 2026 14:06:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796911568;
+	bh=9TOVVUjxjpjE4GiBDiA7Ps6vIkMMKC8/CphfhhW8cZU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NGn7+jDtyr/6OKkFKpg4mPc+uAS5A4vIOBrCsls+ylbu26PY00EQRCBPZuUmEGfyo
+	 SE8iwrdKCVzOolPtJ82qqRykIeiUR+DzHw6S8YPGtxHQA6hfRt9U/Rnoft3cWgyz41
+	 gJ8lC8pCu404p++gETpBoLtHm7PxZPjoChzJG5tU=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	stable@kernel.org,
+	Ijae Kim <ae878000@gmail.com>,
+	Myeonghun Pak <mhun512@gmail.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Subject: [PATCH 7.3 494/509] usb: dwc3-am62: shut down refclk on remove
+Date: Thu, 10 Dec 2026 14:40:41 +0100
+Message-ID: <20261210134036.456868984@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+References: <20261210134023.226654407@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,115 +63,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: phy: micrel: init PTP state before registering
- the PHC
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, netdev@vger.kernel.org
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, richardcochran@gmail.com, stable@vger.kernel.org
-References: <20261210125019.979393-1-yuanfuxie@stu.pku.edu.cn>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261210125019.979393-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 10/12/2026 12:50, Yuanfu Xie wrote:
-> lan8841_probe() publishes the PTP clock with ptp_clock_register() before
-> initializing part of the state its callbacks use: ptp_priv->phydev, the
-> tx queue, ptp_lock and seconds_lock are only set up after the
-> registration returns. ptp_clock_register() makes /dev/ptpN available to
-> userspace before it returns, so a clock_gettime() or ioctl() arriving in
-> that window reaches lan8841_ptp_gettime64() while ptp_priv->phydev is
-> still NULL (ptp_priv comes from a devm_kzalloc in kszphy_probe()) and
-> ptp_lock is uninitialized.
-> 
-> Trace from a v7.3 KASAN test kernel with an unmodified micrel module,
-> probed on a virtual MDIO bus. A test module held the probe thread for
-> 2 s right after ptp_clock_register() with a kretprobe and called
-> clock_gettime() on the new /dev/ptp1 from userspace in that window:
-> 
->   BUG: KASAN: null-ptr-deref in phy_write_mmd+0x2b/0x80
->   Read of size 8 at addr 00000000000004c0 by task trigger/87
->   CPU: 1 UID: 0 PID: 87 Comm: trigger Tainted: G        W  O        7.3.0 #1 PREEMPT(lazy)
->   Call Trace:
->    <TASK>
->    phy_write_mmd+0x2b/0x80
->    lan8841_ptp_gettime64+0x52/0x100 [micrel]
->    pc_clock_gettime+0x99/0xf0
->    __x64_sys_clock_gettime+0xda/0x160
->    do_syscall_64+0x116/0x5f0
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->    </TASK>
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> 
-> phy_write_mmd() reads phydev->mdio.bus at offset 0x4c0 of a NULL
-> phydev. On a kernel without KASAN the same read is an ordinary
-> NULL-pointer dereference; only a KASAN kernel was run.
-> 
-> Move skb_queue_head_init(), the phydev assignment and the two lock
-> initializations before the ptp_clock_info copy and ptp_clock_register().
-> They need only ptp_priv and phydev, both ready at that point, and need
-> no unwinding on failure, so the error paths are unchanged.
-> 
-> The ioctl paths for PTP_EXTTS and PTP_PEROUT additionally read
-> ptp_priv->ptp_clock, which this patch does not touch; it is still
-> assigned only after ptp_clock_register() returns.
-> 
-> Found by a static analysis of probe() ordering in network drivers.
-> 
-> Fixes: cafc3662ee3fe29a0027e0a947e6c6493cccaf60 ("net: micrel: Add PHC support for lan8841")
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-It has to be short format of hash, cafc3662ee3f
+------------------
 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->   drivers/net/phy/micrel.c | 12 ++++++------
->   1 file changed, 6 insertions(+), 6 deletions(-)
-> 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-> micrel module built from an unmodified v7.3 source and probed on a
-> virtual MDIO bus answering the LAN8841 PHY ID.  A test module held the
-> probe thread for 2 s right after ptp_clock_register() with a kretprobe
-> and called clock_gettime() on the new /dev/ptp1 from userspace in that
-> window, producing the report above in 3/3 runs.  With this patch applied
-> the same test gave no report in 1/1 run and clock_gettime() returned
-> normally.  checkpatch --strict is clean.  The lan8841_probe() order is
-> the same on master b83b037f934ea2bc, where the patch applies.
-> 
-> A reproducer is available privately on request.
-> 
-> diff --git a/drivers/net/phy/micrel.c b/drivers/net/phy/micrel.c
-> index ac3a12d0e088..4954e702a186 100644
-> --- a/drivers/net/phy/micrel.c
-> +++ b/drivers/net/phy/micrel.c
-> @@ -6071,6 +6071,12 @@ static int lan8841_probe(struct phy_device *phydev)
->   		p->func = PTP_PF_NONE;
->   	}
->   
-> +	/* Initialize the SW */
-> +	skb_queue_head_init(&ptp_priv->tx_queue);
-> +	ptp_priv->phydev = phydev;
-> +	mutex_init(&ptp_priv->ptp_lock);
-> +	spin_lock_init(&ptp_priv->seconds_lock);
-> +
->   	ptp_priv->ptp_clock_info = lan8841_ptp_clock_info;
->   	ptp_priv->ptp_clock_info.pin_config = ptp_priv->pin_config;
->   	ptp_priv->ptp_clock = ptp_clock_register(&ptp_priv->ptp_clock_info,
-> @@ -6084,12 +6090,6 @@ static int lan8841_probe(struct phy_device *phydev)
->   	if (!ptp_priv->ptp_clock)
->   		return 0;
->   
-> -	/* Initialize the SW */
-> -	skb_queue_head_init(&ptp_priv->tx_queue);
-> -	ptp_priv->phydev = phydev;
-> -	mutex_init(&ptp_priv->ptp_lock);
-> -	spin_lock_init(&ptp_priv->seconds_lock);
-> -
->   	ptp_priv->mii_ts.rxtstamp = lan8841_rxtstamp;
->   	ptp_priv->mii_ts.txtstamp = lan8814_txtstamp;
->   	ptp_priv->mii_ts.hwtstamp_set = lan8841_hwtstamp_set;
+From: Myeonghun Pak <mhun512@gmail.com>
 
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+commit 9fb790aeb56b91c7c8a62dcc4bb64497b52f164c upstream.
+
+dwc3_ti_remove() relies on pm_runtime_put_sync() to invoke the
+runtime-suspend callback and disable the USB2 reference clock.  The
+callback is not guaranteed to run: autosuspend may defer it, and a
+reference held by pm_runtime_forbid() keeps the usage count above zero.
+The following pm_runtime_disable() then cancels pending work while the
+clock remains enabled.
+
+Balance only the reference acquired by remove without requesting a suspend,
+then disable runtime PM to drain any operation in progress.  Disable the
+clock explicitly when the stable runtime status shows that the device was
+not already suspended.  This also handles CONFIG_PM=n, where the runtime-PM
+calls are stubs, without double-disabling the clock after a failed resume.
+
+This issue was identified during our ongoing static-analysis research while
+reviewing kernel code.
+
+Fixes: 6661befe4100 ("usb: dwc3-am62: fix module unload/reload behavior")
+Cc: stable@kernel.org
+Assisted-by: OpenAI:GPT-5.6
+Co-developed-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/CAGEsz8EXYLRxnOFOD=FxKn6QFFFTGhqDpsvs3q_dZw5dna8fTg@mail.gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ drivers/usb/dwc3/dwc3-am62.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+--- a/drivers/usb/dwc3/dwc3-am62.c
++++ b/drivers/usb/dwc3/dwc3-am62.c
+@@ -320,9 +320,11 @@ static void dwc3_ti_remove(struct platfo
+ 	reg &= ~USBSS_MODE_VALID;
+ 	dwc3_ti_writel(am62, USBSS_MODE_CONTROL, reg);
+ 
+-	pm_runtime_put_sync(dev);
++	pm_runtime_put_noidle(dev);
+ 	pm_runtime_disable(dev);
+ 	pm_runtime_dont_use_autosuspend(dev);
++	if (!pm_runtime_status_suspended(dev))
++		clk_disable_unprepare(am62->usb2_refclk);
+ 	pm_runtime_set_suspended(dev);
+ }
+ 
+
+
