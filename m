@@ -1,76 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921318;
-	b=laeZYYcON+RqtTZxpVHIQeuJJUX3OrzJhZByfrwxYUs7g2L6ojENBtgLdl3SrPhp4mdm
-	 u4xiEnKDAPFB2tuQx+TB/m6r2cISn+AYadmiXm+clFRjBXA8wmbQlhryXS6Ekkmklivjy
-	 1Zijs98JZeb0zeeC9tWwgizRjPs+UcXBspilYhdrUTknBnziCz7fe9AxV663TS3fRf9lT
-	 dAbYc5M5YNckOHov1CUH3bUqmqVQaFAoKv17tme1Du4yyd7XqvyAsfWUAmaC70CSJXelQ
-	 gddBhNfa9at/KdX4STdmUUyutNewuvyfuDiuXlaLsWbuzlY0/URQXIqCMlt9CYUfttw==
+	t=1796921353;
+	b=cNN81zBBcmbXExyft/I5MR3jxjPVjG58kd79jDVQlyHvwoeCvXLERNAeck8zRUpLbPfa
+	 sy7ganq2ip3qRQuFRfXJW/Z05FqSS4pL7WRNwtw4pzqhCE4H0H+3zd+hoF3tH9kMGcEjp
+	 9LpXUER/lJ1jzE7ESkxgpKT1l+mVEqzHb7uDNu8lBVfAWhL27qCEMsfk5uiiQaGxPA5oE
+	 WoqJCv7xvY3akcdxas2w24ooV6e1vL3+IKGJ92M8ppgwh/cNTFHQ3WOZHHkUtntsbTtNn
+	 gVBv+YAX07vNstNHueec+5B6vkqZkloQrbHj0oOBDS2o3jiTBFN1S+8fME+hIoJ/sOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921318;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=adE4JR2m17Kl4iMfy3ZQTsbLpdadT6Teuj94Pt9f9Sk=;
-	b=tmRVpEhBFWhJo4YkDj5u6NIhF6Oqg+KcdIK/KAYWDrhCp/UXUGgomfbaRftJox1FYWnb
-	 hneXMVqxDCpF15JLrvUXooWS8jnNbZI5NgJhQ9Ye7ywNpGPQfK+hM0LO618e3Jjx2Li6O
-	 Wft0AOTkELC6AkhOU3Q9QA9bht0fccTqdcZ/CEpSMiHNkdD9A3pepnun7U1SKhvD3l2Xk
-	 4k3qrtOh2DP6COCo4udTeLgZpXrYUXaZUYT6FQpLnWXhbE4Rwa0T4MPShUEiVnBk4LfW8
-	 GmYMjwMbCfkReHGifuOADhkQfe2L3BpDn031kHjIGqh9Okw6zCRdRRU4pjsfTg5oCcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921353;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TbO9Fp+KsZ/fE7ub9eSTNtkeN3yOYZ5JEc1LT+gJDLk=;
+	b=q5FBZnPZF5MCwKCE9W9u35mpW1OvieuoSHnNJiewoTWpD857WvxU8IdLEXPBNCZyaKIP
+	 GiDemvIuSXWCwtIVRtpqjvzp6sNmTprQ0gh7ovgdDTS7miZDKK2v2Fhm94ZFmyWMHVGrg
+	 gB8Br4jnTKUswcAGfbmw0qhRaOu7e7T3wcH6AIz4N8gH4Bb8zjh51HTrzEP9vPCV+vchO
+	 DVV2w4JAaSjmfIoKB0XpSSWeOwM/uFpsdWU2Q/Q7CeUv78PHgpP6hA1hfhkadpA6UCEdN
+	 GzBzXo4vE+19bHvTVsxEymv7JylZ1OClA39CDeFacQ9PavJS6XTt2NAtJHj/L/qXV6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JKEbZf8t;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=oAnU6Pme;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G+0AXp8S;
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C13D5606A6A7;
-	Thu, 10 Dec 2026 16:48:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C13D5606A6A7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E378E606A684
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:49:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E378E606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JKEbZf8t;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=oAnU6Pme
-Date: Thu, 10 Dec 2026 16:48:34 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796921315;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=adE4JR2m17Kl4iMfy3ZQTsbLpdadT6Teuj94Pt9f9Sk=;
-	b=JKEbZf8t+ty0qBzbxpHMRxQDcXcQMbGmiRK2QIRXfK03K7kG78MvhJvvVnzCzwDA1n1Q6b
-	S+otIWYPUSBCz6AEb2KEyCYzh0cYjwslNN1jCe5xf62zYqsx2pkxol/mRf7JqDaI+rJBfX
-	TtIvV73wvFLWZD8AIgk3kIAOf+/ILDX3hU0poUgvkbmEGiMPZ3t9k9A4E7W/u7fJ6855oE
-	s2aUGBMwUDElfEBld4nG2zxFkNL1BDuNXITRCDG0AJWw6FZT1TaTbhIbYR2ubwe4w0sKrx
-	f2WBVXHGGBg8uudUcGPHw9ZELi3TLLL9CYWvnhe1i7fHnkY+NUU8ktVe46zikA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796921315;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=adE4JR2m17Kl4iMfy3ZQTsbLpdadT6Teuj94Pt9f9Sk=;
-	b=oAnU6Pmer4JT6TTPNoxnooUMqoPVyJ2wT0awv5UUQK5IPe9f2lxmAyiLgkWMndw6yOwnpe
-	p0QnJyguJaBScbAA==
-From: "tip-bot2 for Sascha Bischoff" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject:
- [tip: irq/drivers] irqchip/gic-v5: Serialise ITS invalidation commands
-Cc: Sashiko AI <sashiko-bot@kernel.org>,
- Sascha Bischoff <sascha.bischoff@arm.com>, Thomas Gleixner <tglx@kernel.org>,
- Fuad Tabba <fuad.tabba@linux.dev>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
- stable@vger.kernel.org, x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261209-host_gicv5_fixes-v5-3-1adf97b363aa@arm.com>
-References: <20261209-host_gicv5_fixes-v5-3-1adf97b363aa@arm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G+0AXp8S
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b5c0d8a835so26877707b3.2
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:49:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796921351; x=1797526151; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TbO9Fp+KsZ/fE7ub9eSTNtkeN3yOYZ5JEc1LT+gJDLk=;
+        b=G+0AXp8SC/QBn4suJPAiB8V+zJOaQN4ThuCUkCFaP6wpCWzupu3ELEoE6vifTVkuZV
+         NG8UQ7tetRhW3IcfYFHw6b3MKASUnAdpu0hBT+ykqcBqQFuQTEWnmGt2GcQJKM/KfIiK
+         80vUJjTIemYA2d9bwy8rARuWM/Y7aPB5XF9I8ZZajlqMsc0NqHwn5iSSZ1pY5JUoL6s9
+         JZG+RaUzOKfousDjIoeVlYpb6QSnkBrIHE9K4ywAy+vz+IYNnoSl7tbn62v/iR9tXKAj
+         5hnUv1mJbmrJpHL1Dhjrwb8oX4JtCsQvY1QzHFNw2S+B9hhY0iPxhsYKmwwfsb2b1/Mf
+         cbtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796921351; x=1797526151;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TbO9Fp+KsZ/fE7ub9eSTNtkeN3yOYZ5JEc1LT+gJDLk=;
+        b=g2tzRjynD7cCQY4/Osn6Xe4pgXSpkLJv0iisM6xq6s410dmqQ4eKAMLN6S4cPpV3wh
+         tQc3Jwa3mxuWzG8SF9PNAnGIfFgjUVAxjb+Dsy4sAGcvZ8+LTn0xoXDJFNuJMp+sIp4w
+         sh19vdRSwQlSPwjNPCRs2Tab5C0/haX6lyUHqVMRchGTiYTlYtVqpR5z9P7beCpp0aao
+         cRLvbKGv5EM/csBNyQEzRTtzGk4qO6Bum8i3+7P7FwSXIhHixL5ba0OLCtcWm35YtNiy
+         8OQva3YLJYhlAH2bVrgHQuKjM2rpqAcFn7YjnElVcbhqFp2zGAui4ZhZ4r+6YprjFTUZ
+         26Dw==
+X-Forwarded-Encrypted: i=1; AL+hErFSRSNbpaHOvsNtD7BA9FGJt6bvq+PYIhq1d3RPSSXM9DtYpmO4cg4Agro9X3GeGWIMBjrB+Ng=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/aqRcsW3SEV5EiHADTJZr09zUiaBlQmDc7eX4azg2Yp3OHW2MD
+	yzvB6MdqmGaOlrxXCaGWGWpHoes/uaBetajqRCVeT6BbNjIhFOCIHuZN
+X-Gm-Gg: AZFdTZfCy92F9qvLPBrdv/xyY/+1/g+ql5bgNqs/MibrzKxpodLnIW44ezrGpcwJPze
+	oAX835EQB0y84rKgBj0+3qJ6yOv/I8BrzOPq6ye/LjrgDuEaYbBJL9f2cBaeTddHWzt24ot23YB
+	Pi+nJHDdz9zJgx7b1UNjq67A+AaU1DwGAB+hk3CL0VcLyJQgDzQPASEeV+CjvhMijLRtw9/boNK
+	oCtQVbfFpcuVK09a6Op5+duMkOiV49f6etW4gpHUhq+XiXy47ImKEpBbsjNpQ2XZtvCEYA8rwDs
+	tbFvbTrlOfrCwyG/yFHp4qvK+7Sz6cYN5LQqhJUHud0lTzCeA4p9MoCOh43/bWw12DOVm4zOaXa
+	gKJLqAAfNFRpZaffsZqUpE5DYI4KodEC4+11tsgTw6Key+f5yYMnmmtWyn9rnNk5kPw/jZx/apB
+	SFHAenlo33w+toXoSmNHJcMDGkzu45o+uc+fuWgS+cfVGOitySGcVJjfPfgPbmpzgWM9WKptd7+
+	M9cJ7VBepHGCPflWJ+QPJI8eKzgd3miTl9dFnYJXC8YhLI3Ttyf7te8sMhT0O/p81Hp2cSOluKR
+	sdKOL3WOb4xUNVWmaDG/tmRYOMePXZAbNmpayYI=
+X-Received: by 2002:a05:690e:4086:b0:67a:4c43:3bab with SMTP id 956f58d0204a3-6802db3ecb3mr3638330d50.60.1796921350625;
+        Thu, 10 Dec 2026 08:49:10 -0800 (PST)
+Received: from archlinux ([186.121.34.179])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802caf4b11sm3107231d50.17.2026.12.10.08.49.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:49:10 -0800 (PST)
+From: Simon Gomez Arango <simongomezarango123@gmail.com>
+To: linux-bluetooth@vger.kernel.org,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Kiran K <kiran.k@intel.com>,
+	Simon Gomez Arango <simongomezarango123@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] Bluetooth: btusb: Set HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN for Intel 3168
+Date: Thu, 10 Dec 2026 11:49:06 -0500
+Message-ID: <20261210164906.11827-1-simongomezarango123@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,101 +97,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179692131470.3158169.4245257300115564054.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-The following commit has been merged into the irq/drivers branch of tip:
+The Intel Wireless-AC 3168 (8087:0aa7, Legacy ROM 2.x revision 5.0
+build 25 week 20 2015) advertises HCI_Enhanced_Setup_Synchronous_Connection
+in its supported commands, but rejects every invocation with "Invalid HCI
+Command Parameters" (0x12). This happens for both CVSD and transparent
+(mSBC) air modes, so no SCO/eSCO link can be established and HSP/HFP
+headset microphones are unusable. Userspace (PipeWire) sees EINVAL on
+the SCO socket:
 
-Commit-ID:     bfbb30cac87760e9587c28ab2595c180612614a5
-Gitweb:        https://git.kernel.org/tip/bfbb30cac87760e9587c28ab2595c180612=
-614a5
-Author:        Sascha Bischoff <sascha.bischoff@arm.com>
-AuthorDate:    Wed, 09 Dec 2026 16:40:56=20
-Committer:     Thomas Gleixner <tglx@kernel.org>
-CommitterDate: Thu, 10 Dec 2026 16:21:01 +01:00
+  < HCI Command: Enhanced Setup Synch.. (0x01|0x003d) plen 59
+          Handle: 256
+          Transmit bandwidth: 8000
+          Receive bandwidth: 8000
+          Transmit Coding Format:
+            Codec: CVSD (0x02)
+          ...
+          Input Data Path: HCI
+          Output Data Path: HCI
+          Input Transport Unit Size: 0
+          Output Transport Unit Size: 0
+          Max latency: 10
+          Packet type: 0x0380
+          Retransmission effort: Optimize for power consumption (0x01)
+  > HCI Event: Command Status (0x0f) plen 4
+        Enhanced Setup Synchronous Connection (0x01|0x003d) ncmd 1
+          Status: Invalid HCI Command Parameters (0x12)
 
-irqchip/gic-v5: Serialise ITS invalidation commands
+The same failure occurs with the transparent coding format used for
+mSBC. The transport unit sizes are already 0 here, so commit
+3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for
+HCI data path") does not help this controller.
 
-The ITS uses the shared DIDR and EIDR registers to select the DeviceID
-and EventID to invalidate. Event invalidations for different IRQs can
-overlap, as can an event invalidation and a device invalidation. The
-per-IRQ descriptor lock does not serialise these commands, so
-concurrent writes can cause an invalidation to use the DeviceID or
-EventID set by another concurrent invalidation.
+The same headset works with this adapter on Windows, and with the legacy
+HCI_Setup_Synchronous_Connection command on Linux. Set
+HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN for this device, as is already
+done for QCA and MediaTek controllers, so the core falls back to the
+legacy command.
 
-Serialise the command register writes and STATUSR.IDLE polls for both
-invalidation paths with a per-ITS raw spinlock. Use atomic polling
-while holding the lock.
+Tested on 6.18.67 with a Soundcore Life Q30 headset: with the quirk
+set, both the CVSD and mSBC HFP profiles establish SCO and capture audio
+from the headset microphone.
 
-Fixes: 57d72196dfc8 ("irqchip/gic-v5: Add GICv5 ITS support")
-Reported-by: Sashiko AI <sashiko-bot@kernel.org>
-Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
+The failure was diagnosed (btmon trace above) and this patch drafted with
+the help of an AI coding assistant (Claude, claude-opus-5-5). I reviewed
+the change and tested the result on my hardware.
+
+Fixes: b2af264ad3af ("Bluetooth: Add support for HCI_Enhanced_Setup_Synchronous_Connection command")
 Cc: stable@vger.kernel.org
-Link: https://sashiko.dev/#/patchset/20261016155741.979985-1-sascha.bischoff@=
-arm.com?part=3D11
-Link: https://patch.msgid.link/20261209-host_gicv5_fixes-v5-3-1adf97b363aa@ar=
-m.com
+Signed-off-by: Simon Gomez Arango <simongomezarango123@gmail.com>
 ---
- drivers/irqchip/irq-gic-v5-its.c |  9 +++++++++
- 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/irqchip/irq-gic-v5-its.c b/drivers/irqchip/irq-gic-v5-it=
-s.c
-index 28e39b0..6d98f3d 100644
---- a/drivers/irqchip/irq-gic-v5-its.c
-+++ b/drivers/irqchip/irq-gic-v5-its.c
-@@ -16,6 +16,7 @@
- #include <linux/of_address.h>
- #include <linux/of_irq.h>
- #include <linux/slab.h>
-+#include <linux/spinlock.h>
-=20
- #include <linux/irqchip.h>
- #include <linux/irqchip/arm-gic-v5.h>
-@@ -28,6 +29,8 @@
- struct gicv5_its_chip_data {
- 	struct	xarray			its_devices;
- 	struct	mutex			dev_alloc_lock;
-+	/* Event and device invalidation commands share DIDR. */
-+	raw_spinlock_t			inv_lock;
- 	struct	fwnode_handle		*fwnode;
- 	struct gicv5_its_devtab_cfg	devtab_cfgr;
- 	void	__iomem			*its_base;
-@@ -129,6 +132,8 @@ static int gicv5_its_itt_cache_inv(struct gicv5_its_chip_=
-data *its, u32 device_i
- 	eidr =3D FIELD_PREP(GICV5_ITS_EIDR_EVENTID, event_id);
- 	eventr =3D FIELD_PREP(GICV5_ITS_INV_EVENTR_I, 0x1);
-=20
-+	guard(raw_spinlock_irqsave)(&its->inv_lock);
+Notes:
+    Testing note: the identical quirk was tested as an out-of-tree btusb build on
+    6.18.67 (Arch linux-lts), where it fixes SCO for both CVSD and mSBC. This
+    exact patch against bluetooth-next has not been build-tested locally; it
+    only touches the Intel quirks table and probe flags in btusb_main.c.
+
+ drivers/bluetooth/btusb_main.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index c18844e..1747ee3 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -70,6 +70,7 @@ static struct usb_driver btusb_driver;
+ #define BTUSB_INTEL_NO_WBS_SUPPORT	BIT(26)
+ #define BTUSB_ACTIONS_SEMI		BIT(27)
+ #define BTUSB_BARROT			BIT(28)
++#define BTUSB_INTEL_BROKEN_ENH_SCO	BIT(29)
+ #define BTUSB_QUALCOMM			BIT(30)
+ 
+ static const struct usb_device_id btusb_table[] = {
+@@ -530,7 +531,8 @@ static const struct usb_device_id quirks_table[] = {
+ 						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED },
+ 	{ USB_DEVICE(0x8087, 0x0a2b), .driver_info = BTUSB_INTEL_COMBINED },
+ 	{ USB_DEVICE(0x8087, 0x0aa7), .driver_info = BTUSB_INTEL_COMBINED |
+-						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED },
++						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED |
++						     BTUSB_INTEL_BROKEN_ENH_SCO },
+ 	{ USB_DEVICE(0x8087, 0x0aaa), .driver_info = BTUSB_INTEL_COMBINED },
+ 
+ 	/* Other Intel Bluetooth devices */
+@@ -4628,6 +4630,10 @@ static int btusb_probe(struct usb_interface *intf,
+ 
+ 		if (id->driver_info & BTUSB_INTEL_BROKEN_SHUTDOWN_LED)
+ 			btintel_set_flag(hdev, INTEL_BROKEN_SHUTDOWN_LED);
 +
- 	its_writeq_relaxed(its, didr, GICV5_ITS_DIDR);
- 	its_writel_relaxed(its, eidr, GICV5_ITS_EIDR);
- 	its_writel_relaxed(its, eventr, GICV5_ITS_INV_EVENTR);
-@@ -371,6 +376,9 @@ static int gicv5_its_device_cache_inv(struct gicv5_its_ch=
-ip_data *its,
- 		  FIELD_PREP(GICV5_ITS_INV_DEVICER_EVENTID_BITS,
- 			     its_dev->itt_cfg.event_id_bits)	|
- 		  FIELD_PREP(GICV5_ITS_INV_DEVICER_L1, 0x0);
-+
-+	guard(raw_spinlock_irqsave)(&its->inv_lock);
-+
- 	its_writeq_relaxed(its, didr, GICV5_ITS_DIDR);
- 	its_writel_relaxed(its, devicer, GICV5_ITS_INV_DEVICER);
-=20
-@@ -1112,6 +1120,7 @@ static int __init gicv5_its_init_bases(void __iomem *it=
-s_base, struct fwnode_han
- 		return -ENOMEM;
-=20
- 	mutex_init(&its_node->dev_alloc_lock);
-+	raw_spin_lock_init(&its_node->inv_lock);
- 	xa_init(&its_node->its_devices);
- 	its_node->fwnode =3D handle;
- 	its_node->its_base =3D its_base;
++		if (id->driver_info & BTUSB_INTEL_BROKEN_ENH_SCO)
++			hci_set_quirk(hdev,
++				      HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN);
+ 	}
+ 
+ 	if (id->driver_info & BTUSB_MARVELL)
+-- 
+2.56.1
+
