@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916157;
-	b=bIB4vjm+/R3wbZgoTOCM8I1aX+Yx0curLSGAsgRNHhLWPfi03c8mkxLFFl5Aw/Exd8Ia
-	 u/050q1qtVSBIQeMwiAH7cHze8YP5PjeoSXNNz32i8k0hN8bxIF/oCK0m20mU7sYU3Rmm
-	 CYWruoDLtzRuf4jIkkRL5lsxvxo1chP9FRQxSN9Lv9NbhePrLRFjd5WNZzCd3OqI+dm2x
-	 j4HuvGP5MjTEUiYt5OeQQ9WrFo/I3oTfuVZiYA3MPSPIJKrY8ULyYh1mxBCnT5YOqkn4u
-	 5cn2DPSX9NTBWRDtK4zjU/5MgXuc26lWCy7oTo/FLAHnypxmM/7+pXOY5W3C6CbEMdQ==
+	t=1796916163;
+	b=mHm24hms9qWccLd49GKy1RcjAXG5UwL5i8a+9a+ucP5kKRRmGdpZLdOWToRU/hcmPtB8
+	 YJ48OIHSp+KUpSRi4b5F2M1PN8pNq8HzMYG+khfGiI+ABgTCX+DF0QnockVWQVWuzMosq
+	 0g6WzZv56vYwFXgYwZ0b8hl1wtulzTw1UVSj9rRsZ6gLPFhLRhP4eZUovs58Zgq0DkMFB
+	 /Wt2IRGiS+WNY4KjNwaxHawrYz9OBVF18guH2DD96tA1/DMf2futqzRuw4dK0q2IpRuc3
+	 WxiGvYKUpY1dGT8jZRM8lF5u4EhkazzUDnlnTWZFJvrla+gbbU2YrTYXD45BcM91OCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916163;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MY3v9cTyPG6zWXdFMFQMCt3CnO6Epe2Dzi+kzbGEjho=;
-	b=J3KTi+BkAgiZwmKEQI8911gQVqiExQtt0FA1Dhp1ABacdikqs+F966XDVeWsxzCstcy6
-	 VuxpICKoeOA9DdsadDNxLXvbtGBxbCXvoDuvMqs4VFej66Dv0KYnA0vbxdd5/KLoKv/ZZ
-	 uCnDnAXEhe9AhwZh/owu5fc3JiMNYazQilQk0WmOpqwSKf9VgtYDg7WWL+bqjTHD9ogJu
-	 TjhGdDnC00xNm4p7HeCas4IPioW22LU1Oqwx2sQ6wHQDYzZpmv7H4q37hiMzeHsTzczGG
-	 Q1d5p7hXCzrFJZ5WLUL5D9hVXEH0F5yibWqMaEfI3/DcUEM0gJhOtV/I1mIHsOBAVtw==
+	bh=oxv+373ha/T1B11QFQkfXghs3ACumEqxULy4oFt4LpM=;
+	b=RAmeSgSPefrE4vANfkh+Wh146E7hR2i3Wm5Q2EZfer37vFSWdDjtJ0YnZ60Iz3ovaq6j
+	 wRKMC4ulo10H7+PME+MhyCydCTpiNaDoSKWCua0NwOfQeKLj+zChvSFoU4yfoy35cw5U+
+	 QJZMH6X2sPuxQ0oPtQ2IzgXFxsC5zK4+pKEP4MW7t9fZYw3v3yPxXW0NmQa8+jKxqENLz
+	 P/gqYveJBDmCuRcpKLfhJ2bwS9y+nzqDIWL/6w34Fx8jwGi0ONNmcxoQuUxV0kd/CGp+2
+	 oUIEywmanPnUuOXm5sRCABxnFxfoa1Jmu5Wo7kE3M+6Fv3VpRe0HPlkTdWtEzk4VjDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="okMDUh/l";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fy3iuN5X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 920EA606A329;
-	Thu, 10 Dec 2026 15:22:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C96606A32E;
+	Thu, 10 Dec 2026 15:22:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=okMDUh/l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7AE51F0092B;
-	Thu, 10 Dec 2026 15:22:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fy3iuN5X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26B81F00936;
+	Thu, 10 Dec 2026 15:22:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916157;
-	bh=MY3v9cTyPG6zWXdFMFQMCt3CnO6Epe2Dzi+kzbGEjho=;
+	s=korg; t=1796916163;
+	bh=oxv+373ha/T1B11QFQkfXghs3ACumEqxULy4oFt4LpM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=okMDUh/lQxoiscEiXA8hBwgrHJflZ5HHiVye4o1yu9GEOWjfWYFDUhnvTqM4BrJt0
-	 fh94NiA6AUD/6dhyxQ4FnT8gQbivwaf9NgUoHL0QVPQq4f1jwpPWy1bz6oziqcKrMq
-	 dE5aXD2HAX3BaY3x1r+cF93LtaXxGTRh7fXPXp4s=
+	b=Fy3iuN5XtmhqFlZy3uDKq8FxkzFYsxl4YTIvB+qbousrlU0VXDy43ueJvgi+499yz
+	 lrDNi10/Z7YIKqE1DwIATLgfW1biDZJRy5P12fI+RcO1vKdPA0R3oXcsu5xBkFH+pu
+	 7m0SPs8dK3EwIPE+Ijc5LOVFOJipAUydrksvTg68=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shivam Madlani <shivammadlani5@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 281/502] ALSA: hda/realtek: Fix mute and mic-mute LEDs for HP OmniBook 7
-Date: Thu, 10 Dec 2026 14:37:09 +0100
-Message-ID: <20261210134030.630070259@linuxfoundation.org>
+Subject: [PATCH 6.6 283/502] net: stmmac: set XDP metadata length on the page_pool RX path
+Date: Thu, 10 Dec 2026 14:37:11 +0100
+Message-ID: <20261210134030.680019766@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,65 +71,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shivam Madlani <shivammadlani5@gmail.com>
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
-[ Upstream commit 5cdee541b37c6d29a6e05cb2a875a365cfbcf520 ]
+[ Upstream commit 6d9b7c85af57305ec2bd5907124478867edcc60b ]
 
-The HP OmniBook 7 Laptop 14-fr0xxx (PCI SSID 103c:8e3b) uses an ALC245
-codec with CS35L41 amplifiers. The existing quirk
-ALC287_FIXUP_CS35L41_I2C_2 does not configure the speaker mute or
-mic-mute LEDs, leaving them non-functional.
+stmmac_rx() initializes the XDP buffer with the metadata area valid, so
+an XDP program can reserve metadata with bpf_xdp_adjust_meta() and write
+it in [xdp->data_meta, xdp->data), for example to export the RX hardware
+timestamp obtained from the metadata kfunc. When such a frame is passed
+to the stack, the skb is built in place around the same page with
+napi_build_skb(), but skb_metadata_set() is never called.
 
-Switch to ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED, which controls
-the speaker mute LED via COEF index 0x0b, the mic-mute LED via GPIO
-0x04, and chains to the CS35L41 amplifier setup. Also update the model
-name from the internal board codename ("HP Agusta") to the retail
-product name.
+napi_build_skb() clears skb_shared_info up to dataref, which includes
+meta_len, so skb_metadata_len() stays zero. The stack and TC BPF then see
+an empty metadata range even though the bytes are present in the skb
+headroom. The AF_XDP zero-copy path already records the length in
+stmmac_construct_skb_zc().
 
-Fixes: 7150d57c370f ("ALSA: hda/realtek: Add support for HP Agusta using CS35L41 HDA")
-Signed-off-by: Shivam Madlani <shivammadlani5@gmail.com>
-Link: https://patch.msgid.link/20261101143818.17714-1-shivammadlani5@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-[ sashal: Adapted the quirk to the monolithic Realtek driver by chaining existing LED and amplifier handlers into the missing combined fixup. ]
+Record the metadata length after reserving the headroom and adding the
+frame data. No copy is needed because the skb is built over the buffer the
+XDP program wrote to. With the length recorded, the software VLAN
+stripping path can move the metadata together with the MAC header, as it
+already does for zero-copy frames.
+
+Fixes: e3f9c3e34840 ("net: stmmac: add Rx HWTS metadata to XDP receive pkt")
+Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Link: https://patch.msgid.link/20261102-stmmac_meatada_pp_path-v1-1-d93cc4f9a864@oss.qualcomm.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Extended the fresh skb allocation and copy to include metadata from xdp.data_meta, reserving the copied prefix as headroom. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/hda/patch_realtek.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index f3b15987abcce..adfa7168ea494 100644
---- a/sound/pci/hda/patch_realtek.c
-+++ b/sound/pci/hda/patch_realtek.c
-@@ -7673,6 +7673,7 @@ enum {
- 	ALC2XX_FIXUP_HEADSET_MIC,
- 	ALC289_FIXUP_DELL_CS35L41_SPI_2,
- 	ALC294_FIXUP_CS35L41_I2C_2,
-+	ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED,
- };
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 432bbac1f9fa6..c1ac7f0602d25 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -5521,10 +5521,12 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 		}
  
- /* A special fixup for Lenovo C940 and Yoga Duet 7;
-@@ -9977,6 +9978,12 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = cs35l41_fixup_i2c_two,
- 	},
-+	[ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = cs35l41_fixup_i2c_two,
-+		.chained_before = true,
-+		.chain_id = ALC245_FIXUP_HP_X360_MUTE_LEDS,
-+	},
- };
+ 		if (!skb) {
++			unsigned int metasize = ctx.xdp.data - ctx.xdp.data_meta;
++
+ 			/* XDP program may expand or reduce tail */
+ 			buf1_len = ctx.xdp.data_end - ctx.xdp.data;
  
- static const struct hda_quirk alc269_fixup_tbl[] = {
-@@ -10382,7 +10389,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8e1a, "HP ZBook Firefly 14 G12A", ALC285_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8e1d, "HP ZBook X Gli 16 G12", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8e3a, "HP Agusta", ALC287_FIXUP_CS35L41_I2C_2),
--	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP Agusta", ALC287_FIXUP_CS35L41_I2C_2),
-+	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP OmniBook 7", ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
- 	SND_PCI_QUIRK(0x1043, 0x103e, "ASUS X540SA", ALC256_FIXUP_ASUS_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x103f, "ASUS TX300", ALC282_FIXUP_ASUS_TX300),
- 	SND_PCI_QUIRK(0x1043, 0x1054, "ASUS G614FH/FM/FP", ALC287_FIXUP_CS35L41_I2C_2),
+-			skb = napi_alloc_skb(&ch->rx_napi, buf1_len);
++			skb = napi_alloc_skb(&ch->rx_napi, metasize + buf1_len);
+ 			if (!skb) {
+ 				rx_dropped++;
+ 				error = 1;
+@@ -5532,8 +5534,12 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 			}
+ 
+ 			/* XDP program may adjust header */
+-			skb_copy_to_linear_data(skb, ctx.xdp.data, buf1_len);
++			skb_copy_to_linear_data(skb, ctx.xdp.data_meta,
++						metasize + buf1_len);
++			skb_reserve(skb, metasize);
+ 			skb_put(skb, buf1_len);
++			if (metasize)
++				skb_metadata_set(skb, metasize);
+ 
+ 			/* Data payload copied into SKB, page ready for recycle */
+ 			page_pool_recycle_direct(rx_q->page_pool, buf->page);
 -- 
 2.53.0
 
