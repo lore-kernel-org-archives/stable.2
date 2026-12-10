@@ -1,62 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895221;
-	b=1UpRpo1VWTkpyjuZ4UihgDzGg10dQT5j74lfuOAC7qmHUtZNtF4jTB5YxfWOmhxWebho
-	 qUGwln68uxzpO3n3OE98vFPhoVWH/CtjVFZ6ZnmK3xLfVXbTzEwyITXOrYmuMurSa5Jzn
-	 s8J08NXoGrTZtRKxMPcaJTZe4s/pRiLr+FkUqRWMJlTnreAbHVQz7rlSvzl/L8UlmpV9b
-	 YSE7w7INfVBuYJZniYCk3VM9WW5yi8di9lhwfZHUJRVRLDJVKUDDSamut2mJiChKN8moA
-	 Oa7u7cbR8N4uKEcKmg78GceQ2tJyJjEait/PGzG+nVb59PD0O+A69aLk1KDyEXVsIHA==
+	t=1796895398;
+	b=P5b22uV4NGlMGA16/cRWoXH4AVLDD9gVH+Al0aHWkLbhqqziadxUFcFBQ5a840AVSixg
+	 mszGkVQyxuWzjhoUNJGkSKVP5OH+o2BNJuGN64LZATFuVxNuMG5JP3zivaSTdUQQMbbh8
+	 /828Yf9wUyYlIykwCbzOWdn/7Acug+xF1fqJygBdzDhi334vDpnYdiu5FmpniYmhFWwok
+	 bZ2u/+ewTaRr1N7ahEcVRLSlnDe3OIe8BQ4FGr+ms139Y7zEyDBpB1LUFYB7tRR2IxmBz
+	 EkijIgDnNzClXBbI0S6LpkXBJoUhEnh7jgrKbNkPNvKwXAe/M4MsNGcky6XSGqD59JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895221;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=dpIb3umezz1RvQpZ68dIXaJyJTplAkRR24VNeKlkoJ4=;
-	b=Q7q8RqsKwhQTJJA2O/stkgXJ1WweAYHfOiH+gbXmfL+tDOeliWc1Ef5xdQaAtqZ0z71d
-	 U0srs1cpQg0tNiWnR5trNU5QBLoxUcidLzlh8Z+dQFNfatSlsdL8ItSQI57RaXbYSnj9W
-	 ZBrtdjepENpcyeVTTC8tCZpbtUREd4nPXGgJSSI4WPMzcCHw3aZFqBB5VsQaXnqeY6uTr
-	 bSOvJl4YFpjuqrkI8vGMpI6pUs7qt+rhpMrR/A4CTy5Xs0wCMGm0+0rM2LVQZLuFfHcbc
-	 w4amCRKRaaRkkNw/MhITIpmbl89WqNj7tzF5U8T3+WBXnokeMOlhlT0UYLHqGKHg1NA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895398;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DUiGTNypVUnkprObO3X2MMLOQ/qI2P8LtvOW0Ivg1RU=;
+	b=lputb6xGMSYgzqXjJWhBTKjxQ9XWMonlwjcD0GqpgDWDAk6coHcUPTw+/i4ZFIc1/tqc
+	 rTrhzmNij6aFoot2D82xJ3YQDvzpcYbDb7yHC1p7ndITOlQfISwgehiuZkaVlqN2ur7Sw
+	 tkNjG+kPTB+yP6H6KaCLJsYnTtb/iTXleZ14Vqc1oumIHKSAwSAwfuCCc5ZstkRCojkJk
+	 kgwrcennLfT1NlwanVruLrWHlKtFYNxMNmC8/J0DfToDptBZBWfW6gvoQs4jvWXUYqRy3
+	 Gy/11AAC0J3d3iyp6k3eemYf2WOre8CHsTBl4219KzWfAqck5xdLkJ774BJOkE63PAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDl6HGFV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nM4HtaL9;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2222606A31D;
-	Thu, 10 Dec 2026 09:33:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7CB606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:36:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE7CB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDl6HGFV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 855C81F00A04;
-	Thu, 10 Dec 2026 09:33:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895221;
-	bh=dpIb3umezz1RvQpZ68dIXaJyJTplAkRR24VNeKlkoJ4=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=eDl6HGFV5Xjy3yFb7v6ooieqDryEAy8ku9Do3hwWIZ+xxsEo1ArOS+zkaFCGVUOWX
-	 17VcP5MvDcqkExsYbojTk5LN8mdSLOQP0Buwtq2geL9RcLJxWm80Un69o12v4bo2hn
-	 1nhL2rzTLDa6J/X62mbTKQBoVOraAhDHdxDzwXcek1Sf1I2pqLaUkb3XsBQXjHdCct
-	 7CvJi3KaEHi6jCstX0bNohrHHgmaEAIYS3aRqSMsi5zmSrtZxE5qyFQfrdqCyZBOcm
-	 bN5Go1jKtqjlig8iGrGI8ColxmU2ZBWBdUOJIWldk/Pym1z3t6wgsHXs3RWMTFf7Cz
-	 ZASa5NYeiQ76g==
-From: Christian Brauner <brauner@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Tejun Heo <tj@kernel.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
- Chengming Zhou <zhouchengming@bytedance.com>, 
- Johannes Weiner <hannes@cmpxchg.org>, 
- Reinette Chatre <reinette.chatre@intel.com>, 
- Babu Moger <babu.moger@amd.com>, driver-core@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, 
- linux-kernel@vger.kernel.org, kernel-team@meta.com, stable@vger.kernel.org
-In-Reply-To: <20261203113949.1415267-1-shakeel.butt@linux.dev>
-References: <20261203113949.1415267-1-shakeel.butt@linux.dev>
-Subject: Re: [PATCH] kernfs: check the active count only before a node's
- first activation
-Message-Id: <20261210-feuerzeug-lieben-anfragen-1cd14c90c7e8@brauner>
-Date: Thu, 10 Dec 2026 10:33:36 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nM4HtaL9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796895398; x=1828431398;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=DUiGTNypVUnkprObO3X2MMLOQ/qI2P8LtvOW0Ivg1RU=;
+  b=nM4HtaL9BDAyxgUWu2jRWdksG4Vcgrxf5Pou3w0d2+j6TYMP+MEa855Y
+   YlHrzOBcX43cjEJh0vEjpGpDoEaEeZLOSr01KwcEL841yQv4bI0YVgB8W
+   by3mjbw0JtONLmPeQ3t8NHg38Rpk78oB6TCQV+Wz7elMO94aSyMZ4zIol
+   fh6Dd3Qqzif+ggVJV+bosjCmAXGfXFwZpfNO2ZBeGmt6xTdHk7kToIea3
+   zIZqji/zRLqR0v+s7h0RLNXsoCD8D2s9NXPYSFw9o1saZPsIfX1ZUzIx7
+   AfMF9QAXoClNVzEC9NFxCHMenwrrTddh+9xGD+nuWlM0RabFACqT2p+tx
+   w==;
+X-CSE-ConnectionGUID: 3bqHmDTsTlCpqB61cjHO8w==
+X-CSE-MsgGUID: CPMLMJ0qQIKjCUggRGXuqg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5871678"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5871678"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 01:36:37 -0800
+X-CSE-ConnectionGUID: 4VC6CjGzRK+1RwoipFsOqg==
+X-CSE-MsgGUID: V+AEjh8aQ52H+jTL6RcJmw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15433875"
+Received: from dut-2a59.iind.intel.com ([10.190.239.113])
+  by fmviesa004.fm.intel.com with ESMTP; 10 Dec 2026 01:36:35 -0800
+From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
+	Gil Dekel <gildekel@google.com>,
+	Sean Paul <seanpaul@google.com>,
+	Uma Shankar <uma.shankar@intel.com>,
+	Pranay Samala <pranay.samala@intel.com>,
+	Swati Sharma <swati2.sharma@intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v1 1/8] drm/i915/color: Clear plane_color_changed on crtc state duplication
+Date: Thu, 10 Dec 2026 14:43:26 +0530
+Message-ID: <20261210091340.1257377-2-chaitanya.kumar.borah@intel.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261210091340.1257377-1-chaitanya.kumar.borah@intel.com>
+References: <20261210091340.1257377-1-chaitanya.kumar.borah@intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,39 +86,36 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+Content-Transfer-Encoding: 8bit
 
-On Thu, 03 Dec 2026 03:39:49 -0800, Shakeel Butt wrote:
-> Writing 0 and then 1 to cgroup.pressure hides a cgroup's pressure files
-> and shows them again with kernfs_show(). If a PSI trigger is written to
-> one of these files at the same time, the show can hit this warning:
-> 
->   WARNING: fs/kernfs/dir.c:1480 at kernfs_activate_one+0xe6/0xf0
->   Call Trace:
->    kernfs_show+0xa8/0xe0
->    cgroup_pressure_write+0x17c/0x220
->    cgroup_file_write+0x17f/0x440
->    kernfs_fop_write_iter+0x20c/0x2d0
-> 
-> [...]
+plane_color_changed is set during plane check when a plane's color
+blobs change, and is used to size the commit DSB. Unlike the other
+per-commit flags it is never reset when the crtc state is duplicated,
+so once set it stays set and every later commit on that crtc gets the
+large DSB buffer.
 
-Applied to the vfs.fixes branch of the vfs/vfs.git tree.
-Patches in the vfs.fixes branch should appear in linux-next soon.
+Reset it in intel_crtc_duplicate_state() along with the other
+per-commit flags.
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+Fixes: a78f1b6baf4d ("drm/i915/color: Add framework to program CSC")
+Cc: stable@vger.kernel.org # v6.19+
+Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+---
+ drivers/gpu/drm/i915/display/intel_atomic.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs.fixes
-
-[1/1] kernfs: check the active count only before a node's first activation
-      https://git.kernel.org/vfs/vfs/c/38b65714c72c
+diff --git a/drivers/gpu/drm/i915/display/intel_atomic.c b/drivers/gpu/drm/i915/display/intel_atomic.c
+index 8badcd4c04ae..0f810461d3fd 100644
+--- a/drivers/gpu/drm/i915/display/intel_atomic.c
++++ b/drivers/gpu/drm/i915/display/intel_atomic.c
+@@ -269,6 +269,7 @@ intel_crtc_duplicate_state(struct drm_crtc *crtc)
+ 	crtc_state->update_wm_post = false;
+ 	crtc_state->fifo_changed = false;
+ 	crtc_state->preload_luts = false;
++	crtc_state->plane_color_changed = false;
+ 	crtc_state->wm.need_postvbl_update = false;
+ 	crtc_state->do_async_flip = false;
+ 	crtc_state->fb_bits = 0;
+-- 
+2.50.1
 
