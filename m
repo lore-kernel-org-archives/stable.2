@@ -1,53 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942383;
-	b=apFXgkQpyTf/fgZF9iFdwKTe2pQXcVzHp2hwa433lP7WK8d9gGQKrlKYNu46r0qgprgG
-	 jw8hCcZr7pzxF3YxTjbseQUgsX0U9L3ieiAW0tN6885aDM+574Lfkbk27+FTDjEN5Snve
-	 n2GwMS5BwyaJ0uJwrkjxAlh05J4f/cCRXosWjmwaMpDbv32M8cuPcglpqn0KrncHZvMlJ
-	 HUaJwnsQCkpdI9OaU/mBe9xOBBDvBb22qm8hq1MF1Ihc6DoqPF5D4STun+YuEQgCtRrIz
-	 IHBczqMdsq4EjQcAMom6rRMvDBvRrDgpUWDm8W+tRdrRguQBMhTzvsBy0Xgp+SNcdKQ==
+	t=1796942384;
+	b=A1KD/1IPZ9RrJiYdHpyo7bv6w6QLQirCfN/8FP9g0+Ftgh03xSa0sMuAjca9GZo/JrCk
+	 zZVe08+9/wOAhm7HSrIRU9WAvg9M4xFHCTZxGnd4q20GYyesl3EQ9aNzepKr8l8nUOfB3
+	 //BDz3VJpZKhJLsSDsmvPTBL38QA55AsQwLC5eRjJemN3sotlMlyUD/cbeNoZnCAsQcj4
+	 I8kXzu4JMaXYrLhEB02P/oU9CmWCDdRZrl/yaCQ7IxIeQFf8/TzjKVWz/MMyH0rNo+nRV
+	 A1IKUxqCv3efHlFHKg9gyugoncFkfyovP9Cwy1npTbJI+/V3T9t8eMzOPfh48xUyH1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942383;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942384;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=2zBYTUNVufV2/Hk3bG4YHBdkRuQ/uj5Q0jrMdDe1XH4=;
-	b=4gJu7ILfi+wMu/48llvhht2tsswp80qPsFkFZuDlj16YYXscAOCZ3J/cmsVHFIgp7iyl
-	 t7VBBNP/t9elfSfMrPy61Uve8bhPafAsDQ/AfSaDEqvU+ZywOLFzHrt50Lqo139kLtgll
-	 w8EPGmdLHhSAtNsxduTyGZHzW0++/j6aSPXSO80vilQ2IxjfrpRilVVWHk1N+zkz2iQrE
-	 YDrhxJzlr+heLpDcUqYZC3fef/Cl6FFgtOQb5s3vocNexXm03bl3orFlCzadLva1PIe2L
-	 gzE3byAwHLCT5p//0NW8LT95Udz/cETUf3B8sF5Rzvszhu5RPhZspP62gX8x1FMH3tw==
+	bh=oSTsWRsJCu4nFfSmkwXsftLm0ivHX7k3FIALBk75XnA=;
+	b=jGA9GQ+Uy+BSTLHpA2iYf0TzWlNuEsC2YTAgKH9eD2JpBnm3c6vj5BZ6CvYxcM8D8THs
+	 J8nwhw01qT/b2Ud/p9P0MdAA/u+Tt/GB4XFvK2Unpb/pd0PaxDNXg+490tJzKtiS5G0HC
+	 qtPfJR/6e3KcPEr80s8tlKQM1bsddnX4YLpZIYFG5vTH2LHeCBza3KgGyqPmAdLdpV11P
+	 1x8A37/hlb1EiH853PQ5j0c1iJGjS4v7bT+qJJFW9HwnEqfjUli/o/SCPcNGphJ9dyS5+
+	 TZRATGp6ZYqEY7+asbF0YA7jBMFobTJl7LgnS7XMwIRpgseLkpH0UPq33Yp7ZS7cltw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bgYnXmkH;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xF5sZBZp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11901606A31D;
-	Thu, 10 Dec 2026 22:39:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49044606A325;
+	Thu, 10 Dec 2026 22:39:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bgYnXmkH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDFA71F00A07;
-	Thu, 10 Dec 2026 22:39:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xF5sZBZp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FB4D1F0092B;
+	Thu, 10 Dec 2026 22:39:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942382;
-	bh=2zBYTUNVufV2/Hk3bG4YHBdkRuQ/uj5Q0jrMdDe1XH4=;
+	d=linux-foundation.org; s=korg; t=1796942384;
+	bh=oSTsWRsJCu4nFfSmkwXsftLm0ivHX7k3FIALBk75XnA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=bgYnXmkH6g7XaFwGzkBb+jM1afkj58CCbdwVEBqD7FzTCy2SPJSHBxc2/gzUeAzm9
-	 uP5+X31tg1rzqWaTW7nODK2LqgSO/HOvG6ZMBdt+S8OUbrFgMizdyJO5wvtJvfEhjT
-	 rmJjuhlWdCHfaGqK9qI8bnjFV//za9mX1+WXHHZU=
-Date: Thu, 10 Dec 2026 14:39:42 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,yuzhao@google.com,
-	willy@infradead.org,tz2294@columbia.edu,stable@vger.kernel.org,
-	rppt@kernel.org,osalvador@suse.de,nao.horiguchi@gmail.com,
-	muchun.song@linux.dev,linmiaohe@huawei.com,kaitao.cheng@linux.dev,
-	jane.chu@oracle.com,david@kernel.org,mt4022@columbia.edu,
+	b=xF5sZBZpgJOE8p12xf4hKsv5O2p28UIoI9PyDIk2+uVISKvaSr2scu0xSlDzoghwC
+	 KjW8RQABZe2TDqrJvJg+1qyu/iKirNjIe5fjn9PQRwyqPpoYom0hyslpL3CIZNYMyr
+	 GO1lujfY+UPeY5rd55kvkUaWj92rgDbzUQ+j+G5k=
+Date: Thu, 10 Dec 2026 14:39:43 -0800
+To: mm-commits@vger.kernel.org,will@kernel.org,vivek.kasireddy@intel.com,
+	vbabka@kernel.org,svens@linux.ibm.com,surenb@google.com,
+	stable@vger.kernel.org,skhan@linuxfoundation.org,rppt@kernel.org,
+	riel@surriel.com,rdunlap@infradead.org,peterz@infradead.org,
+	peterx@redhat.com,osalvador@suse.de,osalvador@kernel.org,npiggin@gmail.com,
+	nao.horiguchi@gmail.com,muchun.song@linux.dev,mhocko@suse.com,
+	mgorman@suse.de,mason@kernel.org,luojiajun3@huawei.com,ljs@kernel.org,
+	linmiaohe@huawei.com,liam@infradead.org,leitao@debian.org,kraxel@redhat.com,
+	josef@toxicpanda.com,jgg@ziepe.ca,hughd@google.com,hca@linux.ibm.com,
+	gourry@gourry.net,gor@linux.ibm.com,corbet@lwn.net,borntraeger@linux.ibm.com,
+	baolin.wang@linux.alibaba.com,arnd@arndb.de,apw@canonical.com,
+	aneesh.kumar@kernel.org,airlied@redhat.com,agordeev@linux.ibm.com,
+	ackerleytng@google.com,4ncienth@gmail.com,david@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261103-hugetlb-hwpoison-leak-v2-2-98085750c145@columbia.edu>
-References: <20261103-hugetlb-hwpoison-leak-v2-2-98085750c145@columbia.edu>
-Subject: [merged mm-stable] mm-hugetlb-clear-the-hugetlb-flag-before-leaking-a-hwpoisoned-folio.patch removed from -mm tree
-Message-Id: <20261210223942.CDFA71F00A07@smtp.kernel.org>
+In-Reply-To: <20261116-fixes_hugetlb-v2-2-4dd9e94ea9ac@kernel.org>
+References: <20261116-fixes_hugetlb-v2-2-4dd9e94ea9ac@kernel.org>
+Subject: [merged mm-stable] mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch removed from -mm tree
+Message-Id: <20261210223944.0FB4D1F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,103 +67,136 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: clear the hugetlb flag before leaking a hwpoisoned folio
+     Subject: mm/hugetlb: compare against persistent count when freeing lowmem folios
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-clear-the-hugetlb-flag-before-leaking-a-hwpoisoned-folio.patch
+     mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Mani Tofigh <mt4022@columbia.edu>
-Subject: mm/hugetlb: clear the hugetlb flag before leaking a hwpoisoned folio
-Date: Tue, 03 Nov 2026 16:00:50 -0500
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: mm/hugetlb: compare against persistent count when freeing lowmem folios
+Date: Mon, 16 Nov 2026 19:29:23 +0100
 
-If hugetlb_update_hwpoison() fails to allocate a raw_hwp_page, the folio
-is marked raw_hwp_unreliable and __update_and_free_hugetlb_folio() leaks
-it intentionally.  With hugetlb_free_vmemmap=on, it's leaked before the
-hugetlb flag is cleared, since commit 32c877191e02 ("hugetlb: do not clear
-hugetlb dtor until allocating vmemmap") doesn't remove the flag until the
-vmemmap is restored.
+try_to_free_low() gets a target number of persistent folios, but
+compares it with "nr_huge_pages", which includes surplus folios. As a
+result, it can free lowmem folios below that target.
 
-The leaked folio is then a hugetlb folio with refcount 0 and on no list
-(the same state as a hugetlb folio that is being freed), but nothing is
-freeing it, and dissolve_free_hugetlb_folio() keeps retrying on it. 
-Offlining its memory block then never completes, even on SIGKILL, and
-other tasks block on the memory hotplug lock:
+For example, with two persistent folios and one surplus folio, a target
+of two can still end up freeing one persistent folio.
 
-  [    3.271255] Memory failure: 0x20007: recovery action for free huge page: Failed
-  [   41.729695] INFO: task hugeoffline:77 blocked for more than 20 seconds.
-  ...
-  [   41.733014]  get_online_mems+0xc1/0xd0
-  [   41.733026]  soft_offline_page+0xfd/0x9b0
+Compare against persistent_huge_pages() instead. Convert the macro to a
+helper function and place it before try_to_free_low().
 
-alloc_and_dissolve_hugetlb_folio() loops on it the same way.  The
-refcount is 0 since commit bd225530a4c7 ("mm/hugetlb_vmemmap: fix race
-with speculative PFN walkers").  Before that these paths failed with
--EBUSY.
-
-Check raw_hwp_unreliable after the hugetlb flag is cleared so that the
-folio is leaked as a non-hugetlb folio, as without vmemmap
-optimization.  unpoison_memory() keeps refusing to unpoison it.  With
-the fix, offlining retries as it does for any page it can't isolate,
-and stops on a signal.
-
-Link: https://patch.msgid.link/20261103-hugetlb-hwpoison-leak-v2-2-98085750c145@columbia.edu
-Fixes: 32c877191e02 ("hugetlb: do not clear hugetlb dtor until allocating vmemmap")
-Fixes: bd225530a4c7 ("mm/hugetlb_vmemmap: fix race with speculative PFN walkers")
-Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
+Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-2-4dd9e94ea9ac@kernel.org
+Fixes: 7893d1d505d5 ("hugetlb: Try to grow hugetlb pool for MAP_PRIVATE mappings")
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Muchun Song <muchun.song@linux.dev>
+Acked-by: Muchun Song <muchun.song@linux.dev>
+Reviewed-by: Rik van Riel <riel@surriel.com>
+Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Cc: Oscar Salvador <osalvador@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
 Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Jane Chu <jane.chu@oracle.com>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Kaitao Cheng <kaitao.cheng@linux.dev>
+Cc: Mel Gorman <mgorman@suse.de>
+Cc: Andy Whitcroft <apw@canonical.com>
+Cc: Miaohe Lin <linmiaohe@huawei.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
+Cc: Dave Airlie <airlied@redhat.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Yu Zhao <yuzhao@google.com>
-Cc: Tal Zussman <tz2294@columbia.edu>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Breno Leitao <leitao@debian.org>
+Cc: Will Deacon <will@kernel.org>
+Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Sven Schnelle <svens@linux.ibm.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Gerd Hoffmann <kraxel@redhat.com>
+Cc: Josef Bacik <josef@toxicpanda.com>
+Cc: Chris Mason <mason@kernel.org>
+Cc: Daehyeon Ko <4ncienth@gmail.com>
+Cc: luojiajun <luojiajun3@huawei.com>
+Cc: Ackerley Tng <ackerleytng@google.com>
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>
 Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |   15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ mm/hugetlb.c |    8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-clear-the-hugetlb-flag-before-leaking-a-hwpoisoned-folio
+--- a/mm/hugetlb.c~mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios
 +++ a/mm/hugetlb.c
-@@ -1488,13 +1488,6 @@ static void __update_and_free_hugetlb_fo
- 	}
+@@ -1348,6 +1348,11 @@ static unsigned long available_huge_page
+ 	return h->free_huge_pages - h->resv_huge_pages;
+ }
  
- 	/*
--	 * If we don't know which subpages are hwpoisoned, we can't free
--	 * the hugepage, so it's leaked intentionally.
--	 */
--	if (folio_test_hugetlb_raw_hwp_unreliable(folio))
--		return;
--
--	/*
- 	 * If folio is not vmemmap optimized (!clear_flag), then the folio
- 	 * is no longer identified as a hugetlb page.  hugetlb_vmemmap_restore_folio
- 	 * can only be passed hugetlb pages and will BUG otherwise.
-@@ -1522,6 +1515,14 @@ static void __update_and_free_hugetlb_fo
- 	}
- 
- 	/*
-+	 * If we don't know which subpages are hwpoisoned, we can't free
-+	 * the hugepage, so it's leaked intentionally, but only once it is
-+	 * no longer a hugetlb folio.
-+	 */
-+	if (folio_test_hugetlb_raw_hwp_unreliable(folio))
-+		return;
++static unsigned long persistent_huge_pages(const struct hstate *h)
++{
++	return h->nr_huge_pages - h->surplus_huge_pages;
++}
 +
-+	/*
- 	 * Move PageHWPoison flag from head page to the raw error pages,
- 	 * which makes any healthy subpages reusable.
- 	 */
+ static struct folio *dequeue_hugetlb_folio(struct hstate *h, gfp_t gfp_mask,
+ 					   struct mempolicy_interpreted *mpoli)
+ {
+@@ -3799,7 +3804,7 @@ static void try_to_free_low(struct hstat
+ 		struct folio *folio, *next;
+ 		struct list_head *freel = &h->hugepage_freelists[i];
+ 		list_for_each_entry_safe(folio, next, freel, lru) {
+-			if (count >= h->nr_huge_pages)
++			if (count >= persistent_huge_pages(h))
+ 				goto out;
+ 			if (folio_test_highmem(folio))
+ 				continue;
+@@ -3853,7 +3858,6 @@ found:
+ 	return 1;
+ }
+ 
+-#define persistent_huge_pages(h) (h->nr_huge_pages - h->surplus_huge_pages)
+ static int set_max_huge_pages(struct hstate *h, unsigned long count, int nid,
+ 			      nodemask_t *nodes_allowed)
+ {
 _
 
-Patches currently in -mm which might be from mt4022@columbia.edu are
+Patches currently in -mm which might be from david@kernel.org are
 
+mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
+mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch
+mm-hugetlb-restore-the-reservation-when-racing-with-another-reservation.patch
+mm-hugetlb-return-the-reservation-to-the-subpool-on-error.patch
+mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
+mm-hugetlb-keep-hpage_resv_unmapped-when-forking.patch
+mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
+mm-memfd-mark-new-hugetlb-folios-migratable.patch
+mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
+mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
+fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
+hugetlbfs-fix-integer-overflow-when-punching-holes.patch
+hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
+hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
+hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch
+mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch
+hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch
+mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas.patch
+mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
+mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
+mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
+mm-hugetlb-dont-unshare-pmds-without-pmd-table-sharing.patch
+mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
+mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
+mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
 
