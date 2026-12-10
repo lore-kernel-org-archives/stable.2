@@ -1,112 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884066;
-	b=BEN2yAP/yRSJY2fA132xeI+CSCSExVyRbJoNWDEyMhIzwk+zOR01y+1ctXOx76R3ZBj1
-	 soMAe6zLbiWzUBx7Nwxjpw//G3d33bQJzqvHxb3xEfYk8liIt1eiRXWAlkOjFTw4iRD1d
-	 mogkYbIwWP3yyUw45Yq7O+H5VAYza7M7S4yPcrFwoGcYh9Gv3guBQ+zXeZqvlaSbYnC0B
-	 /tnNA+Cj2luM/1tR8BDXozv6DM1wa5RwhKYvuyEaXGIES7nLaaP64D+vVzY54TSUJdw6/
-	 M2q6MrXMK1ek3BWKQ0T81braUmQNmThq9cC4cC0iUbw0ME7PDa7FsF+a0cXvDDtbFmA==
+	t=1796884150;
+	b=IKzC6+GRwDfpz4VdTi7mCU6im7pQyNyCIpbtRY4hpUne6FymGqmek0mNkiisEiLT5LMR
+	 4Anul2hMv9DlcNv+LbNoCx9s+NE24xSQPMFiXSNBife5Dh714lj46uiyo06N2xj/6Y1/F
+	 PlF/2ayFPCf+Es6Nll/lQLbuxhCVPOmTjdi5lZvHuDm24kHLlLX5RJl2X0lU5F9AVE94H
+	 pGplt+NQVCThBpWpg3aG+rciMv9Q+49hDGD6ng7+zrz0I1jBcyahMLbJsbcn7i1f9qCG9
+	 TtWj3SMNzE2aEffYX2itF+leMZtR/xgLM1ylYdJZ/dphqITfx5D9j5O8ZuiWXQODCtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884066;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=cBEUXV1a1ZbGti3nGGD9cZFsPetA9ljXxUmd29/XlmI=;
-	b=0z6iSPY+QuhNBmeKVY2Q1Q2EfSCcw2hXon2NAy3mKBRzXxBCHp/5kD0JZqukD2DSfbsv
-	 +1xq0M3Mv5vqjtsppAu7dcy5q6V5Q/VR28V+oKvpXZhocOC+dGd9YgSvr9MTbZvFjQMzC
-	 wl0wOlF+OOxido+ORqYprYOuJB/BPOhW75ZPXyOOit7X55qYE2+SyXAKW9RIY8GknI4RS
-	 XsHmMdvdC/uXu9FpM93eyz7LXouUVfGg8gKTgc4ODiFz8ESzKn2f2FXyeTkLiSc8mHa8U
-	 A3be8NWJwfdGpyUCJ5kfLLjf2xLPjHDm3mNR/NaXiQWJTaXKGTBnAIBEAhjj32Z7OWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884150;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=kyNmpMzOKqdiiC0MZ4JmD75yrVaQn4QxeknW6RtvvRs=;
+	b=wGJIFndsGkPelsn6ho9oRiwlc2XgPLZiZgM6bylgMTnS8vcS9YIlHIfvus6nwbwFV0W3
+	 KtZfT79dqpSs9cr3jwT6tdH6hpTgtt2PVtWqott/+obmEaBL50olwBLGa5EfJ1ROKN99n
+	 9nlgEccOJYB8jF/UnJ0KOmtOwpmZERi9yclx4J1vj0NU+xvkORnwpQqQAYjfV+MPFpTsm
+	 8fJVrQXLeHrLdd4LDfm4yqY879p9/QjdvBWKK5vCyo+8jy8WT7YyAS16IxQAaB51jaBWs
+	 fHgyqGa/wRbSIxLCXQbc40eZD/BmwCifDE0s+Ql9QInXImK9ARNlpNLlRbpad+/Eg0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=WYBrzQ7A;
-	arc=none smtp.remote-ip=185.125.188.122
-Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mVYIS+5i;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC25606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 06:27:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC25606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27453606A31A;
+	Thu, 10 Dec 2026 06:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27453606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=WYBrzQ7A
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 5D9BD3FE3E
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 06:27:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1796884058;
-	bh=cBEUXV1a1ZbGti3nGGD9cZFsPetA9ljXxUmd29/XlmI=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:In-Reply-To;
-	b=WYBrzQ7A5gTCcvxZR5QehWJEY0soLkWmCSax6ys+bc86i7ZKP3YqS2CPHn/uEkehL
-	 PjBnh+mrgeS6Y8tgfARF6pW9HNY83aXxmK/mAj3Tdg84kvZ4GZo35jWJWPV/1LOnkI
-	 XYGj/WGeoKm+vZChW46VgODagQEfIMxI/Tl3B2LU75Ur9woJm1pwugMfZqvlqbaQyd
-	 3V+FyO3H5lm+qqlmy9ywZL1kWInS0qp1DJ2yvUEsRn353ycYPR03Kbn7/jaJnEIHTe
-	 8pbDE7ZSO2STLtqIm1TvDuXi4oQzQN7ecVQKEwsfwPqkLAtsdLPE0RoLDrkZaMSHuj
-	 wDy7DVtWb4ZB2BxRbw4mng1GAeYQFx2Tgqm3yb8kwEVkewv47nkikH8v1MAQ/KpE1L
-	 2E3I54MP8+4juJ0g6lHGOJ/zvBlUDvvgvVobqXpsxPfMkAgvb5N3T7JKC4R8bwgvBA
-	 oft7HFI+Bh4RtozOHUtTJ7ULeOWpNTL1GF7E5lE9aIfBUfBZJmeafUoPe9KCmbGr0h
-	 vBc8JefNVf+pAcUmOk82kPkRMbgAA/yeFUP0HC0zSBZWzldcfSxiIXJftKtopVlJFB
-	 MyqxEqpCdwciQWVjqCw/773Gz66ivD+4uYzYNUcDfZh7m8E+D17kakBkpjqRzQgvR/
-	 zsrXRZc4GXOVxWgOzCyLIQaE=
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4748e93b0so315053a91.3
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 22:27:38 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796884056; x=1797488856;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cBEUXV1a1ZbGti3nGGD9cZFsPetA9ljXxUmd29/XlmI=;
-        b=pnO6UY1z4f/ia08sc4nFiewj00zcIEuYaQ/AlMkbn7FxR3GmGuXnaznDiteq3HNIcI
-         Ds1bxGg1mrvwxcHdZJXKkpqY+kMM8yJZx1SOjub1UbXo1s1JhGHSlnEWsIYoLcoaIbqc
-         jhwfJcTif6KTGyVxx3oCLU0VG0yQ53RSzSvsN4WAOXvxxUy+GEwwE44tPycK7uYSaGza
-         kdL6cOQfd9/6dXvHZY1E1rOWUd1ZNR+q+kzw+lriqS9Cn9MPMXCk7kIwDtFk5rdtVYks
-         dTt0Si8lLAVzBY/HibIP568RJ1x+oLzL3b16eE8NakkaUKEBMElQTqz+D+Zpp8ChedvA
-         Yx6Q==
-X-Forwarded-Encrypted: i=1; AL+hErHjsYjj4hIzKfdoL76FDVEGO8iklU60FOIxCeNZcz6Z+TGteHXitgQHBXKtpw6BRtf8p/m3Krg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHop970m6wxTY0kTnCiBNrmI8jf4uEI4l2LL3ps1wckcQ/OBDye
-	wBgolEoJ04+9AW/UxQodaPuf3h+3R5Gajhlc47TzlSfRDQmN7yRXLxMV5x+G2bQId0OxHtP0h1V
-	uHnrIcwNiaEh0eQ8VYqs82iAqmj3B3qv/zFxmqH4x6z+5YvVfSH7zRVR7gdvkIDdo02bDB9UI4w
-	==
-X-Gm-Gg: AZFdTZePoVIdKeu69LydFsulFSg9KvdfGfwLKQWvZQVo7tZV0r1Mwl94fhgmN88Fow2
-	ZL/Z+MbNJN3mjR0dMUcKmHTNNR3r51g+liFN0r4ZVMdRRpRRZxgARAM8jGlOJdk7uswV9+P1TbN
-	iJlqV1gE6oQgSgWJNRhIL/AqPfxq7P58CjmX6JZ0mlPBODnUQEWIPQkbt9+9MmPpijR8xqiy5ug
-	t7wFCLr74VNS4SEmz4Qb1fyMcEI8OQlfXIXH4fXgz7wH4LwHHV+u8VAhiGgqa0fRZufFuXKxIv+
-	9YZ5JVBDvQOVYrTOgNMNNoL3NvXt3BwGYexC2EwHlISWBq+U/DCHVfsGN1nZpk5skshxj/pLNbK
-	0KT6MLuiQyZ7S9qth3/StP6GwYoCRBFYJuwvDPsqbRqC4UaeoqKSJvl+QRHJWCCMoOUyJpv+9es
-	9WVp+HT/ZZhldrDKLe+m0W1mP2/mPVUjOgQ1nouTOFbocaGpuwPX5gejAsFCpFbLqKfgQA5C7BP
-	Odi6YS4Tw2gVVYoYG7AJR7lhB1vDk1CtwTBKaCoNado3EOJ3aK/4Wkzp6U/GeAJrsTI0ks/b6Y8
-X-Received: by 2002:a17:90b:2d50:b0:3ab:a188:b898 with SMTP id 98e67ed59e1d1-3b8703c8749mr8104211a91.2.1796884056514;
-        Wed, 09 Dec 2026 22:27:36 -0800 (PST)
-X-Received: by 2002:a17:90b:2d50:b0:3ab:a188:b898 with SMTP id 98e67ed59e1d1-3b8703c8749mr8104174a91.2.1796884056074;
-        Wed, 09 Dec 2026 22:27:36 -0800 (PST)
-Received: from localhost (2001-b011-2008-63d2-e2ad-839c-8d60-1b1f.dynamic-ip6.hinet.net. [2001:b011:2008:63d2:e2ad:839c:8d60:1b1f])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d35858asm2385368a91.4.2026.12.09.22.27.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 22:27:35 -0800 (PST)
-Date: Thu, 10 Dec 2026 14:27:34 +0800
-From: ChunAn Wu <an.wu@canonical.com>
-To: "Ruinskiy, Dima" <dima.ruinskiy@intel.com>, pmenzel@molgen.mpg.de
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com,
-	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mVYIS+5i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ky
+	NmpMzOKqdiiC0MZ4JmD75yrVaQn4QxeknW6RtvvRs=; b=mVYIS+5i38/8vs7P2G
+	sXQTN5Cq5n0m1TufsU+GwD1ii5FpaLBs7lvG6EAWp9Nw9vjhyTzKmXrbQmOjfmR0
+	qyzExDmZ9hoY2s61uku8uRuXnlFIEjvqgxqH/LYEs9I5AKQdo99KkpLGSgAbupgl
+	ZHsa6tLpYFu9QoiKEsGTL8Oks=
+Received: from ubuntu.. (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDHDyh9Rhpr2an5Ng--.26054S4;
+	Thu, 10 Dec 2026 14:28:21 +0800 (CST)
+From: Ma Ke <make_ruc2021@163.com>
+To: davem@davemloft.net,
+	andreas@gaisler.com,
+	u.kleine-koenig@baylibre.com,
+	bhelgaas@google.com,
+	make_ruc2021@163.com,
+	o-takashi@sakamocchi.jp,
+	dakr@kernel.org
+Cc: sparclinux@vger.kernel.org,
+	akpm@linux-foundation.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH iwl-net v2] e1000e: add Dell Pro 14 systems to disable K1
- list
-Message-ID: <axpGVq35DvkwNkBw@an-XPS-15-9520>
-References: <20261209011831.445883-1-an.wu@canonical.com>
- <772a18fb-ba5f-4929-bf30-29f1d15218bb@intel.com>
- <axkOu5fb0pSnve7K@an-XPS-15-9520>
+Subject: [PATCH v4] sparc: Fix leaked platform_device references from of_find_device_by_node()
+Date: Thu, 10 Dec 2026 14:28:12 +0800
+Message-ID: <20261210062812.1983872-1-make_ruc2021@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,14 +66,161 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axkOu5fb0pSnve7K@an-XPS-15-9520>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDHDyh9Rhpr2an5Ng--.26054S4
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtrWUCryUAr17Ww4DZrWUArb_yoW7Wr45pr
+	ZrCayftrW8Wr109w4kX3WkZF1Skr12yws5Ww13GF1S934fJryYvr1rta4vga45JrWjkayj
+	yFs8tFW8GFWqvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piJGYdUUUUU=
+X-CM-SenderInfo: 5pdnvshuxfjiisr6il2tof0z/xtbC9gUUH2saRoXocwAA3R
 
-Hi Dima, Paul
-With the patches you provided, I got postive results from all affected platforms.
-I think we can drop this patch.
-Thank you for your patience and review.
+of_find_device_by_node() is documented in drivers/of/platform.c:
 
-BR
-  An
+ * Takes a reference to the embedded struct device which needs to be
+ * dropped after use.
+
+Several functions in arch/sparc/kernel/of_device_common.c look a
+device up that way and never drop the reference:
+irq_of_parse_and_map(), of_address_to_resource(), of_iomap() and
+of_propagate_archdata(). On sparc these are the arch overrides of the
+generic OF helpers, so a reference leaks on every interrupt mapping,
+address translation and ioremap, and of_propagate_archdata()
+additionally leaks one per child node because it recurses.
+
+Release the reference on every path out of the function, including the
+one taken when the index is out of range, which returned while still
+holding it.
+
+of_propagate_archdata() also dereferences the device without checking
+that the lookup succeeded, so a child node that has no platform device
+takes the boot down.  Skip such children.
+
+Found by code review.
+
+Fixes: 44266215e3c8 ("sparc: Implement irq_of_parse_and_map() and irq_dispose_mapping().")
+Fixes: 930952af15f8 ("sparc: Implement of_address_to_resource().")
+Fixes: 9889376ab91f ("sparc: Implement of_iomap().")
+Fixes: 5059625ed886 ("sparc: Add OF archdata propagation helper.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ma Ke <make_ruc2021@163.com>
+---
+Changes in v4:
+- Drop the claim about of_address_count() and of_device_alloc().  On
+  sparc of_device_alloc() is not built, because it sits inside 
+  CONFIG_OF_ADDRESS in drivers/of/platform.c, and that option depends
+  on !SPARC. sparc builds its platform devices with scan_of_devices()
+  instead. The out-of-range path is still worth fixing for any caller
+  that queries an index past the end, so only the paragraph goes, not
+  the change. Pointed out by Sashiko.
+Changes in v3:
+- Do not return from irq_of_parse_and_map(), of_address_to_resource() or
+  of_iomap() while still holding the reference.  The out-of-bounds path
+  returned early and leaked it.  Reported by Sashiko.
+- Skip child nodes that have no platform device in
+  of_propagate_archdata() instead of dereferencing a NULL pointer.
+  Reported by Sashiko.
+Changes in v2:
+- Cover irq_of_parse_and_map(), of_address_to_resource() and of_iomap()
+  as well. They are in the same file and leaked the reference in the same
+  way, so the subject was widened from "in archdata propagation" to match,
+  and the Fixes tags are now one per function.
+- of_create_pci_dev() in arch/sparc/kernel/pci.c looks similar but is
+  not. It hands the device to pci_init_dev_archdata(), which stores it in
+  sd->op, and keeps using it afterwards, so the reference is deliberately
+  held there.
+---
+ arch/sparc/kernel/of_device_common.c | 40 ++++++++++++++++++++++------
+ 1 file changed, 32 insertions(+), 8 deletions(-)
+
+diff --git a/arch/sparc/kernel/of_device_common.c b/arch/sparc/kernel/of_device_common.c
+index 7f2f9972b59b..9351e9634974 100644
+--- a/arch/sparc/kernel/of_device_common.c
++++ b/arch/sparc/kernel/of_device_common.c
+@@ -15,11 +15,17 @@
+ unsigned int irq_of_parse_and_map(struct device_node *node, int index)
+ {
+ 	struct platform_device *op = of_find_device_by_node(node);
++	unsigned int irq = 0;
+ 
+-	if (!op || index >= op->archdata.num_irqs)
++	if (!op)
+ 		return 0;
+ 
+-	return op->archdata.irqs[index];
++	if (index < op->archdata.num_irqs)
++		irq = op->archdata.irqs[index];
++
++	platform_device_put(op);
++
++	return irq;
+ }
+ EXPORT_SYMBOL(irq_of_parse_and_map);
+ 
+@@ -27,12 +33,19 @@ int of_address_to_resource(struct device_node *node, int index,
+ 			   struct resource *r)
+ {
+ 	struct platform_device *op = of_find_device_by_node(node);
++	int ret = -EINVAL;
+ 
+-	if (!op || index >= op->num_resources)
++	if (!op)
+ 		return -EINVAL;
+ 
+-	memcpy(r, &op->archdata.resource[index], sizeof(*r));
+-	return 0;
++	if (index < op->num_resources) {
++		memcpy(r, &op->archdata.resource[index], sizeof(*r));
++		ret = 0;
++	}
++
++	platform_device_put(op);
++
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(of_address_to_resource);
+ 
+@@ -40,13 +53,19 @@ void __iomem *of_iomap(struct device_node *node, int index)
+ {
+ 	struct platform_device *op = of_find_device_by_node(node);
+ 	struct resource *r;
++	void __iomem *ret = NULL;
+ 
+-	if (!op || index >= op->num_resources)
++	if (!op)
+ 		return NULL;
+ 
+-	r = &op->archdata.resource[index];
++	if (index < op->num_resources) {
++		r = &op->archdata.resource[index];
++		ret = of_ioremap(r, 0, resource_size(r), (char *) r->name);
++	}
++
++	platform_device_put(op);
+ 
+-	return of_ioremap(r, 0, resource_size(r), (char *) r->name);
++	return ret;
+ }
+ EXPORT_SYMBOL(of_iomap);
+ 
+@@ -62,6 +81,9 @@ void of_propagate_archdata(struct platform_device *bus)
+ 	for (dp = bus_dp->child; dp; dp = dp->sibling) {
+ 		struct platform_device *op = of_find_device_by_node(dp);
+ 
++		if (!op)
++			continue;
++
+ 		op->dev.archdata.iommu = bus_sd->iommu;
+ 		op->dev.archdata.stc = bus_sd->stc;
+ 		op->dev.archdata.host_controller = bus_sd->host_controller;
+@@ -70,6 +92,8 @@ void of_propagate_archdata(struct platform_device *bus)
+ 
+ 		if (dp->child)
+ 			of_propagate_archdata(op);
++
++		platform_device_put(op);
+ 	}
+ }
+ 
+-- 
+2.43.0
+
