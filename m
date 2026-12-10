@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942527;
-	b=E8LtT9FhItCrbuWnNtwo0FMXBx8LIld/QGUcxIuUqBVzrYr+X9g4BIH94FMwqLr8kz9p
-	 dfM0ab6k0yJyI5oF/89KDTGyW75RWBJJdFPR/BJcLYv8fxrVp9mnE45ZK1M4PFgYpMVmw
-	 xzyrLre+2/Xzeb7NKFHxk8RTqbGQwuiZwFU0lVW/lBR3XSLUjgilutod1+D8x2Oso2jn5
-	 BSzGeBdjwUbvzs/0Oh99EnNto+5YBDMbjmWXq8pOxPizm2kxCJ/E9+BtVP8W9HAtcOkI1
-	 mHspCBIo0bES5Lw4udeyTxPyritNAkQxH4YIe6WP0oyVksqmreDgpB/uGPCsRVxpU6g==
+	t=1796942528;
+	b=imjbG1eiZl6nyuVcPE/5uBzrDXSq2eNUgc1l0YEQS7vPAwunGb/9GnwQkGr7HO2UEuib
+	 0dMQFYMDmiEYvZ0rkEXJCKqFpzD0zTtov332Qajqpd/QaNjPjZ2dI5pZqUEMfkUetsB8L
+	 Ho41vI6Nt0aX0YByNGDbbPzS92tTB3rs2DIO8aXoXEaA/eB1Te+lJaPnHZd887npTrvD4
+	 o7SNpeOjQ2KTuvwD31LX4OcVl+3ybRI2UaIhDQ8dSEu+0Bu4dhsXFeP1JbCGYmyzpacqy
+	 9FLPF2UUN8u9ATCSmR5oiAN5hrPnH5fluGcSdgHDxn1af9iubZYWFvNJ17knciTqxkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942528;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=NUxWO4goSo3q8Mdoy1W5Q55WwcnmWvDtDBFnaI0SSjQ=;
-	b=GK0KK0qu3wS4vJxOMq50Ve6NgoXpEgt7f/01Rg7aMNZWtpvbgPTqMvddWOzeMGL0NFWO
-	 hv5SKRaPV6zhQm2QFeE/uTdRdGbvAqNjEOcF0QX1NsIaruXO8yIUFyKM0EmL8cf0wul+Z
-	 SGTdIwfUKRUIiWgZ51TGoL/shYCmQ7XqiUxw8fowC39qAV9hEQlq/C+c+K9n47JiXk3/R
-	 CRibHAzmzmfkOunFuHZvB01FfdW07Zpg4h+qyA5of8TnBkG6aqTqFjgb4hfpFEAcTt3xF
-	 L29Iaqpaz1mQNkkHtJpFU7E4OR03OxM1u5jpt5if77gwYcxwIrenuA1wJeRSh8wJ1SA==
+	bh=GcbXL2RxjWXxUxE/Bfyuw3TvKHV02mVuxBIvfHsyWvE=;
+	b=NAn7+xviktiodWoKIxZHNymOTuvxBCXvDJyVDg5FNT3ftXNHy+lxD5uDTLoDk33VBqap
+	 yYaGv+eAg2OmzCxGZ0GfmyCKprhAN2Fmq6abfK2VPc0wJEPNTOfL7cMoR9dwWz4SOkHHC
+	 qLU2j9/0rbHzlTI4nCcV3mvmfg+NJauYlj4zixmrLlAPj8+qJCKnXlyaByQRfrFdaTAZ6
+	 Xup+aZ/nam1qRez2scIfgYiEtUgMSKzLFSb7yhejDPSBzFk84Tybwmi2+ucQIVn+3Zxld
+	 EPGBVG9/l3UG3JoHTPYjMKZ7yKCZ4zXB78oDq+aH1Pn5ArB4zRsXTb/lZh311UwYJmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wuQSLkS+;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2VbBYVud;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 008B3606A330;
-	Thu, 10 Dec 2026 22:42:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E855606A31A;
+	Thu, 10 Dec 2026 22:42:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wuQSLkS+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE6361F00A04;
-	Thu, 10 Dec 2026 22:42:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2VbBYVud
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC29D1F0092B;
+	Thu, 10 Dec 2026 22:42:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942526;
-	bh=NUxWO4goSo3q8Mdoy1W5Q55WwcnmWvDtDBFnaI0SSjQ=;
+	d=linux-foundation.org; s=korg; t=1796942528;
+	bh=GcbXL2RxjWXxUxE/Bfyuw3TvKHV02mVuxBIvfHsyWvE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=wuQSLkS+GD0FnERaP3zB47rvNl5esKujf4/c972l2FWqibwkF7uVueP9vj0C8gyZ8
-	 XJw6+j+gEEPTAroI5NaDbYJ4ZkkshaH5oi7YocimTd12UT7Ou86ojIM05BeL3pxCYe
-	 lwwmN7pFZD0F3Y+gzOfb4I3rsO3GHesaO7e0kOW4=
-Date: Thu, 10 Dec 2026 14:42:06 -0800
+	b=2VbBYVudVnvIED+HEEtaHq/olVsH6klZYmWKaGFRiyaaQojgiRQtQ3TeuHpTg6zO7
+	 l/YJhRmLJ+Q+U9W8tcj1Xwak0SYPWMDcjAbBiSYdfCBkkcQsH96BFnjzBPRZQ6DpUl
+	 dHybAqoDDzpqyT1VVIbDO80jq8ya1x4IN0Jcy3no=
+Date: Thu, 10 Dec 2026 14:42:07 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	vbabka@kernel.org,usama.arif@linux.dev,usama.anjum@arm.com,surenb@google.com,
 	stable@vger.kernel.org,sfr@canb.auug.org.au,ryan.roberts@arm.com,
@@ -50,10 +50,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	balbirs@nvidia.com,avagin@gmail.com,arnd@arndb.de,apopple@nvidia.com,
 	aarcange@redhat.com,tz2294@columbia.edu,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261117-uffd-state-fixes-v3-2-b617009d1a4a@columbia.edu>
-References: <20261117-uffd-state-fixes-v3-2-b617009d1a4a@columbia.edu>
-Subject: [merged mm-stable] userfaultfd-refuse-uffdio_move-into-a-non-present-huge-destination-pmd.patch removed from -mm tree
-Message-Id: <20261210224206.BE6361F00A04@smtp.kernel.org>
+In-Reply-To: <20261117-uffd-state-fixes-v3-3-b617009d1a4a@columbia.edu>
+References: <20261117-uffd-state-fixes-v3-3-b617009d1a4a@columbia.edu>
+Subject: [merged mm-stable] fs-proc-task_mmu-downgrade-writable-migration-entries-in-pagemap_scan-write-protect.patch removed from -mm tree
+Message-Id: <20261210224207.EC29D1F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,55 +65,60 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: userfaultfd: refuse UFFDIO_MOVE into a non-present huge destination PMD
+     Subject: fs/proc/task_mmu: downgrade writable migration entries in PAGEMAP_SCAN write-protect
 has been removed from the -mm tree.  Its filename was
-     userfaultfd-refuse-uffdio_move-into-a-non-present-huge-destination-pmd.patch
+     fs-proc-task_mmu-downgrade-writable-migration-entries-in-pagemap_scan-write-protect.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Tal Zussman <tz2294@columbia.edu>
-Subject: userfaultfd: refuse UFFDIO_MOVE into a non-present huge destination PMD
-Date: Tue, 17 Nov 2026 23:28:42 -0500
+Subject: fs/proc/task_mmu: downgrade writable migration entries in PAGEMAP_SCAN write-protect
+Date: Tue, 17 Nov 2026 23:28:43 -0500
 
-move_pages() refuses to move into a destination PMD that already maps a
-THP, but checks for that with pmd_trans_huge(), which is only true for a
-present THP. A device-private THP or a THP under migration is a PMD
-softleaf entry and is not refused.
+PAGEMAP_SCAN with PM_SCAN_WP_MATCHING write-protects pages in a VMA
+registered for async uffd-wp, and sets the uffd bit on non-present
+entries as they are. An entry with the uffd bit set must not be
+writable, so that the page is write-protected once it is mapped again.
+change_protection() therefore downgrades writable migration and
+device-private entries to readable ones first, but PAGEMAP_SCAN does
+not.
 
-The destination PMD is then treated as if it pointed to a PTE table. It
-is not empty, so pte_alloc() leaves it alone, and move_pages_ptes()
-fails to map a PTE table from it and returns -EAGAIN. move_pages()
-retries on -EAGAIN, with both VMA read locks held. If the source is a
-THP, it is split first for nothing.
+For a writable migration entry at the PTE level,
+remove_migration_pte() restores a writable PTE without the uffd bit. So
+if a page is under migration while PAGEMAP_SCAN write-protects it, the
+write protection is lost. A user tracking writes with async uffd-wp
+sees the page reported as written on the next scan although nothing
+wrote to it.
 
-For a THP under migration, the loop ends once the migration finishes.
-A device-private THP can remain in device memory indefinitely, so the
-caller of UFFDIO_MOVE hangs until it receives a fatal signal, and
-anything in the mm that needs to write-lock one of the VMAs blocks along
-with it. This requires a driver that migrates THPs to device memory.
+With CONFIG_PAGE_TABLE_CHECK, setting the uffd bit on a writable
+non-present PTE or PMD also triggers a warning.
 
-To fix it, check the destination with pmd_is_huge(), which is true for
-a present THP and for a PMD softleaf entry. UFFDIO_MOVE now fails with
--EEXIST in these cases, as it already does for a present THP.
+To fix it, downgrade writable migration and device-private entries
+before setting the uffd bit, as change_protection() does, at the PTE,
+PMD, and hugetlb levels.
 
-Link: https://patch.msgid.link/20261117-uffd-state-fixes-v3-2-b617009d1a4a@columbia.edu
-Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
-Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
+Add softleaf_is_writable() and softleaf_mkreadable() to leafops.h for
+the downgrade. The open-coded copies in change_protection() can be
+converted to them separately.
+
+Link: https://patch.msgid.link/20261117-uffd-state-fixes-v3-3-b617009d1a4a@columbia.edu
+Fixes: 52526ca7fdb9 ("fs/proc/task_mmu: implement IOCTL to get and optionally clear info about PTEs")
 Signed-off-by: Tal Zussman <tz2294@columbia.edu>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reported-by: Breno Leitao <leitao@debian.org>
+Closes: https://lore.kernel.org/all/avNEgmvYdoukt6MS@gmail.com/
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Cc: Peter Xu <peterx@redhat.com>
 Cc: James Houghton <jthoughton@google.com>
 Cc: Andrea Arcangeli <aarcange@redhat.com>
 Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Balbir Singh <balbirs@nvidia.com>
 Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Jann Horn <jannh@google.com>
 Cc: Pedro Falcato <pfalcato@suse.de>
@@ -140,33 +145,149 @@ Cc: Kiryl Shutsemau <kas@kernel.org>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Mikołaj Lenczewski <miko.lenczewski@arm.com>
-Cc: Breno Leitao <leitao@debian.org>
 Cc: <stable@vger.kernel.org>
 
- mm/userfaultfd.c |   11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ fs/proc/task_mmu.c      |   40 +++++++++++++++++++++++++++--
+ include/linux/leafops.h |   51 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 88 insertions(+), 3 deletions(-)
 
---- a/mm/userfaultfd.c~userfaultfd-refuse-uffdio_move-into-a-non-present-huge-destination-pmd
-+++ a/mm/userfaultfd.c
-@@ -2036,12 +2036,13 @@ static ssize_t move_pages(struct userfau
+--- a/fs/proc/task_mmu.c~fs-proc-task_mmu-downgrade-writable-migration-entries-in-pagemap_scan-write-protect
++++ a/fs/proc/task_mmu.c
+@@ -2399,6 +2399,25 @@ static unsigned long pagemap_page_catego
+ 	return categories;
+ }
  
- 		dst_pmdval = pmdp_get_lockless(dst_pmd);
- 		/*
--		 * If the dst_pmd is mapped as THP don't override it and just
--		 * be strict. If dst_pmd changes into TPH after this check, the
--		 * move_pages_huge_pmd() will detect the change and retry
--		 * while move_pages_pte() will detect the change and fail.
-+		 * If the dst_pmd is a huge leaf, present or not, don't
-+		 * override it and just be strict. If dst_pmd changes into a
-+		 * leaf after this check, move_pages_huge_pmd() will detect the
-+		 * change and retry while move_pages_ptes() will fail to map
-+		 * the PTE table and the next iteration will see the leaf.
- 		 */
--		if (unlikely(pmd_trans_huge(dst_pmdval))) {
-+		if (unlikely(pmd_is_huge(dst_pmdval))) {
- 			err = -EEXIST;
- 			break;
- 		}
++/*
++ * An armed entry must not come back writable, so downgrade a writable
++ * migration or device-private entry before giving it the bit, as
++ * change_softleaf_pte() does.
++ */
++static pte_t set_uffd_wp_softleaf_pte(pte_t pte)
++{
++	softleaf_t entry = softleaf_from_pte(pte);
++	pte_t newpte;
++
++	if (!softleaf_is_writable(entry))
++		return pte_swp_mkuffd(pte);
++
++	newpte = softleaf_to_pte(softleaf_mkreadable(entry));
++	if (pte_swp_soft_dirty(pte))
++		newpte = pte_swp_mksoft_dirty(newpte);
++	return pte_swp_mkuffd(newpte);
++}
++
+ static void make_uffd_wp_pte(struct vm_area_struct *vma,
+ 			     unsigned long addr, pte_t *pte, pte_t ptent)
+ {
+@@ -2412,7 +2431,7 @@ static void make_uffd_wp_pte(struct vm_a
+ 		set_pte_at(vma->vm_mm, addr, pte,
+ 			   make_pte_marker(PTE_MARKER_UFFD_WP));
+ 	} else {
+-		ptent = pte_swp_mkuffd(ptent);
++		ptent = set_uffd_wp_softleaf_pte(ptent);
+ 		set_pte_at(vma->vm_mm, addr, pte, ptent);
+ 	}
+ }
+@@ -2471,6 +2490,21 @@ static unsigned long pagemap_thp_categor
+ 	return categories;
+ }
+ 
++/* Same as set_uffd_wp_softleaf_pte(), for a PMD. */
++static pmd_t set_uffd_wp_softleaf_pmd(pmd_t pmd)
++{
++	softleaf_t entry = softleaf_from_pmd(pmd);
++	pmd_t newpmd;
++
++	if (!softleaf_is_writable(entry))
++		return pmd_swp_mkuffd(pmd);
++
++	newpmd = softleaf_to_pmd(softleaf_mkreadable(entry));
++	if (pmd_swp_soft_dirty(pmd))
++		newpmd = pmd_swp_mksoft_dirty(newpmd);
++	return pmd_swp_mkuffd(newpmd);
++}
++
+ static void make_uffd_wp_pmd(struct vm_area_struct *vma,
+ 			     unsigned long addr, pmd_t *pmdp)
+ {
+@@ -2481,7 +2515,7 @@ static void make_uffd_wp_pmd(struct vm_a
+ 		pmd = pmd_mkuffd(old);
+ 		set_pmd_at(vma->vm_mm, addr, pmdp, pmd);
+ 	} else if (pmd_is_migration_entry(pmd)) {
+-		pmd = pmd_swp_mkuffd(pmd);
++		pmd = set_uffd_wp_softleaf_pmd(pmd);
+ 		set_pmd_at(vma->vm_mm, addr, pmdp, pmd);
+ 	}
+ }
+@@ -2551,7 +2585,7 @@ static void make_uffd_wp_huge_pte(struct
+ 
+ 	if (softleaf_is_migration(entry)) {
+ 		set_huge_pte_at(vma->vm_mm, addr, ptep,
+-				pte_swp_mkuffd(ptent), psize);
++				set_uffd_wp_softleaf_pte(ptent), psize);
+ 	} else {
+ 		pte_t old_pte, new_pte;
+ 
+--- a/include/linux/leafops.h~fs-proc-task_mmu-downgrade-writable-migration-entries-in-pagemap_scan-write-protect
++++ a/include/linux/leafops.h
+@@ -435,6 +435,57 @@ static inline struct folio *softleaf_to_
+ }
+ 
+ /**
++ * softleaf_is_writable() - Is this leaf entry writable?
++ * @entry: Leaf entry.
++ *
++ * Returns: true for a writable migration or device private entry.
++ */
++static inline bool softleaf_is_writable(softleaf_t entry)
++{
++	return softleaf_is_migration_write(entry) ||
++	       softleaf_is_device_private_write(entry);
++}
++
++/**
++ * softleaf_migration_mkreadable() - Downgrade a writable migration entry to a
++ * readable one.
++ * @entry: Leaf entry, softleaf_is_migration_write(@entry) must return true.
++ *
++ * Returns: A readable migration entry for the same PFN, which is exclusive if
++ * the folio is anonymous.
++ */
++static inline softleaf_t softleaf_migration_mkreadable(softleaf_t entry)
++{
++	const pgoff_t offset = swp_offset(entry);
++
++	VM_WARN_ON_ONCE(!softleaf_is_migration_write(entry));
++
++	/* A writable anon migration entry implies AnonExclusive. */
++	if (folio_test_anon(softleaf_to_folio(entry)))
++		return make_readable_exclusive_migration_entry(offset);
++	return make_readable_migration_entry(offset);
++}
++
++/**
++ * softleaf_mkreadable() - Downgrade a writable leaf entry to a readable one.
++ * @entry: Leaf entry.
++ *
++ * Returns: A readable entry if @entry is a writable migration or device
++ * private entry, otherwise @entry unchanged.
++ */
++static inline softleaf_t softleaf_mkreadable(softleaf_t entry)
++{
++	switch (softleaf_type(entry)) {
++	case SOFTLEAF_DEVICE_PRIVATE_WRITE:
++		return make_readable_device_private_entry(swp_offset(entry));
++	case SOFTLEAF_MIGRATION_WRITE:
++		return softleaf_migration_mkreadable(entry);
++	default:
++		return entry;
++	}
++}
++
++/**
+  * softleaf_is_poison_marker() - Is this leaf entry a poison marker?
+  * @entry: Leaf entry.
+  *
 _
 
 Patches currently in -mm which might be from tz2294@columbia.edu are
