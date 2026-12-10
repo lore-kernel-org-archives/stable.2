@@ -1,59 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914783;
-	b=njYPgBJW7G0ARiFuyRktAh8cPxOIzg1GCPaU9VF1XvYX+0toO0kvuKOHDhzOPohBC9X2
-	 l95kOZZ6DuaHSNgdJCgqoBiiEQ4AttBVXK1yJ6pyRy3t08f/exo3h7dPRnI2wW2cR4APO
-	 wg+sYfRb4ykThBfWhOJRHb1SSGd/DPGa1XAWHqozpBprdTA+c4s3guODUIpkc/uJ+056f
-	 nuT31Z8mNN41qH3D5pkZTo2psTqod+feeYHTQh0WVN1SsTMcgOGE8XxF6BKtSS7v9cVgA
-	 cm2qq+se6MmarWY8xEd0XARcOtBFVm6wrOPgyQzvJItVVxKy+t23o/6gThftZ8qpOqQ==
+	t=1796914785;
+	b=3uCF0SS7T+NBGY7/bjycXldwCu3gPqJaci3SVGawMOLWj0zZKJrHCgXQsWHogxSDeU+w
+	 fdPsdGiypdiP2qYSkzyBncJ7xBNqYqklHsOTvKkGd4AoK0xGXuJW73gZTW4+emQ9NsY5h
+	 srWpKsaWYrrKihd9rWUjzEEdqSIgee0lfTtzPEXxyyvpWjOBM2ISntYbZf9eJJ98DLyg9
+	 AnNYGPtuXHVK2PsII66qpMs2MQX6HHY1PgCpOdUb2VZYwnLMgsaR0jF5h5x712M+ewWIj
+	 2aVhDbAePLNkoSPPEA8g3pC7LhjaYjgQQEcdPtFvrKHotBO1t9kWGyg3gekb66Cb5Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914783;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sWqhVQ49zCZy4zeILHQQ3wG7AJLWvvmrhVz3QjBewCA=;
-	b=IGL+KxljrqiIpDteh8GTPwXXaVkhO5TguOP64jGvrvCuKrEVCIiXViOsKi1Wn3E9E+J9
-	 MUp7bG9z+ifm3QX38hGL7j39UIAkjb4j8EP5QA4uMyBc7JjYJG+KnHqX9fhVJ/GJA3ETa
-	 8bKtuNysabiXmoXu96ifoP2Z5E3tjlNtkLvI2hMlQr+eJ098WI4nEXAO69ehSaeCNgIIE
-	 RTweQ6TGp3TwDl1mvn2kWiuJVyV/IhgE2qo9QPsaCa22zsHGhj8jWvZ2fcRDChHk1hlg2
-	 q/lxMl7Z6h7OWAZqvg9M2tIE3YDtFfqWI1+mtjcpw0GO5Xnhj+db7AtA+QSIcuPKOMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914785;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=k5i4aBTKv3SN9imYB1OlYeYKzDxkagEW8NcQWnqPwh8=;
+	b=KkDMrH7KT+jYCmdiKEqrRSHVPJWi1rpUf4S3KA6qoeWxgbo7DGr01vzNQ5OOmt/3Cd7V
+	 EnRFGDLZFfbgbfVEi/ISh2ImtCTWq5KTZDrV1GuJEfkjOSs+ZH7pnf0Jktn6mN0JsTv03
+	 5KykbhGc+PMZPOvS+wCqktfvOod9mfXe1mHlOZwk4dDbLBksa/CX8pRbCw+gduAAiSx0R
+	 eNwuK5xAzVauSNEDoFGMSjXbd5akcP4bydmLqqPTC3SnWwoSVG4doCiH2GBE12Ke9ws5j
+	 JNQknUlZMJBJWdzm7FGkzp8emIVzeZ8sPXg/MzTadtY7d/pUBrt6mg1gHTpnMZjToNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JDEc3sXI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nRgUfdmw;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cJ8RroiY;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF582606A31D;
-	Thu, 10 Dec 2026 14:59:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2337E606A696
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 14:59:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2337E606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JDEc3sXI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BA0B1F00A10;
-	Thu, 10 Dec 2026 14:59:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914783;
-	bh=sWqhVQ49zCZy4zeILHQQ3wG7AJLWvvmrhVz3QjBewCA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JDEc3sXIEBuEpAMZ9fev+0zaL+PevgxsAWgnCERXl/cwh1T35xWPZ6kRnJmGbIIRD
-	 XPlhgfzxo52pS36uuHd+BQUXcJPIQAaLQeiPKojAXsDcdrZqXnHglbMBjjfLsNbBm6
-	 EV/RNJGDiNBbN8ltFO+o4S/+NWYKeXjQTDJXlveQ=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Timur Stukan <timur.stukan.linux@gmail.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 353/592] bonding: fix missing down path on speed/duplex failure after FAIL->UP
-Date: Thu, 10 Dec 2026 14:37:04 +0100
-Message-ID: <20261210134041.325931307@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nRgUfdmw;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cJ8RroiY
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BADVEXt1284907
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 14:59:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	k5i4aBTKv3SN9imYB1OlYeYKzDxkagEW8NcQWnqPwh8=; b=nRgUfdmwBXPFQTpf
+	zTmATNCveA1WiE6cvwvtAoM9mqrrovsUyE+KvVdKSXZA1LgC+c3FwUY0d+HqMxf6
+	DVcpq4lfSIMfgXQDHiCFhWdwoi8TMFxxgNXHhuk4DAsTAkRvAzWY20dpeY+mEyk9
+	uoAwFDDRh9/gNlqUqAMrVOKaz3R6Faf4ebak89gd+8BCXDk2ho+ffu4FDxdF5cWY
+	u/RFSNlDoWIF6DWksFg9wfgUkrc/EKRgQGKhGX0wVjnuXLFnhSZ7xfHCq7dG4tf7
+	Zq98rfJ6N2s0qaTJuyaG+qtSgbPl1JjMMbBjZLsKe6SUuD02xXIcjGlFK+MiRMPF
+	lYO4Pw==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfw168bns-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 14:59:44 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3869accaac2so808663eec.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 06:59:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796914784; x=1797519584; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=k5i4aBTKv3SN9imYB1OlYeYKzDxkagEW8NcQWnqPwh8=;
+        b=cJ8RroiYtIdCBSBVYSrN6tuBs+yvST9SX/ayRfWlloBfeMm8bmTHfqUx6Sl2ktRMlO
+         Fu4+EvNvQj7LI4700JWfl8FMVo7IN9B3TbTFMmwrgYr8xAvIabAiP3qTWJACODa4QYZP
+         G11kpN++Cr4eaWECIum6wM8tTBc9009IwjOZ3fhCG0cKF4DvWqG8IfanimXoNh912/H+
+         v/qfh906JajQc3XhVLcLYQt1HqQEobz2SbKwGSEEILeg/wejqPtjjKI+9SxVa/0yTC2T
+         F9AqZpWAMWnwC9I65Yiq8Os+alvb4FDuvQJqIzgwfaji11XGiuODP5TuUtw7TqhdYQDM
+         5pFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796914784; x=1797519584;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=k5i4aBTKv3SN9imYB1OlYeYKzDxkagEW8NcQWnqPwh8=;
+        b=0NTtJaI7KYZACq6X1CF6gWMovuwCSogTALCBb1X1arUbYoskXs0JlWauCpo9Z34dKL
+         BrAONGEplj7DdyqRvU7eeuLeLMozFmdVzwvFmO4rGdrkSP1KVgxmv818VxcjjPUZA+eC
+         6t7O5BGsIHm1uhRDR+41/P5dH3+eyftE28ozrBKkM5Eyh8dOHC8VVDNHA/8uPkto4roE
+         yzCdyYTtcWlR1Vw4zCWrN2YRd4gJhp50h+vsauuCGCgqSPPRz9RKjQzrJUd+7I19GMQe
+         Jjl4bOjTOgXzbxN9wdPfgYpXPT01+VSPXU9pnS/AoW4VrS1BwDPMQx/KOcL9oGHv4nmb
+         GT9g==
+X-Forwarded-Encrypted: i=1; AL+hErE0tRibw2wwVeKfUGW/ntl+vRWwgvBD0GqarB4z6kf4nCqoR/O5v4Dgq+cjihAR93pckaXAhBQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaMw5+kvayKX0xfQ/q54K/PGlz18uLBzQud0ZYkmaPpAunnZuo
+	fVt4atLh9B3q7QjuRylwlHyvE1D0fuGEqWWwEKIxNw+fu9igqxOCmnASzZl5pDZf75t5M8v6jFH
+	nmE/JcpeX+/8py6CBVUH8E/dl4h64B6FCuAADXVAA2fJaO1shxg9Ou1QjePE=
+X-Gm-Gg: AZFdTZdTKv7B6AihGNAos+Ys2nF/rW4gLORhAmxvX5jJtgKdI3pP5wpP0WeYkGRdQ41
+	Vf3PfgjBJ1Xm0jfxzGLfBMr88ZGiHtYe5JWlfmKkrZwaxKdUl1h26q/P8KuoIhH5bUdLelgMgqx
+	mJoJKmKpS5XFdfvIUnkQTzvWxYNdWP+zm3MxVM96TCRuhz6CN8k6XilrUFeibPWuqg04YpI/0U3
+	xU7tKwc268blZ3YvaR8ntZVWA4uOygjK1WI5GPGpImoIZcCYOLuCIxnuy3wH99s3v0OO95E+JaL
+	hTwJ4EpHCyLDeyezuoJn7/poDS9YNNJuzgYOBqOWSMehClL/T5Vcd1dPnGZOhzqUXzs22OQb3Rw
+	Y8b/Di1D2RGoobDhI3YiWbzlN6tfUuYmRdkDN/3eRqHPun2G5Zv0nUb6LdQL99RXFpbVjvKYV9j
+	9vbIJ4LNObImzXwGGA9akL1o08c0or
+X-Received: by 2002:a05:693c:87cf:10b0:386:6c8e:b4f7 with SMTP id 5a478bee46e88-389ccb28aa9mr2865346eec.12.1796914783729;
+        Thu, 10 Dec 2026 06:59:43 -0800 (PST)
+X-Received: by 2002:a05:693c:87cf:10b0:386:6c8e:b4f7 with SMTP id 5a478bee46e88-389ccb28aa9mr2865313eec.12.1796914783065;
+        Thu, 10 Dec 2026 06:59:43 -0800 (PST)
+Received: from [192.168.1.20] (39.sub-97-215-59.myvzw.com. [97.215.59.39])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef98d97sm21220775eec.18.2026.12.10.06.59.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 06:59:42 -0800 (PST)
+Message-ID: <5d02177a-7636-44e3-981c-262fc03fd8d5@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 06:59:41 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,185 +116,49 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.18 319/588] wifi: ath10k: Stop unanswered temperature
+ reads
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, Filippo Falezza <effeffe99@gmail.com>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Sasha Levin <sashal@kernel.org>
+References: <20261210134031.977578958@linuxfoundation.org>
+ <20261210134040.210902359@linuxfoundation.org>
+Content-Language: en-US
+From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+In-Reply-To: <20261210134040.210902359@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1OSBTYWx0ZWRfX5K9PETO+MayT
+ pFdQ7UhYSPnhTTVOqYulPDDTajmHpJgXTC3KQxypaLLj2VHC8LdLpuDn4URruO5IbawPuR6sIPj
+ /agSqD/iT2HV5jlQBzkx7kpPveoVGRo=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1OSBTYWx0ZWRfX2YlPTewCZQFT
+ Lq+frXdqAkBv64bZDE4TSEFpFTUnP5WuphSOYy9wUbKhJHDNHyfulaojXgyN/whUwgA9KctQy+R
+ yqH2OCa1vOz5rFmFgQA1C6RlJxplWdrJ4kZbgsO/2ogdlniluac6JqGRaE8unDT5UseRCMLY0qC
+ jK3HuqM5NGP2MRvs5A//RWhBPtHXN76bxrXB/+q1Qn496yVgEBeqFWPmxuAPS/YAyUmOVBj1cAo
+ JVuvATrIKlkpbUW1swL9Oa3105q4l6KPysO8raBneJloqgWbGPElvk/rPhaX9SLDTMESitdBKwA
+ JA3v2OrejQ3UsvRInzILJJL0PEtrmObf7/8jTo9D2l32vadSSgbDP6ureP+KkMxybqlkttCoqw9
+ FrFU4MBNDd7MM6s8NmKPtSWCdY/Kockxqtc/MYv/CGD/hrwh69lmNVoP0fP0Ce9tXANfiRswvNW
+ d1XAmqsifFiilOjHz9A==
+X-Authority-Analysis: v=2.4 cv=bNqDs/+Z c=1 sm=1 tr=0 ts=6b1abe60 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=7UwXyAtrHAWG9Tdc5CO1EQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=GNVoQQIUiimSRrlMce4A:9 a=QEXdDO2ut3YA:10 a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-GUID: aGkKb-j7fQNIwRPFf4sdWOCuzwP0qC1i
+X-Proofpoint-ORIG-GUID: aGkKb-j7fQNIwRPFf4sdWOCuzwP0qC1i
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 impostorscore=0 malwarescore=0 clxscore=1015
+ lowpriorityscore=0 spamscore=0 bulkscore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100059
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+On 12/10/2026 5:36 AM, Greg Kroah-Hartman wrote:
+> 6.18-stable review patch.  If anyone has any objections, please let me know.
 
-------------------
-
-From: Timur Stukan <timur.stukan.linux@gmail.com>
-
-[ Upstream commit a76ab5e733b41dede6f238a691eefb4374f99f79 ]
-
-In bond_miimon_commit(), when a slave is proposed as BOND_LINK_UP but
-bond_update_speed_duplex() fails in bonding mode that needs speed/duplex
-(802.3ad, tlb, alb), the slave is set to BOND_LINK_DOWN directly. This
-bypasses bond_set_slave_link_state(), bond_miimon_link_change() and
-failover.
-
-This is fine for slave that coming from BOND_LINK_BACK, which was never
-brought up and is not in use. But since commit 1899bb325149 ("bonding:
-fix state transition issue in link monitoring") the commit phase also
-handles BOND_LINK_FAIL -> BOND_LINK_UP which means a slave that is still
-in use and may be curr_active_slave.
-
-If the link recovers within downdelay and goes down again before the
-commit phase reads speed/duplex, the slave is silently marked down while
-remaining the active slave in worst cases. In alb/tlb the bond MAC stays
-on the dead port, no failover happens and TLB/RLB state is not cleaned,
-so the bond stops passing traffic until that link comes back even though
-other slaves are up. A non-active slave is affected too, in alb, RLB
-clients assigned to it are not reassigned and become unreachable.
-
-Reproduced in tlb and alb mode with miimon=100 and downdelay=10000 by
-flapping a slave within downdelay and dropping it again before commit
-(a longer delay was added between inspect and commit to make window
-wider and easier to test):
-  bond0: (slave enp0s3): link status down for interface, disabling it in 10000 ms
-  bond0: (slave enp0s3): link status up again after 3400 ms
-  bond0: (slave enp0s3): failed to get link speed/duplex
-
-procfs then shows the active slave with "MII Status: down" and "Link
-Failure Count: 0", and all traffic is lost.
-
-Fix this by dropping the loop in bond_mii_monitor() that applied all
-proposed link states before bond_miimon_commit(). bond_miimon_commit()
-now applies each state itself: UP after the speed/duplex check, as it
-already did, DOWN in the down path, and FAIL/BACK directly. So when the
-speed/duplex check runs, slave->link still holds the previous state. If
-the check fails for a slave that is FAIL or UP, take it through the
-regular down path, including failover. DOWN and BACK slaves were
-never brought up and are still just reverted to DOWN. The down path is
-moved into bond_miimon_slave_down() so both callers share it.
-
-After the fix:
-  bond0: (slave enp0s3): failed to get link speed/duplex
-  bond0: (slave enp0s3): link status definitely down, disabling slave
-  bond0: (slave enp0s4): making interface the new active one
-
-Fixes: 1899bb325149 ("bonding: fix state transition issue in link monitoring")
-Signed-off-by: Timur Stukan <timur.stukan.linux@gmail.com>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20261101150240.66292-1-timur.stukan.linux@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/net/bonding/bond_main.c | 63 +++++++++++++++++++--------------
- 1 file changed, 37 insertions(+), 26 deletions(-)
-
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index ee95b5a9fb8ec..7d862ade5519d 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -2836,6 +2836,27 @@ static void bond_miimon_link_change(struct bonding *bond,
- 	}
- }
- 
-+static bool bond_miimon_slave_down(struct bonding *bond,
-+				   struct slave *slave)
-+{
-+	if (slave->link_failure_count < UINT_MAX)
-+		slave->link_failure_count++;
-+
-+	bond_set_slave_link_state(slave, BOND_LINK_DOWN,
-+				  BOND_SLAVE_NOTIFY_NOW);
-+
-+	if (BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP ||
-+	    BOND_MODE(bond) == BOND_MODE_8023AD)
-+		bond_set_slave_inactive_flags(slave,
-+					      BOND_SLAVE_NOTIFY_NOW);
-+
-+	slave_info(bond->dev, slave->dev, "link status definitely down, disabling slave\n");
-+
-+	bond_miimon_link_change(bond, slave, BOND_LINK_DOWN);
-+
-+	return slave == rcu_access_pointer(bond->curr_active_slave);
-+}
-+
- static void bond_miimon_commit(struct bonding *bond)
- {
- 	struct slave *slave, *primary, *active;
-@@ -2861,10 +2882,22 @@ static void bond_miimon_commit(struct bonding *bond)
- 		case BOND_LINK_UP:
- 			if (bond_update_speed_duplex(slave) &&
- 			    bond_needs_speed_duplex(bond)) {
--				slave->link = BOND_LINK_DOWN;
- 				if (net_ratelimit())
- 					slave_warn(bond->dev, slave->dev,
- 						   "failed to get link speed/duplex\n");
-+				/* Coming from FAIL/UP, the slave may still be
-+				 * in use and may be curr_active_slave, so take
-+				 * it through the full down path. Coming from
-+				 * DOWN/BACK, it was never brought up, so just
-+				 * revert it to DOWN.
-+				 */
-+				if (slave->link == BOND_LINK_FAIL ||
-+				    slave->link == BOND_LINK_UP) {
-+					if (bond_miimon_slave_down(bond, slave))
-+						do_failover = true;
-+					continue;
-+				}
-+				slave->link = BOND_LINK_DOWN;
- 				continue;
- 			}
- 			bond_set_slave_link_state(slave, BOND_LINK_UP,
-@@ -2893,28 +2926,13 @@ static void bond_miimon_commit(struct bonding *bond)
- 			continue;
- 
- 		case BOND_LINK_DOWN:
--			if (slave->link_failure_count < UINT_MAX)
--				slave->link_failure_count++;
--
--			bond_set_slave_link_state(slave, BOND_LINK_DOWN,
--						  BOND_SLAVE_NOTIFY_NOW);
--
--			if (BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP ||
--			    BOND_MODE(bond) == BOND_MODE_8023AD)
--				bond_set_slave_inactive_flags(slave,
--							      BOND_SLAVE_NOTIFY_NOW);
--
--			slave_info(bond->dev, slave->dev, "link status definitely down, disabling slave\n");
--
--			bond_miimon_link_change(bond, slave, BOND_LINK_DOWN);
--
--			if (slave == rcu_access_pointer(bond->curr_active_slave))
-+			if (bond_miimon_slave_down(bond, slave))
- 				do_failover = true;
--
- 			continue;
- 
- 		case BOND_LINK_FAIL:
- 		case BOND_LINK_BACK:
-+			bond_commit_link_state(slave, BOND_SLAVE_NOTIFY_LATER);
- 			slave_dbg(bond->dev, slave->dev, "link_new_state %d on slave\n",
- 				  slave->link_new_state);
- 			continue;
-@@ -2951,8 +2969,6 @@ static void bond_mii_monitor(struct work_struct *work)
- 	bool should_notify_peers;
- 	bool commit;
- 	unsigned long delay;
--	struct slave *slave;
--	struct list_head *iter;
- 
- 	delay = msecs_to_jiffies(bond->params.miimon);
- 
-@@ -2973,13 +2989,8 @@ static void bond_mii_monitor(struct work_struct *work)
- 			goto re_arm;
- 		}
- 
--		if (commit) {
--			bond_for_each_slave(bond, slave, iter) {
--				bond_commit_link_state(slave,
--						       BOND_SLAVE_NOTIFY_LATER);
--			}
-+		if (commit)
- 			bond_miimon_commit(bond);
--		}
- 
- 		if (bond->send_peer_notif) {
- 			bond->send_peer_notif--;
--- 
-2.53.0
-
-
+This was reverted by commit b1ed5a45b994a6473ca1cf34f35a1bf87f1d8e2a upstream.
 
