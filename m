@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796862924;
-	b=KudLjpBJzqFsStya8pWPLT2/4S+3kERDq+ziZovVsK9H46msjwIGbgfGR7IwHY2ACct0
-	 5Lo2kyzhBVzFbSJ6uFRikKsWKcs28KBj0JxSutzFhW89o7JrKxGCsV6hwDgGMm7Vng3fH
-	 AEZM9iXI++IjLHb6oYbuSAOc/v81oNL0tdY/Zo19RP8qZLXFMRIUTK0RmyhfX8cbjAl7v
-	 1Rh3dfcaYOLnBP7AAVUIx84bCnMXjcK053+FuMklbPvOGk2C9X4a/9K3ZnT8tXlQ9xtlM
-	 3OxLN77KOvfgSp9RORiCpGa8atk5BDXl4eyGl45J/Yq88sSFc8u3ptTBySFEWgHjiFQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862924;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Vln8N5kjUH+m3Xmk083jaqAEkaVWRbmLn2BSulmFcOM=;
-	b=0aQ1LroaTK05d6H3zN7sX31ATY49B/PkigAbI7/rvc4td5TlNrMwKkqFnBM9XQJSUGg8
-	 DE6562N3C1huyd8ziWJK9lDx9caJa3BPkc0BIzcI5Z/XUnP99+anLjhW2EnUsQ9XAkUOu
-	 zrgUFPthmDGj9Vlm7CFyFwxmPmldrX2zbkCzJ7f3G4W9JR/NfoqcJUR/A8FPeLUUtSBmI
-	 wglT1F67O4HasneyCZEV0AXBXMCGVtVA9jTLdBTP1ko6ZpdIcFAhIUsSShRP28D+5wibL
-	 FTat/9pO5EZT0UdNapqzFx66ijP9qeLyaXxAhgB4w37U3XR9YGUepBH8XhvMMyHD7Iw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fNTFKTx0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796863047;
+	b=mbEBgLkPaun6AvCvL7KeGjssA5zDlJleBrUXlWXnXZcPC3WkvRK4/A8UC60paFDrtOXO
+	 o2VZnCCI0vHUaccrwMSsdj8qNBjNZ5DmNhIPW5EMcxYRO/KS3JWCCiCfzEj88ow9TkA1u
+	 ZKlpcQVy6vyjShL4LEpntGvbY34tn7BmbgfCDPuirN+ZtM2TNen99tRUGr3GgxnQhk2s4
+	 CbZ5LHGGAjuftsTY1Kf55ypaSe/mm3GBF+jldURPfjJZ8G/ykdnNt8tFjwReLJ6MiS79V
+	 GgZLai2+AkuM/p6IddIi3x5JtcPvyhJX6HYQ9y0YXssQUHJdrSnR2goc/LL5Bop+pkw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796863047;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=LwMNZEyN9gFt9pBNyWtxxiu289xml2FDbeEJSYg8saM=;
+	b=p3qbajCbXzVPfU85dnqsFXvuGmFcmtYGGWLMkncPq9/Jd6kQGTpT9kPXwBrktI5aeMx1
+	 IObwQ/RsbiKcTyn0UP45apw8W8BRf62Vv9H1THCbHHCc0A8LZGiGz22+FIJbq70t332PS
+	 wlXVVaNPUWsdgmoCnHCTyF4wpxiU/6TQGMg8U+9n2H/zfOMCQo6LC4TxMx9s4joJ+yUsZ
+	 tjTyOLQ5dqNB8zDELXhyZkhk6PkcIefprFIFAJ/SAPuLrFLBNu3Jg00s6C5qea18yh8m4
+	 kiUUQE6E6rcYwXjnGgZeIHs5VW7o8b3yQsvNEXqdSoh/1G2cmdxfxehxfvjBKLBZSHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EUOwAnsp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06971606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 00:35:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06971606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D582606A323;
+	Thu, 10 Dec 2026 00:37:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fNTFKTx0
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-48e3b22e971so854687f8f.0
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 16:35:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796862922; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HnFVs/Xz6mjIJ4ZVwi6GGn/doog1UicOd1NEa6vqWU6noZgek7pC1QIQhTg/ty0ryv
-         XaDDBVOJywu70SVOmmGY7aQvXZN3e1Z2OYXWDZNg3RyzojvMPwc1lgKVqLnwIePh+qb3
-         9udU0e+egVajo29ryR/wTP7oR+7N5m3ynNi97exzv8WyzWfjsrMmv5o4TShHf+eTjmGe
-         mQsD9rU36KFoajB8OZXEIDmNJ7W0GZpVsS1wt7vj6uTnkYj7kHQmWVVyXmXqDMLTBAVf
-         jTwrL89VYfZ49hg/QHMUVFUgaSHD91yn+zPOezVKHlzAzmIa4CnJf9iUD2G2rXQHEdSM
-         I+Ew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Vln8N5kjUH+m3Xmk083jaqAEkaVWRbmLn2BSulmFcOM=;
-        fh=igY8yzabFLR4leyr/aEhMo2pRfUt9SOq8ILrQjVtdaM=;
-        b=P8AypUtpEmXQU1gertA/Z9YmSFv2K78Mr59XyQHEoBmbKMUW8oK5E9tv1A9bkRUDZN
-         TEv8/hW72zFeGvHYRxQpZ8NYjZXzRNm2zBifR3IYLr4s1fyZeT325kEk0Xg2kPGLVhv3
-         wvW9Z9w7JsGJ2iX43bLs8gN1CRmcs0d1MnORSagzecCpIwDWXlz3bfipZflOFb88BveE
-         6k4HHWu4rfcVGTmwwxJZu+COFuJD/x7QblhEdDIVvX+IjEOyHJRtIJ5heLMNp6NFucAG
-         4t2Z6Rx8nM5OHgHSjSa+FEiuC/8PW4INYpamzLhyZBlyGMPj3/P4nFH58yK5vwwwX3el
-         5SLA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EUOwAnsp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 723851F0092B;
+	Thu, 10 Dec 2026 00:37:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796862922; x=1797467722; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Vln8N5kjUH+m3Xmk083jaqAEkaVWRbmLn2BSulmFcOM=;
-        b=fNTFKTx0mszo7xLs81ShsbJkyG5QfXqxjQf6WbicEpK7BOEm55xeReU+GI0zFq0fJE
-         QC/bVaHeLR3wR4V4TZ05B28kDn9Q+4Krrqn7f5vXDbkRF1P1+9Af/FnDfjpSJLqxvl/a
-         hDzI/xl7xM16J/LfqTlLOVMEaZuUmL4Ba8zPMVlQ+UWsKGmorzM7/iSDuchiotOcZaH0
-         ppYO9waDEX6IfxlCQbrBJIjp8nQPvlIrA8716B6O7NosJcEhGJVcjEAbg8EMp60wTfls
-         I3VDrtDs9mD2TRyI82WlIzdfk3CGSnXNZhF/xN1pl5uVYeVSPl1CTmrzm+szid5VW/EP
-         6uAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796862922; x=1797467722;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Vln8N5kjUH+m3Xmk083jaqAEkaVWRbmLn2BSulmFcOM=;
-        b=qBo0TX4gguyvvMPTFWqogSANQ5j0WCoiTfwhxFYWz4EfL6MSDSDaNtuMR5hU0dXYmG
-         gpasJxQ21uqfJo8UfMuAUjhp6Y7dn62c8q//xTUODq8EiFEdXyik/8Dvm86rpmGtLo1Q
-         QOF6CGENSIA6doH6mvuD7UwnytTkZuAsvrcBoWZRPfUh+Aj3SSaCzUuNDgBckLjd+8zS
-         ZEJYOcjXxLvE4EwtXbjI6u3w6Mr5Ru9ULEnyMD/SPOSKJcIL/c0AY0fVrw6ozNx+6sR6
-         44ipN51yucdFSEpEb7Y/nbEaGVwbfwoLVSl9nQci4d5HXEam0pQSowTqpmTD7hEmKBjf
-         WwNA==
-X-Forwarded-Encrypted: i=1; AL+hErEAHAU+v7+yTtAR0uvimPLUvXzQ0ktJG/X6tPER8MmttBVprzJrepeVaJKpAcaDzgHcsvwB4fQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0IV+l5q8JlZLhXg9v05Z3VDaI3/y/e+iybElWPBHBf72SYy9W
-	d3tZdKd/KQhFofnwfPHfpP2BqIpR79TsfZesdcTKiSxVKl1JN78Jt2yhIaVVNsRQVrJlbpwvBPq
-	meFP6aZNQo/7cdDaPAq51h93mjGogIsE=
-X-Gm-Gg: AZFdTZcvJnkGo+z0VTk34Ay/Gg8vNN1VDeW6nBfomPEJqszf+hLFzEwwaIx6jlv0bp+
-	dfU0eSEM9l+H06rGhF4IsNveKYb7r7gEhQPaiCH9in5wFGj97M01Ng0oLsXQWMO03gZVEXi5Z+K
-	f+koOpH1/eDwYodOjLxZJ+xJ4ktaU2+J8c9N5jLmycUsUsrJhNXoVUaOvzPF4uu5quWFAMJqOXC
-	5CPtdoV3G7YSbhVIHi43meN/gl75+zd9i/BYzVZIrIN+oO7PWQ0RllFaeHF0+xFLH5RS2gQpgCk
-	0gNQpP4myAsM/MeaJlCckDpwzLZyIzId7oCw9GLoSq6SxQbBFkaDX4i8NeSg7XS/8FsHu9T9Wa0
-	iEbZvMK2hO28WGYr9vViAEY8BlnWSf0RBS3sD9cDCWZatecQHONjX415m8nZHwbNfn7qssxSDd1
-	USCAw6qPZyUaIH4bt5086LpVh/Xsj10SzrQmKPIObBGXrXT5JZRVlV
-X-Received: by 2002:a05:6000:238a:b0:4ba:e268:831a with SMTP id
- ffacd0b85a97d-4e040bf7578mr8100648f8f.6.1796862922323; Wed, 09 Dec 2026
- 16:35:22 -0800 (PST)
+	d=linux-foundation.org; s=korg; t=1796863046;
+	bh=LwMNZEyN9gFt9pBNyWtxxiu289xml2FDbeEJSYg8saM=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=EUOwAnsp3aBNq2iWBoo4NZA4Bs63ihK1ryXP+vpEz10CKE/cB2YmXqQKtMSb5dghg
+	 wyUcqHccT6dhmymk9b7gypFc4weGDX9/+V+RYAq7KtTUNDNbAr81yXQQbEg/ENPtj6
+	 opUenZc9MB+OwDH38EYDd/Z66CkeX0gN/ezZxb7A=
+Date: Wed, 09 Dec 2026 16:37:25 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,phillip@squashfs.org.uk,
+	akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261209235049.821595-2-phillip@squashfs.org.uk>
+References: <20261209235049.821595-2-phillip@squashfs.org.uk>
+Subject: + squashfs-fix-regression-in-squashfs_copy_cache.patch added to mm-nonmm-unstable branch
+Message-Id: <20261210003726.723851F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,64 +52,287 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261209194716.661271-1-yosry@kernel.org> <CAKEwX=PTbwv=FKpK9PtWvez+YVnyeMN+xKyL9dxse4dQUx-ohA@mail.gmail.com>
- <CAO9r8zNU4MUPqzn4nGMmFaTTR=DuX01_yQwQX2q=-5SAf3L2pg@mail.gmail.com>
-In-Reply-To: <CAO9r8zNU4MUPqzn4nGMmFaTTR=DuX01_yQwQX2q=-5SAf3L2pg@mail.gmail.com>
-From: Nhat Pham <nphamcs@gmail.com>
-Date: Thu, 10 Dec 2026 07:35:10 +0700
-X-Gm-Features: Aa3M54pzTvDZJPxXreY3L3wZdIjWPx2t1S5ckn1y_Kjq95B_ELUZ-oX2zJ1pvCk
-Message-ID: <CAKEwX=PujKxAp82gAzpus5hPiuk9oDB74PMCRVHPNgmsjiN3AQ@mail.gmail.com>
-Subject: Re: [PATCH] mm: zswap: avoid OOM kills during zswap writeback
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Chris Mason <mason@kernel.org>, Alexandre Ghiti <alex@ghiti.fr>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 7:24=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrot=
-e:
->
-> On Wed, Dec 9, 2026 at 4:06=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wrot=
-e:
->
-> I don't think it matters much. For memcg charging, PF_MEMALLOC is
-> checked before __GFP_NORETRY anyway.
->
-> In the page allocator, the only difference I can spot is this:
->
->           /* Caller is not willing to reclaim, we can't balance anything =
-*/
->           if (!can_direct_reclaim) {
->                   /*
->                    * Reclaim/compaction cannot run, so defrag_mode's stra=
-tegy
->                    * of enforcing ALLOC_NOFRAGMENT cannot be fulfilled. A=
-llow
->                    * fallbacks rather than failing the allocation outrigh=
-t.
->                    * Not for __GFP_NORETRY: those have a cheap lower orde=
-r
->                    * fallback, so failing beats fragmenting.
->                    */
->                   if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
->                       !(gfp_mask & __GFP_NORETRY) &&
->                       (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
->                           alloc_flags &=3D ~ALLOC_NOFRAGMENT;
->                           goto retry;
->                   }
->                   goto nopage;
->           }
->
-> Here, the difference would be that writeback allocations will no
-> longer clear ALLOC_NOFRAGMENT in some cases and won't allow fallbacks.
-> So if the memory is fragmented we'll prefer failing the zswap shrinker
-> than fragmenting memory further (e.g. by falling back to a movable
-> block). Practically, since the allocation has access to reserves, I
-> don't think a fallback would actually be needed.
 
-Neato - thanks for digging into memcg and page allocator code to double che=
-ck :)
+The patch titled
+     Subject: Squashfs: fix regression in squashfs_copy_cache()
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     squashfs-fix-regression-in-squashfs_copy_cache.patch
 
-Acked-by: Nhat Pham <nphamcs@gmail.com>
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/squashfs-fix-regression-in-squashfs_copy_cache.patch
+
+This patch will later appear in the mm-nonmm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
+
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
+
+------------------------------------------------------
+From: Phillip Lougher <phillip@squashfs.org.uk>
+Subject: Squashfs: fix regression in squashfs_copy_cache()
+Date: Wed, 09 Dec 2026 23:50:27 +0000
+
+Patch series "Squashfs: fix a lot of AI issues and AI style issues", v5.
+
+This is the v5 patch-set taking into account AI driven feedback
+(Sashiko and Claude Fable) from the previous v3 and v4 patch-sets.
+
+The AI driven changes to this patch-set are as follows:
+
+1. Sashiko on the v4 patch-set.
+
+v4 issues:
+
+https://sashiko.dev/#/patchset/20261125014737.347231-1-phillip%40squashfs.org.uk
+
+1.1 Complaints about lack of Fixes: tags
+
+Andrew Morton asked me to remove the Fixes: tags from all patches that
+were not destined for stable.  Hence I removed them all from the
+intermediary v4 patch-set as none were destined for stable.  This
+patch-set has added a Fixes: tag for patch [01/23] which is intended
+for stable.
+
+1.2 SQUASHFS_INVALID_BLK being used as a no-xattrs sentinel.
+
+The code has been updated to use an inode flag.
+
+1.3 Incomplete sanity checking against squashfs_i(inode)->xattr_size
+
+This has been rejected for the reasons that the Claude Fable AI later
+raised.  There is no guarantee that Squashfs filesystems generated using
+third-party implementations are 100% correct here, and more explict
+checking may break these.
+
+2. Claude Fable on the v3 patch-set
+
+2.1 Tightening of fragment index table sanity check to not allow padding
+
+Due to the previously mentioned reasons that filesystems generated using
+third-party implementations may not be 100% correct, the tightening of
+the sanity check has been removed.
+
+2.2  Rejection of full size compressed blocks
+
+If a block compresses to be equal to the uncompressed size there isn't
+any data saving using the compressed data.  But again filesystems
+generated using third-party implementations may not be 100% correct,
+and so this sanity check has been removed.
+
+2.3 Removal of checking every index entry with its neighbour if a cache
+    is used
+
+Extra commit message comments added to patches [19/23] - [21/23]
+describing why this is now unnecessary. This is:
+
+When a 4 page cache is used, the index table is not fully scanned for
+correctness. This is because there are now sanity checks within the
+code which do the same thing, and the fact that memory is limited to a
+maximum of four pages make it unnecessary.  Previously, the scan of the
+index table was part of the mount time checks to ensure malicious
+alteration of the table entry count within the super-block couldn't on
+its own force the code to make a large memory allocation, because the
+entire index on disk also had to match the table entry count, which is
+much more difficult to achieve.
+
+2.4 Move regression fix patch
+
+Regression fix patch [22/23] has been moved to [01/23], and it is now
+independent of the other patches.
+
+2.5 [01/23] squashfs_compressed_size() isn't a pure conversion of
+    SQUASHFS_COMPRESSED_SIZE()
+
+The conversion of the SQUASHFS_COMPRESSED_SIZE macro also removes some
+obsolete code which was used only by Squashfs v1.x filesystems.
+
+A commit message comment has been added.
+
+2.6 [10/23]'s reproducer says fragment_table_start is at offset 72
+
+Reproducer comment fixed.
+
+2.7 [20/23] has "Read fragment indexes into memory" in the xattr code.
+
+Comment fixed.
+
+2.8 Patches [19/23], [20/23], [21/23] Introduce variables of the same
+    name holding different values
+
+Variables renamed to avoid confusion, for example
+msblk->lookup_table_start renamed to msblk->lookup_blocks_start.
+
+3. Additional changes
+
+3.1 Patch [15/23]
+
+Add commit comment that the reproducer needs a 64-bit architecture using
+4K pages to create the exploit.
+
+3.2 Patch [16/23]
+
+Rewrite reproducer so that it doesn't rely on the removed sanity check
+to produce the exploit.
+
+3.3 Patches [19/23], [20/23], [21/23]
+
+New functions renamed to avoid confusion, for example
+squashfs_inode_lookup_start() renamed to squashfs_get_lookup_block().
+
+4. Patch-set description
+
+This large patch-set is inspired by the recent spate of AI generated
+code reports.  Four of the patches directly fix AI reported issues, and
+the rest have been found manually by a read-through and testing of the
+code.
+
+In all cases (except patches 2 - 9, 19 - 21) the patches deal with
+over-sights relating to variable overflow, arithmetic overflow, variable
+signedness or just lack of sanity checking of data read from disk.
+These can cause the code to fail, and which could be used as a potential
+exploit.
+
+Patches 19, 20, and 21 fix potential excessive memory use exploits.  The
+code in question was written in the early days when Squashfs filesystems
+were small, but with very large filesystems it could try to allocate
+memory in excess of 4 MiB, and up to 64 MiB.
+
+The patches can be broken down as follows:
+
+Patch 1 is a fix for a regression introduced in folio conversion.  It
+is independent of the other patches, and it is targetted for stable.
+
+Patches 2 - 6 are preparatory patches.  They convert old fashioned
+#define macros into inline functions.  These being typed make widths and
+signedness explicit, and allow additional checking to be added in later
+patches.
+
+Patch 8 fixes an incorrect offset value in TRACE statements in
+squashfs_read_inode().  This was new to the v2 patch-set.
+
+Patch 9 was new to the v3 patch-set.  The patch is an attempt to stop
+Sashiko from getting stuck in logical contradictions when some
+sanity checks are introduced later.
+
+Patches 10 - 18 fix various issues relating to variable overflow,
+arithmetic overflow and add additional sanity checking to prevent these
+issues from occurring.
+
+Patches 19 - 21 remove the excessive allocation of memory by introducing
+caches, which limit the maximum usage to 4 pages.
+
+Patch 22 was new to the v2 patch-set.  It deals with some issues Sashiko
+reported in the original patch-set.
+
+Patch 23 was also new to the v2 patch-set.  It adds an additional belts
+and braces sanity check.
+
+Patches 10 - 22 have reproducers which show how the existing code faults
+can be exploited, in some cases which can allow a Squashfs filesystem
+to be tampered with to make files readable by unprivileged users.
+
+
+This patch (of 23):
+
+In a recent commit updating the code to use folios, the bytes variable
+was changed from signed to unsigned in squashfs_copy_cache().
+
+The bytes variable is used in a loop where PAGE_SIZE bytes are
+subtracted from it each time around the loop, and where the loop
+terminates once bytes is less than or equal to zero.
+
+The effect of the change in signedness is bytes no longer becomes
+negative when it is not a multiple of PAGE_SIZE, and the loop does not
+terminate when it should do, and instead folios are created and filled
+after file EOF.
+
+These beyond EOF folios are not visible to user-space and hence this is
+a silent regression.
+
+This commit fixes the code to only subtract the minimum of bytes or
+PAGE_SIZE, and which ensures the variable does not underflow.
+
+Link: https://lore.kernel.org/20261209235049.821595-1-phillip@squashfs.org.uk
+Link: https://patch.msgid.link/20261209235049.821595-2-phillip@squashfs.org.uk
+Fixes: 5641371fd0b3 ("squashfs; convert squashfs_copy_cache() to take a folio")
+Signed-off-by: Phillip Lougher <phillip@squashfs.org.uk>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: <stable@vger.kernel.org>
+
+ fs/squashfs/file.c |   10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+--- a/fs/squashfs/file.c~squashfs-fix-regression-in-squashfs_copy_cache
++++ a/fs/squashfs/file.c
+@@ -398,6 +398,7 @@ void squashfs_copy_cache(struct folio *f
+ 	struct squashfs_sb_info *msblk = inode->i_sb->s_fs_info;
+ 	int i, mask = (1 << (msblk->block_log - PAGE_SHIFT)) - 1;
+ 	int start_index = folio->index & ~mask, end_index = start_index | mask;
++	size_t avail;
+ 
+ 	/*
+ 	 * Loop copying datablock into pages.  As the datablock likely covers
+@@ -405,12 +406,13 @@ void squashfs_copy_cache(struct folio *f
+ 	 * grab the pages from the page cache, except for the page that we've
+ 	 * been called to fill.
+ 	 */
+-	for (i = start_index; i <= end_index && bytes > 0; i++,
+-			bytes -= PAGE_SIZE, offset += PAGE_SIZE) {
++	for (i = start_index; i <= end_index && bytes; i++,
++			bytes -= avail, offset += avail) {
+ 		struct folio *push_folio;
+-		size_t avail = buffer ? min(bytes, PAGE_SIZE) : 0;
+ 		bool updated = false;
+ 
++		avail = min(bytes, PAGE_SIZE);
++
+ 		TRACE("bytes %zu, i %d, available_bytes %zu\n", bytes, i, avail);
+ 
+ 		push_folio = (i == folio->index) ? folio :
+@@ -424,7 +426,7 @@ void squashfs_copy_cache(struct folio *f
+ 		if (folio_test_uptodate(push_folio))
+ 			goto skip_folio;
+ 
+-		updated = squashfs_fill_page(push_folio, buffer, offset, avail);
++		updated = squashfs_fill_page(push_folio, buffer, offset, buffer ? avail : 0);
+ skip_folio:
+ 		folio_end_read(push_folio, updated);
+ 		if (i != folio->index)
+_
+
+Patches currently in -mm which might be from phillip@squashfs.org.uk are
+
+squashfs-fix-regression-in-squashfs_copy_cache.patch
+squashfs-convert-squashfs_compressed_-to-inline-functions.patch
+squashfs-convert-squashfs_inode_-and-squashfs_mkinode-to-inline-functions.patch
+squashfs-convert-squashfs_fragment_-to-inline-functions.patch
+squashfs-convert-squashfs_lookup_-to-inline-functions.patch
+squashfs-convert-squashfs_id_-to-inline-functions.patch
+squashfs-convert-squashfs_xattr_-to-inline-functions.patch
+squashfs-fix-offset-in-squashfs_read_inode-trace-statements.patch
+squashfs-dont-compute-start-or-alloc-memory-on-empty-directory-or-index.patch
+squashfs-fix-fragment-bytes-overflow-on-32-bit-architectures.patch
+squashfs-fix-fragment-index-table-length-too-large-exploit.patch
+squashfs-sanity-check-inode-metadata-block-location.patch
+squashfs-sanity-check-directory-metadata-block-location.patch
+squashfs-widen-xattr-count-variables-and-add-sanity-check.patch
+squashfs-very-large-files-can-exceed-an-int-or-size_t.patch
+squashfs-add-more-sanity-checking-to-squashfs_block_size.patch
+squashfs-sanity-check-fragment-block-location-and-range.patch
+squashfs-sanity-check-block-list-sizes-and-range.patch
+squashfs-dont-store-large-export-table-indexes-in-memory.patch
+squashfs-dont-store-large-fragment-table-indexes-in-memory.patch
+squashfs-dont-store-large-xattr-id-table-indexes-in-memory.patch
+squashfs-fix-variables-in-directory-code-and-add-more-sanity-checks.patch
+squashfs-check-index-isnt-greater-than-s64_max-in-squashfs_read_data.patch
+
