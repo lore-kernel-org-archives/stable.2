@@ -1,63 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.97.204.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899865;
-	b=Kx0S3iqcCnJgWHLkg8CqU8abZhIiCO38nVnYkjyh09fkpe9YqhF273CIC7VmkN9xWT6a
-	 b+YUUCL0bu8YadOhFm4pBcXNIBiAqR4tYMk4JJYHgO6je6/u15bM2dGX4CI03rxofCf+J
-	 Tn5fxdbHJWyW9E7D6EVTMv/L0H424wsJklpjxMSTFRl7M+joVK+uMVS7xX22+0LWSyZIa
-	 5rbA/kndEJb78fTzq8f5jgh1LvUIkt0l5ytmnhPvmb36yTFkJGjDy6uEO6ezm8tSQvwcW
-	 W6jR6NaVcDeOY9rEX/B5ANQ98qXm+EE2eEmq/TemqGyygchjxaS8Hgjmh3E04zTmt0A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899865;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Reply-To:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:X-FN-MUUID:
-	 X-Scan-TS;
-	bh=7Rka/9qjg6WpWyT300iyuc9f6aWh+QouaHIABWcEecY=;
-	b=JZsKNT53meK0r5ivrUSnKqcZOYr0UD7y0a0EoNjlY1NstsDNP6/lCjxTXLGJNpUok0dJ
-	 u0WSo/D+bLq3+NzJSOMgxG+dgNDU+Z+Fsa7Jw4DxJzCSu03ZbpIAyUI4szQTj3RJpe9fd
-	 JsatP6ZUKUI3BiXPedYK1et6jwGlMyTfsIlFZPcNBroHk7RdND3HwG8HDwA8a5PuBRqPP
-	 md0MopjO006x2MopxjiOIbtvXNNFrazZ7liN+NsNjIm7bp3Syk7cjXZaGfApeEHk0ocgx
-	 rCJIAfQcMYHX5E4CnxdYK75twieTAryNNL+ka4bFHmDw8i3cGGVQVUIGdKFS4XCBhrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=freenet.de;
-	spf=pass smtp.mailfrom=freenet.de;
-	dkim=pass header.d=freenet.de header.i=@freenet.de header.a=rsa-sha256 header.s=mjaymdexmjqk header.b=G6q4c1nY;
-	arc=none smtp.remote-ip=194.97.204.12
-Received: from mout.freenet.de (mout.freenet.de [194.97.204.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796899905;
+	b=R3yz6g+ToYqJR/NeaPpxWqQY5+79OFo3FVUrerxLuKwNa9W7LTMxIpH1Hvx3/UWf+Rpu
+	 GIRup6fQAyee851FDU1p+noV8bdjGgIzuLXMdifRS9C9JiHP9pHTLZ98dKH6nAzxmS0dc
+	 aLxcFFAjnZAB/kV368eilyiOf8TqnSnfS+QeH3hy0ku3P0JZmHZlNSZdj978xYmadLX0g
+	 lNDXjjf1A5BSJ9/Wrj/LSt0iaa8tqNn0obKV7uPt3XNG+zvuL3opqECpNvU2u/ZtOqonK
+	 /NHSDrsCNSde4cGcth3Fih1yh5mhbYrQ0LTbLiXegID+dZ857Uk/nYVzgbLbsCe3hdw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899905;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Ir/M0oEgiGKPQ2EITYWsWFPwAoDDVZP02ZUU3hdEPQw=;
+	b=pDAf4a9JmpJArWVeV8DwlXFVIxKxg8Ru3uEWzxmZot6CSt5PyPGLLu5hPEtK7GTKTKLg
+	 Fu+cGiF8gaxWOXjxynI6gBb/Hjw1oO3ivO6fJppZjyQMJtQ01D82zV13uXCrsjvnN0BbZ
+	 oTOf2zUU2BuGajFakOUzJ3ci634vgOjEkq19r+HGeYUdzuRJLVnVBtldYL+nMbuKqEkE/
+	 Xz8QRtVZRX38h0r7RuEkltWoiz2Zy2UofVYq3rijTU6ehgnEEfs2taQc0YRjdQUCRAWWR
+	 YBh+hInsIEtFWjSanoZOxoPyk3DSowvyw3CUV086uRA21wsFbRTV3piE8T5pGDFDcmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3+0mo03;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.48
+Received: from mail-vs1-f48.google.com (mail-vs1-f48.google.com [209.85.217.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D87606A33F
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:51:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9D87606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=freenet.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=freenet.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06AAD606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:51:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06AAD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=freenet.de header.i=@freenet.de header.a=rsa-sha256 header.s=mjaymdexmjqk header.b=G6q4c1nY
-Received: from [2001:748:400:3319::5] (helo=sub9.mail.fnrz.de)
-	by mout5.mail.fnrz.de with esmtpa (ID hraschke@freenet.de) (port 25) (Exim 4.98.2 #2)
-	id 1xbbjh-00000003Lmo-2jaP;
-	Thu, 10 Dec 2026 11:50:53 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=freenet.de;
-	s=mjaymdexmjqk; h=Content-Type:In-Reply-To:From:References:Cc:To:Subject:
-	Reply-To:MIME-Version:Date:Message-ID:Sender:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=7Rka/9qjg6WpWyT300iyuc9f6aWh+QouaHIABWcEecY=; b=G6q4c1nY6W4SVzr2SZYHb8ylQb
-	jZG0c479nD9I5dCbSJbhsRrxOncRs3WNv5lJQiyqo1oSQeaxibZexa17YtA5uwGrWFkszHU0vcDea
-	9dplt5Qc7eAdPRpSBy7MAtdQ3L/XAqA/bdfqJ68nsSAlgu49f9ZgMTGqpGvsXB/Bk5IAz2xPEGiti
-	NK+NOxZN11hJ++XOrzc/b2TCaYiqwAZ/nwgBYNm0n5n8tkTY740/Fe9eAHdkEfH2WJSRiMESUQNjm
-	Ls70YY8QcX8pIRSaMpwvveaB0yM5xw151HsDn9orNidgBG9JVskQ5Re0GWU4h8VQrtw1z+85qUSt0
-	WGPqfE2g==;
-Authentication-Results: freenet.de;
-	iprev=fail smtp.remote-ip=2a00:20:6424:54e6:34c4:6fc5:dd27:4999;
-	auth=pass (PLAIN) smtp.auth=hraschke@freenet.de
-Received: from [2a00:20:6424:54e6:34c4:6fc5:dd27:4999] (port=50170)
-	by sub9.mail.fnrz.de with esmtpsa (ID hraschke@freenet.de) (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (port 587) (Exim 4.98.2 #2)
-	id 1xbbjh-0000000DfMm-1sQe;
-	Thu, 10 Dec 2026 11:50:53 +0100
-Message-ID: <ab272a79-ecf3-4fce-8b90-593dac4c4639@freenet.de>
-Date: Thu, 10 Dec 2026 11:50:49 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3+0mo03
+Received: by mail-vs1-f48.google.com with SMTP id ada2fe7eead31-7dad1e3e649so604540137.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 02:51:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796899904; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TxqjsrD9eaPmoLNyVIHM+a1nLwt5/IsDExTL0ox1vHwGdqAJhKF5HcrkowsuTK3CFo
+         ZbTe7JpyDKVMQvdhntuJesZ4sxOHXBbyWfj6DGgz6eiJqotabYoUYCNVTshNeamuvU1I
+         bv+FDhidAMFT8vAq/LgDPTpGyHuH/JsIPDXPEU+aDJdgOkLftQyF+2adQDw5KnRC2yZK
+         PlBEJer6wLshPqNS5XiLLfjV6oXXcrwomHymsuCwrTGPBN62GSLLTfQv3NsNTW6dRWpD
+         M28WIzw6YdhxLhes4qco5L2bsf9JawEVjDX7q6k0eBfr4mcRWPASCvmzaxUFOrlkExoV
+         fW0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Ir/M0oEgiGKPQ2EITYWsWFPwAoDDVZP02ZUU3hdEPQw=;
+        fh=aRmInACxH/a7nbU7kkJTUZZwX47QdORrxZMsuRuUDFE=;
+        b=Z0jy0jyYY1FBzePITowA3kLkWx4I6r/tYi2S5Vyfb5m9i2J9NfMvyVaGZBVpgIpWi9
+         LNudinBQJQ+DOhB4r+8UmdBgNVOS+KdykrY+UsCaduz3aEiSN/IXg9RJ7yqM6s4dkwlY
+         2ULagstRBetfLkQgZNxQ39hvFWzieGGz+JO/UExTvgoveveHGs++n9b2H2+/QXXs1xxM
+         zA+6nBB7iToS6dGY2Pgqk+IYnZtThPe5B4ddlYiA7oEZCDX1wU12qc8d+EOow5e83/7C
+         RNENLcBVNW5gWTl1qrU+ujC6J+k3e2COhZ13qroO/6BCRPIiUFloQ6Xn5S2VUHF9nHNc
+         9AcA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796899904; x=1797504704; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ir/M0oEgiGKPQ2EITYWsWFPwAoDDVZP02ZUU3hdEPQw=;
+        b=q3+0mo03VfxqygWN9DoIwnDwJ/DZ7/fCAFNBb/bjdWLRcJlk/Gs38yDECTr6zeu0OJ
+         P/O8fS/A3TO4QcNhoD/ME6F5VzAMkyg+aN98cVKdyKmDstlkjD6veVP5MW+9FpZJaWZj
+         PnUuugKZBlQWnLd29EtiwFHpKUI5QWDQVokSf+iD6OUgPh8haragy4Gt1kw2aMCipD86
+         Wcak8DhW7E8+s+kt0axlOqJBBSkf3e1QC0g9nRHzlIGdmRT+5Jm0wZ+4z/22hxTwB1Ip
+         6YNHzJoT/+C60khzNXkAs2CaWKIF+Wu0cG5Tvo6q03QcLjlwZWLgf1X4XmJh1nz9mtO9
+         w9nw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796899904; x=1797504704;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ir/M0oEgiGKPQ2EITYWsWFPwAoDDVZP02ZUU3hdEPQw=;
+        b=xafxB1PWctq6XnO4de+4gq9nmpGmamxTJdibrQQn3LqVT83mibLhtJPdsPW40vqpUS
+         Tq42flzJRX5BH0q0Sk6rjOqFgB3H/IO5sEO01jtdsMC5ZzBziFt3bLD0nxUCrbix7n02
+         Z37y+I2TNwm3/Vx5UXSRgE3PKtYE74X8U4+GnTgAsB8+Z1KebdGm9Ynwa3p6dwKtj4Hx
+         /ZHOrJQEgqt0MZgg2jJHQ35dI9zQGBjR0uqRWI7Ku2gLd1uDs2YvZnyYQshZPnJjhol9
+         xG992WRroX58GcCvas7E9wtHKMCQ8pJqG561HFddtx4E3u7sW6zPk4e4zPaW6R2raZB9
+         3VYQ==
+X-Forwarded-Encrypted: i=1; AL+hErE3/KrhjtsHexNN5gYMVxa24evDmA3A4IcYoSaRBKn/49DbjB6q+xI3b1pmwzbeeUDQMYiOAGo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5YZIBtqaRhouh6zh/4YZLPotsnH4kmNX8nVCo/Lqn71FVo+TF
+	Z+pFzWjQ0slyC3faAOwixRZwkn2XxKXd74XDB/XgOpQPq236fX82+f82+dpiHBfHCmNs4eIM6XX
+	yG+8qzOsDItzaHaiRUn8g3UTBVqM80anjnmUYdxU=
+X-Gm-Gg: AZFdTZfj/HFBOFQHlUPFdqnT513bG8OlZNZSSdsxy1qNnwNbsOhGEzkbFo0079kLZ55
+	icfHJ608VsfIQZTCAtqE/6E+Tzedt2HgLIpiAWMla0YKEKOXP15mEe8H+pentE+/+Crs714u8Uo
+	3JFj544QTIoLH8kfJrkdMa9RczxzyEhFMcBsHchUBz4YBZbPYuetC8Kbxvq2CjSybf5ZyzQV2pQ
+	7mcPsA7IW+Y3wsMUZFmvR1QBwgQEZ4sHnG39KPwxmOLtNcQ2SiWE71QXi3oZ1ZE8+gN0cM7RvU4
+	CNx+eaLMNdlwsdD4VlvXPKw73AKxHctbO0huXyn2CrbrovIo3KRA6SgU/BhZ3BTbDV69gE1LseN
+	Jcziyq1JveYs6A6t+InzppwFa7wu5K8m44sHSeSk1NwB4dXPk8B0yRWqjPO39WGuIpDAFUHDCVj
+	+P/5xgyXudzniGTNTPoKA79nbkjcCxpz+0ch4QZQXFp8z0A1y7GszjI54xH4JDQ43n6DFATv11W
+	6HHzZD2CsO96LwfLSNxjuoX8brz7LdJHDbRmPq8a4SfhoBRW5HD
+X-Received: by 2002:a05:6102:149a:b0:7db:153e:1a13 with SMTP id
+ ada2fe7eead31-7db48879377mr3351982137.0.1796899903949; Thu, 10 Dec 2026
+ 02:51:43 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,211 +106,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: hrprv@freenet.de
-Subject: Re: [PATCH v2] drm/i915/cdclk: Don't WARN for a missing DPLL0
- override bit on SKL/derivatives
-To: "Barry K. Nathan" <barryn@pobox.com>,
- Ville Syrjala <ville.syrjala@linux.intel.com>,
- intel-gfx@lists.freedesktop.org
-Cc: stable@vger.kernel.org, =?UTF-8?Q?Mateusz_Jo=C5=84czyk?=
- <mat.jonczyk@o2.pl>
-References: <20261204231720.922-1-ville.syrjala@linux.intel.com>
- <20261207192937.23703-1-ville.syrjala@linux.intel.com>
- <45b69d05-80ca-4981-9e09-254eee5c9e68@pobox.com>
-Content-Language: de-DE
-From: "h.raschke" <hraschke@freenet.de>
-Autocrypt: addr=hraschke@freenet.de; keydata=
- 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
- enBkuYbi4WcN/fiwEsdKKQ==
-In-Reply-To: <45b69d05-80ca-4981-9e09-254eee5c9e68@pobox.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------sGGvla8KpJxiF4YHK0n3VQhw"
-X-FN-MUUID: 17968998534A06A31AD920O
-X-Scan-TS: Thu, 10 Dec 2026 11:50:53 +0100
+References: <20261204-submit-onenand-oob-fixes-v1-v1-0-6c68634d239b@gmail.com>
+ <875wx24tc9.fsf@bootlin.com> <CADvTj4or00hPNhWjqSELJ0OMW9aMw1tquey5XYPNMTA6sMDjgw@mail.gmail.com>
+ <878q1x1lfe.fsf@bootlin.com>
+In-Reply-To: <878q1x1lfe.fsf@bootlin.com>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Thu, 10 Dec 2026 03:51:33 -0700
+X-Gm-Features: Aa3M54pSDPsLTvuTzVPTSNBYUtQOYAdvIYYecUt6YjlMeMtPvMPomDDDY6ETWiE
+Message-ID: <CADvTj4oAjDujsQOPdudwNpphkFdFrmArsoVvtst12Dz2x=nTOw@mail.gmail.com>
+Subject: Re: [PATCH 0/2] mtd: onenand: fix OOB transfer lengths and offsets
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Kyungmin Park <kyungmin.park@samsung.com>, Richard Weinberger <richard@nod.at>, 
+	Vignesh Raghavendra <vigneshr@ti.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Thomas Gleixner <tglx@cruncher.tec.linutronix.de>, linux-mtd@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------sGGvla8KpJxiF4YHK0n3VQhw
-Content-Type: multipart/mixed; boundary="------------yCaGJUW0za6E7IU509IBd0sR";
- protected-headers="v1"; hp="clear"
-Message-ID: <ab272a79-ecf3-4fce-8b90-593dac4c4639@freenet.de>
-Date: Thu, 10 Dec 2026 11:50:49 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: hrprv@freenet.de
-Subject: Re: [PATCH v2] drm/i915/cdclk: Don't WARN for a missing DPLL0
- override bit on SKL/derivatives
-To: "Barry K. Nathan" <barryn@pobox.com>,
- Ville Syrjala <ville.syrjala@linux.intel.com>,
- intel-gfx@lists.freedesktop.org
-Cc: stable@vger.kernel.org, =?UTF-8?Q?Mateusz_Jo=C5=84czyk?=
- <mat.jonczyk@o2.pl>
-References: <20261204231720.922-1-ville.syrjala@linux.intel.com>
- <20261207192937.23703-1-ville.syrjala@linux.intel.com>
- <45b69d05-80ca-4981-9e09-254eee5c9e68@pobox.com>
-Content-Language: de-DE
-From: "h.raschke" <hraschke@freenet.de>
-Autocrypt: addr=hraschke@freenet.de; keydata=
- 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
- enBkuYbi4WcN/fiwEsdKKQ==
-In-Reply-To: <45b69d05-80ca-4981-9e09-254eee5c9e68@pobox.com>
+On Thu, Dec 10, 2026 at 3:26=E2=80=AFAM Miquel Raynal <miquel.raynal@bootli=
+n.com> wrote:
+>
+> On 10/12/2026 at 02:44:47 -07, James Hilliard <james.hilliard1@gmail.com>=
+ wrote:
+>
+> > On Wed, Dec 9, 2026 at 3:54=E2=80=AFAM Miquel Raynal <miquel.raynal@boo=
+tlin.com> wrote:
+> >>
+> >> On 04/12/2026 at 23:53:32 -07, James Hilliard <james.hilliard1@gmail.c=
+om> wrote:
+> >>
+> >> > A spare-only read that ends partway through its last page can copy m=
+ore
+> >> > bytes than requested. Separately, OneNAND uses low bits of the main
+> >> > data address to select spare bytes, so a read or write can start at =
+the
+> >> > wrong position within the spare area.
+> >> >
+> >> > Limit the last read to the bytes still requested. Take the spare
+> >> > offset from the OOB request and have the bad-block marker writer pas=
+s
+> >> > its offset there as well.
+> >> >
+> >> > Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+> >> >
+> >> > ---
+> >> > James Hilliard (2):
+> >> >       mtd: onenand: limit the last spare-area read to the remaining =
+bytes
+> >> >       mtd: onenand: take the spare-area column from the OOB request
+> >> >
+> >> >  drivers/mtd/nand/onenand/onenand_base.c | 130 ++++++++++-----------=
+-----------
+> >> >  1 file changed, 40 insertions(+), 90 deletions(-)
+> >> > ---
+> >> > base-commit: 4e5457fcbc14d21e7c004c3159e78fc63838029e
+> >> > base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.g=
+it mtd/next
+> >> > change-id: 20261204-submit-onenand-oob-fixes-v1-10db347cf4bc
+> >>
+> >> Prerequisites are not relevant. The onenand patch set should be
+> >> independent. Please base all your series on nand/next or mtd/next, not
+> >> on your other series. Otherwise when I apply them it creates an absolu=
+te
+> >> mess and a lot of conflicts. Order and pace the submissions if needed.
+> >
+> > I based these two OneNAND patches directly on 4e5457fcbc14, which was
+> > the tip of mtd/next when I posted them. Neither patch depends on the
+> > mtdchar series or any other series.
+> >
+> > I rechecked both patches from lore. They apply cleanly, in order, to
+> > nand/next at 91d67e9cb907 and to mtd/next at 921ae7b784ed, with no
+> > other patches needed first.
+>
+> I don't know, they pulled many of you other patches. The dependencies
+> need fixing. You can maybe retry since I updated the tip. You probably
+> don't need deps at all in this case actually.
 
---------------yCaGJUW0za6E7IU509IBd0sR
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+I'm confused, none of the metadata specifies any prerequisites in
+this series at all. I double checked this applies, the metadata format
+is slightly different here since I'm using a pre-release b4 but none
+of what is specified here is a dependency and should work fine in
+older b4 versions.
 
-SSBidWlsdCBteSA3LjMuOCAibW9ub2xpdGgiIHdpdGggcGF0Y2ggdjIgYW5kIGl0DQpmaXhl
-ZCB0aGUgc3BsYXQgZm9yIG1lIG9uIGJvdGggREVMTDc0ODAgYW5kIDcyODAgKFNLTCkNCg0K
-VGVzdGVkLWJ5OiBIb2xnZXIgUmFzY2hrZSA8aHJhc2Noa2VAZnJlZW5ldC5kZT4NCg0KQW0g
-MTAuMTIuMjYgdW0gMDk6Mzkgc2NocmllYiBCYXJyeSBLLiBOYXRoYW46DQo+IE9uIDEyLzcv
-MjYgMTE6MjkgQU0sIFZpbGxlIFN5cmphbGEgd3JvdGU6DQo+PiBGcm9tOiBWaWxsZSBTeXJq
-w6Rsw6QgPHZpbGxlLnN5cmphbGFAbGludXguaW50ZWwuY29tPg0KPj4NCj4+IEFwcGFyZW50
-bHkgbW9zdCAoYWxsPykgU0tML2Rlcml2YXRpdmUgc3lzdGVtcyBjb21lIGJhY2sgZnJvbQ0K
-Pj4gUzMgd2l0aCBEUExMMCBlbmFibGVkIGFuZCBsb2NrZWQgYnV0IHdpdGhvdXQgdGhlIG92
-ZXJyaWRlIGJpdA0KPj4gYmVpbmcgc2V0Lg0KPj4NCj4+IFN1cHByZXNzIHRoZSBXQVJOIGZv
-ciB0aGUgbWlzc2luZyBvdmVycmlkZSBiaXQgYnV0IHByb2NlZWQgdG8NCj4+IHNhbml0aXpl
-IERQTEwwIHRvIG1ha2Ugc3VyZSBpdCdzIGluIGEgc3RhdGUgd2Ugd2FudC4gRHVyaW5nDQo+
-PiBib290IHRoZSBHT1AgZG9lcyBzZXQgdGhlIG92ZXJyaWRlIGJpdCBjb3JyZWN0bHksIHNv
-IHRoZQ0KPj4gc2FuaXRpemF0aW9uIGRvZXNuJ3Qga2ljayBpbiB0aGVyZS4NCj4+DQo+PiBT
-byBmYXIgdGhpcyBiZWhhdmlvciBoYXMgYmVlbiBvYnNlcnZlZCBvbiBIUCAxNy1ieTAwMDFu
-dywNCj4+IERlbGwgTGF0aXR1ZGUgNzQ4MC83NDkwLCBMZW5vdm8gVGhpbmtQYWQgVDE0IEdl
-biAxLCBhbmQNCj4+IE5VQzdpNUJOSC4NCj4+DQo+PiB2MjogT25seSBzdXBwcmVzcyB0aGUg
-V0FSTiwgbm90IHRoZSBzYW5pdGl6YXRpb24NCj4+DQo+PiBDYzogc3RhYmxlQHZnZXIua2Vy
-bmVsLm9yZw0KPj4gUmVwb3J0ZWQtYnk6IE1hdGV1c3ogSm/FhGN6eWsgPG1hdC5qb25jenlr
-QG8yLnBsPg0KPj4gUmVwb3J0ZWQtYnk6IEJhcnJ5IEsuIE5hdGhhbiA8YmFycnluQHBvYm94
-LmNvbT4NCj4+IFJlcG9ydGVkLWJ5OiBIb2xnZXIgUmFzY2hrZSA8aHJhc2Noa2VAZnJlZW5l
-dC5kZT4NCj4+IENsb3NlczogDQo+PiBodHRwczovL2dpdGxhYi5mcmVlZGVza3RvcC5vcmcv
-ZHJtL2k5MTUva2VybmVsLy0vd29ya19pdGVtcy8xNzk5Nw0KPj4gRml4ZXM6IGE2ZTk3Njdj
-YTJlMyAoImRybS9pOTE1L2NkY2xrOiBJZ25vcmUgU1dGMTggaW4gU0tMIENEQ0xLIA0KPj4g
-c2FuaXRpemF0aW9uIikNCj4+IFNpZ25lZC1vZmYtYnk6IFZpbGxlIFN5cmrDpGzDpCA8dmls
-bGUuc3lyamFsYUBsaW51eC5pbnRlbC5jb20+DQo+PiAtLS0NCj4+IEkgZGVjaWRlZCB0aGF0
-IHNpbmNlIHRoaXMgb25seSBoYXBwZW5zIGR1cmluZyBTMyByZXN1bWUgdGhhdCBpdCdzDQo+
-PiBwcm9iYWJseSBiZXR0ZXIgdG8ga2VlcCB0aGUgc2FuaXRpemF0aW9uIGFuZCBqdXN0IHNr
-aXAgdGhlIFdBUk4uDQo+Pg0KPj4gSXQgYWxzbyBsb29rcyBsaWtlIHRoaXMgbWlnaHQgYmUg
-aG93IGl0IHdvcmtzIG9uIGFsbCBTS0wvZGVyaXZhdGl2ZQ0KPj4gc3lzdGVtcy4gSW4gYWRk
-aXRpb24gdG8gdGhlIGFscmVhZHkgcmVwb3J0ZWQgbWFjaGluZXMgSSBkdWcgdXAgYQ0KPj4g
-ZmV3IEtCTHMgbG9jYWxseSBhbmQgYWxzbyBzYXcgdGhlIHByb2JsZW0gdGhlcmUuIFNhZGx5
-IHNvbWVvbmUgaGFzDQo+PiByZW1vdmVkIGFsbCBzdXNwZW5kIHRlc3RzIGZyb20gdGhlIENJ
-IEJBVCBydW5zIHNvIHdlJ3JlIG5vdA0KPj4gY2F0Y2hpbmcgYW55IG9mIHRoaXMgaW4gQ0kg
-OigNCj4+DQo+PiDCoCBkcml2ZXJzL2dwdS9kcm0vaTkxNS9kaXNwbGF5L2ludGVsX2NkY2xr
-LmMgfCAxNiArKysrKysrKysrKystLS0tDQo+PiDCoCAxIGZpbGUgY2hhbmdlZCwgMTIgaW5z
-ZXJ0aW9ucygrKSwgNCBkZWxldGlvbnMoLSkNCj4+DQo+PiBkaWZmIC0tZ2l0IGEvZHJpdmVy
-cy9ncHUvZHJtL2k5MTUvZGlzcGxheS9pbnRlbF9jZGNsay5jIA0KPj4gYi9kcml2ZXJzL2dw
-dS9kcm0vaTkxNS9kaXNwbGF5L2ludGVsX2NkY2xrLmMNCj4+IGluZGV4IDVkNTBmMGUzYjBk
-Zi4uOWU5NjlhYzljN2ZjIDEwMDY0NA0KPj4gLS0tIGEvZHJpdmVycy9ncHUvZHJtL2k5MTUv
-ZGlzcGxheS9pbnRlbF9jZGNsay5jDQo+PiArKysgYi9kcml2ZXJzL2dwdS9kcm0vaTkxNS9k
-aXNwbGF5L2ludGVsX2NkY2xrLmMNCj4+IEBAIC0xMDIwLDEyICsxMDIwLDIwIEBAIHN0YXRp
-YyB2b2lkIHNrbF9kcGxsMF91cGRhdGUoc3RydWN0IA0KPj4gaW50ZWxfZGlzcGxheSAqZGlz
-cGxheSwNCj4+IMKgwqDCoMKgwqAgdmFsID0gaW50ZWxfZGVfcmVhZChkaXNwbGF5LCBEUExM
-X0NUUkwxKTsNCj4+IMKgIMKgwqDCoMKgwqAgaWYgKGRybV9XQVJOX09OKGRpc3BsYXktPmRy
-bSwNCj4+IC3CoMKgwqDCoMKgwqDCoMKgwqDCoMKgICh2YWwgJiAoRFBMTF9DVFJMMV9IRE1J
-X01PREUoU0tMX0RQTEwwKSB8DQo+PiAtwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-IERQTExfQ1RSTDFfU1NDKFNLTF9EUExMMCkgfA0KPj4gLcKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoCBEUExMX0NUUkwxX09WRVJSSURFKFNLTF9EUExMMCkpKSAhPQ0KPj4gLcKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqAgRFBMTF9DVFJMMV9PVkVSUklERShTS0xfRFBMTDApKSkN
-Cj4+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHZhbCAmIChEUExMX0NUUkwxX0hETUlfTU9E
-RShTS0xfRFBMTDApIHwNCj4+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqAgRFBMTF9DVFJMMV9TU0MoU0tMX0RQTEwwKSkpKQ0KPj4gwqDCoMKgwqDCoMKgwqDCoMKg
-IHJldHVybjsNCj4+IMKgICvCoMKgwqAgLyoNCj4+ICvCoMKgwqDCoCAqIE9uIG1vc3QgKGFs
-bD8pIHN5c3RlbXMgRFBMTDAgZ2V0cyBlbmFibGVkIHdpdGhvdXQNCj4+ICvCoMKgwqDCoCAq
-IERQTExfQ1RSTDFfT1ZFUlJJREUgYmVpbmcgc2V0IGR1cmluZyBTMyByZXN1bWUuDQo+PiAr
-wqDCoMKgwqAgKiBEb24ndCBXQVJOIGFib3V0IGEgRFBMTF9DVFJMMV9PVkVSUklERSBtaXNt
-YXRjaC4NCj4+ICvCoMKgwqDCoCAqLw0KPj4gK8KgwqDCoCBpZiAoKHZhbCAmIERQTExfQ1RS
-TDFfT1ZFUlJJREUoU0tMX0RQTEwwKSkgPT0gMCkgew0KPj4gK8KgwqDCoMKgwqDCoMKgIGRy
-bV9kYmdfa21zKGRpc3BsYXktPmRybSwgIkRQTEwwIG92ZXJyaWRlIGJpdCBub3Qgc2V0XG4i
-KTsNCj4+ICvCoMKgwqDCoMKgwqDCoCByZXR1cm47DQo+PiArwqDCoMKgIH0NCj4+ICsNCj4+
-IMKgwqDCoMKgwqAgc3dpdGNoICh2YWwgJiBEUExMX0NUUkwxX0xJTktfUkFURV9NQVNLKFNL
-TF9EUExMMCkpIHsNCj4+IMKgwqDCoMKgwqAgY2FzZSBEUExMX0NUUkwxX0xJTktfUkFURShE
-UExMX0NUUkwxX0xJTktfUkFURV84MTAsIFNLTF9EUExMMCk6DQo+PiDCoMKgwqDCoMKgIGNh
-c2UgRFBMTF9DVFJMMV9MSU5LX1JBVEUoRFBMTF9DVFJMMV9MSU5LX1JBVEVfMTM1MCwgU0tM
-X0RQTEwwKToNCj4NCj4gSSB0ZXN0ZWQgdGhpcyB2MiBwYXRjaCBhZ2FpbnN0IGJvdGggNy4z
-LjggYW5kIDcuNC1yYzYsIGFuZCBpdCBhbHNvDQo+IGZpeGVzIHRoZSB3YXJuaW5nIG9uIG15
-IFRoaW5rUGFkIFQxNCBHZW4gMSwganVzdCBsaWtlIHYxIGRpZC4NCj4NCj4gVGVzdGVkLWJ5
-OiBCYXJyeSBLLiBOYXRoYW4gPGJhcnJ5bkBwb2JveC5jb20+DQo+DQoNCl9fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18NCg0KRGllc2UgRW1haWwg
-aXN0IE9wZW5QR1Agc2lnbmllcnQuDQoNCg0KDQo=
+When specifying a dependency in b4 you would see tags like these:
+prerequisite-change-id
+prerequisite-message-id
+prerequisite-patch-id
 
---------------yCaGJUW0za6E7IU509IBd0sR--
-
---------------sGGvla8KpJxiF4YHK0n3VQhw
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wsD5BAABCAAjFiEEzSQbz8nCL+9z+wbykx40uCg/nzUFAmsahAoFAwAAAAAACgkQkx40uCg/nzUE
-iwv+KSwCll3DS3/ACfHn9FfdBtbVEyYpCkYnJ9/AUsApSg7uByurSTLEnQEbJKgr/Ab7FnUVPJQZ
-VgnlKg1g9m9/aQjA2xUQ7ziLuTgR9xWvnlqa202aPpLpbPKVBMra9Z4BVJYVrAI3My8Ta2evNo+y
-DSEkmy4Ev/G8ETiDbpXCnLC8Rm19J0d5H185CFqsxyCFRRTNOCMIhi+Lfc3sSu++YQmpEU/KFOA5
-Lm2UPfKRzCjHI077gZdtRofo+Mug3CppwllVtkBxqOFjiaaIV66f/GDHOLHNLbw0EXgZQjR0To8W
-yjVcqFBkKqSOhpgs/h3wkDuLBLZk0GHaAHlivTlkBSyQO8YfaRp4KWChF0MDkGrsKe/ka2lyx089
-ykE1U7fLeaw9zbXRpHC95sZc+NtU6EbIiazWeMHLx5xqoDZa/2qScNlTSoOBirzsn2GvoKQdJ5aF
-DpNv6vryYkHw/FTy3taSeqTxfTTMT+yg5uOueruvjt0wpWZiYEHzrFwBGYc5
-=FCFr
------END PGP SIGNATURE-----
-
---------------sGGvla8KpJxiF4YHK0n3VQhw--
+>
