@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914585;
-	b=GMfBc2G5A/H3ZKl6lbVJ2cyOPNEMYFJn18d2F5lufFpQTD6lBtQWrbk5UMtzGVM3yghU
-	 dpZ1ALT0qCR4svB18YsJxtFcsF/xamnQ0UslfkdZtEl9B2goks4Q2Bpo9wSrpKcqVOYpW
-	 URJ7ilIinedCbMDM+53DC3Bu7k67szja+SuGM76ffHxqYrIAq2Q4yDeG2wVuIn9sNOcpH
-	 j7NvgSHCBtlemzqtk/ZChDephgJxefdI8JUK0UYdPB9MaTVJeqdr6q+areoLn5KdFmy7E
-	 SuMN9wgXSz6fpDZxmpE7diWZedWIH2dtvF2JiDVaa3iYcKtxYIhNfEDTOfdkKNFsLzQ==
+	t=1796914591;
+	b=gjj8ImWu9ZqqH7RRrUyIATBnhq9HjqK7C1xUqL7IlIe8NzCgCG+wqiAgN4kTet8siY+d
+	 Zojcml1jTVSF9VNuonFZWUt8DDwlZBMqmymv23QH5XX/NSBWdMO8ego2NiCkVjNDVxwc+
+	 pUC261V6Se/xVhuqLFedwa4NlRQo4UiYCuWQrNrJd+jMk+1paNZv2rLE02kZ81raoCUG1
+	 lCDbVCrQz+SHopZ/S5C+cnVi2DHrlU+MNPMQ4Jxi4KKIPEJ3hGJ6R366MI4vgxZGov8Q1
+	 kDtO7/NJxSfBaa3uCEA11gjb7f1rU+PB5Wz60E46iPYApmPh6/3XPMpFJY2jBqJf6Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914591;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=iDlOyuAcBbfQrp6hEXI04YFGewlk4fTRHMQC6VurLzk=;
-	b=QcryuPRLKbK0wrJt4wS6x1zjdOyU0XYTa8u7Iin4CNgiTEi3cJxLxtbIe9hqKtucDETT
-	 m9YhCXy/bwm9L//ggZI0CHAQM8C5kVGNITCxJOZ3UhZIE/tx4eQCvJicGbWNyF4SR77TK
-	 /h4UYCvq4ppdmb5IL/WXfhcsvp+txXMJqupRaSM4JTT1SvsGwSnNv8ehdzeDdAl9Q+eXo
-	 I6+9wITTxZwEdlQRujBByf8r8gB0D9/WK7rVX19R1J4NKXvn1ES45Krqzh8PNvadPN4e7
-	 ZIXYm/BFGn/DoXSTHmjXfs2xplnmrxHh//l9InGMlqdWhDYVUu7ohLKpU2ztlAw4K7g==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IhtiU4+seFNbZ/+r3oh+lXd+9JiNrq0xOtyEZ4m1T88=;
+	b=PCX7RZJz2sL2gm+3vRU3yefGgsgJd2JuxBH3iobvds/Vl3XZckEkdAk5ZVqMtgqDi7XT
+	 oGhRvqag8mx2hfpc/7vUhaeCDpe7IQkxktpu17D7ShsKm3HYmgqzX7lwbaCaI05ngvncs
+	 BObsYEUOPp9I3P6BNPnDPoIa0s24nhstlMjua4bYLUSH74q7n4IesLkU+ZLBob1CXhet1
+	 wJ1lJ7u3LzXDh9x5NJL0uNYUGh4Gljg95ZqfHgct8nZH1qmkMXp3+akrgPePrp+aXyAvw
+	 5zE6IbwDks9OC+YicrVuNLpNjAjMTdynwEUkIX0AOHCQXYKrROu/ZKI99jQsGkgi0zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LH1QZBLJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PZTKI6cU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56610606A325;
-	Thu, 10 Dec 2026 14:56:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4117C606A31A;
+	Thu, 10 Dec 2026 14:56:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LH1QZBLJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF5381F0092B;
-	Thu, 10 Dec 2026 14:56:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914585;
-	bh=iDlOyuAcBbfQrp6hEXI04YFGewlk4fTRHMQC6VurLzk=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PZTKI6cU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 467961F00A10;
+	Thu, 10 Dec 2026 14:56:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796914590;
+	bh=IhtiU4+seFNbZ/+r3oh+lXd+9JiNrq0xOtyEZ4m1T88=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LH1QZBLJ70jP8NkX5qUEdRQPlqD9RXZFvyuoaNNUMd0Udm2O0/gelpo2wLIaGC1lG
-	 Tfu/hbeNMDPMiHrDOd/hoWbM0PNLgwqdScOflgyAjfCIFukpCS7mnYFoB443VAd4tt
-	 5jy4ZugM553BsJtNE8oFa6fPIcMGHl98iXwRV+2esK6GIaK2Vo3ibZsVsBSERvssPK
-	 uzTWh12aSdkUAJlwid6B3yqa7v4z33NbWWIT8PBfMwmezDp5/gwLiCwdNNo5uG/3pM
-	 bn2iXEjMYrxoeHuoFq+47matCmxHQv9Uj377nSVCDsXe9n22yqRNGGIEXlgcrSO7ZC
-	 lZn7eD0yw0MCQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jin Park <jinyoungp@nvidia.com>,
-	Samuel Ortiz <sameo@linux.intel.com>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 9/9] regulator: aat2870: Duplicate regulator data per device
-Date: Thu, 10 Dec 2026 14:54:24 +0000
-Message-ID: <20261210145513.2606807-10-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210145513.2606807-1-lee@kernel.org>
-References: <20261210145513.2606807-1-lee@kernel.org>
+	b=PZTKI6cUXLWTcvXKbrE2HjGIFuPvOAJQ1EUgIKNQvtf8FmGh1acoFEN28vTEE/AGD
+	 s+3RbuKP2rHWAPQ8956uxTrqJPb/S/Q+wfSFmVzewrFNxRdT7V2fMwF4vqNQ8P08PS
+	 cS+JvUs91FCAuECwhIvNE/B7LHS3rouTF8obwrH8=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 323/592] ptp: vclock: preserve missing hardware timestamps
+Date: Thu, 10 Dec 2026 14:36:34 +0100
+Message-ID: <20261210134040.607671152@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+References: <20261210134032.263532301@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,84 +65,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-aat2870_get_regulator() returns a pointer into the static global
-aat2870_regulators array and mutates its fields in place, after which
-aat2870_regulator_probe() stores the parent MFD pointer into that shared
-entry.  Probing a second AAT2870 device overwrites the first device's
-state and leads to misrouted operations or use-after-free on removal.
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-Mark aat2870_regulators const and duplicate the matching entry per
-device with devm_kmemdup() before registering the regulator.
+------------------
 
-Fixes: f7eb6c5e8e5e ("regulator: aat2870: Add AAT2870 regulator driver")
-Closes: https://sashiko.dev/#/bug/linux-6f356dcb-fbbc-487c-8fb3-0f765ac5a4d6
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+From: James Hilliard <james.hilliard1@gmail.com>
+
+[ Upstream commit 63787dfd1b5ae720cc30dab5e66c8e4d81ff7391 ]
+
+Socket timestamp delivery converts hardware timestamps to a bound
+virtual clock before checking whether a hardware timestamp is present.
+A zero timestamp means that the packet has no hardware timestamp, but
+timecounter_cyc2time() can turn that zero into a nonzero virtual time.
+The socket then reports a hardware timestamp which was never supplied.
+
+Return zero without conversion when the input timestamp is absent.
+This also covers skb_get_tx_timestamp(), which checks for an absent
+timestamp after the same conversion.
+
+This was identified during review of virtual clock sampling changes.
+
+Fixes: d7c088265588 ("net: socket: support hardware timestamp conversion to PHC bound")
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Link: https://patch.msgid.link/20261026-ptp-vclock-sampling-v6-5-e705612541f1@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Applied unchanged except the kernel-doc return line in ptp_clock_kernel.h, which keeps this tree's colon-less "Returns" wording while adding the zero-timestamp clause. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/regulator/aat2870-regulator.c | 30 +++++++++++++++++----------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+ drivers/ptp/ptp_vclock.c         | 2 ++
+ include/linux/ptp_clock_kernel.h | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/regulator/aat2870-regulator.c b/drivers/regulator/aat2870-regulator.c
-index 52c08e6c4803..326886371e85 100644
---- a/drivers/regulator/aat2870-regulator.c
-+++ b/drivers/regulator/aat2870-regulator.c
-@@ -114,26 +114,33 @@ static const unsigned int aat2870_ldo_voltages[] = {
- 		},					\
- 	}
+diff --git a/drivers/ptp/ptp_vclock.c b/drivers/ptp/ptp_vclock.c
+index c047a1222ea43..a9f846bba62dc 100644
+--- a/drivers/ptp/ptp_vclock.c
++++ b/drivers/ptp/ptp_vclock.c
+@@ -326,6 +326,8 @@ ktime_t ptp_convert_timestamp(const ktime_t *hwtstamp, int vclock_index)
+ 	u64 ns;
  
--static struct aat2870_regulator aat2870_regulators[] = {
-+static const struct aat2870_regulator aat2870_regulators[] = {
- 	AAT2870_LDO(LDOA),
- 	AAT2870_LDO(LDOB),
- 	AAT2870_LDO(LDOC),
- 	AAT2870_LDO(LDOD),
- };
+ 	ns = ktime_to_ns(*hwtstamp);
++	if (!ns)
++		return 0;
  
--static struct aat2870_regulator *aat2870_get_regulator(int id)
-+static struct aat2870_regulator *aat2870_get_regulator(struct device *dev,
-+						       int id)
- {
--	struct aat2870_regulator *ri = NULL;
-+	const struct aat2870_regulator *template = NULL;
-+	struct aat2870_regulator *ri;
- 	int i;
+ 	srcu_idx = srcu_read_lock(&vclock_srcu);
  
- 	for (i = 0; i < ARRAY_SIZE(aat2870_regulators); i++) {
--		ri = &aat2870_regulators[i];
--		if (ri->desc.id == id)
-+		if (aat2870_regulators[i].desc.id == id) {
-+			template = &aat2870_regulators[i];
- 			break;
-+		}
- 	}
- 
--	if (i == ARRAY_SIZE(aat2870_regulators))
--		return NULL;
-+	if (!template)
-+		return ERR_PTR(-EINVAL);
-+
-+	ri = devm_kmemdup(dev, template, sizeof(*ri), GFP_KERNEL);
-+	if (!ri)
-+		return ERR_PTR(-ENOMEM);
- 
- 	ri->enable_addr = AAT2870_LDO_EN;
- 	ri->enable_shift = id - AAT2870_ID_LDOA;
-@@ -153,10 +160,11 @@ static int aat2870_regulator_probe(struct platform_device *pdev)
- 	struct regulator_config config = { };
- 	struct regulator_dev *rdev;
- 
--	ri = aat2870_get_regulator(pdev->id);
--	if (!ri) {
--		dev_err(&pdev->dev, "Invalid device ID, %d\n", pdev->id);
--		return -EINVAL;
-+	ri = aat2870_get_regulator(&pdev->dev, pdev->id);
-+	if (IS_ERR(ri)) {
-+		if (PTR_ERR(ri) == -EINVAL)
-+			dev_err(&pdev->dev, "Invalid device ID, %d\n", pdev->id);
-+		return PTR_ERR(ri);
- 	}
- 	ri->aat2870 = dev_get_drvdata(pdev->dev.parent);
- 
+diff --git a/include/linux/ptp_clock_kernel.h b/include/linux/ptp_clock_kernel.h
+index c892d22ce0a7b..9bb43029bad36 100644
+--- a/include/linux/ptp_clock_kernel.h
++++ b/include/linux/ptp_clock_kernel.h
+@@ -445,7 +445,7 @@ int ptp_get_vclocks_index(int pclock_index, int **vclock_index);
+  * @hwtstamp:     timestamp
+  * @vclock_index: phc index of ptp vclock.
+  *
+- * Returns converted timestamp, or 0 on error.
++ * Returns converted timestamp, or 0 if @hwtstamp is zero or on error.
+  */
+ ktime_t ptp_convert_timestamp(const ktime_t *hwtstamp, int vclock_index);
+ #else
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.53.0
+
+
 
