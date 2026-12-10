@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796915241;
-	b=am9NY1SMTgn0i8WxkveMYnaydZOYCxTlAw8AuvanN609qvV3pVkKWTr6ML05D5+0dxbK
-	 S5bOlQd5x28J7y8NSg7Ujz9/82Q2lNqZYrGAcnOHs5VpCkecPwe+tYylxg20m1yWObysd
-	 poWehEAt5W3cFe773yHZ5eZ84sly6AgUdlmQLE4e2nyqoV21GbFULXcLDfu+zMi1OBZhF
-	 S219MXkUf3FHRoJjXKSdyhnCKxFwRcUB5YcRgdwz/1TSBf3vp4UTn3gqgfcJR5cqtuyYk
-	 NMLUL9lhS363cu9L9d+JgIkGG6e6iQew6WuYt/dG4XCpC2WjIdmbRXxZXw6MAtjknkA==
+	b=zMjLqH9My63KH3gVoPnZSMNx8iDM0m3a+tlq7PvcLc4kpbZIn0zBYQ3TSs1NASJTX1/a
+	 l2ytopU8lZ0XHRFp5KSyeAL/gxUVz5K1Yl/AjP5e7tgcvctOZVN0/QTm0Lcj8I7echgrs
+	 bRM6IdpY16v7YJ6FrKUZnW9yq9UQt1EROpWUYKCSGq+1hwT5ZDW90Tcc9QYsUyKplpENv
+	 f9Dcf3ZcU6SEE1PMkl9SOS4TeiaFd0DR1n1SfhjPWVx/GPbwdoW/QASt6OSj1o1q5jCR/
+	 ho4wK5+/zT0m6UCBirveConv0j5iMSnXy2rrpeJDr0eaVaXpGENNHrvBxGkhrAY1t9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796915241;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7EeJ052dShYiGo24TIkrO0XJUXa7WTsDoG9Opulxu/8=;
-	b=sieuqT7NEEX484LtkCdEtSJ+D5mXl2fxCHunSi1MxUy93XjsDLdWHrv3KbzxAtfeHLYg
-	 zucIKTL+Moh+46xa83gdW9mDw9NgqmUy3wbmqewzPTLqKjaOe/IvukXvdzBG+mjz3F+u2
-	 oAcxgkE79YrWAHF692HglBsVSqJRGkiw5hmyfHk8jNJnP2Pr8jMswrh2QJyZXvOHHRExj
-	 YQoUmL++bzGLlQYQpwiZ3wHr/eKVUJgwC2ufzIcwgP7P+dJUYIz94CiyLgCqpnzlGVyzp
-	 jLWkXVBIddrTfj7bdlwEIvlM0ZKGvrJDqe4jHn9XsLYoRfVC6XsWg7b5ZSvqKoxxVxQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=YFT8nP86MInChoVL4T2Xog8GyFt8zGKL2iL3Te+00sE=;
+	b=PKA0wB3tisyRFP0WXkbE29QgXi7C6+Mh//zk4rAO6OxAOqkzKvLcSQtqUG0c2Yy3EXVQ
+	 M68VzKukJGIcT15GHBq0RxIjAy/bzjVoHjaJPlQTjS/HrneEci02vrBNsTQw+Iw6cVk+m
+	 GMLFkeC4zvOrdX4TxB1OUj3YImbq/WxlKjfyLlZo8setdKH/f1Ncw1gkHXKqRjJWJrBaA
+	 PN8JUgKpiUC1AGGRVQcPLdS321UoYkNhgPsNsHoFuh61Yu5LveFDvGIOicIccva1Z8Rr+
+	 X2OBC8Dpea89DYlZlzENz+ltxGC94gXoMsRU21Jganejw5n5pmUEtbjkBlW4xSpliCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2wCFTehb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YY1f21r/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21AC2606A31D;
-	Thu, 10 Dec 2026 15:07:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337AE606A334
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:07:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2wCFTehb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7954B1F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YY1f21r/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 611951F00A13;
 	Thu, 10 Dec 2026 15:07:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915241;
-	bh=7EeJ052dShYiGo24TIkrO0XJUXa7WTsDoG9Opulxu/8=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796915240;
+	bh=YFT8nP86MInChoVL4T2Xog8GyFt8zGKL2iL3Te+00sE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2wCFTehb4c9tpQJg/nlOb9d0umUiLq1kJCAELY25Vdkxh+vWsfwNvNWkq8j8VOW3r
-	 H44ssbMFZ+zFA+/PRYXXFVGkiz4UfI3mnfRA3aTBdLIDPi6fLyRKjtQLUY4MyqPiZL
-	 RLT0jnjb2LJAO1EeGuUqTOVdY7SMY12i/OF/117o=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=YY1f21r/IgfDXko8x3Xl4owQKfBO9G0qlYWit695mZe0xtD+4jEQvCXVsiWpgJVEi
+	 p+BxTg+YZmISpFMzrdSSw8kyKMFrdreC5Fjkb1qqkgMfpHAbKQMEVRdCTEoaSuQdvx
+	 aDFJaFNOiutF1ovAvHQ+a2H6cmysHVYjb13FoD2LAETCGMogIGsY4UJds8kFJFyNzR
+	 FOolNhfvco/1QI1TWnCydG0DrzIhku3Ta3/i/J5AvLbDDepgxs1wWGgtgECMB3pDfh
+	 RBRh8sKCvexFXUV8WXynUElQaImJYRWG174VeWRuFPdCr5ufV+iHS4uo7pW0xW8p18
+	 NtdDZ2hBRHtCg==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <chuck.lever@oracle.com>,
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 516/592] nfsd: lift NFSv4.0 handling out of nfsd4_cb_sequence_done()
-Date: Thu, 10 Dec 2026 14:39:47 +0100
-Message-ID: <20261210134045.308513117@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.6.y] tracing/probes: Zero out faulted dereferenced fields
+Date: Thu, 10 Dec 2026 10:07:19 -0500
+Message-ID: <20261210150703.3381909-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121023-brethren-jumble-6717@gregkh>
+References: <2026121023-brethren-jumble-6717@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,109 +61,181 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+From: Steven Rostedt <rostedt@goodmis.org>
 
-------------------
+[ Upstream commit 23c8af89aac3feb3867c5eb47aca5b3a2dccb70e ]
 
-From: Jeff Layton <jlayton@kernel.org>
+While looking at tasks global descriptor tables, I discovered the
+following anomaly:
 
-[ Upstream commit 6c1cefb84b3dee08e94b6908617f23f3fcc045e9 ]
+~# echo 't:sched sched_switch prev=prev mm=(task_struct)prev->mm ppgd=(task_struct)prev->mm->pgd' > /sys/kernel/tracing/dynamic_events
 
-It's a bit strange to call nfsd4_cb_sequence_done() on a callback with no
-CB_SEQUENCE. Lift the handling of restarting a call into a new helper,
-and move the handling of NFSv4.0 into nfsd4_cb_done().
+The above creates a tprobe on the sched_switch tracepoint and records the
+previous task_struct pointer, it's mm_struct and the pgd the mm_struct
+points to.
 
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
-[ sashal: Kept upstream's fall-through in nfsd4_cb_done() after nfsd4_requeue_cb() for a signalled NFSv4.0 callback, with context adjusted to the older cb_sequence_done structure. ]
+~# trace-cmd start -e tracepoints:sched
+
+            bash-1050    [000] d..3.    90.829478: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d30b623600 mm=0xffff88d30108c600 ppgd=0xffff88d33352b000
+          <idle>-0       [002] d..3.    90.836024: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d301870000 mm=0x0 ppgd=0x0
+     rcu_preempt-15      [002] d..3.    90.836031: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d3013ad100 mm=0x0 ppgd=0xffff88d33352b000
+
+The first event has is a user task that has both a valid mm_struct and a pgd.
+The second event is a kernel task where the mm_struct is NULL and so is the
+dereferenced pgd pointer.
+
+The third event is where things looked strange. The mm_struct is NULL but
+the dereferenced pgd has a value! That is: NULL->pgd produced something
+other than zero.
+
+The reason for this is that the probe_mem_read() and probe_mem_read_user()
+do not write to the destination on failure. The process_fetch_insn_bottom()
+loop does not check the return value of the dereference (as it is the last
+one), and does not update the event. That leaves the value for that failed
+field to be whatever was in the ring buffer at that time.
+
+Have both probe_mem_read() and probe_mem_read_user() set the destination to
+zero on failure to read the address.
+
+Now all pgd are zero when mm is zero.
+
+Also update the stage 2 of process_fetch_insn_bottom() to not return on
+fault but to just set the value to zero and also do not even bother
+dereferencing the address if the value is already zero. This allows the
+code to continue and fill in the zero into the memory location on the
+ring buffer.
+
+Link: https://lore.kernel.org/all/20261124092447.4dbf5233@gandalf.local.home/
+
+Cc: stable@vger.kernel.org
+Fixes: 533059281ee59 ("tracing: probeevent: Introduce new argument fetching code")
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+[ sashal: Inlined the upstream memory and string helper checks in process_fetch_insn_bottom() using a precomputed addr variable. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/nfsd/nfs4callback.c | 48 +++++++++++++++++++++++-------------------
- 1 file changed, 26 insertions(+), 22 deletions(-)
+ kernel/trace/trace_probe_tmpl.h | 50 ++++++++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 20 deletions(-)
 
-diff --git a/fs/nfsd/nfs4callback.c b/fs/nfsd/nfs4callback.c
-index 763dfe8ddc154..acfc31feccb4b 100644
---- a/fs/nfsd/nfs4callback.c
-+++ b/fs/nfsd/nfs4callback.c
-@@ -1008,6 +1008,17 @@ static bool nfsd4_queue_cb(struct nfsd4_callback *cb)
- 	return queue_work(clp->cl_callback_wq, &cb->cb_work);
- }
+diff --git a/kernel/trace/trace_probe_tmpl.h b/kernel/trace/trace_probe_tmpl.h
+index 6991ab3b9e0b9..8b80f49d840c4 100644
+--- a/kernel/trace/trace_probe_tmpl.h
++++ b/kernel/trace/trace_probe_tmpl.h
+@@ -96,7 +96,8 @@ fetch_store_symstring(unsigned long addr, void *dest, void *base)
+ 		return -ENOMEM;
  
-+static void nfsd4_requeue_cb(struct rpc_task *task, struct nfsd4_callback *cb)
-+{
-+	struct nfs4_client *clp = cb->cb_clp;
-+
-+	if (!test_bit(NFSD4_CLIENT_CB_KILL, &clp->cl_flags)) {
-+		trace_nfsd_cb_restart(clp, cb);
-+		task->tk_status = 0;
-+		cb->cb_need_restart = true;
-+	}
-+}
-+
- static void nfsd41_cb_inflight_begin(struct nfs4_client *clp)
- {
- 	atomic_inc(&clp->cl_cb_inflight);
-@@ -1268,22 +1279,6 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
- 	struct nfsd4_session *session;
- 	bool ret = false;
+ 	__dest = get_loc_data(dest, base);
+-	len = sprint_symbol(namebuf, addr);
++	/* Do not dereference NULL pointers */
++	len = addr ? sprint_symbol(namebuf, addr) : -1;
+ 	if (len < 0) {
+ 		*(u32 *)dest = make_data_loc(0, __dest - base);
+ 		return 0;
+@@ -138,41 +139,42 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 	struct fetch_insn *s3 = NULL;
+ 	int total = 0, ret = 0, i = 0;
+ 	u32 loc = 0;
+-	unsigned long lval = val;
++	unsigned long lval = val, addr;
  
--	if (!clp->cl_minorversion) {
--		/*
--		 * If the backchannel connection was shut down while this
--		 * task was queued, we need to resubmit it after setting up
--		 * a new backchannel connection.
--		 *
--		 * Note that if we lost our callback connection permanently
--		 * the submission code will error out, so we don't need to
--		 * handle that case here.
--		 */
--		if (RPC_SIGNALLED(task))
--			goto requeue;
--
--		return true;
--	}
--
- 	if (!cb->cb_holds_slot)
- 		goto requeue;
+ stage2:
+ 	/* 2nd stage: dereference memory if needed */
+ 	do {
++		/* Prevent dereferencing NULL val pointer */
++		addr = val ? val + code->offset : 0;
+ 		if (code->op == FETCH_OP_DEREF) {
+ 			lval = val;
+-			ret = probe_mem_read(&val, (void *)val + code->offset,
+-					     sizeof(val));
++			if (!addr || probe_mem_read(&val, (void *)addr, sizeof(val)) < 0)
++				val = 0;
+ 		} else if (code->op == FETCH_OP_UDEREF) {
+ 			lval = val;
+-			ret = probe_mem_read_user(&val,
+-				 (void *)val + code->offset, sizeof(val));
++			if (!addr || probe_mem_read_user(&val, (void *)addr, sizeof(val)) < 0)
++				val = 0;
+ 		} else
+ 			break;
+-		if (ret)
+-			return ret;
+ 		code++;
+ 	} while (1);
  
-@@ -1359,11 +1354,7 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
- 	rpc_restart_call_prepare(task);
- 	goto out;
- requeue:
--	if (!test_bit(NFSD4_CLIENT_CB_KILL, &clp->cl_flags)) {
--		trace_nfsd_cb_restart(clp, cb);
--		task->tk_status = 0;
--		cb->cb_need_restart = true;
--	}
-+	nfsd4_requeue_cb(task, cb);
- 	return false;
- }
- 
-@@ -1374,8 +1365,21 @@ static void nfsd4_cb_done(struct rpc_task *task, void *calldata)
- 
- 	trace_nfsd_cb_rpc_done(clp);
- 
--	if (!nfsd4_cb_sequence_done(task, cb))
-+	if (!clp->cl_minorversion) {
-+		/*
-+		 * If the backchannel connection was shut down while this
-+		 * task was queued, we need to resubmit it after setting up
-+		 * a new backchannel connection.
-+		 *
-+		 * Note that if we lost our callback connection permanently
-+		 * the submission code will error out, so we don't need to
-+		 * handle that case here.
-+		 */
-+		if (RPC_SIGNALLED(task))
-+			nfsd4_requeue_cb(task, cb);
-+	} else if (!nfsd4_cb_sequence_done(task, cb)) {
- 		return;
-+	}
- 
- 	if (cb->cb_status) {
- 		WARN_ONCE(task->tk_status, "cb_status=%d tk_status=%d",
+ 	s3 = code;
+ stage3:
+ 	/* 3rd stage: store value to buffer */
++	addr = val ? val + code->offset : 0;
+ 	if (unlikely(!dest)) {
+ 		switch (code->op) {
+ 		case FETCH_OP_ST_STRING:
+-			ret = fetch_store_strlen(val + code->offset);
++			ret = val ? fetch_store_strlen(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_USTRING:
+-			ret = fetch_store_strlen_user(val + code->offset);
++			ret = val ? fetch_store_strlen_user(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_SYMSTR:
+-			ret = fetch_store_symstrlen(val + code->offset);
++			ret = val ? fetch_store_symstrlen(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		default:
+@@ -185,22 +187,28 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 		fetch_store_raw(val, code, dest);
+ 		break;
+ 	case FETCH_OP_ST_MEM:
+-		probe_mem_read(dest, (void *)val + code->offset, code->size);
++		if (!addr || probe_mem_read(dest, (void *)addr, code->size) < 0)
++			memset(dest, 0, code->size);
+ 		break;
+ 	case FETCH_OP_ST_UMEM:
+-		probe_mem_read_user(dest, (void *)val + code->offset, code->size);
++		if (!addr || probe_mem_read_user(dest, (void *)addr, code->size) < 0)
++			memset(dest, 0, code->size);
+ 		break;
+ 	case FETCH_OP_ST_STRING:
+-		loc = *(u32 *)dest;
+-		ret = fetch_store_string(val + code->offset, dest, base);
+-		break;
+ 	case FETCH_OP_ST_USTRING:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_string_user(val + code->offset, dest, base);
++		if (!addr) {
++			*(u32 *)dest = make_data_loc(0, get_loc_offs(loc));
++			ret = 0;
++		} else if (code->op == FETCH_OP_ST_STRING) {
++			ret = fetch_store_string(addr, dest, base);
++		} else {
++			ret = fetch_store_string_user(addr, dest, base);
++		}
+ 		break;
+ 	case FETCH_OP_ST_SYMSTR:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_symstring(val + code->offset, dest, base);
++		ret = fetch_store_symstring(addr, dest, base);
+ 		break;
+ 	default:
+ 		return -EILSEQ;
+@@ -224,11 +232,13 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 			if (s3->op != FETCH_OP_ST_STRING &&
+ 			    s3->op != FETCH_OP_ST_USTRING) {
+ 				dest += s3->size;
+-				val += s3->size;
++				/* Only update a non NULL val */
++				if (val)
++					val += s3->size;
+ 				goto stage3;
+ 			}
+ 			code--;
+-			val = lval + sizeof(char *);
++			val = lval ? lval + sizeof(char *) : 0;
+ 			if (dest) {
+ 				dest += sizeof(u32);
+ 				*(u32 *)dest = update_data_loc(loc, ret);
 -- 
 2.53.0
-
-
 
