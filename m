@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896675;
-	b=OjDpP/pE7woFTTj2OzgXiWCf7yH0K4DbCzrDfuSporPV2NDglXO2m+dkI52sEQjik51e
-	 InN0guNZZN5rDWnCLe/wB676XL9lpVXYwNvcsurPHCxwThzZZbHpaZgReLogpUqOzax9C
-	 mCLv+egdjacpHm5ZY7ecfNBDKXmaHglhwhOywJBx4hOyFNWUlEvZz1JG52VWNkFRuX3b7
-	 CtDFVuITQrFUC+69t9vfIwGKU2ilWUUKRstzZs/m7xHqh50AFT1TKtWd8QoAIAH1qZRId
-	 vcyKSnsbyUHOrrXFRNHiCaC07P7kQ9jLC6thfsWgcGMlr7cVOUVusyTe8H/hIvPYlTA==
+	t=1796896684;
+	b=Jy6ZKRJ3rn0HvH/65V35LVMOnh7EcVQi6alRcT33ZkJXR77KNMgQLXXO4W5xU+hyegqc
+	 X25Mw3dqDeBFY14vxiM6QfdsKXo4YZ6Tjiwxlrfd8uTi13OMJ7ZJ9V5kzSu23GFGvVFhs
+	 dkqr2nwemUWcCqH6CIySAq4CcA/bIg6VDNSYbckGYkEa+DgEXHh6KJ2zCk/Ey2+hiY0V6
+	 6l/z9p4N4l9fa7OrzF7cwrdKunyPQGud4IP3LkxHsqdlhFBPCuyxsQKLL4DfJB0T6zWC6
+	 Kn4FWwicwCrs9gEx/7UnpIKzO0Zzao+3OFs8CczYUmpjadYrF91rx/tmb37V5wxEy6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896684;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=y+OPQxlh8vZ3KmBGaIho3BKYha6YYt6JNYzjXYBufp8=;
-	b=rft/ZawUmWCOAr6XmECblWV7HXYn/zxRJyXDUhubde2DwCBw8sIlnjwXmh+/Y2o0rBNU
-	 JyCy8nrBO+4tGvX1kVjPp4wnXcUoQcr9uVBg8RQi24xU4tlZ/0MLiUOjPRItMxcy1qcEE
-	 muhfkjQG7Po4USQSPL4b7bYYo8HpYjnqLE4B1amAhCxjRLQH6nh/IaNiQ9KzIzMtURUdQ
-	 ZOpP9MI/JHBfuH9pMlyiKtmHi+ZPn9+d3rOTssCcTHKyH2xnZDc2BNWkdFNaEg9X5TN03
-	 dPEGOsZJbPHXrnc28VKxX3FLn6d8lBP6d6awR1rDMzdTfClTXAEh34gjcq6rKL8KLJg==
+	bh=eAK/tAA3riQSK6DPjjGRYdnF0hapxIxxLNZ6BEWHINs=;
+	b=PZUzX7F51DY6lf5PKiqZWi9WbaiVtjMKP3trf5DuBYLtyHVgcKVt404cyLrSubuC928u
+	 qZWfro4MxzInq1hvUMAqpebMbLxUzQEr2/kLy0qhFDL4ux/TCITg2+Mwf1UOXBatFPw06
+	 kZHaA6zZYQn3znzpXPu0cNxToTyP7/pwY+ujDaD16Tx7R/kiTIC5kUUJ3gkPnlpRCTj7y
+	 r00qB3tG11wJvFqR1R2njP5+9nceMU3Xk1GlhrIu9487Fqe21FYNYA8r8fk9fahmqDsy6
+	 fBi/tsLyzRH8AEtIX07qoVb7/3xeOnWcuDVFyYPg5oosmeRd4Ai9i3vGfkzvkKWlzzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mzh50Z5n;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="i/JE+rRE";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA10606A327
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:57:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43620606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:58:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mzh50Z5n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B1511F00A07;
-	Thu, 10 Dec 2026 09:57:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i/JE+rRE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E16D1F0092B;
+	Thu, 10 Dec 2026 09:58:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896675;
-	bh=y+OPQxlh8vZ3KmBGaIho3BKYha6YYt6JNYzjXYBufp8=;
+	s=korg; t=1796896683;
+	bh=eAK/tAA3riQSK6DPjjGRYdnF0hapxIxxLNZ6BEWHINs=;
 	h=Subject:To:Cc:From:Date;
-	b=mzh50Z5nxG7gSRgjGsQMvVsPMFrMDbwb3ZtffUz547B+HQHCK/ujMPUyQc7coNcc0
-	 DZkQ9qqJk4jMmAZZJSMGP12jYC1asZdn3V09b6u3AUzZVIu1A68hC3qaUbOOMdPF52
-	 VWjEu1V+yIG9l9KGsSZ4SlpnD0PuABZc3f5dNG+U=
-Subject: FAILED: patch "[PATCH] x86/cpu/hygon: Work around XSAVES Erratum 1386" failed to apply to 6.1-stable tree
-To: zhang_wei@open-hieco.net,bp@alien8.de,dengqiming@hygon.cn,yangzhen@hygon.cn
+	b=i/JE+rREW/oJw4Dd2ULZCFOtKEhDVbSlx9fPr3w6l6CLG6SHMWdEtz3ZwZc9C02Tx
+	 2O91gTlVDHteb0Ut8r7xzVx8o+3QrhhCBtj3Gp0zlhT4ea5QXkIftM3mq5A2sRmVN2
+	 uqhX3qpBKiI4nelSlizFm1N/N733E1t7rsy6SuUk=
+Subject: FAILED: patch "[PATCH] x86/entry: Make SafeRET robust also against NMIs" failed to apply to 6.12-stable tree
+To: atishp@meta.com,bp@alien8.de,stable@kernel.org,tglx@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 10:57:38 +0100
-Message-ID: <2026121038-enclosure-unbaked-ca55@gregkh>
+Date: Thu, 10 Dec 2026 10:57:54 +0100
+Message-ID: <2026121054-oxidize-muscular-2ee9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x d430c96a291a9c2e7f9a279e8bf9ec252d18c4a9
+git cherry-pick -x 86d477c009ed7f3a24b420b7f4aa314fabe36be3
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121038-enclosure-unbaked-ca55@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121054-oxidize-muscular-2ee9@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,99 +79,272 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From d430c96a291a9c2e7f9a279e8bf9ec252d18c4a9 Mon Sep 17 00:00:00 2001
-From: Tina Zhang <zhang_wei@open-hieco.net>
-Date: Fri, 27 Nov 2026 08:38:17 +0800
-Subject: [PATCH] x86/cpu/hygon: Work around XSAVES Erratum 1386
+From 86d477c009ed7f3a24b420b7f4aa314fabe36be3 Mon Sep 17 00:00:00 2001
+From: Atish Patra <atishp@meta.com>
+Date: Wed, 18 Nov 2026 19:19:17 -0800
+Subject: [PATCH] x86/entry: Make SafeRET robust also against NMIs
 
-The XSAVES malfunction described in AMD Erratum 1386 also affects certain
-Hygon Family 18h processors. Under specific conditions, XSAVES may fail to
-save XMM register state, allowing stale register values to reappear after the
-state is restored.
+On NMI entry, the kernel copies three exception frames which are used in
+crazy ways in order to be able to handle nested NMIs.
 
-The failure mode is documented as Erratum 1386 in "Revision Guide for AMD
-Family 19h Models 00h-0Fh Processors", Publication #56683.
+However, when that handler interrupts a SafeRET sequence of a #VC
+exception, it would copy the SafeRET-unfixed rSP and rIP into those
+frames.
 
-None of the affected processors enumerate supervisor XSAVE state components.
-XSAVEC is therefore equivalent for their enabled state components and is not
-affected by the erratum.
+paranoid_entry() later will fix up the original frame but the IRET frame
+which is the one actually used to return from the NMI handler remains
+unfixed, leaving the two frames inconsistent.
 
-Family 18h models 00h through 06h and model 10h are affected. Other Family 18h
-models contain the fix in hardware.
+And because this is a #VC exception which gets to use
+__sev_es_ist_enter() to handle NMIs raised in the #VC exception entry
+code, that function will use the fixed up stack pointer from pt_regs.
 
-For the following model and stepping combinations, the minimum microcode
-revisions containing the fix are:
+However, in doing so, it will overwrite the return address which the
+stale IRET frame still needs, leading up to the NMI returning to the
+old, now stale VC stack slot.
 
-  Model  Stepping  Microcode
-  04h    0         0x9040000f
-  04h    1         0x9041000f
-  06h    0         0x9060000f
-  06h    1         0x9061000f
-  10h    0         0x91000004
+Convert the SafeRET frame fixup code to asm and change it so that it
+can get a frame passed in and it can correct it before it gets worked on
+later.
 
-These are the only known steppings for those models.
+And because it is an asm macro, it doesn't need the LFENCE speculation
+stopper anymore.
 
-Disable XSAVES on affected processors unless a matching model and stepping
-entry identifies a sufficiently recent microcode revision containing the fix.
-This allows the x86 FPU code to use XSAVEC instead.
-
-Signed-off-by: Tina Zhang <zhang_wei@open-hieco.net>
+Fixes: 7e7f81cf6f5c ("x86/bugs: Make Safe-RET robust against interrupt injection")
+Signed-off-by: Atish Patra <atishp@meta.com>
+Co-developed-by: Thomas Gleixner <tglx@kernel.org>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
 Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Reviewed-by: Zhen Yang <yangzhen@hygon.cn>
-Tested-by: Qiming Deng <dengqiming@hygon.cn>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261127003818.1208038-1-zhang_wei@open-hieco.net
+Cc: <stable@kernel.org>
 
-diff --git a/arch/x86/kernel/cpu/hygon.c b/arch/x86/kernel/cpu/hygon.c
-index 0bccb934fbf8..ea37c48de26e 100644
---- a/arch/x86/kernel/cpu/hygon.c
-+++ b/arch/x86/kernel/cpu/hygon.c
-@@ -10,6 +10,7 @@
+diff --git a/arch/x86/entry/entry_64.S b/arch/x86/entry/entry_64.S
+index 253f0a585927..7cfc617750c5 100644
+--- a/arch/x86/entry/entry_64.S
++++ b/arch/x86/entry/entry_64.S
+@@ -937,7 +937,7 @@ SYM_CODE_START(paranoid_entry)
+ 	IBRS_ENTER save_reg=%r15
+ 	UNTRAIN_RET_FROM_CALL
  
- #include <asm/apic.h>
- #include <asm/cpu.h>
-+#include <asm/cpu_device_id.h>
- #include <asm/cpuid/api.h>
- #include <asm/smp.h>
- #include <asm/numa.h>
-@@ -170,11 +171,39 @@ static void early_init_hygon(struct cpuinfo_x86 *c)
- 	set_cpu_cap(c, X86_FEATURE_VMMCALL);
- }
+-	HANDLE_INTR_SAFERET 8(%rsp)
++	FIXUP_INTR_SAFERET %rsp
  
-+#define X86_MATCH_HYGON_MODEL_STEP_UCODE(model, step, ucode) \
-+	X86_MATCH_VFM_STEPS(VFM_MAKE(X86_VENDOR_HYGON, 0x18, model), \
-+			    step, step, ucode)
+ 	RET
+ SYM_CODE_END(paranoid_entry)
+@@ -1044,7 +1044,7 @@ SYM_CODE_START(error_entry)
+ 
+ 	VALIDATE_UNRET_END
+ 
+-	HANDLE_INTR_SAFERET 8(%rsp)
++	FIXUP_INTR_SAFERET %rsp
+ 
+ 	cmpq	$.Lgs_change, RIP+8(%rsp)
+ 	jne	.Lerror_entry_done_lfence
+@@ -1205,6 +1205,9 @@ SYM_CODE_START(asm_exc_nmi)
+ 	jmp	swapgs_restore_regs_and_return_to_usermode
+ 
+ .Lnmi_from_kernel:
++	/* Repair the source frame before inspecting or copying it. */
++	FIXUP_NMI_INTR_SAFERET %rsp
 +
-+static const struct x86_cpu_id erratum_1386_microcode[] = {
-+	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x04, 0x00, 0x9040000f),
-+	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x04, 0x01, 0x9041000f),
-+	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x06, 0x00, 0x9060000f),
-+	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x06, 0x01, 0x9061000f),
-+	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x10, 0x00, 0x91000004),
-+	{}
-+};
+ 	/*
+ 	 * Here's what our stack frame will look like:
+ 	 * +---------------------------------------------------------+
+diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
+index 1abeb9af000b..64554434320d 100644
+--- a/arch/x86/include/asm/nospec-branch.h
++++ b/arch/x86/include/asm/nospec-branch.h
+@@ -185,42 +185,39 @@
+  *
+  * The Safe-RET sequence is:
+  *
+- * CALL
+- * LEA 8(%RSP), %RSP
+- * RET
++ *	CALL	L1
++ * L1:	LEA	8(%RSP), %RSP
++ * L2:	RET
+  *
+- * The two CMPs below check whether RIP points to after the CALL or after the
+- * LEA.
++ * The C equivalent of the ASM sequence below is:
+  *
+- * The LFENCE below is to address this particular speculation case:
++ *	if (ptr->RIP > L2)	// After RET?
++ *		goto done;
++ *	if (ptr->RIP < L1)	// Before LEA ?
++ *		goto done;
++ *	if (ptr->RIP == L1)	// At LEA ?
++ *		ptr->RSP += 8;	// Emulate LEA
++ *	tmp = *ptr->RSP;	// Read original return IP
++ *	ptr->RIP = tmp;		// Overwrite interrupt return IP
++ *	ptr->RSP += 8;		// Emulate RET
+  *
+- * 1. Userspace runs and poisons the BTB around the safe-RET routine
+- *
+- * 2. Userspace triggers some kind of exception
+- *
+- * 3. Kernel executes error_entry() and mis-speculates the branch into thinking
+- *    it actually came from kernel space
+- *
+- * 4. The kernel then further mis-speculates that the exception occurred due
+- *    to an interrupted safe-RET
+- *
+- * 5. The handle_interrupted_saferet() routine speculatively executes and
+- *    speculatively does a safe-RET. But this is unsafe since it was never
+- *    untrained.
+- *
+- * The LFENCE fixes this by ensuring step 5 is never reached speculatively.
+- * Note that this LFENCE only occurs if safe-RET was actually interrupted (so
+- * it's outside of the normal path).
++ * This ensures that this interrupt returns to the original return IP without
++ * resuming the interrupted safe-RET sequence.
+  */
+-#define __HANDLE_INTR_SAFERET(name, pt_regs)		\
+-	cmpq	$(name), RIP+pt_regs;			\
+-	jb	1f;					\
+-	cmpq	$(name)+5, RIP+pt_regs;			\
+-	ja	1f;					\
+-	lfence;						\
+-	leaq	pt_regs, %rdi;				\
+-	call	handle_interrupted_saferet;		\
+-	1:
++#define __FIXUP_INTR_SAFERET(name, ptr, rip_offs, rsp_offs)	\
++	cmpq	$(name)+5, rip_offs(ptr);			\
++	ja	2f;						\
++	cmpq	$(name), rip_offs(ptr);				\
++	jb	2f;						\
++	jne	1f;						\
++	addq	$8, rsp_offs(ptr);				\
++	1:;							\
++	movq	rsp_offs(ptr), %rdx;				\
++	movq	(%rdx), %rdx;					\
++	movq	%rdx, rip_offs(ptr);				\
++	addq	$8, rsp_offs(ptr);				\
++	2:
 +
-+static void fix_erratum_1386(struct cpuinfo_x86 *c)
-+{
-+	/*
-+	 * Work around Erratum 1386.  The XSAVES instruction malfunctions in
-+	 * certain circumstances on affected Hygon processors. Clear the feature
-+	 * flag only on microcode revisions without the fix.
-+	 */
-+	if (x86_match_min_microcode_rev(erratum_1386_microcode))
-+		return;
-+
-+	clear_cpu_cap(c, X86_FEATURE_XSAVES);
-+}
-+
- static void init_hygon(struct cpuinfo_x86 *c)
+ 
+ #ifdef __ASSEMBLER__
+ 
+@@ -305,7 +302,7 @@
+ .macro CALL_UNTRAIN_RET
+ #if defined(CONFIG_MITIGATION_UNRET_ENTRY) || defined(CONFIG_MITIGATION_SRSO)
+ 	ALTERNATIVE_2 "", "call entry_untrain_ret", X86_FEATURE_UNRET, \
+-		          "call srso_alias_untrain_ret", X86_FEATURE_SRSO_ALIAS
++			  "call srso_alias_untrain_ret", X86_FEATURE_SRSO_ALIAS
+ #endif
+ .endm
+ 
+@@ -339,12 +336,25 @@
+ #define UNTRAIN_RET_FROM_CALL \
+ 	__UNTRAIN_RET X86_FEATURE_ENTRY_IBPB, __stringify(RESET_CALL_DEPTH_FROM_CALL)
+ 
+-.macro HANDLE_INTR_SAFERET pt_regs
++.macro FIXUP_INTR_SAFERET pt_regs
+ #ifdef CONFIG_MITIGATION_SRSO
+ 	ALTERNATIVE_2 "", \
+-	__stringify(__HANDLE_INTR_SAFERET(srso_safe_ret, \pt_regs)), X86_FEATURE_SRSO, \
+-	__stringify(__HANDLE_INTR_SAFERET(srso_alias_safe_ret, \pt_regs)), X86_FEATURE_SRSO_ALIAS
++	__stringify(__FIXUP_INTR_SAFERET(srso_safe_ret, \pt_regs, RIP+8, RSP+8)), X86_FEATURE_SRSO, \
++	__stringify(__FIXUP_INTR_SAFERET(srso_alias_safe_ret, \pt_regs, RIP+8, RSP+8)), X86_FEATURE_SRSO_ALIAS
++#endif
++.endm
+ 
++/*
++ * Note the offsets encoding below:
++ *
++ * The IRET frame at call site in asm_exc_nmi() starts at 8(%rsp) (NMI handler
++ * users %rdx as a temp var so it pushes it on the stack on entry).
++ */
++.macro FIXUP_NMI_INTR_SAFERET fptr
++#ifdef CONFIG_MITIGATION_SRSO
++	ALTERNATIVE_2 "", \
++	__stringify(__FIXUP_INTR_SAFERET(srso_safe_ret, \fptr, RIP-RIP+8, RSP-RIP+8)), X86_FEATURE_SRSO, \
++	__stringify(__FIXUP_INTR_SAFERET(srso_alias_safe_ret, \fptr, RIP-RIP+8, RSP-RIP+8)), X86_FEATURE_SRSO_ALIAS
+ #endif
+ .endm
+ 
+@@ -681,7 +691,6 @@ static __always_inline void x86_idle_clear_cpu_buffers(void)
+ 
+ void srso_safe_ret(void);
+ void srso_alias_safe_ret(void);
+-void handle_interrupted_saferet(struct pt_regs *regs);
+ 
+ #endif /* __ASSEMBLER__ */
+ 
+diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
+index 4ced10c6ba0d..8c2c8310f96f 100644
+--- a/arch/x86/kernel/cpu/bugs.c
++++ b/arch/x86/kernel/cpu/bugs.c
+@@ -3787,42 +3787,3 @@ void __warn_thunk(void)
  {
- 	u64 vm_cr;
+ 	WARN_ONCE(1, "Unpatched return thunk in use. This should not happen!\n");
+ }
+-
+-#ifdef CONFIG_MITIGATION_SRSO
+-/*
+- * Called during exception/interrupt entry if interrupted during the
+- * safe-RET sequence.  The safe-RET sequence consists of 3 instructions:
+- *
+- *	CALL
+- *	LEA 8(%RSP), %RSP
+- *	RET
+- *
+- * An interrupt after the CALL or after the LEA could potentially lead
+- * to branch predictor poisoning and results in the sequence not being
+- * able to be safely resumed.
+- *
+- * Therefore, modify the regs state as if the remaining part of the
+- * safe-RET sequence executed so the interrupt returns back to the
+- * desired return target, instead of the to the safe-RET sequence.
+- */
+-void noinstr handle_interrupted_saferet(struct pt_regs *regs)
+-{
+-	unsigned long rip = regs->ip;
+-
+-	if (rip == (unsigned long) srso_safe_ret ||
+-	    rip == (unsigned long) srso_alias_safe_ret) {
+-	    /* Modify stack pointer as if LEA executed: */
+-	    regs->sp += 8;
+-	}
+-
+-	/*
+-	 * Adjust registers as if RET executed:
+-	 *
+-	 * 1. Read the return address off the stack and into rIP:
+-	 */
+-	regs->ip = *(unsigned long *)(regs->sp);
+-
+-	/* 2. Pop rIP off the stack: */
+-	regs->sp += 8;
+-}
+-#endif /* CONFIG_MITIGATION_SRSO */
+diff --git a/arch/x86/lib/retpoline.S b/arch/x86/lib/retpoline.S
+index f9ca1d8eabca..376119f0bba7 100644
+--- a/arch/x86/lib/retpoline.S
++++ b/arch/x86/lib/retpoline.S
+@@ -210,13 +210,13 @@ SYM_CODE_START_NOALIGN(srso_alias_safe_ret)
  
- 	early_init_hygon(c);
-+	if (c->x86 == 0x18 && (c->x86_model <= 0x06 || c->x86_model == 0x10))
-+		fix_erratum_1386(c);
+ 	/*
+ 	 * Tell objtool that those are not function pointers referenced by
+-	 * __HANDLE_INTR_SAFERET(). Below too.
++	 * FIXUP_[NMI_]INTR_SAFERET(). Below too.
+ 	 */
+ 	ANNOTATE_NOENDBR
  
- 	set_cpu_cap(c, X86_FEATURE_REP_GOOD);
- 
+ 	/*
+ 	 * Safe-RET sequence. If you need to change it, adjust
+-	 * handle_interrupted_saferet() too.
++	 * FIXUP_[NMI_]INTR_SAFERET() too.
+ 	 */
+ 	lea 8(%_ASM_SP), %_ASM_SP
+ 	UNWIND_HINT_FUNC
+@@ -261,7 +261,7 @@ SYM_CODE_START_LOCAL_NOALIGN(srso_untrain_ret)
+ SYM_INNER_LABEL(srso_safe_ret, SYM_L_GLOBAL)
+ 	/*
+ 	 * Safe-RET sequence. If you need to change it, adjust
+-	 * handle_interrupted_saferet() too.
++	 * FIXUP_[NMI_]INTR_SAFERET() too.
+ 	 */
+ 	lea 8(%_ASM_SP), %_ASM_SP
+ 	ret
 
