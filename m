@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916451;
-	b=Y5u+LhKd5lzaapXr6kh7qAZljzHPVXqT1dbm4lRrDW0cUj9mSzebsgN3vKnO/I2ppBlj
-	 5sTWcN+GvcHIL0f7CoZnmOf5skvH17W+VNS8kt50lhv/GR5sbyjy56NbvqKj70Z7eoRhK
-	 zRq6luXu3VionVsb19ENW7SfFoyWxKzsqGtySNpCmW7YfSQHgSBeMqxP9B1PJjGWI6nzn
-	 i9P4Y9QvvJgjnMgLtQ78eBXRVKFtGmijmTZij+TnSLCyx9T5e/Yg5rWnPqFXgiqB/mZct
-	 dHQl0EKs+UbITAkGWXUtBa3HQVhMxpEx7hmCDtchpZdx3gosDnVpO0v0tWyHjClO9gw==
+	t=1796916454;
+	b=45jr59zmQLAAn6wWq+5WgHnv7GghHtNWhqE2QLTm+tok/SQ5J64qpiP74j7ZPrmynMkH
+	 H3yaHLCLDTNQ7WMOupbgM/JT7w0hpC5AtTaH7YERcnz4ewpyZzseEV7+34S6kJSjkFJba
+	 Yq1EVCpCJnb+p9dVudTC3fxSC0V05Ksb1WB5VqkyGA5NKDlAH7lgRcTow8pW+s6TSaTUC
+	 zy4uwE5uH1VBBkPo8+GEr9P/GL0j8CZS+/RzzrRcD+z7EJ8hEnV+Q82EMvxzgavS8cjdA
+	 meNQHNNINzcZzYz+UcJQ3y5fr0EhQX19fqP7HvsXPVgXmAjU0rNDJrIp6plJuYaFjkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916454;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hrPRsK345UrxYGNV6eNKWCMhQLhMn3lzZa2DCeURbyM=;
-	b=L4DfGQcGFOKWaF6AEMYxkoafuN497q5/FPT8uf0/yPGCV/eyfYuqIOgQiyxR3fu+bUxu
-	 a6FOgH04yXEF0IiIMRhbWbncShpz15Qo8+HU9wFrW73Doasn703Mb6i3tI1Cqu1aVeaqJ
-	 0s8qtfADOHoDQuoTp9RhdfMPDm0rD2ejVDyVh/VUTvQcdoL96RrPbVqSMnG3sVAEbXBHh
-	 lQivdi28UMYHGFXPWbbKCowEpIZA3f/GST8eB3iBQO9sAOiUi1qS9rQNiafilFIUZ47d4
-	 LRKqqVcd6i9WLZYflZ1uJTSeKgyGMvW5m9qR+Z8nR0j0P/S7DndIP42rUy2YAr2LX6A==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=CicBCQ8dFIBl2/JMnf2utljorfiEVOytyNoJrCZSAro=;
+	b=DLZHhacnxEvgqvrRs+uiu2MuYCN+1L4dK7HOeuGKHuXpl8fHUsFV/RSDQCIYIN0dUVyo
+	 pzFKXX9aFg1MvlcMOMjemHaPvH+jSK4Cxp1pX6eAlbj/nbw7Ana448ikXJFdRqglQGZmG
+	 qBh3P80JGaWuI8pB/Iq30bZw663xkiq3sBFBQd9M3syX3SSPpip0/W1prjBhkk6gfOseo
+	 QUzD5c+YmzaXdkjWQhHZ9pn4E9lIXOW+uZrVn3xl9dlT9/PtPRBzSEgdwwSnWE1NkTnW/
+	 d8Ola2+AFyKI56b6ss+gd5PuAGros4CLMYxYVSFBdExErrP73EEfP/zqu1aCy2ajNzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dftbm8by;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HakT/xfk";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97431606A31D;
-	Thu, 10 Dec 2026 15:27:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 775C9606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:27:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dftbm8by
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC4BD1F00936;
-	Thu, 10 Dec 2026 15:27:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916451;
-	bh=hrPRsK345UrxYGNV6eNKWCMhQLhMn3lzZa2DCeURbyM=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HakT/xfk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 629891F0092B;
+	Thu, 10 Dec 2026 15:27:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916454;
+	bh=CicBCQ8dFIBl2/JMnf2utljorfiEVOytyNoJrCZSAro=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dftbm8byvU8kiT7zA5oiaPD3YfPPsMKHN3ON7/Q/VlEVEt1mUgXxksokgCFWx2tMO
-	 lrAxZtW4+QzFvyzDFcVXCZQ7lnOUkR/o76UO4rmermp0mihyo00TyFJLv4kQdJI7Eh
-	 6s6yG6C4a2fLqoIH3ZltDKcqkE9GAZzf60/Bmd2I=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=HakT/xfk33YEOdzZIpV3NanX1SUGZK7YFB9fo0iO1pdhWgbEnD3NIoV0iwuFSx47h
+	 Xxnrl42iHzNMPFVALQFwcvfHXHyQwAKcklJwUcK7Mnd4M5W66I3P830pr9Us+3bxqT
+	 vhZWMV4z+RWEv65tGpy7LnY1VOnfaP6S8gqmrHU3BjabajPAko8AzMwVzLmhzrwQWf
+	 GphOxQwl/gN4c76CI+1zOPkwGM/empvsp/mFxlD36zI4oES2hTYQkjyrTq11oTiQzi
+	 uigNW81hNPJPnI4KQsRlMAjeUer9eFzH1WaWNJt+hDxZxwGkSaZmd/4N2Q63kQhDvn
+	 T1kLSDUP/BmOA==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Zhiling Zou <zhilinz@nebusec.ai>,
+	Vega <vega@nebusec.ai>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 379/502] bpf: Limit reads of variables of the kernel
-Date: Thu, 10 Dec 2026 14:38:47 +0100
-Message-ID: <20261210134033.212411229@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
-References: <20261210134023.102649807@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.12.y] xfrm: ipcomp: account full fragment pages in truesize
+Date: Thu, 10 Dec 2026 10:27:32 -0500
+Message-ID: <20261210152710.3401384-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121033-upheaval-judiciary-9c5a@gregkh>
+References: <2026121033-upheaval-judiciary-9c5a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,92 +62,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+From: Zhiling Zou <zhilinz@nebusec.ai>
 
-------------------
+[ Upstream commit 66a8ea84d849423c832910f3be3cabe1f2dd0d56 ]
 
-From: Alexei Starovoitov <ast@kernel.org>
+ipcomp_post_acomp() allocates order-0 pages for decompressed skb
+fragments, but on input charges truesize by the decompressed byte count.
+When the output ends partway through a page, the unused tail of its final
+page is not accounted to the receiving socket. Repeated IPComp packets
+can therefore retain more memory than the socket receive-memory limits
+charge.
 
-[ Upstream commit 419c69483a62c9b91654e9fa32e3782efea5dc7c ]
+Round the decompressed length up to page size when charging input skb
+truesize, matching the pages attached to the skb. Leave output accounting
+unchanged.
 
-ld_imm64 of a variable that is not a struct gives readable memory, so do
-bpf_per_cpu_ptr() and bpf_this_cpu_ptr(). Many variables hold addresses,
-and CAP_BPF is enough to read them. The size comes from BTF, and that
-can be BTF of the program. Loads from such memory are not probed.
-
-Ask for CAP_PERFMON, as for the access to a struct. Addresses of
-functions and of per-cpu variables can be loaded as before. Take BTF of
-the kernel and of modules only, libbpf passes no other.
-
-Fixes: eaa6bcb71ef6 ("bpf: Introduce bpf_per_cpu_ptr()")
-Fixes: 541c3bad8dc5 ("bpf: Support BPF ksym variables in kernel modules")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-29-alexei.starovoitov@gmail.com
-[ sashal: Adjusted helper placement because find_vma lives in the tracing dispatcher and reused err_put for verifier cleanup. ]
+Fixes: 7d7e5a60c62e ("ipsec: ipcomp - Decompress into frags if necessary")
+Cc: stable@vger.kernel.org
+Reported-by: Vega <vega@nebusec.ai>
+Link: https://bugtracker.nebusec.ai/f/13830
+Assisted-by: LLM
+Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+[ sashal: Replaced total fragment length rounding in ipcomp_post_acomp() with a PAGE_SIZE charge per allocated page in ipcomp_decompress(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/helpers.c  |  8 ++++----
- kernel/bpf/verifier.c | 12 ++++++++++++
- 2 files changed, 16 insertions(+), 4 deletions(-)
+ net/xfrm/xfrm_ipcomp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index b25eb03f762ec..9416ce326467e 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -1883,10 +1883,6 @@ bpf_base_func_proto(enum bpf_func_id func_id)
- 		return &bpf_spin_unlock_proto;
- 	case BPF_FUNC_jiffies64:
- 		return &bpf_jiffies64_proto;
--	case BPF_FUNC_per_cpu_ptr:
--		return &bpf_per_cpu_ptr_proto;
--	case BPF_FUNC_this_cpu_ptr:
--		return &bpf_this_cpu_ptr_proto;
- 	case BPF_FUNC_timer_init:
- 		return &bpf_timer_init_proto;
- 	case BPF_FUNC_timer_set_callback:
-@@ -1959,6 +1955,10 @@ bpf_base_func_proto(enum bpf_func_id func_id)
- 		return &bpf_task_pt_regs_proto;
- 	case BPF_FUNC_trace_vprintk:
- 		return bpf_get_trace_vprintk_proto();
-+	case BPF_FUNC_per_cpu_ptr:
-+		return &bpf_per_cpu_ptr_proto;
-+	case BPF_FUNC_this_cpu_ptr:
-+		return &bpf_this_cpu_ptr_proto;
- 	default:
- 		return NULL;
- 	}
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 6bafa57950d27..75f99b8cfd54a 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -17794,6 +17794,11 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
- 			verbose(env, "invalid module BTF object FD specified.\n");
- 			return -EINVAL;
- 		}
-+		if (!btf_is_kernel(btf)) {
-+			verbose(env, "BTF fd for ksym is not a kernel BTF\n");
-+			err = -EINVAL;
-+			goto err_put;
-+		}
- 	} else {
- 		if (!btf_vmlinux) {
- 			verbose(env, "kernel is missing BTF, make sure CONFIG_DEBUG_INFO_BTF=y is specified in Kconfig.\n");
-@@ -17844,6 +17849,13 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
- 		}
- 	}
+diff --git a/net/xfrm/xfrm_ipcomp.c b/net/xfrm/xfrm_ipcomp.c
+index f2e70e918f114..edeaf91a660cf 100644
+--- a/net/xfrm/xfrm_ipcomp.c
++++ b/net/xfrm/xfrm_ipcomp.c
+@@ -81,7 +81,7 @@ static int ipcomp_decompress(struct xfrm_state *x, struct sk_buff *skb)
+ 		skb_frag_fill_page_desc(frag, page, 0, len);
+ 		memcpy(skb_frag_address(frag), scratch, len);
  
-+	if (!percpu && !env->allow_ptr_leaks) {
-+		verbose(env, "access to '%s' is allowed only to CAP_PERFMON and CAP_SYS_ADMIN\n",
-+			sym_name);
-+		err = -EPERM;
-+		goto err_put;
-+	}
-+
- 	type = t->type;
- 	t = btf_type_skip_modifiers(btf, type, NULL);
- 	if (percpu) {
+-		skb->truesize += len;
++		skb->truesize += PAGE_SIZE;
+ 		skb->data_len += len;
+ 		skb->len += len;
+ 
 -- 
 2.53.0
-
-
 
