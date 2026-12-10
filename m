@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912105;
-	b=dWqKHUC6d1OlQCWK1lJDeZy05hklZKZEXEi+KUs1clroagBVoTosQRqR57nIq6Qv1Q4t
-	 cpQpg+eVw5cUoHjxzF+2j8eD+EjIMpXvjjPZn4yIL0JUHZ7KrpHL1l7p8c7d9ANRWLa7d
-	 J7G9mT5E9rzfuoJXjB64QwQPILt5i+i2pnLaCISMnMixtIhXOj8QKyYj/X0j4pYw2qwrg
-	 k76oCVuYxyKFq6ZyZr/mwy2x/DaEmLiz2kj+sACH/QivPQeJpmmrvZjia/YVPJV5OsZk6
-	 zTksTFBb9PEc8ZIv91GGollTKZ8uYs5yoCRp6cVteo6nThlfbzFzja0vaey0CfW1g5A==
+	t=1796912109;
+	b=nuPXo1lLX3LUsRohWR9EFNAzfeITYz4QPoRfCYJBjl6YUJCU7tx1qJRTsWWTUhoSmzUr
+	 l07PKA6fyWcxHiBqMuz/tZj/DNdvfC9zl4K8Yiq7Y8qhgObCMb8hMpVIzXkhp0/NYjs3h
+	 Cmlb5JkUnfv/SQgAM0XBdh0i8ZvuF2eDO+Ou0PnPKem+k7IoAs2ayE4YBG865d3DIqMqy
+	 aN3y9pJbGxAJuMUIGNLesx+eTHw4Yno8rEWJ3/gE5d1N18YBd6xwpGDQTFVJ2iaSJlyTv
+	 Ra9SXl6GlDvg6YKt3cUlUadD4AdhswM22CXDLKy8LvRp7XIkSeWqvyx3OwMiCNL/ogA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912109;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KzrzVMWyx62JEQf/DmrkKRDeUFZ31FTaVEiNWn1RAJQ=;
-	b=gGV21W6UB0ae9MWQ0Zi4yioM1aaXGyaJBjKrHec5fo7l1NqlsPVoWn08T+7ZF6QN4KtG
-	 4FLx1Vdm6DaMCQ6LJ3TRcL8VOUE6VjqzxCeGpxYEdzw7miJ7Ciy+4h97LXXuoRNeEXxOA
-	 ZGS3WRUxy1FD2ew8lvzPxFdRRp7Cd+I21KfxSVmxhh2ZWVEK5GoEnzdvQzGyUr1pBNE/j
-	 NjMtPw0RDvww4SRaW9cZL2gPjNzPqEGEknsDqAV4/sKKbbTR6IqpoDidzcJwi0LFgkZhi
-	 OHPJhxAnJn8hlw4KVlZ6C/+zt7l7tgQUZ7dbapMAbl1qQR5AFjwfyTh6GUtBwi1vPgw==
+	bh=0jXvzeylpj5giroOE/bkZ65NEzrAGjGmX9vSMGx7TKc=;
+	b=1rVvYqTW18SVetlceYvyfVYBBhe0C6shgjoe73SxWgNr3Mgt4FRYQzyPF6oUxXkUfHCc
+	 1Xsd4wJIztlCuCaY7L+SVgS2DXekl2RtFXLncpqTbyx++eMUrR/G3H/epw+3CYJ7yDcR5
+	 JOqa4n+evjb+x9wQm2IHRMnXq/X7bL2t3P5xM9ZW0uXYkhItuAU8Kv5Y3MhwBgUvJJgke
+	 8mMAYTnUrWATyb1eof/1UxAeZaRMGdMfKFIhYfbls5/mVVnsVbA8cAt13LG5kMiXPypvu
+	 tz98y5qHjje+4tUeYWv7sKMekGutSsbo3/TYoVyjaVz/XfNkJ+o2rG5CRXPBAFmtb4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S3IepaKs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V9yyYu76;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B61F6606A31A;
-	Thu, 10 Dec 2026 14:15:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31049606A33A;
+	Thu, 10 Dec 2026 14:15:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S3IepaKs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11E511F0092B;
-	Thu, 10 Dec 2026 14:15:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V9yyYu76
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F18B41F00A04;
+	Thu, 10 Dec 2026 14:15:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912105;
-	bh=KzrzVMWyx62JEQf/DmrkKRDeUFZ31FTaVEiNWn1RAJQ=;
+	s=korg; t=1796912108;
+	bh=0jXvzeylpj5giroOE/bkZ65NEzrAGjGmX9vSMGx7TKc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S3IepaKsLlL/3D54b3Y8zz4aIAIDEdqf8Y1wzkp54HLOtmYUS4tUkfbyK6eW8iggz
-	 FUd5ru/3sJlM6CYO9HTa+FEQNrkVqaKTkWf32orBOcL+Kkr/X9a4MI1lBlz3HlhYm6
-	 1FGOTxwAG8Mh7CDENtPnPS0/CZTVMHa+MzLB4CFw=
+	b=V9yyYu76ugw/G61nFH/f8IjxG+UMrd81x4ZR890acL7xfJ1xNFTM6MlS3PqMu2205
+	 xRKYVPArszhBFlvLwv2Zbtxa3bV7lDz8n9kfwlh9s2tYq+gp4yg9c14RkNzOQbUZvg
+	 qYF9j3msbRQ80F1e6Jzx+CKSruVOucIjn3Zz+tSU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Filipe Manana <fdmanana@suse.com>,
-	Qu Wenruo <wqu@suse.com>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	Mark Korenberg <socketpair@gmail.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 197/588] btrfs: fix double free of anon_dev in btrfs_get_root_ref() on -EEXIST
-Date: Thu, 10 Dec 2026 14:34:29 +0100
-Message-ID: <20261210134037.199955703@linuxfoundation.org>
+Subject: [PATCH 6.18 198/588] btrfs: zoned: dont treat a negative zone reservation as free zones
+Date: Thu, 10 Dec 2026 14:34:30 +0100
+Message-ID: <20261210134037.224646853@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,65 +69,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Qu Wenruo <wqu@suse.com>
+From: Mark Korenberg <socketpair@gmail.com>
 
-[ Upstream commit 0dc26e19f41e292fb97b171e4e93ff112a1e3ab6 ]
+[ Upstream commit d459ee05a113f4d6abd2722ed0361a219bc6eaa5 ]
 
-[BUG]
-If btrfs_get_root_ref() is given a preallocated anon_dev and loses the
-race to insert the new root, the preallocated ID is freed twice.
+reserved_active_zones goes negative when more metadata and system block
+groups are active than were reserved. btrfs_can_activate_zone() then
+reports a free active zone for data even when none is left, so the
+allocator neither finishes a zone nor waits for one. find_free_extent()
+fails with -ENOSPC on a device with plenty of space and cow_file_range()
+drops the dirty range; only the next fsync() or syncfs() reports it.
 
-[CAUSE]
-The offending call trace looks like the following:
+A negative reservation holds nothing back. Treat it as zero for data
+block groups.
 
- btrfs_get_root_ref(*anon_dev = X)
- |- btrfs_init_fs_root()
- |  \- root->anon_dev = X
- |- btrfs_insert_fs_root() returns -EEXIST
- |- btrfs_put_root(root)
- |  \- free_anon_bdev(root->anon_dev)
- |     ^^^ ID X is freed here.
- |
- \- again:
-    \- btrfs_lookup_fs_root() finds the existing root
-       \- free_anon_bdev(*anon_dev)
-          ^^^ ID X is freed again.
-
-[FIX]
-Clear root->anon_dev before putting the unpublished root, the same as
-the fail: label does, so the ID stays owned by the caller.
-
-The next retry either got the existing root and free the anon_dev, or
-win the race (the root is removed by someone else) and reuse the
-preallocated anon_dev.
-
-Assisted-by: LLM (exposing the bug)
-Fixes: 2dfb1e43f57d ("btrfs: preallocate anon block device at first phase of snapshot creation")
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Qu Wenruo <wqu@suse.com>
+Fixes: a7e1ac7bdc5a ("btrfs: zoned: reserve zones for an active metadata/system block group")
+Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Signed-off-by: Mark Korenberg <socketpair@gmail.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/disk-io.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/btrfs/zoned.c | 17 ++++++++++++-----
+ fs/btrfs/zoned.h |  6 +++++-
+ 2 files changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index b6ae56b12afed..e6fdfdd7900af 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -1362,6 +1362,12 @@ static struct btrfs_root *btrfs_get_root_ref(struct btrfs_fs_info *fs_info,
- 	ret = btrfs_insert_fs_root(fs_info, root);
- 	if (ret) {
- 		if (ret == -EEXIST) {
-+			/*
-+			 * The preallocated anon_dev is still owned by the
-+			 * caller, don't let btrfs_put_root() free it.
-+			 */
-+			if (anon_dev && *anon_dev)
-+				root->anon_dev = 0;
- 			btrfs_put_root(root);
- 			goto again;
+diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
+index a7f1a1b908641..e5af293dd74a9 100644
+--- a/fs/btrfs/zoned.c
++++ b/fs/btrfs/zoned.c
+@@ -2431,12 +2431,13 @@ bool btrfs_zone_activate(struct btrfs_block_group *block_group)
+ 		if (zinfo->max_active_zones == 0)
+ 			continue;
+ 
+-		if (is_data)
+-			reserved = zinfo->reserved_active_zones;
+ 		/*
+-		 * For the data block group, leave active zones for one
+-		 * metadata block group and one system block group.
++		 * For the data block group, leave the active zones reserved
++		 * for metadata, tree-log and system block groups. A negative
++		 * reservation holds nothing back, see btrfs_can_activate_zone().
+ 		 */
++		if (is_data)
++			reserved = max(zinfo->reserved_active_zones, 0);
+ 		if (atomic_read(&zinfo->active_zones_left) <= reserved) {
+ 			ret = false;
+ 			goto out_unlock;
+@@ -2673,8 +2674,14 @@ bool btrfs_can_activate_zone(struct btrfs_fs_devices *fs_devices, u64 flags)
+ 			break;
  		}
+ 
++		/*
++		 * A negative reservation holds nothing back. Do not count it
++		 * as free zones: the check below would pass with no active
++		 * zone left, and the caller would allocate a chunk it cannot
++		 * activate instead of finishing a zone, then fail with -ENOSPC.
++		 */
+ 		if (flags & BTRFS_BLOCK_GROUP_DATA)
+-			reserved = zinfo->reserved_active_zones;
++			reserved = max(zinfo->reserved_active_zones, 0);
+ 
+ 		switch (flags & BTRFS_BLOCK_GROUP_PROFILE_MASK) {
+ 		case 0: /* single */
+diff --git a/fs/btrfs/zoned.h b/fs/btrfs/zoned.h
+index 5cefdeb08b7b7..acb30c5597042 100644
+--- a/fs/btrfs/zoned.h
++++ b/fs/btrfs/zoned.h
+@@ -37,7 +37,11 @@ struct btrfs_zoned_device_info {
+ 	u32 nr_zones;
+ 	unsigned int max_active_zones;
+ 	/*
+-	 * Reserved active zones for one metadata and one system block group.
++	 * Reserved active zones for one metadata, one tree-log and one system
++	 * block group: the reservation made at mount minus the zones of such
++	 * block groups active on this device now. It is negative when more of
++	 * them are active than were reserved, which does not mean that there
++	 * are extra active zones.
+ 	 * It can vary per-device depending on the allocation status.
+ 	 */
+ 	int reserved_active_zones;
 -- 
 2.53.0
 
