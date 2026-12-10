@@ -1,101 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917278;
-	b=upuYy9x8h4jljynltDhDYYbpnecboA1qXL8HTBk/E/uc1rzNlUAr1edqL5N222/EOePn
-	 Fib3xHF5uRjcuoFiCdjaF8UsrxVyBgWv6FMohM1mLjme+jAIgMyHXq6LjMZwaFNcRWTBO
-	 JRqLmIyxshdcwkOaggPeI+iEe79cyHEp+KehVUuEA1qCMJ1bodz7AigIWxa7nd3dKq72q
-	 HUgBc/V46aKSpobNtNZt5j82LX81mDbQ40o/Ls4G54tjHCqfnLKKRdiDslPdRVU5USP/L
-	 M6YZyPE5fD1TQUxhXBb2L1oLi7aWG3wFKts5V3MrgKCu15zzYIB3Zsn8nmtjJozothA==
+	t=1796917284;
+	b=BIog9IiA4GpzHTNzCva2hNj2Ra6LogYtLiHq7vGENbPkkikBEGgf5okTUZcmmexVU88y
+	 LoAvL+XxzHniHet8WapkAHB31PGBcNnIzfnciSLHbvrXuo8rvh6cvg4fGftGkCy15Khvw
+	 iTKeWB34Cvr20g9T2NBh/uIlTLrae6xNPsJOGIg4U/hoHhMANC0KEk57qEy24Vv3yl0D4
+	 9/IfOnCqz4V6OXe6YhQ4QA0GOZw3SlAARsWrb3pHjmS9QbyM1LfwUYPDOVEl1V6QmFxWt
+	 IINtuNum9TF/ccSJEvPZPGw66TPxOhAPE5SxphDtNFN+lJWg8Vyxe2xIfCUek8Fo5QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917278;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=dHLPabQuk08MVma7BlXSIQupOJAstNdBwuNRHKHgY4E=;
-	b=cCQKsMOX7NPG6maV35bwjlVeLoIbhKsX7CW5HhAEg7FUAPrg20A/McvNuSXvgpzgbOSV
-	 v/TDQVN/oA0IMw7oagFDM0lmIjhr/3PWXnWcWIA8DbJ1MLY90Ehe23FQJUjMlYe+rz1Kw
-	 O4xDMH+H1vfvfkYeRqjMFTwNFtvP/YYCsBP+P8MwhHY6L47qIaGrRll5oqeUoSkr2xzFQ
-	 yDHSkcq/eP8dfaqSi5Z66GJilgnMIy12KcoHuLEk+GqkfQmWaUhMpch0Ujvxz/bXtBa7x
-	 9ck7x0dak9JnI/5X+uCJDt0zMh7m/AXWtCbhmI4ecozdT0M0i7hxibrfnRTKaD5LMzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917284;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Hl4MLQ5oT1RUGyyELYyaNBFckobqKvcYiFGQ1WPFbaw=;
+	b=06mR/9RHTvKCwyme3oZky0qVm/XdA8/KYpZORNoXJ/MFGliylOrmJzbWOECB5Zh6Vwcw
+	 uKMXx5yTPij3KXQYFPhRCeD+kcndJu0LomvRYgIohUCHFvNhAhlnOli2ze2dLCNTTU6In
+	 dRO383F/PMY9kw3pOy5imlfdEEXzWmICdG0YlaXYEDYvVfw0WV1tOecRNFv+nbI2Fp2AG
+	 rUQECAr6H5qBQFCUQwVAwL+5zmNZV6yPC+c/wt7Iig9bMUpkBl3AMkMlyXqHWPSitZjXU
+	 7l4pH6P0/wkccFb+emh3kvNL6Y3alff4BDnNGHYN0GqWnOrXaxEMGYA0qLPhKnBhm6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SeJevRMF;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HC5IxEYO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA50F606A687
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:41:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA50F606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30CDE606A327;
+	Thu, 10 Dec 2026 15:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SeJevRMF
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3874cf7625cso901955eec.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 07:41:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796917277; x=1797522077; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dHLPabQuk08MVma7BlXSIQupOJAstNdBwuNRHKHgY4E=;
-        b=SeJevRMFJov1s6dvpb5s6e9K++WwzU2WSig4jrmTabBkFQrJUpvkeiQC4RFH8wqKFC
-         VQxj2izGLpSSQkf/zrMbh8Y1zz2o0he7c98qCFfoTJ5dnFwH15rd6vgkpkEc1JZIZUny
-         fAZxliqfSDxfhRsZ0/jpD5QEw8R4eLNTNM0ADJLX7rL0x8r8d4u3C/cvtVsSFKlNW71U
-         G6LbXKR3GoWOPWmaXm9itNOuGmow3uVpinVX9ZIfWsRLKd12zzLFn/8pUjkvg2WTJQuA
-         wqJc17Ji/EbT/2iPu6tRGeLBflf43K5ZVMtmR3kokq8+pzPq8QBB0xHFzZbNpgM6OU20
-         KcZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796917277; x=1797522077;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dHLPabQuk08MVma7BlXSIQupOJAstNdBwuNRHKHgY4E=;
-        b=RU1ufc1zbzOY1TIcUIXvw1R47l9+CTMZ5K8YQLtY13VO/T2YX84g11iV3EPvApucQy
-         JK5CJUzV3rzwel+RxNuMMWFrpRRElM8gS5JyltnjVuJwsedxv3rRQZOmgcA/tuSRHE/e
-         FhwCh499f/efZJrMlA4ea40rqubk4cTlI1B6dBgK8bYbdccFcpoQOrgUj2WTmO2+vD9b
-         r5xx7LJ6+vKwvDiBf/eE4NuqsDrcy7Xv7B7t/G1+rrcnIQUQia4TlHoYn5NONNj40oWu
-         tLL/o6wsXN9rOiG0YMrFMxJMy1PlBdkWHhyqqkGLbgPUdLAR9n9oY2/pUnFOcbcX28Zz
-         qX8A==
-X-Forwarded-Encrypted: i=1; AL+hErGNp/mOkPikSX8VnIlq1pg3R/lRslPY012bhL9qQyfVRjrMPSMdNLY+nuWomo6uAurROJP3F3A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLUtz+HS4CRxPCXePVYaI+GfFudPvS8sRGzWPugFSIStGKPh7G
-	lCYhbbCisCvv37dkSzGK2WWH/GAvuZJ5IvWGyNPwZhX1ClikjM7qioUr8nk6N2SiXfA=
-X-Gm-Gg: AZFdTZe1dQPZymZ/lQyPO1CBecGw5Ph8C3Xkqt8y79LcjkNpt4pzaikpV0bqlJGJCDi
-	5Fik8FNxlVfGSXc8Amy4TwRkfP6+eX6pLq6yuCNM0rhN7WHlDSJqnqXY1Jr3R4cCJa4zBZTM3+a
-	86DJDaHEXiP/iVvstf21lcO3WMU/FO25mUHGyh03OHm2BHNleb2AHJeIX6uQXcQ1/4OBIpGx71s
-	YYxdISug8+pYd3JBMhUjjg6OqWtMQSbMTEj06s1s5vidC5QA+5E6lkQ7gaLGt8L4vlfMGrgbRCJ
-	XNwjugTQ2eEs8GvKdl7T7G4z+wrcenCRWcjrKbcG8ppmDuO0PY90QxhkN5G1P78dxVDvXrQbUj/
-	F93fm1PjfXdbKMXQAKxB8GMhRekDccQdSMsfDceJEBi+JTTX4FnVEWWRq75ulzOvAOjKKRAmcGr
-	uxkm1rT/hdModw5LNAde97NdzKhHMVsoNjy3B/ei4ulGM8mOH7rci/1p0DGK8sp0L5Ibd4qH9MX
-	CRhXDyExJ+odS1iIqcXbBy+x9IJrC9NQzzAEbYOL/DMBOnqfXfHqdH4rnaMoAPmIQldgTgKccO7
-	fj6curN0tNzkOlpv8YDayK2UGC3b1Xj3oJBSRFTfFU47aj83Aig6RqE4ulpA3QZ2Hk1ndOGpMhj
-	luV9bQGbl4fF8W3MqtJjNkN8YGfirydEnIjDI5/I+CHCE8JQ3
-X-Received: by 2002:a05:7301:f81:b0:387:4ed9:405f with SMTP id 5a478bee46e88-389bc59e477mr5732513eec.24.1796917276876;
-        Thu, 10 Dec 2026 07:41:16 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becacae2sm40756459eec.3.2026.12.10.07.41.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:41:16 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: "Michael S. Tsirkin" <mst@redhat.com>, 
- Jason Wang <jasowangio@gmail.com>, 
- Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, 
- Stefan Hajnoczi <stefanha@redhat.com>, 
- =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, virtualization@lists.linux.dev, 
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261210103241.94739-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261210103241.94739-1-yanhaishuang@cmss.chinamobile.com>
-Subject: Re: [PATCH] virtio_blk: restore the cache mode after a device
- reset
-Message-Id: <179691727596.31811.15291118812720341325.b4-ty@b4>
-Date: Thu, 10 Dec 2026 08:41:15 -0700
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HC5IxEYO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B4721F0092B;
+	Thu, 10 Dec 2026 15:41:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796917284;
+	bh=Hl4MLQ5oT1RUGyyELYyaNBFckobqKvcYiFGQ1WPFbaw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=HC5IxEYOFTWD4AlHTjTHxqDiwFFHiEAV4MjziYO9ligzsZVjPaX/TSvtj3tmuxBf7
+	 ncIL4a20hHKcB9qIPE6FO+gDe7V3tvDU2aC27p2zfjNYHrSM3m53i+++5OS0M0JVuA
+	 5ndIoQ5hCAARfljhG+JyPu/8V34pQxnt26Zlp+1I=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Sashiko <sashiko-bot@kernel.org>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Jason Xing <kerneljasonxing@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 174/443] xsk: keep the charged page count when pinning a umem fails
+Date: Thu, 10 Dec 2026 14:36:17 +0100
+Message-ID: <20261210134024.702194103@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,29 +66,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-On Thu, 10 Dec 2026 02:32:39 -0800, Haishuang Yan wrote:
-> Writing to cache_type changes the wce config field of the device. The
-> reset on suspend or PCI function reset reverts it, but the queue limits
-> keep the mode the user set. After "write through" is set on a device that
-> defaults to writeback, the device is back in writeback mode on resume
-> while the block layer still sends no flushes, so fsync() returns success
-> for data that may only be in the host cache.
-> 
-> [...]
+------------------
 
-Applied, thanks!
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[1/1] virtio_blk: restore the cache mode after a device reset
-      commit: fe225321b902907bc112577b33b0defd255844f2
+[ Upstream commit 1bff9e356e997676a19d3fe439a36b8c5d7668c7 ]
 
-Best regards,
+xdp_umem_reg() charges umem->npgs pages to the user's locked_vm before
+it pins the umem. When pin_user_pages() pins fewer pages than asked,
+xdp_umem_pin_pages() overwrites umem->npgs with the pinned count so that
+xdp_umem_unpin_pages() releases only those, and xdp_umem_unaccount_pages()
+then gives back only that many. The rest of the charge is never returned.
+
+A short pin happens when the tail of the umem area is not mapped. With
+RLIMIT_MEMLOCK at 16 pages, three registrations of an 8-page area whose
+last 4 pages are unmapped leave the user able to register only 4 pages,
+for as long as the user has a process running.
+
+Unpin the pinned pages directly and leave umem->npgs as charged.
+
+Fixes: c0c77d8fb787 ("xsk: add user memory registration support sockopt")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/20260421172951.A7052C2BCB5@smtp.kernel.org/
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Acked-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Reviewed-by: Jason Xing <kerneljasonxing@gmail.com>
+Link: https://patch.msgid.link/179562059260.3381969.13546710565371160648@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ net/xdp/xdp_umem.c | 22 +++++++---------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
+
+diff --git a/net/xdp/xdp_umem.c b/net/xdp/xdp_umem.c
+index 561290f9e68b5..2f69826bdf3a6 100644
+--- a/net/xdp/xdp_umem.c
++++ b/net/xdp/xdp_umem.c
+@@ -95,7 +95,6 @@ static int xdp_umem_pin_pages(struct xdp_umem *umem, unsigned long address)
+ {
+ 	unsigned int gup_flags = FOLL_WRITE;
+ 	long npgs;
+-	int err;
+ 
+ 	umem->pgs = kvcalloc(umem->npgs, sizeof(*umem->pgs), GFP_KERNEL | __GFP_NOWARN);
+ 	if (!umem->pgs)
+@@ -106,23 +105,16 @@ static int xdp_umem_pin_pages(struct xdp_umem *umem, unsigned long address)
+ 			      gup_flags | FOLL_LONGTERM, &umem->pgs[0], NULL);
+ 	mmap_read_unlock(current->mm);
+ 
+-	if (npgs != umem->npgs) {
+-		if (npgs >= 0) {
+-			umem->npgs = npgs;
+-			err = -ENOMEM;
+-			goto out_pin;
+-		}
+-		err = npgs;
+-		goto out_pgs;
+-	}
+-	return 0;
++	if (npgs == umem->npgs)
++		return 0;
++
++	if (npgs > 0)
++		unpin_user_pages(umem->pgs, npgs);
+ 
+-out_pin:
+-	xdp_umem_unpin_pages(umem);
+-out_pgs:
+ 	kvfree(umem->pgs);
+ 	umem->pgs = NULL;
+-	return err;
++
++	return npgs < 0 ? npgs : -ENOMEM;
+ }
+ 
+ static int xdp_umem_account_pages(struct xdp_umem *umem)
 -- 
-Jens Axboe
+2.53.0
 
 
 
