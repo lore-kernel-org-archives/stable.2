@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796929281;
-	b=QGVTLWHQEzdtG766odjKxycBPC9s+vM4lpqwxHNh892BJbU7P2bqijm9lDZcAVLOjmR2
-	 1Dd/3A1vv7Pa2gjcODsuM8e9GWBIq5++0/bNFfHs9PTdQxw0pQw9qW7gHZJRKmdOjnv2I
-	 uAx3NzguTI85T4r9RvO9rCWODCoKhpngHVeUxCym/EegeXl7asv1IkcuSwiiBKemGLO+Z
-	 Ni5aqCQ0dQR96eZbPNa4LEFSNsLUr2YXFi83PzLLj2XOuairIpreYaRJjJu7owfkwuryy
-	 X4COk6X1wQPO6hY2pnQNMByZ10RHYGJDilwgVgdTa7vTlgGIZJGoiVVaxAjC5MIk45g==
+	t=1796929742;
+	b=doVDszJCeGyovWbr5aKtzkY+4fWKljlEWebkeM3h5I7Aahay03t3VfKbNVSwLwOiJ/9S
+	 G0jJ/6VfLZh/P5VCMZDJolUPuckQV9uf/M+k+6/XiuCatHumNSA7GzfYnto5KF4dykQ3P
+	 ZppXdYNjiC+S3vQvpx2ChSnKx8JFUGpPCdP/IwaCkCzA0ttJJBsI3JqrKLsDIYzZFbchL
+	 V5jMCSOQR7Iuh3spcDhwNoFnho5Ie0UibfmGOxvHjTH7X0imezOznz2JK1qIbTXYUmnit
+	 6mDGn0FseTOKfmiZV+4G03hohdstk+xd6bZXrmT+7J7x4l1UJqpZAOsFbxPBuYEDbww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929281;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Aos/q/pzFeL6kQxGijJThTfqTZNVOIwhcEUIfYwe6Hs=;
-	b=tkSifSEsYMkRaxLWfrBMxJZTr41yUdLTqiTN0jOU3QmvazydYFP3SZydxozEtBZ0fQcc
-	 XFCDc2tO/01p6jII33hN5Cwg4Lpg7FCIZS7MdRhgZ5FOCdx9PNr2bgz6GfupU6u3canbj
-	 FBddjbEAHfS0sZNvFj3tup50uQ+LFQfdS0XfDQd6slerBPNTYSX0Z7ulFj+tK11J6kLbJ
-	 4a6xephTEpESL2eZ9/XFmUKKIlmw9y5ZGus+ly1EBlfh3NZdSgZx8fmjS/QeBHkmrQHb6
-	 BAmZb4hJH8L6Fd/0DBkAEXphYLoTkFzMOIAhOAJH4WnGJo/3tk4FKhFhr0PWBgrJMJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929742;
+	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
+	 Cc:Subject:References:MIME-Version:Content-Type;
+	bh=c0TNHtHfkrtuyKnotoknKn6XudxSMNLxzj30Z5o/O3A=;
+	b=O4zlOn14X16vY3SAT5BynUJk4jRwKIU7Ls8XsBxfsbM3WkA6NZIVTHhq5bS0y4IxQaMF
+	 s++4DNoxOMtEJi37Ku8bxb/suj2Y74fbgv9GjakeiGSM1VZqZ0sBCFgj1qSYr4QcNCb6w
+	 Ond2pH4V3nChcNoEt7NYz+LbftCLq0lZnlJEoqRyRcxYg3I7IdiDpV0jHmqP0VQVvvMS7
+	 kO97HohAOQRBYEbNUT8frLSTfy9wsIJs0Y5IREoWGrVCdZofRcUC3x8WcF4zzPqZ13XuU
+	 hi6iP3Q2ZS3FYJMrJ2Le4p81DcFPI1RZlLDWFkSbviUBr+dRHs3wYi56Hx94rZIPndQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kL6R5e2R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHot8SZ+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F29A4606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:01:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E853E606A31D;
+	Thu, 10 Dec 2026 19:09:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kL6R5e2R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 415CD1F0092B;
-	Thu, 10 Dec 2026 19:01:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHot8SZ+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 924101F00A04;
+	Thu, 10 Dec 2026 19:09:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796929280;
-	bh=Aos/q/pzFeL6kQxGijJThTfqTZNVOIwhcEUIfYwe6Hs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kL6R5e2Rjbz73RKCelYtMpGpJ038KP3E4OqeNz3HJqKy/lZd8IpfOngO5le4VrpZD
-	 eeCRFrLY3rEzuRJMXF69RHkha5nkj+H7eh7V8xeUsgGF7dTVbCTXylXmwi3vHUWLBU
-	 JhjtXTMQ9NTybp6U2IfTJzpHdD9Fvq7MWEiygZMr7taVKwjkkHMvAINCVwRUS8Z2ku
-	 VF2raAs4Y749bOofC6q0arWF2Uzhtj04r3AA2kby6tsv2UInTYU4LxvgkQTiDzjkG7
-	 VzMBGjFzU+LDLhKVG76U1/z1COEyp6E5MJQPLzJVwwxhNN4cLzU2W33qqYK43Z6XWw
-	 koVMSoSaSpn8Q==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: KaFai Wan <kafai.wan@linux.dev>,
-	Anton Protopopov <a.s.protopopov@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] bpf: Fix insn_aux_data leak on verifier err_free_env path
-Date: Thu, 10 Dec 2026 14:01:18 -0500
-Message-ID: <20261210190108.4080120-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121014-crystal-kindred-f023@gregkh>
-References: <2026121014-crystal-kindred-f023@gregkh>
+	s=k20260515; t=1796929741;
+	bh=c0TNHtHfkrtuyKnotoknKn6XudxSMNLxzj30Z5o/O3A=;
+	h=Date:From:To:Cc:Subject:References;
+	b=MHot8SZ+sGzJUZMCj36wZRzpAUjSThPF4SBx+fge1kqbczAPGoZ4BRH+qdGa7YHyy
+	 oNV/+nR7WmFNoWdtVOi41BtWHMazna8RI2LAullq1ynwFhOw8UccMypJZyKAQ/Xb2Y
+	 NWqnc+VH5YTfaQtBQ/d7007yrI0izUfpnpAaZbqGLj18tbTk7nRFcIxnfeo2AlQYWQ
+	 QnWyxdOiODJ8KSqBlHzt71pWPKEXRHp/KiSU4Q3iC403FKytcvBlq1SPVNH7GTphWV
+	 3hEBJzBMO4xR7pdB5JeJG4G1wTxZTV3uzFuvM0nPOQn/pd4nFjwNTojhpa1/WzqWxD
+	 rmV8dXK0Hnj6g==
+Received: from rostedt by gandalf with local (Exim 4.100.3)
+	(envelope-from <rostedt@kernel.org>)
+	id 1xbjVk-00000004BCb-3lN5;
+	Thu, 10 Dec 2026 14:09:00 -0500
+Message-ID: <20261210190900.722378580@kernel.org>
+User-Agent: quilt/0.69
+Date: Thu, 10 Dec 2026 14:08:12 -0500
+From: Steven Rostedt <rostedt@kernel.org>
+To: linux-kernel@vger.kernel.org
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ stable@vger.kernel.org,
+ David Carlier <devnexen@gmail.com>
+Subject: [for-linus][PATCH 1/6] tracing: Do not cache the event across trace_pipe splice calls
+References: <20261210190811.689824017@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,50 +65,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
 
-From: KaFai Wan <kafai.wan@linux.dev>
+From: David Carlier <devnexen@gmail.com>
 
-[ Upstream commit 26490a375cb9be9bac96b5171610fd85ca6c2305 ]
+tracing_fill_pipe_page() leaves iter->ent set when an event does not
+fit, and the next splice prints it without looking it up again. The
+reader page it points into can be freed in between, for instance by a
+write to buffer_subbuf_size_kb.
 
-When bpf_check() allocates env->insn_aux_data successfully but later
-fails to allocate env->succ, it jumps directly to err_free_env.
+Look the event up on every call under the reader locks and clear
+iter->ent before dropping them.
 
-The existing vfree(env->insn_aux_data) sits before the err_free_env
-label, so that direct jump bypasses it and leaks insn_aux_data.
-
-Move vfree(env->insn_aux_data) into err_free_env so all early and late
-exit paths release it consistently.
-
-Fixes: 2f69c5685427 ("bpf: make bpf_insn_successors to return a pointer")
-Signed-off-by: KaFai Wan <kafai.wan@linux.dev>
-Reviewed-by: Anton Protopopov <a.s.protopopov@gmail.com>
-Link: https://lore.kernel.org/r/20260624123536.114757-1-kafai.wan@linux.dev
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-[ sashal: Adjusted the cleanup hunk to match code that lacks the bpf_clear_insn_aux_data() call and env->gotox_tmp_buf cleanup. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org
+Fixes: 3c56819b14b0 ("tracing: splice support for tracing_pipe")
+Link: https://patch.msgid.link/20261204185056.207092-1-devnexen@gmail.com
+Signed-off-by: David Carlier <devnexen@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 ---
- kernel/bpf/verifier.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/trace/trace.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 77ea753482b36..a8ac9ae53545d 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -25712,12 +25712,12 @@ int bpf_check(struct bpf_prog **prog, union bpf_attr *attr, bpfptr_t uattr, __u3
- err_unlock:
- 	if (!is_priv)
- 		mutex_unlock(&bpf_verifier_lock);
--	vfree(env->insn_aux_data);
- err_free_env:
- 	bpf_stack_liveness_free(env);
- 	kvfree(env->cfg.insn_postorder);
- 	kvfree(env->scc_info);
- 	kvfree(env->succ);
-+	vfree(env->insn_aux_data);
- 	kvfree(env);
- 	return ret;
- }
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index bfe405f1fbe9..a0b1d38b53e0 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -5627,14 +5627,20 @@ static ssize_t tracing_splice_read_pipe(struct file *filp,
+ 	if (ret <= 0)
+ 		goto out_err;
+ 
+-	if (!iter->ent && !trace_find_next_entry_inc(iter)) {
++	trace_event_read_lock();
++	trace_access_lock(iter->cpu_file);
++
++	/*
++	 * An event that did not fit in the previous call was not consumed
++	 * so we look it up again in case the buffer changed in the meantime.
++	 */
++	if (!trace_find_next_entry_inc(iter)) {
++		trace_access_unlock(iter->cpu_file);
++		trace_event_read_unlock();
+ 		ret = -EFAULT;
+ 		goto out_err;
+ 	}
+ 
+-	trace_event_read_lock();
+-	trace_access_lock(iter->cpu_file);
+-
+ 	/* Fill as many pages as possible. */
+ 	for (i = 0, rem = len; i < spd.nr_pages_max && rem; i++) {
+ 		spd.pages[i] = alloc_page(GFP_KERNEL);
+@@ -5658,6 +5664,8 @@ static ssize_t tracing_splice_read_pipe(struct file *filp,
+ 		trace_seq_init(&iter->seq);
+ 	}
+ 
++	/* Do not keep a pointer into the ring buffer */
++	iter->ent = NULL;
+ 	trace_access_unlock(iter->cpu_file);
+ 	trace_event_read_unlock();
+ 	mutex_unlock(&iter->mutex);
 -- 
 2.53.0
-
