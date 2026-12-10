@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796882792;
-	b=zkFkLJrDhaquSqxanbrmbwmdWlo+wXT9WQdoP8i4l7YUfRcQiBYvjLaijZxKVVFHttAs
-	 ttTvqi02qEhm0Qu5OsX7pFU9fFNCcQ175HKxQ0opiR/zyT+HZrVXg21PR3tLkOZBBvP/3
-	 OfPZ+rAa+wFIsNLSZn7ijYqyWu1sUREpj2XgoIiAOau9ozpr+OzUUg2HJpmEG4GSY8wOz
-	 aknwnI6vnb47kD/MA8wbPEKTZm1bGDk5XSbgsF4AYL+jOBr7JBvx0cFuc/PLtwZf0qLLc
-	 kfD/eSNG9FUhWW79SmbxADqz3uXVjZwSRP0UrZeW4RpxKuJbK2E2bS0rH+HHGaB2svg==
+	t=1796883036;
+	b=Nvvq3hZRS3WSlQcPoVPJIdU0QxJNgNvg2RJuRkvCmGS1dyLoLQSaxnQ17SWyrRqCfILv
+	 7z/y9+8WmdrIBU9VR2AzP0EzBe4um1l4LuAkULFTqQIGm8O0qwcLLoQDSCbw6iZjyJ0ae
+	 CtBnDt7PXd2HmbILrDoNLIXUHeiVEtQAJ7+TCONGiTEFYMq0EsLU98IyOJ7XNgBfR+p13
+	 EQQskm7l/0R5gLc/9xjwHxIWYddEC7U9TQgG6Wl3suBEt4npmZaKMV4JZH9WukzjLnBTN
+	 uj1AChnv/N6MByRWIeff1RZqPyxwxgtNK1k7+yaRxOBb7+9kkpkN6umxP85Sql6fHtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796882792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796883036;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=fSAs/LgTsasLVPeSFlwAiGJ702NJDyhZ7+uSaHV8uBA=;
-	b=qinmAsEQLzIo7FCUsvMQDb6Yya1JWgfdtdtxNTgSgxMvvusez0KAZ08KRL6kIzd7d9qC
-	 jr8CJV8PdX1SbZYHoPDXsaqzUlyXgVu0I4I49+m6gAcMjMdbnsIgpx0b6jGte16MbvqTS
-	 GQpRW2hginDYAzJDx9QBZAvlGXDR9CfpqwhP2cS3PHAvkuz6IvbxI13xNkIMTvblBKexL
-	 Kzc4YQMMxS9ZbIRKabpppzBwiIGLlSCKT5/mJBY3F1vhzbpoWiQXLK1XYeYM0mMEZnEYQ
-	 wX7yVtRYKTSUAMwV3pKFbQH2AfASNXo6Iyd9sOZl5LLuQl/y/lnYdPQE51dRHCo8Lgg==
+	bh=PUWmv4ZJNUWhWfjm8PdmXMmOqWrJNlEK6xZRLtzpXb4=;
+	b=ljHW0KYzEkyc32p3Ebxhjg64a0k4/f60QPXVt0TlP++gfo8IBNcVqPsc6dtBu0Evglgj
+	 WdJUn/zj//wk4qMTpmytx+xmQugNJ3tK+RuwRXM11xYz2pzkMbg1pSlW37kgj9iI1xNFT
+	 SFZDfLzSMP0D5P0IoBfsPvyYnX98OOLlKaSr8FGW9IYKJuj21LQttpT5H5P4OiQVnp2tK
+	 WyIqCAY7MOI9knmDuawp5F//b9Pf74Ku2Ub80qmyFOiR8IM7nZm8Ww6DAQ3/t7PjQyHNR
+	 5+G9TokeMoa+SlaTyUum9R+KFEFHL0id4/oUqKmre08Qk6uGVWl/B0Bykc0p0se+Pnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qPi8IA4t;
-	arc=none smtp.remote-ip=115.124.30.98
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jQ1Y6Fz3;
+	arc=none smtp.remote-ip=115.124.30.100
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9645B606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 06:06:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9645B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67097606A31A;
+	Thu, 10 Dec 2026 06:10:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67097606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qPi8IA4t
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jQ1Y6Fz3
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796882788; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=fSAs/LgTsasLVPeSFlwAiGJ702NJDyhZ7+uSaHV8uBA=;
-	b=qPi8IA4tpWK7Up9+vCrwdxRIaodHLuDaapjNVCRzHY25qxr2o+kVPvUg7gH1WfCHh+NuFmoKY1Lj46MrsHw+h6oflGLfXPE0CP69oBnQmnqLUxNanZIY3mggYBKvxkpFC4CGWMORNNyF+RzZ9PIn+2v7U7a5uPRNS8SkjVY5shc=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R471e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGvlCMs_1796882786;
-Received: from 30.221.145.144(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGvlCMs_1796882786 cluster:ay36)
+	t=1796883033; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=PUWmv4ZJNUWhWfjm8PdmXMmOqWrJNlEK6xZRLtzpXb4=;
+	b=jQ1Y6Fz3u9WGNSfyKG3apHIlXr7m2sgEIARi86HPrS4S9T/Z0dXaD0dNxZih71vr6wBEpOXwk+9HdWOyLxA2gdHMWl/1jOOsK7nau3DYhLLo+9fXXI7TWrSlNrn8vjDTKmfRs3QX5QXfhhxWtYnAq8oimoZGDMmy6/D36/kImvk=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R901e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=23;SR=0;TI=SMTPD_---0XGvlE3-_1796883030;
+Received: from 30.246.177.88(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGvlE3-_1796883030 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 14:06:27 +0800
-Message-ID: <67ed5706-9ccf-438b-bf12-597ef850ee57@linux.alibaba.com>
-Date: Thu, 10 Dec 2026 14:06:26 +0800
+          Thu, 10 Dec 2026 14:10:31 +0800
+Message-ID: <9d052161-9f13-48e9-8075-e49ee96d6c86@linux.alibaba.com>
+Date: Thu, 10 Dec 2026 14:10:29 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,168 +54,82 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ocfs2: respect the destination layout when remapping
- inline data
-To: anhnh.4work@gmail.com, Andrew Morton <akpm@linux-foundation.org>
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- Heming Zhao <heming.zhao@suse.com>, "Darrick J. Wong" <djwong@kernel.org>,
- ocfs2-devel@lists.linux.dev, stable@vger.kernel.org
-References: <20261206-kbug-l1981-v1-1-88598e038644@gmail.com>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261206-kbug-l1981-v1-1-88598e038644@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH mm-hotfixes v3] mm: memcg: always move nr_pages on
+ reparenting for all zones
+To: "Harry Yoo (Meta)" <harry@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>,
+ Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Muchun Song <muchun.song@linux.dev>
+Cc: kernel-team@meta.com, linux-mm@kvack.org, cgroups@vger.kernel.org,
+ Chris Down <chris@chrisdown.name>, stable@vger.kernel.org
+References: <20261208-mglru-reparent-fix-v3-1-d0de7818ba38@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261208-mglru-reparent-fix-v3-1-d0de7818ba38@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 12/7/26 11:39 AM, Anh Nguyen Hoang via B4 Relay wrote:
-> From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+On 12/8/26 7:14 PM, Harry Yoo (Meta) wrote:
+> When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
+> updates after memcg reparenting") made the MGLRU page table walker apply
+> its deltas to the first non-dying memcg to make sure they are not lost
+> on a child memcg whose memory might have been reparented already.
 > 
-> A whole-file remap from an inline-data file calls
-> ocfs2_duplicate_inline_data() on the existing destination. That helper
-> is meant for a new reflink target. It sets id_count to the source's
-> value and copies id_count bytes. If the destination has inline xattrs
-> and the source has none, the destination loses them and is left with an
-> id_count above its limit. If the destination has allocated clusters,
-> its extent list is overwritten.
+> This implies that the parent of a dying memcg may have inconsistent
+> lrugen->nr_pages[] until the child is reparented. The deltas are applied
+> to the parent first, and then the child's folios and nr_pages[] are
+> moved to the parent at memcg offlining, so the stats become consistent
+> again.
 > 
-> On a default mkfs.ocfs2 volume, a plain cp of a 12-byte file into a
-> directory with a default ACL succeeds. After a remount, the copy fails
-> validation and the volume goes read-only:
+> However, if either 1) MGLRU is turned off or 2) all memory of a zone is
+> offlined while the child memcg waits for offlining with its deltas
+> already applied to the parent, nr_pages[] stay inconsistent and will
+> never recover. This also leads to inconsistent Active/Inactive LRU stats.
 > 
->   Invalid dinode #17944: inline data id_count 3896 exceeds max 3640
+> This shows up as a warning in lru_gen_exit_memcg() when freeing the
+> child (it triggers even when MGLRU is off) due to a non-zero value
+> in lrugen->nr_pages[]:
 > 
-> Copy only i_size bytes and keep the destination's id_count. If the
-> destination is not inline-data and has no clusters, make it inline
-> first. If the data does not fit or the destination has clusters, return
-> -EOPNOTSUPP and do not log it as an error.
+>    WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
+>    Workqueue: cgroup_free css_free_rwork_fn
+>    RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
+>    Call Trace:
+>     <TASK>
+>     mem_cgroup_css_free+0xc0/0x190
+>     css_free_rwork_fn+0x121/0xfa0
+>     process_one_work+0x98b/0x18b0
+>     worker_thread+0x4e6/0xdb0
+>     kthread+0x314/0x3f0
+>     ret_from_fork+0x5dc/0x770
 > 
-> Found by a static analysis tool.
+> Fix this by 1) calling lru_gen_reparent_memcg() even when MGLRU is
+> turned off, and by 2) walking all zones as pointed out by Sashiko [1].
 > 
-> Fixes: 29ac8e856cb3 ("ocfs2: implement the VFS clone_range, copy_range, and dedupe_range features")
+> When MGLRU is off, its folio lists are already empty and only
+> nr_pages[] and the active/inactive LRU stats are affected. This adds
+> a slight overhead in the reparenting path when MGLRU is
+> disabled at runtime. But let's fix the correctness problem and avoid
+> optimizing it prematurely with additional complexity.
+> 
+> Skip gens with zero nr_pages[] but only after splicing the list, as
+> it may still hold folios of another generation. Document that as well
+> as it is not immediately obvious.
+> 
+> Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-
-Looks fine.
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-
+> Link: https://lore.kernel.org/linux-mm/sashiko-outbox-253315@kernel.org [1]
+> Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 > ---
-> Tested in QEMU on 292ac9b693fa (x86_64 defconfig + CONFIG_OCFS2_FS=y),
-> "mkfs.ocfs2 -M local" with default features and mount options, as uid
-> 1000, cp from coreutils 9.4.
-> 
-> Before: the case above. Also: a clone over a file with a user xattr
-> drops the xattr; a 3800-byte source puts file data in the xattr header;
-> a clone over a 3-byte file that has a cluster leaks the cluster. Each
-> ends with the volume read-only.
-> 
-> After: xattrs and ACLs are kept and fsck.ocfs2 -fn is clean. If the data
-> does not fit or the destination has clusters, the clone gets -EOPNOTSUPP
-> and plain cp falls back to a normal copy. Clones with no xattrs, onto a
-> truncated file and onto a hole-only file still work.
-> 
-> This patch was drafted with AI assistance (Claude, claude-fable-5-2).
-> 
-> Testing:
-> - Compile-tested on x86_64 (allmodconfig, W=1): fs/ocfs2/file.o
->   fs/ocfs2/refcounttree.o; no new warnings.
-> - checkpatch.pl --strict: no errors or warnings.
-> ---
->  fs/ocfs2/file.c         |  3 ++-
->  fs/ocfs2/refcounttree.c | 52 +++++++++++++++++++++++++++++++++++++++++++++++--
->  2 files changed, 52 insertions(+), 3 deletions(-)
-> 
-> diff --git a/fs/ocfs2/file.c b/fs/ocfs2/file.c
-> index 82c88fa8e98f..698aace25987 100644
-> --- a/fs/ocfs2/file.c
-> +++ b/fs/ocfs2/file.c
-> @@ -2792,7 +2792,8 @@ static loff_t ocfs2_remap_file_range(struct file *file_in, loff_t pos_in,
->  		up_write(&OCFS2_I(inode_out)->ip_alloc_sem);
->  	if (remapped < 0) {
->  		ret = remapped;
-> -		mlog_errno(ret);
-> +		if (ret != -EOPNOTSUPP)
-> +			mlog_errno(ret);
->  		goto out_unlock;
->  	}
->  
-> diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
-> index 4f13b5a6faa7..385b3522f62e 100644
-> --- a/fs/ocfs2/refcounttree.c
-> +++ b/fs/ocfs2/refcounttree.c
-> @@ -4654,6 +4654,54 @@ static loff_t ocfs2_reflink_remap_extent(struct inode *s_inode,
->  	return remapped_bytes > 0 ? remapped_bytes : ret;
->  }
->  
-> +/* Copy inline data to t_inode, which keeps its own layout. */
-> +static int ocfs2_remap_inline_data(struct buffer_head *s_bh,
-> +				   struct inode *t_inode,
-> +				   struct buffer_head *t_bh,
-> +				   loff_t len)
-> +{
-> +	int ret;
-> +	handle_t *handle;
-> +	struct ocfs2_super *osb = OCFS2_SB(t_inode->i_sb);
-> +	struct ocfs2_inode_info *t_oi = OCFS2_I(t_inode);
-> +	struct ocfs2_dinode *s_di = (struct ocfs2_dinode *)s_bh->b_data;
-> +	struct ocfs2_dinode *t_di = (struct ocfs2_dinode *)t_bh->b_data;
-> +	bool t_inline = t_oi->ip_dyn_features & OCFS2_INLINE_DATA_FL;
-> +
-> +	if (t_inline) {
-> +		if (len > le16_to_cpu(t_di->id2.i_data.id_count))
-> +			return -EOPNOTSUPP;
-> +	} else if (t_oi->ip_clusters != 0 ||
-> +		   len > ocfs2_max_inline_data_with_xattr(t_inode->i_sb, t_di)) {
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	handle = ocfs2_start_trans(osb, OCFS2_INODE_UPDATE_CREDITS);
-> +	if (IS_ERR(handle)) {
-> +		ret = PTR_ERR(handle);
-> +		mlog_errno(ret);
-> +		goto out;
-> +	}
-> +
-> +	ret = ocfs2_journal_access_di(handle, INODE_CACHE(t_inode), t_bh,
-> +				      OCFS2_JOURNAL_ACCESS_WRITE);
-> +	if (ret) {
-> +		mlog_errno(ret);
-> +		goto out_commit;
-> +	}
-> +
-> +	if (!t_inline)
-> +		ocfs2_set_inode_data_inline(t_inode, t_di);
-> +	memcpy(t_di->id2.i_data.id_data, s_di->id2.i_data.id_data, len);
-> +
-> +	ocfs2_journal_dirty(handle, t_bh);
-> +
-> +out_commit:
-> +	ocfs2_commit_trans(osb, handle);
-> +out:
-> +	return ret;
-> +}
-> +
->  /* Set up refcount tree and remap s_inode to t_inode. */
->  loff_t ocfs2_reflink_remap_blocks(struct inode *s_inode,
->  				  struct buffer_head *s_bh,
-> @@ -4681,8 +4729,8 @@ loff_t ocfs2_reflink_remap_blocks(struct inode *s_inode,
->  	if (pos_in == pos_out && pos_in == 0 && len == i_size_read(s_inode) &&
->  	    i_size_read(t_inode) <= len &&
->  	    (OCFS2_I(s_inode)->ip_dyn_features & OCFS2_INLINE_DATA_FL)) {
-> -		ret = ocfs2_duplicate_inline_data(s_inode, s_bh, t_inode, t_bh);
-> -		if (ret)
-> +		ret = ocfs2_remap_inline_data(s_bh, t_inode, t_bh, len);
-> +		if (ret && ret != -EOPNOTSUPP)
->  			mlog_errno(ret);
->  		goto out;
->  	}
-> 
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261206-kbug-l1981-acc5820384f1
-> 
-> Best regards,
-> --  
-> Anh Nguyen Hoang <anhnh.4work@gmail.com>
-> 
 
+Agree with Barry, this patch fixes two issues. Anyway, LGTM.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
