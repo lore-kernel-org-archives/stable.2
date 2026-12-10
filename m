@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916686;
-	b=ZpJUIMa6J/yunrmLXCNEUAU+TcfOn748kd93Si5yBAETRbK/ifRh6UM9GUDZqd6Ayojl
-	 u1Vb49KvThGX84fdsUIHIYuCeg5csJi29Io9XrTDVmM/Ab5JaxODF1vSKBs74CHYKEgOl
-	 wT2WvGHp07n8VWSxlq+xMuTiFJZREzP8t2Zmqs4QY0NegIA73alVputThZwLNervoLzD6
-	 YY+g1x7wGMdL6QJwHX0kNL2oAUstRgxdVWgzi4t+uUDcseq6Qx4aoNmeBW3yfoA98HD7b
-	 4DaYU/9A17jcU0U/g/qeMUj49pSJ60a/WHGJ9yOXfOp8R/8Q41xv93AaIXPbpBsiEWw==
+	t=1796916689;
+	b=HJ26evTgpYA4RgcL/m6DDJh+fyvK7j2Y5F2ixmout5M7CZMKpaQk8HJMPAvovMK5mshl
+	 WtksuVxurQqFANU9tC8k27aPMNJBUX1CZnUERvqfcHL1HeGv3XxyFAwdQVtZYM48atmGp
+	 29cjl3abflOZmPo2dnVh9Q0ai86VtQsmm5X8w2rNhLkPEgJrDZQvC7Uz3QYeSNilarzSw
+	 n6uq1i/cMQYp09P6SfMfZ0pnOAwDf0As6mFSD6B2Ir/5BStYauXpdWiCFMwaOFhHyLyTd
+	 P2uc6FUKDT5em1hYaPth//0q3WBdZ9bDQkVlaiJ/s7EE/ScanqfK6ezTTbiS+CaEs5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916689;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=587vRBJibhH9oxUkkjaEeEtcUQEuQ2CW6T9B/KGFjCo=;
-	b=U64HcE/IqwAvEZYZxOj9dQYy2dLGp1jHBKC0EVA8NUrWkjvb5fSkAO5DzZBQGCS8GVm0
-	 0jO5owjiZ71+PacuhC0VF1MQJJcWRM7F1DhpgSSXdVLmIxbcj5LypWrfvSWN07irFnsjx
-	 eomZ4g7EE0KqhTLm6I9ok2rXSE0PTVrpHM6gAOA1RsSpZmO1/4Z23m2Zlp3MZVQX+9ZfS
-	 s1lKmxNI7AimPAr+SANQywZRnviLxN6tJEzpeQNS4is2mprUT/8BFsz9MEmP4566Uwfy8
-	 fADG8t0Sjs715FMZx+CQHFyTITM/DWJtWqG2uq/UMN5n797UwhS0D+TutCh4WXW3rlQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Nxv9iliwfFY/doa0AyoHSF97T9C/q8phRY3DEWZ5z/4=;
+	b=nPamHRPBsnJssbA4DmKLCsMMeYrUNS7msEc307Fbxt5Bxcbj3+Rtzt0qIzZFrKqkDw97
+	 Mq/HoH01gg9+Z45iYRh71eU9mrn0ymghadxM/Vxjr7tHLfWBjpLRkXfpsuq9DubomO+Wp
+	 g08V3N2VP7POgoyxKVxOT4ttPtXzVDPUde0149Ru7mU3drGdqk+0s9D5324zaP0ONfyhm
+	 olAMo1qTwlQEfc30+2l2xuzc1ZOOig6RiJdQYyxwROdCtfYEvF9AAB1xevNgQNmapX8hN
+	 hZwORNbuSXrZ0GPoK0Cz9TI1zPEGsPzbz//RRf7TTux/U4ZcClKU0DdrIWzd8m0OYIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sDnG93Oc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YidlNx1+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA488606A31A;
-	Thu, 10 Dec 2026 15:31:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB47606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:31:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sDnG93Oc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF1691F0092B;
-	Thu, 10 Dec 2026 15:31:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916686;
-	bh=587vRBJibhH9oxUkkjaEeEtcUQEuQ2CW6T9B/KGFjCo=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YidlNx1+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDBF81F00936;
+	Thu, 10 Dec 2026 15:31:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916689;
+	bh=Nxv9iliwfFY/doa0AyoHSF97T9C/q8phRY3DEWZ5z/4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sDnG93Oc7lMW6IoC9ekeo1WL2r1GfRg+VRBcnLFzjradE0RK1xYxMEW8JhWUyvAWC
-	 J7nQKfVWHgkjzsrCVif0QCY8jZA6MBz2prXTEFmrFtd3R2ZlYyoW2yXdK0pY86/+tJ
-	 jgNLCwhthdGcWLWwVPM6L3JrPseD7yMmi4B/DcZY=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=YidlNx1+ZA9HvR5VtiKy0YONYc6cpfIYoYJaSPv9YjkC/kTU9lJeynSUiDN4fOn7Y
+	 TEt1b6u+QJkQEs3KpSxnlK18KgeD4bCTOGLgVGcJFSzgloyvIy3RnKda6zRtZ074DS
+	 zQwuVa/J16RVcT92M5TuqPUKVnxkqTFlBbD80uxMDaSqMXPEBGZZYdCgixcO++4P4a
+	 tnDB4hMSRy0mKaomv8/QXBxBBPDAffB5eukZE0joou6wM6rIpjXciAww8gp5ykGaHF
+	 w3voNhHSk6zVh14I77p+Vq6RSHVA1euHWNS9wOZaVSLGm+jnA5zbplkjK8CaVDaBMP
+	 l5QsqHtpl5YUg==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Jaeyeong Lee <iostreampy@proton.me>,
-	Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: [PATCH 6.6 462/502] netfilter: conntrack: prevent helper extension relocation
-Date: Thu, 10 Dec 2026 14:40:10 +0100
-Message-ID: <20261210134035.358512646@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
-References: <20261210134023.102649807@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Cc: Zhiling Zou <zhilinz@nebusec.ai>,
+	Vega <vega@nebusec.ai>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] xfrm: ipcomp: account full fragment pages in truesize
+Date: Thu, 10 Dec 2026 10:31:27 -0500
+Message-ID: <20261210153103.3420474-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121034-snowsuit-nautical-3d05@gregkh>
+References: <2026121034-snowsuit-nautical-3d05@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,108 +62,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+From: Zhiling Zou <zhilinz@nebusec.ai>
 
-------------------
+[ Upstream commit 66a8ea84d849423c832910f3be3cabe1f2dd0d56 ]
 
-From: Jaeyeong Lee <iostreampy@proton.me>
+ipcomp_post_acomp() allocates order-0 pages for decompressed skb
+fragments, but on input charges truesize by the decompressed byte count.
+When the output ends partway through a page, the unused tail of its final
+page is not accounted to the receiving socket. Repeated IPComp packets
+can therefore retain more memory than the socket receive-memory limits
+charge.
 
-commit 9efdefb098e568d077a0a6223b1de27aab44dcd1 upstream.
+Round the decompressed length up to page size when charging input skb
+truesize, matching the pages attached to the skb. Leave output accounting
+unchanged.
 
-nf_ct_ext_add() may relocate an unconfirmed conntrack's extension blob
-when the current allocation is too small. struct nf_conn_help embeds the
-hlist head for the master's expectations. The first expectation's
-lnode.pprev therefore points into that extension blob.
-
-An nftables CT expectation object can link an expectation before a later
-NAT expression adds extensions to the same unconfirmed conntrack. If an
-addition relocates the blob, the copied hlist head still points to the
-expectation, but the expectation's pprev continues to point into the
-freed old blob. Removing the expectation later executes hlist_del_rcu()
-and writes through this stale pointer.
-
-Reserve enough storage for every extension whenever the helper extension
-is added. Account for the alignment padding that may be required between
-extensions so the reservation is independent of their addition order.
-No expectation can be linked before its master has a helper extension,
-so subsequent additions fit in the existing allocation and cannot
-invalidate expectation list pointers. Conntracks without helpers are
-unaffected.
-
-Fixes: 857b46027d6f ("netfilter: nft_ct: add ct expectations support")
+Fixes: 7d7e5a60c62e ("ipsec: ipcomp - Decompress into frags if necessary")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jaeyeong Lee <iostreampy@proton.me>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reported-by: Vega <vega@nebusec.ai>
+Link: https://bugtracker.nebusec.ai/f/13830
+Assisted-by: LLM
+Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+[ sashal: Replaced the single PAGE_ALIGN(dlen) charge in ipcomp_post_acomp() with a per-fragment PAGE_SIZE charge in ipcomp_decompress(). ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/nf_conntrack_extend.c |   31 +++++++++++++++++++++----------
- 1 file changed, 21 insertions(+), 10 deletions(-)
+ net/xfrm/xfrm_ipcomp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/net/netfilter/nf_conntrack_extend.c
-+++ b/net/netfilter/nf_conntrack_extend.c
-@@ -54,35 +54,38 @@ static const u8 nf_ct_ext_type_len[NF_CT
- #endif
- };
+diff --git a/net/xfrm/xfrm_ipcomp.c b/net/xfrm/xfrm_ipcomp.c
+index f2e70e918f114..edeaf91a660cf 100644
+--- a/net/xfrm/xfrm_ipcomp.c
++++ b/net/xfrm/xfrm_ipcomp.c
+@@ -81,7 +81,7 @@ static int ipcomp_decompress(struct xfrm_state *x, struct sk_buff *skb)
+ 		skb_frag_fill_page_desc(frag, page, 0, len);
+ 		memcpy(skb_frag_address(frag), scratch, len);
  
-+#define NF_CT_EXT_TYPE_SIZE(type) \
-+	ALIGN(sizeof(type), __alignof__(struct nf_ct_ext))
-+
- static __always_inline unsigned int total_extension_size(void)
- {
- 	/* remember to add new extensions below */
- 	BUILD_BUG_ON(NF_CT_EXT_NUM > 10);
+-		skb->truesize += len;
++		skb->truesize += PAGE_SIZE;
+ 		skb->data_len += len;
+ 		skb->len += len;
  
- 	return sizeof(struct nf_ct_ext) +
--	       sizeof(struct nf_conn_help)
-+	       NF_CT_EXT_TYPE_SIZE(struct nf_conn_help)
- #if IS_ENABLED(CONFIG_NF_NAT)
--		+ sizeof(struct nf_conn_nat)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_nat)
- #endif
--		+ sizeof(struct nf_conn_seqadj)
--		+ sizeof(struct nf_conn_acct)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_seqadj)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_acct)
- #ifdef CONFIG_NF_CONNTRACK_EVENTS
--		+ sizeof(struct nf_conntrack_ecache)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conntrack_ecache)
- #endif
- #ifdef CONFIG_NF_CONNTRACK_TIMESTAMP
--		+ sizeof(struct nf_conn_tstamp)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_tstamp)
- #endif
- #ifdef CONFIG_NF_CONNTRACK_TIMEOUT
--		+ sizeof(struct nf_conn_timeout)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_timeout)
- #endif
- #ifdef CONFIG_NF_CONNTRACK_LABELS
--		+ sizeof(struct nf_conn_labels)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_labels)
- #endif
- #if IS_ENABLED(CONFIG_NETFILTER_SYNPROXY)
--		+ sizeof(struct nf_conn_synproxy)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_synproxy)
- #endif
- #if IS_ENABLED(CONFIG_NET_ACT_CT)
--		+ sizeof(struct nf_conn_act_ct_ext)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_act_ct_ext)
- #endif
- 	;
- }
-@@ -112,6 +115,14 @@ void *nf_ct_ext_add(struct nf_conn *ct,
- 	newlen = newoff + nf_ct_ext_type_len[id];
- 
- 	alloc = max(newlen, NF_CT_EXT_PREALLOC);
-+	/*
-+	 * nf_conn_help contains the expectation list head.  Once an
-+	 * expectation is linked, its lnode.pprev points into this allocation,
-+	 * so later extension additions must not be allowed to relocate it.
-+	 */
-+	if (id == NF_CT_EXT_HELPER)
-+		alloc = max(alloc, total_extension_size());
-+
- 	new = krealloc(ct->ext, alloc, gfp);
- 	if (!new)
- 		return NULL;
-
+-- 
+2.53.0
 
