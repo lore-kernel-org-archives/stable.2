@@ -1,112 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937289;
-	b=mqwyDfDmlILhGuwR8Yt9TtURlYFXDHNf2zCceohsT2TcHlVqBA7Ahiqt/rXL5ioCZK9g
-	 rZWUNgqvg2Or8S1dSCo7B9J1PY2g+Ho8T36lzCS5kdQSUdc+Cu3pbbbhubeuqAvaZmeeS
-	 vytQGtLW/ev+3paYtGpNHGLJ8HIeYMl4HtUs4QAmKk4E2311SuLKXYDDuiyZ1a0M1oSn9
-	 6m++9rUE7UZNZVRho4rQjwoZPc+R6Sq9SSpGut/TtilDaj0TT2cOAxdttGqMMVA5Utfgh
-	 +cvW73w89LTlyAgKKWMtmtZ/YwPD/Vy0rK4b/xZ1DfIvMZP2sKiDie55LQ9UCGERETg==
+	t=1796937542;
+	b=2YAgMjcfTzhsyBmGakX5MnmyDET0RK/L5AcW2Q/WWKc/MZixX5+W5M6jvFrkiMG566d6
+	 E8uJs2RjZYz2U6bl3WMrZX5ZE5UzGS83LU9pmTgHm+LYZOfajttQaSoFzVadUnz/esgIN
+	 16qKGS6kkJEdcs+2cdl0jNsnqPmcoxcvBIuMV2reEjI7Md7M2KrmTymfg0GaZCTHUVL8N
+	 QJTpPeM5CFlt6m2kaPbWg91xTzngaq9998wEHYMLeg+eTMZjNQlJcAYie1Q5kz4APb11s
+	 y8WCVwYXSK0+6UbpXwlD2tLUGhNAgq7WDWjDv5oevYQ/5V81KjPAIXM4ZE+LnnUmsvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937289;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=OJNrmPXlCTg7w6kbVJiV8Ez/MN6XeE4jDHioTRdPmBI=;
-	b=P6FsciHQcKY6VNdFNZWxSZKVuqq55CNzzwHiQpclfDHQmwKkgzQiZz+G37zKt1dE0Qs2
-	 tF2tTLRJpi5ii2u9MU+jHLa3e1IcD/KomL6vvP/bUMlkeNUUUubStQvO1e0pSIoFC0XV0
-	 oIlETrQbMvWjP4zBa7uzJSW7RUA7BmHT5zp8ULWQZPxE31yK9+hB6p81A0q6QEWA6x3+Q
-	 Q4vsaGQIUE0rja+ETxrRo9XMvScFistHfyQv+G0UPR0FaeQHZGhh9UYXjK/k1BUiS3MLd
-	 BXUAOEGbQiuOsm0TmOHNq6v5f31ShdcYtFVqnHkB33VjFH/PTRycUnMYq2GDqRkc8xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937542;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zSgmDdpZp4cg2frSDJ2f2T+eHeAeYZVdUd1tG2tRg8E=;
+	b=kReO+XC4W+Di7H7XWq83JfJR4NNCtvbec1o9DLN5IAgzU17ohILUAJhWK5fHk1Vfv5MR
+	 /+yS9KI8n/rFKmRqicPZLIR+cXHlLaAziAL9hpOJciQcUusHvLnUZqSeffFH5UrRnp5T5
+	 r1BpEeNPVx1OKUMcIpPUvhWI2kfRVCxhMwKPURiXGh/TIzcDMigJaELxfTPNlt9F1kd2c
+	 v0OH/5UKwa5AdCaQ+HIhmIekNqi8m8mRVDXAndKC2GrIoGw8/esfLKM1jyy61tNP2Bbg7
+	 HIbtnp+rpmC+UI0WPw9gQGdwTj7UcSoKBQDtnBo9yQZQLCtIRXF7iFNxBsDh0xVFZ4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1WG4eVaf;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=d4iNMoWS;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1WG4eVaf;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=d4iNMoWS;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNFsn4Xz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D399606A32E;
-	Thu, 10 Dec 2026 21:14:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D399606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B8FE606A325
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 21:19:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1WG4eVaf;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=d4iNMoWS;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1WG4eVaf;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=d4iNMoWS
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 7ADCB340E5;
-	Thu, 10 Dec 2026 21:14:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796937286; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OJNrmPXlCTg7w6kbVJiV8Ez/MN6XeE4jDHioTRdPmBI=;
-	b=1WG4eVafUAc+eLV4PmYpJIt6ZEAHsl3p1tub82/zK0IaFOzaFy6hW2XJYS7zHeHDjtQMC1
-	lwmg/xR+6r77GFxuzPENr2vF+hUbaOeEZkn9rBu+kX7gTl1JdLbMnmgx8ycV6dfZOjv6Wi
-	Wn4P3J5TxjdY6QpbJhQmFqymGRX1v8Q=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796937286;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OJNrmPXlCTg7w6kbVJiV8Ez/MN6XeE4jDHioTRdPmBI=;
-	b=d4iNMoWShMzX6i4+17PnZIwHhGq43RIF15UV10gXB7worbiLbn6leDPtmXuWb06YDa14is
-	R0JmJdzZ9ME5MrCA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796937286; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OJNrmPXlCTg7w6kbVJiV8Ez/MN6XeE4jDHioTRdPmBI=;
-	b=1WG4eVafUAc+eLV4PmYpJIt6ZEAHsl3p1tub82/zK0IaFOzaFy6hW2XJYS7zHeHDjtQMC1
-	lwmg/xR+6r77GFxuzPENr2vF+hUbaOeEZkn9rBu+kX7gTl1JdLbMnmgx8ycV6dfZOjv6Wi
-	Wn4P3J5TxjdY6QpbJhQmFqymGRX1v8Q=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796937286;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OJNrmPXlCTg7w6kbVJiV8Ez/MN6XeE4jDHioTRdPmBI=;
-	b=d4iNMoWShMzX6i4+17PnZIwHhGq43RIF15UV10gXB7worbiLbn6leDPtmXuWb06YDa14is
-	R0JmJdzZ9ME5MrCA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7A73D13506;
-	Thu, 10 Dec 2026 21:14:44 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Y0OOEkQWG2ugGQAAD6G6ig
-	(envelope-from <pfalcato@suse.de>); Thu, 10 Dec 2026 21:14:44 +0000
-Date: Thu, 10 Dec 2026 21:14:42 +0000
-From: Pedro Falcato <pfalcato@suse.de>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Jan Kara <jack@suse.cz>, Kiryl Shutsemau <kas@kernel.org>, 
-	John Hubbard <jhubbard@nvidia.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org, 
-	linux-cxl@vger.kernel.org, Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 2/4] mm/compaction: call set_page_refcounted() after
- preparing the new page
-Message-ID: <axsWKC2M7UPHReLe@pedro-suse.tail5790ac.ts.net>
-References: <20261209-set_page_refcounted-v1-0-9608eebc4f7d@kernel.org>
- <20261209-set_page_refcounted-v1-2-9608eebc4f7d@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNFsn4Xz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B94D1F0092B
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 21:19:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796937542;
+	bh=zSgmDdpZp4cg2frSDJ2f2T+eHeAeYZVdUd1tG2tRg8E=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=nNFsn4XzrqYj7OLZwTiVn5QBNrrQqSHorZiFGr1Qg6gr/pgTNFm1FakAlJ5+hBGrA
+	 4dmfeEqPaAcNj9gnMdZoGyMflCOC/FmAb/0A/UXbZhv8zizUiYaRkjB5upAyv9xW4V
+	 v4JBEWfAm8kbWnK7Zz3io1w0ZJcvIfZ7eVbx1S7KgS2m4xWRoPcqaiSF/HT4vuOjmt
+	 TMhgfouhECg/cNJCSavUvfCASihtWo8+ers1MOomAtxghUhoQCE72dGYFWfkXCpXSI
+	 rSBM+XO8Jo0/3jX2YU/ynF7dXRrbBxpuVrtpLn4H0twK310nFq9cSWPDv+UFs77Dr4
+	 2U9uDFBVtgETw==
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b03815c0f9so2503311fa.2
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:19:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFjf/7lC2RIAMujoKeRzlLDuG63G6RUFDUSWTQzAZEhvDwAa2A+JTU60WnOrp5CRSqt9VBVJaQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFas/LuCqPtRQAFvNcGvsPb+SlJrBrmlfoiPQExucXCTijttw2y
+	r8mkjEkLyZw3LUNP9qb4yU1+JVRot0UaFtFb5cKCAjIQremRmgFxbAXBZ1aKup+TgC9XxfA2WiI
+	1PTX8PNA6I4+2+aewZuKzjwhYDHU38+M=
+X-Received: by 2002:a05:6512:3f14:b0:5c1:c192:8f0 with SMTP id
+ 2adb3069b0e04-5c5054ad111mr125282e87.4.1796937541058; Thu, 10 Dec 2026
+ 13:19:01 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,58 +59,40 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-set_page_refcounted-v1-2-9608eebc4f7d@kernel.org>
-X-Spam-Flag: NO
-X-Spam-Score: -13.30
-X-Spamd-Result: default: False [-13.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	MISSING_XM_UA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[20];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
-X-Spam-Level: 
+References: <20261208143729.732005-1-lee@kernel.org> <20261208143729.732005-5-lee@kernel.org>
+In-Reply-To: <20261208143729.732005-5-lee@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 22:18:48 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=0ntRSyjrzYO54NBs_L2ktMJnD7E_OFU0JhF+ee_mr6w@mail.gmail.com>
+X-Gm-Features: Aa3M54onWH-PJmYA3BF_fIBN02skdbYshcwDTxtaOv7H2eBZDpvmEjnSUG1YoMM
+Message-ID: <CAD++jL=0ntRSyjrzYO54NBs_L2ktMJnD7E_OFU0JhF+ee_mr6w@mail.gmail.com>
+Subject: Re: [PATCH v2 4/9] gpio: rockchip: Unregister gpiochip on pin-range
+ lookup errors
+To: Lee Jones <lee@kernel.org>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, Heiko Stuebner <heiko@sntech.de>, Jianqun Xu <jay.xu@rock-chips.com>, 
+	linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 09:20:09PM +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> Speculative references, such as GUP-fast through a stale PTE, must not
-> succeed on a page that is not fully prepared yet. For this reason,
-> we changed the buddy to set the refcount to 1 (unfreeze) after
-> prep_compound_page().
-> 
-> compaction_alloc_noprof() still sets the refcount before
-> prep_compound_page(). Consequently, GUP-fast can pin a large folio while
-> compaction is still preparing it, which can corrupt the _pincount and
-> leak folio references.
-> 
-> Let's fix it by similarly unfreezing the folio through
-> set_page_refcounted() after prep_compound_page().
-> 
-> This has low urgency, as the race window is tiny. Still CC stable, as it
-> is rather unpleasant if hit.
-> 
-> Fixes: 733aea0b3a7b ("mm/compaction: add support for >0 order folio memory compaction.")
-> Cc: stable@vger.kernel.org # v6.14+
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On Tue, Dec 8, 2026 at 3:38=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
 
-Reviewed-by: Pedro Falcato <pfalcato@suse.de> 
+> After gpiochip_add_data() succeeds in rockchip_gpiolib_register(), the
+> fallback path when gpio-ranges is absent returns -ENODATA or -ENODEV
+> directly when the parent pinctrl node or device cannot be found,
+> skipping the fail label that calls gpiochip_remove().
+>
+> Jump to the fail label on both error paths so the GPIO chip is properly
+> unregistered on probe failure.
+>
+> Fixes: 936ee2675eee ("gpio/rockchip: add driver for rockchip gpio")
+> Closes: https://sashiko.dev/#/bug/linux-d336bb33-7381-45ac-868f-1124190c2=
+7a1
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
--- 
-Pedro
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+
+Yours,
+Linus Walleij
