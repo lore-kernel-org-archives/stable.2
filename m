@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917397;
-	b=CoYx0Buz3bxjCrKZMhaeit3dReGvdBjgE7Ds+XMb8x+FhTsWsUi2HvzZWuC1OVaARimV
-	 GYCXOHmIBuKfBoaXLoWrxGBqqBjcrl5/TEEt2iztLG7Uzr6+Tv+9bK+Ze5/99elyBRjoG
-	 m6vn4O437Uay71XEa6oWgoQ+SNJHq13+qBsq4CXAyl3f1+9pZwN4oCZKqCIn6bTvBKmQL
-	 SQtOdP1UI0UNdJUJdRDObT+Z1JUd1ul6w6Zl2QQ49wHGMKghNdwly6SII1/iuJBTdGO0d
-	 CT15qG2iRhnHhzRV7Z1GLQqTGypO+v41lSPB4mOIoAqjbuKjH0c0YuobL7ofFruTvhA==
+	t=1796917398;
+	b=kkQq6r5BMwMwsDgEpWbDozjq3EVjhXdYfFSazL42C4QCyilYwCoG4ac4iWeiq6oa8JDR
+	 ZsbF3aohl2YwT4MYMtBnh2EoIzvYWdBCQOgNe1xkTmy3zhbwFgZ/7GdilndDPkJqapnNf
+	 Lo0PQkhoVdRTPjgurQVyfHnPKbxx9YFxbyTAJ9fau/CyhFT/mqqITzCGndLqWKiWPyAww
+	 15S58Ph0MZKNrrqzcuib9yxAXO5ULhr67WWSsX1RwdfbqzMKme6g7w3O4YVvwgL1WfYww
+	 UTYbn0SSj6HjS3fzT5DNW6pw4OFhMM9E0JCf9iCyxrn9gSREE3OM9CeGgYMPyUbayNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917398;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gLEu3Lq754NlgwBrbv+wePaiYA+4Rmn5IzasH8egS6Y=;
-	b=g2/q3PrwyncrGHtgcG+clk8T/rX+ABhRZqrnzHmuYjlqCIYDYdDNbROlHUvtKrVlqf0v
-	 y2q6l2nt86rUTNNFCOgSv++JcyLsDTnDg2Lhe9ARQTgMPQlFzdcoi893aftD1jpqzhiV5
-	 aDkuWGIEWsvLZhG+Kt6t+k8vFL+ZlrBDCYn5BqBa9hG9+65B2uGtPZz8qPcDQOi78H51S
-	 jOcGlApxpt6rMckQPm7GRRP5vDCF92kfscTxE+SoWUg5wkHYyvabgfiKAmUy6L4qLgnks
-	 UZNampcAs9zAXI5fCPVotuYD0nO7vo0jnJy8N+kr1zCdn8U69D/ip1QFCPrLDfbjYhQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=+QuPieYLnwkWKUgA/X29UsL3TKtziAOKSzOyJwBVJsY=;
+	b=umEWU26unvj8E0TibE+jti2Zm0vUOCdEgbeANVM+xUFQ2x1eGvRLkAod18epmRT98L9N
+	 fsaP6USF1tgghtG27YgiCuYJGeN8AMjuRc+X0OyBAe3A1o2eLKM5GipOG3Utd0P9FUX5q
+	 KwXkja3sSnJExn3St2mMovaSFP1iIdUxK3yWw9W1ExGPV511BsMW+uWC1mdOTKmVe2bw7
+	 NHr5iDWvl+ufrsIHH1ZNKlEVyM8TL1+nZOpWYwFqCyEfttoGnWBVHiyCx5xMpWW3c284L
+	 rrmMu1lo2diMLbz0O0k4U8GCqEiP3Kum9TpncDB2/dKcHQIPlQShx9ajXHpt3IHubrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fReW2on6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EL08UepW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E810C606A31A;
-	Thu, 10 Dec 2026 15:43:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F217606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:43:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fReW2on6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43B4F1F00A07;
-	Thu, 10 Dec 2026 15:43:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917396;
-	bh=gLEu3Lq754NlgwBrbv+wePaiYA+4Rmn5IzasH8egS6Y=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EL08UepW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2C9C1F0092B;
+	Thu, 10 Dec 2026 15:43:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796917398;
+	bh=+QuPieYLnwkWKUgA/X29UsL3TKtziAOKSzOyJwBVJsY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fReW2on65fW52P6nnPTNqw0xuWlAMCwa5iean+VY+DuDKVqf81c4xkMfxzj9sKZSQ
-	 F3KzoEIDb/KSR+bjL47qD6g/fIH8XWgR5N//NYx0Xd4UlxqW0C5z5+MbGxM5yh28fZ
-	 K0mn5z8KC6oTcoq7HgC15/5vVVPZ3VLIR19QF348=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=EL08UepWjBwFZd095thA79KbQuopjwpNFgxeTrhLUeQ0nJWGmuLyymLgJ+hu5Y/26
+	 IBMfsgDlzt3c2thUe/yc8p2slfvP8K0qtuQ7vSwUihduJCw3LI23pNOA38kpGKyqPa
+	 hDYcFmeyadU7NVHJmRY5+Ibd9AqnrFqq0UqLkqz/t2YjSdgD5u9UaAGVGdEmFW1kRV
+	 d/OPBsLpIHYxuhLlUwGjRajdBpHAEEBa/qUg13A32nHbSEn7ZdzhrN2OS0O02eDUIY
+	 /+V7xDDLhPumDkvAcpRITDi2nQxyATNozConqEjMgrwgImyJN4upTJextM2zzB9ixm
+	 fOHw51vMvqpYQ==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Cosmin Ratiu <cratiu@nvidia.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 214/443] net: stmmac: fix XDP RX buffer DMA sync length
-Date: Thu, 10 Dec 2026 14:36:57 +0100
-Message-ID: <20261210134025.836183025@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-References: <20261210134019.829754986@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.1.y 1/2] xfrm: Don't clobber inner headers when already set
+Date: Thu, 10 Dec 2026 10:43:15 -0500
+Message-ID: <20261210154251.3496652-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121016-wafer-halved-b965@gregkh>
+References: <2026121016-wafer-halved-b965@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,90 +61,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+From: Cosmin Ratiu <cratiu@nvidia.com>
 
-------------------
+[ Upstream commit fa90a3145c0340c3f624206a81637c542254ea1d ]
 
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+On VXLAN over IPsec egress, xfrm{4,6}_transport_output() blindly
+overwrite inner_transport_header (== the inner TCP header saved in VXLAN
+iptunnel_handle_offloads() -> skb_reset_inner_headers()) with the
+current transport_header (== the VXLAN outer UDP header set by
+udp_tunnel_xmit_skb()).
 
-[ Upstream commit 363ff816277d4c7064514b160e655bed1dfb3ed8 ]
+This was a latent bug, harmless until commit [1] added a doff validation
+check in qdisc_pkt_len_segs_init() for encapsulated GSO packets. With
+the wrong inner_transport_header set by xfrm, qdisc_pkt_len_segs_init()
+interprets inner_transport_header as a TCP header, reads doff=0 from the
+upper byte of the VNI and drops the packet with DROP_REASON_SKB_BAD_GSO.
 
-stmmac_rx() bounded the DMA sync length by the largest data_end seen
-before and after the XDP program and passed it to page_pool_put_page()
-on the XDP_CONSUMED path. bpf_xdp_adjust_tail() zeroes the grown area,
-which dirties the CPU cache, but a later negative adjust only moves
-data_end back. If the program grows and then shrinks the tail, both
-endpoints miss the zeroed range, so those dirty cache lines are not
-written back before the page is reused.
+Besides the use in GSO to determine the header size of segmented
+packets, inner_transport_header might be used by drivers to set up
+inner checksum offloading by pointing the HW to the inner transport
+header. A quick browse through available drivers shows that mlx5 uses
+skb->csum_start specifically for this scenario, while others either
+don't support VXLAN over IPsec crypto offload (ixgbe) or the HW is
+capable of parsing the packets itself (nfp, Chelsio).
 
-The length was also wrong since commit 88095728511e ("net: stmmac: fix
-rx Scatter-Gather support") moved the page_pool DMA window to offset 0
-and set max_len to dma_buf_sz + page_offset: the driver still
-subtracted buf->page_offset, so it synced [base, data_end - page_offset)
-instead of [base, data_end).
+But in all cases, it is more correct to let the inner_transport_header
+point to the innermost header instead of overwriting it in xfrm.
 
-On a non-coherent platform those dirty lines can be evicted after the
-device has DMA'd the next frame into the recycled page and corrupt it.
+So fix this by guarding all four inner header save sites in
+xfrm_output.c (xfrm{4,6}_transport_output, xfrm{4,6}_tunnel_encap_add)
+with a check for skb->inner_protocol. When inner_protocol is set, a
+tunnel layer (VXLAN, Geneve, GRE, etc.) has already saved the correct
+inner header offsets and they must not be overwritten. When
+inner_protocol is zero, no prior tunnel encapsulation exists and xfrm
+must save the inner headers itself. The tunnel mode checks are only
+added for completion, since they aren't strictly required, as
+xfrm_output() forces software GSO in tunnel mode before encap.
 
-Sync the whole page_pool DMA window on the XDP_CONSUMED path with
-page_pool_recycle_direct(), as the PASS path and page_pool allocation
-already do. The device only writes [page_offset, page_offset +
-dma_buf_sz), so syncing [base, base + max_len) covers every cache line
-it can touch, regardless of how the program adjusted the packet.
+This makes the previously added test pass:
+ # ./tools/testing/selftests/drivers/net/hw/ipsec_vxlan.py
+ TAP version 13
+ 1..4
+ ok 1 ipsec_vxlan.test_vxlan_ipsec_crypto_offload.outer_v4_inner_v4
+ ok 2 ipsec_vxlan.test_vxlan_ipsec_crypto_offload.outer_v4_inner_v6
+ ok 3 ipsec_vxlan.test_vxlan_ipsec_crypto_offload.outer_v6_inner_v4
+ ok 4 ipsec_vxlan.test_vxlan_ipsec_crypto_offload.outer_v6_inner_v6
+ # Totals: pass:4 fail:0 xfail:0 xpass:0 skip:0 error:0
 
-Fixes: be8b38a722e6 ("net: stmmac: Add support for XDP_TX action")
-Fixes: 88095728511e ("net: stmmac: fix rx Scatter-Gather support")
-Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261027-stmmac-xdp-fixes-v2-6-10eae8a093a8@oss.qualcomm.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Dropped the pre_len/sync_len bookkeeping and the fcs_stripped/ctx.* context lines this tree lacks, leaving only the page_pool_recycle_direct() call on the XDP_CONSUMED path. ]
+[1] commit 7fb4c1967011 ("net: pull headers in qdisc_pkt_len_segs_init()")
+Fixes: f1bd7d659ef0 ("xfrm: Add encapsulation header offsets while SKB is not encrypted")
+Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Stable-dep-of: fdec80191ba2 ("xfrm: check inner family via skb_dst for small_ipv6 DF clearing")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../net/ethernet/stmicro/stmmac/stmmac_main.c    | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ net/xfrm/xfrm_output.c | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 182011f1fb74a..37267394d7ae9 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -5464,8 +5464,6 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 		}
+diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+index 32dd61f7f7b6e..3353205c61e46 100644
+--- a/net/xfrm/xfrm_output.c
++++ b/net/xfrm/xfrm_output.c
+@@ -66,7 +66,9 @@ static int xfrm4_transport_output(struct xfrm_state *x, struct sk_buff *skb)
+ 	struct iphdr *iph = ip_hdr(skb);
+ 	int ihl = iph->ihl * 4;
  
- 		if (!skb) {
--			unsigned int pre_len, sync_len;
--
- 			dma_sync_single_for_cpu(priv->device, buf->addr,
- 						buf1_len, dma_dir);
+-	skb_set_inner_transport_header(skb, skb_transport_offset(skb));
++	if (!skb->inner_protocol)
++		skb_set_inner_transport_header(skb,
++					       skb_transport_offset(skb));
  
-@@ -5473,24 +5471,14 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 			xdp_prepare_buff(&ctx.xdp, page_address(buf->page),
- 					 buf->page_offset, buf1_len, false);
+ 	skb_set_network_header(skb, -x->props.header_len);
+ 	skb->mac_header = skb->network_header +
+@@ -167,7 +169,9 @@ static int xfrm6_transport_output(struct xfrm_state *x, struct sk_buff *skb)
+ 	int hdr_len;
  
--			pre_len = ctx.xdp.data_end - ctx.xdp.data_hard_start -
--				  buf->page_offset;
- 			skb = stmmac_xdp_run_prog(priv, &ctx.xdp);
--			/* Due xdp_adjust_tail: DMA sync for_device
--			 * cover max len CPU touch
--			 */
--			sync_len = ctx.xdp.data_end - ctx.xdp.data_hard_start -
--				   buf->page_offset;
--			sync_len = max(sync_len, pre_len);
--
- 			/* For Not XDP_PASS verdict */
- 			if (IS_ERR(skb)) {
- 				unsigned int xdp_res = -PTR_ERR(skb);
+ 	iph = ipv6_hdr(skb);
+-	skb_set_inner_transport_header(skb, skb_transport_offset(skb));
++	if (!skb->inner_protocol)
++		skb_set_inner_transport_header(skb,
++					       skb_transport_offset(skb));
  
- 				if (xdp_res & STMMAC_XDP_CONSUMED) {
--					page_pool_put_page(rx_q->page_pool,
--							   virt_to_head_page(ctx.xdp.data),
--							   sync_len, true);
-+					page_pool_recycle_direct(rx_q->page_pool,
-+								 virt_to_head_page(ctx.xdp.data));
- 					buf->page = NULL;
- 					rx_dropped++;
- 					goto next;
+ 	hdr_len = xfrm6_hdr_offset(x, skb, &prevhdr);
+ 	if (hdr_len < 0)
+@@ -278,8 +282,10 @@ static int xfrm4_tunnel_encap_add(struct xfrm_state *x, struct sk_buff *skb)
+ 	struct iphdr *top_iph;
+ 	int flags;
+ 
+-	skb_set_inner_network_header(skb, skb_network_offset(skb));
+-	skb_set_inner_transport_header(skb, skb_transport_offset(skb));
++	if (!skb->inner_protocol) {
++		skb_set_inner_network_header(skb, skb_network_offset(skb));
++		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
++	}
+ 
+ 	skb_set_network_header(skb, -x->props.header_len);
+ 	skb->mac_header = skb->network_header +
+@@ -323,8 +329,10 @@ static int xfrm6_tunnel_encap_add(struct xfrm_state *x, struct sk_buff *skb)
+ 	struct ipv6hdr *top_iph;
+ 	int dsfield;
+ 
+-	skb_set_inner_network_header(skb, skb_network_offset(skb));
+-	skb_set_inner_transport_header(skb, skb_transport_offset(skb));
++	if (!skb->inner_protocol) {
++		skb_set_inner_network_header(skb, skb_network_offset(skb));
++		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
++	}
+ 
+ 	skb_set_network_header(skb, -x->props.header_len);
+ 	skb->mac_header = skb->network_header +
 -- 
 2.53.0
-
-
 
