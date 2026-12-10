@@ -1,74 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796927156;
-	b=o65qDRJDNOjm7Yea18xZxLdtS+hZKLWoT/wGuVOrVPyi0vtzdFliXYVQLY6Gz4XktcZZ
-	 AWifP72PeqreDPq08U0xdx/ZguY5cgCduCMdlcUeRdvCaptiWGRJVH1l8WM21y9WGc7qF
-	 tmS6IM9Ee3o70rpe/mEjH0BCrmpe9HliOrnec/9ecbVa4qWImfSUDcYnu5KXOqf4/5VU3
-	 0KEupugBwKOOc3UcKwQrdQOXwDg5KVX/ZFzt/gbxsrgvZ9bRyFsol9tR+0A5yH4604mIg
-	 M5JvAU551RhOwdtXjKjJcU3mf62rzCcqJWRpqzGzt3zuTQxexJHOrW/mlwqvhVzQ1tw==
+	t=1796927468;
+	b=t9rGc57eLVuA+L5Ma/N446K/l+2Y2FBXVSmZOet+9ekHAnm8O5CHOVljV+TstsnaGZ8r
+	 t+HbIU5FaHG7f/78+mPWgdIVjy2ARYz3ib6qbnuAMAyLgmQj6AxBrd04446Ax2whBPioO
+	 57mNKwlX328XrqBshBCGZOpYWGrmOSV2E3SI26faR6FSZoPhYfTYwKs96v40P1w23DRfO
+	 HaMwdFM+1NkIubcOgD6HfQqWfbonUP7cGcbYWmobch6l7tVSQDaMhamYtFU8/JIwa7m2D
+	 SNY81B3XPIGHhsTOhfc7IY9AvB4DqPDfwznK2+KgShTfTC7Dt6LA05SERM61B/w393w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927156;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=8FmVVjOIrb5RRU1rfbHvT7CWEHGCMWPYMBWTxbfWQk0=;
-	b=pQ7o6rztdb8SZUOIvG0LBezSCVHqfTzsEtIQYiq/3J41/QIOiAoPrMkGDDiWy7rJjjta
-	 l+chuUR6AD7EN/2/idkZP50EuxbKaCGyyiqmu9h1ag/KLB9ZjLZNOfSzCd0lHlEnZS7V5
-	 V7tfWrlpJxh2OgLeNJnFa2ZNZEGHKRkdPlIPyv66bbU0kdUj5sINFvsy3zUnY7xe7KCXW
-	 KW45vYLO7GpeYagRgMFTjwQVoG0RDY+hQzOlq9EpXVz3ITESFZK1ekSdFX5T08rts5nbV
-	 HSK4+jYwzgzjXhFoylgGo8p8zyoFHaRSGtqkc0NCd5hpiMW8RBZU3YYORmVDty5ikzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927468;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=p0UuDlF1bsys9BgHpgBPvmcHI5PqTHOiDsermvG00Y8=;
+	b=ytTsxiinnnEEg8pGs304Wo3Y9MuHbRgTeqLgJ3Nr5m0QOd9y9yME4HX5uXy87gxazA19
+	 N+nsrTF4fNDmOII+iFeIo1099J8EhtavvNcvq6n+M9FoVn34w1uQl4T1pH/NtCeUZili8
+	 ty3DcURFgOausQHV+WGf8TvPAdxrxby0i2sNAKSSimytisYS9lDo6fuK7OilOUZ+9D/11
+	 /7zdl5pcOmJglTlCKzw+MrexQXb8WYI6aVrGKae0YSozY51Vyjnax2ICBj9entyT2sNNx
+	 Vc3NtuRv4wgL/axYbf9Rsvmt+4PRUIleeilCuh8GLWQ/LYDPWIm2J5GutrdpwR4UAFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3Nz4lF8+;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fztp0IvS;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TypoPblU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FEE2606A31D;
-	Thu, 10 Dec 2026 18:25:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FEE2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5FB3606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:31:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3Nz4lF8+;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fztp0IvS
-Date: Thu, 10 Dec 2026 19:25:50 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796927152;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8FmVVjOIrb5RRU1rfbHvT7CWEHGCMWPYMBWTxbfWQk0=;
-	b=3Nz4lF8+JyxLN4vixNVUBY7HlZnRW7o9qt4lIdTSuMiZODr6n9RZacE9k7+zeYIh4ri2cL
-	8sO0SidYkgjl5JoLQmGJx+7GZAzSFk/MsTvLYQO/HDnsKRhoVKm1Yi7uBwczsuMtBJ7YrA
-	u100OJrpp3ea1An+PwfyYCYwWe/H+rDi0LMeNEfoesUGewvZQbzarAuaagKBl8z1BAaJCM
-	A3icUlHWDeOli3KIYYIiiobMQ5dmcvJ/OQ79TdOqEafrotxAykRH2GvWbxC6qbWDr7kr4O
-	eMpaqe25UTansdv0retkhUoyDJnJTlqgCTXbLLR2tzMT2doOSbBLi/ZyxQb4BQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796927152;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8FmVVjOIrb5RRU1rfbHvT7CWEHGCMWPYMBWTxbfWQk0=;
-	b=fztp0IvS4O2FuOZEyzAU/hKE5tPmDfYW5sG9RnIZER/Wjf8F+egU1Plc4pMvi/+eu5PQ7a
-	4TQo8jyy6e9TIZCA==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com,
-	will@kernel.org, boqun@kernel.org, longman@redhat.com,
-	rostedt@goodmis.org, clrkwllms@kernel.org, dvhart@infradead.org,
-	dave@stgolabs.net, andrealmeid@igalia.com, shuah@kernel.org,
-	juri.lelli@redhat.com, linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, linux-kselftest@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 4/8] locking/rtmutex: Do not stop the chain walk at an
- owner whose top waiter changed
-Message-ID: <20261210182550.HZ-V5c4C@linutronix.de>
-References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
- <20261209165638.570115-5-mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TypoPblU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C45C1F00A07;
+	Thu, 10 Dec 2026 18:31:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796927467;
+	bh=p0UuDlF1bsys9BgHpgBPvmcHI5PqTHOiDsermvG00Y8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TypoPblUWOQOYIX7YHCEpcqs/e6+b1FL3w3KTTdmGKMpGlN8kjj9PrrlE2A5ru6+L
+	 nAZ8zxv8TidvP7H1Jimr6lls0Ji6mGuaEPURQk8u+0tWvPBpoeE53T7pRTfxvRGmQB
+	 Wl0BynAo0PMQgPPI+iDTJqYW8iHcx4LWoQSWysVRNUP/qh0pd+7KZ5lnYHnCqJ9IVa
+	 YAWK+8f6NtinzKmJhAxwYmnNRWRtzm3Q73K6kgtsW4npW/vpZvKkqFfkPbPlROA3bB
+	 hmP8+w4G9UIO3e6FzYjoOLxlzVqrA6vDomWC7XiNtSSDBaAtJN0Ez2p9v6Qi996mCN
+	 rpv2g9IpJ6dfA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: David Collin <davidcollin899@gmail.com>,
+	stable@kernel.org,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] usb: dwc3: host: fix dangling xhci pointer on init failure
+Date: Thu, 10 Dec 2026 13:31:05 -0500
+Message-ID: <20261210183057.4055177-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121055-rust-darkened-5a2d@gregkh>
+References: <2026121055-rust-darkened-5a2d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,79 +61,49 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261209165638.570115-5-mathieu.desnoyers@efficios.com>
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-09 11:56:33 [-0500], Mathieu Desnoyers wrote:
-> rt_mutex_adjust_prio_chain() stops the walk at an owner when the top
-> waiter of the lock just walked is not the top pi waiter of that owner.
-> It assumes that this lock does not set the owner's priority, so there
-> is nothing to pass on. But the step at that lock can lower the owner's
-> top pi waiter below a waiter on another lock. The owner's priority
-> then drops, and the walk does not pass it on.
-> 
-> For example, O and M are SCHED_OTHER tasks. W is a SCHED_FIFO 50 task,
-> and Z a SCHED_FIFO 20 one. At the start:
-> - O holds L2.
-> - M holds L1 and L1', and waits on L2.
+From: David Collin <davidcollin899@gmail.com>
 
-Why is there L1'? Is this because it is the lock M already owns?
+[ Upstream commit a3fee4e3cebe7094864b0c9d0a6176fc7941ff45 ]
 
-> - W waits on L1', and Z waits on L1. M and O run at 50.
+dwc3_host_init()'s error path frees xhci via platform_device_put()
+but never clears dwc->xhci, leaving a dangling pointer that
+dwc3_host_exit() dereferences unconditionally on removal/shutdown.
+Clear dwc->xhci on the error path and return early from
+dwc3_host_exit() if NULL.
 
-W waits/blocks on L1', this boost O and M to SCHED_FIFO 50. Z waits on
-L1 at its initial priority 20.
+Fixes: d07e8819a03d ("usb: dwc3: add xHCI Host support")
+Cc: stable@kernel.org
+Signed-off-by: David Collin <davidcollin899@gmail.com>
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/20260905164448.209348-1-davidcollin899@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/usb/dwc3/host.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-> Then another task switches W to SCHED_OTHER. The walk from W gives M
+diff --git a/drivers/usb/dwc3/host.c b/drivers/usb/dwc3/host.c
+index 78e391763d72f..1c45399d20b79 100644
+--- a/drivers/usb/dwc3/host.c
++++ b/drivers/usb/dwc3/host.c
+@@ -215,11 +215,15 @@ int dwc3_host_init(struct dwc3 *dwc)
+ 	return 0;
+ err:
+ 	platform_device_put(xhci);
++	dwc->xhci = NULL;
+ 	return ret;
+ }
+ 
+ void dwc3_host_exit(struct dwc3 *dwc)
+ {
++	if (!dwc->xhci)
++		return;
++
+ 	if (dwc->sys_wakeup)
+ 		device_init_wakeup(&dwc->xhci->dev, false);
+ 
+-- 
+2.53.0
 
-"switches" as in sched_setscheduler(). We don't have the same problem if
-M stops blocking on the lock due to a timeout and removes itself from
-the queue. Right?
-The important part is that the priority of O and M should drop to 20.
-
-> the priority of Z, 20, and stops at M. O keeps running at 50 until it
-> releases L2. 
-
-So why does it stop at M?
-It stops because it is no longer the highest one in the chain and as
-such it makes no sense to traverse further as it would make no change
-_or_ did not make change which would have to be reverted now. Therefore
-it makes no sense to continue and this is considered an optimisation. In
-this case however the priority changed and therefore we are no longer
-highest one.
-Is this the only case that causes this? I'm wondering if adding and
-removing is not effected by this, couldn't we just make the whole walk
-in this priority-change case and on every boost?
-
->              It runs ahead of real-time tasks of priority 21 to 49
-> meanwhile.
-
-That last sentence is a bit odd and could be probably removed. It runs
-at priority 50 which means above everything <= 50. The scheduler will
-not switch to another task a priority 50 or 20. Not sure why this is
-explained in great detail and pointing out 21 to 49.
-
-> Fix this by removing that check. The next check still stops the walk
-> when the waiter of the owner on the next lock already has the owner's
-> priority. Then there is nothing to pass on.
-
-So the commit in Fixes: seems to have the same logic. That part  was
-reworked in commit 67792e2cabadb ("rtmutex: Avoid pointless requeueing
-in the deadlock detection chain walk") it points out it as an
-optimisation to not follow the whole lockchain if it makes no sense from
-priority point of view.
-
-> With deadlock detection on, the check only stopped the requeueing for
-> the rest of the walk. The walk now requeues there too.
-> 
-> The case top_waiter_moves of futex_lock_pi_inherit fails without this
-> patch and passes with it, with and without PREEMPT_RT.
->
-> The Sashiko AI review of a series on SCHED_DEADLINE found this bug.
-> 
-> Fixes: 23f78d4a03c5 ("[PATCH] pi-futex: rt mutex core")
-> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-> Cc: stable@vger.kernel.org
-
-Sebastian
