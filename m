@@ -1,100 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.132
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796894266;
-	b=1xmXhyk2G0zR+XwqLDefch9qGB95aOP6ZnMhNGCNzeh6Q2m6UDMrQnVdgweVH+Zse0Ev
-	 pjoRLj675wzFU0YTu3dPvqodeS0bGoRtix/rl0H/agBNqPLf/f2LLjc4iebhCm6oQjz1P
-	 qEvKi+7FoEBwp3Tin5cSYyMQRKa1erGNh6GTKm1n8m/zhGyKrdIk0k0Oz+oSypmtX0Mn4
-	 Iy9E3Xj+AEvUlNGBIt9fK1+dxp8XduNQBSvhCsXuuCxajcCeaBPyz2ZDgb+ARooRk5pP8
-	 mZCW6ima3vBbcJpUyknhQDDylr3vbmG7lkNSfKXcsNjBzZ83psZKp3T9sm8GoAl0D+g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894266;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Px9QudVZst1gdPjJboEbuwX2/cAvjuq6HZt3XP4xvr0=;
-	b=iuQiv2RtQ9l/bYjMYQLlcB2QAWDXc4W0DIDJNyE2Pd59D+kKXeC0NBxtIl2r9JgkqAu6
-	 wb4ZopFrdVF9VQrZ7R0L/p3J/wTsbL/vp+N7Sz5aRjN5BjEx73BacX8dqA+jt23HlgeHH
-	 d6k04vOLolU2KVay4GYfosOkNjqexmYXQa5uSyyGDVPBrWuOjRe6oOXN6Ndq1a0r+Yzj/
-	 uuzjJ0aSF2e+I85i8HDBRJ29E11E9+kWuDAJ0KyyKpqjTxgDB/V0pi9oa8rxzFIfulFXS
-	 zrs6+npEIAeNCK4jGZ6rx115HUj/rKPFi1Sj9gBs5eK8Im4nkB2edaTgNlWUW6zVIIw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ukl+sVA5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.132
-Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796894291;
+	b=UgMRLFNwSHIMdP7UMc7e29UhOWWfjf7Nl6iYBI/OJ2cXz8dCCKjyqbPcRuat5Mp029FH
+	 AwY/pKfYldNZnohTtJeJntR8gqPV2MZv28HpujxEadr1Z4aiab7tnggekb6J/wJCYAhKt
+	 qrsG7ZFBprsukyKgbrqu3sfC5Ln1RaWmde1Luf7FnbrQmPCFsQvTIAGLu6K0a2Vo7IprW
+	 E3YJVtA8F2SP4x4PT2aOm+MEWxhLdADb20JK9Mt9cBDsqX0ZIuapMZlcCjAnhc7fq9CGD
+	 NHXxpjXqCnn/Qyg6zTnGFngN4pUWrxLnWq7befh+D/DymnXrLeHOAkkxFdLoPsUEx5A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894291;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=eV60kEuBJzfiR5aO/ipU6xk9Y+K6HBaxWGzSdEtfQbg=;
+	b=YcCsVIUCHAdQW+1mRp3fLBgftt6pjdQdavPjcuGqOTciXg9iCY0QyiQ/zX9BbXn5cnga
+	 KMJMU+TgXbAtyMVg05/7D9DDO9m2fsfhG8uoLEcNcJxhtyRdkvOPGcNxyIlbqHusOUbhz
+	 mbcrhVGOHtnt3tzhmkHO7WlGh0lPnVYiry2PV5U/pY/MVbDd2yzp9H+wlNnJBNjdTDyVg
+	 ovUiSx0gTqWz1zRXKOoQiSHN39PWIM6+BGVWeL6sdizj4ikg6lUQGV1zs9aIx6CHBkCOx
+	 6qAUezpUW24YNlX9zadnJTAcmZt78r7lRf5/s8pkMrI5xLZsZcDNdHs5YE4s/Tb8j6Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNbHa5x7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE803606A330
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:17:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE803606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD06606A31A;
+	Thu, 10 Dec 2026 09:18:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ukl+sVA5
-Received: by mail-yx2-f4.google.com with SMTP id 956f58d0204a3-679a254a724so629709d50.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 01:17:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796894265; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kpZJZyPgpvkJfF8vJEal9o+okPvOxJ002Cbew5+cxFOdIO8+P7qbVQTPTmuqdPz1Vk
-         kZEnFGPVP82wvR+E69mOK6wbVTEQFiR4TFqvRe/cX5to1eBZHVStW7WMHRe907r87Tuv
-         tgKM2HDP38BM3ojShMHBzEYmchS6u47HIusrLqxF8FFkt35LkSCT6wNrLm37HxGnmJxf
-         7EZOstOYG7UyrZOcGUHgfvmrlpUiYmMRY2J5DSR/Kgrvb5R8yBrv6z6m3weEFK9XB9y8
-         GzE8KpQWuyaweBt4y6dB7Fb1kIw+0ry8hE1+bQnRWWq+G185QQChAUDgTamlr76fpG+j
-         RDNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Px9QudVZst1gdPjJboEbuwX2/cAvjuq6HZt3XP4xvr0=;
-        fh=LZCgla4039ntZLvN5JwBnpAb7PfB2Z7C9qxBcc09Lvo=;
-        b=nDUn2nd8xkmicohLiAAIOOrM7c5i0v2iErRgW1ddi6eWVURSJXpnzCjFejJMRsR3xQ
-         SrUbGU+47pikVYt+BQ8zbhbfuqxACQ89OxA7mrSpkz6Lqg7vQ0LX4ofuQ6vbmFo+FcsF
-         UxfLazNVJhoDiidYUhTy9+BBvhhnDTdmsKav8IUDWDC+F/d2RDnSJe6I+xnIebO+Xc6k
-         y5gpwaFhwzTo/ewOHQWTT9hGH/pXA5Iiz6pEoGDzvoThgCuJq1tS4Y6Dwi2pX0PIWpfW
-         8nhHc64juFRQB0oHmqj5PyutgQ6FzTHCUmAHa7PX5AxFREnlv4pY8bSs/Q1ONJTgG5cV
-         g1ww==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796894265; x=1797499065; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Px9QudVZst1gdPjJboEbuwX2/cAvjuq6HZt3XP4xvr0=;
-        b=ukl+sVA5IwM06tmYVWfp88QkpgSUrwbH5FbguyDYjGd3kSD+rRcLl9t/FlLMG9JOxB
-         WvFAT/sAKW0p7anZ+cmAC9BRNEPau4C44aHmhAZJn1711SeFJ8bf/ZjM0i8pXI83CB5X
-         rvnhsAdCzD6tjwDimWOarweZBTaJhkO4CcSHqtao3zKlmr815P0VCtiscW+JYNlWGcUm
-         D/+GnW0cAXTAwrlnKJ1ftKT4sDVUcPjHmKIOkgAF0oWb3nwka+2fBrflCf33/XDFNmlA
-         ZRdubDVqSnwrJS+IzSniCNROXlXbEeTgNvxxwggB3i+olsTc8KfxKCgzjyLG/87YF9hk
-         mIhw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796894265; x=1797499065;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Px9QudVZst1gdPjJboEbuwX2/cAvjuq6HZt3XP4xvr0=;
-        b=gEZs423M4DiA1vKd/+2UuLrM0ExiMwigpN89B7AqqzFrCRQ85hNrq0fOwsDKhyG0Di
-         M3qeMNdWlUaoeijesl7aS4sSYKrtPvg+Gf4/zdbUn4ywjnZfzuUQdH+Zv3YBpsSQn0wy
-         B3E3i4sVTsJd4gd6oPFa/U6TCebNMJWGfRaL7sWXrT7ApqH0eF17Is1RQUL+RPqpWLRk
-         24zo8eVEqlkRBnerZgJrI+cbu9RCch9GPSTmMoC5khnQE5F+lLO+ulsSUVhkedvAjziF
-         FrGj0aW0QCrAkFC605wutXLoz2Khi2EQ8ZtIEoryXZDddYZKc7VK7I6C04z+gNoOC395
-         zoAQ==
-X-Forwarded-Encrypted: i=1; AL+hErHkTmrQ9BRHeAZ/rOgGcl+cNADndHCMixGOY0EeYu9FMUjIYiM+XDFnOh1WVcb9vJdoyHsdcww=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9xFaneOMxmx1m010EEV4qVLROLIRDVh/UMaOMLhuBOFaMlGpox
-	W/2Tysp8CAGMCkFi1LAAgAoOpIvGqGH+ZF0ej6tSuA92QIOAV9khiHYteHnJXYUJY852l8g0VTo
-	X2GOrvD+KtPw8KszqRokVaGuIjQAO304=
-X-Gm-Gg: AZFdTZcUL+lD8laQJtAqu1+yxSrIHKoRcmSGRoIWuyXq2/z5tQrBTYnp9NNM0tO+TUz
-	FIdRKZdg4Si5f219kqBQSU8bDGjUaWaRclwk1r05WpTF93KGXaaJbZbCutj8U4RW9qczBHaAs6E
-	wPDUucK3xPCEf1IsPiy8YGCn3oouu+4SyZ9bq578S+NOVodhBir3eJ+RE25erTpKRtyb6sy0CbP
-	cOvqG6geu9CxV7bQ+A+lmgBXxG/AHXWYpn/xCzuqyz2VSuM3YCPHByczlnhK592K5pwTJo72ipB
-	a4VundBj6t3KTVsu30t8Cy1Ugx4soI9v683x2gVWKRWDD8CYBo1MjaotFcjxmvwo1WmiytE2TUN
-	+QlsfgTdow/v7FL9CLAvvo6GkhL+Pj6vjCvWv
-X-Received: by 2002:a05:690e:4188:b0:67e:98f7:212 with SMTP id
- 956f58d0204a3-6802db33410mr2317430d50.64.1796894264837; Thu, 10 Dec 2026
- 01:17:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNbHa5x7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1B7C1F0092B;
+	Thu, 10 Dec 2026 09:18:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796894291;
+	bh=eV60kEuBJzfiR5aO/ipU6xk9Y+K6HBaxWGzSdEtfQbg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZNbHa5x7UZ/87H5lRWJ7Xg5nTDTCt3KGPbnL/+bU5h2ISjH4zpXFCiUILnnxQ4J/x
+	 IGGxJXPLEmXNzRfWM/kH7m84UGtvpprWsZGSHCgiqnW4qhy3cjuBSHVXTrSPNbS2Wx
+	 p62WJHR4iFMMvU+xnu1LdxbTf1Ejxgc67cQHULOoLxHiM00NfLMHk4WyNIKbCNGgeE
+	 xsn3xezM9q8f4OhbRsEh0mwviHI2F/H3vrSWEtYf+si+2oaxlyk0AFQP2rUi0cflg6
+	 Uvw8SOh/L9cuHb235VdcLiYEwbgMtrdtE5ta5MD8GSjlT4eCVq0qSSVlqkzg2l2IiH
+	 /XNtIIMwr5Jrw==
+Date: Thu, 10 Dec 2026 09:18:03 +0000
+From: Lee Jones <lee@kernel.org>
+To: Peter Korsgaard <peter@korsgaard.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+	Filipe =?iso-8859-1?Q?La=EDns?= <lains@riseup.net>,
+	Bastien Nocera <hadess@hadess.net>,
+	Ping Cheng <ping.cheng@wacom.com>,
+	Jason Gerecke <jason.gerecke@wacom.com>,
+	Viresh Kumar <vireshk@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Alex Elder <elder@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Kwok Kin Ming <kenkinming2002@gmail.com>,
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-usb@vger.kernel.org, greybus-dev@lists.linaro.org,
+	linux-staging@lists.linux.dev, bpf@vger.kernel.org,
+	stable@vger.kernel.org, Jiri Kosina <jkosina@suse.com>
+Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
+Message-ID: <20261210091803.GX12361@kernel.org>
+References: <20260601083642.908433-1-lee@kernel.org>
+ <20260601083642.908433-3-lee@kernel.org>
+ <877bhhy1tg.fsf@dell.be.48ers.dk>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,29 +71,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210025131.3401706-1-l1za0.sec@gmail.com> <kkiubixoelbfcwdtx3eufrjqax55xdg4xtfqjsi6ntcuesu6du@pc7ilg4cusd7>
-In-Reply-To: <kkiubixoelbfcwdtx3eufrjqax55xdg4xtfqjsi6ntcuesu6du@pc7ilg4cusd7>
-From: Li Zao <l1za0.sec@gmail.com>
-Date: Thu, 10 Dec 2026 17:17:32 +0800
-X-Gm-Features: Aa3M54odccZiMc8nB1yjWUmT-Gf-s7MSH8Z0zrw-Cfm4xmDw16Ks47MQxvBWnKE
-Message-ID: <CAAwbnpc9HbX9uh8AVpnBg44ARwavfEqeGpwfxMmF1pKsz2p=pQ@mail.gmail.com>
-Subject: Re: [PATCH] gpio: cdev: fix memory leak in lineinfo_changed_notify
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Kent Gibson <warthog618@gmail.com>, Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <877bhhy1tg.fsf@dell.be.48ers.dk>
 
-On Thu, Dec 10, 2026 at 4:30=E2=80=AFPM Bartosz Golaszewski <brgl@kernel.or=
-g> wrote:
-> As per my b4 response: I already applied it. When resending: either bump
-> the patch version and include the changelog or use the [PATCH RESEND]
-> tag.
->
-> Thanks,
-> Bartosz
+On Thu, 10 Dec 2026, Peter Korsgaard wrote:
 
-Thanks for the clarification. I'll keep that in mind for future resends.
+> >>>>> "Lee" == Lee Jones <lee@kernel.org> writes:
+> 
+>  > From: Benjamin Tissoires <bentiss@kernel.org>
+>  > [ Upstream commit 206342541fc887ae919774a43942dc883161fece ]
+> 
+>  > hid_input_report() is used in too many places to have a commit that
+>  > doesn't cross subsystem borders. Instead of changing the API, introduce
+>  > a new one when things matters in the transport layers:
+>  > - usbhid
+>  > - i2chid
+> 
+>  > This effectively revert to the old behavior for those two transport
+>  > layers.
+> 
+>  > Fixes: 0a3fe972a7cb ("HID: core: Mitigate potential OOB by removing
+>  > bogus memset()")
+>  > Cc: stable@vger.kernel.org
+>  > Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
+>  > Signed-off-by: Jiri Kosina <jkosina@suse.com>
+>  > Signed-off-by: Sasha Levin <sashal@kernel.org>
+>  > (cherry picked from commit 301338b8edadc67a42b1c86add975091e66768d9)
+>  > Signed-off-by: Lee Jones <lee@kernel.org>
+> 
+> What happened to this? I do not see it in linux-6.12.y yet, and without
+> this USB HID devices sending reports shorter than their report
+> descriptors are broken since commit 0a3fe972a7 ("HID: core: Mitigate
+> potential OOB by removing bogus memset()") was backported (in v6.12.114).
+> 
+> Same for linux-6.6.y since v6.6.160.
 
-Best regards,
-Haocheng
+How are you looking?  I see it everywhere.
+
+stable/linux-5.10.y:
+abfa3cf28939 HID: core: introduce hid_safe_input_report()
+
+stable/linux-5.15.y:
+5c52dd431609 HID: core: introduce hid_safe_input_report()
+
+stable/linux-6.1.y:
+13d6e8c6211d HID: core: introduce hid_safe_input_report()
+
+stable/linux-6.6.y:
+b9d2deecddae HID: core: introduce hid_safe_input_report()
+
+stable/linux-6.12.y:
+a9527c32cc9d HID: core: introduce hid_safe_input_report()
+
+stable/linux-6.18.y:
+301338b8edad HID: core: introduce hid_safe_input_report()
+
+-- 
+Lee Jones
