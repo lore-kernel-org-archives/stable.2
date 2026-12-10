@@ -1,65 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796914557;
-	b=Hhtbqer4Qj87jjX2UUA4UKBzvUnNs3uB6EyNohjXTUHIQk603iYQv77ZqpFDOW1rspgE
-	 k4My3u/1f4+HkJcAaszYuTBYlY06UaV8VpzQLkcMD5tIiLtGUMovmU56Ow+DaDjTS9H6M
-	 wlEN6zza9S5Y0SnNnPPrGUe5K+rHuCU2XAe5QtHnV/gQCGXrAhWCGupNMqyG7GWCx1nsX
-	 Spf2xZuyozQHJwt5/GL8Y5okokCBeKO71BS2EF/9fdpCe4bQG1pR8ghGIlHpPpyDty1fY
-	 7K/Fc9iHDEZnnMMzkJP9WFMRKN15LXTxzE2Biy5MJC0gK2X963eohWF9TcXY3CxYyYw==
+	b=hkoRQOwvPcyqbIPW9ud1rlzCsAkn/e0lX4RZo3ufGQhxeHFS86BceEPqVNQJw1PvNaog
+	 zNJRm7qFw2FdroR3U+1Q5d6EuanPuAE8iwgs0I/8+HOk35q9IMAhOoUU3IBZ+b8PyhrkY
+	 XEN6o8e9hy/p3WgDPadOSFwRrQjGqVhBxT2YEZ8oBoB3x6x35MkepPFkwoWXrlhVa5Blh
+	 74cQEKrFXX3HRrw8qDoDUZmTj1orCZIk0tUSD6LFsFyFNaox4j+WTno/xuP1Posg38ttG
+	 t8Lh6Y5iQ8oQnCk8sAqZ1Vs7jkvJd4dhJd/AOfAOeQJIYff2cItcYKgfitdpFNRDbng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796914557;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=edng7AmDLfk4pJTA88bqS8gFPEgA9BBKD8YE9G9b4IM=;
-	b=V9T4J4ZaSAXM0/vuh4toYX1mOrRumhnzxNOPSlxXWtVNC9Ks7xIrPdZZBtApkuDML4T2
-	 e7jUAS1V0p/cWwq9twql1/UmULLhUMIISjYBFI9PXjtemhjZma1p/JbEg1L+juPEYS13M
-	 cPkg0UpuOScQSBF42xrB6Ysk5wcEfiROC7wh3ax418Un8pN+/bd0m7C8cfypORCii72/f
-	 R4Rgx65sxIY+BbUbGj+vE+ugrzxTeQqXXoYAOpaGnjiEpLMWuY41LcqTnlQbQ484Ft8Af
-	 7V3K1ny3RzOanB+PJeWwPvUrl6Y2W1NkNayrhGNI7F32tn7PmBaKXFWN5CuomWNpWjw==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=LNAgr4QGVlZRNWnavxOZi0CoERSmgin/v3g0wubQXa4=;
+	b=tXg7XCCTl9/GtFkEP0Ri2V9OZ6ThEAJBlLEy2h1NYRQOrf6t4/NPEQOH10otA9it2TDj
+	 Okl5mCvp+V0Z4bca0NPVViDVobPGqEFYkdawKv+HFK+SL9cLIA/OiOhYdqt1VHsP4jHUW
+	 P1rV/1voa6tF9W0DaoOuTSJX0z8GYzVuQjCdX3F+gVaW9wwfeaxBLWyv4eZfQ7GSyGgKF
+	 BPCBHuM0WruXv72JMZR8EDf7cFTwC9sQrszvSqizzlm8hlCx0hvnsW1hENYxfSkxHyjBh
+	 kZPifqjmi071C0bSbO3rqeh9K40SXpi/hxHeRzwskzeot8nrJhEdi54QA85bpo7e0KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHOKTyT5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qb4qsWnS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841BE606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD7C606A331;
 	Thu, 10 Dec 2026 14:55:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHOKTyT5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFC391F00A07;
-	Thu, 10 Dec 2026 14:55:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914557;
-	bh=edng7AmDLfk4pJTA88bqS8gFPEgA9BBKD8YE9G9b4IM=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qb4qsWnS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBECD1F00936;
+	Thu, 10 Dec 2026 14:55:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796914557;
+	bh=LNAgr4QGVlZRNWnavxOZi0CoERSmgin/v3g0wubQXa4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OHOKTyT5pKrlJOHbmTRdUWJcffRGQW1pBMmDKo4aLhgh4vXr9s0UOKnyovr3+eTZ8
-	 T60pX9fjPScG+RDHUssHT0dWcwnz1rCHNMK7V78qyxzJnUtd+l37+WE7Vbaw+F+6r/
-	 MG8Inn2T4xqvbdlfFPsFHlYzrxyJz8wRtGgdhdIKe3S7n0Q1zy9ahwrlkQaL2kas8k
-	 vWhDMY5L9vphsRWeikjerPcXUEUPi+5Ei28DbSF/vW/GivHo2Nb6IPGfo1cvbsEmff
-	 LLwghs7Kt1HaxGjlju8kzW4vIZUJKRxUzD/vhxbBnwmzYQOLMSxeP7wZC3/k4QXFnt
-	 j+2TwuNbCXdCg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Tony Lindgren <tony@atomide.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Graeme Gregory <gg@slimlogic.co.uk>,
-	Eduardo Candelaria <jedu@slimlogic.co.uk>,
-	Markus Schneider-Pargmann <msp@baylibre.com>,
-	linux-omap@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 5/9] regulator: tps65910: Fix OOB read and bit shift in external sleep config
-Date: Thu, 10 Dec 2026 14:54:20 +0000
-Message-ID: <20261210145513.2606807-6-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210145513.2606807-1-lee@kernel.org>
-References: <20261210145513.2606807-1-lee@kernel.org>
+	b=qb4qsWnSFlipoJCi20T7W1K3wZy9WODKclPJF8gqK0K4YEhbZj3ICVF5nUhHJip3J
+	 4CgdJfnR27oUTDC5xbsMqSTBMknV2Scsu0PLXn3ElkuxfU8AfoCF552UVxtZRLXQny
+	 Y49JsoWitlmf3pHi90JFyHLrQ8qumQFNGzq8CxQs=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Tung Nguyen <tung.quang.nguyen@est.tech>,
+	Willem de Bruijn <willemb@google.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 271/592] tipc: initialize the whole connect retry delay
+Date: Thu, 10 Dec 2026 14:35:42 +0100
+Message-ID: <20261210134039.349747597@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+References: <20261210134032.263532301@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,95 +65,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tps65910_regs contains 14 regulators including VBB at index 13, whereas
-tps65910_ext_sleep_control has only 13 elements.  Both tps65910_probe()
-and tps65910_shutdown() iterate up to pmic->num_regulators and index
-pmic->ext_sleep_control[id] out of bounds for VBB.
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-In addition, unsupported rails such as VRTC use 0, which collides with
-VMMC and LDO6 (offset 0, bit 0), and computing
-(1 << pmic->ext_sleep_control[id] & 0xFF) shifts by more than 31 bits
-whenever regs_offs is non-zero because << binds tighter than &.
+------------------
 
-Introduce EXT_CONTROL_REG_NONE as a distinct sentinel for rails without
-external sleep control (VRTC and VBB), add BUILD_BUG_ON() array-size
-checks, return early in tps65910_set_ext_sleep_config() for unsupported
-rails, and use BIT(pmic->ext_sleep_control[id] & 0xFF) for bit_pos.
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-Fixes: 03746dcbde75 ("regulator: tps65910: Add backup battery regulator")
-Closes: https://sashiko.dev/#/bug/linux-ed3bcc60-149e-497b-93aa-50138953c49a
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+[ Upstream commit b978a3a745a650488570a957256f9c1d06621bf7 ]
+
+When a connecting socket gets TIPC_ERR_OVERLOAD and still has its SYN,
+tipc_sk_filter_connect() schedules a retry after a random delay:
+
+	get_random_bytes(&delay, 2);
+	...
+	delay %= (tsk->conn_timeout / 4);
+
+delay is an unsigned long, so only two of its bytes are random and the
+rest are whatever was on the stack:
+
+  BUG: KMSAN: uninit-value in tipc_sk_filter_rcv (net/tipc/socket.c:2244)
+   tipc_sk_filter_rcv (net/tipc/socket.c:2244 net/tipc/socket.c:2379)
+   tipc_sk_backlog_rcv (net/tipc/socket.c:2422)
+   __release_sock (net/core/sock.c:3344)
+   release_sock (net/core/sock.c:3941)
+   tipc_wait_for_connect (net/tipc/socket.c:2559)
+   tipc_connect (net/tipc/socket.c:2658)
+   __sys_connect (net/socket.c:2185)
+  Local variable delay.i created at:
+   tipc_sk_filter_rcv (net/tipc/socket.c:2207 net/tipc/socket.c:2379)
+
+Use get_random_u16(), which gives the same range.
+
+Fixes: 6787927475e5 ("tipc: buffer overflow handling in listener socket")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Link: https://patch.msgid.link/179553307367.1670514.861086873017775410@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/regulator/tps65910-regulator.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ net/tipc/socket.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/regulator/tps65910-regulator.c b/drivers/regulator/tps65910-regulator.c
-index b99923773701..d42ffc237bf4 100644
---- a/drivers/regulator/tps65910-regulator.c
-+++ b/drivers/regulator/tps65910-regulator.c
-@@ -271,9 +271,10 @@ static struct tps_info tps65911_regs[] = {
- 	},
- };
- 
-+#define EXT_CONTROL_REG_NONE			(~0U)
- #define EXT_CONTROL_REG_BITS(id, regs_offs, bits) (((regs_offs) << 8) | (bits))
- static unsigned int tps65910_ext_sleep_control[] = {
--	0,
-+	EXT_CONTROL_REG_NONE,
- 	EXT_CONTROL_REG_BITS(VIO,    1, 0),
- 	EXT_CONTROL_REG_BITS(VDD1,   1, 1),
- 	EXT_CONTROL_REG_BITS(VDD2,   1, 2),
-@@ -286,10 +287,11 @@ static unsigned int tps65910_ext_sleep_control[] = {
- 	EXT_CONTROL_REG_BITS(VAUX2,  0, 4),
- 	EXT_CONTROL_REG_BITS(VAUX33, 0, 5),
- 	EXT_CONTROL_REG_BITS(VMMC,   0, 0),
-+	EXT_CONTROL_REG_NONE,
- };
- 
- static unsigned int tps65911_ext_sleep_control[] = {
--	0,
-+	EXT_CONTROL_REG_NONE,
- 	EXT_CONTROL_REG_BITS(VIO,     1, 0),
- 	EXT_CONTROL_REG_BITS(VDD1,    1, 1),
- 	EXT_CONTROL_REG_BITS(VDD2,    1, 2),
-@@ -822,10 +824,16 @@ static int tps65910_set_ext_sleep_config(struct tps65910_reg *pmic,
- 		int id, int ext_sleep_config)
- {
- 	struct tps65910 *mfd = pmic->mfd;
--	u8 regoffs = (pmic->ext_sleep_control[id] >> 8) & 0xFF;
--	u8 bit_pos = (1 << pmic->ext_sleep_control[id] & 0xFF);
-+	u8 regoffs;
-+	u8 bit_pos;
- 	int ret;
- 
-+	if (pmic->ext_sleep_control[id] == EXT_CONTROL_REG_NONE)
-+		return 0;
-+
-+	regoffs = (pmic->ext_sleep_control[id] >> 8) & 0xFF;
-+	bit_pos = BIT(pmic->ext_sleep_control[id] & 0xFF);
-+
- 	/*
- 	 * Regulator can not be control from multiple external input EN1, EN2
- 	 * and EN3 together.
-@@ -1104,6 +1112,8 @@ static int tps65910_probe(struct platform_device *pdev)
- 	switch (tps65910_chip_id(tps65910)) {
- 	case TPS65910:
- 		BUILD_BUG_ON(TPS65910_NUM_REGS < ARRAY_SIZE(tps65910_regs));
-+		BUILD_BUG_ON(ARRAY_SIZE(tps65910_regs) !=
-+			     ARRAY_SIZE(tps65910_ext_sleep_control));
- 		pmic->get_ctrl_reg = &tps65910_get_ctrl_register;
- 		pmic->num_regulators = ARRAY_SIZE(tps65910_regs);
- 		pmic->ext_sleep_control = tps65910_ext_sleep_control;
-@@ -1117,6 +1127,8 @@ static int tps65910_probe(struct platform_device *pdev)
- 		break;
- 	case TPS65911:
- 		BUILD_BUG_ON(TPS65910_NUM_REGS < ARRAY_SIZE(tps65911_regs));
-+		BUILD_BUG_ON(ARRAY_SIZE(tps65911_regs) !=
-+			     ARRAY_SIZE(tps65911_ext_sleep_control));
- 		pmic->get_ctrl_reg = &tps65911_get_ctrl_register;
- 		pmic->num_regulators = ARRAY_SIZE(tps65911_regs);
- 		pmic->ext_sleep_control = tps65911_ext_sleep_control;
+diff --git a/net/tipc/socket.c b/net/tipc/socket.c
+index fd5700c6c5b08..1a22f1bfc7249 100644
+--- a/net/tipc/socket.c
++++ b/net/tipc/socket.c
+@@ -2236,7 +2236,7 @@ static bool tipc_sk_filter_connect(struct tipc_sock *tsk, struct sk_buff *skb,
+ 		/* Prepare for new setup attempt if we have a SYN clone */
+ 		if (skb_queue_empty(&sk->sk_write_queue))
+ 			break;
+-		get_random_bytes(&delay, 2);
++		delay = get_random_u16();
+ 		if (tsk->conn_timeout < 4)
+ 			tsk->conn_timeout = 4;
+ 		delay %= (tsk->conn_timeout / 4);
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.53.0
+
+
 
