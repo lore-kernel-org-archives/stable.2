@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914702;
-	b=p4bo6hErqIAmXwCLDq4nLLz6Y3xnWfW/G3OowAwI+3XU6pQvFKh0aUW0myjYYB+ByEuc
-	 x2RcBpYCNcHT4jVgAORYjDty3GDVsYKh6kgFOQqZQru02x+lFjwL9+sFsN+PiBJP1THIu
-	 HhmOwYfLpjcAq6zfxuV6cR/dudInzFuVjhmOzdnCxzOr7mEYDs/CXoLVz9dK7PhuoXodr
-	 yTP4w6IyNyZLE5X2dSe2TFtKg2oqEviUUSapUZ01/XtgrgFUOp/hBCD6z0+7iJ16PYjJ+
-	 rm30sS/8/ugUFFl1RoOTSwnGgQ7p40BMD+jNuqxGri+uAMLoGxE2DSzYKt2kGpKfahA==
+	t=1796914703;
+	b=qhsmXoaY9ExQh3fT8z2LikDP7zVVMQO0NC7/nqdyISKXbdH3EkuTLNMIPw1EOLSy5uKr
+	 U5blPyGzagNgAO0f5kOmkxDaKH8Qs2CzZ6RUZY0W6nB3XE94V16ZaEXx2MpnEEWXgbF94
+	 fpS6mbQlCQIlU3s21PCof+fBKSeypMOfRqIdVaSaxxBF+dwA/6h7+gf3lRhWYoqGYAqS5
+	 wv3dcMdPTa+v7ATcFz8MmaZNQEuEiB4kw8Gude5PkZJ+NXm1XxPXM6w9ZWTmNa65mAX9Y
+	 o2IqbzFI9WQNbkw8C1OiEQpKge80oEOa06QXx6zk4sFsHq9xTjEFXzbTMG2/Z2B6DUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914702;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sq24X+yA9baleicXNGzLu60PLi0n1aIq8r1omJE+L0g=;
-	b=U+YJRF96AvrF9V4xTmuFQCF6q9TkX3anfZ70DE4SAD2xaMNR4oYOJKkTAw5+Gin33dA9
-	 Q6wpUcc+r/akJXAIl+KSHMi5EsQgatMChzyZJGzrHfLWMJSGpSUg4Kv/fiqkJFla1DHCV
-	 HqsztbORREqFdyQH8ekIi+O3BtUIn6wXYeCBNfoSXNAPo2wPwZyiU+a/hEu+3dTQeCDq8
-	 uq39GIoYt77QgM2VyA3ZxdW4qLFD88UI2RF1NxPGzs3tIjSbtU5TUmOe5itnInokCWTdO
-	 sgZHS3mSlb1TJA9PCndcLFOScfJL4pR2DgG2YhlVwTLU/wYxEFJacqxiK3/wlbEDNtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914703;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=eXdAML5lg/KjvxeaRMeF/IZzRu2Bz2RJZBNucojF9VU=;
+	b=HNGQaq5snkbYRCxbKa0SXn8qxsojUmA93zvq/LLT+Ew62gBm1Hbq2Oo1FI3KkTJCMpJP
+	 IpddYC936NKRitQ6c5jo1ehBI7QCtYogN06kDTkpehEOvTKvdII+PyG3Sq841antqVg8O
+	 DnsV8ILdPt2v3wY6HZEOT/nWdePJEbL+dsRYFLwmTgeKcKPGEOVpzJWUbfi/r1XI29B87
+	 J4Sxle3OPa4GKblcliTmA29KRQvGNTA2Br8l9l+mqRrXtalCJWX9sGJd+tsZSe1+b2/+t
+	 WyOzsNV6N7ScS0YdFULb0qC4KlMuFuspiov0MLKYtzE09G7ZT9meKCUxmeNBVngy+iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QTz98s6b;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="a/RZhKjp";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB4D606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B698606A327;
 	Thu, 10 Dec 2026 14:58:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B698606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QTz98s6b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBE351F00A04;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=a/RZhKjp
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 2A0624E41949;
 	Thu, 10 Dec 2026 14:58:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914702;
-	bh=sq24X+yA9baleicXNGzLu60PLi0n1aIq8r1omJE+L0g=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QTz98s6buU/KzLiLCH4orVCZMJGcqPWJsU44JjmDBTTnJdUHidTu62cUoM3mu/wSV
-	 ynKgZAOWjL1cXWbSuMs03sp5QHtaINhvoYhPYiMEJIOCnn3UjG+rlus9hV5GrGJbKX
-	 Y5sIrnsT7+E5vsyIgBGlhh//J2cYAAlCbt7gGHSM=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Chuck Lever <cel@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 363/592] libfs: end offset readdir at positions past DIR_OFFSET_EOD
-Date: Thu, 10 Dec 2026 14:37:14 +0100
-Message-ID: <20261210134041.562904425@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EFB8D604ED;
+	Thu, 10 Dec 2026 14:58:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1E5C111ED0E13;
+	Thu, 10 Dec 2026 15:58:13 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796914698; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=eXdAML5lg/KjvxeaRMeF/IZzRu2Bz2RJZBNucojF9VU=;
+	b=a/RZhKjpx4yTMcWM0acszRwvYuQq+TJbDPsYqR2TnNmHUzYjWYdKRgQOwkURGqSO0a7xgs
+	WqLHmkazVTTLj6CqbYh4AMU8cD/LNXQ8C+rHeL/KLvLDWx23dembL+DsZ7VY3NP5Ij6g1T
+	LUuNb3oUI7pLHPZSl1nLS6A+OcYJm9giJaJzC3qXl8+yUJDyqycQmbNK8tkGqeebp4JN/2
+	xz3ftyMxYhnsY+Z//ygWE4gfYEJN5dU3CeLVnNsdDYPfWLIUWRMuHPkjvK0+tE37ajaAg6
+	UdkSIM4bZhgtthAf22sj1SUPAlYMCHuvO1+DG2nkT62y7AnA1fQLN2cECVptFQ==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+Date: Thu, 10 Dec 2026 15:57:12 +0100
+Subject: [PATCH v3 04/21] phy: cadence-torrent: make cdns,num-lanes
+ optional again
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,51 +64,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-phy-cadence-torrent-ng-v3-4-2ccdd4be45dd@bootlin.com>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Swapnil Jakhade <sjakhade@cadence.com>, Milind Parab <mparab@cadence.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.17-dev
+X-Last-TLS-Session-Version: TLSv1.3
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+The driver originally defaulted to four lanes when a PHY child node did
+not specify cdns,num-lanes. A later change, as specified by the "Fixes"
+tag, made the property mandatory, causing probe to fail for device trees
+lacking this property.
 
-------------------
+Initialize the lane count to four before reading cdns,num-lanes, so that
+nodes without the property work again. Explicit lane counts continue to
+be used and checked against the total lane limit.
 
-From: Christian Brauner <brauner@kernel.org>
-
-[ Upstream commit 45eb9737058fa78a73f17a5da55c8cb482c6d5bb ]
-
-offset_dir_llseek() takes any position up to LONG_MAX but
-offset_readdir() only skips the walk for DIR_OFFSET_EOD itself. For a
-position past it mas_find_rev() starts the walk at the highest offset
-in the directory. So an lseek() past the end makes the next
-getdents64() return the whole directory again.
-
-Before commit b9b588f22a0c ("libfs: Use d_children list to iterate
-simple_offset directories") the walk went up from the position and
-found nothing past the end, and dcache_readdir() returns nothing there
-either. So only walk for positions below DIR_OFFSET_EOD.
-
-Fixes: b9b588f22a0c ("libfs: Use d_children list to iterate simple_offset directories")
-Link: https://patch.msgid.link/20261101-work-libfs-offset_readdir-v2-3-c621125b56d1@kernel.org
-Reviewed-by: Chuck Lever <cel@kernel.org>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: d09945eacad0 ("phy: cadence-torrent: Check total lane count for all subnodes is within limit")
+Cc: stable@vger.kernel.org
+Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- fs/libfs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/fs/libfs.c b/fs/libfs.c
-index 028f2cf729d5d..b4664a864689d 100644
---- a/fs/libfs.c
-+++ b/fs/libfs.c
-@@ -559,7 +559,7 @@ static int offset_readdir(struct file *file, struct dir_context *ctx)
+diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
+index 1e178aa2ffd7..42d60102c0f8 100644
+--- a/drivers/phy/cadence/phy-cadence-torrent.c
++++ b/drivers/phy/cadence/phy-cadence-torrent.c
+@@ -27,6 +27,7 @@
+ #define REF_CLK_100MHZ		100000000
+ #define REF_CLK_156_25MHZ	156250000
  
- 	if (!dir_emit_dots(file, ctx))
- 		return 0;
--	if (ctx->pos != DIR_OFFSET_EOD)
-+	if (ctx->pos < DIR_OFFSET_EOD)
- 		offset_iterate_dir(file, ctx);
- 	return 0;
- }
++#define DEFAULT_NUM_LANES	4
+ #define MAX_NUM_LANES		4
+ #define DEFAULT_MAX_BIT_RATE	8100 /* in Mbps */
+ 
+@@ -3033,13 +3034,8 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 			goto put_child;
+ 		}
+ 
+-		if (of_property_read_u32(child, "cdns,num-lanes",
+-					 &cdns_phy->phys[node].num_lanes)) {
+-			dev_err(dev, "%s: No \"cdns,num-lanes\"-property.\n",
+-				child->full_name);
+-			ret = -EINVAL;
+-			goto put_child;
+-		}
++		cdns_phy->phys[node].num_lanes = DEFAULT_NUM_LANES;
++		of_property_read_u32(child, "cdns,num-lanes", &cdns_phy->phys[node].num_lanes);
+ 
+ 		total_num_lanes += cdns_phy->phys[node].num_lanes;
+ 
+
 -- 
-2.53.0
-
-
+2.56.1
 
