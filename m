@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796862554;
-	b=nxqNHrywO8ZqG/Y3VrJ2UGpViLMxE1uBF3W0sXPgO0Qcvn5eCX8tQDHKI7gKw8SGpe7m
-	 fWrmZXCp4ve9DuM3Jyw9Pnq+/645pwtHiQ9yYwvnVAVV7igi/+BuduKh4WjxyvhKd13+m
-	 Cd8pHKx5wZeZQwDHzbRwEBxT22GrGkfm9Wl1UHaaopp261q8SC4HM/IxLgXVeKxxQWMps
-	 jiTaeHus8zQXwOc4i9SGuGkoIU65AAaH7+QcN5VlQQSU5FDJHYE8r9FRHO8AuVYbvWX1a
-	 RrwCXx1sEj9XF3/j+mSD2QawZF3LO1mJPtZsPsIBuj75fetnnermHZdBTmZ6s1Dmexw==
+	t=1796862555;
+	b=EJ2isJoYRyUjCLBrdZWmfNFtcctsBwPO1ZGoaUsFD2Cr7OhyKhsMjyIf/iY3b0LKbhOH
+	 MsJKXVdl8LJ7II99a10v4ZB26XWfGqSJ/kTtDh+xhtOAyM8TEp8+oWtlHqpEgYx+a/EMc
+	 4fDD+MiClhX8/Q3W9NDy3ds1aHkczo0GxoAlmqsD0OI4rdAgpLpiJsZglvk/ZJRm5TcGq
+	 xRGgA1rhqJWrt6blsre/mPd9bplJ8IL8Ecrm8FOJrrQUubq3Kig5obJtSXs5GsexO6Ko6
+	 AMRbNdcYfK9mplMwPBn3Mnlgd8Lpw3axpFGAeXPKMiKs32pd4Wr9TvifPFxl9ReEzqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862554;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862555;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=cXf7hTGbiPlUHe5KjvVuvvkPzjbvOiDFYsUrpGz5mV4=;
-	b=oetkklCN0gDgB+b7yQV21wtvH2sdweL2NxORJ/ruUfYEoW3SOVRnwtwRqMIgG5fJiax6
-	 5IJM6My70ugYH/bOQ7vVSwaye1le81c4BqALUu1YeWeK4ZLaX4JEYMk2vb/cOzzon0IfK
-	 jDrZNT77sO0q04WiKXSE5UZ4O8pYcnibDrnfH0pX0+OQCYKWcKcJCLmAkUX6f+OXO4rn4
-	 FkY5wsMVg8F+Yg2tZgcqtwx9GVAGqIImWkjw8f7ny8hAkWKMJRjqJDATNc92g6j/IQINt
-	 mIYtWwsOfAmqds5wJslUoMpNplBOqZWs4M9ZSUOcADmOpdO1bQ71BMcgO9EGnrq6kEA==
+	bh=dHaQBVWuMc6F+7mKE3Wp8sTaGeO1WcNCd8NrECvD5u0=;
+	b=rs8VJ4d/jQE01iCVl+tmeq6Y9WRmtJBrxXXl/zY+rEeTpmCSaqajMYg4FW4S9p+xxfiD
+	 Vi5w9Ib1ft1McSdzPi42G6yVesnZrMoKjeoQwMBMtb4WXjEkyarmb27c/5/ScgjDSsmoO
+	 GkfvAQgv3Dsoyeq+P3FK69uLW45+f5ZVgO9mfIWGlGkjPPTxTJEQC1j/4fk6w50DAr5Ln
+	 /3J9dwT7xLDfnW/D0OQEAxuOCfEZulYwK5rYCei2PVJbGjlB/0EJwjgX3QW0A/bGzagM1
+	 FMungZpmK8uD7kpqrUv6+59MXw13rNjf+9HgSMsz0o8A2UvhQhG1OXuSYK7J8s6G8LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UTu0KEAd;
-	arc=none smtp.remote-ip=209.85.160.50
-Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fDGqGORo;
+	arc=none smtp.remote-ip=209.85.210.51
+Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C698606A329
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 00:29:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C698606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B35A1606A681
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 00:29:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B35A1606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UTu0KEAd
-Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-4cde21f3efcso962983fac.3
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 16:29:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fDGqGORo
+Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-8633b750a19so697121a34.2
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 16:29:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796862552; x=1797467352; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796862553; x=1797467353; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cXf7hTGbiPlUHe5KjvVuvvkPzjbvOiDFYsUrpGz5mV4=;
-        b=UTu0KEAdhu4VhgIKLtr5/woAxnu2GEVzW8ibhEShp2Z6rbfSYIr+WrmN9R9DzS/AKo
-         5Bmkk/1T9K//+GY8Id24jho1anOyKmEeHyAVIT6J9E3bF6dBM31nXQX7aPU4ICtscYWQ
-         Mk3nTIVLZiAfUeYdV/GHI6isScXxBxkKT0/emzYIBa5LC/2MnlX7ScYDCZq6Gk0E5MyD
-         PIgpjKOJbxjaDBT7PBiZatPTR2oyHZ3YjXE/ZuKxdxiQkyYqb1j6G/58NZpKN9vgw1BK
-         xmTQvGK4JBRetElZWSRjuzWY+0GJMpgdYwOQnL9cKAc2YnQG0XUYs4SaVxdVcTmmcDza
-         gH/Q==
+        bh=dHaQBVWuMc6F+7mKE3Wp8sTaGeO1WcNCd8NrECvD5u0=;
+        b=fDGqGORoDMCedUw+F7hfhOzyTvdMkyTmXI2//OAN2wGDK/61cGT/mpNLgkQWpgP4t3
+         /nPchSULyGyszBjvL5E4wSCF0Gr1UvgqoDq8w+bWgNmwHQ7fILlOF09BnaHbM6O3AnUp
+         zC3ZmFxcZTxRpHsS1q2fWlCChdd0nZLBIR3ZCoYxL/U679AHVjCREZQjBWUSgXnBcQht
+         kNhHDr5NJb/hJgdZEF66XA27Ob28gn2lAVAnrC/3+PodHT/Beg2KFb/WUx02HYZachOg
+         pQNKopMA2lEwP+r9HQDRuKRdPsAtTpfKGlez5g5iUk+uWaVim7eV9q0IP2PRcg4fWGrD
+         rM1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796862552; x=1797467352;
+        d=1e100.net; s=20260707; t=1796862553; x=1797467353;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cXf7hTGbiPlUHe5KjvVuvvkPzjbvOiDFYsUrpGz5mV4=;
-        b=fkoXv9y2dwRZuF5ViFdrBzned4d1Fe3CvLeQyms+asUM8P32FO7Je+IamfaFL/VBp0
-         4j10H6InOOJ57L3xwD5FHHuxFz8uPLteKRJQgY5wDX02gb8jnnCnqaYdcM0a2+pN/Krb
-         vhbvK6kE5qE7FqpWppOrjYSOPOOPH5wHKZxcCen5hTn6FdOZiPRlBmoTm98fh2lmdbJG
-         qAwhWmsWbgrSxxJ8Vw1eR7HleXKfYgzT8K/kVHoLIxbFp64O82+uF/4vy9hNgIxtyJW7
-         hPc7ochE5n5rK97aNClxTc691uwPmpO0Q6elzpRhZthsHnXOPnjDf620JItBGOLsOO20
-         /j7Q==
-X-Forwarded-Encrypted: i=1; AL+hErF4M4K/uijum/XO0BX9ymknMu8oL2+ItnqRXOxW+qnL7GmIa6IFAmaRWps0EQEuu/bz7wJf464=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DpcvvtBORhUzQg6qEDfYQKgzWh4nhWAH0LYe60BuPtfpqA9ET
-	LLeBffbSAM0e1/ac+SyNFNmlcz2DSiOgtfDwUtfsdOhehcbmgtofK1tb
-X-Gm-Gg: AZFdTZc8Np3H+BYo6N0k+rPw0XM5HPynDgB1Ld14Xn97bLePcT3GYMkPK5o1Kf7jhkx
-	8YblyKFRBP5q7Luhl+++Jt3e5qJImDNwB5syeFizKyrhqdO57bLaJPNGdqMRKydoFDQF0Pe0mtC
-	rfdsqhndEHrvatPUlLQIv7aJOPv7YPykLJCrTc3x2Dd/CC8vujqOStfWouqUs2GZrKZ2/P9Hi/P
-	CZpBGBGGeLc9KVupUr2UCYJGAirT9Lfs1yl+mdAQfYu32Lfg71v/QfMPcDhYkkYLD0pAxXtzd6V
-	Ic8ju4lF/piMz+JEgPRTANoncx+IkwgaRJ1LsbPW1jOHmIc2SlNLR7V2qyEwnu+5U8Bc5jb3N23
-	7X8APqbSgcY85aW35jGL+YMI1GhLCO2EjcDCJC8BrMzI1RpBpNlysQ5/SF3T0BJHiYFljdWMuy7
-	X8FR4WoGHO4AZhMhpsPVZr7IX7CBy9VNslM/V+R1zJZ2MRAsp0/EY7rVnmULiMts4csy3KVDA/y
-	gJFjWQIXAzcn1Cu6GK3Xu1fnwZPcTCd3B3GywMtVTtym/6/8/rk5xo5DAZZbc3yqIdrB8qT+WLx
-	nLmMZUyKz+BHnS831ngaltITatxb6hzqnrHhSiHc9SyDP4eSyx9XPGF0iHcZZ3QVwHzRyQYprOt
-	EhrggZxEI2DmbaNhpyTkWCSPkTPOk/FytMRhvDEyLL5oEZL0HGJQNj/lw7GTXShYIoXoY1FUaEC
-	oEUHZ8Ui2BZzUnrkvf+Rk31ED4I3HyjEU9JAy5eGlCGzlz9dPUbqok4MM=
-X-Received: by 2002:a05:6870:812a:b0:46a:dfdc:c77a with SMTP id 586e51a60fabf-4f510c6cf4emr3679795fac.10.1796862552459;
-        Wed, 09 Dec 2026 16:29:12 -0800 (PST)
+        bh=dHaQBVWuMc6F+7mKE3Wp8sTaGeO1WcNCd8NrECvD5u0=;
+        b=QmvHvFoXMnCdQrkHbmcDxL1BmCQS2gj8ITZSARkP47pkIKcMHlI+VbuXi9Uq1Bwtri
+         kGvHApmn5FG/9vTbUfXq6ESxjbs4geh5zvFj6T09kfJxOZXz+9Sf6WTgU9jd6Y/IK7Sc
+         3oEYi4ADkMlduRb/8kfwzjPt7oos+616eXIXKEs2kAQ5U/08gPDRjMRQG3yxBpz0TJ6b
+         u/it4LbuANTV7SBMHo0awr+lHne1dhIhP9SveTFZ4EGjGIjNeaZMa+61y4ScYYkvdwQK
+         4r5lz6XCQ/N4Kdlu9Z4wyaBmb3mlkzb4QL9KK0uIdz0hscdkCvQkz+Sc7yi0KwoxCI++
+         IyJg==
+X-Forwarded-Encrypted: i=1; AL+hErGl490gIJZNgX70OZKCgTYhuGPJyl/DplD3uPGwoeR97zvR7X1sQleeyuJQfE9uXGLloGSXVMw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9kc0Utl2qstTWC1X9MkvnOqeaSYmxSYIybYPQAgj86kkUa+9lw
+	bql8KLTguGV2BjPoUA/wnYwqz9oxF314K6hSFrSl8DABwgnAxt1Skqo8
+X-Gm-Gg: AZFdTZeybXNHTOOB2HemK1tCbRuL48D95kV8i78KOX70vakzCONixFMO+CSwrMdWsVf
+	DAHr9tIV0jNNeDR6EBfbS20l0F9MLZlt0czDGXT4K8pGgMu3jQEwY2rFCo6fIZOnn0c8KLcEPV7
+	xC5ER6tWKfbFhPZl/cywLqVwzsPMgfiN9HlOwOflH6Wr8XR3Kx7rHHE8RUJebs0nme1ARX5o21s
+	aZQ0HtwaMTXxjYnLJE7W3+/PiMm/uCYxm2Wkz/aop9dMkVd4d9lP41jpnsXrRy6+I+U8Pi8azc/
+	N0wnnZD6eiL4Pa5RKjr3ANk+GHPsTzOo7aNFIV+ohoiqRRy08rlMtLZKuiOnW4+HbHr88WrjAOH
+	7enEGgZj0GyqnKuDbg0urhLMdOevF6x3i8dMyws30DinPwU42RX7/U2HQoOqdqqhSbFaPje6wqM
+	UsKM+Zbo9pOcM4jG2E7+ZESgBrOE6R4Z+CbRoFaIY9ZlURi0L1WODItqeQ8kkjo2EchgoWyz4BU
+	/JDN1OvumbhReQur/WGk9ZHORFR50oE5MMo/vNwKST8jOHyTDmHrEC+YujLzTRldJCxtTEsHqXk
+	aKlPpm8yqQZ0BwJJeWTB+q/Reao0kngbB/Par0B59PTCBE3U8M8tcX/cD7dQ4FhWb9ufGMmxrMx
+	h9sonnogCzUszrCHHDZ+NIR22o5JAEoegsW4MVU6lwND6wFU15BDJwvBM9b5hY7ezESS4joB3Ae
+	4FFR4CZWcJIoipRD+6rpJ9ga4qq8G7pZGKOzE2mYUCBJYD2R2rejWhe5c=
+X-Received: by 2002:a05:6808:199f:b0:571:846e:6f09 with SMTP id 5614622812f47-57f93e6bab5mr3877790b6e.10.1796862553604;
+        Wed, 09 Dec 2026 16:29:13 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f7fb6959a5sm572096fac.1.2026.12.09.16.29.11
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f7fb6959a5sm572096fac.1.2026.12.09.16.29.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:29:11 -0800 (PST)
+        Wed, 09 Dec 2026 16:29:13 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Wed, 09 Dec 2026 17:29:04 -0700
-Subject: [PATCH v7 1/5] mtd: concat: pass each member only the spare bytes
- of its own pages
+Date: Wed, 09 Dec 2026 17:29:05 -0700
+Subject: [PATCH v7 2/5] mtd: concat: keep the ECC statistics of every
+ member read
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-submit-mtdchar-page-chunking-v1-v7-1-8ea7696705cc@gmail.com>
+Message-Id: <20261209-submit-mtdchar-page-chunking-v1-v7-2-8ea7696705cc@gmail.com>
 References: <20261209-submit-mtdchar-page-chunking-v1-v7-0-8ea7696705cc@gmail.com>
 In-Reply-To: <20261209-submit-mtdchar-page-chunking-v1-v7-0-8ea7696705cc@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
@@ -107,105 +107,59 @@ Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org,
  James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-A read or write whose spare bytes continue into the next member of a
-concatenated device fails with -EINVAL, even though the request fits
-the concatenated device. concat_read_oob() and concat_write_oob() pass
-all remaining spare bytes to the member holding the start of the
-request, and mtd_check_oob_ops() rejects them because they do not fit
-in that member's own spare areas. For example, with two NAND partitions
-joined by part-concat-next, an OOB-only MEMREAD of 64 spare areas that
-starts 32 pages before the end of the first partition fails.
+A MEMREAD on a concatenated NAND device can return success after an
+uncorrectable ECC error, and can under-report corrected bitflips.
+concat_read_oob() passes the caller's statistics to every member it
+reads, and each member's mtd_read_oob() clears them first. When one
+mtd_read_oob() call on the concatenated device spans two members, only
+the last member's counts survive. MEMREAD derives its final status from
+those counts, so an uncorrectable error in the first member is lost
+once a later chunk of the request reads cleanly.
 
-When the request continues on the next member, because its data does
-or because it has no data, limit the member to the spare areas of its
-pages from the current offset, so that the remaining bytes continue on
-the next member. The member where the data ends still receives all
-remaining spare bytes and handles them as it would on its own, because
-members do not agree on spare bytes past the data: raw NAND transfers
-only the spare areas of the data pages, while SPI-NAND continues on the
-following pages. As before, it rejects spare bytes that run past its
-last page, and so does a member with no spare area left.
+Give each member call its own statistics and add them to the caller's.
 
-Once spare bytes reach a third member, concat_read_oob() would advance
-its buffer by the running total rather than by the previous member's
-count, and write that member's spare bytes past the end of the caller's
-buffer. Advance it by that count, as concat_write_oob() already does.
-
-Fixes: 8593fbc68b0d ("[MTD] Rework the out of band handling completely")
-Fixes: 7014568bad55 ("[MTD] [NAND] remove len/ooblen confusion.")
+Fixes: 65394169bdae ("mtd: track maximum number of bitflips for each read request")
+Fixes: 7bea60569277 ("mtd: add ECC error accounting for each read request")
 Cc: stable@vger.kernel.org
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/mtd/mtdconcat.c | 35 ++++++++++++++++++++++++++++-------
- 1 file changed, 28 insertions(+), 7 deletions(-)
+ drivers/mtd/mtdconcat.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/drivers/mtd/mtdconcat.c b/drivers/mtd/mtdconcat.c
-index 354cc71cd722..d409b3580a48 100644
+index d409b3580a48..ee3e266498a5 100644
 --- a/drivers/mtd/mtdconcat.c
 +++ b/drivers/mtd/mtdconcat.c
-@@ -244,6 +244,31 @@ concat_writev(struct mtd_info *mtd, const struct kvec *vecs,
- 	return err;
- }
+@@ -280,6 +280,7 @@ concat_read_oob(struct mtd_info *mtd, loff_t from, struct mtd_oob_ops *ops)
  
-+/*
-+ * Limit @devops to the part of the request that @subdev holds from @from.
-+ * Spare bytes continue on the next member only with the data, or when
-+ * there is no data.
-+ */
-+static void concat_limit_ops(struct mtd_info *subdev, loff_t from,
-+			     struct mtd_oob_ops *devops)
-+{
-+	u32 pages;
-+	u64 avail;
-+
-+	/* The data ends here: the member handles all remaining spare bytes */
-+	if (devops->datbuf && from + devops->len <= subdev->size)
-+		return;
-+
-+	devops->len = min_t(u64, devops->len, subdev->size - from);
-+
-+	pages = mtd_div_by_ws(subdev->size, subdev) -
-+		mtd_div_by_ws(from, subdev);
-+	avail = mul_u32_u32(pages, mtd_oobavail(subdev, devops));
-+	/* A member with no spare area left rejects the request itself */
-+	if (avail)
-+		devops->ooblen = min_t(u64, devops->ooblen, avail);
-+}
-+
- static int
- concat_read_oob(struct mtd_info *mtd, loff_t from, struct mtd_oob_ops *ops)
- {
-@@ -261,9 +286,7 @@ concat_read_oob(struct mtd_info *mtd, loff_t from, struct mtd_oob_ops *ops)
- 			continue;
- 		}
+ 	for (i = 0; i < concat->num_subdev; i++) {
+ 		struct mtd_info *subdev = concat->subdev[i];
++		struct mtd_req_stats stats = {};
  
--		/* partial read ? */
--		if (from + devops.len > subdev->size)
--			devops.len = subdev->size - from;
-+		concat_limit_ops(subdev, from, &devops);
+ 		if (from >= subdev->size) {
+ 			from -= subdev->size;
+@@ -288,10 +289,21 @@ concat_read_oob(struct mtd_info *mtd, loff_t from, struct mtd_oob_ops *ops)
  
+ 		concat_limit_ops(subdev, from, &devops);
+ 
++		/* Each member's mtd_read_oob() clears the statistics it is given */
++		if (ops->stats)
++			devops.stats = &stats;
++
  		err = mtd_read_oob(subdev, from, &devops);
  		ops->retlen += devops.retlen;
-@@ -293,7 +316,7 @@ concat_read_oob(struct mtd_info *mtd, loff_t from, struct mtd_oob_ops *ops)
- 			devops.ooblen = ops->ooblen - ops->oobretlen;
- 			if (!devops.ooblen)
- 				return ret;
--			devops.oobbuf += ops->oobretlen;
-+			devops.oobbuf += devops.oobretlen;
- 		}
+ 		ops->oobretlen += devops.oobretlen;
  
- 		from = 0;
-@@ -321,9 +344,7 @@ concat_write_oob(struct mtd_info *mtd, loff_t to, struct mtd_oob_ops *ops)
- 			continue;
- 		}
- 
--		/* partial write ? */
--		if (to + devops.len > subdev->size)
--			devops.len = subdev->size - to;
-+		concat_limit_ops(subdev, to, &devops);
- 
- 		err = mtd_write_oob(subdev, to, &devops);
- 		ops->retlen += devops.retlen;
++		if (ops->stats) {
++			ops->stats->uncorrectable_errors += stats.uncorrectable_errors;
++			ops->stats->corrected_bitflips += stats.corrected_bitflips;
++			ops->stats->max_bitflips = max(ops->stats->max_bitflips,
++						       stats.max_bitflips);
++		}
++
+ 		/* Save information about bitflips! */
+ 		if (unlikely(err)) {
+ 			if (mtd_is_eccerr(err)) {
 
 -- 
 2.53.0
