@@ -1,57 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.116.240.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915199;
-	b=LWEgb8inlc2er0YKK2ORMkmCrWPl5aC4IoIsmGQJr8dSOD7nCmuSm2KKwzM0ZARQ8TBU
-	 zoNh+rRI4y9ea7CWZCggJYzHtAyBms/ArWO8L6djmUKKs9GqkE/qqAnGoICB4w2vVsvx3
-	 8TuNzxZGIEYS6M2ybFndTLVM58DHJnGiz0mNLq8dLRHdqaVQlR8anavql09KJt5buYved
-	 OD1Ptk28cbVgwOjVNvPrH1XeEwoS/ryNohzAnvXlvlug7aJcRPa7O0V9lVaD1DK38IC9m
-	 /SC/yrHzBbIempx4+dSMDVR6XbIKskzeD/P5YQsZexLjIjLqlbVM2Og+BUm7/nU1GAg==
+	t=1796915200;
+	b=hksry0tJjM57kGWDS2/bNsTrVxPCSvmjI8mDTXlT0eg5qTQzWiWsheNomtIXkDcZ5602
+	 X16HbhPTH5iSuXVkZItmZ1vi8c5NQQSvi6hwVTIdsfd0+fXBBXmqLlFHQS4rY37SQVi5t
+	 RWRgqb3b4Zv9wyQZoPp5GC6kuJo5+pByhRqYM9dX9WV3O6KASdhVwHdjQXjA4gIiEFgIB
+	 ummaCNlJTV2EJvGH5BT7S3sjzMiW3a0yv8+5wh3mn80Azlwx7BN9+ieGzeWVK8OR0l7oB
+	 DHz1zxMAhHAr3Q7/d2KNHycEHQ45Og0G46JKi3e4odjZwL/3hhrRUycHs9hbqFB1OAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915199;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=zozD6fQeWIviVHEzQUudmXLRTyknbdEdg86Qgqb4O+c=;
-	b=EYBx6q+4LuMFdHt35+uvNNd8giuVYJGYFzueUCAUaa11IQg7TzF+mEJcWl/4VQOs3loz
-	 rmBbqOTSitm3eoOQYNPuezZgLLE0D4z4HY9kzkMjI5WeIHDvnzxZ/9OeQlnZVgATSGqBq
-	 04D/c1nJfZX/WWbj4h7yptL4Vl24o04G2BOVx7x0k6eNSWJsvnqQxRhtefmkbd5xXqrSN
-	 va7ftRc6wCpJ9vkO2SVyO/F6IJOS5SUOMO3XEEIofRiVNODPefvOIdCd6ZQIL75q9wkFu
-	 utihOlbNCVz+kT4jZgyndK2XCvwAIpP92O23rwz21uFqPFYlJ6osjKYq3LY1uXYrw5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915200;
+	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
+	 To:Cc:X-Mailer:References:In-Reply-To;
+	bh=SFNHMfKmQRh9FEZc2wEHW0q+s1GoyXxqf+BwKAUlFdE=;
+	b=GgqPLLgXMj7wVFr6nnL/HCWzIFPCaTvzn2xkQ1zwfeoaNZZiVZwKbtBth7HUaTWJN376
+	 Ik65nTCUw6P/28T03xfw81eVJeaa/7pfGnquOOaeF6HcUygBeq25m52tekOPiULT+/8xc
+	 4IGTLd+hJE33SXRBN0as9/ERADnwUHryq3JzXLn5bCufYSQV9M8n2eBqUEipSbbQo+czU
+	 w6Tn5xFEA1qz3HuBbXd9XBUJpLd5GpSLsjm6+8X0eaYzz0AToXFroJyJ/ezYnI8JligjI
+	 wo+FdrMDMWABAwYNvHY2rJzC3s+7f2hD0UEkcZOSFyUHg38lyNZvohxeqrctWNOsZmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vjkpPQMA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arkamax.eu;
+	spf=pass smtp.mailfrom=arkamax.eu;
+	dkim=pass header.d=arkamax.eu header.i=@arkamax.eu header.a=rsa-sha256 header.s=mail1 header.b=Numng0pf;
+	arc=none smtp.remote-ip=128.116.240.228
+Received: from arkamax.eu (128-116-240-228.dyn.eolo.it [128.116.240.228])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C6A4606A325;
-	Thu, 10 Dec 2026 15:06:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84516606A31A;
+	Thu, 10 Dec 2026 15:06:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84516606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arkamax.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arkamax.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vjkpPQMA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E31791F00936;
-	Thu, 10 Dec 2026 15:06:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915199;
-	bh=zozD6fQeWIviVHEzQUudmXLRTyknbdEdg86Qgqb4O+c=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vjkpPQMA/yU6Ho1gqMIMfBfSjWIYxS4uRKQKvnxzX5xFTHliTWWl0duLbgcRaViwS
-	 BDQ7Xj+6pTTQfoUems2AaxurpU7IjXdgd0dH4MqHdDJzn/k/7hWY0z/4dpyouqwjAx
-	 zBWAHR6FRhCn06szsYmTWDbRbGkutWYGp+eEQaFI=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Jaeyeong Lee <iostreampy@proton.me>,
-	Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: [PATCH 6.12 538/592] netfilter: conntrack: prevent helper extension relocation
-Date: Thu, 10 Dec 2026 14:40:09 +0100
-Message-ID: <20261210134045.836136578@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key, unprotected) header.d=arkamax.eu header.i=@arkamax.eu header.a=rsa-sha256 header.s=mail1 header.b=Numng0pf
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; s=mail1; bh=/lCtYVD3hejYfR
+	/SYUXn+CUx6VWAY20Ho+GjerDowxo=; h=in-reply-to:references:cc:to:from:
+	subject:date; d=arkamax.eu; b=Numng0pf4LGFgRF3XiI38kST90MYQl2I2npUjr/s
+	UjLCjqLH5rq90LKF4HhFwhVJyQQrnnfinbvIrXSV/vbvwX5pj9BptSYn1ETl/9rmQQM2oa
+	NMANEH04qyZ2YB9rAkz1gTY8Rd+OetU3PPDXBzTxZA67Ijid+FitqoZZFqLEMVUbihMS+J
+	y7o60HcnbEeAS39ehONjZwc4er3gjUFwT5DGTkd1c+io55uesgfbAcWeUeT0EpYyQN6taN
+	nnPEjVZlJj8Xvvqpj5Q4deiNMALS7P+I12aM+aslLXdRgB9KZDdnUIaOkNXfz8VdcPY3KY
+	hbZPmf+S1sEWqNS4iRqphA==
+Received: from localhost (128-116-240-228.dyn.eolo.it [128.116.240.228])
+	by arkamax.eu (OpenSMTPD) with ESMTPSA id 0d9b2165 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Thu, 10 Dec 2026 16:06:30 +0100 (CET)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,111 +52,121 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 16:06:29 +0100
+Message-Id: <DNH59U3QT8G0.30ZN5ED8XLME8@arkamax.eu>
+Subject: Re: [PATCH v3 2/2] nvmet-tcp: advertise a 4 MiB MDTS limit
+From: "Maurizio Lombardi" <mlombard@arkamax.eu>
+To: "Kenta Akagi" <kenta.akagi@linecorp.com>, "Christoph Hellwig"
+ <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Chaitanya Kulkarni"
+ <kch@nvidia.com>, "Ibrahim Hashimov" <security@auditcode.ai>, "Keith Busch"
+ <kbusch@kernel.org>
+Cc: <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+ <gerencia@idkmanager.com>, <mlombard@arkamax.eu>, <stable@vger.kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261208164713.9536-1-kenta.akagi@linecorp.com>
+ <20261208164713.9536-2-kenta.akagi@linecorp.com>
+In-Reply-To: <20261208164713.9536-2-kenta.akagi@linecorp.com>
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+On Tue Dec 8, 2026 at 5:47 PM CET, Kenta Akagi wrote:
+> Commit 4a3f00262a04 ("nvmet-tcp: bound SGL data length before allocating
+> command buffers") added a command-wide SGL length check before buffer
+> allocation. The check rejects lengths above NVMET_TCP_MAXH2CDATA,
+> currently 4 MiB. ICResp MAXH2CDATA only limits the data in each H2CData
+> PDU; it does not advertise a maximum command transfer size.
+>
+> However, nvmet-tcp does not provide get_mdts, so Identify Controller
+> reports MDTS=3D0 (no maximum transfer size) by default. An initiator can
+> therefore submit commands transferring more than 4 MiB, which the target
+> rejects with NVME_SC_SGL_INVALID_DATA | NVME_STATUS_DNR.
+>
+> Provide an nvmet-tcp get_mdts callback returning NVMET_TCP_MAX_MDTS,
+> set to 10. With the current CAP.MPSMIN of zero, this advertises 4 MiB.
+> The existing allocation protection and per-PDU limits are unchanged.
+>
+> MDTS and MAXH2CDATA describe different limits, but nvmet_tcp_map_data()
+> also uses NVMET_TCP_MAXH2CDATA as a command-wide allocation limit.
+> Match the advertised MDTS to this existing limit so initiators avoid
+> submitting commands that the target rejects.
+>
+> MDTS enforcement remains a follow-up. Passthrough is unchanged:
+> nvmet_passthru_override_id_ctrl() may report MDTS > 10, but no failure
+> has been reproduced.
+>
+> Fixes: 4a3f00262a04 ("nvmet-tcp: bound SGL data length before allocating =
+command buffers")
+> Reported-by: Alfonso Kuen <gerencia@idkmanager.com>
+> Link: https://patch.msgid.link/20260829013900.10392-1-gerencia@idkmanager=
+.com/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Kenta Akagi <kenta.akagi@linecorp.com>
+> Reviewed-by: Alfonso Kuen <gerencia@idkmanager.com>
+> ---
+> Changes from v2: https://lore.kernel.org/linux-nvme/20261207102116.70518-=
+2-kenta.akagi@linecorp.com/
+> - Calculate NVMET_TCP_MAX_MDTS based on NVMET_TCP_MAXH2CDATA instead of h=
+ardcoding it.
+> - Add a comment explaining why MDTS is derived from NVMET_TCP_MAXH2CDATA.
+>
+> v1: https://lore.kernel.org/linux-nvme/CAHAfc0e9QXPknL+safsVFdvcEFA+Q2F1L=
+N=3D6fijovzT6E0H55w@mail.gmail.com/
+> No changes from v1, except for the trailers.
+> ---
+>  drivers/nvme/target/tcp.c | 16 ++++++++++++++++
+>  1 file changed, 16 insertions(+)
+>
+> diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
+> index 3a6ac459c583..07e514180248 100644
+> --- a/drivers/nvme/target/tcp.c
+> +++ b/drivers/nvme/target/tcp.c
+> @@ -5,6 +5,7 @@
+>   */
+>  #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+>  #include <linux/module.h>
+> +#include <linux/log2.h>
+>  #include <linux/sizes.h>
+>  #include <linux/init.h>
+>  #include <linux/jiffies.h>
+> @@ -28,6 +29,15 @@
+>  #define NVMET_TCP_MAXH2CDATA		SZ_4M /* arbitrary limit */
+>  #define NVMET_TCP_BACKLOG 128
+> =20
+> +/*
+> + * NVMe/TCP defines MAXH2CDATA as the maximum data length of an H2CData =
+PDU.
+> + * nvmet_tcp_map_data() also uses it to cap the whole command.
+> + * For now, advertise this per-command limit in MDTS.
+> + * This formula works as long as NVMET_TCP_MAXH2CDATA is a power of two
+> + * above 4 KiB and CAP.MPSMIN stays 0.
+> + */
+> +#define NVMET_TCP_MAX_MDTS		(const_ilog2(NVMET_TCP_MAXH2CDATA) - 12)
+> +
+>  static int param_store_val(const char *str, int *val, int min, int max)
+>  {
+>  	int ret, new_val;
+> @@ -2302,6 +2312,11 @@ static ssize_t nvmet_tcp_host_port_addr(struct nvm=
+et_ctrl *ctrl,
+>  			(struct sockaddr *)&queue->sockaddr_peer);
+>  }
+> =20
+> +static u8 nvmet_tcp_get_mdts(const struct nvmet_ctrl *ctrl)
+> +{
+> +	return NVMET_TCP_MAX_MDTS;
+> +}
+> +
+>  static const struct nvmet_fabrics_ops nvmet_tcp_ops =3D {
+>  	.owner			=3D THIS_MODULE,
+>  	.type			=3D NVMF_TRTYPE_TCP,
+> @@ -2313,6 +2328,7 @@ static const struct nvmet_fabrics_ops nvmet_tcp_ops=
+ =3D {
+>  	.install_queue		=3D nvmet_tcp_install_queue,
+>  	.disc_traddr		=3D nvmet_tcp_disc_port_addr,
+>  	.host_traddr		=3D nvmet_tcp_host_port_addr,
+> +	.get_mdts		=3D nvmet_tcp_get_mdts,
+>  };
+> =20
+>  static int __init nvmet_tcp_init(void)
 
-------------------
-
-From: Jaeyeong Lee <iostreampy@proton.me>
-
-commit 9efdefb098e568d077a0a6223b1de27aab44dcd1 upstream.
-
-nf_ct_ext_add() may relocate an unconfirmed conntrack's extension blob
-when the current allocation is too small. struct nf_conn_help embeds the
-hlist head for the master's expectations. The first expectation's
-lnode.pprev therefore points into that extension blob.
-
-An nftables CT expectation object can link an expectation before a later
-NAT expression adds extensions to the same unconfirmed conntrack. If an
-addition relocates the blob, the copied hlist head still points to the
-expectation, but the expectation's pprev continues to point into the
-freed old blob. Removing the expectation later executes hlist_del_rcu()
-and writes through this stale pointer.
-
-Reserve enough storage for every extension whenever the helper extension
-is added. Account for the alignment padding that may be required between
-extensions so the reservation is independent of their addition order.
-No expectation can be linked before its master has a helper extension,
-so subsequent additions fit in the existing allocation and cannot
-invalidate expectation list pointers. Conntracks without helpers are
-unaffected.
-
-Fixes: 857b46027d6f ("netfilter: nft_ct: add ct expectations support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jaeyeong Lee <iostreampy@proton.me>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- net/netfilter/nf_conntrack_extend.c |   31 +++++++++++++++++++++----------
- 1 file changed, 21 insertions(+), 10 deletions(-)
-
---- a/net/netfilter/nf_conntrack_extend.c
-+++ b/net/netfilter/nf_conntrack_extend.c
-@@ -54,35 +54,38 @@ static const u8 nf_ct_ext_type_len[NF_CT
- #endif
- };
- 
-+#define NF_CT_EXT_TYPE_SIZE(type) \
-+	ALIGN(sizeof(type), __alignof__(struct nf_ct_ext))
-+
- static __always_inline unsigned int total_extension_size(void)
- {
- 	/* remember to add new extensions below */
- 	BUILD_BUG_ON(NF_CT_EXT_NUM > 10);
- 
- 	return sizeof(struct nf_ct_ext) +
--	       sizeof(struct nf_conn_help)
-+	       NF_CT_EXT_TYPE_SIZE(struct nf_conn_help)
- #if IS_ENABLED(CONFIG_NF_NAT)
--		+ sizeof(struct nf_conn_nat)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_nat)
- #endif
--		+ sizeof(struct nf_conn_seqadj)
--		+ sizeof(struct nf_conn_acct)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_seqadj)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_acct)
- #ifdef CONFIG_NF_CONNTRACK_EVENTS
--		+ sizeof(struct nf_conntrack_ecache)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conntrack_ecache)
- #endif
- #ifdef CONFIG_NF_CONNTRACK_TIMESTAMP
--		+ sizeof(struct nf_conn_tstamp)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_tstamp)
- #endif
- #ifdef CONFIG_NF_CONNTRACK_TIMEOUT
--		+ sizeof(struct nf_conn_timeout)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_timeout)
- #endif
- #ifdef CONFIG_NF_CONNTRACK_LABELS
--		+ sizeof(struct nf_conn_labels)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_labels)
- #endif
- #if IS_ENABLED(CONFIG_NETFILTER_SYNPROXY)
--		+ sizeof(struct nf_conn_synproxy)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_synproxy)
- #endif
- #if IS_ENABLED(CONFIG_NET_ACT_CT)
--		+ sizeof(struct nf_conn_act_ct_ext)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_act_ct_ext)
- #endif
- 	;
- }
-@@ -112,6 +115,14 @@ void *nf_ct_ext_add(struct nf_conn *ct,
- 	newlen = newoff + nf_ct_ext_type_len[id];
- 
- 	alloc = max(newlen, NF_CT_EXT_PREALLOC);
-+	/*
-+	 * nf_conn_help contains the expectation list head.  Once an
-+	 * expectation is linked, its lnode.pprev points into this allocation,
-+	 * so later extension additions must not be allowed to relocate it.
-+	 */
-+	if (id == NF_CT_EXT_HELPER)
-+		alloc = max(alloc, total_extension_size());
-+
- 	new = krealloc(ct->ext, alloc, gfp);
- 	if (!new)
- 		return NULL;
-
-
+Reviewed-by: Maurizio Lombardi <mlombard@redhat.com>
