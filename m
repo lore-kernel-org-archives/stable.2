@@ -1,66 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.60
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891967;
-	b=Hah6C0+cdugRNK+ghPr4yb5RR+YiMaDE7KHZFZVRzti70U6cNIANr9ylDVVVhTHkp9eh
-	 Fi5MKgywhXE1l/qo0cUW6md8t4r5CKRsaoEuDWJALeuJKnbr4p0G1WwK/i5NgXno5rv1/
-	 R5y2j+rD21bWlwQCMjOjoW1N8fO2gxTjr677i0bLCQsJiVNkxMoDQWK5CXmavr68QFnjf
-	 Dv099pnNz3oVdUJgqmuEnwCDl6Dj9PKPQomWEOfd72tZzHCEwcmjMySqhFenezoKrPGSh
-	 SVkcS+tHvmnrjHLqPl1IvqaptEOYWvnS/ELTocl0L3HrpaIB4S2QBr0w4pGwCCXeyKQ==
+	t=1796891987;
+	b=JLCHwbWXZgkYWZ2mV9KMQb64F99w9WtyHAciExwiLjYxh32qJoou9ppW5UpXTYiwmEKf
+	 aEKd1Nz6HB3ValaWIY34va9ryQ4XaE1bvfb/gDq5iMl9v5caLceHCI74/SQmYPjYISZ5P
+	 BrGzaoFcfqIEZSbGYUAybmkRmhsfrEki4DZX7uBuDWcHzlE1Dag+C1COUEPLd7wjFaCpL
+	 KYxJv7n9o38FtKQVCuqSWb3Oy+0LRj1SGbsF4pRXTj+mkrtt0zOANe93t19LozbWkYd6s
+	 GuyZUYOP+h42cLz0XdzuD26QOm6STXz1EgT5U2eru5KazQSAP5cP+aBapcEVHGNp2vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891967;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=mabQUIfuMN/XuX0lNuPop/11ZHs8vRchHCFv2yvcBpw=;
-	b=ptMTaAZtLvwL4PywWEsrmA5zh8UVJjYMyktCvp3+yW8eYHSHn2fMQmP39nwMyFilrmfE
-	 XajveJYssPoen5tRwlLnBR5OPMVexRltunIRrPqaGfWdG70Jlfbb2/SRq75pQF+BhjMjl
-	 v4p+QVwIVn0OJJ4h9D4ZoMUNX6LI7zuwSNiy9CcKPBBohFnL2n4EenJWqWSH69Fq3BiPq
-	 p/QHI7ryi1wTTnm44NCgf0MqSFOPmQvyXBssha6h8ObSbftYdszlB/wRm9AMz1rv0jKTD
-	 ZLdKuV9TMd4doyoFqt2i2gZlAChXgkpxQVEDz9bU/x0aTlP7T+gnJYKd/NSDApm/E+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891987;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=S67U5L4NXuDes9CeXAMa+ZapNSUz8ItdLjjs88bSG78=;
+	b=W1YKbDxLpjq3Sm4jFex5TjhuGswycF3PhI2yiBqa5LlRfUpdzEqIFRjkXoGtGS3Iff8f
+	 rhfzRe2r4PUTUT1oJcNxg/CUmxl0DyeHilJ7CcuxcHk3mmT0cZ37B3GHVkwfiElLi1gos
+	 qUQERtGLIajmKE+uv2odjI6YmZobHZ7RvGCxmH+4CXJD1wYV+a9PPwL/OrH+sqllwVh/p
+	 Pbh8MdY75Po8ozl3ZLDB8erUCSBBbo+SdbrkLl0gtgzcq+8uV3gdeyGPmyC9bitOBPBUM
+	 17r9bC8EKoW2a5hFtanB9urSXsKuxRdeLCcR3KhDEbcssNLJRy7o5xoO75HURc1GOyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W7zvwHpI;
-	arc=none smtp.remote-ip=91.218.175.60
-Received: from mta0.migadu.com (out-60.mta0.migadu.com [91.218.175.60])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=UpqO3wmc;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="XHv/0rhE";
+	arc=none smtp.remote-ip=103.168.172.154
+Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 050CC606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:39:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 050CC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB0E606A32D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:39:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AB0E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W7zvwHpI
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=+fxOuZqK35LXwmuTD9RZLmYeyM6f5GeSQLE4lwN1IS0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796891964; v=1; x=1797496764;
- b=W7zvwHpI6hZ+Rj35/SO8i7ljcjrdvZMUAGW0SoKDO4sGDRbB1sCRLBHFV15Ne65qwHWjarir
- 1SJ3ssDqHH8wv+qbvzy2E6zj5PJVLmcLZsKgzEpf9gXS3ptT+iRXEhpQHK4dvkdNoDQYXE9FKPN
- tvMf6Ft+IxYhhGWMcZ88mB4c=
-X-Envelope-To: stable@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 2bf812f6b815b4f8;
-	Thu, 10 Dec 2026 08:39:24 +0000
-X-Mizu-Trace-ID: 2bf812f6b815b4f8
-X-Migadu-Flow: FLOW_OUT
-From: Hui Zhu <hui.zhu@linux.dev>
-To: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org
-Cc: Hui Zhu <zhuhui@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is not dying"
-Date: Thu, 10 Dec 2026 16:38:55 +0800
-Message-ID: <20261210083855.482119-1-hui.zhu@linux.dev>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=UpqO3wmc;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XHv/0rhE
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id D0A5E1400236
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 03:39:45 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-01.internal (MEProxy); Thu, 10 Dec 2026 03:39:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796891985;
+	 x=1796978385; bh=S67U5L4NXuDes9CeXAMa+ZapNSUz8ItdLjjs88bSG78=; b=
+	UpqO3wmc4qornn10RhoTAzCpX/ZJ5zG/u7v7bo+XQhtzUpL+CmSjaPHg5mstdwQO
+	u6JiS6qA6ZvDBfIct4ZVnPOrXK4ysybqAWKKvppEIbZz15x4taO5wQ+lL7trQdfX
+	2814Hy+p1TXiolIfSnaCl42bQ8zauYEsrS+kfkLls0Zq/7F1VaRB2J+KaQIDPpuu
+	qK8URttXinAGIMHeYBx9QIt17yWD0gq5XrMJ7870Zw+vWGUX7SWu6o20O8vvC1ia
+	r2ZiENyzo3fyCmkYJ/yyK0Y8GU2uPKNS15O0xArA9shm8Muu2+3neM3CBScIW12s
+	DRDm0mmtczlhLTFm9vX19A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796891985; x=
+	1796978385; bh=S67U5L4NXuDes9CeXAMa+ZapNSUz8ItdLjjs88bSG78=; b=X
+	Hv/0rhEgn2sMIXtHHgbb1uznxjuiVfrf8snVIi8WFliWlWfe/+0CTExx6QJ1w8m9
+	lvTLVsMtgionseLbLxJeiQuO1LbUqDIdpYIAmzHymBF7WeCxkYjTuAWKf01e0pJc
+	C1mVbmotBgIB908AxDs10OjjbpIuDPXI4RkSepaljeEHTSbjliXRKTzU5fkCyq4Y
+	cJUtE8lxHj12zGctv39cTU/XUw6tMwmCWLtM01HK98d9ujfuXfe6BKSvGD1OOddb
+	JnLUyLd6Vm6k5se9ITKJXMGhUnsr/vRmK+EhTMJ12VZNYIXTokAumezDO2vhB6QH
+	dVChzKG8DwLjkLOpd09IA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796891985; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:AYSubmjv34T8xEtMhklXfslEKWwrxrm3sI0c9FvATW7weWp
+	P+c0r9/8DpPzhHtV59O07Mpw8b5O+VaK9eRpqxnyu1pLLT4IlnOcW94yVaXzoaH+
+	HxqOrTn9e/4RGH4XQ+Wb42VXBHGokoIw2ZfG6Bx/ptV8TUB6lM91YItLPnX8v9uI
+	xE2Ar7WMILXtNfzbEHCKTiIOVx4moBnU5OTdms88Jd8gtZGmLIT3DkLVTcfzYzLn
+	rdngWKL6xCLTl3bIvY0U7mSEOnSEKzxV33Xfxnundhzwh564yKcqP0I9u1u8hFb5
+	+/7qwUUCh6n7wzwAXC4krrWHAao80/L98ln2O8Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:pFw78IxxSzMJfXwob3U3WkamaU4uFvOmD6p1QThAXA8=:5UhAf1NBCqszNKP7lUzEVsKVUMPgk6ZRBcJkZNuCAG0=;
+X-ME-Sender: <xms:UWUaa1-K-AY57buQ-gZOnwhH75HEbOi1TmthYonS7Lfk-dQkHeAX8Q>
+    <xme:UWUaayqetDnpAx4Q5y40cxZQGnBQsss07wdeMYiyefY8s2xJt_HTq2P31Q0-LRnJX
+    9EGJu0XS6vn6_tgiBxymX5ajODPIGK0GoB8twNpOPWIBjD6pxM9mQ>
+X-ME-Received: <xmr:UWUaa-lb8mg1aa7y0Ybt3bZoKqy0yO0s39faDgTrQG9ODVin3EpJ-axU-c8nKRFKl5hfZ8jniVDC1JsrQGsM3xhwvKETXAlJ>
+X-ME-Proxy-Cause: dmFkZTGYBnI1Rbwllm899fwPAAs5jAU+C5PgsW7fKwTed3sags3IjPCnYAF2WdcM9XeRW/
+    hzCtyQwM9ZDdtFFR2aL9CrL+BIq5JPpA5l7WpKvn/5cxdXuoGAYF1ZU6r/haYhaUi99KqU
+    BReMLuGTBqq6++UcfYSS3TNv//BYOC9nzzoZjIFMDah+M6vo0TOcBssEthPVxmlOo4njJ9
+    zqhQWa8RZxRWRfxsXjghyvrchNPmkzzWyGYYnDZJajEeal8iiyM5g5u7bqQonrecnu0jiO
+    LiBlGQQ20S/tudf1ZrggmffYAaWyjpPs0qTPpzVZq3jESXzAA5C5aMVTFG9vWKSwCzaABH
+    BFeboF1A16wBqId9AASjZtqlZhTljfq05VuO0Ml8wm0f7MRj0D/Dukg8XSlSw8NYip+5m1
+    A0Fn1YaX6guyu/YUcQVBXR8M6qCipbZtY6LAsJQO8VOHwSXpLILxnF5TmRZKNnCu1vYWZ8
+    GNN11GaAQf6Nhx7CxuBQdNafTmNE3Gwfg3plK5QSE99MD8izh6Es5b5sjL7asa4dlzAzzc
+    bj5xUSJ9f0Yo60ugleyCmdaA6iLRJpy70fJWkkVHyRxo2ujXNFImdlQd5gqAAyioKpMIAd
+    98iy+SpuQ2WMW+vLAibaM5AjobjTtZxYJPuak98ShUkUEj/GYMgdZlffyQJg
+X-ME-Proxy: <xmx:UWUaa5i5AS46r2jbHEXPwDltaaQGr0Q6nQQAJTaS94c6aOjaVoNVqA>
+    <xmx:UWUaa2fwXVQrPPV-7OvuQwe6fTPWheMIVNBuJOeOJUhO6o1gLgsMpw>
+    <xmx:UWUaa5hV3SbAyhDVw5siSDMk0j6NG7pmvqH70dmWLxtbY2iFvVTyiQ>
+    <xmx:UWUaa-zQuYWkUjQX3XgM9-KACNxJdgLL527IT9VcZ2M1eiIJpOcGDw>
+    <xmx:UWUaa_DX4mElo-a06HoOaJOzKz-o1W8Y7yUMuDpOIbROcQxJkBDdZ9WA>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 10 Dec 2026 03:39:44 -0500 (EST)
+Message-ID: <45b69d05-80ca-4981-9e09-254eee5c9e68@pobox.com>
+Date: Thu, 10 Dec 2026 00:39:43 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,99 +119,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/i915/cdclk: Don't WARN for a missing DPLL0
+ override bit on SKL/derivatives
+To: Ville Syrjala <ville.syrjala@linux.intel.com>,
+ intel-gfx@lists.freedesktop.org
+Cc: stable@vger.kernel.org, =?UTF-8?Q?Mateusz_Jo=C5=84czyk?=
+ <mat.jonczyk@o2.pl>, Holger Raschke <hraschke@freenet.de>
+References: <20261204231720.922-1-ville.syrjala@linux.intel.com>
+ <20261207192937.23703-1-ville.syrjala@linux.intel.com>
+Content-Language: en-US
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <20261207192937.23703-1-ville.syrjala@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-From: Hui Zhu <zhuhui@kylinos.cn>
+On 12/7/26 11:29 AM, Ville Syrjala wrote:
+> From: Ville Syrjälä <ville.syrjala@linux.intel.com>
+> 
+> Apparently most (all?) SKL/derivative systems come back from
+> S3 with DPLL0 enabled and locked but without the override bit
+> being set.
+> 
+> Suppress the WARN for the missing override bit but proceed to
+> sanitize DPLL0 to make sure it's in a state we want. During
+> boot the GOP does set the override bit correctly, so the
+> sanitization doesn't kick in there.
+> 
+> So far this behavior has been observed on HP 17-by0001nw,
+> Dell Latitude 7480/7490, Lenovo ThinkPad T14 Gen 1, and
+> NUC7i5BNH.
+> 
+> v2: Only suppress the WARN, not the sanitization
+> 
+> Cc: stable@vger.kernel.org
+> Reported-by: Mateusz Jończyk <mat.jonczyk@o2.pl>
+> Reported-by: Barry K. Nathan <barryn@pobox.com>
+> Reported-by: Holger Raschke <hraschke@freenet.de>
+> Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17997
+> Fixes: a6e9767ca2e3 ("drm/i915/cdclk: Ignore SWF18 in SKL CDCLK sanitization")
+> Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+> ---
+> I decided that since this only happens during S3 resume that it's
+> probably better to keep the sanitization and just skip the WARN.
+> 
+> It also looks like this might be how it works on all SKL/derivative
+> systems. In addition to the already reported machines I dug up a
+> few KBLs locally and also saw the problem there. Sadly someone has
+> removed all suspend tests from the CI BAT runs so we're not
+> catching any of this in CI :(
+> 
+>   drivers/gpu/drm/i915/display/intel_cdclk.c | 16 ++++++++++++----
+>   1 file changed, 12 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/i915/display/intel_cdclk.c b/drivers/gpu/drm/i915/display/intel_cdclk.c
+> index 5d50f0e3b0df..9e969ac9c7fc 100644
+> --- a/drivers/gpu/drm/i915/display/intel_cdclk.c
+> +++ b/drivers/gpu/drm/i915/display/intel_cdclk.c
+> @@ -1020,12 +1020,20 @@ static void skl_dpll0_update(struct intel_display *display,
+>   	val = intel_de_read(display, DPLL_CTRL1);
+>   
+>   	if (drm_WARN_ON(display->drm,
+> -			(val & (DPLL_CTRL1_HDMI_MODE(SKL_DPLL0) |
+> -				DPLL_CTRL1_SSC(SKL_DPLL0) |
+> -				DPLL_CTRL1_OVERRIDE(SKL_DPLL0))) !=
+> -			DPLL_CTRL1_OVERRIDE(SKL_DPLL0)))
+> +			val & (DPLL_CTRL1_HDMI_MODE(SKL_DPLL0) |
+> +			       DPLL_CTRL1_SSC(SKL_DPLL0))))
+>   		return;
+>   
+> +	/*
+> +	 * On most (all?) systems DPLL0 gets enabled without
+> +	 * DPLL_CTRL1_OVERRIDE being set during S3 resume.
+> +	 * Don't WARN about a DPLL_CTRL1_OVERRIDE mismatch.
+> +	 */
+> +	if ((val & DPLL_CTRL1_OVERRIDE(SKL_DPLL0)) == 0) {
+> +		drm_dbg_kms(display->drm, "DPLL0 override bit not set\n");
+> +		return;
+> +	}
+> +
+>   	switch (val & DPLL_CTRL1_LINK_RATE_MASK(SKL_DPLL0)) {
+>   	case DPLL_CTRL1_LINK_RATE(DPLL_CTRL1_LINK_RATE_810, SKL_DPLL0):
+>   	case DPLL_CTRL1_LINK_RATE(DPLL_CTRL1_LINK_RATE_1350, SKL_DPLL0):
 
-This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+I tested this v2 patch against both 7.3.8 and 7.4-rc6, and it also
+fixes the warning on my ThinkPad T14 Gen 1, just like v1 did.
 
-The dying-memcg stat redirection relies on a synchronization
-contract: an updater that observes !CSS_DYING must land its
-per-cpu increment before reparent_state_local() moves the local
-stats to the parent.  The original code held rcu_read_lock()
-across the check and the update, and the css kill path keeps at
-least two RCU grace periods between setting CSS_DYING and
-reparenting (percpu_ref_kill_and_confirm() + queue_rcu_work()),
-which drains any in-flight updater.
+Tested-by: Barry K. Nathan <barryn@pobox.com>
 
-The reverted commit dropped the RCU lock from the fast path and
-only disabled preemption later, at get_cpu() inside
-__mod_memcg_state().  On PREEMPT_RCU the updater can be preempted
-between the CSS_DYING check and the update; the context switch
-reports a quiescent state, the grace period completes, and
-reparenting runs before the increment lands.  The delta is then
-stranded in the dying child and lost permanently.  This affects
-local stats only (cgroup v1 memory.stat, lruvec state_local/
-shadow), typically via workingset_refault(); v2 hierarchical
-stats uploaded through the rstat tree are unaffected.
-CONFIG_PREEMPT_NONE/VOLUNTARY are unaffected as there is no
-schedule point in the window.
-
-An alternative fix was attempted: move get_cpu()/put_cpu() into
-the helper and preempt_disable() before the CSS_DYING check, so
-no quiescent state can be reported between check and update.
-This closes the race but regresses the fast path.
-
-Testing was done in QEMU (x86_64, 10 vCPU, 8G, KVM) with
-PREEMPT_DYNAMIC + PREEMPT_RCU, CONFIG_MEMCG_V1=y, classic LRU
-(lru_gen=0) and preempt=full.  Correctness used a deterministic
-A/B race test: a debug patch widens the check->update window of
-workingset_refault() updates and counts increments that land
-after reparenting (debugfs "stranded").  The optimized kernel
-stranded 50/50 rounds (positive control); the preempt_disable
-fix stranded 0/50, confirming it fixes the race.  Performance
-used an anon churn benchmark (madvise(MADV_DONTNEED) + refault
-loop in a memcg, pages/s median of 7 runs), with an A/B/A boot
-order to cancel drift.  The fix measured ~1.2% slower than the
-optimized kernel and ~0.5% slower than this revert (1172714 vs
-1178173 pages/s).
-
-The unconditional rcu_read_lock() restored here is only a
-nesting count under PREEMPT_RCU, so reverting fixes the race at
-lower cost than the preempt_disable fix and avoids its
-overhead.  Revert the optimization.
-
-Fixes: 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is not dying")
-Cc: stable@vger.kernel.org
-Reported-by: Muchun Song <muchun.song@linux.dev>
-Link: https://sashiko.dev/#/bug/linux-af13cf54-9e88-4cbe-98b0-9232cb232a7a
-Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
----
- mm/memcontrol.c | 14 --------------
- 1 file changed, 14 deletions(-)
-
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 5b607a0269d9..6c5c7ef3f3d2 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -890,17 +890,6 @@ static long memcg_state_val_in_pages(int idx, long val)
- static inline struct mem_cgroup *
- get_non_dying_memcg_start(struct mem_cgroup *memcg, bool *rcu_locked)
- {
--	/*
--	 * Fast path: the caller holds a reference to @memcg, so reading
--	 * its CSS_DYING flag without the RCU lock is safe.  The RCU lock
--	 * is only needed to walk up to a non-dying ancestor, which
--	 * happens only while a memcg is actually being offlined.
--	 */
--	if (!memcg_is_dying(memcg)) {
--		*rcu_locked = false;
--		return memcg;
--	}
--
- 	rcu_read_lock();
- 	*rcu_locked = true;
- 
-@@ -912,9 +901,6 @@ get_non_dying_memcg_start(struct mem_cgroup *memcg, bool *rcu_locked)
- 
- static inline void get_non_dying_memcg_end(bool rcu_locked)
- {
--	if (!rcu_locked)
--		return;
--
- 	rcu_read_unlock();
- }
- 
 -- 
-2.43.0
-
+-Barry K. Nathan  <barryn@pobox.com>
