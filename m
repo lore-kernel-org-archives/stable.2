@@ -1,45 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796927143;
-	b=KV9xNoUupTkXjGkE/3py8sC3nexr0brIyYo11YqLOxQGFo7yTCFaeyRPJOWzEheA3tEh
-	 whhBV4aGQ3IAnvZQm7qnFeJM0a8FI1VEeUcyvMj7uNnF0EtejUNeQ+bKPfSFzRUZZLR+u
-	 3iH33F+I9h668EumtweodErS0G5/hhry9W8UlpSz3LHpMHEOyc0Sy3kG78c4MWxcuOnPb
-	 KsmPxT5APJc6ACSxFmpm+ZmqIN307z+71Kky3SsdmdW/BfU5effcNItx7aHK/ITeokddB
-	 8pgo4A2c6hwu8L6PIzG/kVEnW41/69IJidDi84z2gStcdbUtK43p37sUCoctBGRHqeA==
+	t=1796927156;
+	b=o65qDRJDNOjm7Yea18xZxLdtS+hZKLWoT/wGuVOrVPyi0vtzdFliXYVQLY6Gz4XktcZZ
+	 AWifP72PeqreDPq08U0xdx/ZguY5cgCduCMdlcUeRdvCaptiWGRJVH1l8WM21y9WGc7qF
+	 tmS6IM9Ee3o70rpe/mEjH0BCrmpe9HliOrnec/9ecbVa4qWImfSUDcYnu5KXOqf4/5VU3
+	 0KEupugBwKOOc3UcKwQrdQOXwDg5KVX/ZFzt/gbxsrgvZ9bRyFsol9tR+0A5yH4604mIg
+	 M5JvAU551RhOwdtXjKjJcU3mf62rzCcqJWRpqzGzt3zuTQxexJHOrW/mlwqvhVzQ1tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927143;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Ie80mRMlO9p/R10g5g1Wp28ylLshQkFFBwfEgZQX6Jo=;
-	b=dsmMFHPujvV+0Dab4XUiVLpnofBKMmCW4d050s967e/+/N9Q8pVceavSbxt+yo+RA9+R
-	 ZL6JTnYXrowwYYppGe5xcnxROCeI7cQaNhvk8DurGM0wsSiHZ0J9esuu9Knzk2UJI7oj1
-	 wdl5mAwwpxh5XaqPT8ut5NFyAHO3U02eLKlzhEqKpyC8Jg2YhLMWDqXXq1cYHV5MwnVec
-	 vwFHN3WtETbwxj1iSOyiAWc2sOpaN2KWUmp3vgqdEtgg1CwTMvfsU1zARoJFKKwV1sYHU
-	 1r2Hr4n/Kr90+qoAVCBLv8OYfskUrTbAkwHzAqkSektKEN9Y7fV5IQmSgrmGShIAM2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927156;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=8FmVVjOIrb5RRU1rfbHvT7CWEHGCMWPYMBWTxbfWQk0=;
+	b=pQ7o6rztdb8SZUOIvG0LBezSCVHqfTzsEtIQYiq/3J41/QIOiAoPrMkGDDiWy7rJjjta
+	 l+chuUR6AD7EN/2/idkZP50EuxbKaCGyyiqmu9h1ag/KLB9ZjLZNOfSzCd0lHlEnZS7V5
+	 V7tfWrlpJxh2OgLeNJnFa2ZNZEGHKRkdPlIPyv66bbU0kdUj5sINFvsy3zUnY7xe7KCXW
+	 KW45vYLO7GpeYagRgMFTjwQVoG0RDY+hQzOlq9EpXVz3ITESFZK1ekSdFX5T08rts5nbV
+	 HSK4+jYwzgzjXhFoylgGo8p8zyoFHaRSGtqkc0NCd5hpiMW8RBZU3YYORmVDty5ikzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbzQFtQx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3Nz4lF8+;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fztp0IvS;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2CB0606A33F;
-	Thu, 10 Dec 2026 18:25:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FEE2606A31D;
+	Thu, 10 Dec 2026 18:25:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FEE2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbzQFtQx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11EDE1F00A10;
-	Thu, 10 Dec 2026 18:25:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796927143;
-	bh=Ie80mRMlO9p/R10g5g1Wp28ylLshQkFFBwfEgZQX6Jo=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=lbzQFtQxuey7s/4MWf7iWIx7lIzjgMwcLweaSZW/L3Smiwy304SSnrpbLC3q8NLj0
-	 1Eo9UwMhyysk0TluHGKWX8pmpGI9YWUfG3eQb3HurDPJBQhtr1a0sOHvHf66B+dBLE
-	 TacQXrEeOw8QCRX1cRqF2eV8b/2kWwBIYTl7ZASQLTxQMPpCyuPp7gVelNZPUftbz0
-	 OJza32v3VCSvrkoVpqNj00ptXFih2JxKuiUBn6SbVEo/olz9MxAt8mn4vwj0dQq8Q1
-	 b4TmFrmrY5roQF2M/2+ckjWQFeMG7c0FN2+6KcwL1MSTc6ATHFamYIFgfFVpAlq3Ih
-	 i4A2tK7Spx3FQ==
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3Nz4lF8+;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fztp0IvS
+Date: Thu, 10 Dec 2026 19:25:50 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796927152;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8FmVVjOIrb5RRU1rfbHvT7CWEHGCMWPYMBWTxbfWQk0=;
+	b=3Nz4lF8+JyxLN4vixNVUBY7HlZnRW7o9qt4lIdTSuMiZODr6n9RZacE9k7+zeYIh4ri2cL
+	8sO0SidYkgjl5JoLQmGJx+7GZAzSFk/MsTvLYQO/HDnsKRhoVKm1Yi7uBwczsuMtBJ7YrA
+	u100OJrpp3ea1An+PwfyYCYwWe/H+rDi0LMeNEfoesUGewvZQbzarAuaagKBl8z1BAaJCM
+	A3icUlHWDeOli3KIYYIiiobMQ5dmcvJ/OQ79TdOqEafrotxAykRH2GvWbxC6qbWDr7kr4O
+	eMpaqe25UTansdv0retkhUoyDJnJTlqgCTXbLLR2tzMT2doOSbBLi/ZyxQb4BQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796927152;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8FmVVjOIrb5RRU1rfbHvT7CWEHGCMWPYMBWTxbfWQk0=;
+	b=fztp0IvS4O2FuOZEyzAU/hKE5tPmDfYW5sG9RnIZER/Wjf8F+egU1Plc4pMvi/+eu5PQ7a
+	4TQo8jyy6e9TIZCA==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com,
+	will@kernel.org, boqun@kernel.org, longman@redhat.com,
+	rostedt@goodmis.org, clrkwllms@kernel.org, dvhart@infradead.org,
+	dave@stgolabs.net, andrealmeid@igalia.com, shuah@kernel.org,
+	juri.lelli@redhat.com, linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, linux-kselftest@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 4/8] locking/rtmutex: Do not stop the chain walk at an
+ owner whose top waiter changed
+Message-ID: <20261210182550.HZ-V5c4C@linutronix.de>
+References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
+ <20261209165638.570115-5-mathieu.desnoyers@efficios.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -49,60 +78,79 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 8/9] regulator: of: Guard against NULL device_node
- in of_regulator_bulk_get_all()
-From: Mark Brown <broonie@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Alexey Charkov <alchark@flipper.net>, Rajendra Nayak <rnayak@ti.com>, 
- Corentin Labbe <clabbe@baylibre.com>, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261210145513.2606807-9-lee@kernel.org>
-References: <20261210145513.2606807-1-lee@kernel.org>
- <20261210145513.2606807-9-lee@kernel.org>
-Date: Thu, 10 Dec 2026 18:25:25 +0000
-Message-Id: <179692712518.176092.10770941563448119902.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1238; i=broonie@kernel.org;
- h=from:subject:message-id; bh=B05k62LqJtln44xthZ2v17mvSEbuOBzBQvNsD/b7JaM=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKl3k1boSX+Jk3IfqvGzmBZrhi2E22B387WzH5X7/xnt
- tp6WWvljlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEykrZ7hrxyX/tFjkZcV5R90
- T0o53y5YUi28PZ73xdGmeyvWibpxWTMyLCtyVLFU/Gyl0TmfJ+aiivcs34sn2/7cv/+BjeM3Y8p
- BJgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261209165638.570115-5-mathieu.desnoyers@efficios.com>
 
-> of_regulator_bulk_get_all() passes np straight into
-> for_each_property_of_node(), which dereferences np->properties without
-> checking for NULL.  Callers passing dev_of_node(dev) on non-DT devices
-> therefore crash with a NULL pointer dereference.
+On 2026-12-09 11:56:33 [-0500], Mathieu Desnoyers wrote:
+> rt_mutex_adjust_prio_chain() stops the walk at an owner when the top
+> waiter of the lock just walked is not the top pi waiter of that owner.
+> It assumes that this lock does not set the owner's priority, so there
+> is nothing to pass on. But the step at that lock can lower the owner's
+> top pi waiter below a waiter on another lock. The owner's priority
+> then drops, and the walk does not pass it on.
 > 
-> Return 0 immediately when np is NULL, matching the !CONFIG_OF stub and
-> the empty-supply case.
+> For example, O and M are SCHED_OTHER tasks. W is a SCHED_FIFO 50 task,
+> and Z a SCHED_FIFO 20 one. At the start:
+> - O holds L2.
+> - M holds L1 and L1', and waits on L2.
+
+Why is there L1'? Is this because it is the lock M already owns?
+
+> - W waits on L1', and Z waits on L1. M and O run at 50.
+
+W waits/blocks on L1', this boost O and M to SCHED_FIFO 50. Z waits on
+L1 at its initial priority 20.
+
+> Then another task switches W to SCHED_OTHER. The walk from W gives M
+
+"switches" as in sched_setscheduler(). We don't have the same problem if
+M stops blocking on the lock due to a timeout and removes itself from
+the queue. Right?
+The important part is that the priority of O and M should drop to 20.
+
+> the priority of Z, 20, and stops at M. O keeps running at 50 until it
+> releases L2. 
+
+So why does it stop at M?
+It stops because it is no longer the highest one in the chain and as
+such it makes no sense to traverse further as it would make no change
+_or_ did not make change which would have to be reverted now. Therefore
+it makes no sense to continue and this is considered an optimisation. In
+this case however the priority changed and therefore we are no longer
+highest one.
+Is this the only case that causes this? I'm wondering if adding and
+removing is not effected by this, couldn't we just make the whole walk
+in this priority-change case and on every boost?
+
+>              It runs ahead of real-time tasks of priority 21 to 49
+> meanwhile.
+
+That last sentence is a bit odd and could be probably removed. It runs
+at priority 50 which means above everything <= 50. The scheduler will
+not switch to another task a priority 50 or 20. Not sure why this is
+explained in great detail and pointing out 21 to 49.
+
+> Fix this by removing that check. The next check still stops the walk
+> when the waiter of the owner on the next lock already has the owner's
+> priority. Then there is nothing to pass on.
+
+So the commit in Fixes: seems to have the same logic. That part  was
+reworked in commit 67792e2cabadb ("rtmutex: Avoid pointless requeueing
+in the deadlock detection chain walk") it points out it as an
+optimisation to not follow the whole lockchain if it makes no sense from
+priority point of view.
+
+> With deadlock detection on, the check only stopped the requeueing for
+> the rest of the walk. The walk now requeues there too.
 > 
-> Fixes: 27b9ecc7a9ba ("regulator: Add of_regulator_bulk_get_all")
-> Closes: https://sashiko.dev/#/bug/linux-626e95b1-6ae0-438b-95b4-b7a96b2fd27e
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/regulator/of_regulator.c | 3 +++
->  1 file changed, 3 insertions(+)
+> The case top_waiter_moves of futex_lock_pi_inherit fails without this
+> patch and passes with it, with and without PREEMPT_RT.
 >
-> diff --git a/drivers/regulator/of_regulator.c b/drivers/regulator/of_regulator.c
-> index 81d4f8b6458b..0a316ccefaa9 100644
-> --- a/drivers/regulator/of_regulator.c
-> +++ b/drivers/regulator/of_regulator.c
-> @@ -947,6 +947,9 @@ int of_regulator_bulk_get_all(struct device *dev, struct device_node *np,
->  	char *names;
->  	int i, n = 0, ret;
->  
-> +	if (!np)
-> +		return 0;
+> The Sashiko AI review of a series on SCHED_DEADLINE found this bug.
+> 
+> Fixes: 23f78d4a03c5 ("[PATCH] pi-futex: rt mutex core")
+> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+> Cc: stable@vger.kernel.org
 
-We need to initialise np, on success the consumer owns it and should
-free it but with this change it's just an uninitialised value.
-
--- 
-Mark Brown <broonie@kernel.org>
+Sebastian
