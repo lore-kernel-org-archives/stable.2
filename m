@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933266;
-	b=ONl5OjYZaf4TGyqFzEIfX0FJgGT4J6sq79czrM/xAwqsUrKcmvPbGpERH8fYqJ29fnr6
-	 36TryiiBtLtOsleQsQCd4m8Zorh5PRNMHLgD7A48PJ1rUV2xvSNdVZspdeuw8l0i6Q8d9
-	 eoeldg0AurAVXnmLxKzkO1j8d+rKXRk3E5UDd/U0mdzW0ptChIBgFXav40S6U1mHTISI/
-	 bZ1gFq7E9YZYMTmgW6D+msltxQCGmGaN8mFjtK8tpqGgD+uKiLF2Y9EhwcCLqmCcNAM/P
-	 1LdzbVIdHKdCfLxtRr+RRMFH3FIxwbSargob3OXvmh/R+TCU802L/nZPxqYpxKzOnKA==
+	t=1796933273;
+	b=q02cohKuAMQ7ewxzFMVc4UPP+wF1gkJFcM+F18C+Dsc7G0EGX4At9cGZFXBZgdTE+6M+
+	 mWAULuCH7WCZp51vRrHLb5arrd8IW+HAITBpV45Tgn4/Ga9QVASaJzb4t65mYI1aYYBin
+	 PBCBF6qUuM2yFm2oIGed92JAu69jCtGb2++oxG9g6253l9ooFE5dr7AYJZWHT2P93G4q/
+	 7smPjbdS+LUgcvxDwxNJlpxdxsNwEs1nz0PoNfimYCXIiG5yXeckVHUEM1FdTbLcDHL2d
+	 OVbxyUiYatj8OsH/uhhRZxmrfJbsAc7YzAazWxYZod0KpYr56gQaM/Fo7jNgXyu6ctA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933273;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MPLlaOBx7/msvNmu4GV5LiTOBqlZEENRpY4YeC9p/Gw=;
-	b=rjJGBNuSkH9cugcYIkvMOZkI7LWGpF7wKrUECJAnhoRVV994ei8z34mGTYhMZ+CYtAjx
-	 NwjgKDFUQCOMebX+mSrnMnYp58mHre60ksWxy4qMgVpeNruYyAFHQDIMAc38saDzeLOhT
-	 /gOxR1A7mWIxkQosL3YEIeqTIoupfxDfM3t7elmX4nLihcUuMziyP9x8DutoHZ2siKa33
-	 pdi+g0tNs2JC/MmpNw7D24gCejhwQNgzOSd7bbqyEYTAJ7CFVIQ53o6ImbPGwFmQZLNwI
-	 pGvR9jewbIdA3gRSAsy8+oVAcM4Or+mxx52eoMWwocg7KyK01KsloXhK1pQlqQyHmWA==
+	bh=siGPB/DclfTTuQEc6LRTMgAqLN1ZE6KH4reROPaX1/k=;
+	b=fVrpCVNiXd8TWrcI3RFP1DQN5ZKUT5rlx4jBRMzKHpTwLGawfjPSY+/JQ7R61dcTmKn+
+	 ZTAXSKB47D04M3uO8KlcAAk5mamjz8uuEJFcoxoAob9LsjA8LZI6JYCXdSoALQqSwiKVu
+	 hgv5ELXQuJXc1NkXfifK/nzv8sgULKliJyfuJJt5kVimzdtMeam4W7wH3DTZ5VUY47dF9
+	 DYSQPQi1pHkwpkTy4nSGLnxFi84xr9kP8zGCvZZHwFy95c8psHxa5/EsOEKT1hlTRy1Bx
+	 dM8W554FhoHRSv7zVGUuaky1ScMwQSKYtfEf0rqmkCvHiB/PXXNu/O8K8TDm5jX1FnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1Tuj+rO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVAxbF08;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736B5606A33A;
-	Thu, 10 Dec 2026 20:07:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B36B6606A680;
+	Thu, 10 Dec 2026 20:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1Tuj+rO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D2111F00A07;
-	Thu, 10 Dec 2026 20:07:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVAxbF08
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 837121F00936;
+	Thu, 10 Dec 2026 20:07:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933266;
-	bh=MPLlaOBx7/msvNmu4GV5LiTOBqlZEENRpY4YeC9p/Gw=;
+	s=k20260515; t=1796933273;
+	bh=siGPB/DclfTTuQEc6LRTMgAqLN1ZE6KH4reROPaX1/k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o1Tuj+rOF6Yo5eCluUWqx69D90CSTVSCdWslEbkHcUROBxDETsyMzmQzOwLFcyOuO
-	 dOe9FgewzVJDYThtj+jdVWm2AUveMFlmasor1V2UhaqDDkSQRN+RlZo8fCdXJt6sbq
-	 ROC8SCIeiH+J/J8STI+MvHRRNq8b55GeZk139gOdsJ2Kb7ydxspuPbUhrWKc8r1iit
-	 sUKJ2Ckjh3IHdea632o8F2JvfFoZqrcMzfK2SwwLLWQYo1bn2qd4ihF2Odww0cd23Z
-	 xcYurmnJUUCFtNfkgnHnyk1Ok892k7QDfB5vLYtTeHYagZmTWliTkFx+KvnPVgK7A9
-	 lVgrdi90eCjyg==
+	b=mVAxbF08ykSSFUxYoIxbEOZnjUYU7DL81xeZ1pnoiPmZ2lG4VgCdZaXCxJLnKgtbV
+	 K2LQVxkh6OaBgmDhl8JIR7p1lcm1S42AMyLLpi3eILMVfOn92vEFbXyYansqZh2Nhc
+	 WAOJFEW6oLH1IWoEMQyP9Ry4sR+RFE4ZWn5JeeWyVamZeBBoXT2h7l2mgmniLYraa5
+	 R2k9xNq/2pNltqSP/nmKNhQbntdl/IzCNLGlP817szlsTLMah9wl5M4dGfvd4UH3m5
+	 MOElFlznA2i8okoNaqhJQUUTYD0Su5krYRpf0D11SAOEuN+0CAVPYMCAuEUnmhpKGO
+	 dsS0OQgTVeqnA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Frank Li <Frank.Li@kernel.org>,
+	Kees Cook <kees+treewide@kernel.org>,
 	Raju Rangoju <Raju.Rangoju@amd.com>,
 	Philipp Stanner <pstanner@redhat.com>,
 	dmaengine@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Frank Li <Frank.Li@nxp.com>
-Subject: [RESEND v2 02/11] dmaengine: ae4dma: Let the pending work exit before cancelling it
-Date: Thu, 10 Dec 2026 20:06:04 +0000
-Message-ID: <20261210200719.3541000-3-lee@kernel.org>
+Subject: [RESEND v2 03/11] dmaengine: ae4dma: Unregister DMA engine in ae4_pci_remove()
+Date: Thu, 10 Dec 2026 20:06:05 +0000
+Message-ID: <20261210200719.3541000-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210200719.3541000-1-lee@kernel.org>
 References: <20261210200719.3541000-1-lee@kernel.org>
@@ -67,18 +68,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ae4_pending_work() loops forever waiting for interrupts, so it never
-returns once it has started running, which it does 100us after probe.
-ae4_destroy_work() calls cancel_delayed_work_sync() on it, which waits
-for the running work to finish and therefore blocks indefinitely,
-hanging device removal and, once the work has started, the probe error
-path in ae4_core_init().
+ae4_core_init() registers the DMA device and creates the descriptor slab
+cache via pt_dmaengine_register(), but ae4_pci_remove() never undoes
+either, leaking the descriptor cache and leaving a dangling DMA device
+registered after device removal.
 
-Add a per-queue stop flag that ae4_destroy_work() sets, then wake the
-queue's wait queue so that the work leaves its loop before it is
-cancelled and its workqueue destroyed.
+Unregister the DMA device first, so that no channels remain available to
+clients, then stop the per-queue completion work, which may still free
+descriptors into the cache, and only then destroy the descriptor cache.
+pt_dmaengine_unregister() is open-coded here because it destroys the
+cache immediately after unregistering, before the completion work has
+been stopped.
 
-Fixes: 90a30e268d9b ("dmaengine: ae4dma: Add AMD ae4dma controller driver")
+Unregistering the DMA device also removes the ptdma debugfs entries,
+which were previously left behind after removal, pointing at freed
+device data.
+
+Fixes: 98f5a4432622 ("dmaengine: ae4dma: Register AE4DMA using pt_dmaengine_register")
+Closes: https://sashiko.dev/#/bug/linux-10d41112-e133-4bc5-8e53-b3e96592c70d
 Cc: stable@vger.kernel.org
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Acked-by: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
@@ -87,51 +94,28 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 
 RESEND:
  - Collect Reviewed-by from Frank Li and Acked-by from Basavaraj Natikar
- drivers/dma/amd/ae4dma/ae4dma-dev.c | 8 ++++++++
- drivers/dma/amd/ae4dma/ae4dma.h     | 1 +
- 2 files changed, 9 insertions(+)
+ drivers/dma/amd/ae4dma/ae4dma-pci.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/dma/amd/ae4dma/ae4dma-dev.c b/drivers/dma/amd/ae4dma/ae4dma-dev.c
-index 8de3bef41b58..be86188da16c 100644
---- a/drivers/dma/amd/ae4dma/ae4dma-dev.c
-+++ b/drivers/dma/amd/ae4dma/ae4dma-dev.c
-@@ -23,9 +23,13 @@ static void ae4_pending_work(struct work_struct *work)
+diff --git a/drivers/dma/amd/ae4dma/ae4dma-pci.c b/drivers/dma/amd/ae4dma/ae4dma-pci.c
+index 8ca34d4457cc..53a667ac9474 100644
+--- a/drivers/dma/amd/ae4dma/ae4dma-pci.c
++++ b/drivers/dma/amd/ae4dma/ae4dma-pci.c
+@@ -131,8 +131,14 @@ static int ae4_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ static void ae4_pci_remove(struct pci_dev *pdev)
+ {
+ 	struct ae4_device *ae4 = dev_get_drvdata(&pdev->dev);
++	struct pt_device *pt = &ae4->pt;
  
- 	for (;;) {
- 		wait_event_interruptible(ae4cmd_q->q_w,
-+					 READ_ONCE(ae4cmd_q->stop) ||
- 					 ((atomic64_read(&ae4cmd_q->done_cnt)) <
- 					   atomic64_read(&ae4cmd_q->intr_cnt)));
- 
-+		if (READ_ONCE(ae4cmd_q->stop))
-+			break;
++	dma_async_device_unregister(&pt->dma_dev);
 +
- 		atomic64_inc(&ae4cmd_q->done_cnt);
- 
- 		mutex_lock(&ae4cmd_q->cmd_lock);
-@@ -81,6 +85,10 @@ void ae4_destroy_work(struct ae4_device *ae4)
- 		if (!ae4cmd_q->pws)
- 			break;
- 
-+		/* Make ae4_pending_work() leave its loop so that it can be cancelled */
-+		WRITE_ONCE(ae4cmd_q->stop, true);
-+		wake_up(&ae4cmd_q->q_w);
++	/* Completion processing frees descriptors into the cache, so stop it first */
+ 	ae4_destroy_work(ae4);
++	kmem_cache_destroy(pt->dma_desc_cache);
 +
- 		cancel_delayed_work_sync(&ae4cmd_q->p_work);
- 		destroy_workqueue(ae4cmd_q->pws);
- 	}
-diff --git a/drivers/dma/amd/ae4dma/ae4dma.h b/drivers/dma/amd/ae4dma/ae4dma.h
-index 57f6048726bb..affb1d7d9d7d 100644
---- a/drivers/dma/amd/ae4dma/ae4dma.h
-+++ b/drivers/dma/amd/ae4dma/ae4dma.h
-@@ -60,6 +60,7 @@ struct ae4_cmd_queue {
- 	u32 dridx;
- 	u32 tail_wi;
- 	u32 id;
-+	bool stop;
- };
+ 	ae4_deinit(ae4);
+ }
  
- union dwou {
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
