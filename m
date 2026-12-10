@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796913830;
-	b=sf5ue8HO21czgZPA7QPMVBmgZpP7879BWF/kZDUaTkCfhXdo2UX3PMnFOxFE2TI3sHEo
-	 qXDkjeCfUkBcEosjvu4DLQ7La1noLp7sSC5u397UNqXvP+Z5TzUm6LkgWeGP5p04lJSqQ
-	 DuZXcqEH0uNgShP5QxHl/KUqbNBwfPcFWJguCDcdA0II644RvwnFFQ04JXoCSXLfTL7IR
-	 HUHdf8yuRms5hXNzsoMCLXyGOq5a43gg/pQV8xnPYC1a7+H5XnIYMMj6cRvadCx9P9fhF
-	 TI2sUhHQ6lzMgenQDVX+ZLELJOJ/0eOZsJx16BUa/wXoVDoHOsX6zCRuCgSWYnxTPlA==
+	b=QI3k0kP4TfvDoTkjrQN01BAQyy1czkPfX8UKev0rSZHpGMyXlPS+O7O1wj2T8XafhR1/
+	 ngwocWw8+Vo2Hvhy1wun1GJEPkOm4nqSLjNFpPdbGSFGOg051Du6JQSfbbIJb0oCgyH7a
+	 L14UJH0qXk59SlvqpAfBCfi+qe1s6wiAWBBrq8FgsRGUAZ9jnRIhNwfISHUAjbiRfGz30
+	 ey9Ztk0RRv94T177nbh4Qnhg/GXdPyqglKVn8Od56WUptOTqVQE3pxjl9rwA4tYNu0coT
+	 HQMtuLw5Y+XhMiTXKiHVynlMZfousBQfaewV9yrBAZmjWff1Sul2z2rJa3G7TAaiZiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796913830;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Svd3z5TJgokWCmCh0mG5izswp8gFMVL2MoupieHQ/fw=;
-	b=oT8dsrmEDBuXP7s4QFjUybxKgg66SuqYposJtIg6uMHcFTcIai+N/W49890hquOykYcz
-	 vSVSSCGycqds5GfetpXbfLcHdLceqTqLp1nHoT3tlfyWTFK4JfFF5evqs4IW/LFKacks0
-	 a/J4312HaUItQecB99wUgCVyLXu3zrO+o5XMYyr60oErdytJ8kOX9OsNvVVzvgzbZwUf0
-	 5lGlp9bDp4lJiYPIIJj1OBsWFjfZrZ3j/D7BAu61q8yOeu+s1Wk2GQKEtrqMUlBNzXcqo
-	 v9wwyCBGHdSDwopFebBPyqPC3/Ir4Kj2MPwxqW8Ur0XOJTYmTVkvxWBruxy7wKabPbQ==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=nPxFyk6PtME530eolUWJLcmADZvMRXteS5g2d21YtUc=;
+	b=4/nTtEHVa//qB+ZYRxJczpwhQzFAMTICz5SV0nuW2TrXcU6PrWjQ+4ssPoayef3e+7vj
+	 sft3vVrS9pUNLcbVIwMyWWqHucCRlpv/c64+ozj1ZIsIBkkUEnF3uiI87GxKvbhw6p7ba
+	 XHe0riQLTwVRYyeVzK68zJn2XTTYOfsPYOuMJ/Ye1Iz2GbEc8cY4nz/hnG8+6JqB04cpS
+	 R+EMzMLSyKePEEONOnRRs0T1WeVloK80fcVrx3vNX3lr+t0wkvCZZaKref8SkB5YA8qfk
+	 jZVcHVoQz7EYUErTPVs1ebQY3AMUhwZuWtt6ZKVzzmNXmF9gPZ+7cxRKb9TnP7NNgpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyxzvOS6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W9aBgMDd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D03606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 14:43:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 866CC606A32E;
+	Thu, 10 Dec 2026 14:43:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyxzvOS6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AC7D1F00A06;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W9aBgMDd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBE011F00936;
 	Thu, 10 Dec 2026 14:43:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796913830;
-	bh=Svd3z5TJgokWCmCh0mG5izswp8gFMVL2MoupieHQ/fw=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796913830;
+	bh=nPxFyk6PtME530eolUWJLcmADZvMRXteS5g2d21YtUc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OyxzvOS60pYjxC1NvPVX+33DbOstwcHN+EsKqEBFsTRoVZEz+nc4sgL6bUfYeAkms
-	 YttSukGP5la3bqkveM1E9dEdkbKg4oznESbT3qs1PChCJ5j9BldZgZpBc4APJgrH6W
-	 c7xk3VNMnWXNPf2ifFunxDZEse9RnswHbe/W5gt98X6e7erp/A96zRyPzvLq6vaT5l
-	 fwt3+DruUa+6o21wqeMPXhvXWrCFv6R5NBsaIuvcldf4D976+H0EfmLogyIV32V50j
-	 jtCy2fQV97uvMA3xVgixq3mD2eTgfuoFOhFUTZxFUoX5lGgZxG19tNoIdoJM+2Lael
-	 g10GO7DAqWnlA==
-From: Sasha Levin <sashal@kernel.org>
+	b=W9aBgMDdeNZN51Rh1chOacm83q0wBeUALbzO3FxHv1ie05KSjSu+KsDTNhqkZmjHC
+	 y/n19NhKbCeeBmuA6eWzl9ErKLkKDY2FghFzzhf8q/k/ucmXm7CvLgTXzOsqL1ns2Q
+	 mL2ojfzk/sjOXPNRx7v6PLGOUqeRxiFahWGhVzeQ=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	syzbot+1faa12be48036b80e416@syzkaller.appspotmail.com,
-	Steven Rostedt <rostedt@goodmis.org>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+	Melissa Wen <mwen@igalia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] tracing/filters: Use atomic bitops and READ_ONCE() for trace_event_file::flags
-Date: Thu, 10 Dec 2026 09:43:47 -0500
-Message-ID: <20261210144248.2998459-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121041-venture-chastity-cbb2@gregkh>
-References: <2026121041-venture-chastity-cbb2@gregkh>
+Subject: [PATCH 6.12 050/592] drm/vc4: Use DMA Resv to implement VC4 wait BO IOCTL
+Date: Thu, 10 Dec 2026 14:32:01 +0100
+Message-ID: <20261210134033.618686290@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+References: <20261210134032.263532301@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,213 +62,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 86020484c0cf36a72ab998274d051f9a14ff4f40 ]
+------------------
 
-syzbot reported a KCSAN data race on struct trace_event_file::flags
-between filter_disable() and __trace_trigger_soft_disabled():
+From: Maíra Canal <mcanal@igalia.com>
 
-  BUG: KCSAN: data-race in __trace_trigger_soft_disabled /
-  apply_subsystem_event_filter
+[ Upstream commit 21bd85f82ec20ddfc65ae999f49356c86fb68a8d ]
 
-  write to 0xffff888100172888 of 8 bytes by task 5433 on cpu 0:
-   filter_disable [inline]
-   process_system_preds [inline]
-   create_system_filter [inline]
-   apply_subsystem_event_filter+0x28f/0xcd0
-   subsystem_filter_write+0x79/0xd0
+Since the BOs used by VC4 have DMA Reservation Objects attached to
+them, waiting for seqnos to check BO availability is unnecessary.
+Instead, `drm_gem_dma_resv_wait()` can be used.
 
-  read to 0xffff888100172888 of 8 bytes by task 5440 on cpu 1:
-   __trace_trigger_soft_disabled+0x20/0x1a0
-   trace_trigger_soft_disabled [inline]
-
-filter_disable() and event_set_filtered_flag() update
-EVENT_FILE_FL_FILTERED using non-atomic read-modify-write operations on
-file->flags and compare old_flags != file->flags to decide whether to
-call trace_buffered_event_disable() / trace_buffered_event_enable().
-
-Because other bits in file->flags (such as
-EVENT_FILE_FL_SOFT_DISABLED_BIT from event enable/disable triggers) can
-be modified concurrently without event_mutex using atomic bitops, the
-non-atomic RMW can lose concurrent bit updates or misdetect a flag
-transition and unbalance the buffered event refcount.
-
-Use test_and_clear_bit() / test_and_set_bit() on
-EVENT_FILE_FL_FILTERED_BIT in filter_disable() and
-event_set_filtered_flag(), and use READ_ONCE() / test_bit() for lockless
-readers of file->flags in the trace event fast paths.
-
-CC: stable@vger.kernel.org
-Link: https://patch.msgid.link/179533184612.139632.4029978219979965754.stgit@devnote2
-Reported-by: syzbot+1faa12be48036b80e416@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6b0234dc.44b41460.34b83f.0019.GAE@google.com
-Fixes: 0fc1b09ff1ff ("tracing: Use temp buffer when filtering events")
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-[ sashal: Kept the test_bit() check in the void event_enable_count_trigger() callback and used a bare return instead of returning false. ]
+Signed-off-by: Maíra Canal <mcanal@igalia.com>
+Reviewed-by: Melissa Wen <mwen@igalia.com>
+Link: https://patchwork.freedesktop.org/patch/msgid/20241220134204.634577-3-mcanal@igalia.com
+Stable-dep-of: 43b85636ea0d ("drm/vc4: Drop BO usecnt before releasing the old FB")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/trace_events.h        |  2 +-
- kernel/trace/trace.c                |  7 ++++---
- kernel/trace/trace.h                | 18 ++++++++++--------
- kernel/trace/trace_events.c         |  2 +-
- kernel/trace/trace_events_filter.c  | 12 ++----------
- kernel/trace/trace_events_trigger.c |  5 +++--
- 6 files changed, 21 insertions(+), 25 deletions(-)
+ drivers/gpu/drm/vc4/vc4_gem.c | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
-diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-index 4035cb4503560..befba7334f5af 100644
---- a/include/linux/trace_events.h
-+++ b/include/linux/trace_events.h
-@@ -764,7 +764,7 @@ bool __trace_trigger_soft_disabled(struct trace_event_file *file);
- static __always_inline bool
- trace_trigger_soft_disabled(struct trace_event_file *file)
- {
--	unsigned long eflags = file->flags;
-+	unsigned long eflags = READ_ONCE(file->flags);
+diff --git a/drivers/gpu/drm/vc4/vc4_gem.c b/drivers/gpu/drm/vc4/vc4_gem.c
+index 663426844d16e..c2977adfbbc03 100644
+--- a/drivers/gpu/drm/vc4/vc4_gem.c
++++ b/drivers/gpu/drm/vc4/vc4_gem.c
+@@ -1112,8 +1112,10 @@ vc4_wait_bo_ioctl(struct drm_device *dev, void *data,
+ 	struct vc4_dev *vc4 = to_vc4_dev(dev);
+ 	int ret;
+ 	struct drm_vc4_wait_bo *args = data;
+-	struct drm_gem_object *gem_obj;
+-	struct vc4_bo *bo;
++	unsigned long timeout_jiffies =
++		usecs_to_jiffies(div_u64(args->timeout_ns, 1000));
++	ktime_t start = ktime_get();
++	u64 delta_ns;
  
- 	if (likely(!(eflags & (EVENT_FILE_FL_TRIGGER_MODE |
- 			       EVENT_FILE_FL_SOFT_DISABLED |
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index d819cc25a1eda..5694943378967 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -2849,7 +2849,8 @@ trace_event_buffer_lock_reserve(struct trace_buffer **current_rb,
- 	*current_rb = tr->array_buffer.buffer;
+ 	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
+ 		return -ENODEV;
+@@ -1121,17 +1123,18 @@ vc4_wait_bo_ioctl(struct drm_device *dev, void *data,
+ 	if (args->pad != 0)
+ 		return -EINVAL;
  
- 	if (!tr->no_filter_buffering_ref &&
--	    (trace_file->flags & (EVENT_FILE_FL_SOFT_DISABLED | EVENT_FILE_FL_FILTERED))) {
-+	    (READ_ONCE(trace_file->flags) &
-+	     (EVENT_FILE_FL_SOFT_DISABLED | EVENT_FILE_FL_FILTERED))) {
- 		preempt_disable_notrace();
- 		/*
- 		 * Filtering is on, so try to use the per cpu buffer first.
-@@ -2910,7 +2911,7 @@ trace_event_buffer_lock_reserve(struct trace_buffer **current_rb,
- 	 * to store the trace event for the trigger to use. It's recursive
- 	 * safe and will not be recorded anywhere.
- 	 */
--	if (!entry && trace_file->flags & EVENT_FILE_FL_TRIGGER_COND) {
-+	if (!entry && (READ_ONCE(trace_file->flags) & EVENT_FILE_FL_TRIGGER_COND)) {
- 		*current_rb = temp_buffer;
- 		entry = __trace_buffer_lock_reserve(*current_rb, type, len,
- 						    trace_ctx);
-@@ -2941,7 +2942,7 @@ static void output_printk(struct trace_event_buffer *fbuffer)
+-	gem_obj = drm_gem_object_lookup(file_priv, args->handle);
+-	if (!gem_obj) {
+-		DRM_DEBUG("Failed to look up GEM BO %d\n", args->handle);
+-		return -EINVAL;
+-	}
+-	bo = to_vc4_bo(gem_obj);
++	ret = drm_gem_dma_resv_wait(file_priv, args->handle,
++				    true, timeout_jiffies);
  
- 	file = fbuffer->trace_file;
- 	if (test_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags) ||
--	    (unlikely(file->flags & EVENT_FILE_FL_FILTERED) &&
-+	    (unlikely(test_bit(EVENT_FILE_FL_FILTERED_BIT, &file->flags)) &&
- 	     !filter_match_preds(file->filter, fbuffer->entry)))
- 		return;
+-	ret = vc4_wait_for_seqno_ioctl_helper(dev, bo->seqno,
+-					      &args->timeout_ns);
++	/* Decrement the user's timeout, in case we got interrupted
++	 * such that the ioctl will be restarted.
++	 */
++	delta_ns = ktime_to_ns(ktime_sub(ktime_get(), start));
++	if (delta_ns < args->timeout_ns)
++		args->timeout_ns -= delta_ns;
++	else
++		args->timeout_ns = 0;
  
-diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-index 935d9077d71a1..8d68f0ddf9e5e 100644
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -1422,24 +1422,26 @@ __event_trigger_test_discard(struct trace_event_file *file,
- 			     void *entry,
- 			     enum event_trigger_type *tt)
- {
--	unsigned long eflags = file->flags;
-+	unsigned long eflags = READ_ONCE(file->flags);
- 
--	if (eflags & EVENT_FILE_FL_TRIGGER_COND)
-+	if (eflags & EVENT_FILE_FL_TRIGGER_COND) {
- 		*tt = event_triggers_call(file, buffer, entry, event);
-+		eflags = READ_ONCE(file->flags);
-+	}
- 
--	if (likely(!(file->flags & (EVENT_FILE_FL_SOFT_DISABLED |
--				    EVENT_FILE_FL_FILTERED |
--				    EVENT_FILE_FL_PID_FILTER))))
-+	if (likely(!(eflags & (EVENT_FILE_FL_SOFT_DISABLED |
-+			       EVENT_FILE_FL_FILTERED |
-+			       EVENT_FILE_FL_PID_FILTER))))
- 		return false;
- 
--	if (file->flags & EVENT_FILE_FL_SOFT_DISABLED)
-+	if (eflags & EVENT_FILE_FL_SOFT_DISABLED)
- 		goto discard;
- 
--	if (file->flags & EVENT_FILE_FL_FILTERED &&
-+	if (eflags & EVENT_FILE_FL_FILTERED &&
- 	    !filter_match_preds(file->filter, entry))
- 		goto discard;
- 
--	if ((file->flags & EVENT_FILE_FL_PID_FILTER) &&
-+	if ((eflags & EVENT_FILE_FL_PID_FILTER) &&
- 	    trace_event_ignore_this_pid(file))
- 		goto discard;
- 
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index 5e33b0c34f48b..12070183f9327 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -644,7 +644,7 @@ void *trace_event_buffer_reserve(struct trace_event_buffer *fbuffer,
- {
- 	struct trace_event_call *event_call = trace_file->event_call;
- 
--	if ((trace_file->flags & EVENT_FILE_FL_PID_FILTER) &&
-+	if (test_bit(EVENT_FILE_FL_PID_FILTER_BIT, &trace_file->flags) &&
- 	    trace_event_ignore_this_pid(trace_file))
- 		return NULL;
- 
-diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index 2771dec9cc2e3..e7cdef7ce8a67 100644
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -1338,11 +1338,7 @@ static void free_prog(struct event_filter *filter)
- 
- static void filter_disable(struct trace_event_file *file)
- {
--	unsigned long old_flags = file->flags;
--
--	file->flags &= ~EVENT_FILE_FL_FILTERED;
--
--	if (old_flags != file->flags)
-+	if (test_and_clear_bit(EVENT_FILE_FL_FILTERED_BIT, &file->flags))
- 		trace_buffered_event_disable();
+-	drm_gem_object_put(gem_obj);
+ 	return ret;
  }
  
-@@ -2171,11 +2167,7 @@ static int process_preds(struct trace_event_call *call,
- 
- static inline void event_set_filtered_flag(struct trace_event_file *file)
- {
--	unsigned long old_flags = file->flags;
--
--	file->flags |= EVENT_FILE_FL_FILTERED;
--
--	if (old_flags != file->flags)
-+	if (!test_and_set_bit(EVENT_FILE_FL_FILTERED_BIT, &file->flags))
- 		trace_buffered_event_enable();
- }
- 
-diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
-index 304ad15c8866b..7461a1883f57d 100644
---- a/kernel/trace/trace_events_trigger.c
-+++ b/kernel/trace/trace_events_trigger.c
-@@ -91,7 +91,7 @@ EXPORT_SYMBOL_GPL(event_triggers_call);
- 
- bool __trace_trigger_soft_disabled(struct trace_event_file *file)
- {
--	unsigned long eflags = file->flags;
-+	unsigned long eflags = READ_ONCE(file->flags);
- 
- 	if (eflags & EVENT_FILE_FL_TRIGGER_MODE)
- 		event_triggers_call(file, NULL, NULL, NULL);
-@@ -1659,7 +1659,8 @@ event_enable_count_trigger(struct event_trigger_data *data,
- 		return;
- 
- 	/* Skip if the event is in a state we want to switch to */
--	if (enable_data->enable == !(enable_data->file->flags & EVENT_FILE_FL_SOFT_DISABLED))
-+	if (enable_data->enable == !test_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT,
-+					     &enable_data->file->flags))
- 		return;
- 
- 	if (data->count != -1)
 -- 
 2.53.0
+
+
 
