@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939144;
-	b=L3fwdGvkFNQb3DtLqUlbh/eeBbirpJgPm0eqnTpCobFi1niQIwuljCqqxibxgHuaEmhd
-	 SFfV+eWc+WVoUvhdJ74C+qDzqU0iMk/tVouycDKH/2Lyv8EEidbVEZBqpnY2BJBF/Q67P
-	 P4J0uhtmvyBNkQUTtyQqxCPNlji8ORukFWj4HNzdTr5G/88x1/jPfYqciU2VPzd3sjpjj
-	 m3n+OMPz5JcfgfcAPZiUaTnl/7jZJhytiMuNlJylw0Ndkthu+n9+FiIuXCgD5CwJ0Uur0
-	 wr3TtCCPekVoLRURTXPFcT4uqq2KUughP+effg5hHffedQoOmo1L1hgnhOJiNGAs5dg==
+	t=1796939154;
+	b=qaDvhq/HEc+1HNo1IbR3I3Y9giOZDl9IZH+4OtHEkarN5JRcl5ZS3nzQfg+qtyinSzQ1
+	 IiVR1bTkoOm14VNolcxSi0V+91zX+pI9W91jghxg6obl65AxPhLCwfA/uXyxsBFKIIy4v
+	 445swKWOcn78KiaxW4XqJSDriUJBsjaG65VrE3R/MzLM9AWlkUbZY2TUSGTVJditp6eU6
+	 lINKzgRub/ice0fa3qO3tzFUv3ZHSiKgX7dnAV+dWbEpcbZxXnoG1GC4DC4L/vR1NiJ38
+	 hnPPBOBEGDfir9X1Jrig3A+fsbAb7F4xHUSiM5DXRZ3NX2wmLpTwsIl7qdoBvQNcF5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939144;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=SswdvTodPwRyIxhQj1u3BZK7M4RFKH7sIhC9dQL2yF0=;
-	b=fHLuqkV7qCtm3C/UnoSUrI2MPxkL5GtEsY/7Iw19rySDHrRxpclPv28Z0HGRouHn8Pw3
-	 OdWq/xo6ZCOJEjyoOFyGE4OJf277dibDI7m8dPopgmzNazHP79ASyU4rYXagabl/Mr2tl
-	 GIL68LLAe15DKCHr/JtgM7V+IyFfMucXZxPCnOGOOm0d5P2uV0zK04o1yRAJ7645+Hywy
-	 Ip9IEpCKHf6k5Vry5P5re3A9TN9oWZ1qVFCQjdqLXrG+cY1RnQ1ZGzChMjaz7zAT0j1Vx
-	 fgUHjT2MC3yhQo244ury+/MPH2vK2EwA3iJ2hj0vb2d5qGRQbweWqEeNmtjMVLStCBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939154;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FpvhUSwB/sGeW6F/qMT8lY6vRgc7uXB5BTP4sGQ4pWY=;
+	b=ofIAhj/YUH7X8XOnktQS4BabPflYdF/TmvGyBge+YRkGTMihoQbf0yGOSFqFngINlY2P
+	 t77SlOjNryaBnB8gn/swI7VqBDq1r/VjddrfzzAA0fIcEUYghr0JrZBRB62a+1SLAhR2F
+	 3aCvVGddG0P4LZy76UpviCBE0q2ozmxu2aPU265bd43rRoEzhGH23TtBS1rkJUStlJI2z
+	 H+8ufELpS8Fy5sGmshQUzwSaRbcEI8gs/gxbr4PQ+s5wwIto+0ox1z/bdFAC3e/CVSYMB
+	 rAJshBuxmttJImHm8mTNP6kxevYxnwf0hKJ7ET9+r2CDnsVjKIIE5NNduhm4/ZOgZFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bNUeTCxL;
-	arc=none smtp.remote-ip=91.218.175.134
-Received: from mta0.migadu.com (out-134.mta0.migadu.com [91.218.175.134])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=As5PpZnv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F089606A334
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 21:45:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F089606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A1378606A31A;
+	Thu, 10 Dec 2026 21:45:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bNUeTCxL
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=KAROT+RjNSNi6BaZluoAfHdszz8ODeiHYf+q5ttjN70=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796939141; v=1; x=1797543941;
- b=bNUeTCxLEHn2ct2BLLGlXsiqji4p7JXKlY3n0umu2wN+eiAlSUEYLfSaLbk/EmDQ59exZyjN
- bQ1r6th6tjDRO9TMI0mYzuAR8+hd6gKh1YNT+fgurToZGePllWr4qE0mt3zUYr3UtArkMukMkln
- 0JpMMLdO0qFWqIwR7CMsaLLc=
-X-Envelope-To: stable@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 813392ceb43dd5b7;
-	Thu, 10 Dec 2026 21:45:38 +0000
-X-Mizu-Trace-ID: 813392ceb43dd5b7
-X-Migadu-Flow: FLOW_OUT
-From: Atish Patra <atish.patra@linux.dev>
-Date: Thu, 10 Dec 2026 13:45:29 -0800
-Subject: [PATCH v2] KVM: arm64: Skip deferred TLB invalidation for empty
- unmaps
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=As5PpZnv
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B4AAC1F0092B;
+	Thu, 10 Dec 2026 21:45:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796939154;
+	bh=FpvhUSwB/sGeW6F/qMT8lY6vRgc7uXB5BTP4sGQ4pWY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=As5PpZnvdWH3uxmWs/prmajt/3Gy1yhJK46BBtRQzcx0lRYxR+CdX4phM2czAEAmn
+	 8sYQHLCN+ss5GMjJcH6Iv+a1r2VGLfOyqssL0SnOI97VVVAOa+AgdTW6w/VnDFnfko
+	 tk+v8UheF697B+9NNFwX8LGjvCucJS3Z717uCclpkSdpPlVL9isnF/iodVMfJmLETP
+	 WvSUEJr+ck3JOvzw/I+ubYngN7BreBnVysOCF16/4jXwXIH5gTZ6snhm6/Wdi0dfkI
+	 TXkmCcQqZ+PaChI4vzHLEvhvwBV/hnpvMyBtvD8p5uxizAX6O44Das5TfB5f5seQbI
+	 I08dh6y+3cx7A==
+Date: Thu, 10 Dec 2026 23:45:50 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Andrii Tereshchenko <opensource@andrii.net>
+Cc: David Howells <dhowells@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] KEYS: Refund link quota in keyring_gc()
+Message-ID: <axsdjiI9i5S23_1R@kernel.org>
+References: <e4878798-3b3a-40bc-868e-951869cd5ecc@mid.andrii.net>
+ <axsbVrmWcRZN-JmJ@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,146 +59,33 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-kvm-arm64-s2-empty-unmap-tlbi-v2-1-ff10d6b582f3@meta.com>
-X-B4-Tracking: v=1; b=H4sIAHgdG2sC/4XNQQ6CMBCF4auQrh3TjkDAFfcwLEoZZKIF0tZGQ
- ri7lbh3+b/F9zbhyTF5cc024Siy53lKgadMmFFPdwLuUwuUWCqUNTyiBe1smYNHILuEFV6T1Qu
- EZ8dQVigHY6TESyGSsTga+H34tzb1yD7Mbj3uovquP1nJP3JUoKDoTEWmxqHPqbEU9NnMVrT7v
- n8AzUroVMkAAAA=
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, 
- Raghavendra Rao Ananta <rananta@google.com>, 
- Atish Patra <atish.patra@linux.dev>
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
- Atish Patra <atishp@meta.com>, stable@vger.kernel.org
-X-Mailer: b4 0.13.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axsbVrmWcRZN-JmJ@kernel.org>
 
-From: Atish Patra <atishp@meta.com>
+On Thu, Dec 10, 2026 at 11:36:26PM +0200, Jarkko Sakkinen wrote:
+> On Thu, Dec 10, 2026 at 01:21:59PM -0800, Andrii Tereshchenko wrote:
+> > keyring_gc() drops links to dead keys without giving back the
+> > KEYQUOTA_LINK_BYTES each one is charged, so the keyring's owner can run
+> > out of key quota even on an empty keyring with no links. The charge
+> > stays with the owner also when another user made the links, so a user
+> > allowed to link or write to someone else's keyring impacts that user's
+> > key quota even when no links exist anymore. Recharge the keyring for
+> > the links that assoc_array_gc() leaves.
+> > 
+> > Fixes: b2a4df200d57 ("KEYS: Expand the capacity of a keyring")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+> 
+> This sounds legit. I'll check this through once I bandwidth but only
+> now I can say that because the commit message alone is enough to
+> makes me confirmed that it is a good use of time.
+> 
+> Even in the case if the conclusions were wrong, it is a good use of
+> time.
 
-Since commit 7657ea920c54 ("KVM: arm64: Use TLBI range-based instructions
-for unmap"), kvm_pgtable_stage2_unmap() on CPUs with FEAT_TLBIRANGE and
-stage-2 FWB defers the invalidation to one range TLBI after the walk.
-But it gets issued even if the walk did not find a valid PTE.
-Before that commit and CPUs without the above features doesn't issue
-a TLBI if PTE is not cleared.
+Be free to send v2 tho (Sashiko issue)
 
-This is costly in the usecase where guest memory was never touched and
-has no stage-2 mapping. As unmapping still pays a broadcast TLBI and DSB.
-For example, a VMM that discards ballooned pages hits this for every page
-the guest has not used.
+I'll look through that once availabe at some point.
 
-Only issue the range TLBI if the walk found a valid PTE.
-
-Here are some test results On NVIDIA Grace with this patch on
-top of 7.4-rc5+(kvmarm/next). The VMs are configured with a 6GB initial
-inflated virtio-balloon and init_on_alloc was set to zero.
-
-                 kvmarm/next   patched
-  wall time       494/517 ms    345 ms
-  VMM CPU time   1.26/1.28 s    0.76 s
-  range TLBIs          98304        68
-
-Proof of regression from 7657ea920c54:
-A separate run with smaller VM compared the same tree with the range TLBI
-deferral forced off. This restore the behavior of per-leafinvalidation only
-before that commit. I added a new synthetic test inside the VM where unmap
-invoked with MADV_DONTEED before stage2 mapping can be set.
-
-                                   kvmarm/next   no deferral   patched
-  MADV_DONTNEED, never-mapped page  1.57/1.76 us    0.40 us     0.41 us
-  6 GiB balloon inflate              410/453 ms     307 ms      273 ms
-  VMM CPU time for the inflate      1.03/1.05 s     0.60 s      0.59 s
-  range TLBIs for the inflate          98304            0           0
-
-Fixes: 7657ea920c54 ("KVM: arm64: Use TLBI range-based instructions for unmap")
-Cc: stable@vger.kernel.org
-Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
-Signed-off-by: Atish Patra <atishp@meta.com>
----
-Changes in v2:
-- Add Cc: stable and data showing the regression from 7657ea920c54.
-- Collect Reviewed-by from Catalin.
-- Link to v1: https://lore.kernel.org/r/20261210-kvm-arm64-s2-empty-unmap-tlbi-v1-1-5bc8ec92fd4e@meta.com
----
- arch/arm64/kvm/hyp/pgtable.c | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
-
-diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
-index 3ae165789ba85..45bb3247312c4 100644
---- a/arch/arm64/kvm/hyp/pgtable.c
-+++ b/arch/arm64/kvm/hyp/pgtable.c
-@@ -914,11 +914,17 @@ static bool stage2_unmap_defer_tlb_flush(struct kvm_pgtable *pgt)
- 	return system_supports_tlb_range() && cpus_have_final_cap(ARM64_HAS_STAGE2_FWB);
- }
- 
-+struct stage2_unmap_data {
-+	struct kvm_pgtable	*pgt;
-+	bool			flush_required;
-+};
-+
- static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
- 				struct kvm_s2_mmu *mmu,
- 				struct kvm_pgtable_mm_ops *mm_ops)
- {
--	struct kvm_pgtable *pgt = ctx->arg;
-+	struct stage2_unmap_data *data = ctx->arg;
-+	struct kvm_pgtable *pgt = data->pgt;
- 
- 	/*
- 	 * Clear the existing PTE, and perform break-before-make if it was
-@@ -931,7 +937,9 @@ static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
- 		if (kvm_pte_table(ctx->old, ctx->level)) {
- 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
- 				     TLBI_TTL_UNKNOWN);
--		} else if (!stage2_unmap_defer_tlb_flush(pgt)) {
-+		} else if (stage2_unmap_defer_tlb_flush(pgt)) {
-+			data->flush_required = true;
-+		} else {
- 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
- 				     ctx->level);
- 		}
-@@ -1178,7 +1186,8 @@ int kvm_pgtable_stage2_annotate(struct kvm_pgtable *pgt, u64 addr, u64 size,
- static int stage2_unmap_walker(const struct kvm_pgtable_visit_ctx *ctx,
- 			       enum kvm_pgtable_walk_flags visit)
- {
--	struct kvm_pgtable *pgt = ctx->arg;
-+	struct stage2_unmap_data *data = ctx->arg;
-+	struct kvm_pgtable *pgt = data->pgt;
- 	struct kvm_s2_mmu *mmu = pgt->mmu;
- 	struct kvm_pgtable_mm_ops *mm_ops = ctx->mm_ops;
- 	kvm_pte_t *childp = NULL;
-@@ -1221,14 +1230,17 @@ static int stage2_unmap_walker(const struct kvm_pgtable_visit_ctx *ctx,
- int kvm_pgtable_stage2_unmap(struct kvm_pgtable *pgt, u64 addr, u64 size)
- {
- 	int ret;
-+	struct stage2_unmap_data data = {
-+		.pgt = pgt,
-+	};
- 	struct kvm_pgtable_walker walker = {
- 		.cb	= stage2_unmap_walker,
--		.arg	= pgt,
-+		.arg	= &data,
- 		.flags	= KVM_PGTABLE_WALK_LEAF | KVM_PGTABLE_WALK_TABLE_POST,
- 	};
- 
- 	ret = kvm_pgtable_walk(pgt, addr, size, &walker);
--	if (stage2_unmap_defer_tlb_flush(pgt))
-+	if (data.flush_required)
- 		/* Perform the deferred TLB invalidations */
- 		kvm_tlb_flush_vmid_range(pgt->mmu, addr, size);
- 
-
----
-base-commit: 2d3be14a288207e28386fccef2d5eae2dde8e082
-change-id: 20261209-kvm-arm64-s2-empty-unmap-tlbi-6820fcc00235
-
-Best regards,
--- 
-Atish Patra <atishp@meta.com>
-
+Br, Jarkko
