@@ -1,90 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899066;
-	b=YkGtavdyFGBIjhiZvFzY35JLRXuir09TGVVshivkDRV11N1IHY+VVBIMT+ALnzcPAV0C
-	 3w10RNyyTitBcApof+wiwuFyVq2XVwu1LXE6PHu33jWyq8DqPdj6PsiJmimVByh2kcyKZ
-	 ErwyVL2XBALmVjkAocv3VsU2Q2xUMXkA3+xTj1wNp8f7HIvUKNJkbJw4xYddqzSUcEdPV
-	 L44sYiM+yaP/3nJT9S6QzxgQ6PLvW6jQhzKfTJQAotQ6DJAJ3IZvgwuahEd4WaemJHWKO
-	 ki9FMi2BKZ/z1fl5RSa+66BlyuKhNdgKGqyQxHIM2p5uH+j+zdg9oAHWD10nnTlhH4Q==
+	t=1796899270;
+	b=qwHyQYfyo9abnFcnUfKnOTWBkN6ski4OBu2ARVPa8UVKXb8HMgbtIk5lpONPbx2eao01
+	 zH0TAibbEKOMIz9lCw8pxs5SNcNaCoxRBl20oauiYE1FUo5WiiOHWa4RHGJUp3KNuATrW
+	 9qfSRnNf5t1o3ISW6GO6ZuTwPaADKS6KWvnfQ1qWajJdK+41+mg7PMigo5raby6M4nAMp
+	 Na4Yk9jWYVw6MIWiIGjmQKyrFWTyy/6Ldxhbdg7y/BLUwkSXh19EjaoS+T3k9Ejk39wsn
+	 hNPrdjlz6RotJ+SeCYqr/oIK6GkMN1Sevq8/b4YqZt2+BoF12Uo6IKionCgOI3dG4SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899066;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=Y4qaFZ/aaOI63ak0SRsMrju3L4yLb77qt7eNX4fBqlk=;
-	b=xseohHw5wPdWoIUiimgt5xMRJvqs2gctjUW4rn9TP+qL+CYh75D0TiV+fq8ZAFdDPBhC
-	 d5mzzCUNxvxqIVy0Ylxe4zRWwgazrvKZMmCK5NhWSdub/+EXs/FVC4XZESQYatyd7uC+u
-	 bCXWkLwFYHcCeWVSex8JNvGqaSXn6N2atNDojKUxRSRfjbE1r3fPoTPmns3p66HvaRJEc
-	 C6KiHRduCYn1tmujTF0J16Q9fLVLboQDYS5+MgRBjvN7QW1DpQ/6+kA8auiO/x3e9ojqr
-	 ijuigVDk2ipkb4ft49INW4BSpqibiywvt5SXYXy+BUVyo8Bf8vrkvqXfc5T5k/qh5Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899270;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=qQ35rUgY+L0t+UsUF+WR3gHJBvDV6LTS2kr2aMgNA28=;
+	b=KmrBB/o7o/AhGuMoxl0NsAnHbptGhRLzjDtoktanySwsu2twlaOgr2bJWzBbAYKkaWfv
+	 u1Dn4YOydRbI2rhdvzrK1k4N1yZWK30+8DkYNLn184wdYfrwXbxVmzD8PAHY3IIb3a2tL
+	 /N8Pd40AKL4nIirIIywaXtt1p8sKwZxe06docJ6OQNODtVjLoxvBuRRFa6K7TmVXGxPNZ
+	 AZWiyM0cgX4I6Yed5nClHxq7e0K5YNDxj+WVaBZy7upABKn+MFuX/92afBcDHbvxECOqr
+	 N9aeYz+E+r2Td4V7txdEzyuoE/3oIKj77alu6yerVwjuP9UgxDrETuFQwpiG94V78iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jviz8OL+;
-	arc=none smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZJOQL98W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7453D606A339
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:37:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7453D606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B83606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:41:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jviz8OL+
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-862df509ccbso1170763a34.2
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 02:37:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796899064; x=1797503864; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Y4qaFZ/aaOI63ak0SRsMrju3L4yLb77qt7eNX4fBqlk=;
-        b=jviz8OL+IuKM579CbkbD+DC35OsrDyDoai2IL7i1TEfS0014v6he3ybpirb5Z1h5Xc
-         1AFQcw3D7eCI0GPA25rpE9x4VK6GNZL3pVR1nyUdWUB3YrJBSC9gV4fRMKWomc/gM/cT
-         pMFujO3DKndQgHyKFMzH9bQ9n9FSZoDvMBuGv8ihWHm0Q8kdOBWEeSW3oWJmzAqldvgA
-         AJmysaeLT3kPX3ZHVeR3Yn1ytwvRNWP/lFFsy1E4VDpVx2ekOJs+Dv2jEcPUc+L94dFU
-         bi89nyZvZUTQJwQ7P67FrksivrAkSmF9q46Wg16bNNQGydKmwH1Nh0McEDseGEwhecqJ
-         gPfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796899064; x=1797503864;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y4qaFZ/aaOI63ak0SRsMrju3L4yLb77qt7eNX4fBqlk=;
-        b=kZyc+rdAbkLofAB+QjhRRIBpsXb77C+gSY8QdOggko3OuWY/rOFjWHsBPFtjh8sDkA
-         u7nGXPCef/uxXrnX92rXq32kfTMT/oqtjUy9fw45WvHXT+i/88Zj+xwfI9xYvX6/0F3r
-         gzJEiEAX1bNfBBZwOCmb9C3+FBw2iYB62QAvjvD0JLYzbNk4ujz2RQOPhKJQ5sh46i6Q
-         46BLRHYeNEIJVYzemVRwHK0Eu0bEY+Oimg7eh/UX2Whs2VHs2SzdCc43Kg3EbhpMYgZn
-         uXnqwkL9Xem0/HAAEKtkuN1rHKLpjZfW80gvaHvvBSwGvTWTnBmF0q7I3ARkZJNgLx03
-         zdLw==
-X-Forwarded-Encrypted: i=1; AL+hErGyTUUr9yPLT8CQLfu9IAy4/M5mpftCrbccdJZRSQ/s26/ejqYOq9LK9FSRb/46+vY/CVlFqeg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z916QFwE3nvckolRicCSU4eAQ1Wjo3HsCYyfhWNQ7praR1m1c8U
-	9+SyjvBPGdMIxxs2aHFfxCQ4bvUvV8F+LCPjdI3FXgN4kHbZbBBLqu4Q
-X-Gm-Gg: AZFdTZfj3r/Rn/tXup8nrCthaz7MExMAO4Rp9OdKWe3JX2GvCcs1mKchJIz1e6OWdHn
-	HX9EWwAp0zojlmfPkcqSobs+Yel6jV3hO5aZ9O/WVHPPQiZKiKooAtxaQqiqwkUEHbXdTW4mMDE
-	a4Gis5wFKWUe72Dr2AgG8XZln74n1m/wy29ag8l1mXHpgOcR5tEzX2Fbmhy2xx3W0ZFcZit8qkm
-	Sm1wuuBr/fOr+2PATcNyKftBOOOeaosUFc9vOL2O8ezC9rAKFM2T8SF9jb+7z0T/naZ44TcddYl
-	457WrsmHz1JjnE7P3DMy0CLfIqVwIoxpEJHwGbs1RJPdlQ/dKyvcReIpZH9JQ351vNvafXD940p
-	960JJy72GpkXUzE5hYvsZqkD6l9kVKaoxVEC0VKpp4/0/V51vKUr7OHjUZKMFwobaaUoaKYE7T/
-	GjTTAU5ix7cxQCgeTELt5jrefUox8aUV5NnX25PfzavqpDdtxwr0gUDIB/UothodgL3pvQu2tOJ
-	oXgGcKhkxydHNFXSwBaj/xQ85bDYYLPODLSaFHjr11xKbeLp+iiOR4ciGkiQAsTYzQqtmBSYSoP
-	Y3h1Q2cjonWYhQ415faVEQ9LmH9n6/tTCbtQ6tnQlw84JZL70g9s5lgfQqxAlJBJ3Lt8l62ye9D
-	zascU08+s+qSuPQCX4E93B0az4kWzAAOjYx32yV21ZW5vGPcpJGurTjyeS0kZvZWP1n/iwUZBAo
-	sD/6lEGBmXHFS1sDhb4Znhu81Ei2PYBly6wrt7skfa2i3U3ynxRNUFszbgdg0keiBe5wllyZ7F/
-	lg=
-X-Received: by 2002:a05:6830:2644:b0:863:a0e2:399b with SMTP id 46e09a7af769-8643c1c11d0mr4540358a34.8.1796899064383;
-        Thu, 10 Dec 2026 02:37:44 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86450c4c6cesm1270269a34.6.2026.12.10.02.37.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:37:43 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 03:37:36 -0700
-Subject: [PATCH v5 2/7] nvmem: core: bound sysfs reads to the cell contents
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZJOQL98W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AC1B1F0092B;
+	Thu, 10 Dec 2026 10:41:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796899270;
+	bh=qQ35rUgY+L0t+UsUF+WR3gHJBvDV6LTS2kr2aMgNA28=;
+	h=Subject:To:Cc:From:Date;
+	b=ZJOQL98WDg1EUZGeLqZrq6KKzPmFL4R9qwPfrc7DkrKg+E1YggR9YOIFRh3Vp4nQu
+	 U/diGX7HLRWktPPI6Od1JCvuiVAzMfshYw+ZXFzJ0VGt0x4HQNQdulm5mHYatZmRLL
+	 30gANASjIErd5FbyVteDP1OY/YGTTwyEdn09515E=
+Subject: FAILED: patch "[PATCH] mptcp: don't leak an orphan when the PM closes its last" failed to apply to 6.6-stable tree
+To: matttbe@kernel.org,pabeni@redhat.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Thu, 10 Dec 2026 11:41:07 +0100
+Message-ID: <2026121007-broadcast-rut-b017@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,92 +51,101 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-nvmem-provider-lifetime-v1-v5-2-6cf034d74f35@gmail.com>
-References: <20261210-submit-nvmem-provider-lifetime-v1-v5-0-6cf034d74f35@gmail.com>
-In-Reply-To: <20261210-submit-nvmem-provider-lifetime-v1-v5-0-6cf034d74f35@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
- Michael Walle <mwalle@kernel.org>, 
- =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
- Michael Walle <michael@walle.cc>, Linus Walleij <linusw@kernel.org>, 
- Khouloud Touil <ktouil@baylibre.com>, Bartosz Golaszewski <brgl@kernel.org>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Paul Cercueil <paul@crapouillou.net>, linux-kernel@vger.kernel.org, 
- linux-mtd@lists.infradead.org, James Hilliard <james.hilliard1@gmail.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
 
-A U-Boot environment variable with an empty value can expose a
-zero-length NVMEM cell. For a binary attribute with size zero, sysfs
-leaves the read bounds to the driver. At a nonzero offset the cell
-reader subtracts the offset from zero and can copy beyond the buffer
-instead of returning EOF.
 
-Use memory_read_from_buffer() to check the offset before subtracting it
-and limit each read to the remaining bytes. Return EOF for an empty
-cell without reading the provider.
+The patch below does not apply to the 6.6-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-Fixes: 0331c611949f ("nvmem: core: Expose cells through sysfs")
+To reproduce the conflict and resubmit, you may use the following commands:
+
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git checkout FETCH_HEAD
+git cherry-pick -x 78289c2e39ef95cccdf24873f92258830a4c95de
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121007-broadcast-rut-b017@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+
+Possible dependencies:
+
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 78289c2e39ef95cccdf24873f92258830a4c95de Mon Sep 17 00:00:00 2001
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Date: Mon, 23 Nov 2026 14:24:54 +0100
+Subject: [PATCH] mptcp: don't leak an orphan when the PM closes its last
+ subflow
+
+Once close() has returned, an orphaned MPTCP socket is only destroyed by
+mptcp_worker(), in the run that sees it in TCP_CLOSE: later on, the
+worker returns at once for an msk in this state, and
+mptcp_schedule_work() no longer queues it.
+
+__mptcp_close_ssk() moves an orphan to TCP_CLOSE when, after the closure
+of a subflow, only the initial one remains, and it is closed. This
+function is not only called by the worker: path manager commands also
+close subflows of any msk of the netns, orphans included, under the msk
+lock: e.g. 'ip mptcp endpoint delete' or 'flush' with the in-kernel PM,
+or MPTCP_PM_CMD_SUBFLOW_DESTROY with the userspace one. In this case,
+nothing destroys the orphan: it stays in TCP_CLOSE until the reboot,
+with its token, its initial subflow, and its reference to the netns,
+which is then never freed.
+
+This can happen when the initial subflow has been reset or has timed
+out, and the connection is closed -- the orphan then waits for the end
+of the DATA_FIN exchange, up to TCP_TIMEWAIT_LEN -- before the endpoint
+used by another subflow is removed, e.g. when an interface goes down.
+
+Only the worker can close an orphan, as it must then destroy it. So
+here, mark its close timeout as expired, and queue the worker, like it
+is done for an msk in the accept queue. The worker then closes the
+orphan with mptcp_do_fastclose() -- nothing is sent: the only subflow
+left is closed -- and destroys it. If __mptcp_close_ssk() was called by
+the worker, this happens later in the same run.
+
+This issue has been found by an AI code review agent, while reviewing
+the code of the commit "mptcp: leave an orphan's DATA_FIN to the
+worker", and confirmed with a new Packetdrill test: the initial subflow
+of an orphan waiting for the end of the DATA_FIN exchange is reset, then
+the endpoint of the other subflow is removed. Without this patch, the
+orphan stayed:
+
+  UNCONN 0      0      192.168.0.1:8080 192.0.2.1:39933
+  kernel_orphan_last_subflow.pkt:39: error executing `! ss -HMan | grep -v LISTEN` command: non-zero status 1
+
+Fixes: 27e5ccc2d5a5 ("mptcp: fix dangling connection hang-up")
 Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/nvmem/core.c | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-6-278042217e8d@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 0ac27a13b43e..df1dbfc6d08c 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -20,6 +20,7 @@
- #include <linux/gpio/consumer.h>
- #include <linux/of.h>
- #include <linux/slab.h>
-+#include <linux/string.h>
- 
- #include "internals.h"
- 
-@@ -369,8 +370,12 @@ static ssize_t nvmem_cell_attr_read(struct file *filp, struct kobject *kobj,
- {
- 	struct nvmem_cell_entry *entry;
- 	struct nvmem_cell *cell = NULL;
--	size_t cell_sz, read_len;
-+	size_t cell_sz;
- 	void *content;
-+	ssize_t ret;
-+
-+	if (!attr->size)
-+		return 0;
- 
- 	entry = attr->private;
- 	cell = nvmem_create_cell(entry, entry->name, 0);
-@@ -382,19 +387,18 @@ static ssize_t nvmem_cell_attr_read(struct file *filp, struct kobject *kobj,
- 
- 	content = nvmem_cell_read(cell, &cell_sz);
- 	if (IS_ERR(content)) {
--		read_len = PTR_ERR(content);
-+		ret = PTR_ERR(content);
- 		goto destroy_cell;
- 	}
- 
--	read_len = min_t(unsigned int, cell_sz - pos, count);
--	memcpy(buf, content + pos, read_len);
-+	ret = memory_read_from_buffer(buf, count, &pos, content, cell_sz);
- 	kfree(content);
- 
- destroy_cell:
- 	kfree_const(cell->id);
- 	kfree(cell);
- 
--	return read_len;
-+	return ret;
- }
- 
- /* default read/write permissions */
-
--- 
-2.53.0
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index 1431e56b9274..d6a07fa4b4e4 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -2738,8 +2738,13 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
+ 	 */
+ 	if (list_is_singular(&msk->conn_list) && msk->first &&
+ 	    inet_sk_state_load(msk->first) == TCP_CLOSE) {
+-		if (sk->sk_state != TCP_ESTABLISHED ||
+-		    msk->in_accept_queue || sock_flag(sk, SOCK_DEAD)) {
++		if (sock_flag(sk, SOCK_DEAD)) {
++			/* let the worker close and destroy the orphan */
++			mptcp_set_close_tout(sk, tcp_jiffies32 -
++					     (mptcp_close_timeout(sk) + 1));
++			mptcp_schedule_work(sk);
++		} else if (sk->sk_state != TCP_ESTABLISHED ||
++			   msk->in_accept_queue) {
+ 			mptcp_set_state(sk, TCP_CLOSE);
+ 			mptcp_close_wake_up(sk);
+ 		} else {
 
