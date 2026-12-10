@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897972;
-	b=R+N8W0rU50YJdY3FDIyi3YEgAMnap5djBf9a67sYGE+tcz7tipKcw+4aqilrMT7ywftI
-	 bdvCWAJffQQSoOoSv54m2wYRIIr1IKcouQq2wiTtGN0dw7R4GDC3CCUEt8aHt1A1Bppkc
-	 drr71yydsrFl+WpM78aC6WKE9cswwRdhbKMHz3MvpEiLqXPqqX8CtNS4AQWZxtdIHQA/v
-	 U+USKbBIsbA1Z75ZZPPmAgYBSxY2Om6t0i4x7iDVVkYcHMFlcOCYuXVx+aaokuWyEbYyV
-	 ezYR6BTAqboldPbJXmUmUrgczDwSw2OTSGRanG8s+Oc9sm3VSRG41AmWIi/2pHxgz6Q==
+	t=1796897975;
+	b=r57Qzy4zS+ZBnECKboylYg6VIjO6F+JUl04wU3Ptge+ip0LWu1eEkCvhBckoyF6c2uOR
+	 ynfiXn2Rtj1jrV3GZtL6h8lRA+Fat+hqPgbcubvbBnmz9dKBk7eBL+wikl44lp/pxWExA
+	 h+WIPz2WtOnRJIZC14/yqHfFllzMA8Dma9MsjDFl8c01lKtZvgntEztmm7PqoO3trrsL0
+	 tnivhNoGoFVnrB3uTKIk0zgaMNcA/t8xcN4+SV5Lu5Q8cFTFPDThPjmBNuFY7RInbufbS
+	 +RmGH1dTtjORd1vvHSThZV4gZrifclbxO51FW+nEnFWvP/PMW5J0Su/F/v0GZMiNIMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897975;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/svFSi4W1wpEDOsbBYmrXfr6+adisnRvqfbBLjbAc6M=;
-	b=Z3bJI0XbzOe7ZhiX/OaI1TMSH011h/O+ZhVs0QC6+fGiulzMOJrUiB7xysOyYFUZD9Kj
-	 N05vvwI3hsRKtQ532FX7pQ5BvicxpXqE5isPNeNhIixX+mIG7iZBN9BbKcMA0OH9hXKqe
-	 UMSMp1yJcNnsGCIKURnycysmaWN9ULWX6lWO9Rrdd6k97vFXpl5qkRl8vIYBS1h1TYfyq
-	 KtU8UwuwKXfTZcPGh45wOII5UOPkqj1ssSLcyKd7l4CdoHCav3yqBam11Fuv3uWKIxCKw
-	 gdVlKF0TxNqm8P3APsf0dXDA8vRedgtbEOaXzVjYr9dx0zP26TgOvC2TkRvHhrVa8qg==
+	bh=bBTBPbhcEIXjnlCQO5z7joJ4kxJ99JctbgK4RLVoGng=;
+	b=Wv9Y0BmhBS9Z1Er6jrjMiLBiE+mA1001XZwlggaA1GEjiAs+CWS0nMfE7lnWuKd1E7bp
+	 rG0asUHA71b4laMcslAByTPnGR/Hr1oi6BODsIFB758GXiSvFGbD5pJMO1NkbQi5qle5t
+	 NvQ36p5CFUFy93RG2shbnwo1WtprvQwGaOLXkymYQ5hn+VP/KyAKmvbPEYTSSeySFSWd6
+	 w/9MZh9Ge0V5HLeh5x4zQ1ufTsg5smv5GJvlArvx34741JM9ivNQP9d4jDNsYzW29KLRN
+	 Ia01oMG8zulqhthAkHcTM/2Gnqi8eAaz1utIvRvbRnKl4vUfuL5n2w8IwLAUdHAgcwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=akdA5scf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zZuNZMed;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A01606A33C
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:19:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF6F606A685
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:19:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=akdA5scf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7431F1F0092B;
-	Thu, 10 Dec 2026 10:19:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zZuNZMed
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C1371F0092B;
+	Thu, 10 Dec 2026 10:19:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796897972;
-	bh=/svFSi4W1wpEDOsbBYmrXfr6+adisnRvqfbBLjbAc6M=;
+	s=korg; t=1796897974;
+	bh=bBTBPbhcEIXjnlCQO5z7joJ4kxJ99JctbgK4RLVoGng=;
 	h=Subject:To:Cc:From:Date;
-	b=akdA5scfDvfEON+tr4OyYD3DJ4L8HFg0qAlAbZ5bWY+GQW5+CjueSGjZXlz1oyKB/
-	 ruzkS2dw9mq9H4AfJRWQ9GlsGCOiRwApnA0oDWfUveSEMbl1MD8x3t6JXgoRci6h/p
-	 /S6GnaIcqAi30Kneg657bXCWTi1hz/zQ5AQ1QlAY=
-Subject: FAILED: patch "[PATCH] usb: gadget: f_tcm: queue the BOT status requests with" failed to apply to 6.6-stable tree
+	b=zZuNZMedamXd3jwkoE//Hy+NauE8Y9xwawKOCz4FkGfiDnaZYAKR73vo1sv8XcF1J
+	 2g07NhkAga4ikoTnmtFfReMWmynEKgTo1H3bU1KmPvAShwLgJuzycxsB8JWmzth3R3
+	 VhgDkEcty16xX4dU45ZprTS+OrYDVZ5HShbhjQaA=
+Subject: FAILED: patch "[PATCH] usb: gadget: f_tcm: queue the BOT status requests with" failed to apply to 6.1-stable tree
 To: yhlee@isslab.korea.ac.kr,gregkh@linuxfoundation.org,stable@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Thu, 10 Dec 2026 11:19:21 +0100
-Message-ID: <2026121021-amulet-opponent-4636@gregkh>
+Message-ID: <2026121021-luridness-sustained-656d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 69b3b657087f9e85ac6c50c36561bf6165f15f1c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121021-amulet-opponent-4636@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121021-luridness-sustained-656d@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
