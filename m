@@ -1,105 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796874557;
-	b=JN1V/lcuvBgj8JG01PaFgENlWItAW0+woFL5/Jlm2xgIyhB953fj+PJ3Krz8rm1Mfp+W
-	 ZQr1zOqquZSgL5kdgBq8AE4Grjn+KI2w96IyygiSrGfHqBRyxH/g2THMybWs1HKUrqmKV
-	 PY6lHsPN7s79hgjpQF1yYa7uu/QPIIMrddr0iv7c0XvdgA1NyBmPnOg9LbH/DhBQoKGW7
-	 G99Bi5W6ec6mA/oXk/xptvXznE0rnVdSGJ/08IjMCcoCyH0BH7kxnh0M0HrwVTToaMbHO
-	 Xny3F58g4ySF5dVGdzAnPH4aaDwaNsiqOal7bfMTIzObJTXCHTxYeTRdOIRr/eNF+8A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874557;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=f+UcsNuMg4Yueaqy8xslzDAXYJR5HIy/+gngqmLcoZw=;
-	b=ehoixHVTMtcXHoqsxGaGv/pv5y1u9mjGEM+AwgFFh1ZG9PGCWNrcXrbianO6rB7L5xO8
-	 A4zZhC6MtY+nuNDnOYv/6AThlG/nmgg8diG6fmhDpXA8idj51kCsCigd2YgiA/NBkjeq4
-	 rZJc1BP+p7H4uhKG9J4cE21hgcILX2QlEMrdD0qcx/43P3PTdHBobAnCdtRGBWpmbv5F1
-	 +nnVGoNQ9rYiyWWCGOd7BMh/2XJqmwRDR2o5jUhjeIzlHV1XEOiT8HQ2bsAeGGxUW5ZWX
-	 mvtIJoxrPk4MDsmV0ZhlpufzYYHXCPAP45fFc1USDwcwRoGVOQe3kqEpp8lfOHc+O/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=UngIOApT;
-	arc=none smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.113
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796874963;
+	b=NGLYofYtgdS33xYWppfaR6bZ1bfK293CrP5xlDyIUFrlCemM/tj1G9bLiKdjCWisO0t8
+	 TKIdZNa1obIVt8VcNx6TBq1SGNlizWEcGszIlPHU0aCHcCXa9QG1M/7bJrgbCvB58UfT3
+	 5oEPg44MpR2vHZfRxOL5NuUFja56UGsU1zuzLZ+BKNZiB/+TV21ryzNSh9XIQOtWkrr1Q
+	 a1H+kH72qONzO7m0RTlhCNHYY9+vQNSq4yH4jxTlddPrf8DjPhSdadBIBnARr8ojBLlgx
+	 iA6ZJ64LF0C3M0XyfPEduCAudJDUE8b7lxewc/UVJTjdxgUr5c3PiAk7yCZxWdsMO2g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796874963;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=sUoWYvcUGr/Skb/Jvmtjzme5oqhuwltOQA78T9pUwIA=;
+	b=NfF2hdn30LDH5vcY2/VL+vsyjS9k9ExX82rTJlEFg7mN2BgM4Ew5wGhFHKNr7kpxHw5P
+	 MFtFXQKdCo4aLvZbz8kOkEWVRUMp9bsQT5lFi0pxBaVAJET9owjoNlIQCMFFmlMbbSbw9
+	 lPJOikivyuZwkFlviALJlFBCQ1eohlw1tpGruCwTAyLxoRBu48LB82fAtpq9y5oOTYtp6
+	 3SfLKyW18vj3qwkz/oQ3N+HeTR+tl7dswzNdIA8lrlBiMrOorsp7GqqaEGu7gPka2jlLO
+	 a8wrwV+Su4gINdQ6YbJxY3oKPZQNDZZKjuKHvtQ/gdaa9aPYerp1p5JtyklNZhTBfnw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=os.amperecomputing.com;
+	spf=pass smtp.mailfrom=os.amperecomputing.com;
+	dkim=pass header.d=os.amperecomputing.com header.i=@os.amperecomputing.com header.a=rsa-sha256 header.s=selector2 header.b=rgLCCUIb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.113
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11020113.outbound.protection.outlook.com [52.101.56.113])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91308606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 03:49:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91308606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28FBE606A31A;
+	Thu, 10 Dec 2026 03:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28FBE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=os.amperecomputing.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=os.amperecomputing.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=UngIOApT
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67dc7eb1442so1659115d50.0
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 19:49:17 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=os.amperecomputing.com header.i=@os.amperecomputing.com header.a=rsa-sha256 header.s=selector2 header.b=rgLCCUIb
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NufoYZpihO+1I45XlfwxkmreyGJ05+/V26cr1DqPEoJy12VnBnnKE1NooUHf9aK+52L9SVCwD17lufspcRP5FGdLSUyLPiuFecYjtkS/UhlQyxb4FXkzBo65nsyJH9kiqbwSsOLpfBGYQy1aHWXJ7uhQdj1IbrCpTycU0ewiTwv4WQd0zItsxpCTt1BbyzjBZerb7RCUqEcM+84edh8FENGpdsdDTWh3QQiZdVmvKqkYoANAlkJm4iMm1hIki43HRXWEfEf3H9aOwaDMLx3HWKUaViCssJgQelXeqZL5tpihN1Cnp629JKCJ6/K5PMBNnUx8/siBwMvO8aCzDDzn1w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sUoWYvcUGr/Skb/Jvmtjzme5oqhuwltOQA78T9pUwIA=;
+ b=nbwGyFyjObPJ9SM1OPT7HTQr5JXkzDvlHbzlOmIyJODuxL+liga5jNsnlyBOD1FR0emgMyTv6KnncmLnpO4HWpwPp5MhAJLXVzeK5RA3I8CpmvVvjZyMLajt/Jgkv020zmhNtF5ltmPpqc1YXrPST9GIZkZGI5492+CR7rc05wUm9NT07zrbMnSTgRt6jNCNOdRlOvNW8bVbAKJmQpWyHxtGDhXQHmnA4D13cWqkzHyfrbOdRqeBcBRxcq0q0X/GOELbKBoCxwfv4SlEPbk1rGvBKnrSuQ7sn6od2Qo2P02rX0QFR4TxENsc4BaIHmtuXTEkpPKJhRQ/IPEYbE9R+Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=os.amperecomputing.com; dmarc=pass action=none
+ header.from=os.amperecomputing.com; dkim=pass
+ header.d=os.amperecomputing.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796874557; x=1797479357; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=f+UcsNuMg4Yueaqy8xslzDAXYJR5HIy/+gngqmLcoZw=;
-        b=UngIOApT3Xsgj7mUV0/dt/6aI1NDHelHk5UT7emdORmv4HBccmJggDSF9vm6oeUf5+
-         cbCMkT/lUQHdBWe3K/zjImpg8uKHVDJVBSu0irKLPvLbP3TwV4NESS6bMSdB77Q6UQi7
-         ZoirozJ2zK+vaFOuR0nbEXRN29MQ9JvtZhmbA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796874557; x=1797479357;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f+UcsNuMg4Yueaqy8xslzDAXYJR5HIy/+gngqmLcoZw=;
-        b=j2qUdmVhSRP6KKYX9IiRBmCUZFj9HHmC3wLVO7phFxkR1wjMEuTUzfVdm326rjJxWo
-         LFK+MSKX0tPTvZIFQLOuc0BilnUZRz8LHCigL9VzEwzsvklTNthPgDr0RJYlVly4pARF
-         K8HFR3Nflo5iGeM3NMeAPk+Ngll9rCxlxGbnSC1ZlY9aHhKBYoFSp1CzHJ9MZ2LDw1g4
-         iQ+lYuXjyAj/QY/CEeSkzcvlzyWSYZcV+rjTeaAtSrVrYLccdAmv9mMf3HEvOIZqPE1J
-         qdvwzWhvwwm1exmNmjyMg27FTz1S8Rv7qTlPgUPIx4JhqarwhrHbmUUN5W/5jbCkkpvP
-         gKvw==
-X-Forwarded-Encrypted: i=1; AL+hErHKpQuWVO+LA0IvDlu3JfWcVICQrvrz8XD0Q5e7CE02HjNI/N5/HdkOShCx9g2Ry67C0G3rC98=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Vbx1HsCPZCyZbfBdPalPdHHLTTIFAAjrW7ZE5yguzG6swIg3k
-	1nuxtJaS5+kD3dr72pepC5bAbMYu5mWG42x+M+pEVegZiLMSqBTstpq3/iI3/Lv1ElM=
-X-Gm-Gg: AZFdTZd9JwisLvHZQNLwMm94EBAAfGezLTQDwHTGFkieECphScwqWw5/S1EfG0XJhzs
-	aXqT41+EreT38kSaALVMOH5Mr2cZbpoV4h16jry5eQVLJignSzOG/7M6XXfGn9h7XgdjPMlmtaj
-	qySrqnjXe75qQmMcI/yzp4eM0hbvF2kmlK8YSzE7rZJB18YMSQTAvznzlHWMl9AmzGldP21fP5N
-	76OIefX6OznCZIwro0TmbkRjTy86ORRsALduQxMBqp+kCJU9oqLYLH6VJM0rkOd65DRNbIakYIV
-	QoU9ApulVxWoNLdxgS46eINQGF2EUobjFZdiLG9ydBKMI6NzopWc1bmgueu7NG934VvUMPABQcw
-	25JaAC3FO1CKNx8yC0lGexqu+nwOX5UrAfPBnV49V7Xbetlx+B3QupL4Zo1qLiNgKqq3ka28Yrq
-	GgN8XUFZVTp+RLXGbGodEGtEoy5jIm05qVfDxUsLN8PfXfECjbavvSyLMedhV5wAVRcFAyZpAHn
-	UCSkJbGeS4k7jFD8RvlzApYVVdV0t+6mdCbF94plBHJIA2ReZEXXsfevSyaQ2lzSYrdxYji0/r0
-	J2VnTzf6c8rjdNFaErtWXo9VjPZkb1PfMdvcT5AVVGVMZIiwM6t0vimv2i2/UVPFS/8I57cK51j
-	mI5S/6ItOWAgaqPwako6Q240aSl49GvR0Xsjm6Sd9jtE2j8rJjxcHdntJdjY7S1pg3IswZ05kH2
-	Gcbrucg0LGDZm1R9q0mt+/TNZEWTt1inQUcx2m8AKYqj0VXl29J3K4WVOHy2d08r/hKVLlJwRv/
-	oVq45goPs51EQLl1vM=
-X-Received: by 2002:a05:690e:168d:b0:67d:a7cb:7a1d with SMTP id 956f58d0204a3-6802db43afcmr2717183d50.64.1796874556565;
-        Wed, 09 Dec 2026 19:49:16 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cac6b3asm2366840d50.8.2026.12.09.19.49.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 19:49:15 -0800 (PST)
-Date: Wed, 09 Dec 2026 22:49:13 -0500
-From: Chris Down <chris@chrisdown.name>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org,
- jack@suse.cz, david@kernel.org, axboe@kernel.dk,
- Christoph Hellwig <hch@lst.de>, hannes@cmpxchg.org, jlayton@kernel.org,
- brauner@kernel.org, tz2294@columbia.edu, ritesh.list@gmail.com,
- chentaotao@didiglobal.com, ziy@nvidia.com, bigeasy@linutronix.de,
- liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com,
- apopple@nvidia.com, byungchul@sk.com, gourry@gourry.net,
- joshua.hahnjy@gmail.com, matthew.brost@intel.com,
- ying.huang@linux.alibaba.com, clrkwllms@kernel.org, rostedt@goodmis.org,
- linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com, stable@vger.kernel.org
-Subject: Re: [PATCH 3/4] mm/filemap: don't drop dropbehind folios with
- interrupts disabled
-In-Reply-To: <20261202142513.2951661-4-usama.arif@linux.dev>
-References: <20261202142513.2951661-1-usama.arif@linux.dev>
- <20261202142513.2951661-4-usama.arif@linux.dev>
-Message-ID: <axohOZZzSwegDjmb@chrisdown.name>
+ d=os.amperecomputing.com; s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sUoWYvcUGr/Skb/Jvmtjzme5oqhuwltOQA78T9pUwIA=;
+ b=rgLCCUIbaGS+BPZ/qf0BCc2G9nj9utDlkGxKwePlr7QFXBNk7lc09ZlxiyY89O/vCtcm80eDLwwlDFIcdPJ4TIe2JsrK2T5Eyn4Nlj1X3AwU2u9nrZcFwSfGLbylvPh1xNEmzohM6C/TKSNbGlxBqFBG6t8aC3wkkcu1rgj1Mh8=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=os.amperecomputing.com;
+Received: from CH3PR01MB488663.prod.exchangelabs.com (2603:10b6:610:34b::13)
+ by SN4PR01MB7455.prod.exchangelabs.com (2603:10b6:806:202::11) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.0; Thu, 10 Dec 2026 03:55:59 +0000
+Received: from CH3PR01MB488663.prod.exchangelabs.com
+ ([fe80::117d:9e02:c9e7:5973]) by CH3PR01MB488663.prod.exchangelabs.com
+ ([fe80::117d:9e02:c9e7:5973%3]) with mapi id 15.21.0731.000; Thu, 10 Dec 2026
+ 03:55:59 +0000
+Date: Wed, 9 Dec 2026 19:55:55 -0800 (PST)
+From: Ilkka Koskinen <ilkka@os.amperecomputing.com>
+To: Sylvain Chouleur <schouleur@snap.com>
+cc: Robin Murphy <robin.murphy@arm.com>, Will Deacon <will@kernel.org>, 
+    Mark Rutland <mark.rutland@arm.com>, linux-arm-kernel@lists.infradead.org, 
+    linux-perf-users@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] perf/arm-cmn: Use at least 2 bits per XP coordinate in
+ node IDs
+In-Reply-To: <20261125-arm-cmn-xyidbits-v1-1-6f7bee891859@snap.com>
+Message-ID: <0e7f45e0-3441-8a34-36c8-146355f56107@os.amperecomputing.com>
+References: <20261125-arm-cmn-xyidbits-v1-1-6f7bee891859@snap.com>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+X-ClientProxiedBy: CY5P221CA0195.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:930:4::13) To CH3PR01MB488663.prod.exchangelabs.com
+ (2603:10b6:610:34b::13)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,8 +96,122 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR01MB488663:EE_|SN4PR01MB7455:EE_
+X-MS-Office365-Filtering-Correlation-Id: d11c683d-c50c-46e2-9ec5-08df5671800f
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|11063799006|56012099006|18002099003|6133799003|3023799007|55112099003|22082099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|10067099003|261102123227099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	GorxvuLWhf/O/qJ5CQFGUAIAy3XciBpmiokw9BMToaptr6c9qPPnrXwz5rMH7/cCMiZNfIHdLyODGZ/ugLx0O8zLcHSreE/Xm+ZC0mF1v8NMpBZJDoUaHWLOI/NzJrrrqJxdX9zHwpcwMwZh9ArWTPrA4fUw7WVuLQaInizEo06jE9pZjcIWrzLvicER+a3MOprU8aSKb0I7LQEoI0dOSETnLZYIao0ZHntUvLphiqH7xumAp5AmTqCoM+yhdTkzA6vn9Ji5//kjsd38uw5VZHRkOplu7xfN4Ln81ckZuKeFHe1W3Sfz8ZEoS7H2PZJ+6XVKopKFL2FKiWRbbP36Bsd6mv5lr+L5K++GvWq2HSkf8OlI+xamoXKt4YWH4xwB/oMmc6kyRX5KNdEekIwNINPTVgrMuHmObOlHsQ8Yunk+UeclEmhf3GTv89TOqOyag0iElLdiSMBKfcRaKttuzxyrMRtOwiPziJIdZvovy/WWQIgsA2Ij79kpMJ1q+EzP9DSMMDWLoBx2ToUQtJ0yvhRefyuHhTCXnK9IFeVkkGIworEbMMgQ4A8oI+Pp1K5hkwMaxmRC4rbOozw1Sz3EkloB9JbUwhLbnvEpOwuFz2vJGJOTHXNNT31073dkvmi64z3zgyz2yOYk6FM+AF/X3AmylRlDuIKyqzpPEQq5QgU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR01MB488663.prod.exchangelabs.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(11063799006)(56012099006)(18002099003)(6133799003)(3023799007)(55112099003)(22082099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(10067099003)(261102123227099003)(261009223027099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?A7c7DSBX9cnYEiCQ5pdZJXvFdLEGToqbjiUGTWt8rYsDDPTDpvHBVFlskZWN?=
+ =?us-ascii?Q?A+ivSFaXWxEmRU7GMoyrgH3RUQlrreqj27p+X0D8rezlq8HOpCM4xnLD2dE7?=
+ =?us-ascii?Q?4uhpxfHjOV/Y9cXTGz47VUkHHSM+xtmQUdf+VbWVSNgDUh69sOWpQdNZx9ot?=
+ =?us-ascii?Q?k25E8U5QeKpkkopbb5K+ChnpPfms0FFXyYffrpjRciVUJaUIjA/NECg4v7Lz?=
+ =?us-ascii?Q?PlbW0cSSFasgQb7wcKjHPbxwm3P30nmqjMNgdstvSPqaK3SGdlTFzXgLVAQu?=
+ =?us-ascii?Q?pCegQv5vJvf62dDuYT1iYyJmJfyOQIkL7ZQ8JpIlcyixQFBzWFn4HoQJ3Vek?=
+ =?us-ascii?Q?R1O94WPJxKx2KkEDXFV2aHOVn6TLssb46pvdRu3gfqIOvhVZ9lAFk3Aa1ty9?=
+ =?us-ascii?Q?0x3II0cHwSpFd8cTaNK9/zU9LMeAJ6sdmBzqcW0B5KuqoZ+CDQ1ToVhVkA3p?=
+ =?us-ascii?Q?0LHlVzr2hWkL89ZyOxD/O3qJup2f80+qmabymtQK517jL9SNzcFJg3Xrwiyc?=
+ =?us-ascii?Q?b4tpTOmQgxpxOR2W8KgvQvb4wt8MOGxUyYYHqhswCdG+uSz9w45S9Rjwso43?=
+ =?us-ascii?Q?hOeCksC8SCvmplufz99rxNl5FO0ZjQEclQn3wJX0ho0HV2/9imjY8wVGgZyh?=
+ =?us-ascii?Q?mUk2rDXITzeoCfe0oEp8zN+vyOacb7Aqj6LXhwHWBbR98AfwlkC1tFEdJNwG?=
+ =?us-ascii?Q?dA49Np1ptk9eW6Y0DboXLoLsWDdEHc9DVAxk/7NxxkDmtFDxnKLvKLLWdvc6?=
+ =?us-ascii?Q?fQlk+jgRaYeEqYMBJNqQN44rOBslQ+yOryWPgmcg3la58+XVMliYWTUsnigZ?=
+ =?us-ascii?Q?ak5SXNmIP0Hun1wdKU6JEBcRi2EkmThvijHs54a+G3sSzGRpkh/Onlp7igMg?=
+ =?us-ascii?Q?NzFTnVSQqJfsLj5zcGGk7j8x5R03Iw594gOhq0slKX2KsI/JaIqg+M0f/bGD?=
+ =?us-ascii?Q?YTlay6p9eTbbyb+r0Uktl65Q5yMqvbRi+4deMBOG3gnIkTcz8d1GeYpfHkWA?=
+ =?us-ascii?Q?6epbJRnZEXeR/QEQhYm4qFpHjvtCome/lOOdi6A721pwowe2sgxMSP6zpU5X?=
+ =?us-ascii?Q?HbyoQR9hDk0wJeXH7hHt5RqGSXtHMHmXqISBd1sOK5Ird2NCAWnyoO2cyCHQ?=
+ =?us-ascii?Q?/bAVY0Fd+Ii/gpWyf0MmbXvbb2/Sab1zWhV0+6iDBV/p1GAEDXJmz09iGdod?=
+ =?us-ascii?Q?cnAdcdm8Xs2vdVo9lOohdHUrBy84oBePDlOcyhn/IDlENc4XwzvpEq71eocD?=
+ =?us-ascii?Q?dr1PR/gF+3L5oJc+kWRs6FNywH7ngDcVqpwhhD5h3wN9Os6GFIy2mJE1oNXM?=
+ =?us-ascii?Q?1jGo0LHcuCmS/Gh0N9ve4oHs2/8wSu/q4DffONqO/QHMzcKU5//fa1OPMw0x?=
+ =?us-ascii?Q?JbNbM3+hW0R2HTEk36sRU537KxZwTpTDiYITbz6DjoTTywAEHKIwg0FSALys?=
+ =?us-ascii?Q?LJpV+G958umVMYFTEooy8XdCtSwbRad5sQoCO37E97vVj3coD9G2GuoctXkx?=
+ =?us-ascii?Q?uY7Npk8duR48pBfSFLuCBNpv5TnR9J/gC6Xa+c0H7Ggtl/4CKwC76eJxGhJO?=
+ =?us-ascii?Q?yFJ5Tv3RIigi4lIJUXpo477T0wyZNRDV28GboKjM9HvUY2DPn/GlfKSGUrcN?=
+ =?us-ascii?Q?asUohUfXvhcHsHN3tKRQ8mGK67VGqeSPY/2wjd2nS8oDmLOACTW3YTJuAWrD?=
+ =?us-ascii?Q?mZ1PJuJBuNx0fpfwH08S5tNcPs0hSQ6RFucPAmPbn+G/pePvGgLDhknTWfH4?=
+ =?us-ascii?Q?mVUjcWG8lHUevJnofMHx0GYL2bozE7U=3D?=
+X-OriginatorOrg: os.amperecomputing.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d11c683d-c50c-46e2-9ec5-08df5671800f
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR01MB488663.prod.exchangelabs.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 03:55:59.0658
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3bc2b170-fd94-476d-b0ce-4229bdc904a7
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: p3Z+xQLwqnU3SKXCzBPHQNEgXTd2W2Ier2nQssH/Y3/d4KzflgDZ/GRnuWMLglsK3CsxikNEqWOynG7SXE2PEdYunyV1GRslTHKfTHyjbfmdT6cVGkDb9loZuWbHR+ul
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN4PR01MB7455
 
-Reviewed-by: Chris Down <chris@chrisdown.name>
+
+On Wed, 25 Nov 2026, Sylvain Chouleur via B4 Relay wrote:
+> From: Sylvain Chouleur <schouleur@snap.com>
+>
+> The X and Y coordinates in a CMN/CI-700 node ID are encoded in 2 bits
+> each for any mesh up to 4x4 (7-bit node IDs), and in 3 bits each for
+> larger meshes (9-bit node IDs). The width does not shrink for smaller
+> meshes: a 2x2 mesh still uses 2 bits per coordinate.
+>
+> arm_cmn_xyidbits() derives the width from the actual mesh dimensions,
+> which yields 1 bit for a mesh with both dimensions <= 2. On such a
+> mesh arm_cmn_node_to_xp() then decodes every device on the X=1 column
+> into the wrong XP: X=1,Y=0 devices are attributed to XP (0,1), and
+> X=1,Y=1 devices to an index past the end of the XP array. Their PMU
+> events end up programmed into another XP's DTM, with the port/device
+> select of the intended XP, so the counters silently read zero while
+> the rest of the mesh works.
+>
+> Observed on a CI-700 r3 with a 2x2 mesh (part 0x43a), where the SBSX
+> and HN-D nodes on the X=1 column never counted although the XP flit
+> counters showed the traffic. Forcing a minimum of 2 coordinate bits
+> matches the documented node ID format and makes all nodes count;
+> the minimum had been there until the node ID refactor dropped it.
+>
+> Fixes: e79634b53e39 ("perf/arm-cmn: Refactor node ID handling. Again.")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Sylvain Chouleur <schouleur@snap.com>
+> ---
+> drivers/perf/arm-cmn.c | 3 ++-
+> 1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/perf/arm-cmn.c b/drivers/perf/arm-cmn.c
+> index 68a096c1fe6b..5f369c7a7a35 100644
+> --- a/drivers/perf/arm-cmn.c
+> +++ b/drivers/perf/arm-cmn.c
+> @@ -406,7 +406,8 @@ struct arm_cmn_nodeid {
+>
+> static int arm_cmn_xyidbits(const struct arm_cmn *cmn)
+> {
+> -	return fls((cmn->mesh_x - 1) | (cmn->mesh_y - 1));
+> +	/* Node IDs never use fewer than 2 bits per XP coordinate */
+> +	return fls((cmn->mesh_x - 1) | (cmn->mesh_y - 1) | 2);
+> }
+
+Looks good to me,
+
+Reviewed-by: Ilkka Koskinen <ilkka@os.amperecomputing.com>
+
+
+>
+> static struct arm_cmn_nodeid arm_cmn_nid(const struct arm_cmn_node *dn)
+>
+> ---
+> base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
+> change-id: 20261125-arm-cmn-xyidbits-16076edf28a2
+>
+> Best regards,
+> --
+> Sylvain Chouleur <schouleur@snap.com>
+>
+>
+>
+>
