@@ -1,47 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899619;
-	b=jvq1pEFMeHhA9pqUk5eTCPw+5jlkwQMkht/wiJ/nu0V1o9LMM8wWrUA8XRMnimFXnMiz
-	 5GKV9Ii2qx6Ybr35ZiPDnc1y6zGAkOZosum9IcuQmG7EOQyTPGJtGY7I3j49pNUwp/5Dk
-	 uM276eQJrFMgufWrpU3KHxDOkYoahXvlHLvrrfRhieeFLC42WnHEpM/8D1h5BYdFlkDse
-	 iqIIQpIw20VeN8320/HDKDK9f6V7/5jRMSZ0rv0IgjjHXUPs81fHNSDFZJszildRjcS0s
-	 WoK5jC48o7PI7Q1vWDBEbeFLmc3UdmBCZN3/WGf7PVU1ERrX1IHLLgS5+Ayy5Sir6CQ==
+	t=1796899621;
+	b=ybaeAg3IE+XfZfLCALqXdOZfDjgMZ3Zcteq+3tCRbMl2I6uAJ00JRwctBxKWhnDlgWlL
+	 rXy41jaW2zRW6EPVMl1DDyofsIRpQ5hpI6+1joER0r3tEPmtd/xhz1VrF8a5x/UvGG1Tu
+	 p6TsQyouc4g4uZdoF0lYlEBf62lDtzt3eIpVn5GOhge2AvzPCgmw5+ExrspUwQQa0BAp6
+	 vFv19ikgppLzyyZ49NbTL1TuQtdGzIB8nAe4Uv0S7kIfaRXS0rUAcq1a/ZtoKiT4oHWqG
+	 Dh5q/Hwu1SoOCo+L7bnbXv4LoOJrgX4OVqpsbXQwKsqhPz/58EX89Hmq2pgQyCM9Tbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899619;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=skrfuQTA/J7vhyREvg9zBE2vM1zl6YgStN89ayCcalo=;
-	b=LFYeuwYJ7gUIGt5gr1WKuarh7vCCCFUPijk1fvMTXZMXLos2miVPk3V61iz5Kd3kgS1N
-	 lQt5L/x/aL1SFs5qIFpxwRmNmOVqlTCFkb3clYBAGlH9XZHE6PY+etBY56dUkmmVWs7SK
-	 Z/QaK36XLHrC6x7rwAoQscDb3XPLnG7gAJX0rR5ZfsZKPPfljQcYBrj1sLZChS+PGlET9
-	 WdGFYnRentUakjotSJcYOYtNs52HUFR5p12kGo9GoxfK8UTwCt/J2aHn2LkhrB0Cf4kpz
-	 c2i9AK6WIaBL88C3pJUJtEMTkUP6MX5XlV/5NSRBZ5gPJi2/NdPyYkH3r+7b8dYkQTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899621;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9PLvh4DlWIPGyPYz4qHTyI7tkgwKIf+/7O9zMDGWJ38=;
+	b=vlFJ3YNW4L6LL6lig9kT8+G/v60Rwdw1FS09YkBDxS/gbP7lFGSPcZlByE8wYiHQ0wR7
+	 zOVBwWM3bzfMekRCIx2Xv436hCizGLkI7Y6KHCuIe9fhJP97Cdo7lFmNjyK508FV+73NV
+	 4Jp/xv26YWkP2PhBq1nN8QIR6HXA0aCIt+ZE8G0aWAIzQrjoQCVdRMg9cxP6J86px8662
+	 xfDtYJl1r53HgRlQNDsshMC1VcIqdplG2cfi3PNfygBDwAozb4nrcudyK50lT/ObGM1Gm
+	 HCSkbpjR9spVvYSrpJh+pdg9mldJgkHe4+hHc41k0Y4ZiQqCXIwzrm0rblzv19cXEdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FG0BPP0H;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d0omahgN;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282AE606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:46:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1EC2606A329
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:47:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1EC2606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FG0BPP0H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65A971F0092B;
-	Thu, 10 Dec 2026 10:46:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796899618;
-	bh=skrfuQTA/J7vhyREvg9zBE2vM1zl6YgStN89ayCcalo=;
-	h=Subject:To:Cc:From:Date;
-	b=FG0BPP0Ht4UnYYwGFZ991EKJvoxnpZV7XbZo+0j2HewPgqgZpOC7N710xe43O0khd
-	 uqr3IU1i73l/MIXFSwEVGd06ZgHbnQj8FO0PxPsubQ3qXby0DnrX/Ld1BQgYbLgUaZ
-	 Nl5N7d4yMExrtGUb6abfG7y1kgtq6CP5cmYpYVhU=
-Subject: FAILED: patch "[PATCH] selinux: reject a 65535-byte xfrm context that ctx_len cannot" failed to apply to 6.1-stable tree
-To: arina.kharlamova@mbzuai.ac.ae,paul@paul-moore.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 11:46:56 +0100
-Message-ID: <2026121056-litter-islamic-e03a@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d0omahgN
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b58cdb9088so956640a91.0
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 02:47:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796899620; x=1797504420; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9PLvh4DlWIPGyPYz4qHTyI7tkgwKIf+/7O9zMDGWJ38=;
+        b=d0omahgNTlKmhAhtT7/FaiuKnAlspgVPd98zD/RAU4f4MxBvf9M5wHYylwNM6QGFua
+         NptQU4t3AawJCGXKFaPQKkix0JLixVcs9WQsmfKehpST87SHvdpccnhMZGsUSZlja3Ks
+         5gBedyc7t8N6lZZqHDMjdD4VXC6iDXwInEH88X3y2Fr4F34evDrxchmYW17fVmIrCvZu
+         OmzRb/Eus/8LuyAgGEyZKboLjkxdM1gIWPdVES8yLc3dS6zGAgEwipJpQ3vGFsBgrCv8
+         AbzU8eXxBdJ9pntcw0YfzBEa03BCy1FUmAm7iGFDG3ZVyJ88zJHW7Xxk1exhagoWIh4V
+         igew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796899620; x=1797504420;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9PLvh4DlWIPGyPYz4qHTyI7tkgwKIf+/7O9zMDGWJ38=;
+        b=x5/MWPmnB/fgmZlzUwj64pY0lrnkNkJM0hiLqcbDHzgo5jLKZAF6VKrrqNGXTaXWE+
+         07KOGethbbRGTw8WNI6et8G5oX1Cku0/QVeuHsDREY+ru+WvDP9eHju6MtAIeqwQHnH+
+         9J79EFeT67YOBbrys9CNx1MD5KTwu5ZM2QKkvVZSG9HGtRgZ/NkeRL6WFex5Dc7CyrVW
+         zUreeeh2W8Nb7PgJjdqfCi01kEyRx/R1tNkB+BT9ycPP26lGINO3iSuyaV00Llihw/co
+         YwWJ04Ip5OOfWAM3QA63M1RbttWnIBxJpyCjy+EXgG5M4XL+GE9wtPNaViemqjVLCDHW
+         TKug==
+X-Forwarded-Encrypted: i=1; AL+hErER7f4T8n3JWpoNFrPSlal74cX52m1wcctzPAMn3cH5bYZkErmqWrjA/MjtHiq8tY1XTz2+RyA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFi4aIdSDNa29CJcB921XdMf6D02GDtIcXfD1tXIcy+lZYnOLdO
+	kINQcBEbw+rw8bkGIgiFC9m8k2/ug3oJXAa7y80n7QIg6258Yvm2pyO/
+X-Gm-Gg: AZFdTZcRNnkCFZsFUQ7Z5MB3und1oZBGZBCO+jR45zeiOvFKHnMMVBOLMZub6kc86WF
+	uY0OpMom6MGC8HeJweQotslh+kGqNQgRscuxYx3myp7R5uB6RbhfDT8TlWAiI4VUYZbLP1LpVam
+	qehHr+NqOg38s0dyKG9tRo+HZPgfVUD5va8cpiGMnqdifrjTUa6aH7MVBHhjTzndRSt+2NdeJbU
+	v2WVzTV2/2GQ7HnP8UIdw3vmzRkRpVrvcaJOTSeOCCOUnJcPz1O5vlsCr0Y16N6Xjt74nQDJ4cR
+	W4j5ILIkFO1yHDCutW75O35pg3TIv8TTuXCVuRincbG0dd5HVM+D/lyJKcI4NDER4R3YMiaCsjQ
+	VfH6VPoEECOU0CVHQubtV9i8edBdiKvhvdGRMAhR7dh02ZUiBrJKcN0SVaoYwrVadUcgJege91n
+	duK+e+WRX+Lsd8gkMIVKsVkM5VgZOl/IoP7ucelvDZQwRS9sOUd0awVTuKpkMuwwe9+mhz1Rli3
+	GXtodGububLGdYWU6WZeylv2R4kMcHUsGYZkNYQQrNktHyE8UUekpDnmhkhowgDw4CaP0FO/VIN
+	W/iRZmSBXSiGooSx/73xcqOaCGe0JD0uEKfI5RwjctYCnJ3MJPZlIW0SUzjGBPENe0A9sfxHv7g
+	NuDFv6Es73Pr/yzg8
+X-Received: by 2002:a17:90b:562f:b0:3ac:17c:6e89 with SMTP id 98e67ed59e1d1-3b86f596ff6mr5094674a91.19.1796899620027;
+        Thu, 10 Dec 2026 02:47:00 -0800 (PST)
+Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a055f9casm2932479a91.14.2026.12.10.02.46.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 02:46:59 -0800 (PST)
+From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+To: David Crawshaw <david@exe.dev>
+Cc: Miklos Szeredi <miklos@szeredi.hu>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Joanne Koong <joannelkoong@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	fuse-devel@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] fuse: fix data loss when writeback races a write-through extending write
+Date: Thu, 10 Dec 2026 18:46:20 +0800
+Message-ID: <20261210104620.2316004-1-ericyunlinchiang@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210-b4-fuse-wt-eof-v2-0-9d4e15c43dae@exe.dev>
+References: <20261210-b4-fuse-wt-eof-v2-0-9d4e15c43dae@exe.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,91 +106,32 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
+I ran v2 on v7.4-rc6 in QEMU (TCG, 2 CPUs) on x86_64 (q35) and ARM32
+(ast2600-evb, Cortex-A7), with the same kernel config as for v1.
 
-The patch below does not apply to the 6.1-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Passes out of 50 runs of write_extend_eof_test (v2 version) per kernel,
+"base" being v7.4-rc6 without the series:
 
-To reproduce the conflict and resubmit, you may use the following commands:
+                                       x86_64          ARM32
+                                       base   v2       base   v2
+  extend_beside_writeback              0      50       0      50
+  extend_beside_writeback_multipage    50     50       50     50
+  each of the five older cases         50     50       50     50
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
-git checkout FETCH_HEAD
-git cherry-pick -x ccdf17db1bca87a0a8cce47d51a3cb21290b8536
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121056-litter-islamic-e03a@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+None of these 200 runs hung. On the v1 kernel (not in the table),
+extend_beside_writeback_multipage is terminated by the harness
+timeout on both architectures (one run each) while the other cases
+pass, so the new case does catch the v1 deadlock.
 
-Possible dependencies:
+The big_writes reproducer from my v1 reply (two dirty pages, EOF in
+page 1, sync_file_range() against pwrite() past EOF) now runs 5 of 5
+runs of 15 s to the end on v2 on both architectures (about 10,400
+writes per run on x86_64, 4,600 on ARM32); v1 hung there.
 
+Tested-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com> # x86_64 and ARM32 QEMU
 
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From ccdf17db1bca87a0a8cce47d51a3cb21290b8536 Mon Sep 17 00:00:00 2001
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Date: Tue, 24 Nov 2026 03:37:45 +0400
-Subject: [PATCH] selinux: reject a 65535-byte xfrm context that ctx_len cannot
- hold
-
-Commit 86c8db86af43 ("selinux: fix selinux_xfrm_alloc_user() to set
-correct ctx_len") made ctx_len count the terminating NUL. ctx_len is a
-__u16 and selinux_xfrm_alloc_user() only rejects str_len >= PAGE_SIZE.
-With 64K pages, str_len = 65535 passes, and ctx_len = str_len + 1 wraps
-to 0 (kmalloc_flex() stores the same truncated value first).
-
-ctx_str[] is __counted_by(ctx_len), so the following memcpy() of
-str_len bytes is checked against a buffer of size 0. With
-CONFIG_FORTIFY_SOURCE this ends in __fortify_panic():
-
-  memcpy: detected buffer overflow: 65535 byte write of buffer size 0
-  kernel BUG at lib/string_helpers.c:1044!
-  ...
-   selinux_xfrm_state_alloc+0x18/0x24
-   security_xfrm_state_alloc+0x3c/0x6c
-
-The memory written stays inside the allocation (65536 bytes for the
-string); without FORTIFY_SOURCE the context is stored with ctx_len 0.
-
-A user context of 65535 bytes can reach this hook through PF_KEY
-(af_key.c only limits sadb_x_ctx_len to PAGE_SIZE); the xfrm netlink
-path cannot, because there uctx->len (a __u16) includes the header.
-
-Reject a str_len that does not leave room for the NUL in ctx_len.
-
-Found while surveying callers of kmalloc_flex() whose __counted_by()
-counter is narrower than the count, with the help of an AI coding
-assistant (Claude); I reviewed the analysis and the fix. Tested on
-v7.4-rc2, arm64 with ARM64_64K_PAGES, FORTIFY_SOURCE and SELinux, under
-QEMU (GCC 15.2.0), with a KUnit case that passes a 65535-byte context to
-security_xfrm_state_alloc(): the unpatched kernel hits the BUG above,
-the patched one returns -ENOMEM. The PF_KEY path itself was not
-exercised.
-
-Cc: stable@vger.kernel.org
-Fixes: 86c8db86af43 ("selinux: fix selinux_xfrm_alloc_user() to set correct ctx_len")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
-
-diff --git a/security/selinux/xfrm.c b/security/selinux/xfrm.c
-index 8e00b3306574..181748bb5eb3 100644
---- a/security/selinux/xfrm.c
-+++ b/security/selinux/xfrm.c
-@@ -85,7 +85,8 @@ static int selinux_xfrm_alloc_user(struct xfrm_sec_ctx **ctxp,
- 		return -EINVAL;
- 
- 	str_len = uctx->ctx_len;
--	if (str_len >= PAGE_SIZE)
-+	/* ctx->ctx_len below includes the NUL and has to fit its type. */
-+	if (str_len >= PAGE_SIZE || str_len >= type_max(ctx->ctx_len))
- 		return -ENOMEM;
- 
- 	ctx = kmalloc_flex(*ctx, ctx_str, str_len + 1, gfp);
-
+--
+This reply was prepared with the help of an AI coding assistant
+(Claude); I reviewed it.
