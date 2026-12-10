@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796917399;
-	b=FuJqvmtNCiUCbqCMFXm2pcy6q//yhTeICpUOM8XbVW1RHAWjMDD7SdMWT72VFGuae67H
-	 5kzID50YqNgGsOPAJkM/EHXSzD/nKvppZxPwITNU57AdKGYIMkZG9u0z6KNytpIb9pEbG
-	 8qEhAZPdDL9mUdcDqalqoloOpo6obkUwYWjphq20CAlIm2MPKVnF4apVQJh6HcmqWht5G
-	 SQ1VdxyRVPfY7uPRRTXIAg/8IUlhXbi4IcVzaMrQzt+kfvGZYCvp40RUYU4KmrFaUbWo1
-	 oMnCZ2i7UbHgJ9dDB0o979rI8/iLgWWNnSgAVM8yqiIxLtEOx3xkFI3eiTEkNVvFUqA==
+	b=b3epYMCygwiajh+zO0ZMGXZKrn9AtasbacEsl3W/0nLjoogjQXKDUls7ZLC2kpg2BREg
+	 j+9IO8Ht5F2rDudfKNGw++SdRnNaKEQInLjQLUULrNR5O/NaU4iJ1Q/YQAAcQUnHfgtWR
+	 8wH5jtqKBddrHfZ5DAIawO9WpVq1QyZISjLjOhUYLfEzYmXHJfcoxz2oplrRCnkhI2MQg
+	 S8yw0C5/PKiSyAOW54VyXuw6VRX8Lymz7GK1xL4T6N+yiHSfNXa4MyEf1WnmwEK3kA62h
+	 NUcOxIKSWW94/kwwmUny3Jck8URqYjCuhEf43WRw+Qq6IFSx0+Dy9xJI3oH5b6qU4jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796917399;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=h8lvnSz6i8H8DVBxhbsiUp5dPxV4hVSz1G2oR7csOKc=;
-	b=0fl4DxYBa4C3mV9mG4MHQ9H/LD99ukA9/wvIQzi4SDeSKa2gnQfeoJlCwguS3hkvvBkR
-	 ySIUZMdLEVav2DLKOKlwTPJc4o+SNbhky2goY20NXwUYdjt8XQXxihTARmri2CJ87uak0
-	 XPywr+KkZRCj3BN6UYRQefs6ey8YKRN5NazYri+wLMEukVmIt849M37YqnwKjn01L4leV
-	 FTFoO6X0ckm28cWzmMra53uzVIXKHYDklXarhBO3Oiwlav4bJsUWHeuqDli6E7rn09QGo
-	 o+E69XLnGCVHAnWtZn8NGhBf1ziO5Fm3l+lgn7haNW1VGjLjRCtFgs/4NbXznkl3FuA==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vn3Z4Eeq86ewq5TSMR7Qm5RKYMhRjntlLFwbhjq2Iss=;
+	b=jm+RZEFhELne8jVmE1WlKIFMrzFjenq5doqGp2MOzg0YJb0at2LwkvxULscd+dKPd58h
+	 FRDnJ57JIvgDi0hQ+LwhHVZ4xTnXRslyyUK57goprjZazFFFTouTesS49l7QWs9mOLJ79
+	 kldkqDtgKes3M+TcUIcWMCpSeIq59s/ebo7/lA/vItZOLcZCC5mKT2j5PAhuVdZZe+oMs
+	 yc+4NfzvbsFsIUa0OWxfYWJAu8KzCeO8hPoh2dhyVwvsSFRYUseEHZfu2h33Is96Jpjyz
+	 1lNQFUaR18JlnIiGszFc2NdWgQeoMsUzhn80HqqTcy7yHxqbc+NfsvXf+tjUmso0Feg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVo4MK8b;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qr6ttqlq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B5F1606A325
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:43:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACDC6606A32E;
+	Thu, 10 Dec 2026 15:43:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVo4MK8b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 841671F00A04;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qr6ttqlq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C5DF1F0092B;
 	Thu, 10 Dec 2026 15:43:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796917399;
-	bh=h8lvnSz6i8H8DVBxhbsiUp5dPxV4hVSz1G2oR7csOKc=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796917399;
+	bh=vn3Z4Eeq86ewq5TSMR7Qm5RKYMhRjntlLFwbhjq2Iss=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YVo4MK8b3MI7sH3Z7B400UiirE4mwmZ+2Eq4UpM5h9HafbQdIBA6tkBTOpIagWo8j
-	 vnpRv8YfUGd/4uQCnkcwUVYRMZZCfcDFp78BnP8HkGlhJNGGCzuxTTu6WqWH4ZcZYk
-	 pQ/bJocGvVjfj+qq0G4fG1g+7Ry4QfNSBpqFtmYdtAfTM6MxcReKjl5ILTiwboHdoP
-	 ylxVeP1Fa5Ec0JSkEp23GMDzoq4XIUlVrojFAcpSZdI+UCQ3hkKkUTeuDyeGGUpFuo
-	 w7ixYVE1rdGvxBMWr0QWAYAY/z4QNiCd36qldyaq6e2gSxFdJXHYHzh/CWNtoka8hp
-	 2/Yg3k7t1wsDQ==
-From: Sasha Levin <sashal@kernel.org>
+	b=qr6ttqlqF3DCxvrLUNiQXkqGPnbebrz790DJRmb8aoWF2I2rl1r0bFsEZUYfrC6mf
+	 W1ChFyW/N5oQV7Hh9h8BmX2spN7SILlpS2BRzO76nA9GbqKZ8Du8XxNriaF6vI1g3u
+	 8tDjRY7Or5VfYjBy63R+PmAFx7bgWugCaaetBBvU=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Sewook Seo <sewookseo@google.com>,
-	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
-	Lorenzo Colitti <lorenzo@google.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Linfeng Sun <linfeng.sun.dev@gmail.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 2/2] xfrm: check inner family via skb_dst for small_ipv6 DF clearing
-Date: Thu, 10 Dec 2026 10:43:16 -0500
-Message-ID: <20261210154251.3496652-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210154251.3496652-1-sashal@kernel.org>
-References: <2026121016-wafer-halved-b965@gregkh>
- <20261210154251.3496652-1-sashal@kernel.org>
+Subject: [PATCH 6.1 215/443] vdpa: invalidate DMA mappings before releasing memory
+Date: Thu, 10 Dec 2026 14:36:58 +0100
+Message-ID: <20261210134025.860548594@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,78 +62,121 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sewook Seo <sewookseo@google.com>
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit fdec80191ba24cfa4f6f374156efa2dab3828bc1 ]
+------------------
 
-Commit 6821ad877034 ("xfrm: do not set IPv4 DF flag when encapsulating
-IPv6 frames <= 1280 bytes.") intended to clear the outer IPv4 DF bit in
-xfrm4_tunnel_encap_add() when encapsulating inner IPv6 frames of at most
-IPV6_MIN_MTU (1280) bytes, by checking skb->protocol == htons(ETH_P_IPV6).
+From: Linfeng Sun <linfeng.sun.dev@gmail.com>
 
-However, its caller xfrm4_prepare_output() overwrites skb->protocol with
-htons(ETH_P_IP) before invoking xfrm4_tunnel_encap_add(), since
-commit 0c620e97b349 ("xfrm: remove output indirection from xfrm_mode").
-As a result, small_ipv6 always evaluates to false, leaving IP_DF set on
-outer IPv4 tunnel packets even when encapsulating <= 1280-byte IPv6
-frames.
+[ Upstream commit acbf36deb53d9e14e4768bf58883795a8232aa5b ]
 
-This issue was observed on devices in production use over IPv6-in-IPv4
-ESP-in-UDP tunnels where an intermediate IPv4 link has an MTU smaller
-than the encapsulated packet size (e.g. < 1362 bytes) and ICMPv4
-Fragmentation Needed errors are either filtered or not actionable below
-IPV6_MIN_MTU, causing encapsulated <= 1280-byte IPv6 packets to be
-dropped instead of fragmented by the outer IPv4 router.
+vdpa can release pinned pages and file references before the device stops
+using the corresponding mappings, allowing stale DMA to corrupt memory.
 
-At the time xfrm4_tunnel_encap_add() runs, skb_dst(skb) has not been
-popped yet and still represents the inner packet destination entry, as
-already used a few lines below to set top_iph->protocol via
-xfrm_af2proto(skb_dst(skb)->ops->family), while skb->len still holds the
-unencapsulated inner packet length. Check dst->ops->family == AF_INET6
-instead of skb->protocol so small_ipv6 works as intended.
+Invalidate mappings before dropping their backing references. For set_map
+backends, publish an IOTLB without the invalidated range and keep the old
+references if that fails. Do this immediately even within a batch.
 
-Tested on User-Mode Linux (ARCH=um) with a four-namespace IPv6-over-IPv4
-XFRM ESP tunnel reproducer across a 1300-byte MTU router link with ICMPv4
-Fragmentation Needed filtered (verifying 1280-byte inner IPv6 frames fail
-before the fix and pass via outer IPv4 fragmentation with the fix, while
-larger frames still preserve outer IP_DF), and verified all tests pass in
-tools/testing/selftests/net/xfrm_state.sh.
+Serialize vdpa_sim set_map updates with its worker so publishing a new map
+cannot race an active transfer. Abort mlx5 map replacement when resumable
+virtqueues cannot be suspended, since changing the memory region while
+those queues remain active would preserve the same stale DMA window. Reject
+zero-sized and wrapping invalidations before calculating their inclusive
+range end.
 
-Fixes: 6821ad877034 ("xfrm: do not set IPv4 DF flag when encapsulating IPv6 frames <= 1280 bytes.")
-Cc: stable@vger.kernel.org
-Cc: Maciej Żenczykowski <maze@google.com>
-Cc: Lorenzo Colitti <lorenzo@google.com>
-Assisted-by: LLM
-Signed-off-by: Sewook Seo <sewookseo@google.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+I found this bug myself, though the patch was written with AI assistance.
+
+Fixes: 4c8cf31885f6 ("vhost: introduce vDPA-based backend")
+Assisted-by: OpenAI-Codex:GPT-5
+Signed-off-by: Linfeng Sun <linfeng.sun.dev@gmail.com>
+Message-ID: <20260911-fix-vdpa-iotlb-lifetime-v3-2-8766d371748e@gmail.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+[ sashal: Dropped the vdpa_sim set_map mutex hunk and the mlx5 change_map suspend-failure hunk, since the mutex field and resumable-virtqueue APIs don't exist here; the vhost/vdpa.c changes are unchanged. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_output.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/vhost/vdpa.c | 40 +++++++++++++++++++++++++++++++---------
+ 1 file changed, 31 insertions(+), 9 deletions(-)
 
-diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-index 3353205c61e46..6d86a54d8cce1 100644
---- a/net/xfrm/xfrm_output.c
-+++ b/net/xfrm/xfrm_output.c
-@@ -277,11 +277,14 @@ static int xfrm4_beet_encap_add(struct xfrm_state *x, struct sk_buff *skb)
-  */
- static int xfrm4_tunnel_encap_add(struct xfrm_state *x, struct sk_buff *skb)
- {
--	bool small_ipv6 = (skb->protocol == htons(ETH_P_IPV6)) && (skb->len <= IPV6_MIN_MTU);
- 	struct dst_entry *dst = skb_dst(skb);
- 	struct iphdr *top_iph;
-+	bool small_ipv6;
- 	int flags;
+diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
+index 98f410a67bc99..aaaa180bfe9d2 100644
+--- a/drivers/vhost/vdpa.c
++++ b/drivers/vhost/vdpa.c
+@@ -769,10 +769,10 @@ static void vhost_vdpa_va_unmap(struct vhost_vdpa *v, struct vhost_iotlb *iotlb,
+ 	struct vdpa_map_file *map_file;
  
-+	small_ipv6 = (dst->ops->family == AF_INET6) &&
-+		     (skb->len <= IPV6_MIN_MTU);
-+
- 	if (!skb->inner_protocol) {
- 		skb_set_inner_network_header(skb, skb_network_offset(skb));
- 		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
+ 	while ((map = vhost_iotlb_itree_first(iotlb, start, last)) != NULL) {
++		vhost_vdpa_general_unmap(v, map, asid);
+ 		map_file = (struct vdpa_map_file *)map->opaque;
+ 		fput(map_file->file);
+ 		kfree(map_file);
+-		vhost_vdpa_general_unmap(v, map, asid);
+ 		vhost_iotlb_map_free(iotlb, map);
+ 	}
+ }
+@@ -845,21 +845,39 @@ static int vhost_vdpa_map(struct vhost_vdpa *v, struct vhost_iotlb *iotlb,
+ 	return 0;
+ }
+ 
+-static void vhost_vdpa_unmap(struct vhost_vdpa *v,
+-			     struct vhost_iotlb *iotlb,
+-			     u64 iova, u64 size)
++static int vhost_vdpa_unmap(struct vhost_vdpa *v,
++			    struct vhost_iotlb *iotlb,
++			    u64 iova, u64 size)
+ {
+ 	struct vdpa_device *vdpa = v->vdpa;
+ 	const struct vdpa_config_ops *ops = vdpa->config;
++	struct vhost_iotlb_map *map;
++	struct vhost_iotlb new_iotlb;
+ 	u32 asid = iotlb_to_asid(iotlb);
++	u64 last = iova + size - 1;
++	int ret;
+ 
+-	vhost_vdpa_iotlb_unmap(v, iotlb, iova, iova + size - 1, asid);
++	if (ops->set_map && !ops->dma_map) {
++		vhost_iotlb_init(&new_iotlb, iotlb->limit, iotlb->flags);
++		list_for_each_entry(map, &iotlb->list, link) {
++			if (map->start <= last && map->last >= iova)
++				continue;
++			ret = vhost_iotlb_add_range_ctx(&new_iotlb, map->start,
++							map->last, map->addr,
++							map->perm, map->opaque);
++			if (ret)
++				goto reset;
++		}
+ 
+-	if (ops->set_map) {
+-		if (!v->in_batch)
+-			ops->set_map(vdpa, asid, iotlb);
++		ret = ops->set_map(vdpa, asid, &new_iotlb);
++reset:
++		vhost_iotlb_reset(&new_iotlb);
++		if (ret)
++			return ret;
+ 	}
+ 
++	vhost_vdpa_iotlb_unmap(v, iotlb, iova, last, asid);
++	return 0;
+ }
+ 
+ static int vhost_vdpa_va_map(struct vhost_vdpa *v,
+@@ -1109,7 +1127,11 @@ static int vhost_vdpa_process_iotlb_msg(struct vhost_dev *dev, u32 asid,
+ 		r = vhost_vdpa_process_iotlb_update(v, iotlb, msg);
+ 		break;
+ 	case VHOST_IOTLB_INVALIDATE:
+-		vhost_vdpa_unmap(v, iotlb, msg->iova, msg->size);
++		if (!msg->size || msg->iova > U64_MAX - msg->size + 1) {
++			r = -EINVAL;
++			break;
++		}
++		r = vhost_vdpa_unmap(v, iotlb, msg->iova, msg->size);
+ 		break;
+ 	case VHOST_IOTLB_BATCH_BEGIN:
+ 		v->batch_asid = asid;
 -- 
 2.53.0
+
+
 
