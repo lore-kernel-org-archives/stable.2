@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912499;
-	b=ezmA0vHPmwTOuEiYzZGFcQQQzprywx0up5oEklpkYhXEDTqhNr0xvpNXsuXR5cD6Ykh2
-	 da6NzfXnqWRatdgZdm1SWM7tm3hMuIGgjEl26bjYOtrTfbC7r1RAv+Da/g7jmQkW/2nvC
-	 ds2aKlt16YUK5vLaq7S4SIiSpbONe55p5w+WlYRUslpo4VqAYU9+NI7a0lMNDQ2NXENla
-	 AQfD90F+rt6HJN0vy4ze4CPpZThfQrGWEtNgGf0uGsFitDIlSnmHVf6eQMRD3xBFhdKZC
-	 D0LD1cgiBkqY/rC1DLhGYFQogLpgQ2Mzz4C2kn5rmcvIDX4LV9OLOsNDR59oL//rIUg==
+	t=1796912500;
+	b=EsrOnK7spsemQdWDG6yljKIyeGq5orCndF22fQ3O9xn1L24SCdKnTiOS1IqDFGbyQm6G
+	 LLjXubnvbk9jySS6Ulud1iZMgADIZvXg9Kq7dsEuLCfsyxJSWQ/8Dz+JC4AgBJ1WIMv7r
+	 neYEB1Rf8jGwd8hkhcxUZDEg2lAiNaEhgWedxC/s2M2b2ogT65xzUFcWDkx9xxNEQuY0b
+	 hucRwRR5zRWIMnxWZyXJ/BhfWMHHnsTbHbDbvFgkN9XXow5oPM7lOb1SxWMJTknFoxmyT
+	 Xv8gNehFdtaDppIoGYh0GXDL7eAFdVUJxX9Gt/Xh2KeDpw5RVcTixLLMh/NvYUlUQZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912500;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uu1bhjPUMBmW29dMPL7t1zVFDL4mQnduZ17J8Tb89PA=;
-	b=yn/6/felae2XVDDLysOECbO5tSst13WVVLjQnYDWmm4bSDQAlMNZl6qxOz1oYa0ohn+K
-	 DSeJ0kiz805zTmX3XXyxoBOG7L14irpProW+rUwsmdA/WSj/Q/chohLKWX3HsmhyThqIn
-	 t850Azmf6yxJ7t67XWJtBLl2loaTU2BgXb+P4mmvdhPXdaE3cSpr1E0Yx2vShuQyicCo/
-	 59IIBC428nHcxRHKVwdffNWiPH8MySP13UDEfenGkjS/r/AGnCEbH3n9C7Ht7tVnhmR91
-	 mbCQtqAqRUvkVbe8iZdW2utQYbABFzeqH5W00fggPowHsQDINl59HPWaeCrkbh6RujA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=55WuaqqZYqO/zI+xS33gcxfPlMejCeZ2wQCRjkitUUM=;
+	b=0sT1BhMsf8VH6cSK4HE8dKc3uXU/w5UZvxRGbfyFlNz8kHLY1sIUrbzRUJMioQ3xEKmT
+	 TmviD5QuiCPXKPxqb8wSOL/uvk/q3arbGpuFsQHddyMzkhnebmR06Hh2NYveDBp4ty65x
+	 xcFCRKJB9mCzvKDq1q06ivmsZQejloy75fHdYV/B7NNAV9XovyevB8MEwaR4q6w8ud/+0
+	 uA5v9gRE8zZLV4fnPmqeBbj/6O7ZFGL4r1GG9RFK8E336I5a+RbW9lTLQ1no8FBWb5K22
+	 AkP4ZnRkq7M1WWnyUmCdTG1Z3lJ/BhOp1SuxMvnFcJv0Lbv5sasoNXy3hN9Sr3HqJ9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUbv52g0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YSo7J/nM";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E84C606A696;
-	Thu, 10 Dec 2026 14:21:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86300606A689;
+	Thu, 10 Dec 2026 14:21:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUbv52g0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE27B1F00AD8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSo7J/nM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E2CB1F00A14;
 	Thu, 10 Dec 2026 14:21:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912499;
-	bh=uu1bhjPUMBmW29dMPL7t1zVFDL4mQnduZ17J8Tb89PA=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796912500;
+	bh=55WuaqqZYqO/zI+xS33gcxfPlMejCeZ2wQCRjkitUUM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sUbv52g0dD3bWqF1laf/bwNGCLwN46PENGltgjHb6yAaz3yy3qsdJqA08RhOBRYKu
-	 5gD8serxUTpwisdmTKRnRzsEMj4kq91cHOH29bEIbp/X5mxAQVaLdMkOKtDwcAUnN7
-	 u8pvTA7ixKrBzWbXjrtFgbEsLs+Awxi5KoFiKnyk=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	sungbyeongchan <tjdqudcks0424@naver.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 336/588] virtio_ring: use shadow flags when detaching split descriptors
-Date: Thu, 10 Dec 2026 14:36:48 +0100
-Message-ID: <20261210134040.633329701@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
-References: <20261210134031.977578958@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=YSo7J/nMh/aibzRu2vGMde3ywrDv8qcGKIFaag50FQSM9253EjUl1SWuNA3DS89pj
+	 2F+JTJXMxcYdLRRmMMTUXF064Jmt/YcSpOS/gcPtIFgy2kH/UDS8pYBsK9KxcqiVIF
+	 kW7etyij5DjVp7LyRokh7WmNotzLEQXYP1LFicNtIOjOJBp1zvhN9ot8KsIAHwZD5l
+	 /YV/caaKnsd9akH4IbhMtRLsUxYlXm9Jr4k3+FgAQXsx+im3hZqQXg/Xu0ZZA5rRof
+	 7F4axSngXCprWHC7L+dMF5KNAbbGVypmWLULZYdXNFmBhYBecfsEPGeCeuw+L/4h5r
+	 A0CfVFCGSjDZg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 6/9] mailbox: sun6i-msgbox: Free IRQ before disabling clock on teardown
+Date: Thu, 10 Dec 2026 14:20:28 +0000
+Message-ID: <20261210142101.2525555-7-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210142101.2525555-1-lee@kernel.org>
+References: <20261210142101.2525555-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,57 +67,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+sun6i_msgbox_probe() requests the interrupt using devm_request_irq()
+before initialising mbox->controller and mbox->lock, while
+sun6i_msgbox_remove() manually calls mbox_controller_unregister() and
+clk_disable_unprepare() before devres frees the IRQ.  An interrupt
+arriving during probe failure or device removal can access unclocked
+MMIO registers or freed controller data in sun6i_msgbox_irq().
 
-------------------
+Retrieve the IRQ via platform_get_irq() and register it with
+request_irq() after initialising mbox->controller and mbox->lock, then
+explicitly call free_irq() before disabling the clock in both the probe
+error path and sun6i_msgbox_remove().
 
-From: sungbyeongchan <tjdqudcks0424@naver.com>
-
-[ Upstream commit e498eb93f961db1a1dfdabd373500f0d4019c9a4 ]
-
-Split virtqueues save descriptor flags and next indexes in desc_extra
-before publishing descriptors to the device. The detach path uses the
-shadow next index, but decides whether to continue by rereading the NEXT
-flag from the shared descriptor.
-
-Use the shadow flags for the continuation decision as well. This keeps
-all detach metadata in the same driver-owned snapshot and avoids an
-unnecessary shared-ring read.
-
-Fixes: 72b5e8958738 ("virtio-ring: store DMA metadata in desc_extra for split virtqueue")
-Acked-by: Michael S. Tsirkin <mst@redhat.com>
-Assisted-by: LLM
-Signed-off-by: sungbyeongchan <tjdqudcks0424@naver.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261008050423.32221-1-tjdqudcks0424@naver.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
+Closes: https://sashiko.dev/#/bug/linux-b10c9846-995f-40c3-a18c-97b9cb0d0611
+Cc: stable@vger.kernel.org
+Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/virtio/virtio_ring.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
-index 22eba36a1c6d1..646a5023cbcf8 100644
---- a/drivers/virtio/virtio_ring.c
-+++ b/drivers/virtio/virtio_ring.c
-@@ -783,7 +783,6 @@ static void detach_buf_split(struct vring_virtqueue *vq, unsigned int head,
- {
- 	struct vring_desc_extra *extra;
- 	unsigned int i;
--	__virtio16 nextflag = cpu_to_virtio16(vq->vq.vdev, VRING_DESC_F_NEXT);
+v1 => v2:
+ - Collect Reviewed-by tag from Chen-Yu Tsai
+ drivers/mailbox/sun6i-msgbox.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/mailbox/sun6i-msgbox.c b/drivers/mailbox/sun6i-msgbox.c
+index 1cbc4d478beb..4c5669035420 100644
+--- a/drivers/mailbox/sun6i-msgbox.c
++++ b/drivers/mailbox/sun6i-msgbox.c
+@@ -12,7 +12,6 @@
+ #include <linux/mailbox_controller.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+-#include <linux/of_irq.h>
+ #include <linux/platform_device.h>
+ #include <linux/reset.h>
+ #include <linux/spinlock.h>
+@@ -48,6 +47,7 @@ struct sun6i_msgbox {
+ 	struct clk *clk;
+ 	spinlock_t lock;
+ 	void __iomem *regs;
++	int irq;
+ };
  
- 	/* Clear data ptr. */
- 	vq->split.desc_state[head].data = NULL;
-@@ -793,7 +792,7 @@ static void detach_buf_split(struct vring_virtqueue *vq, unsigned int head,
- 	/* Put back on free list: unmap first-level descriptors and find end */
- 	i = head;
+ static bool sun6i_msgbox_last_tx_done(struct mbox_chan *chan);
+@@ -255,11 +255,6 @@ static int sun6i_msgbox_probe(struct platform_device *pdev)
+ 	/* Disable all IRQs for this end of the msgbox. */
+ 	writel(0, mbox->regs + LOCAL_IRQ_EN_REG);
  
--	while (vq->split.vring.desc[i].flags & nextflag) {
-+	while (extra[i].flags & VRING_DESC_F_NEXT) {
- 		i = vring_unmap_one_split(vq, &extra[i]);
- 		vq->vq.num_free++;
+-	ret = devm_request_irq(dev, irq_of_parse_and_map(dev->of_node, 0),
+-			       sun6i_msgbox_irq, 0, dev_name(dev), mbox);
+-	if (ret)
+-		goto err_disable_unprepare;
+-
+ 	mbox->controller.dev           = dev;
+ 	mbox->controller.ops           = &sun6i_msgbox_chan_ops;
+ 	mbox->controller.chans         = chans;
+@@ -271,14 +266,26 @@ static int sun6i_msgbox_probe(struct platform_device *pdev)
+ 	spin_lock_init(&mbox->lock);
+ 	platform_set_drvdata(pdev, mbox);
+ 
++	mbox->irq = platform_get_irq(pdev, 0);
++	if (mbox->irq < 0) {
++		ret = mbox->irq;
++		goto err_disable_unprepare;
++	}
++
++	ret = request_irq(mbox->irq, sun6i_msgbox_irq, 0, dev_name(dev), mbox);
++	if (ret)
++		goto err_disable_unprepare;
++
+ 	ret = mbox_controller_register(&mbox->controller);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to register controller: %d\n", ret);
+-		goto err_disable_unprepare;
++		goto err_free_irq;
  	}
+ 
+ 	return 0;
+ 
++err_free_irq:
++	free_irq(mbox->irq, mbox);
+ err_disable_unprepare:
+ 	clk_disable_unprepare(mbox->clk);
+ 
+@@ -290,6 +297,7 @@ static void sun6i_msgbox_remove(struct platform_device *pdev)
+ 	struct sun6i_msgbox *mbox = platform_get_drvdata(pdev);
+ 
+ 	mbox_controller_unregister(&mbox->controller);
++	free_irq(mbox->irq, mbox);
+ 	/* See the comment in sun6i_msgbox_probe about the reset line. */
+ 	clk_disable_unprepare(mbox->clk);
+ }
 -- 
-2.53.0
-
-
+2.56.1.987.g2ec0ab4260-goog
 
