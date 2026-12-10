@@ -1,61 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942384;
-	b=A1KD/1IPZ9RrJiYdHpyo7bv6w6QLQirCfN/8FP9g0+Ftgh03xSa0sMuAjca9GZo/JrCk
-	 zZVe08+9/wOAhm7HSrIRU9WAvg9M4xFHCTZxGnd4q20GYyesl3EQ9aNzepKr8l8nUOfB3
-	 //BDz3VJpZKhJLsSDsmvPTBL38QA55AsQwLC5eRjJemN3sotlMlyUD/cbeNoZnCAsQcj4
-	 I8kXzu4JMaXYrLhEB02P/oU9CmWCDdRZrl/yaCQ7IxIeQFf8/TzjKVWz/MMyH0rNo+nRV
-	 A1IKUxqCv3efHlFHKg9gyugoncFkfyovP9Cwy1npTbJI+/V3T9t8eMzOPfh48xUyH1w==
+	t=1796942380;
+	b=uBjjNflU+9bGPSfZsY0ot0v4D52cVCefgXknDSrUW3WUxmkBwBBUQyN+X7QhMQDj2riy
+	 zuWb5RdX4kasc1Abi4s+nysR/XtloON8VIe5xD0ZekMvM9fNB24vBQkg8wX98uTpFk8t4
+	 tAj29lK22Yk4aq9ZSmrZNfyPGaCdjUk1DmpCDifSCWD3dmZAuPDRxQ3zPfg5DdRKP8P3T
+	 8pXWEi8NOmUwjS8TgruJjLe96YWVadlyri07nb8EmAnPmyRH2Au/kfQWx1ya+CbBIT379
+	 1LXV5T6Gku605ywLmz309UJHo7zCf1bZ+RhDuag/hNK7qwyiOdbB1n3qhCTv3C8eC9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942380;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=oSTsWRsJCu4nFfSmkwXsftLm0ivHX7k3FIALBk75XnA=;
-	b=jGA9GQ+Uy+BSTLHpA2iYf0TzWlNuEsC2YTAgKH9eD2JpBnm3c6vj5BZ6CvYxcM8D8THs
-	 J8nwhw01qT/b2Ud/p9P0MdAA/u+Tt/GB4XFvK2Unpb/pd0PaxDNXg+490tJzKtiS5G0HC
-	 qtPfJR/6e3KcPEr80s8tlKQM1bsddnX4YLpZIYFG5vTH2LHeCBza3KgGyqPmAdLdpV11P
-	 1x8A37/hlb1EiH853PQ5j0c1iJGjS4v7bT+qJJFW9HwnEqfjUli/o/SCPcNGphJ9dyS5+
-	 TZRATGp6ZYqEY7+asbF0YA7jBMFobTJl7LgnS7XMwIRpgseLkpH0UPq33Yp7ZS7cltw==
+	bh=2yViT6x40Toj4FDk16GvUfu0WOsrDjYAfE7rFF3Lhzw=;
+	b=s2Cco2DlRBrQHXWLxnvw3FRNoHE2aPUc3Msc+9WXeOEsN+/YxSv0gdyxbPGbd6yMWF1Z
+	 ccjqVCw5GjW+2iLWqjE+ng7c8Mab3M5FkR2uz3fROpMr5Nmw7uQYZADFGIJ+dldNTnYqK
+	 Sm7HuEaIsiOKdDThMfop67Mwe7zQNF2JKPpw9epCw+3Qx6IcTFuoeW+33/3lqThdNeWTJ
+	 oABtngopXfbGrNDSyQTWQtMuVnN7fuZiISQ7YMRncIx/CnpwshkcDoyziYKbUM9brYoBv
+	 nilUXRIbMx5cyHoK/6HBEoSI3EOy+hgJrGI8c60r4jeCLv4LPw6GjwjHlpj4cvGHpTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xF5sZBZp;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mKx5zdqp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49044606A325;
-	Thu, 10 Dec 2026 22:39:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A91D7606A32D;
+	Thu, 10 Dec 2026 22:39:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xF5sZBZp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FB4D1F0092B;
-	Thu, 10 Dec 2026 22:39:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mKx5zdqp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704701F00A04;
+	Thu, 10 Dec 2026 22:39:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942384;
-	bh=oSTsWRsJCu4nFfSmkwXsftLm0ivHX7k3FIALBk75XnA=;
+	d=linux-foundation.org; s=korg; t=1796942380;
+	bh=2yViT6x40Toj4FDk16GvUfu0WOsrDjYAfE7rFF3Lhzw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=xF5sZBZpgJOE8p12xf4hKsv5O2p28UIoI9PyDIk2+uVISKvaSr2scu0xSlDzoghwC
-	 KjW8RQABZe2TDqrJvJg+1qyu/iKirNjIe5fjn9PQRwyqPpoYom0hyslpL3CIZNYMyr
-	 GO1lujfY+UPeY5rd55kvkUaWj92rgDbzUQ+j+G5k=
-Date: Thu, 10 Dec 2026 14:39:43 -0800
-To: mm-commits@vger.kernel.org,will@kernel.org,vivek.kasireddy@intel.com,
-	vbabka@kernel.org,svens@linux.ibm.com,surenb@google.com,
-	stable@vger.kernel.org,skhan@linuxfoundation.org,rppt@kernel.org,
-	riel@surriel.com,rdunlap@infradead.org,peterz@infradead.org,
-	peterx@redhat.com,osalvador@suse.de,osalvador@kernel.org,npiggin@gmail.com,
-	nao.horiguchi@gmail.com,muchun.song@linux.dev,mhocko@suse.com,
-	mgorman@suse.de,mason@kernel.org,luojiajun3@huawei.com,ljs@kernel.org,
-	linmiaohe@huawei.com,liam@infradead.org,leitao@debian.org,kraxel@redhat.com,
-	josef@toxicpanda.com,jgg@ziepe.ca,hughd@google.com,hca@linux.ibm.com,
-	gourry@gourry.net,gor@linux.ibm.com,corbet@lwn.net,borntraeger@linux.ibm.com,
-	baolin.wang@linux.alibaba.com,arnd@arndb.de,apw@canonical.com,
-	aneesh.kumar@kernel.org,airlied@redhat.com,agordeev@linux.ibm.com,
-	ackerleytng@google.com,4ncienth@gmail.com,david@kernel.org,
+	b=mKx5zdqpIOpvMAa+URMGis2bbcEnw/pyIEsn4SZmi83jMeyuYdqk3gvGrNb45Ms4G
+	 x6s16aOfA9GxjKK7qjErnSOFc4XgxeStdpW+YZZQY4NsVDYvPlob4AjZCigkQr+5Tf
+	 NR+qUzwlfT8RwGrutECqywvGyrZ0ZYyvUZDOhL+w=
+Date: Thu, 10 Dec 2026 14:39:40 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
+	stable@vger.kernel.org,pfalcato@suse.de,ljs@kernel.org,liam@infradead.org,
+	jannh@google.com,ahuang12@lenovo.com,adrianhuang0701@gmail.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261116-fixes_hugetlb-v2-2-4dd9e94ea9ac@kernel.org>
-References: <20261116-fixes_hugetlb-v2-2-4dd9e94ea9ac@kernel.org>
-Subject: [merged mm-stable] mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch removed from -mm tree
-Message-Id: <20261210223944.0FB4D1F0092B@smtp.kernel.org>
+In-Reply-To: <20261118103421.776-1-adrianhuang0701@gmail.com>
+References: <20261118103421.776-1-adrianhuang0701@gmail.com>
+Subject: [merged mm-stable] fs-proc-task_mmu-avoid-spurious-seq_file-warning-on-interrupted-vma-lookup.patch removed from -mm tree
+Message-Id: <20261210223940.704701F00A04@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,136 +57,80 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: compare against persistent count when freeing lowmem folios
+     Subject: fs/proc/task_mmu: avoid spurious seq_file warning on interrupted VMA lookup
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
+     fs-proc-task_mmu-avoid-spurious-seq_file-warning-on-interrupted-vma-lookup.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb: compare against persistent count when freeing lowmem folios
-Date: Mon, 16 Nov 2026 19:29:23 +0100
+From: "Adrian Huang (Lenovo)" <adrianhuang0701@gmail.com>
+Subject: fs/proc/task_mmu: avoid spurious seq_file warning on interrupted VMA lookup
+Date: Wed, 18 Nov 2026 18:34:21 +0800
 
-try_to_free_low() gets a target number of persistent folios, but
-compares it with "nr_huge_pages", which includes surplus folios. As a
-result, it can free lowmem folios below that target.
+Commit 5631da56c9a8 ("fs/proc/task_mmu: read proc/pid/maps under per-vma
+lock") introduced the possibility of returning -EINTR from proc_get_vma()
+when a fatal signal interrupts mmap_read_lock_killable().
 
-For example, with two persistent folios and one surplus folio, a target
-of two can still end up freeing one persistent folio.
+The issue can be reproduced using stress-ng's VMA stressor, which reads
+/proc/self/maps while concurrently modifying VMAs and periodically
+terminates child processes with SIGKILL.  The reproduced command is:
 
-Compare against persistent_huge_pages() instead. Convert the macro to a
-helper function and place it before try_to_free_low().
+  # stress-ng --vma 0 -t 60
 
-Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-2-4dd9e94ea9ac@kernel.org
-Fixes: 7893d1d505d5 ("hugetlb: Try to grow hugetlb pool for MAP_PRIVATE mappings")
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+When the VMA lookup is interrupted, proc_get_vma() returns an error
+pointer without advancing the position index.  Consequently,
+seq_read_iter() emits the following rate-limited informational message:
+
+  seq_file: buggy .next function m_next did not update position index
+
+Save the current position in priv->last_pos before checking the VMA lookup
+result, allowing it to be reused by both successful and error paths. 
+Advance the position index when returning an error to avoid the spurious
+warning, while preserving the original error handling.
+
+Link: https://patch.msgid.link/20261118103421.776-1-adrianhuang0701@gmail.com
+Signed-off-by: Adrian Huang (Lenovo) <adrianhuang0701@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Muchun Song <muchun.song@linux.dev>
-Reviewed-by: Rik van Riel <riel@surriel.com>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Mel Gorman <mgorman@suse.de>
-Cc: Andy Whitcroft <apw@canonical.com>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Dave Airlie <airlied@redhat.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
+Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: Will Deacon <will@kernel.org>
-Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Heiko Carstens <hca@linux.ibm.com>
-Cc: Vasily Gorbik <gor@linux.ibm.com>
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: Sven Schnelle <svens@linux.ibm.com>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: Chris Mason <mason@kernel.org>
-Cc: Daehyeon Ko <4ncienth@gmail.com>
-Cc: luojiajun <luojiajun3@huawei.com>
-Cc: Ackerley Tng <ackerleytng@google.com>
-Cc: "Gregory Price (Meta)" <gourry@gourry.net>
+Cc: Jann Horn <jannh@google.com>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Adrian Huang <ahuang12@lenovo.com>
 Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ fs/proc/task_mmu.c |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios
-+++ a/mm/hugetlb.c
-@@ -1348,6 +1348,11 @@ static unsigned long available_huge_page
- 	return h->free_huge_pages - h->resv_huge_pages;
- }
+--- a/fs/proc/task_mmu.c~fs-proc-task_mmu-avoid-spurious-seq_file-warning-on-interrupted-vma-lookup
++++ a/fs/proc/task_mmu.c
+@@ -211,16 +211,17 @@ static struct vm_area_struct *proc_get_v
  
-+static unsigned long persistent_huge_pages(const struct hstate *h)
-+{
-+	return h->nr_huge_pages - h->surplus_huge_pages;
-+}
-+
- static struct folio *dequeue_hugetlb_folio(struct hstate *h, gfp_t gfp_mask,
- 					   struct mempolicy_interpreted *mpoli)
- {
-@@ -3799,7 +3804,7 @@ static void try_to_free_low(struct hstat
- 		struct folio *folio, *next;
- 		struct list_head *freel = &h->hugepage_freelists[i];
- 		list_for_each_entry_safe(folio, next, freel, lru) {
--			if (count >= h->nr_huge_pages)
-+			if (count >= persistent_huge_pages(h))
- 				goto out;
- 			if (folio_test_highmem(folio))
- 				continue;
-@@ -3853,7 +3858,6 @@ found:
- 	return 1;
- }
+ retry:
+ 	vma = get_next_vma(priv, *ppos);
+-	/* EINTR of EAGAIN is possible */
++	/* Store previous position to be able to restart if needed */
++	priv->last_pos = *ppos;
+ 	if (IS_ERR(vma)) {
+ 		if (PTR_ERR(vma) == -EAGAIN && fallback_to_mmap_lock(priv, *ppos))
+ 			goto retry;
  
--#define persistent_huge_pages(h) (h->nr_huge_pages - h->surplus_huge_pages)
- static int set_max_huge_pages(struct hstate *h, unsigned long count, int nid,
- 			      nodemask_t *nodes_allowed)
- {
++		/* Advance to avoid spurious buggy seq warning in dmesg */
++		(*ppos)++;
+ 		return vma;
+ 	}
+ 
+-	/* Store previous position to be able to restart if needed */
+-	priv->last_pos = *ppos;
+ 	if (vma) {
+ 		/*
+ 		 * Track the end of the reported vma to ensure position changes
 _
 
-Patches currently in -mm which might be from david@kernel.org are
+Patches currently in -mm which might be from adrianhuang0701@gmail.com are
 
-mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
-mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch
-mm-hugetlb-restore-the-reservation-when-racing-with-another-reservation.patch
-mm-hugetlb-return-the-reservation-to-the-subpool-on-error.patch
-mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
-mm-hugetlb-keep-hpage_resv_unmapped-when-forking.patch
-mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
-mm-memfd-mark-new-hugetlb-folios-migratable.patch
-mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
-mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
-fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
-hugetlbfs-fix-integer-overflow-when-punching-holes.patch
-hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
-hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
-hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch
-mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch
-hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch
-mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas.patch
-mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
-mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
-mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
-mm-hugetlb-dont-unshare-pmds-without-pmd-table-sharing.patch
-mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
-mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
 
