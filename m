@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910522;
-	b=asrXWozylI8GdiktL5qK+7XXqP2yFsWdF1mH/61N1uyJNBUARpp2eLmtsPRXHJgl2JWH
-	 iEoM3xDB6ZufsLmZefRynDDtHWTccPfNmtsJji8gerwzBHmhw3O+nzejUTpD/5N49WO8Z
-	 HtuR2BlfnATn+QvZJUV6LH9nqD2SfXD5O2mNyW7vt01AcOzHvDf9osnQITdQOdCjWtpGU
-	 KAj9TxqNgxU0baj2a5yvzZ41fp22b8bmyKcPUNuCoLfVPVWIeT2LS1i8U6BbOpxpESZ86
-	 LJkJ1OL/ndv/GCh2xf6TAVmv+NxZ4mlP0PnGg304DAa90BKj6V2qN83Dwh2E7buhSeA==
+	t=1796910518;
+	b=arb4fW8Mn1UnnIVJ/OPFkeQbw0qbaFnjusi203b0aCx4EaN9W5qr7i7hUlntdN/klLcY
+	 AJLgLRCbK018d6RbMceoYc+mhojEC4TqpPFs/V17EZpDbJ+2vzyEY6tRmRol11xFILpxv
+	 mqgt6GsALESZ4firA6d7b+TG1xCt0rHb7CsSpW4fTecShT0UvJ5lKeO67kZTr0zyDB/Eg
+	 TL9gMrc9OndV+nPmRBK9Da2wUYDwlZAZaqXVcBYstnPFEyP7REYtegltNfYp5GmO4w5p8
+	 kW1eckNlMyC62vjTGuvHMx0vqvNoNXgVuRZyYtbE3EJGShUEs2kqy08WBSF8zlqEYCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910522;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cNmex52l5F1I05CSSBXjEiVx5rxAIMky1eKV2W0GOs0=;
-	b=nnJqHe2PbijfWMWdXR3uDFt0Z55UiqmFTGCUswpAT8QI+ykTKzFdUcSWyFUYTD1+vYU+
-	 eNKs45CRcNfF81gg+xitckd8udRFIU8Yl2IGFbCQkg3yJbhOVfrX34njs0eJ0Czc9Zst4
-	 RFq8e7srjjW3sVsh9D+9/6g+LAbLoDtGLAmPFuhykBPEvK+XuT086zHQzMlSrTqKANOyu
-	 OrhsDN+Ny2lY9ReU7l2BWhcCVsHBnfG9+PuVv59Y0DFvkfgGFwCSTkIuYruWIbecDMxVi
-	 T/zVL4lug7ZB2wGkKrRxP9asvuXNH4iXGLDqWzeCXjfp5vEk8Npda02JqV+ieUBtauw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910518;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8AyYUb4yqX/I6w76+pTeKhBB7wSSDUadbEEL1eIQqtk=;
+	b=v7T2j2gthRCaeFlchYf8hhA2JZuozWuHCbxJPi09l3+YekrToPyqZ+OjD6ED5czJov2X
+	 NP6kL4yJJgUgLHJ64zfjT+7ajJNP3n6jlsgxXVRfHzrJwF7XM+/srNOJKgA5CH02/YPVy
+	 ibxLI7iORZvV6tbYeMtATAmFzJEiXL3WizoaXReO08S0nfOVzEhl6HnDj4Jlq2oaDLCMM
+	 6ariG4hKvQCiYusZ8YWbiZuJeiHyR1CpzEnAH1r0N0rNBNsQULwFGw4gvg5QVcHt+PzVm
+	 VaguQOxx0TuPm4j7r/MBIC9webkhW5mbWK7wlKhYJjBvga6ZXbALPHz0OqXm+sEC2ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N3ZnXzLh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6NZ4ye6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF3DD606A31A;
-	Thu, 10 Dec 2026 13:48:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA17606A329
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:48:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N3ZnXzLh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33CD41F00A10;
-	Thu, 10 Dec 2026 13:48:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910521;
-	bh=cNmex52l5F1I05CSSBXjEiVx5rxAIMky1eKV2W0GOs0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N3ZnXzLhQa9L0Z0EagL1IvyOLx29ABZHYX+PlOu9NCzrRUQhi42ZB7P8zm6cldDL/
-	 YK9mG/FlsqHGlxjNIsiJuHiIDfts9sbkp/Td5YKKtIcA8IxRKX1P93ZDN3B7IGNEB4
-	 koEvx0FX578MYyoCfAQPL+tSIfvVi5dMJP9cBbEU=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Christoph Hellwig <hch@infradead.org>,
-	Zakaria Belkadi <zakaria.belkadi@inria.fr>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Caleb Sander Mateos <csander@purestorage.com>,
-	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 7.3 142/509] block: bounce user PI when writes may remap reference tags
-Date: Thu, 10 Dec 2026 14:34:49 +0100
-Message-ID: <20261210134027.133935501@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
-References: <20261210134023.226654407@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6NZ4ye6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C2101F00A07
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:48:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796910518;
+	bh=8AyYUb4yqX/I6w76+pTeKhBB7wSSDUadbEEL1eIQqtk=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=D6NZ4ye6k9Sy/VlvjVsq6P0uXVs1b/P5OT8TSYBU+QrtLRGfUQWc1WeaPqaELyr3j
+	 tC+8H+s/YTw4nTcsniH5eyQ/CnWInZC9sCqIGPPBIlakBFCkMsQ4x6bz/H6sBzpyni
+	 brJn5lLCzIQa6+eJPI3XBaEnlWaZz3KeXnILl4ivXzAS0A5K6a9PL2fattmbmyimaP
+	 BvL1/jJ9LOtgaCuGqfaGbCd7tklndYlxnH32///7pzOwGM1GWtbXH6l0+cxn4oKpV3
+	 ABayR8szSctj53XoZnUdeY7zW+Ir66DVDgiGhnovpDWHGNqQVJum0rNmnSRFAayoCg
+	 saUI5ckfN2/8w==
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c3a2d841d2so661040e87.3
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 05:48:38 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHfUZLCmqTw8bWZLbNsIsvkh/igwr4Ket7fpEqbr5rHakX59RjKjA2Fw4h/7gIU1hvVyIknrgA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPCyqQs4kxyaxrV/pSSz5abpIKd7/e8x1UWpOqD2Pc9z+x+puF
+	QPZkIRoCIZxGLKjqaWUg+IAjbsqUUQ9XU5RXbxzROKspJh+Q5fYiy1d/6z+w+TUIxTpu/+rjRQe
+	JsiLlMzTFu0PK3JUBT/slcBKuq6UexsQ=
+X-Received: by 2002:a05:6512:3054:b0:5c1:488e:a069 with SMTP id
+ 2adb3069b0e04-5c3b4b31822mr1803274e87.13.1796910517148; Thu, 10 Dec 2026
+ 05:48:37 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,61 +59,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1796203691.git.lee@kernel.org> <f9d705abea198f76ecff99e40577e7de5a984f1f.1796203691.git.lee@kernel.org>
+ <c2218c6b4470ef6933bf674f66d72eaa370f7cf3.camel@foss.st.com>
+In-Reply-To: <c2218c6b4470ef6933bf674f66d72eaa370f7cf3.camel@foss.st.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 14:48:24 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=X-CoY8YRSTFios76mA6uWq6CjKT6ngptgoCGhzhpfMQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rZyGSGOnddimarLUkv481mtT67jtAsTc2_WBRXqXWXcR6ZyJqrDF-EjlE
+Message-ID: <CAD++jL=X-CoY8YRSTFios76mA6uWq6CjKT6ngptgoCGhzhpfMQ@mail.gmail.com>
+Subject: Re: [PATCH 01/12] pinctrl: stm32: Validate npins against STM32_GPIO_PINS_PER_BANK
+To: Antonio Borneo <antonio.borneo@foss.st.com>
+Cc: Lee Jones <lee@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Ju Nan <junan76@163.com>, 
+	Fabien Dessenne <fabien.dessenne@foss.st.com>, linux-gpio@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+On Wed, Dec 2, 2026 at 5:14=E2=80=AFPM Antonio Borneo
+<antonio.borneo@foss.st.com> wrote:
 
-------------------
+> I agree, this change fixes the case of incorrect values for the DT proper=
+ty
+> "gpio-ranges", values not checked by 'make dtbs_check'.
+>
+> I thought we should trust the DT as correct, avoiding too many checks in =
+the drivers.
+> Is there any news I have missed?
+> Or is this a special case, as it involves a potential out-of-bounds array=
+ access?
 
-From: Zakaria Belkadi <zakaria.belkadi@inria.fr>
+Exactly, we mostly trust the schema checks, but we check
+out-of-bounds in code as well because otherwise malformed
+device trees can be used as an attack vector.
 
-commit 348d25516523c3edfec477d56abde2b2491dbf9d upstream.
-
-On an io_uring O_DIRECT write, bio_integrity_map_user() can attach the
-caller's protection information (PI) buffer directly to the bio. The
-block layer pins the pages for reading, but reference-tag remapping can
-write to those same pages.
-
-A caller with write access to a block device whose integrity profile
-enables reference-tag remapping can therefore modify a page it can
-only map for reading. In testing, remapping changed a tag in the page
-cache of a read-only file. With a PI buffer backed by the shared zero
-page, the kernel faulted during remapping.
-
-Use the existing bounce-buffer path for REQ_OP_WRITE when the queue's
-integrity profile has BLK_INTEGRITY_REF_TAG set. This copies the PI
-buffer into kernel memory before remapping, so the caller's buffer
-retains its original reference tags.
-
-I found this issue during a source review assisted by an LLM.
-
-Fixes: 3d8b5a22d404 ("block: add support to pass user meta buffer")
-Cc: stable@vger.kernel.org
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Signed-off-by: Zakaria Belkadi <zakaria.belkadi@inria.fr>
-Reviewed-by: Martin K. Petersen <mkp@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Caleb Sander Mateos <csander@purestorage.com>
-Link: https://patch.msgid.link/20261120195644.19511-1-zakaria.belkadi@inria.fr
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- block/bio-integrity.c |    5 +++++
- 1 file changed, 5 insertions(+)
-
---- a/block/bio-integrity.c
-+++ b/block/bio-integrity.c
-@@ -393,6 +393,11 @@ int bio_integrity_map_user(struct bio *b
- 	copy = iov_iter_alignment(iter) &
- 			blk_lim_dma_alignment_and_pad(&q->limits);
- 
-+	/* Reference-tag remapping must operate on a private copy of user PI. */
-+	if (bio_op(bio) == REQ_OP_WRITE &&
-+	    (q->limits.integrity.flags & BLK_INTEGRITY_REF_TAG))
-+		copy = true;
-+
- 	if (blk_queue_pci_p2pdma(q))
- 		extraction_flags |= ITER_ALLOW_P2PDMA;
- 
-
-
+Yours,
+Linus Walleij
