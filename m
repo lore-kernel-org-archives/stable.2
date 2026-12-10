@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942337;
-	b=bxSEieY/U5PNJgZxk1V2ha9FXPNBNVfNw3fRPGlkryDpm3tLknRc4DsOu7vn+mlUugxr
-	 taVlkYDaYA4VhDtPrOkZokSkA7Dr18Jxkb6CPWgcoxyxJEzX+ZTK5bh9+rQlXKHiJ25IV
-	 9A/j2tR3pp94uDc/2ggFkFpnre5Lu1vrYTbnO/ymxGDi1xP7sHsbed66acVKsFxWrgD9f
-	 JEARKiuJ6AYDBH88KmQX/LcQw6YQmNNBfEtN6uwdcJ6GkEZbDCbBuGTVp6RCsZBF45oms
-	 3IlcRr7j2/tsFmMiPDNqnWP7BVWtf9ub6qPsxm1bKGt/PaxGir9EdSpggrzlgbwyg+Q==
+	t=1796942341;
+	b=bY0P0Zj6XOjg1ffQPeERKh8j9v/amGW+u2AlKC+f8+DJVjlcCNcnRc1lpkf8wjKlMmdE
+	 nH8KdGB8vdYnUc+TMrUj2ulu/s1mblZ7tnHMpHkQpzIhEQ7z9vs9sO6Fy+LJI44cz1FMw
+	 kIdKrYK2OtPq0GoZjdYaVKfTUqhJda0pSJDlUThn9v4/rS9JV3IIOtacJMx2sgoV6TFvd
+	 YzNvLAYLo0x0yY14aV7RNwQAlKozYe40hYLm2kdE+yuSWo0tY/8+4vRqofzNZq+A5IJVb
+	 S+iRfF1irOQf85ORijEk1A1ebNW3IRmPWmXVDz5EuVdlGHawoiskFGivjzua5bC7b5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942341;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=oGgmu0LOWJwX7tvHAIsuDOLmL1YKI/JSvFx9QkEosuU=;
-	b=C2kBLV0KxxIjWS8/C9gogME+lzxXjuT6ccV5j9WReqggtGMJMVx1iFPrUQXcWktC7DYR
-	 TayajEfQE4QgLiYTn6xti1p/mvtr/B0FIFAVJreOEdY7BD+7FL1CLSTqVzxSpVm5vKyVH
-	 MuJRvah+bxmgXBwsbhCcMXqJy78KIrBo7JMAOIVM/det8LTbs438RQonILe60duDEWh7r
-	 BRwp7cfbi0D8wFLdCtVNpY4uMxxppc5zWXQpg4GpDBAtLmYrXYjYrxWAbDizN6kbQPUJ6
-	 NDcnfqnoKHvl95yQ2WpfNB28V7pYj/m6D8Kh5eNkZZj4WMMamsvTG6onsTb2Dhe3wWw==
+	bh=fEGf0oV+dh7os/XY4eOBN3p6iZvW+E3OgzD+bvvbjC8=;
+	b=KBkeqDZSlDPulmQyca6da9y10eqGhROkwD2T74RFALb5Pr/hL7Rkq3u1vw7Gdb2ILEHf
+	 W7uvhw018smJv2XuPMR4zXIMDS/9gYfr/thUgMSXmdvO3kdVHLbgxJANCO1SkROTJ1YbY
+	 9DLXPK1sff9lEx88QUhLPlh+i+fbywK0xmZFiKn921ByDPmM4yMUdtn0sgilTmy4o8rxm
+	 QficqHr6t7lXnv7cGbm7+4UYGZ6xu6WeGeLVSoE2HytjlUPw1B4hXDLDMLQz3L56108lB
+	 NpHas6VKBptT+dW2MEtPpvF6taBCMS6e6B3Wb5rN+oeejmyg55mR70o9GPtZ+J8p62A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oIM7y8HH;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wHPxN92t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7DD4606A31A;
-	Thu, 10 Dec 2026 22:38:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E87606A31A;
+	Thu, 10 Dec 2026 22:39:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oIM7y8HH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70EE01F0092B;
-	Thu, 10 Dec 2026 22:38:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wHPxN92t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A50F1F0092B;
+	Thu, 10 Dec 2026 22:39:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942337;
-	bh=oGgmu0LOWJwX7tvHAIsuDOLmL1YKI/JSvFx9QkEosuU=;
+	d=linux-foundation.org; s=korg; t=1796942341;
+	bh=fEGf0oV+dh7os/XY4eOBN3p6iZvW+E3OgzD+bvvbjC8=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=oIM7y8HH1MnUjcE8z/LPb1I4spjPZUA+21erYy8tfqFgE99eTyLQ9hXehK3leSZid
-	 68kYIbePCKFaHkid8ZzNcL9cWL8tgDn7GlCwzEGxctByfs8pb1R9fT3INQIcNEVLxW
-	 lepSu1aGZsBU5RNNLOAVWSHLQmML9fNO5NIm8fyw=
-Date: Thu, 10 Dec 2026 14:38:57 -0800
-To: mm-commits@vger.kernel.org,vivek.kasireddy@intel.com,
-	stable@vger.kernel.org,osalvador@suse.de,muchun.song@linux.dev,
-	kraxel@redhat.com,jgg@ziepe.ca,gourry@gourry.net,david@kernel.org,
-	airlied@redhat.com,ackerleytng@google.com,4ncienth@gmail.com,
-	lihongfu@kylinos.cn,akpm@linux-foundation.org
+	b=wHPxN92t/azqXiTHoYZEKeXGZAKqzZH85tVEosK4lhySJ+0xi+U8Luv2Umx5jGcsl
+	 5S1Hafc7+cPz/Tk6TYNVwBcJWO3r0ggbUvj0gve89T4g1WJgaQpzZXWUMBbrtUn4Wp
+	 YZ01DsemsSVAxcmzBE3aLNmyZOgzcv+GHy6aEAKQ=
+Date: Thu, 10 Dec 2026 14:39:01 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,tz2294@columbia.edu,
+	surenb@google.com,stable@vger.kernel.org,shuah@kernel.org,rppt@kernel.org,
+	mhocko@suse.com,liam@infradead.org,jannh@google.com,david@kernel.org,
+	ljs@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261112-for-alloc_hugetlb-1109-v3-1-7a144510a373@kylinos.cn>
-References: <20261112-for-alloc_hugetlb-1109-v3-1-7a144510a373@kylinos.cn>
-Subject: [merged mm-stable] mm-hugetlb-charge-hugetlb-cgroup-and-memcg-in-alloc_hugetlb_folio_reserve.patch removed from -mm tree
-Message-Id: <20261210223857.70EE01F0092B@smtp.kernel.org>
+In-Reply-To: <20261113-disallow-uffd-guard-install-v2-1-9d0063c70542@kernel.org>
+References: <20261113-disallow-uffd-guard-install-v2-1-9d0063c70542@kernel.org>
+Subject: [merged mm-stable] mm-madvise-zap-markers-from-guard-regions.patch removed from -mm tree
+Message-Id: <20261210223901.7A50F1F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,141 +57,173 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: charge hugetlb cgroup and memcg in alloc_hugetlb_folio_reserve()
+     Subject: mm/madvise: zap markers from guard regions
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-charge-hugetlb-cgroup-and-memcg-in-alloc_hugetlb_folio_reserve.patch
+     mm-madvise-zap-markers-from-guard-regions.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Hongfu Li <lihongfu@kylinos.cn>
-Subject: mm/hugetlb: charge hugetlb cgroup and memcg in alloc_hugetlb_folio_reserve()
-Date: Thu, 12 Nov 2026 10:15:33 +0800
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Subject: mm/madvise: zap markers from guard regions
+Date: Fri, 13 Nov 2026 21:04:45 +0000
 
-alloc_hugetlb_folio_reserve() hands out a folio from the hugetlb pool and
-consumes a global reservation, but unlike the fault path it never charged
-the folio to the hugetlb cgroup or to the memcg.  Folios allocated for
-memfd_pin_folios() through memfd_alloc_folio() were therefore silently
-bypassing the accounting: they are never charged to the hugetlb cgroup
-usage counter (hugetlb.<size>.current or hugetlb.<size>.usage_in_bytes),
-so the limits (hugetlb.<size>.max or hugetlb.<size>.limit_in_bytes) are
-bypassed.  In cgroup v2, with memory_hugetlb_accounting enabled, these
-folios are also not accounted in memory.current and are not bounded by
-memory.max.
+In order to establish guard regions, guard markers are installed in the
+page tables of a mapped VMA.
 
-Charge the folios to both the hugetlb cgroup and the memcg, just like
-hugetlb_alloc_folio() does.
+However, problems arise when one tries to combine this with registering a
+VMA for userfaultfd, as such operations may themselves need to install page
+table markers such as uffd-wp.
 
-Test with a process that creates a hugetlb memfd and pins pages through
-UDMABUF_CREATE. The counters were read while the folio was still pinned:
+When the installation is attempted the guard marker prevents these markers
+being applied, which can lead to unexpected results (especially if the
+guard regions are later removed.)
 
-Before this patch:
-$ echo $$ > /sys/fs/cgroup/test/cgroup.procs
-$ ./memfd-alloc-folio 1 &
-$ cat /sys/fs/cgroup/test/hugetlb.2MB.current
-0
-$ cat /sys/fs/cgroup/test/memory.current
-1351680
-$
+This is especially problematic because guard region installation causes the
+regions to be zapped first, meaning that the removal of userfaultfd-tracked
+ranges will not be logged in this case.
 
-After this patch:
-$ echo $$ > /sys/fs/cgroup/test/cgroup.procs
-$ ./memfd-alloc-folio 1 &
-$ cat /sys/fs/cgroup/test/hugetlb.2MB.current
-2097152
-$ cat /sys/fs/cgroup/test/memory.current
-3313664
-$
+Additionally, the uffd-wp page table marker will be propagated regardless
+for file-backed mappings as the zap being performed does not clear these
+markers.
 
-memfd_pin_folios() can now fail because the memcg charge fails. Two
-tasks allocating concurrently against the same memory.max may see a
-spurious failure. That failure frees the folio, returns the global
-reservation, and undoes the hugetlb cgroup charge, so no accounting is
-left behind.
+This is problematic, as it can cause repeated failure to install guard
+markers resulting in an infinite loop.
 
-Link: https://patch.msgid.link/20261112-for-alloc_hugetlb-1109-v3-1-7a144510a373@kylinos.cn
-Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
-Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+Therefore, update guard region installation to invoke the zap with the
+ZAP_FLAG_DROP_MARKER flag applied.
+
+Both before and after this change, uffd remove events will not trigger on
+guard region installation, nor will write protect state be propagated after
+guard region removal.
+
+This makes sense as conceptually, guard regions mark a part of a VMA as
+effectively unmapped at the page table level, and removing the markers is
+like mapping the VMA again, over which operation uffd markers would in any
+case be lost.
+
+A survey of open source users indicates nobody is relying on installing
+guard regions in uffd-armed VMAs. Software including glibc, android,
+tcmalloc and CRIU were checked.
+
+This change means that any already established guard regions are removed on
+zap. These will be overwritten with the newly installed guard markers on
+success.
+
+However, if this fails for some reason (fatal signal likely the only
+reasonable cause), guard regions may remain removed, and concurrent faults
+may succeed in the interim in the range.
+
+Since the installation failing guarantees nothing about the range being
+installed into, and since success overwrites with guard markers, this isn't
+an issue.
+
+Since MADV_DONTNEED does something similar, abstract the zapping to
+zap_range() and call it from both places.
+
+Link: https://patch.msgid.link/20261113-disallow-uffd-guard-install-v2-1-9d0063c70542@kernel.org
+Fixes: f807123d578d ("mm: allow guard regions in file-backed and read-only mappings")
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Dave Airlie <airlied@redhat.com>
-Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Ackerley Tng <ackerleytng@google.com>
-Cc: Daehyeon Ko <4ncienth@gmail.com>
+Reported-by: Tal Zussman <tz2294@columbia.edu>
+Closes: https://lore.kernel.org/all/20261111-uffd-state-fixes-v1-9-00713d368976@columbia.edu/
+Closes: https://lore.kernel.org/all/20261111-uffd-state-fixes-v1-10-00713d368976@columbia.edu/
+Closes: https://lore.kernel.org/all/20261111-uffd-state-fixes-v1-11-00713d368976@columbia.edu/
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+Reviewed-by: Tal Zussman <tz2294@columbia.edu>
+Tested-by: Tal Zussman <tz2294@columbia.edu>
+  Link: https://lore.kernel.org/8092de9e-3146-4fe7-a235-01ea8efab08c@columbia.edu
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Jann Horn <jannh@google.com>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
 Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |   33 ++++++++++++++++++++++++++++++---
- 1 file changed, 30 insertions(+), 3 deletions(-)
+ mm/madvise.c |   28 +++++++++++++++++++---------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-charge-hugetlb-cgroup-and-memcg-in-alloc_hugetlb_folio_reserve
-+++ a/mm/hugetlb.c
-@@ -2230,12 +2230,19 @@ struct folio *alloc_buddy_hugetlb_folio(
- struct folio *alloc_hugetlb_folio_reserve(struct hstate *h, int preferred_nid,
- 		nodemask_t *nmask, gfp_t gfp_mask)
- {
-+	struct hugetlb_cgroup *h_cg = NULL;
-+	size_t nr_pages = pages_per_huge_page(h);
- 	struct folio *folio;
-+	int idx = hstate_index(h);
-+	int ret;
-+
-+	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, &h_cg))
-+		return NULL;
- 
- 	spin_lock_irq(&hugetlb_lock);
- 	if (!h->resv_huge_pages) {
- 		spin_unlock_irq(&hugetlb_lock);
--		return NULL;
-+		goto err_uncharge_hugetlb_cgroup;
- 	}
- 
- 	folio = dequeue_hugetlb_folio_nodemask(h, gfp_mask, preferred_nid,
-@@ -2243,11 +2250,31 @@ struct folio *alloc_hugetlb_folio_reserv
- 	if (folio) {
- 		folio_set_hugetlb_restore_reserve(folio);
- 		h->resv_huge_pages--;
--	}
-+		hugetlb_cgroup_commit_charge(idx, nr_pages, h_cg, folio);
- 
-+		spin_unlock_irq(&hugetlb_lock);
-+
-+		ret = mem_cgroup_charge_hugetlb(folio, current->mm,
-+						gfp_mask | __GFP_RETRY_MAYFAIL);
-+		if (ret == -ENOMEM) {
-+			folio_put(folio);
-+			/*
-+			 * Skip uncharging hugetlb_cgroup since the charges
-+			 * were committed to the folio and freeing the folio
-+			 * would have cleared those up.
-+			 */
-+			return NULL;
-+		}
-+
-+		mod_hugetlb_memcg_state(folio, nr_pages);
-+
-+		return folio;
-+	}
- 	spin_unlock_irq(&hugetlb_lock);
- 
--	return folio;
-+err_uncharge_hugetlb_cgroup:
-+	hugetlb_cgroup_uncharge_cgroup(idx, nr_pages, h_cg);
-+	return NULL;
+--- a/mm/madvise.c~mm-madvise-zap-markers-from-guard-regions
++++ a/mm/madvise.c
+@@ -853,6 +853,19 @@ static int madvise_free_single_vma(struc
+ 	return 0;
  }
  
- /* folio migration callback function */
++static void zap_range(struct madvise_behavior *madv_behavior,
++		zap_flags_t flags)
++{
++	const struct madvise_behavior_range *range = &madv_behavior->range;
++	struct zap_details details = {
++		.reclaim_pt = true,
++		.zap_flags = flags,
++	};
++
++	zap_vma_range_batched(madv_behavior->tlb, madv_behavior->vma,
++			      range->start, range->end - range->start, &details);
++}
++
+ /*
+  * Application no longer needs these pages.  If the pages are dirty,
+  * it's OK to just throw them away.  The app will be more careful about
+@@ -875,13 +888,7 @@ static int madvise_free_single_vma(struc
+ static long madvise_dontneed_single_vma(struct madvise_behavior *madv_behavior)
+ 
+ {
+-	struct madvise_behavior_range *range = &madv_behavior->range;
+-	struct zap_details details = {
+-		.reclaim_pt = true,
+-	};
+-
+-	zap_vma_range_batched(madv_behavior->tlb, madv_behavior->vma,
+-			      range->start, range->end - range->start, &details);
++	zap_range(madv_behavior, 0);
+ 	return 0;
+ }
+ 
+@@ -1220,9 +1227,11 @@ static long madvise_guard_install(struct
+ 
+ 		/*
+ 		 * OK some of the range have non-guard pages mapped, zap
+-		 * them. This leaves existing guard pages in place.
++		 * them. This also drops any PTE markers in the range,
++		 * including existing guard markers, which we reinstall on
++		 * the next attempt.
+ 		 */
+-		zap_vma_range(vma, range->start, range->end - range->start);
++		zap_range(madv_behavior, ZAP_FLAG_DROP_MARKER);
+ 	}
+ 
+ 	/*
+@@ -1848,6 +1857,7 @@ static bool madvise_batch_tlb_flush(int
+ 	case MADV_DONTNEED:
+ 	case MADV_DONTNEED_LOCKED:
+ 	case MADV_FREE:
++	case MADV_GUARD_INSTALL:
+ 		return true;
+ 	default:
+ 		return false;
 _
 
-Patches currently in -mm which might be from lihongfu@kylinos.cn are
+Patches currently in -mm which might be from ljs@kernel.org are
 
-hugetlbfs-dont-update-i_size-and-ctime-when-fallocate-is-interrupted.patch
-hugetlbfs-report-mf_delayed-from-hugetlbfs_error_remove_folio.patch
-mm-hugetlb-always-wait-for-free_hpage_work-in-test_pages_isolated.patch
+coda-never-point-a-files-f_mapping-at-a-containers-mapping.patch
+fs-proc-task_mmu-write-protect-only-with-ptrace-attach.patch
+mm-vma-fix-mk_vma_flags-failing-to-constant-fold.patch
+mm-vma-ensure-constant-folding-of-vma-flag-operations.patch
+mm-mmap-free-gathered-pages-before-mmf_oom_skip.patch
+percpu-fix-contig-hints-that-are-too-low.patch
+percpu-search-the-whole-reserved-chunk.patch
+mm-filemap-convert-fault-and-readahead-logic-to-use-vma_flags_t.patch
+mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t.patch
+mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t.patch
+fs-proc-task_mmu-convert-vma-flag-tests-to-use-vma_flags_t.patch
+fs-coredump-convert-vma_dump_size-to-use-vma_flags_t.patch
+uprobes-convert-vma-flag-tests-to-use-vma_flags_t.patch
+perf-convert-vma-flag-tests-to-use-vma_flags_t.patch
+apparmor-convert-vma-flag-tests-to-use-vma_flags_t.patch
+ima-convert-vma-flag-tests-to-use-vma_flags_t.patch
+ipe-convert-vma-flag-tests-to-use-vma_flags_t.patch
 
