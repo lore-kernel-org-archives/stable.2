@@ -1,69 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916554;
-	b=nf6LsdB4eDkzuztX8wHzOI314slGef8MIP3n60YhkQWjbbkibZb2tYFBiLaqR9Bk0pRl
-	 wYMZR78cA3awqXBuiPzvD74jskXhGpPvyv92QijHCe5uBNv5KuImbCciKAAOyM5bObBIG
-	 VRussNrQAb4cPk0Xi0NbeeM/kKxYO4vn1TqtUbZ13/VJsr73KlWiLX9gRgVesMrO/V8fw
-	 /mB3LATbUCR2EcUS1/wnTnmsFc/xy0GOksTreqFLnamW/N9sUgUmyOhLQmXsbEEmhPLx/
-	 Drp+nSLspwvVMSOpYPyejvyOLQHV1NXRFKG+PENAe2WKkgNpUkDYpXl7smcZEuPiASg==
+	t=1796916555;
+	b=Zyi7E1X6T+TV52f/erdZh4msaKK9Qecew6BXIIsgqiBpisdXSMasOqxMxU83hS/iCD+s
+	 XjGSkLeapkqOoAjQNphwZ7nP4naBp7P2IPWpwlzGDsiUUNqRhpa1Ote3PsAwHFE/qdtIB
+	 Oq75N0psKITTHXqHAN7lZgpglB9LMBaPpgku4xPZNYMctcCYvBDjrd7yjNdRz5xUy1JGl
+	 RNkLH5iiMZDgwqhOxiSXoGC9BJL3LX5EpcFNqp1ZeaT/qutsWWuFKg+008igwoJtBGDhb
+	 GEOdk3x1yVXoJ6liUldOAMJhZgaRTJRUIsnSevwAnrqjDbwmbfg9eIrAyL1NfX2gltw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916554;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916555;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PWYS4uRINawudnuiKkYB0wXxdPwGLB923x+cl/tAg0E=;
-	b=i5F1maaDgMREoT5sYQFHyBUPPsRIHoFRNWBVhpNzc7IalgVVmWj8/fKinzdPYYUTG6bl
-	 Ph1svK5ya98XhObZRoNbdyFJro3dt3hlbU8KaFpay//GOjsC9G1YrH7vEvdf/I8uXo3iG
-	 Y6M/NgJtv2AFaKx3Yr3XIfKk8G+LwmVACxr6G2W2f2rlZlbHk9tl4mCWHJhDzaYK4g1Fs
-	 Pajbp/QupIKUg0aK5FKiIOk9AUWeiMrX4PkWpPefJkXBZ28l+EvOicl365MTul8yIr0zL
-	 +ToZz1n65MOhGZuc0XC+tD84UAVB6dHVITy2SJoAhzvo1LJy7QSzcMXIkigQQdyb0hw==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=jvm1NZZHUX9altAzwzUvJA/n7L7Z30f8GHixPKMTI2Q=;
+	b=4LF+fN+6NcQ2G1vF5wIYGlo/xp/3C/9vrKAIT7EU7khhsWO+8bzCwdrG1zwaiUMQL14r
+	 V5Cu2jh6NkupjaRZbxkJNn7kLxE5WCtRUu0MbJ28RU90LoCYVI7hAmX8VUvDs2HZWCh+S
+	 y66653EXR6Mvo9+pc17cUAsxHvjlfgMaaY2zdyGDJXSMoz2yp6xE4hE8WX/W4dfCnP32N
+	 CzPdbWQGqYScS2xm3mOZfTsg+pyyB7BHrjoLVxGBst7A4Q3oQAWsz4D2KqPszIEyenIpz
+	 9EulAQ6ljVX9bJdau75AoyqBMFQjY9qkqKe3yZmfsX+DpcaImvGwwW2BlNR2op0oklQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVHZdPPw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hKUIY8jX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A803606A31D;
-	Thu, 10 Dec 2026 15:29:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0150A606A334;
+	Thu, 10 Dec 2026 15:29:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVHZdPPw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CEB71F00936;
-	Thu, 10 Dec 2026 15:29:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916554;
-	bh=PWYS4uRINawudnuiKkYB0wXxdPwGLB923x+cl/tAg0E=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hKUIY8jX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5226F1F00A06;
+	Thu, 10 Dec 2026 15:29:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796916554;
+	bh=jvm1NZZHUX9altAzwzUvJA/n7L7Z30f8GHixPKMTI2Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OVHZdPPwLHPL4hAlKgmtj1lifon33J1i1ZWQn9Hq3FG324Tf+Hn9hWXRwRAIm7ii2
-	 P052ZliOZeFkdTyvWwGhEEMvdnjmkGjDqC9STrBdaBruNeWNGHeUufm9n3Kbb7OCw0
-	 EPQgt4zFqAGOOB9df4vVxpvyQG39QL0/4EYnlsUiFqmwnpZpZM2eucEA9md7kzUWIU
-	 y1UodjU5mLc67RPzyUzyL/hViQSAwqTfwHl2616AsSpfdxfOV0o2agNEfXXLTTB2cP
-	 lXI+8AGy844Pd2DeNAyLbFP0r3Y2uai7ydePeqZFzH4jhieROkGlflGxThf1Pvi3mA
-	 1ReoXNHGT/tVg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Elliot Tester <elliotctester@gmail.com>,
-	Marko Friedemann <mfr@bmx-chemnitz.de>,
-	Oliver Schwartz <Oliver.Schwartz@gmx.de>,
-	Steven Toth <steve@toth.demon.co.uk>,
-	Franz Lehner <franz@caos.at>,
-	Ivan Hawkes <blackhawk@ivanhawkes.com>,
-	Dominic Cerquetti <binary1230@yahoo.com>,
-	Adam Buchbinder <adam.buchbinder@gmail.com>,
-	Jan Kratochvil <honza@jikos.cz>,
-	Christoph Fritz <chf.fritz@googlemail.com>,
-	"Pierre-Loup A. Griffais" <pgriffais@valvesoftware.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Pavel Rojtberg <rojtberg@gmail.com>,
-	linux-input@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 1/5] Input: xpad - flush presence work on xpad360w_start_input() failure
-Date: Thu, 10 Dec 2026 15:28:29 +0000
-Message-ID: <20261210152859.2691009-2-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210152859.2691009-1-lee@kernel.org>
-References: <20261210152859.2691009-1-lee@kernel.org>
+	b=hKUIY8jXMJj0T864Wpg9RlZ21kYi9UdebeEIY6NCDbLei9tqqISz6OhUVo8Vsfw0T
+	 HD4Dhn+pJvtujDwrkICQvZH1j+KhFCAuJsc1i/Eg9yCp1er9Fke2vnxGA0ARddVDkc
+	 xXDnP48QFmReRjUmoLJj0w6wSTgZ4WJ30RandPp4=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>,
+	Linus Walleij <linus.walleij@linaro.org>,
+	pragnesh <pg.radadia@gmail.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 417/502] pinctrl: provide new GPIO-to-pinctrl glue helpers
+Date: Thu, 10 Dec 2026 14:39:25 +0100
+Message-ID: <20261210134034.234886580@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
+References: <20261210134023.102649807@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,55 +65,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xpad360w_start_input() submits xpad->irq_in before sending the presence
-inquiry.  If an incoming packet updates xpad->pad_present and schedules
-xpad->work before xpad_inquiry_pad_presence() fails, the error path
-kills the URB without waiting for xpad->work, allowing
-xpad_presence_work() to run after xpad_probe() frees xpad or leaving
-any input device registered by the worker torn down improperly.
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-Flush xpad->work synchronously after killing xpad->irq_in on error so
-xpad->pad_present stays synchronised with xpad->input_created during
-xpad_resume() failures (matching xpad360w_stop_input()), and run
-xpad_deinit_input() and xpad_stop_output() on probe failure in case
-xpad_presence_work() created the input device.
+------------------
 
-Fixes: 09c8b00ae3e1 ("Input: xpad - handle "present" and "gone" correctly")
-Closes: https://sashiko.dev/#/bug/linux-0c0def42-a340-45bb-860d-c99ba757f43b
+From: Bartosz Golaszewski <brgl@kernel.org>
+
+commit ec963d04ca8651cc3738bc8e013b3ab7fdb95e3d upstream.
+
+Currently the pinctrl GPIO helpers all take a number from the global
+GPIO numberspace - of which we're trying to get rid of as argument.
+
+These helpers are almost universally called from GPIOLIB driver
+callbacks which take a pointer to the backing gpio_chip and the
+controller-relative offset as arguments.
+
+Let's provide improved variants of these functions that match the
+GPIOLIB signatures as the first step in removing the older flavor.
+
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
+Acked-by: Linus Walleij <linus.walleij@linaro.org>
+[pragnesh: Backport only the <linux/gpio/driver.h> include hunk.
+The 6.6.y GPIO direction helpers dereference struct gpio_chip, but its
+definition was only included indirectly when CONFIG_GPIOLIB=y. This
+fixes the build with CONFIG_PINCTRL=y and CONFIG_GPIOLIB=n; the GPIO
+helper rework in the rest of the upstream commit is not backported.]
+Fixes: f53dd26462b8 ("pinctrl: remove pinctrl_gpio_direction_output()")
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222122
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: pragnesh <pg.radadia@gmail.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+ drivers/pinctrl/core.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-v1 => v2:
- - Use flush_work() instead of cancel_work_sync() on xpad360w_start_input() failure
- drivers/input/joystick/xpad.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
-index 86f4e756a7fc..4c17486d07dc 100644
---- a/drivers/input/joystick/xpad.c
-+++ b/drivers/input/joystick/xpad.c
-@@ -1880,6 +1880,7 @@ static int xpad360w_start_input(struct usb_xpad *xpad)
- 	error = xpad_inquiry_pad_presence(xpad);
- 	if (error) {
- 		usb_kill_urb(xpad->irq_in);
-+		flush_work(&xpad->work);
- 		return error;
- 	}
+diff --git a/drivers/pinctrl/core.c b/drivers/pinctrl/core.c
+index f8d084f9fbfc0..66dbefcb5dd5f 100644
+--- a/drivers/pinctrl/core.c
++++ b/drivers/pinctrl/core.c
+@@ -23,6 +23,8 @@
+ #include <linux/seq_file.h>
+ #include <linux/slab.h>
  
-@@ -2210,8 +2211,11 @@ static int xpad_probe(struct usb_interface *intf, const struct usb_device_id *id
- 		 * we're waiting for.
- 		 */
- 		error = xpad360w_start_input(xpad);
--		if (error)
-+		if (error) {
-+			xpad_deinit_input(xpad);
-+			xpad_stop_output(xpad);
- 			goto err_deinit_output;
-+		}
- 		/*
- 		 * Wireless controllers require RESET_RESUME to work properly
- 		 * after suspend. Ideally this quirk should be in usb core
++#include <linux/gpio/driver.h>
++
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/pinctrl/devinfo.h>
+ #include <linux/pinctrl/machine.h>
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.53.0
+
+
 
