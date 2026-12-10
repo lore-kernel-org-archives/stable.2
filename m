@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917122;
-	b=pLTesgCJWBNIWgO4uIdwT+n3ve3B2SjvgeHvi7frtBkT5n/i5Z0S9P7HltmFchwPAe65
-	 yFY2t0Kwsisr3aQSXrnVDq20yRK6f/xIgCo/6X/OMapzCJwweBFUXr6PXGwZBc+cl2+xd
-	 CdhIqB9aidks2UxgRUithvVZoJzp3XAnzrqRaVentp9NIr2sdOl2uuMzXMubHjT0p5kNM
-	 Ol7ray7F78TrMjSccAxLvI915lvRmwanc0egBpGXH1AqAFIkXSWy38ogPnJIYTlSqWPql
-	 SCZn2Wjnj0rg7MdmJmqyUGb3+fx508M2atBd8hCfXgg1rdAUkmDMz/n3mlJJritpPkA==
+	t=1796917125;
+	b=g478F+aUWtnew8whftBT3KaIxNx9mHsDdDwtOZuW4WRH+rjwp9RKsj22WljYJ1CFomNM
+	 ctkga3LCjunjurUoCPtzWrNuiIo1POGfARjKaM/uOXu5m++AqLcZnRTGl63JK/nTZZoYu
+	 a5vkFNvjFI8/ivLpTK4GH9Ubkp1Xa8nQpzZNlS/Ne8FkiCM5EjpY8u3PS0GHaxFzsoxIR
+	 i47yYWDQgi2AjaP9HRXdeTO5fZeyxXutRiYtD90uutkQ5kxW/40N9ImeBkRqKsR75sh6V
+	 Cj/G3vkzSxj9+RoE5qHTH0tfp1WJJQ5VZwipkLCog3MUGTypMB4qGZy3TBQtEJ+BFPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917122;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=iQYJ53fIgJaCXnffLuIQuuJURPlQwinQHSjUPXVxVRU=;
-	b=hTCpFHyZLjJB3aISR7h4p7kvmYE5+0JC0XT0GZUxoX5fW3Mi2qgWuTvzxmsSXDCd/FwQ
-	 AoBoqYUyAWSxa35wTQpg/nKsOxlo1sIULnPQgLDLEpVZQ+hsKodCfenU5hHOTa0T5GB8Y
-	 UDupQhzDdsrwmrAVJFi1x4C1XGeZS8GadpmACUFFoPQRAb1dPrOSH9UH6xLBrEjSyFPz4
-	 y8pKlrPnxOYtxwDle8VEPqh3X2Qh1jqcY6CinAyoTn1/p0W7+VL3dZa1I36NHPZuGe6Uj
-	 0xE2OkQvDjOcRkOm8DACA5gdEGxuXKVAGwZp5A4bNbuUDBGIxIT9cIAzJ1LPOieQ9kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917125;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fqea+RbSDDLYwxcCdwR+Zo+dmrfVPruC4ja8ASakraY=;
+	b=tZSvNppxGnqvh4fZkxmpcdaeeD6N/DoXv9/iIzDRtf4aJODwCLl/dV30xjvFu5W8q+oE
+	 9I7MoiI05rs9NevkguQFnqfUI9AyKmbtKsBHoLGocXnuhp+PceiajlKfPbcL+JwLW/RKI
+	 8vNfTqZNV3vhTG8bzX6X3Pj+eJcbExF7UIO5+o7S2T3BAONi/0MaWSjdtIJHf30WnI+/V
+	 wxCOB5mvjBWjro69E7ieOtIKaeanTts1uGht5GENcU2np5wNKsTRiARyq7Oa7Ca6Gn4y6
+	 Fa/QeEE0/QHXEllXtU/eABRkhjX8AltMVVE8TLTcbVmjTT+xE7kQYJDGqgtK2fnm4/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAEkBq0C;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eHPIzA7O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA31A606A325;
-	Thu, 10 Dec 2026 15:38:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53530606A33E;
+	Thu, 10 Dec 2026 15:38:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAEkBq0C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A22841F00936;
-	Thu, 10 Dec 2026 15:38:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796917122;
-	bh=iQYJ53fIgJaCXnffLuIQuuJURPlQwinQHSjUPXVxVRU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=BAEkBq0CIZgiDpXmOCRQG4FvrmArdS2xWiczTkHXtyicUhV5pAShmH5rcUE1weuEt
-	 O3Y3hXL8xe+hbciJPED8iAY2cbhzemNGf/qqXagM522YU6+cTd3GEzSQ+YWqU114UU
-	 RPJ4HcFGxjcpp3zoHUaRUDyMzNMN1h82ZdkUHQU8zKVKn+rh3L8pQWCGeRsCMWGa35
-	 6WUSrVxHrSUzjqif3rIn0vv8JAzQ8sJHpMisMD+vkVm6EDaPxXZUiPQi7M46b0L3bK
-	 AMM66l0pltfB4jdDUNyaIHJz/aSNeKau98SXOvzmPMLcOFdP2LES1CmdpDfseJXVtn
-	 9HuWuP8mL9MKg==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, bo liu <bo.liu@senarytech.com>, 
- "qianghua.wang" <qianghua.wang@senarytech.com>, 
- Yige Jiang <yigejiang86@gmail.com>
-Cc: Bard Liao <yung-chuan.liao@linux.intel.com>, 
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <rc-b1-20261110-vc-07a-7c635620fec1@gmail.com>
-References: <rc-b1-20261110-vc-07a-7c635620fec1@gmail.com>
-Subject: Re: [PATCH 1/2] ASoC: sdw_utils: Drop rt_sdca_jack codec device
- reference on exit
-Message-Id: <179685982906.65207.3732343931243397618.b4-ty@b4>
-Date: Wed, 09 Dec 2026 23:43:49 +0000
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eHPIzA7O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9BA81F00936;
+	Thu, 10 Dec 2026 15:38:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796917125;
+	bh=fqea+RbSDDLYwxcCdwR+Zo+dmrfVPruC4ja8ASakraY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=eHPIzA7OqrnqiIwvaPSpVdWuCrXcWQluBhUjpGiR+kSe/mPNenN5bu7AQp/nEgjEq
+	 uTF2pbmjBZBXVTEhuCrszv0AH3U8TqRY5hY2WFoHlP4VAIdZUQFsWi6FLorQ9Sq0w0
+	 U9hHhgqIax8BW7DJoOILfIH6HoXZhAuJzoqAfiYU=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	"Sashiko (gemini)" <sashiko-bot@kernel.org>,
+	Victor Nogueira <victor@mojatatu.com>,
+	Simon Horman <horms@kernel.org>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.1 102/443] net/sched: sch_teql: unshare the header before writing and fix retry strip
+Date: Thu, 10 Dec 2026 14:35:05 +0100
+Message-ID: <20261210134022.728134793@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,48 +64,194 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1282; i=broonie@kernel.org;
- h=from:subject:message-id; bh=n1VMQjNRCxNG06hyb/s3aff2lUD8ziLbxmyD5kUYoKs=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKljtdfX5mWxqWwvOvIlWSesI3zz12+2Tg7fo3oxRvhJ
- fVmD0vndpSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAisosY/jvNzbm8ZbcYs7zm
- nc1cl5WTv9/7vph7drw7p1B8o5e97DGGP9yvS9/wu0mZ8IRXHln+1aJbOn2BiJbQVdbbZrvnCU7
- N4QQA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
 
-On Thu, 26 Nov 2026 13:18:17 +0800, Yige Jiang wrote:
-> ASoC: sdw_utils: Drop rt_sdca_jack codec device reference on exit
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-Applied to
+------------------
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+From: Jamal Hadi Salim <jhs@mojatatu.com>
 
-Thanks!
+commit 5e3ff7927b61387cca90e4da7c5f63e3feddd8b8 upstream.
 
-[1/2] ASoC: sdw_utils: Drop rt_sdca_jack codec device reference on exit
-      https://git.kernel.org/broonie/sound/c/88b61a701d5b
-[2/2] ASoC: sdw_utils: Drop senary_sdca_jack codec device reference on exit
-      https://git.kernel.org/broonie/sound/c/6c7d5d2a0556
+This is a followup of commit dc4b95b8fee9 ("net/sched: sch_teql: restore
+skb->dev on the slave failure path") as reported by Sashiko.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+The issue:
+teql_master_xmit() writes the slave's link header into the skb in
+teql_resolve() and on retry pulls it back with __skb_pull().  Two bugs:
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+1. When the skb's header is cloned (e.g. a tc-mirred action on a
+   physical device's clsact egress redirects to the teql master), the
+   write corrupts the other clone.  Call skb_cow_head() first.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+2. The pull always removes skb_network_offset() bytes.  For an
+   AF_PACKET/SOCK_RAW frame with no dst entry, teql_resolve() adds no
+   header, so the retry strips the user-supplied one.  Pull back only
+   the length this slave added.
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+The Fix:
+Unshare the header before the neighbour is asked to send the skb, so the
+skb is private whether the neighbour writes the link header at once or
+parks it on its arp_queue and writes it when the entry resolves.  Start
+every attempt from the network header, as neigh_resolve_output() does,
+so an skb that arrives with link-layer bytes in front of its network
+header is given one link header rather than a second one.  Track the
+added length per iteration; an AF_PACKET frame retries with its header
+intact.
 
-Thanks,
-Mark
+Conditions to recreate the bug:
+CONFIG_NET_SCH_TEQL=y and CONFIG_VETH=y, run as root. A teql master with
+two veth slaves, the first slave returning NETDEV_TX_BUSY without
+consuming the skb so that teql retries the frame on the second one:
+
+  ip link add vethBAD type veth peer name vethBADp
+  ip link add vethGOOD type veth peer name vethGOODp
+  ip link set vethBAD up;  ip link set vethBADp up
+  ip link set vethGOOD up; ip link set vethGOODp up
+  tc qdisc add dev vethBAD root teql0
+  tc qdisc add dev vethGOOD root teql0
+  ip link set teql0 up
+
+Send a SOCK_RAW frame that carries its own link header on teql0 and
+capture it on the second slave's peer. A veth transmit does not return
+NETDEV_TX_BUSY on its own; to hold the skb pending this reproduction used
+a test-only IFF_DEBUG accelerator in veth_xmit(), which is not part of
+this patch and was applied to both the unfixed and the fixed build.
+
+On the unfixed tree the captured frame arrives with its header stripped
+(176 of the 208 bytes sent, starting at the payload) because the retry
+pulls skb_network_offset() bytes while this slave added none. With the
+patch the frame arrives intact.
+
+The shared headroom case needs a second reference to the skb to survive
+the transmit. A PF_PACKET tap on the master whose socket is never
+drained keeps one alive; a kprobe on eth_header then reports cloned=1
+without the patch and cloned=0 with it. The parked path needs the
+unshare before the queue: a tc-mirred mirror on a physical device's
+clsact egress parks the clone on the teql slave's unresolved neighbour,
+so hold the original frame in a netem delay on that device and then
+resolve the slave's neighbour through a changed lladdr. Without the
+unshare the arp-queue drain writes the new link header over the original
+frame's first bytes, and a listener on the peer sees a frame addressed
+to the new lladdr instead of to itself; with the patch the queued frame
+keeps its own destination address.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: Sashiko (gemini) <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260824115928.4099988-1-victor@mojatatu.com
+Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-6HS9.v4.r0.20261111094338-1%40mojatatu.com
+Link: https://lore.kernel.org/netdev/20260824115928.4099988-1-victor@mojatatu.com/
+Link: https://lore.kernel.org/netdev/20261110101908.2e64e8e9@kernel.org/
+Link: https://lore.kernel.org/netdev/DN09UU4NHKLV.29WR92GGDPBP5@gmail.com/
+Link: https://lore.kernel.org/netdev/179543888086.3135.17583427226707859195@kernel.org/
+Cc: stable@vger.kernel.org
+Reviewed-by: Victor Nogueira <victor@mojatatu.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Link: https://patch.msgid.link/QDISC-6HS9.v7.r0.20261123194720-1@mojatatu.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ net/sched/sch_teql.c |   30 +++++++++++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
+
+--- a/net/sched/sch_teql.c
++++ b/net/sched/sch_teql.c
+@@ -260,7 +260,7 @@ static int teql_qdisc_init(struct Qdisc
+ static int
+ __teql_resolve(struct sk_buff *skb, struct sk_buff *skb_res,
+ 	       struct net_device *dev, struct netdev_queue *txq,
+-	       struct dst_entry *dst)
++	       struct dst_entry *dst, int *hlen)
+ {
+ 	struct neighbour *n;
+ 	int err = 0;
+@@ -279,6 +279,18 @@ __teql_resolve(struct sk_buff *skb, stru
+ 		n = mn;
+ 	}
+ 
++	/* Unshare the head before the neighbour can write or queue it. */
++	if (skb_cow_head(skb, LL_RESERVED_SPACE(dev)) < 0) {
++		err = -ENOMEM;
++		goto out;
++	}
++
++	/* Each attempt starts from the network header, as
++	 * neigh_resolve_output() does.
++	 */
++	if (skb_network_offset(skb) > 0)
++		__skb_pull(skb, skb_network_offset(skb));
++
+ 	if (neigh_event_send(n, skb_res) == 0) {
+ 		char haddr[MAX_ADDR_LEN];
+ 
+@@ -286,9 +298,12 @@ __teql_resolve(struct sk_buff *skb, stru
+ 		if (dev_hard_header(skb, dev, ntohs(skb_protocol(skb, false)),
+ 				    haddr, NULL, skb->len) < 0)
+ 			err = -EINVAL;
++		/* The bytes prepended above skb->data, pulled back on retry. */
++		*hlen = skb_network_offset(skb);
+ 	} else {
+ 		err = (skb_res == NULL) ? -EAGAIN : 1;
+ 	}
++out:
+ 	neigh_release(n);
+ 	return err;
+ }
+@@ -296,11 +311,13 @@ __teql_resolve(struct sk_buff *skb, stru
+ static inline int teql_resolve(struct sk_buff *skb,
+ 			       struct sk_buff *skb_res,
+ 			       struct net_device *dev,
+-			       struct netdev_queue *txq)
++			       struct netdev_queue *txq,
++			       int *hlen)
+ {
+ 	struct dst_entry *dst = skb_dst(skb);
+ 	int res;
+ 
++	*hlen = 0;
+ 	if (rcu_access_pointer(txq->qdisc) == &noop_qdisc)
+ 		return -ENODEV;
+ 
+@@ -308,7 +325,7 @@ static inline int teql_resolve(struct sk
+ 		return 0;
+ 
+ 	rcu_read_lock();
+-	res = __teql_resolve(skb, skb_res, dev, txq, dst);
++	res = __teql_resolve(skb, skb_res, dev, txq, dst, hlen);
+ 	rcu_read_unlock();
+ 
+ 	return res;
+@@ -322,6 +339,7 @@ static netdev_tx_t teql_master_xmit(stru
+ 	struct Qdisc *start, *q;
+ 	unsigned long flags;
+ 	int nores;
++	int hlen;
+ 	int busy;
+ 
+ restart:
+@@ -348,7 +366,7 @@ restart:
+ 			continue;
+ 		}
+ 
+-		switch (teql_resolve(skb, skb_res, slave, slave_txq)) {
++		switch (teql_resolve(skb, skb_res, slave, slave_txq, &hlen)) {
+ 		case 0:
+ 			if (__netif_tx_trylock(slave_txq)) {
+ 				unsigned int length = qdisc_pkt_len(skb);
+@@ -395,8 +413,10 @@ restart:
+ 			nores = 1;
+ 			break;
+ 		}
++		/* Pull back only the header this slave added. */
++		if (hlen > 0)
++			__skb_pull(skb, hlen);
+ 		skb->dev = dev;
+-		__skb_pull(skb, skb_network_offset(skb));
+ 	} while ((q = rcu_dereference(NEXT_SLAVE(q))) != start);
+ 
+ 	if (nores && skb_res == NULL) {
+
 
