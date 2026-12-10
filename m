@@ -1,66 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892287;
-	b=Bf+p8jNrQcz2VjozLcgwWiLNnqXjXv8SsE8KlkzJxlJLPGwMk47wVuSIbLKms9FPr91d
-	 FsBTTZXs74YKTtXqk+1EMOWVsjyPeiXtKJmusu2YUKh1TPTGPJQIzTrsBF1zbmA71wmMl
-	 ggfvSkhStuUVTbB4glVD2MnWHLZEXFCfiXFNl257xMG+vw2NU4bujkqPglURM8dwZXFfp
-	 xAwRFLrZztdwffd8NYKi9R0h2kIcdNqBJIzSekQNrbWRevIDz+l+aLAOOg/260bJ5+3wE
-	 UPoVhS4EfKCd/tC9YKoUIn0G5PWjBCKU/DVjcoRXp/Vl2FFi9ia499SgfToWsB64laQ==
+	t=1796892301;
+	b=zdka9RiQnHXn140fOnggG9BhqYnp5EuWxAJ+/cKlrgR7PLJM85q5PMXEaAyIRHn1NLPc
+	 PNKT8gC7ysY0Hoqspsm43I9QRGVV0Rb98KVBhurMw8i7tVcgpMdQdnrWX7jTa1xv5pZvT
+	 g3LvYE1b31mvZzMCCFobWVwpD0f6zo5xZb7oERb6xwUWPgxYMHdjyWwx6oyZ9nKbn7vjz
+	 65bR5/SB5hOtS21Zijp+aqIzyqnu/76UQeyQps4LbFgfr7ASVYfV95MFV617okINh8LRN
+	 MlPbqDrRLiwDvznuLW7abiy+4BH5NWIlvgbCjql71Yd9Vev9Uu8FP4uNRHiZEH6mFzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892287;
-	h=DMARC-Filter:DKIM-Signature:From:Message-Id:Content-Type:User-Agent:
-	 Content-Language:To:Cc:References:X-Lms-Return-Path:In-Reply-To:
-	 X-Original-From:Mime-Version:Received:Subject:Date:
-	 Content-Transfer-Encoding;
-	bh=e4r93+gFuBqb+sNuAKm2WV535bE3EMmS8lHHGvv2btA=;
-	b=gtTW4SW4SAFZJeGvnjT10+2HK0odqszxZrugaZWzO0uCQAxc3txuwAMYavnDHtiBPUkp
-	 riqEeLtCfKK3xp3jZ760MTR3Rc1ZRpkbY/oifuW27EsSRu46aeIlPGng8svbiMpq6FJJ5
-	 kM4vUYEIo6p+Ai1XTv6jcVq/ZFZZJOSN3T0qzMXfRVFM213JOIpTgu3HfJczcqlnK5YKH
-	 LqwEP412joBoSU9T6ClMmAioUM78Yp3yVA2oX34g8VmWBajwzkAv7x1+6HkqDK0rjjsq7
-	 RUtkeon7LZqZUViEbYg0Mp4QKjCO+CAPKTqd+SO7/O4fVsh3Wmll8vcqhBrWT8we5fQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892301;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=u0fSzKUFIInnJEj4Ebcm4UfJih75Mf+4kPWPb46z+9Q=;
+	b=Rb+Nv1gGApDXUKdLabqf66+qQfGB18SCsOnxwrwzu9b0HWqBwwWE94/FxRakGbIvJBk+
+	 +H61+z56ZzqPbz5GPXLyg26S5phhnuxlQ9isx9alPU3HrL9eYm2ACSmFOwaCAfCKtbEpN
+	 lJ3KNK/q0j3ggfXNBShAhJRwZ5U+YwUaA6F98EH6k8PLNZTn7TvnC0GtX8DgZS2puJzCz
+	 0xjm905+JQmh6b6dz7kmhqCBAccRnLc7FvAYiQC6QFGSDQ/j1FDEyoTIFVlu7Qku/66zl
+	 zDzC4np+RmqWObKhyyKXBQW2GJV9xChJtBX6ip9DnIk5f/oVpeTJbOqTxT9qEUoxjcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=picoheart.com;
-	spf=pass smtp.mailfrom=picoheart.com;
-	dkim=pass header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=GxD+luCA;
-	arc=none smtp.remote-ip=209.127.231.53
-Received: from va-2-53.ptr.blmpb.com (va-2-53.ptr.blmpb.com [209.127.231.53])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vEZx0Nii;
+	arc=none smtp.remote-ip=95.215.58.232
+Received: from mta1.migadu.com (out-232.mta1.migadu.com [95.215.58.232])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFAEF606A32E
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:44:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFAEF606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=picoheart.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=picoheart.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C68E606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:45:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C68E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=GxD+luCA
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2604151535; d=picoheart.com; t=1796892275; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=e4r93+gFuBqb+sNuAKm2WV535bE3EMmS8lHHGvv2btA=;
- b=GxD+luCA04LAadPBmUkrf0eUiQbeehGfTQisHO8mD8kdsEUmihxjyV27U9p7DBt8QOB8LI
- xpiUgIEQXVk6XJyAuatMiKOPPWuI0mcFIqLtUrvHK/HKZz6rmis3+Ac9dATb0Ac/JDY078
- vZAkV0IRERDFubTLW1nZHCHQYGvBnUQSvGk5VaFw9n6qkyHoxF7iPf6vV2WFHuMRJT6bFR
- OqJ196nvHUDG1nNFo93NCOAjOKoSJCxJvXftyb+27PIENjTzJgd7aAfERp8Dr+EBVadrEo
- N/XoCpK42NhBfoFhz0oCfYE94zgYu/g9DLfeDpIKvoS3y1CGIlo7eBIYUZ/w8w==
-From: "Yicong Yang" <yang.yicong@picoheart.com>
-Message-Id: <abd14d56-0293-430e-8492-cc45e4adbdd5@picoheart.com>
-Content-Type: text/plain; charset=UTF-8
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: "Yunhui Cui" <cuiyunhui@bytedance.com>
-Cc: <atish.patra@linux.dev>, <anup@brainfault.org>, <will@kernel.org>, 
-	<mark.rutland@arm.com>, <pjw@kernel.org>, <palmer@dabbelt.com>, 
-	<aou@eecs.berkeley.edu>, <alex@ghiti.fr>, <thecharlesjenkins@gmail.com>, 
-	<linux-riscv@lists.infradead.org>, 
-	<linux-arm-kernel@lists.infradead.org>, 
-	<linux-perf-users@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>, <yang.yicong@picoheart.com>
-References: <20261210055041.60488-1-cuiyunhui@bytedance.com>
-X-Lms-Return-Path: <lba+26b1a6671+51d829+vger.kernel.org+yang.yicong@picoheart.com>
-In-Reply-To: <20261210055041.60488-1-cuiyunhui@bytedance.com>
-X-Original-From: Yicong Yang <yang.yicong@picoheart.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vEZx0Nii
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=GQnvixkVSA7xY7aGwLH5Q/UYKdr9QwWJKYu9vtAIMu8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796892299; v=1; x=1797497099;
+ b=vEZx0NiiyxPb24P/bjWgx67HaqYypeLy8G35eWxwUYy4LJqvMaAeaVDEEa8UUqQRV+N4dfii
+ O0DFhkz7Z/WitPVWoMa61j6qEkkUIQKBBsTRtQBfKwLa7uo040rIOuVW+Zfvrm+L8ewgUDlERGE
+ MPWb7JxovDHkSS69rNisB29c=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id fa395b71e65aa123;
+	Thu, 10 Dec 2026 08:44:59 +0000
+X-Mizu-Trace-ID: fa395b71e65aa123
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,41 +57,94 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Received: from [172.16.155.39] ([120.234.49.250]) by smtp.feishu.cn with ESMTPS; Thu, 10 Dec 2026 16:44:32 +0800
-Subject: Re: [PATCH] drivers/perf: riscv: Fix crash after PMU driver unbind/rebind
-Date: Thu, 10 Dec 2026 16:44:28 +0800
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
+ not dying"
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261210083855.482119-1-hui.zhu@linux.dev>
+Date: Thu, 10 Dec 2026 16:44:44 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ cgroups@vger.kernel.org,
+ linux-mm@kvack.org,
+ Hui Zhu <zhuhui@kylinos.cn>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <5A9E637A-7D7F-45DD-8C16-9A7611D21231@linux.dev>
+References: <20261210083855.482119-1-hui.zhu@linux.dev>
+To: Hui Zhu <hui.zhu@linux.dev>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-On 2026/12/10 13:50, Yunhui Cui wrote:
-> After unbinding the riscv-pmu-sbi driver and attempting to bind it again
-> through sysfs, a subsequent perf_event_open() dereferences NULL in
-> pmu_sbi_ctr_get_width().
-> 
-> The built-in driver initializes a single PMU at boot and has no remove
-> callback. Unbinding therefore leaves the original PMU registered.
-> Rebinding fails with -EEXIST, and the probe failure path frees and clears
-> the global pmu_ctr_list still used by the original PMU.
-> 
-> CPU PMU drivers generally do not need manual binding or unbinding. Set
-> suppress_bind_attrs to disable these sysfs interfaces.
-> 
-> Fixes: e9991434596f ("RISC-V: Add perf platform driver based on SBI PMU extension")
+
+
+> On Dec 10, 2026, at 16:38, Hui Zhu <hui.zhu@linux.dev> wrote:
+>=20
+> From: Hui Zhu <zhuhui@kylinos.cn>
+>=20
+> This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+>=20
+> The dying-memcg stat redirection relies on a synchronization
+> contract: an updater that observes !CSS_DYING must land its
+> per-cpu increment before reparent_state_local() moves the local
+> stats to the parent.  The original code held rcu_read_lock()
+> across the check and the update, and the css kill path keeps at
+> least two RCU grace periods between setting CSS_DYING and
+> reparenting (percpu_ref_kill_and_confirm() + queue_rcu_work()),
+> which drains any in-flight updater.
+>=20
+> The reverted commit dropped the RCU lock from the fast path and
+> only disabled preemption later, at get_cpu() inside
+> __mod_memcg_state().  On PREEMPT_RCU the updater can be preempted
+> between the CSS_DYING check and the update; the context switch
+> reports a quiescent state, the grace period completes, and
+> reparenting runs before the increment lands.  The delta is then
+> stranded in the dying child and lost permanently.  This affects
+> local stats only (cgroup v1 memory.stat, lruvec state_local/
+> shadow), typically via workingset_refault(); v2 hierarchical
+> stats uploaded through the rstat tree are unaffected.
+> CONFIG_PREEMPT_NONE/VOLUNTARY are unaffected as there is no
+> schedule point in the window.
+>=20
+> An alternative fix was attempted: move get_cpu()/put_cpu() into
+> the helper and preempt_disable() before the CSS_DYING check, so
+> no quiescent state can be reported between check and update.
+> This closes the race but regresses the fast path.
+>=20
+> Testing was done in QEMU (x86_64, 10 vCPU, 8G, KVM) with
+> PREEMPT_DYNAMIC + PREEMPT_RCU, CONFIG_MEMCG_V1=3Dy, classic LRU
+> (lru_gen=3D0) and preempt=3Dfull.  Correctness used a deterministic
+> A/B race test: a debug patch widens the check->update window of
+> workingset_refault() updates and counts increments that land
+> after reparenting (debugfs "stranded").  The optimized kernel
+> stranded 50/50 rounds (positive control); the preempt_disable
+> fix stranded 0/50, confirming it fixes the race.  Performance
+> used an anon churn benchmark (madvise(MADV_DONTNEED) + refault
+> loop in a memcg, pages/s median of 7 runs), with an A/B/A boot
+> order to cancel drift.  The fix measured ~1.2% slower than the
+> optimized kernel and ~0.5% slower than this revert (1172714 vs
+> 1178173 pages/s).
+>=20
+> The unconditional rcu_read_lock() restored here is only a
+> nesting count under PREEMPT_RCU, so reverting fixes the race at
+> lower cost than the preempt_disable fix and avoids its
+> overhead.  Revert the optimization.
+>=20
+> Fixes: 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is =
+not dying")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
-> ---
->  drivers/perf/riscv_pmu_sbi.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> --- a/drivers/perf/riscv_pmu_sbi.c
-> +++ b/drivers/perf/riscv_pmu_sbi.c
-> @@ -1587,6 +1587,7 @@
->  	.probe		= pmu_sbi_device_probe,
->  	.driver		= {
->  		.name	= RISCV_PMU_SBI_PDEV_NAME,
-> +		.suppress_bind_attrs = true,
+> Reported-by: Muchun Song <muchun.song@linux.dev>
 
-reason for not fixing the legacy driver as well? the
-issue also exists there.
+Reported by Sashiko ;)
 
-thanks.
+> Link: =
+https://sashiko.dev/#/bug/linux-af13cf54-9e88-4cbe-98b0-9232cb232a7a
+> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+
+Thanks.
+
