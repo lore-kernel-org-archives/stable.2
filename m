@@ -1,47 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.185
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941234;
-	b=4CSHuMRWNUFc8sBJm8yPUv+eDjTh9wcSxRhh803E5CcvAuLQh3tnm3Lich18lMV1ySnX
-	 yZZ7h0rYCyIT8wvEosFTJzS/xTmW1M+8l4gxLzHq2SQCEK//ZLJ2Mw5WTFNxvZpQ+POa4
-	 /P41Yw6mJ5MWTWRvFX7M9qajY93ksOi4FNXFC8r0G4+pKHR+8rUbrNQwDpp6XH0Cj01QI
-	 u5Lp+B49X8LtPV5nTBvYA4ONqDOReYO5s11G73RKUIu5wBCZFPQdPQTvb1vjPRdOcdlN+
-	 qtqxVEQsTY6VYv1cJqMwpJhPwBDIYPo1jTDa7vnknq3vIOt2LsSBNrlPFKGVcFW+ROA==
+	t=1796941582;
+	b=ejx37Z1hOM+fAU1qE3kUBqgrcNKJaxy3e0l3QEfZ7trSuSGdTgSYhhxzqnEOM2SMCw9u
+	 kLHJzFiHzIg6C0HnLV8sPcMO375huWwu7amoiz8Se2F/Z/oJiOLocpqWWl1jJQlhaR1gg
+	 B6JP5subGRz21j5EQeHo4dgdKurDkRCSzOQmg4DfmW/YN3iOqoI/qkrKQ6FMiZuaYz7/o
+	 rvVIhCu40shG4RuImT14lnuw+efKplNaJOMOd4iA8bNZ2WeNk3yyxVyTAZ5HiH3Ej3e/G
+	 qtl06bjwarmnopsz+5e8/4iKzJPyMUfFqIlTy64XM8FAYVJL8snhlAY+EfSInBfOqig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941234;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=0Hs/6otmpHIzIffEXCfBBLpE3oE8tL+RXwyT7u2/TSc=;
-	b=0aTR+iJ0//WtJWOQ2gU+/V8fmoPzLAn3Kbdqbaegj552RnCwtsCIBGcJEZ3rAN7G6k8C
-	 4ZLc2IIiB8qbTRKz1FZlT3deigKfvRn8doIueB9B8kDxyJa8xs2ZEElWLH0Xvkx2FsIZz
-	 FXmwLsyKg8Askb8y1N9Sf9TaOQEXcX7CUq03PVWcY6Zvq4oqh80XRi9kcHfGXNQk59mQL
-	 t3PEnEJ70uhvJLV/9iWYJ2aXXGvjMPocn1Pm6Lwh/o7lq443Yq6Ie3mHkyds1ZLHxH7JD
-	 Rxo2I6/0ALm675kUCQK7JxvsRKDcaHhRGPPIlhf6O67vVt++ur0tLy7hAhjY+B1N2Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941582;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7199eotTsSLmQfmsJfqmmOTGUyztWiRDYweulQee5gc=;
+	b=ffRzAkd2qdap//FVY4TasNwrJiN/kTAVoAKf7LfXuZpuXs3XeZqIFtph/8lv3mMADA4x
+	 h/P12rCcU3IOte1+bSvTbHkSCit6vZWCa3BVrnT8qUsEIhmJPIZOPuJFRBaW8HXPkEiXb
+	 4R8hElki46vlHKgyTvKBoSJimRUW4EZGKnu1RYuJX55nVRcZJ7CPJJ1Qxu8uiq1Se2lin
+	 KrgFDL221q2YsACtXvcEolzkF7xznrNeRkPvqyzJI+4CESMSNblQAEWy1OTktqbXn8QQK
+	 +bdmI7Zv9EPuWXuZCkuYc1vanuXi0gt2JLikMb7pJVcrpoAvcfT66ETaMU78fMKTD1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3zWIm5d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LQe+CSyR;
+	arc=none smtp.remote-ip=95.215.58.185
+Received: from mta1.migadu.com (out-185.mta1.migadu.com [95.215.58.185])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36CAD606A31A;
-	Thu, 10 Dec 2026 22:20:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4077C606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 22:26:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4077C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3zWIm5d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B53B21F00A07;
-	Thu, 10 Dec 2026 22:20:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941234;
-	bh=0Hs/6otmpHIzIffEXCfBBLpE3oE8tL+RXwyT7u2/TSc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=f3zWIm5ddwOY7qompZ8eqH9qFIpblGKqe6sKYIjuUdl7lihPEwiDWCtNygb3Ih4m5
-	 fCSF5TyKBNC81uAyMP5kNrLeaQNylO4HaMKxr7ATTY6EDHPOpeUG4Ag1V90mA7jjmq
-	 0zIkAL7opFrBsoHzvpdu2q1MmteltVlYy/eZuZvwsMh9zDOscArB1hfi5dXh5+MNV0
-	 75kZfhYo+jGZ6nmSe8QQNmoL+HyU9UFBVNA5x+6JC2ocKoNH67EYaJAg7jXsfbghQA
-	 P6Kv1rlUCrGk9uyP/6KAwm2+3ze5UvibAgsHx41jH3aEQWsYwO0byD8pyQZIp1Z+u/
-	 mb4JWAKyxXwfQ==
-Message-ID: <211bab49-d507-4dae-8dc4-3c0fbf656380@kernel.org>
-Date: Thu, 10 Dec 2026 23:19:49 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LQe+CSyR
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Z9+tbwH6rER2i6CI3vc9F30jroiSerA3eubBwbNGwYU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796941579; v=1; x=1797546379;
+ b=LQe+CSyRtCTbkirFK5nsc6g2hxwy/sBVQjR4cvlcSGpN3Xw/9oXTtU7Dh3Pk76ADM7xWwsje
+ mGXdcw6xWApULprEq6kLAVUGPEXLEDsbQo8Ev9CEH1tOpHzbJ0yxzdUIOMoGl1t7aGdCoqN+wGR
+ GRwuv0c5WBwjpzr1Af+8UhcU=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7f960c889fb661be;
+	Thu, 10 Dec 2026 22:26:19 +0000
+X-Mizu-Trace-ID: 7f960c889fb661be
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 10 Dec 2026 14:26:16 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Hui Zhu <hui.zhu@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	Hui Zhu <zhuhui@kylinos.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
+ not dying"
+Message-ID: <axsm2AJF5bQbWe-P@linux.dev>
+References: <20261210083855.482119-1-hui.zhu@linux.dev>
+ <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,107 +67,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 0/9] mptcp: misc fixes for v7.4-rc8
-Content-Language: fr
-To: Mat Martineau <martineau@kernel.org>
-Cc: Geliang Tang <geliang@kernel.org>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Florian Westphal <fw@strlen.de>, netdev@vger.kernel.org,
- mptcp@lists.linux.dev, Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
 
-Hello,
+On Thu, Dec 10, 2026 at 11:39:41AM -0800, Andrew Morton wrote:
+> On Thu, 10 Dec 2026 16:38:55 +0800 Hui Zhu <hui.zhu@linux.dev> wrote:
+> 
+> > From: Hui Zhu <zhuhui@kylinos.cn>
+> > 
+> > This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+> > 
+> > [LLM-generated eye-glazing wall-of-words]
+> >
+> 
+> argh.
+> 
+> Please have that empathy thing.  Understand that your recipients are
+> humans who are buried in this llm-generated-etc.
+> 
+> The first thing we humans ask is "why should I care".  So tell us! 
+> Right there in the first paragraph in three lines or less!
+> 
+> Fortunately we recipients have LLMs too.  With some prodding, mine
+> produced this changelog:
+> 
+> : A memcg stat update which races with removal of that memcg can be lost
+> : on preemptible kernels, leaving the parent's cgroup v1 memory.stat and
+> : workingset shadow-node counts slightly off for good.  Found by Sashiko.
+> : 
+> : This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+> : 
+> : That commit stopped taking rcu_read_lock() when the memcg is not dying.
+> : With CONFIG_PREEMPT_RCU the task can then be preempted between that
+> : check and the stat update.  The grace period which the css kill path
+> : waits for ends, reparent_state_local() moves the memcg's local stats to
+> : the parent and the update lands in the dead memcg.
+> : 
+> : Disabling preemption across the check and the update also fixes this,
+> : but it measured 0.5% slower than the revert.
+> 
+> What do we think of that replacement?
 
-On 09/12/2026 13:28, Matthieu Baerts (NGI0) wrote:
-> Here are some unrelated fixes:
-> 
-> - Patch 1: in a memory shortage, retry pushing the data left unsent, not
->   to stall an idle connection. A fix for a fix introduced in v6.19 and
->   backported to v6.1.
-> 
-> - Patch 2: after a fallback to TCP, send a reset when closing with
->   unread data, as TCP does: the peer got a truncated stream, followed by
->   EOF. A fix for a fix introduced in v6.18 and backported to v6.1.
-> 
-> - Patch 3: start the close timeout when only the initial subflow is
->   left, and has been shut down, e.g. after a FIN without DATA_FIN:
->   send() or recv() calls stayed blocked for good. A fix for a fix
->   introduced in v6.6 and backported to v6.1.
-> 
-> - Patch 4: with SYN cookies, do not let ACKs without MP_JOIN fill the
->   accept queue of the listener of a port-based endpoint: new subflows
->   were then refused, and the netns pinned. A fix for v5.12.
-> 
-> - Patch 5: close a subflow reset because of a bad mapping, not to keep
->   the connection without subflow, and blocked, for good. A fix for
->   v5.12.
-> 
-> - Patch 6: after an MP_FAIL, send the infinite mapping in a single
->   segment, not to stall the connection. A fix for v5.19.
-> 
-> - Patches 7-9: do not fall back to TCP while old data is in flight, and
->   stop resending data to a peer that fell back: when a middlebox removed
->   the MPTCP options, the stream could be silently corrupted, with data
->   delivered twice, or more. Fixes for v5.19, and for a fix introduced in
->   v6.12 and backported to v5.15.
+Yes this seems much better and concise.
 
-TL;DR regarding Clashiko reviews: none of them are regressions caused by
-the series. Some old bugs already in MPTCP tree that will come later and
-an "incomplete fix" that can be addressed later on.
-
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
-
+> 
+> All the words you sent are potentially useful to reviewers so please put
+> such material below the "---".  It is still accessible to interested
+> people who follow the patch's Link:
+> 
+> 
