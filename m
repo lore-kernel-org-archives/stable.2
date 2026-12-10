@@ -1,50 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931886;
-	b=zLH+Kv83arWrSFdU74gxAhNHpjcr+voA64S92rhL0EAF2NlwohuNhvt6mMUXaMW60q+M
-	 FlxnUn0u4jlD9d3CpvWAcms/Df6ZtuzKTbRk7lXZL97kZMqceVe0JAR7N/yKX0HE29KUN
-	 MKyLuLRe3P3nyDOk20eLAd5mIWnd9e/4RAtRcFbOEqhkKPHCLY5qZ+fqVcqEMvAPYbtW/
-	 q8FOlRisLjjoLOKA2S+RswWFFiC9LU4K2cxvCGuyaz3wh3dZv5HODP9qb5jaFd3b4WZsl
-	 H2fqcB49e9QA+RQ5mSwgZ7g9Bi3kLlN8G7z6iQYqD+2JpiRGNDufhI8GU4lZbJJ5LsA==
+	t=1796931968;
+	b=VF+M1X5saes79xIGdC0lXDqDe5XLC24kuQgX/3XiMpRnFdIImBz73h9PgcYFGRti72k7
+	 cgFsKzoUY4V5FezVT+y12JAjnJbX2pq+iBXxokJbQrKCR83GFehuJQXQi6AyhhN7mBkFB
+	 /1OiMg5HuoRXBoWLGUtXfo19tbKnEd6RfHXk2xfHZjBIGtourwDlFiZnOBanfJpfw9m2x
+	 KTyzgPH+BDDu7q+cUfArV2fGkwi0PRmtDg1IeXXFJimxQ8SQ+dQSmTgfI/gFh/tpCMlAy
+	 nrKHhma9iYnXQfLrvwfoIIWiw0bg6tykMm/rkFo1FQa3fIxtXv6TEuflEmV51ZXUhVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931886;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=Ik4PbY5NFHikHLn641iHafQxxzHl5aZmzYcz1R+DgHE=;
-	b=cvukX+JKg/VEctWzlgFSf/iJTLmDvkCIFFQJCecROWEgaqx0pr9RLUAwfMUdGZbcLQU0
-	 yvc3fMGDlSonQV+2wm7XoQQ0ugHtcF9hWw+4NqLNRCi2VLfo+cguzE49asFQ2zSiMGujb
-	 0al2n5AFCLFgHymTFpibFdCqOFHx2mu4RrdDkkSHK2Hw2nqDvFZ1aaNr3a2ctRvoYGmTM
-	 zHp/i9qHUQzDuumGjBiQplsbsE8YDAud2qZPJZA0UcqnX4bq1tALeYPnZ7DHaaAeXs4GP
-	 2doTL1Hw2l0zp/uHMcIl+UVnxFwcAW2Mt5QXOSlMiA90l67cjc+sfVHFTgfboSgN3+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931968;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=XRrO0bVLUfE1juxkQDd22rmmvpNSt7Ki8o5YA21JVJ0=;
+	b=tMyhonIobWj+LK60qTupaFtNrLvxbI9zJJtQ1RNrP+KYAl0ox/e7I10Qw/J1nLLG5G1G
+	 QIcNiElmhQB5OaDoutw/oQ9EfNdeWq2yOutylBJd50e+2uKr3Ss7YZ6EKDz2sCE5qmqPa
+	 WLM6cVXiTYpVS3Oh0My96LQeUJf+QDkfKpEOQawbDOuC0N4G3XHfwNMffZnPQKY3Bky83
+	 WoMNRXXRR9uAwfTxT5Vf5TUAAnsHs55qijU1yMGoSJA8Z4PSjuTO1UyZRJSVBla7yh40g
+	 D6TOUg5FxQwhWNqrNf/a+A970fGCZcGzlRdDX7Qm1FZcvNbTFneKtzKB1jjxh+sCqhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="VOsVnN0/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsdbHU9I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB87D606A31A;
-	Thu, 10 Dec 2026 19:44:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1AE4606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:46:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VOsVnN0/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49E521F00936;
-	Thu, 10 Dec 2026 19:44:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796931886;
-	bh=Ik4PbY5NFHikHLn641iHafQxxzHl5aZmzYcz1R+DgHE=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=VOsVnN0/x5fRpKu8cWJOk6uoNica3/DAAxDwlkipa4nMrw6wPfDUWjzJE31bSo7E0
-	 BX0FCCF7kCw7d/NbQOoUik82itWCDx3uPq/rf8YBsCIBdpKqUk5SaMRAvIED71QIKc
-	 lkGNviqbUtrV34PwuXXeUWLp2wUyTc/0bSjkPpEo=
-Date: Thu, 10 Dec 2026 11:44:45 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
-	joseph.qi@linux.alibaba.com,jiashengjiangcool@gmail.com,heming.zhao@suse.com,
-	mar@talkjune.com,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <R6eWgzA9YeOO7e42o6uuK4vt8ZGMaORd5K7H@talkjune.com>
-References: <R6eWgzA9YeOO7e42o6uuK4vt8ZGMaORd5K7H@talkjune.com>
-Subject: + ocfs2-validate-the-extent-list-of-a-refcount-tree-root.patch added to mm-nonmm-unstable branch
-Message-Id: <20261210194446.49E521F00936@smtp.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsdbHU9I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6B511F00936;
+	Thu, 10 Dec 2026 19:46:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796931968;
+	bh=XRrO0bVLUfE1juxkQDd22rmmvpNSt7Ki8o5YA21JVJ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=MsdbHU9ICDXGHdZRSsNYfxNf0YWzyopDHme0OtcZfLsupRdTq3waQvZ9KRxa4TOzn
+	 Yvrog7iryfCC19eQYmVx/xAaBZ5SXja2Sbdf3Qm7CKsK6z5TeXUtaNHHqBQAQIEDKn
+	 BXfEZZzhWtD1hPe2qkS8sn4Zf3fVQXj7b4/yXBHuISNR8TO7qaitN+qJLCeNWwv3AI
+	 On1wb3XtM6eFOPlL+wopEyqc32424GKaSOvo8uL4w7b3Ea1pQv7dhMIYBDmL6fosT5
+	 5jxJVhbqZHKMZgwHXRUu5CFCoypLCjJJFL8LJD3gNJSLe/svqiXwrADCExKYdiHNBM
+	 KDkKwmpqTV74A==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Jia Jia <physicalmtea@gmail.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] vhost-scsi: reject feature changes after endpoint
+Date: Thu, 10 Dec 2026 14:46:06 -0500
+Message-ID: <20261210194542.230113-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121015-flanked-vessel-4dca@gregkh>
+References: <2026121015-flanked-vessel-4dca@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,201 +59,104 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+From: Jia Jia <physicalmtea@gmail.com>
 
-The patch titled
-     Subject: ocfs2: validate the extent list of a refcount tree root
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ocfs2-validate-the-extent-list-of-a-refcount-tree-root.patch
+[ Upstream commit 42bc45df5905e2b7dccb72adaf7730f66cfbe03f ]
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-validate-the-extent-list-of-a-refcount-tree-root.patch
+vhost_scsi_setup_vq_cmds() runs from VHOST_SCSI_SET_ENDPOINT and allocates
+each command's protection scatterlist array (prot_sgl) according to the
+acknowledged VIRTIO_SCSI_F_T10_PI bit.  The command pools are not rebuilt
+when VHOST_SET_FEATURES changes that bit later.
 
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+Although virtio feature bits must not change after feature negotiation,
+vhost_scsi_set_features() currently accepts such a request after the
+endpoint is active and updates acked_features.  Enabling T10-PI after
+endpoint setup therefore leaves prot_sgl NULL while the I/O path follows
+the new feature bit.
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
+For a 129-page protection payload, vhost_scsi_mapal() passes the missing
+first chunk to sg_alloc_table_chained():
 
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+  sg_alloc_table_chained(table, 129, first_chunk=NULL,
+                         nents_first_chunk=inline_sg_cnt)
 
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+sg_pool_index() then hits:
 
-------------------------------------------------------
-From: Mar Dominguez <mar@talkjune.com>
-Subject: ocfs2: validate the extent list of a refcount tree root
-Date: Thu, 10 Dec 2026 07:01:11 +0000
+  BUG_ON(nents > SG_CHUNK_SIZE);   /* 129 > 128 */
 
-ocfs2_validate_refcount_block() checks rf_records of a refcount leaf but
-skips a tree root (OCFS2_REFCOUNT_TREE_FL), on the grounds that its
-rf_list is checked by ocfs2_validate_extent_block().  It is not: that
-validator only runs on the extent blocks below the root, so l_count and
-l_next_free_rec of the root list are used as read from disk.
+The kernel reported the following call trace and register state:
 
-ocfs2_get_refcount_rec() walks rf_list.l_recs[] down from l_next_free_rec
-- 1 and __ocfs2_find_path() walks it up to l_next_free_rec, so a
-copy-on-write write or a reflink on a refcount tree whose root says
-l_next_free_rec = 0xffff indexes up to 1 MiB past the 4 KiB block, and an
-oversized l_count lets the extent tree code insert records past it.  With
-l_next_free_rec = 0, rec stays NULL in ocfs2_get_refcount_rec() and is
-dereferenced.
+  Call Trace:
+   <TASK>
+   ? __sg_alloc_table+0x1d8/0x250
+   ? __pfx_vhost_run_work_list+0x10/0x10 [vhost]
+   sg_alloc_table_chained+0x59/0xf0
+   ? __pfx_sg_pool_alloc+0x10/0x10
+   ? vhost_scsi_calc_sgls.constprop.0+0x43/0x60 [vhost_scsi]
+   vhost_scsi_handle_vq+0xf02/0x1700 [vhost_scsi]
+   ? __pfx_vhost_scsi_handle_vq+0x10/0x10 [vhost_scsi]
+   vhost_scsi_handle_kick+0x37/0x50 [vhost_scsi]
+   vhost_run_work_list+0x8e/0xd0 [vhost]
+   vhost_task_fn+0xe1/0x210
+   ret_from_fork+0x348/0x540
+   </TASK>
 
-ocfs2_get_refcount_rec() also passes the leaf a root record points to
-straight to ocfs2_find_refcount_rec_in_rl().  If that leaf has
-OCFS2_REFCOUNT_TREE_FL set, the rl_count/rl_used checks added by commit
-4ca62df6bc07 ("ocfs2: validate rl_used against rl_count in refcount block
-validator") are skipped for it, and rl_used is used unchecked.
+  RIP: 0010:0x4
+  CR2 = 0x4
+  RSP: 0018:ffffc90000dbf940 EFLAGS: 00010202
+  RAX: ffffffff82396810 RBX: ffff88811dc28b80 RCX: 0000000000000000
+  RDX: 0000000000000000 RSI: 0000000000000820 RDI: 0000000000000081
 
-Check l_count, l_next_free_rec and l_tree_depth of a tree root when the
-block is read.  l_count is set from ocfs2_extent_recs_per_rb() when the
-root is created and never changes.  A root never has zero records on disk:
-ocfs2_remove_refcount_extent() turns it back into a leaf in the same
-transaction that removes its last record.  l_tree_depth must be below
-OCFS2_MAX_PATH_DEPTH, the size of an ocfs2_path: ocfs2_new_path() enforces
-that with a BUG_ON(), ahead of the ocfs2_error() check in
-__ocfs2_find_path().  In ocfs2_get_refcount_rec(), also fail if rec is
-NULL (which an empty leaf extent block of a deeper tree can still cause,
-without rejecting valid lookups below the leftmost leaf's e_cpos), and if
-the leaf is itself a tree block.
+VHOST_F_LOG_ALL is a vhost-specific runtime feature and remains the only
+exception.
 
-Jiasheng Jiang posted a NULL-deref check in ocfs2_get_refcount_rec() in
-January [1] without a reproducer; the images below are one.  Andrew
-pointed at the root list gap in Sashiko's review of the rl_used patch [2].
+Reject changes to any feature other than VHOST_F_LOG_ALL while the
+endpoint is active.  This preserves the existing runtime log toggle while
+preventing feature-dependent command resources and data-path state from
+becoming inconsistent.  Userspace must clear the endpoint before changing
+any other negotiated feature and set the endpoint up again afterward.
 
-Unpatched, on crafted images (x86_64 QEMU, clang 20 with KASAN and
-UBSAN_BOUNDS, so l_recs[] is checked against __counted_by(l_count)):
-- root l_next_free_rec = 0xffff, copy-on-write of a reflinked cluster:
-    UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:1162:10
-    index 65534 is out of range for type 'struct ocfs2_extent_rec[]'
-- root l_next_free_rec = 0, same write:
-    KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
-    RIP: 0010:ocfs2_get_refcount_rec+0xdc3/0x1270
-- a leaf with OCFS2_REFCOUNT_TREE_FL set, same write:
-    UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:943:10
-    index 2 is out of range for type 'struct ocfs2_refcount_rec[]'
-    kernel BUG at fs/ocfs2/refcounttree.c:3278!
+Fixes: bf2d650391be ("vhost-scsi: Allocate T10 PI structs only when enabled")
+Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20260726144314.1652934-1-physicalmtea@gmail.com>
+[ sashal: Placed the feature check directly before the virtqueue loop because the surrounding code lacks the zero-queue guard and logging-state setup. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/vhost/scsi.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-With this patch, the same images are rejected when the refcount block is
-read, the write fails with -EROFS, and nothing is reported.  So is a root
-with l_tree_depth = OCFS2_MAX_PATH_DEPTH.  An unmodified tree root with
-two leaf blocks still works, including emptying the leftmost leaf and then
-reflinking a cluster below the remaining leaf's e_cpos.
-
-Found and written with an LLM coding assistant.
-
-Link: https://patch.msgid.link/R6eWgzA9YeOO7e42o6uuK4vt8ZGMaORd5K7H@talkjune.com
-Link: https://lore.kernel.org/ocfs2-devel/20260118190523.42581-1-jiashengjiangcool@gmail.com/ [1]
-Link: https://lore.kernel.org/ocfs2-devel/20260710133355.7c0b0d781d148f1262138902@linux-foundation.org/ [2]
-Fixes: e73a819db9c2 ("ocfs2: Add support for incrementing refcount in the tree.")
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Jiasheng Jiang <jiashengjiangcool@gmail.com>
-Cc: <stable@vger.kernel.org>
-
- fs/ocfs2/refcounttree.c |   59 ++++++++++++++++++++++++++++++++++++--
- 1 file changed, 56 insertions(+), 3 deletions(-)
-
---- a/fs/ocfs2/refcounttree.c~ocfs2-validate-the-extent-list-of-a-refcount-tree-root
-+++ a/fs/ocfs2/refcounttree.c
-@@ -147,10 +147,40 @@ static int ocfs2_validate_refcount_block
- 	/*
- 	 * rf_records (rl_count/rl_used/rl_recs[]) is only meaningful when
- 	 * this block is not an interior tree block (OCFS2_REFCOUNT_TREE_FL);
--	 * in that case the same union bytes hold an extent list (rf_list)
--	 * instead, which is validated by ocfs2_validate_extent_block().
-+	 * in that case the same union bytes hold the root extent list
-+	 * (rf_list) instead.  ocfs2_validate_extent_block() only checks
-+	 * the extent blocks below the root, so check rf_list here.
- 	 */
--	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
-+	if (le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
-+		if (le16_to_cpu(rb->rf_list.l_count) !=
-+		    ocfs2_extent_recs_per_rb(sb)) {
-+			rc = ocfs2_error(sb,
-+					 "Refcount block #%llu has an invalid l_count of %u\n",
-+					 (unsigned long long)bh->b_blocknr,
-+					 le16_to_cpu(rb->rf_list.l_count));
-+			goto out;
-+		}
-+
-+		if (!rb->rf_list.l_next_free_rec ||
-+		    le16_to_cpu(rb->rf_list.l_next_free_rec) >
-+		    le16_to_cpu(rb->rf_list.l_count)) {
-+			rc = ocfs2_error(sb,
-+					 "Refcount block #%llu has an invalid l_next_free_rec of %u (l_count %u)\n",
-+					 (unsigned long long)bh->b_blocknr,
-+					 le16_to_cpu(rb->rf_list.l_next_free_rec),
-+					 le16_to_cpu(rb->rf_list.l_count));
-+			goto out;
-+		}
-+
-+		if (le16_to_cpu(rb->rf_list.l_tree_depth) >=
-+		    OCFS2_MAX_PATH_DEPTH) {
-+			rc = ocfs2_error(sb,
-+					 "Refcount block #%llu has an invalid l_tree_depth of %u\n",
-+					 (unsigned long long)bh->b_blocknr,
-+					 le16_to_cpu(rb->rf_list.l_tree_depth));
-+			goto out;
-+		}
-+	} else {
- 		if (le16_to_cpu(rb->rf_records.rl_count) !=
- 		    ocfs2_refcount_recs_per_rb(sb)) {
- 			rc = ocfs2_error(sb,
-@@ -1126,6 +1156,7 @@ static int ocfs2_get_refcount_rec(struct
- 	struct super_block *sb = ocfs2_metadata_cache_get_super(ci);
- 	struct ocfs2_refcount_block *rb =
- 			(struct ocfs2_refcount_block *)ref_root_bh->b_data;
-+	struct ocfs2_refcount_block *leaf_rb;
+diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
+index 45e750b177a2e..233f270494bd8 100644
+--- a/drivers/vhost/scsi.c
++++ b/drivers/vhost/scsi.c
+@@ -1920,6 +1920,7 @@ vhost_scsi_clear_endpoint(struct vhost_scsi *vs,
+ static int vhost_scsi_set_features(struct vhost_scsi *vs, u64 features)
+ {
+ 	struct vhost_virtqueue *vq;
++	u64 old_features;
+ 	int i;
  
- 	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
- 		ocfs2_find_refcount_rec_in_rl(ci, ref_root_bh, cpos, len,
-@@ -1167,6 +1198,13 @@ static int ocfs2_get_refcount_rec(struct
- 		}
+ 	if (features & ~VHOST_SCSI_FEATURES)
+@@ -1932,6 +1933,14 @@ static int vhost_scsi_set_features(struct vhost_scsi *vs, u64 features)
+ 		return -EFAULT;
  	}
  
-+	if (!rec) {
-+		ret = ocfs2_error(sb,
-+				  "refcount tree %llu has an empty extent list\n",
-+				  (unsigned long long)ocfs2_metadata_cache_owner(ci));
-+		goto out;
++	old_features = vs->vqs[0].vq.acked_features;
++	if (vs->vs_tpg &&
++	    ((features ^ old_features) &
++	     ~(1ULL << VHOST_F_LOG_ALL))) {
++		mutex_unlock(&vs->dev.mutex);
++		return -EBUSY;
 +	}
 +
- 	if (found) {
- 		ret = ocfs2_get_refcount_cpos_end(ci, ref_root_bh,
- 						  eb, el, i, &cpos_end);
-@@ -1186,6 +1224,21 @@ static int ocfs2_get_refcount_rec(struct
- 		goto out;
- 	}
- 
-+	/*
-+	 * ocfs2_validate_refcount_block() only checks rf_records of
-+	 * blocks without OCFS2_REFCOUNT_TREE_FL, so a leaf must not
-+	 * carry it.
-+	 */
-+	leaf_rb = (struct ocfs2_refcount_block *)ref_leaf_bh->b_data;
-+	if (le32_to_cpu(leaf_rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
-+		ret = ocfs2_error(sb,
-+				  "refcount tree %llu has a tree block %llu as a leaf\n",
-+				  (unsigned long long)ocfs2_metadata_cache_owner(ci),
-+				  (unsigned long long)ref_leaf_bh->b_blocknr);
-+		brelse(ref_leaf_bh);
-+		goto out;
-+	}
-+
- 	ocfs2_find_refcount_rec_in_rl(ci, ref_leaf_bh, cpos, len,
- 				      ret_rec, index);
- 	*ret_bh = ref_leaf_bh;
-_
-
-Patches currently in -mm which might be from mar@talkjune.com are
-
-ocfs2-validate-the-extent-list-of-a-refcount-tree-root.patch
+ 	for (i = 0; i < vs->dev.nvqs; i++) {
+ 		vq = &vs->vqs[i].vq;
+ 		mutex_lock(&vq->mutex);
+-- 
+2.53.0
 
