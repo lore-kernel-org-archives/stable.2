@@ -1,59 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796912307;
-	b=uk9AgNNB80g+fp1zg28qkCDUYJjjDdgeZzFTjYVtAAKh84PlqfLjygavzShr4fj9peSC
-	 EuTZiHQLc8eVr1DzhE8bJDpXNMQWD6e58C0TXqWxKDT4VVC6QEVt8wpdKlRNS54C05kdq
-	 R/qQhtM6CzEeU/8olkE/+J40539vcPVsNieJ38E7C3Yq9UbQZa2iN/rn3vtnK1x0lUVCJ
-	 zP0vQHv+Az9DPO2Kw2xQ/gdAl5/E0miFq7BWYjgCek3WY6G8hGM8daXOlv6XuRZtvYKd3
-	 eTLIG5EPhwyAA7eM7XMHCBr60olCU9Ur54tML/ixBA2iaaK5aCHH0KfI5m12x9Hdiug==
+	b=vbbtDcdUeLimxtrz77MRHV/C5CSGGTyo0p/GPLkUfh8cwymgxW+C4b2uxFp+bPyGGVow
+	 +jd9Sldf6hWk6fadO/k8RPSubzXVJRjZaMYXjGUybRoJo9RFSqjZWU2lzIgShctRHzdwr
+	 cKOFymM7W05TDgkITClvQx64sGyuiWNGLQT85QUakp+acVdwZYSAHRWJCge0wna7JZC9V
+	 WD1z4pRJHIM68xDIes/q4/6/kT0IBjMUb56gli51sAP2oqkqeNyR+DXLm5h7NeOBF16Ot
+	 7MHXQQ7MfaKaRpnwjV/prcBDsQjFiVydjQGoPZ8tEcYSmwgYSi5tzyQYF9ucjaXs6SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796912307;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=CQfvGGOOjT5JaBsQApsD9xp5USvGD20ozwx7osmqwc8=;
-	b=hP/1qI1I9sEuS2K6Tbk82bQmjzYTx8Whr4/WAhJpWogGFd9DmM1dNCmS9TO+gvLNbzbT
-	 NR6uJzv2LdunnXIfHfbpUxiowOdV1lxR1G40Rsqme3poCjs7GG5VAgrD7cBWW8gDkKT0V
-	 ullYQY/1rkCyvt9fhZd++ScXD1pV84qxEd7T1qfnZZ0zWMTlaDoZN6tIPrk15pRrBoFor
-	 gv7osIdSYKzwDv5Fa11SuV8cXhvHmnDF9wPbkTFnfeSxpgvu67EobPaetkMsE7Yr2anCH
-	 XPbnBOnfugvFfg7NqHQsbyywe7oNHbMRg3qZEGRteHhS2gf8LC4NGfHCIdYQP/Gwbqg==
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=KdHrQDVV0o3dSf+G7o3Hx2vNsG7FDViQz6GCYbUq8uE=;
+	b=B+r6FH2SjAdnjpylLAwNkqmDPHKSxzi9ZCEXZ3hlpmOKeXxFPtywFSmZa6EKZeR3O5M8
+	 JtwQO38XYPxbV9FswI4EgsTTnCfXI/3qJAIIGdvVcjc5Rw4VOCah8qchiMbhiBJV2uFce
+	 2RKToG3QpIM4cx7j5cdiOxwIbMN4yAjkSZQ+qw4eiGU4zfp9Y+P3WUDLNdSAf+XX9c7MM
+	 8tNP/dn21CqNXNqTyIFzPiFdsYCvHMui30LziW6+CKOi8CmrEjzvvfE1HrkSH7I9oF3rz
+	 SewJ0hAcJt7I0qSQ5JfKHjI1xlLMbf1i+HO+qTIbdlnv00Yl8+vMv3hcBvSbM+n3hDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qany4MTK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HKAermNg;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 062AA606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50335606A329;
 	Thu, 10 Dec 2026 14:18:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50335606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qany4MTK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59DD01F0092B;
-	Thu, 10 Dec 2026 14:18:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912306;
-	bh=CQfvGGOOjT5JaBsQApsD9xp5USvGD20ozwx7osmqwc8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qany4MTKft9eGHu0SGye9fque2J6tVOHfOP2N4+zvjFjb5D1xzQpC4Ujz4MkNFfLg
-	 xR14lOW6Z/JpsCC6VIzTYuAIc2yFbvIXGOV87YRmaBu14lsi7I1lviYuDlZPy+zxP4
-	 pp6TOuknDJizwJoWMNag0D0loCn1uvO6V+JQaK1c=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Carolina Jubran <cjubran@nvidia.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 229/588] xfrm: Serialize device state teardown
-Date: Thu, 10 Dec 2026 14:35:01 +0100
-Message-ID: <20261210134037.972412725@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
-References: <20261210134031.977578958@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HKAermNg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796912307; x=1828448307;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=KdHrQDVV0o3dSf+G7o3Hx2vNsG7FDViQz6GCYbUq8uE=;
+  b=HKAermNgy8+0EkImwyhdRsFhyx+SSu4/2PGWVHL48H97psAMzJehK7EC
+   AUvWf3/hJPBLdkP3nRCFg9lEYFhAccEQ/sPvVJfGinSUx98mwOR+6bzOG
+   kgvS6clvEi9J+KiJTGeEz3YRNF4/68yhYWpm8PZijP6ikxQggEQSfXAVU
+   m+mm06FKdUGA66oxN4TtbpQBJL8loN6IrfSa/ZdflBBlP4aIEurcoer6+
+   OIe6YtWR259cacptd7sUvCgr2eaZyZs54r/pyMcS8Q7YytFbeFiZW9eU+
+   /sXBcl6PGQSOD6uEHfvw5n4Sr8c9YAvuzM2j+QAtXWr+Vezu3fMoAs9U0
+   A==;
+X-CSE-ConnectionGUID: fAgPZ2tBSu+lV0xAq1mhOA==
+X-CSE-MsgGUID: bQA/MC8JSSmDdcLvOT4HBw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5889914"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5889914"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:18:27 -0800
+X-CSE-ConnectionGUID: 4tSDp42nRiy7TdNlNazAPQ==
+X-CSE-MsgGUID: oHbNO4vpRWOfxADfCIuzcw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="16199334"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:18:25 -0800
+Date: Thu, 10 Dec 2026 16:18:22 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH] iio: adc: palmas_gpadc: calibrate before registering the
+ device
+Message-ID: <axq0roVBBTJlR4As@ashevche-desk.local>
+References: <20261210125124.984107-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,190 +81,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210125124.984107-1-yuanfuxie@stu.pku.edu.cn>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+On Thu, Dec 10, 2026 at 08:51:23PM +0800, Yuanfu Xie wrote:
+> palmas_gpadc_probe() publishes the IIO device with
+> devm_iio_device_register() and only afterwards runs the calibration
+> loop that fills adc_info[].gain_error and .gain via
+> palmas_gpadc_calibrate().  Before that loop runs, these fields still
+> hold the PALMAS_TO_BE_CALCULATED (0) initialisers from the static
+> palmas_gpadc_info[] table.
+> 
+> Once the device is registered, the in_voltageX_input sysfs attribute
+> is immediately readable, and palmas_gpadc_read_raw() ->
+> palmas_gpadc_get_calibrated_code() divides by the per-channel
+> gain_error field.  A read that lands between the registration and
+> the calibration loop divides by zero and takes an x86 #DE (kernel
+> oops in palmas_gpadc_read_raw()).  The threshold
+> paths (palmas_gpadc_get_high_threshold_raw() /
+> palmas_gpadc_get_low_threshold_raw()) divide by .gain and are exposed
+> the same way.
+> 
+>   Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+>   CPU: 1 PID: 90 Comm: cat Tainted: G  O  7.3.0 #2
+>   RIP: 0010:palmas_gpadc_read_raw+0x541/0x620 [palmas_gpadc]
+>   Call Trace:
+>    <TASK>
+>    iio_read_channel_info+0x19c/0x1c0 [industrialio]
+>    dev_attr_show+0x3b/0x90
+>    sysfs_kf_seq_show+0x115/0x1b0
+>    seq_read_iter+0x29d/0x790
+>    </TASK>
+> 
+> Move the calibration loop ahead of devm_iio_device_register() so the
+> gain/offset values are valid before the attributes become visible.
+> palmas_gpadc_calibrate() only touches adc_info[] and the regmap, both
+> of which are already set up at that point, so no other ordering
+> dependency is affected and no failure-path unwind changes are needed.
 
-------------------
+...
 
-From: Jianbo Liu <jianbol@nvidia.com>
+> +	for (i = 0; i < PALMAS_ADC_CH_MAX; i++) {
+> +		if (!(adc->adc_info[i].is_uncalibrated))
+> +			palmas_gpadc_calibrate(adc, i);
+> +	}
+> +
+>  	ret = devm_iio_device_register(&pdev->dev, indio_dev);
+>  	if (ret < 0)
+>  		return dev_err_probe(adc->dev, ret,
+>  				     "iio_device_register() failed\n");
+>  
+>  	device_set_wakeup_capable(&pdev->dev, 1);
+> -	for (i = 0; i < PALMAS_ADC_CH_MAX; i++) {
+> -		if (!(adc->adc_info[i].is_uncalibrated))
+> -			palmas_gpadc_calibrate(adc, i);
+> -	}
+>  
+>  	ret = devm_add_action(&pdev->dev, palmas_gpadc_reset, adc);
 
-[ Upstream commit fee0b300b693f5dcfdc5dd9170a4990558d16640 ]
+Okay, have you read the code around? What does this palmas_gpadc_reset()?
+Is it related to the palmas_gpadc_calibrate() calls? Changing an order
+of the actions in probe can lead to this being not called.
 
-Commit 89fefad9f971 ("xfrm: serialize state GC with device state
-flush") stopped the state GC and xfrm_dev_state_flush() from freeing
-the same device state at once, but a third caller is not covered.
-
-xfrm_state_find() frees a packet offload acquire state when km_query()
-fails. It runs under RCU and can't take the mutex.
-xfrm_dev_state_delete() first puts the state on xfrm_state_dev_gc_list
-with xso->dev still set, so a device flush can find it there and call
-xfrm_dev_state_free() too. Both callers see xso->dev set and both
-unlink the state, so the second hlist_del() hits a poisoned node.
-
-Claim the device in xfrm_dev_state_free() by clearing xso->dev under
-x->lock and xfrm_state_dev_gc_lock, so only one caller unlinks the
-state, invokes xdo_dev_state_free() and drops the netdevice reference.
-x->lock also keeps xso->dev stable for the stats updates that hold it.
-
-In the flush, take a state reference before removing a state from the
-device GC list, so it stays alive while the flush owns it. Skip a
-state with no reference left, the state GC frees it.
-
-Keep xso->type unchanged after detaching the device, so lockless
-readers of xso->type do not see a packet offload state as a software
-state. Reject offloaded states with no device in
-xfrm_dev_offload_ok(): a packet offload state would otherwise pass
-the !dev check there, and xfrm_output() would send the packet with no
-ESP or use the NULL device in xfrm_dev_direct_output().
-
-Found by the AI review of the commit above (see Link) and reproduced
-on ConnectX-7 with a packet offload policy that has no SA, an acquire
-listener that never reads, UDP senders hitting the policy and the
-device taken down in a loop:
-
-[  167.689163] Oops: general protection fault, probably for non-canonical address 0xdead000000000122: 0000 [#1] SMP
-[  167.690938] CPU: 11 UID: 0 PID: 2093 Comm: python3 Not tainted 7.4.0-rc1+ #10 PREEMPTLAZY
-[  167.694337] RIP: 0010:xfrm_dev_state_free+0x41/0xe0
-[  167.699068] RAX: dead000000000122 RBX: ff1100014f543800 RCX: ff11000103bbf800
-[  167.700247] RDX: dead000000000100 RSI: 0000000000000001 RDI: ffffffff82da8c68
-[  167.716897] Call Trace:
-[  167.717405]  <TASK>
-[  167.717863]  xfrm_state_find+0x19b0/0x1ab0
-[  167.718629]  xfrm_resolve_and_create_bundle+0x17d/0x11e0
-[  167.722070]  xfrm_lookup_with_ifid+0x1e7/0xb50
-[  167.722872]  xfrm_lookup_route+0x1d/0xa0
-[  167.723593]  udp_sendmsg+0x8da/0xc90
-[  167.724273]  __sock_sendmsg+0x38/0x70
-[  167.724988]  __sys_sendto+0x119/0x180
-[  167.727954]  __x64_sys_sendto+0x20/0x30
-[  167.728666]  do_syscall_64+0x72/0x3b0
-[  167.729357]  entry_SYSCALL_64_after_hwframe+0x4b/0x53
-[  167.741064]  </TASK>
-[  167.752388] Kernel panic - not syncing: Fatal exception in interrupt
-
-With this series the same test ran 400 cycles with no crash, and 150
-cycles on a kernel with KASAN and lockdep.
-
-Fixes: 07b87f9eea0c ("xfrm: Fix unregister netdevice hang on hardware offload.")
-Link: https://lore.kernel.org/netdev/20260908224854.1591115-1-kuba@kernel.org/
-Signed-off-by: Jianbo Liu <jianbol@nvidia.com>
-Reviewed-by: Carolina Jubran <cjubran@nvidia.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- net/xfrm/xfrm_device.c |  4 ++--
- net/xfrm/xfrm_state.c  | 51 ++++++++++++++++++++++++++++--------------
- 2 files changed, 36 insertions(+), 19 deletions(-)
-
-diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
-index 4719aba331cd6..65b227637c347 100644
---- a/net/xfrm/xfrm_device.c
-+++ b/net/xfrm/xfrm_device.c
-@@ -421,11 +421,11 @@ bool xfrm_dev_offload_ok(struct sk_buff *skb, struct xfrm_state *x)
- 	int mtu;
- 	struct dst_entry *dst = skb_dst(skb);
- 	struct xfrm_dst *xdst = (struct xfrm_dst *)dst;
--	struct net_device *dev = x->xso.dev;
-+	struct net_device *dev = READ_ONCE(x->xso.dev);
- 	bool check_tunnel_size;
- 
- 	if (!x->type_offload ||
--	    (x->xso.type == XFRM_DEV_OFFLOAD_UNSPECIFIED && x->encap))
-+	    (x->xso.type == XFRM_DEV_OFFLOAD_UNSPECIFIED ? !!x->encap : !dev))
- 		return false;
- 
- 	if ((!dev || dev == xfrm_dst_path(dst)->dev) &&
-diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index 4476f11a6b8f3..74474df2835aa 100644
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -790,20 +790,28 @@ EXPORT_SYMBOL_GPL(xfrm_dev_state_delete);
- void xfrm_dev_state_free(struct xfrm_state *x)
- {
- 	struct xfrm_dev_offload *xso = &x->xso;
--	struct net_device *dev = READ_ONCE(xso->dev);
-+	struct net_device *dev;
- 
--	if (dev && dev->xfrmdev_ops) {
--		spin_lock_bh(&xfrm_state_dev_gc_lock);
--		if (!hlist_unhashed(&x->dev_gclist))
--			hlist_del(&x->dev_gclist);
--		spin_unlock_bh(&xfrm_state_dev_gc_lock);
-+	if (!READ_ONCE(xso->dev))
-+		return;
- 
--		if (dev->xfrmdev_ops->xdo_dev_state_free)
--			dev->xfrmdev_ops->xdo_dev_state_free(dev, x);
--		WRITE_ONCE(xso->dev, NULL);
--		xso->type = XFRM_DEV_OFFLOAD_UNSPECIFIED;
--		netdev_put(dev, &xso->dev_tracker);
-+	spin_lock_bh(&x->lock);
-+	spin_lock(&xfrm_state_dev_gc_lock);
-+	dev = xso->dev;
-+	if (!dev || !dev->xfrmdev_ops) {
-+		spin_unlock(&xfrm_state_dev_gc_lock);
-+		spin_unlock_bh(&x->lock);
-+		return;
- 	}
-+	if (!hlist_unhashed(&x->dev_gclist))
-+		hlist_del(&x->dev_gclist);
-+	WRITE_ONCE(xso->dev, NULL);
-+	spin_unlock(&xfrm_state_dev_gc_lock);
-+	spin_unlock_bh(&x->lock);
-+
-+	if (dev->xfrmdev_ops->xdo_dev_state_free)
-+		dev->xfrmdev_ops->xdo_dev_state_free(dev, x);
-+	netdev_put(dev, &xso->dev_tracker);
- }
- #endif
- 
-@@ -974,6 +982,7 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
- 	struct hlist_node *tmp;
- 	struct xfrm_dev_offload *xso;
- 	int i, err = 0, cnt = 0;
-+	HLIST_HEAD(flush_list);
- 
- 	spin_lock_bh(&net->xfrm.xfrm_state_lock);
- 	err = xfrm_dev_state_flush_secctx_check(net, dev, task_valid);
-@@ -1012,21 +1021,29 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
- 
- 	mutex_lock(&xfrm_state_gc_mutex);
- 	spin_lock_bh(&xfrm_state_dev_gc_lock);
--restart_gc:
- 	hlist_for_each_entry_safe(x, tmp, &xfrm_state_dev_gc_list, dev_gclist) {
- 		xso = &x->xso;
- 
- 		if (xso->dev == dev) {
--			spin_unlock_bh(&xfrm_state_dev_gc_lock);
--			xfrm_dev_state_free(x);
--			spin_lock_bh(&xfrm_state_dev_gc_lock);
--			goto restart_gc;
-+			if (!refcount_inc_not_zero(&x->refcnt))
-+				continue;
-+			hlist_del_init(&x->dev_gclist);
-+			/* xfrm_dev_state_free() may consume dev_gclist. The
-+			 * reference prevents state GC from using gclist until
-+			 * this flush removes it and drops the reference.
-+			 */
-+			hlist_add_head(&x->gclist, &flush_list);
- 		}
--
- 	}
- 	spin_unlock_bh(&xfrm_state_dev_gc_lock);
- 	mutex_unlock(&xfrm_state_gc_mutex);
- 
-+	hlist_for_each_entry_safe(x, tmp, &flush_list, gclist) {
-+		hlist_del_init(&x->gclist);
-+		xfrm_dev_state_free(x);
-+		xfrm_state_put(x);
-+	}
-+
- 	xfrm_flush_gc();
- 
- 	return err;
 -- 
-2.53.0
-
+With Best Regards,
+Andy Shevchenko
 
 
