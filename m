@@ -1,55 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942535;
-	b=GPECOYXkoDA8C4f3nLRNzO5FKCCvNbF/rfXmUEqwFh/T8IqjWpef6Bcbt/9JKp7WXb9R
-	 i5g1d+kUIDOGEoIhTlC2C2ydYLJWnVulC2Xmc0cPa8vXYEDZFczz1A0DI3/cMvjq5IBEO
-	 ezcIDaHT9etyNVo0cOk0fqaU/HiUjiYtEbtyzUZsUuO94f8EOlkbSoNxuMmnEGg378pDw
-	 HRgDyCSDL2qzX6pOPybu6VP5q2C7zgyWXuAEVSTTP25MusWYGmeQBl6dCXJa8jZsFoVJr
-	 eE7WF6fP4hLC+4r8v4utSfiqNrDZZ4hCXxlQ55/y1mJYff+Xt5hL6Ky/5J0O7cOzCmg==
+	t=1796942882;
+	b=TXNPzvpVr3N3smr4vK6Zng1qE4Bveltr260iC556DGHmJ1ylQ8qm6y+dXhlanKAzcsjv
+	 8834EnFW1BkmoNcqxB7fCeNLOuGrjKofS8Uv+gtYsa9IKWJFgl3hPLRN40UclxBhRvc/Z
+	 Q2xbFGPqwk7cI0YQNp/BR8TVZcgklFYhwpPnfxV9J9jpN71HThuefAi4ppP30ws0T2mfU
+	 yaBpVP56lV/+/M+aT1CCgk0UycHtHyYilZ/Hx/8A1rTlM7wMMcai6k5d3Uesj8FjeHaQQ
+	 lj8fSeDnqUCzwUkb30kGdBIcA54QqkEX+3rwtidX2amKij4wPD0Ec1IVEBf9ZPTl3Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942535;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=nD3OS2PAkqF5J4Gyg/pJGXakHOWjZaGZ4mG2ck4iSWo=;
-	b=xdRz/EbXD6h4LZqiSweXE/AZrCiG/GXXRmgUCXD92y87FGKXfx9rJG2YxRZBxrbugwYh
-	 XETogaMlFGdz5K2h+NF4/2QfQLmsw18XUG0BQoCTj74YN4MHBmcrxeKXM5WoUX0uOW/Nv
-	 I6jQCyMEf0KsA0eY7mBqZGmEKuYM0SPOtnGH5b6MU/K8+CdbrZVZ6H55cgBwPTPLdZR8t
-	 ZNB8RcvZmBFeEAOmMh9FaSSybY4jX5NhPmqhl29GIKDx9jMQmKcMft3gaP4FbkkjMy6fO
-	 TVzZNiiYvMaJROlxyT3s+6GjOp7+cwC6F3WQXxJvYsCfZEpMmDGrstPdLNIxkRBGrTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942882;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uxiZSsVPfi1dvDzNvleQIvZ2MGci7jha+RNdCTP90mQ=;
+	b=ZN6/BBUroLqwtP+Gi+yFEzjmdTOanwt6kVuY9Lv1yYWBjN5Y0omSY54Jb+huINPW8xR2
+	 8d4qKz3lmakqSeRGZXPzc6GtRH6uLslD+wrKrUwxogpFHdeQTJ5vumK4eSvnQqpATcXFp
+	 2ybIiZoxTKCCavr1ruLSnpR+D6tSZOwYZHYgGNW8WDPo3V756L9gLyVu6h7oaAjKWpalq
+	 VnF0w3XvmPqJxPY5saHiH7J2s5Z8lkYWnBflnkeigVg382YjsJaFO+PCi9zr7/byW0mzI
+	 T5jcYOmRD7FcPAWoe5DWH8+TySpadOBe4a68Y6lUZJNOHOsdvSh1Uyv0HDiSQKqBl+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WWFOnsD2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOjGM5WR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5197C606A31D;
-	Thu, 10 Dec 2026 22:42:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 054DA606A31A;
+	Thu, 10 Dec 2026 22:48:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WWFOnsD2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BFE81F00936;
-	Thu, 10 Dec 2026 22:42:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942535;
-	bh=nD3OS2PAkqF5J4Gyg/pJGXakHOWjZaGZ4mG2ck4iSWo=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=WWFOnsD2F65j99YJOn3KEk5xhQuOWjjhk7iMpuKNtd+7MEggZLfgjigjo1H+p8vCi
-	 m518NOhbdjVyxhYH1epsKslTWdQzhNAx1Fu1gsv3PKiI26T3VDukqB8p6mknN9pZm7
-	 6RA/Bj2RRPoERTsDbafovAMc4m/uob+YaeSAmNOU=
-Date: Thu, 10 Dec 2026 14:42:14 -0800
-To: mm-commits@vger.kernel.org,xu.xin@linux.dev,willy@infradead.org,
-	vbabka@kernel.org,surenb@google.com,stable@vger.kernel.org,
-	shakeel.butt@linux.dev,rppt@kernel.org,pfalcato@suse.de,mhocko@suse.com,
-	mason@kernel.org,liam@infradead.org,kees@kernel.org,josef@toxicpanda.com,
-	joey.gouly@arm.com,jannh@google.com,hughd@google.com,gourry@gourry.net,
-	david@kernel.org,chengming.zhou@linux.dev,catalin.marinas@arm.com,
-	bunk@stusta.de,azpijr@gmail.com,a.p.zijlstra@chello.nl,aaw@google.com,
-	ljs@kernel.org,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261121-some-more-ai-fixes-v1-2-236e925d9b64@kernel.org>
-References: <20261121-some-more-ai-fixes-v1-2-236e925d9b64@kernel.org>
-Subject: [merged mm-stable] mm-vma-lock-vmas-before-taking-mm_all_locks_mutex.patch removed from -mm tree
-Message-Id: <20261210224215.1BFE81F00936@smtp.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOjGM5WR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50D0B1F00936;
+	Thu, 10 Dec 2026 22:48:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796942881;
+	bh=uxiZSsVPfi1dvDzNvleQIvZ2MGci7jha+RNdCTP90mQ=;
+	h=From:To:Cc:Subject:Date;
+	b=SOjGM5WRdxyCiK3SeYSEbzCImpjJBNDAnAGIbYbMXawj3B7cqiB0/i5v7fcW++V3i
+	 x6ClG9K2PMU7wryIaDcpOI86yfB/GFnIfce99JHIc7yWXbHzOMgqDl2Y6YLgmVJe9x
+	 R6d0NWRBNqKAqktUMEe5NHyGSAByeh+z5qdWhyJhc9UxNwcEd0IizJn8nVn12sUGwQ
+	 WqWM9fwnKsr0HuNj30gBEMA4lzWplXSUNgXXKp8TwXBxnOxa1LYBCzssr//ZddxIqV
+	 U0fic58057wUPJh6Q32817DErRqqvVCRywzXRP8ro8XubVXJ1J/kOi1k/vicYla5N0
+	 946eqEgjHcAmQ==
+From: Hamza Mahfooz <hamza@kernel.org>
+To: netdev@vger.kernel.org
+Cc: Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Wei Hu <weh@microsoft.com>,
+	Konstantin Taranov <kotaranov@microsoft.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	linux-hyperv@vger.kernel.org,
+	Hamza Mahfooz <hamza@kernel.org>,
+	stable@vger.kernel.org,
+	Sashiko <netdev-bot+sashiko@kernel.org>
+Subject: [PATCH net] net: mana: use software GSO for skbs that the hardware can't segment
+Date: Thu, 10 Dec 2026 17:47:48 -0500
+Message-ID: <20261210224748.1299763-1-hamza@kernel.org>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,169 +70,144 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+__mana_start_xmit() hands every GSO skb to the hardware, but there are
+two kinds of GSO skb that it can't offload correctly:
 
-The quilt patch titled
-     Subject: mm/vma: lock VMAs before taking mm_all_locks_mutex
-has been removed from the -mm tree.  Its filename was
-     mm-vma-lock-vmas-before-taking-mm_all_locks_mutex.patch
+- An skb with a gso_size larger than the hardware's maximum payload
+  size. The hardware treats a WQE with an MSS of 0, or greater than
+  its 9K jumbo frame limit, as malformed and stops the SQ. The MSS
+  field is also only 14 bits wide, so a gso_size of 16384 is sent as
+  an MSS of 0.
 
-This patch was dropped because it was merged into the mm-stable branch
-of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+- An skb that isn't IPv4 or IPv6 (according to skb->protocol), i.e. one
+  with an in-band VLAN tag or with an 802.1ad tag, which
+  validate_xmit_vlan() pushes into the packet because the driver only
+  offloads 802.1Q tag insertion. The xmit path treats anything that
+  isn't IPv4 as IPv6, so for an IPv4 packet it zeroes the IP ID and
+  computes the pseudo-header checksum from the wrong bytes, and in
+  either case it tells the hardware that the packet is neither IPv4
+  nor IPv6. The hardware drops the packet and reports
+  CQE_TX_INVALID_OOB.
 
-------------------------------------------------------
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: mm/vma: lock VMAs before taking mm_all_locks_mutex
-Date: Sat, 21 Nov 2026 16:02:28 +0000
+Clear the GSO features for these skbs in mana_features_check(), so
+that the stack segments them in software. The MTU never exceeds the
+hardware limit, so it works as the gso_size limit, and skbs from the
+local stack never have a gso_size above it. Since, validate_xmit_vlan()
+runs after ndo_features_check(), check the protocol that the skb will
+have once a tag the device can't insert has been pushed.
 
-If an mmu notifier is registered for an mm while one of its page faults
-sleeps indefinitely under the VMA lock, the registration of mmu
-notifiers for every other mm can hang un-killably.
+mana_features_check() is only built when MAX_SKB_FRAGS is large enough
+for an skb to exceed the SGE limit, so build it unconditionally. Also
+make it call vlan_features_check(), since netif_skb_features() only
+calls dflt_features_check() for drivers without ndo_features_check().
 
-mm_all_locks_mutex is shared by all mms, so its holder must not wait for
-something that has no bound.
+Advertise this change to the PF with the new driver capability flag
+GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION.
 
-However, mm_take_all_locks() calls vma_start_write() on each VMA with the
-mutex held, and thus waits for the readers of the VMA.
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <netdev-bot+sashiko@kernel.org>
+Closes: https://lore.kernel.org/r/179633972649.3146.6197822221634880833@kernel.org/
+Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network Adapter (MANA)")
+Fixes: b803d1fded40 ("net: mana: Add support for vlan tagging")
+Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
+---
+ drivers/net/ethernet/microsoft/mana/mana_en.c | 32 ++++++++++++++++---
+ include/net/mana/gdma.h                       |  8 ++++-
+ 2 files changed, 34 insertions(+), 6 deletions(-)
 
-Since commit 4ed4379881aa ("mm: handle shared faults under the VMA lock"),
-such a reader can sleep in ->page_mkwrite().
-
-Consider fuse_page_mkwrite(), which sleeps until the FUSE server replies to
-a write request:
-
-    mm A, thread 1          mm A, thread 2         mm B
-    ==============          ==============         ====
-    lock_vma_under_rcu()
-    fuse_page_mkwrite()
-      folio_wait_writeback()
-                            mm_take_all_locks()
-                              mutex_lock()
-                              vma_start_write()
-                                                   mm_take_all_locks()
-                                                     mutex_lock()
-
-Fix the issue by locking the VMAs before the mutex is taken.
-
-Additionally, make the VMA write lock killable so a fatal signal returns as
-quickly as possible.
-
-Finally, update the comments to reflect the change, dropping the lock
-ordering list which begs for bitrot.
-
-Note that the lock order at the top of mm/rmap.c doesn't appear to be right
-- the hugetlb locks are taken after the VMA write locks. However, this was
-already the case, and can be addressed in a follow-up in any case.
-
-Target commit 4ed4379881aa ("mm: handle shared faults under the VMA lock")
-as this is where it became possible for VMA lock readers to sleep in
-->page_mkwrite().
-
-Link: https://patch.msgid.link/20261121-some-more-ai-fixes-v1-2-236e925d9b64@kernel.org
-Fixes: 4ed4379881aa ("mm: handle shared faults under the VMA lock")
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Suren Baghdasaryan <surenb@google.com>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-  Link: https://lore.kernel.org/179536280440.412063.5336368383648661511.b4-reply@b4
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Kees Cook <kees@kernel.org>
-Cc: Peter Zijlstra <a.p.zijlstra@chello.nl>
-Cc: Ollie Wild <aaw@google.com>
-Cc: Adrian Bunk <bunk@stusta.de>
-Cc: Xu Xin <xu.xin@linux.dev>
-Cc: Chengming Zhou <chengming.zhou@linux.dev>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Joey Gouly <joey.gouly@arm.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: <stable@vger.kernel.org>
-
- mm/vma.c |   27 +++++++++++++--------------
- 1 file changed, 13 insertions(+), 14 deletions(-)
-
---- a/mm/vma.c~mm-vma-lock-vmas-before-taking-mm_all_locks_mutex
-+++ a/mm/vma.c
-@@ -2375,15 +2375,10 @@ static void vm_lock_mapping(struct mm_st
-  * mapping->flags avoid to take the same lock twice, if more than one
-  * vma in this mm is backed by the same anon rmap or address_space.
-  *
-- * We take locks in following order, accordingly to comment at beginning
-- * of mm/rmap.c:
-- *   - all hugetlbfs_i_mmap_rwsem_key locks (aka mapping->i_mmap_rwsem for
-- *     hugetlb mapping);
-- *   - all vmas marked locked
-- *   - all i_mmap_rwsem locks;
-- *   - all anon_vma->rwseml
-+ * Mark all vmas locked, before taking mm_all_locks_mutex. Then take remaining
-+ * locks in the order mandated by the comment at the top of mm/rmap.c.
-  *
-- * We can take all locks within these types randomly because the VM code
-+ * We can take locks of the same type in arbitrary order because the VM code
-  * doesn't nest them and we protected from parallel mm_take_all_locks() by
-  * mm_all_locks_mutex.
-  *
-@@ -2400,20 +2395,24 @@ int mm_take_all_locks(struct mm_struct *
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+index 95bf153c3e1a8..0a25539c1f372 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_en.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+@@ -597,11 +597,13 @@ netdev_tx_t mana_start_xmit(struct sk_buff *skb, struct net_device *ndev)
+ 	return __mana_start_xmit(skb, ndev, false);
+ }
  
- 	mmap_assert_write_locked(mm);
- 
--	mutex_lock(&mm_all_locks_mutex);
--
- 	/*
--	 * vma_start_write() does not have a complement in mm_drop_all_locks()
--	 * because vma_start_write() is always asymmetrical; it marks a VMA as
-+	 * VMA write locks do not have a complement in mm_drop_all_locks(),
-+	 * because VMA write locking is always asymmetrical; it marks a VMA as
- 	 * being written to until mmap_write_unlock() or mmap_write_downgrade()
- 	 * is reached.
- 	 */
- 	for_each_vma(vmi, vma) {
-+		int err;
+-#if (MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES)
+ static netdev_features_t mana_features_check(struct sk_buff *skb,
+ 					     struct net_device *ndev,
+ 					     netdev_features_t features)
+ {
++	__be16 proto;
 +
- 		if (signal_pending(current))
--			goto out_unlock;
--		vma_start_write(vma);
-+			return -EINTR;
-+		err = vma_start_write_killable(vma);
-+		if (err)
-+			return err;
++#if (MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES)
+ 	if (skb_shinfo(skb)->nr_frags + 2 > MAX_TX_WQE_SGL_ENTRIES) {
+ 		/* Exceeds HW SGE limit.
+ 		 * GSO case:
+@@ -612,10 +614,32 @@ static netdev_features_t mana_features_check(struct sk_buff *skb,
+ 		 */
+ 		features &= ~NETIF_F_GSO_MASK;
  	}
+-	return features;
+-}
+ #endif
  
-+	mutex_lock(&mm_all_locks_mutex);
++	if (skb_is_gso(skb)) {
++		/* The HW stops the SQ if the MSS is larger than its maximum
++		 * payload size. The MTU never exceeds that.
++		 */
++		if (skb_shinfo(skb)->gso_size > READ_ONCE(ndev->mtu))
++			features &= ~NETIF_F_GSO_MASK;
 +
- 	vma_iter_init(&vmi, mm, 0);
- 	for_each_vma(vmi, vma) {
- 		if (signal_pending(current))
-_
-
-Patches currently in -mm which might be from ljs@kernel.org are
-
-coda-never-point-a-files-f_mapping-at-a-containers-mapping.patch
-fs-proc-task_mmu-write-protect-only-with-ptrace-attach.patch
-mm-vma-fix-mk_vma_flags-failing-to-constant-fold.patch
-mm-vma-ensure-constant-folding-of-vma-flag-operations.patch
-mm-mmap-free-gathered-pages-before-mmf_oom_skip.patch
-percpu-fix-contig-hints-that-are-too-low.patch
-percpu-search-the-whole-reserved-chunk.patch
-mm-filemap-convert-fault-and-readahead-logic-to-use-vma_flags_t.patch
-mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t.patch
-mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t.patch
-fs-proc-task_mmu-convert-vma-flag-tests-to-use-vma_flags_t.patch
-fs-coredump-convert-vma_dump_size-to-use-vma_flags_t.patch
-uprobes-convert-vma-flag-tests-to-use-vma_flags_t.patch
-perf-convert-vma-flag-tests-to-use-vma_flags_t.patch
-apparmor-convert-vma-flag-tests-to-use-vma_flags_t.patch
-ima-convert-vma-flag-tests-to-use-vma_flags_t.patch
-ipe-convert-vma-flag-tests-to-use-vma_flags_t.patch
++		/* __mana_start_xmit() can only segment IPv4 and IPv6 skbs.
++		 * validate_xmit_vlan() runs after this, and pushes a tag the
++		 * device can't insert into the packet.
++		 */
++		if (skb_vlan_tag_present(skb) &&
++		    !vlan_hw_offload_capable(features, skb->vlan_proto))
++			proto = skb->vlan_proto;
++		else
++			proto = skb->protocol;
++
++		if (proto != htons(ETH_P_IP) && proto != htons(ETH_P_IPV6))
++			features &= ~NETIF_F_GSO_MASK;
++	}
++
++	return vlan_features_check(skb, features);
++}
++
+ static void mana_get_stats64(struct net_device *ndev,
+ 			     struct rtnl_link_stats64 *st)
+ {
+@@ -1063,9 +1087,7 @@ static const struct net_device_ops mana_devops = {
+ 	.ndo_open		= mana_open,
+ 	.ndo_stop		= mana_close,
+ 	.ndo_select_queue	= mana_select_queue,
+-#if (MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES)
+ 	.ndo_features_check	= mana_features_check,
+-#endif
+ 	.ndo_start_xmit		= mana_start_xmit,
+ 	.ndo_validate_addr	= eth_validate_addr,
+ 	.ndo_get_stats64	= mana_get_stats64,
+diff --git a/include/net/mana/gdma.h b/include/net/mana/gdma.h
+index 6191ddddc27f9..665401ee7e1e5 100644
+--- a/include/net/mana/gdma.h
++++ b/include/net/mana/gdma.h
+@@ -779,6 +779,11 @@ enum {
+ /* Enforce min 1 usec, 1 frames for Interrupt Moderation */
+ #define GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE BIT_ULL(33)
+ 
++/* Driver never posts an LSO WQE with an MSS of 0 or above the MTU, or for a
++ * packet that isn't IPv4/IPv6; it segments those skbs in software instead.
++ */
++#define GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION BIT_ULL(36)
++
+ /* Capabilities in the PCI-only group below rely on dynamic MSI-X allocation
+  * and on the servicing and reset paths reached through
+  * mana_schedule_serv_work(). Transports that provide neither leave
+@@ -805,7 +810,8 @@ enum {
+ 	 GDMA_DRV_CAP_FLAG_1_DYN_INTERRUPT_MODERATION | \
+ 	 GDMA_DRV_CAP_FLAG_1_NON_CONTIGUOUS_BUFFERS | \
+ 	 GDMA_DRV_CAP_FLAG_1_THROTTLED_EVENT_QUEUE | \
+-	 GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE)
++	 GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE | \
++	 GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION)
+ 
+ #define GDMA_DRV_CAP_FLAGS2 0
+ 
+-- 
+2.56.1
 
