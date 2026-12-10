@@ -1,55 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917459;
-	b=YomcOg9inTxZhF5rDupSNndCsNFVcc07TqpBLJCSMYbB/LTyzDiNV8C5/A1kH+fTcmkR
-	 m5v1zY3/Pn98V+QpYTDKx1kCwvqS3mQ9vr7Tphi1lKfbVEqFYAp6jwnswlIwYHyDL/nuq
-	 rXlPXn93oWgToCPfKbEGjihT/zgHEdzwdvX2xd7zQQvIeZgty8OgY5cZuxtvhqiQS4xmB
-	 DkwJoxMLr9/WqGV+p2776nT+rWg3gyvidGDWgxHZz3peYWAyhcx4+mi17Jis9BhMzQQvw
-	 vsxCg23L1QTlAVDDs1oQVuBYrFgIiD4R6jZCMPwqrWnKAMkdjCirbCFmsX0FDpULmuw==
+	t=1796917461;
+	b=Nhw3ly6odTpYlGilFitleIcr33MYdpBwHTm/f3qRdIIIX8wt+Eh+OvsMPCpQbjomdey/
+	 AhGEP2uPcWGI7uDzWAt4kwAU2X5n/bVPRnEO+uCrEUIA/7mhoSu0S/W5WL79RDdA0idLG
+	 Ov7OHbNF6j9S4sgKCHN+6o1yPvrFP88pq0c2s8ldOm2kBM2QjPlVVHiDJikMx/sxwyGJ7
+	 CKkUflQUZkH8llQU+h2djTx8fBl6rvbutEDiYPoR1DWNoCNi19Z2AVVXWKqYZag1N5GGo
+	 Vx1TAmtqWXPfq7YAu9yyMtxET6XAdkq4SZSN4MLFvdxBMERKp5XMQrQdiPhjdUbrcEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917459;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917461;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=3OCMLk56TZhgzljZ4DKQnsXVg7qxfZun6+DVcQMMhWU=;
-	b=Y/LzWCeZn4tWlOG2DkAK+ZngTcXBf6WLDh6H5snIk6sBr5LxTwOLHHhQP3MyUBuojGnc
-	 1V1M23ccUvEHj4kU6lm2a3VB5cu/X1K10UmTQnhfoUwzQYFI6sb2sgcY6yLQyXbqxC1TM
-	 1zN6fYTH9R8GTio3Hw+4htz1sGZ2jHCtrEWnCs3veJQVYYP0GiiIBEgt6kfYN3rlQ5veo
-	 JRF9+r5vkgQsImpTlBQwxsdroq8wknfBysMOzCHXdhCkurmszf/azNJHsg16H33CjRo0a
-	 xszOlBCBiE2ElH9W7I1oRBYbJ0tGHZrIdoqXzk+R/qZnyj3x4ZvFuZKCOoqTlw03mqg==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rsvZeQpo8SX2i2Td53CT3Tb4gECoVXRQ6KOgfqKsw5I=;
+	b=w3bCmcwR9h0AKxV3BK2zScNNveoy5bFgU+OqZgZPBw2wRdVSxZkGPjXhK2oyIYxX9tgC
+	 8ypflYhL9W2rTYa//O+S8sxbkCoyp5D3z5TSDIcDRgWTSnFdXUwaS6rP7y7g6ASnB7U/J
+	 FzM9/ya5KYTau9pKNCoEYA/81Ng7bPzd+ZDVfIdawmC+ILbvAhpFuGocJyLRmMznoFE3u
+	 u0RP8lr9oO68XSZuj43ShOcDh61pPGlPUDnZSIGzRS8VM1l51vh6eGWTi1LlW16eBhBQ7
+	 7PM9wiKQqgeSfCId/aFCNigSZ4Fm9VAfi0HZpEao+a3TcPbjNNMM1qS1JNrTlqvUY3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IU5jL2DG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="s/mLLy0i";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4CDF606A331
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:44:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F788606A331;
+	Thu, 10 Dec 2026 15:44:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IU5jL2DG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30DA61F00A04;
-	Thu, 10 Dec 2026 15:44:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796917458;
-	bh=3OCMLk56TZhgzljZ4DKQnsXVg7qxfZun6+DVcQMMhWU=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s/mLLy0i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9701F00A10;
+	Thu, 10 Dec 2026 15:44:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796917461;
+	bh=rsvZeQpo8SX2i2Td53CT3Tb4gECoVXRQ6KOgfqKsw5I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IU5jL2DGlX7DkBpS6xcQTJfT4Rm99H2OvizudLSYaVb62eRyw8rJzOmsVEADDwFfN
-	 DQeVQX/gqHqhKIo7Rx8LlYzZmT73A+oDbQbG9AnVX/MVX1sYWoC5kd0R1oY2Ow8YGq
-	 Q+NbMzL14oDiXyfv0M3mYNyCAeWLhREOON0H+z0wj2pzPrpJ5DMzecrzz8htV488P3
-	 6Bpr7uoPaVYij1ngNOH78Xwi+aqLyzVFWHfXTNhVyx2WUP3KqcamzXYFq93sJ2vSuT
-	 PUJxOiWXOFC8eDNiiREHvmmJCZ59Q/7VMB5SeD45nqwDZLi6eNr/50QyMp67mgMkNH
-	 b7MiIORexgi+w==
-From: Sasha Levin <sashal@kernel.org>
+	b=s/mLLy0iKQBXmMmgxiB8XmEKUQpZAygZmw+hm4VQ424wUEkI+kIi/tJjQH7Rp5J9d
+	 Dmbp5frlteNcjT2O0NnSrz26pzWTBDJVnxeGjpPByC2+TCsa2XcdQsDjp2VXtTE1Zu
+	 a7hpv5hD4se1ewzuhGFLmYL8owKd7AZnaG/H/EN8=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Qingfang Deng <qingfang.deng@linux.dev>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Neal Cardwell <ncardwell@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] scsi: target: iscsi: Run the Time2Retain handler in process context
-Date: Thu, 10 Dec 2026 10:44:16 -0500
-Message-ID: <20261210154359.3500901-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121053-gizzard-dreary-b6cc@gregkh>
-References: <2026121053-gizzard-dreary-b6cc@gregkh>
+Subject: [PATCH 6.1 239/443] tcp: initialize send sequence numbers before deferring TFO
+Date: Thu, 10 Dec 2026 14:37:22 +0100
+Message-ID: <20261210134026.484429850@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,284 +67,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit b30d7199af282be0a0db7f92fd8916a8ffa3d3aa ]
+------------------
 
-iscsit_handle_time2retain_timeout() is a timer callback, so it runs in
-timer softirq context, and from there it closes the session:
+From: Qingfang Deng <qingfang.deng@linux.dev>
 
-	iscsit_handle_time2retain_timeout()	<- timer softirq
-	  iscsit_close_session(sess, false)
-	    transport_deregister_session()
-	      target_for_each_device(target_release_res, se_sess)
-	        mutex_lock(&device_mutex)
+[ Upstream commit 57889a8f6d49fc153aa0017d13086ab736567f8a ]
 
-transport_deregister_session() has walked the device list under
-device_mutex since commit 80647a89eaf3f2 ("scsi: target: core: Release
-SPC-2 reservations when closing a session").  The can_sleep argument that
-the handler passes as false only guards iscsit_check_session_usage_count();
-the transport_deregister_session() call below it runs either way.
+TCP_FASTOPEN_CONNECT can return from connect() before tcp_connect_init()
+when a cached cookie or cookieless Fast Open allows deferring the SYN.
+At this point write_seq contains the initial sequence number, while
+snd_una and snd_nxt have not been initialized to that sequence number.
 
-The callback also takes se_tpg->session_lock in softirq context, and it is
-the only code that does, which makes that lock SOFTIRQ-safe.
-iscsit_start_time2retain_handler() takes tpg->tpg_state_lock with plain
-spin_lock() under it, so lockdep reports an inversion as well.  Both the
-softirq acquisition and the plain spin_lock() are as old as the driver,
-commit e48354ce078c ("iscsi-target: Add iSCSI fabric support for target
-v4.1").
+Consequently, inet_diag and /proc/net/tcp{,6} report the initial
+sequence number as the send queue length despite no SYN or payload being
+queued.
 
-An initiator needs nothing but a session to get there: log in, then send a
-Logout with reason CLOSE_CONNECTION.  iscsit_close_connection() leaves
-session_fall_back_to_erl0 clear for a Logout, so instead of closing the
-session it arms the Time2Retain handler, which runs DefaultTime2Retain
-seconds later because the session is never resumed.  Three such logouts on
-a KASAN + PROVE_LOCKING + DEBUG_ATOMIC_SLEEP guest give three of these:
+Initialize snd_una and snd_nxt to write_seq before marking the
+connection as deferred. Both sequence-based queue lengths then remain
+zero until the first write starts the connection and runs
+tcp_connect_init().
 
-  BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-  in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 0, name: swapper/0
-  preempt_count: 101, expected: 0
-  RCU nest depth: 0, expected: 0
-  INFO: lockdep is turned off.
-  CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 7.4.0-rc2-00563-g97d73c825122 #1 PREEMPT(lazy)
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-  Call Trace:
-   <IRQ>
-   dump_stack_lvl+0x80/0xa0
-   __might_resched+0x31c/0x520
-   ? __pfx___might_resched+0x10/0x10
-   __mutex_lock+0x10e/0x24e0
-   ? target_for_each_device+0x6c/0xc0
-   ? __irq_work_queue_local+0x18e/0x370
-   ? __pfx___irq_work_queue_local+0x10/0x10
-   ? lock_acquire+0x2c8/0x300
-   ? __pfx___mutex_lock+0x10/0x10
-   ? lock_release+0x1de/0x280
-   ? vprintk_emit+0x2dd/0x3d0
-   ? __pfx_vprintk_emit+0x10/0x10
-   ? target_for_each_device+0x6c/0xc0
-   target_for_each_device+0x6c/0xc0
-   ? __pfx_target_for_each_device+0x10/0x10
-   ? __pfx_target_release_res+0x10/0x10
-   ? trace_hardirqs_on+0x18/0x160
-   transport_deregister_session+0x19c/0x250
-   ? iscsit_check_session_usage_count+0xa4/0xd0
-   ? __local_bh_enable_ip+0xa7/0x120
-   iscsit_close_session+0x20c/0x540
-   ? __pfx_iscsit_handle_time2retain_timeout+0x10/0x10
-   call_timer_fn+0x15a/0x4b0
-   ? __pfx_call_timer_fn+0x10/0x10
-   ? lock_acquire+0x18d/0x300
-   ? __run_timer_base.part.0+0x5d4/0x930
-   ? lock_release+0xc6/0x280
-   ? timer_recalc_next_expiry+0x6e/0x210
-   ? lockdep_hardirqs_on_prepare+0xa9/0x190
-   ? __pfx_iscsit_handle_time2retain_timeout+0x10/0x10
-   __run_timer_base.part.0+0x5e3/0x930
-   ? __pfx___run_timer_base.part.0+0x10/0x10
-   ? __lock_acquire+0x570/0x1b00
-   ? find_held_lock+0x2b/0x80
-   ? clockevents_program_event+0x1b8/0x860
-   ? lock_release+0xc6/0x280
-   run_timer_softirq+0x12c/0x210
-   ? __pfx_run_timer_softirq+0x10/0x10
-   ? lock_acquire+0x18d/0x300
-   ? lockdep_hardirqs_on_prepare+0xa9/0x190
-   handle_softirqs+0x1ff/0x8e0
-   ? __irq_exit_rcu+0x1b8/0x1e0
-   ? __pfx_handle_softirqs+0x10/0x10
-   __irq_exit_rcu+0x153/0x1e0
-   irq_exit_rcu+0x9/0x20
-   sysvec_apic_timer_interrupt+0x6b/0x80
-   </IRQ>
-
-and, once per boot, this:
-
-  WARNING: possible irq lock inversion dependency detected
-  7.4.0-rc2-00563-g97d73c825122 #1 Not tainted
-  --------------------------------------------------------
-  swapper/0/0 just changed the state of lock:
-  ffff88800ec7c148 (&se_tpg->session_lock){+.-.}-{3:3}, at: iscsit_handle_time2retain_timeout+0x46/0x1a0
-  but this lock took another, SOFTIRQ-unsafe lock in the past:
-   (&tpg->tpg_state_lock){+.+.}-{3:3}
-  and interrupts could create inverse lock ordering between them.
-  other info that might help us debug this:
-  Chain exists of:
-    &se_tpg->session_lock --> &sess->conn_lock --> &tpg->tpg_state_lock
-
-Keep the timer and move only its body into a work item, so that nothing in
-iscsi_target takes se_tpg->session_lock in softirq context any more and the
-invalid sleep goes away with the inversion.  Arming and stopping do not
-change: mod_timer() queues on the timer base of the CPU that arms it, which
-a caller holding a spinlock with softirqs disabled cannot let expire under
-itself, and iscsit_stop_time2retain_timer() still ends in
-timer_delete_sync().
-
-What a stop can no longer wait for is the work.  Every caller holds
-se_tpg->session_lock with softirqs disabled, so it must not sleep in
-cancel_work_sync(), and a work that has started but not yet taken that lock
-would outlive the stop: ISCSI_TF_STOP does not hold it back, because a
-later iscsit_start_time2retain_handler() clears the flag again and the work
-would then close a session that has been resumed.  So the expiry itself is
-handed over.  The timer sets ->time2retain_fired, the work takes it back
-under se_tpg->session_lock and returns without it, and a stop clears it.
-Only an expiry that no stop has overtaken closes a session.
-
-iscsit_close_session() must leave neither behind.  The stop above can
-return before deleting the timer - on ISCSI_TF_EXPIRED it is the work
-itself that is closing the session - so delete it there, which also waits
-for a callback that has set the flag but not yet queued the work.  Then
-cancel the work: wait for it where this may sleep; where it may not, it is
-that work, and because a work never runs twice at once the only one it can
-have is queued, which a non-sync cancel drops.
-
-What the restart in iscsit_close_session() does when a session usage count
-is held is unchanged and still wrong: iscsit_start_time2retain_handler()
-returns without arming anything because ISCSI_TF_RUNNING is still set.
-Waiting for the count instead is not an answer either, because the thread
-that closes the session waits on the same single completion.
-
-Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
-Fixes: 80647a89eaf3 ("scsi: target: core: Release SPC-2 reservations when closing a session")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Link: https://patch.msgid.link/20261117211346.2132827-1-yhlee@isslab.korea.ac.kr
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-[ sashal: Replaced timer_container_of() with the equivalent from_timer() in the Time2Retain timer callback. ]
+Fixes: 19f6d3f3c842 ("net/tcp-fastopen: Add new API support")
+Signed-off-by: Qingfang Deng <qingfang.deng@linux.dev>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Neal Cardwell <ncardwell@google.com>
+Link: https://patch.msgid.link/20261102035943.9700-1-qingfang.deng@linux.dev
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Replaced the inet_set_bit(DEFER_CONNECT, sk) context line with the older inet_sk(sk)->defer_connect = 1; so the two added WRITE_ONCE lines apply. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/target/iscsi/iscsi_target.c       | 14 ++++++++++++--
- drivers/target/iscsi/iscsi_target_erl0.c  | 18 +++++++++++++++---
- drivers/target/iscsi/iscsi_target_erl0.h  |  1 +
- drivers/target/iscsi/iscsi_target_login.c |  1 +
- include/target/iscsi/iscsi_target_core.h  |  3 +++
- 5 files changed, 32 insertions(+), 5 deletions(-)
+ net/ipv4/tcp_fastopen.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
-index c12373146d4cf..e225c727e7d26 100644
---- a/drivers/target/iscsi/iscsi_target.c
-+++ b/drivers/target/iscsi/iscsi_target.c
-@@ -4566,8 +4566,8 @@ int iscsit_close_session(struct iscsit_session *sess, bool can_sleep)
+diff --git a/net/ipv4/tcp_fastopen.c b/net/ipv4/tcp_fastopen.c
+index bb40b42f13d7b..f336553d4ab41 100644
+--- a/net/ipv4/tcp_fastopen.c
++++ b/net/ipv4/tcp_fastopen.c
+@@ -455,6 +455,8 @@ bool tcp_fastopen_defer_connect(struct sock *sk, int *err)
  
- 	/*
- 	 * If any other processes are accessing this session pointer we must
--	 * wait until they have completed.  If we are in an interrupt (the
--	 * time2retain handler) and contain and active session usage count we
-+	 * wait until they have completed.  If we are the Time2Retain work
-+	 * (can_sleep is false) and contain and active session usage count we
- 	 * restart the timer and exit.
- 	 */
- 	if (iscsit_check_session_usage_count(sess, can_sleep)) {
-@@ -4597,6 +4597,16 @@ int iscsit_close_session(struct iscsit_session *sess, bool can_sleep)
- 	sess->sess_ops = NULL;
- 	spin_unlock_bh(&se_tpg->session_lock);
- 
-+	/*
-+	 * Neither the Time2Retain timer nor its work may outlive the session;
-+	 * a work never runs twice at once, so this work finds a queued one.
-+	 */
-+	timer_delete_sync(&sess->time2retain_timer);
-+	if (can_sleep)
-+		cancel_work_sync(&sess->time2retain_work);
-+	else
-+		cancel_work(&sess->time2retain_work);
-+
- 	kfree(sess);
- 	return 0;
- }
-diff --git a/drivers/target/iscsi/iscsi_target_erl0.c b/drivers/target/iscsi/iscsi_target_erl0.c
-index 07e9cf431edd0..84d27f0746958 100644
---- a/drivers/target/iscsi/iscsi_target_erl0.c
-+++ b/drivers/target/iscsi/iscsi_target_erl0.c
-@@ -741,14 +741,17 @@ int iscsit_check_post_dataout(
- 	}
- }
- 
--void iscsit_handle_time2retain_timeout(struct timer_list *t)
-+void iscsit_time2retain_work(struct work_struct *work)
- {
--	struct iscsit_session *sess = from_timer(sess, t, time2retain_timer);
-+	struct iscsit_session *sess = container_of(work, struct iscsit_session,
-+						   time2retain_work);
- 	struct iscsi_portal_group *tpg = sess->tpg;
- 	struct se_portal_group *se_tpg = &tpg->tpg_se_tpg;
- 
- 	spin_lock_bh(&se_tpg->session_lock);
--	if (sess->time2retain_timer_flags & ISCSI_TF_STOP) {
-+	/* A stop after the timer fired takes ->time2retain_fired back. */
-+	if (!atomic_xchg(&sess->time2retain_fired, 0) ||
-+	    (sess->time2retain_timer_flags & ISCSI_TF_STOP)) {
- 		spin_unlock_bh(&se_tpg->session_lock);
- 		return;
- 	}
-@@ -768,6 +771,14 @@ void iscsit_handle_time2retain_timeout(struct timer_list *t)
- 	iscsit_close_session(sess, false);
- }
- 
-+void iscsit_handle_time2retain_timeout(struct timer_list *t)
-+{
-+	struct iscsit_session *sess = from_timer(sess, t, time2retain_timer);
-+
-+	atomic_set(&sess->time2retain_fired, 1);
-+	queue_work(system_dfl_wq, &sess->time2retain_work);
-+}
-+
- void iscsit_start_time2retain_handler(struct iscsit_session *sess)
- {
- 	int tpg_active;
-@@ -813,6 +824,7 @@ int iscsit_stop_time2retain_timer(struct iscsit_session *sess)
- 	del_timer_sync(&sess->time2retain_timer);
- 
- 	spin_lock(&se_tpg->session_lock);
-+	atomic_set(&sess->time2retain_fired, 0);
- 	sess->time2retain_timer_flags &= ~ISCSI_TF_RUNNING;
- 	pr_debug("Stopped Time2Retain Timer for SID: %u\n",
- 			sess->sid);
-diff --git a/drivers/target/iscsi/iscsi_target_erl0.h b/drivers/target/iscsi/iscsi_target_erl0.h
-index 2a877d13977d2..f0e157b0a2f5c 100644
---- a/drivers/target/iscsi/iscsi_target_erl0.h
-+++ b/drivers/target/iscsi/iscsi_target_erl0.h
-@@ -13,6 +13,7 @@ extern int iscsit_check_pre_dataout(struct iscsit_cmd *, unsigned char *);
- extern int iscsit_check_post_dataout(struct iscsit_cmd *, unsigned char *, u8);
- extern void iscsit_start_time2retain_handler(struct iscsit_session *);
- extern void iscsit_handle_time2retain_timeout(struct timer_list *t);
-+void iscsit_time2retain_work(struct work_struct *work);
- extern int iscsit_stop_time2retain_timer(struct iscsit_session *);
- extern void iscsit_connection_reinstatement_rcfr(struct iscsit_conn *);
- extern void iscsit_cause_connection_reinstatement(struct iscsit_conn *, int);
-diff --git a/drivers/target/iscsi/iscsi_target_login.c b/drivers/target/iscsi/iscsi_target_login.c
-index f0d7405d1b210..3f16465b17860 100644
---- a/drivers/target/iscsi/iscsi_target_login.c
-+++ b/drivers/target/iscsi/iscsi_target_login.c
-@@ -291,6 +291,7 @@ static int iscsi_login_zero_tsih_s1(
- 
- 	timer_setup(&sess->time2retain_timer,
- 		    iscsit_handle_time2retain_timeout, 0);
-+	INIT_WORK(&sess->time2retain_work, iscsit_time2retain_work);
- 
- 	ret = ida_alloc(&sess_ida, GFP_KERNEL);
- 	if (ret < 0) {
-diff --git a/include/target/iscsi/iscsi_target_core.h b/include/target/iscsi/iscsi_target_core.h
-index 60af7c63b34e6..47683fd418db1 100644
---- a/include/target/iscsi/iscsi_target_core.h
-+++ b/include/target/iscsi/iscsi_target_core.h
-@@ -7,6 +7,7 @@
- #include <linux/sched.h>
- #include <linux/socket.h>            /* struct sockaddr_storage */
- #include <linux/types.h>             /* u8 */
-+#include <linux/workqueue.h>         /* struct work_struct */
- #include <scsi/iscsi_proto.h>        /* itt_t */
- #include <target/target_core_base.h> /* struct se_cmd */
- 
-@@ -685,6 +686,8 @@ struct iscsit_session {
- 	struct completion	session_wait_comp;
- 	struct completion	session_waiting_on_uc_comp;
- 	struct timer_list	time2retain_timer;
-+	struct work_struct	time2retain_work;
-+	atomic_t		time2retain_fired;
- 	struct iscsi_sess_ops	*sess_ops;
- 	struct se_session	*se_sess;
- 	struct iscsi_portal_group *tpg;
+ 	if (tp->fastopen_connect && !tp->fastopen_req) {
+ 		if (tcp_fastopen_cookie_check(sk, &mss, &cookie)) {
++			WRITE_ONCE(tp->snd_una, tp->write_seq);
++			WRITE_ONCE(tp->snd_nxt, tp->write_seq);
+ 			inet_sk(sk)->defer_connect = 1;
+ 			return true;
+ 		}
 -- 
 2.53.0
+
+
 
