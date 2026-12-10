@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933280;
-	b=FosZ6mHwpJ3RyMgVKxaJ6BDTr66CPu8pRmM6zt53cOGLjQ1Z4Xolt8yVaSlybCuAHawD
-	 T24XP7zUxS8CZXTP7nu3Ehdxn/IEeaef4dsgCvR3xXd2uy6Yatq/A6fE3JZPPrrgI5iRe
-	 bxnSLZoHDbbmuAm0CtLXSdhCNVMGoKIGqTFvFg6Q9FGXEhwfTBra8J1xEvSmITm22XqRK
-	 ozBfanR8NWH1Xxqtz6gn9363usN9VpON9xa48SAE3GbljjpKe2r5NtxoPWyOhHSOTq67h
-	 LrrjSsw04A3rl0JXQJCV3yb+7YKxalbZ7PY/1MZhiAvUl3wftzrCBc0E06UzDXS3oBQ==
+	t=1796933287;
+	b=HkJJMuXiF83EhSMrSIPFVpsV5KYVdv8oONqdaE2TSpquD6k1jqw6t0efcs7m86khJVaB
+	 9XWsApmCP+8k7bN0+UwCx4jYAGMX4Wtv3xp9XfVm1LJvy+9kHWIfLZ6FtoGrVpHgg3ZO5
+	 RLoWFanNYZwiNNpJx35stOLhUxExn3LURsL2Ctppn5UB8+IvFVSArPtsQPSaf8uwYhoYB
+	 a4j7aBk+jkfbMbr2Dl0ntfz4XJDO/zfXRfMUF5xwwjkeziEONN6djwrDmOoyAwJZ4aRFU
+	 f7m3sxiK0lZUW6CZ7VeceEgBY9n98B9VdaCuHsOgkxthUZALl4BzZSBR8K4/Jz2u0vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933287;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=B1Famu2Tqd7YWGk29AT9pv2L/CQPFKsoMmAWxIvsb0w=;
-	b=5gT9GgdLFIFfkaCW2YWPfKeqDmeR4ZBXI+idA6dALEFXMH3W0q23Myv+AWEXJfktxhK+
-	 PZNvzAlgtKSuPCsiuWF1CTOkISJlOc/5gQyUx2CAvczbQ31+pB9q8oEk9I96nWNhjKgs4
-	 oNlMAir1Hu5DiR4u0H1mh5AbzflWfGluFDbnLT1b82j2UbTw+xgjNCnziTDOAku8HlGq6
-	 4TzsHsr+0oYkwifmxGBIIn6wxE++rHR5NOEsA83nJsJ0K7IbC6/JHARpzdolDjZgGXZ53
-	 8PkYiGas2wxKjahfLqkt50O2/ePsrTO0eRriwo0jj/FzKfN+ZyfrAepKbnr3e510T3w==
+	bh=4PUeFKsgi+pHHFT4meKZoXHAnjHrnsAIqgri1q4BrAY=;
+	b=3cJDUEa6En8rmhp6ejzzmlfoFGhmKpBdbxowsjjp1gc3S3TvJ0XTnfJzaYnp24BhNfFv
+	 lNWwn8RZJL7G9BvoQVi45hTmxBuAwm9b9puSZrPFW6sUGXQdVnSz3zQY5P6oH8gEkErB5
+	 Isy1PyeKKjwbOh9NNyvuPL+epx9sNYyfv7xMktBGyEsjHLanVJ7vMCCz18kU+0+kUToaJ
+	 CRGWvQu90bBudthKRzL9lHuurdXEmxZRckOfHJwINqsuR2FgNZeLlq9v8P5cIJlW4QAnt
+	 pqUrxuoPatfO+l5AZnbnXeNAldzau2EMFLVEtstrQ+cAQ622VfjBc+clNAy2+9XQ8dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbgHpDcL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a8iv0t/Q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04D7606A339;
-	Thu, 10 Dec 2026 20:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D237A606A680;
+	Thu, 10 Dec 2026 20:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbgHpDcL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5AC01F00936;
-	Thu, 10 Dec 2026 20:07:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8iv0t/Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8E991F00A07;
+	Thu, 10 Dec 2026 20:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933280;
-	bh=B1Famu2Tqd7YWGk29AT9pv2L/CQPFKsoMmAWxIvsb0w=;
+	s=k20260515; t=1796933287;
+	bh=4PUeFKsgi+pHHFT4meKZoXHAnjHrnsAIqgri1q4BrAY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bbgHpDcLZh2UmyYvV1FA0mKdCpemU5eeGNe77LBFErtoa+QXebmpVE7tou2p0Mkpp
-	 3CENbGMPJg4PB9OsexFx7jZaN6SmXl34A+hyhl9iEHkb0o/8JKUanXGkBUFb1ADEiW
-	 wzPm65ho/h4SY4FL36jcLgK0Y7tPqHjrXv6n98IBsXY+TpaHN6OINpmj3QE69bcO+h
-	 h1l0EgK4N/nTrL1MOugOyKxWFVMGwRGDArll+/hhJ8KNYRq7zAG8D77s3bX/+en+yu
-	 1hlrmfPl5C+dsxMijsy2KBYVUuctYUinMTRcGdfKHEnrv77yl/MGculfuJnjN3B4eV
-	 emj2DwcwXbEIw==
+	b=a8iv0t/QYvfkHSB216H1KYsYyYQsa6ci9IEE15q/sIMxp/nBG0u367DUrIFtil0S3
+	 L6mVPxQDGQawIDXIr1JmNY6gruceB17EBEBUsaLOAosjhwk2s9vNaUo62+Jm4u/mnU
+	 tH2PRKBd1WEksPZ4C7V8rpTgnoXgyheTPnzJC2Z9QMi84S3XUcU7MUO16et7QeIMaZ
+	 r2gKvSLWU7IEP1+pEkuz4csOwPXlOslzFQmr2A6YJVI73y2N4BF5ZE/6d09EWDk/Uu
+	 JlkAgjbjzvGG1QH92jgyFKjmf9JczK6l2bJwz7ok+l3PqoP1oyLE7RmhgmBCe9E2MW
+	 K0HKQR/6kvHaQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
@@ -50,9 +50,9 @@ To: lee@kernel.org,
 	dmaengine@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [RESEND v2 04/11] dmaengine: ptdma: Unmap descriptor in pt_do_cleanup()
-Date: Thu, 10 Dec 2026 20:06:06 +0000
-Message-ID: <20261210200719.3541000-5-lee@kernel.org>
+Subject: [RESEND v2 05/11] dmaengine: ptdma: Remove completed descriptor under vc.lock in pt_cmd_callback_work()
+Date: Thu, 10 Dec 2026 20:06:07 +0000
+Message-ID: <20261210200719.3541000-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210200719.3541000-1-lee@kernel.org>
 References: <20261210200719.3541000-1-lee@kernel.org>
@@ -67,34 +67,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When descriptors are freed on abort via vchan_dma_desc_free_list(),
-pt_do_cleanup() frees the descriptor without calling
-dma_descriptor_unmap(), leaking any attached dmaengine_unmap_data and
-DMA mappings.
+pt_cmd_callback_work() drops chan->vc.lock before calling
+list_del(&desc->vd.node), racing with concurrent virt-dma list
+operations such as pt_terminate_all().
 
-Call dma_descriptor_unmap(&vd->tx) in pt_do_cleanup() before freeing the
-descriptor.
+Move list_del(&desc->vd.node) inside the chan->vc.lock critical section,
+matching pt_handle_active_desc().
 
-Fixes: b0b4a6b10577 ("dmaengine: ptdma: register PTDMA controller as a DMA resource")
-Closes: https://sashiko.dev/#/bug/linux-58b8113b-167a-4398-9be2-c2f3cbf73358
+Fixes: 656543989457 ("dmaengine: ptdma: Utilize the AE4DMA engine's multi-queue functionality")
+Closes: https://sashiko.dev/#/bug/linux-55f1563b-5563-492a-a291-1a5b772ffd42
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/dma/amd/ptdma/ptdma-dmaengine.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/dma/amd/ptdma/ptdma-dmaengine.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/dma/amd/ptdma/ptdma-dmaengine.c b/drivers/dma/amd/ptdma/ptdma-dmaengine.c
-index dc6ce4a3afa9..8e2bb6868158 100644
+index 8e2bb6868158..b1255bccb10f 100644
 --- a/drivers/dma/amd/ptdma/ptdma-dmaengine.c
 +++ b/drivers/dma/amd/ptdma/ptdma-dmaengine.c
-@@ -91,6 +91,7 @@ static void pt_do_cleanup(struct virt_dma_desc *vd)
- 	struct pt_dma_desc *desc = to_pt_desc(vd);
- 	struct pt_device *pt = desc->pt;
+@@ -365,6 +365,7 @@ static void pt_cmd_callback_work(void *data, int err)
  
-+	dma_descriptor_unmap(&vd->tx);
- 	kmem_cache_free(pt->dma_desc_cache, desc);
+ 		dma_cookie_complete(tx_desc);
+ 		dma_descriptor_unmap(tx_desc);
++		list_del(&desc->vd.node);
+ 	} else {
+ 		tx_desc = NULL;
+ 	}
+@@ -373,7 +374,6 @@ static void pt_cmd_callback_work(void *data, int err)
+ 	if (tx_desc) {
+ 		dmaengine_desc_get_callback_invoke(tx_desc, NULL);
+ 		dma_run_dependencies(tx_desc);
+-		list_del(&desc->vd.node);
+ 		vchan_vdesc_fini(vd);
+ 	}
  }
- 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
