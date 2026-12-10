@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914532;
-	b=3E1EB8p56/OjMoeIT5f8HfNOveLK9qBqBmR4Plf4qpAWso0j2DedN1aPFiRSiERbWaYy
-	 AheKKeGBQR2uHFt+/ezRkb2c3aeC097pgyE7d1SVu7X5EJcuQRdqheKxK0AIQx6iRAlQl
-	 gGyVreqiDnvdilADl6pL2zjE+S2UaqPxOHcbbLm03RDdqBub3ZrZ0eP6rvgV1SoiaPJqL
-	 SvMVnNxqBzBs5R+vsaRJBMWsv5qocR+YIYw/j7inGcXj/pnTQ9vNzTYKV/9ZJAwGIyRHk
-	 iAqlc2LKUzk+H2a+RptFNbd5X2s6jGC8ALXyA6SEJIyrwL3soakOZ9efunxj9ma4/Kg==
+	t=1796914535;
+	b=YY1mPtvgx5T8rFI3fxlHJ9LXDMovfC2jJvIbTydpGmbYLhzvasZaMC7/uPntAmPFLrMH
+	 390Bag0ps5IsgQss50rY3+Q98ZyHGMnpDa+Qr9+o3lPkkg73MWRiPgaIazXFNnzaPihvx
+	 Bv3KC3acM5ru5sRCQsF99hYLecKpIJo/OKa8gFEXw8bc/lndtVievDmj65WstaCl3b008
+	 HbYlf/hwDey2RUrbyqbkQQHyaJAde3uVQdLFL0XxEwksiHipYDgP4WtbpYP0f5n2JNLWJ
+	 q9bdJnfCDLy43MxXYjFHPnwnQSY0+xj43a33IeRe9bA+pp0QD+tYjZVB5pINEGPO0CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914535;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=v2mCexrMWxXYnW8Pms2yI/Hn5VSo4t8Pm5mXu+WZQ20=;
-	b=RcHSY7oJxYRjXI3XV9neH0x+decyd5ZF/G+dw1rZ15wmVvDDesHfO03mUAa7huo87ifr
-	 cWz26BwVd4GIqKDuguEmcJt6Yvc9lDPF5XH0u53BJo3GKVCsih+VSd/vebUrKscvRToQd
-	 IyKR/wLxt34+uHneyLude4jIv2xjs2o32CRLynJ6do9PR6EXTNoOvM59m984gIkotp1I8
-	 swnS9A0AiGceKe78hxJvu8DSY/u1Mg7s8gxEWh4F1ByKiIgUMTVWE/ZGuiXyaFwkm5KD0
-	 q8apaoYPqPckkW+45/Yj9WGGudhV4nriqaxG31sh8klbwMz9e2pfbGO45ivqaHp7ysQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=gPl7SHTk2x53Q/X4niG3cxAv+dAV+Qvb6UwAr1bszW4=;
+	b=X3B8g9BPXbg9pX6JZ9MGQr9pqHhakgOA5iwwkRB90IIlYSON+goz6t6dJzb2cskrI2lW
+	 6vgBMcnNIsUhQbrBfFqkeYWePgi7xZ7IOjon1JGE46Ilq/+94wQL9shxv6JxOxTA9g4YT
+	 4womzfoQx/0M7Y9UpPxltsOO8XBQMuXJBhd4QZAIRGa/qcoLm8Jfwo4cPVfVADyDulIgx
+	 6o6lR+zFrg03HJzlhIiqq+f1pomKQCKuSDJGJ1WDz8ihDl7yO0xzHhD2k8NhxnsR6Hxye
+	 0owdCdmOLwtaFQOM0xWMjjMS5vUVBrS7r1EHvdvUZD5xT1RwvIsrbCXj488b+LaXl9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oj8bAffz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H80BTDA2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6D39606A336;
-	Thu, 10 Dec 2026 14:55:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5D4606A31A;
+	Thu, 10 Dec 2026 14:55:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oj8bAffz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBA0F1F00A06;
-	Thu, 10 Dec 2026 14:55:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914532;
-	bh=v2mCexrMWxXYnW8Pms2yI/Hn5VSo4t8Pm5mXu+WZQ20=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H80BTDA2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E3AC1F00936;
+	Thu, 10 Dec 2026 14:55:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914534;
+	bh=gPl7SHTk2x53Q/X4niG3cxAv+dAV+Qvb6UwAr1bszW4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Oj8bAffznWLnefNd6KA8mcORj+exQIfJJieQaoDVccBEVgGWNZwq6K5BeX4I7aUZl
-	 Fly6Yi45G+1M+9KbPqerQUkNYE8QaiQ9s4rcO5rpFl2Dzz94YeQGSZlq7KXGLRK5Wg
-	 pk9BGnXfPq2ZRALMGJjtf4SAL2mxAUixk74p8Ylg=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Gwanhyun Lee <gwanhyunlee@gmail.com>,
-	Junyoung Jang <graypanda.inzag@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 300/592] tcp: do not BUG on an unreadable urgent byte
-Date: Thu, 10 Dec 2026 14:36:11 +0100
-Message-ID: <20261210134040.044162211@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=H80BTDA2kG/U3iCEfmmyQTAFmEcApKx18xpDrLXPD1bfME4hUmzA6Yqx5e0acxgOE
+	 5CZh4w8ctCOyXdEWCrNqz0ZtKk/sGDm+X2IXeQyoFCfTPbsN5FBoALE7BoRypyWuKn
+	 JeUMYpNyWtTXVxI5nR9IZIoqIoIoXjNFYqSlPZJjWLO8yCCYqdeqrEvEHEpxjQ7HQf
+	 ShmZPqDJfknAsXRk025NGrZ/jA4tndFwAy7fjJdRp1Y1ENkHKoFE1rzWALYGrDL1Dj
+	 7gMgmvcUWNa7V6kI4vgknCqA+3My4r7zhr4Tfil8GHRqml+NyuWJ36RDF69p+R0wGC
+	 sTH2fnwpRTs5Q==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Douglas Anderson <dianders@chromium.org>,
+	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 2/9] regulator: core: Defer supply cleanup on set_machine_constraints() error
+Date: Thu, 10 Dec 2026 14:54:17 +0000
+Message-ID: <20261210145513.2606807-3-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210145513.2606807-1-lee@kernel.org>
+References: <20261210145513.2606807-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,69 +64,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+When enabling rdev->supply fails in set_machine_constraints(), the error
+path calls _regulator_put(rdev->supply) without holding
+regulator_list_mutex and clears rdev->supply to NULL.  Neither
+regulator_register() nor regulator_resolve_supply() holds
+regulator_list_mutex here, and when called from
+regulator_resolve_supply() under regulator_lock_dependent(), clearing
+rdev->supply prevents regulator_unlock_dependent() from unlocking the
+supply chain and skips unregister_regulator_event_forwarding().
 
-------------------
+Leave rdev->supply intact on failure so the callers tear down event
+forwarding and release the supply under the proper locking, and remove
+the now-unused forward declaration of _regulator_put().
 
-From: Junyoung Jang <graypanda.inzag@gmail.com>
-
-[ Upstream commit 7382c17cf306b95e4cdc118b6be1288855d87ede ]
-
-tcp_urg() checks that the urgent byte offset is within skb->len and
-then calls skb_copy_bits(). The byte can still lie in an unreadable
-Device Memory fragment. In that case skb_copy_bits() returns -EFAULT
-and tcp_urg() calls BUG().
-
-Mark the byte as TCP_URG_READ when the copy fails. Leaving
-TCP_URG_NOTYET pending lets a later segment retry the old urgent
-pointer: the unsigned offset can wrap into that segment's TCP header
-and return a header byte through MSG_OOB. Clearing urg_data instead
-would drop the urgent-byte hole and make ordinary recvmsg() hit
--EFAULT on the unreadable byte. TCP_URG_READ prevents the retry and
-lets the receive path skip the hole until copied_seq passes urg_seq.
-
-A custom LLM agent developed by the authors found this issue.
-The author manually reviewed the root cause and tested the reproducer
-and fix. A test-only netfilter module put a loopback MSG_OOB byte
-in an unreadable skb fragment. On a 7.4.0-rc2 KASAN kernel, the
-original code hit BUG(). The return-only fix avoided the BUG but let
-a later MSG_OOB read return a byte from the next TCP header. With
-this fix, that read returned -EINVAL, and a normal MSG_OOB control
-still returned its byte. A test-only KUnit case seeded TCP_URG_READ
-on a synthetic NET_IOV_DMABUF skb and confirmed that a successful
-MSG_SOCK_DEVMEM read clears it. Device Memory hardware was not tested.
-
-Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
-Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261125124212.4145820-1-graypanda.inzag@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 05f224ca6693 ("regulator: core: Clean enabling always-on regulators + their supplies")
+Fixes: 8d38423d9dea ("regulator: core: don't fail regulator_register() with missing required supply")
+Closes: https://sashiko.dev/#/bug/linux-c298f465-43b5-4d9a-a205-248c300f31e2
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- net/ipv4/tcp_input.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 203465c787a67..a053e24f52e92 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -5983,8 +5983,10 @@ static void tcp_urg(struct sock *sk, struct sk_buff *skb, const struct tcphdr *t
- 		/* Is the urgent pointer pointing into this packet? */
- 		if (ptr < skb->len) {
- 			u8 tmp;
--			if (skb_copy_bits(skb, ptr, &tmp, 1))
--				BUG();
-+			if (skb_copy_bits(skb, ptr, &tmp, 1)) {
-+				WRITE_ONCE(tp->urg_data, TCP_URG_READ);
-+				return;
-+			}
- 			WRITE_ONCE(tp->urg_data, TCP_URG_VALID | tmp);
- 			if (!sock_flag(sk, SOCK_DEAD))
- 				READ_ONCE(sk->sk_data_ready)(sk);
+v1 => v2:
+ - Split out from v1 patch 1/8 into its own bisect-safe commit per Doug Anderson
+ - Drop the now-unused _regulator_put() forward declaration
+ drivers/regulator/core.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
+index bdcb95009470..bf22c57ab8b4 100644
+--- a/drivers/regulator/core.c
++++ b/drivers/regulator/core.c
+@@ -116,7 +116,6 @@ static struct regulator *create_regulator(struct regulator_dev *rdev,
+ 					  struct device *dev,
+ 					  const char *supply_name);
+ static void destroy_regulator(struct regulator *regulator);
+-static void _regulator_put(struct regulator *regulator);
+ 
+ const char *rdev_get_name(struct regulator_dev *rdev)
+ {
+@@ -1680,11 +1679,8 @@ static int set_machine_constraints(struct regulator_dev *rdev,
+ 			ret = (is_locked
+ 			       ? _regulator_enable(rdev->supply, NULL)
+ 			       : regulator_enable(rdev->supply));
+-			if (ret < 0) {
+-				_regulator_put(rdev->supply);
+-				rdev->supply = NULL;
++			if (ret < 0)
+ 				return ret;
+-			}
+ 			supply_enabled = true;
+ 		}
+ 
 -- 
-2.53.0
-
-
+2.56.1.987.g2ec0ab4260-goog
 
