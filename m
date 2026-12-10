@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896812;
-	b=wCf8w4GnPsYcVYQqeROtOphalh1yRx+A+famvDaAZ61xQ+snc4i0z7Br79oKORv+MAlU
-	 vGHaxw05wokJNrFfwZssS/e5iCXrGo9fMKV8X9b4iF8ZCJO0RpWOuYUSD02JOWVNkYb5y
-	 c5JymzTmpxuo3LahJgzUjdEzOyEc37WCq4W/zbX4EERT1VjA5PClaNlMRD2HTVGC+EyZa
-	 MZ7+8fFZ7BiR4/aLBnqbaltsPsMyrikraiGS+B3yFmynIzPAyYUd6UO/hYkslpIaexr1C
-	 SleOclZ7u2DvJcacuMNxOWWe3kQWY8iedvPi4FS0DVuIP4CDBCzP35KsMq3I0qEfXtg==
+	t=1796896814;
+	b=ziAw35mpCVv1hqdKMDJVQ1U+X0fHYX4kux3wme4+9EQkjVAIZhIF8qUP3OLUa/kQ8G5r
+	 /R7j4f0czFlrtX4YS1ctO9qzIlQXNYZXS2BT/2S7i74Y00zI6Wp63X8P+7UsJdyOAFe00
+	 i9Av5MHShTDY1TmK7UgTDUZ8vvgBZhisWnJdUr9qAt1uoJoYI94Us4OiDG6ZC/G+cX3zv
+	 qBXHOsapDqV4/XJEVOgrG7HFRjdBHvsefCdwIQ7v46xigihhnnFFWd+mUo0OmFhacek+o
+	 cIxBUFuOMp82/wFyOhGudFe75ZSpRDWfMhlbDxEUzNC4c9VpxltYj+StOYECFc/qKHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896814;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=QzznzgnVuBpIDlW6+Lj4C8Np4p9wtqs/cenO5yybYPc=;
-	b=rfDDZc0Z/+5p5s+meaCS0KuHd1aMBZ68vCby5cJ4xvhgcBPkDxabMjAQ6lx/+qiyZ9ZC
-	 9JfVYItukfAYDtctpk5Q+mVVp1XVuF39Beh4Yb62c3bY7aLv5mSfpqFiRw+7DtfBcI9gA
-	 Q2eO5aIc5A+6xviJMEMZIRXlUYF/KlrHDrSMYreQU6uJsfgMN1NiAacPrqTs5fR+f6MJX
-	 qQMtsln7Lwek1VTmXrLG43iYWsh3Zdm8tZP1tEEkTIzeAUfTOEoQ6lP/udgS+/iUXHHcU
-	 hD2iUiQOKDsSS80zHiJzI3qO/c19fiWeAg/VnjQClnKPytOraeKpTO6vasK06BcEejA==
+	bh=QMsJMY+BEvbf0AbqqQ0wYMtoCNZaBe7c39Es4c8BUuc=;
+	b=rPR3uAiKN9KQTqlhO/V14gM8m7PDxsf4JDyB9u7x3K4vNWSvUYroyt67b9smrdo2K3Zf
+	 lF7HODyBwfbhKhAba6JyYvOCajK6q/GQCQMNZx0ZK2hrlNVdCXgGrX2mV/53PoOpadCJD
+	 QBkxdX7Y1D8S2+FGoZ04458D/hkBjXXoETDmRYJSWL7cBPUfzdfTzn0cLI+SrlcGlvZre
+	 vZzGHfW9c3Wt5+7fz+wflJ9Sv07UIlnAI9qWzN5BsyvFYnEiorcFE2WPf7Qj8ZINhPNyo
+	 TqsfFBiReZ7F6g7h7lkvrIHPKKPdhqLaAVRo7SdhdZlKpCKWAV3gD4VnxvaL+Ebl/6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0vrUfPdo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vvbnu6q6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55EAD606A32F
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:00:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD99D606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:00:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0vrUfPdo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DAB61F0092B;
-	Thu, 10 Dec 2026 10:00:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vvbnu6q6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 366A31F00936;
+	Thu, 10 Dec 2026 10:00:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896812;
-	bh=QzznzgnVuBpIDlW6+Lj4C8Np4p9wtqs/cenO5yybYPc=;
+	s=korg; t=1796896814;
+	bh=QMsJMY+BEvbf0AbqqQ0wYMtoCNZaBe7c39Es4c8BUuc=;
 	h=Subject:To:Cc:From:Date;
-	b=0vrUfPdoY1EKrClQO86jdnZoxGQ26Srme0sLTkCYAlQPwOpK2ZSmHq77p854YLw93
-	 WVx6daC/fMkxJAFN4ndWfE3tEY5rsJq1+sDsWxH03UWR/iB1DQrGoDc+EzPm1uDSLL
-	 seOHfliJZHK65clK4zFiI5z2EG+6WzgeGwGeRZPw=
-Subject: FAILED: patch "[PATCH] mptcp: gate diag sequence counters on CAP_NET_ADMIN" failed to apply to 6.6-stable tree
+	b=vvbnu6q6BZaRXLf98Y0fzSCSAGRC6DDAKEQ7Sy4GUZbhHX8y55dFeUyfy7+p1Xpxx
+	 jzoJVRbQYnYnaIiKiHYqsK/w9k4Iixdl7Srd+paV14wlUNWcOgLyrbMREgUTSU59oG
+	 lOwsVGETMxcbFMz4NeOWijivJV2bAjC/jjaKcAKc=
+Subject: FAILED: patch "[PATCH] mptcp: gate diag sequence counters on CAP_NET_ADMIN" failed to apply to 6.12-stable tree
 To: dmnk@google.com,kalpan.jani@mpiricsoftware.com,matttbe@kernel.org,pabeni@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Thu, 10 Dec 2026 11:00:01 +0100
-Message-ID: <2026121001-skipper-baffle-e522@gregkh>
+Message-ID: <2026121001-whisking-clique-b733@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 7ed616970b652ae76d99a01b468588e491021648
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121001-skipper-baffle-e522@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121001-whisking-clique-b733@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
