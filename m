@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894628;
-	b=BSI1tJtDMK1JSQSU69mmtIJYs2Xzac/psZjVrWhnkdG5cWAdtFHOd56o4xvUshn4pzCw
-	 J8omJeuJVEYTjegyhKs7aiFaNQWUsiV7sTEfNRFHWVlx6X4rKtDWMUiifEhXQsZ3Jpc2p
-	 MEtLs5IO43tLhPYqzF/6e3MTiKAufO9bfv7/p8N5EH0PLNC5UCiWsH7i3wjg7+VVVeYG4
-	 BM50Lf3ILCq1+dqTAkE5CK1E9qS0JWIbHOj5IVF2pIJN4RdlTWYVkHNZIoi5CKvPkRYpt
-	 C0p7L5yj9Bcg3IVVC6y1WoqpveA9iEtZQgIMs9xYSacwTedokkgH+QfqOj8CcZxPwDg==
+	t=1796894837;
+	b=YUUXusjmA4v1iQC6Bpcg7hDTa+yaUtgdamIM+atbKQf4sEHanosKKP00mU+ZniVgGG42
+	 2l7dWcvBt88C2xGLGEydgbycbhlQVCIaoYgajLJP5CSMIyPpaak6/sQR/j4dymmNVWvrY
+	 DvR1uhRJJeyxuTya+2dTS/GCkdPnctWrWJ2AL5x9XE6fgiMwHCLvOTmDuhhYwO9Rj2bwa
+	 2QtxFjGXKSdcxKMS8bEQtPFKMKOoYadRkkz/e33L+XfSGxozdYKFRKD2BeLaJid5dybiq
+	 Etqe4nMQhPNn4/vZObgpkwh/e3HnKmDMZBurgd3HGEVtPqGtpcHmm6bMS1QQOvJ5Oyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894628;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
-	bh=piAVvcqAs8cQa1f7kMApsKk+mrUT7UDFpiINbReZIJ0=;
-	b=xplo9ilcqHaqm3hxyX1Ov3NSp6iIkmLK+R7IIa/PghPCMrn/8JgoGiuQDRiXRt0Z0un+
-	 NSMfrdF8M7xf9C7qDz732jjzqOw82cU03OqtOwTCa5AOohbtn4/MNbinJGod2/S7NNs0E
-	 lBPXbYqXbiw9UAD9CTlGrnFxYv3M3hofjyFl9HlMZ+oeQvp1X1IN8dqJWWd3IQGFAJXe9
-	 hvdxVlaMHxsfAdKl/z6mt4l7cvz4pYl9wStyHBqBN0Ypkhsn6P/6Cs4Xqdjls36KAO1+S
-	 nHdbo+DJs10vbs+lU2y+kSSKVywG0Q9Z/E4Dt2aVQmqWbR2utl2BSRb01kURFdORpoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894837;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GHoYCIwdrpxG2YV5pNlqJbAo/Tb955S2llfS4nBZDf0=;
+	b=ahjSPv1Cqj/KS5S1EPdk6//KRCM7qYj3FqqQvfPcYQjhCmUL6jKfMV45+v40S+uIDVik
+	 yEMgDg/5Gr0W16hsFVL61N0S5/MOiu1OHT1OL141hgJk9eDGRla2m0EJlX/WNbQsyPzM6
+	 AvYUs6WFDQAWmR0d8VTk41wK3D/cLrfnJR8pjmssmSmY2FUyh2xUveGvDUqR4DYoL6tsz
+	 qxRy9niHSf/JgjwuV+8me+8wZJ646iM0KCpETTfJCwCQaPmGwpn07TbsL7KYrp1LEfllg
+	 A3hYn90WeKQqBHlg8Pp6oMSt8FLIGIl4njGwIlUdfSrlAEdU0G4/+V8d2eoMvKhOuHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=MChXE6cL;
-	arc=none smtp.remote-ip=113.46.200.219
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OU+werx5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73507606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:23:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73507606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6F871606A31A;
+	Thu, 10 Dec 2026 09:27:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=MChXE6cL
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=piAVvcqAs8cQa1f7kMApsKk+mrUT7UDFpiINbReZIJ0=;
-	b=MChXE6cLlo0MT4DFazOt3YXqSBYg2j0EJiPbRNwMd4kZNUt0C6FOQS64qE71A8vP7ov9z1JAk
-	S++SVLW4SqJenFa7n5iVfkvDE1ej7rdgu1dByTgoL4UqSP1uBOIrwDXwK04jLOvwOA7u4f+9Il4
-	Np0vD+2yO0mJREEow+pFYaI=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jlS071Fzvz1prLr;
-	Thu, 10 Dec 2026 17:22:15 +0800 (CST)
-Received: from whupemk100004.china.huawei.com (unknown [7.152.185.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id EB58F20333;
-	Thu, 10 Dec 2026 17:23:43 +0800 (CST)
-Received: from [10.173.98.82] (10.173.98.82) by whupemk100004.china.huawei.com
- (7.152.185.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
- 2026 17:23:42 +0800
-Message-ID: <050187b4-7115-4014-91c9-9a2587b2f146@huawei.com>
-Date: Thu, 10 Dec 2026 17:23:41 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OU+werx5
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2D5B31F00936;
+	Thu, 10 Dec 2026 09:27:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796894837;
+	bh=GHoYCIwdrpxG2YV5pNlqJbAo/Tb955S2llfS4nBZDf0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OU+werx5cRaTslP7RRNl95h+L1oDHQvZeMr2jnFkj2vqRBU5tCMDxL4vqYKHCDRSE
+	 yBFoG2evdF1FFwPmBicxv2O2wyRsxi15DjQeRhWGr16e3+zPcWbBwfCuBqo6LsDGMe
+	 kKL2KvoUt6sHR5nooq1LobWoE6MyBphA1qVw4s4Ls+u/INaCs/KXIthRDpuyS4tir6
+	 PQ5nFUROgHxa2ZXK1a7RJ4pvaUxaxNu/SDmPk45BPyAE+5syOg/qbnRxYkFDvNdg7L
+	 Z+JaSPCCgZdFcrdJyUrGEm9fme3Oa9fMpqMcV+E82Kl0B9XwJj7cmFcAnuNaB5HGbA
+	 VdGQFZxwiLcrA==
+Date: Thu, 10 Dec 2026 10:27:13 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, 
+	"David S. Miller" <davem@davemloft.net>, LABBE Corentin <clabbe.montjoie@gmail.com>, 
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, linux-crypto@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] crypto: qce: Preserve negative destination SG errors
+Message-ID: <wi2d6k22zhn6he75gizprdkcl2wc6y4kagx74j6u2zzxidjxbh@oxbnfkm3iwur>
+References: <20261210-qce-sg-errno-v1-1-5e3118ec410d@oss.qualcomm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,102 +58,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mm/memory-failure: fix races when handling free
- HugeTLB folios
-To: Andrew Morton <akpm@linux-foundation.org>, Muchun Song
-	<muchun.song@linux.dev>
-CC: Muchun Song <songmuchun@bytedance.com>, Oscar Salvador
-	<osalvador@suse.de>, Mike Rapoport <rppt@kernel.org>, David Hildenbrand
-	<david@kernel.org>, Naoya Horiguchi <nao.horiguchi@gmail.com>, Joao Martins
-	<joao.m.martins@oracle.com>, <linux-mm@kvack.org>, <stable@vger.kernel.org>
-References: <20261205121205.83068-1-songmuchun@bytedance.com>
- <20261205173355.b23201f43437ce8a182a7d27@linux-foundation.org>
- <E5A4AC14-C85D-4FF6-8C1B-878AF16F5E16@linux.dev>
- <20261205191252.7d9d0b3b2d15b00cef8aefe0@linux-foundation.org>
-Content-Language: en-US
-From: Miaohe Lin <linmiaohe@huawei.com>
-In-Reply-To: <20261205191252.7d9d0b3b2d15b00cef8aefe0@linux-foundation.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- whupemk100004.china.huawei.com (7.152.185.74)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210-qce-sg-errno-v1-1-5e3118ec410d@oss.qualcomm.com>
 
-On 12/6/2026 11:12 AM, Andrew Morton wrote:
-> On Sun, 6 Dec 2026 10:26:05 +0800 Muchun Song <muchun.song@linux.dev> wrote:
+On Thu, Dec 10, 2026 at 12:23:39AM +0800, Wenjia Zhang wrote:
+> sg_nents_for_len() returns -EINVAL when the destination scatterlist
+> cannot cover req->cryptlen. The skcipher request handler negates this
+> negative value and returns +EINVAL to its asynchronous caller instead
+> of reporting a failed request.
 > 
->>
->>
->> LGTM. But some nits bellow.
->>
->> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Return the negative error unchanged, as the source-list check already
+> does. This fixes the internal completion status for a short destination;
+> normal selftest vectors do not exercise this error path.
 > 
-> Thanks.
-> 
->>
->> I think these comments were generated by AI, so they're not very concise. I feel
->> we should rewrite them.
->>
->> This information is suitable for commit message, but it seems a bit too clunky
->> to put directly in the code.
-> 
-> ok.
-> 
->>> + * Context: The caller holds mf_mutex, and either a reference on @folio or
->>> + * hugetlb_lock.
->>
->> We usually use lock-assert. We only use comments when the code can't express it.
-> 
-> yup.
-> 
-> From: Andrew Morton <akpm@linux-foundation.org>
-> Subject: mm/memory-failure: don't leave a filtered HugeTLB page poisoned
-> Date: Sat, 05 Dec 2026 14:50:00 -0800
-> 
-> When hwpoison_filter() rejects an error in a HugeTLB page,
-> memory_failure() returns -EOPNOTSUPP but leaves the page marked as
-> poisoned.
-> 
-> The filter rejects a page when a tester has used the hwpoison-inject
-> module's corrupt-filter-* debugfs files to limit a memory failure test to
-> one filesystem, one memcg or pages with certain flags, and the page is not
-> one of those.  Nothing else registers a filter, so only such tests are
-> affected.  Found by reading the code.
-> 
-> Depending on where the error was, the folio stays poisoned, or a tail page
-> still has PG_hwpoison set when the folio is later freed to the page
-> allocator.  free_pages_prepare() only refuses a PG_hwpoison page at order
-> 0, so that page goes onto the free lists.  When it is later allocated, a
-> kernel with page checking enabled (CONFIG_DEBUG_VM, init_on_alloc,
-> init_on_free) quietly discards the allocated block and retries, so the
-> memory is lost.  Other kernels hand the page out with PG_hwpoison set.
-> 
-> The filter paths undo hugetlb_update_hwpoison() with
-> folio_clear_hugetlb_hwpoison().  That function is for a folio which is
-> being freed to the page allocator: it moves PG_hwpoison to the raw error
-> pages, and it does nothing if the folio's vmemmap is optimized or
-> HPG_raw_hwp_unreliable is set.  Add hugetlb_undo_hwpoison(), which removes
-> what hugetlb_update_hwpoison() added, and use it at both places.
-> 
-> A/B testing result: the same hwpoison filter rejected injections into four
-> distinct HugeTLB folios on adjacent A and B kernels.  On A, injections
-> into the head of both a free and a mapped folio left KPF_HWPOISON set.  On
-> B, the head flag was clear after those injections.  Tail injections did
-> not leave the head flag set on A, so the observed A failure concerns the
-> head cases.
-> 
-> Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism of raw error pages")
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-> Cc: Miaohe Lin <linmiaohe@huawei.com>
-> Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-> Cc: Oscar Salvador <osalvador@suse.de>
-> Cc: David Hildenbrand <david@kernel.org>
+> Prepared with assistance from OpenAI Codex.
 
-LGTM. Thanks both.
+This is irrelevant for the commit message, please drop it.
 
-Acked-by: Miaohe Lin <linmiaohe@huawei.com>
+> 
+> Fixes: 4fa9948ca5bf ("crypto: qce - check return value of sg_nents_for_len")
+> Link: https://lore.kernel.org/all/sashiko-outbox-242397@kernel.org/
+> Cc: stable@vger.kernel.org # v4.5+
+> Signed-off-by: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
+> ---
+> This fixes a pre-existing error path noticed by Sashiko while reviewing
+> the QCE skcipher DMA-bound patch. When the destination scatterlist does
+> not cover req->cryptlen, sg_nents_for_len() returns -EINVAL. Negating
+> that value in the request handler changes the failure into +EINVAL.
+> Return the error unchanged, as the source coverage check already does.
+> 
+> The error was introduced by 4fa9948ca5bf, first released in v4.5. The
+> patch includes the corresponding Fixes tag and a stable Cc. It applies
+> directly to next-20261208, 9506959bd8b3.
+> 
+> Testing:
+> - Tested on Kaanapali MTP (SM8850 revision 2.0). Probe observed internal
+>   completion statuses of -22 with the fix and +22 without it. The public
+>   entry returned -22 in both experiments.
 
-Thanks.
-.
+This is because there's now an earlier check in qce_skcipher_crypt()
+since commit bbaf9aa906cf ("crypto: qce - Use fallback for fragmented
+skcipher payloads"). 
 
+With that: do we really need this at all? I mean it doesn't hurt so
+FWIW:
+
+Acked-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+
+Thanks,
+Bartosz
