@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919208;
-	b=v3tFX24r3arYPHYhhPeZFcEBEZzQDp7kkG00coB2yQPsIaqIDo4nSjpH1eFMFLWArsL6
-	 CX1Gj34RvZaxthBGky43Xg9qTIY5N5bME45wpcIxR0RVYrha7M2WLatnw0X3fvjNZPUMB
-	 +2n2CiXm8DtnLLnuj1HSMHFXZlfgfdFhyDnwbbNuN6TEedcxynhZD8ulM5pLBPHViK2Rp
-	 J90WqfsJE3RGK4I4ndhlvcdFo1hYxpedXIkFKlPeV/PEGIeDPp1PPLv36AM2eH9W7F7ad
-	 67Gi6XVvUJ4fNRDDerUM5ToAV+oPGIioTILPuHvy+b3Bf4hLgKexn4bourqtqo360zA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919208;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5nlMRd79hteLcBy0KCoPnnq+nf/gDbJP5TYLJ/qd7Rw=;
-	b=OPyWH4fv88me8WPwRb8c5l+3b2d0VVfpD8G8ZKimjf35ngABYIxZAEesG5T6vIshc34b
-	 nfgvrhNbSMBZgnAQods5Hn6chzlWOr+E8INv26zvhH45msfQ9LVVgyJeBngg2fAO64mUj
-	 bXNcqFvuI9D1HQ73vgNr0ZqVAhh8Xc1Nw5mmxaftc8paNXViqY6doXLfMqHfR+SeMow5u
-	 JO4W0RzEYGQmKJyM26mP4q8OjKqVYEaAYwAvgKhmv0s6VNtLcyPFuOQ+cIThrd1O4DN0+
-	 O0h/4UHqcZi+6+BpM411IWJqYZVAH8IyEakv3Y/RoyTDaLfzjo5gdyE+zqGo6hcJ8pQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U25/wypB";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796919400;
+	b=q0LHSRdb8Aj3JEAmM3MJhdjWOxW/N+vFRIerVO53U8UzJtifWXrBvQMnijO04xoLDwi0
+	 pjUAA88sVrxpPxUVzj/KjTRGnhtWtJKInCuPmMiJYFGJu9pUHGWcDM9AHRkRVC+yKJTpH
+	 2haaJqxrNzfvRcIB47V96ez7jGwuZVBDuRSjdKc5wfnA0hPDHrl2wM1Q0Xl5ZePX4Slxt
+	 rhotwzLLx7VUNwq3kL5+m9k+N8DbzXEJceB3UG/sDjgHkf8rcKxIUUQdepIyu9Hqd1leq
+	 fySZxjXKmtGLAoOgP4eHxJKx081v84ZTcJmdaFvGObS6ERTIYD4mxMzsjNmcv0gS7oQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919400;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=RCDadvfYGvbHvsn+Ef1baqLY4EbqffYw9MxHJqHYd78=;
+	b=yxg+diFF639Tn03/ouvw/runPhRasFwVvO5HLPT2nQbIMUpH0io+yCiCDbP8uGEpsruI
+	 DJZb8Nf9n7SPcXlS+ZojLQh4Ch5da3Vuxp2BCdh/7/UGkCWknGI08OjjuVipcHt2a2fOB
+	 9md9IEi355OBBbU/l8z6lAVcHTQGPpY8aNZO+BSMQTHhfgMvMllwFAOKEt4LMDdbN46Ey
+	 ygLrxJryutR+IKQAN0mnIM4VXc+r1D2/RHLV3atRPvfOhqdwDZMV9/LnG+Iyzq8whE2Ig
+	 ko9RIWM+H2jOkweLJEseHUVx9GtPSeX4K5jenEGroftKa1CTusq46DkPP/15koujhuw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p8XBrn9z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BBF5606A329
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:13:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D47606A325
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:16:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80D47606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U25/wypB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 642011F00A06;
-	Thu, 10 Dec 2026 16:13:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796919208;
-	bh=5nlMRd79hteLcBy0KCoPnnq+nf/gDbJP5TYLJ/qd7Rw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U25/wypBOHnWDGOktNHf2OzeQg0H6Y9Z1AUe1Xcg4I/RZK9429ww5TkSUyVwzQfOR
-	 kJ2iOQmDYevzdoZJWAgQizaRqDSu8ruuqKXjZxXzrzjjSQFmha+JwRz8mSGPO8oOL5
-	 fwtnOyU80aFYo8h+MXb6aPjEr3+nXeebcm/hairadqArve3mVXwmBTYylRxJNxDujS
-	 GnwU5uA/EjVax/JiHN4IVM7uhf4EngYM+PnerWTSRoCJOXWtx8HL48zCZg37kvm+jl
-	 Mywfbup/10O8mHlgEftwEXse9QstutBktEHeniIzCS0ZOXoL13GKbpqS8ivE8ET1Ox
-	 q7HJlu1BcJM0w==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Tina Zhang <zhang_wei@open-hieco.net>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Zhen Yang <yangzhen@hygon.cn>,
-	Qiming Deng <dengqiming@hygon.cn>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] x86/cpu/hygon: Work around XSAVES Erratum 1386
-Date: Thu, 10 Dec 2026 11:13:26 -0500
-Message-ID: <20261210161256.3618205-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121037-kelp-tropical-14df@gregkh>
-References: <2026121037-kelp-tropical-14df@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p8XBrn9z
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so567425b3a.0
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:16:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796919400; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iTlmcZa0R4NfcOzQknFQo+EzdYUO9S9+iQTAS5+fAC43RNXgXjAd30xw2/UaSA4b3+
+         DylKDOjBXpwZ0+NnZxcVGBcG8ajCOb07eR9fH8wAC374E0Gndi3RXrLXDuKdShoSmgYf
+         z4KnIi0ladzBFasdqakP+gHbsQo4mz+uT6rbzhL2K7H1zI6oTjgpstlhOn7plnXa3R7j
+         +LenhLICLZH6uRXavPuUhBCYBOK/1oMnCa3XbK8d++LdpdDhfNBAxG3weLzH80st3i6G
+         66tpzfOqTJZ7TumEUceo6vuARpn1Q9I0dsM7p7hewxAU+8vL8Vl36vttCMT6wwRzzT9g
+         v/ag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=RCDadvfYGvbHvsn+Ef1baqLY4EbqffYw9MxHJqHYd78=;
+        fh=s/OIiweWHdKcF2kHuW+7SKRSTFMqnJw/wtzp7qT8Xsg=;
+        b=T4w3qVueE8ZQ38Ae4vNjJpurPDD8PixYKDdHobUhgfNHGb4q4Q6Y8MXnSH84G30WbA
+         TOLeiqNEPZX+0WDzeRIPWYXCQ9HLnafL10UJMkSuEulags9u4r7JUp6d5eLTz50uJbRX
+         FSfhbmkjdx5eQqhvGWuv8u60ahrn2s+bBwZN+nuHgRB2i53F0FqyxR+EKN8Y66dqA3uz
+         V1elklZ5sWRjEEe4OHH/Jl6mVy3D57I2uRNOpgcsgEAElBFUbLKNjFTapLCEajmOz4K0
+         7feUFJF2Kelubua8dNMqdQCmsMiPp3uK3MsDIYzmPQepFL4kQhZrPcrEg3i/tuh9/iek
+         9p7g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796919400; x=1797524200; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RCDadvfYGvbHvsn+Ef1baqLY4EbqffYw9MxHJqHYd78=;
+        b=p8XBrn9zBpfEjkTV9kPuob6sDGA29/lpjzucwPh1XHajl2ZtL+ali3Mu7ZSWj4ndF0
+         byWM2XdsPL1FIxC/NV17bA2ntHcYN9CGeeVy+0QDFZiHfV7E5cUG/cpq54Gmb7WZbtze
+         FQV48EU403nZYqindT39HemiaFLeoxpBdMRs4PVQpa8ZKQb2pMxn0BBdDC/HW8sPJZxy
+         2OQfGxIEvwmgumzjPgMtetYRXl0BPA8kImGvug3RQe2gZVOYda980wsPymLuUwpgEVdr
+         buwwUUbTUx1pzNYNm6mwFGhaEi+T1YFGb/R46eXjsT7AtYsV/YBBPtGtd8hJVxet+ZcS
+         D72w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796919400; x=1797524200;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=RCDadvfYGvbHvsn+Ef1baqLY4EbqffYw9MxHJqHYd78=;
+        b=L6oOobEaniNGqw4OgdtvWtl5SaTpfNTS0haji0ya7fiwMiVJ6N4Bj4nPK+ztXXEbrt
+         ovVO70ePN6hR4tFn8w2d/z7WYnAV6pxN0BhqIIfIHzXNkC91XGwLzqgdOxzBS8Ucc02n
+         jPSUV5G0EUHYgYik0V/i734776lF86VeifkAVyolivI8UjWGU12oUhXNV8aHImfwze3H
+         GbALrAfcltAVWUTlxNecFC3ezCmMBzCcjNIdrFHaTeQgDmLP3mvl818M/1qDq4opMRP/
+         5se+CWpZE08Fv0EDhjjjftFHN+YEWARvnRP1Vo7sEh/wbY5DnB77VvgZxDENHedSkaan
+         HDIg==
+X-Forwarded-Encrypted: i=1; AL+hErE0FCIJA/f7eVv2plnlSd9Dkx0kR8NuvLXhcnQ4O0xV0ggyhZ+yqkBjRyP2v1+lHJx8RqO1Z/o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQjga7g2IS527kIQvjKOO+PtcrvSTu+XE1K7nSwJrk0mx5jNDT
+	/AclTOk+I2gQBzHuOkQmbdh1KzNu74o/+u96Fsr2sj+D5gVuu79gMyfkoDW0OlFR0Md8+6phIWH
+	erxbO3beTe1bmw+3gnEhX7F4crhati8s=
+X-Gm-Gg: AZFdTZdUfVcffIleDZbe/52ob6mamuDM6THgffh9jbdfrHxHXI+T8tRo/XBpsC/KR8D
+	Of43QOY0Bq+lQ7bNN9B3QeGd8NX0X4VdAk3bG716XdnO7B/cSoL+big6x+3+nmbTQ8ZGCIY20jW
+	LsqaeYOneUekBaR34X+dgpfrnyGTKN4yGDU6yVC1cLDC7aqi+rhwRLZX0HzpcSAnxB/Vyx0QQBK
+	T++3L7CTIPgOTTRPERh5PZ702GxfsHs040Cxz7RwsopuOTofL+55JIFB7sFyota9wvoiRv6qBzl
+	WJCoOTDqZs82Jg2DwwHDCFnWjkDRQe/AjeuijtZJ4DcH2UuztGfO1dgXZi3XFQObcMVSk2QQAuS
+	yVnooOrHPIKngSomkKCytbXgA1yViU1k3h/of
+X-Received: by 2002:a17:90b:1c05:b0:3b3:cde6:d8c8 with SMTP id
+ 98e67ed59e1d1-3b86f3cb146mr7294529a91.46.1796919399795; Thu, 10 Dec 2026
+ 08:16:39 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,104 +103,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261210155502.270174-1-pierpaoloiannelli18@gmail.com> <179691860529.3307.1018969601873805501@kernel.org>
+In-Reply-To: <179691860529.3307.1018969601873805501@kernel.org>
+From: Pierpaolo Iannelli <pierpaoloiannelli18@gmail.com>
+Date: Thu, 10 Dec 2026 17:16:28 +0100
+X-Gm-Features: Aa3M54pGjjn_AHdia_9tX2-B4VtpdS2G_m2getCJaxDSSGT0PVHMvaIdBc_RFz8
+Message-ID: <CAMUy8CQ+rewE5EY_wevTjChzy-8jmaXRRwP6EYp2+F9ntt6vDg@mail.gmail.com>
+Subject: Re: [PATCH net] octeontx2-pf: Do not add headroom to XSK buffers in
+ the CN9K refill
+To: netdev-bot+sinfo@kernel.org
+Cc: Sunil Goutham <sgoutham@marvell.com>, Geetha sowjanya <gakula@marvell.com>, 
+	Ratheesh Kannoth <rkannoth@marvell.com>, Subbaraya Sundeep <sbhatta@marvell.com>, 
+	Bharat Bhushan <bbhushan2@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, 
+	Suman Ghosh <sumang@marvell.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Tina Zhang <zhang_wei@open-hieco.net>
+Hi,
 
-[ Upstream commit d430c96a291a9c2e7f9a279e8bf9ec252d18c4a9 ]
+This issue was found through manual code inspection while auditing
+AF_XDP zero-copy buffer handling across drivers (assisted by an LLM to
+cross-check the refill paths), and then verified with a userspace test
+harness running the extracted refill functions against a model of the
+NPA aura.
 
-The XSAVES malfunction described in AMD Erratum 1386 also affects certain
-Hygon Family 18h processors. Under specific conditions, XSAVES may fail to
-save XMM register state, allowing stale register values to reappear after the
-state is restored.
+Thanks,
+Pierpaolo
 
-The failure mode is documented as Erratum 1386 in "Revision Guide for AMD
-Family 19h Models 00h-0Fh Processors", Publication #56683.
 
-None of the affected processors enumerate supervisor XSAVE state components.
-XSAVEC is therefore equivalent for their enabled state components and is not
-affected by the erratum.
-
-Family 18h models 00h through 06h and model 10h are affected. Other Family 18h
-models contain the fix in hardware.
-
-For the following model and stepping combinations, the minimum microcode
-revisions containing the fix are:
-
-  Model  Stepping  Microcode
-  04h    0         0x9040000f
-  04h    1         0x9041000f
-  06h    0         0x9060000f
-  06h    1         0x9061000f
-  10h    0         0x91000004
-
-These are the only known steppings for those models.
-
-Disable XSAVES on affected processors unless a matching model and stepping
-entry identifies a sufficiently recent microcode revision containing the fix.
-This allows the x86 FPU code to use XSAVEC instead.
-
-Signed-off-by: Tina Zhang <zhang_wei@open-hieco.net>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Reviewed-by: Zhen Yang <yangzhen@hygon.cn>
-Tested-by: Qiming Deng <dengqiming@hygon.cn>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261127003818.1208038-1-zhang_wei@open-hieco.net
-[ sashal: Inlined the microcode check in init_hygon() using x86_cpu_has_min_microcode_rev() with explicit x86_cpu_desc initializers. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- arch/x86/kernel/cpu/hygon.c | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
-
-diff --git a/arch/x86/kernel/cpu/hygon.c b/arch/x86/kernel/cpu/hygon.c
-index 6d3a276cbcba4..aa67686c516bc 100644
---- a/arch/x86/kernel/cpu/hygon.c
-+++ b/arch/x86/kernel/cpu/hygon.c
-@@ -10,6 +10,7 @@
- 
- #include <asm/apic.h>
- #include <asm/cpu.h>
-+#include <asm/cpu_device_id.h>
- #include <asm/smp.h>
- #include <asm/numa.h>
- #include <asm/cacheinfo.h>
-@@ -295,10 +296,36 @@ static void early_init_hygon(struct cpuinfo_x86 *c)
- 	hygon_get_topology_early(c);
- }
- 
-+#define X86_MATCH_HYGON_MODEL_STEP_UCODE(model, step, ucode) {	\
-+	.x86_family		= 0x18,				\
-+	.x86_vendor		= X86_VENDOR_HYGON,		\
-+	.x86_model		= (model),			\
-+	.x86_stepping		= (step),			\
-+	.x86_microcode_rev	= (ucode),			\
-+}
-+
-+static const struct x86_cpu_desc erratum_1386_microcode[] = {
-+	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x04, 0x00, 0x9040000f),
-+	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x04, 0x01, 0x9041000f),
-+	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x06, 0x00, 0x9060000f),
-+	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x06, 0x01, 0x9061000f),
-+	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x10, 0x00, 0x91000004),
-+	{}
-+};
-+
- static void init_hygon(struct cpuinfo_x86 *c)
- {
- 	early_init_hygon(c);
- 
-+	/*
-+	 * Work around Erratum 1386.  The XSAVES instruction malfunctions in
-+	 * certain circumstances on affected Hygon processors. Clear the feature
-+	 * flag only on microcode revisions without the fix.
-+	 */
-+	if (c->x86 == 0x18 && (c->x86_model <= 0x06 || c->x86_model == 0x10) &&
-+	    !x86_cpu_has_min_microcode_rev(erratum_1386_microcode))
-+		clear_cpu_cap(c, X86_FEATURE_XSAVES);
-+
- 	/*
- 	 * Bit 31 in normal CPUID used for nonstandard 3DNow ID;
- 	 * 3DNow is IDd by bit 31 in extended CPUID (1*32+31) anyway
--- 
-2.53.0
-
+Il giorno gio 10 dic 2026 alle ore 17:03 <netdev-bot+sinfo@kernel.org>
+ha scritto:
+>
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
