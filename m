@@ -1,76 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912385;
-	b=WVqeSKvhj+SP1ubKZV1XomBo3Nqc+jm2uDEsczls1NWJQJ7aMrSbXtVsi2Wu6x4+azqQ
-	 J6B+nwsLFCShlTve/hX/8dzFlqMFPFFUBGrLELaPYh3QhNLLb8e0jDDxXHk3Qxr8FYSod
-	 /jDlhOdx1zW8QNxYnpwroI29uZqorAwxfX5FlAWORyiLrODhfZ/qH8zBdFkn57yhKtBWB
-	 kUw4kenPJ/fD0zZ7Z924LpbvKHbXJqEbp8zYlq0QTx3or8VJzF5y0J7+3lPn7uqjazaDl
-	 efyO3jLmLg7YbqCqHP4Ijb3rBKVZqPoCAsJwRiMUk5iPQ2xIJemZDYlkt7y/Xp7Or/Q==
+	t=1796912387;
+	b=fYlirPsdkonm52fr+HpiAYe08P3+MlkCkRNgD25pwDYOkhF5xMC+UmjB2hfMeMcdTm1o
+	 Qy9tqVjNdvVi23srVobVi23bXZMMleCTnf+NPsrLtjiIK1RYQND4BRsVBDD9YcI9WQzOz
+	 e26UZqpacuVbhvcZUcGLfKcQ5cs7EKz2xg358nWCZKVdWeWzG14ITDLLhf2iK41Nh1fUS
+	 XyB0g6ETD73I2blK08DRkLjlROWcznsREM07NmDSYAg0mSxKrAxNnENDy4mqz5mwj6+GU
+	 Al8zNYsCFKDrffTKjXk4/c7jGHruHGRXdU2IeO2Fb37ZV+SUhJQsSaOnlzPFLYexIqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912385;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=CuRCvcso8br2TgPGIaaS0CidNrQIKOlWmIzyrA6Hmi0=;
-	b=vH8Qy/037aRWPS6KGl1PhZkGBVQ6r71cQhWRDNnV0hfwk28b0eQQ0cB0yVS1TIhO3lTk
-	 jIDEeOApvWQONgWT+lmKSV8ilopTbv8qsBtAKdSjN3N+IZXlyJyDpTrNBCbK1jPB4WRem
-	 LHi+Z25Tcdv6BjjCeH/1+crGCOL57X5e1ghdHdpl70wQtXj6ho4FmYMW+32SDeWpJnXCT
-	 6Ve+2n3AcDYDCVZNO5N+SbWT3jmVdjoGZhVtbjYPhhR6rh6ycNFIO/Urb0625BI9njia9
-	 ROGJCVyOVPS4vFX8vbB7Esw+93VKG1l5hybJD3TS6FbUYk5w/FycdvnbXF80PpXd92w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912387;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Ro/Qy5mrnkuzMxcgBcnhPEw3OApCCPJbMrvVgRojPeE=;
+	b=KYenGy4Ek5dbQbcmjEw72yD8PI7bk7KaBmtMAXUAB6BC2wfMtwON/nbQn5RfxREA0sT9
+	 I+qP7ahQIewIcGUFAzp+/gveotfEKB69S4cxk3VeaPS5LLIfSJdLqeEdH1TFdKU05I2lq
+	 OjKI1mjLUjJzkryj744Dd6b8WZne1BG5JS+I8wprR/HUDyiqAcjttNWocl8WkZ7+FE22H
+	 KWHjPhVTE6ndXhckml98RWKZrLLJmVtjnYG3++ZxUn2s6u2puBvMOjV4Uq3gomXUxUgUQ
+	 YfkZbFCRBiv1wUr22oIZttlYo7ZI+ZUAeny3FPUos+UAUCTXuqoH0DSyTnQtAkeZ0TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lm8jn+k1;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EL7s21ez;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 876D9606A31D;
-	Thu, 10 Dec 2026 14:19:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 876D9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B16EB606A32E;
+	Thu, 10 Dec 2026 14:19:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lm8jn+k1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796912384; x=1828448384;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=CuRCvcso8br2TgPGIaaS0CidNrQIKOlWmIzyrA6Hmi0=;
-  b=lm8jn+k1FDch+BwvZKaKAk+XRU3EXolGWkDR2xE9JD+gyjniNZxXO4fN
-   pipp6xzkaiSNn23uKd+1klfwec48Xt7hv2aqNpGJbkAeWwMjluNKgIobz
-   EYyQBqlhZ2Dj1l65YBclBEDR4MrZTFk1VRhN/divH+P/BpLE5yv7itS+6
-   k3eh8OAzzqINsvcabja1xvrjCdM7sM1nShG90KWAkEETQHsCwW0tss+E1
-   IM9xLU6MRKSBQTlSqwxMJILHDjwr0lcAaDDOlILjyayyHpBqvakW9HbNn
-   PEhrNikF2eVOE7Kc9Lz+yzYWTE+OChJ7kNnjwrU399/meUXmAu++N3xJA
-   g==;
-X-CSE-ConnectionGUID: FpU+vohgSRSrUOHCqAN0xQ==
-X-CSE-MsgGUID: qcEi+QmCQm+3hJDo/Hxy6g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5890181"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5890181"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:19:44 -0800
-X-CSE-ConnectionGUID: xYYaIEd5SVWTaVWgYrcAsA==
-X-CSE-MsgGUID: +mlBKVrURsqEjFFo2K5dfg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="16199501"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:19:42 -0800
-Date: Thu, 10 Dec 2026 16:19:39 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Chi-Wen Weng <cwweng.linux@gmail.com>
-Cc: jic23@kernel.org, andy@kernel.org, dlechner@baylibre.com,
-	nuno.sa@analog.com, benato.denis96@gmail.com,
-	linux-iio@vger.kernel.org, cwweng@nuvoton.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] iio: trigger: Initialize pollfunc IRQ to zero
-Message-ID: <axq0-7QHohh3rn4u@ashevche-desk.local>
-References: <20261210114936.2437932-1-cwweng.linux@gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EL7s21ez
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F6861F00A04;
+	Thu, 10 Dec 2026 14:19:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796912387;
+	bh=Ro/Qy5mrnkuzMxcgBcnhPEw3OApCCPJbMrvVgRojPeE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EL7s21ezH/t1wGvLea5qX27rjyfoMuwyyt4aPh6gbLwcxY74s464iICPXFrcMiqTr
+	 3tbFfR3VGtLHQFIZafvw6xA7xYYgJNTMlVWUe7YPT+JP5wFOoWbSM3nzyfZvSxiE3m
+	 wQVzwQJzquJBPGptDGxcvisronB0/GsaKB07BVec=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Sashiko <sashiko-bot@kernel.org>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Jason Xing <kerneljasonxing@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 269/588] xsk: keep the charged page count when pinning a umem fails
+Date: Thu, 10 Dec 2026 14:35:41 +0100
+Message-ID: <20261210134039.017246052@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
+References: <20261210134031.977578958@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,37 +66,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210114936.2437932-1-cwweng.linux@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 07:49:36PM +0800, Chi-Wen Weng wrote:
-> 
-> The suspend and resume triggering helpers check whether pf->irq
-> is positive before operating on the associated IRQ.
-> 
-> However, iio_alloc_pollfunc() leaves pf->irq uninitialized until
-> the pollfunc is first attached to a trigger. Calling these helpers
-> before the first attachment may therefore operate on an invalid
-> or unrelated IRQ.
-> 
-> Initialize pf->irq to zero when allocating the pollfunc,
-> consistent with the normal detach path.
-> 
-> Fixes: 2837efdc7cef ("iio: trigger: allow devices to suspend/resume theirs associated trigger")
-> Link: https://lore.kernel.org/all/20261129001728.41b338e1@jic23-hlaptop/
-> Cc: stable@vger.kernel.org
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
-> 
+------------------
 
-No blank line in tag block.
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-> Signed-off-by: Chi-Wen Weng <cwweng@nuvoton.com>
+[ Upstream commit 1bff9e356e997676a19d3fe439a36b8c5d7668c7 ]
 
+xdp_umem_reg() charges umem->npgs pages to the user's locked_vm before
+it pins the umem. When pin_user_pages() pins fewer pages than asked,
+xdp_umem_pin_pages() overwrites umem->npgs with the pinned count so that
+xdp_umem_unpin_pages() releases only those, and xdp_umem_unaccount_pages()
+then gives back only that many. The rest of the charge is never returned.
+
+A short pin happens when the tail of the umem area is not mapped. With
+RLIMIT_MEMLOCK at 16 pages, three registrations of an 8-page area whose
+last 4 pages are unmapped leave the user able to register only 4 pages,
+for as long as the user has a process running.
+
+Unpin the pinned pages directly and leave umem->npgs as charged.
+
+Fixes: c0c77d8fb787 ("xsk: add user memory registration support sockopt")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/20260421172951.A7052C2BCB5@smtp.kernel.org/
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Acked-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Reviewed-by: Jason Xing <kerneljasonxing@gmail.com>
+Link: https://patch.msgid.link/179562059260.3381969.13546710565371160648@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ net/xdp/xdp_umem.c | 22 +++++++---------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
+
+diff --git a/net/xdp/xdp_umem.c b/net/xdp/xdp_umem.c
+index 81ffda5501078..46d14af2bab31 100644
+--- a/net/xdp/xdp_umem.c
++++ b/net/xdp/xdp_umem.c
+@@ -95,7 +95,6 @@ static int xdp_umem_pin_pages(struct xdp_umem *umem, unsigned long address)
+ {
+ 	unsigned int gup_flags = FOLL_WRITE;
+ 	long npgs;
+-	int err;
+ 
+ 	umem->pgs = kvcalloc(umem->npgs, sizeof(*umem->pgs), GFP_KERNEL | __GFP_NOWARN);
+ 	if (!umem->pgs)
+@@ -106,23 +105,16 @@ static int xdp_umem_pin_pages(struct xdp_umem *umem, unsigned long address)
+ 			      gup_flags | FOLL_LONGTERM, &umem->pgs[0]);
+ 	mmap_read_unlock(current->mm);
+ 
+-	if (npgs != umem->npgs) {
+-		if (npgs >= 0) {
+-			umem->npgs = npgs;
+-			err = -ENOMEM;
+-			goto out_pin;
+-		}
+-		err = npgs;
+-		goto out_pgs;
+-	}
+-	return 0;
++	if (npgs == umem->npgs)
++		return 0;
++
++	if (npgs > 0)
++		unpin_user_pages(umem->pgs, npgs);
+ 
+-out_pin:
+-	xdp_umem_unpin_pages(umem);
+-out_pgs:
+ 	kvfree(umem->pgs);
+ 	umem->pgs = NULL;
+-	return err;
++
++	return npgs < 0 ? npgs : -ENOMEM;
+ }
+ 
+ static int xdp_umem_account_pages(struct xdp_umem *umem)
 -- 
-With Best Regards,
-Andy Shevchenko
+2.53.0
+
 
 
