@@ -1,67 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935936;
-	b=pyYHY/JbSSlkrXQNVcQCwz5tJNScdNXAPnGWc/Z5ECdtuFsscOYJQC71c3O7KJjySLft
-	 uSAodbVkngmCG/VGmqGz5R6D2KB4o8q5QcJe7KrezmqZOOM6fTYJjsv+9ws4fIQui9drF
-	 9H8PxGnv95aiSBTroKG5lJWxtlI34byJLPOfbJqd5l01tS60XAJMBr/3F7K6i+XISYnnP
-	 QljbNDPy9LUZeuBtMkhEryX4HiIfV27F7LPNzeHV7MC7RxLLZVAgux1tvm//yu6ewDDN7
-	 5DRmuvSAOhuntfKQOe9fBNKSYkS4R8bl4/v1uUuRyUArnc8l2tA6LbtuR6Ya7RT2fVQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935936;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YqKdbnIYpQZd+FvA8Ow5wuIPpUufKf/1ZI6juFYbRb4=;
-	b=ECJ2OTjx9zDWwQje6c41WmmmSW+z4UBWIcWEROwv1BKIwu2GPwSQSEvVgqFYjfj2vdv8
-	 zY/CvgZPuyUcM+p8iHM+sTXPkyBBrV/kterXLnss4C953b+KQTPisnMa7JSiQnLPMrDoL
-	 E8YvlwoIJrT6/HhsUYlx/SFbVdv3cH1+AoXBOjSyO1lsa5veqSYNE1LsVqQuZvf747ytf
-	 oiXi8uyyLijZM/dWc4B+Aku2wMUvsQQPp4DHTuG19bncPOqB++C62ZfpNLccIJAf8fA7J
-	 0j+YajKtJLRWYrHBlN+gzTofPCHJJy3QjHRSlOsPzMEO56Pmx0VGHtpxHAtQbNx+csQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=manguebit.org;
-	spf=pass smtp.mailfrom=manguebit.org;
-	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=YBmQPsSl;
-	arc=none smtp.remote-ip=143.255.12.172
-Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796936322;
+	b=sfpLsePuY922LfCEWTG0L2LsiwaE18YuA05ZeJaxW0sT8GK6mawwJN0hTTayfliVQFmj
+	 23+7mAWr7IXiW16zrqWk4PrXj5OH1JEr2ipuLhOB32PglFrhHOrq6JfiTy6xjU2+CbDsA
+	 gCOkA/emCnXcvAFy3d7YuFC/M0H5syxMrT9jg4AFzxpz3PsEpbvOpv8wItd6az4XcUiO1
+	 gNvr3PWXAJJ8XJa3wX5n+zZ+kqZqwAVEo/3/dtTCcfrgHP5qeTZOlGRta0WE+jkzNaI0+
+	 p0m2lSSYJBe6Z6AyD+C8YeqToF3Fijo3h4v98glurdMLST10XFvRgneOMoJmCY0WUEA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936322;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=EC0u9sCMprDe77Fb2IQucTlfqeHRFf/jkixQ94jlSgg=;
+	b=qpOQWIotg1bxKGA53D6KfIYFutR//oXPbdpCllRD+uK1X270qjZsdxSZ93nPXu/VQfGN
+	 ONVm+olowZ7dsrM+ZdA/pdneY7Jyw656xnTc9+68rNB9rXKhlhwdJCYhxi7vkeXInben8
+	 MerBeOrCoRd4UoaSuOwWKJG3NTEP+cUMV+4I6CS5TVlj/MnVidiZNc45tuOz9ZA8PMp3/
+	 SiQSROqUS6Yt2vUrcP7v/O+Gkb7B9v/FwA4cT2RaqkzWVuuy3LSWgSzLUZ+wY7r8AsgCa
+	 ggV3XAQocyNM9WxdOfcwkmjo/vdPSzp3IKWRjiW9DlPNc0DO6odsHUUs0xW6e9uYSzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JCgXYLt8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 370AD606A31A;
+	Thu, 10 Dec 2026 20:58:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JCgXYLt8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796936322;
+	b=XoDhAJ3TGM6WtUszYbCw99V7Msc4KA5rRudkp6VyrmBBP15xNP6V+2V8y1TdZcZOvRIu
+	 K3mIN3UisefBZ8RjWpQL1jTN+b9gIYgPkmWVUtAFe4jBs66B4leMJm89iMyFI6TLaWnkQ
+	 BchkS20gp20peHJJ/lgKVZShkPEsMpgH7wzEjqWl100pD5OtZSwhTBVbeJr3n8UfUZ6J2
+	 MuObvN9A6fxk+Mg++mtzPT5cTIQParKTT/Q+MRtAeXav7NsnyNmUg4hANZIZgZvTbV1Hg
+	 jGnYgC7NFPFDja4Ja9UWSe/xjfbYl5IJv7SnrjzQWUNdWgKjmb76m5lx/1sqc4QcYOQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796936322;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=EC0u9sCMprDe77Fb2IQucTlfqeHRFf/jkixQ94jlSgg=;
+	b=HpheEBvvNZpaeO71HSk4fOExCRqLgt0t+S2GxAi5kOOURG5lMj+t4wyUcTDRsokjh19G
+	 ZuRrMmuA8rqHkhqVusIi/njsjb7jPiWd8Qabe/4FZym1q47cGxNOWdYHEboJehWl4Fvcv
+	 5fKf9V+z3fl3KWvbPKloAHuAePEEqrfhfakmw5u/qoun0cHdah9R4VT14VSqKiciUg/P6
+	 pHwjYHyVDUpGqPvpiHeZjUxraQfBPAFxjGl/lnbpyfeKxlSUSvJfcTQfx3sgKyE+EmqYU
+	 pNa4qAisALhJVjJRowqEdg0dZ6cErdsQOkKN29xKyXR9EoTjRB0EHZC7fE6GHcev4BQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A90C9606A327;
-	Thu, 10 Dec 2026 20:52:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A90C9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=YBmQPsSl
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=manguebit.org; s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Content-Type:Reply-To:
-	Content-ID:Content-Description;
-	bh=YqKdbnIYpQZd+FvA8Ow5wuIPpUufKf/1ZI6juFYbRb4=; b=YBmQPsSlj8UP9EXm2ej4hTTrhk
-	gkzK4rqx4f7/SKKwXa2JvGGinIATVZ5TL2yGs9p15NFO3MCXn+uqxTiLmK6R06vsfaUkZCuefWWTY
-	ae05fUPfv7MJ+iD15p+JicsGSAbk6ESRoKGtWFS64PQxLZ4fvMjkuYTt8YK880d2+GLYpBmcntJdl
-	fc2jyECrHd+poFmxfiZDVQiKGBR/TSNt8tsY+qWTa++rbb+t/HEtkGs4mKP7CLXKtwgi3DeUOepbN
-	swMjUJXZ9fKRPqbS1gyqfSx0WMK7fnRpSn7Gf/P7Rl52gN1ryVpBQEAHaPZNMXQFrv5fdMje3mdGl
-	5ZgAZonw==;
-Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
-	id 1xbl7V-00000000BET-04qk;
-	Thu, 10 Dec 2026 17:52:05 -0300
-From: Paulo Alcantara <pc@manguebit.org>
-To: linux-cifs@vger.kernel.org
-Cc: David Howells <dhowells@redhat.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Rob Swindell <rob@synchro.net>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 1/5] smb: client: send non-cached strict writes directly to the server
-Date: Thu, 10 Dec 2026 17:52:00 -0300
-Message-ID: <20261210205204.811155-2-pc@manguebit.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210205204.811155-1-pc@manguebit.org>
-References: <20261210205204.811155-1-pc@manguebit.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 8C3AC1F0092B;
+	Thu, 10 Dec 2026 20:58:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796936322;
+	bh=EC0u9sCMprDe77Fb2IQucTlfqeHRFf/jkixQ94jlSgg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=JCgXYLt8Dixs8MlY1RNE/xGyRDuKaDqUtX0sSfwYWrV8dtV+UfKzxPicI0WXRgION
+	 DUZyaCjwI/9SzKTze/sfq+Xr9qOf6suZjhJSDIrXfweSPJzF1bz8Mr2zTcm/+kftl6
+	 BqHYV8apBZqPbBgcKaAL+lpY/4YBgjjUDc3X0e+RlYh0WqGNHYCTF/Uh43j9U2nkiT
+	 C+rWEqp+Hm3Gbf2QFtTnYJgpcAfCP4LrujBdqvFQi9Ja7fxjagp/nXfOoVxws6LliY
+	 Iu30GoF9/OsBd15OaHJt4zWWHqJ4PPWRsD/s0Dfcqv276Kg10zi/WeJV0JIo/iZEPt
+	 K+UDI7oKA+WtQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DC493522F1;
+	Thu, 10 Dec 2026 20:58:40 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Subject: [PATCH 0/5] ntfs: compressed write fixes
+Date: Thu, 10 Dec 2026 21:58:38 +0100
+Message-Id: <20261210-b4-ntfs-compress-fix-v1-0-e47c6b90a93d@proton.me>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,57 +83,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMTQrCMBBGr1Jm7WAnlga8irhI4sRGMJVMKoXSu
+ zupy/f9vA2ES2KBa7dB4W+SNGcFOnUQJpefjOmhDKY3I5Eh9APmGgXD/P4UFsGYVjQ8RrL2MvT
+ Ggl610fjQ3u5/lsW/ONTmagvvhNEXl8PUoqY8H97Ma4V9/wF5x0rwmQAAAA==
+X-Change-ID: 20261121-b4-ntfs-compress-fix-2e6f17734027
+To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Baolin Liu <liubaolin12138@163.com>
+Cc: ntfs@lists.linux.dev, stable@vger.kernel.org, 
+ Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2287;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=T2okxp8MvA+rq+KPMAjOuhVplIYE7Nh2JKvjo0WF53U=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmxpoXp1w4Y9j38WKrXfTNfaMO/Nvh8O1zyLVV9vjajYk
+ HJ+m6hlRykLgxgXg6yYIkvH/xshPiHfPi2L0+qDmcPKBDKEgYtTACbi58LwV6Bb+NGeIwnMx1Jm
+ PPbccDAi/X350eP/xeV+rL14h1+yPojhf84Jz4tXU27W3zjZVdD8ldHOakZRqZBCyYaDH9S2ntZ
+ fxQgA
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
 
-Since the switch to netfslib, cifs_strict_writev() writes through the
-page cache when the inode has no write oplock or lease, although the
-comment above it still says the data must go to the server exactly as
-written.  Writes to different parts of a folio then get merged or force
-a flush of other dirty data, and writeback sends that data through any
-open handle.  With mandatory byte-range locks held through other
-handles, the server rejects those writes, so pwrite() and fsync() fail
-with EIO or EACCES, and the dirty data is lost.
+Writing to a compressed file on a volume whose free space is fragmented
+overwrote other files, directory index blocks and MFT records:
+ntfs_write_cb() asked for one contiguous run, got a shorter one, and
+still wrote the whole compression block there (patch 1). Testing
+it found two more bugs: files could not be created in a compressed
+directory (patch 2), and an extending write read the pages past
+the initialized size out of the compressed data and failed with -EIO
+(patch 3).
 
-Use netfs_unbuffered_write_iter(), as before the switch, and keep
-syncing O_SYNC and O_DSYNC writes.  Issue it on a synchronous copy of
-the kiocb, so that aio and io_uring writes also complete before the sync
-and the cache invalidation.
+Patches 4 and 5 fix the accounting and the error path
+of ntfs_write_cb(). Compressed writes allocated as if they consumed
+a delayed allocation reservation, which dropped other files'
+reservations and let their writeback fail with -ENOSPC. A failure after
+the old compression block was punched lost the block.
 
-Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
-Reported-by: Rob Swindell <rob@synchro.net>
-Closes: https://lore.kernel.org/linux-cifs/7a4fe014-a4c8-469c-83bf-17f3b8669920@synchro.net/
-Cc: stable@vger.kernel.org
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+The reproducers are in https://github.com/xerrni/linux-ntfs:
+tests/ntfs_compressed_frag_write.sh, tests/ntfs_compressed_dir.sh,
+tests/ntfs_compressed_stages.sh and
+tests/ntfs_compressed_write_errors.sh.
+
+They fail on ntfs-next. With this series all four pass on a kernel with
+KASAN, lockdep and UBSAN, with 512-byte and 4 KiB clusters. They cover
+the fragmented-volume write (kernel driver alone, and appending
+to a file ntfs-3g created), operations in a compressed directory,
+a buffered write that holds the free space next to a compressed write,
+and allocation failures injected with fail-nth at every fault site
+of a compressed overwrite. The files read back intact in ntfs, ntfs-3g
+and ntfs3, and ntfsck -n reports no errors.
+
 ---
- fs/smb/client/file.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Ernest Borowski (5):
+      ntfs: allocate and write a compression block run by run
+      ntfs: allow index root resizes in compressed directories
+      ntfs: read pages past the initialized size of a compressed file as zeroes
+      ntfs: do not consume delalloc reservations for compressed writes
+      ntfs: keep the old compression block until the new one is in place
 
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index e7ed1ad58f37..3ccf7716eec4 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -3608,6 +3608,7 @@ cifs_strict_writev(struct kiocb *iocb, struct iov_iter *from)
- 	struct cifsFileInfo *cfile = (struct cifsFileInfo *)
- 						iocb->ki_filp->private_data;
- 	struct cifs_tcon *tcon = tlink_tcon(cfile->tlink);
-+	struct kiocb sync_iocb;
- 	ssize_t written;
- 
- 	written = cifs_get_writer(cinode);
-@@ -3631,8 +3632,12 @@ cifs_strict_writev(struct kiocb *iocb, struct iov_iter *from)
- 	 * affected pages because it may cause a error with mandatory locks on
- 	 * these pages but not on the region from pos to ppos+len-1.
- 	 */
--	written = netfs_file_write_iter(iocb, from);
-+	kiocb_clone(&sync_iocb, iocb, iocb->ki_filp);
-+	written = netfs_unbuffered_write_iter(&sync_iocb, from);
-+	iocb->ki_pos = sync_iocb.ki_pos;
- 	cifs_update_i_blocks_after_write(iocb, written);
-+	if (written > 0)
-+		written = generic_write_sync(iocb, written);
- 	if (CIFS_CACHE_READ(cinode)) {
- 		/*
- 		 * We have read level caching and we have just sent a write
--- 
-2.56.1
+ fs/ntfs/attrib.c   |  10 ++-
+ fs/ntfs/compress.c | 256 ++++++++++++++++++++++++++++++++++++++++++-----------
+ 2 files changed, 210 insertions(+), 56 deletions(-)
+---
+base-commit: 4c99144c5e44ef57c3f620b0e0451f6e61780800
+change-id: 20261121-b4-ntfs-compress-fix-2e6f17734027
+
+Best regards,
+--  
+Ernest Borowski <ernest.borowski.git@proton.me>
+
 
