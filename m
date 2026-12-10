@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920615;
-	b=178jjxIs6Ke6lp4KEALRfARmDIkX0Om8eeUvDaevI2rITPLZSYZYRLgYFwEA5Kc3+43r
-	 Z2ED0rUE4tjNxdwhOB8ig5aRW2QUEI5jShhWflBcRw8ImfxXD3m7AiWDWLRkK5FIG8cWT
-	 +BNiwU4eJLwxGRswgMaOy75I2HIYQ3o7s32uKAAajZmTtZRjUDWzUEKm+UKyySs7M9kHi
-	 nq9C4ZNkli4gq8d1y9cXvO5zAFYOHOtPuBV2dYayiVGK5ImklEJ/33dLjI6AKWK0aa0lk
-	 xl3VQ+mBC3IcBYNeWLMZhKTWLkfOZtREhQlTVWloYvNbaD/Ikf4+v7VuAETzJGn1OMQ==
+	t=1796920627;
+	b=u2miZMMwXUq6a+eJtX+RXVKdfTZgEcPF0tJORvH0IiujO37xYKE9uGN7H5ZQqFXPHTux
+	 a6mvGS1ogYZaWGZCQ83Mv8j0MlP+gugYpV1xGVIdlHHL2mtD6zARX3sXo9355QDCSRzYT
+	 s1SoJFtI19XbNd0kN5USBveH0uUPnSlRZMEknXA4seSX2WomOxkYUlETTobCQzBXxPBrf
+	 /dhI2ebK0F+K3kONd/ZeNsnZuZfMj+WNGHCIYRyWxM8tQbpjKtZoByp0+uxQMxWsvM6SX
+	 BpLHvPeOqVIiCHp9RnxLhOEZx+TQCs2R1f740tkU/IqS8mO+z3+tSEGcRekhiDP9yaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920627;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=t9sVfwUcxPod9Ej7ANEmttNzn6nL7l1nxZBh9Dv2vss=;
-	b=FMwUbhV+FragJGf1Hsp6qhEBN+SIN6c3iTIgJoJfznzG7gGCraNSYPDq3m7ddfRoGfSU
-	 k6B1hQq+Q/MTjKW011MVDNWLsuMsEqcefOn0T3+Iu1G0oF1gbhMAwlOBu8zQuTiwbBGG2
-	 ltDEHuKLuADVl3+kBWmMF5OH6zOJkgera2POw8AGkKQuZ9xwO2tZNZvzsqQBgmDV0slUp
-	 5XxZQUwpRIL5w2F5pv3KgmC1eKbszBvgZ/PWOQYrvTjF3vOvn5c3axTI4AsMsnP4VTrcG
-	 +vOUZkTrIiZRPrmDsoeKwAjDlK+WsnSFhVd4i7r4Vm1elurqUtjIjXSmxJNL8ila9gA==
+	bh=OVMqmWz061pIxKYSJRWNDDMV3wyfX65o02KldbfCP2Y=;
+	b=2yMPVsUgNK5YQzCRQVtbzF1wIHkIguSVewVJZjzxcN+Nsxmggn+6Xt37wNadOGjjDi/P
+	 6K7ofUMul8fd/uNBQSOBmkyXH0ovx0/uVfvzwm/3NqFtmqiWA5Y8YgFQ5PATdqiA8eXxR
+	 IReGQRzZqp9jprelY4w0YMs9YXcHS/M590YsBNyNeUddYizmVIZO+Q2yElfX6xE/wijmp
+	 OKb8JA/k8AFI5K0s06gDXkSGqqf8sP8psOGPK9EMT0auGDYC4brS0hxsdq1Yi53AwHUWm
+	 KiBRxIYK9L89QqjXMljYgDwqTdUY14aL1LhtjKWJJG1QYQbz/uoDynHjyltE6lXunpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVTelFif;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCvNRRfL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E6A606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C08B6606A329
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:37:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVTelFif
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D09611F0092B;
-	Thu, 10 Dec 2026 16:36:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCvNRRfL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1BFA1F0092B;
+	Thu, 10 Dec 2026 16:37:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920614;
-	bh=t9sVfwUcxPod9Ej7ANEmttNzn6nL7l1nxZBh9Dv2vss=;
+	s=k20260515; t=1796920627;
+	bh=OVMqmWz061pIxKYSJRWNDDMV3wyfX65o02KldbfCP2Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aVTelFifIzUNdsn0W8+2J/uyHHKXEXG707R60Bqop46vRMT8zmdUAPYiixpiVSw6G
-	 Wt0gUFGlky7Xqn0bizLypcFfdlWws3W2R9MLJ0Z7AnFou18W3W1yDGc6vVoxoBKg78
-	 LD1Njgz2L8rq0v/NuhseQjOXjlvAt5nOwvJq5wKI+O4xBC90SHibKPnj1ADDxV3MaD
-	 cLDAxkXK6FOGCo1Rf5+7LLWI0cBjybxjYhfsQdHZBm9zqp0xOR8w7DYPpM7yJSRpuk
-	 fGwIe2Em4+G5iwCvuYQVayDuWzoTrxksptZ71ec+Gvc+Nm81FUdb6gIeIU09XTRfTu
-	 kZQEKAIF4CkVg==
+	b=kCvNRRfLlaSN5A7Ko46aV0pwSK2y+IhKiIHZ6iJgWbhPmyoQCE2DQlkLL0+5mPoIy
+	 nj/Pd63VVFGvjX+HOfLtKNEQAD/7MamxoYYV5XrvNAust15UfHb/KzOGzKlw2W6GNl
+	 AMBTLsWMwxkOa3vgUL/obQQgQ6OMuZPJaBljIV0f423DoS/j30foQ0PAvKw6dZEILx
+	 8Upb7RoVDtS657oQju9KYpWhlxGwZHj9piCoUVHxZpiyx2tkkrsZJO626Y0t9inXGd
+	 V/cqLPQqf3Nm43VrL8EfgK/lrSILig+17QBNVo2Pn5cRGZTpMNDEOYFG6E2uJs8p+p
+	 Zx+XkU2wMe+Rw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Dominik Maier <dmnk@google.com>,
-	Kalpan Jani <kalpan.jani@mpiricsoftware.com>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] mptcp: gate diag sequence counters on CAP_NET_ADMIN
-Date: Thu, 10 Dec 2026 11:36:52 -0500
-Message-ID: <20261210163619.3826463-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] mptcp: push queued data on subflows falling back at the handshake
+Date: Thu, 10 Dec 2026 11:37:05 -0500
+Message-ID: <20261210163648.3825732-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121001-whisking-clique-b733@gregkh>
-References: <2026121001-whisking-clique-b733@gregkh>
+In-Reply-To: <2026121036-countless-wired-0626@gregkh>
+References: <2026121036-countless-wired-0626@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,100 +61,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Dominik Maier <dmnk@google.com>
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 
-[ Upstream commit 7ed616970b652ae76d99a01b468588e491021648 ]
+[ Upstream commit 595b7d49d4f1295a2be554d1048d6b5cff8d81a4 ]
 
-In net/mptcp/diag.c, subflow_get_info() restricts MPTCP sequence-related
-subflow attributes (rel_write_seq, map_seq, map_subflow_seq, ssn_offset)
-to callers holding CAP_NET_ADMIN in the network namespace.
+With TCP Fast Open, the data written by an MPTCP server before the 3rd
+ACK is not sent when this ACK arrives without MPTCP options, but only
+when another event triggers a push, e.g. new data from the peer.
 
-However, mptcp_diag_get_info() unconditionally exports mptcpi_write_seq,
-mptcpi_snd_una, and mptcpi_rcv_nxt via INET_DIAG_INFO because
-.idiag_get_info does not receive the caller's net_admin status. Any
-unprivileged local user can therefore dump or query cross-UID MPTCP
-sockets by token via SOCK_DIAG_BY_FAMILY and read live 64-bit MPTCP Data
-Sequence Numbers.
+The previous commit pushes this data when the third ACK, with the
+MP_CAPABLE option, makes a passive TFO subflow fully established. If
+this ACK has no MPTCP options, e.g. because a middlebox removed them,
+check_fully_established() falls back to TCP, and returns before this
+push. The fallback case of mptcp_incoming_options(), which pushes the
+pending data, is only reached with the next packets.
 
-Emit INET_DIAG_INFO from an .idiag_get_aux callback in mptcp_diag (which
-already receives net_admin from inet_sk_diag_fill(), while msk never
-sets icsk_ca_ops so netlink attribute ordering is unchanged) and zero
-mptcpi_write_seq, mptcpi_snd_una, and mptcpi_rcv_nxt when !net_admin.
-getsockopt(SOL_MPTCP, MPTCP_INFO) for the socket owner and token-based
-lookup in mptcp_diag_dump_one() remain unchanged.
+The fix used here is to push the pending data after this fallback too.
+Not only for the passive TFO subflows: data can also be pending on the
+client side, when the first ACK from the server has no MPTCP options,
+e.g. if the window announced by the SYN+ACK was too small for it. Same
+here, this data was then only sent when another event triggered a push.
 
-This issue was discovered with an AI-assisted code review tool (ARTIST)
-and reproduced in QEMU/KVM on an unmodified v7.4-rc3 kernel without
-kernel modifications or error injection.
+This issue has been found by an AI code review agent (Clashiko), while
+reviewing an earlier version of the previous commit. It has been
+reproduced with a new Packetdrill test, where the MPTCP options are
+removed from the third ACK. Without this patch, and before the earlier
+commit "mptcp: arm the rtx timer if a push leaves data behind", this
+data was not sent:
 
-Fixes: ac3b45f60954 ("mptcp: add MPTCP socket diag interface")
+  server-tfo-fallback-write-before-3rd-ack.pkt:26: error handling packet: Timed out waiting for packet
+
+Since this earlier commit, this data is sent, but only when the MPTCP
+retransmission timer fires, here after one second, as the test increases
+its interval:
+
+  server-tfo-fallback-write-before-3rd-ack.pkt:26: error handling packet: timing error: expected outbound packet at 0.235869 sec but happened at 1.144189 sec; tolerance 0.100000 sec
+
+The client side case has been reported by Sashiko, while reviewing an
+earlier version of this commit, and confirmed with another new
+Packetdrill test, where the client writes more data than the window of
+the SYN+ACK, before an ACK without MPTCP options. Without this patch:
+
+  v1_connect_fallback_pending_data.pkt:30: error handling packet: timing error: expected outbound packet at 0.251394 sec but happened at 1.195904 sec; tolerance 0.100000 sec
+
+Two Fixes tags: the passive TFO case comes from the first commit, and
+the client side one from the second one.
+
+Fixes: 36b122baf6a8 ("mptcp: add subflow_v(4,6)_send_synack()")
+Fixes: 6f8a612a33e4 ("mptcp: keep track of advertised windows right edge")
 Cc: stable@vger.kernel.org
-Signed-off-by: Dominik Maier <dmnk@google.com>
-Tested-by: Kalpan Jani <kalpan.jani@mpiricsoftware.com>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261119192159.2646113-1-dmnk@google.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Omitted the backlog_len access change because idiag_rqueue already uses only sk_rmem_alloc_get(sk). ]
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261116-net-mptcp-misc-fixes-7-4-rc4-v1-5-bf7656de653e@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Inserted the upstream lines immediately after the existing pr_fallback(msk) call in check_fully_established(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mptcp/mptcp_diag.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ net/mptcp/options.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/net/mptcp/mptcp_diag.c b/net/mptcp/mptcp_diag.c
-index 0566dd793810a..4763933742096 100644
---- a/net/mptcp/mptcp_diag.c
-+++ b/net/mptcp/mptcp_diag.c
-@@ -200,7 +200,6 @@ static void mptcp_diag_get_info(struct sock *sk, struct inet_diag_msg *r,
- 				void *_info)
- {
- 	struct mptcp_sock *msk = mptcp_sk(sk);
--	struct mptcp_info *info = _info;
- 
- 	r->idiag_rqueue = sk_rmem_alloc_get(sk);
- 	r->idiag_wqueue = sk_wmem_alloc_get(sk);
-@@ -216,11 +215,29 @@ static void mptcp_diag_get_info(struct sock *sk, struct inet_diag_msg *r,
- 			r->idiag_wqueue = READ_ONCE(lsk->sk_max_ack_backlog);
+diff --git a/net/mptcp/options.c b/net/mptcp/options.c
+index 2fd4d37f5f03d..a2ebfaf453c39 100644
+--- a/net/mptcp/options.c
++++ b/net/mptcp/options.c
+@@ -1053,6 +1053,10 @@ static bool check_fully_established(struct mptcp_sock *msk, struct sock *ssk,
+ 			goto reset;
  		}
+ 		pr_fallback(msk);
++		/* this ACK will not reach the fallback path: push from here */
++		mptcp_data_lock(sk);
++		__mptcp_check_push(sk, ssk);
++		mptcp_data_unlock(sk);
+ 		return false;
  	}
-+}
  
--	if (!info)
--		return;
-+static int mptcp_diag_get_aux(struct sock *sk, bool net_admin,
-+			      struct sk_buff *skb)
-+{
-+	struct mptcp_sock *msk = mptcp_sk(sk);
-+	struct mptcp_info *info;
-+	struct nlattr *attr;
- 
-+	attr = nla_reserve_64bit(skb, INET_DIAG_INFO,
-+				 sizeof(struct mptcp_info), INET_DIAG_PAD);
-+	if (!attr)
-+		return -EMSGSIZE;
-+
-+	info = nla_data(attr);
- 	mptcp_diag_fill_info(msk, info);
-+	/* Only export seq related counters to user with CAP_NET_ADMIN */
-+	if (!net_admin) {
-+		info->mptcpi_write_seq = 0;
-+		info->mptcpi_snd_una = 0;
-+		info->mptcpi_rcv_nxt = 0;
-+	}
-+	return 0;
- }
- 
- static const struct inet_diag_handler mptcp_diag_handler = {
-@@ -228,8 +245,9 @@ static const struct inet_diag_handler mptcp_diag_handler = {
- 	.dump		 = mptcp_diag_dump,
- 	.dump_one	 = mptcp_diag_dump_one,
- 	.idiag_get_info  = mptcp_diag_get_info,
-+	.idiag_get_aux	 = mptcp_diag_get_aux,
- 	.idiag_type	 = IPPROTO_MPTCP,
--	.idiag_info_size = sizeof(struct mptcp_info),
-+	.idiag_info_size = 0,
- };
- 
- static int __init mptcp_diag_init(void)
 -- 
 2.53.0
 
