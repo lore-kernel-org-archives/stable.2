@@ -1,47 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895647;
-	b=Jcj0NYo/J2b7MxDLsyogLr6kzuVAzCcBxHIiB9t5CxiwS8J7C1og5ZAwPbflx99hKbQv
-	 JHDUScmCJd5wx5pd0ZqeW5jNWpOIkRauQ8mnYMEIwQZ/rUOIa4midOxoe2MOrbrLmNl2R
-	 xt3F6jeYeI+c11xDTD5RSNdKFoQQ5x+kHv368OpLazJKWdUB6H/T/zfmUE7uefHV0Qu5N
-	 X5sw5HIY/yTMrsr2QojwX1Nx62Agh20Wu5Iesk6uLceDjG8dsBSVcDVln/0zlTtwdnavp
-	 yYUUh3gRB4n97+qaOjjHJuu9V1BvufWq7DltPwU1C0dbi0kDDdDuP4L8rhuE9URBfqQ==
+	t=1796895652;
+	b=Y0F2eISNRCBAjFo0rcp2j0ZP2dgkwrd75a6D6ci/W9AsbjtaGdouPA+A4vvKlMyHP6pT
+	 NLyPWIAhEWy2+fcG8QYlF6KqX6ChSGmDXCdFoYOy+DIVVOQ5fw6Av/Kk81XZqZk/P9xee
+	 nsVPuyo7XdcgcDm2kcW1L278NnEgW7GKkm0ipQi7BlxtuEzn1jQZRApjReXhLzN8l0ULk
+	 w6U81d2CS53U4gOq/0Y6Dc6e4e5WnM5FrG1zy/TZUYm36+JuDz1XdcIIOpClwFCEgAZXX
+	 6s0iEvrG2YG1ROMBE50WoNB5a7Ic/TrCo4h0w13FmfI15KSPNO/+b8Z+EwOF2J7sNyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895647;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=EA4gU8SmdVebi1flnNHrLyhEe2DF9ohenA/P16bkesU=;
-	b=xeQhfsLG8WaxN267lcasHOd1tS4n0UEdgNulNo7CQjtHj+R/MnzbVmqtLwjbmbDF8bmQ
-	 dSux/eO1zgNuzIfGL5k8IzajIbdGv0tlgsaBw1O82ywubwkZpDN2v5gLJhgN8hkCidxJw
-	 VOP6EBZCOeSJyaM6ulB6Qoyz28ZX/peJxAi4Fhw/gyxeMVSI0XBcmfEkUsWE6rysQme9s
-	 ViR8SbO2YFJuXCgkxql79CnUz3KBdDbR2jE5dqfYg8Tu6Y0wY1geRMMWRNwzQMARcHs9c
-	 tpHMmsIOGap0lBXWJApVaZT3Ukk7z+512R0VdCPy1fhmf/FnNUnWj1AbXmagp5g7CGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895652;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=S/0G69RA9Xr3s+FlA63r1B1xj6bqSjE2LzNeT/M7K7A=;
+	b=bCYTHb2MloC+rJBu6sYY1XhozdwqHz6Tz61D/vLoizcZnY7jvKJ18Jc08aEBsDf5yMIP
+	 w/uranFYhNniHTfiJa9nfixW8eFl55rJ02Frg2eTJUnKx9vjelusJ9Re/1Ew0IyDx/lcn
+	 z38mwg+/HeaUkNc4NoeJPn5FGCSoEX0G1lsUCj5yn5MBGy2Fb4z1klMUS8UkYr207RCGG
+	 mpxJ8ZyTNkVeTwYV27v+o6HRrtqkHLDYe/nRHjsFvr5V+GmHvfpfEZE0EdkkpZWLFQfT2
+	 RwnXCDrqQRbmutBATIwxiKUfVfbOI1ngxW69h2MTWU9KDne8c4Jo3Gkj6kaGcGpSigQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fd+qIH+T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzuS6bxc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63AF9606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:40:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E7825606A31A;
+	Thu, 10 Dec 2026 09:40:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fd+qIH+T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D2D81F0092B;
-	Thu, 10 Dec 2026 09:40:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796895647;
-	bh=EA4gU8SmdVebi1flnNHrLyhEe2DF9ohenA/P16bkesU=;
-	h=Subject:To:Cc:From:Date;
-	b=fd+qIH+ToItkjRJTHZneZAsFCKcAcSnBqNf/UnnJjb/OMJTdRXAshmOVYCdP4ABBo
-	 xLVf2XOJIjdVaap0+0Z1PBeI2MphTknFTZA11YzhRLyHtyARflTWOkATy7/DZVYt6Z
-	 X/DV9Ikn6kj7M85BdyWEf1wfBMfFtVvTkke9RpSg=
-Subject: FAILED: patch "[PATCH] mm: report all-zero cachestat for DAX mappings" failed to apply to 6.12-stable tree
-To: bsdhenrymartin@gmail.com,akpm@linux-foundation.org,hannes@cmpxchg.org,jack@suse.cz,nphamcs@gmail.com,stable@vger.kernel.org,willy@infradead.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 10:40:44 +0100
-Message-ID: <2026121044-array-confident-8eee@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzuS6bxc
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8E4201F0092B;
+	Thu, 10 Dec 2026 09:40:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796895651;
+	bh=S/0G69RA9Xr3s+FlA63r1B1xj6bqSjE2LzNeT/M7K7A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XzuS6bxcXitnwe7Ch/gIoZUCJLxoR6yMY7YwyRr4vhCStnHGyv9fMnsZb4QI0AVhr
+	 /fOU+SBsAqTVIRmuA0ND2KaLh3HdxfMFd5eIHg5TP8stcnO2eGrz7eaMTNLfjo0iFU
+	 4uQBhG74TzVmQAWNd1Mh8xpp/9dySq/LluLOKLeGHKcS2Ci7VvgxWZZY8AeKAF8Z2b
+	 DbGbLsUJF9ziEPtFY1cQ9j+Z4doOGq381IEY3uxtZNARgfgpF2NjLEwXFUgn6ct0To
+	 kZ6cNemBceRfHDClShlNA/TygF3ggn3cwnoC6GOb5smUXt0XD3dSItOkNRWParl4XE
+	 eIr36xppiFTTg==
+Date: Thu, 10 Dec 2026 10:40:47 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Cc: Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>, 
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: Re: [PATCH] gpio: viperboard: implement .get_direction()
+Message-ID: <vh3pxpunsafa5ohn5ehfxcroh7pkykonpca5kwqaluumyz76j3@o5t6luplzgsc>
+References: <20261205165253.4264-1-25031212351@stu.xidian.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,98 +57,33 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205165253.4264-1-25031212351@stu.xidian.edu.cn>
 
+On Sun, Dec 06, 2026 at 12:52:53AM +0800, YuanZhe Liu wrote:
+> The GPIO core warns in gpiochip_get_direction() when a user reads the
+> direction of an exported line and the chip does not provide the
+> .get_direction() callback:
+> 
+>   WARNING: CPU: 0 PID: 3996 at drivers/gpio/gpiolib.c:431
+>   gpiochip_get_direction
+>   gpiod_get_direction
+>   direction_show
+>   dev_attr_show
+>   sysfs_kf_seq_show
+> 
+> Reading the direction of an exported line is a normal operation, so it
+> must not emit a warning.
+> 
+> The viperboard driver already tracks the direction of every line in the
+> gpioa_out and gpiob_out bitmaps and its get() callbacks use them to tell
+> input from output lines. Report the tracked direction through
+> .get_direction() for both chips.
+> 
 
-The patch below does not apply to the 6.12-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Please see https://lore.kernel.org/all/20261210-gpio-get-dir-no-warn-v1-1-82d74988ee1f@oss.qualcomm.com/
 
-To reproduce the conflict and resubmit, you may use the following commands:
+I think we should revert the offending commit instead after all.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
-git checkout FETCH_HEAD
-git cherry-pick -x a0b98d51112dc0f369c26d0b5db0e5a787d431cc
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121044-array-confident-8eee@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From a0b98d51112dc0f369c26d0b5db0e5a787d431cc Mon Sep 17 00:00:00 2001
-From: Henry Martin <bsdhenrymartin@gmail.com>
-Date: Wed, 25 Nov 2026 11:04:32 +0800
-Subject: [PATCH] mm: report all-zero cachestat for DAX mappings
-
-filemap_cachestat() treats every xarray value entry as a workingset
-shadow.  On DAX mappings, value entries are DAX exceptional entries: same
-value bit, different bit layout (flags in the low bits, pfn above).
-Decoded as a shadow, a DAX entry yields a bogus node id; NODE_DATA() for
-it can be NULL, and lru_gen_test_recent() then dereferences it:
-
-  Oops: general protection fault
-  RIP: 0010:lru_gen_test_recent+0xde/0x300
-  Call Trace:
-   workingset_test_recent
-   filemap_cachestat
-   __x64_sys_cachestat
-
-Any writable file on a DAX mount triggers this once an mmap write fault
-has populated entries.
-
-DAX mappings have no page cache, so none of the cachestat fields make
-sense for them.  Skip the xarray walk for them and report all zeros, and
-document the behaviour in the syscall's kernel-doc.
-
-This issue was discovered by Tencent CodeBuddy Security.
-
-Link: https://patch.msgid.link/20261125030432.274396-1-bsdhenrymartin@gmail.com
-Fixes: cf264e1329fb ("cachestat: implement cachestat syscall")
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: <stable@vger.kernel.org>
-
- mm/filemap.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/mm/filemap.c b/mm/filemap.c
-index 3bf31cc9d270..5895c9a7bd4c 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -4789,7 +4789,8 @@ static inline bool can_do_cachestat(struct file *f)
-  * The `flags` argument is unused for now, but is included for future
-  * extensibility. User should pass 0 (i.e no flag specified).
-  *
-- * Currently, hugetlbfs is not supported.
-+ * Currently, hugetlbfs is not supported.  DAX mappings have no page
-+ * cache, so cachestat() always reports all zeros for them.
-  *
-  * Because the status of a page can change after cachestat() checks it
-  * but before it returns to the application, the returned values may
-@@ -4834,7 +4835,10 @@ SYSCALL_DEFINE4(cachestat, unsigned int, fd,
- 		csr.len == 0 ? ULONG_MAX : (csr.off + csr.len - 1) >> PAGE_SHIFT;
- 	memset(&cs, 0, sizeof(struct cachestat));
- 	mapping = fd_file(f)->f_mapping;
--	filemap_cachestat(mapping, first_index, last_index, &cs);
-+
-+	/* DAX mappings have no page cache; report all zeros. */
-+	if (!dax_mapping(mapping))
-+		filemap_cachestat(mapping, first_index, last_index, &cs);
- 
- 	if (copy_to_user(cstat, &cs, sizeof(struct cachestat)))
- 		return -EFAULT;
-
+Bart
