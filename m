@@ -1,60 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796875649;
-	b=nlkPNYIaXBpMQhgy3o4OVjRuHR+ABbdIy0pgHxTVSSA66p3X7jpD5MbO1Pd898F3bXh7
-	 5UabqouRhLVzmaQTGDuRxDWGObmQt9O8GdpayzZ76d2J1iWkxuQaT0QJd/ZCWIgC4qvi+
-	 nHIkHurEk0txdrgWJluihr2KZr2S2NRyUwug8ugzPE3djxGn2SJSx2BY2Q6p62nty7W67
-	 N9/BQrxglrtKTfQADNeFTJ5sVivpBnH1f8Uf8TmArJCum40a5UlTCdj91r7IuXhqGfnlI
-	 wM7gwI8cTSVO2/97xKL3GKC0GQcJHSUQ6W8SU4W5EPCutP2Z5ahmX+ej8ZyiSV6XroA==
+	t=1796875794;
+	b=ncRjwNZUEGiCNuRysUkQcYzGkscFsKtH6d9+0M7YoJV4plZryNNYatnGuxrC+8ohcer8
+	 MvSLpmnmLLdVBrM+qIEVq1llFBRguBmdaBXZ1W6O1iIQyaXS9Lqe0426XFBV1s4IuDusy
+	 XMpevKo5VWBWowuLO3ixIA8ULlcZWtDnuAGFGJld1m3DyNObFNTfPLrBs3O7zausCG0lH
+	 I42Xtpz56HvoOr69lmoRJVcuiM59OiGGE7marPXD+34TU1J6RqYrX4qR8+FBjrcgcggj3
+	 8i7fUuOywZ6tVSA61KPK+wQaIwkoqc0C5An6NzUG5u0FMeMwseo8YKexwxKKL+eQSIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796875649;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=bYhfskv3Z1X8AdbvwEaA/OQGdhqH54hac8hYCtJ6mqE=;
-	b=XhBVGMnK9iZbByxvpzwvvlo/NrsY4RbFLrQgdIQp9LTuJuJqoxagRiI3V4ryRj0Rxunc
-	 C/Q38K4UcUmKgkEzLmJ7qvZEn0z2JZ1TVJ8Gqgmgu1MlqVvT8qbbUZ98MenSNa+MVb5+i
-	 vqqn1ozCpx2ZTykU9oeqTaR3jDDrJHo+KGJuxYjXPrbDJTxOiQf3Ij/fPwUU/s7jdjPFj
-	 5CUmS7piVnOan/Cu2slc49RLBe3JodZm2+Vka2TihONOGi8EQE3zeB2lqPnXWhkdAJpCv
-	 iNrrCiIXvuY83igHASpiGUIjfxnv5AQXCKGSRUbvzqL9syO1nK1v720iGJLlcgmPoBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796875794;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7IZxTqkW3MM0Q3TEtVkzV4O2onAf5ba7dZ1O+hwHtMU=;
+	b=IPZthzB3bYunirv3gCyqPWK6L+AI1qr55wp/yL3HIAPhPxiSo8lmDKccOX4kPwOthZ89
+	 A+rH0SE40bV9SZ3lVTNpsFh1+ewNxUs9f1nZFD4e1qRTPr0wrVdGk/S47GM4Imk8+kwf3
+	 SiEio4JGIqDv8K9apPATgvVmBNE9/Rd4XeFWxyl+0WvK9jg9LujERuCVqd/oJL2yHfTZK
+	 /foGi3SeiC4TWHkJSWVHlQaoOCIi3z8H3PA9upYhfJdAp/9Fzfm4uTwtYuD5uEQMXvsqy
+	 kY4GiIteFsT6kkZdqc1X2x4TwC3jb5QnRoJe7l23eomeVUnfT8BiPCWBuYRXSFATnog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LMsbpQau;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=glIaqpfq;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D319606A31A;
-	Thu, 10 Dec 2026 04:07:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D319606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53185606A331;
+	Thu, 10 Dec 2026 04:09:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53185606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LMsbpQau
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=bY
-	hfskv3Z1X8AdbvwEaA/OQGdhqH54hac8hYCtJ6mqE=; b=LMsbpQauQZMKOKfW3o
-	emynLuWRTQKmRb12tolUHLBEV/ZF2LHWcw/x5xgvaaL+lKmS9vJagLH+tMj7Z/po
-	2BVWdK1k17DaRe9rIYb07dfHrjIXG/36bIqThL9Dxip6QoWBYV3E/6v1gtiQD/uX
-	mJ4Smkaa8MeooBr1C14rWtK8Y=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgAHJ3xVJRprhyXuKw--.16843S2;
-	Thu, 10 Dec 2026 12:06:47 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Ilya Dryomov <idryomov@gmail.com>
-Cc: Alex Markuze <amarkuze@redhat.com>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=glIaqpfq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796875793; x=1828411793;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=7IZxTqkW3MM0Q3TEtVkzV4O2onAf5ba7dZ1O+hwHtMU=;
+  b=glIaqpfqztBaF5X0MI7asioeFLAMs1UUhBBBjRSr+StsTAgnSqGVCZCJ
+   gmTQsHXsI0Iur/6uxV9cSt0mztieo80IBD1b1nGI89kTtuuxcQ2WNLdfx
+   swRGGADANGKfw2GuTOu0eKoaj436mcBjRt8zfwjuGsBWVrNJ8saK0RJ8w
+   5haLWCR3LD1aWPgLkLDK7smvPudvw1g01OW/qxO/DyhF4pn2MgG/40gqy
+   8zcY3pUK5Lut8MAr/IDStS/wI+Dk0cLz4gKYKLjuwwI2TYy2sBUMIghxk
+   +S1uJZIJ49eq2Vd+fI1cod9DAMsTWRdq2g97DvQAlbfN0IxrvbT6X2aWc
+   w==;
+X-CSE-ConnectionGUID: wabSedxJRZic99BXEWOz0g==
+X-CSE-MsgGUID: 7EA+LSjqToaEWsCd8/GIuA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5769576"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5769576"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 20:09:52 -0800
+X-CSE-ConnectionGUID: tXbhzasxRgWFKO3VBpijCQ==
+X-CSE-MsgGUID: E/GwMiV7SvaZFyuZpQQiHw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15657431"
+Received: from ygaur-x299-aorus-gaming-3-pro.iind.intel.com ([10.223.75.72])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 20:09:50 -0800
+From: Yogesh Gaur <yogesh.gaur@intel.com>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org
+Cc: Xi Pardee <xi.pardee@linux.intel.com>,
+	Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
+	"David E . Box" <david.e.box@linux.intel.com>,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH] ceph: validate split array counts in snap messages
-Date: Thu, 10 Dec 2026 12:06:43 +0800
-Message-ID: <20261210040643.20-1-shxzhaosr@163.com>
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/5] platform/x86/intel/pmc/arl: Put devices in D3 during suspend
+Date: Thu, 10 Dec 2026 09:39:26 +0530
+Message-ID: <20261210040929.1016763-3-yogesh.gaur@intel.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210040929.1016763-1-yogesh.gaur@intel.com>
+References: <20261209053109.981058-1-yogesh.gaur@intel.com>
+ <20261210040929.1016763-1-yogesh.gaur@intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,86 +87,81 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgAHJ3xVJRprhyXuKw--.16843S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJw47GF4DGw1UXr48Ww18uFg_yoW5Cr1xpF
-	WDWa4UCFWkGFsI9w12q3W8Kas8C3ykWFy2yry5try7Aan0gw1Sy3W8K345JFy2kr1xC342
-	9rn0gF45KF1YyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zibdb5UUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7he--WsaJVeDZAAA3f
 
-struct ceph_mds_snap_head carries num_split_inos and num_split_realms
-followed by two arrays of __le64.  ceph_handle_snap() reads both counts
-into signed ints:
+The driverless NPU and GNA devices are put in D3hot only at init and on
+resume. A runtime resume brings them back to D0, and the PCI core does
+not lower the power state of unbound devices on suspend, so the next
+s2idle cycle misses PC10 and S0ix.
 
-	int num_split_inos, num_split_realms;
+Put them in D3hot from the suspend callback as well, on both ARL-S and
+ARL-H.
 
-	num_split_inos = le32_to_cpu(h->num_split_inos);
-	num_split_realms = le32_to_cpu(h->num_split_realms);
-
-and both the SPLIT and the non-SPLIT branch skip the arrays with
-
-	p += sizeof(u64) * num_split_inos;
-	p += sizeof(u64) * num_split_realms;
-
-before validating anything.  sizeof(u64) has type size_t, so a count
-with the top bit set, e.g. 0x80000000, is converted to
-0xffffffff80000000 before the multiplication.  The product is computed
-modulo 2^64 and the pointer is adjusted by 2^64 - 2^34, i.e. p moves
-back 16 GiB instead of forward.
-
-ceph_has_room() only checks end >= p and n <= end - p, so a pointer
-below the message passes: end - p is then a large positive value and
-ceph_update_snap_trace() decodes the first snap realm from
-front.iov_base + sizeof(*h) - 16 GiB.  Depending on the target address
-this faults, or silently decodes unrelated kernel memory as realm
-state and perturbs the client's snapshot bookkeeping.
-
-A malicious or compromised MDS can trigger this with a 24-byte
-unsolicited CEPH_MSG_CLIENT_SNAP (op = UPDATE or SPLIT; split and
-trace_len are irrelevant) against any client that has a session with
-it.  The client does not need to do anything.
-
-Validate both arrays with size_mul()/size_add() before advancing p.
-Negative counts and the 32-bit size_t multiplication overflow saturate
-and are rejected, and valid messages have both arrays inside the
-message.  This is the same style as the size_add()/size_mul() fix for
-the snapid array counts in ceph_update_snap_trace().
-
-Verified by code inspection and by a standalone program that
-reproduces the 0x80000000 -> -16 GiB pointer adjustment; no KASAN
-runtime reproduction was performed.
-
-Fixes: 963b61eb041e ("ceph: snapshot management")
+Fixes: 83f168a1a437 ("platform/x86/intel/pmc: Add Arrow Lake S support to intel_pmc_core driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yogesh Gaur <yogesh.gaur@intel.com>
 ---
- fs/ceph/snap.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+v2: Assisted-by in the documented format.
 
-diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-index 895968a..229f1ae 100644
---- a/fs/ceph/snap.c
-+++ b/fs/ceph/snap.c
-@@ -1054,6 +1054,19 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 	doutc(cl, "from mds%d op %s split %llx tracelen %d\n", mds,
- 	      ceph_snap_op_name(op), split, trace_len);
+ drivers/platform/x86/intel/pmc/arl.c | 24 ++++++++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/platform/x86/intel/pmc/arl.c b/drivers/platform/x86/intel/pmc/arl.c
+index 11609d593383..4ecaf95f07cd 100644
+--- a/drivers/platform/x86/intel/pmc/arl.c
++++ b/drivers/platform/x86/intel/pmc/arl.c
+@@ -695,6 +695,16 @@ static void arl_h_d3_fixup(void)
+ 	pmc_core_set_device_d3(ARL_H_GNA_PCI_DEV);
+ }
  
++static void arl_suspend(struct pmc_dev *pmcdev)
++{
 +	/*
-+	 * The split inode and realm arrays follow the header.  The counts
-+	 * above are signed ints, so a crafted value with the top bit set
-+	 * would move p backwards when the arrays are skipped and defeat the
-+	 * message end checks in ceph_update_snap_trace().  Bound both
-+	 * arrays before advancing p; size_mul()/size_add() saturate on
-+	 * overflow, which also catches negative values.
++	 * A runtime resume of a driverless device leaves it in D0, so put
++	 * the devices back in D3 before entering s2idle.
 +	 */
-+	ceph_decode_need(&p, e,
-+			 size_add(size_mul(num_split_inos, sizeof(u64)),
-+				  size_mul(num_split_realms, sizeof(u64))),
-+			 bad);
++	arl_d3_fixup();
++	cnl_suspend(pmcdev);
++}
 +
- 	down_write(&mdsc->snap_rwsem);
- 	locked_rwsem = 1;
+ static int arl_resume(struct pmc_dev *pmcdev)
+ {
+ 	arl_d3_fixup();
+@@ -702,6 +712,16 @@ static int arl_resume(struct pmc_dev *pmcdev)
+ 	return cnl_resume(pmcdev);
+ }
  
++static void arl_h_suspend(struct pmc_dev *pmcdev)
++{
++	/*
++	 * A runtime resume of a driverless device leaves it in D0, so put
++	 * the devices back in D3 before entering s2idle.
++	 */
++	arl_h_d3_fixup();
++	cnl_suspend(pmcdev);
++}
++
+ static int arl_h_resume(struct pmc_dev *pmcdev)
+ {
+ 	arl_h_d3_fixup();
+@@ -729,7 +749,7 @@ struct pmc_dev_info arl_pmc_dev = {
+ 	.regmap_list = arl_pmc_info_list,
+ 	.map = &arl_socs_reg_map,
+ 	.sub_req_show = &pmc_core_substate_req_regs_fops,
+-	.suspend = cnl_suspend,
++	.suspend = arl_suspend,
+ 	.resume = arl_resume,
+ 	.init = arl_core_init,
+ 	.sub_req = pmc_core_pmt_get_lpm_req,
+@@ -745,7 +765,7 @@ struct pmc_dev_info arl_h_pmc_dev = {
+ 	.regmap_list = arl_pmc_info_list,
+ 	.map = &mtl_socm_reg_map,
+ 	.sub_req_show = &pmc_core_substate_req_regs_fops,
+-	.suspend = cnl_suspend,
++	.suspend = arl_h_suspend,
+ 	.resume = arl_h_resume,
+ 	.init = arl_h_core_init,
+ 	.sub_req = pmc_core_pmt_get_lpm_req,
 -- 
 2.53.0
 
