@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917027;
-	b=v7xNOn6rywks0/aSsMMb2IAMXuWP5zyl11MhcTF3Z3uDyItJ6Tbc9pIYjCXiRoE98pSL
-	 +IBj+rWO8nOYvi1dlPZX5+0u22Lhe0NGLbJKOcRdoklQ+qn5TvUYFjqWOPZedM8dynJfc
-	 FKVptJ0jUtiJpdr4iTR24q94TA/LI1gt+XFNlJo2EM3/wMmkWZMmhHYgCUM4XSCrsvFt/
-	 7Hgd7AidpUxQPoV+oYHkEdjpWlZe8hdL5YSW1p8dvKWP/Ql6pLHWBmzk/8t7O1Gx1a36+
-	 22+p/ndUR2rD+et4cdZL0v+ickd7ziM9Hc4BruTDvxcBo9o0e+LCZ0uc3TAiVjz39IQ==
+	t=1796917029;
+	b=o/JdRn1uPO1CGQZwKhtfeQgdJmybgBsRCw3w0uWnuuS4LXimo/FOTDyJWM9MelsVOCWA
+	 3Vh3BWMjpeWm1uB3/vvARD1Ms11/Q8Cwn8oBzT3wbB/PePxp+cAZFywAdEy99tzNVeXW0
+	 xXoRRs4X8hvM4vKgFGQK82Ph6gLSyAVJD64cPOAp2pU8NWbT2CEz4r3BGk6N587UV/ucS
+	 0lDJFIxeqEfMoW5sCco4g/dRrKHjW0819zjBEBp8t2z+AkUAUC3YEKN6kghUUIVatzERL
+	 QFxx2Bz270BQ4TFH8nxJxA9ZZkg9mS/r+YZ0pWC8bfEE77vidAUGivn8JmvlDMZKJuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917029;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0/+xC++eAY3WvkijgMuMhLa+e45/FbLimYiJ3F5+A14=;
-	b=XFv++FSCItk6B16Db73gktMppANhX6grrAZjLOg+k+BlKsvMuA71p+xwx2+AY5MC3MDt
-	 vb7Xlv4ZNPBbuBLL9GI05S+okS5ZsRmkaeBs56Cw+C6ZacadeldJBh8L65epgpC+O/HGH
-	 doZ51Kob+OWmkBAOrmwU4ewP01UYaAvr19ZtFFP8e6QC0CoDun0ujqBNT3UGeZxB5pTV8
-	 FyCjdb1eE2v3RFL8XSz4V2+034Y8b4Ofuo1zdglcRbgyfDzui0dWyqiMpKnf9WuXSueLN
-	 Yq1/dfF7FYIj41P0NEVXFimmlBA/VNy7MADDKHxrRiIQQviOlHWFqZsrCMFYnv9pIow==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=AwsN5bpfW6uoT2A91lo0JN2uOfhh7vyDPRXN9klK4zw=;
+	b=m6/tqqELHdz4gpfkjPHYBCd0FT6EWblx/cR7u9AdD3FTUiGrcqbSXnJ3E75dCc4UNltA
+	 nXfgO8XerOINMr6PKUN23sw4MBMI+fsi6JlXY+EnsbG/WnG60tFNUkrvpbpJYcw6tG5sH
+	 IFZFPyd4oxt3QXCvg12tpD1fCSxBHd1omKHMRMUK4VBZDmVwuxp6Pd3FyVb7L3AEAAvvl
+	 fGlEoH4Ar1xA/rFdzfKawGGV0D+2V4I7tDY5YeECOK99Ux5Zh6Apnbb/zwuMJwlSR9OC4
+	 TTrPYEaM5USmoMnskFHbMaZWxzKhKCNcmS1dAeSNGptEPdqTwm2C6IqOSbWwVb/JuWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xeqzl8Q9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcdQqULl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C79606A31A;
-	Thu, 10 Dec 2026 15:37:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09254606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:37:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xeqzl8Q9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F74D1F00A07;
-	Thu, 10 Dec 2026 15:37:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917027;
-	bh=0/+xC++eAY3WvkijgMuMhLa+e45/FbLimYiJ3F5+A14=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcdQqULl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 377C51F00A07;
+	Thu, 10 Dec 2026 15:37:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796917028;
+	bh=AwsN5bpfW6uoT2A91lo0JN2uOfhh7vyDPRXN9klK4zw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xeqzl8Q9uM8l50dikOzBnw9reh9jRuaMh0ztr3nbWfCblsffjru6zxb2aZsxa4pTS
-	 nh5S2I7HQ9Ft9x+o9I5uLUQ838peE/sVKpbDwiRaInkWweuftrltGP2bGzK0luwAUt
-	 hY5P20q9cwlzs5y+VawDtpYozZ17T2m4IHDQXgGU=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=dcdQqULlItFdwgTLBFVmPcGU8jA3HCL8JZI7ZyZbXDaYVNumX94Jfm2RRjXEpyhK1
+	 yv3kS1AXnBTnBviRPt+5ObL1P+t511EI2LSFllOhQ6aoT03RjWbquglLUggte/ghhX
+	 LA9/ftJR1c11gbuGJ+xlwyKnulK66mfCHr3RTRc7hVIy/zFSw0J1vSYlb6Y/EvHlBp
+	 Oj8YSPr5IsUYM2f2BWkaexHypxhnFIUjOzjC+/WYBqG0S+zrcET+Apf9Zs+jEnnebz
+	 3bAgGXMKBXiWD0Y5Z9txGXB7vcju0x3zHwyKHzYTvuLJ57yt2zvTBDEadWUmTw5JKO
+	 cC+V2L3YWbq9w==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Zhu Jun <zhujun2@cmss.chinamobile.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Subject: [PATCH 6.1 084/443] tools/bootconfig: Reject short reads of configuration data
-Date: Thu, 10 Dec 2026 14:34:47 +0100
-Message-ID: <20261210134022.208932172@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-References: <20261210134019.829754986@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Cc: Zhiling Zou <zhilinz@nebusec.ai>,
+	Vega <vega@nebusec.ai>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] xfrm: ipcomp: account full fragment pages in truesize
+Date: Thu, 10 Dec 2026 10:37:07 -0500
+Message-ID: <20261210153644.3479426-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121034-congenial-obituary-eb49@gregkh>
+References: <2026121034-congenial-obituary-eb49@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,47 +62,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+From: Zhiling Zou <zhilinz@nebusec.ai>
 
-------------------
+[ Upstream commit 66a8ea84d849423c832910f3be3cabe1f2dd0d56 ]
 
-From: Zhu Jun <zhujun2@cmss.chinamobile.com>
+ipcomp_post_acomp() allocates order-0 pages for decompressed skb
+fragments, but on input charges truesize by the decompressed byte count.
+When the output ends partway through a page, the unused tail of its final
+page is not accounted to the receiving socket. Repeated IPComp packets
+can therefore retain more memory than the socket receive-memory limits
+charge.
 
-commit a33ffa8462808547aef24ca557451411d4ce2efc upstream.
+Round the decompressed length up to page size when charging input skb
+truesize, matching the pages attached to the skb. Leave output accounting
+unchanged.
 
-load_xbc_fd() places the terminator at the requested size even when
-read() returns less. Its initrd caller then computes a checksum over
-bytes that were never read, while the plain file callers can parse a
-partial configuration. Reject a short read and release the allocated
-buffer on both read failure paths.
-
-Link: https://lore.kernel.org/all/20261120061912.98156-1-zhujun2@cmss.chinamobile.com/
-
-Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
+Fixes: 7d7e5a60c62e ("ipsec: ipcomp - Decompress into frags if necessary")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhu Jun <zhujun2@cmss.chinamobile.com>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reported-by: Vega <vega@nebusec.ai>
+Link: https://bugtracker.nebusec.ai/f/13830
+Assisted-by: LLM
+Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+[ sashal: Replaced the single PAGE_ALIGN(dlen) charge in ipcomp_post_acomp() with a PAGE_SIZE charge per fragment in ipcomp_decompress(). ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/bootconfig/main.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ net/xfrm/xfrm_ipcomp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/tools/bootconfig/main.c
-+++ b/tools/bootconfig/main.c
-@@ -162,8 +162,12 @@ static int load_xbc_fd(int fd, char **bu
- 		return -ENOMEM;
+diff --git a/net/xfrm/xfrm_ipcomp.c b/net/xfrm/xfrm_ipcomp.c
+index 7471f22a08ad2..2e09674cd0e6f 100644
+--- a/net/xfrm/xfrm_ipcomp.c
++++ b/net/xfrm/xfrm_ipcomp.c
+@@ -84,7 +84,7 @@ static int ipcomp_decompress(struct xfrm_state *x, struct sk_buff *skb)
+ 		skb_frag_size_set(frag, len);
+ 		memcpy(skb_frag_address(frag), scratch, len);
  
- 	ret = read(fd, *buf, size);
--	if (ret < 0)
--		return -errno;
-+	if (ret != size) {
-+		ret = ret < 0 ? -errno : -EIO;
-+		free(*buf);
-+		*buf = NULL;
-+		return ret;
-+	}
- 	(*buf)[size] = '\0';
+-		skb->truesize += len;
++		skb->truesize += PAGE_SIZE;
+ 		skb->data_len += len;
+ 		skb->len += len;
  
- 	return ret;
-
+-- 
+2.53.0
 
