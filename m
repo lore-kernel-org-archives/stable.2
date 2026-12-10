@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796886979;
-	b=OjgGki9idsQbWYuz2MeqMSAUyaUWemJIgCkse9ng+sle31EJPR7h5C8wyGR9oKbKhQLM
-	 3sHzUuPmAH2M/8fnMGvzgOsEs6L98cFMdnVxFBclhjOqPl67N/JmWqMIZazlpYzadahO8
-	 ZAqSO1Izx3IooFZD8Tnk+2JntPcHgXUnACd1RbVchhX272iuP7i4mj8zu2ZqY5L6f5uYI
-	 YGGCQxDxjuqWfB2mbEO5gN/+k1ULNmW6alCoIH+8M/XkUfKIyq0bUI6dGj7ETmUwqCr/p
-	 AL+kPt/LbEUU0H9mFnpupwaJhmpCACxHFcSWsfYNE+6gP8svh9DztEBnVCPPd53g4xQ==
+	t=1796887089;
+	b=OkgUd/ePdDRn8R1OCkzFuVEp5aZYz14kn2977gdTEKGCXIo/jtTbE3kjoa34plho4ksM
+	 amrqOmPG0KQ9JNWabrXIhtVH3g6Z6YKf0xLXLjCD0kO2/eQwBJu3P/RWTGlUma8nh3mBc
+	 YAKLq86XZhB+m3Jp397WpIRndN4o9HabsBdKE6fbRzWGNuzVnTMhSK/TApmGm/2Vl1jeC
+	 0lBm4/jlzwyLMtSiGGEUBFh12S6o2CliHySICFLK0e6eBNWxsYEyZseO4osnm9H1YoxHm
+	 KYwEhnSU5XCtrEGJOh2uwFDH8GjbYRNdEn1KyRvFmR0orvjN4f84I/VFY+Dp4mWc+2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796886979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796887089;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
 	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=fC/db8lsTipThkb5Ua41p9I8yRriutvCrLuBZspU3jU=;
-	b=fQFEKJ2sHZYBlALicWyMQoOz5RgmOGesBF8XUR0SsEHuGFFCeaW2PYXwzKSh+4DtGA6B
-	 XmjDtVyJ9y/oPPd+Jkzcs6fTlH3R663+gxKY2hz3QtZ73nI5vGrGseX6QRg4QU4kObHz4
-	 BCyrcE8nwv6KD4AlqREwJEz6b8qGtBOZ35I/DmDQn3YdlI5UjkhUnyvq5rj1/Elb3Ovu7
-	 M1Yxq/dPN3Ixa4woFLJxDXNDOA37lNAYAb2YUzWRLVWR8qryG9X0DG7hfn2WmncPSCATB
-	 QxLN6rOE+E5UIBDNoQ35AeMc0w/JMp/6+tIbOLwgTow0KUIG9gP3QUS7hEC7Sods/yw==
+	bh=OutQ8zhmgwCor2i/X/1xFDE7GIzaUfUq5rtq7erzx+c=;
+	b=ebsuCBqmf91sg9Bh4VQBNh0pWI++RjscY+fkMQo/OhaZ5v8X2+VetLQmKJWkjucF4Weq
+	 15frMQC+M+Z9o82ufQYs0wOFB6/nQqEHE+ZPsv8bFXNWT9BvGz3WX8e6ZJwScb66WZkql
+	 aurPoFfr1PpgNlqozXYXpS6sbCvbP/IbT69kPlBGHnauEOEAp7mj51WVjwIy/VE0ABxgN
+	 ER55Vu6tbSQC4WQxWYYNJLSh6WfdRLWqEVsuyNxh2F20uDWrYKXKbqb3Etsl+WX3qTvsZ
+	 wBjIKBqsOa/308Qbb6gQviSLdFlFft7k/8WJqPq62iEkGf4vGfhaUCC+knY7Rnxyaag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMKPOf1E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lq9YkdTx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C640606A31D;
-	Thu, 10 Dec 2026 07:16:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D233606A31D;
+	Thu, 10 Dec 2026 07:18:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMKPOf1E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE52B1F00936;
-	Thu, 10 Dec 2026 07:16:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lq9YkdTx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40001F00936;
+	Thu, 10 Dec 2026 07:18:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796886978;
-	bh=fC/db8lsTipThkb5Ua41p9I8yRriutvCrLuBZspU3jU=;
+	s=k20260515; t=1796887088;
+	bh=OutQ8zhmgwCor2i/X/1xFDE7GIzaUfUq5rtq7erzx+c=;
 	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=TMKPOf1EgKtGIKPxXmbXUP4C2dt56UQOLsxU+dOuzk3cZ3UKM9he2esJWrV5Uc7h3
-	 HvfGnPRWdQSKZM/UW0dsyPKvuUT02aF3HTnhNadBGmbBAe0qkYlaKuaPvNuDhJg5QQ
-	 6rEF+tjdXLU9hdpafqDy4zcccXmqj7pQU30ej+NXGkeFJY9C3SL3rXMkCd0bXgR6qX
-	 MQqa9hac0wjPcF9EXUEV4/uAlVvbHCabz5FK0LRJKwRSe3+jlZOs7PRrTYUVKL93Jm
-	 Pzh19bT3mozrsSojPiv7qcYVpXo3NDV/tvcbs5Fwqxal4byqabCltorN9frtbodZ/o
-	 1ZF0csr/xNEYg==
-Message-ID: <fa52aeae-e3f9-473a-ad1e-f47512a3b3c9@kernel.org>
-Date: Thu, 10 Dec 2026 15:16:16 +0800
+	b=Lq9YkdTxQB5SxkYNtpDXXN0n2dT6W/vHcc+iX7RUhRlC5GJnMS2YYrir4njeswwgP
+	 +pIaHmEhyixleoVO1n48ioaTAPdRLG0erztd0RS1Hy3vo0hJCtW3rgDv+YjZTUcwEI
+	 uEH2ejiqb3zJHG3Yn+LKYgbx/L+YbHtfXZWsCL+41DGA7bNquPI2oW0b7M0tpHvnfT
+	 q4RnGpTaINjRsDaWt1Dg8KPaXNNJpNPcwLELWFAAxEEGzeevLaNpCKGBuqp3xEZ53x
+	 IhfMt327DfV/RDVUqIVihvt4X+IJBX+rpL20ANx9pIu4MtAScmn3D2ghd26HGQR/nI
+	 b7BaPuJy2C+9A==
+Message-ID: <53051f5a-7d6e-4c90-9299-01ed272a0672@kernel.org>
+Date: Thu, 10 Dec 2026 15:18:06 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,60 +54,38 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Cc: chao@kernel.org, linux-f2fs-devel@lists.sourceforge.net,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] f2fs: reject non-directory parent inode during
- dentry recovery
+Subject: Re: [PATCH v3 2/3] f2fs: reject MAIN_AREA boundary underflow
 To: Cheng Yongkang <teel4res@gmail.com>, Jaegeuk Kim <jaegeuk@kernel.org>
 References: <20261026105042.1148554-1-teel4res@gmail.com>
- <20261026105042.1148554-2-teel4res@gmail.com>
+ <20261026105042.1148554-3-teel4res@gmail.com>
 Content-Language: en-US
 From: Chao Yu <chao@kernel.org>
-In-Reply-To: <20261026105042.1148554-2-teel4res@gmail.com>
+In-Reply-To: <20261026105042.1148554-3-teel4res@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 10/26/26 18:50, Cheng Yongkang wrote:
-> recover_dentry() takes i_pino from the on-disk inode and uses the
-> resulting inode as the directory for __f2fs_find_entry() and
-> f2fs_add_dentry().  A crafted image can set i_pino to a regular or
-> special inode; the recovery code does not check S_ISDIR() and then
-> writes a dentry into a non-directory inode, extending its i_size and
-> changing its directory-only metadata.
+> sanity_check_area_boundary() computes
 > 
-> Reject the record with -EFSCORRUPTED and mark the filesystem for fsck:
+> 	main_end_blkaddr - segment0_blkaddr
 > 
->   F2FS-fs (loop0): recover_dentry: ino 4 is not a directory
->   F2FS-fs (loop0): Cannot recover all fsync data errno=-117
+> as u64 when main_end_blkaddr < seg_end_blkaddr.  A crafted superblock
+> can make main_end_blkaddr smaller than segment0_blkaddr, so the
+> subtraction underflows and cpu_to_le32() truncates the result; the
+> function persists a wrapped segment_count (0xfffffffd in the
+> crafted image) and the next mount rejects the filesystem.  The
+> same path can also leave the error workqueue dereferencing freed
+> superblock state:
 > 
-> Fixes: d624c96fb324 ("f2fs: add recovery routines for roll-forward")
+>   BUG: KASAN: slab-use-after-free in f2fs_commit_super
+> 
+> Reject the underflowing geometry before the subtraction.
+> 
+> Fixes: fd694733d523 ("f2fs: cover large section in sanity check of super")
 > Cc: stable@vger.kernel.org
 > Assisted-by: LLM
 > Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
-> ---
->  fs/f2fs/recovery.c | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/fs/f2fs/recovery.c b/fs/f2fs/recovery.c
-> index 54b524660..3e8054324 100644
-> --- a/fs/f2fs/recovery.c
-> +++ b/fs/f2fs/recovery.c
-> @@ -209,6 +209,13 @@ static int recover_dentry(struct inode *inode, struct f2fs_cached_block *entry,
->  	}
->  
->  	dir = fsync_entry->inode;
-> +	if (!S_ISDIR(dir->i_mode)) {
-> +		f2fs_err(F2FS_I_SB(inode),
-> +			 "%s: ino %u is not a directory", __func__, pino);
-> +		set_sbi_flag(F2FS_I_SB(inode), SBI_NEED_FSCK);
 
-Needs to add f2fs_handle_error(sbi, ERROR_CORRUPTED_INODE) to record error into
-superblock as a hint for later fsck?
+Reviewed-by: Chao Yu <chao@kernel.org>
 
 Thanks,
-
-> +		err = -EFSCORRUPTED;
-> +		goto out;
-> +	}
->  	err = init_recovered_filename(dir, inode, raw_inode, &fname, &usr_fname);
->  	if (err)
->  		goto out;
-
