@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898039;
-	b=nJIg7LfABCtVztYAadtPde+AMDeBawdvk0cvz7IB2bNDCiBduu7sV8Ugv45/YEboiif4
-	 NgqiEuXxvhTcr85VKBj6Xuk/uxCr+a0SEy8UNDnFa/Fr6nvGX7AHtzN4x4PNITMUmUEXT
-	 5d2diMFSNq+PxFDxAKs4u/otww2cq2gkeDISAd7Ls8EfWC0kQeFSy+8ewkd3+MPbFLw+w
-	 90afK5hDEvJEk8jVRGQQ7hKupDtmQzXm26LuqUHgRH4rCabyMtQk4DEjBUeF+2oO4kGMm
-	 ichwrryTMklcs49/XLkUM6eIzoC9H7Yc47QiME0qYmM37XFcunaBSyTheK1y69W5vjQ==
+	t=1796898057;
+	b=19D1TFLbTS2szqrTkj1Cxz1F9iaLTtFfyTDj6nw/W5Ccf6VgamVp9FJZB9dAd1vYjgmt
+	 MtBf7hZi121fSqhZS6W9cF7fnrVvLDGfPEKDnmop3ikVPk2s1UJCq+Wp0pt7zD9cSptfh
+	 N1K1BLmMqVOJUxYxmhbkLj0Aq0yoNj+uZMgAe+W2+V43Jje1/O5g9zydI32RFvfrWQdK1
+	 1kk8H83cVbSFv+Fyhc9DaMOBx2IRFjxdqf7KBk8bNKvqWE+cZIUqYDYtFAD0ju0h1XXWm
+	 I2MyJl8x/qcN9yFALjYUcS7QghoV9nxFFbjpK4tM3e5ccUBU+fShuKKR90cQ5yrxdSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898057;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=A/y2ub+0YsvtxJp6+T9/AhhdQH88Izt2jt8ep8JsECY=;
-	b=P6cTW/XhgCFYBf6p0RY305qu/dKRRzc9lVjJoSxjU3WI22v6cOfFYt/zyS5BMU1bBZkP
-	 trP2eWqBbPLIQf5y8UuKkVEObPCN3/D6a3L3ea0zCpu5NA7xr6qc8SWODGHKpJbpqFxrd
-	 YMVUQWtaWWDtxvQXSWgTfzvROcTmRUuAcSyvq8mgWklCVPPrZyTZzD2ofDZkxjaZBYQJu
-	 vtRiVCBCf5xP//NQmZ8pXixfl/K/5T9bzuCWymgtAPqboZzXFnndapmCuY6blksYoBsNI
-	 5zWkB+523HqMEZ5niy7pWYp3j0jTjH0TODjRk0C5924vNHm/qGc0iPCcHSqpuHxnz4A==
+	bh=aXXeWP8PL8XohaWQEl+KKluZnHNnUHpnLX+Ns7yAhTI=;
+	b=UTETiFf8Gy+20w0DQ4MHIeBDO/oGlOO+ZF0a32fCWgnnp6YCxRIRbeOMQtez6Dzm3F3l
+	 VMdDTxGBr/blsyv/7t/+1d3vP/fp9WVhsjz7Ig8/KskEat+24oEAlP/TSjlLTsEkgIO/m
+	 Sj0nkG+F1XV53pkdMHQcCx6CQhUwPqEjy2vAtgMHOLqXRcXyeGbDV1A0osRnBMgsWKKiE
+	 CyMh4V8flOTfty/zc1kkr+s807VaRUxCnn0kpJ8qttnFkwImNjPCS5GsGadyVCtLmRFm9
+	 QWZG8AgCGtha1kLrFVb0To4qjdS7ZV3uQNfqBZLvly0atM84I2UYUBc9dNQX0xHVGIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rrLxVHva;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DeTKeLQZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 879B9606A33F
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:20:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9016606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:20:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rrLxVHva
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6F881F0092B;
-	Thu, 10 Dec 2026 10:20:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DeTKeLQZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D58C81F00936;
+	Thu, 10 Dec 2026 10:20:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796898039;
-	bh=A/y2ub+0YsvtxJp6+T9/AhhdQH88Izt2jt8ep8JsECY=;
+	s=korg; t=1796898057;
+	bh=aXXeWP8PL8XohaWQEl+KKluZnHNnUHpnLX+Ns7yAhTI=;
 	h=Subject:To:Cc:From:Date;
-	b=rrLxVHvadO/lDMmcMdGChoNNdSe9DluP+1MwCK9FIUC0KbWYN3AWxJEOA07FnMCSH
-	 SeaRWHc9h5TMpRjjBmgqpkjH3ZfpM+GmTFoaB1pm3wY4+b+Pnlx44/8GAt9B6+25ML
-	 51zrBQf3fZ1IkAxTwLBQdC+ujQnbE49a3QAO+e7w=
-Subject: FAILED: patch "[PATCH] usb: dwc2: fix fifo reinit in" failed to apply to 6.1-stable tree
-To: fabrice.gasnier@foss.st.com,Thinh.Nguyen@synopsys.com,gregkh@linuxfoundation.org
+	b=DeTKeLQZkHevuEGIFkwspcfM0pf3jd+bkUgBfM8RF9tFgA2osC2heoLnAcpEeu/3i
+	 Xc6NH6LTRZaSYyVkYv3LTgbXRPLRFkhqd0LBqGwfw+t7khcP/1WulUgmLlnYxQPitK
+	 ogruwTsT0EGevlhLt/UU33+8H6Qi+bwxyNVC/iuY=
+Subject: FAILED: patch "[PATCH] usb: dwc3: host: fix dangling xhci pointer on init failure" failed to apply to 6.18-stable tree
+To: davidcollin899@gmail.com,Thinh.Nguyen@synopsys.com,gregkh@linuxfoundation.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 11:20:28 +0100
-Message-ID: <2026121028-handful-stood-a072@gregkh>
+Date: Thu, 10 Dec 2026 11:20:54 +0100
+Message-ID: <2026121054-unlisted-scrimmage-8613@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 3424a1e60694124595926538bf04a4e127671538
+git cherry-pick -x a3fee4e3cebe7094864b0c9d0a6176fc7941ff45
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121028-handful-stood-a072@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121054-unlisted-scrimmage-8613@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,52 +79,43 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 3424a1e60694124595926538bf04a4e127671538 Mon Sep 17 00:00:00 2001
-From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Date: Wed, 4 Nov 2026 14:20:15 +0100
-Subject: [PATCH] usb: dwc2: fix fifo reinit in
- dwc2_hsotg_core_init_disconnected
+From a3fee4e3cebe7094864b0c9d0a6176fc7941ff45 Mon Sep 17 00:00:00 2001
+From: David Collin <davidcollin899@gmail.com>
+Date: Sat, 5 Sep 2026 12:44:47 -0400
+Subject: [PATCH] usb: dwc3: host: fix dangling xhci pointer on init failure
 
-Currently, the fifo gets re-init, with a running DMA, e.g. when
-using_desc_dma():
-- dwc2_hsotg_init_fifo -> Flushes the FIFO, DMA may run in parallel
-- DCFG_DESCDMA_EN gets cleared (e.g. disables dma desc)
-- then DCFG_DESCDMA_EN gets set back again.
+dwc3_host_init()'s error path frees xhci via platform_device_put()
+but never clears dwc->xhci, leaving a dangling pointer that
+dwc3_host_exit() dereferences unconditionally on removal/shutdown.
+Clear dwc->xhci on the error path and return early from
+dwc3_host_exit() if NULL.
 
-So move the dwc2_hsotg_init_fifo() call after DCFG_DESCDMA_EN gets
-cleared e.g. DCFG write. Then the FIFO can be flushed safely, before
-DCFG_DESCDMA_EN is set back on.
-
-A BNA interrupt may happen on EP0, before this change. When it happens
-we can't recover to a working device.
-
-Fixes: a5c18f113150 ("usb: dwc2: gadget: Enable descriptor DMA mode")
+Fixes: d07e8819a03d ("usb: dwc3: add xHCI Host support")
 Cc: stable@kernel.org
+Signed-off-by: David Collin <davidcollin899@gmail.com>
 Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Link: https://patch.msgid.link/20261104-dwc2-fifo-fixes-v2-v2-1-2bb13820f662@foss.st.com
+Link: https://patch.msgid.link/20260905164448.209348-1-davidcollin899@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
-index c72f02adff59..8f413d6f5ae2 100644
---- a/drivers/usb/dwc2/gadget.c
-+++ b/drivers/usb/dwc2/gadget.c
-@@ -3486,8 +3486,6 @@ void dwc2_hsotg_core_init_disconnected(struct dwc2_hsotg *hsotg,
+diff --git a/drivers/usb/dwc3/host.c b/drivers/usb/dwc3/host.c
+index c5674161b2b0..74117cbb2f42 100644
+--- a/drivers/usb/dwc3/host.c
++++ b/drivers/usb/dwc3/host.c
+@@ -219,12 +219,16 @@ int dwc3_host_init(struct dwc3 *dwc)
+ 	return 0;
+ err:
+ 	platform_device_put(xhci);
++	dwc->xhci = NULL;
+ 	return ret;
+ }
+ EXPORT_SYMBOL_GPL(dwc3_host_init);
  
- 	dwc2_phy_init(hsotg, true);
- 
--	dwc2_hsotg_init_fifo(hsotg);
--
- 	if (!is_usb_reset) {
- 		dwc2_set_bit(hsotg, DCTL, DCTL_SFTDISCON);
- 		if (hsotg->params.eusb2_disc)
-@@ -3515,6 +3513,8 @@ void dwc2_hsotg_core_init_disconnected(struct dwc2_hsotg *hsotg,
- 
- 	dwc2_writel(hsotg, dcfg,  DCFG);
- 
-+	dwc2_hsotg_init_fifo(hsotg);
+ void dwc3_host_exit(struct dwc3 *dwc)
+ {
++	if (!dwc->xhci)
++		return;
 +
- 	/* Clear any pending OTG interrupts */
- 	dwc2_writel(hsotg, 0xffffffff, GOTGINT);
+ 	if (dwc->sys_wakeup)
+ 		device_init_wakeup(&dwc->xhci->dev, false);
  
 
