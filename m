@@ -1,49 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.116.240.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915200;
-	b=hksry0tJjM57kGWDS2/bNsTrVxPCSvmjI8mDTXlT0eg5qTQzWiWsheNomtIXkDcZ5602
-	 X16HbhPTH5iSuXVkZItmZ1vi8c5NQQSvi6hwVTIdsfd0+fXBBXmqLlFHQS4rY37SQVi5t
-	 RWRgqb3b4Zv9wyQZoPp5GC6kuJo5+pByhRqYM9dX9WV3O6KASdhVwHdjQXjA4gIiEFgIB
-	 ummaCNlJTV2EJvGH5BT7S3sjzMiW3a0yv8+5wh3mn80Azlwx7BN9+ieGzeWVK8OR0l7oB
-	 DHz1zxMAhHAr3Q7/d2KNHycEHQ45Og0G46JKi3e4odjZwL/3hhrRUycHs9hbqFB1OAg==
+	t=1796915202;
+	b=KtZ2An6Qa2q+VJ3ntIO5ofIYWU2i0IsB2/ozgWdE1O32gncWSd0oJkR6F5IGaiHdkMCm
+	 U7i96TudMqOBEXUAVhquADBIB6g7dGCEFi8fx3uSRKx7awJW0HVNkYpiRLCVkNaIWAQtS
+	 WiE1wSoc+j6EXTeg3ptuU10PER2xuRe4DNVtl7K99xSURqJwqXauROGl67ZXPrwB450sE
+	 hHSHmYwlFqnUzaUI6piwoxeuvR/Xb+SG1JNSssqWYIxLPe9VOmB86RYUbKqcOm/7k9yT5
+	 wiGDVJ5i77xLbR+2Z0spqpaOd3Q7P44y3QO3NbvRKAykB2+Ge2/1DLnLPTYddrYh3Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915200;
-	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To;
-	bh=SFNHMfKmQRh9FEZc2wEHW0q+s1GoyXxqf+BwKAUlFdE=;
-	b=GgqPLLgXMj7wVFr6nnL/HCWzIFPCaTvzn2xkQ1zwfeoaNZZiVZwKbtBth7HUaTWJN376
-	 Ik65nTCUw6P/28T03xfw81eVJeaa/7pfGnquOOaeF6HcUygBeq25m52tekOPiULT+/8xc
-	 4IGTLd+hJE33SXRBN0as9/ERADnwUHryq3JzXLn5bCufYSQV9M8n2eBqUEipSbbQo+czU
-	 w6Tn5xFEA1qz3HuBbXd9XBUJpLd5GpSLsjm6+8X0eaYzz0AToXFroJyJ/ezYnI8JligjI
-	 wo+FdrMDMWABAwYNvHY2rJzC3s+7f2hD0UEkcZOSFyUHg38lyNZvohxeqrctWNOsZmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915202;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hMMJaP2WBzRCnEQ5Ql3N7Bedi5tmB7bxk4i7UFFT1kM=;
+	b=VB5/uJr/qIW8WO8ziC8VdEnVV2LUUxyuzVWvaYipeUYRgCLkMhV+ksSY2I1UIrwM80lM
+	 rxNLe7sgeaTkZt19i1YA1eNXToKqEBNHzKbe35DHa4WYCByKJK7051nuYFkAdp2Ai/RJa
+	 0ugxXkA/6vXeUXrtpn0Cm7yVyoTlIWhQZNUg+KeVX02aELuNuSauve8KA/IzUwJ4Z5xQK
+	 ZhZwRnDwl8n55apJ3sCiw1kAye+1tIO0LVWeNfFxzLEtzPH3ZiKdM7DRUkiv7ZeQFW9yM
+	 0Mw6Thkz5x8mfeC/K6DHaIRPQajdxa5jNyqHr3irirIeZk9tiTnGJ/wQY+V0ASJPw1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arkamax.eu;
-	spf=pass smtp.mailfrom=arkamax.eu;
-	dkim=pass header.d=arkamax.eu header.i=@arkamax.eu header.a=rsa-sha256 header.s=mail1 header.b=Numng0pf;
-	arc=none smtp.remote-ip=128.116.240.228
-Received: from arkamax.eu (128-116-240-228.dyn.eolo.it [128.116.240.228])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bdh7gFrQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84516606A31A;
-	Thu, 10 Dec 2026 15:06:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84516606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arkamax.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arkamax.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E2F606A331;
+	Thu, 10 Dec 2026 15:06:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arkamax.eu header.i=@arkamax.eu header.a=rsa-sha256 header.s=mail1 header.b=Numng0pf
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; s=mail1; bh=/lCtYVD3hejYfR
-	/SYUXn+CUx6VWAY20Ho+GjerDowxo=; h=in-reply-to:references:cc:to:from:
-	subject:date; d=arkamax.eu; b=Numng0pf4LGFgRF3XiI38kST90MYQl2I2npUjr/s
-	UjLCjqLH5rq90LKF4HhFwhVJyQQrnnfinbvIrXSV/vbvwX5pj9BptSYn1ETl/9rmQQM2oa
-	NMANEH04qyZ2YB9rAkz1gTY8Rd+OetU3PPDXBzTxZA67Ijid+FitqoZZFqLEMVUbihMS+J
-	y7o60HcnbEeAS39ehONjZwc4er3gjUFwT5DGTkd1c+io55uesgfbAcWeUeT0EpYyQN6taN
-	nnPEjVZlJj8Xvvqpj5Q4deiNMALS7P+I12aM+aslLXdRgB9KZDdnUIaOkNXfz8VdcPY3KY
-	hbZPmf+S1sEWqNS4iRqphA==
-Received: from localhost (128-116-240-228.dyn.eolo.it [128.116.240.228])
-	by arkamax.eu (OpenSMTPD) with ESMTPSA id 0d9b2165 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Thu, 10 Dec 2026 16:06:30 +0100 (CET)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bdh7gFrQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADA311F00A04;
+	Thu, 10 Dec 2026 15:06:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796915202;
+	bh=hMMJaP2WBzRCnEQ5Ql3N7Bedi5tmB7bxk4i7UFFT1kM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Bdh7gFrQJdbEEpB9zG8Fr51Z/asMgdjl8FjUmZ7mEGKD8IDkFWvu3J3FbiHd1VQA4
+	 peChNMJ12iw6/zpRJ5ECcQiOqcguqEleDQ4nctVSLtzf3hQyUIikYULecNoXNGew9D
+	 W5EKJ3K0PhUwbTJ28qYvNvOFoMjjidlzQShyFNVY=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	VEGA <vega@nebusec.ai>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Luxiao Xu <rakukuip@gmail.com>,
+	Ren Wei <weir@nebusec.ai>,
+	Florian Westphal <fw@strlen.de>,
+	Pablo Neira Ayuso <pablo@netfilter.org>
+Subject: [PATCH 6.12 539/592] netfilter: bridge: detach conntrack template on invalid IP frames
+Date: Thu, 10 Dec 2026 14:40:10 +0100
+Message-ID: <20261210134045.863726466@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+References: <20261210134032.263532301@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,121 +64,101 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 16:06:29 +0100
-Message-Id: <DNH59U3QT8G0.30ZN5ED8XLME8@arkamax.eu>
-Subject: Re: [PATCH v3 2/2] nvmet-tcp: advertise a 4 MiB MDTS limit
-From: "Maurizio Lombardi" <mlombard@arkamax.eu>
-To: "Kenta Akagi" <kenta.akagi@linecorp.com>, "Christoph Hellwig"
- <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Chaitanya Kulkarni"
- <kch@nvidia.com>, "Ibrahim Hashimov" <security@auditcode.ai>, "Keith Busch"
- <kbusch@kernel.org>
-Cc: <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
- <gerencia@idkmanager.com>, <mlombard@arkamax.eu>, <stable@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261208164713.9536-1-kenta.akagi@linecorp.com>
- <20261208164713.9536-2-kenta.akagi@linecorp.com>
-In-Reply-To: <20261208164713.9536-2-kenta.akagi@linecorp.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue Dec 8, 2026 at 5:47 PM CET, Kenta Akagi wrote:
-> Commit 4a3f00262a04 ("nvmet-tcp: bound SGL data length before allocating
-> command buffers") added a command-wide SGL length check before buffer
-> allocation. The check rejects lengths above NVMET_TCP_MAXH2CDATA,
-> currently 4 MiB. ICResp MAXH2CDATA only limits the data in each H2CData
-> PDU; it does not advertise a maximum command transfer size.
->
-> However, nvmet-tcp does not provide get_mdts, so Identify Controller
-> reports MDTS=3D0 (no maximum transfer size) by default. An initiator can
-> therefore submit commands transferring more than 4 MiB, which the target
-> rejects with NVME_SC_SGL_INVALID_DATA | NVME_STATUS_DNR.
->
-> Provide an nvmet-tcp get_mdts callback returning NVMET_TCP_MAX_MDTS,
-> set to 10. With the current CAP.MPSMIN of zero, this advertises 4 MiB.
-> The existing allocation protection and per-PDU limits are unchanged.
->
-> MDTS and MAXH2CDATA describe different limits, but nvmet_tcp_map_data()
-> also uses NVMET_TCP_MAXH2CDATA as a command-wide allocation limit.
-> Match the advertised MDTS to this existing limit so initiators avoid
-> submitting commands that the target rejects.
->
-> MDTS enforcement remains a follow-up. Passthrough is unchanged:
-> nvmet_passthru_override_id_ctrl() may report MDTS > 10, but no failure
-> has been reproduced.
->
-> Fixes: 4a3f00262a04 ("nvmet-tcp: bound SGL data length before allocating =
-command buffers")
-> Reported-by: Alfonso Kuen <gerencia@idkmanager.com>
-> Link: https://patch.msgid.link/20260829013900.10392-1-gerencia@idkmanager=
-.com/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kenta Akagi <kenta.akagi@linecorp.com>
-> Reviewed-by: Alfonso Kuen <gerencia@idkmanager.com>
-> ---
-> Changes from v2: https://lore.kernel.org/linux-nvme/20261207102116.70518-=
-2-kenta.akagi@linecorp.com/
-> - Calculate NVMET_TCP_MAX_MDTS based on NVMET_TCP_MAXH2CDATA instead of h=
-ardcoding it.
-> - Add a comment explaining why MDTS is derived from NVMET_TCP_MAXH2CDATA.
->
-> v1: https://lore.kernel.org/linux-nvme/CAHAfc0e9QXPknL+safsVFdvcEFA+Q2F1L=
-N=3D6fijovzT6E0H55w@mail.gmail.com/
-> No changes from v1, except for the trailers.
-> ---
->  drivers/nvme/target/tcp.c | 16 ++++++++++++++++
->  1 file changed, 16 insertions(+)
->
-> diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
-> index 3a6ac459c583..07e514180248 100644
-> --- a/drivers/nvme/target/tcp.c
-> +++ b/drivers/nvme/target/tcp.c
-> @@ -5,6 +5,7 @@
->   */
->  #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
->  #include <linux/module.h>
-> +#include <linux/log2.h>
->  #include <linux/sizes.h>
->  #include <linux/init.h>
->  #include <linux/jiffies.h>
-> @@ -28,6 +29,15 @@
->  #define NVMET_TCP_MAXH2CDATA		SZ_4M /* arbitrary limit */
->  #define NVMET_TCP_BACKLOG 128
-> =20
-> +/*
-> + * NVMe/TCP defines MAXH2CDATA as the maximum data length of an H2CData =
-PDU.
-> + * nvmet_tcp_map_data() also uses it to cap the whole command.
-> + * For now, advertise this per-command limit in MDTS.
-> + * This formula works as long as NVMET_TCP_MAXH2CDATA is a power of two
-> + * above 4 KiB and CAP.MPSMIN stays 0.
-> + */
-> +#define NVMET_TCP_MAX_MDTS		(const_ilog2(NVMET_TCP_MAXH2CDATA) - 12)
-> +
->  static int param_store_val(const char *str, int *val, int min, int max)
->  {
->  	int ret, new_val;
-> @@ -2302,6 +2312,11 @@ static ssize_t nvmet_tcp_host_port_addr(struct nvm=
-et_ctrl *ctrl,
->  			(struct sockaddr *)&queue->sockaddr_peer);
->  }
-> =20
-> +static u8 nvmet_tcp_get_mdts(const struct nvmet_ctrl *ctrl)
-> +{
-> +	return NVMET_TCP_MAX_MDTS;
-> +}
-> +
->  static const struct nvmet_fabrics_ops nvmet_tcp_ops =3D {
->  	.owner			=3D THIS_MODULE,
->  	.type			=3D NVMF_TRTYPE_TCP,
-> @@ -2313,6 +2328,7 @@ static const struct nvmet_fabrics_ops nvmet_tcp_ops=
- =3D {
->  	.install_queue		=3D nvmet_tcp_install_queue,
->  	.disc_traddr		=3D nvmet_tcp_disc_port_addr,
->  	.host_traddr		=3D nvmet_tcp_host_port_addr,
-> +	.get_mdts		=3D nvmet_tcp_get_mdts,
->  };
-> =20
->  static int __init nvmet_tcp_init(void)
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-Reviewed-by: Maurizio Lombardi <mlombard@redhat.com>
+------------------
+
+From: Luxiao Xu <rakukuip@gmail.com>
+
+commit 75dc1bad7897766e722e1552e5408e2497d6be36 upstream.
+
+A bridge rule such as nftables `ct zone set` can attach a conntrack
+template with IP_CT_NEW to an skb before nf_ct_bridge_pre() runs. When
+a frame has an ETH_P_IP or ETH_P_IPV6 protocol, nf_ct_bridge_pre()
+performs header pull, length trimming, and nf_ct_br_ip_check() /
+nf_ct_br_ipv6_check() validation before invoking defragmentation and
+nf_conntrack_in().
+
+If any of those six checks fails, nf_ct_bridge_pre() returns NF_ACCEPT
+immediately without passing the skb to nf_conntrack_in(), which would
+normally clear skb->_nfct and drop the template reference on parse
+failure. Because nft_ct_get_eval() evaluates NFT_CT_STATE from ct and
+ctinfo before rejecting template objects, the retained template causes
+malformed, truncated, or wrong-version IP frames to match `ct state new`
+instead of `ct state invalid`.
+
+Jump to a shared error path that calls nf_reset_ct(skb) before returning
+NF_ACCEPT on all IPv4 and IPv6 header/length rejection paths so the
+template reference is released and the frame is treated as invalid,
+even on kernels without downstream template filtering in ct readers.
+
+[ While at it, drop packet if pskb_trim_rcsum() fails, when memory is
+  exhausted. --pablo ]
+
+Fixes: 3c171f496ef5 ("netfilter: bridge: add connection tracking system")
+Cc: stable@vger.kernel.org
+Reported-by: VEGA <vega@nebusec.ai>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/3cf187b612fd78f8835fa9dad870326ce380f82f.1785479514.git.zhilinz@nebusec.ai
+Signed-off-by: Luxiao Xu <rakukuip@gmail.com>
+Signed-off-by: Ren Wei <weir@nebusec.ai>
+Acked-by: Florian Westphal <fw@strlen.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ net/bridge/netfilter/nf_conntrack_bridge.c |   16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+--- a/net/bridge/netfilter/nf_conntrack_bridge.c
++++ b/net/bridge/netfilter/nf_conntrack_bridge.c
+@@ -258,28 +258,28 @@ static unsigned int nf_ct_bridge_pre(voi
+ 	switch (skb->protocol) {
+ 	case htons(ETH_P_IP):
+ 		if (!pskb_may_pull(skb, sizeof(struct iphdr)))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		len = skb_ip_totlen(skb);
+ 		if (pskb_trim_rcsum(skb, len))
+-			return NF_ACCEPT;
++			return NF_DROP;
+ 
+ 		if (nf_ct_br_ip_check(skb))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		bridge_state.pf = NFPROTO_IPV4;
+ 		ret = nf_ct_br_defrag4(skb, &bridge_state);
+ 		break;
+ 	case htons(ETH_P_IPV6):
+ 		if (!pskb_may_pull(skb, sizeof(struct ipv6hdr)))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		len = sizeof(struct ipv6hdr) + skb_ipv6_payload_len(skb);
+ 		if (pskb_trim_rcsum(skb, len))
+-			return NF_ACCEPT;
++			return NF_DROP;
+ 
+ 		if (nf_ct_br_ipv6_check(skb))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		bridge_state.pf = NFPROTO_IPV6;
+ 		ret = nf_ct_br_defrag6(skb, &bridge_state);
+@@ -294,6 +294,10 @@ static unsigned int nf_ct_bridge_pre(voi
+ 		return ret;
+ 
+ 	return nf_conntrack_in(skb, &bridge_state);
++
++invalid:
++	nf_reset_ct(skb);
++	return NF_ACCEPT;
+ }
+ 
+ static unsigned int nf_ct_bridge_in(void *priv, struct sk_buff *skb,
+
+
