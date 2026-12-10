@@ -1,60 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914859;
-	b=OKLxyE/ZnruBImF6HuKGhtyewYpr/T098GNOzbJ2xHv6577gtzapFLlx6NKz3quvFFFe
-	 sAGvG9M7uIL1RddBM86mdacfZZSmbi2IOQaS9siHg0kX6XxdLHnrMP2onJikLG/24ADPZ
-	 uMJx6/oIhQuSZoR5VFWd1urFlqHZzjRpVrgX6c9JD5dqCx2nHIQvHccj6lqH7Wkfw0oOe
-	 bt24unZJN7On40Qhc3+IlfJTrr1DmL2QMPcQkFoTkEiOSEXMNHgfxutgsfS303W3kepxj
-	 CuqnRwBAX5+zNFSbv7yTHYMKg7ilU0XkK72J6Sa88fTZGODXTg0nebUjMpC0b5ILu/g==
+	t=1796914860;
+	b=0QjULEBWasqOvm//513Zvvd1odeIB9/8NBxnOjONM5FZIoVqwskyGD1gqyRxWUveTDx8
+	 p9R96QDY21TMJDeew3TDlfDWdvdZ8LE6APVU1Fof+Fg5MmkHa5XcN0jXckejf6c/p9A90
+	 hEdS557/ARhNeboWc4ygLdOLkEOf+CYt6Pvnt42eOv4M2T0unlio3jKsUlQE/ue4EiVna
+	 /GZPXdTG6Tg26Arcimynr6wr682n10jWdUhxkSHj0XD8vJsU8NTxEzcQtx0CrIDOUUCQL
+	 XqoYIaquTC2HguaMmnloDhoyc6BRBOQ5Mpw2GW5VsHYPvZPwRcdiI9GooDAzmHz/DjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914859;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914860;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LPky4UTM5JO0YRAWSkt+0t6OMzKC0X/cUBlvrukgPAA=;
-	b=R7IhGhQBSiIsRoPMFekriZ81jrjo38iVFkk+LEW+dTHV6hjTFyw6WY1WZL7jwKuFxcKo
-	 DmtznwY5zXBT+LLFXE1HzoVLJnxHPWt/VIkCfoa5D/ToQUp9rkfvxOdZH2d5/kgccx8Ng
-	 l7ivL/UZK0l5LZwSAEdS+Yg+LkMgHoxL18DCc0jZGLCdRYI9obaTODbu1urJh4i8za3ie
-	 Eg+P93PJW94mNwsXJPe62SV3+bjEiddMmrIE3h+tIsgfVAbrzinsWvHeZ8wQzmey4ppML
-	 x53uzY/owqle/mDugmXRhHVSwhCcqDZWZjjZiQbZaolaLaF05ny9ADLzgCYRpGnWExQ==
+	bh=ZIbCPSKtEy3cs0hdpurLK18jYX04KP9AKHDSE+SjG8I=;
+	b=1q8TUL34sDtmagOVlLoE62rL7BErATIKiZSTXFWb14OtD33Ls9iCrUswFGJAqQdQHzoT
+	 N/m9w8DR8d0bE9vkjE0jd2P1kg8c2T5A291ZQf0jNQtbaq2IkzH8qsb5j8dmHE/dUlKAV
+	 RTmBl97bRr5xtHs9KQFIqPCiha9XMPi5N41M/1TR4fFuUIqWTbCfzqkoZKOrOZDZAcv+b
+	 fqB+SvV+TnjmX6vmIJQUYVx7dp00bqFVSU/IWZfF6jLdhqaaNki9D4VLEaZqpFmSYAKIu
+	 qwx/LAg/jppRmNFClM1ac57KJ10d0A8zWEsw23/vVnHGLbeKbpXzEBdNjWLIs8D4ctg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TdUhazrd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZDIVoXRl;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 485F9606A331;
-	Thu, 10 Dec 2026 15:00:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18928606A6AD
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:01:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18928606A6AD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TdUhazrd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5142C1F00936;
-	Thu, 10 Dec 2026 15:00:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914858;
-	bh=LPky4UTM5JO0YRAWSkt+0t6OMzKC0X/cUBlvrukgPAA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TdUhazrdGGmoPuIPivSKeBF+SoS2sRCxAl/jToGyTfmlsn8SXrRHAmvpyCH4LfLga
-	 2/AJXZYw+Q8NZNXv45DO4+u3ca6c873EGD2T+ZGWhwR2JyS6Tp53uVDwl9xKblEWWK
-	 MRhyDNXFw9+YnXfG5l3KwfnOs3CTqOldMPkjsRyE=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 390/592] net/mlx5e: Serialize ipsec encap reservations with eswitch operations
-Date: Thu, 10 Dec 2026 14:37:41 +0100
-Message-ID: <20261210134042.206521279@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZDIVoXRl
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce15b24ec2fso870465a12.3
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 07:00:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796914859; x=1797519659; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZIbCPSKtEy3cs0hdpurLK18jYX04KP9AKHDSE+SjG8I=;
+        b=ZDIVoXRlOREsf3cavOYp7/sYv5ae+OeiFrq73tpSo5Wcgabcg+eQX42BQRYeK8f/mu
+         3p7VxTMjCRg5kkSDzZS28pos1SobRPKM/idNxWv0XWOgcvftTljxmfPGUOtGYSnoCDU3
+         Nf0Ql693eHDOVAjStG3/bsNkGyGN1FstPj2GqaB89uPuaU4gTbUA28fxL5KyUSKL9cWC
+         Ndrn5WC/YR/OvlAZSlaOv98xb5kExsW+spPcVczGVvJJuF1V9wwEIuROTwed5fN6UB8F
+         DFHN0LyxDCTS6eJ4w7hWy2o40Dj5UuTBNFi+Qhbws/YZN9kFP0u79MgF8YvBp/coNUc+
+         sdfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796914859; x=1797519659;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZIbCPSKtEy3cs0hdpurLK18jYX04KP9AKHDSE+SjG8I=;
+        b=xzs9yPildPwUUYHsoIq014odm4xUNwmJAZUSeQ3FvoZdApw7RGn3sE7nmWUFS1VRM0
+         ZiZSRkTXAypa1RlRYrtWWONApfzdl7XJIB0Ie1ehPTCnRvEoNvYjviVWWGNrvTmEuPQW
+         Y8g0nz9lCg3FZxNM0c7MkIw4SzgLIeY6AjqRIJWpad88Bp6htVd5xUmtemanBxUtFem4
+         yoHxJ/3xraV7x/XMwgO+W7lyHCtPm7cJEGhDLWLTMEidgHqkwtCse/w12nVz6qqzIwD6
+         qXfHPFbYue5nXLuhCNX6zy4lCC4wAUdak6wNrpROXGYPsx8mTpjzbVJJz1QQ8BJaZcDC
+         pgxw==
+X-Forwarded-Encrypted: i=1; AL+hErFXQNSMc1oYeab+Mt9bI2Gm+0jfIKWoAvjXIaFbPlfVJ4Nwy0VRb41afmqQXfuA7RQTb7e/Q6U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGEW38DEI4zGc83Xg2fu/e7OoHSTuV+ywJEynLRQxOQcWUN/oxM
+	UuP11mr/jpfHaZsWbr325SYkQ2qhQfuHGX34iMHy3L6XfEHNN0wjoMiN
+X-Gm-Gg: AZFdTZf+c92+ePAOB/UGEnnyLKpTh8Kyd96eba5UZ92MhleUOTM2NVFufVrn5mEhn7P
+	x16AoobV5xk+ADwqOGVKTmZ8G1IJsHscaTzrtBXwdvxycE65fT1ZgUbOSx+i2EGwqjOKpruKLiT
+	2JSmOvVSBpfcAp4oBrNnLSMONSyTBp5jPG9dFgG6wryRMkLwwPkPhSr3AzbooTBnoV7rVxmUi1P
+	gtAPzNDMOSmPY6wimNeINOCfWcJlVfe26rWgbqDvvq+/hlpFueNaY0W2VbGaWeL/jPLH4X8xr6W
+	+NfYYlO9Ywc9lLq031QnQpZg8WMjAqfpgXXOHj1qfrkgfg+DjlP9N40Uw3VXpHKljRInhJTFmZv
+	jse1SE2SIqKVlmKi0Ai+ETtTD0WFTB6fQeuj9YbZ+4jw6U6U0Yk1lo4lFqFgLyEfJm0ZLRr6gjM
+	C9rmRbslm4MvMwZso1oUTDZuyubuwhTJK2V12Xxb6sSD2fnM7B/PpMX5TIMJCxnnQJNp9HRyEKS
+	Kehqxsl64/77mLcC5EOpvx/7YK+DeC2eWjl2V9+3go/TEZ3/pQHynTr9M9r78p8iPwesnfgOkjz
+	jyTQzvI+xacRwaIKfqIKpoN7wzhHuVRsB8tszTygD0Y+agQVBeut4q/mNQhJECxlbQd/Qng6ZcM
+	Wk1UOaw4SOcD93kUfpiI=
+X-Received: by 2002:a17:90b:5868:b0:3b8:4ad4:7fd3 with SMTP id 98e67ed59e1d1-3b86f861458mr6494920a91.65.1796914859096;
+        Thu, 10 Dec 2026 07:00:59 -0800 (PST)
+Received: from arch.localdomain (ec2-18-162-110-22.ap-east-1.compute.amazonaws.com. [18.162.110.22])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a05273b4sm3782502a91.6.2026.12.10.07.00.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:00:58 -0800 (PST)
+From: Jun Yan <jerrysteve1101@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jun Yan <jerrysteve1101@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 8/8] regulator: bq257xx: Add platform device ID table
+Date: Thu, 10 Dec 2026 23:00:03 +0800
+Message-ID: <20261210150003.853955-9-jerrysteve1101@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+In-Reply-To: <20261210150003.853955-1-jerrysteve1101@gmail.com>
+References: <20261210150003.853955-1-jerrysteve1101@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,188 +110,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+The bq257xx MFD core registers the regulator sub-device as a platform
+device using MFD_CELL_NAME(), so udev reports a "platform:<name>"
+modalias. Add a platform_device_id table with MODULE_DEVICE_TABLE() so
+the driver is auto-loaded when the parent MFD device probes.
 
-------------------
-
-From: Cosmin Ratiu <cratiu@nvidia.com>
-
-[ Upstream commit b102f927c69e2d7cf849bcfb7f7b0cd6e52fc1b0 ]
-
-mlx5_eswitch_block_encap() takes mode_lock but ignores
-eswitch_operation_in_progress. mlx5_devlink_eswitch_encap_mode_set()
-claims the operation and drops mode_lock while rebuilding the FDB and
-updating offloads.encap, so a reservation can read a stale or
-rolled-back encap value. In diagram form:
-
-T1: first IPsec SA (NIC table)   T2: encap none -> basic
-                                 mlx5_devlink_eswitch_encap_mode_set()
-                                   down_write(&esw->mode_lock)
-                                   sees num_block_encap == 0
-                                   eswitch_operation_in_progress = true
-                                   up_write(&esw->mode_lock)
-                                   esw_destroy_offloads_fdb_tables()
-mlx5e_xfrm_add_state()
-  mlx5e_ipsec_fs_tunnel_allowed()
-    mlx5_eswitch_block_encap()
-      down_write(&esw->mode_lock)
-      reads encap == NONE
-      num_block_encap++
-      up_write(&esw->mode_lock)
-                                   esw->offloads.encap = BASIC
-                                   esw_create_offloads_fdb_tables()
-
-The race happens therefore because offloads.encap is not consistently
-accessed under mode_lock. There are other variations of the above race
-(e.g. in rollback, or in tx_create()).
-
-Use mlx5_esw_lock() to reject a reservation while an operation is in
-progress. This implies changing mlx5e_ipsec_fs_tunnel_allowed() to
-propagate the error. Note that these are not new failure modes as it
-seems on first glance, because if the eswitch_operation_in_progress flag
-is set, rx_get()/tx_get()->mlx5_eswitch_block_mode() already fails with
--EBUSY. The new code simply protects against an operation initiated in
-the short window after mlx5_eswitch_block_mode().
-
-This race was found by Sashiko during inspection of another patch of
-this series. No attempt has been made to trigger it, as it requires very
-precise timing.
-
-Fixes: baac8351f74c ("net/mlx5e: Reduce eswitch mode_lock protection context")
-Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
-Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261105211637.1083978-3-tariqt@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Kept the existing one-argument mlx5_eswitch_block_encap() call in RX and TX flow-table creation only, since IPsec state setup already propagates creation errors. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 981dd162b635 ("regulator: bq257xx: Add bq257xx boost regulator driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
 ---
- .../mellanox/mlx5/core/en_accel/ipsec_fs.c    | 18 ++++++++++---
- .../net/ethernet/mellanox/mlx5/core/eswitch.h |  6 ++---
- .../mellanox/mlx5/core/eswitch_offloads.c     | 26 ++++++++++++-------
- 3 files changed, 33 insertions(+), 17 deletions(-)
+ drivers/regulator/bq257xx-regulator.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-index 1c4c390ed5111..5e8d84680e21d 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-@@ -705,8 +705,12 @@ static int rx_create(struct mlx5_core_dev *mdev, struct mlx5e_ipsec *ipsec,
- 		goto err_add;
- 
- 	/* Create FT */
--	if (mlx5_ipsec_device_caps(mdev) & MLX5_IPSEC_CAP_TUNNEL)
--		rx->allow_tunnel_mode = mlx5_eswitch_block_encap(mdev);
-+	if (mlx5_ipsec_device_caps(mdev) & MLX5_IPSEC_CAP_TUNNEL) {
-+		err = mlx5_eswitch_block_encap(mdev);
-+		if (err < 0)
-+			goto err_encap;
-+		rx->allow_tunnel_mode = err;
-+	}
- 	if (rx->allow_tunnel_mode)
- 		flags = MLX5_FLOW_TABLE_TUNNEL_EN_REFORMAT;
- 	ft = ipsec_ft_create(attr.ns, attr.sa_level, attr.prio, 2, flags);
-@@ -763,6 +767,7 @@ static int rx_create(struct mlx5_core_dev *mdev, struct mlx5e_ipsec *ipsec,
- err_fs_ft:
- 	if (rx->allow_tunnel_mode)
- 		mlx5_eswitch_unblock_encap(mdev);
-+err_encap:
- 	mlx5_ipsec_rx_status_destroy(ipsec, rx);
- err_add:
- 	mlx5_destroy_flow_table(rx->ft.status);
-@@ -963,8 +968,12 @@ static int tx_create(struct mlx5e_ipsec *ipsec, struct mlx5e_ipsec_tx *tx,
- 	if (err)
- 		goto err_status_rule;
- 
--	if (mlx5_ipsec_device_caps(mdev) & MLX5_IPSEC_CAP_TUNNEL)
--		tx->allow_tunnel_mode = mlx5_eswitch_block_encap(mdev);
-+	if (mlx5_ipsec_device_caps(mdev) & MLX5_IPSEC_CAP_TUNNEL) {
-+		err = mlx5_eswitch_block_encap(mdev);
-+		if (err < 0)
-+			goto err_encap;
-+		tx->allow_tunnel_mode = err;
-+	}
- 	if (tx->allow_tunnel_mode)
- 		flags = MLX5_FLOW_TABLE_TUNNEL_EN_REFORMAT;
- 	ft = ipsec_ft_create(tx->ns, attr.sa_level, attr.prio, 4, flags);
-@@ -1033,6 +1042,7 @@ static int tx_create(struct mlx5e_ipsec *ipsec, struct mlx5e_ipsec_tx *tx,
- err_sa_ft:
- 	if (tx->allow_tunnel_mode)
- 		mlx5_eswitch_unblock_encap(mdev);
-+err_encap:
- 	mlx5_del_flow_rules(tx->status.rule);
- err_status_rule:
- 	mlx5_destroy_flow_table(tx->ft.status);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h
-index af25da01181d8..ba2ac3dd01333 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h
-@@ -852,7 +852,7 @@ void mlx5_eswitch_offloads_single_fdb_del_one(struct mlx5_eswitch *master_esw,
- 					      struct mlx5_eswitch *slave_esw);
- int mlx5_eswitch_reload_ib_reps(struct mlx5_eswitch *esw);
- 
--bool mlx5_eswitch_block_encap(struct mlx5_core_dev *dev);
-+int mlx5_eswitch_block_encap(struct mlx5_core_dev *dev);
- void mlx5_eswitch_unblock_encap(struct mlx5_core_dev *dev);
- 
- int mlx5_eswitch_block_mode(struct mlx5_core_dev *dev);
-@@ -944,9 +944,9 @@ mlx5_eswitch_reload_ib_reps(struct mlx5_eswitch *esw)
+diff --git a/drivers/regulator/bq257xx-regulator.c b/drivers/regulator/bq257xx-regulator.c
+index aa5ebe3750c9..9817d861256a 100644
+--- a/drivers/regulator/bq257xx-regulator.c
++++ b/drivers/regulator/bq257xx-regulator.c
+@@ -345,11 +345,18 @@ static int bq257xx_regulator_probe(struct platform_device *pdev)
  	return 0;
  }
  
--static inline bool mlx5_eswitch_block_encap(struct mlx5_core_dev *dev)
-+static inline int mlx5_eswitch_block_encap(struct mlx5_core_dev *dev)
- {
--	return true;
-+	return 1;
- }
- 
- static inline void mlx5_eswitch_unblock_encap(struct mlx5_core_dev *dev)
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-index c50573f5cd233..1105680465200 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-@@ -3941,23 +3941,29 @@ int mlx5_devlink_eswitch_inline_mode_get(struct devlink *devlink, u8 *mode)
- 	return esw_inline_mode_to_devlink(esw->offloads.inline_mode, mode);
- }
- 
--bool mlx5_eswitch_block_encap(struct mlx5_core_dev *dev)
-+/* Return 1 if allowed, 0 if disallowed by the configuration, or -EBUSY
-+ * if an eswitch operation is in progress.
-+ */
-+int mlx5_eswitch_block_encap(struct mlx5_core_dev *dev)
- {
- 	struct mlx5_eswitch *esw = dev->priv.eswitch;
-+	int ret;
- 
- 	if (!mlx5_esw_allowed(esw))
--		return true;
-+		return 1;
- 
--	down_write(&esw->mode_lock);
--	if (esw->mode != MLX5_ESWITCH_LEGACY &&
--	    esw->offloads.encap != DEVLINK_ESWITCH_ENCAP_MODE_NONE) {
--		up_write(&esw->mode_lock);
--		return false;
-+	ret = mlx5_esw_lock(esw);
-+	if (ret)
-+		return ret;
++static const struct platform_device_id bq257xx_reg_id[] = {
++	{ .name = "bq257xx-regulator" },
++	{ }
++};
++MODULE_DEVICE_TABLE(platform, bq257xx_reg_id);
 +
-+	if (esw->mode == MLX5_ESWITCH_LEGACY ||
-+	    esw->offloads.encap == DEVLINK_ESWITCH_ENCAP_MODE_NONE) {
-+		ret = 1;
-+		esw->offloads.num_block_encap++;
- 	}
-+	mlx5_esw_unlock(esw);
+ static struct platform_driver bq257xx_reg_driver = {
+ 	.driver = {
+ 		.name = "bq257xx-regulator",
+ 	},
+ 	.probe = bq257xx_regulator_probe,
++	.id_table = bq257xx_reg_id,
+ };
  
--	esw->offloads.num_block_encap++;
--	up_write(&esw->mode_lock);
--	return true;
-+	return ret;
- }
- 
- void mlx5_eswitch_unblock_encap(struct mlx5_core_dev *dev)
--- 
-2.53.0
-
-
-
+ module_platform_driver(bq257xx_reg_driver);
