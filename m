@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916561;
-	b=2wB90fDjlxA6yedRbNHYUQcvMskhuzQRIJN2kzI2ZFjunxOrR3pZqZExMH4SsxIibUZB
-	 a4QPJ5QqB8u+QzIh/a8PQOo0VzSph+1t2Im2HkWW7j56uvP3ZoIcqHK9Q6RN/x1+mOn1t
-	 H4FLXell3E0iI7V7AyMFrqvfRC+D4/AHJ2ErChnBcAhdRJ5ZaTjEq7+oapp6NNUQz36Kh
-	 mlBa2iqPr8w20B5lffVnxREush87SgNHzItPpeYQLxUsXPBbw9VlobJ0/ep+Tc26Lz7NE
-	 zYnVCoSEA7Oy9se0i6fM0tQQAwiQGD8h0/la9e04y85/c2jd0DWf2+gY2SsBTcpxGnw==
+	t=1796916567;
+	b=d7/+TJDeeZvrDSIa6JW1qxmGxch1cTyMNT+t1rwJo5ZK63o/fitY+WlX5IGZaSsqMHhf
+	 PhDTJnokDRyjqb++Gqbfj3spO7h4Em+a4UfTDHGIAsNmKeEMjWguYch0+uFL76mAzsRmE
+	 TflxLIqT995VwqysTuwJErLjOIVJ0FHeT5op+On8bqdxUZAlp6lVXAr8MGvIyeLo4SJ3j
+	 gQMs5d8teexQfh4vEwvgW+6upRTY/3ij6ShH1r4aae6WiYeBB1ETaZP9fF66XhiOcqCoS
+	 UpyPs1HrfEhmHCfhwn5eys6smL8iMHZj2EvThvktccL9ow+O5F/uPGQ/5+c97COkSAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916567;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=iEEzz+w9LbO1KbIpm8uQR0YA3jWbOUqmgYObnkLq3FU=;
-	b=SXkXdOO4EbbkBBsKSyODW3qPHfhZAI4i1LuQIF3CKvGLKVU5TFmyXSP8maY+Ru6na7ID
-	 RgbEwBLZomsMGtk+Udy14/U4kKyhDVKVWPPjzXEW3GjbbTi2oWgD/Zuins2qxaInTDE8Q
-	 DmyYCMQZIjlzp5U50/NYo0D8Dn/l0BBXI7+jFg7VdRGhZtu+ZrUXaiztRtr68nPEUFZ8V
-	 SlZeaS0rzYEv+unYgJNlWFdgsqf2+st8wfRzkr/l3QI32Qj26PpRTOSvABH3T14y0MQuq
-	 THZdLk4bgWTZ04X663kpUwqJKtpNcn/dz9ztYKkSSXbyrf49ej/5m/zcEwGZy1y9FhQ==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Lu/+TSTsWNW7+ltCjCotsKsnE6lwoSlzjpdJQY9+8S4=;
+	b=dzHhz3dMQ62UwafTVERAHjo3+3esRSTUqC78E/sOoz8IcSFA47GOd+C/Zd48VWwSLKMk
+	 G4ikcMcfco29UE8eafxOep3M6hzeqE5R3SDqTkIXtzoNVxjikSY9y7pnEGSKDILby/Epw
+	 ebSqPWy6/RmLJHOtTlh59FD+BJYHw35Kr13La7SczzIIE7cnBACDI627eykwbKUzwvWWf
+	 cJmsgsZuOpZ1CS1QTyMGvAkV+y70OjUrNTzZGOxZ5Lq0NmBIZoIFxRM5QxzRuLp1tpAKm
+	 JxSSXjyv41SEpMpAYEcSng1CQai8o7nms/4f1MMCjnep4JLYG2HX8GDDiEtZDLne9DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxYQIvO7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PyVX+dS2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D674606A31A;
-	Thu, 10 Dec 2026 15:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03164606A31A;
+	Thu, 10 Dec 2026 15:29:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxYQIvO7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1DF71F0092B;
-	Thu, 10 Dec 2026 15:29:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916561;
-	bh=iEEzz+w9LbO1KbIpm8uQR0YA3jWbOUqmgYObnkLq3FU=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PyVX+dS2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2D2D1F00936;
+	Thu, 10 Dec 2026 15:29:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796916566;
+	bh=Lu/+TSTsWNW7+ltCjCotsKsnE6lwoSlzjpdJQY9+8S4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UxYQIvO7m21iYed5dZGs6vCUYPd22RbTD+oKSXZVyvtcmFCxk3JT+/9b9utVq9Q7I
-	 /A7LI8k2K5hx/vQQYHsZaGZDimppFl+L57FZEFAejCgtpdDk8OQw2bW7ARSxTajZBb
-	 UFduoxhQfXUqLiu5G33FtRZI63fm2DV9+H3B1B4/8C1Pd/UEXt5PSKWgexoHmIX38h
-	 0f0vDTTWHp4qwT2sIb8DQzzUQyTp2lFpHYzhDxx2+nv8C7TlDbWvard97ky6RhMm1y
-	 U9p8+yK36VENA5hTsDb9+0XiQTvW6nmOYeF9RFEMCXn56wcSk0rViZMMqUAHUWRfFl
-	 5s/Czxk62WZCw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Griffin Kroah-Hartman <griffin.kroah@fairphone.com>,
-	linux-input@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/5] Input: aw86927 - use devm_work_autocancel() for haptics play work
-Date: Thu, 10 Dec 2026 15:28:30 +0000
-Message-ID: <20261210152859.2691009-3-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210152859.2691009-1-lee@kernel.org>
-References: <20261210152859.2691009-1-lee@kernel.org>
+	b=PyVX+dS2bak0J+oHDTVERrwtPeizn3k/FI3ICcAe4eY8hhgh8C2Su6oCKBAWaydZz
+	 A5eLcDEJgbwu0xpfQjxmolIvI1i4wtPj1mn9/n4o98jC1FAzI6RqHK+8N0sWJ8WKI6
+	 9K12fBjdFS+9MztAIK5hBEtpOw3gqPW1KS6ICGd4=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Jesse Zhang <Jesse.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 394/502] drm/amdkfd: keep the DMA addresses of a range intact if splitting fails
+Date: Thu, 10 Dec 2026 14:39:02 +0100
+Message-ID: <20261210134033.601808937@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
+References: <20261210134023.102649807@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,48 +65,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-aw86927_probe() initialises haptics->play_work with INIT_WORK() and
-relies solely on aw86927_close() to cancel it.  When the input device is
-inhibited at unbind time, input_unregister_device() skips
-aw86927_close() while evdev flush can still schedule play_work, allowing
-aw86927_haptics_play_work() to run after devres frees haptics.
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-Use devm_work_autocancel() before registering the input device so devres
-cancels play_work after input_unregister_device() and before freeing
-driver resources.
+------------------
 
-Fixes: 52e06d564ce6 ("Input: aw86927 - add driver for Awinic AW86927")
-Closes: https://sashiko.dev/#/bug/linux-819bee30-4290-430a-b9a3-7dbb99d73505
+From: Jesse Zhang <Jesse.Zhang@amd.com>
+
+[ Upstream commit 63b42ad2fdd371ae4a86658295943d60a86a519b ]
+
+svm_range_split_pages() splits the DMA address array of one GPU after
+the other, and each split replaces the old range's array by a shorter
+one. If a later GPU's array can't be allocated, the old range is left
+with the arrays of the earlier GPUs already shortened, but with its old
+size. Unmapping it then walks past their end.
+
+On navi31 with its iGPU, an SVM range accessible by both GPUs, and
+unmapping a page in its middle with allocations failing in turn through
+failslab:
+
+  BUG: KASAN: slab-out-of-bounds in svm_range_dma_unmap_dev+0x13f/0x170 [amdgpu]
+  Read of size 8 at addr ffff88819ac32800 by task kworker/8:1/171
+   svm_range_dma_unmap_dev+0x13f/0x170 [amdgpu]
+   svm_range_dma_unmap+0x119/0x2c0 [amdgpu]
+   svm_range_free+0x312/0x520 [amdgpu]
+   svm_range_handle_list_op+0x326/0x500 [amdgpu]
+   svm_range_deferred_list_work+0x338/0x790 [amdgpu]
+  Allocated by task 2749:
+   svm_range_copy_array.constprop.0+0x55/0x190 [amdgpu]
+   svm_range_split+0x388/0x17b0 [amdgpu]
+   svm_range_unmap_split+0x254/0x370 [amdgpu]
+   svm_range_cpu_invalidate_pagetables+0xb29/0x11d0 [amdgpu]
+  The buggy address is located 0 bytes to the right of
+   allocated 2048-byte region [ffff88819ac32000, ffff88819ac32800)
+
+Split the arrays of all GPUs first and only replace the old ones once
+all succeeded. With that the 2759 unmaps of the same sweep give no
+report.
+
+Fixes: f80fe9d3c114 ("drm/amdkfd: map svm range to GPUs")
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 3cbd0b498ac18821ec01c08e39050a4d22ea9eeb)
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+[ sashal: Kept the existing helper call in svm_range_split_pages() because its older signature omits VRAM page counts. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/input/misc/aw86927.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c | 23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/input/misc/aw86927.c b/drivers/input/misc/aw86927.c
-index e1b811e183ea..332f9757426b 100644
---- a/drivers/input/misc/aw86927.c
-+++ b/drivers/input/misc/aw86927.c
-@@ -10,6 +10,7 @@
- #include <linux/bitfield.h>
- #include <linux/bits.h>
- #include <linux/delay.h>
-+#include <linux/devm-helpers.h>
- #include <linux/gpio/consumer.h>
- #include <linux/i2c.h>
- #include <linux/interrupt.h>
-@@ -827,7 +828,10 @@ static int aw86927_probe(struct i2c_client *client)
- 	if (err)
- 		return dev_err_probe(haptics->dev, err, "Failed to request threaded irq\n");
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+index 65e9ec053d3a2..cd248f6e29c63 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+@@ -943,7 +943,7 @@ svm_range_split_array(void *ppnew, void *ppold, size_t size,
+ 		kvfree(new);
+ 		return -ENOMEM;
+ 	}
+-	kvfree(pold);
++	/* The caller frees pold once all arrays of the range are split */
+ 	*(void **)ppold = old;
+ 	*(void **)ppnew = new;
  
--	INIT_WORK(&haptics->play_work, aw86927_haptics_play_work);
-+	err = devm_work_autocancel(haptics->dev, &haptics->play_work,
-+				   aw86927_haptics_play_work);
-+	if (err)
-+		return err;
+@@ -954,15 +954,32 @@ static int
+ svm_range_split_pages(struct svm_range *new, struct svm_range *old,
+ 		      uint64_t start, uint64_t last)
+ {
++	dma_addr_t *old_dma[MAX_GPU_INSTANCE];
+ 	uint64_t npages = last - start + 1;
+ 	int i, r;
  
- 	haptics->input_dev->name = "aw86927-haptics";
- 	haptics->input_dev->close = aw86927_close;
++	/*
++	 * Split the arrays of all GPUs before replacing any of them, the old
++	 * range must stay intact if one fails.
++	 */
+ 	for (i = 0; i < MAX_GPU_INSTANCE; i++) {
+-		r = svm_range_split_array(&new->dma_addr[i], &old->dma_addr[i],
++		old_dma[i] = old->dma_addr[i];
++		r = svm_range_split_array(&new->dma_addr[i], &old_dma[i],
+ 					  sizeof(*old->dma_addr[i]), old->start,
+ 					  npages, new->start, new->npages);
+-		if (r)
++		if (r) {
++			/* new->dma_addr[] goes with the new range */
++			while (i--)
++				if (old_dma[i] != old->dma_addr[i])
++					kvfree(old_dma[i]);
+ 			return r;
++		}
++	}
++	for (i = 0; i < MAX_GPU_INSTANCE; i++) {
++		if (old_dma[i] == old->dma_addr[i])
++			continue;
++		kvfree(old->dma_addr[i]);
++		old->dma_addr[i] = old_dma[i];
+ 	}
+ 
+ 	return 0;
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.53.0
+
+
 
