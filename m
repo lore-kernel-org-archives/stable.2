@@ -1,47 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895887;
-	b=OC5zw9V0HwTUu5C3fvg8GuXeNZWjTObPaFQK1gvQ4pRZO30zSil0QT9PswNGX4voSB+R
-	 gAR5NZ22Oi1hjeQRgeiTu3mqTljB4mls4fpTHdJtroH+b7maIFash4rWEfiqXOLk0svMF
-	 u+Eb2EB5MAKz179H/gsSBooQTudQbZY+qZkZW0VukyBZX49ArdaqsiryOaLOoBmyDEmk4
-	 DmUXPPCO6PJSx1FJ9IlAlUMDmsuMSKQhy+vcVxZhI5jsaap4lZc6VeyzA+h5e9v6xPHDI
-	 Mz0HHGfY6JW0GvNgDMnhlEN4G75UNmUbgx4CvAYg5zxPZNwF+xQWTPJ4MWBLBl5PKxw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895887;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/tjrYFXGUugnMpuHI+Op7HnNdKjviXk0lBi9U6GrMLI=;
-	b=tZC8anCbBJyHYM3qXa9gdtFoxgC6z+OW+YEOtPXP1XrWSj3nS6J+578HcMs6pGX0Zcdo
-	 ThKIkVJ7/S7/BZyt6BgHNdFA1E5Ic/ST/VwVMgsh/ID/sUBpvJwMtujbP754RwTim4TmV
-	 KyJeYTaZDLtj3U2DrLYjsrLmOQNp9vo71NmZM7zmh7fbzpE9qr/2tw2VFxKyc1Ko+eM/q
-	 DcSePHbLw/jkKb58rnhKlJSkWVOSqJPLSWliwy1O/9atIClWrmPewBOL7oAVRCxIMEd2j
-	 kPxyBxyxiWD6gn8hFftkRakZ29quB3909AzmBDuPK7LOyTDYT1DVl7O5vU3C+0XlfXQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RKHarmDR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796895899;
+	b=jRij9HGf+Cf2fHuH/MohS9/5jlumSQm/CmF7anOhIs5ytaKhMd0ErQ8JaITX7Gcv2KRX
+	 ql1CMv4gxkn/mX7hsSQZlai+3dqJBDJhtCKM4sZshx3n1iWJ5YAjDD4riWwm5jfD2G835
+	 MD+u4vixg4r6XpXJbTFQWyj1iz+Ub3vAXyjagpwkseq/YgTLnGTHcUcqZGFBEK6vAieCd
+	 AbSge+EbaK/6X1mJW1GWoN3xOr8QFQpO1vD7TJP88QblEmgNBsLYPl/tiGEogo47DGE4u
+	 lDMdPwU4eIwlzwrTqJ7JC+ddnvq3tc7wX4osNQ9HE7A4DlZAqRg0GR1GtPbPVV2Y7mA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895899;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=OG10miulgTv2OIJo0rINR2aCxzUEsyyEKzFJfGXH4aw=;
+	b=3ZpN+rFRyVqfEU7JKd53t8A4U4a1ubj7JWWOhSkl8yNhSBKjYiyWfwDIm1pPBc0vfaXu
+	 tCO0ImufygUDNzhAKRqsrSrdIj5isYUx41nAMfqRu7TzB9z2sf2+p5zTIsp0caJY1Cz5c
+	 j3T5ay4LCdJip9wTRz8UXFQo1h9tPLclFEc5DkXjAM/BhmBIOcnDEKIQtemTpHvgNiiVC
+	 Izo+vOcohA3tvi3itVwcT0buEZ5Al2jgQsVsfAelj6sGuAVm/fe4kDAcrbg7KIbYb1qaS
+	 iVSKIaGWJHxZXFtM/KKUZ3sCcZe40g6+2/XoMUyBrzhSEEuNtdTvl5xMAdAnOuypMwg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tYU/Q62k";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.178
+Received: from mail-vk1-f178.google.com (mail-vk1-f178.google.com [209.85.221.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E13606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:44:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF62D606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:44:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF62D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RKHarmDR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF89B1F0092B;
-	Thu, 10 Dec 2026 09:44:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796895887;
-	bh=/tjrYFXGUugnMpuHI+Op7HnNdKjviXk0lBi9U6GrMLI=;
-	h=Subject:To:Cc:From:Date;
-	b=RKHarmDRfu2Vx44alBEt8XyqlCsmMfS416hwmjJW94B2aVldmBMBsmN7OAeFRojHz
-	 erlz/6ntr4ntfjAh2uPEYklpjIBonElu4sxCdQEEiDMH8feApDAF5IV8nkyWeqNcZo
-	 ofpda809+ij3NEHorbYKPQNyNQlghi3KZ7jKkKqs=
-Subject: FAILED: patch "[PATCH] xsk: set network header on skb at generic transmit" failed to apply to 6.6-stable tree
-To: kerneljasonxing@gmail.com,jamessawyer@outlook.com,maciej.fijalkowski@intel.com,willemb@google.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 10:44:31 +0100
-Message-ID: <2026121031-molecular-finishing-fa2a@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tYU/Q62k
+Received: by mail-vk1-f178.google.com with SMTP id 71dfb90a1353d-5c9e7731b34so272486e0c.2
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 01:44:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796895898; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VuCPn7IFw281m2f5/owb1Qy+rIUef/BJy+S/7rqDmNujnF1PItQCcIXjkJHGtdhvzB
+         TfuMWNihQV1P9cTvs3Cw32v5W+z3B0FEYzjcwX8fmeq5aZ893tCPT83LaP5WLTQGhos9
+         HK8W4nCdixC6tOF4skp/H6QBPcn6VYZHv2hwikAyWJuNebp4UCT/jQ2SgmBNj2KkxOEU
+         ImtWkfEPTZ2EiYkiu0NcAYTvODsd+5wV1cSe0hzkWfI+cG7iWjmMhTJ3l7ehtNJuFJzR
+         Yr8H/X3PdRe67+spdPcKFkOwShmcLl2nteSpHwAAYFYcktKXVvo8047pxizJOU7vwWMV
+         9v6w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=OG10miulgTv2OIJo0rINR2aCxzUEsyyEKzFJfGXH4aw=;
+        fh=LE7aRyp3BhSIzn19dbiUmR9SW4EszmBOUW1YwYuszsw=;
+        b=ErzJvFfCfm5qWkizGb8sBQJmrZsX68fBW9PHK3KTl6IDrLBC7YG1eA0IjdkMzntfCw
+         ONHgX/2aDGbMO5m/sQjzDBGxXVdsLma0+w4GjmuYyOPloJxBSL1Y7quIjM64YqzdNgfg
+         dMDHfo689ppjb3fXTeoFqI4XW0q7aHPXFrZ91Zc2qXmYI6hRmuDM8U6WkpmHHQ/wseDM
+         h/mPIKXOQbEDmzvNo6Tsew8GiTSSSqI5c0w4SPraJF7LIZRvwW7TaNbO9cvxp/S+nDK3
+         i1Q5x3yuZRuIdVeZIDoD7qCGkE4GEYKAwKDCvH/QU1m1KeRbOp4NpcxUNuY0ZewDqCy4
+         NqZA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796895898; x=1797500698; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OG10miulgTv2OIJo0rINR2aCxzUEsyyEKzFJfGXH4aw=;
+        b=tYU/Q62kvwfkmZmUgBy35DmycBm1ZVaNvEjM6W0BN9LTflE0XCRULu72XSZPNesen6
+         ShbNM+LEF9NV6jvREEdnCKo7u+9xkavhMaCHx2U2gdWmogHTfBlaUOpeu1X4jz8a0TqR
+         0gv5yoAefY9rRrbbniVeatOoDv+Un5vd1CFeTHElck8Cbil0O9sgxFG+YbBmh220yjXp
+         rjwVvfL+fow4i4IIR56HrKpJJqykx+KJvBp/zWT3uGrkxhZYohadx2Cq7UacZn7EpDlM
+         VrbfRYlQAHnWMaj5cUgFNgvf+J/uER29okVwrMLFLKaS5makLanorC2qR8825swyVTM8
+         Fjxw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796895898; x=1797500698;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OG10miulgTv2OIJo0rINR2aCxzUEsyyEKzFJfGXH4aw=;
+        b=biUJ8kIiN1FRj5nsG7J1W4p4t5THe3MuJiPCip7CdbWaSXjuPZvXIVnmaCQSXIF7aq
+         Ebo8/wyoHJlUw1xxspPf6fa1WKt7+ohcA0tWFKS1S7UAOmWRl6cORjS5/WoRth8MzkfQ
+         lNYgAT3Dz5mEfmr1lwK3iHvVCgnqmVOT/R9txp9EpcyoA6F+fKFS7+MA4JbBIKp4lgFj
+         hnSF8I4v2y3+P51ZHvRCzm44vA2/fQazW/KwhYOF2b/w+91yZAORWrcleNFslFV8KWKp
+         gFtcdUILaEkpW2y98vubg9OU1r6ua3Yn8IfdUPIdWSUdKf7hVubWHSodd4BHas9RzKbz
+         ouLQ==
+X-Forwarded-Encrypted: i=1; AL+hErFDatPnEzyr1MiCiNeZtxSu/YJkSZHvLHUHKy6/kAstLr10RmRm0PrmbezBX3WLHqkjBzcHfMY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmEZ36h4gmTkcfT5K05b8tRsLgTnXaaJ+k52mtxUOWJT0SfsK2
+	4XFrMvJXKAGVI75E0mp2rQZxQKhjEdhG/pw9hEHY/aj3eCVonC0ojF1ZqYqkMsrjDxq/d2a1Dkf
+	MPseDZHXZ2qgmvl9Ozb53NQ8fhdBzgRs=
+X-Gm-Gg: AZFdTZcBqUMmWsqKdk/9JlTkYs1kHAkYlVJrII8MdxJKRSrRsCJC7jm5jNcaiejw+wO
+	s8bUBk3en31ekLULKL08eA6zlJJhZmWG8LgryRx5ugvjdO59LJp094F3G9sVwHqnSEyUUcAM4FB
+	PaYmuyr1M+0Os8WBGQUcQWoAZo3FdWY07AoMecjEYJZrOVXz6m5+4S8dSdFbyHIHt5bQ8Jg4eA8
+	8gdQaMLCFMEnWRkiPfhf1xnSwMag1GQ6qSEg55ejAAbxe/WMDgYRqCEnXSzTJRj+Skxs6kP9SK4
+	I5dvpQUhPU+e3B9MygM1696n2/NcmOTtzUVBfuWJvVRrIrEPnrRQIc+QmmokuRbVxErSAkqBg0D
+	uHBhYgRBXqLinSJtCRji90Op6SrtzXs3VQMFQd4K4TrnYKVrO7sm2rkmWO1u3XunMjaUGOfEoPJ
+	nowK4v1Ew7H24lvqWZalQkQzeCG0+brfEA8AZyvAT8j99OX7GkCrZe4jY2jXS5hhdXYcWQbEbSq
+	e2Yz6n5IuhL3bjZZbu9tEh7PXOCbVVV5nNRsXovCWA2c/a7h+0P
+X-Received: by 2002:a05:6122:46aa:b0:5f0:46f8:57eb with SMTP id
+ 71dfb90a1353d-5f053018eacmr2951847e0c.0.1796895897797; Thu, 10 Dec 2026
+ 01:44:57 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,96 +106,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+References: <20261204-submit-onenand-oob-fixes-v1-v1-0-6c68634d239b@gmail.com> <875wx24tc9.fsf@bootlin.com>
+In-Reply-To: <875wx24tc9.fsf@bootlin.com>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Thu, 10 Dec 2026 02:44:47 -0700
+X-Gm-Features: Aa3M54pGxRsCvTXtNkhrMJAzLQRNtI5YgELuEqD-kpyZ0V2BHUBvAkqTuYNi8pg
+Message-ID: <CADvTj4or00hPNhWjqSELJ0OMW9aMw1tquey5XYPNMTA6sMDjgw@mail.gmail.com>
+Subject: Re: [PATCH 0/2] mtd: onenand: fix OOB transfer lengths and offsets
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Kyungmin Park <kyungmin.park@samsung.com>, Richard Weinberger <richard@nod.at>, 
+	Vignesh Raghavendra <vigneshr@ti.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Thomas Gleixner <tglx@cruncher.tec.linutronix.de>, linux-mtd@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Wed, Dec 9, 2026 at 3:54=E2=80=AFAM Miquel Raynal <miquel.raynal@bootlin=
+.com> wrote:
+>
+> On 04/12/2026 at 23:53:32 -07, James Hilliard <james.hilliard1@gmail.com>=
+ wrote:
+>
+> > A spare-only read that ends partway through its last page can copy more
+> > bytes than requested. Separately, OneNAND uses low bits of the main
+> > data address to select spare bytes, so a read or write can start at the
+> > wrong position within the spare area.
+> >
+> > Limit the last read to the bytes still requested. Take the spare
+> > offset from the OOB request and have the bad-block marker writer pass
+> > its offset there as well.
+> >
+> > Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+> >
+> > ---
+> > James Hilliard (2):
+> >       mtd: onenand: limit the last spare-area read to the remaining byt=
+es
+> >       mtd: onenand: take the spare-area column from the OOB request
+> >
+> >  drivers/mtd/nand/onenand/onenand_base.c | 130 ++++++++++--------------=
+--------
+> >  1 file changed, 40 insertions(+), 90 deletions(-)
+> > ---
+> > base-commit: 4e5457fcbc14d21e7c004c3159e78fc63838029e
+> > base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git =
+mtd/next
+> > change-id: 20261204-submit-onenand-oob-fixes-v1-10db347cf4bc
+>
+> Prerequisites are not relevant. The onenand patch set should be
+> independent. Please base all your series on nand/next or mtd/next, not
+> on your other series. Otherwise when I apply them it creates an absolute
+> mess and a lot of conflicts. Order and pace the submissions if needed.
 
-The patch below does not apply to the 6.6-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+I based these two OneNAND patches directly on 4e5457fcbc14, which was
+the tip of mtd/next when I posted them. Neither patch depends on the
+mtdchar series or any other series.
 
-To reproduce the conflict and resubmit, you may use the following commands:
+I rechecked both patches from lore. They apply cleanly, in order, to
+nand/next at 91d67e9cb907 and to mtd/next at 921ae7b784ed, with no
+other patches needed first.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
-git checkout FETCH_HEAD
-git cherry-pick -x ef7bf0628915c18d9391fb0c1fa78b581ab2c4be
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121031-molecular-finishing-fa2a@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From ef7bf0628915c18d9391fb0c1fa78b581ab2c4be Mon Sep 17 00:00:00 2001
-From: Jason Xing <kerneljasonxing@gmail.com>
-Date: Fri, 20 Nov 2026 15:39:17 +0800
-Subject: [PATCH] xsk: set network header on skb at generic transmit
-
-When constructing an skb in the XSK generic transmit path, neither
-xsk_build_skb() nor xsk_build_skb_zerocopy() calls
-skb_reset_network_header(). After __finalize_skb_around(), the
-network_header offset defaults to 0 (pointing to skb->head). The
-subsequent skb_reserve(skb, hr) moves skb->data forward by hr bytes,
-but leaves network_header still at 0. This makes skb_network_offset()
-return a negative value (-hr).
-
-When such an skb reaches a tunnel driver like ipgre_xmit(), the call
-chain pskb_inet_may_pull() -> pskb_network_may_pull_reason() computes:
-
-    pskb_may_pull_reason(skb, skb_network_offset(skb) + nhlen)
-
-The negative int from skb_network_offset() is implicitly promoted to
-unsigned int, wrapping around to a huge value. This triggers the
-DEBUG_NET_WARN_ON_ONCE(len > INT_MAX) in pskb_may_pull_reason().
-
-Call trace from syzkaller:
-  ipgre_xmit+0x958/0xcd0 net/ipv4/ip_gre.c:658
-  __netdev_start_xmit include/linux/netdevice.h:5400
-  netdev_start_xmit include/linux/netdevice.h:5409
-  __dev_direct_xmit+0x4b6/0x730 net/core/dev.c:4942
-  __xsk_generic_xmit net/xdp/xsk.c:1079
-  xsk_generic_xmit+0x277a/0x40a0 net/xdp/xsk.c:1120
-
-Reset the network header so skb_network_offset() is valid (0). For the
-non-CHECKSUM_PARTIAL case, unlike AF_PACKET, AF_XDP does not need to
-locate the real L2/L3 boundary: an AF_XDP frame is always a complete,
-opaque blob from userspace. So resetting the network header is enough
-to restore the invariant and avoid the crash.
-
-Note this is not sufficient for CHECKSUM_PARTIAL skbs, where drivers
-derive the L2/L3 split from the header offsets for checksum offload;
-that will be handled separately after this patch.
-
-Fixes: 3914d88f7608 ("xsk: Respect device's headroom and tailroom on generic xmit path")
-Cc: stable@vger.kernel.org
-Reported-by: James Sawyer <jamessawyer@outlook.com>
-Reported-by: syzbot+f16c1b285c9f63994eec@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=f16c1b285c9f63994eec
-Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
-Tested-by: James Sawyer <jamessawyer@outlook.com>
-Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Link: https://patch.msgid.link/20261120073917.63158-1-kerneljasonxing@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index ab2e4fa87a4f..18cbd50047d8 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -948,6 +948,8 @@ static int xsk_skb_init_misc(struct sk_buff *skb, struct xdp_sock *xs,
- {
- 	int err;
- 
-+	skb_reset_network_header(skb);
-+
- 	err = xsk_skb_destructor_set_addr(skb, addr);
- 	if (unlikely(err))
- 		return err;
-
+>
+> Thanks,
+> Miqu=C3=A8l
