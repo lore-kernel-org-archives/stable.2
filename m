@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914549;
-	b=XMwpBLazLjJFh4vXBce0lYq4NIENg5w7jC4oC5OAtgX5Q0/4GsurRkHMn28STb3Z/QIy
-	 XkXk5iqbAJBQC7af9kU2ayUZ8KOgDlSJOWd8sZ2WtZ4iufrNN+ukB+PnyNlql48pt7VSG
-	 cJ41+MIRnzPMZu9nZZX8+8mVMKK/jEImjyPJOAQkM6JlNgyfNS+99PV0EmJOD8oeVpVy4
-	 kexLLMyRIACKhudfqNeVMDZiBtpDIIFQOT/xuZK2aYLpKtNUgBsXFKelz9n6nNZWPlZ3F
-	 XOweh8RwbwQVvS4M5ycduxKLTkNcTnU+RlRiaAFsPoACZanOsGaLyDdGMpWlmFyQ+Bg==
+	t=1796914554;
+	b=UP3j/aAqgxKOpXtddadKNPSmHafRnJP+6xzgXRrRB6VCHj+3mp5spmOi7E7QJG2eLIP7
+	 foKVhewYzsRz1syzpRJCyL55JnG5KkFLECbjlFCsGr8y10rOdYOy+APj4nQPNNfg09lGA
+	 oQe3L0dOCKm06hK5QqbqRmcFDMb+fuxdgR0gogwpZ/rdKDhJqXX6uAYBx4MdzOFtJz7TM
+	 cwjeO1jt8GF3x3vO0ersXHV/7jqh/oONVbNlEJJP2krUB6t5M8BWKY0XvAo85JGTLY4Pp
+	 xBar9VDOvvbDR2LFNTqybqbOjCKkOKKYlqM8ATWOOzfaau/y6batXxeT9sVmzPyj0Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914554;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VTD0zZk0JF/6ARXCQPZ2mGJ6Kx7P7WjERPTCe04gYZ0=;
-	b=Sb4QpK0MhWnplqDZOQBaAwIUts6qN0rh4rN97Rn8eULdU7+OprfB6evPBidYgBlFf7AT
-	 YETKgxs1lVwz8fiUUqs9B7NVdC26LE5RyvMzvcDlfzAls3X8lB+FoiJmsX6o/AO62mOF8
-	 nvuI3s39y5mCF+9DWNPwqgmbQYMaWUOfadx/g932ZhEPXWpzd/bbiAwKMJf4lCW9idPjy
-	 uviDXYYEbiXH5AE3WTccUQkcHqU+X7mkbf+IxA0IOaiHIn8ymfj7sk7RZmVDGFWCzoz7L
-	 r19obt9xmnZ1nKhawbT+ATAEUQv5+0oaG9M6c1D1EeE6qV5/u8c0nBXOVPzemoU4n+w==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Q1RF5+kVREfaQGeCHy/I2tgFnGHn+mm2mPjuDVwd9Ng=;
+	b=CANueHZCCmrZmshSXXeSdZ/mQEzvUKFR/bBWqMzCpwGDzwZelsJpYRg2KCUlqchV61nw
+	 tonyTsrA6fgm1x/S42P1ZG2jsrAsZuWb/JQ6ynZC1hkpKzcnEAiaog7G4goXmPh5nqy8U
+	 cjR/6ubMdXaTbb3dxf0XCYdlk9QWa/U7wVtUdtAMvBjN5rqY0+PXAr+s7n4rRm8IhDoO/
+	 xRSy8FojaszMXYacmfblWdGCkhbvnXFMTZdH9pzh6iis9YS7pKwcyhboOuDWRnEk2y7lt
+	 cEAJJ/tLht0ggJX61kUJHH0o79xTzmWTwMtx/kO3uB78ni6SRYVSUYvUXr0henKDESw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMFM9uyD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rQmU1IGC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D66606A331;
-	Thu, 10 Dec 2026 14:55:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B29F3606A330;
+	Thu, 10 Dec 2026 14:55:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMFM9uyD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD6AC1F00A12;
-	Thu, 10 Dec 2026 14:55:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914549;
-	bh=VTD0zZk0JF/6ARXCQPZ2mGJ6Kx7P7WjERPTCe04gYZ0=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rQmU1IGC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149311F0092B;
+	Thu, 10 Dec 2026 14:55:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796914554;
+	bh=Q1RF5+kVREfaQGeCHy/I2tgFnGHn+mm2mPjuDVwd9Ng=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JMFM9uyDb++RTk1tHt8cyOORG4q6qqPlsA2bNoF7JJnzP7Ey+C4GwzRcr7VIsmT0+
-	 b1jZryHAAueWdZku1X3EAwpDv7O6Nvt4Gi6wjkogYnR0di0On7dld8pXOKincZ4o6V
-	 Z0PRsKyeVcAKL5B5f4WVIMF9jkvf2/SUkmWM7TdCln8jywQSJXkqMWOej+6pqsO8bR
-	 0LRaIE3+zp1jJMqaaCWJLZ192nsBneZBcSEyKd6pYphPu3MLJJQnA1JZd/X1wkfOqx
-	 Z5orV1GIRLuBI7HfyvjKR7XllwWsplrdfigqxgV8vJQmx/q9G/5fbeVdG259D/Z4jS
-	 fxk0KKMIi3HKw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jerome Neanne <jneanne@baylibre.com>,
-	Mal Nadar <m.nirmaladevi@ltts.com>,
-	Esteban Blanc <eblanc@baylibre.com>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 4/9] regulator: tps6594-regulator: Use dedicated handler for external regulator IRQs
-Date: Thu, 10 Dec 2026 14:54:19 +0000
-Message-ID: <20261210145513.2606807-5-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210145513.2606807-1-lee@kernel.org>
-References: <20261210145513.2606807-1-lee@kernel.org>
+	b=rQmU1IGCauf7XpmsO1w9cVOBxEnEMmkgQzt4iNanE6vmJRyPktZnSlDfL4x30SY9B
+	 MBf3CzAXNQGfpQOlgtYmpFVJR3gcQhBIsP7PWhAYmIcD17xCUMzGIKN0GDdGm1sRZc
+	 l6DAvDGbr62zkew+CZNVuvRDWmVDeX/5ZHBhsMBs=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 270/592] sctp: keep the port of a bound socket when adding an address fails
+Date: Thu, 10 Dec 2026 14:35:41 +0100
+Message-ID: <20261210134039.325882431@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+References: <20261210134032.263532301@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,61 +65,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-External regulator and VMON interrupts are registered with a pointer to
-struct tps6594_ext_regulator_irq_data, which has no rdev member, yet
-they reuse tps6594_regulator_irq_handler().  That handler casts the
-pointer to struct tps6594_regulator_irq_data and reads irq_data->rdev
-out of bounds before passing it to regulator_notifier_call_chain().
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-Add a dedicated tps6594_ext_regulator_irq_handler() that operates on
-struct tps6594_ext_regulator_irq_data and logs the trap without calling
-regulator_notifier_call_chain().
+------------------
 
-Fixes: f17ccc5deb4d ("regulator: tps6594-regulator: Add driver for TI TPS6594 regulators")
-Closes: https://sashiko.dev/#/bug/linux-e6806c5e-76ed-41e2-924e-7110aa9f7d58
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
+
+[ Upstream commit a0c304e6db0f8e54831369725c305808e385e91e ]
+
+Since commit 29b99f54a8e6 ("sctp: destroy bucket if failed to bind
+addr"), sctp_do_bind() releases the port when sctp_add_bind_addr()
+fails. sctp_bindx_add() also calls it for each extra address of a
+socket that is already bound, and possibly listening. There
+sctp_get_port_local() takes no new reference, but the failure path
+still calls sctp_put_port(), which unhashes the port and clears
+bind_hash and inet_num while the socket keeps its other addresses and
+stays listening. listen(0) then writes through the NULL bind_hash, and
+accept() of a pending association oopses in sctp_clone_sock():
+
+  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+  RIP: 0010:sctp_inet_listen (net/sctp/socket.c:8723)
+  Call Trace:
+   __sys_listen (net/socket.c:2016)
+   __x64_sys_listen (net/socket.c:2021)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:61)
+
+Release the port only when this call took it, that is, when the socket
+had no bind_hash before.
+
+Fixes: 29b99f54a8e6 ("sctp: destroy bucket if failed to bind addr")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Acked-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/179560159232.2963157.3418291084812904092@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/regulator/tps6594-regulator.c | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+ net/sctp/socket.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/regulator/tps6594-regulator.c b/drivers/regulator/tps6594-regulator.c
-index fb61a63c77b1..1dc20aedeb64 100644
---- a/drivers/regulator/tps6594-regulator.c
-+++ b/drivers/regulator/tps6594-regulator.c
-@@ -510,6 +510,23 @@ static irqreturn_t tps6594_regulator_irq_handler(int irq, void *data)
- 	return IRQ_HANDLED;
- }
+diff --git a/net/sctp/socket.c b/net/sctp/socket.c
+index 82612c1983da4..20e9b478ab598 100644
+--- a/net/sctp/socket.c
++++ b/net/sctp/socket.c
+@@ -420,6 +420,7 @@ static int sctp_do_bind(struct sock *sk, union sctp_addr *addr, int len)
+ 	struct sctp_bind_addr *bp = &ep->base.bind_addr;
+ 	struct sctp_af *af;
+ 	unsigned short snum;
++	bool bound;
+ 	int ret = 0;
  
-+static irqreturn_t tps6594_ext_regulator_irq_handler(int irq, void *data)
-+{
-+	struct tps6594_ext_regulator_irq_data *irq_data = data;
-+
-+	if (irq_data->type->event_name[0] == '\0') {
-+		/* This is the timeout interrupt no specific regulator */
-+		dev_err(irq_data->dev,
-+			"System was put in shutdown due to timeout during an active or standby transition.\n");
-+		return IRQ_HANDLED;
-+	}
-+
-+	dev_err(irq_data->dev, "Error IRQ trap %s for %s\n",
-+		irq_data->type->event_name, irq_data->type->regulator_name);
-+
-+	return IRQ_HANDLED;
-+}
-+
- static int tps6594_request_reg_irqs(struct platform_device *pdev,
- 				    struct regulator_dev *rdev,
- 				    struct tps6594_regulator_irq_data *irq_data,
-@@ -828,7 +845,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
- 		irq_ext_reg_data[i].type = irq_type;
+ 	/* Common sockaddr verification. */
+@@ -467,6 +468,7 @@ static int sctp_do_bind(struct sock *sk, union sctp_addr *addr, int len)
+ 	 * The function sctp_get_port_local() does duplicate address
+ 	 * detection.
+ 	 */
++	bound = sp->bind_hash;
+ 	addr->v4.sin_port = htons(snum);
+ 	if (sctp_get_port_local(sk, addr))
+ 		return -EADDRINUSE;
+@@ -484,7 +486,8 @@ static int sctp_do_bind(struct sock *sk, union sctp_addr *addr, int len)
+ 				 SCTP_ADDR_SRC, GFP_ATOMIC);
  
- 		error = devm_request_threaded_irq(tps->dev, irq, NULL,
--						  tps6594_regulator_irq_handler,
-+						  tps6594_ext_regulator_irq_handler,
- 						  IRQF_ONESHOT,
- 						  irq_type->irq_name,
- 						  &irq_ext_reg_data[i]);
+ 	if (ret) {
+-		sctp_put_port(sk);
++		if (!bound)
++			sctp_put_port(sk);
+ 		return ret;
+ 	}
+ 	/* Copy back into socket for getsockname() use. */
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.53.0
+
+
 
