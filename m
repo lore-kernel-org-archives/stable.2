@@ -1,99 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907974;
-	b=cignlIlv20yvcQIERSGAHwW2hVN1Qr1MeCaN977zxd+W47QSI24/MoigVFOLeodatdt6
-	 NMs2HqSrlkCDRduSKXDaosJatuU1GOhmpWuNl7SJX2+azd/YhETAT/PjDwwDqMKAI0BrJ
-	 JzaXZNzYYq3R2/eJ71U9aQBdPENRTbp/anfFkx0o0w585mqtqa7meEXFgXgqUJUG0WqtF
-	 JLY+EBffbXKNftw8ksGOw3Pri69DPTR12LiJPjZRjqupu7kEvpZqAs+e1+n/qpGKyAKnT
-	 8+8fGbSsVFlJJutVA8aWC3OAMd5swDoglzg2HSO8VZ1FOm6Z24oxPs5BuTIMqDJBOzw==
+	t=1796908069;
+	b=vcDDJ1NvdEUo0GTN1GsTssKDkMBSkYwEtCoEHamGYGr6vUbUXTCUh43lUqmwQeMpoir1
+	 wsuHpQH2+u+SojZxeGiQZncx3TPfdbPQiXINiIlX2jCYxDRTF+lbcm5qmpssk83Ine91L
+	 auBu4hRbALS+hucjQW4G5t/pXZEmILpmmEI0z9m32NQZI2hXCGQ4xpDmA4DdeVoC38/Z9
+	 gTsDEVQJWsCa90UhLO2zfi86jeA1xP2UgJdv2TwiTgy/fQlEKyrgwIWt+m0NSCIxvGI/2
+	 P1tDjvp9gsbZOXXQp4i7/MD/pT6ULehxz6p2xpaBXDOhQehAJB8JH68q+EIA4nfKg8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907974;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OssjJPsX6UCOpW7Pxxt1cD//amPQoSceLkShNS01f/E=;
-	b=q99phOGSt3km5KaIX/2YLVESSq2B/HjclMeXgTek2Mj6rPGbRxcOAGEsoIscHQuHwDpV
-	 f+veR22XwGrgUXCekZBSCP7Ke/d8tMjvBxGbB5FqCsasW5ChIZIaO2+sd1gFbq9CxMLIC
-	 FnC/eHV1S6HVh+TNiENdqDlzl/TPXXwZ8k4epOyk9Jq2NPcZw2Lvv89gI6LNYJgi9iN4C
-	 RoPiuAMfrSz7ZYKq4XSIAp7f/1rnyxmWSxTQ8fELNWgveVkZGr7dcI24jtiK5WowBL6fj
-	 89stLlWPSUDO7oyqpb6wMW+nRTEF0NT7hhdeiyLDd5n5xfAo4X4Ud8coBwUKueKxb2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908069;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=29ArOFwI/mDFBj7aWTHjjcEr4ZuTs6Jp8b6gBFhtJVQ=;
+	b=PXVOwN6e0a12d5IhAmPPUOiBhFR7LOrrbaNdgToFkqV4jWwp2p+V4dYSGf93hWZ8MzUk
+	 RLkzPaI/d/vU6AR7veupHwUGmJmKYbIBrze/CTTjSGY7kxV7DpZWFSB7Fa10+SmbTVUgm
+	 G42c2AgSZ5b3ATGOCJecdZaII4y997kKv7o4XZzRQkOYZ4iUtKhvYFAzwlK0c5Q9w68p1
+	 PE9+sbIro2+YVjBkmbRF9HmXKqLD/no0g6YospvaGVj/CWRRh70YG/I1dDyngPckCQJMS
+	 2YHqp9Wlfia+oWpilBKK37MuoI/pkENwpSgGpCcwPCDxCM2bELcvF6N4nws90e8O+lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WA4EH2g4;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SEsSPEyD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eyoUT2PB;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3335C606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:06:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3335C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2039606A338
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:07:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2039606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WA4EH2g4
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b413997581so1456827a91.2
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 05:06:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SEsSPEyD;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eyoUT2PB
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BACagYu097756
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:07:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=29ArOFwI/mDFBj7aWTHjjc
+	Er4ZuTs6Jp8b6gBFhtJVQ=; b=SEsSPEyDWEmsjQNVtYjH/r7scLQaD7mktPX45t
+	3UmE3hpp7r59jAlIojqrVgHcpnshv+lCXLMcl90OtwquhvwiQiXLcf+lqfTPyXF0
+	a8kKwt/QEo6MuQgGWPop/tO+QFIKFF6SDY1/cbusOY4t018j+Jihzdl69+eXKZAP
+	N6N532qpwa87LMMfBHvD3na4zqn8wFHFA60QRH15/XhtFwybKZau9WhVONKfF+mN
+	oZiQNpejqzGyWVfJ2dPuxN4JeWZap57eorkNxQnQRzSLrrQVkdE+x3VuDSIl5rbz
+	rZnYNWkxK9vATxYg7MftfLU4ctGwujE0w14mxBbQPWYsIHRQ==
+Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqngh9g0-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:07:47 +0000 (GMT)
+Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7d2dffa1186so359332137.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 05:07:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796907973; x=1797512773; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OssjJPsX6UCOpW7Pxxt1cD//amPQoSceLkShNS01f/E=;
-        b=WA4EH2g4Uqwg+qHbsRYsjGyF6cWuTWk19RXJo5tEsgMKdMOdnA2ISCpdPUgFKwAXL6
-         a8BITO5ArWLdtcPtj1dTOeI/wvYDvMhbamEETTpKcQLlhslzYo+GwLzBuwqt5Pfxq251
-         /l/4NLtZFzvWffXep/WYNO3LMxKD7ajZ/lLj7ZXxNSmY3NUkh8gMMUajRVHgQUyvi0L7
-         y/5XM0i5fcEAjktykPwxL0QCr/2kHYGa3Z4yJut/yrXtPeX0lBE6yYzxPOlZRQCombii
-         0l+J0TGfUlyID5XYtgSUpw/xpEDyiFQVS2wwf2QHmYnf1Tg0p6GwiXuzuZRxKcxGnA5W
-         pHHw==
+        d=oss.qualcomm.com; s=google; t=1796908067; x=1797512867; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=29ArOFwI/mDFBj7aWTHjjcEr4ZuTs6Jp8b6gBFhtJVQ=;
+        b=eyoUT2PBqt2bPKjz5H2u8MZmEo8JMeTXsSMSAxG6or/JEnOobzSAFMLXZzzggt7wZh
+         u6CsS76B9BOWYT+pb+1qm3t62/LzVhVK6YKHl8sPt48K1FfFXlZFLrtgMp6CeCxX17ao
+         LnNNkrdzvOj3NW1OvwsWcAweGPt3qyxBEEBm3YIgck3rLBBZN0g6CEBOjLPEhR1AV7f9
+         Spw2rxXsJytey6XduI7evi4xAsdgNo00dHS79iTlKpHiCDJ/X5/1RR0EAn0+cUfB5k3Z
+         JgC6u5A3db8kczIRb2SQD+C6G9m4BNeEjtCq5hmXttSNDkAqxBwX2VWZzW4T2jh0atfm
+         ilwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796907973; x=1797512773;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OssjJPsX6UCOpW7Pxxt1cD//amPQoSceLkShNS01f/E=;
-        b=qLrO5lTgTM4eBJzMA8vjQLffpUBEUXjllUKUU3Dc5084bvLoEFHvbGV7+3cp6lVOcw
-         MLxFo24d8SMCcyqUziDs1kxR9b+pz6PvABM31BpZpOsaTQtm33PEGLaksSCKWbRCjFGO
-         v/OSzYtr5eiwxhpzx/nOQBhT//6yTHI7+RNgX6EwZ5cxTAaPeeqd8ggDNKXVJDrfQTzw
-         41oIKVRaoHGPeZD9Mdy9hxMSPFyCU+bFGxGbMmbeVOXlkgPA2d+Y9GU86M6B5ltChGNL
-         aVHY/Gxpr4EmUfrkedHcfax55iO8toWtVIMAvwvZD9YKY9aBqEUm3LqmleZGEZ/wL1Wy
-         x17w==
-X-Forwarded-Encrypted: i=1; AL+hErFPXeNX76bpcQ5ltE2cJQL6DEmILTkRvOu4FF0PpOsGCJRQWn0ygNrCqnKMYaMTyMYfXvwynlU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3CcdyIg/tz9sdDd3wvur7FDu0zp/TRRStssSE0aCaMRP7YV+j
-	Fy9km1p8aKb+FYlOezAfyHVvrmn1DmLTEAirdPJDD60XAyRG8uUAwQFc
-X-Gm-Gg: AZFdTZfIF2jYhv0/sqnVRU16d979oKnmUMkRUn3wfrre+fGJnV+n2lNMK74Zo4j8n+U
-	Yy0r0Lp0voi23hpmE6jQfT+yEUhVwtYmT0N5UY+9NHUG1kqIAcVidBIwF5XDO3gL97fieByB+6E
-	V6VAhsdXZ6QgJ4KQkE5JTsOBBsnpMd0U5XVGuwQDlmn7GQhLroeDQv8Qp+tY7uBGomTMRr59MD+
-	D2pOWCNBXLEFf/jyqiZwESEjuksm19OFSxQBN1MbAL84P/uiJ3qSRbovpr2yDLMhMp8/bqWnAf3
-	64L8UeoFyuxxcBnLQIqUjsSMKY86b8pnPlH1xorJK0Zum9avm64ttwfiXrFBIOvqPozFUU/0tvP
-	xbOcCChaVMzs70tu/E8wlFEgNlcF6TGA3dHsAMxyMkpwP4XQhL+wIJ1KkPJKTvIlacxZiJSL19z
-	jB7JGByPp4iuDtN6rk1JhhfIplQvXccPRE43DW/97yI8txpopiOJldwNd8VL+/xJ4PbFEYNsw80
-	OTiFJ5LYiUb0+NjprPezMmfoYoxMiCg5n363XdQbKgrTvWpI0W8lolzjIR5g2Fp8t8D7VUczWX9
-	iYyOopBQPy528kGuMY++4bP3XvhlI7MxZcWlXuHs+DQtCNj/zzHUvNmk6J0blTsAmoisu9+Rz3w
-	=
-X-Received: by 2002:a17:90a:d64b:b0:3b5:a3:442f with SMTP id 98e67ed59e1d1-3b86f5037ebmr5568715a91.41.1796907973337;
-        Thu, 10 Dec 2026 05:06:13 -0800 (PST)
-Received: from NV-J4GCB44.nvidia.com ([203.18.50.8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d399203sm4024901a91.7.2026.12.10.05.06.10
+        d=1e100.net; s=20260707; t=1796908067; x=1797512867;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=29ArOFwI/mDFBj7aWTHjjcEr4ZuTs6Jp8b6gBFhtJVQ=;
+        b=r+NE5dpaAKrEcknQfc0vTye9E8hhWLP0Y+sjb6KrcyTCk8ETb4+26EtmFkaojLPaCu
+         /wmc61cK8zhBRKqKzLFZ4zYQUDuHcTPQlcCJl9la3OIdud2+JXM2HbsAiESG0VhZEh4w
+         pWBtZgFu8H6aiavR02kec1m191X+KrJVsbfpjpc1TrxRLFs6CbWLR9Z1yq6tidpoZZxW
+         gai7m/or75IpZjXNlds/DbZiKRrePsGWyc8kUDMwXluoVHB+THu2vSod0HS6jkQGVymu
+         4zB7VodK2I67UH2Hh/d7l/qgn2notUEhFa8Q0oIIrHLJUZJ3OepoxadkOGPf5aH30Ubh
+         OzYQ==
+X-Forwarded-Encrypted: i=1; AL+hErE2enL9or1hOVYyf8FGkXb95UGr58yLRSQB+tFJQY3++D40j8bnYPnMvDTzm1dzoSQHmNcQdfs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQ5FMPk1PzThwfO3GAUvVQlqcvvTEwA6ry0+8ypMZ7ma8OBjtP
+	P5OaAiTQNvj9EwL/A3j0tffYNRxZFFtZ3Wovw5nJJurEQo+5aGq0YsBvbbY7zMZFnqfp8297End
+	43pNVv//i/XmBtrzirfIVZJfznvLWFuzlepiiCof54jeLWNIboijtEVAnXxA=
+X-Gm-Gg: AZFdTZet8nyy6b/p09zuuqfPFENxZNlADmEea2pRBeENTI/ZEn3HylfQGpfI+Dd4y79
+	yY0ONuhudg5nVb0TcRcuv03HPFt4AoWbn3KPWvPXrHV8FdVEdbaTh77Sj7q5SaBElN7GhzhHDJW
+	u8299r7HhbaOcNFMYg/9WheHiRK+LmfPL70921AIO02TyjyZdlyyGK9jMOFHmz0KJQFRiJikBgm
+	ymia75FQqyMwjNejzDMCLGLrreFv7WgZIX9Ox6FxnCkmlAafx236JaVJqmC7ZffUSWE3PRnEIGj
+	NQA1o2+yJSfzQYpAUcHVOzLzJaO5kWgXAqN0mrTsFSnFrEcnqcI8vcvKt4WvMjg4lzECl762bOD
+	ieLBs59uoUmpLNDFPEdsj/sK9Ay2XQjXpzOqTi9tIHPZb29MAc7Dm/Hs=
+X-Received: by 2002:a05:6102:6046:b0:7db:dd6:36c3 with SMTP id ada2fe7eead31-7db48f9822cmr3086067137.15.1796908066455;
+        Thu, 10 Dec 2026 05:07:46 -0800 (PST)
+X-Received: by 2002:a05:6102:6046:b0:7db:dd6:36c3 with SMTP id ada2fe7eead31-7db48f9822cmr3086022137.15.1796908065363;
+        Thu, 10 Dec 2026 05:07:45 -0800 (PST)
+Received: from [127.0.1.1] ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1fd426ecsm19626195e9.1.2026.12.10.05.07.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:06:12 -0800 (PST)
-From: Jianyue Wu <wujianyue000@gmail.com>
-To: linux-mm@kvack.org
-Cc: akpm@linux-foundation.org,
-	muchun.song@linux.dev,
-	osalvador@suse.de,
-	david@kernel.org,
-	Jianyue Wu <wujianyue000@gmail.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v3] mm/hugetlb: preserve HPAGE_RESV_UNMAPPED across VMA splits and mremap
-Date: Thu, 10 Dec 2026 21:06:07 +0800
-Message-ID: <20261210130607.149402-1-wujianyue000@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210115704.148916-1-wujianyue000@gmail.com>
-References: <20261210115704.148916-1-wujianyue000@gmail.com>
+        Thu, 10 Dec 2026 05:07:44 -0800 (PST)
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 15:07:36 +0200
+Subject: [PATCH v2] spmi: pmic-arb: Fix the driver data used by non-data
+ commands
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,98 +114,123 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-spmi-pmic-arb-cmd-drvdata-v2-1-5aacb99d9713@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NTQ6CMBCFr0K6dkhbAkFX3sOwKO0gNZZipzQaw
+ t0teAEX7yVf8n5WRhgsErsUKwuYLFk/ZZCngulRTXcEazIzyWUjBJdAs7OQpUGFHrQzYEIyKio
+ Y8KwEVrzlTcVyfw442Pexfet+TEv/QB33wT0xWoo+fI7zJPbcPz9JgACJNeqWV3Xf1ldPVL4W9
+ dTeuTIb67Zt+wJDNeg32wAAAA==
+X-Change-ID: 20261102-spmi-pmic-arb-cmd-drvdata-fe9a1e308063
+To: Abel Vesa <abelvesa@kernel.org>,
+        David Collins <david.collins@oss.qualcomm.com>,
+        Stephen Boyd <sboyd@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Dan Carpenter <error27@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2158;
+ i=abel.vesa@oss.qualcomm.com; h=from:subject:message-id;
+ bh=3xWhFC8kcNvuxKqHM1HIwvf2orrJ/neJn+nglZ+5Mbo=;
+ b=owEBbQKS/ZANAwAKARtfRMkAlRVWAcsmYgBrGqQeHLN0R7ADk12xy2Nfjkcph4YGoN5x7g1zs
+ qmLXDV4SnyJAjMEAAEKAB0WIQRO8+4RTnqPKsqn0bgbX0TJAJUVVgUCaxqkHgAKCRAbX0TJAJUV
+ VmfzEADC4bJPQyyJhRwarWCrpmANiV0qxvytZbIK5k6wV2fTUSsRnDMv+Du5jGtnzmPQtxK/xJ4
+ hgDH1uligRvEMwnIOMmGZ607LZdXOyLuVd1GZ6uA/zoAhOmjMTEuRaE02MAl2EXYVk9thY0JR/8
+ 6vCRI/bUYPj0c5Hvvbd59luahJSChT0kEJ4qF/DAAEipWajdqjDENf3Z6rUsjSNvQzaqbsjU4LT
+ RljQt9F50meG3NFKNH8Nu1F4a88oWe6wEw8dIkhaUt6YpuJY5WfUTA6o7j48KxMJY/7opP8a9vU
+ qyOLbCIQu7WrkciB10W9qeDGFzmreXjcXlzsAVF5QXZ1xbaccj1Yc10VndWsps7RnvWWG0/lc3E
+ GW6qd3ZfHy0F8ywEi8AoOHj6MeU1jMPHGm7itMgrc+5PDbLEmnFANCHIf+ee8z8D5QBvMagNPLV
+ M6DOwdj9XfvkQ/+1eiSSJZrQPxkD3yQVDxPZYBxhkg4Zo+VpEGZcsrVrMLZvJxZtGMAUmC0Yi/k
+ za12ivMC0sCdtLxvFiPBI8ieGrsVj4Nx1whNCb1FqLuyPY087acOpaUkDzeG+h/O7ec5evFBnij
+ 9mDBgl8FWyr+Cp5vJz57+gRdOBHKK57XPcNkNWjP6Ulq0nMkE6fuwTTh7TrLpXzLiuGRPjdzWxO
+ Ygs+sG1gfAdyCSg==
+X-Developer-Key: i=abel.vesa@oss.qualcomm.com; a=openpgp;
+ fpr=6AFF162D57F4223A8770EF5AF7BF214136F41FAE
+X-Proofpoint-ORIG-GUID: NpuEZ9-GwMnh_i6hGC05qxV8BUknxJGr
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1MiBTYWx0ZWRfXwG9oxxNXWJvS
+ QXyV6ATgIaVaQY30qerKz6cwWkgue9cVUWYO2aRDPvhPU+uhCkbiARfV7FCZtq15QIainKRzwrU
+ Lw0HpZTz2oU3E62L5fWfEHHyjo007ySC8LI+m9Ml3PaarnqGcZZ4i0aoM1qzWpgmKUWhc60BDfg
+ SxOuuwW1wfQLNhU0QNrqaybbbSN8SrAGUdT1HUfuEvV8k33y/xaMjtj8bfNYb67I1YihdMH0TYj
+ /vKSIkaSHOGL3wEMvECHiYSquCGYblaE6Pr0PJZEaENogDwhiwd9ggcUtdRTIoy8XjYqC0l/Evg
+ Fq7FjJkunox3TYuOgD8u+Om8NJm6I3RGN/VQluMdTmyTiZJ8+r5y0PWRPU8KPhGRXJniNkXWVQb
+ 9sZO+W97wDECK1xPa1ei8Amd2iYsrX4RcXKdVvqPifnBOnVfia9tYjRuyvPPAQ14gyMY4w4Nvqr
+ SsqmyfjwheZDvNDCujA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1MiBTYWx0ZWRfX40VRG6Urz5fI
+ BzEbNtDxMNpGkOSgC7RNOzuSmUAjTVUTMF0WvJoCcfIFMo91ClLikWbuit+r1ejhJFEZbSkQrIE
+ t9TmnWrnNqETBn53c+pr07oaIPfAT/o=
+X-Proofpoint-GUID: NpuEZ9-GwMnh_i6hGC05qxV8BUknxJGr
+X-Authority-Analysis: v=2.4 cv=S4ZMU4sP c=1 sm=1 tr=0 ts=6b1aa423 cx=c_pps
+ a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=c92rfblmAAAA:8 a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8
+ a=IpUHLytmkc9unzF9JKsA:9 a=QEXdDO2ut3YA:10 a=crWF4MFLhNY0qMRaF8an:22
+ a=GvGzcOZaWPEFPQC_NcjD:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100052
 
-When the reservation owner cannot allocate a HugeTLB CoW folio, it
-unmaps that folio from other private VMAs. It sets HPAGE_RESV_UNMAPPED
-on those VMAs so later faults fail with SIGBUS instead of silently
-replacing their data.
+Since commit 02922ccbb330 ("spmi: pmic-arb: Register controller for bus
+instead of arbiter"), the driver data of each SPMI controller is a
+struct spmi_pmic_arb_bus, which points to the arbiter. pmic_arb_cmd()
+was not converted along with the other controller callbacks and still
+takes the driver data for the arbiter itself, so a non-data command
+reads ver_ops from the wrong structure and calls through a bogus
+pointer.
 
-A VMA split copies vm_private_data before it takes the file rmap lock.
-If the owner unmaps a folio in that interval, it marks only the source
-VMA. The new VMA can cover the unmapped address without the flag.
+No in-tree driver sends non-data commands at the moment, which is why
+this has gone unnoticed, but spmi_command_reset() and friends are
+exported for any SPMI client to use.
 
-The same problem occurs when mremap() copies a VMA. The owner can unmap
-the source after the VMA copy but before the page-table move. The move
-then skips the empty source PTE and leaves the destination without the
-flag.
+Get the arbiter through the bus, like the other callbacks do.
 
-Both races can cause silent data loss in userspace: the affected
-address remains in a VMA without HPAGE_RESV_UNMAPPED, so a later fault
-supplies a zeroed folio instead of failing with SIGBUS.
-
-Copy HPAGE_RESV_UNMAPPED from the source VMA in hugetlb_split() and
-move_hugetlb_page_tables(). Both helpers hold the file rmap write lock,
-which also protects unmap_ref_private(). Copy the flag before completing
-the split or moving the PTEs. If the owner unmaps the folio later, it can
-find the destination mapping.
-
-With a widened race, both VMA split and mremap reproduced the bug:
-after the owner's failed CoW allocation, the copied VMA lost
-HPAGE_RESV_UNMAPPED and a later fault returned zeroes. With the
-patch, the same interleavings retained the flag and the fault
-delivered SIGBUS. Successful-CoW controls preserved the original data
-on both kernels.
-
-Fixes: 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process that called mmap(MAP_PRIVATE) on hugetlbfs will succeed")
+Fixes: 02922ccbb330 ("spmi: pmic-arb: Register controller for bus instead of arbiter")
+Cc: stable@vger.kernel.org
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-b89ccaf3-004c-438f-993c-41b1dce2da11
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Closes: https://sashiko.dev/#/bug/linux-29e1d31a-8d20-42c9-a5b3-41a90553d799
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 ---
-v2->v3:
-- add Cc: <stable@vger.kernel.org> and collect Acked-by from Muchun Song
-- Link to v2: https://lore.kernel.org/r/20261210115704.148916-1-wujianyue000@gmail.com
+Prepared with help from an LLM-based assistant.
+---
+Changes in v2:
+- Rebased on next-20261209.
+- Picked up Konrad's R-b tag.
+- Link to v1: https://patch.msgid.link/20261102-spmi-pmic-arb-cmd-drvdata-v1-1-2e5ec8035b85@oss.qualcomm.com
+---
+ drivers/spmi/spmi-pmic-arb.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-v1->v2:
-- incorporate Andrew Morton's commit message additions and vma_test()
-  conversion
-- drop "Based on akpm/mm-unstable" from the commit body and update the
-  comments to explain why the flag copy is needed (Muchun Song)
-- Link to v1: https://lore.kernel.org/r/20261209004300.110088-1-wujianyue000@gmail.com
-
-Based on akpm/mm-unstable.
-
- mm/hugetlb.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 8f8d141221cc..0c9e6a255ae4 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -4978,6 +4978,14 @@ void hugetlb_split(struct vm_area_struct *vma, struct vm_area_struct *new,
- 	vma_assert_write_locked(new);
- 	i_mmap_assert_write_locked(vma->vm_file->f_mapping);
+diff --git a/drivers/spmi/spmi-pmic-arb.c b/drivers/spmi/spmi-pmic-arb.c
+index a7293fbec729..80107f5e3579 100644
+--- a/drivers/spmi/spmi-pmic-arb.c
++++ b/drivers/spmi/spmi-pmic-arb.c
+@@ -448,7 +448,8 @@ pmic_arb_non_data_cmd_v2(struct spmi_controller *ctrl, u8 opc, u8 sid)
+ /* Non-data command */
+ static int pmic_arb_cmd(struct spmi_controller *ctrl, u8 opc, u8 sid)
+ {
+-	struct spmi_pmic_arb *pmic_arb = spmi_controller_get_drvdata(ctrl);
++	struct spmi_pmic_arb_bus *bus = spmi_controller_get_drvdata(ctrl);
++	struct spmi_pmic_arb *pmic_arb = bus->pmic_arb;
  
-+	/*
-+	 * The reservation owner can unmap a folio after vm_area_dup(),
-+	 * leaving the new VMA without the flag that makes faults fail.
-+	 */
-+	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
-+	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
-+		set_vma_resv_flags(new, HPAGE_RESV_UNMAPPED);
-+
- 	/* Shared PMDs require a hugetlb VMA lock. */
- 	if (!__vma_shareable_lock(vma))
- 		return;
-@@ -5360,6 +5368,14 @@ unsigned long move_hugetlb_page_tables(struct vm_area_struct *vma,
- 	/* Prevent race with file truncation */
- 	hugetlb_vma_lock_write(vma);
- 	i_mmap_lock_write(mapping);
-+	/*
-+	 * The reservation owner can unmap the source folio before the
-+	 * move, leaving the destination VMA without the flag that makes
-+	 * faults fail.
-+	 */
-+	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
-+	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
-+		set_vma_resv_flags(new_vma, HPAGE_RESV_UNMAPPED);
- 	if (anon_vma)
- 		anon_vma_lock_write(anon_vma);
- 	for (; old_addr < old_end; old_addr += sz, new_addr += sz) {
+ 	dev_dbg(&ctrl->dev, "cmd op:0x%x sid:%d\n", opc, sid);
+ 
 
-base-commit: 9a61d561d80eec95728169967f5f4531755f1e41
+---
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+change-id: 20261102-spmi-pmic-arb-cmd-drvdata-fe9a1e308063
+
+Best regards,
 -- 
-2.43.0
+
+Abel
 
