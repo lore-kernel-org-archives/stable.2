@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919479;
-	b=dCAWrnZKvxcSlpfMxfNc6i7tf9VffJwmnHgUOwKey69FSWLzy8Ui4uljqjGldfnxM1Zt
-	 g2on0LP0yi1ZI/XI8mEDBudqs+6mMWGojjQLPIzbf3F6O7ylgGjbfQfBQ1kvY44zxnA2p
-	 NiDXwmjYElKpfwLox4kGVEnwLnI/BeQN8bKZM7pHEXPM96ig7x5CW3u2ldV6+1xQCP3oF
-	 tJcLHBfZKek9sxSpY5yipk4YjRuFsdwS3FEeLOY/xeJI6lgitXDQfexNatPQqG7ywHx8t
-	 F28mkTy73lwfjkYAHj2Ug+atUQqP8yMeLF8lBxI9FmJ9ro2gv1P6B2/BT6hg129uoiQ==
+	t=1796919492;
+	b=47SCBMEcHD/2YW4Bh1LFvANTwxe/OK7X8D3y1vWmTqz1K4rlOk3g0vcSoph6vkFpsTDT
+	 egMgwLhX9a2M8F3o7IrC5ZUykRyKI5xpnIoMPznEb9uKwqsYLF6Ll8q0jQcFOh9MuMXuF
+	 4Ui9k2lL3dhU/DHHEEhmag3T5kKvjypHjItggg7ivp+AqkdpM42i18Kyd6bHezIDum1Ac
+	 3ZwKTCCckPAN5TZghpGkQyxjSm8mOewzHOtDeyCZ4O2offex5tHEebhB9tH+OujKb2ZMR
+	 sMGIUJmjHhuKYIHfBTk0BaTKQz7zwiOyHmqzH9nhDU3QiMdvB1FDcnL3j3nGcawGmRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919492;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
 	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
 	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
 	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:In-Reply-To:
 	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=6xIiOvaiQ1Zl3fPoqPgirDvlX6M2n556aNumI52IE7o=;
-	b=Q9M6YX2qFtXGNhtDQHxlbCe5tK0OCJDEUCcBghT9GEeSgp7QroktvJznbeGjRBYraapq
-	 V0GVF2LDZXR4Y1FiCL49/6OS0sjESc/XiAhGvxo7MQwMyjsknkqwk9NUzTGkgxJ+9Y7pk
-	 5K181QfGy3PhZ8phvEheveGMypBuZRNGJRSiMydgggxxobmX/5MGPYTAXTUlHTpckV1cs
-	 P4Ku5h1yF8WxfUwOd7iCwIVe8nzlXjJK+R/ZOszlcwkrcP8O+gVbxihPt58a7UUOyvd1F
-	 bqqGG5KjKviH7z8jRiVdJdCZEnGjWyBiVkCP9sh/A4QYBdHQrsnCrPiXLM2i5MFsOMg==
+	bh=ecz0Y4M1u9Z4SuOo4WcTZ0wZZuZDOdFLuuIBbp8IhOY=;
+	b=cUV3lehnyy36m4DEZ+DtZHxM50m83JV6Ok4dK83fvH3/KDKMpaeMBWPdBb1EnbFXjLst
+	 +z3RBVQRvcy9jBqQuYy/YsZnRGFVEXm1c2DwtiNGo9nG9BCV7iNgqLvvVCsgpubPtqw/x
+	 3QTqjAsJMQLoUtedP132nPQWNJLaCHiQoBuAMV5bLl+4XxZTOTWff7tUozeH6wLNp1BEI
+	 Y3ACShZT8TQg/7Ws+8WF2kbtxIOJ+tXbQdb7dZzqdQd1NwvutkZXtfz0uHBWZ70hGxgBG
+	 NEf4r0D6g02ygAS30xMK7WkJBaK0CSPw/VQodMUXBP2Wit/eRytQvZ3Ietyb/J5fHRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ovn.org;
 	spf=pass smtp.mailfrom=fe-bounces.ovn.org;
-	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=P7G9lNtf;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=R6i+f+KJ;
-	arc=none smtp.remote-ip=149.28.215.223
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
+	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=NPaYROHa;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=JgUcHTvo;
+	arc=none smtp.remote-ip=121.127.44.73
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30AFF606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:17:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30AFF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB346606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:18:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB346606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ovn.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ovn.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=P7G9lNtf;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=R6i+f+KJ
+	dkim=pass (1024-bit key) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=NPaYROHa;
+	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=JgUcHTvo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ovn.org;
  h=Content-Type: MIME-Version: Message-ID: Date: References: In-Reply-To:
  Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=fe-13eddc7e57; t=1796919471;
- bh=6xIiOvaiQ1Zl3fPoqPgirDvlX6M2n556aNumI52IE7o=;
- b=P7G9lNtfh1rb7q8713FAy0YwUPGQjzGMJVkJyABCB7gK/TTDvXPGxUy4SMTE/xFmGlRUnxlOk
- pSMwL6bwTxLuuo5P0uFoXwAhYcF71u6/h6ps+n/Oh6WtdhzGvtUXPCAvRRc1ptUpVlRyNXZv3b7
- 6cbcXbCTdyZvQWQgZqmq7n0=
+ s=fe-13eddc7e57; t=1796919484;
+ bh=ecz0Y4M1u9Z4SuOo4WcTZ0wZZuZDOdFLuuIBbp8IhOY=;
+ b=NPaYROHaYAZosl0sO0VwbuZIFqJuAEYY+2sDEZgNJpYJUXX6E8T+SrOfEIiPoyTSvA10ACcjh
+ T/WDDp4gPPLK3KLP7FX5tthNTJVoshkfLOieW4F84881RyXn8J/CGEIfdn3OgD0+0P7MPQ948Te
+ Jgq76GD/WsHUyIZh2B2kjR8=
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
  h=Content-Type: MIME-Version: Message-ID: Date: References: In-Reply-To:
  Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=default; t=1796919471; bh=6xIiOvaiQ1Zl3fPoqPgirDvlX6M2n556aNumI52IE7o=;
- b=R6i+f+KJSqCdzFC+DrizuuH5EdHqPdY4BAnmo/PaY6PoEqA+6FCqAI5dMyRPbdnFzuUCGqZM9
- tVN5jrgZ3qlCpFs55868MzHsS/mK0yojqQ/6gceG+QdZJPC4Q10RbHywp/r5mghb7BUN49qqiir
- syPTR0YoE2l10NTB3kPbnrU=
-CFBL-Feedback-ID: 6b1ad0ae5a5b500e247cecdb:3cf50e41b1ee30dbf4283c49cfb8adf5
+ s=default; t=1796919484; bh=ecz0Y4M1u9Z4SuOo4WcTZ0wZZuZDOdFLuuIBbp8IhOY=;
+ b=JgUcHTvoSMuzRGCpA2shwH80DH0V1xm7DzoRDcP7xh4h8LuS2zDW7s30c95ciz4dJkjafMPbO
+ +82SltXRzmgRB1KHn+DOStaUgcW+sw2L9edmdDtDbL8ZCZrSkBjzt6AJI9xCjm2KTN1aiQ5Vd73
+ hWyMAbz8ot/UIa9rkuMS7VA=
+CFBL-Feedback-ID: 6b1ad0bb743f1561de569db4:60dd39b87113c6d3cfc474e66068806c
 CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b1ad0ae5a5b500e247cecdb
+X-Forward-Email-ID: 6b1ad0bb743f1561de569db4
 X-Forward-Email-Sender: rfc822; aconole@ovn.org, smtp.forwardemail.net,
- 149.28.215.223
+ 121.127.44.73
 X-Forward-Email-Version: 2.19.50
 X-Forward-Email-Website: https://forwardemail.net
 X-Complaints-To: abuse@forwardemail.net
@@ -71,14 +71,14 @@ Cc: netdev@vger.kernel.org,  Minxi Hou <houminxi@gmail.com>,
   kuba@kernel.org,  linux-kselftest@vger.kernel.org,  matttbe@kernel.org,
   netdev-bot+sashiko@kernel.org,  pabeni@redhat.com,  shuah@kernel.org,
   stable@vger.kernel.org,  willemb@google.com
-Subject: Re: [ovs-dev] [PATCH net v7 2/3] net: openvswitch: do not record
- user features when the change fails
-In-Reply-To: <20261127173039.ovs-features-v7-3-houminxi@gmail.com> (Minxi Hou
-	via dev's message of "Fri, 27 Nov 2026 12:43:14 -0500")
+Subject: Re: [ovs-dev] [PATCH net v7 3/3] selftests/net/openvswitch: check
+ that a failed set keeps the features
+In-Reply-To: <20261127173039.ovs-features-v7-4-houminxi@gmail.com> (Minxi Hou
+	via dev's message of "Fri, 27 Nov 2026 12:43:15 -0500")
 References: <20261127173039.ovs-features-v7-1-houminxi@gmail.com>
-	<20261127173039.ovs-features-v7-3-houminxi@gmail.com>
-Date: Thu, 10 Dec 2026 11:17:48 -0500
-Message-ID: <87qzfp9kk3.fsf@bytheb.org>
+	<20261127173039.ovs-features-v7-4-houminxi@gmail.com>
+Date: Thu, 10 Dec 2026 11:18:00 -0500
+Message-ID: <87pkv99kjr.fsf@bytheb.org>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -93,250 +93,464 @@ Content-Type: text/plain
 
 Minxi Hou via dev <ovs-dev@openvswitch.org> writes:
 
-> ovs_dp_change() stores the new features in dp->user_features before it
-> updates the per-cpu upcall port IDs, and that update fails when the
-> per-cpu-pids attribute is empty or its length is not a multiple of four.
-> The update runs only when the same request also sets
-> OVS_DP_F_DISPATCH_UPCALL_PER_CPU, which is what user space that wants
-> per-cpu upcalls sends.
-
-Cut ", which is what user space that wants per-cpu upcalls sends"
-
-> The request returns -EINVAL with the new features already recorded, while
-> the code that enables or disables the tc skb extension key never ran.
+> Add a set-dp command to ovs-dpctl for the kernel's datapath SET command,
+> and two tests that use it.
 >
-> The datapath then claims TC_RECIRC_SHARING without holding the reference
-> the bit stands for. A later request that clears the bit drops a
-> reference that was never taken, and a datapath destroyed with the bit
-> clear never drops the one it did take. The key is shared with the other
-> users of recirc sharing, so the count can reach zero while one of them
-> still reads it, and a disable on a count of zero warns from
-> static_key_dec_not_one(), which panics a host that runs with
-> panic_on_warn.
+> The first test clears the features of a fresh datapath, sets the dispatch
+> bit with a valid pid list, and clears them again. It then sends a set that
+> would set that bit with an empty per-cpu-pids. The request has to fail
+> with EINVAL, and the datapath has to keep reporting the features it had,
+> which a kernel that records them before the change reads as 0x8 instead of
+> 0x0. A second request sends OVS_DP_CMD_NEW for that name from an outdated
+> client, which makes the kernel drop the features, and a further set has
+> to work.
+
+This is a narration of the exact test case step-by-step.  Just write:
+
+"The first test checks that a set with an empty per-cpu-pids is rejected
+with EINVAL and leaves the features untouched, and that an outdated
+client's OVS_DP_CMD_NEW still drops them while the datapath keeps
+accepting sets."
+
+> The second test covers the recirc bit. It sets that bit on a fresh datapath
+> and sends a set that would set the dispatch bit with an empty per-cpu-pids.
+> The rejected request has to leave the recirc bit in place. A kernel that
+> records the features first reads 0x8 there instead of 0x4. A datapath
+> holds that bit only when the tc skb extension is compiled in, so the test
+> prints the reason and skips when the kernel answers EOPNOTSUPP, and any
+> other failure of that request fails the test. CONFIG_NET_TC_SKB_EXT
+> depends on CONFIG_NET_CLS_ACT and both sit under CONFIG_NET_SCHED, so the
+> selftest config fragment selects all three.
+
+Same as above, maybe this can be shrunk as well like:
+
+"The second test repeats the rejected set with the recirc bit field,
+which must stay in place as well.  The kernel only accepts that bit when
+CONFIG_NET_TC_SKB_EXT is enabled, so the test skips on -EOPNOTSUPP and
+fails on any other error."
+
+Not sure that we need to worry about mentioning the CONFIG_ stuff.
+
+> The reference count itself is not visible from user space, so the steps
+> that use an outdated client only show that those paths run and that a
+> datapath keeps working across them.
 >
-> The request only needs CAP_NET_ADMIN, which a user namespace that owns a
-> network namespace provides. datapath_policy has no entry for
-> OVS_DP_ATTR_PER_CPU_PIDS and the operation skips strict validation, so an
-> empty attribute reaches the check that fails.
+> set-dp sends the features it is given. When --features is left out it
+> sends the features the datapath reports, and it refuses to send the
+> request when the datapath reports none. A pid list that is not a list of
+> numbers is reported as such, and empty entries are dropped.
 >
-> Record the features last, in one setter that also takes and drops the
-> reference, and use it from every place that changes or clears the bit.
-> Two of those places leaked a reference: a datapath that fails after
-> ovs_dp_change() enabled the key was freed without a disable, and
-> ovs_dp_reset_user_features() cleared the bit without one. The reset runs
-> when an outdated user space instance sends OVS_DP_CMD_NEW for a name that
-> already exists. Clearing the bit there drops this datapath's reference to
-> a kernel wide key. Other holders keep the key enabled, so this datapath's
-> packets keep using the tc skb extension; what was lost is the reference,
-> and the count no longer matches the number of holders.
 
-This is way too long.  I think everything from "Clearing the bit..." to
-"number of holders." can be snipped out as just restating stuff.
+The following 2 paragraphs are already explained in code.  Drop them.
 
-"The reset runs when an outdate user space instance..." sentence is
-kindof restating existing comments in the code.
-
-> __dp_destroy() clears the bit before the ports are detached and before the
-> datapath leaves the list, so an upcall can still be reading the other bits
-> from the receive path, and the clear goes through the same setter.
-
-Maybe just rewrite as:
-
-__dp_destroy() clears the bit such that a simultaneous upcall can still
-read the relevant bits while the clear goes through the same setter.
-
-> Reported-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-> Link:
-> https://lore.kernel.org/netdev/998d522f-e61d-420f-9834-6bdcbaab1361@kernel.org/
-> Fixes: 35d39fecbc24 ("net/sched: Enable tc skb ext allocation on chain
-> miss only when needed")
-> Cc: stable@vger.kernel.org
+> A failing run deletes debug.log, and ovs_sbx sends a command's stdout into
+> that same file, so the tests report a failure reason on stderr. stderr
+> still reaches the test runner from inside ovs_sbx, and unlike a duplicated
+> stdout it is not a second handle on the runner's pipe. The daemons the
+> suite starts outlive the script, and one that inherits such a handle keeps
+> the pipe open after the script exits, which leaves the run hanging until
+> the harness times out.
+>
+> Every step that can fail says why it did. A datapath that cannot be read
+> is reported as that rather than as a feature mismatch: ovs-dpctl prints a
+> missing datapath and exits 0, and it leaves the features line out when the
+> kernel does not report them, so the check reads both cases from the output.
+> ovs_add_dp() registers the cleanup command before it returns, which used to
+> make it return the status of that registration rather than the status of
+> the add-dp it ran; it now keeps that status and returns it, so a datapath
+> that was never created is reported as such.
+>
 > Signed-off-by: Minxi Hou <houminxi@gmail.com>
-
-Overall, this commit message is very long and parts of it look restated from
-other parts:
-
-  - CAP_NET_ADMIN paragraph looks mostly lifted from 1/3
-  - "__dp_destroy() clears the bit..." gets restated 3 times in the code
-
-Please try to adjust your hermes setup to limit the verbosity it
-produces, otherwise it makes reading it much more like an exercise in
-avoiding intellectual DoS.
-
 > ---
 >
-> v7: two corrections from Sashiko.
+> v7: two fixes from review and CI.
 >
-> The commit message said that after the reset the datapath's packets no
-> longer share the tc skb extension. The key is kernel wide: clearing the bit
-> drops this datapath's reference, and other holders keep the key enabled, so
-> the packet path is unaffected and the loss is the reference itself.
+> ovs_add_dp() ran add-dp and then registered the cleanup command, so the
+> function returned the status of that registration. A datapath that was
+> never created therefore surfaced as "the datapath features could not be
+> cleared". It now keeps add-dp's status and returns it, and both tests say
+> when the datapath was not created. Sashiko.
 >
-> The comment on ovs_dp_set_user_features() claimed the WRITE_ONCE() covers
-> every lockless reader. Only this helper and queue_userspace_packet() are
-> marked; ovs_dp_process_packet(), output_userspace() and
-> ovs_vport_get_upcall_portids() still use a plain load on an aligned u32 and
-> test one bit. The comment and the @user_features kernel-doc now say that.
+> The prints added here used percent formatting, which ruff counts as new
+> errors in this file. They use f-strings now.
 >
->  net/openvswitch/datapath.c | 56 +++++++++++++++++++++++++++++---------
->  net/openvswitch/datapath.h | 10 ++++++-
->  2 files changed, 52 insertions(+), 14 deletions(-)
+>  .../testing/selftests/net/openvswitch/config  |   3 +
+>  .../selftests/net/openvswitch/openvswitch.sh  | 201 ++++++++++++++++++
+>  .../selftests/net/openvswitch/ovs-dpctl.py    |  74 +++++++
+>  3 files changed, 278 insertions(+)
 >
-> diff --git a/net/openvswitch/datapath.c b/net/openvswitch/datapath.c
-> index 8124b298c75f..b463031643b3 100644
-> --- a/net/openvswitch/datapath.c
-> +++ b/net/openvswitch/datapath.c
-> @@ -1712,6 +1712,38 @@ static struct datapath *lookup_datapath(struct net *net,
->  	return dp ? dp : ERR_PTR(-ENODEV);
+> diff --git a/tools/testing/selftests/net/openvswitch/config b/tools/testing/selftests/net/openvswitch/config
+> index 15685d242813..38fa1477b7cd 100644
+> --- a/tools/testing/selftests/net/openvswitch/config
+> +++ b/tools/testing/selftests/net/openvswitch/config
+> @@ -2,10 +2,13 @@ CONFIG_GENEVE=m
+>  CONFIG_INET_DIAG=y
+>  CONFIG_IP_SCTP=y
+>  CONFIG_IPV6=y
+> +CONFIG_NET_CLS_ACT=y
+>  CONFIG_NETFILTER=y
+>  CONFIG_NETFILTER_ADVANCED=y
+>  CONFIG_NET_IPGRE=m
+>  CONFIG_NET_IPGRE_DEMUX=m
+> +CONFIG_NET_SCHED=y
+> +CONFIG_NET_TC_SKB_EXT=y
+>  CONFIG_NF_CONNTRACK=m
+>  CONFIG_NF_CONNTRACK_OVS=y
+>  CONFIG_NF_CT_PROTO_SCTP=y
+> diff --git a/tools/testing/selftests/net/openvswitch/openvswitch.sh b/tools/testing/selftests/net/openvswitch/openvswitch.sh
+> index 21444657a040..0006546f15b4 100755
+> --- a/tools/testing/selftests/net/openvswitch/openvswitch.sh
+> +++ b/tools/testing/selftests/net/openvswitch/openvswitch.sh
+> @@ -24,6 +24,8 @@ tests="
+>  	nat_connect_v4				ip4-nat-xon: Basic ipv4 tcp connection via NAT
+>  	nat_related_v4				ip4-nat-related: ICMP related matches work with SNAT
+>  	netlink_checks				ovsnl: validate netlink attrs and settings
+> +	dp_features				ovsdp: failed set keeps bits
+> +	dp_features_recirc			ovsdp: recirc bit survives
+>  	upcall_interfaces			ovs: test the upcall interfaces
+>  	tunnel_metadata				ovs: test extraction of tunnel metadata
+>  	drop_reason				drop: test drop reasons are emitted
+> @@ -115,11 +117,15 @@ ovs_sbx() {
 >  }
 >  
-> +/* Called with ovs_mutex, which every writer holds. The store is a single
-> + * WRITE_ONCE() because the field is read without a lock from the packet path;
-> + * this helper reads it with READ_ONCE() for the same reason. Readers that
-> + * still use a plain load -- ovs_dp_process_packet(), output_userspace() and
-> + * ovs_vport_get_upcall_portids() -- read the u32 once and test one bit, so
-> + * they are not marked here. The store happens before the reference is taken
-> + * or dropped, the order ovs_dp_change() used.
-> + */
-
-/* Called with ovs_mutex.
- *
- * Keep the %OVS_DP_F_TC_RECIR_SHARING bit and the tc skb extension
- * reference.  WRITE_ONCE() because the packet path reads the field
- * without the lock, and READ_ONCE() for the same reason.
- */
-
-> +static void ovs_dp_set_user_features(struct datapath *dp, u32 features)
-> +{
-> +	u32 previous = READ_ONCE(dp->user_features);
-> +	bool was = previous & OVS_DP_F_TC_RECIRC_SHARING;
-> +	bool now = features & OVS_DP_F_TC_RECIRC_SHARING;
+>  ovs_add_dp () {
+> +	local rc
 > +
-> +	WRITE_ONCE(dp->user_features, features);
-> +
-> +	if (now && !was)
-> +		tc_skb_ext_tc_enable();
-> +	else if (!now && was)
-> +		tc_skb_ext_tc_disable();
+>  	info "Adding DP/Bridge IF: sbx:$1 dp:$2 {$3, $4, $5}"
+>  	sbxname="$1"
+>  	shift
+>  	ovs_sbx "$sbxname" python3 $ovs_base/ovs-dpctl.py add-dp $*
+> +	rc=$?
+>  	on_exit "ovs_sbx $sbxname python3 $ovs_base/ovs-dpctl.py del-dp $1;"
+> +	return $rc
+
+Technically, this could be its own commit from what I can tell, but
+maybe its okay in this case since we add some additional failure
+associated case.  The commit message buries this a bit behind a giant
+wall of text.  I think it's okay to say that we propagate it because the
+new tests actually care about the return value now, but you need to call
+that out.
+
+>  }
+>  
+>  ovs_add_if () {
+> @@ -1409,6 +1415,201 @@ test_netlink_checks () {
+>  	return 0
+>  }
+>  
+> +ovs_dp_features_set() {
+> +	python3 "$ovs_base"/ovs-dpctl.py set-dp "$@"
 > +}
 > +
-> +/* Give up the reference for the recirc bit without touching the other bits, so
-> + * an upcall that is reading them keeps seeing what it saw.
-> + */
+> +ovs_dp_features_check() {
 
-I'd drop this comment.  It's pretty obvious from the function name.
+This feels like it can just be folded into ovs_dp_features_expect
 
-> +static void ovs_dp_clear_recirc_sharing(struct datapath *dp)
-> +{
-> +	u32 features = READ_ONCE(dp->user_features);
+> +	local out
 > +
-> +	ovs_dp_set_user_features(dp, features & ~OVS_DP_F_TC_RECIRC_SHARING);
+> +	# A datapath that cannot be read and a datapath that reports other
+> +	# features are different faults, so they return different statuses.
+> +	# ovs-dpctl prints a missing datapath instead of failing, and it leaves
+> +	# the features line out when the kernel does not report them, so both
+> +	# have to be recognised in the output. It prints the value with %X, so
+> +	# convert before comparing.
+
+The above comment is not needed.
+
+> +	out=$(python3 "$ovs_base"/ovs-dpctl.py show "$1") || {
+> +		printf '# could not run ovs-dpctl show %s\n' "$1" >&2
+> +		return 2
+> +	}
+> +	case $out in
+> +	*"No DP found"*)
+> +		printf '# the datapath %s does not exist\n' "$1" >&2
+> +		return 2
+> +		;;
+> +	*"features: 0x"*) ;;
+> +	*)
+> +		printf '# the datapath %s reports no features\n' "$1" >&2
+> +		return 2
+> +		;;
+> +	esac
+
+Shouldn't the above be ovs_fail "...." calls?  Also, as far as I can
+tell, nothing cares about the return value being '2'.
+
+> +	printf '%s\n' "$out" |
+> +		grep -q "features: 0x$(printf '%X' "$2")\$"
 > +}
 > +
->  static void ovs_dp_reset_user_features(struct sk_buff *skb,
->  				       struct genl_info *info)
->  {
-> @@ -1724,7 +1756,7 @@ static void ovs_dp_reset_user_features(struct sk_buff *skb,
->  
->  	pr_warn("%s: Dropping previously announced user features\n",
->  		ovs_dp_name(dp));
-> -	dp->user_features = 0;
-> +	ovs_dp_set_user_features(dp, 0);
->  }
->  
->  static int ovs_dp_set_upcall_portids(struct datapath *dp,
-> @@ -1781,7 +1813,7 @@ u32 ovs_dp_get_upcall_portid(const struct datapath *dp, uint32_t cpu_id)
->  
->  static int ovs_dp_change(struct datapath *dp, struct nlattr *a[])
->  {
-> -	u32 user_features = 0, old_features = dp->user_features;
-> +	u32 user_features = 0;
->  	int err;
->  
->  	if (a[OVS_DP_ATTR_USER_FEATURES]) {
-> @@ -1809,9 +1841,7 @@ static int ovs_dp_change(struct datapath *dp, struct nlattr *a[])
->  			return err;
->  	}
->  
-> -	dp->user_features = user_features;
-> -
-> -	if (dp->user_features & OVS_DP_F_DISPATCH_UPCALL_PER_CPU &&
-> +	if (user_features & OVS_DP_F_DISPATCH_UPCALL_PER_CPU &&
->  	    a[OVS_DP_ATTR_PER_CPU_PIDS]) {
->  		/* Upcall Netlink Port IDs have been updated */
->  		err = ovs_dp_set_upcall_portids(dp,
-> @@ -1820,12 +1850,7 @@ static int ovs_dp_change(struct datapath *dp, struct nlattr *a[])
->  			return err;
->  	}
->  
-> -	if ((dp->user_features & OVS_DP_F_TC_RECIRC_SHARING) &&
-> -	    !(old_features & OVS_DP_F_TC_RECIRC_SHARING))
-> -		tc_skb_ext_tc_enable();
-> -	else if (!(dp->user_features & OVS_DP_F_TC_RECIRC_SHARING) &&
-> -		 (old_features & OVS_DP_F_TC_RECIRC_SHARING))
-> -		tc_skb_ext_tc_disable();
-> +	ovs_dp_set_user_features(dp, user_features);
->  
->  	return 0;
->  }
-> @@ -1947,6 +1972,8 @@ static int ovs_dp_cmd_new(struct sk_buff *skb, struct genl_info *info)
->  err_destroy_portids:
->  	kfree(rcu_dereference_raw(dp->upcall_portids));
->  err_unlock_and_destroy_meters:
-> +	/* The datapath is freed here and never reaches __dp_destroy(). */
-> +	ovs_dp_clear_recirc_sharing(dp);
->  	ovs_unlock();
->  	ovs_meters_exit(dp);
->  err_destroy_ports:
-> @@ -1969,8 +1996,11 @@ static void __dp_destroy(struct datapath *dp)
->  	struct flow_table *table = &dp->table;
->  	int i;
->  
-> -	if (dp->user_features & OVS_DP_F_TC_RECIRC_SHARING)
-> -		tc_skb_ext_tc_disable();
-> +	/* Only the recirc bit goes here. The datapath is still on the list and
-> +	 * its ports are still attached, so an upcall can be reading the other
-> +	 * bits from the receive path while this runs.
-> +	 */
+> +# info() writes debug.log, and a failing run deletes that file, so a FAIL
+> +# would reach CI with no reason. ovs_sbx sends a command's stdout to that
+> +# file too, which is why this writes to stderr: it is the one stream that
+> +# still reaches the test runner from inside ovs_sbx. Do not duplicate stdout
+> +# for this. The suite spawns daemons that outlive the script, and a second
+> +# handle on the runner's pipe keeps it open after the script exits, which is
+> +# a run that never finishes.
 
-Shrink it:
+The above comment is also not needed.
 
- /* Clear only the recirc bit: the datapath is still on the list with
-  * its ports attached, and an upcall can still read other bits.
-  */
+> +ovs_fail() {
+> +	printf '# %s\n' "$*" >&2
+> +	return 1
+> +}
+> +
+> +ovs_dp_features_expect() {
+> +	local rc
+> +
+> +	ovs_dp_features_check "$1" "$2"
+> +	rc=$?
+> +	if [ "$rc" -ne 0 ]; then
+> +		# The check already said why it could not answer; this adds the
+> +		# expectation that was not met.
 
-> +	ovs_dp_clear_recirc_sharing(dp);
+Snip this comment
+
+> +		ovs_fail "$3"
+> +		return 1
+> +	fi
+> +	return 0
+> +}
+> +
+> +# EOPNOTSUPP is not in the base errno list and its number differs by
+> +# architecture, so ask python instead of hard-coding one.
+> +ovs_errno() {
+> +	local n
+> +
+> +	n=$(python3 -c "import errno; print(errno.$1)" 2>/dev/null)
+> +	if [ -z "$n" ]; then
+> +		printf '# could not read errno.%s from python\n' "$1" >&2
+> +		return 1
+> +	fi
+> +	printf '%s\n' "$n"
+> +}
+> +
+> +# dp_features test
+> +# - a set with the dispatch bit and pids is accepted and reported back
+> +# - a set with an empty per-cpu-pids is rejected with EINVAL and leaves
+> +#   the features as they were
+> +# - an outdated new request drops the features, and sets work afterwards
+> +test_dp_features() {
+> +	local t="test_dp_features"
+> +	local dp="dpfeat0"
+> +
+> +	sbx_add "$t" || return $?
+> +	ovs_add_dp "$t" "$dp" ||
+> +	    { ovs_fail "the datapath was not created"; return 1; }
+> +
+> +	info "clear the datapath features"
+> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
+> +	    { ovs_fail "the datapath features could not be cleared"; return 1; }
+> +	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
+> +	    "features were not cleared" || return 1
+> +
+> +	# 8 is OVS_DP_F_DISPATCH_UPCALL_PER_CPU, the bit that makes the
+> +	# kernel read per-cpu-pids.
+> +	info "a set with the dispatch bit and pids is accepted"
+> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 \
+> +	    --per-cpu-pids 1,2 ||
+> +	    { ovs_fail "the set with dispatch and pids failed"; return 1; }
+> +	ovs_sbx "$t" ovs_dp_features_expect "$dp" 8 \
+> +	    "the accepted set was not applied" || return 1
+> +
+> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
+> +	    { ovs_fail "the features could not be cleared"; return 1; }
+> +
+> +	# ovs-dpctl sends the empty list as an attribute with no payload,
+> +	# which is what the kernel rejects.
+> +	info "a set with an empty per-cpu-pids is rejected"
+> +	einval=$(ovs_errno EINVAL) || return 1
+> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 \
+> +	    --per-cpu-pids "" &> /dev/null
+> +	rc=$?
+> +	[ "$rc" -eq "$einval" ] || {
+> +		ovs_fail "the empty per-cpu-pids set failed with $rc"
+> +		return 1
+> +	}
+> +
+> +	info "the rejected set keeps the features it had"
+> +	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
+> +	    "the rejected set changed the features" || return 1
+> +
+> +	# An outdated client that asks for an existing datapath again makes
+> +	# the kernel drop its features. The datapath keeps working.
+> +	info "an outdated new request drops the features"
+> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 ||
+> +	    { ovs_fail "the datapath rejected the dispatch bit"; return 1; }
+> +	ovs_sbx "$t" python3 "$ovs_base"/ovs-dpctl.py add-dp "$dp" -V 1:0 || {
+> +		ovs_fail "the outdated add request did not run"
+> +		return 1
+> +	}
+> +	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
+> +	    "the outdated new request did not drop the features" || return 1
+> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 || {
+> +		ovs_fail "the datapath stopped accepting sets"
+> +		return 1
+> +	}
+> +	ovs_sbx "$t" ovs_dp_features_expect "$dp" 8 \
+> +	    "the reset datapath took no features" || return 1
+> +
+> +	return 0
+> +}
+> +
+> +# dp_features_recirc test
+> +# - a datapath that holds the recirc bit keeps it across a rejected set
+> +# - an outdated new request drops the features
+> +# - the bit needs CONFIG_NET_TC_SKB_EXT, so the test skips without it
+> +test_dp_features_recirc() {
+> +	local t="test_dp_features_recirc"
+> +	local dp="dpfeat1"
+> +
+> +	sbx_add "$t" || return $?
+> +	ovs_add_dp "$t" "$dp" ||
+> +	    { ovs_fail "the datapath was not created"; return 1; }
+> +
+> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
+> +	    { ovs_fail "the datapath features could not be cleared"; return 1; }
+> +
+> +	# 4 is OVS_DP_F_TC_RECIRC_SHARING. The kernel takes the bit only when
+> +	# the tc skb extension is compiled in.
+> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 4 &> /dev/null
+> +	rc=$?
+> +	if [ "$rc" -ne 0 ]; then
+> +		eopnotsupp=$(ovs_errno EOPNOTSUPP) || return 1
+> +		if [ "$rc" -eq "$eopnotsupp" ]; then
+> +			# info() only writes debug.log, which CI does not keep.
+> +			printf '# no tc skb extension, skipping recirc\n' >&2
+> +			ovs_exit_sig
+> +			return "$ksft_skip"
+> +		fi
+> +		ovs_fail "the recirc set failed with $rc"
+> +		return 1
+> +	fi
+> +	ovs_sbx "$t" ovs_dp_features_expect "$dp" 4 \
+> +	    "the accepted recirc set was not applied" || return 1
+> +
+> +	info "the rejected set keeps the recirc bit"
+> +	einval=$(ovs_errno EINVAL) || return 1
+> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 \
+> +	    --per-cpu-pids "" &> /dev/null
+> +	rc=$?
+> +	[ "$rc" -eq "$einval" ] || {
+> +		ovs_fail "the rejected set failed with $rc"
+> +		return 1
+> +	}
+> +	ovs_sbx "$t" ovs_dp_features_expect "$dp" 4 \
+> +	    "the rejected set dropped the recirc bit" || return 1
+> +
+> +	info "an outdated new request drops the features"
+> +	ovs_sbx "$t" python3 "$ovs_base"/ovs-dpctl.py add-dp "$dp" -V 1:0 || {
+> +		ovs_fail "the outdated add request did not run"
+> +		return 1
+> +	}
+> +	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
+> +	    "the outdated new request did not drop the features" || return 1
+> +
+> +	return 0
+> +}
+> +
+>  test_upcall_interfaces() {
+>  	sbx_add "test_upcall_interfaces" || return 1
 >  
->  	for (i = 0; i < DP_VPORT_HASH_BUCKETS; i++) {
->  		struct vport *vport;
-> diff --git a/net/openvswitch/datapath.h b/net/openvswitch/datapath.h
-> index 7a7afaeceee5..b041a95b203f 100644
-> --- a/net/openvswitch/datapath.h
-> +++ b/net/openvswitch/datapath.h
-> @@ -76,7 +76,15 @@ struct dp_nlsk_pids {
->   * ovs_mutex and RCU.
->   * @stats_percpu: Per-CPU datapath statistics.
->   * @net: Reference to net namespace.
-> - * @user_features: Bitmap of enabled %OVS_DP_F_* features.
-> + * @user_features: Bitmap of enabled %OVS_DP_F_* features.  A datapath
-> + * that has %OVS_DP_F_TC_RECIRC_SHARING set holds one reference to the tc
-> + * skb extension, so this is a reference count on a kernel wide key rather
-> + * than a switch for the datapath's own packet path: the bit can be cleared
-> + * while the key stays enabled for other holders.
-> + * ovs_dp_set_user_features() keeps the bit and the reference in step, and
-> + * every change goes through it with ovs_mutex held.  ovs_dp_change() calls
-> + * it after the per-cpu pid update, which can fail, so a request that fails
-> + * leaves the features alone.
+> diff --git a/tools/testing/selftests/net/openvswitch/ovs-dpctl.py b/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
+> index 1615843c225e..a65fd4e194e7 100644
+> --- a/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
+> +++ b/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
+> @@ -2301,6 +2301,25 @@ class OvsDatapath(GenericNetlinkSocket):
+>  
+>          return reply
+>  
+> +    def set(self, dpname, ifindex=0, features=None, per_cpu_pids=None):
+> +        """ Send OVS_DP_CMD_SET for a datapath. """
+> +        msg = OvsDatapath.dp_cmd_msg()
+> +        msg["cmd"] = OVS_DP_CMD_SET
+> +        msg["version"] = OVS_DATAPATH_VERSION
+> +        msg["reserved"] = 0
+> +        msg["dpifindex"] = ifindex
+> +        msg["attrs"].append(["OVS_DP_ATTR_NAME", dpname])
+> +        if features is not None:
+> +            msg["attrs"].append(["OVS_DP_ATTR_USER_FEATURES", features])
+> +        if per_cpu_pids is not None:
+> +            msg["attrs"].append(["OVS_DP_ATTR_PER_CPU_PIDS", per_cpu_pids])
+> +
+> +        reply = self.nlm_request(
+> +            msg, msg_type=self.prid, msg_flags=NLM_F_REQUEST | NLM_F_ACK
+> +        )
+> +
+> +        return reply[0]
+> +
+>      def create(
+>          self, dpname, shouldUpcall=False, versionStr=None, p=OvsPacket()
+>      ):
+> @@ -2961,6 +2980,26 @@ def main(argv):
+>      deldpcmd = subparsers.add_parser("del-dp")
+>      deldpcmd.add_argument("deldp", help="Datapath Name")
+>  
+> +    setdpcmd = subparsers.add_parser("set-dp")
+> +    setdpcmd.add_argument("setdp", help="Datapath Name")
+> +    setdpcmd.add_argument(
+> +        "-f",
+> +        "--features",
+> +        type=lambda x: int(x, 0),
+> +        default=None,
+> +        help="Datapath user features, defaults to the current value",
+> +    )
+> +    setdpcmd.add_argument(
+> +        "-p",
+> +        "--per-cpu-pids",
+> +        type=str,
+> +        default=None,
+> +        help=(
+> +            "Comma separated upcall pids; an empty string sends an empty "
+> +            "attribute"
+> +        ),
+> +    )
+> +
+>      addifcmd = subparsers.add_parser("add-if")
+>      addifcmd.add_argument("dpname", help="Datapath Name")
+>      addifcmd.add_argument("addif", help="Interface name for adding")
+> @@ -3057,6 +3096,41 @@ def main(argv):
+>              ovspk.upcall_handler(ovsflow)
+>      elif hasattr(args, "deldp"):
+>          ovsdp.destroy(args.deldp)
+> +    elif hasattr(args, "setdp"):
+> +        rep = ovsdp.info(args.setdp, 0)
+> +        if rep is None:
+> +            print(f"DP '{args.setdp}' not found.")
+> +            return 1
+> +        pids = None
+> +        if args.per_cpu_pids is not None:
+> +            # Empty entries are typos in a list the user did write, so drop
+> +            # them. An empty string leaves pids as [] and not None, which
+> +            # set() sends as an attribute with no payload. The kernel reads
+> +            # that attribute only when the same request also sets
+> +            # OVS_DP_F_DISPATCH_UPCALL_PER_CPU, and ovs_dp_set_upcall_portids()
+> +            # rejects it with EINVAL when its length is zero or not a multiple
+> +            # of four; the selftest sends the empty one and expects that.
 
-Way too much details here.  Maybe just:
+This comment seems overly verbose.
 
-  * @user_features: Bitmap of enabled %OVS_DP_F_* features.  Written
-  * only by ovs_dp_set_user_features() under ovs_mutex(), which keeps
-  * relevant feature bits sync'd.  READ_ONCE() locklessly from the
-  * packet path.
-    
-That's still a lot, but just gives the details needed.
-
->   * @max_headroom: The maximum headroom of all vports in this datapath; it will
->   * be used by all the internal vports in this dp.
->   * @meter_tbl: Meter table.
+> +            try:
+> +                pids = [int(x) for x in args.per_cpu_pids.split(",")
+> +                        if x != ""]
+> +            except ValueError:
+> +                print(f"invalid per-cpu-pids: {args.per_cpu_pids}")
+> +                return 1
+> +        features = args.features
+> +        if features is None:
+> +            features = rep.get_attr("OVS_DP_ATTR_USER_FEATURES")
+> +            if features is None:
+> +                print(f"DP '{args.setdp}' does not report its features")
+> +                return 1
+> +        try:
+> +            ovsdp.set(args.setdp, rep["dpifindex"], features, pids)
+> +        except NetlinkError as ne:
+> +            # args is (code, message) for the errors pyroute2 raises; anything
+> +            # else is still worth printing rather than raising IndexError here.
+> +            msg = ne.args[1] if len(ne.args) > 1 else str(ne)
+> +            print(f"set failed: {msg}")
+> +            return ne.code if ne.code > 0 else 1
+> +        print(f"DP '{args.setdp}' updated")
+>      elif hasattr(args, "addif"):
+>          rep = ovsdp.info(args.dpname, 0)
+>          if rep is None:
