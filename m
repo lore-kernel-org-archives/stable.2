@@ -1,62 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796867019;
-	b=G7JVFwcFpGcP/9hS8u2sLOolRphyKqciOQFd4/FZCjzL99+4tSGTPY3EoB91wsq3sAbM
-	 orZULMAOW9mlzziuHVcM8qMkCEErjdmTusIURNjoODfwqU7AlqUD/cI74Xh+QOVYfYUUp
-	 9YAugCmfESjr7MvrDUP8M4tYNm+5P8Lg6i2DsLfWzfg18HvXfzm4kfsmNaXPxN8GpcUs5
-	 slSDPMgH6HnBP+NJO+qRlU+y4VLlS47509J9iGaEQt/Nz6cObV+Q7w+Z4UgQj2MqlANH8
-	 sv4xJAZPnaSYSVynZq/EVl8BqXlr5dQlR8PNB0aMw4KeJoVpWnayCXt4dG1/FrzCScg==
+	t=1796867989;
+	b=m4JWWfWe2jxyRcl96+++dJTjPWnW8UK0MrhETyllYGQczabIj3bACVGrL68cm0F9RIFr
+	 rcCTZdulelyTWjSHILGujQ9orPKuWLgQe3yIGFGX1L9EEH7Du0IJaQkTV7C345YUgJp0J
+	 nyn9+BjXlo6pV5tWX2IsSNxMZNs9+/QR265MHcIIOgkoPdyhVpPdoeuYUatqi8I0FzEhY
+	 K4+Uq8QYzMFfLYx4gTCMlSCz9UuNvHBDRvJmN+lOn7JnQKi2rOL8I5rUh2mxepoJvgi0I
+	 5xATU/Jz7pQOpuG2GsDjFMoUsvvaLqo/1Z1mG23jecuYMXtcIIk4szFyC6yf2B0Eq5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867019;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uyMDyRagAyjMLfui/pVaoh+pE7ItoZyNAObEalvtXas=;
-	b=bnuOCD65B8AfeapfLA85ge9WJ/6xTISy+eOigGwQnkFiSWzWzRniIihnkhdHxyJQgrLW
-	 0PWVljxMVdnTNNQQhrY/EDlDgmnMISQ3GR/MwCQHpxXkxEuCuwLF79CKngLShZfvKvL9l
-	 Ja1nbwAV43tBJVObi9sBL+oAWrrF6kTuqqZYAktl1V9o+Co1hK3AM4Qe6mGgkZTbIEybL
-	 CrdhiG3K05HFDvTkf2CmgyPHQGGbn2rsehNOIuz+dKwKAoaBjpGvq9i6prgNVwE9vtNiO
-	 tPaGgZoYYcANpfH6XzKw2I/7SWdv3wcjigLPmo2vI2l3IKPQ5s4GRWJMOupFYN1vqrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867989;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=N+7ee/toOPKB/gsjLfX4EEJQxY4bnJrkfpPnJQVJ5jw=;
+	b=GAAhfud0/ukeKZL7j68UlIUltv35c9Fzs+5tbpJjL0JDHYhlXtxnLfghN34HRicVGm6h
+	 xkRBwHJ+ziACx5cNZCD+ImAVMNnp7lYXIPeR3dLEGZL22kNszVlUjzZXbzBYD4KWzDUOm
+	 EYyW7Xq9aUSj3w2Yg0XtxmceErB/p+r4XudTjYhnnFa6C7csJ3ALVax63wLVdvtPXNHNP
+	 4TxB8u14TmqJa9YOTMvrBDIGZFJcm+BeRTtBV+v0ykZBdg78g7W9QKh43XMHdwRqFnNqZ
+	 4Fh37lJBgp7zDZFuzaa+rLdm89zeMC3OclTFPUZbAygOippM2gi1FsjeZhMolez8B1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h5Vq5q25;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Yg6HunJr;
+	arc=none smtp.remote-ip=115.124.30.98
+Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A3B7606A31A;
-	Thu, 10 Dec 2026 01:43:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA2D4606A31A;
+	Thu, 10 Dec 2026 01:59:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA2D4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h5Vq5q25
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF4A41F00936;
-	Thu, 10 Dec 2026 01:43:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796867018;
-	bh=uyMDyRagAyjMLfui/pVaoh+pE7ItoZyNAObEalvtXas=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=h5Vq5q25DmLRuoxmFI5HMt3MeLuVBn9Qg0k1K6e4/TRbEJ+Pb/qcHBs41b+e5NtSf
-	 SyqkgPbjWYdWgJ7IwNL25afasdgG/8aKr506Xmd5CMSXCPci25PPUJz7bvywrCV+TQ
-	 TUmQ/3YlZ0Zyeb9yYzVL/csKXQU8XBChluSVRwisfrF/7drUEBR/9BdPeq2/4Gaa2t
-	 HUuGdxsz6qfnLENX3S+DzFr/P3nUicSUK7J/o8lcUjrqsYVzDB2rDS3x7eL7VcZAKk
-	 Bn49+8QZCsETGZ8faaXP6rsyRGReh7L9555qh23Rp1GBM+XgaF9TFdBsk4Ib0gYpo3
-	 jA6mKvLixtb/A==
-Date: Thu, 10 Dec 2026 01:43:32 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: =?UTF-8?B?S3J5xaF0b2YgxIxlcm7DvQ==?= via B4 Relay
- <devnull+cleverline1mc.gmail.com@kernel.org>
-Cc: cleverline1mc@gmail.com, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Angelo Compagnucci <angelo.compagnucci@gmail.com>, Sascha Hauer
- <s.hauer@pengutronix.de>, Rob Herring <robh@kernel.org>, Akinobu Mita
- <akinobu.mita@gmail.com>, Wolfram Sang <wsa@kernel.org>, Javier Martinez
- Canillas <javierm@redhat.com>, linux-iio@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2] iio: adc: mcp3422: Add the compatibles from the
- binding
-Message-ID: <20261210014332.39acc31a@jic23-hlaptop>
-In-Reply-To: <20261207-mcp3422-compatibles-v2-1-645a65968453@gmail.com>
-References: <20261207-mcp3422-compatibles-v2-1-645a65968453@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Yg6HunJr
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796867985; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=N+7ee/toOPKB/gsjLfX4EEJQxY4bnJrkfpPnJQVJ5jw=;
+	b=Yg6HunJrFW1N+0wPVvT0eAvJP8iKSuHSvzDtJIzeyb5qk/8SZvGW/J1hSuPDUJl6RlGMeB4bbO3PELnWuFd8EX3iVaHrAQs52zP5zxxf+B+d2Bc196PujNiYWg6lmtBmK1DYeyyF783eFjWANG/mIcnBm+iOTgC+LktynutJ2wk=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R971e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XGuvkzR_1796867983;
+Received: from 30.221.145.144(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGuvkzR_1796867983 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 10 Dec 2026 09:59:44 +0800
+Message-ID: <7375fd99-f422-45a7-8c7f-b81900afb871@linux.alibaba.com>
+Date: Thu, 10 Dec 2026 09:59:43 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,103 +53,95 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] ocfs2: do not reject an inline punch that ends past
+ the inline area
+To: Hengyu Liang <hengyul@cs.unc.edu>
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ Heming Zhao <heming.zhao@suse.com>, Andrew Morton
+ <akpm@linux-foundation.org>, Edward Adam Davis <eadavis@qq.com>,
+ ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261207142319.1356204-1-hengyul@cs.unc.edu>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <20261207142319.1356204-1-hengyul@cs.unc.edu>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 
-On Mon, 07 Dec 2026 15:16:09 +0100
-Kry=C5=A1tof =C4=8Cern=C3=BD via B4 Relay <devnull+cleverline1mc.gmail.com@=
-kernel.org> wrote:
 
-> From: Kry=C5=A1tof =C4=8Cern=C3=BD <cleverline1mc@gmail.com>
->=20
-> The MCP342x binding, first iio/adc/mcp3422.txt and now
-> trivial-devices.yaml, documents the compatibles "microchip,mcp3421" to
-> "microchip,mcp3428", but the OF match table only has the undocumented
-> "mcp3422". A device described as the binding says still binds, because
-> the I2C core falls back to the I2C ID table, but its module is not
-> loaded automatically: since commit af503716ac14 ("i2c: core: report OF
-> style module alias for devices registered via OF"), the uevent of such
-> a device carries only the OF modalias, and none of the module aliases
-> match it.
->=20
-> Add the documented compatibles. Keep "mcp3422" so that device trees
-> using it keep loading the module.
->=20
-> Tested on a Raspberry Pi 4 B board with an MCP3422 described as
-> "microchip,mcp3422". Without this patch (on v6.12), the device's uevent
-> carries MODALIAS=3Dof:Nmcp3422T(null)Cmicrochip,mcp3422, modprobe finds no
-> module for it and the module is not loaded; loading it by hand probes
-> the device. With this patch, the module is loaded at boot and the ADC
-> reads.
 
-To much info that isn't particularly useful in a kernel commit log.
-Next time move the stuff on testing below the ---=20
+On 12/7/26 10:23 PM, Hengyu Liang wrote:
+> Commit bc0a2f3a73fc ("ocfs2: pass u64 to ocfs2_truncate_inline maybe
+> overflow") made ocfs2_remove_inode_range() return -EINVAL when the range
+> ends past the inline capacity of the inode. However, the data of an inline
+> file ends at i_size, and a range past that is normal. It works on extent
+> files and on the other filesystems.
+> 
+> As of now, fallocate(FALLOC_FL_PUNCH_HOLE) and madvise(MADV_REMOVE) of a
+> block or more on a small file fail with EINVAL and leave the data as it is.
+> 
+> The issue can be reproduced on a default 4K volume with:
+> 
+>     xfs_io -f -c "pwrite 0 3000" -c "fpunch 1000 4096" /mnt/f
+> 
+> Before that commit, the call returns 0 and zeroes 2000 bytes. After that
+> commit, it returns EINVAL.
+> 
+> This patch limits the range to i_size and the inline capacity, and returns
+> early when nothing is left. Both ends then fit in the unsigned int
+> arguments of ocfs2_truncate_inline(), so the overflow fixed by that commit
+> does not come back.
+> 
+> Fixes: bc0a2f3a73fc ("ocfs2: pass u64 to ocfs2_truncate_inline maybe overflow")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
+> ---
+> v2:
+> - Also bound the range by id_count, so the fix does not depend on
+>   1524af3685b3 in stable trees (Joseph Qi).
+> 
+> v1: https://lore.kernel.org/all/20261207051500.949104-1-hengyul@cs.unc.edu/
+> 
+>  fs/ocfs2/file.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
+> 
+> diff --git a/fs/ocfs2/file.c b/fs/ocfs2/file.c
+> index 82c88fa8e98f..0448d157cacf 100644
+> --- a/fs/ocfs2/file.c
+> +++ b/fs/ocfs2/file.c
+> @@ -1825,15 +1825,15 @@ int ocfs2_remove_inode_range(struct inode *inode,
+>  
+>  	if (OCFS2_I(inode)->ip_dyn_features & OCFS2_INLINE_DATA_FL) {
+>  		int id_count = ocfs2_max_inline_data_with_xattr(inode->i_sb, di);
 
-This time I tweaked the commit message and applied to the togreg
-branch of iio.git.
+Have to guard the signed value before casting, e.g.:
+
+	if (id_count <= 0) {
+		ret = ocfs2_eror(inode->i_sb,
+				 "Invalid inline inode #%llu: negative inline capacity %d\n",
+				 (unsigned long long)OCFS2_I(inode)->ip_blkno, id_count);
+		goto out;
+	}
+
 
 Thanks,
+Joseph
 
-Jonathan
->=20
-> Fixes: af503716ac14 ("i2c: core: report OF style module alias for devices=
- registered via OF")
-> Cc: stable@vger.kernel.org
-> Acked-by: Javier Martinez Canillas <javierm@redhat.com>
-> Signed-off-by: Kry=C5=A1tof =C4=8Cern=C3=BD <cleverline1mc@gmail.com>
-> ---
-> Thanks for feedback and sorry I forgot to signoff,
-> I was testing a new setup.
->=20
-> I added Cc: stable because module autoloading for the documented
-> compatibles has been broken since v4.17.
-> Please drop it if you don't think it qualifies.
->=20
-> Regarding the old compatible, I was not sure if it should be kept or
-> removed, I kept it to keep compatibility with old dtb, as it can be
-> removed easily any time in future.
->=20
-> An AI assistant (Claude) helped write the commit message, following the
-> commit-message, find-fixes and stable-tag skills from Sasha Levin's
-> agents branch (git://git.kernel.org/pub/scm/linux/kernel/git/sashal/linux=
-.git
-> agents, d8d07dd58c62).
-> ---
-> Changes in v2:
-> - Fixed missing sign off.
-> - Link to v1: https://patch.msgid.link/20261202-mcp3422-compatibles-v1-1-=
-dd8530aabc27@gmail.com
-> ---
->  drivers/iio/adc/mcp3422.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
->=20
-> diff --git a/drivers/iio/adc/mcp3422.c b/drivers/iio/adc/mcp3422.c
-> index 36ba00edf3017..c24119bb41529 100644
-> --- a/drivers/iio/adc/mcp3422.c
-> +++ b/drivers/iio/adc/mcp3422.c
-> @@ -395,6 +395,14 @@ static const struct i2c_device_id mcp3422_id[] =3D {
->  MODULE_DEVICE_TABLE(i2c, mcp3422_id);
-> =20
->  static const struct of_device_id mcp3422_of_match[] =3D {
-> +	{ .compatible =3D "microchip,mcp3421" },
-> +	{ .compatible =3D "microchip,mcp3422" },
-> +	{ .compatible =3D "microchip,mcp3423" },
-> +	{ .compatible =3D "microchip,mcp3424" },
-> +	{ .compatible =3D "microchip,mcp3425" },
-> +	{ .compatible =3D "microchip,mcp3426" },
-> +	{ .compatible =3D "microchip,mcp3427" },
-> +	{ .compatible =3D "microchip,mcp3428" },
->  	{ .compatible =3D "mcp3422" },
->  	{ }
->  };
->=20
-> ---
-> base-commit: 3dd8c790a7b7027abdd568e36db5e82ffaea7c77
-> change-id: 20261128-mcp3422-compatibles-06044d1b5bac
->=20
-> Best regards,
-> -- =20
-> Kry=C5=A1tof =C4=8Cern=C3=BD <cleverline1mc@gmail.com>
->=20
->=20
+> +		u64 byte_end = min3(byte_start + byte_len,
+> +				    (u64)i_size_read(inode), (u64)id_count);
+>  
+> -		if (byte_start > id_count || byte_start + byte_len > id_count) {
+> -			ret = -EINVAL;
+> -			mlog_errno(ret);
+> +		/* Both fit in the unsigned int of ocfs2_truncate_inline(). */
+> +		if (byte_start >= byte_end)
+>  			goto out;
+> -		}
+>  
+>  		ret = ocfs2_truncate_inline(inode, di_bh, byte_start,
+> -					    byte_start + byte_len, 0);
+> +					    byte_end, 0);
+>  		if (ret) {
+>  			mlog_errno(ret);
+>  			goto out;
 
