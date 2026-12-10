@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917682;
-	b=3hu97I4nsnX8FeZg981EqhJbMHquvcg7eT9OfrXuZUu+5FzaXsTuLD8AdUmviu52S7vR
-	 Y0NmXe89xb4uOYC6InySHAVgLHK+Jc7uNXlMT6URyeAVFbdEOT2a9tcwDLuxvoZKqByzp
-	 e1WfJzi7pzolPN4XBxiCg2i2xJx9h9oXt0vHl7l4xFjGBiJr/sITc+S5coHHyaNQQxclZ
-	 DD2w3pdswOcDMMesPW4icS7+n4ydNfFlwhqEoju4UIcCDvx1OKDt2sXzyR4uaSL2x21s/
-	 aKbXPBzAJb6WPKLSYhafW2Wfz5o/hv4YWLh5iiwEf4i5DSQP7/T8GAfF7Cc/xTA3O/A==
+	t=1796917684;
+	b=dnJGW6wzYHemQnIC7hVM/Jci9jVFbi9GCrpa7xtSHJ14yq2kgVKl5Ic+iOfH2yOCdKl3
+	 7hu0jAHrC9cOpTQHKSl9wat0PsTWsukbzImIBynk4lEaQ5949uEsYFRwGrim5buxkeq+4
+	 8oldX4wXBF8++HIhmRQ3j7Y37OZWxe1/eANhhIW8AA9qrQfXKw1REEaPSz9nxg+35RqsO
+	 YwY9Pl78zhXH/YRiEgTBZeepXHRn1MJnXqZGU0aRYitcCRxC0rXC3hSjDv9IA98/8oHPO
+	 fCsfV00PtbTB7ujH82Ybc7kUVcnNfOj4BIlvLmllQNAHICrdj4bYiSHUIk588VIPZ6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917682;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917684;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/u0cxFatHH5CHUVBkoUYWO51TQa33R123xf/DRpkuFI=;
-	b=OoJJp0x0QKQITT0nYddPH4zvVZ9boYuM2omnSSIEchtTcLf6T4PyxSn+NxVXNxi9C7u8
-	 Ld1bhxcvwYE/0/6oq8WATKU9kxCieF9lU56ob2ocNCSFdVnwFZU113Ad11cY79QWd6CZv
-	 L9WEiqPiIseL0q8QAh0cK9caJF+dER0c4DyNCaOnbGQT5X8HDt5jTYnH0/dPTZ2zJRCa4
-	 yvNFCiaENWidbQLuucZxNHExgVS3xXH5KbDCPEKBY93vSvndvrevxLHTCCRtaRucjI+lJ
-	 0GH9X/cMV0aG8F53EEsvRrKRvkDBS7vlHNyNXdwvIQ0qFKog5OZ0sI1+DFHdk6SOW5g==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=IFw97WNrvMnp07ni60kT+nEB28gElBlA2O2N6xzsRME=;
+	b=A9jq/OWae8j6WUWWTMOjV+Rebqhibclv0FzbkjD9FhdNZrqmXd1I8COOsdpvA/KLywGL
+	 1SHcTc3Oj/eZOCICignWE5xDLkW0wAs5UiPBljLvVFtZbz9/3EbHSvfZR5ljIBiact3c9
+	 gJYdBUlW09BFyHmo1K5U4xi3rb4LIfj06i1rxTn15EqRZydW0aKUgZ/MbQEhPSoVX7Kfp
+	 f8i1dQ+77I9gA35RkKj3thw0Mgcwn6Q2Y8M6UEjWZTpxc9Te9eGtV/zA/vZ4a+vbWTOFi
+	 /OMoMKHYZujSW2r7XdONaefXxwSiGbdf8OTeYTo9mu4P5JqN7s6ZdIpwkU71bUMI1rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H8nYzB1z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PBVwZy/O";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECCAD606A325;
-	Thu, 10 Dec 2026 15:48:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD566606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:48:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H8nYzB1z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CE911F0092B;
-	Thu, 10 Dec 2026 15:48:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917681;
-	bh=/u0cxFatHH5CHUVBkoUYWO51TQa33R123xf/DRpkuFI=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBVwZy/O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9EB81F0092B;
+	Thu, 10 Dec 2026 15:48:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796917684;
+	bh=IFw97WNrvMnp07ni60kT+nEB28gElBlA2O2N6xzsRME=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H8nYzB1z+gPSrGkpp2CFbcfGJlOSmzAfTxQa44kW6elvgSkSHnkggWyh6WaF9bDAS
-	 zjBb+xtgZZphNwUoLlU/BCrJU6+l6qcl7O3VnASLJf1PG3mQLIkUU+50h0mP5pzrv8
-	 9SXnkGeiV7WyaJHodOtzT8AcKDbOXLSjvibyOGDk=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=PBVwZy/Oy4shKKg1D99XO4rzMGDO1MOefJoPuwn9aWTS7qSSi/27Fe6Po+ieDtIwz
+	 Daea+3Twdz0JwBR69y+k2x/dRclNiwK/aNqNqrDivI8hC4f2SmQMKQoMKLmRmfUGDS
+	 2jXqhp4IJziJNW6dXk72kwjVpQwqc1XY4laDV8DzOlFDvZRtExb2+vmq7M/21GN1q4
+	 5O5D4jUuVhBk/bQsZWsAlDPvb69Z2b10Vh4BfCuhQCXkTrarNpBsHb5ZDsXMaWr5m7
+	 a+ppGzWa6zksmWw3Gvp92tPOcx3iXI1wB8fOA4Ktj6yAzM/C0mO+uTOq1ScpvHdcY/
+	 a3G5mNJHsXH6w==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Zhao Li <enderaoelyther@gmail.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Zihan Xi <zihanx@nebusec.ai>,
+	Vega <vega@nebusec.ai>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 277/443] wifi: cfg80211: preserve mesh A-MSDU lengths when adding mesh headers
-Date: Thu, 10 Dec 2026 14:38:00 +0100
-Message-ID: <20261210134027.474204726@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-References: <20261210134019.829754986@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.6.y] xfrm: espintcp: select receive path by skb protocol
+Date: Thu, 10 Dec 2026 10:48:02 -0500
+Message-ID: <20261210154732.3505609-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121006-cider-request-32de@gregkh>
+References: <2026121006-cider-request-32de@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,55 +62,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+From: Zihan Xi <zihanx@nebusec.ai>
 
-------------------
+[ Upstream commit 2803867cf3defa294710088a4663b434e12b5e93 ]
 
-From: Zhao Li <enderaoelyther@gmail.com>
+An IPv6 socket can accept an IPv4 connection through a v4-mapped
+address. Such a socket still receives IPv4 skbs, but espintcp selected
+the XFRM receive path from the socket family.
 
-[ Upstream commit 9083da9dd3223068237395432323b407012aec1f ]
+Use the skb protocol when selecting the receive path so IPv4 packets are
+not passed to the IPv6 XFRM parser.
 
-A malformed mesh A-MSDU subframe with a declared payload length near
-65535 bytes can pass validation against a much shorter aggregate.
-
-ieee80211_amsdu_subframe_length() adds the mesh control length to the
-declared length in a u16, and ieee80211_is_valid_amsdu() stores the
-result in a u16 local. The sum therefore wraps before either walker
-compares it with the remaining aggregate length. The decomposer then
-splits and delivers the malformed aggregate instead of rejecting it.
-
-Keep the computed length in unsigned int in both the helper and the
-validator so oversized subframes cannot wrap.
-
-LLM assistance was used to find the bug and review.
-
-Fixes: 6e4c0d0460bd ("wifi: mac80211: add a workaround for receiving non-standard mesh A-MSDU")
-Fixes: fe4a6d2db3ba ("wifi: mac80211: implement support for yet another mesh A-MSDU format")
+Fixes: 26333c37fc28 ("xfrm: add IPv6 support for espintcp")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
-Link: https://patch.msgid.link/20261028142149.13834-1-enderaoelyther@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-[ sashal: widened the length local in ieee80211_is_valid_amsdu() from u16 to unsigned int inline, since the upstream ieee80211_amsdu_subframe_length() helper doesn't exist here. ]
+Reported-by: Vega <vega@nebusec.ai>
+Signed-off-by: Zihan Xi <zihanx@nebusec.ai>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+[ sashal: Adjusted the context for the existing ipv6_stub->xfrm6_rcv_encap() call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/wireless/util.c | 2 +-
+ net/xfrm/espintcp.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/wireless/util.c b/net/wireless/util.c
-index ddcc67ca04cd1..0a19fc63b9ab6 100644
---- a/net/wireless/util.c
-+++ b/net/wireless/util.c
-@@ -788,7 +788,7 @@ bool ieee80211_is_valid_amsdu(struct sk_buff *skb, bool mesh_hdr)
- 		    __be16 len;
- 		    u8 mesh_flags;
- 		} hdr;
--		u16 len;
-+		unsigned int len;
- 
- 		if (sizeof(hdr) > remaining)
- 			return false;
+diff --git a/net/xfrm/espintcp.c b/net/xfrm/espintcp.c
+index a5c8d630eed53..d6fc455465552 100644
+--- a/net/xfrm/espintcp.c
++++ b/net/xfrm/espintcp.c
+@@ -50,7 +50,7 @@ static void handle_esp(struct sk_buff *skb, struct sock *sk)
+ 	}
+ 	local_bh_disable();
+ #if IS_ENABLED(CONFIG_IPV6)
+-	if (sk->sk_family == AF_INET6)
++	if (skb->protocol == htons(ETH_P_IPV6))
+ 		ipv6_stub->xfrm6_rcv_encap(skb, IPPROTO_ESP, 0, TCP_ENCAP_ESPINTCP);
+ 	else
+ #endif
 -- 
 2.53.0
-
-
 
