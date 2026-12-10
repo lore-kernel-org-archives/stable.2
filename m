@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896670;
-	b=QbP35NH8eRoXhv0Q7XY7wUh1xQvmhvYrYkIsyVAnrg1b3U+vWrTWtCLaDUNvedtXUgmW
-	 NyKS9kXZFf8fBjE/CAbCd3SEAGIABAkeJC/twd5gWQCQQmL4jqCx2n1RDXUVNsmLx4qQB
-	 73f+C/JqAUNaEldpps2hHlbSnaKlHzIptllB90pPf4LE9NkCy3l3dY4TgBBG773JFlAVo
-	 sdMac4T+uJIUMNFvrG+PFdNOqsYK5Hg4ijkbDKjubrGeiFyZjJB/6+/jSMzTFHiSJsUkM
-	 kcDwWbM/4pTmrozzuW456u5Fp71Ttv0yUwZP8ly2eQ4vcR3KxEFzVigHb3M9tKgIUcA==
+	t=1796896673;
+	b=2cOf9OodXm8W4wKrvHu40EmahwzipPZDbQMSNsdXt+hnGLCLrOhflw8e26oE6j5dIpw+
+	 9bUVFzQg84qMXVZ6bP2NxPDdl9N1V2sfHVZl/F3I+Evi1caLp54L287R32Y6mB+ickOb8
+	 OlN8rb1KuxP7xvUbJN3+N5oU0WXzi/BOLajoixs4+P6jO/QT2U0R20ZqcstwPU9Yt+VXx
+	 GkUg8mx3ZtdayMV4rMUkkfURWWr5fghnz1MfU5tCnz2BsUHG7GxU3BPO4Owlwe34rxl2F
+	 RnqLkj1nfTi+hU/rwwLYyKcsPLJfWbcz6tFmyuIjxayAiMwGR42se0DDDLlCOk/RZNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896670;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896673;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=woDA23XJbzI/0X4IDoCf8GHcqIWWI8JZPmf1ULTrcDI=;
-	b=gp4GMV++sjrwRx6npEvpAiuiC/BPMODo0uOUUJZ4MJObKbMC4hY1jBtIoVuD+QwD8aL+
-	 +/uBKiUcsr28gT7gAlY18ruE7SCNYfmpOgLH9nyg0fY7/yjYGgGlmw/XOuckANrrCU4Qv
-	 B5TI/QbjQ2HT2mZs19pEON7tNIdkSxUtAhZcmErkVTS8rh2+e98wPqHutzVcUxg4AKFaW
-	 5hX/XkQTcgRYSiPDDVgmCVBjvi7CSQWOF/TmSWmvHR06HrH8eKgkiYRRM70Uj7qHvo5eK
-	 CQnq9c9LcJwlklIYaR6CoElQAEKMtOCZhXV7RlEvqcW8/HJMlnciViSCdsHjIK882kw==
+	bh=uPQp2+WkunqfWVsqLBf6iyWMjHxwp1EV+wBiXXAPghE=;
+	b=pFERcrsug8HFTvi2mZgsOium87jrEfPUeTq2S5XMPOLbvxiw4uFZ++2jTu1wTyAOLP8/
+	 AK73C5l/VAAL8UGWtiJtgPBXEwfpXrjevVWDK3rEDf+YCkFBqz22jAGl6Xs1cbklZHkPs
+	 1Y09w1+sCpHZBo56jNiHqvcqDY/LHHMNXgHSrmjVr3AX4VehWpF8dxe9u7r/uPsC6Y/45
+	 05qdjP/0AZ8rjUTlxRiI8+z2z/hsIeFTIO8OZHU0qSUikfoQUttxCze3as0BOrqf6vNCZ
+	 XM6bD0e1lAz/ezImPgWTWD4d5JW4wXSEr+gsDhtzJIkYypw35858cvSBe+iak1jvJzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="vXG/M95v";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XPoFGCUe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A6EA606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:57:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73654606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:57:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vXG/M95v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 992941F0092B;
-	Thu, 10 Dec 2026 09:57:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XPoFGCUe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AECD1F0092B;
+	Thu, 10 Dec 2026 09:57:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896670;
-	bh=woDA23XJbzI/0X4IDoCf8GHcqIWWI8JZPmf1ULTrcDI=;
+	s=korg; t=1796896673;
+	bh=uPQp2+WkunqfWVsqLBf6iyWMjHxwp1EV+wBiXXAPghE=;
 	h=Subject:To:Cc:From:Date;
-	b=vXG/M95vsR0F1v9dqqvLO0D5NPE5TJ0I3ONPRqm2Tg6vEqlk/+Cm/rohevGjqYk/8
-	 DSMC1r2aC1aBmPBiJdw9Crn39/koj8lLMOaflbb2CaW6hllksbnmBhOzEYA/DIR6ZM
-	 2mN0QlL/BWiexFKWhwDHzXbm9IRszyvrqnHEJIR8=
-Subject: FAILED: patch "[PATCH] x86/cpu/hygon: Work around XSAVES Erratum 1386" failed to apply to 6.6-stable tree
+	b=XPoFGCUe8WbSJXluFv5Kx+rUe3ik86QGOcETJiFB2Qnr6+O5VCCV6aFU5lAqc35Rn
+	 45SA7jZF9a6vZW5DK8JizYsnLokRj6uRkZJU0sO60++kbKmJtosZc3Ow+K0DttgbJJ
+	 PThRaRxY33vP35nkNVKVRJYXDBK0g2HTENCj9kzo=
+Subject: FAILED: patch "[PATCH] x86/cpu/hygon: Work around XSAVES Erratum 1386" failed to apply to 6.12-stable tree
 To: zhang_wei@open-hieco.net,bp@alien8.de,dengqiming@hygon.cn,yangzhen@hygon.cn
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Thu, 10 Dec 2026 10:57:37 +0100
-Message-ID: <2026121037-kelp-tropical-14df@gregkh>
+Message-ID: <2026121037-lucid-thrill-1df4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x d430c96a291a9c2e7f9a279e8bf9ec252d18c4a9
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121037-kelp-tropical-14df@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121037-lucid-thrill-1df4@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
