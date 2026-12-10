@@ -1,82 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796912401;
-	b=sGtMpE1Fvkl4r8nsylqv/8+mJamJT+i8ZT4yIUAfK0wTe1rHqyEerqS6bjA1BY67iXb9
-	 ZMwVGv5qbdJUg++wMKOqzDzlk4fGT944Kufr+K4JAp67d0zQkXOuTeOefSv7bHsCLr6rU
-	 JHlEyaItb1/k+7jeghEgG7pSjEsQNXGK2sVHfmqnJHPNkZjTKI3BMzSKSqyud7AJu/dHi
-	 1SLSRyw28SCzOBk5Ccfyd4RRStlSOhu6sP3rTmzf9MaeOO/4FKUs9zAZ8rI48FJkHjt9I
-	 8xCmVPqfqnLyahhNiTRXnYUTGq+PuyBYFGjrh4/a7VLfVPyvIHCkNyBABz05X4/hY/A==
+	b=UR964LqPKfz7dSh4DPYg3iQaJdO90dcWMCBklsI5ildWsOg/9AtHCQNM2VI3FnilojfD
+	 5t5sS4w3TSRnu0WvOhXFgWIBY01Qd4yiE8u+/RwzYUckvr0bU6yVB9EzC+B456MxVR1J1
+	 PZ8uJio6zx5TEqTCkA04k6gFqv06eLgiAQIWjneXSOAJeQMlLp7zDzI78IiYVHVon6aSr
+	 4TdU3FNhwp8RE+yqwDy0A4Z46lOZ9MtbotNFoGCzbhOvd+3qBG2YLzvuGJgd0yqBZtmkx
+	 P87DL3mY2sn+6tKWChpjTLonNbbGq0UUAc/kLuvZB66dh5ef/y1wBX5teCnJGxWXqgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796912401;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=LJMaoNHm8ySZ3Ji8jfq4UYBIMgqekshoe38s2zK9+Oc=;
-	b=LOr1csWL2e3UJYKdQN9QAsFooaxiU+glOqPtGCnUfMB87283pNkbfi6/teqkRR2jYOES
-	 lIMkHlzLfzfVy5dUNcu1Zm0G484AB+uGKJYcOppZJz/5HgcW14WWiMv1EhDqPkAxhAc+q
-	 RRqPJXqdkZ9KPEoTASFCFml4CH5e2jrSuXkp13hmysNN4iiU4SoFL/LXeddY3Pl6G1NOG
-	 UwcVtKHTdmqtXgsFwlgEd39Hm1cQ4rKrhi3dwNOpdKZXj6P0xvFt9KEds9gngbr9Lniby
-	 fsUU2aqEvQibIfxLcZhn+5D/AD0psPAj/93vpUw4X14IdItIq5G1rnANpsILTya3rMg==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=7d08MVJFngrY11Q0Fjx3H6YFesLOX1ZpHFPCq17Uzc4=;
+	b=o6mS+2WcFNqJ7Zsw04iSQ7hrG7+cLpsHxEZIqlluJ9QN7edoIhGskbwMdReDPcl8+v3Q
+	 JN9kdO68eQFzVZQ/6ZLfyzt3MZjbrJI8fDm9p6BGcIZ9EP9wyx0yKymH9u2x2fjBpVQTi
+	 BSeLEudumnKKyQWpB920Pa9uO9m5nJfqWLNLfRbcjbD2EjlPUrMS21lrN8IKr0Tdgj+2L
+	 KPdFyScBiBMusDL+6XpRHas25o5sBigSbGP4415vhF7DPzORqFRk1J2N5v5VIr3qCjeWc
+	 k4Gk6xbxbOVVbNoe94uo5bsQJt0PxPg2N9NUm7G0dwEUuo61kZjgSAXqnYoIPE1aKyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=T9bAwgSu;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Qsm60qk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C8FB606A31A;
-	Thu, 10 Dec 2026 14:20:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C8FB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A51C6606A31A;
+	Thu, 10 Dec 2026 14:20:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=T9bAwgSu
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BACdKlj3494930;
-	Thu, 10 Dec 2026 14:19:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=LJMaoN
-	Hm8ySZ3Ji8jfq4UYBIMgqekshoe38s2zK9+Oc=; b=T9bAwgSuejWAWoDZvWc92q
-	Xr9Dmj9uXLxWXfTBYv+52UtD5jruL5CkL7AyVDzVQthUWNsABUkeXAehnutSFAeu
-	aaWyKssOSTN8b2ovBnS6S8HhgL76QWNPaUl04HixaRW9unO5kefWZ69fRUf8RN/A
-	2eeb6miX7n8dZgrkEx3oHbteUAgL5+iFARBP6igabAz0ID/wwx1Jb3qtnBwQwv2a
-	Aa2kC3/X+3KMWEM+tqELQfZh/rL0oZIs0oY5FG5mcpbRfVUuSZ3CEprQG/v3KF3u
-	wtR/J8TU9MuZ8Q+W075o3ABNF9lGM7OtgK0d21O3GT8FJD/6XY+ULJUvzNXtWq4A
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qp1a0-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 14:19:49 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BACHRKl1052807;
-	Thu, 10 Dec 2026 14:19:49 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j6e3w0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 14:19:49 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAEJkas65405260
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 14:19:46 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7B1EF5806F;
-	Thu, 10 Dec 2026 14:19:46 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A193358061;
-	Thu, 10 Dec 2026 14:19:44 +0000 (GMT)
-Received: from [9.111.20.90] (unknown [9.111.20.90])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 14:19:44 +0000 (GMT)
-Message-ID: <650c62ba-e614-435c-b241-566d5057d6bf@linux.ibm.com>
-Date: Thu, 10 Dec 2026 15:19:43 +0100
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Qsm60qk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 032671F00936;
+	Thu, 10 Dec 2026 14:20:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796912401;
+	bh=7d08MVJFngrY11Q0Fjx3H6YFesLOX1ZpHFPCq17Uzc4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=0Qsm60qk1JnfRf9R+ACSvRHpcABwTYbxnS1AVcTPvODE4FrjHqVD9RcXAjpVm5caP
+	 DAbo2j6guScC+CoBWpee51UpQS/z6bohfcASTvjDIMazMa6Fp6zDwykPITft74ejUn
+	 iRqc8yjoJx1SwAX8It0n/YEYIZUDfd27mgCd0jMo=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Alice Mikityanska <alice.kernel@fastmail.im>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 300/588] bpf: Use the checked TCP header length in the syncookie helpers
+Date: Thu, 10 Dec 2026 14:36:12 +0100
+Message-ID: <20261210134039.752689354@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
+References: <20261210134031.977578958@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,97 +64,207 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] s390/tape: cancel delayed work on device removal
-To: Tristan Madani <tristmd@gmail.com>
-Cc: Stefan Bader <shbader@de.ibm.com>, linux-s390@vger.kernel.org,
-        stable@vger.kernel.org, Tristan Madani <tristan@talencesecurity.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>
-References: <20261019225606.1864082-1-tristmd@gmail.com>
-From: =?UTF-8?Q?Jan_H=C3=B6ppner?= <hoeppner@linux.ibm.com>
-Content-Language: en-US, de-DE
-In-Reply-To: <20261019225606.1864082-1-tristmd@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: rxxoEiA63ISb-fTpb2Qjhggj1yZsFikc
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1NSBTYWx0ZWRfX2B9Z2Ateef26
- /Kb5APRGMWVBQJboebHrsEeYXujbH9lr6vqWZu9nid0zstsxu6h7jaIDQN93a2wHON0gmqv/zap
- wwXHz35+vwygjYJTbymjf+t+6ksY9Bvy0jH+r1ivgGEUO0Z8vRtFkvl0d/1MwyQ9T+5TjldtLgx
- 0U711EivTB7WAaFAzP0Jwdka9EiKIbzmsGAkcFVl9cDr3QXlrAXlwqRjpAnTCDA74lxoQKk9Hgb
- GVZpoSW6Tm9mP5vPoKD8D7J3tHH7zEuGbC2/iHURZalr2U6oMKQTDZ8MnXYzUWYbJsQqm9GA2f+
- OerML2CZnRJ/OdSMrsTq7a1Qc1x4yR70aneRfNCgq2KfM7kfM5SGXzeCZxYbTL/h5kU5hzGtjq1
- +v+h5M5cyffLfNKPMGPvRvqPJj9yNYzRpuh1MZyWxf9XBBJxdJUvzfNofkezW3tVGX2Bj4sPfZA
- yACDhNohezOVpAp93ng==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1NSBTYWx0ZWRfX4S7Jv3z6r51C
- 5V0lqgRtAJOaQtReavEbEx2Spa3epCqnlJbL8rnl0rqA9rxErw74R+8Qsc23ixe0GfXmP/20IAy
- Yur09sdFFBqZAZulNJov4NP/dWu5vi4=
-X-Proofpoint-GUID: lHjffQ_Fo4CkucUGJzDZ6Q2bv9A7pKVd
-X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1ab506 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22
- a=J_-Nd1mkAAAA:8 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=47LmLzVJ0sJGbUc1TXEA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=n8ForQn92ZFaZtFqRdMw:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 clxscore=1011 suspectscore=0 spamscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100055
 
-On 20/10/2026 00:56, Tristan Madani wrote:
-> From: Tristan Madani <tristan@talencesecurity.com>
-> 
-> tape_generic_remove() drops the device reference without cancelling
-> the pending delayed work tape_dnr. If tape_delayed_next_request() is
-> still scheduled or running when the struct is freed on the final
-> reference drop, the work function dereferences freed memory.
-> 
-> The cancel cannot go in tape_put_device() because that function is
-> called from atomic context (under get_ccwdev_lock with interrupts
-> disabled) and from within the work function itself, both of which
-> would deadlock or sleep in atomic context with cancel_delayed_work_sync().
-> 
-> Add cancel_delayed_work_sync() in tape_generic_remove() after
-> dev_set_drvdata() clears the device pointer and before dropping the
-> final reference. At this point the spinlock is not held and the device
-> is no longer reachable for new operations.
-> 
-> Fixes: 4111796d89b8c ("[PATCH] s390: channel tape fixes")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
-Hi Tristan,
+------------------
 
-thanks for the patch and sorry for the delayed answer:
-Reviewed-by: Jan Höppner <hoeppner@linux.ibm.com>
+From: Björn Töpel <bjorn@kernel.org>
 
-> ---
-> Changes in v2:
-> - Moved cancel from tape_put_device() to tape_generic_remove().
->   tape_put_device() is called from atomic context (under spinlock with
->   IRQs disabled) and from within tape_delayed_next_request() itself,
->   so cancel_delayed_work_sync() there would deadlock or sleep in atomic.
->   tape_generic_remove() runs in process context with no locks held.
->  drivers/s390/char/tape_core.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/s390/char/tape_core.c b/drivers/s390/char/tape_core.c
-> index bd8e3deb11993..cb5db2cabd21a 100644
-> --- a/drivers/s390/char/tape_core.c
-> +++ b/drivers/s390/char/tape_core.c
-> @@ -662,6 +662,7 @@ tape_generic_remove(struct ccw_device *cdev)
->  	if (device) {
->  		sysfs_remove_group(&cdev->dev.kobj, &tape_attr_group);
->  		dev_set_drvdata(&cdev->dev, NULL);
-> +		cancel_delayed_work_sync(&device->tape_dnr);
->  		tape_put_device(device);
->  	}
->  }
+[ Upstream commit a4a304f126da4e4bc8122b6cedce4f28b4868e25 ]
+
+Each call to bpf_tcp_gen_syncookie(), bpf_tcp_raw_gen_syncookie_ipv4()
+or bpf_tcp_raw_gen_syncookie_ipv6() reads th->doff twice. The helper
+first checks that th->doff matches th_len, the header length that the
+verifier allowed. tcp_parse_mss_option(), called directly or through
+tcp_get_syncookie_mss(), then reads th->doff again to find the end of
+the options.
+
+The header can change between the two reads when userspace can write
+the memory it lives in. That is the case for packets in the UMEM of an
+AF_XDP zero-copy socket, and for values of a BPF_F_MMAPABLE array map.
+If th->doff grows from 5 to 15 in between, the option walk reads 40
+bytes past the header that the verifier allowed, and faults when the
+header ends a mapping.
+
+Pass the checked length to tcp_parse_mss_option(), so that each call
+reads th->doff once.
+
+A header that changes during the call can still give another MSS or
+cookie, as any rewritten packet would, but the walk stays within
+th_len. The helpers that check cookies read no length from the header
+and stay as they are. The functions that take the new argument have no
+other callers.
+
+Overhead; This costs nothing measurable. A BPF_PROG_TEST_RUN loop that
+calls bpf_tcp_raw_gen_syncookie_ipv4() on a 40-byte header takes 136
+ns per run with and without this patch.
+
+Found by an AI code review agent, and reproduced in QEMU without
+kernel changes. An XDP program on an igb zero-copy queue calls the raw
+IPv4 helper on a header in the last 20 bytes of the UMEM, while a
+userspace thread flips th->doff between 5 and 15. The kernel oopses in
+tcp_parse_mss_option() on the guard page after the UMEM within
+seconds. A BPF_PROG_TEST_RUN program with the header at the end of an
+mmap()ed array map value oopses the same way. With this patch, neither
+oopses, and the test_progs tests xdp_synproxy, btf_skc_cls_ingress,
+tcp_custom_syncookie and cls_redirect pass.
+
+Fixes: 70d66244317e ("bpf: add bpf_tcp_gen_syncookie helper")
+Fixes: 33bf9885040c ("bpf: Add helpers to issue and check SYN cookies in XDP")
+Signed-off-by: Björn Töpel <bjorn@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Acked-by: Alice Mikityanska <alice.kernel@fastmail.im>
+Acked-by: Paolo Abeni <pabeni@redhat.com>
+Link: https://patch.msgid.link/20261201091755.1130605-1-bjorn@kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ include/net/tcp.h    | 8 ++++----
+ net/core/filter.c    | 8 ++++----
+ net/ipv4/tcp_input.c | 8 ++++----
+ net/ipv4/tcp_ipv4.c  | 4 ++--
+ net/ipv6/tcp_ipv6.c  | 4 ++--
+ 5 files changed, 16 insertions(+), 16 deletions(-)
+
+diff --git a/include/net/tcp.h b/include/net/tcp.h
+index 3fb984a233e56..779aea49ca586 100644
+--- a/include/net/tcp.h
++++ b/include/net/tcp.h
+@@ -505,13 +505,13 @@ void tcp_parse_options(const struct net *net, const struct sk_buff *skb,
+  *	BPF SKB-less helpers
+  */
+ u16 tcp_v4_get_syncookie(struct sock *sk, struct iphdr *iph,
+-			 struct tcphdr *th, u32 *cookie);
++			 struct tcphdr *th, u32 th_len, u32 *cookie);
+ u16 tcp_v6_get_syncookie(struct sock *sk, struct ipv6hdr *iph,
+-			 struct tcphdr *th, u32 *cookie);
+-u16 tcp_parse_mss_option(const struct tcphdr *th, u16 user_mss);
++			 struct tcphdr *th, u32 th_len, u32 *cookie);
++u16 tcp_parse_mss_option(const struct tcphdr *th, u32 th_len, u16 user_mss);
+ u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
+ 			  const struct tcp_request_sock_ops *af_ops,
+-			  struct sock *sk, struct tcphdr *th);
++			  struct sock *sk, struct tcphdr *th, u32 th_len);
+ /*
+  *	TCP v4 functions exported for the inet6 API
+  */
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 96e2f27cf3a48..7ba7bc29e4652 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -7740,7 +7740,7 @@ BPF_CALL_5(bpf_tcp_gen_syncookie, struct sock *, sk, void *, iph, u32, iph_len,
+ 		if (sk->sk_family == AF_INET6 && ipv6_only_sock(sk))
+ 			return -EINVAL;
+ 
+-		mss = tcp_v4_get_syncookie(sk, iph, th, &cookie);
++		mss = tcp_v4_get_syncookie(sk, iph, th, th_len, &cookie);
+ 		break;
+ 
+ #if IS_BUILTIN(CONFIG_IPV6)
+@@ -7751,7 +7751,7 @@ BPF_CALL_5(bpf_tcp_gen_syncookie, struct sock *, sk, void *, iph, u32, iph_len,
+ 		if (sk->sk_family != AF_INET6)
+ 			return -EINVAL;
+ 
+-		mss = tcp_v6_get_syncookie(sk, iph, th, &cookie);
++		mss = tcp_v6_get_syncookie(sk, iph, th, th_len, &cookie);
+ 		break;
+ #endif /* CONFIG_IPV6 */
+ 
+@@ -8089,7 +8089,7 @@ BPF_CALL_3(bpf_tcp_raw_gen_syncookie_ipv4, struct iphdr *, iph,
+ 	if (unlikely(th_len < sizeof(*th) || th_len != th->doff * 4))
+ 		return -EINVAL;
+ 
+-	mss = tcp_parse_mss_option(th, 0) ?: TCP_MSS_DEFAULT;
++	mss = tcp_parse_mss_option(th, th_len, 0) ?: TCP_MSS_DEFAULT;
+ 	cookie = __cookie_v4_init_sequence(iph, th, &mss);
+ 
+ 	return cookie | ((u64)mss << 32);
+@@ -8118,7 +8118,7 @@ BPF_CALL_3(bpf_tcp_raw_gen_syncookie_ipv6, struct ipv6hdr *, iph,
+ 	if (unlikely(th_len < sizeof(*th) || th_len != th->doff * 4))
+ 		return -EINVAL;
+ 
+-	mss = tcp_parse_mss_option(th, 0) ?: mss_clamp;
++	mss = tcp_parse_mss_option(th, th_len, 0) ?: mss_clamp;
+ 	cookie = __cookie_v6_init_sequence(iph, th, &mss);
+ 
+ 	return cookie | ((u64)mss << 32);
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index ec956f96b77eb..bfea9e42a1be1 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -4281,10 +4281,10 @@ static bool smc_parse_options(const struct tcphdr *th,
+ /* Try to parse the MSS option from the TCP header. Return 0 on failure, clamped
+  * value on success.
+  */
+-u16 tcp_parse_mss_option(const struct tcphdr *th, u16 user_mss)
++u16 tcp_parse_mss_option(const struct tcphdr *th, u32 th_len, u16 user_mss)
+ {
+ 	const unsigned char *ptr = (const unsigned char *)(th + 1);
+-	int length = (th->doff * 4) - sizeof(struct tcphdr);
++	int length = th_len - sizeof(struct tcphdr);
+ 	u16 mss = 0;
+ 
+ 	while (length > 0) {
+@@ -7464,7 +7464,7 @@ static void tcp_reqsk_record_syn(const struct sock *sk,
+  */
+ u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
+ 			  const struct tcp_request_sock_ops *af_ops,
+-			  struct sock *sk, struct tcphdr *th)
++			  struct sock *sk, struct tcphdr *th, u32 th_len)
+ {
+ 	struct tcp_sock *tp = tcp_sk(sk);
+ 	u16 mss;
+@@ -7481,7 +7481,7 @@ u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
+ 		return 0;
+ 	}
+ 
+-	mss = tcp_parse_mss_option(th, READ_ONCE(tp->rx_opt.user_mss));
++	mss = tcp_parse_mss_option(th, th_len, READ_ONCE(tp->rx_opt.user_mss));
+ 	if (!mss)
+ 		mss = af_ops->mss_clamp;
+ 
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index d0a2343c66e1b..1f748e068b366 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -1893,12 +1893,12 @@ static struct sock *tcp_v4_cookie_check(struct sock *sk, struct sk_buff *skb)
+ }
+ 
+ u16 tcp_v4_get_syncookie(struct sock *sk, struct iphdr *iph,
+-			 struct tcphdr *th, u32 *cookie)
++			 struct tcphdr *th, u32 th_len, u32 *cookie)
+ {
+ 	u16 mss = 0;
+ #ifdef CONFIG_SYN_COOKIES
+ 	mss = tcp_get_syncookie_mss(&tcp_request_sock_ops,
+-				    &tcp_request_sock_ipv4_ops, sk, th);
++				    &tcp_request_sock_ipv4_ops, sk, th, th_len);
+ 	if (mss) {
+ 		*cookie = __cookie_v4_init_sequence(iph, th, &mss);
+ 		tcp_synq_overflow(sk);
+diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+index 490fc17a782c9..68f53250b224a 100644
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -1317,12 +1317,12 @@ static struct sock *tcp_v6_cookie_check(struct sock *sk, struct sk_buff *skb)
+ }
+ 
+ u16 tcp_v6_get_syncookie(struct sock *sk, struct ipv6hdr *iph,
+-			 struct tcphdr *th, u32 *cookie)
++			 struct tcphdr *th, u32 th_len, u32 *cookie)
+ {
+ 	u16 mss = 0;
+ #ifdef CONFIG_SYN_COOKIES
+ 	mss = tcp_get_syncookie_mss(&tcp6_request_sock_ops,
+-				    &tcp_request_sock_ipv6_ops, sk, th);
++				    &tcp_request_sock_ipv6_ops, sk, th, th_len);
+ 	if (mss) {
+ 		*cookie = __cookie_v6_init_sequence(iph, th, &mss);
+ 		tcp_synq_overflow(sk);
+-- 
+2.53.0
+
+
 
