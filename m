@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928042;
-	b=DFwWeKypUFMQYi8jFH0NwQu8sdJoECvScJ+DMxzgDSaJOHgz2KXkFxa/rsMKTMMS7/3w
-	 tkGtYxCb5kvx7xtHmQ2qCz92AILcRM4aQwbSISqltjRY+0cFoMyeE4ixT9rzkD0Z0MDam
-	 z/NZb7o2tRLg9oFGi8rqubntrehnNEPhox2B8h15K37IYXOM9r1lcc4z2yr1awjHdKbNU
-	 t7NtlA4KIMwuo0zWI0FknVU6QIkDcGPNTRqxvkIDEMeDAeKHcbfTeQr08/iVZ672iAeC5
-	 nhdFhBOEhxDkBN1eJl74uxHBC6PVznds5FGtkwu/NSkUqtJljXUlCXgrtD2MwWaH9Uw==
+	t=1796928044;
+	b=U+tRr5dqCFlSSyNrpbEf4MpH2Bx1Nb2Zj8FebgXNy8qcnHHHSz0pLXd4WxuF8+/+0xZT
+	 B1wxBJIHp4uLhX0gOSprH3PBGiuzItSla9pj9R2b3qO/FlsEmvI0VOo0ZQ2GSrQA9ghYg
+	 Zn6eLtkmiFo4Xqu4mY9MiwWr6wrOd99d+flNufQuNhJU+ao+EsH2HFCSEB/qHcTROQEVk
+	 Z+gclxHktFF/ariSpbp3PBzj4mmw26x7REVH4nMxDcp2YogTF2cU4ZfmA2ZJygMkVYT8h
+	 jjTAyiBn5U5FlznlRhZkbO1r5Y3YaE2w1uqRfMW417WjtsCBBhRX6T5W1d3S7oqn40A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928044;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XTLuxdWOGFX08qLMJzTQ8znON+6mZi5uP34+ut6OHsY=;
-	b=Z+wo8KtAuA2gC2xWr8tdhfjI/a5d62FklbLIoLomCbmCJvjb+PEACKt/AUgAOvVEpdB1
-	 UtxE+VAlz2caR/aM8s1+pSmM+DC0+9XJuDL7vawf3zhyn+mFA+7BlyF5LPKdov6aPHzzN
-	 UzQmX5BUF9GUDIciwD67XsF36GIor14nINCVe6NYmCsDT3DZYMjzHhaon0M0fdlT84PAU
-	 NrRRrxUS/8LT4ZNKGzKvSEkakdoVWgHMgVVYa75OAbxRfC8uQEQhVw1lT6zbuVHQujd+0
-	 h7LfatYXTqUrCnK8TGpEtq4tk476vYEFPFN0zYKWBjUBKhpSBURVDmpNY01DmVC/gPw==
+	bh=qSJ7MFf0S+dh4dVWpGEFXAkPP4pvBY54vJh9PEbiVjA=;
+	b=xA2+BeVJ7vwMJbStLNH1MlJoICMFxkVH4SYsXNsWIiTeAi+wTUoUiGNKGPPk6cgoaoyw
+	 RmOVi5f+EegJ8+pQuVYpSX90L0McD+VP/5IU41Y8ond/oMNRCGo8wAqbdiI8919Z6972k
+	 W34FU+suTCTeC2w4vCf3iasiyZrr9mPrxAchEr1H4et0F4OwZKQd8WRTgdrk5vfeBOU9X
+	 kWf2DdTMzDTvW/fvooin8w3s4R/OmXQTtFjOKQuYFUMuJyTalaRWTu8RV3/R+VpK9gbHC
+	 J7Wdvay7OFpscgU8We6hZGlL0/a3t0jjrSBYgpoj1iarMPKKnbZOde7hnLCHHWq2KHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MilV1krO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W3pnGi90;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB032606A32F
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:40:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB6D606A327;
+	Thu, 10 Dec 2026 18:40:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MilV1krO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8F8E1F00A07;
-	Thu, 10 Dec 2026 18:40:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W3pnGi90
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03E151F00A04;
+	Thu, 10 Dec 2026 18:40:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928042;
-	bh=XTLuxdWOGFX08qLMJzTQ8znON+6mZi5uP34+ut6OHsY=;
+	s=k20260515; t=1796928043;
+	bh=qSJ7MFf0S+dh4dVWpGEFXAkPP4pvBY54vJh9PEbiVjA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MilV1krOrfCRqux/AOBzgYN7KhRPtVhRJVYWGubwmTK80e61/ppLvte5+YwXkFJO4
-	 hDR6ilipjzoiRljgLLeRlCMMohcHigg12EO01j6iOJTnH2BeHyVw+7gxjLA9gGGZk9
-	 JGA9BfDSknyFdZClQenrlMurl3bkbw72Yhg/rPxxG5OxekiuPVdP0n5P/JvaoU8xWm
-	 Iv5Scdfa3ZvSgwvBEHm3VGtpNAv0KzFD/dDGS3f3dvHFeHbWJuonTyOT5BuAkBCMh6
-	 Il/apEg7540A0Pk4pt890mKVPWIZKKG/gCvg/okDBfytYpRvook0GqEq/DTAjqFJkF
-	 j33hlhK/H2JMw==
+	b=W3pnGi90ozS3W3cIm6A+QvKwKFG7VVrfg5YYikOkOvFl410cZYeLViG83xCXrrxLl
+	 jNcaSFcL8kLp6gPWjmYS4+tJJg8ePdftp+rEqv3pftZWb+c9Poo61ZzfZ9UthY+oVS
+	 R878OHt9/QhNhwBSdPWaQs4plRh4LsHIpkjY0gF0h47cG6LJ9B/qlf4OZ1EDitS9IK
+	 khzQv+gXuikpSW1vUVEZtgGcQY5r6vVIbvBjR7RslOQUVnmaryY3VwE6+mOLUIks9t
+	 lIsSOPwtl7JZk/KfdcMsvktdPU6qfenTX2LyMq4Y2T2Y7PH4tXA7oeXYYDzfrd2Iho
+	 NgFrzTBpIwbtw==
 From: Sasha Levin <sashal@kernel.org>
-To: gregkh@linuxfoundation.org,
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>
-Subject: Re: [PATCH 6.18 1/2] xor: arm/arm64: Move NEON xor_gen() dispatch into the glue code
-Date: Thu, 10 Dec 2026 13:40:28 -0500
-Message-ID: <2026-12-10-1-daily-reply-0004@kernel.org>
+	patches@lists.linux.dev,
+	Daniel Baldin <DBaldin@dspace.de>,
+	Pascal Kneuper <PKneuper@dspace.de>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+Subject: Re: [PATCH 6.12 813/816] net: stmmac: restore NET_IP_ALIGN in the RX DMA offset
+Date: Thu, 10 Dec 2026 13:40:29 -0500
+Message-ID: <2026-12-10-1-daily-reply-0005@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210044320.639565-1-nathan@kernel.org>
-References: <20261210044320.639565-1-nathan@kernel.org>
+In-Reply-To: <27473f99-4847-4ba3-ace8-f3c74682ad7c@oracle.com>
+References: <27473f99-4847-4ba3-ace8-f3c74682ad7c@oracle.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,22 +65,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [nathan: Completely rework for older stable branches, as the
->          lib/raid/xor consolidation does not exist yet.
+> Please backport 2324c78a75c5 ("net: stmmac: Set page_pool_params.max_len
+> to a precise size") before this change, maybe let us opt for dropping
+> this patch out ?
 
-Queued both patches for 6.18, thanks.
-
-6.12, 6.6 and 6.1 need a v2. There 1/2 turns xor_arm64_eor3_3/4/5
-from static functions, used only under IS_ENABLED(CONFIG_AS_HAS_SHA3),
-into always-built external functions, so their eor3 inline asm
-(.arch_extension sha3) always reaches the assembler. Those trees still
-have AS_HAS_SHA3 and document binutils 2.25 (2.23 on 6.1) as the
-minimum; 6.18 only gets away with it because
-2555d4c68720 ("arm64: drop binutils version checks") is there.
-
-Could you send a v2 for 6.12, 6.6 and 6.1 that keeps eor3() and the
-xor_arm64_eor3_* routines in arch/arm64/lib/xor-neon.c under
-#ifdef CONFIG_AS_HAS_SHA3?
+The chain is back in the 6.12 queue, so rather than dropping this one
+again I've queued that commit for 6.12 as well, thanks.
 
 -- 
 Thanks,
