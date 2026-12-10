@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912500;
-	b=EsrOnK7spsemQdWDG6yljKIyeGq5orCndF22fQ3O9xn1L24SCdKnTiOS1IqDFGbyQm6G
-	 LLjXubnvbk9jySS6Ulud1iZMgADIZvXg9Kq7dsEuLCfsyxJSWQ/8Dz+JC4AgBJ1WIMv7r
-	 neYEB1Rf8jGwd8hkhcxUZDEg2lAiNaEhgWedxC/s2M2b2ogT65xzUFcWDkx9xxNEQuY0b
-	 hucRwRR5zRWIMnxWZyXJ/BhfWMHHnsTbHbDbvFgkN9XXow5oPM7lOb1SxWMJTknFoxmyT
-	 Xv8gNehFdtaDppIoGYh0GXDL7eAFdVUJxX9Gt/Xh2KeDpw5RVcTixLLMh/NvYUlUQZg==
+	t=1796912502;
+	b=uc5AVYkP3rhl+sq52iM3fM0NwabjN5priKVAYpWc7qNsBu7HM5W6WBf9xGiLpmnmnGV2
+	 UIlZGPI/l5poPUzof2J58Hzp1kc2gBz41duQiWFHZlQ/DjwYky42Px0t69ftju8j0U+mc
+	 NhXTdHfkIsiy9i+TIw1XhV5PXA/UpokMr+wzwi0ZFLJtRm3bu68EdecPuyNmTU6+7hYob
+	 knxYaM2z9I0skRZZkaPl9mQuSs5engAWVtSs/e4CftX6CA6a35K9v1cikxYEcz3/2vfvC
+	 F74ZAg9zyUiVXA1X25iD82/Rde+5W9eUfPMEG8JKMO7ZJZ9/Xnj6T6ZiOG7I2oU7NQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=55WuaqqZYqO/zI+xS33gcxfPlMejCeZ2wQCRjkitUUM=;
-	b=0sT1BhMsf8VH6cSK4HE8dKc3uXU/w5UZvxRGbfyFlNz8kHLY1sIUrbzRUJMioQ3xEKmT
-	 TmviD5QuiCPXKPxqb8wSOL/uvk/q3arbGpuFsQHddyMzkhnebmR06Hh2NYveDBp4ty65x
-	 xcFCRKJB9mCzvKDq1q06ivmsZQejloy75fHdYV/B7NNAV9XovyevB8MEwaR4q6w8ud/+0
-	 uA5v9gRE8zZLV4fnPmqeBbj/6O7ZFGL4r1GG9RFK8E336I5a+RbW9lTLQ1no8FBWb5K22
-	 AkP4ZnRkq7M1WWnyUmCdTG1Z3lJ/BhOp1SuxMvnFcJv0Lbv5sasoNXy3hN9Sr3HqJ9A==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hVBds233yJZJD/g0eYqtMWVzX0l5ihSoSmSSi9e2cK4=;
+	b=dsiDULxPlOZSaPjIkUHYrFhgYwa6BEwpXACuFUC59/7bcQut4jdFFAeJWwZBMuVQtgg0
+	 VVXjcMAsItlJU1vU6lMDq+R/J3C9Ldg1uGA4MmD53yBH1LTaif5sNXlEV1xJSqov3x0ee
+	 ShrnxWFnn+cprlw79Dtc97Mp1UsfqmtF/4eg8kw4oELi0EzyGX+l3Cnip1C+3YeXWcRMU
+	 sYtdweCxI+IiGP/krhBYDpgsdJYJhllY607KMLcnHwEIxSSgjSVIW+Hujz1oaWTCGCCuk
+	 iN35jCl1qhtDrKzZ5TYN8sVKP/tQB1c5mwckBpACjy5c31a9yjH+MrguPVR0GJ/nFMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YSo7J/nM";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ArUAQjZg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86300606A689;
-	Thu, 10 Dec 2026 14:21:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 608CD606A6AC;
+	Thu, 10 Dec 2026 14:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSo7J/nM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E2CB1F00A14;
-	Thu, 10 Dec 2026 14:21:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912500;
-	bh=55WuaqqZYqO/zI+xS33gcxfPlMejCeZ2wQCRjkitUUM=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ArUAQjZg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9963F1F00936;
+	Thu, 10 Dec 2026 14:21:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796912502;
+	bh=hVBds233yJZJD/g0eYqtMWVzX0l5ihSoSmSSi9e2cK4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YSo7J/nMh/aibzRu2vGMde3ywrDv8qcGKIFaag50FQSM9253EjUl1SWuNA3DS89pj
-	 2F+JTJXMxcYdLRRmMMTUXF064Jmt/YcSpOS/gcPtIFgy2kH/UDS8pYBsK9KxcqiVIF
-	 kW7etyij5DjVp7LyRokh7WmNotzLEQXYP1LFicNtIOjOJBp1zvhN9ot8KsIAHwZD5l
-	 /YV/caaKnsd9akH4IbhMtRLsUxYlXm9Jr4k3+FgAQXsx+im3hZqQXg/Xu0ZZA5rRof
-	 7F4axSngXCprWHC7L+dMF5KNAbbGVypmWLULZYdXNFmBhYBecfsEPGeCeuw+L/4h5r
-	 A0CfVFCGSjDZg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 6/9] mailbox: sun6i-msgbox: Free IRQ before disabling clock on teardown
-Date: Thu, 10 Dec 2026 14:20:28 +0000
-Message-ID: <20261210142101.2525555-7-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210142101.2525555-1-lee@kernel.org>
-References: <20261210142101.2525555-1-lee@kernel.org>
+	b=ArUAQjZgtBNh6qIV45ZJLM/u2yLD98R7rhwFDD6DDqIAsNj3hUs3PsuI+7icCvFi3
+	 VOnfpvaJIix2sH8htdmvQN/nyTLiMoO8v3vejdh9VJ45AYNFHoxYuYgIs0slkAzmCR
+	 pDIatBpgV6wEPsaFoYGGZGH3OTGujk9wsnwn6DKI=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Chris Mason <mason@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 310/588] bpf: Reject kprobe_multi links on coming modules
+Date: Thu, 10 Dec 2026 14:36:22 +0100
+Message-ID: <20261210134039.995099452@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
+References: <20261210134031.977578958@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,98 +64,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sun6i_msgbox_probe() requests the interrupt using devm_request_irq()
-before initialising mbox->controller and mbox->lock, while
-sun6i_msgbox_remove() manually calls mbox_controller_unregister() and
-clk_disable_unprepare() before devres frees the IRQ.  An interrupt
-arriving during probe failure or device removal can access unclocked
-MMIO registers or freed controller data in sun6i_msgbox_irq().
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
-Retrieve the IRQ via platform_get_irq() and register it with
-request_irq() after initialising mbox->controller and mbox->lock, then
-explicitly call free_irq() before disabling the clock in both the probe
-error path and sun6i_msgbox_remove().
+------------------
 
-Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
-Closes: https://sashiko.dev/#/bug/linux-b10c9846-995f-40c3-a18c-97b9cb0d0611
-Cc: stable@vger.kernel.org
-Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
-Signed-off-by: Lee Jones <lee@kernel.org>
+From: Chris Mason <mason@kernel.org>
+
+[ Upstream commit 3d6bc938760f3c228307df6a6e5989d057ed7781 ]
+
+bpf_kprobe_multi_link_release() hits a use-after-free on struct module
+if a probed module fails to load.
+
+get_modules_for_addrs() pins each probed module with try_module_get(),
+which also succeeds in MODULE_STATE_COMING. But the error paths of
+load_module() and do_init_module() free the module without checking
+refcnt:
+
+    module load                         kprobe_multi link
+    ===========                         =================
+    complete_formation()
+      mod->state = MODULE_STATE_COMING
+                                        bpf_kprobe_multi_link_attach()
+                                          get_modules_for_addrs()
+                                            try_module_get()
+    do_init_module()
+      mod->init() fails
+      free_module()
+                                        bpf_kprobe_multi_link_release()
+                                          module_put()
+                                            /* use after free */
+
+The fix used here is to pin a module only once it is live, as
+btf_try_get_module() does.
+
+Fixes: e22061b2d309 ("bpf: Take module reference on kprobe_multi link")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261203202617.31741-3-mason@kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+ kernel/trace/bpf_trace.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-v1 => v2:
- - Collect Reviewed-by tag from Chen-Yu Tsai
- drivers/mailbox/sun6i-msgbox.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/mailbox/sun6i-msgbox.c b/drivers/mailbox/sun6i-msgbox.c
-index 1cbc4d478beb..4c5669035420 100644
---- a/drivers/mailbox/sun6i-msgbox.c
-+++ b/drivers/mailbox/sun6i-msgbox.c
-@@ -12,7 +12,6 @@
- #include <linux/mailbox_controller.h>
- #include <linux/module.h>
- #include <linux/of.h>
--#include <linux/of_irq.h>
- #include <linux/platform_device.h>
- #include <linux/reset.h>
- #include <linux/spinlock.h>
-@@ -48,6 +47,7 @@ struct sun6i_msgbox {
- 	struct clk *clk;
- 	spinlock_t lock;
- 	void __iomem *regs;
-+	int irq;
- };
- 
- static bool sun6i_msgbox_last_tx_done(struct mbox_chan *chan);
-@@ -255,11 +255,6 @@ static int sun6i_msgbox_probe(struct platform_device *pdev)
- 	/* Disable all IRQs for this end of the msgbox. */
- 	writel(0, mbox->regs + LOCAL_IRQ_EN_REG);
- 
--	ret = devm_request_irq(dev, irq_of_parse_and_map(dev->of_node, 0),
--			       sun6i_msgbox_irq, 0, dev_name(dev), mbox);
--	if (ret)
--		goto err_disable_unprepare;
--
- 	mbox->controller.dev           = dev;
- 	mbox->controller.ops           = &sun6i_msgbox_chan_ops;
- 	mbox->controller.chans         = chans;
-@@ -271,14 +266,26 @@ static int sun6i_msgbox_probe(struct platform_device *pdev)
- 	spin_lock_init(&mbox->lock);
- 	platform_set_drvdata(pdev, mbox);
- 
-+	mbox->irq = platform_get_irq(pdev, 0);
-+	if (mbox->irq < 0) {
-+		ret = mbox->irq;
-+		goto err_disable_unprepare;
-+	}
-+
-+	ret = request_irq(mbox->irq, sun6i_msgbox_irq, 0, dev_name(dev), mbox);
-+	if (ret)
-+		goto err_disable_unprepare;
-+
- 	ret = mbox_controller_register(&mbox->controller);
- 	if (ret) {
- 		dev_err(dev, "Failed to register controller: %d\n", ret);
--		goto err_disable_unprepare;
-+		goto err_free_irq;
- 	}
- 
- 	return 0;
- 
-+err_free_irq:
-+	free_irq(mbox->irq, mbox);
- err_disable_unprepare:
- 	clk_disable_unprepare(mbox->clk);
- 
-@@ -290,6 +297,7 @@ static void sun6i_msgbox_remove(struct platform_device *pdev)
- 	struct sun6i_msgbox *mbox = platform_get_drvdata(pdev);
- 
- 	mbox_controller_unregister(&mbox->controller);
-+	free_irq(mbox->irq, mbox);
- 	/* See the comment in sun6i_msgbox_probe about the reset line. */
- 	clk_disable_unprepare(mbox->clk);
- }
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index ac0b5bf221442..20827496ad96a 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -2709,7 +2709,10 @@ static int get_modules_for_addrs(struct module ***mods, unsigned long *addrs, u3
+ 				skip_add = true;
+ 				break; /* scoped_guard */
+ 			}
+-			if (!try_module_get(mod))
++			/* A failed load frees the module despite references */
++			if (module_is_coming(mod))
++				err = -EBUSY;
++			else if (mod->state != MODULE_STATE_LIVE || !try_module_get(mod))
+ 				err = -EINVAL;
+ 		}
+ 		if (skip_add)
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.53.0
+
+
 
