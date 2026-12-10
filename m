@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910518;
-	b=arb4fW8Mn1UnnIVJ/OPFkeQbw0qbaFnjusi203b0aCx4EaN9W5qr7i7hUlntdN/klLcY
-	 AJLgLRCbK018d6RbMceoYc+mhojEC4TqpPFs/V17EZpDbJ+2vzyEY6tRmRol11xFILpxv
-	 mqgt6GsALESZ4firA6d7b+TG1xCt0rHb7CsSpW4fTecShT0UvJ5lKeO67kZTr0zyDB/Eg
-	 TL9gMrc9OndV+nPmRBK9Da2wUYDwlZAZaqXVcBYstnPFEyP7REYtegltNfYp5GmO4w5p8
-	 kW1eckNlMyC62vjTGuvHMx0vqvNoNXgVuRZyYtbE3EJGShUEs2kqy08WBSF8zlqEYCw==
+	t=1796910524;
+	b=JrbMX6zS7F090oUYt/2hMKcVWG0z+6VeiniMG9yiL3vq+tHwsljxPh9uwvh+vZPtS/7p
+	 1G37vPiIDHFXNj/dnRxUgHJFgYanCgOv/P88B+qR2cahBex3f2h8KT9uA/MdBRK7wYEkt
+	 OF8YxVlUihm/IKGERkb6kBOq+l+bjNZdPoWTydV1S/gCrT07eC2srK3V06iUNWtRmTKut
+	 fQzTiUvtOl8XiiQiAPurKc1gvqio4oNULNTR/XCQTGxNbkYEqq3hV+k2Da1r36wrU3Fw4
+	 0zhjslR2IJuWWXhWmKEQggcvyT+T5lgWr4mMPKTmlbTSPC98WIV4Ivkhmwn+sV3qCJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910518;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8AyYUb4yqX/I6w76+pTeKhBB7wSSDUadbEEL1eIQqtk=;
-	b=v7T2j2gthRCaeFlchYf8hhA2JZuozWuHCbxJPi09l3+YekrToPyqZ+OjD6ED5czJov2X
-	 NP6kL4yJJgUgLHJ64zfjT+7ajJNP3n6jlsgxXVRfHzrJwF7XM+/srNOJKgA5CH02/YPVy
-	 ibxLI7iORZvV6tbYeMtATAmFzJEiXL3WizoaXReO08S0nfOVzEhl6HnDj4Jlq2oaDLCMM
-	 6ariG4hKvQCiYusZ8YWbiZuJeiHyR1CpzEnAH1r0N0rNBNsQULwFGw4gvg5QVcHt+PzVm
-	 VaguQOxx0TuPm4j7r/MBIC9webkhW5mbWK7wlKhYJjBvga6ZXbALPHz0OqXm+sEC2ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910524;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=WoVyU86jgjZOHjn62ZqvJhU1rkKXVQOW9NPLxf6350o=;
+	b=oCNM07TkPhWR7d0LppByt5/BOmiwsENILGp7rPjFSOvIe1gQQP6YyQG31hZS33Ol4jAy
+	 Wui6j65Rd2L8RKe0bRVOzI26C9yX9f8Q4eeeUzNaQPd8qwVKjix88HYtOCWc8P+NUKhMV
+	 xguQK+JXqZqLVDiSPb2PmLaHSBhUPeYuUqJibekq8em8jQhCQnKuxjEmYN9Wv3OqSsicN
+	 6D3xCTvqrTvFq4Cs8b+wOD18JKRlyMroGic8IFLWZAbvoJR7xrP6kGGKy1Q9MQc68Rqne
+	 ppdesyVooyS55WZaqU2qlpp1EonZpcNqge6gBDjmg6fnUHRMPlOY9PGoISnDqYuL9yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6NZ4ye6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rbLFlGfl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA17606A329
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:48:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91DEF606A329;
+	Thu, 10 Dec 2026 13:48:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6NZ4ye6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C2101F00A07
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:48:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796910518;
-	bh=8AyYUb4yqX/I6w76+pTeKhBB7wSSDUadbEEL1eIQqtk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=D6NZ4ye6k9Sy/VlvjVsq6P0uXVs1b/P5OT8TSYBU+QrtLRGfUQWc1WeaPqaELyr3j
-	 tC+8H+s/YTw4nTcsniH5eyQ/CnWInZC9sCqIGPPBIlakBFCkMsQ4x6bz/H6sBzpyni
-	 brJn5lLCzIQa6+eJPI3XBaEnlWaZz3KeXnILl4ivXzAS0A5K6a9PL2fattmbmyimaP
-	 BvL1/jJ9LOtgaCuGqfaGbCd7tklndYlxnH32///7pzOwGM1GWtbXH6l0+cxn4oKpV3
-	 ABayR8szSctj53XoZnUdeY7zW+Ir66DVDgiGhnovpDWHGNqQVJum0rNmnSRFAayoCg
-	 saUI5ckfN2/8w==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c3a2d841d2so661040e87.3
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 05:48:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHfUZLCmqTw8bWZLbNsIsvkh/igwr4Ket7fpEqbr5rHakX59RjKjA2Fw4h/7gIU1hvVyIknrgA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPCyqQs4kxyaxrV/pSSz5abpIKd7/e8x1UWpOqD2Pc9z+x+puF
-	QPZkIRoCIZxGLKjqaWUg+IAjbsqUUQ9XU5RXbxzROKspJh+Q5fYiy1d/6z+w+TUIxTpu/+rjRQe
-	JsiLlMzTFu0PK3JUBT/slcBKuq6UexsQ=
-X-Received: by 2002:a05:6512:3054:b0:5c1:488e:a069 with SMTP id
- 2adb3069b0e04-5c3b4b31822mr1803274e87.13.1796910517148; Thu, 10 Dec 2026
- 05:48:37 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rbLFlGfl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E53EE1F00A11;
+	Thu, 10 Dec 2026 13:48:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796910524;
+	bh=WoVyU86jgjZOHjn62ZqvJhU1rkKXVQOW9NPLxf6350o=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=rbLFlGflGa4Y6XY3xfbNrKZlTFEs/C2rlv40KfEhlyFceEVfnEPx3eVctYTi+d7lu
+	 Be/j2o2hcUe6fzJxaQjPpFAFqypsXRoO2xVZrF0/fXqq2aeuwp0/TnOwemT2rD6PXQ
+	 ngjmMvuuGFlzzbDm8/NssPMTC0J4TuPoHah0Q0ck=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Subject: [PATCH 7.3 143/509] ASoC: amd: yc: Add DMI quirk for MSI Crosshair A16 HX D8WGKG
+Date: Thu, 10 Dec 2026 14:34:50 +0100
+Message-ID: <20261210134027.159111241@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+References: <20261210134023.226654407@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,41 +61,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796203691.git.lee@kernel.org> <f9d705abea198f76ecff99e40577e7de5a984f1f.1796203691.git.lee@kernel.org>
- <c2218c6b4470ef6933bf674f66d72eaa370f7cf3.camel@foss.st.com>
-In-Reply-To: <c2218c6b4470ef6933bf674f66d72eaa370f7cf3.camel@foss.st.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 14:48:24 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=X-CoY8YRSTFios76mA6uWq6CjKT6ngptgoCGhzhpfMQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rZyGSGOnddimarLUkv481mtT67jtAsTc2_WBRXqXWXcR6ZyJqrDF-EjlE
-Message-ID: <CAD++jL=X-CoY8YRSTFios76mA6uWq6CjKT6ngptgoCGhzhpfMQ@mail.gmail.com>
-Subject: Re: [PATCH 01/12] pinctrl: stm32: Validate npins against STM32_GPIO_PINS_PER_BANK
-To: Antonio Borneo <antonio.borneo@foss.st.com>
-Cc: Lee Jones <lee@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Ju Nan <junan76@163.com>, 
-	Fabien Dessenne <fabien.dessenne@foss.st.com>, linux-gpio@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 2, 2026 at 5:14=E2=80=AFPM Antonio Borneo
-<antonio.borneo@foss.st.com> wrote:
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-> I agree, this change fixes the case of incorrect values for the DT proper=
-ty
-> "gpio-ranges", values not checked by 'make dtbs_check'.
->
-> I thought we should trust the DT as correct, avoiding too many checks in =
-the drivers.
-> Is there any news I have missed?
-> Or is this a special case, as it involves a potential out-of-bounds array=
- access?
+------------------
 
-Exactly, we mostly trust the schema checks, but we check
-out-of-bounds in code as well because otherwise malformed
-device trees can be used as an attack vector.
+From: Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>
 
-Yours,
-Linus Walleij
+commit 6112677a4669683646ec0a73d8e4919573490e86 upstream.
+
+Add DMI quirk entry for MSI Crosshair A16 HX D8WGKG (MS-15PL) to enable
+the internal digital microphone (DMIC) on the AMD Audio Coprocessor.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>
+Link: https://patch.msgid.link/20261128205832.18165-1-jrodriiguezgmaker@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ sound/soc/amd/yc/acp6x-mach.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
+
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -559,6 +559,13 @@ static const struct dmi_system_id yc_acp
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Crosshair A16 HX D8WGKG"),
++		}
++	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
+ 			DMI_MATCH(DMI_BOARD_VENDOR, "Micro-Star International Co., Ltd."),
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "Raider A18 HX A7VHG"),
+ 		}
+
+
