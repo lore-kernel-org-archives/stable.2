@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.203.77.234
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910535;
-	b=s+XiZPRTTr35i7sj42WDVvHIL1dT8yzt9UE6BiK2x9VbYtY0jPZUoUSB2EuADhvy4VJq
-	 rGjGYcb+PdXMBMyvbEWoJcha90ZdN1SyOSsuA35C+sT2ofnH4FB8tpy5GAm35gwaspUpV
-	 PkcJgzMtOaK8+15f3HU6AOstS2m7ptuBfdP7LlKaEnViWWE5CcLRAJGf8/2+0IJwRN/93
-	 Uwx/fXHFYMap4vkxlZ0+QzniSXMJi6nc/TrS3LYKw/mPaPA7KZgvCBf1YXnwD/1LcnKgx
-	 vYvlzJ7L4sozPdL1Vz0uoZCCkxO042+jV4NlWoin82zoWFdGqiJOsTwdCs52ya/POjg==
+	t=1796910532;
+	b=c5QlQ5lx1ep7YGv3ljGTkNeUt11wYEe69EkBTO13Qa4I3UHRZ7scUgb3jnKqWeQZG4+l
+	 iyttC9RHvUmkvczncgTqcLcVI2twlgQgvJ+9Bw0bWTWw2hiLTCMy0ZQo+Tq7P1oqeCX4g
+	 Vs4EYoydeBeVEAU4BXlxZb1KBY5dyXYQ7Zts5i3ElstP3h6FQXlo4w2KrsSN97wYFIt6b
+	 AHLrGSpi1p7rqsP4LpsS+s3pkZGgTCtrPvX2usiyxTBxxHUlx4R8CNISs6mqnW18yIhWp
+	 1pUM5z/dYewHFtkgcrbXnXQSW3M6wjxMkRt9uEmmPcLb2+uvyzlhGs5xZrkCfMppXJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910535;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=85+HmSeWu3d/awOMB3crY2jbz8xinjnTOaXKJfyWeDo=;
-	b=IVPSjCABhowTCaQ9aO6FsPnr6twER43viYx1dwHoAJLoghyftn40dJIy/b5gQExhlxZJ
-	 y5DAbIzmeIyJSg+L9v7iwMRnLAjyCokP8uSBKFBwKa/0llmXAAxMn33OnPnswKZmlInTq
-	 qOCBYgyhOCC2iQNg51Qf0NSejsRoR8IMvlK5vrsUsoOxGGIUu6b0e7CQ4a2hRJx3nCZMd
-	 1DuD87cCtwQS20QMLCcWe1yoUp94/jSPV+QmMbVVJEeen7z/Lw0iZBlgfGJ+YivHkYToh
-	 1c03TDimphkJi5oVbZBzc3oXBdrz/zQB0GyZdBeyNuMnD+jFG2/XYMK98YNCRwxuADQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910532;
+	h=DMARC-Filter:From:DKIM-Signature:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
+	bh=weBjXVx2NGKBMXzBFleXCrKoTxhOb7a30bgpLR57AL4=;
+	b=wYnfimFJ3chrn1cibyUHti9PW7t38JXlr1nzFYKUm99n0iWSPXkuFygf2dD6Od7o4W/v
+	 iW8b7Y5DOZKNP5YNtMBwCe4VsIthTNj09queCcODFcHyyXc3rI4NHbFd12GugGY9tgku/
+	 Db+vwOU+yVLnQnY/RRMIqH9ZkONhBbeGl8Id6Nquvua0Vp4tdPbQm44mQzD3FL/Ku/sIp
+	 zvSgWqgJYJ7AfsjI71v1fvhkCoTEmutAidg+oMkHJb9rnSZmQaoIHORa6Gux56ljejpP5
+	 +JFnCE6MtLNKdGjUM1gNUr4cffGO4fNmZGj4a6RbVqEW14+zqDpOmEdgPaCAXMY+CDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a7HLx4KM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fris.de;
+	spf=pass smtp.mailfrom=fris.de;
+	dkim=pass header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=hqvXKpof;
+	arc=none smtp.remote-ip=116.203.77.234
+Received: from mail.fris.de (mail.fris.de [116.203.77.234])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5BCE606A325;
-	Thu, 10 Dec 2026 13:48:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B4C9606A32E;
+	Thu, 10 Dec 2026 13:48:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B4C9606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a7HLx4KM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E1321F0092B;
-	Thu, 10 Dec 2026 13:48:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910535;
-	bh=85+HmSeWu3d/awOMB3crY2jbz8xinjnTOaXKJfyWeDo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a7HLx4KMuAJ/TArT3Q5s/l/e3dXTEmKa+JFU12awtsqSakktV6Izr9P1ojJIrH8n+
-	 JdFOE2UoPFZK5m73nC9SS1UqT4591kFUhmoFSlKTKJh3vHgGZ+xUq3H9IHYMivvW0f
-	 M+GfGcgUGapU1NbDakHeUvhMe78R+FvhH6kezW/g=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Hungyu Lin <dennylin0707@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Pedro Falcato <pfalcato@suse.de>
-Subject: [PATCH 7.3 146/509] filemap: prefault writes starting beyond EOF
-Date: Thu, 10 Dec 2026 14:34:53 +0100
-Message-ID: <20261210134027.239165723@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
-References: <20261210134023.226654407@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=hqvXKpof
+From: Frieder Schrempf <frieder@fris.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
+	t=1796910524;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=weBjXVx2NGKBMXzBFleXCrKoTxhOb7a30bgpLR57AL4=;
+	b=hqvXKpof1aiJPl0RLr7A1pTvUPeN+YCCprZmMloDXmGtyS8zpTy9isZsXOKy9qO9KThUXN
+	FI95rVaBzfvEHHjVg5exndWljl0NFxacp8VS4nfrJ+J+FJN32QmyqdHmiYmA4y6SvmFwzR
+	4zragGU20cYfFGMNpL9EsT1ykIInlLGKFKsj4ToVNqYpMmarSwV0B3rP14vIGTWgiudERj
+	afJh2LWu1aQ4d7UEwRsI8UGorZ9wp3NgP+CvlaCTBzaY52xmGqK+kJ9KUeXKdY6GY/mF+0
+	GPJwkDG3ouOJC2K2VM6JRqVjuVTtn/2ya4j5qTSiNBS6TW1H/eARBRcNxOhKMA==
+Date: Thu, 10 Dec 2026 14:47:57 +0100
+Subject: [PATCH 2/5] arm64: dts: imx8mm-kontron: Fix NOR flash SPI max
+ frequency on OSM-S module
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,70 +58,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-upstreaming-2026-12-dt-fixups-v1-2-48b145dd6975@kontron.com>
+References: <20261210-upstreaming-2026-12-dt-fixups-v1-0-48b145dd6975@kontron.com>
+In-Reply-To: <20261210-upstreaming-2026-12-dt-fixups-v1-0-48b145dd6975@kontron.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, devicetree@vger.kernel.org, 
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ Frieder Schrempf <frieder.schrempf@kontron.de>, stable@vger.kernel.org
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1177;
+ i=frieder.schrempf@kontron.com; h=from:subject:message-id;
+ bh=n0dzo1UyF1KsHOUDjWBXWjBSOqI/y2r+1pVFajCSFFI=;
+ b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVtq7U6OmAvORfuUqwovLZxyd6/rKY/3am0iu26nPYjOr
+ fv+iHFtRykLgxgXg6yYIosUv8VrW7NYH/lj1VEwc1iZQIYwcHEKwESClzP80/3zKnjt8bsXf0/U
+ u52dtv7ZS1nnusWrnjBwnn7AMMPbwIPhf13cnvkZL1mzyp5t1zCIPrP41NG2DXH5dxdsPrV4bah
+ aKDsA
+X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
+ fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+From: Frieder Schrempf <frieder.schrempf@kontron.de>
 
-------------------
+The MX25R1635F datasheet specifies f_RSCLK (clock frequency for plain
+READ instructions) at 33 MHz max. The 80 MHz figure only applies to
+FAST_READ and other high-performance-mode instructions, not to the plain
+READ opcode.
 
-From: Hungyu Lin <dennylin0707@gmail.com>
+Lower spi-max-frequency to 33 MHz, matching the flash's f_RSCLK
+specification, to avoid data corruption during plain reads/writes.
 
-commit 76e1b20670b51a6cb31dc65877fc9a10f06366a2 upstream.
-
-Since prefaulting moved to the slow write path, a buffered write can reach
-->write_begin() and ->write_end() before discovering that its source
-buffer is unreadable.  Several filesystems can extend i_size in these
-callbacks even when no data was copied.  For example, a one-byte pwrite()
-at offset 4096 into an empty file can fail with EFAULT but leave a
-4096-byte file.
-
-Prefault the source before ->write_begin() when the write position is
-beyond EOF, and return EFAULT if no source bytes can be made readable.
-Overwrites and appends continue to skip this prefault.  Keep the existing
-slow-path faulting for forward progress after a failed atomic copy.
-
-This also leaves intentional zero-length ->write_end() calls used by
-generic_cont_expand_simple() unchanged.  As with the previous prefaulting
-behavior, a concurrent userspace unmap can still race with the later copy.
-
-Link: https://patch.msgid.link/20261104071002.49693-1-dennylin0707@gmail.com
-Fixes: 665575cff098 ("filemap: move prefaulting out of hot write path")
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Kiryl Shutsemau <kas@kernel.org>
-Link: https://lore.kernel.org/all/at-XtWBQg3jv3H8Z@thinkstation/
-Reviewed-by: Jan Kara <jack@suse.cz>
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- mm/filemap.c |   10 ++++++++++
- 1 file changed, 10 insertions(+)
+Fixes: de9618e84f76 ("arm64: dts: Add support for Kontron SL/BL i.MX8MM OSM-S")
+Cc: stable@vger.kernel.org
+Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.de>
 ---
- mm/filemap.c |   10 ++++++++++
- 1 file changed, 10 insertions(+)
+ arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -4386,6 +4386,16 @@ retry:
- 			break;
- 		}
+diff --git a/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi b/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
+index 4fb13d8ecfd45..06b6de220a803 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
+@@ -138,7 +138,7 @@ &ecspi1 {
  
-+		/*
-+		 * Some filesystems can extend i_size even when nothing was copied.
-+		 * Prefault writes beyond EOF to catch unreadable source buffers.
-+		 */
-+		if (unlikely(pos > i_size_read(mapping->host)) &&
-+		    fault_in_iov_iter_readable(i, bytes) == bytes) {
-+			status = -EFAULT;
-+			break;
-+		}
-+
- 		status = a_ops->write_begin(iocb, mapping, pos, bytes,
- 						&folio, &fsdata);
- 		if (unlikely(status < 0))
+ 	flash@0 {
+ 		compatible = "mxicy,mx25r1635f", "jedec,spi-nor";
+-		spi-max-frequency = <80000000>;
++		spi-max-frequency = <33000000>;
+ 		reg = <0>;
+ 
+ 		partitions {
 
+-- 
+2.56.1
 
