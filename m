@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890713;
-	b=ww/Ihta9C6ITy8ddT9Cp3mlYsdmcLLho4rpkyn/G5nS2dP9evPfy9qlJ0ossynwJeCwT
-	 OUSoZ19AqXGgN2F9VBbLgU6HJgg7Vb7yLS9WhMiIFKWH35q6VIZ+IbzrzJlAtGbkHvobo
-	 fAQWuPKrTkP0MP6yWX5fCw0jSmtpje1KfA4hUTzgrMbMqhpAUnGGIRBKvxx0UEhL03/PW
-	 YjPuK2DHg258Lg4rjV/vfdU/QajA/HYYLRkm6UonkurG/uS7MIaIM52GWBzSqVfcra6ZB
-	 hndzunR+89Xz427ZRlL9HhAGZ5dxf4WNGIG9XIMWRGPtdw4Lr7L+5CZl3aHwVp8OfmQ==
+	t=1796890852;
+	b=V/gwrjYAhyf4D0lD+d24Ppm1A9EUtft/FdH6j8evY0ebfS+zhxM+BoBj2kTpdsBKCC+D
+	 8IarU8cpth1+epXWZTrIGltiV+ZM0Eo8us10HU3UqA5U6ngY1cU0BIqxlAV2h4QYd0TRm
+	 pPJS4PJGhs8kpkN3qCxtniZyk+GAYkMpkpDE4EIoD8E7N6Yj8R3yTH0nUTZ7PGVB2ZPSe
+	 lYuaKcAdbl2V4aTCaa/BcW8+U9mKLMxGQ/3oX5G5GkYT53D4+3vJ1JRraHcocv7q0R+P9
+	 qJdhhT2racIG7WJ9corwqTijEx2cX36AHx8rwmv7XTBqqLQbTjqhlTwd6wrY+0umCWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890713;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=t3cgYHEnQQ7yM01AkPlkW/F6iPES4q7EZdPaQZqohD3stb7G0x80aTBKAlC1VU4tXpmJ
-	 4kMV8/9KEOzY3/axgITrF9mm2fYaOypABxzlqrC9tB+muk0tGGz+yzBwJ6WkbF9GhUsc/
-	 gvDm8eyjpG0FnndukfxnuRy5K/aW8O04I6MKSGZ/sTYCuYGsV8CKG/VsLslcPKz3L9RMj
-	 95V9mCEtC6EaajZpKy8PrytfOI3M5aIFCwl9LAF+T0dPipjs+x36kU+DFAJ/n90BzEl67
-	 AFCBbJpDPhmKn+TcwVmaf+PcKlpVjqB3c4LsPPfmDA1ez6D4jmNYmHo8iT0xUyPA5Xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890852;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=GUqYapR9Ss2G2oeZyDyi1en0FbprIxazKbcQRFrbhAM=;
+	b=1SSkxBSBNSK3t1QoNnaVBs/rAD1OsIOH44ewYP3PZ/zKKqg0PtXvcWuwIe4qU71Na+k1
+	 qD8jMlpsKBDtzXGyunxzM4qQdFAauqE92HKk40dVTMNSHC0gcVu89XPYb53lrMWtp2Xzm
+	 syU3QegAhBVhaL1Q8uKP1CXQ8HW7awFlZlOb/oS3cLk7Jkw61y0AoXpnvK/8/WmK1w4h2
+	 ZDPLipkOnBdbpZBy79usQK9lpF6EB/pyiLHzPeLsE9B7UzWJuJug+1Vv7Cmg393OlqFNr
+	 4+CMSsU67zmtzK7x+/eBi+7hLMx12B7O00n2aCWfWQNwRqimoYYvf0KGKLy2n9g0gtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2OyzIeF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktihRVzi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F41E606A31A;
-	Thu, 10 Dec 2026 08:18:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6272E606A325;
+	Thu, 10 Dec 2026 08:20:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2OyzIeF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FEB51F0092B;
-	Thu, 10 Dec 2026 08:18:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktihRVzi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18E921F00A04;
+	Thu, 10 Dec 2026 08:20:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796890713;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	s=k20260515; t=1796890852;
+	bh=GUqYapR9Ss2G2oeZyDyi1en0FbprIxazKbcQRFrbhAM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P2OyzIeF68bm2A0cbUOssMO5duS+CW6XE3Tt3rO1572Gym9Xd3Aux/VpvjTXWbF7s
-	 rjz9/hXIUGw7NqRoaqpJvFIbbeq/KwKr9WWcGh6X078uMXBAaGDg0XaY1L01Ynu2il
-	 pEqEAD5ZiJ9q0eliM5L8wwf5NIF3jdheoE2VNQE6iq2yz2jJDt4P1axeNrLccY920p
-	 xlX0aM25ddndrJCpM8uA5ZuZ+S+Ly/KXPo+ECfZds8HquP+RfV2u08M4aqUyUoB9wc
-	 X4Cwy1X/Rw+SMR5uIy04FBaHYEYqCkDr7aSHtPAHDabaqYVhA6k8r6SX1CofmJNYOG
-	 nCFlWGk0Kau6w==
-From: netdev-bot+sinfo@kernel.org
-To: Atharva Vartak <atharva.a.vartak@gmail.com>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- "David S . Miller" <davem@davemloft.net>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org, ipsec@lists.linux.dev, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: 
- Re: [PATCH net] xfrm: fix UAF in xfrm_dev_resume() during async ESP crypto
-Date: Thu, 10 Dec 2026 08:18:32 +0000
-Message-ID: <179689071215.3307.1415761816453795130@kernel.org>
-In-Reply-To: <20261210081220.971668-1-atharva.a.vartak@gmail.com>
-References: <20261210081220.971668-1-atharva.a.vartak@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	b=ktihRVziqsnZ6/um3ehpL0wYuaxVgSHmWEOWmm+jK3xR6pLPiVnL5qsAbNO2IKnki
+	 xVWegyYtaPFUsN1wG0tPII4QbuT6L0N3jD5vyzMNHavLSE9SjVjRTfX6d4fl/5Di/G
+	 cBUHYEG9FJMgynNEgj52mVTJJe0a4/ffvlMVDEe65TQR71qLfjMzju54r5+FJR2QIB
+	 jFP/y1nZvXkpqlkZrBQOvWp8+eZ+EkhFfAZBd4mREkdCOtiggCOBX6FlkQOQTtLvtv
+	 gfWNpmOaSfg0+Ow0aiDBcCzwUWIyNOYk0CpUqaS3AjSGC6j6/jY4FKiXeW6bVr1Wl+
+	 5/uX5CTrp0v4A==
+From: "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
+To: gregkh@linuxfoundation.org
+Cc: linux-serial@vger.kernel.org,
+	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
+	stable@vger.kernel.org,
+	William Hubbs <w.d.hubbs@gmail.com>,
+	Chris Brannon <chris@the-brannons.com>,
+	Kirk Reiser <kirk@reisers.ca>,
+	Samuel Thibault <samuel.thibault@ens-lyon.org>,
+	speakup@linux-speakup.org
+Subject: [PATCH v2 02/11] tty: speakup: release the tty if opening it fails
+Date: Thu, 10 Dec 2026 09:20:35 +0100
+Message-ID: <f1e28921fd677e321628eb4a71b26e8930286d9e.1796890694.git.jirislaby@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796890694.git.jirislaby@kernel.org>
+References: <cover.1796890694.git.jirislaby@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,26 +64,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+When tty->ops->open() fails (or the driver has no ->open()),
+spk_ttyio_initialise_ldisc() only unlocks the tty and returns the error.
+The tty obtained from tty_kopen_exclusive() is never released, so:
+* the tty struct (and the driver module reference) is leaked, and
+* the port stays marked as kopened, so every later attempt to open the
+  tty (by speakup or by userspace) fails with -EBUSY.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Do what tty_open() does in the same situation (via tty_release()): call
+tty->ops->close() -- drivers expect ->close() even after a failed
+->open() -- and release the tty by tty_kclose().
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Fixes: 1ab92da32e37 ("staging: speakup: add tty-based comms functions")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
+Cc: William Hubbs <w.d.hubbs@gmail.com>
+Cc: Chris Brannon <chris@the-brannons.com>
+Cc: Kirk Reiser <kirk@reisers.ca>
+Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>
+---
+Cc: speakup@linux-speakup.org
+---
+ drivers/accessibility/speakup/spk_ttyio.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+diff --git a/drivers/accessibility/speakup/spk_ttyio.c b/drivers/accessibility/speakup/spk_ttyio.c
+index 6bff78e3d872..0e0a6873f2ad 100644
+--- a/drivers/accessibility/speakup/spk_ttyio.c
++++ b/drivers/accessibility/speakup/spk_ttyio.c
+@@ -161,7 +161,10 @@ static int spk_ttyio_initialise_ldisc(struct spk_synth *synth)
+ 		ret = -ENODEV;
+ 
+ 	if (ret) {
++		if (tty->ops->close)
++			tty->ops->close(tty, NULL);
+ 		tty_unlock(tty);
++		tty_kclose(tty);
+ 		return ret;
+ 	}
+ 
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.56.1
+
