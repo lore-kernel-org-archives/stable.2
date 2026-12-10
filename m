@@ -1,145 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.156.94
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796870235;
-	b=m8oBp2OlZMZvXwvpP9J2oDPgIRJe5lKCKsn/luL5VDVplx/sckzyQI/K1fVfGNdnYgtd
-	 NZ2M4iq+oVHLhFZd42RWaF0j1P66DnAExiAIH8B8Ysy/klgqQo8jOSnm0I+fOUG9UthfQ
-	 I/x12SU9knIrnTnFaoblfnoXq5cMNR+98zDhnShfv/lkEqU2zvswfJWkOtQvGVJS9Jxqi
-	 503JbvAHYDIwz6On0LyhnsqrAxQxeDRJ8dVOwaD3KKPMeludGuWlId6t1LFrcRspghcds
-	 VVcy12eo3RuvcQl/x17taFBu6vi1LdQnhGoSanpwS5Q/DaJifhwGZtXICtIsQNhRGwA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796870235;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=n5h3XquIIJgVB27DtrQxLnxQa2wSwmYGYyg8WpzevDM=;
-	b=JbEcGQeZmSKOyPoUJmlsMKUZ7uXH5sNw790o8ZColUKmjoLiUKsQ1YK4fo6s/wXDoLit
-	 o8zrDgGh3pqY7/w6S1I1goexfOFkXzMn+miEMEoPwz29fQsx8r/kFVaKMr/SRUOrVTjiY
-	 r26YMLyHf+wbZV8YzLuTHnsZKJ0ZeYOBEylKtyuIPzYco3b24byzTlFRncXhZOT3HWJz/
-	 8ie4LH9T8/QjUNMYDzNMdyX4uxzWhjKt8e9odjnRdqi6OXIKw6f+57ZKeoiA4AdIMZHXP
-	 l3RDw+xtWA24AlW3T7UanS4Z3RO6RdNCx4PhNsn8rZvka+e6hw64FNGdjBNy0zArmbA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xcena.com;
-	spf=pass smtp.mailfrom=xcena.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.156.94
-Received: from PUWP216CU001.outbound.protection.outlook.com (mail-koreasouthazon11020094.outbound.protection.outlook.com [52.101.156.94])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796870768;
+	b=CvBeTf5UMumyAyE76/b6bBxTcW7rYOXwg103e3SmEZtKtp+tZNlLnHDkxvaCF0/Coh9w
+	 Mi+p3biG0DoDeSNUi9Al3j2rVGesS8rb38Nzxd46fC22OT226kGiyUf0G87tBSdycrXig
+	 DZSlJU/aoKWBN0pYKpFfHk/D4dI+uh0hemhX+vc/UXCuLoC8BEBZUGtovMnNfAL1UXSRu
+	 VyxWqylaxASkZzl8qP9H2rKTUH8fs8wBiwLSQYjq7ryf91rWGK4dsjQu4V1yWnA8MNbak
+	 k/bZ4k39kbOis6QDtCgqOyqpBB82H7g28aHR37XSLQASXxJMxUAt24VqtN7zPZaQC+A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796870768;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lUpnow6vCivlyDCc2qx6CY4HB1Ewicm03PSwE/RgZKc=;
+	b=ZNISCM1V17UX3Sm+C3g5RL28cyVgRDJIwlhzsa083gpeZdbBw98d4LfaFABtOiY1m87g
+	 OWmYGBULIchoUSSIAxARsmo1UTk4Nb/sb4Q8UnB1r7IuzP7/gZar3ANVcq1lIvCGRzBow
+	 0gxCDkeVj0B7lm2ysSBN+5zafcHd6YeUjiVQyMqbUCLN1kRJHemhHx+ulXKEQPqCMI9mT
+	 R8h3qCcJhB47DCuq+Jt40mvQGN5RqOgL98n3MEHSbY01RKviGfungu/XK9icn4Pc3ZFMZ
+	 bVj7MqyTTDb0jXDARaufh3QGCNasK58COEKecNUYIQzJWDfJv12K085r0h1OY8c/ANA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZI2BkeM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D54FA606A31A;
-	Thu, 10 Dec 2026 02:37:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D54FA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xcena.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xcena.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nQpuJyQ44XF6ZiNLgepHNNcDbDM7DiJ3Z0bsWKwG5Ln2lfBNDsTlxFHjgEe1I6mb73GatITL80hmixfU7eIijJLXMe3wV5rOZ3KPeO94K2PtMX/VJf9uD/f4BKDH0bykY/UeFo3iL1q12H43MO8zkATpdL4lLw++Msf2nkhw856Uq9XAbtFhHaoDY7bM2OlSQOj32lOLLWbZNVPsYd9Z0di7bx2I+ngGtxwLiQzKWRVdmSBraxXb4DAYrsZ3tp9F0QCionVLl35M9PoR8cGMn6E0MP1MUSy2OcbhKFgbECNS4p9hZy8i2aF5JqvJ3KoVDd6Rj4gdfXRWrPlEYndLnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=n5h3XquIIJgVB27DtrQxLnxQa2wSwmYGYyg8WpzevDM=;
- b=dcZAcpKoZlyvEsqqv75GHCjOAtm4P4ttJMYBYtglOmaPmQjRqP+YU2EVWsqLnF3YFmYnoak2XYyLqKCs0yud6g4yDY/lOLx1N5ioxvxW0QfqrSZQbbKwGPHfxWEvonXaV47ysGQp40nJoaJ0L6ref6zSaEB8UHv1yzyy/pmHaxd55DC+lP2sNJJP5F81rz6ZSDjW87TKNU2Tuj93Ic8jijZ742vfBVToOyqbap3HZWy4+Nd94cTtnF3uEJvAKZ7kea4qsSOjFuzZd21S9fgDWMJ/mIaC+8houxkvH6HvP8U8OorFcrBeuw3yxVdKkofs0qtraLI7yiUqHIgn0pxm3Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=xcena.com; dmarc=pass action=none header.from=xcena.com;
- dkim=pass header.d=xcena.com; arc=none
-Received: from SE2P216MB328816.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:30a::12) by SEWP216MB229610.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:34d::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 02:37:12 +0000
-Received: from SE2P216MB328816.KORP216.PROD.OUTLOOK.COM
- ([fe80::8e9f:b072:a6c2:d904]) by SE2P216MB328816.KORP216.PROD.OUTLOOK.COM
- ([fe80::8e9f:b072:a6c2:d904%5]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 02:37:12 +0000
-From: =?utf-8?B?7LCo7KSA7Zi4?= <junho.cha@xcena.com>
-To: "Cheatham, Benjamin" <benjamin.cheatham@amd.com>, Vishal Verma
-	<vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, Alison
- Schofield <alison.schofield@intel.com>
-CC: "nvdimm@lists.linux.dev" <nvdimm@lists.linux.dev>,
-	"linux-cxl@vger.kernel.org" <linux-cxl@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: RE: [PATCH] dax/device: Fail open of a disabled device
-Thread-Topic: [PATCH] dax/device: Fail open of a disabled device
-Thread-Index: AQHdh4ghYEXoBkscyEGjEl4QHyL1krdVI4OAgABrJlA=
-Date: Thu, 10 Dec 2026 02:37:12 +0000
-Message-ID:
- <SE2P216MB3288164533992254CE15185C7DF6542@SE2P216MB328816.KORP216.PROD.OUTLOOK.COM>
-References:
- <20261209-junhomax-fix-dax-open-disabled-device-v1-1-e00f57ea93b7@xcena.com>
- <4b107243-06bc-4173-875c-65d3d6387fbc@amd.com>
-In-Reply-To: <4b107243-06bc-4173-875c-65d3d6387fbc@amd.com>
-Accept-Language: ko-KR, en-US
-Content-Language: ko-KR
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=xcena.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SE2P216MB328816:EE_|SEWP216MB229610:EE_
-x-ms-office365-filtering-correlation-id: d9e9333c-cdea-4b34-eda6-08df56667e9f
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|42112799006|366016|23010399003|376014|38070700021|10067099003|261102123227099003|56012099006|261028144727099003|261026140227099003|261022075727099003|261022105027099003|261021121427099003|18002099003|22082099003|4143699003|6133799003;
-x-microsoft-antispam-message-info:
- 0G85wvZeNj0wGy8h9Afo3cQtlATxwBu/g1WPC+xXiaGTixp5jw32etqDXPAg+R/dTJjCemlNZVDq9LM0S3pZGEzQhIn8SjN1NamlE2V5kMDREBsEbl5cwUN2BczB4O+X7xjg/1iKMoMfe3M4qoHiqROPrN3ei1Gbe6zMZDKuRu+67MsgXOndktTcwXe8zPlyqxfLQWuIJH1zPLQKmIMqbN/w6KnBHxoYVNEsHFipSsGq0jDZ7P24qKQSMNUxDLHdToD9aI2IzSAloecngZsuaMneHgJBK8vajeenhPUsZww8zhUxNONkf1HxRzCQA8GjS5uiGFYGydtn1tTvs+yJVXrYJQZUrEKnADLvx7jCFUHf+0xe3iHT2VsoHdCBYHN1x5tumduS4EDXHc2WIT/VJTauvhSZv16ljEsxooOvFTsOmCWLhu83U5v+89LBWEy9phyPs0QS/pas5WBjT/9FS6d0LwN7FmctsM0IUkZFzv3PObxDYWnzSMF44029LN7fE6JtwvFP4ecjUEnr24obSRzfIsEZV+BDXFWSfDYSK0AzsqARmJEuxXYUq/LxCrKfVM1BCzawzQ4NzA4HGbsAf69WuLQsu+mV3hI4p2yZ9xDBB+wPY5PA6SKDqkRW9+20MKUEp745sxN7XtlRTE8aRW+VMQjNp9QrGtFxkdUCJzuXmhGbPqAI/43kImZYWdszQi2gLyx7aTjgi8KwsuIo0OZ6e58TFlIgiFOMMcZHFh0=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:ko;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SE2P216MB328816.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(42112799006)(366016)(23010399003)(376014)(38070700021)(10067099003)(261102123227099003)(56012099006)(261028144727099003)(261026140227099003)(261022075727099003)(261022105027099003)(261021121427099003)(18002099003)(22082099003)(4143699003)(6133799003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?MVA0RDFjTUFxNUhXZDdHN2NiaGM1RVU1VGZwbmV4OVRLN0pEMTYwY2ZGdzNM?=
- =?utf-8?B?MkJrU0hpN25UNU84UTFkSDB6cWlhdnRpTlBISWUzWEN4eUswbnU5TzhuNGlt?=
- =?utf-8?B?UTd3dWp2Vm54bGRkT1Q0SXNhQkFoVU5xWXZ3Q1FvZ2Q4VCtRa1pUTDVUdml3?=
- =?utf-8?B?QlNleFNWWmswa1dudThQWWpwTmo2UE1CRnRLSFFNZ29XUnMxK01CSDJCOWM5?=
- =?utf-8?B?WjNZdjZ3NjYzTEcyOFJPNjljMnF3S3NIZ0NYcHNuUUNxdGo5dEZZU3IvbUJl?=
- =?utf-8?B?Q0kxUGhVY1EvSVk4OGVjcDZObW5oakd6a21aeGtqUlhjWXZwT2tMUksvTlE0?=
- =?utf-8?B?TlpaTFhkNkhCNWxmUmZyZ0o4Skw5U3hJa2ZxYVg0Uk12WG5IS1JoeTc0VGRW?=
- =?utf-8?B?NStDWm9TalhPdnVaMnJpVWRMb0ZLU0hMRFlnZG1LblFiQ3habWFSZFRsTnV3?=
- =?utf-8?B?cGpiemFiWTduR3c5azBSS09KeGVGUkNEcUFMQklESXJVZXUySTVCamFuTjE2?=
- =?utf-8?B?dnJZSU5GbzNNRFV3Z0lzMkdnbXhsTjBueVhRMUxya1lveFVTbXhlSlo5MFBJ?=
- =?utf-8?B?UE5TSWdXd21ZK0UzWXcrejh5ME44US9qeVE0WnhrTzJscmpsR2VRTFFuNGNv?=
- =?utf-8?B?Y2RnNTNMS01rTTJDcXNHeGpoV1J6SVd5ekNYYVFJVDBoQWNaSi9vV3N3OVNk?=
- =?utf-8?B?K0FwRVk5bUZqbnFLUEdiVU82S0VGOEVYMlhtTkNWZ05RL0xIUEpFdjJkbWNO?=
- =?utf-8?B?MzJkNkJCWWxvVTdDOHFWWXRkaHdkYUlpVnY4Tnh2NUFEc0FVdG15YldGdzNr?=
- =?utf-8?B?dXQyK2tkQVpESDlBYTczNGdhcTBvZ2NJOEVRcTQrZjFpM3E4QUl6dDBXV3V3?=
- =?utf-8?B?b3dnd1FFRFBMd0dORndVMmNBY1E0WjA0YkZ2aDA2SklldGdsNFZjRHJXMmVR?=
- =?utf-8?B?R2k3NlE0M1pHYnJBeFltS2RkNHFmLzlFTEtJZlFqL25acGtiVWhuVVowb3pm?=
- =?utf-8?B?M3hXS0VpNHRCQ3E3Ym5Ebm81M2dMVEZtYWdST2wwOEJZRkp2dFdCblJvVDlT?=
- =?utf-8?B?T205OTV4UGpTSytRSmZmTEE5RWxPL1Z4dzZ3eElERXlVeStyYkFTV1FzN3lX?=
- =?utf-8?B?MFNmNHRPN1BMVVJsWW9IcWpRYzZaS25iVXNUM0RzNkVyY1FrTlltd1pML2RC?=
- =?utf-8?B?RGhDc2RCcHEzRHNMMFJlanZpU2xZYkVlQVBZNGJwdEdodzlXbk5DWFdqK0JB?=
- =?utf-8?B?OStWUWhoM1liUHMxcktNNnlFZkVIcGxqekdSMHN1bXoyeU1nL1dlWnZXT05V?=
- =?utf-8?B?N1I4VnF0dmhEYUQycEZmdzV4ZGJhS0V4RXZwWTBuZVRXZk1CNk9EV0V1bHBC?=
- =?utf-8?B?WUZlOEU0ZURxRHJxSlVUTGpKdUczamppQ2JhNCtyKytxKzFVVG5QNFZhTHBy?=
- =?utf-8?B?WjU5azF3M25FcDBFRmhaWlZSSkhJa3AwcThzU3V4M090WjgrQ2MvZlE5K2ll?=
- =?utf-8?B?OC94ZXF4RzcwM2h4ZXVaQWZIU3VOWVYxdzVWd2pxSTBjdGNOQzJ1Nkg5c1A3?=
- =?utf-8?B?b0lwTmwwSWNidHpvczRrekRQa2tibnRyeGZnOTZOVExpZ0dTd2RiOU1BSTl2?=
- =?utf-8?B?VmVDNGhob3pKMWlUelpYcHJjbTc1UnBYVmIyamM4S0JiMng3WldrYnRUNHU1?=
- =?utf-8?B?SFZCODhxZkJMWTRXTDZzbXBuOXNsZkppOGhIOXk4ajdIZGZlK0QrYjBnZDUw?=
- =?utf-8?B?Q0oyVWRRV2ZlVUhYSDhmeEJzbzRTNjRaNWxvRVBrNTFmSHFYWW1hM1ZWWW5Q?=
- =?utf-8?B?VkNlZ2p6bEREcFRjOGcxUDB3SlJGN3luVXNBN1dhMDlTOWo3YUdENnNlcEZV?=
- =?utf-8?B?K3hSdERNdlR1UVJyalNDckV6akdhN0xJbDN6WkFScklpcHQ0MDZ0LzdnTnMx?=
- =?utf-8?B?YlNuL3poenZoZ1lrNHBrSXRSRkJmUXNOSndKS0pXU2lRZGVjTU9IZlBMN2pI?=
- =?utf-8?B?Zm5FY1Y2bkJFUmRDUm1lWWVSdElWOFN0c3VpYUUrYzBVNUJMVnJDaVR4RjJj?=
- =?utf-8?B?ZElmbGh3ckhDd3U0djBIZjRrK0VBY0hlS1AxL2hoRmNFZUI4N3JXU3hOVDR5?=
- =?utf-8?B?OE54N1NIcTkvRjB4bUpLRGNzd0dKVHNTR1FKbzNZRjVEemRweC85eXQxTU01?=
- =?utf-8?B?TVNuQ2RXK05xVzVVWkJKTFBHV3FUZUpTaUtYZGxRb1A1OEhncGdiZzZ4cTZX?=
- =?utf-8?B?U3NneUV0N2pmamUyL2o2UDJCU2EyWjh4dktYQTJ0cW9JS2xqVWJONXBmL2RB?=
- =?utf-8?Q?VDbgWxbcsEReg1WEYy?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9680B606A695;
+	Thu, 10 Dec 2026 02:46:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZI2BkeM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 860011F0092B;
+	Thu, 10 Dec 2026 02:46:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796870768;
+	bh=lUpnow6vCivlyDCc2qx6CY4HB1Ewicm03PSwE/RgZKc=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=nZI2BkeMgQIbn7uV7eCMUdnhwhwhRIraj0bf86wSpBK3aU51KpDawx217pbp0r4m6
+	 DZfaUpwHlN2IqSEpfBuA7A9oQFZiZXIzHxJdjr34PlUSMzeCg/mhgOr4H9jYmBo+S0
+	 dbrTeJv4QxcaYSr7ngJhAn5KmP2J9N7lgTGVfK3nk601PddgdQT0uFdUGCq/JwwJzs
+	 iYyYc5Y20HeqWI4Vfm5gv4XCeD/+c7wWR2DFkaXezUPAGq2ozmvZe7UNYFBvE8y1xz
+	 brtGE0cH++hBvdkPb1eIk8bQaN1xArKLzaMLOIuJoakNrWoMNSZ6IiYSwypcxceyDR
+	 pCz3uxALfPZrQ==
+Message-ID: <b93b0742-f9c0-405e-9f41-c675174d475e@kernel.org>
+Date: Thu, 10 Dec 2026 10:46:04 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -149,40 +51,146 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: xcena.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SE2P216MB328816.KORP216.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: d9e9333c-cdea-4b34-eda6-08df56667e9f
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 02:37:12.0639
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: b6b27f63-aa52-4904-bb98-c040d01eb7f9
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: oxGI8fljVI+kfCo/K3MsVankDYUb4jgfOucD/QESjrqj+AMCoxpG6MyaIotDAEk4zYAgl5O/4R/4cxy1XkzMLA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEWP216MB229610
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org, jaegeuk@kernel.org, Daeho Jeong <daehojeong@google.com>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net
+Subject: Re: [f2fs-dev] [PATCH v2 6/6] f2fs: atomic: fix to disallow shrinking
+ atomic file via truncate
+To: Daeho Jeong <daeho43@gmail.com>
+References: <20261208085814.1779213-7-chao@kernel.org>
+ <20261208085814.1779213-12-chao@kernel.org>
+ <CACOAw_wqQnrHiHomi7xEu+BHpj31XFqP3MdjAipfdh0aAGTONQ@mail.gmail.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <CACOAw_wqQnrHiHomi7xEu+BHpj31XFqP3MdjAipfdh0aAGTONQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-T24gMTIvOS8yMDI2LCBDaGVhdGhhbSwgQmVuamFtaW4gd3JvdGU6DQo+IFdoeSBjYW4geW91IGRp
-c2FibGUgdGhlIGRldmljZSB3aGlsZSB0aGVyZSdzIHN0aWxsIGFuIG9wZW4gZmQ/DQo+DQo+IEkg
-dGhpbmsgdGhhdCdzIHByb2JhYmx5IG5vdCB0aGUgaW50ZW5kZWQgYmVoYXZpb3IsIGJ1dCBzb21l
-b25lIGVsc2UNCj4gd2l0aCBtb3JlIERBWCBrbm93bGVkZ2UgY2FuIHByb2JhYmx5IHdlaWdoIGlu
-IGhlcmUuIEFzc3VtaW5nIGl0IGlzbid0LA0KPiBJJ2QgbGlrZSB0byBzZWUgYSBmaXggdG8gcHJl
-dmVudCBhbiBpbi11c2UgZGV2aWNlIGZyb20gYmVpbmcgZGlzYWJsZWQNCj4gaW5zdGVhZC4NCg0K
-SGkgQmVuLA0KDQpUaGFua3MgZm9yIGxvb2tpbmcgYXQgdGhpcy4NCg0KSW4gbXkgdGVzdCwgImRh
-eGN0bCBkaXNhYmxlLWRldmljZSBkYXgwLjAiIHVuYm91bmQgZGV2aWNlX2RheCB3aGlsZQ0KYW5v
-dGhlciBwcm9jZXNzIHN0aWxsIGhhZCAvZGV2L2RheDAuMCBvcGVuLiBraWxsX2Rldl9kYXgoKSBj
-YWxscw0Ka2lsbF9kYXgoKSwgd2hpY2ggY2xlYXJzIERBWERFVl9BTElWRSwgYW5kIHRoZW4gdW5t
-YXBfbWFwcGluZ19yYW5nZSgpIG9uDQp0aGUgZGF4IGlub2RlJ3MgbWFwcGluZyAoYWRkZWQgaW4g
-OWRjMWU0OTI3YmZhKS4gRm9yIHRoZSBleGlzdGluZyBmZCwNCl9fY2hlY2tfdm1hKCkgcmV0dXJu
-cyAtRU5YSU8gd2hlbiBkYXhfYWxpdmUoKSBpcyBmYWxzZSwgc28gbW1hcCgpIGZhaWxzDQphbmQg
-ZmF1bHRzIHJldHVybiBWTV9GQVVMVF9TSUdCVVMuIG5kY3RsJ3MgdGVzdC9kZXZpY2UtZGF4LmMg
-YWxzbyBrZWVwcw0KYW4gZmQgYW5kIGEgbWFwcGluZyBhY3Jvc3MgYSBmb3JjZWQgbmFtZXNwYWNl
-IHJlY29uZmlndXJhdGlvbiBhbmQNCmV4cGVjdHMgU0lHQlVTIG9uIHRoZSBuZXh0IGFjY2Vzcy4N
-Cg0KQSBuZXcgb3BlbiBpcyBub3QgY292ZXJlZCBieSB0aGF0LiBJdCBjYW4gc3RpbGwgcmVhY2gg
-ZGF4X29wZW4oKSB0aHJvdWdoDQp0aGUgY2FjaGVkIGlub2RlLT5pX2NkZXYgaW4gY2hyZGV2X29w
-ZW4oKSwgYW5kIGRheF9vcGVuKCkgc3RvcmVzIHRoZQ0KTlVMTCBmcm9tIGRheF9nZXRfcHJpdmF0
-ZSgpIGluIHByaXZhdGVfZGF0YS4gSW4gbXkgdW5wYXRjaGVkIHRlc3QsIHRoZQ0KbmV3IG9wZW4g
-c3VjY2VlZGVkIGFuZCB0aGUgZm9sbG93aW5nIG1tYXAoKSBvb3BzZWQgaW4gX19jaGVja192bWEo
-KS4NClRoaXMgcGF0Y2ggcmVqZWN0cyB0aGF0IG9wZW4gd2l0aCAtRU5YSU8uDQoNCldoZXRoZXIg
-YW4gaW4tdXNlIGRldmljZSBzaG91bGQgYmUgZGlzYWJsZWQgYXQgYWxsIGlzIGEgZmFpciBxdWVz
-dGlvbiwNCmJ1dCBJIHRoaW5rIGl0IGlzIHNlcGFyYXRlIGZyb20gdGhpcyBmaXguIEknZCBhcHBy
-ZWNpYXRlIHRoZSBEQVgNCm1haW50YWluZXJzJyB2aWV3Lg0KDQpUaGFua3MsDQpKdW5obw0K
+On 12/10/26 00:55, Daeho Jeong wrote:
+> On Tue, Dec 8, 2026 at 12:59 AM Chao Yu via Linux-f2fs-devel
+> <linux-f2fs-devel@lists.sourceforge.net> wrote:
+>>
+>> From: Chao Yu <chao@kernel.org>
+>>
+>> In f2fs_setattr(), truncating an atomic file to a smaller or the same size
+>> calls f2fs_truncate() on the original inode, which can't be rolled back by
+>> aborting the atomic write:
+>>
+>> 1. It zeroes and dirties the partial last block via the original inode,
+>>    while the folio may hold uncommitted data and have lost its atomic flag
+>>    after it was written back to the COW inode, and it frees committed
+>>    blocks beyond the new size:
+>>
+>>    write 10000 bytes of 0x41, fsync       committed data
+>>    ioctl(F2FS_IOC_START_ATOMIC_WRITE)
+>>    pwrite(904 bytes of 0x55, 4096)        uncommitted data
+>>    sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
+>>    ftruncate(5000)
+>>    sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
+>>    ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
+>>
+>>    After the abort, the original file has 904 bytes of aborted 0x55, and
+>>    one 4KB block of zeroes, w/ 4KB or 16KB blocks.
+>>
+>> 2. In atomic replace mode, i_size only covers the new data, so even
+>>    truncating to the current i_size frees committed data:
+>>
+>>    write 512KB, fsync                     committed blocks 0..127
+>>    ioctl(F2FS_IOC_START_ATOMIC_REPLACE)   i_size = 0
+>>    pwrite(0, 100000)                      written to COW inode
+>>    ftruncate(100000)                      frees committed blocks 25..127
+>>    ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
+>>
+>>    After the abort, 103 of 128 blocks of the original file are zeroes,
+>>    w/ 4KB blocks.
+>>
+>> SQLite, the major user of atomic write, never shrinks the database file
+>> in an atomic write, it only shrinks it after commit. So let's return
+>> -EOPNOTSUPP for shrinking an atomic file, as commit 06dfe4a7eb69 ("f2fs:
+>> disallow mmap write and data-modifying fallocate on atomic files") does
+>> for FALLOC_FL_PUNCH_HOLE and FALLOC_FL_COLLAPSE_RANGE, and skip
+>> f2fs_truncate() when truncating it to its current size. Extending an
+>> atomic file is still allowed. Then ftruncate() returns -EOPNOTSUPP in 1.,
+>> and the original data is intact in both cases.
+>>
+>> Fixes: 3db1de0e582c ("f2fs: change the current atomic write way")
+>> Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
+>> Cc: stable@vger.kernel.org
+>> Reviewed-by: Daeho Jeong <daehojeong@google.com>
+>> Signed-off-by: Chao Yu <chao@kernel.org>
+>> ---
+>> v2:
+>> - add RVB tag of Daeho.
+>>  fs/f2fs/file.c | 15 ++++++++++++++-
+>>  1 file changed, 14 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+>> index 5ad772a41f9b..fcf326e3d19b 100644
+>> --- a/fs/f2fs/file.c
+>> +++ b/fs/f2fs/file.c
+>> @@ -1279,6 +1279,14 @@ int f2fs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+>>                                 F2FS_BLK_TO_BYTES(sbi, CAP_BLKS_PER_SEC(sbi))))
+>>                                 return -EINVAL;
+>>                 }
+>> +
+>> +               /*
+>> +                * Shrinking an atomic file would change the original inode,
+>> +                * which can't be rolled back by abort, as for fallocate().
+>> +                */
+>> +               if (f2fs_is_atomic_file(inode) &&
+>> +                   attr->ia_size < i_size_read(inode))
+>> +                       return -EOPNOTSUPP;
+>>         }
+>>
+>>         if (is_quota_modification(idmap, inode, attr)) {
+>> @@ -1338,7 +1346,12 @@ int f2fs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+>>                 }
+>>                 truncate_setsize(inode, attr->ia_size);
+>>
+>> -               if (attr->ia_size <= old_size)
+>> +               /*
+>> +                * Nothing to truncate for an atomic file w/ the same size, and
+>> +                * f2fs_truncate() would change the original inode.
+>> +                */
+>> +               if (attr->ia_size < old_size ||
+>> +                   (attr->ia_size == old_size && !f2fs_is_atomic_file(inode)))
+>>                         err = f2fs_truncate(inode);
+>>                 /*
+>>                  * do not trim all blocks after i_size if target size is
+>> --
+>> 2.49.0
+>>
+>>
+> 
+> Hi Chao,
+> 
+> dev-test has "f2fs: disallow size-changing truncation on atomic files"
+> (ab95d49c8188) now, which rejects any ATTR_SIZE on an atomic file in
+> f2fs_setattr():
+> 
+> It comes before this check, so on dev-test neither hunk of this patch
+> can be reached, and extending is rejected as well.
+> 
+> You mentioned that SQLite extends the file via truncate during the
+> commit phase. If so, ab95d49c8188 breaks it and should be replaced by
+> this patch. If not, this patch is not needed. Which one should we keep?
+
+Hi Daeho,
+
+Thanks for your reminder.
+
+I feel we'd better keep this one instead of ab95d49c8188 in dev-test, how
+do you think?
+
+Thanks,
+
+> 
+> Thanks,
+> 
+>>
+>> _______________________________________________
+>> Linux-f2fs-devel mailing list
+>> Linux-f2fs-devel@lists.sourceforge.net
+>> https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
+
