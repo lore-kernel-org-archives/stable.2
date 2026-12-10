@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896719;
-	b=djgp8F6WyR/1IW/L0vaqUehfN6BII/B4+RZDdDmEmNCg2H6PvcWX3F7qLgw4xSaCLS89
-	 twPKgLnLHGntZR1QQo62OcFynwI68qo2E7Y1NXVrHEJaq6oGRU+fkAYKsjgJMwE9nxq5A
-	 yX/+dJAIlbDHQa9D6YoKyVKTgToMIYvoulIuEm+n4RXOvIavbErjM49ibEtz0fx5wvSYZ
-	 QaN+1UVUmAkOhj4tgNjpP1J2W3modDXHS+d0dkiHreMhne7hmPn2vRioA7GXJzrz23Ijc
-	 Lmd5T1ER2LgYnWjBbpQTpRd/52tUy7hm6sEb9NFTPKEt7WYCg9N9OGHQznOYXs6kIOA==
+	t=1796896726;
+	b=PevLPps6a+9NrNbg098eH0wqnzrkbFL1u8HPvGKsKyHxrkzqNDFqp0zx13NfrTZwjCMY
+	 S7H5ZojiIZKqBo2O+jgyWPGqQPAXLt1yjLyT4eNgyXsppiy3pERSv0jUNbN3XezTSh8Bk
+	 m5IJNEdvSuha4+0qaLgnBQamN9pLEeRDrOYNxo09dXAZ151dNfcPA4R+8HNx8WZFY4XPm
+	 3zkJkIdHxrBGd7PzRoFBujjiU+1SfrCgs0OY6gt+4ZhPMlD814irLGDj5IsPGTvW3/muu
+	 Bs1vBMAj5YAnHgWD+Vq18dDBpT/0sepdQmyJPWPdFuZs1Vqeuy1DsprSRaFj/s328hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896719;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896726;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=urGCn4XK9OsX2GSiBx06UdqU85Qht4cXg8WiCBiy7dQ=;
-	b=n13frrOxhyXZBWDiZ0ZxsRH27Dzk95686Wgxz0iksDGNPHmHV50B50/ZSwCWc6Rw83kC
-	 Bwddho6swo/nj9eomTR4JsqytXtjwY6PLaVOicPp/0TdHg15CzjjXW0YIKHzjoQ9uBTMd
-	 WTT3NMW2CzVfixuursnt4rwhrkL25ZLC8M8m+EqtIsAl3IlS2IVWCg5RfuNDcBK8h5CyJ
-	 Z5gEpIMV/HOBsyRMp+aL0jt5ZTdVgKFsxCEcOj/BeuOOApiPCn/aYK74bO0a83zMIunid
-	 lxRrjmhC27i4yp6N/jzGy160cmZFaI/QZVVRV5XzdZbQasXimgPmVJzBM8+KlUowRAA==
+	bh=VjvYw7bHP1HdcQV3of3Ool+8J9+oJ9mnJRbYOuiA2aw=;
+	b=42/KdJXdp/KniIHuVimTaaxgp2cWV4ft/azJs+LWz1+R2ee2l+Wi0ekMSc1bmXwbrLhR
+	 E98NN9G4rCQZNS6d4mTPcRRIr5eAEl1zeqrLfVp/B9sJ3TFcD61dG0/DVu84dQZvqWTSJ
+	 jQLOFNaLW3vGj6Dur5t/gJyc/R6qwNg9rAzjE6GGUZyIIvDTB1b7eL90cMEYPO7dz0I+a
+	 g0CrwRs4ZykwSXiG0g+WjStdTfvQ7FmVVA2xUitt9FfRKM8v+bQsbpR0rtLCzj9xe3KRV
+	 7MZQx0G5cHN1O8JIc67ygJck+PzzVLNJLtb0YctVjBY+2DcKCn3Tpq+T76lvI1PY6sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=agKrnvvs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I3+I5gqS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB223606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:58:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A442606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:58:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=agKrnvvs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1226F1F0092B;
-	Thu, 10 Dec 2026 09:58:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I3+I5gqS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60B451F0092B;
+	Thu, 10 Dec 2026 09:58:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896719;
-	bh=urGCn4XK9OsX2GSiBx06UdqU85Qht4cXg8WiCBiy7dQ=;
+	s=korg; t=1796896725;
+	bh=VjvYw7bHP1HdcQV3of3Ool+8J9+oJ9mnJRbYOuiA2aw=;
 	h=Subject:To:Cc:From:Date;
-	b=agKrnvvsbl1i47BY6Stfpyn1fgjXIKGBYWLNONwgDiSY5wMrUR/EHtBHGU9dkiV7G
-	 Cxx7QFUUWa6KeU/GPAzWCiIsCIvfMKnhaZP+zLh7HNo3JQckM8sL54a85IvQvvgLxn
-	 u1L7k3/2ozKPaj3V9uvvgo2W6yeui1+k9k7jzcmM=
-Subject: FAILED: patch "[PATCH] workqueue: Fix drain_workqueue() missing work items chained" failed to apply to 6.1-stable tree
-To: tj@kernel.org,torvalds@linux-foundation.org
+	b=I3+I5gqSEtqFPkMeIAk6mj1nOOvWdFjZ0nsAjqopToDYd1WctmEBitIn+99vmhEbT
+	 d2Zb40z8Wrb2H1FnxgLUXGfStsLFGOUj5/wyu5kjSmaFbqnQWJRcMDWhYuWgTMpEAj
+	 KGwUVKRZV93oxAhnXHfORGVzCunCFkZeyPXxsowE=
+Subject: FAILED: patch "[PATCH] virtio: Release the OF node when unregistering the device" failed to apply to 6.6-stable tree
+To: yigejiang86@gmail.com,mst@redhat.com,sashiko-bot@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 10:58:22 +0100
-Message-ID: <2026121022-crudeness-mummify-66fb@gregkh>
+Date: Thu, 10 Dec 2026 10:58:43 +0100
+Message-ID: <2026121043-shakily-colossal-9cf9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
-git cherry-pick -x 94ff2d27fafad99c63c02ab4d7e148c37e4eff80
+git cherry-pick -x b31ad78b6fc87209556621f615020fc02390f005
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121022-crudeness-mummify-66fb@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121043-shakily-colossal-9cf9@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,132 +79,55 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 94ff2d27fafad99c63c02ab4d7e148c37e4eff80 Mon Sep 17 00:00:00 2001
-From: Tejun Heo <tj@kernel.org>
-Date: Mon, 23 Nov 2026 01:38:47 -1000
-Subject: [PATCH] workqueue: Fix drain_workqueue() missing work items chained
- across pwqs
+From b31ad78b6fc87209556621f615020fc02390f005 Mon Sep 17 00:00:00 2001
+From: Yige Jiang <yigejiang86@gmail.com>
+Date: Thu, 19 Nov 2026 18:06:06 +0800
+Subject: [PATCH] virtio: Release the OF node when unregistering the device
 
-drain_workqueue() flushes the workqueue, then checks each pwq under its
-pool's lock and returns once a pass finds every pwq empty. Only chained
-queueing is allowed meanwhile, and a chained work item can land on a pwq
-other than the one the queueing work item is executing on. The pass misses
-it when:
+virtio_device_of_init() acquires the OF node reference once during device
+registration. virtio_dev_remove() currently puts it on each driver unbind,
+although rebinding the driver does not acquire a new reference. Repeated
+unbinds can therefore consume references not owned by the virtio device.
+Conversely, unregistering a device that never bound to a driver leaves
+the reference held.
 
-1. The pass finds pwq A empty.
-2. A work item executing on pwq B queues a work item on pwq A.
-3. The work item on pwq B finishes.
-4. The pass finds pwq B empty.
+Move the put to unregister_virtio_device() so it is paired with device
+registration. Save the node pointer before device_unregister(), which
+can free the virtio device, and put it after unregister has completed the
+driver removal.
 
-drain_workqueue() returns with the work item on pwq A pending, and
-destroy_workqueue() can then trip WARN_ON(pwq_busy()) and leak the
-workqueue.
+Fixes: 694a1116b405 ("virtio: Bind virtio device to device-tree node")
+Reported-by: sashiko-bot <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/all/sashiko-outbox-203883@kernel.org/
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20261119085343.virtio-of-node-a02bd3cf522b@gmail.com>
 
-Add pwq->nr_started, which counts the work items a pwq has started
-executing, and check the pwqs twice after each flush. The drain is complete
-only if both passes find every pwq empty and no work item started in
-between. The counter is updated and read under pool->lock, and the queueing
-path is not touched.
-
-Verified with reproducers of both shapes: self-requeueing work items on an
-unbound workqueue and chained queue_work_on() of another work item on a
-per-cpu workqueue.
-
-Fixes: c8efcc258946 ("workqueue: allow chained queueing during destruction")
-Cc: stable@vger.kernel.org # v2.6.38+
-Link: https://lore.kernel.org/all/CAHk-=wjm3vbiNYsR+aHxmM3KCEgsSWb379ZQbCuZEsN1dhvbKg@mail.gmail.com/
-Originally-by: Linus Torvalds <torvalds@linux-foundation.org>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-
-diff --git a/kernel/workqueue.c b/kernel/workqueue.c
-index f2e8071a6f4e..08046ff0d697 100644
---- a/kernel/workqueue.c
-+++ b/kernel/workqueue.c
-@@ -281,6 +281,7 @@ struct pool_workqueue {
- 	int			total_in_flight; /* L: sum of nr_in_flight[] */
- 	int			nr_in_flight[WORK_NR_COLORS];
- 						/* L: nr of in_flight works */
-+	unsigned long		nr_started;	/* L: see drain_workqueue() */
- 	struct list_head	flush_node;	/* FN: node on wq_flush_pnode->pwqs */
- 	bool			plugged;	/* L: execution suspended */
+diff --git a/drivers/virtio/virtio.c b/drivers/virtio/virtio.c
+index a8588d7ad109..c8be1a3f479d 100644
+--- a/drivers/virtio/virtio.c
++++ b/drivers/virtio/virtio.c
+@@ -381,8 +381,6 @@ static void virtio_dev_remove(struct device *_d)
  
-@@ -3455,6 +3456,7 @@ __acquires(&pool->lock)
- 	 */
- 	set_work_pool_and_clear_pending(work, pool->id, pool_offq_flags(pool));
- 
-+	pwq->nr_started++;
- 	pwq->stats[PWQ_STAT_STARTED]++;
- 
- 	rcu_read_lock();
-@@ -4449,6 +4451,33 @@ void __flush_workqueue(struct workqueue_struct *wq)
+ 	/* Acknowledge the device's existence again. */
+ 	virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
+-
+-	of_node_put(dev->dev.of_node);
  }
- EXPORT_SYMBOL(__flush_workqueue);
  
-+/*
-+ * Return 0 if any pwq of @wq is busy. Otherwise, return the sum of nr_started
-+ * of all pwqs encoded as 2 * sum + 1, which is always odd, so that 0 can only
-+ * mean busy.
-+ */
-+static unsigned long pwqs_nr_started(struct workqueue_struct *wq)
-+{
-+	struct pool_workqueue *pwq;
-+	unsigned long sum = 0;
-+
-+	lockdep_assert_held(&wq->mutex);
-+
-+	for_each_pwq(pwq, wq) {
-+		bool empty;
-+
-+		raw_spin_lock_irq(&pwq->pool->lock);
-+		empty = pwq_is_empty(pwq);
-+		sum += pwq->nr_started;
-+		raw_spin_unlock_irq(&pwq->pool->lock);
-+
-+		if (!empty)
-+			return 0;
-+	}
-+
-+	return 2 * sum + 1;
-+}
-+
- /**
-  * drain_workqueue - drain a workqueue
-  * @wq: workqueue to drain
-@@ -4462,8 +4491,8 @@ EXPORT_SYMBOL(__flush_workqueue);
-  */
- void drain_workqueue(struct workqueue_struct *wq)
+ /*
+@@ -604,10 +602,12 @@ EXPORT_SYMBOL_GPL(is_virtio_device);
+ 
+ void unregister_virtio_device(struct virtio_device *dev)
  {
-+	unsigned long started;
- 	unsigned int flush_cnt = 0;
--	struct pool_workqueue *pwq;
++	struct device_node *np = dev->dev.of_node;
+ 	int index = dev->index; /* save for after device release */
  
- 	/*
- 	 * __queue_work() needs to test whether there are drainers, is much
-@@ -4479,16 +4508,16 @@ void drain_workqueue(struct workqueue_struct *wq)
- 
- 	mutex_lock(&wq->mutex);
- 
--	for_each_pwq(pwq, wq) {
--		bool drained;
--
--		raw_spin_lock_irq(&pwq->pool->lock);
--		drained = pwq_is_empty(pwq);
--		raw_spin_unlock_irq(&pwq->pool->lock);
--
--		if (drained)
--			continue;
--
-+	/*
-+	 * A pass isn't atomic across pwqs, so a chained work item can land on
-+	 * a pwq it already found empty. Anything slipping past the second pass
-+	 * needs a work item that was in flight at its pwq's first check, or
-+	 * that started between its pwq's two checks. The first makes the first
-+	 * pass fail, the second changes nr_started. wq->mutex keeps the set of
-+	 * pwqs stable across both passes.
-+	 */
-+	started = pwqs_nr_started(wq);
-+	if (!started || pwqs_nr_started(wq) != started) {
- 		if (++flush_cnt == 10 ||
- 		    (flush_cnt % 100 == 0 && flush_cnt <= 1000))
- 			pr_warn("workqueue %s: %s() isn't complete after %u tries\n",
+ 	virtio_debug_device_exit(dev);
+ 	device_unregister(&dev->dev);
++	of_node_put(np);
+ 	ida_free(&virtio_index_ida, index);
+ }
+ EXPORT_SYMBOL_GPL(unregister_virtio_device);
 
