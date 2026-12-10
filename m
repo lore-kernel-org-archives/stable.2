@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914243;
-	b=HxqsjZQJmr9m52Iqr8g/BNHtr35hdxqSltE1XzCHZzLBZwHtubnBNlDsIvoJD5bi42Mj
-	 maTaTnHaiRkt/BZezM/sGFdPrg/frOv7NhBdLZX/NI6p3pv3clqAMvOLRXotvVhdSKI+D
-	 ir862Fmo0ymgz62ocNCbaqt0YJfLvcuLGx7gfWBhkCcLxqm6blxOPoqdgb56CuTLuLG6p
-	 hWuA9Q+2znZI2Mws5BzEciA1K3KOIIdvJYqe8ztHJEzIVTR4eOx9jew1qRM0asrQnussV
-	 hKwkET258L1bj+LHCxL0tS2RYEHcWOEfhy7D5j2xiobUBSNccvrsDC6iq4GfWADC3gw==
+	t=1796914246;
+	b=SnqiQB9ND8diAVp0D4wpObG9v9I6cMVgSbzW0hNwXnSAI8MFiFZrtF9/Y8cWsuennoEh
+	 IxXSQ69Nt6PMmjlnaOtSqYU0q03KYCRu4ry7xRYa0L10Pj5t0b3Jb7SMo/HturKqEwTCr
+	 AV+mNO0exLuUVH1DpQ9B129QUCS/E2GA82ouB7p/Z/RFYxhHP/ygjHbycDWSYhXcRnI3P
+	 GklHYbsmu4tjB+BZUXQIYz5f1Vu6S9gPjMBXdqPMKCVdnOFDJTcGh4GfmfLxvkVB2SaVj
+	 Urb1wYzYKRIByE02YqHXUJQ58AznS9Cp8yk98sm3ANW0mXTddhieA79F6yvcz03d/Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914246;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5+UHfaSCxmun3YrcPpEmOrs7rRFtjdi53ge3D2OjWuo=;
-	b=KwDutIL+5Hf4X5icKaAXPmwv7sHxPlTyLGgNTeQenF7GBBW+MdOqeKmFlfcLxMLIl9ul
-	 9rhF6fRC+pzU96TPwrJ/EI3N9J/UjLvX+E9xny0WMjA8BDMsf5KAhHEw1x/TN9gt8a0Jg
-	 6t34K6AYsfyM0OqvkmHpSF+bgg+HLflvdcLZyiBC3ItEZYOw9qnjCO79c775SQgesQsax
-	 WEHemWUU1OL5pdwJ6mt8yHgMyMqP50qFosRqzjbcm9OQB7/N55jkw387B3f+kUiq6ZUhU
-	 maL4AYmtVapTH3BlgWalqeVnXWJ6w6JEKgFaPQiOXca0mZIh0K9lXuMKPVG+A4uebKg==
+	bh=MZRbMMet8YUpeLOIswVzS3jE5V8zpy+Gpnu6I2ho088=;
+	b=RyINf1SS093+lAQIA0Nq9USik6a8SgzmKJraf9aco5sgNHIk7LIe7VzINWo26ncdCt/7
+	 QUv0NB0Y+dlsf1LMDT6HeXtfCWipFNLtKqGmuFueT8Istqmbmd6FfSEUEdPaSkri3FrsX
+	 jRqAd9Xb44qUi/mndUV1ab8/97f64KZuwU5zKalsbphM1hrBtFqa8v1jV0lMz8Q1smtyK
+	 xC73nRn1FvEqPLb6UIxvWvNGQ95kVNJcY5nmmntSdjmi3c7LNqAZmdI3MkQdpE+WjeQIT
+	 bpcwqWcUehCjH/pmnFLrsh/vkn19xpllBzj3f++lbqUAXsHQROPtHGdDoK0WjfDLq2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z0ZrMya6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="w1/oQcW3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54630606A31A;
-	Thu, 10 Dec 2026 14:50:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E17606A339;
+	Thu, 10 Dec 2026 14:50:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z0ZrMya6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A590B1F0092B;
-	Thu, 10 Dec 2026 14:50:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w1/oQcW3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 757B41F00A11;
+	Thu, 10 Dec 2026 14:50:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914243;
-	bh=5+UHfaSCxmun3YrcPpEmOrs7rRFtjdi53ge3D2OjWuo=;
+	s=korg; t=1796914246;
+	bh=MZRbMMet8YUpeLOIswVzS3jE5V8zpy+Gpnu6I2ho088=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z0ZrMya64tm6gRTcO+CwrqedDCdtW1UeqRw+GmJHyqjwaDUI6AC0iivyKMjEkBQjh
-	 +I6umkPDIxvh9AuR6JxUwn7M8ZrfnY+j+b3yYbpSgfh54dtSHR+QA1ypDmSSnVhvmr
-	 xiJZ726A8XICqBfyc9KN9XgpB4boArGAlOJIcI74=
+	b=w1/oQcW3vIF0OnwfGEavhaXkKKTGOppdmeOxLuDg/2dvclJ4XCFcyDTGmtNIDIMqp
+	 cQnFYFtx0F4X45JfQXw8Y8z3ch5WfDwofobVanf/rZYHs9nTG81Sd9+hFgC0FUiUA9
+	 qST+rt45R2lJZu2i07XhT4QIEk9jDDy83mz5N/sg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 6.12 181/592] lsm: put the copy up creds when an LSM hook fails
-Date: Thu, 10 Dec 2026 14:34:12 +0100
-Message-ID: <20261210134037.083066115@linuxfoundation.org>
+	Michal Dzik <michal.dzik@streamunlimited.com>,
+	Simon Mikuda <simon.mikuda@streamunlimited.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 199/592] Bluetooth: hci_sync: Dont make a periodic advertising set connectable
+Date: Thu, 10 Dec 2026 14:34:30 +0100
+Message-ID: <20261210134037.543235607@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,72 +69,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Michal Dzik <michal.dzik@streamunlimited.com>
 
-commit 1868b4bac64325bf0059bd141d0185c0de5469c7 upstream.
+[ Upstream commit 592031ccf61e07ffbaae4c3d477f1ec9773b6909 ]
 
-security_inode_copy_up() leaks a struct cred when one LSM allocates new
-creds for an overlayfs copy up and a later LSM then denies the copy up.
-One such pair is SELinux and a BPF LSM program that denies
-inode_copy_up. Enabling both LSMs and loading the program requires
-root. After that, each denied copy up leaks one struct cred, no matter
-which user triggers it.
+An advertising instance without MGMT_ADV_FLAG_CONNECTABLE follows the
+global connectable setting, and so does the instance of a broadcast
+source, which create_big_sync() starts with no flag but
+MGMT_ADV_FLAG_SEC_2M. Whenever the adapter is connectable, e.g. while it
+is discoverable, the set is configured as connectable extended
+advertising, and the controller rejects enabling periodic advertising on
+it with Command Disallowed ([Vol 4] Part E, Section 7.8.63), so the
+broadcast source fails to start:
 
-The hook calls each enabled LSM in turn. SELinux or Smack allocates the
-creds and returns them through a pointer argument of the hook. A later
-LSM can still return an error, and the hook then returns that error with
-the creds still allocated. Its kernel-doc does not say that the caller
-owns them on error, and the only caller, overlayfs, does not put them.
+  Bluetooth: hci0: Opcode 0x2040 failed: -16
+  Bluetooth: hci0: Unable to create BIG: -16
 
-Reproduced with SELinux and such a BPF LSM program: 36000 failed opens
-and chmods by an unprivileged user on an overlayfs mount left 36000
-struct cred objects allocated, which kmemleak reported.
+Don't let the global connectable setting make an instance with periodic
+advertising connectable.
 
-Fix this by putting the creds in security_inode_copy_up() when the hook
-fails, so the caller gets either creds that it owns or none.
-
-Cc: stable@vger.kernel.org
-Fixes: d8ad8b496184 ("security, overlayfs: provide copy up security hook for unioned files")
-Signed-off-by: Chris Mason <mason@kernel.org>
-[amir: put the creds in security_inode_copy_up() instead of in overlayfs]
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: eca0ae4aea66 ("Bluetooth: Add initial implementation of BIS connections")
+Signed-off-by: Michal Dzik <michal.dzik@streamunlimited.com>
+Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- security/security.c |   14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ net/bluetooth/hci_sync.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/security/security.c
-+++ b/security/security.c
-@@ -2773,18 +2773,26 @@ void security_inode_getsecid(struct inod
- /**
-  * security_inode_copy_up() - Create new creds for an overlayfs copy-up op
-  * @src: union dentry of copy-up file
-- * @new: newly created creds
-+ * @new: newly created creds, must point to NULL on entry
-  *
-  * A file is about to be copied up from lower layer to upper layer of overlay
-  * filesystem. Security module can prepare a set of new creds and modify as
-  * need be and return new creds. Caller will switch to new creds temporarily to
-  * create new file and release newly allocated creds.
-  *
-- * Return: Returns 0 on success or a negative error code on error.
-+ * Return: Returns 0 on success or a negative error code on error, in which
-+ *         case @new is left pointing to NULL.
-  */
- int security_inode_copy_up(struct dentry *src, struct cred **new)
- {
--	return call_int_hook(inode_copy_up, src, new);
-+	int rc = call_int_hook(inode_copy_up, src, new);
-+
-+	/* An earlier LSM may have prepared creds before a later one failed */
-+	if (unlikely(rc < 0) && *new) {
-+		put_cred(*new);
-+		*new = NULL;
-+	}
-+	return rc;
- }
- EXPORT_SYMBOL(security_inode_copy_up);
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index e99c2712a794d..54e1abad5b451 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -1492,10 +1492,12 @@ int hci_setup_ext_adv_instance_sync(struct hci_dev *hdev, u8 instance)
+ 	flags = hci_adv_instance_flags(hdev, instance);
  
+ 	/* If the "connectable" instance flag was not set, then choose between
+-	 * ADV_IND and ADV_NONCONN_IND based on the global connectable setting.
++	 * ADV_IND and ADV_NONCONN_IND based on the global connectable setting,
++	 * unless the instance carries periodic advertising, which can only be
++	 * enabled on a non-connectable advertising set.
+ 	 */
+ 	connectable = (flags & MGMT_ADV_FLAG_CONNECTABLE) ||
+-		      mgmt_get_connectable(hdev);
++		      (mgmt_get_connectable(hdev) && !(adv && adv->periodic));
+ 
+ 	if (!is_advertising_allowed(hdev, connectable)) {
+ 		if (instance)
+-- 
+2.53.0
+
 
 
