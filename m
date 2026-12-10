@@ -1,60 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796914700;
-	b=ykdMIiLC0e4zVp7kUWcectLVolfvuBY5dRrtOcoXYydx3Xv4T299s6fJ6LwKm0zfWa1M
-	 GnNKbF5PjOIkcHYVSLmffPqiW89/1ZTQ6ZqhA8ahKUtHHXnW3LsNGwtKI5P9Qwzauee2f
-	 LbHrOf5TgZp/CVsExeNfT6EqtHcEWbOFB7l5Srjtax1w8GSqtGzMTHRjk2/AwnZZNOpWd
-	 XjqY2n5og3kGostHPiEXtcGQr299LZZ9IuHcln1VIm38SRzKoo9SuxpWR0VFb2dh2CMw+
-	 Og98RTmdfD15gNKfSccJ/Odj/lQN8FfG6Uij7dKzNnHJDqLCbbWAjpXtEKFXAJptd3Q==
+	b=cZVFHfMrFnTxUmxYFgHBVBBU+GdS5GCIu4E33NJqYfxNsVBhVrqGkD1Ga25Tq14oraMS
+	 2mklplLTkVoY1cg2I3m230BHFL3NKJH03C+mkHTAaPHxZrfPmH1hvdxf5kX+nh8OXYqn+
+	 4EuXm9Y4MNsV3JkPJg4YN8a0dLccE6eB8bxPqrd8KntcZKe23TMAL3Ns5dtS8B24K3uAk
+	 TDTJA8lPJdlsWb5TNBkfJYMFJWrqO9DXM/yS19t7o3T3hJvkR9ncBpXxcEiq7tYFvuG0u
+	 J5/qfJG9K2m+6fIHcmrLvB22p4EcoXeQymXRrbtOv7G0ARzIyin6IQCVm+CxbNcTNqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796914700;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rCUpxGZVtfpf7mvf9oROXOGtiCX+FSWZzw075acCNwg=;
-	b=wWsygVCPXcgtMhDJuSxtrQjZDNm8rIEWtQ52gK6KSYU1Pm0oZYRruPj7GOtsmeUyuNpK
-	 w5qcue/rS9OlPZJW5cNw6dKj4FIOOYAzk0wIbxxoeuqahjFHoRtPVf9/eYIyFbxO33fHx
-	 KQqys4KP7NHkDOTH/p5PHIgHFlCgA0rU+TswWPQkI3kQkpViXQEhcqDHvJwRkn9CT0RfN
-	 bPYl9FsjvJlVlcvofqTUuW3fXMLzqInx+9K7bV1fUB3JG+Ub0dmwdwhqf6ZVFBP+T1cBT
-	 KfQuo6iLNcJhq43CHyfgllSw0DpWCmSuDmWYW6A38C3rmAIaCtNxf9LW0SB+l+3qT5g==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Wis8kvuML9RgJmq1rMiokRZp38/ILTSGZy9WnVH+aZ4=;
+	b=gz4NwUR/phkuNAqCcPKFuI+9WmogmEhLxrVkQQFXyScBCl5UAuQszPlmlaD5B1dFvkdR
+	 icp2WNIUtJPmxjqXMcv39qcdXJlMZwOPHF8MrfiO7XPdWu0lQD7gwC8SbPhEj12NhYHwO
+	 fSOMj7wL/zq2enY5a7EesTSJNjLTC4fBy4LVtptj8d4FeXkBq7JzZPOmKko2kiNYUe52C
+	 JvQPHq0kK5DFWHJuljqYBivOU0r923DWOtl6AIPC5xOjOh9BJZYDhBpBws0+qGtZe7F0D
+	 AgTBIDf412QMKtDHFFS9eIm/j1lmNFCiYaWBZbGhJQx20XaWVKiyvgNDtycn0LV4zLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XzYorbv3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwE+BdYP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12291606A329;
-	Thu, 10 Dec 2026 14:58:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5516F606A686;
+	Thu, 10 Dec 2026 14:58:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XzYorbv3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B65A1F00A11;
-	Thu, 10 Dec 2026 14:58:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914699;
-	bh=rCUpxGZVtfpf7mvf9oROXOGtiCX+FSWZzw075acCNwg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XzYorbv3LEmU7PrnYaeqp0RSwVsE3uJ/guZVzWzTP/Gg8mfGsMgUGGd5brM7Z4ZhB
-	 qYvTVbYCPfud3VJb/RCqWqrx1mk++FtX980P8YzL0fMdhN2B1EOvwa4jA19iZjy/tO
-	 0WDd5gQwra8V1WuSYsVCpCbXYfyPK5wEcWpSak1w=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Michael Walle <mwalle@kernel.org>,
-	Long Zhao <longzhao@ambarella.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 362/592] gpio: regmap: free the irqchip if adding the irq domain fails
-Date: Thu, 10 Dec 2026 14:37:13 +0100
-Message-ID: <20261210134041.539979395@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwE+BdYP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B7A31F00A20;
+	Thu, 10 Dec 2026 14:58:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914700;
+	bh=Wis8kvuML9RgJmq1rMiokRZp38/ILTSGZy9WnVH+aZ4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OwE+BdYPFHFGuysXQqAk+4j29BZwZMM6Q2soIVxG//1Bl8EI9Y9Cij8aaWLqPpUyr
+	 IyNTpB8HxZz8NxwLXFnf8tPXUb05ECioIxut8e0Lzkbbjzjeq77il3VlBF7E6u7z9p
+	 frVQ8HuynW40zUO2EfN/hOK40XImPhELmVVEIQNfwj3hMx8D9ym29qDL2JAecSkfsy
+	 uXS+jwKff9tY8MBEhPqyYKtt3cG85S2tJ4in5u3X8U3Mr9iyzeLfyVnmIw6F+9aU2x
+	 1YYdWy0qW06G2InuDJVd08TpsuhUGl1emeCowg6iSHjp3EEp3dXsTW2OPV9c9x62rC
+	 xEtIBnqiK+o9A==
+Date: Thu, 10 Dec 2026 15:58:14 +0100
+From: Niklas Cassel <cassel@kernel.org>
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Wilfred Mallawa <wilfred.mallawa@wdc.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	James Le Cuirot <chewi@gentoo.org>, stable@vger.kernel.org,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt before
+ unmasking it
+Message-ID: <axq-Bmjwd61Qsbfw@ryzen>
+References: <20261123121217.1107902-2-cassel@kernel.org>
+ <20261209172221.GA1661827@bhelgaas>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,55 +68,32 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209172221.GA1661827@bhelgaas>
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+Hello Bjorn,
 
-------------------
+On Wed, Dec 09, 2026 at 11:22:21AM -0600, Bjorn Helgaas wrote:
+> On Mon, Nov 23, 2026 at 01:12:17PM +0100, Niklas Cassel wrote:
 
-From: Long Zhao <longzhao@ambarella.com>
+(snip)
 
-[ Upstream commit 80415a6ff295b03dab98ef55598c72be66945d82 ]
+> Applied to pci/for-linus for v7.4, thank you!
+> 
+> b376b3ff9cb0 appeared in v7.3-rc1 on August 30.  I guess there's not
+> much testing of this platform.
 
-gpio_regmap_register() creates a regmap irqchip and then calls
-gpiochip_irqchip_add_domain(). If that call fails, the error path
-only removes the gpiochip, so the irqchip and its domain leak.
+The problem was reported:
+https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60b.camel@gentoo.org/
 
-Free the irqchip there when this function allocated it. An external
-irq domain is not affected: irq_chip_data stays NULL and the caller
-owns that domain.
+on a Quartz64 Model B, which uses the RK3566 SoC with a PCIe 2.0 x1 PHY.
 
-Fixes: 553b75d4bfe9 ("gpio: regmap: Allow to allocate regmap-irq device")
-Cc: Michael Walle <mwalle@kernel.org>
-Signed-off-by: Long Zhao <longzhao@ambarella.com>
-Reviewed-by: Michael Walle <mwalle@kernel.org>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261103-gpio-regmap-irqchip-leak-v1-1-d038a20840f7@ambarella.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Placed the unchanged upstream block immediately before err_free_bitmap because there is only one bitmap cleanup label. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/gpio/gpio-regmap.c | 5 +++++
- 1 file changed, 5 insertions(+)
+This is different from e.g. the popular ROCK 5B board which uses the
+RK3588 SoC with a PCIe 3.0 x4 PHY.
 
-diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
-index 0eee7fca39df8..2801bcf91fb97 100644
---- a/drivers/gpio/gpio-regmap.c
-+++ b/drivers/gpio/gpio-regmap.c
-@@ -327,6 +327,11 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
- 
- err_remove_gpiochip:
- 	gpiochip_remove(chip);
-+
-+#ifdef CONFIG_REGMAP_IRQ
-+	if (gpio->irq_chip_data)
-+		regmap_del_irq_chip(gpio->regmap_irq_line, gpio->irq_chip_data);
-+#endif
- err_free_bitmap:
- 	bitmap_free(gpio->fixed_direction_output);
- err_free_gpio:
--- 
-2.53.0
+For some reason, the problem was only seen on the Quartz64 Model B.
 
 
-
+Kind regards,
+Niklas
