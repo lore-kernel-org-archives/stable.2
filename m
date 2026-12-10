@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946238;
-	b=aZeIWkHCSextM98ovhwRQjlA3NedvHX2hn1od8BOW2M/GieW3nXuLvSdgaovwUZalM9T
-	 nFvcrcyqRKFzAcGgiUmEWoPLgfQqdwroSBlQpyxZex3SDISiw/torth9uAXOhelrsoe3p
-	 OK2taOZC3YGcxWf4Sx8eRGk86NYEh0BLP1xlhDvQqpq8FDFrBQw0ob/bQoPdZKGBHj5If
-	 Agy3ECq88gvtOGMEOrTXc6BpH/onl5wYpogewgekJduXHE/vcx7vCl6FRfTxFU6giulgK
-	 fXQ1Mu/3Dr0gN1TKg7by8n3JGklONIgimKtMFVjFMOtEtTAbMLUTw+E6piK/knFtNeQ==
+	t=1796946267;
+	b=DvlJKsMPeSVYLh3KzH0wve1NgiiQJOL4zRsP4bETsp0ZkKvTLRqpyKYWtozeHYoSKNj1
+	 QoyTJ8ngDPNAaXCl6QoVe7X7VNVLgV9+F4u8hqlaJeFAlcBLlavNfdyX/SfRKCGHlcdlZ
+	 VZy220DwoumvO5f9NPA5ZlASK4rQ7pjCZ6GjW292ribbDorH2EJVpoEQBOXCWHtK0Mx7S
+	 DV6cr1H49EgRNf086r0xps3jCXHU565nojmyBq/qd3BVmbCdNFgZ4p/iSisq4yzeXAO1V
+	 UVwS+MT4LjNIqmiKRxiqVNtEGlPEHku8Hpkaoo7KB3bD9CebHyd4GEVV6QgmckOBbrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946267;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=SnJSQfI6wnY/khZagq+Q5K1u1ZhmIcaxqEwhCBIMdSE=;
-	b=dFqREvMI0AqEfsEWJoU87gfBI5kDVotAkjK/ALPrtRovdq7wo7YKcTwM9MDz8GLxZqQc
-	 tIOjE3UdxRrA3SkRuICpW4vH/EUTSTWTZ0eDeJW4b8IhOagaSlUeONQVBTSf8P/6GTPFB
-	 GGQ8x0PF3bt9CEZgffQRBQuVuoC+v776rAv2Q2TJiU5Gu71z0FiDz0uuK5tn2sDU+mya4
-	 EWWj3vyT2zr0pzeNe1TEqCfeiDyTOrQFxmbhG8g6cJ2d/f/hUxTzClLRpmewfVeFah4Aj
-	 9elnRe3lme+KIHLs+QWw6T9AyqulGuSG3A9o7PYqrmaRZCX9kVRes4hDKqdxdMcR7Mw==
+	bh=vu2UQjjD12hKkS3dgt/Kd9Zvj9xJgbJSYAgQN8Q9sIc=;
+	b=F/JiCpocJ44nHAQTN3KfO11uF/V5zsHRcds0tZ7v7dOBLCyxm9iPEkk4lyIfrUZXjHdR
+	 tGrZzUW9Xi5uK7lnm0AZg9q3UUEy4f+u0sA6Wyerx0ZprbOkYjBuUY4ImQgU+ViOANftD
+	 ogaCQDs071u5W6D7IgCz00P5yPAcfOaMuwuaF5EhEcomD0oVmyac5WXJ4k1V9nVRX4le2
+	 tToSN4iYpLcdpzam288vRf8oDsVvWgMgOwYeDQ+26GyImQe3w3vOTxm81nKpBtt3wkYjT
+	 9hc3vqaaNngVlN6CcrqA9Nl4UaVzAt8TXgJm81jX21rRjVJLp6Jb9IbOp9o5fS/351g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Bz1EOo2S;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aSmGVjVx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B58D606A31D;
-	Thu, 10 Dec 2026 23:43:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28A14606A31A;
+	Thu, 10 Dec 2026 23:44:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Bz1EOo2S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566751F00936;
-	Thu, 10 Dec 2026 23:43:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aSmGVjVx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E68691F00936;
+	Thu, 10 Dec 2026 23:44:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946238;
-	bh=SnJSQfI6wnY/khZagq+Q5K1u1ZhmIcaxqEwhCBIMdSE=;
+	d=linux-foundation.org; s=korg; t=1796946267;
+	bh=vu2UQjjD12hKkS3dgt/Kd9Zvj9xJgbJSYAgQN8Q9sIc=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Bz1EOo2SYuAHTJBCEmhQGIDgzv5qJRGdf4DmWzrGGIChNkdvINAyqNtcSIXfq4ga1
-	 ZR/YEOaRenF6CGsc88kpdzfTGRBXbPyvjQXUJvRQW9sdb18nQGYi7bklVHPgKkadFR
-	 +sloyO745IfAjPPP/eZuk4GCPisOb40ikMlrllhE=
-Date: Thu, 10 Dec 2026 15:43:57 -0800
-To: mm-commits@vger.kernel.org,
-	syzbot+487e39304129321dd253@syzkaller.appspotmail.com,stable@vger.kernel.org,
-	mark@fasheh.com,jlbec@evilplan.org,heming.zhao@suse.com,firefly0158@163.com,
-	joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
+	b=aSmGVjVx/3la3VfWWFbkzL+o9VBEJNis45MOaeb9UFKTQtgnyIEmmyNpYYv/15ffy
+	 st8XcdlmlrXtnIzei993cqBUUza80u4UmyRloP/rtOuCEj3eA+RRGbLDCi6DAenxND
+	 BKL9wUiPSR9GpONLGMy7uOngW8N+GgZLDe/sH98I=
+Date: Thu, 10 Dec 2026 15:44:26 -0800
+To: mm-commits@vger.kernel.org,zohar@us.ibm.com,stable@vger.kernel.org,
+	nicstange@gmail.com,karthik@pereq.eu,herbert@gondor.apana.org.au,
+	ebiggers@kernel.org,dmitry.kasatkin@gmail.com,clement@cryspen.com,
+	dan@pereq.eu,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125025505.343454-1-joseph.qi@linux.alibaba.com>
-References: <20261125025505.343454-1-joseph.qi@linux.alibaba.com>
-Subject: [merged mm-nonmm-stable] ocfs2-dont-bug_on-when-a-group-extend-leaves-too-few-free-bits.patch removed from -mm tree
-Message-Id: <20261210234358.566751F00936@smtp.kernel.org>
+In-Reply-To: <20261202-digsig_send-v1-1-2797f094dac3@pereq.eu>
+References: <20261202-digsig_send-v1-1-2797f094dac3@pereq.eu>
+Subject: [merged mm-nonmm-stable] lib-digsig-fix-error-pointer-dereference-in-digsig_verify_rsa.patch removed from -mm tree
+Message-Id: <20261210234426.E68691F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,88 +57,64 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ocfs2: don't BUG_ON when a group extend leaves too few free bits
+     Subject: lib/digsig: fix error pointer dereference in digsig_verify_rsa()
 has been removed from the -mm tree.  Its filename was
-     ocfs2-dont-bug_on-when-a-group-extend-leaves-too-few-free-bits.patch
+     lib-digsig-fix-error-pointer-dereference-in-digsig_verify_rsa.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: ocfs2: don't BUG_ON when a group extend leaves too few free bits
-Date: Wed, 25 Nov 2026 10:55:03 +0800
+From: Dan Carpenter <dan@pereq.eu>
+Subject: lib/digsig: fix error pointer dereference in digsig_verify_rsa()
+Date: Wed, 02 Dec 2026 15:20:28 +0300
 
-ocfs2_reserve_suballoc_bits() extends a metadata chain allocator by
-one block group when it holds fewer free bits than the caller wants,
-then asserts that the extend satisfied the request.
+Patch series "lib/digsig: fix some bugs in digsig".
 
-That assertion trusts the on-disk allocator geometry.  With
-id2.i_chain.cl_cpg and cl_bpc both set to 1, ocfs2_bits_per_group()
-returns 1, so the only bit of the new group is consumed by its own
-descriptor and ocfs2_block_group_fill() leaves bg_free_bits_count at
-0.  The extend then adds 1 to both i_total and i_used, free_bits
-stays 0, and BUG_ON(bits_wanted > i_total - i_used) fires on a plain
-open(O_CREAT):
+Pereq is doing formal verification work.  These are some bugs we found.
 
-    ocfs2_reserve_suballoc_bits
-    ocfs2_reserve_new_metadata_blocks
-    ocfs2_mknod
-    ocfs2_create
-    path_openat
+* Dereferencing an error pointer on the error path
+* Not implementing the RFC correctly
+* Allowing garbage bytes after a signature
 
-The reservation runs before ocfs2_start_trans(), so no transaction is
-open and no dquot is charged when it fires.
+Fixing the last two bugs is just about correctness and they don't
+actually affect real life.
 
-Report the volume as errored instead, the way the missing
-OCFS2_CHAIN_FL check just above already does.  The status is not
--ENOSPC, so callers propagate it rather than falling back to stealing
-from another slot.  No new unwind is needed: ac->ac_bh is not set yet
-on this path, so the bail label only releases the local bh, and the
-allocation context is freed by the callers' existing error paths.
-ocfs2_block_group_alloc() has already committed its own transaction,
-so the degenerate group stays on disk - which is what every other
-ocfs2_error() corruption path leaves behind.
 
-Link: https://patch.msgid.link/20261125025505.343454-1-joseph.qi@linux.alibaba.com
-Fixes: ccd979bdbce9 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+This patch (of 3):
+
+This error path calls mpi_free() with an error pointer which will
+crash.  Set the "in" pointer to a NULL instead.
+
+Link: https://lore.kernel.org/20261202-digsig_send-v1-0-2797f094dac3@pereq.eu
+Link: https://patch.msgid.link/20261202-digsig_send-v1-1-2797f094dac3@pereq.eu
+Fixes: 03cdfaad491e ("lib/mpi: mpi_read_from_buffer(): return error code")
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: <syzbot+487e39304129321dd253@syzkaller.appspotmail.com>
-Cc: CJ <firefly0158@163.com>
-Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: Nicolai Stange <nicstange@gmail.com>
+Cc: Mimi Zohar <zohar@us.ibm.com>
+Cc: Karthik Bhargavan <karthik@pereq.eu>
+Cc: Clément Blaudeau <clement@cryspen.com>
+Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
 Cc: <stable@vger.kernel.org>
 
- fs/ocfs2/suballoc.c |   14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ lib/digsig.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/fs/ocfs2/suballoc.c~ocfs2-dont-bug_on-when-a-group-extend-leaves-too-few-free-bits
-+++ a/fs/ocfs2/suballoc.c
-@@ -957,10 +957,16 @@ static int ocfs2_reserve_suballoc_bits(s
- 		}
- 		atomic_inc(&osb->alloc_stats.bg_extends);
- 
--		/* You should never ask for this much metadata */
--		BUG_ON(bits_wanted >
--		       (le32_to_cpu(fe->id1.bitmap1.i_total)
--			- le32_to_cpu(fe->id1.bitmap1.i_used)));
-+		/* Corrupt geometry can extend by a group with no usable bits. */
-+		free_bits = le32_to_cpu(fe->id1.bitmap1.i_total) -
-+			le32_to_cpu(fe->id1.bitmap1.i_used);
-+		if (bits_wanted > free_bits) {
-+			status = ocfs2_error(alloc_inode->i_sb,
-+					     "Invalid chain allocator %llu: %u free bits after group extend, %u wanted\n",
-+					     (unsigned long long)le64_to_cpu(fe->i_blkno),
-+					     free_bits, bits_wanted);
-+			goto bail;
-+		}
+--- a/lib/digsig.c~lib-digsig-fix-error-pointer-dereference-in-digsig_verify_rsa
++++ a/lib/digsig.c
+@@ -131,6 +131,7 @@ static int digsig_verify_rsa(struct key
+ 	in = mpi_read_from_buffer(sig, &nret);
+ 	if (IS_ERR(in)) {
+ 		err = PTR_ERR(in);
++		in = NULL;
+ 		goto err;
  	}
  
- 	get_bh(bh);
 _
 
-Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
+Patches currently in -mm which might be from dan@pereq.eu are
 
 
