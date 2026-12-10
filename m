@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910508;
-	b=nCxbFcogSZAfDyNsLh/nW8U5SDAv3G1VWdZF97v7P8IJbwNSq/CnLLBdn7nAlfeD1pUL
-	 bjoWrh6A3ym1Mt7Q3kmeZZwZlVy4eKGRcCFZUZp6eCJMElRgJpKRwAGG7n3j5wVzp3+QV
-	 77XywNbOKZ57cioJBcBaKHUB14hmfXvasFBGJmbs3ttsUuaQ8JptXOX2mpQy347ihdUpe
-	 8S9KmkBl12xc17sV2+61qQGeBeKicIe9ymRBsa5CoJ0mrS0eG8iN65HcGCH7wg+DxYGxO
-	 9/yrblR4qlRAUzCi6x2oVPV24yZrWdI32iIXmG2eZ3aQRSxkMTE4PuKiXWCdrwqQJBw==
+	t=1796910511;
+	b=3u4wCCGCVbskDTyQf/L0m9W40HSxYzYmtKT1r5phm5FfQ0HzWl1lXr2UnnSzOQDWcRx6
+	 mWZOZHgvaFrGsKr8CSKnlDVpYcAfLsqxgm2uLLT67h/Foulr1EOzBbMjhDdy/je4uCMIp
+	 J45oc7lF4pt05X/Nh/sgFbVLOyPMlEWK616jIEAob8LAnEoOXa+pZfGj9N2IlwLdIzyM5
+	 jMo4hP1jImsdUZGIdHZw12/1juWJ40nFoKdOEBFDhrxopd+J6zDee9VsFX5Emw27JD+vp
+	 rM/UQ0wKH8qUwMpq9zHm16MZwTTFVScRZtWodeW8t5pdYtCKU0/DRNOua+jRMgA6GVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910511;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ig383HMVOJXHR87fP4QY3NOOL+EHXY9KYVEt+zuvnQo=;
-	b=geGDF3U2DVEO2FM9Pfxs+P2Ev582PZzlrNHWcCJ3ZulxPSO9EQYxvU2X+T5Yj6Lnh/Df
-	 rjCk6HXkPvmeeTRnToo7phsjnVQxD5MO9EznRUV+r+VgE2J/ZHWPqxJ08cWf7t+3AYiQi
-	 JQlSEhdSO8Mu8/ybF0U1Dgvnz7Za9bh/BPweM3JkN600TNqU31V3aD0ELbz/TJdbF6yIc
-	 hDetv0Z8qHx0PjWZVOPwhfjw1RUlHfg+zvf+II5o+g4YwhcU3gBWW0FB2ngbbPn1kZXZ5
-	 5KLVa8O6uGseAFKiHqXsQE+LGkfM4m1sh7IC5G++ZJcreM+pF2TQPNLBKa05EM8w/bQ==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BL5D0/WZj458TeySRRvwYKCKYmYadIX33pN5AAYyjoY=;
+	b=W2oiUo0pb2eYkokXjAppoCBAi2Wumf3uH0l2c67STmsfjL3NKfAj/i/OOTd5W5VaVVHL
+	 1SzgdN/BrKUGVeQtRvYFSItUt0JM/wG55CJS1t9UMXhfAXUTKovYiBP/0X+566bBgZ/PW
+	 bC0Ag10E3+zehK72/xqS0gdj1Os9uHYHRl/t/jCJdd6ojdT+Rt5A8Klf98EXNq7TFSwKZ
+	 Xy4wo1NIk6d809mUD/SPXa4Ys1fvVHAkL8h0MJY7DfZEJZ1bCsDr4SIdjb4wAOxDXgMIp
+	 SdSEgGw7S0ZRi5sdhaHxzCfQeM0xsfIC/2sT95ws2Veb8FKS+qX5hKfQRJAv1NFYasg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7B25yAw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wcG/CnLz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8750606A31A;
-	Thu, 10 Dec 2026 13:48:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38DD606A327;
+	Thu, 10 Dec 2026 13:48:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7B25yAw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B87551F00A04;
-	Thu, 10 Dec 2026 13:48:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796910508;
-	bh=ig383HMVOJXHR87fP4QY3NOOL+EHXY9KYVEt+zuvnQo=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wcG/CnLz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38BCF1F00A10;
+	Thu, 10 Dec 2026 13:48:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796910510;
+	bh=BL5D0/WZj458TeySRRvwYKCKYmYadIX33pN5AAYyjoY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H7B25yAwYaDye8vVDCJ3yko7mtD+HD//H/Xcc0g4zWRYdIClPTMB/aJ0EHUVkWKy4
-	 Op1MWRChaZ5vp3qnElrKnLR33Dn8M+8Fjhz0YXMHOFC6X+SHRhk6cOJvLn7JkrtfEj
-	 4kEDXBU3pEVnvDYQAYX/NdTfve1nwuP2WzvJ7KTiO8hnpvJ4DpSf2r25sNZtSsXCDx
-	 GUrimFNvIWimwpHCDQqo2O8zK64UydnyTiGbVE0SwVzQ+fpFu19NyW+B1Z4AyV+603
-	 7e54YEmV7+Vgvw901e0Sclp/JRvBEAqNfiPPu03l1B864S7oHgoSe5eMxHE8Qbp+ma
-	 tu3kb/ejkzxNA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Patrick Delaunay <patrick.delaunay@foss.st.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Etienne Carriere <etienne.carriere@linaro.org>,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 9/9] nvmem: stm32: Avoid OP-TEE session leak on unaligned writes
-Date: Thu, 10 Dec 2026 13:46:29 +0000
-Message-ID: <20261210134717.2443039-10-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210134717.2443039-1-lee@kernel.org>
-References: <20261210134717.2443039-1-lee@kernel.org>
+	b=wcG/CnLzZbW/9ZXrxPMXvZF6/ZBO9zd9L78qIzHSZ8im5debXG4DSj13C6/klrZu0
+	 0vvhhkP+Q7abuOQElxV84SRIK9qI9agmvqYuXRXlj5DYQzm21DyGVa0Adm+jYziHwo
+	 ph4VTIJPEuQgh+cUgckeKBC90TTgMueSAh1M3SDo=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Sergio Lopez <slp@redhat.com>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+Subject: [PATCH 7.3 138/509] vsock/vmci: reject datagram binds in local network namespaces
+Date: Thu, 10 Dec 2026 14:34:45 +0100
+Message-ID: <20261210134027.027332278@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+References: <20261210134023.226654407@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,49 +64,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-stm32_bsec_optee_ta_write() opens a TEE session via
-stm32_bsec_ta_open_session() before validating that offset and bytes
-are 4-byte aligned.  Because the parent NVMEM device registers with
-word_size and stride set to 1, an unaligned write reaches this function
-and returns -EINVAL directly without closing the opened TEE session.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-Validate offset and bytes alignment before opening the OP-TEE session.
+------------------
 
-Fixes: 6a0bc3522e74 ("nvmem: stm32: add OP-TEE support for STM32MP13x")
-Closes: https://sashiko.dev/#/bug/linux-b95e4408-6d2d-4b55-a422-f96cba011647
+From: Sergio Lopez <slp@redhat.com>
+
+commit 00f445721c7f0e48aaff9813cfe1c065c6eb3b71 upstream.
+
+VMCI already rejects datagram sends from local network namespaces, but a
+datagram bind still creates a receive handle in VMCI's global port space.
+A VMCI sender outside the namespace can therefore deliver to the local
+socket. Its handle also prevents a global-namespace socket from binding
+the same port.
+
+Reject VMCI datagram binds in local namespaces. No namespace-local
+datagram transport exists, so EOPNOTSUPP reflects the available receive
+paths. The receive callback also rejects any local-mode socket as a
+defensive check.
+
+In a KASAN/lockdep QEMU guest, a reproducer observed cross-namespace
+delivery and the global port collision before the fix. After the fix,
+local bind returns EOPNOTSUPP, the global bind succeeds, and a global
+VMCI datagram still reaches the global socket.
+
+Fixes: eafb64f40ca4 ("vsock: add netns to vsock core")
 Cc: stable@vger.kernel.org
-Reviewed-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://lore.kernel.org/all/sashiko-outbox-212907@kernel.org/
+Signed-off-by: Sergio Lopez <slp@redhat.com>
+Acked-by: Bobby Eshleman <bobbyeshleman@meta.com>
+Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
+ net/vmw_vsock/vmci_transport.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-v1 => v2:
- - Collect Reviewed-by tag from Patrick Delaunay
- drivers/nvmem/stm32-bsec-optee-ta.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/nvmem/stm32-bsec-optee-ta.c b/drivers/nvmem/stm32-bsec-optee-ta.c
-index f89ce791dd12..7ffeaa4258a1 100644
---- a/drivers/nvmem/stm32-bsec-optee-ta.c
-+++ b/drivers/nvmem/stm32-bsec-optee-ta.c
-@@ -211,14 +211,14 @@ int stm32_bsec_optee_ta_write(struct tee_context *ctx, unsigned int lower,
- 	int ret;
- 	u32 session_id;
+diff --git a/net/vmw_vsock/vmci_transport.c b/net/vmw_vsock/vmci_transport.c
+index 1f186e8f8364..282131544c42 100644
+--- a/net/vmw_vsock/vmci_transport.c
++++ b/net/vmw_vsock/vmci_transport.c
+@@ -627,6 +627,8 @@ static int vmci_transport_recv_dgram_cb(void *data, struct vmci_datagram *dg)
+ 	 * outside of the create and destruct socket functions.
+ 	 */
+ 	vsk = vsock_sk(sk);
++	if (!vsock_net_mode_global(vsk))
++		return VMCI_ERROR_NO_ACCESS;
+ 	if (!vmci_transport_allow_dgram(vsk, dg->src.context))
+ 		return VMCI_ERROR_NO_ACCESS;
  
--	ret = stm32_bsec_ta_open_session(ctx, &session_id);
--	if (ret)
--		return ret;
--
- 	/* Allow only writing complete 32-bits aligned words */
- 	if ((bytes % 4) || (offset % 4))
- 		return -EINVAL;
+@@ -1697,6 +1699,10 @@ static int vmci_transport_dgram_bind(struct vsock_sock *vsk,
+ 	u32 flags;
+ 	int err;
  
-+	ret = stm32_bsec_ta_open_session(ctx, &session_id);
-+	if (ret)
-+		return ret;
++	/* VMCI handles are global and cannot serve local namespaces. */
++	if (!vsock_net_mode_global(vsk))
++		return -EOPNOTSUPP;
 +
- 	memset(&arg, 0, sizeof(arg));
- 	memset(&param, 0, sizeof(param));
- 
+ 	/* VMCI will select a resource ID for us if we provide
+ 	 * VMCI_INVALID_ID.
+ 	 */
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.56.1
+
+
 
