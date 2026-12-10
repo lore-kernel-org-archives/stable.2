@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896596;
-	b=njWFLqDNUahEWbBTWszmMaGBPlpfdws+3gtEcG6nzEA0HNWWqrEQrLNnXEhKzStb9FKK
-	 21dMHmvD7KxokzUTr9zrifA9tfZzinU3ntlirNuoXZDR/Z+4/liJ8v2l4NV3HUOnvBX+w
-	 /YVF/ucOZH2CNZe9N5HH0jHJZYi7QYK9xEp6Y7oiy3EKbfvfWn0D1TyKu1czlkMJsBkll
-	 jXzNMBbEwXH1LKx84vzQiWV2Gs65X1K+7a9UDyzWxf0BRc61UiV28KcIb4XpJhc06JDDZ
-	 nP78hmsvD6mEOq3Uy67OFEAZpm17U0RwpR62t152EmS/+zIKS9O27iNnRLNdMk1j73Q==
+	t=1796896599;
+	b=Ff6+S0QXX++PQ5dwvldVNlfKMQUARiI3aC/6WLn/iwAxXHdoZ9CXbLLyYoAzAnsbBrMQ
+	 G4ukpv26w1eYWSkJIklXDLH1rVMz3AsY9OFKkvDRmzyuvKpfwKe5gfONqSjwxeyA4+H95
+	 j6z4tHynCCPukzUyejgbmQrtrrbkw+OXQJvPWd2W3fOpnEbG9WqeAIC0nH5ZQFP3NWMrY
+	 NPjenkE1WlTCwYF+14uuIoyxDKetqbKGkMFRJKT/nBMmgsQg2LIHv6QjIJj4xS6Mi96Ok
+	 p7JfGC6/mAW31pI12NhwmClJxQ4ksxFpEwQOQRkS6iCZ+hGFHtl9ElMEWv7R5evKrEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896596;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896599;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=AFn4pQM/TC+V694L70CHFEOM0O+1cJZpbJe1sD6AIQ8=;
-	b=qv8G/UAoN2EqTeWhQVOhqhxaFehHJhwqs+Y62rLkjYB8lDl+Z3odVh9ziUmNQZ5JSov9
-	 G0DJkUbRPiFMfGhf5yj5wQM5rTfw1zIbzZa16vK0lX0gCsblilmZoOxmYUZGHpVIiSz4K
-	 KMmg38YZj1jVPyQGGFP5+YvCtnZ74s5eRRMl0bP1zd7v3emyn3oZR2lAKxpIInMjj55XW
-	 6kIfUo13U2QQ0CLGNW5Zr19pGckdBqjfb9xnFqdziLRSt6w1q2QRej6Gd/fI77bSEyvep
-	 a7N0/BqVg+YDbnAoLXCWDLnKJoaeJ05tFnRMR2BmC7zXnsB/w+koh/K81L61c1SOItQ==
+	bh=SWZZO8ftJ/3qpzfOZ+smvPWfR8HOLAEwgSEHi5AbHlM=;
+	b=GRSoo/wj7aNHT5wNvqbrRKreUoteQBeN3XIX1nFAOng1CtNTNK1zEtvXeX0Cw5El/Abz
+	 I84KjXVsE/pmfJeYBltt+E+OT4poKNBhb34GldKeZ5tFjJa9FdDVY6C8j/1WXQ0Afr+fX
+	 D7tJ3yld8BO9XGnLQXNzL19RGtt2dWwrI3CHsRMt3+6uSEURRicX/C7Q85iPZizxngo18
+	 QkehYS7DXGIqWdz7TpBrugN187Mjv1fUwCl8LoVe+PSoCublcZeBe/4Ljupbte0wJCKyM
+	 q5SXr8n1HYrlowmWx+eRoW5eCNq1GFhUP55OKqzmnwI8Hf6TKVnCl5bVL8s6/r8QgqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uFNJhyZS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IU5KGw5d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F99B606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:56:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68455606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:56:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uFNJhyZS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D18B31F0092B;
-	Thu, 10 Dec 2026 09:56:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IU5KGw5d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A79171F0092B;
+	Thu, 10 Dec 2026 09:56:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896596;
-	bh=AFn4pQM/TC+V694L70CHFEOM0O+1cJZpbJe1sD6AIQ8=;
+	s=korg; t=1796896599;
+	bh=SWZZO8ftJ/3qpzfOZ+smvPWfR8HOLAEwgSEHi5AbHlM=;
 	h=Subject:To:Cc:From:Date;
-	b=uFNJhyZSpamFr6EzrEZwUKDaptpMWm9smRxvhnaovhZV2Shxz7YSagvPp2yto5pRG
-	 NgllcHiXCmE1HO+3lw3b88yYoCu93oY25bwQsIfA48s8C0doQ/MuqVToxxPVN/e8tI
-	 Bd+W6BqUINJUUNKHBnayDU6Hd3tqicAXV4a0yLxM=
-Subject: FAILED: patch "[PATCH] ipv6: do not wait for a running gc in ip6_dst_gc()" failed to apply to 6.6-stable tree
+	b=IU5KGw5dSI7ur/KANAL5ITgk8tEALjWt9MArgWes/OwxlTDc8VSz7jpwd6hIv3YOk
+	 MKHHsvzGwJN6jaXLSmzHg8vb2LGgAlWTBzp3aNPKov0ssbI2POJDztRdSTQZQ8GnsQ
+	 FhkTGFGc07d//keBAbjE0mJc+tTTv2aHCBNeNoPA=
+Subject: FAILED: patch "[PATCH] ipv6: do not wait for a running gc in ip6_dst_gc()" failed to apply to 6.1-stable tree
 To: mason@kernel.org,dsahern@kernel.org,idosch@nvidia.com,stable@vger.kernel.org,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 10:56:23 +0100
-Message-ID: <2026121023-shuffle-tug-efe1@gregkh>
+Date: Thu, 10 Dec 2026 10:56:24 +0100
+Message-ID: <2026121024-unworn-reputably-27e2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 5584a17feee004afa77ffb0df938011d7239de87
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121023-shuffle-tug-efe1@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121024-unworn-reputably-27e2@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
