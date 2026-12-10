@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906347;
-	b=GhWcak5KIYi4PCJkz/v4KHbt+XxBaGrnOiTRgSJFOwzjmZqA+msMqQbG/p8Fni8EfpXN
-	 bf2CNu0pP76DrwKwLGN49FTLAEFG0/oYM78+47bfUe3sgp5drFSoB+yWiP0dBDZS8DGTg
-	 hMk3qploNfAmU7XT/FEFZSXy/6P1faFBJ4lwlXjlwTlcplt7mDyODdhf2fsEsZQ1cPKJk
-	 zYwgphL59KDx4MHOFUD+MpEBfU4nGjMKyeEAqZpB8k52i/+M+S4ad/x1tlEsQjWTBHCQV
-	 gybXuk65DY7HkZ1N4cnvIsq237+jLz3Ee7VkqVmPM/4taSG2RvfzFbNSRbg2w0zEIZA==
+	t=1796906353;
+	b=oGqMAvqhIIA/DhgdyYxeXpaG5h+dUy4e6C95Zd4mTM/lhPmOmjvbdCXV6iWxZcKAw/RE
+	 Xrvdt+O/5zzT143ZV8Ze/XCRNjQ0sstWmWJS4agjJwGLfSmcfdUW5PBVmx5x7lAcVeDCg
+	 OVXqZfQbFMuyeXxjhENRPH0ZBS8CLYrvxrAgHutIlE1BMxLb8OQcMysy1YrtTjvp2smOy
+	 p0II8haGpDhF3r9yPkOiXCqdH0IO4mQbC/XtnaLcMaLOe+dQG9hRFlRShqVBQCIyS+SRB
+	 Wa4QH1oJvm500enamhZBLs18pNtCl6O9Yx57hWo2Rmy5d4oWskw9nDCAWASKEllGIeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906353;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0Nuiq7/DihK0dGzpDe3rOc07ilb0ymZWl7+KandCxTE=;
-	b=k+reTpoHgc0DentYhjChtqI8ww3ux9gd7c5Z2wbh79u92u8fx8h65KnEYUOjb1menlJq
-	 l0GieXgicvVJfsAGtrra8Ur6bsLAOKDr3pvVSSXwEEbd+iozaee2KDEcFf43rNcGLrLFN
-	 BhGg8NJtkgzgeaU31WDrp10ak0w0YQEwiYOuBQuehohvEbh2xBHW7spigCxRPQLmSqX5O
-	 KoJO5pR7ZLxjPlVVgayNg5wL1VRFP9N2YavSpwrXF6Buaee1bpfmo4FGC2vnz3tJzWWrw
-	 GB5ko0nOvicP1lB4KUJegmu+yRfR3aUQxg6jov3XGmskag28w0SxEJfbyEuNkh1quuQ==
+	bh=grLBoC04wm7GCS+iqvBteOzfTxU+dnBll6/KvSlkwxc=;
+	b=j6M+66heQRl5tRopRlQ7jt1VDO3lz+xJdsElRsRxF6XQkOMuV35JGZG0kz0b5eDYg4to
+	 hQejgz+ysWhiHEXD9mAhiL51fNgu7481UdlsaSHWv/N/B+uAM8Ui/VIq/THe5PP+jN/+N
+	 2x/+dZLpDO4bJ4lGklCe/P2cF474nn7q1CZBjMA9rucfwHLK/zCA0U0FabUd8T27kNlfz
+	 9dla5jLdU2P1pxMxDzkWXLh9bI4/2S9yn57Y2TylGJLWiArz5xDYt87WS4H2i1ApCQNZx
+	 zSA2jVgKWycwBz3Pa5AFv5eLDVTmRhvdcb91NaAR4LBSWHvnd45k7vg8fqrKY//zOLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHsm0dc9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsUCzNoW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 110A5606A327;
-	Thu, 10 Dec 2026 12:39:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C89606A31D;
+	Thu, 10 Dec 2026 12:39:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHsm0dc9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7638C1F00936;
-	Thu, 10 Dec 2026 12:39:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsUCzNoW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 620291F00A10;
+	Thu, 10 Dec 2026 12:39:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796906346;
-	bh=0Nuiq7/DihK0dGzpDe3rOc07ilb0ymZWl7+KandCxTE=;
+	s=k20260515; t=1796906352;
+	bh=grLBoC04wm7GCS+iqvBteOzfTxU+dnBll6/KvSlkwxc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SHsm0dc94MiE1U69HI76e3GHMJ/8leQbgkmDE7hjwbJpm/ahrXo7cl42Z6BAU4seG
-	 kKSynumZpu6sXvSco9LepZ3e6TSQM+KcYdzFiY65cZJnbtLE9Mzdy13whlDM4eUqbn
-	 V1XV4/Xw1w1vqzY1I28Rul2zj6crMtQNE/bVki+fHpDDxfakt2iitIIreWFUlgHK2v
-	 /AElfSmyrrQI+wY4dj8rGKjtIbtV2IGQPy38Lli3mneWEUej+4KEYqt8xES0pFyPIF
-	 P5VBWKiLcBOPx+e7MCs6HuSc1XqUSBZx6Y4y8FEW5aDEZwLLdfOga/PZ/CxatpDFUc
-	 bBdVt7vrV1OmQ==
+	b=ZsUCzNoW0LIazrJioaK6RyU8gmPI4oNnvVLnLCS5uMYyy9NMn7ZAHorr3MthiNhgo
+	 XEwlYodZXZCjWKOYuyZsHbtkQV/+0afb+Hs0AtX62sjdvpBabOaJA3zwKzpRLCYhDp
+	 m5u4pd5zvwSFXUEzjavRFEM/Xdpj2N0ILOdHkXSBQfPxTNi+Mi+M7j6LqZWJFv4dAf
+	 C9OQB3O9d7FJDfC2cnZJACA/2p3Q0m+Pu9nhXRNZdLXSMm+Ps+tZfRCYcRaY5TfvTG
+	 dXdsLGgmaUPsuzAguG+k4+DTVRXpDDYvqq8xKMxAyTQZO0eMxyx0tESWHrJQSz2iWX
+	 lxEH0iE+YDMRw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Dinh Nguyen <dinguyen@kernel.org>,
 	Borislav Petkov <bp@alien8.de>,
 	Tony Luck <tony.luck@intel.com>,
-	Doug Thompson <norsk5@xmission.com>,
+	Thor Thayer <tthayer@opensource.altera.com>,
 	linux-edac@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org,
-	Qiuxu Zhuo <qzhuo@nvidia.com>
-Subject: [PATCH v2 3/5] EDAC/pci: Free pci->pvt_info on instance release
-Date: Thu, 10 Dec 2026 12:37:48 +0000
-Message-ID: <20261210123827.2271330-4-lee@kernel.org>
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 4/5] EDAC/altera: Tear down SDMMC Port B via devm action on Port A failure
+Date: Thu, 10 Dec 2026 12:37:49 +0000
+Message-ID: <20261210123827.2271330-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210123827.2271330-1-lee@kernel.org>
 References: <20261210123827.2271330-1-lee@kernel.org>
@@ -65,35 +65,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-edac_pci_alloc_ctl_info() allocates pci->pvt_info separately from pci
-when sz_pvt is non-zero, but edac_pci_instance_release() only frees pci,
-leaking pci->pvt_info on every PCI EDAC control teardown.
+altr_portb_setup() merges its devres group into the parent
+altr_edac_a10_device_add() group upon success.  If Port A subsequently
+fails setup, devres_release_group() unmaps the shared MMIO region and
+frees Port B's IRQs while Port B remains registered in the EDAC core and
+on a10_ecc_devices with a dangling MMIO pointer and debugfs entry.
 
-Free pci->pvt_info in edac_pci_instance_release() before freeing pci.
+Register altr_portb_release() as a devm action before requesting Port
+B's IRQs so LIFO unwinding frees the IRQs first and then tears down
+Port B cleanly, and clear drvdata->debugfs_dir when debugfs file
+creation fails.
 
-Fixes: fb8cd45ca39b ("EDAC/pci: Get rid of the silly one-shot memory allocation in edac_pci_alloc_ctl_info()")
+Fixes: 911049845d70 ("EDAC, altera: Add Arria10 SD-MMC EDAC support")
+Closes: https://sashiko.dev/#/bug/linux-3271f5ea-6513-4efd-914c-ec6181856fe6
 Cc: stable@vger.kernel.org
-Reviewed-by: Qiuxu Zhuo <qzhuo@nvidia.com>
+Acked-by: Dinh Nguyen <dinguyen@kernel.org>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Collect Reviewed-by tag from Qiuxu Zhuo
- drivers/edac/edac_pci_sysfs.c | 1 +
- 1 file changed, 1 insertion(+)
+ - Collect Acked-by tag from Dinh Nguyen
+ drivers/edac/altera_edac.c | 32 ++++++++++++++++++++++++++------
+ 1 file changed, 26 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/edac/edac_pci_sysfs.c b/drivers/edac/edac_pci_sysfs.c
-index 3329a48ebcc0..a0ae2430333c 100644
---- a/drivers/edac/edac_pci_sysfs.c
-+++ b/drivers/edac/edac_pci_sysfs.c
-@@ -84,6 +84,7 @@ static void edac_pci_instance_release(struct kobject *kobj)
- 	if (pci->sysfs_created)
- 		kobject_put(edac_pci_top_main_kobj);
+diff --git a/drivers/edac/altera_edac.c b/drivers/edac/altera_edac.c
+index bb95dab847b3..f39f0249867e 100644
+--- a/drivers/edac/altera_edac.c
++++ b/drivers/edac/altera_edac.c
+@@ -672,8 +672,10 @@ static void altr_create_edacdev_dbgfs(struct edac_device_ctl_info *edac_dci,
  
-+	kfree(pci->pvt_info);
- 	kfree(pci);	/* Free the control struct */
+ 	if (!edac_debugfs_create_file("altr_trigger", S_IWUSR,
+ 				      drvdata->debugfs_dir, edac_dci,
+-				      priv->inject_fops))
++				      priv->inject_fops)) {
+ 		debugfs_remove_recursive(drvdata->debugfs_dir);
++		drvdata->debugfs_dir = NULL;
++	}
  }
  
+ static const struct of_device_id altr_edac_device_of_match[] = {
+@@ -1480,6 +1482,17 @@ static const struct edac_device_prv_data a10_qspiecc_data = {
+ 
+ #ifdef CONFIG_EDAC_ALTERA_SDMMC
+ 
++static void altr_portb_release(void *data)
++{
++	struct edac_device_ctl_info *dci = data;
++	struct altr_edac_device_dev *altdev = dci->pvt_info;
++
++	list_del_init(&altdev->next);
++	edac_debugfs_remove_recursive(altdev->debugfs_dir);
++	edac_device_del_device(dci->dev);
++	edac_device_free_ctl_info(dci);
++}
++
+ static const struct edac_device_prv_data a10_sdmmceccb_data;
+ static int altr_portb_setup(struct altr_edac_device_dev *device)
+ {
+@@ -1516,6 +1529,9 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
+ 	/* Initialize the PortB EDAC device structure from PortA structure */
+ 	altdev = dci->pvt_info;
+ 	*altdev = *device;
++	INIT_LIST_HEAD(&altdev->next);
++	altdev->debugfs_dir = NULL;
++	dci->dev = &altdev->ddev;
+ 
+ 	if (!devres_open_group(device->edac->dev, altr_portb_setup, GFP_KERNEL)) {
+ 		edac_device_free_ctl_info(dci);
+@@ -1523,12 +1539,18 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
+ 		return -ENOMEM;
+ 	}
+ 
++	rc = devm_add_action_or_reset(device->edac->dev, altr_portb_release, dci);
++	if (rc) {
++		devres_release_group(device->edac->dev, altr_portb_setup);
++		of_node_put(np);
++		return rc;
++	}
++
+ 	/* Update PortB specific values */
+ 	altdev->edac_dev_name = ecc_name;
+ 	altdev->edac_idx = edac_idx;
+ 	altdev->edac_dev = dci;
+ 	altdev->data = prv;
+-	dci->dev = &altdev->ddev;
+ 	dci->ctl_name = "Altera ECC Manager";
+ 	dci->mod_name = ecc_name;
+ 	dci->dev_name = ecc_name;
+@@ -1598,12 +1620,10 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
+ 
+ err_release_group_1:
+ 	/*
+-	 * Release the devres group first so the managed IRQs are
+-	 * unregistered before dci (which contains the IRQ handler's
+-	 * data via dci->pvt_info) is freed, avoiding a use-after-free.
++	 * Release the devres group so the managed IRQs are unregistered
++	 * in LIFO order before altr_portb_release() frees dci.
+ 	 */
+ 	devres_release_group(device->edac->dev, altr_portb_setup);
+-	edac_device_free_ctl_info(dci);
+ 	of_node_put(np);
+ 	edac_printk(KERN_ERR, EDAC_DEVICE,
+ 		    "%s:Error setting up EDAC device: %d\n", ecc_name, rc);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
