@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892524;
-	b=w6l+1Fs8UM2MNAuC4+70VPNjQe0zJp8h6ModbhPAjsSN4ILz7ZxXG1ldrtTkt71454GO
-	 S6JV4M8ALkMb3FCzyge2aDCUT/+ufY+w7j+rtx+PTSfkyFKDfMhCK4k+bWurw5e5dh63v
-	 kM8vK8zmwLb/Ir8HaHNtLRpznS5bTeMqnJvI7tHubdnxHMjOtylypa66PFg/z+GplJc1S
-	 1CRZjFXNp6adVQt6AftBR7AxCKjezSY+pt2RI6Pdtpjg3b99+W3ZGyjKXNMRcPhG7Bagz
-	 81Dz/+AXGORW0ZE8nzAubve68XtKd2c4jBOdShP1Kt6OxPhQmAWLRwPk8fhpFhfV+RA==
+	t=1796892533;
+	b=JzQLSRsSOUJp0v35mhSdYjryHq9kNs5VMshoQ6HGTV72ogJ3XvMDs59dHojV41P94NLc
+	 z2DHVSe+Q+KW9iQ2o2LzOZqw27ZwKZ74DKKnX4kE7RwTt/AtQdV/nCmpNFdh9G4289o+i
+	 UgtK7kYYB50tQiqSvcsWSCg1sgZP9mHYQA2JthOX6QFqKRJGcP17QlBFyg/1mJhjs9KLx
+	 nhCOXU1PEV6T92wX5ozA2tb35AFsBjCnrNX2hu6jiubUywYdE35Psuns0ycls8vvjgeQb
+	 KDnS9N6dWnSTITVNUNszQMovqZYDe/i21rdOs9Rj0u9fPrmPyBog7dJespuAOIH0/zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892533;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=keHPVNBIUv4G0PwK1hhY2UlbEhI7qUPC5M0OIVC9G38=;
-	b=nXAlRjN9faKkT71AMH2yyoI6E80IQdRGVkNj/F4VHJ1D2ZMsZ40Z/ZFRdjiiVQmlzDO4
-	 MraqD+eRR2PS7k6vb7YwttxMdu1GQiK0z7PdZTFeCOMLd85+iZTWY2UfjBqcMo+aGbK5d
-	 rmNkpBqGTkrATgR31aFmEE3PaM52sSCr9kU9Qdu+uO9sETwVXgtkQwLILRrLsXt4cmlsf
-	 z1ZV7fdK9Ek1BKbAAC76dmGQQ8XoQ6sS8Uwig3fImLGdaLgtBTVSA7HJsbecd1gYffiGk
-	 2ETxgW07b+xjjqYoUAZiErr5xKCmRJMLHMO1wZaI0BxH9wmQ4IQDG7KkknswfX9Ur0g==
+	bh=0N28of9jIy8zdfKzpN0J/8IyO6xB3QpbeCsPqSWv/ho=;
+	b=5kH7L/ty2VRmgNFuWB6DxOaGrKkeb/i1u9cb2vwXWCDDP/E6cEc6reJq7VzCx2iTKVHp
+	 EZCoB1W1EmLy83hNMX+eMHx780aHmezUYMLpfGaxlCEXujdcSJoLFe5PJDzma72AR29Is
+	 bNAxQDlHkXaUUuiEnMUXMlGQJrUNmPYZiFNyh/l0Gw/VOJqjQvKmay+K4pE2sbgxRbXnY
+	 ILBnWeXUjdbFEzPElxH1W1y8WZ1Wvw1vkBUukj3vGPdIBDxSPIygVASwz4bGGjmgDsOvd
+	 y+QGlUMfGGd1RDOlv99K9y2O672EQMcsIXeTMI33J7ilnqqX8NRKtPi6ctUgDLTqyvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u3aOGp+e;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NhzCqPKs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E7BA606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:48:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67620606A323
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u3aOGp+e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EDD61F00A12;
-	Thu, 10 Dec 2026 08:48:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NhzCqPKs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D3441F00936;
+	Thu, 10 Dec 2026 08:48:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796892524;
-	bh=keHPVNBIUv4G0PwK1hhY2UlbEhI7qUPC5M0OIVC9G38=;
+	s=korg; t=1796892533;
+	bh=0N28of9jIy8zdfKzpN0J/8IyO6xB3QpbeCsPqSWv/ho=;
 	h=Subject:To:Cc:From:Date;
-	b=u3aOGp+eLEs93OCO6JSYIoUYzt53J4ux+kCoQUR2qBEUY7S29peXrjrMgIyNO5Vx+
-	 POnI8O1cJUmuw9QTuztKeELLh6m2uhomxK0+k6NNUNKxUWfhc2UO8JtXHXzYha2olm
-	 MV0DH2LgLc3hZavI//LFCV4W4QvYe3fk2sL1pY8Y=
-Subject: FAILED: patch "[PATCH] tracing/filters: Use atomic bitops and READ_ONCE() for" failed to apply to 6.6-stable tree
+	b=NhzCqPKsZwUh4vs8lr4XljvSkck8f2x0mU8ePqWQ6adO1A0mvavTzsOPEkPXLOSm9
+	 wbT0dQPojTkhiiN0Xtdrd+1BgARiBPT25CjNSqwX+rrXAfATWx7DQBXEHdqQcGIEX6
+	 +8kj7VgvxYR+nWUvwtubs7HHrFf/2i240lDc4Cb4=
+Subject: FAILED: patch "[PATCH] tracing/filters: Use atomic bitops and READ_ONCE() for" failed to apply to 6.1-stable tree
 To: mhiramat@kernel.org,rostedt@goodmis.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 09:48:41 +0100
-Message-ID: <2026121041-venture-chastity-cbb2@gregkh>
+Date: Thu, 10 Dec 2026 09:48:42 +0100
+Message-ID: <2026121042-thespian-ripple-853c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 86020484c0cf36a72ab998274d051f9a14ff4f40
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121041-venture-chastity-cbb2@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121042-thespian-ripple-853c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
