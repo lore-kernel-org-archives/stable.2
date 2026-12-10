@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930567;
-	b=NU7XV/fwMIaCc/SB6Z1tSzm/mimH5yjSnJlxlwVro4AW6Koai0Xyz2vBqohVQz8nJFLR
-	 Edx0TPoJGk0JGcYPXl1PFMhyRTyCMsb5eQL4FBzdZCmAa3ZWiZkV2zDgcIrxvJE/T5vbG
-	 CUxrjuequC+mN9v0ZwtFnW3I+UKGRs6uyvmvxDEW5HmFUh1npSHrpRaZDRVRkEo6+V5bD
-	 a4iO0McSi0kpg7HdcS7wZo8Te5HW+p6DcnXhpk/1zq2+48ZtAAPED55vMupbEl8y8Bs2i
-	 8e8iZII2UxEWORN1apHa8ZpKwB/M62u2HXOMlw2RXftEdqyijuHwpaAjR3EmC4+CA6g==
+	t=1796930571;
+	b=gUi0/ByGM8SWCJ4zmC4TfV07BglMV4KeZGLRKadjA7iINtOtEPWJSDJcd0L8yVqFMBuD
+	 nel4hrGbR4lt61LL63IuvjpxVpTr80F2zwxbsX0K4k4dh8aPAIiw621k5Hx7ld7LciY/6
+	 4QdVz7WAE6+OggUjv4TQucVyuwppWMg68FzboiRozTOa3rpGSFpUcK82D5A9VaPi2C5r4
+	 GVc9pnO2SZtk+79oaDiBYH+PPOg4KdGNMECs1E2D+baiu+Pn4cndwripE1zdjp7SLY+2p
+	 +ScaqTktgSKk8u22Ubm+GHxJnvDyByXP1VCNu50rALGMW7NwGKq7ssMKf3k4m8eQYGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796930571;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=G4sn/B4G0SjLbJiAL5llAK2lju/EZjhuCuO7Bki65AY=;
-	b=zV1IsGHR79IUt0uNsPdwG4xjqbuvga/TxnDPgKDD7KMzpdbxDUyukRsVjKiojgLsnSuM
-	 XPG+SyvQ6+lx6hdXmFov8Q33vaHLatvlhSp9kwAgUci/VdMgmts4XO3C2p9tPVBXhWEPU
-	 S+nuXNZKFFOmjR0bgHusdDFekaZ2c6tXzDSrtNbKNZZq6W1YpSiZ8rTvqfaJ88fc4sC/D
-	 OP/wylwAlyXpcIBgRTAq9osrDiOJD2W+ECQOabGmbw2QY9RnsujnCSbeBirQ99OnYL3U7
-	 dX5nAOOLo8UnO8dztY3INqnr556v+z6chULzZSHmsvNH8ZvouQ0HWtWlxpHWC3Ua8kA==
+	bh=6nNIsNnJd6YtnikFFNGSzmCleEknVO2IJXePJLtWPH0=;
+	b=aI/R7boUIK4nuoahYQMVbLpQe8IyqJ0uUfoLI4jrnFU3ro7Ec+AXbRyat2erBvxLWjxD
+	 drF5U7TebGdOvyh3SAKSzavadSpx8Nrp+knY6HoqJGeGeKGYTC6hXOqoM6i6uNJ1Ctbnc
+	 8hnw469kj7hCAWdUV+IQmRYrk6TXcM7lS+36s6citFmBS06kPqef1uKaN4Vug9z6J99ua
+	 H+K4Jwxc46CoeU0SzPRyiMBQBjNjMvBAFVtSqztB9mhNtffr5/vm8CyR08jKVwtceIJjg
+	 evmNQJKBGrCg9yinKIoZ0/9SKpBNumFk1aPbVeEcz9Dw3yekdCQDKh1qWN5b1zDMmhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xfv5wNxP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBtxjl8y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD74F606A325
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:22:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55BE2606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:22:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xfv5wNxP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39EDE1F00A04;
-	Thu, 10 Dec 2026 19:22:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBtxjl8y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E7E41F0092B;
+	Thu, 10 Dec 2026 19:22:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796930567;
-	bh=G4sn/B4G0SjLbJiAL5llAK2lju/EZjhuCuO7Bki65AY=;
+	s=k20260515; t=1796930570;
+	bh=6nNIsNnJd6YtnikFFNGSzmCleEknVO2IJXePJLtWPH0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xfv5wNxPFZtZ85zM293Q7thYlSgtK9XB9XZxygLxIifWscajYEJRq85Umt1jRYOfw
-	 oyiP6yJuwDv6clwXx5cf8AgtbXAErhRK/BJSIPuXOBUyC99h7hSXL7IJNNS5Ql3onI
-	 3F2QuE9zbrBDqStour3vcQc4vT9N8LmI9VVff8lfc33qlg/7YHBZ1GchLd/CGIC13+
-	 VuuMalVLNUpj4q2BcUsoNBp2TcwYGFFrPwotn4OtTYVSNtJqc8U3wo7S+Z5S1IDZra
-	 Get1c+HkfeknHBUlaRqIWCCA42+Gr3jJrWimXS/SfCmVaPk/451+tap1O3S7FsFQQA
-	 MWInKJfdldpIQ==
+	b=EBtxjl8ywAl9j6Lj9/nu4OyyBP5WDCdKEuPWcVW+U6FRTG0tH+MIwCk6R2heZ4m49
+	 lvOU1ReJlnoH0TdDNJMJRUpcepugMl1Rz1XSDN2FyVqwNbLmeibL5t0q9xAD9Y1Hx5
+	 4HrtbpswpI93x7q7B9wPD6f6ItC5z1VZXQbjwvQ1moGeWXm4cExJ2JUrC5hFHDH3+F
+	 BE8vCHNtzXgTl3TzHQU7jaVwTmYztSy0HU9x+QpMm8iLkD2emD/RovtSISxrfsHyy3
+	 aMjDttyGPsW/vwxUlyq+POrCuQbKpY413YYicsz1sSJRLPwJE0FNWW1X3HoSzicyuZ
+	 gnPm9g2/o4jZA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>,
-	Paul Moore <paul@paul-moore.com>,
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Petar Sakic <petar.sakic@ink.fish>,
+	T S Rameshkumar <rameshkumar.t@phytecembedded.in>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 2/2] selinux: reject a 65535-byte xfrm context that ctx_len cannot hold
-Date: Thu, 10 Dec 2026 14:22:45 -0500
-Message-ID: <20261210191924.4107629-2-sashal@kernel.org>
+Subject: [PATCH 6.6.y] mptcp: push queued data on passive TFO subflows becoming established
+Date: Thu, 10 Dec 2026 14:22:48 -0500
+Message-ID: <20261210191920.4081041-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210191924.4107629-1-sashal@kernel.org>
-References: <2026121056-litter-islamic-e03a@gregkh>
- <20261210191924.4107629-1-sashal@kernel.org>
+In-Reply-To: <2026121024-fancy-undoing-8157@gregkh>
+References: <2026121024-fancy-undoing-8157@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,67 +63,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 
-[ Upstream commit ccdf17db1bca87a0a8cce47d51a3cb21290b8536 ]
+[ Upstream commit d7c650916aa1db338b39aa527594d18d557436fe ]
 
-Commit 86c8db86af43 ("selinux: fix selinux_xfrm_alloc_user() to set
-correct ctx_len") made ctx_len count the terminating NUL. ctx_len is a
-__u16 and selinux_xfrm_alloc_user() only rejects str_len >= PAGE_SIZE.
-With 64K pages, str_len = 65535 passes, and ctx_len = str_len + 1 wraps
-to 0 (kmalloc_flex() stores the same truncated value first).
+With TCP Fast Open, the data written by an MPTCP server before the 3rd
+ACK is not sent when this ACK arrives, but only when another event
+triggers a push, e.g. new data from the peer. With a request/response
+protocol, the client waits for the reply, which can then stay stuck.
 
-ctx_str[] is __counted_by(ctx_len), so the following memcpy() of
-str_len bytes is checked against a buffer of size 0. With
-CONFIG_FORTIFY_SOURCE this ends in __fortify_panic():
+A SYN with a valid TFO cookie creates a child socket right away, which
+can be accepted while its subflow is still in the SYN_RECV state. The
+MPTCP socket is already in the ESTABLISHED state: send() puts the data
+in its write queue, but this data cannot be pushed to the subflow before
+it is established, see __mptcp_subflow_active(). When the third ACK,
+with the MP_CAPABLE option, arrives, check_fully_established() marks
+the subflow as fully established, but nothing pushes the pending data:
+this ACK has no DSS option, so ack_update_msk() is not called.
 
-  memcpy: detected buffer overflow: 65535 byte write of buffer size 0
-  kernel BUG at lib/string_helpers.c:1044!
-  ...
-   selinux_xfrm_state_alloc+0x18/0x24
-   security_xfrm_state_alloc+0x3c/0x6c
+The fix used here is to push the pending data when a passive TFO subflow
+becomes fully established. Checking subflow->is_mptfo is not enough:
+since commit e00b63056fb4 ("mptcp: fastopen: only mark MPTFO subflows
+with SYN data"), it is not set when the SYN has no data, while a child
+is also created in this case. syn_fastopen_child is then used instead.
 
-The memory written stays inside the allocation (65536 bytes for the
-string); without FORTIFY_SOURCE the context is stored with ctx_len 0.
+This issue has been reported by a user of proxies over MPTCP: the
+clients put their requests in the SYN, and the replies from the targets
+close to the server were stuck. It has been reproduced with new
+Packetdrill tests, where the server writes data before the third ACK,
+after a SYN with and without data. Without this patch, and before the
+earlier commit "mptcp: arm the rtx timer if a push leaves data behind",
+this data was not sent:
 
-A user context of 65535 bytes can reach this hook through PF_KEY
-(af_key.c only limits sadb_x_ctx_len to PAGE_SIZE); the xfrm netlink
-path cannot, because there uctx->len (a __u16) includes the header.
+  server-tfo-write-before-3rd-ack.pkt:24: error handling packet: Timed out waiting for packet
 
-Reject a str_len that does not leave room for the NUL in ctx_len.
+Since this earlier commit, this data is sent, but only when the MPTCP
+retransmission timer fires, here after one second, as the tests increase
+its interval:
 
-Found while surveying callers of kmalloc_flex() whose __counted_by()
-counter is narrower than the count, with the help of an AI coding
-assistant (Claude); I reviewed the analysis and the fix. Tested on
-v7.4-rc2, arm64 with ARM64_64K_PAGES, FORTIFY_SOURCE and SELinux, under
-QEMU (GCC 15.2.0), with a KUnit case that passes a 65535-byte context to
-security_xfrm_state_alloc(): the unpatched kernel hits the BUG above,
-the patched one returns -ENOMEM. The PF_KEY path itself was not
-exercised.
+  server-tfo-write-before-3rd-ack.pkt:24: error handling packet: timing error: expected outbound packet at 0.237174 sec but happened at 1.181857 sec; tolerance 0.100000 sec
 
+Fixes: 36b122baf6a8 ("mptcp: add subflow_v(4,6)_send_synack()")
 Cc: stable@vger.kernel.org
-Fixes: 86c8db86af43 ("selinux: fix selinux_xfrm_alloc_user() to set correct ctx_len")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Suggested-by: Petar Sakic <petar.sakic@ink.fish>
+Suggested-by: T S Rameshkumar <rameshkumar.t@phytecembedded.in>
+Reported-by: Petar Sakic <petar.sakic@ink.fish>
+Closes: https://lore.kernel.org/mptcp/CAFPPu1gU2Y-D+d4i3F0MoNkYK+e1U+=X3qf6QycjfKBw+8snPg@mail.gmail.com/
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261116-net-mptcp-misc-fixes-7-4-rc4-v1-4-bf7656de653e@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Replaced the missing syn_fastopen_child flag check with !is_active_ssk(subflow). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- security/selinux/xfrm.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/mptcp/options.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/security/selinux/xfrm.c b/security/selinux/xfrm.c
-index 0adf4099e57c4..2f1e49df23ecf 100644
---- a/security/selinux/xfrm.c
-+++ b/security/selinux/xfrm.c
-@@ -86,7 +86,8 @@ static int selinux_xfrm_alloc_user(struct xfrm_sec_ctx **ctxp,
- 		return -EINVAL;
+diff --git a/net/mptcp/options.c b/net/mptcp/options.c
+index 4770dafef9d92..77b749461b98e 100644
+--- a/net/mptcp/options.c
++++ b/net/mptcp/options.c
+@@ -1063,6 +1063,9 @@ static bool check_fully_established(struct mptcp_sock *msk, struct sock *ssk,
  
- 	str_len = uctx->ctx_len;
--	if (str_len >= PAGE_SIZE)
-+	/* ctx->ctx_len below includes the NUL and has to fit its type. */
-+	if (str_len >= PAGE_SIZE || str_len >= type_max(ctx->ctx_len))
- 		return -ENOMEM;
+ 	mptcp_data_lock(sk);
+ 	__mptcp_subflow_fully_established(msk, subflow, mp_opt);
++	/* Only Fast Open children reach this step on passive subflows. */
++	if (!is_active_ssk(subflow))
++		__mptcp_check_push(sk, ssk);
+ 	mptcp_data_unlock(sk);
  
- 	ctx = kmalloc(struct_size(ctx, ctx_str, str_len + 1), gfp);
+ check_notify:
 -- 
 2.53.0
 
