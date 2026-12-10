@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928953;
-	b=iwhUZkQrxXxxyfzBmpNwuYRVaqPfzXrqdxck9QZSdrgVDmNhxUkYUp2yfSFMDMC/CzYs
-	 o/ycIuXsoFLUTPrVNGwjtOhOeIb53TPPHS+4J4eVhMG2+9zz9wDRNgPD2T4f1clX+Psl2
-	 egQXF5RSaLA+lEsknFSDh60TWVqd8t47f+9Drcy71aHjBlsiyaLrrrFcAvucFbYURNd5z
-	 IheXISlrQE0TyvjEsjgFMoSDbf5MLHPqh4GoxOGM5ONVhBL/CZrhix6P039byjeP/II8I
-	 plzDBsnVOVzL4C+K8w2og9nDzceR7Gb2Iac8wGRhirl1K6vSayP73VOGZSJhWSYo5nw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928953;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=icTqaNNXSYpgRKZBnfUrgdBSc5tkKl0xd4DHY0t5U5o=;
-	b=qVufpRyUpHMVFuTDV/jryKUBOHzMdigRnzAktfNLaBS4Y4cK5mfqXuUEG74RludbpOKW
-	 NujIEaLYpQLCqFcvgQ/i2wNvJBwaow8/GdptGA+8QRQkxAKjq6Cm4BxtO8dghCCRmTh5N
-	 IQ/AifrQNjbsGP+QRUcgOMG9zjzNHqDFfxPdWN7S1N7QK/SymPWZelnk38nbrqiCk0R36
-	 E9PFS6oyE/icaM/wdV7UiiUajCRDGXv/8UZ3zs4psfTpeKyq4rCTSeX6dtK6lVnz3p/o0
-	 Ubxp9O7nozltToun7ZVQtHkx5SMXizxhG03tBGuT05RFpNa5MpQyYU5EB1spDANxzwA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzFi5hrp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.218
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796929002;
+	b=zHgPcqOBy1f5fRzgl4IzYwHcejg3hKgKJxFjaCWrIi3v2Wi0oZKAmnfrMxespAfsejpl
+	 HgZtYqGxVw7QT5JqzqQPv3wGPResLt/gbBbJKFmgbmpAwYuX7qVFZF6sWfVMjR4dFrrJc
+	 Jbq1CerLx7qLDNdrxylH3xVosIzl/SvS8ppFzFL8W4qhAlPil6FxBzHXxf9HC+IkwrzDL
+	 JIg6l0OuNdiAfUGLBcPeZZoY7hkilkoCSN6Zyonh/NTAak84jhGLVlFdg0mgS/JQuIxWH
+	 5ZGpdA3C13iie+Djt/DFePJ0K2ZRksacBjPtGyyeSuku80a5dMQAsNSsWDZzWZ9CSgw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929002;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=QITSxsKzpd+fXZvMUHWm0ayTn8X2/D+ce3K9mgxBwDM=;
+	b=a2pDNm507u2XikCW4WR7z6IMZoF4nqERNGyWojWWJFpXJj39sXY7FDGmP1ocst7r59Lj
+	 y4feYrYPJWPeNVQvgBNmnrx4NTnHnTz0C1SxVMDuQvVh6/tGmu6kNf20sS30Df1lxQ8EZ
+	 pdAknjaOrGjO35eEpZRodfFxqxOYXDcWLfuYhKvnn+oD6LP11riNw3b72rqryewNKgLK3
+	 +dKl17nAXYG13Dg0iMAdpZYcQYWjH6o4qBvw4RinQaxNm0uqULCIuVtY9+uLFrM6Bv2B/
+	 MUb83uw18pft3qH/629lNHfSi9V4fVirwkx2Rb78sh6CnxBb+UK7Ec3zjOrAkba3A+g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goldelico.com;
+	spf=pass smtp.mailfrom=goldelico.com;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b="tj8JdHR/";
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="vOr/XDtF";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.218
+Received: from mo4-p00-ob.smtp.rzone.de (mo4-p00-ob.smtp.rzone.de [81.169.146.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480D1606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:55:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D43606A31A;
+	Thu, 10 Dec 2026 18:56:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2D43606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzFi5hrp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5AA21F00936
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:55:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928952;
-	bh=icTqaNNXSYpgRKZBnfUrgdBSc5tkKl0xd4DHY0t5U5o=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=WzFi5hrpU6EOOKAvGZAuL+Vbjah/siV4q9ekMICGiYdjn9j8QfjCsZ1ZZ+NWKmygl
-	 8ihZ+sR7isYXfvrWji2L8YgXMj7JedX84ECxCSY/IXaQkIL35u2G18ZC1sFea5K2RE
-	 4emB8PzF8DwdrlIV2mpGCALzLlcykBGW9Ua6W5gF5ZSLsxZ1yWo6JhxakrMKH5e/Mf
-	 +MFZP05CvLp8mS86mOoE9zVOW/Qxx0AiqS2jmbQEUNwSTBdnjNtV+30KBQrbeMLVec
-	 8XoOTVM24WTwjIy46pLcclEVDH2yI0TixXjlXcZB9vpsoZ7DIOp6t+GUqfJ7YGQNdV
-	 grfs5j3Y6GAvA==
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so73253a12.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:55:52 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGY/xTLoKRz5RbKVvPkdm6lXYRH82LR0yv36li7o2TJzGKrNpqY3Jj3CwPjRb1oeH6msA3yMkE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLmZDlNOJUGOdXTJJCGUJW4Xe7qna3gAPf6PhLjGQWsI7louBQ
-	NnW/gDkPSzREmuAnZUCN3lksQ1l828JWJ3vHWsbkdifQfZxfJebNzQ0XnOkFh84O2WD08CV/N+B
-	nG/kpNh/P205xukL35zQmv7/O41kpB9Y=
-X-Received: by 2002:a17:907:d1a:b0:c55:8c17:379c with SMTP id
- a640c23a62f3a-c55d0cfdcd4mr13565166b.2.1796928951922; Thu, 10 Dec 2026
- 10:55:51 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=tj8JdHR/;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=vOr/XDtF
+ARC-Seal: i=1; a=rsa-sha256; t=1796928990; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=eLtxoA9R+PM6OUKEZL//H1fXjSZNDOgDAqQcm9JakbJe01twYrpPUxFBpOPq5DnQm8
+    mGRdSdxIHE+z1WUwy7nkEo/7wJO6Uhv/GcMkwr6D8Rx3ZfRbSRDkNPDbcvOogTn4+OkX
+    Xv+vYvKEeyeO33XrC2MrJl/I6PAAQF6k+EPVlgiNitjaL+RYC/99DUTGvuc+khor1iny
+    qlNagle2w3uRg9JCyHPFBZoZNzGyNkYM7BIIDx6jPPvqfW5sokTPYUMvY3bZCaQTRmQ3
+    6ZkhOu3VjqaS8SsPX5kNDV+jj7HPi0XRYrIdEvl73pKBWGPly59gD+QmY1FYo35CnakM
+    pKqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796928990;
+    s=strato-dkim-0002; d=strato.com;
+    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+    bh=QITSxsKzpd+fXZvMUHWm0ayTn8X2/D+ce3K9mgxBwDM=;
+    b=ncbARUqKRTBMn2bshjAxjZgtlN2oDn+5GA+ds7Jvu/PnhKoxZTI3PC1bHfF5MgxYir
+    r7ucl2YDKMcn5HViV6mg2k4xmlDRAs9IwxFREjyUq0MuGPYKh7Usf7YDrfTZTOyxlk+G
+    2l5Qc+0UA8fao6ZVJfd8JsUeA2CoiLnvnChr7WLr7cSKle4aVmXiNWSQBepItP0tmFrG
+    49q5XMVIFIWspL7smdvmr9CkACoVpTicI7YcBFXv0ftzefG9dPxbXwjuBKqVxVWjgV7Q
+    HFqIVpZ7I0JRPFqysgHcGcZTxmqgA5n2lxrlDuDySGYqDStOgxUQOiUIKqw19UhuzXpF
+    2xdg==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo00
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796928990;
+    s=strato-dkim-0002; d=goldelico.com;
+    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+    bh=QITSxsKzpd+fXZvMUHWm0ayTn8X2/D+ce3K9mgxBwDM=;
+    b=tj8JdHR/TS1KWYuX6ce80l6Mj4MZJ6keD4uaAW8XT00SlQOIySOmptd/aViO+yJg0t
+    9qhmDX8s3DIIPDJse/4AkIu/lN9Egum1rp4nns3XdTa9+XTJ917gFN1C9kpcr/tTmZj2
+    PKxtxbJK43xGLWIGAF7EweNmzZiCCgUqhnNFOOXi1lXpJZpRbZQFVdZi0zeVJpw/kwLI
+    bRs2o/79GV3iuDX/w3OjlmQgsQtm89rZ/mhjBDaJLFMMkHIRTVZ3g79fIAZ7oK8993v6
+    GgHpPkTitlPm/mSrME9gWYzvIjBYtXq8YnIfEiM5nZ5pBL350s2kIxVGtfp2jPbsrmNo
+    uAsQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796928990;
+    s=strato-dkim-0003; d=goldelico.com;
+    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+    bh=QITSxsKzpd+fXZvMUHWm0ayTn8X2/D+ce3K9mgxBwDM=;
+    b=vOr/XDtFJU+8YtFhxhfimikqud6pivJcXSCkoiJLNEKdfnoaADqG66GJ3cGz6VVGMg
+    Y2AJTyJldVAP46BWBZAw==
+X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrQj5pZn8iNhl/NHsjO9Re0/20l/7JnG3uOSY9y"
+Received: from iMac.fritz.box
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Qb56a22BAIuTEOm
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Thu, 10 Dec 2026 19:56:29 +0100 (CET)
+From: "H. Nikolaus Schaller" <hns@goldelico.com>
+To: Paul Cercueil <paul@crapouillou.net>,
+	Linus Walleij <linusw@kernel.org>
+Cc: linux-mips@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	letux-kernel@openphoenux.org,
+	"H. Nikolaus Schaller" <hns@goldelico.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] pinctrl: ingenic: Fix X2000 MSC0 4-bit pin group
+Date: Thu, 10 Dec 2026 19:56:28 +0100
+Message-ID: <663677670b3423e5d0d99c2607bbd429a1aa3af7.1796928987.git.hns@goldelico.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,70 +101,39 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207180843.920630-1-yosry@kernel.org> <axrNLG6x8tLxjYdB@seanjc-mac.roam.internal>
- <CAO9r8zNpM31FuTdWgBFq-=dvn-ME_ShQoqKoedZocjZ79mrxyA@mail.gmail.com>
- <axrgvdtgxSQ7GGlj@seanjc-mac.roam.internal> <CAO9r8zNX-QgNr8=gRcXwzvTd2egDbDH=mFR5VEUqUXNzSoZvYA@mail.gmail.com>
- <axrzv-nJrtZIxGQg@seanjc-mac.roam.internal>
-In-Reply-To: <axrzv-nJrtZIxGQg@seanjc-mac.roam.internal>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 10 Dec 2026 10:55:39 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zMX4WEjYGQq9zFMmyv68vO6FYNUViwAbCPv+FPh17nNCQ@mail.gmail.com>
-X-Gm-Features: Aa3M54r9mP73ucME0kDc2AEsOiMBj8OUfcHzeV3_lyM1YKEJp3wDL3NTatp5Jk8
-Message-ID: <CAO9r8zMX4WEjYGQq9zFMmyv68vO6FYNUViwAbCPv+FPh17nNCQ@mail.gmail.com>
-Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
- and VM migration
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Nathan Tempelman <natet@google.com>, 
-	Peter Gonda <pgonda@google.com>, Marc Orr <marcorr@google.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
 
-On Thu, Dec 10, 2026 at 10:47=E2=80=AFAM Sean Christopherson <seanjc@google=
-.com> wrote:
->
-> On Thu, Dec 10, 2026, Yosry Ahmed wrote:
-> > On Thu, Dec 10, 2026 at 9:26=E2=80=AFAM Sean Christopherson <seanjc@goo=
-gle.com> wrote:
-> > > > at me for how awful I am for clearing sev_vmcbs[] redundantly for
-> > > > every single vCPU being destroyed. I thought about it for a bit, an=
-d
-> > > > naturally made the decision that you wouldn't agree with (as usual)=
-.
-> > > >
-> > > > It is an optimization, but it fixes a "regression" introduced by th=
-is
-> > > > patch, which is why I didn't add it separately. Previously
-> > > > sev_asid_free() was called once per VM and cleared sev->vmcbs[asid]=
- on
-> > > > all pCPUs.
-> > >
-> > > > Now, it's called on every vCPU destruction
-> > >
-> > > Why?  I don't understand why the fix isn't:
-> >
-> > I think there's a window where the VMCB is freed but sev_vmcbs[]
-> > didn't clear the pointer yet, and if the freed page is re-allocated as
-> > a VMCB it can miss an ASID flush in the meantime. This can only happen
-> > if the ASID is the same, so potentially with mirroring or something
-> > like that. Maybe VM#1 is mirrored by VM#2, VM#1 gets destroyed while
-> > VM#2 is being mirrored again? I don't understand SEV enough to know
-> > what is possible. I do it on vCPU freed because that's when the VMCB
-> > is freed and can be reused.
-> >
-> > New mirrors should flush on the first VMRUN as last_vmentry_cpu =3D -1,
-> > and new migrations should be handled by the new call in
-> > sev_migrate_from(). So maybe it's safe to just do it once in
-> > sev_vm_destroy().
->
-> Oh.  I see.  The issue is that mirror VMs don't own the ASID and so the A=
-SID
-> (owned by the VM  being mirrored) can outlive vCPUs.  The flaw with hooki=
-ng
-> .vm_destroy() is that it runs after vCPUs are destroyed.
->
-> Hook .vm_pre_destroy() and nuke the ASID there, problem solved.
+PD21 is listed twice, leaving PD22 (MSC0 DAT3) unconfigured.
+Correct the pin assignment according to the X2000 programming manual.
 
-I didn't know we had that, that's neat. I had convinced myself that
-it's fine to leave them dangling between vCPU destruction and VM
-destruction, but this much better. Thanks!
+Fixes: 943e0da153703 ("pinctrl: Ingenic: Add pinctrl driver for X2000.")
+Cc: stable@vger.kernel.org
+Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
+---
+
+Notes:
+    Changes V2:
+    * added Reviewed-by: Paul Cercueil <paul@crapouillou.net>
+    * added missing Cc: stable@vger.kernel.org
+      (see: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=943e0da15370341a6e5d9baa5b6a7649c020e105)
+
+ drivers/pinctrl/pinctrl-ingenic.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/pinctrl/pinctrl-ingenic.c b/drivers/pinctrl/pinctrl-ingenic.c
+index f4ad9bda92f2d..37d2443f5625f 100644
+--- a/drivers/pinctrl/pinctrl-ingenic.c
++++ b/drivers/pinctrl/pinctrl-ingenic.c
+@@ -2886,7 +2886,7 @@ static int x2000_ssi1_ce_c_pins[] = { 0x49, };
+ static int x2000_ssi1_ce_d_pins[] = { 0x76, };
+ static int x2000_ssi1_ce_e_pins[] = { 0x95, };
+ static int x2000_mmc0_1bit_pins[] = { 0x71, 0x72, 0x73, };
+-static int x2000_mmc0_4bit_pins[] = { 0x74, 0x75, 0x75, };
++static int x2000_mmc0_4bit_pins[] = { 0x74, 0x75, 0x76, };
+ static int x2000_mmc0_8bit_pins[] = { 0x77, 0x78, 0x79, 0x7a, };
+ static int x2000_mmc1_1bit_pins[] = { 0x68, 0x69, 0x6a, };
+ static int x2000_mmc1_4bit_pins[] = { 0x6b, 0x6c, 0x6d, };
+-- 
+2.56.0
+
