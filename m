@@ -1,47 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898072;
-	b=TLnxUu5QEbOUZB0aX975fqPeDXbrRweXadmWen8PPSRdUXtQSxUK645bqQdXOHpBbFW+
-	 sMw1pAS5V+NI96yWVZ0X7kC9rvFXPwSmIDldfChrhFNJ+bGVG91oSheLCfrYv9qXbl0Do
-	 H2IJav11mng+1dJD6udDe/6ZrkEGrkyB9cfWmtJXVQzomhVgZX4WcVQxVl8nQkeR0078c
-	 gKZwFUM14aEzwkWX1pFZvgXWOH0/Xuom3jlcVDlZsP9tTeO0up1rPwPQISKpANBFhMdmj
-	 +ArJoiQfCqcNcce9btybxh81VSUH+sK7WZ0UHysSgXqVH2BFbdMAqniurEpKRdKtTmg==
+	t=1796898103;
+	b=g+zm0Sio2Z6v1DtHvzyqZErrvESU8k6QKKN1jfaZjBhblm2ENIg8B9mmCKbkzD4p0d1D
+	 xjoeNFqBM6A+pacZBxKBEyARSl6yR2rb22w9LKVzUM7b7IQXr7xxTj09YxvhybkwwTXvx
+	 4xLsO/CLpfS3diFNZEzfz4H6qda563ddhNjRxC/Y+uOxK64hfDYQiMjoVZa67kULXrtuQ
+	 XAdHSDwafRwjTFZUdxldugxqXNG4lNCJOLvL8mroNoue0ChCczkBV9U3DQMvi1qpj/0Sm
+	 95w6N51Lya3lwxmdbF/8pYhjWnj8qYd/DjgmqUMJ5DUDpC0LIB6S04+2wwTt2zKc0Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898072;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=PNVJ+ImJ6/SGtDrLOIAs9ilcB/gpkKoqDBoSa6McYlY=;
-	b=sSmOD4TEOrDUGFBnruMW6y1D/UWI3aNoUvWrPVlODHbDaIG0syr0DEJPJVEP+9Ff+Yfq
-	 K5xojedTD+6QAy1UEwxWQQ33w8bpK52effuJ+lra8Uynlz+Oc6oseMxLAfaP4abP4HmG0
-	 ATeQEIg5NyeWUX9I6zg+F6oRRLLXtouIT0TRiGrgwpPh+0Emxyxcv7rQKJJxscP4qOxPU
-	 vtN61iEWWPFt89Bj84ZIFqVjMGym1D73oa01Wub7Xqcts+pbkktn3FvQfS4h9PdGr6+Le
-	 Y3D8Kaz42EhXeJbLKRzpJGR6tfk+JodHQmWhDos7s8O23F07lE7ShneLOBjxe9Zmg9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898103;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4UUfOXkXfgAl4YmKyoxu3YiNXCM/G/HzbjwfOX5YZnU=;
+	b=Qn0YZkta3REtiZclpdj4kggeuCoaGCswELBmdzSENXK0xUk9enFM3fF0jTD54Cyj98gC
+	 a3zqnwoDe9ySnNkcGRBfAjDXjStpUEu0kUHvHgGVQAdNNq7F+9LpxMPgDuOYkMq+LMtQ1
+	 7KaIc167opQZUkYeMasRlO/7jf3hGkBmJV90rM8WkOjHuV1yJ4OwMdkRfipvt4eKYePNh
+	 W16+5yS3pBOOZa8FNBrbxqnRXbEPGVRWwzWVDGaV7MODYwcVN/xHL+vFDNncO8GYEs+q7
+	 6T+jMyiUkwaRlB0FRMJfSLCgfV1rkJMey+A5FOeUMRCxZ/66ZLWt0n0E+gGMaRn77Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W0cjKz5T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Bw5qbGau;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05914606A32E
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:21:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB67606A330;
+	Thu, 10 Dec 2026 10:21:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAB67606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W0cjKz5T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E7D71F0092B;
-	Thu, 10 Dec 2026 10:21:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796898071;
-	bh=PNVJ+ImJ6/SGtDrLOIAs9ilcB/gpkKoqDBoSa6McYlY=;
-	h=Subject:To:Cc:From:Date;
-	b=W0cjKz5TVtbJIZwr2tMeW59ZNSObTskX1iLJId6Xpvw91mg517SV9aelPf9HWrdlx
-	 wrSHQskkza1sVkVSHHEkjgw7XU1i9pPJpc+QeCasaZA/QVKe50fk9+dDXQsupozoL4
-	 xGPIJy1Mwl70w73ca+UIBBXut1bWjRJ2PF9z9JCo=
-Subject: FAILED: patch "[PATCH] usb: dwc3: host: fix dangling xhci pointer on init failure" failed to apply to 6.12-stable tree
-To: davidcollin899@gmail.com,Thinh.Nguyen@synopsys.com,gregkh@linuxfoundation.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 11:20:55 +0100
-Message-ID: <2026121055-rust-darkened-5a2d@gregkh>
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Bw5qbGau
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=From:Cc:To:Date:Message-ID;
+	bh=4UUfOXkXfgAl4YmKyoxu3YiNXCM/G/HzbjwfOX5YZnU=; b=Bw5qbGaujIGp7aTvuUsnzGa2nx
+	RAry4GCz6V9oDlvg5iYRoCXS3s+eyPV7BsV1gwmKTSocJP+4b7mKX45lVLobCw/6t2vF9dBbB7FO3
+	NC/cJZPCoSgIwQieAOrrUc3Xf7yLoaXPwCG8FhuhGP5TbqdrlJYk7HEOlAgG1uLpyS2dloIkoiKQB
+	6AWhTheQnDV+VG+LZnYADny7oCKib83nP+5zKiB7z2wbiRAqON6raVZqMW2V8+AeJeVfYuTJvYkDV
+	S6KlgQnH1myM38xv1newDKa26ackpqs9bHgu779vF8Eb9mtcR2xHKbR3xTH3zptDVsDfe9Zq2f1yP
+	7vSWIddMAYCCXJCJkjHPGltQnOki028s1eReOUnWmU9iY9OUGOFx07vkBJa6gQ96A7fjRlnWkhg62
+	zG0oU6IdgXHvTr0z3RIbzEe5royoPeV1rMmzuoaMrMp0/vgQKQDPD6qmkU3K1yb/vux14oO1+hswX
+	lOjkH4pQyxNEUHQc7cwB2ogZ;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xbbHO-00000001pxS-3HPg;
+	Thu, 10 Dec 2026 10:21:39 +0000
+Message-ID: <87767fca-4a33-4503-ad8d-991491b2f1e7@samba.org>
+Date: Thu, 10 Dec 2026 11:21:38 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,71 +59,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/14] smb: client: don't sleep through reconnects and
+ umount
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>,
+ Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+ Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
+ Bharath SM <bharathsm@microsoft.com>, Eduard Zateev
+ <hackerowskiy@gmail.com>, Aurelien Aptel <aaptel@nvidia.com>,
+ linux-cifs@vger.kernel.org, samba-technical@lists.samba.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <cover.1796819475.git.metze@samba.org>
+ <bc0442a9-b9f5-432f-ad5f-6145ad2280de@samba.org>
+ <CAKYAXd_Oa3PYXaFOfaj8Z2UR8LY1AZTTSPJ68J4k6CrgkSva8A@mail.gmail.com>
+Content-Language: en-US
+From: Stefan Metzmacher <metze@samba.org>
+In-Reply-To: <CAKYAXd_Oa3PYXaFOfaj8Z2UR8LY1AZTTSPJ68J4k6CrgkSva8A@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+Hi Namjae,
 
-The patch below does not apply to the 6.12-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+>> could you bring ksmbd-for-next up to v7.4-rc6? A rebase is as good
+>> as a merge of v7.4-rc6 for me, whatever you prefer.
+> Okay, Done.
 
-To reproduce the conflict and resubmit, you may use the following commands:
+Thanks!
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
-git checkout FETCH_HEAD
-git cherry-pick -x a3fee4e3cebe7094864b0c9d0a6176fc7941ff45
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121055-rust-darkened-5a2d@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+>>
+>> This series needs smbdirect_socket_set_status() from ksmbd-for-next
+>> and is based on the client fixes from cifs-fixes-7.4-rc6.
+>>
+>> ksmbd-for-next is still based on v7.4-rc4, so there's currently no
+>> public tree the series applies to completely: on ksmbd-for-next only
+>> patches 1-12 apply, patch 13 conflicts in SMB2_open() with
+>>
+>>     d07b26fe7c1c ("smb: client: fix -EACCES when creating read-only file without O_EXCL")
+>>
+>> That's also the reason Sashiko is not able to apply the patches,
+>> so there's no Sashiko review of this series yet.
+>>
+>> The following smbdirect series depend on the same combination, so
+>> having ksmbd-for-next on v7.4-rc6 would help for them as well.
+> I will send a PR for smbdirect patches(20) this weekend.
 
-Possible dependencies:
+Great! To be for rc7?
 
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From a3fee4e3cebe7094864b0c9d0a6176fc7941ff45 Mon Sep 17 00:00:00 2001
-From: David Collin <davidcollin899@gmail.com>
-Date: Sat, 5 Sep 2026 12:44:47 -0400
-Subject: [PATCH] usb: dwc3: host: fix dangling xhci pointer on init failure
-
-dwc3_host_init()'s error path frees xhci via platform_device_put()
-but never clears dwc->xhci, leaving a dangling pointer that
-dwc3_host_exit() dereferences unconditionally on removal/shutdown.
-Clear dwc->xhci on the error path and return early from
-dwc3_host_exit() if NULL.
-
-Fixes: d07e8819a03d ("usb: dwc3: add xHCI Host support")
-Cc: stable@kernel.org
-Signed-off-by: David Collin <davidcollin899@gmail.com>
-Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Link: https://patch.msgid.link/20260905164448.209348-1-davidcollin899@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
-diff --git a/drivers/usb/dwc3/host.c b/drivers/usb/dwc3/host.c
-index c5674161b2b0..74117cbb2f42 100644
---- a/drivers/usb/dwc3/host.c
-+++ b/drivers/usb/dwc3/host.c
-@@ -219,12 +219,16 @@ int dwc3_host_init(struct dwc3 *dwc)
- 	return 0;
- err:
- 	platform_device_put(xhci);
-+	dwc->xhci = NULL;
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(dwc3_host_init);
- 
- void dwc3_host_exit(struct dwc3 *dwc)
- {
-+	if (!dwc->xhci)
-+		return;
-+
- 	if (dwc->sys_wakeup)
- 		device_init_wakeup(&dwc->xhci->dev, false);
- 
-
+metze
