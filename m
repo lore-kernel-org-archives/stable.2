@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933321;
-	b=SaCouBXZ/Zriz1IE3VYEttnjA5CWmpSXFJsdkyBHFrR0BW/yX9yROMHtFOC+o1nhS1w8
-	 b7/oqx9QoaFjJI48VXcJovcJ4UjraybdkQ1NWNZbqkyqey2/KXO6c54xC71jLyTCmOcap
-	 6XP6KIyEG2R/YmiUSOxlIHMUB8JnMDdzLx03ixcXn9q1XztANE2E/31IP1f9667oxoF8M
-	 BB7yuRnlqTfnSk2J9kzOmdhcXkvSVf9Hmvn7e/707hXNiTfHD7sZCopHtyIHo/QsnTy3n
-	 9P447EIMkzD1PLrKpq50km7ne3hk4Ex3gVzpdp4TNPM4U6lXHY182ZUNF3+dlBuyA4A==
+	t=1796933328;
+	b=A9YnhBDsv0Ru+2potG/dOLkKRJFkTrv9c9XAy6FN8JDPSsORxscJKQZt+6z3JFKBpi0m
+	 kCw8PViCmHtX5pgRW4C0SRwj1sjOb1BOk8ZUQBsIOlhpCj13qNdq/2ymhYaetvCy7ccHU
+	 HCUYMiD4nSw4hrTwlGM+gn8XUp2eNrVu8si/y7Ip6Lm8ak6g3A9UGStHtR1ZQUXYJ0vBN
+	 a9E9t8VF0+QDWqDX47WRoYE4PV9vDDYFbbl4Z7nynw5rh9Ulfx6NEUxa8y3QCPo1WwMJ4
+	 T9RolY7Pm4Nq2nqofMlMKqW3kgQjwq0ikDzRpUwPXyGvJMlNefHXJLETfcrs0orYQrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933328;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=jky81szbKHB+En0RMyC3+XMX171ux2Bfu3zXf2qVorY=;
-	b=GNbhrzs4AMQ7UjsQYBCTnb8UzAs4AyaTCqgYdRFtTG1xB6ij6glc7QCB+rrZsfKW7vUm
-	 G95+ja8GLfLdSPW1d8m3mIzok/ygmVa1+aofG6VN0MUl2axdi23I/SDb5tRvV7yMAHX7L
-	 OqzZByVWoCBo6nuf908x0CfSYJLqnAk49CNZVXeYD9hpjZFz/7pQzWIry+14C3kmtpZmF
-	 fxEpmohoPe4890/b+IHzEUhCJYFnhfnecRkWQUKkWMcIyxOp3EpjSxQMV89Q9cfp75eVR
-	 jwATS36zj6WFwRMNkPcrpEdYHawEisVV2Lj2kGwGOzjGmIptnowC8TYsGRH0nbJcaYw==
+	bh=aRO2Uomuaw6CnWg8SHnBJFxUdRd5K6jti7R/WkTANRM=;
+	b=pK35Gfcx8+6P0/30vQPZH9O1lsekgGSmEsi4YsIbQ8JpJIifglvbhl0cKf+UC3NGbaYq
+	 tiREHyZNaXVG7K0pI89rajPVFf6mMRbT0d3EWRYMWFsX28MzIECTWciB8q/ysKHNghiyB
+	 +BkC670lW4Z9kSYaoyn+DtbqBoPBHy/Bc8CUbGhbRHjP8vKqinJdis2GDgRV04Aaw+UlL
+	 OJcA03aF33xW3hi87SKw7/sSprhjK3p1kRrvsYj1hnkKsJy/allSj20j3Wo7tvrIraRw9
+	 gaKOXrjoja1g13OVwhcmW1+zCoEYzLngk2QhYXm7I1J4hdh3F2JqPrlnCY8+BYvIaPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVRRcPhG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EK6t4eOm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 020A5606A31D;
-	Thu, 10 Dec 2026 20:08:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ABF5606A327;
+	Thu, 10 Dec 2026 20:08:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVRRcPhG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F141F0092B;
-	Thu, 10 Dec 2026 20:08:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EK6t4eOm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 466981F00A04;
+	Thu, 10 Dec 2026 20:08:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933320;
-	bh=jky81szbKHB+En0RMyC3+XMX171ux2Bfu3zXf2qVorY=;
+	s=k20260515; t=1796933328;
+	bh=aRO2Uomuaw6CnWg8SHnBJFxUdRd5K6jti7R/WkTANRM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eVRRcPhG5rmYoPlLfXe1/RH21oEv60IuorcG/ueNTvI9vhdhIpQMRPa2TTaZDtRtj
-	 TvClsS/lb6lMn7Kb8CH6arzbcVj/6obl8hL8uvIx/jarEtcju4vjyZuyJfeNQp8vS4
-	 wRVQv3VQz9cNcf2vbU7AS/BzH3+IMyk+3e1Z+yVoGy7lGZd5ED6iExWCOUM8LE4J5i
-	 CXXeXDK2qwmps5m0F7YEsosm1b0+yZ3F5Z07ac1FqmxKtnWJvOhDplItwuQUY3dwsV
-	 LOitzV8ShzCuDKi9wiO6lrxV/CeicPaWLtcdwxnSAKherrsyHOO2sNzr9CHb26FLdz
-	 uMHw4NgRuUK1g==
+	b=EK6t4eOm3OyouRa/KqT/mXhkudk+ti/7Bqm0QDxyejVOBtTxIHPxuRBWWUe2Gzwya
+	 qezW634jSoUb0oZXXi+2b5FqLi4IKFpwwSpwlnDlmEe1dkxVWNP9E/Xt2A/5mQGMCq
+	 AVSuK+5A3P9RkD7ZCJyKUaryd4Hzr4oF3yOl3PWyyBKIJNgOemoprwLVudqImLFCu8
+	 FUJqjItJZyZBbMcrSk0VhO9AurPshS1pB1hxHqb18ywvq9zF/kQyv/s99LmIzxwzkQ
+	 BpvL8BiPaL9qmPOelhDr8GID6NWL3n3rZLUphBPaDekmQetFaD0SfCEI094i/QDI0G
+	 H8wDD+J6CL3BQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Paul Cercueil <paul@crapouillou.net>,
 	Vinod Koul <vkoul@kernel.org>,
 	Frank Li <Frank.Li@kernel.org>,
-	Sylvain Munaut <tnt@246tNt.com>,
-	Grant Likely <grant.likely@secretlab.ca>,
+	Alex Smith <alex@alex-smith.me.uk>,
+	Colin Ian King <colin.i.king@gmail.com>,
+	linux-mips@vger.kernel.org,
 	dmaengine@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Frank Li <Frank.Li@nxp.com>
-Subject: [RESEND v2 09/11] dmaengine: bestcomm: Check rh_create() return value in bcom_sram_init()
-Date: Thu, 10 Dec 2026 20:06:11 +0000
-Message-ID: <20261210200719.3541000-10-lee@kernel.org>
+Subject: [RESEND v2 10/11] dmaengine: jz4780: Fix descriptor cleanup on hwdesc setup failure
+Date: Thu, 10 Dec 2026 20:06:12 +0000
+Message-ID: <20261210200719.3541000-11-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210200719.3541000-1-lee@kernel.org>
 References: <20261210200719.3541000-1-lee@kernel.org>
@@ -66,50 +68,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rh_create() returns ERR_PTR(-ENOMEM) on allocation failure.
-bcom_sram_init() assigns this return value directly to bcom_sram->rh
-without checking IS_ERR() and passes it to rh_attach_region(), which
-dereferences the error pointer.
+When jz4780_dma_setup_hwdesc() fails in jz4780_dma_prep_slave_sg() or
+jz4780_dma_prep_dma_cyclic(), the error paths pass &jzchan->desc->vdesc
+to jz4780_dma_desc_free() instead of the newly allocated &desc->vdesc.
+This leaks the newly allocated descriptor and either dereferences NULL
+when jzchan->desc is NULL or frees the currently active descriptor while
+it is still in flight.  Furthermore, jz4780_dma_desc_free() derives
+jzchan from vdesc->tx.chan, which is not yet initialised before
+vchan_tx_prep() is called.
 
-Check IS_ERR(bcom_sram->rh) after rh_create() and unmap the SRAM region
-on failure.
+Initialise desc->vdesc.tx.chan in jz4780_dma_desc_alloc() and pass
+&desc->vdesc to jz4780_dma_desc_free() in the preparation error paths.
 
-Fixes: 2f9ea1bde0d1 ("[POWERPC] bestcomm: core bestcomm support for Freescale MPC5200")
-Closes: https://sashiko.dev/#/bug/linux-c3caaf6f-9a88-4451-b40e-d061c1fdeabd
+Fixes: fc878efe84c3 ("dmaengine: jz4780: fix resource leaks on error exit return")
+Closes: https://sashiko.dev/#/bug/linux-b39121ef-5ffb-401a-9d04-0afccd467bde
 Cc: stable@vger.kernel.org
+Reviewed-by: Paul Cercueil <paul@crapouillou.net>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 RESEND:
- - Collect Reviewed-by from Frank Li
- drivers/dma/bestcomm/sram.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ - Collect Reviewed-by from Paul Cercueil and Frank Li
+ drivers/dma/dma-jz4780.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/dma/bestcomm/sram.c b/drivers/dma/bestcomm/sram.c
-index d33e0f931682..24bdc06de250 100644
---- a/drivers/dma/bestcomm/sram.c
-+++ b/drivers/dma/bestcomm/sram.c
-@@ -88,6 +88,10 @@ int bcom_sram_init(struct device_node *sram_node, char *owner)
+diff --git a/drivers/dma/dma-jz4780.c b/drivers/dma/dma-jz4780.c
+index e610aba09418..31c054836313 100644
+--- a/drivers/dma/dma-jz4780.c
++++ b/drivers/dma/dma-jz4780.c
+@@ -248,6 +248,7 @@ jz4780_dma_desc_alloc(struct jz4780_dma_chan *jzchan, unsigned int count,
+ 		return NULL;
+ 	}
  
- 	/* Create an rheap (defaults to 32 bits word alignment) */
- 	bcom_sram->rh = rh_create(4);
-+	if (IS_ERR(bcom_sram->rh)) {
-+		rv = PTR_ERR(bcom_sram->rh);
-+		goto error_unmap;
-+	}
++	desc->vdesc.tx.chan = &jzchan->vchan.chan;
+ 	desc->count = count;
+ 	desc->type = type;
  
- 	/* Attach the free zones */
- 	regaddr_p = NULL;
-@@ -111,6 +115,8 @@ int bcom_sram_init(struct device_node *sram_node, char *owner)
+@@ -379,7 +380,7 @@ static struct dma_async_tx_descriptor *jz4780_dma_prep_slave_sg(
+ 					      sg_dma_len(&sgl[i]),
+ 					      direction);
+ 		if (err < 0) {
+-			jz4780_dma_desc_free(&jzchan->desc->vdesc);
++			jz4780_dma_desc_free(&desc->vdesc);
+ 			return NULL;
+ 		}
  
- 	return 0;
+@@ -426,7 +427,7 @@ static struct dma_async_tx_descriptor *jz4780_dma_prep_dma_cyclic(
+ 		err = jz4780_dma_setup_hwdesc(jzchan, &desc->desc[i], buf_addr,
+ 					      period_len, direction);
+ 		if (err < 0) {
+-			jz4780_dma_desc_free(&jzchan->desc->vdesc);
++			jz4780_dma_desc_free(&desc->vdesc);
+ 			return NULL;
+ 		}
  
-+error_unmap:
-+	iounmap((void __iomem *)bcom_sram->base_virt);
- error_release:
- 	release_mem_region(res.start, resource_size(&res));
- error_free:
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
