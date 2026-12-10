@@ -1,107 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796878220;
-	b=NE5YQhZ5IuvnULU5JEO8nShjmeUCcJPo4V3w+Zzj0HgJ3Q0FknN0tgfMKwSiSiyajLMr
-	 N5N45HEC+ACJwwCxgkzbkHSkM3dN5yhIXWEe8hTjPjQ/gsz65pp2x9Zmo50MqtUumQcUB
-	 bXZ7yX0beNgkEQvmt8uQl0hWGh9wbnW6Dxc3o6efuSGDFXuMo/acqUYvfMCREZ4UAyJQh
-	 ZC/OomE4Pe+q4faeDkcsFy6uWRQOTqkxODnDlbVMQtASJmt2G+Pdm+tiQ19eNLXFe9XNC
-	 ZvRnyNg8gAbh7b6nUUa/OgjBOtq0duym5bxoyW2b3CX/PfqfWCbYKZ1VPov33UAuFDQ==
+	t=1796878215;
+	b=AUMEmaoMd3GhjOuh3tRJlVoO67DhJ7UjnT9z5HAVlxUhMAgGUQgi/vxjI4l3M9cnNpva
+	 Xo1Ju7vI0SD2lE6haIhAfAGhla4FrbpVdjxmDgPlna70kCHEWeTuYf+jhJXE6bsYW1Nxf
+	 GnVKHezzAdfFJBNysAAU2rFehsIwkmeToz2PkCjkgvHN+sr68DykZrj/mcc2bVodbiTKw
+	 /89dPGuZa+Jbq5IbxPikqDYZAt2YZ/q3exaYkevytc68ke1wP98TO6PA9MGdkxJFAR3gl
+	 4Jr+Y7sZ3CDl5qURsHnh8YuP2oNHV/QxTPdKDFEL5YaXrCchZrgx+zH9Lmsq8diAfBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796878220;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=CYrptChMnMVJpoyWKBtlR62C8sF34ELu66tYy08F5LE=;
-	b=0LL+7ooLZ+h93yBa+YHMrDrjQULED6g9TUflOMRBOAND8/3ITBgqzqeKZYB/PTbz7zd3
-	 NuOxoooF2YDuyJUB07ClwrrpdTXFaduvEpVqYrKBkHv6gm7hApGQC8B6gv1U9a6nHbje2
-	 NmKiCju4knPS1GG8jO/1AqkXjMoy03r4+bkmu2w5Mhg4jhQiHx2SnQtJGQ/wSsCpKVssc
-	 t9ZbNyTmQRRGR6wfLmGKlz0RBix/xQhpel6/2I/hpkJXZsZgsLvUJPXW6HgwIuLTmLQkK
-	 TpgE4CoBtw8NIsUvPh0YiEp1Xefqq57vqgopndOI/m+3yVOMrYHCcD1DGvvnAJbMq0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796878215;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Lh3PoCbjg9NKSJD8fz9J+mbkfxsvrTk/me37DvGxgMw=;
+	b=yWGLz1wyXInTqFiFWaxZkJWyp0G68wZ0DVgVv2ht4aC5WyIJLAxlsr1v7Z8o5yez5bqm
+	 UdomHRJnIvTVRMGSM/9vtu8Kwn/ige+n2ZCfUu+y1VfYkEF0NwormfxsDOSKGlyeeDqeb
+	 ZuLiQaUcGnv1gkbdK4LL4rf2XyOCv1wSAVsXKXYXwXlvlILJ0jZiySfKBsO+ijZYSTm+y
+	 rjYWT4ge7uRjmJTWI0QVVlhnIBfvCbKMp0tDfsVfdvymlZQVvepte+Dz5VQARrKVVZIL/
+	 Ldw9oCI5GVEG6ZdMrHz1imv+HA5CXDxWY84VfTgYH+yrjolKiBu16gip9CVxxo6Jpvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=XU6ZteBp;
-	arc=none smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=G0YCvVh+;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A73606A32D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 04:50:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5A73606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71D1F606A327;
+	Thu, 10 Dec 2026 04:50:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71D1F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=XU6ZteBp
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b30cbfa628so11903617b3.0
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 20:50:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796878219; x=1797483019; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CYrptChMnMVJpoyWKBtlR62C8sF34ELu66tYy08F5LE=;
-        b=XU6ZteBpXDo/QEPQ7RR6wPqJEC7UQ/8pxatbK3R8BoMDIMhOz7cgVSbBMXRiNSmL4I
-         2FB39SkUdiXVQ1XuyHfS1TN7jE50zsqFoxGuYq/9t5gTuvecK3Tik98bqNabOcg3LKlP
-         viGYjX9J6FsMPxejZ5US0GBOuMJtgQ1FeiyPc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796878219; x=1797483019;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CYrptChMnMVJpoyWKBtlR62C8sF34ELu66tYy08F5LE=;
-        b=Im9d5hdjWl+AHSv3P+V/CbLJWTKbj+Agi1JfNYmYHg4Bl27MW4lnygETWz4eiAMk+8
-         P9Pj3n/59EZsw5Ma51V2cnj+vkjpFgytOrH6jdovr4Gt6tp4dbBkzKmExy2TYVMN6Ai0
-         lOd60/Q1Kp5r6x4v+go7rsTfjShHbmE6ngRBzVK983R6HlZU0Sfj12pCu+oLuifbrCA2
-         icc7yRjb7HzOI5yq4KlLz+4vXsm8FpnkrZhf6ESmNSuX9cb/UUY8geskyXaD7SDLS3c6
-         CvWu3V1S6zJ5lybNzF2ksQ4ZNJ6S/Vhg7EhzSrmUpZ80Tgit+JQj3aSKdX5aQf3Ndy9K
-         GWOw==
-X-Forwarded-Encrypted: i=1; AL+hErHDnVttuekCNVe0GOPEE4HwD+hLV5a5BCpTa7UUEj0cc79tA9A5Lh8WAMP96TmicryOtMf6nzU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/pjN1LgKdVI28znzrAljoDU/5BOTTrWCz+hF6bp9ZB4urXLYyO
-	ntEWchM19X5AiVemMZ+K5XW3/f6QFhtsottautZ4ahrrOj8NaN0v6Z1gegGKPiFktc8=
-X-Gm-Gg: AZFdTZfuB9mtHBBCgEiuO8jiDIZLiwN9+yazp29w/6q4uSVkAHmwrwRL1oDhG5WuoM9
-	zl/kiw/brmBI+DLWWcreF8D/I7CN7qyClgLMbVcchzJf+EuCYsIxli/Mmp0+Hxf8qkYeGTVfCrg
-	bAeSBxk/vmmvnh6QzspMUzT7C83NSviIIHX/jPPDgigiy+7nQAU/68v/aJPyCca3ETXhOP+3J5L
-	Xf9JHrduWsZ7F9Bz93xUQ3YxMLl5lLWTO/sZ+lab9DR3O028J4wq7Oj2sYrBycerCWxvSOLfv5p
-	R7MNWLjnhVOY8QJv+/Tydimja8J73LeWwpe4ZnZaI5OUAHltisXIuYCF+V5o8rXWlAiVwjSf0F6
-	7MGFkkj1a7/vLyFQT6E9QWT0Nhejn5uDiOvMkzUgxOos4X1dYTvHnIk08wTq7mT1RdcW0Ga1u16
-	yLuwpWtPCC6Np5SRAREqYlPN1BqTyQd4AWJ6E4OQhppeomaPUsTL8303Il0HaeaeEpUT8hyX89I
-	Ca41E7UJ621yiImdxi24eQOe+cWPGiWwcrBr1chjCa2bHRVjkEh1vfSXRP/hSFXdGgICrIB2mMW
-	ph3NKvB/xi51BVCyNeUnQRMeBhtELWvbD6Z5i/gKlU4CM8u9IH4mWR6KZGx/3WK3jHbvPDKDXzV
-	Gq5VXjzZ+G0JkvSJzLgZZv+H7g7xEOxSHiCvZZhGjzBXwVFy8oYOUmpvut9lM2Strmjlg73qDRk
-	wP+L+uwXfujJbF5rm2GSqg10h+lTKmHq3wngo0jS0yzYCKKjcRv0w+uxB83rAQnyZLAf5Z2tNWj
-	sOyRGzwC7LCax/NpnYg5gBF1TLwh/J0qT3G9t0t
-X-Received: by 2002:a05:690c:92:b0:8b2:e86a:8f0a with SMTP id 00721157ae682-8b735b8b542mr23430877b3.59.1796878219003;
-        Wed, 09 Dec 2026 20:50:19 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b73666793esm19904427b3.14.2026.12.09.20.50.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 20:50:17 -0800 (PST)
-Date: Wed, 09 Dec 2026 23:50:14 -0500
-From: Chris Down <chris@chrisdown.name>
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com,
- david@kernel.org, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org,
- mhocko@suse.com, mingo@redhat.com, peterz@infradead.org,
- juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com,
- rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
- vschneid@redhat.com, kprateek.nayak@amd.com, ziy@nvidia.com,
- baolin.wang@linux.alibaba.com, nico.pache@linux.dev, ryan.roberts@arm.com,
- dev.jain@arm.com, baohua@kernel.org, lance.yang@linux.dev,
- usama.arif@linux.dev, kas@kernel.org, akpm@linux-foundation.org,
- joshua.hahnjy@gmail.com, rakie.kim@sk.com, ying.huang@linux.alibaba.com,
- matthew.brost@intel.com, byungchul@sk.com, apopple@nvidia.com,
- ljs@kernel.org, surenb@google.com, shakeel.butt@linux.dev, pfalcato@suse.de,
- jannh@google.com, shy828301@gmail.com, hannes@cmpxchg.org,
- yu.c.chen@intel.com, yujie.liu@intel.com, raghavendra.kt@amd.com,
- stable@vger.kernel.org
-Subject: Re: [PATCH v6 6/8] sched/numa: scan PID-inactive VMAs for promotion
-In-Reply-To: <20261210022805.3519876-7-gourry@gourry.net>
-References: <20261210022805.3519876-1-gourry@gourry.net>
- <20261210022805.3519876-7-gourry@gourry.net>
-Message-ID: <axovhvtE9jShNrCm@chrisdown.name>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=G0YCvVh+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Lh
+	3PoCbjg9NKSJD8fz9J+mbkfxsvrTk/me37DvGxgMw=; b=G0YCvVh+eyJ74FUrmK
+	z9Iqn5purSBcjDABzMUEnDwAUpLYv0Qt28dMFxarvEaABOARaUafPFKwTZSHuhd2
+	+Dsi+piAeSha+wJUNX7fl2OPkibDeKi+1EH7hi+julKBvGFwyrhuSelNifgTPb7M
+	yACNNYPzdiPNlrIBySzLc5asI=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgBXxKNmLxprkFmzKw--.60204S2;
+	Thu, 10 Dec 2026 12:49:43 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Ilya Dryomov <idryomov@gmail.com>
+Cc: Alex Markuze <amarkuze@redhat.com>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH] ceph: validate xattr blob presence in cap messages
+Date: Thu, 10 Dec 2026 12:49:40 +0800
+Message-ID: <20261210044940.20-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,23 +64,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgBXxKNmLxprkFmzKw--.60204S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw43JFW5Ar1fuFW3Ww17Jrb_yoW5WFyrpF
+	WxKryfGrs5Xasru3s2yw1jv3WFk395WFyUKrW2ywnIya15XF1fKryFk3y5Kr9F9r1DJ34q
+	9r1qqayDJF45Xa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zibdb5UUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7gdGhGsaL2eL0AAA3J
 
-Hi Gregory,
+ceph_handle_caps() uses h->xattr_len from the message front to decide
+whether a cap message carries a new xattr blob, but the blob is the
+message middle segment.  The messenger only allocates msg->middle when
+the message header's middle_len is non-zero (both msgr1 and msgr2), and
+h->xattr_len is never cross-checked against it.  A CLIENT_CAPS message
+with xattr_len != 0 and middle_len == 0 therefore reaches
+handle_cap_grant() with xattr_buf == NULL:
 
-Gregory Price (Meta) writes:
-> 		placement_due = vma_needs_placement_scan(vma);
-> 		scan_started = mm->numa_scan_offset > vma->vm_start;
->-		pid_scan_allowed = vma_pids_forced || placement_due;
->+		pid_scan_allowed = tiering || vma_pids_forced || placement_due;
+	ci->i_xattrs.blob = ceph_buffer_get(xattr_buf);
 
-Hmm, I think combined mode still needs the force pass, otherwise for VMAs
-that are not placement_due a bunch of work that may be needed is missed
-(like placement hinting faults, PID history updates, the starvation
-fallback, etc).
+and ceph_buffer_get() unconditionally does kref_get(&b->kref), so the
+client crashes.
 
-I did a little test with 64 threads and a 100-200ms scan period, and in
-that case affected VMAs take 16 to 23 seconds to come back in mode 3
-against a couple of seconds without this (or in mode 1).
+The sender is normally a trusted MDS, but a malicious, intermediate, or
+buggy MDS can send such a message for an inode the client has cached;
+for GRANT/REVOKE the client also needs a cap from that MDS, while the
+IMPORT path only needs the inode.  The client does not need to do
+anything.  This is a robustness fix rather than a security boundary.
+
+Reject the whole message in ceph_handle_caps() before any state is
+changed when xattr_len is non-zero but the middle segment is missing or
+has a different length.  This covers GRANT, REVOKE and IMPORT.  Keep
+the NULL guard in handle_cap_grant() as defence in depth.
+
+Reproduction: a patched MDS (or fault injection) needs to send a
+CLIENT_CAPS GRANT for a cached inode with xattr_len != 0 and
+middle_len == 0; mounting a KASAN kernel client and triggering a getxattr
+is not required.  The NULL dereference was not reproduced at runtime
+here; this was found by code inspection.
+
+Fixes: a8599bd821d0 ("ceph: capability management")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+ fs/ceph/caps.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index 3527e56..2de50ef 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -3918,7 +3918,7 @@ static void handle_cap_grant(struct inode *inode,
+ 	}
+ 
+ 	if ((extra_info->issued & CEPH_CAP_XATTR_EXCL) == 0 &&
+-	    grant->xattr_len) {
++	    grant->xattr_len && xattr_buf) {
+ 		int len = le32_to_cpu(grant->xattr_len);
+ 		u64 version = le64_to_cpu(grant->xattr_version);
+ 
+@@ -4710,6 +4710,20 @@ void ceph_handle_caps(struct ceph_mds_session *session,
+ 	if (msg->front.iov_len < sizeof(*h))
+ 		goto bad;
+ 	h = msg->front.iov_base;
++
++	/*
++	 * The xattr blob lives in the middle segment, which the messenger
++	 * only allocates when the message header says it is non-empty.
++	 */
++	if (le32_to_cpu(h->xattr_len) &&
++	    (!msg->middle ||
++	     msg->middle->vec.iov_len != le32_to_cpu(h->xattr_len))) {
++		pr_err_ratelimited_client(cl,
++			"mds%d caps msg xattr_len %u mismatch\n",
++			session->s_mds, le32_to_cpu(h->xattr_len));
++		goto bad;
++	}
++
+ 	op = le32_to_cpu(h->op);
+ 	vino.ino = le64_to_cpu(h->ino);
+ 	vino.snap = CEPH_NOSNAP;
+-- 
+2.53.0
+
