@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915642;
-	b=JbXqptKAmW/KSves+bDQH4qTJ/94SewlB5z31dGmxvObc76S73h/l070BLHbFrYHYsnF
-	 sqfP4+u9aT5sGCtPQZSi4QrB66Ujtd51k9sLnE2yR0Vbtkbmq0MvWty9twz4eL8May+5b
-	 QM2lq+1ppEmxHQZDGO1F68V+nxxH08ZoUjSbYDV++yUzyOTRt4GT8OVlWqkQsx73newvS
-	 4x8i8gIRrp9dgPiIMeZb4FmeqKYDdO09bcJ9EzSYUZoXZ25D9DprIqlqn/j3n0bg2PFq+
-	 Gqm/Th8Szqsf6Z4NwFsPUbOZlXqfRu1XJKQpXwx83I1kbPxO0BueSU7BKjHKLtxn0Rg==
+	t=1796915643;
+	b=yyLjO+mrUlae3T3iht6leCuO4kLIDqXETQPOeqGGO4nEEDHhDQtCVY2WkQQj6TtB0LMq
+	 iiwvTbKWI1986ouvnDSfLDW1ffkIFKb4BUuRm2d1R42j1bNbryR2FiOu88PhJfLTbOC9p
+	 C5VGcgy4rr4WZ24l/1AODQ9zsatQ98NvrIZ9xxceXduP+jnp+wt1W93NukOAWwJF22RKE
+	 wox3Aw3LNN9pITehXvrTzgAViZwqOBBLorgKfsPYvVUPb/9WDNZEqSHuHI2eAoVEBo+vx
+	 QMs2TmQ3YF1spHhgFnxEvZrfCATn1uVN2/JerA23L0+iNt3gAC+i1itMNnOGReF5V+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915643;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bRJ7JqKmROWcvyxDGbj1IZZQBTI2kPcEepw45IO4li4=;
-	b=AvaHSpmEmnyhl7cEsiySdPqBKeMs2+AXO1Ws3d1ma23g7DAt+LYZkSH4SZHs+NZFU3O1
-	 w4WbMVtAGQ19AO7/1rTmuEipP+kyFZRCyPKhejLPYbxaCwjq4aNmN7hwZSvt+2wmYzrIU
-	 dp5P+BZXyC41tOBTVFleuRNOF5Ck9mauBv3740hF8ItnynOIjxygh5xwr5Jllil02Vm87
-	 6Xh07HQeM6CXr69/F1W28/fUlOCwdns4q23o3ZQxxbjXuts4wMw7XAgA0N6Xrpual2VUU
-	 +3Ud8oydpUsWMFFSHg1/3AjTEB80Yt/tANhy1ACwA47KxKmDwVz0qQIPjkIO7cKph2Q==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=7etguw6sRv50YFSDTWq6bjKDWyJuCD827wikBHPEDsk=;
+	b=bQHRXiHH8sEVEnnFRAcQAlPHiTvVDNHym74+kFSkyE9Qqkd5YFY5uc3apEzYtoNFkZZW
+	 v44G7DwxNHyJtWdlr6SbQVAVk+h1XCMYWbGDG92kdy+YuUNHFDo9Ztd4HXW8jNTqXGJvQ
+	 VFq3VStefeOxdvnYGOtQxoxQRQfSaTeYRtLMYGewJsRYoaYhE88e8Ew4pn67x2+OnYrBS
+	 XniqrTkMPDcOeMIqIWZ7RAIiZZM0nLSZNVuLGNydnU7rNUUMdnZRagdR+JdN+7A1MMsb2
+	 9Tms1xPMcxL56RZ+r8gYHGRGWHBOr9bLZV5t9SU+hIutfD0ZY89xYQdSc9+aEGS9jAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QFlCpNvK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vk3vT4ts;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FDA606A31A;
-	Thu, 10 Dec 2026 15:14:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5684606A32D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:14:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QFlCpNvK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E455F1F00936;
-	Thu, 10 Dec 2026 15:14:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915642;
-	bh=bRJ7JqKmROWcvyxDGbj1IZZQBTI2kPcEepw45IO4li4=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vk3vT4ts
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35C1C1F0092B;
+	Thu, 10 Dec 2026 15:14:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796915642;
+	bh=7etguw6sRv50YFSDTWq6bjKDWyJuCD827wikBHPEDsk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QFlCpNvK2YSkPRym/lK3kTOyuT9KMbJiTKdVsZZs8X6mNzj4jveT+PySlwKw4LSTU
-	 eM1sz8moxiw3uBbfm178BJmu2fTEzQiBO7vn3W/p+9Hymf+mrQTrc95mbDyD+UWvJF
-	 LkOARcFWivp2PlYKO1yjCEuIq6piAcixsuwinM2I=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=Vk3vT4ts/u/w/ctxBhdmIbFUhLkJabAlmWlravF+TZJerUUh3w6UtKs0IuQHY/wN0
+	 tF5e8i8h/+Qq+fWmp+xvbDEkqyFR6l1lBh+3szE9M/nhb4ANBSgUMxWUp5Ng7GwYqt
+	 gVrEB+Jgy2oUmvTzFAOtNAt5fYM+uMxk62hnD/CGLahMgi0hvRuYjBIYSvxrKh6DVi
+	 BV0OlNAg6Ed6jO3tCaLOGwChxOcmr8Ca+JuXyJENzBUwFAia4S+4HAfmrMJSxYlm6q
+	 rXecCDkbOry5/XEDkl81ThEz+WWfecfaVKqPie1VgxQ0T2c799gi+ELTj4E1kykAeB
+	 MesbTG3ygrtJA==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	"Vishal Moola (Oracle)" <vishal.moola@gmail.com>,
-	Rik van Riel <riel@surriel.com>,
-	Yang Shi <shy828301@gmail.com>,
-	Kefeng Wang <wangkefeng.wang@huawei.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Antoine Tenart <atenart@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 058/502] mm/khugepaged: convert collapse_pte_mapped_thp() to use folios
-Date: Thu, 10 Dec 2026 14:33:26 +0100
-Message-ID: <20261210134024.706218317@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
-References: <20261210134023.102649807@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.18.y] tracing: Free all event filters after RCU synchronization
+Date: Thu, 10 Dec 2026 10:14:00 -0500
+Message-ID: <20261210151350.3352479-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121004-uranium-tremor-6326@gregkh>
+References: <2026121004-uranium-tremor-6326@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,169 +61,347 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+From: Steven Rostedt <rostedt@goodmis.org>
 
-------------------
+[ Upstream commit 83df541b1f18c8cfde571fe1a9e23ecb61c93613 ]
 
-From: Vishal Moola (Oracle) <vishal.moola@gmail.com>
+The global functions free_event_filter() and ftrace_profile_free_filter()
+do not wait the full tracepoint synchronization needed before freeing a
+filter. That is, if a tracepoint was activated and disabled, there could
+still be an in-flight reading of the tracepoint that accesses the filter.
+If the filter is freed before that RCU synchronization, it could cause a
+use-after-free bug.
 
-[ Upstream commit 98b32d296d95d7aa0516c36b72406277412268cd ]
+Most of the filter freeing code uses a delay_free_filter() call or uses a
+try_delay_free_filter() to wait for the synchronization period to finish
+before freeing the filters.
 
-This removes 2 calls to compound_head() and helps convert khugepaged to
-use folios throughout.
+The try_delay_free_filter() allocates a temporary list object to use to
+hold the filters to attach to the RCU and work queue callbacks. If the
+allocation fails, it simply calls the trace RCU synchronization needed in
+the function (causing the caller to wait).
 
-Previously, if the address passed to collapse_pte_mapped_thp()
-corresponded to a tail page, the scan would fail immediately. Using
-filemap_lock_folio() we get the corresponding folio back and try to
-operate on the folio instead.
+Since filters are only created when used there's no reason to create a
+separate descriptor to hold the RCU and work queue fields. Just add them
+to the struct event_filter structure and then use the filter itself to
+add it to the RCU lists for freeing. This means that the
+try_delay_free_filter() call will always succeed.
 
-Link: https://lkml.kernel.org/r/20231020183331.10770-6-vishal.moola@gmail.com
-Signed-off-by: Vishal Moola (Oracle) <vishal.moola@gmail.com>
-Reviewed-by: Rik van Riel <riel@surriel.com>
-Reviewed-by: Yang Shi <shy828301@gmail.com>
-Cc: Kefeng Wang <wangkefeng.wang@huawei.com>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Stable-dep-of: 043a2260b96f ("mm/khugepaged: don't map folios that are not uptodate in MADV_COLLAPSE")
+Instead of having a separate item and list head descriptor for the freeing
+of the filters, the event_filter itself is used. For freeing a list of
+filters, use the first one as the list_head and attach the rest to that
+filter and send that first one to the RCU function callbacks.
+
+The try_delay_free_filter() is replaced with a free_filter_init() that
+will initialize the filter->list to be an empty list and send it through
+the delay logic.
+
+Now update the free_event_filter() and the ftrace_profile_free_filter()
+functions to use the new free_filter_init() so that their filters wait the
+necessary duration before being freed. This also removes a lot of code and
+makes it simpler.
+
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261201155010.3f9d268d@gandalf.local.home
+Fixes: a9d0aab5eb33 ("tracing: Fix regression of filter waiting a long time on RCU synchronization")
+Reported-by: Antoine Tenart <atenart@kernel.org>
+Tested-by: Antoine Tenart <atenart@kernel.org>
+Link: https://lore.kernel.org/linux-trace-kernel/20261126132830.14992-1-atenart@kernel.org/
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+[ sashal: Kept the RCU callback on system_wq and replaced kzalloc_obj(*filter_list) with kzalloc(sizeof(*filter_list), GFP_KERNEL). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/khugepaged.c | 45 ++++++++++++++++++++-------------------------
- 1 file changed, 20 insertions(+), 25 deletions(-)
+ kernel/trace/trace.h               |   5 +
+ kernel/trace/trace_events_filter.c | 153 +++++++++--------------------
+ 2 files changed, 54 insertions(+), 104 deletions(-)
 
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 2eae83f34c76c..a870ed3d6b98d 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -1475,7 +1475,7 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 	bool notified = false;
- 	unsigned long haddr = addr & HPAGE_PMD_MASK;
- 	struct vm_area_struct *vma = vma_lookup(mm, haddr);
--	struct page *hpage;
-+	struct folio *folio;
- 	pte_t *start_pte, *pte;
- 	pmd_t *pmd, pgt_pmd;
- 	spinlock_t *pml = NULL, *ptl;
-@@ -1508,19 +1508,14 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 	if (userfaultfd_wp(vma))
- 		return SCAN_PTE_UFFD_WP;
+diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
+index 15e159a892809..7682b7a0ce4ea 100644
+--- a/kernel/trace/trace.h
++++ b/kernel/trace/trace.h
+@@ -1489,6 +1489,11 @@ struct prog_entry;
+ struct event_filter {
+ 	struct prog_entry __rcu	*prog;
+ 	char			*filter_string;
++	struct list_head	list;
++	union {
++		struct rcu_head		rcu;
++		struct rcu_work		rwork;
++	};
+ };
  
--	hpage = find_lock_page(vma->vm_file->f_mapping,
-+	folio = filemap_lock_folio(vma->vm_file->f_mapping,
- 			       linear_page_index(vma, haddr));
--	if (!hpage)
-+	if (IS_ERR(folio))
- 		return SCAN_PAGE_NULL;
- 
--	if (!PageHead(hpage)) {
--		result = SCAN_FAIL;
--		goto drop_hpage;
--	}
--
--	if (compound_order(hpage) != HPAGE_PMD_ORDER) {
-+	if (folio_order(folio) != HPAGE_PMD_ORDER) {
- 		result = SCAN_PAGE_COMPOUND;
--		goto drop_hpage;
-+		goto drop_folio;
- 	}
- 
- 	result = find_pmd_or_thp_or_none(mm, haddr, &pmd);
-@@ -1534,13 +1529,13 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 		 */
- 		goto maybe_install_pmd;
- 	default:
--		goto drop_hpage;
-+		goto drop_folio;
- 	}
- 
- 	result = SCAN_FAIL;
- 	start_pte = pte_offset_map_lock(mm, pmd, haddr, &ptl);
- 	if (!start_pte)		/* mmap_lock + page lock should prevent this */
--		goto drop_hpage;
-+		goto drop_folio;
- 
- 	/* step 1: check all mapped PTEs are to the right huge page */
- 	for (i = 0, addr = haddr, pte = start_pte;
-@@ -1565,7 +1560,7 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 		 * Note that uprobe, debugger, or MAP_PRIVATE may change the
- 		 * page table, but the new page will not be a subpage of hpage.
- 		 */
--		if (hpage + i != page)
-+		if (folio_page(folio, i) != page)
- 			goto abort;
- 	}
- 
-@@ -1580,7 +1575,7 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 	 * page_table_lock) ptl nests inside pml. The less time we hold pml,
- 	 * the better; but userfaultfd's mfill_atomic_pte() on a private VMA
- 	 * inserts a valid as-if-COWed PTE without even looking up page cache.
--	 * So page lock of hpage does not protect from it, so we must not drop
-+	 * So page lock of folio does not protect from it, so we must not drop
- 	 * ptl before pgt_pmd is removed, so uffd private needs pml taken now.
- 	 */
- 	if (userfaultfd_armed(vma) && !(vma->vm_flags & VM_SHARED))
-@@ -1604,7 +1599,7 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 			continue;
- 		/*
- 		 * We dropped ptl after the first scan, to do the mmu_notifier:
--		 * page lock stops more PTEs of the hpage being faulted in, but
-+		 * page lock stops more PTEs of the folio being faulted in, but
- 		 * does not stop write faults COWing anon copies from existing
- 		 * PTEs; and does not stop those being swapped out or migrated.
- 		 */
-@@ -1613,7 +1608,7 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 			goto abort;
- 		}
- 		page = vm_normal_page(vma, addr, ptent);
--		if (hpage + i != page)
-+		if (folio_page(folio, i) != page)
- 			goto abort;
- 
- 		/*
-@@ -1633,8 +1628,8 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 
- 	/* step 3: set proper refcount and mm_counters. */
- 	if (nr_ptes) {
--		page_ref_sub(hpage, nr_ptes);
--		add_mm_counter(mm, mm_counter_file(hpage), -nr_ptes);
-+		folio_ref_sub(folio, nr_ptes);
-+		add_mm_counter(mm, mm_counter_file(&folio->page), -nr_ptes);
- 	}
- 
- 	/* step 4: remove empty page table */
-@@ -1658,14 +1653,14 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- maybe_install_pmd:
- 	/* step 5: install pmd entry */
- 	result = install_pmd
--			? set_huge_pmd(vma, haddr, pmd, hpage)
-+			? set_huge_pmd(vma, haddr, pmd, &folio->page)
- 			: SCAN_SUCCEED;
--	goto drop_hpage;
-+	goto drop_folio;
- abort:
- 	if (nr_ptes) {
- 		flush_tlb_mm(mm);
--		page_ref_sub(hpage, nr_ptes);
--		add_mm_counter(mm, mm_counter_file(hpage), -nr_ptes);
-+		folio_ref_sub(folio, nr_ptes);
-+		add_mm_counter(mm, mm_counter_file(&folio->page), -nr_ptes);
- 	}
- 	if (start_pte)
- 		pte_unmap_unlock(start_pte, ptl);
-@@ -1673,9 +1668,9 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 		spin_unlock(pml);
- 	if (notified)
- 		mmu_notifier_invalidate_range_end(&range);
--drop_hpage:
--	unlock_page(hpage);
--	put_page(hpage);
-+drop_folio:
-+	folio_unlock(folio);
-+	folio_put(folio);
- 	return result;
+ struct event_subsystem {
+diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
+index c9889fa93f85d..f11cdc3b1828c 100644
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -1354,11 +1354,6 @@ static void __free_filter(struct event_filter *filter)
+ 	kfree(filter);
  }
  
+-void free_event_filter(struct event_filter *filter)
+-{
+-	__free_filter(filter);
+-}
+-
+ static inline void __remove_filter(struct trace_event_file *file)
+ {
+ 	filter_disable(file);
+@@ -1377,45 +1372,31 @@ static void filter_free_subsystem_preds(struct trace_subsystem_dir *dir,
+ 	}
+ }
+ 
+-struct filter_list {
+-	struct list_head	list;
+-	struct event_filter	*filter;
+-};
+-
+-struct filter_head {
+-	struct list_head	list;
+-	union {
+-		struct rcu_head		rcu;
+-		struct rcu_work		rwork;
+-	};
+-};
+-
+-static void free_filter_list(struct filter_head *filter_list)
++static void free_filter_list(struct event_filter *filter_list)
+ {
+-	struct filter_list *filter_item, *tmp;
++	struct event_filter *filter_item, *tmp;
+ 
+ 	list_for_each_entry_safe(filter_item, tmp, &filter_list->list, list) {
+-		__free_filter(filter_item->filter);
+ 		list_del(&filter_item->list);
+-		kfree(filter_item);
++		__free_filter(filter_item);
+ 	}
+-	kfree(filter_list);
++	__free_filter(filter_list);
+ }
+ 
+ static void free_filter_list_work(struct work_struct *work)
+ {
+-	struct filter_head *filter_list;
++	struct event_filter *filter_list;
+ 
+-	filter_list = container_of(to_rcu_work(work), struct filter_head, rwork);
++	filter_list = container_of(to_rcu_work(work), struct event_filter, rwork);
+ 	free_filter_list(filter_list);
+ }
+ 
+ static void free_filter_list_tasks(struct rcu_head *rhp)
+ {
+-	struct filter_head *filter_list = container_of(rhp, struct filter_head, rcu);
++	struct event_filter *filter = container_of(rhp, struct event_filter, rcu);
+ 
+-	INIT_RCU_WORK(&filter_list->rwork, free_filter_list_work);
+-	queue_rcu_work(system_wq, &filter_list->rwork);
++	INIT_RCU_WORK(&filter->rwork, free_filter_list_work);
++	queue_rcu_work(system_wq, &filter->rwork);
+ }
+ 
+ /*
+@@ -1424,43 +1405,25 @@ static void free_filter_list_tasks(struct rcu_head *rhp)
+  * Instead of waiting for it, simply call these via the call_rcu*()
+  * variants.
+  */
+-static void delay_free_filter(struct filter_head *head)
++static void delay_free_filter(struct event_filter *filter)
+ {
+-	call_rcu_tasks_trace(&head->rcu, free_filter_list_tasks);
++	if (!filter)
++		return;
++	call_rcu_tasks_trace(&filter->rcu, free_filter_list_tasks);
+ }
+ 
+-static void try_delay_free_filter(struct event_filter *filter)
++static void free_filter_init(struct event_filter *filter)
+ {
+-	struct filter_head *head;
+-	struct filter_list *item;
+-
+-	head = kmalloc(sizeof(*head), GFP_KERNEL);
+-	if (!head)
+-		goto free_now;
+-
+-	INIT_LIST_HEAD(&head->list);
+-
+-	item = kmalloc(sizeof(*item), GFP_KERNEL);
+-	if (!item) {
+-		kfree(head);
+-		goto free_now;
+-	}
+-
+-	item->filter = filter;
+-	list_add_tail(&item->list, &head->list);
+-	delay_free_filter(head);
+-	return;
++	if (!filter)
++		return;
+ 
+- free_now:
+-	/* Make sure the filter is not being used */
+-	tracepoint_synchronize_unregister();
+-	__free_filter(filter);
++	INIT_LIST_HEAD(&filter->list);
++	delay_free_filter(filter);
+ }
+ 
+-static inline void __free_subsystem_filter(struct trace_event_file *file)
++void free_event_filter(struct event_filter *filter)
+ {
+-	__free_filter(event_filter(file));
+-	file->filter = NULL;
++	free_filter_init(filter);
+ }
+ 
+ static inline void event_set_filter(struct trace_event_file *file,
+@@ -1479,47 +1442,33 @@ static void filter_free_subsystem_filters(struct trace_subsystem_dir *dir,
+ 					  struct event_filter *filter)
+ {
+ 	struct trace_event_file *file;
+-	struct filter_head *head;
+-	struct filter_list *item;
+-
+-	head = kmalloc(sizeof(*head), GFP_KERNEL);
+-	if (!head)
+-		goto free_now;
++	struct event_filter *filter_list = NULL;
++	struct event_filter *efilter;
+ 
+-	INIT_LIST_HEAD(&head->list);
++	if (filter) {
++		filter_list = filter;
++		INIT_LIST_HEAD(&filter->list);
++	}
+ 
+ 	list_for_each_entry(file, &tr->events, list) {
+ 		if (file->system != dir)
+ 			continue;
+-		item = kmalloc(sizeof(*item), GFP_KERNEL);
+-		if (!item)
+-			goto free_now;
+-		item->filter = event_filter(file);
+-		list_add_tail(&item->list, &head->list);
+-		event_clear_filter(file);
+-	}
+-
+-	item = kmalloc(sizeof(*item), GFP_KERNEL);
+-	if (!item)
+-		goto free_now;
+-
+-	item->filter = filter;
+-	list_add_tail(&item->list, &head->list);
+ 
+-	delay_free_filter(head);
+-	return;
+- free_now:
+-	tracepoint_synchronize_unregister();
++		efilter = event_filter(file);
++		if (!efilter)
++			continue;
+ 
+-	if (head)
+-		free_filter_list(head);
++		if (!filter_list) {
++			filter_list = efilter;
++			INIT_LIST_HEAD(&efilter->list);
++		} else {
++			list_add_tail(&efilter->list, &filter_list->list);
++		}
+ 
+-	list_for_each_entry(file, &tr->events, list) {
+-		if (file->system != dir || !file->filter)
+-			continue;
+-		__free_subsystem_filter(file);
++		event_clear_filter(file);
+ 	}
+-	__free_filter(filter);
++
++	delay_free_filter(filter_list);
+ }
+ 
+ int filter_assign_type(const char *type)
+@@ -2306,14 +2255,14 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
+ 				char *filter_string)
+ {
+ 	struct trace_event_file *file;
+-	struct filter_list *filter_item;
+ 	struct event_filter *filter = NULL;
+-	struct filter_head *filter_list;
++	struct event_filter *filter_list;
++	struct event_filter *efilter;
+ 	bool fail = true;
+ 	int ret = -ENOMEM;
+ 	int err;
+ 
+-	filter_list = kmalloc(sizeof(*filter_list), GFP_KERNEL);
++	filter_list = kzalloc(sizeof(*filter_list), GFP_KERNEL);
+ 	if (!filter_list)
+ 		return -ENOMEM;
+ 
+@@ -2342,18 +2291,16 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
+ 			fail = false;
+ 		}
+ 
+-		filter_item = kzalloc(sizeof(*filter_item), GFP_KERNEL);
+-		if (!filter_item)
+-			goto fail_mem;
+-
+-		list_add_tail(&filter_item->list, &filter_list->list);
+ 		/*
+ 		 * Regardless of if this returned an error, we still
+ 		 * replace the filter for the call.
+ 		 */
+-		filter_item->filter = event_filter(file);
++		efilter = event_filter(file);
+ 		event_set_filter(file, filter);
+ 		filter = NULL;
++
++		if (efilter)
++			list_add_tail(&efilter->list, &filter_list->list);
+ 	}
+ 
+ 	if (fail)
+@@ -2520,7 +2467,7 @@ int apply_event_filter(struct trace_event_file *file, char *filter_string)
+ 
+ 		event_clear_filter(file);
+ 
+-		try_delay_free_filter(filter);
++		free_filter_init(filter);
+ 
+ 		return 0;
+ 	}
+@@ -2543,9 +2490,7 @@ int apply_event_filter(struct trace_event_file *file, char *filter_string)
+ 			filter_disable(file);
+ 
+ 		event_set_filter(file, filter);
+-
+-		if (tmp)
+-			try_delay_free_filter(tmp);
++		free_filter_init(tmp);
+ 	}
+ 
+ 	return err;
+@@ -2595,7 +2540,7 @@ void ftrace_profile_free_filter(struct perf_event *event)
+ 	struct event_filter *filter = event->filter;
+ 
+ 	event->filter = NULL;
+-	__free_filter(filter);
++	free_filter_init(filter);
+ }
+ 
+ struct function_filter_data {
+@@ -2942,7 +2887,7 @@ static __init int ftrace_test_event_filter(void)
+ 
+ 		mutex_unlock(&event_mutex);
+ 
+-		__free_filter(filter);
++		free_filter_init(filter);
+ 
+ 		if (test_pred_visited) {
+ 			printk(KERN_INFO
 -- 
 2.53.0
-
-
 
