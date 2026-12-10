@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896492;
-	b=F9NH3R2Lt5vUCAdHPiL7Fk+H+Jxy8i0RpcabOEvVVoYP9PPFxhFn46tBIhpytedfPP30
-	 A6rpP4f4mfGzB9uQeVr/la6ayZ+KjJXWlR9kKY/tWvIjGf/0ifwdKU3ZUtma6c26l1jMs
-	 wnF87xW7es+O8gi5e9bYBtCfonP85COlyjFb+pOy+ftCMZ/kZvHiURuOTEeCCjejFH43S
-	 DmSiQg2iR6hVJGdcDC7NHVw9HQRiJZncQN7N/Lm3zhFD6k/XrsLqqoWsjrJAZuVMCEerM
-	 QtERLHA+KW74bUi2oq5Og4obsENtF93z0lzy7mMZXnWFW4VOlyhybUvGjmkEOruNY3g==
+	t=1796896501;
+	b=IYKNHxx3te1h9sVmU4qviBhh7Wa5cLEVGmQR8fb513n6SV21V0ZS3wGIYfHLN+btUzlN
+	 pvpljFUVr8EWMiXCoWg80db85PpKKb/gs+x14TJOUzpFPlNM4qu+DN7bnB6rJNZrvg8kG
+	 bRVHzbhJNSYSEQrzzxJPqH9qf8ju8kR5iGYYTDuse8X9io7ZDKZLoz0QHU0EVFzoBrxnx
+	 GvXa68hdStu6vjS2cq3E7Wcr4jzQZopJMv4hK5Noerk5B8kj+gwFwaHLEF1fZorhkgnEw
+	 bytuBlrQ6MHnOTEzZLKJCFaMQfMLxnx5EOu3fBlO3p8di2t/g7jHfndh+QWRWtAdzZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896501;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3blUImH+UaOClZlCt5W8nFpr52zgs8hpeJEf0Z8uu/s=;
-	b=sznc+/dRHCeVeGgXCp7PIMlkBWgMllkcIBbXFNDLJ+Uq01BDDUr5QzDyD6f6F8UGIbtK
-	 AZQt3Wl9EFeKRRsWs997IVDMyNQb4eFjO37Ehg902YjtnWKSkdLuEdgh6/i/j0UrUJ7yn
-	 mBgUgo8oXjYJ6rnSSLATYS70Ka+G/JWIcZcOYaXFGX2jN/OwO91Qvz0pFaW8gxp/f01qu
-	 P3rwxKbLGcBT161TcGAftMGoOk3eyjXBbQ0IOHyIS8qlWT0bhbJ615BRpofOja0mcYmpz
-	 OARxhG6UBhHRuqI5oxgLwWSKN6SxQmZWuy2o4vc/bTTzFBY6PvkoMaZoXdyelhTIpFw==
+	bh=irhn95mbd9Y/e+/EUdEfuuQaKwZqqi2Ugf1kyxoxm1g=;
+	b=1xRZ/nnULOSYXnF8+0LZxk0ynI2bLWOpoM4USAjdRgC+0eVnpzXl8upWbx9H6p+8B4bt
+	 tRx4sOE5vfzNQlISMRU0m3Tw/80GS72qJ0XUeRzu568YfoOmEW+Qx0dBlPTOIcL6y3EtR
+	 yiw5bK8wieVhymlmsHN75+Nhw5r3cqNMR9QmhEd92mcbMXMlnxyLULisKuuQKeiu6dg/L
+	 xIqvJHC/+PCr5TJg5vs5oUaYDQf1hIUjp8oLO9bXgAiAVCib54gswe5IOOtGqqSOtZL+7
+	 BC/OZJ8WLL4KFQVBa7E0ICelHBtGLsgHF05VDjxgHQQu23P/+v38ZtLyJKDUHA2iRaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eOmTb1t3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vXH+icXc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6AE7606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:54:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46CFB606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:55:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eOmTb1t3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D49D91F0092B;
-	Thu, 10 Dec 2026 09:54:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vXH+icXc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4560B1F00A13;
+	Thu, 10 Dec 2026 09:55:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896492;
-	bh=3blUImH+UaOClZlCt5W8nFpr52zgs8hpeJEf0Z8uu/s=;
+	s=korg; t=1796896500;
+	bh=irhn95mbd9Y/e+/EUdEfuuQaKwZqqi2Ugf1kyxoxm1g=;
 	h=Subject:To:Cc:From:Date;
-	b=eOmTb1t3AyjN/BmJePzN6YI0CjmOUaGOV4cSJ2qbxkqGZLxZHEltFDuAYeXm9fCif
-	 yb1bHsuPzN6LdlUlv3Sa6tAKmye5fzJ3B5ux6+8HfhfPmGrObo7zUYbp+6IRsuaDL5
-	 r52aEjt54m6x5B4nlYCiBbzUIBQXlXHKJf9wxcNI=
-Subject: FAILED: patch "[PATCH] xfrm: fix selector matching for IPv6 atomic fragments" failed to apply to 6.6-stable tree
+	b=vXH+icXcErKdnHDCkqUHsngYGxrQ6JEIKTrChH3QUarkIErVC+b98rt/qv+oXt3FC
+	 lIof/GeJIWCEBkGPm8aI0t79uzm/tbTwaCLd8Fvfg7Zdy+4fh6qP8CcrXkcIeUH+AF
+	 po/ROcLYrvCgo5owlyfAkFrIeVTWZSiEiggM2Efs=
+Subject: FAILED: patch "[PATCH] xfrm: fix selector matching for IPv6 atomic fragments" failed to apply to 6.1-stable tree
 To: Jeremy.Jean@oss.cyber.gouv.fr,steffen.klassert@secunet.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 10:54:49 +0100
-Message-ID: <2026121049-headband-duplex-3817@gregkh>
+Date: Thu, 10 Dec 2026 10:54:50 +0100
+Message-ID: <2026121050-matron-pandemic-cc3c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x f0c21f107b22100840b176b244a54b21bdba8aa9
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121049-headband-duplex-3817@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121050-matron-pandemic-cc3c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
