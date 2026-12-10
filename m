@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899064;
-	b=Gvq8R05Bog4P3OEwt/SG/YLwUT4V4ivDL8o8+VHBvm1QqUmkbSNftzcqnsjyHge7uSxT
-	 iYB4wUhlMtbGGU87FHyz4quZlRJ/x3/R7xJ7T5spicWHQ2z1sXa/VO/HpWZ4U+yerrdIW
-	 mQ8bFBpP5nxJHIWmv6x+MoHD80RMhTcUfmtWwTK51my7xUPOlhhIkGasXBd2UHzprRoJZ
-	 yPOssMvuALKq1CEhRe0ekWdVKfHydp4LDMCAaYRp3kDTiGDK7Nlw5XGEfAW39kF2j7cb4
-	 TydOJ58DBb6vS+DRUEPLJoevGH+alT3xpwK97GRcjyCld0hOjA056bHfeondOXI0e8Q==
+	t=1796899066;
+	b=Apxf/bFnxvh948Xxf1BktHT59nu0mKSECIDgdnUadIl5LDnq+FoGGF992uF1toAHNdbz
+	 sYmIXCcdSEJjT2Oj1kyuKoYQLCDDAgPxvmK4t1hDa6htRvEuFCaVhTgoys32HJjsakGSO
+	 qFcpemMlt/ZrJrW3gusc1Gsa4QSbo8LhpsaRavRk8mJSBwJiENyqYWAAYvevRnlJ8FTK3
+	 KceWCyGy3mXKLrhU4jy3wMzCTDRw0gbIguA1yX8Bs9SQ4eoEI3P1k6hZESRbLXvzWBbLO
+	 YNWmQlgpQ836MoIrkOvnpRF+ttqgzeEpjrNcCyVY+tiRO2H1TzDbfYTySNhRcNlxGQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899064;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899066;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=8T/ANMYHDnp4t25gvO1MYntpxCypLEccNbkjWBau2Z0=;
-	b=hYnTyeLemNYhB9BjZcnPujzGdSAFtlp1zSrYu/+j/Ky/X5UCrxLcZedY1sAMPsS/ttvr
-	 AXNn3WlnUcCXWiswezv3h0sk5WhQ4THUcd5B58gs0Gl9lQ4kDUH+jTNZPd0800iniZ59j
-	 jCZtK48SKwB4i+vPno0i6wISX4Yqy9EK8dFA7UIRIGe+toicm7czuFNhh+OSjksV/tgSS
-	 Nptv+l7xYThdN076EatEtSzuWmnzV+T3j0apcXurSmNa3Isb88Ftz1FUPms7+vU3+PaZA
-	 5M2s0ElzHhWcvACIgbwQb55INrLkr+ZUsTn5bTRlAhafw/W32MZ/Zv8aeNKiZ7Y+FtA==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=Xansr4tZ8rlEqAgY5GAjFteiMVrDZ0w/XPUKY57mhek=;
+	b=O8UK4fJBYTFQkINBLK9nfyN7uTgF4WFRMEiGDieQOMK1lKOtH6nrlZlUKZvgRN3jxceI
+	 aSVDsGfJD0SYtlWkvyti1s9xWfm7hhtucQ5K6yXT3XfY2EtOedb2IDhqCVgdHAkzf7amr
+	 QSk7tnHCL9myBNztDKXX8WmO20GMC66V14na9y9vJLdERrvxgrt0nO4syVPrlGDFKyUli
+	 i83wApMUbiHHKEGqGlDR8GLuortwyVsIZ6TFT+Wzk83xaCCbajsx3LO+FcRG7BSwvd8vP
+	 d2/klbfNEZDh9tdPX1a1KCkFzlLCI0rF3NPt00Y9t8YI6cFVqIZ65DMxisaA5PoyWfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hhHAq0O7;
-	arc=none smtp.remote-ip=209.85.161.41
-Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yPVYpnBK;
+	arc=none smtp.remote-ip=209.85.210.50
+Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C2C9606A681
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:37:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C2C9606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F714606A686
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F714606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hhHAq0O7
-Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-71ad099391dso842504eaf.3
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 02:37:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yPVYpnBK
+Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-85a5455bd3cso245107a34.3
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 02:37:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796899062; x=1797503862; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=8T/ANMYHDnp4t25gvO1MYntpxCypLEccNbkjWBau2Z0=;
-        b=hhHAq0O7Agh6rZPETeIiQU14kzuV4+7UNqRQdDgYqWNg6yEsejPE6Zc6vXcL+1EoD0
-         rHaKM2EkGuX/im1ZHM2Pz06c6oMDi6OrhzUJ1kIf3zT+6njIICRBexIxAoEUmItp+YQg
-         hcJcE3cNZ8U2jgY/a8xa7REu8/F2gOQWqw9L2g9HbYUGJO7WiXoGssQTaAEUwOeGqbD3
-         jSq5NGk9VDZ97OoDKCxhD9Fmb3BcEtQQBKIG8pib7FGDywLhYEaBbp2T510LSK1frfsh
-         Fo6ZvNQxwf41dyAVa0Vyn5E030npfMqLIlilh+C9xxshwCSWnj45P4Bm+7sE++3kJv+d
-         Qeaw==
+        d=gmail.com; s=20260707; t=1796899063; x=1797503863; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Xansr4tZ8rlEqAgY5GAjFteiMVrDZ0w/XPUKY57mhek=;
+        b=yPVYpnBK/5kFqBR+nOTrnQVQMLkSLls48t1sQH8Eq9FNIhon4hneudHt/Qy1OUz2K4
+         HwcXLlU3qp7mQg7C+CxmxpMtM0b9cJH5562MqwJmvXoosvKUOopso+Emo/2ko8AOPkYT
+         Rp9xQ9BBhSqUmm8cbT+q/Qr+PmXfmbkW5Hl+jIMjC0xWQ6MLlbk5ZEPFpRQPDEfyJm6n
+         6kC6rUn44BrizShqEcqogvK9UBuQ1RVwk2TjNiTxprDTvmdvJj0ssNtpxhZQoinLFrO/
+         eEjDl1o1bUZByZMPMrLBLYgddpimevv5r/r72eBOK7ai8K4o5QDG9RcArl0KFM9Xn93Z
+         ScZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796899062; x=1797503862;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8T/ANMYHDnp4t25gvO1MYntpxCypLEccNbkjWBau2Z0=;
-        b=pLObj+s1pmpU7TAgq0vY7dzJWAUNTf0JM9YWtk948Uqdbviq3lLT+bRe8q0smY1rRL
-         zSB7f6/Bw7h2e8co7yPxMKAl4qLiUwarlsAutoMOBKa6tvUaQueiLwMA7speHzTJzjot
-         0qAsB7J0pmvP/ClqtXaK1u/P3Ud0TZh5jTc9rHyr0xdjrmA/FkOPpGCEzO1gMJNM0mNA
-         1jE47BmHB61Y1KdVLDSke+tbw+yql1s4+1VoZy4v23UY6D9uBXAm/BNLMnaipwherwM6
-         sqS+b44nFRvf/ys8WCNY/KuEq8Kxg2o6WSiduf6sAAaFOF8TJfWF6L3vay3f7/EB5B4r
-         foqw==
-X-Forwarded-Encrypted: i=1; AL+hErHBYLQsYGp+NEbPOyXBzNRnyKtqbQw7GdVfwjbKvj6g1WBbDAf+j+zFY23MBTOC4hsM1mpC63k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/5NnXH9H4/qxt+0uKuGsFZz9CsUxHkX5WWMozusgRxXohhoXwv
-	2Y5D66h8V1HvTMWN99LnJoDHkuNnLiIyuGdzxzLm37phtLw7tMniCg7q
-X-Gm-Gg: AZFdTZeIkWZG1c0Ac0OBUCxGXYECsF3Ow9tURukLBm/qO6QXrKLxd9Vss+dkTPgcITu
-	jlkHsQ0kGQY1OmCyGUaJQlBJ5IsTEelYrEvmYw8svc02ZzJ4I79Z05h3LJ5lzeIDEzUsMC5XdCK
-	WrjQ8RZ6qYzvS6WR9M0f/ABsnKOyWEbJETeAJ5+qc269oEvlCbeuFMPeotCsaVUWG9cJKTo/rnk
-	Mcls6yo1/CvcrRcmzzyIG+qgp03w55BgZZHxXlLn5tZYm+mwG5tgrkZaBDL/Mvlpn2dhbJH8/6G
-	TczMSSRW9UIK1vamlt8GUFZLqJJ9wB/GPFE4NSkAJAx7L/BaXKVfQhSVFvxGL2msCfQWGpHIgnk
-	1EZRnxu4o8TBpjuLz/g4I9/qCuSnRzug7GhEYQkQV0HPmRBnNc5xNOdyciObBMfLfZLMRcnuwtg
-	9HANT79TEp7ABSpw5f+MtGBEjAXPjNO4qCTs4XDw/i4zwonnxiLSUBLDctenxnzkqrCqOttd1qe
-	x3q4oC25gNrYxqPnB+Y/l/IdaGS3plozFzOlwa17Cb6BT0fkPFeKYRelzjvbogi/4R2b4FokGSH
-	1gsbelNTtNNkM60FskdflDLOayHh9sQmX0eI6Aw41eKM5HGKuakoXIsQmCJ8PEJxPONtOu3NnO9
-	mmaHG4K5Ie6hmEc7Zi9CUDothUtzPIjgB+NnLMxsl7HE9OkNB5EgbHc6jK+4bjeWfv7ymVfYllG
-	UB6Yy0Zh/rH4RVtt9Hi5FCc7SkxFhyhOHemiuwguWwUiQS7aS+6hNcaHshIp1mGNVJPerwq3YMl
-	0CLLPq7dDpg/OEPnceYnDZ+
-X-Received: by 2002:a05:6820:161f:b0:70d:9063:1ff3 with SMTP id 006d021491bc7-71c2928d7eamr4378071eaf.0.1796899062029;
-        Thu, 10 Dec 2026 02:37:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796899063; x=1797503863;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Xansr4tZ8rlEqAgY5GAjFteiMVrDZ0w/XPUKY57mhek=;
+        b=ZSoF5gia+653oA7a5EJMdSD06SzoiJKXnck+Xlf5JkZMPaVIg8n+onDNrKeem7bjKZ
+         GZom9OAPmVaUUQuBZJLkURntQ/o2L9JT9kJlGl8j83fi7P3O6uR9WNKV4oZpn2P+tJEJ
+         Pgx/cRBJTnE+gaoVjFORJgkdtRlpzWAzNOaZWvNHThhSBm1G6fIy4/LHn5XFyC6pWuv4
+         vzBeGdDY5SsparETeOtCy3sQplXJBVCOVpB3Alh/IpfwyJeaN7+7GtthivKS50yRIS6k
+         pqDp8EMhhONR3CgRmYXoaLeu233C+w2RTixZyGKM4iWjamzV6bUrdC1quFrX+k7SbTyv
+         a/PQ==
+X-Forwarded-Encrypted: i=1; AL+hErEu8OoAILpRN2h9XQK151gMltzHEGjQY11P7kAA6JCO5/J+f8Uga8nQe+QG/a0x1nCfZb3vIU4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3TM8WDkqr1G55TP3vxE/C4nEsak4TKHVd63OsC/XXGzuWQcXx
+	WqKPaOAYcDP3aZ+0QEmUFZvv00lz8ApubzwJ2JrIHIa7kYjEnvwIkpA3
+X-Gm-Gg: AZFdTZdVBb50oUm/r0E/B77TrN6OTmaBmSP+U8Pz28LhXi1yn0T4I7x88yQS49scDLY
+	JG05DSjsDBTsRtWDQnRXAqNqdrYEZe7GYqyH2sbYQOD91GWc0ozmKe3VUegY+o7gCzY5Qp0LlPF
+	tuOjCawfbjD68+PwNCEFxNgqKRloHLFVxCugGqsZXaytsck+m/LY8BGYQixpFbWvIPcW+B/MtKv
+	jRbVFQHmH19DtZOnG4Ilrh3CmIO0cnPnwXKfyWsYoXOn2ADwHOcL4VbFGSGiYHt56qETSZdUyA9
+	8ZoM1vsXxOzcMFAjtQi6IKlRZE4HPGp68weimBsTBJShT1eCCWvnWOBzm4+0dLEClrnLOMorAzl
+	ku+YdyTP7XbMOPC1VgeDSUKVqex+eQtb0W2SJm509uu4kAFI4UIr+Z3fOJtII076RtV7WrAjcju
+	Uhfyf5oXOTuBal8iPO0L+tYX4KIrOZF113CKnN3qHNE1m2p/MFUPDyaRjputpYswwAZFpX4b1ni
+	UUO45gJI+SBMrl8So0R8WasF+wCY2ag1kdGtWfZEK8i4gN5HN28dFCJsTvaJVpgPhNdVYyPXBF+
+	ILyg7tKMRwmvRklpMv58RUTb7cxYi/P7Hf0WH1+zqyvTP7SvTZdKWTEjZQ51GNVxMornKi8VLcw
+	smihuIN8X2wM9t1osBj2tASf+tJpKYHxJX12M1BZRaE7rB/wuuaEheHlok+TZIr4lwH2HLOSnXY
+	plLlc34To2ps9VJcY4jk92KuPLUlgJ8Q+HWczYYJLHosYa9sYsNrvwn4oU6PceijjXSzAMQ84P1
+	WgJ6fVzYGmwvTPjxL5E/7Kb
+X-Received: by 2002:a05:6830:3149:b0:864:5334:70e7 with SMTP id 46e09a7af769-864533474bcmr762936a34.21.1796899063305;
+        Thu, 10 Dec 2026 02:37:43 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86450c4c6cesm1270269a34.6.2026.12.10.02.37.40
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86450c4c6cesm1270269a34.6.2026.12.10.02.37.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:37:41 -0800 (PST)
+        Thu, 10 Dec 2026 02:37:42 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Subject: [PATCH v5 0/7] nvmem: disconnect layout cells on unbind
-Date: Thu, 10 Dec 2026 03:37:34 -0700
-Message-Id: <20261210-submit-nvmem-provider-lifetime-v1-v5-0-6cf034d74f35@gmail.com>
+Date: Thu, 10 Dec 2026 03:37:35 -0700
+Subject: [PATCH v5 1/7] nvmem: disconnect published devices before
+ registration rollback
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,14 +97,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WRy27DIBREf8ViXWxefqqq8h9VF4AvDq1fBWyli
- vLvxU6lRFmlEpsRlzMzlzPy4Cx41CRn5GC13k5jFPlLgvRRjh1g20aNGGEFpbTEflGDDXhcBxj
- w7KbVtuBwbw0EOwBeKTaKKd7SmhktUeTMDow97R7vH1cdIZ+gwwb+m3DwvUTzcB1DSnrAwQE0y
- TGE2TdZ1tmQfoEboU8n12XzojKvh6y343LKrhfbTOadHW2250ujTszk8AinsBkN4L3cOzXJ616
- JEU4IF6xKWVWUpKaYYi/9UfaHm9nb9naPpKchtm8SLoXmUoIyIIjWVVvktFSlqGtGSFEZWcq6r
- SVBW+Gj9WFyP/uOV7r3+8c64yGYa6NaUVWUqfzQDdL2aYyy01d2T6yfIbJIrOLvcNC5oZV+JPI
- 7IiPPEHkk5owXlBQ5E4Q9EsWNyMhTrUUk1qUpc2MkQNHeEy+Xyy96HhgcuQIAAA==
-X-Change-ID: 20261117-submit-nvmem-provider-lifetime-v1-fb2b3d192fca
+Message-Id: <20261210-submit-nvmem-provider-lifetime-v1-v5-1-6cf034d74f35@gmail.com>
+References: <20261210-submit-nvmem-provider-lifetime-v1-v5-0-6cf034d74f35@gmail.com>
+In-Reply-To: <20261210-submit-nvmem-provider-lifetime-v1-v5-0-6cf034d74f35@gmail.com>
 To: Srinivas Kandagatla <srini@kernel.org>, 
  Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
  Michael Walle <mwalle@kernel.org>, 
@@ -115,91 +111,124 @@ Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
  Miquel Raynal <miquel.raynal@bootlin.com>, 
  Paul Cercueil <paul@crapouillou.net>, linux-kernel@vger.kernel.org, 
  linux-mtd@lists.infradead.org, James Hilliard <james.hilliard1@gmail.com>, 
- stable@vger.kernel.org, stable+noautosel@kernel.org
+ stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-A layout can be unbound while a consumer still holds one of its cells.
-Remove the layout's cells from lookup and drain accesses before its
-callbacks go away. Existing handles then return -ENODEV, provider cells
-remain accessible, and the layout can bind again.
+A consumer can acquire an NVMEM device as soon as device_add()
+succeeds. If sysfs setup then fails, registration can tear down the
+layout while a cell read is still running its post-processing callback.
+Normal unregister disconnects the provider and drains I/O first.
 
-The first two fixes can be picked independently: one drains provider I/O
-on registration failure, and the other bounds sysfs reads to the cell
-length. The later patches handle cells retained across layout unbind,
-keep provider cell files available, and retire cells published by a
-failed layout probe. The U-Boot environment parser can then propagate a
-cell registration error safely.
+Use the unregister path if layout or sysfs setup fails after the device
+has been published. Clear the layout pointer if adding the layout
+device failed, and send a removal notification only if registration
+sent the matching add event.
 
+Draining I/O protects callbacks in progress. It does not pin the layout
+device for a consumer that releases a retained cell after unbind.
+
+Fixes: fc29fd821d9a ("nvmem: core: Rework layouts to become regular devices")
+Cc: stable@vger.kernel.org
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-Changes in v5:
-- Remove layout cells without another SRCU grace period once the
-  provider's disconnection has drained all readers.
-- Remove nvmem_add_cells_from_dt(), whose only external user now calls
-  the layout helper, and a redundant forward declaration.
-- Link to v4: https://patch.msgid.link/20261207-submit-nvmem-provider-lifetime-v1-v4-0-97f75ffaee6d@gmail.com
+ drivers/nvmem/core.c           | 21 ++++++++++++---------
+ drivers/nvmem/layouts.c        |  1 +
+ include/linux/nvmem-provider.h |  3 +++
+ 3 files changed, 16 insertions(+), 9 deletions(-)
 
-Changes in v4:
-- Rebase on nvmem/for-next and drop the four applied provider fixes.
-- Build the per-cell sysfs files on Bartosz's devres removal [0]; each
-  cell now owns its attribute instead of the provider's arrays.
-- Depend on Sasha's removal of the leftover kfree(ops) [1], which
-  nvmem/for-next needs to build.
-- Put the independent registration fix first and mark fixes for stable.
-- Remove only the layout's files on unbind or failed probe; keep provider
-  files in place. Propagate U-Boot environment parser errors after adding
-  partial-probe cleanup.
-- Bound sysfs reads before publishing late provider cells. Leave the
-  explicit module-owner override with its MTD consumer.
-- Link to v3: https://patch.msgid.link/20261120-submit-nvmem-provider-lifetime-v1-v3-0-523610652402@gmail.com
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index 1b09f5ee27ca..0ac27a13b43e 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -26,6 +26,7 @@
+ #define to_nvmem_device(d) container_of(d, struct nvmem_device, dev)
+ 
+ #define FLAG_COMPAT		BIT(0)
++#define FLAG_REGISTERED		BIT(1)
+ struct nvmem_cell_entry {
+ 	const char		*name;
+ 	int			offset;
+@@ -1096,7 +1097,7 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
+ 
+ 	rval = nvmem_populate_layout(nvmem);
+ 	if (rval)
+-		goto err_remove_dev;
++		goto err_unregister;
+ 
+ 	/* If the device has WP GPIO, default to read-only */
+ 	if (nvmem->wp_gpio)
+@@ -1105,19 +1106,17 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
+ #ifdef CONFIG_NVMEM_SYSFS
+ 	rval = nvmem_populate_sysfs_cells(nvmem);
+ 	if (rval)
+-		goto err_destroy_layout;
++		goto err_unregister;
+ #endif
+ 
++	nvmem->flags |= FLAG_REGISTERED;
+ 	srcu_notifier_call_chain(&nvmem_notifier, NVMEM_ADD, nvmem);
+ 
+ 	return nvmem;
+ 
+-#ifdef CONFIG_NVMEM_SYSFS
+-err_destroy_layout:
+-	nvmem_destroy_layout(nvmem);
+-#endif
+-err_remove_dev:
+-	device_del(&nvmem->dev);
++err_unregister:
++	nvmem_unregister(nvmem);
++	return ERR_PTR(rval);
+ err_remove_compat:
+ 	nvmem_sysfs_remove_compat(nvmem);
+ err_put_device:
+@@ -1132,6 +1131,9 @@ EXPORT_SYMBOL_GPL(nvmem_register);
+  * nvmem_unregister() - Unregister previously registered nvmem device
+  *
+  * @nvmem: Pointer to previously registered nvmem device.
++ *
++ * Disconnect the provider and wait for in-flight I/O, including cell
++ * post-processing, to finish before tearing down the layout.
+  */
+ void nvmem_unregister(struct nvmem_device *nvmem)
+ {
+@@ -1139,7 +1141,8 @@ void nvmem_unregister(struct nvmem_device *nvmem)
+ 		return;
+ 
+ 	nvmem_disconnect(nvmem);
+-	srcu_notifier_call_chain(&nvmem_notifier, NVMEM_REMOVE, nvmem);
++	if (nvmem->flags & FLAG_REGISTERED)
++		srcu_notifier_call_chain(&nvmem_notifier, NVMEM_REMOVE, nvmem);
+ 
+ 	nvmem_sysfs_remove_compat(nvmem);
+ 	nvmem_destroy_layout(nvmem);
+diff --git a/drivers/nvmem/layouts.c b/drivers/nvmem/layouts.c
+index 409909e3244f..74cb4e59760d 100644
+--- a/drivers/nvmem/layouts.c
++++ b/drivers/nvmem/layouts.c
+@@ -118,6 +118,7 @@ static int nvmem_layout_create_device(struct nvmem_device *nvmem,
+ 
+ 	ret = device_add(dev);
+ 	if (ret) {
++		nvmem->layout = NULL;
+ 		put_device(dev);
+ 		return ret;
+ 	}
+diff --git a/include/linux/nvmem-provider.h b/include/linux/nvmem-provider.h
+index 6063fe5b7784..dcf4c52b62c6 100644
+--- a/include/linux/nvmem-provider.h
++++ b/include/linux/nvmem-provider.h
+@@ -107,6 +107,9 @@ struct nvmem_cell_info {
+  *
+  * Note: Specifying name and setting id to -1 implies a unique device
+  * whose name is provided as-is (kept unaltered).
++ *
++ * Provider callbacks and @priv must remain valid until nvmem_unregister()
++ * returns, or until a failed nvmem_register() returns.
+  */
+ struct nvmem_config {
+ 	struct device		*dev;
 
-[0] https://lore.kernel.org/all/20261028-nvmem-no-devm-in-core-v2-1-8ad001474cc4@oss.qualcomm.com/
-[1] https://lore.kernel.org/all/20261203003428.2867091-1-sashal@kernel.org/
-
-Changes in v3:
-- Correct the Fixes tag in patch 4 to point to the commit that
-  disconnected provider writes but kept the write-protect GPIO held.
-- Link to v2: https://patch.msgid.link/20261119-submit-nvmem-provider-lifetime-v1-v2-0-8fca3ec5f18c@gmail.com
-
-Changes in v2:
-- Use one SRCU read-side section per register or cell access, including
-  keepout traversal, partial-byte writes and cell post-processing.
-- Use device_set_of_node_from_dev() when inheriting the provider's OF
-  node, following Bartosz's review.
-- Use an SRCU notifier chain so listeners can register another provider
-  while a cell notification is in progress.
-- Check cell publication against disconnection under the list lock and
-  drain cell-add notifications before reporting provider removal.
-- Simplify error unwinding in sysfs cell creation and layout registration.
-- Link to v1: https://patch.msgid.link/20261117-submit-nvmem-provider-lifetime-v1-v1-0-3cfbd48812b5@gmail.com
-
----
-James Hilliard (7):
-      nvmem: disconnect published devices before registration rollback
-      nvmem: core: bound sysfs reads to the cell contents
-      nvmem: reference cell entries independently of their provider list
-      nvmem: distinguish layout cells from provider cells
-      nvmem: manage sysfs files per cell
-      nvmem: disconnect cells before removing their layout
-      nvmem: u-boot-env: propagate cell registration errors
-
- drivers/nvmem/core.c                 | 366 +++++++++++++++++++++--------------
- drivers/nvmem/internals.h            |  13 +-
- drivers/nvmem/layouts.c              |   4 +-
- drivers/nvmem/layouts/fixed-layout.c |   2 +-
- drivers/nvmem/layouts/onie-tlv.c     |  19 +-
- drivers/nvmem/layouts/sl28vpd.c      |   2 +-
- drivers/nvmem/layouts/u-boot-env.c   |  27 ++-
- include/linux/nvmem-provider.h       |  11 +-
- 8 files changed, 274 insertions(+), 170 deletions(-)
----
-base-commit: 3a4c3aaebfe40cc8d6517b749920068fa7a9d9a0
-base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/srini/nvmem.git for-next
-change-id: 20261117-submit-nvmem-provider-lifetime-v1-fb2b3d192fca
-prerequisite-message-id: <20261203003428.2867091-1-sashal@kernel.org>
-prerequisite-patch-id: 05bfd644ee49ab62ffcc695e54131b0bf8757524
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
+-- 
+2.53.0
 
