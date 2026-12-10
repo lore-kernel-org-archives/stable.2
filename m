@@ -1,96 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890109;
-	b=OTzNZy3CHbkdKKci8iel8hPv/+gi3UoLdLWANbthNe6o6uUOA0M0ARezAp6hE8MEpTaQ
-	 UiFHBbdki5EvE9SyWnO46UOwfMb+9HstPijSzZVuBGo7XzCbqjYu5rc0mD0021HUJqf6p
-	 GKm/sAzm9XejgKuop6fDryiFJGFq90QIWfRkWrrJl7DzyP3eWDkQevKGKS+4jrmbZVO8q
-	 dMlWCp4ZdJxi8WjB3I8NcW9+FaQLemW6xnp6Hli30+tN9VthD/tVxXzBC+cAwslLptJuk
-	 fAk+FeqCrQ+7cD9kwK4C/cq00QZomSISUHTIIEVEe0OFaHW3Y+jziKaKLW8u/1tddlQ==
+	t=1796890368;
+	b=quNh0a6H1nFRkpagev+PB08rzfNWppEyj7PNs/wPRMHE14m62gJIuUTlHJQMd342eN3Q
+	 lTFo+SCWyrTDyghYm8HZlfDiitRcU1mfLsEEOhpGClx+N5Ph2CfjK2zQCLfwzJ7zuhL7w
+	 Si7dYr6t0Yl8BY9J1JIqz2i8C2nmczwyU6nyIJAwg8x/+EnD+ZQDPA7c4UXPqkSolPsU6
+	 tiKWKrxFai/P+sTgcWpPqeoyUmv/XdMCiWyElGTNlGBWLWtluhH1hUpgG2MBFpa1FdnDc
+	 Xml5jO8FuIzrkCoq7XWMAX/mBJQzbYtkJfYF+L9BwVru2FPkHi+fowmYdiiNAhttqLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890368;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=H7Qnx8UaJO93twWX0BZHALvuAEszm7Vhcl1t5M1LyjE=;
-	b=BcO2/MLi9ACN5pJrL5/Yx3HxIA4kLRZy6NA3TjF35FcuZF5YQw1HjnxTeEX882BY2YKq
-	 N5TY/N9SlhHS/Hhu1ZDMtQWuiC3pRjzq8xXXX5xJTdmveHYqxxTO0E1TaJZsRto3OihLe
-	 YS7uPqm+rf6a4L9KaAw3OcPtfPg4xhI6kbVtmMhv8qkWsf8DSEbet+jwgqWqVJXaPpV9x
-	 WQA7arqZ2EQ7Z8DzStM3HSsEJCxai3hPG2hZlC31iGy5rPcXTotX/oVDuv5zIssP6spD4
-	 gc22cTKnjABT1TQylNzNBfZuR3fEaFG822zD6f99WVjDyZr60oCgoJe2KeuTAgxjy2A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hjsTLW6OtnuF6ayw97WeH72acL6Z6lp0K9JfUMdjc9U=;
+	b=h4wHjgB8DFdSAe35c3AMjJ8YnxQA8Ow8cnwDhmZa0kelElDcrjifeN2Ey1KRX51C1t+u
+	 bW2oDMANUERCFlIuMESvEHZK4vhJ8BA/T/U+P8dgqhZHPWW39+5qhcHjYHYvCc1ngy+z+
+	 FGKcZgvyic+ymFmiJtSU93/9ZZPPzJbf5K1mn+/j1Id6Ak1DxzkKYNYoOlEKC2Nr4soi/
+	 cf46LaZ7DoLQXmCiKuGxn6ZsZzJ1SbkKk1wpiHb6Rd2t2CMV/MAVjwseJqOkMV2LYnV3l
+	 Lr0wduMYIuRuFPuvuvkohPGOPl+FG8pJn9VgKfZmfdHr1fxS6rOCXa/Q7rGT9MojQ0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pOKmJ8XZ;
-	arc=none smtp.remote-ip=209.85.216.66
-Received: from mail-pj1-f66.google.com (mail-pj1-f66.google.com [209.85.216.66])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jzhsfZja;
+	arc=none smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD203606A32D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:08:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD203606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF34606A323
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:12:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF34606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pOKmJ8XZ
-Received: by mail-pj1-f66.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so739613a91.1
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 00:08:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jzhsfZja
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b0d126f631so3068167b3.2
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 00:12:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796890108; x=1797494908; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H7Qnx8UaJO93twWX0BZHALvuAEszm7Vhcl1t5M1LyjE=;
-        b=pOKmJ8XZuzp9/DnEZtNtzmMPAQT9W/96xeelIxo7ssAao4uyEKzZC5gTGD+7f2A7Mv
-         guU2U3scnUeJcUtxXJOtkoKghvmt11fJt6nq3el1q96mb1jyAgv5cTDgsJWZBKpZhltB
-         rIqXPqwmvK6U9+T0st6vLQ7pI8eD8XSxNNXXVAzwE7mliRcc9Ij/ZDfsv0wDO+72kb1i
-         lZpvPJs3BP+tYJgghngYqN3YjwnpI6zVS+XmvqU3IjCiYwM0G6YiYCiF++82Jv/COM9w
-         pcV/IupeR7hhnaSydnY4zK0EXYT84EPI1nav+HSflfSkh9VaVZ7PmIzerdvUnYQ0AOID
-         tm9A==
+        d=gmail.com; s=20260707; t=1796890367; x=1797495167; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hjsTLW6OtnuF6ayw97WeH72acL6Z6lp0K9JfUMdjc9U=;
+        b=jzhsfZjaX8w4y/8QPtEP+wAXGfI7AnyeUCYgaV7e3tXu2X9/p77OgMvNzLdbmFo/9i
+         E0aG5uMxePlPrsU9O+epihWbcHMuQO0SV7hFblIkBAMeWaAatl71OBKcWGpcCdQnQklW
+         YHBbHCYxc4yEFpV22ByXPKGD7IiVdikasHXivhHy18HXIewzh2kVy91YXONK7iLB2PYe
+         fQbNoJBzAvTVqAWE+PuPFahw+El8OQcl6lgqO74w9CcxJB+UbWeotufauz9U6XBQSLgM
+         IlacL04A4NoKFqBANmlCNP/WSFkG+we/EjNyhe9cMM1iN6VjRSdOlgFxjcJYzTLFsCrJ
+         xTtQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796890108; x=1797494908;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H7Qnx8UaJO93twWX0BZHALvuAEszm7Vhcl1t5M1LyjE=;
-        b=Pec2t8g8YldUjmopTfjCawsxUrRiwn8/9grs4CGO4V9VtXv44uu6TQ6T5nV+Aql8M8
-         3/pdC2Ofxv+pnz9vL9GZskk5OTFqYxe4bfQgLgA6mRLux+EzYWQB34s9xuOneOz3WOOp
-         2iTVc8e4/f6BueVIrG5CCBF0SMDAYAlTn4GNR0vOYu7gMVMpG3S6e5bJbmHi3Upce4+S
-         uAbOCxT+rYBFycCDC+SpybVZct6kQrBpsqTnisQFF+ouLMmO17Bu9lsq1O9TjfDUW1oC
-         IbcNv+uqK17W9Bjs2yLcuwnEKr9WlRwiT/Qlw0TMFWKIrsnkOx93GW6ABFVzTIauvjUe
-         xzDA==
-X-Forwarded-Encrypted: i=1; AL+hErEYg9EaOBfV20E859PBGIG2Nu4aBAA/yXk+HygteHtpWoOCOGwdFEGZQB4XaUJb+4H3XhkuTKo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKJR5C49ezJsBMrjfqUV+PuKTKoiiyjZhNWRq4BMHqBw8FVjTL
-	s74INUvY7TNd1HhVA5sHUWryOmCCo3B3dCqZElxDkLReqTlSF9wDo1jm
-X-Gm-Gg: AZFdTZehysptdlNUhPHik16z5Yl8riSlGt+z5AuD0wWbTDPHf3lAXjM+ZyKh4ThVSth
-	raOe2H6f80FvNWwx4Kp4kobMiDYAsJCsQuxOVKJT8DJJFMmZg3u5HaSRRReE8d16l7voRtG1FCm
-	u276sLi3HJq2GvNbZZENa6YNTyraC0cGpJrS1B8ND3ex+kxwBJHZ9xOkFDStX8+4eNFDvMjuUgZ
-	u6dJZL9nJlbEqkL0FpTr9TSMFKXTLagLHjC4xkGGMu8lpmNQTVqaZUwJ3vLVwWv1nizn/0MstRI
-	IhHRz//O273B+D/YBQ4jCi9BRDo5m5jeLBXOQhIJhn0UKhUq4u/hqm2enB+nxIqIw1K7ayjhKdP
-	3YxsMEn3h6RQ9MOnSIvZ2dMGG8gX77liffDUNrREQ5H5yy95r4q3x7LxRt3/jtBJcb/QsefinLv
-	MMKlHaw0fwerALscc9nqD1Qfg6kabpteY+tqDAtTnOcdPCZPwt+ODT8qcJYToOI2qWZQPvZRMAX
-	RG/+wOzdMtoK2dMQ5MQjNRYXd3wtsLwNtuNSw4YRA/ZJKA8wlX/eDSMuUeFJSuqofvCWmzBcDrm
-	LlEoLfqRSBWqJf9nashTut+0Qu7NSRUe7L71NwKiiQ==
-X-Received: by 2002:a17:90b:33cc:b0:3b4:1d3e:3d5b with SMTP id 98e67ed59e1d1-3b89d1eeffamr1475245a91.28.1796890107987;
-        Thu, 10 Dec 2026 00:08:27 -0800 (PST)
-Received: from localhost.localdomain ([61.149.15.167])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e65a03b286sm1382704b3a.6.2026.12.10.00.08.26
+        d=1e100.net; s=20260707; t=1796890367; x=1797495167;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hjsTLW6OtnuF6ayw97WeH72acL6Z6lp0K9JfUMdjc9U=;
+        b=li4YTIDLK1ZzcfHyUNQuvAWOnbNs+QbldGDf+cw+RgP9aqmMRiCWvv886OzuKsUFAH
+         4iZw4qb21wmBEGfGADPn6RBC7qt5MEfduvhpY84HX/VQQZnMSp8655zr6G2PxQfAqSaK
+         liMkOxuUkvMAjC+3BnsgXfmSTtsDJpxDyyVLAhnIYl1mc6aDyn2IuIxRWrqh8awxgWTf
+         3ctDYZHzFXDYikV0E+cKboqtx0b126Wf2hCHd5U8+Py9nqxkFyKFgdPCQNhUY9B6TRoc
+         CUol9BpP//N00t+S5L8pwL/6UNmO6ZEgHiN9ujiawVp4kqi+2IQnYv1a6wfwWtCsXDLl
+         o+gw==
+X-Forwarded-Encrypted: i=1; AL+hErGBVeQXcK7g83jv42zJlcyHL/KpAQokJV5vf9S+AasZFn4X76FSUnevZ19tuDnOYe4PAxhl19M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z84vCBgRlmRRLlACF5d33Z8n63VkUBjteDs7rr56fEsmysbM0vf
+	6PK0fDMcN/uuVgdp0HazwRQiN7ditCchDEXBtXRB1JwuRtZupX97cSv5
+X-Gm-Gg: AZFdTZe2vtAHW2k5HguzUJ6/gY83U2gvoU1VXzvIQcjMlVoZrHnbBLpgxAivr0hwPTr
+	pLvbx+hCrllrUdak1msMOp1eNsidlTlaT1ELfJRBHs77mUgRrfyO4rRqnggt1Vl88iYSI6gRSk2
+	l4ylj8J73SZQ5tGMSqdWdKMWGqXIlLu14OV2a5OG5RncVAOJUuRWC3HK7VUpXY9ucNwQ1Mqb5zL
+	IjeC0nhWXzhVlT68iCfZXgUvoSpbmu2ahc07i+BJKPJThpaGUlEgRhLPO/X3C10GsL3JGMiFkjr
+	8bvBUq425yWqWyvPi7qqKhE1nIg52t8RMYA7Gy2TFs/c+IsOWQ9yqW1UQTeU3cOrGn48crZgiab
+	zi3BqGtan/rKl8ULXB+gp5XRXiykaHBqamTKuxWWAE77EWnFJx+xFYEYnOpES+4VkGJQK+O5M4P
+	1jOGfi3nbIApjMGW2+wlfqiFneNdbaMUndd6UgkU2ooE5LB5+Jb79wSTF92JBO020jwyZ1eUdMv
+	rc4S2hDKGIOCagxbsRY4fHcKpYJ+5sDBrKug9QejYnPENrXNVnkN2DQB4abvexzBDqm8t1sQL8Q
+	mwad+bCVgpJw5OnbT/nKdOj8d6K8E0SoLq2oLDLR8GYQG02ajcDpTOmN+iHDqCW81QP9sRU3Kt5
+	T3IdkLMCQNe5+VXmPPIYEwj79qk5wv5lm9eGnjcKz5GIYFOUYEdk8GVmUpRfoWqqgrHlbxm4ox+
+	1YGV4dA3XfCeYmekcCvUZuT9or1PYrAVPXYZfl2RngZfv52dabZZt3bnf/uLZ49KMwJuTeEcIEm
+	DkVCLq5SvQHsQ3ii0Fc+N5Xt/EU8cflvtsJ+A==
+X-Received: by 2002:a05:690c:6991:b0:8b3:90df:3952 with SMTP id 00721157ae682-8b735af2540mr22984027b3.30.1796890367215;
+        Thu, 10 Dec 2026 00:12:47 -0800 (PST)
+Received: from tokyo ([2601:c2:b00:663::c746])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b73664d889sm21281797b3.8.2026.12.10.00.12.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:08:27 -0800 (PST)
-From: Yifei Chu <yifeichu24@gmail.com>
-To: linux-f2fs-devel@lists.sourceforge.net
-Cc: Jaegeuk Kim <jaegeuk@kernel.org>,
-	Chao Yu <chao@kernel.org>,
+        Thu, 10 Dec 2026 00:12:46 -0800 (PST)
+From: Atharva Vartak <atharva.a.vartak@gmail.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Yifei Chu <yifeichu24@gmail.com>,
+	Atharva Vartak <atharva.a.vartak@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 2/3] f2fs: don't hide a failed symlink rollback
-Date: Thu, 10 Dec 2026 08:08:19 +0000
-Message-Id: <20261210080820.538533-3-yifeichu24@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210080820.538533-1-yifeichu24@gmail.com>
-References: <20261210080820.538533-1-yifeichu24@gmail.com>
+Subject: [PATCH net] xfrm: fix UAF in xfrm_dev_resume() during async ESP crypto
+Date: Thu, 10 Dec 2026 03:12:07 -0500
+Message-ID: <20261210081220.971668-1-atharva.a.vartak@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,59 +108,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When page_symlink() or fscrypt_encrypt_symlink() fails, the inode is
-already linked and the dentry instantiated, so f2fs_symlink() calls
-f2fs_unlink() to take the name back.  The return value is discarded.
+When ESP encryption completes asynchronously, esp_output_done()
+calls xfrm_dev_resume() which accesses skb->dev to pick a TX
+queue and transmit.  No reference is held on the device while the
+packet waits in the crypto layer, so if the device is unregistered
+and freed before the crypto completion fires, xfrm_dev_resume()
+uses a freed net_device.
 
-f2fs_unlink() can fail on that path: f2fs_cp_error() (-EIO),
-f2fs_dquot_initialize(), a failing f2fs_find_entry(), or
-f2fs_acquire_orphan_inode() running out of orphan inode slots (-ENOSPC).
-When it does, the directory entry may stay behind, pointing at an inode
-whose symlink body was never written, and nothing tells the caller that a
-name was left over.
+This is reachable from an unprivileged user+net namespace using
+software ESP states with asynchronous crypto (cryptd).  No offload
+hardware is involved.
 
-Observed on 7.2.4 with the f2fs fault injection points FAULT_PAGE_GET and
-FAULT_ORPHAN set so that page_symlink() fails with -ENOMEM and
-f2fs_acquire_orphan_inode() fails with -ENOSPC: symlink(2) failed with
--ENOMEM, the entry was still present after a remount, and readlink(2) on
-it failed.
+Fix this by taking a device reference with dev_hold() in
+validate_xmit_xfrm() before calling the offload xmit that may go
+async, and releasing it with dev_put() in xfrm_dev_resume() once
+the device is no longer needed.  On synchronous completion or
+error in validate_xmit_xfrm(), the reference is released
+immediately.  On the error path in esp_output_done() (both IPv4
+and IPv6) that frees the skb without calling xfrm_dev_resume(),
+the reference is released before kfree_skb().  When
+xfrm_dev_resume() re-queues the packet to xfrm_backlog because
+the TX queue is busy, the reference is kept until the backlog
+retry successfully transmits.
 
-Keep the error of the operation that failed -- that is what the caller
-asked about -- and log the failed rollback.  d_drop() runs for both
-outcomes on purpose: d_instantiate_new() binds the inode to the dentry
-before the rollback, which makes it a positive dentry, so even a
-successful rollback leaves a dentry that no longer matches the directory.
-d_drop() makes the next lookup look the entry up again.
+The receive side already handles this correctly: xfrm_input()
+takes dev_hold() before the async decrypt call.
 
-Fixes: a6be014e1d28 ("f2fs: fix error path of ->symlink")
+Fixes: f53c723902d1 ("net: Add asynchronous callbacks for xfrm on layer 2.")
+Fixes: 95bff4b580e7 ("xfrm: Allow to use the layer2 IPsec GSO codepath for software crypto.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yifei Chu <yifeichu24@gmail.com>
-
+Signed-off-by: Atharva Vartak <atharva.a.vartak@gmail.com>
 ---
- fs/f2fs/namei.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ net/ipv4/esp4.c        | 1 +
+ net/ipv6/esp6.c        | 1 +
+ net/xfrm/xfrm_device.c | 8 ++++++++
+ 3 files changed, 10 insertions(+)
 
-diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
-index 4f93e1e..451a0ed 100644
---- a/fs/f2fs/namei.c
-+++ b/fs/f2fs/namei.c
-@@ -717,7 +717,18 @@ err_out:
- 		if (IS_DIRSYNC(dir))
- 			f2fs_sync_fs(sbi->sb, 1);
- 	} else {
--		f2fs_unlink(dir, dentry);
-+		int unlink_err = f2fs_unlink(dir, dentry);
-+
-+		/*
-+		 * The dentry is positive after d_instantiate_new().  Drop it so
-+		 * the next lookup rechecks the directory entry after the
-+		 * rollback attempt.
-+		 */
-+		if (unlink_err)
-+			f2fs_warn(sbi,
-+				  "%s: failed to roll back symlink (ino=%llx, err=%d)",
-+				  __func__, inode->i_ino, unlink_err);
-+		d_drop(dentry);
- 	}
+diff --git a/net/ipv4/esp4.c b/net/ipv4/esp4.c
+index ae701561d9f1..e3b1dc584b1f 100644
+--- a/net/ipv4/esp4.c
++++ b/net/ipv4/esp4.c
+@@ -229,6 +229,7 @@ static void esp_output_done(void *data, int err)
+ 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
+ 		if (err) {
+ 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
++			dev_put(skb->dev);
+ 			kfree_skb(skb);
+ 			return;
+ 		}
+diff --git a/net/ipv6/esp6.c b/net/ipv6/esp6.c
+index d654f0f44238..ea31eed136a2 100644
+--- a/net/ipv6/esp6.c
++++ b/net/ipv6/esp6.c
+@@ -266,6 +266,7 @@ static void esp_output_done(void *data, int err)
+ 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
+ 		if (err) {
+ 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
++			dev_put(skb->dev);
+ 			kfree_skb(skb);
+ 			return;
+ 		}
+diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
+index f153bf695b9d..bc33fdba7561 100644
+--- a/net/xfrm/xfrm_device.c
++++ b/net/xfrm/xfrm_device.c
+@@ -179,15 +179,18 @@ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t featur
  
- 	f2fs_balance_fs(sbi, true);
+ 		xo->flags |= XFRM_DEV_RESUME;
+ 
++		dev_hold(dev);
+ 		err = x->type_offload->xmit(x, skb, esp_features);
+ 		if (err) {
+ 			if (err == -EINPROGRESS)
+ 				return ERR_PTR(-EINPROGRESS);
+ 
++			dev_put(dev);
+ 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
+ 			kfree_skb(skb);
+ 			return NULL;
+ 		}
++		dev_put(dev);
+ 
+ 		skb_push(skb, skb->data - skb_mac_header(skb));
+ 
+@@ -203,10 +206,13 @@ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t featur
+ 
+ 		xfrm_outer_mode_prep(x, skb2);
+ 
++		dev_hold(dev);
+ 		err = x->type_offload->xmit(x, skb2, esp_features);
+ 		if (!err) {
++			dev_put(dev);
+ 			skb2->next = nskb;
+ 		} else if (err != -EINPROGRESS) {
++			dev_put(dev);
+ 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
+ 			skb2->next = nskb;
+ 			kfree_skb_list(skb2);
+@@ -495,6 +501,8 @@ void xfrm_dev_resume(struct sk_buff *skb)
+ 		skb_queue_tail(&sd->xfrm_backlog, skb);
+ 		raise_softirq_irqoff(NET_TX_SOFTIRQ);
+ 		local_irq_restore(flags);
++	} else {
++		dev_put(dev);
+ 	}
+ 	rcu_read_unlock();
+ }
+-- 
+2.56.1
+
