@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796865273;
-	b=gSuT8onNP4DV2qumttC94oa7Fwnjx/dfSXeaKLO1LoyLUSCyh8k5SR3n1hil3mDi1rQZ
-	 A70mKB49exGfQt6uv4wrfFRQBgtAWDQWpgx/zj6yQAYac3HsNqP5+oxDxm9PiKnNSXOmp
-	 dsRJwPnZKJGtFU4hIf14OeSM5VoU9hlrY1BAtkyVotpq0PbEQhB9TCuNUPWvWBwoXQfbC
-	 R4mBUuNVvdoeqvPzw407MVt5Ob17ggzYCkZsEnyvpkw0RMH9bDqFoP8B5dcUtytVmJ4S/
-	 tUGKCBpjoUlvWQbxmWgdoqc4ZTejsFalG9QkhFNObcn4kHIbI8MxZ4Aq8Bj8lbZpKMg==
+	t=1796866261;
+	b=wFSGMtSKLI23fEWpFJU7ZFxQQ9TK/N2wn/X6qrsfjkOYwbOr7PZ56hxo5zQqchR2GF+7
+	 92yX9sMC/BnTmpYLwx3kpfKSIZ8yTgchFxhn3YpHngOzJMGeIrjKaVstANYaFAq7RQLML
+	 m78432PtV4lpU8Sp0+0yQft1vS66vY0UiqaCKAtTaKAbvQfdPOX+nG+cFiEzcqkd0KU/W
+	 dtMCsiM1/aRjg186bw+7QJB4bs3p7rtA23b89thH5qZmGbMgnM/q36PFPC1Y2j0vzGv6E
+	 jzZBsAyYg0qdKi5uv/FeBAHFe61pefhCESHQLA0Xrl+ZJa3lLdkZ/S6tUBYET6585kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796865273;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=siAY2J+lpMWuW7UVIsAWZzWauwItuOEbsqwLB8k21sw=;
-	b=dNZb56gvFvH0WvMaYtKzNw6KBiVC4b45betOUphmsoaRnzV7Jmd6B/x5iDz+5LVR9Ub9
-	 EIvAGlex0G0JEcVY3XJXQqwbom6EdMPizQYbPc+PVG1YTOQB+cPPsBQBJAomxx6hM7Uzs
-	 l521oXkRwdmCi5SplVDN1G10ahHeFqAP/dMbqLwcVV/+eG3kj0r0eBbs1u26AkJrg97jv
-	 BiNCgpNe7Lcnr41sX8chpGRMSpAXtclQyr/v1yUlMZGzZnSJHYE673LCFY1rIBKCQMLgA
-	 p8W3mvSn80rZ9Fzu23WAUQKuFqDGkTfVbW3nTM29Gl7DZbUF4gVS46epm+Yejmvxl4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866261;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=sr0rK0FmfLjnDlUi2w5ZawCidsmUHSgLb9wZix5wy6g=;
+	b=AJmnUMyKnroJ2WPj2veGZC1Iv2QF99rPrQKu3E/E+o4OM7hPlEugJqIfbgCBfTd6ZYCn
+	 SmKZXhBxjwd+SyzQ13xNYqtVPpJNtPEmo7ligMXhSr5S3ibaEE49LderX3tRG4nM4WUX5
+	 fuk9uuXmHrOrA8mOXQk4TElU3wHc6YvjsBr+zlAw29hz0sB0QTeF2RZwF9g+kTpfSS4sG
+	 5g6n+LaNU9CzzbLA6igKOFJz+Jh1hlArgQTxJsT8fjhGg4xtsrWyZfI6/wIbXJDPed9Kz
+	 kv/wtCRt2zO2+gVLC2bho+enHpYfrMPK3LoIGQSKVGRNP/YLQPYXuxuGg4j0Ord8tUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzMn4VUm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jMMDK2m1;
+	arc=none smtp.remote-ip=115.124.30.97
+Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C6B606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 01:14:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1BC5606A329;
+	Thu, 10 Dec 2026 01:30:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1BC5606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzMn4VUm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C00211F00A10
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 01:14:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796865272;
-	bh=siAY2J+lpMWuW7UVIsAWZzWauwItuOEbsqwLB8k21sw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=TzMn4VUmARU/YF5vc9ViMv3PH5PAdmxGK/kkbr4BXGH2b+PhNq7s8LUf/t/U/3/sL
-	 rEYTxPNI5Glxciaajgj6fMQyjNmVbHLvA990IKUD6KnjPZYwOQAm0MxbLQfipUCjlN
-	 l7OR3XzSAnFV79qcUhEjSg8Dt60dcouloOezcPj74v6Jg52M/+78xhYK1Ewm431z8O
-	 GRDF8MPlHho4PWoRNuu+IS2C6XcqYnTgcs7/NojsyJmjNzhiz/CUH24aa9I7Tao4M2
-	 mdKaXxzHhzS/65s0hnzXRMWUjo4OdJVjniCxiN3r5nnll8mhgDovn8ZTqTOGcZqYiu
-	 KwBJICUu9HWeQ==
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c553fbacdfbso169712566b.3
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 17:14:32 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG0++qA4yUU7425x6smm7SqTLXUwMc1VM1MB80tDkMfqZc9m+X3eDqgo7LktIfZXlmqNvRrvks=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEg1lT0c34EkSNVj0CxlWMgOYnvMhkXNEo0l1f2dqiOwWeIYHN9
-	1FemEVZnTQ2zZ71e2ka2gebLmQi9PiCVKxIyql+uMrcHwmNgyOXpNHAj33L63cvfsG96qdeD40a
-	7VjTAKU4ri9LPZbJZtyGNxf8ueIWWQvM=
-X-Received: by 2002:a17:907:809:b0:c55:678c:5cf0 with SMTP id
- a640c23a62f3a-c5595f7ab13mr353687766b.13.1796865271724; Wed, 09 Dec 2026
- 17:14:31 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jMMDK2m1
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796866258; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=sr0rK0FmfLjnDlUi2w5ZawCidsmUHSgLb9wZix5wy6g=;
+	b=jMMDK2m1YuSZ11YN+IchgE4kotIGCN3kP63EdkxFP1BDA8VHPL4102vAnpDXtY+xsGSBygTgxqpMzdnyvSkXFocUjO9Ilt3GKU9boFCJyWndW+2sicenu9yo5rlwDkjFaij7Dtt6gARx6YfduisGZaTo/RZpOa4l2/XzLBoU2fI=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R711e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGuvbJZ_1796866254;
+Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGuvbJZ_1796866254 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 10 Dec 2026 09:30:55 +0800
+Date: Thu, 10 Dec 2026 09:30:53 +0800
+From: YinFengwei <fengwei_yin@linux.alibaba.com>
+To: Zi Yan <ziy@nvidia.com>
+Cc: daejun7.park@samsung.com, Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Matthew Wilcox <willy@infradead.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Nico Pache <nico.pache@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	cgroups@vger.kernel.org, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] mm: set bit 0 of _nr_pages so that it never reads as an
+ objcg
+Message-ID: <axoAzfB3NSBDWYob@U-V2QX163P-2032.local>
+References: <20261208-kpagecgroup-alloc-v1-1-8e17e17687dc@samsung.com>
+ <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
+ <axkFPXFc1YYA_nbR@U-V2QX163P-2032.local>
+ <EAAC4E07-1C9E-408E-891E-00002B85A290@nvidia.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,203 +83,132 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209194716.661271-1-yosry@kernel.org> <CAKEwX=PTbwv=FKpK9PtWvez+YVnyeMN+xKyL9dxse4dQUx-ohA@mail.gmail.com>
- <CAO9r8zNU4MUPqzn4nGMmFaTTR=DuX01_yQwQX2q=-5SAf3L2pg@mail.gmail.com>
-In-Reply-To: <CAO9r8zNU4MUPqzn4nGMmFaTTR=DuX01_yQwQX2q=-5SAf3L2pg@mail.gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 9 Dec 2026 17:14:19 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNAbRFTsjX1gtBmD6CAnM1a1i2V8jSSF=E-unbhOt3=MQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pNm-fN9VQbIa7TMb-JPujRcIlygrFapww-KD0EsbsChY3-E3TPDsXVGN4
-Message-ID: <CAO9r8zNAbRFTsjX1gtBmD6CAnM1a1i2V8jSSF=E-unbhOt3=MQ@mail.gmail.com>
-Subject: Re: [PATCH] mm: zswap: avoid OOM kills during zswap writeback
-To: Nhat Pham <nphamcs@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Chris Mason <mason@kernel.org>, Alexandre Ghiti <alex@ghiti.fr>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <EAAC4E07-1C9E-408E-891E-00002B85A290@nvidia.com>
 
-On Wed, Dec 9, 2026 at 4:24=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wrote=
-:
->
-> On Wed, Dec 9, 2026 at 4:06=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wrot=
-e:
-> >
-> > On Thu, Dec 10, 2026 at 2:47=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> =
-wrote:
-> >
-> > (+Alex, who did a lot of solid work on zswap shrinker these days).
-> >
-> > >
-> > > Zswap writeback allocates a folio in the swap cache, decompresses the
-> > > previously stored page into it, and then writes it out to the backing
-> > > swap device. The allocated folio is charged to the memory cgroup that
-> > > the page was originally swapped out from.
-> > >
-> > > As the folio allocation uses GFP_KERNEL, the allocation can trigger t=
-he
-> > > OOM killer if reclaim fails. This could lead to an idle cgroup gettin=
-g
-> > > an OOM kill somewhat randomly due to a task in a different cgroup
-> > > invoking zswap writeback. This is possible in the limit-based writeba=
-ck
-> > > worker as well as non-reclaim shrinker paths like drop_caches, which
-> > > unlike normal reclaim do not run with PF_MEMALLOC and therefore do no=
-t
-> > > force the cgroup charge.
-> > >
-> > > Use __GFP_NORETRY | __GFP_NOWARN when allocating a folio in the
-> > > writeback path, similar to readahead_gfp_mask(), to avoid invoking th=
-e
-> > > OOM killer. To avoid the LRU walk hammering on memory cgroups that hi=
-t
-> > > their limits, return LRU_STOP from shrink_memcg_cb() to stop the walk=
- on
-> > > -ENOMEM.
-> > >
-> > > zswap_writeback_entry() currently mistakenly returns -ENOMEM if a zsw=
-ap
-> > > entry was already invalidated, which would unnecessarily halt the LRU
-> > > walk. Return -ENOENT instead.
-> > >
-> > > Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instanti=
-ation")
-> > > Cc: stable@vger.kernel.org
-> > > Reported-by: Chris Mason <mason@kernel.org>
-> > > Suggested-by: Nhat Pham <nphamcs@gmail.com>
-> > > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
-> >
-> > Mostly LGTM. I wonder though, if we should only change this kernel
-> > flag for the background shrinker. The other zswap writeback mechanisms
-> > already happen in PF_MEMALLOC context and would not get OOMs here?
->
-> I don't think it matters much. For memcg charging, PF_MEMALLOC is
-> checked before __GFP_NORETRY anyway.
->
-> In the page allocator, the only difference I can spot is this:
->
->           /* Caller is not willing to reclaim, we can't balance anything =
-*/
->           if (!can_direct_reclaim) {
->                   /*
->                    * Reclaim/compaction cannot run, so defrag_mode's stra=
-tegy
->                    * of enforcing ALLOC_NOFRAGMENT cannot be fulfilled. A=
-llow
->                    * fallbacks rather than failing the allocation outrigh=
-t.
->                    * Not for __GFP_NORETRY: those have a cheap lower orde=
-r
->                    * fallback, so failing beats fragmenting.
->                    */
->                   if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
->                       !(gfp_mask & __GFP_NORETRY) &&
->                       (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
->                           alloc_flags &=3D ~ALLOC_NOFRAGMENT;
->                           goto retry;
->                   }
->                   goto nopage;
->           }
->
-> Here, the difference would be that writeback allocations will no
-> longer clear ALLOC_NOFRAGMENT in some cases and won't allow fallbacks.
-> So if the memory is fragmented we'll prefer failing the zswap shrinker
-> than fragmenting memory further (e.g. by falling back to a movable
-> block). Practically, since the allocation has access to reserves, I
-> don't think a fallback would actually be needed.
+On Wed, Dec 09, 2026 at 10:35:41AM -0500, Zi Yan wrote:
+> On 9 Dec 2026, at 2:37, YinFengwei wrote:
+> 
+> > On Mon, Dec 07, 2026 at 10:53:16PM -0500, Zi Yan wrote:
+> >> On Mon Dec 7, 2026 at 8:11 PM EST, Daejun Park via B4 Relay wrote:
+> >>> From: Daejun Park <daejun7.park@samsung.com>
+> >>>
+> >>> page_cgroup_ino() can see a free page as a folio and then load its
+> >>> memcg_data after prep_compound_page() made it a first tail page. There
+> >>> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
+> >>> objcg pointer. Reading /proc/kpagecgroup as root then oopses.
+> >>> print_page_owner_memcg() can oops the same way.
+> >>>
+> >>> A PageTail() recheck after the load misses a folio that is freed
+> >>> again in between. Set bit 0 (MEMCG_DATA_OBJEXTS) in _nr_pages
+> >>> instead, so the reader gets no memcg. Make _nr_pages an unsigned long
+> >>> to keep the bit in bit 0 of memcg_data on 64-bit big endian.
+> >>> page_owner tests the same bit to print "Slab cache page", so also
+> >>> check PageSlab() there.
+> >>
+> >> Alternatively, can we limit the changes at reader side? I am not sure we
+> >> want to make setting _nr_pages complicated because of reference-less and
+> >> lockless readers.
+> >>
+> >> I asked LLMs to come up with a reader-only fix. Since the overlaid
+> >> _nr_pages is always a power of two and no larger than
+> >> MAX_FOLIO_NR_PAGES:
+> >>
+> >> 1. 1 << order on 64-bit little endian and 32-bit,
+> >> 2. (1 << order) << 32 on 64-bit big endian (the other half is 0, since
+> >>    memcg_data is 0 when a page enters the allocator).
+> >>
+> >> the reader rejects memcg_data if it matches either value above. A false
+> >> positive is only possible on 64-bit big endian, for an objcg sitting
+> >> exactly at such a power of two, and then the folio just reads as
+> >> uncharged.
+> >>
+> >> The patch is below (the comments need a cleanup). A test on arm64
+> >> similar to Daejun's has shown that oops is eliminated after the patch is
+> >> applied. Two udelay(200)s are used in two separate runs, one in
+> >> page_cgroup_ino() between page_folio() and the memcg_data load, the
+> >> other in __split_folio_to_order() right after clear_compound_head() of
+> >> head + 1.
+> >>
+> >>
+> >> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+> >> index 80a24aad35de1..a85952c977824 100644
+> >> --- a/include/linux/memcontrol.h
+> >> +++ b/include/linux/memcontrol.h
+> >> @@ -15,6 +15,7 @@
+> >>  #include <linux/hardirq.h>
+> >>  #include <linux/jump_label.h>
+> >>  #include <linux/kernel.h>
+> >> +#include <linux/log2.h>
+> >>  #include <linux/page_counter.h>
+> >>  #include <linux/vmpressure.h>
+> >>  #include <linux/eventfd.h>
+> >> @@ -24,6 +25,7 @@
+> >>  #include <linux/page-flags.h>
+> >>  #include <linux/shrinker.h>
+> >>  #include <linux/irq_work_types.h>
+> >> +#include <asm/byteorder.h>
+> >>
+> >>  struct mem_cgroup;
+> >>  struct obj_cgroup;
+> >> @@ -508,6 +510,50 @@ static inline struct mem_cgroup *folio_memcg_check(const struct folio *folio)
+> >>  	return obj_cgroup_memcg(objcg);
+> >>  }
+> >>
+> >> +/* Where folio->_nr_pages sits in the memcg_data word it overlays */
+> >> +#if defined(CONFIG_64BIT) && defined(__BIG_ENDIAN)
+> >> +#define MEMCG_DATA_NR_PAGES_SHIFT	32
+> >> +#else
+> >> +#define MEMCG_DATA_NR_PAGES_SHIFT	0
+> >> +#endif
+> >> +
+> >> +/**
+> >> + * memcg_data_lockless_objcg - decode memcg_data loaded without a reference
+> >> + * @memcg_data: page->memcg_data, loaded with READ_ONCE()
+> >> + *
+> >> + * A PFN walker that holds no folio reference can take the first tail page
+> >> + * of a large folio for a folio, and that page's memcg_data overlays
+> >> + * folio->_nr_pages. Rechecking PageTail() or similar after the load does
+> >> + * not help: the page can become a tail and stop being one again before the
+> >> + * recheck, and a split makes it stop being a tail without any free.
+> >> + *
+> >> + * Decide from the loaded value instead. Read through memcg_data, _nr_pages
+> >> + * is a power of two no larger than MAX_FOLIO_NR_PAGES, shifted into the
+> >> + * upper half on 64-bit big endian. A real memcg_data is 0, has
+> >> + * MEMCG_DATA_OBJEXTS set, or holds an object cgroup pointer, which is a
+> >> + * kernel address and so lies above that range on 32-bit and 64-bit little
+> >> + * endian. Should a pointer ever fall into it, the folio is only reported
+> >> + * as uncharged. This needs nothing from the paths that allocate, free or
+> >> + * split folios.
+> >> + *
+> >> + * The caller must hold the RCU read lock until it is done with the result.
+> >> + *
+> >> + * Return: the object cgroup @memcg_data points to, or NULL.
+> >> + */
+> >> +static inline struct obj_cgroup *
+> >> +memcg_data_lockless_objcg(unsigned long memcg_data)
+> >> +{
+> >> +	if (memcg_data & MEMCG_DATA_OBJEXTS)
+> >> +		return NULL;
+> >> +
+> >> +	/* The overlaid folio->_nr_pages of a first tail page */
+> >> +	if (is_power_of_2(memcg_data) &&
+> >> +	    memcg_data <= MAX_FOLIO_NR_PAGES << MEMCG_DATA_NR_PAGES_SHIFT)
+> >> +		return NULL;
+> > I wonder whether we can use memcg_data < PAGE_OFFSET here without caring
+> > ENDIAN and 64/32 bit?
+> 
+> Are you assuming all kernel memory pointers are at or above PAGE_OFFSET?
+> BTW, I happen to find that on s390 PAGE_OFFSET can be 0. That alone
+> makes the check useless. I guess PAGE_OFFSET does not work all the time.
+Yes. You are right. s390 (and some others) can have PAGE_OFFSET set as 0.
+PAGE_OFFSET based check is not reliable.
 
-Actually, can_direct_reclaim should be true here, so even that won't happen=
-.
+Regards
+Yin, Fengwei
 
-On Wed, Dec 9, 2026 at 4:24=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wrote=
-:
->
-> On Wed, Dec 9, 2026 at 4:06=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wrot=
-e:
-> >
-> > On Thu, Dec 10, 2026 at 2:47=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> =
-wrote:
-> >
-> > (+Alex, who did a lot of solid work on zswap shrinker these days).
-> >
-> > >
-> > > Zswap writeback allocates a folio in the swap cache, decompresses the
-> > > previously stored page into it, and then writes it out to the backing
-> > > swap device. The allocated folio is charged to the memory cgroup that
-> > > the page was originally swapped out from.
-> > >
-> > > As the folio allocation uses GFP_KERNEL, the allocation can trigger t=
-he
-> > > OOM killer if reclaim fails. This could lead to an idle cgroup gettin=
-g
-> > > an OOM kill somewhat randomly due to a task in a different cgroup
-> > > invoking zswap writeback. This is possible in the limit-based writeba=
-ck
-> > > worker as well as non-reclaim shrinker paths like drop_caches, which
-> > > unlike normal reclaim do not run with PF_MEMALLOC and therefore do no=
-t
-> > > force the cgroup charge.
-> > >
-> > > Use __GFP_NORETRY | __GFP_NOWARN when allocating a folio in the
-> > > writeback path, similar to readahead_gfp_mask(), to avoid invoking th=
-e
-> > > OOM killer. To avoid the LRU walk hammering on memory cgroups that hi=
-t
-> > > their limits, return LRU_STOP from shrink_memcg_cb() to stop the walk=
- on
-> > > -ENOMEM.
-> > >
-> > > zswap_writeback_entry() currently mistakenly returns -ENOMEM if a zsw=
-ap
-> > > entry was already invalidated, which would unnecessarily halt the LRU
-> > > walk. Return -ENOENT instead.
-> > >
-> > > Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instanti=
-ation")
-> > > Cc: stable@vger.kernel.org
-> > > Reported-by: Chris Mason <mason@kernel.org>
-> > > Suggested-by: Nhat Pham <nphamcs@gmail.com>
-> > > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
-> >
-> > Mostly LGTM. I wonder though, if we should only change this kernel
-> > flag for the background shrinker. The other zswap writeback mechanisms
-> > already happen in PF_MEMALLOC context and would not get OOMs here?
->
-> I don't think it matters much. For memcg charging, PF_MEMALLOC is
-> checked before __GFP_NORETRY anyway.
->
-> In the page allocator, the only difference I can spot is this:
->
->           /* Caller is not willing to reclaim, we can't balance anything =
-*/
->           if (!can_direct_reclaim) {
->                   /*
->                    * Reclaim/compaction cannot run, so defrag_mode's stra=
-tegy
->                    * of enforcing ALLOC_NOFRAGMENT cannot be fulfilled. A=
-llow
->                    * fallbacks rather than failing the allocation outrigh=
-t.
->                    * Not for __GFP_NORETRY: those have a cheap lower orde=
-r
->                    * fallback, so failing beats fragmenting.
->                    */
->                   if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
->                       !(gfp_mask & __GFP_NORETRY) &&
->                       (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
->                           alloc_flags &=3D ~ALLOC_NOFRAGMENT;
->                           goto retry;
->                   }
->                   goto nopage;
->           }
->
-> Here, the difference would be that writeback allocations will no
-> longer clear ALLOC_NOFRAGMENT in some cases and won't allow fallbacks.
-> So if the memory is fragmented we'll prefer failing the zswap shrinker
-> than fragmenting memory further (e.g. by falling back to a movable
-> block). Practically, since the allocation has access to reserves, I
-> don't think a fallback would actually be needed.
->
-> >
-> > (Might actually ended up being positive for performance, who knows -
-> > just trying to reduce blast radius for safety's sake).
+> 
+> 
+> Best Regards,
+> Yan, Zi
