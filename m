@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896659;
-	b=kqtvDSDzsO6jDYwSBjM8KpBkQhvDmMoXla8LYt6zhM4z66hzh5CX3hPogP5jpQBL4odI
-	 mfqF3EUzYwwBm3jJwvoetXnQaN8bV+QD8cq3WoJPXTljboamRPR0vyQkQ+uqIByyceYEe
-	 WV4fcIJb50ziKaoCDBz3pHha7RxGD5FscIiBxiRQjp06Z2trGUtit4Sy7TlU2G0e6Hea2
-	 IPpVIFUFK5oJHjT3ILvTyUTVV3NAXrwcS71fXt/MRwZdQpmhRFpeeAMkVqzAjt4i8jvXs
-	 ceD1Dszq8Co5bahc3UO5LlQUHTHLQ15g4FMRFkjcmndyozwgLw1dHWHAHei0d6oQp4g==
+	t=1796896667;
+	b=XHybLJpCV9HQsz/EgwCOZZdTYT7y3Lr4rjROEoiaL8SaonHB2O65cZ4VYpABHFKG0ht9
+	 Y2x9CvtR7NNR7w94HKIioZmi+LXO5pwzlEJD0VkdQE1m+3w6dUzixngdxx0PR5CrxDikM
+	 wySqDBiU+9FK3BauLbBfapd+qTEgoW1UszKlWENQ/KnEeYK9jrigjDdklhJrvRMHWhldy
+	 cEa8p82NZyigwQKPKD5bKdgnIYkOLCF1wL+eft29l/rW8RYxPzL/24SkJdwhFoNtw4lP/
+	 dWa4ZE8e0VHveXyYsAVsyb5o/feVT41IAKxfE4BCktzjJVMYX3hlI5l25SFTBHMehKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896667;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=2L8/Xp/GWlVCBwqOXn9wHf88OE16v0rZH7nUvcN8lKw=;
-	b=tzi3ErPT+vot6j6do9BWJMcRqG3ZFipMkwPNF7fhSTvulPMzvhrNgGOLf6zbU6PhdS8B
-	 C4Ov1j1Q/BqSPtSHi78eHy84YWU++ss8oDNUNOg7F1/1dLEfTfWiGjBuXLEBa/oaGV6QL
-	 ourHKGGvAGnfSMawdj4a/fGB4s5to2BsNo2VVvCSVO6cp/KToaWh6+LmxDJ5IQ5xc0xfN
-	 1cQqUtB7Ld86Oib2IqpuMzsjPFt68pAcAPYZF4g6Q876Tu39t4SKFiIY9IXnzqP1mAmm6
-	 gun1km60sWkXfHNzZoCkdsbl3Ya7cDXa3xpbf4iMOotlbu6N/cML3qgBxrSwbXPkMMQ==
+	bh=vA/AxJnirvdhH3eS6yumkMUKVumF5xDnukN004YVZp8=;
+	b=1cr+2ipp0eoUL2mPiLBIsgfiN6X6gkxZ4+jbRjTk/DvgJO3fvuPybO0+YQeWiNS9DnBh
+	 ekVVC+fW/4tO2qbiphhLELmJjaWzXrfOF334DWowRMngOzwdgzpO67FSwF1xCbWQmeB1W
+	 UdMuOfFpbB8TVzgYV1FNOAsox7dgId/nbqCbcPIGjU2bZwVrAEAfaQbU83/j72xoZm2Fh
+	 KIBOyW+HHigzscACbcHGD+BewaSIrR9JEHkhOK56J+XKzJFH4VLYanqvEyuv2c+wgG6sH
+	 XIoxUplnIYjv3ohrX5LbnETiGpnJaqSdtT3tD2yTtqD15yxqL7VhSki20CuMbTi1COA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m+hZIRLO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Z/45E2q+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6781F606A334
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:57:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7403F606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:57:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m+hZIRLO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B92C71F0092B;
-	Thu, 10 Dec 2026 09:57:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z/45E2q+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAB8E1F00936;
+	Thu, 10 Dec 2026 09:57:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896659;
-	bh=2L8/Xp/GWlVCBwqOXn9wHf88OE16v0rZH7nUvcN8lKw=;
+	s=korg; t=1796896667;
+	bh=vA/AxJnirvdhH3eS6yumkMUKVumF5xDnukN004YVZp8=;
 	h=Subject:To:Cc:From:Date;
-	b=m+hZIRLO+LatQpLfPWV0FBTMs+PH0DRQ6NbtBhEqljsJ0JGv9vkUYyFoVsxOY6wgd
-	 VfPI6qkBHEedkmoly7PUy//4KAopJvmngccZBszLwYP8ntHa7Vkk2S6ZmsSC/Vh5P/
-	 rChQdEJYIxkEqIbqb3irH7GiRDQtdwEVCv01U3Bo=
-Subject: FAILED: patch "[PATCH] efistub/x86: Fix the size type of the Apple properties" failed to apply to 6.1-stable tree
-To: nicolas@brainez.net,ardb@kernel.org,lukas@wunner.de
+	b=Z/45E2q+UCLlWy5Qe5q6tjonGaKHBHb+3ZMKUQSBdi9px8bzHNDWy689Uhk2gTs3Y
+	 jk2oZY9ifzTzle3K0rxSULjW3Wk16vO5bfvV2ArTFLyEGZEIpQFvgQg7K7quKzevgL
+	 UkOCyYMqhsBvvQAc8SEH5EkrURdvNWXd+M71PsHM=
+Subject: FAILED: patch "[PATCH] x86/cpu/hygon: Work around XSAVES Erratum 1386" failed to apply to 6.18-stable tree
+To: zhang_wei@open-hieco.net,bp@alien8.de,dengqiming@hygon.cn,yangzhen@hygon.cn
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 10:57:28 +0100
-Message-ID: <2026121028-basin-scarecrow-c7d2@gregkh>
+Date: Thu, 10 Dec 2026 10:57:36 +0100
+Message-ID: <2026121036-flatfoot-feisty-69e2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x b2210d8ad09eaad479a91835493cfbc54e5384f3
+git cherry-pick -x d430c96a291a9c2e7f9a279e8bf9ec252d18c4a9
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121028-basin-scarecrow-c7d2@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121036-flatfoot-feisty-69e2@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,97 +79,99 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From b2210d8ad09eaad479a91835493cfbc54e5384f3 Mon Sep 17 00:00:00 2001
-From: Nicolas Brainez <nicolas@brainez.net>
-Date: Mon, 28 Sep 2026 09:28:32 +0200
-Subject: [PATCH] efistub/x86: Fix the size type of the Apple properties
- protocol
+From d430c96a291a9c2e7f9a279e8bf9ec252d18c4a9 Mon Sep 17 00:00:00 2001
+From: Tina Zhang <zhang_wei@open-hieco.net>
+Date: Fri, 27 Nov 2026 08:38:17 +0800
+Subject: [PATCH] x86/cpu/hygon: Work around XSAVES Erratum 1386
 
-The size argument of the get(), set() and get_all() methods of the
-Apple device properties protocol is a UINTN, not a u32. The reverse
-engineered declaration added by commit 58c5475aba67 ("x86/efi: Retrieve
-and assign Apple device properties") uses u32, and
-retrieve_apple_device_properties() passes the address of a u32 on the
-stack to get_all(). 64-bit Apple firmware writes 8 bytes through that
-pointer, so the upper half of the store lands on whatever the compiler
-placed next to the variable. OpenCore's
-Include/Apple/Protocol/DevicePathPropertyDatabase.h declares the same
-methods with UINTN, and a u32 canary placed right after the u32 size
-is zeroed by both get_all() calls on a Mac mini 2018 (Macmini8,1).
+The XSAVES malfunction described in AMD Erratum 1386 also affects certain
+Hygon Family 18h processors. Under specific conditions, XSAVES may fail to
+save XMM register state, allowing stale register values to reappear after the
+state is restored.
 
-With clang and CONFIG_EFI_MIXED=n, the neighbour is the protocol
-pointer p: the first get_all() call zeroes its low half, the second
-call jumps through the corrupted pointer, and the machine powers off
-before printing anything. A GCC build leaves padding in that slot, and
-a clang build with CONFIG_EFI_MIXED=y places the setup_data pointer
-there; neither crashes, so the bug went unnoticed since 2016. Talos
-Linux, which builds its kernel with clang, reported it on several Mac
-generations.
+The failure mode is documented as Erratum 1386 in "Revision Guide for AMD
+Family 19h Models 00h-0Fh Processors", Publication #56683.
 
-Declare the size as unsigned long, as the stub does for every other
-UINTN. No mixed mode argument mapping is needed: 32-bit firmware
-writes the low 32 bits of the zero-initialised value, and the upper
-half stays zero across both calls.
+None of the affected processors enumerate supervisor XSAVE state components.
+XSAVEC is therefore equivalent for their enabled state components and is not
+affected by the erratum.
 
-Tested on a Macmini8,1 with v6.18.51, clang 22.1.8 and LLD,
-CONFIG_EFI_MIXED=n, booted as EFI/BOOT/BOOTX64.EFI: the machine powers
-off without the patch and boots with it. Builds with clang and GCC,
-with and without CONFIG_EFI_MIXED. Mixed mode was not boot tested (no
-32-bit EFI Mac at hand).
+Family 18h models 00h through 06h and model 10h are affected. Other Family 18h
+models contain the fix in hardware.
 
-Claude Code assisted with reading the disassembly, writing the debug
-patches and drafting this changelog; the tests ran on the hardware
-above.
+For the following model and stepping combinations, the minimum microcode
+revisions containing the fix are:
 
-Fixes: 58c5475aba67 ("x86/efi: Retrieve and assign Apple device properties")
+  Model  Stepping  Microcode
+  04h    0         0x9040000f
+  04h    1         0x9041000f
+  06h    0         0x9060000f
+  06h    1         0x9061000f
+  10h    0         0x91000004
+
+These are the only known steppings for those models.
+
+Disable XSAVES on affected processors unless a matching model and stepping
+entry identifies a sufficiently recent microcode revision containing the fix.
+This allows the x86 FPU code to use XSAVEC instead.
+
+Signed-off-by: Tina Zhang <zhang_wei@open-hieco.net>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Reviewed-by: Zhen Yang <yangzhen@hygon.cn>
+Tested-by: Qiming Deng <dengqiming@hygon.cn>
 Cc: stable@vger.kernel.org
-Cc: Lukas Wunner <lukas@wunner.de>
-Link: https://github.com/siderolabs/talos/issues/13231
-Link: https://github.com/siderolabs/talos/issues/13579
-Signed-off-by: Nicolas Brainez <nicolas@brainez.net>
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Link: https://patch.msgid.link/20261127003818.1208038-1-zhang_wei@open-hieco.net
 
-diff --git a/drivers/firmware/efi/libstub/efistub.h b/drivers/firmware/efi/libstub/efistub.h
-index f5eec8c12894..a3b589c7d81c 100644
---- a/drivers/firmware/efi/libstub/efistub.h
-+++ b/drivers/firmware/efi/libstub/efistub.h
-@@ -838,15 +838,17 @@ union apple_properties_protocol {
- 		unsigned long version;
- 		efi_status_t (__efiapi *get)(apple_properties_protocol_t *,
- 					     struct efi_dev_path *,
--					     efi_char16_t *, void *, u32 *);
-+					     efi_char16_t *, void *,
-+					     unsigned long *);
- 		efi_status_t (__efiapi *set)(apple_properties_protocol_t *,
- 					     struct efi_dev_path *,
--					     efi_char16_t *, void *, u32);
-+					     efi_char16_t *, void *,
-+					     unsigned long);
- 		efi_status_t (__efiapi *del)(apple_properties_protocol_t *,
- 					     struct efi_dev_path *,
- 					     efi_char16_t *);
- 		efi_status_t (__efiapi *get_all)(apple_properties_protocol_t *,
--						 void *buffer, u32 *);
-+						 void *buffer, unsigned long *);
- 	};
- 	struct {
- 		u32 version;
-diff --git a/drivers/firmware/efi/libstub/x86-stub.c b/drivers/firmware/efi/libstub/x86-stub.c
-index 253dd3ba8fab..42a0ce40260a 100644
---- a/drivers/firmware/efi/libstub/x86-stub.c
-+++ b/drivers/firmware/efi/libstub/x86-stub.c
-@@ -158,10 +158,10 @@ static void setup_efi_pci(struct boot_params *params)
- static void retrieve_apple_device_properties(struct boot_params *boot_params)
- {
- 	static efi_guid_t guid = APPLE_PROPERTIES_PROTOCOL_GUID;
--	struct setup_data *data, *new;
--	efi_status_t status;
--	u32 size = 0;
- 	apple_properties_protocol_t *p;
-+	struct setup_data *data, *new;
-+	unsigned long size = 0;
-+	efi_status_t status;
+diff --git a/arch/x86/kernel/cpu/hygon.c b/arch/x86/kernel/cpu/hygon.c
+index 0bccb934fbf8..ea37c48de26e 100644
+--- a/arch/x86/kernel/cpu/hygon.c
++++ b/arch/x86/kernel/cpu/hygon.c
+@@ -10,6 +10,7 @@
  
- 	status = efi_bs_call(locate_protocol, &guid, NULL, (void **)&p);
- 	if (status != EFI_SUCCESS)
+ #include <asm/apic.h>
+ #include <asm/cpu.h>
++#include <asm/cpu_device_id.h>
+ #include <asm/cpuid/api.h>
+ #include <asm/smp.h>
+ #include <asm/numa.h>
+@@ -170,11 +171,39 @@ static void early_init_hygon(struct cpuinfo_x86 *c)
+ 	set_cpu_cap(c, X86_FEATURE_VMMCALL);
+ }
+ 
++#define X86_MATCH_HYGON_MODEL_STEP_UCODE(model, step, ucode) \
++	X86_MATCH_VFM_STEPS(VFM_MAKE(X86_VENDOR_HYGON, 0x18, model), \
++			    step, step, ucode)
++
++static const struct x86_cpu_id erratum_1386_microcode[] = {
++	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x04, 0x00, 0x9040000f),
++	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x04, 0x01, 0x9041000f),
++	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x06, 0x00, 0x9060000f),
++	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x06, 0x01, 0x9061000f),
++	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x10, 0x00, 0x91000004),
++	{}
++};
++
++static void fix_erratum_1386(struct cpuinfo_x86 *c)
++{
++	/*
++	 * Work around Erratum 1386.  The XSAVES instruction malfunctions in
++	 * certain circumstances on affected Hygon processors. Clear the feature
++	 * flag only on microcode revisions without the fix.
++	 */
++	if (x86_match_min_microcode_rev(erratum_1386_microcode))
++		return;
++
++	clear_cpu_cap(c, X86_FEATURE_XSAVES);
++}
++
+ static void init_hygon(struct cpuinfo_x86 *c)
+ {
+ 	u64 vm_cr;
+ 
+ 	early_init_hygon(c);
++	if (c->x86 == 0x18 && (c->x86_model <= 0x06 || c->x86_model == 0x10))
++		fix_erratum_1386(c);
+ 
+ 	set_cpu_cap(c, X86_FEATURE_REP_GOOD);
+ 
 
