@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912479;
-	b=BA5kSyhslfjChVYOlruI8cs64oQU/ysYxGEAiNhWZfu19lnnkhOM6isCFrJSBZvU0ZfZ
-	 uZ3bWgJMcxpAlbgKg0RovZbN3qwH03uw/Al/xRvt8bezUizV7loz9nO/L1SaE2/ilZPTA
-	 5DSQSaDCP2c7LqSv41APN37hFTe2eyI2uSZ9rmQWH0Gi4HAS4aMBqMncg1XZIyssoZWT2
-	 4pgVF82Zk621E0/5CSCDgZicNOfc4QxnkobXsp+UVktcqRdVzaTJMxa7l42qoTBLusDt+
-	 ipsm+asulj/rLQSAu4PAPFc0AJGhiYRCYsFP5HzUmwusHc/wbGy3NkNhXOru9CkHBwQ==
+	t=1796912474;
+	b=cirzLS2Fl9cFEy+t7tpIVBtU5bmNkjvPUi44ElIjt32ye5+ibH56C6ibHSKUk1CzhLf2
+	 y8pzZ0m5m44YS8+2h/+aVSPb8JMGsw6eFP4pSr63TZDFjQhiMRrFk5G1QCDwJsAEwfHsb
+	 EBazsNKK4yOrm2lpyxv/oNQXonOEDvBJTTnkjOtzQ94d+oAP3FvR4aT5tYVkOBdYXNz6l
+	 ORaxMVRMrDm0+ZMlZfHx6i/dtQ1h30niKunJzinGyvgsanQxUp5trYyPeXBIKbsKGq0Uo
+	 Kc52myfDcxZlCvcyxpSBDEFttxGk3lLCMdlDyDvjrxtyt7ghL2lxVH/j1fx143ePXJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912474;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8/PY2PtkNn+7s6CTtaO8Xse86qZxsgl0XP3kNxN3ixI=;
-	b=WLZSWFipnu+7nu/g9l28uiDcKIo6TbG8rlSTwzRR/jK/iR1Q/BemAEt9v3WIE25jEASw
-	 iO4yI2tgL+VMu4Lt3M2tPj9k0TFEM9EvdFra0N50bfPL6K65mM/Lj5KJ3oO6KLQe5zpcl
-	 L4RXxnOe+9gxoYRP3r5LUFhqrF3pmw/CNnNQeONuhxILwGuHfFcEZOPIJ3Qs2P0023Rbm
-	 7lRSLDE0Tei5fE7iKrli4a2SE7BAwITqeqSvxuamHWFRH2TBkdg3wvrz97tF3rKdIXpzw
-	 oF3A0kfg5NI/f4JBV/NsSfeDl81vUHt/MIcV0Syzoi2YGbtGCvgTs3kOdQKVTDWX5GQ==
+	bh=/LKS1dO6Xme6XVENyScABFbH3+i6WDd9MB4TsBaTg7I=;
+	b=f1fpffO3QmBbgYieDN72hbt/FuyFb865c+YrYLhSEIbzH7oOevzr9Ez+ZiuQMII9Crjt
+	 y8EcWYFbFNxlIcHEed6D3ueqESJVZmuIdCWPGkbMVc55v0/p1T4V+EdnPpe2WsJ/0M7bn
+	 pIL553pOVJzEVEAvEv6CMFO/D2nziAd5TJYODmQcvySH2bCU3ltpxWLg/FfZ6VPtlkHG8
+	 Lv+5sD38H40D22vh49F1+IJp38klvvlTzNPKb5nnFwBoUUQWGZswdbRxvDiH1P7G2To0W
+	 o2d46nFjTV3JCM2GKbjeGgVoMeFO4yPvtEOvs66ZVlwpeCiUrYlVY1ynU0E5xwxskbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XrqXUiq2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMMDCuO8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EBF7606A327;
-	Thu, 10 Dec 2026 14:21:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50CA2606A330;
+	Thu, 10 Dec 2026 14:21:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XrqXUiq2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8E351F00A15;
-	Thu, 10 Dec 2026 14:21:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMMDCuO8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D5C21F00A07;
+	Thu, 10 Dec 2026 14:21:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912478;
-	bh=8/PY2PtkNn+7s6CTtaO8Xse86qZxsgl0XP3kNxN3ixI=;
+	s=k20260515; t=1796912474;
+	bh=/LKS1dO6Xme6XVENyScABFbH3+i6WDd9MB4TsBaTg7I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XrqXUiq2p6xnnqIRCkf0oimpiCMUpK+q7IkuaKVhl/1/vfFt/71r8aWha8V0FP6DY
-	 S+ntWmg27WDft/jW9A7kicfQ5gO911/o3VHVC0/QZGYopDvQCPbqlpaw4Q81ZgJY/W
-	 YAaia8rdZ17UbSrT7Jo7cEKoCstmb/hGUAuU73LFRe4Gug83GKhDMhfmLdMcVDq7b/
-	 nhRB/ORzRepS+Q6WHig84U0sQXBL1IH+ogWHrazDbtCFXdx5/xUkGpVYUbSIWUl5kN
-	 JvycCOzvwZpMy2K/ES+CU1hgsN0bIngFhsQbj+E82mMaQgE5mkoLoJcBawFXtgfKLF
-	 xAq3x/Qq+M10g==
+	b=iMMDCuO8PdDd0aT/+iGmXWvg5aslhfJpZu0W7qWZXQ3Hgayn2FMTo4kX9dPt0TJic
+	 lAnk+KVY3XdwBQ9Oi3Ll32PQczWiOzlRaXFk2uW6ujY7JsoFu9JMLypuw0wc+nXg4t
+	 RTa2BDlXOV1GfCZX+i56yGipqO4pfFNxv5/HPZI7SdLZ2CLxx1aIQ0BWbyn/6Rh94v
+	 UtGtKni2aePpuXbocjdKhuBdnfVbHQGKAeNPV0uA2VlCo4FopPxXfPWhySZHprzOca
+	 UNUQkFxjzAhpdhqzbTjYA0N9QKDaugHRmCQuVooBtsmviUNv8HqCsByAdiRDAxxlCM
+	 /4BPSm8TTC1BA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Manivannan Sadhasivam <mani@kernel.org>,
 	Jassi Brar <jassisinghbrar@gmail.com>,
-	Beleswar Padhi <b-padhi@ti.com>,
-	Nishanth Menon <nm@ti.com>,
+	Kumar Gutta <vnkgutta@codeaurora.org>,
+	Huang Yiwei <quic_hyiwei@quicinc.com>,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 2/9] mailbox: ti-msgmgr: Use unsigned IDs in ti_msgmgr_of_xlate()
-Date: Thu, 10 Dec 2026 14:20:24 +0000
-Message-ID: <20261210142101.2525555-3-lee@kernel.org>
+Cc: stable@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: [PATCH v2 1/9] mailbox: qcom-ipcc: Skip of_node_put() on phandle parse failure
+Date: Thu, 10 Dec 2026 14:20:23 +0000
+Message-ID: <20261210142101.2525555-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210142101.2525555-1-lee@kernel.org>
 References: <20261210142101.2525555-1-lee@kernel.org>
@@ -63,54 +66,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ti_msgmgr_of_xlate() stores u32 Device Tree phandle arguments in signed
-int variables req_qid and req_pid.  On Secure Proxy instances, a
-malformed DT argument greater than INT_MAX becomes negative, bypasses
-the upper-bound check, and indexes inst->qinsts[req_pid] out of bounds
-before the start of the array.
+qcom_ipcc_setup_mbox() declares curr_ph on the stack without
+initialising it and unconditionally calls of_node_put(curr_ph.np)
+immediately after of_parse_phandle_with_args(), before checking whether
+the call succeeded.  If of_parse_phandle_with_args() fails on the first
+iteration, of_node_put() dereferences an uninitialised stack pointer;
+on subsequent iterations it drops the reference to the previous node a
+second time.
 
-Use u32 for req_qid and req_pid, validate req_pid against
-inst->num_valid_queues, and update the error format specifiers to %u.
+Skip the remainder of the loop iteration when
+of_parse_phandle_with_args() returns an error, and only release
+curr_ph.np on success.
 
-Fixes: a2b79838b891 ("mailbox: ti-msgmgr: Add support for Secure Proxy")
-Closes: https://sashiko.dev/#/bug/linux-bc6deda6-efad-4f90-b213-85bb3fd21eca
+Fixes: e9d50e4b4d04 ("mailbox: qcom-ipcc: Dynamic alloc for channel arrangement")
+Closes: https://sashiko.dev/#/bug/linux-2052db5b-c6e1-4da3-aab4-7612dc67c78b
 Cc: stable@vger.kernel.org
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/mailbox/ti-msgmgr.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/mailbox/ti-msgmgr.c b/drivers/mailbox/ti-msgmgr.c
-index 2079996092f5..d2d917b53c94 100644
---- a/drivers/mailbox/ti-msgmgr.c
-+++ b/drivers/mailbox/ti-msgmgr.c
-@@ -596,7 +596,7 @@ static struct mbox_chan *ti_msgmgr_of_xlate(struct mbox_controller *mbox,
- 					    const struct of_phandle_args *p)
- {
- 	struct ti_msgmgr_inst *inst;
--	int req_qid, req_pid;
-+	u32 req_qid, req_pid;
- 	struct ti_queue_inst *qinst;
- 	const struct ti_msgmgr_desc *d;
- 	int i, ncells;
-@@ -625,7 +625,7 @@ static struct mbox_chan *ti_msgmgr_of_xlate(struct mbox_controller *mbox,
+v1 => v2:
+ - Collect Reviewed-by tag from Konrad Dybcio
+ drivers/mailbox/qcom-ipcc.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/mailbox/qcom-ipcc.c b/drivers/mailbox/qcom-ipcc.c
+index bb54295e03ce..19fea341bd12 100644
+--- a/drivers/mailbox/qcom-ipcc.c
++++ b/drivers/mailbox/qcom-ipcc.c
+@@ -239,9 +239,12 @@ static int qcom_ipcc_setup_mbox(struct qcom_ipcc *ipcc,
+ 		for (j = 0; j < i; j++) {
+ 			ret = of_parse_phandle_with_args(client_dn, "mboxes",
+ 						"#mbox-cells", j, &curr_ph);
+-			of_node_put(curr_ph.np);
+-			if (!ret && curr_ph.np == controller_dn)
++			if (ret)
++				continue;
++
++			if (curr_ph.np == controller_dn)
+ 				ipcc->num_chans++;
++			of_node_put(curr_ph.np);
+ 		}
  	}
  
- 	if (d->is_sproxy) {
--		if (req_pid >= d->num_valid_queues)
-+		if (req_pid >= inst->num_valid_queues)
- 			goto err;
- 		qinst = &inst->qinsts[req_pid];
- 		return qinst->chan;
-@@ -638,7 +638,7 @@ static struct mbox_chan *ti_msgmgr_of_xlate(struct mbox_controller *mbox,
- 	}
- 
- err:
--	dev_err(inst->dev, "Queue ID %d, Proxy ID %d is wrong on %pOFn\n",
-+	dev_err(inst->dev, "Queue ID %u, Proxy ID %u is wrong on %pOFn\n",
- 		req_qid, req_pid, p->np);
- 	return ERR_PTR(-ENOENT);
- }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
