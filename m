@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911939;
-	b=tngoKvvnGR1UOSJUvzLVoo615mcCTfluC6LUoxzEfIkmQ/x/0bY+jZSe84/Rg4pbroZG
-	 0OWX5QKrMJNGI4DNeicW64z0ItwYu98c7HyRv1xeyn/WW3KlDBrn5bjOIS5hCC8GLsYUF
-	 6SaK7ckiA5QOwBF6R7VJu2tVKiOAHkCRkGI4aK4uaQvZX+OGqvtIJokuLLBMSmSOmXQIy
-	 DJe+7OH9tJt6uvyJ07jhpnMjdOIwHzvxAfUpE5javhEOLPXuTDA9Lw05CGH+FM2w0BUkw
-	 nCBk3hmZgh7NSv7tDDSQzqtF63GLuwoNQ7WpjxeGNFQXAI91MUtE5kgot54J0RIo3ZA==
+	t=1796911942;
+	b=dGkbKLJwbrnKlr01SUj0i54dstaB+Xncst/CxpTfDH9eP4YKcFBM1hHgYloJzRgkswez
+	 nsTd5H2B1h+LTzLYff8jQFfxvC0JP2hpWJvDnYw+1ROakbr+JsUQTRo+Jr77H2L01ztHe
+	 POzQcVsmAeAqPPKiUsGd/pinaN/S00E1IgtzAQSgvmhvW+Q9QnMziG5K6tDgOXQ6sERVX
+	 vUwpZTCGPf91rW0Xmj5HiKGFHIAx8d7JpnPG66AabTXBTPwhWAkhdfzzVZvO6sElHccMS
+	 mv8+io6uOwlp3zsZVOjwRujckBaXDuGCmxztyT+j25cIE83INgGfTaZ+dY5aHfd5XJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911942;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sB92KpvcdOKDHu0iludqerH/BgFuTMYLllVZ8JtHMHg=;
-	b=K5uNGyIRUIswCTnlp7P62MM+N8tPDdTI8fwL3lqzUjrP6WFHU4QA8M5dgKrHIVpNglKL
-	 9P/uoEZMDevu+nia/IxsQSVmIxj4lBRHN/TbRwTR+j5i2ssM34rUPF6XHDRuTjfuz02KK
-	 54Bw1g91TOXVLu1mIbhmUz1ZZqMgKatThCOECh2lUh4noNQL07CkRr1HDftGs1geogd97
-	 jFLb3M3jbk3WyFVqww2sLYyRfOnyucVEk7hgq5lc5kEhNiBUMYTk6/iner5Zb+F+I8YcL
-	 hFA5wQJvQjvt4CftmqpuwlhdRqPFBau7+sr77OOYOW30mHiNCc1H/xj5EoVf/Ylf4sQ==
+	bh=h7gmTwSWGdq8UMUhXaH0pb6pXWQI6FBm5jZToClcYxI=;
+	b=1iDW0Ih5UkYs1NM1OUYsSdNGn/mwyc5mQOrbnn0cLbuaPGNSPlRyeKEaI45izhkviJbc
+	 gvjyURa56ClSB/LpgbAj6reLkJ7zBxr9Y41dsRgPGJvtQW2HIMpCa5vdTEtGgUBEr6uNp
+	 J1BQY0Bcjictde5vj5XgVB2h18xN5BKiVRxu1MsiTXz/zN3sPshHT6bFnajv3fsTza2va
+	 5V9NdYtYHgL+TnwzIaJvBqnsUXSNB/o27hzrEiznDGYkXr379PDYDFDrLMMojL8vSP9/T
+	 x8SqTLS57dKtBusN/gqQwSnS7UxdytKEFYfs68lkPNcRPAWKyl0CVeZMkYAaFOyr3FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QL4orMwZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="bVrB/KLX";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50959606A31A;
-	Thu, 10 Dec 2026 14:12:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23AEC606A31D;
+	Thu, 10 Dec 2026 14:12:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QL4orMwZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58201F0092B;
-	Thu, 10 Dec 2026 14:12:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bVrB/KLX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 765DF1F00936;
+	Thu, 10 Dec 2026 14:12:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911939;
-	bh=sB92KpvcdOKDHu0iludqerH/BgFuTMYLllVZ8JtHMHg=;
+	s=korg; t=1796911942;
+	bh=h7gmTwSWGdq8UMUhXaH0pb6pXWQI6FBm5jZToClcYxI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QL4orMwZ5kUJYNqxAKit7a6oG26FZEYYTQvstyXX0m4tm+QNXve5cKn6p96lDYumx
-	 e+eB/mSjy/dCczw4wa/apXav2t2tecDZxtYOt+W75jWoGTr9SeQYm4Ho8TKx2GLxDI
-	 gZJFL4QwMP/bqtkOkwaupp8GOgbgtOEYvUuzHAgs=
+	b=bVrB/KLXjDQSMqwRgkwQ6+BccQqT2BopPBQSrixPgAfPC16evXGNGBYxemjZRSGyY
+	 7esLa6AxB2kGdXnrMOwEHgTdVKo7kHqv67Z82yMR4aKtmM1ob5HLkY15fiIv83/+Ty
+	 VaRWFAH3KcDUJwiji97/vCpfAcynbw0NY9S0Ohhk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
+	Kyle Zeng <kylebot@openai.com>,
 	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 136/588] xfrm: keep the mode module pinned until destroy_state returns
-Date: Thu, 10 Dec 2026 14:33:28 +0100
-Message-ID: <20261210134035.575963790@linuxfoundation.org>
+Subject: [PATCH 6.18 137/588] xfrm: serialize SA activation with state deletion
+Date: Thu, 10 Dec 2026 14:33:29 +0100
+Message-ID: <20261210134035.604972285@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,146 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit 2f3afcc47c3c702ba7a556b3ee8567f2b95ef5fd ]
+[ Upstream commit d393ddcdd7e9ee247718bce0e8530759a3b89c54 ]
 
-An IPTFS state keeps its mode module referenced while mode_data exists.
-However, iptfs_destroy_state() drops that reference before returning to
-xfrm_state_gc_destroy(), which has no reference covering the callback's
-return path.
+xfrm_add_sa() publishes a newly constructed state and arms its lifetime
+timer before marking it VALID. The final VOID-to-VALID test and store
+are not serialized with state deletion. If hard expiry deletes the state
+between the test and the store, the store resurrects the unlinked state.
 
-With CONFIG_XFRM_IPTFS=m and module unloading enabled, deleting the last
-IPTFS SA can overlap with ordinary module removal in this order:
+An input lookup which found the state before it was removed can then add
+it to the per-CPU cache after deletion has removed the cache entries.
+Once the remaining references are dropped, the cache points to freed
+memory.
 
-  XFRM GC worker                      rmmod xfrm_iptfs
-  iptfs_destroy_state()
-    free mode_data
-    module_put(owner)
-    <preempted>
-                                      delete_module()
-                                        xfrm_iptfs_fini()
-                                          unregister mode callbacks
-                                        free_module()
-    resume in freed module text
+Take x->lock around the conditional transition, with bottom halves
+disabled as in xfrm_state_delete(). This preserves DEAD if expiry won
+the race. The same protection covers UPDSA when it installs a replacement
+for an ACQ state.
 
-An unload started after the put can finish before the callback resumes.
-GC invokes the callback outside an RCU read-side critical section, after
-its grace period. The RCU waits in mode unregistration and module
-freeing therefore do not protect the callback. The GC mutex only
-serializes GC with device state flushes. Resuming the callback can cause
-an instruction-fetch fault in the freed module text.
-
-The Oops below was observed on an earlier kernel with scheduling probes
-holding the worker in module_put() after the decrement until ordinary
-rmmod completed. The fixture created and deleted the SA over
-NETLINK_XFRM.
-
-Take an additional reference to the already pinned owner before calling
-destroy_state(), and release it in XFRM core after the callback returns.
-Cache the owner before the call so releasing the extra reference does
-not need to access the callback table after the callback has finished.
-
-Oops report as below:
-    BUG: unable to handle page fault for address: ffffffffc0407455
-    #PF: supervisor instruction fetch in kernel mode
-    #PF: error_code(0x0010) - not-present page
-    PGD 80a9067 P4D 80a9067 PUD 80ab067 PMD 0
-    Oops: Oops: 0010 [#1] SMP KASAN NOPTI
-    CPU: 3 UID: 0 PID: 53 Comm: kworker/3:1 Not tainted 7.2.0-rc5-pmb-xfrm-functional-v1+ #11 PREEMPT(lazy)
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    Workqueue: events xfrm_state_gc_task
-    RIP: 0010:0xffffffffc0407455
-    Code: Unable to access opcode bytes at 0xffffffffc040742b.
-    RSP: 0018:ffff8881013e7aa0 EFLAGS: 00010282
-    RAX: 0000000000000000 RBX: ffffffffc02199c0 RCX: ffffffff816fc84e
-    RDX: ffff8881013c0000 RSI: 0000000000000000 RDI: ffffffff86338344
-    RBP: ffff8881013e7ba8 R08: 0000000000000001 R09: 0000000000000001
-    R10: ffffffff893e0257 R11: ffff8881013c0000 R12: ffff888107e9ec00
-    R13: ffff888102b07980 R14: ffff888107412ec0 R15: ffff8881013e7ae0
-    FS:  0000000000000000(0000) GS:ffff8881fd929000(0000) knlGS:0000000000000000
-    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-    CR2: ffffffffc040742b CR3: 00000000080a6006 CR4: 0000000000770ef0
-    PKRU: 55555554
-    Call Trace:
-     <TASK>
-     ? pmbd_gate_maybe+0x47/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_is_held_type+0x8f/0x100
-     xfrm_state_gc_task+0x17e/0x790
-     ? lock_acquire+0x17b/0x2f0
-     ? __pfx_xfrm_state_gc_task+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_release+0xc8/0x280
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     process_one_work+0x908/0x19c0
-     ? __pfx_process_one_work+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_is_held_type+0x8f/0x100
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     worker_thread+0x65c/0xe40
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __kthread_parkme+0x175/0x220
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_worker_thread+0x10/0x10
-     kthread+0x34f/0x460
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork+0x659/0x940
-     ? __pfx_ret_from_fork+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __switch_to+0x74f/0xf80
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork_asm+0x1a/0x30
-     </TASK>
-    Modules linked in: [last unloaded: xfrm_iptfs]
-    CR2: ffffffffc0407455
-    ---[ end trace 0000000000000000 ]---
-    RIP: 0010:0xffffffffc0407455
-    Code: Unable to access opcode bytes at 0xffffffffc040742b.
-    RSP: 0018:ffff8881013e7aa0 EFLAGS: 00010282
-    RAX: 0000000000000000 RBX: ffffffffc02199c0 RCX: ffffffff816fc84e
-    RDX: ffff8881013c0000 RSI: 0000000000000000 RDI: ffffffff86338344
-    RBP: ffff8881013e7ba8 R08: 0000000000000001 R09: 0000000000000001
-    R10: ffffffff893e0257 R11: ffff8881013c0000 R12: ffff888107e9ec00
-    R13: ffff888102b07980 R14: ffff888107412ec0 R15: ffff8881013e7ae0
-    FS:  0000000000000000(0000) GS:ffff8881fd929000(0000) knlGS:0000000000000000
-    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-    CR2: ffffffffc040742b CR3: 00000000080a6006 CR4: 0000000000770ef0
-    PKRU: 55555554
-    Kernel panic - not syncing: Fatal exception
-    Kernel Offset: disabled
-
-Fixes: 4b3faf610cc6 ("xfrm: iptfs: add new iptfs xfrm mode impl")
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Assisted-by: LLM
+Fixes: cc01572e2fb0 ("xfrm: Add SA to hardware at the end of xfrm_state_construct()")
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_state.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ net/xfrm/xfrm_user.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index f0dd25bdd5d09..f8e1715a03098 100644
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -596,8 +596,14 @@ EXPORT_SYMBOL(xfrm_state_free);
- static void xfrm_state_delete_tunnel(struct xfrm_state *x);
- static void xfrm_state_gc_destroy(struct xfrm_state *x)
- {
--	if (x->mode_cbs && x->mode_cbs->destroy_state)
-+	if (x->mode_cbs && x->mode_cbs->destroy_state) {
-+		struct module *owner = x->mode_cbs->owner;
-+
-+		/* The callback may drop the last module reference. */
-+		__module_get(owner);
- 		x->mode_cbs->destroy_state(x);
-+		module_put(owner);
-+	}
- 	hrtimer_cancel(&x->mtimer);
- 	timer_delete_sync(&x->rtimer);
- 	kfree_sensitive(x->aead);
+diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
+index 2560f3653bd38..5926f2aa196a6 100644
+--- a/net/xfrm/xfrm_user.c
++++ b/net/xfrm/xfrm_user.c
+@@ -1047,8 +1047,10 @@ static int xfrm_add_sa(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		goto out;
+ 	}
+ 
++	spin_lock_bh(&x->lock);
+ 	if (x->km.state == XFRM_STATE_VOID)
+ 		x->km.state = XFRM_STATE_VALID;
++	spin_unlock_bh(&x->lock);
+ 
+ 	c.seq = nlh->nlmsg_seq;
+ 	c.portid = nlh->nlmsg_pid;
 -- 
 2.53.0
 
