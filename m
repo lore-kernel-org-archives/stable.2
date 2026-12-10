@@ -1,93 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916847;
-	b=zLbp0a7JoJ3soj4EZi33r26RoF7wByuF5B/NBRUezEttmWVWQYCwtfuljGF/g00i7TbW
-	 CxPkQ30Tq1HI2fa3cziYeTiGPFeeGCaxJ1UJ2m+nUulerqn1e4gRZzRxJsIcMvAbItbj7
-	 mC8fags/rmMvQ0UkD1tt4IkCSLgQLeRnt8Qa8mzSZt5uu2dM7kWVmGFGhEKLhmowX5qe1
-	 Y4EBS/frT5O4YoGmKsm4BQ0DCfCcfzttMq637O4GFGTWx+ZoZGS7ZOpP7RB+fHcWh4mQr
-	 cQ8UHvvaHk8/x0QFs0QN98tXm81OtDFvuF9dsK7tSnm4Yg4kNCbByflqHyukEJ9enzg==
+	t=1796916849;
+	b=CtHAYDvb0HZPi7I5UDoD6QXyb5kRUFkS/IXNJ+YFocc0IvjEsQkktuXl1S7dVV9l9W/Z
+	 xmY9EX57RkD1dSoG4bMj7pFHy75ocv2PJQca4iwnjaIjMMzCrah6AG5n96qiOARFxkdhD
+	 hedLRdE6/iDZSQuSp2bkyPrm08sIJPcvurDrB1LQbNx74WQHoy9mZaxhvOA8iF6jwumbS
+	 H2OMh6+d1VjN+BGWLgdwuKwfBSMzweBhNWS7qCirGmRLG7LXBI1ajcFNvcrP38PEqRiS0
+	 GH4/LLZMrVOwSZrVMCbnx0UC4HcPHc83sGepGNoVAm3D6frsjx/6nohEnPD+2ciWWEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916847;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=nH4kln9QVkNAHlZNmQotmyyLBcTJs+e1l2uJi/lZca0=;
-	b=mesqxXeOtDp4acNsceebpoINJzZcn0eEUglWwN/bPDtHiDJXzvRmKaUsrhBd4NZf8nsj
-	 utq1JHLr9eIjzl6CpwiXfCVt0QmTGGkAg1v6FwH/0m2BnBP2GiBFfVnC6bq7jO+fbK18D
-	 LWLNVbq+irJeI4+j3szf3kPUBgaCnrgbBx+i2kRfIS3D0os3YthANh1yj1XWRo8EhRpsi
-	 2MWv/Hhz2wFlh9vEX+Uw21vGbvmG/1IrpTN24j0hTWaVLKDv+EBifKtoQ1SfVOpiq7sJg
-	 pkpce55mzhqF6aX2yHasd+5Lb3MpDgr1Z+MCnMcpZKbELER5XexBxkiS4/RHnDxNFNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916849;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=WHag2cs6WUXXi+RDxD7vplSPvHdP5nCAKcNWJYeCtWE=;
+	b=iRcWxpC22Z/CfsW6xwMwYhfLQv74mJybYRiQ6NgHJVXDYubfc6TbykW2grC7S8GVvWfp
+	 KM2BWckt7iLjz0tltB2sqhvqfSNxsHkY3k7GW7CKjZYmBkk3Hzb23tdiDdEewJXfuWcAf
+	 gvCVKbmNiOxVcchPI3edxG24on70BqC9u509jn967FC1UoQp4FIAUkx9JZFj4jM2bVO59
+	 IMwBZ2WYzkbNq5bc+RFXIiVa4J7C5MuM7Y5GsoAsep6zYOmawUMWB+uWqurugGqXq0afp
+	 a/mYTXtHBlt2/0MwwtUTQqsbSkAu+lkBtVBrjSY8DI5GXswBL7B8uoaGM4r5Gf/Gu4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="lEj/pvVe";
-	arc=none smtp.remote-ip=195.10.208.40
-Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bijqZqq5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89614606A32F;
-	Thu, 10 Dec 2026 15:34:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89614606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F4A8606A325;
+	Thu, 10 Dec 2026 15:34:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lEj/pvVe
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jlcF54nV5zFpYN;
-	Thu, 10 Dec 2026 16:34:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796916841;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nH4kln9QVkNAHlZNmQotmyyLBcTJs+e1l2uJi/lZca0=;
-	b=lEj/pvVekxR8fm8adpzE7WC9yM370TEPjE0E0QJBUZORm7KXmLzOl3FRPsJmS8nqE52sVT
-	AP8yB/X//Oh0Mq/CKJnP1Fge2KnA5h3q5az8Oj/OioPh4Pa92Gki7oCWwqt7l6aOoQeZW7
-	R/mK/T8qSQUpxtso/7Q/DVLPRc+aNvvf5y1S0y2FZQTjJDwtm7L4E5FvnqJl7AS0RJJIxw
-	Va8hYCIvwHeguoQeSFZsaf/ePrJA1/S5cqlvqeg5QGW7Ij05PyBDS/xz2ZEnvsaeZcpN+Y
-	wxB+FmOA8HDcNWTPscPUAoGwzMGmpLdUfVHlIjrXgbiuBOxqoEpanobSwXXpfQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	janislacis06@gmail.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	sriram.yagnaraman@ericsson.com,
-	kurt@linutronix.de,
-	maciej.fijalkowski@intel.com,
-	hkallweit1@gmail.com,
-	joe@dama.to,
-	rafael@kernel.org,
-	sven.auhagen@voleatech.de,
-	netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v7 1/7] igb: don't wait for RTNL when runtime suspending
-Date: Thu, 10 Dec 2026 16:33:49 +0100
-Message-ID: <20261210153355.1911412-1-antonio@mandelbit.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bijqZqq5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E0521F00A06;
+	Thu, 10 Dec 2026 15:34:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796916849;
+	bh=WHag2cs6WUXXi+RDxD7vplSPvHdP5nCAKcNWJYeCtWE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bijqZqq5rC5fSbDar2sgeCOrFXc4WFEs1IwKoDc//D0PGYvRbMHcThP570T+SYxMA
+	 o6oo6U4AkKtafgjT8HvbZEpgC7J4NmRQ1dyK7EOqsY6crOVavK0YJjAB/w2HUbK3o2
+	 E5AFzAQjPiSuH6f7PWTyeqO3z9fGyKA4VLVMKhWs=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Sudeep Holla <sudeep.holla@arm.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 010/443] cpufreq: Consolidate some code in cpufreq_online()
+Date: Thu, 10 Dec 2026 14:33:33 +0100
+Message-ID: <20261210134020.115156571@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179625984756.3146.12429470298021311101@kernel.org>
-References: <20261202002317.3140591-2-antonio@mandelbit.com> <179625984756.3146.12429470298021311101@kernel.org>
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,14 +65,75 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jlcF54nV5zFpYN
 
-> This isn't a bug, but struct igb_adapter has this comment further down:
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-Moved to the bottom in v8, with the other work item.
+------------------
 
-> This is a pre-existing issue in a sibling driver, not something
-> introduced by this patch. Does igc have the same RTNL vs RPM_SUSPENDING
+From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
-Yes, igc's fixes will be sent separately, once they have been tested on
-igc hardware.
+[ Upstream commit 387b51709db546033cf9a940860b6614a5cda5b6 ]
+
+Notice that the policy->cpu update in cpufreq_policy_alloc() can be
+moved to cpufreq_online() and then it can be carried out under the
+policy rwsem, along with the clearing of policy->governor (unnecessary
+in the "new policy" code branch, but also not harmful).  If this is
+done, the bottom parts of the "if (policy)" branches become identical
+and they can be collapsed and moved below the conditional.
+
+Modify the code accordingly which makes it somewhat easier to follow.
+
+No intentional functional impact.
+
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Reviewed-by: Mario Limonciello <mario.limonciello@amd.com>
+Acked-by: Sudeep Holla <sudeep.holla@arm.com>
+Tested-by: Sudeep Holla <sudeep.holla@arm.com>
+Link: https://patch.msgid.link/13741234.uLZWGnKmhe@rjwysocki.net
+Stable-dep-of: c5bdb8757372 ("cpufreq: Skip inactive policies in cpufreq_driver_target()")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/cpufreq/cpufreq.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+index 931ab927316bd..de9dec99781b0 100644
+--- a/drivers/cpufreq/cpufreq.c
++++ b/drivers/cpufreq/cpufreq.c
+@@ -1274,7 +1274,6 @@ static struct cpufreq_policy *cpufreq_policy_alloc(unsigned int cpu)
+ 	init_waitqueue_head(&policy->transition_wait);
+ 	INIT_WORK(&policy->update, handle_update);
+ 
+-	policy->cpu = cpu;
+ 	return policy;
+ 
+ err_min_qos_notifier:
+@@ -1362,17 +1361,18 @@ static int cpufreq_online(unsigned int cpu)
+ 
+ 		/* This is the only online CPU for the policy.  Start over. */
+ 		new_policy = false;
+-		down_write(&policy->rwsem);
+-		policy->cpu = cpu;
+-		policy->governor = NULL;
+ 	} else {
+ 		new_policy = true;
+ 		policy = cpufreq_policy_alloc(cpu);
+ 		if (!policy)
+ 			return -ENOMEM;
+-		down_write(&policy->rwsem);
+ 	}
+ 
++	down_write(&policy->rwsem);
++
++	policy->cpu = cpu;
++	policy->governor = NULL;
++
+ 	if (!new_policy && cpufreq_driver->online) {
+ 		/* Recover policy->cpus using related_cpus */
+ 		cpumask_copy(policy->cpus, policy->related_cpus);
+-- 
+2.53.0
+
+
+
