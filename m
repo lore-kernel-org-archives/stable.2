@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916563;
-	b=LbVyQx2qrMsS8qX6IPV2X0DZg0I23Jj8yuj5mmD/SsmSloIc1JukEosmKJ92EetWElTy
-	 iGT8/EqQn7qS9KGmdL+IzIhcZay5cLnNDoHxVAzGALmwIWPLowme5vkYXUm7G7UluQCWL
-	 GIE6lX7GCifW4K1dgLGUgzwBcH4oKnJUBrUAE9zxa6l1gEFyua9LxdtG5SD+HsBePi1AO
-	 IFJLhFt3hT6xT6KHt1cwaRNMqhdHm0M4U4S4/U7kE3lihn/7EUwWzyDQw75LOW8SBf0mR
-	 n9o+x7Md1M1kyBs/qMi0EW8NM2zDwcu103BoywjqtTGgCiTXULDWU+iAwSpV0K4lZVA==
+	t=1796916561;
+	b=2wB90fDjlxA6yedRbNHYUQcvMskhuzQRIJN2kzI2ZFjunxOrR3pZqZExMH4SsxIibUZB
+	 a4QPJ5QqB8u+QzIh/a8PQOo0VzSph+1t2Im2HkWW7j56uvP3ZoIcqHK9Q6RN/x1+mOn1t
+	 H4FLXell3E0iI7V7AyMFrqvfRC+D4/AHJ2ErChnBcAhdRJ5ZaTjEq7+oapp6NNUQz36Kh
+	 mlBa2iqPr8w20B5lffVnxREush87SgNHzItPpeYQLxUsXPBbw9VlobJ0/ep+Tc26Lz7NE
+	 zYnVCoSEA7Oy9se0i6fM0tQQAwiQGD8h0/la9e04y85/c2jd0DWf2+gY2SsBTcpxGnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916561;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Y3/XsCPfVhjMZAh7rd1wni0ZasTLIlqZLX1YmO29L5M=;
-	b=q4gItgPo2rCCDRYxznyaN15k5F96vfm/ez87gWoEUHkCfyF2Bp0w1/xVwZbu/a6rN50e
-	 iE7wN9ZNAIVsxZrbFObxXO+BPuMhYyxP83krKiJLdP2LKkIoNZBUPsKAQ0O/ZHQx7aSqZ
-	 HASxqUo8NS1uBUB1AOWoInrFP2W0sgXbI6IxKh9IgkhhUsRtK/lLtpxP4yLeHWyVdr2pe
-	 4yQEYybeN+wPhgdu1Mi8oofRDnWGma62DoFAP4/7aOeV6AN6l9w6K3Kmg4B6/0VOm0JXR
-	 5erl2ZJAYJPAbH3KwpfQVsV8QkGedUxzgVpus4mXo3Jhz6w6wKfXrrYJB98Ylxlhh6g==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=iEEzz+w9LbO1KbIpm8uQR0YA3jWbOUqmgYObnkLq3FU=;
+	b=SXkXdOO4EbbkBBsKSyODW3qPHfhZAI4i1LuQIF3CKvGLKVU5TFmyXSP8maY+Ru6na7ID
+	 RgbEwBLZomsMGtk+Udy14/U4kKyhDVKVWPPjzXEW3GjbbTi2oWgD/Zuins2qxaInTDE8Q
+	 DmyYCMQZIjlzp5U50/NYo0D8Dn/l0BBXI7+jFg7VdRGhZtu+ZrUXaiztRtr68nPEUFZ8V
+	 SlZeaS0rzYEv+unYgJNlWFdgsqf2+st8wfRzkr/l3QI32Qj26PpRTOSvABH3T14y0MQuq
+	 THZdLk4bgWTZ04X663kpUwqJKtpNcn/dz9ztYKkSSXbyrf49ej/5m/zcEwGZy1y9FhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J3K0DQVu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxYQIvO7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B31606A325;
-	Thu, 10 Dec 2026 15:29:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D674606A31A;
+	Thu, 10 Dec 2026 15:29:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J3K0DQVu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED4981F00936;
-	Thu, 10 Dec 2026 15:29:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916563;
-	bh=Y3/XsCPfVhjMZAh7rd1wni0ZasTLIlqZLX1YmO29L5M=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxYQIvO7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1DF71F0092B;
+	Thu, 10 Dec 2026 15:29:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916561;
+	bh=iEEzz+w9LbO1KbIpm8uQR0YA3jWbOUqmgYObnkLq3FU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J3K0DQVuJzYFd/RWCW4IsVWdf5y0NakZS7MpCxDGz2IblfAWnBXGxOjwZdx4qlc3E
-	 iaaOAH/u1oJjFX6JethNaVjU5YUhlpD+1mzOXtJyI34IgfUCj8+ozD57vw8GxUt+wX
-	 +rvrG99jWmVtisuKxB1g7q+QTH6jYiEjnR6baTqU=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Lee Jones <lee@kernel.org>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Jiri Kosina <jkosina@suse.com>,
-	Ibrahim Zain <zeroxjacks@gmail.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 420/502] HID: logitech-hidpp: Check bounds when deleting force-feedback effects
-Date: Thu, 10 Dec 2026 14:39:28 +0100
-Message-ID: <20261210134034.310755424@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
-References: <20261210134023.102649807@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=UxYQIvO7m21iYed5dZGs6vCUYPd22RbTD+oKSXZVyvtcmFCxk3JT+/9b9utVq9Q7I
+	 /A7LI8k2K5hx/vQQYHsZaGZDimppFl+L57FZEFAejCgtpdDk8OQw2bW7ARSxTajZBb
+	 UFduoxhQfXUqLiu5G33FtRZI63fm2DV9+H3B1B4/8C1Pd/UEXt5PSKWgexoHmIX38h
+	 0f0vDTTWHp4qwT2sIb8DQzzUQyTp2lFpHYzhDxx2+nv8C7TlDbWvard97ky6RhMm1y
+	 U9p8+yK36VENA5hTsDb9+0XiQTvW6nmOYeF9RFEMCXn56wcSk0rViZMMqUAHUWRfFl
+	 5s/Czxk62WZCw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Griffin Kroah-Hartman <griffin.kroah@fairphone.com>,
+	linux-input@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/5] Input: aw86927 - use devm_work_autocancel() for haptics play work
+Date: Thu, 10 Dec 2026 15:28:30 +0000
+Message-ID: <20261210152859.2691009-3-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210152859.2691009-1-lee@kernel.org>
+References: <20261210152859.2691009-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,60 +61,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+aw86927_probe() initialises haptics->play_work with INIT_WORK() and
+relies solely on aw86927_close() to cancel it.  When the input device is
+inhibited at unbind time, input_unregister_device() skips
+aw86927_close() while evdev flush can still schedule play_work, allowing
+aw86927_haptics_play_work() to run after devres frees haptics.
 
-------------------
+Use devm_work_autocancel() before registering the input device so devres
+cancels play_work after input_unregister_device() and before freeing
+driver resources.
 
-From: Günther Noack <gnoack@google.com>
-
-commit e606d8329be1e19b7eb3e0c6c72a73cbbb25ae3d upstream.
-
-Without this bounds check, this might otherwise overwrite index -1.
-
-Triggering this condition requires action both from the USB device and from
-userspace, which reduces the scenarios in which it can be exploited.
-
-Cc: Lee Jones <lee@kernel.org>
-Signed-off-by: Günther Noack <gnoack@google.com>
-Reviewed-by: Lee Jones <lee@kernel.org>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
-Signed-off-by: Ibrahim Zain <zeroxjacks@gmail.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 52e06d564ce6 ("Input: aw86927 - add driver for Awinic AW86927")
+Closes: https://sashiko.dev/#/bug/linux-819bee30-4290-430a-b9a3-7dbb99d73505
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/hid/hid-logitech-hidpp.c | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ drivers/input/misc/aw86927.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
-index eb3066cd24d47..4344b68fce6ec 100644
---- a/drivers/hid/hid-logitech-hidpp.c
-+++ b/drivers/hid/hid-logitech-hidpp.c
-@@ -2530,12 +2530,15 @@ static void hidpp_ff_work_handler(struct work_struct *w)
- 		}
- 		break;
- 	case HIDPP_FF_DESTROY_EFFECT:
--		if (wd->effect_id >= 0)
--			/* regular effect destroyed */
--			data->effect_ids[wd->params[0]-1] = -1;
--		else if (wd->effect_id >= HIDPP_FF_EFFECTID_AUTOCENTER)
--			/* autocenter spring destoyed */
--			data->slot_autocenter = 0;
-+		slot = wd->params[0];
-+		if (slot > 0 && slot <= data->num_effects) {
-+			if (wd->effect_id >= 0)
-+				/* regular effect destroyed */
-+				data->effect_ids[slot-1] = -1;
-+			else if (wd->effect_id >= HIDPP_FF_EFFECTID_AUTOCENTER)
-+				/* autocenter spring destoyed */
-+				data->slot_autocenter = 0;
-+		}
- 		break;
- 	case HIDPP_FF_SET_GLOBAL_GAINS:
- 		data->gain = (wd->params[0] << 8) + wd->params[1];
+diff --git a/drivers/input/misc/aw86927.c b/drivers/input/misc/aw86927.c
+index e1b811e183ea..332f9757426b 100644
+--- a/drivers/input/misc/aw86927.c
++++ b/drivers/input/misc/aw86927.c
+@@ -10,6 +10,7 @@
+ #include <linux/bitfield.h>
+ #include <linux/bits.h>
+ #include <linux/delay.h>
++#include <linux/devm-helpers.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
+ #include <linux/interrupt.h>
+@@ -827,7 +828,10 @@ static int aw86927_probe(struct i2c_client *client)
+ 	if (err)
+ 		return dev_err_probe(haptics->dev, err, "Failed to request threaded irq\n");
+ 
+-	INIT_WORK(&haptics->play_work, aw86927_haptics_play_work);
++	err = devm_work_autocancel(haptics->dev, &haptics->play_work,
++				   aw86927_haptics_play_work);
++	if (err)
++		return err;
+ 
+ 	haptics->input_dev->name = "aw86927-haptics";
+ 	haptics->input_dev->close = aw86927_close;
 -- 
-2.53.0
-
-
+2.56.1.987.g2ec0ab4260-goog
 
