@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892543;
-	b=M6/KKeCBP53qiVdfkAGdwAFCeVgh14+S4v8/2EaO3TImLtd2vNoLnE02goVgrqpPBsUZ
-	 CNOja72D0wQILjVfw3o2N8fSPFTgXho7fp7qP6lLDoevqJN9AXxpnQeUH7GWubCs/HxX+
-	 hRjQJkLttmtZzjOgsQZfFZwUVN4YEU8+QEFEZ8yEWCl56pf0M033cqBMYLMdeoVXOi0l+
-	 G1nChiHOTmAsYBzDA7S+KDIeXuZlK0PMTUM41FYNx3XrKkaI6YJJLylxpBWBFisRh2xka
-	 D3DFkveBsVREHaksCYkGzcs5Yg2QCac2XuZYlWZ82SyUOnpHTDr1hfxQuCz2ESRPOnw==
+	t=1796892552;
+	b=rvwsO6TFR2Mn4UkV/2W7PxthdME4jfO5z7D8lO1aKoKRQ/v7qPuz7a1sDd9I1NOjHpbG
+	 sry4jEkFY7vejNDC+nA567JFM04Dc7Lbq8Jcvg6X4d7g5c5fPizPleDtyLLaHbTDZTXmp
+	 xsIRxOi6NeM8lzEiauLkAKLF087bguDO8R8UPywOPZiUPjy6n+QIiS43Hf1npLheYU/oS
+	 xRNUuU9U6id4Co0QcEaWIp9BLO4+KQnjfNFN8Itx0gDM63PezZtNk2ZqchsCr26wIWRJq
+	 1aGcGWtTOcnvP9F7hX5rfS8rQiD/AE5jJkU/CvmLdMHSnNkWkkocTYM8DXlU8X5N79g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892552;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hj6JZZHuTaxKYO7cXL0Q29gI388ZnJAS55PpGE4i3ik=;
-	b=PdNaOcsNkFmxPXfHLL30NcQVtAC0DkKwpvJFJBom2Rv7FmRlRFmiGRAtg4sS+v48/RGZ
-	 rZzoXd89ryMGxrFIeMkrcr/KNeiD/zuxzrlZsmw/Umt/Fn31P2Z4aCB/DFMX86TDrT+a5
-	 OU8L0RbRsYHza5/W6vLHYOwKSegUsIr0IWr+fEI/958K5NAQjl7xxlrX+INnLlLYq77jB
-	 aSH6lyf4evtMFdeo6sT6zONfzAnlaX3Opj2qlo9BFl3u8Q1g5Gd1cCRL/3zgyz9VGdwz/
-	 GDkiHojQ1XyUY/9mG4++VVHQW3wSELQjGqAquBD/oc/2HGrNPhoGLDjxf23Qic572vw==
+	bh=kcCZSD67pNdQh//6798AsgL58Mah/8wq/E6HP3rar5g=;
+	b=M1Lq3APGy6wS2exPaehTpJJR1KWedvaOitDCgFrvcSlu7ssceIYHyTIVp0lWEUSTetSc
+	 q6Wh6VEwvbPqY8jmGi8GZKOpZnimOlNROAmQr50DFuDgXONGB3h8ukWJ631ew7zFGodzt
+	 MEilyc1fYUTUOcr/21mycoxW3stGrMJ+9MJqTfG3kx1vri20nTCDV763r/ST8tmi6D96A
+	 Q547uV8EFC2FvYFF6o6Vj8BOolhqKPrpv70xe0IxnNE/iViI4h3Czu8bHqayvDwbdQzOc
+	 4sF62oX2/C8DbWxEJnrA+2+tvGI1ffbmr429pZhg1klO+wHlfaBdWbQh8bceSmy3cDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="v/QTTBHe";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jBsvtEUc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E40606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:49:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB69606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:49:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v/QTTBHe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C17E91F0092B;
-	Thu, 10 Dec 2026 08:49:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jBsvtEUc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88A751F0092B;
+	Thu, 10 Dec 2026 08:49:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796892543;
-	bh=hj6JZZHuTaxKYO7cXL0Q29gI388ZnJAS55PpGE4i3ik=;
+	s=korg; t=1796892552;
+	bh=kcCZSD67pNdQh//6798AsgL58Mah/8wq/E6HP3rar5g=;
 	h=Subject:To:Cc:From:Date;
-	b=v/QTTBHe7BrtLwWHbPEtm8udtJ9jOxkQv3Ba2QxRHDiws/uO+oiTtPm9u9tkH3WgZ
-	 P2rLv4cusSNKtSLlHDzUREfs1lqqCQM11W07gBPhbkIeK6fUVd4LBgasFLTBzy0jaT
-	 rbxvR/zyKXfgs/ogC0KieAwGuU6WiqQSdnTbFfJY=
-Subject: FAILED: patch "[PATCH] tracing/user_events: Fail fork when event state duplication" failed to apply to 6.12-stable tree
+	b=jBsvtEUcpYqj3w+bvlgJMCR82gT4gXIpksEShdx/D/a39YtWceXIOI279ZRJUdorK
+	 JHDX3B1K2wYkNRUa0Nq3/h4sUIu6BAkzZbZjdtAkrcEtZEA7E0v9BeQHTXgnqfZUlQ
+	 LOEt82s03c8ZEZ9oKjkPmzfDsFVrmpABjGCHYAHE=
+Subject: FAILED: patch "[PATCH] tracing/user_events: Fail fork when event state duplication" failed to apply to 6.6-stable tree
 To: jeffbarnes@linux.microsoft.com,beaub@linux.microsoft.com,rostedt@goodmis.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 09:49:00 +0100
-Message-ID: <2026121000-unsuited-slogan-8bca@gregkh>
+Date: Thu, 10 Dec 2026 09:49:01 +0100
+Message-ID: <2026121001-ventricle-strike-26b9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x dacbba76c2d0d057772d2c4ac5f253191aa9bf46
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121000-unsuited-slogan-8bca@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121001-ventricle-strike-26b9@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
