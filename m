@@ -1,94 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796910647;
-	b=pbwqIAjX8XM+yU1TESmwwWBk+gtWFVrYi8nxKPAFPRHkn/g+zxTo79FgOwO14YIuB9+H
-	 acIp/0VEa8TILPVxoCDPwaLMIKA/FsYjMTPAq7g47xm8lAefK3qgilXBCxkrUxA0R9sG4
-	 CnTu5b55F/ugd68xTeW1bNHAVJD+1lkXA0s3+L21ZRNkh/gsUX5QcvBIVz8riVzse5xEA
-	 N29lKkD3wWWZmyr/OipvBRIID93PojbxhTyEOs1sKpIbNfKpgdGANaD5mp9IKmLmn7NL9
-	 xv/cUq3pmFWzR8vo9Atq1MC7ikEC09SZTt7kHuCsnBgWMvshoRPJMXwldkQ0OD3Xm6Q==
+	b=HF+mC4fuah8Yi9G+sSNBjrM2oD338iOH+emxp0zjHHlcfypZLFeJuQmsIX6QOhqIf0Sw
+	 fJ1KVTgzc+XkgfapowLgDvRoWAEO9LvSePQEFO+N92JWrppGMH1vuinFR+ReGsQ6bDMXw
+	 pLwrUvSRun726i2f+5XN2aB+koZswxELD6naCdl03zS3ZLDOPYOdIm17SXmRXiuITYtMX
+	 fvusRFLfJ866KeJaksKKHbmvfdDOTGeJzEpBa3mHh4WtdUD6FXcuwgOQNNSKLixxqGZxM
+	 rx972OfS5fbbQwxJPa0Tc7G45HXFcmOXJN0+7g+X+8vCG3M/Swf3dV3UuzcUe6ZrOpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796910647;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WXDOSGWzNfcQNIQfdNuJG6S87fD56uLvn6kmXf8uiVA=;
-	b=fzxVoeC8cIQbneaozoclCBnvHRTIe7O6aBc2obXcTrGEhDYkW5x6N85qzjB/JZ121PDr
-	 U04ohAZx8klQP9bm2GuRtmYjBa33IsxZ84Vp/SLgBHAO9JivKv0c1tE1/ISZxrJk61/Zq
-	 Hip/nTQ3MFxClaC4qXSqjl0rzd9Z+dZYDooIglhauFDn/IT+2YmBEQNs6dNcJlUC59A/Y
-	 IRYZlZoYHJttlNCcLnONzQjU8QuAC7hAGJ73n2MVBykqI2f470AboghTSNDWhnvdeLj2v
-	 oh+xlbrl1aUjvdiCFcAW+J8GuVmpF6Dh/aSjzE1hcl0Az3PSa1IQt5k+UX+6yOWijAw==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=OURZA7pGhuhL/QIc3gzGgTNStOHUCaq53t5E2LP17Wc=;
+	b=c+9oifwhVQIzbT8dc+73vhGIyPONB2BRQmjX6E0/M30l+u7SEPfBRjhDa2sXU6aTvGG5
+	 4DQa9oKh5EyUX9fJ+tp582JK6uorJyypmBXeJLDnLog6Qd/CkLetHJ29BMY8SNEB3NT0P
+	 l9+hMY3yScEloBFyI8Q6W8KaXfzc3yYhHS4wBwexZQsHBQNAcwAQz2Zf3WmQcInl0GNs1
+	 2t7nvQkUiaxegTfgcN9hzStweD8hN0gqH4x90ZhUBM34Gu0j09Teisx0Wwkb8ruLN4bo7
+	 OEc7CDl98D79C261UotjbVd07gCT+I/sdFjFGnlz7paUMtQ6wb39AjL/ToRTNOdTruA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=CBflsBb5;
-	arc=none smtp.remote-ip=209.85.160.49
-Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ju1qhVOA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E6F606A32D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:50:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E6F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 803A9606A336;
+	Thu, 10 Dec 2026 13:50:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=CBflsBb5
-Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-483d290f398so957943fac.2
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 05:50:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796910646; x=1797515446; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WXDOSGWzNfcQNIQfdNuJG6S87fD56uLvn6kmXf8uiVA=;
-        b=CBflsBb5LWbnVVXVWv/OcQsgMvuKS5bTD7V7d3knFwwPGutoJ8w1mMZgQyBxeLNOm5
-         0hm8s0bPwbU+4J+geyQPf24GrE3jRqG8eFLX6E5s7F7+yMuD3Xh3FxO9JDKjdNnYjqVU
-         JGfK80vXDC2HKzmCP4TmkhGhH/o48c41MbfDfTxRK7jTd0F/bpfZjDJ2e5SqJkLDH/f5
-         F91NQqpiLuC5LuMMa6CPM5NavZ+g9gH2CI/Wsy5wpCKzLM77tV5kwSRMxLufVGyomv78
-         +S1E30y9whcSnryldph+tc8Vuy0i/nCex5nLiB1JGPBWCJdHEaBjfDOTZFfSo2UqBOm+
-         AdSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796910646; x=1797515446;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WXDOSGWzNfcQNIQfdNuJG6S87fD56uLvn6kmXf8uiVA=;
-        b=cx9IP/JUaHyZr3z4vE8/bzsAlSUP5oM81+i+mop8Y5sWMDtpVFJphm3K4/CO6rlMT2
-         ysnqtl70sHdzL+a53Fd/b1TfrX8Uy3y8pOjzoklGiOSYznJ3KCWCDAoL0qgB5JTsRA5D
-         L+JKLVOZAty5sfytG55yx1TfTduxTeiAovEtYk/CrDMion2m4PVust2QPTHfp2EVvp9c
-         kTv7W2pjyOeftcDVMO9jiAPOrJ28G+gwMQvFF+Hon7mXNSojv10MTcOJBpt/QitmtY+7
-         XaIX/PSB3c1d8Z3KxsH0F01Y3PiPKlGAryFLsYRhDhT/ktIof4OeId0ndqhbAIbXXEo9
-         Q+vw==
-X-Gm-Message-State: AB4q+uGAD4rb9cgAlJefSDNsCDl9UIpnTeuw1w2UF//VulcHMv4tMh34
-	Uy2/db5HCUenATNuSrANN3rgRIk5PTmoYFnmcTXfskdZ8kyPksG+1l8+rWuVkuTVGwrskI0JLLy
-	o2yk62dM=
-X-Gm-Gg: AZFdTZfs+QTPhoVryR46p7DStuY3JrMb7MANQfMzsJM17xcOphA2fFoua43sF5wPEMC
-	ytgZcs1ni+DPRNJ43FNxYl+KlOuOtrvM7IJg417BdOKiKM1bQzHfQHTlTTvo0eiiOFIZuouUpto
-	PS9MkcEeyABDUy30T2CmPJrijHm6eV29fvRaqkVbHLkFk6FpDoZLTDaxLk5WgsX1WasYn1Exvj7
-	J4lwn4rBMOiVHiA36EO1EAvXekpuyI3z8/Y4odM99JuQ6ZWQosEJ5NeM1L6bUh1GtT04yd1EgJq
-	/J7/VWtRTsxIuOHE1xuyBIhLqDEHXWXTbQOiYNZh/PYB/KfEPHiME4Mf/zI7dby/HRsOzZQdlGW
-	/p+61k+s9rf8Ae39WX+bKJfZ6NPVTV/fwozj7Bfd5vhbvQZBd32aswnW/0b8wqvluhibr0NHSdQ
-	2To5ARN5Z6FdDmI21brRJ01SZNFDw+Y3gqPVAdMp+7IAX6uCVhReJpzZLKnDvfcgPpLlP+4f2e4
-	NfHyWbdP+3WZoBIDDF2KnZ8uw4oemhtAVF8FQ2pSaXTBlSO4unhHQFquc5W0a6R8UUOW8iHRbGn
-	1v1uBWfqo+cevjk0qmQmKBXoTx0/GdVbKGj6/n6Dicqb/ZPfe9vUt+g5kbzESErRTYHqUy49Zo2
-	za4ZkLLEeypjt0uDpLriWy+xlHbnIj5rUoysx
-X-Received: by 2002:a05:6870:21c7:b0:483:cb42:3979 with SMTP id 586e51a60fabf-4f512dcd5a7mr4908857fac.17.1796910645843;
-        Thu, 10 Dec 2026 05:50:45 -0800 (PST)
-Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c1030fedsm4241446fac.11.2026.12.10.05.50.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:50:45 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ju1qhVOA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB3501F0092B;
+	Thu, 10 Dec 2026 13:50:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796910647;
+	bh=OURZA7pGhuhL/QIc3gzGgTNStOHUCaq53t5E2LP17Wc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ju1qhVOAu+l13hgIDNn5GFQDyczm8CM75uExg9a8HTvmJD3bifOLeo3+MVqHh+D8E
+	 XGfdSaHyB7TAVXBFO26peLun+6Kyg5D82Y5Kx5fJz8e2jeVy6Gn5bX9pEVty7XLHIA
+	 s9fAurOUp+U8g1vU3dK3aYriyZyoA0QqcjDr/XAc=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: io-uring@vger.kernel.org,
-	gregkh@linuxfoundation.org
-Subject: [PATCH 6.18.y 1/2] io_uring/memmap: return bool from io_mem_alloc_compound()
-Date: Thu, 10 Dec 2026 13:50:41 +0000
-Message-ID: <20261210135042.1301374-2-axboe@kernel.dk>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261210135042.1301374-1-axboe@kernel.dk>
-References: <20261210135042.1301374-1-axboe@kernel.dk>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Simon Mikuda <simon.mikuda@streamunlimited.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 186/509] Bluetooth: hci_sync: Write the default page timeout to the controller
+Date: Thu, 10 Dec 2026 14:35:33 +0100
+Message-ID: <20261210134028.299960539@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+References: <20261210134023.226654407@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,72 +64,117 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Caleb Sander Mateos <csander@purestorage.com>
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-Commit 4b25b75c30d90a2ad45eb6c79d4c71fdbb06bb4e upstream.
+------------------
 
-io_mem_alloc_compound() returns either ERR_PTR(-ENOMEM) or a virtual
-address for the allocated memory, but its caller just checks whether the
-result is an error. Return a bool success value instead.
+From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 
-Signed-off-by: Caleb Sander Mateos <csander@purestorage.com>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ Upstream commit 807f90650d22ab96dc8182f223fe99eaf75fb52f ]
+
+MGMT Set Default System Configuration takes a page timeout (0x0007),
+and Read Default System Configuration reports it back, but nothing
+sends it to the controller: HCI_OP_WRITE_PG_TIMEOUT is defined and
+never used. BlueZ's PageTimeout in main.conf therefore has no effect,
+and the controller pages for its default 5.12 s. A page sent without a
+clock offset can need longer than that, so connecting to a device fails
+with a page timeout that a longer setting was meant to avoid.
+
+Write the page timeout during BR/EDR init when one is set, as every
+reset puts the controller back to its default, and write it at once
+when it is set while the controller is up. Zero, its value until it is
+set, leaves the controller's default.
+
+Steps to reproduce:
+1. Set PageTimeout = 16384 in the [BR] section of BlueZ's main.conf
+   and restart bluetoothd.
+2. btmon shows no HCI Write Page Timeout, and connecting to a device
+   that is out of range still ends with Page Timeout after 5.12 s.
+
+Fixes: 17896406ff35 ("Bluetooth: implement read/set default system parameters mgmt")
+Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/memmap.c | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ include/net/bluetooth/hci_sync.h |  1 +
+ net/bluetooth/hci_sync.c         | 16 ++++++++++++++++
+ net/bluetooth/mgmt_config.c      |  8 ++++++++
+ 3 files changed, 25 insertions(+)
 
-diff --git a/io_uring/memmap.c b/io_uring/memmap.c
-index 3855452f48e2..013a5eef72d7 100644
---- a/io_uring/memmap.c
-+++ b/io_uring/memmap.c
-@@ -15,26 +15,26 @@
- #include "rsrc.h"
- #include "zcrx.h"
+diff --git a/include/net/bluetooth/hci_sync.h b/include/net/bluetooth/hci_sync.h
+index 59cb918d1405b..26333d27bd96b 100644
+--- a/include/net/bluetooth/hci_sync.h
++++ b/include/net/bluetooth/hci_sync.h
+@@ -132,6 +132,7 @@ int hci_read_tx_power_sync(struct hci_dev *hdev, __le16 handle, u8 type);
+ int hci_write_sc_support_sync(struct hci_dev *hdev, u8 val);
+ int hci_read_clock_sync(struct hci_dev *hdev, struct hci_cp_read_clock *cp);
  
--static void *io_mem_alloc_compound(struct page **pages, int nr_pages,
--				   size_t size, gfp_t gfp)
-+static bool io_mem_alloc_compound(struct page **pages, int nr_pages,
-+				  size_t size, gfp_t gfp)
- {
- 	struct page *page;
- 	int i, order;
- 
- 	order = get_order(size);
- 	if (order > MAX_PAGE_ORDER)
--		return ERR_PTR(-ENOMEM);
-+		return false;
- 	else if (order)
- 		gfp |= __GFP_COMP;
- 
- 	page = alloc_pages(gfp, order);
- 	if (!page)
--		return ERR_PTR(-ENOMEM);
-+		return false;
- 
- 	for (i = 0; i < nr_pages; i++)
- 		pages[i] = page + i;
- 
--	return page_address(page);
-+	return true;
++int hci_write_page_timeout_sync(struct hci_dev *hdev);
+ int hci_write_fast_connectable_sync(struct hci_dev *hdev, bool enable);
+ int hci_update_scan_sync(struct hci_dev *hdev);
+ int hci_update_scan(struct hci_dev *hdev);
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index b5b71bb012fe7..50e265ed47b64 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -3857,6 +3857,20 @@ static int hci_write_auth_enable_sync(struct hci_dev *hdev)
+ 				     HCI_CMD_TIMEOUT);
  }
  
- struct page **io_pin_pages(unsigned long uaddr, unsigned long len, int *npages)
-@@ -157,14 +157,12 @@ static int io_region_allocate_pages(struct io_mapped_region *mr,
- 	size_t size = (size_t) mr->nr_pages << PAGE_SHIFT;
- 	unsigned long nr_allocated;
- 	struct page **pages;
--	void *p;
++int hci_write_page_timeout_sync(struct hci_dev *hdev)
++{
++	__le16 timeout;
++
++	if (!hdev->def_page_timeout || !lmp_bredr_capable(hdev))
++		return 0;
++
++	timeout = cpu_to_le16(hdev->def_page_timeout);
++
++	return __hci_cmd_sync_status(hdev, HCI_OP_WRITE_PG_TIMEOUT,
++				     sizeof(timeout), &timeout,
++				     HCI_CMD_TIMEOUT);
++}
++
+ int hci_write_fast_connectable_sync(struct hci_dev *hdev, bool enable)
+ {
+ 	struct hci_cp_write_page_scan_activity cp;
+@@ -4464,6 +4478,8 @@ static const struct hci_init_stage hci_init2[] = {
+ 	HCI_INIT(hci_read_local_ext_features_1_sync),
+ 	/* HCI_OP_WRITE_AUTH_ENABLE */
+ 	HCI_INIT(hci_write_auth_enable_sync),
++	/* HCI_OP_WRITE_PG_TIMEOUT */
++	HCI_INIT(hci_write_page_timeout_sync),
+ 	{}
+ };
  
- 	pages = kvmalloc_array(mr->nr_pages, sizeof(*pages), gfp);
- 	if (!pages)
- 		return -ENOMEM;
+diff --git a/net/bluetooth/mgmt_config.c b/net/bluetooth/mgmt_config.c
+index 834220072450f..1ed6a07abad04 100644
+--- a/net/bluetooth/mgmt_config.c
++++ b/net/bluetooth/mgmt_config.c
+@@ -135,6 +135,11 @@ int read_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
+ 	return ret;
+ }
  
--	p = io_mem_alloc_compound(pages, mr->nr_pages, size, gfp);
--	if (!IS_ERR(p)) {
-+	if (io_mem_alloc_compound(pages, mr->nr_pages, size, gfp)) {
- 		mr->flags |= IO_REGION_F_SINGLE_REF;
- 		goto done;
- 	}
++static int page_timeout_sync(struct hci_dev *hdev, void *data)
++{
++	return hci_write_page_timeout_sync(hdev);
++}
++
+ #define TO_TLV(x)		((struct mgmt_tlv *)(x))
+ #define TLV_GET_LE32(tlv)	le32_to_cpu(*((__le32 *)(TO_TLV(tlv)->value)))
+ #define TLV_GET_LE16(tlv)	le16_to_cpu(*((__le16 *)(TO_TLV(tlv)->value)))
+@@ -268,6 +273,9 @@ int set_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
+ 			break;
+ 		case 0x0007:
+ 			hdev->def_page_timeout = TLV_GET_LE16(buffer);
++			if (test_bit(HCI_UP, &hdev->flags))
++				hci_cmd_sync_queue(hdev, page_timeout_sync,
++						   NULL, NULL);
+ 			break;
+ 		case 0x0008:
+ 			hdev->sniff_min_interval = TLV_GET_LE16(buffer);
 -- 
-2.55.0
+2.53.0
+
+
 
