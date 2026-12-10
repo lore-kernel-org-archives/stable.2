@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916179;
-	b=UQhi9D2W3ZGU98N5CXiOVi8NXUs56MsDWN5LmyXvv6HNkWqAk+TNw/tk9xIY9UYr7BTM
-	 JoA7CyfXNcs0GjJTcBhpydqUNPi9rxL8cvXlPYbrPrCQhvr9yZz4qGzZKEPqC270UrTsf
-	 86JCnmv1iSe6535+mDr7+5EcBNktOxUUQ6LAiRRsxvqJNuFe5/RMzRTBy7ppkh446Omp8
-	 nqm/+3h1hjvKssVb+VLW/I09mY5m2FYmkX6aGOcT7phMyfo1xxoUWdU5BbbTNrWZpUyey
-	 B+/enmGLfv0zSPJhx1vfMGoKWsa9/OWHAdIgWCTXOoAE1ErObJKCCRmq+WdNV2z7yNA==
+	t=1796916181;
+	b=Z2P2ZxN9QhfTKVD287aUx+W8NC+E0b3S8kIJXoJRoCxI+CswqsPXUDvMfz+vuEk7cZr/
+	 YgEuYKUnCzbZd7EsLJshNmlrDzlg5V9HtcBOFRFgNAS+wS0Or7fpXz7JZv8YXVTfN4xZg
+	 iHWiaBxwQebGxGUtF9OkY4FY2KxXhU6s710rOLr2XeiAvpkHIQ7DDG/LsjGxDQyvFfAZn
+	 27njj5bbpM4BNyR130nYMxKd3kToxPXN9ogcFOdUnn9O3Crh6T7dmvY/asieUOmXOt86U
+	 /ctqVAPGujBzclXLonKyo11UGM5JbWjs2DDiBhI0vnLg1qfJKS1W+2lGj1psgEoEXlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916181;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KWoZ7NWmNwKa53R1TdwmwrU7hypTjR8Xg/cvG3OswVA=;
-	b=ZNQPXaqu32UwQmrC+tNEw5nXsreJq93+8LLcsJVhzySfLeOdm3wgM/O5GBEa/gpYBUO2
-	 JpUW6HJzxw+r2LOjBN1xHxaroZ+k6UYg2rgAsGhWEiJFtfoqHUu7r1cilCwYpseDpDbj1
-	 dn9+KyZvw1rr4LrWYI5+Z1Ai7IWtsdK2vDlHPP06KVfG9IQ65xhiAnDLbPChmmlmieHLu
-	 tOGfI+S3bRySNMt7CyxniHFOWAMKX5GW138th1h10WSA0pCenbrzucEBRFXRjgDV2v/VH
-	 c3MgOcPA8sPtTHEe58a+znS+tHdoxK4WXDKfhZCBHE2J5N7IrROu1gO100uFLrCnBew==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Zc3OvDqiGRHen4T39FjOKN3X+WR1qveWrR7+9p3auLo=;
+	b=Jb9wpQuIaX+UsVMrSbWIqGFqs6rFYfv2V2liN7KuWj9mIJ6CYBaQZ8sWMM8qRSa2hDF9
+	 ena2QZ+aHLL7wJwLYQnMXRdkNMAM0SH2K72Vlt5EQAyIi95/oHPTDYSQLI2DzeiLQD2ZH
+	 0tHeoDClDfQa3y8+XmCqCBOiQjem9Vs4QSo3XU6TLgPzdUfi2BKUueL2qMyXTd9pxA1Y0
+	 4m+c24T2E5M0szz4GJvl25Oop/EaFdkZxUnsSPZGzW/pgvmZ8fJPQaInW3cxu8eCpMDId
+	 vHKnhh6b/N1u63zO4zwBfsbMHc7OglomMcyjlhe63LHhwobE966NzKr2RN0PU6PuBtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVj71ItE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G6jcgEsU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C1A606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:22:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B256606A31A;
+	Thu, 10 Dec 2026 15:23:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVj71ItE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705E51F00936;
-	Thu, 10 Dec 2026 15:22:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916179;
-	bh=KWoZ7NWmNwKa53R1TdwmwrU7hypTjR8Xg/cvG3OswVA=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G6jcgEsU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AF501F0092B;
+	Thu, 10 Dec 2026 15:23:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796916181;
+	bh=Zc3OvDqiGRHen4T39FjOKN3X+WR1qveWrR7+9p3auLo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NVj71ItEy2H3zYnECVKIfr1QGGtwRa4vnUwJI38GL62cOM8gGixye6+2h+OVIhj5x
-	 KmsDszfK/Y+x250qCwS61FHHyuwfgrtMuF4AKM2IVNg+ZjOxQxuox+iFRUDZ+vjwOo
-	 0d0vGUkRBwBMzZRTr0ex34jcUM3zxV5SyTCwh6rxgz7t5qik0UmtiAJpBF9tUIGXA5
-	 c0nl3l6YBNcrJqkSNQu56TSLuuE9yEjkDh7ihuCxQ/c9bJv57cTJSXbQ0f9QZ1LicF
-	 4ZhyY6R32QP6HKPsCDRFdgQ4EIO5HAsfyaQwiiEOFv8V8oyvMA/f64KKW+fltXzkvm
-	 SifinzqZ8HocQ==
-From: Sasha Levin <sashal@kernel.org>
+	b=G6jcgEsUFPKJItdU8vVZ2CO/7pOV2isa6gUz+40I8vGqkKfUF+kl7c7oF90rw0a1d
+	 fPZmmLM7nNfqofjzBSadVlTXH4MKkmHvH1fvgSNO5Q9ws3FtYb6it5nNBns8VqacQN
+	 GJBFY9bdWATFoPzXUZ/6bo0ehS0IyApBSwTpY47E=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Henry Martin <bsdhenrymartin@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
 	Jan Kara <jack@suse.cz>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] mm: report all-zero cachestat for DAX mappings
-Date: Thu, 10 Dec 2026 10:22:57 -0500
-Message-ID: <20261210152231.3394661-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121044-contort-portside-7805@gregkh>
-References: <2026121044-contort-portside-7805@gregkh>
+Subject: [PATCH 6.6 288/502] fs: reject negative offsets for SEEK_DATA and SEEK_HOLE in default_llseek()
+Date: Thu, 10 Dec 2026 14:37:16 +0100
+Message-ID: <20261210134030.807611609@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
+References: <20261210134023.102649807@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,77 +65,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Henry Martin <bsdhenrymartin@gmail.com>
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit a0b98d51112dc0f369c26d0b5db0e5a787d431cc ]
+------------------
 
-filemap_cachestat() treats every xarray value entry as a workingset
-shadow.  On DAX mappings, value entries are DAX exceptional entries: same
-value bit, different bit layout (flags in the low bits, pfn above).
-Decoded as a shadow, a DAX entry yields a bogus node id; NODE_DATA() for
-it can be NULL, and lru_gen_test_recent() then dereferences it:
+From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 
-  Oops: general protection fault
-  RIP: 0010:lru_gen_test_recent+0xde/0x300
-  Call Trace:
-   workingset_test_recent
-   filemap_cachestat
-   __x64_sys_cachestat
+[ Upstream commit 7a5783cfac71b3c12e7fb1c2894dd4538d57d513 ]
 
-Any writable file on a DAX mount triggers this once an mmap write fault
-has populated entries.
+In default_llseek(), the range checks for SEEK_DATA and SEEK_HOLE compare
+the signed loff_t offset directly against inode->i_size:
 
-DAX mappings have no page cache, so none of the cachestat fields make
-sense for them.  Skip the xarray walk for them and report all zeros, and
-document the behaviour in the syscall's kernel-doc.
+	if (offset >= inode->i_size) {
+		retval = -ENXIO;
+		goto out;
+	}
 
-This issue was discovered by Tencent CodeBuddy Security.
+When a negative offset is supplied to SEEK_HOLE (e.g. lseek(fd, -10,
+SEEK_HOLE) on a sysctl file in /proc/sys), the signed comparison evaluates
+to false and execution proceeds to:
 
-Link: https://patch.msgid.link/20261125030432.274396-1-bsdhenrymartin@gmail.com
-Fixes: cf264e1329fb ("cachestat: implement cachestat syscall")
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+	offset = inode->i_size;
+
+This overwrites the negative offset with a non-negative value before the
+final `if (offset >= 0 || unsigned_offsets(file))` check, causing
+default_llseek() to update file->f_pos and return inode->i_size instead of
+failing with -ENXIO. Similarly, for SEEK_DATA on a file with
+FOP_UNSIGNED_OFFSET, a negative offset bypasses the range check and
+succeeds via unsigned_offsets(file).
+
+Read the inode size once via i_size_read(inode) after acquiring the inode
+lock and compare (unsigned long long)offset >= eof for both SEEK_DATA and
+SEEK_HOLE, matching must_set_pos().
+
+Fixes: 982d816581ee ("fs: add SEEK_HOLE and SEEK_DATA flags")
+Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Link: https://patch.msgid.link/20261101060049.81441-2-sidchintamaneni@gmail.com
 Reviewed-by: Jan Kara <jack@suse.cz>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: <stable@vger.kernel.org>
-
- mm/filemap.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-[ sashal: Used f.file instead of fd_file(f) while keeping fdput(f) outside the dax_mapping() guard. ]
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: Placed i_size_read(inode) after the existing inode_lock() call instead of inode_lock_killable(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/filemap.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ fs/read_write.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/mm/filemap.c b/mm/filemap.c
-index ebac2fb355b65..4ce29cda728f7 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -4343,7 +4343,8 @@ static inline bool can_do_cachestat(struct file *f)
-  * The `flags` argument is unused for now, but is included for future
-  * extensibility. User should pass 0 (i.e no flag specified).
-  *
-- * Currently, hugetlbfs is not supported.
-+ * Currently, hugetlbfs is not supported.  DAX mappings have no page
-+ * cache, so cachestat() always reports all zeros for them.
-  *
-  * Because the status of a page can change after cachestat() checks it
-  * but before it returns to the application, the returned values may
-@@ -4396,7 +4397,10 @@ SYSCALL_DEFINE4(cachestat, unsigned int, fd,
- 		csr.len == 0 ? ULONG_MAX : (csr.off + csr.len - 1) >> PAGE_SHIFT;
- 	memset(&cs, 0, sizeof(struct cachestat));
- 	mapping = f.file->f_mapping;
--	filemap_cachestat(mapping, first_index, last_index, &cs);
-+
-+	/* DAX mappings have no page cache; report all zeros. */
-+	if (!dax_mapping(mapping))
-+		filemap_cachestat(mapping, first_index, last_index, &cs);
- 	fdput(f);
+diff --git a/fs/read_write.c b/fs/read_write.c
+index 7a9f4106068be..f8969809a90d6 100644
+--- a/fs/read_write.c
++++ b/fs/read_write.c
+@@ -231,11 +231,13 @@ loff_t default_llseek(struct file *file, loff_t offset, int whence)
+ {
+ 	struct inode *inode = file_inode(file);
+ 	loff_t retval;
++	loff_t eof;
  
- 	if (copy_to_user(cstat, &cs, sizeof(struct cachestat)))
+ 	inode_lock(inode);
++	eof = i_size_read(inode);
+ 	switch (whence) {
+ 		case SEEK_END:
+-			offset += i_size_read(inode);
++			offset += eof;
+ 			break;
+ 		case SEEK_CUR:
+ 			if (offset == 0) {
+@@ -250,7 +252,7 @@ loff_t default_llseek(struct file *file, loff_t offset, int whence)
+ 			 * long as offset isn't at the end of the file then the
+ 			 * offset is data.
+ 			 */
+-			if (offset >= inode->i_size) {
++			if ((unsigned long long)offset >= eof) {
+ 				retval = -ENXIO;
+ 				goto out;
+ 			}
+@@ -261,11 +263,11 @@ loff_t default_llseek(struct file *file, loff_t offset, int whence)
+ 			 * as long as offset isn't i_size or larger, return
+ 			 * i_size.
+ 			 */
+-			if (offset >= inode->i_size) {
++			if ((unsigned long long)offset >= eof) {
+ 				retval = -ENXIO;
+ 				goto out;
+ 			}
+-			offset = inode->i_size;
++			offset = eof;
+ 			break;
+ 	}
+ 	retval = -EINVAL;
 -- 
 2.53.0
+
+
 
