@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916748;
-	b=stM51L4Rsnuf4TgJnEZCYVmmPMWIBAqBaGFIl43nwzII/mAuBvuhNMqj5S6/r+hMZhY6
-	 JD0Pp8U8eEM4LQ9r6XXpbHhH8nTSRymm1NfPt/2U+o3z9bZWSOAmrfOxI4/hl+Z4Me9rU
-	 s/Bqq6UA3kFUWWvLkokXgXdDMCh/ErdIJi0ezP4wZR5VlRCvHc0FFw2WRg8/DwxLWyYe7
-	 xpV289j8nPryi7VL2DTrjRXZNQEkDisyVoSJGMT2IDFO/pEBxbPRfLdz+SwJp7W3Cv5/0
-	 Hy2yS0dNj2Uj6YY0myar188RDeCAOPWa3zdVZJk1gMb/yw6l9gzDatZDW5o/jOkah0w==
+	t=1796916739;
+	b=wc5hTIHhoWBEmQtR505MakO56WTnFtcRQJi7XPF6caPBe4y+51//t0Tvk7Bo7htOaus5
+	 zq+Ulq4sqdtHlWllX2ry6O0/LY/95m/07vucaWZ63yR15r6vQkcj7FueyhI7v1Arp4oDZ
+	 Zx7pMqv8jQucytK48GptjWF8iaIJwDEtC02gXK8Z2yhRP88SA786plZwqgPePYXtA27ow
+	 NBPbUCFocjP+jXHcF9K/DvtmYuewr86uylvy+K/u0Z/hJ5/nZM+wGqQEtGQaLQbt1RqTC
+	 Vd63kOV4bn+UUF+6YYqNs3fa96W5vnRJal1e6q/M2k/uXXmspypF1NnhyaOCDq8+0QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916748;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916739;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oXKRlq2q5b0+Dd3TThYYsI+LMHjKdFMexOd9BmVFNSw=;
-	b=TRa01jocwoOF6pwm4p690GpqESVZjhACNbAhLBpD0rsTyXISOl9bA1zwXutZPwHH0hiL
-	 NclEdcOSCn8Tr5b50159obNJlWDPH3wote4fCyiwoikvwkrXvIRyhBnTsFxRNP51U1q+p
-	 LQdeM9tijJAbu0rWOHybtemkrdc2oHda8kLVYn2y4GUOK95hcn6q9I60eg3FlWTHcBO+9
-	 rP0MI/XBdsiM3FX4VfoAZK725k+A3Tr3Coyzz/waax53DotqmYPQcu4hDT626m0yXrH/o
-	 NfpifixRy6Pcim+/O9o51WZJNq5pIbLBJM7iyBYOG4R8Rs4WoEmDLzx6JLYzYF5YR3Q==
+	bh=i6Vhjc/7h/r1LNjDl8xNh2mPcqayuXg3OqRN9v0v++w=;
+	b=UDRlzlNYK4Nln+zcWI7vE/tTJZzRSrtHsk9D8jIXWhhJw6ZD5LpQf2HpyVSUoQj8x6SD
+	 pORqkuFTrMvu6Q4WFbPDMj/0r7tqPpojG8aN0oF4Qn3pAm1jlR5vlOBPmqyOl15jSUGrU
+	 2dWGqy8yxS/20qWhKzBdBabvoxkBnXgfNDlg9tkd+kQqfjZJX+0TvLtQVoxqiVD5t/PTN
+	 GYyeU4p5GHL0WZTKJzbqe35TUYkHUfm89s5YnwLEIPZ4QeSOD/D0SE9vwtDmcz002N9Gw
+	 EU9YD+U37A7Kv9m5gZ6izpxaUckl9raAi0v6XTTsH3U1DfdjSiJ64nU3TieAqYq2bsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="iIOJ/ocY";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AIpsRGwM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29521606A33C;
-	Thu, 10 Dec 2026 15:32:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A75606A31A;
+	Thu, 10 Dec 2026 15:32:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iIOJ/ocY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C3F21F00A10;
-	Thu, 10 Dec 2026 15:32:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AIpsRGwM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22B0A1F00A14;
+	Thu, 10 Dec 2026 15:32:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916748;
-	bh=oXKRlq2q5b0+Dd3TThYYsI+LMHjKdFMexOd9BmVFNSw=;
+	s=korg; t=1796916739;
+	bh=i6Vhjc/7h/r1LNjDl8xNh2mPcqayuXg3OqRN9v0v++w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iIOJ/ocY7JJSH1V7CHB2IbM6KpU5xxy2DwyX208ZiDYFYCv7SDq67mE5lJDcxq5tf
-	 JUbG6P3WNMkpBpDl/dy2gVMZUahDsvFuSIhUUOapLBNuy1GYHSUvIdwWN4YvjFP4Tw
-	 EibUQD6Md8WdJI0+5vAt0rfDsHo02WYcbQGeJMEM=
+	b=AIpsRGwMvU9cjkXz1RUmTn7LtOWbbc0wAmQ10UEfLLj67RpzatBiXGj+AmiaQZqez
+	 W6ycJEHXtASWXiUaDHVfXrfEACo2snTQ0RSY3xAy0l8jhmPy37RHu4muNUpco14aPu
+	 F/lnO0n75gv6pyfRb0Y8ci4OCgvtwcSDKU8AY5zE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Faqiang Zhu <faqiang.zhu@nxp.com>,
-	Kuen-Han Tsai <khtsai@google.com>,
-	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Subject: [PATCH 6.6 486/502] usb: gadget: u_ether: Protect dev->gadget access with dev->lock
-Date: Thu, 10 Dec 2026 14:40:34 +0100
-Message-ID: <20261210134036.003921386@linuxfoundation.org>
+	Chris Mason <mason@kernel.org>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.6 475/502] mptcp: initialize drop_req in subflow_init_req()
+Date: Thu, 10 Dec 2026 14:40:23 +0100
+Message-ID: <20261210134035.710548488@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,117 +68,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuen-Han Tsai <khtsai@google.com>
+From: Chris Mason <mason@kernel.org>
 
-commit e6beabd9982c0e36a87d4741aa3b95acba3bc120 upstream.
+commit ff3a60db8ee81cae9e4282b54c0ab979f5624153 upstream.
 
-Commit e002e92e88e1 ("usb: gadget: u_ether: Fix NULL pointer deref in
-eth_get_drvinfo") added a NULL check for dev->gadget in
-eth_get_drvinfo(), but the check and subsequent dereferences are not
-serialized against gether_detach_gadget(). If unbind clears dev->gadget
-concurrently after the NULL check, eth_get_drvinfo() can still
-dereference a NULL or freed gadget pointer.
+With CONFIG_MPTCP and SO_REUSEPORT migration, which
+net.ipv4.tcp_migrate_req=1 or a BPF program enables, TCP sockets can
+leak until reboot, and each keeps its network namespace alive.
 
-Extend dev->lock to protect dev->gadget across gether_set_gadget(),
-gether_detach_gadget(), eth_get_drvinfo(), and rx_submit(). Also use
-gether_set_gadget() in gether_setup_name() for consistency.
+tcp_check_req() keeps a child off the accept queue if drop_req is true
+in a request socket that an MPTCP listener created. drop_req has one
+writer, subflow_syn_recv_sock(), which tcp_check_req() calls before that
+test only for an MPTCP listener. But if SO_REUSEPORT migration moves the
+request socket to a plain TCP listener, the test reads what the
+allocation left in drop_req, and nothing drops the last reference of a
+child that stays off the accept queue.
 
-Reported-by: Faqiang Zhu <faqiang.zhu@nxp.com>
-Fixes: e002e92e88e1 ("usb: gadget: u_ether: Fix NULL pointer deref in eth_get_drvinfo")
-Fixes: ec35c1969650 ("usb: gadget: f_ncm: Fix net_device lifecycle with device_move")
+The fix used here is to set drop_req to false in subflow_init_req(),
+which runs when the request socket of an MPTCP listener is set up.
+
+This issue has been found with the help of an LLM, and reproduced in a
+VM, with the reproducer shared with the original version of this patch,
+run as an unprivileged user in a user namespace, with
+net.ipv4.tcp_migrate_req=1: an MPTCP listener and a TCP one sharing a
+port with SO_REUSEPORT, the MPTCP one being closed while handshakes
+complete. Without this patch, the children were leaked, with their
+network namespace, without any message from the kernel:
+
+  repro: step 3 to 6: 32 SYNs, 16 went to A. A closed, 16 third ACKs. accept() on B returned 0
+  [...]
+  repro: RESULT: 16 children never reached an accept queue
+  repro: one RST for each connection. TCP: inuse 0 orphan 0 tw 0 alloc 16 mem 0
+  === exit code 0. The process and its namespaces are gone
+  === after:  TCP sockets allocated, all namespaces: 16 [...]
+
+With UBSAN, the original version of this patch also reported:
+
+  UBSAN: invalid-load in [...]/include/net/mptcp.h:144:47
+  load of value 14 is not a valid value for type '_Bool'
+   tcp_check_req.cold+0xb6/0x189
+   tcp_v4_rcv+0x11f4/0x4230
+
+Fixes: c905dee62232 ("tcp: Migrate TCP_NEW_SYN_RECV requests at retransmitting SYN+ACKs.")
 Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Kuen-Han Tsai <khtsai@google.com>
-Reviewed-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Link: https://patch.msgid.link/20260923-u-ether-gadget-npe-v1-2-ff466c55ecc0@google.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ Shorter comment. Commit message: how the issue was found, and its
+  symptoms. ]
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-9-278042217e8d@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/u_ether.c |   23 ++++++++++++++---------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ net/mptcp/subflow.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/usb/gadget/function/u_ether.c
-+++ b/drivers/usb/gadget/function/u_ether.c
-@@ -13,6 +13,7 @@
- #include <linux/module.h>
- #include <linux/gfp.h>
- #include <linux/device.h>
-+#include <linux/cleanup.h>
- #include <linux/ctype.h>
- #include <linux/etherdevice.h>
- #include <linux/ethtool.h>
-@@ -53,8 +54,7 @@
- #define GETHER_MAX_ETH_FRAME_LEN (GETHER_MAX_MTU_SIZE + ETH_HLEN)
- 
- struct eth_dev {
--	/* lock is held while accessing port_usb
--	 */
-+	/* lock is held while accessing port_usb and gadget */
- 	spinlock_t		lock;
- 	struct gether		*port_usb;
- 
-@@ -112,6 +112,8 @@ static void eth_get_drvinfo(struct net_d
- 
- 	strscpy(p->driver, "g_ether", sizeof(p->driver));
- 	strscpy(p->version, UETH__VERSION, sizeof(p->version));
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -153,6 +153,9 @@ static void subflow_init_req(struct requ
+ 	subflow_req->allow_join_id0 = mptcp_allow_join_id0(sock_net(sk_listener));
+ 	subflow_req->msk = NULL;
+ 	mptcp_token_init_request(req);
 +
-+	guard(spinlock_irqsave)(&dev->lock);
- 	if (dev->gadget) {
- 		strscpy(p->fw_version, dev->gadget->name, sizeof(p->fw_version));
- 		strscpy(p->bus_info, dev_name(&dev->gadget->dev), sizeof(p->bus_info));
-@@ -144,7 +146,7 @@ static void rx_complete(struct usb_ep *e
- static int
- rx_submit(struct eth_dev *dev, struct usb_request *req, gfp_t gfp_flags)
- {
--	struct usb_gadget *g = dev->gadget;
-+	struct usb_gadget *g;
- 	struct sk_buff	*skb;
- 	int		retval = -ENOMEM;
- 	size_t		size = 0;
-@@ -152,6 +154,7 @@ rx_submit(struct eth_dev *dev, struct us
- 	unsigned long	flags;
- 
- 	spin_lock_irqsave(&dev->lock, flags);
-+	g = dev->gadget;
- 	if (dev->port_usb)
- 		out = dev->port_usb->out_ep;
- 	else
-@@ -787,8 +790,7 @@ struct eth_dev *gether_setup_name(struct
- 	net->min_mtu = ETH_HLEN;
- 	net->max_mtu = GETHER_MAX_MTU_SIZE;
- 
--	dev->gadget = g;
--	SET_NETDEV_DEV(net, &g->dev);
-+	gether_set_gadget(net, g);
- 	SET_NETDEV_DEVTYPE(net, &gadget_type);
- 
- 	status = register_netdev(net);
-@@ -889,10 +891,11 @@ EXPORT_SYMBOL_GPL(gether_register_netdev
- 
- void gether_set_gadget(struct net_device *net, struct usb_gadget *g)
- {
--	struct eth_dev *dev;
-+	struct eth_dev *dev = netdev_priv(net);
-+
-+	scoped_guard(spinlock_irqsave, &dev->lock)
-+		dev->gadget = g;
- 
--	dev = netdev_priv(net);
--	dev->gadget = g;
- 	SET_NETDEV_DEV(net, &g->dev);
++	/* read by tcp_check_req() even after migration to a TCP listener */
++	tcp_rsk(req)->drop_req = false;
  }
- EXPORT_SYMBOL_GPL(gether_set_gadget);
-@@ -914,8 +917,10 @@ void gether_detach_gadget(struct net_dev
- {
- 	struct eth_dev *dev = netdev_priv(net);
  
-+	scoped_guard(spinlock_irqsave, &dev->lock)
-+		dev->gadget = NULL;
-+
- 	device_move(&net->dev, NULL, DPM_ORDER_NONE);
--	dev->gadget = NULL;
- }
- EXPORT_SYMBOL_GPL(gether_detach_gadget);
- 
+ static bool subflow_use_different_sport(struct mptcp_sock *msk, const struct sock *sk)
 
 
