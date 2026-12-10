@@ -1,51 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942341;
-	b=bY0P0Zj6XOjg1ffQPeERKh8j9v/amGW+u2AlKC+f8+DJVjlcCNcnRc1lpkf8wjKlMmdE
-	 nH8KdGB8vdYnUc+TMrUj2ulu/s1mblZ7tnHMpHkQpzIhEQ7z9vs9sO6Fy+LJI44cz1FMw
-	 kIdKrYK2OtPq0GoZjdYaVKfTUqhJda0pSJDlUThn9v4/rS9JV3IIOtacJMx2sgoV6TFvd
-	 YzNvLAYLo0x0yY14aV7RNwQAlKozYe40hYLm2kdE+yuSWo0tY/8+4vRqofzNZq+A5IJVb
-	 S+iRfF1irOQf85ORijEk1A1ebNW3IRmPWmXVDz5EuVdlGHawoiskFGivjzua5bC7b5g==
+	t=1796942349;
+	b=wViCmyBLq7ClCohu4d3gxdilk1KLCqolqw8vkaKfBEf0v4TpOUOtk2sJd+9U1qtvgS2n
+	 YzKk+pkFzxloV2JJYkmviuOCnudARkbnVuzNoGq6U9oD+0W4J/S6+K3AL+QY/jXO7V5st
+	 msFjnzwgkD/WYh2IoYF1s1x/ZCSC8Giai93a9Fl965gaIUaOi5ilhlGDTtLUDHPtYJz06
+	 pZR9dlZTT26N2s7CtJ/3PHD6yZMYzOXeHEcJqy82LFdTS68dqXKYSemZ3K1DE4mibvNas
+	 3XThRZ8XgsDVlxk1aUpJgOrhHDjtFX7GYfLoUfOsCX2d9THkWeBME3kwiKJhWXA5zlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942341;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=fEGf0oV+dh7os/XY4eOBN3p6iZvW+E3OgzD+bvvbjC8=;
-	b=KBkeqDZSlDPulmQyca6da9y10eqGhROkwD2T74RFALb5Pr/hL7Rkq3u1vw7Gdb2ILEHf
-	 W7uvhw018smJv2XuPMR4zXIMDS/9gYfr/thUgMSXmdvO3kdVHLbgxJANCO1SkROTJ1YbY
-	 9DLXPK1sff9lEx88QUhLPlh+i+fbywK0xmZFiKn921ByDPmM4yMUdtn0sgilTmy4o8rxm
-	 QficqHr6t7lXnv7cGbm7+4UYGZ6xu6WeGeLVSoE2HytjlUPw1B4hXDLDMLQz3L56108lB
-	 NpHas6VKBptT+dW2MEtPpvF6taBCMS6e6B3Wb5rN+oeejmyg55mR70o9GPtZ+J8p62A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942349;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=kvs8VN4h6GhXqgGg1bSNJeV788Lw/42TP3zH3RA2Wlc=;
+	b=pOfwsBh0xyw9dM1QHbRkl5TYNHWozlkvDIgWauu6Ib0nIA6fYMiAFxXaNv+CYOgtOHFl
+	 LcKKhU3rPLRONY4Bb+9J4j7mI/A4Xmf6UEd90qAfF9x47MP9DdA0Gh8vunMJUdRQtz2lg
+	 4aaT+7ZCs6gQurrSV1EgVfh9nKssK/qdrwES/90ble55auuEWxJQSvHvA7ICwP2jkG8aM
+	 jpERETOlmIBAXM6OJJTuB6FNvRl6WSVoZM7Nrdw//7sWBIzusqAu6e0AcNztvmumNqasz
+	 gI418a4hDoXNKEOpDvIXhe7Qp7jTNiupCgd9+Z2KZq2LA6twWsXPH5Gr2JeLybbPWRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wHPxN92t;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kagcJy9i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E87606A31A;
-	Thu, 10 Dec 2026 22:39:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0526E606A329;
+	Thu, 10 Dec 2026 22:39:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wHPxN92t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A50F1F0092B;
-	Thu, 10 Dec 2026 22:39:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kagcJy9i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C41C41F0092B;
+	Thu, 10 Dec 2026 22:39:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942341;
-	bh=fEGf0oV+dh7os/XY4eOBN3p6iZvW+E3OgzD+bvvbjC8=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=wHPxN92t/azqXiTHoYZEKeXGZAKqzZH85tVEosK4lhySJ+0xi+U8Luv2Umx5jGcsl
-	 5S1Hafc7+cPz/Tk6TYNVwBcJWO3r0ggbUvj0gve89T4g1WJgaQpzZXWUMBbrtUn4Wp
-	 YZ01DsemsSVAxcmzBE3aLNmyZOgzcv+GHy6aEAKQ=
-Date: Thu, 10 Dec 2026 14:39:01 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,tz2294@columbia.edu,
-	surenb@google.com,stable@vger.kernel.org,shuah@kernel.org,rppt@kernel.org,
-	mhocko@suse.com,liam@infradead.org,jannh@google.com,david@kernel.org,
-	ljs@kernel.org,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796942348;
+	bh=kvs8VN4h6GhXqgGg1bSNJeV788Lw/42TP3zH3RA2Wlc=;
+	h=Date:To:From:Subject;
+	b=kagcJy9iOThu9q3pTJeTTeE1RWNpFGZpDVulhlsaubIhrJx5pn6sKYOUItIsqmopF
+	 go34FRpjaUFgjdfn1mpqej0MlXUHEYM0fT18bnyH5td6u9VGoq6F1xsxwwy17+gv5K
+	 F9dhcRKEAAFsPgOyP0CHeQmxpBuY33tWd6Vg0E4g=
+Date: Thu, 10 Dec 2026 14:39:08 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
+	ljs@kernel.org,leon@kernel.org,kas@kernel.org,jgg@ziepe.ca,jgg@nvidia.com,
+	david@kernel.org,dave.hansen@linux.intel.com,bp@alien8.de,apopple@nvidia.com,
+	gourry@gourry.net,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261113-disallow-uffd-guard-install-v2-1-9d0063c70542@kernel.org>
-References: <20261113-disallow-uffd-guard-install-v2-1-9d0063c70542@kernel.org>
-Subject: [merged mm-stable] mm-madvise-zap-markers-from-guard-regions.patch removed from -mm tree
-Message-Id: <20261210223901.7A50F1F0092B@smtp.kernel.org>
+Subject: [merged mm-stable] mm-hmm-reject-shadow-stack-mappings.patch removed from -mm tree
+Message-Id: <20261210223908.C41C41F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,173 +54,71 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/madvise: zap markers from guard regions
+     Subject: mm/hmm: reject shadow-stack mappings
 has been removed from the -mm tree.  Its filename was
-     mm-madvise-zap-markers-from-guard-regions.patch
+     mm-hmm-reject-shadow-stack-mappings.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: mm/madvise: zap markers from guard regions
-Date: Fri, 13 Nov 2026 21:04:45 +0000
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+Subject: mm/hmm: reject shadow-stack mappings
+Date: Fri, 13 Nov 2026 14:55:36 -0500
 
-In order to establish guard regions, guard markers are installed in the
-page tables of a mapped VMA.
+On x86, a shadow-stack PTE has its ordinary write bit clear.  The CPU
+rejects ordinary stores, but pte_write() reports it writable because
+shadow-stack instructions can write it.  HMM consequently sets
+HMM_PFN_WRITE.  Nouveau uses that flag for GPU write permission, and
+RDMA on-demand paging can use it to grant device write permission to a
+registered memory region.  A device, or an RDMA peer with write access
+to that region, can then overwrite the process's shadow stack,
+potentially corrupting return addresses or bypassing that protection.
 
-However, problems arise when one tries to combine this with registering a
-VMA for userfaultfd, as such operations may themselves need to install page
-table markers such as uffd-wp.
+Reject shadow-stack VMAs in hmm_vma_walk_test(), including read access.
+A requested fault returns -EFAULT; a snapshot records HMM_PFN_ERROR.
 
-When the installation is attempted the guard marker prevents these markers
-being applied, which can lead to unexpected results (especially if the
-guard regions are later removed.)
-
-This is especially problematic because guard region installation causes the
-regions to be zapped first, meaning that the removal of userfaultfd-tracked
-ranges will not be logged in this case.
-
-Additionally, the uffd-wp page table marker will be propagated regardless
-for file-backed mappings as the zap being performed does not clear these
-markers.
-
-This is problematic, as it can cause repeated failure to install guard
-markers resulting in an infinite loop.
-
-Therefore, update guard region installation to invoke the zap with the
-ZAP_FLAG_DROP_MARKER flag applied.
-
-Both before and after this change, uffd remove events will not trigger on
-guard region installation, nor will write protect state be propagated after
-guard region removal.
-
-This makes sense as conceptually, guard regions mark a part of a VMA as
-effectively unmapped at the page table level, and removing the markers is
-like mapping the VMA again, over which operation uffd markers would in any
-case be lost.
-
-A survey of open source users indicates nobody is relying on installing
-guard regions in uffd-armed VMAs. Software including glibc, android,
-tcmalloc and CRIU were checked.
-
-This change means that any already established guard regions are removed on
-zap. These will be overwritten with the newly installed guard markers on
-success.
-
-However, if this fails for some reason (fatal signal likely the only
-reasonable cause), guard regions may remain removed, and concurrent faults
-may succeed in the interim in the range.
-
-Since the installation failing guarantees nothing about the range being
-installed into, and since success overwrites with guard markers, this isn't
-an issue.
-
-Since MADV_DONTNEED does something similar, abstract the zapping to
-zap_range() and call it from both places.
-
-Link: https://patch.msgid.link/20261113-disallow-uffd-guard-install-v2-1-9d0063c70542@kernel.org
-Fixes: f807123d578d ("mm: allow guard regions in file-backed and read-only mappings")
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Link: https://lore.kernel.org/20261113195536.2660763-1-gourry@gourry.net
+Link: https://lore.kernel.org/linux-mm/20261111-mason-migrate-et-al-fixes-v1-10-3d2454362e8d@kernel.org/
+Fixes: 54007f818206 ("mm: Introduce VM_SHADOW_STACK for shadow stack memory")
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Tal Zussman <tz2294@columbia.edu>
-Closes: https://lore.kernel.org/all/20261111-uffd-state-fixes-v1-9-00713d368976@columbia.edu/
-Closes: https://lore.kernel.org/all/20261111-uffd-state-fixes-v1-10-00713d368976@columbia.edu/
-Closes: https://lore.kernel.org/all/20261111-uffd-state-fixes-v1-11-00713d368976@columbia.edu/
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
-Reviewed-by: Tal Zussman <tz2294@columbia.edu>
-Tested-by: Tal Zussman <tz2294@columbia.edu>
-  Link: https://lore.kernel.org/8092de9e-3146-4fe7-a235-01ea8efab08c@columbia.edu
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Jann Horn <jannh@google.com>
+Reviewed-by: Alistair Popple <apopple@nvidia.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Leon Romanovsky <leon@kernel.org>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: Borislav Petkov <bp@alien8.de>
 Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Shuah Khan <shuah@kernel.org>
 Cc: <stable@vger.kernel.org>
 
- mm/madvise.c |   28 +++++++++++++++++++---------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+ mm/hmm.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/mm/madvise.c~mm-madvise-zap-markers-from-guard-regions
-+++ a/mm/madvise.c
-@@ -853,6 +853,19 @@ static int madvise_free_single_vma(struc
- 	return 0;
- }
+--- a/mm/hmm.c~mm-hmm-reject-shadow-stack-mappings
++++ a/mm/hmm.c
+@@ -597,6 +597,7 @@ static int hmm_vma_walk_test(unsigned lo
+ 	struct vm_area_struct *vma = walk->vma;
  
-+static void zap_range(struct madvise_behavior *madv_behavior,
-+		zap_flags_t flags)
-+{
-+	const struct madvise_behavior_range *range = &madv_behavior->range;
-+	struct zap_details details = {
-+		.reclaim_pt = true,
-+		.zap_flags = flags,
-+	};
-+
-+	zap_vma_range_batched(madv_behavior->tlb, madv_behavior->vma,
-+			      range->start, range->end - range->start, &details);
-+}
-+
- /*
-  * Application no longer needs these pages.  If the pages are dirty,
-  * it's OK to just throw them away.  The app will be more careful about
-@@ -875,13 +888,7 @@ static int madvise_free_single_vma(struc
- static long madvise_dontneed_single_vma(struct madvise_behavior *madv_behavior)
+ 	if (!(vma->vm_flags & (VM_IO | VM_PFNMAP)) &&
++	    !vma_test_single_mask(vma, VMA_SHADOW_STACK) &&
+ 	    vma->vm_flags & VM_READ)
+ 		return 0;
  
- {
--	struct madvise_behavior_range *range = &madv_behavior->range;
--	struct zap_details details = {
--		.reclaim_pt = true,
--	};
--
--	zap_vma_range_batched(madv_behavior->tlb, madv_behavior->vma,
--			      range->start, range->end - range->start, &details);
-+	zap_range(madv_behavior, 0);
- 	return 0;
- }
- 
-@@ -1220,9 +1227,11 @@ static long madvise_guard_install(struct
- 
- 		/*
- 		 * OK some of the range have non-guard pages mapped, zap
--		 * them. This leaves existing guard pages in place.
-+		 * them. This also drops any PTE markers in the range,
-+		 * including existing guard markers, which we reinstall on
-+		 * the next attempt.
- 		 */
--		zap_vma_range(vma, range->start, range->end - range->start);
-+		zap_range(madv_behavior, ZAP_FLAG_DROP_MARKER);
- 	}
- 
- 	/*
-@@ -1848,6 +1857,7 @@ static bool madvise_batch_tlb_flush(int
- 	case MADV_DONTNEED:
- 	case MADV_DONTNEED_LOCKED:
- 	case MADV_FREE:
-+	case MADV_GUARD_INSTALL:
- 		return true;
- 	default:
- 		return false;
+@@ -608,6 +609,8 @@ static int hmm_vma_walk_test(unsigned lo
+ 	 * allow write access either. HMM does not support architectures that
+ 	 * allow write without read.
+ 	 *
++	 * Devices must not gain ordinary write access to shadow stacks.
++	 *
+ 	 * If a fault is requested for an unsupported range then it is a hard
+ 	 * failure.
+ 	 */
 _
 
-Patches currently in -mm which might be from ljs@kernel.org are
+Patches currently in -mm which might be from gourry@gourry.net are
 
-coda-never-point-a-files-f_mapping-at-a-containers-mapping.patch
-fs-proc-task_mmu-write-protect-only-with-ptrace-attach.patch
-mm-vma-fix-mk_vma_flags-failing-to-constant-fold.patch
-mm-vma-ensure-constant-folding-of-vma-flag-operations.patch
-mm-mmap-free-gathered-pages-before-mmf_oom_skip.patch
-percpu-fix-contig-hints-that-are-too-low.patch
-percpu-search-the-whole-reserved-chunk.patch
-mm-filemap-convert-fault-and-readahead-logic-to-use-vma_flags_t.patch
-mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t.patch
-mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t.patch
-fs-proc-task_mmu-convert-vma-flag-tests-to-use-vma_flags_t.patch
-fs-coredump-convert-vma_dump_size-to-use-vma_flags_t.patch
-uprobes-convert-vma-flag-tests-to-use-vma_flags_t.patch
-perf-convert-vma-flag-tests-to-use-vma_flags_t.patch
-apparmor-convert-vma-flag-tests-to-use-vma_flags_t.patch
-ima-convert-vma-flag-tests-to-use-vma_flags_t.patch
-ipe-convert-vma-flag-tests-to-use-vma_flags_t.patch
 
