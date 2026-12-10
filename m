@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914552;
-	b=YMJjRPVtdkSRJGuP+bjg/bDbDbTI19vft6KTRAAbCoDYoEt+B11WO0YSwI3Cgj8YjWZo
-	 9sPiB+WKvlxrF504uzKJnWCHaRL03EJERoBjk/+NjCitqVwFhi4udEyhc5aMOp/E9vDXH
-	 N2BrC8MzMzcQXSbvyeXy/0fUy8qrxd8XECLbNOqGx22cDl9cjKrc/gt0Mnoh+pBV7xd6k
-	 8a0ntZUPGG//qXEoRh8v7U2YEs0pgIybJ4ZnnwSKV+w5pDp9oWzn6axL9k9xtmfgHmMLk
-	 l9MzVuv+kd5zrNDR/ACHgmyEwgf2aT6FjFOvPW02mxZpgPRxwSUwgp9zx8ENXW2S7Fw==
+	t=1796914549;
+	b=XMwpBLazLjJFh4vXBce0lYq4NIENg5w7jC4oC5OAtgX5Q0/4GsurRkHMn28STb3Z/QIy
+	 XkXk5iqbAJBQC7af9kU2ayUZ8KOgDlSJOWd8sZ2WtZ4iufrNN+ukB+PnyNlql48pt7VSG
+	 cJ41+MIRnzPMZu9nZZX8+8mVMKK/jEImjyPJOAQkM6JlNgyfNS+99PV0EmJOD8oeVpVy4
+	 kexLLMyRIACKhudfqNeVMDZiBtpDIIFQOT/xuZK2aYLpKtNUgBsXFKelz9n6nNZWPlZ3F
+	 XOweh8RwbwQVvS4M5ycduxKLTkNcTnU+RlRiaAFsPoACZanOsGaLyDdGMpWlmFyQ+Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914549;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=85vc7UNx5TMayvdxE82rfupsb5DlLsyj76j56h42ovE=;
-	b=TZ1AEZ11ikGSyzCB5F4jPEbNBtWlGGF82eyNPhIshhVazydpPar0l0QGl1ig81AZ3Aaa
-	 CavVSHk54d6evGpidVOk1+gvNnGk8et2zY6Nd6m2eBeAWQrrz1dM7Yh7TgZ1pSwwASuf6
-	 IR2NKWK5xM/6yk9f3vzY4GieYEzMOFJB458exlDmMRi0HXfwRGoIJFyaGakJVh+5skZzV
-	 RPaCuyjjnJJqCyLOED9nX42FmpQnNxcrP1cqtPbkdY4O78fu31IlwsXbZc9VgYoKByL/J
-	 1Sq0iWuTH+jMPcGsCXACS4NqO9nys2gMemXHLlJGBY2TJYVQq5ODkzrCaTzfggau8EA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=VTD0zZk0JF/6ARXCQPZ2mGJ6Kx7P7WjERPTCe04gYZ0=;
+	b=Sb4QpK0MhWnplqDZOQBaAwIUts6qN0rh4rN97Rn8eULdU7+OprfB6evPBidYgBlFf7AT
+	 YETKgxs1lVwz8fiUUqs9B7NVdC26LE5RyvMzvcDlfzAls3X8lB+FoiJmsX6o/AO62mOF8
+	 nvuI3s39y5mCF+9DWNPwqgmbQYMaWUOfadx/g932ZhEPXWpzd/bbiAwKMJf4lCW9idPjy
+	 uviDXYYEbiXH5AE3WTccUQkcHqU+X7mkbf+IxA0IOaiHIn8ymfj7sk7RZmVDGFWCzoz7L
+	 r19obt9xmnZ1nKhawbT+ATAEUQv5+0oaG9M6c1D1EeE6qV5/u8c0nBXOVPzemoU4n+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sv3Mmuq9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMFM9uyD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0356A606A32D;
-	Thu, 10 Dec 2026 14:55:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D66606A331;
+	Thu, 10 Dec 2026 14:55:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sv3Mmuq9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57E9E1F00A04;
-	Thu, 10 Dec 2026 14:55:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914551;
-	bh=85vc7UNx5TMayvdxE82rfupsb5DlLsyj76j56h42ovE=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMFM9uyD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD6AC1F00A12;
+	Thu, 10 Dec 2026 14:55:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914549;
+	bh=VTD0zZk0JF/6ARXCQPZ2mGJ6Kx7P7WjERPTCe04gYZ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Sv3Mmuq99EfwxPL9oqDyNI+gLn1xokzFSTMYTOMFYl54p+6sxx435TpsqJ3x8wtOk
-	 VFwzgXIB2FbKb11aM55IWBMvf8t+g+9isLVYfX+KnWZTJncTiyWG3YrSuyYUFB7urt
-	 ETfbGTMJkpaGfnsALV5PdK1arKwOLau7wiAn8rBw=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 269/592] net/mlx5e: TC, Fix parse_attr leak on branch attr alloc failure
-Date: Thu, 10 Dec 2026 14:35:40 +0100
-Message-ID: <20261210134039.303322987@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=JMFM9uyDb++RTk1tHt8cyOORG4q6qqPlsA2bNoF7JJnzP7Ey+C4GwzRcr7VIsmT0+
+	 b1jZryHAAueWdZku1X3EAwpDv7O6Nvt4Gi6wjkogYnR0di0On7dld8pXOKincZ4o6V
+	 Z0PRsKyeVcAKL5B5f4WVIMF9jkvf2/SUkmWM7TdCln8jywQSJXkqMWOej+6pqsO8bR
+	 0LRaIE3+zp1jJMqaaCWJLZ192nsBneZBcSEyKd6pYphPu3MLJJQnA1JZd/X1wkfOqx
+	 Z5orV1GIRLuBI7HfyvjKR7XllwWsplrdfigqxgV8vJQmx/q9G/5fbeVdG259D/Z4jS
+	 fxk0KKMIi3HKw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jerome Neanne <jneanne@baylibre.com>,
+	Mal Nadar <m.nirmaladevi@ltts.com>,
+	Esteban Blanc <eblanc@baylibre.com>,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 4/9] regulator: tps6594-regulator: Use dedicated handler for external regulator IRQs
+Date: Thu, 10 Dec 2026 14:54:19 +0000
+Message-ID: <20261210145513.2606807-5-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210145513.2606807-1-lee@kernel.org>
+References: <20261210145513.2606807-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,65 +65,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+External regulator and VMON interrupts are registered with a pointer to
+struct tps6594_ext_regulator_irq_data, which has no rdev member, yet
+they reuse tps6594_regulator_irq_handler().  That handler casts the
+pointer to struct tps6594_regulator_irq_data and reads irq_data->rdev
+out of bounds before passing it to regulator_notifier_call_chain().
 
-------------------
+Add a dedicated tps6594_ext_regulator_irq_handler() that operates on
+struct tps6594_ext_regulator_irq_data and logs the trap without calling
+regulator_notifier_call_chain().
 
-From: Tariq Toukan <tariqt@nvidia.com>
-
-[ Upstream commit ce0791c3406eebf7e969c635da3b2feb30c302b5 ]
-
-alloc_branch_attr() gets the branch attribute from
-mlx5e_clone_flow_attr_for_post_act(), which also allocates its
-parse_attr. When the branch action cannot be offloaded, the error path
-frees the attribute but not its parse_attr, leaking it.
-
-This happens, for example, when a police action's conform and exceed
-actions are both jumps: the exceed action fails with "Cannot offload
-flows with nested jumps".
-
-Free the parse_attr too.
-
-Found by LLM-assisted code inspection, while reviewing a fix for a
-double free on the same error path.
-
-Reproduced on ConnectX-6 Dx in switchdev mode, with kmemleak, by
-failing 50 times to offload such a filter on the uplink representor:
-
-  tc filter add dev $UPLINK ingress protocol ip flower skip_sw \
-          dst_ip 192.0.2.2 action police rate 1mbit burst 20k \
-          conform-exceed jump 1 / jump 1 action pass action drop
-
-Without this patch, kmemleak reported 29 unreferenced 4096-byte
-objects, all allocated by mlx5e_clone_flow_attr_for_post_act() from
-alloc_branch_attr(). With it, kmemleak reported none.
-
-Fixes: f86488cb4685 ("net/mlx5e: TC, initialize branch flow attributes")
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
-Link: https://patch.msgid.link/20261126122316.599831-1-tariqt@nvidia.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: f17ccc5deb4d ("regulator: tps6594-regulator: Add driver for TI TPS6594 regulators")
+Closes: https://sashiko.dev/#/bug/linux-e6806c5e-76ed-41e2-924e-7110aa9f7d58
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en_tc.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/regulator/tps6594-regulator.c | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-index 05a4d791d21b2..f1c7d12e11e0b 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-@@ -3919,7 +3919,8 @@ alloc_branch_attr(struct mlx5e_tc_flow *flow,
- 
- 	return err;
- out_err:
--	kfree(*cond_attr);
-+	kvfree(attr->parse_attr);
-+	kfree(attr);
- 	*cond_attr = NULL;
- 	return err;
+diff --git a/drivers/regulator/tps6594-regulator.c b/drivers/regulator/tps6594-regulator.c
+index fb61a63c77b1..1dc20aedeb64 100644
+--- a/drivers/regulator/tps6594-regulator.c
++++ b/drivers/regulator/tps6594-regulator.c
+@@ -510,6 +510,23 @@ static irqreturn_t tps6594_regulator_irq_handler(int irq, void *data)
+ 	return IRQ_HANDLED;
  }
+ 
++static irqreturn_t tps6594_ext_regulator_irq_handler(int irq, void *data)
++{
++	struct tps6594_ext_regulator_irq_data *irq_data = data;
++
++	if (irq_data->type->event_name[0] == '\0') {
++		/* This is the timeout interrupt no specific regulator */
++		dev_err(irq_data->dev,
++			"System was put in shutdown due to timeout during an active or standby transition.\n");
++		return IRQ_HANDLED;
++	}
++
++	dev_err(irq_data->dev, "Error IRQ trap %s for %s\n",
++		irq_data->type->event_name, irq_data->type->regulator_name);
++
++	return IRQ_HANDLED;
++}
++
+ static int tps6594_request_reg_irqs(struct platform_device *pdev,
+ 				    struct regulator_dev *rdev,
+ 				    struct tps6594_regulator_irq_data *irq_data,
+@@ -828,7 +845,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
+ 		irq_ext_reg_data[i].type = irq_type;
+ 
+ 		error = devm_request_threaded_irq(tps->dev, irq, NULL,
+-						  tps6594_regulator_irq_handler,
++						  tps6594_ext_regulator_irq_handler,
+ 						  IRQF_ONESHOT,
+ 						  irq_type->irq_name,
+ 						  &irq_ext_reg_data[i]);
 -- 
-2.53.0
-
-
+2.56.1.987.g2ec0ab4260-goog
 
