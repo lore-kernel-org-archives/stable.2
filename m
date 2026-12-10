@@ -1,119 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928531;
-	b=AGf0KXRI+LqnvPhcnW7X9Tl510sfJp9ShPYAYDz76Fanc0XN4rrcVcA8BCjw8hnB83dL
-	 YVez45CkDxm80q1HiQW+JDd/R0M30dTKI6ht8RKUQm2j0ErAN6l+xRu+bWV8x8860NGWy
-	 nYJG8+/0nPApN9vWsSPm81NahyYkPxlJ3D1ebe5IJBzfvyCjbx8avAHZc5Ndg74KtLGZH
-	 IWsZ7l9ROFe8fzgaprvIqZd12GGyxC63y0BrzRQBCbIUbd5C7uk7CoxjDLtIh/zDNFA4+
-	 cXW2crNEj287fSVaFTwwtoHRd+GzFjs/IIPI5jtiVNDd8W8c1Q69ExXjcQCOuXxlWsA==
+	t=1796928953;
+	b=iwhUZkQrxXxxyfzBmpNwuYRVaqPfzXrqdxck9QZSdrgVDmNhxUkYUp2yfSFMDMC/CzYs
+	 o/ycIuXsoFLUTPrVNGwjtOhOeIb53TPPHS+4J4eVhMG2+9zz9wDRNgPD2T4f1clX+Psl2
+	 egQXF5RSaLA+lEsknFSDh60TWVqd8t47f+9Drcy71aHjBlsiyaLrrrFcAvucFbYURNd5z
+	 IheXISlrQE0TyvjEsjgFMoSDbf5MLHPqh4GoxOGM5ONVhBL/CZrhix6P039byjeP/II8I
+	 plzDBsnVOVzL4C+K8w2og9nDzceR7Gb2Iac8wGRhirl1K6vSayP73VOGZSJhWSYo5nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928531;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nGGmpOeD6RCeWBwASOGHn0031Di/XGoodae+MpCUJwk=;
-	b=GxnxC+QF+rmNcRF3c0xfxpIoO6zs04j/U19ee4TSpUfATkjMQ29E0sD69Y1068qtjnp5
-	 ahgbYcExg2V1GGhZ36hGq1SllrhhjLK1RIAoEBKCsR4Opps2MuthMs9ST0oDsM5FJrJTf
-	 SSwI1UtsWI/ynWY+nMBFJ0PDByM3gPl/2sgf3BAgjYfqma57Fw50nqpTJUcL1E9Y2WPxQ
-	 mjd+HrvjRs+2mRmAypwsrjFwnp8zt8b5gLXUG7B8h/V4e4tT5EjVE2k4bID3DcuePHy5q
-	 df0vh0T/fi9CkakP0pw8s8oLrefPj+jqJ8F1caTYwPmEOrnYRpBfW92SmofBvZqdr2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928953;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=icTqaNNXSYpgRKZBnfUrgdBSc5tkKl0xd4DHY0t5U5o=;
+	b=qVufpRyUpHMVFuTDV/jryKUBOHzMdigRnzAktfNLaBS4Y4cK5mfqXuUEG74RludbpOKW
+	 NujIEaLYpQLCqFcvgQ/i2wNvJBwaow8/GdptGA+8QRQkxAKjq6Cm4BxtO8dghCCRmTh5N
+	 IQ/AifrQNjbsGP+QRUcgOMG9zjzNHqDFfxPdWN7S1N7QK/SymPWZelnk38nbrqiCk0R36
+	 E9PFS6oyE/icaM/wdV7UiiUajCRDGXv/8UZ3zs4psfTpeKyq4rCTSeX6dtK6lVnz3p/o0
+	 Ubxp9O7nozltToun7ZVQtHkx5SMXizxhG03tBGuT05RFpNa5MpQyYU5EB1spDANxzwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b="d/SUi7R9";
-	arc=none smtp.remote-ip=209.85.214.225
-Received: from mail-pl1-f225.google.com (mail-pl1-f225.google.com [209.85.214.225])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzFi5hrp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25055606A695
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25055606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480D1606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:55:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=d/SUi7R9
-Received: by mail-pl1-f225.google.com with SMTP id d9443c01a7336-2f03920c477so195655ad.2
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:48:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1796928530; x=1797533330; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nGGmpOeD6RCeWBwASOGHn0031Di/XGoodae+MpCUJwk=;
-        b=d/SUi7R9z/HBII129YWNjujs5dP4518QYNsDPVQxKVRrT2qqNdH/0/jFPZ0BkBsM8+
-         ikRlXAebMlK1eBFMXQ+kqybwZt1zcT4TgxiC68nB3JkW0SXJy8B0nqtamhrLZ2yjSt1P
-         Sijt3sMQ/7vz+/qCrjE0k+efwwcQzjaMsx9oBYSUVR37Rds8IY71IlZ9idwciWi431uA
-         xWU975g7a2zJTTEY2cr8Ch36uauhy/52DsUx1l6sF4gR02isAfd3IOETr++zKkWSnrie
-         ij6qpyCEzu4eVcJcybupU0e1UF6YsxcAjjCoEkyfuQvLk8FHxDfCuV6nrCNcZpKGUl/Y
-         SZwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796928530; x=1797533330;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nGGmpOeD6RCeWBwASOGHn0031Di/XGoodae+MpCUJwk=;
-        b=N3iLfxmqM1Bc+V1Spo8FZnviHv7fKmNpdB2pwNAO/2qaLGpjqJgEhzytpt0PK8DqD4
-         I9K+NNVnOLkNqrrOFB0DcjtWncGatcJ71OOzOVKBw1RVoS1H5OnVr8CvjXmm2J1Pv6dQ
-         IMkYTyl4kvu/xSOMOkskJ5pLGTGJrG3WjFas23yeKfv+mfXMcFhFPkXoONsshfJAsD0R
-         1oRtRNBGsTY7rX10V74l7HaGNlJQE9E8b7SlzYo1PVW5DtvHVKlUb2nGQqn89OqDY8bw
-         yLMYL5xu1hemFl9n4T4ByzaDqq1cnWmxPaUG53BBf8CZ79PGFE297jl3mYJLUdeYRbU4
-         2sgA==
-X-Forwarded-Encrypted: i=1; AL+hErEgysEswMybZRL3vFptgjZGKOpxqjZP+oKAMseJtPdd0FtZyIggWGXXBaXBaBTdYmk2bP4rwdM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgWu+SxKpf7Kq2P9Mj/7VQ8YR4tO2VY8NYiDkCmGdqLLd7VjY5
-	JV/dQ3PQOWZuS7AoaAYWtWBH4FMPA7izPO/dIe8H4M23Qdpz4lqFB9d7gjW+HFwdsaxwr9ZROUW
-	L3Wp4Zh3qjXY94wuagVKRFwTCFHGR7lhlSTQ/
-X-Gm-Gg: AZFdTZdhYw2kjKax9rOHz79tsieW7031yor0mKJ2RXGZf5L6b7/T9KRy3hgxQwYL8U1
-	23PkL/CZ8QqdSwSShoA+7X+nNOQLHBVnZTncySL4tIafJ6OpQfO1sqhljKaJ+7e/+Yt3gnuGuN4
-	RecloKMwPyrV7RIGsbhz9HTD6/+0dyahGiSujdUQCZnemCxXKmrs5GPAc0daw4apBY/3aE4rqQy
-	qS9yN2boDRKuAYTQYhipOopqRqxS0cDaRkpaSHI5E72IQrpDnYi1XVtbyCQ5Rwx6G39qen880I2
-	4iVSjqVzQnWV+QQGQu1fNx/zfvfjPOQ0YUkMaJvkgCPAk6EU5hWhgxM/JAn4xAVH0j261ajTo7P
-	Cgfv8rBd4H/9tEgy4tqdZT35c5KJZxYsKPls=
-X-Received: by 2002:a17:90b:2e51:b0:3b1:2810:dfd6 with SMTP id 98e67ed59e1d1-3b86f513db2mr7089540a91.64.1796928530344;
-        Thu, 10 Dec 2026 10:48:50 -0800 (PST)
-Received: from c7-smtp-2026.dev.purestorage.com ([208.88.159.128])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8b926f30bsm34285a91.3.2026.12.10.10.48.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 10:48:50 -0800 (PST)
-X-Relaying-Domain: purestorage.com
-Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [IPv6:2620:125:9025:23::2ea])
-	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 7A7B3400B7;
-	Thu, 10 Dec 2026 11:48:49 -0700 (MST)
-Received: by dev-rjethwani.dev.purestorage.com (Postfix, from userid 1557719937)
-	id 77BC7DCE176; Thu, 10 Dec 2026 11:48:49 -0700 (MST)
-From: Rishikesh Jethwani <rjethwani@purestorage.com>
-To: netdev@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Willem de Bruijn <willemb@google.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Joe Damato <joe@dama.to>,
-	Alice Mikityanska <alice.kernel@fastmail.im>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Rishikesh Jethwani <rjethwani@purestorage.com>,
-	stable@vger.kernel.org,
-	Aviad Yehezkel <aviadye@mellanox.com>,
-	Ilya Lesokhin <ilyal@mellanox.com>,
-	Boris Pismenny <borisp@mellanox.com>
-Subject: [PATCH net v5 3/8] tls: device: don't let the NIC encrypt fallback output again
-Date: Thu, 10 Dec 2026 11:46:52 -0700
-Message-ID: <20261210184843.1791918-4-rjethwani@purestorage.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261210184843.1791918-1-rjethwani@purestorage.com>
-References: <20261210184843.1791918-1-rjethwani@purestorage.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzFi5hrp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5AA21F00936
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:55:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796928952;
+	bh=icTqaNNXSYpgRKZBnfUrgdBSc5tkKl0xd4DHY0t5U5o=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=WzFi5hrpU6EOOKAvGZAuL+Vbjah/siV4q9ekMICGiYdjn9j8QfjCsZ1ZZ+NWKmygl
+	 8ihZ+sR7isYXfvrWji2L8YgXMj7JedX84ECxCSY/IXaQkIL35u2G18ZC1sFea5K2RE
+	 4emB8PzF8DwdrlIV2mpGCALzLlcykBGW9Ua6W5gF5ZSLsxZ1yWo6JhxakrMKH5e/Mf
+	 +MFZP05CvLp8mS86mOoE9zVOW/Qxx0AiqS2jmbQEUNwSTBdnjNtV+30KBQrbeMLVec
+	 8XoOTVM24WTwjIy46pLcclEVDH2yI0TixXjlXcZB9vpsoZ7DIOp6t+GUqfJ7YGQNdV
+	 grfs5j3Y6GAvA==
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so73253a12.0
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:55:52 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGY/xTLoKRz5RbKVvPkdm6lXYRH82LR0yv36li7o2TJzGKrNpqY3Jj3CwPjRb1oeH6msA3yMkE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLmZDlNOJUGOdXTJJCGUJW4Xe7qna3gAPf6PhLjGQWsI7louBQ
+	NnW/gDkPSzREmuAnZUCN3lksQ1l828JWJ3vHWsbkdifQfZxfJebNzQ0XnOkFh84O2WD08CV/N+B
+	nG/kpNh/P205xukL35zQmv7/O41kpB9Y=
+X-Received: by 2002:a17:907:d1a:b0:c55:8c17:379c with SMTP id
+ a640c23a62f3a-c55d0cfdcd4mr13565166b.2.1796928951922; Thu, 10 Dec 2026
+ 10:55:51 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -123,75 +59,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207180843.920630-1-yosry@kernel.org> <axrNLG6x8tLxjYdB@seanjc-mac.roam.internal>
+ <CAO9r8zNpM31FuTdWgBFq-=dvn-ME_ShQoqKoedZocjZ79mrxyA@mail.gmail.com>
+ <axrgvdtgxSQ7GGlj@seanjc-mac.roam.internal> <CAO9r8zNX-QgNr8=gRcXwzvTd2egDbDH=mFR5VEUqUXNzSoZvYA@mail.gmail.com>
+ <axrzv-nJrtZIxGQg@seanjc-mac.roam.internal>
+In-Reply-To: <axrzv-nJrtZIxGQg@seanjc-mac.roam.internal>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Thu, 10 Dec 2026 10:55:39 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zMX4WEjYGQq9zFMmyv68vO6FYNUViwAbCPv+FPh17nNCQ@mail.gmail.com>
+X-Gm-Features: Aa3M54r9mP73ucME0kDc2AEsOiMBj8OUfcHzeV3_lyM1YKEJp3wDL3NTatp5Jk8
+Message-ID: <CAO9r8zMX4WEjYGQq9zFMmyv68vO6FYNUViwAbCPv+FPh17nNCQ@mail.gmail.com>
+Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
+ and VM migration
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Nathan Tempelman <natet@google.com>, 
+	Peter Gonda <pgonda@google.com>, Marc Orr <marcorr@google.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Software fallback leaves ciphertext on the offloaded socket. A driver
-that checks only the socket can encrypt it again and expose plaintext.
+On Thu, Dec 10, 2026 at 10:47=E2=80=AFAM Sean Christopherson <seanjc@google=
+.com> wrote:
+>
+> On Thu, Dec 10, 2026, Yosry Ahmed wrote:
+> > On Thu, Dec 10, 2026 at 9:26=E2=80=AFAM Sean Christopherson <seanjc@goo=
+gle.com> wrote:
+> > > > at me for how awful I am for clearing sev_vmcbs[] redundantly for
+> > > > every single vCPU being destroyed. I thought about it for a bit, an=
+d
+> > > > naturally made the decision that you wouldn't agree with (as usual)=
+.
+> > > >
+> > > > It is an optimization, but it fixes a "regression" introduced by th=
+is
+> > > > patch, which is why I didn't add it separately. Previously
+> > > > sev_asid_free() was called once per VM and cleared sev->vmcbs[asid]=
+ on
+> > > > all pCPUs.
+> > >
+> > > > Now, it's called on every vCPU destruction
+> > >
+> > > Why?  I don't understand why the fix isn't:
+> >
+> > I think there's a window where the VMCB is freed but sev_vmcbs[]
+> > didn't clear the pointer yet, and if the freed page is re-allocated as
+> > a VMCB it can miss an ASID flush in the meantime. This can only happen
+> > if the ASID is the same, so potentially with mirroring or something
+> > like that. Maybe VM#1 is mirrored by VM#2, VM#1 gets destroyed while
+> > VM#2 is being mirrored again? I don't understand SEV enough to know
+> > what is possible. I do it on vCPU freed because that's when the VMCB
+> > is freed and can be reused.
+> >
+> > New mirrors should flush on the first VMRUN as last_vmentry_cpu =3D -1,
+> > and new migrations should be handled by the new call in
+> > sev_migrate_from(). So maybe it's safe to just do it once in
+> > sev_vm_destroy().
+>
+> Oh.  I see.  The issue is that mirror VMs don't own the ASID and so the A=
+SID
+> (owned by the VM  being mirrored) can outlive vCPUs.  The flaw with hooki=
+ng
+> .vm_destroy() is that it runs after vCPUs are destroyed.
+>
+> Hook .vm_pre_destroy() and nuke the ASID there, problem solved.
 
-Require skb_is_decrypted() in tls_is_skb_tx_device_offloaded(). This
-depends on "tls: device: keep tls_sw_fallback() from encrypting its own
-output" clearing the mark on fallback output. Bonding and cxgb4 also
-use the helper for queue selection, so pure ACKs, pre-offload data and
-fallback output take the normal TX path.
-
-Sashiko raised the upper-device case during review; inspection of the
-TX path confirmed it. On two mlx5 hosts (TLS 1.2 AES-GCM-128), the
-macvlan reroute corrupted the echo before the fixes and passed with
-the series. Other drivers were checked by inspection only.
-
-Fixes: e8f69799810c ("net/tls: Add generic NIC offload infrastructure")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rishikesh Jethwani <rjethwani@purestorage.com>
----
- Documentation/networking/tls-offload.rst | 4 ++++
- include/net/tls.h                        | 3 ++-
- net/tls/tls_device.c                     | 4 ++--
- 3 files changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/networking/tls-offload.rst b/Documentation/networking/tls-offload.rst
-index cf0e599c06a1..1c4becb6d3ea 100644
---- a/Documentation/networking/tls-offload.rst
-+++ b/Documentation/networking/tls-offload.rst
-@@ -138,6 +138,10 @@ through the driver and which belong to the offloaded socket will be after
- the expected sequence number and will have kernel record information.
- In particular, already encrypted data may have been queued to the socket
- before installing the connection state in the kernel.
-+Such segments do not have ``skb->decrypted`` set, and
-+``tls_is_skb_tx_device_offloaded()`` returns false for them, as it does for
-+the output of the software fallback. Drivers must not apply TLS offload to
-+them.
- 
- RX
- --
-diff --git a/include/net/tls.h b/include/net/tls.h
-index 0b001b8ab1c3..9998b5582091 100644
---- a/include/net/tls.h
-+++ b/include/net/tls.h
-@@ -365,7 +365,8 @@ static inline bool tls_is_skb_tx_device_offloaded(const struct sk_buff *skb)
- 
- 	return sk && sk_fullsock(sk) &&
- 	       (smp_load_acquire(&sk->sk_validate_xmit_skb) ==
--	       &tls_validate_xmit_skb);
-+	       &tls_validate_xmit_skb) &&
-+	       skb_is_decrypted(skb);
- #else
- 	return false;
- #endif
-diff --git a/net/tls/tls_device.c b/net/tls/tls_device.c
-index fa7170cd4fd1..65478b5089cc 100644
---- a/net/tls/tls_device.c
-+++ b/net/tls/tls_device.c
-@@ -1198,8 +1198,8 @@ int tls_set_device_offload(struct sock *sk)
- 	up_read(&device_offload_lock);
- 
- 	/* following this assignment tls_is_skb_tx_device_offloaded
--	 * will return true and the context might be accessed
--	 * by the netdev's xmit function.
-+	 * will return true for skbs marked decrypted, and the context
-+	 * might be accessed by the netdev's xmit function.
- 	 */
- 	smp_store_release(&sk->sk_validate_xmit_skb, tls_validate_xmit_skb);
- 	dev_put(netdev);
--- 
-2.50.1
-
+I didn't know we had that, that's neat. I had convinced myself that
+it's fine to leave them dangling between vCPU destruction and VM
+destruction, but this much better. Thanks!
