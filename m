@@ -1,90 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944373;
-	b=GRKlUmNCJt9vuMN4xXS1r6LLqPeAvVfbh674n7ZK1HZrw8bdwIbVTGGlWDrUPOnwXK0z
-	 swtN29ndexrvmD5SJwBEOAmW6dWovx2OdxmsGlnTOKwplf5bM1H8L9x4W2g9Vt2tKqltr
-	 uA7QIGnyOeYpMTKn9O+7xIJlezfemtraI9d9FVMDfanDwSs+p7NmF/eVnKwkpVCrsF1SH
-	 YqIJGrlZ2DU29FVRhAiP50DwEpg2xG+kUMVK3b4m8chOuVYFYcvNJYPNb5qzFiCxlpPq4
-	 X1ZbRCEU4X5lAec+7gT5LaJP4aJwy4q8835lEN/YQcFNS/+YR6La/ZtRjMK2cDoOAdw==
+	t=1796944495;
+	b=3fHNL06etx1vxy814z8Df30R+4RLomQGxSXtyRsOK4rvpif8CyxgRV11yz+jwXPsRDY2
+	 /Y+eWbTH1eURnilncC2vhyJkCrz77w4GXoKcq3h1eX5VhKJ1s2Cq2oh7RvPRvDSyB+42v
+	 lUm+16/GqOyCOj12pWwSoEOTbBhiYI7xUA8Yyvs2z1Ih6FHyynYibedeCXvfg8T56ToGV
+	 T6dMi6FCygWEpvAkQP/1IFuNnMNlVSC6Y0aO/8HgYPdQwurB6piZpPHy6aF6bqLVxN9wV
+	 NEmeaWjxahw1ehMoCKLZX0hYXpUChymPhR0Imu0/73UPgmXQrIXQLix+/mDA2WO/CIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944373;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JzjG0rfS3QUQN/oCbPc7//iXz2RmxHjSObZAwmLfso4=;
-	b=d39aZNsNEg1SibHDAYJHwAiKkht3+MT4TeXMZzYMALLSamQ89TVhVVvy8aa2Uyy56JOy
-	 +tXQJ1TFvYB6U8Z23J2wvaBCHT4KokfwA6UHgxVkfRponcJPG+Nzem9Znn9SYpkHUdQww
-	 oX5kKTPd3y6iFtwGIADT0U4R2oK5buo9VINxzIu/V5CM9pN6pK2Bgta5qTFmexL9v9BFk
-	 kMS3h0/gk28aFJnUvHuxXczXxVRQj2xsBFo6dmfLdbxxMa/EUhi3aPMnMHfIZoaY4gNdn
-	 W8oqn9EB7ikaQASnc/j18Gp+NFzIXx1Ztn2s2+m/NtF14TqpUpRwMp7Djv1Dj1BV66Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796944495;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=I4Pp2gq1Hh+hjfo8rwJ3eJono7bz0eZEZR4SuTn0/IA=;
+	b=Ao5OLgQaWZKqY1WGlhnhNdM38sMa5UrySEQTHuSiZSkwOr158tl3l8esSIXqN0yaJuA5
+	 S6qJBJonPT2MBcgx1r6TJ5tGPckggbrWtvcWsYfQGBNLyt0Z0d+MklwiAIYJC4hWuvo0p
+	 ZNMgdgmwppNPPnzW5Q0E7jtIS01NxyTrO+ieY5RPYBGKPhgd8B3VA62g/gHtom8LPx6TA
+	 PyeUq2cMk5xTV3C2uXswszKpVQFvKrQowGZ322ep2ejfPkzS3OzHMZJvEgUCt852XqsIM
+	 UgF7wAQhmIFqzCp9+3riMStUXWr6ZynhXfH06p7B2b7CCG+G85OAwbemPBYyZxFbFNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lgn2HUqW;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JOXKqA4J;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A998606A329
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 23:12:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A998606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B83606A31A;
+	Thu, 10 Dec 2026 23:14:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lgn2HUqW
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a35df85cc8so26759f8f.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:12:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796944371; x=1797549171; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JzjG0rfS3QUQN/oCbPc7//iXz2RmxHjSObZAwmLfso4=;
-        b=Lgn2HUqWWbYro1zv86vDtV4+5C8yopfipVXfhSDupCrwSCfKuF+7KbqcYhqveem7OW
-         Ttg6hFUMHBhzM+s2b+Dyl3s51FPBVbjmRLq+b07WZBaWM4SmMAfxRn/M5L/KY5V1XhVM
-         xgZofBQgxlqzlR6u+QsRJiNJjYd4YPbg9cL+YdP45oOdsIrsU/WDPC1020ROp4R5GlAJ
-         Zg9ugUZFFjERUEmziWc9hMMCDSt1NgjG5rOyqeb+ZJqwF4/SgKAtg/r+wjYeEf4wjaGD
-         Zcdi3tBs0anXF9kPZyDk8r6OVmrFuglRKR+bN0o+OYHLBAF8+++gzRHtTM1YUPYDtZGb
-         6ZNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796944371; x=1797549171;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JzjG0rfS3QUQN/oCbPc7//iXz2RmxHjSObZAwmLfso4=;
-        b=B6OBQYhwYUhvkiML/Hllc61Qjs3BBlOWMSrig/sBqhlDVfXdacNnZWAweOXOyQxLAp
-         UYqTMGxr4hPmtD1JdlSH7fcFXnF3+FIfvXhejm532r5ROKvRNoLq8Z6erPM0WcJ0dYwl
-         /eAwkpzj9y0+qzbP0TUvDfmlmmEpbdX48CbyMyFIW2plBUSIjpjZ6o/W3JgJb5PNs8tC
-         r9Al+GgLk5koCbb4RaTM/mNt/4PyNXV843qnfjal//KNcyf3Em21BirdlaZMbfSFgk3E
-         6phQ5AbaDS7b6j40yFG5zkeehitxGH5TA566rr92wxBy9KwXThBXijUdqhmQuq87+0dR
-         7VyA==
-X-Forwarded-Encrypted: i=1; AL+hErHwkUmFfCOgKPCEHXJ5SZjVSJDYcH6jz5jB/e3Nnk8wrWj1wClTDv3WPxpxkh4rNkKE8GbqCnQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLgxQ30Q6+Sg42WoZ5f5Y2BVx3ym1FMvJrH/r+aqix6ogG9vZq
-	k2dims8fwfvvcYxw5KxN/Li7Gw5k1d0ShePeiEFQ24w7671GHhQIkmF8
-X-Gm-Gg: AZFdTZeakm0n3/1A/FZ0Vw4zpTxW0RCG9PkaA+sgxbM9ASVaGriitiekim/QUsfe6PF
-	HAw6mY3dqRX/HwcPdm4gBOJt+Jrt2B65jCh2CDJX+OlmKYTqHe17jH/sJTcXs2TH5qw2wNSG4gR
-	udwDghA5KfBEPQPl5r9KK3O7YMW1j3qr6iqyddzdvr6FFIeOzc5xo1c3adOI2FWiWCMAhpfKLE+
-	fehtQbX7czzLZZ8WDFfegO6oKEQR6fuvBVoz8iON9E1sA6lepHaJksk8bxicwoopCmlmHkBJyne
-	wgn1p3dTpvOYJ0RbBDCD0VNQbpobtSEp29mexD1NGWLw7e2dDbkrmarKdMBMn9QSNWOZx7cDKCb
-	Yqcr7/YUHFlCfbS2DemyqxkkaVEdSFZM33irI2TYOdx8yIbTLeHtHzPIeb9kQoRQtFj8+MDsJHg
-	2EKtfKzFIzM5FT2PjSVabrl5+HAnDkgEGj6KlQTY4di94dPF93Ob9Bl9Hu2jf2JbYOsPa4ux6iV
-	V6vfxs/VdhX/9va9rrmN9ruOnRMKFuufYLWGgMTpVULZ8FuuGNPJ5jU2SxjujnF0AQ8TJR/r3/o
-	9V/hjWqmXBS9Tul+8QLyZZlREfx+vCCOZ0z23aP2RhXJBIUy9G/JqrZcJR7nmxHGq4qnfrSaAL1
-	nwtG18zIB7HMslq+ZUe/XOEbq5M3cwrPFIlCC3CfxA0KdjGfdH4+Xbcj2xCngnI+aX5/CR4pQP1
-	T0QtMqT6r5fiA2MnXwEfHXGsyZnhMIt9qZeg0/j9RAoWv+zhsDXkRdFALYEbEBlWFBm+NDrA==
-X-Received: by 2002:adf:e19e:0:b0:4d3:f708:1af9 with SMTP id ffacd0b85a97d-4e336e1ecb7mr1244832f8f.0.1796944371374;
-        Thu, 10 Dec 2026 15:12:51 -0800 (PST)
-Received: from ?IPV6:2a02:3100:67b0:d2fc:6cff:2223:f7a:b1bc? (dynamic-2a02-3100-67b0-d2fc-6cff-2223-0f7a-b1bc.310.pool.telefonica.de. [2a02:3100:67b0:d2fc:6cff:2223:f7a:b1bc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342817050sm1448452f8f.44.2026.12.10.15.12.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 15:12:50 -0800 (PST)
-Message-ID: <babcfcc2-d354-46ea-8719-03cc1237b95f@gmail.com>
-Date: Fri, 11 Dec 2026 00:12:48 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JOXKqA4J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D2301F00A11;
+	Thu, 10 Dec 2026 23:14:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796944494;
+	bh=I4Pp2gq1Hh+hjfo8rwJ3eJono7bz0eZEZR4SuTn0/IA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JOXKqA4JA39jwWPKNs/Re78BAvOATnZJEvOMnqV55z7qrnXV0k8hA11HZEJU+Lkbg
+	 1k6uSEdPAfRs+pStW469ze+ncfxDdjIyj0Q9HKxX99A9qUFnYPHwTSe+IS7/0F5Mkq
+	 +abLKoysmpsHGkhyd9iNw9URAQVFuvu+Bsmh/9RgKPfFXrIRgjL7QkSDClWZCOwoSf
+	 Y7Yq6CP1zQPRR/y4knXMANeJ0KvGdqNlboKqL/a1NCqE/NLH9rAUwXf/4bF9Y3aL4z
+	 /RMfu0bkFIxjBBehqYrVs6Zmm7x93TMxLXfxazUcgBKie5lrC/ml4zWMT1h0SkRG14
+	 001GicYMRtgJw==
+Date: Thu, 10 Dec 2026 23:14:52 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Hui Zhu <hui.zhu@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, cgroups@vger.kernel.org, 
+	linux-mm@kvack.org, Hui Zhu <zhuhui@kylinos.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
+ not dying"
+Message-ID: <axsZJTp9BJ0sccsi@minisforum>
+References: <20261210083855.482119-1-hui.zhu@linux.dev>
+ <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,91 +60,94 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v11 1/3] net: hsr: segment GSO before per-frame
- forwarding
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
- willemb@google.com, shuah@kernel.org, kees@kernel.org,
- petr.wozniak@gmail.com, qingfang.deng@linux.dev, fmaurer@redhat.com,
- luka.gejak@linux.dev, bigeasy@linutronix.de, xiaoliang.yang_1@nxp.com,
- skhawaja@google.com, liuhangbin@gmail.com, stable@vger.kernel.org,
- sdf.kernel@gmail.com, lukma@denx.de, fmancera@suse.de, danishanwar@ti.com
-References: <20261207213652.1989-2-xiexinet@gmail.com>
- <179693874249.3148.8660209847134149057@kernel.org>
-Content-Language: en-GB
-From: Xin Xie <xiexinet@gmail.com>
-Autocrypt: addr=xiexinet@gmail.com; keydata=
- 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
- sNySbH3veZ/55EtlXA==
-In-Reply-To: <179693874249.3148.8660209847134149057@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
 
-On 10/12/2026 22:39, netdev-bot+sashiko@kernel.org wrote:
-> Is this RX cost for locally received TCP on these ports intended?
+On Thu, Dec 10, 2026 at 11:39:41AM -0800, Andrew Morton wrote:
+> On Thu, 10 Dec 2026 16:38:55 +0800 Hui Zhu <hui.zhu@linux.dev> wrote:
+> 
+> > From: Hui Zhu <zhuhui@kylinos.cn>
+> > 
+> > This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+> > 
+> > [LLM-generated eye-glazing wall-of-words]
+>
+> argh.
+> 
+> Please have that empathy thing.  Understand that your recipients are
+> humans who are buried in this llm-generated-etc.
+> 
+> The first thing we humans ask is "why should I care".  So tell us! 
+> Right there in the first paragraph in three lines or less!
+> 
+> Fortunately we recipients have LLMs too.  With some prodding, mine
+> produced this changelog:
 
-Yes. Up to v10 the series turned GRO off on the ports. v11 dropped
-that patch, so this entry is what keeps forwarding per frame whatever
-the ports are set to. For that reason it does not look at the port
-type or at the port's features.
+Not one of the recipients but...
+I refined it a bit, please feel free to take some of it.
 
-> The second case is HSR slaves with NETIF_F_HW_HSR_TAG_RM. In-tree these
-> are icssg_prueth and xrs700x. Both also set NETIF_F_HW_HSR_FWD, so
-> hsr_drop_frame() takes this branch:
+------------------------ >8 ------------------------
+This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
 
-On icssg the four HSR bits are separate hw_features and off by
-default, and ndo_fix_features only ties DUP and TAG_INS together. So
-tag removal can be on while forwarding offload is off. hsr_drop_frame()
-then does not stop the frame, and without the segmentation
-hsr_forward_do() would give the whole de-tagged aggregate to the other
-ring port, where hsr_create_tagged_frame() puts one software tag on it
-when tag insertion is not offloaded. It is not a sensible
-configuration, but the kernel accepts it.
+Commit 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is
+not dying") assumed that the RCU read lock is only needed for the walk
+from a dying memcg up to a non-dying ancestor, and skipped the RCU read
+lock when the memcg is not dying.
 
-The cost is real: plain TCP received on LAN A/B is segmented again
-after GRO. That is traffic from a SAN on a PRP LAN, and local receive
-on ports that remove the HSR tag in hardware. I have not measured it.
-The commit message only names the cost of the hw_features change; I
-will add this one if there is another version.
+The commit overlooked that the RCU read lock is required to guarantee
+that non-hierarchical stats are reparented and do not get lost. As a
+result, it broke the ordering between stat updates and reparenting.
 
-> Could the out_drop path in hsr_forward_skb() be changed
-> to count the same way?
+The sequence of memcg offlining is as follows:
 
-That counter is older code and I did not want to change it in a fix.
+  1. Set CSS_DYING
+  2. Wait for RCU grace period
+  3. Do reparenting via mem_cgroup_css_offline()
+
+Paired with rcu_read_lock()/rcu_read_unlock() in the stat update path,
+this guarantees that either:
+
+  1) the updater sees CSS_DYING flag and redirects it to the first
+     non-dying ancestor, or
+
+  2) the update is applied to a memcg that may be dying, but if the
+     memcg dies in the meantime, RCU guarantees that the update
+     completes before reparenting, so it is reparented correctly.
+
+Without RCU, reparenting can complete between the dying check and the
+stat update, and the update is then lost in the dying memcg because its
+stats have already been moved to the parent.
+
+Revert the commit to ensure non-hierarchical stats do not get lost.
+------------------------ >8 ------------------------
+
+A pointer to the past discussion...
+https://lore.kernel.org/linux-mm/wvj4w7ifmrifnh5bvftdziudsj52fdnwlhbt2oifwmxmi4eore@ob3mrfahhnm5
+
+Yosry Ahmed wrote in that thread:
+> What prevents the code from obtaining a ref to a parent's memcg before
+> reparenting, and using it to update the stats after reparenting? A grace
+> period only works if the entire scope of using the memcg is within the
+> RCU critical section.
+> 
+> For example, __mem_cgroup_try_charge_swap() currently does this when
+> incrementing MEMCG_SWAP. While this specific example isn't problematic
+> because the reference won't be dropped until MEMCG_SWAP is decremented
+> again, the pattern of grabbing a ref to the memcg then updating a stat
+> could generally cause the problem.
+> 
+> Most stats are updated using lruvec_stat_mod_folio(), which updates the
+> stats in the same RCU critical section as obtaining the memcg pointer
+> from the folio, so it can be fixed with a grace period. However, I think
+> it can be easily missed in the future if other code paths update memcg
+> stats in a different way. We should try to enforce that stat updates
+> cannot only happen from the same RCU critical section where the memcg
+> pointer is acquired.
+
+I guess we need either a comment for sashiko to look at this or a debug
+check to enforce this. It's easy to break this by mistake :)
 
 -- 
-Xin
+Cheers,
+Harry / Hyeonggon
