@@ -1,97 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.240
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903392;
-	b=dw1HfUleKGMhF0I5XFt9VP4CWazrtO5ULofC9p4W9VzKTnhZW/5vTO64Tvj0R3a2fLbP
-	 UeSy6BuFJ1mO5pwpXqj1UtmDDosJVL9XKgsDSs+j6nIJNtuh0g3HSuujOKq6R5XVLOdrJ
-	 XmoMbB5MqoVWUBo3SL/i6jkm7viIDxoRlFPxS3/mu4QxetVLpMBR5M/+xk9PagEdNuz6u
-	 OztojricWMBDW024p4IswCWG76QnVELnjBkXlpBIWDsLKVtDioB0fF/GGK6vxqo+xpis6
-	 MwIkcN4NdYLaUri0qQrlb4YSi0gV+bphXN5eq2ugyc3NatjViVPYf+3dv71tcJov/Rw==
+	t=1796903743;
+	b=XiCpGfoNHILCTxt+JmqC2uotyFa+dTOygX5x5BZ39l9ik0R4cb76iqLDG6/gNKW5EpDQ
+	 dEvFIrcbZqPKQqzy+obFExeFmWBtndeTIpEk5X2EZjdW8ct5pQAa8lkiqvw6J8TSVY5wc
+	 LkJjrA6m6rW1V1HzZ0dPvJwnSP6Mudx246aUGNZ8+VhiCycarfo4PvnrZzvCrRNEneQ6l
+	 zb+Hb18cLUgbpJCifHDe85rRIPwKHUw+l8IF5K6TTYuvNsuUHCiZjaVJSezA8bMf1Lgr1
+	 WHY0t+93OhfXg4/r1ymdbWPXOrTPOl95MEv5Fgr45A61eXV3ABIT+Zletw6C/HEL8rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903392;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=AwrlCMncmGHxOQCfWu2mi98B9DHIVt0RMBxv/yUiAPY=;
-	b=Jamaxn1wedH2dAJv6GhP/ZCUREBFUX+jJ8LJ7yqJkh06fsxiK8Y+eS4x+jVKCDnFz6f3
-	 clWNnksQe9KdoSuZzNQwO7RJvk90+me7snZb2TlNzqvsLcCS9clK5i7p3oqz39l1Pfi/i
-	 6SPzF/8I2mumdQS71aRcp06jkKr4pCUmLMPrmKAhytej8iWXiiiMXLLfcFi62Dt/9y3zT
-	 y1R2m8p28ukUETR8UbzMy7qzS6noqk+GTA+S+ffF9Unqpb+7jR19ixkwbCIgYTDLyFaKw
-	 onIUTJDeCevv4FMwXfOJUoLVKYeitHGIEn9BqnyXKlyieTr13THB631dcjc90FCtcHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903743;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=D8a9mtSBPiEfSOGwhsk6qUXXC9HYnuo8Nci0KuP1ngU=;
+	b=EjDlyjtGHWP/MDeH0CuYt37bxFpqFwr2ONNAnHFi6j8cXaRiKUj4ouLhIuICb1BH0ZRr
+	 JMKmf9TUXLrfBZH1z3vHF1UQEf2TI64j/JNKHvE9ES1sw/Fek5cO4OM04dYwwO9MMvaKF
+	 YaVhPuf8gInETP9n9csp2orbJ7exTf0+kQOrAmJcu/xTYFM7FoeD00gmPT/fO6xhzUTjf
+	 KNLQYWXGw0LY6AKxcUHx3h5+UnjUTvaCpQ5eCqgTeO+Gi5mflRzNup7X/HLsxn3sHaXq6
+	 Ir5nxGcOT8nFcWd5R/HN2xbZ/dwIr7LQBfDRf6INatdCsYhnZ2TnjSKZVXhYGKu5Iug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YdZVl7xs;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=N2OzRFU7;
+	arc=none smtp.remote-ip=95.215.58.240
+Received: from mta1.migadu.com (out-240.mta1.migadu.com [95.215.58.240])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF9D4606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 11:49:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF9D4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D3C3606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 11:55:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D3C3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YdZVl7xs
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so1023864a91.1
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 03:49:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796903391; x=1797508191; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AwrlCMncmGHxOQCfWu2mi98B9DHIVt0RMBxv/yUiAPY=;
-        b=YdZVl7xsPjYOtqioA+sDT3WmrgfzcZSUp4lCy+Ax8OWnJEIMQjuKHGPMLvvjRdsXyD
-         0U/cCQ0lbEUW9JhUBC5wTCnPxiXmQDqhwOGnQeGTeKSrloNnAeC5QAvs2glJCAfQaKte
-         h6yr5SdAbZa3KN9kN2yglVcJ8PtDC/XdZCgA53cys8PekBKnQ5t2CLlgvJZwB4ETHEDn
-         zh3zD1SM5fTno1Yc8JCK6bgsNNLa+5gUY2hDE5dqMiJjYPTMagpWdaVuyAZtvspXUYxN
-         CxjiYh8SQANqwfYag+X5jMLDkal9mUBbKsNDUamNqxbIACL4eUSkBQaVHp9q4cQNnm9s
-         q7HA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796903391; x=1797508191;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AwrlCMncmGHxOQCfWu2mi98B9DHIVt0RMBxv/yUiAPY=;
-        b=1ZGHgf1noCxBT/yUeVujTzloYG8LmjLmiqXEJ3+9Sb9TplK6PYYvUuLaOXYC38uriL
-         tdLqGQlMXF8thYRfEyoNvNzjQSYmntyo4m+zbnXxTqJBCvl1PZYkHb+ztMofJKQl3f4f
-         jwL6HYRSB6IwYeHFS/iitKUlyvlCJkJ5ostAff3tIciBUz3mjmDgtKl3Y7W+AxVGkx04
-         0kc8rfDlcJEssdbHvKi1k1m0ExQ+wG3cQoprHKkcAjii0xgo+TSzZx8psohWCkhqNZIr
-         sIaBXKSZ9prMeRGILrfrcR8VLlgGqYb1ditC9IKZA7de22Tf5hz+zUcMladlPC/coxMX
-         YZrw==
-X-Forwarded-Encrypted: i=1; AL+hErH1ikLbd1Eeu3kwPvZCHOR9gVvGxWs//k1jIRQj1vQaIvIxwb4KGSKgrMvJDiotXiQM/h1JjP8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHj0O4QbTcUfq07L+D5u4lPOD5t3g1REYeLvhYB5oFqpsbF47yC
-	kVBh0nX8PKKuqsecyHspVY6K1OYKtwqE8MmLog9MipvbF+C5RPAurPOZ
-X-Gm-Gg: AZFdTZfvz/cW3gx0lEJq148VsLGuRsztNEuSD9lFYw104j/MMa5ztaJV0/SQPC4JsPV
-	iazqE0fTEoUopYOmfM9Gwqc9JX8B5R7rlIy6W4+DcPJmENpui/eyf/M7sgxoLcjXSPHAHirpHiz
-	X8THSrXMR4qESs15tlPGwfU0u/jcMYI+RKAwHFb7SySjPzM6SbTeS1t4HmudLsCfyRYvnlS0uHC
-	N2cKnhx/4jw8n8pLpxxggqxMB4ds1ybdZwq3rrWJO8zTfejbIeCIm4FQUpTfDoP9MrJWWp8P1zN
-	6r0WMpKDqj+PCQ5HpZ6ILZXonDFHP5n4cq+FmSknt+io11PQvp+jrn9ZpbWA4YH51naSIkUCRva
-	40or4qqXHcDBSnaZQTk6NjoSbkUwtT2nXzZ4DFogI8zugPbV4kDi6m8CFGHf1banMw76wJzJuFu
-	AQ4gfi7HQ6KbdcMwSNK85dUYaXmLuhjPW/1ssCiFfdOTC3GBuhtvE5K6tMfy5zRaI/DFYqIrtfg
-	QfSE8SNIkeufsyWm8Mrg/Z3P5WqWVmfG8TUEorYDx/e+DuR6g+fJhdA9FoCp00FltMDDb1EbXQ7
-	+udybBtKCSImE4sqKAEMuDMoztJx6hMU7TMS1NMSxxivmNbV3Jc3hfg+rAdr68m7TsL86ngEeWl
-	dEwaAmdG01FXFgNY=
-X-Received: by 2002:a17:90b:184f:b0:3ac:403d:6239 with SMTP id 98e67ed59e1d1-3b86f6dc7afmr4773238a91.43.1796903391119;
-        Thu, 10 Dec 2026 03:49:51 -0800 (PST)
-Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a0528746sm3141593a91.4.2026.12.10.03.49.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 03:49:50 -0800 (PST)
-From: Chi-Wen Weng <cwweng.linux@gmail.com>
-To: jic23@kernel.org
-Cc: andy@kernel.org,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	benato.denis96@gmail.com,
-	linux-iio@vger.kernel.org,
-	cwweng@nuvoton.com,
-	cwweng.linux@gmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH] iio: trigger: Initialize pollfunc IRQ to zero
-Date: Thu, 10 Dec 2026 19:49:36 +0800
-Message-Id: <20261210114936.2437932-1-cwweng.linux@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=N2OzRFU7
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=zYz3y9fozTnbJvdWSzePyLNuAmcJCVC0wFVTEIUjpjY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796903740; v=1; x=1797508540;
+ b=N2OzRFU7ijzMbt0th0zV1lg6Sd/+kf9EQtWuT+WAR3RJ5mfQBos8EFqF4jeyMRlxSYVXZRpc
+ o7ulH8t8EPGdGk3Hl0gd9DmFB4hS18tdrG2ojynRTtFwPUBzVTvkZpzhY1Nii6IS0k+fKsdJ8uv
+ TK5d6i8E9catSxe1zHgQtPfI=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 19fe10f27373307e;
+	Thu, 10 Dec 2026 11:55:32 +0000
+X-Mizu-Trace-ID: 19fe10f27373307e
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,43 +57,119 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] hugetlbfs: fix stale i_mode in hugetlbfs_destroy_inode
+ tracepoint
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261210111950.852198-1-studyjinhuang@gmail.com>
+Date: Thu, 10 Dec 2026 19:55:16 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Oscar Salvador <osalvador@kernel.org>,
+ David Hildenbrand <david@kernel.org>,
+ Hongbo Li <lihongbo22@huawei.com>,
+ Christian Brauner <brauner@kernel.org>,
+ linux-mm@kvack.org,
+ Sashiko <sashiko-bot@kernel.org>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <EC7F5601-8F53-45C9-9F1E-7531EB0048F8@linux.dev>
+References: <20261210111950.852198-1-studyjinhuang@gmail.com>
+To: Jin Huang <studyjinhuang@gmail.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-From: Chi-Wen Weng <cwweng@nuvoton.com>
 
-The suspend and resume triggering helpers check whether pf->irq
-is positive before operating on the associated IRQ.
 
-However, iio_alloc_pollfunc() leaves pf->irq uninitialized until
-the pollfunc is first attached to a trigger. Calling these helpers
-before the first attachment may therefore operate on an invalid
-or unrelated IRQ.
+> On Dec 10, 2026, at 19:19, Jin Huang <studyjinhuang@gmail.com> wrote:
+>=20
+> If security_inode_alloc() fails in inode_init_always(), e.g. because
+> the LSM inode blob cannot be allocated, alloc_inode() passes the inode
+> straight to ->destroy_inode().  hugetlbfs_destroy_inode() then emits
+> the hugetlbfs_destroy_inode event, which records i_mode, but nothing
+> has set i_mode yet: hugetlbfs_get_inode() sets it only after
+> new_inode() returns, and inode_init_always() does not reset it.  The
+> event thus reports the mode of the hugetlbfs inode that last used the
+> slab object, next to ino 0:
+>=20
+>  hugetlbfs_destroy_inode: dev 0,62 ino 0 mode 0100751 size 0 nlink 1 =
+...
+>=20
+> Zero i_mode in hugetlbfs_alloc_inode(), as xfs_inode_alloc() does.
+>=20
+> Fixes: 014ad7c42a69 ("hugetlbfs: use tracepoints in hugetlbfs =
+functions.")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: =
+https://sashiko.dev/#/bug/linux-e475efcf-eddb-4811-8c0f-aa346aae02fc
+> Cc: stable@vger.kernel.org
 
-Initialize pf->irq to zero when allocating the pollfunc,
-consistent with the normal detach path.
+When to Add Cc: stable?
 
-Fixes: 2837efdc7cef ("iio: trigger: allow devices to suspend/resume theirs associated trigger")
-Link: https://lore.kernel.org/all/20261129001728.41b338e1@jic23-hlaptop/
-Cc: stable@vger.kernel.org
+Must fix a real and critical bug: For example, causing oops, hangs, data
+corruption, genuine security issues, build errors, or hardware quirks,
+among others.
 
-Signed-off-by: Chi-Wen Weng <cwweng@nuvoton.com>
----
- drivers/iio/industrialio-trigger.c | 1 +
- 1 file changed, 1 insertion(+)
+This fix doesn't meet the requirements for CC Stable since it's just a =
+debug
+info.
 
-diff --git a/drivers/iio/industrialio-trigger.c b/drivers/iio/industrialio-trigger.c
-index 1078ffa8e06a..f4bfcf470713 100644
---- a/drivers/iio/industrialio-trigger.c
-+++ b/drivers/iio/industrialio-trigger.c
-@@ -386,6 +386,7 @@ struct iio_poll_func
- 	pf->thread = thread;
- 	pf->type = type;
- 	pf->indio_dev = indio_dev;
-+	pf->irq = 0;
- 
- 	return pf;
- }
--- 
-2.25.1
+> Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
+> ---
+>=20
+> Reproduced on 07aa4b02beee without kernel changes (x86_64 virtme-ng
+> guest, Landlock enabled, slab_nomerge): after hugetlbfs inodes of mode
+> 0751 are freed, failslab fails the next lsm_inode_cache allocation of
+> the test task (cache-filter, task-filter, ignore-gfp-wait=3DN), so the
+> following file creation fails with ENOSPC.  The event reported
+> "ino 0 mode 0100751" without this patch and "ino 0 mode 00" with it.
+> The normal create/remove path still records the right modes, and the
+> hugetlb mm selftests and the memfd hugetlbfs tests pass.
+>=20
+> On this path the event also records stale seals.  "hugetlbfs: zero all
+> hugetlbfs-specific fields of new inodes" [1], now in mm-unstable, =
+fixes
+> those but leaves i_mode stale.  Both patches add a line at the same =
+spot
+> in hugetlbfs_alloc_inode(); with both lines kept, the same test on
+> mm-unstable reports "ino 0 mode 00 ... seals 0".
+>=20
+> [1] =
+https://lore.kernel.org/20261208-hugetlb_fixes_2-v3-22-c58829b0625c@kernel=
+.org
+>=20
+> Tool use: the analysis of the report, the fix, this changelog and the
+> tests above were done with an AI coding assistant (Claude Opus 5.5 in
+> Claude Code).
+
+Using AI tools is not a problem at all. Please make sure to check this =
+before
+sending it.
+
+>=20
+> fs/hugetlbfs/inode.c | 1 +
+> 1 file changed, 1 insertion(+)
+>=20
+> diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+> index f83c85caf874..7425aa662390 100644
+> --- a/fs/hugetlbfs/inode.c
+> +++ b/fs/hugetlbfs/inode.c
+> @@ -1194,6 +1194,7 @@ static struct inode =
+*hugetlbfs_alloc_inode(struct super_block *sb)
+> 		hugetlbfs_inc_free_inodes(sbinfo);
+> 		return NULL;
+> 	}
+> + 	p->vfs_inode.i_mode =3D 0;
+
+LGTM.
+
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+
+Thanks.
+
+> 	return &p->vfs_inode;
+> }
+>=20
+> --=20
+> 2.43.0
+>=20
 
