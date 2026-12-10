@@ -1,55 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917362;
-	b=hY0nPjipwCLbez1oXA9gqs+ZyRnnoTmIXMskIPpRAvyPosvedQg4XGDfUvuTovH6VQdh
-	 lhv0S9qfx+o13823dwbWny3U67TE4Unpc9Mf1PF39fPLKacjEHMKJGg/lPJa3uH23w0Uf
-	 4PW20cACXmU9ySA+Loq2t+6brT9arP8Ye5Fm5Jx1qAJWfNcM8cxCox1WizKq1KP/JhfJO
-	 CvlWuP56zFrpd7EN/p4PumYo89TN1vvr6bWKBoD9wO1V/R5BbOoBeJdWFfRx6diWx+RZ8
-	 wYQilHTxg/pTOFy9FLVu4kBQClIt7pcOoCuC37Vtq3HQeTgc7wctjcGX6SBCnBS1eeg==
+	t=1796917363;
+	b=IKPRWtC5pg09JXDYWNiH9Ddacd9yFrtH4NBRzAC8JAvfwu6UjKyDI29MBCwwly1Qizgl
+	 wYwBKA3SXEIFTchT0TddA7K7X+iAHHl3mUUT7wi1Wxr7AUe4dhYskyPqFhBFclVdP2DUQ
+	 JWRvC4kr+lFpTFCWzqXnBM4iw2mwnrf+Ba2A5rf4mtsUe3Jxfkm2tMrhIoYJgXomaieh6
+	 45dMFsqdsH7VGB+13x5k9mMt2/voX9+6KVeNGb8HDnQKpEY2ebd75m+hDu1PqMjDFj5rc
+	 GA9NBUw0fyV8/crvqdnE88DT8PAJ/Fw4+is0ztI5NZnwqyDOzc5wWQVnrd2AIsKhqkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917362;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8orSEr1MAgzqnyGstddpa3ks64BVnt2GCmkECYEfPjw=;
-	b=B/D55WLcyBb6B+U+9aJUfgMik3YDUde16HbrfMl78ysyTGl+5B9A9jFUY8TZrt1T+hrZ
-	 l9hdkK0Iz4vDcktQ/oXh/nNWObNGgkIvKTBapRxWASd4TzYYWTGSxpJ1k3obUfPKuDA/H
-	 5oduX8SSDWvTRi57G2KxSKpZ11goMwvPNbHf5wZE9juxSqcaiQIs/DeBmIOcOekQL1MpL
-	 dyLZhn3zX9UCwHZr0SkeJgW/qAnl+iz8PdkEMgMMbhC7erZliLuwL+8FlGzMMPVjjwuv1
-	 /U6yI1B6IaTC5LmvwE0b3hq9nqPePHTiLLkWKFboAWlMZ8B9h7GS7FPP5H2/f/9Ei+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917363;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CS1lFdE7YgWOWN+ogWOXYVKWvkZD/V2tC7Q3dB01TL4=;
+	b=DLJZUZMYUNltPL3G0xOzJVgQREasqAT9xvKVq8nyw6GbBNkCLJEROQ6aF06q6TVt25kU
+	 9bCw+7Dt7BVN9jy80soYTiBItBPYMyfND+Chaw4hczgilf6AyFeE4Cd30YhRfZtpTvyt8
+	 s0qLSzR0YOp8JthK6nKa1Ae7Yx3jkUYJQczhTrGMpkpg9Abee710wSQ81GuZLQIHmTNLZ
+	 PsYGYVR46v115REKdUn70EJgTMO7PdXAEwlYLBWSJEdMbpf0MEgqCuj9NOKHr7whhg+r+
+	 SqFwtjehBjvdcn1/YYsvDPrPF7gJ5xE4qwZJyISw6/6cruhN1twnpSPoZAWimN/Nppg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=dBf3WKt0;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gaewv1GZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3CE5606A32F
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:42:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3CE5606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 207B2606A33E;
+	Thu, 10 Dec 2026 15:42:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=dBf3WKt0
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=8orSEr1MAgzqnyGstddpa3ks64BVnt2GCmkECYEfPjw=; t=1796917361; x=2112277361; 
-	b=dBf3WKt0HQiolrCCFT0908hWMrN1P1XQvg3rIi91ihyzEoovJs8sZl7xTPQ35RMN8RSGbelaP7R
-	pcXW3HvM3gZwdwAtVqTZ9NqJjEQ25P9MNlDXoR73GTRHX+dKEi7ZqlPbWa7F0h2d2TJiDblWeW/lx
-	AoCjzKTdMUkbkFcTjNXhTRY2YpDO8/dDw4weKmDexmkP6LsMHIbtTh68CVTT5jGx2AoUxsQkjZnk6
-	Iy2fXqVNixlWA97oqdMZ8VbN3jSCKd87SZVVQVBBMj2ALaiA9gBnLabgCSP1eQCg3oEAxqDHBCOOM
-	PEBuqbFxf1KH0zW+9Qih1el+FGEHuFrg5GQA==;
-Received: from [81.79.79.1] (helo=[192.168.0.116])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
-	(envelope-from <tvrtko.ursulin@igalia.com>)
-	id 1xbgHw-00000004Tfc-2xkP;
-	Thu, 10 Dec 2026 16:42:32 +0100
-Message-ID: <65160cd4-005e-462b-940c-49c9a78d9d60@igalia.com>
-Date: Thu, 10 Dec 2026 15:42:31 +0000
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gaewv1GZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B0291F0092B;
+	Thu, 10 Dec 2026 15:42:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796917362;
+	bh=CS1lFdE7YgWOWN+ogWOXYVKWvkZD/V2tC7Q3dB01TL4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=gaewv1GZZ7hJkxdFUenbsJav5gUqDYVtMR0giRudAua5qeqayZZx048sJ1XG5rrsL
+	 Mkn1SVNOh/ICSZTunQuYzVQtHbIeEjEg3Ir8vLvju0Ims8MRpYAYqwghtzsWjER+zH
+	 eg/1AacRA8pNLron/6CKudfxftASgEuX4HhGFrv0=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Ilia Snezhkov <iasnezhkov@gmail.com>,
+	CK Hu <ck.hu@mediatek.com>,
+	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 186/443] drm/mediatek: dsi: return tx_len for write transfers in mtk_dsi_host_transfer()
+Date: Thu, 10 Dec 2026 14:36:29 +0100
+Message-ID: <20261210134025.054768528@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,40 +63,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] drm/etnaviv: Release context id on failure
-To: Christian Gmeiner <christian.gmeiner@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, kernel-dev@igalia.com,
- Lucas Stach <l.stach@pengutronix.de>,
- Russell King <linux+etnaviv@armlinux.org.uk>, etnaviv@lists.freedesktop.org,
- stable@vger.kernel.org
-References: <20261203143607.7351-1-tvrtko.ursulin@igalia.com>
- <72b87606-92bb-4979-b56f-fce1c7684846@igalia.com>
- <CAH9NwWdVrzAgdmqdP9pcdzKUuRb4zjJRe7VWf2vSqaJ6Q95SwA@mail.gmail.com>
- <CAH9NwWeM5qLYZGs-_eO=YMY=NRb4SdjE9YqJC9Hy7P+cqYYv-Q@mail.gmail.com>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-In-Reply-To: <CAH9NwWeM5qLYZGs-_eO=YMY=NRb4SdjE9YqJC9Hy7P+cqYYv-Q@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-On 09/12/2026 20:24, Christian Gmeiner wrote:
->>> Gentle reminder if anyone is anyone on the entaviv side would be able to
->>> give these fixes a smoke test and r-b.
->>>
->>
->> Sure, I will start with the smoke test.
->>
-> 
-> Reviewed-by: Christian Gmeiner <cgmeiner@igalia.com>
+------------------
 
-Thanks a lot, pushed to drm-misc-fixes!
+From: Ilia Snezhkov <iasnezhkov@gmail.com>
 
-Regards,
+[ Upstream commit 9f2c6b69cb73d3317f89b53a62dd0a9d7414be4f ]
 
-Tvrtko
+Per struct mipi_dsi_host_ops .transfer() documentation in
+include/drm/drm_mipi_dsi.h, on success .transfer() must return the
+number of bytes transmitted for write packets or the number of bytes
+received for read packets.
 
+mtk_dsi_host_transfer() currently sets recv_cnt = 0 for non-read
+messages, returning 0 instead of msg->tx_len. Callers checking for short
+writes against msg->tx_len observe a spurious 0-byte transfer.
+
+Return msg->tx_len on successful write transfers.
+
+Found and drafted with an AI coding assistant.
+
+Fixes: 21898816831f ("drm/mediatek: add dsi transfer function")
+Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+Reviewed-by: CK Hu <ck.hu@mediatek.com>
+Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261126003311.49008-1-iasnezhkov@gmail.com/
+Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/gpu/drm/mediatek/mtk_dsi.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
+index efb57457a054c..c030efc7d7359 100644
+--- a/drivers/gpu/drm/mediatek/mtk_dsi.c
++++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
+@@ -1039,7 +1039,7 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
+ 		goto restore_dsi_mode;
+ 
+ 	if (!MTK_DSI_HOST_IS_READ(msg->type)) {
+-		recv_cnt = 0;
++		recv_cnt = msg->tx_len;
+ 		goto restore_dsi_mode;
+ 	}
+ 
+-- 
+2.53.0
 
 
 
