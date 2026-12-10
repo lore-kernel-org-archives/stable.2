@@ -1,108 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891785;
-	b=Fy2tIpXN3AbZ/qbxZyjlSoMbq/cGOIFOlvwjbKGFz3hX2rdUs2DmnT/w0N0+usd2Ot42
-	 fap96VEQrBLrv2wBTqfLEvjCeJFbcxyka4v38t0z7YQd7FfU7CBqYROWStDLeCwVluJBC
-	 fh/lGv5GNcF8qUDQERBEQzN+4Q8GeTQ3LFZHLO/H91Up56O0eJTUmwfFE6GLGikKrTUVG
-	 oFhN7NSf0lxZILqE7s3dsPZlbFZBdErCRciuQ/Trw6l1UVEbkjhQpiHV2CIvR90CroTe1
-	 uAEVpavilv0Wz37WPLegoZijzThtAsCZ25mpQijcpLvXQfz3Fb8TClan3ySr7amMs6Q==
+	t=1796891852;
+	b=fIZ5MenF8+TYj45/8spv1Brh0beab1DBKXL0ThMPgrfl8qrJJbG+7Jw8g1NvTOKW1Z8v
+	 xbVPX56peWVTnV4FinmAAznBThzkAoDMJa6QbsUZOIBv7M7gLoBclod8Bf9IiZcbODeEl
+	 CvkIKPrLK2+KOSfmQc3aqr5OztmIctSdlYzeJIfYcNrHbM0+vHt0/GKiQgDoAlqS7p7k9
+	 KL3vqU5XajoyH7Y+dwtgYBGX6PDlyKGYOxo2UWYA9ANhJTCQIoCGgz2astd5puKa+atr8
+	 PPGDDB9PwGBpGh/9vrQoOQouIvqZHluXJPT4+SQjsJXC6RBY/imcHtevK/N68IjV1LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891785;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lSWf9j6uJKquQvSoUTDSG6OJt2Mkdx5re85WzVAQ8JM=;
-	b=XYsznAdQYrYh/G2bPJlqyiHTqbLhDd3y9cIAgCGnKswXiufoibSc8TqKBZHJy69IpyL+
-	 GgHEKsLr+7siCDIb7pmCVMtdMM1Ynm6xnqH5MP4yQ0r3b4jS+qpt7FzE9cSFHOU38VqVE
-	 tcfjQrP8wcMLKeTd3JIsMHGlK8fSdz0rGk5MKTrlPyn38Fg0zZX7xw50xgO5DmJ1P2pWX
-	 ZocKyIWNjYiLyDUU2y1z9P3Gg+wkd1PySqayGpB57Y17W7s4Vluw3JHnZPE8x8sVjFOog
-	 FO9tkkeY2npaosrzrxQIhvhqITxbB7cX52Yy0oqJhg7+z3drYgVmvkDpoZ+Vc/Ipkhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891852;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=tQ9vIcaOy3j0ONpw7Y9tMcBbv2Vgv2CdkDDkkMZI8v4=;
+	b=PCbN0KGhKmsdM306cuYMeBcNkDHpKDjGCPz9JFu9acBMWegG+irq9L8TnRD5YQQCkOFy
+	 A0Vj1EACvcqCWgyrddfUI531pxfW3AdW62+RZHsXQp5p8zz9lIhXjDig55uq7D9oLQSUK
+	 Oj2RIO1o5A4Kt7eddcOh+oADLxQVCyoCHotBZU08VLNNbc+iL1JvlysT2iISjW3WqPg9t
+	 dZ1pN7egSo0vZwiS55I5ZwFlvUITsYisf8Wg/43ohvRfPQVb8u51C4XZm8NyhBdL4n3Q7
+	 3EZ7uziZTpPG0BpMdJuMPoRt2hF/KDHqLiJ3Lm5GPy1UdrH/YlI3VZrLQ6S6xxYJyoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="hty4qz/p";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=IAyA6UNw;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7352B606A682
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:36:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7352B606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=YZi2Y5iO;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 843DB606A31A;
+	Thu, 10 Dec 2026 08:37:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 843DB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hty4qz/p;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=IAyA6UNw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796891783;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lSWf9j6uJKquQvSoUTDSG6OJt2Mkdx5re85WzVAQ8JM=;
-	b=hty4qz/peaM4sdpgzZc1M8FGw/ifI3YdmYv+GVSLYnqpz1LkevMSpx6rJIN1bmcR7BEqwL
-	PvCZ3/R+g+GyB1GVi6aF5wYnoNHM9RcN4ZnBlLWZ30QHvnFwNNdrS19HwtAzkRO0HFDPSk
-	DY+EBUso9SM53sl88qLDgRyHlkkhEtk=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-437-4NLCuDpJNN6BCpd-aC2EIg-1; Thu, 10 Dec 2026 08:36:18 +0000
-X-MC-Unique: 4NLCuDpJNN6BCpd-aC2EIg-1
-X-Mimecast-MFC-AGG-ID: 4NLCuDpJNN6BCpd-aC2EIg_1796891777
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4a82fb7e71eso1156029f8f.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 00:36:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796891777; x=1797496577; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lSWf9j6uJKquQvSoUTDSG6OJt2Mkdx5re85WzVAQ8JM=;
-        b=IAyA6UNw/ZAKxcOsfWBMlHCbSas862jSBg8F4NzJexkGrRDqnn15BksuyUAhMii81B
-         rLeQdVhL5pvbbtPvQAEguEnwrgXzn2EqYzwBTyDCmSBdr4fcYRPEz1Zwcccx+TWlnuXH
-         s1tMoQEiFzoKStOGiaRc8CzlxyHw/CiIxvaEW5ZD1CgpAZnxuQTNYBsqSpCLwh5puqL1
-         3ym89Mkbm02IDvF1WZtET6jVK5jYvig9zGI+FiCrI8qfX4y5y4NbUQiXIZ2ny5mFCQ4o
-         J5XtlFZA0358QkW9FlQQsEo/dgTPPtn9NtelgPxBKWOF4QRObvUW5U20dkDKSIQRwK8H
-         na3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796891777; x=1797496577;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lSWf9j6uJKquQvSoUTDSG6OJt2Mkdx5re85WzVAQ8JM=;
-        b=gvNTQwRVDssXU1KluOZMJNaFoo/bAVvk8Y0QVddMTOv4hPAN3PDj03OgtqOAbbbkus
-         Wg71AAFbjHlhstX7RMWa/NN/fzrICr4WOzTZSpGuWIBHuIc1F6I5PEkPplCY5PkTgaZ+
-         orTJ5nEr6khl2+CrfacmHjGusKoKIXDNUEAVHdrAT5dKr5bpGIMjYMP5tTMhWy11kMnv
-         vHyMbbPj9QYl95vLxSExPl+zRH4QAhnrgQ6YXC/lMzRz1g3q1womPARh4y/yaNH/gULG
-         qrip2Vgvd23F9n9dK170w11Ig9yHBTZ6r/g9NGnIDyUvmzFwqjDREAuJoWy3KiaOsTLK
-         Z6dQ==
-X-Forwarded-Encrypted: i=1; AL+hErFmeeVKoR+QCQb8gjX8cxTTElXZ9qPE1kxnTw0e6N+n6RR2VsbQmB2JmpCvLTHNFNGM15bxAOg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSVPxrkfVCXZ95m5IlIi1skKz/s1SVv5/VjD/Xouy2ZGAD4Jg0
-	8XcxzOcWXfYScaoD1m5/vtT3GBEoP1M/WzFnmoXeyVGPguuqXj/cprUnFKncs/ZNL78Iv/7/Xv3
-	nW2yOfAgnGh6OnyqLTWosv6QYJY/BlzpDFhC5M8qX5QB4e1bV4WFT0UONqg==
-X-Gm-Gg: AZFdTZcs7Z1RpR/qkEwA1BLdnC/UAZsiSx+CkcOgzeQHQY64SQDPCH+tTm6PqpIFUt6
-	wPsOWKt2d+hUOx1SnjnXZQUk+bN3BFy0rzYZigJla7C4DZOGG6fxGDVGEMGd6SwllA0pFO1UXLZ
-	1/rRiN07TfXNTVsRfm7AH79fTZKNAPdd/gXLJEcg8m0+HOehegfSen8V6ArI6P3LaetyRWobGXj
-	WeqFpJVFlLisjRJJwlFhHAP2qcJPydk0l+5hJ+Cq902vznBGqSdyhcGE07y7gRlzR84Vy7JJnO1
-	4Gs/aQK/xYKNW9lGoZXReP+dN7qOBnBepFK4kYtlJlJw+FGp+WIKSxetr/aDgedOcaJKBiEc90l
-	ECz+CJnbq6o6dyQxAZqatBOCk5IDeN7iHVj89pPfbfRsZtJRWomRB/TScdcVRx7sAED2Be99ODZ
-	i8dyoJ5qs2gKK9cX3hsAvnz67vxCB6lwAex4WcoHRC3HNy
-X-Received: by 2002:a05:6000:420c:b0:494:6f49:246d with SMTP id ffacd0b85a97d-4e04c0205c6mr8715970f8f.24.1796891777136;
-        Thu, 10 Dec 2026 00:36:17 -0800 (PST)
-X-Received: by 2002:a05:6000:420c:b0:494:6f49:246d with SMTP id ffacd0b85a97d-4e04c0205c6mr8715915f8f.24.1796891776594;
-        Thu, 10 Dec 2026 00:36:16 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298aa4cfsm11661766f8f.44.2026.12.10.00.36.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 00:36:15 -0800 (PST)
-Message-ID: <147621eb-ac7b-4e70-9063-5858b6df3516@redhat.com>
-Date: Thu, 10 Dec 2026 09:36:14 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=YZi2Y5iO
+Received: from CPC-namja-026ON.localdomain (unknown [4.213.232.20])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 5ABE920B7167;
+	Thu, 10 Dec 2026 00:37:26 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 5ABE920B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796891848;
+	bh=tQ9vIcaOy3j0ONpw7Y9tMcBbv2Vgv2CdkDDkkMZI8v4=;
+	h=From:To:Cc:Subject:Date:From;
+	b=YZi2Y5iOlv93w5a3DkDFrKzvgf6w5aJX4+/pkznFyrJmIc0cPzZShdRp0LIk4OesB
+	 E3NYiAs8kEFWJnNkc3lAvsINMSi6Ks8QpPaUvDHUN/sNNW4v/0Mg3OvqsaivwonMWN
+	 clpIBwXDPwdYe6P3BNT77W2WJNJCKkp6n7S4337g=
+From: Naman Jain <namjain@linux.microsoft.com>
+To: Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>
+Cc: Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Michael Kelley <mhklinux@outlook.com>,
+	linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] mshv_vtl: Recheck pending work with interrupts disabled
+Date: Thu, 10 Dec 2026 08:37:25 +0000
+Message-ID: <20261210083725.430000-1-namjain@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -112,73 +63,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v5] ice: fix Tx hang dump using stale tx_buf[0].skb
-To: Vincent Choiniere <choiniere.vincent@hydroquebec.com>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- Simon Horman <horms@kernel.org>, Matt Fleming <mfleming@cloudflare.com>,
- Aleksandr Loktionov <aleksandr.loktionov@intel.com>, stable@vger.kernel.org
-References: <20261203-ice-tx-hang-dump-v5-v5-1-4a8c5e9257fa@hydroquebec.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261203-ice-tx-hang-dump-v5-v5-1-4a8c5e9257fa@hydroquebec.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/3/26 22:54, Vincent Choiniere wrote:
-> ice_tx_hang_reporter_dump() always reads tx_ring->tx_buf[0].skb,
-> regardless of next_to_clean. The Tx cleanup path frees the skb and
-> marks the buffer empty without clearing the skb pointer, so slot 0 can
-> hold a stale pointer. A NULL check alone does not cover this, and
-> devlink_fmsg_dump_skb() can fault on the freed skb.
-> 
-> Using tx_buf[next_to_clean] alone does not fix the lifetime issues.
-> The dump runs from the service task without synchronization with Tx
-> cleanup or ring replacement:
-> 
-> - ice_clean_tx_irq() can free the skb at next_to_clean while the
->    report is being prepared. It calls napi_consume_skb() before
->    marking the buffer empty.
-> - The ring saved by ice_tx_timeout() can be replaced or freed before
->    the service task runs. ethtool -G replaces the ring contents and
->    frees tx_buf and desc, while ethtool -L can free whole rings.
-> 
-> Record the queue index, next_to_clean and next_to_use at timeout time.
-> Before reporting, take RTNL and check that the timeout was on the PF
-> VSI, that the VSI is up and that the timed-out queue still maps to the
-> saved ring. A freed ring can be reused for another queue, so a pointer
-> match alone is not enough. Copy the descriptors and IRQ name while the
-> ring storage is protected against replacement. If the check fails or
-> the copy cannot be made, report only the values recorded at timeout
-> time.
-> 
-> As before this patch, a successful snapshot shows the ring when the
-> report is generated. A reset of the same queue after the timeout, for
-> example by ethtool -G or an MTU change, is not detected.
-> 
-> Tx cleanup can still run while the ring state is copied, so do not
-> dereference the skb. Retain only its pointer value in the dump and
-> remove the skb contents.
-> 
-> Release RTNL before calling devlink_health_report(), which takes the
-> devlink instance lock. Build the dump from the copied data and free
-> the descriptor copy after reporting.
-> 
-> This leaves devlink_fmsg_dump_skb() without users; its removal is left
-> to a net-next follow-up.
-> 
-> Observed on an E810 PF passed through to a KVM guest with Ubuntu
-> kernel 7.0.0-14 (PREEMPT_RT and a local scheduler patch): a delayed
-> queue IRQ led to a Tx timeout and a page fault in
-> devlink_fmsg_dump_skb():
+mshv_vtl_ioctl_return_to_lower_vtl() checks for pending work with
+__xfer_to_guest_mode_work_pending() before disabling interrupts, and
+does not check again afterwards. A signal or reschedule IPI that
+arrives between that check and local_irq_save() is missed, and the CPU
+switches to VTL0 with the work still pending. The work is not handled
+until the next return to VTL2, which can delay signal delivery and
+rescheduling.
 
-Do I read correctly that you need OoT kernel changes to actually
-trigger the bug? If so this is net-next material without the stable
-tag.
+The generic guest entry code expects a final check with
+xfer_to_guest_mode_work_pending() after interrupts are disabled, just
+before entering the guest.
 
-/P
+Fix this by checking xfer_to_guest_mode_work_pending() after
+local_irq_save(). If work is pending, restore interrupts and go around
+the loop again, so the work is handled with interrupts and preemption
+enabled. Keep the earlier check so that interrupts are not disabled
+needlessly when work is already known to be pending.
+
+Fixes: 7bfe3b8ea6e3 ("Drivers: hv: Introduce mshv_vtl driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+---
+ drivers/hv/mshv_vtl_main.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/hv/mshv_vtl_main.c b/drivers/hv/mshv_vtl_main.c
+index 4cbb17a2a6402..8b7c1e3ecd3d0 100644
+--- a/drivers/hv/mshv_vtl_main.c
++++ b/drivers/hv/mshv_vtl_main.c
+@@ -761,6 +761,10 @@ static int mshv_vtl_ioctl_return_to_lower_vtl(void)
+ 		}
+ 
+ 		local_irq_save(irq_flags);
++		if (xfer_to_guest_mode_work_pending()) {
++			local_irq_restore(irq_flags);
++			continue;
++		}
+ 		if (READ_ONCE(mshv_vtl_this_run()->cancel)) {
+ 			local_irq_restore(irq_flags);
+ 			preempt_enable();
+-- 
+2.43.0
+
