@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917170;
-	b=kgK3y7SOecVh5JtkaPUBLoYRhFQ5PZq9/l6fcDl48tjahYCZfH5X4cPvkAK1uBgwgK9L
-	 Fv7pCP3RcCoVqenp+G3eymNlybvcF5xvAqPwvnmTlIQWRfwXD0mfffiEtGSEhYUh0P2XX
-	 B3SV488xJ28mXLGxaGPh73bMnqsEh5+7rWJuQWKIof9UdaoIa7w/winL8r1LrlsRXIqH8
-	 8pXPkQbCM+jyXAwQuZ+SI3WIdkj8NM4Dd8d1OmUNR4avv6cWy7403quPy6Sy2v2xET+tG
-	 /asUqV80Etxj2ivTbUjmcLCwdcXyv3mWbtmmdUVszglhkKmGiZLGd488O01OJ5jZcfA==
+	t=1796917171;
+	b=AdKjEwL8tLAHlpPTXoP1lp0YRT6UbvxWM2zw2NKkhBKwcE4dInLNKFqv5gTW9olZDINp
+	 KsunGhXhqreWYlLRJeKougyE7hfrpMXoTENgbl3jcsj/MdfXaQR3TV4TTtof/i29312Vy
+	 lhQfv31UdLO4LPSNLmrygZEJ6ebVljuSExWp2wSW8yUBgaHgSFn/Hq+1UZv3mkzYlq4TX
+	 ZccreGlrBiJ1uE9qV7dFG+6AliYi731XUmEkCOsgdlqeQx7c4WpzTBZ+uX7VIKgzyVKAC
+	 VSaYjWpYNu89yKLvcP30jw/02JKuYvzkZT6t/Z2ryLNShbbveHPZQjmikXn8OwzPs9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917171;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=A6KB4I9OaGmGu9gCnK+i+hxNlzM0HoTOqshdtiNG8Ik=;
-	b=Eh+Gscw5niegJTyHbjPs/ESNMhHt6CKP/WJOxfF+7qrPAzlTpB7URKUlKfN0/XFqmhvX
-	 Zz8RTOKcwhTMLF80Uh0ZBdN76L8nep/VdkRRw00UJzE3a10QrgJoRkpSygyrtbJN9bo69
-	 kl6RcfoSr8mKjHMcXoDYdMuNldrNE6UkZMJfzBjts0AZShcIq5j24nXXT/dqhPyfJjSzb
-	 MTMFTSekE7XvOd60hBXUAqWAQaB1LPf6dpxmJjOMGJ2Wm+L/uhXNhmXmCIes6bCQq/eBx
-	 rdTNaDlVAKqeFGMchggP7iG6WScFpDwoB+r2zLYSJ6/TwgDnRVgBi1MtjjQEtw5qNPw==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=TYTq4MsSsfW7MdBdFzSytnLUqUOutMDG1iH7hRt61YI=;
+	b=htSFJlADvI3bftRVhszlNdjmo9rve0MZPMWH33kzyJ+Rz/ZX1s0r0gbxoLRERx9jCm1R
+	 RTHYur1oS5hG9N95QaqGi1UZFnzGVOgAFkegRZjR0BFkEa5G56olZfqKDuPbqETq59e2w
+	 yg8jPXUwQSoOqApJ2pabbHeZCTgur3du8xBQycA8BQ6pFjfuJjdvCjHcP5CY3GFW8nzcs
+	 ORtiiC8NkFZhZgRTN8hwdLpgz6dAchBGGVIBx3tZw3uoYI+mDb1gD4LTBp+5iHe0vONtv
+	 zfE2zlK+epX4OiuNZGI4RUqSsXiyo+SVbgz9qrBfuaLVLGh4ZiQ8k6RXRkR/SqtS25g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YyLV8as4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1A4y0Bt7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B78560A2616
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:39:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E186360A2616;
+	Thu, 10 Dec 2026 15:39:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YyLV8as4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66C501F00A06;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1A4y0Bt7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 078BC1F00AC7;
 	Thu, 10 Dec 2026 15:39:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796917170;
-	bh=A6KB4I9OaGmGu9gCnK+i+hxNlzM0HoTOqshdtiNG8Ik=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796917170;
+	bh=TYTq4MsSsfW7MdBdFzSytnLUqUOutMDG1iH7hRt61YI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YyLV8as4TqfHutwQ2nYHE/g8zETaOB3I/OIyD4qKzfdXO6bhTbCF1uL/zyEZWRC2w
-	 ta45NuPp5Iu4d5Uk0qXD8+Fya808Qtsx1Y34P+kBzGcEF9kamHF3vD4SKnUfVdgx3o
-	 FR+yTiD+EWOxjoGvUx7iyem2ODxduMnY19KJZV9fltPbzNmw50vRqv9qcfdZRrW56G
-	 jjocvRFDNB5qsowxXlEhTts1LBuC+J3A0+cXCK15kA7oG3I1k8nmWaHHx6TQ3g3Ci1
-	 J8QoY/+TjSlQOTG4ZAv9UMMi2Bu7KalikctvA5+9YMh1PqNxQI/E5wgmwpUETvmdor
-	 1nD7HG2pE5V5w==
-From: Sasha Levin <sashal@kernel.org>
+	b=1A4y0Bt7mThZS6/8ANaefegrCkinRpcKMGv4nIws7Z//uKdfKPRRy5smnhIeem/GI
+	 4so9DgYmfUdkUWyZOoPZhJfoLKkl1Psq3Javonyp3DxtzyVDKaHFeYc4A7OTpDwmjc
+	 CELVDB8jKfVisk0Exck8CXfMdTouw7U/nEG+Jacs=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Jason Xing <kerneljasonxing@gmail.com>,
-	James Sawyer <jamessawyer@outlook.com>,
-	syzbot+f16c1b285c9f63994eec@syzkaller.appspotmail.com,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Willem de Bruijn <willemb@google.com>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	syzbot+11542ff1d167fdffa1fc@syzkaller.appspotmail.com,
+	Leicheng Xie <leicheng.dev@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] xsk: set network header on skb at generic transmit
-Date: Thu, 10 Dec 2026 10:39:28 -0500
-Message-ID: <20261210153910.3475994-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121031-mashing-humid-7889@gregkh>
-References: <2026121031-mashing-humid-7889@gregkh>
+Subject: [PATCH 6.1 134/443] Bluetooth: RFCOMM: Fix slab-use-after-free in rfcomm_dev_add()
+Date: Thu, 10 Dec 2026 14:35:37 +0100
+Message-ID: <20261210134023.608172955@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,74 +65,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Jason Xing <kerneljasonxing@gmail.com>
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit ef7bf0628915c18d9391fb0c1fa78b581ab2c4be ]
+------------------
 
-When constructing an skb in the XSK generic transmit path, neither
-xsk_build_skb() nor xsk_build_skb_zerocopy() calls
-skb_reset_network_header(). After __finalize_skb_around(), the
-network_header offset defaults to 0 (pointing to skb->head). The
-subsequent skb_reserve(skb, hr) moves skb->data forward by hr bytes,
-but leaves network_header still at 0. This makes skb_network_offset()
-return a negative value (-hr).
+From: Leicheng Xie <leicheng.dev@gmail.com>
 
-When such an skb reaches a tunnel driver like ipgre_xmit(), the call
-chain pskb_inet_may_pull() -> pskb_network_may_pull_reason() computes:
+[ Upstream commit cc0b0a62cbdec439eb67fd94dd6e7e2c061c62eb ]
 
-    pskb_may_pull_reason(skb, skb_network_offset(skb) + nhlen)
+__rfcomm_dev_add() inserts the newly allocated struct rfcomm_dev into
+rfcomm_dev_list and releases rfcomm_dev_lock while holding only the
+initial tty_port reference. Back in rfcomm_dev_add(), the device is
+registered with tty_port_register_device() and further initialized
+(dev->tty_dev assignment, reparenting, drvdata, sysfs attributes, and
+reading dev->id).
 
-The negative int from skb_network_offset() is implicitly promoted to
-unsigned int, wrapping around to a huge value. This triggers the
-DEBUG_NET_WARN_ON_ONCE(len > INT_MAX) in pskb_may_pull_reason().
+When RFCOMM_RELEASE_ONHUP is set, a concurrent task can open and close
+the RFCOMM TTY device as soon as it becomes visible on rfcomm_dev_list.
+rfcomm_tty_install() takes over the initial reference by setting
+RFCOMM_TTY_OWNED, and rfcomm_tty_cleanup() drops it to zero, freeing
+dev via rfcomm_dev_destruct() while rfcomm_dev_add() is still running:
 
-Call trace from syzkaller:
-  ipgre_xmit+0x958/0xcd0 net/ipv4/ip_gre.c:658
-  __netdev_start_xmit include/linux/netdevice.h:5400
-  netdev_start_xmit include/linux/netdevice.h:5409
-  __dev_direct_xmit+0x4b6/0x730 net/core/dev.c:4942
-  __xsk_generic_xmit net/xdp/xsk.c:1079
-  xsk_generic_xmit+0x277a/0x40a0 net/xdp/xsk.c:1120
+  BUG: KASAN: slab-use-after-free in rfcomm_dev_add
+  Write of size 8 at addr ffff88800e85b3e0 by task rfcomm_uaf_poc/179
 
-Reset the network header so skb_network_offset() is valid (0). For the
-non-CHECKSUM_PARTIAL case, unlike AF_PACKET, AF_XDP does not need to
-locate the real L2/L3 boundary: an AF_XDP frame is always a complete,
-opaque blob from userspace. So resetting the network header is enough
-to restore the invariant and avoid the crash.
+Hold an extra tty_port reference in __rfcomm_dev_add() before dropping
+rfcomm_dev_lock, and release it at the end of rfcomm_dev_add() after
+caching dev->id. On the tty_port_register_device() failure path, use
+test_and_set_bit(RFCOMM_TTY_OWNED, &dev->status) before dropping the
+initial reference to match __rfcomm_release_dev() and prevent a leak or
+double-put if a concurrent open took ownership.
 
-Note this is not sufficient for CHECKSUM_PARTIAL skbs, where drivers
-derive the L2/L3 split from the header offsets for checksum offload;
-that will be handled separately after this patch.
-
-Fixes: 3914d88f7608 ("xsk: Respect device's headroom and tailroom on generic xmit path")
+Fixes: 5b899241874d ("Bluetooth: Release RFCOMM port when the last user closes the TTY")
+Reported-by: syzbot+11542ff1d167fdffa1fc@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=11542ff1d167fdffa1fc
 Cc: stable@vger.kernel.org
-Reported-by: James Sawyer <jamessawyer@outlook.com>
-Reported-by: syzbot+f16c1b285c9f63994eec@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=f16c1b285c9f63994eec
-Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
-Tested-by: James Sawyer <jamessawyer@outlook.com>
-Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Link: https://patch.msgid.link/20261120073917.63158-1-kerneljasonxing@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ sashal: Moved the skb_reset_network_header() call from xsk_skb_init_misc() to the point where the copy and zero-copy paths meet in xsk_build_skb(). ]
+Signed-off-by: Leicheng Xie <leicheng.dev@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Stable-dep-of: 3f785ac73b3a ("Bluetooth: RFCOMM: hold port reference during TTY registration")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xdp/xsk.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/bluetooth/rfcomm/tty.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index 44115a24c69f2..4f59fe3dfe6da 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -503,6 +503,8 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
- 		}
- 	}
+diff --git a/net/bluetooth/rfcomm/tty.c b/net/bluetooth/rfcomm/tty.c
+index 0578bb1ee24b6..95bbf0a8f48a0 100644
+--- a/net/bluetooth/rfcomm/tty.c
++++ b/net/bluetooth/rfcomm/tty.c
+@@ -306,6 +306,9 @@ static struct rfcomm_dev *__rfcomm_dev_add(struct rfcomm_dev_req *req,
+ 	   holds reference to this module. */
+ 	__module_get(THIS_MODULE);
  
-+	skb_reset_network_header(skb);
++	/* Hold an extra reference for rfcomm_dev_add() until setup completes */
++	tty_port_get(&dev->port);
 +
- 	skb->dev = dev;
- 	skb->priority = xs->sk.sk_priority;
- 	skb->mark = READ_ONCE(xs->sk.sk_mark);
+ 	mutex_unlock(&rfcomm_dev_lock);
+ 	return dev;
+ 
+@@ -319,6 +322,7 @@ static int rfcomm_dev_add(struct rfcomm_dev_req *req, struct rfcomm_dlc *dlc)
+ {
+ 	struct rfcomm_dev *dev;
+ 	struct device *tty;
++	int id;
+ 
+ 	BT_DBG("id %d channel %d", req->dev_id, req->channel);
+ 
+@@ -331,6 +335,8 @@ static int rfcomm_dev_add(struct rfcomm_dev_req *req, struct rfcomm_dlc *dlc)
+ 	tty = tty_port_register_device(&dev->port, rfcomm_tty_driver,
+ 			dev->id, NULL);
+ 	if (IS_ERR(tty)) {
++		if (!test_and_set_bit(RFCOMM_TTY_OWNED, &dev->status))
++			tty_port_put(&dev->port);
+ 		tty_port_put(&dev->port);
+ 		return PTR_ERR(tty);
+ 	}
+@@ -345,7 +351,10 @@ static int rfcomm_dev_add(struct rfcomm_dev_req *req, struct rfcomm_dlc *dlc)
+ 	if (device_create_file(dev->tty_dev, &dev_attr_channel) < 0)
+ 		BT_ERR("Failed to create channel attribute");
+ 
+-	return dev->id;
++	id = dev->id;
++	tty_port_put(&dev->port);
++
++	return id;
+ }
+ 
+ /* ---- Send buffer ---- */
 -- 
 2.53.0
+
+
 
