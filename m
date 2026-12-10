@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796918039;
-	b=TgM2cXhQnZInNI6ZC69fmpHfS6TEoInSOQXodWXF0qRsC6o6G8crYMxRKNdjGDrDeHVU
-	 6FJfiFBuFHGd5olRR5/RQdlp9yRoTjWWgjqSt6wQVGWzGhyWpEhAxYDUvbj0Nr6D83I6B
-	 ceVmE2Jbut7CHNLxOZgZEJtcZxyr4vrO0ue2aqHT3w+99sKHfGoctlY3Gdx2HPXl7C7Ip
-	 URmDI/nTmI0+m0L5dJVSrr7mJpj0QkgMCdh2OJ4idDKI7gqlgMB34296ehMWJrgSeOGD2
-	 EHzMV+7x66UQxy9PKDAMbewSxOae07AfiOfSFfK3P63lWchf1X/hRNZKO1hGwrc8bEA==
+	b=WRwruoqdfEPbHsQtBLhwtM9rsX1fi8a4pudi7RHNIDyOAaVYuWokYdoV61yqrbOAl2QZ
+	 78Fu9kWmYdAu0eh1ZRibADMBVtjrpIOlzrcqM1ZJz3SzRZHZ/vHriVzEaK53Fq+j/W4DS
+	 9UosVcIUKAzSq1i3JK+bxPPKj7fQ7kVWHDih6NjzcOit5srkAA9v2+zU6jN0FD8oncn9J
+	 H+B0Kg08V4VBY3UptYqHLpbdxZApi3vrInLRunRUCUeTU2MuwIqPoLKOBLfxthz0rzbkq
+	 PEcj/L3hO4L697P82xDza4kIMYUWFNng9MmkkVisABZbuwhyuZXAcboKyRupUw84rhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796918039;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TQCeucDvKipOrD7dhebsJxwu+PUDm312Rz3ZeNRpELM=;
-	b=my3SSZgCvkbxoabydhQ4vdWrHs4K7X8dKqX0lhxajGwVcXDjL2qIj42NbNx70OtrbiFb
-	 Cq5o4Pr8npKmTifDjtdlQx3FpXfuO8Y4VqLG2ydY7IYg9gdNEvoA2pGubosXeHISrktCa
-	 Fjw1faN0hntuEVCvKLwnmbxnDryPONnHt/Tdc9cmXYHhvrFUjGnDb4I18tsmWtmU3yExa
-	 2M81EWsJ87glf3MjkbalMEJyViQ1dRRY5cZhJUy81g3sZklOhdRcEK5ckFqd0rMBMgDaW
-	 0Qv0MMP21fGEwGvU4ojXqavv+P2B5KxEdyxzOEqW6t4kSd+Zk/ek4zgYtnY0iGOStLw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=9Czz4Ug9KGQsYxnBMNr3zP+q1hlGYDkwGpJa3v0oQVM=;
+	b=aSFyCajVneVIZvbYbs8lZw2fHV2xbJzNMGi9OVE+bFvR+JE62kwIUr8mhzsBi+cD9yEv
+	 NrwqME0ZnRIj8p9isuzd4LHFeEiR/yI80bONy0NGN1knK2FPHvNi+tnjOKEqNSmiWwT0Q
+	 5TkxYaf0JAbkYoJs2aSUKIVdMbCLT9stH62y5QI14r6QSiWwpGaH7Zo2zbzRaGn69hayi
+	 Hnr9K3PfV8sKf8Ud2yHjQuJrN6v8N9ElFMhnxymA5LVFH799IqI5eFIC3xxP2cCXOPrKh
+	 1hwtVCNKxXuEUbJLZ+XGH+RvHweAArJR2Gll0RHR7Z44IyElbVKtsKfsa5nUiIufUcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="kd540h/E";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqvY5VuZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A50606A31D;
-	Thu, 10 Dec 2026 15:53:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC62606A32D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:53:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kd540h/E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE1351F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqvY5VuZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B94EC1F00A04;
 	Thu, 10 Dec 2026 15:53:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796918039;
-	bh=TQCeucDvKipOrD7dhebsJxwu+PUDm312Rz3ZeNRpELM=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796918039;
+	bh=9Czz4Ug9KGQsYxnBMNr3zP+q1hlGYDkwGpJa3v0oQVM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kd540h/EyDlMPBF4pe1/7ssDpGa8GKPNtjseJ33+gAn9chjU1Mh8a4XsHcmlnNMos
-	 eZw7+O8q+MstIBwANzZXetx8SH9/5vuhKfl8BolvGO2LQIJFoyyhRPpJj10MVV5E89
-	 /nnJbpZosD0mNUeY3SFOS3CxgIJD+5Ab6x5lG/cY=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=nqvY5VuZWF4aps37BUgc40HnMLybVcdOeFWbrIv2eVWF9P/RRmQ7T/HZm7usn2NIL
+	 Fpe6TNVP2ymJEDEaLXSYnvFHzw1//Rt55YB1npLtn+OxzPR0N63eRkuzaDNH6b2R3S
+	 9Gvbt5IkxcwfO69dqNziHHdDQy1xXUgh5HQKGlTJ6PM5Lb8P40VNdsmDdls2xdoPdO
+	 CewBTifHYuvrdXOK20MF/IfxMbwwNXNjBkf1E9dT04JODbyLwhq7bqcEYeheUkxsOH
+	 HJpPiuDtKU0g/SxeYc0dLtQBoz6ubILnZl0ya0/1y4rAbcugutaPJtryt2Ub6zTivx
+	 KSQzKoCsabVtQ==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <chuck.lever@oracle.com>,
+Cc: Nicolas Brainez <nicolas@brainez.net>,
+	Lukas Wunner <lukas@wunner.de>,
+	Ard Biesheuvel <ardb@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 394/443] nfsd: prevent callback tasks running concurrently
-Date: Thu, 10 Dec 2026 14:39:57 +0100
-Message-ID: <20261210134030.549034894@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-References: <20261210134019.829754986@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.6.y] efistub/x86: Fix the size type of the Apple properties protocol
+Date: Thu, 10 Dec 2026 10:53:57 -0500
+Message-ID: <20261210155346.3520436-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121027-spree-confusing-f1a7@gregkh>
+References: <2026121027-spree-confusing-f1a7@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,213 +62,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+From: Nicolas Brainez <nicolas@brainez.net>
 
-------------------
+[ Upstream commit b2210d8ad09eaad479a91835493cfbc54e5384f3 ]
 
-From: Jeff Layton <jlayton@kernel.org>
+The size argument of the get(), set() and get_all() methods of the
+Apple device properties protocol is a UINTN, not a u32. The reverse
+engineered declaration added by commit 58c5475aba67 ("x86/efi: Retrieve
+and assign Apple device properties") uses u32, and
+retrieve_apple_device_properties() passes the address of a u32 on the
+stack to get_all(). 64-bit Apple firmware writes 8 bytes through that
+pointer, so the upper half of the store lands on whatever the compiler
+placed next to the variable. OpenCore's
+Include/Apple/Protocol/DevicePathPropertyDatabase.h declares the same
+methods with UINTN, and a u32 canary placed right after the u32 size
+is zeroed by both get_all() calls on a Mac mini 2018 (Macmini8,1).
 
-[ Upstream commit 1054e8ffc5c492f341bdf1888b882f1d163dd3d8 ]
+With clang and CONFIG_EFI_MIXED=n, the neighbour is the protocol
+pointer p: the first get_all() call zeroes its low half, the second
+call jumps through the corrupted pointer, and the machine powers off
+before printing anything. A GCC build leaves padding in that slot, and
+a clang build with CONFIG_EFI_MIXED=y places the setup_data pointer
+there; neither crashes, so the bug went unnoticed since 2016. Talos
+Linux, which builds its kernel with clang, reported it on several Mac
+generations.
 
-The nfsd4_callback workqueue jobs exist to queue backchannel RPCs to
-rpciod. Because they run in different workqueue contexts, the rpc_task
-can run concurrently with the workqueue job itself, should it become
-requeued. This is problematic as there is no locking when accessing the
-fields in the nfsd4_callback.
+Declare the size as unsigned long, as the stub does for every other
+UINTN. No mixed mode argument mapping is needed: 32-bit firmware
+writes the low 32 bits of the zero-initialised value, and the upper
+half stays zero across both calls.
 
-Add a new unsigned long to nfsd4_callback and declare a new
-NFSD4_CALLBACK_RUNNING flag to be set in it. When attempting to run a
-workqueue job, do a test_and_set_bit() on that flag first, and don't
-queue the workqueue job if it returns true. Clear NFSD4_CALLBACK_RUNNING
-in nfsd41_destroy_cb().
+Tested on a Macmini8,1 with v6.18.51, clang 22.1.8 and LLD,
+CONFIG_EFI_MIXED=n, booted as EFI/BOOT/BOOTX64.EFI: the machine powers
+off without the patch and boots with it. Builds with clang and GCC,
+with and without CONFIG_EFI_MIXED. Mixed mode was not boot tested (no
+32-bit EFI Mac at hand).
 
-This also gives us a more reliable mechanism for handling queueing
-failures in codepaths where we have to take references under spinlocks.
-We can now do the test_and_set_bit on NFSD4_CALLBACK_RUNNING first, and
-only take references to the objects if that returns false.
+Claude Code assisted with reading the disassembly, writing the debug
+patches and drafting this changelog; the tests ran on the hardware
+above.
 
-Most of the nfsd4_run_cb() callers are converted to use this new flag or
-the nfsd4_try_run_cb() wrapper. The main exception is the callback
-channel probe, which has its own synchronization.
-
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
-Stable-dep-of: 01c5d5f58a5d ("nfsd: RCU-protect cl_cb_session to fix use-after-free on session teardown")
+Fixes: 58c5475aba67 ("x86/efi: Retrieve and assign Apple device properties")
+Cc: stable@vger.kernel.org
+Cc: Lukas Wunner <lukas@wunner.de>
+Link: https://github.com/siderolabs/talos/issues/13231
+Link: https://github.com/siderolabs/talos/issues/13579
+Signed-off-by: Nicolas Brainez <nicolas@brainez.net>
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+[ sashal: Adjusted the context in retrieve_apple_device_properties() to keep the protocol GUID as an automatic local variable. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/nfsd/nfs4callback.c | 29 +++++++++++++----------------
- fs/nfsd/nfs4layouts.c  |  7 ++++---
- fs/nfsd/nfs4proc.c     |  3 ++-
- fs/nfsd/nfs4state.c    | 12 ++++++++++--
- fs/nfsd/state.h        |  2 ++
- 5 files changed, 31 insertions(+), 22 deletions(-)
+ drivers/firmware/efi/libstub/efistub.h  | 8 +++++---
+ drivers/firmware/efi/libstub/x86-stub.c | 4 ++--
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/fs/nfsd/nfs4callback.c b/fs/nfsd/nfs4callback.c
-index c8c3a03297a98..b83ae67625d04 100644
---- a/fs/nfsd/nfs4callback.c
-+++ b/fs/nfsd/nfs4callback.c
-@@ -914,16 +914,6 @@ static bool nfsd4_queue_cb(struct nfsd4_callback *cb)
- 	return queue_work(callback_wq, &cb->cb_work);
- }
- 
--static void nfsd4_requeue_cb(struct rpc_task *task, struct nfsd4_callback *cb)
--{
--	struct nfs4_client *clp = cb->cb_clp;
--
--	if (!test_bit(NFSD4_CLIENT_CB_KILL, &clp->cl_flags)) {
--		task->tk_status = 0;
--		cb->cb_need_restart = true;
--	}
--}
--
- static void nfsd41_cb_inflight_begin(struct nfs4_client *clp)
+diff --git a/drivers/firmware/efi/libstub/efistub.h b/drivers/firmware/efi/libstub/efistub.h
+index ccce54356a457..d27d104ab0192 100644
+--- a/drivers/firmware/efi/libstub/efistub.h
++++ b/drivers/firmware/efi/libstub/efistub.h
+@@ -806,15 +806,17 @@ union apple_properties_protocol {
+ 		unsigned long version;
+ 		efi_status_t (__efiapi *get)(apple_properties_protocol_t *,
+ 					     struct efi_dev_path *,
+-					     efi_char16_t *, void *, u32 *);
++					     efi_char16_t *, void *,
++					     unsigned long *);
+ 		efi_status_t (__efiapi *set)(apple_properties_protocol_t *,
+ 					     struct efi_dev_path *,
+-					     efi_char16_t *, void *, u32);
++					     efi_char16_t *, void *,
++					     unsigned long);
+ 		efi_status_t (__efiapi *del)(apple_properties_protocol_t *,
+ 					     struct efi_dev_path *,
+ 					     efi_char16_t *);
+ 		efi_status_t (__efiapi *get_all)(apple_properties_protocol_t *,
+-						 void *buffer, u32 *);
++						 void *buffer, unsigned long *);
+ 	};
+ 	struct {
+ 		u32 version;
+diff --git a/drivers/firmware/efi/libstub/x86-stub.c b/drivers/firmware/efi/libstub/x86-stub.c
+index 7bea03963b281..6e1ba3dd864d6 100644
+--- a/drivers/firmware/efi/libstub/x86-stub.c
++++ b/drivers/firmware/efi/libstub/x86-stub.c
+@@ -178,10 +178,10 @@ static void setup_efi_pci(struct boot_params *params)
+ static void retrieve_apple_device_properties(struct boot_params *boot_params)
  {
- 	atomic_inc(&clp->cl_cb_inflight);
-@@ -1141,6 +1131,7 @@ static void nfsd41_destroy_cb(struct nfsd4_callback *cb)
- 	struct nfs4_client *clp = cb->cb_clp;
+ 	efi_guid_t guid = APPLE_PROPERTIES_PROTOCOL_GUID;
++	apple_properties_protocol_t *p;
+ 	struct setup_data *data, *new;
++	unsigned long size = 0;
+ 	efi_status_t status;
+-	u32 size = 0;
+-	apple_properties_protocol_t *p;
  
- 	nfsd41_cb_release_slot(cb);
-+	clear_bit(NFSD4_CALLBACK_RUNNING, &cb->cb_flags);
- 	if (cb->cb_ops && cb->cb_ops->release)
- 		cb->cb_ops->release(cb);
- 	nfsd41_cb_inflight_end(clp);
-@@ -1170,7 +1161,8 @@ static void nfsd4_cb_prepare(struct rpc_task *task, void *calldata)
- /* Returns true if CB_COMPOUND processing should continue */
- static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback *cb)
- {
--	struct nfsd4_session *session = cb->cb_clp->cl_cb_session;
-+	struct nfs4_client *clp = cb->cb_clp;
-+	struct nfsd4_session *session = clp->cl_cb_session;
- 	bool ret = false;
- 
- 	if (!cb->cb_holds_slot)
-@@ -1224,8 +1216,6 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
- 	}
- 
- 	nfsd41_cb_release_slot(cb);
--	dprintk("%s: freed slot, new seqid=%d\n", __func__,
--		session->se_cb_seq_nr);
- 	return ret;
- retry_nowait:
- 	/*
-@@ -1237,7 +1227,10 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
- 			return false;
- 	}
- requeue:
--	nfsd4_requeue_cb(task, cb);
-+	if (!test_bit(NFSD4_CLIENT_CB_KILL, &clp->cl_flags)) {
-+		task->tk_status = 0;
-+		cb->cb_need_restart = true;
-+	}
- 	return false;
- }
- 
-@@ -1256,8 +1249,11 @@ static void nfsd4_cb_done(struct rpc_task *task, void *calldata)
- 		 * the submission code will error out, so we don't need to
- 		 * handle that case here.
- 		 */
--		if (RPC_SIGNALLED(task))
--			nfsd4_requeue_cb(task, cb);
-+		if (RPC_SIGNALLED(task) &&
-+		    !test_bit(NFSD4_CLIENT_CB_KILL, &clp->cl_flags)) {
-+			task->tk_status = 0;
-+			cb->cb_need_restart = true;
-+		}
- 	} else if (!nfsd4_cb_sequence_done(task, cb)) {
- 		return;
- 	}
-@@ -1453,6 +1449,7 @@ void nfsd4_init_cb(struct nfsd4_callback *cb, struct nfs4_client *clp,
- 	cb->cb_msg.rpc_proc = &nfs4_cb_procedures[op];
- 	cb->cb_msg.rpc_argp = cb;
- 	cb->cb_msg.rpc_resp = cb;
-+	cb->cb_flags = 0;
- 	cb->cb_ops = ops;
- 	INIT_WORK(&cb->cb_work, nfsd4_run_cb_work);
- 	cb->cb_seq_status = 1;
-diff --git a/fs/nfsd/nfs4layouts.c b/fs/nfsd/nfs4layouts.c
-index 747f28deb80c4..e9121f14abe21 100644
---- a/fs/nfsd/nfs4layouts.c
-+++ b/fs/nfsd/nfs4layouts.c
-@@ -337,9 +337,10 @@ nfsd4_recall_file_layout(struct nfs4_layout_stateid *ls)
- 	atomic_inc(&ls->ls_stid.sc_file->fi_lo_recalls);
- 	trace_nfsd_layout_recall(&ls->ls_stid.sc_stateid);
- 
--	refcount_inc(&ls->ls_stid.sc_count);
--	nfsd4_run_cb(&ls->ls_recall);
--
-+	if (!test_and_set_bit(NFSD4_CALLBACK_RUNNING, &ls->ls_recall.cb_flags)) {
-+		refcount_inc(&ls->ls_stid.sc_count);
-+		nfsd4_run_cb(&ls->ls_recall);
-+	}
- out_unlock:
- 	spin_unlock(&ls->ls_lock);
- }
-diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-index 9bad4740101fa..52c55b731d317 100644
---- a/fs/nfsd/nfs4proc.c
-+++ b/fs/nfsd/nfs4proc.c
-@@ -1729,7 +1729,8 @@ static void nfsd4_send_cb_offload(struct nfsd4_copy *copy, __be32 nfserr)
- 		      NFSPROC4_CLNT_CB_OFFLOAD);
- 	trace_nfsd_cb_offload(copy->cp_clp, &cbo->co_res.cb_stateid,
- 			      &cbo->co_fh, copy->cp_count, nfserr);
--	nfsd4_run_cb(&cbo->co_cb);
-+	if (!test_and_set_bit(NFSD4_CALLBACK_RUNNING, &cbo->co_cb.cb_flags))
-+		WARN_ON_ONCE(!nfsd4_run_cb(&cbo->co_cb));
- }
- 
- /**
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 924add4a90d58..2493b82843fe4 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -5069,6 +5069,10 @@ static const struct nfsd4_callback_ops nfsd4_cb_recall_ops = {
- static void nfsd_break_one_deleg(struct nfs4_delegation *dp)
- {
- 	bool queued;
-+
-+	if (test_and_set_bit(NFSD4_CALLBACK_RUNNING, &dp->dl_recall.cb_flags))
-+		return;
-+
- 	/*
- 	 * We're assuming the state code never drops its reference
- 	 * without first removing the lease.  Since we're in this lease
-@@ -6521,7 +6525,9 @@ deleg_reaper(struct nfsd_net *nn)
- 		clp->cl_ra->ra_keep = 0;
- 		clp->cl_ra->ra_bmval[0] = BIT(RCA4_TYPE_MASK_RDATA_DLG);
- 		trace_nfsd_cb_recall_any(clp->cl_ra);
--		nfsd4_run_cb(&clp->cl_ra->ra_cb);
-+		if (!test_and_set_bit(NFSD4_CALLBACK_RUNNING,
-+				      &clp->cl_ra->ra_cb.cb_flags))
-+			WARN_ON_ONCE(!nfsd4_run_cb(&clp->cl_ra->ra_cb));
- 	}
- }
- 
-@@ -7410,7 +7416,9 @@ nfsd4_lm_notify(struct file_lock *fl)
- 
- 	if (queue) {
- 		trace_nfsd_cb_notify_lock(lo, nbl);
--		nfsd4_run_cb(&nbl->nbl_cb);
-+		if (!test_and_set_bit(NFSD4_CALLBACK_RUNNING,
-+				      &nbl->nbl_cb.cb_flags))
-+			WARN_ON_ONCE(!nfsd4_run_cb(&nbl->nbl_cb));
- 	}
- }
- 
-diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
-index 53298bdcfb3d0..d2134782b4021 100644
---- a/fs/nfsd/state.h
-+++ b/fs/nfsd/state.h
-@@ -67,6 +67,8 @@ typedef struct {
- struct nfsd4_callback {
- 	struct nfs4_client *cb_clp;
- 	struct rpc_message cb_msg;
-+#define NFSD4_CALLBACK_RUNNING		(0)
-+	unsigned long cb_flags;
- 	const struct nfsd4_callback_ops *cb_ops;
- 	struct work_struct cb_work;
- 	int cb_seq_status;
+ 	status = efi_bs_call(locate_protocol, &guid, NULL, (void **)&p);
+ 	if (status != EFI_SUCCESS)
 -- 
 2.53.0
-
-
 
