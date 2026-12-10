@@ -1,75 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892898;
-	b=K8TWXleU9Xp45k/raDLgr7nEv7fa7L8NlmT6kOHn0jxdaKkWiEM4wzGubJ1jTLAlUdGO
-	 v0R9GtBUVSKZ3Wgf+wZMqd4mQzKunU1mGTKRqYTnbnQwk9y4C9P+cqiWIkcQm4M08PZC0
-	 droQ2tiJY7yAmX3Nq2W5HTfeL3jUafwdoyvsshKSY2ZeIIzra/jtU/SpYtep/CmubvqIU
-	 DaGZ7tEAjHNioNqybwT+gCwEwOTo125QytqAHYSvXuSSlciw0HcWRo+j5mHKI86MG1mTq
-	 EpzjODiv7n2q45W0L0b9J9tBqYgIGBamaPSD8MTxGXmmEYWnjkR2pjdMU9TDIbnjrcA==
+	t=1796892919;
+	b=vaUe5cKn8sowa1Vwv5wwN+CpaFx1tkXDbCaAJ/k85XSRZ139LwqZHCtLVaiMaFd3TeLL
+	 R+WKuxJHCDq5kS/aH9NuEacVyMulwS6AGXWchUW3MT9emEacN30GQOTkC5vH5IKygiDjc
+	 22Cr+OtS8hHpsXaaYBzVL/7KJV95/MXbL4HzRa5iTdFUWUE1TtFLbvIC5KhQACs2a9xVZ
+	 mkO6dA9mc1kF6VCYSyefGHIxePCHGRQnFAS1xwLyvk54eibt82p1EqL3WNkZJ3UvTnwGX
+	 rj5WpEwTl7996RjabRSPtAfl9wSXjPpxoS3PKi2IX3OEhBOtZRP7AKhv+O0Cj7IxG4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892898;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=5JLBHobROaRKdhJ7uwOC5/3MtSv3Ge3VpyA/a2tTrbo=;
-	b=Y/T7DHs8E5HNiDVj5ANrW01uFT5ic/OYVL6ideqAkA718Un+EDiN/Jnz+sSvWVmFSPaq
-	 bw8GMxkKNu4v99cyJGASb0Jbv9RXnHfi8AvJADUZdeIKIc17JDMLgpHQ61RqLPtO9bVmJ
-	 kQVhz13jPOZ4mKMIAAWJyVpelG29RbzUwgxo0HA6tdFJqAFn2flAEI0j2tOK3iGHNa6ge
-	 m2WAqIr7edKMypclTR/7pdw4BedJtU6ZbulMQnPQlxcMQQ9rNou+9LkIvZd64kVtUKOsh
-	 Buh2Z+98g9XZFuUfMLfjpQ7cj/QuvBMckKsLnda8UmGW+wFZhPu7+p8QbZsJtnYP2Fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892919;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=l9MsUzcct7kZqbP7Vek+rkkMFZcqqF/dhiOrxD0mmDs=;
+	b=VQ1i1JZ2ezKyulyD58Dm+v57D34vWsvadJurPPYEt7SWF0xCv0h8/eVWH3UahEklDWcu
+	 s4kd9fPu+VtJRTzSjOeEJBYedmt9LmE/+vp5nGvQKs40hpzxUn5D3QTmw02hpzP8cbBXJ
+	 pWmoRMqYmWgrH9LaJs4GV3RN9SVZ+GcgkPWAnnB/xaHpXXhiSA8THZCIJGJK6cprM4F7G
+	 KsdmFak3F52rfoXaZcJQAeygNOxPBqpW7gkCAP8nEkulXHi1octng6RGZWG+cTq7Mk1LQ
+	 RR7Vc88EP7zhZRI1C1gItP+QLufwY5f7k4DZW3mfEEzR5uLE8X+Xsuzq+5H8FqBQ7Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="E/35ENYK";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="I/Krj+VJ";
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09047606C1E6;
-	Thu, 10 Dec 2026 08:54:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09047606C1E6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=JwZyzBeG;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2713A606A31A;
+	Thu, 10 Dec 2026 08:55:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2713A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=E/35ENYK;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=I/Krj+VJ
-Date: Thu, 10 Dec 2026 08:54:54 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796892896;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5JLBHobROaRKdhJ7uwOC5/3MtSv3Ge3VpyA/a2tTrbo=;
-	b=E/35ENYKsoMZDJPzav3yvpnPQlM+m64fii+YA2Y38JqBmbzZ43izvIsPB1bpdctJ6IMp4S
-	exeguG5rEtjhipQwKdVrG7DDLLZNJ87iCQsdXIN3zRBxZwbv9GLS8HhpkAfZCsSBwU3aRU
-	0scjAsjjxPjenH6QY2iQo+lJnNVwWSb5QoDXVyWkSp8qine1Xnwy3QJ/dtQrMJpSEY6Htm
-	7DH0VS96iE2z5I3novQwTh61NpIT/h9UZFxbg5FgwFdgKNIpZYjzdnxoCGFHgv8kJLDk+H
-	wzlukbfxfVnT18thISzHk4s9725L31oGxO+Sgbn31qBg/LeSULp6F+SvIbp4uQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796892896;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5JLBHobROaRKdhJ7uwOC5/3MtSv3Ge3VpyA/a2tTrbo=;
-	b=I/Krj+VJ5P8REkGDeXosrB8XpKUTL7tLktrRGtGVSDy2Ozsih0/WHeLxtqNByv9/mhRmg2
-	dzQ6cvNTSAI27JBQ==
-From: "tip-bot2 for Jingyi Sun" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: perf/urgent] perf: Avoid 32-bit truncation of pgoff_start in
- perf_mmap_aux()
-Cc: Jingyi Sun <1045704958@qq.com>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>, stable@vger.kernel.org,
- x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <tencent_40A131780634A296AB532F77305DD80A5B07@qq.com>
-References: <tencent_40A131780634A296AB532F77305DD80A5B07@qq.com>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=JwZyzBeG
+Received: from [10.26.7.43] (unknown [4.213.232.16])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 0204E20B7167;
+	Thu, 10 Dec 2026 00:55:09 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 0204E20B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796892914;
+	bh=l9MsUzcct7kZqbP7Vek+rkkMFZcqqF/dhiOrxD0mmDs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=JwZyzBeGxH3vpEvyIlrNixFovZBa71m0ql2QZe6r2F+y12n2PjWTlG4NMHSD7wxhW
+	 DHRTHEMzLcehHj2DFd6tJUOIZq66iH0sAnWdxzuD6v/cjZR8Djw/jtT0hXWiALQLdD
+	 75w7OyyA9TfAdwBzOj3IZz+6JERCnlwFBgiugraQ=
+Message-ID: <c6838696-aa91-43fe-b2b0-12c1cd5985a5@linux.microsoft.com>
+Date: Thu, 10 Dec 2026 14:25:11 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,71 +53,216 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179689289465.2286038.11207316138524012386.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v5] net: mana: Avoid waiting on dead HWC after device
+ reset
+To: netdev-bot+sashiko@kernel.org
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, kotaranov@microsoft.com,
+ horms@kernel.org, ernis@linux.microsoft.com, gargaditya@linux.microsoft.com,
+ mawasthi@linux.microsoft.com, kees+treewide@kernel.org,
+ schakrabarti@linux.microsoft.com, leitao@debian.org,
+ linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261126093032.816436-1-sahilchandna@linux.microsoft.com>
+ <179577195250.3135.5489299451914207495@kernel.org>
+Content-Language: en-US
+From: Sahil Chandna <sahilchandna@linux.microsoft.com>
+In-Reply-To: <179577195250.3135.5489299451914207495@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The following commit has been merged into the perf/urgent branch of tip:
+On 27-11-2026 15:02, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 2 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] mana_dealloc_queues()
+>   (drivers/net/ethernet/microsoft/mana/mana_en.c) used to wait up to 120…
+> - [Medium] mana_dealloc_queues() sets hwc_dead only when
+>   mana_gd_dev_reset() returns 0.
+> 
+> --
+> 
+> net: mana: Avoid waiting on dead HWC after device reset
+> 
+> This patch drops the 120s sleep-based TX drain in mana_dealloc_queues().
+> It now polls each queue's CQ synchronously for about 300 ms and resets
+> the device if sends are still outstanding. A successful reset sets a new
+> hwc_dead flag, which makes mana_hwc_send_request() fail fast and skips
+> mana_fence_rqs() and the SHM teardown handshake.
+> 
+>> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+>> index 95bf153c3e1a8..cf0409704b08b 100644
+>> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+>> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> 
+> [ ... ]
+> 
+>> @@ -3802,31 +3813,83 @@ static int mana_dealloc_queues(struct net_device *ndev)
+>>  	 * to false, but it doesn't matter since mana_start_xmit() drops any
+>>  	 * new packets due to apc->port_is_up being false.
+>>  	 *
+>> -	 * Drain all the in-flight TX packets.
+>> -	 * A timeout of 120 seconds for all the queues is used.
+>> -	 * This will break the while loop when h/w is not responding.
+>> -	 * This value of 120 has been decided here considering max
+>> -	 * number of queues.
+>> +	 * Drain the in-flight TX completions for each queue. TX is already
+>> +	 * stopped, so pending_sends can no longer grow. For each queue,
+>> +	 * disable NAPI so it cannot run at the same time as this drain,
+>> +	 * then poll its CQ for up to 300 ms. If sends are still missing,
+>> +	 * the hardware is not responding: reset the device.
+> 
+> [ ... ]
+> 
+>> +				tx_cq->budget = 0;
+>> +				for (retry = 0; retry <= MANA_TX_DRAIN_RETRIES;
+>> +				     retry++) {
+>> +					do {
+>> +						tx_cq->work_done = 0;
+>> +						mana_poll_tx_cq(tx_cq);
+>> +					} while (tx_cq->work_done);
+>> +
+>> +					if (!atomic_read(&txq->pending_sends) ||
+>> +					    trigger_flr ||
+>> +					    READ_ONCE(hwc->hwc_dead))
+>> +						break;
+>> +					if (retry < MANA_TX_DRAIN_RETRIES)
+>> +						msleep(100);
+>>  				}
+> 
+> [Severity: Medium]
+> Is 300 ms long enough to decide that the hardware is unresponsive?
+> 
+> mana_dealloc_queues() runs on every mana_detach() path, not only on
+> unload or after a hang:
+> 
+>   - ndo_close
+>   - mana_change_mtu()
+>   - XDP install in mana_bpf.c
+>   - the ethtool channel, ring and priv-flag paths
+>   - mana_per_port_queue_reset_work_handler()
+> 
+> The driver itself expects TX to stall for seconds on working hardware:
+> 
+> mana_init_net_dev() {
+>     ...
+> 	/* Recommended timeout based on HW FPGA re-config scenario. */
+> 	ndev->watchdog_timeo = 15 * HZ;
+>     ...
+> }
+> 
+> Say a slow but working device still has completions outstanding 300 ms
+> after TX is stopped. An MTU change or ethtool -L would then go:
+> 
+> mana_detach()
+>   mana_dealloc_queues()
+>     mana_gd_dev_reset()   /* pcie_flr() on PCI, cdx_dev_reset() on CDX */
+>     WRITE_ONCE(hwc->hwc_dead, true)
+> mana_attach()
+>   -> fails with -ETIMEDOUT from mana_hwc_send_request()
+> 
+> The reset covers the whole function. Would the other vPorts and mana_ib
+> on the same gdma_context lose their HWC as well?
+> 
+> On PCI, recovery seems to depend on mana_gf_stats_work_handler() seeing
+> -ETIMEDOUT and calling mana_schedule_serv_work(gc,
+> GDMA_EQE_HWC_RESET_REQUEST). That runs a full suspend, 10 s sleep and
+> resume cycle, which also tears down RDMA.
+> 
+> mana_cdx_bus_ops has .dev_reset but no .schedule_serv_work, so
+> mana_schedule_serv_work() returns -EOPNOTSUPP there. Does that leave the
+> CDX netdev unusable until the device is unbound and rebound?
+> 
+> Nothing is logged in mana_dealloc_queues() when the reset succeeds. Also,
+> mana_need_log() now suppresses -ETIMEDOUT logging while hwc_dead is set.
+> Could these resets be hard to diagnose?
+> 
+> The commit message says the 300 ms "is not based on a hardware limit".
+> The commit being fixed, a7dfeda6fdec, picked 120 seconds as "more than
+> long enough for functional hardware to complete any sends".
+> 
+> This patch is tagged for stable. Could the commit message say that a
+> routine reconfiguration of one port can now reset the whole function?
+> 
+I am checking this internally before sending out a v6 addressing this.
+this has been established that since flr path can be called from
+multiple places some need a delay to drain CQ and verify pending_sends
+are indeed 0 before going to flr otherwise unnecessary causing FLR on a
+working device. I will address the comment in v6.
 
-Commit-ID:     c9ff120c9d6f2f38b029552bb24bd9d8158766bf
-Gitweb:        https://git.kernel.org/tip/c9ff120c9d6f2f38b029552bb24bd9d8158=
-766bf
-Author:        Jingyi Sun <1045704958@qq.com>
-AuthorDate:    Wed, 09 Dec 2026 20:56:28 +08:00
-Committer:     Peter Zijlstra <peterz@infradead.org>
-CommitterDate: Thu, 10 Dec 2026 09:30:02 +01:00
+> [ ... ]
+> 
+>> +		if (trigger_flr && !READ_ONCE(hwc->hwc_dead)) {
+>> +			/* Completions never arrived: the device is
+>> +			 * unresponsive, so reset it. Mark the HWC dead only
+>> +			 * if the reset succeeds, so that later HWC commands
+>> +			 * fail fast. If it fails, the device may still access
+>> +			 * memory, so the teardown commands are still posted
+>> +			 * and the first one waits the full hwc_timeout.
+>> +			 */
+>> +			err = mana_gd_dev_reset(gd->gdma_context);
+>> +			if (err) {
+>> +				netdev_err(ndev, "device reset failed %d with %d pkts pending in txq %u\n",
+>> +					   err, flr_pending, flr_txq_id);
+>> +			} else {
+>> +				WRITE_ONCE(hwc->hwc_dead, true);
+>>  			}
+>>  		}
+> 
+> [Severity: Medium]
+> Is it right to treat every non-zero return from mana_gd_dev_reset() as
+> meaning the device may not have been reset?
+> 
+> pcie_flr() can fail after the FLR has already been issued:
+> 
+> drivers/pci/pci.c:pcie_flr() {
+>     ...
+> 	pcie_capability_set_word(dev, PCI_EXP_DEVCTL, PCI_EXP_DEVCTL_BCR_FLR);
+>     ...
+> 	msleep(100);
+> 
+> 	ret = pci_dev_wait(dev, "FLR", PCIE_RESET_READY_POLL_MS);
+> done:
+> 	pci_dev_reset_iommu_done(dev);
+> 	return ret;
+> }
+> 
+> Only two failures happen before the reset starts: the -ENOTTY return
+> when pci_dev_config_accessible() is false, and a failing
+> pci_dev_reset_iommu_prepare().
+> 
+> If pci_dev_wait() times out, the function's state, including the HWC
+> queues, has already been reset, or the function is stuck in reset. In
+> that case hwc_dead stays false.
+> 
+> The driver will already have spent up to PCIE_RESET_READY_POLL_MS in
+> pci_dev_wait(). Would it then also:
+> 
+>   - post MANA_CONFIG_VPORT_RX and wait the full hwc_timeout
+>   - run mana_fence_rqs(), which sleeps 100 ms per RX queue on error
+>   - run mana_smc_teardown_hwc() from mana_hwc_destroy_channel()
+>     against a function that cannot answer
+> 
+> RTNL could then be held for well over 120 s. That is the hung-task
+> symptom this patch sets out to remove.
+> 
+> The commit message says "If the reset fails, the device may not have
+> been reset and may still access memory". Could the case where the FLR
+> was issued but the wait failed be told apart, or the device's reset
+> state be checked, so that this path also fails fast?
+> 
+I will address in commit message but the patch does not intend to change
+currently existing behaviour.
 
-perf: Avoid 32-bit truncation of pgoff_start in perf_mmap_aux()
-
-In perf_mmap_aux(), `pgoff_start` is a pgoff_t (32-bit unsigned long on
-32-bit architectures), while `aux_offset` is a 64-bit u64 read from
-rb->user_page->aux_offset:
-
-    if (aux_offset !=3D pgoff_start << PAGE_SHIFT)
-        return -EINVAL;
-
-On 32-bit kernels, mmap2() accepts a 32-bit page offset (up to 16 TiB
-with 4 KiB pages), so `pgoff_start << PAGE_SHIFT` truncates the upper
-PAGE_SHIFT bits before promoting to u64. As a result:
-
-1. A valid AUX mapping with aux_offset >=3D 4 GiB matching vma->vm_pgoff
-   is falsely rejected with -EINVAL.
-2. A mismatched mapping whose vma->vm_pgoff has non-zero upper bits
-   (e.g., pgoff_start =3D 0x100002 with aux_offset =3D 0x2000) wraps to
-   0x2000 and bypasses the offset check.
-
-Observed on QEMU ARM32 (multi_v7) with vma->vm_pgoff =3D 0x100002:
-perf_mmap_aux() returned -EINVAL for aux_offset =3D 0x100002000 and
-returned 0 for mismatched aux_offset =3D 0x2000. With the u64 cast,
-ARM32 returns 0 and -EINVAL respectively, matching ARM64.
-
-Cast `pgoff_start` to u64 before shifting by PAGE_SHIFT.
-
-Fixes: 45bfb2e50471 ("perf: Add AUX area to ring buffer for raw data streams")
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/tencent_40A131780634A296AB532F77305DD80A5B07@q=
-q.com
----
- kernel/events/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 365fe0e..0adb02f 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -7418,7 +7418,7 @@ static int perf_mmap_aux(struct vm_area_struct *vma, st=
-ruct perf_event *event,
- 	if (aux_offset < perf_data_size(rb) + PAGE_SIZE)
- 		return -EINVAL;
-=20
--	if (aux_offset !=3D pgoff_start << PAGE_SHIFT)
-+	if (aux_offset !=3D (u64)pgoff_start << PAGE_SHIFT)
- 		return -EINVAL;
-=20
- 	/* already mapped with a different offset */
+pw-bot: cr
