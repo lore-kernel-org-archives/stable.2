@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796876572;
-	b=zJxkzNiqnYP58QgcEc9uBD/dHkFunkpxrOh7O5oTAYjdw6Vn3VcVoU4t7Q/GDVC2WY2E
-	 azT+pmLELFUHWlmUpDUS6ei1YxGkWFXpL3WLsEkrcbfWVy3F+QJStTRw314KcyMTklf7V
-	 inzkLXNJvbLtjzLSnB0a5LeVvYNsxDzdc85k0rDdwQITq3qwXOEL0jFAEba4UfHcxr0wt
-	 ADrAfvEIWkinIQtWE1eZtzHm07ot9y+kPlFwY0s/L2+0rExj1qsxPIxVeqiGyv+q2wu+e
-	 CVErD4mH0MrRIhxscOZ3VG0y+N0IS73BnturU0FqIIxwyn4qEkLL3jsyRzK48T+q/VA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796876572;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BhEeROClMnoijsI5kXvO1nMYHsooUiLUEv5YyInjiO0=;
-	b=SpvL8EZh/rMMmd6IWfSpZ3NayMJMEPv2y0sM/VlHMo8+mmHoaV2+I+Bg+whnSwrwvLE6
-	 83zKHEscGWfwO4JkbK9LC3CLTOG754/HzvgxlgERksY/2alMi1fx7hgg9P27ke89ZD8LK
-	 fJUIPSjz7h2HS0fSs4Ha/nAH1q6pRVRuiuREyhGe7BrbGnnjGJ/kuJvddKcqhLGacr90u
-	 MLsKhvEKJ1ADTiboqCYxUgddEDE7iMS7bbLIACaXdGfWgp4JneltD6MrcEFUufLNKe5fx
-	 RIq8uB9R/j31q574Y5eNeBWtBd3bBS/pXUBspafdy4KPnWMI3/ubTquFYnDIq5GahlA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZFCXOlI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D8C606A31A;
-	Thu, 10 Dec 2026 04:22:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZFCXOlI
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796876572;
-	b=nGjGznwmVe7DG3wzdem4wqXXVOX9WwCvAW2fwBdn+8KD66FHS2ZSQTZDdLJsL52gPq4L
-	 IeVLQCRa8fUJgP6IO05YLWx1bBjDbE8gNp0r/JqNwWSaCx2wghc+raZZDq5JVOsYYHVgX
-	 NQPIJjBl4suLI3xSevlXgL6O7+NmaQ5aQPAx5xARx1hi7vwn7L9GqTqH7Mn//DsHHZi6w
-	 mJPSFoSyFbGUZolv6sLuf6umu3iGfR4it/kG5uQwzOmR7j+OACc9UiLEmbjIepKrX3hYb
-	 J5xCJmqBcSFIStegw9kQBvD1mI4q4A0kaIC2gWv9yk952ikf80kfabnEUG+iR3X6Vrg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796876572;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BhEeROClMnoijsI5kXvO1nMYHsooUiLUEv5YyInjiO0=;
-	b=fTzKZ/LSriY/DATZ+NTYUFbGl2Rx0cCk/Ltd/Nt7QpHwjM/Lkjsg1b+b98S35pNMrQqO
-	 pEjcCFkpVbDgk09e3Fwjj2vQ8rsmX8Vk7N/Vzc5aXIXm7MjNY2BJviiREbDfa01zngB6Z
-	 jS2pLI//hTaVPlb+Uz+b8DgQO4jD/4ElDFD+Tj/BWo27op8MNxL7l5o6kZWN4oCTWJIPi
-	 qOOEke/cKKTbOWa3bckLSVipjvvDtexXJoSYqSZw0H0nsLAz/lf5BaJU42ExcHP4yCEFI
-	 ciUDZiWEJ3OTuBnMYOIW/00SOGKIysS2ozFXpreN5oSLdP9RkB1Z5bUTcVHsTtnA85Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796876837;
+	b=WcLil9JqYx8qpJT8De0Q9fOKkV99mCxGYXTD+n/roMhWqpsCZR/Z/UfKbdvd53btgpJf
+	 B20FZReI932gZJTn5WlTxGKshasqNNc6N79mSsutAiPUCCi2oA3iIADqLt4APELbXny8u
+	 rk40rfFSX1xy4YP+TDuFDb866GrOyj8ZJPtgBSh1fw5oQ2QurAE3KAQoTy2kAQgG5SS0g
+	 vQ0LsYrmAgqSADhiKQv7pohQTOUoL+UY2lRai5mXRMOc5/FKVVCZjK0vILD5krv/knX/N
+	 yYE/MBYAOohB+SIkhAzIU/ODi7BqywHjWy1rWHKat4KICG0Bbh6jXKzEAkUXANqjM6g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796876837;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UIs3oW4Eeupb8K11d7v0tIZmKs0PtgOWPCNGeJxJF8Q=;
+	b=NBcHUcK8/68PdVCRe4pPLCwntEwQiQd+bCUFWTDgWij9tjMueEkMxYGTwkWnzxX5AJED
+	 WxzTCRfldjdq/12uFwMadAaxJiP+whfCeylxU2D9H0IaJUBoY3XPQg4Wh2Ny8h+cjfstg
+	 K0ni7afnHrlxAsA1FbA0rXzZoCEWFBu9oA+Hwlclhyk3rYW/Vj8Hp4NxCh2MDn2d+q0vZ
+	 2Gotc73azxYbnAkA/0+RZ0HCiQCIUu1gZGTBAypLzIzvgf79oJYDUHXhDjFlIUcpSTJzn
+	 XjoYy00ok/7+nC1BhBFPXJQK4ZZ2ZTfxgqZihy0UpLZ6mS67YEmb7FzwCHBRRta/MlQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SB1Tj6+S;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 650AC1F0092B;
-	Thu, 10 Dec 2026 04:22:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796876572;
-	bh=BhEeROClMnoijsI5kXvO1nMYHsooUiLUEv5YyInjiO0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=KZFCXOlI+ENXvT+Z1oe38WV+kwekldlMMJwe1hSeY+WriDZGYpBPsrjkAVNlq46wr
-	 qck2sW7BIhbHGmo1wYqOpliHJg6zWU2+L22CU8deGUkfLrN8Tos4MbisyLNPJul55O
-	 A6kWjSD1eTS+JVoNy/5u1Kg+gFornV3LBWhhaxWCRZl5QmVa17+UI8dl63bWiYbaNp
-	 JtkNU7x2d6BOZA3EyOpdsDdCfglxfhRLzyv/LIOzCuStV218KYI3QEATmkcP0ict6F
-	 nb0XbDXZYnjNzG76L3hPcqj2woZDBeYY1CAKezBFWsshXTGb8CjtRH3vuBQ+vBjT79
-	 C1xKvpkWUR4Dw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BD02D51D8E;
-	Thu, 10 Dec 2026 04:22:50 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 11:22:50 +0700
-Subject: [PATCH v2] ceph: do not copy unset bytes into snapshot file
- handles
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 105F0606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 04:27:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 105F0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SB1Tj6+S
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3874cf36e63so358440eec.0
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 20:27:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796876836; x=1797481636; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UIs3oW4Eeupb8K11d7v0tIZmKs0PtgOWPCNGeJxJF8Q=;
+        b=SB1Tj6+SmbEpHPHz4iUZlCqOv/CTQ/29Vy9hUzIhz502nmDfn+ULZl4kLaLoGSafwv
+         yQgPC9/qxIMrcw8pNWmkQloykLf0FhGu7OKUe8+QoU5/LgcdCoiuHxAD4BYz+Zv5+S6/
+         sOdC3yoJbZdMWJ1bvhFv98GaDPgd8AsLyrtOvX0l4kkyNTpPWLkUYe1wTZaZnUuMOsLT
+         Xdn6EIz8iz4nhyYycNUKFyg16oaqGGHspkpSXjnBqKRUh9E5fIGHbdaSgYnmk4slxhqK
+         TBmqGplFQvv+PuncenH9Mph9rpNr39ScznWKdetEQm1hpzhDTE5DIZa1HsUaCCUo8dtl
+         1Gcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796876836; x=1797481636;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UIs3oW4Eeupb8K11d7v0tIZmKs0PtgOWPCNGeJxJF8Q=;
+        b=BBoxkR3PPn+ioutliS5KwktEKtiheuCzzG/N6RC72mkJri+cFHCWTaUZFhgRhftiIL
+         zFa9H5JKoDN37oMLpbOezz1ZdM8jhsiRb/wyZyT06fWashcFuNUMFfrXhiJ0t10iIYdI
+         0YbBW12E6zIRz7e7R5f08pdtJ08c/9bT8x2Tx/gbHLv4iIGdVLmLZWZVHSdoiMtisa5z
+         H1z4ghOCbbfyFBmZepxvfGLyhwuA/XtdAhd0YP/z39BNBpu7q8H7kzkFFoKuNWrsSyrI
+         6JH2xptRMEOPMiDks4ShFfJ4rX5bV1Q8CBB/3OqVOFeerswXCsMobY0/bWdgU24KjlRs
+         3swQ==
+X-Forwarded-Encrypted: i=1; AL+hErH68DFYaPmO4yKVBs6KATfpIyE4+ttyaXnXUqNLsB6Jt/Y5eO+deC/GjBj5IvIeZLlVY1OJAu8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZDe0nHV326Z7Ysrp6+U+AX1KSsRoHt9dSJBktFbJ+woyeDdsj
+	Ej/i1JlgCH57ptwLaZikJk6Tx7YRKYhLz9G+QUsqMdxii34D3QfcGJFp
+X-Gm-Gg: AZFdTZcDit2duvdQ/rVm5onxtHj47NAr5I1gLmCZaOfGe/+21I+dhR41FRcOAYivVj1
+	Eck22JAx0d5b3d2HsWnMpL2qBP9Oa9wjY3PiyMZ9ZT7IpOpQQpzmtxCklxjem/70YcAczDAbDm1
+	DiLKbPsR8Ghmct1POzwIh9cPQ945krr5XNYZ7BbOplhB69VIzojqRx3/AxiEXUPtKEq/xqyI/rP
+	xl+YEFTieK62fAU2D8ja4VYV1Vp18n2zdQrhuP9wQrFwuUneEQojpFSBWa/RWS6mpELpCsACj/Y
+	CRB+PV3oVoV1W2Le52EuaLfKAzbDfo7CKzy4/mPX/WuCMKWjl1/XZczY6qNVqyVQDRIXYD1uQxM
+	mjAGtsNtOGpwnhxu8d93PPRHE/DxgO3/W/1uUuNR7wL5LPi0y8hBvI8iycwSC3u39i095+OpHhS
+	aqr/y19U9gDoEee4ApU35nTKd7TF/qS1Hlsb+FJAaJwW/LY0O6vNiRHCc3hj4sO9tXawjVg5LMo
+	TzZRlIV1h37rPAXKzN5X7n7CZhzZ0Vda/Pxk/fDh8x4vyfFet3GX3pBWljCC+7YLFdJBi/4mymp
+	BvomYGAR+8Wloxktq6mbo8vpaW2rRuqgnAtuymZoNh0xnaMmuB0c0AmXiQyd9wKKx+6lpojfXiM
+	KeCGo3FNBRQ8Zw4ao2z9Slya4gOZUp+ondDo2YcfeBeNr7OX4AmJ7HclhJ3gVhIRvxXAP5yY/OC
+	EYNw==
+X-Received: by 2002:a05:693c:6399:20b0:387:51ce:d2df with SMTP id 5a478bee46e88-389bc3aef55mr4414544eec.26.1796876836007;
+        Wed, 09 Dec 2026 20:27:16 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e35])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389be5382fcsm13015162eec.0.2026.12.09.20.27.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 20:27:15 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Jiang Liu <gerry@linux.alibaba.com>
+Cc: amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] drm/amdgpu: post the card after the S3 suspend abort reset on soc15
+Date: Wed,  9 Dec 2026 20:27:08 -0800
+Message-ID: <20261210042709.270006-2-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210042709.270006-1-rosenp@gmail.com>
+References: <20261210042709.270006-1-rosenp@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,140 +105,112 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-kbug-l033-v2-1-e3d4fa4c8310@gmail.com>
-X-B4-Tracking: v=1; b=H4sIABkpGmsC/22Nyw6CMBAAf4Xs2Zq2SDGe+A/DgaULrPIwLRAN6
- b9b8OpxksnMBp4ck4dbsoGjlT1PYwR9SqDuqrElwTYyaKmN0tKIJy6t6GWaCnnB/Koxa1KNEP2
- Xo4bfR+te/tgv+KB63gO70bGfJ/c5ZqvavX/dVQklpMoJDZrG2qxoh4r7cz0NUIYQvlvO0rK0A
- AAA
-X-Change-ID: 20261206-kbug-l033-04b782b5f32b
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Xiubo Li <xiubo.li@clyso.com>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>, "Yan, Zheng" <zyan@redhat.com>, 
- ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796876570; l=4175;
- i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
- bh=MBzo2wcXreZrZzMclAih3KDwaRg5Ofw9EEcNwbP3UcI=;
- b=DJ/KIDxRcjbWt5P62i9hlSSjq2r+xQqjQffP+6FJ8VhL0/Wsm1xdhBr1jozIeR6eN+hDJbNZF
- 0IDq1+CZ8h/BneMMI/fsU4Pi5l/LGtjMJhDOXOt11sZpLpJFujf3Dlr
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
- auth_id=1820
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+When an S3 suspend is aborted, or run as a pm_test, the GPU keeps its
+power. amdgpu_device_resume() then finds the card posted and skips
+amdgpu_device_asic_init(), and soc15_common_resume() resets the ASIC
+afterwards. Nothing posts the card again after the reset, so the IP
+blocks come up on an unposted card. Since the reset was enabled for
+dGPUs, a Radeon VII (Vega 20, MODE1 reset) shows a white screen with
+flickering lines on every output after
 
-ceph_encode_snapfh() has no parent to store for the .snap directory
-and for a snapshot's top directory. In that case it does
+  echo devices > /sys/power/pm_test; echo mem > /sys/power/state
 
-	sfh->parent_ino = sfh->ino;
+Post the card after a MODE1, BACO or PCI reset, as the GPU reset path
+does after a full reset. A MODE2 reset keeps the post, original Raven
+skips the reset and an SR-IOV VF never posts, so leave those alone.
 
-but sfh->ino is only set a few lines later. So parent_ino gets
-whatever was in the caller's buffer.
+The UVD rings still report "Fence fallback timer expired" on this path.
 
-fanotify allocates its buffer for this 28-byte handle with kmalloc()
-and does not clear it. A FAN_REPORT_FID event for such a directory
-then carries 8 bytes of old kernel memory in parent_ino and copies
-them to user space. An unprivileged user can read them with an inode
-mark on a directory they can open. The handle in the event also does
-not match the one name_to_handle_at() returns for the same directory.
-
-Clear the whole handle after the length check and set only the
-fields that apply, so parent_ino and hash are 0 when there is no
-parent. name_to_handle_at(), overlayfs, NFSv3 LOOKUP and NFSv4
-READDIR encode into a zeroed buffer, so they have always got 0
-here. overlayfs keeps such handles on disk and compares them byte
-for byte.
-
-This changes the handle that NFSv4 LOOKUP returns for these two
-directories. nfsd builds that handle over the parent's, which
-starts with the same inode number, so parent_ino held the
-directory's own inode number there. After a server update, a Linux
-client gets a different handle from its next LOOKUP, drops the
-dentry and detaches any mount on it, once. No value avoids this
-for every caller. Clients also see both values already: READDIR on
-.snap returns 0 for a snapshot's top directory, so "ls -l" there
-detaches a mount on that directory today. With 0 from both calls
-that stops.
-
-The decoder is not changed. It does not use parent_ino for the
-.snap directory. For a snapshot's top directory it sends the same
-lookup to the MDS for 0 and for the directory's own inode number.
-
-Found by an automated code-checking tool.
-
-Fixes: 570df4e9c23f ("ceph: snapshot nfs re-export")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Fixes: 38e8ca3e4b6d ("amdgpu/soc15: enable asic reset for dGPU in case of suspend abort")
+Cc: stable@vger.kernel.org # 6.15+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
-Changes in v2:
-- Zero the whole handle after the length check and describe the NFSv4 handle change (Alex Markuze); test over NFS
-- v1: https://lore.kernel.org/all/20261206-kbug-l033-v1-1-017eb6b6fdd5@gmail.com/
+ drivers/gpu/drm/amd/amdgpu/amdgpu.h        |  1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |  2 +-
+ drivers/gpu/drm/amd/amdgpu/soc15.c         | 37 +++++++++++++++++++++-
+ 3 files changed, 38 insertions(+), 2 deletions(-)
 
-Tested on ceph-client master (a407f9961902) with and without this
-patch (x86_64, QEMU), CephFS from a one-node Ceph 19.2.3 cluster,
-exported by nfsd in the same VM.
-Without the patch: FAN_REPORT_FID events for d/.snap and d/.snap/s1
-carry leftover heap bytes in parent_ino, also for uid 1000 with an
-inode mark on d/.snap. An NFSv4.2 client gets parent_ino == ino
-from LOOKUP for both, and 0 for d/.snap/s1 after READDIR on d/.snap.
-"ls -l d/.snap" then detaches a bind mount on d/.snap/s1. NFSv3
-LOOKUP returns 0.
-With the patch: parent_ino is 0 in all of these, the fanotify
-handle equals the one from name_to_handle_at(), and the bind mount
-stays.
-A client that stays mounted across a server update was not tested.
-
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
-
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1): fs/ceph/export.o; no new
-  warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- fs/ceph/export.c | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
-
-diff --git a/fs/ceph/export.c b/fs/ceph/export.c
-index 1466c46f0691..7f0099280b43 100644
---- a/fs/ceph/export.c
-+++ b/fs/ceph/export.c
-@@ -57,6 +57,8 @@ static int ceph_encode_snapfh(struct inode *inode, u32 *rawfh, int *max_len,
- 		goto out;
- 	}
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+index 1ef0d1ef8c18..9cf56877d924 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+@@ -1210,6 +1210,7 @@ int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
+ void amdgpu_device_pci_config_reset(struct amdgpu_device *adev);
+ int amdgpu_device_pci_reset(struct amdgpu_device *adev);
+ bool amdgpu_device_need_post(struct amdgpu_device *adev);
++int amdgpu_device_asic_init(struct amdgpu_device *adev);
+ bool amdgpu_device_seamless_boot_supported(struct amdgpu_device *adev);
+ bool amdgpu_device_should_use_aspm(struct amdgpu_device *adev);
  
-+	memset(sfh, 0, sizeof(*sfh));
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+index b12da3d50be9..e208346efada 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -966,7 +966,7 @@ static uint32_t amdgpu_device_get_vbios_flags(struct amdgpu_device *adev)
+  *
+  * Does any asic specific work and then calls atom asic init.
+  */
+-static int amdgpu_device_asic_init(struct amdgpu_device *adev)
++int amdgpu_device_asic_init(struct amdgpu_device *adev)
+ {
+ 	uint32_t flags;
+ 	bool optional;
+diff --git a/drivers/gpu/drm/amd/amdgpu/soc15.c b/drivers/gpu/drm/amd/amdgpu/soc15.c
+index b2024d05aa5f..f1916a15a3c9 100644
+--- a/drivers/gpu/drm/amd/amdgpu/soc15.c
++++ b/drivers/gpu/drm/amd/amdgpu/soc15.c
+@@ -1313,13 +1313,48 @@ static int soc15_common_suspend(struct amdgpu_ip_block *ip_block)
+ 	return soc15_common_hw_fini(ip_block);
+ }
+ 
++/*
++ * Whether the reset on an aborted suspend undoes the vbios post. A MODE2
++ * reset keeps it, original Raven skips the reset and a VF never posts.
++ */
++static bool soc15_reset_needs_post(struct amdgpu_device *adev)
++{
++	if (amdgpu_sriov_vf(adev))
++		return false;
 +
- 	ret =  -EINVAL;
- 	if (snapid != CEPH_SNAPDIR) {
- 		struct inode *dir;
-@@ -75,12 +77,8 @@ static int ceph_encode_snapfh(struct inode *inode, u32 *rawfh, int *max_len,
- 		dput(dentry);
++	switch (soc15_asic_reset_method(adev)) {
++	case AMD_RESET_METHOD_MODE1:
++	case AMD_RESET_METHOD_BACO:
++	case AMD_RESET_METHOD_PCI:
++		return true;
++	default:
++		return false;
++	}
++}
++
+ static int soc15_common_resume(struct amdgpu_ip_block *ip_block)
+ {
+ 	struct amdgpu_device *adev = ip_block->adev;
++	bool need_post;
++	int r;
+ 
+ 	if (soc15_need_reset_on_resume(adev)) {
+ 		dev_info(adev->dev, "S3 suspend abort case, let's reset ASIC.\n");
+-		soc15_asic_reset(adev);
++		need_post = soc15_reset_needs_post(adev);
++		r = soc15_asic_reset(adev);
++		if (r) {
++			dev_err(adev->dev, "ASIC reset failed (%d)\n", r);
++		} else if (need_post) {
++			/*
++			 * amdgpu_device_resume() decided whether to post the
++			 * card before this reset, and the card had kept power,
++			 * so it did not. A full reset undoes the vbios init:
++			 * post again, as the GPU reset path does after one.
++			 */
++			r = amdgpu_device_asic_init(adev);
++			if (r)
++				dev_err(adev->dev, "asic init failed (%d)\n", r);
++		}
  	}
- 
--	if (no_parent) {
--		if (!S_ISDIR(inode->i_mode))
--			goto out;
--		sfh->parent_ino = sfh->ino;
--		sfh->hash = 0;
--	}
-+	if (no_parent && !S_ISDIR(inode->i_mode))
-+		goto out;
- 	sfh->ino = ceph_ino(inode);
- 	sfh->snapid = snapid;
- 
-
----
-base-commit: a407f99619029b76548774af1006319f810bb345
-change-id: 20261206-kbug-l033-04b782b5f32b
-
-Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
-
+ 	return soc15_common_hw_init(ip_block);
+ }
+-- 
+2.56.1
 
