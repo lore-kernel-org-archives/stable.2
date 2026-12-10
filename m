@@ -1,47 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907214;
-	b=y3h2cG/SkkX3NUJgQMyzvIOeAdVc33FWTDYKO2XBWQigOdkK62fFygRE9ewf62wDAuKp
-	 ON/Gf9fY5A1oOblLbwEWnLbKEGI5R2z4p3/CvOaH1k372txwyQWc8s+Z12zMp9GQN4krr
-	 criWs9Syj43me1nhVVUhpbT/2trFbsp1QWhxzALP9qDDXJAQ5Luuur0/khNse6dNoljDI
-	 lb+CURGcFLEsqITjzZRbTL0zL7+Hz6UpY/Njlr/L1c1F4Pim6PmTXm6BfiXaV3rDtbNBa
-	 0qEFd4rOwJOOd+jV0a+dzKmzDXV+cVjzDR1CHQ9jqJW01Iir5xiVycdzGvzKSp/rKyw==
+	t=1796907287;
+	b=Yd7tukg7QRrOuAY1WF3H/l/sbLGH3UQigf5j4Q+4zRPFRc9LyVScz+fLFZolNzzTpsUW
+	 w4dJSuYFBtvYwVFP7dxW930uNpj7moLUm2/MWpkVGVs/az/W2LZT8rIrPOWiW173Q1JXs
+	 lNoBPKz35JeTi0FSnkzE0HGAkRb0brBTIyyfPY5OH+BsJsl2KTsFtopPFaRZOkPqKeoMA
+	 1h8/u5wBT3hUSn3AvLUguxmWoRqAKw6cTgvW3tWBNFjH6blDmnnhD2ewKqAZi2qccuJgA
+	 Wi+uTT37Ogt7JCXWYS5lH/K8QgKSB/TSiT76c3qFKqFiTurZM76V8fm3rtlZxXIuL7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907214;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=otx7Zf0Wc0S1Lima6KGkD69ep9k3nxtyNHFYVEwFgWA=;
-	b=s6uFhx9HUpJpDHZTcRm454ZTJhn7kmAlR+54VGtbs+7q7o/UVVH6nB7vQq8sF7e++BDY
-	 gcR6CJAO+SOn+Vtkl/D3jila90CDLOfnOKAxmkO1+yo/UlV7lJCd1t/9H2vQo1b9VmTtw
-	 MhqpLkEyhd4FUr/8cN6nccjREHD5j5oe8EOQmrHV90tE+sF1dLLPdwfwc2Hxby+UuqKQJ
-	 qB799wcaTou7uzMYg85WOncTujJ706lYkxSl9EztnyGZvYJIvHwV1LasDq6oXrmFpr6V+
-	 Ash9dC/Ay01a3Cz26LmrkwrGacIuWb8FVPAEwW+0JZkvacV63gEtJJOECXv3iU4FI8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907287;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=dx0KNylxllDxD9rzfKFCCAgbQLN49+LWlRT186X/FG8=;
+	b=RfTwVtHytqkMLUsOREAU2Is4kEeDg8ZUiJ+dHuXq2+IaPj1wbE2F0awMGw93B+uU1Ycd
+	 TJ2yl1tdK30CeDjcze5ZhHgs+ZRNF6GQkRJe34KexgbrgeUK5KzmL3BWnM2d0UFgaxMab
+	 AOhlfwwFWKz4/JJ/L2tUjQwx5KuRU7mg0wIH7OFn0sbyOYBF21mxVi3UF0b7jTE1oZAzT
+	 ycfhPs3HYmc8hncI6f6mzqjieUDlnIHYHlTdkkSwAJ3kfPT/ntLkZo4OmjynebFtxVHu4
+	 PQWgtmYtSv1XdLkyWF59xXlBwsWmK1ALQYXvreuc559q9pChSYcBYe2JcRikPlHUOtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VVqC0Lqz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SwFqjqBK;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A3F9606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 12:53:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3768606A31A;
+	Thu, 10 Dec 2026 12:54:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3768606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VVqC0Lqz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7299C1F0092B;
-	Thu, 10 Dec 2026 12:53:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796907214;
-	bh=otx7Zf0Wc0S1Lima6KGkD69ep9k3nxtyNHFYVEwFgWA=;
-	h=Subject:To:Cc:From:Date;
-	b=VVqC0LqzkGdN0Moh32qcI90BgciI2gNTd4TGGy1lfi9CH8kiEpfHbNhCIDPTF4NoD
-	 OXefKrYLAkANwKZhC/Y8RYuNOgabx+3zADcR83emyCuiXBB1D0cnHCrx1eyUwbF+lj
-	 FdwKMzAkyWwqktZ6NYTQVIkKRk/zXtZ1XDFpduEU=
-Subject: FAILED: patch "[PATCH] usb: typec: ucsi: acpi: Add DMI quirk for Dell XPS platforms" failed to apply to 6.6-stable tree
-To: heikki.krogerus@linux.intel.com,gregkh@linuxfoundation.org,manuel.knitza@googlemail.com,stable@kernel.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 13:53:18 +0100
-Message-ID: <2026121017-goofiness-astound-602e@gregkh>
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SwFqjqBK
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7076d4375;
+	Thu, 10 Dec 2026 20:54:39 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH] media: qcom: camss: set vdev drvdata before registering it
+Date: Thu, 10 Dec 2026 20:54:37 +0800
+Message-ID: <20261210125438.1009023-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,114 +57,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26005262e03a1kunmb00037a493bae
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHUxJVklKSEhLSBhPSE9NSFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=SwFqjqBKd2xDC2j5Fm/0wlkOGCdQOv42COpFuavVZxNch5iOCVluNMs8ijEZbtLGKdpW195kXJ0EkdJhCOvnZ4LLk2qFRNfS3meqI4b0FkBWryqORRbvN6hlVX7x6RewxcFm+i0ns68fu71Dd+vKMp1dUjG//X2Uan1KBVNFBCU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=dx0KNylxllDxD9rzfKFCCAgbQLN49+LWlRT186X/FG8=;
+	h=date:mime-version:subject:message-id:from;
 
+msm_video_register() publishes the video device node with
+video_register_device() and only afterwards assigns the driver data
+with video_set_drvdata().  As soon as video_register_device() sets
+V4L2_FL_REGISTERED, the character device is openable and
+__video_do_ioctl() lets ioctls through to the driver callbacks, but
+video_drvdata() still returns NULL until video_set_drvdata() runs.
+An ioctl(VIDIOC_ENUM_FMT) arriving in that window reaches
+video_enum_fmt(), which dereferences video_drvdata(file) unconditionally
+and reads video->type on a NULL pointer, crashing the kernel with a
+NULL pointer dereference:
 
-The patch below does not apply to the 6.6-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+  BUG: KASAN: null-ptr-deref in video_enum_fmt+0x5f/0x280 [qcom_camss]
+  Read of size 4 at addr 00000000000009f0 by task v4lpoke/88
+  Call Trace:
+   video_enum_fmt+0x5f/0x280 [qcom_camss]
+   v4l_enum_fmt+0x115/0x22d0
+   __video_do_ioctl+0x317/0x650
+   video_usercopy+0x3a2/0xa00
+   v4l2_ioctl+0xd6/0xf0
+   __x64_sys_ioctl+0xc6/0x110
+   do_syscall_64+0x116/0x5f0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-To reproduce the conflict and resubmit, you may use the following commands:
+Move video_set_drvdata() before video_register_device().  The vdev
+pointer and the video struct are already fully set up at that point,
+and video_set_drvdata() only writes dev.driver_data of the zeroed,
+not-yet-registered device, which device_initialize() does not clear.
+This matches the ordering used by other V4L2 drivers, e.g. vivid.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
-git checkout FETCH_HEAD
-git cherry-pick -x b0baaf6cbb16bc773d0c76916aac17c44a6cd557
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121017-goofiness-astound-602e@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+Fixes: 0ac2586c410f ("media: camss: Add files which handle the video device nodes")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/media/platform/qcom/camss/camss-video.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Possible dependencies:
+Tested on a v7.3 KASAN + LOCKDEP x86_64 test kernel (driver built via
+COMPILE_TEST, probe driven to the registration point by a stub platform
+device): with the unpatched driver, an ioctl(VIDIOC_ENUM_FMT) issued
+inside the registration window crashes the kernel 3/3 runs; with this
+patch, the same ioctl in the same window returns 0 and nothing crashes.
+The window was widened to 3 s by a kretprobe on
+__video_register_device(); it is a few instructions long in an
+unmodified kernel.  On master b83b037f934ea2bc only git am (clean) and
+checkpatch --strict (clean) were run; the touched file is byte-identical
+(blob 0852eb6f1315) on current master e844957d87c06463 and on v7.3.8.
+A reproducer package is available privately.
 
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From b0baaf6cbb16bc773d0c76916aac17c44a6cd557 Mon Sep 17 00:00:00 2001
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Date: Fri, 11 Sep 2026 15:28:50 +0200
-Subject: [PATCH] usb: typec: ucsi: acpi: Add DMI quirk for Dell XPS platforms
-
-On Dell XPS systems, the UCSI firmware incorrectly reports duplicate
-or extra DisplayPort and Thunderbolt alternate mode entries with
-conflicting and malformed VDOs when querying alternate mode details.
-This causes the kernel to retain an invalid VDO descriptor, breaking
-DisplayPort Alternate Mode functionality during hotplug events.
-
-Work around this issue by clearing the UCSI_CAP_ALT_MODE_DETAILS
-feature flag in a DMI quirk matching Dell XPS platforms so that the
-driver does not attempt to register alternate modes on these systems.
-
-Reported-by: Manuel Knitza <manuel.knitza@googlemail.com>
-Cc: stable <stable@kernel.org>
-Closes: https://lore.kernel.org/linux-usb/CAMRbua4xZfsQ0FXsrfq=SCbyZa1n=Aw5UrD3bEaU41d+J3KmXw@mail.gmail.com/
-Signed-off-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Tested-by: Manuel Knitza <manuel.knitza@googlemail.com>
-Link: https://patch.msgid.link/20260911132850.1580669-1-heikki.krogerus@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
-diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
-index aae358f23268..9c14f93a9340 100644
---- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-+++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-@@ -216,6 +216,39 @@ static const struct ucsi_operations ucsi_gram_ops = {
- 	.async_control = ucsi_acpi_async_control
- };
+diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
+index 0852eb6f1315..22c03be7849c 100644
+--- a/drivers/media/platform/qcom/camss/camss-video.c
++++ b/drivers/media/platform/qcom/camss/camss-video.c
+@@ -739,6 +739,7 @@ int msm_video_register(struct camss_video *video, struct v4l2_device *v4l2_dev,
+ 	vdev->queue = &video->vb2_q;
+ 	vdev->lock = &video->lock;
+ 	strscpy(vdev->name, name, sizeof(vdev->name));
++	video_set_drvdata(vdev, video);
  
-+static int ucsi_dell_sync_control(struct ucsi *ucsi, u64 command, u32 *cci,
-+				  void *val, size_t len, void *msg_out,
-+				  size_t msg_out_size)
-+{
-+	int ret;
-+
-+	ret = ucsi_sync_control_common(ucsi, command, cci, val, len,
-+				       msg_out, msg_out_size);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (UCSI_COMMAND(command) == UCSI_GET_CAPABILITY && val) {
-+		struct ucsi_capability *cap = val;
-+
-+		if (cap->features & UCSI_CAP_ALT_MODE_DETAILS) {
-+			dev_warn(ucsi->dev,
-+				 "Firmware bug: broken altmode details reporting, disabling\n");
-+			cap->features &= ~UCSI_CAP_ALT_MODE_DETAILS;
-+		}
-+	}
-+
-+	return ret;
-+}
-+
-+static const struct ucsi_operations ucsi_dell_ops = {
-+	.read_version = ucsi_acpi_read_version,
-+	.read_cci = ucsi_acpi_read_cci,
-+	.poll_cci = ucsi_acpi_poll_cci,
-+	.read_message_in = ucsi_acpi_read_message_in,
-+	.sync_control = ucsi_dell_sync_control,
-+	.async_control = ucsi_acpi_async_control
-+};
-+
- static const struct dmi_system_id ucsi_acpi_quirks[] = {
- 	{
- 		.matches = {
-@@ -239,6 +272,14 @@ static const struct dmi_system_id ucsi_acpi_quirks[] = {
- 		},
- 		.driver_data = (void *)&ucsi_gram_ops,
- 	},
-+	{
-+		.ident = "Dell XPS",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "XPS"),
-+		},
-+		.driver_data = (void *)&ucsi_dell_ops,
-+	},
- 	{ }
- };
+ 	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
+ 	if (ret < 0) {
+@@ -747,7 +748,6 @@ int msm_video_register(struct camss_video *video, struct v4l2_device *v4l2_dev,
+ 		goto error_video_register;
+ 	}
  
-
+-	video_set_drvdata(vdev, video);
+ 	atomic_inc(&video->camss->ref_count);
+ 
+ 	return 0;
+-- 
+2.43.0
