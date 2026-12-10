@@ -1,87 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920985;
-	b=iZy6TtqSRG/7GEZgcDKWTelskVXyyzbcAOqIOqUVbaGusypPsjSqqzl0SUCUbP5SFWbE
-	 WSr7hTBuS+ckKgoV+rOk/8K5L0vnC2kBwCRrstY/CIVszcd7wXnj8ZZ8fEpBp85Tng98D
-	 BIavy1AM1EvP+PCy2fH+NtcWXbICbdGp8dzmZvEpIYkHg8F6JdHoL2BmPDaxO2jm3pxqM
-	 Sn3kNYlNZMhQE2gaPEmTrp/C+IHEzMsmBiXupYBGbB2dCbaQi8d1nBomxwIcmiSuGDvxu
-	 FWsTEXCF4lT74HS+KzOXWHpSYw4gIHCHEwsPL+jZfkdTvXgTTtmAM/1bpW3feFo+i4A==
+	t=1796921129;
+	b=qr9+d9RZ5q9borkLzUPn6Wy2NlvKcNfrVFGXR8m/ihSzl640en9X8bSzHEQeNnpV6xRd
+	 +mOfM88C0DuaUZgk2H4iwPCVePMmPt5a3cSbVFUjmP4D/EWM2/C7arMa/BGeEMguYVhym
+	 btGA3AK9OlgWXJpo993udxZSafV9gxpBTRA+qYDafYFVRkXbmH9oH5fL+0zkZnwDzTWsN
+	 Bans1yEL5l4nKxzUK+Tsi3ZLEKy9FCqi1p2vroSoLjCmlJWB1xIPZ2C5APR5MM2ohUnnf
+	 TbwKg2sm9sdCpAnxX076X0bgdaMsfTW0GigcZu9E/CktTf/K9vGmcyvmT+w10/4LMRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921129;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=TbO9Fp+KsZ/fE7ub9eSTNtkeN3yOYZ5JEc1LT+gJDLk=;
-	b=uyS1MPwapzs3NAkvo4DB9YtrFSC4TyCN5+2WCRYLfmFf6bpWrnQkwYaCC6rc0lGUV2qE
-	 dII/PmM2lSep5wbnDZPNA64LUBfLZ1/uccaMhvDIr8se1Ykb2MguqCH/E1KvBSoyctE2c
-	 csjUAH8K++Y6pUM5EGinvEfroEuBygW1x/bUOHK/SGfYGvje9h7OMBMtD/9SgKdVxmuL+
-	 oVNTYYQnI+upq7HlelXEiIAaH2dAp6pU0zp6CiEQ5z8hihyYD3EN3pnW5CIol54hyDA5h
-	 2rLgMSsknRDtaIJnDdupO1kyT8qRFHzYClGyAVCLrfa75ppgdtotplPMMHorLgXKjqA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BB4M9hooN85teZtObWnHyKp+JILYcAlhLU5tumpzvOY=;
+	b=cVDqrZ2h/HmRHGmNNDFXQXotkVY1CyII6f+9Zvv2mgYqty/r5bvNvKHJDDANLX4bFUa9
+	 X63ZR49nkSnFOhm64nK7+hiKA9Q0PLAXtBxwIsLJK6cOqY40uP3YFnMFibewapERkvbBu
+	 Gvc+bxt4R0U3UlsfT0vwB/mGE7rL8K0IqBsSwsyN+ebQRH3XXoLJ0Qxpi6dABCGry1ons
+	 v3/yPcBBLrbZv+QpYeURBeGscAIrcU5YC5LKuSpj6Ze3F3yyllzMQEIvVHzg39+qn3oaz
+	 E5Z7jPuGuAyMr8/hhaX6aEB7syKiOrq7oCaaer87sBPiyAluHQtm+kUvGwPPJ+zfXuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gouu0EDa;
-	arc=none smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CXiDHOKi;
+	arc=none smtp.remote-ip=209.85.160.42
+Received: from mail-oa1-f42.google.com (mail-oa1-f42.google.com [209.85.160.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B77606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:43:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9B77606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A4A6606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:45:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A4A6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gouu0EDa
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67c24619b19so2150700d50.2
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:43:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CXiDHOKi
+Received: by mail-oa1-f42.google.com with SMTP id 586e51a60fabf-4b5138f0991so590724fac.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:45:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796920984; x=1797525784; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796921127; x=1797525927; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TbO9Fp+KsZ/fE7ub9eSTNtkeN3yOYZ5JEc1LT+gJDLk=;
-        b=gouu0EDapSYl7/JhmoewcOerCV6pju0jGs2oUL3gX6yykUiZZ8o1IN49DO1EbgERTB
-         nHOxkM2tppVpUUq/AKVbrV6eVvct4Ex/pRo5f3Viyj4SoCEbR4imaNFuuW0gzivbSli7
-         EBde701hLZL9ZhcRZNXXCsgYjalVasZvrKgALu3i3ScZE8NFmVJS80YDAIzsRhCd9c3F
-         Wlc06aKz3Qp3FhShJY469DXz4SBY43QCTKX0MZqk8AQ2HPLkBgX/9E//bwqPM+sUDZxH
-         3TTNgS+LYv+BhO9qb6109mS+dMwc1rn+B457HKgIWBe/RgZNVCV4OLejlqInKDpa8Fdm
-         xGpQ==
+        bh=BB4M9hooN85teZtObWnHyKp+JILYcAlhLU5tumpzvOY=;
+        b=CXiDHOKiuHHBUfELYZzLTvUlz0wezuwzm5n2WMv5+L4bqTWMfJ+0m21atJiBQNloqm
+         o5Zz4dBXEG0kKJYv12wjCZSi3G7/ecCbtomDFVqoexlpRdrWxfmVdufRoXnJuOi2Edyj
+         FWUGzb39Em6U+itt4SQoBJsVQK4QKM8EmvnrJDnqXksoWnB8cHGbn9/V1DBd1jn7EUjn
+         WKho6mcLm3yOU6HGZt4IOCTSggskVpzn3PBMX4L2gxZ7Mvdwfixizl1XMmiUtDTG2V06
+         jbqcbOCpeFOGaFK40rPeR1AxeHp2hu9cO4EXswGZdhNl/RDw6cJZtdtLB/JLnFuJuyhu
+         rfIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796920984; x=1797525784;
+        d=1e100.net; s=20260707; t=1796921127; x=1797525927;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TbO9Fp+KsZ/fE7ub9eSTNtkeN3yOYZ5JEc1LT+gJDLk=;
-        b=0/i96v0612XJk5nouN77hjdontMdC4kNUY044dshZi8Y7nwKDTpZ/O0pofEoqz3H0k
-         0KXkT/KX5BtqQNdHloLVV0sMO5oyfGYBq0QhbYANpr+6u5cTChwMCqQbRqXxACF5EsJE
-         W7qVhHu91aS13QiLSDo5lqhMPKxwsuzFAsZdpFih2E7PEzHNeu/FbUc0HwdcSf63FMzD
-         gXtMu2Kju6dQGsrwZCiSTNahFEsC1nOCUY9xp9AN8w7CKCnEizeNV58xhkhZFkF/5lRY
-         DLrqP9fNYCHcKvYnkXZjCNcyEi/PswIWAnhgOrhZFudyOpT3Jk4iQdqclIE4kFRy6QRL
-         Sz1A==
-X-Gm-Message-State: APuU4Z9M7cEtSC5Zi1HIQ0FAwTyGkk2d1nKNm0dGOrKAwT6DcvxJhNOh
-	KmzigA4x11EiKX+pSrcd/yuoPQdMBCzrCWULU3+jGzRQhStPIQvVk/uRrt6BtERF
-X-Gm-Gg: AZFdTZeqtyduX3hx/PtW6jzxws3Pk1Ofg5iSI5826mxuZQZSeks3TtDhi/7hSpi5VgR
-	ZiD+x+dMsAD04uW0xJZslK9K4UEJWLUS00sw9y5dLY+d6v597OSV48IWz6DzLjXIBr7dzuwkIEZ
-	lEzovaUuX/zWhxBSKp/2eDFaLOcP2tHModHF4hVb7pn4ufUodoAWztZmSNP/pn/LB63J5jm8BAz
-	ZSsbDX1XRXWLfPDTwMkt17MCsvLTHUtnYr4jr1V9n6lWTckXMqJ4T9VNNzwDSrgd6X1S+XaC3d/
-	1Lkn0BDjVM6Lmz0AJbiAlWPgFlcroyLZRHxd7h8D+3Ws8mqhJTD2s0xy8xnrkXtl0z6JNTfbHDE
-	VYWexhxFXZSH6Uan/WtVilU3VjpmkzLl63UWwYraivNzGyX5JlhbQMsRwqjffndpBw9i0ma3hJW
-	1LT3oaIZxIrW8VLiWYY2hGasHgoNRO0xcdhQY2P2cxGZtSSYF5GXFw8Qy1i0Wda4esmYVj4J2lx
-	lY8ogfuzYx3X0ik2xVeeqLoIriRESxB0UOlpMvgCdns0zkvj22e9kfKGn5LsWTmnavsk03p67R9
-	TeEdWv1ihWNJ4LYMAyr6dvIyacuD51VRSfWs/9Qhhws+Pt8P3IFSmyY4e5Km
-X-Received: by 2002:a05:690e:11c8:b0:67d:ae91:a650 with SMTP id 956f58d0204a3-6802da9b0cemr3536328d50.35.1796920983687;
-        Thu, 10 Dec 2026 08:43:03 -0800 (PST)
-Received: from archlinux ([186.121.34.179])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cb13cb2sm3183236d50.21.2026.12.10.08.43.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:43:03 -0800 (PST)
-From: Simon Gomez Arango <simongomezarango123@gmail.com>
-To: simongomezarango123@gmail.com
-Cc: stable@vger.kernel.org
-Subject: [PATCH] Bluetooth: btusb: Set HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN for Intel 3168
-Date: Thu, 10 Dec 2026 11:42:40 -0500
-Message-ID: <20261210164240.10897-1-simongomezarango123@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        bh=BB4M9hooN85teZtObWnHyKp+JILYcAlhLU5tumpzvOY=;
+        b=OBiCVIt58XzSRQ4sYEfNhROGNWbJC2JWMRJz6hleiB48PbyIgxvR6/jf1Bz0ph059j
+         15X4NJ6IDpmOXzOC5WtISy2Ph13g1Tt2aqRPwVVbKiVgRzVZf+C7iZ2zt2JmgzR6ri5E
+         w7IaMjwRdiaJ5knPuSCxkl3ezks3vEMfI4cjQHlxWxSYf1wc1rlcjTijYcKGNRfKeS68
+         gDf7yi9w5qDYb6hnbzZWQ4WrPednGWYLKOOAqG0jj5accUXiXecpN66LTQMSNCgaaHTG
+         oL0BBWSs64vxWPawKxqP3cGKOlngZyMtXyF17ACTzApII0T7vKjH9QvokaJjQs8oR9+l
+         GuPQ==
+X-Forwarded-Encrypted: i=1; AL+hErEl8Doqu6mooIdn6PjEveY3J7sXd8LoleHCMB7hf2iSxcEncCRyilHSkauqSMP0R2e3hucsy7g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8RM8y6KhAEQW3CvBFGNpOMClVHXwLD8mQyVmBDEhzgCQPokNyR
+	b+3JBaYsSVZqVIEqM0SCjT5YuLtFpcn5aySGVkT5/QwIGEtWjP19iNIxxEnqmw==
+X-Gm-Gg: AZFdTZfmN//D1vJpuokOSpxrUQtjDbBQGBR2fULiU5fvnWl8QZeKDsnD9PLL9PdVli/
+	J6fGv4xAsCaIWsNzTYbyZPXGaHal1w3P7vDWEu/s8w7xXzxklWPoiN/pNpOvNDXNxK7fRlteMps
+	PlGJfdNeyekN6lRHM9+066gV/PxA3tvUBatecJOsOHzzSXG+dEhodOA1Yd8zKRHrKDkVgxmpDDc
+	mkcXc+X7VWYYsVBrVp1U/Q260C89aTEzpJLsxJQmo/umxJdqMclZBX3hKd+fui6+x7g8DAM0MqY
+	jvU5tvcY4efc2IVxmpHEfBJAc34usPBPThHUt9Iv0J3KXGhvMzkEy+phCXDuuEuEpdaqMMXCyib
+	UrJ0g+UhHcv3P+ydN51j1zt1GKaBYEXH9e+e2n8U9jZwpcfXzqOYJcZ++ADebLBbkzUFOnmWag2
+	eA+EDQuVbmw9Mu2Bv30OHaD9jkUwZ7KObIKhn0GWW5UGCpbcB2i+cf+Ma5cmzFg2rQhKcWbyc8x
+	wqdwpu/gL11u/W4w2YmfmJQtJwSgr75y5Z3aZEUJMkyadJnq61Cq1doufc4BwbPj54u/DNn+UCx
+	gr7PO1MsBz6ger1/DhzrODw68UpuwjNsHlbm+ak8wRaZYLpkfjKvWsi4068wv2DYK7N23Gfb0ke
+	2UeqnApgAqPruRhgbvvllTIFtn2qlDgFxUhMGWo5beT/5n4tl4dKGL6xnjLm9CbPey8ucj0YTo0
+	OjFb/memTxRUMSUHWxbvw=
+X-Received: by 2002:a05:6808:11cb:b0:544:9281:a3a9 with SMTP id 5614622812f47-57faacc8dadmr2036161b6e.19.1796921127167;
+        Thu, 10 Dec 2026 08:45:27 -0800 (PST)
+Received: from localhost.localdomain ([66.244.70.40])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f960d276csm4152585b6e.17.2026.12.10.08.45.25
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 08:45:26 -0800 (PST)
+From: Chinmay Singhania <chinmay.singhania@gmail.com>
+To: Oliver Neukum <oneukum@suse.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] USB: cdc-acm: do not delay TTY write wakeups behind RX error cooldown
+Date: Thu, 10 Dec 2026 11:45:24 -0500
+Message-Id: <20261210164524.16269-1-chinmay.singhania@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,98 +100,185 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Intel Wireless-AC 3168 (8087:0aa7, Legacy ROM 2.x revision 5.0
-build 25 week 20 2015) advertises HCI_Enhanced_Setup_Synchronous_Connection
-in its supported commands, but rejects every invocation with "Invalid HCI
-Command Parameters" (0x12). This happens for both CVSD and transparent
-(mSBC) air modes, so no SCO/eSCO link can be established and HSP/HFP
-headset microphones are unusable. Userspace (PipeWire) sees EINVAL on
-the SCO socket:
+Commit 38203b8385bf ("usb: cdc-acm: fix cooldown mechanism") merged
+acm->work into the single delayed work acm->dwork so that RX stall
+recovery, RX error cooldown (HZ / 2), and TX TTY wakeups all share
+acm->dwork.
 
-  < HCI Command: Enhanced Setup Synch.. (0x01|0x003d) plen 59
-          Handle: 256
-          Transmit bandwidth: 8000
-          Receive bandwidth: 8000
-          Transmit Coding Format:
-            Codec: CVSD (0x02)
-          ...
-          Input Data Path: HCI
-          Output Data Path: HCI
-          Input Transport Unit Size: 0
-          Output Transport Unit Size: 0
-          Max latency: 10
-          Packet type: 0x0380
-          Retransmission effort: Optimize for power consumption (0x01)
-  > HCI Event: Command Status (0x0f) plen 4
-        Enhanced Setup Synchronous Connection (0x01|0x003d) ncmd 1
-          Status: Invalid HCI Command Parameters (0x12)
+When a bulk-IN URB completes with -EPROTO or -EOVERFLOW,
+acm_read_bulk_callback() schedules acm->dwork with a delay of HZ / 2
+(500 ms).  If a bulk-OUT URB completes while that cooldown timer is
+pending, acm_write_bulk() sets EVENT_TTY_WAKEUP and calls
+schedule_delayed_work(&acm->dwork, 0).  Because WORK_STRUCT_PENDING_BIT
+is already set on acm->dwork, queue_delayed_work_on() is a no-op and
+leaves the 500 ms timer unchanged, stalling tty_port_tty_wakeup() for up
+to 500 ms.
 
-The same failure occurs with the transparent coding format used for
-mSBC. The transport unit sizes are already 0 here, so commit
-3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for
-HCI data path") does not help this controller.
+Because acm_tty_chars_in_buffer() returns
+(ACM_NW - acm_wb_is_avail(acm)) * acm->writesize (typically >=
+WAKEUP_CHARS while even a single write URB is in flight, e.g. 1280 bytes
+on 64-byte full-speed bulk endpoints), any userspace writer polling for
+EPOLLOUT (such as pyserial with a write timeout shorter than 500 ms)
+sleeps on tty->write_wait and suffers a spurious write timeout even
+after the URB has completed.  Sharing acm->dwork also stalls TX wakeups
+behind synchronous usb_clear_halt() calls during EVENT_RX_STALL
+recovery.
 
-The same headset works with this adapter on Windows, and with the legacy
-HCI_Setup_Synchronous_Connection command on Linux. Set
-HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN for this device, as is already
-done for QCA and MediaTek controllers, so the core falls back to the
-legacy command.
+Move tty_port_tty_wakeup() onto a dedicated struct work_struct
+(acm->wakeup_work), matching usb_serial_port_work() in usb-serial, and
+keep EVENT_RX_STALL and ACM_ERROR_DELAY serialized on acm->dwork.
 
-Tested on 6.18.67 with a Soundcore Life Q30 headset: with the quirk
-set, both the CVSD and mSBC HFP profiles establish SCO and capture audio
-from the headset microphone.
+Keep EVENT_TTY_WAKEUP in acm->flags and transfer one write URB's
+autopm reference to it on the 0 -> 1 transition so that suspend and
+disconnect never lose a wakeup event or wedge runtime PM:
+- In acm_write_bulk(), mark wb unused and decrement acm->transmitting
+  under acm->write_lock, keeping the URB's autopm reference when
+  test_and_set_bit(EVENT_TTY_WAKEUP, &acm->flags) transitions 0 -> 1
+  (and dropping it immediately if EVENT_TTY_WAKEUP was already set).
+- In acm_wakeup_work(), clear EVENT_TTY_WAKEUP via test_and_clear_bit(),
+  call tty_port_tty_wakeup(), and drop the transferred autopm reference
+  via usb_autopm_put_interface_async(), cleanly re-arming autosuspend
+  even when autosuspend_delay_ms is 0.
+- In acm_suspend(), also return -EBUSY on autosuspend while
+  EVENT_TTY_WAKEUP is pending, and cancel acm->wakeup_work leaving
+  EVENT_TTY_WAKEUP and its autopm reference intact across system sleep.
+- In acm_resume(), reschedule acm->wakeup_work if tty_port_initialized()
+  and EVENT_TTY_WAKEUP is still set; otherwise clear EVENT_TTY_WAKEUP
+  and drop its autopm reference.
+- In acm_disconnect(), after cancelling acm->wakeup_work, clear any
+  pending EVENT_TTY_WAKEUP and drop its autopm reference via
+  usb_autopm_put_interface_no_suspend().
 
-The failure was diagnosed (btmon trace above) and this patch drafted with
-the help of an AI coding assistant (Claude, claude-opus-5-5). I reviewed
-the change and tested the result on my hardware.
-
-Fixes: b2af264ad3af ("Bluetooth: Add support for HCI_Enhanced_Setup_Synchronous_Connection command")
+Fixes: 38203b8385bf ("usb: cdc-acm: fix cooldown mechanism")
 Cc: stable@vger.kernel.org
-Signed-off-by: Simon Gomez Arango <simongomezarango123@gmail.com>
+Signed-off-by: Chinmay Singhania <chinmay.singhania@gmail.com>
 ---
+Changes in v3:
+- Transfer one write URB's autopm reference to EVENT_TTY_WAKEUP on the
+  0 -> 1 transition in acm_write_bulk() and release it in
+  acm_wakeup_work() (after tty_port_tty_wakeup()), acm_resume() (when
+  the port is not initialized), and acm_disconnect() (after
+  cancel_work_sync()). This avoids wedging zero-delay runtime PM
+  (autosuspend_delay_ms == 0) if acm_suspend(PMSG_IS_AUTO) returns
+  -EBUSY while EVENT_TTY_WAKEUP is pending (reported by Sashiko review).
+- Link to v2: https://lore.kernel.org/r/20261210154209.78149-1-chinmay.singhania@gmail.com
 
-Notes:
-    Testing note: the identical quirk was tested as an out-of-tree btusb build on
-    6.18.67 (Arch linux-lts), where it fixes SCO for both CVSD and mSBC. This
-    exact patch against bluetooth-next has not been build-tested locally; it
-    only touches the Intel quirks table and probe flags in btusb_main.c.
+Changes in v2:
+- Keep EVENT_TTY_WAKEUP in acm->flags and reschedule acm->wakeup_work in
+  acm_resume() across suspend/resume (reported by Oliver Neukum).
+- Link to v1: https://lore.kernel.org/r/20261209220405.68881-1-chinmay.singhania@gmail.com
 
- drivers/bluetooth/btusb_main.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/usb/class/cdc-acm.c | 39 ++++++++++++++++++++++++++++++-------
+ drivers/usb/class/cdc-acm.h |  3 ++-
+ 2 files changed, 34 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index c18844e..1747ee3 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -70,6 +70,7 @@ static struct usb_driver btusb_driver;
- #define BTUSB_INTEL_NO_WBS_SUPPORT	BIT(26)
- #define BTUSB_ACTIONS_SEMI		BIT(27)
- #define BTUSB_BARROT			BIT(28)
-+#define BTUSB_INTEL_BROKEN_ENH_SCO	BIT(29)
- #define BTUSB_QUALCOMM			BIT(30)
+diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
+index 6281b18..ce81a0a 100644
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -606,10 +606,26 @@ static void acm_write_bulk(struct urb *urb)
+ 			status);
  
- static const struct usb_device_id btusb_table[] = {
-@@ -530,7 +531,8 @@ static const struct usb_device_id quirks_table[] = {
- 						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED },
- 	{ USB_DEVICE(0x8087, 0x0a2b), .driver_info = BTUSB_INTEL_COMBINED },
- 	{ USB_DEVICE(0x8087, 0x0aa7), .driver_info = BTUSB_INTEL_COMBINED |
--						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED },
-+						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED |
-+						     BTUSB_INTEL_BROKEN_ENH_SCO },
- 	{ USB_DEVICE(0x8087, 0x0aaa), .driver_info = BTUSB_INTEL_COMBINED },
- 
- 	/* Other Intel Bluetooth devices */
-@@ -4628,6 +4630,10 @@ static int btusb_probe(struct usb_interface *intf,
- 
- 		if (id->driver_info & BTUSB_INTEL_BROKEN_SHUTDOWN_LED)
- 			btintel_set_flag(hdev, INTEL_BROKEN_SHUTDOWN_LED);
+ 	spin_lock_irqsave(&acm->write_lock, flags);
+-	acm_write_done(acm, wb);
++	wb->use = false;
++	acm->transmitting--;
++	/*
++	 * Transfer the write URB's autopm reference to EVENT_TTY_WAKEUP so the
++	 * device cannot autosuspend before acm_wakeup_work() runs.
++	 */
++	if (test_and_set_bit(EVENT_TTY_WAKEUP, &acm->flags))
++		usb_autopm_put_interface_async(acm->control);
+ 	spin_unlock_irqrestore(&acm->write_lock, flags);
+-	set_bit(EVENT_TTY_WAKEUP, &acm->flags);
+-	schedule_delayed_work(&acm->dwork, 0);
++	schedule_work(&acm->wakeup_work);
++}
 +
-+		if (id->driver_info & BTUSB_INTEL_BROKEN_ENH_SCO)
-+			hci_set_quirk(hdev,
-+				      HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN);
- 	}
++static void acm_wakeup_work(struct work_struct *work)
++{
++	struct acm *acm = container_of(work, struct acm, wakeup_work);
++
++	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
++		tty_port_tty_wakeup(&acm->port);
++		usb_autopm_put_interface_async(acm->control);
++	}
+ }
  
- 	if (id->driver_info & BTUSB_MARVELL)
+ static void acm_softint(struct work_struct *work)
+@@ -633,9 +649,6 @@ static void acm_softint(struct work_struct *work)
+ 			if (test_and_clear_bit(i, &acm->urbs_in_error_delay))
+ 				acm_submit_read_urb(acm, i, GFP_KERNEL);
+ 	}
+-
+-	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags))
+-		tty_port_tty_wakeup(&acm->port);
+ }
+ 
+ /*
+@@ -1418,6 +1431,7 @@ made_compressed_probe:
+ 	acm->ctrlsize = ctrlsize;
+ 	acm->readsize = readsize;
+ 	acm->rx_buflimit = num_rx_buf;
++	INIT_WORK(&acm->wakeup_work, acm_wakeup_work);
+ 	INIT_DELAYED_WORK(&acm->dwork, acm_softint);
+ 	init_waitqueue_head(&acm->wioctl);
+ 	spin_lock_init(&acm->write_lock);
+@@ -1650,6 +1664,9 @@ static void acm_disconnect(struct usb_interface *intf)
+ 	tty_port_tty_vhangup(&acm->port);
+ 
+ 	cancel_delayed_work_sync(&acm->dwork);
++	cancel_work_sync(&acm->wakeup_work);
++	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags))
++		usb_autopm_put_interface_no_suspend(acm->control);
+ 
+ 	tty_unregister_device(acm_tty_driver, acm->minor);
+ 
+@@ -1679,7 +1696,7 @@ static int acm_suspend(struct usb_interface *intf, pm_message_t message)
+ 
+ 	spin_lock_irq(&acm->write_lock);
+ 	if (PMSG_IS_AUTO(message)) {
+-		if (acm->transmitting) {
++		if (acm->transmitting || test_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
+ 			spin_unlock_irq(&acm->write_lock);
+ 			return -EBUSY;
+ 		}
+@@ -1692,6 +1709,7 @@ static int acm_suspend(struct usb_interface *intf, pm_message_t message)
+ 
+ 	acm_poison_urbs(acm);
+ 	cancel_delayed_work_sync(&acm->dwork);
++	cancel_work_sync(&acm->wakeup_work);
+ 	acm->urbs_in_error_delay = 0;
+ 
+ 	return 0;
+@@ -1710,6 +1728,13 @@ static int acm_resume(struct usb_interface *intf)
+ 
+ 	acm_unpoison_urbs(acm);
+ 
++	if (tty_port_initialized(&acm->port)) {
++		if (test_bit(EVENT_TTY_WAKEUP, &acm->flags))
++			schedule_work(&acm->wakeup_work);
++	} else if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
++		usb_autopm_put_interface_async(acm->control);
++	}
++
+ 	if (tty_port_initialized(&acm->port) || (acm->quirks & ALWAYS_POLL_CTRL)) {
+ 		rv = usb_submit_urb(acm->ctrlurb, GFP_ATOMIC);
+ 
+diff --git a/drivers/usb/class/cdc-acm.h b/drivers/usb/class/cdc-acm.h
+index d245e60..6291c61 100644
+--- a/drivers/usb/class/cdc-acm.h
++++ b/drivers/usb/class/cdc-acm.h
+@@ -86,7 +86,8 @@ struct acm {
+ #		define ACM_ERROR_DELAY	3
+ 	unsigned long urbs_in_error_delay;		/* these need to be restarted after a delay */
+ 	struct usb_cdc_line_coding line;		/* bits, stop, parity */
+-	struct delayed_work dwork;		        /* work queue entry for various purposes */
++	struct work_struct wakeup_work;			/* work queue entry for tty wakeups */
++	struct delayed_work dwork;			/* work queue entry for error recovery */
+ 	unsigned int ctrlin;				/* input control lines (DCD, DSR, RI, break, overruns) */
+ 	unsigned int ctrlout;				/* output control lines (DTR, RTS) */
+ 	struct async_icount iocount;			/* counters for control line changes */
 -- 
-2.56.1
+2.39.5 (Apple Git-154)
 
