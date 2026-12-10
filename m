@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916572;
-	b=V5Ly+aosthYvDDZ74D3yQpH1yQ9MDtE7Hs4kd0QdAMeT7R3SIta4L1/iWzlbQUYcz3OZ
-	 eaG/YHw9Z2g3GL48z8qXUmtjkvqxnKef6QxyVDD+3++DSlwkOEYjqiQ0YspTzDo3zafqu
-	 Gw3PJW/FtfDYNmy5n9st6eWXwjkg1DI7bIWb0Mz22TwK5WKAZvPF3oi6JWbINftPuvMtF
-	 p3GBgJLtGMQdJeoEiWQoluCrdrQYOcjqKtLVQHbPgnA1FwwsNrxhrF0WOPivqBXX38wdV
-	 j2fb3q/RMty5DlSWMJBwjarLfNfwX5FELM0nAFbdriMwK4kfpHK78GQEi0dDy6FYDTg==
+	t=1796916574;
+	b=q46Gc3qpaAgWCQgUFjYqbu3zQZCZGJXq1kY6Yp7fKmfKMm6jhE7923+4W2T+UkTH5/4X
+	 uzoiN6lUru6JBu6o/nu/7wDArYNa26+SS6bnvRYaj4s4q4zr1aV8iGylSrgCGcGyMm56X
+	 cFxgNinPJXkzcvlKD5QnNp+ttP42gA+4DLYeCAUeksAIVbON/5KK+M3Tc1l5dAAxwRkuJ
+	 9NbFjGRBFvsho2/VtSKG7Cef/vQu9zybhhOnKxU/UHTkkamLzMhZxrwi+1lkWJm1AExVu
+	 +rwrpBqp3JVn6KwhycL7gs85XI9eocB41qHQTwdaF8ZzmR9Ec+xq+w0Z+7+4BWZ0jkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916574;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AoT32+wjAzySkcF9veINWOUJ8gTwoxowzPNvLdKF2d8=;
-	b=mrLCH1yeihqv8ZTZjZ5J1389ePLyDqe9I/3x5F9fmULTgc0VzB71XNFuWwBS92Pa02JT
-	 LaiEbyOq54j/CnGeyABMJyTfR8lz5nQ5DNQl2nZOb+1qyIeZ+QzKhQQRbLq6U5CG/YiKe
-	 SGGiSfe8RYqgAyVWDR8NCZHgYi1J+BPMDAm3ZbI1mfEPuWyjD8VshtoXI9dhRJiQ61qYq
-	 jSLVILM5M2DdQPRaFB/J+IX7blfriy5psPV0LYE2jVT5PAyjsF0i+xieZMGE4jaTxfU6R
-	 qM/rvUVjYzA8pGJwtHoAUpkyFtx0gIVff7xzRrkbFUFTGeOADvcNw98nMlPB198pb9Q==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=pr30Ls4cxwP70U4siUprFdMKqJ4xQ5PzCQPYsCNJkWE=;
+	b=RVv/wnI7whSIgO1cP+QUEsV1SGiFYRBDJu1T9gvzIizrFLu2iLCSCZ6BOnCke0Z4Imqy
+	 MopyXYjEeGKSQsJSf8AK/BQqDbpq6oyc7D5kT9EUjWhh7eEV/QT4AGEQYRloyr6lnGl+L
+	 N785IiA8ypoqwEem2BgUNTxGYTv2IIO2ba7f6TffqMtr6UOSP2YWUus5rhnTmdTB2Lhug
+	 PSlKJ8ZcKdJbt3bQ5iqq20HlnVZADD/DoSoFXeFmmsRb1KVuMyQ9RgAhwSvl08//kVt98
+	 3DGTRSyA4BEx3pDeSOH0CDvG2wlsnLqCPmjw9JDxIU45UHd4vhuXt3V/vLGdTN8H6CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gAv5N2H4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khFK9lVE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34859606A31A;
-	Thu, 10 Dec 2026 15:29:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9AF606A32D;
+	Thu, 10 Dec 2026 15:29:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gAv5N2H4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A0F61F00936;
-	Thu, 10 Dec 2026 15:29:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916571;
-	bh=AoT32+wjAzySkcF9veINWOUJ8gTwoxowzPNvLdKF2d8=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khFK9lVE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28ED41F0092B;
+	Thu, 10 Dec 2026 15:29:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916574;
+	bh=pr30Ls4cxwP70U4siUprFdMKqJ4xQ5PzCQPYsCNJkWE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gAv5N2H415vcFrCUGRmjHoS0IgMpNQRyi/m8dr308nLG3le7Q5hf+YPz82g7JTudx
-	 ne0K9J1eEf9i9B5bhJGPIvliJ0Qg5Z8Ls8MajofAWUe16i43+Luy80u9/NLZPbRyQz
-	 hzsYuiBG8jkJVUPYmFOjmvwxgxGllMuLTU6KfV7Q=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Alice Mikityanska <alice@isovalent.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 422/502] net/ipv6: Drop HBH for BIG TCP on RX side
-Date: Thu, 10 Dec 2026 14:39:30 +0100
-Message-ID: <20261210134034.359510916@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
-References: <20261210134023.102649807@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=khFK9lVEYUiyBENhI2wyJjeZdJ4KUGoBjoiwJASHmgz42yRzA4RGcMjnG5hexYMV7
+	 vOOCKpEVKC5dCbf3C6MKFznCss7Y0j/OBzO2crrYtiZD6u70u7hqXvvmrX6mt0OQtl
+	 kC8t4ABykf2Raop/S0CLU+i+ixRnCBFVwKKnDm2yKk+HEhVXRb23euLAtdFZTgDLNs
+	 ZOI012E+GDyNop4OcbxWmowSlgTpJ/TPpUvx6NpZ13wqz1sQdee4IUYISaEJ53KhCY
+	 CBPXt1C7SQyCaLSQ1Cz+Xs+1qTvlQHSEpDISdZ2dEcTvknzztPWIOTS2BJBg9X1mqN
+	 dhuZvVHZ+Q9RA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Dan Murphy <dmurphy@ti.com>,
+	linux-input@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 4/5] Input: drv2667 - disable haptics work across suspend and resume
+Date: Thu, 10 Dec 2026 15:28:32 +0000
+Message-ID: <20261210152859.2691009-5-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210152859.2691009-1-lee@kernel.org>
+References: <20261210152859.2691009-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,89 +63,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+drv2667_suspend() puts the device into standby and disables its
+regulator without stopping haptics->work.  A pending or timer-scheduled
+haptics worker can therefore execute I2C regmap transactions while the
+chip is unpowered or the I2C bus is suspended, including when the input
+device is inhibited.
 
-------------------
+Call disable_work_sync() unconditionally in drv2667_suspend() before
+entering standby (re-enabling on suspend error) and call enable_work()
+unconditionally in drv2667_resume() so the disable count always remains
+balanced across suspend/resume cycles.
 
-From: Alice Mikityanska <alice@isovalent.com>
-
-[ Upstream commit 81be30c1f5f2bffda1f04c0efd0746af10b9643a ]
-
-Complementary to the previous commit, stop inserting HBH when building
-BIG TCP GRO SKBs.
-
-Signed-off-by: Alice Mikityanska <alice@isovalent.com>
-Acked-by: Paolo Abeni <pabeni@redhat.com>
-Reviewed-by: Eric Dumazet <edumazet@google.com>
-Link: https://patch.msgid.link/20260205133925.526371-4-alice.kernel@fastmail.im
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 1c24622572d6 ("Input: add support for the DRV2667 haptic driver")
+Closes: https://sashiko.dev/#/bug/linux-b8ddefd2-393d-487e-8c76-2dbc5ef46b64
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- net/core/gro.c         |  2 --
- net/ipv6/ip6_offload.c | 28 +---------------------------
- 2 files changed, 1 insertion(+), 29 deletions(-)
+ drivers/input/misc/drv2667.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/net/core/gro.c b/net/core/gro.c
-index e3bb10468061c..7d902112dde83 100644
---- a/net/core/gro.c
-+++ b/net/core/gro.c
-@@ -121,8 +121,6 @@ int skb_gro_receive(struct sk_buff *p, struct sk_buff *skb)
- 		if (NAPI_GRO_CB(skb)->proto != IPPROTO_TCP ||
- 		    NAPI_GRO_CB(skb)->encap_mark ||
- 		    p->encapsulation ||
--		    (p->protocol == htons(ETH_P_IPV6) &&
--		     p->mac_header < sizeof(struct hop_jumbo_hdr)) ||
- 		    (p->protocol != htons(ETH_P_IPV6) &&
- 		     p->protocol != htons(ETH_P_IP)))
- 			return -E2BIG;
-diff --git a/net/ipv6/ip6_offload.c b/net/ipv6/ip6_offload.c
-index 5e8a4eb72dfb8..3cf0ef38bcd03 100644
---- a/net/ipv6/ip6_offload.c
-+++ b/net/ipv6/ip6_offload.c
-@@ -361,40 +361,14 @@ INDIRECT_CALLABLE_SCOPE int ipv6_gro_complete(struct sk_buff *skb, int nhoff)
- 	const struct net_offload *ops;
- 	struct ipv6hdr *iph;
- 	int err = -ENOSYS;
--	u32 payload_len;
+diff --git a/drivers/input/misc/drv2667.c b/drivers/input/misc/drv2667.c
+index 18cf689d7ef7..3326aeb9874e 100644
+--- a/drivers/input/misc/drv2667.c
++++ b/drivers/input/misc/drv2667.c
+@@ -405,12 +405,15 @@ static int drv2667_suspend(struct device *dev)
  
- 	if (skb->encapsulation) {
- 		skb_set_inner_protocol(skb, cpu_to_be16(ETH_P_IPV6));
- 		skb_set_inner_network_header(skb, nhoff);
+ 	guard(mutex)(&haptics->input_dev->mutex);
+ 
++	disable_work_sync(&haptics->work);
++
+ 	if (input_device_enabled(haptics->input_dev)) {
+ 		error = regmap_update_bits(haptics->regmap, DRV2667_CTRL_2,
+ 					   DRV2667_STANDBY, DRV2667_STANDBY);
+ 		if (error) {
+ 			dev_err(dev, "Failed to set standby mode\n");
+ 			regulator_disable(haptics->regulator);
++			enable_work(&haptics->work);
+ 			return error;
+ 		}
+ 
+@@ -420,6 +423,7 @@ static int drv2667_suspend(struct device *dev)
+ 			regmap_update_bits(haptics->regmap,
+ 					   DRV2667_CTRL_2,
+ 					   DRV2667_STANDBY, 0);
++			enable_work(&haptics->work);
+ 			return error;
+ 		}
+ 	}
+@@ -430,7 +434,7 @@ static int drv2667_suspend(struct device *dev)
+ static int drv2667_resume(struct device *dev)
+ {
+ 	struct drv2667_data *haptics = dev_get_drvdata(dev);
+-	int error;
++	int error = 0;
+ 
+ 	guard(mutex)(&haptics->input_dev->mutex);
+ 
+@@ -438,7 +442,7 @@ static int drv2667_resume(struct device *dev)
+ 		error = regulator_enable(haptics->regulator);
+ 		if (error) {
+ 			dev_err(dev, "Failed to enable regulator\n");
+-			return error;
++			goto out;
+ 		}
+ 
+ 		error = regmap_update_bits(haptics->regmap, DRV2667_CTRL_2,
+@@ -446,12 +450,13 @@ static int drv2667_resume(struct device *dev)
+ 		if (error) {
+ 			dev_err(dev, "Failed to unset standby mode\n");
+ 			regulator_disable(haptics->regulator);
+-			return error;
++			goto out;
+ 		}
+-
  	}
  
--	payload_len = skb->len - nhoff - sizeof(*iph);
--	if (unlikely(payload_len > IPV6_MAXPLEN)) {
--		struct hop_jumbo_hdr *hop_jumbo;
--		int hoplen = sizeof(*hop_jumbo);
--
--		/* Move network header left */
--		memmove(skb_mac_header(skb) - hoplen, skb_mac_header(skb),
--			skb->transport_header - skb->mac_header);
--		skb->data -= hoplen;
--		skb->len += hoplen;
--		skb->mac_header -= hoplen;
--		skb->network_header -= hoplen;
--		iph = (struct ipv6hdr *)(skb->data + nhoff);
--		hop_jumbo = (struct hop_jumbo_hdr *)(iph + 1);
--
--		/* Build hop-by-hop options */
--		hop_jumbo->nexthdr = iph->nexthdr;
--		hop_jumbo->hdrlen = 0;
--		hop_jumbo->tlv_type = IPV6_TLV_JUMBO;
--		hop_jumbo->tlv_len = 4;
--		hop_jumbo->jumbo_payload_len = htonl(payload_len + hoplen);
--
--		iph->nexthdr = NEXTHDR_HOP;
--	}
--
- 	iph = (struct ipv6hdr *)(skb->data + nhoff);
--	ipv6_set_payload_len(iph, payload_len);
-+	ipv6_set_payload_len(iph, skb->len - nhoff - sizeof(*iph));
+-	return 0;
++out:
++	enable_work(&haptics->work);
++	return error;
+ }
  
- 	nhoff += sizeof(*iph) + ipv6_exthdrs_len(iph, &ops);
- 	if (WARN_ON(!ops || !ops->callbacks.gro_complete))
+ static DEFINE_SIMPLE_DEV_PM_OPS(drv2667_pm_ops, drv2667_suspend, drv2667_resume);
 -- 
-2.53.0
-
-
+2.56.1.987.g2ec0ab4260-goog
 
