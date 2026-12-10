@@ -1,54 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.235
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796887101;
-	b=jO7I28oIk94iWuG1rdpqpnYYhV54vKjcSj1cC5FGuYt1sbCDKr9aB4oG6J8LURYhnplL
-	 4mYNNCcbu/nF1C/hLnMxiI3IG8Cd7c0jdJ3ZZHGVuL54gXByGy4MkUc+oxH+MbD50ALsR
-	 14qwPD6t9ZKGUWLMXWoGJ9E8jGIhr8nHiqp3p8y291x6Xr6agxD7QNeoazcYjlhfSw6Ep
-	 8II0dEQgntVOh7OCzZY9T9YaqW0XlwrF9QZqoQtn3UQVkst3AlJQAxS6KxR2oAkZLbOJv
-	 Wcdr820Xa0lVXnIW5JpIwa4JIGF5JvaS/Ol+dsXyaTKyymTtKNKzIiGpVUq8S+azULQ==
+	t=1796887202;
+	b=C26TGi2jItipxxLK8EGWZCijL6drmzO0mQKKQ1pKfc9lgjfPWxAFWqucmzt71qN/fqst
+	 9vIsncfSn3lN0TERs9pGTSON8V+q1RiRW9pn08NdtADmZg7o1vSmjhERyZDQDqzgAYAPn
+	 xJURbDbzffHESI5Fg1WA9w3qrjKzvMX+0rEVNVxaZYGwEULsHmdDIClMpT2T5AVqabdwl
+	 3GoJQSsS+O8vGm3TbgyeVFPdyoySm5HTAw4nk3NwFRFUhAaC3BeirPd+YLJII91kVn0x/
+	 u1gIZ7pdFrau6l9kGfIUo4a2KIGk6wYb1ZgexJ/xAg5gCEGzpapgkWebQyacC62YVbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796887101;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=oGNEruStR4G3LX2VL4DkPS5XsS90NX5kS9UCmdj/rlo=;
-	b=FHCZ8G6QAc2Ie5q8Ad3OGrruLfYdCKQtW7/kq4ZxbuSrlDostxxNKHWTbsUAeGl5af7J
-	 us1/ByLqhg7Hvtq7mGRvFwWV/kS5f6txnrjqSEHt54trOEvbsqRS5yeIMXKpeySLLCv0A
-	 n6IzR66fhSCSWwuCj62/mX4o2pGPdIHHY7gDNlK7WF2MBxdpWumkGm2+h0cKvwYM6BDKi
-	 vOZykC+Lp72bgU0U+B940PQRdXlSBiy2Ksb/8hTz60Fw/m2v47mdDdFT8DF0+fNeA7XCz
-	 r4uVG1Ox+mNRtCb9uUH9nw1zW0ex+URg16+xGs0lfJdNfe8smCuwstoZX9MF9fSb9YA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796887202;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2qjGDk4zxKBYvCESaUXfMrUmDZrimRpGOtIIPVpLjpE=;
+	b=wG2KqDybWZEUdjKhqHMzMO0pHCj7VBnJYEcSw+ZIl6RPpbuL6Uvyshz/VBdk7vQXBuHw
+	 kA17HKGOEeYipHwfL4QfdnRKaCSq6Ga2x+PuVzbXV/YHzDeuQVAEM1CX9l2Z/2M80Vd6c
+	 e9Ga066CkgnH8LdU+UsIKGbc1d+40GMrntKpqqNMJmqo5fjvrmJlrYX33uMAhlV7MNj4s
+	 R0QkoIkmtIg2kGnELDUd01SZSCUdLEZLvOe0EmkKOE6c0WTNUtp/Rq5aKxJiBSG3CMavt
+	 nrJApqUoJbn2egZu8D9MR+ebfpkgqb0NwnulnmyiU5BL+9obqhDGtYDZyiUWDgSEq4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ThU8H9FT;
-	arc=none smtp.remote-ip=91.218.175.235
-Received: from mta0.migadu.com (out-235.mta0.migadu.com [91.218.175.235])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NBMxbIZN;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB42D606A327
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 07:18:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB42D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9DE2606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 07:20:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9DE2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ThU8H9FT
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PYmAyqyPRFQfrO/XAqV94Am8rNNzMmsomYG899b/n2w=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796887098; v=1; x=1797491898;
- b=ThU8H9FTnUNqg4MnWrvPu60eQwi3lK9I8YPypOzelY0cbCwBjvbITbhhPfZi8ewH3PxEda0k
- S2cWZhA0lUIlSRZ0V61FrRzyU3BD+WqIpmhp8Yr2Ttz3I1/6tFkjiVu7muCPokk9ZqRjGs1U7K9
- M4q6RoWzn8qjIcnJzJif3Nug=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ba70d2869575fa7d;
-	Thu, 10 Dec 2026 07:18:18 +0000
-X-Mizu-Trace-ID: ba70d2869575fa7d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <405ea098-b9c7-4c8c-98c9-fd864c5398ca@linux.dev>
-Date: Thu, 10 Dec 2026 15:18:13 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NBMxbIZN
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so15083155e9.1
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 23:20:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796887200; x=1797492000; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2qjGDk4zxKBYvCESaUXfMrUmDZrimRpGOtIIPVpLjpE=;
+        b=NBMxbIZNAmhFnGyryZ8LwGteOq58D3lhYI6ucxxmv+Xa6gU0bWYZqZcDZxy8QHYOAE
+         g967TAilGVQOimcAHwQru5qMsnfwbc8F+X/NTVn6iGSLF5qomRnSfM49qAiRTBdedqPz
+         0+hQ1058zpkFEkYhYDNxLFsvdJDi24WIkGoa+LnjaAuoGmzony+Fzrz4F3OP+b14pCw7
+         YKwUKg3qbRNI69qbh5VqncS42Oa1ajSsXSxc9SGT4m6DYREpDrtfHbIEBRbPfVH6HSUv
+         ZzrgdzVT2Rjz7w3Acc6RZO8gcW4/DapaAE22Wt0DKH3Apu9Emtw6pkfRWvabB72LvNAe
+         7zJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796887200; x=1797492000;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2qjGDk4zxKBYvCESaUXfMrUmDZrimRpGOtIIPVpLjpE=;
+        b=gIk4SO+I3VDtjIaF2OoJPBsBZVYxmQCPfewnDFmpx2O2MPx5z5usrlDR6/MYKQ05oi
+         GDXDsbdFWTxQAfSoDtrIhcvUfY4XG3NIIU9fG9szw1aeBkoruu0slAu9W7aHEwj1URk0
+         8P/KQXMyrt1TFb+5Z4PagY/m6UDzYVg3S32T0ClZ+G6W8uwnvqWJ+eaLU6Tz9MBNVSZC
+         th0f9A5ffbGwrmQ3o/+pfGR8NiovWXJTHqEuhKOuZ1L4nSksDh4lITDQ8DL2zY21UVMG
+         7iZLyVw9rSOFCqdCj+9CJkf43Unxow6m4BI1hHGnBg06t9gE/IrCpXDQRm/UZQKC5L7a
+         pJjw==
+X-Forwarded-Encrypted: i=1; AL+hErGZW676fs2cRwx/Y9BlkIADdU3EbeGV2MgFf0WZORbw+3af50Rrx4nf5FxuNPo/QXe7tqKhGOg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/BSNRRkLL1JaRixsWGp/DpKYHTfNqvr8DWwKc/jiOH6rkx8UUF
+	na84O6RtggSFTzJQue+t3d1Srn/WBeikXawyBtcB/P+4Tr3gnoqblRr0
+X-Gm-Gg: AZFdTZc1Nfc6jD0ZLWdvJNacId4iPwuIlNRtmS1YKALikV3sHPCOrUuLtgx8MgH3OnF
+	5nt7TGNCRpY7ieq1a/IJ585P5Ke+0OX2s/ETM2qBMROAEEgwwcraxKXgD9gAtcOBowmbXmbDSNr
+	HSE9MynwnLUie2BpoG1FIw1M9y6uSeYrHsC+ewI/FSktkFpiSce93i1EWxOoESjw5+V5qobVJRy
+	IiHxox0qPEdz4hBvzbbwNLdcDW7NbhsZr+ZrP3fiz8n7L7jFUYqbccaF2r2jk42XP3fAdR07WcQ
+	v0YJXc4SbaJdUXNawIARmZdVNJHhgzvqnCRFrr+g2HRKXdT4FHfTTWMpoI22Bs9wMZ+eKIZ57Zc
+	m1xNZeCFiIH063dFYkK0JC93S5zBpmIznhtFC0QdhyU1+1uGrw8it4EHFN90lG3NEDFdwkVcrg1
+	BMJJq0+jBDD23wFsBUDq8kjeQn4wjM+qlEDJPq7HhVOdIwZMXsR4gk2kr398xTPv5p9D1FSc+mc
+	MZWFLNYqBRRufcsoXzO5btPqrf+bT77azQ9OGTAxP07Z5qv1udNDPhR6nB3ZGAgwIk//lcfGY6n
+	CU/7YroFGWBySs+qobCmr8PGBXQdIJrYpJsCrKSVz/JAuNc2NY3uqkIJ+45nuKRtoaOYygXAlh+
+	kmgEG2yaNANSgwKz/96xxqjO0E/0WMXbGrSt1XcoVgQFwD+H9km1FV9pe0inUzKUDBfwvS6C2iU
+	ZYQ70bn9XqRnpWALVNZSnCE2zbuqkjAbRehXG1lyWv8GjBIOqlVLbBLx5yQYAEOHsWVgoaaZPD/
+	+pNgmHhtblUbeQJOY4=
+X-Received: by 2002:a05:600c:3553:b0:4bb:e92c:f0eb with SMTP id 5b1f17b1804b1-4bc0ed1916cmr97029925e9.17.1796887200050;
+        Wed, 09 Dec 2026 23:20:00 -0800 (PST)
+Received: from px13.tail3a7e86.ts.net (91-201-161-69.ip4.as24916.net. [91.201.161.69])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a036d0asm46110635e9.15.2026.12.09.23.19.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 23:19:59 -0800 (PST)
+From: Lee Mann <leepaulmann@gmail.com>
+To: Ken Tobias <l1a-kernel@proton.me>
+Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Matthew Schwartz <matthew.schwartz@linux.dev>,
+	Shenghao Ding <shenghao-ding@ti.com>,
+	Kevin Lu <kevin-lu@ti.com>,
+	Baojun Xu <baojun.xu@ti.com>,
+	Sen Wang <sen@ti.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Andrey Golovko <andrey.golovko@gmail.com>,
+	linux-sound@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] ASoC: tas2783-sdw: restore speaker volume and amp gain on resume
+Date: Thu, 10 Dec 2026 07:19:50 +0000
+Message-ID: <20261210071950.259669-1-leepaulmann@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209-fix-tas2783-restore-volume-on-resume-v2-1-ea24eb3c55eb@proton.me>
+References: <20261209-fix-tas2783-restore-volume-on-resume-v2-1-ea24eb3c55eb@proton.me>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,126 +111,34 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 02/10] mm/kmsan: undo the shadow mapping when the
- origin mapping fails
-To: Alexander Potapenko <glider@google.com>,
- Suren Baghdasaryan <surenb@google.com>
-Cc: Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- "David Hildenbrand (Arm)" <david@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>, Marco Elver <elver@google.com>,
- Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>,
- Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>,
- linuxppc-dev@lists.ozlabs.org, kasan-dev@googlegroups.com,
- linux-mm@kvack.org, stable@vger.kernel.org
-References: <20261203092728.157806-1-hao.ge@linux.dev>
- <20261203092728.157806-3-hao.ge@linux.dev>
- <CAG_fn=Xde25JscXTXTMjMAOKJySOtUFGYxeYJdhEtngq_Tax5g@mail.gmail.com>
-Content-Language: en-US
-From: Hao Ge <hao.ge@linux.dev>
-In-Reply-To: <CAG_fn=Xde25JscXTXTMjMAOKJySOtUFGYxeYJdhEtngq_Tax5g@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Alexander and Suren
+On Thu, 10 Dec 2026 at 03:17, Ken Tobias wrote:
+> Replaying the entire regcache via regcache_sync() after reset is not
+> suitable here because tas_update_status() and tas2783_fw_ready()
+> intentionally drop the cache across TAS2783_SW_RESET and firmware/init
+> writes. Instead, mirror the pattern already needed for cluster state:
 
-Thanks a lot for both of your guidance. I've learned a lot.
+Hi Ken,
 
-On 2026/12/10 00:59, Alexander Potapenko wrote:
-> On Thu, Dec 3, 2026 at 10:27 AM Hao Ge <hao.ge@linux.dev> wrote:
-> 
-> Hi Hao,
-> 
-> To confirm Suren's reply on the v5 thread, skipping the metadata TLB
-> flush in kmsan_vunmap_range_noflush() on the lazy-purge path is
-> intentional. Vmalloc shadow/origin pages are permanent per-page
-> metadata (we do carve them out), and kmsan_vmap_pages_range_noflush()
-> flushes both metadata ranges at map time.
-> (FWIW, kmsan_ioremap_page_range() is missing a matching post-map TLB
-> flush when ioremap reuses a lazily freed vmalloc VA after a small
-> INVLPG purge; feel free to send a separate follow-up patch for that if
-> you'd like, no need to add it to this series.)
->
+Thanks for picking this up. There is earlier discussion you may not
+have seen, so I've added Pierre-Louis and Matthew to Cc.
 
-Sorry Suren, my bad. I just realized I missed replying to your insightful mail.
+Matthew posted a fix in October that also keeps the two volume
+settings in the driver and writes them back after init [1].
+Pierre-Louis objected to that design [2]: the firmware download writes
+AMP_LEVEL and DVC with sdw_nwrite_no_pm(), behind regmap, so the
+cache, the firmware's per-platform tuning and the user's setting can
+disagree, and keeping a copy of the two registers in the driver works
+around that rather than fixing it. He suggested making the registers
+the firmware writes volatile, routing those writes through regmap, or
+limiting the raw writes to DSP memory, and asked TI for their view.
+That question is still open, and it applies to this patch too.
 
-I've done a walkthrough of the KMSAN code. I can confirm this is the
-case. KMSAN reserves and binds shadow and origin pages for each page
-once the buddy system takes over memory management. These pages are
-not managed by the buddy allocator, so they are neither allocated
-nor reclaimed. The allocator hooks just zero or poison their
-contents in sync with allocation and freeing of the corresponding
-page, and since the buddy allocator never hands these pages out, no
-other code can ever own them.
+I'm on a PX13 as well and can test whichever approach is agreed.
 
-Back to our vmalloc example, when we call vmalloc, we map the
-underlying physical pages into the corresponding virtual address
-range. Likewise, we also reserve shadow and origin address space
-for the vmalloc region, and we use kmsan_vmap_pages_range_noflush()
-to map the shadow and origin address ranges for the vmalloc virtual
-range onto the shadow and origin physical pages of those underlying
-pages.
+[1] https://lore.kernel.org/r/20261018200009.1493438-2-matthew.schwartz@linux.dev
+[2] https://lore.kernel.org/r/c04f287c-f4d9-4633-925c-1010e0b91b17@linux.dev
 
-I also tried to think of the worst case here. After vfree, the
-underlying page goes back to the buddy allocator, somebody else
-gets it and uses it through the linear map. We clear the metadata
-PTEs together with the main ones, but we do not flush the metadata
-TLB, so some CPU may still hold the old translations for the
-shadow/origin VAs. Now if a driver has a use-after-free and reads
-the freed vmalloc range on that CPU, its shadow lookup goes
-through the old translation and lands on the metadata pages of
-that page. Those pages are still the metadata of the same page,
-they are just serving the new owner now, so the load is just a
-misread. This does not affect subsequent UAF behaviour.
-
-So for KMSAN, flushing the TLB at reuse time is acceptable and safe from my
-perspective.
-
-Thanks again to both of you for helping me sort this out.
-
-Regarding the fix for kmsan_ioremap_page_range(), I'd be glad to
-take it. It's a good chance to solidify what I've just learned,
-but I'll get to it only after I wrap up my current patches.
-
->> kmsan_vmap_pages_range_noflush() first maps the shadow pages and then
->> the origin pages. If the second mapping fails, the first one is left
->> mapped, and the callers do not roll it back. The next vmap of the
->> same metadata range hits the stale PTEs again and fails with a
->> WARN_ON() and -EBUSY in vmap_pages_pte_range().
->>
->> Undo the shadow mapping on that error path and flush the cache and the
->> TLB for the shadow range.  The mapping may still be cached even though
->> nothing accessed it, and Documentation/core-api/cachetlb.rst requires
->> the cache flush to happen before the page table change and the TLB
->> flush after it.
->>
->> Fixes: 47ebd0310e89 ("mm: kmsan: handle alloc failures in kmsan_vmap_pages_range_noflush()")
->> Cc: stable@vger.kernel.org
-> 
-> We need to consistently CC stable on all the dependencies.
-> I think it actually makes little sense for these patches, as KMSAN is
-> a debugging tool, but feel free to keep the CC.
-
-I will drop the Cc: stable tag in the next version.
-
-> 
->> Suggested-by: Suren Baghdasaryan <surenb@google.com>
->> Signed-off-by: Hao Ge <hao.ge@linux.dev>
-> With the stable tag sorted out:
-> 
-> Acked-by: Alexander Potapenko <glider@google.com>
-
-Thanks.
-
-Thanks to you and Suren for helping me work through the KMSAN logic.
-I benefited a lot from this discussion.
-
-Thanks
-Best Regards
-Hao
-
+Thanks,
+Lee
