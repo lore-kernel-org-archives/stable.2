@@ -1,85 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911146;
-	b=maXzLnAfq/Dl+CoqhlSmvCCY6Jc8Lvls8/08HNeQ1MjiZbcLxCXv66AYTgKiVryQ6AMw
-	 31Wn+a6mLrTFeriFzNIQsnQUrnVu9RGBGSFbKkRvK/O89MMrxfHZrAyJx+XDlFdo7PP3Z
-	 4UhoTf9wtjzt9rQk/V/FuzQE8fnbxhdiEODb78BXpY1ODox3eOkXOSOnFWfNDwNJTQBr+
-	 qBxRRDqU/ssAbpj12J034CbohucuS2GN0iDvmvlnpcx14wLSAMaTqy/ONUHh4VpLR7OH8
-	 wWNj7P8gl1xS5hdbHuhm3Dd7mku4ST7QebWtzXwFPvZDGE5838aI3rJOm/EGRcbopNw==
+	t=1796911149;
+	b=2rEwYcoUndDc/E7yRq3+9on4vFOLdX+rbTPLJvIoFSnnRF0i9KA3ywE/E94ovRYPWmOe
+	 KDUGJx3JI6g30yTF1zP/IzQ0pzQc9dDydSAoYdJkvLi9R5tt1LsRbBuGC1ppxosVwfakT
+	 ATX69BsWUwJ1sc9wzC6xlDL9xOZSns40R12hpfGRd5CP8vgbUnPA7mg4FSbjflch+AUKH
+	 PHuW7hsYawKQ5iYkHG1L7N0PbqTw1F4htEsAvzD2697RZFCXX6WO5TywGQzvM2yTEmEXr
+	 O+1NpYhrNV+Fujel2StSbbT6H3sjRxehUtK3oktwAc+ybmQ8Bf2e2Us3BM5+2xrzFmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911146;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
-	 Date:Message-ID;
-	bh=eyJgUGtDLADN4qv5VOZN/ffbG0fgKcyLhYiNHDA3uJ4=;
-	b=UECdTdx6AcFS/HYeirEAoNg9EMQTWMjr+YCCgr8O89jTGMdOBVrBRSny/HUjziWOp9P6
-	 ilczo6wA+4Jcp5+HCw+Id8oqNvdEyfBbH9vlFv94NN7xvmNY1bciPAwyaU+f8vgxiDTy7
-	 wH1US1qzmyJhNTwIzRYpaclviY9U7aOLrRhYzmwEH3lZibIFRNrjWDXQ53HTPfyrICsk1
-	 7z9sJHT87T7wta4NZUKM6y741Yapaa9TIAprm91kaJr4EAaczGtr6Vl0OUBB2lbdfwlfU
-	 +Y/7T3NdCGbMv/3HGvRaQpGgSiZu8TnP1kS8wtjtiIPJqEsBmHQv3xrZ28MSm7ZRvYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911149;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kotCXwStz2U20RqaEfPiIIcxXaQEtLDh1AhF5Q83lHk=;
+	b=eKhxW2pDDIbrNAXSG7OW4ttygMeJ6EIQb26rjMrIhtOzfaVPrI1H9hDyU0+74UqT64Al
+	 PuFUK3Rp8o/sEkgh8fSm+wNviTPQQ51bMn+AQbL/1dLlx6NzoMljI92/caNlcwO+L6Vet
+	 atnP3cew7Sz0qjYHLzTBPuRckJGuGZMxwfhGbiliRwgk/qYLYR7gJ/snj4QX/ma3CQxwp
+	 mA6u/5ows3jZ18EWxKua8HsAknLlrklbGPYflfJvPUzrmlyoPE0GzMAIZrj1WWacMtKsa
+	 s2OVs2e2sDys7dWo7J+v89qtdAz01tBib+725Gh5tTlHcGfynJMKUQFRqepAtKHswzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelci.org;
-	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=AcGw9988;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L26bbqP5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389F9606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:59:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 389F9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 158CA606A31A;
+	Thu, 10 Dec 2026 13:59:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=AcGw9988
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38190551625so3362102eec.1
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 05:59:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1796911145; x=1797515945; darn=vger.kernel.org;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=eyJgUGtDLADN4qv5VOZN/ffbG0fgKcyLhYiNHDA3uJ4=;
-        b=AcGw9988XF2U8gUySxvIE0nb7zlBR50xCQGoZvCDJnRqDZS7jZA+syyOILlOgpBoNY
-         BVyMX+z2ZXauM99oSnuXr8EZSeaHUJC+VPbBQX4pEXSmfb+kPNESXCbqKvecKU7erGEy
-         pLDDJiW/kUpgmITg2RWHxZoykuBHTH4SMNEMEUUTu7zflbUd+yCkZ/dZmCOHVrz1rq+k
-         HM1/m1xiHU9E/2pogooYaTzzNK/PHnIHH13yNPo+AsX3UMlV15OLO+vn682y4FIE2Qfy
-         g/dfY6wuMyY4mUMaRst4e9J9AkD2tS0lZslAB+0Qz0RzHo7kJVQMmEzj4jGb76wh2ytr
-         nAPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796911145; x=1797515945;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eyJgUGtDLADN4qv5VOZN/ffbG0fgKcyLhYiNHDA3uJ4=;
-        b=b7fsd5SRBMcyMECQR8u5/culd1hUakZ1HBYJND9mhJeeSJkUCb5rOHtgm1oajnWkoi
-         1niOyq7IMSxGYDL5yFZuLQrbJ4nz4lOn44wqLPahbN2IZz/vZXqIz26iFrgyMTYWaxNl
-         yyL0NVzjbht0Ns6PLGU3WEx72qe95GLnA+XBVNefwRoR2ACtGH97cgr1A57fc/LmPLkR
-         LDtK8EIpwheN5Dt0RmM4R32+/YDg/jT1kW5pf2dFpUuju9shXQDzOrlK8ab3KAbTyIBH
-         WnnUfXeZrnyy8NwrX7ShDlSU44SgyQsfhbcEovmiUNAcU16cfgbo5edf+yqw08omlT//
-         /ZQA==
-X-Gm-Message-State: AB4q+uHD0p0hRBUCuICZgsQw97btjNKj/dF71wKy+0Pk9B7dvdMj7bfp
-	xt36wQgb7uIxWp6UK/qVPeWXbOsJls2X4jJiBNfoGPjE/Jdwi6CQOb09QI8mgISf8S/Zl6RHtMK
-	vbQi8
-X-Gm-Gg: AZFdTZfUKD8iJ2R+zXZkYYhfsEyhcu2C32n6SoPUJs3Rf4hZiBvDHhlKQTEc1cmpah2
-	W38ypZy7gtL5p4Gnkb9khgSbp+/1oMRzBBuYsCvZfEa4vX7np7AHDLQA4uDvAy/vrGkWImpwpF8
-	JPyPWwyulvfRyCjBdTkA+eJWICUlY67W9qJ6QcEskt7o6qMpBQsZjkSBJLER3zk7kGqa+Dp1S/K
-	aUTJ6ZdKOzgnihRM9iolGIbFXbzwZWzXjeVrbjDXRVKWEfJx39EoDo9/hGpGkItZs2jcXylDghE
-	959xFQEKQ2cZzsHp0jpxYz42xywGeEm+x6a+A/DEJLjSu6fzIUQ5uzxVYTnjEcXdzLPcX38clYj
-	v7dJcTpXF35ZamLwZXyoVnABRJ0PRct629sJlfXcwZL8yv8gRSvLaShGU27mt5e61suWRwH6L0Q
-	XvVS4ODiLjU4zO4+MqTE8VWNvql1Z4xNpUHlquqZssm4S4P8UlcmE3Xt3p3Rxw/ZXK8B48/7fAb
-	8XixBXmGe8BCcTXI1KSWAYSLbWD6BzhJwJurdxEQ9/IO77Xfj8fcOKgeV6/imulN2CCrXOnNywu
-	pesZctuKDLjjMBu0P+2pdA==
-X-Received: by 2002:a05:7300:f894:b0:387:235e:da0a with SMTP id 5a478bee46e88-389bc5b43aamr5691533eec.22.1796911145058;
-        Thu, 10 Dec 2026 05:59:05 -0800 (PST)
-Received: from 87d7d9e895fb ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befe690csm17849048eec.28.2026.12.10.05.59.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:59:04 -0800 (PST)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L26bbqP5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69A751F0092B;
+	Thu, 10 Dec 2026 13:59:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796911148;
+	bh=kotCXwStz2U20RqaEfPiIIcxXaQEtLDh1AhF5Q83lHk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=L26bbqP5on1SPsnBTwoTbAv5WHdyt+ckm1i/Fg2DfhbJXvc+W6ksESSsOqJrVgAV1
+	 LvQkJoWlHBATF7j5OZxKZpzLjtBRQ3T+ZBMQSvIIwFOMnyGka52+4EM/BjQ/ApcunS
+	 CQ5pTa4B0mb1dQ4BAGuTnIcOj4gaU1JDvduBB+jg=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	"Michael J. Ruhl" <michael.j.ruhl@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 327/509] drm/xe/vsec: VSEC requires soc-remapper
+Date: Thu, 10 Dec 2026 14:37:54 +0100
+Message-ID: <20261210134032.015511236@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+References: <20261210134023.226654407@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,91 +63,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: [REGRESSION] stable-rc/linux-6.1.y: (build)call to undeclared
- function
- 'ucsi_sync_control_common'; ISO C99 and...
-From: KernelCI bot <bot@kernelci.org>
-To: kernelci-results@groups.io
-Cc: stable@vger.kernel.org
-Reply-To: kernelci@lists.linux.dev
-Date: Thu, 10 Dec 2026 13:59:04 -0000
-Message-ID: <179691114354.38397.9938875832285450643@kernelci.org>
+Content-Transfer-Encoding: 8bit
 
-Cc from: regression/stable-rc.yaml
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-New build issue found on stable-rc/linux-6.1.y:
+------------------
 
+From: Michael J. Ruhl <michael.j.ruhl@intel.com>
+
+[ Upstream commit 90cdfd6f1f6435aaed7fe4f629bccfbfd9bae3bb ]
+
+Survivability mode includes xe_vsec_init().  VSEC requires
+the soc remapper to be initialized.
+
+Add the correct init to allow correct VSEC behavior.
+
+Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Fixes: 32eab46a6160 ("drm/xe/soc_remapper: Use SoC remapper helper from VSEC code")
+Signed-off-by: Michael J. Ruhl <michael.j.ruhl@intel.com>
+Link: https://patch.msgid.link/20261124020752.30551-24-michael.j.ruhl@intel.com
+Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+(cherry picked from commit 404abb4f2496e778be20a0225e638f2bcc8ad702)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-call to undeclared function 'ucsi_sync_control_common'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration] in drivers/usb/typec/ucsi/ucsi_acpi.o (drivers/usb/typec/ucsi/ucsi_acpi.c) [logspec:kbuild,kbuild.compiler.error]
----
+ drivers/gpu/drm/xe/xe_survivability_mode.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Log excerpt:
-=====================================================
-drivers/usb/typec/ucsi/ucsi_acpi.c:232:8: error: call to undeclared function 'ucsi_sync_control_common'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-  232 |         ret = ucsi_sync_control_common(ucsi, command, cci, val, len,
-      |               ^
-  CC [M]  drivers/usb/gadget/function/f_printer.o
-drivers/usb/typec/ucsi/ucsi_acpi.c:251:18: error: use of undeclared identifier 'ucsi_acpi_read_version'
-  251 |         .read_version = ucsi_acpi_read_version,
-      |                         ^~~~~~~~~~~~~~~~~~~~~~
-drivers/usb/typec/ucsi/ucsi_acpi.c:252:14: error: use of undeclared identifier 'ucsi_acpi_read_cci'; did you mean 'ucsi_acpi_read'?
-  252 |         .read_cci = ucsi_acpi_read_cci,
-      |                     ^~~~~~~~~~~~~~~~~~
-      |                     ucsi_acpi_read
-drivers/usb/typec/ucsi/ucsi_acpi.c:49:12: note: 'ucsi_acpi_read' declared here
-   49 | static int ucsi_acpi_read(struct ucsi *ucsi, unsigned int offset,
-      |            ^
-drivers/usb/typec/ucsi/ucsi_acpi.c:253:14: error: use of undeclared identifier 'ucsi_acpi_poll_cci'
-  253 |         .poll_cci = ucsi_acpi_poll_cci,
-      |                     ^~~~~~~~~~~~~~~~~~
-drivers/usb/typec/ucsi/ucsi_acpi.c:254:21: error: use of undeclared identifier 'ucsi_acpi_read_message_in'
-  254 |         .read_message_in = ucsi_acpi_read_message_in,
-      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~
-drivers/usb/typec/ucsi/ucsi_acpi.c:256:19: error: use of undeclared identifier 'ucsi_acpi_async_control'; did you mean 'ucsi_dell_sync_control'?
-  256 |         .async_control = ucsi_acpi_async_control
-      |                          ^~~~~~~~~~~~~~~~~~~~~~~
-      |                          ucsi_dell_sync_control
-drivers/usb/typec/ucsi/ucsi_acpi.c:226:12: note: 'ucsi_dell_sync_control' declared here
-  226 | static int ucsi_dell_sync_control(struct ucsi *ucsi, u64 command, u32 *cci,
-      |            ^
-6 errors generated.
+diff --git a/drivers/gpu/drm/xe/xe_survivability_mode.c b/drivers/gpu/drm/xe/xe_survivability_mode.c
+index 732d784772548..1df4c5e2392f4 100644
+--- a/drivers/gpu/drm/xe/xe_survivability_mode.c
++++ b/drivers/gpu/drm/xe/xe_survivability_mode.c
+@@ -18,6 +18,7 @@
+ #include "xe_nvm.h"
+ #include "xe_pcode_api.h"
+ #include "xe_printk.h"
++#include "xe_soc_remapper.h"
+ #include "xe_vsec.h"
+ 
+ /**
+@@ -333,6 +334,7 @@ static int enable_boot_survivability_mode(struct pci_dev *pdev)
+ 
+ 	xe_heci_gsc_init(xe);
+ 
++	xe_soc_remapper_init(xe);
+ 	xe_vsec_init(xe);
+ 
+ 	if (survivability->fdo_mode) {
+-- 
+2.53.0
 
-=====================================================
 
-When fixing this issue, please attribute this report according to the
-patch submission rules:
 
-Reported-by: kernelci.org bot <bot@kernelci.org>
-
-For complete logs and details about the environment used, see the issue
-on the KernelCI dashboard:
-
-- dashboard: https://d.kernelci.org/i/maestro:c8ce827874469357600848f718f1af815270491c
-- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
-- commit HEAD:  06c436a160d47831b7e3a5fe9f29a6a3c41b160b
-
-# Builds where the incident occurred:
-
-## defconfig+allmodconfig on (arm64):
-- compiler: clang-21
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b1a918e1849c4b872e745ef
-
-## i386_defconfig+allmodconfig+CONFIG_FRAME_WARN=2048 on (i386):
-- compiler: clang-21
-- config: https://files.kernelci.org/kbuild-clang-21-i386-allmodconfig-6b1a91f41849c4b872e748f2/.config
-- dashboard: https://d.kernelci.org/build/maestro:6b1a91f41849c4b872e748f2
-
-## x86_64_defconfig+allmodconfig on (x86_64):
-- compiler: clang-21
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b1a919b1849c4b872e746e5
-
-#kernelci issue maestro:c8ce827874469357600848f718f1af815270491c
-
---
-This is an experimental report format. Please send feedback in!
-Talk to us at kernelci@lists.linux.dev
-
-Made with love by the KernelCI team - https://kernelci.org
