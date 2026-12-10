@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894049;
-	b=Sp2K+9ySt1JAFbf1jEm1DVwwkOY+klQkcRQZWggcxQkJm2YOf5tul7ujaTWNI6jvgdAP
-	 w7+hBrluEgz8U752gZWFtJKcJmGoiG1DlpaMDb6IwfiRjLvkxDHSWVY5KTyVukKTUOPw+
-	 Rs8vu8GB+zRUJwuJi/O+YyicccQlHSBhop/fCn5vXQ5Z8cvh47iDNAca+umw61DC86WeI
-	 R1jSH1QHXij6EHsniHy3K/aQkcyg8799PNK2HAZtfwJMMJYNOoZZaSVg8wBbbSByY5voz
-	 DSoafJRi0oAQMHD2xbZXqJuvVMzaBHPDwIoEXRg9pCPGwaN3e1IMZo/VFx+2xWODaXA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894049;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=LFUp8KI60ss+VEwn7XmPPijexwXvbpUGPlzNVgjdBNE=;
-	b=4f4mfs+V0uTO9qFrFPTDpkQkkQVrasGeknOscddB7MUk16HSD7K2sEJQm0dgcsyGeeen
-	 j8U5haPg+fpsXz4/0RijZ+tfOoyWDCVnI2i6vL41JJu/KtK9j9vYoEhE4jUZMQvQXe2jn
-	 tqC7t6y/8h4JY0GQsYMSOuQaM/EtkeSB2nzz3L1pCUTNHjMDTl9x3KBkLsTW161OL+95v
-	 Jqljz/Uhh2PISW1I4lpSYPN0+3ssYn1JvMfrzopxrIxwkINiuHbtBmiePj7AxJ3+JB1nN
-	 FrHa14qTzeK1kHmT6L40a1dWNUzFeV5SZ6gKWHzHeIuvU1N8ol+aLFhUVnrSrgJqFWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=chinamailservice.com;
-	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
-	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=GbhN1DCG;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=MkP2KRhw;
-	arc=none smtp.remote-ip=23.251.234.2
-Received: from e234-2.smtp-out.ap-northeast-1.amazonses.com (e234-2.smtp-out.ap-northeast-1.amazonses.com [23.251.234.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.132
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796894266;
+	b=1xmXhyk2G0zR+XwqLDefch9qGB95aOP6ZnMhNGCNzeh6Q2m6UDMrQnVdgweVH+Zse0Ev
+	 pjoRLj675wzFU0YTu3dPvqodeS0bGoRtix/rl0H/agBNqPLf/f2LLjc4iebhCm6oQjz1P
+	 qEvKi+7FoEBwp3Tin5cSYyMQRKa1erGNh6GTKm1n8m/zhGyKrdIk0k0Oz+oSypmtX0Mn4
+	 Iy9E3Xj+AEvUlNGBIt9fK1+dxp8XduNQBSvhCsXuuCxajcCeaBPyz2ZDgb+ARooRk5pP8
+	 mZCW6ima3vBbcJpUyknhQDDylr3vbmG7lkNSfKXcsNjBzZ83psZKp3T9sm8GoAl0D+g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894266;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Px9QudVZst1gdPjJboEbuwX2/cAvjuq6HZt3XP4xvr0=;
+	b=iuQiv2RtQ9l/bYjMYQLlcB2QAWDXc4W0DIDJNyE2Pd59D+kKXeC0NBxtIl2r9JgkqAu6
+	 wb4ZopFrdVF9VQrZ7R0L/p3J/wTsbL/vp+N7Sz5aRjN5BjEx73BacX8dqA+jt23HlgeHH
+	 d6k04vOLolU2KVay4GYfosOkNjqexmYXQa5uSyyGDVPBrWuOjRe6oOXN6Ndq1a0r+Yzj/
+	 uuzjJ0aSF2e+I85i8HDBRJ29E11E9+kWuDAJ0KyyKpqjTxgDB/V0pi9oa8rxzFIfulFXS
+	 zrs6+npEIAeNCK4jGZ6rx115HUj/rKPFi1Sj9gBs5eK8Im4nkB2edaTgNlWUW6zVIIw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ukl+sVA5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.132
+Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1443606A682
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:14:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1443606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE803606A330
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:17:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE803606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=GbhN1DCG;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=MkP2KRhw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
-	t=1796894047;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
-	bh=LFUp8KI60ss+VEwn7XmPPijexwXvbpUGPlzNVgjdBNE=;
-	b=GbhN1DCGqRvY/KTx5dkV1sQ3EAy/nxtVgbMe0dOlsl/DcCqRZUcvCCTC7sfmuxIx
-	fB6h+uWW6NhYFxemP2Ty0mPlmyNVD3D8dwEbFWXXVfvf9j9xQ5CDRGjKMfBH9bWktSS
-	KThtPuGBWco0sc59BiKNsonygvap1Fbtitt3driAk1KBSdoU0jaSquckbpQz1EyemSY
-	8HNGNyMPKk+7RZtjR2Zv2eOgKaqpcyvwHUbdvfu5ZFANymEgYdOotDC1EV2WEZeqU2X
-	tpNS6RI426mahkoC47nQXvah5KgJ0YJQQRV9yvbXwEQZ72GN4Mk63BlAdYy/mCsZMYz
-	18Q08pbcJQ==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796894047;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=LFUp8KI60ss+VEwn7XmPPijexwXvbpUGPlzNVgjdBNE=;
-	b=MkP2KRhwOEA2mW7ppGpZkdVz+b+VYOGfwKpZfUVdRhUShaXYWgJ7lEYDZPZ6guoc
-	5DZDNhu4DQ0VLHu2rU6Gs06PfH7uBk+2V1Uv5qYaaBQlM6jgKJNbXA6NdXcT1/iZrJK
-	mX3Qv7D6g9hV7viAFEPfooecZ18fEJTgzNJ/8cfc=
-From: Customer Care <care@chinamailservice.com>
-To: stable@vger.kernel.org
-Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8B=E2=80=8C?=
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ukl+sVA5
+Received: by mail-yx2-f4.google.com with SMTP id 956f58d0204a3-679a254a724so629709d50.0
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 01:17:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796894265; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kpZJZyPgpvkJfF8vJEal9o+okPvOxJ002Cbew5+cxFOdIO8+P7qbVQTPTmuqdPz1Vk
+         kZEnFGPVP82wvR+E69mOK6wbVTEQFiR4TFqvRe/cX5to1eBZHVStW7WMHRe907r87Tuv
+         tgKM2HDP38BM3ojShMHBzEYmchS6u47HIusrLqxF8FFkt35LkSCT6wNrLm37HxGnmJxf
+         7EZOstOYG7UyrZOcGUHgfvmrlpUiYmMRY2J5DSR/Kgrvb5R8yBrv6z6m3weEFK9XB9y8
+         GzE8KpQWuyaweBt4y6dB7Fb1kIw+0ry8hE1+bQnRWWq+G185QQChAUDgTamlr76fpG+j
+         RDNA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Px9QudVZst1gdPjJboEbuwX2/cAvjuq6HZt3XP4xvr0=;
+        fh=LZCgla4039ntZLvN5JwBnpAb7PfB2Z7C9qxBcc09Lvo=;
+        b=nDUn2nd8xkmicohLiAAIOOrM7c5i0v2iErRgW1ddi6eWVURSJXpnzCjFejJMRsR3xQ
+         SrUbGU+47pikVYt+BQ8zbhbfuqxACQ89OxA7mrSpkz6Lqg7vQ0LX4ofuQ6vbmFo+FcsF
+         UxfLazNVJhoDiidYUhTy9+BBvhhnDTdmsKav8IUDWDC+F/d2RDnSJe6I+xnIebO+Xc6k
+         y5gpwaFhwzTo/ewOHQWTT9hGH/pXA5Iiz6pEoGDzvoThgCuJq1tS4Y6Dwi2pX0PIWpfW
+         8nhHc64juFRQB0oHmqj5PyutgQ6FzTHCUmAHa7PX5AxFREnlv4pY8bSs/Q1ONJTgG5cV
+         g1ww==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796894265; x=1797499065; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Px9QudVZst1gdPjJboEbuwX2/cAvjuq6HZt3XP4xvr0=;
+        b=ukl+sVA5IwM06tmYVWfp88QkpgSUrwbH5FbguyDYjGd3kSD+rRcLl9t/FlLMG9JOxB
+         WvFAT/sAKW0p7anZ+cmAC9BRNEPau4C44aHmhAZJn1711SeFJ8bf/ZjM0i8pXI83CB5X
+         rvnhsAdCzD6tjwDimWOarweZBTaJhkO4CcSHqtao3zKlmr815P0VCtiscW+JYNlWGcUm
+         D/+GnW0cAXTAwrlnKJ1ftKT4sDVUcPjHmKIOkgAF0oWb3nwka+2fBrflCf33/XDFNmlA
+         ZRdubDVqSnwrJS+IzSniCNROXlXbEeTgNvxxwggB3i+olsTc8KfxKCgzjyLG/87YF9hk
+         mIhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796894265; x=1797499065;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Px9QudVZst1gdPjJboEbuwX2/cAvjuq6HZt3XP4xvr0=;
+        b=gEZs423M4DiA1vKd/+2UuLrM0ExiMwigpN89B7AqqzFrCRQ85hNrq0fOwsDKhyG0Di
+         M3qeMNdWlUaoeijesl7aS4sSYKrtPvg+Gf4/zdbUn4ywjnZfzuUQdH+Zv3YBpsSQn0wy
+         B3E3i4sVTsJd4gd6oPFa/U6TCebNMJWGfRaL7sWXrT7ApqH0eF17Is1RQUL+RPqpWLRk
+         24zo8eVEqlkRBnerZgJrI+cbu9RCch9GPSTmMoC5khnQE5F+lLO+ulsSUVhkedvAjziF
+         FrGj0aW0QCrAkFC605wutXLoz2Khi2EQ8ZtIEoryXZDddYZKc7VK7I6C04z+gNoOC395
+         zoAQ==
+X-Forwarded-Encrypted: i=1; AL+hErHkTmrQ9BRHeAZ/rOgGcl+cNADndHCMixGOY0EeYu9FMUjIYiM+XDFnOh1WVcb9vJdoyHsdcww=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9xFaneOMxmx1m010EEV4qVLROLIRDVh/UMaOMLhuBOFaMlGpox
+	W/2Tysp8CAGMCkFi1LAAgAoOpIvGqGH+ZF0ej6tSuA92QIOAV9khiHYteHnJXYUJY852l8g0VTo
+	X2GOrvD+KtPw8KszqRokVaGuIjQAO304=
+X-Gm-Gg: AZFdTZcUL+lD8laQJtAqu1+yxSrIHKoRcmSGRoIWuyXq2/z5tQrBTYnp9NNM0tO+TUz
+	FIdRKZdg4Si5f219kqBQSU8bDGjUaWaRclwk1r05WpTF93KGXaaJbZbCutj8U4RW9qczBHaAs6E
+	wPDUucK3xPCEf1IsPiy8YGCn3oouu+4SyZ9bq578S+NOVodhBir3eJ+RE25erTpKRtyb6sy0CbP
+	cOvqG6geu9CxV7bQ+A+lmgBXxG/AHXWYpn/xCzuqyz2VSuM3YCPHByczlnhK592K5pwTJo72ipB
+	a4VundBj6t3KTVsu30t8Cy1Ugx4soI9v683x2gVWKRWDD8CYBo1MjaotFcjxmvwo1WmiytE2TUN
+	+QlsfgTdow/v7FL9CLAvvo6GkhL+Pj6vjCvWv
+X-Received: by 2002:a05:690e:4188:b0:67e:98f7:212 with SMTP id
+ 956f58d0204a3-6802db33410mr2317430d50.64.1796894264837; Thu, 10 Dec 2026
+ 01:17:44 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,24 +104,29 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+References: <20261210025131.3401706-1-l1za0.sec@gmail.com> <kkiubixoelbfcwdtx3eufrjqax55xdg4xtfqjsi6ntcuesu6du@pc7ilg4cusd7>
+In-Reply-To: <kkiubixoelbfcwdtx3eufrjqax55xdg4xtfqjsi6ntcuesu6du@pc7ilg4cusd7>
+From: Li Zao <l1za0.sec@gmail.com>
+Date: Thu, 10 Dec 2026 17:17:32 +0800
+X-Gm-Features: Aa3M54odccZiMc8nB1yjWUmT-Gf-s7MSH8Z0zrw-Cfm4xmDw16Ks47MQxvBWnKE
+Message-ID: <CAAwbnpc9HbX9uh8AVpnBg44ARwavfEqeGpwfxMmF1pKsz2p=pQ@mail.gmail.com>
+Subject: Re: [PATCH] gpio: cdev: fix memory leak in lineinfo_changed_notify
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Kent Gibson <warthog618@gmail.com>, Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Message-ID: <010601a25f3b3e11-099eb00e-cea3-4cea-b4d7-9abe4eceeb76-000000@ap-northeast-1.amazonses.com>
-Date: Thu, 10 Dec 2026 09:14:07 +0000
-Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
-X-SES-Outgoing: 2026.12.10-23.251.234.2
 
-Hello,
+On Thu, Dec 10, 2026 at 4:30=E2=80=AFPM Bartosz Golaszewski <brgl@kernel.or=
+g> wrote:
+> As per my b4 response: I already applied it. When resending: either bump
+> the patch version and include the changelog or use the [PATCH RESEND]
+> tag.
+>
+> Thanks,
+> Bartosz
 
-An unpaid balance on your AWS account has placed it in the suspension queue=
-. The suspension takes effect on 15 December 2026.
+Thanks for the clarification. I'll keep that in mind for future resends.
 
-Sign in to your AWS console to settle the balance and remove the account fr=
-om suspension.
-
-Kind regards,
-Customer Care
-
-https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
-/suspension.html
-=E2=80=8B=E2=80=8C
+Best regards,
+Haocheng
