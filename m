@@ -1,63 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902628;
-	b=puY6yKSfff4aICPkZz/odOCrM3zovCeQej0I1IozSXz96cFPS5A3rasj6Ibc4bnoOeAj
-	 dZ2fuEySffAPwAWydOT9avtlgvNLuUDZLhHbKYbGm+boAtCzprXhNVWvxYaxv2g8mpdTX
-	 Ev5xfp4Fqpu4sq9BxfVzL7h8QZ9PeXhNbN7ao5VZKspe/TWqo9LX4R4FtqUjxWVRPk8Wu
-	 4RnJkCTFHEN5QJxshsNsGT9DGapA9e+O4XmZH/FJOoQX6yicB5P0G7OJumJ/ifpY94M9y
-	 6BGHDWgsseKOEyIMpbykipLlrSNkqNx7wrC7GFdjwTk2m3ugywlmdDGyGmv0TbpgEDA==
+	t=1796902634;
+	b=RavMk7LtOLnsy+/MuQ5xMUufTQFweuB2disBIMW7wjlVb/x8vaSOKLqNbyhtIyYeaw0S
+	 GeZV1Ah6jcOTVAhduIS5RmByde76nRtgL0O//io1Kr9NTbP/4czNIpTRBYrv6lbinjVdH
+	 90yGj/pMHxJTx68DQgK6NUq5FWqo9Fnge1uOJz73GeNq/LvdHCOlJjCRCnC8tOfrxnHAN
+	 BjbxktMx9XQWth6/RlWihRTG1f73JAF0umeiX6jPvTa5eN0si1mBImfyfc9l1tt8ugAlj
+	 FP7X3J1L33u5SAo5delsl8E9tLlp23wDwC3Cvq1YLMmio20IdwHLqzSwINtNDnMe9+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902628;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=gg931jb6xAO0+b30/RjZFPUlefBhrGRqrsOUkZ2yVVE=;
-	b=Mojhu/RSAHcnXmAKRRbn365d1rLMm8Bw/+oxaMAqKTPqs7LQYc5qfYs2IowB0+T+KS3t
-	 HVd4FpzxQKshC1Ktv3pToSr7nhbhhLEUEHSY/2gJHpmdsyAalNVy+TvUidNID2J6kNvln
-	 lAqQq9nvxbSnFsdjNpV9I9o5Wf0LsCmg3n+zCGpMQ2tA+sRwPWC3oT1JH/x04BYXirk/g
-	 vlflmkM6FnlqO52Oky3aXmxdqpyUz3fbbZP/Dh8m8s71Gc0j0YuNVrq/oGYNjjQrhsOvt
-	 XEk68sq/oYs3X1Uz8zOa6ZUJnopV+O09hqo0JqvJ+N2jefHTretTnz5V9XWDOf+NC6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902634;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=arVZ38YmuywBA84XYGF6m7LfvUs0ame7mfX37L4dX0A=;
+	b=0GGct9N61j0pUw2IvCvYlK1CS5R+GtuPKTWMNdcNVRvoHNRpBe0fUZhfqZZbcTv25YwG
+	 qXp8RSzF37Z1zZDHC6zIxe1K30ZfYjoWmdMN4u8b3yw3VGIVJLtOnvz3ravWUc1CINo84
+	 7LbTqsfhhwYhLFRVf70CUL0KPrcjQ6c/0Cr1X6iHLzvcIAVbx3BltBMjU0bKmo2Uyhlyn
+	 rnADrxfWwTDsBGp9S1kdizDeVpkl+0NETSwj5ZEqziwMj0R5EU0+TaV1rzqum9EOIMjYn
+	 tpuhG57bd9aRXBr4G6edMMsI/+Spdo3x2+V+aAP0+K3kviZOF93TNDqMGXwOWN98hfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UepDkxy5;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmvF0RlC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5995D606A31A;
-	Thu, 10 Dec 2026 11:37:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5995D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B47606A323;
+	Thu, 10 Dec 2026 11:37:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UepDkxy5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=gg
-	931jb6xAO0+b30/RjZFPUlefBhrGRqrsOUkZ2yVVE=; b=UepDkxy5H6hWOp+Dv5
-	Dw+wnws+2yZyOMgv2Mj6gKFCmz5rEAsmwLxg6n7pLzZnxuRLRj8Cn6VyGkmA5Qd3
-	uDKqwSDTVBdo7mHE6/CVMM9ounj9YBeLOKBALJ9PSGrY11X8gAjHkfo11vpjdRYQ
-	i2WcWJoOKLlgoRnCCix+lNR/g=
-Received: from LUOBO-DINQG8T.hobot.cc (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3l8_AjhprwsM9Ow--.7535S2;
-	Thu, 10 Dec 2026 19:36:35 +0800 (CST)
-From: Rui Wang <wr574332525@163.com>
-To: andriy.shevchenko@linux.intel.com
-Cc: ilpo.jarvinen@linux.intel.com,
-	gregkh@linuxfoundation.org,
-	jirislaby@kernel.org,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Rui Wang <wr574332525@163.com>
-Subject: Re: [PATCH v2] serial: 8250_dw: Handle fractional divisor rounding carry
-Date: Thu, 10 Dec 2026 19:36:21 +0800
-Message-ID: <20261210113621.403-1-wr574332525@163.com>
-X-Mailer: git-send-email 2.53.0.windows.2
-In-Reply-To: <axp0OSNx3yWxPU62@ashevche-desk.local>
-References: <20261209113600.446-1-wr574332525@163.com> <20261209121737.1855-1-wr574332525@163.com> <axp0OSNx3yWxPU62@ashevche-desk.local>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmvF0RlC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C1C61F00A06;
+	Thu, 10 Dec 2026 11:37:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796902633;
+	bh=arVZ38YmuywBA84XYGF6m7LfvUs0ame7mfX37L4dX0A=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=fmvF0RlCMCUDBh7Bw/mWIsBDMBzwyER3c+MyYq/D6ybk0sOvQ+GlmlAYWC20Q7khs
+	 6RDG4MuKnXuRl47N9oH9ljf+eveRkwwGP1ZsOTHp9qtFdGfH7A36nzXg+ekX7H8YFy
+	 K/M6QY84YDz3IhlccPpx/NOQxfp4SsQDLSKSRSAbgEJJytLAvj+Dq9nDTT9DMBMCis
+	 yIFos/hLoiUXiIahjX0mghwYD5e271BsLlqi5lleOxlfsT+kQ3SN2rZ3+/Vi8r3VoL
+	 5peOu7dpuz7Us2HqosSrB8Gr33lVgB1y+2joEYAlxbxSfnPX540SHflemAI83VWhDq
+	 ZowcOzbNb3DBA==
+Message-ID: <781624b4-d4d7-4d2d-a6f7-667f05c0202d@kernel.org>
+Date: Thu, 10 Dec 2026 12:37:09 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,81 +51,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Subject: Re: [PATCH v2] iio: inkern: check info in iio_read_channel_label()
+To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Sean Anderson <sean.anderson@linux.dev>
+Cc: linux-iio@vger.kernel.org, stable@vger.kernel.org,
+ Siratul Islam <siratul.islam@linux.dev>
+References: <20261209-iio-inkern-label-v2-1-93d6bb75ca0a@linaro.org>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261209-iio-inkern-label-v2-1-93d6bb75ca0a@linaro.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3l8_AjhprwsM9Ow--.7535S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw1ruryfuryrGFy3uF1xZrb_yoW8Zr4fpr
-	WDKw15CFn7t34xCF15Aw17tFyUZrZ7Ga1jqr1IvFWq9a13Xr9YvFWq9FWFvry5ZrsavayY
-	qr4Yqr95AF4qkaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU0dgXUUUUU=
-X-CM-SenderInfo: lzuvlkittskjqv6rljoofrz/xtbC1AQ2zmsajsSRgwAA3B
 
-Hi Andy,
+On 09-Dec-26 14:31, André Draszik wrote:
+> When a provider is unbound while a consumer driver such as iio-hwmon
+> still holds an iio_channel, a subsequent label read through
+> iio_read_channel_label() triggers a NULL pointer dereference:
+> 
+>     Unable to handle kernel NULL pointer dereference at virtual address 0000000000000030
+>     pc : do_iio_read_channel_label+0x18/0x70
+>     Call trace:
+>      do_iio_read_channel_label
+>      iio_read_channel_label
+>      iio_hwmon_read_label
+>      dev_attr_show
+> 
+> iio_device_unregister() sets indio_dev->info to NULL under
+> info_exist_lock, but iio_read_channel_label() passes chan->indio_dev
+> directly to do_iio_read_channel_label(), which dereferences
+> indio_dev->info without checking whether the IIO device is still
+> registered.
+> 
+> Lock info_exist_lock and return -ENODEV when indio_dev->info is NULL,
+> as iio_read_channel_raw() and the other consumer helpers that call
+> into the provider's iio_info callbacks do.
+> 
+> Fixes: 0214b27fc949 ("iio: Add iio_read_channel_label to inkern API")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Siratul Islam <siratul.islam@linux.dev>
+> Signed-off-by: André Draszik <andre.draszik@linaro.org>
+> ---
+> Reproduced on a Pixel 6 on next-20261208 with iio-hwmon as consumer of
+> the Samsung S2MPG10/S2MPG11 power meter driver (not upstream yet). With
+> fw_devlink=permissive there is no device link between iio-hwmon and the
+> provider, so iio-hwmon stays bound when the provider is unbound through
+> sysfs:
+> 
+>   echo s2mpg11-meter > /sys/bus/platform/drivers/s2mpg1x-meter/unbind
+>   cat /sys/class/hwmon/hwmon7/power1_label
+> 
+> Without this patch, the label read oopses. With it, the read fails with
+> -ENODEV, like reads of the value attributes, and sensors shows N/A.
+> 
+> The patch applies to v6.18 and v7.0 with fuzz. v6.12 needs a small
+> backport, because iio_read_channel_label() has no buffer check there.
+> ---
+> Changes in v2:
+> - Trim the backtrace in the commit message per submitting-patches.rst (Andy)
+> - Add a blank line after guard(mutex)() in iio_read_channel_label() (Andy)
+> - Collect Reviewed-by tag from Siratul Islam
+> - Link to v1: https://lore.kernel.org/r/20261209-iio-inkern-label-v1-1-3058d0c51728@linaro.org
 
-Thanks for the review.
+Hi, please wait at least 24 hours before submitting a new version, even if the
+difference between versions is trivial.
 
-> Please, provide a code (in python, in shell or in C to confirm that).
-> I see no such thing with this data.
-
-Here is an example with a 6-bit DLF:
-
-    baud = uartclk / (16 * (N + FRAC / 64))
-
-With uartclk = 14740000 Hz and baud = 921600:
-
-    base_baud = 16 * 921600 = 14745600
-    N = 14740000 / 14745600 = 0 (integer division)
-    FRAC = round(14740000 * 64 / 14745600)
-         = round(63.975694444...) = 64
-
-FRAC = 64 is 0b1000000, but DLF only stores six bits. Its effective value
-becomes zero. Since N is also zero, the baud generator is disabled. The
-rounded divisor should instead be N = 1, FRAC = 0.
-
-This Python code follows the unsigned DIV_ROUND_CLOSEST calculation:
-
-    uartclk = 14740000
-    baud = 921600
-    k = 6
-    base_baud = 16 * baud
-    quot, rem = divmod(uartclk, base_baud)
-    frac = ((rem << k) + base_baud // 2) // base_baud
-    print(quot, rem, frac)
-
-Output (integer divisor, remainder, fractional divisor):
-
-    0 14740000 64
-
-> The maximum rem can get is base_baud - 1.
-
-Yes. For baud = 921600 and k = 6, frac rounds to 64 when:
-
-    14630400 <= rem <= 14745599
-
-Since rem = uartclk % 14745600, the corresponding clock ranges are:
-
-    14630400 + n * 14745600 <= uartclk <= 14745599 + n * 14745600
-
-where n is a nonnegative integer and uartclk fits in its unsigned type.
-In these ranges, the function returns quot = n and frac = 64. The DLF
-field becomes zero without incrementing the integer divisor.
-
-> Try to write the commit message yourself and squeeze it to the point.
-> Better to move most technical details to the comment near to the conditionals.
-
-I have shortened the commit message and added comments for the carry and
-saturation checks in the prepared v3.
-
-> Isn't it already guaranteed by the above?
-
-Yes, serial_8250.h already includes serial_reg.h. I have removed the
-extra include.
-
-> With the added code it's better to split
-> *frac assignment from the quot/rem ones.
-
-I have moved the blank line before the fractional calculation. I will
-send v3 separately.
-
-Best regards,
-Rui Wang
+-- 
+Kind regards,
+Joshua Crofts
 
