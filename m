@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915789;
-	b=QeW5nU+5p6oG94SOW+XSN4fGGjXgFmthHCnKNY3Bb0E7xsuDtA9ZNoATH0Xwly+WYPnV
-	 hjkQT05N+izA9tGjOU80JeaniEQEftRLPC+ZMVt7hYWstzTnm2h43x5Nog3V8NtwoBGZ1
-	 TnoctkS5CTii7UUeZI5aQA6C2fhxWIvyNvrKPEPUi6iBlH14rC0yOW59TJ0qPC+OnTbII
-	 ipZBp1tZG2wIZ3nTo0NkygNmxX1dmcUJHZHiYFPrgOF34i/lUZfwj5vQpEpg7ZnEbC/w6
-	 V6uphTemMcx1XA/B8uxnL4FBCj8vO/2irv7wbctbgbfmiy9bk7i1YVtewmvjLJsSsQQ==
+	t=1796915792;
+	b=1pEK6du2YEMRDWYRjIvTw66a2+ne/GdybJXpsiwKaG4Vwvsu6QzZQH+BciUfbP+DJytw
+	 xIMYWNdbcE5MI6lD6EMYn5N/+ueIj+hKh38H/MzgtqNlcOv9fCpAjE861EsLyO8X178VQ
+	 XgnpNhQXQgC7wCnzqQEcg4Lk20+1N5D2E4z6N240/LJK95+lw39cM4gXQQP4JTISBxmvw
+	 30020Vj+KY4opxguSQhcy1HiyH2SDBxy9XeT4et+z92dScdnIxy+LwyepW1xi/N7XZQVd
+	 iJnzKQtFpeYBQsl6EktdS1hefSJuT4S5xSpJwfVmnE5Fak4CoCiE2mdLRpmtJEphvQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915792;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MlMfrWsQgOSl2YnRpN+VG7MjdtBI7bpQBXKeRxQqGXw=;
-	b=CSLenxdHjU1nlW/nXUvJQx5RYIdE2ONHNF7PJH0ubcslzlArEdvnpccNTsip+ZDOJuIv
-	 ANO7juSjsZXzp0Gz3lyX3kgRbC5d5JNtaLVuxPZlPo0+AmG9qIwHe6ZxX0nS/VKORSfm5
-	 Vz1rFyFb/yjxCm1Ts0HR8ULZbH1aBWAQ53BfzJZ61KkR3K8vUORSDeKb6re6fXBe4h1YC
-	 KKa9l0PvPR6GvrXRK3mVx8IcouZRs1462CWEr6ACP1k68/urucZR32A9+rkDtf+DNffpZ
-	 0LyFD6DHevs2fWvlSZumBfx8g0u9RClPv5RilT3IDKEslDwXA9LnZ+scNL8gZEoCz/Q==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gDOAY6lzV4ut8Jb42DtsOR47A8kBcj4hUBHnVBgRXEY=;
+	b=mzGncabf1HdVZrpcyMDId7nlJoQD+DuuHO8ga2xfQndzdIKROP8a7O8gZdAhM5VnABxV
+	 HYIgz3MvvHB7Xe8V895Ag8Hsr03HK+msh04IpMqticoUspM/XIq/wmrm7zqp3hbbeOWP1
+	 3CeHhkUS4xsXGx4cEIQ/4cczxtJuxARe/AQuwgFcumhKPKBlzQClQ8EzrisitOndWgXZ3
+	 AIgkC23PIArdag+NbHzLVnVtz2xQNS+8r4+lwOmBx3hGlmbPILB1MLIJW+7ocjk8kNEb4
+	 3er1G4AS23Vjo+sJUn74lcsK3bpgcXUNUsOLNyjKCXgSvCtjcKLDkwWPy+/99QUNi0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gx8+0BT4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fm24W3LI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D8C606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:16:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F4A606A31A;
+	Thu, 10 Dec 2026 15:16:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gx8+0BT4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 990661F0092B;
-	Thu, 10 Dec 2026 15:16:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796915789;
-	bh=MlMfrWsQgOSl2YnRpN+VG7MjdtBI7bpQBXKeRxQqGXw=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fm24W3LI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A46E61F0092B;
+	Thu, 10 Dec 2026 15:16:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796915792;
+	bh=gDOAY6lzV4ut8Jb42DtsOR47A8kBcj4hUBHnVBgRXEY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gx8+0BT4Sz++rvPjKwkmu1Z3liMyhCn/zcUKPyzDf1BtD7aT3JCP41jEOXZq+QOtv
-	 7A/NRxYsWQAFIVu7O5jVLfEVIa3aQ1TjoJbwN9fl7o3LyeBAJ7r7crtXxOYffYEUR+
-	 wA64/R27VGTJCZ9MhWn1qrD1HVWILTRnU8Xb2bRdLPGd1q3TPCzUgxRxs05R1AG5zs
-	 zJLTgENVz/1MS5V+wI3iq/sXWmshpXeOu6lmjYHKIR4BBx/DymUyXJv+4Uy+yxsT74
-	 T+Lrd7eV+/DcJs4/z3+gdCKQboS57G1koYlplVaQRa8DWo0g0ka2EksvqF6zHK0ImV
-	 ucGVhA8Ns+iGw==
-From: Sasha Levin <sashal@kernel.org>
+	b=fm24W3LIdC5OlbY/TCD7E5c5A/9sd9lTfzv4faRPyizm4xLkJ3EnkxYNL7BEUA4Fp
+	 LyaA4g/gFqZWOHv8u36LoX4XYgv0O+FUwjzqDbZ7uE5XfWL9oR3qoHXS03G0ASTTCY
+	 AmSjGO0FaOG0Q48vjMVAOVf/Q1Jn8DOeNr5Na4Bo=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Henry Martin <bsdhenrymartin@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Jan Kara <jack@suse.cz>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] mm: report all-zero cachestat for DAX mappings
-Date: Thu, 10 Dec 2026 10:16:27 -0500
-Message-ID: <20261210151609.3387758-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121044-array-confident-8eee@gregkh>
-References: <2026121044-array-confident-8eee@gregkh>
+Subject: [PATCH 6.6 157/502] xfrm: replay: Fix late packet handling with ESN crypto offload
+Date: Thu, 10 Dec 2026 14:35:05 +0100
+Message-ID: <20261210134027.369476658@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
+References: <20261210134023.102649807@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,80 +62,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Henry Martin <bsdhenrymartin@gmail.com>
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit a0b98d51112dc0f369c26d0b5db0e5a787d431cc ]
+------------------
 
-filemap_cachestat() treats every xarray value entry as a workingset
-shadow.  On DAX mappings, value entries are DAX exceptional entries: same
-value bit, different bit layout (flags in the low bits, pfn above).
-Decoded as a shadow, a DAX entry yields a bogus node id; NODE_DATA() for
-it can be NULL, and lru_gen_test_recent() then dereferences it:
+From: Cosmin Ratiu <cratiu@nvidia.com>
 
-  Oops: general protection fault
-  RIP: 0010:lru_gen_test_recent+0xde/0x300
-  Call Trace:
-   workingset_test_recent
-   filemap_cachestat
-   __x64_sys_cachestat
+[ Upstream commit 923cfbb140b613ce102b1a62c63a42403a749c35 ]
 
-Any writable file on a DAX mount triggers this once an mmap write fault
-has populated entries.
+xfrm_replay_seqhi() guesses seq_hi for a given ingress seq per RFC 4303
+section A2.2. Packets with seq < bottom are interpreted as being ahead
+and the function returns the next seq_hi. xfrm_replay_check_esn() redoes
+the same computation and defers to the ICV check.
 
-DAX mappings have no page cache, so none of the cachestat fields make
-sense for them.  Skip the xarray walk for them and report all zeros, and
-document the behaviour in the syscall's kernel-doc.
+On SW crypto, such packets then fail the ICV check and are dropped,
+unless they're actual packets ~2^32 in the future (very unlikely).
 
-This issue was discovered by Tencent CodeBuddy Security.
+But on crypto offload, the ICV check already happened in HW and isn't
+repeated. xfrm_replay_advance_esn() then increments replay_esn->seq_hi.
 
-Link: https://patch.msgid.link/20261125030432.274396-1-bsdhenrymartin@gmail.com
-Fixes: cf264e1329fb ("cachestat: implement cachestat syscall")
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: <stable@vger.kernel.org>
+The problem becomes visible when the HW state is renewed (e.g. bond
+failover or mlx5 mid-sequence ESN state update). The newly offloaded SA
+carries the wrong seq_hi and completely breaks ingress since all future
+packets fail ICV.
 
- mm/filemap.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+This was verified on b2b ConnectX NICs, with an 'iperf3 -P 2' test over
+a pair of SAs over a bond device in active-backup mode.
+After ~10s of traffic at ~10 Gbps, replay_esn->seq_hi was ~2.5M due to
+the two streams sharing the ESN state.
+Forcing a bond failover on both sides breaks traffic permanently.
 
-[ sashal: Retained the explicit fdput(f) after the DAX guard in cachestat() in place of upstream’s automatic file reference release. ]
+Fix this by dropping packets up to 2^31 before the replay window for
+crypto offload, since the SW seq_hi guess cannot be validated. Packets
+up to 2^31 ahead are accepted as new, same as old code. A burst loss of
+more than 2^31 packets now stalls the SA (previously up to 2^32-wsize).
+
+SW crypto is unaffected.
+
+Fixes: 50bd870a9e5c ("xfrm: Add ESN support for IPSec HW offload")
+Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/filemap.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ net/xfrm/xfrm_replay.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/mm/filemap.c b/mm/filemap.c
-index c8bdbbfe52e96..9790e5f7cb011 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -4451,7 +4451,8 @@ static inline bool can_do_cachestat(struct file *f)
-  * The `flags` argument is unused for now, but is included for future
-  * extensibility. User should pass 0 (i.e no flag specified).
-  *
-- * Currently, hugetlbfs is not supported.
-+ * Currently, hugetlbfs is not supported.  DAX mappings have no page
-+ * cache, so cachestat() always reports all zeros for them.
-  *
-  * Because the status of a page can change after cachestat() checks it
-  * but before it returns to the application, the returned values may
-@@ -4504,7 +4505,10 @@ SYSCALL_DEFINE4(cachestat, unsigned int, fd,
- 		csr.len == 0 ? ULONG_MAX : (csr.off + csr.len - 1) >> PAGE_SHIFT;
- 	memset(&cs, 0, sizeof(struct cachestat));
- 	mapping = fd_file(f)->f_mapping;
--	filemap_cachestat(mapping, first_index, last_index, &cs);
-+
-+	/* DAX mappings have no page cache; report all zeros. */
-+	if (!dax_mapping(mapping))
-+		filemap_cachestat(mapping, first_index, last_index, &cs);
- 	fdput(f);
+diff --git a/net/xfrm/xfrm_replay.c b/net/xfrm/xfrm_replay.c
+index ad54fe0b89ada..b28c6dad625b5 100644
+--- a/net/xfrm/xfrm_replay.c
++++ b/net/xfrm/xfrm_replay.c
+@@ -451,6 +451,7 @@ static int xfrm_replay_overflow_esn(struct xfrm_state *x, struct sk_buff *skb)
+ static int xfrm_replay_check_esn(struct xfrm_state *x,
+ 				 struct sk_buff *skb, __be32 net_seq)
+ {
++	struct xfrm_offload *xo = xfrm_offload(skb);
+ 	unsigned int bitnr, nr;
+ 	u32 diff;
+ 	struct xfrm_replay_state_esn *replay_esn = x->replay_esn;
+@@ -469,7 +470,18 @@ static int xfrm_replay_check_esn(struct xfrm_state *x,
  
- 	if (copy_to_user(cstat, &cs, sizeof(struct cachestat)))
+ 	diff = top - seq;
+ 
+-	if (likely(top >= wsize - 1)) {
++	if (xo && (xo->flags & CRYPTO_DONE)) {
++		/* The ICV was already verified by HW with its own seq_hi,
++		 * so the seq_hi guessed by xfrm_replay_seqhi() can't
++		 * be validated in SW.
++		 *
++		 * Treat seq up to 2^31 ahead of top as new, everything else as
++		 * behind: in-window ones go through the bitmap, the rest get
++		 * dropped.
++		 */
++		if (likely(diff >= BIT(31)))
++			return 0;
++	} else if (likely(top >= wsize - 1)) {
+ 		/* A. same subspace */
+ 		if (likely(seq > top) || seq < bottom)
+ 			return 0;
 -- 
 2.53.0
+
+
 
