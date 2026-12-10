@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928044;
-	b=U+tRr5dqCFlSSyNrpbEf4MpH2Bx1Nb2Zj8FebgXNy8qcnHHHSz0pLXd4WxuF8+/+0xZT
-	 B1wxBJIHp4uLhX0gOSprH3PBGiuzItSla9pj9R2b3qO/FlsEmvI0VOo0ZQ2GSrQA9ghYg
-	 Zn6eLtkmiFo4Xqu4mY9MiwWr6wrOd99d+flNufQuNhJU+ao+EsH2HFCSEB/qHcTROQEVk
-	 Z+gclxHktFF/ariSpbp3PBzj4mmw26x7REVH4nMxDcp2YogTF2cU4ZfmA2ZJygMkVYT8h
-	 jjTAyiBn5U5FlznlRhZkbO1r5Y3YaE2w1uqRfMW417WjtsCBBhRX6T5W1d3S7oqn40A==
+	t=1796928039;
+	b=SxUpgdMC8x3HYfXMw6lzNdBHA+Z2+1YxqdRfTizcjFqATSbQ+ZSFYJtYsMRz80of9y1U
+	 l0BFjOFTELf/zRy+D92km7qysmDXCYJ+FyKL1ASNPukhPR2Jucsan7Pde22nG25sTARDM
+	 R5JGwaixU+///QUot+td0AIVsUhomr317d/9fhRj2dU3wTQT1HCOgVDQjEdf1KwGHNk5v
+	 I9tYiEN65/OEj9NFgVP734mZj/QUjlKyYQZd5/35iwDs9MCbn0kpB6DU77qelhW4TYFXb
+	 Qr/WKHOlw1h/kIbWsfRwXOIKzAFNgnacPbEPPiFiv0UWNmRRjqGJHu10rW6HtFRtyAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928039;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qSJ7MFf0S+dh4dVWpGEFXAkPP4pvBY54vJh9PEbiVjA=;
-	b=xA2+BeVJ7vwMJbStLNH1MlJoICMFxkVH4SYsXNsWIiTeAi+wTUoUiGNKGPPk6cgoaoyw
-	 RmOVi5f+EegJ8+pQuVYpSX90L0McD+VP/5IU41Y8ond/oMNRCGo8wAqbdiI8919Z6972k
-	 W34FU+suTCTeC2w4vCf3iasiyZrr9mPrxAchEr1H4et0F4OwZKQd8WRTgdrk5vfeBOU9X
-	 kWf2DdTMzDTvW/fvooin8w3s4R/OmXQTtFjOKQuYFUMuJyTalaRWTu8RV3/R+VpK9gbHC
-	 J7Wdvay7OFpscgU8We6hZGlL0/a3t0jjrSBYgpoj1iarMPKKnbZOde7hnLCHHWq2KHg==
+	bh=gndlhOiyPdeBr/wJrlIXu62BPt5g2VYmSaZnoKLfUwg=;
+	b=IDY/xXSEJBMg1jT5f9/NYpwmnUK/gXdQJ5rF7o6dHHsFGQnCn6ifzrHCxBdm+Z2QyFFU
+	 6Zqb6tiEqaLhd8HPMapQjgFzSVjffZXtF4Zc7OzjZHJ9nugc/b1sMQP8rFiXX6n2WAvmx
+	 x6Hh9KNi82FHjN6zTWh1T9O2znz6QFr6CO7v8+s3R487LB0c+FyRKj/Z8QNrZme+EcHkV
+	 RXMp145nHrEFt0A3ucAmqBrnQhRTuQDxceu9U8oJ/JGBWWx52AmWgCdBwR8O1Ntl2TLMj
+	 ENOk5t1NFZQ9lDpeVqSpsJ/YEWqYFfwmP7uKZjOyqiPARftbT8nVC+Kpw77ZmV1UezQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W3pnGi90;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WhA6+cJq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB6D606A327;
-	Thu, 10 Dec 2026 18:40:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E993606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:40:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W3pnGi90
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03E151F00A04;
-	Thu, 10 Dec 2026 18:40:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WhA6+cJq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FC051F00936;
+	Thu, 10 Dec 2026 18:40:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928043;
-	bh=qSJ7MFf0S+dh4dVWpGEFXAkPP4pvBY54vJh9PEbiVjA=;
+	s=k20260515; t=1796928039;
+	bh=gndlhOiyPdeBr/wJrlIXu62BPt5g2VYmSaZnoKLfUwg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W3pnGi90ozS3W3cIm6A+QvKwKFG7VVrfg5YYikOkOvFl410cZYeLViG83xCXrrxLl
-	 jNcaSFcL8kLp6gPWjmYS4+tJJg8ePdftp+rEqv3pftZWb+c9Poo61ZzfZ9UthY+oVS
-	 R878OHt9/QhNhwBSdPWaQs4plRh4LsHIpkjY0gF0h47cG6LJ9B/qlf4OZ1EDitS9IK
-	 khzQv+gXuikpSW1vUVEZtgGcQY5r6vVIbvBjR7RslOQUVnmaryY3VwE6+mOLUIks9t
-	 lIsSOPwtl7JZk/KfdcMsvktdPU6qfenTX2LyMq4Y2T2Y7PH4tXA7oeXYYDzfrd2Iho
-	 NgFrzTBpIwbtw==
+	b=WhA6+cJq9QiFZa2k1+jBjIuJhFIeiYOO+KXPMht3SxfKzulujrVY4/JhUSXNBJpzj
+	 E/FsKkugqp8c6iaAX5vrcN9VWnQbP4gjEI8Xu2HsAbAa+9tjdgb0gr1lOBwwCE6dEl
+	 OBwom/lVpPtAxHPQst2nAK8A79Uj6YJs56Dnm1icGpfVBQjrMb/TA+djoa+8aoELpu
+	 +VMlALhtMogFx0Dm6Hh1sX3aaQcxymrfrFtbfvA/UTtNQ80oOZF3aKrvzkIKWCS59L
+	 MFV2Hh7570r1SHmvfgpICiv4ULv2r4M37t/RvhFaOnhBRUGgHxM52MYi+yLvNpso1W
+	 UF7H9aAskAEoA==
 From: Sasha Levin <sashal@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	stable@vger.kernel.org
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	patches@lists.linux.dev,
-	Daniel Baldin <DBaldin@dspace.de>,
-	Pascal Kneuper <PKneuper@dspace.de>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Subject: Re: [PATCH 6.12 813/816] net: stmmac: restore NET_IP_ALIGN in the RX DMA offset
-Date: Thu, 10 Dec 2026 13:40:29 -0500
-Message-ID: <2026-12-10-1-daily-reply-0005@kernel.org>
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Guidong Han <2045gemini@gmail.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Qi Tang <tpluszz77@gmail.com>,
+	Junxi Qian <qjx1298677004@gmail.com>,
+	Sanghyun Park <z2ad0nam@gmail.com>
+Subject: Re: [PATCH 6.18.y] eventpoll: pin files while checking reverse paths
+Date: Thu, 10 Dec 2026 13:40:25 -0500
+Message-ID: <2026-12-10-1-daily-reply-0001@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <27473f99-4847-4ba3-ace8-f3c74682ad7c@oracle.com>
-References: <27473f99-4847-4ba3-ace8-f3c74682ad7c@oracle.com>
+In-Reply-To: <20261210002515.2159-1-z2ad0nam@gmail.com>
+References: <20261210002515.2159-1-z2ad0nam@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,12 +65,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Please backport 2324c78a75c5 ("net: stmmac: Set page_pool_params.max_len
-> to a precise size") before this change, maybe let us opt for dropping
-> this patch out ?
+> [PATCH 6.18.y] eventpoll: pin files while checking reverse paths
+>
+> commit 8b7e8245e2293078f657521236ac92c045552e5a upstream.
 
-The chain is back in the 6.12 queue, so rather than dropping this one
-again I've queued that commit for 6.12 as well, thanks.
+Queued for 6.18, thanks.
 
 -- 
 Thanks,
