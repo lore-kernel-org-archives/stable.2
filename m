@@ -1,83 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910665;
-	b=q2os7hE5Zi1dPIMZdhbHO5KH2WqMzgbePEgaDOcbcdL++3nVrYbujsDCgEV7hy/AlUra
-	 FBQjbyeuE+eNzcfAFdWtS5ew9EabZaOhgojC36oPiGEE+DA5yplvCFuuFhrfOp3AHTD52
-	 BtG8YyX71900zWU+qdayxBS/Iv1v/Pxhf/myS8sjREMz21hA871gIjWZSjFacwRLHuR59
-	 2XNpdowbCpb432KyYwvg7F09DtP2FY9x9pkhmmZPgRPqb/ZnCOD1SxxSKYPzXkNuS7hRt
-	 UusNZ8NVxpmc4i+UhDpjrb3oJTIGGfXwHMuOVD+jwrVIbsr0IJzPwdXJDN2ZNAz8MCA==
+	t=1796910667;
+	b=qo+YTERtFHXMG9L6LPoqMJmlpBhkevRLs+tfvJ3nvRUK1W4fS7D7WMOYyvNHMXv8sWqD
+	 9DFGXxsamP3HwdDBEwARcIc9i0/QUYhD2AlibD0/jcZnFZFlNOtvTaA7rbCBWuDQk29oq
+	 tQgdBAfDCYx0KQkNQ13zJzVoi+6TBn58b2PzMDtU7JfDmRGtuXhIYv0pxqBmwEoL0n8iQ
+	 rDq8ExrsL0jE4p2Hs+ltSmPLD72dxzoWJEWom1+iwK7HktdG/XFI1GvtOYdgNls08p4fA
+	 ebZUZuwwW+NT49F7Dn/IQ02jPGp9Q65bp35KnkJIF5+eItGWwgBJCMUB+4+lF90q5lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910665;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8dGEkl206ttl/PRcha6aPiTgomQvY9S9de75MYdmseI=;
-	b=wp7S5po3EzQtAbReKlmKp6UEmGm/m4wHQBygvBr+D3RCzpUkIi8j2sIcZSpenH8XIjdc
-	 EgzyG1eAd89xtO/4J0PEH/ggGaHJrmYvUCOZ3hxamMDhswioE2olMLAJAEpFR+yWBLdbW
-	 k0QJu7QqTTSOg8LVkGCC0uFMiADdZ2yYBbjMMsoUve3RbP21GJH7jY0xZzc1JzLwtRwPJ
-	 EwIgOZ/ihzm4Qhc791E+G9+aTsYAuuGOxqxaQ0BlpMdA6IFlpVDUOzaZKCwBhI2DgQ9gr
-	 qCLor1A0s9YjHKtKg28iChfFlvAueOW51JX2KbrpAy2DJBO2FFss/dudp5ZtMtzmYtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910667;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GqArQPEmGUQ/6ssbhklM+8vEBWYxvIiXE+bbEUmFVFg=;
+	b=TI8BAx5wmuwuVq6ZCztzpLdzyMKXVOXM8Izun5RbktGyh0fKwjnKVGwu/TGoOdhiBtvB
+	 DLetpoWRd8TrtqFskifhOhKEAfjqKU8uaq0FmwcuhApegIr4Ns0gk5wXzsrtri3/d6ebO
+	 mLpboJCbQbTU6wLznkD0hkLfja1Znx7yXTtEoR3k8HHUUHyMAU08Vn/gZmyFhT/gGsXGl
+	 oMCagldWBmwdJUf52h4lcjKcS5ceFUK6FQzDEq6xKkd/7SLBXqzwqeCLLKWYKs5heb1Ku
+	 ztfxXi2YO+QYvE4wIuxIsClLAJErE/Yeh0tpJ+Yl3WID5tRQfKCt+nzJ3TTVEnfACew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cNpFnSaS;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fr9GyHql;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 915D1606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:51:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 915D1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EADAC606A31A;
+	Thu, 10 Dec 2026 13:51:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cNpFnSaS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796910664; x=1828446664;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=8dGEkl206ttl/PRcha6aPiTgomQvY9S9de75MYdmseI=;
-  b=cNpFnSaS2erTat+RW/DAqdvykVbaTleRd8Hd1PXqrs9GDOzUg9HijU90
-   BcKIeWn/WXeFwXvK9DtUzHMkJw7omuC4eUqyRJLvHRUxga01gr32Nt3m1
-   5RdanpOgg9+vm/Q3aUpMimZPdL++wP8Wd5LlCoi5w3dsfGWWyvFhAJGuZ
-   qQbxTk5l9QX8DZhSYg7yeyRwTO4TEetg5ktRnLkf4Hodn10sB4Pw2/v/n
-   39fiBDBc8n/YCwpwxZR+rCBGlNrmxoRZk76wRwzxU7a0pnjMDfj6cdsSO
-   Z2tERyN2E3/zv0OQj7nqp37tNmZYCskrM0ktNF5xWo+0hHGc4o1a/PQI9
-   Q==;
-X-CSE-ConnectionGUID: YPc7/08jTeunITYq2BIfow==
-X-CSE-MsgGUID: ryruDQHJSiiH90S6yeuWAQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5781300"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5781300"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:51:04 -0800
-X-CSE-ConnectionGUID: QiGwZa6uSl+QJdTUQV0fhg==
-X-CSE-MsgGUID: KsAmE3xyQHOY82FzAfrWpA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="16115052"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa009.jf.intel.com with ESMTP; 10 Dec 2026 05:51:02 -0800
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Matthew Brost <matthew.brost@intel.com>
-Cc: Raag Jadav <raag.jadav@intel.com>,
-	Ramesh Babu B <ramesh.babu.b@intel.com>,
-	intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	anshuman.gupta@intel.com,
-	badal.nilawar@intel.com,
-	stable@vger.kernel.org
-Subject: [PATCH v1 1/2] drm/xe: Add xe_irq_synchronize_irq() helper
-Date: Thu, 10 Dec 2026 14:50:57 +0100
-Message-ID: <20261210135058.977642-2-heikki.krogerus@linux.intel.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261210135058.977642-1-heikki.krogerus@linux.intel.com>
-References: <20261210135058.977642-1-heikki.krogerus@linux.intel.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fr9GyHql
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BCEF1F0092B;
+	Thu, 10 Dec 2026 13:51:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796910666;
+	bh=GqArQPEmGUQ/6ssbhklM+8vEBWYxvIiXE+bbEUmFVFg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Fr9GyHqlPxbzli0elp/939JyU9XYj2JbVXfEINBG743CMmjcBfNaZsw9eEgC6G7p2
+	 4MH5vqPYh5viOs7ckYRfiAgejVBrherY+FudVhaCwpf88xkNxM5dP+cRJSpssPD61p
+	 4OBzmhcUVam2FPuBj1QTpFDogY81zYZs0SP02g88=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Simon Mikuda <simon.mikuda@streamunlimited.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 193/509] Bluetooth: hci_event: Dont keep the handle of a failed PA sync
+Date: Thu, 10 Dec 2026 14:35:40 +0100
+Message-ID: <20261210134028.486528685@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+References: <20261210134023.226654407@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,58 +64,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Extract the MSI/MSI-X interrupt synchronization logic from
-xe_irq_suspend() into a dedicated public helper function.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-This allows other driver components to cleanly flush outstanding
-interrupts (for example, during GPU resets or runtime PM transitions)
-without forcing a full IRQ subsystem suspension.
+------------------
 
-Signed-off-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+From: Simon Mikuda <simon.mikuda@streamunlimited.com>
+
+[ Upstream commit 3bd17f726f20fe6bbc84d60d3c8966e6605de64f ]
+
+A failed LE Periodic Advertising Sync Established still stores its invalid
+handle, and the controller gives the same value to the next sync. The
+lookup by handle finds the failed connection first, so the PA reports of
+the next broadcaster go to it and bluetoothd never lists that broadcaster
+(btmon, shortened, on a 6.18.2 based vendor kernel):
+
+    PA Sync Established: Connection Failed to be Established (0x3e)
+        Sync handle: 0, Advertiser address: 50:1E:2D:00:42:2D
+    PA Sync Established: Success
+        Sync handle: 0, Advertiser address: 50:1E:2D:A1:5F:1C
+    MGMT Device Connected: 50:1E:2D:00:42:2D
+
+Store the handle only for an established sync.
+
+Fixes: d356c924e7a3 ("Bluetooth: ISO: Handle PA sync when no BIGInfo reports are generated")
+Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_irq.c | 12 ++++++++----
- drivers/gpu/drm/xe/xe_irq.h |  1 +
- 2 files changed, 9 insertions(+), 4 deletions(-)
+ net/bluetooth/hci_event.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_irq.c b/drivers/gpu/drm/xe/xe_irq.c
-index 187140965e93f..a6ff7defbe13c 100644
---- a/drivers/gpu/drm/xe/xe_irq.c
-+++ b/drivers/gpu/drm/xe/xe_irq.c
-@@ -848,15 +848,19 @@ static void xe_irq_msi_synchronize_irq(struct xe_device *xe)
- 	synchronize_irq(to_pci_dev(xe->drm.dev)->irq);
- }
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index cb4113805cc6a..3932da760701c 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -6819,7 +6819,8 @@ static void hci_le_pa_sync_established_evt(struct hci_dev *hdev, void *data,
  
--void xe_irq_suspend(struct xe_device *xe)
-+void xe_irq_synchronize_irq(struct xe_device *xe)
- {
--	atomic_set(&xe->irq.enabled, 0); /* no new irqs */
--
--	/* flush irqs */
- 	if (xe_device_has_msix(xe))
- 		xe_irq_msix_synchronize_irq(xe);
- 	else
- 		xe_irq_msi_synchronize_irq(xe);
-+}
-+
-+void xe_irq_suspend(struct xe_device *xe)
-+{
-+	atomic_set(&xe->irq.enabled, 0); /* no new irqs */
-+
-+	xe_irq_synchronize_irq(xe); /* flush irqs */
- 	xe_irq_reset(xe); /* turn irqs off */
- }
+ 	clear_bit(HCI_CONN_CREATE_PA_SYNC, conn->flags);
  
-diff --git a/drivers/gpu/drm/xe/xe_irq.h b/drivers/gpu/drm/xe/xe_irq.h
-index a28bd577ba52a..367bd07cd8b2e 100644
---- a/drivers/gpu/drm/xe/xe_irq.h
-+++ b/drivers/gpu/drm/xe/xe_irq.h
-@@ -22,5 +22,6 @@ void xe_irq_enable_hwe(struct xe_gt *gt);
- int xe_irq_msix_request_irq(struct xe_device *xe, irq_handler_t handler, void *irq_buf,
- 			    const char *name, bool dynamic_msix, u16 *msix);
- void xe_irq_msix_free_irq(struct xe_device *xe, u16 msix);
-+void xe_irq_synchronize_irq(struct xe_device *xe);
+-	conn->sync_handle = le16_to_cpu(ev->handle);
++	if (!ev->status)
++		conn->sync_handle = le16_to_cpu(ev->handle);
+ 	conn->sid = HCI_SID_INVALID;
  
- #endif
+ 	mask |= hci_proto_connect_ind(hdev, &ev->bdaddr, PA_LINK,
+@@ -6839,7 +6840,8 @@ static void hci_le_pa_sync_established_evt(struct hci_dev *hdev, void *data,
+ 	if (IS_ERR(pa_sync))
+ 		goto unlock;
+ 
+-	pa_sync->sync_handle = le16_to_cpu(ev->handle);
++	if (!ev->status)
++		pa_sync->sync_handle = le16_to_cpu(ev->handle);
+ 
+ 	if (ev->status) {
+ 		set_bit(HCI_CONN_PA_SYNC_FAILED, pa_sync->flags);
 -- 
-2.50.1
+2.53.0
+
+
 
