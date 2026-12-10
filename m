@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942536;
-	b=XDkmJOD8lAk/yaYZKGjrMzEpeZ9mteg9KYfyRLpNnZZPAE1JZHW56VTs4wU+XM+qf0St
-	 Ji7iKXzna5B5f9zyjyjOi2EQCO0VDZQTQGMRhZ3VXtt+V5fBAGm9U1r/EWwfvZ+7KtrKE
-	 Cdf+43C5G8NKKI1f9h4KnfqnXRpyJof5PfDGyEsfdDH58P5MnzpeQ+v1GwcfndZEqKfEr
-	 e1Wv6+7vIFVtzXM28eYq5ixiFn3QCyfoQVogEMMcrQvdw89gTE8gIMA/SSNYUB0t8rDYq
-	 YYRlg/TU0tj64u6ZUCNnuP8ohCrOohhDlCa8gXzDa19xl75Fx4CCjyuiAyYwo3Fo1ww==
+	t=1796942537;
+	b=46zsFFMiZ5G2WkGN2Jw/X5LWbpxcU5GosJkL4wXeA1dZ37XIHubquQr/HU3TUoW8KN5v
+	 dt5vhoao76v8m0tS3ODwqAcobFeBo0A/RknYZEW2x/fSPu4f2RV4z6xbJt+i+wUzhjLLs
+	 7MRXNPsr1VRvDfQ0PPJ81Rn/vBba/EdI749oaC4IOv0fnVzEkNBAzOvL5ymcBCOv5hTUp
+	 d6pLE0JGPeqno1ooTWavUGBhPoNkNXjIIU+/I2OQqc0cAPj3c7wAuAKqXGbkqRHwKaxLT
+	 hK6qqPXv5Xkt0Hk17x7Bq5LiJzt1B8VbPPbkkiJxURK5mSOVU8ax+noK5c6kfLuIuuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942537;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Xj/JIcyUfJ76A15vmtK8DIVv6WPtIh+30wLO1486dHk=;
-	b=nnwe525k/oACM9197xSn6zieogkqS7907lc/JivuiabKwApgDu2f2sNk6e0ShbHHWFyq
-	 nnbWeE48wIbRuZamI9KO5qLxGFgCvFaHTN0pd1S14axd8bng8PHH6x79MXqJX4S40f1Yn
-	 sAtaNZEqtwl9/AraH7WGztqf6IJuv7gFdPn0uybq3MedBFfCwcV3iVKAQZWTj6TCCcQEn
-	 ArpG+h397LTaFwXyGFBRB3bLMJFdmISJT69Sy35Kw+owdxvumyzN0EEL3VgYnFbZnOcND
-	 XDxpsQPWS7ywbvLvYtr6F2nQ1iR+xWLgaUuuz3AF99ngSBIcAsWNT+ALNxtXI0/SNkA==
+	bh=UJRXn+nrFOZ3wZIpICkuCdJoB54wGKnHgKBwMV2dSIA=;
+	b=Df/KMOP7nSV1Vq66IYwvFSw/I56IZ1+dKhJ0MV7/q84BG+eZw2dHsTWouZSDt2Y3gLZq
+	 Fm8w6MYvMAQH2RA48EBzwAyEJYZEGicqoyEKBZ5T3F94aKBMWr8fN//jGPiVSMez8vuby
+	 0IbSXPEBv91CZhxM2wA9NaNIW3MZJwmQ758hOvzcOCEFqkJqWmtTdvsCoP+vDQNLU5J0r
+	 tgkAQj0IPo9qGD6y7Lev4YZvSgPJbd0vfVbq27RVoOl0GTwm4zhhqFQng4pw6wFpyjIvp
+	 AFs51/A8UUknd+05ff7JK3nd4fbPMlH/0hwOkVVBcKPK6F3bdKtsIlW+tA/9LTUSXGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TDURrHNm;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0sjrjde2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829AE606A331;
-	Thu, 10 Dec 2026 22:42:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9750606A32E;
+	Thu, 10 Dec 2026 22:42:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TDURrHNm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50B211F0092B;
-	Thu, 10 Dec 2026 22:42:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0sjrjde2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78BE61F0092B;
+	Thu, 10 Dec 2026 22:42:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942536;
-	bh=Xj/JIcyUfJ76A15vmtK8DIVv6WPtIh+30wLO1486dHk=;
+	d=linux-foundation.org; s=korg; t=1796942537;
+	bh=UJRXn+nrFOZ3wZIpICkuCdJoB54wGKnHgKBwMV2dSIA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=TDURrHNm37HVHhnravtbqD6onWa9ZJvxx/eThatgwTT0tk4AXm+nzyTo23jNs8iTV
-	 G9Lj37SgLAllCKBrL58B3xjKOrEIiivBBqtqUFxjQMQ0gt1ja4E9DzP2/i69Rzw9ww
-	 JUbmR/S1JY8ycqZI+zJYsCQUnyUuUtB8CblCnn58=
-Date: Thu, 10 Dec 2026 14:42:15 -0800
+	b=0sjrjde2mkF0Ye7gs3kNur1C82gqDwgZVsqU+1Gatokz4AAMVOrlwUJo5+bR+Dtuy
+	 jRXE8RYlTZUjFayAboqNVlk+Wvl8rOHg+8BFtSaA2ZcGGgHFcfZCQhmBJNSrc7oS8e
+	 kXueH/aUHh9Mwt9llkrWk7aI81k0EYMJ7AMG5DM8=
+Date: Thu, 10 Dec 2026 14:42:17 -0800
 To: mm-commits@vger.kernel.org,xu.xin@linux.dev,willy@infradead.org,
 	vbabka@kernel.org,surenb@google.com,stable@vger.kernel.org,
 	shakeel.butt@linux.dev,rppt@kernel.org,pfalcato@suse.de,mhocko@suse.com,
@@ -46,10 +46,10 @@ To: mm-commits@vger.kernel.org,xu.xin@linux.dev,willy@infradead.org,
 	bunk@stusta.de,azpijr@gmail.com,a.p.zijlstra@chello.nl,aaw@google.com,
 	mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261121-some-more-ai-fixes-v1-4-236e925d9b64@kernel.org>
-References: <20261121-some-more-ai-fixes-v1-4-236e925d9b64@kernel.org>
-Subject: [merged mm-stable] mm-vma-fix-uncharge-after-failed-stack-relocation.patch removed from -mm tree
-Message-Id: <20261210224216.50B211F0092B@smtp.kernel.org>
+In-Reply-To: <20261121-some-more-ai-fixes-v1-5-236e925d9b64@kernel.org>
+References: <20261121-some-more-ai-fixes-v1-5-236e925d9b64@kernel.org>
+Subject: [merged mm-stable] mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch removed from -mm tree
+Message-Id: <20261210224217.78BE61F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,57 +61,49 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vma: fix uncharge after failed stack relocation
+     Subject: mm/mremap: apply the mmap() offset limits on expansion
 has been removed from the -mm tree.  Its filename was
-     mm-vma-fix-uncharge-after-failed-stack-relocation.patch
+     mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Chris Mason <mason@kernel.org>
-Subject: mm/vma: fix uncharge after failed stack relocation
-Date: Sat, 21 Nov 2026 16:02:30 +0000
+Subject: mm/mremap: apply the mmap() offset limits on expansion
+Date: Sat, 21 Nov 2026 16:02:31 +0000
 
-An execve() that fails to relocate its stack can underflow
-vm_committed_as, and the commit limit of vm.overcommit_memory=2 then no
-longer holds.
+Commit be83bbf80682 ("mmap: introduce sane default mmap limits") made
+do_mmap() reject file mappings which extend beyond the maximum offset the
+file can support, via file_mmap_ok().
 
-exit_mmap() uncharges vma_pages() of each VMA with VMA_ACCOUNT_BIT, so
-the charge has to match the size of the VMA. relocate_vma_down() expands
-the stack VMA by the relocation distance without a charge, and relies on
-its vma_shrink() to make the two match again. But it returns with the
-VMA still expanded if move_page_tables() can't allocate a page table,
-for example at the memory cgroup limit, or if vma_shrink() fails:
+However mremap() can expand a file mapping and only checks that the page
+offset does not wrap, so a mapping can be grown past the limit that mmap()
+would have enforced.
 
-    relocate_vma_down()             charged    vma_pages()
-    ===================             =======    ===========
-                                    L          L
-    vma_expand()                    L          L + shift
-    move_page_tables() fails
-      return -ENOMEM
+Fault handlers rely on that limit. For instance dax_iomap_pte_fault()
+converts vmf->pgoff into a loff_t, which overflows for such an offset and
+defeats its i_size check.
 
-    exit_mmap()
-      tear_down_vmas()
-      vm_unacct_memory(L + shift)   -shift
+Fix the issue by applying file_mmap_ok() to the expanded range in
+check_prep_vma(), failing the mremap() with -EINVAL if it exceeds the
+limit.
 
-On x86-64 with 4-level page tables, the distance is up to 16 GiB for a
-64-bit program, and about 128 TiB for a 32-bit one.
+This means that mremap() now refuses expansions it previously permitted,
+however no file can have data at these offsets, and mmap() already refuses
+the equivalent mapping.
 
-Fix the issue by giving back the charge of the stack VMA where its
-relocation fails, and excluding the VMA from what exit_mmap() uncharges.
-The argument pages of the dying task are then outside the commit charge
-until exit_mmap() frees them.
-
-Link: https://patch.msgid.link/20261121-some-more-ai-fixes-v1-4-236e925d9b64@kernel.org
-Fixes: b6a2fea39318 ("mm: variable length argument support")
+[ljs@kernel.org: fixed up commit msg]
+Link: https://patch.msgid.link/20261121-some-more-ai-fixes-v1-5-236e925d9b64@kernel.org
+Fixes: be83bbf80682 ("mmap: introduce sane default mmap limits")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Suren Baghdasaryan <surenb@google.com>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-  Link: https://lore.kernel.org/179536262938.412063.9413830491196612418.b4-reply@b4
+  Link: https://lore.kernel.org/179536260304.412063.8485838901368834162.b4-reply@b4
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
@@ -131,57 +123,59 @@ Cc: Hugh Dickins <hughd@google.com>
 Cc: Joey Gouly <joey.gouly@arm.com>
 Cc: Catalin Marinas <catalin.marinas@arm.com>
 Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 Cc: <stable@vger.kernel.org>
 
- mm/vma_exec.c |   22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+ mm/internal.h |    2 ++
+ mm/mmap.c     |    4 ++--
+ mm/mremap.c   |    6 ++++++
+ 3 files changed, 10 insertions(+), 2 deletions(-)
 
---- a/mm/vma_exec.c~mm-vma-fix-uncharge-after-failed-stack-relocation
-+++ a/mm/vma_exec.c
-@@ -45,6 +45,7 @@ int relocate_vma_down(struct vm_area_str
- 	struct vm_area_struct *next;
- 	struct mmu_gather tlb;
- 	PAGETABLE_MOVE(pmc, vma, vma, old_start, new_start, length);
-+	int err;
- 
- 	BUG_ON(new_start > new_end);
- 
-@@ -68,8 +69,10 @@ int relocate_vma_down(struct vm_area_str
- 	 * process cleanup to remove whatever mess we made.
- 	 */
- 	pmc.for_stack = true;
--	if (length != move_page_tables(&pmc))
--		return -ENOMEM;
-+	if (length != move_page_tables(&pmc)) {
-+		err = -ENOMEM;
-+		goto err_unacct;
-+	}
- 
- 	tlb_gather_mmu(&tlb, mm);
- 	next = vma_next(&vmi);
-@@ -93,7 +96,20 @@ int relocate_vma_down(struct vm_area_str
- 
- 	vma_prev(&vmi);
- 	/* Shrink the vma to just the new range */
--	return vma_shrink(&vmi, vma, new_end);
-+	err = vma_shrink(&vmi, vma, new_end);
-+	if (err)
-+		goto err_unacct;
-+
-+	return 0;
-+
-+err_unacct:
-+	/*
-+	 * The vma now spans more than was charged, so exit_mmap() must not
-+	 * derive the uncharge from its size.
-+	 */
-+	vm_unacct_memory(length >> PAGE_SHIFT);
-+	vma_clear_flags(vma, VMA_ACCOUNT_BIT);
-+	return err;
- }
+--- a/mm/internal.h~mm-mremap-apply-the-mmap-offset-limits-on-expansion
++++ a/mm/internal.h
+@@ -951,6 +951,8 @@ extern long faultin_page_range(struct mm
+ 		unsigned long end, bool write, int *locked);
+ bool mlock_future_ok(const struct mm_struct *mm, bool is_vma_locked,
+ 		unsigned long bytes);
++bool file_mmap_ok(struct file *file, struct inode *inode, unsigned long pgoff,
++		  unsigned long len);
  
  /*
+  * NOTE: This function can't tell whether the folio is "fully mapped" in the
+--- a/mm/mmap.c~mm-mremap-apply-the-mmap-offset-limits-on-expansion
++++ a/mm/mmap.c
+@@ -264,8 +264,8 @@ static inline u64 file_mmap_size_max(str
+ 	return ULONG_MAX;
+ }
+ 
+-static inline bool file_mmap_ok(struct file *file, struct inode *inode,
+-				unsigned long pgoff, unsigned long len)
++bool file_mmap_ok(struct file *file, struct inode *inode, unsigned long pgoff,
++		  unsigned long len)
+ {
+ 	u64 maxsize = file_mmap_size_max(file, inode);
+ 
+--- a/mm/mremap.c~mm-mremap-apply-the-mmap-offset-limits-on-expansion
++++ a/mm/mremap.c
+@@ -1747,6 +1747,7 @@ static int check_prep_vma(struct vma_rem
+ 	struct mm_struct *mm = current->mm;
+ 	unsigned long addr = vrm->addr;
+ 	unsigned long old_len, new_len, pgoff;
++	struct file *file;
+ 
+ 	if (!vma)
+ 		return -EFAULT;
+@@ -1826,6 +1827,11 @@ static int check_prep_vma(struct vma_rem
+ 	if (vma_is_fixed_mapping(vma))
+ 		return -EFAULT;
+ 
++	/* The expanded range must obey the same offset limits as mmap(). */
++	file = vma->vm_file;
++	if (file && !file_mmap_ok(file, file_inode(file), pgoff, new_len))
++		return -EINVAL;
++
+ 	if (!mlock_future_ok(mm, vma_test(vma, VMA_LOCKED_BIT), vrm->delta))
+ 		return -EAGAIN;
+ 
 _
 
 Patches currently in -mm which might be from mason@kernel.org are
