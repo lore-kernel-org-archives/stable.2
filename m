@@ -1,50 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931624;
-	b=gecemrLbQ7Mzvd5ladr1VMflLsDo2KQJzNNVfUwuZ3QJWnynFU8/k30SLJ/XpsmBOMqW
-	 uMCis6QseC7pRccjweUAeA96wt+tsf7Jir6bj61MrIE0cVzUJ8AiHEJzzt7S8n5fGYUCZ
-	 G4CFqov67+sSwSUG8YKa/wO+vogXrGYZRqOHC1AGJMAaKGeyFd0+iy4+eQY8ypw189GNQ
-	 76Y5SoIFiSM+i83iTuMM99z2s9QK73o4IyyFEvbEksnFHJVTn74B5jDXxxmdTkMSoem54
-	 PfhBYrrFaExzr9AdZaYtbzIrPW6GP8z9+a6lFWaxslBHoTpUnGs88sHqQLreXTo9+Gw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931624;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=+XpkRD776DZ2nekEmcRuTYi2Jz5+zmzzcfNajgksD6Y=;
-	b=vdIeOqEZMMXMQA+1Kk+GOC4QQ01OmRt4UuUnRNFY40O2w576t7MZ0bcLt8v1vOMS2u+C
-	 G5Ymy8x34hga07TaL3uEW5XkN3ckTm9AVKKYNm+ERX75xMWo51B1Jkz0ebsFBxpWkNGfO
-	 K2ldAslccbsVJCrZAuXVVtDPVXUmJguvzPqpfg1SfXVz3gGz80viPOtvK2OujO8ykgmmT
-	 xHHyyimxQUWIH/bPyJxhs7CArXQ7nax0HKAyERP6WxipfX2Oq3VECw8IUgsGojdsev3qp
-	 K3qey8XlrfFDWxYVVmayNM/e3y8NNMf8fG4Jj2vNZ8oNEWBiQlfMCekpiuyc9cAVdSg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eVrtCLIh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796931737;
+	b=ey/3dGzkiv+DIo06oIbr8mRAQK4yAW/uu6B2+YgfxRVx8673r/WD4gm8OYierjr0yFy3
+	 r+61LxLWwtEgvjrFofbgOqGudYEJApGjCZbUs1e1H6eNbRQKRr3V/qjbm4PQaFCeVo9Yx
+	 xYGtUoXrqmgd6S3Y/PIvZzPWJueSDYTrWtCe5EzUw1KJFnAxz0C53TBDcMFYM8RCUcAaZ
+	 h5rMpjpZ+ktCvhTQ9zAAbNTfXOYitjlXch4c1Ps9F97nBBmxKTeSAh6ahpDdKdYW/ruVy
+	 BTs0YZTVC2oYhIqWGLfZibJwr5wzvsvxMb4ryY6wkcutvWSHlHbzz7z4MyDEIM5LkMg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931737;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=/zv1t0VSHTN6sRv/j/bh6G05PMSL7iZXGgbHcgLoQd8=;
+	b=s/cboKJui9jP5zsyqM+srevXmxlcoyPSZsxYMtNfQ3T1KqVXoFm+LA6QSc/RKPS5ljhF
+	 YivcT7VF/sUqmL9ZBRGf07qXpeLMjDacz/mFe/HESd/Ag51D+/aiRgYfNHw/rQfzwZKjF
+	 LBXP3FBeoS3ienwHURftAgi750wA8OcHV8i+UXodt8E67o8y1dj359YwgE5/8pdL5ssoD
+	 dtd+88SYRDyX0wXUcPLPe36PwSUWXujcIuE2uO/+PwOPQsRNXsC/s/9MJ7h7g0tC14DHo
+	 oEo9y0nlTnblTJhjlMsvJjiHP95wPlNgxrRVto+FwLoeGpCAgJ+/r60Po9KrTKTXlnw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jH1snMmb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4957606A32F;
-	Thu, 10 Dec 2026 19:40:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2117606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:42:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2117606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eVrtCLIh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FB561F00936;
-	Thu, 10 Dec 2026 19:40:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jH1snMmb
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b4fb5d96b3so1852087b3.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 11:42:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796931735; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rPTZ9sks7I5cNo8YIB0hLSwP6Dz4jlCwr4k57IE+JVi+X9zp31tdfnNRhLeoOtw4Ir
+         q49f6IFZCRPlJd3ZEq7U5+fhdpX+UEN8cAS6hD0fqxY3jDYEwj+PA4p4jJftGJMiXPj4
+         eXAcVEDXWzF9fivQ0rlktKbhJAQsuHj/kJCkr+LV7nxL/5wBQeZpJ2JuzQUeveIkeCCZ
+         eflGxdeu2Z2doER59/zBwKpVsBfJxk2DtVpOmiZPG8dJvnNAR2fG9YPgNonGREIvFM5l
+         zOiBNBPCD3DqLqrb2c6kLgFreum8kGfj1iqWJCkELtR0rsoKilIVJeCUOdULXNa+26Vw
+         y68g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=/zv1t0VSHTN6sRv/j/bh6G05PMSL7iZXGgbHcgLoQd8=;
+        fh=J5PJwaqTusZDSJHdU77cESxKYD0Q1XOW3f0QZH4kWe4=;
+        b=EV4DpjcwQGDok7NQfhME+mNtbtDFb6bCsWy23NMIjO2rxfDXlqdulkmujXlbO6HkcU
+         Vhy165GwhC1gjaG0Ioaa6oOmbRVdv745onohdoP4IajwebJ57PSQbD+pRboiwKSMCLL7
+         KXs0r5YlPODMfcb0RRToSNeKA1HkFPrw+C0mBhBz/pnrksCX2Md95dYggsIPjNK4nJ2U
+         t5s3+HRJNG7ZIy+6xhKRS1R2+zHg5gdGl+WkeZBZ+KZATR9OUiHZpzff6vUnHTmtR5Ub
+         42rC0UWOiikqqyalJjRFcfa1dTkj6h/Q61mF29hEatzvu1iywfByXl3U8pFjs33BpHaO
+         plLQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796931624;
-	bh=+XpkRD776DZ2nekEmcRuTYi2Jz5+zmzzcfNajgksD6Y=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=eVrtCLIh2EuJD244dRJjWZZ70ilOAN+ykMcjbSiP+dyIMonT6Fqaqmo9Dnh9hj4hb
-	 8FQ7kc6tN+KhI+lAvwhT6ELOyXdAvJT3QWM862z+8t1xfw48Iqjpru86wyMbqMDAqn
-	 QQ6w0K+u3gArkwrGrLwZLAIyn31oVcMKz9CC+9KQ=
-Date: Thu, 10 Dec 2026 11:40:23 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,shakeel.butt@linux.dev,
-	roman.gushchin@linux.dev,muchun.song@linux.dev,mhocko@kernel.org,
-	hannes@cmpxchg.org,zhuhui@kylinos.cn,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261210083855.482119-1-hui.zhu@linux.dev>
-References: <20261210083855.482119-1-hui.zhu@linux.dev>
-Subject: + revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying.patch added to mm-unstable branch
-Message-Id: <20261210194024.5FB561F00936@smtp.kernel.org>
+        d=gmail.com; s=20260707; t=1796931735; x=1797536535; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/zv1t0VSHTN6sRv/j/bh6G05PMSL7iZXGgbHcgLoQd8=;
+        b=jH1snMmb/3Y7asCFbxnMmZGRY0a/mwXr3m09I6tPP4g6+WLA5D7SsuAIsFsdGCyu1+
+         xiNKA+RIoy/IM5qvr+5+AJISxcegENF6swfd1f64XmMpxKTGbwjjOwepN7QrNzebUxGj
+         awADkNOLcfQj6CNoe5cuUccFfXVrb73FH4A22ZculnZBDmi7Phlp0Qrjbxx44RkSLJCd
+         q+H4YO68sqPCBM5Llc1cWRGWx7B+TVMnPd8cH422jbXYqc5nHKDtkNactrG7r5f9tDg5
+         AJ/inwsuMDZNbHlJSC5PJ8T/d+D1uSM80zN9M7ftLcWkSmDxaGJ91jf35UrnsgOY3dxB
+         KG/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796931735; x=1797536535;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/zv1t0VSHTN6sRv/j/bh6G05PMSL7iZXGgbHcgLoQd8=;
+        b=ORR37fE5snl1zu4UlqayepuwvYyWXB24TiEoVR5MCJA7cYpYs9yrIcpmhslXmxB5Pz
+         JGqVfmrcZ00ChFvW0DEd487o6ZXUlBI8MXuLXZPGdwvD/l70S7TO1Q4d1GvovbJyNmEL
+         tVgz39tbM0seYZCYzpwBxdEz396Fd+DpDmFu8Hl9yNg6VdCGKNSO769mLXl4hSg1wQ8M
+         z8Wx2yFgXSJFCXVRCv+LrBKoNWSx8MRkf52Qhd6Bxoauda057HydgqWnGlJNnWmmh1E4
+         2iGAyf7s9KdnhinUameG1UprKn7JTNy6ntZdzyadS1Y8ygc0546CpBim3XUhZ106Grew
+         848A==
+X-Forwarded-Encrypted: i=1; AL+hErEEAQ0YUsTd+m1J1GELie2EgU/aSY6jTLZwh1mjjVgqaFU++Pbg4zVdwMMSpLge5yN+WW2O+Ao=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8woOYD0n+gcobo7BlXeY21UB69W40BHjMZcxOPKRCeN04ckvaN
+	fuJFANGC0v/ExRewaQgqc8GWzer1jHyE+qT7+WKNefZuA3puZaXPBj8st/qQwFrwqkl4dMBReXC
+	SmEfGAwQO6hpWFRxDsZ5izjIrWI7Gsvs=
+X-Gm-Gg: AZFdTZeo1yB93gpGFibbq1Nj4p/WkkDQowq0c5Bu+OVorLbKglZcOJ6a8do1sExu7il
+	Tl2TsXrBOxu2VuPGUfbKC6HnajulYqpEkFBKzLALlmfbu8NXxzFFdfhXE6DSt/BFdaxD1x8aUE0
+	MVXt2bT+CE02uGa2lWWrHdxbPQTzvJ5PhJzdXI0F34cQokVrJKX0MdWLpMUzc+8ImLDpoZXa+7E
+	7z7tPorSKIB0HFpzv3XMEhfZVlnhxVGo98Q1QiDvo4bfPYwKTBx0oj6o3fjVc7+gzEFyjKvOP/b
+	g/1pR08qGJ0O8rwKLAJH6mZbL+AGl+HR3Fl9kEwb1uVMkJ8jmTaH8jJ4J9JcGJH9oFN9BOMZku8
+	KaNzyb9Tx6Q78jv/2/M6Mb0uTHIrON6Og338XfutdvOGqN28ymbSYH0yDnFVXXasXANYxaHT9FP
+	5P9O5JF44Pf9BSqAuuUbBK/dA85pwi5odvrosx8SvG1OyxCCchwamKQ8ga2e0=
+X-Received: by 2002:a05:690c:e3cb:b0:895:8474:3c6f with SMTP id
+ 00721157ae682-8b75e8c0341mr1166007b3.0.1796931735578; Thu, 10 Dec 2026
+ 11:42:15 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,131 +104,145 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261210164906.11827-1-simongomezarango123@gmail.com>
+In-Reply-To: <20261210164906.11827-1-simongomezarango123@gmail.com>
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Date: Thu, 10 Dec 2026 14:42:04 -0500
+X-Gm-Features: Aa3M54o_hFACoyRU6JcBLapP5UwB7W7fu_8Fp28yvsb3E7STTTW8F1GmV7r8krE
+Message-ID: <CABBYNZKsR8ycvJtyGhGGPQ_enNr2pMTh-btB8szB+vNd6JX_HA@mail.gmail.com>
+Subject: Re: [PATCH] Bluetooth: btusb: Set HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN
+ for Intel 3168
+To: Simon Gomez Arango <simongomezarango123@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org, Marcel Holtmann <marcel@holtmann.org>, 
+	Kiran K <kiran.k@intel.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hi Simon,
 
-The patch titled
-     Subject: Revert "mm: memcg: skip the RCU lock when the memcg is not dying"
-has been added to the -mm mm-unstable branch.  Its filename is
-     revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying.patch
+On Thu, Dec 10, 2026 at 11:49=E2=80=AFAM Simon Gomez Arango
+<simongomezarango123@gmail.com> wrote:
+>
+> The Intel Wireless-AC 3168 (8087:0aa7, Legacy ROM 2.x revision 5.0
+> build 25 week 20 2015) advertises HCI_Enhanced_Setup_Synchronous_Connecti=
+on
+> in its supported commands, but rejects every invocation with "Invalid HCI
+> Command Parameters" (0x12). This happens for both CVSD and transparent
+> (mSBC) air modes, so no SCO/eSCO link can be established and HSP/HFP
+> headset microphones are unusable. Userspace (PipeWire) sees EINVAL on
+> the SCO socket:
+>
+>   < HCI Command: Enhanced Setup Synch.. (0x01|0x003d) plen 59
+>           Handle: 256
+>           Transmit bandwidth: 8000
+>           Receive bandwidth: 8000
+>           Transmit Coding Format:
+>             Codec: CVSD (0x02)
+>           ...
+>           Input Data Path: HCI
+>           Output Data Path: HCI
+>           Input Transport Unit Size: 0
+>           Output Transport Unit Size: 0
+>           Max latency: 10
+>           Packet type: 0x0380
+>           Retransmission effort: Optimize for power consumption (0x01)
+>   > HCI Event: Command Status (0x0f) plen 4
+>         Enhanced Setup Synchronous Connection (0x01|0x003d) ncmd 1
+>           Status: Invalid HCI Command Parameters (0x12)
+>
+> The same failure occurs with the transparent coding format used for
+> mSBC. The transport unit sizes are already 0 here, so commit
+> 3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for
+> HCI data path") does not help this controller.
+>
+> The same headset works with this adapter on Windows, and with the legacy
+> HCI_Setup_Synchronous_Connection command on Linux. Set
+> HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN for this device, as is already
+> done for QCA and MediaTek controllers, so the core falls back to the
+> legacy command.
+>
+> Tested on 6.18.67 with a Soundcore Life Q30 headset: with the quirk
+> set, both the CVSD and mSBC HFP profiles establish SCO and capture audio
+> from the headset microphone.
+>
+> The failure was diagnosed (btmon trace above) and this patch drafted with
+> the help of an AI coding assistant (Claude, claude-opus-5-5). I reviewed
+> the change and tested the result on my hardware.
+>
+> Fixes: b2af264ad3af ("Bluetooth: Add support for HCI_Enhanced_Setup_Synch=
+ronous_Connection command")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Simon Gomez Arango <simongomezarango123@gmail.com>
+> ---
+>
+> Notes:
+>     Testing note: the identical quirk was tested as an out-of-tree btusb =
+build on
+>     6.18.67 (Arch linux-lts), where it fixes SCO for both CVSD and mSBC. =
+This
+>     exact patch against bluetooth-next has not been build-tested locally;=
+ it
+>     only touches the Intel quirks table and probe flags in btusb_main.c.
+>
+>  drivers/bluetooth/btusb_main.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_mai=
+n.c
+> index c18844e..1747ee3 100644
+> --- a/drivers/bluetooth/btusb_main.c
+> +++ b/drivers/bluetooth/btusb_main.c
+> @@ -70,6 +70,7 @@ static struct usb_driver btusb_driver;
+>  #define BTUSB_INTEL_NO_WBS_SUPPORT     BIT(26)
+>  #define BTUSB_ACTIONS_SEMI             BIT(27)
+>  #define BTUSB_BARROT                   BIT(28)
+> +#define BTUSB_INTEL_BROKEN_ENH_SCO     BIT(29)
+>  #define BTUSB_QUALCOMM                 BIT(30)
+>
+>  static const struct usb_device_id btusb_table[] =3D {
+> @@ -530,7 +531,8 @@ static const struct usb_device_id quirks_table[] =3D =
+{
+>                                                      BTUSB_INTEL_BROKEN_S=
+HUTDOWN_LED },
+>         { USB_DEVICE(0x8087, 0x0a2b), .driver_info =3D BTUSB_INTEL_COMBIN=
+ED },
+>         { USB_DEVICE(0x8087, 0x0aa7), .driver_info =3D BTUSB_INTEL_COMBIN=
+ED |
+> -                                                    BTUSB_INTEL_BROKEN_S=
+HUTDOWN_LED },
+> +                                                    BTUSB_INTEL_BROKEN_S=
+HUTDOWN_LED |
+> +                                                    BTUSB_INTEL_BROKEN_E=
+NH_SCO },
+>         { USB_DEVICE(0x8087, 0x0aaa), .driver_info =3D BTUSB_INTEL_COMBIN=
+ED },
+>
+>         /* Other Intel Bluetooth devices */
+> @@ -4628,6 +4630,10 @@ static int btusb_probe(struct usb_interface *intf,
+>
+>                 if (id->driver_info & BTUSB_INTEL_BROKEN_SHUTDOWN_LED)
+>                         btintel_set_flag(hdev, INTEL_BROKEN_SHUTDOWN_LED)=
+;
+> +
+> +               if (id->driver_info & BTUSB_INTEL_BROKEN_ENH_SCO)
+> +                       hci_set_quirk(hdev,
+> +                                     HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYN=
+C_CONN);
+>         }
+>
+>         if (id->driver_info & BTUSB_MARVELL)
+> --
+> 2.56.1
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying.patch
+Sashiko flagged the following problem:
 
-This patch will later appear in the mm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+https://sashiko.dev/#/patchset/20261210164906.11827-1-simongomezarango123%4=
+0gmail.com
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
+And I have to agree, we can use the likes of
+INTEL_ROM_LEGACY_NO_WBS_SUPPORT to set
+HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN as well.
 
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Hui Zhu <zhuhui@kylinos.cn>
-Subject: Revert "mm: memcg: skip the RCU lock when the memcg is not dying"
-Date: Thu, 10 Dec 2026 16:38:55 +0800
-
-This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
-
-The dying-memcg stat redirection relies on a synchronization contract: an
-updater that observes !CSS_DYING must land its per-cpu increment before
-reparent_state_local() moves the local stats to the parent.  The original
-code held rcu_read_lock() across the check and the update, and the css
-kill path keeps at least two RCU grace periods between setting CSS_DYING
-and reparenting (percpu_ref_kill_and_confirm() + queue_rcu_work()), which
-drains any in-flight updater.
-
-The reverted commit dropped the RCU lock from the fast path and only
-disabled preemption later, at get_cpu() inside __mod_memcg_state().  On
-PREEMPT_RCU the updater can be preempted between the CSS_DYING check and
-the update; the context switch reports a quiescent state, the grace period
-completes, and reparenting runs before the increment lands.  The delta is
-then stranded in the dying child and lost permanently.  This affects local
-stats only (cgroup v1 memory.stat, lruvec state_local/ shadow), typically
-via workingset_refault(); v2 hierarchical stats uploaded through the rstat
-tree are unaffected.  CONFIG_PREEMPT_NONE/VOLUNTARY are unaffected as
-there is no schedule point in the window.
-
-An alternative fix was attempted: move get_cpu()/put_cpu() into the helper
-and preempt_disable() before the CSS_DYING check, so no quiescent state
-can be reported between check and update.  This closes the race but
-regresses the fast path.
-
-Testing was done in QEMU (x86_64, 10 vCPU, 8G, KVM) with PREEMPT_DYNAMIC +
-PREEMPT_RCU, CONFIG_MEMCG_V1=y, classic LRU (lru_gen=0) and preempt=full. 
-Correctness used a deterministic A/B race test: a debug patch widens the
-check->update window of workingset_refault() updates and counts increments
-that land after reparenting (debugfs "stranded").  The optimized kernel
-stranded 50/50 rounds (positive control); the preempt_disable fix stranded
-0/50, confirming it fixes the race.  Performance used an anon churn
-benchmark (madvise(MADV_DONTNEED) + refault loop in a memcg, pages/s
-median of 7 runs), with an A/B/A boot order to cancel drift.  The fix
-measured ~1.2% slower than the optimized kernel and ~0.5% slower than this
-revert (1172714 vs 1178173 pages/s).
-
-The unconditional rcu_read_lock() restored here is only a nesting count
-under PREEMPT_RCU, so reverting fixes the race at lower cost than the
-preempt_disable fix and avoids its overhead.  Revert the optimization.
-
-Link: https://patch.msgid.link/20261210083855.482119-1-hui.zhu@linux.dev
-Fixes: 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is not dying")
-Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Muchun Song <muchun.song@linux.dev>
-Closes: https://sashiko.dev/#/bug/linux-af13cf54-9e88-4cbe-98b0-9232cb232a7a
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: <stable@vger.kernel.org>
-
- mm/memcontrol.c |   14 --------------
- 1 file changed, 14 deletions(-)
-
---- a/mm/memcontrol.c~revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying
-+++ a/mm/memcontrol.c
-@@ -915,17 +915,6 @@ static long memcg_state_val_in_pages(int
- static inline struct mem_cgroup *
- get_non_dying_memcg_start(struct mem_cgroup *memcg, bool *rcu_locked)
- {
--	/*
--	 * Fast path: the caller holds a reference to @memcg, so reading
--	 * its CSS_DYING flag without the RCU lock is safe.  The RCU lock
--	 * is only needed to walk up to a non-dying ancestor, which
--	 * happens only while a memcg is actually being offlined.
--	 */
--	if (!memcg_is_dying(memcg)) {
--		*rcu_locked = false;
--		return memcg;
--	}
--
- 	rcu_read_lock();
- 	*rcu_locked = true;
- 
-@@ -937,9 +926,6 @@ get_non_dying_memcg_start(struct mem_cgr
- 
- static inline void get_non_dying_memcg_end(bool rcu_locked)
- {
--	if (!rcu_locked)
--		return;
--
- 	rcu_read_unlock();
- }
- 
-_
-
-Patches currently in -mm which might be from zhuhui@kylinos.cn are
-
-mm-mglru-use-a-smaller-batch-in-fill-drain_evictable.patch
-mm-mglru-reset-the-mm-iteration-cursor-in-try_to_inc_max_seq_nowalk.patch
-mm-memcg-fix-zero-throttle-delay-on-32-bit-kernels.patch
-mm-memcg-fix-memoryhigh-throttle-lost-to-u64-overflow.patch
-revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying.patch
-
+--=20
+Luiz Augusto von Dentz
