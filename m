@@ -1,48 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913868;
-	b=2bMlmNgGbM+ZyKzXMXammwK1tfW/ri1bNslTP83TZj8ezIK9erph+EVnyNzrgVKAos+n
-	 IhW4RUWLII5aFRIkm2ZDsVDlOAzT3CUnB/3WqYan+39HS8LBTuNDvUHtW+d8Fu7LM1d11
-	 mWvP7Iu3QFIWNSrPyWpBBJFVnCR2REapNBm8FeLhTdfHi38khWspoj0HIT57ROoQ1aD5W
-	 qZpirUeDPiM3N8yVKEfxIPBhvvOG5dSpGBQHWgXyVw2XMUYOXIESbTkR6FEgZjCwHRsLZ
-	 SB0hZs08bJZuBFo3agtR5ler/xlHevf3KM66bvlB1Ov9agTZred8p0wKB+K46UM4//w==
+	t=1796913869;
+	b=UfkR9VwyS97G0CL/HRFdSEImNdfhItR//8M3ETivRd995VamjvLv9ahiTThiiC93LPuY
+	 9XMHmYHc24XyARm3+CvnO6OXmHR1qHsb5iBWZpldbnjLjyOgg7VoSsSGO6oaNJCWylAvz
+	 gRaGPr3hgcStRZLQJJOLaL/FA/MK+Hh8jEp/9kx0dezNioQlPpJLtrRp4sZH+nlik33uW
+	 Dm/bJ89P8k3Qw6rRMyyl48xlf6aIWoqeD8lqN5fmT9RVp3AN1eYYEE+0BMBslxcKM+GMe
+	 SDmJQcbqROvTqwGznF6p9PY6UaBAw3AtspxMTYqrrFDQfRpZ+qs0yqcJpjMqmZx7L3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913868;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
-	b=VXXFrDQUCUl59b5dHHKMP6jNbu/OSuOJ/EyrevuF/Nue31FZPLcLwpW+TxiQPkzdKsWE
-	 gKniJEoIuxj1xiNT2J3ANxpjlVIzVY7Ug0m62ghwv+tLGXNlvgVetk+UqWw8TqF/KfJBW
-	 8BBJ8bCFyc174XzocaoHCCfn1Tf+i63HG68BZuvcHrYYPmnjmFqjF5AZlaLNwD/ukMC7s
-	 VwFH84FvimJogl3WXR460PjWUMTBBn8Nk7ellUqR3wFJ2en/BKe9ycCAGkzea1AdfqPiv
-	 Z25qVcQAltKGV6Q2rFUS1IKC7Xy4A8j53aBTf+/HEve6QJT6bPgxQdt/KyDQY/rKcBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913869;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qlBahg4ylTyoksxUH0Uc48nhUMBI2aE4YNjm459omU4=;
+	b=zwxi0aHXtpoBR5s4VY5fl4oUX54EUM4ZaVPX2pVrz4bngEjaCbD52yJ3cf+LDYMNnWiH
+	 98cgKZH+oFbobyRCbYW/puUyw/uSmhBol4XVusYUIFeobUqAfUfQixiyyZmaKqYaloJWs
+	 sU1M+bAHmHT/VHWotMzp6MT4ceoz/4qeyViylnf0Hba+QOJg3VmUnFBAqsfaz6U5SpoQq
+	 /cQFuuksdoXIqhiynyqxkbx1NPv5bwiDriKCP10V/95/o/qwQhihAIpidtAwulm0vRWQQ
+	 d3SXp7/WABiL3RDnxH/inhfLXle0CygtMadKejWAs46OasXWO4Dfx91/tgkrhl0Msbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YZm53TMT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC24606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DD5606A32F;
+	Thu, 10 Dec 2026 14:44:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YZm53TMT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE4DB1F00936;
 	Thu, 10 Dec 2026 14:44:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AC24606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 22C3868D0D; Thu, 10 Dec 2026 15:44:25 +0100 (CET)
-Date: Thu, 10 Dec 2026 15:44:24 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Lee Jones <lee@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Prabhakar Kushwaha <pkushwaha@marvell.com>,
-	Omkar Kulkarni <okulkarni@marvell.com>,
-	Shai Malin <smalin@marvell.com>, linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] nvme-tcp: Use RCU-safe netdevice lookup in
- nvme_tcp_alloc_ctrl()
-Message-ID: <20261210144424.GC5839@lst.de>
-References: <20261210113055.2110235-1-lee@kernel.org>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796913869;
+	bh=qlBahg4ylTyoksxUH0Uc48nhUMBI2aE4YNjm459omU4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YZm53TMTPFsYn2qt/Cn34uNcC/9nenWJ8CGo5bWbGs1p2qSvdIk+L5b6VC7N2LTDB
+	 Tm6bEQxe0lu3TtIP/TsfWR3lWB6YJEveaOkhmcBpTtl+Rj6NXKbaDJAZnw2BpDPoZ8
+	 3HCC1Sg7382yZHlCBVeLkUJ/DbzD+a2uYkys0/hc=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 066/592] KVM: arm64: vgic: Linearise AP list pruning process
+Date: Thu, 10 Dec 2026 14:32:17 +0100
+Message-ID: <20261210134034.065570450@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+References: <20261210134032.263532301@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,12 +62,242 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210113055.2110235-1-lee@kernel.org>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
 
-Looks good:
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+------------------
+
+From: Marc Zyngier <maz@kernel.org>
+
+commit 504fa43c028d491fd772eb9c264d56bd68a75460 upstream.
+
+The algorithm used to prune IRQs sitting in the AP list has a quadratic
+complexity, as any concurrent change in the list results in a restart of
+the processing. The locking is also rather complicated, as we have to
+take the locks for both source and target vcpus, plus the per-irq lock.
+
+While this has served us well so far, people are finding new and amusing
+ways to abuse the locking and perform a DoS on the host. Not fun.
+
+Instead, switch to a linear approach where potentially moved IRQs are
+taken off the AP list and then dispatched onto their new targets. This
+simplifies the locking (only one vcpu lock at any given time), and only
+the interrupts that have been changed during that process are evaluated
+again. This allows the pruning process to converge much quicker.
+
+[maz: locking/freeing adapted to the older code base]
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+Reviewed-by: Oliver Upton <oupton@kernel.org>
+Cc: stable@vger.kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ arch/arm64/kvm/vgic/vgic.c | 156 +++++++++++++++++++------------------
+ 1 file changed, 80 insertions(+), 76 deletions(-)
+
+diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
+index 967d8111642cf..16818433dc112 100644
+--- a/arch/arm64/kvm/vgic/vgic.c
++++ b/arch/arm64/kvm/vgic/vgic.c
+@@ -608,6 +608,26 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsigned int intid, void *owner)
+ 	return ret;
+ }
+ 
++/*
++ * This helper checks the target *and* does the laundry, nuking the irq off
++ * the ap_list when necessary, and doing the refcount drop on LPIs. -ENOENT
++ * is returned when LPI release is warranted.
++ */
++static struct kvm_vcpu *vgic_predict_target(struct kvm *kvm, struct vgic_irq *irq)
++{
++	struct kvm_vcpu *target;
++
++	lockdep_assert_held(&irq->irq_lock);
++
++	target = vgic_target_oracle(irq);
++	if (!target) {
++		list_del(&irq->ap_list);
++		irq->vcpu = NULL;
++	}
++
++	return target;
++}
++
+ /**
+  * vgic_prune_ap_list - Remove non-relevant interrupts from the list
+  *
+@@ -619,109 +639,93 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsigned int intid, void *owner)
+ static void vgic_prune_ap_list(struct kvm_vcpu *vcpu)
+ {
+ 	struct vgic_cpu *vgic_cpu = &vcpu->arch.vgic_cpu;
++	DECLARE_BITMAP(pend_map, VGIC_V3_MAX_CPUS) = {};
++	DECLARE_BITMAP(kick_map, VGIC_V3_MAX_CPUS) = {};
++	struct kvm_vcpu *irq_target;
+ 	struct vgic_irq *irq, *tmp;
++	LIST_HEAD(culling_list);
++	int i;
+ 
+ 	DEBUG_SPINLOCK_BUG_ON(!irqs_disabled());
+ 
+-retry:
+ 	raw_spin_lock(&vgic_cpu->ap_list_lock);
+ 
+ 	list_for_each_entry_safe(irq, tmp, &vgic_cpu->ap_list_head, ap_list) {
+-		struct kvm_vcpu *target_vcpu, *vcpuA, *vcpuB;
+-		bool target_vcpu_needs_kick = false;
+-
+ 		raw_spin_lock(&irq->irq_lock);
+-
+ 		BUG_ON(vcpu != irq->vcpu);
+ 
+-		target_vcpu = vgic_target_oracle(irq);
+-
+-		if (!target_vcpu) {
+-			/*
+-			 * We don't need to process this interrupt any
+-			 * further, move it off the list.
+-			 */
+-			list_del(&irq->ap_list);
+-			irq->vcpu = NULL;
+-			raw_spin_unlock(&irq->irq_lock);
+-
+-			/*
+-			 * This vgic_put_irq call matches the
+-			 * vgic_get_irq_kref in vgic_queue_irq_unlock,
+-			 * where we added the LPI to the ap_list. As
+-			 * we remove the irq from the list, we drop
+-			 * also drop the refcount.
+-			 */
+-			vgic_put_irq(vcpu->kvm, irq);
+-			continue;
+-		}
+-
+-		if (target_vcpu == vcpu) {
+-			/* We're on the right CPU */
++		/*
++		 * We skip the processing of an irq in a few cases:
++		 * - the irq is on the correct target: nothing to do.
++		 * - the target is NULL: vgic_predict_target() will have
++		 *   culled the irq from the ap_list.
++		 * - we get an error back: the LPI has been deleted.
++		 */
++		irq_target = vgic_predict_target(vcpu->kvm, irq);
++		if (irq_target == vcpu || IS_ERR_OR_NULL(irq_target)) {
+ 			raw_spin_unlock(&irq->irq_lock);
++			if (!irq_target)
++				vgic_put_irq(vcpu->kvm, irq);
+ 			continue;
+ 		}
+ 
+ 		/*
+-		 * This interrupt looks like it has to be migrated,
+-		 * make sure it is kept alive while locks are dropped.
++		 * Snapshot the vcpus to visit (more may be added later),
++		 * and move the IRQ onto the culling list.
+ 		 */
+-		vgic_get_irq_kref(irq);
+-
++		__set_bit(irq_target->vcpu_id, pend_map);
++		list_move_tail(&irq->ap_list, &culling_list);
+ 		raw_spin_unlock(&irq->irq_lock);
+-		raw_spin_unlock(&vgic_cpu->ap_list_lock);
+-
+-		/*
+-		 * Ensure locking order by always locking the smallest
+-		 * ID first.
+-		 */
+-		if (vcpu->vcpu_id < target_vcpu->vcpu_id) {
+-			vcpuA = vcpu;
+-			vcpuB = target_vcpu;
+-		} else {
+-			vcpuA = target_vcpu;
+-			vcpuB = vcpu;
+-		}
++	}
+ 
+-		raw_spin_lock(&vcpuA->arch.vgic_cpu.ap_list_lock);
+-		raw_spin_lock_nested(&vcpuB->arch.vgic_cpu.ap_list_lock,
+-				      SINGLE_DEPTH_NESTING);
+-		raw_spin_lock(&irq->irq_lock);
++	raw_spin_unlock(&vgic_cpu->ap_list_lock);
+ 
+-		/*
+-		 * If the interrupt is still ours and its affinity has
+-		 * been preserved, move it around. Otherwise, it means
+-		 * things have changed while the interrupt was unlocked
+-		 * (it may even have been taken off the list with its
+-		 * affinity left untouched), and we need to replay this.
+-		 *
+-		 * In all cases, we cannot trust the list not to have
+-		 * changed, so we restart from the beginning.
+-		 */
+-		if (irq->vcpu == vcpu && target_vcpu == vgic_target_oracle(irq)) {
+-			struct vgic_cpu *new_cpu = &target_vcpu->arch.vgic_cpu;
++retry:
++	BUG_ON(bitmap_empty(pend_map, VGIC_V3_MAX_CPUS) != list_empty(&culling_list));
+ 
+-			list_del(&irq->ap_list);
+-			irq->vcpu = target_vcpu;
+-			list_add_tail(&irq->ap_list, &new_cpu->ap_list_head);
+-			target_vcpu_needs_kick = true;
+-		}
++	for_each_set_bit(i, pend_map, VGIC_V3_MAX_CPUS) {
++		struct kvm_vcpu *target = kvm_get_vcpu_by_id(vcpu->kvm, i);
+ 
+-		raw_spin_unlock(&irq->irq_lock);
+-		raw_spin_unlock(&vcpuB->arch.vgic_cpu.ap_list_lock);
+-		raw_spin_unlock(&vcpuA->arch.vgic_cpu.ap_list_lock);
++		guard(raw_spinlock)(&target->arch.vgic_cpu.ap_list_lock);
+ 
+-		vgic_put_irq(vcpu->kvm, irq);
++		list_for_each_entry_safe(irq, tmp, &culling_list, ap_list) {
++			raw_spin_lock(&irq->irq_lock);
+ 
+-		if (target_vcpu_needs_kick) {
+-			kvm_make_request(KVM_REQ_IRQ_PENDING, target_vcpu);
+-			kvm_vcpu_kick(target_vcpu);
++			/*
++			 * Check again, now that we hold all the locks.  If
++			 * the irq has been moved again, leave it for later.
++			 */
++			irq_target = vgic_predict_target(vcpu->kvm, irq);
++			if (IS_ERR_OR_NULL(irq_target)) {
++				raw_spin_unlock(&irq->irq_lock);
++				vgic_put_irq(vcpu->kvm, irq);
++				continue;
++			}
++			/* Catch a potential affinity change */
++			if (irq_target != target) {
++				raw_spin_unlock(&irq->irq_lock);
++				__set_bit(irq_target->vcpu_id, pend_map);
++				continue;
++			}
++
++			irq->vcpu = target;
++			list_move_tail(&irq->ap_list, &target->arch.vgic_cpu.ap_list_head);
++			__set_bit(target->vcpu_id, kick_map);
++			raw_spin_unlock(&irq->irq_lock);
+ 		}
+ 
+-		goto retry;
++		__clear_bit(i, pend_map);
+ 	}
+ 
+-	raw_spin_unlock(&vgic_cpu->ap_list_lock);
++	/* Leftovers? Same player shoot again! */
++	if (unlikely(!list_empty(&culling_list)))
++		goto retry;
++
++	for_each_set_bit(i, kick_map, VGIC_V3_MAX_CPUS) {
++		irq_target = kvm_get_vcpu_by_id(vcpu->kvm, i);
++		kvm_make_request(KVM_REQ_IRQ_PENDING, irq_target);
++		kvm_vcpu_kick(irq_target);
++	}
+ }
+ 
+ static inline void vgic_fold_lr_state(struct kvm_vcpu *vcpu)
+-- 
+2.53.0
+
+
 
