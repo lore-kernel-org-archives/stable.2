@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938085;
-	b=weVmrCDuDqa/Ekvatnk0UHVIBeEcnSB3ym02PV1tlTbcv9pgxL4HWhVHjQ8S4OgSIEtl
-	 Dq91pqAVbe/gkoHYg4Oj4siN+chCFnOdinTk5GoA6mtkMG7tEltabhZOY7Cg7nzb19TQa
-	 gp6iMNreDqVcAoTR58CCZlr8IegOBYUFyOkTU1kJN4+41xhjJB2zpUJ457hGKHOMpXyYu
-	 y0m5n8vGpFM/X+zGFl4INbVOACxzh6Py4wZXWZCpIu2eA0u9wQXBbqV+/XjqlOLVrXsWM
-	 ozgksK3HGxCZFoYOficOzFsqonuI6S4ixRqj25HnozjwH99VbaST5oq2Wg0CKGIMzYw==
+	t=1796938101;
+	b=cFubWdqItG3YwKoTiXh7LOdwQQoUx2by4fraxAWLen0KxZSfBLiL1FODC7HXpPUsdvkX
+	 vPJ4Z12q3TdEepZs/Ci8evRN/xvRp0YCMs9tzJhGrXkBZJw1JuZwodUD/VOI0jQiB+ulL
+	 DVIh+P+ArLqTsxRQqiV+u3UeKqG5oaE6cR9blsT8aGyhxIA5FJN6NSDVyfwSQnwC+/r12
+	 AN/ILR/nxxd1r2gCd0iFY9xEr9aFEuW9enyM2O30OPdA5aU07nZtx5EGLc8+r4NBgW+Vx
+	 4BrffOwlp4/S+HSH+FOYuRImT63GO9dfD/ZsgngMYShPSii6tIT+0BYl+WqoAHf1K4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938085;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rH+zNz0oWGptKIt6+rcPngAKT6WuTIacrpqzLb52MX0=;
-	b=rmEDXqlEP/tu4Yl8JeNUsEBPl31Agn8hoETwUw6sZqReiMRfS74/6TEJkZP8IQC5MC7l
-	 fTeDPvlF+2IllNsBbbt72oKQ1ZyJEGHTj78VDMKMAyhXx6/rgWhcqiNAUS39tYpW3y6kO
-	 aD0/XNi0cL9eekqegfWSTEMN1kc9sWBw8JZgMkH0XNH0k6i/9TvzcGDY4yJ/v1IDl30x2
-	 BeiSomj5qUVsn8iEKQn3OP0y9QkboV/7+Dh1/hp2wL08MMFv5KnBF4ETP5T0WpvATUHg6
-	 T/DHQ3ZNJkCUZXtkiKUR3l4RRFaZ9Q+p7m/qFr+uBDPiF8bW/pRrk2H/hr42RR9a7ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938101;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=J3Jg+BRoXC6C1gQjTTbSkvgo4OXZFAtM6JlEjgTrcy8=;
+	b=VibO2LOJPKpXUiAVuBJub/MJwre3tI+4MF7fU5+e5DZAV0ShL3Pm/9fNCzMlgYC1MFRL
+	 eVSx8bLRxYfA4Nbxui48Ui0Dq/KtglITlwo3+w/bAbKnY68YL1jOCG2VgJe5fUlLtOFUy
+	 Q98avMpbCB7wM1QsFYmcXbYg2cY2Tecx2d3Uo7X3a3Ur27Wsfde6o3W4a1XOdDCqA+oXq
+	 IOzD4mkyueoc77iuY82d5NRiwfOyMs470DXpLS1lRAQWzU5eABZkhWVsbbE8XmOQBjA18
+	 6JbpXssYuLxKuhYlviOX/dnETVxs/9/gU/kA1Sno6XhKLSLyp1luXaCI2vbwzcyJOsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3RvJFLb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGQ+bZms;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58EA9606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 21:28:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB08606A325;
+	Thu, 10 Dec 2026 21:28:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3RvJFLb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5E001F00936
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 21:28:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGQ+bZms
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 233311F00936;
+	Thu, 10 Dec 2026 21:28:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796938084;
-	bh=rH+zNz0oWGptKIt6+rcPngAKT6WuTIacrpqzLb52MX0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=K3RvJFLbB5/BYMhh9yidfLDL/4kcx+oJyD7GRlwMRlyHaQlh5ArFuV2yGywRxtNmh
-	 5B5bSlbxGesU/p+Za1hkQmE/0Yxku4Ek7Zd8d1lR0UZhg9a7aGIKuDyTg3ghdk/KLa
-	 gSDvj2sORncEVBRR+jcjx0TtNzZYNXhMaVWd9yvCbi3Fwx/bir1GUX0ps02udh9Lj5
-	 vyQgBFfsESGpZTIC1aSIXqRaRUytro0Icxbsma018rYwWXVsP+cDGLXjbJQwX036X6
-	 1jaFi4VtDpVhxnAmD9UXFY2zDm06hJqNUNubXhI81Ck1/HbjjMRKdL8YxofoT0uHwR
-	 AWEFo19uqnMlg==
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3afdc36f3abso2608191fa.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:28:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFedaVSBv+MKzBa5j3MN0kbXqUPabPGIso2Qc98z+GqvIYj/d2zGTU/8W3ru44mTs3mBTllsiU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfSPejM/q653330Cq+CDfdNn0R7q3HRgiJrHxG5cdXaliMkWLP
-	8F2tt8fijPadY6Q409LUdCIZ8cM3c/SujYQQ86g3NqCOfUsgOAP1Rf0ZY5yCBxy4Sqstmsab2xj
-	5+otHShkwLpFTK61lGgraTIIhAR1P0e4=
-X-Received: by 2002:ac2:4c4e:0:b0:5bf:b5a1:3c09 with SMTP id
- 2adb3069b0e04-5c505500999mr102822e87.31.1796938083709; Thu, 10 Dec 2026
- 13:28:03 -0800 (PST)
+	s=k20260515; t=1796938100;
+	bh=J3Jg+BRoXC6C1gQjTTbSkvgo4OXZFAtM6JlEjgTrcy8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eGQ+bZms6MYxVv6VGnURpt0+4eu1uwHb7pZPydwfiBGfbWDZxjw8e0CHrh9fN2wpj
+	 AwPpYZNx6tZyjGwUl7OudQc1yg2O+I9anPaFHsaoNBLIM7q/+L830XCZMmCfFL8LF/
+	 PwJCPai0TPewmGWzwzLx4R3tVmdExy78/4ATUk7bBYagf/WcKEx1nL3csRaKs8SUE5
+	 IvnOQM5d5fEcYa4OgD3P5aitJAFt+r3XHh2plWx7rsq//rjGv4ej8hlZZH6U6AkfZ+
+	 OeHkm6g3Kwt2g/Iqi7pV0H3SdksRgYsa1bZZBFJOUgyXCspfrPdqhvLwd/XbhGzZmT
+	 6cJePVrcGXk5w==
+Date: Thu, 10 Dec 2026 22:28:17 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Robert Foss <rfoss@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Todor Tomov <todor.too@gmail.com>, Vinod Koul <vkoul@kernel.org>, Wolfram Sang <wsa@kernel.org>, 
+	Guangshuo Li <lgs201920130244@gmail.com>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+	linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] i2c: qcom-cci: Do not disable the clocks twice on
+ the probe error path
+Message-ID: <axrYCLXNtr99uhjT@zenone.zhora.eu>
+References: <20261130-cci-rpm-fixes-v1-0-45d80c6d6548@oss.qualcomm.com>
+ <20261130-cci-rpm-fixes-v1-2-45d80c6d6548@oss.qualcomm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,37 +60,36 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208143729.732005-1-lee@kernel.org> <20261208143729.732005-9-lee@kernel.org>
-In-Reply-To: <20261208143729.732005-9-lee@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 22:27:51 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkob-mKXivB5n35QueCFVaFg3dZ2kSAyLkq2CrO4FN6Pg@mail.gmail.com>
-X-Gm-Features: Aa3M54oW7qccA1n2nefD5bgJZpyXsLIvc04hwzAecHSFVTGmBsyuYKXQoWjsQHI
-Message-ID: <CAD++jLkob-mKXivB5n35QueCFVaFg3dZ2kSAyLkq2CrO4FN6Pg@mail.gmail.com>
-Subject: Re: [PATCH v2 8/9] gpio: mpsse: Allocate DMA-safe buffer in mpsse_write()
-To: Lee Jones <lee@kernel.org>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, Mary Strodl <mstrodl@csh.rit.edu>, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-cci-rpm-fixes-v1-2-45d80c6d6548@oss.qualcomm.com>
 
-On Tue, Dec 8, 2026 at 3:38=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
+Hi Loic,
 
-> gpio_mpsse_set_bank() and gpio_mpsse_get_bank() pass stack-allocated
-> buffers to mpsse_write(), which hands them directly to usb_bulk_msg().
-> Performing USB DMA from the kernel stack triggers warnings and transfer
-> failures under CONFIG_VMAP_STACK.
->
-> Duplicate the caller buffer with kmemdup() in mpsse_write() so
-> usb_bulk_msg() always receives a DMA-safe heap buffer.
->
-> Fixes: c46a74ff05c0 ("gpio: add support for FTDI's MPSSE as GPIO")
-> Closes: https://sashiko.dev/#/bug/linux-0aa65a1f-4c07-4943-92c9-c25c317b1=
-625
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+...
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+> diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
+> index 9f6d5c3a28e59df6d206d599a71b9c60f678c2a6..dfe8f6c712369b052f813e2ade1aec9ce5aacedd 100644
+> --- a/drivers/i2c/busses/i2c-qcom-cci.c
+> +++ b/drivers/i2c/busses/i2c-qcom-cci.c
+> @@ -805,6 +805,10 @@ static int cci_probe(struct platform_device *pdev)
+>  		if (cci->master[i].cci)
+>  			i2c_del_adapter(&cci->master[i].adap);
+>  	}
+> +
+> +	/* Runtime PM owns the clocks */
+> +	return ret;
 
-Yours,
-Linus Walleij
+I think this doesn't work with CONFIG_PM=n and it would leave the
+clocks enabled.
+
+Andi
+
+> +
+>  disable_clocks:
+>  	cci_disable_clocks(cci);
+>  
+> 
+> -- 
+> 2.34.1
+> 
