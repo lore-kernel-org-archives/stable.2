@@ -1,59 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796916908;
-	b=x67acvCukawYhPnTfeZ33nmmI3ZDwLBJxKyl15i8hGShoiZnvtcEzIJY8ROsTNgn/SU2
-	 gZuV9n6OwZ8QFRIFxt9hZAd5/jk3HT692FgVoPzMbLR2ngfICRZ+40Sf8BHO9zJMQJAQy
-	 hEWZFOIPGYwnDXF3mMqrhPaZGilpmq27Ke0aqmtg4kvGmbDkrQiyZo0vYcdYoGqxRVWRm
-	 wnkVjtJP7BBGRlKYGwno8mQVmtBj9SOllPF8MYJPHCjlyIZVOypDAZ/TnoIK9QaFphlBm
-	 arO/KDWp6EvDW9SGbJ0TeDpNsXMHcGyS9WdvmzMT1Dtgslm4X/NW1bpZHv955RQ5/WA==
+	b=ZwvhChF6Vdc7wo7nS1jWhDWk3WpppqNnrVE1NL27gTPE37HazqYXRKCY/mHJBuFN7kp0
+	 YDyiaNE2BGqlefggb5YK6HLPBkjpKyNJiKO8HfVjXl2gzen72rIsgDLwHCGpvBfH4YqhY
+	 WnzicpV3/2iw4T2D8mByd8F2uYfPQPNbRQwVyIQ1zakl1zCLw8u6Y/L1oiuEaoegq2rxD
+	 0j17IsbolBX2QxbvRdOG4fcMLQuk/PlfB7v5kw78YNlQr4FBrkX4Du7QuOulhj4ygmkVw
+	 jF82Mak40wywb5aN1leVJEMYnoXm8UtXM/b5Zmf7CL0FvN7xW/pLEME5bYweqXds6qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796916908;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fu7Fwopjm/ANKn7GQe/3GzjJUF14S5DHWQ0fgyhuoEw=;
-	b=pFCQBoHfkJLGllF6KUvyJrI+F1k4ZBsOFnsXWbZReyeWCI4seb2qsSdrCUzzOKI9dH7/
-	 7qktKvB8/Aa8Oa8zT7kwSZGWBlKQ9qpCs+uDtqMQco9OOmDGfVljfGQ0bHrbgrY8dsEuT
-	 LkDp8WY4Fn4jUZWrumXzE4JWQ1okrvVo9Ddj6ovgVB8UXlAYFN2swj7JYWUGCkUIwNsNk
-	 AD8Fb7sAH1ZO71zE1IKJ6wrls17sSerD3coATPE6RyoHwJLjz/uIh1W/VF7O7pW51pTeK
-	 RlmviDB+UN56RvL+3/HJvn0ZXrGYe4/gpszpvTyq7K85vBud9t8Ts9Okv2zHdb9uS3g==
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=9Iipp0oEVswxekB61i2Pw2kIqiWj973o2eIv9AjsUa8=;
+	b=gIObwztzdxT2XZykwcwe3c5mzMfwtQ9qUz0Ibacfuvk/70TESLKXsVba1zXsWKEBOcPf
+	 RMywPnQyb5RGPId8ZR2oQTyMvKJRYFFXQ87MM2LGn5RlpijO/CUkcLxce2kbMcqFKXO49
+	 RqgVwbP9CwpKz4+IQcInBhSMqLMZEPIgx0pridtxAGR+quPr1fdA3Xvk3BCo6DQgBrrCy
+	 3u9pFgD99WJ03Hx/4IkjWO0r3PKwjymuydPD+e22yUW1vJf0lVQKqPfT5syGin6UmeleH
+	 I0gDCGaB213yzDJDBF4lQVJLMCLjPS55lz8OySayEB3tAsd/9fHOE1evoGWZFjpGZAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="qK+1/wdo";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=G9fZ+sox;
+	arc=none smtp.remote-ip=195.10.208.47
+Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EF31606A69C;
-	Thu, 10 Dec 2026 15:35:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qK+1/wdo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74D7D1F00AC7;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932FA606A33C;
 	Thu, 10 Dec 2026 15:35:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916908;
-	bh=fu7Fwopjm/ANKn7GQe/3GzjJUF14S5DHWQ0fgyhuoEw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qK+1/wdolhniBp5Gxp4Cy65GraA3LirrW5Er3F+OeWY/Rjli5LEtZGcjWI6d4J8R4
-	 FBHHp0++LFn4sCeQGmhV/s69MIAzLqTPw5s9+FT/zw5UTs3xszoRhhAxyfNUqvAjeT
-	 kfx5Yc6SyWuWD1H6v2Q9SX0hReiiT/ryI146Oqt8=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Adam Kim <adamkim@microsoft.com>,
-	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 042/443] smb: client: fix busy dentry and inode on unmount from late oplock break
-Date: Thu, 10 Dec 2026 14:34:05 +0100
-Message-ID: <20261210134020.934883732@linuxfoundation.org>
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 932FA606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=G9fZ+sox
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jlcGB5M1sz3xwc;
+	Thu, 10 Dec 2026 16:34:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796916898;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9Iipp0oEVswxekB61i2Pw2kIqiWj973o2eIv9AjsUa8=;
+	b=G9fZ+soxekKiUVX+KoGfG8wCx5REpwBioE6DwikFNh/ZDfALNQmnJNxr6Okx2/AAu+vnQP
+	0VVZssVWTixaGPqltJgI3zSAUXwmVB8dHiKUiwA4Ldf6g/c/D5oTzZcwvOxEEfpwAAsEhG
+	M/DD2RclxwDfmJXznplj+uFh4j14MS3dIYGvfcmIswE5mJAYC0/J84OdByIo3wQj5UlVkV
+	dkIONDHHOz+ahJ69ooJB9tCBoB8ctdgvwLEysXZkyoOYV9Zk4UbH+CzwPJTAF0GhvnYavq
+	CESntc77O97mwD0JyDAij7K4w/Is0ugIKVskX7InObyAOjkt38tvBBD0JLTlCw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Joe Damato <joe@dama.to>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Auhagen <sven.auhagen@voleatech.de>,
+	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v8 3/6] igb: fix RTNL assertions when resuming from runtime suspend
+Date: Thu, 10 Dec 2026 16:34:45 +0100
+Message-ID: <20261210153450.1913294-4-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-References: <20261210134019.829754986@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+In-Reply-To: <20261210153450.1913294-1-antonio@mandelbit.com>
+References: <20261210153450.1913294-1-antonio@mandelbit.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,144 +98,277 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jlcGB5M1sz3xwc
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+Since commit ac8c58f5b535 ("igb: fix deadlock caused by taking RTNL in
+RPM resume path") __igb_resume() doesn't take RTNL for runtime resume,
+but __igb_open() still calls netif_set_real_num_{tx,rx}_queues() and,
+since commit b75a1dea500f ("igb: Link queues to NAPI instances"),
+netif_queue_set_napi(), which require it. An asynchronous runtime resume
+(e.g. after the link comes back) then triggers "RTNL: assertion failed".
 
-------------------
+Only set the real queue counts and link the queues to the NAPIs in
+__igb_open() when RTNL is held (open and system sleep resume), and do it
+from a work item taking RTNL on runtime resume. The links can't be kept
+across a suspend, because __igb_shutdown() frees the q_vectors. The work
+item resumes the device and checks __IGB_DOWN under RTNL first, so that
+it doesn't run in the middle of a later suspend or resume, and the
+q_vectors exist when it links them.
 
-From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Until it runs, after a fallback to fewer queues on resume (MSI-X to
+MSI), the stack can use queues the device doesn't have: drop those
+packets in igb_xmit_frame() instead of mapping several stack queues,
+each with its own xmit lock, onto the same ring. The stack can't be kept
+off those queues instead, as __igb_open() and netif_device_attach()
+start all of them and changing the count needs RTNL.
 
-[ Upstream commit a10ec8dba77799a0460a4b3dfcac040ac452a325 ]
+Tested with the 82576 emulated by QEMU.
 
-During unmount, cifs_kill_sb() flushes cifsoplockd_wq and deferredclose_wq
-before waiting on cifs_sb->outstanding_rreq for in-flight netfs I/O
-requests to finish their cleanup_work in cifs_free_request().
-
-While cifs_kill_sb() is waiting on outstanding_rreq, any cifsFileInfo
-referenced by an in-flight request (req->cfile) still has cfile->count >= 1
-and remains on tcon->openFileList. If the SMB server sends a lease or
-oplock break for that file during this window, the demultiplex thread
-(cifsd) finds cfile on tcon->openFileList and calls
-cifs_queue_oplock_break(cfile), which takes a new reference on cfile and
-queues cfile->oplock_break onto cifsoplockd_wq after cifsoplockd_wq was
-already flushed:
-
-  Thread 1 (umount)      Thread 2 (cifsd)       Thread 3 (workers)
-  -----------------      ----------------       ------------------
-  cifs_kill_sb()
-  flush(cifsoplockd_wq)
-  flush(deferredclose_wq)
-  wait(outstanding_rreq)
-    [blocks: rreq == 1]
-                         SMB2 Lease Break
-                         finds cfile on list
-                         cifs_queue_oplock_break()
-                           queue(cifsoplockd_wq)
-                           cifsFileInfo_get(cfile)
-                           [cfile->count: 1 -> 2]
-                                                cifs_oplock_break()
-                                                  ihold(inode)
-                                                cifs_free_request()
-                                                  cifsFileInfo_put()
-                                                  [cfile->count: 2 -> 1]
-                                                  dec(outstanding_rreq)
-    [wakes: rreq == 0]
-  flush(serverclose_wq)
-  flush(fileinfo_put_wq)
-  kill_anon_super(sb)
-    -> generic_shutdown_super()
-       BUG: Dentry still in use (1)
-       VFS: Busy inodes after unmount!
-
-Furthermore, cifs_oplock_break() itself holds the inode via ihold() after
-dropping cfile and may initiate writeback via filemap_fdatawrite(),
-spawning new netfs I/O requests.
-
-Fix this by counting queued oplock breaks in cifs_sb->outstanding_rreq
-from when cifs_queue_oplock_break() queues the work until
-cifs_oplock_break() finishes, so wait_var_event() in cifs_kill_sb() waits
-for both in-flight I/O requests and any late oplock breaks to complete.
-
-Fixes: 340cea84f691 ("cifs: open files should not hold ref on superblock")
+Fixes: ac8c58f5b535 ("igb: fix deadlock caused by taking RTNL in RPM resume path")
+Fixes: b75a1dea500f ("igb: Link queues to NAPI instances")
 Cc: stable@vger.kernel.org
-Reported-by: Adam Kim <adamkim@microsoft.com>
-Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ sashal: Adapted to the older outstanding_aio counter instead of outstanding_rreq, and used CIFS_SB(cfile->dentry->d_sb) with a new cifs_sb local in cifs_oplock_break(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
 ---
- fs/smb/client/cifsfs.c | 8 ++++----
- fs/smb/client/file.c   | 3 +++
- fs/smb/client/misc.c   | 6 +++++-
- 3 files changed, 12 insertions(+), 5 deletions(-)
+v8: merged with "igb: link queues to NAPIs under RTNL after runtime
+resume", so that no commit keeps one of the two assertions (Sashiko);
+subject was "fix RTNL assertion ..."; the work item is at the bottom of
+struct igb_adapter
+v7: no changes
+v6: the work item resumes the device first, so that it can't run during
+a suspend or resume (Sashiko); dropped Janis's Reviewed-by, as the patch
+changed
+v5: no changes
+v4: no changes
+v3:
+- set the real queue counts when RTNL is held (open and system sleep
+  resume), and from a work item on runtime resume, instead of not at all
+  on resume (Janis, Sashiko)
+- until then, drop packets for queues the device doesn't have
+- stable: netif_set_real_num_queues() needs 5.15+ and
+  dev_core_stats_tx_dropped_inc() 5.18+; older backports can use the
+  separate tx/rx calls and netdev->stats.tx_dropped
+v2:
+- keep setting the queue counts in __igb_open() after igb_request_irq(),
+  only skipping them on resume (Sashiko)
+- drop the reference to igc
 
-diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
-index 3e85bd5bc2608..953276516d638 100644
---- a/fs/smb/client/cifsfs.c
-+++ b/fs/smb/client/cifsfs.c
-@@ -300,10 +300,10 @@ static void cifs_kill_sb(struct super_block *sb)
- 		flush_workqueue(deferredclose_wq);
+Note: igc has the same issue: it sets the real queue counts only in
+igc_open(), before requesting the IRQs, and never on resume. A fix will
+follow separately once it has been tested on igc hardware (Joe offered
+to test).
+
+Notes of the merged "igb: link queues to NAPIs under RTNL after
+runtime resume":
+v7: no changes
+v6: don't cancel the work item in __igb_shutdown() anymore: it resumes
+the device first (patch 3), and a runtime suspend no longer waits for
+RTNL (patch 1), so cancelling it there could deadlock (Sashiko); dropped
+Janis's Reviewed-by
+v5: cancel the work item before a suspend (Sashiko)
+v4: no changes
+v3: link the NAPIs from the work item added by the previous patch, and
+in __igb_open() whenever RTNL is held (also on system sleep resume);
+dropped Joe's Reviewed-by, as the patch changed
+v2: no code changes; mention the tested hardware
+
+Note: igc has the same issue: __igc_open() also links queues to NAPIs
+(igc_set_queue_napi()) on the RTNL-less runtime resume path. A fix will
+follow separately once it has been tested on igc hardware.
+
+Stable: trees before 6.16 don't have igb_set_queue_napi(); their
+backports drop the NAPI link hunks.
+
+ drivers/net/ethernet/intel/igb/igb.h      |  1 +
+ drivers/net/ethernet/intel/igb/igb_main.c | 89 +++++++++++++++++------
+ 2 files changed, 69 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
+index 55c542f..d1c2bc7 100644
+--- a/drivers/net/ethernet/intel/igb/igb.h
++++ b/drivers/net/ethernet/intel/igb/igb.h
+@@ -678,6 +678,7 @@ struct igb_adapter {
+ 	spinlock_t vfs_lock;
  
- 		/*
--		 * Wait for all in-flight AIO contexts to finish cleanup so
--		 * that their cifsFileInfo final puts have been queued, then
--		 * drain the workqueues so the dentry refs are dropped before
--		 * kill_anon_super().
-+		 * Wait for all in-flight AIO contexts and oplock breaks to
-+		 * finish cleanup so that their cifsFileInfo final puts have
-+		 * been queued, then drain the workqueues so the dentry refs
-+		 * are dropped before kill_anon_super().
- 		 */
- 		wait_var_event(&cifs_sb->outstanding_aio,
- 			       !atomic_read(&cifs_sb->outstanding_aio));
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 55f33278078d1..4e1c7b3f87fee 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -5245,6 +5245,7 @@ void cifs_oplock_break(struct work_struct *work)
- 	struct cifsFileInfo *cfile = container_of(work, struct cifsFileInfo,
- 						  oplock_break);
- 	struct inode *inode = d_inode(cfile->dentry);
-+	struct cifs_sb_info *cifs_sb = CIFS_SB(inode->i_sb);
- 	struct cifsInodeInfo *cinode = CIFS_I(inode);
- 	struct cifs_tcon *tcon;
- 	struct TCP_Server_Info *server;
-@@ -5338,6 +5339,8 @@ void cifs_oplock_break(struct work_struct *work)
- out:
- 	cifs_done_oplock_break(cinode);
- 	iput(inode);
-+	if (atomic_dec_and_test(&cifs_sb->outstanding_aio))
-+		wake_up_var(&cifs_sb->outstanding_aio);
+ 	struct work_struct rpm_retry_task;
++	struct work_struct rtnl_resume_task;
+ };
+ 
+ /* flags controlling PTP/1588 function */
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index fffcb31..3a794a8 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -110,6 +110,7 @@ static void igb_init_queue_configuration(struct igb_adapter *adapter);
+ static int igb_sw_init(struct igb_adapter *);
+ int igb_open(struct net_device *);
+ int igb_close(struct net_device *);
++static void igb_rtnl_resume_task(struct work_struct *);
+ static void igb_configure(struct igb_adapter *);
+ static void igb_configure_tx(struct igb_adapter *);
+ static void igb_configure_rx(struct igb_adapter *);
+@@ -3428,6 +3429,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	INIT_WORK(&adapter->reset_task, igb_reset_task);
+ 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
+ 	INIT_WORK(&adapter->rpm_retry_task, igb_rpm_retry_task);
++	INIT_WORK(&adapter->rtnl_resume_task, igb_rtnl_resume_task);
+ 
+ 	/* Initialize link properties that are user-changeable */
+ 	adapter->fc_autoneg = true;
+@@ -3892,6 +3894,7 @@ static void igb_remove(struct pci_dev *pdev)
+ 	cancel_work_sync(&adapter->reset_task);
+ 	cancel_work_sync(&adapter->watchdog_task);
+ 	cancel_work_sync(&adapter->rpm_retry_task);
++	cancel_work_sync(&adapter->rtnl_resume_task);
+ 
+ #ifdef CONFIG_IGB_DCA
+ 	if (adapter->flags & IGB_FLAG_DCA_ENABLED) {
+@@ -4126,10 +4129,44 @@ static int igb_sw_init(struct igb_adapter *adapter)
+ 	return 0;
  }
  
- /*
-diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
-index 5efcda855c215..929fbd7ecd243 100644
---- a/fs/smb/client/misc.c
-+++ b/fs/smb/client/misc.c
-@@ -634,6 +634,8 @@ void cifs_put_writer(struct cifsInodeInfo *cinode)
-  */
- void cifs_queue_oplock_break(struct cifsFileInfo *cfile)
- {
-+	struct cifs_sb_info *cifs_sb = CIFS_SB(cfile->dentry->d_sb);
++static void igb_link_queue_napis(struct igb_adapter *adapter)
++{
++	int i;
 +
- 	/*
- 	 * Bump the handle refcount now while we hold the
- 	 * open_file_lock to enforce the validity of it for the oplock
-@@ -642,8 +644,10 @@ void cifs_queue_oplock_break(struct cifsFileInfo *cfile)
- 	 *
- 	 * Only take a reference if the work is actually queued.
- 	 */
--	if (queue_work(cifsoplockd_wq, &cfile->oplock_break))
-+	if (queue_work(cifsoplockd_wq, &cfile->oplock_break)) {
- 		cifsFileInfo_get(cfile);
-+		atomic_inc(&cifs_sb->outstanding_aio);
++	for (i = 0; i < adapter->num_q_vectors; i++)
++		igb_set_queue_napi(adapter, i, &adapter->q_vector[i]->napi);
++}
++
++/* Some settings need RTNL, which isn't held when resuming from runtime
++ * suspend: apply them from here instead, if the device is still up.
++ * Resuming the device first waits for a resume or suspend in progress, so
++ * that the q_vectors aren't being freed or allocated meanwhile.
++ */
++static void igb_rtnl_resume_task(struct work_struct *work)
++{
++	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
++						   rtnl_resume_task);
++
++	rtnl_lock();
++	pm_runtime_get_sync(&adapter->pdev->dev);
++	if (!test_bit(__IGB_DOWN, &adapter->state) &&
++	    netif_running(adapter->netdev)) {
++		if (netif_set_real_num_queues(adapter->netdev,
++					      adapter->num_tx_queues,
++					      adapter->num_rx_queues))
++			netdev_err(adapter->netdev,
++				   "error setting real queue count\n");
++		igb_link_queue_napis(adapter);
 +	}
++	pm_runtime_put(&adapter->pdev->dev);
++	rtnl_unlock();
++}
++
+ /**
+  *  __igb_open - Called when a network interface is made active
+  *  @netdev: network interface device structure
+  *  @resuming: indicates whether we are in a resume call
++ *  @rtnl_held: indicates whether RTNL is held
+  *
+  *  Returns 0 on success, negative value on failure
+  *
+@@ -4139,7 +4176,8 @@ static int igb_sw_init(struct igb_adapter *adapter)
+  *  handler is registered with the OS, the watchdog timer is started,
+  *  and the stack is notified that the interface is ready.
+  **/
+-static int __igb_open(struct net_device *netdev, bool resuming)
++static int __igb_open(struct net_device *netdev, bool resuming,
++		      bool rtnl_held)
+ {
+ 	struct igb_adapter *adapter = netdev_priv(netdev);
+ 	struct pci_dev *pdev = adapter->pdev;
+@@ -4182,16 +4220,15 @@ static int __igb_open(struct net_device *netdev, bool resuming)
+ 	if (err)
+ 		goto err_req_irq;
+ 
+-	/* Notify the stack of the actual queue counts. */
+-	err = netif_set_real_num_tx_queues(adapter->netdev,
+-					   adapter->num_tx_queues);
+-	if (err)
+-		goto err_set_queues;
+-
+-	err = netif_set_real_num_rx_queues(adapter->netdev,
+-					   adapter->num_rx_queues);
+-	if (err)
+-		goto err_set_queues;
++	/* Notify the stack of the actual queue counts. This needs RTNL: on
++	 * runtime resume igb_rtnl_resume_task() does it.
++	 */
++	if (rtnl_held) {
++		err = netif_set_real_num_queues(netdev, adapter->num_tx_queues,
++						adapter->num_rx_queues);
++		if (err)
++			goto err_set_queues;
++	}
+ 
+ 	/* From here on the code is the same as igb_up() */
+ 	clear_bit(__IGB_DOWN, &adapter->state);
+@@ -4199,7 +4236,8 @@ static int __igb_open(struct net_device *netdev, bool resuming)
+ 	for (i = 0; i < adapter->num_q_vectors; i++) {
+ 		napi = &adapter->q_vector[i]->napi;
+ 		napi_enable(napi);
+-		igb_set_queue_napi(adapter, i, napi);
++		if (rtnl_held)
++			igb_set_queue_napi(adapter, i, napi);
+ 	}
+ 
+ 	/* Clear any pending interrupts. */
+@@ -4245,7 +4283,7 @@ err_setup_tx:
+ 
+ int igb_open(struct net_device *netdev)
+ {
+-	return __igb_open(netdev, false);
++	return __igb_open(netdev, false, true);
  }
  
- void cifs_done_oplock_break(struct cifsInodeInfo *cinode)
+ /**
+@@ -6620,12 +6658,7 @@ cleanup_tx_tstamp:
+ static inline struct igb_ring *igb_tx_queue_mapping(struct igb_adapter *adapter,
+ 						    struct sk_buff *skb)
+ {
+-	unsigned int r_idx = skb->queue_mapping;
+-
+-	if (r_idx >= adapter->num_tx_queues)
+-		r_idx = r_idx % adapter->num_tx_queues;
+-
+-	return adapter->tx_ring[r_idx];
++	return adapter->tx_ring[skb->queue_mapping];
+ }
+ 
+ static netdev_tx_t igb_xmit_frame(struct sk_buff *skb,
+@@ -6639,6 +6672,17 @@ static netdev_tx_t igb_xmit_frame(struct sk_buff *skb,
+ 	if (skb_put_padto(skb, 17))
+ 		return NETDEV_TX_OK;
+ 
++	/* After a fallback to fewer queues on runtime resume, the stack can
++	 * use more queues than the device has until igb_rtnl_resume_task()
++	 * updates it: drop those packets instead of sharing a ring between
++	 * queues, which aren't serialized with each other.
++	 */
++	if (unlikely(skb->queue_mapping >= adapter->num_tx_queues)) {
++		dev_kfree_skb_any(skb);
++		dev_core_stats_tx_dropped_inc(netdev);
++		return NETDEV_TX_OK;
++	}
++
+ 	return igb_xmit_frame_ring(skb, igb_tx_queue_mapping(adapter, skb));
+ }
+ 
+@@ -9653,8 +9697,11 @@ static int __igb_resume(struct device *dev, bool rpm)
+ 
+ 	if (!rpm)
+ 		rtnl_lock();
+-	if (!err && netif_running(netdev))
+-		err = __igb_open(netdev, true);
++	if (!err && netif_running(netdev)) {
++		err = __igb_open(netdev, true, !rpm);
++		if (!err && rpm)
++			schedule_work(&adapter->rtnl_resume_task);
++	}
+ 
+ 	if (!err)
+ 		netif_device_attach(netdev);
 -- 
-2.53.0
-
-
+2.56.1
 
