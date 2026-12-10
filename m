@@ -1,90 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796940495;
-	b=UpIlgcTOahArIeaQKg36oloSIOw1r4AxhTW47EG5Qz7Zdv0VIBf9xqr/zv2PdrVSLdL+
-	 t2pFrtIVsb6URlOHBS9hqviX22BCzkl8UNaOSyKe1ueLuyQhYKZLAB+40uP8m69k9cRtd
-	 9qAy4Fo64m5CFn4KEJDNXle46Ky6zYOvDXf0zOYij13Vs1NCja8NCWkmP2cYLJzMjMoq3
-	 Ryv9SLn4lvUjvZy8+wYPYOY5XduLv9ii2B5x4kokWeDY1uJEkCeb7VICSEYFmr1KjkDTD
-	 0AUQLYxHlGWFvtfSyhuwg4kity6ETw7zFKWNdS0N0FG5LtLYaVzlHfemC4BfSFGVcng==
+	t=1796941136;
+	b=aEQF47CRFDTGqHw3sIxxqzv3jejFzOy6prvX7hOK3r7yJXIsDqO5rPIaQvXItPmLbSoH
+	 SJRc8os95pZ/2dSU3DsmFcjSSLiNuhMiwc48lb+36TLEtQjU6PtziVNmJ+CO6cnLBFItl
+	 /2RV2rE9JDXDOyYyzMLTmB+Jids4dr8I2mASKVhVzkqx9XABqshhKrTxrZFSXUOPIXG8V
+	 W3vhcgdnkjuqPLQ+J4aow0+Dz5DDn0GQ5nzz1G/DwHBgM1riaz1vOoA6evhE6AZAUF1ZV
+	 BPL65GgpCe/hJG5KQ+pc8bxNhNmZmXpB2FPcrEHJCzFNy7dAqPYcFpsaRwosWsCMKjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796940495;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=OmC13N5F/xKONGUcEYhMaGhame74LuEtUanetr+gJXQ=;
-	b=MFzf+ZtkM5mE7cY2Dx8qqyrhl8l8o8OIEm9MG+0lIZOc5SFs7R3nz8RTLxd6JYSpTXak
-	 9dyoqCVHjxpgCGMofSzQ3nmT75Izpny5Be7pH3gsCBS6k5FEnDcGtiNMt0pvhO7PUC9pK
-	 wJYodDYQ7swQoYxqJOZNARzjX1hS5/D/uafmJuVVdrgWksdgbRL2S4EnnRrn4U7PhL+EN
-	 VDLOmrl/w2OZI7OdyRJiTheG9dKbr96BSLvvMegK6wLdlw/R9fEcZPQjM1sEVdLpDIkDk
-	 F1MjrYUWKu4JTKdyHt90uueLQVeFLCrK2xoHs59P++sTwwZMs7sSNkfkhmjT/jHrruw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941136;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=RWDppW47lVQUj7LkrNiTQMTcmDdGDYXxYA8Ofoua8yk=;
+	b=ihMjvxDuVbEgrUI6O8Qx8/su+u/TRB9mIXZCgm+OIYZHc2hSjn9m9WvmMuCglbje65ig
+	 3ROq8T16W004hkk61wlrplRv23e5G+YrDZG4lA+6mz65hTh723XOzOWdoCpTmbJZQ6NDM
+	 jr8rC1erEYA6rUw7w9qNa14bYZv/57hiE+EeQTzLGlq6eLxl1WcVwdhik54y4KWY0XlON
+	 QlJwHOlkKZSYw4k52W9nLonJ7qeHUwqpbBankrzBryaGIep+xfGOWG3U8oe4DdGbvXgxk
+	 0dw4k8LNycf+OfJG309cB4U0lwRYKy+UYeNZh1mt3MvkJgAAPZCr+MkDQAZ11wObpUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jLrTI5Xc;
-	arc=none smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gX68pwAs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E640A606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 22:08:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E640A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1BF9606A31A;
+	Thu, 10 Dec 2026 22:18:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jLrTI5Xc
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b0310a1be0so1091571fa.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 14:08:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796940493; x=1797545293; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OmC13N5F/xKONGUcEYhMaGhame74LuEtUanetr+gJXQ=;
-        b=jLrTI5Xcmz1XJkVf//3QTdt59P2mM929peJPuBdUmlSGIZeb9MlYDNiPP7EB0c82r7
-         mXwwWpRtk2AB1yFOEuRHpLs1MqmbuXftpn3z1cSfWBlfuDX+rtyXSg+qhRodDUEfP7Rg
-         r8buLoTCraoFI/gYp7E6ZcGF0AMPsze3Eta5EALKYR0s+NcmiC1lr2Rni5ULXzVP5cft
-         2iEZSb5WJeo/rpjV3v1InfCzfYZ3HN931K75O8irpK9AH0xHYyuawgF73Ww6QTfEU5MU
-         Tl+P6GBKkZiaHSTUnuqcFUZ9NLHlYULFxIGecERFvLkIHIjDSEcckHcZiAvmeLIjMO7k
-         /J7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796940493; x=1797545293;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OmC13N5F/xKONGUcEYhMaGhame74LuEtUanetr+gJXQ=;
-        b=POwMa/IOomD1wNU0/165EhQZsrrmtsyBsLTk3tmZ3BAughu29BN03rVCm2N5xjBMSC
-         /lMc214L9o01Ag5QHpuEjoGWlOcDLeqg4tGbGVuTM0dgcfhU83ybKNMGnZ8FI4t0Lynv
-         2m0i3PYVCPo1rHeQCCToy9AbLWzoQbcRnxKXINDZMQs8FoW915kEMYGcCm3vVbmkdQgo
-         lxMNm619U55C2zTpaUoMBIS/iZJMolq2uSf0I0dlj1vSAR1Xf3t8zook6ySzq8GxzYAP
-         KwSOmoiYODMZCo3YlFmUKqQSxtfoNAqqjZjihtv7WLlI9Y8QxiPXiCUlvuNG1OPfiqPd
-         AQyA==
-X-Gm-Message-State: AB4q+uGU0eAB1GrNbLDOxQpYATzxg+73pLRmv7+M++kqq7zVziGxV/4D
-	Q0E/JLlrcB22z33l/g6QDXDN8i86Y82TmrOd20b0iZ/WiYWD6TEAgqjg5K1sJb2Gn0E=
-X-Gm-Gg: AZFdTZd3BbvD91ASyFsAASoTBDickflyh3/5e6a3xCOgH/ES5IIU+xJTYbUckZE34N3
-	++DwHAo/sdH68GOjPsF38vLQod0MU2sjHK2MiArhtYmYFK+AAyPlMRq/rYolGvFpNumumT+K0EE
-	wWkQdwCeqYGnShcqscFXw0nbJym4j8GLAGrHlrTvYpe0GrpYa78dCY5zWJOHZAk3QBiy6wd8ul6
-	Z98w/+68nmNx5ffg3jAn7a1cNzdb+sZwBdN5ael9Q+EoMiL5QkqzoaNEmrur3AjWy4BOHw4KCd2
-	ZpGJALNbReflzLorr6r2v5fVx4OUMTDxDXqpLY7n4VCclCLRCGth2nZQT/CUJlNY+D1mYvONefE
-	1GnC2NoBZzLg8c9xduN4UWN7JMc3mqR6j+U4j4ipbclJ0VJnIod0bgwVrV7QHKgjfQeXI7w+jF8
-	ffluW+ziLrntNTJzO6bbNHaYZcjXkyxq69k9wZSQtoEIeYS/iSU9J3ogtAU1YbPXIkhmm4JtCKC
-	gXkcGh+/YZayGnQ3rv8rjr3VTJBMTmp0xO9NB8g8sYnSSd2EuTYtKciu9rTh3sesIWCbK8qw5eE
-	pYCjP73Ur8W7/KSrYQeTn5tg3ngFYbnCsAZRqz0llfw=
-X-Received: by 2002:a05:6512:b1d:b0:5c3:808f:8d5f with SMTP id 2adb3069b0e04-5c505575426mr128426e87.30.1796940492913;
-        Thu, 10 Dec 2026 14:08:12 -0800 (PST)
-Received: from sc-mac-012 ([188.191.29.26])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504a14af0sm145362e87.22.2026.12.10.14.08.10
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 14:08:11 -0800 (PST)
-From: Dmitry Kandybka <d.kandybka@gmail.com>
-To: stable@vger.kernel.org
-Cc: Yao Sang <sangyao@kylinos.cn>,
-	inux-nvme@lists.infradead.org,
-	lvc-patches@linuxtesting.org,
-	Dmitry Kandybka <d.kandybka@gmail.com>
-Subject: [PATCH 6.12] nvme: fix command effects log lifetime for multipath heads (CVE-2026-98814)
-Date: Fri, 11 Dec 2026 01:08:04 +0300
-Message-ID: <20261210220806.89172-1-d.kandybka@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gX68pwAs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E4141F0092B;
+	Thu, 10 Dec 2026 22:18:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796941136;
+	bh=RWDppW47lVQUj7LkrNiTQMTcmDdGDYXxYA8Ofoua8yk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=gX68pwAsOQ0ZJX7Sy5QLpAlazdoMsByyTbkdmBIzv0KS1CK/yDcTBVTUXEEoIGPmf
+	 ot4ewvq+c9w0J7QmjwxVJw5Mz1lRbU1aHaPnkxtv0v1ZeYhVXj4ZXomqlMmBc5duhP
+	 QNLVyOzjiHxC8dKhhRRlX9EUY/szFbgiC19HKhubrrRj5btxAxVstOn1RRyI1ptHXt
+	 v3N2qKf6G0OWB5pUK8AVSgt2iYipAyTj5FRlc6eKcwDURetUQQ+rbPTf/Mg1AzQMl/
+	 rWoLImYxBhfHOh9W/HBQCyPHgFaiHIGya1GVQCop+Bf5o83QdKA2exas8Ec4c47NEq
+	 PBOSZwyadTTwg==
+Message-ID: <2543c7b0-c201-4374-ade3-107e12b0816f@kernel.org>
+Date: Thu, 10 Dec 2026 23:18:44 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,181 +51,110 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net 2/9] mptcp: reset the subflow on abort after fallback
+Content-Language: fr
+To: netdev-bot+sashiko@kernel.org
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev, stable@vger.kernel.org
+References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-2-60e7d20d3bb6@kernel.org>
+ <179690876324.3148.4421568496277969742@kernel.org>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <179690876324.3148.4421568496277969742@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Yao Sang <sangyao@kylinos.cn>
+Hello,
 
-[ Upstream commit 72ece656abd4de8645a421fb482d7a11e6533a45 ]
+On 10/12/2026 14:19, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Low]
+> Without this early return, the loop below skips only subflows in
+> TCPF_LISTEN or TCPF_CLOSE:
+> 
+>     /* Some subflow socket states don't allow/need a reset.*/
+>     if ((1 << ssk->sk_state) & (TCPF_LISTEN | TCPF_CLOSE))
+>         goto unlock;
+>     ...
+>     tcp_send_active_reset(ssk, SK_RST_REASON_TCP_ABORT_ON_CLOSE);
+> 
+> Does this now send a RST on a fallback subflow that is still in
+> TCP_SYN_SENT?
 
-KASAN reported a use-after-free when an I/O passthrough command was sent
-through a multipath namespace head after the controller path that first
-created the head had been removed:
+Yes, as without fallback. This is harmless, and fixed in both cases by
+"mptcp: no fastclose reset from SYN_SENT subflows", in the MPTCP tree.
 
-  BUG: KASAN: slab-use-after-free in nvme_command_effects+0x192/0x200 [nvme_core]
-  Read of size 4 at addr ffff888141b14400 by task nvme/19811
-  nvme_command_effects+0x192/0x200 [nvme_core]
-  nvme_cmd_allowed+0x7e/0x1b0 [nvme_core]
-  nvme_user_cmd.constprop.0+0x1b5/0x450 [nvme_core]
-  nvme_ns_head_chr_ioctl+0xf4/0x2a0 [nvme_core]
+(...)
 
-Move the log cache to the subsystem, with one entry per command set. Both
-controllers and namespace heads hold subsystem references, keeping their
-log pointers valid until subsystem release.
+> [Severity: Low]
+> Fallback subflows now also get their reset from mptcp_do_fastclose().
+> That function always uses SK_RST_REASON_TCP_ABORT_ON_CLOSE and never
+> increments LINUX_MIB_TCPABORTONCLOSE.
+> 
+> include/net/rstreason.h documents this reason as:
+> 
+>     * @SK_RST_REASON_TCP_ABORT_ON_CLOSE: abort on close
+>     * corresponding to LINUX_MIB_TCPABORTONCLOSE
+> 
+> and __tcp_close() always pairs the two:
+> 
+>     NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPABORTONCLOSE);
+>     tcp_set_state(sk, TCP_CLOSE);
+>     tcp_send_active_reset(sk, SK_RST_REASON_TCP_ABORT_ON_CLOSE);
+> 
+> Is it intended that the tcp_send_reset tracepoint reason and the nstat
+> counters for fallback connections now differ from plain TCP?
 
-Fixes: be93e87e7802 ("nvme: support for multiple Command Sets Supported and Effects log pages")
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Yao Sang <sangyao@kylinos.cn>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-Signed-off-by: Dmitry Kandybka <d.kandybka@gmail.com>
----
- drivers/nvme/host/core.c | 41 +++++++++++++++++++---------------------
- drivers/nvme/host/nvme.h |  2 +-
- 2 files changed, 20 insertions(+), 23 deletions(-)
+Yes, they are now the same as without fallback. This only affects the
+diag.
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 033225df1a21..a48d5f8344a8 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -2939,9 +2939,16 @@ static void nvme_release_subsystem(struct device *dev)
- {
- 	struct nvme_subsystem *subsys =
- 		container_of(dev, struct nvme_subsystem, dev);
-+	struct nvme_effects_log *cel;
-+	unsigned long i;
- 
- 	if (subsys->instance >= 0)
- 		ida_free(&nvme_instance_ida, subsys->instance);
-+	xa_for_each(&subsys->cels, i, cel) {
-+		xa_erase(&subsys->cels, i);
-+		kfree(cel);
-+	}
-+	xa_destroy(&subsys->cels);
- 	kfree(subsys);
- }
- 
-@@ -3042,6 +3049,7 @@ static int nvme_init_subsystem(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
- 	kref_init(&subsys->ref);
- 	INIT_LIST_HEAD(&subsys->ctrls);
- 	INIT_LIST_HEAD(&subsys->nsheads);
-+	xa_init(&subsys->cels);
- 	nvme_init_subnqn(subsys, ctrl, id);
- 	memcpy(subsys->serial, id->sn, sizeof(subsys->serial));
- 	memcpy(subsys->model, id->mn, sizeof(subsys->model));
-@@ -3141,7 +3149,7 @@ int nvme_get_log(struct nvme_ctrl *ctrl, u32 nsid, u8 log_page, u8 lsp, u8 csi,
- static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
- 				struct nvme_effects_log **log)
- {
--	struct nvme_effects_log *old, *cel = xa_load(&ctrl->cels, csi);
-+	struct nvme_effects_log *old, *cel = xa_load(&ctrl->subsys->cels, csi);
- 	int ret;
- 
- 	if (cel)
-@@ -3158,7 +3166,7 @@ static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
- 		return ret;
- 	}
- 
--	old = xa_store(&ctrl->cels, csi, cel, GFP_KERNEL);
-+	old = xa_store(&ctrl->subsys->cels, csi, cel, GFP_KERNEL);
- 	if (xa_is_err(old)) {
- 		kfree(cel);
- 		return xa_err(old);
-@@ -3233,7 +3241,7 @@ static int nvme_init_effects_log(struct nvme_ctrl *ctrl,
- 	if (!effects)
- 		return -ENOMEM;
- 
--	old = xa_store(&ctrl->cels, csi, effects, GFP_KERNEL);
-+	old = xa_store(&ctrl->subsys->cels, csi, effects, GFP_KERNEL);
- 	if (xa_is_err(old)) {
- 		kfree(effects);
- 		return xa_err(old);
-@@ -3279,23 +3287,27 @@ static int nvme_init_effects(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
- {
- 	int ret = 0;
- 
-+	mutex_lock(&ctrl->subsys->lock);
-+	ctrl->effects = xa_load(&ctrl->subsys->cels, NVME_CSI_NVM);
- 	if (ctrl->effects)
--		return 0;
-+		goto out_unlock;
- 
- 	if (id->lpa & NVME_CTRL_LPA_CMD_EFFECTS_LOG) {
- 		ret = nvme_get_effects_log(ctrl, NVME_CSI_NVM, &ctrl->effects);
- 		if (ret < 0)
--			return ret;
-+			goto out_unlock;
- 	}
- 
- 	if (!ctrl->effects) {
- 		ret = nvme_init_effects_log(ctrl, NVME_CSI_NVM, &ctrl->effects);
- 		if (ret < 0)
--			return ret;
-+			goto out_unlock;
- 	}
- 
- 	nvme_init_known_nvm_effects(ctrl);
--	return 0;
-+out_unlock:
-+	mutex_unlock(&ctrl->subsys->lock);
-+	return ret;
- }
- 
- static int nvme_check_ctrl_fabric_info(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
-@@ -4832,19 +4844,6 @@ void nvme_uninit_ctrl(struct nvme_ctrl *ctrl)
- }
- EXPORT_SYMBOL_GPL(nvme_uninit_ctrl);
- 
--static void nvme_free_cels(struct nvme_ctrl *ctrl)
--{
--	struct nvme_effects_log	*cel;
--	unsigned long i;
--
--	xa_for_each(&ctrl->cels, i, cel) {
--		xa_erase(&ctrl->cels, i);
--		kfree(cel);
--	}
--
--	xa_destroy(&ctrl->cels);
--}
--
- static void nvme_free_ctrl(struct device *dev)
- {
- 	struct nvme_ctrl *ctrl =
-@@ -4857,7 +4856,6 @@ static void nvme_free_ctrl(struct device *dev)
- 		blk_put_queue(ctrl->fabrics_q);
- 	if (!subsys || ctrl->instance != subsys->instance)
- 		ida_free(&nvme_instance_ida, ctrl->instance);
--	nvme_free_cels(ctrl);
- 	nvme_mpath_uninit(ctrl);
- 	cleanup_srcu_struct(&ctrl->srcu);
- 	nvme_auth_stop(ctrl);
-@@ -4903,7 +4901,6 @@ int nvme_init_ctrl(struct nvme_ctrl *ctrl, struct device *dev,
- 
- 	mutex_init(&ctrl->scan_lock);
- 	INIT_LIST_HEAD(&ctrl->namespaces);
--	xa_init(&ctrl->cels);
- 	ctrl->dev = dev;
- 	ctrl->ops = ops;
- 	ctrl->quirks = quirks;
-diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-index 70cd76e32226..e983e53ee48c 100644
---- a/drivers/nvme/host/nvme.h
-+++ b/drivers/nvme/host/nvme.h
-@@ -350,7 +350,6 @@ struct nvme_ctrl {
- 	unsigned long quirks;
- 	struct nvme_id_power_state psd[32];
- 	struct nvme_effects_log *effects;
--	struct xarray cels;
- 	struct work_struct scan_work;
- 	struct work_struct async_event_work;
- 	struct delayed_work ka_work;
-@@ -435,6 +434,7 @@ struct nvme_subsystem {
- 	struct mutex		lock;
- 	struct list_head	ctrls;
- 	struct list_head	nsheads;
-+	struct xarray		cels;
- 	char			subnqn[NVMF_NQN_SIZE];
- 	char			serial[20];
- 	char			model[40];
+Cheers,
+Matt
 -- 
-2.54.0
+Sponsored by the NGI0 Core fund.
 
