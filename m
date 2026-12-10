@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912413;
-	b=T4VkqYqNzb0OECAXPsJof4AsXRNi+ZpeZsPvTum+BAe/LbCmuMvKz5vUHoexfQYcLPMO
-	 kJJwxtYXn14YXNl/V2HcDzfJ+gXlVPhHemex/4gc4iwOfYGK4SNiAQ77uijnKqlYJyIPy
-	 Ba2WCg0c1SQ3wN2D7sdgjzASPrw7vwXl+uav+WRPyZq68oNKey5U6ej8MpY7eDHQhVmVb
-	 8F7eEgobWlhksXkXVXD+1Z853C9tPTpcmbVHpEhSKxS8VULpRxNXkDVqPHj963G43glOn
-	 J9w6HBTwEXBQd2vD52cChA2elXFNzWnC+N4nu4YpxnQMtNJ1SRhy/QIwmQkvwUJOckA==
+	t=1796912415;
+	b=Llmi1aPzVeWjlbfZNFeTX25BVHrLpCGcapsmG9K2hf/DbvdqXiQRDcUT8YeAvDBSGjD6
+	 6ncegFKAUh6O/LLjvJIrJSi1TQli9sSEuEnmgafaLRjS4zInhefQDc18aMtEELZbmD0SY
+	 0zY27fj33O9JAgCEQpuTbaBPUBBsawgkhfIQ1Lktxtwj3mDS7B/Hubb3r2Odz6nNqlGh9
+	 TQPJ06hwwPF3ODRAbttlB0dPLngDJHmWWjXoCvPWrGcTpChMwbrI2p5ldAVr0vwMO/86H
+	 B7Y31oVZT7B8ERaJ7ZwCQy3EkrpsjnE1NJo7tjtt3DeyeD1rjJM/jyxp4XnoQ8/pTTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912415;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ih91S+DMrHPsba87S4QmRX3TiAPx6kKN5Uivz0EaxuU=;
-	b=VVgR0za/oW6FROit5SXBSH2TYuVKxeRgDKVcffGLiDTSPUVS/1TZrw9LnLzXLV1ayzT1
-	 rSy0QlECgFRAoy7QK2fXZGVsVU1o3zOdGpWorUem4Uj7otRocYg3jBacstWKffDHIt+NC
-	 PHx4bM2fr0sx72j4tsRi9hZtEIF+gWN0ykY0NX0Uq61r19Krn/zZvM6LgDM05EVXkJG4m
-	 E4xv5R+ac9D/8FeiXL7QIS4RZRsDmnby3dQVc6SGJdYpSXxRZLW5gBaF9NYBqMyGvNePW
-	 tza9OCsgbj58LLvg6LBt9rKS87cpIMGyoI5bb4UnXb/qvwQZHViQmXpkgtrT8w5Rphw==
+	bh=zKO7Qiri3bx6Lwbpk+DCRnBXuZmjnZMxBXRFVYH+CZU=;
+	b=4CKYsD0a1IpxaTnb7oiUBwy/QM6v65mbjF6RC+b6j7ZxAInrNgfDmcQ2/7aRmzuqPjGO
+	 wYLITJ0kk1HyH7jLuKHm1oFe9IbRTHeMwSSrlEPZIpWNU1kkOnbid32ilyOOhWI5BpqTu
+	 7Y/Cigaug1iGIcX4FlBGlDvBOhUVi/e5t5nqbuFw/IN1BhEiwswQ1BLa22gDd9OWPdR/s
+	 tPoNmIUnOkLcmkW+Y8onCO5bcCuWwQ8u8bnWfw09mUXSfPGs3JrnIHIUiW7hdK+3Ccop7
+	 4sjl9N351MdrneZf8u/0pw79NMkyD7tcr6XTTc+zMBhgfvcM8QTP2tFt0Bs7GXBcINw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zYZLtFA2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I1IUGBKu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F33606A31D;
-	Thu, 10 Dec 2026 14:20:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31C5606A331;
+	Thu, 10 Dec 2026 14:20:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zYZLtFA2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EF4A1F00936;
-	Thu, 10 Dec 2026 14:20:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I1IUGBKu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F8431F00936;
+	Thu, 10 Dec 2026 14:20:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912412;
-	bh=Ih91S+DMrHPsba87S4QmRX3TiAPx6kKN5Uivz0EaxuU=;
+	s=korg; t=1796912415;
+	bh=zKO7Qiri3bx6Lwbpk+DCRnBXuZmjnZMxBXRFVYH+CZU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zYZLtFA2WQRrtEQ9iw4Y5lsl/EjPoYJDljf19px2DTSj+2mVtL1sOFwy2ljague9s
-	 8F+DD+vWT4Y1t2dwU6BhTZLuWHiyIwoFFUghDfJYu5kDdFPODAlldvzT1WkYsVyiAY
-	 pVkFEhz7StjidkLhci1AC23M4fzCwGKS3rdU+H1o=
+	b=I1IUGBKuVnoBOCedlohmY24PJYaLslXbsmdJyGNkPbj522V8KYkVm1H/63ZrZZwjY
+	 812xVuIAmduOm1X+YnJ5MgCx0pbaSY7qO1XICeiMbA5LXSfZGPn6KbXiYIBPvyV/OZ
+	 vAJZitOHcJI2JX/JH2beGoTwow3KNm4VcJeNNy2s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tian Xuechen <202300460064@mail.sdu.edu.cn>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 304/588] gpio: pxa: Publish the legacy IRQ domain after GPIO setup succeeds
-Date: Thu, 10 Dec 2026 14:36:16 +0100
-Message-ID: <20261210134039.848195889@linuxfoundation.org>
+Subject: [PATCH 6.18 305/588] tcp_metrics: fix zero snd_cwnd_clamp from a half updated entry
+Date: Thu, 10 Dec 2026 14:36:17 +0100
+Message-ID: <20261210134039.873298633@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,99 +69,92 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-[ Upstream commit f4379936003e4a233ed8d7b8ab299630bae85fec ]
+[ Upstream commit fe72539089a585e6f65f9d6024096b559c0c716c ]
 
-Probe errors and manual unbind can leave the legacy IRQ domain pointing
-to the old GPIO controller.
+tcp_init_metrics() takes snd_cwnd_clamp from the cached TCP_METRIC_CWND
+when that metric is locked, i.e. the route has "cwnd lock N".
 
-Avoid leaving the IRQ domain behind on probe errors by creating it after
-the last fallible GPIO setup step. Defer GPIO-to-IRQ lookups until then
-and keep the built-in system GPIO controller bound once its IRQ and
-syscore users are active.
+tcpm_suck_dst() refreshes a cached entry in place. It writes tcpm_lock
+first and only then updates TCP_METRIC_CWND from
+dst_metric_raw(dst, RTAX_CWND). Readers only hold rcu_read_lock(), so
+when an entry that had no cwnd metric (value 0) is refreshed from a
+route with a locked cwnd we can have:
 
-Fixes: 7a4d5079baf2 ("gpio: pxa: parse gpio from DTS file")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Link: https://patch.msgid.link/20261129094739.1691742-1-202300460064@mail.sdu.edu.cn
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+  CPU0                                 CPU1
+  tcpm_suck_dst()                      tcp_init_metrics()
+    WRITE_ONCE(tm->tcpm_lock, val)
+                                         tcp_metric_locked(tm, TCP_METRIC_CWND)
+                                           -> true
+                                         tcp_metric_get(tm, TCP_METRIC_CWND)
+                                           -> 0, not updated yet
+                                         tp->snd_cwnd_clamp = 0
+    tcp_metric_set(tm, TCP_METRIC_CWND,
+                   dst_metric_raw(dst, RTAX_CWND))
+
+So tcp_init_metrics() sets snd_cwnd_clamp to 0, which is what commit
+363c8c79220d ("net: ipv4: add zero check for snd_cwnd_clamp") tried to
+prevent.
+
+With an mdelay() added after the tcpm_lock write to widen the window,
+I can hit:
+
+ WARNING: ./include/net/tcp.h:1580 at tcp_init_transfer+0xc16/0xd50
+ Call Trace:
+  <TASK>
+  tcp_finish_connect+0xec/0x2f0
+  tcp_rcv_state_process+0x8ae/0x3060
+  tcp_v4_do_rcv+0xbe/0x580
+  __release_sock+0x1a2/0x1d0
+  release_sock+0x133/0x150
+  inet_stream_connect+0x5d/0x80
+  __sys_connect_file+0xad/0xf0
+  __sys_connect+0xa8/0xe0
+  __x64_sys_connect+0x42/0x60
+  x64_sys_call+0x2554/0x27e0
+  do_syscall_64+0xe4/0x470
+  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+  </TASK>
+
+Writing the value before the lock bit does not help, changing the route
+the other way (from "cwnd lock N" to no cwnd) then gives the same 0,
+since the lock bit and the value are read separately.
+
+Commit 363c8c79220d ("net: ipv4: add zero check for snd_cwnd_clamp")
+already rejects a locked cwnd of 0 from the route config, so a 0 here
+can only come from a half updated entry. Just ignore it and keep the
+current snd_cwnd_clamp, like we already do for TCP_METRIC_SSTHRESH.
+
+Fixes: 51c5d0c4b169 ("tcp: Maintain dynamic metrics in local cache.")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261127045059.142247-1-jiayuan.chen@linux.dev
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-pxa.c | 25 ++++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ net/ipv4/tcp_metrics.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpio/gpio-pxa.c b/drivers/gpio/gpio-pxa.c
-index 664cf1eef494c..0f24b2745882a 100644
---- a/drivers/gpio/gpio-pxa.c
-+++ b/drivers/gpio/gpio-pxa.c
-@@ -248,8 +248,15 @@ static bool pxa_gpio_has_pinctrl(void)
- static int pxa_gpio_to_irq(struct gpio_chip *chip, unsigned offset)
- {
- 	struct pxa_gpio_chip *pchip = chip_to_pxachip(chip);
-+	struct irq_domain *domain;
- 
--	return irq_find_mapping(pchip->irqdomain, offset);
-+	/* The GPIO chip is visible before the legacy domain is initialized. */
-+	domain = smp_load_acquire(&pchip->irqdomain);
-+
-+	if (!domain)
-+		return -EPROBE_DEFER;
-+
-+	return irq_find_mapping(domain, offset);
- }
- 
- static int pxa_gpio_direction_input(struct gpio_chip *chip, unsigned offset)
-@@ -371,7 +378,7 @@ static int pxa_init_gpio_chip(struct pxa_gpio_chip *pchip, int ngpio, void __iom
- 		bank->regbase = regbase + BANK_OFF(i);
+diff --git a/net/ipv4/tcp_metrics.c b/net/ipv4/tcp_metrics.c
+index 5a83f09cdbd7d..e6ea4fa961182 100644
+--- a/net/ipv4/tcp_metrics.c
++++ b/net/ipv4/tcp_metrics.c
+@@ -494,9 +494,11 @@ void tcp_init_metrics(struct sock *sk)
+ 		goto reset;
  	}
  
--	return gpiochip_add_data(&pchip->chip, pchip);
-+	return devm_gpiochip_add_data(pchip->dev, &pchip->chip, pchip);
- }
+-	if (tcp_metric_locked(tm, TCP_METRIC_CWND))
+-		tp->snd_cwnd_clamp = min(tcp_metric_get(tm, TCP_METRIC_CWND),
+-					 TCP_MAX_SND_CWND);
++	if (tcp_metric_locked(tm, TCP_METRIC_CWND)) {
++		val = tcp_metric_get(tm, TCP_METRIC_CWND);
++		if (val)
++			tp->snd_cwnd_clamp = min(val, TCP_MAX_SND_CWND);
++	}
  
- /* Update only those GRERx and GFERx edge detection register bits if those
-@@ -613,6 +620,7 @@ static int pxa_gpio_probe(struct platform_device *pdev)
- 	struct pxa_gpio_bank *c;
- 	struct clk *clk;
- 	struct pxa_gpio_platform_data *info;
-+	struct irq_domain *domain;
- 	void __iomem *gpio_reg_base;
- 	int gpio, ret;
- 	int irq0 = 0, irq1 = 0, irq_mux;
-@@ -638,11 +646,6 @@ static int pxa_gpio_probe(struct platform_device *pdev)
- 	if (!pxa_last_gpio)
- 		return -EINVAL;
- 
--	pchip->irqdomain = irq_domain_create_legacy(dev_fwnode(&pdev->dev), pxa_last_gpio + 1,
--						    irq_base, 0, &pxa_irq_domain_ops, pchip);
--	if (!pchip->irqdomain)
--		return -ENOMEM;
--
- 	irq0 = platform_get_irq_byname_optional(pdev, "gpio0");
- 	irq1 = platform_get_irq_byname_optional(pdev, "gpio1");
- 	irq_mux = platform_get_irq_byname(pdev, "gpio_mux");
-@@ -669,6 +672,13 @@ static int pxa_gpio_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
-+	domain = irq_domain_create_legacy(dev_fwnode(&pdev->dev), pxa_last_gpio + 1,
-+					  irq_base, 0, &pxa_irq_domain_ops, pchip);
-+	if (!domain)
-+		return -ENOMEM;
-+	/* Publish the fully initialized domain to concurrent GPIO-to-IRQ lookups. */
-+	smp_store_release(&pchip->irqdomain, domain);
-+
- 	/* clear all GPIO edge detects */
- 	for_each_gpio_bank(gpio, c, pchip) {
- 		writel_relaxed(0, c->regbase + GFER_OFFSET);
-@@ -723,6 +733,7 @@ static struct platform_driver pxa_gpio_driver = {
- 	.probe		= pxa_gpio_probe,
- 	.driver		= {
- 		.name	= "pxa-gpio",
-+		.suppress_bind_attrs = true,
- 		.of_match_table = of_match_ptr(pxa_gpio_dt_ids),
- 	},
- 	.id_table	= gpio_id_table,
+ 	val = READ_ONCE(net->ipv4.sysctl_tcp_no_ssthresh_metrics_save) ?
+ 	      0 : tcp_metric_get(tm, TCP_METRIC_SSTHRESH);
 -- 
 2.53.0
 
