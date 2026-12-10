@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920414;
-	b=FLF/2JZFFoBOkfw1MwVkwm/XBHkI0H9J42RLU0RrqfE568KL3iY5jDa4BaYKGTQ0HhYo
-	 Evd2noXL9z6611LCYZH8E3e/0TlMjDv0VciuLU3hSpeiHBU3ae7Jv7/OiOWd0Apnn9kDF
-	 kXE6Rh8NbhRpCIeLzaVNMNTiW1No5rK0CwhDTRnjJMls+Mkk41l6pm9xURd/LtoPJ8krv
-	 ThWF5C9CvLmhFFsgZTZRuK8tOHlx0B+SmWnYSCjVbyW2lcbVfjQeYEsJ/bSyjuAZMdMA/
-	 V6c/XaoXfws6Dkl8RoGCnpgzptuRwzsNWd8MzlXuX2Ud7GyF1OJqfZUDJ/7/FNuf+Rw==
+	t=1796920434;
+	b=haDiLzgyx9MrszjsA7tmDGFCgooQKoEncYPwSWi70rNxyZP3NCn7EUKt/eyzbk3Ym2tI
+	 O4lg+EtB6+M5QMv14npcpQdXiMmYtTHdZGQoxQjz297ifmfJNINEqjrDFS04wWb+WX1IE
+	 /6lkbAI/RKjLjD3+/WxxAZVEzBYCP5d/wV743U6HBbFFsG0SzE1UxsBZ+S2dtqv4Xm8hB
+	 b4KRz1i5e76zIuKWIRmALDY6OSZ5Ig1MLeFQcFbTh+ndZ1H5bWAANQtjMfl74uk3PKQLW
+	 6s+TkgiJwgrdAaG/0KlLBVjBKroLn3FkUNtjBbf0UiPcQ1oRJJ7U4jmoStfk4DC5KRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920434;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fejuiWMSlc4sYKIobUx9EfrY79CUEPhyB3BGgMzD0es=;
-	b=hlBMAa5AmQwJWBs76xh69AneRpdPb6+0S2zo9inHwE6B5Dfg4+BIoQhtKZol6Y7qRbdP
-	 oqxRaA7Q4SukX41T/jC5hB/6Kxr38S6QshdSdOct6p5NI5pzP2VRm+AtXLu7dLqs9G9KV
-	 Wm1F9jIggvFFVPIGSvvBnPwBUsAa2cXxz+TOyVXXHPk8eYToXwsWCImGzI//K7Hqm04CQ
-	 jHjgRRd1EnWzteUhGz7VZr0K5haaeJDJSDjo3Ds35tKrUw2JneaVzwRpm1mO/PnPRZIqT
-	 bG6H9b+rYJMxy6RuIOQnYOJmLurMypuBkCpP2HoQoM5vgv0xb8/XQ5kCCexfLSf5tKw==
+	bh=ANzQlhkKrh+/boYvvTx9EACBNjN8ZNzHiEiNM9YPepo=;
+	b=qoLFUCQb3/blx5Y0Yu04oYFtRCodEfEMTCXaAnHLeeuXWOAredd76eZahfmFeIfVqarY
+	 yd7ddHycucxKnu4XHHXDDE3UovXH1vyv+h4WWCvjPtWjUL4C9UA6SfSZqUx+01FF/AnnX
+	 UmegG4lBNwFqoQ3AxNt6LWi+B9KV4LpSKAOLpRICLE4Qn4e3zqQPkRxIDG19n3YG6D2Jn
+	 PTLRe07PmPetguAJ9YE5Vd9WdVPS+8Btbt+Oj/aSYRJDMHbpgnnOWDsLpCOi2bNoaJ0TV
+	 Z+M6rgOxad5jXUUASCEeo+5qzSDE6Zchp5TCfCOSLZIe24M6yg+4EhG7MYBwmwSy37A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaIEBzHq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vd6bwFs2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A207A606A327
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:33:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770BC606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:33:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaIEBzHq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 916811F0092B;
-	Thu, 10 Dec 2026 16:33:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vd6bwFs2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68AD1F0092B;
+	Thu, 10 Dec 2026 16:33:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920414;
-	bh=fejuiWMSlc4sYKIobUx9EfrY79CUEPhyB3BGgMzD0es=;
+	s=k20260515; t=1796920434;
+	bh=ANzQlhkKrh+/boYvvTx9EACBNjN8ZNzHiEiNM9YPepo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UaIEBzHqH8flStGctoiKG8JdSvLw0oW1vcaCh1qHKt92MVjq/DbGYVdar83mAgnW5
-	 lwbR+wgD2ZJQvlBH3papCWIbyGnZeFoIERS/b5G3bosb9fTuUC7ZiJpJCVCXz29TVn
-	 WPZejFH1RMu9drTt5q3KpcdJT81Fza9euN5odVazIx2acIT6e/kNAevma72jbx58p0
-	 Wym0L3epBhVCBwfCJhdEBPzloFPwY9qpePbJAehMfZ3hp+BGbNZUz6z8pgLGjOCkd/
-	 g9hTB1oXuLFspXagIdgGyn7l71wXf7GQSoounoBijCtmxuYOD8QdJRDl19O+aAGOcf
-	 WQFe3RjAC5SIg==
+	b=Vd6bwFs24fx+UNTGQ+mU+lQJmJC5IDnoeffARmPCpR7mbD1lsx/1i7U4PD8DANxOI
+	 /+1eIjDWRpnBwzsKU4zZMZfnRIAURseZIVT5GXxGkfbE+MmpUZWiZl3NlTgzQ941Lu
+	 4dkQD0XRl+i23AfE5NGrpWdtN8PATeSQ9FY84vCvM/M+9/02HzZll35baeXZK/HRt+
+	 GcYttB+XymU/k23mle1Je4eveNbZCQklXNcFTjwmEbjeIgG4/TPIFXXMW0HiPVESxA
+	 5fNPFCgTCf1l0sn6mua7lLxrNW2Inz9bn75Y3wtEbotw/H9IfgMn7y8QDLE3ZTKum8
+	 IOPls9TtbeveA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Chris Mason <mason@kernel.org>,
+Cc: Dominik Maier <dmnk@google.com>,
+	Kalpan Jani <kalpan.jani@mpiricsoftware.com>,
 	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] mptcp: leave an orphan's DATA_FIN to the worker
-Date: Thu, 10 Dec 2026 11:33:32 -0500
-Message-ID: <20261210163313.3808772-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] mptcp: gate diag sequence counters on CAP_NET_ADMIN
+Date: Thu, 10 Dec 2026 11:33:52 -0500
+Message-ID: <20261210163321.3807486-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121014-diffusive-twirl-06e2@gregkh>
-References: <2026121014-diffusive-twirl-06e2@gregkh>
+In-Reply-To: <2026121000-overhang-nape-dd6d@gregkh>
+References: <2026121000-overhang-nape-dd6d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,87 +63,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <mason@kernel.org>
+From: Dominik Maier <dmnk@google.com>
 
-[ Upstream commit 7f1c51dce304a19ea03580f4ddcb5c2b3c0229bc ]
+[ Upstream commit 7ed616970b652ae76d99a01b468588e491021648 ]
 
-Closed MPTCP sockets can leak until reboot, with the data in their
-receive queues, which can exhaust tcp_mem and stall other TCP
-connections.
+In net/mptcp/diag.c, subflow_get_info() restricts MPTCP sequence-related
+subflow attributes (rel_write_seq, map_seq, map_subflow_seq, ssn_offset)
+to callers holding CAP_NET_ADMIN in the network namespace.
 
-Once close() has returned, only mptcp_worker() destroys an orphaned msk,
-and only in the run that moves it to TCP_CLOSE: a later run returns at
-once, and mptcp_schedule_work() queues no work for an msk in that state.
-The receive path, in softirq, puts data on the backlog while the msk is
-owned, and release_sock() calls mptcp_release_cb(), which passes the
-backlog to __mptcp_move_skbs(). But __mptcp_move_skbs() calls
-mptcp_check_data_fin(), which can move the msk to TCP_CLOSE, and by then
-the lock owner, here the worker, no longer looks at the state:
+However, mptcp_diag_get_info() unconditionally exports mptcpi_write_seq,
+mptcpi_snd_una, and mptcpi_rcv_nxt via INET_DIAG_INFO because
+.idiag_get_info does not receive the caller's net_admin status. Any
+unprivileged local user can therefore dump or query cross-UID MPTCP
+sockets by token via SOCK_DIAG_BY_FAMILY and read live 64-bit MPTCP Data
+Sequence Numbers.
 
-    receive path, softirq             mptcp_worker()
-    =====================             ==============
-                                      not in TCP_CLOSE: no destroy
-    last data, with the DATA_FIN
-      the msk is owned: backlog
-                                      release_sock()
-                                        mptcp_release_cb()
-                                          __mptcp_move_skbs()
-                                            mptcp_check_data_fin()
-                                              TCP_CLOSE, never destroyed
+Emit INET_DIAG_INFO from an .idiag_get_aux callback in mptcp_diag (which
+already receives net_admin from inet_sk_diag_fill(), while msk never
+sets icsk_ca_ops so netlink attribute ordering is unchanged) and zero
+mptcpi_write_seq, mptcpi_snd_una, and mptcpi_rcv_nxt when !net_admin.
+getsockopt(SOL_MPTCP, MPTCP_INFO) for the socket owner and token-based
+lookup in mptcp_diag_dump_one() remain unchanged.
 
-The fix used here is to queue the worker in __mptcp_move_skbs() if an
-orphaned msk has a DATA_FIN to handle, instead of calling
-mptcp_check_data_fin().
+This issue was discovered with an AI-assisted code review tool (ARTIST)
+and reproduced in QEMU/KVM on an unmodified v7.4-rc3 kernel without
+kernel modifications or error injection.
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch:
-200,000 connections in which the server accept()s and close()s, while
-the client reads the end of file, sends one byte, and closes. Without
-this patch, some MPTCP sockets of the server stayed in the CLOSE state
-for good, with their network namespace:
-
-  === connections so far : MPTCP sockets of the server in the state CLOSE: 200000:722,
-  [...]
-  RESULT [...] | left 300 s behind the end: slab_MPTCP=722 sockets_MPTCP=722 [...]
-  [...] | veth_end_left=1 slab_net_namespace_left=2 | [...]
-
-Fixes: bc68b0efa1bf ("mptcp: move the whole rx path under msk socket lock protection")
+Fixes: ac3b45f60954 ("mptcp: add MPTCP socket diag interface")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comment. Commit message: how the issue was found, and its
-  symptoms. ]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-5-278042217e8d@kernel.org
+Signed-off-by: Dominik Maier <dmnk@google.com>
+Tested-by: Kalpan Jani <kalpan.jani@mpiricsoftware.com>
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261119192159.2646113-1-dmnk@google.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Used ret instead of moved in the early-return check. ]
+[ sashal: Kept sk_rmem_alloc_get(sk) for the receive-queue calculation because the MPTCP socket lacks the backlog_len field. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mptcp/protocol.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ net/mptcp/mptcp_diag.c | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index fc7eb44f085e1..b1f5860e304ed 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -2190,9 +2190,15 @@ static bool __mptcp_move_skbs(struct sock *sk)
- 	}
+diff --git a/net/mptcp/mptcp_diag.c b/net/mptcp/mptcp_diag.c
+index ac974299de71c..ff351aa7a277e 100644
+--- a/net/mptcp/mptcp_diag.c
++++ b/net/mptcp/mptcp_diag.c
+@@ -193,7 +193,6 @@ static void mptcp_diag_get_info(struct sock *sk, struct inet_diag_msg *r,
+ 				void *_info)
+ {
+ 	struct mptcp_sock *msk = mptcp_sk(sk);
+-	struct mptcp_info *info = _info;
  
- 	__mptcp_ofo_queue(msk);
--	if (ret)
--		mptcp_check_data_fin((struct sock *)msk);
--	return ret;
-+	if (!ret)
-+		return false;
+ 	r->idiag_rqueue = sk_rmem_alloc_get(sk);
+ 	r->idiag_wqueue = sk_wmem_alloc_get(sk);
+@@ -209,11 +208,29 @@ static void mptcp_diag_get_info(struct sock *sk, struct inet_diag_msg *r,
+ 			r->idiag_wqueue = READ_ONCE(lsk->sk_max_ack_backlog);
+ 		}
+ 	}
++}
+ 
+-	if (!info)
+-		return;
++static int mptcp_diag_get_aux(struct sock *sk, bool net_admin,
++			      struct sk_buff *skb)
++{
++	struct mptcp_sock *msk = mptcp_sk(sk);
++	struct mptcp_info *info;
++	struct nlattr *attr;
+ 
++	attr = nla_reserve_64bit(skb, INET_DIAG_INFO,
++				 sizeof(struct mptcp_info), INET_DIAG_PAD);
++	if (!attr)
++		return -EMSGSIZE;
 +
-+	/* Only the worker can close an orphan, as it must then destroy it */
-+	if (!sock_flag(sk, SOCK_DEAD))
-+		mptcp_check_data_fin(sk);
-+	else if (mptcp_pending_data_fin(sk, NULL))
-+		mptcp_schedule_work(sk);
-+	return true;
++	info = nla_data(attr);
+ 	mptcp_diag_fill_info(msk, info);
++	/* Only export seq related counters to user with CAP_NET_ADMIN */
++	if (!net_admin) {
++		info->mptcpi_write_seq = 0;
++		info->mptcpi_snd_una = 0;
++		info->mptcpi_rcv_nxt = 0;
++	}
++	return 0;
  }
  
- static unsigned int mptcp_inq_hint(const struct sock *sk)
+ static const struct inet_diag_handler mptcp_diag_handler = {
+@@ -221,8 +238,9 @@ static const struct inet_diag_handler mptcp_diag_handler = {
+ 	.dump		 = mptcp_diag_dump,
+ 	.dump_one	 = mptcp_diag_dump_one,
+ 	.idiag_get_info  = mptcp_diag_get_info,
++	.idiag_get_aux	 = mptcp_diag_get_aux,
+ 	.idiag_type	 = IPPROTO_MPTCP,
+-	.idiag_info_size = sizeof(struct mptcp_info),
++	.idiag_info_size = 0,
+ };
+ 
+ static int __init mptcp_diag_init(void)
 -- 
 2.53.0
 
