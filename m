@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907211;
-	b=RAC/J2ghMc0YgWekmrJiFN3+/OgRc/NtN13FPU1IXlYgHPRwwx08opOmSR/SGGnmTIst
-	 Gm+XIyDbZdxz1NdlOeykFWF514tL7168ak4eO8mqfsmYmSrA/YsVzJH/p56STTTmOOd8w
-	 wB5ue7lR6xMyfsLSlPEcXi+Jg8ExXTIkeAhD/VeaIDpkDIO0u6UOrB3pRv9TSHKUGt+tA
-	 GaQG3Bej4mEAlo6JQx9trOLrcGmRts/h+y4vy8Ve2VJ6yObcdVSm8QwbgB3bBkcWRY0TH
-	 OepfWF3lxwKXu2wXDmY+2x+nnAL9dzYdsuvI0mPV92qKBFMJsgwUHd9RN55MK41/cEw==
+	t=1796907214;
+	b=y3h2cG/SkkX3NUJgQMyzvIOeAdVc33FWTDYKO2XBWQigOdkK62fFygRE9ewf62wDAuKp
+	 ON/Gf9fY5A1oOblLbwEWnLbKEGI5R2z4p3/CvOaH1k372txwyQWc8s+Z12zMp9GQN4krr
+	 criWs9Syj43me1nhVVUhpbT/2trFbsp1QWhxzALP9qDDXJAQ5Luuur0/khNse6dNoljDI
+	 lb+CURGcFLEsqITjzZRbTL0zL7+Hz6UpY/Njlr/L1c1F4Pim6PmTXm6BfiXaV3rDtbNBa
+	 0qEFd4rOwJOOd+jV0a+dzKmzDXV+cVjzDR1CHQ9jqJW01Iir5xiVycdzGvzKSp/rKyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907214;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=nhqaPC1ZMZHtLA0S8fkCrR/IlbVntnlaMCEloajdw0Q=;
-	b=nwKBnVJAKirh+NlcALCu4ObEdnKV9HgfuYwdOe5dJd6q93bMVbJjod0rvEH6iYPiXcTu
-	 pPBU8KHp2t0CgN/zn6zsiXmFS2dajFb4wBmGQhVvnNukaH6jMUyXcLbMkfRSFKg/cwrcg
-	 OodDdNu+GbpPvZ/q72IWGYRm/T78weSPWs0UtIBfHVrQr6saHwoAJGnBq6Kk7249Pl1dn
-	 5CTli8jXxLMC/Sn+G4RfjIGPMh1Lasn8EC3LUDCtmGLJ8gu+O8L82QmmrDtZDlm29K8T+
-	 6pFeKJ5MYr/mo7icK43OgEmj3x5/ZqzOpVLb4JSxUeVPHzqrPqSkb3EVE+HOMYwK9mA==
+	bh=otx7Zf0Wc0S1Lima6KGkD69ep9k3nxtyNHFYVEwFgWA=;
+	b=s6uFhx9HUpJpDHZTcRm454ZTJhn7kmAlR+54VGtbs+7q7o/UVVH6nB7vQq8sF7e++BDY
+	 gcR6CJAO+SOn+Vtkl/D3jila90CDLOfnOKAxmkO1+yo/UlV7lJCd1t/9H2vQo1b9VmTtw
+	 MhqpLkEyhd4FUr/8cN6nccjREHD5j5oe8EOQmrHV90tE+sF1dLLPdwfwc2Hxby+UuqKQJ
+	 qB799wcaTou7uzMYg85WOncTujJ706lYkxSl9EztnyGZvYJIvHwV1LasDq6oXrmFpr6V+
+	 Ash9dC/Ay01a3Cz26LmrkwrGacIuWb8FVPAEwW+0JZkvacV63gEtJJOECXv3iU4FI8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=imtUdsYt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VVqC0Lqz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95491606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 12:53:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A3F9606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 12:53:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=imtUdsYt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A28CD1F00936;
-	Thu, 10 Dec 2026 12:53:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VVqC0Lqz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7299C1F0092B;
+	Thu, 10 Dec 2026 12:53:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796907211;
-	bh=nhqaPC1ZMZHtLA0S8fkCrR/IlbVntnlaMCEloajdw0Q=;
+	s=korg; t=1796907214;
+	bh=otx7Zf0Wc0S1Lima6KGkD69ep9k3nxtyNHFYVEwFgWA=;
 	h=Subject:To:Cc:From:Date;
-	b=imtUdsYtD7HIkGIVeg5HpV4wKzNJ+ZvbVS7ddiceZq2++0TTaBB1FiGOduFVfuWoD
-	 Rbhx6tkm9KqM5JW02aQPDScMCRrTRJ6EQjTtbm8kInYQYsZl45XDctDFkpLdhD9xU1
-	 vLUIcvcaaio4vzBvHSzHbl8lUeuF4YXo8h3t13Gw=
-Subject: FAILED: patch "[PATCH] usb: typec: ucsi: acpi: Add DMI quirk for Dell XPS platforms" failed to apply to 6.1-stable tree
+	b=VVqC0LqzkGdN0Moh32qcI90BgciI2gNTd4TGGy1lfi9CH8kiEpfHbNhCIDPTF4NoD
+	 OXefKrYLAkANwKZhC/Y8RYuNOgabx+3zADcR83emyCuiXBB1D0cnHCrx1eyUwbF+lj
+	 FdwKMzAkyWwqktZ6NYTQVIkKRk/zXtZ1XDFpduEU=
+Subject: FAILED: patch "[PATCH] usb: typec: ucsi: acpi: Add DMI quirk for Dell XPS platforms" failed to apply to 6.6-stable tree
 To: heikki.krogerus@linux.intel.com,gregkh@linuxfoundation.org,manuel.knitza@googlemail.com,stable@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Thu, 10 Dec 2026 13:53:18 +0100
-Message-ID: <2026121018-retype-hulk-3dc8@gregkh>
+Message-ID: <2026121017-goofiness-astound-602e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x b0baaf6cbb16bc773d0c76916aac17c44a6cd557
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121018-retype-hulk-3dc8@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121017-goofiness-astound-602e@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
