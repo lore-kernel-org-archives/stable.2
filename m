@@ -1,87 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926180;
-	b=GvZ2GuStbhncDl6uzZ44/qBX4YGVUR6Z6rfWYWt4tpaJ2Nig95rLFIaG8QL7kB0fqkNq
-	 w6la0FeH+VZTO7jpj7LCnogCHXHSJEu4dM5mZ7Eqp6o88ZrZnL4FhZZUPWbEo2+zwdTMs
-	 Q5WBbGxfj7g1XDSEEPuHUSuzuiLlV0dRXZPI3E8/UANgFrLQc20q1IY5U3NkQicpk65Wv
-	 Q+XWV0PDWc/SSt6J9z+HRLk5tgi6HIEoq+sweABUsdB1B0ENWIQT2Q8Irxv/bD4H7Lqtf
-	 eMe2a35B6nc2R7y0NCsQcZNmTMl5MEeNiAom5qq0jPilfsSVzK+4QgK+2alq8NufIhw==
+	t=1796926281;
+	b=WNnv+lick0AS+Vj/I5hvXUATVqtce/+5pn91Jq46vUVBnBIyHhLzWrBU/smK/6O8+T0D
+	 HNEfcS8nBiuEL6tPwbWxPG1Ko9D5WyEjG0YWuw9b6sLzJ2yh/SC0SF8c71zb8kExvSFYC
+	 ajoiLE2TnxaT2B0s+AX1tlbOWkV84P0AykERBuWBGp2kcaNgTHImDuVi5GRx/Sqf3kCky
+	 celP5Z0itUDVDUqK1qiAV1Xw8bAPn/qjIsjqH5dcgi4HOxzMTZ7dFaIzMpu84MKq19fPH
+	 awDivD7mMWBTaNoZxQgGAV7p5HTc78iacfJHoEqDCd3REwQt/KgUgnwAFrPXRPOo7qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926180;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=+lCWZ9rTywWZxZjZH1auVMDoKf6LKwpCA8+j+LPKoHU=;
-	b=JQtErKEcbZMQFC2iSiitoYtIV40De+QR6cr48bP5wA3ensSVkYglXrmQkk1XHI9EfKHc
-	 yacLrcbJFEUCg/9pXO17zUnfI862/oUe+uUakfu0QBcwhiHfNZ37DiG8AR9VYrrCDCiYE
-	 MKA4CVzBFg3xh81+BihwcFTlmlrzMzvwF8YX2e04SC53bmoUE7C8drIlTRnuCXE+KoYip
-	 6O92I5ikPBDy4HwyBb8xHm8u1PcE14BgTjRLhYO+ho1vjugkAt+7LxIqnqK/YS5VdjrtC
-	 fsYLU4xiXdmX30DsQULI9AZo/iRN5TO3B5icLQfFK61DZF3Q1Nz40cXip6AaDr9mBiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926281;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=iVbolK3bCJmlT29HVLY22642p2gqaD7+PHXVKOJYObY=;
+	b=z1rw2kUA+Xvr6FhY9aPnJUnbuvw2uZWxqP85Vx+EE8QKA0MKvicXGUR/+pzYIQqN3YUs
+	 0P4D6w/O7Lf0WferZqI4qqq9rRlrx/FSyBQF10kn9rygKMfpweGrhliieHeZTrEw0+9j6
+	 rkXQoVUCxez1HtkDE9eCOx/pUYjLvMzvOVAI1i97x8iBl0w6OYEwFRjRRd0ogPNGaq1Yq
+	 HN3mdTVSuIQT95XC8b+ljo3GCRkYKunh4EyKlgr4Q0XoVZPV0dNVyMHuZOJCOz36gcCin
+	 Tg2CythBNpbj6LrFnHf6kShQyxGJgmAHXlTGpqGCRymCXyuMu7EpwIMTvpekWOTKmQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OTz5blWS;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IBiqibmR;
+	arc=none smtp.remote-ip=209.85.221.69
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2B7606A6AB;
-	Thu, 10 Dec 2026 18:09:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C2B7606A6AB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0626D606A6A1
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:11:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0626D606A6A1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OTz5blWS
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAD9cEg2219746;
-	Thu, 10 Dec 2026 18:09:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=+lCWZ9rTywWZxZjZH1auVMDoKf6LKw
-	pCA8+j+LPKoHU=; b=OTz5blWSKeD9QEsZ7KWvVK89tvbFWjhnvy+m7mqmkQn1XQ
-	xFVo+6HvGUQAB5z0/Z/ChyAan9j1EDMA83sil05CVEvM6wqgJtJt35OxCIH80PwJ
-	PWxTU28WJzauQBLhltBA9wb0G9qHdxQiBxGENl3S9CGtwNk1F1IsUDa1hvw6dnbn
-	a+lH6oojVU7qpxeQ4tvSafSUJ+sMD5HmUViiFs62F6uEtkoTX6ZjZaF1Pv1ty2i6
-	9pqaClVfMTfqSfbQTBy3P/jQS1+oPaMNJC6SpzLsojlnXT3zJa39p/J4SvtnSn8r
-	HhFm93Wkm/jypZRBy6m5Y2TLQRyEK7gZJk9TKdOg==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7ykw3-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 18:09:31 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAGNPxW3523618;
-	Thu, 10 Dec 2026 18:09:30 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfjxuu61v-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 18:09:30 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAI9RlI45482246
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 18:09:27 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3167358059;
-	Thu, 10 Dec 2026 18:09:27 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3E1B458055;
-	Thu, 10 Dec 2026 18:09:25 +0000 (GMT)
-Received: from li-008a6a4c-3549-11b2-a85c-c5cc2836eea2.ibm.com (unknown [9.87.148.124])
-	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Thu, 10 Dec 2026 18:09:25 +0000 (GMT)
-Date: Thu, 10 Dec 2026 19:09:22 +0100
-From: Alexander Gordeev <agordeev@linux.ibm.com>
-To: Tristan Madani <tristmd@gmail.com>
-Cc: Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Stefan Bader <shbader@de.ibm.com>, linux-s390@vger.kernel.org,
-        stable@vger.kernel.org, Tristan Madani <tristan@talencesecurity.com>
-Subject: Re: [PATCH v2] s390/tape: cancel delayed work on device removal
-Message-ID: <bef2e912-f42f-4c4e-87f5-555cd9e5e4ca-agordeev@linux.ibm.com>
-References: <20261019225606.1864082-1-tristmd@gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IBiqibmR
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4bcda4c853aso34922f8f.0
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:11:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796926277; x=1797531077; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iVbolK3bCJmlT29HVLY22642p2gqaD7+PHXVKOJYObY=;
+        b=IBiqibmRarO8QV+HGn0pkQiNp+OEcF1zk1OCxVP/83D4GCNcj3LJyj6p47gpkzBSpN
+         m9RWYiCo0pKVhgIjlaQGsuaBWsGmraeIguXSQL91jha2n+AfYE8QtdtxADfOKIMdEmFH
+         B85CahxuXMjgRFk6HqWpn3GZU47vmPNpODV4/LHwfhyAXC9SpwrjdkiboZ6eyQpfD68O
+         RgP/5pCBLNqjIIz2fHEv/lj1YfdWLHUVDpf0GRx/t13RxKjYUtCI4SYuXNiuk5mf+530
+         VGVrtEtdwFqP06xoUjPFccVUFTBRQXa7yZCt2g3Qvzoq05xmOhi9uwEc5P/0mBLuxgoD
+         JZAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796926277; x=1797531077;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iVbolK3bCJmlT29HVLY22642p2gqaD7+PHXVKOJYObY=;
+        b=KrOZ9yqYy5ek8VTjeH24S5UBjQi0VKfNpkn6durQ7lcKfrp24UvQXwN0FrF8EqXwHw
+         R/BiESUdSQ5+mAedv0VCo70cJhqJUKRODWQCXehVdJ//kJW9ED6y+N6FTPnTklNLG/8o
+         kENqAEc/6k9agG8h+EGbHNFHw0S9Tn2M/h4ckeV/qiJM7z8Tqxj65Nthwx9OiovHumOt
+         0XI+0IPwtP/qZ0g4eLzB54X33CjSzg+p9X9jbQD64GaNyl7tYXsYOIJ4l8fj1LZzwAVy
+         EqBvdaDYdRR6JzKHHZ4Q2vgxmJiUqnlBc2D9v4nj95swSGvaGAnhr8UmlLwtjLkOcBT7
+         N+Ew==
+X-Forwarded-Encrypted: i=1; AL+hErHOSsAbIo6mWLhduILPXe4PliDDkrU25fSibd1s6+aWpZkwZVU2T/k4CtzESmC2y7tNmHxGrZs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHARD1F1Hm+mWVpyg/3fYzmXsNQteh+bD1cwYmCCtSfr7mp3NzY
+	7Kf9LEWNsqRRT7h3EV3stXu0vK+1Ou6iH2eu2qiY0xQ+SwdIqzny0xcOEIjQb1bc0oaOGRSDIVo
+	GXw+eUtrI+TM+XNEj/MKtCQ==
+X-Received: from wrik5.prod.google.com ([2002:a5d:6d45:0:b0:4de:fe2:1cbc])
+ (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6000:2c13:b0:48e:4300:c70e with SMTP id ffacd0b85a97d-4e33f9d117dmr46290f8f.46.1796926277019;
+ Thu, 10 Dec 2026 10:11:17 -0800 (PST)
+Date: Thu, 10 Dec 2026 18:05:39 +0000
+In-Reply-To: <20261210180542.276431-1-vdonnefort@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,74 +78,189 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261019225606.1864082-1-tristmd@gmail.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3MSBTYWx0ZWRfX8vpbZT6TzNMn
- S7ddPb6UaZQ975wyxxPCPFpjPsT1WuYpsuEmEcddL9UToN/GvKElxHcCrcAXUcNkf0EW064ItNY
- FRRUG3pDHARK0v72Zk8Hwib/TatLOaS0yH/Jldju2X5t8ceQ9IJ8bydScT6zLpgaI4l2SS7H2Oa
- 9pr5CfV9UkHlqsfw6TWEoFABN+1oQacMQsGDLYtATJPCSyt05MP9T3NS3WMmtX9KqNhd17KvdQP
- I6SIXAFzMwii3fG3KlcddfhOUs++Vy3macDmShtGarso9gNx2NiOhJm2ISzD0+NNOAHSNifzfMP
- dcm/QROOabVmdaVUOjCNPv/YohSdKN6qQU//MYQP6QwLy6+FG3M5nxHmyfAyYWX1pP6IaluBG+l
- l+SfXLSx7sAfkTVvAhISudymLGU480q8eAzQdWS7hj0IUzvj1IwOOKQsgVLfvdxph/3cm7mGkgJ
- +g5CPzBNAht3JsDDQ2w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3MSBTYWx0ZWRfX/GCq0wLzrqcP
- sndcstaEaPxrEjS1YehVMRd6CeKJG0SjxY+FBlWqoKzoUtkTbeZDDrp737ZyXmOnKBoNEJOeINX
- HCRbaQJQKIgUxFUGlB8UscJ0mOHFuQI=
-X-Proofpoint-GUID: hSrvsGq5w8J9NEZ715jDt2znTxAhF-rT
-X-Proofpoint-ORIG-GUID: ieEFZQVLFBZL3tm_pOyIHUbnGJDTRA45
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b1aeadb cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=J_-Nd1mkAAAA:8
- a=VwQbUJbxAAAA:8 a=yz48tl7roECV0Z0XeD8A:9 a=CjuIK1q_8ugA:10
- a=n8ForQn92ZFaZtFqRdMw:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1011 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100071
+Mime-Version: 1.0
+References: <20261210180542.276431-1-vdonnefort@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261210180542.276431-2-vdonnefort@google.com>
+Subject: [PATCH v3 1/4] ring-buffer: Let the reader spin on head page update
+From: Vincent Donnefort <vdonnefort@google.com>
+To: rostedt@goodmis.org, mhiramat@kernel.org, 
+	linux-trace-kernel@vger.kernel.org
+Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com, 
+	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>, 
+	Breno Leitao <leitao@debian.org>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Oct 19, 2026 at 10:56:06PM +0000, Tristan Madani wrote:
-> From: Tristan Madani <tristan@talencesecurity.com>
-> 
-> tape_generic_remove() drops the device reference without cancelling
-> the pending delayed work tape_dnr. If tape_delayed_next_request() is
-> still scheduled or running when the struct is freed on the final
-> reference drop, the work function dereferences freed memory.
-> 
-> The cancel cannot go in tape_put_device() because that function is
-> called from atomic context (under get_ccwdev_lock with interrupts
-> disabled) and from within the work function itself, both of which
-> would deadlock or sleep in atomic context with cancel_delayed_work_sync().
-> 
-> Add cancel_delayed_work_sync() in tape_generic_remove() after
-> dev_set_drvdata() clears the device pointer and before dropping the
-> final reference. At this point the spinlock is not held and the device
-> is no longer reachable for new operations.
-> 
-> Fixes: 4111796d89b8c ("[PATCH] s390: channel tape fixes")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
-> ---
-...
-> diff --git a/drivers/s390/char/tape_core.c b/drivers/s390/char/tape_core.c
-> index bd8e3deb11993..cb5db2cabd21a 100644
-> --- a/drivers/s390/char/tape_core.c
-> +++ b/drivers/s390/char/tape_core.c
-> @@ -662,6 +662,7 @@ tape_generic_remove(struct ccw_device *cdev)
->  	if (device) {
->  		sysfs_remove_group(&cdev->dev.kobj, &tape_attr_group);
->  		dev_set_drvdata(&cdev->dev, NULL);
-> +		cancel_delayed_work_sync(&device->tape_dnr);
->  		tape_put_device(device);
->  	}
->  }
+When a writer hits the head page, it needs to move it. The update
+happens in two steps: first it swaps the HEAD link for UPDATE and then
+swaps the following from NORMAL to HEAD. However, if a stale
+cpu_buffer->head_page sits past the UPDATE link, rb_set_head_page() will
+find HEAD directly and allow swapping.
 
-Applied, thanks!
+This is where things get hairy. If an outer update is interrupted before
+setting HEAD, a nested writer finishes the update first. Another CPU
+running trace_pipe can swap that newly installed head page with its
+reader page. Now back to the outer writer. It resumes and tries to swap
+the following link from NORMAL to HEAD. It sees PAGE_MOVED which is
+fatal for the ring buffer.
+
+To prevent the race, mark the newly moved head links with HEAD_UPDATE
+(HEAD | UPDATE) and only convert the final link to PAGE_HEAD when the
+outer writer exits rb_handle_head_page(). This effectively keeps the
+reader spinning.
+
+Fixes: 77ae365eca89 ("ring-buffer: make lockless")
+Reported-by: Breno Leitao <leitao@debian.org>
+Closes: https://lore.kernel.org/all/20261105-ring-buffer-head-moved-v2-1-05da40cebccc@debian.org/
+Cc: stable@vger.kernel.org
+Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+---
+ kernel/trace/ring_buffer.c | 76 +++++++++++++++++++++++++++++---------
+ 1 file changed, 58 insertions(+), 18 deletions(-)
+
+diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
+index a5a0adc934fa..f2048267e2e8 100644
+--- a/kernel/trace/ring_buffer.c
++++ b/kernel/trace/ring_buffer.c
+@@ -1306,6 +1306,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_normalize_time_stamp);
+ #define RB_PAGE_NORMAL		0UL
+ #define RB_PAGE_HEAD		1UL
+ #define RB_PAGE_UPDATE		2UL
++#define RB_PAGE_HEAD_UPDATE	(RB_PAGE_HEAD | RB_PAGE_UPDATE)
+ 
+ 
+ #define RB_FLAG_MASK		3UL
+@@ -1455,6 +1456,15 @@ static int rb_head_page_set_head(struct ring_buffer_per_cpu *cpu_buffer,
+ 				old_flag, RB_PAGE_HEAD);
+ }
+ 
++static int rb_head_page_set_head_update(struct ring_buffer_per_cpu *cpu_buffer,
++					struct buffer_page *head,
++					struct buffer_page *prev,
++					int old_flag)
++{
++	return rb_head_page_set(cpu_buffer, head, prev,
++				old_flag, RB_PAGE_HEAD_UPDATE);
++}
++
+ static int rb_head_page_set_normal(struct ring_buffer_per_cpu *cpu_buffer,
+ 				   struct buffer_page *head,
+ 				   struct buffer_page *prev,
+@@ -3708,18 +3718,23 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 	type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
+ 				       RB_PAGE_HEAD);
+ 
++	/* We have interrupted an update */
++	if (type == RB_PAGE_HEAD_UPDATE)
++		type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
++					       RB_PAGE_HEAD_UPDATE);
++
+ 	/*
+ 	 * type can be one of four:
+-	 *  NORMAL - an interrupt already moved it for us
+-	 *  HEAD   - we are the first to get here.
+-	 *  UPDATE - we are the interrupt interrupting
+-	 *           a current move.
+-	 *  MOVED  - a reader on another CPU moved the next
+-	 *           pointer to its reader page. Give up
+-	 *           and try again.
++	 *  NORMAL      - an interrupt already moved it for us
++	 *  HEAD	- we are the first to get here.
++	 *  UPDATE |    - we are the interrupt interrupting a current move
++	 *  HEAD_UPDATE
++	 *  MOVED	- a reader on another CPU moved the next pointer to its
++	 *		  reader page. Give up and try again.
+ 	 */
+ 
+ 	switch (type) {
++	case RB_PAGE_HEAD_UPDATE:
+ 	case RB_PAGE_HEAD:
+ 		/*
+ 		 * We changed the head to UPDATE, thus
+@@ -3782,8 +3797,8 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 	new_head = next_page;
+ 	rb_inc_page(&new_head);
+ 
+-	ret = rb_head_page_set_head(cpu_buffer, new_head, next_page,
+-				    RB_PAGE_NORMAL);
++	ret = rb_head_page_set_head_update(cpu_buffer, new_head, next_page,
++					   RB_PAGE_NORMAL);
+ 
+ 	/*
+ 	 * Valid returns are:
+@@ -3794,7 +3809,7 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 	 *               the page forward again.
+ 	 */
+ 	switch (ret) {
+-	case RB_PAGE_HEAD:
++	case RB_PAGE_HEAD_UPDATE:
+ 	case RB_PAGE_NORMAL:
+ 		/* OK */
+ 		break;
+@@ -3808,7 +3823,7 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 	 * set the head up, then more interrupts came in
+ 	 * and moved it again. When we get back here,
+ 	 * the page would have been set to NORMAL but we
+-	 * just set it back to HEAD.
++	 * just set it back to HEAD_UPDATE.
+ 	 *
+ 	 * How do you detect this? Well, if that happened
+ 	 * the tail page would have moved.
+@@ -3825,15 +3840,11 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 		    buffer_tail_page != next_page)
+ 			rb_head_page_set_normal(cpu_buffer, new_head,
+ 						next_page,
+-						RB_PAGE_HEAD);
++						RB_PAGE_HEAD_UPDATE);
+ 	}
+ 
+-	/*
+-	 * If this was the outer most commit (the one that
+-	 * changed the original pointer from HEAD to UPDATE),
+-	 * then it is up to us to reset it to NORMAL.
+-	 */
+-	if (type == RB_PAGE_HEAD) {
++	/* If this commit set the UPDATE link, reset it to NORMAL */
++	if (type == RB_PAGE_HEAD || type == RB_PAGE_HEAD_UPDATE) {
+ 		ret = rb_head_page_set_normal(cpu_buffer, next_page,
+ 					      tail_page,
+ 					      RB_PAGE_UPDATE);
+@@ -3842,6 +3853,35 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 			return -1;
+ 	}
+ 
++	/*
++	 * If this was the outer most commit, it can now reset HEAD_UPDATE back
++	 * to HEAD, effectively releasing the reader.
++	 */
++	if (type == RB_PAGE_HEAD) {
++		struct buffer_page *prev_page = next_page;
++
++		while (1) {
++			/* Interrupts might have moved the head further */
++			while (!rb_is_head_page(new_head, &prev_page->list)) {
++				prev_page = new_head;
++				rb_inc_page(&new_head);
++				if (RB_WARN_ON(cpu_buffer, prev_page == next_page))
++					return -1;
++			}
++
++			/* Try to release the reader */
++			ret = rb_head_page_set_head(cpu_buffer, new_head, prev_page,
++						    RB_PAGE_HEAD_UPDATE);
++			if (ret == RB_PAGE_HEAD_UPDATE)
++				break;
++			if (ret == RB_PAGE_NORMAL)
++				continue;
++
++			RB_WARN_ON(cpu_buffer, 1);
++			return -1;
++		}
++	}
++
+ 	return 0;
+ }
+ 
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
