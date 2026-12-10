@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910661;
-	b=DmSdZPP8MOYTOIGUDUHyQ0nutcrGhZ/v86R4ShYNPUL9PSAN551vCnOSB4F7LAafi4YR
-	 ZkuWCZenCTVQc7fWr6mYr5nBNOykbQT9APUXLtzV+GsHljoKM/GBt8LfowPmkgNir0/Vy
-	 XwmfsP6f+kBflPsxYJ0JqY1Zd5xK0Wi0YfRwY4Re+2It8gw/bMiP4hzhmZfVYeiAKx1ki
-	 nPbFPxuEvwf6XA2A1kpefbYC34V8DusXMNZq2x4pClpgltWd5+SU8pgijNmeVZ69+WLG+
-	 4b2KJZNuScTRJR6geWee+1Qx7e1RvHwOkbjhjQ+zB8hnbg93H17BMa6/fBqBOQyV4pQ==
+	t=1796910664;
+	b=HWltkBpyQEQhEfzSOGCqmAc/T+FaDawIXPklENhijN+tXUwUc1ut2mgB7ttADYveaG9u
+	 5Zd/I4Bgvnp1pFNwyQqUuSwDJtMjjOc/hOXQp16QqpAdDVVK//kYwOpkZvkYpR5FJrDIz
+	 8wLaM4opND3sM8/Z7P0dzlr8e12rMHnYf8YxJb2P8KeOamLBrQqiH8sNGvs752uOLlTOy
+	 vneaNVCdN46+kY9CoqhdL5Om+aZdudGsumvr+Z9JBRlZrFchRB97KRH5GCuTKymbST1FF
+	 3Ysg8Aak/iXI/jTe08IVc02hbTowGo/7Sz85KBZgWq0baEDVNrGH1EEf8ET+RPP9CGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910661;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hxT3W7/tgtkq5ARaFC+twKey8eSDth9KVvB8J1Odi54=;
-	b=r+IhQDJ8+Vj7SBhYir7KNFdrkU33BkW2SJxI6YUYSyAibSht4TZ/MH5fZ31R4r/90LJn
-	 kdh/6iZffvl5VyLTI0ke1+up/3zPBwUXub0BwWBgD4R3WFcCoWtwzNciSTjcYhVrrs8Eu
-	 HPQutAf0Z/NCW9edKrlcLEbC3EzkR1pZdBhgT4lji/5bgDjTbe1BfqX0huG2JKhQ+Cmt1
-	 ZXoCHKHAEcQ4dzrqrspBNrZlXlqf7H7657dPx1XWZuRO9WgYdvX8xD23vdLCRuMVug0DX
-	 /5XnWNNV8VIn9mMFEPlAB079KGcoD2bZTNPXUyuCkLm/G8T94hSO827n4mka2nwwfPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910664;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DuZdosa0CoadiRfezbu498xhqmMpAFZ71x8N2k5noMA=;
+	b=pDA37oc0YqRYXg1sp4ArBlQiIeDoQWM0THujbbQG9qUHi3XHGTsGYv2cQwQ8+dJ9prYk
+	 aqI9SAaTfcrJzRBX7rwq8brslpf0X1D6FPwFUyRCMhZHGFwi2+zbDlJ9drX4a43gIbsra
+	 PWwwc3lEUF0P2HHlRNHt4sGxngkSC6aiL+qydIQUsD9Rp7WT8xNFlID/Ga00Ol9BR0WEM
+	 yZ0rYrVZ3n1KXw1XuCKsw6PK81prrOg+8ud+MKdCSrYJ7qKAUVsvuR5IpYd4piSTcj692
+	 ke9GTxDE6gLEmILawbrWeV25XKHkSujEKj7d+TfrTn6oV/OwIR8lA4uquOrUt9pcXNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d5IFDYYz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T+rbBy7Z;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7234D606A31A;
-	Thu, 10 Dec 2026 13:51:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2485606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:51:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2485606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d5IFDYYz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6E051F0092B;
-	Thu, 10 Dec 2026 13:51:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910661;
-	bh=hxT3W7/tgtkq5ARaFC+twKey8eSDth9KVvB8J1Odi54=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d5IFDYYzQJ4iYukgbzjV/VKR0rUI7uGRQm/R95hsVJkA273ySB2OZr7oJQ17/vAlR
-	 XmmbAEJYvu8BaCCVUuVZibv83Ptw+Ed32kSX/pXqJ8UY6rL7I9IazZGKffJds/S1YK
-	 moi+Z/ncpCLgGRaOnvyH1HlCd0v7if60xU4RLTVM=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Simon Mikuda <simon.mikuda@streamunlimited.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 191/509] Bluetooth: SMP: Check the key size against le_min_key_size
-Date: Thu, 10 Dec 2026 14:35:38 +0100
-Message-ID: <20261210134028.434022734@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
-References: <20261210134023.226654407@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T+rbBy7Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796910663; x=1828446663;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=DuZdosa0CoadiRfezbu498xhqmMpAFZ71x8N2k5noMA=;
+  b=T+rbBy7ZyPmSjNOyFwq/WwSHrpqxY9P0hnqXNfqZSiVFdjWajaG8iF8v
+   wwag7zwcp3bsYqlYtG2QahvN8eth7bPw+UmEwGGnIw/aPG7Hq1L0HsXoL
+   N8HJ4P4T+YocpjsWDapfQDxVUXQP8VVHxDg0BEDPCJhKzOKS3XePJSGMU
+   nI8VKU1rltqRm4xW83akvHInzwRIgfwlKzGTRgPjSoFA+xZlBdEbA4ZU4
+   rQBJxTQo+mlt2/SL/ngZj3dbJiPeYo7Fmq6pTqwC+6gn+4gKrjr26ui/d
+   1kyVzzlObeHfHmxuLZR5DsEZGFGCP455IFRm6P/E+dmsmrTUNWEXJhFMf
+   w==;
+X-CSE-ConnectionGUID: t2d7Z635Rn+GWd7zXDRd9g==
+X-CSE-MsgGUID: IIdomlvXS5egs9zuXt+Ukg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5781292"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5781292"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:51:02 -0800
+X-CSE-ConnectionGUID: euL2b8pSReydJj6/RSKbsw==
+X-CSE-MsgGUID: zkgsSJKLTbuTBiTCNn9lDA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="16115040"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa009.jf.intel.com with ESMTP; 10 Dec 2026 05:51:00 -0800
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Matthew Brost <matthew.brost@intel.com>
+Cc: Raag Jadav <raag.jadav@intel.com>,
+	Ramesh Babu B <ramesh.babu.b@intel.com>,
+	intel-xe@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	anshuman.gupta@intel.com,
+	badal.nilawar@intel.com,
+	stable@vger.kernel.org
+Subject: [PATCH v1 0/2] drm/xe/i2c: Fix teardown race
+Date: Thu, 10 Dec 2026 14:50:56 +0100
+Message-ID: <20261210135058.977642-1-heikki.krogerus@linux.intel.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,45 +86,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+Reported by sashiko.
 
-------------------
+Heikki Krogerus (2):
+  drm/xe: Add xe_irq_synchronize_irq() helper
+  drm/xe/i2c: Fix teardown race condition in xe_i2c_remove
 
-From: Simon Mikuda <simon.mikuda@streamunlimited.com>
+ drivers/gpu/drm/xe/xe_i2c.c |  2 ++
+ drivers/gpu/drm/xe/xe_irq.c | 12 ++++++++----
+ drivers/gpu/drm/xe/xe_irq.h |  1 +
+ 3 files changed, 11 insertions(+), 4 deletions(-)
 
-[ Upstream commit 770318402e35b44bd9271cdcad76529c793d7db8 ]
-
-The minimum LE encryption key size can be raised through the
-le_min_key_size debugfs entry, but pairing still checks the peer's
-maximum key size against SMP_MIN_ENC_KEY_SIZE, so the setting has no
-effect and a shorter key is accepted.
-
-Check against le_min_key_size. PTS test GAP/SEC/SEM/BI-10-C needs the
-minimum raised this way.
-
-Fixes: b1f663c91c9d ("Bluetooth: Add debugfs support for min LE encryption key size")
-Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- net/bluetooth/smp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
-index 33445d1988a26..3731abbacab8f 100644
---- a/net/bluetooth/smp.c
-+++ b/net/bluetooth/smp.c
-@@ -712,7 +712,7 @@ static u8 check_enc_key_size(struct l2cap_conn *conn, __u8 max_key_size)
- 		return SMP_ENC_KEY_SIZE;
- 
- 	if (max_key_size > hdev->le_max_key_size ||
--	    max_key_size < SMP_MIN_ENC_KEY_SIZE)
-+	    max_key_size < hdev->le_min_key_size)
- 		return SMP_ENC_KEY_SIZE;
- 
- 	smp->enc_key_size = max_key_size;
 -- 
-2.53.0
-
-
+2.50.1
 
