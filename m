@@ -1,93 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916858;
-	b=y43toCv4g9dE7Oc09aw0jPMJzQk4bBD6WgiGnyGvTr7CQHii+4yTLp5Rh2umAET0ljM3
-	 t0SqdwlaPjiOIFxpoElxBfk3De9DczP+7K2OIaKKscAuGWUymK52gFt6zOxCs3JaK4Ryo
-	 PwrUbSa69MECt7ZSLNQhC/yW6UzP05OYe1eKSOaGYeKkaN1T69m5UUC4nUgI6eo563K0u
-	 IULOrxyS4wF4TWS4syQpM5+YLYml9OnFWo5vlEBHB22beUrwAloVWL9i4zReK5FUQQWme
-	 TS0bfFcRQuEK7k6AXz1xTmMYp5iod0M4RCfhSegaIcT2AGDXYdpzb77G3V+IQRtypKw==
+	t=1796916860;
+	b=1NnCa2TKXGSyxE0IHiRD86uN9cwcGbfW5GK+U2wHV75ee2tAxAWVI4fQyCalrvEVG/eX
+	 VzRQM5wdhSX4mjhLHwQIrBX5tPMy7VaLt8at3Jv8+Oj5pgwaxtd/ExqsyXjR846dxWPV/
+	 WaJdsuKZg0MPx08DFBI6I6LVd6S6i4PQsHC7sohO2gkkm1ctLlcOlBMggzP3jO0C4KFlP
+	 waRU7gAbU4Znsz499vMnd9QIVhT1peUnfa+3U3Rwl1y0zJxXGKrfk3YH9XHh7zmjvJtfC
+	 sYZcq5hpatavt4Kt68yAuZQ1xPJSOQ+ag4mIi7Bky394Z68MG+AQlZNKhyuFfypnGIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916858;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=KDH9hI4RjL7DqpwTO7qNPtdQp9jX3VUkOV+kIqmgocU=;
-	b=IqqJ4aZPnaUD3vVZ1a0yDoGkwDFdwNHylqcLxde8Ad60/rEJDwBHIM+V3F+k8qURsWe4
-	 AvzR6rw1tDO1f+hSBGT7RztLxeW//3WCMOh3hssJHjMjCmNi0rLhTTSawEk3UgY22dFDl
-	 +8gOhq8e+GcuIhtmNk4iNz05SXRQcrWyn2laQM2t/2Etu3jgUScgwfSF95ht22J2Fs2d3
-	 PuZAdqjuNJfiwKDyW944MI958En/BgN/Xi5SJp0gnLgyWaeXFh8saA5t3xnadFJmafClx
-	 J0l0IoQd+LsKpFOE0nBji0qI6udwzKcHUAxrOZBB5ZJ7iGpiQVG1qmcdaPl3SSAjYtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916860;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vmoQ0kFn+E/yXw7TJcJc2RJ827KusbbN4LuU5SQ2lto=;
+	b=BBNe/jd4TAq/44wG0PwX0Bp85agLXPrfrqdHG6Du4iLdchzzvV/bmHAWfK4Rf+1yqszr
+	 cqHTa7SRJJpKIIXcQxqYxbNoDrzBE60EjpUmd7I/irbi4XTRAOdaO0uEOEvKbk7kYDrhI
+	 8685/aB0bkOXdvvGIEviFhFwFKD2K9BeGG9C8q2Yeltwf6lflz+xYuYmukTLxsOC4n2EZ
+	 p7YD6dZyX6XapBmqmC1JlxFUlCW2KD6bJbELgAY6gt7jmO6Lb8Y57C3lRH0RVtolVE0D+
+	 /6lo3MEMl/eCUO3fwjrn3j0XZHYiJ/fKDe4d1kGIcTvSzHHD65lLEbCZ4RwBxFvnNtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=BoSW27TL;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PUyhEGyW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98FE160A2607;
-	Thu, 10 Dec 2026 15:34:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98FE160A2607
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C559360A263A;
+	Thu, 10 Dec 2026 15:34:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=BoSW27TL
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jlcFD73bCzKmcs;
-	Thu, 10 Dec 2026 16:34:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796916849;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KDH9hI4RjL7DqpwTO7qNPtdQp9jX3VUkOV+kIqmgocU=;
-	b=BoSW27TLtMXhS4/6QhfwshKGYMFapUBUp89MUeI7GMLvmmOiPFJgIV+gY86QJc1K1zNZxJ
-	V/6q3bggU1+IxmADyJhcj3PlcuKlyV0Jn/psW/lqCEeKaTwZPkulb0kCUZF0fM1M25LDmy
-	RpxfKIV7FMjoWkhmj5pGnCuk0sTRSURmaCEj3dqd0kc7l+kyC1fBhp7b2LWPGRCqVLHyso
-	dy1wV2iAhhCt644ytNWtcyZammInm4P4OroylO6WNCoCLYkj9ReluPxQDF328OSY23d3xZ
-	Di5OFmqjPlPdM9TkUPK4jzC1BIONICdIaYDXcUhrshgyxd/yjOoFO2NUq6FrfQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	janislacis06@gmail.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	sriram.yagnaraman@ericsson.com,
-	kurt@linutronix.de,
-	maciej.fijalkowski@intel.com,
-	hkallweit1@gmail.com,
-	joe@dama.to,
-	rafael@kernel.org,
-	sven.auhagen@voleatech.de,
-	netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v7 6/7] igb: resume the device before changing XDP or XSK settings
-Date: Thu, 10 Dec 2026 16:33:54 +0100
-Message-ID: <20261210153355.1911412-6-antonio@mandelbit.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PUyhEGyW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E626A1F00A21;
+	Thu, 10 Dec 2026 15:34:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796916860;
+	bh=vmoQ0kFn+E/yXw7TJcJc2RJ827KusbbN4LuU5SQ2lto=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=PUyhEGyWWybIqS0ArdJhVaSeSlQPP0eTgqteusaBc2x0UcTHSkljB4mW131tDsuWI
+	 iRCH17DbaBQY694L8r4XBI3neH/IxR03RNlC9/5F5C64wd7CDSYXcAqp0YUb8VSx5F
+	 nScITXY3LBjBc3Wo5mjjpx/NQgTeo/9f3rZLyIG8=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 018/443] dma-pool: release CMA pages on atomic_pool_expand() error path
+Date: Thu, 10 Dec 2026 14:33:41 +0100
+Message-ID: <20261210134020.318909669@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179625985576.3146.4302216571406577976@kernel.org>
-References: <20261202002317.3140591-7-antonio@mandelbit.com> <179625985576.3146.4302216571406577976@kernel.org>
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,36 +62,51 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jlcFD73bCzKmcs
 
-> Can this netif_device_present() check race with PCI error recovery? The
-> PCI error handlers change the present bit outside RTNL:
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-v8 leaves PCI error recovery as it was: igb_xdp_setup() only updates the
-software state when the rings have no resources, i.e. after a failed
-resume. PCI error recovery keeps them, and isn't changed by this patch
-anymore.
+------------------
 
-> Can this software-only path leave the Rx rings with the wrong
-> rx_buffer_info layout?
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-Right, that's the same case: fixed in v8 by not taking that path during
-PCI error recovery.
+[ Upstream commit ca010d38da7bf05a4572a54c2c16d6d64a758c3a ]
 
-> igb_xdp() now calls pm_runtime_get_sync() first. With that, can this
-> check refuse a valid attach on a down interface?
+atomic_pool_expand() may allocate the pool backing pages from CMA via
+dma_alloc_from_contiguous(), but the error path unconditionally frees
+them with __free_pages(). This hands CMA pages to the buddy allocator
+while leaving them marked as allocated in the CMA bitmap, permanently
+leaking CMA capacity on every failed expansion.
 
-Reproduced. In v8, rings without resources are checked against the
-largest buffer they can get once configured, so the attach works, and an
-MTU too large for any buffer is still refused.
+Try dma_release_from_contiguous() first and fall back to __free_pages()
+only for pages that did not come from CMA, as the code did before CMA
+allocation was temporarily removed from the pool.
 
-> Is "find the device down" accurate here?
+Fixes: d7e673ec2c8e ("dma-pool: Only allocate from CMA when in same memory zone")
+Closes: https://sashiko.dev/#/bug/linux-fdfc6e83-15e4-4980-9818-691b034397e7
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/20261026095423.966856-5-m.szyprowski@samsung.com
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ kernel/dma/pool.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Fixed in v8.
+diff --git a/kernel/dma/pool.c b/kernel/dma/pool.c
+index 47cd8c6df9362..c480d2224bbc6 100644
+--- a/kernel/dma/pool.c
++++ b/kernel/dma/pool.c
+@@ -140,7 +140,8 @@ static int atomic_pool_expand(struct gen_pool *pool, size_t pool_size,
+ 	dma_common_free_remap(addr, pool_size);
+ free_page:
+ #endif
+-	if (!leak_pages)
++	if (!leak_pages &&
++	    !dma_release_from_contiguous(NULL, page, 1 << order))
+ 		__free_pages(page, order);
+ out:
+ 	return ret;
+-- 
+2.53.0
 
-> Does the rx_ring->desc check cover PCI error recovery?
 
-No, PCI error recovery is pre-existing and out of scope here; it will be
-fixed separately with the other XSK queue issues.
 
-pw-bot: cr
