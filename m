@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942381;
-	b=gmgAQLl/U4deYXRoKli/eQqrWpDsMNWCOR/8OAaORWcWIpBXJUJy6X28Md7185o7moUg
-	 48gLmfXOsEg6gbVNv+d7K1dqhC9p3E8Nc0NNajFGZiXy730wP0Phz05Egy+SZRhy+hmmR
-	 +aWDRRLM4KuxK1ar/pbAGW2MBCjwGvn7CKkzI5djUg+GpopjGhIDPVIqCXCL+xbuZ0N7Z
-	 01Mnnk5Zpep4jFdy7AXtoxrwU/osJJ47RMnfgOUcdoAPYPikRJtqpkFqwoo78DJuAv1Gf
-	 SIZAajRmqkL41ztpQ1/Z7TTzc3z13W0mfzqTZVQdfnojGOfS30O5lt5NJ1WO7JqR3QA==
+	t=1796942383;
+	b=apFXgkQpyTf/fgZF9iFdwKTe2pQXcVzHp2hwa433lP7WK8d9gGQKrlKYNu46r0qgprgG
+	 jw8hCcZr7pzxF3YxTjbseQUgsX0U9L3ieiAW0tN6885aDM+574Lfkbk27+FTDjEN5Snve
+	 n2GwMS5BwyaJ0uJwrkjxAlh05J4f/cCRXosWjmwaMpDbv32M8cuPcglpqn0KrncHZvMlJ
+	 HUaJwnsQCkpdI9OaU/mBe9xOBBDvBb22qm8hq1MF1Ihc6DoqPF5D4STun+YuEQgCtRrIz
+	 IHBczqMdsq4EjQcAMom6rRMvDBvRrDgpUWDm8W+tRdrRguQBMhTzvsBy0Xgp+SNcdKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942383;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=gMBMfpkem+XehswWofdX2hkg+9q6gLUyq4LHMv1/QwE=;
-	b=Q5FwHQYdpy6xLvX5ht/Fr4tb6fw1ginDOUBgI4xU5DORa3ToHJ9zl5MdhbBEZeZ+6wgQ
-	 zS65cOfzVQpQ+yU484pFP6a9Je0u8ELIBMBW0VsDjfaDLhA3ciT/ltX4QQcVwOp5WlLJE
-	 7/DPIZ7szV2qMAt6fd+TJCIb5zzN67+oIkvtlozbbEdzf0JU+Tk3AUILQuNvczEH/nHh3
-	 vvuh41AgJL7Jr0IqzriI7RF6phycCTtrAbwlp6eakVypC3DXt8jD6gRMfIs6KflyGlx+j
-	 ZYzToUlAMtJ+R2YuwvYvk635CI52h2YY5wuVcCriVI/0/M7+3Wq5jwRE+uYUHUpwLRA==
+	bh=2zBYTUNVufV2/Hk3bG4YHBdkRuQ/uj5Q0jrMdDe1XH4=;
+	b=4gJu7ILfi+wMu/48llvhht2tsswp80qPsFkFZuDlj16YYXscAOCZ3J/cmsVHFIgp7iyl
+	 t7VBBNP/t9elfSfMrPy61Uve8bhPafAsDQ/AfSaDEqvU+ZywOLFzHrt50Lqo139kLtgll
+	 w8EPGmdLHhSAtNsxduTyGZHzW0++/j6aSPXSO80vilQ2IxjfrpRilVVWHk1N+zkz2iQrE
+	 YDrhxJzlr+heLpDcUqYZC3fef/Cl6FFgtOQb5s3vocNexXm03bl3orFlCzadLva1PIe2L
+	 gzE3byAwHLCT5p//0NW8LT95Udz/cETUf3B8sF5Rzvszhu5RPhZspP62gX8x1FMH3tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XH2ftans;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bgYnXmkH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0AEB606A33A;
-	Thu, 10 Dec 2026 22:39:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11901606A31D;
+	Thu, 10 Dec 2026 22:39:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XH2ftans
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BC0A1F00936;
-	Thu, 10 Dec 2026 22:39:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bgYnXmkH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDFA71F00A07;
+	Thu, 10 Dec 2026 22:39:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942381;
-	bh=gMBMfpkem+XehswWofdX2hkg+9q6gLUyq4LHMv1/QwE=;
+	d=linux-foundation.org; s=korg; t=1796942382;
+	bh=2zBYTUNVufV2/Hk3bG4YHBdkRuQ/uj5Q0jrMdDe1XH4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=XH2ftansYSRlTnR5U0/FoES3mEHfmRON3duM2TuozLLZnPdjY7T+bMGuiLuTsOW9b
-	 DKDEDb82ESHY9S86F0gRv36OX8y63kj3wC6h5gge2yOoELzSDnZ0Z8e8NlUE5VRABe
-	 VBkdNRWW8exft0C1I+nVswfrMuZwtLYVkT6dwfFA=
-Date: Thu, 10 Dec 2026 14:39:41 -0800
+	b=bgYnXmkH6g7XaFwGzkBb+jM1afkj58CCbdwVEBqD7FzTCy2SPJSHBxc2/gzUeAzm9
+	 uP5+X31tg1rzqWaTW7nODK2LqgSO/HOvG6ZMBdt+S8OUbrFgMizdyJO5wvtJvfEhjT
+	 rmJjuhlWdCHfaGqK9qI8bnjFV//za9mX1+WXHHZU=
+Date: Thu, 10 Dec 2026 14:39:42 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,yuzhao@google.com,
 	willy@infradead.org,tz2294@columbia.edu,stable@vger.kernel.org,
 	rppt@kernel.org,osalvador@suse.de,nao.horiguchi@gmail.com,
@@ -44,10 +44,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,yuzhao@google.com,
 	jane.chu@oracle.com,david@kernel.org,mt4022@columbia.edu,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261103-hugetlb-hwpoison-leak-v2-1-98085750c145@columbia.edu>
-References: <20261103-hugetlb-hwpoison-leak-v2-1-98085750c145@columbia.edu>
-Subject: [merged mm-stable] mm-memory-failure-dont-unpoison-a-leaked-raw_hwp_unreliable-folio.patch removed from -mm tree
-Message-Id: <20261210223941.9BC0A1F00936@smtp.kernel.org>
+In-Reply-To: <20261103-hugetlb-hwpoison-leak-v2-2-98085750c145@columbia.edu>
+References: <20261103-hugetlb-hwpoison-leak-v2-2-98085750c145@columbia.edu>
+Subject: [merged mm-stable] mm-hugetlb-clear-the-hugetlb-flag-before-leaking-a-hwpoisoned-folio.patch removed from -mm tree
+Message-Id: <20261210223942.CDFA71F00A07@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,69 +59,54 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/memory-failure: don't unpoison a leaked raw_hwp_unreliable folio
+     Subject: mm/hugetlb: clear the hugetlb flag before leaking a hwpoisoned folio
 has been removed from the -mm tree.  Its filename was
-     mm-memory-failure-dont-unpoison-a-leaked-raw_hwp_unreliable-folio.patch
+     mm-hugetlb-clear-the-hugetlb-flag-before-leaking-a-hwpoisoned-folio.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Mani Tofigh <mt4022@columbia.edu>
-Subject: mm/memory-failure: don't unpoison a leaked raw_hwp_unreliable folio
-Date: Tue, 03 Nov 2026 16:00:49 -0500
+Subject: mm/hugetlb: clear the hugetlb flag before leaking a hwpoisoned folio
+Date: Tue, 03 Nov 2026 16:00:50 -0500
 
-Patch series "mm/hugetlb: clear the hugetlb flag before leaking a
-hwpoisoned folio", v2.
+If hugetlb_update_hwpoison() fails to allocate a raw_hwp_page, the folio
+is marked raw_hwp_unreliable and __update_and_free_hugetlb_folio() leaks
+it intentionally.  With hugetlb_free_vmemmap=on, it's leaked before the
+hugetlb flag is cleared, since commit 32c877191e02 ("hugetlb: do not clear
+hugetlb dtor until allocating vmemmap") doesn't remove the flag until the
+vmemmap is restored.
 
-If memory_failure() can't save the raw error page of a hugetlb folio,
-the folio is marked raw_hwp_unreliable and leaked once it's freed.  With
-hugetlb_free_vmemmap=on it's leaked while it's still a hugetlb folio,
-and dissolving it then loops forever, e.g., when offlining its memory
-block.  Patch 2 leaks it only after the hugetlb flag is cleared, as
-without vmemmap optimization.
+The leaked folio is then a hugetlb folio with refcount 0 and on no list
+(the same state as a hugetlb folio that is being freed), but nothing is
+freeing it, and dissolve_free_hugetlb_folio() keeps retrying on it. 
+Offlining its memory block then never completes, even on SIGKILL, and
+other tasks block on the memory hotplug lock:
 
-Miaohe pointed out that unpoison_memory() then doesn't see a hugetlb
-folio anymore and unpoisons it.  That already happens without vmemmap
-optimization, so patch 1 fixes it on its own and goes first.
+  [    3.271255] Memory failure: 0x20007: recovery action for free huge page: Failed
+  [   41.729695] INFO: task hugeoffline:77 blocked for more than 20 seconds.
+  ...
+  [   41.733014]  get_online_mems+0xc1/0xd0
+  [   41.733026]  soft_offline_page+0xfd/0x9b0
 
-Patch 2 lets a raw_hwp_unreliable folio reach the add_hugetlb_folio()
-rollback when restoring its vmemmap fails, as
-dissolve_free_hugetlb_folio() already does.  It relies on Kaitao's
-"mm/hugetlb: preserve persistent flags when returning folios to the
-pool" [1] to keep the flag there.
+alloc_and_dissolve_hugetlb_folio() loops on it the same way.  The
+refcount is 0 since commit bd225530a4c7 ("mm/hugetlb_vmemmap: fix race
+with speculative PFN walkers").  Before that these paths failed with
+-EBUSY.
 
-Reproducer:
-https://github.com/manitofigh/files/blob/main/linux-repros/hugeoffline.c
+Check raw_hwp_unreliable after the hugetlb flag is cleared so that the
+folio is leaked as a non-hugetlb folio, as without vmemmap
+optimization.  unpoison_memory() keeps refusing to unpoison it.  With
+the fix, offlining retries as it does for any page it can't isolate,
+and stops on a signal.
 
-
-This patch (of 2):
-
-If memory_failure() can't save the raw error page of a hugetlb folio,
-it marks the folio raw_hwp_unreliable and unpoison_memory() refuses to
-unpoison it, since we don't know which subpages are poisoned.  Once the
-folio is freed, __update_and_free_hugetlb_folio() leaks it on purpose.
-If its hugetlb flag is cleared by then, e.g., without vmemmap
-optimization, unpoison_memory() doesn't see a hugetlb folio anymore.
-It treats the leaked folio as a normal page and clears PG_hwpoison on
-its head, while the poisoned subpages are still unknown.
-
-The leaked folio is still a large folio and raw_hwp_unreliable stays set
-in folio->private.  We now check it on any large folio before taking the
-page, so unpoison_memory() refuses the folio whether it's still hugetlb
-or not.  With the fix, it returns -EBUSY for the leaked folio as it did
-before the folio was freed.
-
-[akpm@linux-foundation.org: add a unpoison_pr_info message. per Miaohe]
-Link: https://lore.kernel.org/20261103-hugetlb-hwpoison-leak-v2-0-98085750c145@columbia.edu
-Link: https://patch.msgid.link/20261103-hugetlb-hwpoison-leak-v2-1-98085750c145@columbia.edu
-Link: https://lore.kernel.org/all/20261102024910.31486-3-kaitao.cheng@linux.dev/ [1]
-Fixes: ac5fcde0a96a ("mm, hwpoison: make unpoison aware of raw error info in hwpoisoned hugepage")
+Link: https://patch.msgid.link/20261103-hugetlb-hwpoison-leak-v2-2-98085750c145@columbia.edu
+Fixes: 32c877191e02 ("hugetlb: do not clear hugetlb dtor until allocating vmemmap")
+Fixes: bd225530a4c7 ("mm/hugetlb_vmemmap: fix race with speculative PFN walkers")
 Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Miaohe Lin <linmiaohe@huawei.com>
-Closes: https://lore.kernel.org/all/ae6058ae-3703-a1d5-d82f-4102b46f227b@huawei.com/
-Acked-by: Miaohe Lin <linmiaohe@huawei.com>
+Reviewed-by: Miaohe Lin <linmiaohe@huawei.com>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: David Hildenbrand <david@kernel.org>
@@ -135,31 +120,40 @@ Cc: Yu Zhao <yuzhao@google.com>
 Cc: Tal Zussman <tz2294@columbia.edu>
 Cc: <stable@vger.kernel.org>
 
- mm/memory-failure.c |   13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ mm/hugetlb.c |   15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
---- a/mm/memory-failure.c~mm-memory-failure-dont-unpoison-a-leaked-raw_hwp_unreliable-folio
-+++ a/mm/memory-failure.c
-@@ -2812,6 +2812,19 @@ int unpoison_memory(unsigned long pfn)
- 		goto unlock_mutex;
+--- a/mm/hugetlb.c~mm-hugetlb-clear-the-hugetlb-flag-before-leaking-a-hwpoisoned-folio
++++ a/mm/hugetlb.c
+@@ -1488,13 +1488,6 @@ static void __update_and_free_hugetlb_fo
  	}
  
-+	/*
-+	 * A hugetlb folio without reliable raw error info is leaked once it
-+	 * is freed, and its hugetlb flag may be cleared by then.  Check the
-+	 * flag in folio->private, which stays set on the leaked folio.
+ 	/*
+-	 * If we don't know which subpages are hwpoisoned, we can't free
+-	 * the hugepage, so it's leaked intentionally.
+-	 */
+-	if (folio_test_hugetlb_raw_hwp_unreliable(folio))
+-		return;
+-
+-	/*
+ 	 * If folio is not vmemmap optimized (!clear_flag), then the folio
+ 	 * is no longer identified as a hugetlb page.  hugetlb_vmemmap_restore_folio
+ 	 * can only be passed hugetlb pages and will BUG otherwise.
+@@ -1522,6 +1515,14 @@ static void __update_and_free_hugetlb_fo
+ 	}
+ 
+ 	/*
++	 * If we don't know which subpages are hwpoisoned, we can't free
++	 * the hugepage, so it's leaked intentionally, but only once it is
++	 * no longer a hugetlb folio.
 +	 */
-+	if (folio_test_large(folio) &&
-+	    folio_test_hugetlb_raw_hwp_unreliable(folio)) {
-+		unpoison_pr_info("%#lx: cannot unpoison, poisoned subpages are unknown\n",
-+				 pfn, &unpoison_rs);
++	if (folio_test_hugetlb_raw_hwp_unreliable(folio))
++		return;
 +
-+		goto unlock_mutex;
-+	}
-+
- 	ghp = get_hwpoison_page(p, MF_UNPOISON);
- 	if (!ghp) {
- 		guard(vmemmap_remap)();
++	/*
+ 	 * Move PageHWPoison flag from head page to the raw error pages,
+ 	 * which makes any healthy subpages reusable.
+ 	 */
 _
 
 Patches currently in -mm which might be from mt4022@columbia.edu are
