@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900347;
-	b=hMgR1TcGbYNz2Vk+xLd0PVIkSR8aVKVE5AnO2/OJdecybiXceY/cKJUzvqw8egWhrQkG
-	 YRgk6Jwna6RbXyYLfX7fEl26BG0wfWw+V2oO0WproStf/L51iQw6wMMkSmsb9KRhtt32g
-	 K4yDX692gf+YgPWsCr+oRnXq5MWOmuIeQi96BDI40lFegqW+tvgY/1pPwoskui5b+RYnQ
-	 04Sk2gfp7f/foLDSbXZAsXPs22WjeZU6tX19maHTJwsUkeyCBdzdyrmhy5ruRtj4J/X7j
-	 h8UYbQbxk8Tp0P1YQcRF0x3Zx6baf7/pGDnhjKIMN8bGr/ZqZqi01LrK7bMgKLRbAjA==
+	t=1796900348;
+	b=SkRQdHdWyZbaUmEi1SqVa/E2YV+1kVkQzsVB3Y8GWkSvAO4R0574rbb8Iy2mb4kXJK95
+	 LL75GeEdccdc8/P9h0hUeUwy8EkT2tFJMjY3vokVdmjWgfhV7qT1ZLfKNvx3LWXPrjFMw
+	 cjOxA8ICj4i0OC3mHIYK/LefFpECekwTuM2n0W99IKWTRFBc86x5203KBEs7fjQKujRlr
+	 +bFVgZ3avkWVLXsDuJFvldSoVhu7VJ4ro8T5PU0oGD7PpVb8oQ12qoFi+IJtVIhW6MVeH
+	 U37BfaEbGCtSiMgFd9a2hWiLosSFoAvouVJRh37a7HvoxTh+JDU54eeU2eGemV4672w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900348;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
 	 Date:Message-ID;
-	bh=jXCdWJwbQX277aOdi+JuvaA2A6e0ZBGIEbOqYn39PqM=;
-	b=wfAY0PWvUKTpagXdO+FSlBhh3oiiWSy4+JhWOXewE43w5UmJGc8stF1SwWd3iGEFYWEY
-	 +T+5CB8weitCrRKj2AY/7GkIftklQIVoviyM34+bAlykUdAwRbadka+RFAgMk+nv7E0xz
-	 6hQnGYLBLch6nMISJGVi6cnqDwWoYYvIQTmdikar/jh8LsMMAl/x1q6hFNcp9PLaJ21jY
-	 LL8S4FoNdXCaPojB7Gbb1ouHBjhrvLnrTOu1AIS9AhF12TKyJfIxaBH6Jiq4jpXem7CFG
-	 BGCtsR8oAt+/zs0tvxil+6VGC4mxVCCtf/vxNu5VKxdXrKGzI9FrWBRCiyjg55wL4wQ==
+	bh=DDZIMhkG8Nwapmm9b2Ueu8z+ttKi9sC5bSii/G9lc1U=;
+	b=b2LxsGCa/TKaAH4dD1Vy5yadsQRxo4+KwZtCzUp69OaQ5qp+3IAdYGWOYUYdPlssRzT6
+	 EuGvS7WbH6tjsmXEfDKlxBkLFKM8WUdNy8dgri6epzuMkIAXySa8ckSVF3s7FaYpeM0sY
+	 3LvsZTUJRbl7LC/CsGHmK+I9renjyrDKzoquDC6at5iGU7kK6wTTe8Z/kd0flKAGmrz4l
+	 zbYRCZUvLtXk2y4HdGFaZW6szu1RJcIjBiMcKqinYjGypuc3y1E7wR9wgtYIYM61h4FeD
+	 +K7OQsVQEv+MBX9G3qEsNr1/knLSsFF+ZZWXyRrEV8cFcHDfge2FvR0gtSlmyCZ4NEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernelci.org;
 	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=NZ+yaEsZ;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=hH3XNvjJ;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03524606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:59:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03524606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24277606A329
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:59:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24277606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=NZ+yaEsZ
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1a3c08d6928so2761685c88.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 02:59:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=hH3XNvjJ
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-387486ad5abso3855834eec.0
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 02:59:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1796900346; x=1797505146; darn=vger.kernel.org;
+        d=kernelci.org; s=google; t=1796900347; x=1797505147; darn=vger.kernel.org;
         h=message-id:date:reply-to:cc:to:from:subject
          :content-transfer-encoding:mime-version:content-type:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=jXCdWJwbQX277aOdi+JuvaA2A6e0ZBGIEbOqYn39PqM=;
-        b=NZ+yaEsZBEsTlq9QRqOJTOgNL6G63BA94SOO6k8IwJY2szPUeLvJDG2oJnszFOq9NY
-         xFRT5Bwvs+VcWPct49sbEXBHcPOmdd9yCSwWL2bwuPL9RthBvq5YAo7DWQCkm6BAJuDE
-         3o4sekgp7ZbOZITixl9EC/Yt7YLaijEzt5xD2uLxi+z7lOTo96dppVnVZL5zXW1qlOz9
-         SFIr5mGwmEAFrWwL4v5VHhREJkoSA/zKDRRMaG3tPOh+YIQYP+9Ty3jwsZmTcC1SvZX7
-         vgPAZhahRwIt3I41uTWVin5D2M2QHTu9NnWf7gUCDlqQcD4cLOZMyq6a9eWKbrqyEBNt
-         IoUA==
+        bh=DDZIMhkG8Nwapmm9b2Ueu8z+ttKi9sC5bSii/G9lc1U=;
+        b=hH3XNvjJqmJKka/G5eDPX8sZ0ZN0epdJZa1a4UR2o/2e2msnxrDsjY9Zo5TwuUoJIn
+         fh52LU/f+PGAIakfMWAtMAOXxRsKetuaqYJ2PDyVz+efH1h6QYQ0cAVtHHJumHsGJcf8
+         6AK1Dk2JCgoN35h+tacqizUGz4WL1OF+KE4C5E4n5C8JlqZEHy3ulay/q/HrRuKdahUw
+         8MCFeNValGPY4SE0UdoP+v+Kv4BF3tcQY7A9tS0UyNmVhWhm2JS4skmqNU9TrSfcjpcq
+         dZGJZ+jz2HYVBmclzdAqyYK0cHRjZmfZE0QC5ym8pCzQnL1/MUBQWeZCY6CLH7KrpmBk
+         opIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796900346; x=1797505146;
+        d=1e100.net; s=20260707; t=1796900347; x=1797505147;
         h=message-id:date:reply-to:cc:to:from:subject
          :content-transfer-encoding:mime-version:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jXCdWJwbQX277aOdi+JuvaA2A6e0ZBGIEbOqYn39PqM=;
-        b=RVYq/vJtJnr54J+yDQXQpw6Z2/+Ws1Rt+0xwW+xrBQQwQYfm4iD3+uxdQcfmAms/Ww
-         6OLbFWvKfPTVZumyca2mlta9T8LnY8vhlx7wao+4E20FgNTsMEkXjhDUe+uCvZvTGTaB
-         Dh35B0vDjL5wfoaafXinJzl4LwDwPkrgl/Cd/vN2IAJQ8xrFrrjYgHfI4RasnAH8bBTv
-         s4R9ADucNFz3CgxvH8h+/iRrpMqpBXjQmMr3x5DxjuwKPAUqtxPdzAPMwezcv772FxrF
-         fYDVX72Osnfo8U2Rr7MF66R+7ZPuHx3xMtBXUrdMYgf1ofO+ZJjeVfRKoKmTsO4ukdgZ
-         JPgg==
-X-Gm-Message-State: APuU4Z93GgU086EFqb/PwRC2zK20J1W8OECWgkPnUmoWuor8439NnfY1
-	3JgA5txjmx572zAd+04KEbimIfE3oVYhOopgAi7tUOhBeaSQmbiBNw6d8Qd/ifTSl2M=
-X-Gm-Gg: AZFdTZe5f8O03X0frbDcTNEcdH/ebQliPXB2qhJ8O2vL5qTfPqKT/a14kk2LCZ5V1Gx
-	wIk6Md/EMMdPK95jDO+EOjYpHgutwrgqce/MzIP4XoApDxPuKjEU+eFlL7AwsfoylrsrJAaZI2C
-	VzuuuZ5DSNR6txRPs4kM/huJJmhBPu3oTiE9lMU0BI5ciTf9Wy9RQbEFyDObhm4FKgOFibWDFA9
-	2cchJpqbhvbwntwSSsSrZTVDdmh9mq07gBxbhsMB/AY1+QZZbqzs1yXziJaYWVFnEe+uUVnqq0d
-	/XIOdoS4XcuIECyjXOFRL+k1F1ldR+RKytv4rgFkTQSPky1CSdViu7FemyUrvztZA/CuU4NHm+k
-	Zk9hjV3PBjI5qCrno9HgQNx6aIsMPcBwz4lob7u0xTJHv6MdgiG9wDesemX/px+NdLHfx9gI0Bx
-	mI7DQWCSsBbTVKWTWjbtibuTjsbc+8pIBUze3EHcXGcstFpmH5u227m9Qnr4zfz+tmX9W1MgZc2
-	IsnJiSZZrYG4dcfeltYNjk1uD6snRLO0ZyQcl5T1A7fENjH0Pa+IjcdV9bddts/yRUWTEKp5Okg
-	tLE1iV/kKr3MqPefudQINw==
-X-Received: by 2002:a05:7022:f902:20b0:1b2:32e1:3bb4 with SMTP id a92af1059eb24-1b5fe82e53fmr4676668c88.18.1796900345858;
-        Thu, 10 Dec 2026 02:59:05 -0800 (PST)
+        bh=DDZIMhkG8Nwapmm9b2Ueu8z+ttKi9sC5bSii/G9lc1U=;
+        b=16GDaIxW6MqC9zaPECQ4aQalwV4PubioRkr/8HW/1ATjwiH9/QZKfzmxTCzMG7FOqr
+         eo8hX7n87Ptw7Ia8Ki3P1Hbs7MLn7dVZKkCAoZX8lGQ2NE1K47HjeZba1fgLj/aYUkee
+         X32RhsNsC8UCpoYxLvBOjfpgEl7BsxDwEmJ13wDW3TrPxqleLTlmNMxQLE4nOizMe0F4
+         ToB3JwEtlXRni7o8IyxY0vW4WKx53KnQvTpNZUuMkSuNTbw0T49THpONleGhZZzTYJIO
+         u7Zs2CQxu6w7NJxgH1Js7OUbC+kKTKno24j69qRzCa3BDW9nrTTsz6ag+0qI9jyr2TEI
+         OapA==
+X-Gm-Message-State: AB4q+uGE93nxLLdKztaNDUSPYOU4/tRqVnkT2G9zW7wv4hhfSNURsjdq
+	3SLAoJjJHQkEc5hNWRCaKtDGh8UxafEZoRU+WQZ84TonePm5tJO05dU17q3nbyNpmxc=
+X-Gm-Gg: AZFdTZdDYss1EuiKCy1Gx4q99rKaytJtGr60h0NwPSmfCrPBT0mGXw4xnxWMHj6xSsv
+	ToxRudvZVD81fLrWs2ZZGC0cOejjnrD8MKzCLmkJ4kUvpaYo57zoAE8/juMz9Sm4KkBpGCpKn4L
+	Hi4boJoaNdxuncg0BVCMTGKod8fqaP/N4lVJMPw32xqSEUuWsd39sDO/IUsgekkRssJpOwEIma/
+	iatPKIEvC3zTz4bSmucPSYxxl6SIxkmET+a2jCM93hjQ8QfElb5WrVuSRlEd1xWL9voZLIr7EBu
+	IKOWSJ63pCN4Mj9uPkjeJWIQsJGBDzYlTi64/M5CjWGkYnRCpmFZ5/A+2TzxigxlfrLeF33BygB
+	Puw2S3/xf60mQ/R+FrIGGuNBRURvWyw138YPaOuhcZToZrTiGltTk7rOv5yjOy9NTNtUATS4TFj
+	FMHwKfkF4TjjDZEPsAEFK0k5v9R7BWKLNJjN7RwUnds2mPY8O1XEr6lHVLJL2Mf3cTQ1DM8WBOo
+	aaX7PmCMDOro57DRjLvkKprBde+++y9O/1r3AR14tiHD8chqwKOwtm4nA92S/ZQPNf8QaB6ljQG
+	Zj8ZYMkWNVkF9vRXfZ6V/Q==
+X-Received: by 2002:a05:7300:2392:b0:387:4726:abb3 with SMTP id 5a478bee46e88-389bc5c9f1amr7615594eec.29.1796900347190;
+        Thu, 10 Dec 2026 02:59:07 -0800 (PST)
 Received: from 87d7d9e895fb ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe693ea6sm17082917c88.11.2026.12.10.02.59.05
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befeb416sm21834022eec.29.2026.12.10.02.59.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:59:05 -0800 (PST)
+        Thu, 10 Dec 2026 02:59:06 -0800 (PST)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -88,49 +88,37 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: 
- =?utf-8?q?=5BREGRESSION=5D_stable-rc/linux-6=2E12=2Ey=3A_=28build=29variable?=
- =?utf-8?q?_=E2=80=98cbnl=E2=80=99_has_initializer_but_incomplete_type_in_fs?=
- =?utf-8?q?/nfs/nfs4p=2E=2E=2E?=
+Content-Transfer-Encoding: 7bit
+Subject: [REGRESSION] stable-rc/linux-6.1.y: (build)variable has incomplete
+ type
+ 'struct cb_notify_lock_args' in fs/nfs...
 From: KernelCI bot <bot@kernelci.org>
 To: kernelci-results@groups.io
 Cc: stable@vger.kernel.org
 Reply-To: kernelci@lists.linux.dev
-Date: Thu, 10 Dec 2026 10:59:05 -0000
-Message-ID: <179690034498.31678.9891735036161741630@kernelci.org>
+Date: Thu, 10 Dec 2026 10:59:06 -0000
+Message-ID: <179690034601.31678.17988158522869346412@kernelci.org>
 
 Cc from: regression/stable-rc.yaml
 
-New build issue found on stable-rc/linux-6.12.y:
+New build issue found on stable-rc/linux-6.1.y:
 
 ---
-variable ‘cbnl’ has initializer but incomplete type in fs/nfs/nfs4proc.o (fs/nfs/nfs4proc.c) [logspec:kbuild,kbuild.compiler.error]
+variable has incomplete type 'struct cb_notify_lock_args' in fs/nfs/nfs4proc.o (fs/nfs/nfs4proc.c) [logspec:kbuild,kbuild.compiler.error]
 ---
 
 Log excerpt:
 =====================================================
-/tmp/kci/linux/fs/nfs/nfs4proc.c:7283:24: error: variable ‘cbnl’ has initializer but incomplete type
- 7283 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                        ^~~~~~~~~~~~~~~~~~~
-/tmp/kci/linux/fs/nfs/nfs4proc.c:7283:54: error: ‘struct cb_notify_lock_args’ has no member named ‘cbnl_valid’
- 7283 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                                                      ^~~~~~~~~~
-/tmp/kci/linux/fs/nfs/nfs4proc.c:7283:67: error: excess elements in struct initializer [-Werror]
- 7283 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                                                                   ^~~~~
-/tmp/kci/linux/fs/nfs/nfs4proc.c:7283:67: note: (near initialization for ‘cbnl’)
-/tmp/kci/linux/fs/nfs/nfs4proc.c:7283:44: error: storage size of ‘cbnl’ isn’t known
- 7283 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                                            ^~~~
-/tmp/kci/linux/fs/nfs/nfs4proc.c:7287:33: error: ‘struct nfs_client’ has no member named ‘cl_lock_waitq’; did you mean ‘cl_rpcwaitq’?
- 7287 |                 __wake_up(&clp->cl_lock_waitq, TASK_NORMAL, 0, &cbnl);
-      |                                 ^~~~~~~~~~~~~
-      |                                 cl_rpcwaitq
-/tmp/kci/linux/fs/nfs/nfs4proc.c:7283:44: error: unused variable ‘cbnl’ [-Werror=unused-variable]
- 7283 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                                            ^~~~
-cc1: all warnings being treated as errors
+/tmp/kci/linux/fs/nfs/nfs4proc.c:7115:30: error: variable has incomplete type 'struct cb_notify_lock_args'
+ 7115 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
+      |                                            ^
+/tmp/kci/linux/fs/nfs/nfs4proc.c:7115:10: note: forward declaration of 'struct cb_notify_lock_args'
+ 7115 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
+      |                        ^
+/tmp/kci/linux/fs/nfs/nfs4proc.c:7119:19: error: no member named 'cl_lock_waitq' in 'struct nfs_client'
+ 7119 |                 __wake_up(&clp->cl_lock_waitq, TASK_NORMAL, 0, &cbnl);
+      |                            ~~~  ^
+2 errors generated.
 
 =====================================================
 
@@ -142,18 +130,18 @@ Reported-by: kernelci.org bot <bot@kernelci.org>
 For complete logs and details about the environment used, see the issue
 on the KernelCI dashboard:
 
-- dashboard: https://d.kernelci.org/i/maestro:d1e2e506630a3e0da9feb9e25a891b5ff9b00cd1
+- dashboard: https://d.kernelci.org/i/maestro:3cfc8a3a8298ca85f88cb0bbbab68bea0b06c075
 - giturl: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
-- commit HEAD:  4255f8c24fb38a29268194af2245a63fe34a0885
+- commit HEAD:  d3d62e781f1df74888dd00bea0eb52b4e6923f84
 
 # Builds where the incident occurred:
 
-## x86_64_defconfig+aws-ec2+aws-ec2-arch-x86_64 on (x86_64):
-- compiler: gcc-15
+## x86_64_defconfig on (x86_64):
+- compiler: clang-21
 - config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b1a843f1849c4b872e674a0
+- dashboard: https://d.kernelci.org/build/maestro:6b1a821a1849c4b872e6697f
 
-#kernelci issue maestro:d1e2e506630a3e0da9feb9e25a891b5ff9b00cd1
+#kernelci issue maestro:3cfc8a3a8298ca85f88cb0bbbab68bea0b06c075
 
 --
 This is an experimental report format. Please send feedback in!
