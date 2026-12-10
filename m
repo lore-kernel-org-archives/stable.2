@@ -1,120 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906900;
-	b=mwga0N/1Z9/l31+WdeX2O/NbqD+nZVfSE5GUfZ3Uk/LPArFs+WXtYOTZ+S+wtZwIAuaQ
-	 Q73PPTxPe+Et5UfoUPTSpg8Ks6eeH5LXvcuTz/UbOYeTMQSRvpLApMXok6xqI042y2rT7
-	 3qTCtLr8Zk9Jo0tbK1RFaRThOCWB9R9nek/pA2Ok09btw73obMI6ZpqY70K9Vh7Ro6pNo
-	 bWDoLE//ah4feY99HjZPtcwqa7bOiJWD1DiB/3nbW+uO2qpk+RzU1sTlTQN8zWoZOKEcX
-	 B5RVzD1RZi6ZDwU5S0SaK+6oAgATjMsFoKKkHdlhjkJV5dHIAVd6o8DJc4PfteUD7lg==
+	t=1796906939;
+	b=nlepHZoWalNpZs/8/zXjToljjbIlm3L8nudjpuswHmD71w7CdVsWPMXMeuMRQX4KwjIr
+	 ZZunRQTpPSisushCXzIAwIcvA5ZytMbWA0p/n57cy+hrz4yb7XR3pj04JFyzOWjh7gx2x
+	 4DSxPdrNCOSmT3KYtIMw+XUOrbwmfS7oWl7RniK8PY5OmVuADYSEssf0hp7pyKd8S2u2Y
+	 MR8I8Us5+ROQuYL3atT1DBVyJseP38dI7SWVhmRwXHuyHsRtrSMDl3BMhg3cfQ31PZmge
+	 EbqR2ubMX097FNEN4SuxkJqABZ0xXYy7VTSkvutyotFmmAlG2INyW2D+lPRMEhoZXUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906900;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1muEb9jZpNTo8dFO5JS6oCR4KfzMZPmYULWXwleLTfA=;
-	b=sR8JnsJJtlnCAn7Xl8REzOsKYcWX30G6YsP2KRSSeMXhmJ8qquuwMjfvA/sxerbuJ+gR
-	 91YTaOIT0BzaXQ720z3imB7xKSUJbeVTOR4C9X3bHMUyLVjfZgNCsrUqm7tKivYW68ptw
-	 YbfhULGiElBHkJ/QV/b+ZrLp5xZz2S2qi2uuwEYyGiMpnXL1q+hpDjdeH+1JeAfSTbiHt
-	 +v75A5LAznskdnev01yNg1zYNjkEzTrtxsY7I6ddWCyIvvdARGduTj/N/s/RPwcIpoTzB
-	 +miqBTXDRL03tHcz8z91YUt3kURRTbsaZjr/Qm7Aw7POW9IHt9p8fULcNzYP9kA1pFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906939;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=J+FhWBwwdbX8xw1ZEB3ZDXPPRDgFSUk4F1n5vpphfhU=;
+	b=kX2uKzKtzh5yrXMkCYHFO9q6Bab85LXBvQrnUm4MBiJmoQniP/9ZvXHbCgPWBUMNiCXJ
+	 f9kbUF0KFuYdaufs5T5jEWEm1fJEWl0asw0R4RE1VOfQGCTFA5X29E256g3QH2cFOsd0F
+	 Irla2EWQVuO1jcZBbkVdSWSv07ruesNXlwD5meYy+2HYDPtzOx2F4MY4AIOq6z31y9H10
+	 Lr5dYYVI2kp+hYOK0Qd1GJnfoRpA4kFXax+3HaaI6Qt7/+raLl49VpmGXkSpzrO0r5wdh
+	 L/YCLXUhuDBcMXI7SRELL0RnxIVLMXxNo8umKpAHjBTxMnB+FZtFvP273Y3bRWc7iNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z0hZbaVb;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JmFNQ5N5;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IOUg0bpW;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB6B606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 12:48:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AB6B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 098F0606A325;
+	Thu, 10 Dec 2026 12:48:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 098F0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z0hZbaVb;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JmFNQ5N5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796906900;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1muEb9jZpNTo8dFO5JS6oCR4KfzMZPmYULWXwleLTfA=;
-	b=Z0hZbaVbAGi39E+9y5y+qatuO43L6et1eMfk9cdwpkY45CB1RndzEC/M3icHXqWwxDHPKE
-	YImqtvc+D1lgNH5eygb5wTxG/TCwsQCLk/Lp/y5MWyozyGXEU+H47pV+iQPTioz3BVjX9r
-	vuVc7a5bgCpYxApSOYce51os7gEGNA0=
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-391-M-9zTIP6O_yHHUeJw3eEAw-1; Thu, 10 Dec 2026 12:48:17 +0000
-X-MC-Unique: M-9zTIP6O_yHHUeJw3eEAw-1
-X-Mimecast-MFC-AGG-ID: M-9zTIP6O_yHHUeJw3eEAw_1796906897
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f5844cb60so173212585a.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 04:48:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796906897; x=1797511697; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1muEb9jZpNTo8dFO5JS6oCR4KfzMZPmYULWXwleLTfA=;
-        b=JmFNQ5N5582q/0QE34bKdRmalsBshkN11Q93CyltIVQ/HWvsmJnku8o+XuadueNHE+
-         lEk5e1ohdB+/AHnI7ltajkIRtd3S1vyEZN/pxCyqhi4+9ZNoFCS4BUQD1XAIE5C5vJZC
-         o8gjsG5Xc5owQ4ac24kXj0Z+ADVb0uHg6seId2osGm7YAzTWfIUgh7ZDEJzhOqpM6Bzx
-         GaOsrQtYh8paRxb+Z+1llsWViiQlS6B9FPpdSGU3JqIVyRYJqxzvwpZpUWa+DS80sE+K
-         6PcRzbedr2KIt/7oPDx9yINJlTv4BEECNscS5069vzW7lOMnn6KzH/2Te6eQ7V6Yq4J8
-         vaYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796906897; x=1797511697;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1muEb9jZpNTo8dFO5JS6oCR4KfzMZPmYULWXwleLTfA=;
-        b=fpX5ZxvfaZdaIfewoeS/sIupbow5jeDwOKryxatPuCmcMLlBVGy/V6VaZkboOx7dB8
-         yqtuv6IDynUvflgqX60fuJCQNpGjkrobn6R7n9IxjdRpUHMinZojOTFTZNczuv80pyNi
-         FjbSFgW56lmpCUVjQCTQh6mAlvAW1EwnQwPD+D3F2WoncTO8j5vvp9m+DniS1sE8cm7g
-         4QgNbJ+vt66PVPjnu0Z6EYMQnP8UzZFAeRjEd5lEyfCDzMqbhS67qtsYILfSETcWmyxG
-         XRX0u8Ujl6genhLlmUz6l4CbE21cahM4bYcajcWjYj9T4oWF2WgJaaaE/mpkwgl0/Rm8
-         djAw==
-X-Forwarded-Encrypted: i=1; AL+hErEuSeQBNPsgEec7CQS+kc1TSNA+wTd8SThM0JUpjA5aXsm7NHk3zyX5nFKwxW9hbfCl/QNudXE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8pUhn+ETgPLyEGh0a/vWo1/rgaxoIoVNzpnRGv+oYrlnLJ5xgs
-	9we8OE8WoIHpn7rh3R5D/wnya8agxyv+pOasdFAgFTMsTfMrtia6Lgm/ZV44Z1P6NykrYK3SQ7I
-	VEoeUeyncCFMVCXf+FJhy75UtsJCdz8Uc+1RerrezoqW1Pus6yPVh0L4DLw==
-X-Gm-Gg: AZFdTZdLt6Si1p6u+OpFqNg64oOygQSxrkRzhBIrWqICvK/pl/jmollYXIBAWKKlgze
-	rbdr4Uzi49NXnYqvFYaJIqYax8b6rR7Gsg3ckU/7DrpOf9XZPHdqQEKhpPXUtBSMV6h+S/yRYgZ
-	KyHM54KGo9lfyPMGSNCFBdCbUmUMLjSiM/iqYxXqm2Xh2xUrLIwXHs/fKvFYQy8TonE/pfervZW
-	0q0QXXTiU48sSrdvs4hyA4TzTheM/RGOlIIlSiRBn4srt8j8nwwAEAdTR92YpVwOCMUi4qgwLJX
-	NaxN3YrNYzqkDb6Q/V2rsHB3hi7Gzm1CBKXdRUPuA/CPmp2AjxoYhMYynfqO/VMrWlnTM/qIa5m
-	X4NSnAY3awq3H87I6kzMzh3o4KEBjcvQ+1imVnmflJMM/mqydDyVT/+rqj1wTJj8wZ3ukh71eeH
-	g5s6rFUJSjbfAlt/l3DFBNXAS+TJu9pCBNSVVr1NPcWU/0erGbnHQpWw2RyeMXADeto2Sei3ONk
-	u/+PeeCtkoMJgSDI8MDEAlyTuCLbCpMReKpyBivgCuIGNYrSQj0
-X-Received: by 2002:a05:620a:17aa:b0:93c:d209:4ea1 with SMTP id af79cd13be357-94ad2e00f6cmr372102085a.24.1796906896756;
-        Thu, 10 Dec 2026 04:48:16 -0800 (PST)
-X-Received: by 2002:a05:620a:17aa:b0:93c:d209:4ea1 with SMTP id af79cd13be357-94ad2e00f6cmr372099285a.24.1796906896279;
-        Thu, 10 Dec 2026 04:48:16 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43ebecesm430320185a.13.2026.12.10.04.48.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 04:48:15 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Shirong Zhao <shxzhaosr@163.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IOUg0bpW
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7076b627e;
+	Thu, 10 Dec 2026 20:48:50 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Sunil Goutham <sgoutham@marvell.com>,
+	Geetha sowjanya <gakula@marvell.com>,
+	Ratheesh Kannoth <rkannoth@marvell.com>,
+	Subbaraya Sundeep <sbhatta@marvell.com>,
+	Bharat Bhushan <bbhushan2@marvell.com>,
+	netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Hariprasad Kelam <hkelam@marvell.com>,
+	Naveen Mamindlapalli <naveenm@marvell.com>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] ceph: validate xattr blob presence in cap messages
-Date: Thu, 10 Dec 2026 12:48:13 +0000
-Message-Id: <20261210124813.3095801-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210044940.20-1-shxzhaosr@163.com>
-References: <20261210044940.20-1-shxzhaosr@163.com>
+Subject: [PATCH net] octeontx2-vf: init QoS state before register_netdev
+Date: Thu, 10 Dec 2026 20:48:42 +0800
+Message-ID: <20261210124849.969554-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -124,7 +64,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25fffd0f503a1kunm4aaf5b06936b9
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGh5DVh4aSRpMQktNHU4fGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=IOUg0bpWun8hem/zUtFuFO/JQTw72FoVHWBVZ83D5crE9Hul8Ozkf0hv87Sb2UM6t4BKSNomFevQgVg2I8ZBRHmoDek15HYaMPYHG7JluCPDFxVzpi39AG7iucG9dIG3OWBywOoRmpt0dAYdCkGqwOQwLOTUymvh03zkdjdBZNA=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=J+FhWBwwdbX8xw1ZEB3ZDXPPRDgFSUk4F1n5vpphfhU=;
+	h=date:mime-version:subject:message-id:from;
 
-Acked-by: Alex Markuze <amarkuze@redhat.com>
+otx2vf_probe() calls register_netdev() before otx2_qos_init(), so the
+VF netdevice is visible to upper layers while pfvf->qos.qos_tree is an
+uninitialized list head and pfvf->qos.qos_lock is an uninitialized
+mutex. TC HTB offload on such a device reaches otx2_qos_alloc_root(),
+which does list_add_tail() on the NULL tree head. On kernels with
+CONFIG_DEBUG_LIST this is a list_add corruption report followed by a
+kernel BUG; without CONFIG_DEBUG_LIST the NULL head leads to a NULL
+pointer write in __list_add().
+
+Found by a static analysis of probe() ordering in network drivers.
+
+Move otx2_qos_init() to just before register_netdev(), so QoS state is
+ready before the device can be configured.
+
+Fixes: 5e6808b4c68d ("octeontx2-pf: Add support for HTB offload")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+Tested on Linux 7.3.0 built with KASAN and LOCKDEP. A reproducer issuing
+the same ndo_setup_tc() call as HTB offload (TC_HTB_CREATE) on the
+freshly registered VF netdevice hit the list_add corruption / BUG in 3
+of 3 in-window runs on the unmodified driver; a 4th run missed the
+widened test window and produced no target report. With this patch
+applied, the same trigger produced no target report and ndo_setup_tc()
+returned 0 in 1 of 2 runs; the other run showed an unrelated KASAN
+report in otx2_qos_txschq_alloc() caused by the test stub's forged
+mailbox reply. On current torvalds/master (07aa4b02beee) I only
+verified that the patch applies and passes checkpatch; no boot test.
+
+An automated reproducer is available and can be provided privately.
+diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c
+index abc1a3974930..1c2f0d397883 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c
++++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c
+@@ -740,6 +740,8 @@ static int otx2vf_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	if (err)
+ 		goto err_ipsec_clean;
+ 
++	otx2_qos_init(vf, qos_txqs);
++
+ 	err = register_netdev(netdev);
+ 	if (err) {
+ 		dev_err(dev, "Failed to register netdevice\n");
+@@ -774,7 +776,6 @@ static int otx2vf_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 			goto err_free_zc_bmap;
+ 	}
+ #endif
+-	otx2_qos_init(vf, qos_txqs);
+ 
+ 	return 0;
+ 
+-- 
+2.43.0
+
