@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796881906;
-	b=iGecOXJUnL+2IwXfAHzZU11iH5BmWpq76VP8rFF4QOeqtcWljtu9n2Tx/+T9R2XfIpOq
-	 6A9KVIRin8zSH9tn6g1U1PmWkOzUldvgDBuI6cSbcgOCQTsTQ5nhaqXYY4rivrTRq7pGd
-	 +4iyp0jMJqcpUbfQUkeWkaoi0w0ZdtA6cKXCo63Kz+wjisK0+a1LgMZmN3i6yc1NfnvXR
-	 kw8laCXf85W3PgLFBbLQf0tXv3yqtajctuX1AKcOAgYZ2ACvOOX6hwxawSC95suYDlPuB
-	 0IG99v4OCuJ50mHqWJptbRshzz2kT7GEGaeO4wrtYdCgiT8LERQA8tcdyJfGySdmomw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796881906;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796882005;
+	b=tIE8z+o00+ZnVSAC1wAng3Lt21cCZL3/2EMe5CHu0qmvy5HHDuuxQz1rG5Gaxm7jWu7b
+	 XyIo/biSohibWDJ9frcL4UY63z+RpuQwRgxCvLyD9RJgs8flZ40Q0Wkm/VXQR1RfLSen5
+	 Bwfi4sNfVlvyIOwvo0uq6zJjQ3wWAkBedZA66k/NVaGlL3UstbQHO+i9Zon0S9Knd/yI3
+	 SV7BJ7qEWnsuyBWObI7M7DgvpWUoIAVHkUcQ4yw2fvVsmElGH6ZQ2gtjbKtd2srzJqYd5
+	 ePG5uTnJh4ndDMxJ3ffD7hJSLS0O6UwiMIlVXPJlA3KfJSZi8SZ4/yZSFMR4vsI7YRQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796882005;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wJ8uknUV8jQRiynfpn1eZnOoK0t9ZqRa0QXs/OVGm3c=;
-	b=ltFEj8d7ytkQz4HPY5pDeerifNysTGYtNAUbLTcDRjpvqvZ+aTCQzbTpyTbJ4vvsG/QZ
-	 6RImKRE5JTLJOHyJoSZq7KW2FXghcfNVHimH6rrK0XlbTgoBXqv0UxuohUYCXP02pMGsK
-	 s33rRvIEOYldWAiKCD5Oy8+r/iuIbzMVyvLVbMIfab6CO1vrpVUXwnDklJ0uNVFvfblnI
-	 bsBzy5HUocGQB01nxaFASZR9zZm90rHSLmPwxLqeiV7eEb9nhwU5uQEs4MOW0r9XECnR8
-	 jf0N9QtIq2oFVEO7vA0YlF6xECqNtDP6wsz4hENBQbcKubUNwBX/GPZh4hYeMXbggtw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=DUjDrtl6;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=EI7G4Q/V3+62jFIXDIrVP1EF5eKSYynbY3bw5WPvl8E=;
+	b=FgZdzwBg89U/Y5mqprp3Dd5FQa37Or1ylYp3ffH/IzwLu6RZXtUMgxcfO3OebTTZ0eN3
+	 NANT6+6CKy8GujY0s0eqKnqpGyM/Q7M0+DiQu3QTjbsZlMqiO9Ge13pugOhMVLbYcGPb6
+	 Insyv7uIQWa6Li14h317qOu2HXKIrpye1hV+VlQBkmLvXhblyxbxLDcqfs3jWSm1tpoyP
+	 dwFU9Ry52kMGylixBX9hrsa20EDtR5DsQWabIcTFTxsCggbzAf9In8tTYjNosLFg/IdsY
+	 vWW5z86yagdyN/QvKvy9p1yMhXoWj/igMECyhCHhIbGXZ+yKyHjY6kkW8s7GvnJnMMQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=qs7LimCn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7611606A323
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 05:51:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7611606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C036606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 05:53:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C036606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=DUjDrtl6
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so992171b3a.2
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 21:51:45 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=qs7LimCn
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c521de65d01so266561866b.1
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 21:53:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796881999; cv=none;
+        d=google.com; s=arc-20260327;
+        b=siL0tPYnbkeBjnYEneT4kktDBWCbOuStFX3M07J1olGJdet8DhiGKPSBkgvJj74AGQ
+         Jre16sDcTcCZiYFjcP10mTbY53bXdVSGCiuTMYg34MsPMTIAZHg22L3mqdiDnIlw5BEJ
+         0e/0lXLzWiJOgXMX92nY+PkocQxrFM5i/Ob7w3qLBcyP7wQiJDi1CTAPCDDBJgtNQevm
+         Lqe3vu/r8yHRAp+xdLO3kbIUMK8RkfSU/qKIPXLrvLx90k4bcO7OhdNSkqU/IrJTdmMO
+         Bgua2ZOySlJ6Cdf6Cp2WUin8dfWqTKecQ/KHoC1GkFqLIfUJdNUaHKlaGnMpCa+HEfLQ
+         pBwA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=EI7G4Q/V3+62jFIXDIrVP1EF5eKSYynbY3bw5WPvl8E=;
+        fh=qJ+kneI29b8ENnI/sYjSqALKPeISJdI1UUdmXZmWEls=;
+        b=Kj8GkWnbnhvd49wMJ2K9adoH3qxJKfk9sk6WRHDQ9hvq2c/dPw8Gzn9fEKFpWk/nX8
+         oqIbhB6qKZw7JiVIgg2QCWNZz9Svn/GsJ3OTReb69QCdh8aDl7CjOhrPDMoKi588t1of
+         Qz2zJx2+NM0SLh9wfebaG+MAg+kv/u1dCg40oJXJcF8DEnTp6mXoMcB8gZlEmrpntyLc
+         vhQaJtg6a6UvUMVH6skPoVYoxq+9PSbO1W9nzfEcCW//ZeO3gGxA6tKAEFi31n46uG8F
+         zP82SInG6zaQ92kCwCriq4q6qLy26PQB97KavGNv/nzib2ajM6doIHEfXMaX2ZXBE5ND
+         OIvw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796881905; x=1797486705; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wJ8uknUV8jQRiynfpn1eZnOoK0t9ZqRa0QXs/OVGm3c=;
-        b=DUjDrtl6Kzu1DzEez+8GZ2ddInsl0J5QRJ+F0i4qvbfvxyN06AZBwVO6KHMjuJCQy1
-         GFl4E7qvatdiLu7ovbc0t6R3TUCDqIB4v+s9V8psnUc4NTmXvY4pbJdew/6aXKvAooC1
-         qJE4AHvDGoZ3Cagv9e+dLnQ8h6WVZKjG6uF44TEOomLzaqnON9bP9KIBFXryKf6DvWnu
-         4vvTnIffNN0XWH5JBEDTTfFKqo+r1eoLzZ9NQri+QG2yFsCTL9SGgPSgWiJw14vEiNys
-         uGJ6DVTcWo4la5ClYRT6JOX7d04jb+rWxqjZ8CnAtUfdibJGg+TyCaLcsFc5HlTlnIm1
-         TReg==
+        d=flipper.net; s=google; t=1796881999; x=1797486799; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EI7G4Q/V3+62jFIXDIrVP1EF5eKSYynbY3bw5WPvl8E=;
+        b=qs7LimCn8Jy1JMnOLBYmu1Wpwxhhu3Fvac2Wk0AAFBHJU88Bed2x+ribr+Ihts+CaH
+         cEcHrKfd6xNlh4VMbACje6+GtpHPov+t+5XdYCQikejVcJefYpXrCjG2Vly4RdnnFxX+
+         m0DXNVXve6n9TVeslY+IgvjBPZWai/sS3HDMoPIO+YFWgs2CQmXIq89UPvMVB/0VGF1m
+         0QZeWlR1apET25L7XfMI72yi6Q1rkRvvFayrnfHoj7s8YqMtG2jn+5WIc0kfyf66NUAE
+         845bq6cpc8jc+uihxF+YioyAv1v8Pl2ij6EvMb8iXcnthECbnquaNz1vtv90GSjLlpgT
+         4T7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796881905; x=1797486705;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wJ8uknUV8jQRiynfpn1eZnOoK0t9ZqRa0QXs/OVGm3c=;
-        b=ac5aSGPwWHZj3mGXDE3VL5I4ltvov3nxpZ7TAbN9suM9v67PnXZAmqMuWAGdx9IyI8
-         0/K9jkbmhpBVVZM9fd1OCYAiBnNCtdxdJ9+kSfmYbb6YCpk0W1Z0Db+waYdqOlMcIcco
-         7uQUOLapt+uMVHxRkKXelWS5kUzNGZcQiNMoC3fav+f3gMGYydJf5yYsU8TvE2Ybhgr9
-         EmJsOvO3T5TvqQTAlVLl+25/q8VqDV6jS3K8hDSWpt2IBmwM1b2ot33D8z5WEpLizzfT
-         A0NcAmrciujIpPRbP6J8mkM/FmhmIsYRC2JUX7oz/8kpMykPi1Y0u+553i7Nvle6pWBj
-         Firg==
-X-Forwarded-Encrypted: i=1; AL+hErEQRaxEPA8q3sPkChBvMHjhXcJEYH6MbEtVzolCESQlzRMO1GUKytF9/vhhYeGnxAvoccVaXNM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuqU0FwyoYbmhjQtRZNdzCVjLZbwCXorGV1Yr4SR2/Z57p7un1
-	BVrTKnpXehJAI8k/kulGJbqVc31O9T9zfFESep/JtyzNm9sS3ZZl7j3wUW7AT0GajUY=
-X-Gm-Gg: AZFdTZdu0aNstnWx0/asgeaeenFdyeE3d5x75ahNqsdlT1hRFLjMXkf8BdfBCh9He/n
-	pzYTEbgIhfINnzCr3Ju34SuBYUveBuCd9oksNvGtV6BNgfSikVt1RITtyCgZLgqo2+q2stAZGwi
-	M8PqsWf4Mk6U/vLrhNShKYvVZic5nNwL/N4olwUiYq8WnRvhOMYB2EV3RrPhjVtLfu+9+m3OCq8
-	O6fyUFXHxS/ewCclfv1Nst2W/T2AcuZeCwx4w42qAdi2KvT64TZ8HVNuh+y0aoC36LJzBoz7hnG
-	Fd6Lo2cmX56QFQiyvU/cBzdRkDo8B1awhl+KgqBVlBOGCNzdB0O9L8PN4o+rsgU9se7ToW1wW1T
-	41pIvWLrV7cf1QA9U4p8obpViAdrkozsHpUNnpel3UlU7CSM6xmICcqIxFRBmQMyNta3VUR3g2q
-	POUov9CxbnY+kqDGhQ1romWMOwHInn6hlDaeAy0YV60FVV2jbm8k6fPRzSUVLoxmakeH6M22C6k
-	3L6w8nekyEDh6QpgO4UM48ECcWAVY0VVUv5ntV0AOKRyTeK08i9EstqlDn/j5DOYHN2cTJjuMAO
-	1mdcQ9k/XNcXRrhjDw+iK4SKRSPyimgedeqrRdZdh10Il14kG8cLSY/j7n+OX6jKywo=
-X-Received: by 2002:a05:6a00:1741:b0:8e1:d974:cd9c with SMTP id d2e1a72fcca58-8e4fc477376mr4900334b3a.44.1796881905010;
-        Wed, 09 Dec 2026 21:51:45 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.242])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e52b0325fcsm2724772b3a.5.2026.12.09.21.51.37
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 21:51:42 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: atish.patra@linux.dev,
-	anup@brainfault.org,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	thecharlesjenkins@gmail.com,
-	linux-riscv@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Cc: Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [PATCH] drivers/perf: riscv: Fix crash after PMU driver unbind/rebind
-Date: Thu, 10 Dec 2026 13:50:41 +0800
-Message-Id: <20261210055041.60488-1-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
+        d=1e100.net; s=20260707; t=1796881999; x=1797486799;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EI7G4Q/V3+62jFIXDIrVP1EF5eKSYynbY3bw5WPvl8E=;
+        b=MDn2dT91PnSMLcMeEHxzUX++4PIMcwwTLNX8iDn1TpFrqssd1QFQeXl+I+edw+/7O6
+         RF2W8jQI/m5fbRADd+W7+/U56vOWHNTaR1wYU7kAUVU2gmbyVIUJG0sV3AVnvTCdQ22q
+         F4TqgKhdg2MXgeXf/jl9S1S9GhfdDYgecZxcuFOmvmmJ461ItWUID+NII8cpJU9i+COL
+         pAhdQ+A8PhMc1NH1P6T+wa8wHzjiDx/Ph2fs4Ht9HLtx2hR8OY6bIpStalBPceTaCsep
+         /vP4CjMhPMdbf5vBFQg7pfTcPr0NPbqMI7c1E/bm81AvlFHFXc+0AuTfsV5b90qfoW0U
+         5l4Q==
+X-Forwarded-Encrypted: i=1; AL+hErHjUCexql1Cct/UGmC+zi9UMfNaamwPjGE/gxHYvqUdMcS7Ycz6Bi7CvHKSAE5JS2N0JSLjZX8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSHttw4c7m83CI9L04TyoeeRPz89TMyIuWiiVE343eOUAtihGv
+	x7FuCEKU19E8SSKcO2sjWdcDjTs1P7yElaGFDbZcKUVkknykHT2E2GoYl0jhelfkcQT3rt+oqUg
+	nspqQDHX2FEazeDfKVlDyMd/3G3idsaH5lyZvTbR+yw==
+X-Gm-Gg: AZFdTZf/hyGctKIZOEo9hgSjRJkGrEY4iQBQ+q2Jtp6zfKeVbH/cRd2NWsyX/Up+M0z
+	AmE57fxxBxEyG0Ht4wo01hhl0ri0Hqa9bQOrewsF8sPTqZNIIfj+EE9YfqS/5T+KcRoFgmSrXYL
+	Dn7DgzmXtqEdiEa1cpQrCbXJRMp56tUelgoMYv+BY5MNqo7vXaTWXXBVSMQBLNA7k2agaR1pGLI
+	i+9To3s31qhWkSVTvFgu+cEnXNIC26RjCoJvakeafxctPKmoaNQH4m+I80J9Zhd2YE5HELlSSDk
+	ow/bEUHhbYW9RnOVlVTDoRBPyJl+W+Ae4caSloCVXciJkmHaJfSi/KRKTXTQTfmL6EhiqKFknlw
+	uPUdrwh9hrDl8gvYYJBiQlJN4idhvDBWuNSLLKTBt6uPY8am7N5qAuXPPmYa9TKSy2mjm7A==
+X-Received: by 2002:a17:907:a4ca:b0:c24:4128:c19f with SMTP id
+ a640c23a62f3a-c559645612emr396623166b.11.1796881998957; Wed, 09 Dec 2026
+ 21:53:18 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,34 +104,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net> <axlveP__WUTct3uJ@ashevche-desk.local>
+In-Reply-To: <axlveP__WUTct3uJ@ashevche-desk.local>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Thu, 10 Dec 2026 09:53:10 +0400
+X-Gm-Features: Aa3M54oyTtsvJfnla_-kHj2_g4gwSYafvDB3DS11GK1C4lguKNIjQizK9wfEXCY
+Message-ID: <CAKTNdwHWELc+E310BjvfesTPqqnFPhP4uhPje4PSeKK_hT3uGg@mail.gmail.com>
+Subject: Re: [PATCH v2 0/2] gpio: pca953x: Re-check level-triggered interrupts
+ that stay active
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Potin Lai <potin.lai.pt@gmail.com>, Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
+	bui duc phuc <phucduc.bui@gmail.com>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-After unbinding the riscv-pmu-sbi driver and attempting to bind it again
-through sysfs, a subsequent perf_event_open() dereferences NULL in
-pmu_sbi_ctr_get_width().
+Hi Andy,
 
-The built-in driver initializes a single PMU at boot and has no remove
-callback. Unbinding therefore leaves the original PMU registered.
-Rebinding fails with -EEXIST, and the probe failure path frees and clears
-the global pmu_ctr_list still used by the original PMU.
+On Wed, Dec 9, 2026 at 7:10=E2=80=AFPM Andy Shevchenko
+<andriy.shevchenko@linux.intel.com> wrote:
+>
+> On Wed, Dec 09, 2026 at 03:37:07PM +0400, Alexey Charkov wrote:
+> > The pca953x-family expanders only interrupt when an input changes, so
+> > the driver's emulation of level-triggered interrupts misses a level tha=
+t
+> > is still active once its handler has run, or once its consumer enables
+> > it again. On a Rockchip RK3576 board where the interrupt of a FUSB302
+> > USB PD controller goes through a TCA6416, this loses messages in most
+> > USB PD negotiations. With the FUSB302 handling its interrupt in the IRQ
+> > thread [1], the driver stops getting interrupts altogether after a burs=
+t
+> > of USB PD messages.
+> >
+> > Patch 2 makes the expander read its inputs again after handling a
+> > level-triggered interrupt that is still enabled, and when one is
+> > enabled, as a level-sensitive interrupt controller would raise it again
+> > for as long as it stays active.
+> >
+> > Patch 1 fixes a deadlock that is already there: suspend calls
+> > disable_irq() with i2c_lock held, which waits for the IRQ thread, which
+> > takes i2c_lock to read the inputs. Sashiko found it in review of v1,
+> > which made it far easier to hit, and patch 2 relies on the fix.
+> >
+> > Patch 2 does not cap the rescan. A consumer that returns IRQ_HANDLED
+> > with its line still active storms on any level-sensitive interrupt
+> > controller as well, and a cap would drop a level that is still active,
+> > with nothing to retry it for an expander nested behind another one.
+> >
+> > Tested on a Flipper One with the FUSB302 interrupt going through a
+> > TCA6416: Ping floods from another board at either power role, suspend
+> > to RAM woken by a single Ping and under a Ping flood, and USB PD
+> > negotiation with an iPhone 17 Pro. With a 50ms delay added after each
+> > nested handler to widen the window, v1 hangs in suspend under a Ping
+> > flood, and v2 does not.
+>
+> Do you need to add anything to the documentation?
+> Documentation/driver-api/gpio/pca953x.rst
 
-CPU PMU drivers generally do not need manual binding or unbinding. Set
-suppress_bind_attrs to disable these sysfs interfaces.
+Not that I can see. The documentation file describes the hardware and
+the driver's intent; my series here only closes a couple of gaps at
+the edge cases of that intended behavior. I believe implementation
+details are better explained by the code itself.
 
-Fixes: e9991434596f ("RISC-V: Add perf platform driver based on SBI PMU extension")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- drivers/perf/riscv_pmu_sbi.c | 1 +
- 1 file changed, 1 insertion(+)
+But let me know if there is any particular aspect you had in mind -
+I'd be happy to expand on the doc, too.
 
---- a/drivers/perf/riscv_pmu_sbi.c
-+++ b/drivers/perf/riscv_pmu_sbi.c
-@@ -1587,6 +1587,7 @@
- 	.probe		= pmu_sbi_device_probe,
- 	.driver		= {
- 		.name	= RISCV_PMU_SBI_PDEV_NAME,
-+		.suppress_bind_attrs = true,
- 	},
- };
- 
+Best regards,
+Alexey
