@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907602;
-	b=HbTJSQODd43oWbWeaGSCDrQ8QwmJz7Iow+rjjrMrwArxMzKsrM8QuxgiDo988WiIkHaW
-	 lmVPtJ/wNFFTUAP76ohX2JPpu9b1UPdQ62Qd5lVh3lB2XO3Ik2tv85TmLGX2+S/zv8DRE
-	 QM6gNA8qNwFJ6sxf4c9nNa5S55engRYFBv3SSQUmRQooQ365mlYkKIawkcIsR5IV57PON
-	 stVNBybBXv37a+VTpGNDXKlGiLMLeO9ZiFjORBKnfaldRyk4LJV1Gxk3fAE09O+wqFXYK
-	 uRKz/dhogzsgB/nkcv5PKfzPMW8Jyy4SomMO5qBx85C62wfnpouq3ky93+Bqu4z5vLQ==
+	t=1796907618;
+	b=wdRtTYnf8r3lUTPm6wu1te79l0gLuFGXWIDiVYqsgXRYFEkkLQXHl7VdoQ4uZR3DCiRL
+	 Ro/pIBtnMihPd0ZC51Gs9vcsN6nTH8OcvwLI+mGBBGrx3xpdSRKYY5gjFDYtMxbn1Z7Nc
+	 OIh9NbURlWdMWfVTzUX8AiaCxdw0pJmKejY7Mu8RxcaBW1guFjZ3n61fhdTPlc9N4p/X6
+	 EvBJGVV1dIpwry7weDjnlo45eLcPuX7xWD9L9eCwwhoj5IDCs7tZahH4Rr0zazR6mpeRX
+	 YunVHA6yub+TxdTecKlORVm5638A2i7cCza8KPrRCTPu1fHCEhhgNEyRLCHJYzg3gNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907618;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8OZeP7V8GrLLrTqhfngyW5KsZIUKtQbQBCnANWaPkMk=;
-	b=5Yfih7n10HO6PqmsCI1cHJzAdB0ldmrJQUFQLujqTtY9RTzoKFHacy9G8uHUissWfyVf
-	 bYlJxDt+5TmWaCYJTSVVPy5f1G8L3F/X2IFFET97I4CFGdVF8ZKDznrJjC8Q2JYbUEDpO
-	 lxQSAmfFjIZtbMhEhqE8lE8ksgX+qUVV9SD/N+bynBP7jshcKx+vdoTd8Cvb74LGktLI5
-	 9OPW0bLi62zrtlxPeS9/m+Xb6H1VCK5wcN5e++nxvGHUcSwbYetblsNhyVFaaWQx7tJ1X
-	 2vVnr2KqJ10q4EcPCeGDi14RCIPci6NuSTs0jLsaj8tVX3gut6fg2gjNyLULkej6Fng==
+	bh=CWvOLKlWE8xT8TSvZ78gmPORIll/bM32g0j/p6nr4c8=;
+	b=KUqh+HEZk8HpGAJgZUHqT82eDy52WuQHev1di+ZKXJLZOdxZMZl5I/37ANdfdkZp/waQ
+	 NGBIs6ldjAizP4nWJEb2NaBgGGFvZ3Foh3Pof9fr7lPmG0gjyuR++mMBs4XJTcOVUAUIv
+	 vsyuJ9D1Cp4UeHEL3wbtYn4vmgtfo1Vg1slqIGfbWXuJmyeOj0g2Av0ejhzSVBfB2Brkb
+	 Y9gbxx3DraoLfWUMOHBnI/xGHebfTT/Gl/1kwn60NTJwJ9xiBEZxPkDX9TBHVNy8Yysu7
+	 a7r4zxDSWHFdWPkdEGqoDTkKEmduDvuJ9QouDeoippty2g791N9gTKpqHSsi9UcY/BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0BCo2l1E;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H6tM60TB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40A4D606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:00:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 170C6606A338
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:00:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0BCo2l1E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E6281F0092B;
-	Thu, 10 Dec 2026 13:00:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H6tM60TB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 670091F00936;
+	Thu, 10 Dec 2026 13:00:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796907601;
-	bh=8OZeP7V8GrLLrTqhfngyW5KsZIUKtQbQBCnANWaPkMk=;
+	s=korg; t=1796907617;
+	bh=CWvOLKlWE8xT8TSvZ78gmPORIll/bM32g0j/p6nr4c8=;
 	h=Subject:To:Cc:From:Date;
-	b=0BCo2l1ED8ZK8jumSSFrkNkzybz/fS3rTNaoTLIiGr7Vpa4QKvxrDwneTJITEzYkQ
-	 Jeq0oicyMLlPAMtBjWZLBkcI1mJq+RF9l7r9zdbwMpWi7rETFBBfIMX4fI3W4algfg
-	 zuficqeNIqbufXV+ZhWceXrrLTtnNqzBsWQ35Qeo=
-Subject: FAILED: patch "[PATCH] bpf: Fix a potential use-after-free of BTF object" failed to apply to 6.12-stable tree
-To: a.s.protopopov@gmail.com,ast@kernel.org
+	b=H6tM60TBYB2aaveqnoNIg9G6sHkT8dz5DKs1BoC7+He4HVI7+gBg7D0dLauiWrflD
+	 c8DpeUp527oVH0LQNgTH/nPVI6tjKpHl+k4uXKb/UZxzEefjc39qxs/q9TuVH87KfR
+	 hgG73hDar7ixpHR++PjWkvDtrErz7gITDKrN7Y1w=
+Subject: FAILED: patch "[PATCH] vhost-scsi: reject feature changes after endpoint" failed to apply to 6.6-stable tree
+To: physicalmtea@gmail.com,mst@redhat.com,stefanha@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 13:59:58 +0100
-Message-ID: <2026121058-move-dainty-228b@gregkh>
+Date: Thu, 10 Dec 2026 14:00:15 +0100
+Message-ID: <2026121015-flanked-vessel-4dca@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
-git cherry-pick -x ccd2d799ed4467c07f5ee18c2f5c59bcc990822c
+git cherry-pick -x 42bc45df5905e2b7dccb72adaf7730f66cfbe03f
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121058-move-dainty-228b@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121015-flanked-vessel-4dca@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,138 +79,95 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From ccd2d799ed4467c07f5ee18c2f5c59bcc990822c Mon Sep 17 00:00:00 2001
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-Date: Mon, 9 Feb 2026 13:29:04 +0000
-Subject: [PATCH] bpf: Fix a potential use-after-free of BTF object
+From 42bc45df5905e2b7dccb72adaf7730f66cfbe03f Mon Sep 17 00:00:00 2001
+From: Jia Jia <physicalmtea@gmail.com>
+Date: Sun, 26 Jul 2026 22:43:14 +0800
+Subject: [PATCH] vhost-scsi: reject feature changes after endpoint
 
-Refcounting in the check_pseudo_btf_id() function is incorrect:
-the __check_pseudo_btf_id() function might get called with a zero
-refcounted btf. Fix this, and patch related code accordingly.
+vhost_scsi_setup_vq_cmds() runs from VHOST_SCSI_SET_ENDPOINT and allocates
+each command's protection scatterlist array (prot_sgl) according to the
+acknowledged VIRTIO_SCSI_F_T10_PI bit.  The command pools are not rebuilt
+when VHOST_SET_FEATURES changes that bit later.
 
-v3: rephrase a comment (AI)
-v2: fix a refcount leak introduced in v1 (AI)
+Although virtio feature bits must not change after feature negotiation,
+vhost_scsi_set_features() currently accepts such a request after the
+endpoint is active and updates acked_features.  Enabling T10-PI after
+endpoint setup therefore leaves prot_sgl NULL while the I/O path follows
+the new feature bit.
 
-Reported-by: syzbot+5a0f1995634f7c1dadbf@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=5a0f1995634f7c1dadbf
-Fixes: 76145f725532 ("bpf: Refactor check_pseudo_btf_id")
-Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
-Link: https://lore.kernel.org/r/20260209132904.63908-1-a.s.protopopov@gmail.com
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+For a 129-page protection payload, vhost_scsi_mapal() passes the missing
+first chunk to sg_alloc_table_chained():
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index edf5342b982f..d4afd571761b 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -21333,29 +21333,29 @@ static int find_btf_percpu_datasec(struct btf *btf)
- }
- 
- /*
-- * Add btf to the used_btfs array and return the index. (If the btf was
-- * already added, then just return the index.) Upon successful insertion
-- * increase btf refcnt, and, if present, also refcount the corresponding
-- * kernel module.
-+ * Add btf to the env->used_btfs array. If needed, refcount the
-+ * corresponding kernel module. To simplify caller's logic
-+ * in case of error or if btf was added before the function
-+ * decreases the btf refcount.
-  */
- static int __add_used_btf(struct bpf_verifier_env *env, struct btf *btf)
+  sg_alloc_table_chained(table, 129, first_chunk=NULL,
+                         nents_first_chunk=inline_sg_cnt)
+
+sg_pool_index() then hits:
+
+  BUG_ON(nents > SG_CHUNK_SIZE);   /* 129 > 128 */
+
+The kernel reported the following call trace and register state:
+
+  Call Trace:
+   <TASK>
+   ? __sg_alloc_table+0x1d8/0x250
+   ? __pfx_vhost_run_work_list+0x10/0x10 [vhost]
+   sg_alloc_table_chained+0x59/0xf0
+   ? __pfx_sg_pool_alloc+0x10/0x10
+   ? vhost_scsi_calc_sgls.constprop.0+0x43/0x60 [vhost_scsi]
+   vhost_scsi_handle_vq+0xf02/0x1700 [vhost_scsi]
+   ? __pfx_vhost_scsi_handle_vq+0x10/0x10 [vhost_scsi]
+   vhost_scsi_handle_kick+0x37/0x50 [vhost_scsi]
+   vhost_run_work_list+0x8e/0xd0 [vhost]
+   vhost_task_fn+0xe1/0x210
+   ret_from_fork+0x348/0x540
+   </TASK>
+
+  RIP: 0010:0x4
+  CR2 = 0x4
+  RSP: 0018:ffffc90000dbf940 EFLAGS: 00010202
+  RAX: ffffffff82396810 RBX: ffff88811dc28b80 RCX: 0000000000000000
+  RDX: 0000000000000000 RSI: 0000000000000820 RDI: 0000000000000081
+
+VHOST_F_LOG_ALL is a vhost-specific runtime feature and remains the only
+exception.
+
+Reject changes to any feature other than VHOST_F_LOG_ALL while the
+endpoint is active.  This preserves the existing runtime log toggle while
+preventing feature-dependent command resources and data-path state from
+becoming inconsistent.  Userspace must clear the endpoint before changing
+any other negotiated feature and set the endpoint up again afterward.
+
+Fixes: bf2d650391be ("vhost-scsi: Allocate T10 PI structs only when enabled")
+Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20260726144314.1652934-1-physicalmtea@gmail.com>
+
+diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
+index aae1164e1ca9..7a1f39a327da 100644
+--- a/drivers/vhost/scsi.c
++++ b/drivers/vhost/scsi.c
+@@ -2227,6 +2227,7 @@ static int vhost_scsi_set_features(struct vhost_scsi *vs, u64 features)
  {
- 	struct btf_mod_pair *btf_mod;
-+	int ret = 0;
+ 	struct vhost_virtqueue *vq;
+ 	bool is_log, was_log;
++	u64 old_features;
  	int i;
  
- 	/* check whether we recorded this BTF (and maybe module) already */
- 	for (i = 0; i < env->used_btf_cnt; i++)
- 		if (env->used_btfs[i].btf == btf)
--			return i;
-+			goto ret_put;
+ 	if (features & ~VHOST_SCSI_FEATURES)
+@@ -2242,6 +2243,14 @@ static int vhost_scsi_set_features(struct vhost_scsi *vs, u64 features)
+ 	if (!vs->dev.nvqs)
+ 		goto out;
  
- 	if (env->used_btf_cnt >= MAX_USED_BTFS) {
- 		verbose(env, "The total number of btfs per program has reached the limit of %u\n",
- 			MAX_USED_BTFS);
--		return -E2BIG;
-+		ret = -E2BIG;
-+		goto ret_put;
- 	}
- 
--	btf_get(btf);
--
- 	btf_mod = &env->used_btfs[env->used_btf_cnt];
- 	btf_mod->btf = btf;
- 	btf_mod->module = NULL;
-@@ -21364,12 +21364,18 @@ static int __add_used_btf(struct bpf_verifier_env *env, struct btf *btf)
- 	if (btf_is_module(btf)) {
- 		btf_mod->module = btf_try_get_module(btf);
- 		if (!btf_mod->module) {
--			btf_put(btf);
--			return -ENXIO;
-+			ret = -ENXIO;
-+			goto ret_put;
- 		}
- 	}
- 
--	return env->used_btf_cnt++;
-+	env->used_btf_cnt++;
-+	return 0;
-+
-+ret_put:
-+	/* Either error or this BTF was already added */
-+	btf_put(btf);
-+	return ret;
- }
- 
- /* replace pseudo btf_id with kernel symbol address */
-@@ -21466,9 +21472,7 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
- 
- 	btf_fd = insn[1].imm;
- 	if (btf_fd) {
--		CLASS(fd, f)(btf_fd);
--
--		btf = __btf_get_by_fd(f);
-+		btf = btf_get_by_fd(btf_fd);
- 		if (IS_ERR(btf)) {
- 			verbose(env, "invalid module BTF object FD specified.\n");
- 			return -EINVAL;
-@@ -21478,17 +21482,17 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
- 			verbose(env, "kernel is missing BTF, make sure CONFIG_DEBUG_INFO_BTF=y is specified in Kconfig.\n");
- 			return -EINVAL;
- 		}
-+		btf_get(btf_vmlinux);
- 		btf = btf_vmlinux;
- 	}
- 
- 	err = __check_pseudo_btf_id(env, insn, aux, btf);
--	if (err)
-+	if (err) {
-+		btf_put(btf);
- 		return err;
++	old_features = vs->vqs[0].vq.acked_features;
++	if (vs->vs_tpg &&
++	    ((features ^ old_features) &
++	     ~(1ULL << VHOST_F_LOG_ALL))) {
++		mutex_unlock(&vs->dev.mutex);
++		return -EBUSY;
 +	}
- 
--	err = __add_used_btf(env, btf);
--	if (err < 0)
--		return err;
--	return 0;
-+	return __add_used_btf(env, btf);
- }
- 
- static bool is_tracing_prog_type(enum bpf_prog_type type)
-@@ -25368,13 +25372,9 @@ static int add_fd_from_fd_array(struct bpf_verifier_env *env, int fd)
- 		return 0;
- 	}
- 
--	btf = __btf_get_by_fd(f);
--	if (!IS_ERR(btf)) {
--		err = __add_used_btf(env, btf);
--		if (err < 0)
--			return err;
--		return 0;
--	}
-+	btf = btf_get_by_fd(fd);
-+	if (!IS_ERR(btf))
-+		return __add_used_btf(env, btf);
- 
- 	verbose(env, "fd %d is not pointing to valid bpf_map or btf\n", fd);
- 	return PTR_ERR(map);
++
+ 	is_log = features & (1 << VHOST_F_LOG_ALL);
+ 	/*
+ 	 * All VQs should have same feature.
 
