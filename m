@@ -1,67 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942882;
-	b=TXNPzvpVr3N3smr4vK6Zng1qE4Bveltr260iC556DGHmJ1ylQ8qm6y+dXhlanKAzcsjv
-	 8834EnFW1BkmoNcqxB7fCeNLOuGrjKofS8Uv+gtYsa9IKWJFgl3hPLRN40UclxBhRvc/Z
-	 Q2xbFGPqwk7cI0YQNp/BR8TVZcgklFYhwpPnfxV9J9jpN71HThuefAi4ppP30ws0T2mfU
-	 yaBpVP56lV/+/M+aT1CCgk0UycHtHyYilZ/Hx/8A1rTlM7wMMcai6k5d3Uesj8FjeHaQQ
-	 lj8fSeDnqUCzwUkb30kGdBIcA54QqkEX+3rwtidX2amKij4wPD0Ec1IVEBf9ZPTl3Zw==
+	t=1796943076;
+	b=tHTWBwKJiFSPw+n7u16aI05EqwGcGHuuzvrJIN/U30Ei+brvjieYpEuWSTaST2H55hOs
+	 8DJjm80JhK+9ibkZdFMyhPW6NJxldGj5e3odUNNTD2gdoQ9pdv24mj24oXm54e649hJ86
+	 uHlhdeOHH2p3ksxaNiSnmgVddvDBC51BV39YRl6WFSNAD7+HuTuufV/34hqPHATs0ARtm
+	 tdKFtgr1zPbNQAKPPJJxY3rBNEvKLK+KcwSFJZHpnIeczvdbquEklwJqLg2Q94krYh6k3
+	 LbU6PdxXxbP7KnCBI8ojDUnHDTOr8Po62dWBnMbm3nzQtS5YEyW+53ImdyBboF3Vcsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942882;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uxiZSsVPfi1dvDzNvleQIvZ2MGci7jha+RNdCTP90mQ=;
-	b=ZN6/BBUroLqwtP+Gi+yFEzjmdTOanwt6kVuY9Lv1yYWBjN5Y0omSY54Jb+huINPW8xR2
-	 8d4qKz3lmakqSeRGZXPzc6GtRH6uLslD+wrKrUwxogpFHdeQTJ5vumK4eSvnQqpATcXFp
-	 2ybIiZoxTKCCavr1ruLSnpR+D6tSZOwYZHYgGNW8WDPo3V756L9gLyVu6h7oaAjKWpalq
-	 VnF0w3XvmPqJxPY5saHiH7J2s5Z8lkYWnBflnkeigVg382YjsJaFO+PCi9zr7/byW0mzI
-	 T5jcYOmRD7FcPAWoe5DWH8+TySpadOBe4a68Y6lUZJNOHOsdvSh1Uyv0HDiSQKqBl+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796943076;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UnddXCBosBEsoUvaUpK4rtw16U6YldgT1qlON6RiHL8=;
+	b=nQYFpdkYl0zSUW0TJbxdz/LhvyUg2aVUGGiBUyLKTT7tlW379SxWwQGC9YK7u/uuxuHA
+	 lL2s3MTYTRFMAi1V8F5KlY5yELKA5KCPtWuGOdvBsFea7FbLemGGBCQ9zhK46O6ow0dAS
+	 yUJF6deRMUGFFkx+BdyRmDsgYzF88R3PCeyLoMnvfDIuc4LCVfgF+drRRqN3Sfy0Xpter
+	 qSD6/gugoSwFQB33lmqfOONd7D7YbCCnQaXscpZd8Z2fywkNR3RcHqKGm+fZ1nZp8FJU2
+	 insqTuL50JMOx1yD3Aa1magJJQOChrqoiXQlpnVYyj+Nh+DzpESFvEx94EIF2Y8zIcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOjGM5WR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=fYqh19ud;
+	arc=none smtp.remote-ip=209.85.210.47
+Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 054DA606A31A;
-	Thu, 10 Dec 2026 22:48:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D8C7606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 22:51:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D8C7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOjGM5WR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50D0B1F00936;
-	Thu, 10 Dec 2026 22:48:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796942881;
-	bh=uxiZSsVPfi1dvDzNvleQIvZ2MGci7jha+RNdCTP90mQ=;
-	h=From:To:Cc:Subject:Date;
-	b=SOjGM5WRdxyCiK3SeYSEbzCImpjJBNDAnAGIbYbMXawj3B7cqiB0/i5v7fcW++V3i
-	 x6ClG9K2PMU7wryIaDcpOI86yfB/GFnIfce99JHIc7yWXbHzOMgqDl2Y6YLgmVJe9x
-	 R6d0NWRBNqKAqktUMEe5NHyGSAByeh+z5qdWhyJhc9UxNwcEd0IizJn8nVn12sUGwQ
-	 WqWM9fwnKsr0HuNj30gBEMA4lzWplXSUNgXXKp8TwXBxnOxa1LYBCzssr//ZddxIqV
-	 U0fic58057wUPJh6Q32817DErRqqvVCRywzXRP8ro8XubVXJ1J/kOi1k/vicYla5N0
-	 946eqEgjHcAmQ==
-From: Hamza Mahfooz <hamza@kernel.org>
-To: netdev@vger.kernel.org
-Cc: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Wei Hu <weh@microsoft.com>,
-	Konstantin Taranov <kotaranov@microsoft.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	linux-hyperv@vger.kernel.org,
-	Hamza Mahfooz <hamza@kernel.org>,
-	stable@vger.kernel.org,
-	Sashiko <netdev-bot+sashiko@kernel.org>
-Subject: [PATCH net] net: mana: use software GSO for skbs that the hardware can't segment
-Date: Thu, 10 Dec 2026 17:47:48 -0500
-Message-ID: <20261210224748.1299763-1-hamza@kernel.org>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=fYqh19ud
+Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-8470d7d430fso201070a34.3
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 14:51:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1796943074; x=1797547874; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UnddXCBosBEsoUvaUpK4rtw16U6YldgT1qlON6RiHL8=;
+        b=fYqh19udnpa+lCovqfuVNexjChtjP+7ckY4DTT3Z2MEVgwOATznuIFMifBmLCj84Mm
+         0yUvTt9wuJdQQoX9dfLZ4WHpzXKsDZCqqEF/jofCP6J/8fD7kxBKH/wE+zrrqn4J4spO
+         f0sfqXrsmfQ17SKLBEm3nEG8FvEefdFr2o87Q=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796943074; x=1797547874;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UnddXCBosBEsoUvaUpK4rtw16U6YldgT1qlON6RiHL8=;
+        b=QzuTmlsQTfhujOa08x67KhrwACrx86sin7NTXSzNbjYxULVUVMvG0QLpLWyUBGLa5C
+         qu55haZsNwalv7EbFqEvgzZJ+W51xYsVsoi2q4mxU+rSJ9bqPFwybejAd7XGDk7pzRi+
+         VhN3oSg0ZNC0stBtxBGWnciFCqgy7rZptL16osUfHlEMe3pDxFbQApJgnAqkeNSrJpss
+         jgsn9b/DOkJv+DRMEupODniEUyiUg6oWiHFSWbXyP/z9R5/UjyyMRH02Obd8XHcEZdk/
+         x402PkLBPBG0J4StwAHTp6afPZKadyUStXNF/U3AXqExu+PT9tjQgqPaHNb6qwiWjKT7
+         iXew==
+X-Forwarded-Encrypted: i=1; AL+hErEWRFl2KtR+uo6aevDWFYzecQu6ZU0mFbR+w91DYPP+BpcHFpWp/zS98HxIWcyvyJa1rL2Ad9Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8aCt+uyeZLIkuIp2EmuzwPV/5wWGCMYkHe6QWjbhyFfrJjvscP
+	Dc2rWzayyGicovJ0yhWM8w/OHVhHETYpkzOKMh1iSZEuuvFmGrOB7mkWwWFoLcZmXSdyErEFfdS
+	3qtEEQ6s=
+X-Gm-Gg: AZFdTZcWRrdz0FB6qnWTIXQRl8vYb2GwmYKoJdeYocns2Vz0ddPtnhWrEPMO+7+toZP
+	Z3OaeZLKmZk7BNZKuSzAIzAzOnHve6be3ywJfbEKh9hLF2ul2jwMwmAFOF13MgrenS+Tjh5U8Cz
+	Q0Ko3C8JpxhK7AyMrx20NU7KQ1J9jl/320efdw79nuggK+/V9yZg4q5dwzJvBYzsiVTv4sMJlJ8
+	VeG4B6ZdN+OOklJ3S+/TbYqflg+Znl1DSqGBBYucSloMbuERmWFAaO6jZ8OBTjaod8nj3bziygw
+	yGZNz4XjMOidTtHeuwxU23H7TWa7S+WC51jUybtT6gZu85hzCHu9L8UrB+vuIKWtPBQQ6ok+lZ9
+	8CLbG9nR3bCVn1C9cpXBNwq5rfWYFWWhRVf987rD89HbauAep5oQAbFAVBVp9YNUPxF/SUSYZ6L
+	tIDFsM0Ur1nYnazax42TBUPlvUiX5AlQ5RLeaYPj2rRvIDCo337WjLcWqMX9Hse1gmZT5uBqLLb
+	7QukalBn+i1HJgriaCmhCogQL+ARe3lpsWwjfWf5so7BOFvGIl0gLy8KlSMhTAmVdd4rK3EVTOq
+	mhPi4hDAIJeqlAeyEuWjcHVIPdybmSxvuXysBo60YoKcYHJaBeraoodLh5C6
+X-Received: by 2002:a05:6808:1a28:b0:571:b166:3d76 with SMTP id 5614622812f47-57fc62cfda9mr907501b6e.29.1796943074005;
+        Thu, 10 Dec 2026 14:51:14 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57fc9415b0csm237214b6e.3.2026.12.10.14.51.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 14:51:13 -0800 (PST)
+Message-ID: <e1f8c425-1e32-4b7b-8750-8ca92c909507@linuxfoundation.org>
+Date: Thu, 10 Dec 2026 15:51:05 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,143 +90,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com,
+ Shuah Khan <skhan@linuxfoundation.org>
+References: <20261210134023.226654407@linuxfoundation.org>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-__mana_start_xmit() hands every GSO skb to the hardware, but there are
-two kinds of GSO skb that it can't offload correctly:
+On 12/10/26 06:32, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 7.3.9 release.
+> There are 509 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Sat, 12 Dec 2026 13:39:21 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.9-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-7.3.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
+> 
+Compiled and booted on my test system. No dmesg regressions.
 
-- An skb with a gso_size larger than the hardware's maximum payload
-  size. The hardware treats a WQE with an MSS of 0, or greater than
-  its 9K jumbo frame limit, as malformed and stops the SQ. The MSS
-  field is also only 14 bits wide, so a gso_size of 16384 is sent as
-  an MSS of 0.
+Tested-by: Shuah Khan <skhan@linuxfoundation.org>
 
-- An skb that isn't IPv4 or IPv6 (according to skb->protocol), i.e. one
-  with an in-band VLAN tag or with an 802.1ad tag, which
-  validate_xmit_vlan() pushes into the packet because the driver only
-  offloads 802.1Q tag insertion. The xmit path treats anything that
-  isn't IPv4 as IPv6, so for an IPv4 packet it zeroes the IP ID and
-  computes the pseudo-header checksum from the wrong bytes, and in
-  either case it tells the hardware that the packet is neither IPv4
-  nor IPv6. The hardware drops the packet and reports
-  CQE_TX_INVALID_OOB.
-
-Clear the GSO features for these skbs in mana_features_check(), so
-that the stack segments them in software. The MTU never exceeds the
-hardware limit, so it works as the gso_size limit, and skbs from the
-local stack never have a gso_size above it. Since, validate_xmit_vlan()
-runs after ndo_features_check(), check the protocol that the skb will
-have once a tag the device can't insert has been pushed.
-
-mana_features_check() is only built when MAX_SKB_FRAGS is large enough
-for an skb to exceed the SGE limit, so build it unconditionally. Also
-make it call vlan_features_check(), since netif_skb_features() only
-calls dflt_features_check() for drivers without ndo_features_check().
-
-Advertise this change to the PF with the new driver capability flag
-GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION.
-
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <netdev-bot+sashiko@kernel.org>
-Closes: https://lore.kernel.org/r/179633972649.3146.6197822221634880833@kernel.org/
-Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network Adapter (MANA)")
-Fixes: b803d1fded40 ("net: mana: Add support for vlan tagging")
-Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
----
- drivers/net/ethernet/microsoft/mana/mana_en.c | 32 ++++++++++++++++---
- include/net/mana/gdma.h                       |  8 ++++-
- 2 files changed, 34 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-index 95bf153c3e1a8..0a25539c1f372 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-@@ -597,11 +597,13 @@ netdev_tx_t mana_start_xmit(struct sk_buff *skb, struct net_device *ndev)
- 	return __mana_start_xmit(skb, ndev, false);
- }
- 
--#if (MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES)
- static netdev_features_t mana_features_check(struct sk_buff *skb,
- 					     struct net_device *ndev,
- 					     netdev_features_t features)
- {
-+	__be16 proto;
-+
-+#if (MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES)
- 	if (skb_shinfo(skb)->nr_frags + 2 > MAX_TX_WQE_SGL_ENTRIES) {
- 		/* Exceeds HW SGE limit.
- 		 * GSO case:
-@@ -612,10 +614,32 @@ static netdev_features_t mana_features_check(struct sk_buff *skb,
- 		 */
- 		features &= ~NETIF_F_GSO_MASK;
- 	}
--	return features;
--}
- #endif
- 
-+	if (skb_is_gso(skb)) {
-+		/* The HW stops the SQ if the MSS is larger than its maximum
-+		 * payload size. The MTU never exceeds that.
-+		 */
-+		if (skb_shinfo(skb)->gso_size > READ_ONCE(ndev->mtu))
-+			features &= ~NETIF_F_GSO_MASK;
-+
-+		/* __mana_start_xmit() can only segment IPv4 and IPv6 skbs.
-+		 * validate_xmit_vlan() runs after this, and pushes a tag the
-+		 * device can't insert into the packet.
-+		 */
-+		if (skb_vlan_tag_present(skb) &&
-+		    !vlan_hw_offload_capable(features, skb->vlan_proto))
-+			proto = skb->vlan_proto;
-+		else
-+			proto = skb->protocol;
-+
-+		if (proto != htons(ETH_P_IP) && proto != htons(ETH_P_IPV6))
-+			features &= ~NETIF_F_GSO_MASK;
-+	}
-+
-+	return vlan_features_check(skb, features);
-+}
-+
- static void mana_get_stats64(struct net_device *ndev,
- 			     struct rtnl_link_stats64 *st)
- {
-@@ -1063,9 +1087,7 @@ static const struct net_device_ops mana_devops = {
- 	.ndo_open		= mana_open,
- 	.ndo_stop		= mana_close,
- 	.ndo_select_queue	= mana_select_queue,
--#if (MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES)
- 	.ndo_features_check	= mana_features_check,
--#endif
- 	.ndo_start_xmit		= mana_start_xmit,
- 	.ndo_validate_addr	= eth_validate_addr,
- 	.ndo_get_stats64	= mana_get_stats64,
-diff --git a/include/net/mana/gdma.h b/include/net/mana/gdma.h
-index 6191ddddc27f9..665401ee7e1e5 100644
---- a/include/net/mana/gdma.h
-+++ b/include/net/mana/gdma.h
-@@ -779,6 +779,11 @@ enum {
- /* Enforce min 1 usec, 1 frames for Interrupt Moderation */
- #define GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE BIT_ULL(33)
- 
-+/* Driver never posts an LSO WQE with an MSS of 0 or above the MTU, or for a
-+ * packet that isn't IPv4/IPv6; it segments those skbs in software instead.
-+ */
-+#define GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION BIT_ULL(36)
-+
- /* Capabilities in the PCI-only group below rely on dynamic MSI-X allocation
-  * and on the servicing and reset paths reached through
-  * mana_schedule_serv_work(). Transports that provide neither leave
-@@ -805,7 +810,8 @@ enum {
- 	 GDMA_DRV_CAP_FLAG_1_DYN_INTERRUPT_MODERATION | \
- 	 GDMA_DRV_CAP_FLAG_1_NON_CONTIGUOUS_BUFFERS | \
- 	 GDMA_DRV_CAP_FLAG_1_THROTTLED_EVENT_QUEUE | \
--	 GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE)
-+	 GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE | \
-+	 GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION)
- 
- #define GDMA_DRV_CAP_FLAGS2 0
- 
--- 
-2.56.1
-
+thanks,
+-- Shuah
