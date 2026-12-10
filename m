@@ -1,90 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918893;
-	b=keXGNllDnj8PSAj/JiNbKZlm7fJRoOSaT/2ZEUzr2c/+F0sQiFAgu8IITUby4MiG2b5s
-	 NqY5FXbhOuhwdv5RvhISp16QwUS2bjrnF9S7XN2z9cPIwXPsMYpDx9HfY7k465aGkbyfW
-	 CS9Px4j2mW4cnrFgR/u0MGeYkjVhEmMZzpWsvMX1JlS7K9hW18fubY7mlLlSI9vFQLUVF
-	 jUKMscLh2HNk2ghRGsfl7/41bTp2Y1WrJVScPZWWUd8CNyz5JZ5brRgpFejWZ9JBA4ljB
-	 TuC16lRkE5E0mFTXFwCfrlDOPfIK1/IjY9ucxc1Lgzt30iER2E++5dA3gBJx5oaxepg==
+	t=1796919028;
+	b=e78FAGTeI6bgFFPb7yU7LGoWgr+/fK6EE6O1hiir+Gu3jqDtJtK4B9NB2PenUkvwgUyH
+	 QCcP6oDlMqlDu+OIlk+yqRAZLuvYCfd2pGQP4VKUwIWdUzfXsWVlpuDH1H3VknMHZOuEO
+	 PmP4P3EBxr+95Jznrj8426u466swfNp4ULOBis9WKHTGMzBx+gf9k5JOLXkhNXh/B7UsS
+	 hBR5EYaYLpMWxyJny8h1ywNDbVMQfWcv6jYPswj++X7MWFacIuc62eK3uD1SG4wdwhTo0
+	 9TOh8vxHgyVvBc/L3ies1zsZE3YYBHYeL43T0/07R7DDYiybfkScNXksnzt2Bup8IlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918893;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=zOEo2qNHdIDHF22Q26+tbFSCnJjy9Pkb+aCuQl2smWc=;
-	b=11UvLE/Pst4Hh+zqXecDbBa+2R3R0C3AQaP6pZHOAZzRraVcNTdcTWmoYD4Uiq2IzfEG
-	 WXCc5y7b0mUS5kHKrR3ZCQonnLG4vaofY6jDBYGOWzPtnTp0zWPi2pq5GZi/TWNi04aXO
-	 IcbpvdFfagqONfA5Ou7/Nu8IVisChg0WnHyCRYTJTetx6d3eSauImg60J9Ys/rKo9TngS
-	 OhmrdyzePI7V6XxD8em5CMIsjHfN/yi1JBGnE71vai3GX6F0pj8qJTjoM38y1ew0RpZYW
-	 hP53+cCmJF4CcXTX9Ce3rpY+B7hZnSyHUl+ExUgBCgr4jTobBDj1ZuPea/oj+a8etlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919028;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=i4rL8DriMvsCYooPoCaVBRA50+uxkzbBzGZEKlv58/Y=;
+	b=3szu0E3pxhLs8iuxHcj0688XuqLDtgFc9mDDt8Qp/QWc/YR+e+nCDluzC4j2Cix5Dgbu
+	 +DwZpFf1IGr93jGy4VteYNRkQfgfeNM9u3MXv9VSVVMPLYgZWwCG8AA3FsJlCfYezw7zn
+	 VzR6iTp2/74JZUIfvTKPGJ3l4/ryWp0q82+wiZeok23VSpJpMU5iIDxLRSWnA7V1tNz/5
+	 MHeq0wjZBtm5N9JQbO4nQbxWGtPhFedc0TYjnnYAAz0+dhistMSaviHIY0fc0tfZwS3D1
+	 wwUaFXcs2TgVtSpII9kyBOrZGjKZCzC2r0SS0rar1t7vHbOpv+m3gvdfDy8Im3nhJKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=XRLrLDsc;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQwqNsK7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8642606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:08:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8642606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB64606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:10:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=XRLrLDsc
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b887ca9f5cso3496417a12.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:08:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1796918890; x=1797523690; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zOEo2qNHdIDHF22Q26+tbFSCnJjy9Pkb+aCuQl2smWc=;
-        b=XRLrLDsca5WdTdpgBDdRJITDG+IRmibAX+9ATydiu0eQuLcPD8A/jaxASW4sZGVdN3
-         Ruz5EKmu3mfPb+RC69Npiih16ZpAIcFwy1UvbmcU8dICOcw5DCv+uZ0LRPtXlGl8Q9z5
-         7eCYor1HOPWYq4dbjZsZAyUZ4YT33IbTJToQM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796918890; x=1797523690;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zOEo2qNHdIDHF22Q26+tbFSCnJjy9Pkb+aCuQl2smWc=;
-        b=AjbFLMM7EqkEkbxa5+PzrBeNKJuaUfSuptm2YIoEol51QcFur8JQ4WvrU2A7j0M5od
-         qN/ZE8MyTe47bYxoVb4byi06TBJE2WcXhBBBHKXGBhe5zd5N2QCK2L4wxUU/j9spWSnx
-         pDWUt8UTdIk9SMV9ICeS4LOf8oaRLoKFLBL8YEIEGQOUbDMstSO+3xNMhYrS9MWPIHqy
-         JjYaeDtHD/Po6WIIak+TCkFkrpSB5/XPKdQ0dBUD/6WXerysDjaaefsOs37hEeMVhYJH
-         bopyRnvVGCkhLQRMxOTtcW4T/Oj9h73O2XPRuij6GNDDUc+QMK97DvAArcBOZRfbmkx9
-         zPZA==
-X-Forwarded-Encrypted: i=1; AL+hErG2dG6PfAhImry+dNlhcoYtaZ8WhRs3O3al/gzk1UH8p2/0JFK/1xNld/IVktqTlWPvHu+euDw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEDJ1mGGOVW/GO+Jvr8skQ+D9zT9K+xgbqJVG6zMKLp5gkuNwOK
-	15BGKrXtDJ8LgItRCjCxhbXcxTXfRj68X6mW9pGsA5GnGZiZHEwWIdea9Psz9lgD95jIAkO/nde
-	F5sz9FGk=
-X-Gm-Gg: AZFdTZd15GvjP2DQ0bDzalBSm5qQo2GPVBBl8/18Bva0EEySnikxuAGmiWuR0q+hxmb
-	RPq2sGpWA6caxgrz0gGgPjAcAYdXPVhcDc72zAl8U1LKk+nQNhO4tn/j3mLEv3EC6TGPw66NyHt
-	Hk7LRmr7+OYEOo2aMwc78b33KTbGvfWD/IQq2+Us7TEoHKshvRFBl0Suf6gT9RuzTx/Fw1PN1oN
-	3n45oWqojfMTjvCmcw80Zz+VXq7Ar5GyyZl9RUE4LJsXSJu5dGOETLS2+rgnrHWqlwEzAlGTtko
-	pltFSThJ8bj3FeeQZDs/DHiDIxId4DQR/jCqVLomVV52Kqdbd7MCoonj+tbBRJlSs77e6aH2YJK
-	ukxRIhRRr8goJiyGKqOoYwU5LS1IAJC4WhgeSNlR46glLDRSzYmhqulcNp4cPNGeU/FJCSNoye2
-	3AcnfRgIvvpyX0JEr825LM5ARCwUa6cWfz1IOBWvCJtykivsjzSNEA1A27DrWHiysIvkj8i5MRC
-	d4JmLeXkXt5rkjHWKJEgKIF2PCaMz0+azgE1JtmECiX5fvsv1semf+qd4JzatsVsa0XsGYqU8ED
-	x+v/Z8rqW5t3wrjKvmzy67EFVTbvFlfjbSPjJzDcPwr4/1WGNGXTRA96msxfSpWvEJc7j9OAqr9
-	IBac=
-X-Received: by 2002:a05:6402:3783:b0:6ba:92c4:2314 with SMTP id 4fb4d7f45d1cf-6be65e1a6eamr4265058a12.11.1796918890299;
-        Thu, 10 Dec 2026 08:08:10 -0800 (PST)
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com. [209.85.208.42])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66660dc2sm1911298a12.27.2026.12.10.08.08.09
-        for <stable@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 08:08:10 -0800 (PST)
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6ba380cd8dbso3266018a12.3
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:08:09 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGZwsilOku9tWnn+reK9uAmuFZTXT5mpb2+TwO/XWdmINoXLl7Y6iJPp1UdwcEhZQsI2ixy9Lc=@vger.kernel.org
-X-Received: by 2002:a05:6402:1589:b0:6ba:3738:aa76 with SMTP id
- 4fb4d7f45d1cf-6be65f80feamr4451849a12.28.1796918889517; Thu, 10 Dec 2026
- 08:08:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQwqNsK7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE1041F0092B;
+	Thu, 10 Dec 2026 16:10:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796919027;
+	bh=i4rL8DriMvsCYooPoCaVBRA50+uxkzbBzGZEKlv58/Y=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=PQwqNsK7hlI0PJdQjX2ftOvFBrl/cIc8zsJG2RjmxA4yh/rlc8fNby4RwswcXZtdB
+	 0stAZTSir8uSFj/9NTK95PWOroVxT7/MAJ+pLeDmLac3AWbhv9EV1WTkbn3QI/e/pt
+	 tLpe5cKSBHBrN6hzsLvZE0RS0/M7DIpYE5bkju+KuVX8lrn24stOb6+AaFeMqYqU2r
+	 CzFrDhZgkEGUxHBtGOneAUNj45FJMHvzPHsRarijgjKGSbPtFMqHgUZ5CPNaM+ByQI
+	 ehnM5bX1z+CimuAUdhcodomBM4HLxGJvRWQmzDVA4SpAEX2X4axiD5F2YN5v6m7Qpd
+	 GkoIYS3w2uFxQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Tina Zhang <zhang_wei@open-hieco.net>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	Zhen Yang <yangzhen@hygon.cn>,
+	Qiming Deng <dengqiming@hygon.cn>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] x86/cpu/hygon: Work around XSAVES Erratum 1386
+Date: Thu, 10 Dec 2026 11:10:25 -0500
+Message-ID: <20261210161001.3575180-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121037-lucid-thrill-1df4@gregkh>
+References: <2026121037-lucid-thrill-1df4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,29 +61,106 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
-In-Reply-To: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Thu, 10 Dec 2026 08:07:52 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wg=snO3LG+f_9gum-maPGJ8SMXugjoN37Z5-epzGwOyTw@mail.gmail.com>
-X-Gm-Features: Aa3M54oDufQxFbE5E6Fyftu1VzYjYjCc1nivhsqjLFKtT_xeKi_lleUZUqrRWNY
-Message-ID: <CAHk-=wg=snO3LG+f_9gum-maPGJ8SMXugjoN37Z5-epzGwOyTw@mail.gmail.com>
-Subject: Re: [PATCH 00/32] readdir: copy directory entries from a kernel buffer
-To: Christian Brauner <brauner@kernel.org>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
-	Shakeel Butt <shakeel.butt@linux.dev>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 at 06:02, Christian Brauner <brauner@kernel.org> wrote:
->
-> - a 32k buffer and a loop
+From: Tina Zhang <zhang_wei@open-hieco.net>
 
-I think a smaller buffer (and the loop) would still be a better option
-- 32kB is PAGE_ALLOC_COSTLY_ORDER, so it still *works* from a MM
-standpoint, but it's basically at the cusp of what the page allocator
-considers to be "I will fail this if I have any problems at all".
+[ Upstream commit d430c96a291a9c2e7f9a279e8bf9ec252d18c4a9 ]
 
-But the series looks fine, and I've killed my
-'review/readdir-kernel-buffer' branch since this is all on you now...
+The XSAVES malfunction described in AMD Erratum 1386 also affects certain
+Hygon Family 18h processors. Under specific conditions, XSAVES may fail to
+save XMM register state, allowing stale register values to reappear after the
+state is restored.
 
-            Linus
+The failure mode is documented as Erratum 1386 in "Revision Guide for AMD
+Family 19h Models 00h-0Fh Processors", Publication #56683.
+
+None of the affected processors enumerate supervisor XSAVE state components.
+XSAVEC is therefore equivalent for their enabled state components and is not
+affected by the erratum.
+
+Family 18h models 00h through 06h and model 10h are affected. Other Family 18h
+models contain the fix in hardware.
+
+For the following model and stepping combinations, the minimum microcode
+revisions containing the fix are:
+
+  Model  Stepping  Microcode
+  04h    0         0x9040000f
+  04h    1         0x9041000f
+  06h    0         0x9060000f
+  06h    1         0x9061000f
+  10h    0         0x91000004
+
+These are the only known steppings for those models.
+
+Disable XSAVES on affected processors unless a matching model and stepping
+entry identifies a sufficiently recent microcode revision containing the fix.
+This allows the x86 FPU code to use XSAVEC instead.
+
+Signed-off-by: Tina Zhang <zhang_wei@open-hieco.net>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Reviewed-by: Zhen Yang <yangzhen@hygon.cn>
+Tested-by: Qiming Deng <dengqiming@hygon.cn>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261127003818.1208038-1-zhang_wei@open-hieco.net
+[ sashal: Adapted the microcode table to use struct x86_cpu_desc with the existing x86_cpu_has_min_microcode_rev() matcher. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ arch/x86/kernel/cpu/hygon.c | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/arch/x86/kernel/cpu/hygon.c b/arch/x86/kernel/cpu/hygon.c
+index b6485817fb680..97817177bd6e7 100644
+--- a/arch/x86/kernel/cpu/hygon.c
++++ b/arch/x86/kernel/cpu/hygon.c
+@@ -10,6 +10,7 @@
+ 
+ #include <asm/apic.h>
+ #include <asm/cpu.h>
++#include <asm/cpu_device_id.h>
+ #include <asm/smp.h>
+ #include <asm/numa.h>
+ #include <asm/cacheinfo.h>
+@@ -167,12 +168,38 @@ static void early_init_hygon(struct cpuinfo_x86 *c)
+ 	set_cpu_cap(c, X86_FEATURE_VMMCALL);
+ }
+ 
++#define X86_MATCH_HYGON_MODEL_STEP_UCODE(model, step, ucode) {	\
++	.x86_family		= 0x18,				\
++	.x86_vendor		= X86_VENDOR_HYGON,		\
++	.x86_model		= (model),			\
++	.x86_stepping		= (step),			\
++	.x86_microcode_rev	= (ucode),			\
++}
++
++static const struct x86_cpu_desc erratum_1386_microcode[] = {
++	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x04, 0x00, 0x9040000f),
++	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x04, 0x01, 0x9041000f),
++	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x06, 0x00, 0x9060000f),
++	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x06, 0x01, 0x9061000f),
++	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x10, 0x00, 0x91000004),
++	{}
++};
++
+ static void init_hygon(struct cpuinfo_x86 *c)
+ {
+ 	u64 vm_cr;
+ 
+ 	early_init_hygon(c);
+ 
++	/*
++	 * Work around Erratum 1386.  The XSAVES instruction malfunctions in
++	 * certain circumstances on affected Hygon processors. Clear the feature
++	 * flag only on microcode revisions without the fix.
++	 */
++	if (c->x86 == 0x18 && (c->x86_model <= 0x06 || c->x86_model == 0x10) &&
++	    !x86_cpu_has_min_microcode_rev(erratum_1386_microcode))
++		clear_cpu_cap(c, X86_FEATURE_XSAVES);
++
+ 	/*
+ 	 * Bit 31 in normal CPUID used for nonstandard 3DNow ID;
+ 	 * 3DNow is IDd by bit 31 in extended CPUID (1*32+31) anyway
+-- 
+2.53.0
+
