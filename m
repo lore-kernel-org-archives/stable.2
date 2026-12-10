@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796914697;
-	b=FONAw/Ply3WLkjMQCIwIHxRE5BUZofl+vNW9OLZi3I9e6ePkHeay9kA50h7bIkqODyCP
-	 1m3IzVtJyfo5x5iy62khHq2I3EdmOYHeMUAY8oQYzAsNwYhlUG6ySSqYeueotZzve2c1F
-	 JG5LIhXJ7KDKqaf6UFdSwpUvRgLFW3obNuRLdqq204h49ssMMYWaMPpVTQYRbfXXy2Lyi
-	 sMXIwBauzNyg9r4Gt6lOg89pKFEtUTki7IPHu2DqpVOHYvDG1L7REMn2O1dIdBzO1XPrF
-	 uJ4LOO6Ewe67r69EJtOEWzgE4/C7ikZC72mTI71n/x4Mh2APZW1mvAhqinKczz+GsxQ==
+	b=QLbm9BGZWsFg1XQE9T9Yo/UMSz5TG0ewUVUUkphOJW4LMerxDrI4ojFVdFsdftPoYADF
+	 xqcDzxm5w0uzn7BHncoC6juET8+g04xu+O+H5UNxz4bxvqSjhzBzvGba6WUTmXw4uqiYr
+	 WYB+fsueKsCLzHQ6qmHqXqzvNNOgHTrD3XGWkTWddUEU5xjA+Z4VtYIz9wxjdKJ9Qid5K
+	 eNOnCkPEMl3gx0oRsKRvGd7dp1CZTq8tEq7M1p8qyTTDzeBZfPS6/g9MCOAdYhaootX5s
+	 PR21/ODrHcPbBtxMxJ9ed6SB35zVfs3KFxq5PyeqF3nRNCX7oA6gc5+Q2UBhHiAcVrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796914697;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tZk2zvvVyRHFE8rdf02bGY/MVML/xQLVNcJcDLE/BgU=;
-	b=Z790QJBYg3BCfFt+RdzJp8d4/SWacAhL8cK1VU0mjZo0L6u3dz6Pa+clgEvfux+2vP0d
-	 OJ4/cX5REqU9aSk3XJMG2pkoUrkL7vSZUBYXRBFMQ7gsloNYqQZ5S5BQeahgRyI3mmQWq
-	 /ur31WnKFJt058QayN4ObAqRX6bKfliZbjwT10FJUmQ/76C1aTq5fVmBY4LQovIl8UUOk
-	 wk7xVnpjNItfaMcVvFEpPYViqhDRujtY+/61awjAJ7toEU/ux7tEQZOz+oQhZpqYkutHC
-	 Nj6XXb8zcfSS74DksrcwZwfAKoe+L+0HwRSxtaVXIUF0Am5dpHh1up/KWzFRUxdQfrA==
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=3X+/5PIbkNtAjy786KZTWsVZgz3ec+4L68GaZOkvFh4=;
+	b=ZGyOKZGqE26nsSqs2r3eJb1XQ23vioCXl7VpLpe7n9RhOvGHbLHdkI1tQ/WkkaJiylhz
+	 Lw+nTd38TNkU5fwSe3ffj9O6aejmU1K0Hv/VzZbIdTR2uWtbLcR4Yp7+iRjKvtaj7TT3t
+	 kOXoQaqNAwAHwAPXte3LCFTYRoJWG2QqEJOOkaLnBaXLKwMKT1jzf9+UW1XV6VWDCu+Sn
+	 dOBy/K/29KU/TQD4LZuCr/IN3Qi9bUV15G5eAx03pzcng7X5G+IEkamNhLqagX/v0F/Fx
+	 a06m6F5Gfsuctck8jLvy/DEJYluCa1k4ZYiqmaA7+WNGt5/PVtRB5X5W4JoOvkxGV4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mDk0wYWv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ch9OP21F;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3745B606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1107E606A686
 	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 14:58:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1107E606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mDk0wYWv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2235C1F00A18;
-	Thu, 10 Dec 2026 14:58:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914696;
-	bh=tZk2zvvVyRHFE8rdf02bGY/MVML/xQLVNcJcDLE/BgU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mDk0wYWvjTkJsZay43gNEEeLuW61Y21TMvJMCcGEKsITWfRFUma/tRPdacIe6ChaY
-	 i6u+R+eYPDj30hjtxFJrR4h8VV46XAJuvslPpgEpFY9aNnpzf8dLSavTISdkG4QDQr
-	 3p/Zn4DcEaRVZpJaJ3uLJDTr9Gd02HeS+Vym7OJbbhXE4FH0BgqboYAGN1y24PwXa1
-	 D6Lao1tpuoldvAK+7o6ydaxd3MQGWxJh8+sbJCv5g8YMNyEVnRH1ov18p7Sx0bp+Fx
-	 C4bF/Y2LnEes580UTVLjyn1eZx+/Ne9SxiUQNupE6VPIwrz1JjgeNK/qsJFKpaNjDN
-	 pexsw9kuawE6Q==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Yifan Feng <evanfengff@gmail.com>,
-	SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	David Carlier <devnexen@gmail.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] mm/damon/core: fix damos_walk() hang with zero watermarks interval
-Date: Thu, 10 Dec 2026 09:58:14 -0500
-Message-ID: <20261210145753.2998183-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121005-tint-possum-62ac@gregkh>
-References: <2026121005-tint-possum-62ac@gregkh>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ch9OP21F
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 1DC27C08CBF;
+	Thu, 10 Dec 2026 14:58:30 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8A25F604ED;
+	Thu, 10 Dec 2026 14:58:15 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 67F8511ED0BE5;
+	Thu, 10 Dec 2026 15:58:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796914692; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=3X+/5PIbkNtAjy786KZTWsVZgz3ec+4L68GaZOkvFh4=;
+	b=ch9OP21F6qay7QnqB6mr1K7jqs0SeW0jtr2chXzexMrD61OVQIr37uz5TEYMxUd/3UHpWV
+	am9E0hEE+BJYXG+/U40eV42k773q4nrpbUpUxw74YFqVbvNJVV7FfGgt/WNKP6rYabbzPF
+	sWUR1NktTrTl1Kk2uK+theEhxMlaGtAeGae8C1AhN3t6CiZQwFiwKAxrneshAy1AZHb914
+	Cj+QAgOiX2v/JE53m1C8p5KRJB5XTYD6lNP8oByS2zdsL8g0e1aetORwb9O5MxlV14edxy
+	T1diONIK39Ix7dp/s5zvmVgd4rjLYZ9sUJ5atXxGmULTrjEt2OiFScwPg3fBNQ==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+Date: Thu, 10 Dec 2026 15:57:11 +0100
+Subject: [PATCH v3 03/21] dt-bindings: phy: cadence-torrent: make
+ cdns,num-lanes optional again
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,84 +64,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-phy-cadence-torrent-ng-v3-3-2ccdd4be45dd@bootlin.com>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Swapnil Jakhade <sjakhade@cadence.com>, Milind Parab <mparab@cadence.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.17-dev
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Yifan Feng <evanfengff@gmail.com>
+The binding originally allowed cdns,num-lanes to be omitted and specified
+a default of four lanes. A later change, as specified by the "Fixes" tag,
+made the property required (while leaving the default in place) causing
+probe to fail for device trees lacking this property.
 
-[ Upstream commit c66912d6e0beb291786154849f4ab69901d1e607 ]
+Remove cdns,num-lanes from the required properties to restore the
+previous binding for PHY child nodes that omit it. The default remains
+four lanes; a corresponding driver change restores that behavior.
 
-kdamond_wait_activation() cancels damos_walk() requests while all
-schemes are deactivated by their watermarks.  But it returns without
-waiting when the watermarks check interval of a deactivated scheme is
-zero, which is the default of the DAMON sysfs interface.  The kdamond
-main loop then runs with all schemes deactivated.
-
-In that state, kdamond_apply_schemes() finds no scheme to apply and
-returns before it calls damos_walk_complete().  The walk request is
-neither completed nor cancelled, so damos_walk() waits until the
-watermarks activate a scheme again, possibly forever.
-
-For example, with a scheme that has the free_mem_rate metric, zero
-interval_us and a high watermark below the current free memory rate,
-writing update_schemes_tried_regions to the kdamond state file never
-returns and cannot be killed.  The writer holds damon_sysfs_lock, so all
-other DAMON sysfs writes including "off" fail with -EBUSY meanwhile.
-
-Cancel the walk request in kdamond_apply_schemes() when no scheme is
-activated, as kdamond_wait_activation() does for a non-zero interval.
-
-Link: https://patch.msgid.link/20261123150049.81317-3-sj@kernel.org
-Link: https://lore.kernel.org/20261121025626.75981-1-evanfengff@gmail.com
-Fixes: bf0eaba0ff9c ("mm/damon/core: implement damos_walk()")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: SJ Park <sj@kernel.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Cc: David Carlier <devnexen@gmail.com>
-Cc: <stable@vger.kernel.org> # 6.14.x
-
- mm/damon/core.c |   10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-[ sashal: Adjusted patch context to match the loop’s direct comparison for the next apply interval and its different local variables. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 074e99153594 ("dt-bindings: phy: cadence-torrent: Update Torrent PHY bindings for generic use")
+Cc: stable@vger.kernel.org
+Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- mm/damon/core.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index ac6a7e2d93474..3f3ef7a0c0b8b 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -2371,8 +2371,12 @@ static void kdamond_apply_schemes(struct damon_ctx *c)
- 	unsigned long sample_interval = c->attrs.sample_interval ?
- 		c->attrs.sample_interval : 1;
- 	bool has_schemes_to_apply = false;
-+	bool has_activated_schemes = false;
+diff --git a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
+index 9af39b33646a..827f76e5edba 100644
+--- a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
++++ b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
+@@ -129,7 +129,6 @@ patternProperties:
+       - resets
+       - "#phy-cells"
+       - cdns,phy-type
+-      - cdns,num-lanes
  
- 	damon_for_each_scheme(s, c) {
-+		if (s->wmarks.activated)
-+			has_activated_schemes = true;
-+
- 		if (c->passed_sample_intervals < s->next_apply_sis)
- 			continue;
+     additionalProperties: false
  
-@@ -2384,8 +2388,12 @@ static void kdamond_apply_schemes(struct damon_ctx *c)
- 		damos_adjust_quota(c, s);
- 	}
- 
--	if (!has_schemes_to_apply)
-+	if (!has_schemes_to_apply) {
-+		/* The walk cannot be completed while no scheme is activated */
-+		if (!has_activated_schemes)
-+			damos_walk_cancel(c);
- 		return;
-+	}
- 
- 	mutex_lock(&c->walk_control_lock);
- 	damon_for_each_target(t, c) {
+
 -- 
-2.53.0
+2.56.1
 
