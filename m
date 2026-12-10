@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942403;
-	b=fTOr56uw5bP2kV7ThI9MeJDVS63gXEajuzRbAyEhapq3W6z4TNXTXPKW4YUugBtDtEQT
-	 2WeSqsKcGgMmvjukAx002UlbLwnXXXVLmaFZ+RaGJznqnVjyX7iJf0j7ftIuimgKBPCn3
-	 g5iWjMU6F6rt39uhBEEsc8iJrnS5ZCYIOGUbWkIyUU1uK+U21Amy9TleVxNObpNmyNLbX
-	 Ox4wFcHW2PQOLSPdz9ACMnR5r2FX3A2+RrReBUbIaVLJs7c14Z7HZduq3iObjbepvlbfn
-	 mZuZChuiYBcMTwMCFklL9hi5tnCD8/D94Ibl03LOjB44bz4sOZL/SGQMFeVJWZw81DA==
+	t=1796942416;
+	b=UINsPOCzz0CIWQGxnTmKE5ANrJkfNssj6tT5fbdcJqNoZyDVP9NTTtA23k/pCm4/d/ep
+	 eaocSWog6Z1URC7xO3oPTqa5yZveYFDvgu5iNoQh+9F/YcCWN2hOL1Zg7+6TS4MSuB6yE
+	 Y8Z/h3zBgzfFecH1na/vYM4fDjWgoI4C6svzJNV40kK2/AeqWvnBYFE1TpaHNfx1lJkhn
+	 Mb3unxNHKqqzG96DcIpM0tmpxooPm4fMMz5BNEZQKgJAsTPJ4MjeTDDMJdH/qIYULq4NG
+	 cK/osBuL7TkARKh6CjLeMniSpDPYo1HRpesd1ieNuwsVMPbDYbjmHW0TrKmwS+KhyDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942403;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942416;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Pxu7UXJ9/8hw782ByKbTrdCnnuoNDQYZTvbrNMj3q2g=;
-	b=l79LARCABjJuAsB01jBCdH65boG6YgsyfwWXppYHBqCymml/B+/ubDiDT6fyePj3N0JZ
-	 x8wQZSs640iWiwWhsEgAVIQy4izXJ0GKOs1EmywlBQYj4BglanitkxK03pF31u0JXDI6d
-	 w6j3xh71yXL04HDotPI3A8u+xwvb3U+AaAdEIIP28l8mstfBGwJeIiJIyxrf53jihGAI9
-	 kNO1CcBT1nAja1WGJnF367mWq9wCEZXp887xxNP6VOT8jh9TWx4RvcIuWVE9aTJdrmc+e
-	 DDEAuzyLL2Hbhf7tMVnxZsvI7twp6Jm6XaEz/82o7FowheNDDpDBX+dU2s3XXwuZE0Q==
+	bh=Y0fpS1Oxuz7bHk+kdOQaAUw4aaFoeh1yjPAImhU28L4=;
+	b=123zHA3q1SS5gv02x0qr+cqk5XzRl+a6xlGqXRhz88K9bg0O6/OfTy/6rmZcX5b9x0AH
+	 L2y8inDEaALkw9u54XKKF4f2CCCXMlyastc1GONrsjDRRC/TmE7jpbQL6wuXd62q8WW2S
+	 rT0IE/uUxVlESaQgdQVSzxJ3CbTRLlbK7MpZVLtLd0LhXSfcZQRfu9jsTv1a9dhgmYOMu
+	 MwzdToa8vusqp+RH8sVde4bf5POcS/DRDD2Hub2LAZ8r9skC3nbY90qz2O2OL4jGV9lhN
+	 k+PlhJg4oM4WOqoLYJAv4WST5OFdVqELx+FAwPkMkbk2165EahCP/WLcju4IR1NPIvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ubp02jPq;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=R3sNjoE8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7668E606A31D;
-	Thu, 10 Dec 2026 22:40:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E61FA606A31A;
+	Thu, 10 Dec 2026 22:40:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ubp02jPq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FFA31F00936;
-	Thu, 10 Dec 2026 22:40:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=R3sNjoE8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF54A1F00A04;
+	Thu, 10 Dec 2026 22:40:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942403;
-	bh=Pxu7UXJ9/8hw782ByKbTrdCnnuoNDQYZTvbrNMj3q2g=;
+	d=linux-foundation.org; s=korg; t=1796942415;
+	bh=Y0fpS1Oxuz7bHk+kdOQaAUw4aaFoeh1yjPAImhU28L4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ubp02jPqdYfCSY1rhAbH19/sSG7yaqPGNAxs290aSU/t8ADCr+R6r94IUrn/N8qGY
-	 pTN5KWWzoAF/Xq3YDjH5u8AiJnHMVRgu6mOb0r8VSz1y183G9huUVNuHpzKXuLTxi7
-	 JU7ZtVZQggqhrklPMi/D6ifQKhOB4+qAletK/K+A=
-Date: Thu, 10 Dec 2026 14:40:02 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
-	stable@vger.kernel.org,shivankg@amd.com,pfalcato@suse.de,ljs@kernel.org,
-	liam@infradead.org,jannh@google.com,david@kernel.org,andreas@gaisler.com,
-	akpm@linux-foundation.org,stian@itx.no
+	b=R3sNjoE8gQ5lcKuOOb7vzNgXp46X5pbqFn7d67OacEw65+GlXA8yGs35V6PwQPT9U
+	 OlXSrZqae85T0SOhbkaBFm6yq30yGlTgjSWkbi1rHT4o6M2h61GtNRTzMz/Um3lfsv
+	 WoBPlJBt1h8zK3k6hxKB8RSNIQ00wXfZUzPy437s=
+Date: Thu, 10 Dec 2026 14:40:15 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,osalvador@suse.de,
+	muchun.song@linux.dev,fvdl@google.com,david@kernel.org,azpijr@gmail.com,
+	zhengqi.arch@bytedance.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261013152106.1834364-1-stian@itx.no>
-References: <20261013152106.1834364-1-stian@itx.no>
-Subject: [merged mm-stable] fs-proc-task_mmu-fix-lost-maps-entries-above-263.patch removed from -mm tree
-Message-Id: <20261210224003.3FFA31F00936@smtp.kernel.org>
+In-Reply-To: <20261122065527.33123-1-qi.zheng@linux.dev>
+References: <20261122065527.33123-1-qi.zheng@linux.dev>
+Subject: [merged mm-stable] mm-hugetlb-allocate-larger-early-cma-pages-first.patch removed from -mm tree
+Message-Id: <20261210224015.AF54A1F00A04@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,82 +56,111 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: fs/proc/task_mmu: fix lost maps entries above 2^63
+     Subject: mm: hugetlb: allocate larger early CMA pages first
 has been removed from the -mm tree.  Its filename was
-     fs-proc-task_mmu-fix-lost-maps-entries-above-263.patch
+     mm-hugetlb-allocate-larger-early-cma-pages-first.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Stian Halseth <stian@itx.no>
-Subject: fs/proc/task_mmu: fix lost maps entries above 2^63
-Date: Tue, 13 Oct 2026 17:21:06 +0200
+From: Qi Zheng <zhengqi.arch@bytedance.com>
+Subject: mm: hugetlb: allocate larger early CMA pages first
+Date: Sun, 22 Nov 2026 14:55:26 +0800
 
-When a read of /proc/pid/{maps,smaps,numa_maps} resumes, m_start() rewinds
-*ppos to priv->last_pos so that the vma which did not fit into the
-previous buffer is shown again.
+With hugetlb_cma_only=1, early HugeTLB CMA allocations follow hstate
+registration order, which can depend on the order of hugepagesz= and
+default_hugepagesz= parameters.  cma_reserve_early() advances early_pfn by
+the requested size without aligning the start of each allocation.
 
-The last_addr > 0 test is intended to exclude the start of the file and
-SENTINEL_VMA_GATE, but last_addr is a signed loff_t holding a vm_end.
+On arm64 with 4 KiB base pages, 32 MiB and 1 GiB pages share a CMA pool
+aligned to 1 GiB.  In a 2 GiB CMA range starting at 4 GiB, allocating a 32
+MiB page followed by a 1 GiB page places the latter at 4 GiB + 32 MiB,
+violating its required 1 GiB physical alignment.
 
-On sparc64, shared libraries, anonymous memory and the stack can be mapped
-above 0x8000000000000000.  The rewind then does not happen and a VMA entry
-is lost at a read() boundary.  Tests found missing entries in
-/proc/pid/{maps,smaps,numa_maps} at many read sizes.  The proc-maps-race
-selftest failed four of its six tests.  Python's sys.remote_exec()
-intermittently fails when it misses the libpython data mapping in maps.
+Simply rounding early_pfn up before the 1 GiB allocation would leave a 992
+MiB gap and advance the cursor to 6 GiB.  cma_activate_area() marks the
+entire prefix below early_pfn as allocated and only frees pageblocks after
+it.  The gap would remain reserved with its bitmap bits set, and releasing
+the two HugeTLB folios would not reclaim it, permanently losing 992 MiB of
+usable CMA capacity.  An alignment-only fix would therefore also need to
+track and reclaim such gaps.
 
-Skip the rewind only for 0 and the two sentinels instead, with an
-addr_is_sentinel() helper.
+The same alignment issue can affect non-LPAR PowerPC64 hash MMU systems
+supporting 16 MiB and 16 GiB pages, with 64 KiB base pages and
+CONFIG_ARCH_FORCE_MAX_ORDER=7.  The 16 MiB size then has order 8 and is
+also gigantic, sharing the 16 GiB-aligned CMA pool.
 
-[akpm@linux-foundation.org: changelog edits, per Lorenzo]
-  Link: https://lore.kernel.org/as5M1BSWcPDHjEWt@gremlin
-Link: https://patch.msgid.link/20261013152106.1834364-1-stian@itx.no
-Fixes: 5631da56c9a8 ("fs/proc/task_mmu: read proc/pid/maps under per-vma lock")
-Signed-off-by: Stian Halseth <stian@itx.no>
+Allocate early CMA hstates in descending order.  Each range starts aligned
+to the largest supported size, so this preserves alignment for subsequent
+smaller allocations without creating gaps.
+
+Link: https://patch.msgid.link/20261122065527.33123-1-qi.zheng@linux.dev
+Fixes: d2d786714080 ("mm/hugetlb: enable bootmem allocation from CMA areas")
+Signed-off-by: Qi Zheng <zhengqi.arch@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://github.com/sparclinux/issues/issues/111
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Andreas Larsson <andreas@gaisler.com>
-Cc: "Garg, Shivank" <shivankg@amd.com>
+Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Frank van der Linden <fvdl@google.com>
 Cc: <stable@vger.kernel.org>
 
- fs/proc/task_mmu.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ mm/hugetlb.c |   29 ++++++++++++++++++++++++++++-
+ 1 file changed, 28 insertions(+), 1 deletion(-)
 
---- a/fs/proc/task_mmu.c~fs-proc-task_mmu-fix-lost-maps-entries-above-263
-+++ a/fs/proc/task_mmu.c
-@@ -32,6 +32,11 @@
- #define SENTINEL_VMA_END	-1
- #define SENTINEL_VMA_GATE	-2
+--- a/mm/hugetlb.c~mm-hugetlb-allocate-larger-early-cma-pages-first
++++ a/mm/hugetlb.c
+@@ -4669,8 +4669,25 @@ void __init hugetlb_bootmem_set_nodes(vo
+ 		node_set(nid, hugetlb_bootmem_nodes);
+ }
  
-+static bool addr_is_sentinel(loff_t addr)
++/* Return the largest early-CMA hstate below the given order. */
++static struct hstate *__init hugetlb_next_early_cma_hstate(unsigned int order)
 +{
-+	return addr == SENTINEL_VMA_END || addr == SENTINEL_VMA_GATE;
++	struct hstate *h, *next = NULL;
++
++	for_each_hstate(h) {
++		if (!hugetlb_early_cma(h) || huge_page_order(h) >= order)
++			continue;
++
++		if (!next || huge_page_order(h) > huge_page_order(next))
++			next = h;
++	}
++
++	return next;
 +}
 +
- #define SEQ_PUT_DEC(str, val) \
- 		seq_put_decimal_ull_width(m, str, (val) << (PAGE_SHIFT-10), 8)
- void task_mem(struct seq_file *m, struct mm_struct *mm)
-@@ -264,7 +269,7 @@ static void *m_start(struct seq_file *m,
- 	 * Reset current position if last_addr was set before
- 	 * and it's not a sentinel.
- 	 */
--	if (last_addr > 0)
-+	if (last_addr && !addr_is_sentinel(last_addr))
- 		*ppos = last_addr = priv->last_pos;
- 	vma_rcu_iter_init(&priv->rvmi, mm, &priv->iter, (unsigned long)last_addr);
- 	hold_task_mempolicy(priv);
+ void __init hugetlb_bootmem_alloc(void)
+ {
++	unsigned int order;
+ 	struct hstate *h;
+ 	int i;
+ 
+@@ -4684,9 +4701,19 @@ void __init hugetlb_bootmem_alloc(void)
+ 	for_each_hstate(h) {
+ 		h->next_nid_to_alloc = first_online_node;
+ 
+-		if (hstate_is_gigantic(h))
++		if (hstate_is_gigantic(h) && !hugetlb_early_cma(h))
+ 			hugetlb_hstate_alloc_pages(h);
+ 	}
++
++	/*
++	 * CMA ranges are aligned to the largest supported size. Allocate larger
++	 * sizes first to keep the early reservation cursor aligned without gaps.
++	 */
++	order = MAX_FOLIO_ORDER + 1;
++	while ((h = hugetlb_next_early_cma_hstate(order))) {
++		hugetlb_hstate_alloc_pages(h);
++		order = huge_page_order(h);
++	}
+ }
+ 
+ /*
 _
 
-Patches currently in -mm which might be from stian@itx.no are
+Patches currently in -mm which might be from zhengqi.arch@bytedance.com are
 
 
