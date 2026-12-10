@@ -1,59 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912384;
-	b=swE1lAPnuvjvd7fJlI7HbW8UExYLGYuxgkrAyaBBcmLyX9/QjsImEgkBq+fOamXS3/1l
-	 ohekSyWTkPq6zLCWLQ7DOOmMuUnu162GYURmMTHLO9pE7+Ujz+O3BdK4ABOBH+PxROUzR
-	 tIo0bTpyww1kLoXQhyDv3Boa9nkbjKFflGjG/IgxNVfT6IlhxVcK3qzCDovRpvYggjJs6
-	 DKt1ZKJgK9x0VziD5K3mA7nZHDxdiZnYU64wJK626sjI9YcousQsbc54n0YHgOfmGlFFw
-	 1NYAIk9pjdjr6JQsW/MiJT9c+A2FhNtQ2Rx24jAzZQZw3lTjAjm8BJFPstrvcvnQ2wA==
+	t=1796912385;
+	b=WVqeSKvhj+SP1ubKZV1XomBo3Nqc+jm2uDEsczls1NWJQJ7aMrSbXtVsi2Wu6x4+azqQ
+	 J6B+nwsLFCShlTve/hX/8dzFlqMFPFFUBGrLELaPYh3QhNLLb8e0jDDxXHk3Qxr8FYSod
+	 /jDlhOdx1zW8QNxYnpwroI29uZqorAwxfX5FlAWORyiLrODhfZ/qH8zBdFkn57yhKtBWB
+	 kUw4kenPJ/fD0zZ7Z924LpbvKHbXJqEbp8zYlq0QTx3or8VJzF5y0J7+3lPn7uqjazaDl
+	 efyO3jLmLg7YbqCqHP4Ijb3rBKVZqPoCAsJwRiMUk5iPQ2xIJemZDYlkt7y/Xp7Or/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912384;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=JX+whJ8Iy+obt38/up8oFUEHcp2MQQlnbLtA46AqaXw=;
-	b=GXW8dNo56K01tV+NeZ0CEPee3HhUJnEReoeB5Ndv31N5CAfbrzOxcbXxpTcdxqaUH08m
-	 N4Rln2/ahimSC+MlEgdjIIhOUHBXEE3fNhvw2hScaXmZ6nQSKCz35KYV8pnUohqguCll5
-	 xnXehxbgEpyrzxwWp0LDseIgGiHeEgKJ+5dc87GUjrMe0Y4ug4wyIH1o4aks73zyxxcMi
-	 gyueIqpCy8qWZHwmEGvOsv7i4hscXCUdjXOcyH7COjZHlUK8Y3oupdpj16x8X6JaxIO2/
-	 z6AnPi+wFGa4l5DzRBdrH4EMc5t047QKlvoXp2I3vRCln8QLshHYEBaUZTNeZQDTkeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912385;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=CuRCvcso8br2TgPGIaaS0CidNrQIKOlWmIzyrA6Hmi0=;
+	b=vH8Qy/037aRWPS6KGl1PhZkGBVQ6r71cQhWRDNnV0hfwk28b0eQQ0cB0yVS1TIhO3lTk
+	 jIDEeOApvWQONgWT+lmKSV8ilopTbv8qsBtAKdSjN3N+IZXlyJyDpTrNBCbK1jPB4WRem
+	 LHi+Z25Tcdv6BjjCeH/1+crGCOL57X5e1ghdHdpl70wQtXj6ho4FmYMW+32SDeWpJnXCT
+	 6Ve+2n3AcDYDCVZNO5N+SbWT3jmVdjoGZhVtbjYPhhR6rh6ycNFIO/Urb0625BI9njia9
+	 ROGJCVyOVPS4vFX8vbB7Esw+93VKG1l5hybJD3TS6FbUYk5w/FycdvnbXF80PpXd92w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WUwyUDxX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lm8jn+k1;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3229606A325;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 876D9606A31D;
 	Thu, 10 Dec 2026 14:19:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 876D9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WUwyUDxX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24D781F0092B;
-	Thu, 10 Dec 2026 14:19:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912384;
-	bh=JX+whJ8Iy+obt38/up8oFUEHcp2MQQlnbLtA46AqaXw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WUwyUDxXNPNba4kkXfQv1bBZaNq0i8qRU/KrY6R3ewfnIB5HgfQwZiVJ9y4l7EZPS
-	 E0XpSv7dkO3hSiv9ZVrQLU9GYSQUPNQahI3fxTw24+XmLM0NLQ2DE8ZuuEAP3hUclw
-	 H3yDmz4PzeiR/RYtHedkYsXoJT0pFbYVQ3+DTAeI=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Haoxiang Li <haoxiang_li2024@163.com>,
-	CK Hu <ck.hu@mediatek.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 295/588] drm/mediatek: mtk_hdmi_common: Fix clock reference leaks
-Date: Thu, 10 Dec 2026 14:36:07 +0100
-Message-ID: <20261210134039.634139235@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
-References: <20261210134031.977578958@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lm8jn+k1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796912384; x=1828448384;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=CuRCvcso8br2TgPGIaaS0CidNrQIKOlWmIzyrA6Hmi0=;
+  b=lm8jn+k1FDch+BwvZKaKAk+XRU3EXolGWkDR2xE9JD+gyjniNZxXO4fN
+   pipp6xzkaiSNn23uKd+1klfwec48Xt7hv2aqNpGJbkAeWwMjluNKgIobz
+   EYyQBqlhZ2Dj1l65YBclBEDR4MrZTFk1VRhN/divH+P/BpLE5yv7itS+6
+   k3eh8OAzzqINsvcabja1xvrjCdM7sM1nShG90KWAkEETQHsCwW0tss+E1
+   IM9xLU6MRKSBQTlSqwxMJILHDjwr0lcAaDDOlILjyayyHpBqvakW9HbNn
+   PEhrNikF2eVOE7Kc9Lz+yzYWTE+OChJ7kNnjwrU399/meUXmAu++N3xJA
+   g==;
+X-CSE-ConnectionGUID: FpU+vohgSRSrUOHCqAN0xQ==
+X-CSE-MsgGUID: qcEi+QmCQm+3hJDo/Hxy6g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5890181"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5890181"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:19:44 -0800
+X-CSE-ConnectionGUID: xYYaIEd5SVWTaVWgYrcAsA==
+X-CSE-MsgGUID: +mlBKVrURsqEjFFo2K5dfg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="16199501"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:19:42 -0800
+Date: Thu, 10 Dec 2026 16:19:39 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Chi-Wen Weng <cwweng.linux@gmail.com>
+Cc: jic23@kernel.org, andy@kernel.org, dlechner@baylibre.com,
+	nuno.sa@analog.com, benato.denis96@gmail.com,
+	linux-iio@vger.kernel.org, cwweng@nuvoton.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] iio: trigger: Initialize pollfunc IRQ to zero
+Message-ID: <axq0-7QHohh3rn4u@ashevche-desk.local>
+References: <20261210114936.2437932-1-cwweng.linux@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,67 +80,37 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210114936.2437932-1-cwweng.linux@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+On Thu, Dec 10, 2026 at 07:49:36PM +0800, Chi-Wen Weng wrote:
+> 
+> The suspend and resume triggering helpers check whether pf->irq
+> is positive before operating on the associated IRQ.
+> 
+> However, iio_alloc_pollfunc() leaves pf->irq uninitialized until
+> the pollfunc is first attached to a trigger. Calling these helpers
+> before the first attachment may therefore operate on an invalid
+> or unrelated IRQ.
+> 
+> Initialize pf->irq to zero when allocating the pollfunc,
+> consistent with the normal detach path.
+> 
+> Fixes: 2837efdc7cef ("iio: trigger: allow devices to suspend/resume theirs associated trigger")
+> Link: https://lore.kernel.org/all/20261129001728.41b338e1@jic23-hlaptop/
+> Cc: stable@vger.kernel.org
 
-------------------
+> 
 
-From: Haoxiang Li <haoxiang_li2024@163.com>
+No blank line in tag block.
 
-[ Upstream commit 0743a8f035c5c4a043712d1e0e34776e7e41bc71 ]
+> Signed-off-by: Chi-Wen Weng <cwweng@nuvoton.com>
 
-mtk_hdmi_get_all_clk() acquires clock references using
-of_clk_get_by_name(), but these references are never released.
-They leak when a later clock lookup or subsequent probe step
-fails, as well as on driver unbind.
-
-Use devm_clk_get() to automatically release each successfully acquired
-clock reference on probe failure or driver unbind. Remove the now
-unused device-node parameter from mtk_hdmi_get_all_clk() and update
-its caller.
-
-Fixes: 8f83f26891e1 ("drm/mediatek: Add HDMI support")
-Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261119031734.2797802-1-haoxiang_li2024@163.com/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/gpu/drm/mediatek/mtk_hdmi_common.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi_common.c b/drivers/gpu/drm/mediatek/mtk_hdmi_common.c
-index 8529de953ec7b..c41b347def5f9 100644
---- a/drivers/gpu/drm/mediatek/mtk_hdmi_common.c
-+++ b/drivers/gpu/drm/mediatek/mtk_hdmi_common.c
-@@ -199,13 +199,13 @@ void mtk_hdmi_audio_set_plugged_cb(struct mtk_hdmi *hdmi, hdmi_codec_plugged_cb
- }
- EXPORT_SYMBOL_NS_GPL(mtk_hdmi_audio_set_plugged_cb, "DRM_MTK_HDMI");
- 
--static int mtk_hdmi_get_all_clk(struct mtk_hdmi *hdmi, struct device_node *np,
-+static int mtk_hdmi_get_all_clk(struct mtk_hdmi *hdmi,
- 				const char * const *clock_names, size_t num_clocks)
- {
- 	int i;
- 
- 	for (i = 0; i < num_clocks; i++) {
--		hdmi->clk[i] = of_clk_get_by_name(np, clock_names[i]);
-+		hdmi->clk[i] = devm_clk_get(hdmi->dev, clock_names[i]);
- 
- 		if (IS_ERR(hdmi->clk[i]))
- 			return PTR_ERR(hdmi->clk[i]);
-@@ -299,7 +299,7 @@ static int mtk_hdmi_dt_parse_pdata(struct mtk_hdmi *hdmi, struct platform_device
- 	struct device_node *remote, *i2c_np;
- 	int ret;
- 
--	ret = mtk_hdmi_get_all_clk(hdmi, np, clk_names, num_clocks);
-+	ret = mtk_hdmi_get_all_clk(hdmi, clk_names, num_clocks);
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to get clocks\n");
- 
 -- 
-2.53.0
-
+With Best Regards,
+Andy Shevchenko
 
 
