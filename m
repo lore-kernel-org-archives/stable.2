@@ -1,57 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920938;
-	b=fv8Vki/IjYWzEuX3vRry95avwVfj61sY8Swa6rhz6q+iYJXTVgoEX6Q7cLdeDObGGJAG
-	 pwmdvguRh6ylWACA4qnP7SwtpF6r+hMjiaTkKw2h5PQEyZsVOfV3lwwlNCmuLAN82do6O
-	 G9LTtoJConnXQcMhgLJbCefmvDC0zfC+bSz1aW8g71hPsc2dgtn6LZB80apjhs8qSf0xb
-	 g8sviVg+PBjNIjvKJpPSUUruC4Sb/Rw/UkBHyjW9KZ61VzXYzYZTVDRAKXBh5Y9fzl+s+
-	 L63AwQQJJCZW0y+/jee5T/9jAt5VCI3Wos2YXJBwyxgB0HyVaM9Pa1lAzWGiH6MXMmQ==
+	t=1796920985;
+	b=iZy6TtqSRG/7GEZgcDKWTelskVXyyzbcAOqIOqUVbaGusypPsjSqqzl0SUCUbP5SFWbE
+	 WSr7hTBuS+ckKgoV+rOk/8K5L0vnC2kBwCRrstY/CIVszcd7wXnj8ZZ8fEpBp85Tng98D
+	 BIavy1AM1EvP+PCy2fH+NtcWXbICbdGp8dzmZvEpIYkHg8F6JdHoL2BmPDaxO2jm3pxqM
+	 Sn3kNYlNZMhQE2gaPEmTrp/C+IHEzMsmBiXupYBGbB2dCbaQi8d1nBomxwIcmiSuGDvxu
+	 FWsTEXCF4lT74HS+KzOXWHpSYw4gIHCHEwsPL+jZfkdTvXgTTtmAM/1bpW3feFo+i4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920938;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=IK202/ukQV0j9qKDKwlAoHRuDrusHBAx3lTvdgK3RKY=;
-	b=ycPiGyWfOrMJg9QzlfHq1uog2SlShVnzQRMoBhrNm8gbH1EyAajNwX3DcusdsqG9jBcU
-	 uf2g3YnNfGUFnXg7KZX3ojY/tH8ZrGcZV9oOdAkrDU68ATudJQeo3ucRHf7zlaLKIDPEF
-	 vShAzrrFA6cY5vcQy1etXk7860FbzXIvf010zn8zf5lBKvOwTbFKcosSBXLoHRvHkbQG/
-	 qQtsEft0QtB3D8WFz781dinLz3X4U9sZOmGIwzO1ra9Apri4a0s2BwtjnV+oRqL12eI4U
-	 1UeQaD3Y4yiLBwhyb5qkoHstXsVONkriKD9fHsJE5/QsYEss+hZy/l3LprJ46Gf0z6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920985;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=TbO9Fp+KsZ/fE7ub9eSTNtkeN3yOYZ5JEc1LT+gJDLk=;
+	b=uyS1MPwapzs3NAkvo4DB9YtrFSC4TyCN5+2WCRYLfmFf6bpWrnQkwYaCC6rc0lGUV2qE
+	 dII/PmM2lSep5wbnDZPNA64LUBfLZ1/uccaMhvDIr8se1Ykb2MguqCH/E1KvBSoyctE2c
+	 csjUAH8K++Y6pUM5EGinvEfroEuBygW1x/bUOHK/SGfYGvje9h7OMBMtD/9SgKdVxmuL+
+	 oVNTYYQnI+upq7HlelXEiIAaH2dAp6pU0zp6CiEQ5z8hihyYD3EN3pnW5CIol54hyDA5h
+	 2rLgMSsknRDtaIJnDdupO1kyT8qRFHzYClGyAVCLrfa75ppgdtotplPMMHorLgXKjqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cr536Tgm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gouu0EDa;
+	arc=none smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A7E606A331
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:42:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B77606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:43:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9B77606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cr536Tgm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FB561F0092B;
-	Thu, 10 Dec 2026 16:42:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920937;
-	bh=IK202/ukQV0j9qKDKwlAoHRuDrusHBAx3lTvdgK3RKY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cr536TgmX2MClZ2s0rfPljytJX+RKBN3R2SPuc7byQr9ZynLPza/7YWd5CwRAl7Z2
-	 S+oxkTcF/sB2buqwXj1SnI/3pojoIbHcBjrJycBlzzSg04gmSwC7dqg893kDt/PtzE
-	 pXH5UkMFh2OI9VBrRG0ldstD9QlaaG+T0tO00fhz4nGNuXk4Ce4vQXPjj6QT+fqOv3
-	 ymQ7od6iq1s5bSje4mAf4LiA0g495pGDiseDbWU8t9rC06swUP/jOgVBjSMbgpgRrE
-	 aoYmfjWeS4o5DSEZcC77gGOkOjVFFhWB9uptHQK6Nv0K+ooF0BD7Jn45fqwy9+ENiu
-	 EcLau2iTnNvXw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Dominik Maier <dmnk@google.com>,
-	Kalpan Jani <kalpan.jani@mpiricsoftware.com>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] mptcp: gate diag sequence counters on CAP_NET_ADMIN
-Date: Thu, 10 Dec 2026 11:42:15 -0500
-Message-ID: <20261210164129.3838794-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121001-skipper-baffle-e522@gregkh>
-References: <2026121001-skipper-baffle-e522@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gouu0EDa
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67c24619b19so2150700d50.2
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:43:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796920984; x=1797525784; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TbO9Fp+KsZ/fE7ub9eSTNtkeN3yOYZ5JEc1LT+gJDLk=;
+        b=gouu0EDapSYl7/JhmoewcOerCV6pju0jGs2oUL3gX6yykUiZZ8o1IN49DO1EbgERTB
+         nHOxkM2tppVpUUq/AKVbrV6eVvct4Ex/pRo5f3Viyj4SoCEbR4imaNFuuW0gzivbSli7
+         EBde701hLZL9ZhcRZNXXCsgYjalVasZvrKgALu3i3ScZE8NFmVJS80YDAIzsRhCd9c3F
+         Wlc06aKz3Qp3FhShJY469DXz4SBY43QCTKX0MZqk8AQ2HPLkBgX/9E//bwqPM+sUDZxH
+         3TTNgS+LYv+BhO9qb6109mS+dMwc1rn+B457HKgIWBe/RgZNVCV4OLejlqInKDpa8Fdm
+         xGpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796920984; x=1797525784;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TbO9Fp+KsZ/fE7ub9eSTNtkeN3yOYZ5JEc1LT+gJDLk=;
+        b=0/i96v0612XJk5nouN77hjdontMdC4kNUY044dshZi8Y7nwKDTpZ/O0pofEoqz3H0k
+         0KXkT/KX5BtqQNdHloLVV0sMO5oyfGYBq0QhbYANpr+6u5cTChwMCqQbRqXxACF5EsJE
+         W7qVhHu91aS13QiLSDo5lqhMPKxwsuzFAsZdpFih2E7PEzHNeu/FbUc0HwdcSf63FMzD
+         gXtMu2Kju6dQGsrwZCiSTNahFEsC1nOCUY9xp9AN8w7CKCnEizeNV58xhkhZFkF/5lRY
+         DLrqP9fNYCHcKvYnkXZjCNcyEi/PswIWAnhgOrhZFudyOpT3Jk4iQdqclIE4kFRy6QRL
+         Sz1A==
+X-Gm-Message-State: APuU4Z9M7cEtSC5Zi1HIQ0FAwTyGkk2d1nKNm0dGOrKAwT6DcvxJhNOh
+	KmzigA4x11EiKX+pSrcd/yuoPQdMBCzrCWULU3+jGzRQhStPIQvVk/uRrt6BtERF
+X-Gm-Gg: AZFdTZeqtyduX3hx/PtW6jzxws3Pk1Ofg5iSI5826mxuZQZSeks3TtDhi/7hSpi5VgR
+	ZiD+x+dMsAD04uW0xJZslK9K4UEJWLUS00sw9y5dLY+d6v597OSV48IWz6DzLjXIBr7dzuwkIEZ
+	lEzovaUuX/zWhxBSKp/2eDFaLOcP2tHModHF4hVb7pn4ufUodoAWztZmSNP/pn/LB63J5jm8BAz
+	ZSsbDX1XRXWLfPDTwMkt17MCsvLTHUtnYr4jr1V9n6lWTckXMqJ4T9VNNzwDSrgd6X1S+XaC3d/
+	1Lkn0BDjVM6Lmz0AJbiAlWPgFlcroyLZRHxd7h8D+3Ws8mqhJTD2s0xy8xnrkXtl0z6JNTfbHDE
+	VYWexhxFXZSH6Uan/WtVilU3VjpmkzLl63UWwYraivNzGyX5JlhbQMsRwqjffndpBw9i0ma3hJW
+	1LT3oaIZxIrW8VLiWYY2hGasHgoNRO0xcdhQY2P2cxGZtSSYF5GXFw8Qy1i0Wda4esmYVj4J2lx
+	lY8ogfuzYx3X0ik2xVeeqLoIriRESxB0UOlpMvgCdns0zkvj22e9kfKGn5LsWTmnavsk03p67R9
+	TeEdWv1ihWNJ4LYMAyr6dvIyacuD51VRSfWs/9Qhhws+Pt8P3IFSmyY4e5Km
+X-Received: by 2002:a05:690e:11c8:b0:67d:ae91:a650 with SMTP id 956f58d0204a3-6802da9b0cemr3536328d50.35.1796920983687;
+        Thu, 10 Dec 2026 08:43:03 -0800 (PST)
+Received: from archlinux ([186.121.34.179])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cb13cb2sm3183236d50.21.2026.12.10.08.43.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:43:03 -0800 (PST)
+From: Simon Gomez Arango <simongomezarango123@gmail.com>
+To: simongomezarango123@gmail.com
+Cc: stable@vger.kernel.org
+Subject: [PATCH] Bluetooth: btusb: Set HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN for Intel 3168
+Date: Thu, 10 Dec 2026 11:42:40 -0500
+Message-ID: <20261210164240.10897-1-simongomezarango123@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,99 +93,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Dominik Maier <dmnk@google.com>
+The Intel Wireless-AC 3168 (8087:0aa7, Legacy ROM 2.x revision 5.0
+build 25 week 20 2015) advertises HCI_Enhanced_Setup_Synchronous_Connection
+in its supported commands, but rejects every invocation with "Invalid HCI
+Command Parameters" (0x12). This happens for both CVSD and transparent
+(mSBC) air modes, so no SCO/eSCO link can be established and HSP/HFP
+headset microphones are unusable. Userspace (PipeWire) sees EINVAL on
+the SCO socket:
 
-[ Upstream commit 7ed616970b652ae76d99a01b468588e491021648 ]
+  < HCI Command: Enhanced Setup Synch.. (0x01|0x003d) plen 59
+          Handle: 256
+          Transmit bandwidth: 8000
+          Receive bandwidth: 8000
+          Transmit Coding Format:
+            Codec: CVSD (0x02)
+          ...
+          Input Data Path: HCI
+          Output Data Path: HCI
+          Input Transport Unit Size: 0
+          Output Transport Unit Size: 0
+          Max latency: 10
+          Packet type: 0x0380
+          Retransmission effort: Optimize for power consumption (0x01)
+  > HCI Event: Command Status (0x0f) plen 4
+        Enhanced Setup Synchronous Connection (0x01|0x003d) ncmd 1
+          Status: Invalid HCI Command Parameters (0x12)
 
-In net/mptcp/diag.c, subflow_get_info() restricts MPTCP sequence-related
-subflow attributes (rel_write_seq, map_seq, map_subflow_seq, ssn_offset)
-to callers holding CAP_NET_ADMIN in the network namespace.
+The same failure occurs with the transparent coding format used for
+mSBC. The transport unit sizes are already 0 here, so commit
+3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for
+HCI data path") does not help this controller.
 
-However, mptcp_diag_get_info() unconditionally exports mptcpi_write_seq,
-mptcpi_snd_una, and mptcpi_rcv_nxt via INET_DIAG_INFO because
-.idiag_get_info does not receive the caller's net_admin status. Any
-unprivileged local user can therefore dump or query cross-UID MPTCP
-sockets by token via SOCK_DIAG_BY_FAMILY and read live 64-bit MPTCP Data
-Sequence Numbers.
+The same headset works with this adapter on Windows, and with the legacy
+HCI_Setup_Synchronous_Connection command on Linux. Set
+HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN for this device, as is already
+done for QCA and MediaTek controllers, so the core falls back to the
+legacy command.
 
-Emit INET_DIAG_INFO from an .idiag_get_aux callback in mptcp_diag (which
-already receives net_admin from inet_sk_diag_fill(), while msk never
-sets icsk_ca_ops so netlink attribute ordering is unchanged) and zero
-mptcpi_write_seq, mptcpi_snd_una, and mptcpi_rcv_nxt when !net_admin.
-getsockopt(SOL_MPTCP, MPTCP_INFO) for the socket owner and token-based
-lookup in mptcp_diag_dump_one() remain unchanged.
+Tested on 6.18.67 with a Soundcore Life Q30 headset: with the quirk
+set, both the CVSD and mSBC HFP profiles establish SCO and capture audio
+from the headset microphone.
 
-This issue was discovered with an AI-assisted code review tool (ARTIST)
-and reproduced in QEMU/KVM on an unmodified v7.4-rc3 kernel without
-kernel modifications or error injection.
+The failure was diagnosed (btmon trace above) and this patch drafted with
+the help of an AI coding assistant (Claude, claude-opus-5-5). I reviewed
+the change and tested the result on my hardware.
 
-Fixes: ac3b45f60954 ("mptcp: add MPTCP socket diag interface")
+Fixes: b2af264ad3af ("Bluetooth: Add support for HCI_Enhanced_Setup_Synchronous_Connection command")
 Cc: stable@vger.kernel.org
-Signed-off-by: Dominik Maier <dmnk@google.com>
-Tested-by: Kalpan Jani <kalpan.jani@mpiricsoftware.com>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261119192159.2646113-1-dmnk@google.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Omitted the backlog_len access change because idiag_rqueue uses only sk_rmem_alloc_get(sk). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Simon Gomez Arango <simongomezarango123@gmail.com>
 ---
- net/mptcp/mptcp_diag.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
 
-diff --git a/net/mptcp/mptcp_diag.c b/net/mptcp/mptcp_diag.c
-index 8df1bdb647e29..8956f2d7a0b3c 100644
---- a/net/mptcp/mptcp_diag.c
-+++ b/net/mptcp/mptcp_diag.c
-@@ -201,7 +201,6 @@ static void mptcp_diag_get_info(struct sock *sk, struct inet_diag_msg *r,
- 				void *_info)
- {
- 	struct mptcp_sock *msk = mptcp_sk(sk);
--	struct mptcp_info *info = _info;
+Notes:
+    Testing note: the identical quirk was tested as an out-of-tree btusb build on
+    6.18.67 (Arch linux-lts), where it fixes SCO for both CVSD and mSBC. This
+    exact patch against bluetooth-next has not been build-tested locally; it
+    only touches the Intel quirks table and probe flags in btusb_main.c.
+
+ drivers/bluetooth/btusb_main.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index c18844e..1747ee3 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -70,6 +70,7 @@ static struct usb_driver btusb_driver;
+ #define BTUSB_INTEL_NO_WBS_SUPPORT	BIT(26)
+ #define BTUSB_ACTIONS_SEMI		BIT(27)
+ #define BTUSB_BARROT			BIT(28)
++#define BTUSB_INTEL_BROKEN_ENH_SCO	BIT(29)
+ #define BTUSB_QUALCOMM			BIT(30)
  
- 	r->idiag_rqueue = sk_rmem_alloc_get(sk);
- 	r->idiag_wqueue = sk_wmem_alloc_get(sk);
-@@ -217,19 +216,38 @@ static void mptcp_diag_get_info(struct sock *sk, struct inet_diag_msg *r,
- 			r->idiag_wqueue = READ_ONCE(lsk->sk_max_ack_backlog);
- 		}
- 	}
-+}
+ static const struct usb_device_id btusb_table[] = {
+@@ -530,7 +531,8 @@ static const struct usb_device_id quirks_table[] = {
+ 						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED },
+ 	{ USB_DEVICE(0x8087, 0x0a2b), .driver_info = BTUSB_INTEL_COMBINED },
+ 	{ USB_DEVICE(0x8087, 0x0aa7), .driver_info = BTUSB_INTEL_COMBINED |
+-						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED },
++						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED |
++						     BTUSB_INTEL_BROKEN_ENH_SCO },
+ 	{ USB_DEVICE(0x8087, 0x0aaa), .driver_info = BTUSB_INTEL_COMBINED },
  
--	if (!info)
--		return;
-+static int mptcp_diag_get_aux(struct sock *sk, bool net_admin,
-+			      struct sk_buff *skb)
-+{
-+	struct mptcp_sock *msk = mptcp_sk(sk);
-+	struct mptcp_info *info;
-+	struct nlattr *attr;
+ 	/* Other Intel Bluetooth devices */
+@@ -4628,6 +4630,10 @@ static int btusb_probe(struct usb_interface *intf,
  
-+	attr = nla_reserve_64bit(skb, INET_DIAG_INFO,
-+				 sizeof(struct mptcp_info), INET_DIAG_PAD);
-+	if (!attr)
-+		return -EMSGSIZE;
+ 		if (id->driver_info & BTUSB_INTEL_BROKEN_SHUTDOWN_LED)
+ 			btintel_set_flag(hdev, INTEL_BROKEN_SHUTDOWN_LED);
 +
-+	info = nla_data(attr);
- 	mptcp_diag_fill_info(msk, info);
-+	/* Only export seq related counters to user with CAP_NET_ADMIN */
-+	if (!net_admin) {
-+		info->mptcpi_write_seq = 0;
-+		info->mptcpi_snd_una = 0;
-+		info->mptcpi_rcv_nxt = 0;
-+	}
-+	return 0;
- }
++		if (id->driver_info & BTUSB_INTEL_BROKEN_ENH_SCO)
++			hci_set_quirk(hdev,
++				      HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN);
+ 	}
  
- static const struct inet_diag_handler mptcp_diag_handler = {
- 	.dump		 = mptcp_diag_dump,
- 	.dump_one	 = mptcp_diag_dump_one,
- 	.idiag_get_info  = mptcp_diag_get_info,
-+	.idiag_get_aux	 = mptcp_diag_get_aux,
- 	.idiag_type	 = IPPROTO_MPTCP,
--	.idiag_info_size = sizeof(struct mptcp_info),
-+	.idiag_info_size = 0,
- };
- 
- static int __init mptcp_diag_init(void)
+ 	if (id->driver_info & BTUSB_MARVELL)
 -- 
-2.53.0
+2.56.1
 
