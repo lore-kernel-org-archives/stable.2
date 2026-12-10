@@ -1,50 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926695;
-	b=KCgxfDONrk6YQ13rGd83RmZZKRF+Z6T1h76FjDObKn1NtldGhsl9loz5nn7N2A0JHfjY
-	 8ffkH4aMPLwkqOLoUtbxJuhff4N/vRKc79a9j2B6yRVoid9YrwbyJwXRIHJ7TGrimn2vd
-	 /M+UWULNgU5EpDOYpvIRGaFVtEHAypWO1g2Fsgdf9Sjvht3CVDiagVoRcm3yKv+4lqxp5
-	 FlT/GfFCKVQrpi3TzPoRYZmGsYXlLGTdZ4Ob/Cb/iy6ojq+xkpgCizvyUkcUKMc2BNtPQ
-	 4XOJX6WMCWKMZD7KR95TTbw2KjHm+mz/yHM5RCzvr+PRl+RuDWWMQy22qMT4IPTLfKQ==
+	t=1796926982;
+	b=wXhr6H6SIJqbYTky0z8Uv6zf4MQk3FNYi2SnaLxOtBWXk3lw9cCkrL17vWf97LXKGMkx
+	 UOyh/nH8XDXpP8w3wXyS+u3/Uq0JRKHTZA1XRt4MnN7d7q48XS7fBNyZo6fqD7B/aRZlR
+	 W9uHaGH46U4MekrxKcXOWmiqGi2jNtaC2P2Q1a3YCfQiB+onTz4nlOVOarZGWPf+TW2et
+	 BaphR1UcntdyvANqiMXEzXE6oVCx2BymBj7l/1CJiVffFZALz7NWYUuv4hTxTncLYLJNd
+	 3RhRUN9LD+Qpo7OPBBrG7yV4Muxyu7uMSLVZP/qg/XChi/drbjWdJe25Dj7iQEUEAEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926695;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=B/Kl03298WXQSMKFoTB0Dh/eRbUgSC17CunOl8ez3Yg=;
-	b=qwUFF+NCCAG6rahgUGU98MhW7G7g93AulBqS1JrPZbBZwOGR+ECXT6wd66zuBqYl69am
-	 daT0lOdNvv3K4TOWcuYb+qP8tpflqXIl3aCD3POf1iQKSVYpq06g9HBMEfJQoZ+oh0YCh
-	 40sM6OX2iuGXuC/pfDbQuByEddiez5+tND9J9yruOxoVTv9yy8CQ2La0Ko8hsVTD8syBr
-	 /DumbjUAhhOTGqUB6qzJjnfw5Q1kdva4LyLUM1N5ItKRsfvA4GyCU1GwrJkOAWumG9nIq
-	 vFE1VsznmuE+inMrOvnqHlIONPCUwB+jAvm0d5ub0qKW6YrafPEyfWoRpaoyDRv3qbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926982;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=GCUAxcoujQut+XPvBqnX8qNcj4yTFVFSb4Cltj/gn+U=;
+	b=MVhNcUwIWeFDIqoJWddahtJVviKjEtRLbnkYnoLvw+83Deu2pC7XXFL6663z+6C82rCl
+	 SPDrecj5tmmDlAGj/AyGN5oel6l3/LAwbQ/2jLAqrCZ5TLoesauTGMvpoVx6Vd0kw9jY5
+	 pO0mroiC+jTD2NfhbArL7u3IXbo3XfXGTkE5MWEA1OalocoIvndSCg/obSE7C7fhbGhqz
+	 pbE8wiRIEGw0c+02Bkh2ep6h/CHcchVs45Tevcuks9XNlu9KeRtoy3yw4xNuLetbCGM+s
+	 gx+JKPzHbIEzTM9vCy/5whwPiHEbL+Rs9Lf0PlqZ1FYYDUnxESnRk6ncrVJhECYSZ2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JmHC+zdS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUEitF2+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F2AF606A690;
-	Thu, 10 Dec 2026 18:18:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE2A606A325
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JmHC+zdS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EF021F00A07;
-	Thu, 10 Dec 2026 18:18:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796926695;
-	bh=B/Kl03298WXQSMKFoTB0Dh/eRbUgSC17CunOl8ez3Yg=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=JmHC+zdShXHFM1v+xod78X0eSkM4MgYp9lYJgczxJKDWshJ5Q8USaFuCe+LPT/4cv
-	 agFsWaIyeVRcHf/zfFQKnUCW5CTMW6hlvtzQE0mXdZH8ZmeNyTgdzMuZGlWp1U7zSF
-	 nn1oHCwJ1R6/BO5QQyuJqXI28Fwi5PNbztYEAsdQ=
-Date: Thu, 10 Dec 2026 10:18:14 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,osalvador@suse.de,
-	muchun.song@linux.dev,david@kernel.org,wujianyue000@gmail.com,
-	akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261210130607.149402-1-wujianyue000@gmail.com>
-References: <20261210130607.149402-1-wujianyue000@gmail.com>
-Subject: + mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap.patch added to mm-unstable branch
-Message-Id: <20261210181815.2EF021F00A07@smtp.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUEitF2+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B3DE1F00936;
+	Thu, 10 Dec 2026 18:23:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796926982;
+	bh=GCUAxcoujQut+XPvBqnX8qNcj4yTFVFSb4Cltj/gn+U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EUEitF2+EDwgoEiUssMMvzpfpC9B5eCrCTcdCq66CocO6eYLDZNq6AQqdecIdyb0s
+	 +BEN+sVJMqnTErbmd0WCDPodFtL4PIogHCu/bfgm8fmQMRK9rQkoKiO6QUaX4fnFOf
+	 Wy1QuZdVajGUY3FVi0jnd2UJdg0ydB0/kOV+NIKni2z0Gv3/lJU1FoGYlOBBcPMP6V
+	 hExcbcIS2PjMIV2z2gd1a9jiufPeVwe4FeGZlW+1vSQQc41Izy6kZg1jzb6toxYrVx
+	 25y9ZZKyCkEqSK05j9s5vaUCeYY1mbwwY/shs6Lt9x6osGF3pBK9s+qcvCTq12jrT0
+	 JJ1/XR6I/KuMA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Wangyang Guo <wangyang.guo@intel.com>,
+	Tim Chen <tim.c.chen@linux.intel.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Tejun Heo <tj@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y 1/6] workqueue: Reduce expensive locks for unbound workqueue
+Date: Thu, 10 Dec 2026 13:22:55 -0500
+Message-ID: <20261210181250.3919120-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121020-starved-umbilical-8cac@gregkh>
+References: <2026121020-starved-umbilical-8cac@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,115 +60,93 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+From: Wangyang Guo <wangyang.guo@intel.com>
 
-The patch titled
-     Subject: mm/hugetlb: preserve HPAGE_RESV_UNMAPPED across VMA splits and mremap
-has been added to the -mm mm-unstable branch.  Its filename is
-     mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap.patch
+[ Upstream commit 85f0d8e39affb7b88401b1e0542230a7af985b96 ]
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap.patch
+For unbound workqueue, pwqs usually map to just a few pools. Most of
+the time, pwqs will be linked sequentially to wq->pwqs list by cpu
+index.  Usually, consecutive CPUs have the same workqueue attribute
+(e.g. belong to the same NUMA node). This makes pwqs with the same
+pool cluster together in the pwq list.
 
-This patch will later appear in the mm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+Only do lock/unlock if the pool has changed in flush_workqueue_prep_pwqs().
+This reduces the number of expensive lock operations.
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
+The performance data shows this change boosts FIO by 65x in some cases
+when multiple concurrent threads write to xfs mount points with fsync.
 
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+FIO Benchmark Details
+- FIO version: v3.35
+- FIO Options: ioengine=libaio,iodepth=64,norandommap=1,rw=write,
+  size=128M,bs=4k,fsync=1
+- FIO Job Configs: 64 jobs in total writing to 4 mount points (ramdisks
+  formatted as xfs file system).
+- Kernel Codebase: v6.12-rc5
+- Test Platform: Xeon 8380 (2 sockets)
 
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+Reviewed-by: Tim Chen <tim.c.chen@linux.intel.com>
+Signed-off-by: Wangyang Guo <wangyang.guo@intel.com>
+Reviewed-by: Lai Jiangshan <jiangshanlai@gmail.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+Stable-dep-of: 94ff2d27fafa ("workqueue: Fix drain_workqueue() missing work items chained across pwqs")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ kernel/workqueue.c | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-------------------------------------------------------
-From: Jianyue Wu <wujianyue000@gmail.com>
-Subject: mm/hugetlb: preserve HPAGE_RESV_UNMAPPED across VMA splits and mremap
-Date: Thu, 10 Dec 2026 21:06:07 +0800
-
-When the reservation owner cannot allocate a HugeTLB CoW folio, it unmaps
-that folio from other private VMAs.  It sets HPAGE_RESV_UNMAPPED on those
-VMAs so later faults fail with SIGBUS instead of silently replacing their
-data.
-
-A VMA split copies vm_private_data before it takes the file rmap lock.  If
-the owner unmaps a folio in that interval, it marks only the source VMA. 
-The new VMA can cover the unmapped address without the flag.
-
-The same problem occurs when mremap() copies a VMA.  The owner can unmap
-the source after the VMA copy but before the page-table move.  The move
-then skips the empty source PTE and leaves the destination without the
-flag.
-
-Both races can cause silent data loss in userspace: the affected address
-remains in a VMA without HPAGE_RESV_UNMAPPED, so a later fault supplies a
-zeroed folio instead of failing with SIGBUS.
-
-Copy HPAGE_RESV_UNMAPPED from the source VMA in hugetlb_split() and
-move_hugetlb_page_tables().  Both helpers hold the file rmap write lock,
-which also protects unmap_ref_private().  Copy the flag before completing
-the split or moving the PTEs.  If the owner unmaps the folio later, it can
-find the destination mapping.
-
-With a widened race, both VMA split and mremap reproduced the bug: after
-the owner's failed CoW allocation, the copied VMA lost HPAGE_RESV_UNMAPPED
-and a later fault returned zeroes.  With the patch, the same interleavings
-retained the flag and the fault delivered SIGBUS.  Successful-CoW controls
-preserved the original data on both kernels.
-
-Link: https://patch.msgid.link/20261210130607.149402-1-wujianyue000@gmail.com
-Fixes: 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process that called mmap(MAP_PRIVATE) on hugetlbfs will succeed")
-Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-b89ccaf3-004c-438f-993c-41b1dce2da11
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: <stable@vger.kernel.org>
-
- mm/hugetlb.c |   16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
---- a/mm/hugetlb.c~mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap
-+++ a/mm/hugetlb.c
-@@ -4978,6 +4978,14 @@ void hugetlb_split(struct vm_area_struct
- 	vma_assert_write_locked(new);
- 	i_mmap_assert_write_locked(vma->vm_file->f_mapping);
+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
+index 348d7433ce744..a8a609de6b1e7 100644
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -3906,16 +3906,28 @@ static bool flush_workqueue_prep_pwqs(struct workqueue_struct *wq,
+ {
+ 	bool wait = false;
+ 	struct pool_workqueue *pwq;
++	struct worker_pool *current_pool = NULL;
+ 
+ 	if (flush_color >= 0) {
+ 		WARN_ON_ONCE(atomic_read(&wq->nr_pwqs_to_flush));
+ 		atomic_set(&wq->nr_pwqs_to_flush, 1);
+ 	}
  
 +	/*
-+	 * The reservation owner can unmap a folio after vm_area_dup(),
-+	 * leaving the new VMA without the flag that makes faults fail.
++	 * For unbound workqueue, pwqs will map to only a few pools.
++	 * Most of the time, pwqs within the same pool will be linked
++	 * sequentially to wq->pwqs by cpu index. So in the majority
++	 * of pwq iters, the pool is the same, only doing lock/unlock
++	 * if the pool has changed. This can largely reduce expensive
++	 * lock operations.
 +	 */
-+	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
-+	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
-+		set_vma_resv_flags(new, HPAGE_RESV_UNMAPPED);
+ 	for_each_pwq(pwq, wq) {
+-		struct worker_pool *pool = pwq->pool;
+-
+-		raw_spin_lock_irq(&pool->lock);
++		if (current_pool != pwq->pool) {
++			if (likely(current_pool))
++				raw_spin_unlock_irq(&current_pool->lock);
++			current_pool = pwq->pool;
++			raw_spin_lock_irq(&current_pool->lock);
++		}
+ 
+ 		if (flush_color >= 0) {
+ 			WARN_ON_ONCE(pwq->flush_color != -1);
+@@ -3932,9 +3944,11 @@ static bool flush_workqueue_prep_pwqs(struct workqueue_struct *wq,
+ 			pwq->work_color = work_color;
+ 		}
+ 
+-		raw_spin_unlock_irq(&pool->lock);
+ 	}
+ 
++	if (current_pool)
++		raw_spin_unlock_irq(&current_pool->lock);
 +
- 	/* Shared PMDs require a hugetlb VMA lock. */
- 	if (!__vma_shareable_lock(vma))
- 		return;
-@@ -5360,6 +5368,14 @@ unsigned long move_hugetlb_page_tables(s
- 	/* Prevent race with file truncation */
- 	hugetlb_vma_lock_write(vma);
- 	i_mmap_lock_write(mapping);
-+	/*
-+	 * The reservation owner can unmap the source folio before the
-+	 * move, leaving the destination VMA without the flag that makes
-+	 * faults fail.
-+	 */
-+	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
-+	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
-+		set_vma_resv_flags(new_vma, HPAGE_RESV_UNMAPPED);
- 	if (anon_vma)
- 		anon_vma_lock_write(anon_vma);
- 	for (; old_addr < old_end; old_addr += sz, new_addr += sz) {
-_
-
-Patches currently in -mm which might be from wujianyue000@gmail.com are
-
-mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap.patch
+ 	if (flush_color >= 0 && atomic_dec_and_test(&wq->nr_pwqs_to_flush))
+ 		complete(&wq->first_flusher->done);
+ 
+-- 
+2.53.0
 
