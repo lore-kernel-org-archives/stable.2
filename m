@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868012;
-	b=dp3z+xAl3Wah7PxUQzO/EpGTbbLPT4TQpaIABkRxlmIJ2vT/H4OYZoiYKDK881ikPdyX
-	 zbIByCcqo4xdXU00yTlJf/H5BJlr0EtDMIDT7zIWqTryYrxjAVKwSq8UNlVh7MSZhYq3W
-	 xwdH8seDJ/yAaxH8L9ReGOPKs6nWA0J8OUqZUREaaBEHHn3fIjTNGnb5P1Mc2p760PhhX
-	 iJYIRq5egEgaNjRTgHCqH4hIND2fh/PneqZRjWIlS/T2s6bR3jQ9S1nwf9d0thLVvZWTW
-	 oecgK3wfxJXHcc7N2A98UETxN3rKJcJPkuzKq8NjJz3SDFf2t8n+Ke/Yw4+EvlVWXIA==
+	t=1796868017;
+	b=1GuMumGnzLSJhJWHsMR+HJ7EdIgLoFTsR2ntscIQplxwMlz4obF/aWvbRKnbIuwpE6C9
+	 9I9W/OC6Qpn3UMSBmQyWMT3xb8XqPgwrB6ZFubHmDLcj/GggRq6AkCZ+4M2reOrK+itVE
+	 b2bdoXGmx49pQ8IVrcUayTPlU5ur3Dw0G9TDRS7LqZ0HVOj02AvicCEJJnziCrcsK7tM1
+	 UWPqx5qEbQnDyiyVXaysQqLeJcDvGC8K1j9HV+/JXs1Ny3qSkEcvlMzCvtmYaWBv3GW2K
+	 BPsWMijpg7hA0Mxdi7pexk8yXlu0uMfbJPIMO1nokdaAXDvQ/kRZRAMqaVJ3hbOJiUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868017;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=pBGp0E1y1Y8u2o4All89tQxuj/yixHt+p3k8e/JlKy8=;
-	b=dgoCNkalFJEKOLUAh18ZMnNZvXH9DbQ7+UjSJDztO1ddoZH5CGFTRXE2poO1LX5swbDP
-	 YEsmVpmoaP6oZ61UiZUcrOXhrlzNDpkT03iCnulrRD7YC+kep77TfDDmNMBNToN0Fdbkf
-	 4oD+yPZ2yyZuM3QcAANSX7BGVGcuRJXYpm6R+yUT1gOdsdKTE5i5m9yemLkOBrm+KziCj
-	 d5AP9Q7+s5H48UieCB62PtoAIkVWIU96D7Drnm5SI7cmuHB+1iuFmZyivKw69ziYOURKt
-	 BdhnoJHUO60VfWt8HimNXWR8CpAdMXI1FAWe0s7PL+eaDw0hpnKBe8iIoY/FARBFFlQ==
+	bh=9ai8A4t93zLuMmHoTw4qM0MKE5ki8ecI3fv9V7lnPNA=;
+	b=lPswwVVLm8AdQvRDRjjnAn0qmtIsDrs0JoYVesjaG34/2Jw9eVSZa05nWPhzwuLFk4Z1
+	 d+uJGCn+l4PHClbk1UoA2LvrsFIvxrmUmm+Y7RxZOt/AQJC37NYRIycQjVwStWiduvfZQ
+	 +JvS5BcIyERWNSTTmK2knUXMsBo4I41od9m437PlZz0siRsGC4Qv/jdL269mHwKEw5zCB
+	 H2TQlrbqSEkqucHmMcxmkLv6Pv4hH90tG62Ssj5OII92Yx9HPvrXoMe/zvdE97rqtwIvE
+	 l+kjwmz5RqzKjdxaobekCN1ObIGwj2scir0vhlm80k0JPMz5TsD28xSw1G6/9j4MuWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lD7O51Eh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Nmp/axiU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF507606A31A;
-	Thu, 10 Dec 2026 02:00:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 365C4606A32D;
+	Thu, 10 Dec 2026 02:00:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lD7O51Eh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 671F51F0092B;
-	Thu, 10 Dec 2026 02:00:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nmp/axiU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC8241F00A07;
+	Thu, 10 Dec 2026 02:00:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796868012;
-	bh=pBGp0E1y1Y8u2o4All89tQxuj/yixHt+p3k8e/JlKy8=;
+	s=k20260515; t=1796868016;
+	bh=9ai8A4t93zLuMmHoTw4qM0MKE5ki8ecI3fv9V7lnPNA=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=lD7O51EhMsRPPReO5m1yP6KlVU2K9NbtTiXDYIlADr9FIx4A2+bwqhsv3I2jUTyun
-	 amsJoIs4qA5MOX3zjcOwM05FBla4PIH3v132AQrQCyAcTbdY2vQk/N03q7LjLy+k+F
-	 Z1gaOC/6ZuLskwle7xlmy6V/avtctm7rLYjVKtITdzJmpwd6mgK66Khqdvz7/T8oM0
-	 KFdIMwKxxcE9zIw+ZEKmR5UNbeBU3ouduanIpYv+Cp5cJ0SA28w2GFZynpnXjgy2NM
-	 uiAl+iVY4dsU+ffEnlsVn9gQsF3mh3G967BCq4kToQWdicKFBQzyU5lvQb536RqflF
-	 0O/bqQC9hC6FQ==
+	b=Nmp/axiUqmT6HJZZONOX5EFjo7+EoBnIvrHDcko5RXnB3D2bRMgZZU43LmaeNWD6Z
+	 DZ9XUTSN9bffJI4eqp5uu9CyYFiSmqevaX/C3smkAc9Ryax1wyyPG5Qj9KdAtaj6XS
+	 x6i6H4mUsbc16qv0FAqbhDYm/5lgBJ2Uj4QOk5Y0T5RqYnLDHjjur6kC1wTqcdmdty
+	 broppsq7EUFOaJvXclmHeiwmV84q9tNL2HxwhsHqlIxRjuX8qKW1SFr0LARnYjHip2
+	 dsKYd2EZe0iby7QgMJJmWOcmG1naNvVES+3k7D40BXMske90MyYG6kzfynOjE7wAI+
+	 fVf8ONrDLt+Cw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B57380AA52;
-	Thu, 10 Dec 2026 02:00:12 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BB1380AA52;
+	Thu, 10 Dec 2026 02:00:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -54,40 +54,39 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] ipv6: Do not insert a route whose nexthop device left
- the
- netns
+Subject: Re: [PATCH net v2] usbnet: don't lose rx mode updates that arrive
+ during
+ set_rx_mode()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179686801084.2759726.15770301542955681466.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 02:00:10 +0000
-References: <20261207160121.679151-1-idosch@nvidia.com>
-In-Reply-To: <20261207160121.679151-1-idosch@nvidia.com>
-To: Ido Schimmel <idosch@nvidia.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- pabeni@redhat.com, edumazet@kernel.org, willemb@google.com,
- dsahern@kernel.org, horms@kernel.org, kuniyu@google.com,
- ozgunkultekin@gmail.com, stable@vger.kernel.org
+ <179686801540.2759726.5192658171538110677.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 02:00:15 +0000
+References: <20261203111359.36444-1-m.yary16@gmail.com>
+In-Reply-To: <20261203111359.36444-1-m.yary16@gmail.com>
+To: Mahdi Yari <m.yary16@gmail.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, oneukum@suse.com, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon,  7 Dec 2026 18:01:21 +0200 you wrote:
-> Since commit 8e5f1bb81274 ("ipv6: Narrow down RCU critical section in
-> inet6_rtm_newroute()."), nothing prevents the nexthop device of a route
-> from being moved to another netns between the time the device is looked
-> up and the time the route is inserted into the FIB. If the route is
-> inserted after __dev_change_net_namespace() flushed the routes using the
-> device from the old netns, the route is left in the old netns pointing
-> to a device in another netns.
+On Thu,  3 Dec 2026 14:43:59 +0330 you wrote:
+> usbnet_deferred_kevent() tests EVENT_SET_RX_MODE, calls the
+> minidriver's set_rx_mode() and only then clears the bit. set_rx_mode()
+> may sleep in a control transfer. If the rx mode changes meanwhile,
+> usbnet_set_rx_mode() sets the bit and requeues the kevent, but the
+> trailing clear_bit() wipes that request, so the rerun finds the bit
+> clear and the new filter is never sent.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] ipv6: Do not insert a route whose nexthop device left the netns
-    https://git.kernel.org/netdev/net/c/542ad8622023
+  - [net,v2] usbnet: don't lose rx mode updates that arrive during set_rx_mode()
+    https://git.kernel.org/netdev/net/c/90184cf628a9
 
 You are awesome, thank you!
 -- 
