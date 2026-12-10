@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907314;
-	b=gAz+Kn1VzJDVMXr6T580feG6Bb6WJ1102Ma67ltCF9TjaNeLCFk8AwRNhGmQisxnUPaM
-	 C+LXnS/lLn/Izt1awyLyyKFLeuWX+3WCWD2jKGgchEJUuvlOEywjfCmRTX4JwxgDviElD
-	 xlKfOtY0xOV8IZDFVC8yNCy30qKaE38vHD2g67VkCc8p7pWpCubM3ETZhFmLJVZe37WRi
-	 2TnVNRSsIA/ypyGepk2B8E43iafK0AmuiMQvWHXS5iSYj1SmQGJn1iKTLDZ5E6HD563LS
-	 m1mMVox7+5kiSE6G2J6QmLNG8SsmbL8VoBtTh6RSM5ttL+uGcVUAZp1qEohUA4Tbtcg==
+	t=1796907348;
+	b=M30jRCpQKH4BPr+QdqleWXVMMsGz9eigcsRAf5g64VpXyVuGyTgqI38fdIDQE41ESmfG
+	 VBohLtKK3s9tyXNfnE/m/hQv63dTFSAYSi7F0JI6RY88eERd+vLJ2fA5pW+FAPB0tD+tB
+	 WBChvaJVFvQYVvSpPS4FjVp3DDcn7m2X5x/MAol4l+BzeTPDqJW1ylMloCeg2nlfG/5AI
+	 8FBPXBMqUZxxIppv7dxcy0UpdcBw4WY9IxhIlQaufb+hsA4XmuoCtcKL18fQGMLfX5T6g
+	 67QgurBcu6PPHtHFdGoQs5b2RQsAjYsY4hStp0EO2Mp5L8AyQXp2vcY6zp+8V2sjPRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907314;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=Ya0uo0yVVH89U6AzZvRudisfDLlLWScZy4/HiJBikh0=;
-	b=aWZIZiH/PyuJZpmJA6Zz4bS6B0XJdKJOYMofZuWrNw3kA3MJhz6KWs4CnLLlNUnmT3E6
-	 imJfX+qd+tAvp5FbG7WxhxP8g09rPHDxjYohGZ1YYynHivD0nKtXN9wTs8tgxMmv2stgT
-	 6nm1xGGbV3p4PhXCLgfxwgHj0VZg/K4K+RGmYX/u6a9I6hDnOIUAF9+vaSk/OyCVco62U
-	 KD09e29jduHqYWa5x/j1/7KEnVEM7oSaYy4LyeTriAVPc28GBcgtRjhzWSqM0yRdM7F2Y
-	 u9WkQS8LBVC9KE3idBMvgrKHPRZnLguAqCM8At3WJ4RR3qJnQ3/AMVw7aJAotxL2+mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907348;
+	h=DMARC-Filter:DKIM-Signature:Date:Message-Id:X-Mailer:
+	 Content-Transfer-Encoding:To:X-Lms-Return-Path:Mime-Version:
+	 Content-Type:X-Original-From:From:Subject:Cc;
+	bh=AUgH4bbzQqLnnGBMS+0nCjrkl1CNMEsoH5Q5Lq61IIs=;
+	b=zQq+rNhEBFwJCI+HgY1EVha9I4wsMkaee0E0ZMODX4a9t505oEH+6jxF+5ZM0IPJdukC
+	 P3JFPfUjgbmoAvOXQsgArfhNYPESVwNuvZZq5nTBnnxQrLwhYNKjh1nemfNAKHce4fqmY
+	 ABlQ163J8szbb5c40fJVHfr7afzps1FYsbmufSg2TH7083K/PP4A44/Q2qqDoqtbtKc3s
+	 z6Vgwly2G5FPZ7uLg8M9msDE4n7L2AQzLpksh01DIyjs2kwGJw2T4Vian0iUgqn89jPDM
+	 gyKV8nuFWHZU86jVNMnzaCUA3Ulu2ArbMTJu8EB9OvzKTxZlcbQuAb6TKO4XF1us4Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=GrYMAJ2I;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=DvkGsC6q;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDD9606A31A;
-	Thu, 10 Dec 2026 12:55:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DDD9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 493CA606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 12:55:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 493CA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=GrYMAJ2I
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7076d640c;
-	Thu, 10 Dec 2026 20:55:08 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
-	Naushir Patuck <naush@raspberrypi.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	bcm-kernel-feedback-list@broadcom.com,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: pisp_be: set video device drvdata before registering
-Date: Thu, 10 Dec 2026 20:55:05 +0800
-Message-ID: <20261210125506.1012149-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=DvkGsC6q
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796907342; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=AUgH4bbzQqLnnGBMS+0nCjrkl1CNMEsoH5Q5Lq61IIs=;
+ b=DvkGsC6q16WhCtjQTFEVpswfCX/I2tkK6xkQFugUlQjMDTdLQgJVnMYaQfzxkI7izeTPSC
+ hGfwtAtvqMVY2lpukRX0JftLJRBoAQcfraG5abIp5pgXuU283I/hPVNuEMYqoneOBPLZBq
+ ROiR9ne+htaZ9CtjRiMalHIJu0wYgdQ1NCtxv3sqiKPYP2FY6kJFZ4g63KPK8HfxaFfqaz
+ LqVrOvwIxKPzXNb+DyiSvGdR5z3wbI1DYEs88LlnZwCwvYYiDIK3ggqWV3n/T60eB0xs3n
+ 4gSE4kfRpMzsiloBCWtDgelZknKOFJ9YxM/LujWqPGgEzK4ohDM8VIa8njrcPA==
+Date: Thu, 10 Dec 2026 20:55:29 +0800
+Message-Id: <20261210125529.3102359-1-fengzhimin@bytedance.com>
+X-Mailer: git-send-email 2.39.5
+Content-Transfer-Encoding: 7bit
+To: <sched-ext@lists.linux.dev>
+X-Lms-Return-Path: <lba+26b1aa14c+1b93fc+vger.kernel.org+fengzhimin@bytedance.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,105 +57,71 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26005951403a1kunm86b0128b93bff
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDS00aVkpLTEwaTBoZSxpPTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=GrYMAJ2I/Gyatn8rb/48HOitRk5mU0MiyMIeHdReFeKmvjwMfRWuduXQwcGE8E5a6u0kZ+CA4seAdzJ80KHDdPVH2kEGeOvkCyjB703YQ0KuwnyWs89jY3XLDfUoY/KjkOcnz9sog7kNuYHYh/lc/3JfFRYRcgzjHHONpfgcyvk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=Ya0uo0yVVH89U6AzZvRudisfDLlLWScZy4/HiJBikh0=;
-	h=date:mime-version:subject:message-id:from;
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+X-Original-From: Feng Zhimin <fengzhimin@bytedance.com>
+From: "Feng Zhimin" <fengzhimin@bytedance.com>
+Subject: [PATCH] sched_ext: Don't kill scheduler on cpuset/affinity race
+Cc: "Feng Zhimin" <fengzhimin@bytedance.com>, <stable@vger.kernel.org>, 
+	"Tejun Heo" <tj@kernel.org>, "David Vernet" <void@manifault.com>, 
+	"Andrea Righi" <arighi@nvidia.com>, "Changwoo Min" <changwoo@igalia.com>
 
-pispbe_init_node() sets the video device's driver data with
-video_set_drvdata() at drivers/media/platform/raspberrypi/pisp_be/
-pisp_be.c:1456, after video_register_device() has returned at :1449
-(master b83b037f934e). __video_register_device() runs cdev_add() and
-device_register() and sets V4L2_FL_REGISTERED before returning, so the
-node can be opened and driven with ioctls while video_set_drvdata() has
-not run yet. In that window video_drvdata(file) returns NULL (the
-pispbe container comes from devm_kzalloc_obj() at :1689 and nothing
-else sets the embedded device's driver data), and
-pispbe_node_g_fmt_vid_out() (:1012) dereferences it without any guard:
-it loads node->pispbe at :1016 and reads node->buf_type through
-NODE_IS_CAPTURE(node) at :1018. Nothing serializes probe against these
-callbacks, so an open + VIDIOC_G_FMT racing with probe faults at
-NULL + 8 and kills the task.
+BPF schedulers pick a target CPU for SCX_DSQ_LOCAL[_ON] in ops.enqueue()
+while holding p->pi_lock, so no cpuset or affinity change can interpose at
+that point.  When the chosen CPU lives on a remote rq, however,
+direct_dispatch() defers the enqueue via ddsp_deferred_locals and releases
+both src_rq lock and p->pi_lock before schedule_deferred_locked().
 
-Trace from a v7.3 KASAN test kernel with an unmodified pisp_be module;
-a test module held the probe thread for 3 s right after
-__video_register_device() with a kretprobe, and a test program opened
-the node and issued VIDIOC_G_FMT in that window:
+deferred_irq_workfn later dispatches the task through
+dispatch_to_local_dsq(), which calls release_dispatching_and_lock_task_rq().
+Between that helper clearing DISPATCHING and switching src_rq lock,
+__set_cpus_allowed_ptr() can race in, update p->cpus_ptr, and remove the
+CPU that the BPF scheduler committed to earlier.
 
- BUG: KASAN: null-ptr-deref in pispbe_node_g_fmt_vid_out+0x34/0x90 [pisp_be]
- Read of size 4 at addr 0000000000000008 by task qcap/84
- CPU: 1 UID: 0 PID: 84 Comm: qcap Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  pispbe_node_g_fmt_vid_out+0x34/0x90 [pisp_be]
-  __video_do_ioctl+0x317/0x650
-  video_usercopy+0x3a2/0xa00
-  v4l2_ioctl+0xd6/0xf0
-  __x64_sys_ioctl+0xc6/0x110
-  do_syscall_64+0x116/0x5f0
-  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000008
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+task_can_run_on_remote_rq() then consults the fresh p->cpus_ptr and, when
+enforce is true, calls scx_error() and kills the scheduler with
+exit_kind=1024.  This is overly aggressive: the callers (dispatch_to_
+local_dsq() and move_task_between_dsqs()) already carry
+SCX_ENQ_GDSQ_FALLBACK paths for exactly this class of races, and the same
+helper already degrades to a plain false return for the offline-rq branch
+and the migration-disabled race branch (see f3f08c3acfb8).  Treat the
+cpuset/affinity change race the same way - let the caller fall back to the
+global DSQ instead of aborting.
 
-0x8 is the offset of buf_type in struct pispbe_node. On a kernel
-without KASAN the same read faults and the task is killed by the Oops.
-
-Move video_set_drvdata() before video_register_device(). Setting driver
-data on the embedded struct device does not depend on registration, and
-node is fully initialized at that point, so callbacks always find it
-set. The failure paths are unchanged: the assignment owns no resource,
-and video_unregister_device() already ignores nodes that never got
-registered.
-
-Fixes: 12187bd5d4f8 ("media: raspberrypi: Add support for PiSP BE")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Fixes: 26176116d931 ("sched_ext: Count SCX_EV_DISPATCH_LOCAL_DSQ_OFFLINE in the right spot")
+Cc: <stable@vger.kernel.org>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: David Vernet <void@manifault.com>
+Cc: Andrea Righi <arighi@nvidia.com>
+Cc: Changwoo Min <changwoo@igalia.com>
+Signed-off-by: Feng Zhimin <fengzhimin@bytedance.com>
 ---
- drivers/media/platform/raspberrypi/pisp_be/pisp_be.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/sched/ext/ext.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-the pisp_be module built from an unmodified v7.3 source: a test module
-registered a "pispbe" platform device, held the probe thread for 3 s
-right after __video_register_device() with a kretprobe, and a test
-program opened the node and issued VIDIOC_G_FMT
-(V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) in that window, producing the
-report above in 3/3 runs.  With this patch applied the same test gave
-no report in 1/1 run and VIDIOC_G_FMT returned 0.  checkpatch --strict
-is clean and W=1 builds with no new warnings.  The register/set_drvdata
-order is the same on master b83b037f934e, where the patch applies.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/media/platform/raspberrypi/pisp_be/pisp_be.c b/drivers/media/platform/raspberrypi/pisp_be/pisp_be.c
-index 8fb723029977..06eaf9bd51fd 100644
---- a/drivers/media/platform/raspberrypi/pisp_be/pisp_be.c
-+++ b/drivers/media/platform/raspberrypi/pisp_be/pisp_be.c
-@@ -1446,6 +1446,7 @@ static int pispbe_init_node(struct pispbe_dev *pispbe, unsigned int id)
- 		goto err_unregister_queue;
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index 2fed78e6928e..f7fbe57a095e 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -2857,13 +2857,14 @@ static bool task_can_run_on_remote_rq(struct scx_sched *sch,
+ 	/*
+ 	 * We don't require the BPF scheduler to avoid dispatching to offline
+ 	 * CPUs mostly for convenience but also because CPUs can go offline
+-	 * between scx_bpf_dsq_insert() calls and here. Trigger error iff the
+-	 * picked CPU is outside the allowed mask.
++	 * between scx_bpf_dsq_insert() calls and here. Treat the cpuset/
++	 * affinity change race analogously - the cpuset manager can shrink
++	 * p->cpus_ptr between when the BPF scheduler picks @cpu inside
++	 * ops.enqueue() and when deferred_irq_workfn dispatches from
++	 * ddsp_deferred_locals.  Fall through to the caller's GDSQ fallback
++	 * path rather than aborting the scheduler.
+ 	 */
+ 	if (!task_allowed_on_cpu(p, cpu)) {
+-		if (enforce)
+-			scx_error(sch, "SCX_DSQ_LOCAL[_ON] target CPU %d not allowed for %s[%d]",
+-				  cpu, p->comm, p->pid);
+ 		return false;
  	}
  
-+	video_set_drvdata(vdev, node);
- 	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
- 	if (ret) {
- 		dev_err(pispbe->dev,
-@@ -1453,7 +1454,6 @@ static int pispbe_init_node(struct pispbe_dev *pispbe, unsigned int id)
- 			NODE_NAME(node));
- 		goto err_unregister_queue;
- 	}
--	video_set_drvdata(vdev, node);
- 
- 	if (output)
- 		ret = media_create_pad_link(entity, 0, &pispbe->sd.entity,
 -- 
-2.43.0
-
+2.39.5
