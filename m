@@ -1,55 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898169;
-	b=gLP5mUrbHOi2w29dGx/KahPzIWYc7UJe+bGJgN7g21lQ3xSUJE7WCkTAWUPj+mo0Zla0
-	 V1EwBoWeAAC/GT3j55qdkfHTX+vJXfhwigPc2LOi1Q3FpFzVQM/9yromoh7PuI0sSjdxx
-	 qK21uf3Lq+/kjrxHJ7y2dl+FRrjXX6XLs4Udc0eE9bsa6ye1Om9cQ2pXllkEX+LMQRE2k
-	 aLNWhLCoY9Z6uxuXH7YCwK7OoIpRPqApJCndiKtTIWV/yfS+JIdJRI7BxqrloeGFO1nty
-	 rKsl5F9E6Vv1y/bQuyflSCdoqY/WMl9CJ9jKeMXkZTvV0CAsSKXZBdvYOyianMtT9LQ==
+	t=1796898187;
+	b=Nm3/BVKmj9HrH/qQxZDxkCXw9j5pavp6Z5qSuHHcu8hCAOEvQMnPHRYVCE9Ljy5Gi/cc
+	 1cFypd1+ljZKbZaNprs1+KCi3m9MYfXFkuDDrN4huYe1l3dRKd4tSq19j4NKRZ0yFYtuF
+	 sgT6XrTOelAtp8AQ+mcZTyALkjPgd6ybnbpIUimrLW0LNy2K7ilDekGS8pnth000IVyyd
+	 sCMK6fMxRVSdEOoZw+X6dQZGBJvP/tWWijyL13ANkEzT+48myXTBHfh1+n5yBtwBVhWVf
+	 2E4DsXbI5ACLSti3JSvHpW/1k2+v0QAWQVnGTBSv8LCRhe9gqdZc4oMQ1W8SQGsSA4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898169;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZwU/SuDff8C+4zx/8vbIOTHzu8eFCB9qT0mhLqQt7fs=;
-	b=QZt2UutDODeZbgp/iWUrsm6jU+5liSKiGT7NrIFfxKMIPkMAexETkR2Vsq1EaFJ4C4Sr
-	 QU8v58avEkPQ0zysM68F2J7Mf5fRUXcinUpKQa13Gcn4z7jKgXei+sixQz4i3iKnL4d0y
-	 vSeW6FNT8I4/KU59ybC/C5UlOR771wa7HevOE7dsOYtUQxBaBXgYuJfKJbWF0F30P3cIW
-	 ox6h7dl37G67FFE4KuwwMWyzXg/h7B1DQL+Q6e7OQAgbFf4P6QqAuCMgwm0H+mi3Rz6rs
-	 u2piBXS+8z3WS7fve2yfyNqIlWsf5jOm40f9b2DNu+VK2p7mvbD9/JMeUgXk1xhXGDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898187;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=WcXpPWtpqV3CuqxQ4zugLjQN+Yl8XoeKAPNvR2gMTsg=;
+	b=rL813rDdDJed9vHJB9MN4D68Y0Mhrhjn74tuCzr8FMHwCaX89UcGHxWXwGY0q5DYpFn+
+	 fYE2IdSKsfTxHrRUIO2CqvdiGCJH68JuXXZ6IZTRuhNUZwQlUK+mQZtZhBs5t+VAxXS5j
+	 NNz32M13pAN3nEb0Qcup9n4K8r3Y6DB56snSIFBFc7BNNoih5694o0aiGlb74eQmGa6Ws
+	 RS/QHabVRSLYXMd1KIzZq29y8CGN/Qy6Q9F2DiHEEIICrSaKQIFxhEBCO/xySTelTYqfK
+	 jmSsLCyoplLFhwy7Yuw40yN/stPmMG/6Q8Rqj+pdXAER8zXMMJNVBWGpUVc76k01l3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=k6roUWfs;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YsJHXxXv;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06CA3606A31A;
-	Thu, 10 Dec 2026 10:22:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06CA3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049B2606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:23:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 049B2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=k6roUWfs
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=From:Cc:To:Date:Message-ID;
-	bh=ZwU/SuDff8C+4zx/8vbIOTHzu8eFCB9qT0mhLqQt7fs=; b=k6roUWfs51pCK19hyMnDTT4P0C
-	iPB0zioRk4touXRkRd6zXDXwJQmt6q6BrY7j0nn/BBYuJQ7qBqo1n5idUL9B/bR64AC9Dm29z9+Fa
-	fSfEVCj5fqHWYsurYLul3zRJJRsUB4tvEbfn/l09ZEvlR4sNgnZy+HD42eNq0hZfvRWLPvJc/C3OM
-	d2s+0wB42mAv63txJB9ZjIZ41sspPZdBjwDMBN1SVfsLDgkLV4/Pju/tiX03acQP84yId7roZ0kCd
-	KDPgJqI6YwitaVz+ARoKN3OgHOatxtJC5guZNtK/QRXP6zo1lDBYI+5jj/qhv7gee7B7tQJlXHQ/c
-	M+CIhzlTudZeiqKTBA2894JDhlvy3maWLLfq88M474X8/4x6emLI/vmoGdCezAhU/n2e8xKqvFzzk
-	O/6OqRylVlprtx8ktz7MNpFZbqzByxYu6gu5u37MqVqdEWepsvshnHJS/B+Bmjw4qmTD0DtzYS2+O
-	hDkT50HqEB3sR7NCbh7GDwSr;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xbbIU-00000001q0q-2rp8;
-	Thu, 10 Dec 2026 10:22:46 +0000
-Message-ID: <4dfa4784-9e34-416b-9448-ff85c9b3975f@samba.org>
-Date: Thu, 10 Dec 2026 11:22:45 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YsJHXxXv
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 72AA3C08CB7;
+	Thu, 10 Dec 2026 10:23:19 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EFFAF604ED;
+	Thu, 10 Dec 2026 10:23:04 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2259A11ED156D;
+	Thu, 10 Dec 2026 11:22:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796898184; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=WcXpPWtpqV3CuqxQ4zugLjQN+Yl8XoeKAPNvR2gMTsg=;
+	b=YsJHXxXvsNR1FuQl1TEcLIY03Er3jFww3eEwZy2dS0JhaiKlBQ1gQoRh5XAYsUL9EIK+Kg
+	sFve5jiNQVlpqzkswhuuMxrkPrAJho7kJVo6EQ+DZ2k/Nqivz/r6+7BsprVb4igCRrr2g3
+	n2cVSxqPlFW5IsFvSFXz4sW/Cs2eNQytQEp+LQJlU+kUFGAacTa5T3T5BzBbBHmX3ySuRP
+	9YrUqZ61X4haPLOpfjxYklCovQAfv7xFCVnNjppSguNgYaaEfe7Zi4NZjHkiJs6FAN9ikr
+	4dLIyX2zyKYQ8gv6uK4eKYCjBiB87ReIeIX3nMm4l2z3ZUCtYdJgYvFRVO/3Lw==
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Pratyush Yadav <pratyush@kernel.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>
+Cc: =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	linux-mtd@lists.infradead.org,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	gregory.clement@bootlin.com,
+	maxime.chevallier@bootlin.com,
+	thomas.richard@bootlin.com,
+	Cheng Ming Lin <linchengming884@gmail.com>,
+	Paul Cercueil <paul.cercueil@bootlin.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3] mtd: spi-nor: Ignore octal PP bits on < JESD216C
+Date: Thu, 10 Dec 2026 11:22:50 +0100
+Message-ID: <20261210102250.53510-1-paul.cercueil@bootlin.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,54 +78,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/14] smb: client: don't sleep through reconnects and
- umount
-To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
- Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
- Bharath SM <bharathsm@microsoft.com>, Eduard Zateev
- <hackerowskiy@gmail.com>, Aurelien Aptel <aaptel@nvidia.com>,
- linux-cifs@vger.kernel.org, samba-technical@lists.samba.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <cover.1796819475.git.metze@samba.org>
- <bc0442a9-b9f5-432f-ad5f-6145ad2280de@samba.org>
- <7035825505d625368819e8238d6aa678@manguebit.org>
-Content-Language: en-US
-From: Stefan Metzmacher <metze@samba.org>
-In-Reply-To: <7035825505d625368819e8238d6aa678@manguebit.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Paulo.
+Octal page program support was added in JESD216C. Before that, the bits
+were marked as reserved. Some chips like the Winbond W25Q256JW have some
+of these bits set, which caused octal PP support to be incorrectly
+detected.
 
->> This series needs smbdirect_socket_set_status() from ksmbd-for-next
->> and is based on the client fixes from cifs-fixes-7.4-rc6.
->>
->> ksmbd-for-next is still based on v7.4-rc4, so there's currently no
->> public tree the series applies to completely: on ksmbd-for-next only
->> patches 1-12 apply, patch 13 conflicts in SMB2_open() with
->>
->>     d07b26fe7c1c ("smb: client: fix -EACCES when creating read-only file without O_EXCL")
->>
->> That's also the reason Sashiko is not able to apply the patches,
->> so there's no Sashiko review of this series yet.
->>
->> The following smbdirect series depend on the same combination, so
->> having ksmbd-for-next on v7.4-rc6 would help for them as well.
-> 
-> I don't think you need any of that.  linux-next already has all the
-> commits you need for this series to work.
-> 
-> You probably want to use the 'base-commit: ...' tags to tell sashiko
-> where to apply your series on top and then perform the reviews.  AFAICT,
-> it should work.
+Fixes: 68d7115d77a8 ("mtd: spi-nor: sfdp: get the 1-1-8 and 1-8-8 page programs from 4BAIT")
+Cc: stable@vger.kernel.org
+Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+---
 
-I think I've figure that out and will post a v5 shortly.
+Changelog:
 
-> Additionally, this series should go through #cifs-next with reviews from
-> Namjae on the smbdirect patches.
+v3:
+- The octal PP bits appeared in JESD216C and not JESD216F.
 
-Yes.
+v2:
+- Skip these bits when parsing the 4BAIT.
+- Check the top-level SFDP header version rather than the BFPT header
+- Added Fixes: tag
+---
+ drivers/mtd/spi-nor/sfdp.c | 8 ++++++++
+ drivers/mtd/spi-nor/sfdp.h | 1 +
+ 2 files changed, 9 insertions(+)
 
-metze
+diff --git a/drivers/mtd/spi-nor/sfdp.c b/drivers/mtd/spi-nor/sfdp.c
+index 4d77354ee1b2..39b0c530ad4c 100644
+--- a/drivers/mtd/spi-nor/sfdp.c
++++ b/drivers/mtd/spi-nor/sfdp.c
+@@ -1103,6 +1103,7 @@ static int spi_nor_parse_4bait(struct spi_nor *nor,
+ 	struct spi_nor_pp_command *params_pp = params->page_programs;
+ 	struct spi_nor_erase_map *map = &params->erase_map;
+ 	struct spi_nor_erase_type *erase_type = map->erase_type;
++	struct sfdp_header *sfdp_header = spi_nor_sfdp_get_header(nor);
+ 	u32 *dwords;
+ 	size_t len;
+ 	u32 addr, discard_hwcaps, read_hwcaps, pp_hwcaps, erase_mask;
+@@ -1156,7 +1157,14 @@ static int spi_nor_parse_4bait(struct spi_nor *nor,
+ 		 * SFDP table that indicates support for Page Program Commands.
+ 		 * Bypass the params->hwcaps.mask and consider 4BAIT the biggest
+ 		 * authority for specifying Page Program support.
++		 *
++		 * The octal page program bits are reserved before JESD216C,
++		 * so skip them entirely.
+ 		 */
++		if ((program->hwcaps & (SNOR_HWCAPS_PP_1_1_8 | SNOR_HWCAPS_PP_1_8_8)) &&
++		    sfdp_header->minor < SFDP_JESD216C_MINOR)
++			continue;
++
+ 		discard_hwcaps |= program->hwcaps;
+ 		if (dwords[SFDP_DWORD(1)] & program->supported_bit)
+ 			pp_hwcaps |= program->hwcaps;
+diff --git a/drivers/mtd/spi-nor/sfdp.h b/drivers/mtd/spi-nor/sfdp.h
+index 1e49ed548a7e..a6f35d80a4a2 100644
+--- a/drivers/mtd/spi-nor/sfdp.h
++++ b/drivers/mtd/spi-nor/sfdp.h
+@@ -12,6 +12,7 @@
+ #define SFDP_JESD216_MINOR	0
+ #define SFDP_JESD216A_MINOR	5
+ #define SFDP_JESD216B_MINOR	6
++#define SFDP_JESD216C_MINOR	7
+ #define SFDP_JESD216F_MINOR	10
+ 
+ /* SFDP DWORDS are indexed from 1 but C arrays are indexed from 0. */
+-- 
+2.47.3
+
