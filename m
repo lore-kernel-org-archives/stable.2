@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926982;
-	b=wXhr6H6SIJqbYTky0z8Uv6zf4MQk3FNYi2SnaLxOtBWXk3lw9cCkrL17vWf97LXKGMkx
-	 UOyh/nH8XDXpP8w3wXyS+u3/Uq0JRKHTZA1XRt4MnN7d7q48XS7fBNyZo6fqD7B/aRZlR
-	 W9uHaGH46U4MekrxKcXOWmiqGi2jNtaC2P2Q1a3YCfQiB+onTz4nlOVOarZGWPf+TW2et
-	 BaphR1UcntdyvANqiMXEzXE6oVCx2BymBj7l/1CJiVffFZALz7NWYUuv4hTxTncLYLJNd
-	 3RhRUN9LD+Qpo7OPBBrG7yV4Muxyu7uMSLVZP/qg/XChi/drbjWdJe25Dj7iQEUEAEA==
+	t=1796926983;
+	b=UY+flzBxLO8Y8cQyzKlOEGeAvSr5XexNLiKmfXki1YniN/u4Hd7Y1qgj+L6IJR8x19Af
+	 ocCo/rJCV16G1rt+3U7xtGKqDR9rhVWwAGlqfFtg3Q9GVfz+Cfv1GkLGiy0hk1s7xFGiA
+	 yhAB4b5k3llnBQQrQWE9W4vTAm8SwHEQNAe/QTHXfh3j+8cDDjMK+UfPrfkGw4tOc0E1S
+	 tXJwZZdATBbk+pvjGsKLTDOTFgajFQfUMqFk9dh7EByNPkV4lPUdF7Dtzko4WIZTrX6il
+	 1OZnfTLBp/WpWr29bP5OeL6PYvEpNAs01rfi5MaGmBQaMnTFgw2XbyDmnRvMVwH+Wfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926983;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GCUAxcoujQut+XPvBqnX8qNcj4yTFVFSb4Cltj/gn+U=;
-	b=MVhNcUwIWeFDIqoJWddahtJVviKjEtRLbnkYnoLvw+83Deu2pC7XXFL6663z+6C82rCl
-	 SPDrecj5tmmDlAGj/AyGN5oel6l3/LAwbQ/2jLAqrCZ5TLoesauTGMvpoVx6Vd0kw9jY5
-	 pO0mroiC+jTD2NfhbArL7u3IXbo3XfXGTkE5MWEA1OalocoIvndSCg/obSE7C7fhbGhqz
-	 pbE8wiRIEGw0c+02Bkh2ep6h/CHcchVs45Tevcuks9XNlu9KeRtoy3yw4xNuLetbCGM+s
-	 gx+JKPzHbIEzTM9vCy/5whwPiHEbL+Rs9Lf0PlqZ1FYYDUnxESnRk6ncrVJhECYSZ2A==
+	bh=ZwIGFz4pyk0mbHFKhrnZsXLmurycKQeCcYJMr6FjttQ=;
+	b=UQzKX2fMkkeCcmuJ7rY+h8j64LUwUA8rmyA1qR0zrTLerchzWRA2GhfhBKLobbJxumuR
+	 ZclHOC+YQEfzMiRRjP7FoQBRrzD0O143qyfj8DqcEQNrqn7whvoYwM7oqF5FonT/u0kfi
+	 EkLO61TPLcFdx0hDs+YyD36Tug1yRpDiU0ZwUfwZBjRBSCOkO5PCIz4DpPifxJM8dl6MA
+	 ggSmHdeezOTbM2nkHtz4FQYlcbJRhvgXI2TgpZ8O8cM6EYQBNTCAGu/y0JjDJ0CI/Xo3M
+	 bFOdWyQskzTs2Oy1Ol9A4tmJ4kxtt94HpIYl3vqjttmh2GEChh6ZFidWU37OgX+PPLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUEitF2+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTL3zYOk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE2A606A325
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:23:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3774F606A325
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:23:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUEitF2+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B3DE1F00936;
-	Thu, 10 Dec 2026 18:23:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTL3zYOk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ACA61F0092B;
+	Thu, 10 Dec 2026 18:23:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796926982;
-	bh=GCUAxcoujQut+XPvBqnX8qNcj4yTFVFSb4Cltj/gn+U=;
+	bh=ZwIGFz4pyk0mbHFKhrnZsXLmurycKQeCcYJMr6FjttQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EUEitF2+EDwgoEiUssMMvzpfpC9B5eCrCTcdCq66CocO6eYLDZNq6AQqdecIdyb0s
-	 +BEN+sVJMqnTErbmd0WCDPodFtL4PIogHCu/bfgm8fmQMRK9rQkoKiO6QUaX4fnFOf
-	 Wy1QuZdVajGUY3FVi0jnd2UJdg0ydB0/kOV+NIKni2z0Gv3/lJU1FoGYlOBBcPMP6V
-	 hExcbcIS2PjMIV2z2gd1a9jiufPeVwe4FeGZlW+1vSQQc41Izy6kZg1jzb6toxYrVx
-	 25y9ZZKyCkEqSK05j9s5vaUCeYY1mbwwY/shs6Lt9x6osGF3pBK9s+qcvCTq12jrT0
-	 JJ1/XR6I/KuMA==
+	b=PTL3zYOkyQ6QwQTPMpeEAGtfT4mcaQqdQN/HlkqexQCZTBEdfc5pv+FER+tY6SH17
+	 PHd0Ik6Uc4HO6gJrHEbbbdnEC9dYByaSLyn0s2pc1rAz5E35WTlTBDtTrdSGQ0zl1l
+	 y4NFBnae0j4VQCzKnpF0sQglLRLQQsNJxBCfVR1cSa99EXlUh7KfCUWrhZes64RcBG
+	 43a5MvR87A2Hma8kfFaC3HW8seUZmFa+2m1ULmbqZtljLKmv8Buv7hJ03jaUX1WLvq
+	 tKMvArqJwoa/ZvB4i+bWBEEVF2CWIgVFiuQWWeDYcPxtE0B9c9x0qKUqKKIaotmrDm
+	 sNG1r3fo2vgAQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Wangyang Guo <wangyang.guo@intel.com>,
-	Tim Chen <tim.c.chen@linux.intel.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
+Cc: Breno Leitao <leitao@debian.org>,
 	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 1/6] workqueue: Reduce expensive locks for unbound workqueue
-Date: Thu, 10 Dec 2026 13:22:55 -0500
-Message-ID: <20261210181250.3919120-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y 2/6] workqueue: rename wq->unbound_attrs to wq->attrs
+Date: Thu, 10 Dec 2026 13:22:56 -0500
+Message-ID: <20261210181250.3919120-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121020-starved-umbilical-8cac@gregkh>
+In-Reply-To: <20261210181250.3919120-1-sashal@kernel.org>
 References: <2026121020-starved-umbilical-8cac@gregkh>
+ <20261210181250.3919120-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,89 +62,244 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Wangyang Guo <wangyang.guo@intel.com>
+From: Breno Leitao <leitao@debian.org>
 
-[ Upstream commit 85f0d8e39affb7b88401b1e0542230a7af985b96 ]
+[ Upstream commit 464e454e1cb4c22836fd7d1a17b3c3b11f47d989 ]
 
-For unbound workqueue, pwqs usually map to just a few pools. Most of
-the time, pwqs will be linked sequentially to wq->pwqs list by cpu
-index.  Usually, consecutive CPUs have the same workqueue attribute
-(e.g. belong to the same NUMA node). This makes pwqs with the same
-pool cluster together in the pwq list.
+The unbound prefix says which workqueues currently have the field rather
+than what it holds, and the next patch allocates it for every workqueue.
+Rename it first so that change stays a single line.
 
-Only do lock/unlock if the pool has changed in flush_workqueue_prep_pwqs().
-This reduces the number of expensive lock operations.
+tools/workqueue/wq_dump.py reads the field by name, so rename it there
+too.
 
-The performance data shows this change boosts FIO by 65x in some cases
-when multiple concurrent threads write to xfs mount points with fsync.
+wq_sysfs_unbound_attrs[] keeps its name: it is the set of sysfs files
+that only unbound workqueues expose.
 
-FIO Benchmark Details
-- FIO version: v3.35
-- FIO Options: ioengine=libaio,iodepth=64,norandommap=1,rw=write,
-  size=128M,bs=4k,fsync=1
-- FIO Job Configs: 64 jobs in total writing to 4 mount points (ramdisks
-  formatted as xfs file system).
-- Kernel Codebase: v6.12-rc5
-- Test Platform: Xeon 8380 (2 sockets)
+No functional change.
 
-Reviewed-by: Tim Chen <tim.c.chen@linux.intel.com>
-Signed-off-by: Wangyang Guo <wangyang.guo@intel.com>
-Reviewed-by: Lai Jiangshan <jiangshanlai@gmail.com>
+Signed-off-by: Breno Leitao <leitao@debian.org>
 Signed-off-by: Tejun Heo <tj@kernel.org>
+
+Rename the attribute pointer and update the workqueue dump tool to read
+the new name. Keep the existing allocator and its WQ_UNBOUND guard.
+
+Bring forward the flush_node member and its list initialization. The
+drain fix inserts nr_started next to this member, and the subsequent
+flush changes use it to track pool-workqueues that need flushing.
+
 Stable-dep-of: 94ff2d27fafa ("workqueue: Fix drain_workqueue() missing work items chained across pwqs")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/workqueue.c | 22 ++++++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+ kernel/workqueue.c         | 40 ++++++++++++++++++++------------------
+ tools/workqueue/wq_dump.py |  6 +++---
+ 2 files changed, 24 insertions(+), 22 deletions(-)
 
 diff --git a/kernel/workqueue.c b/kernel/workqueue.c
-index 348d7433ce744..a8a609de6b1e7 100644
+index a8a609de6b1e7..a93a5f1f2a131 100644
 --- a/kernel/workqueue.c
 +++ b/kernel/workqueue.c
-@@ -3906,16 +3906,28 @@ static bool flush_workqueue_prep_pwqs(struct workqueue_struct *wq,
- {
- 	bool wait = false;
- 	struct pool_workqueue *pwq;
-+	struct worker_pool *current_pool = NULL;
+@@ -263,6 +263,7 @@ struct pool_workqueue {
+ 	int			refcnt;		/* L: reference count */
+ 	int			nr_in_flight[WORK_NR_COLORS];
+ 						/* L: nr of in_flight works */
++	struct list_head	flush_node;	/* FN: node on wq_flush_pnode->pwqs */
+ 	bool			plugged;	/* L: execution suspended */
  
- 	if (flush_color >= 0) {
- 		WARN_ON_ONCE(atomic_read(&wq->nr_pwqs_to_flush));
- 		atomic_set(&wq->nr_pwqs_to_flush, 1);
+ 	/*
+@@ -358,7 +359,7 @@ struct workqueue_struct {
+ 	int			saved_max_active; /* WQ: saved max_active */
+ 	int			saved_min_active; /* WQ: saved min_active */
+ 
+-	struct workqueue_attrs	*unbound_attrs;	/* PW: only for unbound wqs */
++	struct workqueue_attrs	*attrs;	/* PW: workqueue attributes */
+ 	struct pool_workqueue __rcu *dfl_pwq;   /* PW: only for unbound wqs */
+ 
+ #ifdef CONFIG_SYSFS
+@@ -746,7 +747,7 @@ static struct pool_workqueue *unbound_pwq(struct workqueue_struct *wq, int cpu)
+  * unbound_effective_cpumask - effective cpumask of an unbound workqueue
+  * @wq: workqueue of interest
+  *
+- * @wq->unbound_attrs->cpumask contains the cpumask requested by the user which
++ * @wq->attrs->cpumask contains the cpumask requested by the user which
+  * is masked with wq_unbound_cpumask to determine the effective cpumask. The
+  * default pwq is always mapped to the pool with the current effective cpumask.
+  */
+@@ -4960,7 +4961,7 @@ static void rcu_free_wq(struct rcu_head *rcu)
+ 
+ 	wq_free_lockdep(wq);
+ 	free_percpu(wq->cpu_pwq);
+-	free_workqueue_attrs(wq->unbound_attrs);
++	free_workqueue_attrs(wq->attrs);
+ 	kfree(wq);
+ }
+ 
+@@ -5188,6 +5189,7 @@ static void init_pwq(struct pool_workqueue *pwq, struct workqueue_struct *wq,
+ 	pwq->refcnt = 1;
+ 	INIT_LIST_HEAD(&pwq->inactive_works);
+ 	INIT_LIST_HEAD(&pwq->pending_node);
++	INIT_LIST_HEAD(&pwq->flush_node);
+ 	INIT_LIST_HEAD(&pwq->pwqs_node);
+ 	INIT_LIST_HEAD(&pwq->mayday_node);
+ 	kthread_init_work(&pwq->release_work, pwq_release_workfn);
+@@ -5406,7 +5408,7 @@ static void apply_wqattrs_commit(struct apply_wqattrs_ctx *ctx)
+ 	/* all pwqs have been created successfully, let's install'em */
+ 	mutex_lock(&ctx->wq->mutex);
+ 
+-	copy_workqueue_attrs(ctx->wq->unbound_attrs, ctx->attrs);
++	copy_workqueue_attrs(ctx->wq->attrs, ctx->attrs);
+ 
+ 	/* save the previous pwqs and install the new ones */
+ 	for_each_possible_cpu(cpu)
+@@ -5498,7 +5500,7 @@ static void unbound_wq_update_pwq(struct workqueue_struct *wq, int cpu)
+ 
+ 	lockdep_assert_held(&wq_pool_mutex);
+ 
+-	if (!(wq->flags & WQ_UNBOUND) || wq->unbound_attrs->ordered)
++	if (!(wq->flags & WQ_UNBOUND) || wq->attrs->ordered)
+ 		return;
+ 
+ 	/*
+@@ -5508,7 +5510,7 @@ static void unbound_wq_update_pwq(struct workqueue_struct *wq, int cpu)
+ 	 */
+ 	target_attrs = unbound_wq_update_pwq_attrs_buf;
+ 
+-	copy_workqueue_attrs(target_attrs, wq->unbound_attrs);
++	copy_workqueue_attrs(target_attrs, wq->attrs);
+ 	wqattrs_actualize_cpumask(target_attrs, wq_unbound_cpumask);
+ 
+ 	/* nothing to do if the target cpumask matches the current pwq */
+@@ -5760,8 +5762,8 @@ static struct workqueue_struct *__alloc_workqueue(const char *fmt,
+ 		return NULL;
+ 
+ 	if (flags & WQ_UNBOUND) {
+-		wq->unbound_attrs = alloc_workqueue_attrs();
+-		if (!wq->unbound_attrs)
++		wq->attrs = alloc_workqueue_attrs();
++		if (!wq->attrs)
+ 			goto err_free_wq;
  	}
  
-+	/*
-+	 * For unbound workqueue, pwqs will map to only a few pools.
-+	 * Most of the time, pwqs within the same pool will be linked
-+	 * sequentially to wq->pwqs by cpu index. So in the majority
-+	 * of pwq iters, the pool is the same, only doing lock/unlock
-+	 * if the pool has changed. This can largely reduce expensive
-+	 * lock operations.
-+	 */
- 	for_each_pwq(pwq, wq) {
--		struct worker_pool *pool = pwq->pool;
--
--		raw_spin_lock_irq(&pool->lock);
-+		if (current_pool != pwq->pool) {
-+			if (likely(current_pool))
-+				raw_spin_unlock_irq(&current_pool->lock);
-+			current_pool = pwq->pool;
-+			raw_spin_lock_irq(&current_pool->lock);
-+		}
- 
- 		if (flush_color >= 0) {
- 			WARN_ON_ONCE(pwq->flush_color != -1);
-@@ -3932,9 +3944,11 @@ static bool flush_workqueue_prep_pwqs(struct workqueue_struct *wq,
- 			pwq->work_color = work_color;
- 		}
- 
--		raw_spin_unlock_irq(&pool->lock);
+@@ -5839,7 +5841,7 @@ static struct workqueue_struct *__alloc_workqueue(const char *fmt,
+ 		free_node_nr_active(wq->node_nr_active);
  	}
+ err_free_wq:
+-	free_workqueue_attrs(wq->unbound_attrs);
++	free_workqueue_attrs(wq->attrs);
+ 	kfree(wq);
+ 	return NULL;
+ err_unlock_destroy:
+@@ -6748,7 +6750,7 @@ int workqueue_online_cpu(unsigned int cpu)
  
-+	if (current_pool)
-+		raw_spin_unlock_irq(&current_pool->lock);
-+
- 	if (flush_color >= 0 && atomic_dec_and_test(&wq->nr_pwqs_to_flush))
- 		complete(&wq->first_flusher->done);
+ 	/* update pod affinity of unbound workqueues */
+ 	list_for_each_entry(wq, &workqueues, list) {
+-		struct workqueue_attrs *attrs = wq->unbound_attrs;
++		struct workqueue_attrs *attrs = wq->attrs;
+ 
+ 		if (attrs) {
+ 			const struct wq_pod_type *pt = wqattrs_pod_type(attrs);
+@@ -6784,7 +6786,7 @@ int workqueue_offline_cpu(unsigned int cpu)
+ 	cpumask_clear_cpu(cpu, wq_online_cpumask);
+ 
+ 	list_for_each_entry(wq, &workqueues, list) {
+-		struct workqueue_attrs *attrs = wq->unbound_attrs;
++		struct workqueue_attrs *attrs = wq->attrs;
+ 
+ 		if (attrs) {
+ 			const struct wq_pod_type *pt = wqattrs_pod_type(attrs);
+@@ -6989,7 +6991,7 @@ static int workqueue_apply_unbound_cpumask(const cpumask_var_t unbound_cpumask)
+ 		if (!(wq->flags & WQ_UNBOUND) || (wq->flags & __WQ_DESTROYING))
+ 			continue;
+ 
+-		ctx = apply_wqattrs_prepare(wq, wq->unbound_attrs, unbound_cpumask);
++		ctx = apply_wqattrs_prepare(wq, wq->attrs, unbound_cpumask);
+ 		if (IS_ERR(ctx)) {
+ 			ret = PTR_ERR(ctx);
+ 			break;
+@@ -7173,7 +7175,7 @@ static ssize_t wq_nice_show(struct device *dev, struct device_attribute *attr,
+ 	int written;
+ 
+ 	mutex_lock(&wq->mutex);
+-	written = scnprintf(buf, PAGE_SIZE, "%d\n", wq->unbound_attrs->nice);
++	written = scnprintf(buf, PAGE_SIZE, "%d\n", wq->attrs->nice);
+ 	mutex_unlock(&wq->mutex);
+ 
+ 	return written;
+@@ -7190,7 +7192,7 @@ static struct workqueue_attrs *wq_sysfs_prep_attrs(struct workqueue_struct *wq)
+ 	if (!attrs)
+ 		return NULL;
+ 
+-	copy_workqueue_attrs(attrs, wq->unbound_attrs);
++	copy_workqueue_attrs(attrs, wq->attrs);
+ 	return attrs;
+ }
+ 
+@@ -7227,7 +7229,7 @@ static ssize_t wq_cpumask_show(struct device *dev,
+ 
+ 	mutex_lock(&wq->mutex);
+ 	written = scnprintf(buf, PAGE_SIZE, "%*pb\n",
+-			    cpumask_pr_args(wq->unbound_attrs->cpumask));
++			    cpumask_pr_args(wq->attrs->cpumask));
+ 	mutex_unlock(&wq->mutex);
+ 	return written;
+ }
+@@ -7263,13 +7265,13 @@ static ssize_t wq_affn_scope_show(struct device *dev,
+ 	int written;
+ 
+ 	mutex_lock(&wq->mutex);
+-	if (wq->unbound_attrs->affn_scope == WQ_AFFN_DFL)
++	if (wq->attrs->affn_scope == WQ_AFFN_DFL)
+ 		written = scnprintf(buf, PAGE_SIZE, "%s (%s)\n",
+ 				    wq_affn_names[WQ_AFFN_DFL],
+ 				    wq_affn_names[wq_affn_dfl]);
+ 	else
+ 		written = scnprintf(buf, PAGE_SIZE, "%s\n",
+-				    wq_affn_names[wq->unbound_attrs->affn_scope]);
++				    wq_affn_names[wq->attrs->affn_scope]);
+ 	mutex_unlock(&wq->mutex);
+ 
+ 	return written;
+@@ -7304,7 +7306,7 @@ static ssize_t wq_affinity_strict_show(struct device *dev,
+ 	struct workqueue_struct *wq = dev_to_wq(dev);
+ 
+ 	return scnprintf(buf, PAGE_SIZE, "%d\n",
+-			 wq->unbound_attrs->affn_strict);
++			 wq->attrs->affn_strict);
+ }
+ 
+ static ssize_t wq_affinity_strict_store(struct device *dev,
+@@ -7484,7 +7486,7 @@ int workqueue_sysfs_register(struct workqueue_struct *wq)
+ 	dev_set_name(&wq_dev->dev, "%s", wq->name);
+ 
+ 	/*
+-	 * unbound_attrs are created separately.  Suppress uevent until
++	 * attrs are created separately.  Suppress uevent until
+ 	 * everything is ready.
+ 	 */
+ 	dev_set_uevent_suppress(&wq_dev->dev, true);
+diff --git a/tools/workqueue/wq_dump.py b/tools/workqueue/wq_dump.py
+index d29b918306b48..ffab7493b6019 100644
+--- a/tools/workqueue/wq_dump.py
++++ b/tools/workqueue/wq_dump.py
+@@ -85,7 +85,7 @@ def wq_type_str(wq):
+         if wq.flags & WQ_ORDERED:
+             return f'{"ordered":{wq_type_len}}'
+         else:
+-            if wq.unbound_attrs.affn_strict:
++            if wq.attrs.affn_strict:
+                 return f'{"unbound,S":{wq_type_len}}'
+             else:
+                 return f'{"unbound":{wq_type_len}}'
+@@ -204,8 +204,8 @@ for wq in list_for_each_entry('struct workqueue_struct', workqueues.address_of_(
+         continue
+ 
+     print(f'{wq.name.string_().decode():{WQ_NAME_LEN}}', end='')
+-    if wq.unbound_attrs.value_() != 0:
+-        print(f' {cpumask_str(wq.unbound_attrs.cpumask):{ucpus_len}}', end='')
++    if wq.attrs.value_() != 0:
++        print(f' {cpumask_str(wq.attrs.cpumask):{ucpus_len}}', end='')
+     else:
+         print(f' {"":{ucpus_len}}', end='')
  
 -- 
 2.53.0
