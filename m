@@ -1,58 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796943906;
-	b=es/E9d1pY5BzsK7zqkHPoeb3izJyCoI2b4JoqJkzPuOfENHPLPlVX9DCEqiqZ/5f4Nng
-	 IEosLBfkYpz3iD/qwJB9vQYUflPM5CTOJrNfXKqzO6fxTjvJVaPO5ZuQfRq8HjjSBP/wC
-	 FKBizjr12wL/pWfJTGkLSOpmbah1cv6+APvJUcwZFi/47JkIEYyvOVaF/uPhO2TrQcSRc
-	 qiwnfSDzePocmr6yYFFN6h1GCosL0zFwZLzVpOUB0pilXoM3eHyU1rc2afb1JrANnpCjp
-	 V0z7X0EH6HK+LvCMdGruI6MLFk1pGwF+/AS3ZGXBHJJJPxwzw8dwavlAJAc/s/8FxAQ==
+	t=1796943941;
+	b=uWItCogej4BRQkCwR1ZRQZh/zIQO93G/sErR7tbZB939Be2VQJJEEd85QVlqLRW8C0UZ
+	 zaIWYR1UJd/GAn+YZEtqfl+E0sle8RWPGZmQXI7eXK8NqEw54WsWx6BoeowU7Tv5jk8FZ
+	 WmyrSH1bC8qJ3vYPsiHpc40IkGtKcVyINY2UNbRdBEoFKUwz57fJaVnK51UyO4HTsjZ7X
+	 57PgVkiyySe/F566Zzv2DSIQfjQfTQPQCfcsneMrI4darBb477Y2prSKXV8vv0pm6TuI7
+	 dp79tm1sPP6m4usK/f9cGhtgtbLtg/f7fc3gR7Vkot5ohI2gOdU0D2xGDNJENgbj95g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796943906;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZvzgvSzpy2rCeHKstIjaSnZ+DWT2w1nf/y5JiR3kxs4=;
-	b=dMJr7lOupbuhb6PRHJCDM05XolLK4+BRvl8bzplo54Gvtbye6jcRXs81Ls7JSvReEWbp
-	 o7c5UTw0t1r8/fcsG22dDST9I5wtrft/eIpcva/Ds67nIRFD3XUdSrADWJH+8NLsQufXy
-	 7Wy2j3HpHeoWUWK0ypJNGqC43PTwiAtt27z0Vf5pbNC5c3O3lR0h0pm5LiCuTrzV7eszl
-	 N+f9CMdGDeAtHpmjVaP/iHFoEs36rtaV7ljWo8PQ3l035sL4YIadAN6OJpZk+BEXYykDk
-	 JfK67rvPGsnDrpO6jTNKp2q6pelw8jaoOOC4u3PNvLyvsye/oS7QUBVE+OzWOAUMhww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796943941;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=X4HpJBkR8O+OurZaozSso6fd1i3xM7+NBDH/9fQxbNU=;
+	b=WQVlaLjyYTPkpH16mwkieF0bUW3GwSo2/wGSkwQxXimTybc4pg4n1jYzMhglN/mg4y3L
+	 rt8B5kEpW+vt/quSTX0nLybR5KbJimy+nICGNBIW3DR+rGQp1YObETlimuC/Iho6f1QCR
+	 WpI6fUmhKWc0uq5oD6kOHLn7AxEPkWeay3I0pRxi2frx1a2xmnBTZilYPKlLk10/xUM7E
+	 0LwAhi/C2oiD6S0c7HXrijliqkC1muIPeTYXTWVhnOePhw1JVFGGa0W+yLQkhQ97Qd/WF
+	 p88gt7QHVIhJ3FCSD1lkAWeApfKbmW0pgUoTcxCEP0+cy63wBhSHzmPDJ4NLuhq1ZCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzNss7Kw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=FQsvDoUG;
+	arc=none smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F9AD606A331
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 23:05:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EB9606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 23:05:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3EB9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzNss7Kw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3AA91F0092B;
-	Thu, 10 Dec 2026 23:05:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796943906;
-	bh=ZvzgvSzpy2rCeHKstIjaSnZ+DWT2w1nf/y5JiR3kxs4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TzNss7KwqpA93t40oUK7P8V4Wa6arvF0VSoyVKHV6srDIZ7RLufqH+LRmnRRU3+ow
-	 D4hvbYoDj+8hktxgDXkTZBS4NddAzBV9miD9Q+6j7v0rsYR+FPZw1gPwuQ0TVLlyYB
-	 oGjNGdT7bhsbYfSzEz3HhfcwQOInpQF9u2NOFSrFqOhjbMMzKkLww0QqQR86H8iQYT
-	 IXxYaGU3ikxnEt0hfsI7PFmaEbYdurhex3Th8G/QSNlDNAQo9C0+3pDKKzolhpySpQ
-	 KkmxViYV3/ThqGeVOhxvDY9zc2zqzaZqFCyffJI3M06KX1MCdMpGqge5UV8qNzkm67
-	 jOlG+FV17EvZA==
-From: Nathan Chancellor <nathan@kernel.org>
-To: gregkh@linuxfoundation.org,
-	sashal@kernel.org,
-	stable@vger.kernel.org
-Cc: Ard Biesheuvel <ardb@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>
-Subject: [PATCH 6.6 v2 2/2] arm64: Drop stdint.h type overrides from asm/neon-intrinsics.h
-Date: Thu, 10 Dec 2026 16:04:17 -0700
-Message-ID: <20261210230415.662203-4-nathan@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210230415.662203-2-nathan@kernel.org>
-References: <20261210230415.662203-2-nathan@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=FQsvDoUG
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8629c7cc36eso41264a34.3
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:05:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1796943940; x=1797548740; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=X4HpJBkR8O+OurZaozSso6fd1i3xM7+NBDH/9fQxbNU=;
+        b=FQsvDoUGiWav0Jx1YSXKcDjsP/7jgE3k7BcPF3lTXLVHeKL6ytdgRC2Td9kFCWdWo1
+         k+Tm2rLLsWkOWr3j3evBDLFmjOettYiv51aG1/pkoaeiKV/kG8sSxUIViQkHRlogmjl0
+         7Tare9SugyR+je4vSr06WNuzYCbDTPS7roq6Q=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796943940; x=1797548740;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X4HpJBkR8O+OurZaozSso6fd1i3xM7+NBDH/9fQxbNU=;
+        b=C0vvB5sYDk8yk/UDJPaFXayyci1USMtNa90omfGP3bkguSH3WLkicwOY/f7gxIXeMq
+         h5kqQlmE2xy4IrfcUO3xVCPiA/unWMtEijHHZSjdAGMIe+rWiAeEyydDPc5AdySKRrCY
+         5Lh0v+dgmVSlghNlhSwQPt1H3SkoKKOFScMMKLwfhtZTNsY5+AYDGzjViEddT7WYqiMT
+         H69zmLr7d6VqiiZP25KB47tIUJhesNaoH5VVZERCPfZKxRLUI9qzJxaIz4AGvYEVPbv/
+         qfoDQHL4ueouOm9K3XsHhRwGQ2dV8pDxdNKF7Ws16P2EhzdnOeO1yOCTN6NPRmMSulBo
+         Nbfw==
+X-Forwarded-Encrypted: i=1; AL+hErEHr2FDHRfM4inWP2RdRTyKarT1nFsYHyYo5VHafoSceMKLfLtTYEAXwW86oT8y3iOR98Bdvao=@vger.kernel.org
+X-Gm-Message-State: APuU4Z98ZVVBcupXZ9BfQNM9+7sMNyPMOn6A7IE36mZojm5MGWsYXPEU
+	YiBD/trZ2C82NL+XeDPBdwDg7Ux1F/Jmbbxf55uRosObC6x23YPMeIt27ZuQ8HV0cAs=
+X-Gm-Gg: AZFdTZeU5Fm1Oo1VYRPVnIz1V9PAiSLJjje3ceCXBh+GfSVfEFr/4517jduDX9Cth5/
+	gtOmQ8xbRJF37roiBw0jbjHnKa+PQGGfV3LvCnQnWhy9UhvgkoBNx1rJe7P06w5fsQpI4zvaGye
+	YExxQjaFZ8TTX95rK/yrGviZD+umxqsLWAe7zDg5Rar/9dV372hcwU1Oditx3Id8rscPYMqWb+Y
+	uMbu3u8b6z3ROZctkvobGgCfcWN9Rfy7o1Cg6SXalX+w3FBWOJLPwAM2LaKfw20AgWgEiqVw9ri
+	fzY0PqMUBLomF5hRzm7YkDmwWlfGsSHqzNd+4h/CG5nK6PDUrz0Jr/xaj/OZPTPZgKfa3Q8uW5a
+	zaKNgXfaebibappAyAYYmZSCIn7dmWZ4AKHPxBgXzF2yZMsNvqD1GvTbE+ObXa/fqGO+GwiQznV
+	oCbaDKE0HNdZAiE3kGRnhmRpjEmWRo4LFCQw94eIFVMoO2VEX9yc4xHP1rSg5UW3Z8RGY3Zjr9p
+	pZrPHDnrCx5hld+ldXeCVmLqiRu+0FuCkq2j3sfrl9mm90Kk/7CETJ1yVnU8X2kP0mxEyXJhz8h
+	HSKzQzjWlP5/d4P0tnYEjsEH2myzMCtuvEuFl68=
+X-Received: by 2002:a05:6830:4488:b0:864:4c2b:1439 with SMTP id 46e09a7af769-8645bf95b07mr1159983a34.27.1796943939872;
+        Thu, 10 Dec 2026 15:05:39 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8645db4b1ffsm320656a34.17.2026.12.10.15.05.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 15:05:39 -0800 (PST)
+Message-ID: <5676e5c0-8550-4b80-bdd0-281f2291a813@linuxfoundation.org>
+Date: Thu, 10 Dec 2026 16:05:36 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,78 +89,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.1 000/443] 6.1.195-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com,
+ Shuah Khan <skhan@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Ard Biesheuvel <ardb@kernel.org>
+On 12/10/26 06:33, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.1.195 release.
+> There are 443 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Sat, 12 Dec 2026 13:39:30 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.195-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.1.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
+> 
 
-commit a041bdbe1f3a8efa8a527a89c84d3771232b4942 upstream.
+Compiled and booted on my test system. No dmesg regressions.
 
-None of the users of NEON intrinsics include <linux/types.h> anymore,
-and so there is no longer a need to override __INT64_TYPE__ and
-__UINT64_TYPE__ in order to make the definitions of int64_t and uint64_t
-provided by the compiler's freestanding <stdint.h> compatible with the
-kernel's. So drop the overrides.
+Tested-by: Shuah Khan <skhan@linuxfoundation.org>
 
-This also means that uint64_t now matches the type that Clang uses for
-64-bit quantities in the prototypes of its NEON builtins, and so the
--Wincompatible-pointer-types warnings that are currently being disabled
-for all NEON intrinsics code will no longer occur. So drop the pragma
-that disables them as well.
-
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-Tested-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
----
-v2: no change
----
- arch/arm64/include/asm/neon-intrinsics.h | 24 +++++-------------------
- 1 file changed, 5 insertions(+), 19 deletions(-)
-
-diff --git a/arch/arm64/include/asm/neon-intrinsics.h b/arch/arm64/include/asm/neon-intrinsics.h
-index 5f13505d39fc..43cdf4d16170 100644
---- a/arch/arm64/include/asm/neon-intrinsics.h
-+++ b/arch/arm64/include/asm/neon-intrinsics.h
-@@ -6,23 +6,13 @@
- #ifndef __ASM_NEON_INTRINSICS_H
- #define __ASM_NEON_INTRINSICS_H
- 
--#include <asm-generic/int-ll64.h>
--
- /*
-- * In the kernel, u64/s64 are [un]signed long long, not [un]signed long.
-- * So by redefining these macros to the former, we can force gcc-stdint.h
-- * to define uint64_t / in64_t in a compatible manner.
-+ * <arm_neon.h> includes <stdint.h>, which defines some C99 types differently
-+ * from <linux/types.h>, so the latter must not be included into code that uses
-+ * NEON intrinsics. The kernel's u8/u16/u32/u64 types can be used alongside the
-+ * C99 ones, so provide those instead.
-  */
--
--#ifdef __INT64_TYPE__
--#undef __INT64_TYPE__
--#define __INT64_TYPE__		long long
--#endif
--
--#ifdef __UINT64_TYPE__
--#undef __UINT64_TYPE__
--#define __UINT64_TYPE__		unsigned long long
--#endif
-+#include <asm-generic/int-ll64.h>
- 
- /*
-  * genksyms chokes on the ARM NEON instrinsics system header, but we
-@@ -33,8 +23,4 @@
- #include <arm_neon.h>
- #endif
- 
--#ifdef CONFIG_CC_IS_CLANG
--#pragma clang diagnostic ignored "-Wincompatible-pointer-types"
--#endif
--
- #endif /* __ASM_NEON_INTRINSICS_H */
--- 
-2.56.1
-
+thanks,
+-- Shuah
