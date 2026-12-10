@@ -1,89 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938643;
-	b=S1BZGVUuiAvCA5lIk00J3Z3Mts+RXyj/qxAIwzNdLd0P7NEOgQwPxZxEAaHADO7H3vOd
-	 anylaf9+2m3TnFQf1lUQVvpbJ7VYzVPRjfs/Bs+zbdw5zaAWaJq5oVaJPdUrGhmvQAA8D
-	 ILmnJFwSBOLFQGLkoPHcWO+7KJsegKROGzQdkI1LzuS7dVY2V9BAOD4DFoNe90dyLn3SZ
-	 tqIJHQNd1YUH0ZMITWHlh/ZLY34ze8kx/2JEX/6DdeDGRWl6rM7MdBIngxdycgT/ZnKPv
-	 67qEx0jM3ptVGOTakFrPXpDr7AnGqqiBM0C7favcIS1UZOY1nwDSCTWhbo1BxLRIwwA==
+	t=1796938744;
+	b=ubNVBT1iuoMhCrobWbR5OIEHabWG2lN4zjAk14yLyX0NqMWrmKe1HivvTCIh6l4Oieyt
+	 0L09YqJy8iQVlAKzn0WFS+DuevBCBM0q9WGpC8E+XrvgCVY7B9rEON1QRr1EpitmXfRVY
+	 K+23XLzz1zwAxOQG7MTzxrEnKUlMvDZ8kI1V2drGzuPjFX/IekOGbST29euALcJxRV7re
+	 OexB3O0etE3tIAJ7k1ksGEMvk0RcJcBYVfh8VGz8j79J6apvJluuVwRV6CtU1r+D4JMEi
+	 Rb2nk3JdmtdhZ2mFvpbXa0EZMjhuk1tDH/k9QKPeOrEzNZ9uMe4GAWfDa3Ecp1xOAhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938643;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=+cdfM2DJ3Y8ms7Dqq50kR/S+ER5TdBf43apcT4jFucM=;
-	b=FGtRHjDJTVJqFgmq1rLey5WrlMAu503CySxsin+fzIgW/CVe/7SApTVtt8ci14PV1X4t
-	 lLEpxNw3cQgYiyaqQtQ8UNEEPkcGnyzMjXsJPrGSh78KjWkNDFBJLD9TeYasUZElzzNLP
-	 XXpaBTeNGMNrlbtO5tGZV2Av+GlxQfF/aIFBG3/hKu+LyWUWYMEXJkjPEaG7ahqKTnqZR
-	 kAe/nK/6q1xU+CQ+kR4i73xtYpsb3Ha1+524Z5RZk4zrPt8bhT62VN6+P6dfMLYiCwdYl
-	 SjR4sVQyIuiD5RMZszh6GfFf8IBl9anliI5zM6umWtvlupQZGDZAXR/8Uvo9z2zFotw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938744;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ulRy1xStWweJ0a49XUJtBtMz5fN+8F+BcwrxKCatJTQ=;
+	b=C4FW4KzxTnTZXmuQ4RuN89c6klYUfNexT0tuX11VJ4O6DcNbdG51ZxZkJjJyI6EM0eGq
+	 6Ol2DQQLyjbWLNHoJJAaqw9N/UyEnAVetrLJgjmizO+ps0cPLiOnBXviNJ3pQjIcJKyPO
+	 sgylHGPkZxICselLvsLfUzQlWR3YT+BUbUX0ADjVSrsGmFWyJUqegYBkJr+xgnfUN+kR7
+	 2VKIeUK2yvMBwZlxV40B2uOp0dGjCEL93ghq+j8YX7WwX+wCjCRp6BarbnS6Ig/uvxlP7
+	 TUWsaKUC6Wg6IorjOUl+DSTEa+YxypvaBDdoiNHkofDQNfv010YAoLESC60D9xnWMLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l1eibiRz;
-	arc=none smtp.remote-ip=209.85.167.45
-Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbVHM+M2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A58E606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 21:37:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A58E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8891A606A31D;
+	Thu, 10 Dec 2026 21:39:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l1eibiRz
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c39f13dde3so149556e87.1
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:37:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796938641; x=1797543441; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+cdfM2DJ3Y8ms7Dqq50kR/S+ER5TdBf43apcT4jFucM=;
-        b=l1eibiRz7UQwlucMQw6W5ksnCkzcXavLdQs0IdY7CP3BB3AaLnxJHIFFKRkj50y5mr
-         4uszkj9fpnpT/l+53EYKxRl22gMVTKbb33d7VYMc7mMwsMhXmZAAbpaQ5X+cQq2K7Qil
-         kGNtBVbEP9QhD9psGKtITBIyAQRP6mqApjDygHQzn97x8n/rX2X6/Mj8hjaqQyFdY5qH
-         J3En/0bzqQ4xCfwln3WRBdWxF9BgIdjhyb6+YjTsmlmJ9Wr5TkEiMxNQTw2NQkH1VtN4
-         0ZQtokYao+6oL0DRE+qr0XSpmFLyoVpc7P26f8N4B4UdMFJ9OAZ/jsklROrLK2AwUNe5
-         XZ/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796938641; x=1797543441;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+cdfM2DJ3Y8ms7Dqq50kR/S+ER5TdBf43apcT4jFucM=;
-        b=ripLj8vV5ZuMhYLDL3nvXwtfosh++bF0FInFZAa5q5Ba16j8+hrQUy8GBLqLX4yD7O
-         sjA63p0E9rjQ7Zj872COVzkQ1JaFARmK0Emt0zbdpRWGkNeE/YL9AAqmaxqWZHrkq6Av
-         Wov6YYbKok0TzfUIczxR1YXAUCF6p5/8kRzZrAw5jQELEeTYDCxAlWbDTEubwqM+WX/P
-         /J59vw4vXlJo1AToK5qPHrukUZDPUUcZ0wej9v+0yWS6W6n3h2YwUJY7Ve1JV3dcMuSc
-         2iBZtolMdUkyg7TKrn37nvfzYzXn+adiD9nznXaYD6p/GS7+GDOpxxNlWZxi1Hm950q9
-         FTnQ==
-X-Gm-Message-State: AB4q+uEEHP0dS8GLcOf4WUfgLilMmIoC/7p5Di8r8MQdbkbEpcZ0AdKi
-	JyiAoPP4qmVXRxWZuTgD0XvO9G4mY5LSpV3GZinSJsIo7R2sVZzZW0fOHlH2XXtHX1c=
-X-Gm-Gg: AZFdTZfyRnC+lKW0VpScgDnLcW7oq9+gPvMrY6/a/L7E7/xp+/FYgl9WLfieHmiR3/k
-	uCpqjeBU6XTdwPNnVhHt77d75nQJ1yAx0dFb/1d2q6Ru8z46/Q8xjwtwfgBteEuZoq8jrKxbKMF
-	jn3RGu5VVPdeziRmWibeLwVX3vCin5uzOgm0yCsJne3R0Ib5pztktc5AicPNIeEhJj89hPIaHYm
-	AfSkngO8kVJTUBWtTwTywdwnTWtyyhwlN79Ee9PyZydXg2V9ITvvwavuOUL99hhRsQYkiiHSFU3
-	KfQttRZ0vfuFnXC7aAPPNyuZcSzRYVtlg+2joaJwXGWueuTtpcPVZq/AGYEgpX1C8hoig2iC3Rf
-	RN/qNP/l1vL1OMefGJr1O+l+ui3TexZQj8KWK4DyHC5uL6++lr1f+C8vxdbpaDxvzCE+4Ee7npt
-	ju6S3arme9aIWaJ+QKDwT1lQAkG424/L4yM3LDp8D0Q6rgTsjlfJKE56tMIGx+uV+7GAn6YGoIm
-	gQA8tYBQ7AV+IFAeQA+/gs0NvL3lkcSxdrNViZOurKBxsPY1Om0RHbZbdMPgsEQMez9tm/OQO0G
-	WZ9k39YU3zUAh3+qUK8b90uvIdEs7kQFCITTbAEjPAU=
-X-Received: by 2002:a05:6512:308e:b0:5c3:a142:bab4 with SMTP id 2adb3069b0e04-5c505571c0amr117464e87.16.1796938641239;
-        Thu, 10 Dec 2026 13:37:21 -0800 (PST)
-Received: from sc-mac-012 ([188.191.29.26])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504a55b26sm126511e87.70.2026.12.10.13.37.19
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 13:37:20 -0800 (PST)
-From: Dmitry Kandybka <d.kandybka@gmail.com>
-To: stable@vger.kernel.org
-Cc: Yao Sang <sangyao@kylinos.cn>,
-	inux-nvme@lists.infradead.org,
-	Dmitry Kandybka <d.kandybka@gmail.com>
-Subject: [PATCH 6.6] nvme: fix command effects log lifetime for multipath heads (CVE-2026-98814)
-Date: Fri, 11 Dec 2026 00:37:16 +0300
-Message-ID: <20261210213718.92823-1-d.kandybka@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbVHM+M2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F19A41F00A04;
+	Thu, 10 Dec 2026 21:39:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796938744;
+	bh=ulRy1xStWweJ0a49XUJtBtMz5fN+8F+BcwrxKCatJTQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=lbVHM+M23BLIChNk9+NdZ++RtwUflDwqFLV0+j6CuAm8P+bfhy6gQIB2ssfmnd6vb
+	 g/uTA0J1+m8cHVSwXjBMT+ztYH66mFPjojwZsodjg+YlH1ap71rRjDd8vYWYXsd7NM
+	 QOGEKaNd+RYSJc+2HSa+SH+7JCpQbfAhgiNsk07dOXb0QoTgw+FUqWCG6bbgh7p9e0
+	 FjgODxI5NiVQtbceUXTsZ5q7asy4woramL6KzQDSZCkSn0fRtGJGz1M46UbmGk/KJw
+	 3uuqj8S/naekUmkNfkNvlOKhTiKAMCn71pKJi+KgwfUBr1Rev8yeN+hiDtkkjszY7h
+	 N8Wp8I96avATw==
+Subject:
+ Re: [PATCH net v11 1/3] net: hsr: segment GSO before per-frame forwarding
+From: netdev-bot+sashiko@kernel.org
+To: xiexinet@gmail.com
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ willemb@google.com, shuah@kernel.org, kees@kernel.org, petr.wozniak@gmail.com,
+ qingfang.deng@linux.dev, fmaurer@redhat.com, luka.gejak@linux.dev,
+ bigeasy@linutronix.de, xiaoliang.yang_1@nxp.com, skhawaja@google.com,
+ liuhangbin@gmail.com, stable@vger.kernel.org, sdf.kernel@gmail.com,
+ lukma@denx.de, fmancera@suse.de, danishanwar@ti.com
+Date: Thu, 10 Dec 2026 21:39:02 +0000
+Message-ID: <179693874249.3148.8660209847134149057@kernel.org>
+In-Reply-To: <20261207213652.1989-2-xiexinet@gmail.com>
+References: <20261207213652.1989-2-xiexinet@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,182 +68,152 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Yao Sang <sangyao@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-[ Upstream commit 72ece656abd4de8645a421fb482d7a11e6533a45 ]
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-KASAN reported a use-after-free when an I/O passthrough command was sent
-through a multipath namespace head after the controller path that first
-created the head had been removed:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-  BUG: KASAN: slab-use-after-free in nvme_command_effects+0x192/0x200 [nvme_core]
-  Read of size 4 at addr ffff888141b14400 by task nvme/19811
-  nvme_command_effects+0x192/0x200 [nvme_core]
-  nvme_cmd_allowed+0x7e/0x1b0 [nvme_core]
-  nvme_user_cmd.constprop.0+0x1b5/0x450 [nvme_core]
-  nvme_ns_head_chr_ioctl+0xf4/0x2a0 [nvme_core]
+- [Medium] hsr_forward_input() (net/hsr/hsr_forward.c:888-958) segments
+  every readable GSO skb from every port type.
+- [Low] Two drop sites now count drops of input from the same port
+  differently.
 
-Move the log cache to the subsystem, with one entry per command set. Both
-controllers and namespace heads hold subsystem references, keeping their
-log pointers valid until subsystem release.
+--
 
-Fixes: be93e87e7802 ("nvme: support for multiple Command Sets Supported and Effects log pages")
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Yao Sang <sangyao@kylinos.cn>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-Signed-off-by: Dmitry Kandybka <d.kandybka@gmail.com>
----
- drivers/nvme/host/core.c | 42 ++++++++++++++++++----------------------
- drivers/nvme/host/nvme.h |  2 +-
- 2 files changed, 20 insertions(+), 24 deletions(-)
+net: hsr: segment GSO before per-frame forwarding
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 1173f6460f05..c111c28408e0 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -2666,9 +2666,16 @@ static void nvme_release_subsystem(struct device *dev)
- {
- 	struct nvme_subsystem *subsys =
- 		container_of(dev, struct nvme_subsystem, dev);
-+	struct nvme_effects_log *cel;
-+	unsigned long i;
- 
- 	if (subsys->instance >= 0)
- 		ida_free(&nvme_instance_ida, subsys->instance);
-+	xa_for_each(&subsys->cels, i, cel) {
-+		xa_erase(&subsys->cels, i);
-+		kfree(cel);
-+	}
-+	xa_destroy(&subsys->cels);
- 	kfree(subsys);
- }
- 
-@@ -2769,6 +2776,7 @@ static int nvme_init_subsystem(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
- 	kref_init(&subsys->ref);
- 	INIT_LIST_HEAD(&subsys->ctrls);
- 	INIT_LIST_HEAD(&subsys->nsheads);
-+	xa_init(&subsys->cels);
- 	nvme_init_subnqn(subsys, ctrl, id);
- 	memcpy(subsys->serial, id->sn, sizeof(subsys->serial));
- 	memcpy(subsys->model, id->mn, sizeof(subsys->model));
-@@ -2868,7 +2876,7 @@ int nvme_get_log(struct nvme_ctrl *ctrl, u32 nsid, u8 log_page, u8 lsp, u8 csi,
- static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
- 				struct nvme_effects_log **log)
- {
--	struct nvme_effects_log *old, *cel = xa_load(&ctrl->cels, csi);
-+	struct nvme_effects_log *old, *cel = xa_load(&ctrl->subsys->cels, csi);
- 	int ret;
- 
- 	if (cel)
-@@ -2885,7 +2893,7 @@ static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
- 		return ret;
- 	}
- 
--	old = xa_store(&ctrl->cels, csi, cel, GFP_KERNEL);
-+	old = xa_store(&ctrl->subsys->cels, csi, cel, GFP_KERNEL);
- 	if (xa_is_err(old)) {
- 		kfree(cel);
- 		return xa_err(old);
-@@ -2969,7 +2977,7 @@ static int nvme_init_effects_log(struct nvme_ctrl *ctrl,
- 	if (!effects)
- 		return -ENOMEM;
- 
--	old = xa_store(&ctrl->cels, csi, effects, GFP_KERNEL);
-+	old = xa_store(&ctrl->subsys->cels, csi, effects, GFP_KERNEL);
- 	if (xa_is_err(old)) {
- 		kfree(effects);
- 		return xa_err(old);
-@@ -3015,23 +3023,27 @@ static int nvme_init_effects(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
- {
- 	int ret = 0;
- 
-+	mutex_lock(&ctrl->subsys->lock);
-+	ctrl->effects = xa_load(&ctrl->subsys->cels, NVME_CSI_NVM);
- 	if (ctrl->effects)
--		return 0;
-+		goto out_unlock;
- 
- 	if (id->lpa & NVME_CTRL_LPA_CMD_EFFECTS_LOG) {
- 		ret = nvme_get_effects_log(ctrl, NVME_CSI_NVM, &ctrl->effects);
- 		if (ret < 0)
--			return ret;
-+			goto out_unlock;
- 	}
- 
- 	if (!ctrl->effects) {
- 		ret = nvme_init_effects_log(ctrl, NVME_CSI_NVM, &ctrl->effects);
- 		if (ret < 0)
--			return ret;
-+			goto out_unlock;
- 	}
- 
- 	nvme_init_known_nvm_effects(ctrl);
--	return 0;
-+out_unlock:
-+	mutex_unlock(&ctrl->subsys->lock);
-+	return ret;
- }
- 
- static int nvme_init_identify(struct nvme_ctrl *ctrl)
-@@ -4504,19 +4516,6 @@ void nvme_uninit_ctrl(struct nvme_ctrl *ctrl)
- }
- EXPORT_SYMBOL_GPL(nvme_uninit_ctrl);
- 
--static void nvme_free_cels(struct nvme_ctrl *ctrl)
--{
--	struct nvme_effects_log	*cel;
--	unsigned long i;
--
--	xa_for_each(&ctrl->cels, i, cel) {
--		xa_erase(&ctrl->cels, i);
--		kfree(cel);
--	}
--
--	xa_destroy(&ctrl->cels);
--}
--
- static void nvme_free_ctrl(struct device *dev)
- {
- 	struct nvme_ctrl *ctrl =
-@@ -4529,8 +4528,6 @@ static void nvme_free_ctrl(struct device *dev)
- 		blk_put_queue(ctrl->fabrics_q);
- 	if (!subsys || ctrl->instance != subsys->instance)
- 		ida_free(&nvme_instance_ida, ctrl->instance);
--
--	nvme_free_cels(ctrl);
- 	nvme_mpath_uninit(ctrl);
- 	cleanup_srcu_struct(&ctrl->srcu);
- 	nvme_auth_stop(ctrl);
-@@ -4572,7 +4569,6 @@ int nvme_init_ctrl(struct nvme_ctrl *ctrl, struct device *dev,
- 
- 	mutex_init(&ctrl->scan_lock);
- 	INIT_LIST_HEAD(&ctrl->namespaces);
--	xa_init(&ctrl->cels);
- 	ctrl->dev = dev;
- 	ctrl->ops = ops;
- 	ctrl->quirks = quirks;
-diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-index 3fe62836b7f2..83c66aefa0c2 100644
---- a/drivers/nvme/host/nvme.h
-+++ b/drivers/nvme/host/nvme.h
-@@ -350,7 +350,6 @@ struct nvme_ctrl {
- 	unsigned long quirks;
- 	struct nvme_id_power_state psd[32];
- 	struct nvme_effects_log *effects;
--	struct xarray cels;
- 	struct work_struct scan_work;
- 	struct work_struct async_event_work;
- 	struct delayed_work ka_work;
-@@ -434,6 +433,7 @@ struct nvme_subsystem {
- 	struct mutex		lock;
- 	struct list_head	ctrls;
- 	struct list_head	nsheads;
-+	struct xarray		cels;
- 	char			subnqn[NVMF_NQN_SIZE];
- 	char			serial[20];
- 	char			model[40];
+This patch adds hsr_forward_input() as the single entry point for master
+TX and for frames received on any HSR/PRP port. It segments readable GSO
+skbs in software, and each segment then takes the per-frame forwarding
+path, with seqnr_lock now taken in hsr_forward_frame(). NETIF_F_GSO_MASK
+is also removed from the master's hw_features.
+
+> diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
+> index 44f6d9c83180a..de820b8e21005 100644
+> --- a/net/hsr/hsr_forward.c
+> +++ b/net/hsr/hsr_forward.c
+
+[ ... ]
+
+> @@ -794,3 +797,162 @@ void hsr_forward_skb(struct sk_buff *skb, struct hsr_port *port)
+>  	port->dev->stats.tx_dropped++;
+>  	kfree_skb(skb);
+>  }
+> +
+
+[ ... ]
+
+> +/* One count per rejected GSO input on its entry device. */
+> +static void hsr_gso_drop_stat(struct hsr_port *port)
+> +{
+> +	if (port->type == HSR_PT_MASTER)
+> +		dev_core_stats_tx_dropped_inc(port->dev);
+> +	else
+> +		dev_core_stats_rx_dropped_inc(port->dev);
+> +}
+
+[Severity: Low]
+Should the two drop sites for input from the same port use the same
+counter?
+
+When a GSO aggregate on a slave or interlink port is rejected, this
+increments the core rx_dropped counter on port->dev. When a frame from the
+same port fails fill_frame_info(), it still goes through the existing
+out_drop path in hsr_forward_skb():
+
+out_drop:
+	rcu_read_unlock();
+	port->dev->stats.tx_dropped++;
+	kfree_skb(skb);
+
+That increments the legacy tx_dropped counter, even on slave ports. On a
+slave NIC that implements ndo_get_stats64, dev_get_stats() reports
+core_stats but not the legacy dev->stats counter.
+
+So whether an HSR ingress drop is visible, and in which direction it is
+counted, now depends on whether the skb was a GSO aggregate.
+
+The new rx_dropped accounting looks correct. It matches
+__netif_receive_skb_core() and the rx_dropped counting already done in
+hsr_forward_do(). Could the out_drop path in hsr_forward_skb() be changed
+to count the same way?
+
+[ ... ]
+
+> +	/* features = 0 requests full software segmentation into single
+> +	 * wire frames; tx_path is true only for locally generated
+> +	 * traffic on the master.
+> +	 */
+> +	segs = __skb_gso_segment(skb, 0, port->type == HSR_PT_MASTER, 0);
+
+[Severity: Medium]
+Does this lose GRO for aggregates that never need a software tag, an RCT
+or a local sequence number on any egress?
+
+hsr_handle_frame() now sends every readable GSO skb from a slave into
+this path. Here it is segmented with features = 0, and nothing checks
+first where the frame will go. Two cases never seem to get tagged in
+software.
+
+The first case is PRP SAN traffic received on LAN A or LAN B. PRP has no
+invalid_dan_ingress_frame hook, so untagged SAN frames reach
+hsr_forward_input(). prp_drop_frame() never forwards LAN A to LAN B:
+
+	if (prp_is_lan_dup(rx, port))
+		return true;
+
+handle_std_frame() only numbers HSR_PT_MASTER and HSR_PT_INTERLINK
+input. The remaining egresses are local delivery and the interlink, and
+both get the untagged frame via get_untagged_frame().
+
+The second case is HSR slaves with NETIF_F_HW_HSR_TAG_RM. In-tree these
+are icssg_prueth and xrs700x. Both also set NETIF_F_HW_HSR_FWD, so
+hsr_drop_frame() takes this branch:
+
+	if (port->dev->features & NETIF_F_HW_HSR_FWD)
+		return prp_is_lan_dup(frame->port_rcv->type, port);
+
+icssg also uses napi_gro_receive(). Its frames have the tag removed by
+the hardware, are GRO-merged, and are then only delivered locally or to
+the interlink.
+
+Inet GRO cannot merge PRP frames that carry an RCT, because it flushes
+when tot_len != gro_len. So these SAN or de-tagged aggregates are exactly
+what GRO produces on member ports.
+
+Before this patch they reached netif_rx() whole in hsr_deliver_master().
+With features = 0, skb_segment() runs with both sg and csum off. It
+copies the payload into linear segments with skb_copy_and_csum_bits() and
+computes the L4 checksums in software. Each segment then goes through
+netif_rx() separately:
+
+hsr_handle_frame()
+  hsr_forward_input()
+    __skb_gso_segment(skb, 0, false, 0)
+    hsr_forward_frame()   /* once per segment */
+      hsr_forward_skb()
+        hsr_forward_do()
+          hsr_deliver_master()
+            netif_rx()
+
+Is this RX cost for locally received TCP on these ports intended? The
+commit message mentions a performance cost only for the TX hw_features
+change, and the Fixes: tag means this would also go to stable.
+
+Could segmentation be limited to cases where at least one egress actually
+needs a per-frame tag, RCT or sequence number?
+
+> +	if (IS_ERR_OR_NULL(segs))
+> +		goto drop;
+
+[ ... ]
+
 -- 
-2.54.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207213652.1989-1-xiexinet%40gmail.com
