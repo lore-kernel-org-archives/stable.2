@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928073;
-	b=H4tgok/vkT/9C0m96NGcZm/+mhaohEQ9C2Ze38bTszvysGdBpQuqxPhx33dRYiaRvk8C
-	 RwS7vwt5K5VlE/AUeX/IqdO1I4MTANpKv63MVsQS2f+5sS7ll3Oms2xgyfchZFJj6a/Oz
-	 BVyzldw3stJ44sKJ/Hdl4g2NYI507b5+mxlwMamZ8rgjrLh+5i+cfI8eP3PukWrNO20Z4
-	 e1otTkPThjsTBH/L4vptoFhkh93yi9eBfk4irKm5ogQ5jVugjCKsTRv7iNXYahPxCpIwg
-	 WEnI6y2Z/gKA7Wt0YAXGz/oPU1CSbgtoiFlez8F+CrcRANomah9eUKbp0dr1gNwS/VA==
+	t=1796928358;
+	b=it+zg6HBawD77a1AehmNWJyTOaL/iCO7vvzVa8vHT3m4g2jAD++QB0ulirDawelnyCWr
+	 g9mY7lOwHcWldStjcRv0MgkAkxcHN1OBt9jvOcMl3E39NcznBqkt9rQVy1bsS/1jnHwYW
+	 46fi1a7jWR/H29QUEmurMq7QamaTAnBdcDjyTo1T33hsaWXIYwrwM8OjIvt5tSrWp3V/U
+	 xGMPj7eMq4EoCh0GTNtkOWR6vRUUSr5vP8KVLrVtDfoBoHbs02Hy7vngww+JgsNmaBpiC
+	 w60UcMYeyOvSY6KMtuDRX6q6OgsPhtXYuTcMgSpIIGHdhAqUjrPHoAb7cLJ48/pVETA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928358;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=J7bCwCh0CmEy9Xp88dN5JybLs+a6BMNXNR8OEsnasr4=;
-	b=T5asDT1CWgPiPv7QalfGDy+qbJ7KfczqmBtRR0zCmbHZVrs/MpPiTdAmgKClw37xvFnp
-	 uyZo7ow2lbJ0wKTal6xCYmzDzoefjkhvQpjfX5+kcgQigEgRjkgFPoEKQsChpW1T3UdDo
-	 2I/IfCJtpGyvabdOyCwPNeH/b7F0vnZhd+0KzDbthrYz+enDaYdRSQMiI3Qcf3oIdvo5P
-	 NpgzjMUWhVoDHHvOy0Fqj72StxqXpRQLYQ7B1DWhAu45fDDXfLsqJvJoCB3yGFVwOcb74
-	 Wjrw0h8D78wK3b+JuZP0cckuK9D7nyA5DuqCTWTo7zHsSfFgMu9SXPjM/krxZpPEqXw==
+	bh=iMRqhZ/FMPwVi+9NSZsCoPVf2GMuh4llcDZOoJesP0g=;
+	b=gI1NJHAWAjXzSr/UMHXGmeXube8GSo8Aki+51n2/4RL07M9+2y80czOHEqX7h1cHhcEO
+	 rN+ZZ+qqTH8MUYXOc/YceCoVSNIA0lAhlEkJbyr6yxJJDTVngUrsLOnoGTvg7GToXRPn3
+	 XyH7xBAyzumb7zJpQXCrm/bCZ8b/AiC2HFNcNfmQPpTNYKEK9lNGQ2Wf15l1xbOCqqVot
+	 FjYKI1JpPn0OAtjKcACnnpUJxQZsGlt3p5QPHGZDU57+yLN2o4rWvggoHAO1ycQXnNpQk
+	 B3gWEbKzR/dNgti+7aY0IZdI9AND2iOft3CMPrJtDYeGOpH3vQ2nU56xs/uorAOaquQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1Fz3G7v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C44pC8G6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B58FE606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:41:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2365606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:45:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1Fz3G7v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAC821F0092B;
-	Thu, 10 Dec 2026 18:41:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C44pC8G6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DAB01F0092B;
+	Thu, 10 Dec 2026 18:45:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928073;
-	bh=J7bCwCh0CmEy9Xp88dN5JybLs+a6BMNXNR8OEsnasr4=;
+	s=k20260515; t=1796928357;
+	bh=iMRqhZ/FMPwVi+9NSZsCoPVf2GMuh4llcDZOoJesP0g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M1Fz3G7vPUvrdIH3/ji8Urjn3Hk1rXsaYArhYUdOLg9nuSz6s0f0tBcUPWV80urJj
-	 frR1FqrsKpdaRrc5N9raNxj8R+ILHFrAuE/yGjwvol2aDQkkijGJgx5SbiJ6EXz6jv
-	 pIwlfAFwtGjRR2wRpZmZiTTMoNuxOpQk3rLDTnIUIm5r31Y03Ko6JauR+vjuJjQiEL
-	 +dQILXmlKvHqxctNSlPltsvH+OrfTI1TNmcWmvnBDMiqJ38W9+YhqLAUX8GKjqsJjM
-	 Ekd1E62wpEeDbA/H6g+gq4KYRoAuzZPwtGxuZVWnw1i5OKZvxKOa1hz+2j/n1oMse0
-	 DWvtvWJtrZysw==
+	b=C44pC8G6fQoPzLVdzDdzRfsz641az0Rkxu827jUc7CZU+qmdJGAmDN445icwxsdwI
+	 fY9jKEvFfn6Eisl613/NwJqsYoaVi123QpRnWPkwwiuMhLMsecrHLKKHnR12SH6FGm
+	 jnhq2CtJkZUovOSj3krhnKwpXMLs4YyXfCXZKSrC8Ry7nAFPg0qkx8aDoRxH7LK69n
+	 R5+5l/o2inLJF3BO6jpCVcJXYZ1wmCIq9APg2yRaKpG8f6snmcv2aJLrmQ2zOtJ+s2
+	 5mCJgCS8ZZOu4yOY9S75N3V+mpqAZImXEXg9wJcOe0ozJ06QB3F6N3dB4+bAH1C5fj
+	 GUZED1ck+F3iA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Tejun Heo <tj@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
+Cc: David Collin <davidcollin899@gmail.com>,
+	stable@kernel.org,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] workqueue: Fix drain_workqueue() missing work items chained across pwqs
-Date: Thu, 10 Dec 2026 13:41:11 -0500
-Message-ID: <20261210184049.4082595-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] usb: dwc3: host: fix dangling xhci pointer on init failure
+Date: Thu, 10 Dec 2026 13:45:55 -0500
+Message-ID: <20261210184542.4103159-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121022-crudeness-mummify-66fb@gregkh>
-References: <2026121022-crudeness-mummify-66fb@gregkh>
+In-Reply-To: <2026121055-contempt-slacking-90b0@gregkh>
+References: <2026121055-contempt-slacking-90b0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,116 +63,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Tejun Heo <tj@kernel.org>
+From: David Collin <davidcollin899@gmail.com>
 
-[ Upstream commit 94ff2d27fafad99c63c02ab4d7e148c37e4eff80 ]
+[ Upstream commit a3fee4e3cebe7094864b0c9d0a6176fc7941ff45 ]
 
-drain_workqueue() flushes the workqueue, then checks each pwq under its
-pool's lock and returns once a pass finds every pwq empty. Only chained
-queueing is allowed meanwhile, and a chained work item can land on a pwq
-other than the one the queueing work item is executing on. The pass misses
-it when:
+dwc3_host_init()'s error path frees xhci via platform_device_put()
+but never clears dwc->xhci, leaving a dangling pointer that
+dwc3_host_exit() dereferences unconditionally on removal/shutdown.
+Clear dwc->xhci on the error path and return early from
+dwc3_host_exit() if NULL.
 
-1. The pass finds pwq A empty.
-2. A work item executing on pwq B queues a work item on pwq A.
-3. The work item on pwq B finishes.
-4. The pass finds pwq B empty.
-
-drain_workqueue() returns with the work item on pwq A pending, and
-destroy_workqueue() can then trip WARN_ON(pwq_busy()) and leak the
-workqueue.
-
-Add pwq->nr_started, which counts the work items a pwq has started
-executing, and check the pwqs twice after each flush. The drain is complete
-only if both passes find every pwq empty and no work item started in
-between. The counter is updated and read under pool->lock, and the queueing
-path is not touched.
-
-Verified with reproducers of both shapes: self-requeueing work items on an
-unbound workqueue and chained queue_work_on() of another work item on a
-per-cpu workqueue.
-
-Fixes: c8efcc258946 ("workqueue: allow chained queueing during destruction")
-Cc: stable@vger.kernel.org # v2.6.38+
-Link: https://lore.kernel.org/all/CAHk-=wjm3vbiNYsR+aHxmM3KCEgsSWb379ZQbCuZEsN1dhvbKg@mail.gmail.com/
-Originally-by: Linus Torvalds <torvalds@linux-foundation.org>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ sashal: Adapted both scans in drain_workqueue() to use the existing inline pool emptiness check. ]
+Fixes: d07e8819a03d ("usb: dwc3: add xHCI Host support")
+Cc: stable@kernel.org
+Signed-off-by: David Collin <davidcollin899@gmail.com>
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/20260905164448.209348-1-davidcollin899@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: Placed the NULL check before dwc3_enable_susphy() because the upstream wakeup block is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/workqueue.c | 34 ++++++++++++++++++++++++++--------
- 1 file changed, 26 insertions(+), 8 deletions(-)
+ drivers/usb/dwc3/host.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/kernel/workqueue.c b/kernel/workqueue.c
-index 70d6e7779c2e6..3723b34c4ec29 100644
---- a/kernel/workqueue.c
-+++ b/kernel/workqueue.c
-@@ -206,6 +206,7 @@ struct pool_workqueue {
- 	int			refcnt;		/* L: reference count */
- 	int			nr_in_flight[WORK_NR_COLORS];
- 						/* L: nr of in_flight works */
-+	unsigned long		nr_started;	/* L: see drain_workqueue() */
+diff --git a/drivers/usb/dwc3/host.c b/drivers/usb/dwc3/host.c
+index 5a5e51f6148b5..e01e932a5a1f2 100644
+--- a/drivers/usb/dwc3/host.c
++++ b/drivers/usb/dwc3/host.c
+@@ -157,11 +157,15 @@ int dwc3_host_init(struct dwc3 *dwc)
+ 	return 0;
+ err:
+ 	platform_device_put(xhci);
++	dwc->xhci = NULL;
+ 	return ret;
+ }
  
- 	/*
- 	 * nr_active management and WORK_STRUCT_INACTIVE:
-@@ -2262,6 +2263,7 @@ __acquires(&pool->lock)
- 	 */
- 	set_work_pool_and_clear_pending(work, pool->id);
- 
-+	pwq->nr_started++;
- 	raw_spin_unlock_irq(&pool->lock);
- 
- 	lock_map_acquire(&pwq->wq->lockdep_map);
-@@ -2965,8 +2967,11 @@ EXPORT_SYMBOL(__flush_workqueue);
-  */
- void drain_workqueue(struct workqueue_struct *wq)
+ void dwc3_host_exit(struct dwc3 *dwc)
  {
-+	unsigned long started[2];
- 	unsigned int flush_cnt = 0;
- 	struct pool_workqueue *pwq;
-+	unsigned int pass;
-+	bool drained;
- 
- 	/*
- 	 * __queue_work() needs to test whether there are drainers, is much
-@@ -2982,16 +2987,29 @@ void drain_workqueue(struct workqueue_struct *wq)
- 
- 	mutex_lock(&wq->mutex);
- 
--	for_each_pwq(pwq, wq) {
--		bool drained;
--
--		raw_spin_lock_irq(&pwq->pool->lock);
--		drained = !pwq->nr_active && list_empty(&pwq->inactive_works);
--		raw_spin_unlock_irq(&pwq->pool->lock);
-+	/*
-+	 * A pass isn't atomic across pwqs, so a chained work item can land on
-+	 * a pwq it already found empty. Anything slipping past the second pass
-+	 * needs a work item that was in flight at its pwq's first check, or
-+	 * that started between its pwq's two checks. The first makes the first
-+	 * pass fail, the second changes nr_started. wq->mutex keeps the set of
-+	 * pwqs stable across both passes.
-+	 */
-+	drained = true;
-+	for (pass = 0; pass < ARRAY_SIZE(started) && drained; pass++) {
-+		started[pass] = 0;
-+		for_each_pwq(pwq, wq) {
-+			raw_spin_lock_irq(&pwq->pool->lock);
-+			drained = !pwq->nr_active && list_empty(&pwq->inactive_works);
-+			started[pass] += pwq->nr_started;
-+			raw_spin_unlock_irq(&pwq->pool->lock);
- 
--		if (drained)
--			continue;
-+			if (!drained)
-+				break;
-+		}
-+	}
- 
-+	if (!drained || started[0] != started[1]) {
- 		if (++flush_cnt == 10 ||
- 		    (flush_cnt % 100 == 0 && flush_cnt <= 1000))
- 			pr_warn("workqueue %s: %s() isn't complete after %u tries\n",
++	if (!dwc->xhci)
++		return;
++
+ 	dwc3_enable_susphy(dwc, true);
+ 	platform_device_unregister(dwc->xhci);
+ 	dwc->xhci = NULL;
 -- 
 2.53.0
 
