@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933518;
-	b=fkqIcRZF4ZbFyAMl+qB3tU5lzKdXQCahPKxrtQWxpyxwUcAWvgucY0ORwH6hlWHWipSZ
-	 AOUVK5UpGePacscVqxqy8hBfKFg/XFXKB6m30fGZsgbI0eGTAdbOqVCkDLI1CrjEgEbS6
-	 SjrUzbVcddwJvDzT/wcttmkO16TbMxX79jWyk3x1d7b1hOB4cgdJZtrXuKSf/dgX/5V78
-	 sIbMdLLcYu8qKXS+Lgc/GycHflRoHfCu9LPfCm74imX3Bgft7Pb/Fs3kbCPx1uQUV4KPr
-	 WAyQzvF0utn8sgIgbqXLiQ89XRqaA16+zsum8TY6+yvAJAKq33+tqnNY82CjCIOZEEQ==
+	t=1796933613;
+	b=j6uTKDI9tJOUHnwhnKHc7d+C53FSaO3nrF2YcU4Gn4pNZV4VOux+C2OoXWZScWfUDeou
+	 0vMnZh4rF8wBMWJqquD2X3S9Z9McWhMhRanKBxiGCKKqb63jerEAzOJnUN8vMDNuu31+5
+	 JCTH+rQgvVUqHCm7SHWzrt9RkEhymeIkysOEzHGuxPIKMBYGWs0LEWfZFd0wftW9ktPBZ
+	 ua29NSf+ILIX0ZsY8njCqmRn0eL4S98jkAjUZnrqIU4BuJ8MZj07auRz3BmeSsx/lpy/D
+	 oln265MWsPzivh7o37avUYnQCWSq7/TntK/3n8S0gg8CBiQBseyf6tTRSPUwJZgdFGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933613;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vMRdwLyv8T3A7ctz6s1cmhjGInGPoFijoArO5pb9VYk=;
-	b=Mg3EohsUR+Qvey49mskDXeLqbATofigPrtv6hnLZYoF7vDElpEp0faGyKzDpcj1O5D3k
-	 IgdssO7AUA5+G7a4PdeXoB9oqRfFLb/PQlcIs6oydlvOrSnVHftcXM5n1WiCn9pTEmWD5
-	 /HwUsAT3ikg1ggsFVx8GeR4Mz1ZwjHlcnM5JRyOP3ImNDa6PYbSL+GlzXT5AMIW+43gXK
-	 BD4fV65vc9wt+IuuYIpt4RNo1HhGh+TzXnzg6e6WQLLI4JZSfad7rHNMdw8v1wpW0ENFC
-	 xaKiQWWvuPXGg5RoCwo86hENnRjYSxAFBQsLd6YHHjdNE4Nh3N3vLXNzawyUfXPLrvw==
+	bh=Fi374iax0UOZAIUL7MZNoHZpGUq31EmrJJN3I75Jf2o=;
+	b=2WBzLmhUyTepbbx1bpMSyBbpeqOvrnyC10RX3HcS3srUyMNUj9tmeEkwXd6ZEoCf4cjZ
+	 yEffzE27gxTZDFFZjaa8GnWRUEaSbK7T402ExMo7AaguOuNUW+Ujl7X8lUDBnVEHRRpRa
+	 z5uhwbFVedAoD/W8fb214x3lVxSDVgNhwiok0bfD9JObuH5Doc0hyUxRf/r0gSuTZmyt9
+	 bvaUiSVmcXHAFuPNeQDBbrRgQie77E97QqzPAMzdqqvJ90MWGLqY60O8Q6v8l550FU7u7
+	 xukEcyvap4E/M9kN/GteYUlf+dfmFIMhdIjiT3grdUA8Ta8MG5WfULNe2nZmRCKuO8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Avvxwii4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGhQ45Xm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1158C606A327;
-	Thu, 10 Dec 2026 20:11:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF15606A31A;
+	Thu, 10 Dec 2026 20:13:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Avvxwii4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46BB21F00A06;
-	Thu, 10 Dec 2026 20:11:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGhQ45Xm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D70F1F00936;
+	Thu, 10 Dec 2026 20:13:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933517;
-	bh=vMRdwLyv8T3A7ctz6s1cmhjGInGPoFijoArO5pb9VYk=;
+	s=k20260515; t=1796933612;
+	bh=Fi374iax0UOZAIUL7MZNoHZpGUq31EmrJJN3I75Jf2o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Avvxwii4GoN6chA9HRdtwzhFIl/8gAGLcu0phzO7xoV/amw1q1vlRU2QUZfSKxEud
-	 ZK7Z7bbYZS521bGpUdmeJ2TYh7NwOU6zQM2JBOdWYAwJ0QBwX63brKMrmiV50O4wkc
-	 53XI/Bmjn5/frZiI86sJAyn6o8vyirVXHveV04f//pUe0Ms4zZjreEVT/OQGIviiHu
-	 muj0oKxz8efFyFkONWTS31O1CykceJi0YUpkN95jOmwtZJvs/AwAGlms5ZlUq7o6z3
-	 IvprXh2kifedYmKjM2x9MEW+tv/fRCvMCROuF4JWodKyE83JRD9jFetV11IU0A7woJ
-	 aGufShDuJZ9/g==
+	b=ZGhQ45XmgOPqEaYS6gSgGAqHEbn1Orj6RtYgqh0ezYYyQgWpskqlLYQRzs0f01qH3
+	 eRehXrtKLQa9rWDKOpKJfYuduM9tii6744frbgvbEoeaNKMMXvgiXR5tqFAfiDdC8O
+	 Vn1NgrD96uY7+en/Yg2r+jDZlzB5LoU/oz8ybFiRXm9qAqQD/VEGROEaqTdTYiAPCe
+	 S56F5cZ4YuXjCGXcArAdMlF/Ili594OnJOLGFJGPlnrdZwwHtxnl6Q6KXA/mdzkLH+
+	 I/7lBMu2QbKWi5WP5WY5aIAOPtI6oU1J8HPnE/HWWy2IxHhNJC3bYTp2RpRRla1W8b
+	 6GUr9rWjX6shw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Sai Masarapu <Sai.Masarapu@imgtec.com>,
-	Naidu Tellapati <naidu.tellapati@gmail.com>,
-	Thierry Reding <thierry.reding@gmail.com>,
-	Andrew Bresticker <abrestic@chromium.org>,
-	Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>,
-	linux-pwm@vger.kernel.org
+	Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	Uday Khare <udaykhare77@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-remoteproc@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [RESEND v2 5/5] pwm: img: Unregister PWM chip before disabling runtime PM and clocks
-Date: Thu, 10 Dec 2026 20:10:47 +0000
-Message-ID: <20261210201114.3564859-6-lee@kernel.org>
+Subject: [RESEND 1/2] remoteproc: qcom: Clear glink->node on allocation failure
+Date: Thu, 10 Dec 2026 20:13:08 +0000
+Message-ID: <20261210201321.3595380-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210201114.3564859-1-lee@kernel.org>
-References: <20261210201114.3564859-1-lee@kernel.org>
+In-Reply-To: <20261210201321.3595380-1-lee@kernel.org>
+References: <20261210201321.3595380-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,49 +65,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-img_pwm_remove() disables runtime PM and gates the peripheral clocks via
-img_pwm_runtime_suspend() before calling pwmchip_remove().  While the
-PWM chip is still registered, a consumer can call img_pwm_apply(), where
-pm_runtime_resume_and_get() fails with -EACCES or img_pwm_disable()
-writes to unclocked registers after img_pwm_runtime_suspend() has gated
-the clocks.
+When kstrdup_const() fails in qcom_add_glink_subdev(), the error path
+drops the device-node reference via of_node_put(glink->node) and returns
+before registering the GLINK subdevice, leaving glink->node non-NULL.
+During subsequent teardown, qcom_remove_glink_subdev() checks
+glink->node, calls rproc_remove_subdev() on an uninitialised list node
+resulting in a NULL pointer dereference, and drops the device-node
+reference a second time.
 
-Call pwmchip_remove() before disabling runtime PM, clearing autosuspend,
-and suspending the device.  Because chip and its private data are
-allocated with devm_pwmchip_alloc(), driver data remains valid for any
-pending runtime PM callbacks invoked during pm_runtime_disable() and
-img_pwm_runtime_suspend() until devres teardown runs after
-img_pwm_remove() returns.
+Reset glink->node to NULL when releasing the node reference so teardown
+leaves an unregistered subdevice untouched.
 
-Fixes: 277bb6a29e00 ("pwm: Imagination Technologies PWM DAC driver")
-Closes: https://sashiko.dev/#/bug/linux-b06bab8d-dbf2-4ba2-9f5d-c5e141076abd
+Fixes: 44f4911ab8e6 ("remoteproc: qcom: Fix glink->node reference leak in qcom_add_glink_subdev")
+Closes: https://sashiko.dev/#/bug/linux-eb8cc93d-8136-4bff-a5e7-3698dbe185ae
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/pwm/pwm-img.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ drivers/remoteproc/qcom_common.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/pwm/pwm-img.c b/drivers/pwm/pwm-img.c
-index 34e6d68b1d0d..e27155de6cfa 100644
---- a/drivers/pwm/pwm-img.c
-+++ b/drivers/pwm/pwm-img.c
-@@ -337,11 +337,12 @@ static void img_pwm_remove(struct platform_device *pdev)
- {
- 	struct pwm_chip *chip = platform_get_drvdata(pdev);
+diff --git a/drivers/remoteproc/qcom_common.c b/drivers/remoteproc/qcom_common.c
+index 5294e327f158..c53190f0c537 100644
+--- a/drivers/remoteproc/qcom_common.c
++++ b/drivers/remoteproc/qcom_common.c
+@@ -255,6 +255,7 @@ void qcom_add_glink_subdev(struct rproc *rproc, struct qcom_rproc_glink *glink,
+ 	glink->ssr_name = kstrdup_const(ssr_name, GFP_KERNEL);
+ 	if (!glink->ssr_name) {
+ 		of_node_put(glink->node);
++		glink->node = NULL;
+ 		return;
+ 	}
  
--	pm_runtime_disable(&pdev->dev);
--	if (!pm_runtime_status_suspended(&pdev->dev))
--		img_pwm_runtime_suspend(&pdev->dev);
--
- 	pwmchip_remove(chip);
-+
-+	pm_runtime_disable(&pdev->dev);
-+	pm_runtime_dont_use_autosuspend(&pdev->dev);
-+	if (!pm_runtime_status_suspended(&pdev->dev))
-+		img_pwm_runtime_suspend(&pdev->dev);
+@@ -280,6 +281,7 @@ void qcom_remove_glink_subdev(struct rproc *rproc, struct qcom_rproc_glink *glin
+ 	rproc_remove_subdev(rproc, &glink->subdev);
+ 	kfree_const(glink->ssr_name);
+ 	of_node_put(glink->node);
++	glink->node = NULL;
  }
+ EXPORT_SYMBOL_GPL(qcom_remove_glink_subdev);
  
- #ifdef CONFIG_PM_SLEEP
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
