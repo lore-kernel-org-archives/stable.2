@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914697;
-	b=QLbm9BGZWsFg1XQE9T9Yo/UMSz5TG0ewUVUUkphOJW4LMerxDrI4ojFVdFsdftPoYADF
-	 xqcDzxm5w0uzn7BHncoC6juET8+g04xu+O+H5UNxz4bxvqSjhzBzvGba6WUTmXw4uqiYr
-	 WYB+fsueKsCLzHQ6qmHqXqzvNNOgHTrD3XGWkTWddUEU5xjA+Z4VtYIz9wxjdKJ9Qid5K
-	 eNOnCkPEMl3gx0oRsKRvGd7dp1CZTq8tEq7M1p8qyTTDzeBZfPS6/g9MCOAdYhaootX5s
-	 PR21/ODrHcPbBtxMxJ9ed6SB35zVfs3KFxq5PyeqF3nRNCX7oA6gc5+Q2UBhHiAcVrw==
+	t=1796914700;
+	b=ykdMIiLC0e4zVp7kUWcectLVolfvuBY5dRrtOcoXYydx3Xv4T299s6fJ6LwKm0zfWa1M
+	 GnNKbF5PjOIkcHYVSLmffPqiW89/1ZTQ6ZqhA8ahKUtHHXnW3LsNGwtKI5P9Qwzauee2f
+	 LbHrOf5TgZp/CVsExeNfT6EqtHcEWbOFB7l5Srjtax1w8GSqtGzMTHRjk2/AwnZZNOpWd
+	 XjqY2n5og3kGostHPiEXtcGQr299LZZ9IuHcln1VIm38SRzKoo9SuxpWR0VFb2dh2CMw+
+	 Og98RTmdfD15gNKfSccJ/Odj/lQN8FfG6Uij7dKzNnHJDqLCbbWAjpXtEKFXAJptd3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914697;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=3X+/5PIbkNtAjy786KZTWsVZgz3ec+4L68GaZOkvFh4=;
-	b=ZGyOKZGqE26nsSqs2r3eJb1XQ23vioCXl7VpLpe7n9RhOvGHbLHdkI1tQ/WkkaJiylhz
-	 Lw+nTd38TNkU5fwSe3ffj9O6aejmU1K0Hv/VzZbIdTR2uWtbLcR4Yp7+iRjKvtaj7TT3t
-	 kOXoQaqNAwAHwAPXte3LCFTYRoJWG2QqEJOOkaLnBaXLKwMKT1jzf9+UW1XV6VWDCu+Sn
-	 dOBy/K/29KU/TQD4LZuCr/IN3Qi9bUV15G5eAx03pzcng7X5G+IEkamNhLqagX/v0F/Fx
-	 a06m6F5Gfsuctck8jLvy/DEJYluCa1k4ZYiqmaA7+WNGt5/PVtRB5X5W4JoOvkxGV4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914700;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rCUpxGZVtfpf7mvf9oROXOGtiCX+FSWZzw075acCNwg=;
+	b=wWsygVCPXcgtMhDJuSxtrQjZDNm8rIEWtQ52gK6KSYU1Pm0oZYRruPj7GOtsmeUyuNpK
+	 w5qcue/rS9OlPZJW5cNw6dKj4FIOOYAzk0wIbxxoeuqahjFHoRtPVf9/eYIyFbxO33fHx
+	 KQqys4KP7NHkDOTH/p5PHIgHFlCgA0rU+TswWPQkI3kQkpViXQEhcqDHvJwRkn9CT0RfN
+	 bPYl9FsjvJlVlcvofqTUuW3fXMLzqInx+9K7bV1fUB3JG+Ub0dmwdwhqf6ZVFBP+T1cBT
+	 KfQuo6iLNcJhq43CHyfgllSw0DpWCmSuDmWYW6A38C3rmAIaCtNxf9LW0SB+l+3qT5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ch9OP21F;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XzYorbv3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1107E606A686
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 14:58:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1107E606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12291606A329;
+	Thu, 10 Dec 2026 14:58:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ch9OP21F
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 1DC27C08CBF;
-	Thu, 10 Dec 2026 14:58:30 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8A25F604ED;
-	Thu, 10 Dec 2026 14:58:15 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 67F8511ED0BE5;
-	Thu, 10 Dec 2026 15:58:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796914692; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=3X+/5PIbkNtAjy786KZTWsVZgz3ec+4L68GaZOkvFh4=;
-	b=ch9OP21F6qay7QnqB6mr1K7jqs0SeW0jtr2chXzexMrD61OVQIr37uz5TEYMxUd/3UHpWV
-	am9E0hEE+BJYXG+/U40eV42k773q4nrpbUpUxw74YFqVbvNJVV7FfGgt/WNKP6rYabbzPF
-	sWUR1NktTrTl1Kk2uK+theEhxMlaGtAeGae8C1AhN3t6CiZQwFiwKAxrneshAy1AZHb914
-	Cj+QAgOiX2v/JE53m1C8p5KRJB5XTYD6lNP8oByS2zdsL8g0e1aetORwb9O5MxlV14edxy
-	T1diONIK39Ix7dp/s5zvmVgd4rjLYZ9sUJ5atXxGmULTrjEt2OiFScwPg3fBNQ==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Thu, 10 Dec 2026 15:57:11 +0100
-Subject: [PATCH v3 03/21] dt-bindings: phy: cadence-torrent: make
- cdns,num-lanes optional again
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XzYorbv3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B65A1F00A11;
+	Thu, 10 Dec 2026 14:58:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796914699;
+	bh=rCUpxGZVtfpf7mvf9oROXOGtiCX+FSWZzw075acCNwg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=XzYorbv3LEmU7PrnYaeqp0RSwVsE3uJ/guZVzWzTP/Gg8mfGsMgUGGd5brM7Z4ZhB
+	 qYvTVbYCPfud3VJb/RCqWqrx1mk++FtX980P8YzL0fMdhN2B1EOvwa4jA19iZjy/tO
+	 0WDd5gQwra8V1WuSYsVCpCbXYfyPK5wEcWpSak1w=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Michael Walle <mwalle@kernel.org>,
+	Long Zhao <longzhao@ambarella.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 362/592] gpio: regmap: free the irqchip if adding the irq domain fails
+Date: Thu, 10 Dec 2026 14:37:13 +0100
+Message-ID: <20261210134041.539979395@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+References: <20261210134032.263532301@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,69 +64,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-phy-cadence-torrent-ng-v3-3-2ccdd4be45dd@bootlin.com>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
-In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Swapnil Jakhade <sjakhade@cadence.com>, Milind Parab <mparab@cadence.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>, 
- Thomas Richard <thomas.richard@bootlin.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.17-dev
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-The binding originally allowed cdns,num-lanes to be omitted and specified
-a default of four lanes. A later change, as specified by the "Fixes" tag,
-made the property required (while leaving the default in place) causing
-probe to fail for device trees lacking this property.
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-Remove cdns,num-lanes from the required properties to restore the
-previous binding for PHY child nodes that omit it. The default remains
-four lanes; a corresponding driver change restores that behavior.
+------------------
 
-Fixes: 074e99153594 ("dt-bindings: phy: cadence-torrent: Update Torrent PHY bindings for generic use")
-Cc: stable@vger.kernel.org
-Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+From: Long Zhao <longzhao@ambarella.com>
+
+[ Upstream commit 80415a6ff295b03dab98ef55598c72be66945d82 ]
+
+gpio_regmap_register() creates a regmap irqchip and then calls
+gpiochip_irqchip_add_domain(). If that call fails, the error path
+only removes the gpiochip, so the irqchip and its domain leak.
+
+Free the irqchip there when this function allocated it. An external
+irq domain is not affected: irq_chip_data stays NULL and the caller
+owns that domain.
+
+Fixes: 553b75d4bfe9 ("gpio: regmap: Allow to allocate regmap-irq device")
+Cc: Michael Walle <mwalle@kernel.org>
+Signed-off-by: Long Zhao <longzhao@ambarella.com>
+Reviewed-by: Michael Walle <mwalle@kernel.org>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20261103-gpio-regmap-irqchip-leak-v1-1-d038a20840f7@ambarella.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+[ sashal: Placed the unchanged upstream block immediately before err_free_bitmap because there is only one bitmap cleanup label. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/gpio/gpio-regmap.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
-index 9af39b33646a..827f76e5edba 100644
---- a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
-+++ b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
-@@ -129,7 +129,6 @@ patternProperties:
-       - resets
-       - "#phy-cells"
-       - cdns,phy-type
--      - cdns,num-lanes
+diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
+index 0eee7fca39df8..2801bcf91fb97 100644
+--- a/drivers/gpio/gpio-regmap.c
++++ b/drivers/gpio/gpio-regmap.c
+@@ -327,6 +327,11 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
  
-     additionalProperties: false
- 
-
+ err_remove_gpiochip:
+ 	gpiochip_remove(chip);
++
++#ifdef CONFIG_REGMAP_IRQ
++	if (gpio->irq_chip_data)
++		regmap_del_irq_chip(gpio->regmap_irq_line, gpio->irq_chip_data);
++#endif
+ err_free_bitmap:
+ 	bitmap_free(gpio->fixed_direction_output);
+ err_free_gpio:
 -- 
-2.56.1
+2.53.0
+
+
 
