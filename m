@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796871411;
-	b=0HRFfEG+J3diWej6m6hK6fjn4M4zj35qlPI587fc7gCn0N2bPEVxEAkusGhVKmugwxI2
-	 t+xk8WqZE9ux1PdJL53Es2LG36ZkjHTTQ1iotHDH1aKSM2F3hL2pQNOsI9kQifx5aSW9+
-	 jhC0DcjuMsPRVb1CNeEYN3drJd7IZWzn9kE7iy6mh6MnDFYhAyuvSIHmsl9SWyxrwFGSC
-	 /tWaNZVJgd1+UIxtmLzyLU9esqdQ3rN9O5/ma+KbD2QvpjprvkNrkX4EK5JbW3EfEd2dK
-	 gfyguhyvD+6dgvOI5QAzPqp/hbeEVrp0sM67iqDyP7/twQmDEPl48lHbnrwwe7w+gqw==
+	t=1796872356;
+	b=jdSZHrdUh0DfcRfdFQlVHJOTU+sUVuEpt0bSF0ISnTzUqbgsSBJWr+zGuZ1oAc3I0uDv
+	 NA0b6qpPwsocma8wjDnlEN3j/hMbfEaTOGUsX6eXbTh6pbMmwU3VRv/z6D+dhItQaVuuW
+	 m4EQEBm9svqBq0DkODxfaB1/fTRiEsr+rvJoSgSLguebWACPbOMGh0JwmKFTdXQNq2vuE
+	 FVxzSjC19v+kLYUTQNsWiu/dyEhQi9wQ5Qw0wsFbzdPCuS8Q8wa7Zlb+GKmGHpQ6fHlkT
+	 i9x3msPQxNSbgp9fB9daaX6aEKw10noMdly6YE/s5nhGcyUA83TkFeXaAJm0BKh/Xnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796871411;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=Oncb4nGXNu0J3sYbCR5EG/ee139rIm/foA9BdMFApXk=;
-	b=HXxc8hTs/hTVML+npU3uS/Ni6yhJd/Ps9cz8zJoGBar1+CCSWU2fR7nVptCmXCj9ZscI
-	 +rYWk+uoXrRVIZRi8SPGRZb/W/yFrpMAV9nIjHbYStmY8i8LTbMimFDsoPsSyGF9Qtuu0
-	 ulK0d4D/qVoYkkTiBXIJa4JLD2ds08QD7Vvl/kzKc3khhIjPROAwbfcpnf7cOLtyxnZVR
-	 fFViJNZVsan5+gXvWoQtPYHuQQzSrgiKkXtGWVJwY4+pFQUxVyIGNrob5yW3ZNuljCJps
-	 5w40JWFT5WColhZzG2h78atfctGst0BkcdJN+4oJzSnkLOpw4KfcR+GbEOftchHvFEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872356;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=FyZlhAEuRIMhWm8bvVo0CnEYIuUulpIHFMO6V3gszQA=;
+	b=KJDnqIkbwT3vem7g+5kRoQf925rk+Oe7fvBDzKfmIgl3ay7nM6nxiPiZ+JTTtG9G2iMS
+	 qyxXl5dqPCyJrYRmZY5x/Wu7EUN14XJmftSx6vQU0Xt9IxT3tnV4YePaqgHWyC2s6mmmu
+	 RjjP+JTfP82piLRAt4HMJc7yuVijGKck90YqmIbxM6bUkgXiHElbD4J8Ogbs3zGkky2Oz
+	 iWH2/nofGnwQM0d4MS2oqTlY3wEMe/IRDUho9oq7xkbn8L+sdN/SRsrcv6RuEhRclIrYW
+	 ke5IZq/zmuDLzCXrXW92Lw1yjyUGhZ44QlAIm13+C7kwVj5FUUL4vvt0eHw532k6/hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TUOep1e7;
-	arc=none smtp.remote-ip=91.218.175.37
-Received: from mta0.migadu.com (out-37.mta0.migadu.com [91.218.175.37])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9Hp3xbb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 300F8606A33E
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 02:56:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 300F8606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A92C606A31A;
+	Thu, 10 Dec 2026 03:12:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TUOep1e7
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Y3kPI2Bcg3c1TlGbzXbkUGzmhM3vHQf/tlajT9XmiaM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796871409; v=1; x=1797476209;
- b=TUOep1e7BF/sIn4dmFMvm8f7wbHF5Paq33Frz+N3xSBZ40uvvjJeTMS5PiLUAK9nf09ehF5C
- 6cRXm5jaq3DkH1F7cjqolY6fjTd2zZhyihC5VBg2XRA7Bw2/eIejA2na+O69y3/oWBC739n8YHp
- yttnMqTHqqsUdndTCmIWrr7U=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 44a3e25c9ca835de;
-	Thu, 10 Dec 2026 02:56:49 +0000
-X-Mizu-Trace-ID: 44a3e25c9ca835de
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9Hp3xbb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CCD81F0092B;
+	Thu, 10 Dec 2026 03:12:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796872356;
+	bh=FyZlhAEuRIMhWm8bvVo0CnEYIuUulpIHFMO6V3gszQA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=S9Hp3xbb1KQGQ/M69dWfVL1MoSI+QPjRUOq/pmJmjm63pAEnHb24Fuc8soOpy97mj
+	 Jtaj3qZt2rz9OhOl76+rmHJT0NlgI06MYnrOMnV9xyJ0C257oQk4jBKS6A2XBvQSz+
+	 OZHnSCbexU8IvYMjXmWjRWPI6Uz+ZBzKdLKpOm/UKZ3IjOTPRS8X15SutUF5vhyJV9
+	 ao+rhCUQ0jKsSYT9++TNUA89GTmWXRMzO+hoQH3usAqXVoUn7XdNC3dU0i77W2+nqz
+	 RUcCWQCN5pul9TB18qfhd001xIy9x6zXPcDEuhZC4Bv7BRosJxb1sEb5geMFS0wB4z
+	 vpIGhHjoa5how==
+From: SJ Park <sj@kernel.org>
+To: Enze Li <lienze@kylinos.cn>
+Cc: SJ Park <sj@kernel.org>,
+	shuah@kernel.org,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] selftests/damon/wss_estimation: handle early access_memory exit
+Date: Wed,  9 Dec 2026 19:12:28 -0800
+Message-ID: <20261210031229.95212-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261210021206.112209-2-lienze@kylinos.cn>
+References: 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,49 +61,31 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] Partially revert "hung_task: dump blocker task if it is
- not hung"
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261209115056.58598-1-zhujia.zj@bytedance.com>
-Date: Thu, 10 Dec 2026 10:56:32 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Lance Yang <lance.yang@linux.dev>,
- Masami Hiramatsu <mhiramat@kernel.org>,
- Petr Mladek <pmladek@suse.com>,
- Sergey Senozhatsky <senozhatsky@chromium.org>,
- Aaron Tomlin <atomlin@atomlin.com>,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Content-Transfer-Encoding: 7bit
-Message-Id: <F9016C28-1069-4298-A26D-BA12653D91EF@linux.dev>
-References: <20261209115056.58598-1-zhujia.zj@bytedance.com>
-To: Jia Zhu <zhujia.zj@bytedance.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+On Thu, 10 Dec 2026 10:12:05 +0800 Enze Li <lienze@kylinos.cn> wrote:
 
+> If access_memory exits immediately, wss_collected is empty and the
+> percentile check at the end crashes with:
+> 
+>     IndexError: list index out of range
+> 
+> Skip instead of fail when fewer than 40 snapshots were collected, since
+> an early exit of access_memory in repeat mode is most likely an
+> environment issue such as an OOM kill, not a DAMON failure.
 
-> On Dec 9, 2026, at 19:50, Jia Zhu <zhujia.zj@bytedance.com> wrote:
+Looks good to me.
+
 > 
-> This partially reverts commit 1440648c0fee ("hung_task: dump blocker
-> task if it is not hung").
-> 
-> Skipping the blocker dump in debug_show_blocker() when the blocker is
-> also hung assumes the outer scan will report it later. However, if
-> earlier tasks exhaust hung_task_warnings_budget first, the hung
-> blocker's stack trace is never printed (~21%-60% of hung-owner scans in
-> our production logs).
-> 
-> Since hung_task_warnings already bounds total output per stall, always
-> dump the blocker in debug_show_blocker() again, while keeping the
-> task_is_hung() helper now used by check_hung_uninterruptible_tasks().
-> 
-> Fixes: 1440648c0fee ("hung_task: dump blocker task if it is not hung")
+> Fixes: b5906f5f7359 ("selftests/damon: add a test for update_schemes_tried_regions sysfs command")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+> Signed-off-by: Enze Li <lienze@kylinos.cn>
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reviewed-by: SJ Park <sj@kernel.org>
 
-Thanks.
 
+Thanks,
+SJ
+
+[...]
