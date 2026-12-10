@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796916689;
-	b=HJ26evTgpYA4RgcL/m6DDJh+fyvK7j2Y5F2ixmout5M7CZMKpaQk8HJMPAvovMK5mshl
-	 WtksuVxurQqFANU9tC8k27aPMNJBUX1CZnUERvqfcHL1HeGv3XxyFAwdQVtZYM48atmGp
-	 29cjl3abflOZmPo2dnVh9Q0ai86VtQsmm5X8w2rNhLkPEgJrDZQvC7Uz3QYeSNilarzSw
-	 n6uq1i/cMQYp09P6SfMfZ0pnOAwDf0As6mFSD6B2Ir/5BStYauXpdWiCFMwaOFhHyLyTd
-	 P2uc6FUKDT5em1hYaPth//0q3WBdZ9bDQkVlaiJ/s7EE/ScanqfK6ezTTbiS+CaEs5w==
+	b=hPDEi9UB3cQgvLqfVmYAY8H1rhmsaqLVV4ZU4fXs1q37XOKZzoHCi11hYjDT/t7Ea/H6
+	 QWhokF7Qhw9SDw8H70AKyyGa97QgCrgLvhMfmzDM0Nd+akT7LbM4aui3r8zDovvEimtF3
+	 P+BZR6epsfizyOiSv9jnnLmgB8a0++y+wZHNCBVYPtEGHgXvjG8m3mo0S09Kax0ZWLpOO
+	 U0aHU4SZMjTSUihE8uOuPnPVdzSDiV4n477J9ycTMZNagTJI/bAO/YG/KTxTwYa59ksX1
+	 uMYFLiUK91bIUdbLXAeu0j86J19FuR1ctblsFlDYKhtIuNiVZ0I6DLcGbwFbXlgK/8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796916689;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Nxv9iliwfFY/doa0AyoHSF97T9C/q8phRY3DEWZ5z/4=;
-	b=nPamHRPBsnJssbA4DmKLCsMMeYrUNS7msEc307Fbxt5Bxcbj3+Rtzt0qIzZFrKqkDw97
-	 Mq/HoH01gg9+Z45iYRh71eU9mrn0ymghadxM/Vxjr7tHLfWBjpLRkXfpsuq9DubomO+Wp
-	 g08V3N2VP7POgoyxKVxOT4ttPtXzVDPUde0149Ru7mU3drGdqk+0s9D5324zaP0ONfyhm
-	 olAMo1qTwlQEfc30+2l2xuzc1ZOOig6RiJdQYyxwROdCtfYEvF9AAB1xevNgQNmapX8hN
-	 hZwORNbuSXrZ0GPoK0Cz9TI1zPEGsPzbz//RRf7TTux/U4ZcClKU0DdrIWzd8m0OYIg==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qPKAeeTnMYIIxtHBtX3mddoK98Mxpgkel8ZVLdfgeJc=;
+	b=yY49fo7iYcC/At0M+9c/N+BvA+OTTV6NcwC0wjy3VAYARsSNLY+PO0r2NsfypbHGD9G8
+	 VXFA9JAktpVeZtwquy2ctYQIywZiu4sevfSGhVdyrFPb1LM4pyR+8LUolKPBUQe+00lCw
+	 FPn/J2ZRVJlU1DOPAxXFQzgExpFGtW2ZGz2DATnIWSytcMTKXyBPOOOljZdUqdDhN8LpB
+	 bTUEZ3hiYvgvCl/wg4oYbw8BMTSjRc58oXmTasHiYkRYegp+KV1GMeTJoTvQyRJEipWR3
+	 rHb0mQ05qGHskT6kQRDvp87PfoXKTHszbmS9aW5EE76rAPrUsZy4NsB4FAcvLDixr3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YidlNx1+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cDGlbiZP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB47606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:31:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93BD1606A31D;
+	Thu, 10 Dec 2026 15:31:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YidlNx1+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDBF81F00936;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cDGlbiZP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69A11F0092B;
 	Thu, 10 Dec 2026 15:31:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916689;
-	bh=Nxv9iliwfFY/doa0AyoHSF97T9C/q8phRY3DEWZ5z/4=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796916689;
+	bh=qPKAeeTnMYIIxtHBtX3mddoK98Mxpgkel8ZVLdfgeJc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YidlNx1+ZA9HvR5VtiKy0YONYc6cpfIYoYJaSPv9YjkC/kTU9lJeynSUiDN4fOn7Y
-	 TEt1b6u+QJkQEs3KpSxnlK18KgeD4bCTOGLgVGcJFSzgloyvIy3RnKda6zRtZ074DS
-	 zQwuVa/J16RVcT92M5TuqPUKVnxkqTFlBbD80uxMDaSqMXPEBGZZYdCgixcO++4P4a
-	 tnDB4hMSRy0mKaomv8/QXBxBBPDAffB5eukZE0joou6wM6rIpjXciAww8gp5ykGaHF
-	 w3voNhHSk6zVh14I77p+Vq6RSHVA1euHWNS9wOZaVSLGm+jnA5zbplkjK8CaVDaBMP
-	 l5QsqHtpl5YUg==
-From: Sasha Levin <sashal@kernel.org>
+	b=cDGlbiZPTefRNB6UoNccbMKGYoS3S0kjUelRyvTDKFmGmBJP6NtqHHU13dBsN8wn2
+	 sKNCRE8klD2nOPG4jGEvp2z67biqxnQHMzoh7Azr1iJNGVjytJCqS7GLKfAcYroLe1
+	 G2hnl99mrftpB2k1PcpgYHfPaQeyJN8WR8w2WALg=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Zhiling Zou <zhilinz@nebusec.ai>,
-	Vega <vega@nebusec.ai>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] xfrm: ipcomp: account full fragment pages in truesize
-Date: Thu, 10 Dec 2026 10:31:27 -0500
-Message-ID: <20261210153103.3420474-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121034-snowsuit-nautical-3d05@gregkh>
-References: <2026121034-snowsuit-nautical-3d05@gregkh>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	VEGA <vega@nebusec.ai>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Luxiao Xu <rakukuip@gmail.com>,
+	Ren Wei <weir@nebusec.ai>,
+	Florian Westphal <fw@strlen.de>,
+	Pablo Neira Ayuso <pablo@netfilter.org>
+Subject: [PATCH 6.6 463/502] netfilter: bridge: detach conntrack template on invalid IP frames
+Date: Thu, 10 Dec 2026 14:40:11 +0100
+Message-ID: <20261210134035.386634484@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
+References: <20261210134023.102649807@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,47 +67,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Zhiling Zou <zhilinz@nebusec.ai>
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 66a8ea84d849423c832910f3be3cabe1f2dd0d56 ]
+------------------
 
-ipcomp_post_acomp() allocates order-0 pages for decompressed skb
-fragments, but on input charges truesize by the decompressed byte count.
-When the output ends partway through a page, the unused tail of its final
-page is not accounted to the receiving socket. Repeated IPComp packets
-can therefore retain more memory than the socket receive-memory limits
-charge.
+From: Luxiao Xu <rakukuip@gmail.com>
 
-Round the decompressed length up to page size when charging input skb
-truesize, matching the pages attached to the skb. Leave output accounting
-unchanged.
+commit 75dc1bad7897766e722e1552e5408e2497d6be36 upstream.
 
-Fixes: 7d7e5a60c62e ("ipsec: ipcomp - Decompress into frags if necessary")
+A bridge rule such as nftables `ct zone set` can attach a conntrack
+template with IP_CT_NEW to an skb before nf_ct_bridge_pre() runs. When
+a frame has an ETH_P_IP or ETH_P_IPV6 protocol, nf_ct_bridge_pre()
+performs header pull, length trimming, and nf_ct_br_ip_check() /
+nf_ct_br_ipv6_check() validation before invoking defragmentation and
+nf_conntrack_in().
+
+If any of those six checks fails, nf_ct_bridge_pre() returns NF_ACCEPT
+immediately without passing the skb to nf_conntrack_in(), which would
+normally clear skb->_nfct and drop the template reference on parse
+failure. Because nft_ct_get_eval() evaluates NFT_CT_STATE from ct and
+ctinfo before rejecting template objects, the retained template causes
+malformed, truncated, or wrong-version IP frames to match `ct state new`
+instead of `ct state invalid`.
+
+Jump to a shared error path that calls nf_reset_ct(skb) before returning
+NF_ACCEPT on all IPv4 and IPv6 header/length rejection paths so the
+template reference is released and the frame is treated as invalid,
+even on kernels without downstream template filtering in ct readers.
+
+[ While at it, drop packet if pskb_trim_rcsum() fails, when memory is
+  exhausted. --pablo ]
+
+Fixes: 3c171f496ef5 ("netfilter: bridge: add connection tracking system")
 Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Link: https://bugtracker.nebusec.ai/f/13830
-Assisted-by: LLM
-Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-[ sashal: Replaced the single PAGE_ALIGN(dlen) charge in ipcomp_post_acomp() with a per-fragment PAGE_SIZE charge in ipcomp_decompress(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reported-by: VEGA <vega@nebusec.ai>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/3cf187b612fd78f8835fa9dad870326ce380f82f.1785479514.git.zhilinz@nebusec.ai
+Signed-off-by: Luxiao Xu <rakukuip@gmail.com>
+Signed-off-by: Ren Wei <weir@nebusec.ai>
+Acked-by: Florian Westphal <fw@strlen.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/xfrm/xfrm_ipcomp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/bridge/netfilter/nf_conntrack_bridge.c |   16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/net/xfrm/xfrm_ipcomp.c b/net/xfrm/xfrm_ipcomp.c
-index f2e70e918f114..edeaf91a660cf 100644
---- a/net/xfrm/xfrm_ipcomp.c
-+++ b/net/xfrm/xfrm_ipcomp.c
-@@ -81,7 +81,7 @@ static int ipcomp_decompress(struct xfrm_state *x, struct sk_buff *skb)
- 		skb_frag_fill_page_desc(frag, page, 0, len);
- 		memcpy(skb_frag_address(frag), scratch, len);
+--- a/net/bridge/netfilter/nf_conntrack_bridge.c
++++ b/net/bridge/netfilter/nf_conntrack_bridge.c
+@@ -258,28 +258,28 @@ static unsigned int nf_ct_bridge_pre(voi
+ 	switch (skb->protocol) {
+ 	case htons(ETH_P_IP):
+ 		if (!pskb_may_pull(skb, sizeof(struct iphdr)))
+-			return NF_ACCEPT;
++			goto invalid;
  
--		skb->truesize += len;
-+		skb->truesize += PAGE_SIZE;
- 		skb->data_len += len;
- 		skb->len += len;
+ 		len = skb_ip_totlen(skb);
+ 		if (pskb_trim_rcsum(skb, len))
+-			return NF_ACCEPT;
++			return NF_DROP;
  
--- 
-2.53.0
+ 		if (nf_ct_br_ip_check(skb))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		bridge_state.pf = NFPROTO_IPV4;
+ 		ret = nf_ct_br_defrag4(skb, &bridge_state);
+ 		break;
+ 	case htons(ETH_P_IPV6):
+ 		if (!pskb_may_pull(skb, sizeof(struct ipv6hdr)))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		len = sizeof(struct ipv6hdr) + skb_ipv6_payload_len(skb);
+ 		if (pskb_trim_rcsum(skb, len))
+-			return NF_ACCEPT;
++			return NF_DROP;
+ 
+ 		if (nf_ct_br_ipv6_check(skb))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		bridge_state.pf = NFPROTO_IPV6;
+ 		ret = nf_ct_br_defrag6(skb, &bridge_state);
+@@ -294,6 +294,10 @@ static unsigned int nf_ct_bridge_pre(voi
+ 		return ret;
+ 
+ 	return nf_conntrack_in(skb, &bridge_state);
++
++invalid:
++	nf_reset_ct(skb);
++	return NF_ACCEPT;
+ }
+ 
+ static unsigned int nf_ct_bridge_in(void *priv, struct sk_buff *skb,
+
 
