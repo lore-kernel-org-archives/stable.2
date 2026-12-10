@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933299;
-	b=dNI//iAbbgLaiBS7hMaiWhuooWKHpJMrRq8XjgTG2mXdbNt2PYXZjQdODRS5tG9xtyCU
-	 EBXb6FMuI7BqgHAZ0dsMCeWalXbnqOFOIajCVzN4kPoHKrfvhbHM+lJH5wNNM5EiOZSiR
-	 EXSMjRkexDWzDnVcYKyEUepniPHAofMqwTQRpPCrwf1VzcrSEYGqWO0kwCstNSexFYg1s
-	 w7aLd/42lIvvfN9I/QnUFoX+Uc0zuAV9zb3x1mXuKFBc5IIegHMSaX3VzY7+M8AIqvu9v
-	 Qevzzp8juPfo3qgclhkbCKIP3m2AgIdAmy5ug+zUS7So+0z/W7w1yrmoqbpWp+MzQtQ==
+	t=1796933306;
+	b=rWV4e1vVbkS3KDUDibj/ZybRc8H9/YNYHTJAUAdOwTWPUMWqifibv6OtWu/nZOgIkqrE
+	 E/f30igvMFdiPc0F38njvgnOpnKF6CuRsjcfd0uDy0zARc8meiG7jJG5CDQextc23/1We
+	 afw8DTK5SeiOP9IovVN1KL3HcWWyGOp0NT4DH8G2naS47InZ7GUdVB38TrlFO49wSop7x
+	 JzVQLJsr1B8yZjyeIC8bIrl2Cjcd4ZkkDniFRuWlfN6eGS290VMcy0TKHF+dHMY9LANgi
+	 miQkpSkgr5jT9vK7nIggqedoGYw/3Csq4MGyWue0mdTqbIBr3Tk1OICNNN8mGKeOS0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933306;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JtgPtEUP4X3/m3yixFLbLqkYpKU6ZYvg1Xx25FpMWHc=;
-	b=0Ak0e9HIZIkEOx3/rm6E386n9955MlMCSI5Mc/HhLGHGQAPa/uLY9id8ONOAoyN83Y6q
-	 hrdcoVMir9Y2ZW0Jwmy6vwsh40H4W+hOcZcHx60rWYfm2las5+wCzvRGyNLb1kTNtxx6U
-	 rFijP8uSNFsmM51HkYioG+L0/xxxTVMdNhGLr3Dvvjtaopq7ckeNmzAHLrXlJ86l07xC6
-	 9BZ0rlE1sAIjv15EviP0Hu/QrLDAwR21Mt5n1KJor56cz34ijWOBtX5sQl5ltyImZo0Ib
-	 2DHDncZSEG6u/Q9gD8qcXjsNrBtLwj+GWL296waInNaZliB968zIN1WL3NTXKrsRCpg==
+	bh=sNthx4YSSsX5NANVfux441s96wM05LVlISKB2/Vj53s=;
+	b=fZgSyCrNVOuKHIcarvRH4XxxmdhcGWG6YBob2LZvOh8cQJFdJYqvVcKMc368eSd6QS5a
+	 R6pMGRbkYapM2mZMqeUd74e8gXIGhXMnGZFWM3ukBXslHIEowKiqeoNihBwdBJD7pXCmh
+	 UW4Mim0001GSy09FOCXVw3uEfInpIZuYZk8mEoc28u9iPUw3GeMwB84Lw8T7Yqjx47Rjx
+	 FYE7XYWcW2PWk5KJ3LoKLVFuICxF4Gkpubf5o7IGxJIH7dYmZq1ti3GioGaAMUGM+ynkc
+	 V7Wgyxd/lR/pkFl0ttA6lbBDx4x1YCLMQQ6auAGvVBzH56zsXbpv0INRQLmIOGmJT9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GL5i48Ej;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQTPSt2E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E51606A31D;
-	Thu, 10 Dec 2026 20:08:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4C09606A682;
+	Thu, 10 Dec 2026 20:08:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GL5i48Ej
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEE0B1F0092B;
-	Thu, 10 Dec 2026 20:08:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQTPSt2E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B783F1F0092B;
+	Thu, 10 Dec 2026 20:08:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933299;
-	bh=JtgPtEUP4X3/m3yixFLbLqkYpKU6ZYvg1Xx25FpMWHc=;
+	s=k20260515; t=1796933306;
+	bh=sNthx4YSSsX5NANVfux441s96wM05LVlISKB2/Vj53s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GL5i48Ej49Pwqx2idn5JrEgiKfs6wzueS0xkLuYhQVyhahT3BBgokkJezyfkcP9yq
-	 ux5XZgo4sp9ukR+BEBlvcRL0WIdNqw9OcP+aNr2MI0dkQPz0/hr0cujbw+C/iPM9GI
-	 eyWKZ+rHhcqzifa5s1YjKV+vbotmm1gQECexRT/8t8r8XCp4oS4E24Ih1pH1rItAJg
-	 +VomX/+bOXV/m6Fao5TSFy4COP3/MdBuG57Rnv5jEvwS1xl7UkKZnAhH4VltCo7cgZ
-	 6fc0Ox3bgZkch8qo/TOO+3ibbmb8rrd/4Dq0/yOzPlBN6c71bpUtUd8Sp0+hThpIGQ
-	 Qz5eClGI4XuRA==
+	b=aQTPSt2EtSgVg4o4oA6c1vnM0wgzJTlKSiiNrQxEJv8pxZq9Pxg8mBaJTUs0XCkAM
+	 /Mr9yvQotS8omgE251uUiQ1w+Sacnd9cWz8ud8zlvEBlJGqbuvqZG0v45uVM/wzgdt
+	 TrkFNd7NER6iRobuBayRpCxF1K7I4nPtIqywzcBr8Ul7NCL4k8CDld7h8srckAJ+uR
+	 HyYLYxhaECcATNiacLyFLZam7MK2tOc98DzPXGTV9EKyvpT32pcVvvtLWHyKzLJfgD
+	 s23P0O8hSZ40spesBsIuK6qM4PsbCPGUBY31ZDpzvB9Pv8RxLNNCZliBj/uw4LKj+R
+	 lrfxEqX8PLaiA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Frank Li <Frank.Li@kernel.org>,
-	linux-amlogic@lists.infradead.org,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
 	dmaengine@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [RESEND v2 06/11] dmaengine: amlogic: Destroy free_wq after devres DMA device unregistration
-Date: Thu, 10 Dec 2026 20:06:08 +0000
-Message-ID: <20261210200719.3541000-7-lee@kernel.org>
+Subject: [RESEND v2 07/11] dmaengine: arm-dma350: Query dma_cookie_status() under vc.lock in d350_tx_status()
+Date: Thu, 10 Dec 2026 20:06:09 +0000
+Message-ID: <20261210200719.3541000-8-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210200719.3541000-1-lee@kernel.org>
 References: <20261210200719.3541000-1-lee@kernel.org>
@@ -65,47 +67,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-aml_dma_probe() registers the DMA device with
-dmaenginem_async_device_register(), so dma_async_device_unregister() is
-deferred until devres release after aml_dma_remove() returns.  However,
-aml_dma_remove() destroys aml_dma->free_wq directly, causing
-aml_dma_free_desc() to queue work onto a destroyed workqueue when
-channels and descriptors are released during devres teardown, and early
-error returns in aml_dma_probe() also leak aml_dma->free_wq.
+Calling dma_cookie_status() before acquiring dch->vc.lock in
+d350_tx_status() races with d350_irq() completing the active descriptor
+and starting the next queued transfer, causing d350_tx_status() to
+observe a stale DMA_IN_PROGRESS status and falsely return DMA_ERROR.
 
-Allocate aml_dma->free_wq with devm_alloc_ordered_workqueue() so it is
-destroyed on probe failure and after dmaenginem_async_device_register()
-unwinds on removal.
+Move the dma_cookie_status() call inside the dch->vc.lock critical
+section.
 
-Fixes: b84b5197e344 ("dmaengine: amlogic: Add general DMA driver for A9")
-Closes: https://sashiko.dev/#/bug/linux-c216084a-f89a-48d5-bdea-584522d1bdda
+Fixes: 5d099706449d ("dmaengine: Add Arm DMA-350 driver")
+Closes: https://sashiko.dev/#/bug/linux-524816d7-ed1c-4f2b-b4c3-65a7e8bb45a3
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/dma/amlogic-dma.c | 3 +--
+ drivers/dma/arm-dma350.c | 3 +--
  1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/dma/amlogic-dma.c b/drivers/dma/amlogic-dma.c
-index 684121d13fca..791bd82743d3 100644
---- a/drivers/dma/amlogic-dma.c
-+++ b/drivers/dma/amlogic-dma.c
-@@ -620,7 +620,7 @@ static int aml_dma_probe(struct platform_device *pdev)
- 	if (!aml_dma)
- 		return -ENOMEM;
+diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
+index 9bef78c2df81..9166ad65ddff 100644
+--- a/drivers/dma/arm-dma350.c
++++ b/drivers/dma/arm-dma350.c
+@@ -381,9 +381,8 @@ static enum dma_status d350_tx_status(struct dma_chan *chan, dma_cookie_t cookie
+ 	unsigned long flags;
+ 	u32 residue = 0;
  
--	aml_dma->free_wq = alloc_ordered_workqueue("aml_dma_free", 0);
-+	aml_dma->free_wq = devm_alloc_ordered_workqueue(&pdev->dev, "aml_dma_free", 0);
- 	if (!aml_dma->free_wq)
- 		return -ENOMEM;
- 
-@@ -712,7 +712,6 @@ static void aml_dma_remove(struct platform_device *pdev)
- 		if (aml_chan)
- 			tasklet_kill(&aml_chan->vchan.task);
- 	}
--	destroy_workqueue(aml_dma->free_wq);
- }
- 
- static const struct of_device_id aml_dma_ids[] = {
++	spin_lock_irqsave(&dch->vc.lock, flags);
+ 	status = dma_cookie_status(chan, cookie, state);
+-
+-	spin_lock_irqsave(&dch->vc.lock, flags);
+ 	if (cookie == dch->cookie) {
+ 		status = dch->status;
+ 		if (status == DMA_IN_PROGRESS || status == DMA_PAUSED)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
