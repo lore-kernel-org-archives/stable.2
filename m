@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946191;
-	b=ifsY+eFQmCSKxY9mW5qoeJyQtcoRfiQEncqu1LuapV+tm3kMwOZLYUnczltTC1Ar+Sq9
-	 DFvqCkxnfVgfaxod9CAMwAskzhvAUlygWSWMIdRgjBJYMTMQLxneSzFi3CXzKFKYJC2vF
-	 7AYjoXdLxp53nFZA+TMEs9z+OdQn71LX+eALHTcdH0HGUlfXE63eimgADeWbwZaNyiDo4
-	 p0+xA0VkEp5mQQMI6dsjGvZBMullyOrXmPUcQIyv4zGlVk7f3h1mbxuXbE7oLmr0pSbAL
-	 r1gBXUPwHJuuAYevg52/XAS0/pnWKRBe7SJaRmTFNQhtCG+DcB7cgQU6Bq1C6Xm+K4A==
+	t=1796946199;
+	b=ulL6dcIzZHjdb5/9dPzf3q2bZGahEiReg1ZDd+DvxKQGxcqOQ+Zbd9g9JhxeiXMG+ros
+	 mmXSYnZNSeg/po+vL59KGGNlpxeX01Ei+aCFGVdYypck9moE44ewidulb1d04V1S3aZRm
+	 sWA+iUCob+08BsTz2kIV6P94tloMGouY9vSob1MNibYKrD3D30E+qB4/Amf8y2ECtgM1m
+	 tufS+K11OVh/kU0pLbylJs9Le4G39Gt57d7XNbLHpBheOdAyfAZuwyCNpzjijBAvUKo0V
+	 3fxV9uNxdinhYHQx2uOP6G0xxMpfFb2+tJvvIPoRiXGA4INWpD6ajCzNe7ZL/vrt+IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946199;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=wR//wQRsAbbtMdTOeV45KTWdfIlzOw0w88NyyZAryNs=;
-	b=gt6ps9tcL/TXXHHohy62rZUZpnDbp6toJYYCPYQ1lQ7uhYBqOqs0Pg5WfwvZVbIjKgpo
-	 C7dsVSvm0hwlVyE1sxjxn9hvvfbMyHqDQSX1lcD/Q5uuXSzVzFi5iJc13qdejbXiy/20k
-	 /SWy0Can15SfotGkeaA/o0FxmZLYYA+rL4Ffcg0/mt7wsRpHHpAfpgkFWBRrDZqJ/XOGf
-	 mbFWuLCiEkaKwcHQbZYRQoo9t+veTTjg2ZR5k3htCOzd5HO8ea1C0cL27E5rDDnP+PFJo
-	 MhVJkLFF7ERXhRwnIvTPGuy8zI6j3QxqWIU3JLdyYSWEg86Jy+pw9q7Jt2EaIndW0ZQ==
+	bh=zQSseLuo8XdXdXqimIhJ7kqM2lIg0vLJO29ICB9yK/I=;
+	b=S8f6vERimVQIYS/R9jaJB+NNj7Q9faQ4aOEdQsUKp5TMaiva2BHlwIWkyH9weMIsgA18
+	 rf+8kCOH45NEybnshliCcAXlvi3s05Zly/xgWDo6hKz5WvjbrTrfKQsE9SzT2lBV5FZu6
+	 V5fQJs3p42FMamtTHPGNgyWVnEPTmNKbx4y+M6Q6uSW1afE70MvZC3m1Wr+5JfyUX2qa4
+	 59LnoZ9X9dsEF5+u5UNV78uy6/J4Qj1DvR2+WEZBtuePjJHenfO7xK2mS7lYpUF+KsvJZ
+	 ZSkpC4SmcCXgyH1GzwsHOypSiRi3UJyhOAyFJKnUWv/RBkiyEtdytVtTOK30ebJT4sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=egYePr1x;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dwCEHzwh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 540ED606A31D;
-	Thu, 10 Dec 2026 23:43:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AEF8606A327;
+	Thu, 10 Dec 2026 23:43:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=egYePr1x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBF231F00936;
-	Thu, 10 Dec 2026 23:43:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dwCEHzwh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B7BF1F0092B;
+	Thu, 10 Dec 2026 23:43:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946190;
-	bh=wR//wQRsAbbtMdTOeV45KTWdfIlzOw0w88NyyZAryNs=;
+	d=linux-foundation.org; s=korg; t=1796946199;
+	bh=zQSseLuo8XdXdXqimIhJ7kqM2lIg0vLJO29ICB9yK/I=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=egYePr1xCUyEDnktMHRRB9UPMYJSh67vYYBGy+7ybK4pkpucXZStPmchEAzazLhC9
-	 8s/JkaA/A0Bu4tb3kAnPYdVcanqgfdlZ0knhLWkIFaNeTjxD852BmemhE0fFyHd7BW
-	 4EQOxFn8gREhveZVVtB8wUsCJ9NiV0p+BwC4VpME=
-Date: Thu, 10 Dec 2026 15:43:10 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
-	moonafterrain@outlook.com,mark@fasheh.com,kurt.hackel@oracle.com,
-	kees@kernel.org,julia.lawall@inria.fr,joseph.qi@linux.alibaba.com,
-	jlbec@evilplan.org,jjzuming@gmail.com,brauner@kernel.org,
-	baijiaju1990@gmail.com,zzzccc427@gmail.com,akpm@linux-foundation.org
+	b=dwCEHzwhE+NBXGrriHATM302Kgf/NIL1PwFxaJ0kbGigM6fGmOuzCNcWLsRNAVCLr
+	 54ea10z9PQl1x3x1Pe0Pgd56uBo00txcDG4nqrvquTVzKagpKlDlgsX047HM5kngHY
+	 +9aSZQKcqbLkg2Q4kla0e2t3o4bdTcjEYDck0a4s=
+Date: Thu, 10 Dec 2026 15:43:18 -0800
+To: mm-commits@vger.kernel.org,vasily.averin@linux.dev,stable@vger.kernel.org,
+	shakeel.butt@linux.dev,mkoutny@suse.com,mhocko@suse.com,
+	manfred@colorfullife.com,legion@kernel.org,hannes@cmpxchg.org,
+	ebiederm@xmission.com,dave@stgolabs.net,alx@kernel.org,
+	x-professor@outlook.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <pm-ocfs2-objects-candidate-0056-v2-57239c657ac017b50fa1@gmail.com>
-References: <pm-ocfs2-objects-candidate-0056-v2-57239c657ac017b50fa1@gmail.com>
-Subject: [merged mm-nonmm-stable] ocfs2-drain-domain-handlers-before-destroying-the-dlm-worker.patch removed from -mm tree
-Message-Id: <20261210234310.CBF231F00936@smtp.kernel.org>
+In-Reply-To: <07d9034ec1fb5b6fd5eed2cf60ef3c84d5149e51.1793250194.git.x-professor@outlook.com>
+References: <07d9034ec1fb5b6fd5eed2cf60ef3c84d5149e51.1793250194.git.x-professor@outlook.com>
+Subject: [merged mm-nonmm-stable] ipc-sem-account-dynamically-allocated-sops-arrays-to-memcg.patch removed from -mm tree
+Message-Id: <20261210234319.2B7BF1F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,156 +58,122 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ocfs2: drain domain handlers before destroying the DLM worker
+     Subject: ipc/sem: account dynamically allocated sops arrays to memcg
 has been removed from the -mm tree.  Its filename was
-     ocfs2-drain-domain-handlers-before-destroying-the-dlm-worker.patch
+     ipc-sem-account-dynamically-allocated-sops-arrays-to-memcg.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Cen Zhang <zzzccc427@gmail.com>
-Subject: ocfs2: drain domain handlers before destroying the DLM worker
-Date: Fri,  9 Oct 2026 16:11:23 +0800
+From: Yingjie Wang <x-professor@outlook.com>
+Subject: ipc/sem: account dynamically allocated sops arrays to memcg
+Date: Thu, 29 Oct 2026 05:03:25 +0000
 
-The domain workqueue must remain usable until every network handler that
-can submit work has finished.  dlm_unregister_domain_handlers() removes
-handlers from the o2net lookup tree, but an already referenced handler can
-still run.  Its dlm_grab() reference pins the context, not dlm_worker.
+Patch series "ipc/sem: account dynamic sops arrays and validate SEMOPM",
+v5.
 
-On the final local domain disconnect, a migration receive callback can
-have passed dlm_joined() before shutdown changes the domain state, yet
-still be preparing its work item when teardown destroys the queue:
+An IPC namespace owner can raise SEMOPM and make semop() allocate a large
+operation array.  A blocked call retains the array.  These allocations are
+currently uncharged to the caller's memory cgroup, so repeated calls can
+consume host memory beyond a container's limit.  In one test, a call
+retained 60,936,448 bytes while a 32 MiB cgroup recorded less than 1 MiB. 
+Sixteen concurrent calls retained 100,860,416 bytes while the cgroup
+recorded about 1.3 MiB.
 
-  o2net receive worker             Final domain teardown
-  --------------------             ---------------------
-  Get the handler reference
-  dlm_grab(); pass dlm_joined()
-                                   Unregister domain handlers
-                                   Stop the DLM threads
-                                   destroy_workqueue(dlm_worker)
-                                   dlm_worker = NULL
-  Publish the migration work item
-  queue_work(dlm_worker, ...)
+The SEMOPM sysctl also accepts negative values.  Because the operation
+count is unsigned, SEMOPM=-1 becomes an effective limit of UINT_MAX. 
+Separately, a rejected kernel.sem write can leave earlier fields changed:
+an invalid SEMMNI can return ERANGE after setting SEMOPM to zero, causing
+subsequent nonempty semop() calls in that IPC namespace to fail with
+E2BIG.
 
-The handler lookup reference lets the callback continue after unregister. 
-The work-list lock does not protect the queue lifetime, and destroying the
-queue drains submitted work without waiting for this producer.  The late
-queue_work() therefore passes NULL to __queue_work() and crashes.
+Patch 1 charges dynamically allocated operation arrays in the regular
+semop() path to the caller's memory cgroup.  Patch 2 parses and validates
+kernel.sem writes before publishing them and serializes writers within
+each IPC namespace.  Patch 3 removes the obsolete warning that SEMOPM
+above 1000 risks physical memory fragmentation; the operation array uses
+kvmalloc().
 
-Use o2net_unregister_and_flush_handler_list() at the existing domain
-handler unregister point.  Removing the handlers prevents new lookups, and
-flushing o2net receive work waits for already referenced callbacks and
-their post handlers.  They can finish submitting while dlm_worker is still
-live; the subsequent destroy_workqueue() drains those submissions.  The
-same unregister helper covers failed registration and join cleanup,
-without changing the DLM thread or workqueue teardown order.
+Accounting contains the large-array case when the caller's memory
+cgroup has an effective limit.  The series does not impose a new upper
+bound on positive SEMOPM values, so a root or unlimited cgroup can
+still request large allocations.
 
-KASAN report as below:
+Validation included x86-64 and i386 builds, initial and user-owned IPC
+namespace checks, concurrent sysctl writes, operation-count boundaries,
+and allocation cleanup on success and error paths.  In a limited memory
+cgroup, accounting increased median successful-call time by 2.3% to 3.2%
+for 65, 500 and 1000 operations; the allocation-focused invalid semaphore
+ID case increased by 5.6% to 11.9%.
 
-    Oops: general protection fault, probably for non-canonical address 0xdffffc0000000038: 0000 [#1] SMP KASAN NOPTI
-    KASAN: null-ptr-deref in range [0x00000000000001c0-0x00000000000001c7]
-    CPU: 0 UID: 0 PID: 14 Comm: kworker/u8:1 Not tainted 7.3.0-rc4-next-20260921-pmb-bt-functional-v1+ #1 PREEMPT(lazy)
 
-[Hardware details omitted.]
+This patch (of 3):
 
-    Workqueue: o2net o2net_rx_until_empty
-    RIP: 0010:__queue_work+0x9b/0x1600
+A caller can raise SEMOPM and keep large, uncharged operation arrays alive
+in blocked semop() calls.  Repeating this from a memory-limited cgroup can
+exhaust host memory outside that cgroup, causing reclaim, stalls, or OOM
+kills of unrelated processes.  Charging the arrays lets an effective memcg
+limit contain that memory use.
 
-[Instruction and register dump omitted.]
+Commit 6a4746ba0619 ("ipc: remove memcg accounting for sops objects in
+do_semtimedop()") removed accounting based on the assumption that sops
+arrays would remain small, describing a maximum cost of two pages.
 
-    Call Trace:
-     <TASK>
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx___queue_work+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? clear_pending_if_disabled+0x83/0x1c0
-     ? __pfx_clear_pending_if_disabled+0x10/0x10
-     ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
-     ? dlm_mig_lockres_handler+0x984/0x1500
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_release+0xc8/0x290
-     queue_work_on+0xda/0xf0
-     dlm_mig_lockres_handler+0x9d5/0x1500
-     ? percpu_rwsem_wake_function+0x10/0x480
-     ? __pfx_dlm_mig_lockres_handler+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? trace_hardirqs_on+0x18/0x160
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? kvm_clock_get_cycles+0x31/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     o2net_rx_until_empty+0x1a55/0x32f0
-     ? reacquire_held_locks+0xdd/0x200
-     ? __pfx_o2net_rx_until_empty+0x10/0x10
-     ? lock_acquire+0x190/0x300
-     ? process_one_work+0x935/0x1b40
-     ? process_one_work+0x834/0x1b40
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_release+0xc8/0x290
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     process_one_work+0x9a8/0x1b40
-     ? __pfx_process_one_work+0x10/0x10
-     ? lock_acquire+0x190/0x300
-     ? lock_is_held_type+0x8f/0x100
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     worker_thread+0x65c/0xe40
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __kthread_parkme+0x177/0x220
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_worker_thread+0x10/0x10
-     kthread+0x351/0x460
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork+0x659/0x940
-     ? __pfx_ret_from_fork+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __switch_to+0x74f/0xf70
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork_asm+0x1a/0x30
-     </TASK>
+SEMOPM is a UAPI default that can be changed at build time and through
+the per-namespace sysctl. Commit 50ec499b9a43 ("sysctl: allow change
+system v ipc sysctls inside ipc namespace") made that limit tunable by
+IPC namespace owners without capabilities in the initial user namespace.
 
-[Empty module list omitted.]
+do_semtimedop() keeps up to SEMOPM_FAST operations on the stack. Charge
+every larger, dynamically allocated operation array to the caller's memory
+cgroup. This avoids a second size threshold and prevents a configured
+SEMOPM limit from expanding an unaccounted heap-allocation range.
 
-    ---[ end trace 0000000000000000 ]---
+In a 4-vCPU KVM guest, with the benchmark pinned to one vCPU in a leaf
+memory cgroup, accounting raised the median time per successful semop()
+call by 2.3% to 3.2% for 65, 500 and 1000 operations, compared with
+unaccounted allocation.  An invalid semid, which allocates and copies
+the array before returning EINVAL, rose by 5.6% to 11.9%.  The
+64-operation stack path changed by at most 0.9%, and successful calls
+in the root cgroup by at most 2.3%, which appears to be mainly
+boot-to-boot variation.  Each result used 21 samples from three boots.
 
-[akpm@linux-foundation.org: skip network flush when no domain handlers are registered]
-  Link: https://lore.kernel.org/r/88281285-5b3e-4266-88d9-784dfea5ebe7@linux.alibaba.com
-Link: https://patch.msgid.link/pm-ocfs2-objects-candidate-0056-v2-57239c657ac017b50fa1@gmail.com
-Fixes: 3156d2670166 ("ocfs2: move dlm work to a private work queue")
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Link: https://lore.kernel.org/cover.1793250194.git.x-professor@outlook.com
+Link: https://lore.kernel.org/07d9034ec1fb5b6fd5eed2cf60ef3c84d5149e51.1793250194.git.x-professor@outlook.com
+Fixes: 6a4746ba0619 ("ipc: remove memcg accounting for sops objects in do_semtimedop()")
+Signed-off-by: Yingjie Wang <x-professor@outlook.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: Junrui Luo <moonafterrain@outlook.com>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Kees Cook <kees@kernel.org>
-Cc: Julia Lawall <julia.lawall@inria.fr>
-Cc: Kurt Hackel <kurt.hackel@oracle.com>
-Cc: Jia-Ju Bai <baijiaju1990@gmail.com>
-Cc: <jjzuming@gmail.com>
+Suggested-by: Shakeel Butt <shakeel.butt@linux.dev>
+Link: https://lore.kernel.org/r/20261016152609.2528805-1-x-professor@outlook.com
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Manfred Spraul <manfred@colorfullife.com>
+Cc: Alexey Gladkov <legion@kernel.org>
+Cc: Eric W. Biederman <ebiederm@xmission.com>
+Cc: Vasily Averin <vasily.averin@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Koutný <mkoutny@suse.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Alejandro Colomar <alx@kernel.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
 Cc: <stable@vger.kernel.org>
 
- fs/ocfs2/dlm/dlmdomain.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ ipc/sem.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/ocfs2/dlm/dlmdomain.c~ocfs2-drain-domain-handlers-before-destroying-the-dlm-worker
-+++ a/fs/ocfs2/dlm/dlmdomain.c
-@@ -1708,7 +1708,8 @@ static void dlm_unregister_domain_handle
- {
- 	o2hb_unregister_callback(dlm->name, &dlm->dlm_hb_up);
- 	o2hb_unregister_callback(dlm->name, &dlm->dlm_hb_down);
--	o2net_unregister_handler_list(&dlm->dlm_domain_handlers);
-+	if (!list_empty(&dlm->dlm_domain_handlers))
-+		o2net_unregister_and_flush_handler_list(&dlm->dlm_domain_handlers);
- }
+--- a/ipc/sem.c~ipc-sem-account-dynamically-allocated-sops-arrays-to-memcg
++++ a/ipc/sem.c
+@@ -2251,7 +2251,7 @@ static long do_semtimedop(int semid, str
+ 		return -EINVAL;
  
- static int dlm_register_domain_handlers(struct dlm_ctxt *dlm)
+ 	if (nsops > SEMOPM_FAST) {
+-		sops = kvmalloc_objs(*sops, nsops);
++		sops = kvmalloc_objs(*sops, nsops, GFP_KERNEL_ACCOUNT);
+ 		if (sops == NULL)
+ 			return -ENOMEM;
+ 	}
 _
 
-Patches currently in -mm which might be from zzzccc427@gmail.com are
+Patches currently in -mm which might be from x-professor@outlook.com are
 
 
