@@ -1,56 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930215;
-	b=OY+nqG6pe+lQlg1dcVDW3yjvCz8NDK0rmWkdZmmNn+2XhFFDAK/84qfN/BKN0drv3mli
-	 l5c3ImolLGRvfWO7JE7a39pzafNRfHyT/WpY/NLPNhW/2U+WCZA4tjceNojgf5qlg7xOs
-	 z7Fa92r3f6uE3FDVbQPXaBG22wrV3hUo9jnxWwnUkFSyl1WnC+FwWWgFNpcatt52OZ42Q
-	 U1U5dDElfeh9NYK+vcdcEPSe5tkLXA+/5AGEQHYv7MnKbB9JMj4LKEBOATA9RmtmAbzRE
-	 kVe0ROI6LPXOWjwtAP9uwIOEs1hzyBz9qFpjUx2kzrkoHX72OTpDubbUTLEsAaxRYXA==
+	t=1796930469;
+	b=Me2o16jcHbTjRgIMB9EYrbxWTB3GF0Qdk9PiLIWX5XQPoiuIfVF7L11KHUyOZMYThwFj
+	 1GenSMnjhdcI2Q4UdyIfgo2fxfaMR2vZfht8SpdZLRpvFJv+ovkiB/j7iU04v88xeB4ZU
+	 gW7x4nxRelKVcObWELmL7ttOaA/uZEg6ASOrBmI2f2Y5hJTjjYFaTmg9/JwqRL22D7a2N
+	 DV40dPWiYWT1YGO2F5VGa8Ao9SkSQlqyKfm/FkP1L8iSIMY8fNpwS6BwNeGNrRVyQA11n
+	 s2s1keXB24TQeSN5NtVd9WN6RKUh4uUJ5+XD+p90/QrtzU96WRLQMKZQSTYP0/OvMFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930215;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796930469;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+bdNcu5a8qU9G4ua725+v2W+hTv8s1ZZ9CFgGWmADFQ=;
-	b=PwosnE4yY0VKocneyzMBi2QjxZKdKnqdAOU/3GxaOBhqm75CYHD5tCMJ9+W0PVnCRAnG
-	 svVlHxiOiK/9WM2eXdnN3d9WWhm2/nzPZaKFNi8eMBWWlWD8OL4cEhO//YDFgx8eC/sv0
-	 SKhdm6a5WsYRTfgfeM/KRvLirXRWW8EY1S30W8m9/DkIupyqd/e90MC4KGLUt3wg5TEV9
-	 biK2XIq7kINTIwOxYZ49/MIdd17XihjkrGPSi7BHcGz4LPz/Ct8TALYCQe6QlDSrTHfe7
-	 Opu5xSbBT7vl+juCE7WCbUFMpqMpEJwFVOwmbVRbApmy7Xhl6QMwgh7tIIvepAjzgvw==
+	bh=dWS8VS9d9g9cTapKhffM7A5ZP1a6TextOBZ0f4Aa9H8=;
+	b=k7WAQs7VUHj2xbK0W/w9sPLUdk1SptDGYPKNR/7IXpMtVaVTpVJnTMNzKScTgihYAfhF
+	 bHx5ncXUoROW4ZU4O/5wsyubVu+cKSYKDD8kcyjTEpRIjp4VxOJQeTMe8wWJOmP68Uwpx
+	 frE3KPblgjPWPwWDHi91llybDHKdMXWTZg3zHW2WqDq4SEFaYhQA1bsdg1yzUvYYnzTu9
+	 3Id1hmHXy/Bd7mCwPDmId6OWJ6EC4+a0eK2mPQ2V9xxrDERZZyE9QQckeTPmRKnNmYsFf
+	 WCcf7PmJEHjzG5xdqNYG5Tfh8qJ2aV4E29FT2H8S5DgYYLMdBztqDh154z0O83DhD1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TAyE1Y9x;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=C6uojApR;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bFTew66z;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3CA606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:16:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC017606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:21:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC017606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TAyE1Y9x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BC321F00A10;
-	Thu, 10 Dec 2026 19:16:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796930214;
-	bh=+bdNcu5a8qU9G4ua725+v2W+hTv8s1ZZ9CFgGWmADFQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TAyE1Y9xLDhggjluAF4KWhuYuEYWqlxPNPedGD+e4FY7o+dYSfpvFpnPIoveFmoPT
-	 p+DPcmMyPJZ59ZXj43tX8QU48xRarvVtLI2WjOaHHxctEbdGvCDW6FiwM3KRBVyFsw
-	 UKV5E7HBnPrBdlT/Ar3DQQ/PrVD0ceUPEThGjaT59CikadwyP3ozSaLT7q3KqVTOWS
-	 Bl+yWKSQGrikdg2wJviFsSJ5RTeDAQXq5U7aeExJ03iCVsywrg0NzDJNdcCMWep6qr
-	 G08At6oO7W44aXkjpEkavpYzb8FLp6nqcghwF8iFeV7+mKUkVhOdUioGQddnXyALPI
-	 7Cx1O/A8pEdlA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Anton Protopopov <a.s.protopopov@gmail.com>,
-	syzbot+5a0f1995634f7c1dadbf@syzkaller.appspotmail.com,
-	Alexei Starovoitov <ast@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] bpf: Fix a potential use-after-free of BTF object
-Date: Thu, 10 Dec 2026 14:16:53 -0500
-Message-ID: <20261210191632.4193249-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121058-move-dainty-228b@gregkh>
-References: <2026121058-move-dainty-228b@gregkh>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=C6uojApR;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bFTew66z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796930468;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dWS8VS9d9g9cTapKhffM7A5ZP1a6TextOBZ0f4Aa9H8=;
+	b=C6uojApR1UmjHJeiTtwEBIyW2XTp1bE+bQM0YvQIXvel3htnwv6ys/JtzcHSbkzjsod8R4
+	HRERJXsSvOdiGknHusKgELnjpOAImeThU8gBAgulFAooZEXIaVL3vpjHdMIDX93klw2F1i
+	xXPynLtR24nN6PauNu5T9hxab1h6jUc=
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
+ [209.85.160.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-696-S47qMHt-N0WmaihWj5XRBQ-1; Thu, 10 Dec 2026 19:21:05 +0000
+X-MC-Unique: S47qMHt-N0WmaihWj5XRBQ-1
+X-Mimecast-MFC-AGG-ID: S47qMHt-N0WmaihWj5XRBQ_1796930465
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55dbf67a45dso645931cf.2
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 11:21:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796930465; x=1797535265; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dWS8VS9d9g9cTapKhffM7A5ZP1a6TextOBZ0f4Aa9H8=;
+        b=bFTew66zsFDvpIGDicFO3xYKltuIB2orRTNpbkLy8eYoDq1C4Epc/9G0Uf/NYoYiwq
+         GEKuSxZkANALOyoRMwwk1Hmkf6ukcyV6B2lQ6SkU5co13YekM3vlCgOWq0Rm1z3TCgkq
+         ivGYuJkvMissqutAJ6z1U2fxDLlZZeCjKRm6bY24gSrmT2xCfCOPxJ6Ux8IZSX09A/Pd
+         iOuaggFWrWuTZW8wGbeXUjh06DlZi4XF6QOnEpfPbilmFpQtWBpTMSutA0CtiHgOfavO
+         byge6Ycm4EjS7vTFTzVt4bXNFHtSO0vMINebrPgu0OodP8T4SbY7+YGLBkl6Qya9fQTf
+         V1vw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796930465; x=1797535265;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dWS8VS9d9g9cTapKhffM7A5ZP1a6TextOBZ0f4Aa9H8=;
+        b=SIJr3oAX1O7gIuVO25yLHGYkzcQbSj19xi6qHT5wNmwzt5yksmVurKjcvjZ23gyTzV
+         dVyPHjNcAMlo6Z2ga97yh+1VkQ/zHSprBLJp6XztJHYyLZITsYZwXDQj6F7rmryIZ3tB
+         TzylVW52r/IpcWmqPQb3P5PIi8MBXUYy20ltf32iTgq+jWC5nUlu1IF+c0xSGcavazo9
+         0SKJnLWmy5TWwuz/Gih5ORjLmK/QNc7ph5CRHtXpjl8paPYy/qYtDPPD0hmMXaAUVsW+
+         YKqBl4r6QQxEs6su+VP6VeAmYagnjEIn7G2KjgAHjn3zAFf5g5sJ9NZzUb0FEMUsMKW8
+         RQ5w==
+X-Forwarded-Encrypted: i=1; AL+hErGr5G1YgSaPR2VgfTYCskicoZPnu15GI2OA5gBDWLwQOuPuPp402Bsgx+U5WiEtkRAT1zE9pXY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/bpImuj8r4BrmGJ1BisCOX9dh+/GtpbDLPUwzz8GSBQA5S5XjG
+	PiQfmh5Ky5lik4wU9zzU58KcxOCi84B1h6/tiCR272hSyRZT19A6ee6z0mSNmdN3x7PnmZWfAqq
+	+BaFVKJmI9zoFdHVh5Q7v+Oz6pxMqtaE4mT/nRyrVPA1PjbBzCJUQHS+GmA==
+X-Gm-Gg: AZFdTZdLJg+R5I4qu7RazYEn5Y4GaMWTF58V3qeKQVwCJQBmFpMYQW6Kf8Ls/1ugjnM
+	p6NkyU4WaKSYY/CWiFx0F4MMvRhcCvCMy3GIo0+fF6nhMdHIW6e4Zq6hdNI4qfDZAfuI2cGlf+5
+	sCyeqqa3wSo5sHgIQsRlZb+KIbn3UdPoGFEvj8PFbeBzhGXd2psO+7LJFdR3G5lGfibLbcR9S6o
+	CnHi/OpuUSRQDJpJwA4ximZYijGjpUbJDsqOsx6VfnPCz0LbXet9zY/YDSJ7W1om5pxoOGMUCGD
+	AFpQBu+laHUbN21U7TWHR4/kSoj3bDuRWkvVrsMavYkUK7l5lFNR17RSFLvRIh+nExEBkW5T9x3
+	tgDUBNS4f1b+lDf6AeSXMDFjPvBYoWCcLhCerqM2C2MfmbR/Xibbt5ykJS/4tiSoAa0/RwC/1i6
+	Wa1Impon8hzCN4/kBRiN9Am74AXqEBTJwceid4Au7vqZNbTQOusQn6/vf/wCWWGMfteNWfpfvAz
+	QlOFe6sRm82yOe/T0KMwmO3Y4AhRf5iwnLFz49+Bi/qXfO+SM94
+X-Received: by 2002:ac8:5e0c:0:b0:55d:2e72:1a03 with SMTP id d75a77b69052e-55e990b4028mr11056601cf.27.1796930465137;
+        Thu, 10 Dec 2026 11:21:05 -0800 (PST)
+X-Received: by 2002:ac8:5e0c:0:b0:55d:2e72:1a03 with SMTP id d75a77b69052e-55e990b4028mr11056271cf.27.1796930464662;
+        Thu, 10 Dec 2026 11:21:04 -0800 (PST)
+Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3ec37f9sm2042126d6.23.2026.12.10.11.21.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 11:21:04 -0800 (PST)
+From: Alex Markuze <amarkuze@redhat.com>
+To: Xiubo Li <xiubo.li@clyso.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	=?utf-8?q?PATRICK_B=C3=89GOU?= <patrick.begou@univ-grenoble-alpes.fr>
+Subject: Re: [PATCH v2 0/4] ceph: tell the MDS when a closed file no longer wants Fr or Fw
+Date: Thu, 10 Dec 2026 19:20:56 +0000
+Message-Id: <20261210192056.3122524-1-amarkuze@redhat.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261208-ceph-drop-stale-wanted-v2-0-b18e1efea946@clyso.com>
+References: <20261208-ceph-drop-stale-wanted-v2-0-b18e1efea946@clyso.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,132 +124,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Anton Protopopov <a.s.protopopov@gmail.com>
+Hi Xiubo,
 
-[ Upstream commit ccd2d799ed4467c07f5ee18c2f5c59bcc990822c ]
+In patch 2, if allocating the cap message fails, __cap_delay_requeue_front()
+puts the inode back at the head of the delayed-cap list with CEPH_I_FLUSH
+set. The current scan can pick that inode again, rather than retrying it
+on the next pass as the commit message describes. If allocation keeps
+failing, other inodes that are due for a cap check can be left waiting.
 
-Refcounting in the check_pseudo_btf_id() function is incorrect:
-the __check_pseudo_btf_id() function might get called with a zero
-refcounted btf. Fix this, and patch related code accordingly.
+I'd keep the forced update pending but defer that inode's retry to the
+next pass. That way this pass can continue with the other inodes.
 
-v3: rephrase a comment (AI)
-v2: fix a refcount leak introduced in v1 (AI)
-
-Reported-by: syzbot+5a0f1995634f7c1dadbf@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=5a0f1995634f7c1dadbf
-Fixes: 76145f725532 ("bpf: Refactor check_pseudo_btf_id")
-Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
-Link: https://lore.kernel.org/r/20260209132904.63908-1-a.s.protopopov@gmail.com
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-[ sashal: Omitted the upstream hunk for the absent add_fd_from_fd_array() caller. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- kernel/bpf/verifier.c | 46 ++++++++++++++++++++++++-------------------
- 1 file changed, 26 insertions(+), 20 deletions(-)
-
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index a64f93d6a6d21..199a44ce14df2 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -19402,25 +19402,26 @@ static int find_btf_percpu_datasec(struct btf *btf)
- }
- 
- /*
-- * Add btf to the used_btfs array and return the index. (If the btf was
-- * already added, then just return the index.) Upon successful insertion
-- * increase btf refcnt, and, if present, also refcount the corresponding
-- * kernel module.
-+ * Add btf to the env->used_btfs array. If needed, refcount the
-+ * corresponding kernel module. To simplify caller's logic
-+ * in case of error or if btf was added before the function
-+ * decreases the btf refcount.
-  */
- static int __add_used_btf(struct bpf_verifier_env *env, struct btf *btf)
- {
- 	struct btf_mod_pair *btf_mod;
-+	int ret = 0;
- 	int i;
- 
- 	/* check whether we recorded this BTF (and maybe module) already */
- 	for (i = 0; i < env->used_btf_cnt; i++)
- 		if (env->used_btfs[i].btf == btf)
--			return i;
--
--	if (env->used_btf_cnt >= MAX_USED_BTFS)
--		return -E2BIG;
-+			goto ret_put;
- 
--	btf_get(btf);
-+	if (env->used_btf_cnt >= MAX_USED_BTFS) {
-+		ret = -E2BIG;
-+		goto ret_put;
-+	}
- 
- 	btf_mod = &env->used_btfs[env->used_btf_cnt];
- 	btf_mod->btf = btf;
-@@ -19430,12 +19431,18 @@ static int __add_used_btf(struct bpf_verifier_env *env, struct btf *btf)
- 	if (btf_is_module(btf)) {
- 		btf_mod->module = btf_try_get_module(btf);
- 		if (!btf_mod->module) {
--			btf_put(btf);
--			return -ENXIO;
-+			ret = -ENXIO;
-+			goto ret_put;
- 		}
- 	}
- 
--	return env->used_btf_cnt++;
-+	env->used_btf_cnt++;
-+	return 0;
-+
-+ret_put:
-+	/* Either error or this BTF was already added */
-+	btf_put(btf);
-+	return ret;
- }
- 
- /* replace pseudo btf_id with kernel symbol address */
-@@ -19538,15 +19545,14 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
- 
- 	btf_fd = insn[1].imm;
- 	if (btf_fd) {
--		CLASS(fd, f)(btf_fd);
--
--		btf = __btf_get_by_fd(f);
-+		btf = btf_get_by_fd(btf_fd);
- 		if (IS_ERR(btf)) {
- 			verbose(env, "invalid module BTF object FD specified.\n");
- 			return -EINVAL;
- 		}
- 		if (!btf_is_kernel(btf)) {
- 			verbose(env, "BTF fd for ksym is not a kernel BTF\n");
-+			btf_put(btf);
- 			return -EINVAL;
- 		}
- 	} else {
-@@ -19554,17 +19560,17 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
- 			verbose(env, "kernel is missing BTF, make sure CONFIG_DEBUG_INFO_BTF=y is specified in Kconfig.\n");
- 			return -EINVAL;
- 		}
-+		btf_get(btf_vmlinux);
- 		btf = btf_vmlinux;
- 	}
- 
- 	err = __check_pseudo_btf_id(env, insn, aux, btf);
--	if (err)
-+	if (err) {
-+		btf_put(btf);
- 		return err;
-+	}
- 
--	err = __add_used_btf(env, btf);
--	if (err < 0)
--		return err;
--	return 0;
-+	return __add_used_btf(env, btf);
- }
- 
- static bool is_tracing_prog_type(enum bpf_prog_type type)
--- 
-2.53.0
-
+Thanks,
+Alex
