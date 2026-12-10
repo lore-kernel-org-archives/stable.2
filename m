@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933328;
-	b=A9YnhBDsv0Ru+2potG/dOLkKRJFkTrv9c9XAy6FN8JDPSsORxscJKQZt+6z3JFKBpi0m
-	 kCw8PViCmHtX5pgRW4C0SRwj1sjOb1BOk8ZUQBsIOlhpCj13qNdq/2ymhYaetvCy7ccHU
-	 HCUYMiD4nSw4hrTwlGM+gn8XUp2eNrVu8si/y7Ip6Lm8ak6g3A9UGStHtR1ZQUXYJ0vBN
-	 a9E9t8VF0+QDWqDX47WRoYE4PV9vDDYFbbl4Z7nynw5rh9Ulfx6NEUxa8y3QCPo1WwMJ4
-	 T9RolY7Pm4Nq2nqofMlMKqW3kgQjwq0ikDzRpUwPXyGvJMlNefHXJLETfcrs0orYQrA==
+	t=1796933335;
+	b=hQ8Q1wKeQyh7t8d3i92DXYunn8KRnZrcrnvi1dUfdmPQdmc2Qsl66TqVMPgWLYVNCRSq
+	 hwy/SlnRbC7TahjEfVllKxhT3R2DtLLoBxwFu2pYwDetnXo/mv/YCtBeLQqLsv2uRhS2N
+	 k2lgpM4egR5PhnvbugR2wy+E/mqLCd5MpmjNJ0iryx5iGDJryZG5hHIFONbdzO5ze8zGW
+	 wusG24BnzqnhBOV3a+fkfajpOuxv2TzP3AqS8HVVpLMEaiCqqr93fpxGoA7VvXsayZIL3
+	 MnoB4fInH1B2s3xr9bYnmck5e+yaewbHiEc3IF0a21CKGRe+8XMJR4UkB4h+DXrVc2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933328;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933335;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=aRO2Uomuaw6CnWg8SHnBJFxUdRd5K6jti7R/WkTANRM=;
-	b=pK35Gfcx8+6P0/30vQPZH9O1lsekgGSmEsi4YsIbQ8JpJIifglvbhl0cKf+UC3NGbaYq
-	 tiREHyZNaXVG7K0pI89rajPVFf6mMRbT0d3EWRYMWFsX28MzIECTWciB8q/ysKHNghiyB
-	 +BkC670lW4Z9kSYaoyn+DtbqBoPBHy/Bc8CUbGhbRHjP8vKqinJdis2GDgRV04Aaw+UlL
-	 OJcA03aF33xW3hi87SKw7/sSprhjK3p1kRrvsYj1hnkKsJy/allSj20j3Wo7tvrIraRw9
-	 gaKOXrjoja1g13OVwhcmW1+zCoEYzLngk2QhYXm7I1J4hdh3F2JqPrlnCY8+BYvIaPQ==
+	bh=S/CVfU/UbSbefNhoLodu4v1igpgOXqLQMKXW2rHhl/w=;
+	b=0xgOQsLbGb/lqSV3MQQZgTbtzx59qIQdC4tRwEN+eSZtq4Nx+bys3LfN0x1nRUjYE3r4
+	 4/7KAA5Mih9TFb9423Jappad9YFpL7rZWQW2PP4eUa0pwDSU3DkWwMvAX+xESxLcFlZ/z
+	 voB5+7g409Ifm2ZGmYULKPk1XQN0NfVndTxbAt4oaJXq/g1o4gBC5eagU4C0a4hM3xBE4
+	 7qkKiOn+eaGK4kXBq4FO+HrDGp8r61zlB/f8tGz1Dv9EgSG+yIltBCLymK/i9YIRbrK+J
+	 aT7kbuI5HcQm3SxLnUbvYNn3DR2W7rPf4jAJpUvaHGibmlyBVCd6u/RhGo08Yujbi8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EK6t4eOm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObMMMHzI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ABF5606A327;
-	Thu, 10 Dec 2026 20:08:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FBA7606A33A;
+	Thu, 10 Dec 2026 20:08:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EK6t4eOm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 466981F00A04;
-	Thu, 10 Dec 2026 20:08:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObMMMHzI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE09F1F00A07;
+	Thu, 10 Dec 2026 20:08:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933328;
-	bh=aRO2Uomuaw6CnWg8SHnBJFxUdRd5K6jti7R/WkTANRM=;
+	s=k20260515; t=1796933334;
+	bh=S/CVfU/UbSbefNhoLodu4v1igpgOXqLQMKXW2rHhl/w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EK6t4eOm3OyouRa/KqT/mXhkudk+ti/7Bqm0QDxyejVOBtTxIHPxuRBWWUe2Gzwya
-	 qezW634jSoUb0oZXXi+2b5FqLi4IKFpwwSpwlnDlmEe1dkxVWNP9E/Xt2A/5mQGMCq
-	 AVSuK+5A3P9RkD7ZCJyKUaryd4Hzr4oF3yOl3PWyyBKIJNgOemoprwLVudqImLFCu8
-	 FUJqjItJZyZBbMcrSk0VhO9AurPshS1pB1hxHqb18ywvq9zF/kQyv/s99LmIzxwzkQ
-	 BpvL8BiPaL9qmPOelhDr8GID6NWL3n3rZLUphBPaDekmQetFaD0SfCEI094i/QDI0G
-	 H8wDD+J6CL3BQ==
+	b=ObMMMHzIBu3pxYCznZqnPkeYl7sJCwo+Q6aPU4zQrrxecWYhcDBZC0eYu+QSlXXL6
+	 JLytAyVN0wltBhVcm4ZCSSflw+uYjfr0/bHXeLZ0ZP3CBaiIyfJIdRMllkAh8U0UYL
+	 UGcu7I+fcQdHYtISmaetXGdrDItarE3mLGEQCmjqPxfTiH71PfBP3BYUQm3AC4fHBr
+	 XotZidqTIFsGRYK/S2YKYGxR6N/4D5R97pojFVXppOIV4lodzHc/fzSx4QgSFTYqnP
+	 NlGomCLmhKgXQ3zLSma8j9YCM2HAwzcog2CbvTPxhaS6p1pzlEnIjWtbh4dRGg3Jz1
+	 46zNVEKNa34qA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Paul Cercueil <paul@crapouillou.net>,
 	Vinod Koul <vkoul@kernel.org>,
 	Frank Li <Frank.Li@kernel.org>,
-	Alex Smith <alex@alex-smith.me.uk>,
-	Colin Ian King <colin.i.king@gmail.com>,
-	linux-mips@vger.kernel.org,
+	Akinobu Mita <akinobu.mita@gmail.com>,
 	dmaengine@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Frank Li <Frank.Li@nxp.com>
-Subject: [RESEND v2 10/11] dmaengine: jz4780: Fix descriptor cleanup on hwdesc setup failure
-Date: Thu, 10 Dec 2026 20:06:12 +0000
-Message-ID: <20261210200719.3541000-11-lee@kernel.org>
+	stable@vger.kernel.org
+Subject: [RESEND v2 11/11] dmaengine: dmatest: Avoid unsigned underflow in min_odd()
+Date: Thu, 10 Dec 2026 20:06:13 +0000
+Message-ID: <20261210200719.3541000-12-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210200719.3541000-1-lee@kernel.org>
 References: <20261210200719.3541000-1-lee@kernel.org>
@@ -68,61 +64,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When jz4780_dma_setup_hwdesc() fails in jz4780_dma_prep_slave_sg() or
-jz4780_dma_prep_dma_cyclic(), the error paths pass &jzchan->desc->vdesc
-to jz4780_dma_desc_free() instead of the newly allocated &desc->vdesc.
-This leaks the newly allocated descriptor and either dereferences NULL
-when jzchan->desc is NULL or frees the currently active descriptor while
-it is still in flight.  Furthermore, jz4780_dma_desc_free() derives
-jzchan from vdesc->tx.chan, which is not yet initialised before
-vchan_tx_prep() is called.
+When either argument to min_odd() is zero (for example when a DMA device
+reports max_xor or max_pq as 0), val evaluates to 0 and val - 1
+underflows to UINT_MAX.  In dmatest_func(), this sets src->cnt to
+UINT_MAX, which wraps around the (src->cnt + dst->cnt) >= 255 check and
+causes dmatest_alloc_test_data() to pass 0 to kcalloc() and dereference
+ZERO_SIZE_PTR.
 
-Initialise desc->vdesc.tx.chan in jz4780_dma_desc_alloc() and pass
-&desc->vdesc to jz4780_dma_desc_free() in the preparation error paths.
+Return 0 from min_odd() when the minimum value is 0, and abort
+dmatest_func() if src->cnt is 0.
 
-Fixes: fc878efe84c3 ("dmaengine: jz4780: fix resource leaks on error exit return")
-Closes: https://sashiko.dev/#/bug/linux-b39121ef-5ffb-401a-9d04-0afccd467bde
+Fixes: 8be9e32b310c ("dmatest: adjust invalid module parameters for number of source buffers")
+Closes: https://sashiko.dev/#/bug/linux-ca967586-4fc1-47a3-8616-4a9d21fe7455
 Cc: stable@vger.kernel.org
-Reviewed-by: Paul Cercueil <paul@crapouillou.net>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
+ drivers/dma/dmatest.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-RESEND:
- - Collect Reviewed-by from Paul Cercueil and Frank Li
- drivers/dma/dma-jz4780.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/dma/dma-jz4780.c b/drivers/dma/dma-jz4780.c
-index e610aba09418..31c054836313 100644
---- a/drivers/dma/dma-jz4780.c
-+++ b/drivers/dma/dma-jz4780.c
-@@ -248,6 +248,7 @@ jz4780_dma_desc_alloc(struct jz4780_dma_chan *jzchan, unsigned int count,
- 		return NULL;
- 	}
+diff --git a/drivers/dma/dmatest.c b/drivers/dma/dmatest.c
+index 2ae3469397f3..5f768bb9a29f 100644
+--- a/drivers/dma/dmatest.c
++++ b/drivers/dma/dmatest.c
+@@ -457,6 +457,9 @@ static unsigned int min_odd(unsigned int x, unsigned int y)
+ {
+ 	unsigned int val = min(x, y);
  
-+	desc->vdesc.tx.chan = &jzchan->vchan.chan;
- 	desc->count = count;
- 	desc->type = type;
++	if (!val)
++		return 0;
++
+ 	return val % 2 ? val : val - 1;
+ }
  
-@@ -379,7 +380,7 @@ static struct dma_async_tx_descriptor *jz4780_dma_prep_slave_sg(
- 					      sg_dma_len(&sgl[i]),
- 					      direction);
- 		if (err < 0) {
--			jz4780_dma_desc_free(&jzchan->desc->vdesc);
-+			jz4780_dma_desc_free(&desc->vdesc);
- 			return NULL;
- 		}
+@@ -650,6 +653,9 @@ static int dmatest_func(void *data)
+ 	} else
+ 		goto err_thread_type;
  
-@@ -426,7 +427,7 @@ static struct dma_async_tx_descriptor *jz4780_dma_prep_dma_cyclic(
- 		err = jz4780_dma_setup_hwdesc(jzchan, &desc->desc[i], buf_addr,
- 					      period_len, direction);
- 		if (err < 0) {
--			jz4780_dma_desc_free(&jzchan->desc->vdesc);
-+			jz4780_dma_desc_free(&desc->vdesc);
- 			return NULL;
- 		}
- 
++	if (!src->cnt)
++		goto err_free_coefs;
++
+ 	/* Check if buffer count fits into map count variable (u8) */
+ 	if ((src->cnt + dst->cnt) >= 255) {
+ 		pr_err("too many buffers (%d of 255 supported)\n",
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
