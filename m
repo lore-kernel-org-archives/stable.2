@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796914697;
-	b=amNCavcgyjeIp0/m7iBDAOSdxYMIQ16WAjQu+42tLb/g7Kn9KOJb+e/SAT9faFJ3MO1m
-	 kwfiZxq/uJBfkvZ4qFF8PFly8bIGrpChcfI8pn3mPpYMwE8DQah3NoZrP2CVZWQC0FFWr
-	 CxjyReHW3Xa3MycprZdTl+BUhG6k4Pv2DIuZ87/xvxsAWLiWzu/vwzL3hXCb1nHh0Tw6P
-	 N9pelkbk1cBJ8xIXFwl607/WaqKwNoTgjqvbxV+Vbh2JQR8jRHwK2q0PuJ1DRiE174MTM
-	 l9r1/z2knmNDF31bn5hL9UhiuBLXrx7i4YF73GdVcEYWn5JxFj7g71VfAqbf8EETkgg==
+	b=FONAw/Ply3WLkjMQCIwIHxRE5BUZofl+vNW9OLZi3I9e6ePkHeay9kA50h7bIkqODyCP
+	 1m3IzVtJyfo5x5iy62khHq2I3EdmOYHeMUAY8oQYzAsNwYhlUG6ySSqYeueotZzve2c1F
+	 JG5LIhXJ7KDKqaf6UFdSwpUvRgLFW3obNuRLdqq204h49ssMMYWaMPpVTQYRbfXXy2Lyi
+	 sMXIwBauzNyg9r4Gt6lOg89pKFEtUTki7IPHu2DqpVOHYvDG1L7REMn2O1dIdBzO1XPrF
+	 uJ4LOO6Ewe67r69EJtOEWzgE4/C7ikZC72mTI71n/x4Mh2APZW1mvAhqinKczz+GsxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796914697;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HMidkQ7EC4cPRRSY4Ud4lpuMUOv1HVD7cgknnQD/pd4=;
-	b=KqsJD9WMQmJzrMq+B75mVDfn7i3251FwJJ5aB792wn6VTlvn2wud8Flbr4TmvqhuTNSC
-	 pqTHixSrBliRgAu5cr6G4bLVQtX/3sgNt7oKeSnLRWXWigWD5Ok48q6q+7m9WUADW9zdc
-	 D23gBp071I3jnDAn/swuIMTj5UPl+3fcyjdA2MU1XM16baWTXseGVp7eytk8k6klxTuMx
-	 ZHrucbWP5a/HHTTm56TClAm3YBWQvy03V1yzaUfOUHGhKEEF351GCgrlWKaqw8ktF9E3T
-	 oJVk4gIouqWop0RI2nb/wl0lf6KWUDfusNatYEi9PjtOPIOBBvvvM5j6g36+snJBh2A==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tZk2zvvVyRHFE8rdf02bGY/MVML/xQLVNcJcDLE/BgU=;
+	b=Z790QJBYg3BCfFt+RdzJp8d4/SWacAhL8cK1VU0mjZo0L6u3dz6Pa+clgEvfux+2vP0d
+	 OJ4/cX5REqU9aSk3XJMG2pkoUrkL7vSZUBYXRBFMQ7gsloNYqQZ5S5BQeahgRyI3mmQWq
+	 /ur31WnKFJt058QayN4ObAqRX6bKfliZbjwT10FJUmQ/76C1aTq5fVmBY4LQovIl8UUOk
+	 wk7xVnpjNItfaMcVvFEpPYViqhDRujtY+/61awjAJ7toEU/ux7tEQZOz+oQhZpqYkutHC
+	 Nj6XXb8zcfSS74DksrcwZwfAKoe+L+0HwRSxtaVXIUF0Am5dpHh1up/KWzFRUxdQfrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q2t4kgYT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mDk0wYWv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3754D606A6B9;
-	Thu, 10 Dec 2026 14:58:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3745B606A688
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 14:58:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q2t4kgYT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55BF21F00A12;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mDk0wYWv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2235C1F00A18;
 	Thu, 10 Dec 2026 14:58:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914696;
-	bh=HMidkQ7EC4cPRRSY4Ud4lpuMUOv1HVD7cgknnQD/pd4=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914696;
+	bh=tZk2zvvVyRHFE8rdf02bGY/MVML/xQLVNcJcDLE/BgU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q2t4kgYTBe3TQ1w4OCvwgCoukz76td/B4eA6YbeJ6yTdMUggCHSbFt5GGegDWSKf1
-	 gzm+WrtEu1dxO4fjATA4YyMnSJumgmxv3+rt1Xb0PD8a+l2pL9o2cqgh7cJkNb6zlQ
-	 FJl5c8kS8D7FczY3d0iapKLvlHMz+GWyEcy2wcC4=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=mDk0wYWvjTkJsZay43gNEEeLuW61Y21TMvJMCcGEKsITWfRFUma/tRPdacIe6ChaY
+	 i6u+R+eYPDj30hjtxFJrR4h8VV46XAJuvslPpgEpFY9aNnpzf8dLSavTISdkG4QDQr
+	 3p/Zn4DcEaRVZpJaJ3uLJDTr9Gd02HeS+Vym7OJbbhXE4FH0BgqboYAGN1y24PwXa1
+	 D6Lao1tpuoldvAK+7o6ydaxd3MQGWxJh8+sbJCv5g8YMNyEVnRH1ov18p7Sx0bp+Fx
+	 C4bF/Y2LnEes580UTVLjyn1eZx+/Ne9SxiUQNupE6VPIwrz1JjgeNK/qsJFKpaNjDN
+	 pexsw9kuawE6Q==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Xingyuan Mo <hdthky0@gmail.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+Cc: Yifan Feng <evanfengff@gmail.com>,
+	SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Carlier <devnexen@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 361/592] netfilter: nft_set_rbtree: check catchall_sync return before queue_done
-Date: Thu, 10 Dec 2026 14:37:12 +0100
-Message-ID: <20261210134041.516645827@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.18.y] mm/damon/core: fix damos_walk() hang with zero watermarks interval
+Date: Thu, 10 Dec 2026 09:58:14 -0500
+Message-ID: <20261210145753.2998183-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121005-tint-possum-62ac@gregkh>
+References: <2026121005-tint-possum-62ac@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,48 +62,84 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+From: Yifan Feng <evanfengff@gmail.com>
 
-------------------
+[ Upstream commit c66912d6e0beb291786154849f4ab69901d1e607 ]
 
-From: Xingyuan Mo <hdthky0@gmail.com>
+kdamond_wait_activation() cancels damos_walk() requests while all
+schemes are deactivated by their watermarks.  But it returns without
+waiting when the watermarks check interval of a deactivated scheme is
+zero, which is the default of the DAMON sysfs interface.  The kdamond
+main loop then runs with all schemes deactivated.
 
-[ Upstream commit 1cec19d70bc282a8e7f7c42697d44046f60dc506 ]
+In that state, kdamond_apply_schemes() finds no scheme to apply and
+returns before it calls damos_walk_complete().  The walk request is
+neither completed nor cancelled, so damos_walk() waits until the
+watermarks activate a scheme again, possibly forever.
 
-nft_rbtree_gc_queue() passes the result of nft_trans_gc_catchall_sync()
-straight to nft_trans_gc_queue_sync_done(). When the catchall path flushes
-a full GC batch and nft_trans_gc_alloc() fails, catchall_sync returns
-NULL and queue_sync_done dereferences trans->net (NULL+0x10). Guard the
-call like the pipapo GC path already does.
+For example, with a scheme that has the free_mem_rate metric, zero
+interval_us and a high watermark below the current free memory rate,
+writing update_schemes_tried_regions to the kdamond state file never
+returns and cannot be killed.  The writer holds damon_sysfs_lock, so all
+other DAMON sysfs writes including "off" fail with -EBUSY meanwhile.
 
-Fixes: 7d259f021aaa ("netfilter: nft_set_rbtree: prefer sync gc to async worker")
-Assisted-by: opencode:deepseek-v4
-Signed-off-by: Xingyuan Mo <hdthky0@gmail.com>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-[ sashal: Placed the guard in nft_rbtree_gc() instead of nft_rbtree_gc_queue() because nft_rbtree_gc() handles batch finalization. ]
+Cancel the walk request in kdamond_apply_schemes() when no scheme is
+activated, as kdamond_wait_activation() does for a non-zero interval.
+
+Link: https://patch.msgid.link/20261123150049.81317-3-sj@kernel.org
+Link: https://lore.kernel.org/20261121025626.75981-1-evanfengff@gmail.com
+Fixes: bf0eaba0ff9c ("mm/damon/core: implement damos_walk()")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+Signed-off-by: SJ Park <sj@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Suggested-by: SJ Park <sj@kernel.org>
+Reviewed-by: SJ Park <sj@kernel.org>
+Cc: David Carlier <devnexen@gmail.com>
+Cc: <stable@vger.kernel.org> # 6.14.x
+
+ mm/damon/core.c |   10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+[ sashal: Adjusted patch context to match the loop’s direct comparison for the next apply interval and its different local variables. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/nft_set_rbtree.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ mm/damon/core.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/net/netfilter/nft_set_rbtree.c b/net/netfilter/nft_set_rbtree.c
-index 48ad51a448e7b..fc7b4d78cbd0c 100644
---- a/net/netfilter/nft_set_rbtree.c
-+++ b/net/netfilter/nft_set_rbtree.c
-@@ -708,7 +708,8 @@ static void nft_rbtree_gc(struct nft_set *set)
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index ac6a7e2d93474..3f3ef7a0c0b8b 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -2371,8 +2371,12 @@ static void kdamond_apply_schemes(struct damon_ctx *c)
+ 	unsigned long sample_interval = c->attrs.sample_interval ?
+ 		c->attrs.sample_interval : 1;
+ 	bool has_schemes_to_apply = false;
++	bool has_activated_schemes = false;
  
- 	if (gc) {
- 		gc = nft_trans_gc_catchall_sync(gc);
--		nft_trans_gc_queue_sync_done(gc);
-+		if (gc)
-+			nft_trans_gc_queue_sync_done(gc);
- 		priv->last_gc = jiffies;
+ 	damon_for_each_scheme(s, c) {
++		if (s->wmarks.activated)
++			has_activated_schemes = true;
++
+ 		if (c->passed_sample_intervals < s->next_apply_sis)
+ 			continue;
+ 
+@@ -2384,8 +2388,12 @@ static void kdamond_apply_schemes(struct damon_ctx *c)
+ 		damos_adjust_quota(c, s);
  	}
- }
+ 
+-	if (!has_schemes_to_apply)
++	if (!has_schemes_to_apply) {
++		/* The walk cannot be completed while no scheme is activated */
++		if (!has_activated_schemes)
++			damos_walk_cancel(c);
+ 		return;
++	}
+ 
+ 	mutex_lock(&c->walk_control_lock);
+ 	damon_for_each_target(t, c) {
 -- 
 2.53.0
-
-
 
