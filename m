@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796916454;
-	b=45jr59zmQLAAn6wWq+5WgHnv7GghHtNWhqE2QLTm+tok/SQ5J64qpiP74j7ZPrmynMkH
-	 H3yaHLCLDTNQ7WMOupbgM/JT7w0hpC5AtTaH7YERcnz4ewpyZzseEV7+34S6kJSjkFJba
-	 Yq1EVCpCJnb+p9dVudTC3fxSC0V05Ksb1WB5VqkyGA5NKDlAH7lgRcTow8pW+s6TSaTUC
-	 zy4uwE5uH1VBBkPo8+GEr9P/GL0j8CZS+/RzzrRcD+z7EJ8hEnV+Q82EMvxzgavS8cjdA
-	 meNQHNNINzcZzYz+UcJQ3y5fr0EhQX19fqP7HvsXPVgXmAjU0rNDJrIp6plJuYaFjkQ==
+	b=wLnipicMfLu3HklYB5Hix2EEgCFiJlnv+IquBXqIYrmdFvTX1cnJDC8Kwt2qWyLFbXP1
+	 GssnGht38vuwQuLTSFm91dCJtj/H6soEtcPNCdSeJec98fcCA3qkN5Jy44mywwhst2VKt
+	 yDrymVp70yoCfaTN9BDY38MWRavHVLwXhTQLFo8+afVz5MyCDxWW9F2iLeyEI8mqh1sKV
+	 vGlj6q5at5YYALTIv4GiJIqu4DUQZ0NKhW5UDU3ODla6wZj4WKbuE37XaCJ6Zxf0+5HLi
+	 WfQmWEF2YkgF4o6ebd+4x3JwCrqd7Ucy4aU9L/A3tz1E1hNPd+8k7I37K9RCsboz0bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796916454;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CicBCQ8dFIBl2/JMnf2utljorfiEVOytyNoJrCZSAro=;
-	b=DLZHhacnxEvgqvrRs+uiu2MuYCN+1L4dK7HOeuGKHuXpl8fHUsFV/RSDQCIYIN0dUVyo
-	 pzFKXX9aFg1MvlcMOMjemHaPvH+jSK4Cxp1pX6eAlbj/nbw7Ana448ikXJFdRqglQGZmG
-	 qBh3P80JGaWuI8pB/Iq30bZw663xkiq3sBFBQd9M3syX3SSPpip0/W1prjBhkk6gfOseo
-	 QUzD5c+YmzaXdkjWQhHZ9pn4E9lIXOW+uZrVn3xl9dlT9/PtPRBzSEgdwwSnWE1NkTnW/
-	 d8Ola2+AFyKI56b6ss+gd5PuAGros4CLMYxYVSFBdExErrP73EEfP/zqu1aCy2ajNzg==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9GjF2O8QiLmoMuefB3wbXflh+DW5ovBADJWjxuseiUk=;
+	b=YsdyksnA8R/tRpPxmc7AI/Dnap83sN7l7UHT0EzijWogDgtKzp1QC+oCxxRhxSPZrVyb
+	 3SbZsNZSMcr9tC6WISJFFl5IHsNItmA7Hozj8XATKq+lzagwE65RfCdZpeUtTdCUiavBu
+	 F4C74jYMz4fNJr9IHlo27YJCzGDdfCIq/dRWoRyALrUnXj1OqfPyj4dhnUD5XwArlwHpM
+	 WBTj79VhA0L7vuKQfwB7S/HCPiIP2dFVqcspSKu42tNlVvsSaV+wNdY8Z/ZrXuTM1ZFTz
+	 KbSiLQsM5MOP0mU1zV1H0djlnbpBrhP5hYtpbJufmeTnZaRxBC96Whb7XKFB9nIFoKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HakT/xfk";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cQmOwhGi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 775C9606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:27:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79344606A31D;
+	Thu, 10 Dec 2026 15:27:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HakT/xfk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 629891F0092B;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cQmOwhGi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE2ED1F00936;
 	Thu, 10 Dec 2026 15:27:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916454;
-	bh=CicBCQ8dFIBl2/JMnf2utljorfiEVOytyNoJrCZSAro=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796916454;
+	bh=9GjF2O8QiLmoMuefB3wbXflh+DW5ovBADJWjxuseiUk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HakT/xfk33YEOdzZIpV3NanX1SUGZK7YFB9fo0iO1pdhWgbEnD3NIoV0iwuFSx47h
-	 Xxnrl42iHzNMPFVALQFwcvfHXHyQwAKcklJwUcK7Mnd4M5W66I3P830pr9Us+3bxqT
-	 vhZWMV4z+RWEv65tGpy7LnY1VOnfaP6S8gqmrHU3BjabajPAko8AzMwVzLmhzrwQWf
-	 GphOxQwl/gN4c76CI+1zOPkwGM/empvsp/mFxlD36zI4oES2hTYQkjyrTq11oTiQzi
-	 uigNW81hNPJPnI4KQsRlMAjeUer9eFzH1WaWNJt+hDxZxwGkSaZmd/4N2Q63kQhDvn
-	 T1kLSDUP/BmOA==
-From: Sasha Levin <sashal@kernel.org>
+	b=cQmOwhGiKg5pBDZwuhP2j0aqRENrZDqe+mdEI8mQ0TpkPRLl0Md+tHNdSOa1v8s8e
+	 6hkXjpDQTK3l8ydck8FvMlXtT5EgAkg/kCuB0MRrKJgmhtG+i7HJsWY8qrb8Qja4R1
+	 IRx4S75GmGT7XCuWotHA7wdssX4yAL48pHk9uWSY=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Zhiling Zou <zhilinz@nebusec.ai>,
-	Vega <vega@nebusec.ai>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] xfrm: ipcomp: account full fragment pages in truesize
-Date: Thu, 10 Dec 2026 10:27:32 -0500
-Message-ID: <20261210152710.3401384-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121033-upheaval-judiciary-9c5a@gregkh>
-References: <2026121033-upheaval-judiciary-9c5a@gregkh>
+Subject: [PATCH 6.6 380/502] bpf: Require CAP_PERFMON to read pinned maps with special fields
+Date: Thu, 10 Dec 2026 14:38:48 +0100
+Message-ID: <20261210134033.240345294@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
+References: <20261210134023.102649807@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,47 +63,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Zhiling Zou <zhilinz@nebusec.ai>
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 66a8ea84d849423c832910f3be3cabe1f2dd0d56 ]
+------------------
 
-ipcomp_post_acomp() allocates order-0 pages for decompressed skb
-fragments, but on input charges truesize by the decompressed byte count.
-When the output ends partway through a page, the unused tail of its final
-page is not accounted to the receiving socket. Repeated IPComp packets
-can therefore retain more memory than the socket receive-memory limits
-charge.
+From: Alexei Starovoitov <ast@kernel.org>
 
-Round the decompressed length up to page size when charging input skb
-truesize, matching the pages attached to the skb. Leave output accounting
-unchanged.
+[ Upstream commit 398557b30b9cd673a762d284c714b5c6b2769fbe ]
 
-Fixes: 7d7e5a60c62e ("ipsec: ipcomp - Decompress into frags if necessary")
-Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Link: https://bugtracker.nebusec.ai/f/13830
-Assisted-by: LLM
-Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-[ sashal: Replaced total fragment length rounding in ipcomp_post_acomp() with a PAGE_SIZE charge per allocated page in ipcomp_decompress(). ]
+A read of a pinned map prints values as they are in memory. bpf_timer,
+bpf_wq, bpf_list_head and bpf_rb_root are arrays of u64 for BTF and have
+addresses. Refuse open() of the file. BPF_OBJ_GET works as before.
+
+Fixes: b00628b1c7d5 ("bpf: Introduce bpf timers.")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261125032938.670542-32-alexei.starovoitov@gmail.com
+[ sashal: Used ~BPF_SPIN_LOCK as the field mask because BPF_RES_SPIN_LOCK is undefined. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_ipcomp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/bpf/inode.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/net/xfrm/xfrm_ipcomp.c b/net/xfrm/xfrm_ipcomp.c
-index f2e70e918f114..edeaf91a660cf 100644
---- a/net/xfrm/xfrm_ipcomp.c
-+++ b/net/xfrm/xfrm_ipcomp.c
-@@ -81,7 +81,7 @@ static int ipcomp_decompress(struct xfrm_state *x, struct sk_buff *skb)
- 		skb_frag_fill_page_desc(frag, page, 0, len);
- 		memcpy(skb_frag_address(frag), scratch, len);
+diff --git a/kernel/bpf/inode.c b/kernel/bpf/inode.c
+index 99ec74325175c..15a31ceebac83 100644
+--- a/kernel/bpf/inode.c
++++ b/kernel/bpf/inode.c
+@@ -276,6 +276,11 @@ static int bpffs_map_open(struct inode *inode, struct file *file)
+ 	struct seq_file *m;
+ 	int err;
  
--		skb->truesize += len;
-+		skb->truesize += PAGE_SIZE;
- 		skb->data_len += len;
- 		skb->len += len;
- 
++	/* Special fields are printed as they are. Most have addresses. */
++	if (btf_record_has_field(map->record, ~BPF_SPIN_LOCK) &&
++	    !perfmon_capable())
++		return -EPERM;
++
+ 	iter = map_iter_alloc(map);
+ 	if (!iter)
+ 		return -ENOMEM;
 -- 
 2.53.0
+
+
 
