@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946296;
-	b=W+SU7lYzSPJ1eIGFiJXucE29tVL/NJ0Qx2fgr3bEoDN6vLzKFKhI9XwX2+kBnXvAQeiN
-	 M62IsBmDf/fA1Jo7m+trSws77+k2myw7ZtgRHVqb7cZM1oBAbyhak+r9qYR/70QwzN1AB
-	 60GhcI1Xd5UQfA32KFKYqv0qFEuvcWIZ9x8tx6iZNuKS5BAEnhYftw8MO5gG1drTV69Ej
-	 6D42JwXoJY1Y+2YquP5yPACSH8e3RnIOpMIw3TZnkCaVy5KinOrj6nrFFIXRccjXH7aGF
-	 Rrdjg6NDGpkGHP3b1NcrkOg8xKsZNh+PhIwhf0g5EV5PX7h+jzjbX1y5ABQj73qAZEA==
+	t=1796946304;
+	b=o1amAfna5WDf7qnTbwpISh2nJqqGZdKef2qN6IHEWn3P+CCYQwyeD6y36/KrwKDo3dFE
+	 D1afcwLdADatSIwfMg/6NFL3n65CFDMTWoGmzsV5ASeDj2HXYG4RY3ukuCODU2RLxmoeS
+	 /mUVBVzgR15JSKCKEpJb3YQ9c4qpkQkUwX4SK1D8cSWbhEFebb7X9K26ebO/f8jroNUvo
+	 NiKO+9l+Lhf0VXR6qte222lze68CxC+tJD4boEkavagZQYb0kg1Whk7gnJfFnY3bKsBpr
+	 9i5lTD99dZ6UYLkKymkOxtmL+IWJ4ud5k39zIn335AUKIkEzOWP+X8p+27hT9RWdIcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946304;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=K1ozG4gK9lLCcUlLdxIi8NiCLHLlstIXF9F0aVeJ1Kc=;
-	b=wI8SBvPr9ac1z6GulWMMN+YBsCpgrufSinoaEzHzRnR/6KTZ7Ph2oCOaMCmJjMJY5wKc
-	 Gr3eHooeJC5C85wnJbM6Vf1qKBGB9US96ELEZiG8Ed4uFMsOW7xT0ZIKr4hekwieqhsnF
-	 pErx1QVOuVubUdUugko2o9dzfNcQ/3pl6qCh7NRR5pTIDx8c/55ami8slZfRDFlZhVICO
-	 ZqVHR8UwF7iBtZLhV01sg+Jp+fflfw77ihMOJfjMqv3mGSgKvw6TFGF1UH84gGMpfLqGE
-	 K2guJFfeq7UUyo0B8uRLqXchf9yP3zMfijYCcxOOjFTUGKx4sdPbySR0qp617bWgckg==
+	bh=e8ta5o/JzH9dpOGSW3B2+t0CQ6IUYev43TJCYc5Gk1Y=;
+	b=MX82NTTi10PnagghE18B/TTjerVD9b/wyCU4tnkYMeHemz5RU7GVUFsz0JFsmYJv4Xpq
+	 OuE9T7luyPAHiqILsVYRImlReLTHwk1CKI2CsoBuSEb3JXA6O0gPuBM+0AI45M7t7rPuv
+	 TkJO4dJQXY7c0pVyNYTvP/LG+YmejZg2/lOIqZMc9T3HQB5hzz/rzlYRZMjzQDx79BFhW
+	 vUSqzuNxLN7eDnWaU5X+WfLyFlECUGEEnIH3g0kJ575NXqogqdyxe8s9uWsZo31alDmtl
+	 tDFlebc4WYPb6SclckqnL6sOiA95SbgOSIT4EbIBrIJl8sYrlnfTwO18MIu5Dyaxtvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aOrZ3dm1;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HbNSwRnv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 697D7606A31A;
-	Thu, 10 Dec 2026 23:44:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9FB4606A339;
+	Thu, 10 Dec 2026 23:45:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aOrZ3dm1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33AFD1F00936;
-	Thu, 10 Dec 2026 23:44:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HbNSwRnv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 930F51F00936;
+	Thu, 10 Dec 2026 23:45:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946296;
-	bh=K1ozG4gK9lLCcUlLdxIi8NiCLHLlstIXF9F0aVeJ1Kc=;
+	d=linux-foundation.org; s=korg; t=1796946304;
+	bh=e8ta5o/JzH9dpOGSW3B2+t0CQ6IUYev43TJCYc5Gk1Y=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=aOrZ3dm18ra4RzgbbXn6KbFlW6sYAbK6dpjeSyfhjDA9NXzDD24eRWZ1jlKejxWFS
-	 YU5lh2MmiF/C+dj5c4Zp541baDw59MgEKeMSuNAP1C8R+4NebkeNPY43AR1mkrtzCT
-	 kvtZ1r+WFSPoTUN9DTub/gxo0G09/KInw7uh7I0I=
-Date: Thu, 10 Dec 2026 15:44:55 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
-	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,heming.zhao@suse.com,
-	r772577952@gmail.com,akpm@linux-foundation.org
+	b=HbNSwRnvY7FeWtFaim2uDYlXDmcDAl/bEE6JPRFsF6x0hn5PbLUyhdSTAdUGWr8ie
+	 OexmfKG2ARa0huyJWcylU7WsgfnMqBZnvrfOy+Z2fYxzvDH9Bs17Nf2jGQNFrR+v5s
+	 9FH301R/hyv+RjKO4xqUPHPX2pq0vSTAXmAZlcXI=
+Date: Thu, 10 Dec 2026 15:45:04 -0800
+To: mm-commits@vger.kernel.org,wuqiang.matt@bytedance.com,
+	stable@vger.kernel.org,mhiramat@kernel.org,akpm@linux-foundation.org,
+	jain.sm@gmail.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205142347.3563105-1-r772577952@gmail.com>
-References: <20261205142347.3563105-1-r772577952@gmail.com>
-Subject: [merged mm-nonmm-stable] ocfs2-release-system-inodes-when-loading-system_dir-fails.patch removed from -mm tree
-Message-Id: <20261210234456.33AFD1F00936@smtp.kernel.org>
+In-Reply-To: <20260928084125.67104-2-jain.sm@gmail.com>
+References: <20260928084125.67104-2-jain.sm@gmail.com>
+Subject: [merged mm-nonmm-stable] objpool-keep-objpool_push-correct-when-a-push-from-nmi-nests-in-it.patch removed from -mm tree
+Message-Id: <20261210234504.930F51F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,78 +56,229 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ocfs2: release system inodes when loading system_dir fails
+     Subject: objpool: keep objpool_push() correct when a push from NMI nests in it
 has been removed from the -mm tree.  Its filename was
-     ocfs2-release-system-inodes-when-loading-system_dir-fails.patch
+     objpool-keep-objpool_push-correct-when-a-push-from-nmi-nests-in-it.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Jiaming Zhang <r772577952@gmail.com>
-Subject: ocfs2: release system inodes when loading system_dir fails
-Date: Sat, 05 Dec 2026 22:23:47 +0800
+From: Shashank Mohan Jain <jain.sm@gmail.com>
+Subject: objpool: keep objpool_push() correct when a push from NMI nests in it
+Date: Mon, 28 Sep 2026 14:11:24 +0530
 
-During mount, ocfs2_initialize_super() loads the root directory, system
-directory, and global system inodes via ocfs2_init_global_system_inodes().
-Since commit a8a986db6493 ("ocfs2: ocfs2_initialize_super does cleanup
-job before return error"), it assumes none stay loaded if that helper
-fails, jumping to out_dlm_out past ocfs2_release_system_inodes():
+Patch series "objpool: fix nested pushes from NMI context".
 
-	status = ocfs2_init_global_system_inodes(osb);
-	if (status < 0) {
-		mlog_errno(status);
-		goto out_dlm_out;
-	}
+objpool_push() runs with interrupts disabled, but a kretprobe that
+returns in NMI context can push to the same per-CPU slot in the middle
+of it. With rethook-based kretprobes (and, before v6.14, fprobe) this is
+reachable since kretprobes moved to objpool in v6.7. The nested push
+publishes slot->last past the unwritten entry of the interrupted push,
+so a pop on another CPU can take a NULL or stale pointer, which hands
+an object out twice and loses another, and slot->last can move
+backwards, after which a pop on the owning CPU spins with interrupts
+disabled.
 
-In ocfs2_init_global_system_inodes(), ocfs2_iget() first loads the root
-inode at s_root_blkno, hashes it in the VFS inode cache under (sb, i_ino),
-and saves it in osb->root_inode.  If ocfs2_iget() then fails on a corrupt
-or unreadable s_system_dir_blkno block, the function jumps to bail without
-calling ocfs2_release_system_inodes(), never passing root_inode to iput().
+Patch 1 publishes the entries in order with a cmpxchg() on slot->last.
+Patch 2 adds a KUnit test in which a pinned hard hrtimer stands in for
+the NMI. It fails without patch 1 and passes with it.
 
-Because the mount fails before sb->s_root is set, generic_shutdown_super()
-skips its sb->s_root teardown and busy-inode poisoning, freeing sb while
-osb->root_inode stays hashed.  When a later mount reuses that super_block
-address, iget_locked() on the same inode number returns the stale OCFS2
-inode attached to the new filesystem's superblock.
+The race was found with a TLA+ model of __objpool_try_add_slot() and
+__objpool_try_get_slot() on one slot: a task push that an NMI push can
+interrupt at every step, pops on another CPU, and recycled objects.
+Memory is sequentially consistent, with one level of nesting. TLC finds
+the bug in current code, no violation with patch 1 (up to five objects,
+four task pushes, three nested pushes, five remote pops), and shows that
+a plain-store version of the fix lets last fall behind head. The model
+(Objpool.tla and its .cfg files) can be posted if that is useful.
 
-VFS operations on that file then run OCFS2 callbacks against the new
-filesystem's s_fs_info, corrupting foreign superblock memory or crashing
-the kernel (for example, openat() hits spinlock bad magic and an oops in
-ocfs2_permission() when locking osb->osb_lock).  Triggering this requires
-CAP_SYS_ADMIN to mount a corrupted OCFS2 volume and a second filesystem.
+No earlier report of this was found: searches of patchwork (objpool,
+rethook, kretprobe, objpool_push) and of the linux-kernel archive on
+marc.info (objpool NMI, objpool_push, rethook NMI, kretprobe NMI) turned
+up nothing related. lore was not searched.
 
-Call ocfs2_release_system_inodes() when loading s_system_dir_blkno fails
-in ocfs2_init_global_system_inodes(), matching the cleanup in the global
-system inode loop below so failed calls leave no system inodes behind.
+Testing is described under "---" in each patch. In short: KUnit on UML
+x86_64 (4 CPUs, 3 runs before and after, plus 1 CPU and CONFIG_SMP=n),
+W=1 builds for x86_64 and i386, checkpatch --strict. Not tested: real
+NMIs through a kretprobe on hardware, weakly ordered architectures, and
+performance in the kernel.
 
-Link: https://patch.msgid.link/20261205142347.3563105-1-r772577952@gmail.com
-Fixes: a8a986db6493 ("ocfs2: ocfs2_initialize_super does cleanup job before return error")
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
+This series was prepared with Claude Code (Anthropic), model Claude
+Opus 5.5 (claude-opus-5-5). The code, the test, the changelogs and this
+cover letter were written with the assistant; the TLA+ model checker
+TLC found the race.
+
+This patch (of 2):
+
+objpool_push() adds an object to the slot of the local CPU with
+interrupts disabled. It reserves an entry with a cmpxchg() on
+slot->tail, writes the entry, and publishes it with
+smp_store_release(&slot->last, tail + 1).
+
+A push from NMI context can still interrupt it and push to the same
+slot. kretprobes may run in NMI context since commit e03b4a084ea6
+("kprobes: Remove NMI context check"). At the time, kretprobe instances
+came from a CAS-based lockless freelist, which tolerates that. Commit
+4bbd93455659 ("kprobes: kretprobe scalability improvement") moved
+kretprobes and rethook to objpool.
+
+With rethook, rethook_trampoline_handler() recycles instances with
+objpool_push() after the user handler has run, when no kprobe is marked
+running anymore; rethook_flush_task() does the same. An NMI that arrives
+during such a push and runs a function probed by the same kretprobe takes
+an instance in pre_handler_kretprobe(), and when the function returns
+inside the NMI, pushes it back to the same slot. This needs a kretprobe
+on a function that runs both in NMI context and outside it, for instance
+one that perf calls from the PMU NMI handler on x86. Before v6.14, fprobe
+also used rethook and could push from NMI the same way, with one pool
+shared by all functions of an fprobe.
+
+kretprobes without rethook are not affected: kretprobe_trampoline_handler()
+and kprobe_flush_task() run under kprobe_busy_begin(), so a kprobe hit in
+NMI context is counted as missed.
+
+If the NMI lands between the reservation and the publication of the
+interrupted push, it reserves the next entry, writes it and moves
+slot->last past the entry of the interrupted push, which is not written
+yet:
+
+  CPU0 (irqs off)          CPU0 NMI              CPU1
+  ---------------          --------              ----
+  reserve entry t
+                           reserve entry t+1
+                           write entry t+1
+                           last = t+2
+                                                 pop: t < last,
+                                                 returns entries[t]
+  write entry t
+  last = t+1
+
+This has three effects:
+
+- A pop on another CPU can take entry t before it is written. It gets
+  whatever the ring held at that position: NULL, or a stale pointer to
+  an object that was popped earlier and may still be in use, so the same
+  object is handed out twice. The object pushed at t can never be popped
+  again, so it is lost to the pool.
+- The interrupted push moves slot->last backwards. If both entries were
+  popped in between, head is now ahead of last, and
+  __objpool_try_get_slot() spins with interrupts disabled until the next
+  push to that slot. Only the owning CPU pushes there, so a pop on that
+  CPU never comes back.
+- Even without a concurrent pop, the entry of the NMI stays invisible
+  until the next push. The WARN_ON_ONCE() sanity check can also fire
+  spuriously, because it compares a snapshot of tail taken before the
+  NMI with head read after it.
+
+During the review of objpool, nested pushes were assumed not to happen
+because the push runs with interrupts disabled. kretprobes push from NMI
+context, though.
+
+Publish the entries in order instead:
+
+- A push advances slot->last only while last points at its own entry,
+  meaning all earlier entries are written. It then also publishes the
+  entries of pushes that interrupted it, which have completed by the
+  time it resumes.
+- A push that interrupted another one leaves slot->last alone. The
+  interrupted push publishes both entries when it resumes.
+- This needs a cmpxchg(). Masami sketched a plain-store version of
+  this catch-up loop during the objpool review [1]. With a plain store,
+  a nested push can take over as soon as last reaches its entry and
+  publish it, and the store of an older tail by the interrupted push
+  then moves last backwards, below head if a remote pop took the
+  entries meanwhile. A pop from NMI on this CPU would then spin
+  forever, as the interrupted push cannot resume to repair last.
+- Read head for the sanity check only once the entry is reserved.
+
+Without nesting, the push now costs one cmpxchg() and one extra read of
+tail instead of one store.
+
+Found with a TLA+ model of the push and pop paths (sequentially
+consistent memory, one level of nesting), with a task push that an NMI
+push can interrupt at every step and pops on another CPU. TLC finds pops
+of unwritten entries, objects handed out twice and last moving backwards
+with the current code. With this change it finds no violation for up to
+five objects, four task pushes, three nested pushes and five remote
+pops. In the same model, the plain-store variant hands out no bad
+objects but lets last fall behind head.
+
+On 4-CPU UML, the KUnit test added in the next patch lets an hrtimer
+push while a task push is in progress. Before this change, it leaves
+6960 to 7053 entries unpublished in 5 seconds. With a popper on another
+CPU, it hands out objects twice and loses them until all 30 objects of
+the task are gone. After this change, none of these happen (3 runs
+each).
+
+Link: https://lore.kernel.org/20260928084125.67104-1-jain.sm@gmail.com
+Link: https://patch.msgid.link/20260928084125.67104-2-jain.sm@gmail.com
+Link: https://lore.kernel.org/all/20231012230237.45726dfad125cf0e8d00ba53@kernel.org/ [1]
+Fixes: b4edb8d2d464 ("lib: objpool added: ring-array based lockless MPMC")
+Signed-off-by: Shashank Mohan Jain <jain.sm@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://lore.kernel.org/lkml/CANypQFYAkHt6ARjeVAEb7pBeAroaHhqVm_1BL6gqQdKV4rAv1Q@mail.gmail.com/
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+  Link: https://lore.kernel.org/20261208204103.617761328555faf7c9784883@linux-foundation.org
+Cc: Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Matt Wu <wuqiang.matt@bytedance.com>
 Cc: <stable@vger.kernel.org>
 
- fs/ocfs2/super.c |    1 +
- 1 file changed, 1 insertion(+)
+ include/linux/objpool.h |   37 +++++++++++++++++++++++++++++--------
+ 1 file changed, 29 insertions(+), 8 deletions(-)
 
---- a/fs/ocfs2/super.c~ocfs2-release-system-inodes-when-loading-system_dir-fails
-+++ a/fs/ocfs2/super.c
-@@ -449,6 +449,7 @@ static int ocfs2_init_global_system_inod
+--- a/include/linux/objpool.h~objpool-keep-objpool_push-correct-when-a-push-from-nmi-nests-in-it
++++ a/include/linux/objpool.h
+@@ -194,19 +194,40 @@ __objpool_try_add_slot(void *obj, struct
+ 	struct objpool_slot *slot = pool->cpu_slots[cpu];
+ 	uint32_t head, tail;
  
- 	new = ocfs2_iget(osb, osb->system_dir_blkno, OCFS2_FI_FLAG_SYSFILE, 0);
- 	if (IS_ERR(new)) {
-+		ocfs2_release_system_inodes(osb);
- 		status = PTR_ERR(new);
- 		mlog_errno(status);
- 		goto bail;
+-	/* loading tail and head as a local snapshot, tail first */
++	/*
++	 * Only the local CPU pushes to its slot, with irqs disabled, but a
++	 * push from NMI context (a kretprobe'd function returning in NMI)
++	 * can interrupt this one at any point.
++	 */
+ 	tail = READ_ONCE(slot->tail);
++	while (!try_cmpxchg_acquire(&slot->tail, &tail, tail + 1))
++		;
+ 
+-	do {
+-		head = READ_ONCE(slot->head);
+-		/* fault caught: something must be wrong */
+-		WARN_ON_ONCE(tail - head > pool->nr_objs);
+-	} while (!try_cmpxchg_acquire(&slot->tail, &tail, tail + 1));
++	/*
++	 * fault caught: something must be wrong.  Read head only after the
++	 * reservation: a nested push and a pop on another CPU could have
++	 * moved head past an older snapshot of tail.
++	 */
++	head = READ_ONCE(slot->head);
++	WARN_ON_ONCE(tail - head > pool->nr_objs);
+ 
+ 	/* now the tail position is reserved for the given obj */
+ 	WRITE_ONCE(slot->entries[tail & slot->mask], obj);
+-	/* update sequence to make this obj available for pop() */
+-	smp_store_release(&slot->last, tail + 1);
++
++	/*
++	 * Update 'last' to make this obj available for pop(), in order:
++	 * 'last' must never move past an entry that is not written yet.
++	 * If this push interrupted another push to this slot, the entry of
++	 * the interrupted push comes first and is not written yet: leave
++	 * 'last' alone, the interrupted push publishes both when it resumes.
++	 * Pushes that interrupted this one have completed by now, so publish
++	 * their entries too.  A plain store is not enough: another nested
++	 * push can take over publishing as soon as 'last' reaches its entry.
++	 */
++	while (try_cmpxchg_release(&slot->last, &tail, tail + 1)) {
++		if (++tail == READ_ONCE(slot->tail))
++			break;
++	}
+ 
+ 	return 0;
+ }
 _
 
-Patches currently in -mm which might be from r772577952@gmail.com are
+Patches currently in -mm which might be from jain.sm@gmail.com are
 
 
