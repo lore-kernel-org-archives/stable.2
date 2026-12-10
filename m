@@ -1,57 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915373;
-	b=cVbP9+mjP3omzIZNgbIWu8RKOWS9eg5Cpbk4ibli87CEyOzmfoGSYG6Iq9JuRf8N0KHn
-	 Pw4nsuiorYKLbE7+zj4TpNNQhWVLMa/hxCPjxYIhMZnKWzfbUysSekLd0MWNX4XMv1ct/
-	 Kk1NlrvHQcpm+TAAtcy6zkwNOCmQvH+ATNpx8VkIMX2z2rNPAbieaH7yo7errhupo4icW
-	 lQu0WlvzDXY1076b/Ekc7c554oNARSneeyQDL76QVJ2vnNnBqjkGyracbYQaM3qSm7XVF
-	 /CddL9aZoaeIpNp4K3D4xKlOYjaRrxlQLKuL1BhCDUOM0e20riEN8zjUNuKqbHKS02g==
+	t=1796915374;
+	b=p/7Gy13fIXflEVNKCASIJfkZY/T0UV3qvpapEkgbiS6sikQDt2rYFFnqdWIn2PnHt0lc
+	 p0pJbPbIFC75ID+Dj+5pOk8btm/MpaoOzyweJzst/PFxRPKFTD4LScV925PCkDyHr52tu
+	 ZlLdzaPcvgNMVq1+9ETV1j3aRqyon+FgPLG2IYvmPNvEuY03N/oLcP3vgTh4FxBTKru9A
+	 B0xW6L/GaMiLHwxtSQZi3tvMhOwA79Cps+vhIgcJeQVdeprsqQtPtaThvFo2DkQRcSxZ4
+	 kOYIepyDV8F1DqoncUDo2T0PicC/ETChXIq66WtOcnHlyasOdTjBVRSAoU445J9QHbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915373;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iBtT9XjzyhBf9epOY8I9oEQulLwTEw+sEoM704acfx8=;
-	b=W/36+uQ4JqIaiDOYUZfilcMIoDhV9QlFFrsexW28rN+nWV89yrQ/CsJXga4U0Drpmx2h
-	 P8JjpYoJcOPptZjLoKLpjjSOWtDpAcw475hnMq3MctYPPe8vRl0Q1XAOwlXPcUrQcQnVB
-	 eYETMO0jeRAzx1Ybmou6i4AeYZdkCmbbOXy9mi8RKtDfi9jtfx3GHeYlt/eKznZ8pnGS7
-	 T4LSGDdIbd2lm1uXqPYKu36x6xiX2fMpQexoCvkAqH6nH7L6hDLCj3TXcMNHJrC++7UTh
-	 F9pEhGfZntD5Ddqdu+xwfu6r5GaRyFPjLGazOeOmzl2L6NMreMZ+WXEgeS+D1xPgLaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915374;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=hR7stybCe0ht8loAqA0l/IV64eggSRIWZDnKtHIn3mA=;
+	b=ds9W7+f2gqph2zMXHydlK+wkhi7h/QAVXNcl3KIePRdC6fbedU6R7c2UUvZYaklK4+fA
+	 MDNfqSRFvwDMRFbG0C97DXuxVmC5Ei4i+TqDP9kC7hwvMGgV54MFTGcCY4ET546+rbiLN
+	 jgBKJltHcTKfzGMaO3IPOeSNlXnrEAMj7Vjn6hy5d8/M/QV11IG7We7iNJev/EGn26ixQ
+	 dPIMcj5xsKWy9cKugqc1sG4aFeUFKstElE8G1pK+3qZgHileQV7TEqK11QTTj1Cv+6bd0
+	 /IOdC4joHSBMvvxNW9KK12JvVwM4nXkg+fcsavwLhOzXMOFsLO3dN7llbRaN2jnHNag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hoz0y3rb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QdNLUZMg;
+	arc=none smtp.remote-ip=91.218.175.198
+Received: from mta0.migadu.com (out-198.mta0.migadu.com [91.218.175.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21888606A31A;
-	Thu, 10 Dec 2026 15:09:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D045606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:09:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D045606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hoz0y3rb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7314F1F0092B;
-	Thu, 10 Dec 2026 15:09:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915373;
-	bh=iBtT9XjzyhBf9epOY8I9oEQulLwTEw+sEoM704acfx8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hoz0y3rbAIng8E8X0VBolky05MV4t+mf+BkcqMYXD80EQoA+RbxkKdSlLZesOVKca
-	 smTtlEXlLZbNtx/t9PuZ+Ho6C4/aR5rhy9aW1g4y2SWoF2+u47NZx/E6te/xtbLR0W
-	 dt6jZTH3oaLL50oFag6MBrgM+azE3B5GCqLAb8gc=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.12 553/592] mptcp: dont leak an orphan when the PM closes its last subflow
-Date: Thu, 10 Dec 2026 14:40:24 +0100
-Message-ID: <20261210134046.193325146@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QdNLUZMg
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=rPag7NQXoOURQ/x+LlnY6AdDJM+lJqCMsxb5ver3hDE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796915372; v=1; x=1797520172;
+ b=QdNLUZMgpIi2LW5HF24Ucs97VEye0aX0Cim7ukm3yQx1H3DfmARgWZOJrOOUV4Wicn83M1to
+ 6EUp4G4qVx3OaipgowDHe3MTSfYU9iOAfeL3B424WN2JQY5fsnSQB9MC6jwYzp4TXOIVg2Bu9U/
+ K+rEhp9fPYcwk+/P2GXfPp5I=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 75043e40ccb33e28;
+	Thu, 10 Dec 2026 15:09:32 +0000
+X-Mizu-Trace-ID: 75043e40ccb33e28
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,80 +56,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] iio: filter: admv8818: init lock before clk notifier
+ registration
+From: Siratul Islam <siratul.islam@linux.dev>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: antoniu.miclaus@analog.com, nuno.sa@analog.com, 
+ Michael.Hennerich@analog.com, jic23@kernel.org, dlechner@baylibre.com, 
+ andy@kernel.org, linux@analog.com, linux-iio@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261210125615.1026813-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261210125615.1026813-1-yuanfuxie@stu.pku.edu.cn>
+Date: Thu, 10 Dec 2026 21:09:22 +0600
+Message-Id: <179691536280.5386.4355761216944857478.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openssh-sha256; t=1796915369; l=1560;
+ i=siratul.islam@linux.dev; h=from:subject:message-id;
+ bh=rPag7NQXoOURQ/x+LlnY6AdDJM+lJqCMsxb5ver3hDE=;
+ b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
+ 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
+ QBJnxjVwRqFS/NaR7QUZQo/DNv93PpkXf9Nz0ctQ/4CmPFr/u4ZQJv+0jPSo4kXUURo05CyJlH+
+ MFzvVrpJ5wQc=
+X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
+ fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+> admv8818_probe() publishes the POST_RATE_CHANGE callback
+> admv8818_freq_change() to the clkin SRCU notifier chain via
+> admv8818_clk_setup() -> clk_notifier_register() before it initializes
+> the driver mutex with mutex_init(&st->lock).
+> 
+> clk_notifier_register() drops the clock prepare_lock before returning,
+> so a clk_set_rate() on the same clock from another CPU can run the
+> notifier while the probe is still between the two calls.  On that path
+> admv8818_freq_change() -> admv8818_rfin_band_select() executes
+> mutex_lock() on st->lock, which is still zero-filled at that point:
+> the container is devm_iio_device_alloc() (kzalloc) memory and nothing
+> else initializes the mutex.  The bad magic is only diagnosed with the
+> mutex debugging options; on a kernel with CONFIG_DEBUG_MUTEXES this
+> shows up as
+> 
+>     DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+>     WARNING: kernel/locking/mutex.c:625 at __mutex_lock
+> 
+> with the notifier call chain on the stack.
+> 
+> The notifier is only registered when the clock exists:
+> devm_clk_get_optional(dev, "rf_in") returns NULL when there is no such
+> clock, and admv8818_clk_setup() then returns 0 before registering
+> anything.
+> 
+> Fix by moving mutex_init() before admv8818_clk_setup() so the lock is
+> fully initialized before the callback can run.
+The change looks good but I think this commit message is explaining a small change too
+much. The main issue is a mutex being possible to be used before
+being initialized, and you fix it.
 
-------------------
-
-From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-
-commit 78289c2e39ef95cccdf24873f92258830a4c95de upstream.
-
-Once close() has returned, an orphaned MPTCP socket is only destroyed by
-mptcp_worker(), in the run that sees it in TCP_CLOSE: later on, the
-worker returns at once for an msk in this state, and
-mptcp_schedule_work() no longer queues it.
-
-__mptcp_close_ssk() moves an orphan to TCP_CLOSE when, after the closure
-of a subflow, only the initial one remains, and it is closed. This
-function is not only called by the worker: path manager commands also
-close subflows of any msk of the netns, orphans included, under the msk
-lock: e.g. 'ip mptcp endpoint delete' or 'flush' with the in-kernel PM,
-or MPTCP_PM_CMD_SUBFLOW_DESTROY with the userspace one. In this case,
-nothing destroys the orphan: it stays in TCP_CLOSE until the reboot,
-with its token, its initial subflow, and its reference to the netns,
-which is then never freed.
-
-This can happen when the initial subflow has been reset or has timed
-out, and the connection is closed -- the orphan then waits for the end
-of the DATA_FIN exchange, up to TCP_TIMEWAIT_LEN -- before the endpoint
-used by another subflow is removed, e.g. when an interface goes down.
-
-Only the worker can close an orphan, as it must then destroy it. So
-here, mark its close timeout as expired, and queue the worker, like it
-is done for an msk in the accept queue. The worker then closes the
-orphan with mptcp_do_fastclose() -- nothing is sent: the only subflow
-left is closed -- and destroys it. If __mptcp_close_ssk() was called by
-the worker, this happens later in the same run.
-
-This issue has been found by an AI code review agent, while reviewing
-the code of the commit "mptcp: leave an orphan's DATA_FIN to the
-worker", and confirmed with a new Packetdrill test: the initial subflow
-of an orphan waiting for the end of the DATA_FIN exchange is reset, then
-the endpoint of the other subflow is removed. Without this patch, the
-orphan stayed:
-
-  UNCONN 0      0      192.168.0.1:8080 192.0.2.1:39933
-  kernel_orphan_last_subflow.pkt:39: error executing `! ss -HMan | grep -v LISTEN` command: non-zero status 1
-
-Fixes: 27e5ccc2d5a5 ("mptcp: fix dangling connection hang-up")
-Cc: stable@vger.kernel.org
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-6-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- net/mptcp/protocol.c |    9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -2626,8 +2626,13 @@ out:
- 	 */
- 	if (list_is_singular(&msk->conn_list) && msk->first &&
- 	    inet_sk_state_load(msk->first) == TCP_CLOSE) {
--		if (sk->sk_state != TCP_ESTABLISHED ||
--		    msk->in_accept_queue || sock_flag(sk, SOCK_DEAD)) {
-+		if (sock_flag(sk, SOCK_DEAD)) {
-+			/* let the worker close and destroy the orphan */
-+			mptcp_set_close_tout(sk, tcp_jiffies32 -
-+					     (mptcp_close_timeout(sk) + 1));
-+			mptcp_schedule_work(sk);
-+		} else if (sk->sk_state != TCP_ESTABLISHED ||
-+			   msk->in_accept_queue) {
- 			mptcp_set_state(sk, TCP_CLOSE);
- 			mptcp_close_wake_up(sk);
- 		} else {
-
+-- 
+Best regards,
+Sirat
 
