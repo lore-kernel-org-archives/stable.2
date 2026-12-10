@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914578;
-	b=veOgwfiNtTx956wcMp//iIXVGRVe2U9p00/jrAO4q+CwFStVEC4jlh2Czd6sv3V08wIE
-	 X6BM/zFGVjj8PfFy4qTt2C7bwdxKQg0gdkNg1XyofM9TUWL2PVtsoxZLKQXuJ538vxwa+
-	 nitxwmYdjXH0SloLHgGIqhXpESJRzD5rQtPam/3Yb0tvM3EVDUQF/2I7cwyjnW+/I/Zj8
-	 twS0zMnlAPtkXED2g3L9dDkBODDpNL22nCfIfGxTiflOGUeWw26UOCLAQkZrwTmwB/M2t
-	 i8CZchpZnFhKhPDGbVV5yNX4UugIkSG81d/jdVQ+v4uMFA47KOt++AZLSGFCv0Aaa7A==
+	t=1796914579;
+	b=DoubpMP7o0fq9XWd/3ab3MYGC1RKqbpwkB1r16jEaAIACzkGs1EE6AbH32mv303Jgxlm
+	 hPa8N+n2CY4+D58nLuZTvhc5NxE55HgQUpDOJ7TC4u9W1Qh/XYUoD4nF8F8K0tHiG9PRw
+	 9Yt0a/JSnzL88o7Yr/ufiTyiHlBdJ3doiXKRNtXGpnK5YTW2v7TM4ShcKh5FJcxytLjSw
+	 h0bjX7nupgcxR8mA00GILfbBseazHqL/gOeoPquH8Yv7tYA5nlqppPPRL79up2WXLtu/X
+	 y9gnV4eqRarzhKK45Vy1Mnkt35Jev36XGxZhLOr7q2jVAMMcX7KgtxCwPSvNfeb4Sdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914579;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CrWZTTocE871JPWu9uQ8uP5WuZOgnh66xA5LsJ6pYNo=;
-	b=TdDT9BVtYrIzOr0J8w9mYBDhP8r2/BZ+RgHNEngmIlX6n4u9TiELsutlCEy6CbBDHskN
-	 SZFFdUIUv2q9F8o30u+wsC4wncoZjsEs7vvoTfkEglH5J6BKJ5gXMyoDAWYHk9Dagn/u0
-	 2CoUMkzOpbeSEy7NAgDVq05CrcCyQRsevLvv7j+hTp+mkJSC8S8JdplqjirMDti2GfPsf
-	 MWgA/oBHudDC8j6ZMHMaQZZgmXC+P8wGm/4AsUa4DF9phUuJ7OEBbnslTbKedqSOI4f1x
-	 OynzTJ8iE4QjdwqblekHwAVc6EEZLCTxmLE9A93YMHHZr6UNDg07MJmYzukC0fQXzpA==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=z36Pbmh+j31Ch4XborUuaLjm+Nx5F28RxraKyOHMDds=;
+	b=Uql34ztcU8gubXR7p+yWw2rlCUh/sO90wNYK1svJTkdLbLT3uJ0CnhzSVWriE8aLhBFB
+	 PXV4BFiDhySY0oDCVlV4aatjnb2Fmhsb50F9Qs7RbNlRZ1vtW3T7KTVCumkiRCFDVA/Jj
+	 q7qCCpJfuZWVx8ipflVzKiYCtnWC+0djhDVxVFuhssvEp+nFfHfe53JgmdF8865+WCbys
+	 cUwKUghTN1nZuZ1yEogLkLfxZNJE5Gsh9DiRfiTsOuCEqffuIZRe5CgO1vPmt+NlZ+h30
+	 anD7B/5pPxJes93u3LQXpetlik1Vg7FOY1W6LTB+vIUul2I57V71rpwUbjKFWUJthTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gN9pl54f;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kw+keZ57;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68BF9606A325;
-	Thu, 10 Dec 2026 14:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC89606A32E;
+	Thu, 10 Dec 2026 14:56:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gN9pl54f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D231A1F00A07;
-	Thu, 10 Dec 2026 14:56:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914578;
-	bh=CrWZTTocE871JPWu9uQ8uP5WuZOgnh66xA5LsJ6pYNo=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kw+keZ57
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24FAA1F00A10;
+	Thu, 10 Dec 2026 14:56:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796914579;
+	bh=z36Pbmh+j31Ch4XborUuaLjm+Nx5F28RxraKyOHMDds=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gN9pl54fiB5FnARTpJxpAaqad2WfwdXsySfF1ngsYO5snzrDFQ33iOCLLp971XW2B
-	 E8lS9QbfEjExSgZo0vnbJHbv87qhlkxbeSj07EuxtDqCkGg9MGzhP58HtGQ0pl7W2n
-	 poDKZgoiiAyu3+1nATb6+y1aLtIfj5unVFHnGfWgSEvXzpctawJAWtSZpGO74dnp+G
-	 7aH7feuvYiSYtH4ktUsKYF9Qg8An4KkwcaPE3IRs37Ls5NmVuJYeQctiOgihad9Wbg
-	 adwMD5pOQ1zL18KIaVCjAxZ5JKzQy4/371NrrmDbctta/nhs8RCxOjlSybCD//D7Q8
-	 iNxhI3OsHSLXw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Alexey Charkov <alchark@flipper.net>,
-	Rajendra Nayak <rnayak@ti.com>,
-	Corentin Labbe <clabbe@baylibre.com>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 8/9] regulator: of: Guard against NULL device_node in of_regulator_bulk_get_all()
-Date: Thu, 10 Dec 2026 14:54:23 +0000
-Message-ID: <20261210145513.2606807-9-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210145513.2606807-1-lee@kernel.org>
-References: <20261210145513.2606807-1-lee@kernel.org>
+	b=Kw+keZ57rJmxN/4sgQlXACpkxZKMs+mDKayg78FK6A6kzjXYwMLlLZbZdc/MQChvs
+	 DknMndZ0ASlG8jZ+W1998NGJsBqNe6pmfn8aLv7wKS1WnmLEKinwib0mSxLbvqHi6X
+	 bshAIlN0eX/7yDNOOf2I7SmvKTwYWj3SOtgqccUI=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Barret Rhoden <brho@google.com>,
+	Dominique Martinet <asmadeus@codewreck.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 319/592] 9p: treat read return values of 0 as EOF
+Date: Thu, 10 Dec 2026 14:36:30 +0100
+Message-ID: <20261210134040.509824789@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+References: <20261210134032.263532301@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,36 +64,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-of_regulator_bulk_get_all() passes np straight into
-for_each_property_of_node(), which dereferences np->properties without
-checking for NULL.  Callers passing dev_of_node(dev) on non-DT devices
-therefore crash with a NULL pointer dereference.
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-Return 0 immediately when np is NULL, matching the !CONFIG_OF stub and
-the empty-supply case.
+------------------
 
-Fixes: 27b9ecc7a9ba ("regulator: Add of_regulator_bulk_get_all")
-Closes: https://sashiko.dev/#/bug/linux-626e95b1-6ae0-438b-95b4-b7a96b2fd27e
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+From: Barret Rhoden <brho@google.com>
+
+[ Upstream commit a3a6212c7d67baebebd0e4c2cf2ae1b75eb9231e ]
+
+If your 9p server shares a synthetic file system such as sysfs, the file
+size from stat often disagrees with the actual file size.
+
+Treat non-error reads of 0 as EOF, except in the case where the request
+was for 0 bytes.
+
+Tested:
+	git@github.com:hugelgupf/p9.git, served "/" on 10.0.2.2
+
+	bash-5.3# mount -t 9p -o trans=tcp,port=12345,cache=none 10.0.2.2 /tmp/foo
+	bash-5.3# cat /tmp/foo/sys/devices/system/cpu/online
+	0-47
+
+Fixes: eb497943fa21 ("9p: Convert to using the netfs helper lib to do reads and caching")
+Signed-off-by: Barret Rhoden <brho@google.com>
+Message-ID: <20260702090941.1298188-1-brho@google.com>
+Signed-off-by: Dominique Martinet <asmadeus@codewreck.org>
+[ sashal: Adapted the EOF check to this tree's simpler v9fs_issue_read(), which has int total, err; and no readlink or MADE_PROGRESS code, so only the to_read capture and the HIT_EOF set were added. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/regulator/of_regulator.c | 3 +++
+ fs/9p/vfs_addr.c | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/drivers/regulator/of_regulator.c b/drivers/regulator/of_regulator.c
-index 81d4f8b6458b..0a316ccefaa9 100644
---- a/drivers/regulator/of_regulator.c
-+++ b/drivers/regulator/of_regulator.c
-@@ -947,6 +947,9 @@ int of_regulator_bulk_get_all(struct device *dev, struct device_node *np,
- 	char *names;
- 	int i, n = 0, ret;
+diff --git a/fs/9p/vfs_addr.c b/fs/9p/vfs_addr.c
+index b346d4f3eb9db..264d1a0b29e94 100644
+--- a/fs/9p/vfs_addr.c
++++ b/fs/9p/vfs_addr.c
+@@ -82,6 +82,7 @@ static void v9fs_issue_read(struct netfs_io_subrequest *subreq)
+ 	struct p9_fid *fid = rreq->netfs_priv;
+ 	unsigned long long pos = subreq->start + subreq->transferred;
+ 	int total, err;
++	size_t to_read = iov_iter_count(&subreq->io_iter);
  
-+	if (!np)
-+		return 0;
-+
- 	/*
- 	 * first pass: get numbers of xxx-supply and the room their names take
- 	 * second pass: fill consumers
+ 	total = p9_client_read(fid, pos, &subreq->io_iter, &err);
+ 
+@@ -91,6 +92,8 @@ static void v9fs_issue_read(struct netfs_io_subrequest *subreq)
+ 		__set_bit(NETFS_SREQ_CLEAR_TAIL, &subreq->flags);
+ 	if (pos + total >= i_size_read(rreq->inode))
+ 		__set_bit(NETFS_SREQ_HIT_EOF, &subreq->flags);
++	if (!err && !total && to_read)
++		__set_bit(NETFS_SREQ_HIT_EOF, &subreq->flags);
+ 
+ 	if (!err)
+ 		subreq->transferred += total;
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.53.0
+
+
 
