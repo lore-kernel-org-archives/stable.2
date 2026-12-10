@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907618;
-	b=wdRtTYnf8r3lUTPm6wu1te79l0gLuFGXWIDiVYqsgXRYFEkkLQXHl7VdoQ4uZR3DCiRL
-	 Ro/pIBtnMihPd0ZC51Gs9vcsN6nTH8OcvwLI+mGBBGrx3xpdSRKYY5gjFDYtMxbn1Z7Nc
-	 OIh9NbURlWdMWfVTzUX8AiaCxdw0pJmKejY7Mu8RxcaBW1guFjZ3n61fhdTPlc9N4p/X6
-	 EvBJGVV1dIpwry7weDjnlo45eLcPuX7xWD9L9eCwwhoj5IDCs7tZahH4Rr0zazR6mpeRX
-	 YunVHA6yub+TxdTecKlORVm5638A2i7cCza8KPrRCTPu1fHCEhhgNEyRLCHJYzg3gNg==
+	t=1796907628;
+	b=hFMer20izEwEO8/Xfbf1ezadkeLZyie1FrXoyOaYqF2/RSGt9ExkWMTiOSNOWNo8mRC7
+	 F53G0vUImIjoPpcaqrBdchl6cNLRAXsvhaolhxe3mQnx+bWPVZMNTKWu1VGQ3vM+umm5F
+	 Xg5r5/RF+I1gCafaOXHG3ZnMc/5SMzf3zAnHiDcYCDmCuu61KONgCGroKVFut0Oux3Zmy
+	 GWq90Y/sdVpJmgGhUq5HGPMoibSn2YIGISe9c6WiicoSmMI/aGg9Xu1o4G2OKvc3WM+sC
+	 MVgF07nvbBzstHbSdfhLsVGqPZobi4rp3r2KdcZ58jcOu51dE/8MlAEIR1qYCnLnBrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907628;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=CWvOLKlWE8xT8TSvZ78gmPORIll/bM32g0j/p6nr4c8=;
-	b=KUqh+HEZk8HpGAJgZUHqT82eDy52WuQHev1di+ZKXJLZOdxZMZl5I/37ANdfdkZp/waQ
-	 NGBIs6ldjAizP4nWJEb2NaBgGGFvZ3Foh3Pof9fr7lPmG0gjyuR++mMBs4XJTcOVUAUIv
-	 vsyuJ9D1Cp4UeHEL3wbtYn4vmgtfo1Vg1slqIGfbWXuJmyeOj0g2Av0ejhzSVBfB2Brkb
-	 Y9gbxx3DraoLfWUMOHBnI/xGHebfTT/Gl/1kwn60NTJwJ9xiBEZxPkDX9TBHVNy8Yysu7
-	 a7r4zxDSWHFdWPkdEGqoDTkKEmduDvuJ9QouDeoippty2g791N9gTKpqHSsi9UcY/BQ==
+	bh=cnLNUFcvXz+avkZaEhOB/tHw6BaaVRMiDuVkxkJFzC0=;
+	b=gOh+zyw0TjCEKOQvF3ajSV2svsPUF7IHC/legtblexetEyBa//aX4Wu6gl7yeq7FbQ+C
+	 iaZccVWB4wVj8cijSf03VMdymZJhXvDkATez0lvAKbNrhPo3shGfqOau6wOGZan2T2OdI
+	 Jk/xfBFDYiyr7OqNLHOuVUEQ1M/31eMgdpDiQcARND/3CSCeekPR8aJIm+QFLsT9VAjVi
+	 PERtm8PjpmjVzp4hCigMPAhiTSt0NvLjTQ1bb8vjwilzIIXF83lhVwC6gwAJSTWR7H7gh
+	 uJTzyWElBRNgl+z2jckQfrZhFqMhT8nOUcFV0Zyqzt/g6fp/4JprwXrcnVAiMosLc4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H6tM60TB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MlfMw0pF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 170C6606A338
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:00:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFAA3606A32D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 13:00:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H6tM60TB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 670091F00936;
-	Thu, 10 Dec 2026 13:00:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MlfMw0pF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE2601F00A06;
+	Thu, 10 Dec 2026 13:00:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796907617;
-	bh=CWvOLKlWE8xT8TSvZ78gmPORIll/bM32g0j/p6nr4c8=;
+	s=korg; t=1796907628;
+	bh=cnLNUFcvXz+avkZaEhOB/tHw6BaaVRMiDuVkxkJFzC0=;
 	h=Subject:To:Cc:From:Date;
-	b=H6tM60TBYB2aaveqnoNIg9G6sHkT8dz5DKs1BoC7+He4HVI7+gBg7D0dLauiWrflD
-	 c8DpeUp527oVH0LQNgTH/nPVI6tjKpHl+k4uXKb/UZxzEefjc39qxs/q9TuVH87KfR
-	 hgG73hDar7ixpHR++PjWkvDtrErz7gITDKrN7Y1w=
-Subject: FAILED: patch "[PATCH] vhost-scsi: reject feature changes after endpoint" failed to apply to 6.6-stable tree
+	b=MlfMw0pFCoUa/DMDXncSp1UQWCgMCtfkuo3MTrAal5Vp05WWNAoyYG0l6PjRgymSV
+	 nqKjJKE2amGseutuVksoxue1xY3upVP32RmqRDVNluClBzH6MbGiPQS940rkzY7EyB
+	 wBKncOtldZqbzSGevRDb+qKG6jhLh5eOuueIH+Vk=
+Subject: FAILED: patch "[PATCH] vhost-scsi: reject feature changes after endpoint" failed to apply to 6.12-stable tree
 To: physicalmtea@gmail.com,mst@redhat.com,stefanha@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 14:00:15 +0100
-Message-ID: <2026121015-flanked-vessel-4dca@gregkh>
+Date: Thu, 10 Dec 2026 14:00:17 +0100
+Message-ID: <2026121017-sasquatch-slobbery-4d4f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 42bc45df5905e2b7dccb72adaf7730f66cfbe03f
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121015-flanked-vessel-4dca@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121017-sasquatch-slobbery-4d4f@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
