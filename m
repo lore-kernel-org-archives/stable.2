@@ -1,75 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918501;
-	b=fDmyn0TLrzJXncUtgoj+oXfqzefqAdZcZNKQkgOfXRZaRNknqz4yKgBbpFnsBatqu2au
-	 8GFbuYAl9R56wK7aA3sfgNuxRdeZJ/xulxwt5T7VIklcnPE5/5w5fgDy7CyauDmyVeWT5
-	 ikk2Lvc6Cup+mcQWq8UNIdpduyhkOV4PZL/v4DwDOscRO8wFGBEKLIDVGLH9Dob/rPG5y
-	 o4RZQkcwfxLOlgzQBkNnp3FHOlycHTZ/kzcZJ1EuO5BtWknzfuIYUZSPjz+bBSMlpkEP9
-	 OQFJ9HnD1aqVRi6vpm0SYHnactBD/p4a9G8f+U7CPmWYQLRDTHR7NPZa3SCcR6DvIIw==
+	t=1796918575;
+	b=44sgf6k3goQpvQMz5lS3Is5/N3OVH7GxmZ1reYNHFj/trDYcbR+yvIXpL3MM5oZTce7N
+	 qZpozaFzyYOsp4sGSH46SSMkmaim4mfwqs2gFJiZUxA+6VULFCzhDHfRlob55KPKK6nvv
+	 XoUxGBjvVs4CXpA7WCqCXWyzfs+ApI02zUvAx2tvnGnI/ABLcj/Yp5jxc4EfDS9/kB30f
+	 w9m+lGLMBKIC+no8PB9LMgkK40Fbqpv0KSpDohrcxJRHDG0Z9T5Lt7QtgGwvtCtDopoA9
+	 UR7y2Xj10EInUD0ziCkZqFfZ423/4q+7Ns3NYh8E00OJv6idgp8tsqjcLSCM/rI/MTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918501;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=uorjCImpLHZqWdQFYXFBYpeKPQHhv+w6GeGpR+lPtUE=;
-	b=r+3w3p8VEcwZfTBxl+sJ2N48VC6l+s1cJgVOHhFkLFOYjvyX+Mov3KPTPy7egdlGI1g1
-	 eHTCsJkvXaIb7u7NvOb1iAdhRrrOhEDIkOP7Jd6dkDQU8gmy4arP1PE2XakWm6cI0Eu1n
-	 56J++Hnl0G/kpdcAlFtjdBQLLc8lmojsiM0bkPailkm6XZuPt6sAvslht8EGYVgbYLEhf
-	 Xi7PAiPwTtHA24ExXmgaA0WEgxNvSADpxCEJAwatmZpipYFpzolVROS2fB729+uNxQoxx
-	 kSMXClcfBgEOPtDysv9OCnH+viEOfVrw3HKpBdwTsK8KOFs3gl05D9giq3yh/ub7mCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918575;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=CrNxTPAz+sV/9X9+cbDgcPyawHcIbzUe1KVpfVKL+Hg=;
+	b=iVl8Q48bZjGLHNTQfjNig5yS1LMpY+cJyWsLKOsaYWZMm61dt4/bWPEKtbjM4xdx+d0h
+	 s3wRM4U+oA6gzgKlnvVEb3QBU1anS9AkDZw5ZbaN14UIsIKx14ETzfWu17gl6DtERneKg
+	 k0/a9tzgwpLofJBTfYOVdwR8pJ0RqO98M1ih+gJPY/Pmye4yH5n2swvSVWvzP9sIIvvrT
+	 H63zP4dF+id+nkeZd0eMLStyrZGMMrd/mDRO80T+vkdjXl5JDXehoosuP2IyOcVFZMOue
+	 RLio9ASstWzWndelb7XoyHerwzpTa1bC8jggkxUToW+08u+LpgZgWptC4GqCo5xAkQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="uL2Xv/hw";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PEicZCbM;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Sgb4Q8/V";
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15318606A31A;
-	Thu, 10 Dec 2026 16:01:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15318606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26754606A327
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:02:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26754606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=uL2Xv/hw;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PEicZCbM
-Date: Thu, 10 Dec 2026 16:01:37 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796918500;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uorjCImpLHZqWdQFYXFBYpeKPQHhv+w6GeGpR+lPtUE=;
-	b=uL2Xv/hw4A2JtXYcfqet4qryAIP/3WO0gnXe/3HJOGaKN1s4HC8cKsLtJAWf+95zzrRiAV
-	dwDRofwpDSENByBcBz0Rcr1iHxXJA+fyk6biFkZi2H54SkJMCe1beKFy2x+CRD694DdFD+
-	WZ7Upfp2VSZYBjwY4JQXdutRrrqWSnKpwYwQCiE3lwrbLxo+ReeuYTiJuP5HgWBcKV04bp
-	yFyqdFa1578M2d3cRRKyXzQZdMQvLPICs/dvK2eO/jT7TfRiB25WjfjXNKYGcSX0PgFsSO
-	hw/yM//ZUwTFzC3QvlWtU/1Z+OlgSaR97hK8pt6CyGqGtJ1zUWxPxU5JBjB1Aw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796918500;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uorjCImpLHZqWdQFYXFBYpeKPQHhv+w6GeGpR+lPtUE=;
-	b=PEicZCbMW7G5HmSoaRvGdNIGyOzBgl5n3V7xd+J1tye+FkKdwUHsebDi0qi35B/plQKtN0
-	QnOeJpgv0g2qfFAA==
-From: "thermal-bot for Gyokhan Kochmarla" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-pm@vger.kernel.org
-To: linux-pm@vger.kernel.org
-Subject:
- [thermal: thermal/linux-next] selftests: cpufreq: Disable the runner timeout
-Cc: stable@vger.kernel.org, Gyokhan Kochmarla <gyokhan@amazon.de>,
- Viresh Kumar <viresh.kumar@linaro.org>,
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To: <20261113163951.1510082-1-gyokhan@amazon.de>
-References: <20261113163951.1510082-1-gyokhan@amazon.de>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sgb4Q8/V
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b5c5797c3eso2275188a91.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:02:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796918573; x=1797523373; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CrNxTPAz+sV/9X9+cbDgcPyawHcIbzUe1KVpfVKL+Hg=;
+        b=Sgb4Q8/VVXfgtqWktYA3iTKgbh/qM8JYeJVr3X70fCXe/0tWuYahinX9r9krX4K3XA
+         /A+f8+C/C08LnNWEVhyZlz8Mdiwo/GhinwkAI4X1/wpICQCD1Luv6ixsPr3OWPsxtRmk
+         3h7R2vIU0knPv+Um1uf96UCBHZrFK3kEdMN2TKVJUadmyRYP5PmxnnWp/f1e/YmEHHqU
+         qhOipruI7JkFNH84gpUr7lCu+Za4j9Syd2AzGRSUYvmIN/yqWV7RAl+fv21udBvuv5Uk
+         VdE1qwbbXHixN1MPf1i02yov2bsYPAWICceaTLBzL9+NlDBe1gVv3YSGxLA83no/OUtR
+         ZMTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796918573; x=1797523373;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CrNxTPAz+sV/9X9+cbDgcPyawHcIbzUe1KVpfVKL+Hg=;
+        b=S5mZnf3SHOuyKEnuQtn56UBBZw3W5TUa5phq5Tp0mwcJXD/IEleCybb0AxaeVATZZq
+         AQoBPWZGgM/d/8NT29/wMsxRDtpQTU9Nuu1DwKIH79fGt4QXxsxi629pyWWkKNvzU2Ki
+         sE/P+NDThUql6n5R8m3fGAHG2mVIaAIApijFfGZ0MXJrlJ2wQfA/WYZBYGVeDUeL7Fze
+         cdJO7B/4fU5mteihbSoiJYbItdbNCz73Hih/Gcc2PhJRnlWLQq82/t8cHe1wj6jYmF6p
+         bFbIozwf+B4icPwSBeleZTNCDB7MrZUYpcSiIJX9PfgkEWJkQAbr3IIKI4fnWBgTHa5a
+         oIpA==
+X-Forwarded-Encrypted: i=1; AL+hErFxTDc8f7eRmRdUidYNS7RLZeX49SS++k5bE0f5kyS5IQfKkkU8RBaGZ0F59DbyML5Q+YWjrEM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7w92ZSyMlzi1+cKgBPsUZPldxXdaRpeeYLqXWbmt4b+ht7u/+
+	6iI3Kqo3vEa4a6v9w6kVTrUFjducsSDiMoyH2hUsJWHDq9mtQVdSo/idDmyYkL+ocopO1Kk/WCZ
+	C6AgV1Q==
+X-Received: from pjua7.prod.google.com ([2002:a17:90a:cb87:b0:3b4:51c7:396f])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4fd0:b0:3b0:9a1b:b708
+ with SMTP id 98e67ed59e1d1-3b86f39393dmr6317613a91.62.1796918573330; Thu, 10
+ Dec 2026 08:02:53 -0800 (PST)
+Date: Thu, 10 Dec 2026 08:02:52 -0800
+In-Reply-To: <20261207180843.920630-1-yosry@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,68 +77,88 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-ID: <179691849745.3153827.6843309306061099858.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <20261207180843.920630-1-yosry@kernel.org>
+Message-ID: <axrNLG6x8tLxjYdB@seanjc-mac.roam.internal>
+Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
+ and VM migration
+From: Sean Christopherson <seanjc@google.com>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Nathan Tempelman <natet@google.com>, 
+	Peter Gonda <pgonda@google.com>, Marc Orr <marcorr@google.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-The following commit has been merged into the thermal/linux-next branch of th=
-ermal:
+On Mon, Dec 07, 2026, Yosry Ahmed wrote:
+> Clear per-CPU VMCB pointers for an ASID in sev_vmcbs[] when a vCPU is
+> freed or when an SEV VM is migrated, not just when freeing an ASID.
+> 
+> SEV tracks last used VMCB per ASID per pCPU in sev_vmcbs[], to flush the
+> ASID when switching vCPUs from the same VM on the same pCPU (as they all
+> use the same ASID).  When an SEV VM is destroyed, sev_asid_free() frees
+> the ASID and clears all the VMCB pointers in sev_vmcbs[] on all pCPUs.
+> 
+> However, when an SEV VM is mirrored (via
+> KVM_CAP_VM_COPY_ENC_CONTEXT_FROM) or migrated (via
+> KVM_CAP_VM_MOVE_ENC_CONTEXT_FROM), the VMCBs can be freed but not the
+> ASID. This leaves dangling pointers to freed VMCBs in sev_vmcbs[]. If
+> the same freed page is re-allocated as a VMCB, the tracking could miss
+> that the ASID is now used for a new vCPU, leading to a new VM using
+> stale TLB entries of an old one.
+> 
+> Refactor clearing sev_vmcbs[] for a specific ASID out of
+> sev_asid_free(), and call it in the vCPU teardown path. This covers the
+> mirroring case, since the source VM remains alive and attached to the
+> ASID after mirroring, so cleaning up the VMCB pointers can only be done
+> when the mirror VM is destroyed. Note that clearing has to be done for
+> each vCPU destruction, not on VM destruction, as that would leave a
+> window between the VMCB being freed and the dangling pointers being
+> cleared.
+> 
+> For the migration case, clear all VMCB pointers for the ASID right away
+> as the ASID is detached from the source VM during migration, so it
+> cannot wait until vCPU destruction.
 
-Commit-ID:     f2f6c0dea9b123b38a4b0006787b0b97da3ae64b
-Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//f2f6c0dea9b123b38a4b0006787b0b97da3ae64b
-Author:        Gyokhan Kochmarla <gyokhan@amazon.de>
-AuthorDate:    Fri, 13 Nov 2026 16:39:51=20
-Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-CommitterDate: Fri, 20 Nov 2026 17:54:06 +01:00
+This description and the two separate Fixes strongly suggest this should be two
+patches, not one.
 
-selftests: cpufreq: Disable the runner timeout
+> Since sev_vmcbs[] can now be written/read concurrently from remote CPUs,
+> use READ_ONCE()/WRITE_ONCE() for accesses.
+> 
+> Note that resetting the tracked VMCB pointers is always safe. It can
+> cause extra TLB flushes, but never missing a flush.
+> 
+> Fixes: 54526d1fd593 ("KVM: x86: Support KVM VMs sharing SEV context")
+> Fixes: b56639318bb2 ("KVM: SEV: Add support for SEV intra host migration")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+> ---
+>  arch/x86/kvm/svm/sev.c | 36 ++++++++++++++++++++++++++----------
+>  1 file changed, 26 insertions(+), 10 deletions(-)
+> 
+> diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+> index f91a477fbbbbb..d71856b8d3235 100644
+> --- a/arch/x86/kvm/svm/sev.c
+> +++ b/arch/x86/kvm/svm/sev.c
+> @@ -320,19 +320,30 @@ static unsigned int sev_get_asid(struct kvm *kvm)
+>  	return to_kvm_sev_info(kvm)->asid;
+>  }
+>  
+> -static void sev_asid_free(struct kvm_sev_info *sev)
+> +static void __sev_clear_asid_vmcb_tracking(unsigned int asid, struct vmcb *vmcb)
+>  {
+>  	struct svm_cpu_data *sd;
+>  	int cpu;
+>  
+> +	for_each_possible_cpu(cpu) {
+> +		sd = per_cpu_ptr(&svm_data, cpu);
+> +		if (!vmcb || READ_ONCE(sd->sev_vmcbs[asid]) == vmcb)
+> +			WRITE_ONCE(sd->sev_vmcbs[asid], NULL);
 
-cpufreq_basic_tests() reads and writes every policy file, offlines and
-onlines every non-boot CPU five times, and then shuffles all
-frequencies and governors of every policy. The amount of work scales
-with the number of CPUs, but the test runs under the default 45 second
-kselftest timeout.
-
-On large systems the hotplug loop alone does not fit. On a 256 CPU x86
-machine each offline/online pair takes about 0.5 seconds, so the
-reboot_cpus 5 step needs more than 10 minutes. Even with the timeout
-raised to 180 seconds it is killed in the second of the five loops,
-and the frequency and governor tests never run:
-
-  not ok 1 selftests: cpufreq: main.sh # TIMEOUT 180 seconds
-
-A larger fixed value would only move the problem to the next bigger
-machine. The basic test has a fixed number of iterations and does not
-wait on external events, so disable the timeout with timeout=3D0, as
-ftrace, timers and net/forwarding already do.
-
-Fixes: 852c8cbf34d3 ("selftests/kselftest/runner.sh: Add 45 second timeout pe=
-r test")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gyokhan Kochmarla <gyokhan@amazon.de>
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-Link: https://patch.msgid.link/20261113163951.1510082-1-gyokhan@amazon.de
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
----
- tools/testing/selftests/cpufreq/settings | 5 +++++
- 1 file changed, 5 insertions(+)
- create mode 100644 tools/testing/selftests/cpufreq/settings
-
-diff --git a/tools/testing/selftests/cpufreq/settings b/tools/testing/selftes=
-ts/cpufreq/settings
-new file mode 100644
-index 0000000..d3e0737
---- /dev/null
-+++ b/tools/testing/selftests/cpufreq/settings
-@@ -0,0 +1,5 @@
-+# The basic test hotplugs every non-boot CPU five times and then walks
-+# all frequencies and governors of every policy, so its runtime grows
-+# with the number of CPUs. No fixed timeout fits every machine, and the
-+# test always terminates on its own, so disable the runner timeout.
-+timeout=3D0
+Doesn't this need to be an atomic RMW?  If the assertion it that there can be
+concurrent writes, then the READ_ONCE() can effectively get a false positive.
+If the "resetting the tracked VMCB pointers is always safe" is asserting that
+clobbering the cache is functionally ok, then plumbing in the @vmcb is a
+performance optimization that can and should go on top, especially since it
+sounds like that code is buggy.  Or we can just drop the optimization entirely,
+which honestly probably has my vote.
