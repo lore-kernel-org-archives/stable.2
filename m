@@ -1,73 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899956;
-	b=VvsnnWVtkzj0LWANYyPpivX2g9IkR891PPB4L+yXJGjd84k5K6Ks0Of4x9Me5KJ0w0Ub
-	 gc0sI2YRhPyjQYA0OSEyWW7almnXt5z+yGcdoXAeGWWTVjmshqX0r8Lofcvf15hGNUqim
-	 oC6lvKsVZWfmhOitQBqRAytK83DdRnk0tOFi019F7EKEmJdpwmkIFMez5S4eI/XgsZlKx
-	 ZdHt2DV9jAmomCga2JwPI2dM/Mtd++Fh8AeE8TlHldjINyeKpU7Q389xidJRsLJ/ZMi1y
-	 jkw6U4yyYMzhY6Vduv12/w3BJcroP2YRt4t7Lu+q4Qgwh450SVhyG+VzRCmgf691oLw==
+	t=1796900346;
+	b=m229/GELaJy77mmoEirTz1PlMaBFiI9GAyl+/+7iLTToysx6kMKC4bviN/ggD2txVbwR
+	 Svi5TA5lm7IHwF/e48uip+dbGbkBsJ6HEs3JTvn17H87h3eCRMHzMOYRCTEwuA43X3C7f
+	 QKLTk02/VVMTAwTNoc4TZUREJB1v6Xh0FFzViFheep/FjfbTBHHJV1rzzJjB9cJors3UT
+	 N1QzukXOoxiO4YxTRg7JmKFTxHWPYZMuHgtHCPW9JL+ffidHUTguhgMQZhm0bmWSZ8nz2
+	 rQI9BtV57SLeeaaG1rkpZS28/h7jBeQSx8VUJFJMDeADsgOiobXJr3ANhvOs+VlLoig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899956;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=ls1Ed54k6fxaW5NxNONe3LRVb776ndCLnr4hR8H2RsI=;
-	b=WA5+izz3jzM7O76H6Zgb98O2NSNtXFJxoUts+W23dEFdi38/ZG2LrJCCYt7jgz74yBUc
-	 lB8lP4D8YkWSDq6XRkuFQk5FWV5ddU0/ifnTfqhXSE81NEVncXmmGKPVWgJxP+uGRyYvH
-	 494lWTmWNNuBMoFnJ/c+IVJCvE/MkniVg9BX3C7YMmqPyRmiUeh/iQhsSQTHk7WPJU7gm
-	 5tlbWm943r7YGKbfVC7q9Tgjq2gMEx+gVzI5/N7XtEVcW5a6aAeCOUcShEmaHhCNO4bCq
-	 khB9LrTCVIHHmGvTqodhR5oWf6OVtOYkuiVkoLRTnZorrKCuFQlzulS8sxwZxs/pYtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900346;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
+	 Date:Message-ID;
+	bh=r4MoUuT/MzhuoxPRdzK3k8VXPzVHjqeKuMX5sbv59ck=;
+	b=oX+Zs1qQnJ4BxZaNBLcgxNwrpxM2ID1VuU5M6JNmUp7+TlX14wnfpFHiGms2cQeK/UCk
+	 Bx4Ge8YrWpG9AhFx1opoL8dkJyBGagSEXNA36rvH4AIIbo1dh1In4zfR5rQT1TVKq5gjM
+	 2o5+WLKuzpykbcrJ/0NAFvGvuN3sEg1kwyrKeHCzj8zQ4OgEXFq2eyRTZcqjFwEc6sVsv
+	 OckUwjqDbXVWtsQOlid3pGizHDbh9o297lQjE4hvwSdijR8rruhcS837MC/eNfvhQsAJ0
+	 KzxqvvtZ2h6WFeWBU5SCl79CqgVUj8MpSM9faV4U6T92QTEk4EsXc50qsHuxZhtm7jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolcini.it;
-	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=GyevTIGJ;
-	arc=none smtp.remote-ip=217.194.8.81
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernelci.org;
+	spf=pass smtp.mailfrom=kernelci.org;
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=QFNuk6oN;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79146606A325;
-	Thu, 10 Dec 2026 10:52:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79146606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E69E4606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:59:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E69E4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=GyevTIGJ
-Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
-	by mail11.truemail.it (Postfix) with ESMTPA id 19162204BA;
-	Thu, 10 Dec 2026 11:52:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1796899945;
-	bh=ls1Ed54k6fxaW5NxNONe3LRVb776ndCLnr4hR8H2RsI=; h=From:To:Subject;
-	b=GyevTIGJUNz6qEqBV8f/3T9ELnLPhrmNMrfVp25k51/BuR7JdeFKHbNpDBZ2eDhbp
-	 Vm/z5uUzBGipg4mVwpAgo9gXQ+iRMs/Zy2jut3KP2hEBb4pF136+qQVKZGsvU8NcOn
-	 035YK/jJzWWsTY42bB3AM3D5eLelkSuW5aEa/9HHrPb+VoURbL0oylXSNuSpD8tJ2i
-	 ER0KEyDGLnfWCwC+x1SSBd0+2E6nzOC3rYIgLFvRtxCppg484H7nhUngPr/Zp9hlQ6
-	 8sNYZTfzOEr9DzLL/JZfftv7pT6LYxCc9Y+N30/RgD8yc6whFROAsHoVMF/ywcEv7x
-	 q+cTb6iiK2Tgg==
-Date: Thu, 10 Dec 2026 11:52:21 +0100
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Bough Chen <haibo.chen@nxp.com>
-Cc: Francesco Dolcini <francesco@dolcini.it>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Ulf Hansson <ulfh@kernel.org>, Frank Li <frank.li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	"francesco.dolcini@toradex.com" <francesco.dolcini@toradex.com>,
-	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, dl-S32 <S32@nxp.com>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>,
-	Luke Wang <ziniu.wang_1@nxp.com>
-Subject: Re: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
- width validation"
-Message-ID: <20261210105221.GA52368@francesco-nb>
-References: <20261208142201.19467-1-francesco@dolcini.it>
- <AS8PR04MB8820E6C86F3E51D20321F60490552@AS8PR04MB8820.eurprd04.prod.outlook.com>
- <20261209122313.GA73904@francesco-nb>
- <20261209124154.GB73904@francesco-nb>
- <AS8PR04MB882067CF6BCDD5F1E229909690542@AS8PR04MB8820.eurprd04.prod.outlook.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=QFNuk6oN
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3874cf7625cso582923eec.0
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 02:59:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernelci.org; s=google; t=1796900345; x=1797505145; darn=vger.kernel.org;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=r4MoUuT/MzhuoxPRdzK3k8VXPzVHjqeKuMX5sbv59ck=;
+        b=QFNuk6oN+QcwtPjwY5OdqAWCDX2gZ/VrHDpmlSNDRQolUftrYt0lW5aJ4AQIE32BQs
+         UirWhkVKtQT+GotXdL3FeuymaxzAZGqiPQtU8uXSVTW4aA2baks5p1+WWgYZ7Zz0Gv1U
+         dkSwX6WYf61jCWRHqyEh3kOar2joQ1Ji7izwFNhm2C6yYjQWcFL+djheQDqi6Hjb4rgZ
+         gu7JY4qiBa0YhjVzASDB86qdBoBeu1xaSuLwPUjVcwki76DzhK0T/fP55SYgR8IDrHWP
+         FYp01SpUXc1FrrbYCsBbjG1ElZkKznCiMr5dgNNI0G+kERLd5hb6MIBGO7sI2d4d2jIc
+         uHMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796900345; x=1797505145;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r4MoUuT/MzhuoxPRdzK3k8VXPzVHjqeKuMX5sbv59ck=;
+        b=tPwzMEFIMYVAu8361zL6wiGo+LCocfSE78mNPCHSll5azkzl4uarbth4tDjBeEJGp6
+         /213uQmQPW7IpwfJHg/GPsctswSUYclOVPg7SpoVKv77hw76cKP50clqeCz8ucuBl8oU
+         0aJf+QMkpcPr0SYAMtzWnFsmJmCHleLbE9h7W2wnZ+ZYh8doScNURczuHIwet0+yPBNk
+         ZPhNMDJo6A+nFgPRhGCJjG9rDD9ubDcFXlCqJodLINBe6ZzL2stSLBtfsL5Lx45axn70
+         nY/yYpj7OpOU84czrADy36Z/JK5ppEi32mMAo224fxBw0n2rA/IXksg17BK66JFrF+xV
+         r8pw==
+X-Gm-Message-State: AB4q+uH/Xq0M79GlPhvX4UKGmxZ2ImaCV3zwhOwzGc8gPLNgeU+4nFAQ
+	RYHNBpXL42GSbimTD19TUdFgw5somCz0cuOJUUdwaEGkLZ+yeZMQdSD2F7J5dUwugO0yR7aeeoK
+	VU1xl
+X-Gm-Gg: AZFdTZf/163yVhuzLQ53TQexr1bNQnIHavgX3tuz1MMzmPjob5e+XvEtC2S+otTwTTN
+	dDnINFKP6pADI+sVpPEMddhuEM9sVMg0/jSVf0CdyihIRIUqYLPSf6p9oBKnZf9Rw8nkkglihIJ
+	U3+tG8Jqy2PxCgh/oPLLzNaoNOM2WofglzcuWbswcy5yqJDiiSn8PR/jLRCMnLqfxN9LUnZkGrz
+	m7nW8L1P1uJJOFkhBzw8vPmBa0HACHhpUl+jG5MG95wLqpr/2OUKKnV+EXnwUGKG1FpjsSICn9U
+	YKkgjp0nH2XyCw7A5F46yJwvqRB0VlUuvUKgHLIA8Vm+Wovfg9z1anmPBxjY1B64Aevhz3RCkoz
+	BglxydctJuuOHh5nBZQDnEkU7biU3FIwGuYqpFMyPjFYd0kAgwPhuVblj+ClsaJU/61MD7bx4eO
+	8vyXW08K9FryzIkGt6tpPqir8M4os4UhwA9rERZy5KpTE6w6P55R9Nm3W8XL9AVkZGkM0FBxljy
+	Yuc/2fhFRL8TIIrppp6APWwIY50wXV2bx3ifERlycIMl6f+1UkLZvxRaB+KWVByWBLuYv5cNZSJ
+	uh1tNslqcfZUTvQxC0Nt9v2lZBjHj27zjc/TNRLqEo8=
+X-Received: by 2002:a05:7300:fc18:b0:387:13e7:d0bf with SMTP id 5a478bee46e88-389bc54e97cmr4799636eec.12.1796900344816;
+        Thu, 10 Dec 2026 02:59:04 -0800 (PST)
+Received: from 87d7d9e895fb ([20.38.40.137])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc17c7sm21469024eec.22.2026.12.10.02.59.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 02:59:04 -0800 (PST)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,30 +89,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <AS8PR04MB882067CF6BCDD5F1E229909690542@AS8PR04MB8820.eurprd04.prod.outlook.com>
+Content-Transfer-Encoding: 7bit
+Subject: [REGRESSION] stable-rc/linux-6.6.y: (build)variable has incomplete
+ type
+ 'struct cb_notify_lock_args' in fs/nfs...
+From: KernelCI bot <bot@kernelci.org>
+To: kernelci-results@groups.io
+Cc: stable@vger.kernel.org
+Reply-To: kernelci@lists.linux.dev
+Date: Thu, 10 Dec 2026 10:59:04 -0000
+Message-ID: <179690034380.31678.10450974684117625986@kernelci.org>
 
-On Thu, Dec 10, 2026 at 09:11:31AM +0000, Bough Chen wrote:
-> > On Wed, Dec 09, 2026 at 01:23:13PM +0100, Francesco Dolcini wrote:
-> > > On Wed, Dec 09, 2026 at 03:34:33AM +0000, Bough Chen wrote:
-> > > I disagree with you.
-> >
-> > To add some context, this exact warning on this exact driver was already fixed
-> > twice, both times with Fixes and Cc stable:
-> >
-> >   1ed5c3b22fc7 ("mmc: sdhci-esdhc-imx: Propagate ESDHC_FLAG_HS400* only
-> > on 8bit bus")
-> >   81dce1490e28 ("mmc: sdhci-esdhc-imx: make "no-mmc-hs400" works")
-> >
-> > Some previous comments on the topic from Ulf [2]
-> 
-> How about change the dev_warn() to dev_info() in mmc_validate_host_caps()?
-> This will also benefit other drivers using mmc_validate_host_caps().
+Cc from: regression/stable-rc.yaml
 
-This is an option. Ulf is in copy and can comment. I already linked the
-old discussion on this exact same topic [1]
+New build issue found on stable-rc/linux-6.6.y:
 
-Francesco
+---
+variable has incomplete type 'struct cb_notify_lock_args' in fs/nfs/nfs4proc.o (fs/nfs/nfs4proc.c) [logspec:kbuild,kbuild.compiler.error]
+---
 
-[1] https://lore.kernel.org/all/CAPDyKFpYDSS04bbWC4AKv-O+tEwdeqWNWrENGo-j2nWOcaQWzw@mail.gmail.com/
+Log excerpt:
+=====================================================
+/tmp/kci/linux/fs/nfs/nfs4proc.c:7110:30: error: variable has incomplete type 'struct cb_notify_lock_args'
+ 7110 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
+      |                                            ^
+/tmp/kci/linux/fs/nfs/nfs4proc.c:7110:10: note: forward declaration of 'struct cb_notify_lock_args'
+ 7110 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
+      |                        ^
+/tmp/kci/linux/fs/nfs/nfs4proc.c:7114:19: error: no member named 'cl_lock_waitq' in 'struct nfs_client'
+ 7114 |                 __wake_up(&clp->cl_lock_waitq, TASK_NORMAL, 0, &cbnl);
+      |                            ~~~  ^
+2 errors generated.
+
+=====================================================
+
+When fixing this issue, please attribute this report according to the
+patch submission rules:
+
+Reported-by: kernelci.org bot <bot@kernelci.org>
+
+For complete logs and details about the environment used, see the issue
+on the KernelCI dashboard:
+
+- dashboard: https://d.kernelci.org/i/maestro:609950c07f0fe293e41c0e1994e88ed9879290df
+- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+- commit HEAD:  baa25dd74d71ce28c19ed211b0d337ff947b3d85
+
+# Builds where the incident occurred:
+
+## x86_64_defconfig on (x86_64):
+- compiler: clang-21
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b1a82c71849c4b872e66c39
+
+#kernelci issue maestro:609950c07f0fe293e41c0e1994e88ed9879290df
+
+--
+This is an experimental report format. Please send feedback in!
+Talk to us at kernelci@lists.linux.dev
+
+Made with love by the KernelCI team - https://kernelci.org
