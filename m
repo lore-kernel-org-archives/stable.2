@@ -1,88 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796908371;
-	b=wF/wwv53A5VIPd2kuqFIuSZmU289Rg69PZ+FOtORVjfMc9x+KzBL/XbVToFYAXQ2qHT/
-	 f81NeqoXiENQSIskncnTajVDb9oQ/NGKhTEen13QCR0KHjLXR55m3H45shQOQYEbKkw+l
-	 AqhSog47/Ch9k9SBPf/ck/03kifp12HrM696mC4JcTz2B2ttVcoHLFiVh814OO85jB2th
-	 ibKYJiatO632fSKvkqlzLeK4dpF8rgEqjOfn9xA5HazmyrRafIgHpJUR3i78AnlPgWWAF
-	 M8bNkvwH56e8eOxNM17c6o512FSGHMPV+Mp+pMSNNvUQrUt8GIhNcmcsvQvkikdS6Dw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908371;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=9/q70IRlBkmrMhaEo3UWB0yRwno0JoVuvWZBR+E+UYQ=;
-	b=DBfGGpGY4x/Ao5nSRaA0QFIxf2p1rZiv/Oc8kkUMwWWgLacmSO1ZU9lOxL26Blto7VGi
-	 CrsmZOmBj4J2nrNhfos0BV8+sR8xFtm+RoR+NOiaVvqJ2L70yOFeoOLYPhujPmiQtqI0m
-	 8kB/613PsspD3LI3D8LxR07oUY6McYQlRlGion4EFjWu+G3oIwLwQ7AdRyUdIy3B75CA/
-	 04BOCkicAjG8fA5wRZHr3SAjW7tcRiVYGqy6atuuPq25mVkFcRA2XSc5NWoOwTd6Y8jNC
-	 ruO/gr0OS84CyZRkEutJiHwRMt7cyzvPDkEl9mz7eYooz9OiXewwSh/Tol8ybRdOrww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="FK/QcX4B";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796908377;
+	b=xoeAhkXeMsLs+Whw29YOR+zjkiCKg4Y14onNviCwzqn/DdO4QM0dsIm6ZAZ2jdQwIw2q
+	 QdF/2xeB414fxHxVWwFQJqf62Jnj/3Wy+YUROSqGlvYOFuNsMV85xDOkBB8ZDcO3HXlRb
+	 xU4EsosfbLATW2YWAd7P4NRsZJ5OaNydCllV6cIR49Cm4YLGI2WJoEKtsqlJX2gqKa6Ds
+	 LTT7Ja+vM9tApx8L4Wu7GvHYUS5nzWRgVkpRnrC6kNg/kdHTgkL1XefDrTTnlT+5V0JPg
+	 VrWqylq3R9ch1uXWfJCxLk74+CMAsLeTKKvw4SfswD85YRF0mC3eYspQYL4Igh+d5/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908377;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=eEzWlRGkz4L8QAx4/WVUC271acGsAnx3Ki+HyPU4XfE=;
+	b=zywTJ+2HtrhDvCHWthnZG2oQHpeibaQbrfZcXg/mTwdu9In91MhSLYsE5Pcq9Ao5bc6Z
+	 jPaP8J5oIubrMi92soy0lSUUzELQV46LAB1+ZSx+vK+IABGkEmDOM7ZR0QshvIwiBstfC
+	 4j6uTJEZXHmfgkbfb11zs92jOeRLFuHkFXVYQ3XNNSv1CAiNrpaHSSF82c/VswzgApIzN
+	 IOpSiy3HBYa/1u77wXd+XqURZuF9V3TCGqvEHhwXFjtX55lJ0AsuvmzQaedl5XcrPu0cQ
+	 VJN775rRE12OEPJ1caB+T93aU9aQ97AsqryEzVPLSup/j/C8rlQy48HWT/J/ZbbqKUA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtRCuEIn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7749606A334;
-	Thu, 10 Dec 2026 13:12:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7749606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8A95606A31A;
+	Thu, 10 Dec 2026 13:12:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FK/QcX4B
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id A5860205C6E;
-	Thu, 10 Dec 2026 14:12:47 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796908367;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9/q70IRlBkmrMhaEo3UWB0yRwno0JoVuvWZBR+E+UYQ=;
-	b=FK/QcX4BhAtCMtiJ5HQtm8PSKWs1yQM2X/zWhMctYV3xtfiEMyfyi5zUun12wTqt476ZFB
-	imLisStM+YQGrQsliXccEL7Q50ZtnpOs+oxj7SsdgtFs7E7isYFXSQ6mMDgAyMVouuwDCr
-	bquF48C+fgyI0KUiwnjQBC+PsdB/t6oMfWIoU5lwMz4dJXCnOEgr4Lz58wXOx7hLLlQou1
-	hxfGHTQx2LuEAuRbamQ85kGx1ZuGyA4LTfx/ZJ9TKDYTRx+5uCGJWss5fiXEaFMDzihuEC
-	uSs1IqWtzp7v3ftHyWncG6FxB5j4IXh/9qrdHsp2/XgfzjDRMWzN6Y3bXBICPA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796908367;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9/q70IRlBkmrMhaEo3UWB0yRwno0JoVuvWZBR+E+UYQ=;
-	b=OB4+0E7WyxPPa1I6uczVM1qDylbpIhQ8BmkJDKJw+s2lYJ/7PL2N781aKLxrUcUhKtuSMg
-	CRVUaVKRMld4MvxtTxlpUmNx41sXa7HSFDOI2mRKCOimJnsqUrXetJDmCBHqj3+VRmXOBx
-	lzNg3sKPsqND9bUnaaO0P5/uCU6yhBaxRP9xcHOp/qQ0YImvVseisNSlv4LyrZECDPhHss
-	A9V3z8v+QgYwM+WCu+q7VEeZDFqNGn3Xsz6y9RAO/SNCD7fillnZVE8sw0HuAORHfq/7Oe
-	eiJjXi7j6jRst8jNAbGmTjII7WnJ5Uch1I7UiVedXKWuB69nmEMhHCtVS80cxQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796908367; a=rsa-sha256;
-	cv=none;
-	b=AqgAKkGrI6JDiAPGM+kbsL/V6DXr/QWjfPpewwrnoeagDSEjV2vQYaIF9SgS1FOBkrpqC5
-	T23joSVnLWt8ikDDr5iYAolrGXZ02uNNis2n5lAefKSIVgKBGoSSosZdwu/fqfrPxrqD9V
-	uztPx1II/+Oz0rwEdngl+9bwTnlfS9NLQxFH1KpWyP82augPVmt2yEN4VOaoZVt9C0MopI
-	0HqSjU+jrExHsCI4rwHtVN+YFEBMoIF6nkY6s3zLxxmgPZUMbxDRowrpyTskMU8MiNQ9SR
-	0WO6Fi1YaT1Qg6F2MW+KB4wkXfcpzOABOlpENE4MaKadabk6tEULo7FrtuCNNw==
-Message-ID: <23f9b006bb01af85903268446b69fd0bf6d554a7.camel@pengutronix.de>
-Subject: Re: [PATCH] media: coda: remove debugfs entry on coda_open() failure
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Manuel Traut <manuel.traut@mt.com>, linux-kernel@vger.kernel.org
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, Kamil Debski	
- <k.debski@samsung.com>, linux-media@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 10 Dec 2026 14:12:47 +0100
-In-Reply-To: <20261210121252.1434599-1-manuel.traut@mt.com>
-References: <20261210121252.1434599-1-manuel.traut@mt.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtRCuEIn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 605641F00A06;
+	Thu, 10 Dec 2026 13:12:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796908377;
+	bh=eEzWlRGkz4L8QAx4/WVUC271acGsAnx3Ki+HyPU4XfE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LtRCuEInW4PXLHhoAEeKZudkh/flUHyEAEnRdS+xruT/fPVQBrHpOTT1KoqLKwhqj
+	 kkLg4Z6j8j7iULo4wC2aroYTZ6BjKjIsjN2sdiHX7fCzFKkAVahQjoYX5A1U6Pw8TC
+	 WEPjwqdYGtaY4XoZqbjbyH++6KGYlZGC39Mvje7yeKee3yIG8NSWDl3G8oskYrm8up
+	 UdVQaykt2kNCc6VQb4xTZ/FmGuzil+okWuicbiHUkRKfBPTLn4jeSKaTvZ5Lco8/OI
+	 tAy7CpkBGR+rlLFFJtV1hK50xmRxAawb524MUky5PpTN/sZruBGEeA5MbLusXQzxKV
+	 RdrcGhAa3eByw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	James Bottomley <James.Bottomley@suse.de>,
+	Douglas Gilbert <dgilbert@interlog.com>,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 04/12] scsi: scsi_debug: Bound LBA in map_state() to backing store size
+Date: Thu, 10 Dec 2026 13:11:13 +0000
+Message-ID: <20261210131226.2354828-5-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210131226.2354828-1-lee@kernel.org>
+References: <20261210131226.2354828-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,28 +63,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Do, 2026-12-10 at 13:12 +0100, Manuel Traut wrote:
-> coda_open() creates a per-context debugfs directory right after
-> allocating the context index, but the error paths that jump to
-> err_pm_get only free the context and never remove that directory.
-> coda_release() does remove it, but release is only reached when open
-> succeeds, so every failed open leaks the dentry, its inode, and the
-> debugfs mount reference taken by debugfs_create_dir().
->=20
-> The leaked directory also keeps the "contextN" name occupied. Since the
-> index is returned to the ida, a later open can be assigned the same
-> index, and debugfs_create_dir() then fails with -EEXIST. That context
-> ends up without a debugfs directory for its whole lifetime, so its
-> auxiliary buffers are no longer exported.
->=20
-> Remove the directory in the error path, in reverse order of creation.
->=20
-> Fixes: f61c0b148cb4 ("[media] coda: export auxiliary buffers via debugfs"=
-)
-> Signed-off-by: Manuel Traut <manuel.traut@mt.com>
+When virtual_gb is configured, sdebug_capacity exceeds
+sdebug_store_sectors while sip->map_storep is sized only for
+sdebug_store_sectors.  Unlike map_region() and unmap_region(),
+map_state() does not check whether lba falls within the backing store,
+so GET LBA STATUS commands targeting lba >= sdebug_store_sectors read
+past the end of sip->map_storep and underflow *num = end - lba.
 
-Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
+Report LBAs at or beyond sdebug_store_sectors as unmapped and clamp the
+returned block count to the remaining virtual capacity.
 
-regards
-Philipp
+Fixes: 44d9269481bb ("[SCSI] scsi_debug: Thin provisioning support")
+Closes: https://sashiko.dev/#/bug/linux-be69a5e8-c8ca-4d89-b06c-a23fccc84744
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/scsi/scsi_debug.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
+index c509b97b25b5..3336f80d0603 100644
+--- a/drivers/scsi/scsi_debug.c
++++ b/drivers/scsi/scsi_debug.c
+@@ -4954,6 +4954,14 @@ static unsigned int map_state(struct sdeb_store_info *sip, sector_t lba,
+ 	unsigned long index;
+ 	unsigned long next;
+ 
++	if (lba >= sdebug_store_sectors) {
++		sector_t capacity = READ_ONCE(sdebug_capacity);
++
++		*num = (capacity > lba) ?
++			min_t(sector_t, capacity - lba, U32_MAX) : 0;
++		return 0;
++	}
++
+ 	index = lba_to_map_index(lba);
+ 	mapped = test_bit(index, sip->map_storep);
+ 
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
