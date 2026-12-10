@@ -1,60 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889195;
-	b=3EEyRbx1MLKOR5+/UlqNWw4Cwjb/z9KtCPJnMDnZho4yoEQJkWepF+Sdp9ZN0Ir8J0Ee
-	 CmRWG3S9BUSvk9OVtgs/NUaqWAVhXYUsrytjo+HUmDznpgI1h9R5Q8cqw15GjANUZnc6o
-	 qPDtOrmr2jaZYihSjyoF8UOEec7sG8WUA3Jo2Hvd/f3i4MouMGDyNc2MifLoC2OcSO9q+
-	 u6uR1i98lIujxRdRz79gq9sOnUpvHYruPk7A5XRutaIIQNexUW88iesjC6UPkYelDwBHJ
-	 BSoQJKQy5vob1RatC3RMKGztRb8AVa/yXjVTHIhBgg09Bd4lUUw0YvfCmNmifj8hRVA==
+	t=1796889600;
+	b=GT+SUadT9PY3nesO0HQPaDOlUuz0m+aRqlr7Mht6iTOo3naiFQuKrmGJXkQ1o8703smU
+	 bXJFpu1BOu5tqV3ch9T6xIhxOtlVJVV2Y988UPx1V9DzwIAQIwBnc+ASCZZFhdxoFLiNk
+	 wW2MzauuxTjqc10oABZxp9BgtMd0xPapvW28ZWaBtAqTrEW77pTTzHAekbUZxsXdO8Oua
+	 TJfr6SlGEdstGPlhPCsM9Nhuveo9MY/4HcbI6OYr2qC0bQU5zTVosaQ0RbIJ6U8wEpZF5
+	 Kc/hHg48emS0CJpJTWm61F1yj2eugRZ+YMeJhUZshs0FTQg4GtZkwPUhKZaz/dLxlhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889195;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=1+6ZrcFvcRcDI3Kqwfp6o91bUAVBBZacOuaQnW5uQWE=;
-	b=qCJHYJLCvT0GPPj9TJaysoJcWBR7iv5eXaUnyGodZ/Y2nGkGro8jK5bODCp4rKX0SmN0
-	 C/VBULg1BJJmM1OJA9/Vt+A1Agi+6Ex+Sx7HcXKKmV8OM5pKH2Sowgawg5W8nUkya4edu
-	 drPn96dQHigUBbQDXKCW617Q4I+4gVxdiKvzQdJvyyHAbJyZfOZFCW/luOTpE8k15ALqf
-	 txRCzK4cCHFmwuEU/H+bONHnV3+cHHQ041ciZfsKjYas3gnpTrbaBHxq0+APg+EyIa0Xq
-	 znjZfLeO/PkVCL+77p4gM4nPEXAFlTm40fpeD5WjRd6UI/YOGCbSlHc4kgxtMPaf75g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889600;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lHuXjtnGIwA8Zzr3bT7RPQh03xIe4TvMRJ0gk9Qtcas=;
+	b=mrGHqNGz4up0l8T5wPpTK+g9nzfqBIkAjdg0uOQ2G9Nrfnt0/OcpMu/Ho/p5zW7xIPzg
+	 ZjgqxHt0dgkflvy4HklMuiqcg6ic5DKLClbL6J1d9x6rCGXWPWAvsFzEN1SyggftzBrk3
+	 G6lsyuNmJ36n9HnGaDazWqDyVq9wAGzB7BRA14e69CGEKETT0/rKXq2KCNZApk3zHzkbM
+	 g3Jia66CRuO5jCs0mPqFXNNW0PqQtCTlUVi2Mdo6x7SjmVLa6czyCfD6oE3T7WDLLxybk
+	 G4q6mh+APusZ/lh/HaMW0j0UBswreo7qyrgXKCpCI+cshCE5S+ZopMOK0fMuzLoRKaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmUUuj+P;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=8bytes.org;
+	spf=pass smtp.mailfrom=8bytes.org;
+	arc=none smtp.remote-ip=85.214.250.239
+Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A653C606A31A;
+	Thu, 10 Dec 2026 07:59:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A653C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
+Received: from 8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13DB1606A31A;
-	Thu, 10 Dec 2026 07:53:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmUUuj+P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C7A71F0092B;
-	Thu, 10 Dec 2026 07:53:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796889194;
-	bh=1+6ZrcFvcRcDI3Kqwfp6o91bUAVBBZacOuaQnW5uQWE=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=PmUUuj+PWYHvoQPBDQVSXaqSo9QzGqFwMpj8jMoatdMGyGTP54zU9+nkFdEaSMs34
-	 A8WBhrF3wpH5mD41Fu7kD3a+6Y3zTQPIm1R5WCQrktvEDgNOS25SHGWawW7NzDMsDn
-	 F02OTQbpADrkaSGpq0QF3Uncc8iEp/VFjNJVQS9/9CJXjqTdD4Pi0kU5bjjcWOYWtQ
-	 mu4l/VSTRWQS+KBfdZF3j8DKMh2s36FUNxsJSpJOk092gqGe8GwIquk38WMofNLCJk
-	 RN/eJfuLpbAjXcktp5TQmVgwLlFc4JR4h83xReQYMkk3WCO7IbpLnKBbb3mLApmtDj
-	 ZFTRTGLlch7QA==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Jingoo Han <jingoohan1@gmail.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: Rob Herring <robh@kernel.org>, Igor Velkov <iav@iav.lv>, 
- stable@vger.kernel.org
-In-Reply-To: <20261209130743.619645-1-manivannan.sadhasivam@oss.qualcomm.com>
-References: <20261209130743.619645-1-manivannan.sadhasivam@oss.qualcomm.com>
-Subject: Re: [PATCH] PCI: dwc: Skip suspend if the 'pci->suspended' flag is
- set
-Message-Id: <179688919120.744424.7224645441456161322.b4-ty@b4>
-Date: Thu, 10 Dec 2026 13:23:11 +0530
+	by mail.8bytes.org (Postfix) with ESMTPSA id E598C2462D9;
+	Thu, 10 Dec 2026 08:59:57 +0100 (CET)
+Date: Thu, 10 Dec 2026 08:59:56 +0100
+From: Joerg Roedel <joro@8bytes.org>
+To: Peter Chen <peter.chen@kernel.org>
+Cc: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	Jason Gunthorpe <jgg@nvidia.com>, Kevin Tian <kevin.tian@intel.com>, 
+	Lu Baolu <baolu.lu@linux.intel.com>, Johan Hovold <johan@kernel.org>, 
+	Fenglin Wu <fenglin.wu@oss.qualcomm.com>, Wesley Cheng <wesley.cheng@oss.qualcomm.com>, 
+	Jack Pham <jack.pham@oss.qualcomm.com>, Udipto Goswami <udipto.goswami@oss.qualcomm.com>, 
+	Pratham Pratap <pratham.pratap@oss.qualcomm.com>, Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>, 
+	iommu@lists.linux.dev, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	Peter Chen <peter.chen@oss.qualcomm.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v3] iommu: Hold group references across bus_iommu_probe()
+Message-ID: <axpb8tcnw3jwWr8m@8bytes.org>
+References: <20261130071606.290149-1-peter.chen@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,28 +55,8 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130071606.290149-1-peter.chen@kernel.org>
 
-
-On Wed, 09 Dec 2026 18:37:43 +0530, Manivannan Sadhasivam wrote:
-> 'pci->suspended' flag can still be set when the dw_pcie_suspend_noirq() API
-> gets called. This can happen when dw_pcie_resume_noirq() fails to resume
-> the controller and the host gets suspended again. PM framework will trigger
-> the driver's suspend_noirq() callback even when there is a failure with
-> resume_noirq(). So when dw_pcie_suspend_noirq() gets invoked when the
-> controller resources are not active, then a DBI access can lead to SError.
-> 
-> [...]
-
-Applied, thanks!
-
-[1/1] PCI: dwc: Skip suspend if the 'pci->suspended' flag is set
-      commit: 03cd0b63ec9e8b4e9bfe8178a9c8a467b3431c89
-
-Best regards,
--- 
-மணிவண்ணன் சதாசிவம்
-
-
+Applied, thanks.
