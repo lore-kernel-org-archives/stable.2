@@ -1,93 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921353;
-	b=cNN81zBBcmbXExyft/I5MR3jxjPVjG58kd79jDVQlyHvwoeCvXLERNAeck8zRUpLbPfa
-	 sy7ganq2ip3qRQuFRfXJW/Z05FqSS4pL7WRNwtw4pzqhCE4H0H+3zd+hoF3tH9kMGcEjp
-	 9LpXUER/lJ1jzE7ESkxgpKT1l+mVEqzHb7uDNu8lBVfAWhL27qCEMsfk5uiiQaGxPA5oE
-	 WoqJCv7xvY3akcdxas2w24ooV6e1vL3+IKGJ92M8ppgwh/cNTFHQ3WOZHHkUtntsbTtNn
-	 gVBv+YAX07vNstNHueec+5B6vkqZkloQrbHj0oOBDS2o3jiTBFN1S+8fME+hIoJ/sOg==
+	t=1796921596;
+	b=cX75xJOV/7l4puwQagZ3hxkg7mA6BkYqFiLsDy/jvQhQDSsCq/MYIbmqpvKR89WJwT4a
+	 0h4Bg5HEqlz2ii3Mk3HpcLH3QH3+VO6V6QYakkron/OKogYD+TvzExmOTbLqGRjT8xhgc
+	 IyLezxbirnC+Lxw+aIX6FDIK9xxqLhVlXUkEVkX+hhlf6mUWKVQSIka3db8/qAjJxSrsZ
+	 kpdCtEgPLUQDFhPJnmRxX9GHEMwhsy4EFxbgEynTTSQIxqhCg33q5POWPIqBfhx2Xa2Fo
+	 rtPQvEOO9UILDThCqwlvhHGDSboSSCYAjX0hCG8xZfbL0yTLPXgI21j+x5DqB2jWkgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921353;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TbO9Fp+KsZ/fE7ub9eSTNtkeN3yOYZ5JEc1LT+gJDLk=;
-	b=q5FBZnPZF5MCwKCE9W9u35mpW1OvieuoSHnNJiewoTWpD857WvxU8IdLEXPBNCZyaKIP
-	 GiDemvIuSXWCwtIVRtpqjvzp6sNmTprQ0gh7ovgdDTS7miZDKK2v2Fhm94ZFmyWMHVGrg
-	 gB8Br4jnTKUswcAGfbmw0qhRaOu7e7T3wcH6AIz4N8gH4Bb8zjh51HTrzEP9vPCV+vchO
-	 DVV2w4JAaSjmfIoKB0XpSSWeOwM/uFpsdWU2Q/Q7CeUv78PHgpP6hA1hfhkadpA6UCEdN
-	 GzBzXo4vE+19bHvTVsxEymv7JylZ1OClA39CDeFacQ9PavJS6XTt2NAtJHj/L/qXV6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921596;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=F3HODbdrzRmHYsiYTNnXvf4z0Za5UKpDm8DBG8kZ2Ag=;
+	b=RpmqeCL8bPyfrtrgkLbljK/fh2Y58nePyaFjXyP/txz76fZpA/CBhfwqGhjdkqPGWrlC
+	 RRvgg5au6LCHBODR8Pp9oV1ZoMWD8E9h/hksCdFS9S4zCK0tiVI/0Kf3PLYChedbWBr2O
+	 URa7Pb+ZeyRF3xgYOQRc4Zg7NcGiNpNsaPsgBoY2iH1KGAzM0wljdu81N80KbvLQaBrRw
+	 o1lOcS9oHfsfP37JBgnfl2jFHJkLsNwRK5Y8ZslzJXBsykdfdjbku+zbmOOal5Puwg1WF
+	 PRV3h3wOWah5MYjvQsOAU8ugyEv5qz3RKE7kFcpLLJICdXmfGOcpGVnWl73G494V0nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G+0AXp8S;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n7Ykjt/A";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E378E606A684
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:49:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E378E606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2CD606A335
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:53:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G+0AXp8S
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b5c0d8a835so26877707b3.2
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:49:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796921351; x=1797526151; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TbO9Fp+KsZ/fE7ub9eSTNtkeN3yOYZ5JEc1LT+gJDLk=;
-        b=G+0AXp8SC/QBn4suJPAiB8V+zJOaQN4ThuCUkCFaP6wpCWzupu3ELEoE6vifTVkuZV
-         NG8UQ7tetRhW3IcfYFHw6b3MKASUnAdpu0hBT+ykqcBqQFuQTEWnmGt2GcQJKM/KfIiK
-         80vUJjTIemYA2d9bwy8rARuWM/Y7aPB5XF9I8ZZajlqMsc0NqHwn5iSSZ1pY5JUoL6s9
-         JZG+RaUzOKfousDjIoeVlYpb6QSnkBrIHE9K4ywAy+vz+IYNnoSl7tbn62v/iR9tXKAj
-         5hnUv1mJbmrJpHL1Dhjrwb8oX4JtCsQvY1QzHFNw2S+B9hhY0iPxhsYKmwwfsb2b1/Mf
-         cbtg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796921351; x=1797526151;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TbO9Fp+KsZ/fE7ub9eSTNtkeN3yOYZ5JEc1LT+gJDLk=;
-        b=g2tzRjynD7cCQY4/Osn6Xe4pgXSpkLJv0iisM6xq6s410dmqQ4eKAMLN6S4cPpV3wh
-         tQc3Jwa3mxuWzG8SF9PNAnGIfFgjUVAxjb+Dsy4sAGcvZ8+LTn0xoXDJFNuJMp+sIp4w
-         sh19vdRSwQlSPwjNPCRs2Tab5C0/haX6lyUHqVMRchGTiYTlYtVqpR5z9P7beCpp0aao
-         cRLvbKGv5EM/csBNyQEzRTtzGk4qO6Bum8i3+7P7FwSXIhHixL5ba0OLCtcWm35YtNiy
-         8OQva3YLJYhlAH2bVrgHQuKjM2rpqAcFn7YjnElVcbhqFp2zGAui4ZhZ4r+6YprjFTUZ
-         26Dw==
-X-Forwarded-Encrypted: i=1; AL+hErFSRSNbpaHOvsNtD7BA9FGJt6bvq+PYIhq1d3RPSSXM9DtYpmO4cg4Agro9X3GeGWIMBjrB+Ng=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/aqRcsW3SEV5EiHADTJZr09zUiaBlQmDc7eX4azg2Yp3OHW2MD
-	yzvB6MdqmGaOlrxXCaGWGWpHoes/uaBetajqRCVeT6BbNjIhFOCIHuZN
-X-Gm-Gg: AZFdTZfCy92F9qvLPBrdv/xyY/+1/g+ql5bgNqs/MibrzKxpodLnIW44ezrGpcwJPze
-	oAX835EQB0y84rKgBj0+3qJ6yOv/I8BrzOPq6ye/LjrgDuEaYbBJL9f2cBaeTddHWzt24ot23YB
-	Pi+nJHDdz9zJgx7b1UNjq67A+AaU1DwGAB+hk3CL0VcLyJQgDzQPASEeV+CjvhMijLRtw9/boNK
-	oCtQVbfFpcuVK09a6Op5+duMkOiV49f6etW4gpHUhq+XiXy47ImKEpBbsjNpQ2XZtvCEYA8rwDs
-	tbFvbTrlOfrCwyG/yFHp4qvK+7Sz6cYN5LQqhJUHud0lTzCeA4p9MoCOh43/bWw12DOVm4zOaXa
-	gKJLqAAfNFRpZaffsZqUpE5DYI4KodEC4+11tsgTw6Key+f5yYMnmmtWyn9rnNk5kPw/jZx/apB
-	SFHAenlo33w+toXoSmNHJcMDGkzu45o+uc+fuWgS+cfVGOitySGcVJjfPfgPbmpzgWM9WKptd7+
-	M9cJ7VBepHGCPflWJ+QPJI8eKzgd3miTl9dFnYJXC8YhLI3Ttyf7te8sMhT0O/p81Hp2cSOluKR
-	sdKOL3WOb4xUNVWmaDG/tmRYOMePXZAbNmpayYI=
-X-Received: by 2002:a05:690e:4086:b0:67a:4c43:3bab with SMTP id 956f58d0204a3-6802db3ecb3mr3638330d50.60.1796921350625;
-        Thu, 10 Dec 2026 08:49:10 -0800 (PST)
-Received: from archlinux ([186.121.34.179])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802caf4b11sm3107231d50.17.2026.12.10.08.49.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:49:10 -0800 (PST)
-From: Simon Gomez Arango <simongomezarango123@gmail.com>
-To: linux-bluetooth@vger.kernel.org,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Kiran K <kiran.k@intel.com>,
-	Simon Gomez Arango <simongomezarango123@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] Bluetooth: btusb: Set HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN for Intel 3168
-Date: Thu, 10 Dec 2026 11:49:06 -0500
-Message-ID: <20261210164906.11827-1-simongomezarango123@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n7Ykjt/A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8270D1F0092B;
+	Thu, 10 Dec 2026 16:53:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796921596;
+	bh=F3HODbdrzRmHYsiYTNnXvf4z0Za5UKpDm8DBG8kZ2Ag=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=n7Ykjt/Ajhf5c7POqEglchQrSoLI5IzXjUGKcm8ukLI/jp1my6lDyO1hpFkKgPyFE
+	 exOqO6sPlDDFzZ+LVrO0q+jZhOqX/ZaxbY7mxdT8pQnArbo0jFPOZR2PYCCUEuRnub
+	 VCbHXhe5uKFqJR2+mpqA/nAexbe+iwH/PWX4i9mBf0ZURYB3soCgz/6PpBgIOBVQi2
+	 vl7+gMgwTNo5mqoc/HThKrTjH11Pu6slV8WyOhfRN1DMVG2HwA2OPIm+VT0w0AAxcO
+	 /4ufWYPNnleOh14HF3xFy4HgNDR28Bwb+kDzQF0tq+RvoJXCpn92jf8gIJmSg5qYOz
+	 eN+s56KL8hQHw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Nhat Tran <nhat.tranminhk2@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] watchdog: core: Don't report time left for a stopped watchdog
+Date: Thu, 10 Dec 2026 11:53:14 -0500
+Message-ID: <20261210165241.3879601-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121014-situation-jet-d3e7@gregkh>
+References: <2026121014-situation-jet-d3e7@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,98 +61,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Intel Wireless-AC 3168 (8087:0aa7, Legacy ROM 2.x revision 5.0
-build 25 week 20 2015) advertises HCI_Enhanced_Setup_Synchronous_Connection
-in its supported commands, but rejects every invocation with "Invalid HCI
-Command Parameters" (0x12). This happens for both CVSD and transparent
-(mSBC) air modes, so no SCO/eSCO link can be established and HSP/HFP
-headset microphones are unusable. Userspace (PipeWire) sees EINVAL on
-the SCO socket:
+From: Nhat Tran <nhat.tranminhk2@gmail.com>
 
-  < HCI Command: Enhanced Setup Synch.. (0x01|0x003d) plen 59
-          Handle: 256
-          Transmit bandwidth: 8000
-          Receive bandwidth: 8000
-          Transmit Coding Format:
-            Codec: CVSD (0x02)
-          ...
-          Input Data Path: HCI
-          Output Data Path: HCI
-          Input Transport Unit Size: 0
-          Output Transport Unit Size: 0
-          Max latency: 10
-          Packet type: 0x0380
-          Retransmission effort: Optimize for power consumption (0x01)
-  > HCI Event: Command Status (0x0f) plen 4
-        Enhanced Setup Synchronous Connection (0x01|0x003d) ncmd 1
-          Status: Invalid HCI Command Parameters (0x12)
+[ Upstream commit 7ad760b1be330ae39e67fa0f405bb6518f82c861 ]
 
-The same failure occurs with the transparent coding format used for
-mSBC. The transport unit sizes are already 0 here, so commit
-3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for
-HCI data path") does not help this controller.
+watchdog_get_timeleft() calls the driver's ->get_timeleft() regardless
+of whether the watchdog is running. It is reachable through the sysfs
+timeleft attribute, which is world readable with CONFIG_WATCHDOG_SYSFS=y,
+and through WDIOC_GETTIMELEFT, also after the watchdog was stopped with
+WDIOS_DISABLECARD while the device is still open.
 
-The same headset works with this adapter on Windows, and with the legacy
-HCI_Setup_Synchronous_Connection command on Linux. Set
-HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN for this device, as is already
-done for QCA and MediaTek controllers, so the core falls back to the
-legacy command.
+Drivers may not be able to access the hardware while the watchdog is
+stopped. omap_wdt only holds a runtime PM reference while the watchdog
+is running, so on a BeagleBone Black (AM335x) reading the counter of a
+stopped watchdog triggers an external abort. Any unprivileged user can
+hit it through sysfs:
 
-Tested on 6.18.67 with a Soundcore Life Q30 headset: with the quirk
-set, both the CVSD and mSBC HFP profiles establish SCO and capture audio
-from the headset microphone.
+  $ cat /sys/class/watchdog/watchdog0/timeleft
+  Unhandled fault: external abort on non-linefetch (0x1028) at 0xf9e35028
+  Internal error: : 1028 [#1] SMP ARM
+  PC is at omap_wdt_get_timeleft+0x4/0x14
+  LR is at watchdog_get_timeleft+0x24/0x130
+  Call trace:
+   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
+   watchdog_get_timeleft from timeleft_show+0x3c/0x80
+   timeleft_show from dev_attr_show+0x18/0x4c
+   dev_attr_show from sysfs_kf_seq_show+0xa0/0x138
+   ...
 
-The failure was diagnosed (btmon trace above) and this patch drafted with
-the help of an AI coding assistant (Claude, claude-opus-5-5). I reviewed
-the change and tested the result on my hardware.
+and the same happens with WDIOS_DISABLECARD followed by
+WDIOC_GETTIMELEFT on the open device, once the module has idled:
 
-Fixes: b2af264ad3af ("Bluetooth: Add support for HCI_Enhanced_Setup_Synchronous_Connection command")
+  Call trace:
+   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
+   watchdog_get_timeleft from watchdog_ioctl+0x494/0x668
+   watchdog_ioctl from sys_ioctl+0x128/0xbcc
+   sys_ioctl from ret_fast_syscall+0x0/0x54
+
+If the ioctl comes before the module has idled, the read succeeds but
+reports 59 seconds left for a watchdog that is stopped.
+
+A stopped watchdog will not reboot the system, so report 0 time left
+when neither WDOG_ACTIVE nor WDOG_HW_RUNNING is set, without calling
+into the driver. This matches the software fallback for drivers without
+->get_timeleft(), which already decays to 0 once the watchdog is no
+longer pinged.
+
+Tested on a BeagleBone Black: with the watchdog stopped, both the sysfs
+attribute and WDIOC_GETTIMELEFT after WDIOS_DISABLECARD return 0; with
+the watchdog started through /dev/watchdog0, timeleft counts down as
+before (59, then 56 three seconds later).
+
+Fixes: 452fafed839e ("watchdog: omap_wdt: implement get_timeleft")
 Cc: stable@vger.kernel.org
-Signed-off-by: Simon Gomez Arango <simongomezarango123@gmail.com>
+Suggested-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
+Link: https://patch.msgid.link/20261121052950.287506-1-nhat.tranminhk2@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+[ sashal: Changed the bare return in watchdog_get_timeleft() to return 0 because the helper still returns an integer status. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+ drivers/watchdog/watchdog_dev.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Notes:
-    Testing note: the identical quirk was tested as an out-of-tree btusb build on
-    6.18.67 (Arch linux-lts), where it fixes SCO for both CVSD and mSBC. This
-    exact patch against bluetooth-next has not been build-tested locally; it
-    only touches the Intel quirks table and probe flags in btusb_main.c.
-
- drivers/bluetooth/btusb_main.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index c18844e..1747ee3 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -70,6 +70,7 @@ static struct usb_driver btusb_driver;
- #define BTUSB_INTEL_NO_WBS_SUPPORT	BIT(26)
- #define BTUSB_ACTIONS_SEMI		BIT(27)
- #define BTUSB_BARROT			BIT(28)
-+#define BTUSB_INTEL_BROKEN_ENH_SCO	BIT(29)
- #define BTUSB_QUALCOMM			BIT(30)
+diff --git a/drivers/watchdog/watchdog_dev.c b/drivers/watchdog/watchdog_dev.c
+index 8369fd94fc1a6..91103cedda6b5 100644
+--- a/drivers/watchdog/watchdog_dev.c
++++ b/drivers/watchdog/watchdog_dev.c
+@@ -432,6 +432,9 @@ static int watchdog_get_timeleft(struct watchdog_device *wdd,
+ {
+ 	*timeleft = 0;
  
- static const struct usb_device_id btusb_table[] = {
-@@ -530,7 +531,8 @@ static const struct usb_device_id quirks_table[] = {
- 						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED },
- 	{ USB_DEVICE(0x8087, 0x0a2b), .driver_info = BTUSB_INTEL_COMBINED },
- 	{ USB_DEVICE(0x8087, 0x0aa7), .driver_info = BTUSB_INTEL_COMBINED |
--						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED },
-+						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED |
-+						     BTUSB_INTEL_BROKEN_ENH_SCO },
- 	{ USB_DEVICE(0x8087, 0x0aaa), .driver_info = BTUSB_INTEL_COMBINED },
- 
- 	/* Other Intel Bluetooth devices */
-@@ -4628,6 +4630,10 @@ static int btusb_probe(struct usb_interface *intf,
- 
- 		if (id->driver_info & BTUSB_INTEL_BROKEN_SHUTDOWN_LED)
- 			btintel_set_flag(hdev, INTEL_BROKEN_SHUTDOWN_LED);
++	if (!watchdog_active(wdd) && !watchdog_hw_running(wdd))
++		return 0;
 +
-+		if (id->driver_info & BTUSB_INTEL_BROKEN_ENH_SCO)
-+			hci_set_quirk(hdev,
-+				      HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN);
- 	}
+ 	if (!wdd->ops->get_timeleft)
+ 		return -EOPNOTSUPP;
  
- 	if (id->driver_info & BTUSB_MARVELL)
 -- 
-2.56.1
+2.53.0
 
