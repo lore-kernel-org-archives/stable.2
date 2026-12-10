@@ -1,99 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796901823;
-	b=GV6tqYoORW6VMrX4HaaPZPCcB93wi5qRRZFMCCKijKryMfD1CdnTA8/U+VdRTLebM0rG
-	 PN+E2j93Gfq9mbfRgPPNwc8zPQ6RBfqGxpW06TqW1bIaxSHz+UAghfx9wWfTG1UmJyetC
-	 SFBlsLRUw71LgvLdHGgCSNl2/oqxi0DgK2ScFG3KRcq6LmPcixayydqWrRVqjQRpPB30P
-	 37fTpxCMiPfJCd1prv6D1gR5WaKV1gutPxOHc9APU1pTXsN/5GPj6bVBf7bS4SsO6emkS
-	 1SU6+KS9lV/8lQXlkQ9XH0PpYGSFkh38T2iaJQOTJQXza1rZkH1ResEReLqEazCzPGg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901823;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=wjx2NhL31uLxuKRI5KG6ksFkbrBiTCgLh3yc324aHFI=;
-	b=KB1PnUvSbyyhmu5buJph4mLUQ8+ZN8vlWoHS7KC9M6F7FEMFzHAbzWhZIDJxdrbQT9kK
-	 iOoo0i3Wr4xngnCQ1C7E9qOtFqwCCf5AL6E8khwzjUALnebmGwz2BemQXgvTUKhf7E/ot
-	 QnWZeu31UpCpGxZJrMRNKgne7zUxidX6joaRJL7uaqe+l4Lj+/mU5PHPPJ4DU3blnXQF2
-	 3+a2W5LHfepMGpkpB3CstQaTsEUrfwLZCIjSJrYE2zveVc/CvKWAozSVgaIC5j7S0ZVo8
-	 lbV4+DAkRyz10mkUoIhRgBAxFE9TmEK77ISXuRBOjR58ZKfs1+xg8SDWkl3GVdxN4iw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudlinux.com;
-	spf=pass smtp.mailfrom=cloudlinux.com;
-	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=cEtdgCIe;
-	arc=fail smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.155
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796901840;
+	b=DJEZ2OjimyHsgbF3zmnECLtxW/ewtOFFGKNqP5YPflbqcASUAVKJe6E6wVOT6FtWipti
+	 ynSE6LIOYiQE99wtPhPaUM9pcyTyZ2VZyJTywGiWgiw1PI58vS7VclVX++aZGFZZKyIgk
+	 tS/MlL3TCnVxScekQHLKdj9/WEwPxgk28M7ZFmsMq15P+/SVTz+V9TfaPF+hKezJ9nHAA
+	 sXxuL/zYoE5xgpq/ldOI3Zp+76g8sjH7qEhsqdDZOeggJ18elB750ngjhS0NCEarPtzMB
+	 7QHuFRxNmXPtGGyVqVKVfv4Mm+emMQ7Ve/aTxizE2L6LxyrLpqj8ipHYHVv3VCMPZxQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901840;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=pVAJXmaPmtJ8TetSM1KNp1Q4nfSQ3Lv4UKjg3u/3Owo=;
+	b=smdpu/B00Cy8WsRu0WXC4smdOx9y36XQcFU9ikMIIw6fhfcIqHsJT5/ud12uAmL5df0r
+	 H7UO2wEdqqE+yO38jTGoN1CHCLv3OZy1zIdGuBde1t5b95y3TItrz8A3LyZoy5uQL/tS4
+	 w89keZwwCH0IrW9j/Tch8prH6fh9Ba5wmgT7cAmvePLEze4FQMGW8Nqh3NzFc3/j0d3ry
+	 WsYLcAsBWwQufA1NIWF0j+O3FczLc2/mZQXb00HupTJLjCJTY3AsHrqOLRT61MKJDr6FN
+	 j2MykeWKV0CPIOb5Tj/CJNWRv0oRboSlhVg+kiBAunoqtLDPIpJzeOTRsj+o3iHA8Qw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xeOdaJMk;
+	arc=none smtp.remote-ip=203.205.221.155
+Received: from out203-205-221-155.mail.qq.com (out203-205-221-155.mail.qq.com [203.205.221.155])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A96CC606A69F
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 11:23:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A96CC606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C174B606A32F;
+	Thu, 10 Dec 2026 11:23:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C174B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=cEtdgCIe
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c516a574bffso309562766b.3
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 03:23:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796901821; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pxxjnXeiODZPCoc6KB4QpZWHRjmnubuzDMW2U5v2TKmZh1w9Nnuf9IVSmqDdopNxfx
-         TNTDbEiiOGdQO6tC+MhrHy0UMGjsIVYdsnwjCrF6u0BIgydVDcFekLLk1oaLw2gOyJTq
-         D6prOprT1Q4vHStTcaaQuQGthQRyk1Eyv5jdgcV4QJLLNaDO76z35j5UKNDt0hbd9oEa
-         pACeCoq8rxoOEhU2INVyOaureYuweXLCb4FMB3lRZofXAhj5UPARkHv4mHcl/akPs+2W
-         m/+WT3XoIAh6Ew0tRrXH9dDint3Rk34K+vM9xPvjrQAVnv5PKJYCWnsA809zrNv/497R
-         Bh4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=wjx2NhL31uLxuKRI5KG6ksFkbrBiTCgLh3yc324aHFI=;
-        fh=ZuBYEP8gkbMI6UPvFrQM2uDT4fcBKMh2zoAtqOYSlGg=;
-        b=aAt4zH5ma1biDTREH8GIAmasAFN4PzIiBEiTwD/GWfwguFjqAOUISXIWDy1v5X9zYS
-         X61EWZEQ26Hi9taa2fs/cIxTfDHa0gNobDItfxSt3tk9lW5m4SvS3vR3hOe2Dvp6LJUk
-         WhJVLqv+DFZZ6Z/0N/+RmP6ZSI7SMyeInBn3HF8Zw1G2houFuDnQqmUHISZAsYevGYZA
-         N20hE3W91J1EUAnYCh9OvZrbxdRvKgFl+8kNzovdHGA30dwwbCM82LQqb+hkYAeopXmO
-         QXcvpqVr/NTsQDZlXTmAJN07n+HnkFZzisTHvcapsfVAG5m6uukNJyEYXWkXoPXssf1Y
-         Nn0g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudlinux.com; s=google; t=1796901821; x=1797506621; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wjx2NhL31uLxuKRI5KG6ksFkbrBiTCgLh3yc324aHFI=;
-        b=cEtdgCIesEF6iW6eertBOtIC0sT0qi/gpU166ivS/hucRJXNPEY3/MtLVgBVEWc7z/
-         uG+S0zLhRvL0J+h1GajLnX7s+WApFGWUsVANdg/4cILIM4fFUFYDR0z+WUZ93Kxy6Beo
-         4r/eP2eIs/9900R7N4Dw87/+TanfgVgQY6K3yMP6WfQyTfqHzTirzvUrHVdI0k3ltWOn
-         RIyaWNamtYmhIktp1JG+UbTMwQK8UXOBM6iOdIBP9WySgnkdEvLNCEK0b5ZqnSsZBdJr
-         cnPzs4I9+7YW6MTonucjJb//hHloXaxG0st85Za4mt4ZzFJ6/hkYQjqc7De7Ev90EfJZ
-         Wq9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796901821; x=1797506621;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wjx2NhL31uLxuKRI5KG6ksFkbrBiTCgLh3yc324aHFI=;
-        b=SpEb9BCs7FgOy4zQ9GZkBS8xklEH/uQBf4FLjXHSwA0XuomfdX3DZ97LUPcSqUq1Ue
-         iliU+tF5x3/07ic9QD/G85AOWHZ03NlTTxKsZzLb46fP5Jqno3X3LzPUJRG4SGLslN6k
-         U/YGEJHytpEjXoMBm66629I/nnqjSPpVn2UN9lX/I+Q6QC98tspLClekhrJjpO9h3uu+
-         81ZDfIB37lBjBeSngHMM28wm7ZK0vYATzl1cdSrKcq+k7tv7Q3EAIZEcvjiShEN4kZAV
-         tfOrqI60Xp7qrkeKDtcIue6San+9EZ2SGl9oj1je2TlLTuzD5KG8igRBOO+yXqJV1TIx
-         p3og==
-X-Forwarded-Encrypted: i=1; AL+hErHGfDzXMvwuvYvpkVDw1sU2ITeCqwCikC1AbVCsrOyBmLTYyK4L0AhQJhpBAxh3eYRPYOvPdag=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/SbRvfotYpW2EHtSbMpSznFAl2TXn/w/66+bqVV468dWuzc2ak
-	1W1kOgU15FlLblTFi3UNXOWxqoqO4FYnVvP+lC1oNSRvP2cSo8S/qjHbGGaIevwba3TxaNPOHvc
-	go2gP7r5RPVuVhdk1rjWBvRtPRlHhh8cZXhJJK5Qgbg==
-X-Gm-Gg: AZFdTZe7nSVu9RSPSmaesiQp+mqM+WcqqksPcLYu+m8E6l5kUnTqpQihCe2umhsI7La
-	gL6BRazs1V17EmgGQt7rZoThqmxI1uwfQ/wKjNTASa5Btu5wlIGf7HDHaZ25O1384dACaPcsmRH
-	gri9UHEvUbKtm9R4jLvjgWbi0m/0Wzgxb8mhyDMbpDzzmfPq/CxqqVCkMwMCd5sQo4ZPAPnUGWu
-	ETy4SpvvD+1Av6rCWHd4WLml4+vL6v94ry7dEUUxaXrad3V1DBBKXPghRlXzXfCCPCwv1+kYgIO
-	b86lgFeHNG2dRHZYs0dMAIqlbPBwPN10vUGljRWoDJRgmcTXJ1xO8X4SvsXBf4gGaLEYy5Np3su
-	kmM/zctUX4fVoRMuq1bUrwnWQh26vMd4Q018=
-X-Received: by 2002:a17:907:2d87:b0:c55:83d9:9817 with SMTP id
- a640c23a62f3a-c55965d5910mr387066166b.9.1796901821062; Thu, 10 Dec 2026
- 03:23:41 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xeOdaJMk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796901830; bh=pVAJXmaPmtJ8TetSM1KNp1Q4nfSQ3Lv4UKjg3u/3Owo=;
+	h=From:To:Cc:Subject:Date;
+	b=xeOdaJMkpMDAkEcKjZWhN2VYqfqXPjny9u0oitUkU6D81LTPHdPVLWYcb14tM+xzz
+	 NaPM0haYeNb8PKa+utma6KnQWnW+OE/C4kj5hAmCuz2YxNCyK+1iYaJS1dr+Hv4ISI
+	 jkH279LbLI6sAWr2x8FfpwGM3YsXf90q6TxrdDvc=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 5EA8B8A9; Thu, 10 Dec 2026 19:23:42 +0800
+X-QQ-mid: xmsmtpt1796901822t01mbo5s2
+Message-ID: <tencent_7367D11A5AF64E6FDC8F74BD2A6884C6E009@qq.com>
+X-QQ-XMAILINFO: MTEKjEyAppcs0YlQx5QiftC/B0Zizc8qfQbO0t3h6uSG82AbKGnH4Z68WW3M5t
+	 /Z8n1qYsoxjSkCRxeKsbZ7r+dxAPZUb+xywL3esXjMljWRS920r+6RlvZQDjYJy83gvmWMeHw4cC
+	 xRTO1Pt+uOFVDWAEgT5TVQZSVYuXFPuZND5kWqDM7nBD00HO+u9Z22BuzsgLg1Pgc5mBHDD8xyun
+	 eIzlNduLSo48v+7/IBxbHNyUjEOXmBkf1qxvplnC1VQWkQp8WsC8DQFu3IzWpJy9QhqOMqwcRYTd
+	 e66VECuVFvZd7GRzag7KAJG8QqvU2ulfF2I7sO/nr1lW58Jtx/n5ZJxMC37wjKsq99Ce6RqXdI4M
+	 GZ3wMBYM5FES4uVaLknTfw2RZaT4yG/8jI7998kEKdhYMp/VQ42NaCg7WEUznh2IyWADHTRsIO9B
+	 wVtaDBJdRX5GaCwOkNi7GAfpsXexE7UVIPvCcVbnMLpLaOTni/zIagwvhHdJE9RgxBUJHdVpH4Lh
+	 8U+x2VD1EClfce9sD7ONykhtDDPp0dxyuh6aHQ7eE90cDU6x0EfUC18/+mDaGCv/yl5RbCXgyuKd
+	 f5Nsg+9hRyNBhr1u5pXNUc7Er+d1y4HiHdGdJj2N9lybpez2ksy/8iP9SDYnv/inCDdx2nj8MZ9q
+	 mbsFQOe1UpTItl9jyW0Ij9VYGCPQaq25jMmOMNE2USqXorph8J9pfWUelRUXk5A0VDC4hANOrGg+
+	 BWv8dwbrBw+5nq+uUA4WqqeVtd7QcygUZ/Gh4OXQVNJGhzqJy5hzT9s6HKy8I9d3R2tOL/FtdD8l
+	 QgmYs+RNjVvxFRgTExgi9DMk1/G8peMFYTQs32qTtJE3dxl3zWTnEOdRJ/TikdB/+wEw4xX/drvh
+	 YYOMVdd91rr6FmztuQT+IO3JeKctb97MYnQbXaroAwq924ACHCyeAdIB/pFIGyjCAYHsD8lzwL7a
+	 fahrbGd011vAIi7QWn8GTQzD3rI6DkFqOHDRtoXWLJwqjDvPy2nf7KpgcNbPkC8+N/ij1/aL3Wo1
+	 nqUk7PAu3bn1vau0fRKfcCB/E4X2mpm7Dycdm3qIHeqwbgGuYBs56Fro27jVDcMuSWGP9sWMOIMu
+	 LeaDwAzkbvnzU9UxhT6g//v3lqh3vYgRFl/GIA
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Jingyi Sun <1045704958@qq.com>
+To: Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>,
+	David Hildenbrand <david@kernel.org>,
+	linux-riscv@lists.infradead.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Jingyi Sun <1045704958@qq.com>,
+	stable@vger.kernel.org
+Subject: [PATCH RESEND] riscv: mm: make pud_leaf() only care about the leaf bits
+Date: Thu, 10 Dec 2026 19:23:39 +0800
+X-OQ-MSGID: <20261210112340.402-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,62 +84,114 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207141707.927138-1-rmustafin@cloudlinux.com> <179689067351.3148.33244166449591959@kernel.org>
-In-Reply-To: <179689067351.3148.33244166449591959@kernel.org>
-From: Rustam Mustafin <rmustafin@cloudlinux.com>
-Date: Thu, 10 Dec 2026 18:23:30 +0700
-X-Gm-Features: Aa3M54p7-HH3h_6ltbylAQBnO7YOeBJwojTUnhTSDlU6qVDPOb8iNVLDMNbyc1c
-Message-ID: <CAG6=z5tduTROp8JKLMB6PGEtz1Kazq-9B2opPj9AEutiajtQ9A@mail.gmail.com>
-Subject: Re: [PATCH ipsec v3] xfrm: use the frame's own socket in the too big checks
-To: netdev-bot+sashiko@kernel.org
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, horms@kernel.org, netdev@vger.kernel.org, 
-	ipsec@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 3:17 PM <netdev-bot+sashiko@kernel.org> wrote:
-> > - if (toobig && xfrm6_local_dontfrag(sk)) {
-> > + if (toobig && xfrm6_local_dontfrag(skb_to_full_sk(skb))) {
-> > xfrm6_local_rxpmtu(skb, mtu);
->
-> Can this hand the outer tunnel endpoint address to the socket that sent
-> the inner frame?
+Since commit c3cc2a4a3a23 ("riscv: Add support for PUD THP"), riscv can
+map huge PUDs, e.g. 1G pfnmaps of VFIO BARs. mprotect(PROT_NONE) on such
+a mapping goes through change_huge_pud(), which writes back
+pud_modify(pud, PAGE_NONE). PAGE_NONE does not have _PAGE_PRESENT, and
+pud_leaf() requires pud_present(), so afterwards pud_leaf() and
+pud_trans_huge() return false for an entry that still maps 1G.
 
-This is pre-existing. Before commit 1620c88887b1 ("xfrm: Fix the usage
-of skb->sk") this condition used skb->sk, and this patch restores that.
-The outer address comes from xfrm6_local_rxpmtu(), which this patch
-does not change.
+Core mm then treats the leaf entry as a pointer to a PMD table:
 
-> [ ... ]
-> Another option is to take the DONTFRAG/rxpmtu path only when
-> sk == skb_to_full_sk(skb), or at least only when both are in the same
-> netns.
+- munmap(): zap_pud_range() skips zap_huge_pud(), and
+  pud_none_or_clear_bad() reports "bad pud 00000001000001e2." and clears
+  the entry.
 
-Steffen, taking this path only when sk == skb_to_full_sk(skb) would
-avoid the outer address. The ip6_tunnel case from the v1 review would
-then get EMSGSIZE with the inner address, instead of the path MTU
-report with the outer one. Should this go into this patch or into a
-separate one?
+- mprotect() back to PROT_READ|PROT_WRITE: change_pud_range() calls
+  change_pmd_range(), which uses the physical address of the 1G mapping
+  as a PMD table. For a BAR that address is not in the linear map, so
+  the kernel takes a paging fault at 0xff60000380000000 (the linear map
+  alias of the BAR) and oopses:
 
-> > - } else if (!skb->ignore_df && toobig && sk) {
-> > + } else if (!skb->ignore_df && toobig && skb_to_full_sk(skb)) {
-> > xfrm_local_error(skb, mtu);
->
-> Is the fix complete? The IP-TFS too big check seems to have the same
-> mismatch between the sk argument and skb->sk.
-> [ ... ]
-> Could iptfs_is_too_big() be gated on skb_to_full_sk(skb) in the same
-> way? Alternatively, xfrm_local_error() could use skb_to_full_sk(skb)
-> and return on NULL, which would stop the oops at both sites.
+    epc : change_protection+0x498/0xf74
+     ra : change_protection+0x2e4/0xf74
+    [<ffffffff80263f4e>] change_protection+0x498/0xf74
+    [<ffffffff80264c18>] mprotect_fixup+0x1ee/0x32c
+    [<ffffffff80264f96>] __riscv_sys_mprotect+0x240/0x344
 
-IP-TFS has its own output path, which this patch does not reach. It is
-fixed in a separate patch with its own Fixes tag and Cc stable:
-https://lore.kernel.org/all/20261127142550.66326-1-rmustafin@cloudlinux.com/
+pmd_present() already treats _PAGE_PROT_NONE as present, so PMD-sized
+mappings are fine. x86 had the same problem with PUDs and fixed it in
+commit 144bb0aee33a ("mm/x86: make pud_leaf() only care about PSE bit"):
+PROT_NONE entries must still be reported as leaves. Do the same for
+riscv and only check _PAGE_LEAF in pud_leaf(). pud_present() is left
+alone, so pud_access_permitted() and GUP-fast still reject PROT_NONE
+PUDs.
 
-An early return in xfrm_local_error() stops the oops, but the frame is
-dropped without any error. Gating the caller on skb_to_full_sk(skb)
-lets a forwarded frame get the ICMP error instead.
+Reproduced in QEMU (riscv64 virt, Sv57) on v7.3-rc2 and on mainline as
+of 2026-11-19 (v7.4-rc3+), with an ivshmem-plain device (2G BAR) bound
+to vfio-pci in no-IOMMU mode. The reproducer mmaps the first 1G of BAR2
+at a 1G-aligned address and touches it; vfio-pci dynamic debug shows
+vfio_pci_mmap_huge_fault() with order 18 returning VM_FAULT_NOPAGE.
+Then:
 
-Br,
-Rustam
+- mprotect(PROT_NONE) + munmap(): "bad pud" in 3/3 runs, 0/3 with this
+  patch;
+- mprotect(PROT_NONE) + mprotect(PROT_READ|PROT_WRITE) + access: oops in
+  3/3 runs, 0/3 with this patch (the data is read back and written
+  normally);
+- mprotect(PROT_READ) + munmap(): no "bad pud" (control).
+
+x86_64 with the same reproducer shows neither problem.
+
+The issue was found with a research static analyzer for
+cross-architecture inconsistencies and confirmed with the QEMU
+reproducer described above.
+
+Fixes: c3cc2a4a3a23 ("riscv: Add support for PUD THP")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
+---
+Resending after two weeks with no feedback; no changes from the original
+posting, and pud_leaf() in arch/riscv/include/asm/pgtable-64.h is still
+unchanged on v7.4-rc6 / riscv fixes / linux-next.
+
+Original posting:
+https://lore.kernel.org/linux-riscv/tencent_9D774595101D7C0F5A46CBCE69817B8A6E06@qq.com/
+
+Notes:
+
+- The tested mainline kernels (2026-11-19) had DEBUG_VM,
+  DEBUG_VM_PGTABLE and PAGE_TABLE_CHECK(_ENFORCED) enabled. With this
+  patch the debug_vm_pgtable self-test and page_table_check stay quiet.
+
+- With this patch, the PROT_NONE -> PROT_READ|PROT_WRITE case reaches
+  change_huge_pud() -> pudp_invalidate() on a PROT_NONE PUD, and
+  VM_WARN_ON_ONCE(!pud_present(*pudp)) fires once:
+
+    WARNING: arch/riscv/mm/pgtable.c:160 at pudp_invalidate+0x42/0x64
+
+  x86_64 (same mainline, DEBUG_VM) shows the same warning with the same
+  reproducer:
+
+    WARNING: arch/x86/mm/pgtable.c:527 at pudp_invalidate+0xb6/0x100
+
+  so this looks like a separate issue: pmdp_invalidate() has the same
+  check, but pmd_present() is true for PROT_NONE on both architectures,
+  while pud_present() is not. I left it alone here; I am not sure
+  whether the check or pud_present() should change.
+
+- The reproducer (a static /init for QEMU) is available on request.
+
+ arch/riscv/include/asm/pgtable-64.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/riscv/include/asm/pgtable-64.h b/arch/riscv/include/asm/pgtable-64.h
+index eb7708e35cf9..1f45ebce8a75 100644
+--- a/arch/riscv/include/asm/pgtable-64.h
++++ b/arch/riscv/include/asm/pgtable-64.h
+@@ -226,7 +226,7 @@ static inline int pud_bad(pud_t pud)
+ #define pud_leaf	pud_leaf
+ static inline bool pud_leaf(pud_t pud)
+ {
+-	return pud_present(pud) && (pud_val(pud) & _PAGE_LEAF);
++	return pud_val(pud) & _PAGE_LEAF;
+ }
+ 
+ static inline int pud_user(pud_t pud)
+
+base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+-- 
+2.43.0
+
