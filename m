@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912513;
-	b=g4c4g09m3woGzBhX2X7hc3uPpIXuq6PeazbI/7iWhZ+qzTl9bBg1zR0FSRQtRxAflRGA
-	 7fDzVSUuGmuhx5KmurBu6kLncT2+xB2b6uG61sO2Vv/Jwgmr78P77MfkNMm42ahNtxm+v
-	 M6yLprtrOMi2tfeNbouSOW3UxbwyKBDbF5bZ2Q2JJs0SyuJp4wyV8bEOfkXPk0fx7Def1
-	 Dd6kIXBIUpN888gx+mVq+c9R845+vK9VFw/TMt+3tvLFjEHOOia4qkdEMNr7KF11u1I46
-	 SPNIA4cH1M5vyJ86SC9rXRiAlr9IaY9yEciV8ccu6yiawzReC3dDrDkEOBlKzBG7elw==
+	t=1796912515;
+	b=XxeFyPfX182yQF6bMsrmpKu8g4IjOU8ZxQAwlB4hm7uBcUZT/cOuafcedc2i/HE/wCzq
+	 mDrFVdV8kCbOvq8muzmy9TlIFCtSzaramtSrXUvtPcwlVkNTPUu1rhXpUwBLosKZ7uook
+	 6/6Nei7tqL7h2JbEUqN7fT45QIK5V73ctPk2SS8949+6Qen9clasoDOv+hNpRX3KL26Xt
+	 Vi3fR+rdY19smyB0rXmdndwp+SL6PXMXWNpe5R1jiVkQRf7Gil1oWlUsNHHUVx3KaXTSF
+	 rjVaawgN4k7H3yKh/+T8JEbZF0mK+hOvDAGzt3eamoA2IzyWJRtLHxD8zMmmVsQe3yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912515;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=a9/fJJO+SQhOcIF5UF6LtEYFtTc7YwDBZ1aF9PvW4+M=;
-	b=VvHypLBr798Rx7zep0Y4P9JERMkG2UMh381cbx3Fcfe6tgZPYd1noJra/vHrKyVWYGo5
-	 gLj4knvohB76uB7EXCykO99RYcr1goa719jCo0MPML9GoJML/Y4pY0MooCX5IQPPRP4xk
-	 t2OHjn2gWQhA9hx8awdU1N50E7uIVwGq6BLscdfje8skNuu5R61hWSOdhxMBIJ3iPtzO5
-	 JI/iwOsjk43C/ie68Kkfg8ltrcZb/Ui3f4t0774KIYs4VRxTcBdBYRLU3HWppwr0aXUZX
-	 KnrLWfSys05o8rv8uLO1AGLGLd6W0npKZo/bzu/MXfCkefMRJ14Pzb6DkmY08FLVJsg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=p2xPUMjdH2RknwJczCtNdz5/F2wr6c1FDK15gGyGO8k=;
+	b=P6f/0U94khPo/SX6nLkslWM9gyMFCabqY/t4yAOLGXVgsI/w/cfYINM5CS8QtH3n0Mpm
+	 0zLHdq97Pzy2iYI2+WlxPFt7mHh3fMQug/6EDocFfhklvdYTtqYgvLtyrV9lLbYUJXzbq
+	 qVdfMBQvWRx0+QLt2Qja6LsE6oSK/91QCQDEhn+diaiPmC4Fx2DywrZJebvohReARD1y/
+	 C9ubQ2nG1zRLGfX5MAgkDQ43db4ZV3+mrDx4vop59tVW54WYa1iWhddlCrX0bLC0DpSSb
+	 Jq0pY8PKAKNRWGh6x4LWP80A7TTKbQnF5jAzWGfnn4Y/dR2Bfw3uMCy9ae8yV8WXI1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EY4euCA4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQD7g95N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 939A4606A68A;
-	Thu, 10 Dec 2026 14:21:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1989F60A2601;
+	Thu, 10 Dec 2026 14:21:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EY4euCA4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C441A1F00936;
-	Thu, 10 Dec 2026 14:21:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912513;
-	bh=a9/fJJO+SQhOcIF5UF6LtEYFtTc7YwDBZ1aF9PvW4+M=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQD7g95N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D70D91F00936;
+	Thu, 10 Dec 2026 14:21:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796912515;
+	bh=p2xPUMjdH2RknwJczCtNdz5/F2wr6c1FDK15gGyGO8k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EY4euCA4zoFxwjWXzDZdNXpV2hc9cdZEsb8rwVzwcAop/v3dvx8BvohdRLzc0SGUk
-	 pX68oUd1YXOkBpCuJ9phLtCr5cOom8KW1gumQXGlolKZLYCnP5sjJSZGJ+7mxyhBDy
-	 8v6/OZGBGT/ofkpi7HFlAZZyX4ZUin9rBxeL+IQU=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 311/588] bpf: Read the pid ns once in bpf_task_from_vpid()
-Date: Thu, 10 Dec 2026 14:36:23 +0100
-Message-ID: <20261210134040.020221622@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
-References: <20261210134031.977578958@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=IQD7g95NyOiXu3kAbUR7pzfXp5hzmwXnwwHVelXor/r/3+Ad/quO/Mxx49QlFvZfU
+	 +syBtJTrgks+P7qvj9Dt1KUXEdXp3KEPNC1k9OrAI+GjmXS2i/rHNWuIvABA269bnC
+	 BauXkvwWLc6TsIbhuBVMOD4i/YSrHhNAkOlsq5dQpPaRdZSEehBqLoWUTH90LNrQ7X
+	 k6DEIFQx8JLjXqKc27v84aTFamdHI1Pob6xBy0cF2aCg4xTGHFerULgkQ0rgUlxNhJ
+	 0G+A6bsx044JkXiMw4gUs4v3WMaEhSWigHHcTJPpdX2Q3DnsIKqbAoTaWTz3fhUzJH
+	 SBG7upAJnHgeQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Beleswar Padhi <b-padhi@ti.com>,
+	Nishanth Menon <nm@ti.com>,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 9/9] mailbox: ti-msgmgr: Return -EIO on queue error in ti_msgmgr_send_data()
+Date: Thu, 10 Dec 2026 14:20:31 +0000
+Message-ID: <20261210142101.2525555-10-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210142101.2525555-1-lee@kernel.org>
+References: <20261210142101.2525555-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,76 +63,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+ti_msgmgr_send_data() returns int, yet on a queue error it executes
+return false, which evaluates to 0.  The mailbox core therefore treats
+the failed submission as successful, marks the message active, and
+stalls the channel.
 
-------------------
+Return -EIO when ti_msgmgr_queue_is_error() reports a queue error.
 
-From: Chris Mason <mason@kernel.org>
-
-[ Upstream commit 22d31f270ef63db85c939a16224282aa199dfd78 ]
-
-bpf_task_from_vpid() dereferences a NULL pid namespace if another CPU
-reaps current during the call.
-
-Commit 50dff0061552 ("bpf: Fix NULL pointer dereference in
-bpf_task_from_vpid()") made the kfunc return early if current has no pid
-namespace. But find_task_by_vpid() reads current's namespace again. A
-program can run on a task that is between exit_notify() and its last
-context switch, and release_task() does not wait for that switch:
-
-    bpf_task_from_vpid()               wait_task_zombie()
-    ====================               ==================
-    task_active_pid_ns(current)
-      is not NULL
-                                       release_task()
-                                         __exit_signal()
-                                           __unhash_process()
-                                             detach_pid()
-                                               thread_pid = NULL
-    find_task_by_vpid()
-      task_active_pid_ns(current)
-        is NULL
-      find_task_by_pid_ns()
-        find_pid_ns()
-          idr_find(&ns->idr)
-
-The fix used here is to read current's namespace once, and to use that
-value for both the test and the lookup.
-
-Fixes: 675c3596ff32 ("bpf: Add bpf_task_from_vpid() kfunc")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261203201328.28379-1-mason@kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: a2b79838b891 ("mailbox: ti-msgmgr: Add support for Secure Proxy")
+Closes: https://sashiko.dev/#/bug/linux-3733bc16-e5d3-42b3-b348-59454a5c7caf
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- kernel/bpf/helpers.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/mailbox/ti-msgmgr.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index fe1082782962d..e8c147d82e52d 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -2684,13 +2684,16 @@ __bpf_kfunc struct task_struct *bpf_task_from_pid(s32 pid)
-  */
- __bpf_kfunc struct task_struct *bpf_task_from_vpid(s32 vpid)
- {
-+	struct pid_namespace *ns;
- 	struct task_struct *p;
+diff --git a/drivers/mailbox/ti-msgmgr.c b/drivers/mailbox/ti-msgmgr.c
+index d2d917b53c94..531c027edcf7 100644
+--- a/drivers/mailbox/ti-msgmgr.c
++++ b/drivers/mailbox/ti-msgmgr.c
+@@ -408,7 +408,7 @@ static int ti_msgmgr_send_data(struct mbox_chan *chan, void *data)
  
- 	guard(rcu)();
--	if (!task_active_pid_ns(current))
-+	/* A zombie current can be reaped at any time, so read its ns once. */
-+	ns = task_active_pid_ns(current);
-+	if (!ns)
- 		return NULL;
+ 	if (ti_msgmgr_queue_is_error(desc, qinst)) {
+ 		dev_err(dev, "Error on channel %s\n", qinst->name);
+-		return false;
++		return -EIO;
+ 	}
  
--	p = find_task_by_vpid(vpid);
-+	p = find_task_by_pid_ns(vpid, ns);
- 	if (p)
- 		p = bpf_task_acquire(p);
- 
+ 	if (desc->max_message_size < message->len) {
 -- 
-2.53.0
-
-
+2.56.1.987.g2ec0ab4260-goog
 
