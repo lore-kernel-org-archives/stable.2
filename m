@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942389;
-	b=KGuzWixB1cX8yUJRWEkYwhlXQGKAisIvmz6TCG0ORU4edu4VuIEzGdN7s4tPvzvthxm9
-	 +WLyu9G8hFyQ+uk4NxsI2LvsT71d2LB8YzRyDKZL06cXzxst/v0965xRt42B2KkH4I/d4
-	 2Hn9LXJJSKWB5lBh4IOu/0y4RsjSocKKRsG1sx1Em9lTrBzaqUz7BUqujMZzR5GKQcrkT
-	 wyBiY1pyt18U9i7i+cZ22w+FQBhSrwvcYMr2vxv8SP9BZ50hX/iPqIR8jQIDn99+jlJnX
-	 z/FjIoV4E+pwIoC+6yUj0HX+qFTKAR2fmsEb1mMdXLX7IFDJ08sVtmK8QrdW3U9wFBw==
+	t=1796942391;
+	b=hz6xPIi7tZvj/utc8mJIdRxl3H3+/Wt1eDHpJvt7Df9+IlqkgTVLXx/6ptdcmkrIxfED
+	 xzekIcwiJPPUs1BkimCZn7+U4fP5CaJckX9HCShlmqJinnZBrJIb46daQrTr7dj/6s4Iv
+	 V76IalzNTBrj0WIbWGnB7mXhLyMofEnM4la4RuQvEM/caDbF2FK7Hxuzy0K50MdV1zvdK
+	 OCiHF9AHx4nkej7Bafwd7y8K5m2xM+anLA/uxx2cxkvIAJogJpMrO18azqXjhXSBmY7sl
+	 xUnTE9DBIgnrPtM3lKNYAgujkzSs4Jq0VTcykQ6wI/6erlemIpLNPCBbB+nAHxEOqHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942391;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=RB8fhuwwQp4sPpsxl1ufninuaohy4iudgxxfrl5M0Xg=;
-	b=yAHeD4YjtKLMUy2vU+IN1CtSbAKrPqwxjv20bh3fYgnzZrb+yaI0+GoshpS48kOEOstF
-	 54PxbVoecFOUno9vNmttfIeKytKbgdNnEFTgKKCERTXQOz2NpT5yOdhgykSHSS15MUaA+
-	 rqOy+L9NfyXZtAchMEBuFQevxtJiMsEGfaupwpKH/On+l7XNZMyXL6iY2wingm19968j9
-	 Kex28vCbz1sP4JQkTIeJqlDWcyqVuPwdFmMIzLCHDsDhne1rbaXZBRfQMXyfYsL01uuXl
-	 iNy2euEi0A5QA9BW/etXwovjRLMBS6XQftwM/9jVbkDZQRbUc5/eInWxHHnSLIOs82A==
+	bh=vcPaUEwWUsRMhPoP6Xb3Ilevcbz4+Mjwk5G3Tz/wDkw=;
+	b=cghmdV72i4xgJpcrwVKdWwZD7bR1MZJogs1vwU8OwwVN+NH9lRL4at0J4JIu95uoY75R
+	 OhlH2ExOW8cXoFK00pvZvtcllzJafhQzIZoL4vG0uoei36lhYaou/xOv9vpPY8jFZfucQ
+	 1jBKxwzUT8rAfZQE5bn9xbtRnqOf9KiHSAo2Nw8wfbKdWXo9z92zGHjScCfMsqrAgsO6P
+	 fKNKZVJeylg6vAO9ZuEkeUU/2fhtyy2bv1u5IhmKkR4BZN9FAPq72AEH/H/PM0MTEzsap
+	 l5d4Exp+TFZXG/Iuz2jQ9Sdt+vqUdJaAOXnPzoPnEkSwJn43DyI7LRvVJwWpTvCDpcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VZ5HDbUv;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XOzZUIVz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 231BA606A338;
-	Thu, 10 Dec 2026 22:39:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FCB3606A31D;
+	Thu, 10 Dec 2026 22:39:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VZ5HDbUv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C66A61F00936;
-	Thu, 10 Dec 2026 22:39:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XOzZUIVz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28F961F0092B;
+	Thu, 10 Dec 2026 22:39:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942388;
-	bh=RB8fhuwwQp4sPpsxl1ufninuaohy4iudgxxfrl5M0Xg=;
+	d=linux-foundation.org; s=korg; t=1796942391;
+	bh=vcPaUEwWUsRMhPoP6Xb3Ilevcbz4+Mjwk5G3Tz/wDkw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=VZ5HDbUvtFwi455hcOcuDt0sA2cKiwm8w9zXdyDLxgc6ePASrpaMbEp2RlEvgTuqK
-	 oWs6Cs9kH5uAAUzh1wA/vE182bg22aBJqQVMw6+/pRARCXToTY720VLG9NoD207M3S
-	 vv1d2bFWIbKeRQR/KV8gKuQEH46no2356kGZSkjA=
-Date: Thu, 10 Dec 2026 14:39:48 -0800
+	b=XOzZUIVzgBLaieD/Lv9Cjvxb5Qa/VgDhRGm84xi3cla4WxF7jrQZqztSX2z1GETpA
+	 yY4m9Yw38XzNLsLxgkEPz0LXU0ImQfm7y035zyrMMs3RZHApsb13zZ6YZWI9IKKDFh
+	 MKHbdNRlJrA5AMCWpj5yoaTYBVUxSb9rbuQl9VNs=
+Date: Thu, 10 Dec 2026 14:39:50 -0800
 To: mm-commits@vger.kernel.org,will@kernel.org,vivek.kasireddy@intel.com,
 	vbabka@kernel.org,svens@linux.ibm.com,surenb@google.com,
 	stable@vger.kernel.org,skhan@linuxfoundation.org,rppt@kernel.org,
 	riel@surriel.com,rdunlap@infradead.org,peterz@infradead.org,
-	peterx@redhat.com,osalvador@suse.de,osalvador@kernel.org,npiggin@gmail.com,
+	peterx@redhat.com,osalvador@suse.de,npiggin@gmail.com,
 	nao.horiguchi@gmail.com,muchun.song@linux.dev,mhocko@suse.com,
 	mgorman@suse.de,mason@kernel.org,luojiajun3@huawei.com,ljs@kernel.org,
 	linmiaohe@huawei.com,liam@infradead.org,leitao@debian.org,kraxel@redhat.com,
@@ -52,10 +52,10 @@ To: mm-commits@vger.kernel.org,will@kernel.org,vivek.kasireddy@intel.com,
 	ackerleytng@google.com,4ncienth@gmail.com,david@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261116-fixes_hugetlb-v2-8-4dd9e94ea9ac@kernel.org>
-References: <20261116-fixes_hugetlb-v2-8-4dd9e94ea9ac@kernel.org>
-Subject: [merged mm-stable] mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch removed from -mm tree
-Message-Id: <20261210223948.C66A61F00936@smtp.kernel.org>
+In-Reply-To: <20261116-fixes_hugetlb-v2-10-4dd9e94ea9ac@kernel.org>
+References: <20261116-fixes_hugetlb-v2-10-4dd9e94ea9ac@kernel.org>
+Subject: [merged mm-stable] mm-hugetlb-count-again-if-the-reserve-map-shrank.patch removed from -mm tree
+Message-Id: <20261210223951.28F961F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,74 +67,57 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: serialize page-cache allocations with truncation
+     Subject: mm/hugetlb: count again if the reserve map shrank
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
+     mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb: serialize page-cache allocations with truncation
-Date: Mon, 16 Nov 2026 19:29:29 +0100
+Subject: mm/hugetlb: count again if the reserve map shrank
+Date: Mon, 16 Nov 2026 19:29:31 +0100
 
-Truncation can remove an inode reservation while a fault is still
-allocating its folio. UFFDIO_COPY and memfd pinning can also consume
-reservations beyond the new i_size. This can underflow resv_huge_pages
-and leave folios beyond EOF.
+hugetlb_reserve_pages() asks region_chg() how many pages of the range are
+missing in the reserve map, charges the cgroup, the subpool and the pool
+for that many, and then lets region_add() fill the gaps.
 
-The main issue is that truncation takes the fault mutex for folios in
-the page-cache, but it has no clue about faults that are still being
-processed concurrently.
+It copes with region_add() adding less, because a concurrent fault added
+an entry in the meantime; however, it does not expect it to add more.
 
-Matthew Wilcox raised mapping->invalidate_lock in a different upstream
-hugetlb locking discussion:
+Since restore_reserve_on_error() can delete the entry of an allocation
+that failed later on, entries also disappear without the inode lock that
+mmap() holds. For a previously unreserved page, UFFDIO_COPY can do this
+when the source is not resident: it allocates a folio, which adds the
+entry, fails to copy with page faults disabled, and takes both back.
+memfd_alloc_folio() does it when it has made a reservation and gets no
+folio it may pin.
 
-  "although I wonder if we still need the fault mutex array, given that we
-   now have mapping->invalidate_lock?"
+If region_chg() sees such an entry and region_add() does not, an entry is
+added that nothing was charged for. When we later delete it,
+we decrement resv_huge_pages and uncharge the cgroup once too often:
 
-While it likely cannot remove the mutex array entirely (concurrent page
-faults have to sync ... ), we can at least use it to fix this problem.
+  WARNING: mm/page_counter.c:60 at page_counter_uncharge+0xe2/0x160
 
-Hold mapping->invalidate_lock shared across the size check, allocation
-and page cache insertion or reservation rollback. Truncation takes it
-exclusively around i_size_write() only for now: it waits for concurrent
-allocations to finish updating the page-cache or rolling back reservations
-before changing the size. Subsequent allocations see the updated i_size.
+Similarly, HugePages_Rsvd will underflow.
 
-Let truncation release the lock for now before unmapping and removing
-folios to preserve the existing lock ordering. Cached-folio faults and
-private allocations do not acquire the new lock.
+Tell region_add() how much has been accounted for and let it refuse to
+add more. Convert it to a region_add_limited() for that purpose.
+hugetlb_reserve_pages() then undoes what it has done, as for any other
+failure of region_add(), and starts again.
 
-Use it to synchronize with truncation, keeping the fault mutexes to
-serialize allocations for the same index.
+Note that we move hugetlb_vma_lock_free() so we can retain the allocated
+VMA lock object as we retry.
 
-Locking order is now:
+Limit retries to 10 to avoid livelock under repeated concurrent rollbacks.
+Return -ENOMEM if the retries are exhausted.
 
-  fault mutex -> hugetlb VMA lock (read) -> invalidate lock (read) ->
-  folio lock -> PTE lock
-
-And on truncation:
-
-  i_rwsem (write) -> invalidate lock (write)
-
-Add hugetlb_pgoff_valid() to not repeat the same size check multiple
-times. Memfd needs a bit of care, as it traditionally allowed partial
-folios to be pinned: the size check in memfd_pin_folios() allows for
-that.
-
-[david@kernel.org: update documented locking order in mm/rmap.c]
-  Link: https://patch.msgid.link/68dcdfbc-2755-437f-bf58-d175b1740afd@kernel.org
-Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-8-4dd9e94ea9ac@kernel.org
-Fixes: 1c9e8def43a3 ("userfaultfd: hugetlbfs: add UFFDIO_COPY support for shared mappings")
-Fixes: 188a39725ad7 ("hugetlbfs: revert use i_mmap_rwsem to address page fault/truncate race")
-Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
+Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-10-4dd9e94ea9ac@kernel.org
+Fixes: 846be08578ed ("mm/hugetlb: expand restore_reserve_on_error functionality")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reported-by: Josef Bacik <josef@toxicpanda.com>
-Closes: https://lore.kernel.org/all/ajMfdQf-Fspwmstr@casper.infradead.org/
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
@@ -176,245 +159,131 @@ Cc: Ackerley Tng <ackerleytng@google.com>
 Cc: "Gregory Price (Meta)" <gourry@gourry.net>
 Cc: <stable@vger.kernel.org>
 
- fs/hugetlbfs/inode.c    |   15 +++++++++---
- include/linux/hugetlb.h |   12 ++++++++++
- mm/hugetlb.c            |   45 +++++++++++++++++++++++++++-----------
- mm/memfd.c              |    8 ++++++
- mm/rmap.c               |    5 ++--
- 5 files changed, 67 insertions(+), 18 deletions(-)
+ mm/hugetlb.c |   60 ++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 45 insertions(+), 15 deletions(-)
 
---- a/fs/hugetlbfs/inode.c~mm-hugetlb-serialize-page-cache-allocations-with-truncation
-+++ a/fs/hugetlbfs/inode.c
-@@ -546,10 +546,9 @@ static void remove_inode_single_folio(st
-  * truncation is indicated by end of range being LLONG_MAX
-  *	In this case, we first scan the range and release found pages.
-  *	After releasing pages, hugetlb_unreserve_pages cleans up region/reserve
-- *	maps and global counts.  Page faults can race with truncation.
-- *	During faults, hugetlb_no_page() checks i_size before page allocation,
-- *	and again after obtaining page table lock.  It will 'back out'
-- *	allocations in the truncated range.
-+ *	maps and global counts.  hugetlb_vmtruncate() updates i_size under
-+ *	invalidate_lock to synchronize with new page cache allocations from
-+ *	page faults, uffd, etc.
-  * hole punch is indicated if end is not LLONG_MAX
-  *	In the hole punch case we scan the range and release found pages.
-  *	Only when releasing a page is the associated region/reserve map
-@@ -623,7 +622,15 @@ static void hugetlb_vmtruncate(struct in
- 	BUG_ON(offset & ~huge_page_mask(h));
- 	pgoff = offset >> PAGE_SHIFT;
- 
-+	filemap_invalidate_lock(mapping);
- 	i_size_write(inode, offset);
-+	/*
-+	 * The size check now prevents new page-cache allocations in the
-+	 * truncated range. Existing folios and reservations are cleaned up
-+	 * below.
-+	 */
-+	filemap_invalidate_unlock(mapping);
-+
- 	i_mmap_lock_write(mapping);
- 	if (mapping_mapped(mapping))
- 		hugetlb_vmdelete_list(mapping, pgoff, 0, ZAP_FLAG_DROP_MARKER);
---- a/include/linux/hugetlb.h~mm-hugetlb-serialize-page-cache-allocations-with-truncation
-+++ a/include/linux/hugetlb.h
-@@ -820,6 +820,18 @@ static inline unsigned huge_page_shift(s
- 	return h->order + PAGE_SHIFT;
- }
- 
-+static inline bool hugetlb_pgoff_valid(struct address_space *mapping,
-+		pgoff_t idx, bool partial)
-+{
-+	struct hstate *h = hstate_inode(mapping->host);
-+	u64 size = i_size_read(mapping->host);
-+
-+	if (partial)
-+		size = round_up(size, huge_page_size(h));
-+
-+	return idx < (size >> huge_page_shift(h));
-+}
-+
- /**
-  * hugetlb_linear_page_index() - linear_page_index() but in hugetlb
-  *				 page size granularity.
---- a/mm/hugetlb.c~mm-hugetlb-serialize-page-cache-allocations-with-truncation
+--- a/mm/hugetlb.c~mm-hugetlb-count-again-if-the-reserve-map-shrank
 +++ a/mm/hugetlb.c
-@@ -5965,6 +5965,7 @@ static bool hugetlb_pte_stable(struct hs
- static vm_fault_t hugetlb_no_page(struct address_space *mapping,
- 			struct vm_fault *vmf)
+@@ -739,26 +739,36 @@ out_of_memory:
+  * region_del.  The extra needed entries will be allocated.
+  *
+  * regions_needed is the out value provided by a previous call to region_chg.
++ * limit is what the caller has accounted for.  If more huge pages would have
++ * to be added, because somebody has deleted from the range since region_chg,
++ * nothing is added and -EAGAIN is returned.
+  *
+  * Return the number of new huge pages added to the map.  This number is greater
+  * than or equal to zero.  If file_region entries needed to be allocated for
+  * this operation and we were not able to allocate, it returns -ENOMEM.
+- * region_add of regions of length 1 never allocate file_regions and cannot
+- * fail; region_chg will always allocate at least 1 entry and a region_add for
+- * 1 page will only require at most 1 entry.
+- */
+-static long region_add(struct resv_map *resv, long f, long t,
+-		       long in_regions_needed, struct hstate *h,
+-		       struct hugetlb_cgroup *h_cg)
++ * Ranges of length 1 never require allocating file_regions and cannot fail
++ * if limit is at least 1; region_chg will always allocate at least 1 entry
++ * and adding 1 page will only require at most 1 entry.
++ */
++static long region_add_limited(struct resv_map *resv, long f, long t,
++		long in_regions_needed, struct hstate *h,
++		struct hugetlb_cgroup *h_cg, long limit)
  {
-+	const bool pagecache_folio = vmf->vma->vm_flags & VM_MAYSHARE;
- 	u32 hash = hugetlb_fault_mutex_hash(mapping, vmf->pgoff);
- 	bool new_folio, new_anon_folio = false;
- 	struct vm_area_struct *vma = vmf->vma;
-@@ -5973,7 +5974,6 @@ static vm_fault_t hugetlb_no_page(struct
- 	vm_fault_t ret = VM_FAULT_SIGBUS;
- 	bool folio_locked = true;
- 	struct folio *folio;
--	unsigned long size;
- 	pte_t new_pte;
+ 	long add = 0, actual_regions_needed = 0;
+ 
+ 	spin_lock(&resv->lock);
+ retry:
+ 
+-	/* Count how many regions are actually needed to execute this add. */
+-	add_reservation_in_range(resv, f, t, NULL, NULL,
+-				 &actual_regions_needed);
++	/*
++	 * Count how many regions are actually needed to execute this add.
++	 * Fail if the number of huge pages to add exceeds limit.
++	 */
++	add = add_reservation_in_range(resv, f, t, NULL, NULL,
++				       &actual_regions_needed);
++	if (add > limit) {
++		spin_unlock(&resv->lock);
++		return -EAGAIN;
++	}
  
  	/*
-@@ -5995,8 +5995,7 @@ static vm_fault_t hugetlb_no_page(struct
- 	new_folio = false;
- 	folio = filemap_lock_hugetlb_folio(h, mapping, vmf->pgoff);
- 	if (IS_ERR(folio)) {
--		size = i_size_read(mapping->host) >> huge_page_shift(h);
--		if (vmf->pgoff >= size)
-+		if (!hugetlb_pgoff_valid(mapping, vmf->pgoff, /* partial= */ false))
- 			goto out;
- 		/* Check for page in userfault range */
- 		if (userfaultfd_missing(vma)) {
-@@ -6026,10 +6025,17 @@ static vm_fault_t hugetlb_no_page(struct
- 							VM_UFFD_MISSING);
- 		}
+ 	 * Check for sufficient descriptors in the cache to accommodate
+@@ -794,6 +804,13 @@ retry:
+ 	return add;
+ }
  
--		if (!(vma->vm_flags & VM_MAYSHARE)) {
-+		if (!pagecache_folio) {
- 			ret = __vmf_anon_prepare(vmf);
- 			if (unlikely(ret))
- 				goto out;
-+		} else {
-+			/* Recheck EOF before consuming an inode reservation. */
-+			filemap_invalidate_lock_shared(mapping);
-+			if (!hugetlb_pgoff_valid(mapping, vmf->pgoff, /* partial= */ false)) {
-+				filemap_invalidate_unlock_shared(mapping);
-+				goto out;
-+			}
- 		}
++static long region_add(struct resv_map *resv, long f, long t,
++		long in_regions_needed, struct hstate *h,
++		struct hugetlb_cgroup *h_cg)
++{
++	return region_add_limited(resv, f, t, in_regions_needed, h, h_cg, t - f);
++}
++
+ /*
+  * Examine the existing reserve map and determine how many
+  * huge pages in the specified range [f, t) are NOT currently
+@@ -6925,7 +6942,7 @@ long hugetlb_reserve_pages(struct inode
+ 	struct resv_map *resv_map;
+ 	struct hugetlb_cgroup *h_cg = NULL;
+ 	long gbl_reserve, regions_needed = 0;
+-	int err;
++	int err, retries = 0;
  
- 		folio = alloc_hugetlb_folio(vma, vmf->address, false);
-@@ -6050,13 +6056,15 @@ static vm_fault_t hugetlb_no_page(struct
- 				ret = vmf_error(PTR_ERR(folio));
- 			else
- 				ret = 0;
-+			if (pagecache_folio)
-+				filemap_invalidate_unlock_shared(mapping);
- 			goto out;
- 		}
- 		folio_zero_user(folio, vmf->real_address);
- 		__folio_mark_uptodate(folio);
- 		new_folio = true;
- 
--		if (vma->vm_flags & VM_MAYSHARE) {
-+		if (pagecache_folio) {
- 			int err = hugetlb_add_to_page_cache(folio, mapping,
- 							vmf->pgoff);
- 			if (err) {
-@@ -6071,8 +6079,10 @@ static vm_fault_t hugetlb_no_page(struct
- 							folio);
- 				folio_put(folio);
- 				ret = VM_FAULT_SIGBUS;
-+				filemap_invalidate_unlock_shared(mapping);
- 				goto out;
- 			}
-+			filemap_invalidate_unlock_shared(mapping);
- 		} else {
- 			new_anon_folio = true;
- 			folio_lock(folio);
-@@ -6497,14 +6507,15 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
- 			     uffd_flags_t flags,
- 			     struct folio **foliop)
- {
-+	const int vm_shared = dst_vma->vm_flags & VM_SHARED;
-+	const bool is_continue = uffd_flags_mode_is(flags, MFILL_ATOMIC_CONTINUE);
-+	const bool alloc_pagecache_folio = vm_shared && !is_continue;
- 	struct mm_struct *dst_mm = dst_vma->vm_mm;
--	bool is_continue = uffd_flags_mode_is(flags, MFILL_ATOMIC_CONTINUE);
- 	bool wp_enabled = (flags & MFILL_ATOMIC_WP);
- 	struct hstate *h = hstate_vma(dst_vma);
- 	struct address_space *mapping = dst_vma->vm_file->f_mapping;
- 	pgoff_t idx = vma_hugecache_offset(h, dst_vma, dst_addr);
- 	unsigned long size = huge_page_size(h);
--	int vm_shared = dst_vma->vm_flags & VM_SHARED;
- 	pte_t _dst_pte;
- 	spinlock_t *ptl;
- 	int ret = -ENOMEM;
-@@ -6532,6 +6543,18 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
+ 	/* This should never happen */
+ 	if (from > to) {
+@@ -6947,6 +6964,7 @@ long hugetlb_reserve_pages(struct inode
+ 	if (vma_flags_test(&vma_flags, VMA_NORESERVE_BIT))
  		return 0;
- 	}
  
-+	if (alloc_pagecache_folio) {
-+		filemap_invalidate_lock_shared(mapping);
-+		if (!hugetlb_pgoff_valid(mapping, idx, /* partial= */ false)) {
-+			if (*foliop) {
-+				folio_put(*foliop);
-+				*foliop = NULL;
-+			}
-+			ret = -EFAULT;
-+			goto out;
++retry:
+ 	/*
+ 	 * Shared mappings base their reservation on the number of pages that
+ 	 * are already allocated on behalf of the file. Private mappings need
+@@ -7025,7 +7043,8 @@ long hugetlb_reserve_pages(struct inode
+ 	 * else has to be done for private mappings here
+ 	 */
+ 	if (!vma || vma_test(vma, VMA_MAYSHARE_BIT)) {
+-		add = region_add(resv_map, from, to, regions_needed, h, h_cg);
++		add = region_add_limited(resv_map, from, to, regions_needed, h,
++					 h_cg, chg);
+ 
+ 		if (unlikely(add < 0)) {
+ 			hugetlb_acct_memory(h, -gbl_reserve);
+@@ -7088,17 +7107,28 @@ out_uncharge_cgroup:
+ 	hugetlb_cgroup_uncharge_cgroup_rsvd(hstate_index(h),
+ 					    chg * pages_per_huge_page(h), h_cg);
+ out_err:
+-	hugetlb_vma_lock_free(vma);
+-	if (!vma || vma_test(vma, VMA_MAYSHARE_BIT))
++	if (!vma || vma_test(vma, VMA_MAYSHARE_BIT)) {
+ 		/* Only call region_abort if the region_chg succeeded but the
+ 		 * region_add failed or didn't run.
+ 		 */
+ 		if (chg >= 0 && add < 0)
+ 			region_abort(resv_map, from, to, regions_needed);
+-	if (vma && is_vma_resv_set(vma, HPAGE_RESV_OWNER)) {
++		/*
++		 * A concurrent rollback removed entries after region_chg()
++		 * counted the range, so we charged for too few pages and
++		 * have to recount, recharge, and try again. Limit retries
++		 * to avoid livelock under repeated rollbacks.
++		 */
++		if (err == -EAGAIN) {
++			if (retries++ < 10)
++				goto retry;
++			err = -ENOMEM;
 +		}
-+	}
-+
- 	if (is_continue) {
- 		ret = -EFAULT;
- 		folio = filemap_lock_hugetlb_folio(h, mapping, idx);
-@@ -6629,11 +6652,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
- 		WARN_ON_ONCE(!folio_test_uptodate(folio));
- 
- 	/* Add shared, newly allocated pages to the page cache. */
--	if (vm_shared && !is_continue) {
--		ret = -EFAULT;
--		if (idx >= (i_size_read(mapping->host) >> huge_page_shift(h)))
--			goto out_release_nounlock;
--
-+	if (alloc_pagecache_folio) {
- 		/*
- 		 * Serialization between remove_inode_hugepages() and
- 		 * hugetlb_add_to_page_cache() below happens through the
-@@ -6704,6 +6723,8 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
- 	spin_unlock(ptl);
- 	ret = 0;
- out:
-+	if (alloc_pagecache_folio)
-+		filemap_invalidate_unlock_shared(mapping);
- 	return ret;
- out_release_unlock:
- 	spin_unlock(ptl);
---- a/mm/memfd.c~mm-hugetlb-serialize-page-cache-allocations-with-truncation
-+++ a/mm/memfd.c
-@@ -103,6 +103,12 @@ struct folio *memfd_alloc_folio(struct f
- 		hash = hugetlb_fault_mutex_hash(memfd->f_mapping, idx);
- 		mutex_lock(&hugetlb_fault_mutex_table[hash]);
- 
-+		filemap_invalidate_lock_shared(memfd->f_mapping);
-+		if (!hugetlb_pgoff_valid(memfd->f_mapping, idx, /* partial= */ true)) {
-+			err = -EINVAL;
-+			goto out_unlock;
-+		}
-+
- 		nr_resv = hugetlb_reserve_pages(inode, idx, idx + 1, NULL, EMPTY_VMA_FLAGS);
- 		if (nr_resv < 0) {
- 			err = nr_resv;
-@@ -138,6 +144,7 @@ struct folio *memfd_alloc_folio(struct f
- 
- 			hugetlb_set_folio_subpool(folio, subpool_inode(inode));
- 			folio_unlock(folio);
-+			filemap_invalidate_unlock_shared(memfd->f_mapping);
- 			mutex_unlock(&hugetlb_fault_mutex_table[hash]);
- 			return folio;
- 		}
-@@ -145,6 +152,7 @@ err_unresv:
- 		if (nr_resv > 0)
- 			hugetlb_unreserve_pages(inode, idx, idx + 1, 0);
- out_unlock:
-+		filemap_invalidate_unlock_shared(memfd->f_mapping);
- 		mutex_unlock(&hugetlb_fault_mutex_table[hash]);
- 		return ERR_PTR(err);
++	} else if (is_vma_resv_set(vma, HPAGE_RESV_OWNER)) {
+ 		kref_put(&resv_map->refs, resv_map_release);
+ 		set_vma_resv_map(vma, NULL);
  	}
---- a/mm/rmap.c~mm-hugetlb-serialize-page-cache-allocations-with-truncation
-+++ a/mm/rmap.c
-@@ -48,8 +48,9 @@
-  * hugetlbfs PageHuge() take locks in this order:
-  *   hugetlb_fault_mutex (hugetlbfs specific page fault mutex)
-  *     vma_lock (hugetlb specific lock for pmd_sharing)
-- *       mapping->i_mmap_rwsem (also used for hugetlb pmd sharing)
-- *         folio_lock
-+ *       mapping->invalidate_lock (when allocating page cache folios)
-+ *         mapping->i_mmap_rwsem (also used for hugetlb pmd sharing)
-+ *           folio_lock
-  */
++	hugetlb_vma_lock_free(vma);
+ 	return err;
+ }
  
- #include <linux/mm.h>
 _
 
 Patches currently in -mm which might be from david@kernel.org are
