@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914673;
-	b=X/Jr+aW0ayB5eU4D7cs13aC6XuEJEf4pZ2yg4ZBcysRLukmqqNlJjZU7vcPx7h97rT2N
-	 0e2706HUQrDvcp/VGLDGGKhpNIvK2sByVGs++dpaG8pB6xtjSEog8DT+QVp+Kvqc9U7gq
-	 HobdjrNrP+v6SKgQ328cQVeOInr0VhcwYJtEq/G4gYOyME738wjuRrjCi4A8USygi5Jxc
-	 S1SxLP39Oe3+J48FxQpKqmdx1BkzMQ6WiayiKbGYrHBJ7xAazZKIxdRdBDYj7yNqhBp6j
-	 Bf4ghdi2LlbP9T+w229g9QkPcvVbYYM0V/ByTfRvR2H372C5L/mQSaXyBiqxUqHWltw==
+	t=1796914675;
+	b=Zbv/BYI7m9Qm2BDlQh5zZMRvOqIPjVifxWhWtFurZjx7SWRc1Y1oVz6pYQ+BiaG6fO+p
+	 jVzxwyOJ1wFEHmwFRS7hCLJuoZlxx4xsROTnOoYUmtX7DOveL2dhR5HE5NPhIuW71ZCH1
+	 n9yM00hXVwLUITQYXdpyUw/sIVjdoDAxo9c0VT9f2XkjM4HuahcU2AuXcAXQjjDzSk4vz
+	 80p7KaW4BH6pC7tXCt1QnztPBL9YUefWlsLRmQrp6nOnYYuPqUqNUxmQKKHiaBCMork/X
+	 knJYG2e7wOuYV20Eb274EK9JxfNIfckriQOA2OXhev97VhWgXrxQqNqwptUGmvm5+aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914675;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=9sk806bzmU5HmkAdK8DIcASs4cFmGjhCuXr92yiCIH4=;
-	b=TJAA4OQCLnWO56Ql4dqLSGKFLVcBcoyYqN8BFndw/Emk1QRUyKv/xE1yOlaZ98arTgwT
-	 /f2OlUyz+kR2McCEBxxG2AXa4OWFuYBfqgrWnzSIYSTE8hf7s+EMcBMlbIJ0U4SsOOfBX
-	 DEUt3Foh6z1yIIvOtWV81HadeHwmIAhWnuH614pTo0fkP/94ZJhng1rDmLY+YR7v138d+
-	 afyNw8Ov7w+CgJaDaZZPbOuehbkEFrS7lHXZu9vtsmfLluYsoSiWVuOaGH0BaR6gXyYEE
-	 SlR/9cWv+YIC9j0QbbodWDPMbQqV7Y3z7lANxJJkFGp+BojGMw2EbfwKSprEQdTPaNg==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=j3/A4yaNNqM+/wj9V6l5wAWUx2c8+UymrlgZWHFRELc=;
+	b=Y9dC+8hUWxZbRZ9C675o/ymec3+YRqa9/T1jKtV6TpAOzvZCO5DqfNWdqiRI5uyW6hI1
+	 LHaVojAJJvFKx91JhkTc2Yq943PTc6lRDaJudUTj0sY5EbozN+UENnggPjiP26y7NIU+k
+	 qwGM65I4sLCKn1HzdAYmKPYcp8CNwsD8EbcZD7Pgn4M9uBv+seWx5bnWkI+KixB2NP3Ya
+	 mBj0TMpFKvF7mRaiG1iECrUxlx9SS1EX8EytS7AFTDcb902vblR/H5+1Ntb/+UpSgyJYC
+	 8ZOxyqpVv3Pl11KHBjUJB73Rp3pwAcpPKps3078lmjlTXg7zqGePOoWEdSdKE/Dir1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbqXC6nz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="CGPe/3ju";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9249A606A335;
-	Thu, 10 Dec 2026 14:57:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D72606A330;
+	Thu, 10 Dec 2026 14:57:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbqXC6nz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 400131F00A11;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CGPe/3ju
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26C121F00A17;
 	Thu, 10 Dec 2026 14:57:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914673;
-	bh=9sk806bzmU5HmkAdK8DIcASs4cFmGjhCuXr92yiCIH4=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796914674;
+	bh=j3/A4yaNNqM+/wj9V6l5wAWUx2c8+UymrlgZWHFRELc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GbqXC6nzt2wSQ+AzmswCoWCjNwVKA++eQ7JcYX8qC+DXPCnEmCauFeDeGCpa2RHYu
-	 WkXKNzUqc+lohHNBRaOlMCNOonoMZjTDRnudJuSnOgbxnT0Al1rz6VAxx5rslrvHS/
-	 PuCeYZZOo8YqA7ygALegw+ZYWE46uzVM/bv+EB+/sxlvbvU1oIMNGBCFI0clWXSLjO
-	 G3dEckqllAin8LRQcAeuwIKRCYMVF38nN19pk8xumWNLK1n2L3zdRaqE026p92vwoB
-	 m9Uub0hy7QSZo3IUFfwKIN76WiH62S9fvfB25asDIEkWNpPZBog3yEG3roiFaW/vee
-	 PTy9gMkRpLz2w==
-From: SJ Park <sj@kernel.org>
+	b=CGPe/3ju8PHe24wd8XCuQRurCopLH6lfrxWrhe25AN/SNIzV5NQyljefFAkC57FgZ
+	 p/iCOEozqekG0U3WNaK+3yVYMtb3ZrSQAyc/Ncd7puTJOb2c8n5cun6pB7+kVRrBX1
+	 HHPX+MCFsAd33HGlUrPpbfGBQvgvFj/aBiY+6nS0=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: damon@lists.linux.dev,
-	Yifan Feng <evanfengff@gmail.com>,
-	SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	David Carlier <devnexen@gmail.com>
-Subject: [PATCH 6.18.y] mm/damon/core: fix damos_walk() hang with zero watermarks interval
-Date: Thu, 10 Dec 2026 06:57:39 -0800
-Message-ID: <20261210145739.98617-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <2026121005-tint-possum-62ac@gregkh>
-References: <2026121005-tint-possum-62ac@gregkh>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Chris Mason <mason@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 314/592] lib/buildid: Check the file type before __kernel_read()
+Date: Thu, 10 Dec 2026 14:36:25 +0100
+Message-ID: <20261210134040.389887262@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+References: <20261210134032.263532301@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,79 +64,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yifan Feng <evanfengff@gmail.com>
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-kdamond_wait_activation() cancels damos_walk() requests while all
-schemes are deactivated by their watermarks.  But it returns without
-waiting when the watermarks check interval of a deactivated scheme is
-zero, which is the default of the DAMON sysfs interface.  The kdamond
-main loop then runs with all schemes deactivated.
+------------------
 
-In that state, kdamond_apply_schemes() finds no scheme to apply and
-returns before it calls damos_walk_complete().  The walk request is
-neither completed nor cancelled, so damos_walk() waits until the
-watermarks activate a scheme again, possibly forever.
+From: Chris Mason <mason@kernel.org>
 
-For example, with a scheme that has the free_mem_rate metric, zero
-interval_us and a high watermark below the current free memory rate,
-writing update_schemes_tried_regions to the kdamond state file never
-returns and cannot be killed.  The writer holds damon_sysfs_lock, so all
-other DAMON sysfs writes including "off" fail with -EBUSY meanwhile.
+[ Upstream commit 03b36597131397fc5db78306b3fae5e7513b0cfc ]
 
-Cancel the walk request in kdamond_apply_schemes() when no scheme is
-activated, as kdamond_wait_activation() does for a non-zero interval.
+freader_fetch() consumes a TCP socket's data, or blocks until data arrives,
+when a sleepable caller fetches the build ID of a VMA that maps the socket.
 
-Link: https://patch.msgid.link/20261123150049.81317-3-sj@kernel.org
-Link: https://lore.kernel.org/20261121025626.75981-1-evanfengff@gmail.com
-Fixes: bf0eaba0ff9c ("mm/damon/core: implement damos_walk()")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: SJ Park <sj@kernel.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Cc: David Carlier <devnexen@gmail.com>
-Cc: <stable@vger.kernel.org> # 6.14.x
+In sleepable context freader_fetch() reads with __kernel_read(), which
+calls the ->read_iter() of whatever file the caller passes, and nothing
+checks the file type. mmap() of a TCP socket gives a VMA whose vm_file
+is the socket, and the ->read_iter() of a socket is recvmsg():
 
- mm/damon/core.c |   10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+    do_procmap_query() or bpf_get_stack_sleepable()
+      build_id_parse_file(vma->vm_file)
+        freader_fetch(r, 0, 18)
+          __kernel_read()
+            sock_read_iter()
+              sock_recvmsg()  /* no MSG_PEEK, blocks unless O_NONBLOCK */
 
-(cherry picked from commit c66912d6e0beb291786154849f4ab69901d1e607)
-Signed-off-by: SJ Park <sj@kernel.org>
+The fix used here is to fail a sleepable fetch unless the file is a
+regular file or a block device.
+
+Fixes: 777a8560fd29 ("lib/buildid: use __kernel_read() for sleepable context")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+Link: https://lore.kernel.org/bpf/20261203163126.48697-4-mason@kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/damon/core.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ lib/buildid.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index ac6a7e2d93474..3f3ef7a0c0b8b 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -2371,8 +2371,12 @@ static void kdamond_apply_schemes(struct damon_ctx *c)
- 	unsigned long sample_interval = c->attrs.sample_interval ?
- 		c->attrs.sample_interval : 1;
- 	bool has_schemes_to_apply = false;
-+	bool has_activated_schemes = false;
+diff --git a/lib/buildid.c b/lib/buildid.c
+index 59f7deb21b1e7..c8b937da924a7 100644
+--- a/lib/buildid.c
++++ b/lib/buildid.c
+@@ -118,8 +118,15 @@ static const void *freader_fetch(struct freader *r, loff_t file_off, size_t sz)
  
- 	damon_for_each_scheme(s, c) {
-+		if (s->wmarks.activated)
-+			has_activated_schemes = true;
+ 	/* use __kernel_read() for sleepable context */
+ 	if (r->may_fault) {
++		umode_t mode = file_inode(r->file)->i_mode;
+ 		ssize_t ret;
+ 
++		/* ->read_iter() of a stream waits for a peer and consumes data */
++		if (!S_ISREG(mode) && !S_ISBLK(mode)) {
++			r->err = -EINVAL;
++			return NULL;
++		}
 +
- 		if (c->passed_sample_intervals < s->next_apply_sis)
- 			continue;
- 
-@@ -2384,8 +2388,12 @@ static void kdamond_apply_schemes(struct damon_ctx *c)
- 		damos_adjust_quota(c, s);
- 	}
- 
--	if (!has_schemes_to_apply)
-+	if (!has_schemes_to_apply) {
-+		/* The walk cannot be completed while no scheme is activated */
-+		if (!has_activated_schemes)
-+			damos_walk_cancel(c);
- 		return;
-+	}
- 
- 	mutex_lock(&c->walk_control_lock);
- 	damon_for_each_target(t, c) {
+ 		/* __kernel_read() warns if the file is not open for reading */
+ 		if (!(r->file->f_mode & FMODE_READ)) {
+ 			r->err = -EINVAL;
 -- 
-2.47.3
+2.53.0
+
+
 
