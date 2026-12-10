@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933908;
-	b=OTCzY8NzIbIteaIkYAKxGboOQusd695y63WMIe+NA07WpN/Xx7teOGys8knqM85HCDnj
-	 eIXNJHWZ8Cmea8bF5wJWriC3UspAXfMm2DhvbkmjPUcLnmrCOzBS8OQ+xNZfVrq/hmrxp
-	 T2hlwoo/0Wm7O8dMKJojvizCBTiu4obUsNvN4FYIbo7SRRc5JfZP4GK2c4eW84KR/ArIK
-	 /LAGSZp6hLGQwPDkXupWkRzDiG3pLMPJiPnF/eSvH+ljgg8jpbUIOAQMmhqan6oVCLMXV
-	 BzROY4TXcXYcLgOcOU18mwaV/d3Lffu9Qia5UkXbWE9wauyLSpThGzYs2etUb6P03+A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933908;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=x6VS9ci4GasxZdV4eWka25IBKYYy6p5l0Wlde3TwGuA=;
-	b=akPxhliCRWmalTRFd9L0pEYJ9+7JOalYsJiUaYHus6k+kqM0pETvddPtEVlCrovDgxEJ
-	 9z9Ex+sZgKPGtUu/91eobtic4mfCTb66sCdP0h3UJhUNX37ePrtgUPTmeQgmCBMUWjHzz
-	 C8Lp/kce2j8kHilW0zIhlDzgudvPpGLid6cIbwFSHlwHARij8Et+soxbNttrJA7QuAqPc
-	 i6b/GLYWuDvTk97CJx8SiLPQNlvki2rClUImo3dpUXUkpoRjjLTc3/0Uf5ljFTa6Xu4eY
-	 j5ftbBJWCEG7GmiYmQ1A3CABLttSZVf8qOI/jsRZG/URssOPjZvZrU8hE2hId9Sg/+A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfRrecd5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.161
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796933913;
+	b=g2DVa4XYJbl+ArCQSmtkP2aElqQ1gyzivfifzFdFLPBVXlMITEqP2b/QxXoRwafzNIYe
+	 R7rAaUaUPtoNN8ZgrXPgkb3kuYAXirIm4XhwekLsUv0bNyMbJ4/+8cFfYaHVmcExSykhP
+	 r4xjLIXYaQOEDP2lYa0Z94dkLrDACJMgfSadptp/P9I9+uYAuyiZ/mzN3hX8lLX2Psm78
+	 jZrbT1xGtWkefy73Ei1dmcm3IwDuBMsGjXyLAUQicsDwIS4lvTbksajLEEwU0oE7fr/4A
+	 dqR2VyoGk1KPhoCYqXWCSPLo1DPYnel0wAqSl3OPmZRs+BSH1icGInmZQfy+IHsvX3g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933913;
+	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
+	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
+	 X-SimpleLogin-Want-Signing;
+	bh=IUiT7OfVzWUhrz6/aUM3BDHwnxXhobh0JNTCvI5lFKw=;
+	b=MttgAeyot5p6OCT+ig5zqzTDVt4O+uMxfeUU3zanAwyPXj5DFe1sOT4Ny5qRXDEeh9Ab
+	 EobZgHqDQd3gdgd8v7+Q0gozgKDknncyDOyHsPpFfVkF8EWomHeFSuAHgAZNyjEv77N7M
+	 8vW+zFcY2zQoie25Ghl2pgPOodUBX03og9h/6UojeuLpCN8jQeahgCNFm/YyobWOZXumF
+	 nqiB6KCl5702IS1zCQ1UKu9doh3lVV3LhWGVhIu/S5d7HbpFFsE7qO2Jqjelr7yrCa+fX
+	 rtJ0yDscNSZJ4vG58gzq62sy1O3x/4oXvhAD228n9FJ00wpol8hYmbtzi7hcMi6T1Wg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=8alias.com;
+	spf=pass smtp.mailfrom=8alias.com;
+	dkim=pass header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=ZAXFxD59;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.161
+Received: from mail-200161.simplelogin.co (mail-200161.simplelogin.co [176.119.200.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 132EB606A31A;
-	Thu, 10 Dec 2026 20:18:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E1F606A331
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 20:18:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E1F606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=8alias.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8alias.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfRrecd5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8AC01F0092B;
-	Thu, 10 Dec 2026 20:18:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933907;
-	bh=x6VS9ci4GasxZdV4eWka25IBKYYy6p5l0Wlde3TwGuA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BfRrecd5aANmVNZ0+xe64nOAsKpvLylCgrC7cNppr7SsHwiysQadFwOn3ZtqFAH6O
-	 Svo38wL1VJlmSvywHbKSD01wOz7FPW8bx0p9Ku/+gL1Rq02tIxMnypb1Ar2+uPDr3I
-	 /4KcrlTXj0rND4MhKwxnRuuFv47lNQI974tmFG4mgB76Sjrk0gtZYWI8zP9GsetFG5
-	 RE4U8US3the0+gPeKDsAyFWTOm6Guk0uBOBB/Wnr7EPwnsu/L/BhFAC1s4r7+Q1ofR
-	 s6BVWf7atZcnU1a7VLBgt5epDZzTzxxsNWhA5SdRZBUL+6q31Q8+7CQ30t+ZooX0dc
-	 goVm0inpTyR/Q==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Andreas Gal <gal@cs.uni-magdeburg.de>,
-	Vojtech Pavlik <vojtech@ucw.cz>,
-	"Zhang, Jun" <jun.zhang@intel.com>,
-	"He, Bo" <bo.he@intel.com>,
-	linux-input@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [RESEND v2 09/10] HID: debug: Hold driver_input_lock while dumping raw report descriptor
-Date: Thu, 10 Dec 2026 20:16:20 +0000
-Message-ID: <20261210201714.3623433-10-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210201714.3623433-1-lee@kernel.org>
-References: <20261210201714.3623433-1-lee@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=ZAXFxD59
+ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1796933905;
+	cv=none; b=awc/tzWUS3huU1gXf0wiWuTmelrppErDk+Q7knIVvB0lEQ9MwseMnq334IzzSBfG3vc9puBfwuPO2mlAW20IltkeQljThOTGaizMGFc+/09pLlve0id38KcoV+rjysI7HQxr3u3XVt6bCiyDyfnoSy9eYpCiQwSKoG6uedYcEhpTvbEmq/VrrdTd9UGTCF1m62D6b311yKCjgfy9CuaCbBkUymv2QeaM7vXEcU1BkxJj1NCaAqYjA8lUyGKHj/xeA94eWN3EOJMBGcuKnFknve0sxx/1Nl26Of2DoxtBFCsyRmrTXQQblIbuZNjlcs0VlCk5mRCKyyyR8AbMquWFNg==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
+	t=1796933905; c=relaxed/simple;
+	bh=IUiT7OfVzWUhrz6/aUM3BDHwnxXhobh0JNTCvI5lFKw=;
+	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=Dhim/Q1afj9X3DSSeJHA7kWeXsF08EvKj3x0sDVN/m6rgyyVvICyi6YngxPq/dTJ3RkauvaDvLEI+ZR/9UjRLOYHZD79fSSWFxO68Vc7f80pMeh+Hp4sltT7ZnxpNO5jZkPT8KEZWcbfzQ9omYiTUkZfw5Nb5wp0KPCDOvHaWFzUCzWGXkjwBa0paJ+ySjDQcYKbhem/WSxbG5pP5WRlMxhopGWStRY/LPoKixMMODPmAQbD1oNAXK32kKVKwrUGPKWs7PxZTE/yFXPzaY7vW73xdNl7tAbWxMzRFv5nOg5sblbOWMXBqTC87bX1XwCrcJy6A74inIFJVY7QhcPNjw==
+ARC-Authentication-Results: i=1; mail.protonmail.ch
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=8alias.com; s=dkim;
+	t=1796933905;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IUiT7OfVzWUhrz6/aUM3BDHwnxXhobh0JNTCvI5lFKw=;
+	b=ZAXFxD59IJtMAYZYDhSEUJxFgeBR3MVMbP2zui8Jvhb0iwRxZd/4YRDEgpyhKhG5HL6B16
+	kHE8ogXvGzZjrezWq3DAgnEZPiSWWHXFNgcuqAFX7mWJtNi7pybElbpHHfsz/tRoBR8ZJL
+	0Rs9AGJ26YErfUzTaZHfUOF8jycY3To=
+Date: Thu, 10 Dec 2026 20:18:18 +0000
+Subject: Re: [PATCH RESEND 6.12.y 0/2] Fix ioremap of addresses above 4 GiB on
+ x86-32 PAE
+In-Reply-To: <2026-12-10-1-daily-reply-0010@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,59 +64,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: =?utf-8?q?Radek_Marci=C5=88a?= <github.unusual340@8alias.com>
+To: Sasha Levin <sashal@kernel.org>,stable@vger.kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>,Ingo Molnar <mingo@redhat.com>,Borislav
+ Petkov <bp@alien8.de>,Dave Hansen
+ <dave.hansen@linux.intel.com>,x86@kernel.org,Andrew Morton
+ <akpm@linux-foundation.org>,David Hildenbrand
+ <david@kernel.org>,linux-mm@kvack.org,Arnd Bergmann <arnd@arndb.de>,Michael
+ Kelley <mhkelley58@gmail.com>,linux-kernel@vger.kernel.org
+Message-ID: <179693390501.7.3488757405834672446.1850839084@8alias.com>
+References: <179685226611.7.829265824136840032.1847888462@8alias.com>
+ <2026-12-10-1-daily-reply-0010@kernel.org>
+X-SimpleLogin-Type: Reply
+X-SimpleLogin-EmailLog-ID: 1850839085
+X-SimpleLogin-Want-Signing: yes
 
-hid_debug_rdesc_show() reads hdev->rdesc and hdev->rsize and formats
-the raw report descriptor before acquiring hdev->driver_input_lock.
-When a HID driver with report_fixup() unbinds or HID-BPF reprobes the
-device, hid_device_remove() and __hid_device_probe() free hdev->rdesc
-and hdev->bpf_rdesc under hdev->driver_input_lock while the debugfs
-entry remains accessible, causing a use-after-free in
-hid_debug_rdesc_show().
+> Greg declined v1 over the @8alias.com sign-off, and this resend
+> carries the same one.
 
-Acquire hdev->driver_input_lock at the start of hid_debug_rdesc_show()
-before reading hdev->rdesc and hdev->rsize.
+I thought the problem was potential impersonation, that's why I
+provided proof of my GitHub account which has a 7 year history. But if
+the problem is the alias itself, I could send a v2 with the only change
+being the email address.
 
-Fixes: cef0d4948cb0 ("HID: debug: fix race condition with between rdesc_show() and device removal")
-Closes: https://sashiko.dev/#/bug/linux-31c0bbf2-e4e7-41e6-ab3b-0d17dfe45389
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/hid/hid-debug.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+But my email is private and you won't find it anywhere, so I'm not sure
+what difference would that make. Plus I already use this alias for my
+GitHub commits, so it's already out there.
 
-diff --git a/drivers/hid/hid-debug.c b/drivers/hid/hid-debug.c
-index f44e6e708404..56207dea4aa7 100644
---- a/drivers/hid/hid-debug.c
-+++ b/drivers/hid/hid-debug.c
-@@ -3654,10 +3654,15 @@ static void hid_dump_input_mapping(struct hid_device *hid, struct seq_file *f)
- static int hid_debug_rdesc_show(struct seq_file *f, void *p)
- {
- 	struct hid_device *hdev = f->private;
--	const __u8 *rdesc = hdev->rdesc;
--	unsigned rsize = hdev->rsize;
-+	const __u8 *rdesc;
-+	unsigned int rsize;
- 	int i;
- 
-+	if (down_interruptible(&hdev->driver_input_lock))
-+		return 0;
-+
-+	rdesc = hdev->rdesc;
-+	rsize = hdev->rsize;
- 	if (!rdesc) {
- 		rdesc = hdev->dev_rdesc;
- 		rsize = hdev->dev_rsize;
-@@ -3669,9 +3674,6 @@ static int hid_debug_rdesc_show(struct seq_file *f, void *p)
- 	seq_printf(f, "\n\n");
- 
- 	/* dump parsed data and input mappings */
--	if (down_interruptible(&hdev->driver_input_lock))
--		return 0;
--
- 	hid_dump_device(hdev, f);
- 	seq_printf(f, "\n");
- 	hid_dump_input_mapping(hdev, f);
--- 
-2.56.1.987.g2ec0ab4260-goog
+Greg didn't reply to my question in the old thread, but he probably has
+a lot of things to deal with, so I understand.
+
+Also, this is my first time contributing, so I apologize for any
+procedural mistakes!
+
+Thanks,
+Radek
+
 
