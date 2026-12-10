@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796863457;
-	b=nU7s0U9B3/Zk/U0oRzNnXeuz33oq9B/hXZSxdOYZvicc7iF2cni/h6Kmf2w3TnuqS6zW
-	 5b2+eG7B0FKNDS5+nOYjVG3+YwFjJmZxiHJJ3IHvI/XcOyPbVeYqfvhq+Vaf+eD3ghW9H
-	 y9RwhP8Z7L3Qv5d1OuSZORsnMomrdBN8BZAZAyBmgj1OJw474a05e2JtOp+t7Rajy5AMU
-	 gUhr3mkcQTmzpSHhBWVVwI8wIU1FMcakhb07ZZYzDfu3AmthlTpsCaD2azSnGfvgDnhJ3
-	 KQzEVyOm2KCyv7JqiXCKYHxJFPSzZn+ICqujOOQ/IXn0LVvF+Eg/8Se1a/E0dO6GWAg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796863457;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5K/3pgRbs38VipDUKbMdNa86J9PZ6yTjHoTAOVaZWTg=;
-	b=JT+bjdKnV51QauoptjtPmG4G1D5Abxc3//ZLPMAnmbQllShDp5E7t0PCUscdyR2cDSF4
-	 igZlSZT7VRjiIXXi4dCNkD/ctgvdvErea9QrapHHy6f7QSAJ5VvbeqGCIvyUBD508rBaW
-	 BeScttOzNg6RoiMyvnFssnXhNSuhNL4IQX3OWL7Z5j/qA/ikutH6QQqZubHfEovcShU7k
-	 s3egVHX7iGwDNeeehNyVkT0taIAHZwwyHJzeHLzCZEWl7h/ryOGpI5lo3UlLQh+ueQuBj
-	 7kG0sz5EiE7E+yMY27VhS/ZRAo0zAfFsansuJp9sGo669Hjc91lyRDPU/JDpOMcMLtg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="klhOlHM/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB17606A31D;
-	Thu, 10 Dec 2026 00:44:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=klhOlHM/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796863456;
-	b=V9UqoueSEdUYmWw7zUM570yNEuctZV2hVatwRU4JxLupT4nKKybvBzEviJf8/UjyiUd3
-	 WRvHktD/UDvEE+VWZzPHtYT7Qb890BgECRWnOPw+/R26P3SucdzVJw2vqLgYV+m6cIU1R
-	 zgPMA7IqHATCVQnDADGkK3pHZK595PF/k0QZSmro02C41zD8DOCxqL+/Fj4MPqr6ZBBuQ
-	 OWyFarU/ClOU1MYr29iYZEUkCifKNuYDzu8vUVr0eu2KKzpNYQ/mQ4NuY9syxG9aO3g3s
-	 nnY2+P3/lMNpZby7VJX7Y8JlPgkp0+c2fZZOQn+S9ZzYrrjQ0bh5/3l5X1dM/i81Htg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796863456;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5K/3pgRbs38VipDUKbMdNa86J9PZ6yTjHoTAOVaZWTg=;
-	b=nf6tMX5E2IH6t3JTQx4UIRupAesrHs9tMXeF8Ecxt/g/73DQZI7hZwWaFzxTTtdnv6in
-	 Y+JWtgH1ACumsP7uh/NkWlxUMhu++qzsRIfC0OJFjaRLfNez+2gAX5zZC7ZucK61UUpTg
-	 qvHOZqcoQTpBzJPKqBbW2ZTuJSUjDZflHd2gvTBeii8kY9CXkOudOfe91kIiOf/YH6d/p
-	 XKq8I1rkN6h9Fu5yXGWGJyCrSn3crC+V0fLGFEvVgrz/GEPnN5HRqEjYKRK42pN4AzWTs
-	 a9P6ZrP0+7SAdtSiNimGmxzIVHYCCcOqekY48w7R2X618QgKbFpy5BIfr4enSzs/lig==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796864519;
+	b=Gv+AkIHGdDaMdB1UACNu0X3VbCHTTs27BdXHkamMemmry2gbDnICCYB1xdUhTVrGgMkq
+	 uMyRBVppOk4tzXWaLaKKq/+DRDx+9X+eyr7S6ICJrep29/CZHtrd8LXYbYPqkHoNPL4Ae
+	 +fKUrFyDUj3euRmXPNlSVWJW6Li6rAQadZBvhuJhTHvv95bPUicOZa85itFPKQ8/NvbkA
+	 XvlHDdMilxf1D1isudCGCOK9OcuXMfB5dEUIbA8nM29v/LVcyJvPtnnu0VsLsg8IL5wbd
+	 5DVqRpz9sKEEJKAg4434wh786ZW0phxtij51bUfUNQ2BYJ4fYe7b29GHVBFnolkNixA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864519;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6BlWQlrExd2OhH+F1qYk7ivALHZ6TpKhE79ha+QyKLY=;
+	b=niOAAO4gGPVLsGjWYBN4QrFXffBl3H7OCEwUBu0ISew0vCaLuLLI8/nEAcO/VMZWTMHm
+	 lQlURKirFjB7QYh/dQJC1ZZ9S5szU96ZyHiNLeJlkN1pVUUEhh9r6gvmSsiWr0R9/lIRe
+	 YunDIms8LG/MD1PXHxfpOTvTmoCq3bKlnSikDaz/iuIjP3j/XoGh3RyINjic4UPNTwum4
+	 yqNUJd7v5oWmH35T8uOuXlAdmWPmmrBbRj030S8FESG2F4v2wro/3orYRvaQGoawWy6Hd
+	 34b/IdWA0xvS04m5Da/HQsJN2ZtX7o3cL8Lw/EbeKETR55Q8fxMfM0cWpx5f5GoI8kA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IpEM8GBB;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DEA861F0092B;
-	Thu, 10 Dec 2026 00:44:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796863456;
-	bh=5K/3pgRbs38VipDUKbMdNa86J9PZ6yTjHoTAOVaZWTg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=klhOlHM/iZRs5KjpwGXc6WWYavYsLwuq07CUVKDVj8K1EkDzZRwOwRID1ZJH8dArI
-	 U9eshbE7t1V1muBnwzJpWb2Lx7/q7gHhAkqyalGQ+ieSE+oi+6AAqhzfaN6Tch1kzn
-	 npANTOmrF8GnD7mWsijXo9gDvdxm+LXK35h0oRB9ERS2bvSALfxt+b7p/hPxPjKUfc
-	 D/iq/BUBYYpXQAElZ2uAHzrJ6VVuUBrFoUKWfItLHd6sVsCYwX5VR08nqPRNYU/ty4
-	 P3XUxTdtZpZMEpmfBK/IRsfncFuBWpwbuIODiLPjWIO7/uEpia/+NCplyiW2HeHvDd
-	 +OssPHFqhT6eg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3D68351C78;
-	Thu, 10 Dec 2026 00:44:15 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Thu, 10 Dec 2026 01:44:10 +0100
-Subject: [PATCH] ceph: remove a closed session's caps before unregistering
- it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BEB8606A323
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 01:01:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BEB8606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IpEM8GBB
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3869f03af6aso512410eec.1
+        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 17:01:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796864518; x=1797469318; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6BlWQlrExd2OhH+F1qYk7ivALHZ6TpKhE79ha+QyKLY=;
+        b=IpEM8GBBIbphrkQKPJhf2nX/lUbuDFqxIsV7Abaj1/bXOHwGlWEpeqYCv9eQXDXZff
+         3XDMViRpPkpilx596PbTufr7yBzvzzDAJLqZcWNvoYhmfSvShaVpgH8l1pYHpjejPN/v
+         WxjIpw9XFA+BDOT69t6DjWWlq5e7sjrUQ/BzaYMQFGChVaQBczW1NZL9qlKcaciuV63T
+         ouFu/4MrDd7WRtceqoOjN1wZ2/sHemm1a44T8fSA4AQWq0EebMXyvCYAA+ZAbDf/VBBb
+         8T1oCyZsnKXi1pDUeY1oI4L7QsDCiz+jvhK1ofesXnZwCpsmTxOwUaF5LD62wwo8uwcb
+         wDPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796864518; x=1797469318;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6BlWQlrExd2OhH+F1qYk7ivALHZ6TpKhE79ha+QyKLY=;
+        b=VQbwyfWiQT2QkuMWqwFCWezmbeyWDowRpMa7sLjna+UVdIMkACEgs1F/TAqYW8Wnfh
+         lHD8Fw9m+l98ZMcPrF8ihkZRbWh6AVUXzGBzq85VRcb3V192eKfeiU8tTzFtCBC3KAWS
+         s9YAO9SJbBoTOa1iEyJYgo6GXbqdJ3XSOUqDoBI88Q/p7gD7nvMMiAB7kS2QGvunBqn/
+         6kADvRwIO+96RAr03mb9BwIgUFEZAbulzTaeean3Ji6KteljJUG/l6siVWoR38Rxy+rG
+         ggn5s5KdntEywa5LhcbJ124gHY0SGyBqGwwa0euJINOPhxOS47bPG/PMXLUXZ7WRZWfm
+         +BNw==
+X-Forwarded-Encrypted: i=1; AL+hErGR9wfLPq3+r9PKCn0vVMiXlx22BEYoDg36xFFi4fNk6cUwE/UvEkNvVwIwxiuVRE/0QJbssLU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEoCKYt6MHr2lob9pte4ZQy15zVDggHFA4eGgXptFZh7U0yC9Hc
+	2lp7KeUtA0/nL7QCeJAWwQu9NNwCosLRUCu5NBGZZvJwhycZea0ceYgt
+X-Gm-Gg: AZFdTZcpjCEMVX9M0eTbxAUkzVZkJNGdaIgrnIdLadnG1PMPKVLCCcKwpJ6mmyIpF6j
+	YOY4RW/9/Tgi2QIY9lR7xfUdqhaA6d1HjL7ivZJW1F/eYv/m6buRzsM1peW4+71SeUCrVxn2BWa
+	Nd9on0Wz2sYiBy+Xj07woVaw363Q3Hi8BcpXsa8LHRwdYxLI9CKZfPW2locIzR7zW8aROblVhNJ
+	8vxbg7ND+a5Uv/CcP/ziSCNZoHvvmTfH2k6Sz3g9kPkIFLPq8czSnt6tdt0cX9DjHngtrsv7E85
+	6Sct9A5oTcHTKxRFUBf60ser8/XUOdmgWXTuwk1KDpBQoJ/9FZdWP0EjWeBnEAUlzKFk8zkP0gX
+	6vRMG4QOGMJ1634ZxbxwtFJHb5N4b8EYdFArALcGdu4MGLa9ZnmxZHmP0W1EynPFwgWZlP05h0b
+	bwfqZmYP8CHIFF28EgW2IIW7svP8s7Kdbu6I2XGXkLC+L49pYV47Dz38o64sW6pxBnhHheWHhWM
+	FcAb+RufJc3X4eEEI8vB6P2aDuFkyyj1a+w9y7//3WxyEyp5Is6U4ZojtrRrYU252sAUm4r1T3k
+	ervm3e2oEa8hWEw0EN91XNnOzljHnW5cr48oz422uTZXOWLF1t4WlJtlNDv6B83tlKM=
+X-Received: by 2002:a05:7300:7fa6:b0:387:632e:ab64 with SMTP id 5a478bee46e88-389ccb3fcdbmr1825476eec.13.1796864518073;
+        Wed, 09 Dec 2026 17:01:58 -0800 (PST)
+Received: from jin-INTEL.cs.utah.edu ([155.98.68.8])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becacae2sm26748796eec.3.2026.12.09.17.01.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 17:01:57 -0800 (PST)
+From: Jin Huang <studyjinhuang@gmail.com>
+To: Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	Jin Huang <studyjinhuang@gmail.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] selftests: cgroup: fix pipe fd leak in test_memcg_sock()
+Date: Wed,  9 Dec 2026 18:01:25 -0700
+Message-ID: <20261210010125.723547-1-studyjinhuang@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,188 +106,81 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-ceph-capfix-session-close-v1-1-d7b52853cf3e@clyso.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMUQrCMBCE4auUfXYhSdWiVxEfku1oV6QNWZVC6
- d1N9fGHmW8hQ1EYnZuFCj5qOo01/K4hGeJ4B2tfm4ILRx+847RnQR5YYr7pzAbbLizPycDtKXT
- O9/EgqaNK5II6+vGX67/tnR6Q12bSun4BojxNYIAAAAA=
-X-Change-ID: 20261210-b4-ceph-capfix-session-close-392701da5cb7
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796863453; l=6422;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=UQ7lhEYkkNIiztWvmLdLhP29/taTVI2K3JG01VHGPuc=;
- b=uD9VkHxjaNYyWcagJwGVXdLyhqpXdLuDwzNmSoZYwTjQLGq8RhrotgJddkppURBgd3/fp+ajQ
- UiWVphROrvIC+sDFeb1ic9Vu+Hc+vdwgWWCCf3r6+B3+LTF5I94Dj2z
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Xiubo Li <xiubo.li@clyso.com>
+test_memcg_sock() creates a pipe for each tcp_server child it starts,
+through which the child reports whether it could set up its listening
+socket. Two error paths jump to cleanup without closing that pipe:
 
-handle_session() unregisters a session on CEPH_SESSION_CLOSE before it
-calls remove_session_caps(), and the manual reset teardown does the
-same.  Once the session is unregistered, a request to the same MDS
-opens a new session.  Caps are looked up by MDS rank, so a reply on the
-new session that finds a cap of the old one makes ceph_add_cap() move
-that cap onto the new session's list without fixing either s_nr_caps:
-the WARN_ON(cap != ci->i_auth_cap) in ceph_add_cap() fires, and
-remove_session_caps() of the old session then hits
-BUG_ON(session->s_nr_caps > 0) with s_cap_lock held.
+- if cg_run_nowait() fails, both ends of the pipe are leaked;
+- if the report cannot be read, e.g. because the child exited or was
+  killed before writing it, the read end is leaked.
 
-Seen on a two-active-MDS stress run with manual session resets, MDS
-failovers and fsstress, with and without the mdsc->mutex series.
+The leaked fds stay open until test_memcontrol exits.
 
-Remove the session's requests and caps first, under s_mutex, and
-unregister it afterwards.  Until then the session stays registered in
-the CLOSED state and requests to that MDS wait on s_waiting; they are
-woken once it is unregistered.  The reset teardown closes the
-connection before removing the caps, as unregistering did before, so
-that no reply adds a cap to the session behind remove_session_caps(),
-and a cap export does not add its placeholder cap to a target session
-that is being torn down.  send_mds_reconnect() already skips a session
-that is no longer registered.
+Close the remaining pipe ends on both error paths.
 
-Fixes: b52861897be8 ("ceph: add client reset state machine and session teardown")
+Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for socket accounting")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-fe34da2e-65ed-4efa-8c39-30afefad3e4b
 Cc: stable@vger.kernel.org
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
 ---
-A session that the MDS closes, or that a manual session reset tears
-down, is unregistered before its caps are removed.  A new session to the
-same MDS can then take over a cap of the old one, and
-remove_session_caps() hits BUG_ON(session->s_nr_caps > 0) with
-s_cap_lock held; the other CPUs then spin on that lock and the machine
-locks up.
 
-Tested on a KASAN + lockdep + DEBUG_LIST kernel with two active MDSs,
-MDS failovers, dir pin flips, manual session resets and fsstress
-(15 minute runs, 10 resets each): without this patch the BUG_ON hits
-within minutes; with it the runs show no BUG, KASAN or lockdep report
-and no requests left at the end.  One run printed
-"ceph_add_cap: couldn't find snap realm 0x1" once after both sessions
-had been closed; that is not addressed here.
----
- fs/ceph/caps.c       | 13 ++++++++++++-
- fs/ceph/mds_client.c | 36 ++++++++++++++++++++++++++++++------
- 2 files changed, 42 insertions(+), 7 deletions(-)
+Tested on x86_64 (7.0.0-43-generic host kernel) by running
+test_memcg_sock() from the unmodified test_memcontrol.c with a non-root
+cgroup as its root and comparing /proc/self/fd before and after it:
 
-diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index cc8748f7e0bd..c1eaf7463278 100644
---- a/fs/ceph/caps.c
-+++ b/fs/ceph/caps.c
-@@ -4570,7 +4570,18 @@ static void handle_cap_export(struct inode *inode, struct ceph_mds_caps *ex,
- 			mutex_lock_nested(&session->s_mutex,
- 					  SINGLE_DEPTH_NESTING);
- 		}
--		new_cap = ceph_get_cap(mdsc, NULL);
-+		if (tsession->s_state == CEPH_MDS_SESSION_CLOSED) {
-+			/*
-+			 * Being torn down: its caps are being removed, so
-+			 * don't add the placeholder to it.
-+			 */
-+			mutex_unlock(&tsession->s_mutex);
-+			ceph_put_mds_session(tsession);
-+			tsession = NULL;
-+			target = -1;
-+		} else {
-+			new_cap = ceph_get_cap(mdsc, NULL);
+- with pids.max=0 on that cgroup, clone3() fails with EAGAIN: both ends
+  of the pipe were left open without this patch, none with it;
+- with a 512 KiB stack limit, tcp_server() segfaults on its 1 MiB stack
+  buffer before reporting: the read end was left open without this
+  patch, none with it.
+
+An LD_PRELOAD fault injector forcing every other exit of the bind()
+retry loop showed no leaked fds and unchanged PASS/FAIL/SKIP results,
+and test_memcontrol tests 1-14 pass (the inotify tests after them block
+on this host kernel independently of this change).
+
+This is independent of "selftests: cgroup: fix unreaped tcp_server
+child in test_memcg_sock()" [1], which touches the same function; the
+two patches apply in either order with the same result.
+
+[1] https://lore.kernel.org/20261209225026.714127-1-studyjinhuang@gmail.com
+
+Tool use: the analysis of the report, the fix, this changelog and the
+tests above were done with an AI coding assistant (Claude Opus 5.5 in
+Claude Code).
+
+ tools/testing/selftests/cgroup/test_memcontrol.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
+index bb673012dcf0..c0dc41cb8cdf 100644
+--- a/tools/testing/selftests/cgroup/test_memcontrol.c
++++ b/tools/testing/selftests/cgroup/test_memcontrol.c
+@@ -1444,12 +1444,17 @@ static int test_memcg_sock(const char *root)
+ 		port = args.port = 1000 + rand() % 60000;
+ 
+ 		pid = cg_run_nowait(memcg, tcp_server, &args);
+-		if (pid < 0)
++		if (pid < 0) {
++			close(args.ctl[0]);
++			close(args.ctl[1]);
+ 			goto cleanup;
 +		}
- 	} else {
- 		WARN_ON(1);
- 		tsession = NULL;
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 1f63ef0736de..a590549ca5eb 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -4671,10 +4671,8 @@ static void handle_session(struct ceph_mds_session *session,
- 			     &session->s_features))
- 			ceph_metric_bind_session(mdsc, session);
- 	}
--	if (op == CEPH_SESSION_CLOSE) {
-+	if (op == CEPH_SESSION_CLOSE)
- 		ceph_get_mds_session(session);
--		__unregister_session(mdsc, session);
--	}
- 	/* FIXME: this ttl calculation is generous */
- 	session->s_ttl = jiffies + HZ*mdsc->mdsmap->m_session_autoclose;
- 	mutex_unlock(&mdsc->mutex);
-@@ -4737,6 +4735,18 @@ static void handle_session(struct ceph_mds_session *session,
- 		session->s_state = CEPH_MDS_SESSION_CLOSED;
- 		cleanup_session_requests(mdsc, session);
- 		remove_session_caps(session);
-+		/*
-+		 * Unregister the session only now that its caps are gone.
-+		 * Caps are looked up by MDS rank, so a new session to the
-+		 * same MDS must not be opened while this one still has
-+		 * caps: a reply on it would take over a cap of this
-+		 * session and leave s_nr_caps out of sync.  Until then,
-+		 * requests to this MDS wait on s_waiting.
-+		 */
-+		mutex_lock(&mdsc->mutex);
-+		if (mdsc->sessions[mds] == session)
-+			__unregister_session(mdsc, session);
-+		mutex_unlock(&mdsc->mutex);
- 		wake = 2; /* for good measure */
- 		wake_up_all(&mdsc->session_close_wq);
- 		break;
-@@ -5853,6 +5863,7 @@ static void ceph_mdsc_reset_workfn(struct work_struct *work)
  
- 		pr_info_client(cl, "mds%d resetting session\n", mds);
+ 		close(args.ctl[1]);
+-		if (read(args.ctl[0], &err, sizeof(err)) != sizeof(err))
++		if (read(args.ctl[0], &err, sizeof(err)) != sizeof(err)) {
++			close(args.ctl[0]);
+ 			goto cleanup;
++		}
+ 		close(args.ctl[0]);
  
-+		mutex_lock(&sessions[i]->s_mutex);
- 		mutex_lock(&mdsc->mutex);
- 		if (mds >= mdsc->max_sessions ||
- 		    mdsc->sessions[mds] != sessions[i]) {
-@@ -5860,19 +5871,32 @@ static void ceph_mdsc_reset_workfn(struct work_struct *work)
- 				       "mds%d session already torn down, skipping\n",
- 				       mds);
- 			mutex_unlock(&mdsc->mutex);
-+			mutex_unlock(&sessions[i]->s_mutex);
- 			ceph_put_mds_session(sessions[i]);
- 			sessions[i] = NULL;
- 			continue;
- 		}
- 		sessions[i]->s_state = CEPH_MDS_SESSION_CLOSED;
--		__unregister_session(mdsc, sessions[i]);
--		__wake_requests(mdsc, &sessions[i]->s_waiting);
- 		mutex_unlock(&mdsc->mutex);
- 
--		mutex_lock(&sessions[i]->s_mutex);
-+		/*
-+		 * Close the connection first, so that no more replies or
-+		 * cap messages add caps to this session, and remove the
-+		 * caps before unregistering it, so that no new session to
-+		 * this MDS is opened while this one still has caps (see
-+		 * handle_session()).
-+		 */
-+		ceph_con_close(&sessions[i]->s_con);
- 		cleanup_session_requests(mdsc, sessions[i]);
- 		remove_session_caps(sessions[i]);
-+		mutex_lock(&mdsc->mutex);
-+		if (mdsc->sessions[mds] == sessions[i])
-+			__unregister_session(mdsc, sessions[i]);
-+		mutex_unlock(&mdsc->mutex);
- 		mutex_unlock(&sessions[i]->s_mutex);
-+		mutex_lock(&mdsc->mutex);
-+		__wake_requests(mdsc, &sessions[i]->s_waiting);
-+		mutex_unlock(&mdsc->mutex);
- 
- 		wake_up_all(&mdsc->session_close_wq);
- 
+ 		/* Skip if address family not supported by protocol */
 
----
-base-commit: 27102e1331bc102fb241ecd79091024b605a566d
-change-id: 20261210-b4-ceph-capfix-session-close-392701da5cb7
-
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
-
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+-- 
+2.43.0
 
