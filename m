@@ -1,76 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917429;
-	b=JoxRzzit+6CfXw7h/0HKF8LvdM+rnAHNKNTDcPNvHy4+oSh0u8NwvziqfthltGFVshnq
-	 VoZF6KDke0+LYQtNefY9NjXIX+4yijcGF9TrorTNDiwIPa9TdK0iYOGmitSqOglKhV9yY
-	 6fIZu+4OR7sP+ZxG3J+o6skbFs9BOqnjPojy7MQjOlVdt5f4sMMLCYmsVxmzSLvb+vbex
-	 +hltKRlZndivpDgCcHgebZ1l8Q+AtDqbkrxpn1gOUmi+cs4rbccaGW/O5yhFJvQW4lm2j
-	 BzRWzHtL+cqM2swYhR+mK6KqV0rqJhYcNWBzB6BqLntx/IGruGj0vWbM60HScovGVVw==
+	t=1796917430;
+	b=OXTOflmMR6HAXAW0FqcNGPSf4BUfgAtnCcAhgnpmUTusBr56FoDYU0H0Lwh2OiDfIkLD
+	 gt0bNRn2X1OGsUj4YWS1n55xO87oBji+aG3fxa3yQxtiaAz2yEKcyC4LluiN/oXwhcsug
+	 MHfoC/7ykCrojqBiztBTcrb31v6srjmrMKVR4B5scSuqCv5H8oL8o7Of8vZR4UIP4OVYR
+	 evT1SEU4ySKdUnwMjiaBtoNlBHhRqBjkWlR/8shj6whSBeUKHQme5OJ8oQhqeqRBtXlvm
+	 Zw1kEFSN4H5kv5wo27voaF4Ifh+fR7eG3QTnJhNRdW8Wl6pnmwdG/++uKQy2VRBxVig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917429;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=d6Pi9LLj3tJQdD/mqVZXiVKQ6l8Wa0dXDI0DLWuyAZg=;
-	b=pA2MnRVjlIEjk5Qwxb/DdjJIOfBQ3IHLN9RjNxmP/Ys1QAfg8ue5kcSVJoAcGCaSIN/k
-	 I6MrTozML5rpIycBKQbm/qKyABrothPkVm9g9EPZOk5xaYJUTjEjvZcR9g+hmt4bCzU7x
-	 4UZ+X1Fujn2duL4mOtERWyXLqiC4oz4WaucZy3fN2vKbJTs0XqDzs9EQ2Z7lMaC8XjveR
-	 R6NwYJFouYapJJl6nI8PXwFlMoAS+o08lQNnsfFLA9pOk93O+g6HQ4HJWMrVZAKVgDCU1
-	 qQRrPmF1BI5qvbmN1/gy9Cut7WFos0Ei2AttOV7C98J/TUljuLqncnIztQUKc5JRt9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917430;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=yATpiSSYAPP6oWMZMP9CzoFDYHNUWJNGGpYxkseK9ho=;
+	b=drYWigJcGuSrk9+c5Ou9wmdp0IEF27ylPG+rbE2u1D0x947QqAn0Vwh49CGU+fnp/75G
+	 rmKBVXR7Jab9aSNLUqBe8GbeLNvT4wy1EzA8ahaNybfRyX3rssrmF9wihvU5GEfc/wzz/
+	 kseLjAnj4SjO2R1DEQU2sfI2Ng9yhSpORlONWg0r+Dgltb4iJPj/IzCRnBhnDKrHQOv6u
+	 gcdPOnuaFz/gMkohBMd4V6IE/Kcu85N99VbTyeFKygSleNt8mU63TsUrBcjV1lkt8yWAm
+	 UyQcPjNIk5wFqnF5pkLUvv8kQeAO3hqwlrIt+r798MPPjw3DAc4x6WDkSVjHHQn+mYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MqNAZN3M;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iRLKFdsj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B77606A33A;
-	Thu, 10 Dec 2026 15:43:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4B77606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9046A606A336;
+	Thu, 10 Dec 2026 15:43:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MqNAZN3M
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796917429; x=1828453429;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=d6Pi9LLj3tJQdD/mqVZXiVKQ6l8Wa0dXDI0DLWuyAZg=;
-  b=MqNAZN3MiWF18cPrpTP01LVzOohfVwR1uQuZDnfyG1jg4sDC+X2ZSTRk
-   o0dY8PDHK07Peu0Y+l/G3UOkpKsXg0YbzHKvmZqH3OH4kZXhO71euzE4i
-   DEIVxD5sojfCQwNb/bMLkt/EMCvxOkpWjN9qAD4RQhG2MmH8uc0hhH7GP
-   riVgPmfRlJ8K+8HjRtt7TNkoFEfVk/crbmE4CoMb0aWmWtTbOJmywqaUO
-   821TDYGSHUrMJQeBvMlWwl+es84EtgaaGmgMQT23wuF5UKFupEINSjO5I
-   U368ungxS77lZwpl8+OVHjnzbgDdw1+3GtzHJULJmcLnS5DO0Gq8V+sks
-   A==;
-X-CSE-ConnectionGUID: 03IESo3xTvyYMf0Ht52Ofg==
-X-CSE-MsgGUID: e3vUK3gTQJSjoQEXQmpJfw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5813147"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5813147"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:43:48 -0800
-X-CSE-ConnectionGUID: D6CBfRBlRvO2ikkGVBQeNg==
-X-CSE-MsgGUID: VFUVfY3zSmS2blv5VuGF+w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="15643264"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:43:46 -0800
-Date: Thu, 10 Dec 2026 17:43:43 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Rui Wang <wr574332525@163.com>
-Cc: ilpo.jarvinen@linux.intel.com, gregkh@linuxfoundation.org,
-	jirislaby@kernel.org, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3] serial: 8250_dw: Handle fractional divisor rounding
- carry
-Message-ID: <axrIr1ESIQmVjWMW@ashevche-desk.local>
-References: <20261210113646.418-1-wr574332525@163.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iRLKFdsj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E40031F00A14;
+	Thu, 10 Dec 2026 15:43:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796917430;
+	bh=yATpiSSYAPP6oWMZMP9CzoFDYHNUWJNGGpYxkseK9ho=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=iRLKFdsjZkHIp39TzwqMbSrPKfAvF+1rnWUmVryiZyNrtYkUJT/YuWIpZFEgaQSXc
+	 Lz/dB33O+89PwMaNRpxeDNEJJd9Wr/pzxL/h+Me5VuzYMLPwaA6GHq1MWdwM47bL/s
+	 DlEL7uHSE8vXHWDJLSOrinzFXW9Nz0ajRncbchU4=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Linfeng Sun <linfeng.sun.dev@gmail.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 225/443] vhost-vdpa: initialize state before publishing cdev
+Date: Thu, 10 Dec 2026 14:37:08 +0100
+Message-ID: <20261210134026.124049223@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,63 +62,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210113646.418-1-wr574332525@163.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 07:36:46PM +0800, Rui Wang wrote:
-> Rounding can produce a fractional divisor of 2^dlf_size, which does not
-> fit DLF. For example, a 14740000 Hz clock at 921600 baud with a 6-bit
-> DLF produces quot = 0 and frac = 64. Only the low six bits of 64 are
-> stored, so DLF becomes zero. With DLL/DLH also zero, the baud generator
-> is disabled and serial communication stops.
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-No, just explain the condition what will lead to this, id est the reminder
-of the division by base_baud can be bigger than half of the denominator
-and hence the close rounding saturates the result up to the 1, which is
-outside of the limits for fractional piece of the respective HW register.
+------------------
 
-(Something like that using more or less plain English.)
+From: Linfeng Sun <linfeng.sun.dev@gmail.com>
 
-> Carry into the integer part and saturate at the largest representable
-> divisor to avoid overflowing the 16-bit DLL/DLH latch.
+[ Upstream commit 4b03d1e7f13613af708441a061556de99891a516 ]
 
-...
+Initialize the completion and as hash buckets before cdev_device_add()
+makes the device accessible.
 
->  	quot = p->uartclk / base_baud;
->  	rem = p->uartclk % base_baud;
-> +
-> +	/*
-> +	 * Rounding can produce 2^dlf_size, e.g. 64 for a 6-bit DLF.
-> +	 * Only the low dlf_size bits are stored, so this would become zero.
-> +	 * Carry the extra bit into the integer divisor instead.
-> +	 */
->  	*frac = DIV_ROUND_CLOSEST(rem << d->dlf_size, base_baud);
-> +	if (*frac == BIT(d->dlf_size)) {
-> +		*frac = 0;
-> +		quot++;
+Fixes: 4c8cf31885f6 ("vhost: introduce vDPA-based backend")
+Assisted-by: OpenAI-Codex:GPT-5.6
+Signed-off-by: Linfeng Sun <linfeng.sun.dev@gmail.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20261011-fix-null-pointer-in-vhost_vdpa_release-v2-1-66ba929971ce@gmail.com>
+[ sashal: Dropped the spin_lock_init(&v->config_lock) context line from the atomic_set(&v->opened, ...) hunk, since this tree has no config_lock. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/vhost/vdpa.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-This should embed the below check, no? Or do you expect that quot
-can overflow even before this increment?
-
-> +	}
-> +
-> +	/*
-> +	 * DLL/DLH hold 16 bits, so a divisor of 0x10000 would become zero.
-
-Does it stand for all variants of DW 8250 IP?
-
-> +	 * Clamp both parts to the largest supported divisor.
-> +	 */
-> +	if (quot > UART_DIV_MAX) {
-> +		quot = UART_DIV_MAX;
-> +		*frac = BIT(d->dlf_size) - 1;
-> +	}
-
+diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
+index c783341fdc457..9a19730de85d3 100644
+--- a/drivers/vhost/vdpa.c
++++ b/drivers/vhost/vdpa.c
+@@ -1471,7 +1471,7 @@ static int vhost_vdpa_probe(struct vdpa_device *vdpa)
+ 		return minor;
+ 	}
+ 
+-	atomic_set(&v->opened, 0);
++	atomic_set(&v->opened, 1);
+ 	v->minor = minor;
+ 	v->vdpa = vdpa;
+ 	v->nvqs = vdpa->nvqs;
+@@ -1494,16 +1494,17 @@ static int vhost_vdpa_probe(struct vdpa_device *vdpa)
+ 
+ 	cdev_init(&v->cdev, &vhost_vdpa_fops);
+ 	v->cdev.owner = THIS_MODULE;
++	init_completion(&v->completion);
++	for (i = 0; i < VHOST_VDPA_IOTLB_BUCKETS; i++)
++		INIT_HLIST_HEAD(&v->as[i]);
+ 
+ 	r = cdev_device_add(&v->cdev, &v->dev);
+ 	if (r)
+ 		goto err;
+ 
+-	init_completion(&v->completion);
+ 	vdpa_set_drvdata(vdpa, v);
+ 
+-	for (i = 0; i < VHOST_VDPA_IOTLB_BUCKETS; i++)
+-		INIT_HLIST_HEAD(&v->as[i]);
++	atomic_set_release(&v->opened, 0);
+ 
+ 	return 0;
+ 
 -- 
-With Best Regards,
-Andy Shevchenko
+2.53.0
+
 
 
