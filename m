@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930566;
-	b=Zpgnq3YoZSZ/NgB+Iucwr7+47E9bz8B8VVCZN9mWjIRpBz399hfPevmE2DWoZxSIgvrL
-	 E3IIQTdDlIhT8d6/rc2KyCbnKtXEdCFp5iXFEsQg13GDX24iSvbMiknjKmkWuTKoBAYP8
-	 7Lafyh1XhUMMU4GusjGIHsQ0nok1JnGVfV/T6DcPuMyQSgkHtqtQKXm66Ip6qfGRktK1y
-	 ODN9DbBbm5jv8W+B1Grsi2oR6uY9n7og2/GoALbzqIRQ97X90Pk4/dIzLHs/1g7mtGd+h
-	 bDqsvcXHdKakoKjHEYIaxJxZRb7ZK03iYwle22YIqAMVPxQuQAHgCqH0geRpKIeg72Q==
+	t=1796930567;
+	b=4RXHLuQy5YUZuy3ACJSfoDULPyq5wd5X2/SWYXKw1mQDV3yZPJNsdVYtKkUQ8pMtx9UA
+	 h57mf6KRQUJVZidK8zv0E7xAC1OGrMn4VqeetWzQzAlgjqj51TmzeugPlgZ5c4FlygInt
+	 cd7cvM5kjXVGYDveE5EFt8vQdkwvX679Tf1OyP97cMTFxQnRNUfN5SGtZKfu7LMR8qP/N
+	 Wu+hSW9+5nYsWSJsRWSHpXhr3NlcmmkEMbjoBTz0xscFVToBtPeJ5ukuOQgr8/Q/PSct+
+	 yEMAC0zdDAc3bHH5RPWTCu27Y46WjpWlaeOjeEv7QfvbOaamicEljZwzkoMRJxZVFbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796930567;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DjmJPk01baKYv1qQSAxWBxiyIRMeaKf6d7VGyP+ApVE=;
-	b=rxhvuFxb8yUf+S5I0r5RWTtJrwVw6lcq/v5NgS3s4Pb2DByOd2C6FcjLNWXlT8386Fna
-	 NNVmckeGGHmDURiSBpfWJ75HmWc1mbr3cfNCycn5qRBJOh7oq+/l+NVkAu5IH6l54Ntq8
-	 ladczWDkR/asNehycJ02cKaBiQLh3P5x8Xh2r28BHEwLHRcTk5WCp3OdZIeUNlp9Ck9jm
-	 JSHdVfy6F5+0Q3ldlZ2xcQ+mo00VCCRmwezYJUDKux3XMJ5qyjCJi8YkaQiqCY7qCZlwK
-	 ntEozr4qIfTtnJXavgAxwy6uC1H4tsZukZYbaFvBkj53ycVnVZvvm9DwqV5Vx96RCWQ==
+	bh=BzQQG/1DOhaxEDd/OspTxhv0LTDtvB6lmXppKOwbD6A=;
+	b=F/GVQYAVkPUCYZv72sESzozf1Nz6hbbVd3jLPSts1nrFq4sWX7DS/8azk1nLNjooONue
+	 pVgIkFgHxKAsQixZ7l+Pjl4o2HhJI6DSNQQ0HBlMEmJfCZbzNNWcKYpPYqV9KcXMxYlrd
+	 XZYgo1hiHRxj/W6NfvQJxSyGiDCr6Y1ALz95CHO2qqMF6qBmAnzF2YiQAGOq6NYhjgbb6
+	 IiL5bBAjhFRbL3aE0K/B1AuIz9Qn6rZPNoJy/gSYtzCnIXHBs6/Wk1CA1Dz5MNSh8wf9u
+	 dtaJ8ILIK4FDCsXMYUSlCUCvbWyX3wWLYHurZ+K0ZUk/dkC/Rd6CLFA+QsDIhrGJ2og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G/KS1owy";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/fqtifG";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F10606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:22:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E05606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/KS1owy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 130C91F0092B;
-	Thu, 10 Dec 2026 19:22:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/fqtifG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 894B21F00936;
+	Thu, 10 Dec 2026 19:22:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796930565;
-	bh=DjmJPk01baKYv1qQSAxWBxiyIRMeaKf6d7VGyP+ApVE=;
+	s=k20260515; t=1796930567;
+	bh=BzQQG/1DOhaxEDd/OspTxhv0LTDtvB6lmXppKOwbD6A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G/KS1owy7DWOLUTWpHgVWt/Dj3rzHOP8gwkC1fbWmd50H7x22XfSgWoy58jQBEr1S
-	 3KoWHsiN9T6PNUDK+h965xpAxptOqts1iD47CBcy+q2JF80SR/6Q4bFE83Wqw1C+GI
-	 9pqodg4os3t7kY+lqxP17qzWJ0jVNz3bZGSPZ1MGbZU4oe5Fid5OQhhsQ0csta5eij
-	 ta9OgBuBnBwSEo5UapnlxCVDlosFqLyQSDIIHsgPrPgagCq++U4M4WY9fwD4Y1KG0B
-	 vyw5Dy/jz/D5ZcleD3MJCaT1vg3YjrXIWBSwAQvoRoXiEjxong1uw2EijqvnGXObyC
-	 HTaMY7Tz5JpUQ==
+	b=K/fqtifG29basc/leNXVNQBmo1FZe7IGJGhiU4spJEiYOLKsYlceFKRBehz9oywkg
+	 tuWisUOKgYScDcvYi5Da1VXmU8Vyf+OfNUxa7UCqYCM0Aeatr6isGqdlUdlewP5kUE
+	 7RU6C4gmZ+6hh/NPQWfiplG3xWv/kXFuEpEOiJPcpZ/Vx3Xm7mxbVxRfFlGXe7Wc+/
+	 4W77uM7eS9qXZcFuTsWolx9JVQ0UubtU48Hz27GN0qVMea26ARVEvqe3FraucFNO9i
+	 xAA20xy36QaESVAvQIAkuNvqfgGUmqmpVXLY6q283XjyIFykeKJsjKIrkbhhCr0FQP
+	 3A5wkUQqWhTLw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Manuel Knitza <manuel.knitza@googlemail.com>,
-	stable <stable@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Kees Cook <keescook@chromium.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] usb: typec: ucsi: acpi: Add DMI quirk for Dell XPS platforms
-Date: Thu, 10 Dec 2026 14:22:43 -0500
-Message-ID: <20261210191908.4115100-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y 1/2] overflow: Allow non-type arg to type_max() and type_min()
+Date: Thu, 10 Dec 2026 14:22:44 -0500
+Message-ID: <20261210191924.4107629-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121017-festivity-playable-8e28@gregkh>
-References: <2026121017-festivity-playable-8e28@gregkh>
+In-Reply-To: <2026121056-litter-islamic-e03a@gregkh>
+References: <2026121056-litter-islamic-e03a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,90 +60,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+From: Kees Cook <keescook@chromium.org>
 
-[ Upstream commit b0baaf6cbb16bc773d0c76916aac17c44a6cd557 ]
+[ Upstream commit bd1ebf2467f9c5d157bec7b025e83f8ffdae1318 ]
 
-On Dell XPS systems, the UCSI firmware incorrectly reports duplicate
-or extra DisplayPort and Thunderbolt alternate mode entries with
-conflicting and malformed VDOs when querying alternate mode details.
-This causes the kernel to retain an invalid VDO descriptor, breaking
-DisplayPort Alternate Mode functionality during hotplug events.
+A common use of type_max() is to find the max for the type of a
+variable. Using the pattern type_max(typeof(var)) is needlessly
+verbose. Instead, since typeof(type) == type we can just explicitly
+call typeof() on the argument to type_max() and type_min(). Add
+wrappers for readability.
 
-Work around this issue by clearing the UCSI_CAP_ALT_MODE_DETAILS
-feature flag in a DMI quirk matching Dell XPS platforms so that the
-driver does not attempt to register alternate modes on these systems.
+We can do some replacements right away:
 
-Reported-by: Manuel Knitza <manuel.knitza@googlemail.com>
-Cc: stable <stable@kernel.org>
-Closes: https://lore.kernel.org/linux-usb/CAMRbua4xZfsQ0FXsrfq=SCbyZa1n=Aw5UrD3bEaU41d+J3KmXw@mail.gmail.com/
-Signed-off-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Tested-by: Manuel Knitza <manuel.knitza@googlemail.com>
-Link: https://patch.msgid.link/20260911132850.1580669-1-heikki.krogerus@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Removed msg_out and msg_out_size from the Dell sync_control callback signature and its call to ucsi_sync_control_common() to match the five-argument interface. ]
+$ git grep '\btype_\(min\|max\)(typeof' | wc -l
+11
+
+Link: https://lore.kernel.org/r/20240301062221.work.840-kees@kernel.org
+Signed-off-by: Kees Cook <keescook@chromium.org>
+Stable-dep-of: ccdf17db1bca ("selinux: reject a 65535-byte xfrm context that ctx_len cannot hold")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/typec/ucsi/ucsi_acpi.c | 39 ++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
+ include/linux/overflow.h | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
-index 0fbc13ce79237..d16746b9afa94 100644
---- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-+++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-@@ -196,6 +196,37 @@ static const struct ucsi_operations ucsi_gram_ops = {
- 	.async_control = ucsi_acpi_async_control
- };
+diff --git a/include/linux/overflow.h b/include/linux/overflow.h
+index e1e1c29abb561..4d8036015b7e9 100644
+--- a/include/linux/overflow.h
++++ b/include/linux/overflow.h
+@@ -31,8 +31,10 @@
+  * credit to Christian Biere.
+  */
+ #define __type_half_max(type) ((type)1 << (8*sizeof(type) - 1 - is_signed_type(type)))
+-#define type_max(T) ((T)((__type_half_max(T) - 1) + __type_half_max(T)))
+-#define type_min(T) ((T)((T)-type_max(T)-(T)1))
++#define __type_max(T) ((T)((__type_half_max(T) - 1) + __type_half_max(T)))
++#define type_max(t)	__type_max(typeof(t))
++#define __type_min(T) ((T)((T)-type_max(T)-(T)1))
++#define type_min(t)	__type_min(typeof(t))
  
-+static int ucsi_dell_sync_control(struct ucsi *ucsi, u64 command, u32 *cci,
-+				  void *val, size_t len)
-+{
-+	int ret;
-+
-+	ret = ucsi_sync_control_common(ucsi, command, cci, val, len);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (UCSI_COMMAND(command) == UCSI_GET_CAPABILITY && val) {
-+		struct ucsi_capability *cap = val;
-+
-+		if (cap->features & UCSI_CAP_ALT_MODE_DETAILS) {
-+			dev_warn(ucsi->dev,
-+				 "Firmware bug: broken altmode details reporting, disabling\n");
-+			cap->features &= ~UCSI_CAP_ALT_MODE_DETAILS;
-+		}
-+	}
-+
-+	return ret;
-+}
-+
-+static const struct ucsi_operations ucsi_dell_ops = {
-+	.read_version = ucsi_acpi_read_version,
-+	.read_cci = ucsi_acpi_read_cci,
-+	.poll_cci = ucsi_acpi_poll_cci,
-+	.read_message_in = ucsi_acpi_read_message_in,
-+	.sync_control = ucsi_dell_sync_control,
-+	.async_control = ucsi_acpi_async_control
-+};
-+
- static const struct dmi_system_id ucsi_acpi_quirks[] = {
- 	{
- 		.matches = {
-@@ -219,6 +250,14 @@ static const struct dmi_system_id ucsi_acpi_quirks[] = {
- 		},
- 		.driver_data = (void *)&ucsi_gram_ops,
- 	},
-+	{
-+		.ident = "Dell XPS",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "XPS"),
-+		},
-+		.driver_data = (void *)&ucsi_dell_ops,
-+	},
- 	{ }
- };
+ /*
+  * Avoids triggering -Wtype-limits compilation warning,
+@@ -130,10 +132,10 @@ static inline bool __must_check __must_check_overflow(bool overflow)
  
+ #define __overflows_type_constexpr(x, T) (			\
+ 	is_unsigned_type(typeof(x)) ?				\
+-		(x) > type_max(typeof(T)) :			\
++		(x) > type_max(T) :				\
+ 	is_unsigned_type(typeof(T)) ?				\
+-		(x) < 0 || (x) > type_max(typeof(T)) :		\
+-	(x) < type_min(typeof(T)) || (x) > type_max(typeof(T)))
++		(x) < 0 || (x) > type_max(T) :			\
++	(x) < type_min(T) || (x) > type_max(T))
+ 
+ #define __overflows_type(x, T)		({	\
+ 	typeof(T) v = 0;			\
 -- 
 2.53.0
 
