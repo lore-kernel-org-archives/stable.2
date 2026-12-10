@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917136;
-	b=ccZfPfl4R2Fw2+Cm8oERBTyFu0BUBmmPCyEsxd1XcyHqX4VtUdpIBse4QadhYDH+JXPM
-	 0j4E7wicRYIUk45eik92VbK06CcK7ILWl6U9BJRpNWz/62TP5gePWOZw2ra8LN0Xzn66Y
-	 Vuh80yLR1FRu9enughn0SzoaXx8kitnMwm1k304EmiSe7SSi9QURnFFz7DlmkdY2EHaK/
-	 QPoUGWqZr+L0dR6RPmOnr41//d0Wn43vhUY0o0U19BslxAiwCP4pz2aQet8ItgNJVFhbw
-	 8Fr/whyZwrSJ4BI6wwDgHe3KPVjMf+NSjgIxF+xjgX/uy9ohz7X+nvwVCRzMG5aWGdA==
+	t=1796917138;
+	b=zZr415N/oTDUfbuOY6MU9JEiB0OtXA3zwS273JU2sCpU9TmiQm3tnrHIxcZMfmG3tJDu
+	 fs3ONJtOmSLWi7I90DSNrzAaxR7xMgy6cSRDDShC60AyeO4LxkVfCzvHDMR/ezTEQFuv/
+	 Xlca/eqN3Mits1bBjCJvn6HUEXymJsgJT5lO/rWbXyo4zUuc0j3O5TKD2qPZoamR9cszS
+	 3ouWcZ7tyiA2yGksx6DbLQ499MtC1UMpFaaroLnnCWe5W8AXupnCUo0a/Up8YjF/I9gbj
+	 eh3LnyVQBPO1dpeYw4itcclgM84DfVirUaNIbPepOcHkPYfV1NHR7OA9rs800kW3CDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917138;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YA19bIpn35d2HeBTBQbbqRIhx7v//EVcgOWW8/170Yo=;
-	b=vLQ74l1+WI3g2n8fOD/WKGBUXr3UI0SDJlTqNHdj9cqcWCrv6f5TA3FsgTCfTpQ8ueRX
-	 +nmUH3Vvrs5XMZSb0YTfl3OepVTm5mJVzwAdqIMSgaioPV3ivsaCvKlGr4HaG8rXcBzkY
-	 Ys/+4ndKeEHzj5Iqsz4JwH1gPhuT+Ls/HmyI+JUkzKCIfYWO1J/gp6Z2D5BfK/itvOQ0b
-	 uSqYqzQRdpeakbdvM3oXhnN2X6GgWvmJg29Kvi+O7ycCo+vs4GzLvhA4ZPvuXcFAaGCvp
-	 weeUo68a3nZhb6MdZMqktOp8OwVY45WbJjvf9DysIxpM7HEqOIJyhGwqmtHTVF6RwSA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=JZa50PpRbcVT+wkEt2+ER77RBhveCRV/lO1VuSPf2FE=;
+	b=EHWTjZtyFkKf94tZ0wdJUBqbAn2GO7zFmDXS3VGYfoSOIFeVk37kWyu1ZkFzJlRgvq7R
+	 x/8EOF86pHJJkygt1S/04+PmfDyCX53PRUnkY3H7VPZBYHHl2wZ1cd+IZxmiXuu79eRbM
+	 AKLDQPuxilPWth94D3vE56UZH6uAzlfNuFV07PICOlYCWToIN4TNYhbDJJTkElY4H7/MX
+	 Bd/EAmgfqfIxrTrRvNKkjAnu6BYhWvswztnTg9F6+Ldr819CatMIMqqgzZ/pECvh1Bxtp
+	 EiX+ryJT8k7luOiVq37/l0sOk2iYd0AQTvdaC5lZjWYMgBk/390H7srYcElqzXTD9qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WglZJOOb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bp7AOl7d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 902C0606A687;
-	Thu, 10 Dec 2026 15:38:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 296A0606A696
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:38:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WglZJOOb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBF3E1F00A24;
-	Thu, 10 Dec 2026 15:38:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917136;
-	bh=YA19bIpn35d2HeBTBQbbqRIhx7v//EVcgOWW8/170Yo=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bp7AOl7d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A4AA1F00AC6;
+	Thu, 10 Dec 2026 15:38:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796917138;
+	bh=JZa50PpRbcVT+wkEt2+ER77RBhveCRV/lO1VuSPf2FE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WglZJOObumHtlt6MZ4gVydXyyG1pSILfk25tszRNohJCv2ixMUXNlAvndgmZVNc3G
-	 N9XgN7KjUgxDgwtERId3V568f6ju5tWTgGe6lhiPjiMs8sfUYMqLKv3N/F9UkEHNiW
-	 bcltEILgAgf8hVyLFUzcIAt6hMKU4e7MVGGBciAA=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=bp7AOl7dpO+g13JnOLTOY6wUw2zL7KgzIHunkSVEfOlNKlc62Rwg8AORU4tr2i1Dx
+	 L3GcVGztjo4DLwoeKSjdqoW7IXc6TB2rXD4XLxIylCPGLCw5uI0S/Co/pqok7AOXX2
+	 BNTFHl+3KEmcYrSZjmgUP9MsWFk0cS7kDZOpr4jVf9gggeWou84QrqvxBHRuqpXW3W
+	 uOYsZMV59dOyoLzyeQUl9iV78Tm8jVlzl0doeq1i/N81gZqNhkwnhhCy5dA5f01N6G
+	 iYodOSU0fOLXOqJ9aXmWZ3yFyqSP//bVCa7bEZrZPRKZDjP0FRVmoWS/FsJXE71w+k
+	 Wq2vvDcJbIftA==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Gu Bin <gubin@cmss.chinamobile.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
+Cc: Zihan Xi <zihanx@nebusec.ai>,
+	Vega <vega@nebusec.ai>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 123/443] tools/virtio/virtio-trace: fix swapped read/write label in path error
-Date: Thu, 10 Dec 2026 14:35:26 +0100
-Message-ID: <20261210134023.297314732@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-References: <20261210134019.829754986@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.18.y] xfrm: espintcp: select receive path by skb protocol
+Date: Thu, 10 Dec 2026 10:38:56 -0500
+Message-ID: <20261210153833.3484436-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121005-remover-enunciate-01e0@gregkh>
+References: <2026121005-remover-enunciate-01e0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,51 +60,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+From: Zihan Xi <zihanx@nebusec.ai>
 
-------------------
+[ Upstream commit 2803867cf3defa294710088a4663b434e12b5e93 ]
 
-From: Gu Bin <gubin@cmss.chinamobile.com>
+An IPv6 socket can accept an IPv4 connection through a v4-mapped
+address. Such a socket still receives IPv4 skbs, but espintcp selected
+the XFRM receive path from the socket family.
 
-[ Upstream commit 2d1f56e5868d5d7c9cb804fa54eef4b580024599 ]
+Use the skb protocol when selecting the receive path so IPv4 packets are
+not passed to the IPv6 XFRM parser.
 
-make_path() builds the path whose direction is given by
-this_is_write_path, but the pr_err() labels it with the opposite
-direction: "read" when building the write path and "write" when
-building the read path, pointing the user at the wrong side when
-path generation fails. This is a cosmetic fix: only the error
-message text is wrong, the path construction logic is unaffected.
-
-Swap the literals so the message matches the attempted path.
-
-Fixes: 108fc82596e3 ("tools: Add guest trace agent as a user tool")
-Signed-off-by: Gu Bin <gubin@cmss.chinamobile.com>
-Acked-by: Eugenio Pérez <eperezma@redhat.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261104081903.1834-1-gubin@cmss.chinamobile.com>
+Fixes: 26333c37fc28 ("xfrm: add IPv6 support for espintcp")
+Cc: stable@vger.kernel.org
+Reported-by: Vega <vega@nebusec.ai>
+Signed-off-by: Zihan Xi <zihanx@nebusec.ai>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+[ sashal: Adjusted the context in handle_esp() to preserve the existing ipv6_stub->xfrm6_rcv_encap() call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/virtio/virtio-trace/trace-agent.c | 2 +-
+ net/xfrm/espintcp.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/virtio/virtio-trace/trace-agent.c b/tools/virtio/virtio-trace/trace-agent.c
-index cdfe77c2b4c8f..9c1cc56f509a7 100644
---- a/tools/virtio/virtio-trace/trace-agent.c
-+++ b/tools/virtio/virtio-trace/trace-agent.c
-@@ -126,7 +126,7 @@ static const char *make_path(int cpu_num, bool this_is_write_path)
- 
- 	if (ret <= 0) {
- 		pr_err("Failed to generate %s path(CPU#%d):%d\n",
--			this_is_write_path ? "read" : "write", cpu_num, ret);
-+			this_is_write_path ? "write" : "read", cpu_num, ret);
- 		goto error;
+diff --git a/net/xfrm/espintcp.c b/net/xfrm/espintcp.c
+index 29bd555b0e5e4..e92f1467eeff7 100644
+--- a/net/xfrm/espintcp.c
++++ b/net/xfrm/espintcp.c
+@@ -51,7 +51,7 @@ static void handle_esp(struct sk_buff *skb, struct sock *sk)
  	}
- 
+ 	local_bh_disable();
+ #if IS_ENABLED(CONFIG_IPV6)
+-	if (sk->sk_family == AF_INET6)
++	if (skb->protocol == htons(ETH_P_IPV6))
+ 		ipv6_stub->xfrm6_rcv_encap(skb, IPPROTO_ESP, 0, TCP_ENCAP_ESPINTCP);
+ 	else
+ #endif
 -- 
 2.53.0
-
-
 
