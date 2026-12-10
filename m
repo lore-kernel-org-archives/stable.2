@@ -1,116 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892335;
-	b=rwyVlybi56Ze24+3BKZibmrrSUAJnGyfQuj7QVc8u2QAEXglXyrEfBKDilmIH7+b5RLN
-	 60fUz5FYIXkWQFRfkAc8ZQdpa2ffI2sOYGu9hhyhR8JBJ4OvSXudkvCQKX5tI/TGanLXL
-	 pt6LCE72aJTmJCWcki0d37W76Qq7o1L1KRYl6xIMrggn6ffmNSmKc8Q70iDUi6FqLWWOe
-	 ArN62yIJhHTPbHL0CneW4hLMyRHLpwNEeVIY6u5Fv2thy7Brvft1KYh+2jk9aaASendmP
-	 Y+8i+k5l3CnPdqGTsTWQw49NA/nbPLS89oq996B1uccabKmLNFdRBTCffy0eiAwSwnw==
+	t=1796892428;
+	b=lcIzjTorhDmDRKTDTArwfHI1+cT0oliGHcXaNBPVOQJItgC8DAO++8htKHJcMpWlG2SF
+	 VGmiFyHbFPYkJS6eshdSL5NiTpYE4G0rdkifYCeEvZlgVAbYj5zzcmmMjVhXjizroQJjX
+	 f0gIYvoeokudFExezi0891GtDoX97GZDg0DzUckfQLsygMMrIWoIlzelkhlChebdLVkwb
+	 qLXoD2QLkX7J14+0SkreT2rixErEsZ6IWfgCPisPmiBhXRAwx09MBZGeCrhO5v/Zqy68q
+	 UrYC3W/qhe5PwqQDT7YJxbvEz0cKAE69mqf/e0jyL8P/G1XihZkcjFB77dbbxavO8eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892335;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
-	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
-	 X-Spam-Score;
-	bh=wPPawhi/IUFR6wvdfyA5tRIPdyZyCC8npCO7BlfOVIQ=;
-	b=Z3oywoz8G6/nVTtyhDc9eAeKvziaagmgPuE9GNJB7v0j13JcS5dNvrAh+Sc4wrT2tqc6
-	 4kbiWPnlb8ZS2+qh3Vc5FkCw9IhQhjtkP3edNXq5N2YH4o0h3PsIo2/dGZNzRJdOAc3Sf
-	 3UPkzKlI/KjYgOT5vOVLen/L8M2HV7LXKAWyBTRr/wIMAzSB7wCdB2RBwEpLYBEKIcqzS
-	 SM0MtjDuvdheKFDTG0Lvyozzr1satUNXkO9VimmuZE/KjrCZXrIL5D2Z6rjZ0GbULqWVD
-	 0Jff7niARzcEYgwVjjFFEFS5bdQaG/F2Xx856AV9KI/skFlRFGgvSjxyEdXnOHR7Nnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892428;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=btCOLh7pP0mJrKV4OaLAYmoOVe3n4srmKQ+CFXb4N+o=;
+	b=ADeEPZs0iHrP3qebruFkxJlLE4eCzc89pk11G+dnBpl08xvA/b8Yl4OvdPIkrtnk3/P3
+	 ETKDJ2KHiEM50DS7TdrtMRyjMjuj60qdCbb/Ufy+inIbSDt85SBMnPZIv7N7XSyLlKNal
+	 91o7n9DkIvg/cZMjTKkABmf16AmATk0ZJl+MPD5dT5IlJ/5jpUlyQuAj1xkZoQ01qw7EL
+	 oj1qjVXFi6m/w8CTh9gs1A8ZCzeZrL/ICphs9nwCABtU0c/+NKNOBRBG4jnBiXr2wMYh7
+	 5EwHYll7FDpT7jGlGHVgqczctDD9g0SzhylM3CJ8Uuvsqpjs8VhlrOijr4i6hPZGJyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=znji9n2r;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jDSaUop6;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=bFlXJyCX;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RLsarbCa;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wgaKXjvW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13468606A31D;
-	Thu, 10 Dec 2026 08:45:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13468606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87242606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:47:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=znji9n2r;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jDSaUop6;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=bFlXJyCX;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RLsarbCa
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id CD1711F750;
-	Thu, 10 Dec 2026 08:45:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796892333; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wPPawhi/IUFR6wvdfyA5tRIPdyZyCC8npCO7BlfOVIQ=;
-	b=znji9n2rnYllwRSauyepP0wO4Fl7ZMTer73aXfGUR8UiDJtF3gZX74x3dOkAT8wl96yMb8
-	HG27Dhpt2u+04m/dMwzdbn5qm/k5NaMMAnJCXx58Z5Ym1FyDMKZkvFeS6+sA3RhGYRPGRx
-	X2Wj1PoT/U0zmWhFSYXfzDBvlnEDAWw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796892333;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wPPawhi/IUFR6wvdfyA5tRIPdyZyCC8npCO7BlfOVIQ=;
-	b=jDSaUop61iLkq1KrKq5z7kLngHq1DrwKCahW+n0Tl8EGI+6bn6WAm/80vxC+ZzCGzzQpD9
-	29yXoSTvnOWlpeAA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=bFlXJyCX;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=RLsarbCa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796892332; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wPPawhi/IUFR6wvdfyA5tRIPdyZyCC8npCO7BlfOVIQ=;
-	b=bFlXJyCXjmgSPLuBG2RiXAhcqmf+QV9fk7r+u6SSddyyx4j3vhIBCjhg9U01eLHyIbYKS5
-	OFSz4TJxvcvRgQAHsinAwtEEmfzvhuNzP2UwfJ4SRiUlfEPOJX2ctx2rRaDqrni8qVFQgc
-	UE8NARdk98OEVpBcmS7JGeYXLexw36I=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796892332;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wPPawhi/IUFR6wvdfyA5tRIPdyZyCC8npCO7BlfOVIQ=;
-	b=RLsarbCalvVyhNUEDuLgkOO8qZJWgUY19vLmLXgvSaQJrVAUlo/7BUstQ2+cwg3rQ8KpJ3
-	QPePlFvxGognWvDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7CCAF13527;
-	Thu, 10 Dec 2026 08:45:32 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id ca+CFaxmGmsGdgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Thu, 10 Dec 2026 08:45:32 +0000
-Date: Thu, 10 Dec 2026 09:45:32 +0100
-Message-ID: <87tskl8qxf.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: =?ISO-8859-1?Q?Isma=EFl?= Bahloul <ismail@ismailbahloul.com>
-Cc: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] ALSA: usb-audio: Babyface Pro: keep the mixer value out of the index bits
-In-Reply-To: <20261209160813.28623-1-ismail@ismailbahloul.com>
-References: <87o6b51pc4.wl-tiwai@suse.de>
-	<20261209160813.28623-1-ismail@ismailbahloul.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wgaKXjvW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B4FE1F0092B;
+	Thu, 10 Dec 2026 08:47:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796892428;
+	bh=btCOLh7pP0mJrKV4OaLAYmoOVe3n4srmKQ+CFXb4N+o=;
+	h=Subject:To:Cc:From:Date;
+	b=wgaKXjvW5x23xK4GnwG4t86Se4y041uK61FhjOAVYXCBP4vk66WzffmM6Of0ytfrc
+	 CRfFFGNTtouDT1EBslBOyB2FTlerQ0LvpqatCIOkwXCg+OwsqRtzGMy9sxP7+ScqpQ
+	 rPxuJ9kNMjgu+9wG54z1t8DPBmPfsM1IZWi8861o=
+Subject: FAILED: patch "[PATCH] mm/damon/core: fix damos_walk() hang with zero watermarks" failed to apply to 6.18-stable tree
+To: evanfengff@gmail.com,akpm@linux-foundation.org,devnexen@gmail.com,sj@kernel.org,stable@vger.kernel.org
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Thu, 10 Dec 2026 09:47:05 +0100
+Message-ID: <2026121005-tint-possum-62ac@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,75 +50,105 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=ISO-8859-1
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: CD1711F750
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-12.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[6];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Spam-Score: -12.51
-
-On Wed, 09 Dec 2026 17:08:13 +0100,
-Ismaïl Bahloul wrote:
-> 
-> The Babyface Pro mixer controls keep their register index and their
-> value in private_value as idx | (val << SND_BBFPRO_MIXER_VAL_SHIFT).
-> Commit e9606148a671 added the main outs at index 992 and widened
-> SND_BBFPRO_MIXER_IDX_MASK from 0x1ff to 0x3ff, but left the value
-> shifted by 9, so bit 0 of the value now lands on bit 9 of the index.
-> 
-> Writing an odd value to a crosspoint (index below 512) therefore sets
-> bit 9 of its index: every later write to that control goes to register
-> idx + 512 instead, and the control reads back as value | 1, until the
-> module is reloaded. alsactl restore of a saved odd value does this at
-> every boot. The main outs already have bit 9 set, so they always read
-> back odd (an unwritten one reads 1) but keep their register.
-> 
-> Shift the value by 10 bits. The 18-bit value still fits.
-> 
-> Seen on a Babyface Pro FS in class-compliant mode, on 7.3.6, writing 1
-> then 32768 to "PCM-AN1-ADAT3 Playback Volume" (index 168). Without
-> this patch the second write goes out with wIndex 0x02a8 (index 680)
-> and reads back 32769. With it, every write goes to index 168 and
-> reads back exactly.
-> 
-> Note for users: a state saved by alsactl on an affected kernel holds
-> 1 for any main out that was never written. The old kernel skipped
-> restoring it, since the control already read 1. With this fix the
-> write goes through and sets that main out to 1/65536 (about -96 dB),
-> so those outputs come up nearly silent until the level is set again.
-> 
-> Fixes: e9606148a671 ("ALSA: usb-audio: Add input gain and master output mixer elements for RME Babyface Pro")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ismaïl Bahloul <ismail@ismailbahloul.com>
-
-Applied now.  Thanks.
 
 
-Takashi
+The patch below does not apply to the 6.18-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
+
+To reproduce the conflict and resubmit, you may use the following commands:
+
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git checkout FETCH_HEAD
+git cherry-pick -x c66912d6e0beb291786154849f4ab69901d1e607
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121005-tint-possum-62ac@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+
+Possible dependencies:
+
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From c66912d6e0beb291786154849f4ab69901d1e607 Mon Sep 17 00:00:00 2001
+From: Yifan Feng <evanfengff@gmail.com>
+Date: Mon, 23 Nov 2026 07:00:47 -0800
+Subject: [PATCH] mm/damon/core: fix damos_walk() hang with zero watermarks
+ interval
+
+kdamond_wait_activation() cancels damos_walk() requests while all
+schemes are deactivated by their watermarks.  But it returns without
+waiting when the watermarks check interval of a deactivated scheme is
+zero, which is the default of the DAMON sysfs interface.  The kdamond
+main loop then runs with all schemes deactivated.
+
+In that state, kdamond_apply_schemes() finds no scheme to apply and
+returns before it calls damos_walk_complete().  The walk request is
+neither completed nor cancelled, so damos_walk() waits until the
+watermarks activate a scheme again, possibly forever.
+
+For example, with a scheme that has the free_mem_rate metric, zero
+interval_us and a high watermark below the current free memory rate,
+writing update_schemes_tried_regions to the kdamond state file never
+returns and cannot be killed.  The writer holds damon_sysfs_lock, so all
+other DAMON sysfs writes including "off" fail with -EBUSY meanwhile.
+
+Cancel the walk request in kdamond_apply_schemes() when no scheme is
+activated, as kdamond_wait_activation() does for a non-zero interval.
+
+Link: https://patch.msgid.link/20261123150049.81317-3-sj@kernel.org
+Link: https://lore.kernel.org/20261121025626.75981-1-evanfengff@gmail.com
+Fixes: bf0eaba0ff9c ("mm/damon/core: implement damos_walk()")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+Signed-off-by: SJ Park <sj@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Suggested-by: SJ Park <sj@kernel.org>
+Reviewed-by: SJ Park <sj@kernel.org>
+Cc: David Carlier <devnexen@gmail.com>
+Cc: <stable@vger.kernel.org> # 6.14.x
+
+ mm/damon/core.c |   10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index b8678a53b0a9..2748f9199924 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -3492,9 +3492,13 @@ static noinline_for_stack void kdamond_apply_schemes(struct damon_ctx *c)
+ 	struct damon_target *t;
+ 	struct damos *s;
+ 	bool has_schemes_to_apply = false;
++	bool has_activated_schemes = false;
+ 	unsigned long max_region_sz;
+ 
+ 	damon_for_each_scheme(s, c) {
++		if (s->wmarks.activated)
++			has_activated_schemes = true;
++
+ 		if (time_before(c->passed_sample_intervals, s->next_apply_sis))
+ 			continue;
+ 
+@@ -3506,8 +3510,12 @@ static noinline_for_stack void kdamond_apply_schemes(struct damon_ctx *c)
+ 		damos_adjust_quota(c, s);
+ 	}
+ 
+-	if (!has_schemes_to_apply)
++	if (!has_schemes_to_apply) {
++		/* The walk cannot be completed while no scheme is activated */
++		if (!has_activated_schemes)
++			damos_walk_cancel(c);
+ 		return;
++	}
+ 
+ 	max_region_sz = damon_region_sz_limit(c);
+ 	mutex_lock(&c->walk_control_lock);
+
