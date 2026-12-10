@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896565;
-	b=vo7RZFfpyfd7+Ntd/vQI4lhnedhGJ3DfiDaPAn4rt6/8AD/y+DrzzC4YA4HX1fCzELIL
-	 +VkNwTxUgTXRq0swTuGqEj3NNEyIwES2M6TiKuwSZqVQs8DAClN/jdlsLbXRfJVJLyq02
-	 zO/fJ2rpk9ssZfsW4gdGr2uWScn1CHYgDJ/ZWD3bS7KjQe7TgR/reC4ucUV+jguIDRGBv
-	 dX3TdHCbl48xerh+J1ddximq3juWp6GCgShnD8I5Cy+YpUDduWrVUfM1SP+s4lyIa7qBr
-	 pXjmgqba7lf5MhmnkeXlzzjIRvYvEyYZmfYRhN3Yrtkg6r6k4KRsSaOPQJLzTtRaJAw==
+	t=1796896568;
+	b=hWaS+OHe+b6QfRc49oqBrzm70kfPuCw/FMgUgN06GmgJn8o2TvPy/n8uxCQ8pPWKeqAp
+	 Wqm8Mh6tz7NOeUn40kT6Dl42sfnfMJuOWX2HOyc6OjSNZQmgp+cdDNAHXJg2QYDs6A3q3
+	 eP7S1ERETHToGctJ5PXRc7OmoSivF4k1dVshMKxhAyTY6bPfwnmiWqw+vZuPzsUyE+MLI
+	 f0p1ZbtsSrcmmky6nMoFyaJyj3EBRp0gRYEQCZIn7+Yp3S9nTyD20i86een6WuLD5Chnq
+	 3SffueszndgpBG4Ow6ruNsQ7Gj0pRmpa/s1B0T5q/iARWhAQv2K5Lkl8ztb288YZ8wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896565;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896568;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FYmuYGNQqIFRZaSD9iEPYONdkr/fwmTfX2s+pRtVQIM=;
-	b=YeoFfKpEwvyjJl2AK5OoyGzgOU2WrhUJ45aEN/V4M260/7ILN/oWqGDGk3iU0UdZA5bc
-	 3ntMoYDXGBR5rhPNnVxGuyx+S2fULcbxSSwO6qk+94QUvdzrv2LUAxfPzDm9Z567rqfbB
-	 DQNFQOKmAxQ9oH1oLBS689of9VxRNQ3zhrSCemDurzclrE7zjWgtBzGeVR5IdywmrTy/M
-	 Cx541j2mkYow9hYi1roA9ODPxbK5gseWg2awopP9mL8ZQBO9ZAnLGqQrG8ntzfGH+ieCe
-	 TE7KjeSwMawYkCMoibrbJQfSKnCYO/3ncYrYXSpyLYB7mRKnmFQJGjqz2WhO82NMvZw==
+	bh=Zi2sGeimNSWdF7VOYkD9311RA+Mj13CVt/6l+g9YxCo=;
+	b=MHJrua3cvyye2fpstg/C8X/Gk8stJB4uByTcxOoL/aiXEL9RiXVZrU2sHKfbqwobf0Os
+	 Z8CaxcBKzMPyBWhdALxILbPK2arwSgT3NDrdWhWuHvKl+7e4DbD/9gHYLR58dHZSVB4HQ
+	 8qwOA318cN2S5bK6t80C22W9Nz1gfW0xfB0Cq34MftA5sWdk1zJpdnfW4qK6FPcM81cFC
+	 Y/GT131QwY66Ac+5xK8/Q7wF1lcmnLytBM7IXnmt+QjytHc93KPo93IgRVMJH0+lgYH3i
+	 WoEtSiYPZxwRKS9Gri6fF0iTOSxNiuaH0UGKsMXEepYUsB0pk/aNgWOtTHSOjpITUOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NS+6KVXB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DbccQVqL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24F91606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:56:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11E78606A32F
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:56:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NS+6KVXB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787D21F0092B;
-	Thu, 10 Dec 2026 09:56:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DbccQVqL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 515B21F00A04;
+	Thu, 10 Dec 2026 09:56:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896565;
-	bh=FYmuYGNQqIFRZaSD9iEPYONdkr/fwmTfX2s+pRtVQIM=;
+	s=korg; t=1796896567;
+	bh=Zi2sGeimNSWdF7VOYkD9311RA+Mj13CVt/6l+g9YxCo=;
 	h=Subject:To:Cc:From:Date;
-	b=NS+6KVXB1buDMjKWqyykahGW1tpP5/jwgf4xA+DQXsRAAVX0V6D7n0SeXfmGZJ9po
-	 VLjPtT+ttGs5wny3lBE/f98ckHkOw2wOEbA7QDKaWw16rziSsLUvHLXOkbypAb8A71
-	 ADURZGkImbGag1pwhWhU8Aj2LFiey0HVh+6DiIXM=
-Subject: FAILED: patch "[PATCH] scsi: target: iscsi: Run the Time2Retain handler in process" failed to apply to 6.6-stable tree
+	b=DbccQVqL0vdUPxJ/IDsxnvBRIs+pgQGW5qfAKYDPuC48ZvDubB+2QFkL/zyEJpkI0
+	 kkpFYAK59XuaBIQwCr9OSd3uoCysm6t1jDF6fmdl+oRMR4b02AOXtvORlSy321zfay
+	 cqwKd+XxPP0Yjz0BepDVDqiBq86PnH0R5/e6BXL4=
+Subject: FAILED: patch "[PATCH] scsi: target: iscsi: Run the Time2Retain handler in process" failed to apply to 6.1-stable tree
 To: yhlee@isslab.korea.ac.kr,mkp@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 10:55:54 +0100
-Message-ID: <2026121054-reopen-stoning-1351@gregkh>
+Date: Thu, 10 Dec 2026 10:55:55 +0100
+Message-ID: <2026121055-candle-collected-3df3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x b30d7199af282be0a0db7f92fd8916a8ffa3d3aa
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121054-reopen-stoning-1351@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121055-candle-collected-3df3@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
