@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896519;
-	b=JwmOOG52VMRSfECZbN5BdvmIYuv4J5zPGd6kEqG59t9l1hbVc5B3kJ0emVgnK9lFJtif
-	 0fC5eTpE1gNQUkQZcFV9Ek/ZLKnuSH/N3s8fEbbMsKuqe0GmL82H8kLDVi/Ekmft/uHaZ
-	 BGMXA4YMnm0EVmK0+fP+rBnYKU4DBzrRmQHrTJl4ewRBJiUdFAMPxXvYA6BffdIz7WYER
-	 FSGztaogoz0Wh8E34WI0A0Byq+UYdzSyyUYx7DfLY3lV0fecj03MNKfOXzq82FvIQ7vJu
-	 4qdZ5ZzBn1oMh5NdnMtVgLMwaGJIcjvqaMiPzxTbilX6DKLE5fvxtZmVzNbLW7bx3fA==
+	t=1796896522;
+	b=h7mmSJnzSEmbyjnLqc9LniwCCOg2jKcncHDpTwHaJv9JSj1JXd6gIMa+qTAQor0V+oyq
+	 L+7xETBGwMeudoG8JWBcsRVSjRCpLlaSQQnQqELcQJIB4E6kIqovQGn20WPmbmAKlVxOz
+	 FzZbHGv73FCIL5ObtjskTNSVF/f7tuf17COUmAM1dkqrm3/L63NY000tZRBMLbEwrINnd
+	 LWVy7CtShZrG4p+jF36oF5tHkY3iPSzm21aHGP+2nOqBMianld+kFVurRwnOnJ6DBhZAc
+	 JEXAhD7QzActyTXGoYmxYt155IUD6EucELSURlkt49KRpsXeKO3HBUgGeefWsmxtf6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896522;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qW614tQKQu1nyu0WOyTQ0dmSWC0MaDPpTrVgimohdMk=;
-	b=fokLASb/gK9VU6CTZTkpQb03BXaS4Cpb0QOAQF7FoARdAtptiRtEQBaiMW/HFqu65vtp
-	 B48hoU7N4mCx4vLKmm8jCj/Vf3k4Zyt5KJRd0EfpKBpmpjFZS4byvueJGgbxwnPkZlV4n
-	 84o8VcABEQXfNDhvasslj8mSTdoW4CSLUXGtMrmJyKd0le9PTB8xSl323p8Fdoh07fCsZ
-	 v7UEayc5op4uVSFs7W9Zqi/cPJ1Pjt1kSTnjy3ynuFPAx5h9J2jJxqlBR2IbT1m7WVqhO
-	 ibDarxgAvIjwTHM4nixJVshYczt5iJwpOpztx55E+NM5wTnhF7YJ1IGbh1qWfMSzBNQ==
+	bh=nsoHJao20Z91mDTsw25SVn1B1JDUmz4QIL+CsWRNUdo=;
+	b=AGcbE9FAxyC6/8T9XQnoBKnaG0SiwSEm8PQHVsWFC+H3zYWhM2+EqlaticLrFt/JSJ6G
+	 ZtuDpcfmlNl5CM+6P4l+WCsfG9bcLbtJniDHH0op3K2rTN4M5UZS/Sp5d7xAZ0Mj1tliG
+	 3GaO1IE9+81U5nftBPD4h7fKjYznViTHPKYN6k84UpBIsGqhEyBhcVp6RgH1hJZssgvZx
+	 3Iz/YR67SOaCD5FDOmeFsQqBzeugZSYs11Zg882yVMbSCYkS3Y4iWHihzc89bZTNBU/i4
+	 LGj3Tbxy7njoI9M9x+8PD222V3njPx6aMib7KIo6u6Yq60WVn23M4okeRoxzxdLFMMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fIsiwmMF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IWLz05ji;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF8B606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:55:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A68D5606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:55:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fIsiwmMF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B0E31F0092B;
-	Thu, 10 Dec 2026 09:55:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IWLz05ji
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8B11F00936;
+	Thu, 10 Dec 2026 09:55:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896519;
-	bh=qW614tQKQu1nyu0WOyTQ0dmSWC0MaDPpTrVgimohdMk=;
+	s=korg; t=1796896522;
+	bh=nsoHJao20Z91mDTsw25SVn1B1JDUmz4QIL+CsWRNUdo=;
 	h=Subject:To:Cc:From:Date;
-	b=fIsiwmMF8a6fhqPG99Ggqekk4BFYdJBxHsXtKrcgyIIxHRsKs11/4yEp7Jqpvr97t
-	 lt3DokAaMLt1Fe1mvI/M8ac0E1hME2gBaSNzc59RIYXkLWt2q4pwT8pU36/KIThbrE
-	 nkhkudXk2hVsx/jSr4T9SiRiIy1LLdoOf+MM1XUw=
-Subject: FAILED: patch "[PATCH] xfrm: espintcp: select receive path by skb protocol" failed to apply to 6.1-stable tree
+	b=IWLz05jiUupOsbEAsvmINY9XmJGhA1H93D3LaNAfTLMif/mDGxuuF0BvaIQmRrXOt
+	 sRRJowDSbk5LgXqPhAfJQcF1yyxHtE8QumVqWOP92MLCUzzIgCPE5R/xlgZiyBk4i9
+	 TJZKubdmGFPHu6r/eSpk/rKxSsPh2R/tnx1xok+M=
+Subject: FAILED: patch "[PATCH] xfrm: espintcp: select receive path by skb protocol" failed to apply to 6.12-stable tree
 To: zihanx@nebusec.ai,steffen.klassert@secunet.com,vega@nebusec.ai
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Thu, 10 Dec 2026 10:55:06 +0100
-Message-ID: <2026121006-revocable-serrated-f9ca@gregkh>
+Message-ID: <2026121006-drainpipe-wizard-93aa@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 2803867cf3defa294710088a4663b434e12b5e93
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121006-revocable-serrated-f9ca@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121006-drainpipe-wizard-93aa@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
