@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796916567;
-	b=d7/+TJDeeZvrDSIa6JW1qxmGxch1cTyMNT+t1rwJo5ZK63o/fitY+WlX5IGZaSsqMHhf
-	 PhDTJnokDRyjqb++Gqbfj3spO7h4Em+a4UfTDHGIAsNmKeEMjWguYch0+uFL76mAzsRmE
-	 TflxLIqT995VwqysTuwJErLjOIVJ0FHeT5op+On8bqdxUZAlp6lVXAr8MGvIyeLo4SJ3j
-	 gQMs5d8teexQfh4vEwvgW+6upRTY/3ij6ShH1r4aae6WiYeBB1ETaZP9fF66XhiOcqCoS
-	 UpyPs1HrfEhmHCfhwn5eys6smL8iMHZj2EvThvktccL9ow+O5F/uPGQ/5+c97COkSAg==
+	b=AKAj7XLBPZHfwuOFIfEkm/6y7faMOVMyNLYT+JY683Rlo1qYNUAc/ny+A/0dV9MeYxln
+	 0GMGKIJEYjP9DbMoj7q6idox11mUPFjR5QZgkbkzvCMCXAHkgfFf2uapsYc+1FQ5hvxWR
+	 KqYc4ISRLK593St+u8n1Y4tqwiLuhJZXuOixil9zP+ZoTT55rfOBiNamE+eMZs+HCvel2
+	 OcJpZDX70nldd7udQDkW9v6Kv9NzuvBlOgaPW3A+LyH9yje2fEnIpMZW5ksOqqYf7LfKX
+	 QHy1d6PEHBl5/UDsSSy4292+ikCiJwd0iQzwUPIPmE02A07y4IM00lt1PEbTSU607Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796916567;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Lu/+TSTsWNW7+ltCjCotsKsnE6lwoSlzjpdJQY9+8S4=;
-	b=dzHhz3dMQ62UwafTVERAHjo3+3esRSTUqC78E/sOoz8IcSFA47GOd+C/Zd48VWwSLKMk
-	 G4ikcMcfco29UE8eafxOep3M6hzeqE5R3SDqTkIXtzoNVxjikSY9y7pnEGSKDILby/Epw
-	 ebSqPWy6/RmLJHOtTlh59FD+BJYHw35Kr13La7SczzIIE7cnBACDI627eykwbKUzwvWWf
-	 cJmsgsZuOpZ1CS1QTyMGvAkV+y70OjUrNTzZGOxZ5Lq0NmBIZoIFxRM5QxzRuLp1tpAKm
-	 JxSSXjyv41SEpMpAYEcSng1CQai8o7nms/4f1MMCjnep4JLYG2HX8GDDiEtZDLne9DA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=g/leD15bgGtbQNTMuoR6/0ixqIvoTwTS+NA4R48JaFA=;
+	b=31D/jQEnotQwR3mq4inFQs5He0fJgJh2wUTfStLuE8n4wSmxLMZqdpqSIu4xdsnqRbUY
+	 pHpMtZqqmwnf9NXfITv8jBKKoUm0kHRl2z9LHEF8pSn6VsC+Bl9hbJ+VSs5SXTzsLWjZZ
+	 gsZ7YTx1rNtdZqxG4rj+r0c7UYiVYSFYYutICOJiKBaXQL0yyJZfqZv193zCxAh/LW40n
+	 +oMWTh1JEX9DTBa9uU3i6eylxo7roEfbaDq4GCP3nfTvCJHhwgzsd/IdMa2rcWGwU3aZM
+	 82srUcv3wCAUr5EPbNQ57HOCnM4O/AzwAE6j+1js5XczilRk8QW0UQz+G/IXg4mBhew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PyVX+dS2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfYEr4DF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03164606A31A;
-	Thu, 10 Dec 2026 15:29:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C32606A325;
+	Thu, 10 Dec 2026 15:29:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PyVX+dS2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2D2D1F00936;
-	Thu, 10 Dec 2026 15:29:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916566;
-	bh=Lu/+TSTsWNW7+ltCjCotsKsnE6lwoSlzjpdJQY9+8S4=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfYEr4DF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D5031F00A06;
+	Thu, 10 Dec 2026 15:29:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916567;
+	bh=g/leD15bgGtbQNTMuoR6/0ixqIvoTwTS+NA4R48JaFA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PyVX+dS2bak0J+oHDTVERrwtPeizn3k/FI3ICcAe4eY8hhgh8C2Su6oCKBAWaydZz
-	 A5eLcDEJgbwu0xpfQjxmolIvI1i4wtPj1mn9/n4o98jC1FAzI6RqHK+8N0sWJ8WKI6
-	 9K12fBjdFS+9MztAIK5hBEtpOw3gqPW1KS6ICGd4=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Jesse Zhang <Jesse.Zhang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 394/502] drm/amdkfd: keep the DMA addresses of a range intact if splitting fails
-Date: Thu, 10 Dec 2026 14:39:02 +0100
-Message-ID: <20261210134033.601808937@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
-References: <20261210134023.102649807@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=dfYEr4DF7lJ4EXgPhSS47Escu3eXJ/R37r608VqSGtj2XTa+JTqtQZDgsHHbLKgCr
+	 NQyttStI8Xd+O/8q76PDR80TKoq2wEe8XZ6VgIe+1/NUwEuxFaMF80Rlfk3dDzJThe
+	 /O3DGpUn0Jz77A10W1H0W0GGUoYcBTi5UJPRbutD34GudM+GQn/MrkUmr8OT+AriwX
+	 u9BX8g9xQIhU0OGsdQJt8rxayfhvFjiGikrVfkGL/dsSvcSxzO9WmnZsLvSNlIxwxq
+	 4Gg7F1ndItfrY/vscesRFp2EV1fUAa2D2Lt+b+NKz9x4xabuReFHq+ama1rR5PpM1B
+	 0XJWc9kndQrGg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Dan Murphy <dmurphy@ti.com>,
+	linux-input@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 3/5] Input: drv2665 - disable haptics work across suspend and resume
+Date: Thu, 10 Dec 2026 15:28:31 +0000
+Message-ID: <20261210152859.2691009-4-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210152859.2691009-1-lee@kernel.org>
+References: <20261210152859.2691009-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,105 +63,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+drv2665_suspend() puts the device into standby and disables its
+regulator without stopping haptics->work.  A pending or timer-scheduled
+haptics worker can therefore execute I2C regmap transactions while the
+chip is unpowered or the I2C bus is suspended, including when the input
+device is inhibited.
 
-------------------
+Call disable_work_sync() unconditionally in drv2665_suspend() before
+entering standby (re-enabling on suspend error) and call enable_work()
+unconditionally in drv2665_resume() so the disable count always remains
+balanced across suspend/resume cycles.
 
-From: Jesse Zhang <Jesse.Zhang@amd.com>
-
-[ Upstream commit 63b42ad2fdd371ae4a86658295943d60a86a519b ]
-
-svm_range_split_pages() splits the DMA address array of one GPU after
-the other, and each split replaces the old range's array by a shorter
-one. If a later GPU's array can't be allocated, the old range is left
-with the arrays of the earlier GPUs already shortened, but with its old
-size. Unmapping it then walks past their end.
-
-On navi31 with its iGPU, an SVM range accessible by both GPUs, and
-unmapping a page in its middle with allocations failing in turn through
-failslab:
-
-  BUG: KASAN: slab-out-of-bounds in svm_range_dma_unmap_dev+0x13f/0x170 [amdgpu]
-  Read of size 8 at addr ffff88819ac32800 by task kworker/8:1/171
-   svm_range_dma_unmap_dev+0x13f/0x170 [amdgpu]
-   svm_range_dma_unmap+0x119/0x2c0 [amdgpu]
-   svm_range_free+0x312/0x520 [amdgpu]
-   svm_range_handle_list_op+0x326/0x500 [amdgpu]
-   svm_range_deferred_list_work+0x338/0x790 [amdgpu]
-  Allocated by task 2749:
-   svm_range_copy_array.constprop.0+0x55/0x190 [amdgpu]
-   svm_range_split+0x388/0x17b0 [amdgpu]
-   svm_range_unmap_split+0x254/0x370 [amdgpu]
-   svm_range_cpu_invalidate_pagetables+0xb29/0x11d0 [amdgpu]
-  The buggy address is located 0 bytes to the right of
-   allocated 2048-byte region [ffff88819ac32000, ffff88819ac32800)
-
-Split the arrays of all GPUs first and only replace the old ones once
-all succeeded. With that the 2759 unmaps of the same sweep give no
-report.
-
-Fixes: f80fe9d3c114 ("drm/amdkfd: map svm range to GPUs")
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 3cbd0b498ac18821ec01c08e39050a4d22ea9eeb)
+Fixes: 4d10da13467e ("Input: add TI drv2665 haptics driver")
+Closes: https://sashiko.dev/#/bug/linux-c1b30f7c-1836-440f-8a6a-75ada49be7d5
 Cc: stable@vger.kernel.org
-[ sashal: Kept the existing helper call in svm_range_split_pages() because its older signature omits VRAM page counts. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_svm.c | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ drivers/input/misc/drv2665.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-index 65e9ec053d3a2..cd248f6e29c63 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-@@ -943,7 +943,7 @@ svm_range_split_array(void *ppnew, void *ppold, size_t size,
- 		kvfree(new);
- 		return -ENOMEM;
- 	}
--	kvfree(pold);
-+	/* The caller frees pold once all arrays of the range are split */
- 	*(void **)ppold = old;
- 	*(void **)ppnew = new;
+diff --git a/drivers/input/misc/drv2665.c b/drivers/input/misc/drv2665.c
+index 90407f8797c7..3ade96308192 100644
+--- a/drivers/input/misc/drv2665.c
++++ b/drivers/input/misc/drv2665.c
+@@ -228,12 +228,15 @@ static int drv2665_suspend(struct device *dev)
  
-@@ -954,15 +954,32 @@ static int
- svm_range_split_pages(struct svm_range *new, struct svm_range *old,
- 		      uint64_t start, uint64_t last)
+ 	guard(mutex)(&haptics->input_dev->mutex);
+ 
++	disable_work_sync(&haptics->work);
++
+ 	if (input_device_enabled(haptics->input_dev)) {
+ 		error = regmap_update_bits(haptics->regmap, DRV2665_CTRL_2,
+ 					   DRV2665_STANDBY, DRV2665_STANDBY);
+ 		if (error) {
+ 			dev_err(dev, "Failed to set standby mode\n");
+ 			regulator_disable(haptics->regulator);
++			enable_work(&haptics->work);
+ 			return error;
+ 		}
+ 
+@@ -243,6 +246,7 @@ static int drv2665_suspend(struct device *dev)
+ 			regmap_update_bits(haptics->regmap,
+ 					   DRV2665_CTRL_2,
+ 					   DRV2665_STANDBY, 0);
++			enable_work(&haptics->work);
+ 			return error;
+ 		}
+ 	}
+@@ -253,7 +257,7 @@ static int drv2665_suspend(struct device *dev)
+ static int drv2665_resume(struct device *dev)
  {
-+	dma_addr_t *old_dma[MAX_GPU_INSTANCE];
- 	uint64_t npages = last - start + 1;
- 	int i, r;
+ 	struct drv2665_data *haptics = dev_get_drvdata(dev);
+-	int error;
++	int error = 0;
  
-+	/*
-+	 * Split the arrays of all GPUs before replacing any of them, the old
-+	 * range must stay intact if one fails.
-+	 */
- 	for (i = 0; i < MAX_GPU_INSTANCE; i++) {
--		r = svm_range_split_array(&new->dma_addr[i], &old->dma_addr[i],
-+		old_dma[i] = old->dma_addr[i];
-+		r = svm_range_split_array(&new->dma_addr[i], &old_dma[i],
- 					  sizeof(*old->dma_addr[i]), old->start,
- 					  npages, new->start, new->npages);
--		if (r)
-+		if (r) {
-+			/* new->dma_addr[] goes with the new range */
-+			while (i--)
-+				if (old_dma[i] != old->dma_addr[i])
-+					kvfree(old_dma[i]);
- 			return r;
-+		}
-+	}
-+	for (i = 0; i < MAX_GPU_INSTANCE; i++) {
-+		if (old_dma[i] == old->dma_addr[i])
-+			continue;
-+		kvfree(old->dma_addr[i]);
-+		old->dma_addr[i] = old_dma[i];
+ 	guard(mutex)(&haptics->input_dev->mutex);
+ 
+@@ -261,7 +265,7 @@ static int drv2665_resume(struct device *dev)
+ 		error = regulator_enable(haptics->regulator);
+ 		if (error) {
+ 			dev_err(dev, "Failed to enable regulator\n");
+-			return error;
++			goto out;
+ 		}
+ 
+ 		error = regmap_update_bits(haptics->regmap, DRV2665_CTRL_2,
+@@ -269,12 +273,13 @@ static int drv2665_resume(struct device *dev)
+ 		if (error) {
+ 			dev_err(dev, "Failed to unset standby mode\n");
+ 			regulator_disable(haptics->regulator);
+-			return error;
++			goto out;
+ 		}
+-
  	}
  
- 	return 0;
+-	return 0;
++out:
++	enable_work(&haptics->work);
++	return error;
+ }
+ 
+ static DEFINE_SIMPLE_DEV_PM_OPS(drv2665_pm_ops, drv2665_suspend, drv2665_resume);
 -- 
-2.53.0
-
-
+2.56.1.987.g2ec0ab4260-goog
 
