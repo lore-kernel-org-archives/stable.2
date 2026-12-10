@@ -1,65 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912617;
-	b=d2Swh6CGMtfUI3qeSZuLvZVefSaMqlxu8+ueSkP6XdwN5LjBfyfmcNSgRQ/Hg2m3iy56
-	 B2pa47d/MSFz8oKleSi7C+NcV2tqif1qQ/mV3ieMVV32QAxzjUnhTqb0qbQGDBKaERVJb
-	 vAjARzDsBhbpDlT7zBode3ZCo+KKPT067I7rJJ1LD+twMbCQMkSb4nKnWoZdwQ03SQBHw
-	 H6L3DRSFFvbdpjCPsbM+E7QD/2UPvonxiBiJewhXl149nJgB2VrEuyZGF5eKWQxi9dLiW
-	 6mZMJ9WgmkootcJkusvmfHNvf+7fSau8rLVOQLLQOwCQfX6+XezcQXwAEa5VzNqgI5A==
+	t=1796912695;
+	b=Qg6pz1yfNCWUwaPcWLBV7WoJn7HeloKCsmQUWa5z2V/tI1CfUvAj9/QWR0Gx/JUpmClU
+	 ZUtecI7DgqO56ATXc+yLEtzK1vIKyPCxr2DnBbsSEFgsL8+0jPCP1jd8JYrz6EiRpLsw2
+	 kM6D/hkEzGCMBlj5JTRDhpDmb83OcV2xA3it1HWYkN1yZyHprSezsJde1vBdXz+Lt4BcE
+	 I7zWAUe7XXOQ/E+TOeT5lDQrYbejRATko2XrVoQ+TenLJPrASdPj10NB9FpYIwKfiHtUE
+	 W1hVxFyw0bB8sI+E1LPeBzAThtUAoFpBU9Hh00XFHzbHLuII4QBfqdk5M0fH7UcFh8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912617;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=G4NaDFpUY9oOTtKIjeUq2kJJFlNPRTiSsCEhMEoigdo=;
-	b=YzmkMaakIbE4bwWaZ3v9u8AVZ0ohxxL7WprOZtBbbUb5hR4WU+NduvA0pyK1z+hf2A+V
-	 nECjuSpK1/sFMDetZSctXDNK3pbmIBhCL0tFuryE2jVLVDgeX/36MOx6Cze6JMKJ3ju7K
-	 gcsWSalvcs6asvBGDrdIsMU1DXMzv8szz09LFbe3bZI2v9dbrSbw5btDxW3bTQDw92V+6
-	 b7WH0NRys6spzhb9OPYrFCLgjaeaPooYMdGs8/qufbD8z3GthPo8TpwRkUTx0gtKsCtP4
-	 VYsn7mkK+8GNXywXhxSwcgLLIU6S3HRsOK87VHjkK53MYIfURuvLL+wFwoAH9fM5mlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912695;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DyLbq6XXj2fBFKSCebpwsdLIJ9Sm104/QiVfVn9eviw=;
+	b=N8A4iOrsoS7h3cdt0mNfnZUrYbEZ2opSCGaUFH4RjMRKCjTviAzod5snbmZv7o0It85b
+	 ujCoesmT4IC606M2nx2iXsNG7Mqh8IxxHIfVdV9SGpb+T2R5J6g14wSayuN7Oo4JqY2RX
+	 JhW72/O9O8JiAoYcAzRnDSUoH4INSA5GjLlAuaUl7pNSorC+0qDSBbNlAUSXECEi+nIwu
+	 I8Xw52EdNb10sAKFrKcUja3W+Qh1pgyYSvisIQt+lamwDwlacdrm9Vi+n3UrozrpTgkQV
+	 L31LAaV4klG/mE9qDXZaODmhHMntkG2j8kjJl43JjcKwDHDes4At9CBp3Je2nu8rJ6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1neNQSgw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=manguebit.org;
+	spf=pass smtp.mailfrom=manguebit.org;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=whV2zw09;
+	arc=none smtp.remote-ip=143.255.12.172
+Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E86F9606A31A;
-	Thu, 10 Dec 2026 14:23:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EC08606A32D;
+	Thu, 10 Dec 2026 14:24:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EC08606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1neNQSgw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AEB61F00A15;
-	Thu, 10 Dec 2026 14:23:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912616;
-	bh=G4NaDFpUY9oOTtKIjeUq2kJJFlNPRTiSsCEhMEoigdo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1neNQSgw9ovr74Eza2tqHd29m3Kymf4s6M+8CiNeVV8/4FTXw5bOmaw0XyLYnvG88
-	 jjGSmX2PIQhRElP9tkJL02MxM2EyzbVXRZm4qALOGBnnhCZcul6RS9j33V/Mh1StWR
-	 ihux6XEK8sdZOeHcTJcCshfMje50tXMuwvNxald0=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Brendan Jackman <jackmanb@google.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vishal Moola <vishal.moola@gmail.com>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Zi Yan <ziy@nvidia.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 378/588] mm/page_alloc: cleanup flag vars in alloc_pages_bulk_noprof()
-Date: Thu, 10 Dec 2026 14:37:30 +0100
-Message-ID: <20261210134041.632516810@linuxfoundation.org>
+	dkim=pass (2048-bit key, unprotected) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=whV2zw09
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=manguebit.org; s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:
+	In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Content-Type:Reply-To:
+	Content-ID:Content-Description;
+	bh=DyLbq6XXj2fBFKSCebpwsdLIJ9Sm104/QiVfVn9eviw=; b=whV2zw09i/hiY/wx9KXo3Wfro5
+	sCIoLj0hbcpch5uAKG4X+tRycp5X884bMXoqLf7upv77eo49jd/B+tRBh56EwfF7tjQ19a3ygVLcl
+	A422nYCeS+xrlYMzcujk3lqCBH6eSgYQchnSM35DgOuIc5DS7p5xNpAHP1V7S28BtG8ltpdvu4HeT
+	gYxqve0hl87DAJrlJ3Gczu2ccQ3gdkA3K4Ko60FKn/VG7a+B2DD4y/HhHd/9mEtZvpMn5wfysqChw
+	JMEuMqKIbaiAMb77RmaeeM2fBxZespZ3FvR67u9b82ZYZ3ESf3SY4MEPZAoIvUr2HJwyC+omaKj6f
+	TeO7y3cQ==;
+Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
+	id 1xbf4k-000000009XA-32OD;
+	Thu, 10 Dec 2026 11:24:50 -0300
+From: Paulo Alcantara <pc@manguebit.org>
+To: linux-cifs@vger.kernel.org
+Cc: David Howells <dhowells@redhat.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Rob Swindell <rob@synchro.net>,
+	stable@vger.kernel.org
+Subject: [PATCH 5/5] smb: client: don't drop own exclusive lock when testing for conflicts
+Date: Thu, 10 Dec 2026 11:24:48 -0300
+Message-ID: <20261210142448.733335-6-pc@manguebit.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
-References: <20261210134031.977578958@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+In-Reply-To: <20261210142448.733335-1-pc@manguebit.org>
+References: <20261210142448.733335-1-pc@manguebit.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,65 +73,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+When no local lock conflicts, cifs_getlk() probes the server by taking
+and releasing a lock on the tested range.  If the handle already holds
+an exclusive lock on that exact range, the shared probe is stacked on
+it and the server releases the first lock matching the range, i.e. the
+exclusive one.  F_GETLK or F_OFD_GETLK on a range locked by the same
+owner thus drops that lock on the server.
 
-------------------
+No other client can hold an overlapping lock then, and the caller's own
+lock doesn't conflict with it, so report F_UNLCK without probing.
 
-From: Brendan Jackman <jackmanb@google.com>
-
-[ Upstream commit 1d05e1f6ac26263dc27cfb2796ef4e5e24e070f4 ]
-
-These two variables are redundant, squash them to align
-alloc_pages_bulk_noprof() with the style used in
-alloc_frozen_pages_nolock_noprof().
-
-Link: https://lore.kernel.org/20260331-b4-prepare_alloc_pages-flags-v1-1-ea2416def698@google.com
-Signed-off-by: Brendan Jackman <jackmanb@google.com>
-Reviewed-by: Suren Baghdasaryan <surenb@google.com>
-Reviewed-by: Vishal Moola <vishal.moola@gmail.com>
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Reviewed-by: Anshuman Khandual <anshuman.khandual@arm.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Zi Yan <ziy@nvidia.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Stable-dep-of: 1372648980b8 ("mm/page_alloc: apply per-task GFP context in bulk allocator")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 ---
- mm/page_alloc.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ fs/smb/client/file.c | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index e280185877805..72d45fe02661e 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -5218,7 +5218,6 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
- 	struct per_cpu_pages *pcp;
- 	struct list_head *pcp_list;
- 	struct alloc_context ac;
--	gfp_t alloc_gfp;
- 	unsigned int alloc_flags = ALLOC_WMARK_LOW;
- 	unsigned int zonelist_iter_cookie;
- 	int nr_populated = 0, nr_account = 0;
-@@ -5258,13 +5257,12 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
- 		goto failed;
- #endif
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index c359ad5f1be4..70a16860ba98 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -2244,6 +2244,19 @@ cifs_find_lock_conflict(struct cifsFileInfo *cfile, __u64 offset, __u64 length,
+ 	return rc;
+ }
  
-+	zonelist_iter_cookie = zonelist_iter_sample();
++static bool excl_lock_same_range(struct cifsFileInfo *cfile, __u64 offset,
++				 __u64 length, __u32 shared_type)
++{
++	struct cifsLockInfo *li;
 +
- 	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
- 	gfp &= gfp_allowed_mask;
--	alloc_gfp = gfp;
--	zonelist_iter_cookie = zonelist_iter_sample();
--	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &alloc_gfp, &alloc_flags))
-+	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &gfp, &alloc_flags))
- 		goto out;
--	gfp = alloc_gfp;
- 
- 	/* Read once; see get_page_from_freelist(). */
- 	preferred_zone = zonelist_zone(ac.preferred_zoneref);
++	list_for_each_entry(li, &cfile->llist->locks, llist) {
++		if (li->offset == offset && li->length == length &&
++		    !(li->type & shared_type))
++			return true;
++	}
++	return false;
++}
++
+ /*
+  * Check if there is another lock that prevents us to set the lock (mandatory
+  * style). If such a lock exists, update the flock structure with its
+@@ -2274,7 +2287,9 @@ cifs_lock_test(struct cifsFileInfo *cfile, __u64 offset, __u64 length,
+ 			flock->c.flc_type = F_RDLCK;
+ 		else
+ 			flock->c.flc_type = F_WRLCK;
+-	} else if (!cinode->can_cache_brlcks)
++	} else if (!cinode->can_cache_brlcks &&
++		   !excl_lock_same_range(cfile, offset, length,
++					 server->vals->shared_lock_type))
+ 		rc = 1;
+ 	else
+ 		flock->c.flc_type = F_UNLCK;
 -- 
-2.53.0
-
-
+2.56.1
 
