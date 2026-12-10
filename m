@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896877;
-	b=wY1mpJdNvJ20n/Dl+RXqXdtWK4rpjKwBbiykJaX/bfejyKvX0PvQEBrYzn7xbGy44uQ0
-	 kd4KRF9FU33FLwIz8zbr926T3Ibly6sl0Ccl9v5vidWl9nZC30xaRdrV3aoo+Rv8QmppL
-	 Iepfzt1p6xKVrurHin8TVHqiYqQaM05ZwgkQ16T/EBSeH+BcKd79OrgbLluozqu3PDYrx
-	 dx1p/1AVz7USNSIjz8M0HAPGLZydn5/FSFy3z8mkg1VWocK09WM/di2dVYzrSrsNwTH4X
-	 eOdDja0DK8XzvdCgzy3b2+b06CHJm3ggNXsk6gZhNYWzqkq2/o2+xW0EOGHyVOgBIkw==
+	t=1796896886;
+	b=QTZb98O3U7jbrIS6g/T2OQ9JFIkxkggjvMk7iVzo+IakKVjuuQoCQfcIugvCFKifm+y9
+	 YswVxkE5fQDVFZVuR8rJlyxgxubD+YAGL07U2FX5f4dLW9geckB4NCidYACEn8ZC2M3ce
+	 9Eg0k1wsdl77IgESm0E9BMDvDO/MWePKReiCxVX6LZ4IrYOrnEMVEJCysUOdb+W6qlUUd
+	 ey9flxzYKIfrU0S0qfFTfLhf6pnUE3fyXOEBBAzAZdMe0ulu/2/g6qisG+URF9acnqx2D
+	 XlqQ+ohT/f/O/4ylJjPJuST4bjOL+6aE8L/aeG/I4M9+NomoEkNNtrfmnz8QzO1nFHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896877;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896886;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9W/hvUWEtCsBBuicaQ3ZlLQ7xTAK+cUPHZETjpsjgvk=;
-	b=DZP+uXdB/rXucrWX8yxjzZOO75BidpRonbrdT9LCGU15CeYG6UdeItSBm6UeevVR2RzL
-	 g6hFVsEC8q0Yjvg1dB1zbvbN5P0U334j7hYcJZBmTH5hxES54zNPk+ZDxRedGh33V5VtE
-	 9wgBrduoHxEW9EIb6PElZ+DwvZt6kp64IqMjj15MMXkox+/UPMs4XTZ0bMkTyfo9MpDwm
-	 S6zRW+YAdMCQC7oJ8hDaTUJbGVYCWCSuQV+hRk+739S7Zee2u3iwtrgvXj7lFCcbwN+m1
-	 nMNVfd+Xf4nevrvKEssXridaYN1r8RWUYc+HvTJvxgmItCUD0eXHSqXVRch3two2HSQ==
+	bh=RKg+V39wZGvxFW9pp5gA3g/lAa2p0OhY1AEMHZsfHP0=;
+	b=4a9ytNmpsQQVec0GPkJiioBOp47Nb7vo5RQAqNvnwcknVlxpGW2+dnDI3BvYiSbRrWii
+	 47FJYJ1oQy9ZabS1yot3YBOGTJDiHuYzYyLczXJqOYZOqYQ3jBvFDfokLT3lPMYvMw97i
+	 YtiAkZ3iDimz3FO+rxxmhWJElZdaUDHw6xtHXyH5OS0zS89SE9oxJp7e4R4yhI97vfbCM
+	 LQfnTVsSztca5QL99iAZ/kAfniLWPU2rxuZp0CwktaVxbelsnEUH96S/ZGbjfmOuoUYpp
+	 qMAX2trbcIFVo+Wy4i/QSU+kvvZSpLUkzykMcaGAt1+HskBHcELqD2DVq3eqSeJYScw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AzARACxw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bgjCMQLy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A313606A32D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:01:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66540606A338
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:01:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AzARACxw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8A311F00936;
-	Thu, 10 Dec 2026 10:01:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bgjCMQLy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 687C11F0092B;
+	Thu, 10 Dec 2026 10:01:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896877;
-	bh=9W/hvUWEtCsBBuicaQ3ZlLQ7xTAK+cUPHZETjpsjgvk=;
+	s=korg; t=1796896886;
+	bh=RKg+V39wZGvxFW9pp5gA3g/lAa2p0OhY1AEMHZsfHP0=;
 	h=Subject:To:Cc:From:Date;
-	b=AzARACxwdz8bNc3r3vFA11HjTFOM/fFLwE2vkP3jWrgTCCAXfiL6/nvMc3DbPhrrb
-	 WriC4/YVzii7w/USGO47WYl8zY3Ot/SywKg5p6fr0Y1FUgNHNS1At6QXTCl50PRggk
-	 j0bBkmzS2/O7kqn7fLepSrR6DEqiuKiIDcmZ7A5E=
-Subject: FAILED: patch "[PATCH] watchdog: core: Don't report time left for a stopped watchdog" failed to apply to 6.18-stable tree
+	b=bgjCMQLyiIH7CnNP+aj1nQAIC30bWbfv8lFbmbKLw1C+08UthZT+M7u+vo8fSTb8q
+	 1UgdyNoqNnnXZwN5IMXtgvDlCgFuY1nVPfofK04mglRfMR6PMH0IyreKUAwqDVHHNJ
+	 V3J2jrZQGrg53v5ug6YYcjONM/19acW0DKollvmQ=
+Subject: FAILED: patch "[PATCH] watchdog: core: Don't report time left for a stopped watchdog" failed to apply to 6.6-stable tree
 To: nhat.tranminhk2@gmail.com,linux@roeck-us.net
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 11:01:14 +0100
-Message-ID: <2026121014-situation-jet-d3e7@gregkh>
+Date: Thu, 10 Dec 2026 11:01:15 +0100
+Message-ID: <2026121015-matador-villain-720f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 7ad760b1be330ae39e67fa0f405bb6518f82c861
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121014-situation-jet-d3e7@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121015-matador-villain-720f@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
