@@ -1,72 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898380;
-	b=b1xXM3UhnooSUZFAE09ECFyBZLOzuU2CjxjLzoV8lhSKEaqrkU8/qptxaPSgarHQppCU
-	 wyM7tdGhnF7RjdoCjNt1CHx8/p4KsilH0zchCi+UyzUNfEUEqQ3hwamWEFtUqlp3g1JQb
-	 KgArddb574OpOxC6cnjDN/iHBe+DyoP56NeVUMoaiZOZrwqw+ubqErmKA8TcSRDgvn7yQ
-	 qmRDqwElA8soa8/RIHmVVpKpnOobViA7+8+7oTbHwX31GRs8nUA7tUTO+0t/xhNrheZNk
-	 w8dHEFR4pQ0X3P+ClKFRVlH5wJSkB5BT5DZifM4xbZyo0zd+hWE5j4ksGlJ/TZPjbyA==
+	t=1796898483;
+	b=Mtz0aFp8TJ5jqTrFliuMlf9QQ5W0x2i0bFOOJawSulUMRuQasWQs8eJLgyzhm9UsGndP
+	 hOgEt6loyAv3YLNtB4YdLIAqncJ0+hxFaPHYExvDKW7ilQlB5XK9nBzGGGv+QWxZwejyH
+	 xPH76oVDrsobL7YfiGwzY2awONQ2FMiEECYSbAdNnf742sEeI3JhARMhns7zboLNkCuP6
+	 cNVPCfqeqIhOkUVf/UURrj4IruV3RnDuz+tNB4dcmZiLM0BpGWD+zFWqRJG2ROSBiJdyJ
+	 xQiKAk3FuaMyuLeBwNxYrdqmzcQ5r4tHy+BsvN4oCJfXPOXvY/j7IhF5OQvbMh3mHiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898380;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=DDzjpOZ0sLsJdRZtCoOTTLBx8DljOztg3UEVDCdpHTs=;
-	b=sfTAO4EKnRTc4fRqD+SJEXbVGVCmyfjl0vm8roZVlveui0w6kCYWziYx/qkaS75vvr1h
-	 ZYMc6w7mNb5/v2HGi3h2Er2t88UR7CdPJ3FKh3wzKcQWXIhmDp51LkFUMu9VLRKyxlGNY
-	 MRDBk9GveKNIBRR37bca6o6tzGgNRFgcYQY54qm7nHVkpAoL83emG34s8wi9MXFlhwlSq
-	 pjJuxXphEJZuJhty6Rp8ILpnxFiTMPoem9oNhYPiq5hTSDU0zhS8ThBifa0nyhxiUuTJQ
-	 gVPgn+bYQ6n/nF6DM0xw5h3KoJgiZrsT3dIj4KaixuMb3wSFfYmwObz7SbU9twqRSsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898483;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=PEyPhFsp1bcTHFELoqA4CqGWSyO7RWLjQXBJf3Eo22c=;
+	b=BnfHWZIMod5xtCNwQgxP1fSU0w5pYQaOvL6g1vXaUix1TI02BOCTtvLVz+Gp6xs7Qh+a
+	 iVfu4yy5O7QJkv2UbX/uuSdniaOB8Cm+2qzyjO8McvJ+liUlmpadpA3xz/z41nd16tb54
+	 zi3wXv5VOf6+jBGzIStZN9+hHotpLebh833I8QlZoRtGm4+gbrtMZmUmzTH9RnE4reV6F
+	 +H2ldOL1Vy22vheibJUwsNwI6I1c1/XyL7lKeUy1Lz0EFIfO2NHty/sW2oYYtPO/uT/ms
+	 hfVoBPR/st5irCrVSN4QOyGB5TlhpJr4PYp0Ay3HHWFbryeyY6GEy/nyJd7nIFc16RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pRVoTIr3;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LGVNnvYc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C32E1606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:26:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C32E1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5644606A32E
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:28:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pRVoTIr3
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 5BF98C08CB7;
-	Thu, 10 Dec 2026 10:26:32 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id DF2F6604ED;
-	Thu, 10 Dec 2026 10:26:17 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 23DE911ED21C7;
-	Thu, 10 Dec 2026 11:26:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796898377; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=DDzjpOZ0sLsJdRZtCoOTTLBx8DljOztg3UEVDCdpHTs=;
-	b=pRVoTIr30+fwfwID5/mYotn0o55Nlj1vVV4OWXatLpmDSuRCdPq0n33/jz0OMUEwLO1q1k
-	72/sm5QFodMljDhe74/cceeKzUc5m7AOFjcy9PKX5X351BuoF6oedmxlIX6DMhLw9rmDNx
-	nCWpx64gIdmOKxP/8F6G5tl/eZXY1R0qIxeQQzOCyGJr3OuDxC7+ezlAkzyFq1ZJtRKrO0
-	u6n1gogDQz63u8Yr8wvsk30S7VjyhV/2wGKQjWllSFhGOKULmd7rH/qtzpPUHOYY0u+umy
-	HQ5jN2UDwpC74J44vAvBPxYif5syuXJR6W0PcJvW4xK0cpxBSCHw1op9KSW4cA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Kyungmin Park <kyungmin.park@samsung.com>,  Richard Weinberger
- <richard@nod.at>,  Vignesh Raghavendra <vigneshr@ti.com>,  Thomas Gleixner
- <tglx@kernel.org>,  Thomas Gleixner <tglx@cruncher.tec.linutronix.de>,
-  linux-mtd@lists.infradead.org,  linux-kernel@vger.kernel.org,
-  stable@vger.kernel.org
-Subject: Re: [PATCH 0/2] mtd: onenand: fix OOB transfer lengths and offsets
-In-Reply-To: <CADvTj4or00hPNhWjqSELJ0OMW9aMw1tquey5XYPNMTA6sMDjgw@mail.gmail.com>
-	(James Hilliard's message of "Thu, 10 Dec 2026 02:44:47 -0700")
-References: <20261204-submit-onenand-oob-fixes-v1-v1-0-6c68634d239b@gmail.com>
-	<875wx24tc9.fsf@bootlin.com>
-	<CADvTj4or00hPNhWjqSELJ0OMW9aMw1tquey5XYPNMTA6sMDjgw@mail.gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 10 Dec 2026 11:26:13 +0100
-Message-ID: <878q1x1lfe.fsf@bootlin.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LGVNnvYc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 424711F00936;
+	Thu, 10 Dec 2026 10:28:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796898482;
+	bh=PEyPhFsp1bcTHFELoqA4CqGWSyO7RWLjQXBJf3Eo22c=;
+	h=Subject:To:Cc:From:Date;
+	b=LGVNnvYcWf4pxAR6yFhNftGTjbSTqeu17A96TOaRJRgCbdIkjTheeD7E1LCY5XqEb
+	 T9dX49Ul9/h0fyBev4jW3aDM9DY/PaipQ0cCEsvwuh+64rbpnCFweESADcTvaV+5dE
+	 Kk/XMizYPZH3gQ/JgQE6TO6mZbuPBp9IVsavSjdg=
+Subject: FAILED: patch "[PATCH] bpf: Fix insn_aux_data leak on verifier err_free_env path" failed to apply to 6.18-stable tree
+To: kafai.wan@linux.dev,a.s.protopopov@gmail.com,ast@kernel.org
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Thu, 10 Dec 2026 11:25:14 +0100
+Message-ID: <2026121014-crystal-kindred-f023@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,59 +51,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
 
-On 10/12/2026 at 02:44:47 -07, James Hilliard <james.hilliard1@gmail.com> w=
-rote:
 
-> On Wed, Dec 9, 2026 at 3:54=E2=80=AFAM Miquel Raynal <miquel.raynal@bootl=
-in.com> wrote:
->>
->> On 04/12/2026 at 23:53:32 -07, James Hilliard <james.hilliard1@gmail.com=
-> wrote:
->>
->> > A spare-only read that ends partway through its last page can copy more
->> > bytes than requested. Separately, OneNAND uses low bits of the main
->> > data address to select spare bytes, so a read or write can start at the
->> > wrong position within the spare area.
->> >
->> > Limit the last read to the bytes still requested. Take the spare
->> > offset from the OOB request and have the bad-block marker writer pass
->> > its offset there as well.
->> >
->> > Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
->> >
->> > ---
->> > James Hilliard (2):
->> >       mtd: onenand: limit the last spare-area read to the remaining by=
-tes
->> >       mtd: onenand: take the spare-area column from the OOB request
->> >
->> >  drivers/mtd/nand/onenand/onenand_base.c | 130 ++++++++++-------------=
----------
->> >  1 file changed, 40 insertions(+), 90 deletions(-)
->> > ---
->> > base-commit: 4e5457fcbc14d21e7c004c3159e78fc63838029e
->> > base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git=
- mtd/next
->> > change-id: 20261204-submit-onenand-oob-fixes-v1-10db347cf4bc
->>
->> Prerequisites are not relevant. The onenand patch set should be
->> independent. Please base all your series on nand/next or mtd/next, not
->> on your other series. Otherwise when I apply them it creates an absolute
->> mess and a lot of conflicts. Order and pace the submissions if needed.
->
-> I based these two OneNAND patches directly on 4e5457fcbc14, which was
-> the tip of mtd/next when I posted them. Neither patch depends on the
-> mtdchar series or any other series.
->
-> I rechecked both patches from lore. They apply cleanly, in order, to
-> nand/next at 91d67e9cb907 and to mtd/next at 921ae7b784ed, with no
-> other patches needed first.
+The patch below does not apply to the 6.18-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-I don't know, they pulled many of you other patches. The dependencies
-need fixing. You can maybe retry since I updated the tip. You probably
-don't need deps at all in this case actually.
+To reproduce the conflict and resubmit, you may use the following commands:
+
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git checkout FETCH_HEAD
+git cherry-pick -x 26490a375cb9be9bac96b5171610fd85ca6c2305
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121014-crystal-kindred-f023@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+
+Possible dependencies:
+
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 26490a375cb9be9bac96b5171610fd85ca6c2305 Mon Sep 17 00:00:00 2001
+From: KaFai Wan <kafai.wan@linux.dev>
+Date: Wed, 24 Jun 2026 20:35:35 +0800
+Subject: [PATCH] bpf: Fix insn_aux_data leak on verifier err_free_env path
+
+When bpf_check() allocates env->insn_aux_data successfully but later
+fails to allocate env->succ, it jumps directly to err_free_env.
+
+The existing vfree(env->insn_aux_data) sits before the err_free_env
+label, so that direct jump bypasses it and leaks insn_aux_data.
+
+Move vfree(env->insn_aux_data) into err_free_env so all early and late
+exit paths release it consistently.
+
+Fixes: 2f69c5685427 ("bpf: make bpf_insn_successors to return a pointer")
+Signed-off-by: KaFai Wan <kafai.wan@linux.dev>
+Reviewed-by: Anton Protopopov <a.s.protopopov@gmail.com>
+Link: https://lore.kernel.org/r/20260624123536.114757-1-kafai.wan@linux.dev
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 3cdc2e90f643..6515d4d3c003 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -20006,13 +20006,13 @@ int bpf_check(struct bpf_prog **prog, union bpf_attr *attr, bpfptr_t uattr,
+ 	if (!is_priv)
+ 		mutex_unlock(&bpf_verifier_lock);
+ 	bpf_clear_insn_aux_data(env, 0, env->prog->len);
+-	vfree(env->insn_aux_data);
+ err_free_env:
+ 	bpf_stack_liveness_free(env);
+ 	kvfree(env->cfg.insn_postorder);
+ 	kvfree(env->scc_info);
+ 	kvfree(env->succ);
+ 	kvfree(env->gotox_tmp_buf);
++	vfree(env->insn_aux_data);
+ 	kvfree(env);
+ 	return ret;
+ }
 
