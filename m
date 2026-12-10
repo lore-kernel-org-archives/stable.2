@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914574;
-	b=0Lqmp1jmiCBgvyPQMl967QgMcT2ONgVCzjNIHSSmUGPR3uNNBdIC2BSNWn6ndUClLuWE
-	 B+y2Lqv6GijyC/EMMfejfjeykaFiiphvFPS5CfFKzsOt259jCDjAX/8Tyd1we/p9gYYBO
-	 EVFAC2YQnDZH5tXX2w3F3VdnfUtii34brWg0sAltRRSDgQrg1cquYqzosdzdHSk5QE0RT
-	 GI9Dw3Ns3Ei0VvqnqkPUq4Rj3ClyDX72zn4FmwsAQx/bS0nRcHOpqJ1WKyEcnbZOI+CBT
-	 WaWfU9nkvL1QXTO+MDY7p187WHzBjiCTucGjRqi2duNiiEYI+XpfwEOsYczg0h59l0A==
+	t=1796914571;
+	b=L7lUVc+7PRm5B4RnrtpGoYt/EHFvoAkgDVaF2mpqEHNFRzjsVPrVTRv/ZBXJdM8igSqu
+	 Uz+lqbpyHeAa6ZBnA9mk/2dqa/Q9yERtcmFwbpESH9PWlA1LCTpB5fCLQURwsE77t+pGG
+	 BZJEmw0nTtUOmK5zSET2DkIiSZOMLqUYelRxz+YZ/Nx6Tjy66XjxCyOoa0d5qJpaXopDB
+	 if5wROkK9wr0BX+SHRhF8JbRDVhiK6AemE3d2IICx39DMv/+NqiVff8BMkanAglJxGR5u
+	 fpSCnOEMLq4YL2Fd/lZPDLOoEiZcvj7BXpIBnWYDRibbqAUIZt6CtREQzZElQki4/XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914571;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=y/2wOWqbKAnYmpHGhKSz8KargZve1OMdDHCxT0Ys48Q=;
-	b=hek43uV4TzG3QFu52wdo23tIVIrHlIspvenZT6XvWZfQRYJXuNahfNwNvhMRfm0E9zBe
-	 DCF6QBYv4eDoAj5xH8cyINB7h34XmR43pah74EM6XmN+OAJR3gdPWQrpZr5ZIbKLo12rU
-	 rbSe6w6TOSEzy4yrLfPqNhy5ek+mn/LrkLIkNnCIFMUP0ShPFK5SQPTvW/tZtfCjhTy7c
-	 znmTK7eCgLLmEfTE80M/yY0ta+jZrFvVkyIkKfRK3OzDahb21GlLxV/Kg7a3QsvAYfet6
-	 ZsdyzDdFh6qR6KDE9np8Y4qfC8O9t8VJn9DJRZE4ermomHfEf7Z9uwd3Q6A8Ekr24pQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=+wJRzahedALfm6KkfpmVOpnNpLc/rs3jcUU9PbDgRxQ=;
+	b=UZq7cAlOcWXsfahINkrUghiJXHQyT0sUTTibYU+Wqnlq9Z3fnI2WgxAXXO6Egf8JKefN
+	 6sQgXvWiPoZXsEJNPYlSH2y1kIZX4RVsFBvFqfwOT46G/DqSCt7S6PGvHxYSaS0YtMwax
+	 lYR36/4D4cxfo0vK14SMhXyNRHfcUPWwj5j+mdUkmRY1pAGhqemmYbXdoQYW6QggcUUl6
+	 CfHSeIVWg8ih2eN908lgM3MgB9hmROsGV5FR4XmaOlG9d5I6wrrHjbnohuYwnB+0mh1aU
+	 gI4cub7tF2ZnlpLJmOXSQg45uLAFsdRNoR1SyiFp0bHW1ouTQYRGud4H25SzXpXE8Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uTSza3D0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hlcaRAni;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288E3606A330;
-	Thu, 10 Dec 2026 14:56:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5307D606A31D;
+	Thu, 10 Dec 2026 14:56:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uTSza3D0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C5AC1F00A04;
-	Thu, 10 Dec 2026 14:56:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914574;
-	bh=y/2wOWqbKAnYmpHGhKSz8KargZve1OMdDHCxT0Ys48Q=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hlcaRAni
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A0711F00936;
+	Thu, 10 Dec 2026 14:56:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914571;
+	bh=+wJRzahedALfm6KkfpmVOpnNpLc/rs3jcUU9PbDgRxQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uTSza3D0WqOfiyUHAfhSD+NHGaoIFPs+/DgyJkRyjLKCRMLRRJ/3rCnbuu3aalB0X
-	 Quio8frpOqy2ilgKSFxFynJLwUDBoFwLFEj2pCXqy1kr7Wi7PKUqku4yQLLV7fgC9M
-	 Y2eaF72lMHrH6L/Ijj59A3LmMwts+LM9E7p2CNxQ=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	"Srh P." <sprystaiko@gmail.com>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 317/592] firewire: core: fix use-after-free in build_tree() error path
-Date: Thu, 10 Dec 2026 14:36:28 +0100
-Message-ID: <20261210134040.459531637@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=hlcaRAnicIQ/z+TuZ4xQlSAXN+7YEXy3iWXXIBZYAcbcfBj5MYEN6wLpmMMOt8dSM
+	 i37y90fc5iY7TKQC9Q7mwbYGj9bzHz1nxBmq4DI9bv8uGouKR6JjatrIUIUgUaMGIw
+	 hxJDucl0tDYC4DtTc5wnEO17ToRvIoRMEH2t5qmpngyVEppJ1DK0V8BoxfsducSoKT
+	 +DR8Ag4DdpsU47LnvB1mtjJETCoKWnaS5Q6RWGParpcGOBBPO2Li69EUGiLkCGs+Lw
+	 Vkj3yIi/GhLRkLHfJC/b9qhs9Cms7J0lGbe1poj6/ijd3MR5tHadoQFtJ8zlr+hclZ
+	 uIFd8/p0o5rIA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 7/9] regulator: core: Respect is_locked when disabling supply on enable failure
+Date: Thu, 10 Dec 2026 14:54:22 +0000
+Message-ID: <20261210145513.2606807-8-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210145513.2606807-1-lee@kernel.org>
+References: <20261210145513.2606807-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,48 +63,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+When set_machine_constraints() is called with is_locked set from
+regulator_resolve_supply(), it already holds regulator_lock_dependent()
+and uses _regulator_enable() to enable rdev->supply.  If
+_regulator_do_enable() then fails, however, the error path calls
+regulator_disable() unconditionally, re-entering
+regulator_lock_dependent() and inverting regulator_list_mutex against
+the held ww_mutex locks.
 
-------------------
+Use _regulator_disable() when is_locked is true, matching the enable
+path above.
 
-From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-
-[ Upstream commit dc6e8c0b700a8ffc7b1fd5731c8fe8e6727ebc0e ]
-
-The error path of build_tree() calls free_fw_node() from inside
-for_each_fw_node(). free_fw_node() calls kfree() while for_each_fw_node()
-is still iterating over the nodes. This results in a use-after-free when
-for_each_fw_node() accesses the freed node after the callback returns.
-
-Instead of kfree(), drop the reference acquired by fw_node_create() with
-fw_node_put(). This allows the final fw_node_put() in for_each_fw_node()
-to release the node safely.
-
-Fixes: 05bfb1327dc5 ("firewire: core: fix memory leak in error path of build_tree()")
-Reported-by: Srh P. <sprystaiko@gmail.com>
-Suggested-by: Srh P. <sprystaiko@gmail.com>
-Link: https://patch.msgid.link/20261205063309.57838-1-o-takashi@sakamocchi.jp
-Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 8d38423d9dea ("regulator: core: don't fail regulator_register() with missing required supply")
+Closes: https://sashiko.dev/#/bug/linux-e745c649-52f1-4f96-966d-49c3f8addf7a
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/firewire/core-topology.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/regulator/core.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/firewire/core-topology.c b/drivers/firewire/core-topology.c
-index c4a0a3a52b4e0..b54a54776c716 100644
---- a/drivers/firewire/core-topology.c
-+++ b/drivers/firewire/core-topology.c
-@@ -96,7 +96,7 @@ static void for_each_fw_node(struct fw_card *card, struct fw_node *root,
+diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
+index bf22c57ab8b4..d3c0c28a9376 100644
+--- a/drivers/regulator/core.c
++++ b/drivers/regulator/core.c
+@@ -1687,8 +1687,12 @@ static int set_machine_constraints(struct regulator_dev *rdev,
+ 		ret = _regulator_do_enable(rdev);
+ 		if (ret < 0 && ret != -EINVAL) {
+ 			rdev_err(rdev, "failed to enable: %pe\n", ERR_PTR(ret));
+-			if (supply_enabled)
+-				regulator_disable(rdev->supply);
++			if (supply_enabled) {
++				if (is_locked)
++					_regulator_disable(rdev->supply);
++				else
++					regulator_disable(rdev->supply);
++			}
+ 			return ret;
+ 		}
  
- static void free_fw_node(struct fw_card *card, struct fw_node *node, struct fw_node *parent)
- {
--	kfree(node);
-+	fw_node_put(node);
- }
- 
- /*
 -- 
-2.53.0
-
-
+2.56.1.987.g2ec0ab4260-goog
 
