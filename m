@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924066;
-	b=ZU5vDk77CsUhHrqtbubMlnCQ61XmTY9NG0mWws2/yLej3KRs6RSsx+2Gpps29ovEI5Hw
-	 usYTlPqclcb5x7Z8mDTTMGPp/Mjb2acM3zmYee01xNy2p8SSLA8W01JL3TipcyhDrMSdY
-	 DIxINeZWNkyiDnAoE21umiixGNtLrG+N7ZkjlMfwswJeJPYAe4VnMImQMRAytBCb94vH6
-	 0G/kX3LmXu1NgPpn7vFlJTfv0npxB9j7a0cv5D9Y/Bmr/fkbI5pIX2UXYUpf21z3P0saZ
-	 PcAcYSsfrvQ2bATxRE3oyLlWVmFTabQcyPGTePqPH3cr5PGNnkC7yA69OSohTXMT6Uw==
+	t=1796924114;
+	b=NFF8BKwdmFviCEU9a+XeODY+HBm6gJEq6RBCxRw2WIcISwimm6ZJimoCVL0fnYErZptk
+	 P77lWFSaB83pLr/7dniGVICYpSrnuWWmdnvzTC7ESC0j57vRtIYV7PK7NMyI/vh/9NFms
+	 mKKw4Vv/ChQxfQh7YHgUeaOmoaR5FUB+y4TgpyVXkohznjqWbGTaDTN0AzC1qnhnrADwd
+	 ovuQ5JpNgfVMZJwIesCTheK0raIrqy1xcbxNES7s6MayBAJPP4DyYWhfJR3rGwNKC2R3r
+	 LRlK8S/oBA5uXGkIsVBTVuGhBYsiH6yF0ZHotDmjZuYero1Fe/ZkcVtxOpmkpde+TVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924114;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=xmH0Q4KpPNlpOHsizAegoGTDAhm6NXI/TaybgCA1xiU=;
-	b=Po5FVqRUj6NueOxS2l+90PughaUz5Im34CrLWB978HMexGr1VX4gT4IKdMWkPqfjrhv0
-	 VebuBh9C03aMxQADli6xCEAlA+30DJfhQ4pJ4cnQonthizm2feYMsSr4sjTee8iCLFp1p
-	 4x6Hy8ug1woKXf0iw4Hxb+YjtaDynglFO1+q8+5OHHowWqIYHUdKch7/k1WMhFFULucqb
-	 GmU1MZsHxj1NCux1jh3IvCMM2pA0MUWBuQEcYl/JYDOjdLy4MZz/+Lz2KxSquFzMpHDKr
-	 zZ4v0CBiUiRcBnhyJ6jUKdi++UEqL36lmkBrPxaOKnIFrUnQg9RUSxVH7d1THQxjN6g==
+	bh=AcOtOsNjcmIS22ZYIVAVopF32n+sRnRsIxUMeGPsiMU=;
+	b=P/bgnMG3cdZV3Zf9cDsVZ9/WpMoSsTvQSd57ZLsQh3VqFV8jiJf8+To70jmB0oy5hTOY
+	 D2UFA8yiJLA8HnM3epptEk+FkZwP5hUS/BKd7Vz8ZUaxQPtKMrz2limvdybZq5pQ827uq
+	 VbaLBxVuTJY3G6iuXoXgC8HSrJvR25g/9j3Zvwp7z3/uuZXq1HHJvrX+BM/+2Qqsy9AHG
+	 Mu8CyRkd4ZVRushKoNANokqPiuujwR34HdscU5eTwTAhOkgjY71xn3yKxt1PYZvpdXwYD
+	 uYO7gFcbP0bzZTCsqf6CrmHXeRWAR8HUAiYWibX2WWIv49kTEZWCRx0G6U4g+PbNaiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6GQgYeW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtBoJ+E2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED61606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 17:34:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EEC5606A329
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 17:35:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6GQgYeW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0800D1F0092B;
-	Thu, 10 Dec 2026 17:34:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtBoJ+E2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EDB61F0092B;
+	Thu, 10 Dec 2026 17:35:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796924066;
-	bh=xmH0Q4KpPNlpOHsizAegoGTDAhm6NXI/TaybgCA1xiU=;
+	s=k20260515; t=1796924113;
+	bh=AcOtOsNjcmIS22ZYIVAVopF32n+sRnRsIxUMeGPsiMU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m6GQgYeWDN93E4cZ2qtTfBHn8LdXQ0JgJFfork3T4ABXCihTWJbSikPBrSquyYHYy
-	 W9nMXQxGoznnogKc9FrdMeAGb5MMdx3BzxraSpwfUk0jVsKEWYtoo/fMAFY5dY7RzZ
-	 lK2BubBHitBRQMJOrDnp6IkTSi36PxXG42uSdMMwmoEHKeo8tS9bW3I0jMjKFFWL6V
-	 gNYRsSWM5FE3UdvMdP8yOpmG+wiU8xyq99nVr2tOmgw+/qnNzVsajxHCndRg0Uiq8W
-	 0k/+GzbaheWpfsNdlrr2lPvONgvpr/CyIK+NlMhORLYFiiMabyb2N3g/DNPvct4p57
-	 L3c4O5RPHLfDg==
+	b=CtBoJ+E2Bfhh6vME6jE6XfG5vSX5+KpU+6QWRzmKEk3sqMXUruOM1C86voUgbMt1S
+	 /HzyEEYL493ALWCEHXQ4h6TgFpTv1XmZo64lyDrXQAP3tyQeZw6QXlLqnm9kDE0N7y
+	 ldJHgixlBu4PGF5ilE0Ec0qL4jF1yKz9dmq33H+PkZ2C5Qcrat/aJGnH891gOdvyiJ
+	 Dq+cxgtGWvJd7CuNYsxmOjGIgpi4W4DIZTDHvefTHBM0uXR0BPvwyxykUTJPBjQk8R
+	 bLGLmn15XZ1SYqQgYNDwBFXwWb4V8kKLsdxj8iw/1T+ZgrFjYcW8FSWMcfsI1gEuiY
+	 MD/4fYuN3O/tQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Nhat Tran <nhat.tranminhk2@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
+Cc: Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
+	stable <stable@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] watchdog: core: Don't report time left for a stopped watchdog
-Date: Thu, 10 Dec 2026 12:34:24 -0500
-Message-ID: <20261210173407.3913018-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] usb: gadget: f_tcm: queue the BOT status requests with GFP_ATOMIC
+Date: Thu, 10 Dec 2026 12:35:11 -0500
+Message-ID: <20261210173505.3948464-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121015-blend-among-8d38@gregkh>
-References: <2026121015-blend-among-8d38@gregkh>
+In-Reply-To: <2026121020-smite-animator-caa3@gregkh>
+References: <2026121020-smite-animator-caa3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,83 +62,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Nhat Tran <nhat.tranminhk2@gmail.com>
+From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
 
-[ Upstream commit 7ad760b1be330ae39e67fa0f405bb6518f82c861 ]
+[ Upstream commit 69b3b657087f9e85ac6c50c36561bf6165f15f1c ]
 
-watchdog_get_timeleft() calls the driver's ->get_timeleft() regardless
-of whether the watchdog is running. It is reachable through the sysfs
-timeleft attribute, which is world readable with CONFIG_WATCHDOG_SYSFS=y,
-and through WDIOC_GETTIMELEFT, also after the watchdog was stopped with
-WDIOS_DISABLECARD while the device is still open.
+bot_send_bad_status() and bot_send_status() run from endpoint completion
+callbacks - bot_send_bad_status() via usbg_data_write_cmpl()'s cleanup
+path, and both of them via bot_read_compl() after a BOT read.  Those
+callbacks are called with interrupts disabled and must not sleep, but both
+functions queue the status or drain request with GFP_KERNEL, which can.
 
-Drivers may not be able to access the hardware while the watchdog is
-stopped. omap_wdt only holds a runtime PM reference while the watchdog
-is running, so on a BeagleBone Black (AM335x) reading the counter of a
-stopped watchdog triggers an external abort. Any unprivileged user can
-hit it through sysfs:
+Queue with GFP_ATOMIC, like the other usb_ep_queue() calls reached from the
+same callbacks (bot_enqueue_sense_code() and bot_err_compl()).
 
-  $ cat /sys/class/watchdog/watchdog0/timeleft
-  Unhandled fault: external abort on non-linefetch (0x1028) at 0xf9e35028
-  Internal error: : 1028 [#1] SMP ARM
-  PC is at omap_wdt_get_timeleft+0x4/0x14
-  LR is at watchdog_get_timeleft+0x24/0x130
-  Call trace:
-   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
-   watchdog_get_timeleft from timeleft_show+0x3c/0x80
-   timeleft_show from dev_attr_show+0x18/0x4c
-   dev_attr_show from sysfs_kf_seq_show+0xa0/0x138
-   ...
-
-and the same happens with WDIOS_DISABLECARD followed by
-WDIOC_GETTIMELEFT on the open device, once the module has idled:
-
-  Call trace:
-   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
-   watchdog_get_timeleft from watchdog_ioctl+0x494/0x668
-   watchdog_ioctl from sys_ioctl+0x128/0xbcc
-   sys_ioctl from ret_fast_syscall+0x0/0x54
-
-If the ioctl comes before the module has idled, the read succeeds but
-reports 59 seconds left for a watchdog that is stopped.
-
-A stopped watchdog will not reboot the system, so report 0 time left
-when neither WDOG_ACTIVE nor WDOG_HW_RUNNING is set, without calling
-into the driver. This matches the software fallback for drivers without
-->get_timeleft(), which already decays to 0 once the watchdog is no
-longer pinged.
-
-Tested on a BeagleBone Black: with the watchdog stopped, both the sysfs
-attribute and WDIOC_GETTIMELEFT after WDIOS_DISABLECARD return 0; with
-the watchdog started through /dev/watchdog0, timeleft counts down as
-before (59, then 56 three seconds later).
-
-Fixes: 452fafed839e ("watchdog: omap_wdt: implement get_timeleft")
-Cc: stable@vger.kernel.org
-Suggested-by: Guenter Roeck <linux@roeck-us.net>
-Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
-Link: https://patch.msgid.link/20261121052950.287506-1-nhat.tranminhk2@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Changed the bare return in watchdog_get_timeleft() to return 0 to match its int return type. ]
+Fixes: c52661d60f63 ("usb-gadget: Initial merge of target module for UASP + BOT")
+Cc: stable <stable@kernel.org>
+Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+Link: https://patch.msgid.link/20261118124005.2428068-2-yhlee@isslab.korea.ac.kr
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/watchdog/watchdog_dev.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/usb/gadget/function/f_tcm.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/watchdog/watchdog_dev.c b/drivers/watchdog/watchdog_dev.c
-index 4190cb800cc45..fc0df6ff8b549 100644
---- a/drivers/watchdog/watchdog_dev.c
-+++ b/drivers/watchdog/watchdog_dev.c
-@@ -432,6 +432,9 @@ static int watchdog_get_timeleft(struct watchdog_device *wdd,
- {
- 	*timeleft = 0;
+diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
+index 3ab985a29f843..33e8b9f015e8e 100644
+--- a/drivers/usb/gadget/function/f_tcm.c
++++ b/drivers/usb/gadget/function/f_tcm.c
+@@ -137,7 +137,7 @@ static void bot_send_bad_status(struct usbg_cmd *cmd)
+ 		req->complete = bot_err_compl;
+ 		req->context = cmd;
+ 		req->buf = fu->cmd.buf;
+-		usb_ep_queue(ep, req, GFP_KERNEL);
++		usb_ep_queue(ep, req, GFP_ATOMIC);
+ 	} else {
+ 		bot_enqueue_sense_code(fu, cmd);
+ 	}
+@@ -165,7 +165,7 @@ static int bot_send_status(struct usbg_cmd *cmd, bool moved_data)
+ 		csw->Status = US_BULK_STAT_OK;
+ 		fu->bot_status.req->context = cmd;
  
-+	if (!watchdog_active(wdd) && !watchdog_hw_running(wdd))
-+		return 0;
-+
- 	if (!wdd->ops->get_timeleft)
- 		return -EOPNOTSUPP;
- 
+-		ret = usb_ep_queue(fu->ep_in, fu->bot_status.req, GFP_KERNEL);
++		ret = usb_ep_queue(fu->ep_in, fu->bot_status.req, GFP_ATOMIC);
+ 		if (ret)
+ 			pr_err("%s(%d) ERR: %d\n", __func__, __LINE__, ret);
+ 	} else {
 -- 
 2.53.0
 
