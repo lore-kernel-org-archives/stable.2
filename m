@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.203.77.234
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910532;
-	b=c5QlQ5lx1ep7YGv3ljGTkNeUt11wYEe69EkBTO13Qa4I3UHRZ7scUgb3jnKqWeQZG4+l
-	 iyttC9RHvUmkvczncgTqcLcVI2twlgQgvJ+9Bw0bWTWw2hiLTCMy0ZQo+Tq7P1oqeCX4g
-	 Vs4EYoydeBeVEAU4BXlxZb1KBY5dyXYQ7Zts5i3ElstP3h6FQXlo4w2KrsSN97wYFIt6b
-	 AHLrGSpi1p7rqsP4LpsS+s3pkZGgTCtrPvX2usiyxTBxxHUlx4R8CNISs6mqnW18yIhWp
-	 1pUM5z/dYewHFtkgcrbXnXQSW3M6wjxMkRt9uEmmPcLb2+uvyzlhGs5xZrkCfMppXJg==
+	t=1796910538;
+	b=nCOyfPXSvkkV4mpWaES7Q849zkGPeW+9xBNZAGunPMWHc8MYfLThKoVLC0XnMV9JjtIk
+	 EojOLlkaRgEkFQokJWrpFr0sZ4w+VLopN/cg78Fw6M/h2A8cRmV1gyjAmoRlHwaFcBw0z
+	 iNxzOaw4qf0eQziEEvBX2tr8vobiBhSVBP6Hd/+XQ6f9WskuhkmXCALSKL3YlE47ztbzz
+	 dmtCg+odRpV5vHgLGj5y+qyJnDf3Qtu6IE39/uXKkhftbiz1t/Q4kRX1DE0AzFFeZY1Ge
+	 S/8CLOP/uAM8HaIs6l2GFC48LmHYi6izmCcu7ZokmSmQOoPGeYC+hJbWg0fyj+nmMRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910532;
-	h=DMARC-Filter:From:DKIM-Signature:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=weBjXVx2NGKBMXzBFleXCrKoTxhOb7a30bgpLR57AL4=;
-	b=wYnfimFJ3chrn1cibyUHti9PW7t38JXlr1nzFYKUm99n0iWSPXkuFygf2dD6Od7o4W/v
-	 iW8b7Y5DOZKNP5YNtMBwCe4VsIthTNj09queCcODFcHyyXc3rI4NHbFd12GugGY9tgku/
-	 Db+vwOU+yVLnQnY/RRMIqH9ZkONhBbeGl8Id6Nquvua0Vp4tdPbQm44mQzD3FL/Ku/sIp
-	 zvSgWqgJYJ7AfsjI71v1fvhkCoTEmutAidg+oMkHJb9rnSZmQaoIHORa6Gux56ljejpP5
-	 +JFnCE6MtLNKdGjUM1gNUr4cffGO4fNmZGj4a6RbVqEW14+zqDpOmEdgPaCAXMY+CDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910538;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1jNHqTQF8Gf7+S3WIsUwSX+VRSrOYQ4jN4bfxLUIR0I=;
+	b=oETMhb/ESwEVP6jTMWzfjHSLZPoF1G+BhwlWlgURyXjF6TX0Acds2FlvJrVjKKqjLze+
+	 elnkEZPSjxTA4whteCS4vx5dIPSfRzGXoCypkzBYORwgs9MOVCmdZPbBfRHGgbhT6ltmC
+	 Aw11hX39RFagLBeez7bYgOyd21iTfJ6jh86E2qf6zlIFyaZ7ZRevNEVLGZlKMOexD1g+j
+	 FMMou0BV9QPTOU3Nz+mv70BolsTVtel9PPybADoA9MVoBMSwLesZU5/KlSj2LO0w6j26k
+	 Y9hk1GztgdDTfqN6JWW/KJq3p6R1mP8BtooQP+R80AkgdKjsSlHI10tFfdIZfYGdysA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fris.de;
-	spf=pass smtp.mailfrom=fris.de;
-	dkim=pass header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=hqvXKpof;
-	arc=none smtp.remote-ip=116.203.77.234
-Received: from mail.fris.de (mail.fris.de [116.203.77.234])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KW5bZfmt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B4C9606A32E;
-	Thu, 10 Dec 2026 13:48:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B4C9606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CD96606A31A;
+	Thu, 10 Dec 2026 13:48:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=hqvXKpof
-From: Frieder Schrempf <frieder@fris.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
-	t=1796910524;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=weBjXVx2NGKBMXzBFleXCrKoTxhOb7a30bgpLR57AL4=;
-	b=hqvXKpof1aiJPl0RLr7A1pTvUPeN+YCCprZmMloDXmGtyS8zpTy9isZsXOKy9qO9KThUXN
-	FI95rVaBzfvEHHjVg5exndWljl0NFxacp8VS4nfrJ+J+FJN32QmyqdHmiYmA4y6SvmFwzR
-	4zragGU20cYfFGMNpL9EsT1ykIInlLGKFKsj4ToVNqYpMmarSwV0B3rP14vIGTWgiudERj
-	afJh2LWu1aQ4d7UEwRsI8UGorZ9wp3NgP+CvlaCTBzaY52xmGqK+kJ9KUeXKdY6GY/mF+0
-	GPJwkDG3ouOJC2K2VM6JRqVjuVTtn/2ya4j5qTSiNBS6TW1H/eARBRcNxOhKMA==
-Date: Thu, 10 Dec 2026 14:47:57 +0100
-Subject: [PATCH 2/5] arm64: dts: imx8mm-kontron: Fix NOR flash SPI max
- frequency on OSM-S module
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KW5bZfmt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D29011F00A1B;
+	Thu, 10 Dec 2026 13:48:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796910538;
+	bh=1jNHqTQF8Gf7+S3WIsUwSX+VRSrOYQ4jN4bfxLUIR0I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KW5bZfmtpSB6f+pFV/aBN3em5zg7dYymKhQIGHcKd36BkQX2bxgSQ3pzdYZ/q1KRU
+	 I3i3iENM7DSiWw9EuvMvDS7Iwo8qRCFsvdCCI6DWibXETWcyRRWLjcOlhn2KNg/7rh
+	 WfrF3Uthn7HX6Aou6vrs7G5gx2H+P1MZC0PahVZg=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Chris Mason <mason@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Paul Moore <paul@paul-moore.com>
+Subject: [PATCH 7.3 147/509] lsm: put the copy up creds when an LSM hook fails
+Date: Thu, 10 Dec 2026 14:34:54 +0100
+Message-ID: <20261210134027.266449346@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+References: <20261210134023.226654407@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,60 +62,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-upstreaming-2026-12-dt-fixups-v1-2-48b145dd6975@kontron.com>
-References: <20261210-upstreaming-2026-12-dt-fixups-v1-0-48b145dd6975@kontron.com>
-In-Reply-To: <20261210-upstreaming-2026-12-dt-fixups-v1-0-48b145dd6975@kontron.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, devicetree@vger.kernel.org, 
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- Frieder Schrempf <frieder.schrempf@kontron.de>, stable@vger.kernel.org
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1177;
- i=frieder.schrempf@kontron.com; h=from:subject:message-id;
- bh=n0dzo1UyF1KsHOUDjWBXWjBSOqI/y2r+1pVFajCSFFI=;
- b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVtq7U6OmAvORfuUqwovLZxyd6/rKY/3am0iu26nPYjOr
- fv+iHFtRykLgxgXg6yYIosUv8VrW7NYH/lj1VEwc1iZQIYwcHEKwESClzP80/3zKnjt8bsXf0/U
- u52dtv7ZS1nnusWrnjBwnn7AMMPbwIPhf13cnvkZL1mzyp5t1zCIPrP41NG2DXH5dxdsPrV4bah
- aKDsA
-X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
- fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
+Content-Transfer-Encoding: 8bit
 
-From: Frieder Schrempf <frieder.schrempf@kontron.de>
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-The MX25R1635F datasheet specifies f_RSCLK (clock frequency for plain
-READ instructions) at 33 MHz max. The 80 MHz figure only applies to
-FAST_READ and other high-performance-mode instructions, not to the plain
-READ opcode.
+------------------
 
-Lower spi-max-frequency to 33 MHz, matching the flash's f_RSCLK
-specification, to avoid data corruption during plain reads/writes.
+From: Chris Mason <mason@kernel.org>
 
-Fixes: de9618e84f76 ("arm64: dts: Add support for Kontron SL/BL i.MX8MM OSM-S")
+commit 1868b4bac64325bf0059bd141d0185c0de5469c7 upstream.
+
+security_inode_copy_up() leaks a struct cred when one LSM allocates new
+creds for an overlayfs copy up and a later LSM then denies the copy up.
+One such pair is SELinux and a BPF LSM program that denies
+inode_copy_up. Enabling both LSMs and loading the program requires
+root. After that, each denied copy up leaks one struct cred, no matter
+which user triggers it.
+
+The hook calls each enabled LSM in turn. SELinux or Smack allocates the
+creds and returns them through a pointer argument of the hook. A later
+LSM can still return an error, and the hook then returns that error with
+the creds still allocated. Its kernel-doc does not say that the caller
+owns them on error, and the only caller, overlayfs, does not put them.
+
+Reproduced with SELinux and such a BPF LSM program: 36000 failed opens
+and chmods by an unprivileged user on an overlayfs mount left 36000
+struct cred objects allocated, which kmemleak reported.
+
+Fix this by putting the creds in security_inode_copy_up() when the hook
+fails, so the caller gets either creds that it owns or none.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.de>
+Fixes: d8ad8b496184 ("security, overlayfs: provide copy up security hook for unioned files")
+Signed-off-by: Chris Mason <mason@kernel.org>
+[amir: put the creds in security_inode_copy_up() instead of in overlayfs]
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ security/security.c |   14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi b/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
-index 4fb13d8ecfd45..06b6de220a803 100644
---- a/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
-@@ -138,7 +138,7 @@ &ecspi1 {
+--- a/security/security.c
++++ b/security/security.c
+@@ -2292,18 +2292,26 @@ void security_inode_getlsmprop(struct in
+ /**
+  * security_inode_copy_up() - Create new creds for an overlayfs copy-up op
+  * @src: union dentry of copy-up file
+- * @new: newly created creds
++ * @new: newly created creds, must point to NULL on entry
+  *
+  * A file is about to be copied up from lower layer to upper layer of overlay
+  * filesystem. Security module can prepare a set of new creds and modify as
+  * need be and return new creds. Caller will switch to new creds temporarily to
+  * create new file and release newly allocated creds.
+  *
+- * Return: Returns 0 on success or a negative error code on error.
++ * Return: Returns 0 on success or a negative error code on error, in which
++ *         case @new is left pointing to NULL.
+  */
+ int security_inode_copy_up(struct dentry *src, struct cred **new)
+ {
+-	return call_int_hook(inode_copy_up, src, new);
++	int rc = call_int_hook(inode_copy_up, src, new);
++
++	/* An earlier LSM may have prepared creds before a later one failed */
++	if (unlikely(rc < 0) && *new) {
++		put_cred(*new);
++		*new = NULL;
++	}
++	return rc;
+ }
+ EXPORT_SYMBOL(security_inode_copy_up);
  
- 	flash@0 {
- 		compatible = "mxicy,mx25r1635f", "jedec,spi-nor";
--		spi-max-frequency = <80000000>;
-+		spi-max-frequency = <33000000>;
- 		reg = <0>;
- 
- 		partitions {
 
--- 
-2.56.1
 
