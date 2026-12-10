@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914542;
-	b=t8aKoDpMufMEIdt4u1GDItTzp3JIjAeZDAPv0gsagqrlL26e+U7oH41Be1GqDrYAcxH2
-	 55uPAHO4NjBr63Qev8WSOJ2wWlDMHonzE+fwvA0yUaQSLncsPwtrPKluzygRkEshJNrB0
-	 xxQNzqHU0hGRe+ZMVoXU+9vxNPQBcdghQtH6GI3p2zO7kRHolmHpQnpCRqSWy5FYQylnC
-	 RBspT9W9V54v0idYVKItBW1BXcwKfDPeDhbBIINlVt7SxHrYh022S1tsEXLejU64E7Hyb
-	 3l+oKHcYyMCRzyUneMie9DQqPsWkzKFP/+MbY+FdCr2Iz8FNJ42l9g/612/Ri1KaP4g==
+	t=1796914543;
+	b=WE6k1ubuSWymGh74BzgT7p6t6Hw8ttRujxz+LH8Y8LaWZd0vI3tAD0XWO38Hef+oBngv
+	 GyFq9kSrlh6VOBq+7JWjaW45ajTmANeRCrlgixT3bkCDQ/e09Kpxq7/fziicvqby5Hkfn
+	 8WLo4fU7fskRrSflJgP160B7ESn46+CJl+EBRKDBPzpzfPv/8y6KRLe+qyHXeE+b6cWYb
+	 juUP4KxGrHQ4RLfAg59W8JVK0tw14etMudMcRwittkr/4cIsVD6W/7bPLQM421G416oSa
+	 lGJ/aFWUMVyF/p+65yvgQJwAiZiTHi72+t6ZwuURYReLQmCa4Kqu359XZxBhRP4cbBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914543;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UASoM1pFJbqhMLTj3xADhq+qJQjUcspaNuvLgm8rwV8=;
-	b=bP3MXpa0kQixgHb4zP3qG1QCMCBizQV5Amm9fnE4xvrMuCCrXoC1j3Xe0Qm3f6bM6AJZ
-	 1h22/JaMvIOG7fItVcHyrJSMMtFWvZooARaGKb6EhLWfTBpFdFvb/bmvCvTsAqtzxrgEe
-	 iGtAcnKcD3mtWGWNVStXdzz4Y5LRzJl/yGgd7nhAaspgbqTHx+XdALlTVeeOrGdSDQsl6
-	 pmP9+KC4kioizcBzk3snyCvziMODB1LFnV98uEOocTnUSWnSyT6fq2xs4ScvEULAq2ri7
-	 7d0HdSay+hWPDf3Q6OzCvt9WD5vFs+2nceQpSEUfQ55QLRO4WpCI1f9ZqLvZelPWQSw==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=m4vLyDtA0Ule/3hGWbXYkBzWfULeqO2/fNSX1ldFyM4=;
+	b=Y94vryJw/o/LYUogkali/umtZ33NUzUDpY8ymwz5zrviHspiGBU8+y7T+VRC72da7Ky0
+	 FDEviCN/aSuwb2pcEBThkUdMMczlpuzDxMT4R4VliQ4wk9TQuh45HXtGP21IvC87dn6oO
+	 FthQvqySTdgF0EFeNmZPjWwwN8DDdceaK93zIPzaHM2/BCwVriqUDCcAM7M4dMXtHz0Y4
+	 9sfnn2eAWoK3GsG5XlpxR7pBSo1RUQ68lur2GWLhbXbicMttbEMWnMkGOpTm7q7IAz0Ch
+	 QUHVY5cGBnEboFnJa4n4NVobLXEq1gT6nsujrakLWSe/gFLiTAghVQW3DUWDd2tLNbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cb14IPnP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hrw0LifO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE3C606A686;
-	Thu, 10 Dec 2026 14:55:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A52A8606A327;
+	Thu, 10 Dec 2026 14:55:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cb14IPnP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BDAD1F00A06;
-	Thu, 10 Dec 2026 14:55:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914542;
-	bh=UASoM1pFJbqhMLTj3xADhq+qJQjUcspaNuvLgm8rwV8=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hrw0LifO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 077161F00A1A;
+	Thu, 10 Dec 2026 14:55:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796914543;
+	bh=m4vLyDtA0Ule/3hGWbXYkBzWfULeqO2/fNSX1ldFyM4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Cb14IPnPEQJ6bV8BSU/UfAmpnxd+Awf+JVS7vCsZCsuxrPAp3QAm9uErauhoZEinw
-	 15dnlHUcYJ7HhvoMvAWIrgHFrJiER1qRieWUtIFDBi0SMuG8pL0IyVaQk/ONU2leb2
-	 drPk7xVBO+n2a20Dvtgg66MCvfXMHpTqXRSAc5hUTMygMCQkYbaygpoIg5YyfSW59o
-	 KNdjALJ7OdIjzVur/qOLbuw8hNVY6aUN/SVqaKpCTt/WSl4UKReAREJ+DO4K4I0vuu
-	 GFbgxCMEtGxIbg+hnbKycAG2/Tf6/WGO1tdb3qqhE/nmMag0V2RQYpvFaMNF70Sjae
-	 qjmzVUhu92rMg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Gyungoh Yoo <jack.yoo@maxim-ic.com>,
-	Graeme Gregory <gg@slimlogic.co.uk>,
-	Eduardo Candelaria <jedu@slimlogic.co.uk>,
-	Stephen Warren <swarren@nvidia.com>,
-	Laxman Dewangan <ldewangan@nvidia.com>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 3/9] regulator: max8907: Duplicate of_regulator_match table per device
-Date: Thu, 10 Dec 2026 14:54:18 +0000
-Message-ID: <20261210145513.2606807-4-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210145513.2606807-1-lee@kernel.org>
-References: <20261210145513.2606807-1-lee@kernel.org>
+	b=hrw0LifOrpiyPJUtxwRHU2gWob8LTOfyDXTu34oBFUALFsuMIfHHjKvNZBVzSd7WM
+	 RhuUIGRNjGtevw1CTFRYRIbk5SpWM/AZjpJ1BTV7JS5eDswdBJHV2E/4cMCK7j6c/V
+	 5qnSgZH+501jotl+g8kXXMbq28IFsUHqDKnzHtGE=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 303/592] gpio: Switch to irq_domain_create_*()
+Date: Thu, 10 Dec 2026 14:36:14 +0100
+Message-ID: <20261210134040.115751632@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+References: <20261210134032.263532301@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,141 +64,278 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-max8907_regulator_parse_dt() passes the static global max8907_matches
-array directly to of_regulator_match(), which populates init_data and
-of_node in place and registers a devres callback holding a pointer to
-that array.  With multiple MAX8907 instances, a second probe overwrites
-the first instance's entries and subsequent unbinds invoke of_node_put()
-twice on the same device nodes, causing reference count underflow and
-use-after-free.
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-Mark max8907_matches const and duplicate it per device with
-devm_kmemdup() before calling of_regulator_match().
+------------------
 
-Fixes: ffee19091a4e ("regulator: add MAX8907 driver")
-Closes: https://sashiko.dev/#/bug/linux-295d0600-9849-4e47-802c-7e7a883167aa
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+From: Jiri Slaby (SUSE) <jirislaby@kernel.org>
+
+[ Upstream commit 9cf19f061ccc98b63367b16551c290016b7d6b13 ]
+
+irq_domain_add_*() interfaces are going away as being obsolete now.
+Switch to the preferred irq_domain_create_*() ones. Those differ in the
+node parameter: They take more generic struct fwnode_handle instead of
+struct device_node. Therefore, of_fwnode_handle() is added around the
+original parameter.
+
+Note some of the users can likely use dev->fwnode directly instead of
+indirect of_fwnode_handle(dev->of_node). But dev->fwnode is not
+guaranteed to be set for all, so this has to be investigated on case to
+case basis (by people who can actually test with the HW).
+
+[ tglx: Fix up subject prefix ]
+
+Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
+Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Link: https://lore.kernel.org/all/20250319092951.37667-18-jirislaby@kernel.org
+Stable-dep-of: f4379936003e ("gpio: pxa: Publish the legacy IRQ domain after GPIO setup succeeds")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/regulator/max8907-regulator.c | 57 +++++++++++----------------
- 1 file changed, 24 insertions(+), 33 deletions(-)
+ drivers/gpio/gpio-brcmstb.c   | 2 +-
+ drivers/gpio/gpio-davinci.c   | 5 ++---
+ drivers/gpio/gpio-em.c        | 5 +++--
+ drivers/gpio/gpio-grgpio.c    | 2 +-
+ drivers/gpio/gpio-lpc18xx.c   | 8 +++-----
+ drivers/gpio/gpio-mvebu.c     | 2 +-
+ drivers/gpio/gpio-mxc.c       | 2 +-
+ drivers/gpio/gpio-mxs.c       | 4 ++--
+ drivers/gpio/gpio-pxa.c       | 6 +++---
+ drivers/gpio/gpio-rockchip.c  | 2 +-
+ drivers/gpio/gpio-sa1100.c    | 2 +-
+ drivers/gpio/gpio-sodaville.c | 2 +-
+ drivers/gpio/gpio-tb10x.c     | 2 +-
+ drivers/gpio/gpio-twl4030.c   | 5 ++---
+ include/linux/gpio/driver.h   | 5 +++--
+ 15 files changed, 26 insertions(+), 28 deletions(-)
 
-diff --git a/drivers/regulator/max8907-regulator.c b/drivers/regulator/max8907-regulator.c
-index fd227fd13612..7781901ed115 100644
---- a/drivers/regulator/max8907-regulator.c
-+++ b/drivers/regulator/max8907-regulator.c
-@@ -186,7 +186,7 @@ static const struct regulator_desc max8907_regulators[] = {
- 		.driver_data = (void *)&max8907_regulators[MAX8907_##_id], \
+diff --git a/drivers/gpio/gpio-brcmstb.c b/drivers/gpio/gpio-brcmstb.c
+index 0e9bfa393aaea..fd078966e5eda 100644
+--- a/drivers/gpio/gpio-brcmstb.c
++++ b/drivers/gpio/gpio-brcmstb.c
+@@ -436,7 +436,7 @@ static int brcmstb_gpio_irq_setup(struct platform_device *pdev,
+ 	int err;
+ 
+ 	priv->irq_domain =
+-		irq_domain_add_linear(np, priv->num_gpios,
++		irq_domain_create_linear(of_fwnode_handle(np), priv->num_gpios,
+ 				      &brcmstb_gpio_irq_domain_ops,
+ 				      priv);
+ 	if (!priv->irq_domain) {
+diff --git a/drivers/gpio/gpio-davinci.c b/drivers/gpio/gpio-davinci.c
+index 5137b6fcc6403..050fec9dfb334 100644
+--- a/drivers/gpio/gpio-davinci.c
++++ b/drivers/gpio/gpio-davinci.c
+@@ -477,9 +477,8 @@ static int davinci_gpio_irq_setup(struct platform_device *pdev)
+ 			return irq;
+ 		}
+ 
+-		irq_domain = irq_domain_add_legacy(dev->of_node, ngpio, irq, 0,
+-							&davinci_gpio_irq_ops,
+-							chips);
++		irq_domain = irq_domain_create_legacy(of_fwnode_handle(dev->of_node), ngpio, irq, 0,
++						      &davinci_gpio_irq_ops, chips);
+ 		if (!irq_domain) {
+ 			dev_err(dev, "Couldn't register an IRQ domain\n");
+ 			return -ENODEV;
+diff --git a/drivers/gpio/gpio-em.c b/drivers/gpio/gpio-em.c
+index 6c862c5723227..8d86f205f53e5 100644
+--- a/drivers/gpio/gpio-em.c
++++ b/drivers/gpio/gpio-em.c
+@@ -323,8 +323,9 @@ static int em_gio_probe(struct platform_device *pdev)
+ 	irq_chip->irq_release_resources = em_gio_irq_relres;
+ 	irq_chip->flags	= IRQCHIP_SKIP_SET_WAKE | IRQCHIP_MASK_ON_SUSPEND;
+ 
+-	p->irq_domain = irq_domain_add_simple(dev->of_node, ngpios, 0,
+-					      &em_gio_irq_domain_ops, p);
++	p->irq_domain = irq_domain_create_simple(of_fwnode_handle(dev->of_node),
++						 ngpios, 0,
++						 &em_gio_irq_domain_ops, p);
+ 	if (!p->irq_domain) {
+ 		dev_err(dev, "cannot initialize irq domain\n");
+ 		return -ENXIO;
+diff --git a/drivers/gpio/gpio-grgpio.c b/drivers/gpio/gpio-grgpio.c
+index 620793740c668..5eb6951ddffb4 100644
+--- a/drivers/gpio/gpio-grgpio.c
++++ b/drivers/gpio/gpio-grgpio.c
+@@ -389,7 +389,7 @@ static int grgpio_probe(struct platform_device *ofdev)
+ 			return -EINVAL;
+ 		}
+ 
+-		priv->domain = irq_domain_add_linear(np, gc->ngpio,
++		priv->domain = irq_domain_create_linear(of_fwnode_handle(np), gc->ngpio,
+ 						     &grgpio_irq_domain_ops,
+ 						     priv);
+ 		if (!priv->domain) {
+diff --git a/drivers/gpio/gpio-lpc18xx.c b/drivers/gpio/gpio-lpc18xx.c
+index e7c0ef6e54fab..ab729cd12cfaf 100644
+--- a/drivers/gpio/gpio-lpc18xx.c
++++ b/drivers/gpio/gpio-lpc18xx.c
+@@ -240,11 +240,9 @@ static int lpc18xx_gpio_pin_ic_probe(struct lpc18xx_gpio_chip *gc)
+ 
+ 	raw_spin_lock_init(&ic->lock);
+ 
+-	ic->domain = irq_domain_add_hierarchy(parent_domain, 0,
+-					      NR_LPC18XX_GPIO_PIN_IC_IRQS,
+-					      dev->of_node,
+-					      &lpc18xx_gpio_pin_ic_domain_ops,
+-					      ic);
++	ic->domain = irq_domain_create_hierarchy(parent_domain, 0, NR_LPC18XX_GPIO_PIN_IC_IRQS,
++						 of_fwnode_handle(dev->of_node),
++						 &lpc18xx_gpio_pin_ic_domain_ops, ic);
+ 	if (!ic->domain) {
+ 		pr_err("unable to add irq domain\n");
+ 		ret = -ENODEV;
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index 7a76f62a51ea6..875164f3a8535 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -1286,7 +1286,7 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
+ 		return 0;
+ 
+ 	mvchip->domain =
+-	    irq_domain_add_linear(np, ngpios, &irq_generic_chip_ops, NULL);
++	    irq_domain_create_linear(of_fwnode_handle(np), ngpios, &irq_generic_chip_ops, NULL);
+ 	if (!mvchip->domain) {
+ 		dev_err(&pdev->dev, "couldn't allocate irq domain %s (DT).\n",
+ 			mvchip->chip.label);
+diff --git a/drivers/gpio/gpio-mxc.c b/drivers/gpio/gpio-mxc.c
+index edfe53854033d..53463774f07a6 100644
+--- a/drivers/gpio/gpio-mxc.c
++++ b/drivers/gpio/gpio-mxc.c
+@@ -499,7 +499,7 @@ static int mxc_gpio_probe(struct platform_device *pdev)
+ 		goto out_bgio;
  	}
  
--static struct of_regulator_match max8907_matches[] = {
-+static const struct of_regulator_match max8907_matches[] = {
- 	MATCH(mbatt, MBATT),
- 	MATCH(sd1, SD1),
- 	MATCH(sd2, SD2),
-@@ -218,54 +218,44 @@ static struct of_regulator_match max8907_matches[] = {
- 	MATCH(vrtc, VRTC),
- };
+-	port->domain = irq_domain_add_legacy(np, 32, irq_base, 0,
++	port->domain = irq_domain_create_legacy(of_fwnode_handle(np), 32, irq_base, 0,
+ 					     &irq_domain_simple_ops, NULL);
+ 	if (!port->domain) {
+ 		err = -ENODEV;
+diff --git a/drivers/gpio/gpio-mxs.c b/drivers/gpio/gpio-mxs.c
+index 024ad077e98d7..b418fbccb26c0 100644
+--- a/drivers/gpio/gpio-mxs.c
++++ b/drivers/gpio/gpio-mxs.c
+@@ -303,8 +303,8 @@ static int mxs_gpio_probe(struct platform_device *pdev)
+ 		goto out_iounmap;
+ 	}
  
--static int max8907_regulator_parse_dt(struct platform_device *pdev)
-+static struct of_regulator_match *
-+max8907_regulator_parse_dt(struct platform_device *pdev)
- {
-+	struct of_regulator_match *matches;
- 	struct device_node *np, *regulators;
+-	port->domain = irq_domain_add_legacy(np, 32, irq_base, 0,
+-					     &irq_domain_simple_ops, NULL);
++	port->domain = irq_domain_create_legacy(of_fwnode_handle(np), 32, irq_base, 0,
++						&irq_domain_simple_ops, NULL);
+ 	if (!port->domain) {
+ 		err = -ENODEV;
+ 		goto out_iounmap;
+diff --git a/drivers/gpio/gpio-pxa.c b/drivers/gpio/gpio-pxa.c
+index b8c49967e0934..2a08182f249c8 100644
+--- a/drivers/gpio/gpio-pxa.c
++++ b/drivers/gpio/gpio-pxa.c
+@@ -636,9 +636,9 @@ static int pxa_gpio_probe(struct platform_device *pdev)
+ 	if (!pxa_last_gpio)
+ 		return -EINVAL;
+ 
+-	pchip->irqdomain = irq_domain_add_legacy(pdev->dev.of_node,
+-						 pxa_last_gpio + 1, irq_base,
+-						 0, &pxa_irq_domain_ops, pchip);
++	pchip->irqdomain = irq_domain_create_legacy(of_fwnode_handle(pdev->dev.of_node),
++						    pxa_last_gpio + 1, irq_base, 0,
++						    &pxa_irq_domain_ops, pchip);
+ 	if (!pchip->irqdomain)
+ 		return -ENOMEM;
+ 
+diff --git a/drivers/gpio/gpio-rockchip.c b/drivers/gpio/gpio-rockchip.c
+index e58677a6ed47b..1b787748eada3 100644
+--- a/drivers/gpio/gpio-rockchip.c
++++ b/drivers/gpio/gpio-rockchip.c
+@@ -512,7 +512,7 @@ static int rockchip_interrupts_register(struct rockchip_pin_bank *bank)
+ 	struct irq_chip_generic *gc;
  	int ret;
  
- 	np = pdev->dev.parent->of_node;
- 	if (!np)
--		return 0;
-+		return NULL;
+-	bank->domain = irq_domain_add_linear(bank->of_node, 32,
++	bank->domain = irq_domain_create_linear(of_fwnode_handle(bank->of_node), 32,
+ 					&irq_generic_chip_ops, NULL);
+ 	if (!bank->domain) {
+ 		dev_warn(bank->dev, "could not init irq domain for bank %s\n",
+diff --git a/drivers/gpio/gpio-sa1100.c b/drivers/gpio/gpio-sa1100.c
+index 9e3a1199f51b8..6d2d3193cc01c 100644
+--- a/drivers/gpio/gpio-sa1100.c
++++ b/drivers/gpio/gpio-sa1100.c
+@@ -323,7 +323,7 @@ void __init sa1100_init_gpio(void)
  
- 	regulators = of_get_child_by_name(np, "regulators");
- 	if (!regulators) {
- 		dev_err(&pdev->dev, "regulators node not found\n");
--		return -EINVAL;
-+		return ERR_PTR(-EINVAL);
- 	}
+ 	gpiochip_add_data(&sa1100_gpio_chip.chip, NULL);
  
--	ret = of_regulator_match(&pdev->dev, regulators, max8907_matches,
-+	matches = devm_kmemdup(&pdev->dev, max8907_matches,
-+			       sizeof(max8907_matches), GFP_KERNEL);
-+	if (!matches) {
-+		of_node_put(regulators);
-+		return ERR_PTR(-ENOMEM);
-+	}
-+
-+	ret = of_regulator_match(&pdev->dev, regulators, matches,
- 				 ARRAY_SIZE(max8907_matches));
- 	of_node_put(regulators);
- 	if (ret < 0) {
- 		dev_err(&pdev->dev, "Error parsing regulator init data: %d\n",
- 			ret);
--		return ret;
-+		return ERR_PTR(ret);
- 	}
+-	sa1100_gpio_irqdomain = irq_domain_add_simple(NULL,
++	sa1100_gpio_irqdomain = irq_domain_create_simple(NULL,
+ 			28, IRQ_GPIO0,
+ 			&sa1100_gpio_irqdomain_ops, sgc);
  
--	return 0;
--}
--
--static inline struct regulator_init_data *match_init_data(int index)
--{
--	return max8907_matches[index].init_data;
--}
--
--static inline struct device_node *match_of_node(int index)
--{
--	return max8907_matches[index].of_node;
-+	return matches;
- }
- #else
--static int max8907_regulator_parse_dt(struct platform_device *pdev)
--{
--	return 0;
--}
--
--static inline struct regulator_init_data *match_init_data(int index)
--{
--	return NULL;
--}
--
--static inline struct device_node *match_of_node(int index)
-+static struct of_regulator_match *
-+max8907_regulator_parse_dt(struct platform_device *pdev)
+diff --git a/drivers/gpio/gpio-sodaville.c b/drivers/gpio/gpio-sodaville.c
+index 4b16b73878828..8f8a1c8b35c09 100644
+--- a/drivers/gpio/gpio-sodaville.c
++++ b/drivers/gpio/gpio-sodaville.c
+@@ -172,7 +172,7 @@ static int sdv_register_irqsupport(struct sdv_gpio_chip_data *sd,
+ 	if (ret)
+ 		return ret;
+ 
+-	sd->id = irq_domain_add_legacy(pdev->dev.of_node, SDV_NUM_PUB_GPIOS,
++	sd->id = irq_domain_create_legacy(of_fwnode_handle(pdev->dev.of_node), SDV_NUM_PUB_GPIOS,
+ 				sd->irq_base, 0, &irq_domain_sdv_ops, sd);
+ 	if (!sd->id)
+ 		return -ENODEV;
+diff --git a/drivers/gpio/gpio-tb10x.c b/drivers/gpio/gpio-tb10x.c
+index e8c1485b9c735..3d7395ff58ccc 100644
+--- a/drivers/gpio/gpio-tb10x.c
++++ b/drivers/gpio/gpio-tb10x.c
+@@ -183,7 +183,7 @@ static int tb10x_gpio_probe(struct platform_device *pdev)
+ 		if (ret != 0)
+ 			return ret;
+ 
+-		tb10x_gpio->domain = irq_domain_add_linear(np,
++		tb10x_gpio->domain = irq_domain_create_linear(of_fwnode_handle(np),
+ 						tb10x_gpio->gc.ngpio,
+ 						&irq_generic_chip_ops, NULL);
+ 		if (!tb10x_gpio->domain) {
+diff --git a/drivers/gpio/gpio-twl4030.c b/drivers/gpio/gpio-twl4030.c
+index bcd692229c7c7..0d17985a5fdc4 100644
+--- a/drivers/gpio/gpio-twl4030.c
++++ b/drivers/gpio/gpio-twl4030.c
+@@ -502,7 +502,6 @@ static void gpio_twl4030_power_off_action(void *data)
+ static int gpio_twl4030_probe(struct platform_device *pdev)
  {
- 	return NULL;
- }
-@@ -280,12 +270,13 @@ static int max8907_regulator_probe(struct platform_device *pdev)
- 	unsigned int val;
- 	int i;
- 	struct regulator_config config = {};
-+	struct of_regulator_match *matches;
- 	struct regulator_init_data *idata;
- 	const char *mbatt_rail_name = NULL;
+ 	struct twl4030_gpio_platform_data *pdata;
+-	struct device_node *node = pdev->dev.of_node;
+ 	struct gpio_twl4030_priv *priv;
+ 	int ret, irq_base;
  
--	ret = max8907_regulator_parse_dt(pdev);
--	if (ret)
--		return ret;
-+	matches = max8907_regulator_parse_dt(pdev);
-+	if (IS_ERR(matches))
-+		return PTR_ERR(matches);
+@@ -524,8 +523,8 @@ static int gpio_twl4030_probe(struct platform_device *pdev)
+ 		return irq_base;
+ 	}
  
- 	pmic = devm_kzalloc_obj(&pdev->dev, *pmic);
- 	if (!pmic)
-@@ -315,11 +306,11 @@ static int max8907_regulator_probe(struct platform_device *pdev)
- 		if (pdata)
- 			idata = pdata->init_data[i];
- 		else
--			idata = match_init_data(i);
-+			idata = matches ? matches[i].init_data : NULL;
- 		config.init_data = idata;
- 		config.driver_data = pmic;
- 		config.regmap = max8907->regmap_gen;
--		config.of_node = match_of_node(i);
-+		config.of_node = matches ? matches[i].of_node : NULL;
+-	irq_domain_add_legacy(node, TWL4030_GPIO_MAX, irq_base, 0,
+-			      &irq_domain_simple_ops, NULL);
++	irq_domain_create_legacy(of_fwnode_handle(pdev->dev.of_node), TWL4030_GPIO_MAX, irq_base, 0,
++				 &irq_domain_simple_ops, NULL);
  
- 		switch (pmic->desc[i].id) {
- 		case MAX8907_MBATT:
+ 	ret = twl4030_sih_setup(&pdev->dev, TWL4030_MODULE_GPIO, irq_base);
+ 	if (ret < 0)
+diff --git a/include/linux/gpio/driver.h b/include/linux/gpio/driver.h
+index ac42f0164d5f9..22a4857c87516 100644
+--- a/include/linux/gpio/driver.h
++++ b/include/linux/gpio/driver.h
+@@ -286,8 +286,9 @@ struct gpio_irq_chip {
+ 	/**
+ 	 * @first:
+ 	 *
+-	 * Required for static IRQ allocation. If set, irq_domain_add_simple()
+-	 * will allocate and map all IRQs during initialization.
++	 * Required for static IRQ allocation. If set,
++	 * irq_domain_create_simple() will allocate and map all IRQs
++	 * during initialization.
+ 	 */
+ 	unsigned int first;
+ 
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.53.0
+
+
 
