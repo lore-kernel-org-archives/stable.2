@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896651;
-	b=wXhleKeKZHfhquBA1v2tTfxxR9ZmOdEum1wDdWmhB3pNroFCJHqcdE6TyRmLUgQpYaK/
-	 FcB9CI0d3hKk90GLjIn21wjRCtLGylmpxRGN3oT4H5Dr/xs86Qo52MuoQlzXbQ+MbfVIl
-	 vzw53Qf6upafxrRwhJcYEbohpi/Zo83XPg7NWwR5lNM9p9UmScNAEqXNDZCZMZBAvGqLh
-	 /3i5XPOjVRrkK2utXyT5OBbcKyk3lhrpRJwtNv4r/V5AWSUkm4lxXJvSf6FWqW0sKxKOR
-	 mBSpEQdJPp2SBJbrgkrPdtX4Txjb2HGJwoOhoyMXIds1gHtJ7mVlgHnzyvyQ3bSc9mA==
+	t=1796896659;
+	b=kqtvDSDzsO6jDYwSBjM8KpBkQhvDmMoXla8LYt6zhM4z66hzh5CX3hPogP5jpQBL4odI
+	 mfqF3EUzYwwBm3jJwvoetXnQaN8bV+QD8cq3WoJPXTljboamRPR0vyQkQ+uqIByyceYEe
+	 WV4fcIJb50ziKaoCDBz3pHha7RxGD5FscIiBxiRQjp06Z2trGUtit4Sy7TlU2G0e6Hea2
+	 IPpVIFUFK5oJHjT3ILvTyUTVV3NAXrwcS71fXt/MRwZdQpmhRFpeeAMkVqzAjt4i8jvXs
+	 ceD1Dszq8Co5bahc3UO5LlQUHTHLQ15g4FMRFkjcmndyozwgLw1dHWHAHei0d6oQp4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896651;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896659;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=WtAXZM6UVLuBdGYf4yA1N9ktJQY6lWdQJmV1nPUfe2M=;
-	b=r/mRczJKoM6zh5iWdNd5aTflB/8h9ITnPy3yTFsdo9xZTs/Ub+/k2ojWjnglAyZgs/gH
-	 L5ncAMHJBHn5q5eY47oASWLkv/8mM28mG7gGmcnxK0ozwRnQs64fJ3D+3Ot1kkHlh6/fm
-	 kJn4D/jgItenjhDXzmAYlLxd5x5p2GhfOB5bsxaipRPaFnMcRB8y+s7WO0e3j9YceIr10
-	 AcR5GuNJ4yMupzJ5zlUY/Bd+UApohe35srv2FXJcVWFRkAGxH0JX8V2o2ymBMvRaMdS9M
-	 niGzwjOuHoFlIgB85Q8X1kRVjOCGhsfuAX41OTyiPlpy2VFiw4W2vHj2dYnju0ieSIA==
+	bh=2L8/Xp/GWlVCBwqOXn9wHf88OE16v0rZH7nUvcN8lKw=;
+	b=tzi3ErPT+vot6j6do9BWJMcRqG3ZFipMkwPNF7fhSTvulPMzvhrNgGOLf6zbU6PhdS8B
+	 C4Ov1j1Q/BqSPtSHi78eHy84YWU++ss8oDNUNOg7F1/1dLEfTfWiGjBuXLEBa/oaGV6QL
+	 ourHKGGvAGnfSMawdj4a/fGB4s5to2BsNo2VVvCSVO6cp/KToaWh6+LmxDJ5IQ5xc0xfN
+	 1cQqUtB7Ld86Oib2IqpuMzsjPFt68pAcAPYZF4g6Q876Tu39t4SKFiIY9IXnzqP1mAmm6
+	 gun1km60sWkXfHNzZoCkdsbl3Ya7cDXa3xpbf4iMOotlbu6N/cML3qgBxrSwbXPkMMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Fuj/X7Ps";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m+hZIRLO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1929A606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:57:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6781F606A334
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:57:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fuj/X7Ps
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18CE41F0092B;
-	Thu, 10 Dec 2026 09:57:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m+hZIRLO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B92C71F0092B;
+	Thu, 10 Dec 2026 09:57:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896650;
-	bh=WtAXZM6UVLuBdGYf4yA1N9ktJQY6lWdQJmV1nPUfe2M=;
+	s=korg; t=1796896659;
+	bh=2L8/Xp/GWlVCBwqOXn9wHf88OE16v0rZH7nUvcN8lKw=;
 	h=Subject:To:Cc:From:Date;
-	b=Fuj/X7PsVgWK4K6+wTfpZFTblnpIdoAT5dyIWRE5DjOUTh4kJi1AqUccDoGdayL2d
-	 uAyx29Xjqk34neAtGx7aR92vTUQKDdamokggF3YCb5USZmCMWyonUsfHXGQydkQ+FP
-	 VQKqiDrAooUaCMHaHwBNytf0hLn51JiQmGKxN0vc=
-Subject: FAILED: patch "[PATCH] efistub/x86: Fix the size type of the Apple properties" failed to apply to 6.6-stable tree
+	b=m+hZIRLO+LatQpLfPWV0FBTMs+PH0DRQ6NbtBhEqljsJ0JGv9vkUYyFoVsxOY6wgd
+	 VfPI6qkBHEedkmoly7PUy//4KAopJvmngccZBszLwYP8ntHa7Vkk2S6ZmsSC/Vh5P/
+	 rChQdEJYIxkEqIbqb3irH7GiRDQtdwEVCv01U3Bo=
+Subject: FAILED: patch "[PATCH] efistub/x86: Fix the size type of the Apple properties" failed to apply to 6.1-stable tree
 To: nicolas@brainez.net,ardb@kernel.org,lukas@wunner.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 10:57:27 +0100
-Message-ID: <2026121027-spree-confusing-f1a7@gregkh>
+Date: Thu, 10 Dec 2026 10:57:28 +0100
+Message-ID: <2026121028-basin-scarecrow-c7d2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x b2210d8ad09eaad479a91835493cfbc54e5384f3
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121027-spree-confusing-f1a7@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121028-basin-scarecrow-c7d2@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
