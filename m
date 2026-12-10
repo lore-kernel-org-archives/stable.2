@@ -1,46 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914245;
-	b=JCXwd9rMAfBRG/EVsQ0cwbYNROue6Tn6qscXmxpEF8whQz4vwjaFm6z5dbKhqA7CufG+
-	 OYFnbrvgH7bBMZzacxOuskFIuFc+dbAsQ+Q2dFTZl75geqDIT7yG4s5SoWaJ9ooxtepVL
-	 dIMpuVysB6thNnTabsPGW027Uto4vJ8ICbsbiO009vFofeaTF8pkm1t4q1r4qFAAMbABh
-	 DMZqqSfBbU9o5WjyYS5A3c8a3sAI0bVjfFA8VU5NDb3Eb7dKyBGBVxwktRPC9r5xEGW5H
-	 Qro5BicTXeUkSwZi9lEp4Ku0BdBr/ta6v7gdAJV8EBogmFrrITol5nsDgv6/hDqECLw==
+	t=1796914251;
+	b=VjR4ABUI/EHVY+1mNe8wmsoJdZF5jBNxbPGLnGrXdwR/CTW3wO4wIsO5AQ9XJfVfME03
+	 tM52n411vTb3wrIfTWwR0Ygv4r/FY//4x4Aqzqihyo4z/VVfn/nTMbvK8gDt9M7Fl8iYd
+	 an3oqoAGGFje0fv7jefOQLIy1a4lfNW/PiNAKJY1lo5c8xJdWXNn0ojH8vZIGvRGP8nlt
+	 +tjmV86icAlAeFO++P8JeUy3ehOpzKNK5uMJCNl8kG/4GR74Ud4kYhQ1UhnaifUzldMsk
+	 /piHfeiKJxQGeA3EHr2cSGIv3ZXwJUHC+mH/92G0dggCQbYhSKO92GUBAzh4CDScvYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914245;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
-	b=VJHVdMxaj++NJssvxPqOfDZdpXIZu5vRUq6Q8A7eE4rIIdM/jCceTcj6hgX5xic2OY7O
-	 kHu1JOgMxG+KDzmtkWMf7dODUgsk7nfWUxQ2a3Px0jOQegt3ftZWjcRiOZLo5vW1tlNQl
-	 t5skwJPs9l3qsMuh5yx88uckfRlm4Sp9TL6tF3+x1DRA3Zj6/XkI9MBj9e533nO7eRH+s
-	 A/VBRGtIZmmFh9s5AUgY+N//hVTIy8xMl7Kw+l8pv+iP/WOxcMJ1wFuFQNKlP34Vsijou
-	 XAkgBJZ21F4O96Zt9/KR0569pKaRv/djVeYsBalkWW6dWTZp+z9k8GHayt6BTlnOgFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914251;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SrW/bjugD4JSxctxARGqxdefSdOl7YlyjLc7PhqYRZs=;
+	b=yJv/KUjbnix6yYQdylsuk88ouSqiyet8/Us7dW7T2XK1fcwunJVTFrvTuEWGoGIrULZp
+	 1OHjrR31T8O12NNStIlkDkAvTF8/uXmIaXftMOZE6+MjXbMhzfvWfkoECjYjZ6uVWedSU
+	 JRDRUjTU54aENG/4sjCNsP/cz3yxU+o8QkjItUgboGqrhLpOPVPalTKzaZBWd8HTxK5zL
+	 jWGlvpvcU7Wptd2E2LZ81vFuwLSI7t2Nk6BNk1oBElrBUt2mzgH30OBmjqGuJ9Jgdw64Y
+	 6ONNIsvveqoEEZHZfOxBiVjweaamWtQXq2bHZF6YyO/BF/WRrb9giApM5rz1X2kVFNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zsnRO8DB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B4BA606A31D;
-	Thu, 10 Dec 2026 14:50:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B4BA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 3F89E68D0E; Thu, 10 Dec 2026 15:50:41 +0100 (CET)
-Date: Thu, 10 Dec 2026 15:50:40 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Kenta Akagi <kenta.akagi@linecorp.com>
-Cc: Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
-	Ibrahim Hashimov <security@auditcode.ai>,
-	Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org, gerencia@idkmanager.com,
-	mlombard@arkamax.eu, stable@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] nvmet-tcp: advertise a 4 MiB MDTS limit
-Message-ID: <20261210145040.GB6507@lst.de>
-References: <20261208164713.9536-1-kenta.akagi@linecorp.com> <20261208164713.9536-2-kenta.akagi@linecorp.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C00606A31A;
+	Thu, 10 Dec 2026 14:50:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zsnRO8DB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE0601F00A06;
+	Thu, 10 Dec 2026 14:50:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796914251;
+	bh=SrW/bjugD4JSxctxARGqxdefSdOl7YlyjLc7PhqYRZs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=zsnRO8DBREjpQR1WfbnIcutSB2SLR4lOCgUrIKEf9LEvmnXaXPWT1/TavGQgD4Qvj
+	 PNQ2wlMVvSGspQkHHUIH7f/cytcsvg88W2t+Jcax4B0K0ykiqkXLvrroZa792ShoHF
+	 TRVDnEEL9X3vYP1yXyTtSYL+BwRI1OH8kJE/fExY=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Simon Mikuda <simon.mikuda@streamunlimited.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 201/592] Bluetooth: hci_sync: Sync to an RPA broadcaster without its IRK
+Date: Thu, 10 Dec 2026 14:34:32 +0100
+Message-ID: <20261210134037.595348249@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+References: <20261210134032.263532301@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -50,12 +62,111 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208164713.9536-2-kenta.akagi@linecorp.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
 
-Looks good:
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+------------------
+
+From: Simon Mikuda <simon.mikuda@streamunlimited.com>
+
+[ Upstream commit 02466e0aeba6e59cb621305739cd8864f1a5b4e3 ]
+
+hci_le_pa_create_sync() waits for an extended advertising report of the
+broadcaster to learn its SID, and while HCI_PA_SYNC is set the passive
+scan filters on an accept list that holds only the broadcaster's
+address. hci_update_accept_list_sync() then enables address resolution
+as for any other accept list. A broadcaster that advertises from an RPA
+nobody has the IRK for cannot be resolved, and a Synaptics controller
+drops its reports at that point instead of matching the address as it
+is against the accept list. No report reaches the host, and the PA sync
+times out although the broadcaster is in range.
+
+Leave address resolution disabled while the accept list holds a PA sync
+target that is an RPA the host has no IRK for. Such a broadcaster can
+only be found by the address it advertises from anyway. A broadcaster
+known by its identity address, which a bonded one is, still needs
+resolution and keeps it. Resolution comes back with the next accept
+list update.
+
+This needs no quirk, because it costs nothing on a controller that
+matches such an RPA as it is. The resolving list cannot resolve the
+target, and the accept list drops the reports of every other device
+with or without resolution. Nothing else needs resolution in that
+window: hci_le_pa_create_sync() holds the cmd_sync queue until the sync
+is established or times out, so no LE connection is created, and
+le_conn_complete_evt() maps the RPA of an incoming connection to its
+identity in the host.
+
+Own advertising is resumed with resolution off. The stack already
+advertises that way: hci_pause_addr_resolution() keeps advertising
+paused during an active scan while the host uses an RPA, but
+hci_stop_discovery_sync() resumes it before the next accept list update
+enables resolution again. It works because with privacy the host
+programs the set's random address with an RPA from the same local IRK,
+and own address type 0x03 falls back to that address when the
+controller does not generate one from the resolving list.
+
+Steps to reproduce:
+1. On a Synaptics controller with LL privacy support, listen for a
+   broadcaster that advertises from an RPA and is not bonded.
+2. The PA sync times out with no advertising report of the broadcaster.
+
+Fixes: bba71ef13b20 ("Bluetooth: hci_sync: Use address filtering when HCI_PA_SYNC is set")
+Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ net/bluetooth/hci_sync.c | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
+
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 489211cc69bc9..b09caf3be428e 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -3024,6 +3024,7 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
+ 	struct conn_params *params;
+ 	u8 num_entries = 0;
+ 	bool pend_conn, pend_report;
++	bool resolve = true;
+ 	u8 filter_policy;
+ 	size_t i, n;
+ 	int err;
+@@ -3066,6 +3067,16 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
+ 
+ 			rcu_read_unlock();
+ 
++			/* With address resolution enabled, a controller may
++			 * drop the advertising reports of an RPA it has no IRK
++			 * for instead of matching the address as it is against
++			 * the accept list. The SID the PA sync waits for then
++			 * never arrives. Match a broadcaster without an IRK by
++			 * the address it advertises from.
++			 */
++			resolve = !hci_bdaddr_is_rpa(&pa.addr, pa.addr_type) ||
++				  hci_find_irk_by_rpa(hdev, &pa.addr);
++
+ 			/* Clear first since there could be addresses left
+ 			 * behind.
+ 			 */
+@@ -3191,9 +3202,12 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
+ 	filter_policy = err ? 0x00 : 0x01;
+ 
+ 	/* Enable address resolution when LL Privacy is enabled. */
+-	err = hci_le_set_addr_resolution_enable_sync(hdev, 0x01);
+-	if (err)
+-		bt_dev_err(hdev, "Unable to enable LL privacy: %d", err);
++	if (resolve) {
++		err = hci_le_set_addr_resolution_enable_sync(hdev, 0x01);
++		if (err)
++			bt_dev_err(hdev, "Unable to enable LL privacy: %d",
++				   err);
++	}
+ 
+ 	/* Resume advertising if it was paused */
+ 	if (use_ll_privacy(hdev))
+-- 
+2.53.0
+
+
 
