@@ -1,52 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915374;
-	b=p/7Gy13fIXflEVNKCASIJfkZY/T0UV3qvpapEkgbiS6sikQDt2rYFFnqdWIn2PnHt0lc
-	 p0pJbPbIFC75ID+Dj+5pOk8btm/MpaoOzyweJzst/PFxRPKFTD4LScV925PCkDyHr52tu
-	 ZlLdzaPcvgNMVq1+9ETV1j3aRqyon+FgPLG2IYvmPNvEuY03N/oLcP3vgTh4FxBTKru9A
-	 B0xW6L/GaMiLHwxtSQZi3tvMhOwA79Cps+vhIgcJeQVdeprsqQtPtaThvFo2DkQRcSxZ4
-	 kOYIepyDV8F1DqoncUDo2T0PicC/ETChXIq66WtOcnHlyasOdTjBVRSAoU445J9QHbQ==
+	t=1796915376;
+	b=t27E1Yv7g/7ivmoMioPy0u0HnKHwA98fo4R9qYnEPuTfxz+WTNFbWxnNabPFvTbvwIFo
+	 UbLU8kcZFJFfISz5X/MGhQFlzf4Ys00o6g+vzSdPibyM0bsUE5xzl3D1j/QC77W4J2ozi
+	 KnnVo7/y5Wjy5qacTCkvddC9pw7thzbXc9MY4/Ifs7tE6qyMz9OxpXIetCW/WBCxrUgpo
+	 N7SOSUvAUgmcwsJeW6ITtkdw+NEGROcPOo4plwyZNxsbs2x1YVblfV0ELC1B/cBf8ZYfF
+	 iXQkRIdatnQLt5DMPfVAHY07b9AJGPLtNVk9W8hvYp3GtF6o99oQy0F8BBWCH5+rcDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915374;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=hR7stybCe0ht8loAqA0l/IV64eggSRIWZDnKtHIn3mA=;
-	b=ds9W7+f2gqph2zMXHydlK+wkhi7h/QAVXNcl3KIePRdC6fbedU6R7c2UUvZYaklK4+fA
-	 MDNfqSRFvwDMRFbG0C97DXuxVmC5Ei4i+TqDP9kC7hwvMGgV54MFTGcCY4ET546+rbiLN
-	 jgBKJltHcTKfzGMaO3IPOeSNlXnrEAMj7Vjn6hy5d8/M/QV11IG7We7iNJev/EGn26ixQ
-	 dPIMcj5xsKWy9cKugqc1sG4aFeUFKstElE8G1pK+3qZgHileQV7TEqK11QTTj1Cv+6bd0
-	 /IOdC4joHSBMvvxNW9KK12JvVwM4nXkg+fcsavwLhOzXMOFsLO3dN7llbRaN2jnHNag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915376;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rtSMtqxcjcwO/6FrYY2kS1NPsClZcmjnrp8Yq9+NC3k=;
+	b=CFcXNOXxw9kT5FXJVFUHKPjqbAG9shIPbjaa4vYVNEztzNBw79zDz63P75o7i5o/fYEp
+	 0P5PMggi+VC1q5zQFoEH7WE855tCTanbq0sko2TOFNgaIovQX89a1/5+aTm9Axi1NQQsD
+	 dPxg5xDwi9sRaHYN+DHzzSUSiSffr8uFm6lKoce6mgT83NophkwcZh6+sO2XOyNZba1q7
+	 NTKQz3LrGL78iqEaA8dg4UHuuUIKqioxwcx/OTU8t+fcOUFy9OcRAyWVEsbmmlXZi+T6K
+	 cITIakURj8G8KRDosK31MnFD7/n02Y6koFZdF9S56zqtz512JjPgMP1mo9BV4r3zTiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QdNLUZMg;
-	arc=none smtp.remote-ip=91.218.175.198
-Received: from mta0.migadu.com (out-198.mta0.migadu.com [91.218.175.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="yQ/tv0p3";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D045606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:09:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D045606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4419F606A31A;
+	Thu, 10 Dec 2026 15:09:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QdNLUZMg
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=rPag7NQXoOURQ/x+LlnY6AdDJM+lJqCMsxb5ver3hDE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796915372; v=1; x=1797520172;
- b=QdNLUZMgpIi2LW5HF24Ucs97VEye0aX0Cim7ukm3yQx1H3DfmARgWZOJrOOUV4Wicn83M1to
- 6EUp4G4qVx3OaipgowDHe3MTSfYU9iOAfeL3B424WN2JQY5fsnSQB9MC6jwYzp4TXOIVg2Bu9U/
- K+rEhp9fPYcwk+/P2GXfPp5I=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 75043e40ccb33e28;
-	Thu, 10 Dec 2026 15:09:32 +0000
-X-Mizu-Trace-ID: 75043e40ccb33e28
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yQ/tv0p3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 478E61F00A07;
+	Thu, 10 Dec 2026 15:09:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796915375;
+	bh=rtSMtqxcjcwO/6FrYY2kS1NPsClZcmjnrp8Yq9+NC3k=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=yQ/tv0p3CtrznP85vhVZSx4KK3j4aq/3gtM1eSUWBjiYR+Ugm00RHFk2UeX2c3L09
+	 Camen8OYl2MQSzJrMljT+XjddISFCn9f9M+7sdc8ZWSkXysX+zvjkseQPNILae1KCu
+	 cEuDEsgw8qzwQ7tV0tInqUML2/oKS6XMGi5HCy7M=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 004/502] nvmet-auth: store the DH-CHAP key offset instead of hardcoding it
+Date: Thu, 10 Dec 2026 14:32:32 +0100
+Message-ID: <20261210134023.223485751@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
+References: <20261210134023.102649807@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,63 +63,107 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] iio: filter: admv8818: init lock before clk notifier
- registration
-From: Siratul Islam <siratul.islam@linux.dev>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: antoniu.miclaus@analog.com, nuno.sa@analog.com, 
- Michael.Hennerich@analog.com, jic23@kernel.org, dlechner@baylibre.com, 
- andy@kernel.org, linux@analog.com, linux-iio@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261210125615.1026813-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261210125615.1026813-1-yuanfuxie@stu.pku.edu.cn>
-Date: Thu, 10 Dec 2026 21:09:22 +0600
-Message-Id: <179691536280.5386.4355761216944857478.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1796915369; l=1560;
- i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=rPag7NQXoOURQ/x+LlnY6AdDJM+lJqCMsxb5ver3hDE=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
- 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QBJnxjVwRqFS/NaR7QUZQo/DNv93PpkXf9Nz0ctQ/4CmPFr/u4ZQJv+0jPSo4kXUURo05CyJlH+
- MFzvVrpJ5wQc=
-X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
- fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
+Content-Transfer-Encoding: 8bit
 
-> admv8818_probe() publishes the POST_RATE_CHANGE callback
-> admv8818_freq_change() to the clkin SRCU notifier chain via
-> admv8818_clk_setup() -> clk_notifier_register() before it initializes
-> the driver mutex with mutex_init(&st->lock).
-> 
-> clk_notifier_register() drops the clock prepare_lock before returning,
-> so a clk_set_rate() on the same clock from another CPU can run the
-> notifier while the probe is still between the two calls.  On that path
-> admv8818_freq_change() -> admv8818_rfin_band_select() executes
-> mutex_lock() on st->lock, which is still zero-filled at that point:
-> the container is devm_iio_device_alloc() (kzalloc) memory and nothing
-> else initializes the mutex.  The bad magic is only diagnosed with the
-> mutex debugging options; on a kernel with CONFIG_DEBUG_MUTEXES this
-> shows up as
-> 
->     DEBUG_LOCKS_WARN_ON(lock->magic != lock)
->     WARNING: kernel/locking/mutex.c:625 at __mutex_lock
-> 
-> with the notifier call chain on the stack.
-> 
-> The notifier is only registered when the clock exists:
-> devm_clk_get_optional(dev, "rf_in") returns NULL when there is no such
-> clock, and admv8818_clk_setup() then returns 0 before registering
-> anything.
-> 
-> Fix by moving mutex_init() before admv8818_clk_setup() so the lock is
-> fully initialized before the callback can run.
-The change looks good but I think this commit message is explaining a small change too
-much. The main issue is a mutex being possible to be used before
-being initialized, and you fix it.
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
+------------------
+
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
+
+commit 62dae895f986f7459fea1deebd89a0bce76a886f upstream.
+
+nvmet_auth_set_key() accepts variable-width hash identifiers, but
+nvmet_setup_auth() always skips ten bytes before extracting the key.
+For "DHHC-1:1:" this starts one byte past the allocated string's NUL
+terminator, causing an out-of-bounds read in nvme_auth_extract_key().
+Other nonstandard prefix widths also select the wrong key bytes.
+
+Use %n to validate the complete prefix and record its actual length
+for both host and controller secrets.  Keep the offsets as int, matching
+the scan result, so whitespace or leading zeroes in the hash identifier
+do not truncate the saved offset.
+
+This is a backport to 6.6.y.  nvmet_auth_set_key() in this tree has no
+empty-secret branch, so the offset reset that the upstream commit adds
+for a cleared key does not apply here.  The %n parsing, the offset
+storage and the nvmet_setup_auth() lookup are otherwise unchanged.
+
+Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/nvme/target/auth.c  | 12 +++++++++---
+ drivers/nvme/target/nvmet.h |  2 ++
+ 2 files changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+index 6ed832c4ec964..43e9555f66c5e 100644
+--- a/drivers/nvme/target/auth.c
++++ b/drivers/nvme/target/auth.c
+@@ -24,8 +24,10 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
+ {
+ 	unsigned char key_hash;
+ 	char *dhchap_secret;
++	int offset = 0;
+ 
+-	if (sscanf(secret, "DHHC-1:%hhd:%*s", &key_hash) != 1)
++	if (sscanf(secret, "DHHC-1:%hhd:%n", &key_hash, &offset) != 1 ||
++	    !offset)
+ 		return -EINVAL;
+ 	if (key_hash > 3) {
+ 		pr_warn("Invalid DH-HMAC-CHAP hash id %d\n",
+@@ -48,10 +50,12 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
+ 		kfree(host->dhchap_ctrl_secret);
+ 		host->dhchap_ctrl_secret = strim(dhchap_secret);
+ 		host->dhchap_ctrl_key_hash = key_hash;
++		host->dhchap_ctrl_key_offset = offset;
+ 	} else {
+ 		kfree(host->dhchap_secret);
+ 		host->dhchap_secret = strim(dhchap_secret);
+ 		host->dhchap_key_hash = key_hash;
++		host->dhchap_key_offset = offset;
+ 	}
+ 	return 0;
+ }
+@@ -172,7 +176,8 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl)
+ 
+ 	/* Skip the 'DHHC-1:XX:' prefix */
+ 	nvme_auth_free_key(ctrl->host_key);
+-	ctrl->host_key = nvme_auth_extract_key(host->dhchap_secret + 10,
++	ctrl->host_key = nvme_auth_extract_key(host->dhchap_secret +
++					       host->dhchap_key_offset,
+ 					       host->dhchap_key_hash);
+ 	if (IS_ERR(ctrl->host_key)) {
+ 		ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
+@@ -190,7 +195,8 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl)
+ 		goto out_unlock;
+ 	}
+ 
+-	ctrl->ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret + 10,
++	ctrl->ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret +
++					       host->dhchap_ctrl_key_offset,
+ 					       host->dhchap_ctrl_key_hash);
+ 	if (IS_ERR(ctrl->ctrl_key)) {
+ 		ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
+diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
+index b62f9300c0e64..2fbe1cf18275b 100644
+--- a/drivers/nvme/target/nvmet.h
++++ b/drivers/nvme/target/nvmet.h
+@@ -301,6 +301,8 @@ struct nvmet_host {
+ 	struct config_group	group;
+ 	u8			*dhchap_secret;
+ 	u8			*dhchap_ctrl_secret;
++	int			dhchap_key_offset;
++	int			dhchap_ctrl_key_offset;
+ 	u8			dhchap_key_hash;
+ 	u8			dhchap_ctrl_key_hash;
+ 	u8			dhchap_hash_id;
 -- 
-Best regards,
-Sirat
+2.53.0
+
+
 
