@@ -1,93 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796916908;
-	b=yhQG5h5jF+v6Il5/BRUh3xeoPMxfNH74dKwR/X+hjvelI/VPZHGInO/4p6w5NZd/OdD6
-	 ELk+OqkdDdHLEHKZIhj+GKIIW5HhsmPQmkDX+eEzZrkPl1IuhPJz+9swdCGPbE1r9hU9C
-	 Y+svJ0Rbsz3Du/y78dHyG6E+VJxGGH5DUTOs2AIxhADFKq9vtdM/Or5uQqMof9zXJrXhZ
-	 xZxlBisc0krMzFq5RcmzppUkJO5YLxJr7vQV7lLpOyYBFCMcDiIBmEmq8G+JVPsMexfzf
-	 D9Q/o2nZXcmGuR3Pr8vqEwonWzS06ks4wDGRJHlkXO/72fsJMq/NOj6fNVm9+/Q0dTg==
+	b=x67acvCukawYhPnTfeZ33nmmI3ZDwLBJxKyl15i8hGShoiZnvtcEzIJY8ROsTNgn/SU2
+	 gZuV9n6OwZ8QFRIFxt9hZAd5/jk3HT692FgVoPzMbLR2ngfICRZ+40Sf8BHO9zJMQJAQy
+	 hEWZFOIPGYwnDXF3mMqrhPaZGilpmq27Ke0aqmtg4kvGmbDkrQiyZo0vYcdYoGqxRVWRm
+	 wnkVjtJP7BBGRlKYGwno8mQVmtBj9SOllPF8MYJPHCjlyIZVOypDAZ/TnoIK9QaFphlBm
+	 arO/KDWp6EvDW9SGbJ0TeDpNsXMHcGyS9WdvmzMT1Dtgslm4X/NW1bpZHv955RQ5/WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796916908;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=f8cduq5cJ4HjmyRSZ72bXurhZ03K9BKlNRMPKUB/I30=;
-	b=i0pCAcSOKDPSOaFyQZDQNpNZJTfH5Avbxe3dBJyasaPctQdbdN5Ak2IkffTOy5AIVRSe
-	 6HkKub2zxSKVoYNcsHTPqHH3aaVZJtrbPr47mHGmBZBBiTA8rJO8lGTSVmiQfLggsXetq
-	 Lj/KxzaVzbNm4E2+ddXlGegksy3QeMtTPD3SE7Bep5zBotmjT7Fbn4kfauryLKgEW0+LH
-	 q+JCVWdb6n5/DURx+aPEIlr4gG3hoxTKSwXzcAQNo4HHQfCKPRLUvvR8Lig3Cw52l3PW/
-	 TbHC1EGyJeJik8QY6QhyZ8+gkpEvneIya61da0h4mwKX/ExYFbNKwxHbVE19rGEMjPw==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fu7Fwopjm/ANKn7GQe/3GzjJUF14S5DHWQ0fgyhuoEw=;
+	b=pFCQBoHfkJLGllF6KUvyJrI+F1k4ZBsOFnsXWbZReyeWCI4seb2qsSdrCUzzOKI9dH7/
+	 7qktKvB8/Aa8Oa8zT7kwSZGWBlKQ9qpCs+uDtqMQco9OOmDGfVljfGQ0bHrbgrY8dsEuT
+	 LkDp8WY4Fn4jUZWrumXzE4JWQ1okrvVo9Ddj6ovgVB8UXlAYFN2swj7JYWUGCkUIwNsNk
+	 AD8Fb7sAH1ZO71zE1IKJ6wrls17sSerD3coATPE6RyoHwJLjz/uIh1W/VF7O7pW51pTeK
+	 RlmviDB+UN56RvL+3/HJvn0ZXrGYe4/gpszpvTyq7K85vBud9t8Ts9Okv2zHdb9uS3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=FIViL0f8;
-	arc=none smtp.remote-ip=195.10.208.42
-Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="qK+1/wdo";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A07606A6AD;
-	Thu, 10 Dec 2026 15:35:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54A07606A6AD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EF31606A69C;
+	Thu, 10 Dec 2026 15:35:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=FIViL0f8
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jlcGH3thDz5w9W;
-	Thu, 10 Dec 2026 16:35:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796916903;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=f8cduq5cJ4HjmyRSZ72bXurhZ03K9BKlNRMPKUB/I30=;
-	b=FIViL0f8mnE1fUjxUK89csFpf71WAV2yceAFJqPjh+EvMWrPHj783bq2GhOUxOkShTDqCM
-	9jsgukvfMczp4Ooo2tQahPu1jmiO2LXeOhjhNz8sbLlkTXcRnrGhwFLcsSeddkyfRlgfav
-	E1h7vbKo8bKEklj29Thl7/upQFU/SWDeKRKJ29xMvGrh+MZF8QQaySLwJe6dg411kGz5aS
-	545yWI+wSdQrKwy1T6oWwRzz8Q9k9Vx/cLTqN/QOaD1O2m2DfLVra7bELVnvBP8bGHQqwg
-	v2IGJkhad48IXU5SR6CjFpUV8ONRhWV3jimcP795JkUPZK25Ft1AF9c8OxueDg==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Janis Edvarts Lacis <janislacis06@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Joe Damato <joe@dama.to>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sven Auhagen <sven.auhagen@voleatech.de>,
-	netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v8 6/6] igb: only allow runtime PM if the device can wake up
-Date: Thu, 10 Dec 2026 16:34:48 +0100
-Message-ID: <20261210153450.1913294-7-antonio@mandelbit.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qK+1/wdo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74D7D1F00AC7;
+	Thu, 10 Dec 2026 15:35:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796916908;
+	bh=fu7Fwopjm/ANKn7GQe/3GzjJUF14S5DHWQ0fgyhuoEw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=qK+1/wdolhniBp5Gxp4Cy65GraA3LirrW5Er3F+OeWY/Rjli5LEtZGcjWI6d4J8R4
+	 FBHHp0++LFn4sCeQGmhV/s69MIAzLqTPw5s9+FT/zw5UTs3xszoRhhAxyfNUqvAjeT
+	 kfx5Yc6SyWuWD1H6v2Q9SX0hReiiT/ryI146Oqt8=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Adam Kim <adamkim@microsoft.com>,
+	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 042/443] smb: client: fix busy dentry and inode on unmount from late oplock break
+Date: Thu, 10 Dec 2026 14:34:05 +0100
+Message-ID: <20261210134020.934883732@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210153450.1913294-1-antonio@mandelbit.com>
-References: <20261210153450.1913294-1-antonio@mandelbit.com>
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,96 +64,144 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jlcGH3thDz5w9W
 
-igb lets the device be runtime suspended even if it can't signal a
-wake-up from D3. Such a device doesn't notice the link coming back, so
-the port stays down until it is resumed from user space.
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-Only schedule a runtime suspend if pci_dev_run_wake() is true. Devices
-that can't wake up no longer runtime suspend, even with power/control
-set to auto. Checking it when scheduling the suspend, rather than at
-probe and remove as e1000e and r8169 do, keeps the runtime PM usage
-count balanced if the result changes while the driver is bound.
+------------------
 
-Tested with the 82576 emulated by QEMU.
+From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 
-Fixes: 749ab2cd1270 ("igb: add basic runtime PM support")
+[ Upstream commit a10ec8dba77799a0460a4b3dfcac040ac452a325 ]
+
+During unmount, cifs_kill_sb() flushes cifsoplockd_wq and deferredclose_wq
+before waiting on cifs_sb->outstanding_rreq for in-flight netfs I/O
+requests to finish their cleanup_work in cifs_free_request().
+
+While cifs_kill_sb() is waiting on outstanding_rreq, any cifsFileInfo
+referenced by an in-flight request (req->cfile) still has cfile->count >= 1
+and remains on tcon->openFileList. If the SMB server sends a lease or
+oplock break for that file during this window, the demultiplex thread
+(cifsd) finds cfile on tcon->openFileList and calls
+cifs_queue_oplock_break(cfile), which takes a new reference on cfile and
+queues cfile->oplock_break onto cifsoplockd_wq after cifsoplockd_wq was
+already flushed:
+
+  Thread 1 (umount)      Thread 2 (cifsd)       Thread 3 (workers)
+  -----------------      ----------------       ------------------
+  cifs_kill_sb()
+  flush(cifsoplockd_wq)
+  flush(deferredclose_wq)
+  wait(outstanding_rreq)
+    [blocks: rreq == 1]
+                         SMB2 Lease Break
+                         finds cfile on list
+                         cifs_queue_oplock_break()
+                           queue(cifsoplockd_wq)
+                           cifsFileInfo_get(cfile)
+                           [cfile->count: 1 -> 2]
+                                                cifs_oplock_break()
+                                                  ihold(inode)
+                                                cifs_free_request()
+                                                  cifsFileInfo_put()
+                                                  [cfile->count: 2 -> 1]
+                                                  dec(outstanding_rreq)
+    [wakes: rreq == 0]
+  flush(serverclose_wq)
+  flush(fileinfo_put_wq)
+  kill_anon_super(sb)
+    -> generic_shutdown_super()
+       BUG: Dentry still in use (1)
+       VFS: Busy inodes after unmount!
+
+Furthermore, cifs_oplock_break() itself holds the inode via ihold() after
+dropping cfile and may initiate writeback via filemap_fdatawrite(),
+spawning new netfs I/O requests.
+
+Fix this by counting queued oplock breaks in cifs_sb->outstanding_rreq
+from when cifs_queue_oplock_break() queues the work until
+cifs_oplock_break() finishes, so wait_var_event() in cifs_kill_sb() waits
+for both in-flight I/O requests and any late oplock breaks to complete.
+
+Fixes: 340cea84f691 ("cifs: open files should not hold ref on superblock")
 Cc: stable@vger.kernel.org
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
-Reviewed-by: Janis Edvarts Lacis <janislacis06@gmail.com>
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+Reported-by: Adam Kim <adamkim@microsoft.com>
+Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ sashal: Adapted to the older outstanding_aio counter instead of outstanding_rreq, and used CIFS_SB(cfile->dentry->d_sb) with a new cifs_sb local in cifs_oplock_break(). ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-v8: no changes
-v7: mention the wake-up condition in two comments (Sashiko)
-v6: no changes
-v5: check pci_dev_run_wake() when scheduling the suspend rather than
-at probe and remove, which keeps the usage count balanced (Sashiko)
-v4: no changes
-v3: no changes
-v2: no code changes; mention the tested hardware
+ fs/smb/client/cifsfs.c | 8 ++++----
+ fs/smb/client/file.c   | 3 +++
+ fs/smb/client/misc.c   | 6 +++++-
+ 3 files changed, 12 insertions(+), 5 deletions(-)
 
-Note: igc has the same issue: igc_probe() also allows runtime PM
-regardless of pci_dev_run_wake().
-
- drivers/net/ethernet/intel/igb/igb_main.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 6e96461..d5e16eb 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -5659,6 +5659,15 @@ static void igb_watchdog(struct timer_list *t)
- 	schedule_work(&adapter->watchdog_task);
+diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
+index 3e85bd5bc2608..953276516d638 100644
+--- a/fs/smb/client/cifsfs.c
++++ b/fs/smb/client/cifsfs.c
+@@ -300,10 +300,10 @@ static void cifs_kill_sb(struct super_block *sb)
+ 		flush_workqueue(deferredclose_wq);
+ 
+ 		/*
+-		 * Wait for all in-flight AIO contexts to finish cleanup so
+-		 * that their cifsFileInfo final puts have been queued, then
+-		 * drain the workqueues so the dentry refs are dropped before
+-		 * kill_anon_super().
++		 * Wait for all in-flight AIO contexts and oplock breaks to
++		 * finish cleanup so that their cifsFileInfo final puts have
++		 * been queued, then drain the workqueues so the dentry refs
++		 * are dropped before kill_anon_super().
+ 		 */
+ 		wait_var_event(&cifs_sb->outstanding_aio,
+ 			       !atomic_read(&cifs_sb->outstanding_aio));
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 55f33278078d1..4e1c7b3f87fee 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -5245,6 +5245,7 @@ void cifs_oplock_break(struct work_struct *work)
+ 	struct cifsFileInfo *cfile = container_of(work, struct cifsFileInfo,
+ 						  oplock_break);
+ 	struct inode *inode = d_inode(cfile->dentry);
++	struct cifs_sb_info *cifs_sb = CIFS_SB(inode->i_sb);
+ 	struct cifsInodeInfo *cinode = CIFS_I(inode);
+ 	struct cifs_tcon *tcon;
+ 	struct TCP_Server_Info *server;
+@@ -5338,6 +5339,8 @@ void cifs_oplock_break(struct work_struct *work)
+ out:
+ 	cifs_done_oplock_break(cinode);
+ 	iput(inode);
++	if (atomic_dec_and_test(&cifs_sb->outstanding_aio))
++		wake_up_var(&cifs_sb->outstanding_aio);
  }
  
-+/* A device that can't wake up wouldn't notice the link coming back while
-+ * runtime suspended
-+ */
-+static void igb_schedule_runtime_suspend(struct igb_adapter *adapter)
-+{
-+	if (pci_dev_run_wake(adapter->pdev))
-+		pm_schedule_suspend(&adapter->pdev->dev, MSEC_PER_SEC * 5);
-+}
-+
- static void igb_watchdog_task(struct work_struct *work)
- {
- 	struct igb_adapter *adapter = container_of(work,
-@@ -5811,8 +5820,7 @@ no_wait:
- 					return;
- 				}
- 			}
--			pm_schedule_suspend(netdev->dev.parent,
--					    MSEC_PER_SEC * 5);
-+			igb_schedule_runtime_suspend(adapter);
- 
- 		/* also check for alternate media here */
- 		} else if (!netif_carrier_ok(netdev) &&
-@@ -9613,7 +9621,7 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
- 	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
- 	 * waits for the suspend to end: waiting for RTNL here would deadlock.
- 	 * Only try to take it: -EBUSY keeps the device active, and
--	 * igb_rpm_retry_task() schedules a new suspend.
-+	 * igb_rpm_retry_task() schedules a new suspend if it can still wake up.
- 	 */
- 	if (!runtime) {
- 		rtnl_lock();
-@@ -9783,13 +9791,13 @@ static int igb_runtime_idle(struct device *dev)
- 	struct igb_adapter *adapter = netdev_priv(netdev);
- 
- 	if (!igb_has_link(adapter))
--		pm_schedule_suspend(dev, MSEC_PER_SEC * 5);
-+		igb_schedule_runtime_suspend(adapter);
- 
- 	return -EBUSY;
- }
- 
- /* Resuming and releasing the device runs igb_runtime_idle(), which schedules
-- * a new suspend if the link is still down
-+ * a new suspend if the link is still down and the device can wake up
+ /*
+diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+index 5efcda855c215..929fbd7ecd243 100644
+--- a/fs/smb/client/misc.c
++++ b/fs/smb/client/misc.c
+@@ -634,6 +634,8 @@ void cifs_put_writer(struct cifsInodeInfo *cinode)
   */
- static void igb_rpm_retry_task(struct work_struct *work)
+ void cifs_queue_oplock_break(struct cifsFileInfo *cfile)
  {
++	struct cifs_sb_info *cifs_sb = CIFS_SB(cfile->dentry->d_sb);
++
+ 	/*
+ 	 * Bump the handle refcount now while we hold the
+ 	 * open_file_lock to enforce the validity of it for the oplock
+@@ -642,8 +644,10 @@ void cifs_queue_oplock_break(struct cifsFileInfo *cfile)
+ 	 *
+ 	 * Only take a reference if the work is actually queued.
+ 	 */
+-	if (queue_work(cifsoplockd_wq, &cfile->oplock_break))
++	if (queue_work(cifsoplockd_wq, &cfile->oplock_break)) {
+ 		cifsFileInfo_get(cfile);
++		atomic_inc(&cifs_sb->outstanding_aio);
++	}
+ }
+ 
+ void cifs_done_oplock_break(struct cifsInodeInfo *cinode)
 -- 
-2.56.1
+2.53.0
+
+
 
