@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914563;
-	b=p31zs9hRwe153s0yZuYVeal5DLS/+qOrIngreKA6tPrtFhwDF0sNNeYsShcLkQ+jV5IZ
-	 BsdsB2R5jRx+hBeTOwkoEe5DxkOlbDSr8BfHEwGd0oxVRG6ubnU2wrp9UQDfFcTS27iYJ
-	 c5m3sThAn02+rg5BGxGtRVDQGBL2fBHBJ8Lw1I4RzS3VJ+8H6q5zNJSq2uK1UtU1GHGtK
-	 yZ7zo6rryHyy/f97EJ7m7GrbCR3avmh535ZrMwxr/kNc2LvbTCS47wOGPnVnshdcjRFOz
-	 LnXq/Jg41tFK4nb6ohv5qhgwQMifGbJOJplEzMq/V+JDZ3rkqcwNmFAOO3okwc/Nfug==
+	t=1796914564;
+	b=wpmUaYNfRl6BZRtArraLL1h51Yc6+NYHpNqK4l60qX1CPm8XWeE6LX9gWhOpLy6DtXSl
+	 ZjMHpxxNs152tes3d3HCYwo7tmRsB5SerodImxtzl0Cz0tO+aoS3B4qeMjdBYIaIxClY3
+	 d3yY1hhZJleBdHLiJkhTeqgLDUn0SMMjWFAMQT3MskXPPCm6Eanot++nHQ/7uot85NLOQ
+	 dmEqpXkek4vOIeQMZT7RNMdB0griNxEXnmpLfuHflBbYG9x0ta2K+3fgnr2XYReE3Cf1T
+	 SKgqvC229j6xNyW2xBjf/i2Dpas/6L0e0MZEvHEojlHAi3Z4aoAQqfzlvwlN+K/5rUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914564;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MnGQFUnvwqCixizDIysPFsIU8XRFlUwxk253Uleofuo=;
-	b=hEtYbevfb3zWPy7QMAuwXfGXf8y1yQbFdMS5qMEWF6yPjIiQRlkEfyjeEsKM+f8ro7GE
-	 euSskOkU4bNaibRHJ1k2GcYWGlW+KSP/f1bGqZNqteAVBj4uHDMR7VoOZB2/aLhGBg5mK
-	 tx0S3jbt23+4vLmaSNLNv11ry4sIk6gTj3RiUm0rjGeutbZpnp6idYD9PJkgr4soKKZ4a
-	 HBN3UECjAy2KN2PZ8FwqAPo1dnhTZmelZQW/k3ar02cgsgcGCoerdd2+G3ozzI6+4RmB6
-	 Pu8PgIjIkEA8P0UJQg/AqBSReVB66DfMwUephoePmD/e0stp4J2WkJUttEhMilEw7YQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=FyhAxtGUIa5qlxuJrZ0sO0rX7ZkRYAKXJ4ssQd/6W/8=;
+	b=0hkivHreQG+dSWnj/uEcc/E7ja/i9jMhPmEcakUiE0YT4BzZiwkcrfBbKC1vNKAFKnG3
+	 d/20Y9jDD8vpJVIpBVV/NzeMP5OGxT1fbC2uyDvkHK5ztFYmlBnSoEtsFGMWixDjFVZD0
+	 aOcaMm/A9YMdm3ueqi4bOluwrwlwdg2WYp40oJFnseyUfM6NQmoD7XqfZKXShuMRvpi43
+	 XjgeLZ44lGxv8UnsIXzd5mrvmMG2rfWMzrIfVMoPdHk42JAFcpONS2slqy1+3qh7dGBsr
+	 eksteudYuoT+LiPDiJtjnWzW6Pl9xvsbs/lH0l4jSWIQpcNAO+kXIIaN46C+VoLRoxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bVBYFU32;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiLSvvUO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12821606A31A;
-	Thu, 10 Dec 2026 14:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5730A606A327;
+	Thu, 10 Dec 2026 14:56:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bVBYFU32
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 666971F00A04;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiLSvvUO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD0AD1F00A10;
 	Thu, 10 Dec 2026 14:56:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914562;
-	bh=MnGQFUnvwqCixizDIysPFsIU8XRFlUwxk253Uleofuo=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914564;
+	bh=FyhAxtGUIa5qlxuJrZ0sO0rX7ZkRYAKXJ4ssQd/6W/8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bVBYFU32iyEJe995FlSpGC77YHdau5RT7V2LAYu07wlh+PvmP6wnVKdwgCLqyr8JB
-	 QbqknucJqIvdW5EZUxAC5pkRt/Y0g5oMauLXlm0nqHzf+jfuIQNb/ubI0THb5F33KH
-	 zNxOk7pOOTAwNzhx93BVfMmXc5t8wdFfCeLQ+VyA=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Fengnan Chang <changfengnan@bytedance.com>,
-	Christoph Hellwig <hch@lst.de>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 263/592] iomap: disable I/O polling when direct I/O must wait
-Date: Thu, 10 Dec 2026 14:35:34 +0100
-Message-ID: <20261210134039.163163952@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=MiLSvvUOtBwkcapMKwwCMkTDJn2XMLH38wFErezFyTvo+WBdvdFJ7YgscGxzOKCpG
+	 VsFz4PpcWP/jlpcdC4D9jwyqXzhM8zPZEOgdz+zULQsbUJad6Sq8+dXWx+/7+/ZbFJ
+	 46hsSUuuyunpF+VwRs2F0DfoUwJLIO1sjje4NeoVbxHuYPMUCZTEb/j8FxolG4sl4L
+	 uQPLTa6J+s7AoJoABSl7oAKRL+SG/oCu7Q3nqi0f+o7a1KAsis1wGqd+yCj/FpvDN4
+	 8TGHwSr19LCr5yde5gYiw/MKyeXAukeiUfA/LNHkYBb7Uzu8iPrJXsrDzf6wOYhd67
+	 TrWIO8CxdP/FA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jerome Neanne <jneanne@baylibre.com>,
+	Mal Nadar <m.nirmaladevi@ltts.com>,
+	Esteban Blanc <eblanc@baylibre.com>,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 6/9] regulator: tps6594-regulator: Bind IRQ resources to child platform device
+Date: Thu, 10 Dec 2026 14:54:21 +0000
+Message-ID: <20261210145513.2606807-7-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210145513.2606807-1-lee@kernel.org>
+References: <20261210145513.2606807-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,65 +65,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+tps6594_regulator_probe() and tps6594_request_reg_irqs() allocate IRQ
+data and request threaded IRQs using devres attached to the parent MFD
+device tps->dev, while registering the regulators with &pdev->dev.  If
+probe fails partway through or the regulator platform device is unbound,
+the regulators are unregistered and freed while the threaded IRQs remain
+active with dangling rdev pointers and block subsequent probes.
 
-------------------
+Attach the devm_kmalloc_objs() allocations and devm_request_threaded_irq()
+handlers to &pdev->dev so LIFO devres teardown frees the IRQs before
+unregistering the regulators and freeing the IRQ data.
 
-From: Fengnan Chang <changfengnan@bytedance.com>
-
-[ Upstream commit a302736c8c0a9311280ee6b354eb10776bf68f2d ]
-
-With IOMAP_DIO_FORCE_WAIT, __iomap_dio_rw() waits for the bios of an
-asynchronous kiocb in the submission path. That wait does not poll, and
-the caller, such as io_uring, cannot poll before __iomap_dio_rw()
-returns.
-
-Such writes usually do not poll, because a mapping that needs
-completion work clears IOCB_HIPRI. But IOCB_HIPRI is only cleared once
-that mapping is reached, and a bio for an earlier mapping may already
-have been submitted as polled.
-
-For example, an ext4 unaligned write that covers a written block
-followed by an unwritten block needs sub-block zeroing, so ext4 passes
-IOMAP_DIO_FORCE_WAIT. The bio for the written block is submitted as
-polled, and the task then waits for it without polling. On a poll
-queue the write stalls until the request times out; NVMe then reaps
-the completion from its timeout handler, after 30 seconds by default.
-
-Like synchronous kiocbs, do not poll the bios if the caller will wait
-for them: clear IOCB_HIPRI before submitting any bio.
-
-Reproduced with an io_uring IOPOLL write of 4 KiB at offset 2 KiB to
-such an ext4 file on a null_blk device with poll queues: the write
-failed with -ETIMEDOUT after the request timeout. With this change it
-completes and reads back correctly.
-
-Fixes: 9650b453a3d4 ("block: ignore RWF_HIPRI hint for sync dio")
-Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
-Link: https://patch.msgid.link/20261201034922.203226-1-changfengnan@bytedance.com
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: f17ccc5deb4d ("regulator: tps6594-regulator: Add driver for TI TPS6594 regulators")
+Closes: https://sashiko.dev/#/bug/linux-5557312d-1058-44ee-a8e4-cb48dab3566f
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- fs/iomap/direct-io.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/regulator/tps6594-regulator.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-index 92eb494aa0f0f..a26369fda873b 100644
---- a/fs/iomap/direct-io.c
-+++ b/fs/iomap/direct-io.c
-@@ -605,6 +605,9 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 	dio->submit.iter = iter;
- 	dio->submit.waiter = current;
+diff --git a/drivers/regulator/tps6594-regulator.c b/drivers/regulator/tps6594-regulator.c
+index 1dc20aedeb64..ab7f3ba942a2 100644
+--- a/drivers/regulator/tps6594-regulator.c
++++ b/drivers/regulator/tps6594-regulator.c
+@@ -550,7 +550,7 @@ static int tps6594_request_reg_irqs(struct platform_device *pdev,
+ 		irq_data[*irq_idx].type = irq_type;
+ 		irq_data[*irq_idx].rdev = rdev;
  
-+	if (wait_for_completion)
-+		iocb->ki_flags &= ~IOCB_HIPRI;
-+
- 	if (iocb->ki_flags & IOCB_NOWAIT)
- 		iomi.flags |= IOMAP_NOWAIT;
+-		error = devm_request_threaded_irq(tps->dev, irq, NULL,
++		error = devm_request_threaded_irq(&pdev->dev, irq, NULL,
+ 						  tps6594_regulator_irq_handler, IRQF_ONESHOT,
+ 						  irq_type->irq_name, &irq_data[*irq_idx]);
+ 		if (error) {
+@@ -739,7 +739,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
  
+ 	reg_irq_nb = desc->num_irq_types * (desc->num_buck_regs + desc->num_ldo_regs);
+ 
+-	irq_data = devm_kmalloc_objs(tps->dev,
++	irq_data = devm_kmalloc_objs(&pdev->dev,
+ 				     struct tps6594_regulator_irq_data,
+ 				     reg_irq_nb);
+ 	if (!irq_data)
+@@ -829,7 +829,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
+ 			return error;
+ 	}
+ 
+-	irq_ext_reg_data = devm_kmalloc_objs(tps->dev,
++	irq_ext_reg_data = devm_kmalloc_objs(&pdev->dev,
+ 					     struct tps6594_ext_regulator_irq_data,
+ 					     desc->num_ext_irqs);
+ 	if (!irq_ext_reg_data)
+@@ -844,7 +844,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
+ 		irq_ext_reg_data[i].dev = tps->dev;
+ 		irq_ext_reg_data[i].type = irq_type;
+ 
+-		error = devm_request_threaded_irq(tps->dev, irq, NULL,
++		error = devm_request_threaded_irq(&pdev->dev, irq, NULL,
+ 						  tps6594_ext_regulator_irq_handler,
+ 						  IRQF_ONESHOT,
+ 						  irq_type->irq_name,
 -- 
-2.53.0
-
-
+2.56.1.987.g2ec0ab4260-goog
 
