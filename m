@@ -1,94 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905565;
-	b=No2qQ7a1YYe3/KwoPGHTpC6ZI7rP9rsV9qOH+GbrDYGJQJxg86kWVa6imw/1QocPYrKq
-	 OxLOdPiF2ZGERwCqnuH3/lh5FNWB5fi20vhclQbsbl1C8CjFiEkiHzPUpdGILmw2Ugycb
-	 6nqT4aJ9+lj488CXVDQl4Y6ZN4/aJtPIEuqLthSVGOZV1Xwc3ZW3UvNlJHb/gsWSKfmgD
-	 aoPi+xKbla8VdnNvTNSU1Qsk6g+V746S2ZoVW0t+/buRDULZDHJ1gth9raZ3X/dxLPJi7
-	 7v8LUpRIAXKk7TKk0QiEIrUMt+bMBUb4iveBHd9GfkiLdJyKogXc1D6WjiUCpBzsHPw==
+	t=1796905564;
+	b=gYba64+leaq6e5wUBsEH/R+9LV9yCU9699LHOIs9dt58dc8W8G00pxnfXXWek0Wg+Ulz
+	 9XVHBdIqCV4+R05hySaIKjCGzkYZQzuEu+w/6ZvWF/ylxn/zBA4C5M7EGyoge2MtvgG45
+	 5RbPY8fWlFOMQUgkDlFgO0RcI5maMqgmNw6bAqXFNA7hZ0lQgfdSuqTa1jaZ2ArnfUGWv
+	 zAWEuRlmaR8dsoLP/cr3jUuQbKvtOut9zNaTfPvIqI+phiKpZdts9Dj3a3UNrrRHscYA9
+	 5CTzcfUmdxUzCCbmNybhC1tbJZHIIKvx/CQX/r3Rly8+2XAT08WjGsA86rvU2J9zRwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905565;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905564;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sfl15xG2L5heBnQDAmPqGjFHmdxa48ModnpkbJBbqgc=;
-	b=Qxpxw+sGmt1jdP1+bEJt6YoHz+gLXqqKBFF6e2g5wv9dCBfDNcwS7waBrGZz8l+WH4F9
-	 b2YMNIKIXTE7tDK3EDvp7lAX1jOTdqdo2/IcVlu+1u90ATBOW6UcYtsDiGeLh4lrttYe7
-	 wAxOCbgLNcwQJpK7/cirMJ6rQML11fxdxUM5vY3dK2u7yZOuVN5HuaQieH7mHA41p8NdO
-	 Ye8lLEsZZBdqJXiLcTjde9/w7o7BZic3FcGNkgoM0TbmYD1kyD6DRCYzIdNbdxOEPKfbc
-	 av7/LSci5lnENDR1priPF6UotVMi01vwNAgYFAyhRvYwUCKmgXDjOcD3VvSSFTWwasQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=GCO+MznbENnFDNWwk+p/SYqx6jgbsGCR6+fOm1PCNRQ=;
+	b=wJ3IScr6Drt8mR6aCYgnhqI+gmtG19gSgFxYXybf+ch3fFLZgATEN8SiwY8xog55nD8m
+	 Ae3PwNMACyI3Y7xOyQlafuMIZ7nvQZKqIJFjnFAR9k3c0ge2PHQCtr/jhRcLHoVXSd7G3
+	 nAi8fmrY42hYGaBY/U17hPUsXq74fkO5eA001jJpDllmhxMfeiSXViOvRdjDapofUdzlm
+	 45ue/KgMtq8vdOd8ZLtmckhyFBvw/mRuyGjzlldqN/11ElpMq6RtjMjV6QrivsVUhd2rw
+	 HU5NL7tMrBlKiOO0nfQyjZY2qj/fvGJOGzdgSLN5FVQj6+dzKufEMDqEC6yVvWElsLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yyqk2IBW;
-	arc=none smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cvAP2HRK;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C30D606A697
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 12:26:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C30D606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE2C606A327
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 12:26:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EE2C606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yyqk2IBW
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b51871c5c4so6893437b3.1
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 04:26:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cvAP2HRK
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a9be758734so1685456f8f.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 04:26:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796905564; x=1797510364; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sfl15xG2L5heBnQDAmPqGjFHmdxa48ModnpkbJBbqgc=;
-        b=Yyqk2IBWBFrYpNwvpBjBPYG53Y4DEpqOZon/lGsxxRKtTx/3Ba5CDZlCnDKH4JUxuj
-         VaIC+DQjqcN8OxAKwKFse4f0ygHX1DxUXZV/Zq0QBC30bGt35Pc0kOGEYWOAcpn1XLD/
-         /kmsVA+b4wK90igmKAOAIFlL3gLm8zjab8oChavYen8CX7FqqVSgenHg936O4wdk5K2j
-         qCst8MiorD/A4Eojn2yrZg/4yTdApEhAMk4v9sMDsTDnK0TpWRasiJNeb/MCzZ8H/Tn2
-         +4GW1cPkAbQuMf5ZWRmmlzuYTQ17HtUkVLeiZD5ZmHjMgqTQKrJbmI//Ug9sIj4WMJFl
-         HURg==
+        d=gmail.com; s=20260707; t=1796905562; x=1797510362; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GCO+MznbENnFDNWwk+p/SYqx6jgbsGCR6+fOm1PCNRQ=;
+        b=cvAP2HRK/53NHCA3Flx5Ba3X4P1RBVrXwlH7D4/ea+9UQJovS2wKTzXphdax0FeL5b
+         8kfbbSse5G5Da/BtDH9mftFEIQCikovzuac+T4tTNm/s+KOXOqmxinJVc2aS/JtgnnAC
+         cE3KpboFFr2lkhqmUaZ2q9mseeVKXHkPDqNQFmJA7GR3EF26l8P9zmn/sinU/0wkXUo2
+         hsKJ/UOb3h5hcEOjQ7x0a03B4JV4tP9GEeRbzjIip9h7okyTiiTI4nvJKn5mst9D13NN
+         kqN1f5S3HQkuzCS/zcIM5uMoqVJU1alTWj+j3TdY8S4a5YvtQSXt1/SMd2SOa1zcD42q
+         XgqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796905564; x=1797510364;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sfl15xG2L5heBnQDAmPqGjFHmdxa48ModnpkbJBbqgc=;
-        b=qER2xZl1RysATEBkXZ5i9/bQ3n75zfdtOD0z2SYlOldJCJdkiTmxuL626NFdrfodAU
-         1+9p+7/s3q+OhEfobk69oGwdEwTUb4rT9SOiqyq0J1zlUGaIP0OqVB8lME3B7tEhsXXm
-         O5gfYyG31nTqdRF0KhjY9MHeOKXucEcU+UiSjUv1r1aBTd+ZcthIooTjatl6Gwi7XIia
-         iaL5kQUzK24fafOK87i+KqloLlUr0o+rD7lqF4u8GHoXX7y1HDlUvl6BmjHj0lFfo/zl
-         ZHl2OSwf0+uYvojr/bWQmXUzG3RH/PEKt66BvnNSM7438EGvXgUxraYn7ynX99Yc9K0e
-         yTpg==
-X-Gm-Message-State: APuU4Z8sjpSKa1e6thpO1rozE6uh6ap9QBsQazad3NOfbzwVgLSzW0Io
-	Yvh1StLWnGHzM3TCerOqd8Bijl+HV4NqS6K3YVtMqYtpCWnWOw4SKWjD6uw9koWNxiw=
-X-Gm-Gg: AZFdTZfnVHTq3js6+rCZ/D9jxfijs2N/xEHwgH+Tafi7dJS8wi3HCZ1VM//F0LWXC4Y
-	5pUsVFi10pbrxz9WiuVJGg/FZv2w/yxZ2DWlsl+QDnEP3T+aFDgH/cIOAg7Oj0phTZwO5GnFHB8
-	m9H23VaL81y9QY5ujkDseMXRntw9d2DZLMy7DusGM3miaxbD5dndfbsWdRn4TJDoRiIYW3smxw7
-	y1GCqjMejRcuN/iXHv0r7fikr4C7ZuGWf4BE+1iH+l+lROyWOL1sXKK7ZdiXZ6/3woeUtSL9ybz
-	6YBAVgH5JsPM4wXci95996eZwkGGCbkQJ5AonLso0Urubb58zlYR+A6AN1mtfcPy6B5uK+w1K98
-	3W7x+ZS4h0uFQ+LYOZKyF4hxJ7jY99nPmx9bW9Gu0vT5RoqrYWZYN8h2UDFeUTCHU4TXVTJ8pHc
-	y1GjkXdoSieP3oMzH0H/qEX6FKrJeOKAlFHtv3f0t+u1+/uPEAFuqgj94EyJV9UUod3D7t3S6FE
-	4Yl3i902ltkt1yCd6lj2Qzxt2TD1259ZNxba2BHv934ZTncX5O9WeRXf/cejq9B2sgFi8UFvhyl
-	hD+7znBpdbD7blxlyS/T8kxn6OviN0VpdsgwGjcM8s7muQMtexirYg0yvNRsi/Kkz9B581Tcf1U
-	XoWbbGZESe7aWJtBCuleD6nrxfES2eQHCONwZrVtrjXFyP1Z/Ypc9l+5EHlAn6BiVORMJ0HWkdj
-	A3moD9GIM2KLEleKvnxJY=
-X-Received: by 2002:a05:690c:7107:b0:8b4:cbe3:292 with SMTP id 00721157ae682-8b748566063mr13434457b3.4.1796905564485;
-        Thu, 10 Dec 2026 04:26:04 -0800 (PST)
-Received: from mando.xantu-atlas.ts.net ([2600:1006:b06e:3429:3008:2ff2:3872:bb61])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366ceb7esm23312857b3.33.2026.12.10.04.26.02
-        for <stable@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 04:26:03 -0800 (PST)
-From: Jorge Barnaby <jorge.barnaby@gmail.com>
-To: 
-Cc: stable@vger.kernel.org
-Subject: [PATCH 1/1] PCI/ASPM: Release a bridge's link state when the bridge is removed
-Date: Wed,  9 Dec 2026 23:31:10 -0500
-Message-ID: <20261210122521.17130-2-jorge.barnaby@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210122521.17130-1-jorge.barnaby@gmail.com>
-References: <20261210122521.17130-1-jorge.barnaby@gmail.com>
+        d=1e100.net; s=20260707; t=1796905562; x=1797510362;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GCO+MznbENnFDNWwk+p/SYqx6jgbsGCR6+fOm1PCNRQ=;
+        b=ZF+xYRFLHGBraBTHh1TYds+3UY/PHmLMujdc5u+NuKwFMh2jpctsByEjdbB7oq55IE
+         Je6T4g4swy6CX2Rfg3yl/bA2ck2E0Uxo4ThCuqGG1KN+ggQnZmgTfORVN0Fz2tdYqnWo
+         HqYm+XVm16CJ0Qqlvgiw5km6Oa+5Cf+UD097OpaJK61qx5/EQb+saGXzM7zafeeegZ8f
+         /QIERoKwE6VApWwglo5nuhIjvg3EI55Y3gPJ8504OWSQ2oxhCy8xLnKTqrWL9O73G6al
+         TQq18BaO9CgeRB9SPr/XiEadQSfurF4GKdiF9CwkSoXqzVa7A9ojeoK2vMBEbK1392DJ
+         QXLw==
+X-Forwarded-Encrypted: i=1; AL+hErHeHKJ9VUyOfr5pA0ELNJyGLwI/0nS+kheUwA0WLrciblLgY6Q/lLCdzsqEpIU90R9Ju7OHXm8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHiUXqDdJGESSSaClVoIf5p2N56GKfuCLsIHNa3/nNusvhm6o9U
+	tA0dlix78gw4hqOnpbAXbyFw6oh4HtTH9wCtyxNVGwJHL1jUWh62dsPs
+X-Gm-Gg: AZFdTZdlsQVgbw7lGWS6/Mv7+5O2YMygm3VbhKBScYzv/bqtuu+bGcWNTtyxa7j6jti
+	9Q4ncUp87XNjX698RAAhNu8eHDYL0kvOYxXwB2xud/3YGJOGfl6vpI59bkqRTkoBP2kDfqainru
+	QIjxFmVqPtsV7vPGZeQMpEpGwcaNBuU+6pF1f4ihgvjUpMIBdP22pb6iNGa8OHlReGBn+cTcVtl
+	96nZDdpmaPRhqfL9cDS8baQv7VvvOqoQYbRVp52NfX8tfTdSbqBSa8Jj3j4URt2ULEA2fmnLzOD
+	5amw3YXsl0vv48nkXZWggW/D9u2iGi5I68U22VtaGJmqjG/q65HyDKbECF0fCDPYpaNUkYdN1cR
+	KKtHBTTCG5StB7RB95hNMOiRhaNeg0Rl6v0KMK+dUEvpcBLcLXo7z2y/tWlUOY57UNKRoE8+9n/
+	9E0TAt6uOOM5uZ3j2203cISc58w+a9w3Tb7oTnOJ4KzqcfEStk+lkCGrEs/nRHltXtmEweNO1C/
+	mfUTLDfnjvB0hfYdirtD8tKE5xw7pMsUsXVLZwfwgOO7v5LUSOfJ/06LFbPcbFwPUD9ZyfUnaHf
+	Uu5fxOi8NaIXqGpxEnpAGqhyA2rbpjlfqJOd4mfX5+OTYnsIXsK6XuzdfjHPnED4FJJckzmxt6z
+	1y/EdtHeiLCA=
+X-Received: by 2002:a05:6000:200f:b0:4aa:2bf2:4d98 with SMTP id ffacd0b85a97d-4e045f4b285mr10145783f8f.29.1796905561808;
+        Thu, 10 Dec 2026 04:26:01 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e028a4800csm14029098f8f.31.2026.12.10.04.26.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 04:26:00 -0800 (PST)
+Date: Thu, 10 Dec 2026 12:25:59 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Jingyi Sun <1045704958@qq.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Jakub Kicinski
+ <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Horatiu Vultur
+ <horatiu.vultur@microchip.com>, Richard Cochran <richardcochran@gmail.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH net] net: phy: micrel: avoid 32-bit truncation in
+ lan8841_rxtstamp()
+Message-ID: <20261210122559.6b314ad5@pumpkin>
+In-Reply-To: <tencent_1ADCB575312AB284DCE0E3D0FC5A624F4309@qq.com>
+References: <20261208160845.4ecfb8d9@pumpkin>
+	<tencent_1ADCB575312AB284DCE0E3D0FC5A624F4309@qq.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,144 +106,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-A pcie_link_state describes the link between a bridge and the bus below
-it.  It is released when the pci_dev of function 0 on that bus is
-removed: pcie_aspm_exit_link_state() matches the device against
-link->downstream.  If that never happens, the link state outlives the bus
-it describes.  It stays on the global link_list while the bridge is
-destroyed, and a later pcie_update_aspm_capable() walks it and
-dereferences link->pdev->subordinate after pci_remove_bus_device() has
-cleared the pointer.  That walk runs for every removal under the same
-root, so one leftover link state is enough to take the machine down.
+On Thu, 10 Dec 2026 19:24:16 +0800
+Jingyi Sun <1045704958@qq.com> wrote:
 
-Reap the bridge's own link state in pci_remove_bus_device(), after its
-children are gone and before its bus is released.  At that point the
-bridge is still valid, so the link state cannot outlive its pdev however
-it was left behind; log it, because reaching the hook means the normal
-function-0 path missed it.
+> Hi David,
+> 
+> On Tue, 8 Dec 2026 16:08:45 +0000, David Laight wrote:
+> > On Tue,  8 Dec 2026 20:24:43 +0800
+> > Jingyi Sun <1045704958@qq.com> wrote:  
+> > > Observed on QEMU ARM32 by invoking lan8841_rxtstamp() on a PTPv2 L2
+> > > frame: ptp_priv->seconds = 0x100000004 with ts_header >> 30 == 1
+> > > produced tv_sec = 5 instead of 4294967301, and ptp_priv->seconds = 0
+> > > with ts_header >> 30 == 3 produced tv_sec = 4294967295 instead of -1.  
+> >
+> > What date had you got the system time set to?
+> > I think it has to be some time after 2100 :-)
+> >
+> > Hopefully no one will be running that code at all well before then.  
+> 
+> Good catch -- I did not hit this with a real post-2106 wall clock. This
+> was found by a research static analysis scan for 32-bit ~(GENMASK(...))
+> truncation on 64-bit values, and reproduced in QEMU ARM32 by injecting
+> test values into lan8841_rxtstamp().
+> 
+> That said, the second case does not require a post-2106 date: if the
+> hardware LTC is still at 0 seconds (e.g. before userspace sets the PTP
+> clock) and a frame arrives with ts_header >> 30 == 3, the wrap-around
+> adjustment subtracts 4 to ts.tv_sec == -4, and ~(GENMASK(1, 0)) clears
+> the upper 32 bits, turning -1 into 0xffffffff. Switching to
+> GENMASK_ULL(1, 0) fixes both with a one-line change.
 
-Observed on a MacPro6,1 with an Apple Thunderbolt Display.  Hibernate
-(S4) is the only sleep state there; pciehp tears the display's bridge
-tree down after a resume and the box oopses in the pciehp IRQ thread:
+The code ought to be setting the hardware PTP clock and saving the
+associated 'full seconds' value before trying to make sense of a
+returned value.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000028
-  #PF: supervisor read access in kernel mode
-  CPU: 0 PID: 132 Comm: irq/46-pciehp
-  RIP: 0010:pcie_update_aspm_capable+0xae/0x120
-  Call Trace:
-   pcie_aspm_exit_link_state+0xfd/0x150
-   pci_remove_bus_device+0x112/0x170
-   pciehp_unconfigure_device+0x1a7/0x210
-   pciehp_disable_slot+0x66/0x100
-   pciehp_handle_presence_or_link_change+0x73/0x380
-   pciehp_ist+0x1bd/0x1d0
-  note: irq/46-pciehp[132] exited with irqs disabled
-  Fixing recursive fault but reboot is needed!
+Given some other constants in that code, just using ~3ull might actually
+be clearer and safer.
+To grok that code you have to mentally convert all the GENMASK values
+to their numeric equivalents - which (to me) is a waste of time.
 
-The faulting instruction is the second loop of
-pcie_update_aspm_capable():
+I didn't look at what the code that reads/writes the PTP clock value
+actually does, but ioread/write (read in particular) can be horribly
+slow on some hardware - and it seemed to be accessing phy registers
+which are even worse.
 
-  mov 0x0(%rbp),%rax     ; link
-  mov 0x18(%rax),%r13    ; link->pdev->subordinate == NULL
-  mov 0x28(%r13),%rbx    ; &subordinate->devices  -> CR2 = 0x28
+David
 
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Jorge Barnaby <jorge.barnaby@gmail.com>
----
- drivers/pci/pci.h       |  2 ++
- drivers/pci/pcie/aspm.c | 44 +++++++++++++++++++++++++++++++++++++++++
- drivers/pci/remove.c    |  1 +
- 3 files changed, 47 insertions(+)
-
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 77efa4c5c..8ab417249 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -1145,6 +1145,7 @@ void pci_restore_aspm_l1ss_state(struct pci_dev *dev);
- void pcie_aspm_remove_cap(struct pci_dev *pdev, u32 lnkcap);
- void pcie_aspm_init_link_state(struct pci_dev *pdev);
- void pcie_aspm_exit_link_state(struct pci_dev *pdev);
-+void pcie_aspm_remove_bridge(struct pci_dev *bridge);
- void pcie_aspm_pm_state_change(struct pci_dev *pdev, bool locked);
- void pcie_aspm_powersave_config_link(struct pci_dev *pdev);
- void pci_configure_ltr(struct pci_dev *pdev);
-@@ -1154,6 +1155,7 @@ void pcie_encode_t_power_on(u32 t_power_on_us, u8 *scale, u8 *value);
- static inline void pcie_aspm_remove_cap(struct pci_dev *pdev, u32 lnkcap) { }
- static inline void pcie_aspm_init_link_state(struct pci_dev *pdev) { }
- static inline void pcie_aspm_exit_link_state(struct pci_dev *pdev) { }
-+static inline void pcie_aspm_remove_bridge(struct pci_dev *bridge) { }
- static inline void pcie_aspm_pm_state_change(struct pci_dev *pdev, bool locked) { }
- static inline void pcie_aspm_powersave_config_link(struct pci_dev *pdev) { }
- static inline void pci_configure_ltr(struct pci_dev *pdev) { }
-diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
-index b039b57f8..d86dc1eb1 100644
---- a/drivers/pci/pcie/aspm.c
-+++ b/drivers/pci/pcie/aspm.c
-@@ -1375,6 +1375,50 @@ static void pcie_update_aspm_capable(struct pcie_link_state *root)
- 	}
- }
- 
-+/**
-+ * pcie_aspm_remove_bridge - drop a bridge's link state before its bus goes
-+ * @bridge: bridge whose subordinate bus is about to be released
-+ *
-+ * A link state normally goes away when the pci_dev of function 0 on the
-+ * bus below @bridge is removed.  If that did not happen, the link state
-+ * would outlive the bus it describes: it stays on the global link_list
-+ * while @bridge is destroyed, and later walks of link_list dereference
-+ * link->pdev->subordinate after pci_remove_bus_device() cleared it.
-+ *
-+ * Reap it here, while @bridge is still valid, so that no link state
-+ * outlives the bridge that owns it.
-+ */
-+void pcie_aspm_remove_bridge(struct pci_dev *bridge)
-+{
-+	struct pcie_link_state *link, *root, *parent_link;
-+
-+	link = bridge->link_state;
-+	if (!link)
-+		return;
-+
-+	down_read(&pci_bus_sem);
-+	mutex_lock(&aspm_lock);
-+
-+	link = bridge->link_state;
-+	if (link) {
-+		root = link->root;
-+		parent_link = link->parent;
-+
-+		pci_info(bridge, "ASPM: freeing leftover link state\n");
-+
-+		list_del(&link->sibling);
-+		free_link_state(link);
-+
-+		if (parent_link) {
-+			pcie_update_aspm_capable(root);
-+			pcie_config_aspm_path(parent_link);
-+		}
-+	}
-+
-+	mutex_unlock(&aspm_lock);
-+	up_read(&pci_bus_sem);
-+}
-+
- /* @pdev: the endpoint device */
- void pcie_aspm_exit_link_state(struct pci_dev *pdev)
- {
-diff --git a/drivers/pci/remove.c b/drivers/pci/remove.c
-index e711ac1d4..fc5724a4d 100644
---- a/drivers/pci/remove.c
-+++ b/drivers/pci/remove.c
-@@ -104,6 +104,7 @@ static void pci_remove_bus_device(struct pci_dev *dev)
- 					 &bus->devices, bus_list)
- 			pci_remove_bus_device(child);
- 
-+		pcie_aspm_remove_bridge(dev);
- 		pci_remove_bus(bus);
- 		dev->subordinate = NULL;
- 	}
--- 
-2.56.1
+> 
+> Thanks,
+> Jingyi
+> 
 
