@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796926653;
-	b=VUmrNks0so/d6wDZyplDKqzVUL4WqbAtP9DxHym7qpIM9k871MN9YgKbzofcqFxm2R/o
-	 jgIar9yUd8uKRXXUsj9NLeHKjbA5kmRA5c2udgVAxIQu4ToyhkuI+EvFmDHzuV60wSwd1
-	 Vh34LyfVCviJS0YKrEK66HevkxHUkCYxNUfFtqyyOTpcRkDJgXeEATE/Zo0vFT1j1OaQi
-	 ZpEMrpZimxcahZq+LvpW50uj5wPZ2SoFjnjwXQ+hllRGwmNkKS3PcQ8MGJy1a7vaensnU
-	 U5326bpXg72EpjzUHzWkUFkZOU7heKVpSfIdTy2s1h7StuIyyL3bB9K0wVlzsycJxiw==
+	b=kpwSP/vXo765Rr8fydPaqKCK9a9hrtEr4hpZDBPocw1bBOK4+9qEwLSyQMGOrc0jy2vj
+	 U0Zp5OAOTQMfRl8YhQPDjJv5VIiZ2LdNmrdeCARteGk/2TZLXcDEyaH7nJYrYpDjsUG9B
+	 ci7imJ2JHDblsjmiQEPUQ6zx2utU2RzadnEb/N+mmwW4W3TAAt9bA0b1OGAiQVqZrorre
+	 XdCZtX6FU+uc8oOtqx9qyEZFepeYhVSP6/5F0g733Ky6oE7u7UYRMnldeNVnWv0mfe5I0
+	 aaFvtAVzXn9RqLkoXgsQsuYweUMJL1ioF81ZkFNTvDt8ptIcElcAs34cY727t7y3ncw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796926653;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=g6MCYIMcaVd0Q6cuQbT4IITHX2f1Llg3n96Qtmzh8dA=;
-	b=bBzu6c4sQiIyvrXGG8pzATz9ys43R+C3LT7GvNRBs5j4bfIm0wR3wlA/tmGIVpxZzO0k
-	 nLQHgg+Nr/D2dALPzB5IKkyopDb9V+nU5BbK5RXQi/dC0nRK8vY/vMu7G0w99JS71xY93
-	 7jxrEFIiq5M+csaOjw7bw0iem+kp+gwmD1uq4s2mRfE7bz+l3gRJ0aLpSTOd0aw6LwxDH
-	 AIR2ST5nzlFqCnKxb8D92qX642RgJsSoHrm8F2y1CIX37ZW3g45ZTAqmIWGcvumkFy5hX
-	 JK7ckx2nHt+gIuBZBFrsqE+pesY5KwXmvGUT41jw/eWZKFJxcRtU+ZduwqXzEhtckdA==
+	bh=ueU0138s0sEL8D0ur9VUhtMMTNCJF9whCLO/o060DDQ=;
+	b=Z+mY3MymVZmNo/WJVTYuboJO9rSQZPGRp9Fyg6Al43fG25A6nxVjbgJZXnkhogy/0cuS
+	 A5GlzXqpbrAcmfJ+1vwwiv9wFff0CrsOe7h2MDlZdLTH80DhsFn74tXA4k38ixQhfH0k1
+	 EcTUDsI6V1QaxhwkEIJD8FSWbuMfRJ27X2tWbqNXf+IbFXbsVn5ivt6u6zX34i+aFSKKa
+	 57avyJUDr8k2ulNDtJgevGFqus9TYUjT3tjGz1CwaU4pwxERmC/eqMpWUPgKwLGnSmPl4
+	 WqmeDkTN37IhHcRNdcgsG+HDA+cGZzb4RrJCfAFynjkE2wa2TQr+etoe6hfUiX+hWQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwwFdc1l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jY3tQXuM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44AC6606A325
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:17:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E3E606A325
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:17:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwwFdc1l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 517451F00A07;
-	Thu, 10 Dec 2026 18:17:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jY3tQXuM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BD031F00A12;
+	Thu, 10 Dec 2026 18:17:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796926652;
-	bh=g6MCYIMcaVd0Q6cuQbT4IITHX2f1Llg3n96Qtmzh8dA=;
+	s=k20260515; t=1796926653;
+	bh=ueU0138s0sEL8D0ur9VUhtMMTNCJF9whCLO/o060DDQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dwwFdc1ldOw69BNBHX64faFr5CPn4MrIyaLLSTgLUBPLEwoVI9PQyPJkLJ7qYAGJS
-	 1MVnED38JvXiM+tGKTbmBfFZ+TTtSWQb/v+DcLoq5S3mlhMv/3Xhvuo8SAIn/X4s3f
-	 s8IGBeLpmOEixeUwA5rFVyeqYaPHeHi17IMc6ly10IYFZlbtreaD4pwp4psYkO1N37
-	 R0h3rJgZPBH3Ad9QeF0HA3ftw3CdilYHjX7NBB1LB4N29+TIbYQL/j5Ke056tXEQQW
-	 7y0qeVw3+wQ7ze+OndT61UpSUYzSeoHv5SoBpRJVasuycnHmCNILr3+qRWbtjEg5ml
-	 Q1yD8AlQBdaKA==
+	b=jY3tQXuMYiqlPX6od81l/vtb2pKCAf8FJSsHO52FgU+UYGh6R0Qs1r6bqlp1u3Od4
+	 TLPNdm1HRWtaTzXG15FDBuZsb5KNHKXoELWjLIETXyODLcJ6HGhQ0K4PsB/PMXnpSh
+	 t3lHwkXEfbioOGZWjMnoyiajWLNyLGT6ABJwPvo9xE9Hveh4dW1GsdnbdSWx+d+5nz
+	 RiyI+SIAZSjurquoh2jaJMujcj8LHl8n3N1sKDE5pyT4juN2gbnJuY0GgMb2UXBDq0
+	 tAYEyTvGc7SLjN2TEdA+cLxuBOiFpaMxFUWWh5y8DWckYOwNyHpTxhyZC1vE5IWAhK
+	 IpUq0Gktok1ZA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Minas Harutyunyan <Minas.Harutyunyan@synopsys.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 1/3] usb: dwc2: Add core new versions definition
-Date: Thu, 10 Dec 2026 13:17:29 -0500
-Message-ID: <20261210181649.4013059-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y 2/3] usb: dwc2: New bit definition in GOTGCTL register
+Date: Thu, 10 Dec 2026 13:17:30 -0500
+Message-ID: <20261210181649.4013059-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121028-trembling-dreaded-204e@gregkh>
+In-Reply-To: <20261210181649.4013059-1-sashal@kernel.org>
 References: <2026121028-trembling-dreaded-204e@gregkh>
+ <20261210181649.4013059-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,35 +64,34 @@ Content-Transfer-Encoding: 8bit
 
 From: Minas Harutyunyan <Minas.Harutyunyan@synopsys.com>
 
-[ Upstream commit 799d9c2750b885ad46d5eea9fb1a331b31e1cde5 ]
+[ Upstream commit f73220f7fda1034b17fd5739965b73066ba6e305 ]
 
-Added new versions definition for HSOTG core v5.00a and
-IOT HS device core v5.00.
+Added new bit EUSB2_DISC_SUPP in GOTGCTL register.
+This bit applicable in device mode of HSOTG and HS IOT cores
+v5.00 or higher.
+This bit used for Device Disconnect detection with eUSB2 PHY.
 
 Signed-off-by: Minas Harutyunyan <Minas.Harutyunyan@synopsys.com>
-Link: https://lore.kernel.org/r/7fc17fe275a54c8a9e00cd00ffc19e62418c1f84.1708948356.git.Minas.Harutyunyan@synopsys.com
+Link: https://lore.kernel.org/r/21e4401895d586afa23c3fa3d3518bd4b7ebd4d5.1708948356.git.Minas.Harutyunyan@synopsys.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Stable-dep-of: 3424a1e60694 ("usb: dwc2: fix fifo reinit in dwc2_hsotg_core_init_disconnected")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/dwc2/core.h | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/usb/dwc2/hw.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/usb/dwc2/core.h b/drivers/usb/dwc2/core.h
-index f29045694425c..a558f83ef7e3e 100644
---- a/drivers/usb/dwc2/core.h
-+++ b/drivers/usb/dwc2/core.h
-@@ -1111,8 +1111,10 @@ struct dwc2_hsotg {
- #define DWC2_CORE_REV_3_10a	0x4f54310a
- #define DWC2_CORE_REV_4_00a	0x4f54400a
- #define DWC2_CORE_REV_4_20a	0x4f54420a
-+#define DWC2_CORE_REV_5_00a	0x4f54500a
- #define DWC2_FS_IOT_REV_1_00a	0x5531100a
- #define DWC2_HS_IOT_REV_1_00a	0x5532100a
-+#define DWC2_HS_IOT_REV_5_00a	0x5532500a
- #define DWC2_CORE_REV_MASK	0x0000ffff
+diff --git a/drivers/usb/dwc2/hw.h b/drivers/usb/dwc2/hw.h
+index 12f8c7f86dc98..4b5a876b13ac9 100644
+--- a/drivers/usb/dwc2/hw.h
++++ b/drivers/usb/dwc2/hw.h
+@@ -11,6 +11,7 @@
+ #define HSOTG_REG(x)	(x)
  
- 	/* DWC OTG HW Core ID */
+ #define GOTGCTL				HSOTG_REG(0x000)
++#define GOTGCTL_EUSB2_DISC_SUPP	BIT(28)
+ #define GOTGCTL_CHIRPEN			BIT(27)
+ #define GOTGCTL_MULT_VALID_BC_MASK	(0x1f << 22)
+ #define GOTGCTL_MULT_VALID_BC_SHIFT	22
 -- 
 2.53.0
 
