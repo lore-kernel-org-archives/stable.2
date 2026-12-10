@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931968;
-	b=VF+M1X5saes79xIGdC0lXDqDe5XLC24kuQgX/3XiMpRnFdIImBz73h9PgcYFGRti72k7
-	 cgFsKzoUY4V5FezVT+y12JAjnJbX2pq+iBXxokJbQrKCR83GFehuJQXQi6AyhhN7mBkFB
-	 /1OiMg5HuoRXBoWLGUtXfo19tbKnEd6RfHXk2xfHZjBIGtourwDlFiZnOBanfJpfw9m2x
-	 KTyzgPH+BDDu7q+cUfArV2fGkwi0PRmtDg1IeXXFJimxQ8SQ+dQSmTgfI/gFh/tpCMlAy
-	 nrKHhma9iYnXQfLrvwfoIIWiw0bg6tykMm/rkFo1FQa3fIxtXv6TEuflEmV51ZXUhVw==
+	t=1796931985;
+	b=YJylvHS0WJ9lfQ0FyliO6RG8ZPRBJi1kLdgfT75lPsxP9CKNfISQBbMXwRVdXHJQ8ILz
+	 KUstoLh6uCYK9JR79eXYZo3VRJeHDCkDGhXUiOQW8PRIpZQuA2M+TZ4nl2PofFCWTAgXO
+	 PV+m9kkP8Kd/fUfJg4a/CRX5Y1RPxF7q037GVjHVTXL/elq5QLYIqmwaGjSogxOWC/5B3
+	 +IOAs05FQBuleHjZsJYhYpp94Rl4S4LMETjQixGhhlwGZ7T+DLlfp88ojT8prsiUeLq90
+	 Z7eNko0sInBVNVnKhrVoDQuh2eWnrgM1XJeQMGqd0+/9IFxiPkZ3nv34PGoeZfWU5ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931968;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XRrO0bVLUfE1juxkQDd22rmmvpNSt7Ki8o5YA21JVJ0=;
-	b=tMyhonIobWj+LK60qTupaFtNrLvxbI9zJJtQ1RNrP+KYAl0ox/e7I10Qw/J1nLLG5G1G
-	 QIcNiElmhQB5OaDoutw/oQ9EfNdeWq2yOutylBJd50e+2uKr3Ss7YZ6EKDz2sCE5qmqPa
-	 WLM6cVXiTYpVS3Oh0My96LQeUJf+QDkfKpEOQawbDOuC0N4G3XHfwNMffZnPQKY3Bky83
-	 WoMNRXXRR9uAwfTxT5Vf5TUAAnsHs55qijU1yMGoSJA8Z4PSjuTO1UyZRJSVBla7yh40g
-	 D6TOUg5FxQwhWNqrNf/a+A970fGCZcGzlRdDX7Qm1FZcvNbTFneKtzKB1jjxh+sCqhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931985;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=BfnqKW9GsztlPbowniPuRJ+zgF3gd5VQ0J1fmiDAJu0=;
+	b=Q460SQbYURNfK/d7mItndLTYOe81np7qRgf2gAcNp+P8v6TRYgBwchpqpjxq7RWgf+mi
+	 DPxPqMxiZwNwX8817rP56qEhz9mn19R1Y5LClyN0S4eu+0aPExQWlcUMitQ1cPdG8Wjff
+	 /Y18phNHRPo4+OnaXiUfoe4nbl44NVqKa1bJLAcGBO3VHgTMhMjS44m0wa+bKbHQIduGk
+	 iFMHRN/gHaPDcIiLdJ9ngWjwrYQU340aRVS6OlGRClqVJiG00IXzJ/A6b0lvDpnMsr2uI
+	 WZ1LhdVXzUEdsJ9rLgkOAQgyq7ILGZclw/C7Uqb56ISWNvnmLIoVDb5I7WmjiaWRbxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsdbHU9I;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KFxEJGCf;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1AE4606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:46:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2A4606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:46:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F2A4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsdbHU9I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6B511F00936;
-	Thu, 10 Dec 2026 19:46:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796931968;
-	bh=XRrO0bVLUfE1juxkQDd22rmmvpNSt7Ki8o5YA21JVJ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MsdbHU9ICDXGHdZRSsNYfxNf0YWzyopDHme0OtcZfLsupRdTq3waQvZ9KRxa4TOzn
-	 Yvrog7iryfCC19eQYmVx/xAaBZ5SXja2Sbdf3Qm7CKsK6z5TeXUtaNHHqBQAQIEDKn
-	 BXfEZZzhWtD1hPe2qkS8sn4Zf3fVQXj7b4/yXBHuISNR8TO7qaitN+qJLCeNWwv3AI
-	 On1wb3XtM6eFOPlL+wopEyqc32424GKaSOvo8uL4w7b3Ea1pQv7dhMIYBDmL6fosT5
-	 5jxJVhbqZHKMZgwHXRUu5CFCoypLCjJJFL8LJD3gNJSLe/svqiXwrADCExKYdiHNBM
-	 KDkKwmpqTV74A==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Jia Jia <physicalmtea@gmail.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] vhost-scsi: reject feature changes after endpoint
-Date: Thu, 10 Dec 2026 14:46:06 -0500
-Message-ID: <20261210194542.230113-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121015-flanked-vessel-4dca@gregkh>
-References: <2026121015-flanked-vessel-4dca@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KFxEJGCf
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso84333f8f.3
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 11:46:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796931984; x=1797536784; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BfnqKW9GsztlPbowniPuRJ+zgF3gd5VQ0J1fmiDAJu0=;
+        b=KFxEJGCfJl7nJbskXvs+YF+dlkGDbAYbF/AYWsqouir3ORjdCRMfFoUmmSAH6ugBdE
+         IYKWCK/NYm6paASYfc4/q2Z3IEZTbBGv760WIkELUXJ0avHuKMST+QTKk31bkX27Emc3
+         ypZz+gzYlF/DFxGJ/7xQg8PzGHIVARK1pNv72++b21fizOH1lKUepkvLxkYGxwsd77Xa
+         IBTt1wlKSyZDDLHmXlwpkO7ACy7reLDj6gsbs9SPGiautxeAIW1TZnLA0Sin0o4XH4FK
+         NrG6WmjR4wjzNmLsg30zXkIZxr4ZCIAqYfvtO1TcUka3bX0c6SN+8zVGaf4co6CiNJr4
+         HheQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796931984; x=1797536784;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BfnqKW9GsztlPbowniPuRJ+zgF3gd5VQ0J1fmiDAJu0=;
+        b=Ed7Kz7UhQEDRcOapQG9x+lDHwS0Ep5WHdbhYtHIl1lpt5mGcOJdeEVS7DHE6IXzVzo
+         Gr2p6bm1QlKWcWHIOLyflpCaxM2DQGfqoNSzMbhRlJ++xQTKiAik8g7QmBe4xKCNPi9n
+         wFP2v4xRRJWP+QUH3piBNmCfuERBCYO9cPt2bcUvYMebvh6NuRDEDXz8iZO2ULHbeFuK
+         gHdCOrHVeLsSz1KBY5wqdPHnym0Djdgdbfu2Kc4Z3VQkTGU+rlMHALltGn+gAnZMX3kX
+         qmEKUmp0A5fH8A/62scUNwjjeKMtyWC7TLMBG5WRTiG8/g5/eaaukOTQCA2IDxiINnDe
+         qGIA==
+X-Forwarded-Encrypted: i=1; AL+hErGjfmqyYR+abNXP7ZJBRylcSBcu0MFAAThxMommqkrImsNzrX5l8AMtmRrWvepdiV66TSB0ABU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpqN+8Jl9Coe9HVG6u/k9/r2Cv/B1eQmoE4i1MvyoLjJKKI/HE
+	YCc01jXT7TtquQR3ly1s4V7NRZbMTpVE+HkFoYGY7It40HYf5z9B7BW1
+X-Gm-Gg: AZFdTZcMIwZ5jJP0ciyOJFNXDxfFsUeHHgaFvEAqp3TBS0SkMinNsGm2L6jU8GE0xPa
+	qAcbFT1GowV52bEi+wtLwn1malieRGxdjv7tfC1TtXcES4OXESKhd3C7beAWAus6trbDN03np6t
+	nYyj5X+mcbJXgsOnGOFi0CjFiurv58aPeZ2tCuuv3e7+YlNskXEF45H0IL1wADk+YToHwz/y+zt
+	iA0CrsCBe77l36TurdO3QwXR6sz4zXL5Wiq06Skftipy8VISCe+GNUPBFGbkL+yz+3Hu58FF/73
+	25hJvuWwjW0mMTXePqRb3ByZ0/wQeNdmDr7cVw9d+7hikEpOdm2+5eCj9d4ukU+6KmSipeA+wVV
+	otkphqQ/UEB9QFZHZQ8XwCmp6Pv3j2N2ytpZamcQ8IoBeYDCiiB2HnquuhBHdctDx2woqkpcxuy
+	o2gwcrQ1J5RVQTJgAuYZzQex3TcY8LijM/WH365GKFFNxvr8atfvb0YHFOoo7BKrRU6NDRl0fJI
+	nHrCud0vNxtdTrN0T4b60rs1EtqgfDcHtlU3OpbufDkRpPXFRFvvhkWHRMr5Td1JBvMA/CUpvnR
+	VzVfvayoqQxbwpEwFDYvmCeEmKo6y/Oh+IE2AKehDQ==
+X-Received: by 2002:adf:e985:0:b0:4c4:64b0:9378 with SMTP id ffacd0b85a97d-4e33fdaff4dmr337868f8f.56.1796931983720;
+        Thu, 10 Dec 2026 11:46:23 -0800 (PST)
+Received: from foxbook (bfk173.neoplus.adsl.tpnet.pl. [83.28.48.173])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342814ff1sm374194f8f.42.2026.12.10.11.46.22
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Thu, 10 Dec 2026 11:46:23 -0800 (PST)
+Date: Thu, 10 Dec 2026 20:46:23 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Philipp Plocke <philipp.plocke@delta4.net>
+Cc: mathias.nyman@intel.com, gregkh@linuxfoundation.org,
+ linux-usb@vger.kernel.org, rishabh.jain1198@gmail.com, superm1@kernel.org,
+ regressions@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
+ since "usb: pci-quirks: always assert xHCI OS ownership"
+Message-ID: <20261210204623.0092a2a2.michal.pecio@gmail.com>
+In-Reply-To: <323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net>
+References: <323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,103 +99,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-From: Jia Jia <physicalmtea@gmail.com>
+Hi,
 
-[ Upstream commit 42bc45df5905e2b7dccb72adaf7730f66cfbe03f ]
+On Wed, 9 Dec 2026 21:39:43 +0100, Philipp Plocke wrote:
+> Hi,
+> 
+> since commit 555040535119 ("usb: pci-quirks: always assert xHCI OS
+> 
+> ownership", v7.4-rc4, backported to the stable trees, e.g. 6.12.120
+> 
+> as 1ea683080998), "poweroff" on an AMD B550/Cezanne machine no longer
+> 
+> powers off: after the shutdown completes, the machine resets and
+> 
+> boots again, without any wake event.
 
-vhost_scsi_setup_vq_cmds() runs from VHOST_SCSI_SET_ENDPOINT and allocates
-each command's protection scatterlist array (prot_sgl) according to the
-acknowledged VIRTIO_SCSI_F_T10_PI bit.  The command pools are not rebuilt
-when VHOST_SET_FEATURES changes that bit later.
+Not sure what you mean by this, the whole thing looks like potentially
+a spurious wakeup problem, doesn't it?
 
-Although virtio feature bits must not change after feature negotiation,
-vhost_scsi_set_features() currently accepts such a request after the
-endpoint is active and updates acked_features.  Enabling T10-PI after
-endpoint setup therefore leaves prot_sgl NULL while the I/O path follows
-the new feature bit.
+> Hardware:
+> 
+> - Board: ASUS TUF GAMING B550-PLUS Rev X.0x, no BMC
+> 
+> - BIOS: American Megatrends Inc. (AMI), version 3621, 01/13/2025
+> 
+> - CPU: AMD Ryzen 7 5700G (Cezanne, 8C/16T)
+> 
+> - xHCI controllers: PCI 01:00.0 [1022:43ee], 06:00.3 and 06:00.4
+> 
+> [1022:1639]
+> 
+> Results (headless KVM host, all guests stopped; self-built kernels
+> 
+> use the Debian 6.12.121 config with olddefconfig):
+> 
+> - v6.12.119: powers off cleanly, host stays off
+> 
+> - v6.12.120: resets instead of powering off, boots again
+> 
+> - v6.12.120 with 1ea683080998 reverted: clean power-off, 2/2 runs
+> 
+> - v7.4-rc6 (mainline, self-built): affected, resets
+> 
+> - unbinding all three xHCI controllers from xhci_hcd via sysfs
+> 
+> before "poweroff": clean power-off, host stays off
 
-For a 129-page protection payload, vhost_scsi_mapal() passes the missing
-first chunk to sg_alloc_table_chained():
+Isn't it enough to unbind only some (or one) of them?
+Isn't it enough to disable wakeup on the affected controller(s)?
 
-  sg_alloc_table_chained(table, 129, first_chunk=NULL,
-                         nents_first_chunk=inline_sg_cnt)
+  echo disabled > /sys/bus/pci/devices/0000:xx:00.0/power/wakeup
 
-sg_pool_index() then hits:
+Or do they actually need to be halted to trigger this bug?
 
-  BUG_ON(nents > SG_CHUNK_SIZE);   /* 129 > 128 */
+Also, if reverting 555040535119 or its backports helps, I suppose we
+could try clearing the OS_OWNED bit in xhci_shutdown() - see below. 
 
-The kernel reported the following call trace and register state:
+Regards,
+Michal
 
-  Call Trace:
-   <TASK>
-   ? __sg_alloc_table+0x1d8/0x250
-   ? __pfx_vhost_run_work_list+0x10/0x10 [vhost]
-   sg_alloc_table_chained+0x59/0xf0
-   ? __pfx_sg_pool_alloc+0x10/0x10
-   ? vhost_scsi_calc_sgls.constprop.0+0x43/0x60 [vhost_scsi]
-   vhost_scsi_handle_vq+0xf02/0x1700 [vhost_scsi]
-   ? __pfx_vhost_scsi_handle_vq+0x10/0x10 [vhost_scsi]
-   vhost_scsi_handle_kick+0x37/0x50 [vhost_scsi]
-   vhost_run_work_list+0x8e/0xd0 [vhost]
-   vhost_task_fn+0xe1/0x210
-   ret_from_fork+0x348/0x540
-   </TASK>
-
-  RIP: 0010:0x4
-  CR2 = 0x4
-  RSP: 0018:ffffc90000dbf940 EFLAGS: 00010202
-  RAX: ffffffff82396810 RBX: ffff88811dc28b80 RCX: 0000000000000000
-  RDX: 0000000000000000 RSI: 0000000000000820 RDI: 0000000000000081
-
-VHOST_F_LOG_ALL is a vhost-specific runtime feature and remains the only
-exception.
-
-Reject changes to any feature other than VHOST_F_LOG_ALL while the
-endpoint is active.  This preserves the existing runtime log toggle while
-preventing feature-dependent command resources and data-path state from
-becoming inconsistent.  Userspace must clear the endpoint before changing
-any other negotiated feature and set the endpoint up again afterward.
-
-Fixes: bf2d650391be ("vhost-scsi: Allocate T10 PI structs only when enabled")
-Signed-off-by: Jia Jia <physicalmtea@gmail.com>
-Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20260726144314.1652934-1-physicalmtea@gmail.com>
-[ sashal: Placed the feature check directly before the virtqueue loop because the surrounding code lacks the zero-queue guard and logging-state setup. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vhost/scsi.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
-index 45e750b177a2e..233f270494bd8 100644
---- a/drivers/vhost/scsi.c
-+++ b/drivers/vhost/scsi.c
-@@ -1920,6 +1920,7 @@ vhost_scsi_clear_endpoint(struct vhost_scsi *vs,
- static int vhost_scsi_set_features(struct vhost_scsi *vs, u64 features)
+diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+index 2bc9f71effb6..19531c2c4bd6 100644
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -749,6 +749,8 @@ EXPORT_SYMBOL_GPL(xhci_stop);
+ void xhci_shutdown(struct usb_hcd *hcd)
  {
- 	struct vhost_virtqueue *vq;
-+	u64 old_features;
- 	int i;
+ 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
++	void __iomem *base = &xhci->cap_regs->hc_capbase;
++	int ext_cap_offset;
  
- 	if (features & ~VHOST_SCSI_FEATURES)
-@@ -1932,6 +1933,14 @@ static int vhost_scsi_set_features(struct vhost_scsi *vs, u64 features)
- 		return -EFAULT;
- 	}
+ 	if (xhci->quirks & XHCI_SPURIOUS_REBOOT)
+ 		usb_disable_xhci_ports(to_pci_dev(hcd->self.sysdev));
+@@ -777,6 +779,17 @@ void xhci_shutdown(struct usb_hcd *hcd)
  
-+	old_features = vs->vqs[0].vq.acked_features;
-+	if (vs->vs_tpg &&
-+	    ((features ^ old_features) &
-+	     ~(1ULL << VHOST_F_LOG_ALL))) {
-+		mutex_unlock(&vs->dev.mutex);
-+		return -EBUSY;
+ 	spin_unlock_irq(&xhci->lock);
+ 
++	ext_cap_offset = xhci_find_next_ext_cap(base, 0, XHCI_EXT_CAPS_LEGACY);
++	if (ext_cap_offset) {
++		int val;
++
++		val = readl(base + ext_cap_offset);
++		xhci_info(xhci, "USBLEGSUP %08x\n", val);
++		writel(val & ~XHCI_HC_OS_OWNED, base + ext_cap_offset);
++		val = readl(base + ext_cap_offset);
++		xhci_info(xhci, "USBLEGSUP %08x\n", val);
 +	}
 +
- 	for (i = 0; i < vs->dev.nvqs; i++) {
- 		vq = &vs->vqs[i].vq;
- 		mutex_lock(&vq->mutex);
--- 
-2.53.0
-
+ 	xhci_dbg_trace(xhci, trace_xhci_dbg_init,
+ 			"xhci_shutdown completed - status = %x",
+ 			readl(&xhci->op_regs->status));
