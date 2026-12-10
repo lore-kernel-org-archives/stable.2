@@ -1,104 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914860;
-	b=0QjULEBWasqOvm//513Zvvd1odeIB9/8NBxnOjONM5FZIoVqwskyGD1gqyRxWUveTDx8
-	 p9R96QDY21TMJDeew3TDlfDWdvdZ8LE6APVU1Fof+Fg5MmkHa5XcN0jXckejf6c/p9A90
-	 hEdS557/ARhNeboWc4ygLdOLkEOf+CYt6Pvnt42eOv4M2T0unlio3jKsUlQE/ue4EiVna
-	 /GZPXdTG6Tg26Arcimynr6wr682n10jWdUhxkSHj0XD8vJsU8NTxEzcQtx0CrIDOUUCQL
-	 XqoYIaquTC2HguaMmnloDhoyc6BRBOQ5Mpw2GW5VsHYPvZPwRcdiI9GooDAzmHz/DjA==
+	t=1796914861;
+	b=BDqtvRvK4EtbwWaUY/YS7tNyMfHkwWFbKFUt/QARHIayEjM48SP/hYbJ08Niu9Zhqr+j
+	 MGGleSCmkkSxgUdvfEXrW4Hqq55sVxOS5jW2IzdkCWLR0rTxUvXmzI2RZicDqNZXwxjTy
+	 9ly6fEx7DlNozpotqPZZSDqYtg8QAUp40K0xr0YZ4VgM/I0nfF8/RwaQ5GBlBJiMlqZxu
+	 bLkQ+P5MSyHrFxMUg/Ys1984qM7tl/4jfBVFIHrqXdgLzeIqMswVwz2TwwY6B1ad6/y3i
+	 1VsQT/qMEjRkd3qp6yZ3Yd3gCgTrikH5ALR4VVUrgYLrucBHI2yP8KcdjAFffroA22Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914860;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914861;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZIbCPSKtEy3cs0hdpurLK18jYX04KP9AKHDSE+SjG8I=;
-	b=1q8TUL34sDtmagOVlLoE62rL7BErATIKiZSTXFWb14OtD33Ls9iCrUswFGJAqQdQHzoT
-	 N/m9w8DR8d0bE9vkjE0jd2P1kg8c2T5A291ZQf0jNQtbaq2IkzH8qsb5j8dmHE/dUlKAV
-	 RTmBl97bRr5xtHs9KQFIqPCiha9XMPi5N41M/1TR4fFuUIqWTbCfzqkoZKOrOZDZAcv+b
-	 fqB+SvV+TnjmX6vmIJQUYVx7dp00bqFVSU/IWZfF6jLdhqaaNki9D4VLEaZqpFmSYAKIu
-	 qwx/LAg/jppRmNFClM1ac57KJ10d0A8zWEsw23/vVnHGLbeKbpXzEBdNjWLIs8D4ctg==
+	bh=VXgXDKU78JuNzqKuntQVyiNi+P3d6WI9mm0Q9vGuZdw=;
+	b=zARti5Q1SXURYNhJMHa6WayGJqEgUUW5cwayWOr765hvN2lCDGWEt7WYZfcFlWN8FIFw
+	 FCCwIyNnHvibuc2RBKjGU+KnA5YFdos0QX/TnCrOi9WAEgQkoRAUOiUAs50t4xk6GZh8D
+	 QkgbEsLmyDfm4HYrEbo+tpadvm560dQdYEaGcYYMq3iA5AVmTnXTp2J+oYp5kbxaiHHl9
+	 GgGdjt3fBx33LnSr/wusrA1slKY9WCbfWRMdrufShqJeYkULOGmDAZ9RykSdzX08vu0HO
+	 jsd1exMjaXKGNS+4UUZTvIl6L84j4/0WkHoLcbe0kVXVoZ8BXm23GtblWZaZJdFTpaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZDIVoXRl;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="RW3x/ujX";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18928606A6AD
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:01:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18928606A6AD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC13B60A5BC3;
+	Thu, 10 Dec 2026 15:01:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZDIVoXRl
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce15b24ec2fso870465a12.3
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 07:00:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796914859; x=1797519659; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZIbCPSKtEy3cs0hdpurLK18jYX04KP9AKHDSE+SjG8I=;
-        b=ZDIVoXRlOREsf3cavOYp7/sYv5ae+OeiFrq73tpSo5Wcgabcg+eQX42BQRYeK8f/mu
-         3p7VxTMjCRg5kkSDzZS28pos1SobRPKM/idNxWv0XWOgcvftTljxmfPGUOtGYSnoCDU3
-         Nf0Ql693eHDOVAjStG3/bsNkGyGN1FstPj2GqaB89uPuaU4gTbUA28fxL5KyUSKL9cWC
-         Ndrn5WC/YR/OvlAZSlaOv98xb5kExsW+spPcVczGVvJJuF1V9wwEIuROTwed5fN6UB8F
-         DFHN0LyxDCTS6eJ4w7hWy2o40Dj5UuTBNFi+Qhbws/YZN9kFP0u79MgF8YvBp/coNUc+
-         sdfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914859; x=1797519659;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZIbCPSKtEy3cs0hdpurLK18jYX04KP9AKHDSE+SjG8I=;
-        b=xzs9yPildPwUUYHsoIq014odm4xUNwmJAZUSeQ3FvoZdApw7RGn3sE7nmWUFS1VRM0
-         ZiZSRkTXAypa1RlRYrtWWONApfzdl7XJIB0Ie1ehPTCnRvEoNvYjviVWWGNrvTmEuPQW
-         Y8g0nz9lCg3FZxNM0c7MkIw4SzgLIeY6AjqRIJWpad88Bp6htVd5xUmtemanBxUtFem4
-         yoHxJ/3xraV7x/XMwgO+W7lyHCtPm7cJEGhDLWLTMEidgHqkwtCse/w12nVz6qqzIwD6
-         qXfHPFbYue5nXLuhCNX6zy4lCC4wAUdak6wNrpROXGYPsx8mTpjzbVJJz1QQ8BJaZcDC
-         pgxw==
-X-Forwarded-Encrypted: i=1; AL+hErFXQNSMc1oYeab+Mt9bI2Gm+0jfIKWoAvjXIaFbPlfVJ4Nwy0VRb41afmqQXfuA7RQTb7e/Q6U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEW38DEI4zGc83Xg2fu/e7OoHSTuV+ywJEynLRQxOQcWUN/oxM
-	UuP11mr/jpfHaZsWbr325SYkQ2qhQfuHGX34iMHy3L6XfEHNN0wjoMiN
-X-Gm-Gg: AZFdTZf+c92+ePAOB/UGEnnyLKpTh8Kyd96eba5UZ92MhleUOTM2NVFufVrn5mEhn7P
-	x16AoobV5xk+ADwqOGVKTmZ8G1IJsHscaTzrtBXwdvxycE65fT1ZgUbOSx+i2EGwqjOKpruKLiT
-	2JSmOvVSBpfcAp4oBrNnLSMONSyTBp5jPG9dFgG6wryRMkLwwPkPhSr3AzbooTBnoV7rVxmUi1P
-	gtAPzNDMOSmPY6wimNeINOCfWcJlVfe26rWgbqDvvq+/hlpFueNaY0W2VbGaWeL/jPLH4X8xr6W
-	+NfYYlO9Ywc9lLq031QnQpZg8WMjAqfpgXXOHj1qfrkgfg+DjlP9N40Uw3VXpHKljRInhJTFmZv
-	jse1SE2SIqKVlmKi0Ai+ETtTD0WFTB6fQeuj9YbZ+4jw6U6U0Yk1lo4lFqFgLyEfJm0ZLRr6gjM
-	C9rmRbslm4MvMwZso1oUTDZuyubuwhTJK2V12Xxb6sSD2fnM7B/PpMX5TIMJCxnnQJNp9HRyEKS
-	Kehqxsl64/77mLcC5EOpvx/7YK+DeC2eWjl2V9+3go/TEZ3/pQHynTr9M9r78p8iPwesnfgOkjz
-	jyTQzvI+xacRwaIKfqIKpoN7wzhHuVRsB8tszTygD0Y+agQVBeut4q/mNQhJECxlbQd/Qng6ZcM
-	Wk1UOaw4SOcD93kUfpiI=
-X-Received: by 2002:a17:90b:5868:b0:3b8:4ad4:7fd3 with SMTP id 98e67ed59e1d1-3b86f861458mr6494920a91.65.1796914859096;
-        Thu, 10 Dec 2026 07:00:59 -0800 (PST)
-Received: from arch.localdomain (ec2-18-162-110-22.ap-east-1.compute.amazonaws.com. [18.162.110.22])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a05273b4sm3782502a91.6.2026.12.10.07.00.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:00:58 -0800 (PST)
-From: Jun Yan <jerrysteve1101@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: mfd@lists.linux.dev,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jun Yan <jerrysteve1101@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 8/8] regulator: bq257xx: Add platform device ID table
-Date: Thu, 10 Dec 2026 23:00:03 +0800
-Message-ID: <20261210150003.853955-9-jerrysteve1101@gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RW3x/ujX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2766A1F0092B;
+	Thu, 10 Dec 2026 15:01:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796914861;
+	bh=VXgXDKU78JuNzqKuntQVyiNi+P3d6WI9mm0Q9vGuZdw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RW3x/ujXeSfBerhlr0Yn11FGR3LXxq5rwTOGWe0vuzS/FTAVKkHO73k8IJ0TatggR
+	 ZFficyxcnaWSGvs8zaDqIPOm1RnIFI502h+p493I44aY/ECr6LgRtQjPVBUVY3WWsq
+	 ombpYnfROI+OZ+aQchJK+TMAX61e7t0RtVKOq3hA=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	David Cemin <dcemin@nvidia.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 417/592] firmware: arm_ffa: Compare notify_id when looking up notifier callbacks
+Date: Thu, 10 Dec 2026 14:38:08 +0100
+Message-ID: <20261210134042.854909441@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210150003.853955-1-jerrysteve1101@gmail.com>
-References: <20261210150003.853955-1-jerrysteve1101@gmail.com>
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+References: <20261210134032.263532301@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -110,38 +64,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The bq257xx MFD core registers the regulator sub-device as a platform
-device using MFD_CELL_NAME(), so udev reports a "platform:<name>"
-modalias. Add a platform_device_id table with MODULE_DEVICE_TABLE() so
-the driver is auto-loaded when the parent MFD device probes.
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-Fixes: 981dd162b635 ("regulator: bq257xx: Add bq257xx boost regulator driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+------------------
+
+From: David Cemin <dcemin@nvidia.com>
+
+[ Upstream commit 8ab2e426762d199ce8b799d029edafbfb981f5c6 ]
+
+The notifier callbacks are kept in a hash table keyed by notification ID,
+but struct notifier_cb_info does not store the ID and none of the lookup
+helpers compare it. hash_for_each_possible() walks the whole bucket, so
+any two IDs that hash to the same bucket are treated as the same
+registration.
+
+With the 64-bucket table, hash_32() maps IDs 2 and 36 to the same
+bucket. A driver that requests notifications sequentially therefore
+fails at the 37th request:
+
+  ARM FF-A: Failed to register callback for 36 - -22
+
+because update_notifier_cb() finds the node registered for ID 2 and
+rejects the new registration as a duplicate. The same lookup is used on
+the delivery path, so a notification for a colliding ID can also be
+dispatched to the callback registered for the other ID.
+
+Store the notification ID in the node and compare it in all three
+lookup helpers.
+
+This was found on an arm64 laptop whose embedded controller partition
+declares 38 notifications: the EC driver failed to probe and every
+EC event (AC, battery, lid, hotkeys) was lost.
+
+Fixes: e0573444edbf ("firmware: arm_ffa: Add interfaces to request notification callbacks")
+Fixes: c10debfe7f02 ("firmware: arm_ffa: Add support for {un,}registration of framework notifications")
+Signed-off-by: David Cemin <dcemin@nvidia.com>
+Link: https://patch.msgid.link/20261020220902.611138-1-dcemin@nvidia.com
+Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
+[ sashal: Adapted the notifier ID check from three upstream lookup helpers to the single shared notifier_hash_node_get() helper. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/regulator/bq257xx-regulator.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/firmware/arm_ffa/driver.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/regulator/bq257xx-regulator.c b/drivers/regulator/bq257xx-regulator.c
-index aa5ebe3750c9..9817d861256a 100644
---- a/drivers/regulator/bq257xx-regulator.c
-+++ b/drivers/regulator/bq257xx-regulator.c
-@@ -345,11 +345,18 @@ static int bq257xx_regulator_probe(struct platform_device *pdev)
- 	return 0;
- }
- 
-+static const struct platform_device_id bq257xx_reg_id[] = {
-+	{ .name = "bq257xx-regulator" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, bq257xx_reg_id);
-+
- static struct platform_driver bq257xx_reg_driver = {
- 	.driver = {
- 		.name = "bq257xx-regulator",
- 	},
- 	.probe = bq257xx_regulator_probe,
-+	.id_table = bq257xx_reg_id,
+diff --git a/drivers/firmware/arm_ffa/driver.c b/drivers/firmware/arm_ffa/driver.c
+index 04a4a58cb68b7..8c8569a8be003 100644
+--- a/drivers/firmware/arm_ffa/driver.c
++++ b/drivers/firmware/arm_ffa/driver.c
+@@ -1134,6 +1134,7 @@ struct notifier_cb_info {
+ 	ffa_notifier_cb cb;
+ 	void *cb_data;
+ 	enum notify_type type;
++	u16 notify_id;
  };
  
- module_platform_driver(bq257xx_reg_driver);
+ static int
+@@ -1205,7 +1206,7 @@ notifier_hash_node_get(u16 notify_id, enum notify_type type)
+ 	struct notifier_cb_info *node;
+ 
+ 	hash_for_each_possible(drv_info->notifier_hash, node, hnode, notify_id)
+-		if (type == node->type)
++		if (node->notify_id == notify_id && type == node->type)
+ 			return node;
+ 
+ 	return NULL;
+@@ -1288,6 +1289,7 @@ static int ffa_notify_request(struct ffa_device *dev, bool is_per_vcpu,
+ 
+ 	cb_info->type = type;
+ 	cb_info->cb_data = cb_data;
++	cb_info->notify_id = notify_id;
+ 	cb_info->cb = cb;
+ 
+ 	write_lock(&drv_info->notify_lock);
+-- 
+2.53.0
+
+
+
