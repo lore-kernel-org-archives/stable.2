@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926475;
-	b=oIP/Qh/t8gO8gVjiOoGAj0jAW9yt/GBs12XJxt17ZGKF38iwgd5yB/X/RxUeiz9r5IOO
-	 lhUOw28prhU+I+3a+1qhAO7w1dj5virLAOK//9AUWz0y8/hP3L+D0Z6qGybKzeie/+0b6
-	 KRlWhC1rPPxlxZSMgrMtcko2wB9B2tWbwwR/67szlT9LGM9+i5PXQh9Eg6CXTXKmlST06
-	 uko8xOl22sR68el1VPXOQzsm44hzkklcXjmaPUWDovGns0Wb+/gW1vY/4nQAQPuXURjRA
-	 6W1WB7r/W6KiF8+4BPP7j530G7PPA0nqJC5E1AuKJHC8q8O+cdsla7K+0J0srJS7n+w==
+	t=1796926645;
+	b=V5MKmahgYS7wsQWWteSW31VIbAg9FhKCLeND/yeUJg60vHMeKRoSOBFO2G8/3LnUPO1m
+	 JGm4nSGexXUPfN2RBDjSGpKyRKFIR3LNZD4YG5UkPDcV8V+UuN31FxH7By6jdaDmpgYRl
+	 Rbj74IBNKLh+Weg/kBeBQs+KC/7YuGUdtOf/fU8q5cQNvO+kEIGbxFfS181liB75mNysL
+	 yfAtnkmvYYvzNGER3cVvmVH9lprCATz7SXnArn/cMC9IX4AXHdb1gxMM/nP51WowFn2IL
+	 PZ5FkHSaId7zh9eF9Rt4+NCmNLjGb7jHxKKkg3jnDtV2AynNM6+YF3wmLyki9nDFRQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926475;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=N3qHbbe34cxlObSOO+XMYu4g39gh4yxr2czXMYb19f4=;
-	b=liRms1XaXsKe/luYqaFQpTpO6YO7H5JQzArwU19WAwR7csa9hfRkzFLDEyKeFXdvRpmn
-	 FP0gak04LsZ13brfr6HRp9+KGlwRWO7zpho0v4JP9cyLUErBP4bS79s+RrFndUEVZPbBc
-	 GGXuppQU/BwjJHnARsZ6kO+8zkzNItbps85dAqt/q7EkJf9/vyLwOxXZtgwXOlX0GHnab
-	 CofpcPj3LEnwIVKAHqRO5H+adVe3deAM5XhzHTNnjpFVkwJhQmPvk3M4mmDuyMVVuhwyl
-	 Y1EgJqU86F5eICjhSD9ywJ1fpACPHUOJ07DLsP2PAWrBx0PIIQEcWACnw/3LjJ2mLpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926645;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=HIQuqNEI5i9ougA5L24VzgfkeCmGzyRuHQTKqVFT/gU=;
+	b=ofBIa3ZDPPIblGAsqT2ro+YO7LdvYGySFFUtCpp/BjW6WOjbM/LVX0PejbDMpSaUuEDG
+	 iDROdck1tTyCBXieha7VJZgPMaY19cNOtpz/farZ8X0tTRwzYt9q1CnWS10kiKY6Fv0zi
+	 k39VoSk49dfMF8aozY67sXOZvcMBc9ZBQDy2l9VRZEiEpe6thUkdzFwaOo9fLwJ2b0zmQ
+	 iOV9wBQ5aBKSonteAjASHu/d82e4HCUudFG9XmEp5LHs8iVrANdI7L7faa3s/s0xFrekq
+	 VnuAG5KZJ9Tl1gwxcoNyw2sOufMdRXGC8RwQr+mYiTB91MtmH+RXPgvnHCcWiy+6G/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVZ2jmPo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2IZnYW0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58028606A339
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:14:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B08606A33B
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:17:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVZ2jmPo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE18A1F00A07
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:14:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2IZnYW0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEFB21F00936;
+	Thu, 10 Dec 2026 18:17:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796926474;
-	bh=N3qHbbe34cxlObSOO+XMYu4g39gh4yxr2czXMYb19f4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=VVZ2jmPoilw+Ul0DlcG4mMqSvGNaB8mxRMKK3+3xShwa/OvGI+l4Hj1XPJ8PY9juv
-	 OmquwRtg5sxtzcqzoVKedmLQXtvPGDAXFlZ0ALR0a79RTgMHBSf+7r3T89Bwmr+ARi
-	 Jih4LEH94vLBgnsKXMZmOwPnratLx/feUAUVh0tn8rF5jUE4tmqkQZC4O+L4mTFCOX
-	 a1CAlMy0avedh8snykaNhJ+sdbomWX2Zcl8PxT9KDetu2y3++JpDxHG9MlKAf33Nw7
-	 YNPuJ8aSS9NORaAgKkswnN0A7PvgVFEuotTITTdiZrGt9LvIx1lbJ12p0PyfckwTn8
-	 7izfrIItqWV1A==
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so17749666b.2
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:14:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE/gmHgZuR0k/2gyBsIk6z2xyFN8Q7V3CTFOlkwXdSVEXMpHQjJ+AjtlxHhxbFPbMfmod8ajRY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE2IfShmBSLhyzM4nJUlGErKRIEWqOJHg01CgxKjiRbZfZijGx4
-	G7xrjV6C7JaRJ83Si7+V4vJOc5JwCZxliho4V1eDNUXxFI8WO4fQJYb+B0yefFLjhGaRP+uZwk9
-	+85pwoTQAnAh2R7+d5LMedmlE0PGexKM=
-X-Received: by 2002:a17:906:7314:b0:c55:4874:e8ea with SMTP id
- a640c23a62f3a-c55d119ba2cmr2058966b.46.1796926473856; Thu, 10 Dec 2026
- 10:14:33 -0800 (PST)
+	s=k20260515; t=1796926645;
+	bh=HIQuqNEI5i9ougA5L24VzgfkeCmGzyRuHQTKqVFT/gU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=I2IZnYW0SPzlLCmg2d81Igvx7/V0plAFFYiG0rirBirc+bhGGp548QeSyBG5Rfr0G
+	 c8ZgNdZc5eZbgAtLWhynYWCnXbBC0PZxaUB5nR/Q4L032kDakaRP/klt7boiM9/Mhu
+	 ATZwkJvCuL1WUdfZVEzkoLkrpy0PagKJGXt2Dxf6GZtXwzl/PWKYpr20EX38S7AtSw
+	 xjhqCSRDO+VrDVWp54j2bxlrktRvSfaX//LxxwLgIerTTGqqbIHFifFEnfL0eIhFmr
+	 229PvZARs3CYtH0mhDszuyYlUky9gAoffB4bAp+5JQROBEcNQn60/RMiX3zN6diI9Y
+	 snPWxXpSSF4vA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
+	stable <stable@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] usb: gadget: f_tcm: queue the BOT status requests with GFP_ATOMIC
+Date: Thu, 10 Dec 2026 13:17:23 -0500
+Message-ID: <20261210181703.4020480-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121021-luridness-sustained-656d@gregkh>
+References: <2026121021-luridness-sustained-656d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,51 +60,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209194716.661271-1-yosry@kernel.org> <CAEmasaULEpetxxiWCPJuvMHsRQ+4tvCaNLPRC-PKjF4NWMFz7w@mail.gmail.com>
-In-Reply-To: <CAEmasaULEpetxxiWCPJuvMHsRQ+4tvCaNLPRC-PKjF4NWMFz7w@mail.gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 10 Dec 2026 10:14:20 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zPq9fzQba_BOd7Pb0LFaoJPNaOzu5swkXC+phpU0SgEBg@mail.gmail.com>
-X-Gm-Features: Aa3M54r2DuGtZQrOW6qCnBSsNMmo4IQ68oG86gtfwOut0rRygsixshsGZFOCK0w
-Message-ID: <CAO9r8zPq9fzQba_BOd7Pb0LFaoJPNaOzu5swkXC+phpU0SgEBg@mail.gmail.com>
-Subject: Re: [PATCH] mm: zswap: avoid OOM kills during zswap writeback
-To: Alexandre Ghiti <alexghiti@meta.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Nhat Pham <nphamcs@gmail.com>, David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-> > diff --git a/mm/zswap.c b/mm/zswap.c
-> > index 811e240d71c8e..75635319314a9 100644
-> > --- a/mm/zswap.c
-> > +++ b/mm/zswap.c
-> > @@ -1094,8 +1094,14 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
-> >                 return -ENOENT;
-> >
-> >         mpol = get_task_policy(current);
-> > -       folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(0), NULL, mpol,
-> > -                                        NO_INTERLEAVE_INDEX);
-> > +
-> > +       /*
-> > +        * Avoid OOM kills, reclaim will fall back to other memcgs or using disk
-> > +        * swap if possible. Otherwise, an idle cgroup at its limit can be
-> > +        * randomly OOM killed from writeback.
-> > +        */
->
-> This comment could be a bit clearer by explicitly stating that only
-> non-reclaim paths can cause an OOM, but since that's already in the
-> changelog, it's fine.
+From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
 
-Hmm I think the key point here is to avoid "remote" OOM kills. Reclaim
-paths happen to avoid OOMs because of PF_MEMALLOC, but if they didn't,
-I think we'd still want to use __GFP_NORETRY to avoid them here.
-Otherwise, global reclaim can cause the same problem and cause an
-unexpected OOM kill in an idle cgroup. Right?
+[ Upstream commit 69b3b657087f9e85ac6c50c36561bf6165f15f1c ]
 
->
-> > +       folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL | __GFP_NORETRY | __GFP_NOWARN,
-> > +                                        BIT(0), NULL, mpol, NO_INTERLEAVE_INDEX);
-> >         put_swap_device(si);
-> >
-> >         /*
+bot_send_bad_status() and bot_send_status() run from endpoint completion
+callbacks - bot_send_bad_status() via usbg_data_write_cmpl()'s cleanup
+path, and both of them via bot_read_compl() after a BOT read.  Those
+callbacks are called with interrupts disabled and must not sleep, but both
+functions queue the status or drain request with GFP_KERNEL, which can.
+
+Queue with GFP_ATOMIC, like the other usb_ep_queue() calls reached from the
+same callbacks (bot_enqueue_sense_code() and bot_err_compl()).
+
+Fixes: c52661d60f63 ("usb-gadget: Initial merge of target module for UASP + BOT")
+Cc: stable <stable@kernel.org>
+Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+Link: https://patch.msgid.link/20261118124005.2428068-2-yhlee@isslab.korea.ac.kr
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/usb/gadget/function/f_tcm.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
+index c4520064877be..1e70582bed5a7 100644
+--- a/drivers/usb/gadget/function/f_tcm.c
++++ b/drivers/usb/gadget/function/f_tcm.c
+@@ -137,7 +137,7 @@ static void bot_send_bad_status(struct usbg_cmd *cmd)
+ 		req->complete = bot_err_compl;
+ 		req->context = cmd;
+ 		req->buf = fu->cmd.buf;
+-		usb_ep_queue(ep, req, GFP_KERNEL);
++		usb_ep_queue(ep, req, GFP_ATOMIC);
+ 	} else {
+ 		bot_enqueue_sense_code(fu, cmd);
+ 	}
+@@ -165,7 +165,7 @@ static int bot_send_status(struct usbg_cmd *cmd, bool moved_data)
+ 		csw->Status = US_BULK_STAT_OK;
+ 		fu->bot_status.req->context = cmd;
+ 
+-		ret = usb_ep_queue(fu->ep_in, fu->bot_status.req, GFP_KERNEL);
++		ret = usb_ep_queue(fu->ep_in, fu->bot_status.req, GFP_ATOMIC);
+ 		if (ret)
+ 			pr_err("%s(%d) ERR: %d\n", __func__, __LINE__, ret);
+ 	} else {
+-- 
+2.53.0
+
