@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941145;
-	b=PeMdpjSx5WOuKqaOciKmRqHu/1tBt2ebAZx7jag6C0E8F+tKu9G0IvDQftzGx1TKFMrH
-	 q/iwvK3MYww3gIafrjaS3WNqwddV8CyXK8ZQh4I9RZ9vvCIznkdKn0AvDaU2qUsK2SD0M
-	 ZUCCTu8wmATHzkv4eG/yWnCgBgVDmTANZiOQu6xkk8dh1+O8lN//1biE6p2BhBQrFGgd7
-	 lVB4Xk4iS8y9olaKQBzf25Wspxff/jqguag5lxYYCeYF4UZBDjrGHb1cpOpWKC3eKMCd0
-	 4Luvbksg3HwDMbQkIth3YtYxNjUcd3/scXLLdVIDBpunpNCeLjPFuHwsCtZtjw6l6HA==
+	t=1796941162;
+	b=wnEl2x+AneUjMEOO8pZPTK0rh7FDHqfsFxub7Q3pQgcO6JwDVqI27XP6GQLnHbu35oaf
+	 SriV6Ww1YzdpWs06A/4MLtXPXyiG7jSSPuKxkiX1tRO0wR8htRpO18N0JZJz+mIS54lQ2
+	 9QnE+6o/n142wv/FWQUeXW9vM92xVDmwYzWFn0Qt/EgMfSvxSs87q9ryEekSGrOzeTXfN
+	 kx+nviktq4azwYu7oK2jiWzftahZwS138YBow/tmnnKJkIGsUDXtU1NVQgG1pVXruYuad
+	 Ph3Jp9EEZnwTIqGkdvMPiCwJIViqCGr0ut9chGTqYIwd+jntu4JB/Hw6A/iOpsKogDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941162;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=BK+hgbEu8ElXsohVaHgiQEeMCbJ+u4iazyO9DYR5g10=;
-	b=vtu5RmozFT+kxX5srt2wpvgcTlayifpm79VK1Y0YG8BqlT4O+EN03/dii40xlVLmAhIB
-	 +0Oo1tJWQHnrNGwZ5QMQOXqtGHrYdBtiJSlfl7IPSsd/OuiyM7hAtaIz5kTE3Df8XyuF/
-	 2VNZGaumkcc0pIT8nbjIcddKDiOULY9PjgoJDXEpAHmQc1q5jML+3H1YkpkZoeuuevzM4
-	 vhENw4sFUo9jBIiqD+bkLgz+Mr2OBSl1eLwkEwb6efzWbcSKKsG04poptEzejbFpJpMr8
-	 WrEvxUB5Z1TSxBmptIU7fOfGULNNp57UyKVSs6LbjCU/bSjbcaFoNy7Hw091DdRQfww==
+	bh=izbOqab+hpjReOkdpo7vW6cociNLDEuWV7OsbgQSrdk=;
+	b=FfdA7rqBX0pBFp/ALPqJQRNjqtKl7VcJ9NqprUiyRlFK8tcGHmSa75xZEy9o45/2QJgL
+	 KcSZDSyMI+6gZNY5cVhO0rDvvpWZ3+ZHUKmmZPvjQehiPPYdvq/ny6kZdKyrWudgl7a8i
+	 y7uOgHvxXRM8sWiR8LgThKVpNqji+UjDOWrm8jshhoKOl/jIt15E2H7NPnjZID1OeOPuN
+	 7rQSS2xzFw+59wFIFDdiMWAqDC3mY7EIlB8HCsncMcXCAAC+ZhNbnMRHhptNDsxOScsI+
+	 4f2d2GBm1H3RtfLMNPnB2EGGtJzWmgq0kEN19IeXkXI5XY5ixbeMrcsy/JTedptNrrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Scc4HoEp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exs6IcF3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9DF606A325;
-	Thu, 10 Dec 2026 22:19:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7853606A31A;
+	Thu, 10 Dec 2026 22:19:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Scc4HoEp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 040181F00936;
-	Thu, 10 Dec 2026 22:18:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exs6IcF3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AC611F0092B;
+	Thu, 10 Dec 2026 22:19:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941144;
-	bh=BK+hgbEu8ElXsohVaHgiQEeMCbJ+u4iazyO9DYR5g10=;
+	s=k20260515; t=1796941162;
+	bh=izbOqab+hpjReOkdpo7vW6cociNLDEuWV7OsbgQSrdk=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Scc4HoEpzVR4AfZ/xuDqkY3XMDnqtLDVR2b8o/X9kVld6tGk5/YApREEVBnWfGr20
-	 /otnC0+mF780M01K8V8nPjiY2m6VtOLIp40FAZsTfjNSRahYrI8YydIxKpWJ5uRHbg
-	 18kZuDaDiJqvE0AWqV05iT+oETYDdolaTYbPct4E3Z+EkynoDQdCi/ZDisxcF5H6uC
-	 FPt9b40vVyB+kBuhoqQKPFiIGOj6s7MrjMh8k7lHeZlY7S9j7NsGeydH0a2l9bGpQy
-	 /AZi9gvhzYX3d4N35rKRt/CyERlbSVTliceCb4SHkCWt+x6SCKwg7BxC3Nxjg95893
-	 WO7XEhM6IxIfg==
-Message-ID: <36436080-51c6-4fa4-b8bf-1948edeb8086@kernel.org>
-Date: Thu, 10 Dec 2026 23:18:51 +0100
+	b=exs6IcF3fB0eC21Jj+4OIKOd+vkYa/cDEq9X7bjos0LdETfaT2d9QloFl3Ub2IcGy
+	 XBcfUzHm1VzdcWO2yihjsiu00YJKflihB/OFJ+Ticr5kOy2U4nrb+yaAucO6jZjcnH
+	 JLqY8TJJigJX3gc9ZVZkoZmbg2nJdYNqVptRXB4so8Z0mgT/tzHYA1YKQ3T2W3zwIk
+	 HjQiVJkW+8XJBqNu1sVnizxNy8cLEOOW/nrcbucI/QeHc7CoJVrdBOJ7/Kv5Yw0AgK
+	 Bq4P2/R8HuXj0U7YJJPmrlmFe+uz5lD2ASnZB/gAISH0grnLXNrlzVQY7mUliDuEZD
+	 z2N/5TzkVUFdA==
+Message-ID: <383886f2-540d-4920-b4f2-c03d74d57ec0@kernel.org>
+Date: Thu, 10 Dec 2026 23:19:13 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,15 +52,15 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 3/9] mptcp: start close timeout on initial sf shutdown
+Subject: Re: [PATCH net 6/9] mptcp: send the infinite map in a single segment
 Content-Language: fr
 To: netdev-bot+sashiko@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org,
  mptcp@lists.linux.dev, stable@vger.kernel.org
-References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-3-60e7d20d3bb6@kernel.org>
- <179690876447.3148.12867329067626167338@kernel.org>
+References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-6-60e7d20d3bb6@kernel.org>
+ <179690876711.3148.7396720927289144879@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -106,32 +106,26 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179690876447.3148.12867329067626167338@kernel.org>
+In-Reply-To: <179690876711.3148.7396720927289144879@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hello,
+Hello
 
 On 10/12/2026 14:19, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Medium]
-> This branch always calls mptcp_start_tout_timer(), whatever the msk
-> state. Does that match what the existing check just above does once the
-> first subflow reaches TCP_CLOSE?
+> [Severity: High]
+> This cap only works if info->mss_now still reserves room for the DSS option,
+> which means the msk must not have fallen back yet. Is that guaranteed when
+> send_infinite_map is set?
 
 (...)
 
-> For a non-orphan msk that is not TCP_ESTABLISHED (CLOSE_WAIT, FIN_WAIT1/2,
-> LAST_ACK, CLOSING), or that is still in_accept_queue, the existing check
-> would move the msk to TCP_CLOSE and wake waiters right away. With this
-> patch, wouldn't such a socket instead stay open with blocked send() and
-> recv() for the full close_timeout (TCP_TIMEWAIT_LEN by default, or
-> net.mptcp.close_timeout), and then be torn down by the worker through
-> mptcp_do_fastclose()?
+> Before this patch the same state was reachable with a larger GSO skb. Since
+> this is the fix for that symptom, though, it seems worth covering here.
 
-Yes, but this is not a regression: before, the timeout was not started
-at all. I confirm that with an RM_ADDR for the ID 0 in FIN_WAIT2, it
-wakes waiters right away. This can be fixed in net-next, by processing
-the later close of the initial subflow (as suggested).
+OK but... as mentioned, this is a pre-existing issue. It is even fixed
+by "mptcp: keep room for infinite map after fallback", in the MPTCP
+tree, which will be sent later.
 
 Cheers,
 Matt
