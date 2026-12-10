@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942416;
-	b=UINsPOCzz0CIWQGxnTmKE5ANrJkfNssj6tT5fbdcJqNoZyDVP9NTTtA23k/pCm4/d/ep
-	 eaocSWog6Z1URC7xO3oPTqa5yZveYFDvgu5iNoQh+9F/YcCWN2hOL1Zg7+6TS4MSuB6yE
-	 Y8Z/h3zBgzfFecH1na/vYM4fDjWgoI4C6svzJNV40kK2/AeqWvnBYFE1TpaHNfx1lJkhn
-	 Mb3unxNHKqqzG96DcIpM0tmpxooPm4fMMz5BNEZQKgJAsTPJ4MjeTDDMJdH/qIYULq4NG
-	 cK/osBuL7TkARKh6CjLeMniSpDPYo1HRpesd1ieNuwsVMPbDYbjmHW0TrKmwS+KhyDg==
+	t=1796942417;
+	b=lP4oq4MNoeJeyWjyCFkjXMfm3jhRTm+WeLCmDD57hyBxeUesunX4kAAoidFtQ8iQCF7Q
+	 8c1X0QAbT42hhnqk3zY+jh42Tr7fFEEyVLVGtmSNQ4LWjvP1jct+VUUs4qosjl/AvVdM9
+	 yLnbxADgFQzSdWUo9P/DzaFpmntgSXDe/KPZ2jwYSXnGlhz8uSFF6G4Ch+VTGVb9vgR/f
+	 H8pT9k2fKYHQUYkYXpnJTswoEUoNjuM1Uer8j8C7f7vEquUpcNZqX3KQdxetrlZGm4mzZ
+	 BCOhyjz2SjvOl57kf/NlvTrtX5rl/WTkJ9bqIIYCSLx5RuHNtx2QGRROyekLixITbTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942417;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Y0fpS1Oxuz7bHk+kdOQaAUw4aaFoeh1yjPAImhU28L4=;
-	b=123zHA3q1SS5gv02x0qr+cqk5XzRl+a6xlGqXRhz88K9bg0O6/OfTy/6rmZcX5b9x0AH
-	 L2y8inDEaALkw9u54XKKF4f2CCCXMlyastc1GONrsjDRRC/TmE7jpbQL6wuXd62q8WW2S
-	 rT0IE/uUxVlESaQgdQVSzxJ3CbTRLlbK7MpZVLtLd0LhXSfcZQRfu9jsTv1a9dhgmYOMu
-	 MwzdToa8vusqp+RH8sVde4bf5POcS/DRDD2Hub2LAZ8r9skC3nbY90qz2O2OL4jGV9lhN
-	 k+PlhJg4oM4WOqoLYJAv4WST5OFdVqELx+FAwPkMkbk2165EahCP/WLcju4IR1NPIvw==
+	bh=WPYMCbBB5CNl+w6TKgk1unQ4CBE/b8quftF9aZKkVvA=;
+	b=vPkijuAY7AFm68DwPclVzF9UJbb2zmo0rXcM/yG5AJnRENbSYGhp+IxDI1mlZSnwaUEd
+	 dl3/KDB+bpUnWjzxaGqzKF7knv80XM55fuAKPfQwzHQWdqBXT+yIWMxFs//OOlNAvwreZ
+	 p6m24vkzD/GKHB/Hl3HpHhpjzUNUmUIUGI9nahAqgY0XQOEE1nVw+XRtBZdH1CPqnd/mp
+	 0zQL+IVVlacTFAyW/y1sEm/cDD/69VP6yn4opem3z1OzO6l8GoGtYHkNm/yse4stD20Sk
+	 Hm7DAW4VUXweNPq5apmDB8qFBFtcExAleXxixd7sq+R4WtneLWbz/9RVfNIdDqpOrQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=R3sNjoE8;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DrG+ShhW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E61FA606A31A;
-	Thu, 10 Dec 2026 22:40:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E066606A327;
+	Thu, 10 Dec 2026 22:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=R3sNjoE8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF54A1F00A04;
-	Thu, 10 Dec 2026 22:40:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DrG+ShhW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB03F1F0092B;
+	Thu, 10 Dec 2026 22:40:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942415;
-	bh=Y0fpS1Oxuz7bHk+kdOQaAUw4aaFoeh1yjPAImhU28L4=;
+	d=linux-foundation.org; s=korg; t=1796942417;
+	bh=WPYMCbBB5CNl+w6TKgk1unQ4CBE/b8quftF9aZKkVvA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=R3sNjoE8gQ5lcKuOOb7vzNgXp46X5pbqFn7d67OacEw65+GlXA8yGs35V6PwQPT9U
-	 OlXSrZqae85T0SOhbkaBFm6yq30yGlTgjSWkbi1rHT4o6M2h61GtNRTzMz/Um3lfsv
-	 WoBPlJBt1h8zK3k6hxKB8RSNIQ00wXfZUzPy437s=
-Date: Thu, 10 Dec 2026 14:40:15 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,osalvador@suse.de,
-	muchun.song@linux.dev,fvdl@google.com,david@kernel.org,azpijr@gmail.com,
-	zhengqi.arch@bytedance.com,akpm@linux-foundation.org
+	b=DrG+ShhWfYkc6eyvrnPuN6/t5UAbXP2IjcaSahG3v/A6P/P6KkuZk+XzBDRiu8Tgc
+	 7hN+t0TbGAuuvkXH5LESaZlQXIB0U0UJzq5pktKxv5iRZk68dBUvtqrGXorLEPFGpm
+	 AfSKnoKJWKAnLH7S5JvhrmjaVDC/avDvsxatjI9g=
+Date: Thu, 10 Dec 2026 14:40:16 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,shakeel.butt@linux.dev,
+	roman.gushchin@linux.dev,qi.zheng@linux.dev,kasong@tencent.com,
+	david@fromorbit.com,chris@chrisdown.name,azpijr@gmail.com,
+	songmuchun@bytedance.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261122065527.33123-1-qi.zheng@linux.dev>
-References: <20261122065527.33123-1-qi.zheng@linux.dev>
-Subject: [merged mm-stable] mm-hugetlb-allocate-larger-early-cma-pages-first.patch removed from -mm tree
-Message-Id: <20261210224015.AF54A1F00A04@smtp.kernel.org>
+In-Reply-To: <20261122031143.3639941-1-songmuchun@bytedance.com>
+References: <20261122031143.3639941-1-songmuchun@bytedance.com>
+Subject: [merged mm-stable] mm-list_lru-fix-potential-infinite-loop-on-xa-node-allocation-failure.patch removed from -mm tree
+Message-Id: <20261210224016.DB03F1F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,111 +57,88 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: hugetlb: allocate larger early CMA pages first
+     Subject: mm/list_lru: fix potential infinite loop on xa node allocation failure
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-allocate-larger-early-cma-pages-first.patch
+     mm-list_lru-fix-potential-infinite-loop-on-xa-node-allocation-failure.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Qi Zheng <zhengqi.arch@bytedance.com>
-Subject: mm: hugetlb: allocate larger early CMA pages first
-Date: Sun, 22 Nov 2026 14:55:26 +0800
+From: Muchun Song <songmuchun@bytedance.com>
+Subject: mm/list_lru: fix potential infinite loop on xa node allocation failure
+Date: Sun, 22 Nov 2026 11:11:43 +0800
 
-With hugetlb_cma_only=1, early HugeTLB CMA allocations follow hstate
-registration order, which can depend on the order of hugepagesz= and
-default_hugepagesz= parameters.  cma_reserve_early() advances early_pfn by
-the requested size without aligning the start of each allocation.
+__memcg_list_lru_alloc() populates missing list_lru_memcg entries
+top-down, from the farthest unpopulated ancestor down to @memcg.  When
+storing the entry for an ancestor (pos != memcg) needs a new xa_node,
+xas_store() sets XA_ERROR(-ENOMEM) and leaves @pos unpopulated.
 
-On arm64 with 4 KiB base pages, 32 MiB and 1 GiB pages share a CMA pool
-aligned to 1 GiB.  In a 2 GiB CMA range starting at 4 GiB, allocating a 32
-MiB page followed by a 1 GiB page places the latter at 4 GiB + 32 MiB,
-violating its required 1 GiB physical alignment.
+If the following xas_nomem() also fails to allocate, the inner loop exits
+with the error still set, but the outer loop ignores it and reruns on the
+same unpopulated ancestor: xas_set() then resets the state to XAS_RESTART
+and retries the store.
 
-Simply rounding early_pfn up before the 1 GiB allocation would leave a 992
-MiB gap and advance the cursor to 6 GiB.  cma_activate_area() marks the
-entire prefix below early_pfn as allocated and only frees pageblocks after
-it.  The gap would remain reserved with its bitmap bits set, and releasing
-the two HugeTLB folios would not reclaim it, permanently losing 992 MiB of
-usable CMA capacity.  An alignment-only fix would therefore also need to
-track and reclaim such gaps.
+A one-off failure is recovered on that retry, but as long as the
+allocation keeps failing, e.g.  under sustained memory pressure, the loop
+makes no progress and, with no schedule point, becomes an RCU stall / hard
+lockup when the caller holds mapping->i_pages.xa_lock with IRQs disabled.
 
-The same alignment issue can affect non-LPAR PowerPC64 hash MMU systems
-supporting 16 MiB and 16 GiB pages, with 64 KiB base pages and
-CONFIG_ARCH_FORCE_MAX_ORDER=7.  The 16 MiB size then has order 8 and is
-also gigantic, sharing the 16 GiB-aligned CMA pool.
+Stop the outer walk when xas_error() is set so the existing cleanup frees
+@mlru and the error is propagated to the caller.
 
-Allocate early CMA hstates in descending order.  Each range starts aligned
-to the largest supported size, so this preserves alignment for subsequent
-smaller allocations without creating gaps.
-
-Link: https://patch.msgid.link/20261122065527.33123-1-qi.zheng@linux.dev
-Fixes: d2d786714080 ("mm/hugetlb: enable bootmem allocation from CMA areas")
-Signed-off-by: Qi Zheng <zhengqi.arch@bytedance.com>
+Link: https://patch.msgid.link/20261122031143.3639941-1-songmuchun@bytedance.com
+Fixes: 28e98022b31e ("mm/list_lru: simplify reparenting and initial allocation")
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-21c1dba9-8d6f-4368-b38b-9a57cacb056f
+Acked-by: Qi Zheng <qi.zheng@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Frank van der Linden <fvdl@google.com>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Tested-by: Chris Down <chris@chrisdown.name>
+  Link: https://lore.kernel.org/awPVQ3aJxojMSEhb@chrisdown.name
+Cc: Dave Chinner <david@fromorbit.com>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |   29 ++++++++++++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+ mm/list_lru.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-allocate-larger-early-cma-pages-first
-+++ a/mm/hugetlb.c
-@@ -4669,8 +4669,25 @@ void __init hugetlb_bootmem_set_nodes(vo
- 		node_set(nid, hugetlb_bootmem_nodes);
- }
+--- a/mm/list_lru.c~mm-list_lru-fix-potential-infinite-loop-on-xa-node-allocation-failure
++++ a/mm/list_lru.c
+@@ -626,7 +626,7 @@ static int __memcg_list_lru_alloc(struct
+ 			}
+ 			xas_unlock_irqrestore(&xas, flags);
+ 		} while (xas_nomem(&xas, gfp));
+-	} while (pos != memcg && !css_is_dying(&pos->css));
++	} while (pos != memcg && !css_is_dying(&pos->css) && !xas_error(&xas));
  
-+/* Return the largest early-CMA hstate below the given order. */
-+static struct hstate *__init hugetlb_next_early_cma_hstate(unsigned int order)
-+{
-+	struct hstate *h, *next = NULL;
-+
-+	for_each_hstate(h) {
-+		if (!hugetlb_early_cma(h) || huge_page_order(h) >= order)
-+			continue;
-+
-+		if (!next || huge_page_order(h) > huge_page_order(next))
-+			next = h;
-+	}
-+
-+	return next;
-+}
-+
- void __init hugetlb_bootmem_alloc(void)
- {
-+	unsigned int order;
- 	struct hstate *h;
- 	int i;
- 
-@@ -4684,9 +4701,19 @@ void __init hugetlb_bootmem_alloc(void)
- 	for_each_hstate(h) {
- 		h->next_nid_to_alloc = first_online_node;
- 
--		if (hstate_is_gigantic(h))
-+		if (hstate_is_gigantic(h) && !hugetlb_early_cma(h))
- 			hugetlb_hstate_alloc_pages(h);
- 	}
-+
-+	/*
-+	 * CMA ranges are aligned to the largest supported size. Allocate larger
-+	 * sizes first to keep the early reservation cursor aligned without gaps.
-+	 */
-+	order = MAX_FOLIO_ORDER + 1;
-+	while ((h = hugetlb_next_early_cma_hstate(order))) {
-+		hugetlb_hstate_alloc_pages(h);
-+		order = huge_page_order(h);
-+	}
- }
- 
- /*
+ 	if (unlikely(mlru))
+ 		kfree(mlru);
 _
 
-Patches currently in -mm which might be from zhengqi.arch@bytedance.com are
+Patches currently in -mm which might be from songmuchun@bytedance.com are
 
+mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
+mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch
+mm-hugetlb_vmemmap-drop-the-redundant-hstate-argument.patch
+mm-hugetlb_vmemmap-open-code-free_vmemmap_page.patch
+mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
+mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
+mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
+mm-move-max_folio_vmemmap_align-to-mmzoneh.patch
+xen-grant-table-reject-compound-pages-in-xen_page_foreign.patch
+mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages.patch
+mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch
+mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
+mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
+mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
+mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
+powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
+powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
+powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
+powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
 
