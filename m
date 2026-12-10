@@ -1,74 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928048;
-	b=p3CT9buDxd4GGjUuxer/ZHIAX9CzKm6Bd6JzBTBW2RiIMA/2t6Cg7YTIhcwi/Tw57mi3
-	 DJt5ZCbDUUhKESCZNRbOgQdeUSugjITt1u4+aGx1d2typJM+eP0l1V0w1Xp/rrDMHoISK
-	 gOWi/A2u4ASAeD+3YBlevOPI326Cz/jmssM3wqZVt/zCO9hclsFN+8NIRf4tEt52Df1JG
-	 PyieKHUZYMN3LjJibvZRLibjxhGGBiBrgs1Uky2a5Zrqcvr78t2CXa29M0APkVJa/FMq+
-	 NJdOOHbyd7Il8p/Vauc6zHDNiDmSKxB8XD/SefkeO+vCmoiLsA9ybKPClCpgyBJCuCw==
+	t=1796928049;
+	b=dgdhdDQSWiHRGeLsTd79PUYU2gBOx++jACm/J8/I5d4rPTkFKdIMI2ob/IYwu/GyhUK7
+	 XGmQAzxZdVFF7A2U88urUxbe0ieR4qR2zoQcchf8HRrxeOPlaNkP6DCka9qhF069n9XEn
+	 cEU6go7Yvrz6jjUJevQ6tRO4NY094h7ICItK9JULXidd9Mk1p2n7qQxB6hf+gQxCfcR/e
+	 srIvl23E/TYchxtkmAH361+5efFUa0nmrNEsID7RCNZybnjpE0CZl0ayrYB9YL5SOgpJq
+	 y0tvlJvU8a5hFzvSzD7epiVmPVfZkrSbMKs9zcGrCgEyLR5RgIlzeD9O88Dp0QgaYcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928049;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fqgNK/R2Q+gr7OlWFqqVzgcYsR8LgWi+Vqwt69H85mY=;
-	b=lZLNGyAs4PuHHjAIvRaGO1H837vYZS9zycrK/P+2EeVX0ejBC1rinm8GDbtw2Sa2DljJ
-	 YBSvHlOVSSI7i0XW1VHNr1blL5zPzqNwEANCGFb6h70Z/MVqU8DhPMkQ6CplzLRTqrFbC
-	 QujyNFdMI571OSwasnRKrlw2updJ/KpZesV6mHRZnDIsgAqeM9gOV+PdGax/Xll1t8raQ
-	 nD9wUWopb9WsVdg9wrC1UrkOK8chYoP1O4QX+Mm8nWaj0RRxbsP7L2SPPnjqbnYlaMrX4
-	 nrbuVuEVbU6WrkLHG6LSMNAVYYQTyJQfa3DpR8OEZ2UnJuDuVV/nRSd6n6KQXK8DAJw==
+	bh=gkfhgPHQTnMs3KhixpUot3dCN1ythEXQZ25yQBrgdJg=;
+	b=fWrJCjp3dUQdc6wklkAxn1lZtgUGddJf5x2CkFWQkMNTZHNqHCWhPNLrGIQUF39jEpKW
+	 /8+nOegt9zG37By8klokgLfTsel8vlInS8UVsEkwDB+/YJQcDkFJpLlcLGIjhFBArUxdw
+	 Yl5bg9v+NEzV+Idw7HsEdw6NLjR/xHpFtlx2aaEAnKrgNL3s8vdo4OhadQUW1xdHtUDsb
+	 q+B89yjCuQKqZIK0FQvnNp+/QQwRmWGnt/GB5JKYSIToetg895UpFIEd4+Y6Sm70cc8YZ
+	 b2R6FLNL/AvdOXj+qtpX/vafVIHZu2LjfGEhcV297jBkSiihUjb8LngQau6L9uaKYuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFC7+mhf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwKTpXrt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70BBB606A682;
-	Thu, 10 Dec 2026 18:40:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D971606A695
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:40:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFC7+mhf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C18261F00A04;
-	Thu, 10 Dec 2026 18:40:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwKTpXrt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EF271F00A15;
+	Thu, 10 Dec 2026 18:40:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928048;
-	bh=fqgNK/R2Q+gr7OlWFqqVzgcYsR8LgWi+Vqwt69H85mY=;
+	s=k20260515; t=1796928049;
+	bh=gkfhgPHQTnMs3KhixpUot3dCN1ythEXQZ25yQBrgdJg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TFC7+mhffwhf0e1xWSKj/EESrZtVtj6b/C4PCb4aRK8GmLbTAj3pRYiXrWrGX55yQ
-	 3124Zij5u8FlDgEIAKHxvgVXy9KYZvX77e4xEzbPkQCiW2qMGxtfa4oGr9F745+pLW
-	 YyM+xVqF9C9GFHJ79S6yOkLpmujlQHQa9k3/dMMiPDkQZ9JrInDzSf8++0R4SUPrDw
-	 l7ct6vp9zP7nbtX56JEWAnKBB3CfqXI2IwN1FAzDPRBcUk97mVkWQ0e59HOKROcOTw
-	 LwPP58FGFX8Qevm3PSj+zzvWG1AnaFvns76F7BF6+Gnh34wecVHi5VanqiJNBPBuV+
-	 ohF5Mv2Ziu7Xg==
+	b=DwKTpXrtr0qhxL31UAAaz2eTTVzUguTKSA01Ih4FBLuz0eCSP56QErhgl9fH+4T8r
+	 a9l/cuTf/XbkxOlCYPrFJrAZK96U2rsOPfz77tFM2L+Jr+qEHcwd7G6uP1Owsz94SK
+	 tEmjvNj1UnciXBslIa8jPgLI/EmWnycDvOxGQQZcHpnDyXPqq8PcdFUDP2QuraqIuX
+	 wDdm3mHwoHHjP+4FOD8D1ge4AiARUnXh6lr7u6tDAhh9JeO6Aj0V4j/pHfvZJR8o6C
+	 u3nvsDgKciWwFd2PcuFbUY0gA59WvplSTdfJS8pEt8H5xDyiq9vCXqJwimOxUZBMOu
+	 8OlmN5I6cPmdw==
 From: Sasha Levin <sashal@kernel.org>
-To: Lee Jones <lee@kernel.org>
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	=?UTF-8?q?Filipe=20La=C3=ADns?= <lains@riseup.net>,
-	Bastien Nocera <hadess@hadess.net>,
-	Ping Cheng <ping.cheng@wacom.com>,
-	Jason Gerecke <jason.gerecke@wacom.com>,
-	Viresh Kumar <vireshk@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Alex Elder <elder@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Kwok Kin Ming <kenkinming2002@gmail.com>,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	greybus-dev@lists.linaro.org,
-	linux-staging@lists.linux.dev,
-	bpf@vger.kernel.org,
-	stable@vger.kernel.org,
-	Jiri Kosina <jkosina@suse.com>,
-	Peter Korsgaard <peter@korsgaard.com>
-Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
-Date: Thu, 10 Dec 2026 13:40:32 -0500
-Message-ID: <2026-12-10-1-daily-reply-0008@kernel.org>
+	Benjamin Robin <benjamin.robin@bootlin.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Xiang Mei <xmei5@asu.edu>,
+	"Miguel Gazquez (Schneider Electric)" <miguel.gazquez@bootlin.com>
+Subject: Re: [PATCH 6.12.y] netfilter: nf_tables: add hook transactions for device deletions
+Date: Thu, 10 Dec 2026 13:40:33 -0500
+Message-ID: <2026-12-10-1-daily-reply-0009@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <87tsklwiek.fsf@dell.be.48ers.dk>
-References: <87tsklwiek.fsf@dell.be.48ers.dk>
+In-Reply-To: <20261210-cve-2026-63858-v1-1-e8fbeb3bfefc@bootlin.com>
+References: <20261210-cve-2026-63858-v1-1-e8fbeb3bfefc@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,26 +64,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> hid-generic 0003:0600:01CA.002D: Event data for report 125 was too short (1023 vs 31)
->
-> On Debian 13 (v6.12.121) but NOT on Ubuntu 7.0.0-43 (which is 7.0.14
-> based).
->
-> Any ideas?
+> [ Adapted the commit for 6.12 (helpers not existing yet, ...) ]
 
-On 6.12, 6.6 and 6.1 the two HID fixes landed in the reverse order.
-The June backport of
-2c85c61d1332 ("HID: pass the buffer size to hid_report_raw_event")
-went in first and kept the memset() of short reports. Then the October
-backport of
-0a3fe972a7cb ("HID: core: Mitigate potential OOB by removing bogus memset()")
-(6.12.114, 6.6.160, 6.1.191) replaced that block with the hard -EINVAL
-reject again. So hid_report_raw_event() on those trees drops short
-reports that mainline, 7.3 and 6.18 still zero-pad, which is what you
-are seeing.
+On 6.12 the duplicate-device check in nft_register_flowtable_net_hooks()
+is still an open-coded loop over hook->ops.dev that doesn't skip hooks
+flagged NFT_HOOK_REMOVE. Upstream gets that through nft_hook_list_find()
+since
+2a67414a143e ("netfilter: nf_tables: Flowtable hook's pf value never varies"),
+which 6.12 doesn't have. With this patch, one transaction that deletes a
+device from a flowtable and adds it back fails with -EEXIST, which 6.12
+accepts today.
 
-Lee, Benjamin: could one of you send a fix-up for 6.12, 6.6 and 6.1
-that brings hid_report_raw_event() back in line with mainline?
+Could you send a v2 that skips removed hooks in that loop, or brings in
+that commit? Please also drop the "Signed-off-by: Sasha Levin" line
+copied from the 6.18 backport.
 
 -- 
 Thanks,
