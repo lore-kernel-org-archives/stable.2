@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926281;
-	b=WNnv+lick0AS+Vj/I5hvXUATVqtce/+5pn91Jq46vUVBnBIyHhLzWrBU/smK/6O8+T0D
-	 HNEfcS8nBiuEL6tPwbWxPG1Ko9D5WyEjG0YWuw9b6sLzJ2yh/SC0SF8c71zb8kExvSFYC
-	 ajoiLE2TnxaT2B0s+AX1tlbOWkV84P0AykERBuWBGp2kcaNgTHImDuVi5GRx/Sqf3kCky
-	 celP5Z0itUDVDUqK1qiAV1Xw8bAPn/qjIsjqH5dcgi4HOxzMTZ7dFaIzMpu84MKq19fPH
-	 awDivD7mMWBTaNoZxQgGAV7p5HTc78iacfJHoEqDCd3REwQt/KgUgnwAFrPXRPOo7qA==
+	t=1796926475;
+	b=oIP/Qh/t8gO8gVjiOoGAj0jAW9yt/GBs12XJxt17ZGKF38iwgd5yB/X/RxUeiz9r5IOO
+	 lhUOw28prhU+I+3a+1qhAO7w1dj5virLAOK//9AUWz0y8/hP3L+D0Z6qGybKzeie/+0b6
+	 KRlWhC1rPPxlxZSMgrMtcko2wB9B2tWbwwR/67szlT9LGM9+i5PXQh9Eg6CXTXKmlST06
+	 uko8xOl22sR68el1VPXOQzsm44hzkklcXjmaPUWDovGns0Wb+/gW1vY/4nQAQPuXURjRA
+	 6W1WB7r/W6KiF8+4BPP7j530G7PPA0nqJC5E1AuKJHC8q8O+cdsla7K+0J0srJS7n+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926281;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=iVbolK3bCJmlT29HVLY22642p2gqaD7+PHXVKOJYObY=;
-	b=z1rw2kUA+Xvr6FhY9aPnJUnbuvw2uZWxqP85Vx+EE8QKA0MKvicXGUR/+pzYIQqN3YUs
-	 0P4D6w/O7Lf0WferZqI4qqq9rRlrx/FSyBQF10kn9rygKMfpweGrhliieHeZTrEw0+9j6
-	 rkXQoVUCxez1HtkDE9eCOx/pUYjLvMzvOVAI1i97x8iBl0w6OYEwFRjRRd0ogPNGaq1Yq
-	 HN3mdTVSuIQT95XC8b+ljo3GCRkYKunh4EyKlgr4Q0XoVZPV0dNVyMHuZOJCOz36gcCin
-	 Tg2CythBNpbj6LrFnHf6kShQyxGJgmAHXlTGpqGCRymCXyuMu7EpwIMTvpekWOTKmQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926475;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=N3qHbbe34cxlObSOO+XMYu4g39gh4yxr2czXMYb19f4=;
+	b=liRms1XaXsKe/luYqaFQpTpO6YO7H5JQzArwU19WAwR7csa9hfRkzFLDEyKeFXdvRpmn
+	 FP0gak04LsZ13brfr6HRp9+KGlwRWO7zpho0v4JP9cyLUErBP4bS79s+RrFndUEVZPbBc
+	 GGXuppQU/BwjJHnARsZ6kO+8zkzNItbps85dAqt/q7EkJf9/vyLwOxXZtgwXOlX0GHnab
+	 CofpcPj3LEnwIVKAHqRO5H+adVe3deAM5XhzHTNnjpFVkwJhQmPvk3M4mmDuyMVVuhwyl
+	 Y1EgJqU86F5eICjhSD9ywJ1fpACPHUOJ07DLsP2PAWrBx0PIIQEcWACnw/3LjJ2mLpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IBiqibmR;
-	arc=none smtp.remote-ip=209.85.221.69
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVZ2jmPo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0626D606A6A1
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:11:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0626D606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58028606A339
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:14:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IBiqibmR
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4bcda4c853aso34922f8f.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:11:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796926277; x=1797531077; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iVbolK3bCJmlT29HVLY22642p2gqaD7+PHXVKOJYObY=;
-        b=IBiqibmRarO8QV+HGn0pkQiNp+OEcF1zk1OCxVP/83D4GCNcj3LJyj6p47gpkzBSpN
-         m9RWYiCo0pKVhgIjlaQGsuaBWsGmraeIguXSQL91jha2n+AfYE8QtdtxADfOKIMdEmFH
-         B85CahxuXMjgRFk6HqWpn3GZU47vmPNpODV4/LHwfhyAXC9SpwrjdkiboZ6eyQpfD68O
-         RgP/5pCBLNqjIIz2fHEv/lj1YfdWLHUVDpf0GRx/t13RxKjYUtCI4SYuXNiuk5mf+530
-         VGVrtEtdwFqP06xoUjPFccVUFTBRQXa7yZCt2g3Qvzoq05xmOhi9uwEc5P/0mBLuxgoD
-         JZAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796926277; x=1797531077;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iVbolK3bCJmlT29HVLY22642p2gqaD7+PHXVKOJYObY=;
-        b=KrOZ9yqYy5ek8VTjeH24S5UBjQi0VKfNpkn6durQ7lcKfrp24UvQXwN0FrF8EqXwHw
-         R/BiESUdSQ5+mAedv0VCo70cJhqJUKRODWQCXehVdJ//kJW9ED6y+N6FTPnTklNLG/8o
-         kENqAEc/6k9agG8h+EGbHNFHw0S9Tn2M/h4ckeV/qiJM7z8Tqxj65Nthwx9OiovHumOt
-         0XI+0IPwtP/qZ0g4eLzB54X33CjSzg+p9X9jbQD64GaNyl7tYXsYOIJ4l8fj1LZzwAVy
-         EqBvdaDYdRR6JzKHHZ4Q2vgxmJiUqnlBc2D9v4nj95swSGvaGAnhr8UmlLwtjLkOcBT7
-         N+Ew==
-X-Forwarded-Encrypted: i=1; AL+hErHOSsAbIo6mWLhduILPXe4PliDDkrU25fSibd1s6+aWpZkwZVU2T/k4CtzESmC2y7tNmHxGrZs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHARD1F1Hm+mWVpyg/3fYzmXsNQteh+bD1cwYmCCtSfr7mp3NzY
-	7Kf9LEWNsqRRT7h3EV3stXu0vK+1Ou6iH2eu2qiY0xQ+SwdIqzny0xcOEIjQb1bc0oaOGRSDIVo
-	GXw+eUtrI+TM+XNEj/MKtCQ==
-X-Received: from wrik5.prod.google.com ([2002:a5d:6d45:0:b0:4de:fe2:1cbc])
- (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6000:2c13:b0:48e:4300:c70e with SMTP id ffacd0b85a97d-4e33f9d117dmr46290f8f.46.1796926277019;
- Thu, 10 Dec 2026 10:11:17 -0800 (PST)
-Date: Thu, 10 Dec 2026 18:05:39 +0000
-In-Reply-To: <20261210180542.276431-1-vdonnefort@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVZ2jmPo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE18A1F00A07
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:14:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796926474;
+	bh=N3qHbbe34cxlObSOO+XMYu4g39gh4yxr2czXMYb19f4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=VVZ2jmPoilw+Ul0DlcG4mMqSvGNaB8mxRMKK3+3xShwa/OvGI+l4Hj1XPJ8PY9juv
+	 OmquwRtg5sxtzcqzoVKedmLQXtvPGDAXFlZ0ALR0a79RTgMHBSf+7r3T89Bwmr+ARi
+	 Jih4LEH94vLBgnsKXMZmOwPnratLx/feUAUVh0tn8rF5jUE4tmqkQZC4O+L4mTFCOX
+	 a1CAlMy0avedh8snykaNhJ+sdbomWX2Zcl8PxT9KDetu2y3++JpDxHG9MlKAf33Nw7
+	 YNPuJ8aSS9NORaAgKkswnN0A7PvgVFEuotTITTdiZrGt9LvIx1lbJ12p0PyfckwTn8
+	 7izfrIItqWV1A==
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so17749666b.2
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:14:34 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE/gmHgZuR0k/2gyBsIk6z2xyFN8Q7V3CTFOlkwXdSVEXMpHQjJ+AjtlxHhxbFPbMfmod8ajRY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2IfShmBSLhyzM4nJUlGErKRIEWqOJHg01CgxKjiRbZfZijGx4
+	G7xrjV6C7JaRJ83Si7+V4vJOc5JwCZxliho4V1eDNUXxFI8WO4fQJYb+B0yefFLjhGaRP+uZwk9
+	+85pwoTQAnAh2R7+d5LMedmlE0PGexKM=
+X-Received: by 2002:a17:906:7314:b0:c55:4874:e8ea with SMTP id
+ a640c23a62f3a-c55d119ba2cmr2058966b.46.1796926473856; Thu, 10 Dec 2026
+ 10:14:33 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,189 +58,52 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261210180542.276431-1-vdonnefort@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210180542.276431-2-vdonnefort@google.com>
-Subject: [PATCH v3 1/4] ring-buffer: Let the reader spin on head page update
-From: Vincent Donnefort <vdonnefort@google.com>
-To: rostedt@goodmis.org, mhiramat@kernel.org, 
-	linux-trace-kernel@vger.kernel.org
-Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com, 
-	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>, 
-	Breno Leitao <leitao@debian.org>, stable@vger.kernel.org
+MIME-Version: 1.0
+References: <20261209194716.661271-1-yosry@kernel.org> <CAEmasaULEpetxxiWCPJuvMHsRQ+4tvCaNLPRC-PKjF4NWMFz7w@mail.gmail.com>
+In-Reply-To: <CAEmasaULEpetxxiWCPJuvMHsRQ+4tvCaNLPRC-PKjF4NWMFz7w@mail.gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Thu, 10 Dec 2026 10:14:20 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zPq9fzQba_BOd7Pb0LFaoJPNaOzu5swkXC+phpU0SgEBg@mail.gmail.com>
+X-Gm-Features: Aa3M54r2DuGtZQrOW6qCnBSsNMmo4IQ68oG86gtfwOut0rRygsixshsGZFOCK0w
+Message-ID: <CAO9r8zPq9fzQba_BOd7Pb0LFaoJPNaOzu5swkXC+phpU0SgEBg@mail.gmail.com>
+Subject: Re: [PATCH] mm: zswap: avoid OOM kills during zswap writeback
+To: Alexandre Ghiti <alexghiti@meta.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Nhat Pham <nphamcs@gmail.com>, David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 
-When a writer hits the head page, it needs to move it. The update
-happens in two steps: first it swaps the HEAD link for UPDATE and then
-swaps the following from NORMAL to HEAD. However, if a stale
-cpu_buffer->head_page sits past the UPDATE link, rb_set_head_page() will
-find HEAD directly and allow swapping.
+> > diff --git a/mm/zswap.c b/mm/zswap.c
+> > index 811e240d71c8e..75635319314a9 100644
+> > --- a/mm/zswap.c
+> > +++ b/mm/zswap.c
+> > @@ -1094,8 +1094,14 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
+> >                 return -ENOENT;
+> >
+> >         mpol = get_task_policy(current);
+> > -       folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(0), NULL, mpol,
+> > -                                        NO_INTERLEAVE_INDEX);
+> > +
+> > +       /*
+> > +        * Avoid OOM kills, reclaim will fall back to other memcgs or using disk
+> > +        * swap if possible. Otherwise, an idle cgroup at its limit can be
+> > +        * randomly OOM killed from writeback.
+> > +        */
+>
+> This comment could be a bit clearer by explicitly stating that only
+> non-reclaim paths can cause an OOM, but since that's already in the
+> changelog, it's fine.
 
-This is where things get hairy. If an outer update is interrupted before
-setting HEAD, a nested writer finishes the update first. Another CPU
-running trace_pipe can swap that newly installed head page with its
-reader page. Now back to the outer writer. It resumes and tries to swap
-the following link from NORMAL to HEAD. It sees PAGE_MOVED which is
-fatal for the ring buffer.
+Hmm I think the key point here is to avoid "remote" OOM kills. Reclaim
+paths happen to avoid OOMs because of PF_MEMALLOC, but if they didn't,
+I think we'd still want to use __GFP_NORETRY to avoid them here.
+Otherwise, global reclaim can cause the same problem and cause an
+unexpected OOM kill in an idle cgroup. Right?
 
-To prevent the race, mark the newly moved head links with HEAD_UPDATE
-(HEAD | UPDATE) and only convert the final link to PAGE_HEAD when the
-outer writer exits rb_handle_head_page(). This effectively keeps the
-reader spinning.
-
-Fixes: 77ae365eca89 ("ring-buffer: make lockless")
-Reported-by: Breno Leitao <leitao@debian.org>
-Closes: https://lore.kernel.org/all/20261105-ring-buffer-head-moved-v2-1-05da40cebccc@debian.org/
-Cc: stable@vger.kernel.org
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
----
- kernel/trace/ring_buffer.c | 76 +++++++++++++++++++++++++++++---------
- 1 file changed, 58 insertions(+), 18 deletions(-)
-
-diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-index a5a0adc934fa..f2048267e2e8 100644
---- a/kernel/trace/ring_buffer.c
-+++ b/kernel/trace/ring_buffer.c
-@@ -1306,6 +1306,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_normalize_time_stamp);
- #define RB_PAGE_NORMAL		0UL
- #define RB_PAGE_HEAD		1UL
- #define RB_PAGE_UPDATE		2UL
-+#define RB_PAGE_HEAD_UPDATE	(RB_PAGE_HEAD | RB_PAGE_UPDATE)
- 
- 
- #define RB_FLAG_MASK		3UL
-@@ -1455,6 +1456,15 @@ static int rb_head_page_set_head(struct ring_buffer_per_cpu *cpu_buffer,
- 				old_flag, RB_PAGE_HEAD);
- }
- 
-+static int rb_head_page_set_head_update(struct ring_buffer_per_cpu *cpu_buffer,
-+					struct buffer_page *head,
-+					struct buffer_page *prev,
-+					int old_flag)
-+{
-+	return rb_head_page_set(cpu_buffer, head, prev,
-+				old_flag, RB_PAGE_HEAD_UPDATE);
-+}
-+
- static int rb_head_page_set_normal(struct ring_buffer_per_cpu *cpu_buffer,
- 				   struct buffer_page *head,
- 				   struct buffer_page *prev,
-@@ -3708,18 +3718,23 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
- 	type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
- 				       RB_PAGE_HEAD);
- 
-+	/* We have interrupted an update */
-+	if (type == RB_PAGE_HEAD_UPDATE)
-+		type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
-+					       RB_PAGE_HEAD_UPDATE);
-+
- 	/*
- 	 * type can be one of four:
--	 *  NORMAL - an interrupt already moved it for us
--	 *  HEAD   - we are the first to get here.
--	 *  UPDATE - we are the interrupt interrupting
--	 *           a current move.
--	 *  MOVED  - a reader on another CPU moved the next
--	 *           pointer to its reader page. Give up
--	 *           and try again.
-+	 *  NORMAL      - an interrupt already moved it for us
-+	 *  HEAD	- we are the first to get here.
-+	 *  UPDATE |    - we are the interrupt interrupting a current move
-+	 *  HEAD_UPDATE
-+	 *  MOVED	- a reader on another CPU moved the next pointer to its
-+	 *		  reader page. Give up and try again.
- 	 */
- 
- 	switch (type) {
-+	case RB_PAGE_HEAD_UPDATE:
- 	case RB_PAGE_HEAD:
- 		/*
- 		 * We changed the head to UPDATE, thus
-@@ -3782,8 +3797,8 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
- 	new_head = next_page;
- 	rb_inc_page(&new_head);
- 
--	ret = rb_head_page_set_head(cpu_buffer, new_head, next_page,
--				    RB_PAGE_NORMAL);
-+	ret = rb_head_page_set_head_update(cpu_buffer, new_head, next_page,
-+					   RB_PAGE_NORMAL);
- 
- 	/*
- 	 * Valid returns are:
-@@ -3794,7 +3809,7 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
- 	 *               the page forward again.
- 	 */
- 	switch (ret) {
--	case RB_PAGE_HEAD:
-+	case RB_PAGE_HEAD_UPDATE:
- 	case RB_PAGE_NORMAL:
- 		/* OK */
- 		break;
-@@ -3808,7 +3823,7 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
- 	 * set the head up, then more interrupts came in
- 	 * and moved it again. When we get back here,
- 	 * the page would have been set to NORMAL but we
--	 * just set it back to HEAD.
-+	 * just set it back to HEAD_UPDATE.
- 	 *
- 	 * How do you detect this? Well, if that happened
- 	 * the tail page would have moved.
-@@ -3825,15 +3840,11 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
- 		    buffer_tail_page != next_page)
- 			rb_head_page_set_normal(cpu_buffer, new_head,
- 						next_page,
--						RB_PAGE_HEAD);
-+						RB_PAGE_HEAD_UPDATE);
- 	}
- 
--	/*
--	 * If this was the outer most commit (the one that
--	 * changed the original pointer from HEAD to UPDATE),
--	 * then it is up to us to reset it to NORMAL.
--	 */
--	if (type == RB_PAGE_HEAD) {
-+	/* If this commit set the UPDATE link, reset it to NORMAL */
-+	if (type == RB_PAGE_HEAD || type == RB_PAGE_HEAD_UPDATE) {
- 		ret = rb_head_page_set_normal(cpu_buffer, next_page,
- 					      tail_page,
- 					      RB_PAGE_UPDATE);
-@@ -3842,6 +3853,35 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
- 			return -1;
- 	}
- 
-+	/*
-+	 * If this was the outer most commit, it can now reset HEAD_UPDATE back
-+	 * to HEAD, effectively releasing the reader.
-+	 */
-+	if (type == RB_PAGE_HEAD) {
-+		struct buffer_page *prev_page = next_page;
-+
-+		while (1) {
-+			/* Interrupts might have moved the head further */
-+			while (!rb_is_head_page(new_head, &prev_page->list)) {
-+				prev_page = new_head;
-+				rb_inc_page(&new_head);
-+				if (RB_WARN_ON(cpu_buffer, prev_page == next_page))
-+					return -1;
-+			}
-+
-+			/* Try to release the reader */
-+			ret = rb_head_page_set_head(cpu_buffer, new_head, prev_page,
-+						    RB_PAGE_HEAD_UPDATE);
-+			if (ret == RB_PAGE_HEAD_UPDATE)
-+				break;
-+			if (ret == RB_PAGE_NORMAL)
-+				continue;
-+
-+			RB_WARN_ON(cpu_buffer, 1);
-+			return -1;
-+		}
-+	}
-+
- 	return 0;
- }
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+>
+> > +       folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL | __GFP_NORETRY | __GFP_NOWARN,
+> > +                                        BIT(0), NULL, mpol, NO_INTERLEAVE_INDEX);
+> >         put_swap_device(si);
+> >
+> >         /*
