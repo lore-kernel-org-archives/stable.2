@@ -1,72 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899727;
-	b=kgiOMUa/RPPKaGKqBuQs3gnZeZGhISPfT3XQbIeq5a+EAsZf/oU0gtalAlAcrPDEV0Y8
-	 A5XVdID9SVVoADdWATNeHschyMasmIOT1Lyy1phLCTzLmFmwMpaIHKKPhaNQcJNzhUPBA
-	 CW2/JQ0nO1kKnn3sQ1HlbxIsZkC5eFVxNURCO0IKwgrkk3P31NAEXIRwMbyvX12ai2yCi
-	 8B2gA7m4ZqRP5L3Iy0d1aPTMD/JblBIQy8L9ck5dDxbiVreyWNQbPS7SNECe5nnhGl/4l
-	 2vwRSunpJItuMdhGoTZedV16y0S8vVpdSfv6DniVOTtxvuzEfwjsJu5n0kr9M3FY5rg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899727;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ftiHRfvhuuOJ+2EwrWFXtwoxEzV/zIq71JTesxDXL/w=;
-	b=OGrDCPhY2ZoSVV2erGliU/zbNbxXlUtjmW/P5nySCs3n7g9kNok3VOKjToSlDfLungoj
-	 Jr2ktTzH7FurOPvt61Qu1FoznXAdReGxwYHHlrgTFVIbDsGjI9ilgUeKfAb6u6hi1oFa7
-	 GxXYXFOh945IQwUybFQ0Js0VSBGESerimlZKhV3rMKnAlRr3xowFhmPq8HDC6xZCt7VWw
-	 6Y5D5bpUNfNRNFrBCUi80xruSRFiQVQUrBsAh0Nmts8xY4ZL3h5bqBaGrmpar0lXDUSLB
-	 wtmkyUnkwjZV14uGs2sXNejsRKdWajCBBsSfujAMQEe3gcrvmGctQ1XxhUn9y5iGGjw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=G0pkLEmj;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.139.77
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796899728;
+	b=pSyBy7NsYDyFBjAR/0t5n5/SDvJxaPZHUyp8VmZIR2gzy0sz5lkDitNvNlYNy/umP96S
+	 /P0ti7m6kyKVXw6a9wGcJgLnTltS4D5X0Nlo5EM/wD1oCOwvE06I7XOnCKijvwV09KzBn
+	 5fbbWEFU0kwn1zYlWO3dYGpGPbhI0zeT4fMoxn8e11Z8CxMnZy+LMImVNA3YiOqRgttwZ
+	 8GoZvMnd4YBjr4Z8NEBT/3zpoi1TTK1sLUJAXknipwMrD/6nvf3GpH8MSDmspjhbXyCQ3
+	 b0L6yAIPAgQRdIkrg5mNVw0VjxLRoWBQPCuJdPUVIKCPtZdUynXQv1sgWxGRkMqsGLw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899728;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Mm0TRWZoseubM5VK31Iycs1W1znK+uhkyhZQEocUviw=;
+	b=UmkPuvQ9Wvwg3aBu5MNBknSCOEmDOap6SjE8NHw2PHZk3LAi0hcnmsfSwtVvLl20qWxx
+	 DjZZh81PB927Nz7tGGHN9K6O71lpSupTETIEGB3e1SO32PQnX8TRqDtImmJRSnx2PgLGL
+	 WkVxaxx7dEM6zbSG4RAUvQVHNLcd1Ij+hzzHe0rueNeLsykPmF9oW8LUtosXyAS9MtOkc
+	 nkuqt2Rn6nSli5RzjsYzgOXX5Fnh+W2J8GCloEQddGmOaVtR0vLPERfbSoEd1W2aHsPM+
+	 VYdtKWfp3kuTBWGZr4TV1Zat8cMWgp2Uc1JDNugHo+n/vIlZ0dGnMZTaKed3uxIcVDQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=bhkKlfqD;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=Mhc+0ywe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.139.77
+Received: from mx0b-00128a01.pphosted.com (mx0b-00128a01.pphosted.com [148.163.139.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E63606A323;
-	Thu, 10 Dec 2026 10:48:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95E63606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14DDA606A32D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:48:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14DDA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=G0pkLEmj
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=ftiHRfvhuuOJ+2EwrWFXtwoxEzV/zIq71JTesxDXL/w=; b=G0pkLEmjeY+Lb3OJpNFYt81mLE
-	D+bfnPnl92aqv6EIw7k3S9G2a6mUOaReHoHZDKZJfIjXFwMcE8HH8CHQglx/D3Fn/XYsss6qfqGAp
-	kk9jtfcIpWI/BMER6akgM4GCyh2cHVjM8rp8zRvUcmY785KfMRV8xlIiE8XKGnRWR2aU526Iz3jv2
-	N+LZJmhV5A2NJZpqKn4RTJ8cQPw+c19yamnDW4QbXKt33lrS4rIlgCcBSLcxYzIWOYu1uhWYLQNQy
-	G8ndCE7ovvAyqNSmRMCSlJVNqjZQWAcrybfywVE/1mo6wf4mwhkPFftOkomsn+wxp8HZTOt0axyBx
-	OfYAm4/7RaGQ6BcTQ/n9SXWAbnaLD4q9xki/P7I8xeHiEuqF1rQS/JactKoCkqYn+9SssJShwrRlN
-	/QwJPActKadZwt6GOX2pOmvdMZv2IU7mMqZfRqtE2KWAOaYJwMDbIFWQfhGWZAfufJtb4xqJJDcQ4
-	AY0HFZWqV6/n0VzjU2cawpDr;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xbbhW-00000001qTr-2jAY;
-	Thu, 10 Dec 2026 10:48:40 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	stable@vger.kernel.org,
-	Aurelien Aptel <aaptel@nvidia.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 13/14] smb: client: let cifs_pick_channel() return the channel server with a reference
-Date: Thu, 10 Dec 2026 11:47:11 +0100
-Message-ID: <e10cc42d4ff44b223f0f3be77d67f0454c503fa2.1796897634.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796897634.git.metze@samba.org>
-References: <cover.1796897634.git.metze@samba.org>
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=bhkKlfqD;
+	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=Mhc+0ywe
+Received: from pps.filterd (m0516786.ppops.net [127.0.0.1])
+	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA8Xa433560423;
+	Thu, 10 Dec 2026 05:48:13 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	DKIM; bh=Mm0TRWZoseubM5VK31Iycs1W1znK+uhkyhZQEocUviw=; b=bhkKlfq
+	DQqjm9//Ar3TeW3ztjduMKuvxaUPxggQ5JMIDStO8i+MoWy+qeRIuGePJsdt9TJB
+	Ll0S4ykjsWglNrM9IDTcbMnWFwb19UIS42Pmi0XSsd8Q1ULnNluuWsl9Mepgd+TF
+	oRAa0kwv//SkmopY4TFffEGrEbrs5LZlVt5atZGmggn5J5Wg80d4tfjyFQtQfQTo
+	y+B5FUAmOqzqJlNNGFwZlL+lowILvrXABhB6//Vic4SuXOIgHqc5b/AUWpPa41eR
+	Xx6p6ajjqgMsRo50qMo5s28z/KLiIQbDg+o2TFfA2+cnfq4Bwkv57mYan5cHCn16
+	TfV64XjvXrl1GUg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=Mm0TR
+	WZoseubM5VK31Iycs1W1znK+uhkyhZQEocUviw=; b=Mhc+0ywe8g99jN15G9yRm
+	1tjPAGS0zEJODlVSZQrYBEs1fH73qOqciEFy0U0Ge0/sd+WIbvgOP47v5QgmfgJd
+	5rkwh4mdKRbrPBkswbJ2Edt7IDhmhCVDL6ygiBi0NP0112ayPeZntkofhLb5H0id
+	aQmdHtX0h4DK5btOOh+9SsAxFflgeCcEPqrNLEfOC+qOf6BRAQMM4gC/UWHc9vBM
+	f2BsB/EPI8unQCThuUSusGr85SEy1qe6U02OOwN6ypwQ338P32p3BxHD1jEGPib+
+	UK9kyxZKeZuMxfxvAxN2SmOXGD/RhE1jRbH0A9R6sCTxIBjfdq7+4WorAtV9jBiE
+	w==
+Received: from bl2pr02cu003.outbound.protection.outlook.com (mail-eastusazon11011040.outbound.protection.outlook.com [52.101.52.40])
+	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4jf3kp63wf-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 05:48:12 -0500 (EST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=O41UI9m6iXKpHwf54cZfwFcJMCAVKy6XcSnYw+V72RHENBQFH1no9CjIrtPaiNvdZUkDtrd5mhV0unclwnecY3u8IwaR12ZumdDOvCmD/zbF2YncLWuh1KbA1Ofw4NkThGxGgXLE7LoqfUoaRMP/7iab10deWL0aF3Xb3VfqrGgcVeU8gaAvqCA8Dux+md0x26h9RKs71xuXnRYwZTG1iIBB9OAp0f/olmAKsuj4mwCmIV/Xo8P52dZxcXlx/LqNX5Jrr3opdZpeFyUFvwyrBab0uMCRjz49kJ2tcmC+7YJAx+NsQE+/bUVTaE+eHSFO9lxNM+j5URvRlJ5NuNOUAg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Mm0TRWZoseubM5VK31Iycs1W1znK+uhkyhZQEocUviw=;
+ b=liRTCx+ZLycGkenVW3Orj7oQHchmk/pXhIeouxmQbMdWyn6ZyTsE2mdFf+gWnhunit8zDNBVeN9Er5I3GB57chfhs9zEQaqFB81K8BzYQJxnXF6sb93297KMh8Ep9+TnR3nuzY8Fy1nnBDFk3e50FBttp6bVap9OJj8ibkRg6odgbcQcQmxqsGS09/Ek0WM3I5mM5/CH5A+0fyU0OBb4r5MFpLfVroYn/d2t0qJiDW5yXyWGpEph+5pEzearKNMv0JOsq3NgUXKsOhp42WjYZ1Hk6MW8sKIMNCCVmu4MJv9mxhCZD16lzxbGcJyGbb/8NJZ7RHcbXzQbybqv3HqBbQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=analog.com; dmarc=pass action=none header.from=analog.com;
+ dkim=pass header.d=analog.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=analog.com;
+Received: from SJ0PR03MB5469.namprd03.prod.outlook.com (2603:10b6:a03:28a::17)
+ by SA2PR03MB5914.namprd03.prod.outlook.com (2603:10b6:806:113::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
+ 2026 10:48:08 +0000
+Received: from SJ0PR03MB5469.namprd03.prod.outlook.com
+ ([fe80::2a19:76b2:e731:8c5a]) by SJ0PR03MB5469.namprd03.prod.outlook.com
+ ([fe80::2a19:76b2:e731:8c5a%5]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 10:48:08 +0000
+Date: Thu, 10 Dec 2026 10:47:54 +0000
+From: =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>
+To: Paul Cercueil <paul.cercueil@bootlin.com>
+Cc: Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>,
+        Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+        Miquel Raynal <miquel.raynal@bootlin.com>,
+        Richard Weinberger <richard@nod.at>,
+        Vignesh Raghavendra <vigneshr@ti.com>, linux-mtd@lists.infradead.org,
+        Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+        gregory.clement@bootlin.com, maxime.chevallier@bootlin.com,
+        thomas.richard@bootlin.com, Cheng Ming Lin <linchengming884@gmail.com>,
+        stable@vger.kernel.org
+Subject: Re: [PATCH v3] mtd: spi-nor: Ignore octal PP bits on < JESD216C
+Message-ID: <20261210104754.e6245bdeb88fc721@analog.com>
+In-Reply-To: <20261210102250.53510-1-paul.cercueil@bootlin.com>
+References: <20261210102250.53510-1-paul.cercueil@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MR1P264CA0043.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:501:3e::10) To SJ0PR03MB5469.namprd03.prod.outlook.com
+ (2603:10b6:a03:28a::17)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,722 +129,167 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ0PR03MB5469:EE_|SA2PR03MB5914:EE_
+X-MS-Office365-Filtering-Correlation-Id: 502577a9-bdf6-4e61-9e3a-08df56ab13de
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|7416014|376014|366016|23010399003|11063799006|56012099006|18002099003|3023799007|22082099003|261022105027099003|261026140227099003|261028144727099003|261021121427099003|10067099003|261009223027099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	jbcaUP+Z8Mn7ouuYGrD6uB5alSKKiLlJFkGN8VBrvaKHIpIvd6XydVpE78WI6z45SZPvHPmJTxiu6piFumnY2/FxxUqWKYrdA9TPo0HPu/thH4q4B8oBDTUNiPn+g/uqkggzP4oWlFSywoW6GZZi2MqXvDxLWz70qBsIoZ7HPREBW4eFbnzT3uPLdNjFii50pcbVzHO52E78c98priKQo2ZU97f9VAOAK1zbhRasMOlB2CdP98u6FZNXvCIKX0ySe9EvZeeg8fQoPzRkH577a9ryQCnqPQjwB69AHDBR1DFzhZ0qMYsRzQsgOX/VxmLIuWP6/7dckmsg1p9Z2A8R7oCtHBhlt9n+1WB8OpBSG1hj7icxaVdea97bF9GzmKoCEfBxHpRZ67JJpnqbtYeQYKGIhD41wNcG4QvyL2YJMX2JwJnUNvqS7tNgKoY5iFFcL/p75/s+q3rSDfR7xOFnWCk42wsjZet2uKv7j5q1yXBWZJmJWmL5T4wyH/H6MSRyOChGoXXpmdC6TyO62y0XcMVGWsk5AI3h2WC0LdsIVp4cWWeafnf8tlR+ij+8tdZf2UouTG5vmRpGq20OtlnGB/va6rN+t/qpiTMeMM1RG1Wce9CmBqvdqAFkE6OATjwQ4ZQmfd45n2i29Xniv2LRtrLYTWfWrbB7LaljFCefKEg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5469.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(366016)(23010399003)(11063799006)(56012099006)(18002099003)(3023799007)(22082099003)(261022105027099003)(261026140227099003)(261028144727099003)(261021121427099003)(10067099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cmxJZENPYTZENmNQbjRraDhBL2xjbUVJUWlSU3hDT0I1TmhJcEJONUJQZVc4?=
+ =?utf-8?B?ODQ1WEoxODFvdVNnS2lJRFFTODRNRDJXQ0NrNU9zUVgrakVjc0daemVhSVVZ?=
+ =?utf-8?B?U0wwMG1MTFNxN04rbHlRY1BHazYvaVMvTU9OZmR5dzFRQ3diVzZPbVNpUFN4?=
+ =?utf-8?B?UlhvQ3lhMkhKR2c1VlA2N2krUUdMK1FwcWpxVzZRSHYwL1UyV0NXNStKRmF3?=
+ =?utf-8?B?dGwvRW1UMU4rYjhRdE5jeG1tVkQvbDR4RTh1ZWVoV25Ick1HcmVpTW1iNlpo?=
+ =?utf-8?B?bGhleG9VN3RnTnJ1SnNpMmdjOG9UeUpPdXlZaEVyYitHYjBPWFhMNUd6aGJ6?=
+ =?utf-8?B?cTFXSFY1VEs4MExROEF4d1orRFBiZHdXVVpWaWNIWnZBV25ySVNhd2paQ3Y2?=
+ =?utf-8?B?Z0N2cGZPeEFad1VnL1BTQXpiendNQWUyVmdqdUhRQU83aXcwcEI5WW91eVBG?=
+ =?utf-8?B?eGJUQ3N4MWdJR0g3RTFWTkwzZVJMcElWZGg0aG9tYUt6NTFFdmtLeU1uaHV1?=
+ =?utf-8?B?T2cycTN4WXNkUFNzYmZqV0JXQmRXTVFzYk1CVnRETnVoRC9xVGpFMEZadVhU?=
+ =?utf-8?B?RWRVanNMbjB4Z0ZGNWJBZ2FrZUVQVkFmeU54WjRHOGZxK2I1ckMyeUhISnJ2?=
+ =?utf-8?B?MVplVEoxVjR0RUZ3S2ZscDNMd3ZDZ0RWSThaVVNPaGtldUdEdHg2NThLNGdo?=
+ =?utf-8?B?TGt3cjlHVWtZWWJVZVczU0tZWHhrb0FkUTBaWXpiNTJpc2I3UjJNQ3A0TmFC?=
+ =?utf-8?B?WjhEVkxIajFvYmpmSXVnV29FUVV1dlJCZmorekRhWmtINTJ0WmU2blhNRUtF?=
+ =?utf-8?B?bm1hcXYrYlliV3ZUZ1Q5WlQxL3NERjV5NVZMd1pyV2RzSUxPYnVqbmQ5UnQ0?=
+ =?utf-8?B?eGxKSHZTUElWeVVKTmxpYWVlVmlIM08vYm1lNVJtakN6a0F6MForV2N0YWZX?=
+ =?utf-8?B?KzFMekRweW1CQnVWT1NoNEpIOUNLQlRBb2xzUTNRUHhuRHlDa1N4Tnkwc1ZG?=
+ =?utf-8?B?QVFIU3hKd1M4V0RHcG00NStyU2J0TlJ1MmxZcXNjZEVsZUNvRm9tenk2ejU4?=
+ =?utf-8?B?WG5LLzlSWk00STl6ODBVREZGZzNaNy9DTmFmTzR4K3czQm5Wd2xaVlVRcUNm?=
+ =?utf-8?B?NGNXNHc0MlNpQWhha2FIS2dJWVZHSHd5QmxMd2piOGRpVDdHS1QvT2xJOFhk?=
+ =?utf-8?B?eXBVcGp1dE9ONGUzSTU0cnNUQUV3WHRzNnI3bDVMZjI3V2VCSEk5TjNoQ2VQ?=
+ =?utf-8?B?TDM4MkU2UEhWTWU4WmpjUDR4YzB4SUdsY0dFdlVKdHBEVnlVWVZoNHNFdkQw?=
+ =?utf-8?B?RUt6TkhVeUhwSVJJenBtVHBXa3dwOE8vSGlPVlZDS1JvWlRNMDRjd0pIVkdi?=
+ =?utf-8?B?em51dUNtTytsSmVEcFBLUWxEbmprTVRrNnl4bnJqbmhYRDhRcHg2RG1yempj?=
+ =?utf-8?B?UE1OY1hsYTRyRUNFTkFZQ2x4VnNrMDQ0cHVDVFNJdVZXS0ljMXN1cW9vVExH?=
+ =?utf-8?B?Q2wxMUw1dzVlZVZlWVdTVmxtSlNPamZUVGFmaGNtZzEzUUU3ZG0vQzlMWlZV?=
+ =?utf-8?B?VWRyaEVGMy9iT1BIOU5nOHZiKytRWGNWMGp1dEtXQ0l2ZEZCYXcyU3QydTY3?=
+ =?utf-8?B?bHNxSG5Jd2NYZ1Z3QWtnc3o2MDVTb1UyaVY3eUlQejUvNGxsdXQzbjRtSm16?=
+ =?utf-8?B?a1FaOXBxTlBlZ1Z5OWo4bDJHcFV5RHpHcnMrTEViVXBXVm16VFhmbDZYZU5F?=
+ =?utf-8?B?djdDa3VBMjhyWGN0SGxnQVQ3aUMwQjJtWUtSM3RzUzh2aFVkZHFFYjRmZy9X?=
+ =?utf-8?B?b3c4VEQvZlVqeXYvSGo1a1VBcVF1WkdvOUI2dWwxNnBlZTNpNVlvZWNEWENW?=
+ =?utf-8?B?YldwQ2xwYzluemliQzNCQVhsdEw4eEduaENvQ01ubGNYeHFoVitiWm8xMHdI?=
+ =?utf-8?B?SzUvM0dWMUpQZUVmOE56V2k1SWhsTjBKRU1IRys4UEl4emdUdFlLM21kWHRN?=
+ =?utf-8?B?U3NMcU9iSWFBZmVRRjhIRllwbS8zN1hsL01FKzVGRDlySXpudUpJSnV2MzRo?=
+ =?utf-8?B?aVhEK0d0SXEyS3d1WkJBVnhra0R3cjQxdG04b1dNM0hYSTU1WkZTMEJISk1s?=
+ =?utf-8?B?YnVTd1NCVGNFUVhGbFB4RUJLZHJLRzJOYjlSMElGS3VEVUxaeXNnaDI0U1Zv?=
+ =?utf-8?B?VG11bGlzNkVXb3cwYVBsRzRFOFRFU0piK25WV2twdnFKWm91b01qc3NibE5z?=
+ =?utf-8?B?S0ZoNXJ2Vm5mMkFYd1lzbWIvU2NEMzhIR1d4SHorYUhUVGVzYkxHK0M2NEpx?=
+ =?utf-8?B?RC84K3lvUjJHeGYrTWY0bUc1YjQ2NlVHTDg3QkkwWXhNbW92aXViZz09?=
+X-Exchange-RoutingPolicyChecked:
+	YsGMYgKsbSKfIWDyxCguFL3Wz9VuXoUnrYCqPeIwWwOq9+JQ9Ukc2A0EXor7jYUrXwsEiBJmegpW6LrirHyn+8TT09g8Ks637uDB47qtCsGbIAw/4SZexWfVj3CUm7VQbRgYnbrWX9ofpIAswVmulH+sQ0avqMXEmQQlvSFxE/HiaKCfxPdM/KaqkzCy3/0i0mkT//PKPAl4gzEqRd6u65YYL8gMzmSdm0LXeVf4sGgNYwWxw9zkTtsk5p51WVF1pkYmK0Ceu3gOVm07226YqGC8SHTPhF2W55mJtmOinUrX+YEg7tj6eAqyBYgYZW/gj+MFwkCu+VX2TzX59qeV/Q==
+X-OriginatorOrg: analog.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 502577a9-bdf6-4e61-9e3a-08df56ab13de
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5469.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 10:48:08.5970
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: eaa689b4-8f87-40e0-9c6f-7228de4d754a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ttK06QrrhulnkxxR9parwlNlpJ1rldHrkI1rtpzIecqAhbPAYXPNUwT5PFgsZMJ4CeejY2m8ly7kPJpZBlswhQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA2PR03MB5914
+X-Authority-Analysis: v=2.4 cv=VJBIDNPX c=1 sm=1 tr=0 ts=6b1a836c cx=c_pps
+ a=u7dnV0yUwpVRNDUrCOcuvQ==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22 a=ZQxX5BWu6Z8IJBb2zLX7:22
+ a=VwQbUJbxAAAA:8 a=P-IC7800AAAA:8 a=gAnH3GRIAAAA:8 a=EDTkbybkvP5e5gDVhCoA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=d3PnA9EDa4IxuAV0gXij:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0MiBTYWx0ZWRfX19CWsI36wADg
+ jgFhOh5b/hy/Zo0fhOJyC3TGxDBCWOY0XjqcejruUK4nZy/LBWneV/radDdSESVjCdD741ynzkj
+ R+AAZhGJnKdfxT0nTOL/LMUBrI0eRXCcj2gGaeUZCVRj2lqqR/W+
+X-Proofpoint-GUID: 1hwRTdgRcn5xp6V5uczegF_TlnbpQwxX
+X-Proofpoint-ORIG-GUID: 1hwRTdgRcn5xp6V5uczegF_TlnbpQwxX
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0MiBTYWx0ZWRfX6Q7YWVxy0PqU
+ F0VP07xJRRWtD+LI2qHhZT+ROM03pLCnZ6k9c6xCdzqsZUgz/4QzaV3o95ARYRF3lFkbbV5yTTz
+ AuS5puNvrpoLx9StFJKG8dLeqcOGoutx9fHY65E6s2JptBbiEWSguVl3eHqL39qOYU47iEJHf5E
+ 7LD5+i7/+n+9SyxvHRY4LeQmaUeRnWq46lODVQ8qdKi5ZfDigXNvIpUX9VbKJ8kruJO/654dykD
+ o4aqFZtHYkKGNwCcKBTWmgWAbl8yStlc5+An7R73HOxXOEXZIFW5FOPb9Vc040NgHcDEvlJJeH7
+ NvEea4m/Kca3XDwpRt+fFdcst+IaR5ZPg1lUkrSti83Ydp44HxIZXRuOTqV7USlmLivHcIZM+J4
+ 7QbLExUSVKObxZKB7wCtjFqDDa9qz+Xq1s3A6QN6TvNIZevJaDqzBg2UWhR7UjbFsnYLhj1iXrX
+ ysKX1+BtY/wZuLpzdcA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 clxscore=1011 spamscore=0 lowpriorityscore=0 malwarescore=0
+ priorityscore=1501 bulkscore=0 impostorscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100042
 
-cifs_pick_channel() returns the server of a channel without a
-reference, only protected by the srv_count the session holds for the
-channel. The callers keep using it, e.g. across the back-off before a
-replay or a wait for the reconnect, and the netfs read and write
-subrequests keep it in rdata->server and wdata->server. When the
-channel is removed meanwhile, e.g. if the server doesn't support
-multichannel anymore after a reconnect, the server struct can be freed
-while it's still used.
+On Thu, 10 Dec 2026 11:22:50 +0100, Paul Cercueil wrote:
+> Octal page program support was added in JESD216C. Before that, the bits
+> were marked as reserved. Some chips like the Winbond W25Q256JW have some
+> of these bits set, which caused octal PP support to be incorrectly
+> detected.
+>
+> Fixes: 68d7115d77a8 ("mtd: spi-nor: sfdp: get the 1-1-8 and 1-8-8 page programs from 4BAIT")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+> ---
 
-Take a reference in cifs_pick_channel() under ses->chan_lock, which
-also protects the removal of a channel, and drop it when the server
-isn't used anymore:
+Reviewed-by: Nuno Sá <nuno.sa@analog.com>
 
-  - The callers with a local server variable use the new
-    __free(cifs_put_channel) cleanup, and cifs_repick_channel() at the
-    start of each replay pass, which drops the reference of the
-    previous pass.
-
-  - The netfs subrequests use cifs_repick_channel() in
-    cifs_prepare_read() and cifs_prepare_write(), which are called
-    again for a retry, and cifs_free_subrequest() drops the reference.
-
-  - SMB2_read() and SMB2_write() only pick a channel if the caller
-    didn't set io_parms->server, they hold that reference for the
-    call and reset io_parms->server afterwards.
-
-This is also a prerequisite for "smb: client: use
-cifs_server_wait_for_exit_ms() for the replay back-off", so it carries
-the Fixes tag of that patch as well.
-
-Fixes: 5f68ea4aa98b ("cifs: multichannel: move channel selection in function")
-Fixes: 4f1fffa23769 ("cifs: commands that are retried should have replay flag set")
-Cc: stable@vger.kernel.org
-Cc: Aurelien Aptel <aaptel@nvidia.com>
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
----
- fs/smb/client/cached_dir.c |   4 +-
- fs/smb/client/cifsproto.h  |  20 +++++++
- fs/smb/client/file.c       |  26 +++++---
- fs/smb/client/link.c       |   4 +-
- fs/smb/client/smb2inode.c  |  11 ++--
- fs/smb/client/smb2ops.c    |  16 ++---
- fs/smb/client/smb2pdu.c    | 119 ++++++++++++++++++++++++-------------
- fs/smb/client/transport.c  |  10 +++-
- 8 files changed, 142 insertions(+), 68 deletions(-)
-
-diff --git a/fs/smb/client/cached_dir.c b/fs/smb/client/cached_dir.c
-index 50217f47a0ed..5e0e33d28815 100644
---- a/fs/smb/client/cached_dir.c
-+++ b/fs/smb/client/cached_dir.c
-@@ -138,7 +138,7 @@ int open_cached_dir(unsigned int xid, struct cifs_tcon *tcon,
- 		    bool lookup_only, struct cached_fid **ret_cfid)
- {
- 	struct cifs_ses *ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	struct cifs_open_parms oparms;
- 	struct smb2_create_rsp *o_rsp = NULL;
- 	struct smb2_query_info_rsp *qi_rsp = NULL;
-@@ -174,7 +174,7 @@ int open_cached_dir(unsigned int xid, struct cifs_tcon *tcon,
- 	/* reinitialize for possible replay */
- 	flags = 0;
- 	oplock = SMB2_OPLOCK_LEVEL_II;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	if (!server->ops->new_lease_key)
- 		return smb_EIO(smb_eio_trace_no_lease_key);
-diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
-index c9ae85422f10..35276c1c2772 100644
---- a/fs/smb/client/cifsproto.h
-+++ b/fs/smb/client/cifsproto.h
-@@ -7,6 +7,7 @@
-  */
- #ifndef _CIFSPROTO_H
- #define _CIFSPROTO_H
-+#include <linux/cleanup.h>
- #include <linux/nls.h>
- #include <linux/ctype.h>
- #include "cifsglob.h"
-@@ -281,6 +282,25 @@ struct TCP_Server_Info *cifs_get_tcp_session(struct smb3_fs_context *ctx,
- void cifs_put_tcp_session(struct TCP_Server_Info *server, int from_reconnect);
- void cifs_tcp_server_get(struct TCP_Server_Info *server);
- void cifs_tcp_server_put(struct TCP_Server_Info *server);
-+
-+/* drop the reference of a server cifs_pick_channel() returned */
-+static inline void cifs_put_channel(struct TCP_Server_Info *server)
-+{
-+	if (server)
-+		cifs_tcp_server_put(server);
-+}
-+DEFINE_FREE(cifs_put_channel, struct TCP_Server_Info *, cifs_put_channel(_T))
-+
-+/*
-+ * Drop the reference of the channel server picked before, e.g. by the
-+ * previous pass of a replay loop, and pick one again.
-+ */
-+static inline void cifs_repick_channel(struct TCP_Server_Info **server,
-+				       struct cifs_ses *ses)
-+{
-+	cifs_put_channel(*server);
-+	*server = cifs_pick_channel(ses);
-+}
- void cifs_put_tcon(struct cifs_tcon *tcon, enum smb3_tcon_ref_trace trace);
- 
- void cifs_release_automount_timer(void);
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index e7ed1ad58f37..91ed012b4972 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -316,8 +316,9 @@ static void cifs_prepare_write(struct netfs_io_subrequest *subreq)
- 		wdata->have_xid = true;
- 	}
- 
--	server = cifs_pick_channel(tlink_tcon(open_file->tlink)->ses);
--	wdata->server = server;
-+	/* the reference of the channel is dropped by cifs_free_subrequest() */
-+	cifs_repick_channel(&wdata->server, tlink_tcon(open_file->tlink)->ses);
-+	server = wdata->server;
- 	wdata->deferred = false;
- 
- 	if (reprepared) {
-@@ -575,8 +576,9 @@ static int cifs_prepare_read(struct netfs_io_subrequest *subreq)
- 		rdata->have_xid = true;
- 	}
- 
--	server = cifs_pick_channel(tlink_tcon(req->cfile->tlink)->ses);
--	rdata->server = server;
-+	/* the reference of the channel is dropped by cifs_free_subrequest() */
-+	cifs_repick_channel(&rdata->server, tlink_tcon(req->cfile->tlink)->ses);
-+	server = rdata->server;
- 
- 	if (cifs_io_aborted(rdata) ||
- 	    (reprepared && cifs_io_stopped(rdata)))
-@@ -794,6 +796,10 @@ static void cifs_free_subrequest(struct netfs_io_subrequest *subreq)
- 
- 	if (rdata->have_xid)
- 		free_xid(rdata->xid);
-+
-+	/* from cifs_pick_channel() in cifs_prepare_read/write() */
-+	cifs_put_channel(rdata->server);
-+	rdata->server = NULL;
- }
- 
- const struct netfs_request_ops cifs_req_ops = {
-@@ -1721,12 +1727,14 @@ cifs_relock_file(struct cifsFileInfo *cfile)
- 
- static bool reopen_aborted(struct cifs_tcon *tcon, int aborts)
- {
--	struct TCP_Server_Info *server;
-+	if (atomic_read(&tcon->umount_aborts) != aborts) {
-+		struct TCP_Server_Info *server __free(cifs_put_channel) =
-+			cifs_pick_channel(tcon->ses);
- 
--	if (atomic_read(&tcon->umount_aborts) == aborts)
--		return false;
--	server = cifs_pick_channel(tcon->ses);
--	return server && READ_ONCE(server->tcpStatus) == CifsNeedReconnect;
-+		return server && READ_ONCE(server->tcpStatus) == CifsNeedReconnect;
-+	}
-+
-+	return false;
- }
- 
- static int
-diff --git a/fs/smb/client/link.c b/fs/smb/client/link.c
-index e865aeea8dbb..133b9e1bebe8 100644
---- a/fs/smb/client/link.c
-+++ b/fs/smb/client/link.c
-@@ -319,7 +319,7 @@ int smb2_query_mf_symlink(const unsigned int xid,
- 	struct kvec read_iov[2], close_iov;
- 	struct cifsFileInfo *cfile = NULL;
- 	struct smb2_read_rsp *read_rsp;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int retries = 0, cur_sleep = 0;
- 	struct cifs_io_parms io_parms;
- 	struct smb2_read_req *req;
-@@ -342,7 +342,7 @@ int smb2_query_mf_symlink(const unsigned int xid,
- 	num_rqst	= 0;
- 	req		= NULL;
- 	oplock		= SMB2_OPLOCK_LEVEL_NONE;
--	server		= cifs_pick_channel(tcon->ses);
-+	cifs_repick_channel(&server, tcon->ses);
- 
- 	if (smb3_encryption_required(tcon))
- 		flags |= CIFS_TRANSFORM_REQ;
-diff --git a/fs/smb/client/smb2inode.c b/fs/smb/client/smb2inode.c
-index cc29ff042c56..6a4d9ace9ece 100644
---- a/fs/smb/client/smb2inode.c
-+++ b/fs/smb/client/smb2inode.c
-@@ -222,7 +222,7 @@ static int smb2_compound_op(const unsigned int xid, struct cifs_tcon *tcon,
- 	struct cifs_open_info_data *idata;
- 	struct cifs_ses *ses = tcon->ses;
- 	struct reparse_data_buffer *rbuf;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int resp_buftype[MAX_COMPOUND];
- 	int retries = 0, cur_sleep = 0;
- 	__u8 delete_pending[8] = {1,};
-@@ -243,7 +243,7 @@ static int smb2_compound_op(const unsigned int xid, struct cifs_tcon *tcon,
- 	flags = 0;
- 	oplock = SMB2_OPLOCK_LEVEL_NONE;
- 	num_rqst = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	vars = kzalloc_obj(*vars);
- 	if (vars == NULL) {
-@@ -1111,7 +1111,7 @@ smb2_unlink(const unsigned int xid, struct cifs_tcon *tcon, const char *name,
- 	struct kvec open_iov[SMB2_CREATE_IOV_SIZE];
- 	__le16 *utf16_path __free(kfree) = NULL;
- 	int retries = 0, cur_sleep = 0;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	struct cifs_open_parms oparms;
- 	struct smb2_create_req *creq;
- 	struct inode *inode = NULL;
-@@ -1132,7 +1132,7 @@ smb2_unlink(const unsigned int xid, struct cifs_tcon *tcon, const char *name,
- 		flags |= CIFS_TRANSFORM_REQ;
- again:
- 	oplock = SMB2_OPLOCK_LEVEL_NONE;
--	server = cifs_pick_channel(tcon->ses);
-+	cifs_repick_channel(&server, tcon->ses);
- 
- 	memset(rqst, 0, sizeof(rqst));
- 	memset(resp_buftype, 0, sizeof(resp_buftype));
-@@ -1277,7 +1277,8 @@ int smb2_rename_path(const unsigned int xid,
- static int clear_tmpfile_attr(const unsigned int xid, struct cifs_tcon *tcon,
- 			      struct inode *inode, const char *full_path)
- {
--	struct TCP_Server_Info *server = cifs_pick_channel(tcon->ses);
-+	struct TCP_Server_Info *server __free(cifs_put_channel) =
-+		cifs_pick_channel(tcon->ses);
- 	struct cifsInodeInfo *cinode = CIFS_I(inode);
- 	FILE_BASIC_INFO fi;
- 
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 7120822bf6ff..f7a52b0d7996 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -1213,7 +1213,7 @@ static int smb2_set_ea(const unsigned int xid, struct cifs_tcon *tcon,
- {
- 	struct smb2_compound_vars *vars;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	struct smb_rqst *rqst;
- 	struct kvec *rsp_iov;
- 	__le16 *utf16_path = NULL;
-@@ -1236,7 +1236,7 @@ static int smb2_set_ea(const unsigned int xid, struct cifs_tcon *tcon,
- 	used_len = 0;
- 	flags = CIFS_CP_CREATE_CLOSE_OP;
- 	oplock = SMB2_OPLOCK_LEVEL_NONE;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	if (smb3_encryption_required(tcon))
- 		flags |= CIFS_TRANSFORM_REQ;
-@@ -1612,7 +1612,7 @@ smb2_ioctl_query_info(const unsigned int xid,
- 	struct smb_rqst *rqst;
- 	struct kvec *rsp_iov;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	char __user *arg = (char __user *)p;
- 	struct smb_query_info qi;
- 	struct smb_query_info __user *pqi;
-@@ -1636,7 +1636,7 @@ smb2_ioctl_query_info(const unsigned int xid,
- 	buffer = NULL;
- 	flags = CIFS_CP_CREATE_CLOSE_OP;
- 	oplock = SMB2_OPLOCK_LEVEL_NONE;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	vars = kzalloc_obj(*vars, GFP_ATOMIC);
- 	if (vars == NULL)
-@@ -2613,14 +2613,14 @@ smb2_query_dir_first(const unsigned int xid, struct cifs_tcon *tcon,
- 	struct cifs_open_parms oparms;
- 	struct smb2_query_directory_rsp *qd_rsp = NULL;
- 	struct smb2_create_rsp *op_rsp = NULL;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int retries = 0, cur_sleep = 0;
- 
- replay_again:
- 	/* reinitialize for possible replay */
- 	flags = 0;
- 	oplock = SMB2_OPLOCK_LEVEL_NONE;
--	server = cifs_pick_channel(tcon->ses);
-+	cifs_repick_channel(&server, tcon->ses);
- 
- 	utf16_path = cifs_convert_path_to_utf16(path, cifs_sb);
- 	if (!utf16_path)
-@@ -2978,7 +2978,7 @@ smb2_query_info_compound(const unsigned int xid, struct cifs_tcon *tcon,
- {
- 	struct smb2_compound_vars *vars;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int flags = CIFS_CP_CREATE_CLOSE_OP;
- 	struct smb_rqst *rqst;
- 	int resp_buftype[3];
-@@ -2996,7 +2996,7 @@ smb2_query_info_compound(const unsigned int xid, struct cifs_tcon *tcon,
- 	cfid = NULL;
- 	flags = CIFS_CP_CREATE_CLOSE_OP;
- 	oplock = SMB2_OPLOCK_LEVEL_NONE;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	if (!path)
- 		path = "";
-diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-index 8d6c11099f6a..eaafcc53ab68 100644
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -2177,7 +2177,8 @@ int SMB2_tcon(const unsigned int xid, struct cifs_ses *ses, const char *tree,
- 	__le16 *unc_path = NULL;
- 	int flags = 0;
- 	unsigned int total_len;
--	struct TCP_Server_Info *server = cifs_pick_channel(ses);
-+	struct TCP_Server_Info *server __free(cifs_put_channel) =
-+		cifs_pick_channel(ses);
- 
- 	cifs_dbg(FYI, "TCON\n");
- 
-@@ -2318,7 +2319,8 @@ SMB2_tdis(const unsigned int xid, struct cifs_tcon *tcon)
- 	struct smb2_tree_disconnect_req *req; /* response is trivial */
- 	int rc = 0;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server = cifs_pick_channel(ses);
-+	struct TCP_Server_Info *server __free(cifs_put_channel) =
-+		cifs_pick_channel(ses);
- 	int flags = 0;
- 	unsigned int total_len;
- 	struct kvec iov[1];
-@@ -3007,7 +3009,7 @@ int smb311_posix_mkdir(const unsigned int xid, struct inode *inode,
- 	int flags = 0;
- 	unsigned int total_len;
- 	__le16 *utf16_path = NULL;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int retries = 0, cur_sleep = 0;
- 
- replay_again:
-@@ -3015,7 +3017,7 @@ int smb311_posix_mkdir(const unsigned int xid, struct inode *inode,
- 	pc_buf = NULL;
- 	flags = 0;
- 	n_iov = 2;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	cifs_dbg(FYI, "mkdir\n");
- 
-@@ -3370,7 +3372,7 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
- 	struct smb2_create_rsp *rsp = NULL;
- 	struct cifs_tcon *tcon = oparms->tcon;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	struct kvec iov[SMB2_CREATE_IOV_SIZE];
- 	struct kvec rsp_iov = {NULL, 0};
- 	int resp_buftype = CIFS_NO_BUFFER;
-@@ -3392,7 +3394,7 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
- 	resp_buftype = CIFS_NO_BUFFER;
- 	memset(&rsp_iov, 0, sizeof(rsp_iov));
- 	flags = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 	/* reissue the same create: a durable reconnect clears ->reconnect */
- 	oparms->disposition = disp;
- 	oparms->reconnect = reconnect;
-@@ -3639,7 +3641,7 @@ SMB2_ioctl(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
- 	struct smb_rqst rqst;
- 	struct smb2_ioctl_rsp *rsp = NULL;
- 	struct cifs_ses *ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	struct kvec iov[SMB2_IOCTL_IOV_SIZE];
- 	struct kvec rsp_iov = {NULL, 0};
- 	int resp_buftype = CIFS_NO_BUFFER;
-@@ -3659,7 +3661,7 @@ SMB2_ioctl(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
- 	resp_buftype = CIFS_NO_BUFFER;
- 	memset(&rsp_iov, 0, sizeof(rsp_iov));
- 	flags = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	if (!server)
- 		return smb_EIO(smb_eio_trace_null_pointers);
-@@ -3841,7 +3843,7 @@ __SMB2_close(const unsigned int xid, struct cifs_tcon *tcon,
- 	struct smb_rqst rqst;
- 	struct smb2_close_rsp *rsp = NULL;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	struct kvec iov[1];
- 	struct kvec rsp_iov;
- 	int resp_buftype = CIFS_NO_BUFFER;
-@@ -3856,7 +3858,7 @@ __SMB2_close(const unsigned int xid, struct cifs_tcon *tcon,
- 	memset(&rsp_iov, 0, sizeof(rsp_iov));
- 	flags = 0;
- 	query_attrs = false;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	cifs_dbg(FYI, "Close\n");
- 
-@@ -4054,7 +4056,7 @@ query_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	int rc = 0;
- 	int resp_buftype = CIFS_NO_BUFFER;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int flags = 0;
- 	bool allocated = false;
- 	int retries = 0, cur_sleep = 0;
-@@ -4070,7 +4072,7 @@ query_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	memset(&rsp_iov, 0, sizeof(rsp_iov));
- 	flags = 0;
- 	allocated = false;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	if (!server)
- 		return smb_EIO(smb_eio_trace_null_pointers);
-@@ -4237,7 +4239,7 @@ SMB2_change_notify(const unsigned int xid, struct cifs_tcon *tcon,
- 		u32 *plen /* returned data len */)
- {
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	struct smb_rqst rqst;
- 	struct smb2_change_notify_rsp *smb_rsp;
- 	struct kvec iov[1];
-@@ -4252,7 +4254,7 @@ SMB2_change_notify(const unsigned int xid, struct cifs_tcon *tcon,
- 	resp_buftype = CIFS_NO_BUFFER;
- 	memset(&rsp_iov, 0, sizeof(rsp_iov));
- 	flags = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	cifs_dbg(FYI, "change notify\n");
- 	if (!ses || !server)
-@@ -4588,7 +4590,7 @@ SMB2_flush(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
- 	struct smb_rqst rqst;
- 	struct kvec iov[1];
- 	struct kvec rsp_iov = {NULL, 0};
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int resp_buftype = CIFS_NO_BUFFER;
- 	int flags = 0;
- 	int rc = 0;
-@@ -4599,7 +4601,7 @@ SMB2_flush(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
- 	resp_buftype = CIFS_NO_BUFFER;
- 	memset(&rsp_iov, 0, sizeof(rsp_iov));
- 	flags = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	cifs_dbg(FYI, "flush\n");
- 	if (!ses || !(ses->server))
-@@ -5036,9 +5038,9 @@ smb2_async_readv(struct cifs_io_subrequest *rdata)
- 	return rc;
- }
- 
--int
--SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
--	  unsigned int *nbytes, char **buf, int *buf_type)
-+static int
-+__SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
-+	    unsigned int *nbytes, char **buf, int *buf_type)
- {
- 	struct smb_rqst rqst;
- 	int resp_buftype, rc;
-@@ -5051,9 +5053,6 @@ SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
- 	int flags = CIFS_LOG_ERROR;
- 	struct cifs_ses *ses = io_parms->tcon->ses;
- 
--	if (!io_parms->server)
--		io_parms->server = cifs_pick_channel(io_parms->tcon->ses);
--
- 	*nbytes = 0;
- 	rc = smb2_new_read_req((void **)&req, &total_len, io_parms, NULL, 0, 0);
- 	if (rc)
-@@ -5142,6 +5141,28 @@ SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
- }
- 
- /*
-+ * If the caller didn't choose a channel in io_parms->server, use one for
-+ * this call only, cifs_pick_channel() returns it with a reference.
-+ */
-+int
-+SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
-+	  unsigned int *nbytes, char **buf, int *buf_type)
-+{
-+	if (!io_parms->server) {
-+		struct TCP_Server_Info *server __free(cifs_put_channel) =
-+			cifs_pick_channel(io_parms->tcon->ses);
-+		int rc;
-+
-+		io_parms->server = server;
-+		rc = __SMB2_read(xid, io_parms, nbytes, buf, buf_type);
-+		io_parms->server = NULL;
-+		return rc;
-+	}
-+
-+	return __SMB2_read(xid, io_parms, nbytes, buf, buf_type);
-+}
-+
-+/*
-  * Check the mid_state and signature on received buffer (if any), and queue the
-  * workqueue completion task.
-  */
-@@ -5474,9 +5495,9 @@ smb2_async_writev(struct cifs_io_subrequest *wdata)
-  * elements with data to write that begins with position 1 in iov array. All
-  * data length is specified by count.
-  */
--int
--SMB2_write(const unsigned int xid, struct cifs_io_parms *io_parms,
--	   unsigned int *nbytes, struct kvec *iov, int n_vec)
-+static int
-+__SMB2_write(const unsigned int xid, struct cifs_io_parms *io_parms,
-+	     unsigned int *nbytes, struct kvec *iov, int n_vec)
- {
- 	struct smb_rqst rqst;
- 	int rc = 0;
-@@ -5493,8 +5514,6 @@ SMB2_write(const unsigned int xid, struct cifs_io_parms *io_parms,
- 	/* reinitialize for possible replay */
- 	flags = 0;
- 	*nbytes = 0;
--	if (!io_parms->server)
--		io_parms->server = cifs_pick_channel(io_parms->tcon->ses);
- 	server = io_parms->server;
- 	if (server == NULL)
- 		return -ECONNABORTED;
-@@ -5578,6 +5597,25 @@ SMB2_write(const unsigned int xid, struct cifs_io_parms *io_parms,
- 	return rc;
- }
- 
-+/* see SMB2_read() for io_parms->server */
-+int
-+SMB2_write(const unsigned int xid, struct cifs_io_parms *io_parms,
-+	   unsigned int *nbytes, struct kvec *iov, int n_vec)
-+{
-+	if (!io_parms->server) {
-+		struct TCP_Server_Info *server __free(cifs_put_channel) =
-+			cifs_pick_channel(io_parms->tcon->ses);
-+		int rc;
-+
-+		io_parms->server = server;
-+		rc = __SMB2_write(xid, io_parms, nbytes, iov, n_vec);
-+		io_parms->server = NULL;
-+		return rc;
-+	}
-+
-+	return __SMB2_write(xid, io_parms, nbytes, iov, n_vec);
-+}
-+
- int posix_info_sid_size(const void *beg, const void *end)
- {
- 	size_t subauth;
-@@ -5900,7 +5938,7 @@ SMB2_query_directory(const unsigned int xid, struct cifs_tcon *tcon,
- 	struct kvec rsp_iov;
- 	int rc = 0;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int flags = 0;
- 	int retries = 0, cur_sleep = 0;
- 
-@@ -5909,7 +5947,7 @@ SMB2_query_directory(const unsigned int xid, struct cifs_tcon *tcon,
- 	resp_buftype = CIFS_NO_BUFFER;
- 	memset(&rsp_iov, 0, sizeof(rsp_iov));
- 	flags = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	if (!ses || !(ses->server))
- 		return smb_EIO(smb_eio_trace_null_pointers);
-@@ -6041,14 +6079,14 @@ send_set_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	int rc = 0;
- 	int resp_buftype;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int flags = 0;
- 	int retries = 0, cur_sleep = 0;
- 
- replay_again:
- 	/* reinitialize for possible replay */
- 	flags = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	if (!ses || !server)
- 		return smb_EIO(smb_eio_trace_null_pointers);
-@@ -6173,7 +6211,7 @@ SMB2_oplock_break(const unsigned int xid, struct cifs_tcon *tcon,
- 	int rc;
- 	struct smb2_oplock_break *req = NULL;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int flags = CIFS_OBREAK_OP;
- 	unsigned int total_len;
- 	struct kvec iov[1];
-@@ -6184,7 +6222,7 @@ SMB2_oplock_break(const unsigned int xid, struct cifs_tcon *tcon,
- replay_again:
- 	/* reinitialize for possible replay */
- 	flags = CIFS_OBREAK_OP;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	cifs_dbg(FYI, "SMB2_oplock_break\n");
- 	rc = smb2_plain_req_init(SMB2_OPLOCK_BREAK, tcon, server,
-@@ -6313,7 +6351,7 @@ SMB311_posix_qfs_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	int rc = 0;
- 	int resp_buftype;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	FILE_SYSTEM_POSIX_INFO *info = NULL;
- 	int flags = 0;
- 	int retries = 0, cur_sleep = 0;
-@@ -6321,7 +6359,7 @@ SMB311_posix_qfs_info(const unsigned int xid, struct cifs_tcon *tcon,
- replay_again:
- 	/* reinitialize for possible replay */
- 	flags = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	rc = build_qfs_info_req(&iov, tcon, server,
- 				FS_POSIX_INFORMATION,
-@@ -6382,7 +6420,7 @@ SMB2_QFS_attr(const unsigned int xid, struct cifs_tcon *tcon,
- 	int rc = 0;
- 	int resp_buftype, max_len, min_len;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	unsigned int rsp_len, offset;
- 	int flags = 0;
- 	int retries = 0, cur_sleep = 0;
-@@ -6390,7 +6428,7 @@ SMB2_QFS_attr(const unsigned int xid, struct cifs_tcon *tcon,
- replay_again:
- 	/* reinitialize for possible replay */
- 	flags = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	if (level == FS_DEVICE_INFORMATION) {
- 		max_len = sizeof(FILE_SYSTEM_DEVICE_INFO);
-@@ -6488,13 +6526,13 @@ smb2_lockv(const unsigned int xid, struct cifs_tcon *tcon,
- 	unsigned int count;
- 	int flags = CIFS_NO_RSP_BUF;
- 	unsigned int total_len;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int retries = 0, cur_sleep = 0;
- 
- replay_again:
- 	/* reinitialize for possible replay */
- 	flags = CIFS_NO_RSP_BUF;
--	server = cifs_pick_channel(tcon->ses);
-+	cifs_repick_channel(&server, tcon->ses);
- 
- 	cifs_dbg(FYI, "smb2_lockv num lock %d\n", num_lock);
- 
-@@ -6595,7 +6633,8 @@ SMB2_lease_break(const unsigned int xid, struct cifs_tcon *tcon,
- 	int resp_buf_type;
- 	__u64 *please_key_high;
- 	__u64 *please_key_low;
--	struct TCP_Server_Info *server = cifs_pick_channel(tcon->ses);
-+	struct TCP_Server_Info *server __free(cifs_put_channel) =
-+		cifs_pick_channel(tcon->ses);
- 
- 	cifs_dbg(FYI, "SMB2_lease_break\n");
- 	rc = smb2_plain_req_init(SMB2_OPLOCK_BREAK, tcon, server,
-diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-index 04e1e0f668e8..5cc842aafb37 100644
---- a/fs/smb/client/transport.c
-+++ b/fs/smb/client/transport.c
-@@ -919,8 +919,8 @@ cifs_mark_compound_mids_cancelled(struct mid_q_entry **mid, int count)
-  * reconnect), preferring the least loaded one. If no eligible channel is
-  * found, fall back to the primary channel (index 0).
-  *
-- * Return: TCP_Server_Info pointer for the chosen channel, or NULL if @ses is
-- * NULL.
-+ * Return: TCP_Server_Info pointer for the chosen channel with a reference,
-+ * which the caller drops with cifs_put_channel(), or NULL if @ses is NULL.
-  */
- struct TCP_Server_Info *cifs_pick_channel(struct cifs_ses *ses)
- {
-@@ -958,6 +958,12 @@ struct TCP_Server_Info *cifs_pick_channel(struct cifs_ses *ses)
- 	}
- 
- 	server = ses->chans[index].server;
-+	/*
-+	 * A channel can be removed while the caller still uses its
-+	 * server, e.g. across a replay back-off, so take a reference.
-+	 */
-+	if (server)
-+		cifs_tcp_server_get(server);
- 	spin_unlock(&ses->chan_lock);
- 
- 	return server;
--- 
-2.43.0
+>
+> Changelog:
+>
+> v3:
+> - The octal PP bits appeared in JESD216C and not JESD216F.
+>
+> v2:
+> - Skip these bits when parsing the 4BAIT.
+> - Check the top-level SFDP header version rather than the BFPT header
+> - Added Fixes: tag
+> ---
+>  drivers/mtd/spi-nor/sfdp.c | 8 ++++++++
+>  drivers/mtd/spi-nor/sfdp.h | 1 +
+>  2 files changed, 9 insertions(+)
+>
+> diff --git a/drivers/mtd/spi-nor/sfdp.c b/drivers/mtd/spi-nor/sfdp.c
+> index 4d77354ee1b2..39b0c530ad4c 100644
+> --- a/drivers/mtd/spi-nor/sfdp.c
+> +++ b/drivers/mtd/spi-nor/sfdp.c
+> @@ -1103,6 +1103,7 @@ static int spi_nor_parse_4bait(struct spi_nor *nor,
+>  	struct spi_nor_pp_command *params_pp = params->page_programs;
+>  	struct spi_nor_erase_map *map = &params->erase_map;
+>  	struct spi_nor_erase_type *erase_type = map->erase_type;
+> +	struct sfdp_header *sfdp_header = spi_nor_sfdp_get_header(nor);
+>  	u32 *dwords;
+>  	size_t len;
+>  	u32 addr, discard_hwcaps, read_hwcaps, pp_hwcaps, erase_mask;
+> @@ -1156,7 +1157,14 @@ static int spi_nor_parse_4bait(struct spi_nor *nor,
+>  		 * SFDP table that indicates support for Page Program Commands.
+>  		 * Bypass the params->hwcaps.mask and consider 4BAIT the biggest
+>  		 * authority for specifying Page Program support.
+> +		 *
+> +		 * The octal page program bits are reserved before JESD216C,
+> +		 * so skip them entirely.
+>  		 */
+> +		if ((program->hwcaps & (SNOR_HWCAPS_PP_1_1_8 | SNOR_HWCAPS_PP_1_8_8)) &&
+> +		    sfdp_header->minor < SFDP_JESD216C_MINOR)
+> +			continue;
+> +
+>  		discard_hwcaps |= program->hwcaps;
+>  		if (dwords[SFDP_DWORD(1)] & program->supported_bit)
+>  			pp_hwcaps |= program->hwcaps;
+> diff --git a/drivers/mtd/spi-nor/sfdp.h b/drivers/mtd/spi-nor/sfdp.h
+> index 1e49ed548a7e..a6f35d80a4a2 100644
+> --- a/drivers/mtd/spi-nor/sfdp.h
+> +++ b/drivers/mtd/spi-nor/sfdp.h
+> @@ -12,6 +12,7 @@
+>  #define SFDP_JESD216_MINOR	0
+>  #define SFDP_JESD216A_MINOR	5
+>  #define SFDP_JESD216B_MINOR	6
+> +#define SFDP_JESD216C_MINOR	7
+>  #define SFDP_JESD216F_MINOR	10
+>  
+>  /* SFDP DWORDS are indexed from 1 but C arrays are indexed from 0. */
+> -- 
+> 2.47.3
 
