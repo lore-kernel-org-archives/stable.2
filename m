@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892504;
-	b=y7idMPh02e7hCw1NzcAX5FvTc96Gn0tpDhAh9Acpb5Jcc/Yhkm19Ackv1FR4ZB2QzHam
-	 Tov93jgZIib+pOwCj8D73cLkH8fwv+z8O5WmdFG3Q1OZR8aw6JaPgQiYu5GNbZfgsTGyD
-	 ExdtpUUT530bkfgZKiAcqUWFcaRMNQY01yQzHZ15vDl4KRJt02il+AY7DZVmx9JA5o9H4
-	 ZSsLGUq8XBnRznps6ifa0DgdkqeIWie3Q7kjeGRzPUq+Z0zQwvOj4aeGu3mUnpwlY5aF6
-	 mqLmuOcoZUaFyFxoEmxUmP7rjaiTsdV4JTAzYFhcmnp1lJRm2BARwn9OcxiX6jddfhg==
+	t=1796892507;
+	b=FX7NeagaBA3YS1hSr8WKqxzdjONzgv61HAoPEWeRu9bnhKA869HGKMueoiCYDVKXTbHe
+	 LUz0IQUFEpH2Tq/L6ifc4fL9OEb6JmV5j6jHeUuDHk9eQDb9mHgKUpTe+3ALfyk16DceS
+	 xd/NhO88kjGJ39ZElVH6SwsD0S2W7q0ZQyt0DSCvqkfK8yl0Vc0TCU8comAkbSvhYq/z9
+	 vb8iQP7gsV0mpXKhvjTBf8AFAPUJhusy6xQGgu83CwReYJ42UOZhrVGe7Do5k+o/H9Ddo
+	 mFgZnv959m8VhkMTe8NRXko1COc4JsfkLFZtHXA7LoDM5imaMuH17KXcpMNNUy7lAfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892507;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=7rw/pqy/W6PJFk4xiyjPxtEn0C9DHEJMphcc7YCbKiQ=;
-	b=HYrVxAqAyvFpp5cU4Xcw6BARA49Lf88zVNax664cwtCv5llyZcgQ8Lc2rRpzo26ZU3V1
-	 8+8OA8NGQigJHqHtGWQMsx14DzKnCr/LHwTWTq5GcT+/VAwv0gI5cG7tqCoyFNembvtPR
-	 evaUCjjdCTSvB3xwvjVxJTbSzbVSzgtwzanpxweO/lZJFhPNlLlbEuOhtizlx6eJuV4eb
-	 t2om7UQUWX0q86046wJqhzdCDDNjekdLXkRCcqf9uq+QzP1GXvpHyWXskxjxNdFJNujPh
-	 SolYTkOVc4HihijImBX1FkfMXyGmfhpDo1DBiY8Q94egA0ZktTQ4sFJzfVqxiHeV3Yw==
+	bh=hWZWzDPCKEUROhDNOdI7X/K6qIhldYU7S9XW9fE4Dwk=;
+	b=dekX4OogM8Y2IMM3SH7c079kPbLDyUoe9yvlG0JqSq5QSVJNuPxMJymsBY9fDMsLayaD
+	 vNzbmr9dHjemV/Gbvn7o+nNEAsnq8GJbelVvoWwXe52g1vIz8w532M2gC9PCjSrqneH0N
+	 AmpBctjspjAfo0TmYAA6HMhRlHGxdPqDQ+hMsDtn8evyWzGqP49t/sg/MMAERIE505oJg
+	 WT5VPib5bFN7NuIcPEWMyKMWCHS+aT11bmTEnnx/zNRbG4gffGzeMfCxRgtdb8hm/4eZB
+	 k+3isclMKnFm8Fk4fYXftvVgDejISK2ZTqw767GZWJQRahYFo+hy0l66ohclYtWvyxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sl6OPQkB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nGbAB71a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A87A606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:48:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A78606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:48:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sl6OPQkB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B2FB1F00936;
-	Thu, 10 Dec 2026 08:48:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nGbAB71a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABC391F0092B;
+	Thu, 10 Dec 2026 08:48:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796892504;
-	bh=7rw/pqy/W6PJFk4xiyjPxtEn0C9DHEJMphcc7YCbKiQ=;
+	s=korg; t=1796892507;
+	bh=hWZWzDPCKEUROhDNOdI7X/K6qIhldYU7S9XW9fE4Dwk=;
 	h=Subject:To:Cc:From:Date;
-	b=sl6OPQkBTyqZ340NkHhU+B/K9pDLQXzUIfoUiyslDrtbasR9QImFD88A4Lrkc0Jxr
-	 kEdLo7Mv25FH9wa5s8ZMiTV68AvIYODHwM81X+3i9s46i+WrtTVLD3zTlrla8Sw3kg
-	 KuspamM7oa0RC91AHsKotkPN/rynApm7xDllOhvU=
-Subject: FAILED: patch "[PATCH] tracing/probes: Zero out faulted dereferenced fields" failed to apply to 6.18-stable tree
+	b=nGbAB71a8PLtudUHihLNgFokIfYRZ/bp+0bg7uAydc0/Hml/A10zQMQ7AGFYtP3Cf
+	 2rX8FrmZiSwFqSftdiBCDaDI3yXmjct1ph2N1llFQLnjecGMCcvYOdz89bQX1yOSvd
+	 0YgLk/C5b+1oRyyQGmKotApEYJCNakKfQz53k2Dc=
+Subject: FAILED: patch "[PATCH] tracing/probes: Zero out faulted dereferenced fields" failed to apply to 6.12-stable tree
 To: rostedt@goodmis.org,mhiramat@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 09:48:21 +0100
-Message-ID: <2026121021-calamity-scoundrel-bbd6@gregkh>
+Date: Thu, 10 Dec 2026 09:48:22 +0100
+Message-ID: <2026121022-ducky-outskirts-cf5b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 23c8af89aac3feb3867c5eb47aca5b3a2dccb70e
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121021-calamity-scoundrel-bbd6@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121022-ducky-outskirts-cf5b@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
