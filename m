@@ -1,59 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915398;
-	b=GCBvOUDAA8QyAFs44ZMaLpznRMc/415E1qngJl740ZFH9MXY4THA1YnEGN1NgMhtWpTg
-	 JmB2Gl3b95xLLAtwhDtEZIalTUiXLBVT7vk1PRaXieJOVZJmM4iT+HOX9LpBEmqe8jbFY
-	 gVh3tj3FJnaQozA4WjWxf4C8fEu0WCNEmH6/PNK0ci6MQOBdJAtXYy/f+5DX2EdRIxs8d
-	 g114BZFShvLa9sD/oD9EPSjAxIm+660C6cBAbHCE3MXpePxfLITlUO+dZpgELcgoc9vyG
-	 621a1rC9BkCKZjfsJa/XZW0SM1r7C27QtHzKksHZlGlt65CBKgq/oJke5I/beKVV/qw==
+	t=1796915401;
+	b=y7dqSJq6ha3LSNUGZvNTXU+knzjuHQpW7IRB1jSidXbZ4Jr6RE7LWQzRvekaHMF78ja3
+	 7O3eHaVJkbrOdYhM8dkzHdblBEnLO4dpo3PrbqxX7es4Pq7hSYFBbrI9V7AXsJ/H1TD6g
+	 Z4iNIyZZzVy31JBvv+6szB0t6KmLAtonBTksxw+VU+Ehv30cvOUfFjTRjjHJfO93peGAM
+	 Go4StGvSb7KOiGDecQ+YBN33teiBC1xt3Iac3p41UR2wsIZoM7H2Zn1HCGl//GO9S47Zi
+	 Kvd8B6sl2fKe+Quaz81A+//6EVfC74f5lmtHnKJCECCsd+s7HPSfh9UVElHYVIdZfwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915401;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/wfSOnUY9PRlXGsKhzTo7hah0/uKX4gfZCnN+2o665I=;
-	b=4UuyeqehhPsH+KLkAWEaSUF398QxWIZFRFsd9YMFuosYTWuWCUYCeQP79fkLcoz7rtDO
-	 pPAeuj1KvRQel9uDRNYjk3iq2Tx20v0hxjHctgiQbpdgn4CME2xxrb7bq38i6mt4d8O/G
-	 j3HsJq8ckz8qzJkb5uRyJx+KoMhAEXiBzDeWFg0XQmDUxQMlUCqZ3FThpxy8k0ejgHx+1
-	 4uAjQj18clwUJB5lOJdnAMqZWFw4IGUch32eq2vbeZlBRCJ2K/rgE8tO0QGwGLeDZse12
-	 I3uk0NhvFoXutTJ/3+M0MsTjTgaH6c8XxxXVfnwbvhOtH4Nx37lL60rKQCdFPNNED4Q==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UKGR7zGBB0r+7ypmDnvBAxzQcw8w9kXR4uD1aILrHm4=;
+	b=TWoWbWdawSWZMm+AqCWGOHDgPcosHNexGPqYJyNfydXGT40wDAyD96VkyvGC9tdE1eAQ
+	 J7SEVeZFW5KPmqGIdzpMsJhUDzGOtW2WsrOn4LNlqeuj/28VZdNcknqIH8IBoabB6F3ox
+	 +B6sEJlI0QDWc1DOwnDzU3N10GhYJVHLyfm9wm+7q7oscrAzdMj3DPlbK/eqPIDzK7hWR
+	 +y2/W2bk1PUJRayVZyjLPaNh47eey0YHCXznqnpuiANwnO7pMYmdnniQ7qj/zThqIC/FL
+	 w7ypq2YqPGjPCilKxbick8W1AMmlKPBNNqz49EAtgPc/ryeiiuiq2I7f+7DB4qf9j+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cp8A3IoC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bEMK4k2N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A79F606A31A;
-	Thu, 10 Dec 2026 15:09:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BF0606A331;
+	Thu, 10 Dec 2026 15:10:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cp8A3IoC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 628D61F0092B;
-	Thu, 10 Dec 2026 15:09:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bEMK4k2N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EEA11F0092B;
+	Thu, 10 Dec 2026 15:10:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915397;
-	bh=/wfSOnUY9PRlXGsKhzTo7hah0/uKX4gfZCnN+2o665I=;
+	s=korg; t=1796915400;
+	bh=UKGR7zGBB0r+7ypmDnvBAxzQcw8w9kXR4uD1aILrHm4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cp8A3IoCBJqGZwxTqDM8W0XtxeWFCBiMdq+7jM2D6m0jRK4CxmyHYlr/2/KM/1zZQ
-	 wQdQNN5sKur9wN1Vxqqa5cRs5tCOrDi4rVJkxOjvPuiy6Kfp6lGf6HvBDMOUKJGUX9
-	 7BJXFPCUeBrnp3EMRp/sUaMYJM6UJPp+NiRodvEA=
+	b=bEMK4k2NUlnw/88iGROTih1rjUqnahi2aP8jPGFKJrMbos4HXoUCiQJfpHTd/hLM+
+	 9e2oFRlgFvxujeIQihl5j/JxRK3q+x1gO9jJMkGbe7XEFnpHWughSmdYtKR4xVCcOw
+	 JOFrm9qD54SyW0GRI9tPbPB4boX967vjRia9wHXQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
-	Luben Tuikov <luben.tuikov@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Andrey Grodzovsky <andrey.grodzovsky@amd.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Philipp Stanner <phasta@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
+	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Marc Herrero <marcht@proton.me>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 009/502] drm/sched: Ensure stopped entity cannot be re-added to the run-queue
-Date: Thu, 10 Dec 2026 14:32:37 +0100
-Message-ID: <20261210134023.362844883@linuxfoundation.org>
+Subject: [PATCH 6.6 010/502] ASoC: qcom: audioreach: use a 32-bit container for S24_LE PCM
+Date: Thu, 10 Dec 2026 14:32:38 +0100
+Message-ID: <20261210134023.390470669@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,102 +63,79 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+From: Marc Herrero <marcht@proton.me>
 
-[ Upstream commit 7e2645d5c05ac03f240685fe76a2c04733d36a1a ]
+[ Upstream commit feb416ba626e95b12fc238587f8fee93cae66c9c ]
 
-When entities are torn down in drm_sched_entity_kill() a multi-step
-process is undertaken to synchronize with a drm_sched_run_job_work()
-consuming jobs from the same entity.
+SNDRV_PCM_FORMAT_S24_LE carries 24 valid bits in a 32-bit container, but
+audioreach_shmem_set_media_format() and audioreach_pcm_set_media_format()
+set bits_per_sample = bit_width = 24 in PARAM_ID_MEDIA_FORMAT and
+PARAM_ID_PCM_OUTPUT_FORMAT_CFG, which tells the DSP that the samples are
+packed 3-byte words.
 
-First the entity is marked as stopped and removed from the run-queue,
-with both the entity and run-queue lock correctly taken. The process then
-waits for the entity idle via the completion after which point it assumes
-it is the only accessor to the entity in question.
+q6apm-dai advertises S24_LE, so with a topology that allows it on a
+playback front end the DSP walks the buffer with the wrong stride. On
+QCS6490 (Radxa Dragon Q6A) this crashes the ADSP audio_process:
 
-What can happen however in drm_sched_run_job_work() if there are at least
-two outstanding runnable jobs on an entity, is that
-drm_sched_entity_pop_job() can re-add it to the run-queue due the
-unconditial add to the rbtree via drm_sched_rq_update_fifo_locked().
+  PDM: service 'audio_process' crash: 'EX:audio_process:0x2:...'
+  q6apm-lpass-dais ...: Failed to start APM port 113
+  remoteproc remoteproc0: crash detected in adsp: type fatal error
 
-What is required is that the teardown starts after the run job has
-selected the entity and that it gets to it's completion waiting stage
-before the run job goes to dequeue a job, and for the run job to be able
-to de-queue a job before teardown has consumed too many.
+Use the container size (32) for 24-bit data and keep bit_width = 24,
+alignment = PCM_LSB_ALIGNED and q_factor = 23. With this change S24_LE
+playback works on the headphone path (codec DMA RX -> LPASS RX macro ->
+WCD9385), tested with the back end at S16_LE, S24_LE and S32_LE and at
+48, 96 and 192 kHz.
 
-Run job will then see there is another job pending (after the one about
-to be de-queued) and it will re-add the entity to the run-queue. Run job
-will then signal the completion and entity teardown will proceed
-incorrectly thinking it's removal of the entity was final.
+The DSP then reads each 32-bit word as Q23, so S24_LE samples must be
+sign-extended into the top byte, as alsa-lib's conversions do.
 
-End result is a pointer to an entity about to be freed dangling forever in
-the rbtree.
-
-  drm_sched_run_job_work()	drm_sched_entity_kill()
-    drm_sched_select_entity
-				  stops and removes entity
-				  wait_for_completion
-    drm_sched_entity_pop_job
-	-> re-adds to run-queue due more jobs
-    complete_all
-				  drm_sched_entity_queue_pop
-				  ... fini entity ...
-    drm_sched_run_job_queue
-    drm_sched_select_entity - UAF
-
-This race existed ever since the FIFO policy was first added.
-
-Lets mirror the guard from drm_sched_rq_add_entity() in
-drm_sched_rq_pop_entity() and close this gap.
-
-Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-References: https://sashiko.dev/#/patchset/20261020154123.33631-1-tvrtko.ursulin@igalia.com?part=7
-Fixes: 08fb97de03aa ("drm/sched: Add FIFO sched policy to run queue")
-Cc: Luben Tuikov <luben.tuikov@amd.com>
-Cc: Christian König <christian.koenig@amd.com>
-Cc: Andrey Grodzovsky <andrey.grodzovsky@amd.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Danilo Krummrich <dakr@kernel.org>
-Cc: Philipp Stanner <phasta@kernel.org>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: stable@vger.kernel.org # v6.2+
-Signed-off-by: Philipp Stanner <phasta@kernel.org>
-Link: https://patch.msgid.link/20261109160743.17020-1-tvrtko.ursulin@igalia.com
-[ sashal: Adapted the stopped-entity guard into drm_sched_rq_update_fifo() in sched_main.c, since the target function doesn't exist here, and added an unlock of rq_lock on the early return. ]
+Fixes: 25ab80db6b13 ("ASoC: qdsp6: audioreach: add module configuration command helpers")
+Cc: stable@vger.kernel.org
+Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Signed-off-by: Marc Herrero <marcht@proton.me>
+Link: https://patch.msgid.link/20261116-q6apm-fixes-v2-1-ea89fb43316a@proton.me
+Signed-off-by: Mark Brown <broonie@kernel.org>
+[ sashal: Adjusted the first hunk's context because this tree has an older num_channels == 1/2 channel-mapping block instead of the physical-to-logical channel map loop; the two bits_per_sample edits are identical. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/scheduler/sched_main.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ sound/soc/qcom/qdsp6/audioreach.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
-index a18693303c221..8c0fb5fb2bcce 100644
---- a/drivers/gpu/drm/scheduler/sched_main.c
-+++ b/drivers/gpu/drm/scheduler/sched_main.c
-@@ -103,6 +103,16 @@ void drm_sched_rq_update_fifo(struct drm_sched_entity *entity, ktime_t ts)
- 	 * other to update the rb tree structure.
- 	 */
- 	spin_lock(&entity->rq_lock);
-+
+diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
+index 3eab43e9efb32..3a61961191f2c 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -1088,7 +1088,12 @@ static int audioreach_pcm_set_media_format(struct q6apm_graph *graph,
+ 	media_cfg->interleaved = module->interleave_type;
+ 	media_cfg->num_channels = mcfg->num_channels;
+ 	media_cfg->q_factor = mcfg->bit_width - 1;
+-	media_cfg->bits_per_sample = mcfg->bit_width;
 +	/*
-+	 * If entity is getting torn down via drm_sched_entity_kill() we need
-+	 * to ensure it does not get re-added to the tree behind it's back.
++	 * bit_width is the number of valid bits in a sample, bits_per_sample
++	 * the size of the container it is stored in. S24_LE keeps 24 valid
++	 * bits in a 32-bit container, so it is 24/32, not packed 24/24.
 +	 */
-+	if (entity->stopped) {
-+		spin_unlock(&entity->rq_lock);
-+		return;
-+	}
-+
- 	spin_lock(&entity->rq->lock);
++	media_cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
  
- 	drm_sched_rq_remove_fifo_locked(entity);
+ 	if (num_channels == 1) {
+ 		media_cfg->channel_mapping[0] = PCM_CHANNEL_L;
+@@ -1149,7 +1154,8 @@ static int audioreach_shmem_set_media_format(struct q6apm_graph *graph,
+ 		cfg->sample_rate = mcfg->sample_rate;
+ 		cfg->bit_width = mcfg->bit_width;
+ 		cfg->alignment = PCM_LSB_ALIGNED;
+-		cfg->bits_per_sample = mcfg->bit_width;
++		/* S24_LE: 24 valid bits in a 32-bit container, see above */
++		cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
+ 		cfg->q_factor = mcfg->bit_width - 1;
+ 		cfg->endianness = PCM_LITTLE_ENDIAN;
+ 		cfg->num_channels = mcfg->num_channels;
 -- 
 2.53.0
 
