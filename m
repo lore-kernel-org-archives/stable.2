@@ -1,59 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916846;
-	b=MGRZdsgeJDnTVGWi9YwoaA9wZAq0suLfFUwgBnSWI6ye4G9JurIe75GYY0My6RIsSW5c
-	 /vBSCFz4fAA+Hl00KoEAWdAYeNd53EZS3UcnNAEecb65OmcfNhPd2lVy4w1tvTp3qbZAA
-	 mbeHduD7IMhAA6CDOYaSxEAFE3esPTSqO2DHmMi3cQ2bp9OMdg4oqO+XsvGHvQKUdje+i
-	 H3PPOhyFEBsM6oLKomVLG9Jl5z0eM2JoZjOlH6zlBww483P6vZnqvazaDxU/b6KE68H50
-	 qI+LVj7t1h3AQ2k6uiYk2NZQsiznaVaesW0ubNhotip5Qoj8lO8Mxm4qr9SjOIXbGKg==
+	t=1796916847;
+	b=zLbp0a7JoJ3soj4EZi33r26RoF7wByuF5B/NBRUezEttmWVWQYCwtfuljGF/g00i7TbW
+	 CxPkQ30Tq1HI2fa3cziYeTiGPFeeGCaxJ1UJ2m+nUulerqn1e4gRZzRxJsIcMvAbItbj7
+	 mC8fags/rmMvQ0UkD1tt4IkCSLgQLeRnt8Qa8mzSZt5uu2dM7kWVmGFGhEKLhmowX5qe1
+	 Y4EBS/frT5O4YoGmKsm4BQ0DCfCcfzttMq637O4GFGTWx+ZoZGS7ZOpP7RB+fHcWh4mQr
+	 cQ8UHvvaHk8/x0QFs0QN98tXm81OtDFvuF9dsK7tSnm4Yg4kNCbByflqHyukEJ9enzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916846;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=s5yvWDo8lqnk6nQGOu1GottjqUEV+j9Fb3i1bDt1GyQ=;
-	b=3xTMWcrygSkDCbFScEm6so+Nl4oAhZspGqp5yyd4O+ntGX/hCSIO8AhY2BVGPJVaopWb
-	 oPI6aPJZeMgDsMbniRH/m2vqLnTuy6UbxFuOkSV+v+nxdGVoQDNCjTHhDEhxfW7v2clkR
-	 xBTO87Xos8JtLTP7VSuvSahn9+Z104tUuhd9V7AU7lMqAbG2GSNAa/yXGX3NjDckJXKBi
-	 spJhmOpQX0Bm0iQEC9hzbd21NXKTZuZnzuQ0JcgRi8tf2m3uWSwuwQxs0SBmRl+chUJRP
-	 f8T2XrrIcJ2XXfj18GRaOIsX67HvmMPh8pCZNEbJNQ+9MG1fQ21f1n56BwWE03ICRGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916847;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=nH4kln9QVkNAHlZNmQotmyyLBcTJs+e1l2uJi/lZca0=;
+	b=mesqxXeOtDp4acNsceebpoINJzZcn0eEUglWwN/bPDtHiDJXzvRmKaUsrhBd4NZf8nsj
+	 utq1JHLr9eIjzl6CpwiXfCVt0QmTGGkAg1v6FwH/0m2BnBP2GiBFfVnC6bq7jO+fbK18D
+	 LWLNVbq+irJeI4+j3szf3kPUBgaCnrgbBx+i2kRfIS3D0os3YthANh1yj1XWRo8EhRpsi
+	 2MWv/Hhz2wFlh9vEX+Uw21vGbvmG/1IrpTN24j0hTWaVLKDv+EBifKtoQ1SfVOpiq7sJg
+	 pkpce55mzhqF6aX2yHasd+5Lb3MpDgr1Z+MCnMcpZKbELER5XexBxkiS4/RHnDxNFNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FHx+HsHO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="lEj/pvVe";
+	arc=none smtp.remote-ip=195.10.208.40
+Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77033606A325;
-	Thu, 10 Dec 2026 15:34:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FHx+HsHO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9441F0092B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89614606A32F;
 	Thu, 10 Dec 2026 15:34:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916846;
-	bh=s5yvWDo8lqnk6nQGOu1GottjqUEV+j9Fb3i1bDt1GyQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FHx+HsHOeRdESN6ldL4LeN4/A6kwnkGMGI53HeMHV1C7TWU/TOYPQqv47xQRvZ4uZ
-	 ZhfQd7fH6aMKKQLtusEmDKW5ij9rjIgE9CUAYE5u/R/LC8jEaMCHwMm0arJ877H+bB
-	 95p4dCYpsWQjK+XCQRddFN7yj3UeDWSFpFkARR4o=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	Marc Herrero <marcht@proton.me>,
-	Mark Brown <broonie@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 009/443] ASoC: qcom: audioreach: use a 32-bit container for S24_LE PCM
-Date: Thu, 10 Dec 2026 14:33:32 +0100
-Message-ID: <20261210134020.089727505@linuxfoundation.org>
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89614606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lEj/pvVe
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jlcF54nV5zFpYN;
+	Thu, 10 Dec 2026 16:34:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796916841;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nH4kln9QVkNAHlZNmQotmyyLBcTJs+e1l2uJi/lZca0=;
+	b=lEj/pvVekxR8fm8adpzE7WC9yM370TEPjE0E0QJBUZORm7KXmLzOl3FRPsJmS8nqE52sVT
+	AP8yB/X//Oh0Mq/CKJnP1Fge2KnA5h3q5az8Oj/OioPh4Pa92Gki7oCWwqt7l6aOoQeZW7
+	R/mK/T8qSQUpxtso/7Q/DVLPRc+aNvvf5y1S0y2FZQTjJDwtm7L4E5FvnqJl7AS0RJJIxw
+	Va8hYCIvwHeguoQeSFZsaf/ePrJA1/S5cqlvqeg5QGW7Ij05PyBDS/xz2ZEnvsaeZcpN+Y
+	wxB+FmOA8HDcNWTPscPUAoGwzMGmpLdUfVHlIjrXgbiuBOxqoEpanobSwXXpfQ==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	janislacis06@gmail.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	sriram.yagnaraman@ericsson.com,
+	kurt@linutronix.de,
+	maciej.fijalkowski@intel.com,
+	hkallweit1@gmail.com,
+	joe@dama.to,
+	rafael@kernel.org,
+	sven.auhagen@voleatech.de,
+	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v7 1/7] igb: don't wait for RTNL when runtime suspending
+Date: Thu, 10 Dec 2026 16:33:49 +0100
+Message-ID: <20261210153355.1911412-1-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-References: <20261210134019.829754986@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+In-Reply-To: <179625984756.3146.12429470298021311101@kernel.org>
+References: <20261202002317.3140591-2-antonio@mandelbit.com> <179625984756.3146.12429470298021311101@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,82 +97,15 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jlcF54nV5zFpYN
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+> This isn't a bug, but struct igb_adapter has this comment further down:
 
-------------------
+Moved to the bottom in v8, with the other work item.
 
-From: Marc Herrero <marcht@proton.me>
+> This is a pre-existing issue in a sibling driver, not something
+> introduced by this patch. Does igc have the same RTNL vs RPM_SUSPENDING
 
-[ Upstream commit feb416ba626e95b12fc238587f8fee93cae66c9c ]
-
-SNDRV_PCM_FORMAT_S24_LE carries 24 valid bits in a 32-bit container, but
-audioreach_shmem_set_media_format() and audioreach_pcm_set_media_format()
-set bits_per_sample = bit_width = 24 in PARAM_ID_MEDIA_FORMAT and
-PARAM_ID_PCM_OUTPUT_FORMAT_CFG, which tells the DSP that the samples are
-packed 3-byte words.
-
-q6apm-dai advertises S24_LE, so with a topology that allows it on a
-playback front end the DSP walks the buffer with the wrong stride. On
-QCS6490 (Radxa Dragon Q6A) this crashes the ADSP audio_process:
-
-  PDM: service 'audio_process' crash: 'EX:audio_process:0x2:...'
-  q6apm-lpass-dais ...: Failed to start APM port 113
-  remoteproc remoteproc0: crash detected in adsp: type fatal error
-
-Use the container size (32) for 24-bit data and keep bit_width = 24,
-alignment = PCM_LSB_ALIGNED and q_factor = 23. With this change S24_LE
-playback works on the headphone path (codec DMA RX -> LPASS RX macro ->
-WCD9385), tested with the back end at S16_LE, S24_LE and S32_LE and at
-48, 96 and 192 kHz.
-
-The DSP then reads each 32-bit word as Q23, so S24_LE samples must be
-sign-extended into the top byte, as alsa-lib's conversions do.
-
-Fixes: 25ab80db6b13 ("ASoC: qdsp6: audioreach: add module configuration command helpers")
-Cc: stable@vger.kernel.org
-Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Signed-off-by: Marc Herrero <marcht@proton.me>
-Link: https://patch.msgid.link/20261116-q6apm-fixes-v2-1-ea89fb43316a@proton.me
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Replaced media_cfg->bits_per_sample = mcfg->bit_width with a 24→32 ternary in both functions, adapted to the older tree's context and one less indentation level in the shmem function. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- sound/soc/qcom/qdsp6/audioreach.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 918c9d3f49388..5a8910b6a7209 100644
---- a/sound/soc/qcom/qdsp6/audioreach.c
-+++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -849,7 +849,12 @@ static int audioreach_pcm_set_media_format(struct q6apm_graph *graph,
- 	media_cfg->interleaved = module->interleave_type;
- 	media_cfg->num_channels = mcfg->num_channels;
- 	media_cfg->q_factor = mcfg->bit_width - 1;
--	media_cfg->bits_per_sample = mcfg->bit_width;
-+	/*
-+	 * bit_width is the number of valid bits in a sample, bits_per_sample
-+	 * the size of the container it is stored in. S24_LE keeps 24 valid
-+	 * bits in a 32-bit container, so it is 24/32, not packed 24/24.
-+	 */
-+	media_cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
- 
- 	if (num_channels == 1) {
- 		media_cfg->channel_mapping[0] = PCM_CHANNEL_L;
-@@ -909,7 +914,8 @@ static int audioreach_shmem_set_media_format(struct q6apm_graph *graph,
- 	cfg->sample_rate = mcfg->sample_rate;
- 	cfg->bit_width = mcfg->bit_width;
- 	cfg->alignment = PCM_LSB_ALIGNED;
--	cfg->bits_per_sample = mcfg->bit_width;
-+	/* S24_LE: 24 valid bits in a 32-bit container, see above */
-+	cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
- 	cfg->q_factor = mcfg->bit_width - 1;
- 	cfg->endianness = PCM_LITTLE_ENDIAN;
- 	cfg->num_channels = mcfg->num_channels;
--- 
-2.53.0
-
-
-
+Yes, igc's fixes will be sent separately, once they have been tested on
+igc hardware.
