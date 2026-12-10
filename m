@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896892;
-	b=PoYkOn7VgI4dh23CxEWpFPA11l/+lip8J6l446BCZ1lbPHSrb1l3u8/+zqy1snFbKhOw
-	 4PW+vYppRMzpEb7vfiL3Nz0uI5guhLMUpzH1yAnt/9LJxRFxyILV4gEpxuF9pNW6Q5z6P
-	 6tSL96XUkogkKTCfalGbSOuDm13Jdw870awQk95Cgc7vMcroGXVMM03El3fkFIXyERy/x
-	 OMrVwb1+Tjdvg/9IK3W0SPnQ7CY15TYjoxuep6eeXhNBW7FABZDA6VNjfyi39i9pUGgaT
-	 PUq59xNgckoKQOhQRRnFVHDp+Op8+1/PijKfVQdKnXF7tEkkPaw6uogIVZtoiNy/6cg==
+	t=1796896922;
+	b=S4jfZCDI2kv758kR++8uf3ir06oLKJ/Aj/A5HtGwbhXvX3dt9b283OIDGotlci8k98nM
+	 NgQfkGBleKWctiPYfULAdL3JYUwsgEcIMxyx1H+uhYMcmGVpBkCDOAGgzKvWGbgmmfqXZ
+	 PrUprui973JFg0vpNVoIvq89CZbA9W/MDVEg9AIwG1heM73h2AnmlUBciU/lUgvx7Oqqj
+	 LfuNx5u5/IeZJLpsLZt9J9tW7eI1ZQm+Oqb0UZxALmAnZGdJ/d5d7bZf5yFXJKqQHqwlN
+	 PdH6rWxsRWotqrtClmvaM3MkOr+sA6aEvnzTLLOfMj9Aem+rie9Z/dGCYUjCklY5EpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896922;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=gMS5hNp8/Sfg0T0u97OU2QGxr6FXenHapBZjo6E/DwQ=;
-	b=VCHZmrP3F6S09iCvExjnnXH09xCDKSt/Ax9VPB/01gc7wThH7DQZ/ZqSG/chW+eOKaje
-	 PNXQ86NCGTxgCL273efWZx00bEwdONveYkNUVmyYCVhfdzSd8pTpnwWF745Bf4oXmJ50f
-	 RpMuaaBGuYAP203ymo87kRhCyWvgu3lUTUEV951rCqSQkEswgegp8NAYlyZZtMjTIAHpm
-	 ynkpbuwutKDdtAJD1oM6TOqWvQngYxjJf2PgDUYvOGoqGSbGJOx4Ho7oKyRoiHTIVvbSl
-	 9GoxLtlX2skxY5WVngRPuXMf89UgXztsn452HP6E9suwdG6VCfCD3XIlomsF4doyudg==
+	bh=JpgOeOJQ5ectkQfTUBbO0m+queb3dTuZozU0Gehei+Q=;
+	b=YREbBrCvINk+/nIN+4kLNTgYX2PBqSV+rTfBGVAVkpGXcnYBa6Wc91eKVIT87d7nhWxT
+	 InoEA9Ph6lhuZnlEZCp0PpQ19TipcqCjC3YFi8OlKllM5q5wzhOcKwHmmfR9Q4hvUbaAM
+	 2Dug4AxNayQ58OXSDdor8MJws6AQNf4nRZEVkliKIAzWRHM4lKH9m813MUW6fFLYR1a5h
+	 YMjTvCAhpInxtREXLhyEmoxkX2z03xOkSmzYGtkgP2OjPTxvdnd0pUNSRToahrTEOnBNm
+	 QRZrcLgVtf7GuDPOdoM3ReMZZIeBEkfGjFMgrapEvAbcC/hd2QyITNZ8ou8yAwLF1xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bhkU+k0E;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LOGY1ZVu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29265606A330
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:01:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B17A5606A339
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:02:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bhkU+k0E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 222F61F00936;
-	Thu, 10 Dec 2026 10:01:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LOGY1ZVu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5FB21F01D6A;
+	Thu, 10 Dec 2026 10:02:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896891;
-	bh=gMS5hNp8/Sfg0T0u97OU2QGxr6FXenHapBZjo6E/DwQ=;
+	s=korg; t=1796896922;
+	bh=JpgOeOJQ5ectkQfTUBbO0m+queb3dTuZozU0Gehei+Q=;
 	h=Subject:To:Cc:From:Date;
-	b=bhkU+k0E99OiFQPiKQGL5BwS6+Mn4F7XZc9U8WZ+nM3/0Gyejx+J2LSsM9iY5GY5u
-	 sJHwidzSyuieoqLFEhty0d4m48avZMbVRx5qD66R4TVSGF1IbXcb8wQGBi80n+13oB
-	 WITwYWAIWqGXpPh7ldVd74MzvVVF9YF6b7x/+2kE=
-Subject: FAILED: patch "[PATCH] watchdog: core: Don't report time left for a stopped watchdog" failed to apply to 6.1-stable tree
-To: nhat.tranminhk2@gmail.com,linux@roeck-us.net
+	b=LOGY1ZVuGCtplAIPGnBLjIP/xTYuCLigq3sboRhVG9xL0aLB6jFESOVCV1MXRkYVY
+	 Nv3qd8K/rtP2pRmr0jMIUJ1g8VvNZGepZtWjXobTAEIekVDfKq1WDS5gBc9eixkRE0
+	 fbFNucNzzkxYoJUQjjemlI6Eac0/Td/aauRspuEQ=
+Subject: FAILED: patch "[PATCH] pmdomain: rockchip: Only put clocks that have been" failed to apply to 6.1-stable tree
+To: me@ziyao.cc,ulfh@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 11:01:16 +0100
-Message-ID: <2026121016-anger-semifinal-55fd@gregkh>
+Date: Thu, 10 Dec 2026 11:01:59 +0100
+Message-ID: <2026121059-pamphlet-making-ef44@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x 7ad760b1be330ae39e67fa0f405bb6518f82c861
+git cherry-pick -x c671660ea0afeada9b6694a5a25a276bbb81e2dc
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121016-anger-semifinal-55fd@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121059-pamphlet-making-ef44@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,77 +79,45 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 7ad760b1be330ae39e67fa0f405bb6518f82c861 Mon Sep 17 00:00:00 2001
-From: Nhat Tran <nhat.tranminhk2@gmail.com>
-Date: Sat, 21 Nov 2026 12:29:50 +0700
-Subject: [PATCH] watchdog: core: Don't report time left for a stopped watchdog
+From c671660ea0afeada9b6694a5a25a276bbb81e2dc Mon Sep 17 00:00:00 2001
+From: Yao Zi <me@ziyao.cc>
+Date: Thu, 5 Nov 2026 00:12:56 +0000
+Subject: [PATCH] pmdomain: rockchip: Only put clocks that have been
+ successfully obtained
 
-watchdog_get_timeleft() calls the driver's ->get_timeleft() regardless
-of whether the watchdog is running. It is reachable through the sysfs
-timeleft attribute, which is world readable with CONFIG_WATCHDOG_SYSFS=y,
-and through WDIOC_GETTIMELEFT, also after the watchdog was stopped with
-WDIOS_DISABLECARD while the device is still open.
+Since pd->num_clks represents the number of clocks described in
+devicetree, invoking clk_bulk_put() with it will put invalid pointers
+when some clocks cannot be obtained, triggering a warning in CCF like,
 
-Drivers may not be able to access the hardware while the watchdog is
-stopped. omap_wdt only holds a runtime PM reference while the watchdog
-is running, so on a BeagleBone Black (AM335x) reading the counter of a
-stopped watchdog triggers an external abort. Any unprivileged user can
-hit it through sysfs:
-
-  $ cat /sys/class/watchdog/watchdog0/timeleft
-  Unhandled fault: external abort on non-linefetch (0x1028) at 0xf9e35028
-  Internal error: : 1028 [#1] SMP ARM
-  PC is at omap_wdt_get_timeleft+0x4/0x14
-  LR is at watchdog_get_timeleft+0x24/0x130
+  WARNING: drivers/clk/clk.c:4844 at __clk_put+0xf8/0x12c, CPU#0: swapper/0/1
   Call trace:
-   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
-   watchdog_get_timeleft from timeleft_show+0x3c/0x80
-   timeleft_show from dev_attr_show+0x18/0x4c
-   dev_attr_show from sysfs_kf_seq_show+0xa0/0x138
-   ...
+    __clk_put+0xf8/0x12c (P)
+    clk_put+0x10/0x20
+    clk_bulk_put+0x38/0x60
+    rockchip_pm_add_one_domain+0x2b0/0x468
+    rockchip_pm_domain_probe+0xd4/0x2f0
+    platform_probe+0x80/0xac
+    ...
 
-and the same happens with WDIOS_DISABLECARD followed by
-WDIOC_GETTIMELEFT on the open device, once the module has idled:
+Invoke clk_bulk_put() with the counter used in the loop of obtaining
+clocks instead.
 
-  Call trace:
-   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
-   watchdog_get_timeleft from watchdog_ioctl+0x494/0x668
-   watchdog_ioctl from sys_ioctl+0x128/0xbcc
-   sys_ioctl from ret_fast_syscall+0x0/0x54
-
-If the ioctl comes before the module has idled, the read succeeds but
-reports 59 seconds left for a watchdog that is stopped.
-
-A stopped watchdog will not reboot the system, so report 0 time left
-when neither WDOG_ACTIVE nor WDOG_HW_RUNNING is set, without calling
-into the driver. This matches the software fallback for drivers without
-->get_timeleft(), which already decays to 0 once the watchdog is no
-longer pinged.
-
-Tested on a BeagleBone Black: with the watchdog stopped, both the sysfs
-attribute and WDIOC_GETTIMELEFT after WDIOS_DISABLECARD return 0; with
-the watchdog started through /dev/watchdog0, timeleft counts down as
-before (59, then 56 three seconds later).
-
-Fixes: 452fafed839e ("watchdog: omap_wdt: implement get_timeleft")
+Fixes: d8b384777066 ("pmdomain: rockchip: fix clock leak on domain probe failure")
 Cc: stable@vger.kernel.org
-Suggested-by: Guenter Roeck <linux@roeck-us.net>
-Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
-Link: https://patch.msgid.link/20261121052950.287506-1-nhat.tranminhk2@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Yao Zi <me@ziyao.cc>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 
-diff --git a/drivers/watchdog/watchdog_dev.c b/drivers/watchdog/watchdog_dev.c
-index aad3f1f1b4ce..9b175730fa98 100644
---- a/drivers/watchdog/watchdog_dev.c
-+++ b/drivers/watchdog/watchdog_dev.c
-@@ -445,6 +445,9 @@ static void watchdog_get_timeleft(struct watchdog_device *wdd,
- {
- 	*timeleft = 0;
+diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
+index a8b993f37003..2695205d421e 100644
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -931,7 +931,7 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
+ err_unprepare_clocks:
+ 	clk_bulk_unprepare(pd->num_clks, pd->clks);
+ err_put_clocks:
+-	clk_bulk_put(pd->num_clks, pd->clks);
++	clk_bulk_put(i, pd->clks);
+ 	return error;
+ }
  
-+	if (!watchdog_active(wdd) && !watchdog_hw_running(wdd))
-+		return;
-+
- 	if (wdd->ops->get_timeleft) {
- 		*timeleft = wdd->ops->get_timeleft(wdd);
- 	} else {
 
