@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942391;
-	b=hz6xPIi7tZvj/utc8mJIdRxl3H3+/Wt1eDHpJvt7Df9+IlqkgTVLXx/6ptdcmkrIxfED
-	 xzekIcwiJPPUs1BkimCZn7+U4fP5CaJckX9HCShlmqJinnZBrJIb46daQrTr7dj/6s4Iv
-	 V76IalzNTBrj0WIbWGnB7mXhLyMofEnM4la4RuQvEM/caDbF2FK7Hxuzy0K50MdV1zvdK
-	 OCiHF9AHx4nkej7Bafwd7y8K5m2xM+anLA/uxx2cxkvIAJogJpMrO18azqXjhXSBmY7sl
-	 xUnTE9DBIgnrPtM3lKNYAgujkzSs4Jq0VTcykQ6wI/6erlemIpLNPCBbB+nAHxEOqHQ==
+	t=1796942392;
+	b=rU5n/8AmSRdEua8iBsp2zME5MwxCd1prTEFyI1rUDj3ZkH1oaFG2GGNYb/WC7f9+9Ukz
+	 dRh1ONalSug99QmuqucwExijicEHn/yLKX4rtJ4I3wW8xSur+/RmHsCeGiqoc73AmFlQy
+	 ieItnC6ADYNcYdSM3SnLhkyDhveDvtkrzk3BD+xOhcLybE9JVsc8EljfZgTVHrOQON0Oy
+	 9qB0qWcPofg6J+bjkxyUYyX/kDLAOaj5q3e5aDh58IOpglsMvmdTYHkV8Hud20v4qny/1
+	 N0GKGUUcc62JhzFgYzRiAcHpwHM1y74PycAEwT6fFAK+WL8JbIJAOTPurkG66gGNjcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942392;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=vcPaUEwWUsRMhPoP6Xb3Ilevcbz4+Mjwk5G3Tz/wDkw=;
-	b=cghmdV72i4xgJpcrwVKdWwZD7bR1MZJogs1vwU8OwwVN+NH9lRL4at0J4JIu95uoY75R
-	 OhlH2ExOW8cXoFK00pvZvtcllzJafhQzIZoL4vG0uoei36lhYaou/xOv9vpPY8jFZfucQ
-	 1jBKxwzUT8rAfZQE5bn9xbtRnqOf9KiHSAo2Nw8wfbKdWXo9z92zGHjScCfMsqrAgsO6P
-	 fKNKZVJeylg6vAO9ZuEkeUU/2fhtyy2bv1u5IhmKkR4BZN9FAPq72AEH/H/PM0MTEzsap
-	 l5d4Exp+TFZXG/Iuz2jQ9Sdt+vqUdJaAOXnPzoPnEkSwJn43DyI7LRvVJwWpTvCDpcw==
+	bh=9nwmpInQ5gjYRyvW9Xa+d/ite11nPCwX3ICjwUIuvR4=;
+	b=d4oFD6tXFlGYLGyFzEeEE9Uz8GEwBc/u/fNvy5qLeXWJJEjOBr3AmqeM7E/lP0Y+k+gA
+	 rUJysXoNH3GxlBlKBazmbDSBQwoC37FWTr6eO/wB3r91In5fFUZth6X3FhfrkfvrrlJ13
+	 v7RvogkzFWt7MpqXgYw255RHYrJdO6duxlaY2Cl+vwj2Xrp0HbncfN/A2NnKEaaZmWVyW
+	 goQGbDla1XaflbWWz5nBvcTXyVOP7efb3A9QAsUbuOeyHnYftDEpLBTku/7xLtZj3M/6A
+	 UBUP1xnIITg7RZ5ovjW2yVSQ2YLeuUeEQny0RntTt9mHTIXthazs/aXtXDNVMS6yJvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XOzZUIVz;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yJEFkbNs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FCB3606A31D;
-	Thu, 10 Dec 2026 22:39:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8264606A325;
+	Thu, 10 Dec 2026 22:39:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XOzZUIVz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28F961F0092B;
-	Thu, 10 Dec 2026 22:39:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yJEFkbNs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54A721F0092B;
+	Thu, 10 Dec 2026 22:39:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942391;
-	bh=vcPaUEwWUsRMhPoP6Xb3Ilevcbz4+Mjwk5G3Tz/wDkw=;
+	d=linux-foundation.org; s=korg; t=1796942392;
+	bh=9nwmpInQ5gjYRyvW9Xa+d/ite11nPCwX3ICjwUIuvR4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=XOzZUIVzgBLaieD/Lv9Cjvxb5Qa/VgDhRGm84xi3cla4WxF7jrQZqztSX2z1GETpA
-	 yY4m9Yw38XzNLsLxgkEPz0LXU0ImQfm7y035zyrMMs3RZHApsb13zZ6YZWI9IKKDFh
-	 MKHbdNRlJrA5AMCWpj5yoaTYBVUxSb9rbuQl9VNs=
-Date: Thu, 10 Dec 2026 14:39:50 -0800
+	b=yJEFkbNsslpLP/PuTftHE1N2iQu0TaBr4ymbtsIJHrXVvkPtMKc+ZQLa85aAjEB9E
+	 A0sqk4zCRH7vPGPEcC2dLpnyE1MYgh4HtUsGivVrc6vMAz6jUV1XKNWMY+iKrwlZE/
+	 JbUbz/AvTTPlsbWXWzm4SoBHLTvFCRjxqWa5+e5w=
+Date: Thu, 10 Dec 2026 14:39:51 -0800
 To: mm-commits@vger.kernel.org,will@kernel.org,vivek.kasireddy@intel.com,
 	vbabka@kernel.org,svens@linux.ibm.com,surenb@google.com,
 	stable@vger.kernel.org,skhan@linuxfoundation.org,rppt@kernel.org,
 	riel@surriel.com,rdunlap@infradead.org,peterz@infradead.org,
-	peterx@redhat.com,osalvador@suse.de,npiggin@gmail.com,
+	peterx@redhat.com,osalvador@suse.de,osalvador@kernel.org,npiggin@gmail.com,
 	nao.horiguchi@gmail.com,muchun.song@linux.dev,mhocko@suse.com,
-	mgorman@suse.de,mason@kernel.org,luojiajun3@huawei.com,ljs@kernel.org,
-	linmiaohe@huawei.com,liam@infradead.org,leitao@debian.org,kraxel@redhat.com,
-	josef@toxicpanda.com,jgg@ziepe.ca,hughd@google.com,hca@linux.ibm.com,
-	gourry@gourry.net,gor@linux.ibm.com,corbet@lwn.net,borntraeger@linux.ibm.com,
+	mgorman@suse.de,luojiajun3@huawei.com,ljs@kernel.org,linmiaohe@huawei.com,
+	liam@infradead.org,leitao@debian.org,kraxel@redhat.com,josef@toxicpanda.com,
+	jgg@ziepe.ca,hughd@google.com,hca@linux.ibm.com,gourry@gourry.net,
+	gor@linux.ibm.com,david@kernel.org,corbet@lwn.net,borntraeger@linux.ibm.com,
 	baolin.wang@linux.alibaba.com,arnd@arndb.de,apw@canonical.com,
 	aneesh.kumar@kernel.org,airlied@redhat.com,agordeev@linux.ibm.com,
-	ackerleytng@google.com,4ncienth@gmail.com,david@kernel.org,
+	ackerleytng@google.com,4ncienth@gmail.com,mason@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261116-fixes_hugetlb-v2-10-4dd9e94ea9ac@kernel.org>
-References: <20261116-fixes_hugetlb-v2-10-4dd9e94ea9ac@kernel.org>
-Subject: [merged mm-stable] mm-hugetlb-count-again-if-the-reserve-map-shrank.patch removed from -mm tree
-Message-Id: <20261210223951.28F961F0092B@smtp.kernel.org>
+In-Reply-To: <20261116-fixes_hugetlb-v2-11-4dd9e94ea9ac@kernel.org>
+References: <20261116-fixes_hugetlb-v2-11-4dd9e94ea9ac@kernel.org>
+Subject: [merged mm-stable] hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch removed from -mm tree
+Message-Id: <20261210223952.54A721F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,58 +67,47 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: count again if the reserve map shrank
+     Subject: hugetlbfs: do not grow a sealed file in mmap()
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
+     hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb: count again if the reserve map shrank
-Date: Mon, 16 Nov 2026 19:29:31 +0100
+From: Chris Mason <mason@kernel.org>
+Subject: hugetlbfs: do not grow a sealed file in mmap()
+Date: Mon, 16 Nov 2026 19:29:32 +0100
 
-hugetlb_reserve_pages() asks region_chg() how many pages of the range are
-missing in the reserve map, charges the cgroup, the subpool and the pool
-for that many, and then lets region_add() fill the gaps.
+hugetlbfs_file_mmap() grows a file when a writable mapping extends beyond
+EOF. We are missing seal checks similar to hugetlbfs_setattr() and
+hugetlbfs_fallocate(), allowing a user to grow a file that has F_SEAL_GROW
+set.
 
-It copes with region_add() adding less, because a concurrent fault added
-an entry in the meantime; however, it does not expect it to add more.
+To fix it, skip the resize when F_SEAL_GROW is set; mmap() still succeeds
+without growing the file.
 
-Since restore_reserve_on_error() can delete the entry of an allocation
-that failed later on, entries also disappear without the inode lock that
-mmap() holds. For a previously unreserved page, UFFDIO_COPY can do this
-when the source is not resident: it allocates a folio, which adds the
-entry, fails to copy with page faults disabled, and takes both back.
-memfd_alloc_folio() does it when it has made a reservation and gets no
-folio it may pin.
+We currently also allow CoW mappings to grow a file. Disallowing this,
+maybe even only for read-only file descriptors, could break existing
+userspace, so we have to be more careful. QEMU's file backend is an
+example user that might rely on such things, and would suddenly start
+getting SIGBUS when faulting in memory outside EOF.
 
-If region_chg() sees such an entry and region_add() does not, an entry is
-added that nothing was charged for. When we later delete it,
-we decrement resv_huge_pages and uncharge the cgroup once too often:
+So be careful and focus on F_SEAL_GROW for now.
 
-  WARNING: mm/page_counter.c:60 at page_counter_uncharge+0xe2/0x160
+Fix generated by an LLM and sent by Chris Mason in private.
 
-Similarly, HugePages_Rsvd will underflow.
-
-Tell region_add() how much has been accounted for and let it refuse to
-add more. Convert it to a region_add_limited() for that purpose.
-hugetlb_reserve_pages() then undoes what it has done, as for any other
-failure of region_add(), and starts again.
-
-Note that we move hugetlb_vma_lock_free() so we can retain the allocated
-VMA lock object as we retry.
-
-Limit retries to 10 to avoid livelock under repeated concurrent rollbacks.
-Return -ENOMEM if the retries are exhausted.
-
-Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-10-4dd9e94ea9ac@kernel.org
-Fixes: 846be08578ed ("mm/hugetlb: expand restore_reserve_on_error functionality")
+[david@kernel.org: drop comment; simplify+extend description]
+Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-11-4dd9e94ea9ac@kernel.org
+Fixes: ff62a3421044 ("hugetlb: implement memfd sealing")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Josef Bacik <josef@toxicpanda.com>
-Cc: Muchun Song <muchun.song@linux.dev>
+Acked-by: Muchun Song <muchun.song@linux.dev>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+  Link: https://lore.kernel.org/20261116-fixes_hugetlb-v2-11-4dd9e94ea9ac@kernel.org
+  Link: https://lore.kernel.org/179460657279.482102.3328777708780344971.b4-reply@b4
+Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
 Cc: Mel Gorman <mgorman@suse.de>
@@ -152,165 +141,54 @@ Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
 Cc: Sven Schnelle <svens@linux.ibm.com>
 Cc: Arnd Bergmann <arnd@arndb.de>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Chris Mason <mason@kernel.org>
+Cc: Josef Bacik <josef@toxicpanda.com>
 Cc: Daehyeon Ko <4ncienth@gmail.com>
 Cc: luojiajun <luojiajun3@huawei.com>
 Cc: Ackerley Tng <ackerleytng@google.com>
-Cc: "Gregory Price (Meta)" <gourry@gourry.net>
 Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |   60 ++++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 45 insertions(+), 15 deletions(-)
+ fs/hugetlbfs/inode.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-count-again-if-the-reserve-map-shrank
-+++ a/mm/hugetlb.c
-@@ -739,26 +739,36 @@ out_of_memory:
-  * region_del.  The extra needed entries will be allocated.
-  *
-  * regions_needed is the out value provided by a previous call to region_chg.
-+ * limit is what the caller has accounted for.  If more huge pages would have
-+ * to be added, because somebody has deleted from the range since region_chg,
-+ * nothing is added and -EAGAIN is returned.
-  *
-  * Return the number of new huge pages added to the map.  This number is greater
-  * than or equal to zero.  If file_region entries needed to be allocated for
-  * this operation and we were not able to allocate, it returns -ENOMEM.
-- * region_add of regions of length 1 never allocate file_regions and cannot
-- * fail; region_chg will always allocate at least 1 entry and a region_add for
-- * 1 page will only require at most 1 entry.
-- */
--static long region_add(struct resv_map *resv, long f, long t,
--		       long in_regions_needed, struct hstate *h,
--		       struct hugetlb_cgroup *h_cg)
-+ * Ranges of length 1 never require allocating file_regions and cannot fail
-+ * if limit is at least 1; region_chg will always allocate at least 1 entry
-+ * and adding 1 page will only require at most 1 entry.
-+ */
-+static long region_add_limited(struct resv_map *resv, long f, long t,
-+		long in_regions_needed, struct hstate *h,
-+		struct hugetlb_cgroup *h_cg, long limit)
- {
- 	long add = 0, actual_regions_needed = 0;
+--- a/fs/hugetlbfs/inode.c~hugetlbfs-do-not-grow-a-sealed-file-in-mmap
++++ a/fs/hugetlbfs/inode.c
+@@ -157,7 +157,8 @@ static int hugetlbfs_file_mmap(struct fi
+ 		goto out;
  
- 	spin_lock(&resv->lock);
- retry:
- 
--	/* Count how many regions are actually needed to execute this add. */
--	add_reservation_in_range(resv, f, t, NULL, NULL,
--				 &actual_regions_needed);
-+	/*
-+	 * Count how many regions are actually needed to execute this add.
-+	 * Fail if the number of huge pages to add exceeds limit.
-+	 */
-+	add = add_reservation_in_range(resv, f, t, NULL, NULL,
-+				       &actual_regions_needed);
-+	if (add > limit) {
-+		spin_unlock(&resv->lock);
-+		return -EAGAIN;
-+	}
- 
- 	/*
- 	 * Check for sufficient descriptors in the cache to accommodate
-@@ -794,6 +804,13 @@ retry:
- 	return add;
- }
- 
-+static long region_add(struct resv_map *resv, long f, long t,
-+		long in_regions_needed, struct hstate *h,
-+		struct hugetlb_cgroup *h_cg)
-+{
-+	return region_add_limited(resv, f, t, in_regions_needed, h, h_cg, t - f);
-+}
-+
- /*
-  * Examine the existing reserve map and determine how many
-  * huge pages in the specified range [f, t) are NOT currently
-@@ -6925,7 +6942,7 @@ long hugetlb_reserve_pages(struct inode
- 	struct resv_map *resv_map;
- 	struct hugetlb_cgroup *h_cg = NULL;
- 	long gbl_reserve, regions_needed = 0;
--	int err;
-+	int err, retries = 0;
- 
- 	/* This should never happen */
- 	if (from > to) {
-@@ -6947,6 +6964,7 @@ long hugetlb_reserve_pages(struct inode
- 	if (vma_flags_test(&vma_flags, VMA_NORESERVE_BIT))
- 		return 0;
- 
-+retry:
- 	/*
- 	 * Shared mappings base their reservation on the number of pages that
- 	 * are already allocated on behalf of the file. Private mappings need
-@@ -7025,7 +7043,8 @@ long hugetlb_reserve_pages(struct inode
- 	 * else has to be done for private mappings here
- 	 */
- 	if (!vma || vma_test(vma, VMA_MAYSHARE_BIT)) {
--		add = region_add(resv_map, from, to, regions_needed, h, h_cg);
-+		add = region_add_limited(resv_map, from, to, regions_needed, h,
-+					 h_cg, chg);
- 
- 		if (unlikely(add < 0)) {
- 			hugetlb_acct_memory(h, -gbl_reserve);
-@@ -7088,17 +7107,28 @@ out_uncharge_cgroup:
- 	hugetlb_cgroup_uncharge_cgroup_rsvd(hstate_index(h),
- 					    chg * pages_per_huge_page(h), h_cg);
- out_err:
--	hugetlb_vma_lock_free(vma);
--	if (!vma || vma_test(vma, VMA_MAYSHARE_BIT))
-+	if (!vma || vma_test(vma, VMA_MAYSHARE_BIT)) {
- 		/* Only call region_abort if the region_chg succeeded but the
- 		 * region_add failed or didn't run.
- 		 */
- 		if (chg >= 0 && add < 0)
- 			region_abort(resv_map, from, to, regions_needed);
--	if (vma && is_vma_resv_set(vma, HPAGE_RESV_OWNER)) {
-+		/*
-+		 * A concurrent rollback removed entries after region_chg()
-+		 * counted the range, so we charged for too few pages and
-+		 * have to recount, recharge, and try again. Limit retries
-+		 * to avoid livelock under repeated rollbacks.
-+		 */
-+		if (err == -EAGAIN) {
-+			if (retries++ < 10)
-+				goto retry;
-+			err = -ENOMEM;
-+		}
-+	} else if (is_vma_resv_set(vma, HPAGE_RESV_OWNER)) {
- 		kref_put(&resv_map->refs, resv_map_release);
- 		set_vma_resv_map(vma, NULL);
- 	}
-+	hugetlb_vma_lock_free(vma);
- 	return err;
- }
- 
+ 	ret = 0;
+-	if (vma_test(vma, VMA_WRITE_BIT) && inode->i_size < len)
++	if (vma_test(vma, VMA_WRITE_BIT) && inode->i_size < len &&
++	    !(HUGETLBFS_I(inode)->seals & F_SEAL_GROW))
+ 		i_size_write(inode, len);
+ out:
+ 	inode_unlock(inode);
 _
 
-Patches currently in -mm which might be from david@kernel.org are
+Patches currently in -mm which might be from mason@kernel.org are
 
-mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
-mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch
-mm-hugetlb-restore-the-reservation-when-racing-with-another-reservation.patch
-mm-hugetlb-return-the-reservation-to-the-subpool-on-error.patch
-mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
-mm-hugetlb-keep-hpage_resv_unmapped-when-forking.patch
-mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
-mm-memfd-mark-new-hugetlb-folios-migratable.patch
-mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
-mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
-fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
-hugetlbfs-fix-integer-overflow-when-punching-holes.patch
-hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
-hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
-hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch
-mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch
-hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch
-mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas.patch
-mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
-mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
-mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
-mm-hugetlb-dont-unshare-pmds-without-pmd-table-sharing.patch
-mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
-mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
+kfence-use-a-nofault-store-to-zero-the-guard-page.patch
+mm-filemap-update-the-folio-order-range-atomically.patch
+mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
+mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
+mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
+mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
+mm-list_lru-fix-xarray-node-leak-at-destroy.patch
+mm-list_lru-charge-per-memcg-lists-and-xarray-nodes.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
+mm-make-mm_count-an-atomic_long_t.patch
 
