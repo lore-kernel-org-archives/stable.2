@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796930567;
-	b=4RXHLuQy5YUZuy3ACJSfoDULPyq5wd5X2/SWYXKw1mQDV3yZPJNsdVYtKkUQ8pMtx9UA
-	 h57mf6KRQUJVZidK8zv0E7xAC1OGrMn4VqeetWzQzAlgjqj51TmzeugPlgZ5c4FlygInt
-	 cd7cvM5kjXVGYDveE5EFt8vQdkwvX679Tf1OyP97cMTFxQnRNUfN5SGtZKfu7LMR8qP/N
-	 Wu+hSW9+5nYsWSJsRWSHpXhr3NlcmmkEMbjoBTz0xscFVToBtPeJ5ukuOQgr8/Q/PSct+
-	 yEMAC0zdDAc3bHH5RPWTCu27Y46WjpWlaeOjeEv7QfvbOaamicEljZwzkoMRJxZVFbw==
+	b=NU7XV/fwMIaCc/SB6Z1tSzm/mimH5yjSnJlxlwVro4AW6Koai0Xyz2vBqohVQz8nJFLR
+	 Edx0TPoJGk0JGcYPXl1PFMhyRTyCMsb5eQL4FBzdZCmAa3ZWiZkV2zDgcIrxvJE/T5vbG
+	 CUxrjuequC+mN9v0ZwtFnW3I+UKGRs6uyvmvxDEW5HmFUh1npSHrpRaZDRVRkEo6+V5bD
+	 a4iO0McSi0kpg7HdcS7wZo8Te5HW+p6DcnXhpk/1zq2+48ZtAAPED55vMupbEl8y8Bs2i
+	 8e8iZII2UxEWORN1apHa8ZpKwB/M62u2HXOMlw2RXftEdqyijuHwpaAjR3EmC4+CA6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796930567;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BzQQG/1DOhaxEDd/OspTxhv0LTDtvB6lmXppKOwbD6A=;
-	b=F/GVQYAVkPUCYZv72sESzozf1Nz6hbbVd3jLPSts1nrFq4sWX7DS/8azk1nLNjooONue
-	 pVgIkFgHxKAsQixZ7l+Pjl4o2HhJI6DSNQQ0HBlMEmJfCZbzNNWcKYpPYqV9KcXMxYlrd
-	 XZYgo1hiHRxj/W6NfvQJxSyGiDCr6Y1ALz95CHO2qqMF6qBmAnzF2YiQAGOq6NYhjgbb6
-	 IiL5bBAjhFRbL3aE0K/B1AuIz9Qn6rZPNoJy/gSYtzCnIXHBs6/Wk1CA1Dz5MNSh8wf9u
-	 dtaJ8ILIK4FDCsXMYUSlCUCvbWyX3wWLYHurZ+K0ZUk/dkC/Rd6CLFA+QsDIhrGJ2og==
+	bh=G4sn/B4G0SjLbJiAL5llAK2lju/EZjhuCuO7Bki65AY=;
+	b=zV1IsGHR79IUt0uNsPdwG4xjqbuvga/TxnDPgKDD7KMzpdbxDUyukRsVjKiojgLsnSuM
+	 XPG+SyvQ6+lx6hdXmFov8Q33vaHLatvlhSp9kwAgUci/VdMgmts4XO3C2p9tPVBXhWEPU
+	 S+nuXNZKFFOmjR0bgHusdDFekaZ2c6tXzDSrtNbKNZZq6W1YpSiZ8rTvqfaJ88fc4sC/D
+	 OP/wylwAlyXpcIBgRTAq9osrDiOJD2W+ECQOabGmbw2QY9RnsujnCSbeBirQ99OnYL3U7
+	 dX5nAOOLo8UnO8dztY3INqnr556v+z6chULzZSHmsvNH8ZvouQ0HWtWlxpHWC3Ua8kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/fqtifG";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xfv5wNxP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E05606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD74F606A325
 	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/fqtifG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 894B21F00936;
-	Thu, 10 Dec 2026 19:22:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xfv5wNxP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39EDE1F00A04;
+	Thu, 10 Dec 2026 19:22:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796930567;
-	bh=BzQQG/1DOhaxEDd/OspTxhv0LTDtvB6lmXppKOwbD6A=;
+	bh=G4sn/B4G0SjLbJiAL5llAK2lju/EZjhuCuO7Bki65AY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K/fqtifG29basc/leNXVNQBmo1FZe7IGJGhiU4spJEiYOLKsYlceFKRBehz9oywkg
-	 tuWisUOKgYScDcvYi5Da1VXmU8Vyf+OfNUxa7UCqYCM0Aeatr6isGqdlUdlewP5kUE
-	 7RU6C4gmZ+6hh/NPQWfiplG3xWv/kXFuEpEOiJPcpZ/Vx3Xm7mxbVxRfFlGXe7Wc+/
-	 4W77uM7eS9qXZcFuTsWolx9JVQ0UubtU48Hz27GN0qVMea26ARVEvqe3FraucFNO9i
-	 xAA20xy36QaESVAvQIAkuNvqfgGUmqmpVXLY6q283XjyIFykeKJsjKIrkbhhCr0FQP
-	 3A5wkUQqWhTLw==
+	b=Xfv5wNxPFZtZ85zM293Q7thYlSgtK9XB9XZxygLxIifWscajYEJRq85Umt1jRYOfw
+	 oyiP6yJuwDv6clwXx5cf8AgtbXAErhRK/BJSIPuXOBUyC99h7hSXL7IJNNS5Ql3onI
+	 3F2QuE9zbrBDqStour3vcQc4vT9N8LmI9VVff8lfc33qlg/7YHBZ1GchLd/CGIC13+
+	 VuuMalVLNUpj4q2BcUsoNBp2TcwYGFFrPwotn4OtTYVSNtJqc8U3wo7S+Z5S1IDZra
+	 Get1c+HkfeknHBUlaRqIWCCA42+Gr3jJrWimXS/SfCmVaPk/451+tap1O3S7FsFQQA
+	 MWInKJfdldpIQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Kees Cook <keescook@chromium.org>,
+Cc: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>,
+	Paul Moore <paul@paul-moore.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 1/2] overflow: Allow non-type arg to type_max() and type_min()
-Date: Thu, 10 Dec 2026 14:22:44 -0500
-Message-ID: <20261210191924.4107629-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y 2/2] selinux: reject a 65535-byte xfrm context that ctx_len cannot hold
+Date: Thu, 10 Dec 2026 14:22:45 -0500
+Message-ID: <20261210191924.4107629-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121056-litter-islamic-e03a@gregkh>
+In-Reply-To: <20261210191924.4107629-1-sashal@kernel.org>
 References: <2026121056-litter-islamic-e03a@gregkh>
+ <20261210191924.4107629-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,60 +62,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Kees Cook <keescook@chromium.org>
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-[ Upstream commit bd1ebf2467f9c5d157bec7b025e83f8ffdae1318 ]
+[ Upstream commit ccdf17db1bca87a0a8cce47d51a3cb21290b8536 ]
 
-A common use of type_max() is to find the max for the type of a
-variable. Using the pattern type_max(typeof(var)) is needlessly
-verbose. Instead, since typeof(type) == type we can just explicitly
-call typeof() on the argument to type_max() and type_min(). Add
-wrappers for readability.
+Commit 86c8db86af43 ("selinux: fix selinux_xfrm_alloc_user() to set
+correct ctx_len") made ctx_len count the terminating NUL. ctx_len is a
+__u16 and selinux_xfrm_alloc_user() only rejects str_len >= PAGE_SIZE.
+With 64K pages, str_len = 65535 passes, and ctx_len = str_len + 1 wraps
+to 0 (kmalloc_flex() stores the same truncated value first).
 
-We can do some replacements right away:
+ctx_str[] is __counted_by(ctx_len), so the following memcpy() of
+str_len bytes is checked against a buffer of size 0. With
+CONFIG_FORTIFY_SOURCE this ends in __fortify_panic():
 
-$ git grep '\btype_\(min\|max\)(typeof' | wc -l
-11
+  memcpy: detected buffer overflow: 65535 byte write of buffer size 0
+  kernel BUG at lib/string_helpers.c:1044!
+  ...
+   selinux_xfrm_state_alloc+0x18/0x24
+   security_xfrm_state_alloc+0x3c/0x6c
 
-Link: https://lore.kernel.org/r/20240301062221.work.840-kees@kernel.org
-Signed-off-by: Kees Cook <keescook@chromium.org>
-Stable-dep-of: ccdf17db1bca ("selinux: reject a 65535-byte xfrm context that ctx_len cannot hold")
+The memory written stays inside the allocation (65536 bytes for the
+string); without FORTIFY_SOURCE the context is stored with ctx_len 0.
+
+A user context of 65535 bytes can reach this hook through PF_KEY
+(af_key.c only limits sadb_x_ctx_len to PAGE_SIZE); the xfrm netlink
+path cannot, because there uctx->len (a __u16) includes the header.
+
+Reject a str_len that does not leave room for the NUL in ctx_len.
+
+Found while surveying callers of kmalloc_flex() whose __counted_by()
+counter is narrower than the count, with the help of an AI coding
+assistant (Claude); I reviewed the analysis and the fix. Tested on
+v7.4-rc2, arm64 with ARM64_64K_PAGES, FORTIFY_SOURCE and SELinux, under
+QEMU (GCC 15.2.0), with a KUnit case that passes a 65535-byte context to
+security_xfrm_state_alloc(): the unpatched kernel hits the BUG above,
+the patched one returns -ENOMEM. The PF_KEY path itself was not
+exercised.
+
+Cc: stable@vger.kernel.org
+Fixes: 86c8db86af43 ("selinux: fix selinux_xfrm_alloc_user() to set correct ctx_len")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/overflow.h | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ security/selinux/xfrm.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/overflow.h b/include/linux/overflow.h
-index e1e1c29abb561..4d8036015b7e9 100644
---- a/include/linux/overflow.h
-+++ b/include/linux/overflow.h
-@@ -31,8 +31,10 @@
-  * credit to Christian Biere.
-  */
- #define __type_half_max(type) ((type)1 << (8*sizeof(type) - 1 - is_signed_type(type)))
--#define type_max(T) ((T)((__type_half_max(T) - 1) + __type_half_max(T)))
--#define type_min(T) ((T)((T)-type_max(T)-(T)1))
-+#define __type_max(T) ((T)((__type_half_max(T) - 1) + __type_half_max(T)))
-+#define type_max(t)	__type_max(typeof(t))
-+#define __type_min(T) ((T)((T)-type_max(T)-(T)1))
-+#define type_min(t)	__type_min(typeof(t))
+diff --git a/security/selinux/xfrm.c b/security/selinux/xfrm.c
+index 0adf4099e57c4..2f1e49df23ecf 100644
+--- a/security/selinux/xfrm.c
++++ b/security/selinux/xfrm.c
+@@ -86,7 +86,8 @@ static int selinux_xfrm_alloc_user(struct xfrm_sec_ctx **ctxp,
+ 		return -EINVAL;
  
- /*
-  * Avoids triggering -Wtype-limits compilation warning,
-@@ -130,10 +132,10 @@ static inline bool __must_check __must_check_overflow(bool overflow)
+ 	str_len = uctx->ctx_len;
+-	if (str_len >= PAGE_SIZE)
++	/* ctx->ctx_len below includes the NUL and has to fit its type. */
++	if (str_len >= PAGE_SIZE || str_len >= type_max(ctx->ctx_len))
+ 		return -ENOMEM;
  
- #define __overflows_type_constexpr(x, T) (			\
- 	is_unsigned_type(typeof(x)) ?				\
--		(x) > type_max(typeof(T)) :			\
-+		(x) > type_max(T) :				\
- 	is_unsigned_type(typeof(T)) ?				\
--		(x) < 0 || (x) > type_max(typeof(T)) :		\
--	(x) < type_min(typeof(T)) || (x) > type_max(typeof(T)))
-+		(x) < 0 || (x) > type_max(T) :			\
-+	(x) < type_min(T) || (x) > type_max(T))
- 
- #define __overflows_type(x, T)		({	\
- 	typeof(T) v = 0;			\
+ 	ctx = kmalloc(struct_size(ctx, ctx_str, str_len + 1), gfp);
 -- 
 2.53.0
 
