@@ -1,100 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796882766;
-	b=cdE19rb43Kclw5T2ofp7jsO8wzGfhh5esL9SNxsGHzN1Gli8Rk179YRlg0KpGtBfxRAP
-	 sTAjiPsMUgpUUDURBA8DKjuU6qPvBVzhgl4sUuJGmR6T4bwmii7tigQPu7PrT8LGol2A5
-	 604xIewQLhWYpE89WkKuqFrg7TkZGEGC7hSYQTIuGAp7QorLtik3sqYRYA31KNSfZFHgP
-	 ABoXfSd3pysGp9ZAsOCKX9lHl5KJs5uAs4rdFGcIExh0oYrsywiFgFf4fFM+SeO6fGIXZ
-	 9xE6r4oo7aBxhmgvJmBvB2KdKXblJh6AEOPt1ezwOvMybR9TbMnStkqxU0cUjP5pkvw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796882766;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=g7GuoeINcIet5ecMxaehSSc4+2LUVaklkXFUcqCrBME=;
-	b=fh/ZDakSmcFArLy/L/hj9xQEJiugEFaICWnA1QqCIYpBY66ypRJUwjuXBf0c4rmw9D9w
-	 4PLuL72i7nScFleOX2g6a6mRN8mrkRFsbFxROfurXSaQACxAIK9UD3hs0Ch+mFjYU9EBt
-	 riPhuM08E/ayMKmm3XSr1qHP25u/uGVo7xr/YHJaTVJYSvQScI3SdhYMOltZvTxx0xGuP
-	 74s2c9qtTXST+/umRRrxTHjGBnyRO6DUb9Y8R/C4o1S1kTXLE7G0JrhlXQiby/NOIgFvG
-	 sbEhkhtd05S3bi3GI/qnp4yR0xlv9gnwRBHpJSesll0QWBdTExaG6YT/bAI4Y5FVOpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=nIaM8I05;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796882792;
+	b=zkFkLJrDhaquSqxanbrmbwmdWlo+wXT9WQdoP8i4l7YUfRcQiBYvjLaijZxKVVFHttAs
+	 ttTvqi02qEhm0Qu5OsX7pFU9fFNCcQ175HKxQ0opiR/zyT+HZrVXg21PR3tLkOZBBvP/3
+	 OfPZ+rAa+wFIsNLSZn7ijYqyWu1sUREpj2XgoIiAOau9ozpr+OzUUg2HJpmEG4GSY8wOz
+	 aknwnI6vnb47kD/MA8wbPEKTZm1bGDk5XSbgsF4AYL+jOBr7JBvx0cFuc/PLtwZf0qLLc
+	 kfD/eSNG9FUhWW79SmbxADqz3uXVjZwSRP0UrZeW4RpxKuJbK2E2bS0rH+HHGaB2svg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796882792;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=fSAs/LgTsasLVPeSFlwAiGJ702NJDyhZ7+uSaHV8uBA=;
+	b=qinmAsEQLzIo7FCUsvMQDb6Yya1JWgfdtdtxNTgSgxMvvusez0KAZ08KRL6kIzd7d9qC
+	 jr8CJV8PdX1SbZYHoPDXsaqzUlyXgVu0I4I49+m6gAcMjMdbnsIgpx0b6jGte16MbvqTS
+	 GQpRW2hginDYAzJDx9QBZAvlGXDR9CfpqwhP2cS3PHAvkuz6IvbxI13xNkIMTvblBKexL
+	 Kzc4YQMMxS9ZbIRKabpppzBwiIGLlSCKT5/mJBY3F1vhzbpoWiQXLK1XYeYM0mMEZnEYQ
+	 wX7yVtRYKTSUAMwV3pKFbQH2AfASNXo6Iyd9sOZl5LLuQl/y/lnYdPQE51dRHCo8Lgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qPi8IA4t;
+	arc=none smtp.remote-ip=115.124.30.98
+Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B8E606A31D
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 06:06:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55B8E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9645B606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 06:06:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9645B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=nIaM8I05
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5545be0390so261620366b.2
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 22:06:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796882760; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mJTJt8AcKHmr9KmiHlAKZkYkYvDd+muH1hHIT1EzZXMUbhP0krcrcwG02P0WpJpVYF
-         MuBdYztMLNPOLq5nrtqz+tSwxYk2mceptTPF4i0T0CGtOUOT+xJiRLkts+C7A6ql4xWG
-         C+hqlSh2+yaEnhvoqCwTF1K0BqaOr232P25qzUSlnOFHzGL4dONzuGm9c+qOBFFPOmM4
-         XhDdvcBP6o5ijGpEN0xwsFCYu4GquUZfrbNex0mL5Kvm1T0N8HSEkuiAy5ZI1e/2a1Kx
-         hlInfCFQjt5SzQTKxK26ZHadQCfzB+vM/NGrTqG7PWFbaOwY1eIg7zb2RzNON6OwPNsa
-         NZbg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=g7GuoeINcIet5ecMxaehSSc4+2LUVaklkXFUcqCrBME=;
-        fh=d0USHwHjixlZb1qRsLHpv8+1GkxKjNEuqLM16keCdDI=;
-        b=CiWLywzxFiEhA4eKH2SxqBqqlORFwrmKMlmkPIhQKse71W91upEmT/oZugeP4nl1hK
-         HQPV/T2WEgfdTnMDAaaZVEkYvMFrQHVYD37zkQaSZFaMPjEAUXGTSy3x+VdOpm0tFI98
-         4LoEGgTPD94G64jM/UcSIMEyPT7t426EK8s0O3tjwmQozzrsAWbtFBMX/spC+MLesA44
-         9c0ZdYW1123pRbUm8Ucx7dfaGO9Qi1MS9Weu1mh8WELQtKqANQWn4iy1M9C78TATi9om
-         hFD8eNoNX0TVt7GMtkJjd9I+g8te99Oa4EElY4XG/T1MCk7Drg90Rd6CZl2s3vuoEN0t
-         qqAA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796882760; x=1797487560; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=g7GuoeINcIet5ecMxaehSSc4+2LUVaklkXFUcqCrBME=;
-        b=nIaM8I05uw6xmMnl1MVU/Lt9vJAhpJJZOxNeNelwV7A2kRItf7n/XHVagyjBdsKAkO
-         7yAYDribC4oNsZIeh+s3KeRnGmzViS6oghSSf3ChobFe+IiAfNq0/1K4uEbJfHp7LVDw
-         PWnsHiNYgNml2wgIQgGnMgxBp+SIkykunU8/9kXJCwZkCTR19zIZT1e9rvoZi8FGVrHD
-         pXpJxhcPHWO3P/aYMwArcPB/7hPebN1auhqj3MzKImAZ6emY57D3J9/0dWZlU7y6QwvU
-         ygD9dei81ntF0FODgw/SJolDh3MA83QFN/JWs19oi08k4mEvvjiGrV5u0H2uunf3vNkI
-         3iHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796882760; x=1797487560;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=g7GuoeINcIet5ecMxaehSSc4+2LUVaklkXFUcqCrBME=;
-        b=FAnj+ZIPubjJQ3r0pXgrxGPo7LU5QNbKjIHx3aEKTFt1vCqX93G1bciTdUOicRxugY
-         6PmnWPMun4kvN3XvnbNGI16IMxZ+RIgsZgOJJXsVHqmSpOEkezYf0JDVBW18cnDeoVqD
-         c39W3vsVKzJUnmw+PHuF2jr/qPkMjKNpQWOpABxD+6AvKU2LiCds++z0fMjjBiJpZG68
-         fag4LLOlu1VR/dX1ZGXJ7rrt/KnMIUQKaja4ewTU54JkS7/ZAh3UJ74PZXezD5AVMzBI
-         gWehzKvpjzVEaf3xRYiZeIu1Wgo3i/zxk0/cH8sXJTP6VqxXR14JT6oty0wq2SPTgM8u
-         prfg==
-X-Forwarded-Encrypted: i=1; AL+hErFaaVQVm+BDkYLNfOXgtK4sh941TimXfoUiynbEqJBJv0XaphLghzwSatKnU3LFENEYxupKxoE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8h9iPcWFeDX77RzLFo8EP+JFmk77SnSZ8gVG8jwlwHTRZX9RwR
-	Qcl3MXnPn9Ra933P8TNpIDEHK7wKBtIWPZhVm3We41yCheQJF00myv1UC7l97O3UThLkge9Z/dV
-	UgD5m96Mr27yjBJrQCcSN7eCPcGtXWJ5Xo0i1CfpXBw==
-X-Gm-Gg: AZFdTZfhdeUDv8wRfEqHqqaAjECHEX1PGhVPy4mP75XuFcgz+OkaoxVhR1BFGAAmnIX
-	SsCH3ihGE9X/iFu7HNVcRwhOhvoKAPMX/W2KAouBKvRoM155f6UN5Qaf8yVcPdMMOPb+GtfXRt6
-	eVWgcDTqAQJ4UI0bdU0/ca9gTFcw4VyPyoZDIaucrjaEyeCI/BsjvlX3XC+J5V/Ki06xNSN4MBw
-	SF4sYWNxcIKnKMq1OiSC4lkS99qa+KSSJwALRnd+zADI7dUcMkhL5cUNpr+lpew840sWihJOe7k
-	TqRusu8ENF9QgbDjDdDeEAcFNbxdik7d16FE9ohWHCgHBelpjWuJCQgHvwf5zB0+D6BQKSe0lT4
-	y4mUdEY0+HjbriSU52hPfo/SS1967hE8Y948JG2Q9sqjdtOO2RyAgvBL7IfRMlfD/5MMwzg==
-X-Received: by 2002:a17:907:7294:b0:c46:8913:d89d with SMTP id
- a640c23a62f3a-c55965d50a6mr358453566b.14.1796882759746; Wed, 09 Dec 2026
- 22:05:59 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qPi8IA4t
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796882788; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=fSAs/LgTsasLVPeSFlwAiGJ702NJDyhZ7+uSaHV8uBA=;
+	b=qPi8IA4tpWK7Up9+vCrwdxRIaodHLuDaapjNVCRzHY25qxr2o+kVPvUg7gH1WfCHh+NuFmoKY1Lj46MrsHw+h6oflGLfXPE0CP69oBnQmnqLUxNanZIY3mggYBKvxkpFC4CGWMORNNyF+RzZ9PIn+2v7U7a5uPRNS8SkjVY5shc=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R471e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGvlCMs_1796882786;
+Received: from 30.221.145.144(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGvlCMs_1796882786 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 10 Dec 2026 14:06:27 +0800
+Message-ID: <67ed5706-9ccf-438b-bf12-597ef850ee57@linux.alibaba.com>
+Date: Thu, 10 Dec 2026 14:06:26 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,49 +53,169 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net>
- <20261209-pca953x-level-reenable-v2-1-cc0431b9484c@flipper.net> <axlwCzshsLmEfqYA@ashevche-desk.local>
-In-Reply-To: <axlwCzshsLmEfqYA@ashevche-desk.local>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Thu, 10 Dec 2026 10:05:51 +0400
-X-Gm-Features: Aa3M54rjtTVn-J7LoRT5jJFGq-5uMRND7rIg72qgDCa2N3HSPoluvpbt26CiL5U
-Message-ID: <CAKTNdwHDvgXceeHi55Y4hB2CwqewsxWUCj2+KgWHm-c8x4geeA@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] gpio: pca953x: Don't wait for the IRQ thread under i2c_lock
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Potin Lai <potin.lai.pt@gmail.com>, Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
-	bui duc phuc <phucduc.bui@gmail.com>, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ocfs2: respect the destination layout when remapping
+ inline data
+To: anhnh.4work@gmail.com, Andrew Morton <akpm@linux-foundation.org>
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ Heming Zhao <heming.zhao@suse.com>, "Darrick J. Wong" <djwong@kernel.org>,
+ ocfs2-devel@lists.linux.dev, stable@vger.kernel.org
+References: <20261206-kbug-l1981-v1-1-88598e038644@gmail.com>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <20261206-kbug-l1981-v1-1-88598e038644@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 9, 2026 at 7:13=E2=80=AFPM Andy Shevchenko
-<andriy.shevchenko@linux.intel.com> wrote:
->
-> On Wed, Dec 09, 2026 at 03:37:08PM +0400, Alexey Charkov wrote:
-> > pca953x_save_context(), and pca953x_restore_context() when the register
-> > sync fails, call disable_irq() with i2c_lock held. disable_irq() waits =
-for
-> > the interrupt thread, which takes i2c_lock to read the inputs, so an
-> > interrupt that comes in between the two deadlocks suspend, or a resume
-> > that fails to sync the registers.
-> >
-> > Disable the interrupt outside i2c_lock instead. It still stays off for =
-as
-> > long as the regmap is cache-only, and should the thread run on the
-> > restore error path before it is disabled, it only finds the inputs
-> > unreadable.
->
-> Can you use disable_irq_nosync()?
 
-I could, but it wouldn't improve the situation much, because the
-interrupt thread would still fire and hit a cache-only regmap, all its
-reads on volatile registers would fail, and it would keep the
-interrupt line asserted. Only the deadlock would go away.
 
-My patch 2 also relies on the synchronous wait semantics for its
-suspend-abort decision and for avoiding a data race on the
-irq_level_active bitmap.
+On 12/7/26 11:39 AM, Anh Nguyen Hoang via B4 Relay wrote:
+> From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+> 
+> A whole-file remap from an inline-data file calls
+> ocfs2_duplicate_inline_data() on the existing destination. That helper
+> is meant for a new reflink target. It sets id_count to the source's
+> value and copies id_count bytes. If the destination has inline xattrs
+> and the source has none, the destination loses them and is left with an
+> id_count above its limit. If the destination has allocated clusters,
+> its extent list is overwritten.
+> 
+> On a default mkfs.ocfs2 volume, a plain cp of a 12-byte file into a
+> directory with a default ACL succeeds. After a remount, the copy fails
+> validation and the volume goes read-only:
+> 
+>   Invalid dinode #17944: inline data id_count 3896 exceeds max 3640
+> 
+> Copy only i_size bytes and keep the destination's id_count. If the
+> destination is not inline-data and has no clusters, make it inline
+> first. If the data does not fit or the destination has clusters, return
+> -EOPNOTSUPP and do not log it as an error.
+> 
+> Found by a static analysis tool.
+> 
+> Fixes: 29ac8e856cb3 ("ocfs2: implement the VFS clone_range, copy_range, and dedupe_range features")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-Best regards,
-Alexey
+Looks fine.
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+
+> ---
+> Tested in QEMU on 292ac9b693fa (x86_64 defconfig + CONFIG_OCFS2_FS=y),
+> "mkfs.ocfs2 -M local" with default features and mount options, as uid
+> 1000, cp from coreutils 9.4.
+> 
+> Before: the case above. Also: a clone over a file with a user xattr
+> drops the xattr; a 3800-byte source puts file data in the xattr header;
+> a clone over a 3-byte file that has a cluster leaks the cluster. Each
+> ends with the volume read-only.
+> 
+> After: xattrs and ACLs are kept and fsck.ocfs2 -fn is clean. If the data
+> does not fit or the destination has clusters, the clone gets -EOPNOTSUPP
+> and plain cp falls back to a normal copy. Clones with no xattrs, onto a
+> truncated file and onto a hole-only file still work.
+> 
+> This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+> 
+> Testing:
+> - Compile-tested on x86_64 (allmodconfig, W=1): fs/ocfs2/file.o
+>   fs/ocfs2/refcounttree.o; no new warnings.
+> - checkpatch.pl --strict: no errors or warnings.
+> ---
+>  fs/ocfs2/file.c         |  3 ++-
+>  fs/ocfs2/refcounttree.c | 52 +++++++++++++++++++++++++++++++++++++++++++++++--
+>  2 files changed, 52 insertions(+), 3 deletions(-)
+> 
+> diff --git a/fs/ocfs2/file.c b/fs/ocfs2/file.c
+> index 82c88fa8e98f..698aace25987 100644
+> --- a/fs/ocfs2/file.c
+> +++ b/fs/ocfs2/file.c
+> @@ -2792,7 +2792,8 @@ static loff_t ocfs2_remap_file_range(struct file *file_in, loff_t pos_in,
+>  		up_write(&OCFS2_I(inode_out)->ip_alloc_sem);
+>  	if (remapped < 0) {
+>  		ret = remapped;
+> -		mlog_errno(ret);
+> +		if (ret != -EOPNOTSUPP)
+> +			mlog_errno(ret);
+>  		goto out_unlock;
+>  	}
+>  
+> diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+> index 4f13b5a6faa7..385b3522f62e 100644
+> --- a/fs/ocfs2/refcounttree.c
+> +++ b/fs/ocfs2/refcounttree.c
+> @@ -4654,6 +4654,54 @@ static loff_t ocfs2_reflink_remap_extent(struct inode *s_inode,
+>  	return remapped_bytes > 0 ? remapped_bytes : ret;
+>  }
+>  
+> +/* Copy inline data to t_inode, which keeps its own layout. */
+> +static int ocfs2_remap_inline_data(struct buffer_head *s_bh,
+> +				   struct inode *t_inode,
+> +				   struct buffer_head *t_bh,
+> +				   loff_t len)
+> +{
+> +	int ret;
+> +	handle_t *handle;
+> +	struct ocfs2_super *osb = OCFS2_SB(t_inode->i_sb);
+> +	struct ocfs2_inode_info *t_oi = OCFS2_I(t_inode);
+> +	struct ocfs2_dinode *s_di = (struct ocfs2_dinode *)s_bh->b_data;
+> +	struct ocfs2_dinode *t_di = (struct ocfs2_dinode *)t_bh->b_data;
+> +	bool t_inline = t_oi->ip_dyn_features & OCFS2_INLINE_DATA_FL;
+> +
+> +	if (t_inline) {
+> +		if (len > le16_to_cpu(t_di->id2.i_data.id_count))
+> +			return -EOPNOTSUPP;
+> +	} else if (t_oi->ip_clusters != 0 ||
+> +		   len > ocfs2_max_inline_data_with_xattr(t_inode->i_sb, t_di)) {
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+> +	handle = ocfs2_start_trans(osb, OCFS2_INODE_UPDATE_CREDITS);
+> +	if (IS_ERR(handle)) {
+> +		ret = PTR_ERR(handle);
+> +		mlog_errno(ret);
+> +		goto out;
+> +	}
+> +
+> +	ret = ocfs2_journal_access_di(handle, INODE_CACHE(t_inode), t_bh,
+> +				      OCFS2_JOURNAL_ACCESS_WRITE);
+> +	if (ret) {
+> +		mlog_errno(ret);
+> +		goto out_commit;
+> +	}
+> +
+> +	if (!t_inline)
+> +		ocfs2_set_inode_data_inline(t_inode, t_di);
+> +	memcpy(t_di->id2.i_data.id_data, s_di->id2.i_data.id_data, len);
+> +
+> +	ocfs2_journal_dirty(handle, t_bh);
+> +
+> +out_commit:
+> +	ocfs2_commit_trans(osb, handle);
+> +out:
+> +	return ret;
+> +}
+> +
+>  /* Set up refcount tree and remap s_inode to t_inode. */
+>  loff_t ocfs2_reflink_remap_blocks(struct inode *s_inode,
+>  				  struct buffer_head *s_bh,
+> @@ -4681,8 +4729,8 @@ loff_t ocfs2_reflink_remap_blocks(struct inode *s_inode,
+>  	if (pos_in == pos_out && pos_in == 0 && len == i_size_read(s_inode) &&
+>  	    i_size_read(t_inode) <= len &&
+>  	    (OCFS2_I(s_inode)->ip_dyn_features & OCFS2_INLINE_DATA_FL)) {
+> -		ret = ocfs2_duplicate_inline_data(s_inode, s_bh, t_inode, t_bh);
+> -		if (ret)
+> +		ret = ocfs2_remap_inline_data(s_bh, t_inode, t_bh, len);
+> +		if (ret && ret != -EOPNOTSUPP)
+>  			mlog_errno(ret);
+>  		goto out;
+>  	}
+> 
+> ---
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> change-id: 20261206-kbug-l1981-acc5820384f1
+> 
+> Best regards,
+> --  
+> Anh Nguyen Hoang <anhnh.4work@gmail.com>
+> 
+
