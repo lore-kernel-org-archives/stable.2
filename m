@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907107;
-	b=3NAP6KPdYPyUi+1TfkZv+VkW5dFTn0ARZ+LQxsG2iGACPfJFtRThakKqNPTi+IlcENNu
-	 1w3UY0v9opXhWVsb1HqDWq7EHolu7LP900J2Ry6vEyK/bQscelFGS2VxrEBj8mn6Lgi2R
-	 5aK+lsEglAN6wav6EKDhLXfyHCptZibpRFy6baT8II36neAR/vdAVWsmw39ZVBbETCPtc
-	 K3kQ6n7l7FULOQJ5JdI9cr9AgTtwgk93oZ0JiD3M8wHL1XZFnrXvfjh6Mhz5eJ3Pb6fe8
-	 MSi7IqI67ldy44pisO/GsgQxzEULRM3h6REm+P2CgYBSwFjEZXufFhX4KNsOnAToS6Q==
+	t=1796907196;
+	b=CyncPbPOUrd7H+51pu0YQ6oNTNb21rinfbEK2ioErRPelwo3g4YbPstgRgd+eM2AmdCT
+	 8SaLcaLzakv8FmA6iDdmwM8d/+Qi0pcQBI9E8Omd3Fnpuo74T2tHn9SM9qF3mntaoY6+t
+	 fZ+xDvEA0cRBAnSf1bdzRSYUSlVQWMyFUR4gHnsLCj92CRpD5EPK+jB3yv8OD/VJdvfP4
+	 uSe4gCpJvaMPxYqp34m3pvBFE8r+aZe0Q4TsJWHn+hDBmYwU77JgZIRzFI4PwKqO3ytg1
+	 cRwRH1Gewe1FRfI5PBMQ+bfv7G+taFWSVPK55ZG6OYb/DJ92zHIYDoaKAzjOz9Y9/nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907107;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=oy9rT2pSg1XL86UPOAC+5E+3kt3XdYXHB6pgcBaGKgY=;
-	b=ujncDCZ75be7bxWBurUAe+5udaj4W0J+ZRMrCoxcDa6WzpZJZaL2ir8R3OVGhZD8+BWs
-	 sMDcXVw5ozd5CKHQmjaIwx3tN2jn6h3tSu7r27iO59muHkQf0DV8YaZehhaqr0oexhdfu
-	 gEnmVAuSx4VYqKnMZlo7V3Y0kzQ7wckd2jZ0osg39xkO0hUHADLxhiOxHhzBGZgr9ip16
-	 yFjvq95+1cNNwkF5dTpe/65PsUWcy21t7VslSW7vSSWtf3JtCf30OQXgBm9VExxq375KZ
-	 B78OkJ8IFKasnNVlWpHbR45h+k4sxF1GEgHvIO09zE27AcL7+trjKBEVLcgYVXIsdUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907196;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	b=uyOSXa6AsBl3uGY9jXl5J+LEY2Dq/n62qj9zFbTsLQ/n8Ui0oAXT0ZeN2xs1oLEK2mT9
+	 ADJqV84YKNpL8AOd3ZiG1LvP6idMDWpuSLP/X4ogY7gUuzM+WlAMRmpPE8hrY837VzLz/
+	 kXZQYWW8qXecV4qtuQx2r5c9N3K4fDly7pTvMb+le1EnDX3WpE6wHn1duq4eVsNFaMu1w
+	 B5xRZ7LaTVlkd0nDmZ1pp6JT2Z02I8IWqGDu38bR2Zwh0BzxTwuSmulZQVe12ywB+0Q4U
+	 nEfpp44IIC4NLHXO4YL7R1pbtn9kLHg4t5BUjwvj0FnOcqGtxNRavNlnREqnT025GnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=M3XtaJ7x;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mAVDVHPW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB14606A31D;
-	Thu, 10 Dec 2026 12:51:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BB14606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 968C2606A31A;
+	Thu, 10 Dec 2026 12:53:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=M3XtaJ7x
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7076c5098;
-	Thu, 10 Dec 2026 20:51:41 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: stable@vger.kernel.org
-Cc: abelvesa@kernel.org,
-	peng.fan@nxp.com,
-	shengjiu.wang@nxp.com,
-	mturquette@baylibre.com,
-	sboyd@kernel.org,
-	linux-clk@vger.kernel.org,
-	imx@lists.linux.dev,
-	sashal@kernel.org
-Subject: [PATCH v2 6.12.y 6.18.y] clk: imx: audiomix: Prevent a double free on reset device add failure
-Date: Thu, 10 Dec 2026 20:51:40 +0800
-Message-ID: <20261210125141.181653-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mAVDVHPW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F741F0092B;
+	Thu, 10 Dec 2026 12:53:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796907196;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=mAVDVHPWks5WnmqWoql6Ske7e+7ZsQmdjrAeItgU0HvTZaHKnI1Jd5oNcanxCLNOI
+	 0LBmIKPoKTNeNng+ooxQDDS+mo+gk63F1f+6zv1hinw/usuDuvu0YtEpMlX0IdeLlT
+	 OJozFNOzlxizrddCYqiUStp2QAbFI/9oaCP8HcytnU5yoTVTGWCoTkV7mPBVhW3KXg
+	 bzptkyzlZluuX41piKDenBlENrnFPRSzwVT4SJ+eSoWkxL1va/hsioB9YaUvHtAm0G
+	 3M6WMx6MHtok3OC88BovK4K1eeB6RD/iLloXyn4QA/WQowXMhwTD2I35QS2laAz2Fm
+	 Y1VObB71pP2/Q==
+From: netdev-bot+sinfo@kernel.org
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Sunil Goutham <sgoutham@marvell.com>, Geetha sowjanya <gakula@marvell.com>,
+ Ratheesh Kannoth <rkannoth@marvell.com>,
+ Subbaraya Sundeep <sbhatta@marvell.com>,
+ Bharat Bhushan <bbhushan2@marvell.com>, netdev@vger.kernel.org,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Hariprasad Kelam <hkelam@marvell.com>,
+ Naveen Mamindlapalli <naveenm@marvell.com>, stable@vger.kernel.org
+Subject: Re: [PATCH net] octeontx2-vf: init QoS state before register_netdev
+Date: Thu, 10 Dec 2026 12:53:15 +0000
+Message-ID: <179690719515.3307.9317060096792502967@kernel.org>
+In-Reply-To: <20261210124849.969554-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261210124849.969554-1-yuanfuxie@stu.pku.edu.cn>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,55 +67,22 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa260026e2f03a1kunm702027cb93935
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTRpKVh9CH01DQxpPQkwdTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=M3XtaJ7xk67oidUU1OnJKf/G53VeEqJnmDJ0/9VWcBnauKp97ioROpv8CBcx1xt1Q4tF7sRixbcoOli6R6rZj2gsik7UNjrw8Uk75jj4vLjVUNCxQjrW7CjK8sryuwXdI8gzZPhkGDN5tNPP3/3pS9ZMNS6uF91SCUDKNW2fBAg=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=oy9rT2pSg1XL86UPOAC+5E+3kt3XdYXHB6pgcBaGKgY=;
-	h=date:mime-version:subject:message-id:from;
 
-If auxiliary_device_add() fails, auxiliary_device_uninit() drops the
-device reference and the release callback frees the reset device. The
-scope cleanup also frees the same allocation on return.
+Hi!
 
-Pass no_free_ptr(adev) to auxiliary_device_uninit() so only the release
-callback frees the device.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-This is a stable-only fix. Mainline commit 9d97a2fe48ae ("clk: imx:
-imx8mp-audiomix: use devm_auxiliary_device_create() to simple code")
-replaced the registration and teardown code. The helper is unavailable
-in 6.12.y. Although 6.18.y has it, neither branch needs the full
-conversion to fix this error path.
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-Fixes: 6f0e817175c5 ("clk: imx: clk-audiomix: Add reset controller")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
-Abel, Peng, could you please ack this fix for 6.12.y and 6.18.y?
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Changes in v2:
-  - Drop the upstream commit tag and explain why this is stable-only.
-  - No code changes.
-
-v1: https://lore.kernel.org/r/20261208084118.2613916-1-liguangshuo@mail.sdu.edu.cn/
-
- drivers/clk/imx/clk-imx8mp-audiomix.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/clk/imx/clk-imx8mp-audiomix.c b/drivers/clk/imx/clk-imx8mp-audiomix.c
-index 775f62d..e8eab3c 100644
---- a/drivers/clk/imx/clk-imx8mp-audiomix.c
-+++ b/drivers/clk/imx/clk-imx8mp-audiomix.c
-@@ -268,7 +268,7 @@ static int clk_imx8mp_audiomix_reset_controller_register(struct device *dev,
- 
- 	ret = auxiliary_device_add(adev);
- 	if (ret) {
--		auxiliary_device_uninit(adev);
-+		auxiliary_device_uninit(no_free_ptr(adev));
- 		return ret;
- 	}
- 
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
