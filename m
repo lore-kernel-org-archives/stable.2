@@ -1,60 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916849;
-	b=CtHAYDvb0HZPi7I5UDoD6QXyb5kRUFkS/IXNJ+YFocc0IvjEsQkktuXl1S7dVV9l9W/Z
-	 xmY9EX57RkD1dSoG4bMj7pFHy75ocv2PJQca4iwnjaIjMMzCrah6AG5n96qiOARFxkdhD
-	 hedLRdE6/iDZSQuSp2bkyPrm08sIJPcvurDrB1LQbNx74WQHoy9mZaxhvOA8iF6jwumbS
-	 H2OMh6+d1VjN+BGWLgdwuKwfBSMzweBhNWS7qCirGmRLG7LXBI1ajcFNvcrP38PEqRiS0
-	 GH4/LLZMrVOwSZrVMCbnx0UC4HcPHc83sGepGNoVAm3D6frsjx/6nohEnPD+2ciWWEA==
+	t=1796916852;
+	b=00XfCXns1jFF57iD6Vrj5l6VfvFYSm6J4Ob+wAFM6Oz5bQliGYsbHyZHAJ+LGODlZe24
+	 3Uxn/CAr0oIIbrRlK7xS7onXvDoKl77d0MsIGfe58sPQdLet4UCEOyfI4ovVj5FwaEd57
+	 DMDdX7OtYne3wgCzkXwFarmKh+16fXw6iyeMSTz9BdwaTX3ASdKMZZ+w23twsYx+kO1Tl
+	 5lzxZRN4Tf1sorEbmD5I+N2YXjwK7gw+2RETqXog+06FXuswJ0SooMfZFuo2AfMTJ26ID
+	 uoxJHZtmNSqCFiGhJqZ6NS54tl/NThM+5mqJhs+uLMK2y/3mFuPxyEKP6bZgmQCVKTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916849;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WHag2cs6WUXXi+RDxD7vplSPvHdP5nCAKcNWJYeCtWE=;
-	b=iRcWxpC22Z/CfsW6xwMwYhfLQv74mJybYRiQ6NgHJVXDYubfc6TbykW2grC7S8GVvWfp
-	 KM2BWckt7iLjz0tltB2sqhvqfSNxsHkY3k7GW7CKjZYmBkk3Hzb23tdiDdEewJXfuWcAf
-	 gvCVKbmNiOxVcchPI3edxG24on70BqC9u509jn967FC1UoQp4FIAUkx9JZFj4jM2bVO59
-	 IMwBZ2WYzkbNq5bc+RFXIiVa4J7C5MuM7Y5GsoAsep6zYOmawUMWB+uWqurugGqXq0afp
-	 a/mYTXtHBlt2/0MwwtUTQqsbSkAu+lkBtVBrjSY8DI5GXswBL7B8uoaGM4r5Gf/Gu4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916852;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=4GmE1wdRjGVoArUuiQ1KNAkH8bEMVNV++SVz1BENeTw=;
+	b=zCc5RnesIAqM1+V+A7ae/iPXWtg8wX+ibbLeK6wU/y9LZ7ieYXZABwVRj5YxK9ZEfeuN
+	 /33hgGR18YImolYZYrrzsMNczSNnZOSPz01KH2TNOXL7duvYIsqOurP5bTXNV2dVdV3su
+	 0vMMVMAcAAR6HPDhMs3f5aTlb3vffTm1N+q9p/uLsBZRIifXezb5aE2tas0PygvAaZuou
+	 eUBaEvdcQkjnsn16PCKAgJPAvJSxmOw58zYuLwAjZ30uyJHK5E9M3jk04Tp4ZN6+UWoD6
+	 qOO1wIzSI/sRkb85xY0ClPZhs/Jlbhm4WXu+1ox6EYH/f6BTJfDZbda4M4I01i2cWuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bijqZqq5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=MHHkIlRX;
+	arc=none smtp.remote-ip=195.10.208.51
+Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F4A8606A325;
-	Thu, 10 Dec 2026 15:34:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74ACF606A327;
+	Thu, 10 Dec 2026 15:34:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74ACF606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bijqZqq5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E0521F00A06;
-	Thu, 10 Dec 2026 15:34:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916849;
-	bh=WHag2cs6WUXXi+RDxD7vplSPvHdP5nCAKcNWJYeCtWE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bijqZqq5rC5fSbDar2sgeCOrFXc4WFEs1IwKoDc//D0PGYvRbMHcThP570T+SYxMA
-	 o6oo6U4AkKtafgjT8HvbZEpgC7J4NmRQ1dyK7EOqsY6crOVavK0YJjAB/w2HUbK3o2
-	 E5AFzAQjPiSuH6f7PWTyeqO3z9fGyKA4VLVMKhWs=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Sudeep Holla <sudeep.holla@arm.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 010/443] cpufreq: Consolidate some code in cpufreq_online()
-Date: Thu, 10 Dec 2026 14:33:33 +0100
-Message-ID: <20261210134020.115156571@linuxfoundation.org>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=MHHkIlRX
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jlcF72VzzzNr;
+	Thu, 10 Dec 2026 16:34:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796916843;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4GmE1wdRjGVoArUuiQ1KNAkH8bEMVNV++SVz1BENeTw=;
+	b=MHHkIlRXQ3AgNNrsZALn7oQGmHECMb04jYuX7seSjH+cBXhJ0Pw1FkyqWbovjBh5lCbm7o
+	LJ1qzwvHaK8jrCjJimBhOq8YIy5Ma6LNOgpxMqH8sFVyEzmlhtzruwy4kpPfCrwyChZOhA
+	/3eoNWDALkw6aL70YY5/Rcxz2BIn0ogLAgOudI+e4+KCGCM6V0UVvd1Ggpee6wIhCrN+tk
+	kqWOUA/OJdtJSz0pIBygDusBWZCZ6+n4rajVVzFsbHnFIVG/GWBFJkqq7qnsIIm7dvw8Pu
+	qCy7CpuVwhLI6Y3H27nc1ELNlHiRdBx8Ud+B6LYXlgDA9Q/jBPv3mHL7GPAxkA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	janislacis06@gmail.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	sriram.yagnaraman@ericsson.com,
+	kurt@linutronix.de,
+	maciej.fijalkowski@intel.com,
+	hkallweit1@gmail.com,
+	joe@dama.to,
+	rafael@kernel.org,
+	sven.auhagen@voleatech.de,
+	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v7 2/7] igb: don't touch rings that don't exist when disabling an XSK pool
+Date: Thu, 10 Dec 2026 16:33:50 +0100
+Message-ID: <20261210153355.1911412-2-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-References: <20261210134019.829754986@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+In-Reply-To: <179625984965.3146.15250464225643049078@kernel.org>
+References: <20261202002317.3140591-3-antonio@mandelbit.com> <179625984965.3146.15250464225643049078@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,75 +98,35 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jlcF72VzzzNr
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+> This is a pre-existing issue, but with this helper an Rx-only queue can
+> now keep a zero-copy pool. How does igb_xsk_wakeup() handle such a queue?
 
-------------------
+Pre-existing; it will be fixed separately with the other XSK queue issues.
 
-From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+> This isn't a bug introduced by this patch, but these queue disables are
+> posted MMIO writes that are never flushed or polled. Are synchronize_net()
 
-[ Upstream commit 387b51709db546033cf9a940860b6614a5cda5b6 ]
+Pre-existing; it will be fixed separately with the other XSK queue issues.
 
-Notice that the policy->cpu update in cpufreq_policy_alloc() can be
-moved to cpufreq_online() and then it can be carried out under the
-policy rwsem, along with the clearing of policy->governor (unnecessary
-in the "new policy" code branch, but also not harmful).  If this is
-done, the bottom parts of the "if (policy)" branches become identical
-and they can be collapsed and moved below the conditional.
+> This is a pre-existing issue, but since these blocks are being rewritten:
+> does the "Rx/Tx share the same napi context" assumption hold when
 
-Modify the code accordingly which makes it somewhat easier to follow.
+Pre-existing; it will be fixed separately with the other XSK queue issues.
 
-No intentional functional impact.
+> This is a pre-existing issue rather than something introduced here. The
+> new gate catches a missing ring, but not a ring that exists and has no
+> resources.
 
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-Reviewed-by: Mario Limonciello <mario.limonciello@amd.com>
-Acked-by: Sudeep Holla <sudeep.holla@arm.com>
-Tested-by: Sudeep Holla <sudeep.holla@arm.com>
-Link: https://patch.msgid.link/13741234.uLZWGnKmhe@rjwysocki.net
-Stable-dep-of: c5bdb8757372 ("cpufreq: Skip inactive policies in cpufreq_driver_target()")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/cpufreq/cpufreq.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Right, the resume patch later in the series covers it.
 
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 931ab927316bd..de9dec99781b0 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -1274,7 +1274,6 @@ static struct cpufreq_policy *cpufreq_policy_alloc(unsigned int cpu)
- 	init_waitqueue_head(&policy->transition_wait);
- 	INIT_WORK(&policy->update, handle_update);
- 
--	policy->cpu = cpu;
- 	return policy;
- 
- err_min_qos_notifier:
-@@ -1362,17 +1361,18 @@ static int cpufreq_online(unsigned int cpu)
- 
- 		/* This is the only online CPU for the policy.  Start over. */
- 		new_policy = false;
--		down_write(&policy->rwsem);
--		policy->cpu = cpu;
--		policy->governor = NULL;
- 	} else {
- 		new_policy = true;
- 		policy = cpufreq_policy_alloc(cpu);
- 		if (!policy)
- 			return -ENOMEM;
--		down_write(&policy->rwsem);
- 	}
- 
-+	down_write(&policy->rwsem);
-+
-+	policy->cpu = cpu;
-+	policy->governor = NULL;
-+
- 	if (!new_policy && cpufreq_driver->online) {
- 		/* Recover policy->cpus using related_cpus */
- 		cpumask_copy(policy->cpus, policy->related_cpus);
--- 
-2.53.0
+> Can this check, and the num_tx_queues check in igb_xsk_tx_ring(), change
+> under a concurrent runtime resume?
 
+Closed by the resume patch later in the series, as you say.
 
+> This isn't a bug introduced by this patch, but look further down in
+> igb_xsk_pool_disable():
 
+Pre-existing; it will be fixed separately with the other XSK queue issues.
