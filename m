@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898066;
-	b=seN4pN1dRxe4T8uHVhfDazP016QRLZUGhcbsIRYr8gfd5x49qUnDgPGJ/zeud2K5vMj+
-	 Xbqj14+p8A7uRynPwfjy8a1YY9nngHAuWcbZcC9qmHmUH0wReatIJ20GF5wY9L/vQguTf
-	 bb7azHKeaH7daawCXEuJTi7aMVhOu9xNuaPStxnO+iJqW4Ch5uRBGh2MF550Cfica/vV9
-	 MMJRxtrZLbJItZOcsmA6IM4ApUg+6UulBIeSqGmq0AvqCJZpqhGLLuJAc1jgUORQXf1OO
-	 /RohbuIwU2lb/H9JN0k0YOgQyY12bvRLoeZ4VoAgJdJaJxgLOUL1JhW1memGEXVwiMg==
+	t=1796898069;
+	b=PdQmxBK5gmr7WjIN+O3WC3+1aO4kfWGaQL2tBORG9bbfWDWIxZ6VzE95AP9KxmFhw3BF
+	 oUuC82CeOBvZXod4BE+ttryAifwaQh9DbzWx4z1iixJSiCkPhS7GNjQZPxkNFltU/oizG
+	 Jo6dJ3t7XfoxYLypEVWDJDuiNP+v2ov2Ggv0UHSVJ7JorY5i7KS6Gt8A+5IYjSrFDuNDT
+	 5FybPEyVjxaXBWs2Uvu/URsDo4qLcqnKN70OM3QWKrDQ+o0kaJTAIAQlawONItk/RUaI3
+	 /Lsjv66UvBYoIg9TZBAGn2CAwjeb8U7koi43R2TJXYya0Kpw7sbDZ+7ccXq1nqjOiDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898069;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=nFrD5QFIfpXr0SmmkYoPAAgTFo7/lMBEAfBZuCHk0wg=;
-	b=GJ5Z1aZwWvn/kld2SLG9BBmZAJ+NRc5a7lpt+m7TuXFYk6+9suWPiSMJaWGljYc1sGqP
-	 9DmTY6WxGNyQJikibuDqTGeeCF3I7Q6ZjAhRRlVr/zyBfBEqNE6GQgiryMQ5+6v+WiWRp
-	 lHDWbXNgSUn7jUEu0HKFV8D11QxBui1KpJcU4AkYBmOQNSllBVfoDJmSOg+yotTooFJKA
-	 Ubl9pTgq5ChbC/ls9ONQBW/XuYrScpWLv4L1NyBZMSlrysznM+R6S81pjMAlr/Vlx9RA7
-	 mjma/oYUw7pHsl73mOgqq7ZfS9Bz1RiXeR8rzFyEk3qSibjuK9E9Nr2dfWpde1hCJRg==
+	bh=WDN4MawRDxcHO00KHb1o6IahwcWmj3z8hrbYaS38a9M=;
+	b=YDAPwuLI32xQn6VuEOfIzK5CK8SRV3wQiZAbfp2J1R6Dr2RI0y5d/BN41Zaj0dErr0kP
+	 HbLl0UW+Q8qC2240FDE6trbSAUxbkdhzhVgMFXHu/XHNIxOIGxtRmaMnr7Ur25f6lU5Ez
+	 Qto9G26lRZXDxw36dyH5vlX02fJNXDMvNE6Xey3GbL0Z7+vHbDDkhIhFbwtOoaLUxytL5
+	 YeKbSEIVwiRT1Khe/sGu9aEMRUGSQcj8YPR809cc502rzSRJN+dLzODXzDXKlCqNfPtnx
+	 h8b9OkCDWpPzGq1Jac5/9glGtDIqrN+Q7LdKrOYKWQ0k3wNVZmE5oEGQ++sYpTr89tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RWF8gJ0u;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2MYaADQY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC3EA606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:21:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38E6606A327
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:21:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RWF8gJ0u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 473F61F0092B;
-	Thu, 10 Dec 2026 10:21:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2MYaADQY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D3AA1F0092B;
+	Thu, 10 Dec 2026 10:21:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796898065;
-	bh=nFrD5QFIfpXr0SmmkYoPAAgTFo7/lMBEAfBZuCHk0wg=;
+	s=korg; t=1796898068;
+	bh=WDN4MawRDxcHO00KHb1o6IahwcWmj3z8hrbYaS38a9M=;
 	h=Subject:To:Cc:From:Date;
-	b=RWF8gJ0uxUudfurugfXuqB+7HIaBbzKOCshni1r6ujMUXZyqHyUGqtpgTK01FjtbG
-	 rlvpKZknk+IMC3ZbzgA7LWr6Eu4PSII1zhldG1tw4B7BmcUujWxhx204j/MQd0OD/8
-	 0pqhNnrmOVdV14yGIJvIfrM17J1L7zX4O1s+7ET4=
-Subject: FAILED: patch "[PATCH] usb: dwc3: host: fix dangling xhci pointer on init failure" failed to apply to 6.6-stable tree
+	b=2MYaADQYwGCT8o0NfsV5kAhZ63t0p4tfIu4L7SqQFunn8n9oGmw0AmlF9JSAWok/8
+	 DwG1P9hI2vu8DGybqOXmCJWKlk40sLEBFpAsGvVDUNAX7aHxD/ZojwMNeaCvS//FLM
+	 bmjdF2rdu2dKvhzCbHvjypHd5QJgoyZjv+0errW0=
+Subject: FAILED: patch "[PATCH] usb: dwc3: host: fix dangling xhci pointer on init failure" failed to apply to 6.1-stable tree
 To: davidcollin899@gmail.com,Thinh.Nguyen@synopsys.com,gregkh@linuxfoundation.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Thu, 10 Dec 2026 11:20:55 +0100
-Message-ID: <2026121055-list-skittle-06e7@gregkh>
+Message-ID: <2026121055-contempt-slacking-90b0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x a3fee4e3cebe7094864b0c9d0a6176fc7941ff45
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121055-list-skittle-06e7@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121055-contempt-slacking-90b0@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
