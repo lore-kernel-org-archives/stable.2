@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912485;
-	b=WeOOXkfgzsrYy4aBceHfk/79jJGA/tr7NaAoIVxHRvFcuRIZDs/HqcHa1DeR06jnLxil
-	 wOfw1dd1/87n8tXRd8DABYZQXBi4hXbK1fEkNDO3H0G1gTPqA+86oUMwvzwtz2DTNGcHT
-	 iidRTB0bK8cCafoO9/Bt5R79H3Cl2e/9hrpcH+7RltKG/U9IohJC/qtzmgnF4mu35QV8N
-	 IwBtj+2iOLiww5/K0Y3dq8XODEPbI1zJAHzmbFhXqGpYWWktp68lMNmvt3caWpJ+C6xzH
-	 gmNmTPyooEw1uXTJ9jVAzQQB5kB2UXMh9JFfXC9KjArqwytPC52fBPad5C98rkrw8FQ==
+	t=1796912489;
+	b=RFIuuAAeLUSWrhkTzzui10P6/c5m3jiDVynFZMvfUkfiTzaiaaMxbe38Z+HO2210ADy0
+	 /ZND2tQ4M2s8CWG7hFm/sdedjM4Gv67Cbmu4eAR/A9n/lBEdxI7RIrH6SfP9GdzN3EAkK
+	 9lVeMRrNClB7mL5y0C1CaJQG99XcenDnbHifR8aYrO54uWnMqUFR4cpoBRa7BYG7vSIYw
+	 UqJSvaNfGmfWr2rvq4RjLtmW23jUrlshzOMASrlL0k9k2JdFmmkEGNP/0F15j22VfuRlc
+	 Q97kr1uXo/whCof1RKZs+DYadON7n61P44Eknkf65xa92C0FcGt8weNmuJvNb8gbX6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912489;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Et+o0/Ug7hzbCtd7edONWnvkAfzSKhWDx0rmK2v9vPY=;
-	b=Py98WPWcewzZWDMVeXTV+AnqICsf2D5bvQmCIRXbontL5cLHM2hZF9H3OsyW1GW3J+S/
-	 aVfRXi5oEYAGL+K/pFcpPG/jIN+IN3jzhb9O9ynU6JI+RvX9QgYRgraryuFyQ1NDG2e9T
-	 eCC2Z+QVnPq8NQSqSnSb5djK4iFhx+t2X2x/dqceUT6vPz+2O3Uks0ZEAAHiVLSmTPVPG
-	 XnEoRf7aaVkT8qWTAwOta9MvUq1TATrnLIvUjjGZJngd825dbp9/PqI9BZLebzZWzqa3D
-	 tHsBBnnjDgYD9h911kRESbjzG55E1/kCBFRpcxPeHduNNuBFETEOfr6AGPegSzA/xGw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=u/mP/LV9vzjrSqJ+6IFscXnNZXfTPLTldbnfm3qvgT4=;
+	b=2YzX0QIvggfmntN1YFpitUcY5lIdeVog87MfNIKNb2BPoGCnSO+yksi6/2U/DX3aWxHa
+	 0BTMc7eAgYtKRfJpCFffhd3zesydk3V5EPEZm9HQzAF7L6bd499v9UwRg2pJa7cQc8gbm
+	 7uL7zcyPsbCJKCuP7QwIi3OR+yvD/Yko6X/g6Ve/LT4s0YyCl1/gr7FuC/t8sf3zyVhd6
+	 LKZHdSvaSR7C3BxvvH6lXpAkttKKuLcNAkzr/bs6pPQZv4fkCrrYGNxyqymAhyNUgk8Lz
+	 zkUnQi63wHGu/cjvljcu/xFZ1fAjgKWQ8h+g1MEEpmYp47re6wwI+jKo7x1rfejWf+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sWkP0R4Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YY50JIA4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6285D606A33A;
-	Thu, 10 Dec 2026 14:21:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDF6606A31A;
+	Thu, 10 Dec 2026 14:21:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sWkP0R4Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0CD91F00A2E;
-	Thu, 10 Dec 2026 14:21:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912485;
-	bh=Et+o0/Ug7hzbCtd7edONWnvkAfzSKhWDx0rmK2v9vPY=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YY50JIA4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 446A81F00AC7;
+	Thu, 10 Dec 2026 14:21:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796912489;
+	bh=u/mP/LV9vzjrSqJ+6IFscXnNZXfTPLTldbnfm3qvgT4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sWkP0R4QmvltBrEHGFedoLUL5X4tuT082sLCfhxEDRyDVEHcwScdUh0lsq9ILJrZU
-	 zrnMxFFXBXA0Qwq9YmszyipojSjK7asMGz+SZf8HI9BLqu/u5SdrKWaSgTqugbgtZ+
-	 TAn4opkfZgzy0lEO8z8VF0NtmOGCf1RO+vikLmTg=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 331/588] Bluetooth: SMP: Protect link keys during LTK derivation
-Date: Thu, 10 Dec 2026 14:36:43 +0100
-Message-ID: <20261210134040.510080700@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
-References: <20261210134031.977578958@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=YY50JIA4qMTJ53TO5RrHIqiFKE2gUri+6LXJ2EYb4mm5rUeYWC57i/JIZjTN6Iw5H
+	 yyx+b+eVXS7wuol4ntNr3IOMO8LXH63e3VADIfLdX1ou41OP62FzlTY73z444b2cR9
+	 FsQxD9Gj/Vnc4MtzVVWu9LVnWH7aBSKuPrQRH+MRQxfLk0I175pWYdn8r7wmLzWvXV
+	 P71xrIeS173BAPdoWhJwPTMuITtZd7/0BLI08UWsYWQa8QaUwnVW3gi2oZjABWe72a
+	 eAzy4o40P+OudoGvzp1Sfh83sYhciKoZZi6RqBmtMj76Q5Hke95Zek17lF7slp3+fC
+	 Esb4cHXR1QEQg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Pan Chuang <panchuang@vivo.com>,
+	Rob Rice <rob.rice@broadcom.com>,
+	Thierry Reding <treding@nvidia.com>,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 4/9] mailbox: bcm-pdc: Unregister mailbox controller before destroying DMA pools
+Date: Thu, 10 Dec 2026 14:20:26 +0000
+Message-ID: <20261210142101.2525555-5-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210142101.2525555-1-lee@kernel.org>
+References: <20261210142101.2525555-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,230 +64,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+pdc_mb_init() registers the mailbox controller with
+devm_mbox_controller_register(), whereas pdc_remove() manually destroys
+pdcs->rx_buf_pool and pdcs->ring_pool.  Because devres teardown runs
+after pdc_remove() returns, mbox_controller_unregister() invokes
+pdc_shutdown() and pdc_ring_free() on already-destroyed DMA pools, and
+concurrent sends in pdc_rx_list_init() can allocate from the destroyed
+rx_buf_pool.
 
-------------------
+Register the mailbox controller with mbox_controller_register() and
+explicitly call mbox_controller_unregister() in pdc_remove() after
+disabling the hardware and before destroying the DMA pools.
 
-From: Cen Zhang <zzzccc427@gmail.com>
-
-[ Upstream commit ebc4f217c1fbe8364b5ef2ad8e3a8e9a1b2701a7 ]
-
-sc_generate_ltk() reads the type and value of the peer link key after
-hci_find_link_key() has returned. The finder ends its RCU read-side
-section before returning the borrowed entry, and the SMP receive path
-does not hold hdev->lock: l2cap_recv_acldata() releases it before the
-PDU is dispatched. The L2CAP connection and channel locks held by SMP
-do not serialize with management link-key removal.
-
-When BR/EDR Secure Connections pairing derives an LTK from the stored
-link key, MGMT_OP_LOAD_LINK_KEYS can free that key mid-derivation:
-
-  HCI RX worker (SMP)              Management / RCU reclamation
-  sc_generate_ltk()
-    key = hci_find_link_key()
-                                   load_link_keys()
-                                     hci_dev_lock(hdev)
-                                     hci_link_keys_clear(hdev)
-                                       list_del_rcu(), kfree_rcu()
-                                     hci_dev_unlock(hdev)
-                                   grace period ends, key is freed
-    read key->type
-    smp_h6() or smp_h7() reads key->val
-
-Hold an RCU read-side section from the lookup until the type and value
-have been consumed. smp_h6() and smp_h7() only run the synchronous
-AES-CMAC library code, which neither sleeps nor allocates. Release the
-section before sc_add_ltk(), which allocates with GFP_KERNEL.
-
-KASAN reported this on a test kernel whose scheduling hook paused the
-receive worker after the lookup; the hook frames appear in the trace.
-
-KASAN report as below:
-
-    ==================================================================
-    BUG: KASAN: slab-use-after-free in smp_distribute_keys+0x2983/0x2b70
-    Read of size 1 at addr ffff88810618e9a6 by task kworker/u17:0/500
-
-    CPU: 0 UID: 0 PID: 500 Comm: kworker/u17:0 Not tainted 7.2.0-rc6-pmb-bt-functional-v1+ #1 PREEMPT(lazy)
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    Workqueue: hci1 hci_rx_work
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     ? smp_distribute_keys+0x2983/0x2b70
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __virt_addr_valid+0x20d/0x410
-     ? smp_distribute_keys+0x2983/0x2b70
-     kasan_report+0xe0/0x110
-     ? smp_distribute_keys+0x2983/0x2b70
-     smp_distribute_keys+0x2983/0x2b70
-     ? __pfx_smp_distribute_keys+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? pmbd_gate_maybe+0x47/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? pmbd_probe_hit_cookie+0xe7/0x1c0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? pmbd_probe_hit_cookie+0xee/0x1c0
-     ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __asan_memset+0x23/0x50
-     ? smp_recv_cb+0x12e2/0x8f30
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     smp_recv_cb+0x12e2/0x8f30
-     ? __pfx_smp_recv_cb+0x10/0x10
-     ? __pfx___might_resched+0x10/0x10
-     ? __pfx_sched_balance_find_src_group+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __mutex_lock+0x182c/0x2590
-     ? l2cap_recv_frame+0x9ef/0x8830
-     ? __pfx___mutex_lock+0x10/0x10
-     ? __lock_acquire+0x466/0x2260
-     ? __pfx_l2cap_chan_hold_unless_zero+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? l2cap_recv_frame+0x13cc/0x8830
-     ? __pfx_smp_recv_cb+0x10/0x10
-     l2cap_recv_frame+0x13cc/0x8830
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __mutex_lock+0x182c/0x2590
-     ? __pfx_l2cap_recv_frame+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? find_held_lock+0x2b/0x80
-     ? l2cap_recv_acldata+0x1eb/0x10e0
-     ? __pfx___mutex_lock+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __mutex_unlock_slowpath+0x147/0x920
-     ? __pfx_l2cap_conn_hold_unless_zero+0x10/0x10
-     ? __pfx_hci_conn_enter_active_mode+0x10/0x10
-     ? l2cap_recv_acldata+0x13d/0x10e0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     l2cap_recv_acldata+0xe9f/0x10e0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     hci_rx_work+0x5a6/0xf00
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     process_one_work+0x908/0x19c0
-     ? __pfx_process_one_work+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_is_held_type+0x8f/0x100
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     worker_thread+0x65c/0xe40
-     ? __pfx_worker_thread+0x10/0x10
-     kthread+0x34f/0x460
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork+0x659/0x940
-     ? __pfx_ret_from_fork+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __switch_to+0x74f/0xf80
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork_asm+0x1a/0x30
-     </TASK>
-
-    Allocated by task 500:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_kmalloc+0xaa/0xb0
-     __kmalloc_cache_noprof+0x251/0x610
-     hci_add_link_key+0x474/0x840
-     hci_link_key_notify_evt+0x492/0xce0
-     hci_event_packet+0x894/0xc70
-     hci_rx_work+0x367/0xf00
-     process_one_work+0x908/0x19c0
-     worker_thread+0x65c/0xe40
-     kthread+0x34f/0x460
-     ret_from_fork+0x659/0x940
-     ret_from_fork_asm+0x1a/0x30
-
-    Freed by task 0:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     __rcu_free_sheaf_prepare+0x65/0x2a0
-     rcu_free_sheaf+0x1f/0xe0
-     rcu_core+0x661/0x1d10
-     handle_softirqs+0x201/0x930
-     __irq_exit_rcu+0x110/0x1e0
-     irq_exit_rcu+0xe/0x20
-     sysvec_apic_timer_interrupt+0x6c/0x80
-     asm_sysvec_apic_timer_interrupt+0x1a/0x20
-
-    The buggy address belongs to the object at ffff88810618e980
-     which belongs to the cache kmalloc-64 of size 64
-    The buggy address is located 38 bytes inside of
-     freed 64-byte region [ffff88810618e980, ffff88810618e9c0)
-
-    The buggy address belongs to the physical page:
-    page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x10618e
-    flags: 0x200000000000000(node=0|zone=2)
-    page_type: f5(slab)
-    raw: 0200000000000000 ffff8881000428c0 dead000000000122 0000000000000000
-    raw: 0000000000000000 0000000000200020 00000000f5000000 0000000000000000
-    page dumped because: kasan: bad access detected
-
-    Memory state around the buggy address:
-     ffff88810618e880: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-     ffff88810618e900: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-    >ffff88810618e980: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-                                   ^
-     ffff88810618ea00: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-     ffff88810618ea80: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-    ==================================================================
-
-Fixes: b5ae344d4c0f ("Bluetooth: Add full SMP BR/EDR support")
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Kept the extra smp->tfm_cmac argument on smp_h6()/smp_h7() calls in sc_generate_ltk(), since this tree's helpers still take it, and applied the RCU locking around them. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 6267ee6afae0 ("mailbox: bcm-pdc: Use device-managed registration API")
+Closes: https://sashiko.dev/#/bug/linux-8e397ec0-b0b5-4a26-b226-828f8b4bad77
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- net/bluetooth/smp.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ drivers/mailbox/bcm-pdc-mailbox.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
-index 869a24268dadd..d54e45484d248 100644
---- a/net/bluetooth/smp.c
-+++ b/net/bluetooth/smp.c
-@@ -1213,9 +1213,13 @@ static void sc_generate_ltk(struct smp_chan *smp)
- 	struct hci_conn *hcon = smp->conn->hcon;
- 	struct hci_dev *hdev = hcon->hdev;
- 	struct link_key *key;
-+	int err;
+diff --git a/drivers/mailbox/bcm-pdc-mailbox.c b/drivers/mailbox/bcm-pdc-mailbox.c
+index 6fcc4002ad4f..159c2ab17a9d 100644
+--- a/drivers/mailbox/bcm-pdc-mailbox.c
++++ b/drivers/mailbox/bcm-pdc-mailbox.c
+@@ -1450,7 +1450,7 @@ static int pdc_mb_init(struct pdc_state *pdcs)
+ 		mbc->chans[chan_index].con_priv = pdcs;
+ 
+ 	/* Register mailbox controller */
+-	err = devm_mbox_controller_register(dev, mbc);
++	err = mbox_controller_register(mbc);
+ 	if (err) {
+ 		dev_crit(dev,
+ 			 "Failed to register PDC mailbox controller. Error %d.",
+@@ -1609,6 +1609,8 @@ static void pdc_remove(struct platform_device *pdev)
+ 
+ 	pdc_hw_disable(pdcs);
+ 
++	mbox_controller_unregister(&pdcs->mbc);
 +
-+	rcu_read_lock();
- 
- 	key = hci_find_link_key(hdev, &hcon->dst);
- 	if (!key) {
-+		rcu_read_unlock();
- 		bt_dev_err(hdev, "no Link Key found to generate LTK");
- 		return;
- 	}
-@@ -1227,16 +1231,19 @@ static void sc_generate_ltk(struct smp_chan *smp)
- 		/* SALT = 0x000000000000000000000000746D7032 */
- 		const u8 salt[16] = { 0x32, 0x70, 0x6d, 0x74 };
- 
--		if (smp_h7(smp->tfm_cmac, key->val, salt, smp->tk))
--			return;
-+		err = smp_h7(smp->tfm_cmac, key->val, salt, smp->tk);
- 	} else {
- 		/* From core spec. Spells out in ASCII as 'tmp2'. */
- 		const u8 tmp2[4] = { 0x32, 0x70, 0x6d, 0x74 };
- 
--		if (smp_h6(smp->tfm_cmac, key->val, tmp2, smp->tk))
--			return;
-+		err = smp_h6(smp->tfm_cmac, key->val, tmp2, smp->tk);
- 	}
- 
-+	rcu_read_unlock();
-+
-+	if (err)
-+		return;
-+
- 	if (smp_h6(smp->tfm_cmac, smp->tk, brle, smp->tk))
- 		return;
- 
+ 	dma_pool_destroy(pdcs->rx_buf_pool);
+ 	dma_pool_destroy(pdcs->ring_pool);
+ }
 -- 
-2.53.0
-
-
+2.56.1.987.g2ec0ab4260-goog
 
