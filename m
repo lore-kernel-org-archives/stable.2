@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924114;
-	b=NFF8BKwdmFviCEU9a+XeODY+HBm6gJEq6RBCxRw2WIcISwimm6ZJimoCVL0fnYErZptk
-	 P77lWFSaB83pLr/7dniGVICYpSrnuWWmdnvzTC7ESC0j57vRtIYV7PK7NMyI/vh/9NFms
-	 mKKw4Vv/ChQxfQh7YHgUeaOmoaR5FUB+y4TgpyVXkohznjqWbGTaDTN0AzC1qnhnrADwd
-	 ovuQ5JpNgfVMZJwIesCTheK0raIrqy1xcbxNES7s6MayBAJPP4DyYWhfJR3rGwNKC2R3r
-	 LRlK8S/oBA5uXGkIsVBTVuGhBYsiH6yF0ZHotDmjZuYero1Fe/ZkcVtxOpmkpde+TVQ==
+	t=1796924930;
+	b=2X8bVPaeGucS5hh0X6Pf8vJf8KVc5+9t4/1FzXZq4oE7kyu5ZmYhmWWef6UwvtD9kPtx
+	 kYkxI58O4O/eyeWmJwcWw+KO/SO0aQLhjwboLPPt9BTrr/kQDGKBnJ/tEFxzTkZmrUwXm
+	 5OQSvmIKhM6k1Eg0mA4KS0XdtdPE6ggO8M7p+642TEKRPUcufeLcRJHs+1uQlL+fIlgx5
+	 ULbmwXS38KiHyIR5IxFxs2pJEP0JG8M7lzN/u2oU+mRR1DWKgD8XFVbTjHmV+C/cxWlPd
+	 1QDIs2Nuakvk/VvH6hG5loizfmiBXSjZo/rRxEr4FEtLmXQGxeGYbBi92Buy5IChTeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924930;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=AcOtOsNjcmIS22ZYIVAVopF32n+sRnRsIxUMeGPsiMU=;
-	b=P/bgnMG3cdZV3Zf9cDsVZ9/WpMoSsTvQSd57ZLsQh3VqFV8jiJf8+To70jmB0oy5hTOY
-	 D2UFA8yiJLA8HnM3epptEk+FkZwP5hUS/BKd7Vz8ZUaxQPtKMrz2limvdybZq5pQ827uq
-	 VbaLBxVuTJY3G6iuXoXgC8HSrJvR25g/9j3Zvwp7z3/uuZXq1HHJvrX+BM/+2Qqsy9AHG
-	 Mu8CyRkd4ZVRushKoNANokqPiuujwR34HdscU5eTwTAhOkgjY71xn3yKxt1PYZvpdXwYD
-	 uYO7gFcbP0bzZTCsqf6CrmHXeRWAR8HUAiYWibX2WWIv49kTEZWCRx0G6U4g+PbNaiQ==
+	bh=G1itI9jsJ7QbkFl/8ROsxsdKi5P1Kzkxsw93wdhHSuM=;
+	b=S75ZjFM7RJwBn7+eo0+Ov+3IcY6Udiotzj0GHmLsX7NYHjrtDwvxNnkwivAoNPPKVUPV
+	 md8db43m9oPBqxWQif/4CHc4EstGa44brndizoYTJhJDcxTgK9jFNz5wdm/vQeJ8I3SjL
+	 yEGUmieuEArFkHicDn0/jAi41oG2nUcq63eu9Zpkg/Ez96OMbUCouHBaF2BfGLEPrVozD
+	 j0OdSKoGJEti8MqstKKfNNSdMtZkb/B1g/1sTR39DRmwPtCr0sLOLcMKlLEj13eR9dquC
+	 81Wu/Dn2KmBy4eKVIhvcdOYTeBjw/o7y6Q1uSwgt6E+DOAa6CHssGAkrLEjEdqJLPvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtBoJ+E2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Br1jSiEs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EEC5606A329
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 17:35:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D56606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 17:48:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtBoJ+E2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EDB61F0092B;
-	Thu, 10 Dec 2026 17:35:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Br1jSiEs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F5A11F0092B;
+	Thu, 10 Dec 2026 17:48:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796924113;
-	bh=AcOtOsNjcmIS22ZYIVAVopF32n+sRnRsIxUMeGPsiMU=;
+	s=k20260515; t=1796924930;
+	bh=G1itI9jsJ7QbkFl/8ROsxsdKi5P1Kzkxsw93wdhHSuM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CtBoJ+E2Bfhh6vME6jE6XfG5vSX5+KpU+6QWRzmKEk3sqMXUruOM1C86voUgbMt1S
-	 /HzyEEYL493ALWCEHXQ4h6TgFpTv1XmZo64lyDrXQAP3tyQeZw6QXlLqnm9kDE0N7y
-	 ldJHgixlBu4PGF5ilE0Ec0qL4jF1yKz9dmq33H+PkZ2C5Qcrat/aJGnH891gOdvyiJ
-	 Dq+cxgtGWvJd7CuNYsxmOjGIgpi4W4DIZTDHvefTHBM0uXR0BPvwyxykUTJPBjQk8R
-	 bLGLmn15XZ1SYqQgYNDwBFXwWb4V8kKLsdxj8iw/1T+ZgrFjYcW8FSWMcfsI1gEuiY
-	 MD/4fYuN3O/tQ==
+	b=Br1jSiEsn3wHYvY+8oGfmZyABop06fpt+cgt2501HjwVZtDIoPjx0krF9LeTtKktE
+	 /94YKMOvp1w4j+yyToMEIsQlZY6wHXMbu9rugtXV7g9X5K6zaAgERvEi+MSY2YUNwL
+	 YDy1FC0bafvWYfC3/BpNH87sqWQ8xjPuVZC6yz0YCDf8lesUqKxHapcA4aFQ2tw5Ok
+	 xtsDsLIsBralCGMOMpBcTg2YOYFgpZIpxY+IJRM829LsWAk1BVOAQCbLEyOUeJMaOh
+	 H+PCcdT23RxejiMaoL59ZTBauyNOOCgrDAW8QHLrAQ0Cg77+QNLFHz1vvewmyEA22t
+	 /zy6G9lsgNTGw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
 	stable <stable@kernel.org>,
+	"Claude Opus 5.5" <noreply@anthropic.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] usb: gadget: f_tcm: queue the BOT status requests with GFP_ATOMIC
-Date: Thu, 10 Dec 2026 12:35:11 -0500
-Message-ID: <20261210173505.3948464-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] usb: dwc3: fix use of destroyed dwc->connect_mutex on gadget exit
+Date: Thu, 10 Dec 2026 12:48:48 -0500
+Message-ID: <20261210174836.3973287-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121020-smite-animator-caa3@gregkh>
-References: <2026121020-smite-animator-caa3@gregkh>
+In-Reply-To: <2026121055-refinery-ship-b2e3@gregkh>
+References: <2026121055-refinery-ship-b2e3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,51 +64,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-[ Upstream commit 69b3b657087f9e85ac6c50c36561bf6165f15f1c ]
+[ Upstream commit b2fdb6d0bb146b84479262492cc94796b4d528a6 ]
 
-bot_send_bad_status() and bot_send_status() run from endpoint completion
-callbacks - bot_send_bad_status() via usbg_data_write_cmpl()'s cleanup
-path, and both of them via bot_read_compl() after a BOT read.  Those
-callbacks are called with interrupts disabled and must not sleep, but both
-functions queue the status or drain request with GFP_KERNEL, which can.
+dwc3_gadget_exit() destroys dwc->connect_mutex before calling
+usb_del_gadget(), which unbinds the gadget driver and ends up in
+dwc3_gadget_pullup() taking that already destroyed mutex. With
+CONFIG_DEBUG_MUTEXES this triggers the following warning on reboot:
 
-Queue with GFP_ATOMIC, like the other usb_ep_queue() calls reached from the
-same callbacks (bot_enqueue_sense_code() and bot_err_compl()).
+ DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+ WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0x4bc/0xb88, CPU#1: systemd-shutdow/1
+ ...
+ Call trace:
+  __mutex_lock+0x4bc/0xb88 (P)
+  mutex_lock_nested+0x24/0x30
+  dwc3_gadget_pullup+0x88/0x150
+  usb_gadget_disconnect_locked+0x44/0x1f0
+  gadget_unbind_driver+0x48/0x124
+  device_remove+0x4c/0x80
+  device_release_driver_internal+0x1e0/0x23c
+  device_release_driver+0x18/0x24
+  bus_remove_device+0xe8/0x1a0
+  device_del+0x14c/0x414
+  usb_del_gadget+0x90/0xe8
+  dwc3_gadget_exit+0x40/0x9c
+  dwc3_drd_exit+0xe4/0x14c
+  dwc3_core_remove+0x140/0x17c
+  dwc3_qcom_remove+0x38/0x120
+  platform_shutdown+0x24/0x34
+  device_shutdown+0x158/0x260
+  kernel_restart+0x44/0xa4
+  __do_sys_reboot+0x118/0x24c
+  ...
 
-Fixes: c52661d60f63 ("usb-gadget: Initial merge of target module for UASP + BOT")
+Fix this by initializing dwc->connect_mutex together with dwc->mutex in
+dwc3_core_probe().
+
+Fixes: 1ff77cbefe5a ("usb: dwc3: gadget: fix IRQ storm on invalid event buffer count")
 Cc: stable <stable@kernel.org>
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Link: https://patch.msgid.link/20261118124005.2428068-2-yhlee@isslab.korea.ac.kr
+Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/20261001213905.3290308-1-m.szyprowski@samsung.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: Placed connect_mutex initialization in dwc3_probe() instead of dwc3_core_probe(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/gadget/function/f_tcm.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/usb/dwc3/core.c   | 1 +
+ drivers/usb/dwc3/gadget.c | 2 --
+ 2 files changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
-index 3ab985a29f843..33e8b9f015e8e 100644
---- a/drivers/usb/gadget/function/f_tcm.c
-+++ b/drivers/usb/gadget/function/f_tcm.c
-@@ -137,7 +137,7 @@ static void bot_send_bad_status(struct usbg_cmd *cmd)
- 		req->complete = bot_err_compl;
- 		req->context = cmd;
- 		req->buf = fu->cmd.buf;
--		usb_ep_queue(ep, req, GFP_KERNEL);
-+		usb_ep_queue(ep, req, GFP_ATOMIC);
- 	} else {
- 		bot_enqueue_sense_code(fu, cmd);
- 	}
-@@ -165,7 +165,7 @@ static int bot_send_status(struct usbg_cmd *cmd, bool moved_data)
- 		csw->Status = US_BULK_STAT_OK;
- 		fu->bot_status.req->context = cmd;
+diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+index 3ac0de8351f54..60eaafdd86a39 100644
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -2017,6 +2017,7 @@ static int dwc3_probe(struct platform_device *pdev)
  
--		ret = usb_ep_queue(fu->ep_in, fu->bot_status.req, GFP_KERNEL);
-+		ret = usb_ep_queue(fu->ep_in, fu->bot_status.req, GFP_ATOMIC);
- 		if (ret)
- 			pr_err("%s(%d) ERR: %d\n", __func__, __LINE__, ret);
- 	} else {
+ 	spin_lock_init(&dwc->lock);
+ 	mutex_init(&dwc->mutex);
++	mutex_init(&dwc->connect_mutex);
+ 
+ 	pm_runtime_get_noresume(dev);
+ 	pm_runtime_set_active(dev);
+diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+index 1faa4ae8a9392..3dc6708192c8d 100644
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -4905,7 +4905,6 @@ int dwc3_gadget_init(struct dwc3 *dwc)
+ 
+ 	init_completion(&dwc->ep0_in_setup);
+ 	INIT_WORK(&dwc->err_recovery_work, dwc3_err_recovery_work);
+-	mutex_init(&dwc->connect_mutex);
+ 	dwc->gadget = kzalloc(sizeof(struct usb_gadget), GFP_KERNEL);
+ 	if (!dwc->gadget) {
+ 		ret = -ENOMEM;
+@@ -5002,7 +5001,6 @@ void dwc3_gadget_exit(struct dwc3 *dwc)
+ 		return;
+ 
+ 	cancel_work_sync(&dwc->err_recovery_work);
+-	mutex_destroy(&dwc->connect_mutex);
+ 	dwc3_enable_susphy(dwc, true);
+ 	usb_del_gadget(dwc->gadget);
+ 	dwc3_gadget_free_endpoints(dwc);
 -- 
 2.53.0
 
