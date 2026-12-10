@@ -1,119 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930922;
-	b=d/6qP6HKt9qgjySRNZlWghmYm/HDFpKHzXc0Tle+uSc+h9T0+kSrEZopF/yZ1ECNtfTI
-	 bf2prOfolzz+X3bnEt95yQxN1PMgmEIJXcyGaIV5ZE0OgMU0wsDaMOatVPNE7LDXIuAlN
-	 jTWvGe6U9N9AT6iR3Zw012yLGlLSHPyP1bMo3QJsVyD3YIBSLIOxyy4aWkxWEIL8+rDS3
-	 z1TsiNcdKCrw0kBI3bil6PWB/dg027Vjs1sPQfO6Jf9BItb/EiSC8wQpXljyd6RumDh38
-	 vZTtph5rua/Au/Mju51WHosg9de8u0wtQOUe7Ajop9+blkdFCQ8ljNCaHMmwklVJw0w==
+	t=1796931089;
+	b=LyHvIy2tECekAw1osduG4h1OHzu9wb88XeMkQiIdNuYYMY7aOYVfrdRFkOP+fLpK3K/n
+	 FpK6nv16pUeJOO7Z9J6nFs2ZiBdoxBjeAfksLMVv5m+Ab2zpAtveQUCiWQwLCuyoKHKXy
+	 qu26UtsLHodECQ/D9I1apKYt2Gj6iOQ6DqX2q8EDso+3eV/3wfoe/9c9Yo9WYl/9KHsuL
+	 BN1zHgCjznQMbxRRRiUF8Wn5yom/ENCFXlA/lGCiLWww1+2XAGjJgEiRddL2yv5yiik9r
+	 o85m6HetenHIrZnH2p79DFSAwstrczBs7mAiFHsDMnads4hAhk07OM5Ith7q5Ba6mvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930922;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5ZkcJRD505onyG0jxYA5lPyFYIQgNC/Uh8KEZzx92nU=;
-	b=qvlWG/L3H32a4gH+kGCctZ5fiMW5TCq34RElqzPm50HtrMusYSamrcb13xJ7nL0DhYE7
-	 fOdCo7iiZPrjLkujHq/f5AonEZMgMPb19axxqLfjdhGoTIX/hLXRtUM2z0WShxVBNqNFs
-	 IeGipfroWHUPAk/x0rbw1ONVoxWsFOmUS72tlDiLQDndj7GZybS+43r+b68fOtoOqNCeG
-	 Q/BOtxWfP7ugk5oF2P1yCwracZVPlXCn6gi5UxgynnW7tQdT7tc390MC9Uww6wwe0s04V
-	 CwLrPo1gVp4jq5aCw7z9nZUhxNWkZDBdBVvpdS2ClnKdxz9qVCaKQyFxVZp9/vfQJIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931089;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Nzp3ig21HSEh5npdUklyp8MSU2FJG3JnnWRPaYckW7k=;
+	b=nDKmlCZCqgcZWsFRwnN4m/TRCIqOz1kzMlebWH7m991GXGfXq+52kgvRgfEzjvb42hOz
+	 C+xqDZI0la8Rg8J93Cs6dYnAAOcqhVOwqOKG12rIMFSW7J4LHHBu8gpPBiM1nyCo4HRB1
+	 h0o7jvkVQqjVMJHvFFmzgebB7n/icznVKFe2CchKIQ7Z2/Q/k2xJ22jcjZlPZuSaNVk7D
+	 TPKFCjqzL0M3jxow/VgqkAgG6dZcfxk92+KqMw7ZWuuZs5Ck1/454JJs46sA+xzcWotUu
+	 raJOG1Z1BCHxEpGKW3MKdSvRawzUol5QkxEewCxboi1i6/uWkHJK32lrcxJXSEzl0fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZcNbYHJc;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=gWSU4V5S;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iml0DqPU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C78606A338
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:28:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73C78606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A1E606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:31:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZcNbYHJc;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=gWSU4V5S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796930921;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5ZkcJRD505onyG0jxYA5lPyFYIQgNC/Uh8KEZzx92nU=;
-	b=ZcNbYHJcAdw7ycXfqEDDZAbsfW4rTVESP6yOory7t2UQBoExWbP3L6Qw9pgvVoaBoaIf6u
-	Faqy1cRn7vxAHD9Sh5msVX3ALlZ6qYK7jvzq3OUx5BGRY2Y6vC9O9ntFOYtJ2AjzYmmwA8
-	CYn2IplYvx3Nfn1KHY6a6FQvUenTxvQ=
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-80-SkbaL8i6OpexVm-N3Ekqbg-1; Thu, 10 Dec 2026 19:28:38 +0000
-X-MC-Unique: SkbaL8i6OpexVm-N3Ekqbg-1
-X-Mimecast-MFC-AGG-ID: SkbaL8i6OpexVm-N3Ekqbg_1796930918
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9495dd0f07eso29785685a.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 11:28:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796930918; x=1797535718; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5ZkcJRD505onyG0jxYA5lPyFYIQgNC/Uh8KEZzx92nU=;
-        b=gWSU4V5S77OFgqGBgAUytue7IT+eZ0MA91tU/+4s/DKST7MwyHx669U2CJOYY/6WU9
-         qac/P+RPML1dnCiscvKzE+3dgNx+REOI2Rg93VgK1mofpvIULtqGai8zHn25wnbjSDmm
-         8wFXtYsbujyhD3pTUMVgxBkVWjw+3LIq+k7/K9afqX6+oDnEXRQ/bzQboNJX6v37tWnG
-         dQTVyuM/6CIu1l2HFWR9TDS6mPMDk9A8DawnxF4eYhIQdjA10Z5SEQjEkbOJaQFdU5S7
-         +QGVPbggxwHRt5nfG7nrYbeHAfralFDWP+LqlxoyGDYlvhf4/qZv2MULDwiabhYp2YLN
-         tk7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796930918; x=1797535718;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5ZkcJRD505onyG0jxYA5lPyFYIQgNC/Uh8KEZzx92nU=;
-        b=CpItXUHQbHD6GDCwWpmBonfQlDfzhKh8LQwcJ/YB7V03lzEq5Y9GzChIcLdIwM+8aP
-         ct2pT8Y1Mt7sRH6Zfawe6iYeAHOIhEE9GYP/To/CftJyl2JUkKo0abyJwsNNQ1X8x0sD
-         c4+fGzEci2y0/h88yrQfSthziGFmyxhrx20gFMjQVaATrDR4gkFEgv1YPD9EJUuHFRYx
-         eAoxWnVK6QQwjtMd64ayC5eGZ2qoWbB3M4z/LDMtUC9M2CBiW+u8hFNLuvKBUtxziHD/
-         tOIUHTVDiCwlM8mb6pTT3RJZlOltlHGrhFNaQBiLJVHYKt776l2EPpKVH9Wtbbqvrh88
-         oeIw==
-X-Forwarded-Encrypted: i=1; AL+hErG2w7mfAyrntDqgi/NawPEonYnKKSbJuzCPSjEchmCyIohlm1+CrBJZC4NRIgtFOa5VTOjU26s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8LdeNnkWDA3Jhugx5BYPaHKtByysVTTVCPKM1yqUr2lllZYCIT
-	RiQ3Wk0wgGDdB0MbQyoSduQz/gDnlrLCPxVSyPvBaW6cwDEqRH7HDvZFJbJl2E9bi3q+ickJqd8
-	GDj5YaA2W2q73aMpD8NY5XGMc51y1Tole0U7INYxTc0vm9WUPM1Lp957u8w==
-X-Gm-Gg: AZFdTZfF1WvyMWCXriqXYWTC7EJZJLqo/Di7Eanui3CS9hrzdJUt4MAYF9ADOaO5nLN
-	CP+9+cvTL51G4clqeMJDMHTHOX1FV1zU/bukFS1pTVKnqnjaW84zet9HZ2RmQllD2KiGKgUP6gg
-	cIqUksA1Uh/gtO3WOes6Y/iS4ETUPUdRbTF14Ms9qlx4DtcvMAXEUgti5j8D6jqOsDwjs+Frybx
-	Jr0dNotZId0M30+j9o6KxzPHkF942FQwWdZG01hSBjwFA3nR6EgCHDC/UYktpQ5pL5Y6aYu3K/Q
-	IxXP7nluLqbqx48xIHZmBTcpZyI0d8DQx+CyiuXIwQ6+VsvqCg/E1YccmGKHbQ9cexFYJL7S7QT
-	mmGnGpvpBugwa0LPhUyX2HStO4oOlb/oumHQowWMIZF4uBBKXIJvfyoLh0jINcaHz8V8T/bg4FW
-	dIX+m/GHqTwbZYEOJOZvQWVxcJxwZ2tpNkm+4e8WOq5WgJZW/CS6hr22v8tHBDwQU6F2blpF7As
-	5l0X9/1s832Cm1YtrPBk1gcIWL8MoTjCBx5AFZOxQDd7wYf1S5f
-X-Received: by 2002:a05:620a:4116:b0:947:8018:978e with SMTP id af79cd13be357-94ae6b39159mr2868585a.6.1796930918034;
-        Thu, 10 Dec 2026 11:28:38 -0800 (PST)
-X-Received: by 2002:a05:620a:4116:b0:947:8018:978e with SMTP id af79cd13be357-94ae6b39159mr2864185a.6.1796930917582;
-        Thu, 10 Dec 2026 11:28:37 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4be2555sm37235985a.12.2026.12.10.11.28.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:28:37 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Xiubo Li <xiubo.li@clyso.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ceph: remove a closed session's caps before unregistering it
-Date: Thu, 10 Dec 2026 19:28:34 +0000
-Message-Id: <20261210192834.3124437-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210-b4-ceph-capfix-session-close-v1-1-d7b52853cf3e@clyso.com>
-References: <20261210-b4-ceph-capfix-session-close-v1-1-d7b52853cf3e@clyso.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iml0DqPU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3951F0092B;
+	Thu, 10 Dec 2026 19:31:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796931088;
+	bh=Nzp3ig21HSEh5npdUklyp8MSU2FJG3JnnWRPaYckW7k=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Iml0DqPUDWDoATn5cDLNfPVxD/GrArsJPOlf6HFFbKqoZlljEOoZNXRZmNqugI3RB
+	 SNz40Vt02VhhGaZf1j2feSocR/Bu8IsZtCH2iUPlDF71FHylR8WKl9KGe1wBJpYwAN
+	 gS0jpkWf0Qpo6fXAzpEGWDxk/tM5EXHcMKS00i7yZl/ZTIBKocCcGukNhnFOgS9nTe
+	 eQs6BzAbNRU6k4o9MjkT1wcCJsZ+e/g+DB69nludHzKZVMQO+khH1JiJMH0I4WWN7N
+	 uFXjrc1prQAzLarDF6oDkrJWMjr8zipFXgvOV1M6SEYBT6g2gUBgjpGSp+aw01KoX2
+	 hGuKnmSOWjwrw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Jia Jia <physicalmtea@gmail.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] vhost-scsi: reject feature changes after endpoint
+Date: Thu, 10 Dec 2026 14:31:26 -0500
+Message-ID: <20261210193101.110856-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121017-sasquatch-slobbery-4d4f@gregkh>
+References: <2026121017-sasquatch-slobbery-4d4f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -123,23 +60,103 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Xiubo,
+From: Jia Jia <physicalmtea@gmail.com>
 
-The new CLOSED fallback in handle_cap_export() drops the source cap as
-if the export had no peer. If that's the auth cap, the inode can
-still have dirty metadata but no cap to flush it. fsync() can then
-return success without flushing those changes. Please preserve dirty
-and flushing metadata across the handoff, or report a writeback error
-if any of it must be discarded.
+[ Upstream commit 42bc45df5905e2b7dccb72adaf7730f66cfbe03f ]
 
-Closing the connection doesn't drain an import already in progress.
-Please prevent it from attaching a cap after the final removal pass.
-The map handler also needs to hold its session reference through its
-last use and recheck that the session is still registered and not
-CLOSED before moving it to RESTARTING.
+vhost_scsi_setup_vq_cmds() runs from VHOST_SCSI_SET_ENDPOINT and allocates
+each command's protection scatterlist array (prot_sgl) according to the
+acknowledged VIRTIO_SCSI_F_T10_PI bit.  The command pools are not rebuilt
+when VHOST_SET_FEATURES changes that bit later.
 
-Thanks,
-Alex
+Although virtio feature bits must not change after feature negotiation,
+vhost_scsi_set_features() currently accepts such a request after the
+endpoint is active and updates acked_features.  Enabling T10-PI after
+endpoint setup therefore leaves prot_sgl NULL while the I/O path follows
+the new feature bit.
+
+For a 129-page protection payload, vhost_scsi_mapal() passes the missing
+first chunk to sg_alloc_table_chained():
+
+  sg_alloc_table_chained(table, 129, first_chunk=NULL,
+                         nents_first_chunk=inline_sg_cnt)
+
+sg_pool_index() then hits:
+
+  BUG_ON(nents > SG_CHUNK_SIZE);   /* 129 > 128 */
+
+The kernel reported the following call trace and register state:
+
+  Call Trace:
+   <TASK>
+   ? __sg_alloc_table+0x1d8/0x250
+   ? __pfx_vhost_run_work_list+0x10/0x10 [vhost]
+   sg_alloc_table_chained+0x59/0xf0
+   ? __pfx_sg_pool_alloc+0x10/0x10
+   ? vhost_scsi_calc_sgls.constprop.0+0x43/0x60 [vhost_scsi]
+   vhost_scsi_handle_vq+0xf02/0x1700 [vhost_scsi]
+   ? __pfx_vhost_scsi_handle_vq+0x10/0x10 [vhost_scsi]
+   vhost_scsi_handle_kick+0x37/0x50 [vhost_scsi]
+   vhost_run_work_list+0x8e/0xd0 [vhost]
+   vhost_task_fn+0xe1/0x210
+   ret_from_fork+0x348/0x540
+   </TASK>
+
+  RIP: 0010:0x4
+  CR2 = 0x4
+  RSP: 0018:ffffc90000dbf940 EFLAGS: 00010202
+  RAX: ffffffff82396810 RBX: ffff88811dc28b80 RCX: 0000000000000000
+  RDX: 0000000000000000 RSI: 0000000000000820 RDI: 0000000000000081
+
+VHOST_F_LOG_ALL is a vhost-specific runtime feature and remains the only
+exception.
+
+Reject changes to any feature other than VHOST_F_LOG_ALL while the
+endpoint is active.  This preserves the existing runtime log toggle while
+preventing feature-dependent command resources and data-path state from
+becoming inconsistent.  Userspace must clear the endpoint before changing
+any other negotiated feature and set the endpoint up again afterward.
+
+Fixes: bf2d650391be ("vhost-scsi: Allocate T10 PI structs only when enabled")
+Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20260726144314.1652934-1-physicalmtea@gmail.com>
+[ sashal: Placed the feature check after the existing log-access check because the surrounding dirty-log bookkeeping is absent. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/vhost/scsi.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
+index b8ab7f6642da1..e3a994f83fee5 100644
+--- a/drivers/vhost/scsi.c
++++ b/drivers/vhost/scsi.c
+@@ -1986,6 +1986,7 @@ vhost_scsi_clear_endpoint(struct vhost_scsi *vs,
+ static int vhost_scsi_set_features(struct vhost_scsi *vs, u64 features)
+ {
+ 	struct vhost_virtqueue *vq;
++	u64 old_features;
+ 	int i;
+ 
+ 	if (features & ~VHOST_SCSI_FEATURES)
+@@ -1998,6 +1999,14 @@ static int vhost_scsi_set_features(struct vhost_scsi *vs, u64 features)
+ 		return -EFAULT;
+ 	}
+ 
++	old_features = vs->vqs[0].vq.acked_features;
++	if (vs->vs_tpg &&
++	    ((features ^ old_features) &
++	     ~(1ULL << VHOST_F_LOG_ALL))) {
++		mutex_unlock(&vs->dev.mutex);
++		return -EBUSY;
++	}
++
+ 	for (i = 0; i < vs->dev.nvqs; i++) {
+ 		vq = &vs->vqs[i].vq;
+ 		mutex_lock(&vq->mutex);
+-- 
+2.53.0
+
