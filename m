@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892428;
-	b=lcIzjTorhDmDRKTDTArwfHI1+cT0oliGHcXaNBPVOQJItgC8DAO++8htKHJcMpWlG2SF
-	 VGmiFyHbFPYkJS6eshdSL5NiTpYE4G0rdkifYCeEvZlgVAbYj5zzcmmMjVhXjizroQJjX
-	 f0gIYvoeokudFExezi0891GtDoX97GZDg0DzUckfQLsygMMrIWoIlzelkhlChebdLVkwb
-	 qLXoD2QLkX7J14+0SkreT2rixErEsZ6IWfgCPisPmiBhXRAwx09MBZGeCrhO5v/Zqy68q
-	 UrYC3W/qhe5PwqQDT7YJxbvEz0cKAE69mqf/e0jyL8P/G1XihZkcjFB77dbbxavO8eA==
+	t=1796892504;
+	b=y7idMPh02e7hCw1NzcAX5FvTc96Gn0tpDhAh9Acpb5Jcc/Yhkm19Ackv1FR4ZB2QzHam
+	 Tov93jgZIib+pOwCj8D73cLkH8fwv+z8O5WmdFG3Q1OZR8aw6JaPgQiYu5GNbZfgsTGyD
+	 ExdtpUUT530bkfgZKiAcqUWFcaRMNQY01yQzHZ15vDl4KRJt02il+AY7DZVmx9JA5o9H4
+	 ZSsLGUq8XBnRznps6ifa0DgdkqeIWie3Q7kjeGRzPUq+Z0zQwvOj4aeGu3mUnpwlY5aF6
+	 mqLmuOcoZUaFyFxoEmxUmP7rjaiTsdV4JTAzYFhcmnp1lJRm2BARwn9OcxiX6jddfhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892504;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=btCOLh7pP0mJrKV4OaLAYmoOVe3n4srmKQ+CFXb4N+o=;
-	b=ADeEPZs0iHrP3qebruFkxJlLE4eCzc89pk11G+dnBpl08xvA/b8Yl4OvdPIkrtnk3/P3
-	 ETKDJ2KHiEM50DS7TdrtMRyjMjuj60qdCbb/Ufy+inIbSDt85SBMnPZIv7N7XSyLlKNal
-	 91o7n9DkIvg/cZMjTKkABmf16AmATk0ZJl+MPD5dT5IlJ/5jpUlyQuAj1xkZoQ01qw7EL
-	 oj1qjVXFi6m/w8CTh9gs1A8ZCzeZrL/ICphs9nwCABtU0c/+NKNOBRBG4jnBiXr2wMYh7
-	 5EwHYll7FDpT7jGlGHVgqczctDD9g0SzhylM3CJ8Uuvsqpjs8VhlrOijr4i6hPZGJyA==
+	bh=7rw/pqy/W6PJFk4xiyjPxtEn0C9DHEJMphcc7YCbKiQ=;
+	b=HYrVxAqAyvFpp5cU4Xcw6BARA49Lf88zVNax664cwtCv5llyZcgQ8Lc2rRpzo26ZU3V1
+	 8+8OA8NGQigJHqHtGWQMsx14DzKnCr/LHwTWTq5GcT+/VAwv0gI5cG7tqCoyFNembvtPR
+	 evaUCjjdCTSvB3xwvjVxJTbSzbVSzgtwzanpxweO/lZJFhPNlLlbEuOhtizlx6eJuV4eb
+	 t2om7UQUWX0q86046wJqhzdCDDNjekdLXkRCcqf9uq+QzP1GXvpHyWXskxjxNdFJNujPh
+	 SolYTkOVc4HihijImBX1FkfMXyGmfhpDo1DBiY8Q94egA0ZktTQ4sFJzfVqxiHeV3Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wgaKXjvW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sl6OPQkB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87242606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:47:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A87A606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:48:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wgaKXjvW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B4FE1F0092B;
-	Thu, 10 Dec 2026 08:47:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sl6OPQkB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B2FB1F00936;
+	Thu, 10 Dec 2026 08:48:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796892428;
-	bh=btCOLh7pP0mJrKV4OaLAYmoOVe3n4srmKQ+CFXb4N+o=;
+	s=korg; t=1796892504;
+	bh=7rw/pqy/W6PJFk4xiyjPxtEn0C9DHEJMphcc7YCbKiQ=;
 	h=Subject:To:Cc:From:Date;
-	b=wgaKXjvW5x23xK4GnwG4t86Se4y041uK61FhjOAVYXCBP4vk66WzffmM6Of0ytfrc
-	 CRfFFGNTtouDT1EBslBOyB2FTlerQ0LvpqatCIOkwXCg+OwsqRtzGMy9sxP7+ScqpQ
-	 rPxuJ9kNMjgu+9wG54z1t8DPBmPfsM1IZWi8861o=
-Subject: FAILED: patch "[PATCH] mm/damon/core: fix damos_walk() hang with zero watermarks" failed to apply to 6.18-stable tree
-To: evanfengff@gmail.com,akpm@linux-foundation.org,devnexen@gmail.com,sj@kernel.org,stable@vger.kernel.org
+	b=sl6OPQkBTyqZ340NkHhU+B/K9pDLQXzUIfoUiyslDrtbasR9QImFD88A4Lrkc0Jxr
+	 kEdLo7Mv25FH9wa5s8ZMiTV68AvIYODHwM81X+3i9s46i+WrtTVLD3zTlrla8Sw3kg
+	 KuspamM7oa0RC91AHsKotkPN/rynApm7xDllOhvU=
+Subject: FAILED: patch "[PATCH] tracing/probes: Zero out faulted dereferenced fields" failed to apply to 6.18-stable tree
+To: rostedt@goodmis.org,mhiramat@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 09:47:05 +0100
-Message-ID: <2026121005-tint-possum-62ac@gregkh>
+Date: Thu, 10 Dec 2026 09:48:21 +0100
+Message-ID: <2026121021-calamity-scoundrel-bbd6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x c66912d6e0beb291786154849f4ab69901d1e607
+git cherry-pick -x 23c8af89aac3feb3867c5eb47aca5b3a2dccb70e
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121005-tint-possum-62ac@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121021-calamity-scoundrel-bbd6@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,76 +79,249 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From c66912d6e0beb291786154849f4ab69901d1e607 Mon Sep 17 00:00:00 2001
-From: Yifan Feng <evanfengff@gmail.com>
-Date: Mon, 23 Nov 2026 07:00:47 -0800
-Subject: [PATCH] mm/damon/core: fix damos_walk() hang with zero watermarks
- interval
+From 23c8af89aac3feb3867c5eb47aca5b3a2dccb70e Mon Sep 17 00:00:00 2001
+From: Steven Rostedt <rostedt@goodmis.org>
+Date: Tue, 24 Nov 2026 09:24:47 -0500
+Subject: [PATCH] tracing/probes: Zero out faulted dereferenced fields
 
-kdamond_wait_activation() cancels damos_walk() requests while all
-schemes are deactivated by their watermarks.  But it returns without
-waiting when the watermarks check interval of a deactivated scheme is
-zero, which is the default of the DAMON sysfs interface.  The kdamond
-main loop then runs with all schemes deactivated.
+While looking at tasks global descriptor tables, I discovered the
+following anomaly:
 
-In that state, kdamond_apply_schemes() finds no scheme to apply and
-returns before it calls damos_walk_complete().  The walk request is
-neither completed nor cancelled, so damos_walk() waits until the
-watermarks activate a scheme again, possibly forever.
+~# echo 't:sched sched_switch prev=prev mm=(task_struct)prev->mm ppgd=(task_struct)prev->mm->pgd' > /sys/kernel/tracing/dynamic_events
 
-For example, with a scheme that has the free_mem_rate metric, zero
-interval_us and a high watermark below the current free memory rate,
-writing update_schemes_tried_regions to the kdamond state file never
-returns and cannot be killed.  The writer holds damon_sysfs_lock, so all
-other DAMON sysfs writes including "off" fail with -EBUSY meanwhile.
+The above creates a tprobe on the sched_switch tracepoint and records the
+previous task_struct pointer, it's mm_struct and the pgd the mm_struct
+points to.
 
-Cancel the walk request in kdamond_apply_schemes() when no scheme is
-activated, as kdamond_wait_activation() does for a non-zero interval.
+~# trace-cmd start -e tracepoints:sched
 
-Link: https://patch.msgid.link/20261123150049.81317-3-sj@kernel.org
-Link: https://lore.kernel.org/20261121025626.75981-1-evanfengff@gmail.com
-Fixes: bf0eaba0ff9c ("mm/damon/core: implement damos_walk()")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: SJ Park <sj@kernel.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Cc: David Carlier <devnexen@gmail.com>
-Cc: <stable@vger.kernel.org> # 6.14.x
+            bash-1050    [000] d..3.    90.829478: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d30b623600 mm=0xffff88d30108c600 ppgd=0xffff88d33352b000
+          <idle>-0       [002] d..3.    90.836024: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d301870000 mm=0x0 ppgd=0x0
+     rcu_preempt-15      [002] d..3.    90.836031: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d3013ad100 mm=0x0 ppgd=0xffff88d33352b000
 
- mm/damon/core.c |   10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+The first event has is a user task that has both a valid mm_struct and a pgd.
+The second event is a kernel task where the mm_struct is NULL and so is the
+dereferenced pgd pointer.
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index b8678a53b0a9..2748f9199924 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -3492,9 +3492,13 @@ static noinline_for_stack void kdamond_apply_schemes(struct damon_ctx *c)
- 	struct damon_target *t;
- 	struct damos *s;
- 	bool has_schemes_to_apply = false;
-+	bool has_activated_schemes = false;
- 	unsigned long max_region_sz;
+The third event is where things looked strange. The mm_struct is NULL but
+the dereferenced pgd has a value! That is: NULL->pgd produced something
+other than zero.
+
+The reason for this is that the probe_mem_read() and probe_mem_read_user()
+do not write to the destination on failure. The process_fetch_insn_bottom()
+loop does not check the return value of the dereference (as it is the last
+one), and does not update the event. That leaves the value for that failed
+field to be whatever was in the ring buffer at that time.
+
+Have both probe_mem_read() and probe_mem_read_user() set the destination to
+zero on failure to read the address.
+
+Now all pgd are zero when mm is zero.
+
+Also update the stage 2 of process_fetch_insn_bottom() to not return on
+fault but to just set the value to zero and also do not even bother
+dereferencing the address if the value is already zero. This allows the
+code to continue and fill in the zero into the memory location on the
+ring buffer.
+
+Link: https://lore.kernel.org/all/20261124092447.4dbf5233@gandalf.local.home/
+
+Cc: stable@vger.kernel.org
+Fixes: 533059281ee59 ("tracing: probeevent: Introduce new argument fetching code")
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
+diff --git a/kernel/trace/trace_probe_tmpl.h b/kernel/trace/trace_probe_tmpl.h
+index 8acc0f0ebd7a..b9fd2f61a0ca 100644
+--- a/kernel/trace/trace_probe_tmpl.h
++++ b/kernel/trace/trace_probe_tmpl.h
+@@ -96,7 +96,8 @@ fetch_store_symstring(unsigned long addr, void *dest, void *base)
+ 		return -ENOMEM;
  
- 	damon_for_each_scheme(s, c) {
-+		if (s->wmarks.activated)
-+			has_activated_schemes = true;
+ 	__dest = get_loc_data(dest, base);
+-	len = sprint_symbol(namebuf, addr);
++	/* Do not dereference NULL pointers */
++	len = addr ? sprint_symbol(namebuf, addr) : -1;
+ 	if (len < 0) {
+ 		*(u32 *)dest = make_data_loc(0, __dest - base);
+ 		return 0;
+@@ -133,13 +134,65 @@ process_common_fetch_insn(struct fetch_insn *code, unsigned long *val)
+ 	return 0;
+ }
+ 
++/* On failure, zero out the destination */
++static nokprobe_inline int
++do_probe_mem_read_user(void *dest, void *src, size_t size)
++{
++	int ret;
 +
- 		if (time_before(c->passed_sample_intervals, s->next_apply_sis))
- 			continue;
++	/* Do not dereference NULL pointers */
++	ret = src ? probe_mem_read_user(dest, src, size) : -1;
++	if (ret < 0)
++		memset(dest, 0, size);
++	return ret;
++}
++
++/* On failure, zero out the destination */
++static nokprobe_inline int
++do_probe_mem_read(void *dest, void *src, size_t size)
++{
++	int ret;
++
++	/* Do not dereference NULL pointers */
++	ret = src ? probe_mem_read(dest, src, size) : -1;
++	if (ret < 0)
++		memset(dest, 0, size);
++	return ret;
++}
++
++static nokprobe_inline int
++do_fetch_store_string(unsigned long addr, void *dest, void *base)
++{
++	/* NULL addr gets zero size string */
++	if (!addr) {
++		void *__dest = get_loc_data(dest, base);
++
++		*(u32 *)dest = make_data_loc(0, __dest - base);
++		return 0;
++	}
++	return fetch_store_string(addr, dest, base);
++}
++
++static nokprobe_inline int
++do_fetch_store_string_user(unsigned long addr, void *dest, void *base)
++{
++	/* NULL addr gets zero size string */
++	if (!addr) {
++		void *__dest = get_loc_data(dest, base);
++
++		*(u32 *)dest = make_data_loc(0, __dest - base);
++		return 0;
++	}
++	return fetch_store_string_user(addr, dest, base);
++}
++
+ /* From the 2nd stage, routine is same */
+ static nokprobe_inline int
+ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 			   void *dest, void *base)
+ {
+ 	struct fetch_insn *s3 = NULL;
+-	int total = 0, ret = 0, i = 0;
++	int total = 0, ret = 0, i = 0, offset;
+ 	u32 loc = 0;
+ 	unsigned long lval, llval = val;
  
-@@ -3506,8 +3510,12 @@ static noinline_for_stack void kdamond_apply_schemes(struct damon_ctx *c)
- 		damos_adjust_quota(c, s);
+@@ -147,25 +200,26 @@ stage2:
+ 	/* 2nd stage: dereference memory if needed */
+ 	do {
+ 		lval = val;
++		/* Prevent dereferencing NULL val pointer */
++		offset = val ? code->offset : 0;
+ 		switch (code->op) {
+ 		case FETCH_OP_DEREF:
+-			ret = probe_mem_read(&val, (void *)val + code->offset,
+-					     sizeof(val));
++			do_probe_mem_read(&val, (void *)val + offset,
++					  sizeof(val));
+ 			break;
+ 		case FETCH_OP_UDEREF:
+-			ret = probe_mem_read_user(&val,
+-				 (void *)val + code->offset, sizeof(val));
++			do_probe_mem_read_user(&val, (void *)val + offset,
++					       sizeof(val));
+ 			break;
+ 		case FETCH_OP_CPU_PTR:
+-			val = (unsigned long)this_cpu_ptr((void __percpu *)val);
+-			ret = 0;
++			/* Do not dereference NULL pointers */
++			if (val)
++				val = (unsigned long)this_cpu_ptr((void __percpu *)val);
+ 			break;
+ 		default:
+ 			lval = llval;
+ 			goto out;
+ 		}
+-		if (ret)
+-			return ret;
+ 		llval = lval;
+ 		code++;
+ 	} while (1);
+@@ -175,17 +229,18 @@ out:
+ stage3:
+ 	/* 3rd stage: store value to buffer */
+ 	if (unlikely(!dest)) {
++		offset = code->offset;
+ 		switch (code->op) {
+ 		case FETCH_OP_ST_STRING:
+-			ret = fetch_store_strlen(val + code->offset);
++			ret = val ? fetch_store_strlen(val + offset) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_USTRING:
+-			ret = fetch_store_strlen_user(val + code->offset);
++			ret = val ? fetch_store_strlen_user(val + offset) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_SYMSTR:
+-			ret = fetch_store_symstrlen(val + code->offset);
++			ret = val ? fetch_store_symstrlen(val + offset) : 0;
+ 			code++;
+ 			goto array;
+ 		default:
+@@ -193,27 +248,33 @@ stage3:
+ 		}
  	}
  
--	if (!has_schemes_to_apply)
-+	if (!has_schemes_to_apply) {
-+		/* The walk cannot be completed while no scheme is activated */
-+		if (!has_activated_schemes)
-+			damos_walk_cancel(c);
- 		return;
-+	}
- 
- 	max_region_sz = damon_region_sz_limit(c);
- 	mutex_lock(&c->walk_control_lock);
++	/*
++	 * Once val is zero, it is pointing to NULL. Any new dereference is
++	 * also treated as a NULL pointer.
++	 */
++	offset = val ? code->offset : 0;
++
+ 	switch (code->op) {
+ 	case FETCH_OP_ST_RAW:
+ 		fetch_store_raw(val, code, dest);
+ 		break;
+ 	case FETCH_OP_ST_MEM:
+-		probe_mem_read(dest, (void *)val + code->offset, code->size);
++		do_probe_mem_read(dest, (void *)val + offset, code->size);
+ 		break;
+ 	case FETCH_OP_ST_UMEM:
+-		probe_mem_read_user(dest, (void *)val + code->offset, code->size);
++		do_probe_mem_read_user(dest, (void *)val + offset, code->size);
+ 		break;
+ 	case FETCH_OP_ST_STRING:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_string(val + code->offset, dest, base);
++		ret = do_fetch_store_string(val + offset, dest, base);
+ 		break;
+ 	case FETCH_OP_ST_USTRING:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_string_user(val + code->offset, dest, base);
++		ret = do_fetch_store_string_user(val + offset, dest, base);
+ 		break;
+ 	case FETCH_OP_ST_SYMSTR:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_symstring(val + code->offset, dest, base);
++		ret = fetch_store_symstring(val + offset, dest, base);
+ 		break;
+ 	default:
+ 		return -EILSEQ;
+@@ -237,11 +298,13 @@ array:
+ 			if (s3->op != FETCH_OP_ST_STRING &&
+ 			    s3->op != FETCH_OP_ST_USTRING) {
+ 				dest += s3->size;
+-				val += s3->size;
++				/* Only update a non NULL val */
++				if (val)
++					val += s3->size;
+ 				goto stage3;
+ 			}
+ 			code--;
+-			val = lval + sizeof(char *);
++			val = lval ? lval + sizeof(char *) : 0;
+ 			if (dest) {
+ 				dest += sizeof(u32);
+ 				*(u32 *)dest = update_data_loc(loc, ret);
 
