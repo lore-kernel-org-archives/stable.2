@@ -1,102 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905564;
-	b=gYba64+leaq6e5wUBsEH/R+9LV9yCU9699LHOIs9dt58dc8W8G00pxnfXXWek0Wg+Ulz
-	 9XVHBdIqCV4+R05hySaIKjCGzkYZQzuEu+w/6ZvWF/ylxn/zBA4C5M7EGyoge2MtvgG45
-	 5RbPY8fWlFOMQUgkDlFgO0RcI5maMqgmNw6bAqXFNA7hZ0lQgfdSuqTa1jaZ2ArnfUGWv
-	 zAWEuRlmaR8dsoLP/cr3jUuQbKvtOut9zNaTfPvIqI+phiKpZdts9Dj3a3UNrrRHscYA9
-	 5CTzcfUmdxUzCCbmNybhC1tbJZHIIKvx/CQX/r3Rly8+2XAT08WjGsA86rvU2J9zRwA==
+	t=1796905733;
+	b=efZ5So6nF5qDcFWM1XSW2Gqhc2CAOUN5h5m7nYDDkR2GiGTRyOf0uNqaAyMxKOXdoy6A
+	 Ykn0psnUuFjXSoXpzV0xsEAzRgVbhvjJti2pSah2AVOywW7SgO7b24R+495za3iUNPplp
+	 VV/yEN3vdqtq+DhTkqBFGDqVA3fbBrPJv7fX7hxIF4h3mLl0xkKj58SGelv1hC2zfIezx
+	 13pERh9XKe2mpHNtCiQtkZ2u0qd2cmycTEa7wivFZadIfCYmAZY5yjzeTq5S+tfveR0NN
+	 h4VNZPrT3FEavefYAUFicue8s7T72tIJXmGpcCTCXy5DuPAFy1RxCrAjwgTUBrGXNtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905564;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GCO+MznbENnFDNWwk+p/SYqx6jgbsGCR6+fOm1PCNRQ=;
-	b=wJ3IScr6Drt8mR6aCYgnhqI+gmtG19gSgFxYXybf+ch3fFLZgATEN8SiwY8xog55nD8m
-	 Ae3PwNMACyI3Y7xOyQlafuMIZ7nvQZKqIJFjnFAR9k3c0ge2PHQCtr/jhRcLHoVXSd7G3
-	 nAi8fmrY42hYGaBY/U17hPUsXq74fkO5eA001jJpDllmhxMfeiSXViOvRdjDapofUdzlm
-	 45ue/KgMtq8vdOd8ZLtmckhyFBvw/mRuyGjzlldqN/11ElpMq6RtjMjV6QrivsVUhd2rw
-	 HU5NL7tMrBlKiOO0nfQyjZY2qj/fvGJOGzdgSLN5FVQj6+dzKufEMDqEC6yVvWElsLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905733;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=I9YzzugNG8oLZUqrfWWE9djOFMKDhufbaPKCVbSgis8=;
+	b=b5q6GpWLXL/HclNuVzFRBpZuxld64PkQ/oIswLee/q0wJ3mnHVMFmheu901nNMCyrWkX
+	 jDh6U2JEPsjcOPZGs0UTI3AXkpCxkoToS7PTriBQQSwl+bjF/cEskHz6HwEgWvbEg0+8l
+	 IQZ2rZ5uMICXOymTa6LzYnNOxE2l6zz86CsRHxCVw7uxJbUc+XzCxYV2DaUolbafBXulF
+	 VD8aVl5QDItwlwiec0ywPPTxS16JANBXUW0Dj5putaeuloWbtNsSdv5QVnvThkvqxiE69
+	 ag7+ajXM4g0HZeXR0y1MC76tKq6ndXf1lI7cfDH+hIIN3fle7cTbd8zR2xPSyr1Fd0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cvAP2HRK;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jn5OqtI+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE2C606A327
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 12:26:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EE2C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C749C606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 12:28:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cvAP2HRK
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a9be758734so1685456f8f.1
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 04:26:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796905562; x=1797510362; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GCO+MznbENnFDNWwk+p/SYqx6jgbsGCR6+fOm1PCNRQ=;
-        b=cvAP2HRK/53NHCA3Flx5Ba3X4P1RBVrXwlH7D4/ea+9UQJovS2wKTzXphdax0FeL5b
-         8kfbbSse5G5Da/BtDH9mftFEIQCikovzuac+T4tTNm/s+KOXOqmxinJVc2aS/JtgnnAC
-         cE3KpboFFr2lkhqmUaZ2q9mseeVKXHkPDqNQFmJA7GR3EF26l8P9zmn/sinU/0wkXUo2
-         hsKJ/UOb3h5hcEOjQ7x0a03B4JV4tP9GEeRbzjIip9h7okyTiiTI4nvJKn5mst9D13NN
-         kqN1f5S3HQkuzCS/zcIM5uMoqVJU1alTWj+j3TdY8S4a5YvtQSXt1/SMd2SOa1zcD42q
-         XgqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796905562; x=1797510362;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GCO+MznbENnFDNWwk+p/SYqx6jgbsGCR6+fOm1PCNRQ=;
-        b=ZF+xYRFLHGBraBTHh1TYds+3UY/PHmLMujdc5u+NuKwFMh2jpctsByEjdbB7oq55IE
-         Je6T4g4swy6CX2Rfg3yl/bA2ck2E0Uxo4ThCuqGG1KN+ggQnZmgTfORVN0Fz2tdYqnWo
-         HqYm+XVm16CJ0Qqlvgiw5km6Oa+5Cf+UD097OpaJK61qx5/EQb+saGXzM7zafeeegZ8f
-         /QIERoKwE6VApWwglo5nuhIjvg3EI55Y3gPJ8504OWSQ2oxhCy8xLnKTqrWL9O73G6al
-         TQq18BaO9CgeRB9SPr/XiEadQSfurF4GKdiF9CwkSoXqzVa7A9ojeoK2vMBEbK1392DJ
-         QXLw==
-X-Forwarded-Encrypted: i=1; AL+hErHeHKJ9VUyOfr5pA0ELNJyGLwI/0nS+kheUwA0WLrciblLgY6Q/lLCdzsqEpIU90R9Ju7OHXm8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHiUXqDdJGESSSaClVoIf5p2N56GKfuCLsIHNa3/nNusvhm6o9U
-	tA0dlix78gw4hqOnpbAXbyFw6oh4HtTH9wCtyxNVGwJHL1jUWh62dsPs
-X-Gm-Gg: AZFdTZdlsQVgbw7lGWS6/Mv7+5O2YMygm3VbhKBScYzv/bqtuu+bGcWNTtyxa7j6jti
-	9Q4ncUp87XNjX698RAAhNu8eHDYL0kvOYxXwB2xud/3YGJOGfl6vpI59bkqRTkoBP2kDfqainru
-	QIjxFmVqPtsV7vPGZeQMpEpGwcaNBuU+6pF1f4ihgvjUpMIBdP22pb6iNGa8OHlReGBn+cTcVtl
-	96nZDdpmaPRhqfL9cDS8baQv7VvvOqoQYbRVp52NfX8tfTdSbqBSa8Jj3j4URt2ULEA2fmnLzOD
-	5amw3YXsl0vv48nkXZWggW/D9u2iGi5I68U22VtaGJmqjG/q65HyDKbECF0fCDPYpaNUkYdN1cR
-	KKtHBTTCG5StB7RB95hNMOiRhaNeg0Rl6v0KMK+dUEvpcBLcLXo7z2y/tWlUOY57UNKRoE8+9n/
-	9E0TAt6uOOM5uZ3j2203cISc58w+a9w3Tb7oTnOJ4KzqcfEStk+lkCGrEs/nRHltXtmEweNO1C/
-	mfUTLDfnjvB0hfYdirtD8tKE5xw7pMsUsXVLZwfwgOO7v5LUSOfJ/06LFbPcbFwPUD9ZyfUnaHf
-	Uu5fxOi8NaIXqGpxEnpAGqhyA2rbpjlfqJOd4mfX5+OTYnsIXsK6XuzdfjHPnED4FJJckzmxt6z
-	1y/EdtHeiLCA=
-X-Received: by 2002:a05:6000:200f:b0:4aa:2bf2:4d98 with SMTP id ffacd0b85a97d-4e045f4b285mr10145783f8f.29.1796905561808;
-        Thu, 10 Dec 2026 04:26:01 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e028a4800csm14029098f8f.31.2026.12.10.04.26.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 04:26:00 -0800 (PST)
-Date: Thu, 10 Dec 2026 12:25:59 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Jingyi Sun <1045704958@qq.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Jakub Kicinski
- <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Horatiu Vultur
- <horatiu.vultur@microchip.com>, Richard Cochran <richardcochran@gmail.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH net] net: phy: micrel: avoid 32-bit truncation in
- lan8841_rxtstamp()
-Message-ID: <20261210122559.6b314ad5@pumpkin>
-In-Reply-To: <tencent_1ADCB575312AB284DCE0E3D0FC5A624F4309@qq.com>
-References: <20261208160845.4ecfb8d9@pumpkin>
-	<tencent_1ADCB575312AB284DCE0E3D0FC5A624F4309@qq.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jn5OqtI+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5A661F00936
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 12:28:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796905733;
+	bh=I9YzzugNG8oLZUqrfWWE9djOFMKDhufbaPKCVbSgis8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=jn5OqtI+3z8r/E7X2SdzaTuzqaLXTL7oH7xFwdmyxeb4BN4Ld2RS7ATgBDTH4/S4p
+	 xe3HOR/lNxrbmpK+yQaRmlwruia+VwxeLy9JU+xM9ilMFszeR/5WLLXDF2ntz27PBy
+	 fSy0EnbSXjX8806IZ75Auy+5Yi5FlaXD9auYm0CzByLq0aoNjrbl5neB/WG2QcFWKb
+	 p048rySx4HNx8pTFNq0zqKvX9H0s2tyxqk/8ldW4AzaMrYlEKW0bS3Ze40IWy3F1Bk
+	 r53IMhs1mtC0WIhHE4eECI2pHI8AkxJF6EX8nZfH3EuejUJKdbrlZ1qmTMeR9gqa1l
+	 qbb+pFoNI9m0w==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso353235e87.0
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 04:28:53 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErETtYBrXuiXcg42+v0AYFu3tJviUauTRUGDXLHlPzsRYOwStFWjJ8lh9mZrfPBssJARD9Id1kA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEG+avsy+w5k+IX94cwkXYufRdyZNHKL5GNxkKCyUjY32dB78W0
+	NhxdTbuy7NjNQINtqgCFGIZbhmreOiNVsoyml5bwLzSYfVhfVDoHmbe0iGu6ilIg+f4XD0fhoZN
+	wN3aJOEm2QWvHe8FtGhU+0CrYbvZdKSg=
+X-Received: by 2002:a05:6512:3416:b0:5c3:3dfd:c4cd with SMTP id
+ 2adb3069b0e04-5c3b4b7220dmr1472476e87.44.1796905732480; Thu, 10 Dec 2026
+ 04:28:52 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,57 +59,62 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261210083159.82775-1-ebiggers@kernel.org>
+In-Reply-To: <20261210083159.82775-1-ebiggers@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 13:28:39 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnBX4-YdHq_aiHwW03zU=Y4HymDDxMLY8c0Pkd1GsuyWQ@mail.gmail.com>
+X-Gm-Features: Aa3M54r6tp6jeHljUzb3wiahgAVvO5fu8mKj_MlCTJCPamzppGJxIPctqLoggZs
+Message-ID: <CAD++jLnBX4-YdHq_aiHwW03zU=Y4HymDDxMLY8c0Pkd1GsuyWQ@mail.gmail.com>
+Subject: Re: [PATCH] hwrng: ixp4xx - Remove driver providing no entropy
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: linux-crypto@vger.kernel.org, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Olivia Mackall <olivia@selenic.com>, Imre Kaloz <kaloz@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 10 Dec 2026 19:24:16 +0800
-Jingyi Sun <1045704958@qq.com> wrote:
+On Thu, Dec 10, 2026 at 9:33=E2=80=AFAM Eric Biggers <ebiggers@kernel.org> =
+wrote:
 
-> Hi David,
-> 
-> On Tue, 8 Dec 2026 16:08:45 +0000, David Laight wrote:
-> > On Tue,  8 Dec 2026 20:24:43 +0800
-> > Jingyi Sun <1045704958@qq.com> wrote:  
-> > > Observed on QEMU ARM32 by invoking lan8841_rxtstamp() on a PTPv2 L2
-> > > frame: ptp_priv->seconds = 0x100000004 with ts_header >> 30 == 1
-> > > produced tv_sec = 5 instead of 4294967301, and ptp_priv->seconds = 0
-> > > with ts_header >> 30 == 3 produced tv_sec = 4294967295 instead of -1.  
-> >
-> > What date had you got the system time set to?
-> > I think it has to be some time after 2100 :-)
-> >
-> > Hopefully no one will be running that code at all well before then.  
-> 
-> Good catch -- I did not hit this with a real post-2106 wall clock. This
-> was found by a research static analysis scan for 32-bit ~(GENMASK(...))
-> truncation on 64-bit values, and reproduced in QEMU ARM32 by injecting
-> test values into lan8841_rxtstamp().
-> 
-> That said, the second case does not require a post-2106 date: if the
-> hardware LTC is still at 0 seconds (e.g. before userspace sets the PTP
-> clock) and a frame arrives with ts_header >> 30 == 3, the wrap-around
-> adjustment subtracts 4 to ts.tv_sec == -4, and ~(GENMASK(1, 0)) clears
-> the upper 32 bits, turning -1 into 0xffffffff. Switching to
-> GENMASK_ULL(1, 0) fixes both with a one-line change.
+> Per the "Intel IXP45X and Intel IXP46X Product Line of Network
+> Processors Developer's Manual"
+> (https://www.intel.com/content/dam/www/public/us/en/documents/manuals/ixp=
+45x-ixp46x-developers-manual.pdf),
+> the IXP45x/46x RNG is a purely digital PRNG with no physical entropy
+> source (Sections 2.1.19 and 24.1).
+>
+> It uses a 128-bit linear feedback shift register fed by a second
+> deterministic 42-bit shift register, described as a PN (pseudo-noise)
+> sequence generator with maximal period 2^42 - 1, shifting into a
+> 16-word (64-byte) FIFO (Section 2.1.19).
+>
+> On power-on reset, the FIFO pointers and all internal flip-flops outside
+> the FIFO are initialized, and after reset clears the unit initializes
+> itself and begins filling the FIFO (Section 24.4).  The hardware exposes
+> only a single read-only FIFO register with no control, seeding, status,
+> or health-check registers (Sections 24.1 and 24.2).
+>
+> Consequently, as documented, it provides no true entropy at all.  After
+> power-on reset, it deterministically fills its 64-byte FIFO with the
+> same sequence on every cold boot and every chip.
+>
+> Because ixp4xx_rng_ops left quality at 0, hwrng_register() defaulted it
+> to 1024, crediting full entropy to the kernel CSPRNG from a
+> deterministic PRNG.  Lowering quality is not a fix: any non-zero quality
+> would still allow hwrng_fillfn() to credit 256 bits of fake entropy and
+> prematurely initialize the CSPRNG, quality cannot be set to 0 to disable
+> crediting, and /dev/hwrng should not expose a deterministic PRNG.
+>
+> Remove the driver, its Kconfig and Makefile entries, and its
+> MAINTAINERS entry.
+>
+> Fixes: d7174bcb919c ("[PATCH] Add ixp4xx HW RNG driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 
-The code ought to be setting the hardware PTP clock and saving the
-associated 'full seconds' value before trying to make sense of a
-returned value.
+That's hard facts and can't be reasoned with so:
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-Given some other constants in that code, just using ~3ull might actually
-be clearer and safer.
-To grok that code you have to mentally convert all the GENMASK values
-to their numeric equivalents - which (to me) is a waste of time.
-
-I didn't look at what the code that reads/writes the PTP clock value
-actually does, but ioread/write (read in particular) can be horribly
-slow on some hardware - and it seemed to be accessing phy registers
-which are even worse.
-
-David
-
-> 
-> Thanks,
-> Jingyi
-> 
-
+Yours,
+Linus Walleij
