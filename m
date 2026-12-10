@@ -1,98 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899921;
-	b=gL2FY/pcgJ+dmrscyQc/iFL/X0Iajt9RRXXBSLjF75YMF637DmWBZ4HkO7FL/j86uIz/
-	 lTGJAX84PfV+Gd69gzKvXgnAECZFfxiU53sORbznUk30P0Scey/WI0NxPy3aFtFphs4We
-	 j1Yl2li2VbaE4qZWHOsak1QEMGT3TI6F5DBFd6bj189ZiH1fijVPTKzhMYLm4/aNh/daa
-	 U3fziOcX23pmLk/S1unkCrSI61XXfG6bT3sX0sb3yMAJzvQCZ9RLuoma4GDNtNtsQ5bRf
-	 BL91S/y2hwQJRl0mjeucEYEwp1Cs8MOUS5cJpw5MGtIXk4z9i8wRp6CMXSEiSNtLo1A==
+	t=1796899956;
+	b=VvsnnWVtkzj0LWANYyPpivX2g9IkR891PPB4L+yXJGjd84k5K6Ks0Of4x9Me5KJ0w0Ub
+	 gc0sI2YRhPyjQYA0OSEyWW7almnXt5z+yGcdoXAeGWWTVjmshqX0r8Lofcvf15hGNUqim
+	 oC6lvKsVZWfmhOitQBqRAytK83DdRnk0tOFi019F7EKEmJdpwmkIFMez5S4eI/XgsZlKx
+	 ZdHt2DV9jAmomCga2JwPI2dM/Mtd++Fh8AeE8TlHldjINyeKpU7Q389xidJRsLJ/ZMi1y
+	 jkw6U4yyYMzhY6Vduv12/w3BJcroP2YRt4t7Lu+q4Qgwh450SVhyG+VzRCmgf691oLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899921;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=pqoz4Z+ABQtNwoboB9i39941c0g54DNEU2yFqdOj74s=;
-	b=KWhjdRJE3SV9E4UbBVW5hmTeuYj9Rj8s64GyhfKK7xvRgTbZ8QWRZqtExlw1KQHlVdWu
-	 FFiJpeU99tVG2lqSDwfZmikaYEMPuaC0j3WRzCm2zA6r+V2Ar3xw+lFP7Izo5WCcEGp7k
-	 E/ea7CKqXsEju/MonJox4oDN1EzDIZvN91qV6zwpWlGb/GNM353twc39X3AMvOsEtQFnJ
-	 6VBIRXfyJN4TOAXdKX1UyzDdnRKzWEVEAu4rYcys0KeD2xeRgCdeudEfiadd2Zn/Bdp9+
-	 4PnQp21hlIskp8Gp0zYpQFEbFhFQhsnDkCXAewlyMpBnfoVOvWrnpVDrcqIyT6qf0zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899956;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ls1Ed54k6fxaW5NxNONe3LRVb776ndCLnr4hR8H2RsI=;
+	b=WA5+izz3jzM7O76H6Zgb98O2NSNtXFJxoUts+W23dEFdi38/ZG2LrJCCYt7jgz74yBUc
+	 lB8lP4D8YkWSDq6XRkuFQk5FWV5ddU0/ifnTfqhXSE81NEVncXmmGKPVWgJxP+uGRyYvH
+	 494lWTmWNNuBMoFnJ/c+IVJCvE/MkniVg9BX3C7YMmqPyRmiUeh/iQhsSQTHk7WPJU7gm
+	 5tlbWm943r7YGKbfVC7q9Tgjq2gMEx+gVzI5/N7XtEVcW5a6aAeCOUcShEmaHhCNO4bCq
+	 khB9LrTCVIHHmGvTqodhR5oWf6OVtOYkuiVkoLRTnZorrKCuFQlzulS8sxwZxs/pYtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O7bRO638;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=GyevTIGJ;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526E5606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 10:52:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 526E5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79146606A325;
+	Thu, 10 Dec 2026 10:52:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79146606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O7bRO638
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso964314f8f.2
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 02:52:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796899920; x=1797504720; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pqoz4Z+ABQtNwoboB9i39941c0g54DNEU2yFqdOj74s=;
-        b=O7bRO638GSCwuRKqM7GxKuSa+t9ItmAh8hxqhMswVS96ZLD1Kj8fatmSW9gCfczB2Z
-         GxvpzAJt5+kyPImYglpcpTo6avFY3FD/UhCTT8i+2ZbOMLFNPHt2IyXpVbuIIAdxV2u7
-         EvGQQchsIp6eFdwmU3kdXl48DcU7hut5pTXe6cUbUCLsIATae6i4oC8nlFzQwzwGvT/w
-         9hT0pOetovif/f9CejsUBx13Fqvd/nMZe1J408cx6L/iTrY6TwQcdrCFG9c/Z/HAkKzJ
-         3Wqs1QpMchT5tJW2MnxEl7LRup6OrWnwp3o6K+fqyJebYsj9z2YR9EwPV745L4RpKhbf
-         i3SQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796899920; x=1797504720;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pqoz4Z+ABQtNwoboB9i39941c0g54DNEU2yFqdOj74s=;
-        b=nxA44Tz2KtggvicPEPHHwWyDLxuRfnlGjq3QSXP/wlT8NcveoR4ipL+9kPi8Exil4K
-         u4f8bcNyjPX8ir+A9TndDtzSdQlf5RL4qC2Uf8E5P6EVptsRbjvl3UsHgY50/DCEORo9
-         oWv+ssGKhlmxWWpHxaD+x49K1S7H95r8mIC83HPjYhSDi+mWVEe0k+nsS+pcTt/JFcT4
-         VAKeepiNYMm6MlSe7bLGSQEvianSospXphZyPqHMnYeg4Ltd6avUpH8WRQNDELfkVmme
-         25hg9CKdI+0AZZco2C89bEdYuIoAM6jcDsYxKUSS/OFe6Pv2Y/qYxx8BQerLIwnkYPDU
-         Q2pQ==
-X-Forwarded-Encrypted: i=1; AL+hErHmUmgd2DIIjuB1jBe1hWMuacaN/oJOCSA91jSHo2s4UJtVUewXK9yNhBEq4f/YRNE5GBe7Y50=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEk8AwW8VdVUWNZ52gl1P6bx/nqOaX2zr9hWS8bXjHnAnYUkqkv
-	OFjaDMPpufQz7FFeC5BC3QbeFE5h7DhXGU73jDJONeKy4+McYi+CvtZ3dSc+xeNt/Q==
-X-Gm-Gg: AZFdTZcqEUTZwC4RcIODw2VqkKktmIuQ0ySuJiRMTOztA6R1RIoKaglmiEGsrcGB9/J
-	nCyo1LWFSjDPRhcUD6KMrkLujmmmvOEexGG2YoFQ8rINXkgTkL19wAUp7oEdNmo4ImmECZJw1k7
-	loVG1tRimR22xmZCcyFh2KxdCN9equRKGYsVJJ+R1Hd5fyyLzHQvRhKg1Cw5Nxe15m4gznbLNSF
-	QcNxGmNIeZ+jukeKDc1vN3GW/gHV1cV5Skd2Zc8cJll5DqtV5EtX71SdNhkQ/yBXBg+fm8aKyu8
-	gBqwo7V5Bt5R93yhQq9Jc+vM4nKw/WNPW/OJq4KczZdKoytV7lZYTMwqN1L1sPMnGHO+btVQT/I
-	ACM4dKx0drVUSZOvnLJWUSUA0eB4qeGjGIgG1lFNkgqaarVbeYfggtnd+AqZoLN9ZJwmpeEqjVI
-	UvXdkwrmxWCBrac/x4S/qYOUCGZ30YWP9Yq800SkMFfD6HyAh0Pgq5hDh+f+ODqMeKP+0NMBPu6
-	CqCTrYTpZKAqPEctT2YZwRBoTNQt8MQ6iZKRodK3cXg50eT1N+UtE1WDs7RQCkP6xB3AhDOx5Fv
-	jOWN9OD/sVv1rcesv1pTepe/IhzHWgp3/3aW3BhxkqlCVHSSILZYmQZjT6czk67S3I9h4FIs8T6
-	oiJq7pZh2GN/LccA/Qef2ZwT0ZwbDh3/bBAWIEQXcP+s=
-X-Received: by 2002:a05:6000:4556:b0:4c7:d25a:640f with SMTP id ffacd0b85a97d-4e0453c7222mr6864526f8f.17.1796899919342;
-        Thu, 10 Dec 2026 02:51:59 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e05c5fdeabsm11254087f8f.0.2026.12.10.02.51.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:51:58 -0800 (PST)
-Date: Thu, 10 Dec 2026 10:51:55 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: mhiramat@kernel.org, linux-trace-kernel@vger.kernel.org,
-	mathieu.desnoyers@efficios.com, kernel-team@android.com,
-	linux-kernel@vger.kernel.org, leitao@debian.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] ring-buffer: Let the reader spin on head page
- update
-Message-ID: <axqES92R6MrB5C3n@google.com>
-References: <20261208154602.828769-1-vdonnefort@google.com>
- <20261208154602.828769-2-vdonnefort@google.com>
- <20261208165141.5016f74d@gandalf.local.home>
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=GyevTIGJ
+Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
+	by mail11.truemail.it (Postfix) with ESMTPA id 19162204BA;
+	Thu, 10 Dec 2026 11:52:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1796899945;
+	bh=ls1Ed54k6fxaW5NxNONe3LRVb776ndCLnr4hR8H2RsI=; h=From:To:Subject;
+	b=GyevTIGJUNz6qEqBV8f/3T9ELnLPhrmNMrfVp25k51/BuR7JdeFKHbNpDBZ2eDhbp
+	 Vm/z5uUzBGipg4mVwpAgo9gXQ+iRMs/Zy2jut3KP2hEBb4pF136+qQVKZGsvU8NcOn
+	 035YK/jJzWWsTY42bB3AM3D5eLelkSuW5aEa/9HHrPb+VoURbL0oylXSNuSpD8tJ2i
+	 ER0KEyDGLnfWCwC+x1SSBd0+2E6nzOC3rYIgLFvRtxCppg484H7nhUngPr/Zp9hlQ6
+	 8sNYZTfzOEr9DzLL/JZfftv7pT6LYxCc9Y+N30/RgD8yc6whFROAsHoVMF/ywcEv7x
+	 q+cTb6iiK2Tgg==
+Date: Thu, 10 Dec 2026 11:52:21 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Bough Chen <haibo.chen@nxp.com>
+Cc: Francesco Dolcini <francesco@dolcini.it>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Ulf Hansson <ulfh@kernel.org>, Frank Li <frank.li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	"francesco.dolcini@toradex.com" <francesco.dolcini@toradex.com>,
+	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, dl-S32 <S32@nxp.com>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>,
+	Luke Wang <ziniu.wang_1@nxp.com>
+Subject: Re: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
+ width validation"
+Message-ID: <20261210105221.GA52368@francesco-nb>
+References: <20261208142201.19467-1-francesco@dolcini.it>
+ <AS8PR04MB8820E6C86F3E51D20321F60490552@AS8PR04MB8820.eurprd04.prod.outlook.com>
+ <20261209122313.GA73904@francesco-nb>
+ <20261209124154.GB73904@francesco-nb>
+ <AS8PR04MB882067CF6BCDD5F1E229909690542@AS8PR04MB8820.eurprd04.prod.outlook.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,55 +79,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208165141.5016f74d@gandalf.local.home>
+In-Reply-To: <AS8PR04MB882067CF6BCDD5F1E229909690542@AS8PR04MB8820.eurprd04.prod.outlook.com>
 
-On Tue, Dec 08, 2026 at 04:51:41PM -0500, Steven Rostedt wrote:
-> On Tue,  8 Dec 2026 15:46:01 +0000
-> Vincent Donnefort <vdonnefort@google.com> wrote:
-> >  
-> > +	/*
-> > +	 * If this was the outer most commit, it can now reset HEAD_UPDATE back
-> > +	 * to HEAD, effectively releasing the reader.
-> > +	 */
-> > +	if (type == RB_PAGE_HEAD) {
-> > +		struct buffer_page *prev_page = next_page;
-> > +
-> > +		do {
+On Thu, Dec 10, 2026 at 09:11:31AM +0000, Bough Chen wrote:
+> > On Wed, Dec 09, 2026 at 01:23:13PM +0100, Francesco Dolcini wrote:
+> > > On Wed, Dec 09, 2026 at 03:34:33AM +0000, Bough Chen wrote:
+> > > I disagree with you.
+> >
+> > To add some context, this exact warning on this exact driver was already fixed
+> > twice, both times with Fixes and Cc stable:
+> >
+> >   1ed5c3b22fc7 ("mmc: sdhci-esdhc-imx: Propagate ESDHC_FLAG_HS400* only
+> > on 8bit bus")
+> >   81dce1490e28 ("mmc: sdhci-esdhc-imx: make "no-mmc-hs400" works")
+> >
+> > Some previous comments on the topic from Ulf [2]
 > 
-> 
-> I always get nervous with loops that can turn infinite.
-> 
-> 
-> > +			/* Interrupts might have moved the head further  */
-> > +			while (!rb_is_head_page(new_head, &prev_page->list)) {
-> 
-> There should be no update hit here too. We should probably add something here like:
-> 
-> > +				prev_page = new_head;
-> > +				rb_inc_page(&new_head);
-> 
-> 				if (RB_WARN_ON(cpu_buffer, prev_page == next_page))
-> 					return;
-> 
-> 
-> > +			}
-> > +
-> > +			/* Try to release the reader */
-> > +			ret = rb_head_page_set_head(cpu_buffer, new_head, prev_page,
-> > +						    RB_PAGE_HEAD_UPDATE);
-> 
-> And here:
-> 
-> 			if (RB_WARN_ON(ret != RB_PAGE_NORMAL))
-> 				return;
-> 
-> ?
-> 
-> > +		} while (ret != RB_PAGE_HEAD_UPDATE);
-> > +	}
-> > +
+> How about change the dev_warn() to dev_info() in mmc_validate_host_caps()?
+> This will also benefit other drivers using mmc_validate_host_caps().
 
-Ack. With the two RB_WARN_ON, we should never loop indefinitely.
+This is an option. Ulf is in copy and can comment. I already linked the
+old discussion on this exact same topic [1]
 
--- 
-Vincent
+Francesco
+
+[1] https://lore.kernel.org/all/CAPDyKFpYDSS04bbWC4AKv-O+tEwdeqWNWrENGo-j2nWOcaQWzw@mail.gmail.com/
