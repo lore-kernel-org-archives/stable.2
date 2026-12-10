@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938747;
-	b=DJ6TwpdR0T3GiJG9MxkQfeqeT0xHWF7FYvvj1wx6CCb9ausvm2VvRKnHZJgHGimXxl47
-	 zWsktfSXac1oKUBZEoBSiBKqFCztWdoUqiyzr+IKWqxWMcUbv/swiwdpHcPF9DmhvvByP
-	 mZowDKNWp5NcP5l9+eAsg0FdazwqJzFN+RdJh/UrPSIarMcDr1nkkaU1dwi+HnsTYkNrS
-	 qZ/E1N+yf6TidAQZGQlMmMnmCxRpNsKS2Uc/dlXIzxqOqQvkOvkbp3CqlmnjEqyedg0NF
-	 skTOtHt6pkeUZBST/3mWLbAFms98OU2f6bLoH4/gDzsS87BqeyJmWPkSzYsnECTdQeA==
+	t=1796939144;
+	b=L3fwdGvkFNQb3DtLqUlbh/eeBbirpJgPm0eqnTpCobFi1niQIwuljCqqxibxgHuaEmhd
+	 SFfV+eWc+WVoUvhdJ74C+qDzqU0iMk/tVouycDKH/2Lyv8EEidbVEZBqpnY2BJBF/Q67P
+	 P4J0uhtmvyBNkQUTtyQqxCPNlji8ORukFWj4HNzdTr5G/88x1/jPfYqciU2VPzd3sjpjj
+	 m3n+OMPz5JcfgfcAPZiUaTnl/7jZJhytiMuNlJylw0Ndkthu+n9+FiIuXCgD5CwJ0Uur0
+	 wr3TtCCPekVoLRURTXPFcT4uqq2KUughP+effg5hHffedQoOmo1L1hgnhOJiNGAs5dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938747;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1HxIRvIxMojgMNbEn/Eqcm9Og4X9HYWcbOo+K+oxr78=;
-	b=p8w/Vm8QK/BKb1Tlt2vDVoKuwr0AZICn/wQXuD9xtCny13De+C7j44fpTPKvyffEHYFq
-	 OXfuhoSIKO/pNnx87GJon+bCPlIJS3HVgzxt3eVpqtoUdx2qoPqd8MgdDmj1XqJDFYp2P
-	 ubv5Pga8vLIBXaRqYZZz4VncRjJd+scB2pTBDNZ5xNHdKHC9SzTZvhLKf5zwHIuZ5tSZs
-	 p86GK2RFCfv0QJr0Uj1X94/rqccl1zqNN2FITsqw3q5Y0XZwWBawjmHyQlt44BOsdeQ/d
-	 tfuuBsvBccyYB/yHnixx0LKUTI/wAaDQpvVwPy9IjwHJhfj0PdgUwlWoE8jXt7fNBbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939144;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=SswdvTodPwRyIxhQj1u3BZK7M4RFKH7sIhC9dQL2yF0=;
+	b=fHLuqkV7qCtm3C/UnoSUrI2MPxkL5GtEsY/7Iw19rySDHrRxpclPv28Z0HGRouHn8Pw3
+	 OdWq/xo6ZCOJEjyoOFyGE4OJf277dibDI7m8dPopgmzNazHP79ASyU4rYXagabl/Mr2tl
+	 GIL68LLAe15DKCHr/JtgM7V+IyFfMucXZxPCnOGOOm0d5P2uV0zK04o1yRAJ7645+Hywy
+	 Ip9IEpCKHf6k5Vry5P5re3A9TN9oWZ1qVFCQjdqLXrG+cY1RnQ1ZGzChMjaz7zAT0j1Vx
+	 fgUHjT2MC3yhQo244ury+/MPH2vK2EwA3iJ2hj0vb2d5qGRQbweWqEeNmtjMVLStCBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tucc/RHt";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bNUeTCxL;
+	arc=none smtp.remote-ip=91.218.175.134
+Received: from mta0.migadu.com (out-134.mta0.migadu.com [91.218.175.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9030606A68C;
-	Thu, 10 Dec 2026 21:39:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F089606A334
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 21:45:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F089606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tucc/RHt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13EFC1F00A06;
-	Thu, 10 Dec 2026 21:39:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796938746;
-	bh=1HxIRvIxMojgMNbEn/Eqcm9Og4X9HYWcbOo+K+oxr78=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Tucc/RHtCNI2q5D0ScfZ1Ls4xPrfMf5HjBVg9HoDJ66DG5KwTT+hk6pt6/anDXBut
-	 g6bzCJnXzuPfhKtXG5akMxC4YYJf7omGjpRZ51vUIbWeOtC1q226fY087kYuwsp4xp
-	 ETNmAaDznc6kuqWx/y1oBTzO2qqrugWHvWY00v5rfqun3VrnVxWyR+5ELk1L+ZLQ/j
-	 2y2PyVD5TAAhiPeS1kEGZkfP1ywHJNZETSQCl/LHmVx3og8ODIbVJKu42VV4DXUody
-	 g5JIqHGqJ5/8eBh3uJmYL+Pv3pFpVkXwXdlgH3GseM/MgyVjY96cEXcxlHpe+VsMrS
-	 PgsLYmieECzJA==
-Subject: Re: [PATCH net v11 2/3] net: hsr: detect transmit recursion
-From: netdev-bot+sashiko@kernel.org
-To: xiexinet@gmail.com
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
- willemb@google.com, shuah@kernel.org, kees@kernel.org, petr.wozniak@gmail.com,
- qingfang.deng@linux.dev, fmaurer@redhat.com, luka.gejak@linux.dev,
- bigeasy@linutronix.de, xiaoliang.yang_1@nxp.com, skhawaja@google.com,
- liuhangbin@gmail.com, stable@vger.kernel.org, sdf.kernel@gmail.com,
- lukma@denx.de, fmancera@suse.de, danishanwar@ti.com
-Date: Thu, 10 Dec 2026 21:39:04 +0000
-Message-ID: <179693874458.3148.13482043038921596155@kernel.org>
-In-Reply-To: <20261207213652.1989-3-xiexinet@gmail.com>
-References: <20261207213652.1989-3-xiexinet@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bNUeTCxL
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=KAROT+RjNSNi6BaZluoAfHdszz8ODeiHYf+q5ttjN70=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796939141; v=1; x=1797543941;
+ b=bNUeTCxLEHn2ct2BLLGlXsiqji4p7JXKlY3n0umu2wN+eiAlSUEYLfSaLbk/EmDQ59exZyjN
+ bQ1r6th6tjDRO9TMI0mYzuAR8+hd6gKh1YNT+fgurToZGePllWr4qE0mt3zUYr3UtArkMukMkln
+ 0JpMMLdO0qFWqIwR7CMsaLLc=
+X-Envelope-To: stable@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 813392ceb43dd5b7;
+	Thu, 10 Dec 2026 21:45:38 +0000
+X-Mizu-Trace-ID: 813392ceb43dd5b7
+X-Migadu-Flow: FLOW_OUT
+From: Atish Patra <atish.patra@linux.dev>
+Date: Thu, 10 Dec 2026 13:45:29 -0800
+Subject: [PATCH v2] KVM: arm64: Skip deferred TLB invalidation for empty
+ unmaps
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,197 +60,146 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-kvm-arm64-s2-empty-unmap-tlbi-v2-1-ff10d6b582f3@meta.com>
+X-B4-Tracking: v=1; b=H4sIAHgdG2sC/4XNQQ6CMBCF4auQrh3TjkDAFfcwLEoZZKIF0tZGQ
+ ri7lbh3+b/F9zbhyTF5cc024Siy53lKgadMmFFPdwLuUwuUWCqUNTyiBe1smYNHILuEFV6T1Qu
+ EZ8dQVigHY6TESyGSsTga+H34tzb1yD7Mbj3uovquP1nJP3JUoKDoTEWmxqHPqbEU9NnMVrT7v
+ n8AzUroVMkAAAA=
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, 
+ Raghavendra Rao Ananta <rananta@google.com>, 
+ Atish Patra <atish.patra@linux.dev>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ Atish Patra <atishp@meta.com>, stable@vger.kernel.org
+X-Mailer: b4 0.13.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+From: Atish Patra <atishp@meta.com>
 
-Low priority / nit picks for your consideration:
+Since commit 7657ea920c54 ("KVM: arm64: Use TLBI range-based instructions
+for unmap"), kvm_pgtable_stage2_unmap() on CPUs with FEAT_TLBIRANGE and
+stage-2 FWB defers the invalidation to one range TLBI after the walk.
+But it gets issued even if the walk did not find a valid PTE.
+Before that commit and CPUs without the above features doesn't issue
+a TLBI if PTE is not cleared.
 
-- [Low] Concern: hsr_seqnr_lock() acquires seqnr_lock conditionally and
-  hsr_seqnr_unlock() releases it, with no __cond_acquires/__releases…
+This is costly in the usecase where guest memory was never touched and
+has no stage-2 mapping. As unmapping still pays a broadcast TLBI and DSB.
+For example, a VMM that discards ballooned pages hits this for every page
+the guest has not used.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the new per-
-  CPU/per-task mark does not cover it: hsr->seqnr_lock is still held…
-- [Medium] This problem wasn't introduced by this patch, but: in
-  send_prp_supervision_frame() (net/hsr/hsr_device.c), *interval is…
+Only issue the range TLBI if the walk found a valid PTE.
 
---
+Here are some test results On NVIDIA Grace with this patch on
+top of 7.4-rc5+(kvmarm/next). The VMs are configured with a 6GB initial
+inflated virtio-balloon and init_on_alloc was set to zero.
 
-net: hsr: detect transmit recursion
+                 kvmarm/next   patched
+  wall time       494/517 ms    345 ms
+  VMM CPU time   1.26/1.28 s    0.76 s
+  range TLBIs          98304        68
 
-This patch replaces the spin_lock_bh(&hsr->seqnr_lock) sections in master
-TX, interlink input and both supervision senders with hsr_seqnr_lock() and
-hsr_seqnr_unlock(). These helpers mark the locked section in a per-CPU byte
-in struct netdev_xmit (per task on PREEMPT_RT), and a frame that reaches
-such a section while the mark is set is dropped and counted on its entry
-device. This addresses the syzbot recursive locking report for an HSR
-device stacked through a bridge onto a second HSR master.
+Proof of regression from 7657ea920c54:
+A separate run with smaller VM compared the same tree with the range TLBI
+deferral forced off. This restore the behavior of per-leafinvalidation only
+before that commit. I added a new synthetic test inside the VM where unmap
+invoked with MADV_DONTEED before stage2 mapping can be set.
 
-Closes: https://syzkaller.appspot.com/bug?extid=fbf74291c3b7e753b481
+                                   kvmarm/next   no deferral   patched
+  MADV_DONTNEED, never-mapped page  1.57/1.76 us    0.40 us     0.41 us
+  6 GiB balloon inflate              410/453 ms     307 ms      273 ms
+  VMM CPU time for the inflate      1.03/1.05 s     0.60 s      0.59 s
+  range TLBIs for the inflate          98304            0           0
 
-> diff --git a/net/hsr/hsr_device.c b/net/hsr/hsr_device.c
-> index 2521a72280aca..a3c53ef0fc7c1 100644
-> --- a/net/hsr/hsr_device.c
-> +++ b/net/hsr/hsr_device.c
+Fixes: 7657ea920c54 ("KVM: arm64: Use TLBI range-based instructions for unmap")
+Cc: stable@vger.kernel.org
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+Signed-off-by: Atish Patra <atishp@meta.com>
+---
+Changes in v2:
+- Add Cc: stable and data showing the regression from 7657ea920c54.
+- Collect Reviewed-by from Catalin.
+- Link to v1: https://lore.kernel.org/r/20261210-kvm-arm64-s2-empty-unmap-tlbi-v1-1-5bc8ec92fd4e@meta.com
+---
+ arch/arm64/kvm/hyp/pgtable.c | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-[ ... ]
+diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
+index 3ae165789ba85..45bb3247312c4 100644
+--- a/arch/arm64/kvm/hyp/pgtable.c
++++ b/arch/arm64/kvm/hyp/pgtable.c
+@@ -914,11 +914,17 @@ static bool stage2_unmap_defer_tlb_flush(struct kvm_pgtable *pgt)
+ 	return system_supports_tlb_range() && cpus_have_final_cap(ARM64_HAS_STAGE2_FWB);
+ }
+ 
++struct stage2_unmap_data {
++	struct kvm_pgtable	*pgt;
++	bool			flush_required;
++};
++
+ static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
+ 				struct kvm_s2_mmu *mmu,
+ 				struct kvm_pgtable_mm_ops *mm_ops)
+ {
+-	struct kvm_pgtable *pgt = ctx->arg;
++	struct stage2_unmap_data *data = ctx->arg;
++	struct kvm_pgtable *pgt = data->pgt;
+ 
+ 	/*
+ 	 * Clear the existing PTE, and perform break-before-make if it was
+@@ -931,7 +937,9 @@ static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
+ 		if (kvm_pte_table(ctx->old, ctx->level)) {
+ 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
+ 				     TLBI_TTL_UNKNOWN);
+-		} else if (!stage2_unmap_defer_tlb_flush(pgt)) {
++		} else if (stage2_unmap_defer_tlb_flush(pgt)) {
++			data->flush_required = true;
++		} else {
+ 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
+ 				     ctx->level);
+ 		}
+@@ -1178,7 +1186,8 @@ int kvm_pgtable_stage2_annotate(struct kvm_pgtable *pgt, u64 addr, u64 size,
+ static int stage2_unmap_walker(const struct kvm_pgtable_visit_ctx *ctx,
+ 			       enum kvm_pgtable_walk_flags visit)
+ {
+-	struct kvm_pgtable *pgt = ctx->arg;
++	struct stage2_unmap_data *data = ctx->arg;
++	struct kvm_pgtable *pgt = data->pgt;
+ 	struct kvm_s2_mmu *mmu = pgt->mmu;
+ 	struct kvm_pgtable_mm_ops *mm_ops = ctx->mm_ops;
+ 	kvm_pte_t *childp = NULL;
+@@ -1221,14 +1230,17 @@ static int stage2_unmap_walker(const struct kvm_pgtable_visit_ctx *ctx,
+ int kvm_pgtable_stage2_unmap(struct kvm_pgtable *pgt, u64 addr, u64 size)
+ {
+ 	int ret;
++	struct stage2_unmap_data data = {
++		.pgt = pgt,
++	};
+ 	struct kvm_pgtable_walker walker = {
+ 		.cb	= stage2_unmap_walker,
+-		.arg	= pgt,
++		.arg	= &data,
+ 		.flags	= KVM_PGTABLE_WALK_LEAF | KVM_PGTABLE_WALK_TABLE_POST,
+ 	};
+ 
+ 	ret = kvm_pgtable_walk(pgt, addr, size, &walker);
+-	if (stage2_unmap_defer_tlb_flush(pgt))
++	if (data.flush_required)
+ 		/* Perform the deferred TLB invalidations */
+ 		kvm_tlb_flush_vmid_range(pgt->mmu, addr, size);
+ 
 
-> @@ -396,7 +399,10 @@ static void send_prp_supervision_frame(struct hsr_port *master,
->  	set_hsr_stag_HSR_ver(hsr_stag, (hsr->prot_version ? 1 : 0));
->  
->  	/* From HSRv1 on we have separate supervision sequence numbers. */
-> -	spin_lock_bh(&hsr->seqnr_lock);
-> +	if (!hsr_seqnr_lock(hsr)) {
-> +		hsr_drop_nested(skb, master);
-> +		return;
-> +	}
+---
+base-commit: 2d3be14a288207e28386fccef2d5eae2dde8e082
+change-id: 20261209-kvm-arm64-s2-empty-unmap-tlbi-6820fcc00235
 
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can hsr_announce() arm the
-PRP announce timer with an uninitialized interval?
-
-In send_prp_supervision_frame(), *interval is only written after
-hsr_init_skb() succeeds:
-
-net/hsr/hsr_device.c:send_prp_supervision_frame() {
-    ...
-	skb = hsr_init_skb(master, extra);
-	if (!skb) {
-		netdev_warn_once(master->dev, "PRP: Could not send supervision frame\n");
-		return;
-	}
-
-	*interval = msecs_to_jiffies(HSR_LIFE_CHECK_INTERVAL);
-    ...
-}
-
-hsr_announce() then uses its local unconditionally:
-
-net/hsr/hsr_device.c:hsr_announce() {
-	unsigned long interval;
-    ...
-	hsr->proto_ops->send_sv_frame(master, &interval, master->dev->dev_addr);
-
-	if (is_admin_up(master->dev))
-		mod_timer(&hsr->announce_timer, jiffies + interval);
-    ...
-}
-
-If the GFP_ATOMIC allocation fails, the timer expiry comes from stack
-garbage, so supervision frames could go out at an arbitrary time or
-effectively stop. send_hsr_supervision_frame() sets *interval before the
-allocation and is not affected.
-
-The new early return after hsr_seqnr_lock() fails comes after *interval
-is assigned, so it doesn't add another case.
-
-[ ... ]
-
-> diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
-> index de820b8e21005..2860fb7fcc2ec 100644
-> --- a/net/hsr/hsr_forward.c
-> +++ b/net/hsr/hsr_forward.c
-> @@ -798,6 +798,64 @@ void hsr_forward_skb(struct sk_buff *skb, struct hsr_port *port)
-
-[ ... ]
-
-> +/* Returns false, without the lock, when called from inside the section. */
-> +bool hsr_seqnr_lock(struct hsr_priv *hsr)
-> +{
-> +	u8 *busy;
-> +
-> +	local_bh_disable();
-> +	busy = hsr_xmit_busy();
-> +	if (unlikely(*busy)) {
-> +		local_bh_enable();
-> +		return false;
-> +	}
-> +	*busy = 1;
-> +	spin_lock(&hsr->seqnr_lock);
-> +	return true;
-> +}
-
-[Severity: High]
-This is a pre-existing issue, but does the per-CPU mark cover an ABBA
-between seqnr_lock and a port's qdisc root_lock across two CPUs?
-
-hsr->seqnr_lock is still held across dev_queue_xmit() to the ports, and
-the busy byte only reflects the local CPU (or the current task on
-PREEMPT_RT).
-
-Take hsr1 whose slave is a bridge br0, as in the syzbot report. br0 has
-ports Z and W, and Z has a classful qdisc (prio, for example) with a
-filter doing "mirred egress redirect dev hsr1":
-
-CPU0
-hsr_dev_xmit(hsr1)
-  hsr_forward_input()
-    hsr_forward_frame()
-      hsr_seqnr_lock()                <- takes hsr1->seqnr_lock
-      hsr_forward_skb()
-        dev_queue_xmit(br0)
-          br_dev_xmit()
-            dev_queue_xmit(Z)
-              __dev_xmit_skb()
-                spin_lock(root_lock)  <- waits for CPU1
-
-CPU1 (frame received on W and bridged to Z)
-__dev_xmit_skb()
-  spin_lock(root_lock)                <- held across dev_qdisc_enqueue()
-  dev_qdisc_enqueue()
-    classifier
-      tcf_mirred_forward()
-        tcf_dev_queue_xmit(skb, dev_queue_xmit)
-          hsr_dev_xmit(hsr1)
-            hsr_seqnr_lock()
-              spin_lock(&hsr->seqnr_lock)  <- waits for CPU0
-
-The busy byte on CPU1 is 0, so hsr_seqnr_lock() goes straight to
-spin_lock(). Would both CPUs then spin forever with BH disabled?
-
-A similar case seems possible on one CPU when the classful filter sits
-directly on an HSR slave and the sender is LAN B to LAN A ring
-forwarding, which takes neither the lock nor the mark. The redirected
-frame would reach the same slave qdisc again while its root_lock is still
-held.
-
-The baseline hsr_dev_xmit() also held spin_lock_bh(&hsr->seqnr_lock)
-across hsr_forward_skb(), so this predates the patch. However, the commit
-message says:
-
-  When the frame comes back into the same device, for example through a
-  tc redirect from a port's egress to the master, the same lock is taken
-  again and the CPU deadlocks.
-
-Is that example fixed only for clsact/tcx egress hooks, which run before
-the qdisc lock is taken, and not for a classful qdisc filter? There is no
-q->owner qdisc recursion guard in this tree, and act_mirred's loop
-detection only tracks mirred target devices.
-
-> +
-> +void hsr_seqnr_unlock(struct hsr_priv *hsr)
-> +{
-> +	spin_unlock(&hsr->seqnr_lock);
-> +	*hsr_xmit_busy() = 0;
-> +	local_bh_enable();
-> +}
-
-[Severity: Low]
-This isn't a bug, but hsr_seqnr_lock() takes seqnr_lock conditionally and
-hsr_seqnr_unlock() releases it, and neither has a lock context annotation.
-
-The runtime locking looks balanced, including the skb_put_padto() failure
-paths. Nothing warns today either: sparse lock-context annotations expand
-to nothing in this tree, and net/hsr does not opt into Clang context
-analysis.
-
-Would it be worth adding __cond_acquires(true, &hsr->seqnr_lock) and
-__releases(&hsr->seqnr_lock) to these helpers, in case net/hsr opts in
-later?
-
-[ ... ]
-
+Best regards,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207213652.1989-1-xiexinet%40gmail.com
+Atish Patra <atishp@meta.com>
+
