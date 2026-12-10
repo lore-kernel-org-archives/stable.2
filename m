@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895398;
-	b=P5b22uV4NGlMGA16/cRWoXH4AVLDD9gVH+Al0aHWkLbhqqziadxUFcFBQ5a840AVSixg
-	 mszGkVQyxuWzjhoUNJGkSKVP5OH+o2BNJuGN64LZATFuVxNuMG5JP3zivaSTdUQQMbbh8
-	 /828Yf9wUyYlIykwCbzOWdn/7Acug+xF1fqJygBdzDhi334vDpnYdiu5FmpniYmhFWwok
-	 bZ2u/+ewTaRr1N7ahEcVRLSlnDe3OIe8BQ4FGr+ms139Y7zEyDBpB1LUFYB7tRR2IxmBz
-	 EkijIgDnNzClXBbI0S6LpkXBJoUhEnh7jgrKbNkPNvKwXAe/M4MsNGcky6XSGqD59JQ==
+	t=1796895400;
+	b=yX8dJ/jDKy8cAq7bL1yxYZ0yUMjNY/3LJhxMbRk2HPyRGv05Q3i1rOFzxvBM+Dvkpd8K
+	 v59Sz3lqreJ7JrwQvQhEO/7sA3pfAJHmKPPOjeq1+D29CtSDI0P5UELuVivM8OzZif1K2
+	 vlH6SZWGGmAlDeafi1R7Syjc5uYYB0CVXNsMavkWfWOtp1pWWgZb+PGaS+ZL/GdgVkjMy
+	 gWf6IHcefIMK8p4Ap/ZRFegMUBRyPtrglXBR9mXZxvzAoVZrBperBS6eGFzp+FgzP1s3T
+	 v8w0YFZDVw0OM4ROVL3BfRPWm80DH00Lpbg/hKcGHWbRi8nKiGgUjjJX5n7vLSG1CGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895400;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DUiGTNypVUnkprObO3X2MMLOQ/qI2P8LtvOW0Ivg1RU=;
-	b=lputb6xGMSYgzqXjJWhBTKjxQ9XWMonlwjcD0GqpgDWDAk6coHcUPTw+/i4ZFIc1/tqc
-	 rTrhzmNij6aFoot2D82xJ3YQDvzpcYbDb7yHC1p7ndITOlQfISwgehiuZkaVlqN2ur7Sw
-	 tkNjG+kPTB+yP6H6KaCLJsYnTtb/iTXleZ14Vqc1oumIHKSAwSAwfuCCc5ZstkRCojkJk
-	 kgwrcennLfT1NlwanVruLrWHlKtFYNxMNmC8/J0DfToDptBZBWfW6gvoQs4jvWXUYqRy3
-	 Gy/11AAC0J3d3iyp6k3eemYf2WOre8CHsTBl4219KzWfAqck5xdLkJ774BJOkE63PAg==
+	bh=2DnQK2H0NR7rctGHaOcqo+7+zIfC8j5yC9MbKgauges=;
+	b=0lEZVCKA1MhzWM5h68111pRpvxv5gd80AcAkO49rnY/kibcXY996Sgc1vfP/8N3uP/fP
+	 N/cwf5XfK8ZaV4hd0sC/ExkmZwBijYUsSR7JsV5B0gag9mF4eoaTvXxpvXxdkfLKQZeg9
+	 v3gdvsfGKrQwl7QXHXHt0xzvN4TfJrvwoO1x93dr6Ewy43F9/UJ0+exNZXDSDqnBmC9Bk
+	 9CUkqZg2xVA2v2SNVuYLgm7jX98rMXgUbgUBXTvA6HePKbZHJTuHoRlJqCaCGAuzN2CkB
+	 s3KvKBjO38KxdPi/jnn9aMv3DmzRdPHg9KHt14NadVtpdqmnyze8HuBRu9qDdi7ns2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nM4HtaL9;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="NFtYS/E6";
 	arc=none smtp.remote-ip=192.198.163.14
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7CB606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:36:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE7CB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB87C606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:36:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB87C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nM4HtaL9
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NFtYS/E6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796895398; x=1828431398;
+  t=1796895400; x=1828431400;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=DUiGTNypVUnkprObO3X2MMLOQ/qI2P8LtvOW0Ivg1RU=;
-  b=nM4HtaL9BDAyxgUWu2jRWdksG4Vcgrxf5Pou3w0d2+j6TYMP+MEa855Y
-   YlHrzOBcX43cjEJh0vEjpGpDoEaEeZLOSr01KwcEL841yQv4bI0YVgB8W
-   by3mjbw0JtONLmPeQ3t8NHg38Rpk78oB6TCQV+Wz7elMO94aSyMZ4zIol
-   fh6Dd3Qqzif+ggVJV+bosjCmAXGfXFwZpfNO2ZBeGmt6xTdHk7kToIea3
-   zIZqji/zRLqR0v+s7h0RLNXsoCD8D2s9NXPYSFw9o1saZPsIfX1ZUzIx7
-   AfMF9QAXoClNVzEC9NFxCHMenwrrTddh+9xGD+nuWlM0RabFACqT2p+tx
-   w==;
-X-CSE-ConnectionGUID: 3bqHmDTsTlCpqB61cjHO8w==
-X-CSE-MsgGUID: CPMLMJ0qQIKjCUggRGXuqg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5871678"
+  bh=2DnQK2H0NR7rctGHaOcqo+7+zIfC8j5yC9MbKgauges=;
+  b=NFtYS/E6YaDExRtwsyUKgDJap1RZqObdCHa8Y0OlH/LYmEs+qb/QSfaN
+   ecmXWVeiuSBvou3y3FaEUSQ02VeObcKN4/LjrYS10B/OBo2N6LbmpCCzz
+   J8q9k2Tb+PWCkMZ8wu8G/ROAtR2MtfLwbDoKTmCow2LuZQ3QNseGTqJot
+   DEyFv7WdMtAvbOpDMyCxLfl7dsAkbmexBKiR8Airo+oom+geTD2yLegK0
+   ia80Mifnagb1g1ahh97bxzZ/7ln8LN2ZWEMQdl6tn6fTW8RtsN62MISMY
+   P6Ddog+2Prgq9xBdZ3eod3n9/mZGerKfIqmAYCiBR7kcGq8mTxjI5H6+I
+   A==;
+X-CSE-ConnectionGUID: SHLkX8BeSEyquTbYZA39nw==
+X-CSE-MsgGUID: mIknxw/KRrSYKZfNWAareQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5871686"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5871678"
+   d="scan'208";a="5871686"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 01:36:37 -0800
-X-CSE-ConnectionGUID: 4VC6CjGzRK+1RwoipFsOqg==
-X-CSE-MsgGUID: V+AEjh8aQ52H+jTL6RcJmw==
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 01:36:40 -0800
+X-CSE-ConnectionGUID: EwJNZiUGR46YO97bzwWwIg==
+X-CSE-MsgGUID: ADz+1A7UTtiTJ40ktnxQvg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15433875"
+   d="scan'208";a="15433886"
 Received: from dut-2a59.iind.intel.com ([10.190.239.113])
-  by fmviesa004.fm.intel.com with ESMTP; 10 Dec 2026 01:36:35 -0800
+  by fmviesa004.fm.intel.com with ESMTP; 10 Dec 2026 01:36:38 -0800
 From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
@@ -71,9 +71,9 @@ Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
 	Pranay Samala <pranay.samala@intel.com>,
 	Swati Sharma <swati2.sharma@intel.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v1 1/8] drm/i915/color: Clear plane_color_changed on crtc state duplication
-Date: Thu, 10 Dec 2026 14:43:26 +0530
-Message-ID: <20261210091340.1257377-2-chaitanya.kumar.borah@intel.com>
+Subject: [PATCH v1 2/8] drm/i915/color: Pull the plane's colorops into the atomic state
+Date: Thu, 10 Dec 2026 14:43:27 +0530
+Message-ID: <20261210091340.1257377-3-chaitanya.kumar.borah@intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261210091340.1257377-1-chaitanya.kumar.borah@intel.com>
 References: <20261210091340.1257377-1-chaitanya.kumar.borah@intel.com>
@@ -88,34 +88,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-plane_color_changed is set during plane check when a plane's color
-blobs change, and is used to size the commit DSB. Unlike the other
-per-commit flags it is never reset when the crtc state is duplicated,
-so once set it stays set and every later commit on that crtc gets the
-large DSB buffer.
+intel_plane_copy_uapi_to_hw_state() clears the plane hw state and
+rebuilds the color part of it from the colorop states in the atomic
+state. But a colorop is only added to the state when userspace sets
+one of its properties, so a commit that doesn't touch color (e.g. a
+plain flip) rebuilds the hw state without the untouched colorops and
+the plane loses its color pipeline.
 
-Reset it in intel_crtc_duplicate_state() along with the other
-per-commit flags.
+Add all of the plane's colorops to the state before rebuilding the hw
+state. On joiner the colorops belong to the primary pipe's plane, so
+add those.
 
 Fixes: a78f1b6baf4d ("drm/i915/color: Add framework to program CSC")
-Cc: stable@vger.kernel.org # v6.19+
+Cc: stable@vger.kernel.org # v7.1+
 Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_atomic.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/i915/display/intel_plane.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_atomic.c b/drivers/gpu/drm/i915/display/intel_atomic.c
-index 8badcd4c04ae..0f810461d3fd 100644
---- a/drivers/gpu/drm/i915/display/intel_atomic.c
-+++ b/drivers/gpu/drm/i915/display/intel_atomic.c
-@@ -269,6 +269,7 @@ intel_crtc_duplicate_state(struct drm_crtc *crtc)
- 	crtc_state->update_wm_post = false;
- 	crtc_state->fifo_changed = false;
- 	crtc_state->preload_luts = false;
-+	crtc_state->plane_color_changed = false;
- 	crtc_state->wm.need_postvbl_update = false;
- 	crtc_state->do_async_flip = false;
- 	crtc_state->fb_bits = 0;
+diff --git a/drivers/gpu/drm/i915/display/intel_plane.c b/drivers/gpu/drm/i915/display/intel_plane.c
+index 4a430d6a0ba9..6e122eaf0b06 100644
+--- a/drivers/gpu/drm/i915/display/intel_plane.c
++++ b/drivers/gpu/drm/i915/display/intel_plane.c
+@@ -974,6 +974,7 @@ static int plane_atomic_check(struct intel_atomic_state *state,
+ 		intel_atomic_get_old_crtc_state(state, crtc);
+ 	struct intel_crtc_state *new_crtc_state =
+ 		intel_atomic_get_new_crtc_state(state, crtc);
++	int ret;
+ 
+ 	if (new_crtc_state && intel_crtc_is_joiner_secondary(new_crtc_state)) {
+ 		struct intel_crtc *primary_crtc =
+@@ -994,6 +995,13 @@ static int plane_atomic_check(struct intel_atomic_state *state,
+ 					   old_primary_crtc_plane_state,
+ 					   new_primary_crtc_plane_state);
+ 
++	if (new_primary_crtc_plane_state->uapi.color_pipeline) {
++		ret = drm_atomic_add_affected_colorops(&state->base,
++						       new_primary_crtc_plane_state->uapi.plane);
++		if (ret)
++			return ret;
++	}
++
+ 	intel_plane_copy_uapi_to_hw_state(state,
+ 					  new_plane_state,
+ 					  new_primary_crtc_plane_state,
 -- 
 2.50.1
 
