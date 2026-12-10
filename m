@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933273;
-	b=q02cohKuAMQ7ewxzFMVc4UPP+wF1gkJFcM+F18C+Dsc7G0EGX4At9cGZFXBZgdTE+6M+
-	 mWAULuCH7WCZp51vRrHLb5arrd8IW+HAITBpV45Tgn4/Ga9QVASaJzb4t65mYI1aYYBin
-	 PBCBF6qUuM2yFm2oIGed92JAu69jCtGb2++oxG9g6253l9ooFE5dr7AYJZWHT2P93G4q/
-	 7smPjbdS+LUgcvxDwxNJlpxdxsNwEs1nz0PoNfimYCXIiG5yXeckVHUEM1FdTbLcDHL2d
-	 OVbxyUiYatj8OsH/uhhRZxmrfJbsAc7YzAazWxYZod0KpYr56gQaM/Fo7jNgXyu6ctA==
+	t=1796933280;
+	b=FosZ6mHwpJ3RyMgVKxaJ6BDTr66CPu8pRmM6zt53cOGLjQ1Z4Xolt8yVaSlybCuAHawD
+	 T24XP7zUxS8CZXTP7nu3Ehdxn/IEeaef4dsgCvR3xXd2uy6Yatq/A6fE3JZPPrrgI5iRe
+	 bxnSLZoHDbbmuAm0CtLXSdhCNVMGoKIGqTFvFg6Q9FGXEhwfTBra8J1xEvSmITm22XqRK
+	 ozBfanR8NWH1Xxqtz6gn9363usN9VpON9xa48SAE3GbljjpKe2r5NtxoPWyOhHSOTq67h
+	 LrrjSsw04A3rl0JXQJCV3yb+7YKxalbZ7PY/1MZhiAvUl3wftzrCBc0E06UzDXS3oBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933280;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=siGPB/DclfTTuQEc6LRTMgAqLN1ZE6KH4reROPaX1/k=;
-	b=fVrpCVNiXd8TWrcI3RFP1DQN5ZKUT5rlx4jBRMzKHpTwLGawfjPSY+/JQ7R61dcTmKn+
-	 ZTAXSKB47D04M3uO8KlcAAk5mamjz8uuEJFcoxoAob9LsjA8LZI6JYCXdSoALQqSwiKVu
-	 hgv5ELXQuJXc1NkXfifK/nzv8sgULKliJyfuJJt5kVimzdtMeam4W7wH3DTZ5VUY47dF9
-	 DYSQPQi1pHkwpkTy4nSGLnxFi84xr9kP8zGCvZZHwFy95c8psHxa5/EsOEKT1hlTRy1Bx
-	 dM8W554FhoHRSv7zVGUuaky1ScMwQSKYtfEf0rqmkCvHiB/PXXNu/O8K8TDm5jX1FnQ==
+	bh=B1Famu2Tqd7YWGk29AT9pv2L/CQPFKsoMmAWxIvsb0w=;
+	b=5gT9GgdLFIFfkaCW2YWPfKeqDmeR4ZBXI+idA6dALEFXMH3W0q23Myv+AWEXJfktxhK+
+	 PZNvzAlgtKSuPCsiuWF1CTOkISJlOc/5gQyUx2CAvczbQ31+pB9q8oEk9I96nWNhjKgs4
+	 oNlMAir1Hu5DiR4u0H1mh5AbzflWfGluFDbnLT1b82j2UbTw+xgjNCnziTDOAku8HlGq6
+	 4TzsHsr+0oYkwifmxGBIIn6wxE++rHR5NOEsA83nJsJ0K7IbC6/JHARpzdolDjZgGXZ53
+	 8PkYiGas2wxKjahfLqkt50O2/ePsrTO0eRriwo0jj/FzKfN+ZyfrAepKbnr3e510T3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVAxbF08;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbgHpDcL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B36B6606A680;
-	Thu, 10 Dec 2026 20:07:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04D7606A339;
+	Thu, 10 Dec 2026 20:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVAxbF08
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 837121F00936;
-	Thu, 10 Dec 2026 20:07:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbgHpDcL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5AC01F00936;
+	Thu, 10 Dec 2026 20:07:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933273;
-	bh=siGPB/DclfTTuQEc6LRTMgAqLN1ZE6KH4reROPaX1/k=;
+	s=k20260515; t=1796933280;
+	bh=B1Famu2Tqd7YWGk29AT9pv2L/CQPFKsoMmAWxIvsb0w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mVAxbF08ykSSFUxYoIxbEOZnjUYU7DL81xeZ1pnoiPmZ2lG4VgCdZaXCxJLnKgtbV
-	 K2LQVxkh6OaBgmDhl8JIR7p1lcm1S42AMyLLpi3eILMVfOn92vEFbXyYansqZh2Nhc
-	 WAOJFEW6oLH1IWoEMQyP9Ry4sR+RFE4ZWn5JeeWyVamZeBBoXT2h7l2mgmniLYraa5
-	 R2k9xNq/2pNltqSP/nmKNhQbntdl/IzCNLGlP817szlsTLMah9wl5M4dGfvd4UH3m5
-	 MOElFlznA2i8okoNaqhJQUUTYD0Su5krYRpf0D11SAOEuN+0CAVPYMCAuEUnmhpKGO
-	 dsS0OQgTVeqnA==
+	b=bbgHpDcLZh2UmyYvV1FA0mKdCpemU5eeGNe77LBFErtoa+QXebmpVE7tou2p0Mkpp
+	 3CENbGMPJg4PB9OsexFx7jZaN6SmXl34A+hyhl9iEHkb0o/8JKUanXGkBUFb1ADEiW
+	 wzPm65ho/h4SY4FL36jcLgK0Y7tPqHjrXv6n98IBsXY+TpaHN6OINpmj3QE69bcO+h
+	 h1l0EgK4N/nTrL1MOugOyKxWFVMGwRGDArll+/hhJ8KNYRq7zAG8D77s3bX/+en+yu
+	 1hlrmfPl5C+dsxMijsy2KBYVUuctYUinMTRcGdfKHEnrv77yl/MGculfuJnjN3B4eV
+	 emj2DwcwXbEIw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Frank Li <Frank.Li@kernel.org>,
 	Kees Cook <kees+treewide@kernel.org>,
-	Raju Rangoju <Raju.Rangoju@amd.com>,
-	Philipp Stanner <pstanner@redhat.com>,
+	Sanjay R Mehta <sanju.mehta@amd.com>,
+	Gary R Hook <gary.hook@amd.com>,
 	dmaengine@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Frank Li <Frank.Li@nxp.com>
-Subject: [RESEND v2 03/11] dmaengine: ae4dma: Unregister DMA engine in ae4_pci_remove()
-Date: Thu, 10 Dec 2026 20:06:05 +0000
-Message-ID: <20261210200719.3541000-4-lee@kernel.org>
+	stable@vger.kernel.org
+Subject: [RESEND v2 04/11] dmaengine: ptdma: Unmap descriptor in pt_do_cleanup()
+Date: Thu, 10 Dec 2026 20:06:06 +0000
+Message-ID: <20261210200719.3541000-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210200719.3541000-1-lee@kernel.org>
 References: <20261210200719.3541000-1-lee@kernel.org>
@@ -68,52 +67,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ae4_core_init() registers the DMA device and creates the descriptor slab
-cache via pt_dmaengine_register(), but ae4_pci_remove() never undoes
-either, leaking the descriptor cache and leaving a dangling DMA device
-registered after device removal.
+When descriptors are freed on abort via vchan_dma_desc_free_list(),
+pt_do_cleanup() frees the descriptor without calling
+dma_descriptor_unmap(), leaking any attached dmaengine_unmap_data and
+DMA mappings.
 
-Unregister the DMA device first, so that no channels remain available to
-clients, then stop the per-queue completion work, which may still free
-descriptors into the cache, and only then destroy the descriptor cache.
-pt_dmaengine_unregister() is open-coded here because it destroys the
-cache immediately after unregistering, before the completion work has
-been stopped.
+Call dma_descriptor_unmap(&vd->tx) in pt_do_cleanup() before freeing the
+descriptor.
 
-Unregistering the DMA device also removes the ptdma debugfs entries,
-which were previously left behind after removal, pointing at freed
-device data.
-
-Fixes: 98f5a4432622 ("dmaengine: ae4dma: Register AE4DMA using pt_dmaengine_register")
-Closes: https://sashiko.dev/#/bug/linux-10d41112-e133-4bc5-8e53-b3e96592c70d
+Fixes: b0b4a6b10577 ("dmaengine: ptdma: register PTDMA controller as a DMA resource")
+Closes: https://sashiko.dev/#/bug/linux-58b8113b-167a-4398-9be2-c2f3cbf73358
 Cc: stable@vger.kernel.org
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Acked-by: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
+ drivers/dma/amd/ptdma/ptdma-dmaengine.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-RESEND:
- - Collect Reviewed-by from Frank Li and Acked-by from Basavaraj Natikar
- drivers/dma/amd/ae4dma/ae4dma-pci.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/dma/amd/ae4dma/ae4dma-pci.c b/drivers/dma/amd/ae4dma/ae4dma-pci.c
-index 8ca34d4457cc..53a667ac9474 100644
---- a/drivers/dma/amd/ae4dma/ae4dma-pci.c
-+++ b/drivers/dma/amd/ae4dma/ae4dma-pci.c
-@@ -131,8 +131,14 @@ static int ae4_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- static void ae4_pci_remove(struct pci_dev *pdev)
- {
- 	struct ae4_device *ae4 = dev_get_drvdata(&pdev->dev);
-+	struct pt_device *pt = &ae4->pt;
+diff --git a/drivers/dma/amd/ptdma/ptdma-dmaengine.c b/drivers/dma/amd/ptdma/ptdma-dmaengine.c
+index dc6ce4a3afa9..8e2bb6868158 100644
+--- a/drivers/dma/amd/ptdma/ptdma-dmaengine.c
++++ b/drivers/dma/amd/ptdma/ptdma-dmaengine.c
+@@ -91,6 +91,7 @@ static void pt_do_cleanup(struct virt_dma_desc *vd)
+ 	struct pt_dma_desc *desc = to_pt_desc(vd);
+ 	struct pt_device *pt = desc->pt;
  
-+	dma_async_device_unregister(&pt->dma_dev);
-+
-+	/* Completion processing frees descriptors into the cache, so stop it first */
- 	ae4_destroy_work(ae4);
-+	kmem_cache_destroy(pt->dma_desc_cache);
-+
- 	ae4_deinit(ae4);
++	dma_descriptor_unmap(&vd->tx);
+ 	kmem_cache_free(pt->dma_desc_cache, desc);
  }
  
 -- 
