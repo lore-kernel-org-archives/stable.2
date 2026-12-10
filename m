@@ -1,52 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897207;
-	b=gQey4BGg50rCYHL7LopDwjS7b74FPVixxgKp1fb2byqpVeHyM+c+vt/Wqin4gib6ICtq
-	 EQjl/nMC+1oKGwVZGfLzcZ3uTCgKmFsKZiNENbDhl2FH/pwHzYVRTQc7qx6eURWOO/2pp
-	 jeE4xOT4PCzrDvnj6m0EjQ3C3S2P56dRgAzQDLo8wtEVO78lMgw4jO7NMHD51855437vf
-	 D/oxqs+DDPzQnSe8nIQJ7rg0oo1bJ+hMZma32iokjFaxPSbp7VKILhiY1yoQMZP2YzqKG
-	 hHXdwRydEI7vV4TSDyC0BlL3P9+FTWCN7u+ZQQMj1PHVHQSA1D3P/NxyNWRrG/Ylv/Q==
+	t=1796897637;
+	b=nnVu9vN6mZ9cRhWbkLrn8PEbPds8/N3t0LrYaSe8YMgXpoZOdewA394iGJMhJ3IcPZBn
+	 zFuX+3pJwMcLlr4AKQWIL+ZBKBMVrP44A7vOJ/MzCPttkAF5BjUD95ee2EigRsq8gt0ky
+	 vxCVNyuH6xu+m+SvPAZ249IiDnixZMA58FVhHbPpCuipVCcfwabSUvio9nT32BQBNHnP9
+	 +SYD4RAGC+3HCcOYVB88WNon4coitBL0kG+K8jXRqKXN+TKW+7sBVHo2nKQhTSpvlLSuO
+	 G2W3r9rggreVNHZ2y6xxTztx/QqHwiRrxAZ2XOYfGE1Rf5TD4Tyb9WXL/u2CwYU9NMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897207;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=XaY5gPtDB/X9jaqhykQLfI/d/GPS7TIPqmzRxZeuZ/Q=;
-	b=1Ea8VnLwwZpMRqPmUEcobrPYt4s7hLTMd9kEr1WZE/tmPchr7ScVZ8sr+Ge6QvKvEnZO
-	 2C1SkuYjMSlX4DNV4Pjc9qEndjMoMDueu5VPv8lFNh/b95FmSaNHjxhcnazqNsMxs+lp4
-	 n4rcBljSyeGm5IxF6ZIg1gAfnapeiCiSxzccp0bHt/BLkjqhcVet/cQnGrrdbK/B4YCNx
-	 kwRvZHz24rmGjIFcOzBYXEPRs/bIu+pERZzc1iSDX8PblLyP1p80d+BZIVWcZS41qxIZF
-	 0xfurcTas95e++uqXwXpldK4DY5EUDwyKbfiQXG/xLQJxDIxmzACvE9ZNLSrvDEkLSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897637;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=gSNZI5q28MwduagGvwYetoVhoFpJSRcSDVXOU3aPXHQ=;
+	b=MOlP5dhV3lR5QCTz3dwPuFaMjfLK37NF/WV1x9fpSLSmsY0KE5DL3aohzeOzbuebEYh0
+	 eEzBfjwZ81jiYiimMieAOzWgJmhgIZPf95jrBRz/5KQNkrqV74YAZHrdMmcQoY+vR50SW
+	 PtKgTRP7JzIemcLngNkpttXKkcBv4W1pZmpI2sToVNeTBu0hbtkAEG9XA6E1AhPQHIxbC
+	 ORUccRCKkTRpBmsoA5nLaGtB2iv5uv2yS17bRyj23rKpajB+CbjrPNb5q0eaIU83PYfQt
+	 NhSafHqG4y39wqgRQos/0JFK+fw9YS3b5H+YVutnePEtdH5wPv0G/47z5l9hPNfvFkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=FtkQyTHW;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KFxIEBed;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09695606A68F;
-	Thu, 10 Dec 2026 10:06:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09695606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1A4606A684;
+	Thu, 10 Dec 2026 10:13:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C1A4606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=FtkQyTHW
-Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 7D4CB270;
-	Thu, 10 Dec 2026 11:03:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796897038;
-	bh=jPKP2lTZ8VFhxG8QinvZAT86FpVHRZIM7myPbMb0xHU=;
-	h=From:Date:Subject:To:Cc:From;
-	b=FtkQyTHW8O4hdqucwS8Xagvt224a7d5fu8+7naAdcxbdLCWnp5LTwVkcrq7FidIsv
-	 VCmdjIBvXD4Hkabe2p+qLKRhogdhJqxnvzMpxJe0lfT/a3wpXuuirzBrUjqaVd1wYr
-	 sYsJTeDDYHUvhsBUvARxwrZ70LzFoXpDn7Bm2Pcg=
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Thu, 10 Dec 2026 12:06:18 +0200
-Subject: [PATCH] media: raspberrypi: cfe: Fix the compression control
- register value
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KFxIEBed
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 5E3E94E418FB;
+	Thu, 10 Dec 2026 10:13:53 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 22116604ED;
+	Thu, 10 Dec 2026 10:13:53 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B08D111ED1CBD;
+	Thu, 10 Dec 2026 11:13:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796897631; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=gSNZI5q28MwduagGvwYetoVhoFpJSRcSDVXOU3aPXHQ=;
+	b=KFxIEBed+a4YKYtVhTvoH+zdS2PRlhgY3OldeuZlbqKmgQ2op/c1ASlKV3kWY07l0rfJoL
+	T29j0OqlFZw7Ijs0I/b/xX4Oz7lG2bhieMCvfPDo/AIsq1maCPLZug2hEQRVGbIkS7yWBE
+	kX5zgGCtFHaRS988VV4uEGxICSXFBR+I/hmVX0d5XQyOa2w4nF3c/Hmmv2on6/Q4Xvd4gR
+	j1/vLQOaSxEncUGah/E6HZ79iy33835A6tFbQk5uNaHQJO05/eQFHV/Vuz9KUMq8fJOBoj
+	eAqYPHK8bUUD3A1dhiofpqx7Y+1DQgx49N+FIfphzUKKJO15yfh44qapyW6ipg==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+Subject: [PATCH v4 0/2] arm64: dts: nuvoton: Improve MA35D1 support
+Date: Thu, 10 Dec 2026 11:13:39 +0100
+Message-Id: <20261210-perso-ma35d1-upstream-dts-v4-0-67e778368c77@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,79 +64,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-rpi-cfe-fix-comp-v1-1-38f499d0ab68@ideasonboard.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWZukrcvCq4hFjcFI0LSIRLy7Y
- vnl5PwXBPbCAarkAs+HBFmXCJ0mQKNdBkbposEoU2qjFXonSD1jLyfSOjss2ObKdllpKIN4c57
- j9iXr5nfY24lpeztw3w/z8E/XdAAAAA==
-X-Change-ID: 20261210-rpi-cfe-fix-comp-5ea40ad362c3
-To: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Naushir Patuck <naush@raspberrypi.com>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, 
- Alen Karnil <alen.karnil@ideasonboard.com>, linux-media@vger.kernel.org, 
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- stable@vger.kernel.org, Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1657;
- i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=jPKP2lTZ8VFhxG8QinvZAT86FpVHRZIM7myPbMb0xHU=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrGnmuYrOzgt4mYcziLO4NgSXSBkCaf/4Oglvd3
- v0OWxrnh2WJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCaxp5rgAKCRD6PaqMvJYe
- 9UCOD/oD5B3yD/cDWxFmvnkrFAfXEORr5x7x53Pxgr4jEtsMd02Djd2geR4qVAw85woK8P49gZn
- Al4278GJ99OPMaTZ7gUTQv4vUyH9zZLzO2fwF7otmL278giU+yakSJZzctSw5pFPZA4JwaOBdND
- //y5uEe59fifCGuxjU9XIRAlqwRRFYeJn8hQ90EKyOB/Y5ZGKekctxwnHvTBISmaKJTpDBItsBb
- 08fkm1mIP9zKmKbB7qGXGmYLRSdi4srKefZKbnHSN5xF8KoVdMYCbB7fTinQ4LuASkkPIthkS9w
- FETe19z9MrwiYd1VodNoMWuJKu7K2m8ZjLnQHAZny8bfAXztI0maU3NH8t3VpPCe17/ENXZ6hgF
- Qr7+PkF1AXbcQwgtDi+krwydwUOlBX93aAVlGSme9oezk7XddjjWYh/ohivF1sfMuHWjbQk6DEr
- xiPuQt+gu6V9fHj/yIKC1bLOqW6Uak7N3nNauBe9S8SJRszl2DDz98Ct5oXSvfgUbIbbXu/2tr0
- zjWARqZaYvOH1rVuL3cTWquMKMHibz0B8CUsLdBXeC7k4dUxlahFO5UZhSTJTCoCi56mtC7Rt9B
- znOseXlRJRMSOvR0s7AqZWXxZ5cx1Ds+H5d5ak4Q9Y+ibXePaDzb7wIusV5HbZVG9QAv2+lJEeZ
- x2ay0miihvLU3fA==
-X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
- fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43NTQrCMBCG4atI1kYmk/4YV95DXKTJRAO2KUktS
+ undjS4UEYrL94N5ZmKJoqfEdquJRRp98qHLUaxXzJx1dyLubW6GgBVsheQ9xRR4q2VpBb/2aYi
+ kW26HxJVylbCEBoRh+b6P5PztZR+Ouc8+DSHeX69G8Vz/UUfBgTcNytrZ2kiD+yaE4eK7jQkte
+ 7ojfiwFxZKF2ZJgCMtSFyDcryXflkBQS5bMFmmpXY3GbUF9W/M8PwBJfe3dXAEAAA==
+X-Change-ID: 20260813-perso-ma35d1-upstream-dts-99f61de2c01c
+To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
+ Andrew Jeffery <andrew@codeconstruct.com.au>, 
+ Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
+ Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
+ Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org, 
+ openbmc@lists.ozlabs.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
 
-Capturing compressed frames from the CSI nodes (i.e. not via FE) does
-not work, and the frames are received uncompressed.
+I am in possession of an MA35D1 NuMaker board. The SPI controller has
+been contributed, but:
+1- it lacks a DT description
+2- it does not work with current clock driver
+   [fixed]
+3- it can be improved
+   [done]
 
-The issue is in csi2_set_compression(), where the driver writes to the
-register with the aid of set_field(), but has the value and mask
-parameters swapped.
+This series is addressing #1.
 
-Pass the arguments in the right order.
-
-Fixes: 6edb685abb2a ("media: raspberrypi: Add support for RP1-CFE")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
- drivers/media/platform/raspberrypi/rp1-cfe/csi2.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes in v4:
+- Patches 1-3 applied, just resending 4 and 5 reorder with respect to
+  each other in order to make sure the series is bisectable. 
+- Link to v3: https://lore.kernel.org/r/20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com
 
-diff --git a/drivers/media/platform/raspberrypi/rp1-cfe/csi2.c b/drivers/media/platform/raspberrypi/rp1-cfe/csi2.c
-index 66d0dde6d840..9138a5769fb9 100644
---- a/drivers/media/platform/raspberrypi/rp1-cfe/csi2.c
-+++ b/drivers/media/platform/raspberrypi/rp1-cfe/csi2.c
-@@ -304,9 +304,9 @@ void csi2_set_compression(struct csi2_device *csi2, unsigned int channel,
- {
- 	u32 compression = 0;
- 
--	set_field(&compression, CSI2_CH_COMP_CTRL_OFFSET_MASK, offset);
--	set_field(&compression, CSI2_CH_COMP_CTRL_SHIFT_MASK, shift);
--	set_field(&compression, CSI2_CH_COMP_CTRL_MODE_MASK, mode);
-+	set_field(&compression, offset, CSI2_CH_COMP_CTRL_OFFSET_MASK);
-+	set_field(&compression, shift, CSI2_CH_COMP_CTRL_SHIFT_MASK);
-+	set_field(&compression, mode, CSI2_CH_COMP_CTRL_MODE_MASK);
- 	csi2_reg_write(csi2, CSI2_CH_COMP_CTRL(channel), compression);
- }
- 
+Changes in v3:
+- No change, just resending the DT bits alone since the clock bits have
+  been applied.
+- Link to v2: https://lore.kernel.org/r/20260904-perso-ma35d1-upstream-dts-v2-0-30ce255a401f@bootlin.com
+
+Changes in v2:
+- Edit the binding file to mention the new compatible.
+- Add a model and a compatible for that board.
+- Link to v1: https://lore.kernel.org/r/20260813-perso-ma35d1-upstream-dts-v1-0-bb237fd7c3c2@bootlin.com
 
 ---
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261210-rpi-cfe-fix-comp-5ea40ad362c3
+Miquel Raynal (2):
+      arm64: dts: nuvoton: ma35d1: Add LXT crystal and clock-names
+      arm64: dts: nuvoton: ma35d1: Drop HXT clock output name
+
+ arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts | 7 ++++++-
+ arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts | 7 ++++++-
+ arch/arm64/boot/dts/nuvoton/ma35d1.dtsi         | 3 ++-
+ 3 files changed, 14 insertions(+), 3 deletions(-)
+---
+base-commit: ec9dd9dd026d4992840854beb9ca39f45266722e
+change-id: 20260813-perso-ma35d1-upstream-dts-99f61de2c01c
 
 Best regards,
---  
-Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+-- 
+Miquel Raynal <miquel.raynal@bootlin.com>
 
