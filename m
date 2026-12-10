@@ -1,55 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917385;
-	b=ZvDWTuoQ81G5k5REM2ZE8NS8fyQbt7jk4GRalhnUh7kcc4otcNEmB/GtXNOGUc8wBMli
-	 qzmnbY/zTmyLHnbwm542dLJRud4OtlyDQfjsH3OKn+/6DmotqGZdZe1E+RujoGd97XfDk
-	 0zmJmBy6LU2Hik35qoUwJgLlH+V6YI8s/RCYE0R2xCJOeRMlPf1MZfWTAm7UW79hsg31O
-	 YCGK6Yyem1G5iAtBPouyrmKEOsTjBkxr1YoLj4iiZf51YoQjQVknlHMRS7lBci299XNv4
-	 CHQ7F7hG7WEvK2C/3fd9xYrQExxQ3541uo+K4t8SyxtIeXd2lIJky/lFy5PHmQKkNmQ==
+	t=1796917388;
+	b=CKJjymHI5sxtbFXqibQwFEpNjzS9ZXpTdp0sJ2M9Vh3PAsOdfvglPivX1+uSLRNLmaJl
+	 tonI+LojZUCsOp9thgddLJLvDSAZQaXoehiRjhfOMQcQie/cbYZiDAR8YXZe80VddlvxO
+	 XSkRR/hRKnJMCMnQ+2pIMpwy54W2DStsjZoGgs4fYvfmVEk4UpQ03mMSk1bdrvz0WyAtS
+	 ppcg7GUF7yFqwwx7RgHg2OuoAJoV1103e0zlFJnitD6sX0JJAzd++TCvGt8FUmUqjmYvc
+	 PrsEfgCHMzDTGS5GDhxWo2so7FrxgUXkVuin2+FO/UJUowrg7U8064bFkcVDiilHxQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917385;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CoYE0tVxIB2LvroHfeUE7EoU//sD2DQ8l+tIk8xqJt8=;
-	b=48NiFeft4N1GqrFk11iekXXtsdnql8d4ZwzDhI3ppY+UR8TZ//AgeaXDzMiHQ3geR/2y
-	 bzou7LueGhpaj0vCZ5ypS5rSg0s4xaOMFkvstQT5/p2cmZ2L2KE3W9ultiKrvVQO8nve2
-	 EF4rhwid4w0bxtwU7QjTGyGl5A4L62lkdRQr86YpKpFv7hkxQv9F5c2PVZwDYFmLaB4yE
-	 h+adtaZFsB3v0VnJwzOCXqfVLwbDxKmtvgRrNhp2XG7Z75nVqci9oApRt78AqbtrPNexG
-	 U4R5uqU4vNR8FiMWu2SFXBeMKDjR62JzmXBPY15arcZrX0S6jaCQDSI8s+61Jy49VSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917388;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=nj3YMbMrVxQl/jMQRJnvk6tCCZE0gbs6+Y0XavCVhqU=;
+	b=mZo9e9rFXXK9L+UhnDp0+ZEdiCN8pKQc0TTgJIB8qE1ZHltGgSJfOops48Cn1K4mEzIJ
+	 QmeOdd0363u0TT6G6wlzVXznr3fs7KXCBzVsiwRKmrXEaU+OCSWxJZ2vBQWQAMrgkWq91
+	 bSHLB2K89VVVoUale8v2n8CpclLQDlJcbqTpkhS+UBY7jN4RhtsxcK2wEaSZvrC7HfMzq
+	 HTAQND3r9QiVNttv32i5qI8hviNqhqr4ytW7zYs1x/nRA+IA7CkvgTQxk0TRtB27x32qr
+	 SxJPB0CBYEtvYT1/FG2puCY7TcAQOJmxDZo7ZvuLcbnYs1SxGzkCz8nUO3MgMz1wwlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=b190GS4Z;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="nyzAV/tz";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E4D7606A31A;
-	Thu, 10 Dec 2026 15:43:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E4D7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D14A606A325;
+	Thu, 10 Dec 2026 15:43:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=b190GS4Z
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=CoYE0tVxIB2LvroHfeUE7EoU//sD2DQ8l+tIk8xqJt8=; t=1796917385; x=2112277385; 
-	b=b190GS4ZOS4zkCf2xOXgdtqGYqjK/BHcVBF58BrlgUvwYEMjPksGwGO0Uhk2BAyzwxV+6d/yF9U
-	zV7nhnPj61sU2PunNK/8utBvq51TRsBxI+vifbkjLJ+lbl6rnJ/UYF3HEDHhxzcqSe0l2XH+F7A5U
-	+hR8866z5etNV6gZb1+CJMqulKrPSyr615KaWq1hGZWH9ZQn5RcOot9iN5iHwIsbEJKLxvPgrmmJD
-	4HIN+f1eiTMvRhheVOa6KwoZMXj067eF3Btb6Mf/4L/Zv8gdBeq9d6ttsSJfqwxJloeFfccEqpkNj
-	nB1wME+ZXUTZgZRr8IPNXDGmwPj6eerzx+6w==;
-Received: from [81.79.79.1] (helo=[192.168.0.116])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
-	(envelope-from <tvrtko.ursulin@igalia.com>)
-	id 1xbgIQ-00000004Tgw-13ar;
-	Thu, 10 Dec 2026 16:43:02 +0100
-Message-ID: <0420c48b-ae45-497e-96d0-7f51b004559e@igalia.com>
-Date: Thu, 10 Dec 2026 15:43:01 +0000
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nyzAV/tz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFEFF1F0092B;
+	Thu, 10 Dec 2026 15:43:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796917388;
+	bh=nj3YMbMrVxQl/jMQRJnvk6tCCZE0gbs6+Y0XavCVhqU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=nyzAV/tzYCcj+LZZPKLEan9m4iMMAUZmTWL4YqN5T8eXEyhVWnJxuLW/WTjubXgu0
+	 aZyINkQbQ4jt4rBjlBMQ122jX/OKVjfnThGsj4OHD/qdWJDC3n/6SwCTL6J0buLBuK
+	 cD5VobQnqsNFpzHhZxMpa/YryBbaAMEpJu7Wnjio=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 212/443] net: stmmac: drop multi-buffer frames in XDP mode
+Date: Thu, 10 Dec 2026 14:36:55 +0100
+Message-ID: <20261210134025.777610672@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,80 +63,151 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/msm: Check drm_sched_entity_init() return value
-To: rob.clark@oss.qualcomm.com
-Cc: dri-devel@lists.freedesktop.org, kernel-dev@igalia.com,
- Dmitry Baryshkov <lumag@kernel.org>, linux-arm-msm@vger.kernel.org,
- freedreno@lists.freedesktop.org, stable@vger.kernel.org
-References: <20261203143807.7404-1-tvrtko.ursulin@igalia.com>
- <c7791206-5bc0-469d-802f-377c4721be8b@igalia.com>
- <CACSVV02YGRzEEnvz7Njp8gp8cAeCVHS+hLWUs9cnFXbK9TkvHw@mail.gmail.com>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-In-Reply-To: <CACSVV02YGRzEEnvz7Njp8gp8cAeCVHS+hLWUs9cnFXbK9TkvHw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-On 09/12/2026 14:04, Rob Clark wrote:
-> On Wed, Dec 9, 2026 at 1:34 AM Tvrtko Ursulin <tvrtko.ursulin@igalia.com> wrote:
->>
->>
->> Gentle reminder if anyone on the msm side would be able to give this fix
->> a smoke test and r-b.
->>
->> Thanks,
->>
->> Tvrtko
->>
->> On 03/12/2026 14:38, Tvrtko Ursulin wrote:
->>> Check drm_sched_entity_init() return value since ever since commit
->>> fd177135f0e6 ("drm/sched: Account entity GPU time")
->>> drm_sched_entity_init() can fail with -ENOMEM regardless of the sanity of
->>> the input parameters.
->>>
->>> Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
->>> Fixes: fd177135f0e6 ("drm/sched: Account entity GPU time")
->>> Cc: Rob Clark <robin.clark@oss.qualcomm.com>
->>> Cc: Dmitry Baryshkov <lumag@kernel.org>
->>> Cc: linux-arm-msm@vger.kernel.org
->>> Cc: freedreno@lists.freedesktop.org
->>> Cc: <stable@vger.kernel.org> # v7.2+
-> 
-> Reviewed-by: Rob Clark <rob.clark@oss.qualcomm.com>
+------------------
 
-Thanks a lot, pushed to drm-misc-fixes!
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
-Regards,
+[ Upstream commit 52ffd771e0029c5ad0504b1b4a8b7f932b65eea3 ]
 
-Tvrtko
+stmmac_rx() runs the XDP program once per descriptor buffer and uses
+skb == NULL as the only marker for the start of a frame. A frame larger
+than one buffer is split by the hardware across several descriptors;
+GMAC4 enables jumbo frames unconditionally (GMAC_CONFIG_JE in
+GMAC_CORE_INIT), so an on-link peer can deliver such a frame even when
+the interface MTU is left at 1500.
 
->>> ---
->>> Compile tested only.
->>> ---
->>>    drivers/gpu/drm/msm/msm_submitqueue.c | 9 +++++++--
->>>    1 file changed, 7 insertions(+), 2 deletions(-)
->>>
->>> diff --git a/drivers/gpu/drm/msm/msm_submitqueue.c b/drivers/gpu/drm/msm/msm_submitqueue.c
->>> index 8d550d281704..16852cf0c081 100644
->>> --- a/drivers/gpu/drm/msm/msm_submitqueue.c
->>> +++ b/drivers/gpu/drm/msm/msm_submitqueue.c
->>> @@ -227,8 +227,13 @@ int msm_submitqueue_create(struct drm_device *drm, struct msm_context *ctx,
->>>
->>>                queue->entity = &queue->_vm_bind_entity[0];
->>>
->>> -             drm_sched_entity_init(queue->entity, DRM_SCHED_PRIORITY_KERNEL,
->>> -                                   &sched, 1, NULL);
->>> +             ret = drm_sched_entity_init(queue->entity,
->>> +                                         DRM_SCHED_PRIORITY_KERNEL,
->>> +                                         &sched, 1, NULL);
->>> +             if (ret) {
->>> +                     kfree(queue);
->>> +                     return ret;
->>> +             }
->>>        } else {
->>>                queue->ring_nr = ring_nr;
->>>
->>
+When an XDP verdict ends a non-last descriptor, skb is cleared and the
+next descriptor of the same hardware frame is parsed as a new frame.
+For XDP_CONSUMED this happens via read_again with len preserved, so
+stmmac_rx_buf1_len() then returns min(dma_buf_sz, plen - len) for the
+last descriptor, which can be as small as 0-3 bytes. buf1_len -=
+ETH_FCS_LEN underflows and xdp_prepare_buff() puts data_end far past
+data; on XDP_PASS this produces an skb whose length is close to 4G that
+reaches the network stack (skb->tail and skb->len are 32-bit and wrap
+below skb->end, so skb_over_panic() does not fire). A 4+ byte tail is
+instead offered to the XDP program and delivered as a standalone
+mid-payload Ethernet frame on XDP_PASS. XDP_TX/XDP_REDIRECT instead
+falls through to the next iteration, resetting the running length, so
+the tail is re-parsed as a full-size new frame.
+
+The same fault exists when a single descriptor uses its second buffer:
+buffer2 is now handed to the hardware for non-SPH frames on GMAC4/XGMAC,
+so a frame up to 2 * dma_buf_sz can land on a single descriptor while the
+XDP program still only sees the first buffer. XDP_TX then transmits a
+truncated frame, and XDP_PASS appends the second buffer only after the
+program has already run over the first one.
+
+XDP does not support scatter-gather frames until the multi-buffer
+rework, so drop the whole frame instead. When a non-last descriptor is
+seen while an XDP program is attached, mark the frame as errored and
+drain the remaining descriptors, including the last. A descriptor that
+uses its second buffer is dropped directly before the program runs as
+well; in XDP mode it is necessarily the last descriptor of the frame,
+so it does not need the error marker. Removing the re-parse lets both
+XDP verdict branches simply complete the packet via next.
+
+The buffers consumed by the discard path are no longer returned to the
+page pool, and the new SG and second-buffer drops do not return them
+either. They stay in rx_q->buf_pool[] and stmmac_rx_refill() reuses them
+in place, allocating only when a slot is empty. This is safe because the
+drop checks run before the buffer is synced for CPU access or
+prefetched. The discard-path change and the in-place reuse apply with or
+without an XDP program attached.
+
+The !error guard on the discard check also changes the accounting for
+errored multi-descriptor frames on dwmac100/dwmac1000: rx_errors is
+incremented once per frame instead of once per descriptor. This too is
+independent of XDP mode.
+
+Note: the subsequent "net: stmmac: rework stmmac_rx to support XDP rx
+multi-buff" accumulates the whole frame into a single xdp_buff and
+supersedes this patch; the fix is kept so the net portion of the series
+stands on its own.
+
+Fixes: 5fabb01207a2 ("net: stmmac: Add initial XDP support")
+Fixes: 88095728511e ("net: stmmac: fix rx Scatter-Gather support")
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261027-stmmac-xdp-fixes-v2-3-10eae8a093a8@oss.qualcomm.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c | 35 ++++++++++---------
+ 1 file changed, 19 insertions(+), 16 deletions(-)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 3287a288c4929..318fe1b5447ae 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -5394,18 +5394,23 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 							   status);
+ 		}
+ 
+-		if (unlikely(status & discard_frame)) {
+-			page_pool_put_page(rx_q->page_pool, buf->page, 0, true);
+-			buf->page = NULL;
++		if (unlikely(!error && (status & discard_frame))) {
+ 			error = 1;
+ 			if (!priv->hwts_rx_en)
+ 				rx_errors++;
+ 		}
+ 
+-		if (unlikely(error && (status & rx_not_ls)))
+-			goto read_again;
++		/* We do not support SG in XDP mode */
++		if (unlikely(!error && (status & rx_not_ls) &&
++			     stmmac_xdp_is_enabled(priv))) {
++			rx_dropped++;
++			error = 1;
++		}
+ 
+ 		if (unlikely(error)) {
++			if (status & rx_not_ls)
++				goto read_again;
++
+ 			dev_kfree_skb(skb);
+ 			goto next;
+ 		}
+@@ -5421,6 +5426,14 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 		buf2_len = stmmac_rx_buf2_len(priv, p, status, len);
+ 		len += buf2_len;
+ 
++		/* Drop the packet if it is split over buf1 and buf2 on a
++		 * single descriptor if the interface is running in XDP mode.
++		 */
++		if (unlikely(stmmac_xdp_is_enabled(priv) && buf2_len)) {
++			rx_dropped++;
++			goto next;
++		}
++
+ 		/* ACS is disabled; strip manually. */
+ 		if (likely(!(status & rx_not_ls))) {
+ 			if (buf2_len) {
+@@ -5462,17 +5475,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 							   sync_len, true);
+ 					buf->page = NULL;
+ 					rx_dropped++;
+-
+-					/* Clear skb as it was set as
+-					 * status by XDP program.
+-					 */
+-					skb = NULL;
+-
+-					if (unlikely((status & rx_not_ls)))
+-						goto read_again;
+-
+-					count++;
+-					continue;
++					goto next;
+ 				} else if (xdp_res & (STMMAC_XDP_TX |
+ 						      STMMAC_XDP_REDIRECT)) {
+ 					xdp_status |= xdp_res;
+-- 
+2.53.0
+
+
 
