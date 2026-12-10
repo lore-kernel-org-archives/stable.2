@@ -1,57 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916552;
-	b=ZWtXWsLYhn1k5nt2emYugBDIUrnag3mi9pMp/oQzADg0X1qi5jr+rfEmCiTwpA+OKUAE
-	 kf4luPUjw1lYS2fyjbXbCAnDAFVMRliDjh8aNS7vdY/rLbeA5+RsPwyn2dqwjVl34/tUz
-	 z5h5qGOLKaZQhZSsPTeF47X7tnbq+xnTNJOBiVeiCF+nb3ma9ig4V7WORCNSTPmoDKazy
-	 6c1sLRxMtCZLWl0FIiSpz6IDP6fr7r1NRb5fqBGZfWqFMiRMn02rYxTytL9pe72grQq89
-	 3xq9bpTofhRzBilryCZsI6Z8iRaGSGmJEcAV7La7WzvV/a0tWYLiB506mvi3slYy1mg==
+	t=1796916554;
+	b=nf6LsdB4eDkzuztX8wHzOI314slGef8MIP3n60YhkQWjbbkibZb2tYFBiLaqR9Bk0pRl
+	 wYMZR78cA3awqXBuiPzvD74jskXhGpPvyv92QijHCe5uBNv5KuImbCciKAAOyM5bObBIG
+	 VRussNrQAb4cPk0Xi0NbeeM/kKxYO4vn1TqtUbZ13/VJsr73KlWiLX9gRgVesMrO/V8fw
+	 /mB3LATbUCR2EcUS1/wnTnmsFc/xy0GOksTreqFLnamW/N9sUgUmyOhLQmXsbEEmhPLx/
+	 Drp+nSLspwvVMSOpYPyejvyOLQHV1NXRFKG+PENAe2WKkgNpUkDYpXl7smcZEuPiASg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916554;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mEqkxej/AigAbrdsSd4KSVfaCZhzYiUYFzqHHf6xcLM=;
-	b=OaKoPGDcWMdJDDlMulL4laidhxry/CUNe/nO8ICsdzPKa6eVb0ch5MuFeEd+dHhROzkj
-	 u+nfZNMJi2wnV6HiW42lQkLacPqu8lxm7ZMaj7rAtzsFzjtR0LxhCSwDTGklRtmaV3BMJ
-	 53hOVZmsOjoUXzuCfEmtr32mIG70ukZHew64SZ8YjZJF321E+DrzA+nnpDi6bCkBTlStf
-	 OFPbhxNW8uYuwAflqS/pmDQWeyZdVCU5x1p1KgVTS0w/iJQyoGbbn8otvYLasspPirJ17
-	 b/9SrsMHn7y0Ad2Dp10PqPRE+i4PI3sgW/ReiGmUq4eA/I08HItOS2xesavZ44tsmgQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=PWYS4uRINawudnuiKkYB0wXxdPwGLB923x+cl/tAg0E=;
+	b=i5F1maaDgMREoT5sYQFHyBUPPsRIHoFRNWBVhpNzc7IalgVVmWj8/fKinzdPYYUTG6bl
+	 Ph1svK5ya98XhObZRoNbdyFJro3dt3hlbU8KaFpay//GOjsC9G1YrH7vEvdf/I8uXo3iG
+	 Y6M/NgJtv2AFaKx3Yr3XIfKk8G+LwmVACxr6G2W2f2rlZlbHk9tl4mCWHJhDzaYK4g1Fs
+	 Pajbp/QupIKUg0aK5FKiIOk9AUWeiMrX4PkWpPefJkXBZ28l+EvOicl365MTul8yIr0zL
+	 +ToZz1n65MOhGZuc0XC+tD84UAVB6dHVITy2SJoAhzvo1LJy7QSzcMXIkigQQdyb0hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="E/9pxfU9";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVHZdPPw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D66E606A327;
-	Thu, 10 Dec 2026 15:29:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A803606A31D;
+	Thu, 10 Dec 2026 15:29:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E/9pxfU9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BB481F00A04;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVHZdPPw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CEB71F00936;
 	Thu, 10 Dec 2026 15:29:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916552;
-	bh=mEqkxej/AigAbrdsSd4KSVfaCZhzYiUYFzqHHf6xcLM=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916554;
+	bh=PWYS4uRINawudnuiKkYB0wXxdPwGLB923x+cl/tAg0E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E/9pxfU9EaIAzp7G5UtRtuM57d7iYs7IAb1GYFqGJMQF5mB72pIuFJeFgxLsfP1xf
-	 ieT82iGVqtd2IMpq2+RbI5DLXfZ0IwlVIWpGE2/lABVHNMT7RRrSEJZ4XJ09g15ndv
-	 x4/VHcU9wF0s0uE8RvJBbFfaePFKiwaRNpSCT/vA=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Andrey Misiurov <andrey.misyrov@gmail.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 416/502] Input: elan_i2c - release firmware on the too-small error path
-Date: Thu, 10 Dec 2026 14:39:24 +0100
-Message-ID: <20261210134034.210063272@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
-References: <20261210134023.102649807@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=OVHZdPPwLHPL4hAlKgmtj1lifon33J1i1ZWQn9Hq3FG324Tf+Hn9hWXRwRAIm7ii2
+	 P052ZliOZeFkdTyvWwGhEEMvdnjmkGjDqC9STrBdaBruNeWNGHeUufm9n3Kbb7OCw0
+	 EPQgt4zFqAGOOB9df4vVxpvyQG39QL0/4EYnlsUiFqmwnpZpZM2eucEA9md7kzUWIU
+	 y1UodjU5mLc67RPzyUzyL/hViQSAwqTfwHl2616AsSpfdxfOV0o2agNEfXXLTTB2cP
+	 lXI+8AGy844Pd2DeNAyLbFP0r3Y2uai7ydePeqZFzH4jhieROkGlflGxThf1Pvi3mA
+	 1ReoXNHGT/tVg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Elliot Tester <elliotctester@gmail.com>,
+	Marko Friedemann <mfr@bmx-chemnitz.de>,
+	Oliver Schwartz <Oliver.Schwartz@gmx.de>,
+	Steven Toth <steve@toth.demon.co.uk>,
+	Franz Lehner <franz@caos.at>,
+	Ivan Hawkes <blackhawk@ivanhawkes.com>,
+	Dominic Cerquetti <binary1230@yahoo.com>,
+	Adam Buchbinder <adam.buchbinder@gmail.com>,
+	Jan Kratochvil <honza@jikos.cz>,
+	Christoph Fritz <chf.fritz@googlemail.com>,
+	"Pierre-Loup A. Griffais" <pgriffais@valvesoftware.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Pavel Rojtberg <rojtberg@gmail.com>,
+	linux-input@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/5] Input: xpad - flush presence work on xpad360w_start_input() failure
+Date: Thu, 10 Dec 2026 15:28:29 +0000
+Message-ID: <20261210152859.2691009-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210152859.2691009-1-lee@kernel.org>
+References: <20261210152859.2691009-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,59 +75,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+xpad360w_start_input() submits xpad->irq_in before sending the presence
+inquiry.  If an incoming packet updates xpad->pad_present and schedules
+xpad->work before xpad_inquiry_pad_presence() fails, the error path
+kills the URB without waiting for xpad->work, allowing
+xpad_presence_work() to run after xpad_probe() frees xpad or leaving
+any input device registered by the worker torn down improperly.
 
-------------------
+Flush xpad->work synchronously after killing xpad->irq_in on error so
+xpad->pad_present stays synchronised with xpad->input_created during
+xpad_resume() failures (matching xpad360w_stop_input()), and run
+xpad_deinit_input() and xpad_stop_output() on probe failure in case
+xpad_presence_work() created the input device.
 
-From: Andrey Misiurov <andrey.misyrov@gmail.com>
-
-The 6.6.y backport of upstream 76b0d0baa9ae, commit 48b0aa9c08a3
-("Input: elan_i2c - validate firmware size before use"), returns
--EBADF when the firmware file is too small. Upstream that is fine: fw
-is declared with __free(firmware), so it is released on every exit.
-On 6.6.y fw is a plain pointer, released only at out_release_fw, so
-each write to update_fw with a too-small firmware file leaks the
-struct firmware and its data buffer:
-
-  __kmem_cache_alloc_node+0x367/0x5e0
-  kmalloc_trace+0x36/0xa0
-  _request_firmware+0x2ad/0xa90
-  request_firmware+0x41/0x70
-  elan_sysfs_update_fw.cold+0x35/0xbf8 [elan_i2c]
-  dev_attr_store+0x42/0x90
-  sysfs_kf_write+0x114/0x180
-  kernfs_fop_write_iter+0x337/0x530
-  vfs_write+0x54e/0xbe0
-  ksys_write+0x116/0x270
-  do_syscall_64+0x88/0x160
-  entry_SYSCALL_64_after_hwframe+0x6e/0xd8
-
-Go to out_release_fw, like the other error paths after
-request_firmware().
-
-Fixes: 48b0aa9c08a3 ("Input: elan_i2c - validate firmware size before use")
-Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 09c8b00ae3e1 ("Input: xpad - handle "present" and "gone" correctly")
+Closes: https://sashiko.dev/#/bug/linux-0c0def42-a340-45bb-860d-c99ba757f43b
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/input/mouse/elan_i2c_core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/input/mouse/elan_i2c_core.c b/drivers/input/mouse/elan_i2c_core.c
-index fd0dfa9f0d891..e0c223070d8fd 100644
---- a/drivers/input/mouse/elan_i2c_core.c
-+++ b/drivers/input/mouse/elan_i2c_core.c
-@@ -664,7 +664,8 @@ static ssize_t elan_sysfs_update_fw(struct device *dev,
- 
- 	if (fw->size < data->fw_signature_address + sizeof(signature)) {
- 		dev_err(dev, "firmware file too small\n");
--		return -EBADF;
-+		error = -EBADF;
-+		goto out_release_fw;
+v1 => v2:
+ - Use flush_work() instead of cancel_work_sync() on xpad360w_start_input() failure
+ drivers/input/joystick/xpad.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
+index 86f4e756a7fc..4c17486d07dc 100644
+--- a/drivers/input/joystick/xpad.c
++++ b/drivers/input/joystick/xpad.c
+@@ -1880,6 +1880,7 @@ static int xpad360w_start_input(struct usb_xpad *xpad)
+ 	error = xpad_inquiry_pad_presence(xpad);
+ 	if (error) {
+ 		usb_kill_urb(xpad->irq_in);
++		flush_work(&xpad->work);
+ 		return error;
  	}
  
- 	/* Firmware file must match signature data */
+@@ -2210,8 +2211,11 @@ static int xpad_probe(struct usb_interface *intf, const struct usb_device_id *id
+ 		 * we're waiting for.
+ 		 */
+ 		error = xpad360w_start_input(xpad);
+-		if (error)
++		if (error) {
++			xpad_deinit_input(xpad);
++			xpad_stop_output(xpad);
+ 			goto err_deinit_output;
++		}
+ 		/*
+ 		 * Wireless controllers require RESET_RESUME to work properly
+ 		 * after suspend. Ideally this quirk should be in usb core
 -- 
-2.53.0
-
-
+2.56.1.987.g2ec0ab4260-goog
 
