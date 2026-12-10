@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896501;
-	b=IYKNHxx3te1h9sVmU4qviBhh7Wa5cLEVGmQR8fb513n6SV21V0ZS3wGIYfHLN+btUzlN
-	 pvpljFUVr8EWMiXCoWg80db85PpKKb/gs+x14TJOUzpFPlNM4qu+DN7bnB6rJNZrvg8kG
-	 bRVHzbhJNSYSEQrzzxJPqH9qf8ju8kR5iGYYTDuse8X9io7ZDKZLoz0QHU0EVFzoBrxnx
-	 GvXa68hdStu6vjS2cq3E7Wcr4jzQZopJMv4hK5Noerk5B8kj+gwFwaHLEF1fZorhkgnEw
-	 bytuBlrQ6MHnOTEzZLKJCFaMQfMLxnx5EOu3fBlO3p8di2t/g7jHfndh+QWRWtAdzZg==
+	t=1796896508;
+	b=QtEZ10XuM8Bugopwrq1QLHSfQ/QrMxJt0FSXoM4v7ZT9qNN3xw3Z/bl8LbrNKTTaRBFR
+	 kdCjjNpGnfN/0xpvm7K9sv2Ey+de2JjbkyTosFh6fQ4bWlkpEzCDP6Yyeg91ghf4m1sFI
+	 NK+iBoAFjznmA1Wi4RSjjF9fj5H3NKtniAj0bWmHfFTSweS87H6i52AH0EyxF+6N6G29K
+	 +2d7JaNoDdRgH92Ajp7iXsG+Rx32IDRuFv0vpx4ZBjUwkNkKF702B77QBgqrH3ap+VFIa
+	 E47lmtWazFQhRSOvsNwvkz+IyKumOt6w72jSO8GmGYsaGX8L2KjBAE2c5MAvN9ABgNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896508;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=irhn95mbd9Y/e+/EUdEfuuQaKwZqqi2Ugf1kyxoxm1g=;
-	b=1xRZ/nnULOSYXnF8+0LZxk0ynI2bLWOpoM4USAjdRgC+0eVnpzXl8upWbx9H6p+8B4bt
-	 tRx4sOE5vfzNQlISMRU0m3Tw/80GS72qJ0XUeRzu568YfoOmEW+Qx0dBlPTOIcL6y3EtR
-	 yiw5bK8wieVhymlmsHN75+Nhw5r3cqNMR9QmhEd92mcbMXMlnxyLULisKuuQKeiu6dg/L
-	 xIqvJHC/+PCr5TJg5vs5oUaYDQf1hIUjp8oLO9bXgAiAVCib54gswe5IOOtGqqSOtZL+7
-	 BC/OZJ8WLL4KFQVBa7E0ICelHBtGLsgHF05VDjxgHQQu23P/+v38ZtLyJKDUHA2iRaQ==
+	bh=rEmkU7LWt1TDooge5AXB1FMPxQDnKp3a2oWVpayUCTQ=;
+	b=lKfWvSh8ctzZxBGDod/xPNytdcaVaDLSODzch5YhS0t1d5HB+IMt+8gg2BqIAO2HdtTq
+	 jDykdnEUDrlAIxdGayijKnlrZqPY405zO7/A/cI2X7oHRFEFpbXg0pzYjYp9/AEJgOQ0g
+	 TKOr0nEFF7L00QAkvM94DZ3RpJtJfLdN+hC66EAsfSUOWSecG0/p5zYS+FodyFyHoV5dB
+	 ZR/lGDzGDsIeOShn317XWagyc40ZiFHHqVyk8hmFVPpcLxOcDXSNcw1TpdPbERM9alLzK
+	 O+ld9VEmgEwqK6g7TPXNLvSIXz4qhCUPXdCGtvhNwd8JuAcXBpgx59Eg6q41uCoj29Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vXH+icXc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r50OpUVh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46CFB606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:55:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD1C5606A31D
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:55:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vXH+icXc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4560B1F00A13;
-	Thu, 10 Dec 2026 09:55:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r50OpUVh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F07F31F0092B;
+	Thu, 10 Dec 2026 09:55:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796896500;
-	bh=irhn95mbd9Y/e+/EUdEfuuQaKwZqqi2Ugf1kyxoxm1g=;
+	s=korg; t=1796896508;
+	bh=rEmkU7LWt1TDooge5AXB1FMPxQDnKp3a2oWVpayUCTQ=;
 	h=Subject:To:Cc:From:Date;
-	b=vXH+icXcErKdnHDCkqUHsngYGxrQ6JEIKTrChH3QUarkIErVC+b98rt/qv+oXt3FC
-	 lIof/GeJIWCEBkGPm8aI0t79uzm/tbTwaCLd8Fvfg7Zdy+4fh6qP8CcrXkcIeUH+AF
-	 po/ROcLYrvCgo5owlyfAkFrIeVTWZSiEiggM2Efs=
-Subject: FAILED: patch "[PATCH] xfrm: fix selector matching for IPv6 atomic fragments" failed to apply to 6.1-stable tree
-To: Jeremy.Jean@oss.cyber.gouv.fr,steffen.klassert@secunet.com
+	b=r50OpUVheFtb4KwZw4rT2s5t6WvjM5Z1N1QHtkGuaSgGS/IthU/iKnkKTxsB45e/W
+	 EOxXRQ0jinXAJr+psSYktjjBdm5vty2wtGcKJ7p8rr1BAnUWmAf+/U0CF8U79R9NAL
+	 bUIZZUg6e9MYOq8IdLWnV3gIjtMJLUwqpHYqHF0w=
+Subject: FAILED: patch "[PATCH] xfrm: espintcp: select receive path by skb protocol" failed to apply to 6.18-stable tree
+To: zihanx@nebusec.ai,steffen.klassert@secunet.com,vega@nebusec.ai
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 10:54:50 +0100
-Message-ID: <2026121050-matron-pandemic-cc3c@gregkh>
+Date: Thu, 10 Dec 2026 10:55:05 +0100
+Message-ID: <2026121005-remover-enunciate-01e0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,23 +51,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x f0c21f107b22100840b176b244a54b21bdba8aa9
+git cherry-pick -x 2803867cf3defa294710088a4663b434e12b5e93
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121050-matron-pandemic-cc3c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121005-remover-enunciate-01e0@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,126 +79,35 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From f0c21f107b22100840b176b244a54b21bdba8aa9 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>
-Date: Wed, 11 Nov 2026 23:18:53 +0000
-Subject: [PATCH] xfrm: fix selector matching for IPv6 atomic fragments
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From 2803867cf3defa294710088a4663b434e12b5e93 Mon Sep 17 00:00:00 2001
+From: Zihan Xi <zihanx@nebusec.ai>
+Date: Mon, 16 Nov 2026 15:52:29 +0000
+Subject: [PATCH] xfrm: espintcp: select receive path by skb protocol
 
-IPv6 atomic fragments contain a complete packet, but XFRM leaves the
-port, ICMPv6 and GRE selector fields unset. Plaintext can then miss a
-matching policy.
+An IPv6 socket can accept an IPv4 connection through a v4-mapped
+address. Such a socket still receives IPv4 skbs, but espintcp selected
+the XFRM receive path from the socket family.
 
-Have ipv6_find_hdr() mark non-atomic Fragment headers. Restore the fields
-only when every Fragment header is atomic. Use its offset when the
-transport header is before skb->data. Read with skb_header_pointer() so
-decoding does not pull or reallocate the skb.
+Use the skb protocol when selecting the receive path so IPv4 packets are
+not passed to the IPv6 XFRM parser.
 
-Fixes: 7e3a42a12c4b ("xfrm6: handling fragment")
+Fixes: 26333c37fc28 ("xfrm: add IPv6 support for espintcp")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+Reported-by: Vega <vega@nebusec.ai>
+Signed-off-by: Zihan Xi <zihanx@nebusec.ai>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 
-diff --git a/include/net/ipv6.h b/include/net/ipv6.h
-index 3de07e738538..10785721b013 100644
---- a/include/net/ipv6.h
-+++ b/include/net/ipv6.h
-@@ -1110,6 +1110,7 @@ enum {
- 	IP6_FH_F_FRAG		= (1 << 0),
- 	IP6_FH_F_AUTH		= (1 << 1),
- 	IP6_FH_F_SKIP_RH	= (1 << 2),
-+	IP6_FH_F_NON_ATOMIC	= (1 << 3),
- };
- 
- /* find specified header and get offset to it */
-diff --git a/net/ipv6/exthdrs_core.c b/net/ipv6/exthdrs_core.c
-index 4a9748338cf4..f00c28ce2f1e 100644
---- a/net/ipv6/exthdrs_core.c
-+++ b/net/ipv6/exthdrs_core.c
-@@ -183,7 +183,8 @@ EXPORT_SYMBOL_GPL(ipv6_find_tlv);
-  * isn't NULL.
-  *
-  * if flags is not NULL and it's a fragment, then the frag flag
-- * IP6_FH_F_FRAG will be set. If it's an AH header, the
-+ * IP6_FH_F_FRAG will be set. IP6_FH_F_NON_ATOMIC will be set for a
-+ * non-atomic Fragment header. If it's an AH header, the
-  * IP6_FH_F_AUTH flag is set and target < 0, then this function will
-  * stop at the AH header. If IP6_FH_F_SKIP_RH flag was passed, then this
-  * function will skip all those routing headers, where segements_left was 0.
-@@ -191,23 +192,20 @@ EXPORT_SYMBOL_GPL(ipv6_find_tlv);
- int ipv6_find_hdr(const struct sk_buff *skb, unsigned int *offset,
- 		  int target, unsigned short *fragoff, int *flags)
- {
--	unsigned int start = skb_network_offset(skb) + sizeof(struct ipv6hdr);
--	u8 nexthdr = ipv6_hdr(skb)->nexthdr;
-+	unsigned int start = *offset ?: skb_network_offset(skb);
-+	struct ipv6hdr _ip6, *ip6;
- 	int exthdr_cnt = 0;
-+	u8 nexthdr;
- 	bool found;
- 
- 	if (fragoff)
- 		*fragoff = 0;
- 
--	if (*offset) {
--		struct ipv6hdr _ip6, *ip6;
--
--		ip6 = skb_header_pointer(skb, *offset, sizeof(_ip6), &_ip6);
--		if (!ip6 || (ip6->version != 6))
--			return -EBADMSG;
--		start = *offset + sizeof(struct ipv6hdr);
--		nexthdr = ip6->nexthdr;
--	}
-+	ip6 = skb_header_pointer(skb, start, sizeof(_ip6), &_ip6);
-+	if (!ip6 || (*offset && ip6->version != 6))
-+		return -EBADMSG;
-+	nexthdr = ip6->nexthdr;
-+	start += sizeof(struct ipv6hdr);
- 
- 	do {
- 		struct ipv6_opt_hdr _hdr, *hp;
-@@ -254,6 +252,9 @@ int ipv6_find_hdr(const struct sk_buff *skb, unsigned int *offset,
- 			if (!fp)
- 				return -EBADMSG;
- 
-+			if (flags && (*fp & htons(IP6_OFFSET | IP6_MF)))
-+				*flags |= IP6_FH_F_NON_ATOMIC;
-+
- 			_frag_off = ntohs(*fp) & ~0x7;
- 			if (_frag_off) {
- 				if (target < 0 &&
-diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
-index 6baff3f797f8..d2e938d4db9a 100644
---- a/net/xfrm/xfrm_policy.c
-+++ b/net/xfrm/xfrm_policy.c
-@@ -3530,9 +3530,26 @@ int __xfrm_decode_session(struct net *net, struct sk_buff *skb, struct flowi *fl
- 		decode_session4(&flkeys, fl, reverse);
- 		break;
+diff --git a/net/xfrm/espintcp.c b/net/xfrm/espintcp.c
+index 3e23900d6446..8412dc8eeed7 100644
+--- a/net/xfrm/espintcp.c
++++ b/net/xfrm/espintcp.c
+@@ -48,7 +48,7 @@ static void handle_esp(struct sk_buff *skb, struct sock *sk)
+ 	}
+ 	local_bh_disable();
  #if IS_ENABLED(CONFIG_IPV6)
--	case AF_INET6:
-+	case AF_INET6: {
-+		unsigned int offset = 0;
-+		int thoff = flkeys.control.thoff;
-+		int fh_flags = 0;
-+
-+		if ((flkeys.control.flags & FLOW_DIS_IS_FRAGMENT) &&
-+		    ipv6_find_hdr(skb, &offset, -1, NULL, &fh_flags) >= 0 &&
-+		    (fh_flags & IP6_FH_F_FRAG) &&
-+		    !(fh_flags & IP6_FH_F_NON_ATOMIC)) {
-+			if (offset > U16_MAX)
-+				thoff = (int)offset;
-+			flkeys.control.flags &= ~FLOW_DIS_IS_FRAGMENT;
-+			flkeys.ports.ports = skb_flow_get_ports(skb,
-+								thoff,
-+								flkeys.basic.ip_proto,
-+								NULL, 0);
-+		}
- 		decode_session6(&flkeys, fl, reverse);
- 		break;
-+	}
+-	if (sk->sk_family == AF_INET6)
++	if (skb->protocol == htons(ETH_P_IPV6))
+ 		xfrm6_rcv_encap(skb, IPPROTO_ESP, 0, TCP_ENCAP_ESPINTCP);
+ 	else
  #endif
- 	default:
- 		return -EAFNOSUPPORT;
 
