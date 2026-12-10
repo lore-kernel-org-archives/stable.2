@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921722;
-	b=dVcubv8KK3pvUKKn+gTaSEd9iMcsxqOrttictGV+zm/j5mhvxwH9uyMfQxyoNsGhiKuw
-	 W+dY+ngX4jmVw9e9xO13h3AAtk8VMYBxd53BEj7HZWAi9B27LR/VgnF6QqYdFppj0b1Za
-	 vBhOnCUJa84UtPK7jl6DaLnG9UdXr+NMWs5++yxHuO6X2uZpJ11IOejMTgqpAUl1YGvcA
-	 SpLXA26C5XwkkMp23f+xq6bUOPTE5FbjX31r16mjHJWLKc0nuqEOINuEDyEwNlovc502+
-	 tyzrNchqv4uLwBstOCuI4e99ArF+r8BKrOMKTvmwAlDQRLnehxtiqJghBPg8zDXaWFw==
+	t=1796921767;
+	b=NEQLrio2lVuNR+kybBGhK5b0n3a2PIEqDLfA4rikZm9r4Q0VVfA878klfeT+3SsSknIx
+	 j543ZXO1z5NLxj7cxHeaBTpl+sjDICd2smnqD+3s40IVWm/8HKsm5BK+1Di0fQ4oeRgAR
+	 isyBQPn1uuK42ja4TvfVar7ZHxbzbue9G0PjO6DbClqzfx2F4DbbwHEQ5RO9WhscEk/TW
+	 JUWE65wGx4e0sXRhN40YKEGDhoYhrFM3cJl7EO1iPm7nuWPqMt9qjRKiz/980v6UQvw9X
+	 dv5ngXhxhWuFpr/IIrn4kX2gyhIUUA6lwoE8CwH1OMiA6cQbM3TzDQqvBVNRdzvyzOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921767;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=IK202/ukQV0j9qKDKwlAoHRuDrusHBAx3lTvdgK3RKY=;
-	b=qFNrGfCXkqWehxmampOlPZDI8GRzLWdZ0rupwunuCQVu/9kNJaB0/mU6whShbulrnfoO
-	 V0IOwwYgAUkfcuGf1LiwtsS99FRev90yLNm6xkT8QJ3oMrxEI4IDMDH29YpqC8YIGkotk
-	 dnpzfZoznhESU8/fpcyZs3e0jCS9lOxsq7fR918XqtucZZbUO2ULqn3F0dwKw1lnuOVZH
-	 61J1tFiCfAXu0RcsKAHHLHcEPtz9YQg5N/k4HqgXR3qKUQKf39FUA/j8dvp2eGgvD9YzJ
-	 gE+18OIotu+pb4ORvEmKcgo+k7cptkFMs4mvr3bAJFocpWCHYdg5F+0qfvQCUKCtNhg==
+	bh=7spaBX9JemJW8DxfmlgEneYGpj2TjVmKU2+NuyfUeDI=;
+	b=dW1/Qg4qBDFC10pAQZJI2a0LUT+R+SjDeJx9l2lKEcWOa9m8KDRrIR23z7LK4FYSlS0r
+	 7awbdMYuGUoH8GOnfOd5LdfBzh20LEpqyZCJoH/qI2ee8fSA+KMJA0lYuSPZwbOSaoxpr
+	 7m7JQoIHcjXl65ZXc2FINNbxUIF0AqMwMBPQX2DDKcrnyn9nsOmm10CCY3Qd9Zxkzn/kH
+	 EYsbhDreoXgZo+jRtEis/dMB4K1oDhpXJzu/krhV22pQPnoFLLsG3yWYbiunicj4/xZbu
+	 g3JZsXdBlgmaduEh4VI3MWD4gKtyD2d2cJWVnTWEiGM6F4UwGxZngeSmKUXHPSZQrbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gH61tqdZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+Eq+Cvu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23019606A681
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:55:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F86606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:56:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gH61tqdZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E6B31F00A04;
-	Thu, 10 Dec 2026 16:55:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+Eq+Cvu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B4E1F0092B;
+	Thu, 10 Dec 2026 16:56:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796921721;
-	bh=IK202/ukQV0j9qKDKwlAoHRuDrusHBAx3lTvdgK3RKY=;
+	s=k20260515; t=1796921766;
+	bh=7spaBX9JemJW8DxfmlgEneYGpj2TjVmKU2+NuyfUeDI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gH61tqdZibIlFRAC4sny4z1+Hm3ilWlat9YzwpFbRPxYZXISxoC9WtvWkM+xwLd8p
-	 0/J+85x+w1gFqh9VukvkEMLlDBRA2M8EwrlWocobpYui2m+cU2WNsukcw5CrXulPRq
-	 nmN1oyKjYi7sDC+1UVI9FCrKXjeniBeW/8wleJzjAvwmOQl2pg0R4UirBs/2ZPZHL3
-	 b+1cwvP2LzyYr/J+/2ZSl3b0y7xZI49vRvF1Kbpnt9yMKwZu0m+/y0Avcrn3XOlK4R
-	 hzy9O4Um6ceVGc92Yui2i/9VF0z5fkDK1hLdwm49BVJkgz7yMR+NgtAqJ9U1pHloWL
-	 b+YeLPsgUzarA==
+	b=V+Eq+Cvu+qguPgk6FAnxuvbcgH8+NQppncxQtqrc5Fel9NweHizdTOzOQipHmsNmy
+	 o79DSQnalVMOJUO/z16dp6nglGaQCg1HbRGOmflU88vTXLzBoLohPdeyLepNpIDtV3
+	 Ko+dBhmrSNbj2krt1y8GUtZMXb6ojXxCyGbAkQC98gQM1Lipavlp7sVGBH3gbqoUje
+	 O3VEyF78jpHoCw+OCpXcKwr0lQy+uKAHvZk1Bi36ol0fhQ8OM+h/6CDK0m4G58BMSV
+	 jn/qm4zOAqewJHI301s7CmOKsQ7Rk/fzmlabzS5x4S3K+5oimDcBx4JTSfDpxIL1Ct
+	 pVlX4M7Kkmo1Q==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Dominik Maier <dmnk@google.com>,
-	Kalpan Jani <kalpan.jani@mpiricsoftware.com>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Breno Leitao <leitao@debian.org>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] mptcp: gate diag sequence counters on CAP_NET_ADMIN
-Date: Thu, 10 Dec 2026 11:55:20 -0500
-Message-ID: <20261210165444.3884627-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y 1/5] workqueue: rename wq->unbound_attrs to wq->attrs
+Date: Thu, 10 Dec 2026 11:56:01 -0500
+Message-ID: <20261210164655.3824750-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121002-seventh-hamlet-8547@gregkh>
-References: <2026121002-seventh-hamlet-8547@gregkh>
+In-Reply-To: <2026121020-unsnap-chowtime-35cc@gregkh>
+References: <2026121020-unsnap-chowtime-35cc@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,99 +61,221 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Dominik Maier <dmnk@google.com>
+From: Breno Leitao <leitao@debian.org>
 
-[ Upstream commit 7ed616970b652ae76d99a01b468588e491021648 ]
+[ Upstream commit 464e454e1cb4c22836fd7d1a17b3c3b11f47d989 ]
 
-In net/mptcp/diag.c, subflow_get_info() restricts MPTCP sequence-related
-subflow attributes (rel_write_seq, map_seq, map_subflow_seq, ssn_offset)
-to callers holding CAP_NET_ADMIN in the network namespace.
+The unbound prefix says which workqueues currently have the field rather
+than what it holds, and the next patch allocates it for every workqueue.
+Rename it first so that change stays a single line.
 
-However, mptcp_diag_get_info() unconditionally exports mptcpi_write_seq,
-mptcpi_snd_una, and mptcpi_rcv_nxt via INET_DIAG_INFO because
-.idiag_get_info does not receive the caller's net_admin status. Any
-unprivileged local user can therefore dump or query cross-UID MPTCP
-sockets by token via SOCK_DIAG_BY_FAMILY and read live 64-bit MPTCP Data
-Sequence Numbers.
+tools/workqueue/wq_dump.py reads the field by name, so rename it there
+too.
 
-Emit INET_DIAG_INFO from an .idiag_get_aux callback in mptcp_diag (which
-already receives net_admin from inet_sk_diag_fill(), while msk never
-sets icsk_ca_ops so netlink attribute ordering is unchanged) and zero
-mptcpi_write_seq, mptcpi_snd_una, and mptcpi_rcv_nxt when !net_admin.
-getsockopt(SOL_MPTCP, MPTCP_INFO) for the socket owner and token-based
-lookup in mptcp_diag_dump_one() remain unchanged.
+wq_sysfs_unbound_attrs[] keeps its name: it is the set of sysfs files
+that only unbound workqueues expose.
 
-This issue was discovered with an AI-assisted code review tool (ARTIST)
-and reproduced in QEMU/KVM on an unmodified v7.4-rc3 kernel without
-kernel modifications or error injection.
+No functional change.
 
-Fixes: ac3b45f60954 ("mptcp: add MPTCP socket diag interface")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dominik Maier <dmnk@google.com>
-Tested-by: Kalpan Jani <kalpan.jani@mpiricsoftware.com>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261119192159.2646113-1-dmnk@google.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Omitted the backlog_len access change because idiag_rqueue uses only sk_rmem_alloc_get(sk). ]
+Signed-off-by: Breno Leitao <leitao@debian.org>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+Stable-dep-of: 94ff2d27fafa ("workqueue: Fix drain_workqueue() missing work items chained across pwqs")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mptcp/mptcp_diag.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ kernel/workqueue.c         | 38 +++++++++++++++++++-------------------
+ tools/workqueue/wq_dump.py |  6 +++---
+ 2 files changed, 22 insertions(+), 22 deletions(-)
 
-diff --git a/net/mptcp/mptcp_diag.c b/net/mptcp/mptcp_diag.c
-index 8df1bdb647e29..8956f2d7a0b3c 100644
---- a/net/mptcp/mptcp_diag.c
-+++ b/net/mptcp/mptcp_diag.c
-@@ -201,7 +201,6 @@ static void mptcp_diag_get_info(struct sock *sk, struct inet_diag_msg *r,
- 				void *_info)
- {
- 	struct mptcp_sock *msk = mptcp_sk(sk);
--	struct mptcp_info *info = _info;
+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
+index e91474f926eeb..f24c33c5b71de 100644
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -361,7 +361,7 @@ struct workqueue_struct {
+ 	int			saved_max_active; /* WQ: saved max_active */
+ 	int			saved_min_active; /* WQ: saved min_active */
  
- 	r->idiag_rqueue = sk_rmem_alloc_get(sk);
- 	r->idiag_wqueue = sk_wmem_alloc_get(sk);
-@@ -217,19 +216,38 @@ static void mptcp_diag_get_info(struct sock *sk, struct inet_diag_msg *r,
- 			r->idiag_wqueue = READ_ONCE(lsk->sk_max_ack_backlog);
- 		}
- 	}
-+}
+-	struct workqueue_attrs	*unbound_attrs;	/* PW: only for unbound wqs */
++	struct workqueue_attrs	*attrs;	/* PW: workqueue attributes */
+ 	struct pool_workqueue __rcu *dfl_pwq;   /* PW: only for unbound wqs */
  
--	if (!info)
--		return;
-+static int mptcp_diag_get_aux(struct sock *sk, bool net_admin,
-+			      struct sk_buff *skb)
-+{
-+	struct mptcp_sock *msk = mptcp_sk(sk);
-+	struct mptcp_info *info;
-+	struct nlattr *attr;
+ #ifdef CONFIG_SYSFS
+@@ -749,7 +749,7 @@ static struct pool_workqueue *unbound_pwq(struct workqueue_struct *wq, int cpu)
+  * unbound_effective_cpumask - effective cpumask of an unbound workqueue
+  * @wq: workqueue of interest
+  *
+- * @wq->unbound_attrs->cpumask contains the cpumask requested by the user which
++ * @wq->attrs->cpumask contains the cpumask requested by the user which
+  * is masked with wq_unbound_cpumask to determine the effective cpumask. The
+  * default pwq is always mapped to the pool with the current effective cpumask.
+  */
+@@ -5008,7 +5008,7 @@ static void rcu_free_wq(struct rcu_head *rcu)
  
-+	attr = nla_reserve_64bit(skb, INET_DIAG_INFO,
-+				 sizeof(struct mptcp_info), INET_DIAG_PAD);
-+	if (!attr)
-+		return -EMSGSIZE;
-+
-+	info = nla_data(attr);
- 	mptcp_diag_fill_info(msk, info);
-+	/* Only export seq related counters to user with CAP_NET_ADMIN */
-+	if (!net_admin) {
-+		info->mptcpi_write_seq = 0;
-+		info->mptcpi_snd_una = 0;
-+		info->mptcpi_rcv_nxt = 0;
-+	}
-+	return 0;
+ 	wq_free_lockdep(wq);
+ 	free_percpu(wq->cpu_pwq);
+-	free_workqueue_attrs(wq->unbound_attrs);
++	free_workqueue_attrs(wq->attrs);
+ 	kfree(wq);
  }
  
- static const struct inet_diag_handler mptcp_diag_handler = {
- 	.dump		 = mptcp_diag_dump,
- 	.dump_one	 = mptcp_diag_dump_one,
- 	.idiag_get_info  = mptcp_diag_get_info,
-+	.idiag_get_aux	 = mptcp_diag_get_aux,
- 	.idiag_type	 = IPPROTO_MPTCP,
--	.idiag_info_size = sizeof(struct mptcp_info),
-+	.idiag_info_size = 0,
- };
+@@ -5454,7 +5454,7 @@ static void apply_wqattrs_commit(struct apply_wqattrs_ctx *ctx)
+ 	/* all pwqs have been created successfully, let's install'em */
+ 	mutex_lock(&ctx->wq->mutex);
  
- static int __init mptcp_diag_init(void)
+-	copy_workqueue_attrs(ctx->wq->unbound_attrs, ctx->attrs);
++	copy_workqueue_attrs(ctx->wq->attrs, ctx->attrs);
+ 
+ 	/* save the previous pwqs and install the new ones */
+ 	for_each_possible_cpu(cpu)
+@@ -5546,7 +5546,7 @@ static void unbound_wq_update_pwq(struct workqueue_struct *wq, int cpu)
+ 
+ 	lockdep_assert_held(&wq_pool_mutex);
+ 
+-	if (!(wq->flags & WQ_UNBOUND) || wq->unbound_attrs->ordered)
++	if (!(wq->flags & WQ_UNBOUND) || wq->attrs->ordered)
+ 		return;
+ 
+ 	/*
+@@ -5556,7 +5556,7 @@ static void unbound_wq_update_pwq(struct workqueue_struct *wq, int cpu)
+ 	 */
+ 	target_attrs = unbound_wq_update_pwq_attrs_buf;
+ 
+-	copy_workqueue_attrs(target_attrs, wq->unbound_attrs);
++	copy_workqueue_attrs(target_attrs, wq->attrs);
+ 	wqattrs_actualize_cpumask(target_attrs, wq_unbound_cpumask);
+ 
+ 	/* nothing to do if the target cpumask matches the current pwq */
+@@ -5808,8 +5808,8 @@ static struct workqueue_struct *__alloc_workqueue(const char *fmt,
+ 		return NULL;
+ 
+ 	if (flags & WQ_UNBOUND) {
+-		wq->unbound_attrs = alloc_workqueue_attrs_noprof();
+-		if (!wq->unbound_attrs)
++		wq->attrs = alloc_workqueue_attrs_noprof();
++		if (!wq->attrs)
+ 			goto err_free_wq;
+ 	}
+ 
+@@ -5887,7 +5887,7 @@ static struct workqueue_struct *__alloc_workqueue(const char *fmt,
+ 		free_node_nr_active(wq->node_nr_active);
+ 	}
+ err_free_wq:
+-	free_workqueue_attrs(wq->unbound_attrs);
++	free_workqueue_attrs(wq->attrs);
+ 	kfree(wq);
+ 	return NULL;
+ err_unlock_destroy:
+@@ -6843,7 +6843,7 @@ int workqueue_online_cpu(unsigned int cpu)
+ 
+ 	/* update pod affinity of unbound workqueues */
+ 	list_for_each_entry(wq, &workqueues, list) {
+-		struct workqueue_attrs *attrs = wq->unbound_attrs;
++		struct workqueue_attrs *attrs = wq->attrs;
+ 
+ 		if (attrs) {
+ 			const struct wq_pod_type *pt = wqattrs_pod_type(attrs);
+@@ -6879,7 +6879,7 @@ int workqueue_offline_cpu(unsigned int cpu)
+ 	cpumask_clear_cpu(cpu, wq_online_cpumask);
+ 
+ 	list_for_each_entry(wq, &workqueues, list) {
+-		struct workqueue_attrs *attrs = wq->unbound_attrs;
++		struct workqueue_attrs *attrs = wq->attrs;
+ 
+ 		if (attrs) {
+ 			const struct wq_pod_type *pt = wqattrs_pod_type(attrs);
+@@ -7059,7 +7059,7 @@ static int workqueue_apply_unbound_cpumask(const cpumask_var_t unbound_cpumask)
+ 		if (!(wq->flags & WQ_UNBOUND) || (wq->flags & __WQ_DESTROYING))
+ 			continue;
+ 
+-		ctx = apply_wqattrs_prepare(wq, wq->unbound_attrs, unbound_cpumask);
++		ctx = apply_wqattrs_prepare(wq, wq->attrs, unbound_cpumask);
+ 		if (IS_ERR(ctx)) {
+ 			ret = PTR_ERR(ctx);
+ 			break;
+@@ -7243,7 +7243,7 @@ static ssize_t wq_nice_show(struct device *dev, struct device_attribute *attr,
+ 	int written;
+ 
+ 	mutex_lock(&wq->mutex);
+-	written = scnprintf(buf, PAGE_SIZE, "%d\n", wq->unbound_attrs->nice);
++	written = scnprintf(buf, PAGE_SIZE, "%d\n", wq->attrs->nice);
+ 	mutex_unlock(&wq->mutex);
+ 
+ 	return written;
+@@ -7260,7 +7260,7 @@ static struct workqueue_attrs *wq_sysfs_prep_attrs(struct workqueue_struct *wq)
+ 	if (!attrs)
+ 		return NULL;
+ 
+-	copy_workqueue_attrs(attrs, wq->unbound_attrs);
++	copy_workqueue_attrs(attrs, wq->attrs);
+ 	return attrs;
+ }
+ 
+@@ -7297,7 +7297,7 @@ static ssize_t wq_cpumask_show(struct device *dev,
+ 
+ 	mutex_lock(&wq->mutex);
+ 	written = scnprintf(buf, PAGE_SIZE, "%*pb\n",
+-			    cpumask_pr_args(wq->unbound_attrs->cpumask));
++			    cpumask_pr_args(wq->attrs->cpumask));
+ 	mutex_unlock(&wq->mutex);
+ 	return written;
+ }
+@@ -7333,13 +7333,13 @@ static ssize_t wq_affn_scope_show(struct device *dev,
+ 	int written;
+ 
+ 	mutex_lock(&wq->mutex);
+-	if (wq->unbound_attrs->affn_scope == WQ_AFFN_DFL)
++	if (wq->attrs->affn_scope == WQ_AFFN_DFL)
+ 		written = scnprintf(buf, PAGE_SIZE, "%s (%s)\n",
+ 				    wq_affn_names[WQ_AFFN_DFL],
+ 				    wq_affn_names[wq_affn_dfl]);
+ 	else
+ 		written = scnprintf(buf, PAGE_SIZE, "%s\n",
+-				    wq_affn_names[wq->unbound_attrs->affn_scope]);
++				    wq_affn_names[wq->attrs->affn_scope]);
+ 	mutex_unlock(&wq->mutex);
+ 
+ 	return written;
+@@ -7374,7 +7374,7 @@ static ssize_t wq_affinity_strict_show(struct device *dev,
+ 	struct workqueue_struct *wq = dev_to_wq(dev);
+ 
+ 	return scnprintf(buf, PAGE_SIZE, "%d\n",
+-			 wq->unbound_attrs->affn_strict);
++			 wq->attrs->affn_strict);
+ }
+ 
+ static ssize_t wq_affinity_strict_store(struct device *dev,
+@@ -7554,7 +7554,7 @@ int workqueue_sysfs_register(struct workqueue_struct *wq)
+ 	dev_set_name(&wq_dev->dev, "%s", wq->name);
+ 
+ 	/*
+-	 * unbound_attrs are created separately.  Suppress uevent until
++	 * attrs are created separately.  Suppress uevent until
+ 	 * everything is ready.
+ 	 */
+ 	dev_set_uevent_suppress(&wq_dev->dev, true);
+diff --git a/tools/workqueue/wq_dump.py b/tools/workqueue/wq_dump.py
+index d29b918306b48..ffab7493b6019 100644
+--- a/tools/workqueue/wq_dump.py
++++ b/tools/workqueue/wq_dump.py
+@@ -85,7 +85,7 @@ def wq_type_str(wq):
+         if wq.flags & WQ_ORDERED:
+             return f'{"ordered":{wq_type_len}}'
+         else:
+-            if wq.unbound_attrs.affn_strict:
++            if wq.attrs.affn_strict:
+                 return f'{"unbound,S":{wq_type_len}}'
+             else:
+                 return f'{"unbound":{wq_type_len}}'
+@@ -204,8 +204,8 @@ for wq in list_for_each_entry('struct workqueue_struct', workqueues.address_of_(
+         continue
+ 
+     print(f'{wq.name.string_().decode():{WQ_NAME_LEN}}', end='')
+-    if wq.unbound_attrs.value_() != 0:
+-        print(f' {cpumask_str(wq.unbound_attrs.cpumask):{ucpus_len}}', end='')
++    if wq.attrs.value_() != 0:
++        print(f' {cpumask_str(wq.attrs.cpumask):{ucpus_len}}', end='')
+     else:
+         print(f' {"":{ucpus_len}}', end='')
+ 
 -- 
 2.53.0
 
