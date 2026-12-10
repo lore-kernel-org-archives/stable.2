@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892568;
-	b=aoyuR+VU8YQZQKfBIvfqb6/EY+JZGwaQyxuHo4vMqDGUHpRVgYoHkAlPCkeOWiP472Ev
-	 C7AqfLLHx8G9C+zAVIzILWcPUEsSO2NCmO3DLC19InBs207vWkHO4Qi/2G+P23XInvTqF
-	 5sG52nKGL69uQkhia24w5vPWwlw0WCAgGLXd2sMeH550KXnXDhK9AV1slfuDl72zIBc3O
-	 Gx1MJOhPeLRwlfr0+N76MqCjqwHlUAF9Scwq1BeFEKverjd/1mMeb7bRia6j1Zu2JW3OX
-	 VPxemShrUwdmnKlOBXm4scQIxLRyDxlZqT6vDNo9vOjkTtlDyaAwgy4JBUCbqL8/70g==
+	t=1796892577;
+	b=FVUf5MqFHAUf5fFL37m6eZ0vznUAlHFbD5lR/abM3L63QU8VXGtAuhHUNQmdPItOWvPY
+	 fUVUsxgV1wF8wWi96J1jlgzcuAPIu9ggXqlaI7YDo9viyOZxG9nMUWFk1h1qvN49Si4gC
+	 nCjQ5Iz1HHxjj2P+wwtzSjiqUCcsvCD4Y4NJwa6z6Xph45M1vAk1sTk8fg2oJIWjAozEm
+	 S+E/WLbxjgXSmLqRqbbX9OgvQfdJfAcVKST4NiwZhT4cWNxaPp0OkwaxjTEecDseJKRl2
+	 +P0fgyJOVEiqD6bnvdG4ZE5GK11dDNg8f8uWriDsr2eostHIAekihr6Eu8H8v8F1KJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892577;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=A2Eh3froKMvQbCOYR9kvVXSfXNteGvjxWGzTgNSrX7U=;
-	b=WSuYhehWx7xCrQpf204F86l/Ji7PCcg8kyh3y6MR5vN5+l1Rir4qpRpWzlewCSSI2DI2
-	 +t8rGjGqFBlTi9DOyW42ggT2ZBHIL2VU7M9yYlJrHJpo2Enqs8bVCzq6ym6STAKH9XbQr
-	 Gdk0VIKOmRACP616cN+vxsoWElnini3OEniPiKGT6ueY6NYt0f++jLpckT469lp9+GCwU
-	 KEkTHEHoYpJQ2p19kon9XmIINI9EgfqkzNZP+JfgLk2KlzjhWiCpvl3GL8pfKuwngKE+N
-	 7KcaWyiHKScrnKKDO5e/9N6svNYXqZIMYCro7HgwP6St6gD4fWqI8E6mIxXpFcZRggQ==
+	bh=IH+5yvZurN0S2ZJmveSh/DJjhg/6ktnk86MaxBA0usU=;
+	b=M1DCVwg/j29YO4UR6fnjBtVmh79SH38NQvjkUWNH7cX6bCLmC4BP6F9MYSum/IOgqKvz
+	 tR5IGXbMFH0QAfcAWK26AH3BjwbtvCmQ34RzJa5oOzgy9/IvSH1ciipTuMjwyy+VZtm/A
+	 fbrv3eaWwJudFwGWOp55FY5sEg3kAwQ8N175tLMvKtv+Zly+K2DNXWJae/3wTJowjAd6w
+	 2r+nGLW/cwS5ex6x/wSbI3/uZuWQvmDyD2l42okJa2G4MT5wTMAI7jB1+mlTMYAGlkq3g
+	 3aIyB4yOcpJkpCIXvzC4Xr/ygS6V+dyTr6wFaxodExpZv3MSLjs0uzrvm66q2ZoTi2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=leGv+z6R;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FSLwqImn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B94DB606A327
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:49:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC3F606A329
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 08:49:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=leGv+z6R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E963F1F0092B;
-	Thu, 10 Dec 2026 08:49:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FSLwqImn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 917421F0092B;
+	Thu, 10 Dec 2026 08:49:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796892568;
-	bh=A2Eh3froKMvQbCOYR9kvVXSfXNteGvjxWGzTgNSrX7U=;
+	s=korg; t=1796892577;
+	bh=IH+5yvZurN0S2ZJmveSh/DJjhg/6ktnk86MaxBA0usU=;
 	h=Subject:To:Cc:From:Date;
-	b=leGv+z6R+Sj0yGbeXu6Zx/vVmYv/xUu9+tCcpCgs7+lIu3mkDSXQkQpM8Tq9u98T0
-	 PbzmsdMwSn6fVnkOZ3vm5nMz3ajG27ngnFKBFBch86t2XypMdv5gXCA4Uy/5xTgyBV
-	 B7n+XPdVMH8UmCso13CCYjkwrhGDV1CRccAGPkbo=
-Subject: FAILED: patch "[PATCH] tracing: Hold file reference in splice buffer_ref" failed to apply to 6.6-stable tree
+	b=FSLwqImnHMfICMo/6XWRmv2CkHZu9S3i8LyLdlGACBIZ103CjFWtNTg0MubvlYWcx
+	 l/zhWELsYEVUaD2a1F+0JJ1wu09ge6u5k/Dt5SIymqfsMfyNxYKiy/PeMvkXhutIff
+	 nTJ41bG61iqJOwTY/BDj0vg/ZmbIiyWOgvPr3Jt8=
+Subject: FAILED: patch "[PATCH] tracing: Hold file reference in splice buffer_ref" failed to apply to 6.1-stable tree
 To: mhiramat@kernel.org,rostedt@goodmis.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 10 Dec 2026 09:49:25 +0100
-Message-ID: <2026121025-nest-patient-c92f@gregkh>
+Date: Thu, 10 Dec 2026 09:49:26 +0100
+Message-ID: <2026121026-outsell-eskimo-86f2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x b26dd76962f7f80947e7b346e2e479a3d7b2953d
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121025-nest-patient-c92f@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121026-outsell-eskimo-86f2@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
