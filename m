@@ -1,94 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796871131;
-	b=SqxJI6buOGv9p6WHBGaw3GKlaL7Z8tjyoVe/lFyx4vpURnul6N8xf2IPXD+ZhMPlDFLs
-	 84kwt/YH3/YW5+r0nstzlOjn44AinhJDEqp3aNJZqB4MgoLLplz1wf2LqUkymIAPuWtzQ
-	 5c56yMBbKLWROPsVWaKKKUiy0uBo/2m/9Wm/mSXk0M6c38Ln6NVlLI4t+MPAJE3sEsguX
-	 9KmXrroJwNWJeJ+c1MYRzVU5RGXT6CGGk75ZwBiHWeLVsuRUY7hcDWbfUy14rSdrDEJJu
-	 4TPRPRj84hbuBR+as1+sjCokDEKXV9s53WyIgu20CuWKYyBktkyObKBla7ty1KPjXgg==
+	t=1796871411;
+	b=0HRFfEG+J3diWej6m6hK6fjn4M4zj35qlPI587fc7gCn0N2bPEVxEAkusGhVKmugwxI2
+	 t+xk8WqZE9ux1PdJL53Es2LG36ZkjHTTQ1iotHDH1aKSM2F3hL2pQNOsI9kQifx5aSW9+
+	 jhC0DcjuMsPRVb1CNeEYN3drJd7IZWzn9kE7iy6mh6MnDFYhAyuvSIHmsl9SWyxrwFGSC
+	 /tWaNZVJgd1+UIxtmLzyLU9esqdQ3rN9O5/ma+KbD2QvpjprvkNrkX4EK5JbW3EfEd2dK
+	 gfyguhyvD+6dgvOI5QAzPqp/hbeEVrp0sM67iqDyP7/twQmDEPl48lHbnrwwe7w+gqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796871131;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8UXmhjzmrSz9c7UGZC3PvW2Va1zzLFwfvXp87xtgrDI=;
-	b=4hIB14tUnMkHsS9idi4yKZdZWng6vZhcf1/pgJ7Y3xLtCkLIuvG4x3L5T601ZHUTkKRp
-	 +wSMsbbISG2qebSBijmq9TFnCAx9TJADDn1JLwOVa0/s6RfakqCjYJ0bz+AE1uxy3tekQ
-	 8kkFUbrQthL+d3Ac42036Jp8JA//QAhPSx4rmVXig5wOGReH/nBlJL/f8YEnlpZF9nU7z
-	 e+TSJ0wVw0/9yOVYlmDPRqnxGTakTQWnoYsfiXpWVzqCCoQXUJOL7TxSlvfupJM4WmqGk
-	 aYzRv94et3rbpJUQhiB2mgFomC5jQ1KgHogFxYaeIcNhEw5rP92smGgKAgx701LoqhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796871411;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=Oncb4nGXNu0J3sYbCR5EG/ee139rIm/foA9BdMFApXk=;
+	b=HXxc8hTs/hTVML+npU3uS/Ni6yhJd/Ps9cz8zJoGBar1+CCSWU2fR7nVptCmXCj9ZscI
+	 +rYWk+uoXrRVIZRi8SPGRZb/W/yFrpMAV9nIjHbYStmY8i8LTbMimFDsoPsSyGF9Qtuu0
+	 ulK0d4D/qVoYkkTiBXIJa4JLD2ds08QD7Vvl/kzKc3khhIjPROAwbfcpnf7cOLtyxnZVR
+	 fFViJNZVsan5+gXvWoQtPYHuQQzSrgiKkXtGWVJwY4+pFQUxVyIGNrob5yW3ZNuljCJps
+	 5w40JWFT5WColhZzG2h78atfctGst0BkcdJN+4oJzSnkLOpw4KfcR+GbEOftchHvFEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kewoKh5U;
-	arc=none smtp.remote-ip=74.125.227.131
-Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TUOep1e7;
+	arc=none smtp.remote-ip=91.218.175.37
+Received: from mta0.migadu.com (out-37.mta0.migadu.com [91.218.175.37])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94BB9606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 02:52:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94BB9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 300F8606A33E
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 02:56:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 300F8606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kewoKh5U
-Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b509dc9d79so331945a91.1
-        for <stable@vger.kernel.org>; Wed, 09 Dec 2026 18:52:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796871130; x=1797475930; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8UXmhjzmrSz9c7UGZC3PvW2Va1zzLFwfvXp87xtgrDI=;
-        b=kewoKh5UviC8s61smwQC7W6T3zRBO8ihFnzOmY1aPjD1q9sCc6uGQjFc+lZqdBeBeB
-         hgpKla/gHh2xGm8kbF/G0rHHS+WfydYHxIrjb4NzkBnI5IpPfQsZe0pTV4DoAiz9qxBc
-         BP7vCF/ncVXY6bVbvE5KHvpe130C01jsOsktu8L3Vvq/tOGbKg9rxJaPdWZIzvMH1wFP
-         Eq9F4XvggmrTC4dJJnp5HR4hikS/OAO4eVncnbwX3nhjrJWDEECGoua8aVgAZQNnOA3x
-         Ku3aGHJ3MKVQrR1I1w6myzywiDU6M1O8qJT1yLi8IRWSCcrywq2mgzoWCjYaMaLFe1F+
-         Y10A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796871130; x=1797475930;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8UXmhjzmrSz9c7UGZC3PvW2Va1zzLFwfvXp87xtgrDI=;
-        b=mwPDXZ7tb4o5DOkeEg8WSvAc4ESXOY1VOnD1Ky+pZgE5XJ0ZPUcwEI3Eg3voG+O8vc
-         AhSuXWfyNPTe1h5of52TdtrEXZxZC+LeTt05iiRJsDyaRK9ZQqCKAdK/b6ZJ+mbrE12k
-         cHHT8+rfILnf/CUIZRbdaHPjAUGpUpCnhzYV1IQhYsxI6hMqVv5boGWwyQJpA2g6LKZ+
-         pRFs1OOv3ky8s/EzHSxXaJ2Njhmq6qZkFdITiXiSk405DlQePoskPxr3pWNXVWtz/EOS
-         xz8rWYJOPsucqS8v7qCvwt6VyxFx5lDyJXqYzQpD0mGAAqOzO9bW+gLiUGdt+iq2lS6j
-         ikUQ==
-X-Forwarded-Encrypted: i=1; AL+hErE4kzsPchUIehAtxbyYySlo78mw3yC7hJ1Q10Djd0SLrrM1YRpsNRA2aKUJpJSW+Ku2xnnVUR8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrOCYFd0xWwr2ikaSbxiQiT6hw532fL0GSVLRByUlmaIsWeMXW
-	C0BoQWqNv8boavbua88syOJbOcKQ03TSy1mllU4rk8otWW0WCN0qvoxN
-X-Gm-Gg: AZFdTZcxRppKEVmbwkD8rQH9Aa4GbAPkgX8JcFfNsewuBsHE1ttPecBmq/bzD+OfLED
-	KQVn/GHrQJUbMbmoXAejKXRQh34HK+ncxcxb4SwNupbWUdZG263RdEBE+MmhdzR+XI8JiziM6FI
-	EYtctfqujAx5hWkIvDrRc0+jZcdaW+zyPKyLLYhNtPQhnmC6XP7y7QkUQkeNJkegpQVvb7skRPc
-	Hb8rXixplVu9JmkXvSdTMhQlujKzfAXybdPhFcYogWL9Wq9okLGpo2Dks5Nbpg4ZOAdrbDXeDKD
-	DPc/eGokcxBQusq9lG0jfdvDqEYDMFHR143fqjybNOPHkcz4hFrCCjE/o2I5QkNf9CcGZ6O1ICO
-	LxFpq3lztUmOgHALOOsO1NcHgN1ffdrCXo0eWteyVDa5wjSzK9ecPlpeTKwJpU2GY63MuTBrQ/0
-	4y8t8Zd+88vcCWhDm1wB/qhNlA2jij0riNnc+oOOT9Qb9N/cIbyyQpOs8+MLWHDESVxdEhfEzqB
-	a5aAJWlTgcqrQbGoAnKGHCkvXSD7VfyhfGAR0nKCUDouD38qHQCWgWt3HBAh42EfxwJiTPt2QU4
-	fuDH01eUdy0XF8ru7UZpwlKLh5EKF9mCVyIZNA==
-X-Received: by 2002:a17:90a:d647:b0:3b4:574:3bd6 with SMTP id 98e67ed59e1d1-3b86f396b6dmr5145407a91.66.1796871129924;
-        Wed, 09 Dec 2026 18:52:09 -0800 (PST)
-Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89f9436f2sm666268a91.4.2026.12.09.18.52.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 18:52:09 -0800 (PST)
-From: l1za0.sec@gmail.com
-To: Bartosz Golaszewski <brgl@kernel.org>,
-	Kent Gibson <warthog618@gmail.com>,
-	Linus Walleij <linusw@kernel.org>
-Cc: linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Haocheng Yu <l1za0.sec@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] gpio: cdev: fix memory leak in lineinfo_changed_notify
-Date: Thu, 10 Dec 2026 10:51:31 +0800
-Message-Id: <20261210025131.3401706-1-l1za0.sec@gmail.com>
-X-Mailer: git-send-email 2.30.2
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TUOep1e7
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Y3kPI2Bcg3c1TlGbzXbkUGzmhM3vHQf/tlajT9XmiaM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796871409; v=1; x=1797476209;
+ b=TUOep1e7BF/sIn4dmFMvm8f7wbHF5Paq33Frz+N3xSBZ40uvvjJeTMS5PiLUAK9nf09ehF5C
+ 6cRXm5jaq3DkH1F7cjqolY6fjTd2zZhyihC5VBg2XRA7Bw2/eIejA2na+O69y3/oWBC739n8YHp
+ yttnMqTHqqsUdndTCmIWrr7U=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 44a3e25c9ca835de;
+	Thu, 10 Dec 2026 02:56:49 +0000
+X-Mizu-Trace-ID: 44a3e25c9ca835de
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,50 +57,49 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] Partially revert "hung_task: dump blocker task if it is
+ not hung"
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261209115056.58598-1-zhujia.zj@bytedance.com>
+Date: Thu, 10 Dec 2026 10:56:32 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Masami Hiramatsu <mhiramat@kernel.org>,
+ Petr Mladek <pmladek@suse.com>,
+ Sergey Senozhatsky <senozhatsky@chromium.org>,
+ Aaron Tomlin <atomlin@atomlin.com>,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+Message-Id: <F9016C28-1069-4298-A26D-BA12653D91EF@linux.dev>
+References: <20261209115056.58598-1-zhujia.zj@bytedance.com>
+To: Jia Zhu <zhujia.zj@bytedance.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-From: Haocheng Yu <l1za0.sec@gmail.com>
 
-Commit 1feb5d39b05a ("gpio: cdev: fix kernel stack leak to
-user-space in error path") made gpio_desc_to_lineinfo() return an error
-when the GPIO chip guard cannot be acquired, introducing a new error
-path in lineinfo_changed_notify().
 
-This error path can be reached when a watched line changes state while
-its GPIO chip is being removed. The state-change path may decide to
-emit a notification while the chip is still present, but before
-gpio_desc_to_lineinfo() enters its own SRCU read-side critical section,
-gpiochip_remove() may clear gdev->chip. The newly acquired chip guard
-then observes a NULL chip and gpio_desc_to_lineinfo() returns -ENODEV.
-Driver unbind, hot-unplug, or device-tree overlay removal can create
-this race with line request, release, or configuration changes.
+> On Dec 9, 2026, at 19:50, Jia Zhu <zhujia.zj@bytedance.com> wrote:
+> 
+> This partially reverts commit 1440648c0fee ("hung_task: dump blocker
+> task if it is not hung").
+> 
+> Skipping the blocker dump in debug_show_blocker() when the blocker is
+> also hung assumes the outer scan will report it later. However, if
+> earlier tasks exhaust hung_task_warnings_budget first, the hung
+> blocker's stack trace is never printed (~21%-60% of hung-owner scans in
+> our production logs).
+> 
+> Since hung_task_warnings already bounds total output per stall, always
+> dump the blocker in debug_show_blocker() again, while keeping the
+> task_is_hung() helper now used by check_hung_uninterruptible_tasks().
+> 
+> Fixes: 1440648c0fee ("hung_task: dump blocker task if it is not hung")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
 
-At this point lineinfo_changed_notify() drops the file reference and
-returns, but it neither frees the newly allocated notification context
-nor queues the work that normally takes ownership of and frees it.
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-Free the context before returning to avoid leaking it whenever the race 
-is hit.
+Thanks.
 
-Fixes: 1feb5d39b05a ("gpio: cdev: fix kernel stack leak to user-space in error path")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
----
- drivers/gpio/gpiolib-cdev.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/gpio/gpiolib-cdev.c b/drivers/gpio/gpiolib-cdev.c
-index 5d53bfcdf726..1146198415f8 100644
---- a/drivers/gpio/gpiolib-cdev.c
-+++ b/drivers/gpio/gpiolib-cdev.c
-@@ -2535,6 +2535,7 @@ static int lineinfo_changed_notify(struct notifier_block *nb,
- 	ret = gpio_desc_to_lineinfo(desc, &ctx->chg.info, true);
- 	if (ret) {
- 		fput(fp);
-+		kfree(ctx);
- 		return NOTIFY_DONE;
- 	}
- 
--- 
-2.43.0
