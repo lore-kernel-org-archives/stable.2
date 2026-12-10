@@ -1,58 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796916951;
-	b=g39N9jBN5T6WiN3eEvC+zMpRjR1p0aaT9wqEKdwNHFtdLs9ZTe1T/Z6hT4OhajQFAoUK
-	 cscVlhClAfiYhPUT1RkcACZPTLTQY84G2DMuw9HOSWOsPRC1sesY9ftKZ74IRH3poTBOE
-	 K7lLwp4ZCNUviqpM5K14R71OuxyLHaQyEWqSTSnhLjVl5yoo0IitG8NZ2R6Xau/UlFttX
-	 sRbkcsFmlK/RjxQqmq14/Ofi/oKEvgkVCCjDWQUZF6bVNA9wlz30DBNmslwS7OTNP/WPV
-	 IeqQISZNL5BuuJsSqJLioUrFS8tcr/PAoss7YpYTEYkbQjoqT6RxM+HHzSdWxpI7eDw==
+	b=EIWsWQfdAOaV5uQ3FZyAdmdeZFlWCbBDoPT1xeF7BlSpLGFdXy3joscE3Z/KmHSb3GhP
+	 KU1hl6pE00YTHxZAQKcBiOqy9XHLB4JOFIXbauA9NU0MEt1UTKnHpPUQuhVvhZtvG5R0k
+	 8fgrEHzlHpXx6fogh7ZZY206tlHFlJNBD69eS49mf0H6jxk0LB/+uE8DeJc2JV3yG8UbR
+	 i4ORIeSKSGwXMpGrU2ypkIxAvombeuxA5tUQxVo+dvcz062eVhjARile/NubIsICFvUGD
+	 Gk9fwg4Curg2fseBYESRJbPqCrEWrTfsPes/Jq65SrV+pBqg5TOGHrVS08hyUpfedcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796916951;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9Va+1NIa+9jim3mg3KIT7VMRymJGi8KwojqsUXHM7q8=;
-	b=kROODjnNgpDkg4aaBj/aktpJHgkQqwqt1O/lEiY3FcBsKw0BbeUqks2RngTZTMK7ZJNW
-	 ADhioB092iUPuXVvBNgeLvMkIWCeke8Q7UVAQF7xcy+mV3xAhUoYGkWdXRcQx8fFNUmO7
-	 iMfNBZc6qJHRRJCVFRpZNkBAVDpD9G1qZWvUsQNArTdEqsZcd/FXeV5Dtcl7Mcn2Axu9x
-	 kTdC61fGimcsv43Rj1cCfI90RuVY1veUqUTPiAnnbtw9pFO69cpoDyiRRMgkLSjACpOUC
-	 YirwDuL/+IiAtGndrN+4gpJlAtQY/1MN6GTWKmHXrYkZB5X4HuzQoPfcvQFhV5YtZEA==
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=CVpsXyHxQibrlBv4aqCE2y2/VsvUoXq+emvZpCM+5q4=;
+	b=ZQ5o/rS0RsOsE0niYVdhh53pL1Y8znZGHbiRPj0nJnGsnTXCzFom+WLj1wsI1y9eS5LQ
+	 +iFYc4ar3ueFYAlioJvvwzp3B5Ov6H13PCfBHTqRwBdi8MnnOspB0z4ZWv1Xa+YxQFm1O
+	 lsiw9Er351zRIW6lwPiZh4fvDu5bFB7GFRGsIHSd8Y9KE0BgQCejI8stImBpm+EavYvbj
+	 W6ykAoVIyVBHjovn3zJvKu7h9whF8Laz7yCWN/+TDEbMIW2fFPnOU/n9CPoOCDnS9SooQ
+	 TUV3HdKFNPMQzrBhihiLZZmRNWPvXm/aMsno70u6GMhzLdY+5wi7lbXSl6DMIAR8+LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y4RIvppt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="snkB/Tez";
+	arc=none smtp.remote-ip=91.218.175.159
+Received: from mta0.migadu.com (out-159.mta0.migadu.com [91.218.175.159])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE3DB606A32D;
-	Thu, 10 Dec 2026 15:35:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34322606A31A
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 15:35:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34322606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y4RIvppt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 204DF1F00A04;
-	Thu, 10 Dec 2026 15:35:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916951;
-	bh=9Va+1NIa+9jim3mg3KIT7VMRymJGi8KwojqsUXHM7q8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=y4RIvppt9z6bPa4sA8wUr1Y01D11OW4VZqZYvO6WmmiQznfLCqgg1OTA+FxT6xTtc
-	 bsF6BDUHc9rvRGjHhAYXnQIsAPRiuKnEzSSRI64BbWf7r2xgFTEZ+NwJjGKxxPBj5a
-	 YhQEnh09O05bIkB0nHkVvBnBl4ZhaqCkw6GpuuS0=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 056/443] io_uring: free the task context after a grace period
-Date: Thu, 10 Dec 2026 14:34:19 +0100
-Message-ID: <20261210134021.384602820@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-References: <20261210134019.829754986@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=snkB/Tez
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=+jkNuSqTPGHZ6cgvZWS5+yylrb0tkGs66B/Bw+VUHWk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796916948; v=1; x=1797521748;
+ b=snkB/TezXX/iUp0+qyBzdCVSbGD/k+LTRCzKTRKYxRjvwhHJpWJpmW1Wu8q8Yw3RfEfdSdIW
+ 77w693azv36dS4d9TJKvMMln3W69WrXEd0lubQ9BTBBESqtBjNAJCwLDEylEPptMvFDV+i1tCgi
+ 0LR6gYwUI0QaYpEgBOooyS3w=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id bea257af1a84397b;
+	Thu, 10 Dec 2026 15:35:48 +0000
+X-Mizu-Trace-ID: bea257af1a84397b
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: chenhuacai@kernel.org
+Cc: kernel@xen0n.name,
+	xry111@xry111.site,
+	guodongtai@kylinos.cn,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] LoongArch: Fix PCALA64 relocations that cross a page in modules
+Date: Thu, 10 Dec 2026 07:35:35 -0800
+Message-ID: <20261210153535.45227-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,92 +69,329 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+From: George Guo <guodongtai@kylinos.cn>
 
-------------------
+The extreme code model builds an address with
 
-From: Chris Mason <mason@kernel.org>
+  pcalau12i  rd, %pc_hi20(sym)
+  addi.d     rt, $zero, %pc_lo12(sym)
+  lu32i.d    rt, %pc64_lo20(sym)
+  lu52i.d    rt, rt, %pc64_hi12(sym)
 
-Commit 9f5315d3f4368590c9fe06d4313b7247470bcf15 upstream.
+Modules use it for per-CPU variables.
 
-A task other than the owner can free a request, io_ring_exit_work()
-running the local task_work of a DEFER_TASKRUN ring for example, or
-io_do_iopoll() reaping completions. io_put_task() then takes the else
-branch:
+The psABI computes R_LARCH_PCALA64_LO20 and R_LARCH_PCALA64_HI12
+relative to the page of the pcalau12i, as lld and BFD do, but
+apply_r_larch_pcala() uses the page of the lu32i.d or lu52i.d itself.
+When the sequence crosses a page boundary and the 32-bit offset to the
+symbol wraps between the two pages, lu32i.d or lu52i.d gets upper bits
+that are off by one, and the sequence silently addresses the wrong
+memory.
 
-    percpu_counter_sub(&tctx->inflight, 1);
-    if (unlikely(atomic_read(&tctx->in_cancel)))
-            wake_up(&tctx->wait);
-    put_task_struct(tctx->task);
+The psABI requires the four instructions to be adjacent, so the
+pcalau12i is at PC - 8 for PCALA64_LO20 and PC - 12 for PCALA64_HI12.
+Use its address for these two relocations.
 
-The first line is what lets the owner leave io_uring_cancel_generic(),
-and on exec it frees the tctx right after. Nothing holds that off for
-the remaining three lines, the task reference only covers a tctx freed
-along with the task_struct. It used to work out because
-io_uring_del_tctx_node() took the uring_lock that the freeing side holds
-across io_put_task(), until that moved to tctx_lock.
-
-Free the tctx with kfree_rcu(), and enter an RCU read section in
-io_put_task() before the count is dropped.
-
-Fixes: 5623eb1ed035 ("io_uring/tctx: add separate lock for list of tctx's in ctx")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.1 drops the count in __io_put_task() and has no guard(), use
-rcu_read_lock() and rcu_read_unlock() there]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 9bd1e38032fb ("LoongArch: Support PC-relative relocations in modules")
+Cc: stable@vger.kernel.org
+Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- include/linux/io_uring_types.h | 3 +++
- io_uring/io_uring.c            | 2 ++
- io_uring/tctx.c                | 2 +-
- 3 files changed, 6 insertions(+), 1 deletion(-)
+Tested on a LoongArch machine with the module below. Each case puts the
+sequence at an offset in its own page, so that the page boundary falls
+after the lu32i.d (4084), the addi.d (4088) or the pcalau12i (4092);
+at 4076 nothing crosses. The lo20 and hi12 cases target their own page
+plus an addend that makes the 32-bit page offset wrap, so an unfixed
+loader always gets them wrong. The sym cases target jiffies in the
+kernel image. The module fails to load if any case is wrong.
 
-diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
-index 13def71c956fe..93d9e8130b5aa 100644
---- a/include/linux/io_uring_types.h
-+++ b/include/linux/io_uring_types.h
-@@ -62,6 +62,9 @@ struct io_uring_task {
- 	atomic_t			inflight_tracked;
- 	struct percpu_counter		inflight;
- 
-+	/* the tctx is freed after a grace period, see io_put_task() */
-+	struct rcu_head			rcu;
-+
- 	struct { /* task_work */
- 		struct llist_head	task_list;
- 		struct callback_head	task_work;
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 1434e3a3d658e..75e92f581f61c 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -692,10 +692,12 @@ void __io_put_task(struct task_struct *task, int nr)
+Without this patch:
+
+  pcala64_lo20_4076  at page+4076: got ffff8000827a8100 expect ffff8000827a8100  PASS
+  pcala64_lo20_4084  at page+4084: got ffff8000827aa100 expect ffff8000827aa100  PASS
+  pcala64_lo20_4088  at page+4088: got ffff7fff827ac100 expect ffff8000827ac100  FAIL (loader not fixed?)
+  pcala64_lo20_4092  at page+4092: got ffff7fff827ae100 expect ffff8000827ae100  FAIL (loader not fixed?)
+  pcala64_hi12_4076  at page+4076: got 000f7fff827b0100 expect 000f7fff827b0100  PASS
+  pcala64_hi12_4084  at page+4084: got ffff7fff827b2100 expect 000f7fff827b2100  FAIL (loader not fixed?)
+  pcala64_hi12_4088  at page+4088: got 000f7ffe827b4100 expect 000f7fff827b4100  FAIL (loader not fixed?)
+  pcala64_hi12_4092  at page+4092: got 000f7ffe827b6100 expect 000f7fff827b6100  FAIL (loader not fixed?)
+  pcala64_sym_4076   at page+4076: got 90000000032e19c0 expect 90000000032e19c0  PASS
+  pcala64_sym_4084   at page+4084: got 90000000032e19c0 expect 90000000032e19c0  PASS
+  pcala64_sym_4088   at page+4088: got 90000000032e19c0 expect 90000000032e19c0  PASS
+  pcala64_sym_4092   at page+4092: got 90000000032e19c0 expect 90000000032e19c0  PASS
+  7/12 passed
+
+With this patch:
+
+  pcala64_lo20_4076  at page+4076: got ffff800082798100 expect ffff800082798100  PASS
+  pcala64_lo20_4084  at page+4084: got ffff80008279a100 expect ffff80008279a100  PASS
+  pcala64_lo20_4088  at page+4088: got ffff80008279c100 expect ffff80008279c100  PASS
+  pcala64_lo20_4092  at page+4092: got ffff80008279e100 expect ffff80008279e100  PASS
+  pcala64_hi12_4076  at page+4076: got 000f7fff827a0100 expect 000f7fff827a0100  PASS
+  pcala64_hi12_4084  at page+4084: got 000f7fff827a2100 expect 000f7fff827a2100  PASS
+  pcala64_hi12_4088  at page+4088: got 000f7fff827a4100 expect 000f7fff827a4100  PASS
+  pcala64_hi12_4092  at page+4092: got 000f7fff827a6100 expect 000f7fff827a6100  PASS
+  pcala64_sym_4076   at page+4076: got 90000000036e19c0 expect 90000000036e19c0  PASS
+  pcala64_sym_4084   at page+4084: got 90000000036e19c0 expect 90000000036e19c0  PASS
+  pcala64_sym_4088   at page+4088: got 90000000036e19c0 expect 90000000036e19c0  PASS
+  pcala64_sym_4092   at page+4092: got 90000000036e19c0 expect 90000000036e19c0  PASS
+  12/12 passed
+
+The test module:
+
+==> Makefile <==
+# SPDX-License-Identifier: GPL-2.0
+obj-m := pcala64_test.o
+pcala64_test-y := pcala64_main.o pcala64_cases.o
+
+# Hand-placed sequences with nop padding, not real functions: keep objtool out.
+OBJECT_FILES_NON_STANDARD_pcala64_cases.o := y
+
+KDIR ?= /lib/modules/$(shell uname -r)/build
+
+all:
+	$(MAKE) -C $(KDIR) M=$(CURDIR) modules
+
+clean:
+	$(MAKE) -C $(KDIR) M=$(CURDIR) clean
+
+==> pcala64.h <==
+/* SPDX-License-Identifier: GPL-2.0 */
+#ifndef PCALA64_H
+#define PCALA64_H
+
+/*
+ * Addends for the CASE_SELF targets, relative to the case's own page.
+ * Both put the target page exactly 2 GiB (mod 4 GiB) from the pcalau12i's
+ * page, where the 32-bit page offset wraps.  A_LO20 makes the wrong anchor
+ * show in lu32i.d, A_HI12 in lu52i.d.  Shared by the .S and the .c file.
+ */
+#define A_LO20	0x0000000080000100
+#define A_HI12	0x000fffff80000100
+
+#endif
+
+==> pcala64_cases.S <==
+/* SPDX-License-Identifier: GPL-2.0 */
+/*
+ * Each case is one 4-instruction PC-relative sequence
+ *
+ *	pcalau12i  $t0, %pc_hi20(target)
+ *	addi.d     $t1, $zero, %pc_lo12(target)
+ *	lu32i.d    $t1, %pc64_lo20(target)
+ *	lu52i.d    $t1, $t1, %pc64_hi12(target)
+ *	add.d      $a0, $t0, $t1
+ *
+ * placed at a chosen offset in its own 4 KiB page, so that the page
+ * boundary falls between chosen instructions:
+ *
+ *	pos 4076  nothing crosses
+ *	pos 4084  only lu52i.d is on the next page   (HI12 crosses)
+ *	pos 4088  lu32i.d and lu52i.d are            (LO20 + HI12 cross)
+ *	pos 4092  everything after pcalau12i is      (LO20 + HI12 cross)
+ *
+ * The function returns the address the sequence computes.
+ *
+ * CASE_SELF targets <its own page> + addend.  The addend is picked so the
+ * page offset from the pcalau12i to the target is exactly -2 GiB in 32 bits,
+ * so a loader that takes PCALA64_LO20/HI12 from the wrong page gets them
+ * wrong every time, wherever the module lands.  The target is never
+ * dereferenced, only computed.
+ *
+ * CASE_SYM targets a real kernel symbol (module -> DMW, the livepatch case).
+ */
+#include "pcala64.h"
+
+	.section .text.pcala64_cases, "ax"
+	.balign 4096
+
+.macro PCALA64_SEQ target
+	pcalau12i	$t0, %pc_hi20(\target)
+	addi.d		$t1, $zero, %pc_lo12(\target)
+	lu32i.d		$t1, %pc64_lo20(\target)
+	lu52i.d		$t1, $t1, %pc64_hi12(\target)
+	add.d		$a0, $t0, $t1
+	jr		$ra
+.endm
+
+.macro PAD_TO pos
+	.rept (\pos) / 4
+	nop
+	.endr
+.endm
+
+.macro CASE_SELF name, pos, addend
+	.balign 4096
+	.globl \name\()_page
+\name\()_page:
+	PAD_TO \pos
+	.globl \name
+\name:
+	PCALA64_SEQ "\name\()_page + \addend"
+	.balign 4096
+.endm
+
+.macro CASE_SYM name, pos, sym
+	.balign 4096
+	.globl \name\()_page
+\name\()_page:
+	PAD_TO \pos
+	.globl \name
+\name:
+	PCALA64_SEQ \sym
+	.balign 4096
+.endm
+
+	CASE_SELF pcala64_lo20_4076, 4076, A_LO20
+	CASE_SELF pcala64_lo20_4084, 4084, A_LO20
+	CASE_SELF pcala64_lo20_4088, 4088, A_LO20
+	CASE_SELF pcala64_lo20_4092, 4092, A_LO20
+
+	CASE_SELF pcala64_hi12_4076, 4076, A_HI12
+	CASE_SELF pcala64_hi12_4084, 4084, A_HI12
+	CASE_SELF pcala64_hi12_4088, 4088, A_HI12
+	CASE_SELF pcala64_hi12_4092, 4092, A_HI12
+
+	CASE_SYM  pcala64_sym_4076, 4076, jiffies
+	CASE_SYM  pcala64_sym_4084, 4084, jiffies
+	CASE_SYM  pcala64_sym_4088, 4088, jiffies
+	CASE_SYM  pcala64_sym_4092, 4092, jiffies
+
+==> pcala64_main.c <==
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Check the LoongArch module loader's handling of R_LARCH_PCALA64_LO20 and
+ * R_LARCH_PCALA64_HI12 when the 4-instruction sequence crosses a page.
+ * The sequences are in pcala64_cases.S.
+ *
+ * Loading fails with -EINVAL if any case computes the wrong address, so
+ *
+ *	insmod pcala64_test.ko && rmmod pcala64_test
+ *
+ * succeeds only on a fixed kernel.  dmesg has a line per case.
+ */
+#include <linux/jiffies.h>
+#include <linux/kernel.h>
+#include <linux/module.h>
+#include "pcala64.h"
+
+#define CASE(name)							\
+	extern unsigned long name(void);				\
+	extern char name##_page[]
+
+CASE(pcala64_lo20_4076); CASE(pcala64_lo20_4084);
+CASE(pcala64_lo20_4088); CASE(pcala64_lo20_4092);
+CASE(pcala64_hi12_4076); CASE(pcala64_hi12_4084);
+CASE(pcala64_hi12_4088); CASE(pcala64_hi12_4092);
+CASE(pcala64_sym_4076);  CASE(pcala64_sym_4084);
+CASE(pcala64_sym_4088);  CASE(pcala64_sym_4092);
+
+struct pcala64_case {
+	const char *name;
+	unsigned long (*fn)(void);
+	unsigned long expect;
+	bool fails_unfixed;	/* expected to fail without the loader fix */
+};
+
+#define SELF(name, addend, bad)						\
+	{ #name, name, (unsigned long)name##_page + (addend), bad }
+#define SYM(name)							\
+	{ #name, name, (unsigned long)&jiffies, false }
+
+static int __init pcala64_test_init(void)
+{
+	const struct pcala64_case cases[] = {
+		SELF(pcala64_lo20_4076, A_LO20, false),
+		SELF(pcala64_lo20_4084, A_LO20, false),
+		SELF(pcala64_lo20_4088, A_LO20, true),
+		SELF(pcala64_lo20_4092, A_LO20, true),
+		SELF(pcala64_hi12_4076, A_HI12, false),
+		SELF(pcala64_hi12_4084, A_HI12, true),
+		SELF(pcala64_hi12_4088, A_HI12, true),
+		SELF(pcala64_hi12_4092, A_HI12, true),
+		SYM(pcala64_sym_4076),
+		SYM(pcala64_sym_4084),
+		SYM(pcala64_sym_4088),
+		SYM(pcala64_sym_4092),
+	};
+	int i, failed = 0;
+
+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
+		const struct pcala64_case *c = &cases[i];
+		unsigned long got = c->fn();
+		bool ok = got == c->expect;
+
+		pr_info("%-18s at page+%4lu: got %016lx expect %016lx  %s%s\n",
+			c->name, (unsigned long)c->fn & 0xfff, got, c->expect,
+			ok ? "PASS" : "FAIL",
+			!ok && c->fails_unfixed ? " (loader not fixed?)" : "");
+		if (!ok)
+			failed++;
+	}
+
+	pr_info("%d/%zu passed\n", (int)ARRAY_SIZE(cases) - failed,
+		ARRAY_SIZE(cases));
+
+	return failed ? -EINVAL : 0;
+}
+
+static void __exit pcala64_test_exit(void)
+{
+}
+
+module_init(pcala64_test_init);
+module_exit(pcala64_test_exit);
+MODULE_DESCRIPTION("LoongArch PCALA64 module relocation test");
+MODULE_LICENSE("GPL");
+
+ arch/loongarch/kernel/module.c | 31 +++++++++++++++++++++++++++----
+ 1 file changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/arch/loongarch/kernel/module.c b/arch/loongarch/kernel/module.c
+index 7d4d571ee55e..e2fad6611e0a 100644
+--- a/arch/loongarch/kernel/module.c
++++ b/arch/loongarch/kernel/module.c
+@@ -356,12 +356,35 @@ static int apply_r_larch_pcala(struct module *mod, u32 *location, Elf_Addr v,
+ 			long *rela_stack, size_t *rela_stack_top, unsigned int type)
  {
- 	struct io_uring_task *tctx = task->io_uring;
+ 	union loongarch_instruction *insn = (union loongarch_instruction *)location;
++	Elf_Addr pc = (Elf_Addr)location;
++	s32 offset_hi20;
++#ifdef CONFIG_64BIT
++	Elf_Addr anchor;
++	ptrdiff_t offset_rem;
++
++	/*
++	 * In the 64-bit sequence
++	 *
++	 *	pcalau12i  rd, %pc_hi20(sym)
++	 *	addi.d     rt, $zero, %pc_lo12(sym)
++	 *	lu32i.d    rt, %pc64_lo20(sym)
++	 *	lu52i.d    rt, rt, %pc64_hi12(sym)
++	 *
++	 * the upper bits are relative to the page of the pcalau12i, not of
++	 * lu32i.d or lu52i.d (psABI v2.30).  The sequence may cross a page
++	 * boundary, so compute them from the pcalau12i.
++	 */
++	if (type == R_LARCH_PCALA64_LO20)
++		pc -= 8;
++	else if (type == R_LARCH_PCALA64_HI12)
++		pc -= 12;
++#endif
++
+ 	/* Use s32 for a sign-extension deliberately. */
+-	s32 offset_hi20 = (void *)((v + 0x800) & ~0xfff) -
+-			  (void *)((Elf_Addr)location & ~0xfff);
++	offset_hi20 = (void *)((v + 0x800) & ~0xfff) - (void *)(pc & ~0xfff);
+ #ifdef CONFIG_64BIT
+-	Elf_Addr anchor = (((Elf_Addr)location) & ~0xfff) + offset_hi20;
+-	ptrdiff_t offset_rem = (void *)v - (void *)anchor;
++	anchor = (pc & ~0xfff) + offset_hi20;
++	offset_rem = (void *)v - (void *)anchor;
+ #endif
  
-+	rcu_read_lock();
- 	percpu_counter_sub(&tctx->inflight, nr);
- 	if (unlikely(atomic_read(&tctx->in_idle)))
- 		wake_up(&tctx->wait);
- 	put_task_struct_many(task, nr);
-+	rcu_read_unlock();
- }
- 
- void io_task_refs_refill(struct io_uring_task *tctx)
-diff --git a/io_uring/tctx.c b/io_uring/tctx.c
-index eb4f4ec2f7a34..daba0a2c4ec25 100644
---- a/io_uring/tctx.c
-+++ b/io_uring/tctx.c
-@@ -65,7 +65,7 @@ void __io_uring_free(struct task_struct *tsk)
- 	WARN_ON_ONCE(tctx->cached_refs);
- 
- 	percpu_counter_destroy(&tctx->inflight);
--	kfree(tctx);
-+	kfree_rcu(tctx, rcu);
- 	tsk->io_uring = NULL;
- }
- 
+ 	switch (type) {
+
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
 -- 
 2.53.0
-
-
 
