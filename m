@@ -1,62 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941631;
-	b=zJZY5M1yycCjjpiYP8NkxeJj5Ysv4wSQVzUnN8BtK3N64zAeQ5SEMELWcARwvGSj+OtM
-	 V4B7xtahL8DM9hKrjmP0K24K03oMtghlcbhoGJslOmtraIzkflTAwkmjHIY6H9k7/Uisv
-	 I0YkkBzFWJaqn1scePYYZHByoUoPSKMu7rWYLL9H9G0u+sjY6DF6yx7f6bY6sE5LQaOJk
-	 dBAp8ti/2kZwSB+E8LQcIfpk1kvGQQAFbro/+R7TOO6xsIen9+wnGwYEAcqH2BNgdImEY
-	 XRGbaQRTJBQygIL81Hb9TCrag4mm38yxwJRBCAvZf675QxAdr8xjAqpqNXAkviI69jw==
+	t=1796942263;
+	b=0Ob278UpNG3U4Kt75PIyKrX+qEIoAEw0BQtDqjZgfkYBUxSME6ZdDSv9PrZBContjWyF
+	 YZepqTt78AqIxHgmGVsdDNkW3S6RonpePg/0lP9Sq/gwOiYG6Mlvp5/meor1PyQ8a0h5J
+	 pme6Htr8A4wrt9OHqDzMT1V3RzrnUyb4pGpgNKm402VytIM+3xd6e52TCCc6i2vSYNQOv
+	 vHx/x4i/ClTKbF5/3y8KSvccxKUDQjzs5ZWEz7UGTfV6nWHLduqP4h5OvpsQ16iFhvfRb
+	 T3jk8KO8cX4UhkF20apqGu+2dIBSjMgNBIKJAJvYX7Bddn9uRGKcmJyA05l+QqJ2Vpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941631;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+RuICpwb0ZS3dN2abAP4V2dDRkkY6qQ2FETcjOyf3VQ=;
-	b=42IxywHYTFBZ9DtotqsessVPFpnjJPlqhXZmFgUwopX5c+ZboS4KRs+VPA1aHC5CKmsd
-	 SGyz5ZCBgWoEoa0VZwwxp+lJlpjeCoLtLSmOkm0KhFD5L1GR2rp2ib4WiABMcWbOb50IW
-	 BKUpSAvwBn3zduFiMZsbk8YjVu8c86cLLlQCvH57IqHlWJQ3EAqZF1Y+j+rSEv47+zz3p
-	 MI7S16Rw2jmMrhIsZ1qctt/vqtKFQ117Q+rnYtyaZbdsxF67BSPwybDL55MhUXds9pmHv
-	 yQX0yqCzAPN/AO4kvNQCqtR2L/RNB1nzWdi3PmpyXPx9PuqYXRqOG53nYBpiva6TpDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942263;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+yJGrBReYmymf1PSKFfp2u/LrIEyrsbVv/I91Oqm2Po=;
+	b=ibo1xOLLwirtnIvNSKLYdx5t2j5J5Xan42UV123WJxnBPkhZ5ermZW8zGwgf3NcFoSL0
+	 hk6MJqJOsmRT7X3hu8/XJs+lvAAhDr/4lKYrsZ36xFZbnt/A08ZFwcRn+cY+c8qYoCc6C
+	 QkR0kmk1M9DAf7QLU//3j+kPuCsQrr4uKvMDbzLFLaRwi60zbjDf4Po1G+sa7kOzfcY8z
+	 FifJ44ov54rXW18iRV62P63LYKeqlMomijSOdqLnPJNdRFRoc1sN3eOGvgMjh9UsdaWJg
+	 35Ejsg44Tdyxw/p/QguLwBx1gJ0ChqC8pZXFLUsNS7vzkZDLkGtGzbry7YpOy8CMeBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jt8qsYUI;
-	arc=none smtp.remote-ip=91.218.175.166
-Received: from mta0.migadu.com (out-166.mta0.migadu.com [91.218.175.166])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nIQhWumj;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D2B7606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 22:27:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D2B7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 703E6606A685
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 22:37:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 703E6606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jt8qsYUI
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=fLLplqh5tAgXmCu28EY0VhxPCj/jSipHVEImPcmvJQE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796941628; v=1; x=1797546428;
- b=jt8qsYUIvMDozPCs7TsSQFDj9TRO7YTT+v2KZb8p2y2tv3Ie/IdarRHIHc0Df9MyAkbYaCGX
- d8TVsXdPVdzKOE13PfO3umEFx6yfwAERXVz4L78GQnT6+hokSx3RnwZEmqYEVWJauU+7CbPaUfm
- 8RPtxxum81fcAdSYocrzXuuU=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8cb52097941eeacc;
-	Thu, 10 Dec 2026 22:27:07 +0000
-X-Mizu-Trace-ID: 8cb52097941eeacc
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 10 Dec 2026 14:27:02 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Hui Zhu <hui.zhu@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	Hui Zhu <zhuhui@kylinos.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
- not dying"
-Message-ID: <axsnHwIEFfc3626_@linux.dev>
-References: <20261210083855.482119-1-hui.zhu@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nIQhWumj
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso940585e9.0
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 14:37:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796942262; x=1797547062; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+yJGrBReYmymf1PSKFfp2u/LrIEyrsbVv/I91Oqm2Po=;
+        b=nIQhWumjaQJ8WoksYjHNgPVt+vh7qIQQ0nSDYAWiHE9yyp8soQ+h6CsVgpsqpRN41E
+         REtc2fOkt/bzjW9MDKwo5vWJYoPO/8k968ksLvxfwFKvcGuMNpO1EVZFjfcnMLyDxrRq
+         toFswkGk/bUI6uYj8q3qlkH+uRUuSxxgod+TPzoF9gWJefGcU3TyPJYmWgdcu9DCz0qm
+         zLoE21+zDZyUjytNZcMoVAvJIakiO3SFqYj5FOpQmnaqcmBb6ZCb8QPxP5dGlB/ljyuB
+         GP04+pbtyB09NHpfKsw1sw+wB4iJLaoY4hFVSNe1Na8edqRH1+YdHJCYEhqTHYu6Umea
+         pzug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796942262; x=1797547062;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+yJGrBReYmymf1PSKFfp2u/LrIEyrsbVv/I91Oqm2Po=;
+        b=y2jqaODA0t55XpXQeEKezI180RsITaQDC+j5IDTfAJeFLAS0cjIfeU1ekZuNf+d/oh
+         k9gKp4/TNpxSFOCoA+AWbqhVtZLDRhXDUU+4weVcoKG395P4m51fCZcyDlTyp24if749
+         Bhsq7/1OIZI3xoo3uqEMxB/jMbfdYwGYX35DH4PZDXDLsVtteEO9Tyx6g9pnQn5cN5ay
+         HP1LQRvDkFT6F6EpsD8XdxXsExMyOU3VEpXp2Oq5WM+Uc+sa6q6b8nKxNrPObzrSIbIQ
+         zdLrJ41ukhKDUWnEqxXffnRVfRJbjITho1X5Z8YHNc7nNw0yR+O7AvTDhkbn0PlgcEAc
+         K/Sg==
+X-Forwarded-Encrypted: i=1; AL+hErGX3TcSGnREZHES0u2dNIh3CBZoJf/oDEb/GXOEGTHuilf0btlFp4KKzby+orsEpfT+0ocv+xc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+qjLWyBL8PhfjDE3ab3HikHDR94goFC59UD4+wzij3RgX3twie
+	R0i5G23E2ciqA1N4lqMk4UGWne8yFQDPBV/DWLEXyIgmhxo4Uz7qcce1
+X-Gm-Gg: AZFdTZf1VaCWqQmipUg50+8re0F6KrTDDiUwMGGfKFnTJecC3htZ//Z1zRipa/No5t3
+	KHuwRbMzSHsrLvp+EbzK8/1YBH5ruwxn+8Mt0d22Y+rgXwYvHgaY73pcx3lhfx91TdVQ+3SX7dD
+	siKPoPPgkS78XUrZPzWUy7NDHb9kLdan/7fbb1kdVnW6YigNupaHdpuCn1tzAjDCSPiLz9tuuPj
+	xY+E4IlrBbs35/ncIjwg8Mms1AccmTm6rtSCvKmDUAiKOLziT4A01RB3wrvcp/UYT/IY8ESY0Lm
+	VudF5p/vSWyUG1qLQ9FG3Dz5Oc18X8G2qrTqhM4AY7LEt6zETmny36HVkM4Ml63tZK5m+bkrUFS
+	IFGh0ibgFo7VjJFwnLJvgPFhsDRmFy8mcsxCs47fUz/XisfMbwv3xxeo3EqIsXBBbTmCypipMFc
+	Nd3GHedX8av0uvzMvsDuRN78JWbGnGxWWBo6quDtoZ/GPsy1yxAYR60kf4GZatabnosUwMrdpH0
+	f8A5QAAhgr9WJ/9+4bpKTa74v4IcChGLuwRRgO9cufDpzRg1/xDNu+3DRtZW2eIo/RoGXl+FkL4
+	gC0+radfu99DKvnDePAhzHQzOnZz3gHAjGZAtl0+SJhLxwWVu41leVveWZWlQy7Rnp7rJARzW9c
+	6T+S3HAKyUHLm3iUFtPYSohUVhUY6Lot2VEObELTK9TA=
+X-Received: by 2002:a05:600c:8590:b0:4bb:cc50:1ff7 with SMTP id 5b1f17b1804b1-4bc282a1f6emr8002405e9.2.1796942261734;
+        Thu, 10 Dec 2026 14:37:41 -0800 (PST)
+Received: from hermes-agent.lan (233.red-83-61-65.dynamicip.rima-tde.net. [83.61.65.233])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1c6csm1190748f8f.14.2026.12.10.14.37.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 14:37:41 -0800 (PST)
+From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
+To: Viresh Kumar <vireshk@kernel.org>
+Cc: Nishanth Menon <nm@ti.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	linux-pm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] OPP: Don't let opp-level override the required OPP of the same domain
+Date: Thu, 10 Dec 2026 22:37:15 +0000
+Message-ID: <20261210223715.3899989-1-ramonjesusmiranda@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,65 +102,134 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210083855.482119-1-hui.zhu@linux.dev>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 04:38:55PM +0800, Hui Zhu wrote:
-> From: Hui Zhu <zhuhui@kylinos.cn>
-> 
-> This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
-> 
-> The dying-memcg stat redirection relies on a synchronization
-> contract: an updater that observes !CSS_DYING must land its
-> per-cpu increment before reparent_state_local() moves the local
-> stats to the parent.  The original code held rcu_read_lock()
-> across the check and the update, and the css kill path keeps at
-> least two RCU grace periods between setting CSS_DYING and
-> reparenting (percpu_ref_kill_and_confirm() + queue_rcu_work()),
-> which drains any in-flight updater.
-> 
-> The reverted commit dropped the RCU lock from the fast path and
-> only disabled preemption later, at get_cpu() inside
-> __mod_memcg_state().  On PREEMPT_RCU the updater can be preempted
-> between the CSS_DYING check and the update; the context switch
-> reports a quiescent state, the grace period completes, and
-> reparenting runs before the increment lands.  The delta is then
-> stranded in the dying child and lost permanently.  This affects
-> local stats only (cgroup v1 memory.stat, lruvec state_local/
-> shadow), typically via workingset_refault(); v2 hierarchical
-> stats uploaded through the rstat tree are unaffected.
-> CONFIG_PREEMPT_NONE/VOLUNTARY are unaffected as there is no
-> schedule point in the window.
-> 
-> An alternative fix was attempted: move get_cpu()/put_cpu() into
-> the helper and preempt_disable() before the CSS_DYING check, so
-> no quiescent state can be reported between check and update.
-> This closes the race but regresses the fast path.
-> 
-> Testing was done in QEMU (x86_64, 10 vCPU, 8G, KVM) with
-> PREEMPT_DYNAMIC + PREEMPT_RCU, CONFIG_MEMCG_V1=y, classic LRU
-> (lru_gen=0) and preempt=full.  Correctness used a deterministic
-> A/B race test: a debug patch widens the check->update window of
-> workingset_refault() updates and counts increments that land
-> after reparenting (debugfs "stranded").  The optimized kernel
-> stranded 50/50 rounds (positive control); the preempt_disable
-> fix stranded 0/50, confirming it fixes the race.  Performance
-> used an anon churn benchmark (madvise(MADV_DONTNEED) + refault
-> loop in a memcg, pages/s median of 7 runs), with an A/B/A boot
-> order to cancel drift.  The fix measured ~1.2% slower than the
-> optimized kernel and ~0.5% slower than this revert (1172714 vs
-> 1178173 pages/s).
-> 
-> The unconditional rcu_read_lock() restored here is only a
-> nesting count under PREEMPT_RCU, so reverting fixes the race at
-> lower cost than the preempt_disable fix and avoids its
-> overhead.  Revert the optimization.
-> 
-> Fixes: 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is not dying")
-> Cc: stable@vger.kernel.org
-> Reported-by: Muchun Song <muchun.song@linux.dev>
-> Link: https://sashiko.dev/#/bug/linux-af13cf54-9e88-4cbe-98b0-9232cb232a7a
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
 
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Since commit e130ca9d4873 ("pmdomain: core: Set the required dev for a
+required OPP during genpd attach"), a device with a single PM domain and
+required-opps in its OPP table is its own required device. _set_opp() then
+programs that PM domain twice: _set_required_opps() sets the level of the
+required OPP and _set_opp_level() sets the opp-level of the device's own
+OPP. Whichever runs last wins: the opp-level when scaling up, the required
+OPP when scaling down.
+
+Before that series, _link_required_opps() handled this case itself: with a
+single genpd as required OPP it copied the required OPP's level into
+opp->level and warned if the DT also had an opp-level, since both would
+end up in dev_pm_domain_set_performance_state() for the same device. That
+code went away in commit 0880d087c98a ("OPP: Drop redundant code in
+_link_required_opps()"), and nothing replaced the "required OPP wins"
+rule.
+
+That became visible when the Qualcomm PCIe OPP tables got an opp-level that
+holds the link generation (1-4), which pcie-qcom only uses as a lookup key
+(sm8450, sm8550, sm8650 and x1e80100, plus the hamoa pcie4/5/6a tables in
+linux-next). After link training the GDSC of the controller is left at
+performance state 1-4 instead of the RPMh corner from required-opps, so
+the controller has no effective vote on CX.
+
+Seen on X1E80100 (Microsoft Surface Pro 11): pm_genpd_summary showed 4 for
+gcc_pcie_6a_gdsc (NVMe, 16 GT/s x4) and 3 for gcc_pcie_4_gdsc (Wi-Fi,
+8 GT/s x2). CX only stayed at its corner because of other voters: with the
+two USB controllers runtime suspended it dropped from NOM to SVS with the
+NVMe link still at 16 GT/s. With this change the GDSCs report the levels of
+their required OPPs (256 and 128; the DT of that kernel asks for NOM at
+16 GT/s on pcie6a) and CX stays at NOM with USB suspended.
+
+Skip _set_opp_level() when the device is one of its own required devices,
+as the required OPP already sets the performance state of that domain.
+This restores the old behaviour without touching the DTs. Devices that
+use opp-level without required-opps are not affected.
+
+The problem was found, and this patch and changelog were written, with an
+AI coding assistant (Claude, Anthropic) while debugging the CX corner on
+that machine; the measurements above come from the device.
+
+Fixes: e130ca9d4873 ("pmdomain: core: Set the required dev for a required OPP during genpd attach")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+---
+
+Notes:
+    Tested on X1E80100 (Microsoft Surface Pro 11) with a v7.3.8 based kernel
+    plus this change (same code in _set_opp() as in opp/linux-next). Only
+    build-tested on top of opp/linux-next (arm64 defconfig, W=1, no warnings).
+    Not tested on sm8450, sm8550 or sm8650, which have the same kind of PCIe
+    OPP tables.
+    
+    The other way out would be to drop opp-level from the PCIe tables and change
+    the lookup in pcie-qcom; this patch keeps the existing DTs working. Konrad's
+    RFC "Centralize the ownership of power rail votes for Qualcomm clocks"
+    would drop required-opps from these tables in the long run; this is meant
+    as a minimal fix for the current code and for stable.
+
+ drivers/opp/core.c | 38 ++++++++++++++++++++++++++++++++------
+ 1 file changed, 32 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/opp/core.c b/drivers/opp/core.c
+index 4ccce7b6afcb..da9ac18f4c36 100644
+--- a/drivers/opp/core.c
++++ b/drivers/opp/core.c
+@@ -1196,6 +1196,28 @@ static int _set_opp_level(struct device *dev, struct dev_pm_opp *opp)
+ 	return ret;
+ }
+ 
++/*
++ * With a single PM domain, genpd makes the device its own required device
++ * (see genpd_set_required_opp_dev()), so the performance state of that domain
++ * is set from the required OPP. The device's own opp-level must not be written
++ * to the same domain as well: whichever is set last wins.
++ */
++static bool _opp_is_required_dev(struct device *dev,
++				 struct opp_table *opp_table)
++{
++	int i;
++
++	if (!opp_table->required_devs)
++		return false;
++
++	for (i = 0; i < opp_table->required_opp_count; i++) {
++		if (opp_table->required_devs[i] == dev)
++			return true;
++	}
++
++	return false;
++}
++
+ /* This is only called for PM domain for now */
+ static int _set_required_opps(struct device *dev, struct opp_table *opp_table,
+ 			      struct dev_pm_opp *opp, bool up)
+@@ -1332,9 +1354,11 @@ static int _set_opp(struct device *dev, struct opp_table *opp_table,
+ 			return ret;
+ 		}
+ 
+-		ret = _set_opp_level(dev, opp);
+-		if (ret)
+-			return ret;
++		if (!_opp_is_required_dev(dev, opp_table)) {
++			ret = _set_opp_level(dev, opp);
++			if (ret)
++				return ret;
++		}
+ 
+ 		ret = _set_opp_bw(opp_table, opp, dev);
+ 		if (ret) {
+@@ -1379,9 +1403,11 @@ static int _set_opp(struct device *dev, struct opp_table *opp_table,
+ 			return ret;
+ 		}
+ 
+-		ret = _set_opp_level(dev, opp);
+-		if (ret)
+-			return ret;
++		if (!_opp_is_required_dev(dev, opp_table)) {
++			ret = _set_opp_level(dev, opp);
++			if (ret)
++				return ret;
++		}
+ 
+ 		ret = _set_required_opps(dev, opp_table, opp, false);
+ 		if (ret) {
+-- 
+2.43.0
+
