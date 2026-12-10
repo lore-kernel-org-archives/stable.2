@@ -1,56 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926045;
-	b=n28bOwf2DYHMH0kHdL7ZnkCn4TQMlnuAh6Wd8ZzQoAqyrhAVV/2QdP8eoqbXNVjbB5rf
-	 9ngKPAZBLp1gZB99yaWnzBUOsa+YQRDyfpwSwIRrh+ZJT6GwLMsGQ6ydn/6J72ZA/saQT
-	 c3tWN+zcR+dLepGYlkMyt5wr4uUzthUl88+JelURyErsTCNrx17PC4jV43xV9YecbIwca
-	 EE0BpUC3oAZgo6iFxNecjX4o67VbPD03/sf5i1a9PnBaJRIo2i4plJKdcGVkr3n5NloU/
-	 gMi+SvQ/b7k0MgcYRlgq8Y/nx0HQMa9ZXZvIJB4V57kt/8y6169fe9Snt6tth0Sl4Gw==
+	t=1796926110;
+	b=bRcPpk5F6bYsTK+qS320PfHkSs6hQwdoaABgy2z6jlkACcQZ8vujAVuq2TO6M+EfI2h0
+	 XZxjXY5PZbI3gHQvsqDIJC5iVqRDmzLiPrQ4fyhVMB4kgkj33p93SvpgAMxoWIa/3Nikj
+	 877EIRX2/krUhDtm3m7iVnwgWivUS+Dt9y8gt/HYdnw0bX8eLaD5tWJZE05Ph/PxM96n/
+	 gJPOxaA1c5JPJhqN/aWxI+1PvsJNyjCaHvrHYIrYlgBGKmP9vE+kD84sL0OcSacd1eyKl
+	 W2Gc+h7TWy/LKhRCbmE6G3+BjdR1G3U1LcdW+N0k+Aw+ml5RINWafAH0sj3tFFIYIWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926045;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CZH6HH/+Iw2l8dUVoUDiScgJanT7B5SHS7mioovhR94=;
-	b=gZVqaHD5o6YwdiFXZT5GrvFKC6250p4v4MyOlTNdUg8zmjtqedSskhR4Aasuovsrtc/8
-	 y+8jukk5WP7/jqsUbdW3s6IpMcRHtyKbr9M0pYnI+RS/vHFSdI3LywaHUt298SmPqoaDr
-	 MD/lop0t/MCYwEI8ciWJkjrj71ogtMNJ6+hUnjZ2YH9yNkFoKfunOnLxQYWB9ecw8oiT4
-	 XhT1laFL9JDYiUf9ZLHkqUlpfwwONlsinKBGhc8aWkGOa2Fux11B0WRG3vhiLUHm1m7qk
-	 AgSpqzrp/MFU2jWSnEqwfjEH9HrnZS2/s9XtwOa9t58UCdPb1Wrpru15s3WfyYAh+dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926110;
+	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-malware-bazaar;
+	bh=7KWiYI/QHnyNr5bJkqVESytSNeuo+gROBJsE1HlGHTo=;
+	b=RGonBWWRK+uoLvwHKdytW8VhZMqMCJxd/8bkNwLXHovCS6kRKgWczGl2XoTf8yDLxRWo
+	 aaqXODTMatED3IX6G9AHgROMCkBiGLfteCw3Vi4KUHmz6XEZ+2fK0Z/3sZxzHcq7ABUJI
+	 /qMHPDZdmb2qfq4p7Oxckrkyid9242PhDz03kzJltZIAGwfgmU9//NoQldoCm233yM+Pb
+	 3yXvk337YWf/Y94fQNPY7EScvX7q42u2z4VEE/KAmnhXdgkN9rJcKNVz+OAK87Sb+0waf
+	 brp2QxF7qTv08/wIUGfP3ORtfcMYub73ySPrxR40l0vuWb1DZrHrCUxPLV2drh7bWrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkEtSQjg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=E1ICZrBc;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 011D8606A33A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:07:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F07606A334;
+	Thu, 10 Dec 2026 18:08:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkEtSQjg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A9531F00936;
-	Thu, 10 Dec 2026 18:07:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796926044;
-	bh=CZH6HH/+Iw2l8dUVoUDiScgJanT7B5SHS7mioovhR94=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kkEtSQjgXM08lA3XQjeWWy+zXxVXQf0pZCIcJK9rX5vMSLXSxFA/W6WtqTewpv+zL
-	 niR0and+vaVec0EqQCYKs6VTwuxbq5+ckL5agaMXuPeUxwfGOpeXxkcDcsfR9++yiP
-	 zO4q8kZnc+/y/x2EqU4XKnTjeGMkTbQdUpmLtWtwq6k48KqEfJg6nY5XZjapZw4a3v
-	 zPFzprbHhhciCDHzhDIQ8NG+gOT4rxWYx/ZLK2NMYjJjqgRowov8FKhHaaDW28yx6z
-	 8PJOiY/AEOfnhOU6ie0UloXkXWxpWYg5vIDxQDrv+sVZNMAS4yVAXZwndttQWLyLrb
-	 n5FWL0c1c1nbg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
-	stable <stable@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] usb: gadget: f_tcm: queue the BOT status requests with GFP_ATOMIC
-Date: Thu, 10 Dec 2026 13:07:22 -0500
-Message-ID: <20261210180709.3980522-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121021-amulet-opponent-4636@gregkh>
-References: <2026121021-amulet-opponent-4636@gregkh>
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=E1ICZrBc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
+	Resent-Cc:Resent-Message-ID; bh=7KWiYI/QHnyNr5bJkqVESytSNeuo+gROBJsE1HlGHTo=;
+	t=1796926107; x=1798135707; b=E1ICZrBcCmKwhzmY76FSylk0RbaRNRNQcswau9iICAv4IBC
+	gWQZpZxpx3CkfcvsQPwbY73V3RAet5mKSZ+LjdEC7wR8WmnVy6hNMQKmjuuigoGdB2NIUpj08LuCB
+	FYhReo/gUcChU/4hYx3XkPIdCKfGE/B7oHoI1XD6dtZK4oqEksnNGSnMY9ZMWeI6YL7Y4xjQldYjR
+	GghMGn/eessAZKb2lMhBtnboZXNc5JGFlHBh2JUhaK+MbSpWi9R/wCDeM0o+Hz8kwUn6EFjDo+rTu
+	MMDdItZS3OV6kynFR13aBkx86S3avuRuWW5SYg/WMFubXcr+TW+zTxdOeV1OZopQ==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xbiZ0-0000000HaQ0-2dCW;
+	Thu, 10 Dec 2026 19:08:19 +0100
+Message-ID: <1b33f902f5759303e5053120ec65df07422731cd.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless] wifi: mac80211: fix 32-bit CSA deadline
+ calculation
+From: Johannes Berg <johannes@sipsolutions.net>
+To: rdhan@smu.edu.sg
+Cc: linux-wireless@vger.kernel.org, Benjamin Berg <benjamin.berg@intel.com>,
+  Miri Korenblit <miriam.rachel.korenblit@intel.com>, stable@vger.kernel.org
+Date: Thu, 10 Dec 2026 10:08:13 -0800
+In-Reply-To: <20261206-mac80211-csa-deadline-v1-1-c355824d8c3a@smu.edu.sg>
+References: <20261206-mac80211-csa-deadline-v1-1-c355824d8c3a@smu.edu.sg>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,53 +69,30 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-malware-bazaar: not-scanned
 
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+On Sun, 2026-12-06 at 23:24 +0800, Ruidong Han via B4 Relay wrote:
+> From: Ruidong Han <rdhan@smu.edu.sg>
+>=20
+> On 32-bit kernels, ieee80211_tu_to_usec() can wrap in unsigned
+> long before us_to_ktime() converts the delay to nanoseconds. The
+> resulting deadline can cause mac80211 to switch channels too
+> early when it handles the switch in software.
+>=20
+> Cast the delay to u64 before multiplying by 1024 to avoid the
+> 32-bit overflow, and calculate the deadline with ktime_add_us().
+>=20
+> A standalone arithmetic test checked the new conversion on i386
+> and x86-64 for every delay from 0 through 16,645,890 TU. Built
+> mlme.o with GCC and W=3D1 on i386, x86-64 and ARMv7.
+>=20
+> Fixes: fbc1cc697309 ("wifi: mac80211: use wiphy_hrtimer_work for csa.swit=
+ch_work")
+> Cc: stable@vger.kernel.org
 
-[ Upstream commit 69b3b657087f9e85ac6c50c36561bf6165f15f1c ]
+This is utterly ridiculous.
 
-bot_send_bad_status() and bot_send_status() run from endpoint completion
-callbacks - bot_send_bad_status() via usbg_data_write_cmpl()'s cleanup
-path, and both of them via bot_read_compl() after a BOT read.  Those
-callbacks are called with interrupts disabled and must not sleep, but both
-functions queue the status or drain request with GFP_KERNEL, which can.
+I should really make a new rule: I will drop your patch if you add a Cc:
+stable tag because it means you used a stupid LLM to output it.
 
-Queue with GFP_ATOMIC, like the other usb_ep_queue() calls reached from the
-same callbacks (bot_enqueue_sense_code() and bot_err_compl()).
-
-Fixes: c52661d60f63 ("usb-gadget: Initial merge of target module for UASP + BOT")
-Cc: stable <stable@kernel.org>
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Link: https://patch.msgid.link/20261118124005.2428068-2-yhlee@isslab.korea.ac.kr
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/usb/gadget/function/f_tcm.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
-index 190d0699a00b3..dec82ef1af06b 100644
---- a/drivers/usb/gadget/function/f_tcm.c
-+++ b/drivers/usb/gadget/function/f_tcm.c
-@@ -137,7 +137,7 @@ static void bot_send_bad_status(struct usbg_cmd *cmd)
- 		req->complete = bot_err_compl;
- 		req->context = cmd;
- 		req->buf = fu->cmd.buf;
--		usb_ep_queue(ep, req, GFP_KERNEL);
-+		usb_ep_queue(ep, req, GFP_ATOMIC);
- 	} else {
- 		bot_enqueue_sense_code(fu, cmd);
- 	}
-@@ -165,7 +165,7 @@ static int bot_send_status(struct usbg_cmd *cmd, bool moved_data)
- 		csw->Status = US_BULK_STAT_OK;
- 		fu->bot_status.req->context = cmd;
- 
--		ret = usb_ep_queue(fu->ep_in, fu->bot_status.req, GFP_KERNEL);
-+		ret = usb_ep_queue(fu->ep_in, fu->bot_status.req, GFP_ATOMIC);
- 		if (ret)
- 			pr_err("%s(%d) ERR: %d\n", __func__, __LINE__, ret);
- 	} else {
--- 
-2.53.0
-
+johannes
