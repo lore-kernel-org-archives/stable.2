@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912463;
-	b=XFxGmY6IcPcUtKtoh96I5KFPa3PjxkPK3s55WRVffLdarBJGEka4WKQ+wQXk0/s5dwku
-	 TC1183vu0WRxQgFaMV/H52I6OCBNW+nS0ltByli4TrEFR8WlnVqx+4aGXqt5F25qpeDtS
-	 MAHty0BIPHc9oPxoS10v4/VaGlVaPhTnP3zr7HpYLUkK+SrHCoWq9Opn/Nwlstur/56Y/
-	 6bKGwMrXMQddl3F4bPLXcIFPHC3K9xxTvCr8A9EHNBpaK4Su/s4N/ZvvTC9BUaFgve3oy
-	 ytAFujf+H0/4C5ZCFHseMUyUOFMfbbBwXMXyYH6q/BS+FKJX/c+jn4DWT2DqW9HYO0A==
+	t=1796912468;
+	b=0vJ6WF8GtEYOknpiOxq0VLmX5DAyGQx1UvoTsgH3wMhjnlELepVHleU7zzKuaA1eCntC
+	 QQHE/j2F1oqym4ZxtWV2LRHKzBOnO3Jp6CPbOt6BvqGTC2fn/Ur7iKYkvLWuUESyTPBaK
+	 mvWB067PW23jQ0Rf5hg5SGlX7eu/jjOUeuoBu+9gqOnPvEiIAZE2sFzopndwjgsudPI4x
+	 hPkpyYQOModyRLzGzXjbk7g2HTHryR3dXYHWgCLzgNBVSy7tV3JdGC5D/iPKje3QpyzfE
+	 vmLhvLwJdGURjt3KbcxhEazYNnIFgKIIco2yM8YgBzfJ3VrARsCB4xIP6yyzOXrTv3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912468;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=d8ZIrVPlAB4Dhwd9tLRV3pUK0XV/ct5pFapz3fSkrxY=;
-	b=aUjn6TfXI1uWDPnt19tvXM9yrA/TVAJP7tRG5L00WOq/agikNdA3PljVW0r1IxHDk7rb
-	 ZGQPxhQhJpvSiShtrHZ73FzHci2TC+GEHDAGaWuakSvlmm5omre3eN789SV+YQswx1axI
-	 S7mQwlSOgtFyGCVfWsLGWsGkn1PriTLRW/IN6r4+vce2Z6F1YYOOyUD2lfOQvrfyltvuW
-	 lGOApYCU2hlnXLEd2eqZxKgYYtmm5L2afaQ2iKHO55jdWYT2eNBysnXePX+08qcvvGWc+
-	 keWiSzkvNpNs7Kt5iQ+UFbsH10LySFAeHwBkAGWWUdKXNXIBKJGpdlr+CSa3VL/SqYQ==
+	bh=3TvZFFjc6Ym7JeGDzOKZgeu4BwpaYVcLMr5AizzQJ14=;
+	b=WNpax3ft9XgrjyEpyWAnNP+HpQsmJLJd2uToVf2F1CM4555f+X4QdNQPRbM6Fl7wae3W
+	 UoTeX95yucbM1cFBh7UAGU0HOhPrkrMqb/Vi/wE9aXvsgs2Y1h6WntpBi/zlZbIRbbnBS
+	 tfcq1bVuxhhoZIwT+0N88Eao8Iufx2N/jdXSQwH/crcIT33JfIFbFpmBhF+2ynCfHliwX
+	 butU9dH2hxR2rEz45g6Lj9iJOa5btfT1GgA7Fd2UarvpvKRFHlvlNJ5zpM5CIwwXnr5eb
+	 7s7260cuSPUvIeM0Jtj4GsNmgsyDm2Wdb+aGQ7EH9ox4XHqnb511rdQhjEv+v0U4J6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pRLOcaCf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C7cY7ZDe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67BB0606A31D;
-	Thu, 10 Dec 2026 14:21:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C3B606A31A;
+	Thu, 10 Dec 2026 14:21:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pRLOcaCf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A25A31F0092B;
-	Thu, 10 Dec 2026 14:21:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C7cY7ZDe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E90CF1F00A04;
+	Thu, 10 Dec 2026 14:21:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912463;
-	bh=d8ZIrVPlAB4Dhwd9tLRV3pUK0XV/ct5pFapz3fSkrxY=;
+	s=korg; t=1796912468;
+	bh=3TvZFFjc6Ym7JeGDzOKZgeu4BwpaYVcLMr5AizzQJ14=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pRLOcaCfSj0WmK2nSs5oBI9antjuPyNDIf3jnDHxF7GTXtnyB9wjWBFeXtIKoD6Ye
-	 6rguw5ojbz+pQahz4WVDhEtLuSwj8GPCi/IcfQY7DW5rtX2fgS8Xu26hlCFlJY8OPH
-	 3ojsEYPMflHVLptTIu6qW6y5Gqyqjk8mi+VNyoNM=
+	b=C7cY7ZDeY6/H9QUHVMqDKdfAIIENKwoRmdHkQgxwJaaRZrKs8syKMHj3nlmqQZ5Zg
+	 5cqBoDdiSfVQbK3eG8jib0bsfySIjpwBoys6u6t6ty5X8S/8l5kSBS9sqWhMVB/P8E
+	 ftg0fiC6A3Q1T6NJp/KWvAS7CM4X18j7f2Nb2O78=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
+	Daejun Park <daejun7.park@samsung.com>,
+	Gao Xiang <xiang@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 324/588] bpf: Dont let lwt_in progs call into IPv6 when it is disabled
-Date: Thu, 10 Dec 2026 14:36:36 +0100
-Message-ID: <20261210134040.333650168@linuxfoundation.org>
+Subject: [PATCH 6.18 326/588] erofs: apply the stacked fs check to extra file-backed devices
+Date: Thu, 10 Dec 2026 14:36:38 +0100
+Message-ID: <20261210134040.391643383@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -67,50 +68,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Daejun Park <daejun7.park@samsung.com>
 
-[ Upstream commit 95f1d5e4abb79fe85a54f7a46b41f297ce533c31 ]
+[ Upstream commit e9aeaa63fd94b0d2bb9b303be5774b33ca9c01cf ]
 
-With ipv6.disable=1, inet6_init() returns before it registers any pernet
-subsystem. Thus net->ipv6.devconf_all and net->ipv6.seg6_data stay NULL.
-IS_ENABLED(CONFIG_IPV6) only says that the code is built in.
-bpf_lwt_input_reroute() and bpf_push_seg6_encap() call into IPv6, but do
-not test ipv6_mod_enabled(). An lwt_in prog also runs with ipv6.disable=1,
-and skb->protocol == htons(ETH_P_IPV6) does not prove that IPv6 is enabled.
-Thus the kernel dereferences NULL and crashes.
+erofs_fc_fill_super() rejects a file-backed mount whose image is on a
+file-backed EROFS or on a filesystem with s_stack_depth set. This
+bounds the nesting of reads. Extra devices given by device= are not
+checked. File-backed mounts can still nest through them without limit.
 
-Return -EAFNOSUPPORT before these calls if ipv6_mod_enabled() is false.
-BPF_LWT_REROUTE then drops an IPv6 skb. With IPv6 enabled nothing changes.
+Apply the same check to extra devices.
 
-The first Fixes tag is for bpf_push_seg6_encap(), which never had this
-test. The second tag is for bpf_lwt_input_reroute(). Until that commit it
-used ipv6_stub, which returned -EAFNOSUPPORT with ipv6.disable=1.
-
-Fixes: fe94cc290f53 ("bpf: Add IPv6 Segment Routing helpers")
-Fixes: ad84b1eefe28 ("bpf: remove ipv6_bpf_stub completely and use direct function calls")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261101190535.1454146-25-alexei.starovoitov@gmail.com
-[ sashal: Dropped the lwt_bpf.c hunk because this tree still uses ipv6_stub there, and only the filter.c ipv6_mod_enabled() guard was applied. ]
+Fixes: fb176750266a ("erofs: add file-backed mount support")
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+Reviewed-by: Gao Xiang <xiang@kernel.org>
+Signed-off-by: Gao Xiang (Docker) <xiang@kernel.org>
+[ sashal: Kept the existing fileio-mode guard around the stacked-fs check and placed the new helper after the z_erofs_parse_cfgs() stub, due to context differences. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/filter.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ fs/erofs/super.c | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 49081056f925f..5e535bfb8dc07 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -6639,6 +6639,10 @@ static int bpf_push_seg6_encap(struct sk_buff *skb, u32 type, void *hdr, u32 len
- 	int err;
- 	struct ipv6_sr_hdr *srh = (struct ipv6_sr_hdr *)hdr;
+diff --git a/fs/erofs/super.c b/fs/erofs/super.c
+index e6725e9847bed..b48aadd8ccb54 100644
+--- a/fs/erofs/super.c
++++ b/fs/erofs/super.c
+@@ -133,6 +133,14 @@ static int z_erofs_parse_cfgs(struct super_block *sb,
+ }
+ #endif
  
-+	/* With ipv6.disable=1 the netns has no seg6 data and no IPv6 tables. */
-+	if (!ipv6_mod_enabled())
-+		return -EAFNOSUPPORT;
++/* see the comment in erofs_fc_fill_super() */
++static bool erofs_is_stacked_file(struct file *file)
++{
++	struct super_block *sb = file_inode(file)->i_sb;
 +
- 	if (!seg6_validate_srh(srh, len, false))
- 		return -EINVAL;
- 
++	return (sb->s_op == &erofs_sops && !sb->s_bdev) || sb->s_stack_depth;
++}
++
+ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
+ 			     struct erofs_device_info *dif, erofs_off_t *pos)
+ {
+@@ -178,6 +186,11 @@ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
+ 		} else if (!S_ISREG(file_inode(file)->i_mode)) {
+ 			fput(file);
+ 			return -EINVAL;
++		} else if (erofs_is_stacked_file(file)) {
++			erofs_err(sb, "%s: file-backed devices cannot be on stacked fses",
++				  dif->path);
++			fput(file);
++			return -EINVAL;
+ 		}
+ 		if (!dif->dax_dev && test_opt(&sbi->opt, DAX_ALWAYS)) {
+ 			erofs_info(sb, "DAX unsupported by %s. Turning off DAX.",
+@@ -660,10 +673,7 @@ static int erofs_fc_fill_super(struct super_block *sb, struct fs_context *fc)
+ 		 * may also require adjusting FILESYSTEM_MAX_STACK_DEPTH.
+ 		 */
+ 		if (erofs_is_fileio_mode(sbi)) {
+-			inode = file_inode(sbi->dif0.file);
+-			if ((inode->i_sb->s_op == &erofs_sops &&
+-			     !inode->i_sb->s_bdev) ||
+-			    inode->i_sb->s_stack_depth) {
++			if (erofs_is_stacked_file(sbi->dif0.file)) {
+ 				erofs_err(sb, "file-backed mounts cannot be applied to stacked fses");
+ 				return -ENOTBLK;
+ 			}
 -- 
 2.53.0
 
