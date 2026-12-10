@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895873;
-	b=AqN7uc7JaTlEz2PfPJqF+SpYppADmR2EeQ9inOvTAa9yez0gcDNF4MsGlmC5lQ4Bo5YI
-	 oBjkasPaABhHuUWkQ/IWpF9uLsUV/SX8ycvihS6pqk5z56ndAXLqGkZcoa5xnlb1hWyEh
-	 vshPHDLlR5mQVrOKEKGLVPc524oijJ4IUCEucTWOR3DCselp0mMSKniJjkwGgWmcApoKH
-	 3FMUU5+zO5ZSbIi4fLokw+mGC67YRXXyr2d8DtJi/IG9vMzxbX2difmMkbrbTGjEP7KWQ
-	 75zcz8k/vlNQ1laETOG/onhQTDTb/zigVqKzSiDMqO6Szc0VKFSst/etEbx63i8OZzg==
+	t=1796895881;
+	b=Nup2toizs54Mr3knkJiYrCq3GbccQwrL6nSQmPiW5Rux+yvy4IOjCRLQMRmTkUz/Pd2Y
+	 ehjXBWedVqZvf2k3YHtwaru2gTijVbOKApCC5ro3FV1UJfchsPhaT82rE817h3K7T4LBv
+	 tvog9ApjPnnlNnR/Hua8OCWGAOKLib9obBxES9yDbVGV927bSE/daPc8mK1FKD4kynDlP
+	 zgDJon0KZZH2ejwHPwXzC6Jf7JuCIfQ0qmD9kM2r0ab+i4hPClq1t8pGrkHcBDGt2JOJx
+	 FzTzSXwa2zXszw0b4hx2rmoowi4CxD0uwCyxefPEbLdhrK0YHUvcC/NP6PxsYO2lJUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895873;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895881;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hZWqB9fam25VUJE02bN2EQFm4h6hrzAIfA06sS9nasc=;
-	b=5WChCtoUOQnSBUYiut3aiknbBNaXlqYp+Rwncj900SwrSoFIsccbp3RigdCMYKK6tWg3
-	 ME1IcC1TieCk79wUpLwHgWoNCPct8RzNr7i7OW0HH0LFqFxQp77nNN1oYh8x3ZhIQenBt
-	 d7PdrjkkNYKzErXTIlWHYoh0cxXJsNXqTcftFMB8uf7GucrBHhC7hcafNhypV1qf4dCkH
-	 c5Hm/hh+BIRLCwHfACv+ZBjRTVtGdrjBxI+/yoq/fTxyQy8mI2H30VNtuT8zhcjajRA/d
-	 E9POhqRl6nJ9emDZ/tzSOmMIu4omCpwXRE58RI91MC6RsgFruv5xJukSpaDDIVE+V1Q==
+	bh=PafhXa1o/7gELL//+CtI5DrOiKI+IYRr0hOkGzt1zpY=;
+	b=2UaZRPDHXSIjxcXPDsOWgimhBwKQYPP7MUlIPC89N9eiI7KEOBjyrvENDje6kQsDRygz
+	 S3Pvb1HpZWId3mB++gB8FH7uuliOQcbQ3HcQXMn9vqKgyPuCiho7GTI8qFjsM0VBCH00R
+	 uwYZO5jNGf3GIhBK+ICtY4e0AM72dBeUzdu1aLnu9heQOeNIZSkm1DRE29x2AXPXGwO1e
+	 QpgHnLITXgAWDWWWrUn7yfqlkgx3qvO0xkIUVDnlPF7U5pRjzdw5sENiDPdDqMmTh6Axm
+	 wG0u5sWgFjOulVXL5hPLY47H3ZqKVU9XWUUPPm/1ytxrRuGzBb3rHdPsdsDl1AduTbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="W/6+lLKb";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hcn7Cl4u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4409F606A31A
-	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:44:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28B3606A323
+	for <stable@vger.kernel.org>; Thu, 10 Dec 2026 09:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W/6+lLKb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 556CC1F00A07;
-	Thu, 10 Dec 2026 09:44:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hcn7Cl4u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 002391F0092B;
+	Thu, 10 Dec 2026 09:44:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796895872;
-	bh=hZWqB9fam25VUJE02bN2EQFm4h6hrzAIfA06sS9nasc=;
+	s=korg; t=1796895881;
+	bh=PafhXa1o/7gELL//+CtI5DrOiKI+IYRr0hOkGzt1zpY=;
 	h=Subject:To:Cc:From:Date;
-	b=W/6+lLKb+RNGMvt3V56Qdp33nhBlvE+79DL/ue75fRY10KfdPkt4TA++uuCP6YdJz
-	 CEs0OYbGKQG/eWGqEHg51xYWMSPyETeNV/PO2HiQ9Tdfuu8wIjH7BglrEj062zjGs9
-	 y54h6sl2xzzFPXbjAIhsOATqzGoIyxJGlOAFGAoA=
-Subject: FAILED: patch "[PATCH] xsk: set network header on skb at generic transmit" failed to apply to 6.18-stable tree
+	b=hcn7Cl4uPWbyvrlSAOv7Yqo4CGeydcYw4P56S/Lr8eOs5obmVbqNJmbWGDks3+4BS
+	 8frxTtAU3H+DgQJyHmaHrBIPAY6e9H+TVja3fOoQ4I6C5mGLFER2eJuHaaGGZbF6WM
+	 0lZOcubp8kYMM65cN78aa6IC8FcqxshTCdak2mQQ=
+Subject: FAILED: patch "[PATCH] xsk: set network header on skb at generic transmit" failed to apply to 6.12-stable tree
 To: kerneljasonxing@gmail.com,jamessawyer@outlook.com,maciej.fijalkowski@intel.com,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Thu, 10 Dec 2026 10:44:30 +0100
-Message-ID: <2026121030-siesta-vagabond-1491@gregkh>
+Message-ID: <2026121030-tinsmith-blooming-f0f0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x ef7bf0628915c18d9391fb0c1fa78b581ab2c4be
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121030-siesta-vagabond-1491@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121030-tinsmith-blooming-f0f0@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
