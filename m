@@ -1,49 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980714;
-	b=NQRlhEYNG3eoJwArkYq5OZrxb3SdRNbIkJt+jxpq4utHx/ZM5LfzREaomfT/f47xT69O
-	 cLxMl/HSjVPBCOswhM2wIpeEeLPxRZ39ce2x5MMDDlaQ6gldfmMTMTGpnkgnByfLV1TZa
-	 ZRHAe9gMmege3eAW4RD1FfqxTBO4mIlsbWBUwgdaKUaVdqmu+7bQwgTLX4+7lr9ApUauV
-	 j6TPsht4jYl/l0wHZqt/kSV2uiQ5gP3GIj5kSvOw0dki065ujZn8JnexyWFemtM29I6x3
-	 RTsgBwzKtZjEJJVjZfLjf8nWeSgBBnGD6NB6OIl0hhJhNKcBIDP23njgHSFGrgkEOsQ==
+	t=1796980736;
+	b=OYvhFdbq6B06ZA/QvWx0TwxDQZ7Xb0tZSvMuAPnxPkPMzpmmc3Kb954dOXQK0Sx6K/Qc
+	 Nca69FsdEJirpS8H52c/aNiN/D3yPAcBgprjmEPVlMG0OwiqN/LGn9X/c4bflBX0Mfo+g
+	 Dh+9eaCz0wvzws7HHIC9IfeBVxsIngwM42FnzAu2MYiWJssfneyStW2GImnBblYQqmS8e
+	 RDgkuLVXTGRUtXYikvCscCZO54HVXlbo367lSTmdlo3w/gHpapQANf94HnI7sfpfl2MjS
+	 PrQbfAwk0yvpbCnOGGiS9pu5Ru9wkckDb8tmtXNbSZDRD8Td1NKFlQkmNtaxzpa6/9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980736;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=98g538xhv0iPzdXCt2XlbwzWrifqrzHEbu6rvMp7gaI=;
-	b=bLTnksls4Nn06EtatKOUKuxsI2VFmL93EX6KEgjb3DRQ5FNg1BnfrkDhSWyBx4k4FbOw
-	 gjJK5Ggx1PuJRjOdUVKjQovpLdkvCw+CFivyG05bDvKxJnCwZ7yxy9KmUYiS4/DdoaHUt
-	 NSBZdUbAa9bCrieGRO/im3Bot6LoJlCflO/9lwLNPrfTuULsAzbeC2kNJPmFAmXCAhjV7
-	 rx1Uxuj5zLDQasJN5f6Qe1P1KLlRHayjW5og4BcfO/ffpC70NuMYSM+AizwCR9WEE59VA
-	 26cbAP70geQEGijqYt3C5d3rndt7XbEW5747Wvxiqp5vyrb83TzQe/yh87RyU/5DyFg==
+	bh=bFsJEWGAWhDRpTg5OcodYn4+J7Ojsh650kYgGfUGFrs=;
+	b=5sPTctBRjwWvozQcpnzjOFMA/UvjIOEAZXOIoujDR0Dg5bpqnGMFAJLC3fh9/88KHRb+
+	 Z4qQBg2RBvU1EU/OBnfZyx6nUpdZLDZwDTuOxNMxFqV2HjrbGvoovILuVEPgrP830SKqP
+	 4+mCjc3DvUKLdXYW70ZLPr/IC2L1HSYukvID8wKSmOAkr0e4bFDUftLYQfVQ8Hv05w/3R
+	 M9+IFhu0AZEN1HOlL6CR3E6EBgd7nGeajxTKWyMRXa0yO9tuFv2mj9Pc+r9YYrFbGC6ZK
+	 Fx6ncsh3l/qmm3g6S4PLy3P5sy79tmjDpEHLSi2odSVchmdEqAQFvR75tY8ot7S03GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=B3azTAOO;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A2zxx2J9;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12BE606A31A;
-	Fri, 11 Dec 2026 09:18:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D12BE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D7F7606A31A;
+	Fri, 11 Dec 2026 09:18:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D7F7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=B3azTAOO
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A2zxx2J9
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709646eaa;
-	Fri, 11 Dec 2026 17:18:29 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70964c94e;
+	Fri, 11 Dec 2026 17:18:52 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: linux-kernel@vger.kernel.org,
-	Alexandru Ciobotaru <alcioa@amazon.com>
-Cc: aws-nitro-enclaves-devel@amazon.com,
+To: linux-watchdog@vger.kernel.org,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	imx@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] nitro_enclaves: initialize cmd_reply_wait_q before enabling MSI-X
-Date: Fri, 11 Dec 2026 17:18:27 +0800
-Message-ID: <20261211091828.555778-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] watchdog: imx2_wdt: set the drvdata before requesting the IRQ
+Date: Fri, 11 Dec 2026 17:18:50 +0800
+Message-ID: <20261211091851.556369-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -55,99 +59,83 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26465993303a1kunm4601c6eccf7f9
+X-HM-Tid: 0aa26465f32b03a1kunm7cc272accf845
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGk9NVk5IS0hLTU1CTE9CTVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQ05OVksdT0tOQktNQh9IQlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=B3azTAOONj+3Hw9JdUefjEwGHIh7nXDOSI2xQ/m5b6XSAm8vuxR4P1lMCYGuJkwL3X5vXjSPD1EuRDSaJLzDZQ/YQOx0U1KD+SxXQj5bG9dMomu3sFwM9NL7PkF1v2W9zhiTCNTzUTjgdDUHdsqjmesINkVdyuIM9peDsZoANhg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=98g538xhv0iPzdXCt2XlbwzWrifqrzHEbu6rvMp7gaI=;
+	b=A2zxx2J9cs4inMQFL/PmxIdJh0voh4G5YdMOi41emz5tgO4P14B3iDD+RXV8WBh8M+EXNf0gP0JKMWrErRCJkrS3sn6ImnNNdIu8pNCsmwuLFve3+NNzkGaYwyT6znvzB4VMl+FzC3wL8w/el/Li/9Xjigo5qgjlXN/ifVkC4rI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=bFsJEWGAWhDRpTg5OcodYn4+J7Ojsh650kYgGfUGFrs=;
 	h=date:mime-version:subject:message-id:from;
 
-ne_pci_probe() calls ne_setup_msix() and then disables and re-enables
-the device before initializing cmd_reply_wait_q, the enclave list and
-its mutexes.  ne_pci_dev is kzalloc'ed, so a reply MSI-X that arrives
-after request_irq() reaches ne_reply_handler() with an all-zero
-waitqueue and wake_up() faults in __wake_up_common.
+imx2_wdt_probe() requests the pretimeout interrupt and only later calls
+watchdog_set_drvdata(wdog, wdev).  The handler starts with
+wdev = watchdog_get_drvdata(wdog) and immediately dereferences
+wdev->regmap, so an interrupt delivered in between uses a NULL wdev.
 
-The device is enabled again at the end of the same sequence
-(ne_pci_dev_enable()), which is exactly when a hypervisor reply or a
-leftover notification can be raised, and nothing in the probe
-serializes the handler against the initialization.
+The WDOG cannot be stopped by software once the bootloader has started
+it, and the driver does not mask or clear WICR before request_irq(), so
+a pending pretimeout interrupt is delivered as soon as the IRQ is
+enabled.
 
-Initialize cmd_reply_avail, cmd_reply_wait_q, enclaves_list and the two
-mutexes, and record ne_pci_dev->pdev, right after pci_set_drvdata()
-and before ne_setup_msix().  The teardown paths do not touch these
-fields, so their failure handling is unchanged.
+Set the drvdata right after wdev->data is read and before
+platform_get_irq()/devm_request_irq(); drop the later assignment.
 
-The crash seen when the interrupt arrives during the window:
+The crash seen when a pending interrupt is delivered during the window:
 
- BUG: KASAN: null-ptr-deref in __wake_up_common+0x62/0x110
- Read of size 8 at addr 0000000000000000 by task sh/90
+ BUG: KASAN: null-ptr-deref in imx2_wdt_isr+0x2a/0x70 [imx2_wdt]
+ Read of size 8 at addr 0000000000000008 by task insmod/80
  Call Trace:
   <IRQ>
-  __wake_up_common+0x62/0x110
-  __wake_up+0x36/0x60
-  ne_reply_handler+0x3d/0x50 [nitro_enclaves]
+  imx2_wdt_isr+0x2a/0x70 [imx2_wdt]
   __handle_irq_event_percpu+0x115/0x430
   handle_irq_event+0x59/0xc0
-  handle_edge_irq+0x1a1/0x360
+  handle_simple_irq+0xdf/0x100
+  resend_irqs+0xac/0xe0
+  tasklet_action_common+0x187/0x200
   </IRQ>
 
-Fixes: 89308c11ae3b ("nitro_enclaves: Init PCI device driver")
+Fixes: 39487f6688a5 ("watchdog: imx2_wdt: add pretimeout function support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/virt/nitro_enclaves/ne_pci_dev.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/watchdog/imx2_wdt.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Tested on Linux 7.3.0 (x86_64, KASAN + LOCKDEP) with a QEMU e1000e
-as the MSI-X stand-in (its MSI-X table lives in BAR3, which matches
-PCI_BAR_NE); a stub maps the OTHER interrupt cause to vector 0 and
-raises it through ICS, and kprobe_widen holds the probe after
-request_threaded_irq.  Before the patch three runs crashed with
-"trying to register non-static key" and KASAN null-ptr-deref in
-__wake_up_common (stack ne_reply_handler); with the patch the same run
-delivered the MSI in the window and the probe continued with no splat
-(it then fails at ne_pci_dev_enable() because the stand-in's MSI-X
-table does not return the NE version register value; that is an
-artifact of the stand-in).  Compile-tested before and after with W=1
-and default options, no new warnings; checkpatch --strict clean.
+Tested on Linux 7.3.0 (x86_64, KASAN + LOCKDEP).  That kernel is
+built without CONFIG_WATCHDOG_CORE, so a small module provides the
+three missing watchdog core symbols; the driver itself is unmodified.
+A platform stub with a fake MMIO page and a virtual IRQ plus
+kprobe_widen on devm_request_threaded_irq was used.  Before the patch
+three runs crashed with KASAN null-ptr-deref in imx2_wdt_isr (address
+0x8, wdev->regmap); with the patch the same run executed the handler
+399 times inside the window and completed the probe with no splat.
+Compile-tested before and after with W=1 and default options, no new
+warnings; checkpatch --strict clean.
 
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index 3e1455d50526..c20c3247abd1 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -499,6 +499,13 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
+index 4240732b2c34..58e82ae028ef 100644
+--- a/drivers/watchdog/imx2_wdt.c
++++ b/drivers/watchdog/imx2_wdt.c
+@@ -305,6 +305,8 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
  
- 	pci_set_drvdata(pdev, ne_pci_dev);
+ 	wdev->data = of_device_get_match_data(dev);
  
-+	atomic_set(&ne_pci_dev->cmd_reply_avail, 0);
-+	init_waitqueue_head(&ne_pci_dev->cmd_reply_wait_q);
-+	INIT_LIST_HEAD(&ne_pci_dev->enclaves_list);
-+	mutex_init(&ne_pci_dev->enclaves_list_mutex);
-+	mutex_init(&ne_pci_dev->pci_dev_mutex);
-+	ne_pci_dev->pdev = pdev;
++	watchdog_set_drvdata(wdog, wdev);
 +
- 	rc = ne_setup_msix(pdev);
- 	if (rc < 0) {
- 		dev_err(&pdev->dev, "Error in pci dev msix setup [rc=%d]\n", rc);
-@@ -515,13 +522,6 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto teardown_msix;
- 	}
- 
--	atomic_set(&ne_pci_dev->cmd_reply_avail, 0);
--	init_waitqueue_head(&ne_pci_dev->cmd_reply_wait_q);
--	INIT_LIST_HEAD(&ne_pci_dev->enclaves_list);
--	mutex_init(&ne_pci_dev->enclaves_list_mutex);
--	mutex_init(&ne_pci_dev->pci_dev_mutex);
--	ne_pci_dev->pdev = pdev;
--
- 	ne_devs.ne_pci_dev = ne_pci_dev;
- 
- 	rc = misc_register(ne_devs.ne_misc_dev);
+ 	ret = platform_get_irq(pdev, 0);
+ 	if (ret > 0)
+ 		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
+@@ -341,7 +343,6 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
+ 	 */
+ 	wdev->no_ping = !of_device_is_compatible(dev->of_node, "fsl,imx7d-wdt");
+ 	platform_set_drvdata(pdev, wdog);
+-	watchdog_set_drvdata(wdog, wdev);
+ 	watchdog_set_nowayout(wdog, nowayout);
+ 	watchdog_set_restart_priority(wdog, 128);
+ 	watchdog_init_timeout(wdog, timeout, dev);
 -- 
 2.43.0
 
