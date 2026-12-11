@@ -1,79 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796964631;
-	b=1n2Yov85lPltVFsgq6r0jv8s5DGygDk+DaqUwZSkdrwpusBOOkxazKZXGpozbD5O9vJ2
-	 3CnkN5aH/m4MpEQtPbRWpNc7cTb+7w0BMObELaJHkk9v7r4gycVWHcC5higiWCIudROH4
-	 dLHmg463InYpI8MA2MTFCclMtykZDBFJ+Am3xXxtXuz+4X5NLJThqDfXqI4j+F/QgNBJ5
-	 Cnh2J7wMw1rxJLmOKcxViMBNc0oL+1BUzwL5TWxM8r25tSMvpr/GfwoccSAIVZDiBfZmS
-	 6fRoq5ciCi4nPQ94OV0LU+Wqy8bNxmvwYs71s4p5X+7RH7UwLGSSd/tceP2/26Nzfkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796964631;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tdat+v9pYeLwDlqgQhUpcBN3DrmzC2zA3g6QyZxpNtc=;
-	b=QnhaAQ3SEbSsQbLLjFB0PYomXoMDysTqgLMLf7qttTjY1N/HhDkuaDbeq6eOXXNKL9Cr
-	 ntApkzWIOippWEZBlgsitTuoQ4lyKE0F2XoznOxoiBMaY9Ss05kBjCGtkaRQPOv4iCoX1
-	 Lwf1AttnKppERf41foLvLcC9m/k+QyupuxRhjIVJcmh1/gG79m2I+pNuS22ym9KgNalvQ
-	 LHDhgGY/agrmoB/8v/mIPvy6gymW2Av53U48F3ANfK0Du5vveQv551C7eeru08RwhfwDe
-	 5SieviVbm9XSMc2qdoerPcYz4rjTeGwqOqqOHaaU/4/iv0r70nacvQQrqHk06LxqHvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQxznCYw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.19.206
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796964742;
+	b=0ZeV15WLCXpgjY1ExKOvZQNgMSa/Ve6rVGN/tqbbjySWEPLCH7nVC5Z1YlD4n/Wn2yzo
+	 wFoZGR0s2cG+uVn2LipezJekYCPpcg6alInH/Br7Sm/SOKxf6eP5fBad+hbkjkRtwrlgB
+	 RVRbtokBIsUyXJxA2ymy8jDwFsY58JXX4FxTAzYYDNVYFac+0gmz6EIeX+2zHA+YFdYuu
+	 mT1QO6IGxdkHuUWUfn2W+Y99tG9H/YQqIudT7gFIRXDI31WUdK0NNwgiR7lvoV2mM47wM
+	 4cPGQ6lGkLu6rN1v61uP42v4PJsAINPlCWacPNc7KpPHnCVVxTlw7W3YY9wXEbxmtYw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796964742;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=QUQTFYZnc9o0PKVmcytr1F4R6zrTSlTj2dMJhFRgXqw=;
+	b=tCGXhW25Js++EWbPB6DsDpknGttTUPEXPkE6OVih7YhpMUkbr7Jfp/eU+hq8sAgIyAgX
+	 Gqv9CirC8oIjbhdWlUsovjA8PDQ9Xj3Ss0hvrEMlBDyhAdeQf/dLQMr32/dPEmZ5JvDEk
+	 r9bfIww4FNaSq+x3X0/pJCFARepzlGv8QKdfeyoVMbhoAEMtzFAWxMt/SiXn2SiHlgspV
+	 vmKfGE2tlo7GYoxKek5hLlNaiTFwysuPqxCb1umxLWtYxWGi4LWTI6/CyHo2TT8vzmJbw
+	 59NasHt+aUwQjOv4X0hpAWfw/zJq+C1pkB3Gx1cs83zXKorfyjj6BIy332xzyEntLSw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=smail.nju.edu.cn;
+	spf=pass smtp.mailfrom=smail.nju.edu.cn;
+	dkim=pass header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=IItt14nl;
+	arc=none smtp.remote-ip=54.207.19.206
+Received: from smtpbgbr1.qq.com (smtpbgbr1.qq.com [54.207.19.206])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4118606A31A;
-	Fri, 11 Dec 2026 04:50:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 787B6606A31A
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 04:52:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 787B6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smail.nju.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smail.nju.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQxznCYw
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796964631;
-	b=ysJ4aMBE1u1s8WpFp8p+Ti1HjLbYdz4TBb3drIHloNZL4z3A7niWQVBl86cIZUwM6sw9
-	 o8kqmpLKd+Jk48+WQt5aR+wD32xC8Uv/SCI62r4cwyQksIX9ZaqTfmXvS3twtHGABdeJx
-	 8SLfTB9ER9noG0BB4snMbTFPXNkKfFZ6hHmm8tTq3HhpKnJzNOFMMvTppXdlfpc7GuefP
-	 F5rng+dCxerFoXr4I9H+etF/U84ROWg56K6f4te/VEMdxNR8kV0mpxF6mORBWHXqb2zfy
-	 vKCxKGrv6JJ5WE59CBg8VkI74+VlXp/EZQIX7pQAdfv8Kjl6Tkojqz1UyO3DmX9Meuw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796964631;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tdat+v9pYeLwDlqgQhUpcBN3DrmzC2zA3g6QyZxpNtc=;
-	b=Vu7qJwkIJzP4mmtdTTHdlgxP4d7JRjqYyDrpDW7X7xdu8ZO9bSeoPTHcK9CIFyEJjVDW
-	 h2y5Igyu7Z12IwR/GsXshs5H5VZULA5KcgRgm+t2tz5TxTlu40GaKXbzmBoSz0VxnH2+4
-	 jtRZBakBr1bkVLkeAeQrgA1tgy82vmQAkaVZdhepU9I3HuEW9byIRCtyBW2Tb7OfiWJoB
-	 KhvhwYLq1Bt9NDQqsB034qiRXmrAFxd8k+inh801xNdKQLP362t0j4ng6yjn6DXQceMni
-	 8iBrvG6QWccbwPa9HAFENHNAPkW54wA+rE+H6Q/+dWMhOx+FT1i9KP8GaOwOk+ZHcqg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B91551F0092B;
-	Fri, 11 Dec 2026 04:50:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796964631;
-	bh=tdat+v9pYeLwDlqgQhUpcBN3DrmzC2zA3g6QyZxpNtc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=XQxznCYwkwZsb4hLNXwGsf6AzbtswXAHZ+2eOf7m7XVnDf503lVpB/p0QJKnb4opv
-	 BFJHxstV5gCByOqwBwrVJKVEPoTuaXh6Q40Bl8EbuQmejfq4AJMLDc97Ee0g0ej6Ao
-	 4cXQQnOITqSVTedaSwcDAtb7j2DBdehML55TD/fsFwlO4fjms0z0NiKv3s4MrliYPt
-	 lnOcRtDKI5C/JlDwXN1lf7bkUNAHifAxGAFtRSemLcnCSWv9bYXfYyVubahL//S7JF
-	 2M9oyXY4g8skFyHoOuYTKFTNJIOD1YBVmZVD/k+8cqHAyWP+sfgtfhLiLPq7xF9fOj
-	 2fW35pz5AZ3mQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3632F524CE;
-	Fri, 11 Dec 2026 04:50:30 +0000 (UTC)
-From: Anubhav Gupta via B4 Relay <devnull+anubhav.gupta.rubrik.com@kernel.org>
-Date: Fri, 11 Dec 2026 04:50:30 +0000
-Subject: [PATCH v2] serial: 8250: always disable IRQ during UART_BUG_TXEN
- startup test
+	dkim=pass (1024-bit key, unprotected) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=IItt14nl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
+	s=iohv2404; t=1796964733;
+	bh=QUQTFYZnc9o0PKVmcytr1F4R6zrTSlTj2dMJhFRgXqw=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=IItt14nl9Tq0s5Kb2uCoboDVbGRowTUFUVTnBcpE4zWg5weN+vWuQQMtcggB2e4xk
+	 mY8Ezb50YFbhAeJmPDW3aGd54vwB1tsrofxSVkq1njXL9ZOhKgIdOwr/5Z+x8x/1F1
+	 gohQM/MSRPfv3zXrgFcMOLvERV8SY4a36eZK9zsc=
+X-QQ-mid: esmtpsz18t1796964729t8fd577d5
+X-QQ-Originating-IP: fTqulPf5pxTcQqLYZJDUC/y3x/9SC5QCLb/s2KgG+4I=
+Received: from hepeiyang-vm.wu.lxd ( [114.212.83.113])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 11 Dec 2026 12:52:07 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 11983653415504330521
+EX-QQ-RecipientCnt: 12
+From: Peiyang He <peiyang_he@smail.nju.edu.cn>
+To: Lyude Paul <lyude.paul@maintainer.cc>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	stable@vger.kernel.org,
+	Simona Vetter <simona@ffwll.ch>,
+	nouveau@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Peiyang He <peiyang_he@smail.nju.edu.cn>
+Subject: [PATCH] drm/nouveau/uvmm: reject OP_MAP_SPARSE overlapping same-job OP_UNMAP
+Date: Fri, 11 Dec 2026 12:51:37 +0800
+Message-ID: <9AFF213AF8BB1CEC+20261211045137.2865420-1-peiyang_he@smail.nju.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,139 +76,170 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-fix-uart-bug-txen-race-v2-1-eec0cfa10ef6@rubrik.com>
-X-B4-Tracking: v=1; b=H4sIABWBG2sC/3WNQQ6CMBBFr0Jm7Zi2EBVX3sOwaMsA1Qhk2hIM4
- e4WjEuXL3n/vwU8sSMP12wBpsl5N/QJ1CED2+m+JXR1YlBCnaQSOTZuxqg5oIkthpl6ZG0JpSm
- buikuSlkDaTwyJXM/vldf9tE8yIbtbTM658PA7708yc37Rcp/kUmixEKXQuRFXp+FvnE07J5HO
- 7ygWtf1AyUCC8rPAAAA
-X-Change-ID: 20261203-fix-uart-bug-txen-race-1b9fdf4822cb
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- Peng Zhang <zhangpeng.00@bytedance.com>, stable@vger.kernel.org, 
- Anubhav Gupta <anubhav.gupta@rubrik.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796964629; l=4777;
- i=anubhav.gupta@rubrik.com; s=20261203; h=from:subject:message-id;
- bh=hfoi1NjwT234MgUifBWu5qRY2Sb/UVaeUm61atPKia4=;
- b=r7Hbla5iuhdn1OywwTH8c6FhLlL75KIQsIKS6gQFe5N6nmEzx8uSkGgp+JPxQr5eOr1F3xOxi
- 4/I5aoIp76PCZC3UZB5Db8+oCRtfsw9umoIUSptApAs1woaNmgWmYSI
-X-Developer-Key: i=anubhav.gupta@rubrik.com; a=ed25519;
- pk=SrvaJv28vz+1w046msUeF6SgDLZ6dshk9u9HNx0hy6g=
-X-Endpoint-Received: by B4 Relay for anubhav.gupta@rubrik.com/20261203 with
- auth_id=1730
-X-Original-From: Anubhav Gupta <anubhav.gupta@rubrik.com>
-Reply-To: anubhav.gupta@rubrik.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
+X-QQ-XMAILINFO: NYaClDVrQHFLY8mqBAA4FYAUo9KoB7AACJMPRBCOzeWfk15E9sKed194
+	XFxP+R4nnc2ybw8ovwwi+qQoGyYE17SwER9IccnD7TdTC/Gy7JFzxJ2w58KC98tPxi+Vu0o
+	PFr26u1Hf4ikRxvo0J+rgEJFjV9oL1BWvjcZ1q2gCiRs6wbQVVXWA/M5GPHM+AwgwsPDw8i
+	Vz7peB0ZqCn0ndqUpc8kA7Nr/BxC1hFRgGv4RPhKfnzTaYvqwDge6otRVZlWthvBwCF3DQi
+	n4cyXEb1edPPuFHACJ49JaWDUgqFR2389sO7o6Je1VzUj6pJLBE2vw4obfY/mAK5ybCi5lu
+	1w3ZcNcRVDMoq/l1hE1vNM3ftuRAPlK4FIu+YRhOIzHedSQrkpnW2wlavAcc65h93EmRJoY
+	Pe2pIay2APCwbMqYrIoLKD1MoMTW338pKD3gNcHAoa9sWeXeUQFIDCqP88KmqxuTO/PdOSj
+	/EDL3jlTVA4f83blkIC3A3NVM9JkbR7OxmacnYibExlAfbx3WFnssqYBcJtNxAPkETAcQ3N
+	jqH61uwBNPvhANnnt9ogDj+7b4P90BW4NQm0ITaTt0X63Jp2TqE0lOb2RIi4fE5FcW5MHPQ
+	kbiter2BwOOxewogExst8zhQKCeA8N1LQt9mnY06ezwHd4SE+5t8tEsxxFNFzSV0zYaCG5X
+	p0Tz9jKARqsCWtqnyWfCtBlMF0VKLqEgAD+i31UqvENxM/Or85L71p3K7JXQfTCbGg4mVO6
+	cRF5Tmw7QTuKi8YL1jCU2MVFH754PbY7IXYO5kBlVVPcg6cav9Ijd2nq0NBEOaT3SEQ3r2u
+	701jP+kOEHcFRSkVreXYscaEm/9Nxddx8nvmEMzHcldsKb8Iu82eOQCiLiJNmRdZq2lqJDY
+	CaZc9xypXCToiHi4QFXSlNl/VYGNpKBHETbNs8IuphZFjnZkbgXpJR7HGLCFbxzlUIAJdYu
+	Aq+AbII3ea3lWFp7CNxZrb0RCNYgX0wbFFpA3WsVgPTV6LNzbtPFsN8ImnlE4csA7Nqz0Ka
+	XUe6j3GERWIO0Ud1+Q
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-RECHKSPAM: 0
 
-From: Anubhav Gupta <anubhav.gupta@rubrik.com>
+In nouveau_uvmm_bind_job_submit(), OP_UNMAP removes the target GPUVA
+from drm_gpuvm immediately, while deferring the raw hardware unmap
+nvif_vmm_raw_unmap() to run() and page table teardown
+nvif_vmm_raw_put() to cleanup(). In contrast, OP_MAP_SPARSE
+synchronously marks the range sparse via nouveau_uvmm_vmm_sparse_ref()
+during submit().
 
-Commit 55d3b282b906 ("[PATCH] Serial: Mobility's 16550A ports need a
-helping hand") added the UART_BUG_TXEN startup self-test at a point
-where port->irq is already registered and enabled. Commit 24b98e8664e1
-("serial: 8250: always disable IRQ during THRE test") later added
-unconditional disable_irq(port->irq) / enable_irq() around
-serial8250_THRE_test() because the live interrupt handler races with
-the test's UART_IIR reads on SMP systems.
+When a single VM_BIND job contains an OP_UNMAP followed by an
+overlapping OP_MAP_SPARSE, drm_gpuvm_interval_empty() already sees an
+empty range, allowing OP_MAP_SPARSE to overwrite a covering PDE with
+NVKM_VMM_PDE_SPARSE (ERR_PTR(-EBUSY)). When run() subsequently executes
+the deferred OP_UNMAP, nvkm_vmm_iter() dereferences that sentinel PDE
+as a struct nvkm_vmm_pt and causes a general protection fault.
 
-However, the second startup self-test immediately below it --
-serial8250_iir_txen_test(), called from serial8250_initialize() --
-toggles UART_IER_THRI and reads UART_IIR in the exact same way without
-disabling port->irq:
+Across separate jobs, bind_validate_map_sparse() already prevents this
+by waiting for any in-flight job with an overlapping OP_UNMAP to
+complete. However, it does not check preceding ops in the *current* job,
+which is not yet on sched->job.list.head and cannot wait on itself.
 
-	serial_port_out(port, UART_IER, UART_IER_THRI);
-	lsr_temt = serial_port_in(port, UART_LSR) & UART_LSR_TEMT;
-	iir_noint = serial_port_in(port, UART_IIR) & UART_IIR_NO_INT;
-	serial_port_out(port, UART_IER, 0);
+Check preceding ops in the same job inside bind_validate_map_sparse()
+and return -EINVAL if an OP_MAP_SPARSE overlaps an earlier OP_UNMAP.
+This mirrors both the VA-range overlap check already used for cross-job
+OP_UNMAP in bind_validate_map_sparse() and the existing handling of
+dirty sparse regions, which waits across jobs in
+bind_validate_map_common() and returns -EINVAL within the same job in
+nouveau_uvmm_bind_job_submit().
 
-guard(uart_port_lock_irqsave)(port) only disables interrupts on the CPU
-calling open(), while serial8250_default_handle_irq() on the IRQ-owning
-CPU reads UART_IIR before acquiring port->lock:
-
-	iir = serial_port_in(port, UART_IIR);
-	ret = serial8250_handle_irq(port, iir);
-
-When open() runs on a CPU other than the IRQ owner, enabling
-UART_IER_THRI legitimately asserts THRE and fires port->irq. If the
-IRQ-owning CPU executes its lockless serial_port_in(port, UART_IIR)
-before the startup CPU reads UART_IIR, that read clears the pending
-THRE interrupt in hardware (0xc2 -> 0xc1). The startup CPU then reads
-UART_IIR_NO_INT (0xc1) with UART_LSR_TEMT (0x60) and falsely sets
-up->bugs |= UART_BUG_TXEN while the port remains open (for /dev/console,
-the remainder of the boot).
-
-While spurious UART_BUG_THRE merely arms a backup timer, spurious
-UART_BUG_TXEN is fatal on Supermicro X11DPT-B servers with an Aspeed
-AST2500 eSPI virtual UART (ttyS1, 0x2f8, IRQ 3): writing THR before
-UART_IIR is read (1,039 / 100,000 [1.04%] guaranteed write-first bursts;
-1,872 / 300,000 across all UART_BUG_TXEN test arms, 100% with internal
-IIR=0xc2 pending, vs. 0 / 150,000 in normal read-first mode) leaves the
-edge-triggered eSPI Virtual Wire stuck HIGH, permanently silencing IRQ 3
-and blocking PID 1 once the 4 KB console xmit buffer fills.
-
-Empirical hardware verification on Supermicro X11DPT-B / AST2500:
-  - Startup probe (different CPU, IRQ 3 enabled): 146 / 10,000 (1.46%)
-  - Startup probe (same CPU as IRQ 3):              0 / 10,000 (0.000%)
-  - Startup probe (with IRQ 3 disabled):            0 / 30,000 (0.000%)
-  - Full OS reboots (unpatched, normal mode):       0 /  6,026 hangs
-  - Full OS reboots (UART_BUG_TXEN, nat + forced): 79 /    136 hangs
-  - Full OS reboots (patched, warm + cold soak):    0 / 10,118 hangs
-    and 0 / 10,118 false UART_BUG_TXEN flags (7,107 warm + 3,011 cold).
-
-Guard the scoped_guard(uart_port_lock_irqsave, port) block in
-serial8250_initialize() with disable_irq(port->irq) / enable_irq() when
-port->irq is non-zero (since serial8250_initialize() also runs for
-polled ports with port->irq == 0), matching serial8250_THRE_test() in
-sleepable open() context.
-
-Fixes: 55d3b282b906 ("[PATCH] Serial: Mobility's 16550A ports need a helping hand")
+Fixes: b88baab82871 ("drm/nouveau: implement new VM_BIND uAPI")
 Cc: stable@vger.kernel.org
-Signed-off-by: Anubhav Gupta <anubhav.gupta@rubrik.com>
+Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
 ---
-Changes in v2:
-- Update Fixes: tag to 55d3b282b906 ("[PATCH] Serial: Mobility's 16550A
-  ports need a helping hand") and adjust the opening paragraph so
-  affected pre-6.1 stable kernels (such as 5.15) are covered.
-- Link to v1: https://patch.msgid.link/20261209-fix-uart-bug-txen-race-v1-1-4a900343d70a@rubrik.com
----
- drivers/tty/serial/8250/8250_port.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+Found during fuzzing with a tool built on top of Syzkaller.
+We mannually wrote PoC and tested the bug is still present
+in the latest nouveau code and confirmed the fix is valid.
 
-diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 36b2b0a2c0..7a5b5fd92a 100644
---- a/drivers/tty/serial/8250/8250_port.c
-+++ b/drivers/tty/serial/8250/8250_port.c
-@@ -2319,11 +2319,18 @@ static void serial8250_iir_txen_test(struct uart_port *port)
- 
- static void serial8250_initialize(struct uart_port *port)
- {
--	guard(uart_port_lock_irqsave)(port);
--	serial_port_out(port, UART_LCR, UART_LCR_WLEN8);
-+	if (port->irq)
-+		disable_irq(port->irq);
-+
-+	scoped_guard(uart_port_lock_irqsave, port) {
-+		serial_port_out(port, UART_LCR, UART_LCR_WLEN8);
-+
-+		serial8250_init_mctrl(port);
-+		serial8250_iir_txen_test(port);
-+	}
- 
--	serial8250_init_mctrl(port);
--	serial8250_iir_txen_test(port);
-+	if (port->irq)
-+		enable_irq(port->irq);
+Oops: general protection fault, probably for non-canonical address 0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
+KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
+CPU: 0 UID: 0 PID: 9526 Comm: kworker/0:4 Not tainted 7.1.0 #47 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Workqueue: nouveau_sched_wq_9865 drm_sched_run_job_work
+RIP: 0010:nvkm_vmm_iter+0x7b5/0x21b0 drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c:572
+Code: df e8 3f 1e 38 fc 4c 89 3b eb 0c e8 f5 7a c9 fb eb 0d e8 ee 7a c9 fb 4c 8b b4 24 98 00 00 00 49 8d 5e 20 49 89 df 49 c1 ef 03 <43> 80 3c 2f 00 74 08 48 89 df e8 1c 1d 38 fc 48 8b 84 24 e0 00 00
+RSP: 0018:ffffc9000a82f1e0 EFLAGS: 00010202
+RAX: ffffffff85f8562b RBX: 0000000000000010 RCX: ffff888123d30000
+RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000006
+RBP: ffffc9000a82f428 R08: 0000000000000000 R09: 0000000000000000
+R10: dffffc0000000000 R11: fffffbfff1f7cc7f R12: ffffc9000a82f324
+R13: dffffc0000000000 R14: fffffffffffffff0 R15: 0000000000000002
+FS:  0000000000000000(0000) GS:ffff88826273e000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f3b78a20d58 CR3: 000000011ccb4000 CR4: 0000000000752ef0
+PKRU: 55555554
+Call Trace:
+ <TASK>
+ nvkm_vmm_ptes_unmap drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c:710 [inline]
+ nvkm_vmm_raw_unmap+0x12b/0x150 drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c:1878
+ nvkm_uvmm_mthd_raw_unmap drivers/gpu/drm/nouveau/nvkm/subdev/mmu/uvmm.c:444 [inline]
+ nvkm_uvmm_mthd_raw drivers/gpu/drm/nouveau/nvkm/subdev/mmu/uvmm.c:483 [inline]
+ nvkm_uvmm_mthd+0x2fb9/0x43e0 drivers/gpu/drm/nouveau/nvkm/subdev/mmu/uvmm.c:503
+ nvkm_ioctl_path drivers/gpu/drm/nouveau/nvkm/core/ioctl.c:278 [inline]
+ nvkm_ioctl+0x341/0x810 drivers/gpu/drm/nouveau/nvkm/core/ioctl.c:300
+ nvif_object_ioctl drivers/gpu/drm/nouveau/nvif/object.c:46 [inline]
+ nvif_object_mthd+0x2fb/0x420 drivers/gpu/drm/nouveau/nvif/object.c:127
+ nvif_vmm_raw_unmap+0xf4/0x130 drivers/gpu/drm/nouveau/nvif/vmm.c:172
+ nouveau_uvmm_sm+0x6a6/0x830 drivers/gpu/drm/nouveau/nouveau_uvmm.c:-1
+ nouveau_uvmm_bind_job_run+0xbf/0x130 drivers/gpu/drm/nouveau/nouveau_uvmm.c:-1
+ nouveau_job_run drivers/gpu/drm/nouveau/nouveau_sched.c:350 [inline]
+ nouveau_sched_run_job+0x67/0xc0 drivers/gpu/drm/nouveau/nouveau_sched.c:364
+ drm_sched_run_job_work+0x905/0xd00 drivers/gpu/drm/scheduler/sched_main.c:1268
+ process_one_work kernel/workqueue.c:3314 [inline]
+ process_scheduled_works+0xa83/0x14c0 kernel/workqueue.c:3397
+ worker_thread+0x932/0xe20 kernel/workqueue.c:3478
+ kthread+0x38d/0x480 kernel/kthread.c:436
+ ret_from_fork+0x4f9/0xb50 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
+
+ drivers/gpu/drm/nouveau/nouveau_uvmm.c | 32 ++++++++++++++++++++++----
+ 1 file changed, 28 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/nouveau/nouveau_uvmm.c b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+index 2026fe6b48c6..760a73bb2ee3 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_uvmm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+@@ -1081,13 +1081,33 @@ bind_validate_op(struct nouveau_job *job,
+ 	return nouveau_uvmm_validate_range(uvmm, op->va.addr, op->va.range);
  }
  
- int serial8250_do_startup(struct uart_port *port)
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261203-fix-uart-bug-txen-race-1b9fdf4822cb
-
-Best regards,
---  
-Anubhav Gupta <anubhav.gupta@rubrik.com>
+-static void
+-bind_validate_map_sparse(struct nouveau_job *job, u64 addr, u64 range)
++static int
++bind_validate_map_sparse(struct nouveau_job *job, struct bind_job_op *cur_op)
+ {
++	struct nouveau_uvmm_bind_job *cur_job = to_uvmm_bind_job(job);
+ 	struct nouveau_sched *sched = job->sched;
+ 	struct nouveau_job *__job;
+ 	struct bind_job_op *op;
+-	u64 end = addr + range;
++	u64 addr = cur_op->va.addr;
++	u64 end = addr + cur_op->va.range;
++
++	/* Reject creating a sparse region overlapping a preceding OP_UNMAP in
++	 * the same job: OP_UNMAP defers raw page table teardown to run() and
++	 * cleanup(), while OP_MAP_SPARSE synchronously marks PDEs/PTEs sparse
++	 * during submit().
++	 */
++	list_for_each_op(op, &cur_job->ops) {
++		if (op == cur_op)
++			break;
++
++		if (op->op == OP_UNMAP) {
++			u64 op_addr = op->va.addr;
++			u64 op_end = op_addr + op->va.range;
++
++			if (!(end <= op_addr || addr >= op_end))
++				return -EINVAL;
++		}
++	}
+ 
+ again:
+ 	spin_lock(&sched->job.list.lock);
+@@ -1110,6 +1130,8 @@ bind_validate_map_sparse(struct nouveau_job *job, u64 addr, u64 range)
+ 		}
+ 	}
+ 	spin_unlock(&sched->job.list.lock);
++
++	return 0;
+ }
+ 
+ static int
+@@ -1171,7 +1193,9 @@ bind_validate_region(struct nouveau_job *job)
+ 		switch (op->op) {
+ 		case OP_MAP_SPARSE:
+ 			sparse = true;
+-			bind_validate_map_sparse(job, op_addr, op_range);
++			ret = bind_validate_map_sparse(job, op);
++			if (ret)
++				return ret;
+ 			fallthrough;
+ 		case OP_MAP:
+ 			ret = bind_validate_map_common(job, op_addr, op_range,
+-- 
+2.43.0
 
 
