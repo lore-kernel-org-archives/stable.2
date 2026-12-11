@@ -1,91 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796978405;
-	b=TtzCmxje0/WRpOxSunQStEpUs0eWW6kbM5zDYZT19RtwLwZGc53noQZROmmlml+9t0Xh
-	 3jU+4Iy3+knISTV9TFY/WcOOjBIDF66HS+NgipZhN6j40uDj0a08IKjBPIDLbYdAPg1re
-	 UuSBTGC0Wif9Gqnpr0szdCWihaxa53KbyVvIJu8RcyrRRO+p7jSe9Ot9eaTDmBumnhdfS
-	 YWQrnOAumdnq4CqGiV7CDwW6IOC71cNNs1dYBy1oOSAh4GxKdU26eBomtjaw3Sj9N00A7
-	 +IsoHRj1oV+wExZHnYpHeUdhz3TgSAY0bIiABd9Bemq8E/F4HGwPQNmH4ria/gqzrkw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978405;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=uym3XhprduX/VNZKUU7qJZ/QBP8ThqwbGKO5yMMuvpU=;
-	b=XjeRIfcJykdwbWd8FguT57qsG5AF7OB1MgMR8YTaf0BY0XRic6Dln4Mf1YNwJKpNY9Ja
-	 Z3jRP+lsNf0xO2av2P8D3A25lWDeu13juoYXY2R8HGQ7Cs9vZV/FAKkSa5Lk0/RGM6rDc
-	 T4rEkOMq2C83Cnv/nNHD+8cvW84jXYnme0Nzq8sHGo7zBd+isGzaIWt/AtZwb/oSj+4+V
-	 Mg0zqz9llVF5QUOlo6Vh30lsb7+cXrEa4WzZVerrUiMpUxW7PSLqGt6vZHyldO1+BFYe9
-	 ijVjkcEdY6eWrHUzneB3Fwv1Z83ifwW0MPpdm61B1dcNBYXIprWZvMfyrHg85s8tk3w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b="mu/YR8wq";
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796978407;
+	b=QaCG7E5qIjx1U5JtHlNQh72yeqnx0NEa+0o6CAHN2f3NjNrUav9eKsXRHPAJ6Trw6cAD
+	 qmN5bu/QP6rOOlp01Sg60aSOXL09AAAxQ+Ela4zdDFRkktHiUHqv0R0QCwd3UdtZ9NJ5p
+	 n1nGLhtxWGiRaJR0Pi4gvItVt/FMF5QcKaKH+04X4qpAJ0h6ZPMNdhFTahDPJ6P6ioBLx
+	 JVCbN4mE3JxMfe01BSJqKIw8+TBpn3GQif8kbxd2/OX6aVSXlWK0kJFLZEq9BiLl8zHL9
+	 rNOAs+xatFc3xNBKxOP/OZ7m/TopFeeJ3ZjNeKJn7M7hbooBiUtnyhKow6Ry4+zs/Eg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978407;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MLvZBoUsUp81V3oBF7TwnahFlUcTcn9/zziR8pZrkwI=;
+	b=TU1ErxZtvoTKvkIENkrgF3E22K5kHzC4g6toZmAS5y46N8Cp6JVjUhERBhduXMor8ir1
+	 ch63hCUVU6K7r/iyQ2PEAgIXw7OFLhD6SBcSHyyOPwxCzPBIAbZ+Uwbds+dNd4CZq6gmH
+	 n2zB9G4SVhvPk3Xeck32iDjdilVB0hL4cqxuu0H6+r2mGPxsHhlH51AnDzqW42MiomfqM
+	 pkBN7SwrtqCZYpulmGEpzmt7HFJKyJU5Nb+nB7KF02dbQbJG9XL1KHoqHKssxjuXPj+Dp
+	 80NEgVjsbwPDMxMbC+kBA/WPa80YMMlZyaYjGpbrtUnQbpOuw0IGh4CIbB+4u0SVcwQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JUyob/ez";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3701C606A680;
+	Fri, 11 Dec 2026 08:40:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JUyob/ez
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796978407;
+	b=eWbmbxVdqj2/NbPsGUFpUFTsNWQW4LFIvNRapEIa64CXdqWwY8UW6rHz3ejmI76Wz4Fh
+	 pPwqB7mNWZiVBdY8OMfX3DfXEl07B/wS06L5WAbGby7HtAxvWPcE20jbZV6kjZnJT5gY9
+	 LhbIBTXWA2GiUqMBBCfinDCSbOE2G7Ak5DOJK0pKLMx15IMDmYquMOBPHWDZ9crP2Dyn3
+	 WOPYf15IKaSAIe3oJvLpm5MhaeE5KBBTQDkW31+FBFoSptlgxA9lSD7rDkAi2QZeUXtLC
+	 HVOvzYSCDaPajkoSbetUfi9mx9nGvOuOToogw54bd92UIj0cQn3mUfEKawdxad32gig==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796978407;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MLvZBoUsUp81V3oBF7TwnahFlUcTcn9/zziR8pZrkwI=;
+	b=jLnzu3kWwX33EYuLWi9r1MRm/tDGczj0P/G8aVhCogtxHko+eGOMCTX6ewDBfCNKmrne
+	 DIgBwEojkftPju7ddpzZnQxWcUAEFM1QRmQQm/7+uK+CF6vTb2Y6TnQkmqUVgLA+P/jZp
+	 0Lb0CGVQSTQAabjVYr5OJRKiU10peypBYHPzQsJd92TUQDXLM9hIoTV5NUSMEsV+D84re
+	 ZkEF1yUE2KelyXrbLRBr7EImT4wn1l0glrPIBtvzrYjpSEeib2jZQ4/GQj5rPsyLf7cMG
+	 Ahi16QvwxjG45oN/KmJFgQ9RIub9EucP8eopy3/iTa5VfclDnAE6RlAEYK43k5rVXMQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B3B606A6A9
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 08:39:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1B3B606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=mu/YR8wq
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so321413f8f.1
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 00:39:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796978390; x=1797583190; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=uym3XhprduX/VNZKUU7qJZ/QBP8ThqwbGKO5yMMuvpU=;
-        b=mu/YR8wq6JkqGlpjGRaL7ETLz7lSS3NyFKeUS58PeZaqYRlrIWsMtgWg8dt/QH+R+e
-         iWFW3yfv5dLPGLXeccvg4oqsiw5N4qXN8heRn8lZLITUmDdREP0w4WS2FYXbRq2ZYu6P
-         889loCUBrkfajsLqVKgnutc1N16jLiGAisg4tx7r2U2igf+NuW4U10pvkzoz5d1AeE0M
-         M7RzVCfFaNagBK/e+nng6Vx/wNJAmNWO9HUpc1XIJIdFVGzInIV1WhbPuhGci4NP/wIM
-         7bD1wDATj/jVI3NnLqRujJ6lxD+aZm0qP/vd7oBN5SX+df/APPA/fCB4c6itVwJ5iH7F
-         Qedg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796978390; x=1797583190;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=uym3XhprduX/VNZKUU7qJZ/QBP8ThqwbGKO5yMMuvpU=;
-        b=yL231WUKfVZuZccJ3zNpM/tkj+WpHjBTXrSDnQHxo/6FCDLBpvcvR69gTVngGEybZY
-         k/dEdXDxio3GB4+k68+txzA7RvMiapxxEBTryuY1FK6x4yceDN/eONmouUR8yY3os1cK
-         cgtZm0EpjbIgnXGfAJRcS5LvdepEZhaSn6Hd1b57FkZW3adPcrczu+hyIkUzXfAdd+qv
-         /yumGyIv5x9yjgNoPksDcf3+22gLV1vu0TBk5bCaKJfTGy3803noOF0l7fMEEL3lyQP+
-         7URrWDm7Ul48gQxLUFFcB2lU6RbQTty/XTDXFzkLfSqyzZcTjerxwiE/TtARh8Uk6Tj6
-         FSuQ==
-X-Forwarded-Encrypted: i=1; AL+hErGkijysJRapZCBoAYHi724fJkWezGjDaI1XcG5HTzrEYM3f+USSXOE80CpdfN55KNpNF/L6Pn8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8KRwYj56f/lC9qH1TOIX5MAS2J1ADraaf4bPaev5B1vPOTpAbK
-	c5+F5G9iT/iyQYAZi6aG4LulJPcaYmsNDmhuoGNXmEH8BQaoKvzabPmhjbl6e/2vd1KE5KzZB8k
-	EiUm9
-X-Gm-Gg: AZFdTZd6nEOzDLzasNMu+1oNVXxm+EPRR1ZtKzA1zH4XO/MkkJjPxIG9T74e2gc4vzL
-	rmRX3ZYhmol1+cUFNK7SJqLEYjqjEXMKc6/hy9gC28+0IZqNrsfP0O9LR/aar8jV1vEN2xKxBYj
-	IzcYrHFHNjFQYiTJTaLYlVlkpEK13qdzZDBVOFlzcYQovBVeQ84a8YpESN4+EMr/TLcG2vqqygx
-	kMLpxI/Hw1e3PKTh67WNkIhKo5q+t6scu/j+rRE/enIdqlB+qVp+xu2NVxSxsSbDYz4cZTSoc7W
-	ULTke6izQWN2JcH6/x0QvZgrIhlH3K71nG8vy7HdAq7KNfetUm5X/VRIzYMJUFPnT5HzR5+HBXN
-	7JsEY1+q7E2RMUXxyXKUpQQdkUTqGOBGYf6sxE0a9lS7ioJ2A6M1N3Ym6vOg5QOjrJWRqdUy9hZ
-	G8LupMel8hT27jGYb4mrYrEP4FQ+o4TvEzixFO/j2gYkcIUQ/h9wkoctEUXyOTQf2VRLYSEQpZs
-	J6uHahYWoisfeBT6wmkicqJhKNHiGpFli/Aqz0/+kBECaohJSItbJVXbftD9k+166WDRQj8ipDQ
-	wYvoRLe+yaa7RExqx/2fBlC852QMqARoXtMmnw9lMJfetLFyJY2kb80DS71MrolUVvT0u1o4FvV
-	P9hzjMFFoRxsMgaxfiR3RiLNlvuDuCUg=
-X-Received: by 2002:a05:600c:a013:b0:4bc:2e1b:ba05 with SMTP id 5b1f17b1804b1-4bc2e1bbc23mr10560685e9.20.1796978389602;
-        Fri, 11 Dec 2026 00:39:49 -0800 (PST)
-Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a33c80sm34949955e9.0.2026.12.11.00.39.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 00:39:49 -0800 (PST)
-From: Alexey Charkov <alchark@flipper.net>
-Subject: [PATCH v3 0/6] gpio: pca953x: Re-check level-triggered interrupts
- that stay active
-Date: Fri, 11 Dec 2026 12:39:31 +0400
-Message-Id: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
+	by smtp.kernel.org (Postfix) with ESMTPS id 21CA01F00A07;
+	Fri, 11 Dec 2026 08:40:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796978407;
+	bh=MLvZBoUsUp81V3oBF7TwnahFlUcTcn9/zziR8pZrkwI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=JUyob/ezs4Cgh9RORzXHa+yJn634RLpT95R/KEBZVR3hSGdRFHJNHCYn7A7eBOS4D
+	 dzn9yV5U1jtOWwSwX58hnf0ysOBx96zgSt2/w+8cnttzgQo6i+aichxxlep6PrRCPZ
+	 su2ZgqTnornR5JAiquELNqIyv5g8MFnUFIzkw43GJnWOYwmmh4rxN/pngnPXRawO0W
+	 3LkPa7wFmjSEgJdbLDCN1SXdYkMTgMuh+Hw2KAGaHCCKKvcs2NpfIO9xbrGylRfBlt
+	 UXy+8r4A+okfCC9jhGiZ3Rk1IAA1hwGLVTGIr0HPRlLo2vzF2s+xY/XxkdGpimuolA
+	 BG6A/BmIYlm0A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 965405271B;
+	Fri, 11 Dec 2026 08:40:05 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Fri, 11 Dec 2026 09:39:53 +0100
+Subject: [PATCH 1/4] ceph: don't add caps to a session that has been torn
+ down
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,138 +84,144 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-ceph-session-reset-fixes-v1-1-63caba1e7917@clyso.com>
+References: <20261211-ceph-session-reset-fixes-v1-0-63caba1e7917@clyso.com>
+In-Reply-To: <20261211-ceph-session-reset-fixes-v1-0-63caba1e7917@clyso.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796978402; l=4641;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=WmhuSVLPS0qYrb2M+urYRnrqYci2A36saWzhIu6RMJA=;
+ b=yDXVQpClxE7qkS8g1JwgwMCFfqLSGAS5Q7zZtYh+PTLXotJ+uYi0OeYQmj1C0/KNkVVT5dZ9k
+ KmuQxTXVKxmC1EhQqij990R5IJotawNZd9av+prOpmTy8xZPiJihnnB
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNyw6CMBQFf4V07TV9EurK/zAuSrlITYNNiw2G8
- O/yWBgXLCc5Z2YiCaPDRC7FRCJml9yrX0CcCmI70z8QXLMw4ZSXjDIFwRqtxAgeM3qIiL2pPYJ
- BY6pSIFeqJss5RGzduIlv953Tu36iHVbbuuhcGl7xs5UzW3d7hAl6FMkMGBhd6YYrqhojr613I
- WA89ziQNZP5T8SpPhRxoGAtlYLVWlbS/ovmef4CeNGJEBkBAAA=
-X-Change-ID: 20261015-pca953x-level-reenable-aeaa863e255b
-To: Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
- Francesco Dolcini <francesco.dolcini@toradex.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- bui duc phuc <phucduc.bui@gmail.com>, Potin Lai <potin.lai.pt@gmail.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-gpio@vger.kernel.org, linux-doc@vger.kernel.org, 
- Alexey Charkov <alchark@flipper.net>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5700; i=alchark@flipper.net;
- h=from:subject:message-id; bh=s8Ugx8bHl+aN5+qKSjmC05Z4LXpF/txrmEufl8cGZSs=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRLbztTGyr6NOSmldDLxzsWSm/ybi26d4vf+CWz39zVc
- vYB6SezOiayMIhxMViKKbLM/bbEdqoR36xdHh5fYeawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
- QyMdYx0jBi5OAZhqYT5Ghk/Rs7ZcKPzEsu7/7ku1G9RyFjXLus24PmN/bGiDxBnV1bMYGe42Sa1
- t+vrMQsJsx1/LPM4bxYU/bi6t+segmN97NXhbMisA
-X-Developer-Key: i=alchark@flipper.net; a=openpgp;
- fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-The pca953x-family expanders only interrupt when an input changes, so
-the driver's emulation of level-triggered interrupts misses a level that
-is still active once its handler has run, or once its consumer enables
-it again. On a Rockchip RK3576 board where the interrupt of a FUSB302
-USB PD controller goes through a TCA6416, this loses messages in most
-USB PD negotiations. With the FUSB302 handling its interrupt in the IRQ
-thread [1], the driver stops getting interrupts altogether after a burst
-of USB PD messages.
+From: Xiubo Li <xiubo.li@clyso.com>
 
-Patch 1 fixes a deadlock that is already there: suspend calls
-disable_irq() with i2c_lock held, which waits for the IRQ thread, which
-takes i2c_lock to read the inputs. Sashiko found it in review of v1,
-which made it far easier to hit, and the rest of the series relies on
-the fix.
+ceph_handle_caps() and handle_reply() check that the session is
+registered, drop mdsc->mutex and only then take s_mutex.  The session
+can be torn down meanwhile from another thread: by the manual session
+reset, by check_new_map() for a rank that is no longer in the map, or
+by ceph_mdsc_close_sessions() at unmount.  Each of them unregisters the
+session and removes its caps under s_mutex.  The message handler then
+goes on with the session as it is:
 
-Patch 2 splits the IRQ handler and bus sync into helpers to make the
-following fixes more digestible. Patches 3-5 are the fixes themselves, all
-candidates for stable as one batch. Patch 6 adds a brief doc paragraph on
-what the emulated level-triggered interrupt logic can and cannot do on
-these chips.
+ - a cap import adds a cap to it, which stays on the inode and whose
+   release is queued on the dead session when the inode is evicted;
+ - a grant, revoke or import for an inode we don't have queues a cap
+   release on it;
+ - ceph_fill_inode() adds the cap a reply carries.
 
-Note that the rescan in patch 3 is deliberately uncapped. A consumer that
-returns IRQ_HANDLED with its line still active storms on any
-level-sensitive interrupt controller as well, and a cap would drop a level
-that is still active, with nothing to retry it for an expander nested
-behind another one.
+Nothing sends or frees what is queued on a session that is no longer
+OPEN, so the cap is leaked when the session is freed:
 
-Deliberate limitations worth mentioning:
-If an expander resumes while another one sharing its parent interrupt
-still keeps it disabled, it handles its active levels once, and leaves
-one still active after that to its next interrupt. A level-triggered
-wakeup interrupt that its consumer enables only after the expander has
-suspended does not abort the suspend, and is re-checked on resume. Of
-the boards in linux-next, only TQ's MBLS1028A and MBa8Mx have a
-level-triggered interrupt (from an Ethernet PHY) on an expander sharing
-its parent interrupt, and a PHY clears its interrupt in its handler.
-Only two Facebook BMCs (ventura2 and rainiera6) nest expanders, and
-nothing there takes an interrupt from a nested one.
+  BUG ceph_cap: Objects remaining on __kmem_cache_shutdown()
 
-Tested on a Flipper One with the FUSB302 interrupt going through a
-TCA6416: Ping floods from another board at either power role, suspend
-to RAM woken by a single Ping and under a Ping flood, and USB PD
-negotiation with an iPhone 17 Pro. With a 50ms delay added after each
-nested handler to widen the window, v1 hangs in suspend under a Ping
-flood, and v2 and v3 do not.
+and when the session is freed before the inode is evicted,
+__ceph_remove_cap() uses it after free (KASAN slab-use-after-free on
+the session allocated by register_session()).  Both were seen on a
+stress run with manual session resets and MDS failovers, the second
+with a delay injected before s_mutex is taken.
 
-[1] https://lore.kernel.org/r/20261127-fusb302-getsourcecap-v2-0-6770eb1e7945@flipper.net
+Have every teardown mark the session CLOSED before it removes the caps
+under s_mutex; the manual reset already does.  Then check the state
+once s_mutex is held: a cap added before that is removed by the
+teardown, and with the session CLOSED drop the cap message, and take a
+reply on it as one without a cap.  The MDS has dropped the session
+together with its caps.
 
-Signed-off-by: Alexey Charkov <alchark@flipper.net>
+Fixes: 2f2dc053404f ("ceph: MDS client")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-Changes in v3:
-- Refactored for clarity into several smaller fixes, each with a shorter
-  commit message (Andy)
-- New patch 6 documenting the emulation of level-triggered interrupts
-  and its limits (Andy)
-- Place the new bools in struct pca953x_chip next to wakeup_path, where
-  they take up existing padding (Andy)
-- Patch 1: enable the interrupt on resume only once the registers are
-  synced, rather than disable it again after a failed sync, which left
-  the IRQ thread a window to spin on unreadable inputs (Sashiko)
-- Patches 3 and 4: have the IRQ thread clear a pending recheck as it
-  reads the inputs, and not read them while the registers are
-  cache-only, so that a recheck racing with suspend is no longer lost
-  (Sashiko)
-- Patch 4: hold off a recheck only while the expander itself is
-  suspended, not while its interrupt is disabled, which another
-  expander sharing it may do (Sashiko)
-- Patch 4: wake the IRQ thread only after dropping i2c_lock (Sashiko)
-- Patch 3: check a nested interrupt's descriptor under RCU before
-  reading its state (Sashiko)
-- Patch 5: abort a suspend only for levels that a last read finds still
-  active, and forget them on the next suspend (Sashiko)
-- Patch 5: check for active levels on suspend only, not on hibernation
-- Note the limitations Sashiko raised on v2 that remain, and why
-- Link to v2: https://patch.msgid.link/20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net
+ fs/ceph/caps.c       | 14 ++++++++++++++
+ fs/ceph/inode.c      | 14 ++++++++++++++
+ fs/ceph/mds_client.c |  4 ++++
+ 3 files changed, 32 insertions(+)
 
-Changes in v2:
-- New patch 1, fixing a deadlock between suspend and the IRQ thread,
-  which v1 made easier to hit (Sashiko)
-- Patch 2: read the inputs again in the handler itself rather than wake
-  the IRQ thread, which would deadlock with suspend (Sashiko) and does
-  nothing for an expander nested behind another one
-- Patch 2: do not re-check a line switched to level triggering while
-  it is disabled, as enabling it re-checks anyway (Sashiko)
-- Patch 2: re-check on resume the lines enabled or left active over
-  suspend, and abort the suspend for a wakeup line left active
-- Rebased onto next-20261208
-- Link to v1: https://patch.msgid.link/20261130-pca953x-level-reenable-v1-1-a989d2505da4@flipper.net
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index cc8748f7e0bd..9f30de8673b7 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -4872,6 +4872,20 @@ void ceph_handle_caps(struct ceph_mds_session *session,
+ 
+ 	mutex_lock(&session->s_mutex);
+ 
++	/*
++	 * The session may have been torn down while we waited for
++	 * s_mutex: its caps are removed, and nothing would ever remove a
++	 * cap added to it now (by an import), or send a cap release
++	 * queued on it.  Every teardown marks the session CLOSED before
++	 * it removes the caps under s_mutex, so a cap added before we see
++	 * CLOSED is removed by it.
++	 */
++	if (READ_ONCE(session->s_state) == CEPH_MDS_SESSION_CLOSED) {
++		doutc(cl, " mds%d session closed, dropping %s\n",
++		      session->s_mds, ceph_cap_op_name(op));
++		goto done;
++	}
++
+ 	if (!inode) {
+ 		doutc(cl, " i don't have ino %llx\n", vino.ino);
+ 
+diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
+index 151879b402c4..ab8524556f41 100644
+--- a/fs/ceph/inode.c
++++ b/fs/ceph/inode.c
+@@ -1136,6 +1136,20 @@ int ceph_fill_inode(struct inode *inode, struct folio *locked_folio,
+ 
+ 	info_caps = le32_to_cpu(info->cap.caps);
+ 
++	/*
++	 * The session may have been torn down while the reply waited for
++	 * its s_mutex: its caps are removed, and nothing would ever remove
++	 * a cap added to it now, or send the release of it.  Take the
++	 * reply as one without a cap.
++	 */
++	if (info_caps && !ceph_in_snap(inode) && session &&
++	    READ_ONCE(session->s_state) == CEPH_MDS_SESSION_CLOSED) {
++		doutc(cl, "%p %llx.%llx mds%d session closed, ignoring caps %s\n",
++		      inode, ceph_vinop(inode), session->s_mds,
++		      ceph_cap_string(info_caps));
++		info_caps = 0;
++	}
++
+ 	/* prealloc new cap struct */
+ 	if (info_caps && !ceph_in_snap(inode)) {
+ 		new_cap = ceph_get_cap(mdsc, caps_reservation);
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index 1f63ef0736de..27c08a9661b5 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -6000,6 +6000,8 @@ static void check_new_map(struct ceph_mds_client *mdsc,
+ 			mutex_unlock(&mdsc->mutex);
+ 
+ 			mutex_lock(&s->s_mutex);
++			/* see ceph_handle_caps() */
++			s->s_state = CEPH_MDS_SESSION_CLOSED;
+ 			cleanup_session_requests(mdsc, s);
+ 			remove_session_caps(s);
+ 			mutex_unlock(&s->s_mutex);
+@@ -6951,6 +6953,8 @@ void ceph_mdsc_close_sessions(struct ceph_mds_client *mdsc)
+ 			__unregister_session(mdsc, session);
+ 			mutex_unlock(&mdsc->mutex);
+ 			mutex_lock(&session->s_mutex);
++			/* see ceph_handle_caps() */
++			session->s_state = CEPH_MDS_SESSION_CLOSED;
+ 			remove_session_caps(session);
+ 			mutex_unlock(&session->s_mutex);
+ 			ceph_put_mds_session(session);
 
----
-Alexey Charkov (6):
-      gpio: pca953x: Don't wait for the IRQ thread under i2c_lock
-      gpio: pca953x: Split the IRQ handler and bus sync into helpers
-      gpio: pca953x: Re-check level-triggered lines after their handlers
-      gpio: pca953x: Re-check level-triggered lines when enabled
-      gpio: pca953x: Abort suspend for an active level-triggered wakeup line
-      Documentation: gpio: pca953x: Describe level-triggered interrupts
+-- 
+2.53.0
 
- Documentation/driver-api/gpio/pca953x.rst |  23 +++
- drivers/gpio/gpio-pca953x.c               | 248 +++++++++++++++++++++++++-----
- 2 files changed, 229 insertions(+), 42 deletions(-)
----
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
-change-id: 20261015-pca953x-level-reenable-aeaa863e255b
-
-Best regards,
---  
-Alexey Charkov <alchark@flipper.net>
 
