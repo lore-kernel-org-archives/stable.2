@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016925;
-	b=xiDnQgowPs23sqS2OD/4Cm5m/RX9HjBLlAfMr9eKZdJ8P/TlrlI9xW54ThHSd8uRVKeE
-	 o45Hp8nB/FDpmAaa5Y0hSs3tIJqRDM5i3MxboO5KFVShqWW9W3pjTJbdmYy5Y+iRnCjjG
-	 Y7iPgTS8+ssE+zRSTjbsp7g2QqyVivIzfPBt02bHpkrzNFypfcYlBnxVlL/AG6K/4LYXG
-	 fn+/nCT/JxKhLB+Lk5YUbKa+WJYQ+moNO6XQ+4h1XtI4LJlefjVB5eQ8KhNX1XsvUdRyO
-	 xjNfUKTkA4zxFmkuWMSuE2be6pFAdayLWTlIkL7TxJEI4udrafUh1V10SC7eSKp2KBw==
+	t=1797016953;
+	b=ByrJ4/AP4V9GaB2YvE2Rnh0qRW+DDFKVt9DNl7nGju0Ujw9DRf5YOnJo0Wtk8j8Y/VSp
+	 VkmaH4boSkJKyyAnjhxGb90j2kHwGonm0zTWLXixfeHUDlh8oTp9OsCK0OFyOpT6ySMY3
+	 YLaVJtA8w8cNlN5fa/7zbI/+2nKTpIpTjLCaITavBH9gN7lk5IMEvJvQuH0HrTSJuafXA
+	 DeRrg9jb6dGyzhHHrIhx3ffuk5MoAbLpV7/bAZoU3FhQe3ZctGp6EQkhw5mv1l7iZecpF
+	 kYWS+9F43mkcu850GS78aCr0HoFm5d++N2zBGxAXtwa2EEaOVHSFjWBqjwgM+XtPjqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016953;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=0nkrhOF4VqQghw7fyoF6rW/hT1LZ0hq2J5ho9v6SmI0=;
-	b=vTN/WRa7eneD6txTjCtJW16GhlUQAJC3rrE1VVhQIazJgtoZbJzdPF9Hb6eBhE3DDdQ/
-	 4VgWwNc1WdxTGBrGiPyaa3p85fkZDAeH4LJooBsZJM082cLig7DMbs2dxkEPlnzk9QVQW
-	 RztjHlCTr/+PyNcG70pUzM2akd3sLo23md5omsBcScKk3cYN8Po2aU72X1dscm2G6z9om
-	 64LvoiQ2UTAEjI1LNJ+finhxVOKPISCC8mlhmVzSq5rFG4ch6YJSeSW49RoafNUAeLqzw
-	 DXp7s1BHYWe5lv/RLiv9E6+cUSqEbhgRgrUzH/u55jpjn3c5o4F70p8O3dNwiUlJv8w==
+	bh=trIl4+zq28NGEn7F7u+ReKbjxVpsui6uBhPB8N2RUJY=;
+	b=TkygUGU4aLHDf/d9UXQjeSJcQezqjga71QMXDLKa2QOP912aMGrT49zxstzVQ8CLY02y
+	 V28NXcIcRIIeyfEugbDIHStgQejgnaPvApItcxzKDqQr3G8ayqrGG1gRzFns//+tIrdMB
+	 l/50cgHPopgH5XY8/4C3ROtVgRExg9yeEqwLJvG8fEYbAeUS/d9dx/vMofBjcJKFzKqR1
+	 WdpU4e9SCJ1K6VQ/bg7Kmh0GiorcIbbfqNoBc2F3com7sYmfSiaUh8Kn2FU43bVp1wCds
+	 HGvW4XqEVUpUjAF8juYKMxxe0bJspNCS6LOKUVVDxJQcpqnoHnGvKadK5YWjX7AjOVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CnApGT2Q;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=XQjilxQO;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A241606A31A;
-	Fri, 11 Dec 2026 19:22:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A241606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A56DA606A31D;
+	Fri, 11 Dec 2026 19:22:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A56DA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CnApGT2Q
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=XQjilxQO
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2c45d2;
-	Sat, 12 Dec 2026 03:22:00 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2c6dd3;
+	Sat, 12 Dec 2026 03:22:28 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 To: Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
 	dmaengine@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
+Cc: Frank Li <Frank.Li@kernel.org>,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] dmaengine: lgm: request the IRQ after the channel setup
-Date: Sat, 12 Dec 2026 03:21:58 +0800
-Message-ID: <20261211192159.2238842-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] dmaengine: mpc512x: request IRQ after channel setup
+Date: Sat, 12 Dec 2026 03:22:25 +0800
+Message-ID: <20261211192227.2240386-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -56,112 +56,146 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2668e230703a1kunmaae17d1aec81a
+X-HM-Tid: 0aa2668e8e5803a1kunmed81cfdcec877
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSRhKVhoZHhlPHhlMGR5NTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSk4ZVkIeQ09JTU0eSRhKSVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
 DKIM-Signature: a=rsa-sha256;
-	b=CnApGT2QUk4XonwiAfDuB066nSrd0O1wTHk8EpAki/j7QMLMv79syLe5iX7pFAYTzlPsTxjpIuGTw/IIeOsnt/ngyp4W7TSTGiizeBlC19xxDaCASBi3V+NOwscSJyjXvXZppWeccotLpnkp9+Cf7L75gfQaYMU0mmBivjjsfQk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=0nkrhOF4VqQghw7fyoF6rW/hT1LZ0hq2J5ho9v6SmI0=;
+	b=XQjilxQOZX2sWuEA1+zylUW5YGn6bk4FGbgXpiTYoNBldkwndL0CcuMQiCatgOvt5+wd8xB7jU5HDfAra/cA0rCeMzNhlHfN1n8TwEBsjWMn6HdnpAxPYlC0t5UpfgAzmI8VK7KhLE7Q884/cdxI2zpajpk9VwCtHuOFW2VwWQs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=trIl4+zq28NGEn7F7u+ReKbjxVpsui6uBhPB8N2RUJY=;
 	h=date:mime-version:subject:message-id:from;
 
-intel_ldma_probe() calls ldma_init_v22(), which requests the DMA interrupt
-at drivers/dma/lgm/lgm-dma.c:1448, before the handler's state exists:
-d->wq is allocated at :1453, d->chans at :1649, and each channel's work
-and vchan are initialized at :1408 and :1410 by the loop that follows the
-allocation.  d comes from devm_kzalloc_obj() at :1570, so d->chans is
-still NULL while the handler is live.
+mpc_dma_probe() requests both interrupt lines before it initializes the
+per-channel lists and locks that mpc_dma_irq() uses. request_irq() at
+drivers/dma/mpc512x_dma.c:958 registers mpc_dma_irq(), while
+spin_lock_init(&mdma->error_status_lock) is at :975,
+INIT_LIST_HEAD(&mchan->active) at :1006, spin_lock_init(&mchan->lock)
+at :1009 and tasklet_setup(&mdma->tasklet, ...) at :1013 (master
+b3b75d4f18c4). mdma comes from devm_kzalloc_obj() (:910), so the lock,
+list and tasklet fields are all zero while the handler is already
+reachable.
 
-devm_request_irq() starts the line and installs the action before it
-returns: __setup_irq() calls irq_startup(desc, IRQ_RESEND, IRQ_START_COND)
-at kernel/irq/manage.c:1773 and then links the action at :1796.  From that
-point until the probe has allocated d->chans, an interrupt on the line
-reaches dma_interrupt(): it reads DMA_IRNCR at :1124, takes
-c = &d->chans[cid] at :1136, and dma_chan_irq() reads
-c->vchan.chan.device at :1103.  With d->chans still NULL this is a NULL
-pointer dereference in interrupt context, which kills the interrupted
-task and can panic the machine.
+__setup_irq() starts the line (kernel/irq/manage.c:1773) and publishes
+the handler with *old_ptr = new (:1796) before request_threaded_irq()
+returns, so an interrupt that arrives in that window runs mpc_dma_irq()
+against the zeroed state. The handler takes
+mdma->error_status_lock (:356), which lockdep reports as a non-static
+key, and then mpc_dma_irq_process() takes mchan->lock (:329) and calls
+list_splice_tail_init(&mchan->active, &mchan->completed) (:340). With
+active.next == NULL, list_empty() compares it against &active, finds
+them different and reports the list as non-empty, so __list_splice()
+writes first->prev at include/linux/list.h:577, that is, at address 8.
 
- BUG: KASAN: null-ptr-deref in dma_interrupt+0xff/0x230 [glue]
- Read of size 8 at addr 0000000000000278 by task swapper/1/0
- CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
- Call Trace:
-  <IRQ>
-  dma_interrupt+0xff/0x230 [glue]
+The result is a NULL pointer write on the interrupt path. Trace from
+the v7.3 test kernel with an unmodified mpc512x_dma module and the
+interrupt injected as described below:
+
+  BUG: KASAN: null-ptr-deref in mpc_dma_irq_process+0xc2/0x240 [mpc512x_dma]
+  Write of size 8 at addr 0000000000000008 by task kworker/1:2/58
+  Call Trace:
+  <TASK>
+  mpc_dma_irq_process+0xc2/0x240 [mpc512x_dma]
+  mpc_dma_irq+0xb0/0x170 [mpc512x_dma]
   __handle_irq_event_percpu+0x115/0x430
   handle_irq_event+0x59/0xc0
-  handle_simple_irq+0xdf/0x100
+  handle_level_irq+0x120/0x250
   handle_irq_desc+0x60/0x80
-  fire_in_hardirq+0x21/0x40 [irq_stub]
-  irq_work_single+0x94/0x110
-  </IRQ>
- BUG: kernel NULL pointer dereference, address: 0000000000000278
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
- RIP: 0010:dma_interrupt+0xff/0x230 [glue]
+  kick_work_fn+0x69/0x80 [kicker]
+  process_one_work+0x59e/0xd00
+  </TASK>
+  BUG: kernel NULL pointer dereference, address: 0000000000000008
+  Oops: Oops: 0002 [#1] SMP KASAN NOPTI
 
-Move the request from ldma_init_v22() into intel_ldma_probe(), after
-ldma_dev_init() resets the controller and clears the channel interrupts.
-The new request is guarded by d->ver == DMA_VER22, the only version that
-calls ldma_init_v22().  By this point d->chans, d->wq, every channel's
-work and vchan, and the controller state are ready.  A failed request
-returns before dma_async_device_register(); devres releases the managed
-resources on probe failure as before.
+0x8 is the offset of prev in struct list_head; without KASAN the same
+store faults and the kernel oopses.
 
-Fixes: 32d31c79a1a4fbc48aab594a4dc9ffa087ab59a3 ("dmaengine: Add Intel LGM SoC DMA support.")
+Move both request_irq() calls to just after tasklet_setup() and before
+the DMA registers are configured, so all the state the handler uses is
+initialized first. The error paths stay valid: a failure in either
+request_irq() reaches err_dispose2 or err_free1 before any register is
+written, and err_free2 still frees both lines when
+dma_async_device_register() fails.
+
+Fixes: 0fb6f739bb612bc989d295056877374b749e721b ("dma: Add MPC512x DMA driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/dma/lgm/lgm-dma.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
-
-Tested on the shared v7.3 KASAN + lockdep kernel.  The module was built
-out-of-tree from the unmodified lgm-dma.c; the #include wrapper only adds
-MODULE_LICENSE.  A stub module supplied a v2.2 controller's register page,
-OF node and a virtual IRQ, and a kretprobe held the probe for 1.5 s after
-devm_request_threaded_irq() returned while a timer injected channel 1
-interrupts on CPU1.  Without this change the guest reported the KASAN
-NULL dereference above and panicked in 3/3 runs; with this change the
-same test completed 200 injections with no report in 2/2 runs.  The test
-is synthetic: it demonstrates the ordering window and its consequence,
-not a natural occurrence on hardware.  On master b3b75d4f18c4 the patch
-applies with git am and checkpatch --strict reports no errors or
-warnings.
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep. The
+driver is PowerPC-only, so mpc512x_dma was built out of tree on x86_64
+from the unmodified v7.3 source, with out_8()/in_be32()/out_be32()
+supplied by a compatibility header that is forced in with -include; the
+driver source itself is not modified. The test uses a reserved page
+(memmap=4K$0x10000000) as the eDMA register block, pre-filled with one
+pending channel bit, a stub module that creates the device tree node
+and an IRQ domain, and an interrupt injected from a work item through
+generic_handle_irq(), which is the same dispatch path a level interrupt
+takes but runs in process context. A kretprobe delays the probe for 3 s
+after request_threaded_irq() returns, so the interrupt is delivered in
+the window between request_irq() and the initialization. Unmodified
+driver: the report above in 3/3 runs. With this patch applied the same
+interrupt was delivered in the same window, mpc_dma_irq_process() was
+entered with a nonzero status (is=0x1000000), and there was no report
+in 1/1 run. The build has no new warnings, and checkpatch --strict
+reports nothing on the diff.
 
 A reproducer is available privately on request.
 
+ drivers/dma/mpc512x_dma.c | 34 +++++++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/dma/lgm/lgm-dma.c b/drivers/dma/lgm/lgm-dma.c
-index fb024946c8cf..2f72f94007d2 100644
---- a/drivers/dma/lgm/lgm-dma.c
-+++ b/drivers/dma/lgm/lgm-dma.c
-@@ -1445,11 +1445,6 @@ static int ldma_init_v22(struct ldma_dev *d, struct platform_device *pdev)
- 	if (d->irq < 0)
- 		return d->irq;
+diff --git a/drivers/dma/mpc512x_dma.c b/drivers/dma/mpc512x_dma.c
+index f67421f2d6d3..094d420d1aa9 100644
+--- a/drivers/dma/mpc512x_dma.c
++++ b/drivers/dma/mpc512x_dma.c
+@@ -955,23 +955,6 @@ static int mpc_dma_probe(struct platform_device *op)
+ 	mdma->tcd = (struct mpc_dma_tcd *)((u8 *)(mdma->regs)
+ 							+ MPC_DMA_TCD_OFFSET);
  
--	ret = devm_request_irq(&pdev->dev, d->irq, dma_interrupt, 0,
--			       DRIVER_NAME, d);
--	if (ret)
--		return ret;
+-	retval = request_irq(mdma->irq, &mpc_dma_irq, 0, DRV_NAME, mdma);
+-	if (retval) {
+-		dev_err(dev, "Error requesting IRQ!\n");
+-		retval = -EINVAL;
+-		goto err_dispose2;
+-	}
 -
- 	d->wq = alloc_ordered_workqueue("dma_wq", WQ_MEM_RECLAIM |
- 			WQ_HIGHPRI);
- 	if (!d->wq)
-@@ -1694,6 +1689,13 @@ static int intel_ldma_probe(struct platform_device *pdev)
+-	if (mdma->is_mpc8308) {
+-		retval = request_irq(mdma->irq2, &mpc_dma_irq, 0,
+-							DRV_NAME, mdma);
+-		if (retval) {
+-			dev_err(dev, "Error requesting IRQ2!\n");
+-			retval = -EINVAL;
+-			goto err_free1;
+-		}
+-	}
+-
+ 	spin_lock_init(&mdma->error_status_lock);
  
- 	ldma_dev_init(d);
+ 	dma = &mdma->dma;
+@@ -1012,6 +995,23 @@ static int mpc_dma_probe(struct platform_device *op)
  
-+	if (d->ver == DMA_VER22) {
-+		ret = devm_request_irq(&pdev->dev, d->irq, dma_interrupt, 0,
-+				       DRIVER_NAME, d);
-+		if (ret)
-+			return ret;
+ 	tasklet_setup(&mdma->tasklet, mpc_dma_tasklet);
+ 
++	retval = request_irq(mdma->irq, &mpc_dma_irq, 0, DRV_NAME, mdma);
++	if (retval) {
++		dev_err(dev, "Error requesting IRQ!\n");
++		retval = -EINVAL;
++		goto err_dispose2;
 +	}
 +
- 	ret = dma_async_device_register(dma_dev);
- 	if (ret) {
- 		dev_err(dev, "Failed to register slave DMA engine device\n");
++	if (mdma->is_mpc8308) {
++		retval = request_irq(mdma->irq2, &mpc_dma_irq, 0,
++				     DRV_NAME, mdma);
++		if (retval) {
++			dev_err(dev, "Error requesting IRQ2!\n");
++			retval = -EINVAL;
++			goto err_free1;
++		}
++	}
++
+ 	/*
+ 	 * Configure DMA Engine:
+ 	 * - Dynamic clock,
 -- 
 2.43.0
-
