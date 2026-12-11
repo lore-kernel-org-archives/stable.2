@@ -1,77 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955095;
-	b=MBg2Y0wpzEDYLd+dTpJc82idF7iHFPAHmt281mihb2OGUltbMU7lx02EDJ9lfJA7X/ii
-	 vgyyVVqEOqzzy37aoRhcFwJQJ7ufQSjIZq6lGowLtGbkb+ZiAmHNBkj0o8wd4RvHvQc3N
-	 uLlwGwm96hkMKamRM6si1TFROzE6U/9hjl5kWBDumwEVS5DX9sQkqzxoEnQzR6WgEkFQK
-	 4P1GPv0GwqLAnswSIeSaFqpuQcF1UqM4NcG/uVHWVkRb0eLPioYHe1Hgn9RcdFMn73szv
-	 /5jnVb6uOcQCeRazIUtMpRwkK/i8WsZyBzmquhJ45mOWirofK9RbcUvNrMHU4d4r85Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955095;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=UUwwga+NQ0Nmg+6hja/RB2qVOdR4QWOVvBiqdfBdyYQ=;
-	b=iEJ8o/Q3S5oDbdV8XxaXhC2MEEJGsRcIrG3TfSPsWubE9G0LEOjKhViZuwLLR870QMhL
-	 sVNgs5cF92oTgyl2vHuHVl0j4X2QrO1Xbf0HGqlAaKGcZrUjNz9w9Mkfq6AzvkS1PsPM0
-	 GXWdUm2EDJ/N4ANi+Ox3cs/WqXnAhSK+J12U19n9JoprRxJAsc0IYF5PMf09m5VeOQcf3
-	 rf27wli7lBhlyBl08+V+YZhEnEBdnt4kAO5OMeZGY+IQ10qdRzmH+Q+dgrMpStCRBEcak
-	 9V1ASVGao0ZJOWeCZQJbhWzCyK9f/7UQ9/b7EkOVBpX9jZobegIYBLWogvVlsW6v8QA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qti.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=etsvejh+;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796955682;
+	b=mkFSVSBo9ZJQEuP2l2N6OYjfmYFY4lWOdTddeSA6El2xz7NbSVCYKgK7XG+qSm505sUw
+	 D2nqnUCgMh9RCbLowiknqQME5A0yTDh3T5TuB2DldW4rJ9dImIHydYiKPidXHPW4AU3yl
+	 YS/8sHU5v/vY4FsInLDTispEHyxDs97Is1jsHFd/3zsughCIX1fPm5JfZkDdF1mG4fpzQ
+	 ZRmgwJmECOcjlVC/i7d0KB9/Jyyg9WMcqxQ/SjywmpEcEw/B+9oNN/jHqOyTvCy1NwhF3
+	 3yraaX55gVQZ4QlOQvEU/3T7PTW+2FjpDrqg/AH2YQMKfY2fVGspecen73/aLOt4ixA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955682;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=KnlV+2t1FFyam3AbEBvDAYCXVpV163B9/dPcEoxxyD0=;
+	b=ekGVkDqLu3Rl2CIs0dTfIrXkCZJCdN9n2br2kQ1xyVKQ/b+p7sFd5MY0W+rk9JIR5I56
+	 Sv66WiTqpmaPkGfiIh986bSuP28ebpsbQ8dM2TNdzjnvK5M4ml8rSjfeUdusZJxi4Bn0U
+	 MwqcKg6mLxEOc5EiemXWkDMbxZoz3DaRYhNk4AVyozo3F43O/lzOEywhSAl5ldrnxxXxe
+	 YIIfvIUKxya/tXoUiAnPS1tPMNW1eNxfwg0MSB6UED38b5kmZ8srqMc3OKKiKVLuVhrEm
+	 klk9LXeDn+kwO54frcbsCh+3zVMVEu/P613GfQtdjN0ZefXzGDs+0fXSvCfPfBL6x+w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="VCTDmGn/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07BCD606A335;
-	Fri, 11 Dec 2026 02:11:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07BCD606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=qti.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE356606A31D;
+	Fri, 11 Dec 2026 02:21:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE356606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=etsvejh+
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAKtTGx1376164;
-	Fri, 11 Dec 2026 02:11:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=UUwwga+NQ0Nmg+6hja/RB2qVOdR4QWOVvBi
-	qdfBdyYQ=; b=etsvejh+nmmSooWiW+dWv3yyfFVzOcCoD5OFOUnNDWB2+1JOlAm
-	8R1l0TSp/8aTxnmPb448UTdj2uV2Mdai/LhWKhDmmV4SRXlAvJ1R91wOioazEkG9
-	e/zcgEUGoNbcPxeTVIemg1CF/sRIOdP7iXyiFPMC08YrckOK5RGhen0rk8psGffF
-	gomg3idbCcSsMVD2Qo4Jp6HuyLOKXA3dYSu4fZzJv+at5Hf5Sm1IK6WKUjemZ/Q0
-	FXZanBh9ygPFJr4D6Bi/IrO8UddEdRjFe8s/CNr26qT4xtAivklrolD3mSVUmGIx
-	gjArOTw/adXMD5W/u7By+h5dd3v4HDy9B4Q==
-Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg3hw0wmn-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 02:11:29 +0000 (GMT)
-Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB2BQ403483130;
-	Fri, 11 Dec 2026 02:11:26 GMT
-Received: from wenwfu2-gv.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BB2BQWd3483119
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 02:11:26 +0000 (GMT)
-Received: by wenwfu2-gv.qualcomm.com (Postfix, from userid 3975139)
-	id 1D5863F2; Fri, 11 Dec 2026 10:11:26 +0800 (CST)
-From: Wenwen Fu <wenwfu@qti.qualcomm.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        "Rafael J . Wysocki" <rafael@kernel.org>,
-        Danilo Krummrich <dakr@kernel.org>
-Cc: Wenwen Fu <wenwfu@qti.qualcomm.com>, driver-core@lists.linux.dev,
-        linux-kernel@vger.kernel.org, Johan Hovold <johan@kernel.org>,
-        Peter Ujfalusi <peter.ujfalusi@ti.com>, stable@vger.kernel.org
-Subject: [PATCH v2] driver core: Don't advance the trigger count on deferred probe retries
-Date: Fri, 11 Dec 2026 10:07:39 +0800
-Message-ID: <20261211021123.476483-1-wenwfu@qti.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VCTDmGn/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796955682; x=1828491682;
+  h=date:from:to:cc:subject:message-id:references:
+   content-transfer-encoding:in-reply-to:mime-version;
+  bh=KnlV+2t1FFyam3AbEBvDAYCXVpV163B9/dPcEoxxyD0=;
+  b=VCTDmGn/WgghlpBjoNAxvoiNzrIkX862T/yUBWgPvsq7cuQYeQbyLcgi
+   YO+QcLYpTi9ZEVocIwDczYA23XCOCGmsFkOqI1+yPcYThG1/aLXZdGjd8
+   scPvUlf599KBkm1B+arC6pMx/k+7uvEcHqXQP3V/GTOIT5plkA4thof69
+   FiGkp6iOqBkXUKdV9r9XIzjsTAJUaK/Uc6Q3pCYIb8pj7bG00fd+m8GpY
+   3+YZY/NQTWy0r7VSWA/+RUjt06vmo68KfkLBAi7QlDwm7s2kaaCnhtA3y
+   t8AUeRyQlHqa6se8P1EAkJ5B6i0AoJcIhCmJ68p4FuOOs4RGHUeTEPmPF
+   g==;
+X-CSE-ConnectionGUID: 3UTK581MS/mylyiVroRpIA==
+X-CSE-MsgGUID: 4SN85DfAS421dTORTqFlWQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5992521"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5992521"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 18:21:21 -0800
+X-CSE-ConnectionGUID: V/NCRF2GTNqPUH+1+ZjU/Q==
+X-CSE-MsgGUID: lFV3E/d7RPqocsEmtKf3Wg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15540460"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 18:21:20 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 18:21:19 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 18:21:19 -0800
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.18)
+ by edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 18:21:19 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kK492L/loUxqc+JdxA+8omrpLwIVCVyAb0qhQCf0hjeDIP+3SCOseLEwWJJTGzvqQhcNpSEz6zUlkM1RXmEZdbp7qjcz/LV+zce6Ib3A2QkigA6h85UVqLcmE+6NbUr/y3V1Fu00fQBmt0/4qfMx3rRga6IYwWNF+qXkjieUTp3RF5GE9iQd/cBNXlWm0i51Q5OxrI6IYFeIcXG+xcZv6L7PMiNm5DGK+13QaHbE45Lxvt4sDFODp4L8Rj/yHI6TorHAjBH1TxePJ2jgM8D5kap5TJVq5nyafZD8s+pNWogXDOIWohwo4XfGgEKjQRZMEjdU9oaYTO8hFlxakJm4Jg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KnlV+2t1FFyam3AbEBvDAYCXVpV163B9/dPcEoxxyD0=;
+ b=LOVrTSLVdSAvO0dgnx/eg9XnagZUsAG/kF4cv6liGgb1LzHHbEM6ctlDrrB+hooWndPwF4dHJbw8HpDcNWO9MtGvAKJismEJWP1VL8e9/nh3fNJElq60yN3BU0+AhUEqf4KGOu1pZPPDn0rS3Vf1hq4xtFph5k1ixLKC0F0HExCWNoWGNgeA3mK/hTOgx1+rcu3lkObIK5xZbouprZoflR3SoAIyB4xLSW3aZmN/Ngi9Fc9G+BmRR3BeW1wUst1Eu/NDGSw/foB4aJf1PCYu2U1/3Au0qxbbgUh3tC3dMUcU+l7iQ7pCfPoLzye2LSJrcBsNX+zGI/ot7qAcOAfTjA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
+ by LV8PR11MB8485.namprd11.prod.outlook.com (2603:10b6:408:1e6::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 02:21:05 +0000
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::f57:a372:5509:48c3]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::f57:a372:5509:48c3%7]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 02:21:05 +0000
+Date: Thu, 10 Dec 2026 18:21:01 -0800
+From: Alison Schofield <alison.schofield@intel.com>
+To: Guixiong Wei <weiguixiong@bytedance.com>
+CC: Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>, <nvdimm@lists.linux.dev>,
+	<linux-cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH] dax/bus: avoid deadlock when reading mapping attributes
+Message-ID: <axteDU9TzBawwPey@aschofie-mobl2.lan>
+References: <20261030050639.3462-2-weiguixiong@bytedance.com>
+ <axDSOfkSmZk6QBl8@aschofie-mobl2.lan>
+ <451788d5e97cba38274e663d2b7952c593e959be.e19995c7.8d63.48de.b345.af14b396801b@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <451788d5e97cba38274e663d2b7952c593e959be.e19995c7.8d63.48de.b345.af14b396801b@bytedance.com>
+X-ClientProxiedBy: MW4PR04CA0124.namprd04.prod.outlook.com
+ (2603:10b6:303:84::9) To DS4PPF0BAC23327.namprd11.prod.outlook.com
+ (2603:10b6:f:fc02::9)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,164 +136,181 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAwOCBTYWx0ZWRfX06HxUOdkSLb6
- 4wRpOUS/qTPeAbWEmHOw4+MTm6cPXL4gX9Kn2lrrGFygg3tZJIAx3dwTCjeu9OERjyz7M+mc/hU
- KbNVRw8IxDol/TSogpaA9P5VW48ZaFSzHj2ewCXPCodTx3bCwToUEaIrkipFG46j7V6mgq/+Ubn
- 9Er9XKqTXi/EZh1xpkSmnJFBqEUXPVYDfI9zzHL50c29yhR6DndH+7hQK4pTKkrdVWJH8U15F5w
- /likBUBgNlR/qtmpWM12yCOJMimv9yVCkF3xg19lno3IDsG3wpbBANN6CLArKqMd/Z8BZu7ZTwM
- tpV92DLlEFc31b9gVVYSsCtSNsOFgxh/eXkhLrQ5ZKy2M2j4XojaNyk6tRbxrG7NvNgoP9/5s4B
- JEgvCv35U+1YgPyHNlWydavlxdRBrjyv5TxHY5SoPFE1D3TcWoLeuH4SgnLcRr6JY7uMtulMuCx
- Q7WKS6WVwsxVVJTVzag==
-X-Authority-Analysis: v=2.4 cv=ecCo7LEH c=1 sm=1 tr=0 ts=6b1b5bd1 cx=c_pps
- a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
- a=SrIfNUaLtTJDoGMNPhEA:9
-X-Proofpoint-ORIG-GUID: w5ecXjY4xZ8pk3EmiI8QNqPxKeCzDc_S
-X-Proofpoint-GUID: w5ecXjY4xZ8pk3EmiI8QNqPxKeCzDc_S
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAwOCBTYWx0ZWRfX9vFzB9ru7yWh
- Ml+pCaJrpcQaehK+sC5wHY0ke+Ef7pmnjZqVUeeAUuFelvp0eQv7/ut/I1TPR8SKI9V5viL1ZQR
- irqVfMc+yvYqDum3t/RYRQ2aNO0kPko=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1011 spamscore=0
- malwarescore=0 priorityscore=1501 phishscore=0 adultscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110008
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|LV8PR11MB8485:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6a0fabe9-992b-4fac-216c-08df572d68ca
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|11063799006|4143699003|18002099003|22082099003|10067099003|56012099006|261021123027099003|261028144727099003|261021121427099003|261026121527099003|261022075727099003|261022105027099003|261026140227099003|261009223027099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info: lyeHfLWfRkULDEIpRecB2KCyD78FQn1dDjAZiyJsk4wc2Z3JdsOF4v9vsErvRVVt7JX8lbSAPZCHGK8RIbFmfzoMUylCpEgY8vNgg3NG2z/586cBK491vkfvj5/StT8iuXXKDL1iKPQp1gn5kYraf2vDAEJIw69FbANgi6F0p33D1+1njqm2CDRMIFcUV0tosWcnF5dcevvDIuu2GDmXQtcLBs+4Fb55vpAsepBngmeVXYEQqbLyNuSTMPeX4/dmn3sihLyP4rYmjtLoM5s9F6opQNNy61NCFhZVXuPLcnnpg5yGHcpUe4THjj1RGBkjpFxG/+A8+tDWUbghsOu9jTp8oZxAr/GTAEmmhqcVZMhyf1SufVzymBjGNahI10xxdHJV2GDki5CZFheWjRYHqy4wIjjUIXN4COQUvgBeg/eDaCZgLQr/F8tdkfDOCDB5yp994/NMyP9D4+9v0ZHoKVF4xXyvFEqoaU6ZZGk8EiTIVGttONYWYwnPjJ/IeSGTzFOBsFAtS9XA2OiHYA+tyj3lA0YL6Cn2wSDZkurcvN2M8mTb1tr0YpnmN/BOlAHOv00z0HhGp+eUGAfXXllR+MzmNsDF2jw2YIS74yfqaQXQv2qiSmWFLxyGeAyIz8erp4tiaEAQw9r+JhEALbGYIIZV4RMsz7IoisJyIDUp9ew=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(11063799006)(4143699003)(18002099003)(22082099003)(10067099003)(56012099006)(261021123027099003)(261028144727099003)(261021121427099003)(261026121527099003)(261022075727099003)(261022105027099003)(261026140227099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?L3A3dGNRSG9rbjdlU0lmd2NVRDd1Smd0NEdoc05jSFZXdWNuY3hScDRTWmN2?=
+ =?utf-8?B?cEpmSGh0ejZVOEtNNVlaNmRrVU5kdjlYNmNtTTU1STBUQzdneXB2cVJIUGIx?=
+ =?utf-8?B?cHJTWXJjcUlTL1kvRHlGRjhyL2REOGVhUlpZb2UwMWNCM3pONk1WVk51Y25s?=
+ =?utf-8?B?K1JaTzBBWVVHS3VTSmlQM2YyMW5qVGEvWnMwKzljQzRKa3JqVHpDaFYrVTE0?=
+ =?utf-8?B?bXJrQW9HZ3hKV0t1dldMZFFMMk1ORVNQRHh1SEdLR0NQMERGZmNOaUJoK3FJ?=
+ =?utf-8?B?WEh4SDRnUXZncWRUMmRuQ1RGU2lGKzRzdDBYZzFqUlp0UXpYNGJjQ1pQdGhN?=
+ =?utf-8?B?Q3ppMGtCRW9RS0htWU9yNkJMMUF1QXZXdEJITVBLU3JtSTFiZ0JvTFZ4Vk55?=
+ =?utf-8?B?TFlLMC9kQ1NmRXRjS05hRlBoeDBqUlhyK0poUGhxMFVHT0pHdzJBblVxY1Ro?=
+ =?utf-8?B?QXZUaW1YZmNCeVZYNHZ3aEpVVzFrR0hNaGx1QmYyYnkranlIeHFtczJXWFdq?=
+ =?utf-8?B?dm1MWndrTVZxWFVSamQwTGMweWFQZExFb0RzWnNpK2g3cHBvbnpIRksyWUt0?=
+ =?utf-8?B?RnVuUjUvWmxPeVBqSk4rU1dpTStSMzAxS3hQZ0hTNmZYYkhyOHYxdHQydm92?=
+ =?utf-8?B?SUJ5ZWR0VmUyYkVaa1lVODFRT1ByUExWcENmTXJYRFFKQTlUdlVTcCtUSFpK?=
+ =?utf-8?B?NlBFM0ZSK2htZ3lGZUNXd2tTdDRKdjF0Nm15L0F2UktjMG9hYmFmdlcwamU3?=
+ =?utf-8?B?MnQrS2dmVU1RWTNhb0h0dnQ0RFY0RkFmSTkxMlUzZEljNWNPbDRPOTZGa2cr?=
+ =?utf-8?B?aDFibzlPN2w3VFRxV0JRT1NmRmFqVTJKV1Vqb1VmenJ2N04wRW9qQjY1b2Y3?=
+ =?utf-8?B?YytNQjVNMC9WVFF0ZDQwTEp1NCtyNXhIZmZjaGtVRWJqd00wN2FFTDl0aXdT?=
+ =?utf-8?B?b1JhbDcwSjN5Q1pZVlNaejdCN3MzQ0xPSnNGVmRLQnNIYWNCSUh1azVnUzhw?=
+ =?utf-8?B?STg0RVVTQXhPVW44YUJmRHJ2UXMzcHFCLzlWbkNmKzN6c0dWY1NXTUM5WGhl?=
+ =?utf-8?B?RDFaTlFDb1FyeHJWT1JzTmE0d3h6SC9yOTVmVjBJL25TaldzWlVFOU0wZUJT?=
+ =?utf-8?B?N2RVdm40WU1Pc3ppa2dLZzV6amE2cWtzUXpxenh3Y1JoNkVsbG5kdm1IQWlO?=
+ =?utf-8?B?V09hcnVudTR5Wm02TEZYblNZVmdQb0xxSjA4SzdNS2VHTFRmY3lHWE5pbXZ0?=
+ =?utf-8?B?Z1lheXE2L2FRaDNpcXR3SHVuN2tvYTI1b3UwMVNJUlhOazMrZ0JXZGd3eFA3?=
+ =?utf-8?B?aXJnVGsrT3pVR3RPcDU3UlFwMlA4U2cyR0RkZ3I2eWE4MlIyMmtuc2U1c0tx?=
+ =?utf-8?B?aVBzYm51aHNRWUthMzFIUkNEK1FrRnlTV09lSmhCT0tJVmVTeG1ybS9pR2FM?=
+ =?utf-8?B?SU5zU1dxS3luSWFweEQzZEtNTnJGOHhhRWVhV1FtRUJJUktMK0NGTWNReVQ3?=
+ =?utf-8?B?ODh2ekZTWjAzNEFGNVFZRWt6a1ByKy9wa014aUlxT2NxSForc3FEaFJBSzF1?=
+ =?utf-8?B?S0VlNytrNHM1YUNlSzJNc3E3Q0kydmozTGxVejFxdkxYUlhvV1VGWENnOElX?=
+ =?utf-8?B?amY3d2RORElLamlybkg5VkhUMUxZdXkwR0kvZ3BKaEo3ZjduQWo4SGpFdGcz?=
+ =?utf-8?B?RVcyTDVLcitpT3lJNktsL2pHNUFaQjRtVFdheHRNRXNqZDB3MGVhU3pqa1hE?=
+ =?utf-8?B?K3YxclR3U3I2SUdyb3dUQW56V3FLd3ZGQnp2NkladE1tbklJNVliYzIrbVFU?=
+ =?utf-8?B?aENPR3pzK0kwY29SQ0NxVDR3cE9HbEhtRkpBNzV3bDl6UzhtZ2F0aGlHWUJF?=
+ =?utf-8?B?YWYzRDFwcFJCZDlzUnB0MHpPN2ZPQXRkY2VTUWRtSDJ5UlNMVkYxOUhzR2ZF?=
+ =?utf-8?B?SDJEY09oZjZNR2ZzclFIRzZwUjNETU05Sk5xMFVxczNKSTYwbmY4MGthUFhj?=
+ =?utf-8?B?L2dFRGhuNUgvWUdaQzYyRFBCVGFqS2ZudnlEbjdrS2E3VEtmYVpweTUvU2xT?=
+ =?utf-8?B?MFQ4Rmk4VlRGc3FPZkt3Ylc2K1lIYmg4akR3bXdha21rdm55ekp6NVY5cXBk?=
+ =?utf-8?B?c04raGJLbm5FOUYyQzk3Mnd5M1YxOU4vUis2dkY2WHJuVVdMUDlJNnlYMTRo?=
+ =?utf-8?B?WHRDVHFYWjFuc3pUMFkxMVJqR2p3bWlvNDlSam1iS0dBR2J6Z2VVZkZoemEy?=
+ =?utf-8?B?ZU1GVGRKQzdua1pDK2lDNStPdUlic3FQUVVMNGdzaDJQcWlLZHBRajhNZXc5?=
+ =?utf-8?B?SnNZdTd0RXVGQlFHcFpzclR2RVpjQjB4UHNyMnR3YjBlRGxscXBXSFNXVzVL?=
+ =?utf-8?Q?gqMGyIhGG9NLgQbs=3D?=
+X-Exchange-RoutingPolicyChecked: L3MoWLIe37jP4Hp9XU2c1kjEzdhI6IuUO8VTlrdyQ3HSCuCX1BhYOQcxXSVyWh3BNZDEW5kiu89iQgd6xTkNiZUMVhJbXxQ7ly7bOD2tny3koRqMTUHvzr7NXhG5sjcLqP108MZy1qjdQCel73XNUC8td6XWkLQju7hMOdiq/Nnr/m4Z21f4pLlg3GaTFlsLyLxNEQFAWbKQzSODNlVphnJDyNFZKTiiSYzeLmk2GYBFUqoUCDcFmUULyMBgMNII4w5xPHWFtarJMGmAjbqZr4SgkYQtjP/5zG2z9zKoPj5ljJoblLNFfBR5TfjmGfbPE2oxjaId+fE0eg0lIo+/Ig==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6a0fabe9-992b-4fac-216c-08df572d68ca
+X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 02:21:05.5474
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: cKKGe4oz3uLPA/n6Le4o1ntl/u9YaR50qvV++5Zw2vX4gWVsWd7hYkrK2FVxRzKXSH9muEabv1sI9fwsiUFkcqJpxNrw/oZxFW3UkHy1M8o=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR11MB8485
+X-OriginatorOrg: intel.com
 
-Concurrent probes that return -EPROBE_DEFER can keep retriggering each
-other. driver_probe_device() detects a changed deferred_trigger_count
-and calls driver_deferred_probe_trigger(), which increments that same
-counter. The retry therefore looks like a new event to any other
-in-flight probe, even though no supplier has become ready. This can
-keep asynchronous probe work running and delay async_synchronize_full()
-before /init.
+On Sun, Dec 06, 2026 at 11:02:39PM +0800, Guixiong Wei wrote:
+> 
+> > From: "Alison Schofield"<alison.schofield@intel.com>
+> > Date:  Thu, Dec 3, 2026, 10:22
+> > Subject:  Re: [PATCH] dax/bus: avoid deadlock when reading mapping attributes
+> > To: "Guixiong Wei"<weiguixiong@bytedance.com>
+> > Cc: "Dan Williams"<djbw@kernel.org>, "Vishal Verma"<vishal.l.verma@intel.com>, "Dave Jiang"<dave.jiang@intel.com>, <nvdimm@lists.linux.dev>, <linux-cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+> > On Fri, Oct 30, 2026 at 01:06:40PM +0800, Guixiong Wei wrote:
+> > > Reading a mapping's start, end, or page_offset attribute takes
+> > > dax_region_rwsem while holding a kernfs active reference. When
+> > > size_store() shrinks a device, it holds the rwsem while unregistering
+> > > mappings. Unregistration waits in kernfs_drain() for active references
+> > > to be released, so a concurrent attribute read can deadlock:
+> > > 
+> > >   Reader                         size_store()
+> > >   kernfs_get_active()
+> > >                                  down_write(dax_region_rwsem)
+> > >                                  device_unregister(mapping)
+> > >                                  kernfs_drain()
+> > >   down_write(dax_region_rwsem)
+> > > 
+> > > Setting range_id to -1 before unregistering does not break the cycle
+> > > because get_dax_range() checks it only after acquiring the rwsem.
+> > > 
+> > > Use down_write_trylock() and restart the read on contention. Returning
+> > > from the show callback allows kernfs to drop the active reference, so
+> > > mapping unregistration can finish. Keep active protection throughout
+> > > the callback to preserve the existing teardown synchronization.
+> > > 
+> > > The same inversion existed with the region device lock before it was
+> > > replaced by dax_region_rwsem, so the problem dates back to the
+> > > introduction of mapping devices.
+> > 
+> > Hi Guixiong,
+> > 
+> > Thanks for tracking this down. The change breaks the deadlock you describe,
+> > but I’d like to see a revision before taking it. IIUC the trylock and
+> > syscall restart can spin whenever the global dax_region_rwsem is contended,
+> > even during ordinary reads of unrelated mappings. AIO and io_uring can also
+> > turn the restart into -EINTR, so contention that previously caused a read
+> > to wait can now appear as an error.
+> 
+> Agreed. I will drop the trylock and restart_syscall().
+> > 
+> > Please look at the approach in 79c61899b5ee ("net-sysfs: remove rtnl_trylock
+> > from device attributes")? It uses `sysfs_break_active_protection()` so the
+> > callback can wait for the lock without blocking attribute removal. Would
+> > that work here with the lifetime of the mapping device and its parent, and
+> > the range_id check under the rwsem? If the callback needs to retain active
+> > protection, please explain what it protects. Does get_dax_range() need the
+> > write side of the rwsem?
+> Yes. get_device() on the mapping while the kernfs active reference is
+> still held, then break that reference, then take dax_region_rwsem for
+> read. The read side is enough. range_id is checked under the rwsem,
+> and the range fields are copied out before it is dropped. range_id < 0
+> returns -ENXIO, the existing error from get_dax_range().
+> 
+> The extra device reference keeps the mapping, and the mapping's
+> reference to its parent dev_dax, alive across put_device() in
+> unregister_dax_mapping(). That reference is dropped after the rwsem.
+> The callback does not need to keep the kernfs active reference.
+> 
+> > 
+> > There also seesm to be another instance of the same lock inversion-
+> > unregister_dev_dax() holds the rwsem across device_del() and that can drain
+> > a size, mapping, or align store that is itself waiting for the rwsem. Could
+> > you confirm that path and say whether it can use the same fix or should be
+> > handled in a follow-up?
+> Confirmed. device_del() drains those stores while dax_region_rwsem is
+> held, and the stores are waiting for that rwsem. The same sequence
+> applies there: pin the dev_dax, break active protection, then take
+> the rwsem. I would handle that as a follow-up. Please say if you want
+> it in this patch.
 
-This was observed on a Qualcomm QCS8300 board running 6.18.63 after the
-geni i2c driver switched to PROBE_PREFER_ASYNCHRONOUS. geni i2c defers
-while its firmware is unavailable, and unrelated pending devices are
-retried together with it in a steady ~41 ms cycle with no device being
-bound in between:
+Hi Guixiong,
 
-  [   60.615831] geni_i2c 980000.i2c: Direct firmware load for qcom/qcs8300/qupv3fw.elf failed with error -2
-  [   60.626237] qcom-pcie 1c00000.pci: supply vddpe-3v3 not found, using dummy regulator
-  [   60.639600] geni_i2c 980000.i2c: Bus frequency not specified, default to 100kHz.
-  [   60.639781] qcom-pcie 1c10000.pci: supply vdda not found, using dummy regulator
-  [   60.657319] geni_i2c 980000.i2c: Direct firmware load for qcom/qcs8300/qupv3fw.elf failed with error -2
-  [   60.667757] qcom-pcie 1c10000.pci: supply vddpe-3v3 not found, using dummy regulator
-  [   60.698837] geni_i2c 980000.i2c: Direct firmware load for qcom/qcs8300/qupv3fw.elf failed with error -2
-  [   60.709263] qcom-pcie 1c00000.pci: supply vddpe-3v3 not found, using dummy regulator
+Please include the unregister_dev_dax() case in v2. Since both paths hit the
+same lock inversion and use the same fix, I’d prefer to review them together.
 
-The firmware request fails hundreds of times before /init, which is
-reached much later than on boots where the retries stop early. The
-retrigger logic involved is unchanged in mainline, and the same pattern
-can occur with any asynchronously probed drivers that defer
-concurrently.
+Please describe both paths in the commit log and explain how the size, mapping,
+and align stores handle the device being removed before they acquire dax_region_rwsem.
 
-Advance the trigger count only for genuine trigger events, and re-kick
-the deferred probe work without incrementing it when a trigger was
-missed during probe.
+If that turns out to require a different fix or a separate change in behavior,
+got ahead and split it into its own patch in the same series.
 
-Fixes: 58b116bce136 ("drivercore: deferral race condition fix")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wenwen Fu <wenwfu@qti.qualcomm.com>
----
-Changes in v2:
-- Replace the harness and implementation paragraphs with a brief note
-  on the fix in imperative mood (Danilo)
-- Add Cc: stable (Danilo)
-- Drop the Assisted-by tag (Danilo)
-- Link to v1: https://lore.kernel.org/all/20261210093729.4052540-1-wenwfu@qti.qualcomm.com/
+Thanks,
+Alison
 
- drivers/base/dd.c | 52 ++++++++++++++++++++++++++++-------------------
- 1 file changed, 31 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/base/dd.c b/drivers/base/dd.c
-index 52123251965de..e19ab4124b3be 100644
---- a/drivers/base/dd.c
-+++ b/drivers/base/dd.c
-@@ -156,6 +156,31 @@ void driver_deferred_probe_del(struct device *dev)
- }
- 
- static bool driver_deferred_probe_enable;
-+
-+static void __driver_deferred_probe_trigger(bool new_event)
-+{
-+	if (!driver_deferred_probe_enable)
-+		return;
-+
-+	/*
-+	 * A successful probe means that all the devices in the pending list
-+	 * should be triggered to be reprobed.  Move all the deferred devices
-+	 * into the active list so they can be retried by the workqueue
-+	 */
-+	mutex_lock(&deferred_probe_mutex);
-+	if (new_event)
-+		atomic_inc(&deferred_trigger_count);
-+	list_splice_tail_init(&deferred_probe_pending_list,
-+			      &deferred_probe_active_list);
-+	mutex_unlock(&deferred_probe_mutex);
-+
-+	/*
-+	 * Kick the re-probe thread.  It may already be scheduled, but it is
-+	 * safe to kick it again.
-+	 */
-+	queue_work(system_dfl_wq, &deferred_probe_work);
-+}
-+
- /**
-  * driver_deferred_probe_trigger() - Kick off re-probing deferred devices
-  *
-@@ -176,25 +201,7 @@ static bool driver_deferred_probe_enable;
-  */
- void driver_deferred_probe_trigger(void)
- {
--	if (!driver_deferred_probe_enable)
--		return;
--
--	/*
--	 * A successful probe means that all the devices in the pending list
--	 * should be triggered to be reprobed.  Move all the deferred devices
--	 * into the active list so they can be retried by the workqueue
--	 */
--	mutex_lock(&deferred_probe_mutex);
--	atomic_inc(&deferred_trigger_count);
--	list_splice_tail_init(&deferred_probe_pending_list,
--			      &deferred_probe_active_list);
--	mutex_unlock(&deferred_probe_mutex);
--
--	/*
--	 * Kick the re-probe thread.  It may already be scheduled, but it is
--	 * safe to kick it again.
--	 */
--	queue_work(system_dfl_wq, &deferred_probe_work);
-+	__driver_deferred_probe_trigger(true);
- }
- 
- /**
-@@ -901,11 +908,14 @@ static int driver_probe_device(const struct device_driver *drv, struct device *d
- 		driver_deferred_probe_add(dev);
- 
- 		/*
--		 * Did a trigger occur while probing? Need to re-trigger if yes
-+		 * Did a trigger occur while probing? Need to re-trigger if yes.
-+		 * Don't advance the trigger count: this retry is not a new
-+		 * event, and doing so would make other in-flight probes
-+		 * retrigger in turn.
- 		 */
- 		if (trigger_count != atomic_read(&deferred_trigger_count) &&
- 		    !defer_all_probes)
--			driver_deferred_probe_trigger();
-+			__driver_deferred_probe_trigger(false);
- 	}
- 	atomic_dec(&probe_count);
- 	wake_up_all(&probe_waitqueue);
--- 
-2.43.0
 
+
+
+
+
+
+> 
+> > 
+> > Please include how you reproduced the hang and tested the fix.
+> 
+>   daxctl reconfigure-device --mode=devdax --force dax0.0
+>   daxctl disable-device dax0.0
+>   daxctl reconfigure-device dax0.0 -s 1G
+> 
+> Readers looped on mapping0/{start,end,page_offset}, which is what
+> daxctl list -M reads. size_store() returns -EBUSY while device_dax is
+> bound, so the device was disabled first. This then hung:
+> 
+>   daxctl reconfigure-device dax0.0 -s 0
+> 
+>   daxctl:  size_store -> devm_release_action -> device_unregister
+>            -> kernfs_drain
+>   readers: start_show / end_show / pgoff_show -> device lock
+> 
+> Thanks,
+> Guixiong
