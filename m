@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991339;
-	b=BEcPl9LAgR/vzaBKwTlhAUGYitl1x3GNp3zITx/3owE0yDbYcRUg3op6ik6eKLj9TvvM
-	 9oc8ysTyp4XyiZYH2F5GGpW7Urw99jgYxe1sCrJNuOXIZdgF3a6HqJpbZho9VTknzME6D
-	 DviSNQQF9quyBJH6et4bY3Ovm5yT+z9Wqmq+/Vt16W41zhqTNdpeetP7nUt4aqXzuVi5g
-	 yxtDCk/39rc4zSZDl2WcGbTieTZJjKLuY4j0n05/etzGMYnyU4Bq7/OzMEk5MQzxnof2a
-	 5trgjgwHOYDWhww/540czYNWlVGX1ZjIQwe02nFMU0wZ2l5Y2ZNkOzvbtH/jpCszjcA==
+	t=1796991346;
+	b=xCXjrZem+XyBfrj8B4Sh+o06TaQ6D0TL8cAf3HJK3ucYyxazlP6T6F+De0/uSc6ZeFQ7
+	 see9mPNNfUlUse+UkQuti53js3eS5aHXzSpZc1r294qYO+VQaMERWtWbivURTrdMh7Cow
+	 BvjYqsfQOsHvgZMK4Hwip97dpnU6t3IiYpvUrjcOMn6/8Dn5TuZYWagBFqk7fqFS86l3F
+	 5etBnCdRB0ej8P8UTROxx7+hLSjEC+9uDk2br6O6vc1rEmyHmGpkBKoZ+nnYhb25n0vR0
+	 UznFk3+Qa/xExDBhhtnoMhkD/uYp/8SbxBfsllu4HvGcciWz4HB86BTPNm3jVQ0nN+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991339;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991346;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JZD633cV2fXtdgiV4GYImNk2hGvjW0HjDuNTN5U/wEE=;
-	b=GzEHh4/2YaUcZvWWCcVTIyQdmhJlHXXRI9xikGdgkOqUTYGx8+/iJT7jwKHNUFNkxyYQ
-	 /VpBWORs8DUiNtbwl2i6MY9LGPR+EGY0mVXY0nLfamT60YuDx4BwWMVmWktisYMM03bJX
-	 lkugf9j9dU/zeCh8SuTA5KRyU1FT1Jvg8giABQCG7yJInWjvD0IhYfd3HD4HHbZU98PPu
-	 kCRt0rHRS2wJsUNrhl+6QEDH5r0gK0Dcgv9Y97bqjq8irIT5UcQw4Z5BkSHws9byNUU1Z
-	 0hP5ZbypfHAmyeCWNMQGRMyEftLHSN7zK6KbMhMxAeOpLrSPQBGuYhsoepIr2PQhm0Q==
+	bh=6hXoQRQ4ZIOnHEz7RhpTNJMKP4oz1J/3ktSekaQGTSk=;
+	b=ZPWIagj53wJBU5lDqnhyTiqFbnVs2kC8YK5P9ihqN7vQkyiryOD9CyePs1loAeDV6ch2
+	 E9++vVzkO1v3uKWbGda0GDiTLN4xh83sPnOk/T75MeyvUJKk2OgRJmR2eSgeN6OVFUQzR
+	 Sbf7KR0sUogBpTuyH8hgg1y/gOxH/1CnATBMNMIEye7cmyeTwDxyVnBLTQjfgQ6tQck4d
+	 odhQg+ai1G5p908BzR4CtvP3fbGbE0POTikhZUmKxcqShOKPCMrTazsbAqmA8n6TvvEas
+	 Nax7obzPpVYwLGFhTIW7Ya+2cTlIoa9yShaIWkgHzANq9AdFSStoNCEojqfqpKStPzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grvlchSJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZ7EdCll;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA0B606A31D;
-	Fri, 11 Dec 2026 12:15:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8325606A31A;
+	Fri, 11 Dec 2026 12:15:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grvlchSJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FCEF1F0092B;
-	Fri, 11 Dec 2026 12:15:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZ7EdCll
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3571B1F0093B;
+	Fri, 11 Dec 2026 12:15:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796991339;
-	bh=JZD633cV2fXtdgiV4GYImNk2hGvjW0HjDuNTN5U/wEE=;
+	s=k20260515; t=1796991346;
+	bh=6hXoQRQ4ZIOnHEz7RhpTNJMKP4oz1J/3ktSekaQGTSk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=grvlchSJ4kMPjLTSYmDzCmxmcJe9Bc6JlPcKjrM4oDOy2vXYHeq1ZkZyng1++5qP9
-	 To+e1l1/p+HkiNky1hWxvRKczKSmF9o+uGFZ9FhS1BVL3vwQFETC3EIxzZwzxboa2J
-	 LDr6fMhi7S3q9yZvdPRUzUP040aFwoddgdLscqZxioxqkZzqdIXZI/1rZq6MLgUw2l
-	 rc4v3JClmjR7kVe9+xoEXFI1SPrEoAkPndkzcp5Bgb1fIOfvfsm5EU8cROB2vzlwW0
-	 rv7czwfaRnIKlxlc+yYzOPsMYNBrcpMoz4VJt5B6djM+7xz0PjHOrbKueykh8hXuTs
-	 8jzEI7lVq5IsQ==
+	b=iZ7EdClloFwb/I8qQbYbFPbtgL78rfXSSEtU9rwZsg0pobFR99b2wprkh9/m7X05J
+	 SY84MC5Hcwr4gxI+vDbvTU67lMtyUV2VWLtPl1DUx6cY/3AIq/D/n96cgxmLKLM476
+	 m/GC1f5gnMbXWbYzbppBYBVNufQF2W8m2VQbG0qshCrEEt+WPlY8qCNd2zpnvZUgun
+	 9Kyrwa9jk93vuUmw9vNguvZjmo6bh+Afrg8LRq39j+hO3689CZnjtkra0ZeD8nx0DO
+	 nh6Zu4j9Qyp0VMSSqLPjwirXdjCfShyJT+f51ldtHHlisWMQpEhPrhi4ejbmga8OKh
+	 CWXwrsh20pr+A==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	David Heidelberg <david@ixit.cz>,
-	Thierry Escande <thierry.escande@linux.intel.com>,
 	Samuel Ortiz <sameo@linux.intel.com>,
+	Thierry Escande <thierry.escande@linux.intel.com>,
 	oe-linux-nfc@lists.linux.dev
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 07/10] nfc: port100: Synchronise out_urb before freeing req skb
-Date: Fri, 11 Dec 2026 12:13:30 +0000
-Message-ID: <20261211121434.3632213-8-lee@kernel.org>
+Subject: [PATCH 08/10] nfc: port100: Allocate DMA-safe buffer for ACK frame
+Date: Fri, 11 Dec 2026 12:13:31 +0000
+Message-ID: <20261211121434.3632213-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211121434.3632213-1-lee@kernel.org>
 References: <20261211121434.3632213-1-lee@kernel.org>
@@ -64,39 +64,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If the bulk-in response arrives before dev->out_urb finishes DMA,
-port100_send_async_complete() frees req while dev->out_urb still
-references req->data as its transfer buffer, causing a DMA
-use-after-free.
+port100_send_ack() submits dev->out_urb using the static global
+ack_frame array as its transfer buffer, violating USB DMA buffer
+requirements.
 
-Acquire out_urb_lock and kill dev->out_urb before freeing req when no
-cancel frame is in flight (port100_send_ack() already kills the
-previous out_urb before setting cmd_cancel).
+Duplicate ack_frame into a devm-managed heap buffer during probe and
+use that buffer for dev->out_urb.
 
 Fixes: 0347a6ab300a ("NFC: port100: Commands mechanism implementation")
-Closes: https://sashiko.dev/#/bug/linux-9798796f-8f94-4e9f-a954-7c10548bc30e
+Closes: https://sashiko.dev/#/bug/linux-29af75b0-8d11-4e24-9fd9-f04c59a0fe11
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/nfc/port100.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/nfc/port100.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/nfc/port100.c b/drivers/nfc/port100.c
-index 93d8e136283e..f21ad11cf49d 100644
+index f21ad11cf49d..993cd2db7472 100644
 --- a/drivers/nfc/port100.c
 +++ b/drivers/nfc/port100.c
-@@ -823,6 +823,11 @@ static void port100_send_async_complete(struct port100 *dev)
- 	struct sk_buff *req = cmd->req;
- 	struct sk_buff *resp = cmd->resp;
+@@ -41,7 +41,7 @@
  
-+	mutex_lock(&dev->out_urb_lock);
-+	if (!dev->cmd_cancel)
-+		usb_kill_urb(dev->out_urb);
-+	mutex_unlock(&dev->out_urb_lock);
+ #define PORT100_FRAME_ACK_SIZE 6 /* Preamble (1), SoPC (2), ACK Code (2),
+ 				    Postamble (1) */
+-static u8 ack_frame[PORT100_FRAME_ACK_SIZE] = {
++static const u8 ack_frame[PORT100_FRAME_ACK_SIZE] = {
+ 	0x00, 0x00, 0xff, 0x00, 0xff, 0x00
+ };
+ 
+@@ -447,6 +447,7 @@ struct port100 {
+ 
+ 	struct urb *out_urb;
+ 	struct urb *in_urb;
++	u8 *ack_frame;
+ 
+ 	/* This mutex protects the out_urb and avoids to submit a new command
+ 	 * through port100_send_frame_async() while the previous one is being
+@@ -742,7 +743,7 @@ static int port100_send_ack(struct port100 *dev)
+ 
+ 		usb_kill_urb(dev->out_urb);
+ 
+-		dev->out_urb->transfer_buffer = ack_frame;
++		dev->out_urb->transfer_buffer = dev->ack_frame;
+ 		dev->out_urb->transfer_buffer_length = sizeof(ack_frame);
+ 		rc = usb_submit_urb(dev->out_urb, GFP_KERNEL);
+ 
+@@ -1511,6 +1512,11 @@ static int port100_probe(struct usb_interface *interface,
+ 	if (!dev)
+ 		return -ENOMEM;
+ 
++	dev->ack_frame = devm_kmemdup(&interface->dev, ack_frame,
++				      sizeof(ack_frame), GFP_KERNEL);
++	if (!dev->ack_frame)
++		return -ENOMEM;
 +
- 	dev_kfree_skb(req);
- 
- 	dev->cmd = NULL;
+ 	mutex_init(&dev->out_urb_lock);
+ 	dev->udev = interface_to_usbdev(interface);
+ 	dev->interface = interface;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
