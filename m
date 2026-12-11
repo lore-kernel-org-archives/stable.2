@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027021;
-	b=sodts21KKxK2R5vQ/0JveynW/HSnYFn96D1dqDCx8VK/2x1ss4kw+41d7x4ChZOhbhlz
-	 3iHrCTCK63L+fZ3XTnUyEBW9m71cEVWxXw5BjPeP1RZZ0tPGUmfPG1DQiSBS5p/II7sKj
-	 7NLPSmPoae69iX1VorNv8B+29CuyeWNhLAb69Z64yVpJWFJJRpQ2kQvM1gjsrXFJdbSOd
-	 WWZEXth6mqkACSOi+UeCNXjWwbiAKEftTHySVJd0SYt+ar4rxx6HU47+7qwDyBtSZda9A
-	 YBfYiKoIvkF4iO+LQa437g1R6E5Ru3xCtttmNyXyjXSdzQikmknlMG26+VksdUxdfJA==
+	t=1797027022;
+	b=yjVJzscWXRVEbvn1AL/1P+f8bbt9tYwtn8T5f9TrLxe15aL5ZtmkdSbGuw1UhsMAoW8n
+	 JhGetRLtUOzdD6xy2cT//6eoaRA+0jOJ0UnR7Ln6M8SwdKDgp3WgHwDzBxpGbnCzeEtm6
+	 1wEmOZQWqhVCUtPbn3LWR9QcqCV4gIHo2uI2uld1zXSquakoPVyiHFcsEIKWFWWkwYNw6
+	 cmWXuWyDgBLlVBQDo9fsmGd320la9NaPrYqsJbV8wNugs1zsroB0gYA1IiRmRHUNFKwEq
+	 /qOJjK70uMg/vhnEx3q5mVYIeQFaXZf3c9Kb3ijmKK3DZ/SvA+cJRcPlv+WlQqPqSlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027022;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=jx5MveBDa/iyGrj7wZOl1XE+bIDPQmWZeZCOu/MnDMs=;
-	b=yZwtIl7KrWaSS9QB+ZiNs//JrtdMgv0+DZlZyo0APey8Q1ev6m8uJe3ES2GY0djgJbGZ
-	 wd/gMFJdonG6+r+GAR88dVuymx+BVF5bD7sj/MyVzpdfVBGYYk3gd7wFqgGbFZdxydSYX
-	 aweJvmwiiU0sLdJo7nw2pVhgDqA+ofrbw2HZvUGW5PfmpP8QsYBRd14qJyjnq4KrX8EyX
-	 /8FtqFfBNVtuOUg3Zab6sVHd53GsWOoIlkBC4QRzDNZ8Ab3plW1S6fg/Vz638mIgFIpTj
-	 J7kX2hxjZBFWUmPixN4pPmyIc7qHqRJQwD57iBt5uIr/QPr8/z0dpXRFrtGOKXbzLiQ==
+	bh=Ds8e5fiZlUlDIBGLNjrJ5sKSA6YkGeteOsT008OLfbQ=;
+	b=y7VolmG2HhtLSxxy1kVIQU9OXhwbU5UEWvHovMA2RrHgPLvgzwl+v0tdo3JGQmJ3yo4F
+	 qh743rCucShs4RZlBwWJnxQdl32GMqmdtiMZYJOkf0+bxS+9KZa7YfhkWQr6BevDruZKP
+	 tiVsyYW2KSS9hV9yjFdLwJzuhhoY2DaoVg9MeciSsoHxmpLN3DnKtc+wQ2BcRGQFjFEes
+	 vKNGPpGHx3THQ0pkfBNmo7oDzR+sMGmIhetxoetwy8iPM41giB92InTomydh58XJ/jHdH
+	 ghp8hhU9V+iBho7yQiaehqRAPZR76RBltRM0cvHHDyJOIlfy7+MicKxaMre84XgLpTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9oGRWCG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YsQTwGcZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE16606A331;
-	Fri, 11 Dec 2026 22:10:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931D6606A334;
+	Fri, 11 Dec 2026 22:10:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9oGRWCG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE5C11F01568;
-	Fri, 11 Dec 2026 22:10:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YsQTwGcZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698E91F01566;
+	Fri, 11 Dec 2026 22:10:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797027020;
-	bh=jx5MveBDa/iyGrj7wZOl1XE+bIDPQmWZeZCOu/MnDMs=;
+	s=k20260515; t=1797027022;
+	bh=Ds8e5fiZlUlDIBGLNjrJ5sKSA6YkGeteOsT008OLfbQ=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=J9oGRWCGGHnXvqHnxh8N79B32qJ+QI3MON9QUth9nNMoeSTpymeXDaWYEC9zxoljU
-	 HCk/ieLcqJX643Ap7G95ENQNTaxEDoyhmlg3sypq3UBmgKPqzkuyXv6hP+vlpaZT35
-	 p838nnT/4RSRa5RKgXQo6JZcFgrPJmQQ0ylV5ikumVhNQqbzwENn1BYzMRaydmErhK
-	 ETuwl3iPOq9Mp16guGNHISOXPtW9FLMEIeRSjfyuGDwtV/avFiGg4mgpiPJoWMdPJ8
-	 6O3xUdvxsm7RYu8hcbbtabVgubrEnxe2UCmfyVWBPyZVa47yPQXH9J3A/0g5cWHX2b
-	 wcm2Rep6jSjlQ==
+	b=YsQTwGcZtvD6KBVWlT2zK0+ZIpsYE+pA6nioNUIiyCniaWRji1Jn0ppXdU7uT0U8F
+	 kyTYlbalm6DD0fHDkOftk5AODEP+po+leybaSjuKkcN3IcAkX6zAulWx60DwAkzSlz
+	 5AH9LdTqgNe6eIBXCQKQP2Le4Y/sDVkWLWmvwXgVdbuPsyvJgXfk0XbIaiMXKsxLP/
+	 yf4sGl4LH8SBPP4oziqadpFLJSL0M16QNtVAyFxMRLN1KRlSRzI5ILPsv9xjv3mXBo
+	 utYYgvPpJYRDNsGGrBOQeLUdp66yBxqL6CV/DI7H6TAr1g1y7MsGejoVD1f8HG0NLX
+	 xSSqf4eXvAI3Q==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3CB53808236;
-	Fri, 11 Dec 2026 22:10:20 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59DD83808236;
+	Fri, 11 Dec 2026 22:10:22 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -54,42 +54,41 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: mvpp2: clear rxq->descs after
- dma_free_coherent() on
- init failure
+Subject: Re: [PATCH net v5] eth: bnxt: split TX buffers that don't fit in a
+ single
+ BD
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179702701939.976783.10036615869282074891.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 22:10:19 +0000
-References: <20261206030518.2273300-1-0xbeac@gmail.com>
-In-Reply-To: <20261206030518.2273300-1-0xbeac@gmail.com>
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: marcin.s.wojtas@gmail.com, linux@armlinux.org.uk, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, stable@vger.kernel.org
+ <179702702091.976783.11335879600770936107.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 22:10:20 +0000
+References: <20261208054141.95947-1-narcisav.kernel@gmail.com>
+In-Reply-To: <20261208054141.95947-1-narcisav.kernel@gmail.com>
+To: Narcisa Vasile <narcisav.kernel@gmail.com>
+Cc: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, lixiaoyan@google.com, sdf@fomichev.me,
+ joe@dama.to, netdev@vger.kernel.org, stable@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sun,  6 Dec 2026 11:05:18 +0800 you wrote:
-> In mvpp2_rxq_init(), if xdp_rxq_info_reg() or
-> xdp_rxq_info_reg_mem_model() fails after dma_alloc_coherent() has
-> succeeded, the err_free_dma unwind path calls dma_free_coherent() for
-> rxq->descs without resetting rxq->descs to NULL or rxq->descs_dma to 0.
+On Mon,  7 Dec 2026 21:41:41 -0800 you wrote:
+> The TX BD length field is 16 bits wide. Since BIG TCP raised
+> tso_max_size to GSO_MAX_SIZE, skbs can exceed 64KB.
+> A single frag can be 64KB or larger, e.g. with MSG_ZEROCOPY from a huge
+> page or in the case of a frag filling a whole 64KB page on arm64.
 > 
-> On error return from mvpp2_rxq_init(), mvpp2_setup_rxqs() jumps to
-> err_cleanup and calls mvpp2_cleanup_rxqs() -> mvpp2_rxq_deinit(). Because
-> rxq->descs is still non-NULL on the failing queue, mvpp2_rxq_deinit()
-> invokes dma_free_coherent() a second time on the already-freed DMA
-> allocation:
+> The driver silently truncates the length of these oversized buffers.
+> For example, a 65536 byte frag becomes a zero length BD, so the NIC sends
+> malformed LSO packets or stalls the TX queue.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: mvpp2: clear rxq->descs after dma_free_coherent() on init failure
-    https://git.kernel.org/netdev/net-next/c/a7aa07f13fea
+  - [net,v5] eth: bnxt: split TX buffers that don't fit in a single BD
+    https://git.kernel.org/netdev/net-next/c/f696c58d426e
 
 You are awesome, thank you!
 -- 
