@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796969697;
-	b=nbpGUwpllZ8Lcv226f7QRp5kF0Yo/+zJfRR7G5pjXu7+ZpydsBe8eGv3JwrBFy0JjjDj
-	 ShrmqOuXSsO6/N53h+o6KAP6WIlK6UkfPB4O3G9K7WQX0QZcppfWj4d/xMXHS8hnlEbon
-	 bJmxvSvvA2h5Ix9pDKhixW8AtUsCfaaExKVJeNTco11ykNiijRFcOazuO05cx+ESzpRXG
-	 31W47VCH0Ru2xEPzqVUS0lBgjWE4jnB4KJ2ecCkn3XpCVALb2XLTZUSmneolvWq1+AqO4
-	 yv8sKpRARh9Kjqh6+e2AOBOIPseYtKCqGO3XO+ZA0rgu4hmPDSka6SphsZoFbldJ42w==
+	t=1796969836;
+	b=zC/l6y5PsM9HCJACASMwD7W25LIBCvKOiHoWMk4YmJuO1UyvqvwXGNQeQz3vzDBoQjGF
+	 p5x6JjdEksD8FJ11Q5hnMoI6fY59ReqRgyhO7vFbf7iS1Trd8FQsIZUJFkM4rvKQNm8Tq
+	 1E6U+c2riwr4qsHSkyhGqaASblihvxDlZnIlmvdCdseM38WnOTg62+hOuAjPchCkXZfd2
+	 pIHYIUQNI5IP/S51keSmwzCck5TCABiCoUePEnT4EKcCKh2NBSPl6E7E1UmVDoXRfoAqe
+	 y1dkESHtB1vQuiIzICiUwL9Isd4wcqxqz6ulxKufXP5aO+A2Ml0IMZOMGxVbtwH2yIA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969697;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=R/POTYe8xjTn1sVfxrZMLdz/NpJDysHKyVTKARbc8DQ=;
-	b=D0Zlx0I81FijumOpUFbnCIvqiNGH40LfvQwHEi17BnTJFilcSc2c0QmUdMPTsqAWERai
-	 KDVJxwecKIYKg+wWfVmWfUkbyfFCeryqhpRQL1taoH+29LSBudVJVghj5H+wgAeBsljdt
-	 FsEhPEadlH1xD9LCBNehOYdiJ2MYYjqo4jr75RWU5sfz4twxDjbZRpzhVAw6rxnwm95hI
-	 wgUeTAnnSDrkRhpUN9l5yHzrhQW1qIxuTfs/vR8XsLalhSq3ASSOiOHlGXtSp7WLo6DTX
-	 ID0y+RgttwUEuHsQWBgGCaA44nrRtRzyLrQdrdDdvLM49gIGy7ExDHaJ3YZaINXz9RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969836;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cT1X/ZsIY6+JY5J0xrui+cPp1I+1snN1c/IajHmsjMo=;
+	b=K9EARv1rgDgqAnrjsZ0aRTHHNyrUfBL8GiS8oG3V9/a+U9UjGPv+8lNenIas32Q0aAG5
+	 MjLFQ9pMQ3IAp5WbYIK6vos6ZO2u5m7HkSHU62zvIiKoCO/X5RPR5TEKW3wIpcOm2gGpk
+	 0P8+UDaid7HKEc5J3ugc0G2pwkcEmpIYDVEJMINWs/Px6PgYvLmKcAPflPgcuqQFNvPNR
+	 2UFr0auyHmt9kfFdE3aJPtRXGoUOCZm81hlORsiunFW1ooQ+VX22toX/RbDZNfowFM+/A
+	 tgWApl1p6k3y7wTbpKbaSLuj3PT/sBiDodVh0pKUluFQUY/9iX7V3efFiuTZB89McwQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCwMoAhy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BW7rDH63;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91628606A687;
-	Fri, 11 Dec 2026 06:14:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480AA606A338;
+	Fri, 11 Dec 2026 06:17:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCwMoAhy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BW7rDH63
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796969697;
-	b=2YTlevJwdrir/klDSgkJRQN7C/uh8VxcYJEgsPPnuK7tYr90I7kZNDHYyY2dJ7ObxJ03
-	 sootliMX7qTATRzfjjIYzL3FhRcGk5RDxsUfD5kxM3Uarlf5pHBEYwBXzzcHIRUrZifYT
-	 xSTvUvdFRLXkoxJdVhtTqThaAXf65+uUPB+emnctnz5ldUWCLJ7N1UxgwwNF52DB5MIvq
-	 kKuahVXEXRSzwGaP8IU6dbtrUi06b8assem8lEui+AwkOVON0QXJWbxLQ0DnPB082Vkys
-	 d7Y4WnpaA8MfDVaJu+8UskvY/0t/HcSphq8pyFiYVGR2+g9m7W+7cV+oogdG+itYdKg==
+	t=1796969836;
+	b=ZYOR6m6ArFmMxaiPkiQfW4/0CkiwEe9vaSChJJqSaqq88N8AKxRo6OGOmv5ZXr4dQ1Ce
+	 02EHn5607kNoBqjEEoY+clHfn/AR8eK2Sw1F12n77tfRvlmq6nsLBcZYP1Z/+fDaFRk+D
+	 UbQCFnR0RGkwqeP/07bUpjHMp+1RZKmA2P3jLtwmXXyOpuA/P9v3UWSoEmnVifLsVYDYi
+	 g3rZJeqxoSojTbwJEUTyxtPjCt4b315y8D7TiIahx3Yx4+MqldFpkt/PJe0Y3KdCV/Gz6
+	 NOf3yqBJjDAVUFvF5guR/iY2gYvZgR35ae6+xrwWl6wG3qk8ukPjz5NEy06nHnyDGYQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796969697;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=R/POTYe8xjTn1sVfxrZMLdz/NpJDysHKyVTKARbc8DQ=;
-	b=uHk8pdpDuUbv//uzrod9JIUPgJe9TmQ20dWedMNh8fyGUsgnSBRtYcGoRKrpiVm91/0b
-	 PFdCQe1f8LQlXQFnbR0+aztzO2VzbYxse8UgC2wdDR7LAph4AOltM2+7q0es9qdRqpbcc
-	 lg+4W+EYr09ieDh0CloVfIyDR2VokpVzFouMydo85ZyJmJMw6p9HxnT483eyKs+/HP4PS
-	 DflAQd4nWi7Ke9f6RHJn3NlT1wMNRXN7xGQepjRAKm/vSYAfKjem4MbEpo0VgRtyhsjpS
-	 Zck3KCsKOmhcLlIGFPbyuAG+TdrgsUZBM3n8GLuZ95N9fTuDkn3Tnmv8+JKguo6dajw==
+	c=relaxed/relaxed; t=1796969836;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cT1X/ZsIY6+JY5J0xrui+cPp1I+1snN1c/IajHmsjMo=;
+	b=3a5jWEnpy/7iG/8f/fKcUoUqHxrWhUFNTsLVwlAK7OPe4CAGZKw0Cw72YGn5FCzZKP5G
+	 NqgWbDUzD/71euSc2eTVSrS21JnI+9VC7A0iGGoeRmQQMSuvGaBcsMLqZl4tYXZnW1SQN
+	 LhPkTyppXGKSOEZThbPTd1olKy+PvnaXB122ZJL5xhfzz3CC8rlZx2SztBvfBPi72eMRX
+	 AjkZeEIiAb8JUtEcMebFj1bRFD6x8Wxp2Pk3BG8er9fsJXvHtM8wYEQ9NcitNda9YoP0Q
+	 NaHKVQQbqL/lWJc8M3MktmoKqWwxI621x43zb141wxtzmxndJBMyZsm0+vvvvXoInMw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E1E861F00A04;
-	Fri, 11 Dec 2026 06:14:56 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 525A81F00A06;
+	Fri, 11 Dec 2026 06:17:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796969697;
-	bh=R/POTYe8xjTn1sVfxrZMLdz/NpJDysHKyVTKARbc8DQ=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=TCwMoAhykkgMOYX/UU2bNK9MFRhASJ61TmphF11WAqjQS8tdGEzX+yieSBNeo9RIu
-	 zyqZCU3yEtw5KaFFONipSVnONhwtDK6uViIy6tdsWB3Omz7tkNWa61FAU1pne+e7Rh
-	 qA1uLgFAOx+uXZkWHXimZznRv57/QOLeP/GMm7Xl+PCFjvs2hPHyhpsI1wmATWh2+X
-	 kPtsf7DGjVBBoGDzHcH5a7CAq0jZmh4JQpDRLH6niscd/EqzgtVG/jh/r22ijo9Y6o
-	 v6N73Q8C5POp/sWdYzN3Mw+kRC1ynlRZ8HTOuL4q/2WjAs8G/qGzcvplirZy0onUwF
-	 zoqC3dStRKpyQ==
+	s=k20260515; t=1796969836;
+	bh=cT1X/ZsIY6+JY5J0xrui+cPp1I+1snN1c/IajHmsjMo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=BW7rDH637DHJ6Ry4D42D0bp6feXAqsvv03K2gxIUo7ZBiKZCzIShJM2Aha5aLYn7z
+	 o0Hozx3s5UZp73at9dFbyCH2fGoMqAyQS9DNX4yz2sL7jOBfw2JKjGnL9ukwTRUxIv
+	 urhxf586fZWCjQRNKdW1pOwq333ua+8I4RdIAsdiEYyL3btjEeYHMRr2xjnhm5bpsH
+	 D2yjJIzMOg7FE/J0HhWr77GSGZsqEuwsoZH9DHDhtW0TRSwgPDm9wCYX93T0gFtS+k
+	 PGozetFt7aTqBDIIyFG8zM4+ynoEDjFeddmplUwkkhEouNlxYFcmVCTZMy+wMbkFcX
+	 5M6R7hkaUSEoA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6E48752539;
-	Fri, 11 Dec 2026 06:14:56 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Subject: [PATCH 6.1.y 0/2] Two security fixes for 6.1.y
-Date: Fri, 11 Dec 2026 06:07:29 +0000
-Message-Id: <20261211-btrfs-tipc-61b-v1-0-e04d65f24c25@certik.com>
+	by lkml.kernel.org (Postfix) with ESMTP id CF70D5255F;
+	Fri, 11 Dec 2026 06:17:14 +0000 (UTC)
+From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
+Date: Fri, 11 Dec 2026 14:17:06 +0800
+Subject: [PATCH v2 2/2] riscv: kexec_file: Pair PC-relative low parts with
+ their high parts
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,61 +84,194 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-riscv-kexec-cma-fixes-v2-2-839d5393018f@iscas.ac.cn>
+References: <20261211-riscv-kexec-cma-fixes-v2-0-839d5393018f@iscas.ac.cn>
+In-Reply-To: <20261211-riscv-kexec-cma-fixes-v2-0-839d5393018f@iscas.ac.cn>
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Andrew Morton <akpm@linux-foundation.org>, Alexander Graf <graf@amazon.com>, 
+ Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Nathan Chancellor <nathan@kernel.org>, 
+ Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+ Li Zhengyu <lizhengyu3@huawei.com>, Mike Rapoport <rppt@kernel.org>, 
+ Pratyush Yadav <pratyush@kernel.org>, Yao Zi <me@ziyao.cc>
+Cc: linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Han Gao <rabenda.cn@gmail.com>, stable@vger.kernel.org, 
+ Kevin Hilman <khilman@baylibre.com>, Han Gao <gaohan@iscas.ac.cn>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796969833; l=5780;
+ i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
+ bh=qCR46mR8dmgrIA+vtuYZ3JuLCZ/az5DJokNZNngMyXo=;
+ b=pi56ZMSwiIwqwM7j4W9nUJi+IMusEhOhd1TLmdKHom9pXJ34lHaFZb8e4BeH6YuCkLruNqHTN
+ R3P2FZTx8NvAX75v6U37GI8j6drmY0vRw4bLFtIdXWU3TooseN1JLOp
+X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
+ pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
+X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
+ auth_id=1262
+X-Original-From: Han Gao <gaohan@iscas.ac.cn>
+Reply-To: gaohan@iscas.ac.cn
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIACGTG2sC/1WNSw7CMAxEr1J5jQsOEFVcBbHIx6FBKK3igEBV7
- 04CK5bzNPNmAeEcWeDULZD5GSVOqQbadOBGk66M0dcMaqc0KSK0JQfBEmeHmiwqM/jhcAxhzwR
- 1NGcO8fUVnkH31L/h8sPysDd2pcla0RphtNkkNzYknHyZpjs2vv0/gXX9AAn+MI2oAAAA
-X-Change-ID: 20261211-btrfs-tipc-61b-2a8d845ff3e1
-To: stable@vger.kernel.org
-Cc: FAN YE <fy15309206903@gmail.com>, David Sterba <dsterba@suse.com>, 
- Qu Wenruo <wqu@suse.com>, linux-btrfs@vger.kernel.org, 
- David Laight <david.laight.linux@gmail.com>, 
- Jakub Kicinski <kuba@kernel.org>, Jon Maloy <jmaloy@redhat.com>, 
- netdev@vger.kernel.org, tipc-discussion@lists.sourceforge.net
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796969249; l=1052;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=cXYcuaWWTzxOBT5W7RW2PRvGZSYweNB7jX6muwUZkdU=;
- b=fLzXPhDvTkD8k9hN2rBFkxsaOFLlJOESFPKcShzTa18Z5P11akA5ycXZSAKO8urhv4Fu3C0sE
- XxQjwokSwg4Ab6rXlhd6+N91/Au4LDuEOHHleVmAGAJbcejvWhMIqka
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
 
-Two fixes that 6.6.y, 6.12.y and 6.18.y already have. Each patch
-notes what differs in this branch and what was tested.
+From: Han Gao <gaohan@iscas.ac.cn>
 
-1. btrfs: zstd: fix lost wakeup when waiting for a workspace
-   (CVE-2026-98079), adapted to the global zstd workspace manager
-   used by 6.1.y.
-2. tipc: Dont send random pad bytes in RESET/ACTIVATE messages
-   (CVE-2026-98097), adapted to the three-argument strscpy().
+The purgatory relocation code applies R_RISCV_PCREL_HI20 to the auipc
+and to the instruction after it, and ignores R_RISCV_PCREL_LO12_I. This
+assumes that the low part immediately follows its high part. Compilers
+may schedule several auipc instructions before their users; clang does
+so in sha256_init(), which corrupts the hash and leaves purgatory
+spinning on a digest mismatch.
 
-Both were tested on v6.1.194.
+Apply the high part to the auipc only. Resolve each R_RISCV_PCREL_LO12_I
+and R_RISCV_PCREL_LO12_S through the R_RISCV_PCREL_HI20 at the address
+its symbol labels, as the module loader does.
 
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
-
+Fixes: 838b3e28488f ("RISC-V: Load purgatory in kexec_file")
+Cc: stable@vger.kernel.org
+Tested-by: Kevin Hilman <khilman@baylibre.com>
+Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
-David Laight (1):
-      tipc: Dont send random pad bytes in RESET/ACTIVATE messages
+ arch/riscv/kernel/machine_kexec_file.c | 84 ++++++++++++++++++++++++++--------
+ 1 file changed, 66 insertions(+), 18 deletions(-)
 
-FAN YE (1):
-      btrfs: zstd: fix lost wakeup when waiting for a workspace
+diff --git a/arch/riscv/kernel/machine_kexec_file.c b/arch/riscv/kernel/machine_kexec_file.c
+index 26cd2a8bd0cd319bd4fe38aaa0d5bc0813dc147e..1d7636acd382f6e343930db1b2db8550ae402ae2 100644
+--- a/arch/riscv/kernel/machine_kexec_file.c
++++ b/arch/riscv/kernel/machine_kexec_file.c
+@@ -104,6 +104,8 @@ static char *setup_kdump_cmdline(struct kimage *image, char *cmdline,
+ 
+ #define ENCODE_ITYPE_IMM(x) \
+ 	(RV_X(x, 0, 12) << 20)
++#define ENCODE_STYPE_IMM(x) \
++	((RV_X(x, 0, 5) << 7) | (RV_X(x, 5, 7) << 25))
+ #define ENCODE_BTYPE_IMM(x) \
+ 	((RV_X(x, 1, 4) << 8) | (RV_X(x, 5, 6) << 25) | \
+ 	(RV_X(x, 11, 1) << 7) | (RV_X(x, 12, 1) << 31))
+@@ -128,6 +130,49 @@ static char *setup_kdump_cmdline(struct kimage *image, char *cmdline,
+ #define CLEAN_IMM(type, x) \
+ 	((~ENCODE_##type##_IMM((uint64_t)(-1))) & (x))
+ 
++static int riscv_kexec_rela_value(const struct purgatory_info *pi,
++				  const Elf_Shdr *symtab, const Elf64_Rela *rela,
++				  unsigned long *val)
++{
++	const Elf_Sym *sym = (void *)pi->ehdr + symtab->sh_offset;
++
++	sym += ELF64_R_SYM(rela->r_info);
++	if (sym->st_shndx == SHN_ABS)
++		*val = 0;
++	else if (sym->st_shndx < pi->ehdr->e_shnum)
++		*val = pi->sechdrs[sym->st_shndx].sh_addr;
++	else
++		return -ENOEXEC;
++	*val += sym->st_value + rela->r_addend;
++	return 0;
++}
++
++/*
++ * An R_RISCV_PCREL_LO12_* symbol labels its R_RISCV_PCREL_HI20 instruction,
++ * which compilers need not place immediately before the low part.
++ */
++static int riscv_kexec_pcrel_hi20(const struct purgatory_info *pi,
++				  const Elf_Shdr *section, const Elf_Shdr *relsec,
++				  const Elf_Shdr *symtab, unsigned long hi_addr,
++				  long *offset)
++{
++	const Elf64_Rela *relas = (void *)pi->ehdr + relsec->sh_offset;
++	unsigned long val;
++	int i, ret;
++
++	for (i = 0; i < relsec->sh_size / sizeof(*relas); i++) {
++		if (ELF64_R_TYPE(relas[i].r_info) != R_RISCV_PCREL_HI20 ||
++		    section->sh_addr + relas[i].r_offset != hi_addr)
++			continue;
++		ret = riscv_kexec_rela_value(pi, symtab, &relas[i], &val);
++		if (ret)
++			return ret;
++		*offset = val - hi_addr;
++		return 0;
++	}
++	return -ENOEXEC;
++}
++
+ int arch_kexec_apply_relocations_add(struct purgatory_info *pi,
+ 				     Elf_Shdr *section,
+ 				     const Elf_Shdr *relsec,
+@@ -149,8 +194,8 @@ int arch_kexec_apply_relocations_add(struct purgatory_info *pi,
+ 		const Elf_Sym *sym;	/* symbol to relocate */
+ 		unsigned long addr;	/* final location after relocation */
+ 		unsigned long val;	/* relocated symbol value */
+-		unsigned long sec_base;	/* relocated symbol value */
+ 		void *loc;		/* tmp location to modify */
++		long offset;
+ 
+ 		sym = (void *)pi->ehdr + symtab->sh_offset;
+ 		sym += ELF64_R_SYM(relas[i].r_info);
+@@ -164,18 +209,11 @@ int arch_kexec_apply_relocations_add(struct purgatory_info *pi,
+ 		loc += section->sh_offset;
+ 		loc += relas[i].r_offset;
+ 
+-		if (sym->st_shndx == SHN_ABS)
+-			sec_base = 0;
+-		else if (sym->st_shndx >= pi->ehdr->e_shnum) {
++		if (riscv_kexec_rela_value(pi, symtab, &relas[i], &val)) {
+ 			pr_err("Invalid section %d for symbol %s\n",
+ 			       sym->st_shndx, name);
+ 			return -ENOEXEC;
+-		} else
+-			sec_base = pi->sechdrs[sym->st_shndx].sh_addr;
+-
+-		val = sym->st_value;
+-		val += sec_base;
+-		val += relas[i].r_addend;
++		}
+ 
+ 		addr = section->sh_addr + relas[i].r_offset;
+ 
+@@ -190,13 +228,25 @@ int arch_kexec_apply_relocations_add(struct purgatory_info *pi,
+ 			*(u32 *)loc = CLEAN_IMM(JTYPE, *(u32 *)loc) |
+ 				 ENCODE_JTYPE_IMM(val - addr);
+ 			break;
+-		/*
+-		 * With no R_RISCV_PCREL_LO12_S, R_RISCV_PCREL_LO12_I
+-		 * sym is expected to be next to R_RISCV_PCREL_HI20
+-		 * in purgatory relsec. Handle it like R_RISCV_CALL
+-		 * sym, instead of searching the whole relsec.
+-		 */
+ 		case R_RISCV_PCREL_HI20:
++			*(u32 *)loc = CLEAN_IMM(UTYPE, *(u32 *)loc) |
++				 ENCODE_UTYPE_IMM(RISCV_CONST_HIGH_PART(val - addr));
++			break;
++		case R_RISCV_PCREL_LO12_I:
++		case R_RISCV_PCREL_LO12_S:
++			if (riscv_kexec_pcrel_hi20(pi, section, relsec, symtab,
++						   val, &offset)) {
++				pr_err("No R_RISCV_PCREL_HI20 for %s\n", name);
++				return -ENOEXEC;
++			}
++			offset = RISCV_CONST_LOW_PART(offset);
++			if (r_type == R_RISCV_PCREL_LO12_I)
++				*(u32 *)loc = CLEAN_IMM(ITYPE, *(u32 *)loc) |
++					 ENCODE_ITYPE_IMM(offset);
++			else
++				*(u32 *)loc = CLEAN_IMM(STYPE, *(u32 *)loc) |
++					 ENCODE_STYPE_IMM(offset);
++			break;
+ 		case R_RISCV_CALL_PLT:
+ 		case R_RISCV_CALL:
+ 			*(u64 *)loc = CLEAN_IMM(UITYPE, *(u64 *)loc) |
+@@ -222,8 +272,6 @@ int arch_kexec_apply_relocations_add(struct purgatory_info *pi,
+ 		case R_RISCV_SUB32:
+ 			*(u32 *)loc -= val;
+ 			break;
+-		/* It has been applied by R_RISCV_PCREL_HI20 sym */
+-		case R_RISCV_PCREL_LO12_I:
+ 		case R_RISCV_ALIGN:
+ 		case R_RISCV_RELAX:
+ 			break;
 
- fs/btrfs/zstd.c | 11 ++++++++++-
- net/tipc/link.c |  6 +++---
- 2 files changed, 13 insertions(+), 4 deletions(-)
----
-base-commit: 4560fa720c48d7341a248bbd0d722db71ba6b421
-change-id: 20261211-btrfs-tipc-61b-2a8d845ff3e1
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
+-- 
+2.47.3
 
 
