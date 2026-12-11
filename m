@@ -1,78 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.128.211.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992382;
-	b=WRUZEBqS5v0Sx3ZK6BvG2pxdGVfxBEiBjm8xQWDmDSRL4YbdZFGYJy2Q60CBcztGB+WG
-	 9OhfuHOHPx1U1SMdSgGvCibSFn4r7z5KpTiiAOgZZwZX6Bm5cQpgG0FavDBrkwc1aK4A6
-	 FSvJphrCIBQfZtLdBKl/2HdC84fgHM+CUSAqubVP4AixjzdgKj+klPCUQsk0v/jSLfXBD
-	 l3dLgSuWKv21usWuy/f/kxIDc9epqiFDAoliwzucA/4sR61g/znT0ZMDnUS1ylmAJearx
-	 Dbe2T36t/G159AR/HTejV9oQhsxAFYhXvbVFLiW8ZytMvnR0cwWTqAvCdpDGerblL9Q==
+	t=1796992550;
+	b=0Fh9XEXk4FLonX5PCPW1Z6j/0GfCDWSOuyE6+cry55OodGJrKF3f0eeXSC0oO4bDESqN
+	 Xt01um7huVuhFGWCrjsglBYy2hfnu7mmXLl/qMPpeqwOYH2PXzOamubtd6uk22rItnsgp
+	 AzDVi81s4kJOYfijzqaPbrzy5prCUGqSZlONHpU+PvvIZn5AS1Sf4Tq9LWZTBNbno/CKn
+	 7f6XFKCwvt/CILpMsjdxeqRQSL3aUcu3KNeakOTJKUbEaBCqYTeaQ3r/3Pjy7pjm0M7mE
+	 F8lWqpgyhkQeaqKQsiN87tzUGeEQg0DAhWd520bCmS73m2Tu/BXERgydrSz6YkOIPJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992382;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fGqMUU31u4El6BbLpqV/zeLzubCMW1QlrFh0dlTDlgM=;
-	b=vac4ezfmKDrrs7rLGyRHtdY62G27GQHelXY8BpAvmIE+Jy8qHkQ7jtgrhcka5QXawP9L
-	 voKIg/zOSSG4SmtnkPUNaQnGipM3+oblwnTdiNkjDxcWSsazxiTsshRXUHwmmX052dn64
-	 uaQW5iSOHuZKDufCXtuEVkbKqAAT/YtcGpoUC1k2sXq1sl89ZhiWq2Rdofb1RKFRe4qM0
-	 8sG5P613KcgK7Pl54fRvfJ023p4phBb6vqv3eW9ZWz7YU1VUNos4hsfabqMsKpFDIZTtR
-	 aKVqHldqdjVM6U67bgSVROiaZObaVn34jqXK06YGtdWUDMyHT+OwVQwQg8aE/pkEgjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992550;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=w4KUD3tSY1HSgknFhNC+9N9Ixj8S8a0CjajcSDHvn+0=;
+	b=WvpW4sP2eZlxu0ilGNi9vPJPueP/54ETIk0ExOjERL5jdjnpTCxO4CrrcGQe2qFFBI/J
+	 yO5U5wNiWE88LR2hLj7uUF4PW0Vg2Z59yUGO4BOPa+5q6Elzlt2PW5bQqIBBMzYdQePzD
+	 Nuc6wffzzT2nHH7nFXEzRN1hiU60hhU9/8Be6hi981w9xHV1VFma21JjphiC+3XkTlNrJ
+	 Ll2U8Zi5zwL2AUyPBba9ojZPtvMluFDmBD/Lk5oupB1wNzFZSts4N+4JwNTammLqR4zPY
+	 25aWWkPAu4xxHxGa3OZxpO7h9MWApzLjsU4dCRwp/AwVSLKB632BQ9TdNaeXIglAf+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=librecast.net;
-	spf=pass smtp.mailfrom=librecast.net;
-	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=jEGXYAvq;
-	arc=none smtp.remote-ip=185.128.211.58
-Received: from bregans-1.gladserv.net (bregans-1.gladserv.net [185.128.211.58])
+	dmarc=none header.from=alpha.franken.de;
+	spf=pass smtp.mailfrom=alpha.franken.de;
+	arc=none smtp.remote-ip=193.175.24.41
+Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24399606A32E;
-	Fri, 11 Dec 2026 12:33:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24399606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=librecast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=librecast.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=jEGXYAvq
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=librecast.net; s=2026110900; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=fGqMUU31u4El6BbLpqV/zeLzubCMW1QlrFh0dlTDlgM=; t=1796992382; x=1797856382; 
-	b=jEGXYAvqvWNVfzPxXqZnVWpX3lbJqgB1Bp5HUbGRFaOsPNFktPPrhen0coZwK6LXJTNP7MTtXV1
-	2JLsdUsxnIHbZ2sIw0+ViCieaZOEOIDWCOg9euQjkdXNv6CQKj5AbIUAsN+/0BGp7vCtLIWSILDkF
-	/PCnA2Dk0jjwKoc/rXij+MdfR3gzRhNvJO344aJ57gilLV5av5QIOMrXyfPf7PdarOX5TJzXe4PnY
-	e+w1NidqXzv3Dn8j6WMTzo6urEKJVrEvWLMjg2FMc3xBLkl2j1rG60zavl7Hu2LL7YI4On/NRcGkl
-	tgy4RY9byRapSY7Xg+Hw/qTrXspFhucxRPxQ==;
-From: Brett A C Sheffield <bacs@librecast.net>
-To: gregkh@linuxfoundation.org
-Cc: stable@vger.kernel.org,
-	patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	torvalds@linux-foundation.org,
-	akpm@linux-foundation.org,
-	linux@roeck-us.net,
-	shuah@kernel.org,
-	patches@kernelci.org,
-	lkft-triage@lists.linaro.org,
-	pavel@nabladev.com,
-	jonathanh@nvidia.com,
-	f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com,
-	rwarsow@gmx.de,
-	conor@kernel.org,
-	hargar@microsoft.com,
-	broonie@kernel.org,
-	achill@achill.org,
-	sr@sladewatkins.com,
-	Brett A C Sheffield <bacs@librecast.net>
-Subject: Re: [PATCH 6.6 000/497] 6.6.165-rc2 review
-Date: Fri, 11 Dec 2026 12:24:12 +0000
-Message-ID: <20261211122415.19387-1-bacs@librecast.net>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211105158.476393655@linuxfoundation.org>
-References: <20261211105158.476393655@linuxfoundation.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75B18606A6AE;
+	Fri, 11 Dec 2026 12:35:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75B18606A6AE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
+Received: by elvis.franken.de (Postfix, from userid 10)
+	id 31DF9100497; Fri, 11 Dec 2026 13:35:44 +0100 (CET)
+Received: by alpha.franken.de (Postfix, from userid 1000)
+	id 2319BC11D2; Fri, 11 Dec 2026 13:31:16 +0100 (CET)
+Date: Fri, 11 Dec 2026 13:31:16 +0100
+From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+To: Imre Kaloz <kaloz@kernel.org>
+Cc: linux-mips@vger.kernel.org, Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3] MIPS: c-r4k: Flush the cache error vector before
+ writing it uncached
+Message-ID: <axvtFE96ZxRyIicY@alpha.franken.de>
+References: <20261102094345.27840-1-kaloz@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,14 +52,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261102094345.27840-1-kaloz@kernel.org>
 
-# Librecast Test Results
+On Mon, Nov 02, 2026 at 10:43:45AM +0100, Imre Kaloz wrote:
+> On R10000-class CPUs, a store prefetch while copying the preceding
+> vector can leave a dirty line whose write-back overwrites the uncached
+> cache error handler.
+> 
+> Write back and invalidate that line in set_uncached_handler() before
+> the copy, through a new flush_dcache_size() hook. c-r4k and c-r3k
+> provide it with r4k_dma_cache_wback_inv() and r3k_dma_cache_wback_inv(),
+> renamed as they are no longer DMA-only.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+> ---
+> Changes in v3:
+> - Renamed the hook to flush_dcache_size() and the c-r4k implementation
+>   to r4k_flush_dcache_size().
+> - r3k_dma_cache_wback_inv() becomes r3k_flush_dcache_size() and is
+>   installed as the hook as well.
+> 
+> Changes in v2:
+> - Fixes: 1da177e4c3f4 instead of e01402b115cc.
+> - Moved the write-back into set_uncached_handler(), for every caller.
+> - Renamed r4k_dma_cache_wback_inv() to r4k_cache_wback_inv().
+> 
+> v2: https://lore.kernel.org/r/20261026120430.13238-1-kaloz@kernel.org
+> 
+>  arch/mips/include/asm/cacheflush.h |  1 +
+>  arch/mips/kernel/traps.c           |  6 ++++++
+>  arch/mips/mm/c-r3k.c               |  9 +++++----
+>  arch/mips/mm/c-r4k.c               | 11 ++++++-----
+>  arch/mips/mm/cache.c               |  1 +
+>  5 files changed, 19 insertions(+), 9 deletions(-)
 
-044/044 [ OK ] liblcrq
-010/010 [ OK ] libmld
-124/124 [ OK ] liblibrecast
+applied to mips-next
 
-CPU/kernel: Linux auntie 6.6.165-rc2-g997361a7a698 #1 SMP PREEMPT_DYNAMIC Fri Dec 11 12:16:16 -00 2026 x86_64 AMD Ryzen 9 9950X 16-Core Processor AuthenticAMD GNU/Linux
+Thomas.
 
-Tested-by: Brett A C Sheffield <bacs@librecast.net>
+-- 
+Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
+good idea.                                                [ RFC1925, 2.3 ]
