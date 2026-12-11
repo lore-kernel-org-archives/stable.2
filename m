@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.225
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024403;
-	b=OHDXFGDsXJIzRa5X9iWJgrQ7JEyvLYJUAfabcGJrTOt//Br5pU6dy0M6oXoI9H5X1NcZ
-	 QjUyqmU2t5lvNICgkPaEfmR4fbOnIPUaAcON7FXP2OpzGq9YWutXuJp2qQZsCjpIBxH8p
-	 0GwPVyxamxHJbZ/fwk6XfZUVOZt4xTfFa6dfW3A1NqwmdsyQPxZhNeQY3+klbPY/1wkSE
-	 C6OPibCBe3PoriHZR9NKr7Pw4wnGHSJ2Go5ptZbNr5QrDZVVylDEb2wBAG1A6DN5Y0RQC
-	 WBzKWeubpU5dGvt09Xr5hxQw9I8gVaFOxp3aFbQ2lB7HYfV4c41B8oRfAhSUpOwXweg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024403;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=RKKnebbzNiwzjkQOutojYc91v3dFyGFafFmixHe7C60=;
-	b=z6HbTR+lDF0Z00un6uenO5UMIVmyTElOkhfK1N565NTe6oKz7XPT2wyaVempQI8fqdHm
-	 Kf3Asz2N/yrOw+oAaNXSbvJNWqEX9v3iUbwMoOKONy9X1QaihIRfuksZSjoPwI9BYGwig
-	 ki2I35vu0XHp0u9XRoPun08axYCOvFhf1skYOU6br9Zs/DesWUi49JTVYWedtwddivb0C
-	 iEejGA+VpgGa94aNLOvghIja9gdolSqTd2zzRCj8HOcMeZ0HAiapGy7BDZGODl74lIbDQ
-	 DjlyLEwJoqXu6kU9PC255YwiHOGS9Q3FDLyyvP4VOfK/mG2tc2Q6i6ItM9brYhoDkHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=everpuredata.com;
-	spf=pass smtp.mailfrom=everpuredata.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=hHe0zhnA;
-	arc=none smtp.remote-ip=209.85.210.225
-Received: from mail-pf1-f225.google.com (mail-pf1-f225.google.com [209.85.210.225])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797024590;
+	b=hgJq0g1pXuLwgcTZFWwhGAgQqAbj23wi63HqxuxCpJJJSBAEAgaWj7BZ7EJYHTvlns9c
+	 23zx6AK6NFI77hodkhCW+f4vmHHhViDUuR5eBU0sHq4oAC4j4YpreJuxr33VDUc7H3wZc
+	 exNWRfws7MD0ipbeo+0ORZi8jEFDoBkG9DUjZajLcJi1WjzCW6/HO1yrPcKZI+QNOfuyB
+	 8q0TuMhJmNupGXv2DxVAuesR8hl1hXHWTnAGxF09rcNoLkkDCjDSL1X0wAdxYTdX0rmEz
+	 c3aeYGJk4FMi4BweUKbXsWajpzmkAi0eopt0iVrr4IuiCnaWmNvboz/L/1m8DBFRWcQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024590;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=/1wOQDHb+Bs+qZjMh6RYyrjX+v0418BMHzO5T4wUmqE=;
+	b=vbsK0IUtbZ1qcO1WPiOOOlfI4R6cwxvwzjZ1G9wfwD40UrFrwdB9nmOE3CU93xD5yx2w
+	 XWkrckL5pHJY4Fzakze0uKf9GUkrBVw2RUzcL/R+7ii84IdE210XfwGy3Lmw/uHkyxqK0
+	 ZAISE53TEM9KJlZc1id97EtkW6wAsV7yXEV7Y4l2SNBiqsVcIscXwTJaKv18ao7Kmo56r
+	 AQSmnHieAgD6/xeKDwK3itiZ3VWE27wX0eeJsKWB4OgOIUyaqbieAFyiNawK5VRC8pLws
+	 vlxtRFeNePCrYAJa9I/76m6XaZ590YFbYJv7s2PB9DdkIPAvqvbdi4Y/72uOy6DnBSA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkqsNXUI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEFEE606A31A
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 21:29:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkqsNXUI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797024590;
+	b=o/iDMmcZK6suJnPXesPSExo4PYWLD/zTihCBClE6F/jjI0UFxXMJNV3m636cDkGcKP6j
+	 hdi3veuT7IKRHv7DzWHfgmkU6MwmEljQi8XsY9C//p35feU0x2ZkFFgdCwA52TJ4HZiT3
+	 3UotbR0URYKATdLa4fOfYuDSZrBOB4ZTQ5zyV2wOcj2W4ViegcWraXNyiDTMHMdmwI7aU
+	 yJnt9qv1fy7CxQxoqoLUiapFFS9AzMBgZYGGDwaXyepEYNDzOVjXRYkN3+9lsQzbco/43
+	 hwq+mF/zApJRtTi4n/EWx6VZfoFc44aKnApr3NQt2+lX6Q/oI9lhkeP3P/GjjG1XE/A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797024590;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=/1wOQDHb+Bs+qZjMh6RYyrjX+v0418BMHzO5T4wUmqE=;
+	b=lu5K4Np8JCXFYIe09PoNYEV0VqtL9LuOg00X8lPRQCnQB4WqBJ0M4Hz2WBgcIgSVpxQt
+	 XNQ6c2fF8wTB5zQ5FVDsnpZdiLKMPCETn4z2KlI9pktzZxssApienl1tbxhgfvVwHIsQE
+	 GZYbJqmblGGahD8MEfD29/1yWIj97seJ86MhGE/8Sdnyavj8YQNYCLzokX0gH3eEo+B8l
+	 IkJsmRt4OSXy9gdga34faluuFnlpSckNEN13BwjxqsNaPrCJDNSvTeaT8p61mZSdvu4Ai
+	 IDeZojxgOr6+hgkWdOnZnyuMv0/kyfPzjFN95iGo6v3y6gborN3pxxtN/TgPsjO0ADA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C31B606A325
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 21:26:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C31B606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=hHe0zhnA
-Received: by mail-pf1-f225.google.com with SMTP id d2e1a72fcca58-8e23e2f6fb2so536604b3a.1
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 13:26:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1797024401; x=1797629201; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RKKnebbzNiwzjkQOutojYc91v3dFyGFafFmixHe7C60=;
-        b=hHe0zhnAAFJd41BjttgMwrPr1ZVfS3rahulS1cWbXD5WTBXDNTQa0xoJPq8emZuPQ+
-         Rsyz+8mcmi/XFwQxmNP6JRscsDSwpsluo2gXZA8uZ0ikJ0UYmEX28OvIidw2D+P5cPAE
-         VZsV9ykdqLIx7IxK6dgByaXZkftbdcMSSjWn5MPOuak6CCle4dqgNwGV1uIAVlu3slfZ
-         PktBG5QOz0i8ZSq81/PKFk/r4Z0gh/+bCwGHKczo8/iXA4otznULkrXVKmF1l4amJ5nD
-         tMbrnRU/+lGPsuTL/siFP5nd7GIi52XCtSmvDgNXod2UfBz17kXdGYehEUnD/3Dwr9G3
-         RBAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797024401; x=1797629201;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RKKnebbzNiwzjkQOutojYc91v3dFyGFafFmixHe7C60=;
-        b=eIvb/6iIHHn9jTSzv8+nGa5VIivJjo3Jbg5gGNLV3B3ujZdKNxvKBjA5eDDsZynqoi
-         lcCTAgqgLTj3T4RK1iu5H31I7QqQzdOnOOTqaWHi3Chqfvk6HZnhAwJdCxwIuRoLokUk
-         dNuMmY1FGKctPIlRVHvThf6cJYSeZ1YVxVNiD6xoSFsKCVLKoagq3u60+PcdiFIEO4Fg
-         K6Jc0wrBGsCa2i0Uv1JTo7YyyMTQd3GleC4aXeN2fmZR/ebO4XI049t577teVDK+sj9G
-         Ixq+4HXRdGkZ4kIO2flq8OkwnKLQCJpnn7f0CTt0RYBu5bEdx8AnNTEhiJPqlI7XyWZu
-         Om9w==
-X-Forwarded-Encrypted: i=1; AL+hErEu6W0diY60MBH/NV/taer5VX5o4QXpCDNQmXAf+JAqbuYjBg//wiYkrgOTXH96AqIgfwsFydY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+TMZogMxgQSpvX9WG5TITT3MhRct/aYsmeekvlwduN+DZr1Q3
-	OOBRT+K6vfCibIfigHSzfzFAvh9nZS9FlW80RQw3szSh16S7vCWfGXoigyIYdaFpD9bhN999+0P
-	qaw6CT1Box1dvYhXta6a/FQCwWl3c5/MLR6pa
-X-Gm-Gg: AZFdTZcUnTqQlh1neNj/w+NQYW5IPk/pMylCGXt9mEKelks8xziDke05jnN5bbuWfho
-	T+eJq87p6DfqAOZZLmz/SADjMI2B3MH2D9wwAxM2EG0E2Vywhz4Tq0eRHU6wXhDjDli1ue0I8W+
-	BSb2dykC0XS/uLhd5Hk/lTLkNn0ABEUBqmuekaylk9fIAxCnbjhple4c2So1Zfu5Tp2F3Xd7Wpm
-	ClvtlAXDqfo0H1/gkCdieLz82rcQw1L0by7gMHL8CgWhuFMtN5tn3GD3V4AIxYXj0ohWZ/EKajs
-	K6/kbckDMj+wMmM+6YM72/EXUh/OloBOKXbp425nu8/4gukJnz+2YDYHM65rqQvH4mCIu7FmJZx
-	DMZ7bsUtDBBFUQvlWt3w4otIdXkAmEtxOlKsz+TQ=
-X-Received: by 2002:a17:90b:568d:b0:3b7:e613:3408 with SMTP id 98e67ed59e1d1-3b8ba1c73b5mr2751001a91.4.1797024401326;
-        Fri, 11 Dec 2026 13:26:41 -0800 (PST)
-Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.128])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bea51bd9sm1567787a91.0.2026.12.11.13.26.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 13:26:41 -0800 (PST)
-X-Relaying-Domain: everpuredata.com
-Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
-	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 845373414C5;
-	Fri, 11 Dec 2026 13:26:40 -0800 (PST)
-From: Tim Menninger <tmenninger@everpuredata.com>
-To: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>
-Cc: linux-nfs@vger.kernel.org,
-	Christoph Hellwig <hch@lst.de>,
-	Eric Badger <ebadger@everpuredata.com>,
-	Jon Curley <jcurley@everpuredata.com>,
-	Shiva Lingappa <slingappa@everpuredata.com>,
-	Tim Menninger <tmenninger@everpuredata.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] NFS: count write congestion in pages, not folios
-Date: Fri, 11 Dec 2026 21:26:33 +0000
-Message-ID: <20261211212633.859216-1-tmenninger@everpuredata.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id BC0D21F01562;
+	Fri, 11 Dec 2026 21:29:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797024590;
+	bh=/1wOQDHb+Bs+qZjMh6RYyrjX+v0418BMHzO5T4wUmqE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=QkqsNXUI+lDB0huv7XZ2ALGIcOaY2ZQ7ABahUAvzsZ+jjPZaIDhCcFeoCG+jZDnge
+	 JnbBT9SRBpKSGtBIuaeMOpQju4MmApYC0TdOlSjkptWXPUoOdYMZTZYb7IDkIj13nA
+	 0seF7Ex5oIBUDP2VT5ZsCHgvi9EP/Thz51mY8zgMrlaKqeeKppk5AHCGuS3DpmSd95
+	 ow2wwqY+epjaT+m5c5c6VQOTDpD4qggx0iC+KAQrJY+B4zAVsUApFRYoCDdlIOc3Pe
+	 lTOjFcp0+aAmLOZuMRpZ2IY/eqHz1GpD46qKvPK7/PROh1aCjVTWANYRuhuWjCme94
+	 3RwpaO5s1LAYg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4870552AB7;
+	Fri, 11 Dec 2026 21:29:49 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Fri, 11 Dec 2026 21:26:34 +0000
+Subject: [PATCH 6.1.y] udmabuf: change folios array from kmalloc to
+ kvmalloc
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,50 +83,130 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261211-udmabuf-61-v1-1-b48743a6657b@certik.com>
+X-B4-Tracking: v=1; b=H4sIAIlqHGsC/0WNwQ7CIBBEf6XZs1tdNGj8FeNhga3FKBgoRtP03
+ wU9eJyXmTczZEleMhy7GZI8ffYx1ECrDuzI4SLoXc2gNkqTIsLi7mzKgJqQt3vesTDJgaAOHkk
+ G//rKTqB76t9w/uFczFXs1EStaDgLmsTBjg1lCW6K8YaNr/8HsCwfAMPwnKAAAAA=
+X-Change-ID: 20261211-udmabuf-61-a37a4aea1e81
+To: stable@vger.kernel.org
+Cc: Huan Yang <link@vivo.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Christian Koenig <christian.koenig@amd.com>, 
+ Gerd Hoffmann <kraxel@redhat.com>, dri-devel@lists.freedesktop.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797024393; l=3703;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=pLRme2JeJ0vKOZlP/Mjrl+XJTPe+vFvgyZuylhERxcg=;
+ b=1UQaqnWoHzw7LiSeZiftqLbX0k6ZfIE47tNYkUGuD5JmnpfvxYS4dsj5r8pNUEyZfx41GGBrI
+ 7Rmb/abbQ6jDFEO3J+dybVaLUQGu4yQ/uvAM4erWL9AYuKnQk5RYDqq
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-nfs_folio_set_writeback() and nfs_folio_end_writeback() account
-writeback in folios, but the congestion thresholds are expressed in base
-pages. Since the introduction of large folio support, this undercounts
-the number of pages under writeback, delaying congestion control.
+From: Huan Yang <link@vivo.com>
 
-Account folio_nr_pages() instead of counting each folio as a single
-page.
+commit 1c0844c6184e658064e14c4335885785ad3bf84b upstream.
 
-Fixes: 49b29a573da8 ("nfs: add support for large folios")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
+When PAGE_SIZE 4096, MAX_PAGE_ORDER 10, 64bit machine,
+page_alloc only support 4MB.
+If above this, trigger this warn and return NULL.
+
+udmabuf can change size limit, if change it to 3072(3GB), and then alloc
+3GB udmabuf, will fail create.
+
+[ 4080.876581] ------------[ cut here ]------------
+[ 4080.876843] WARNING: CPU: 3 PID: 2015 at mm/page_alloc.c:4556 __alloc_pages+0x2c8/0x350
+[ 4080.878839] RIP: 0010:__alloc_pages+0x2c8/0x350
+[ 4080.879470] Call Trace:
+[ 4080.879473]  <TASK>
+[ 4080.879473]  ? __alloc_pages+0x2c8/0x350
+[ 4080.879475]  ? __warn.cold+0x8e/0xe8
+[ 4080.880647]  ? __alloc_pages+0x2c8/0x350
+[ 4080.880909]  ? report_bug+0xff/0x140
+[ 4080.881175]  ? handle_bug+0x3c/0x80
+[ 4080.881556]  ? exc_invalid_op+0x17/0x70
+[ 4080.881559]  ? asm_exc_invalid_op+0x1a/0x20
+[ 4080.882077]  ? udmabuf_create+0x131/0x400
+
+Because MAX_PAGE_ORDER, kmalloc can max alloc 4096 * (1 << 10), 4MB
+memory, each array entry is pointer(8byte), so can save 524288 pages(2GB).
+
+Further more, costly order(order 3) may not be guaranteed that it can be
+applied for, due to fragmentation.
+
+This patch change udmabuf array use kvmalloc_array, this can fallback
+alloc into vmalloc, which can guarantee allocation for any size and does
+not affect the performance of kmalloc allocations.
+
+Signed-off-by: Huan Yang <link@vivo.com>
+Acked-by: Christian König <christian.koenig@amd.com>
+Acked-by: Vivek Kasireddy <vivek.kasireddy@intel.com>
+Signed-off-by: Vivek Kasireddy <vivek.kasireddy@intel.com>
+Link: https://patchwork.freedesktop.org/patch/msgid/20240918025238.2957823-3-link@vivo.com
+[ adapted to 6.1.y: use the page array as in the 6.6.y backport ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
- fs/nfs/write.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+6.1.y still uses the struct page array, so only the pages allocation
+and its two kfree() calls change, as in the 6.6.y backport (same
+patch-id). The offsets and vmap hunks have no counterpart here.
 
-diff --git a/fs/nfs/write.c b/fs/nfs/write.c
-index 0b42d31f7a75..a8d5a657fab4 100644
---- a/fs/nfs/write.c
-+++ b/fs/nfs/write.c
-@@ -288,16 +288,18 @@ static void nfs_folio_set_writeback(struct folio *folio)
- 	struct nfs_server *nfss = NFS_SERVER(folio->mapping->host);
+Tested on v6.1.194: x86_64 allmodconfig W=1 build of
+drivers/dma-buf/udmabuf.o, base vs patched, no new warnings. Both
+kernels boot under QEMU/KVM and pass the udmabuf selftest, plus a
+64 MiB memfd export and an invalid-memfd error path. The high-order
+allocation failure itself was not reproduced.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ drivers/dma-buf/udmabuf.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
+index 3ba357451074..1342037420f1 100644
+--- a/drivers/dma-buf/udmabuf.c
++++ b/drivers/dma-buf/udmabuf.c
+@@ -118,7 +118,7 @@ static void release_udmabuf(struct dma_buf *buf)
  
- 	folio_start_writeback(folio);
--	if (atomic_long_inc_return(&nfss->writeback) > NFS_CONGESTION_ON_THRESH)
-+	if (atomic_long_add_return(folio_nr_pages(folio), &nfss->writeback) >
-+	    NFS_CONGESTION_ON_THRESH)
- 		nfss->write_congested = 1;
+ 	for (pg = 0; pg < ubuf->pagecount; pg++)
+ 		put_page(ubuf->pages[pg]);
+-	kfree(ubuf->pages);
++	kvfree(ubuf->pages);
+ 	kfree(ubuf);
  }
  
- static void nfs_folio_end_writeback(struct folio *folio)
- {
- 	struct nfs_server *nfss = NFS_SERVER(folio->mapping->host);
-+	long nr_pages = folio_nr_pages(folio);
+@@ -205,8 +205,8 @@ static long udmabuf_create(struct miscdevice *device,
+ 	if (!ubuf->pagecount)
+ 		goto err;
  
- 	folio_end_writeback_no_dropbehind(folio);
--	if (atomic_long_dec_return(&nfss->writeback) <
-+	if (atomic_long_sub_return(nr_pages, &nfss->writeback) <
- 	    NFS_CONGESTION_OFF_THRESH) {
- 		nfss->write_congested = 0;
- 		wake_up_all(&nfss->write_congestion_wait);
+-	ubuf->pages = kmalloc_array(ubuf->pagecount, sizeof(*ubuf->pages),
+-				    GFP_KERNEL);
++	ubuf->pages = kvmalloc_array(ubuf->pagecount, sizeof(*ubuf->pages),
++				     GFP_KERNEL);
+ 	if (!ubuf->pages) {
+ 		ret = -ENOMEM;
+ 		goto err;
+@@ -305,7 +305,7 @@ static long udmabuf_create(struct miscdevice *device,
+ 		put_page(ubuf->pages[--pgbuf]);
+ 	if (memfd)
+ 		fput(memfd);
+-	kfree(ubuf->pages);
++	kvfree(ubuf->pages);
+ 	kfree(ubuf);
+ 	return ret;
+ }
 
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.53.0
+---
+base-commit: 4560fa720c48d7341a248bbd0d722db71ba6b421
+change-id: 20261211-udmabuf-61-a37a4aea1e81
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
 
