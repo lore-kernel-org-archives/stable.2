@@ -1,73 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796972218;
-	b=E1X6hknBk/0qxFmZAZ60UfIK19Xdf9cmA+MSw3X114DBWoftZOGAjLJ7L8hQJJQm11l5
-	 rHVsKtqbW6RKRpktp35cqWrNVjJNSd63dZstpq42FiQzGRpSR0Xff1rAOx43+f7iE6k/K
-	 qunSgsb6qm0ATJRYNr7Sz4/sSC3pz7woLPSnvwrCswcCa3Xf3gbUYaUEbv/w5YDbvS4HJ
-	 f8Bj6+J5OMQuDFm99PRG9PfAsTJYQA3qXxsU6UukFxCzI/k0e/CdMJ7HKggFGb8c5g7b2
-	 As6V2TroWUF2elZCEcjx8WJpmfGnFxTTHbRtoTE9MPV3k8eJFSp+iPqd8VZ2UtKsBIg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972218;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5NBtCydEy2hSxBJ/sq9zA+ADoLG4GQcu/6+Ly5iUZFw=;
-	b=2/GvDkL3Y/RFWSABExCXMh5Wo7cyv9I8N+zbvM7oK1S6bQ2iOMY7kTIUWbz7FmmWrjKd
-	 1lyk0UZWekEiD5X8yNwdEccnECXJFlCjiop+5n0BT3cehnpuwA+XrgftNYe5fYk7FmilB
-	 m7px5DbpxGCWcNBx9/SnrmYO77sQnODQnZh+m+5RM7zFxL69wBHFlM3D53jtVTuswhgGu
-	 zXMvgMzeYS+DPAiCFUTjSH/RcmIvnixe2LPq6oxGKZDenN3Qy2XB/nOK9Mlh+hUI8/L/0
-	 nu/1yLHfLp224M8k00NphgRtdVt5G6ch/U8oJlkeB6l8f9yM2MxE5q0AKIjwYxexdFA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=softbase.tech;
-	spf=pass smtp.mailfrom=softbase.tech;
-	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=2RidGKe7;
-	arc=none smtp.remote-ip=79.135.106.112
-Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796972610;
+	b=5HFOx0WDxgp6ameLun0VCPWfA38hcEKY04O3bR9Mrbwx5C39ZypqmXHFxXdXL+FC94ZI
+	 fRLdC2c9Fa4xuFMijNk5AazMrfcAW2ggySDMCk/s1UcshLdizby95j+eWzn+hRgNn9Fyv
+	 rVz4jnyjW3c8M4NRG7ftTmCgvb4IXrSZjphCmya47gIrlfGYQnwaqt/Nsmo/3JpOLqbej
+	 Awc80vpmQWerA5ieGzB2+/PUpCjghmLoTz2k0wmS1B5bLt6cPW9GC4iUOcCOvmqpmt4Nb
+	 1EtEI40YxV/+Rgyo8NgG9rEmu7ps28QHKx7HgsHFmojKHvDX7/b5HlrhMxgVj3VWC8g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972610;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=jYe+nK3s34oi9UPnTAB5ERH3Y0UG5MW7EDyy2m741jw=;
+	b=jpDkK7whtXOcjwfYfMloLGMuLPsSwx5vnQZexAM9XAL5iWXiPbAVnphNXYvkTdsXiMMs
+	 TPyB83gogF76TlKZ5paf1x7jWYtiKLsvCaFXACXXAlhtD3YKg77DeUNO0o95alLQkANcb
+	 +tGBlPWIc2SJriXoZ/oAxF/AMLewV66smtYls+MrSPB0WFs5Ue3DVEyBCDWh19B04R1oE
+	 vc/WJE6Uc2jrTmPThZ7tX9vO4rGbqE6kzuiThCkCs7ok0x90cKx21DewsPOcaYcCtA+xs
+	 76M9vTU/Xd7jJyfiP1IUCzKRh4h2Vs7+DdAbw/ojUKUDxn/zEmrNlxfzpRhyjxFFb0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fx7Ay7g5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE400606A32E;
+	Fri, 11 Dec 2026 07:03:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fx7Ay7g5
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796972610;
+	b=fMsahAmWXE6sWwKI9tcJ1qHYO1V3eBgkBcn8xcxoclmTg61A932ydWsA/x43dzXoQtd1
+	 lWqhxmMOeiq3RlUsBUP/5P8qcNFtptyxr4+Mz7HZP0LbTiO7R/5SbEGrHhTGTvK3x/kcZ
+	 Y3To4MWBSGCRhDmiRMNRjgnl4m4jgfe2CjzkblFK5fCKsY03x8XHhfg92Y5a9dQDzPk6a
+	 NUowgYbMTZ1hYILa+1fgJFfkmVTAu+8kDWMHEEIB3GPVTxN43Y/7H5XXm4XScuWAXMq/f
+	 kRd2gNqEcXfLejv/I7rgjtm9EwAoTkFwfj7bIwcGmrp5VwjCfpeo0T3vu7zIFzzifxQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796972610;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=jYe+nK3s34oi9UPnTAB5ERH3Y0UG5MW7EDyy2m741jw=;
+	b=wv4zRx/E5jTpV5aW2cmr3NaGPYP7rR9MeRlCWvWsOt5IKBxOIhZVtg22epohYrlV+8VH
+	 cowwHs+baAITQOISJZ4PAFvJxRrF1m9hfRSOBswAoBq3Fc4edAC3Sr1RTtjh+IVv/Dsc/
+	 cDz4y+vE9WH+XJ0YS8e2bxihRmWFWhczxTS5IhWBL9G4fgYxr3ZwmyYZswZe6xz2XXa8K
+	 cLfUZX3GRqlum1jlusrXwQIhjzGiR61p8B7sHATaFU6QTlVni78MOY3lSZJcjSh24iik0
+	 CpoyNK3F8+LujcMyo5b5EDZ0F7YhKHjXGDJ54KXm/tEEygjnnx6kVLTcnaiVfLG52HA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF503606A31D;
-	Fri, 11 Dec 2026 06:56:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF503606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=softbase.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=softbase.tech
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=2RidGKe7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=softbase.tech;
-	s=protonmail; t=1796972215; x=1797231415;
-	bh=5NBtCydEy2hSxBJ/sq9zA+ADoLG4GQcu/6+Ly5iUZFw=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=2RidGKe7nCxqrpAHOGtvnK1kYh4/7xCI2Mn2jDtDZ07wC1r9PZSNKkULjobb0pmxY
-	 7EV28da3dRjFwPNXjcGJRU+ZpsChwGYOquK8LvWnEhaYgTZgyh0aMzW3UKbUcy3iqF
-	 r2/91UBOROPcC4BoZ1dfYnUUdgl658OGpJ4urG1PzuqfLYFn4xGoY6aYy2H5Mmzjtp
-	 CR2c61pkttVUN4UeuD1M6YnEE38cfohqrFCd+vq+M3k3T/KyRX0aDzKmzr5jyFYsiv
-	 n2SMMTQbrOSPqkMalAfyuMJik6iNp9jUzo3pci4PVww/Hlay4GwudUtPkmuFh9+7Yh
-	 //nGdo1IffLrQ==
-X-Pm-Submission-Id: 4jm0jv4Jk7z1DDrM
-From: "Beat M. Liechti" <beat@softbase.tech>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Federico Amedeo Izzo <federico@izzo.pro>,
-	Zhongyuan Zhang <zhongyuan026@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	"Beat M. Liechti" <beat@softbase.tech>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 1/2] drm/msm/dpu: don't reassign resources on color management changes
-Date: Fri, 11 Dec 2026 07:56:31 +0100
-Message-ID: <20261211065643.14520-2-beat@softbase.tech>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211065643.14520-1-beat@softbase.tech>
-References: <20261211065643.14520-1-beat@softbase.tech>
+	by smtp.kernel.org (Postfix) with ESMTPS id 6D0551F00A10;
+	Fri, 11 Dec 2026 07:03:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796972610;
+	bh=jYe+nK3s34oi9UPnTAB5ERH3Y0UG5MW7EDyy2m741jw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=fx7Ay7g5ovNCyK6j2wwQgV0N6orbvmfsHLUfv/SMuoPklaykuIwDWGP1RhGIy4JG+
+	 44+tB92CQHMR49M6Eew4kolj0RkGAOkg5N6nZ7unum4T2qDCK3weMovwOzPArAD4m6
+	 3Aukb5Bfq1+PLwrDMjO6KuBCUUdJdMMxqcph4Hk/AmpfkzGPPDpttRXwho2JIM9Rfj
+	 yXy/PRdMz5yG8UPL1t9RBSsEnWznbJOUralYbyAdR5T2Jp4mmfWdfBvIzihGY29Llh
+	 CKIJY505BkcaXjW1usEj4N/rSQahktkhJtGc+EahJg8Pnbqc5taiFvOyziAL+TDXRz
+	 0b/0GBVwO/E9A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F230F525BD;
+	Fri, 11 Dec 2026 07:03:28 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Subject: [PATCH v2 0/4] ceph: don't block the monitor dispatch on s_mutex
+ in check_new_map()
+Date: Fri, 11 Dec 2026 08:03:13 +0100
+Message-Id: <20261211-ceph-mdsmap-dispatch-stall-v2-0-34a0793914af@clyso.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,110 +84,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NSw6CMBQAr0K69hnaKH5W3MOwaB+vtgZo01eJh
+ HB3AS/gcpLJzCyYkicW92IWiUbPPgwrqEMh0OnhSeDblYUqVSVVeQWk6KBvudcRWs9RZ3TAWXc
+ dXOhkCc25uikj1kBMZP1njz+aH/PbvAjzVtwM5zmHNO33UW7eX6NRggStpDVojVQaa+wmDkcMv
+ WiWZfkC2xgzjtYAAAA=
+X-Change-ID: 20261208-ceph-mdsmap-dispatch-stall-7e4fecb5692b
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972606; l=2332;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=OON6ic4pyvT9XkRMp5SUzHZS+opgq9vdpxjOo4n8090=;
+ b=vcapnd32BqoWkSHc2Ch9JmAa9hNj4xF5d4CBziNUDk1J46cdH8umlAYsK2xbDza7Eb0WizmDF
+ W0JkYwR7GR9DBlQ5vPX8vjsox/nnC2aNL/Ce7goeafwO4wp/EEi2WKq
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 
-Since commit 39a750ff5fc9 ("drm/msm/dpu: Add DSPP GC driver to provide
-GAMMA_LUT DRM property"), dpu_crtc_atomic_check() releases and reserves
-the hardware blocks of a CRTC whenever color_mgmt_changed is set, not
-only on a modeset. A commit that merely replaces the GAMMA_LUT or CTM
-blob of an active CRTC can therefore move that CRTC to a different
-CTL/LM pair without disabling and re-enabling the pipeline, and the
-hardware keeps scanning out through blocks the driver no longer
-considers in use.
+check_new_map() takes s_mutex from the monitor client's dispatch; a
+long s_mutex holder then stalls every monitor message, and the client
+can miss the up:reconnect map and get blocklisted (tracker 84003).
+Patch 4 moves that work to a per-session work.  Patch 1 lets it drop
+messages from a connection closed for a reconnect.  Patches 2 and 3
+fix older bugs found on the way; patch 2 is for stable.
 
-This is easy to hit with GNOME/mutter on a laptop driving an external
-display: closing the lid disables the eDP CRTC, and in the same atomic
-commit mutter sets new color blobs on the still active HDMI CRTC. With
-drm.debug enabled, dpu_rm_reserve() moves the HDMI CRTC from CTL_1 to
-the just released CTL_0 while its encoder is neither disabled nor
-re-enabled. A few seconds later the display SMMU reports context faults
-at the refresh rate and the external screen fills with garbage. Opening
-the lid again leads to a stream of "vblank timeout" and "frame done
-timeout" errors and the machine has to be power cycled.
-
-Color management affects the topology in only one way: DSPP blocks are
-requested when either CTM or GAMMA_LUT is set. Stop reallocating
-resources on a bare color_mgmt_changed, and instead require a full
-modeset in dpu_crtc_check_mode_changed() when CTM or GAMMA_LUT gets set
-on a CRTC that had neither, as only then DSPPs have to be reserved.
-Clearing them needs no modeset: the CRTC keeps its DSPPs until the next
-modeset, which is harmless.
-
-Don't set allow_modeset here: if userspace did not allow a modeset, the
-atomic core rejects the commit instead of the CRTC being silently moved
-to other blocks.
-
-Fixes: 39a750ff5fc9 ("drm/msm/dpu: Add DSPP GC driver to provide GAMMA_LUT DRM property")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Beat M. Liechti <beat@softbase.tech>
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
+Changes in v2:
+- Track an owed reconnect with a NEED_RECONNECT bit under mdsc->mutex
+  instead of s_state, so a stale OPEN can't cancel it; drop messages
+  received on the closed connection (patch 1) (Alex)
+- Keep deferring the reconnect while the rank is in up:replay (Alex)
+- Retry a failed reconnect build for maps that came in meanwhile, and
+  from delayed_work() while the rank is in up:reconnect (Alex)
+- Wake session caps with s_mutex held in the work (Alex)
+- Clean up a stopped rank in the work; requests and cap exports to it
+  wait until that is done
+- Reconnect, rather than open, an export target in up:reconnect
+- Don't let a REJECT in flight override a reconnect a newer map asked for
+- Don't queue work once ceph_mdsc_destroy() starts; flush it at umount
+- New patches 1-3
+- Link to v1: https://patch.msgid.link/20261208-ceph-mdsmap-dispatch-stall-v1-1-a21fbcfb12ac@clyso.com
 
-Notes:
-    Changes in v3:
-    - Require a modeset only when CTM or GAMMA_LUT gets enabled, not when
-      it gets disabled (Dmitry)
-    - Drop the verbose code comments (Dmitry)
-    - Link to v2: https://lore.kernel.org/r/20261101122943.8155-2-beat@softbase.tech
-    
-    Changes in v2:
-    - Don't set allow_modeset on behalf of userspace; only set mode_changed
-      and let drm_atomic_check_only() reject commits that did not allow a
-      modeset (Dmitry)
-    - New patch 2/2 removes the CTM-only allow_modeset hack from
-      msm_atomic_check(), which is redundant with this check (Sashiko review)
-    - Link to v1: https://lore.kernel.org/r/20261101095754.33840-1-beat@softbase.tech
-    
-    Testing: ThinkPad T14s Gen 6 (X1E78100), GNOME 50 / mutter on Wayland,
-    LG 4K60 monitor on the HDMI port (DP to HDMI bridge), logind set to not
-    suspend on lid close while on external power. Without this patch every
-    lid close reproduces the corruption and hang described above. With v2,
-    closing and opening the lid, toggling Night Light and changing the
-    color profile produced no SMMU faults, vblank timeouts or frame done
-    timeouts, and with drm.debug=0x16 no commit was rejected for requiring
-    a modeset.
-    
-    v3 was retested on the same machine (7.0.0-48 Ubuntu kernel with both
-    patches): lid close/open, Night Light toggled with the lid open and
-    closed, and switching the color profiles of both outputs. No SMMU
-    faults or timeouts, no visual problems, and with drm.debug=0x16 no
-    commit was rejected for requiring a modeset. On msm-next the series
-    has been compile tested (W=1, no new warnings).
-    
-    The root cause analysis of the drm.debug trace, the fix and the
-    changelog were developed with an AI coding assistant (Claude by
-    Anthropic). I reviewed the change and tested it on the hardware above.
+---
+Xiubo Li (4):
+      libceph: let a dispatcher tell whether its connection was closed since
+      ceph: don't read the mdsmap without mdsc->mutex on an MDS peer reset
+      ceph: don't bounce an async request back once it was submitted
+      ceph: don't block the monitor dispatch on s_mutex in check_new_map()
 
- drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ fs/ceph/caps.c                 |  46 ++-
+ fs/ceph/file.c                 |   4 +-
+ fs/ceph/mds_client.c           | 824 +++++++++++++++++++++++++++++++++++------
+ fs/ceph/mds_client.h           |  32 ++
+ fs/ceph/super.c                |  13 +-
+ include/linux/ceph/messenger.h |  19 +
+ net/ceph/messenger.c           |   2 +
+ net/ceph/messenger_v1.c        |   1 +
+ net/ceph/messenger_v2.c        |   1 +
+ 9 files changed, 828 insertions(+), 114 deletions(-)
+---
+base-commit: 27102e1331bc102fb241ecd79091024b605a566d
+change-id: 20261208-ceph-mdsmap-dispatch-stall-7e4fecb5692b
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-index 42d0a529b..db82c65b4 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-@@ -1516,6 +1516,12 @@ int dpu_crtc_check_mode_changed(struct drm_crtc_state *old_crtc_state,
- 	    (!clone_mode_requested && clone_mode_enabled))
- 		new_crtc_state->mode_changed = true;
- 
-+	/* CTM and GAMMA_LUT need DSPPs, which are only reserved on modeset */
-+	if (new_crtc_state->enable &&
-+	    !old_crtc_state->ctm && !old_crtc_state->gamma_lut &&
-+	    (new_crtc_state->ctm || new_crtc_state->gamma_lut))
-+		new_crtc_state->mode_changed = true;
-+
- 	return 0;
- }
- 
-@@ -1535,8 +1541,7 @@ static int dpu_crtc_atomic_check(struct drm_crtc *crtc,
- 	bool needs_dirtyfb = dpu_crtc_needs_dirtyfb(crtc_state);
- 
- 	/* don't reallocate resources if only ACTIVE has beeen changed */
--	if (crtc_state->mode_changed || crtc_state->connectors_changed ||
--	    crtc_state->color_mgmt_changed) {
-+	if (crtc_state->mode_changed || crtc_state->connectors_changed) {
- 		rc = dpu_crtc_assign_resources(crtc, crtc_state);
- 		if (rc < 0)
- 			return rc;
--- 
-2.53.0
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
 
