@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983092;
-	b=SvwJCvqekFJKlOkqoSAjXHlJWYePE6+2ErDIW553PKZTOetDvRz2A9JLIYw3r0mmli7G
-	 KtS5iNvX0hD4ZSaYDAav+bXd20q2qYLYh2zRDc5+Egwm3R0irv8hXRYTjSIQyiduhNw8O
-	 PrYGPTE7mg8hUuKmfgMn0FPpRSqgXWKzcgSbOXiaNtsLxxRdrk+SBzKn2IYfpnc+gxN69
-	 dt9BK1fDBbZnyQfFTUiJMvsJfGFkT2SmpZubRHH/HIYysK4fWPO0Sir2Y4CK3dFQx8SpV
-	 pwgNnPNdwjDYUPPY814j/l0EUaYJ9lzNtr8qV7btwyYsnuIxGY5C1GHmAMeMuQ75e7g==
+	t=1796983099;
+	b=umui/iVm1IB/nmqVoVf9jHEylfHwsN3CelCMx97gQs5l5sfG501gKRbkMvuXS89tUIZe
+	 XA7vixIsnLSebILJ6uq3LIcK9ofAsvvlFZa9Ut91CYtjWD/zL9lQdkmYUaiQi7i018jDR
+	 nxTrSS1JR4bJj3UbVOtsVGZRRNW2XCj+5CzKjcoC09wxcMUWacvEsOJYEn0H2WbBjuR+o
+	 cmajQdRud+v1tfbIT0AyrD4BNgANarr9IZ6WRePxY5PwLjSS+UN2CHFdO1C/sBm7xqcz0
+	 PH0ZG8ja7XtoYvAi8VFttywxXj3ochgoiTA5WIwspPO+JnvbEVRdOnEfET9NnJAq5Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983099;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=nHdPIMF/xPdAKTvR50J8V0EytfGz3+MK3xAWPS80zY4=;
-	b=LClPGUesQhGMuKFvwohrgHxF/w4V4p5hVXqulTLGYxpwq06qQ7pAVK1am+5L6uPBqe53
-	 iaeGBazg+N8HlcQUzKNZA6PQloQtlco1ZIHRHARm7mQ3iAHULkbW6TBZK8nloMVsCJUob
-	 BTrQakoXyQSS41Tb2Erl6IqPmUppdNuosS8lic/g0dyQQrCuP12HZ8gL6QvZoO2RJLrkh
-	 SB/C+lefhCxRH9GbjjenZGOpnYV+O/q4ymFLX0kgIV7Fz426mIJ/a9dC4auZeKmdobXaZ
-	 xALRcSI1PjOi91LhJcmbYen3epCc28OcnJR2l/t6jNADwcCQh68XYKvnbD5FK8/31vw==
+	bh=/87/dTWKTSLA44jTxLG4SC9pqwPLR00nsDzat7Bi1GA=;
+	b=TGj5K9mVu5VjQ/sjSBR5NusvnOf4KifQBVzOxB8pn6r8XY2MURyxuuRGHzU0DeF5oirQ
+	 VomEwRnuO28NX4c+miauunnKXCrth9RizDlCq4HauwTdFt5W0S3jLdWurANuBjzqFP9L1
+	 x8v/TyR06VuJA/S8xTPoiMXO+7nJE7kjrHLM3DZCW2ry4KSl7FA3UBT86L8h5hffeBFkt
+	 6HmoucEAG1t7pHBB7Wc8IzR/RMYbLgjz9+6dQa6rW7KwaGpNbkr1EWzDpNvEpvlMCr+ru
+	 rCCkujEICcnYbhSwRh0Qz7urmAXUU+QW13s+gb+/op6FO8j8WY3oLXFPPaG1oJ4jXZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4XjX+A0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SlSxkWpF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EC63606A682;
-	Fri, 11 Dec 2026 09:58:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03DF2606A685;
+	Fri, 11 Dec 2026 09:58:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4XjX+A0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 630251F0093B;
-	Fri, 11 Dec 2026 09:58:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SlSxkWpF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFAE41F0092B;
+	Fri, 11 Dec 2026 09:58:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796983091;
-	bh=nHdPIMF/xPdAKTvR50J8V0EytfGz3+MK3xAWPS80zY4=;
+	s=k20260515; t=1796983098;
+	bh=/87/dTWKTSLA44jTxLG4SC9pqwPLR00nsDzat7Bi1GA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G4XjX+A0ytgUHTzfNpP8bNysAAgOgfmiqpMdM0YhCrjGRGVy63WpGwKB8+9xe9YDm
-	 /olCRr3rDGq7Z8Xe3s0P6y+DXm9aBeDo/B1Y+5F9GuSPHZVL2uCc/uSAQcjYkvaoWm
-	 0OUwJQR23fFclF7vAI0DmYhzOz4aI0Osce1xxauOVWAVYHV2hnzNWuqQifYeClOzii
-	 uA/wa14u05ata8WkPfHFz1k+lOTl4Zw5GVcm00AjSfRvTYl2vbcnzP81JaJ0bm/ww9
-	 SZNYerLDcpmFDZ0p5a5qjUmDcCw9PiBy4KdCBKss5daqzxL+/DB5UkCW+yb85iMF3b
-	 Lg2dhE6kR8fVg==
+	b=SlSxkWpFzi3RKc4qkAHKKznC/42MfWejofnf2mPb4GxB4kcnjRyD2wFi4vJkXqN7B
+	 59pJQFV0W/cZr0kNCIaLGu0eboQ7BTQ2fS9Aqc+zu/HfmHTmtk3S8VSF9Ag/zJPs2h
+	 MGT+B5D1xjFAj2q6zOSXJhey9yfH5+e3uuiXgjclPl/y+5Xpb1hs6547gvjK4HjDEj
+	 HiopjSTbN+sFadLB57CCSqbi91iOFTYV2OF+f+OQThkaPcPdvKbpKRuJYoomeXEnE5
+	 ck1U/KAmM4xrZIp8kgKhb7E+0mZCAnFHZpheDutSt2lyDHZm3eYRvzyELgXD7ArQD8
+	 BLW2ckk+BCr1A==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
 	Kristian Hoegsberg <krh@bitplanet.net>,
+	James Goodwin <jamesg@filanet.com>,
+	Ben Collins <bcollins@debian.org>,
 	Stefan Richter <stefanr@s5r6.in-berlin.de>,
+	Please notify <linux1394-devel@lists.sf.net>,
 	linux1394-devel@lists.sourceforge.net
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 09/10] firewire: core-transaction: Cancel phy_config_packet on timeout
-Date: Fri, 11 Dec 2026 09:55:42 +0000
-Message-ID: <20261211095650.3293141-10-lee@kernel.org>
+Subject: [PATCH 10/10] firewire: sbp2: Fix list corruption and UAF in sbp2_cancel_orbs()
+Date: Fri, 11 Dec 2026 09:55:43 +0000
+Message-ID: <20261211095650.3293141-11-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211095650.3293141-1-lee@kernel.org>
 References: <20261211095650.3293141-1-lee@kernel.org>
@@ -64,54 +67,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fw_send_phy_config() reuses the static global phy_config_packet under
-phy_config_mutex.  If wait_for_completion_timeout() expires while the
-packet is still queued in the controller driver, fw_send_phy_config()
-returns and releases phy_config_mutex, allowing a subsequent call to
-mutate and re-enqueue the active packet and corrupt driver lists.
+sbp2_cancel_orbs() splices lu->orb_list onto a stack-local list and
+walks it without holding lu->tgt->lock.  A concurrent
+complete_transaction() can call list_del(&orb->link) on that stack
+list and drop both references to free orb before
+fw_cancel_transaction() runs, causing list corruption and a
+use-after-free.
 
-Reset phy_config_packet.ack to 0 before each transmission so
-cancel_packet() recognises the in-flight packet, capture card->driver
-once so card removal cannot swap it to dummy ops mid-flight, and on
-timeout cancel phy_config_packet via that same driver and wait for its
-completion callback before releasing phy_config_mutex.
+Pop one ORB at a time under lu->tgt->lock with list_del_init(), set
+orb->rcode = RCODE_CANCELLED, take a temporary kref across
+fw_cancel_transaction() and orb->callback(), and guard
+complete_transaction()'s cleanup with !list_empty(&orb->link).
 
-Fixes: c0220d686b92 ("firewire: avoid memleak after phy config transmit failure")
-Closes: https://sashiko.dev/#/bug/linux-013eb8eb-b7e8-418b-8f55-9a50cdb94db3
+Fixes: 6c74340bce25 ("firewire: sbp2: fix memory leak in sbp2_cancel_orbs or at send error")
+Closes: https://sashiko.dev/#/bug/linux-abfba100-249b-4868-b3a2-c3f116e93063
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/firewire/core-transaction.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/firewire/sbp2.c | 30 ++++++++++++++++--------------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/firewire/core-transaction.c b/drivers/firewire/core-transaction.c
-index 8d7e0f03aa6a..33e24549774c 100644
---- a/drivers/firewire/core-transaction.c
-+++ b/drivers/firewire/core-transaction.c
-@@ -580,14 +580,21 @@ void fw_send_phy_config(struct fw_card *card,
- 	phy_config_packet.header[1] = data;
- 	phy_config_packet.header[2] = ~data;
- 	phy_config_packet.generation = generation;
-+	phy_config_packet.ack = 0;
- 	reinit_completion(&phy_config_done);
+diff --git a/drivers/firewire/sbp2.c b/drivers/firewire/sbp2.c
+index 31ee94ecb892..463b4c4abc2d 100644
+--- a/drivers/firewire/sbp2.c
++++ b/drivers/firewire/sbp2.c
+@@ -437,7 +437,7 @@ static void sbp2_status_write(struct fw_card *card, struct fw_request *request,
+ 		if (STATUS_GET_ORB_HIGH(status) == 0 &&
+ 		    STATUS_GET_ORB_LOW(status) == iter->request_bus) {
+ 			iter->rcode = RCODE_COMPLETE;
+-			list_del(&iter->link);
++			list_del_init(&iter->link);
+ 			orb = iter;
+ 			break;
+ 		}
+@@ -473,8 +473,8 @@ static void complete_transaction(struct fw_card *card, int rcode,
  
- 	trace_async_phy_outbound_initiate((uintptr_t)&phy_config_packet, card->index,
- 					  phy_config_packet.generation, phy_config_packet.header[1],
- 					  phy_config_packet.header[2]);
+ 	if (orb->rcode == -1)
+ 		orb->rcode = rcode;
+-	if (orb->rcode != RCODE_COMPLETE) {
+-		list_del(&orb->link);
++	if (orb->rcode != RCODE_COMPLETE && !list_empty(&orb->link)) {
++		list_del_init(&orb->link);
+ 		spin_unlock_irqrestore(&orb->lu->tgt->lock, flags);
  
--	smp_load_acquire(&card->driver)->send_request(card, &phy_config_packet);
--	wait_for_completion_timeout(&phy_config_done, timeout);
-+	/* Pairs with smp_store_release() in fw_core_remove_card(). */
-+	const struct fw_card_driver *driver = smp_load_acquire(&card->driver);
+ 		orb->callback(orb, NULL);
+@@ -512,24 +512,26 @@ static void sbp2_send_orb(struct sbp2_orb *orb, struct sbp2_logical_unit *lu,
+ static int sbp2_cancel_orbs(struct sbp2_logical_unit *lu)
+ {
+ 	struct fw_device *device = target_parent_device(lu->tgt);
+-	struct sbp2_orb *orb, *next;
+-	struct list_head list;
++	struct sbp2_orb *orb;
+ 	int retval = -ENOENT;
+ 
+-	INIT_LIST_HEAD(&list);
+ 	spin_lock_irq(&lu->tgt->lock);
+-	list_splice_init(&lu->orb_list, &list);
+-	spin_unlock_irq(&lu->tgt->lock);
+-
+-	list_for_each_entry_safe(orb, next, &list, link) {
+-		retval = 0;
+-		if (fw_cancel_transaction(device->card, &orb->t) == 0)
+-			continue;
+-
++	while ((orb = list_first_entry_or_null(&lu->orb_list,
++					       struct sbp2_orb, link))) {
++		list_del_init(&orb->link);
+ 		orb->rcode = RCODE_CANCELLED;
++		kref_get(&orb->kref);
++		spin_unlock_irq(&lu->tgt->lock);
 +
-+	driver->send_request(card, &phy_config_packet);
-+	if (!wait_for_completion_timeout(&phy_config_done, timeout)) {
-+		driver->cancel_packet(card, &phy_config_packet);
-+		wait_for_completion(&phy_config_done);
-+	}
- }
++		retval = 0;
++		fw_cancel_transaction(device->card, &orb->t);
+ 		orb->callback(orb, NULL);
+ 		kref_put(&orb->kref, free_orb); /* orb callback reference */
++		kref_put(&orb->kref, free_orb); /* temporary reference */
++
++		spin_lock_irq(&lu->tgt->lock);
+ 	}
++	spin_unlock_irq(&lu->tgt->lock);
  
- static DEFINE_SPINLOCK(address_handler_list_lock);
+ 	return retval;
+ }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
