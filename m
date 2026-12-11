@@ -1,61 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992042;
-	b=b8damIBJF85RWEVP+74EBnWlJCOUxgVvNPMWioWFjW63Db3Zskj8s1lBY8NHYXDM4/yp
-	 hlWDpcaK9GdN1IOkFlA7vZ4JU9XSKUc+SlI0PQVpXAJ411Q8bfK/N0atFRr90HbGFzhnF
-	 DQNwZD7TdKA7YiH+HzG7f5yiUwlSBjFLkKx0UfJVeflT7CgB5WGFXkJM0l/qQBsU6x+2P
-	 jOyzpiayG5sdX3WelI10sOeN/DaHPzHDzI1wnaDEEPpuH1qjQHtRQtv2aW4I0WuI+i3rf
-	 ej9KJHOWLfjdv53q5mbjNOXUqi6loqlOV1XKp4qHCR7m7OyBO4CR1N0iX32Z5rEhLlA==
+	t=1796992082;
+	b=hm5dYLjoUCYRuLdffvRfaMTvzSr0tQAnlm3MhtQQovnM5kqZy8HpjTcbfZpV1HJQUNQs
+	 FZ0nsYAlCFZ7IikQuH/rE9mL+678vaNIHK2bnGBERSQ6ngzoHhQZyirSWFXEDIpRcN+ID
+	 ha27igoFZQzFGSknO1FZCnviMK6X5p/3bX05u0IOq06v0qbZ6bVFzlVgZ+NHSBy5W84Ft
+	 5Y5AZ1+zIzMhO6to0wKBtgmsCsmhoc4sOQhqWEq8tpgsiNq8phUjAhZSYvjFjHM5wUoXe
+	 cAwq4Qb0qwqpBQsDICaqALMr5TF+kg45fl0BrH1CFMiHESRvs1HXggegRQ2SSY4/WjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992042;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=VsNKBFuwoVXq3zzDfINw2GBvoC+Q8ouxF2nS7Fa8qu0=;
-	b=VJhbNMXVZ32BFu4nVSFoEdwd5JYlPpW21XrmLcgTI/a0jA22OM29ZnfFMLw4xx12dBfN
-	 jgf6f3ciNyXxNvo2XrQ6rMSOit6Zh5eOCIc/K53BJuBiS7Ml1KtCW7k+xgzpWLFf6CUit
-	 PFzUOntL7QprYMPpeaGnlucJaj4eUfqrtfXE1e/EIba3Gorf97DtkY1SLYzV+8nVcBwQ/
-	 KJDIC4FlAnPX0IfSEicGAwZbtbBtZfrFgRi18xf/9oAVxuE9813I2TMpLHSc7pAYu5wtA
-	 zr99xvqVskEmtCOyxUH1uY50bzjqxoPBY/IuU4/QVc08dfsgPAALaGLv3RMVZjeHIzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992082;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xid0Qmcm8OT/eQ8f7T4IS8XLKm8yMY726R9pqVorPtc=;
+	b=kz/e8RkUCyA2Co0SIhkXa5wEYWV45tzrngT5Z+x72oE0TD7GKC902Na2UBhwcytZQTnR
+	 AcV9Tcs1GEyYRqgRXCipZYR2Rss19BoRFEzdLM0X9lkAWaMtioYJRQE+Y6J1VE0evyUWE
+	 mQtTYkx6acNxxiFS2hsviSjimB1CXJ6MC/oddvhJVXB12L5lqkDx+dWMcYlN4XZno/kpg
+	 cwP33BNr1OOOgYU1cuZVBrJIsqfrjWgT821aqnjwLdBURKYzcttGCAHAKKfUgJRlzeTxu
+	 rAeOB/kkXgU7kGFf6bEvXIbS9uthoMOBbXUny8d11jHcUDLZz+QLWGSTsFkblfbPqpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=dCc7uRpI;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	dmarc=none header.from=sudmix.de;
+	spf=none smtp.mailfrom=sudmix.de;
+	dkim=temperror header.d=sudmix.de header.i=@sudmix.de header.a=rsa-sha256 header.s=rsa2 header.b=Rm5qGprC;
+	dkim=pass header.d=sudmix.de header.i=@sudmix.de header.a=ed25519-sha256 header.s=ed2 header.b="l+vh/MSP";
+	arc=none smtp.remote-ip=46.30.211.176
+Received: from mailrelay-egress1.pub.mailoutpod2-cph3.one.com (mailrelay-egress1.pub.mailoutpod2-cph3.one.com [46.30.211.176])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5626B606A31A;
-	Fri, 11 Dec 2026 12:27:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5626B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2546A606A680
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 12:27:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2546A606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sudmix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=sudmix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=dCc7uRpI
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=VsNKBFuwoVXq3zzDfINw2GBvoC+Q8ouxF2nS7Fa8qu0=; 
-	b=dCc7uRpIzZ43how6yA8OeLygWpuFKM6UPTiTDxU00yo3PQ33dp0F4Z6CI/ko1N6uqHFVg2mrmN5
-	D6TA2K5UfeiseAISMkJB6HWHHIoBA+hMwneJQtckWal9o6UPvd8EsjGAS9X8cqGdfnmMTwnHpq9ER
-	V0A2YFhlYJFgAOyzgqQ+0GVBJ9Oojx+RyIzCc8Bh4RC+iVOBmICdCYq2/SkF+rXizHDxMXAzik58u
-	4aI1SV3H0fBmaJTVUDvJ4PpGgd5E+k3sKq1eNAsp4hEAe9SPM4K+FbW25Qu24HCOnWnpjvNeizM3H
-	8R5pUrTCtIrnAxKHfccmA8nrjr17bLSvyxAQ==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xbziX-00000008304-21MM;
-	Fri, 11 Dec 2026 20:27:18 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:27:17 +0800
-Date: Fri, 11 Dec 2026 20:27:17 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Fang Xieyan <fangxy@xiaopeng.com>
-Cc: davem@davemloft.net, linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] crypto: scomp - Bound the single-page source scratch
- buffer
-Message-ID: <axvsJc3ePXZVUDic@gondor.apana.org.au>
-References: <20261204081833.32720-1-fangxy@xiaopeng.com>
+	dkim=temperror header.d=sudmix.de header.i=@sudmix.de header.a=rsa-sha256 header.s=rsa2 header.b=Rm5qGprC;
+	dkim=pass header.d=sudmix.de header.i=@sudmix.de header.a=ed25519-sha256 header.s=ed2 header.b=l+vh/MSP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796992072; x=1797596872;
+	d=sudmix.de; s=rsa2;
+	h=content-transfer-encoding:content-type:in-reply-to:from:references:cc:to:
+	 subject:mime-version:date:message-id:from;
+	bh=xid0Qmcm8OT/eQ8f7T4IS8XLKm8yMY726R9pqVorPtc=;
+	b=Rm5qGprCJM9p32e/ReRnqmzdUtXneYMIJVAQFSRX9FIw+2/YcS+wgEkRizXpzQzazS7gMN7UG/zNZ
+	 iBIkZJhuoM7KhOvrRByPDNmr4Q07Ipy3FyAuz3vIXVGcW4sRDwq3KpK7AALAGoVtkx/2NCzNlKaiZM
+	 h/+9SFDkAa8ul8X+CXMmoKkAUOfofMp2E8J+4sUxU/mU6qOPqT2XX6uCsotHotNnMFTqZxlqDNI7s7
+	 TMGTF1WPghIzIpqr79eDT5QNY92aqCPCyjLQesqnjQ5MXj5vuuLIUTCn2UmMIrFIAbU+fQBosZPKPh
+	 teWTjMz9FUShT3A3DtOEyHpm2hWpmxw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796992072; x=1797596872;
+	d=sudmix.de; s=ed2;
+	h=content-transfer-encoding:content-type:in-reply-to:from:references:cc:to:
+	 subject:mime-version:date:message-id:from;
+	bh=xid0Qmcm8OT/eQ8f7T4IS8XLKm8yMY726R9pqVorPtc=;
+	b=l+vh/MSPJsvWWvB9pIj11nZM5PRwce7SC7sJQE1BrVGU5iRqMeX+hoK95eTT601JWPT/ajrhA+BwK
+	 yTymTQ4Bg==
+X-HalOne-ID: 48421942-f55e-11f1-8fde-5feea43acd8c
+Received: from [192.168.0.225] (unknown [94.31.108.188])
+	by mailrelay6.pub.mailoutpod2-cph3.one.com (Halon) with ESMTPSA
+	id 48421942-f55e-11f1-8fde-5feea43acd8c;
+	Fri, 11 Dec 2026 12:27:51 +0000 (UTC)
+Message-ID: <cee38e44-185e-48b4-a45d-8beb499048bb@sudmix.de>
+Date: Fri, 11 Dec 2026 13:27:53 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,68 +69,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204081833.32720-1-fangxy@xiaopeng.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/nouveau/gsp: skip address-only I2C starts with MOT on
+ GSP-RM
+To: David Airlie <airlied@redhat.com>
+Cc: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261021-nouveau-edid-segment-v1-1-101dd5aa3ecd@sudmix.de>
+ <c6120042-0982-4a19-a90b-6459e3ae4ad9@sudmix.de>
+ <CAMwc25pJqDz5fn=zumNfFCzYfGRAKHK7JRMU_+Gfep4w6xmc7w@mail.gmail.com>
+Content-Language: en-US
+From: Joe Finzel <joe@sudmix.de>
+In-Reply-To: <CAMwc25pJqDz5fn=zumNfFCzYfGRAKHK7JRMU_+Gfep4w6xmc7w@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 04:18:33PM +0800, Fang Xieyan wrote:
-> When a non-virtual source scatterlist cannot be mapped directly,
-> scomp_acomp_comp_decomp() copies it into a per-CPU scratch buffer that
-> is exactly one page (alloc_pages_node(..., 0)) yet passes slen straight
-> to memcpy_from_sglist() without checking that size, so a multi-entry
-> source totalling more than a page overruns the scratch and corrupts
-> adjacent kernel memory.
-> 
-> Restore the source limit dropped when the scratch was shrunk to a
-> single page: at the top of the function, reject a non-virtual source
-> longer than a page with -ENOSYS, mirroring the destination side.
-> 
-> Link: https://lore.kernel.org/all/20261128145056.78807-1-fangxy@xiaopeng.com/
-> Fixes: 2d3553ecb4e3 ("crypto: scomp - Remove support for some non-trivial SG lists")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Herbert Xu <herbert@gondor.apana.org.au>
-> Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
-> ---
-> Changes since v1:
->   - Moved the bound to the top of the function as a single explicit
->     contract, dropped the mid-function bail (and the added out: label
->     and goto), and used -ENOSYS to match the destination-side limit.
-> 
-> Boundary analysis:
->   - src_isvirt is true for DMA/non-DMA virtual sources; those take
->     src = req->svirt and never enter the "!src_isvirt && !src" scratch
->     branch, so bounding only the non-virtual path cannot reject them.
->     req->src and req->svirt share a union, so the existing
->     "!req->src" null check still passes for them.
->   - Hibernation (kernel/power/swap.c) is the concrete caller that must
->     stay served: non-DMA virtual sources of up to
->     bytes_worst_compress(UNC_SIZE) (139333 bytes on 4 KiB pages) run
->     through req->svirt, so !src_isvirt leaves them untouched.  zswap, an
->     SG decompression user, stays within entry->length <= PAGE_SIZE.
-> 
-> Testing:
->   - QEMU/KVM, KASAN probe build on d998a300b881 (7.3-rc7) with a
->     built-in lzo trigger and WARN_ON_ONCE(slen > PAGE_SIZE) at the
->     scratch copy.  Baseline: a 2-entry SG source with len0=2048 and
->     slen=8192 warns at crypto/scompress.c:239 and still returns 0, i.e.
->     the one-page scratch is overrun silently.
->   - This patch: slen=4096 -> ret=0; slen=8192 -> ret=-38 (-ENOSYS) and
->     the probe no longer fires, so the copy is refused before it happens.
->     A single-entry SG that is directly mappable at slen=8192 goes from
->     ret=0 to ret=-38, pinning the SG contract where there is no
->     overflow.  No new WARN/BUG/KASAN in dmesg.
->   - Hibernation shape, unaffected: non-DMA virtual source, compress
->     slen=131072 -> ret=0 (cmp_len=131590), decompress that back with
->     slen=131590 -> ret=0.  Herbert's unconditional check turns the same
->     compress call into -ENOSYS, which is why the bound is scoped to
->     !src_isvirt.  This is the acomp call shape, not a full
->     suspend/resume cycle.
-> 
->  crypto/scompress.c | 3 +++
->  1 file changed, 3 insertions(+)
+On Mon, Dec 7, 2026 at 11:59 AM Dave Airlie <airlied@redhat.com> wrote:
+ > I applied this, does it affect needing this?
+ >
+ > commit 06bb2e5c71e9983519929a8482bea89da6d80ad8
+ >     drm/dp: keep MOT set between messages when no_zero_sized is set
 
-Patch applied.  Thanks.
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+Not on its own: nouveau_connector_create() still sets no_zero_sized
+only for GB202 and newer, so on my GA104 the helper still sends the
+address-only start that GSP-RM turns into a stop.
+
+Together with your "nouveau/connector: set no zero sized all
+displayport on nouveau" it should: then there are no address-only
+requests at all, and MOT stays set from the segment write to the
+read, which is what NVIDIA's DP library does. I'll test that
+combination on the RTX 3070 Ti with the AW2723DF and report back. If
+block 2 reads correctly with it, my patch can be dropped.
+
+thanks,
+Joe
