@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.67
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.58
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797011848;
-	b=AlDlX85SLvYDJtAMqP4IEQwxsr9q3gFAc3t8eWuVVWYu50/hjZh4NhGY/Y2Rht/hsW8d
-	 oFzFkFuVLPzeYEwKg9tCDyNydkjdG8wcRnPx+8k4reru7HAU7p3arPyIkkFfnj8kqM2NS
-	 swfueiTNqJGnuERnHG2e4q7h+uhNi1p+jvXwcCVpEBtbXjkzFTslEitln3Q4PdZkWcFTq
-	 K8B86DszORJdrgPscvK9t7wW6KasuE7c5gRB/Pn9DcuAnbcvV0hQpxjHayiVaX3+KZUsM
-	 javOeiU0dUX7b6dUCNgMcbjQ9LN2Lpd3vEi1litrY2FyFpXIKKDmri7iGA8J1Mhb6OQ==
+	t=1797012049;
+	b=Fn6cpKFqNhUQZmsA1H8VnlszoVjds6qYhNUTCTECs3QMlMxnbgC2oNS7QoEBC/n7xNyE
+	 UcYXbJX7ESGp03DyCxO1REgWaSD1yBxLANAILEgNmRA6VU2lb/JuvOqltpnWVNCjWp9tf
+	 4FvmmxLbyVm8NHCogO45cxqpDa6aS77l+cJH2MYZf5IyF17Jf2Iarq+cLPpl1+FF7dUmK
+	 SGUQwffMdxefOr1XVDYCFJKr01v70tbojtOktz+vaEBCXbyhn7pwtKWrPYv4wZ43PfAbh
+	 uDBbA8DE7BwqWda2AK4p1E+tLSgF+laaOLGgSdzbiOc8zhf7jzHqpxbOL0FhMXcjn8A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011848;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797012049;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
@@ -24,77 +24,71 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=63uf8TmPan4ru7ltTPwwjXuyC7u7xgOc+Ho9nB1R8bE=;
-	b=YT4ZzarfqDxZj8U8YwJzdG2PL0Me//BTZRrLNQneDygMAMfy41bt3Jytp6vr1bKC89zI
-	 OjM0XkaGolF4ooUtFQZKv8qxnNiQGhHxVWcFU505b9cAntCEQ+rOq6CKMIcnEFi/LFFb1
-	 RsvaO5zkhfHVdOWV6gRnVSEUcR9mlItNBJ/hUX8HPtAbRVhlv1qWZEv6yMLWHwxvuw/xI
-	 RzoKAyD5zc2ePmSkdatLXpSldDGWVINeKzhyvzXnR3A5YaRgTI5xz6wpreoyAPcRezWHT
-	 PikzcWzWFEZMTB7PDB3W01c2yxgL1S6D324MXpTzVEGDQ7wokW4Q6D4mT8EdP1/4rew==
+	bh=ZcIuFlkAKNw2x70c4qrE1k1Xid6pEictSCIpqrSZ1VM=;
+	b=nTaefrFmcsOuqV+9LIIG8nkYyARfjWsjxrCX9dGPBgZJk14iCOnqbh5Xt5uqh9l/XtmL
+	 /ylCPtz2iZ1miSFykK4G78V5HJgzDSnZpVWuNPJz5/skikjh8aZWFZRUf3QJoDLa5dbeg
+	 c/LTHwlveZazaf0KCjC3cWF3rgLj4p2c/FiOFeC1iytfKhpwDcbowmF/O8lsmmC0HMppi
+	 5hwQzjCfDdrmPdK2zvBQjeK4K9Vc8ULjpBlW3UOyBVMOX8xuceptsFN6aJkokJu00GFmA
+	 /G4Ws7DwXlZsrGziDQd0aSLEFQcsbS2fTSSh4K2l5jtXmAZalYo07wYXqp9WNv4MFpQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=bwVWS4UL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.67
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011067.outbound.protection.outlook.com [40.107.130.67])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=NvyqbA2b;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.58
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010058.outbound.protection.outlook.com [52.101.84.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD15A606A325;
-	Fri, 11 Dec 2026 17:57:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD15A606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE20606A325;
+	Fri, 11 Dec 2026 18:00:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EE20606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=bwVWS4UL
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=NvyqbA2b
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=f6GbtyAFzcO2Smxz/e15CAShxXPj/KuzAz3VaY0Ue/db6uPPpYyGYvLX3qIG/3Qk+5n3ZofucLfT6EKuGrcuniJu/zFZ8wg7dQKHVzW9LMzXCZ+FWVGUIA37d54paEmvj0ZjXEKAujTyWtuBo9cmvZqq1gO/TL/Q9YK7WaBUOxgsDBT4myhqNZBZbENMcJawX+6yqwog+CmP948W8qoLg+NHrzoE1n1ytFj0ZV3Ty1z+RN6Pmee16KBiqlxbL31OFYG9RH6/lnCpzBjrn7xMvnlD4ckbJN0F4e6AmrtbuMA63toO2r+Wt8dkmtZL3+TkdQmZvPbokIg6RzX8b2lneA==
+ b=giMKRk35Gyifxz4/HeWiz95FB9yj19LZDNIDJ9clR35Tk6hDpqdvzGBPJDKOdEAqkRZ16TTfyPqxX5ciNzNHV+NpKN0l9YKH4/BUTHjXnPE2WLJWaog5lu5IBvxNyqVl4vvUHD/E4tTNgZAFmE+FTKGwKU/6LVT79SOdVG0W+6ohu9hrA1rLJr0hm0gUzvbnETsOMK1IgUn4O566aTqVpfl2QABIBpSZK4Fl5ucWrk/jSdiefwS+Byt3xUE700dlPTYdvoy9pIDj7/G/QLGlCFOg1sjPkEbYp/Vftg0SbwxMylpp6lC1Y7UU+QILbmKAFn7P66ddOD7eZAKykl8xRw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=63uf8TmPan4ru7ltTPwwjXuyC7u7xgOc+Ho9nB1R8bE=;
- b=woN/YrPKJd6VNPeI2uBaD6fF65Adk8DL7xrL1ZyhwX0GEPg2Wmqn9Jx6uZcyM/UZ1sIAZOCCWtkqbse0zm8Bkg7tEeDSgCABAmQ6W/7XOVfuDkXmDrqKCclFywGM5cOZITsUtSYc0ltFG10p2IUcxaQsiZpr9Dcy+JPpBtJN2VdvixjxIQ8IN0lMWlwqH457BDdMnwLnQobNg7N2PO+tksMY5AfPxrOsP9LTnmsgfclM/HHwsNgH5hhjK0inaRKSyYJBjUWzvlgV1mJLXg0UFyHozSKxQHt1tkMuUBc4IbxL2StG3Km0gVidcbB9blsAEGUCQzPbNtbZSmo0ycXCuA==
+ bh=ZcIuFlkAKNw2x70c4qrE1k1Xid6pEictSCIpqrSZ1VM=;
+ b=anQMM7t3vqeN4RXkHzaF49bx/ahs8D14f+BRYs+Rr2UORcohJ3RiiMYaUKdWXLAnxarhOsi4Fnt9I8ctGOP/xip6Kbn/OOEq8nbhckJs4Pr2rbAspYtTMKtdSqKli67Bwqm2VQYofEJryZFEzhhe4fKpMbJH5JKyNqcUL9J2iSO1ooxtY0Vt6kimZzpWV6nKaIy2w+CDVFYJEHD74k2ly14kb7aXgTJrfTTq9Qro2KIGk6VqPMKmwyH9/POhe9Q3nvtzWPmbVCHOLnJUX7YFq9CR1nq7G8YGlkQz50g71Wl7O3L+7mFNGUdRxLlXWuwPtXkk1BPeYx8uu1EX+3uTww==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=63uf8TmPan4ru7ltTPwwjXuyC7u7xgOc+Ho9nB1R8bE=;
- b=bwVWS4ULs+kl8UNv2pEr/Vlixa1JcyWv6MOKg1MWnx/Vym+N/gpKfxSASXUPexwUgtfb35ihXQyeXYNzuzHsdD9CdbkK49fsJlQojr2AsWFWmcPwh0f/1QuQvRJeXafqaKkNrcJD4e+kNnXocFAPI1EajmhuQQzaHMkj2ZwjJaFxABDjaDML1Ri33mkeaK6haZp1ZnZhfFhu6nNkt/Oc15aERKJNQBWdiZLpxitrb0im0mILvjIFAHHQmBSEJLspqid93ipQMjtGFek2ZYBUKmsMdUOxqB5u8ufmXCHVHM+x4g/ZXpjAyBG3hxPhzF3CgQQSATbZ/v6CPzNd1gmyWw==
+ bh=ZcIuFlkAKNw2x70c4qrE1k1Xid6pEictSCIpqrSZ1VM=;
+ b=NvyqbA2bNuNuG7UdeBsuJScuuz4BiJIN3I987Jj25Wu0vdnwObmD088z3+rt/1yaA/e2sotdvQHONKwxNdJ9RSqMlpBSlv5rWR1v7OY9xi5bmJnf7GWsNHjQVeMzDnAGNEs5VA4RdegF/dx+6IAdamj7oTM4TkKi5ofc8+lvznD1SIM7jMsCOhcib2/n+lJLNUw7KtTqd69H90Gg5tU4NluibQzWG6ipG8Gf7y9AEKk6ey+01D9IcW1mFYJwwqUvYiLtTWif/owBcavO17VKfcjGZo8SO2kNNESQ/+V5hQRg6akDuqXOymY5+8l7lclAzDkNsU5z8bKwKBz7l2f0Ww==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DU4PR04MB11790.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 17:57:24 +0000
+ by AS8PR04MB9125.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 18:00:45 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 17:57:24 +0000
-Date: Fri, 11 Dec 2026 11:57:14 -0600
+ 18:00:45 +0000
+Date: Fri, 11 Dec 2026 12:00:37 -0600
 From: Frank Li <Frank.li@oss.nxp.com>
-To: Lee Jones <lee@kernel.org>, Ioana Ciornei <ioana.ciornei@nxp.com>
-Cc: Minghuan Lian <minghuan.Lian@nxp.com>, Mingkai Hu <mingkai.hu@nxp.com>,
-	Roy Zang <roy.zang@nxp.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Jeff Barnes <jeffbarnes@linux.microsoft.com>,
-	Frank Li <Frank.Li@nxp.com>, Krzysztof Kozlowski <krzk@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 07/12] PCI: layerscape: Read populated phandle argument
- instead of uninitialised stack slot
-Message-ID: <axw5eu4o-nfuhqfp@SMW015318>
-References: <20261211162734.32596-1-lee@kernel.org>
- <20261211162734.32596-8-lee@kernel.org>
+To: Daniel Byrne <daniel1.byrne@intel.com>
+Cc: Vinod Koul <vkoul@kernel.org>, dmaengine@vger.kernel.org,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>, Frank Li <Frank.Li@kernel.org>,
+	Fenghua Yu <fenghuay@nvidia.com>, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 09/10] dmaengine: idxd: free the queue interrupt when
+ the percpu_ref setup fails
+Message-ID: <axw6RX6zfmii7h4S@SMW015318>
+References: <20261211152113.597556-1-daniel1.byrne@intel.com>
+ <20261211152113.597556-10-daniel1.byrne@intel.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211162734.32596-8-lee@kernel.org>
-X-ClientProxiedBy: CPCP307CA0009.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::16)
- To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+In-Reply-To: <20261211152113.597556-10-daniel1.byrne@intel.com>
+X-ClientProxiedBy: CPH1EPF0000054F.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::659) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,125 +98,148 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU4PR04MB11790:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS8PR04MB9125:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 69e1c5ea-dee6-4d83-95bf-8f84bff09de8
-request-id: cb5876a4-04e0-4285-8862-08df57b035e5
-X-MS-Office365-Filtering-Correlation-Id: cb5876a4-04e0-4285-8862-08df57b035e5
+client-request-id: 3624035a-7912-4d7f-9632-2435b98befee
+request-id: 593d8d37-9ca7-4a2e-0f59-08df57b0ad8a
+X-MS-Office365-Filtering-Correlation-Id: 593d8d37-9ca7-4a2e-0f59-08df57b0ad8a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|19092799006|7416014|376014|1800799024|366016|11063799006|4143699003|261009223027099003|261021121427099003|261021123027099003|22082099003|18002099003|261102123227099003|56012099006|261026121527099003|10067099003;
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|18002099003|22082099003|56012099006|261021123027099003|261026121527099003|261026140227099003|261021121427099003|10067099003|261022105027099003|261028144727099003|261102123227099003|261009223027099003|4143699003|11063799006|5023799004;
 X-Microsoft-Antispam-Message-Info:
-	v0Dv0jxbgdEb7z6PQoWUm52qJIbA4yaVA2kWx4dD4k8BcILPiEnDf0fkR1M8PvHbBlg1zLnS4oLXq/38ZHQeQ7QlHmti69iBQJYGzmtYhZZn20u2EuOfJpkfZayCeMFdN2YtXRVi0+4s9KZgR9W+wz77qTJQkPPvxrBZxBpqhZWO4fFtDjPC/5e/zrOYBjNaO6cREC3I7JQOvTBV/e/u5VQDyZutIruZP6bDtKna5R8maT5spuSXtwPCu0PEF6dG1TUT783IKNuPEu/NVDgXMI9HwXOGG02cwDo5QHeGORqZUmKEDz6Cn62kBBFrq3EliBDUk2FQNSFrDIL+1GUMAWV93ls6TFVkCVeqcENFMprby9Dtpzj7xhyIoRLfMhh4kfsb/hDJ/TEl2XZGoih5P2EYutNWB+vSVIyO5zG4s/dhC94YcGzQ0P3HTwFxEIXqgNSFIVVBzSIn4lUjSfkMnKyxj7Dj2sxfcu3f/SGaK4drcjofOUJIGm4h216lnTCSQQHCkRg4lQuxd3bx9bXEuSOwc46/qMcfkiSZQNLZ3uf1OgwtBIcEs3/OWqTO49yBlGkNbR182eZFE6zHdUIQgJNgUR0EDgsTHfXFTVYwGYY=
+	kCKHWgAEzLC/fLIgLLbQwA5DIcXSTExpTkXcd+il2GB06Jbp8UXPFprs4NDBgHAcUw05USyOLkBSQuNF/mgjUHFbFqnU++dLaF0HWt8a9DqZTI4tLW7i2+p6Wf0US6IJnlbwACIPfI+oZVDs79nqnIJFe5pg+mdDKFkxIoKmecKc3nQ4URRk3ZEo8ryG7fJ9OSoizJRA9qse6LGRDRoqePx3WBrUyZlFzL3pw9RRxGvHa1olnqfTjT9pzxNWbLBxeW5W/j9aTXdwMvlOdnY3xiMbamOOGcjDDdMhd51l1sPAYnnl+F3kTmS8hso9GirTcXZGtOVJ+jnrAbB+FiwLGv+wz9Smzq4GlAo+YYE1OKsMkJZCIOljp5+2SdS0pZ16gQwaqXf93TaCJdcrocGCVH8nDqOjmOCQgS0JBOB3Z5grF8sUFDIC/73faALId84grZKDJ4S20M88PZowpNiNxWmSiJC5u8kOTfQfPMm6gdsmTU0QzrOl/uaYJX6zymF8b8K71Qsj9bFie3bLEF6Y3p53K8gyp/3NcCAUzVUEnf6Ur34uzXWthZ3R1NIfLId9BFc+JYFUdOWOyNH34HlaXhTjNjPVo9UVmDVLB++Wmm+L0pNzmtGLDANFUTg7E95VGuzOWEg+2DuEztsbrvTIX51iEJ7w00jjpxb/dhq4Sgg=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(7416014)(376014)(1800799024)(366016)(11063799006)(4143699003)(261009223027099003)(261021121427099003)(261021123027099003)(22082099003)(18002099003)(261102123227099003)(56012099006)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(18002099003)(22082099003)(56012099006)(261021123027099003)(261026121527099003)(261026140227099003)(261021121427099003)(10067099003)(261022105027099003)(261028144727099003)(261102123227099003)(261009223027099003)(4143699003)(11063799006)(5023799004);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?+ovTKw+HuosqJRBN05we2W/N0P8pYhddlK9Hh1D/Vuh6E8fdUgGuXarWcxWe?=
- =?us-ascii?Q?giR4sNgH7mYuOmtRgBvMTuiOhkF1q2tWPm5VcZkmsTARcFsV/GZVH5AD/jOH?=
- =?us-ascii?Q?KkLiDIRjyC/g6MgZ1gPLJolkvgrrRDi+lQdfJaTmLzgpMZJLYeFzg1QBi2Im?=
- =?us-ascii?Q?xCMqQdtZr+QG185mlAZymrXf89SciJEZ5iNdVDW8jQXu5qS+pUrazyTCxvZg?=
- =?us-ascii?Q?cCS3i3VweZWtwIRiPPHf1lxxlNqzu/LwagwRJ/oNiEV4o8YgWRnlN9NO/Bsq?=
- =?us-ascii?Q?6e26hQ0Wm4JykeeNLg7sTQWFGjsM6zHQEFJFLWG/tqevoFoCaw7l3yFDpb/e?=
- =?us-ascii?Q?bo6zuAAxcp+Dp5Y+ahco2QHK0FK5UlLoGT1FI2TB9JCgiXxhrLzTKJ8O/uPj?=
- =?us-ascii?Q?OWmOfhrZDHOlDMAftvA//oL9Mqz19uutwzZ0c6oehlVymXosRbjuA1MCcolU?=
- =?us-ascii?Q?pPAhRXtJ6DD45CP8pCr+u/ATiOb79AQ3mqTPAjF2snltmrHJtpUAihcuLzWA?=
- =?us-ascii?Q?cK4D5JItfrAfd9mZELT3GAQlpKyBnqEb8x/lsQf5yi2zMTNs4mh16/By/WGU?=
- =?us-ascii?Q?aOM1cZGfg+wVBJogd7TCsDNlO54jG5qvqknRrcg1qrkKf+KG6mOa2oSQDucy?=
- =?us-ascii?Q?UDYsgG3xaibD49Fy+xO9OqjMdovu7xFzQPhU3woAwhjJTmMVffGzCDJGEsGB?=
- =?us-ascii?Q?l5wuCXMlfcuX6jhqY2aizwOJ66DI1bS/6FUUwKb2B/AvGtzTuLhfCSid9lQ8?=
- =?us-ascii?Q?nlI/UfhbWTKo5IhSrS1goyb747v7pGM/YAKft8AoQbrHOC1IZ6IR+l277SzH?=
- =?us-ascii?Q?IayXg0AogreYBzn6xvo/XLfJ2pAhsvFd52DMv1qIMzEZ3Wkh16ysGVm2i+gh?=
- =?us-ascii?Q?/2fJNALw5jCU98tRQ04JN8p0QEMpreWJFcdfeZD3iXjp7YfyrcEnEnC33ZAE?=
- =?us-ascii?Q?/JvWoXYEh5oWj2w1zV5Meib5I9WQGf6AACYBcrmmvUXb1CIbTJ4HhEEFkw9J?=
- =?us-ascii?Q?Zn4oMgyL0Uhadsp7IsLzoL2dwJ6L6K8In9shzaiNK8cVZdYVbwFIWuPvn03d?=
- =?us-ascii?Q?6cfJ5cWHWTK0mmJtW3xnax2kMPBkokoUD4q+glZrO14vJVXVBlBEw/6g3C8E?=
- =?us-ascii?Q?a6oqPMxJE6w/w7p81wTzY/Bl1nm6mt9Ioonpwu3tnNoGT0mxJTqaLlid0gUF?=
- =?us-ascii?Q?DCRkhLHIeJvKh6UJV8yEJs4d2dt//V4Wb/1nUcLsRJ6xbgZ+THgAJ0wKKFYh?=
- =?us-ascii?Q?K2nOvjIlAGXoYrnPfzTI44Nd1S6vHZvBFKbdqXcRVPPDQ9JWS8zKOkL/pTzj?=
- =?us-ascii?Q?doUZZjIktgQGtK3381Bil9x42oY3itjRk+IdAnpJEXFbGXh7cZAovafotweQ?=
- =?us-ascii?Q?m+guxPmQBKz7vcZPMpTAvD3GdJUTYb1xEhUgfSHvkYwtlAIYrGEwIaJ13TkA?=
- =?us-ascii?Q?O8H3tAe0GCVGYNbbBOV6/1N2xhEbWJb9afHJu4+qU8Czyz9cuhHd7Gocb4Kv?=
- =?us-ascii?Q?AH5oD2SupuMqGtxDxBDUKRPsTIeIhsB6XPTnz7QqHJbM0CIDtzV3ylS+VL+g?=
- =?us-ascii?Q?HDAaSOjmjovCh1TYqfmyPaxJ95byYK4r4cWPsa5bP7g0XJtKZFX0rNet5F4P?=
- =?us-ascii?Q?SjbdeE1FMS7ns+r59F0M4H2pUIGYdfRnN6vbuusBnBcC2Xcll4cyxyRqv7iG?=
- =?us-ascii?Q?lweiwkE7yrbnwIYGK8/WS8H/QYPeLFXmN9BatJzmDn0++nFxymYBNVlihdG3?=
- =?us-ascii?Q?hq0Ve1YQrCR7SRZ2W7vb16iD+U2Wc2b86QDhYVqF4D7Mltl0FvSs?=
+	=?us-ascii?Q?b/PshRxqh0m105qp83RpFvGmENIQRoNPyCdVL1bp8zGAMC9IhkJyVNoqMU2S?=
+ =?us-ascii?Q?jxead0a/GtE6YcarbPmd4xlR7FWYu6sjc808cYpNpoazkqls1SaSQVJVYUCY?=
+ =?us-ascii?Q?0Hm7a4hKLmZcNEPECLtHxY5nV8q9ozKOo0A12NRofdfRK9lsW3GanDXUl5T6?=
+ =?us-ascii?Q?PcbzzKJSZKS4tpXLI3MrvdUA2e6YdSvN/Fcwptg4GMX2daUtxlEakq9Y87q5?=
+ =?us-ascii?Q?EtEQREs81hKKaRIciwZD6KtZkVpX2GueSlwZlcmX6TraedUL2vM6DOazG8KS?=
+ =?us-ascii?Q?w18RJF1UTKQ1fXSsQtwzSoJLR7M0tgTFoX9X1CsHF8C6CxfF1OcxgL1XcORG?=
+ =?us-ascii?Q?D4Uge8ux1toWHKTghPYKn6wePl0Z+0opwBNVewUoFW1N82Rp884D6nz8zPMr?=
+ =?us-ascii?Q?ydGW3LhHBiJaMDhrrgiPR6uJXwVyPFTn/4qNPJ/dVBe2cRPpQZ+8VcGh+qI+?=
+ =?us-ascii?Q?R59zwsSUVPaRWOSbwObmQfOkMK4/Y02rPPZ+1cbNn7bsS4zvWgwA2UX/Kk2b?=
+ =?us-ascii?Q?yzZJpNckVElcg2spbws3THPC5ZgUFh8HhCuyQn93NdBHvqV/jh4tZILynC8s?=
+ =?us-ascii?Q?IouGCnoHNbGnwfJJBONcbn7dsvsJdLnNnlSatryksoUCWlJgU843EyGKk2Sf?=
+ =?us-ascii?Q?nImyqjF/XgjRgcZG91uPc5jupNV3Hj+OP5MoXvGG4TJhZQ8JQtjuQ3Xhc4r/?=
+ =?us-ascii?Q?a4rDLvsv8r7dFqt7kQj7nre9uy3InetmEXilQgcaGsMO16y9LEFK2CAKJNfR?=
+ =?us-ascii?Q?LqnQIiEuratIqfejFEZir4TQIs6rFbKCfFUzC8lvf7hqMfLASnFV/ZgX9HOf?=
+ =?us-ascii?Q?4p/RmiYVKWvP1ZQiymhlo+2P6HAQf7EYdWElve/IIdyzoSU5Ivl1dsSNQ/B9?=
+ =?us-ascii?Q?++FTIgllb03paHPalYVIMjVyVuEc50Uy4wSHoJPyz8NaJjjiGol//2LWrg/H?=
+ =?us-ascii?Q?ac+zZtTY/d+4Y51fA1UfIB4Zwv1FyGAVWrKzATOwBUInilgfg8Aroy4ousu2?=
+ =?us-ascii?Q?TapIJ/8/Q6q7WT+CyepCkXBIWTJBD8sYaVSqIz80p8LlLUXjYJchD9safwIN?=
+ =?us-ascii?Q?WcOKzlMlH2OqvKcwXJPeyg6y4HW8/9+qjFWlGpL7Vp9+C9JxqE46vPGnN6qP?=
+ =?us-ascii?Q?i3rMPmraomx3WBkpiLixvT7cZkonDxZh9dKMvyDreyKgkeD8XE4s8VYA6M4t?=
+ =?us-ascii?Q?J8xy74GPCjIJtgDCPCyg0Ouu8R26tvsf0XMYyL5noEChh5GxF5xeFHGawaM0?=
+ =?us-ascii?Q?0vNUWwKf1wj+vhGp1AJmZ+DaXaEjthmbk6gr/2PiZplUkVQqUBtL2pxV23+c?=
+ =?us-ascii?Q?NoxEQDVJsBWXy0bbNmnkuqrNnSI5SUZ0TGrhH44WNnoTjiGKAGT1+5TOYzmg?=
+ =?us-ascii?Q?15NHRcoCNqWNaDoFcAUtUiqlpKktNPruICUaFcWScbIhsnuat0t5+g4mNOSP?=
+ =?us-ascii?Q?Pree4rWL2xWJS63n2e622/ONj8PFWSDH9N+f93+jBxWTFQpDAAloQNJguphN?=
+ =?us-ascii?Q?HEbKh3dIGXoXqJPZrtB/qXF7SxiQJ103X/xOp3UB0PBfZHpnjaeVb9v/jRAr?=
+ =?us-ascii?Q?9ND8K3MuPjAprvVshBTu2ixeLG8X9FFp7mHq93/h0Otvw+iIuQtQVMp2NK/r?=
+ =?us-ascii?Q?zgV9eO98ucyYMXtip3OO9G4wSr0o+uwS21u98n779hmZp0X3TD29QqV/bSk0?=
+ =?us-ascii?Q?1P7nAgoYeNG3pewptkT+XeMh4LK6Uf927T7hz2Uv9CgmCS1PrkMB/4gZ5JpW?=
+ =?us-ascii?Q?LB2zG/ACWEyjig5kLq/nxEgyo1GIg4r8Kvy+KDJuzuu9Vl2/S1hT?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cb5876a4-04e0-4285-8862-08df57b035e5
+X-MS-Exchange-CrossTenant-Network-Message-Id: 593d8d37-9ca7-4a2e-0f59-08df57b0ad8a
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 17:57:24.2203
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 18:00:44.9583
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: F2Trn3ci6jOV8acrHSMhB7eBZXDbYx/KcSYYdicNy/8RzoqSNemEaZj4Rrdkjx2qnSPxvgzRHyQSyqatuck6NhoXNnI/Fg8XYVTDmOtvKL5jzc/m1eO6lFdjSgsG4ZeC
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB11790
+X-MS-Exchange-CrossTenant-UserPrincipalName: f28SS1vLLvS04R3xRAiwlfSXuScJCCjN8HRjebE+mQbk8LL5QIkGle9r6kMvX7mBPzs6sw7e6IedJibi+0kSoBGaCYDVVwHXfJWE082bHQnTsOsIoa55myez4a1V25nf
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB9125
 
-On Fri, Dec 11, 2026 at 04:26:16PM +0000, Lee Jones wrote:
-> ls_pcie_probe() passes arg_count == 1 to
-> syscon_regmap_lookup_by_phandle_args(), which populates only index[0],
-> and then assigns pcie->index from the uninitialised stack element
-> index[1].
+On Fri, Dec 11, 2026 at 07:21:12AM -0800, Daniel Byrne wrote:
+> When idxd_wq_init_percpu_ref() fails, idxd_drv_enable_wq() unwinds
+> through idxd_wq_free_resources() and then idxd_wq_free_irq(). Since
+> commit d9cfb5193a04 ("dmaengine: idxd: Fix memory leak when a wq is
+> reset") the first clears the queue's type, and the second returns at
+> once for a queue whose type is not kernel. The interrupt stays
+> requested with the queue's interrupt entry as its cookie, and on a
+> device that uses interrupt handles the handle is not released. The next
+> enable of the queue fails to request the vector.
 >
-> Replace u32 index[2] with a single u32 index and assign pcie->index
-> from it.
-
-Add Ioana, who do
-
-commit 4c8c0ffd41d16cf08ccb0d3626beb54adfe5450a
-Author: Ioana Ciornei <ioana.ciornei@nxp.com>
-Date:   Thu Mar 27 17:19:49 2025 +0200
-
-    PCI: layerscape: Fix arg_count to syscon_regmap_lookup_by_phandle_args()
-
-
-Ioana:
-	Do we lock use random value can work?
-
-Frank
-
+> Allocate the resources before the interrupt is requested. The unwind
+> then frees the interrupt first and the resources after it, in the order
+> of idxd_drv_disable_wq(), and runs straight through its labels. The two
+> steps do not depend on each other. A failed interrupt request now goes
+> through idxd_wq_free_resources() as well, which clears the queue's
+> type. The dmaengine and iaa_crypto probes clear it themselves after
+> any failed enable, so nothing changes for them.
 >
-> Fixes: 149fc35734e5 ("PCI: layerscape: Use syscon_regmap_lookup_by_phandle_args")
-> Closes: https://sashiko.dev/#/bug/linux-8ffdafa5-5a21-45d2-be37-1b51f2bf47a8
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+> Fixes: d9cfb5193a04 ("dmaengine: idxd: Fix memory leak when a wq is reset")
+> Cc: stable@vger.kernel.org # 7.0+
+> Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
 > ---
->  drivers/pci/controller/dwc/pci-layerscape.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
+
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+
+
+> v3: no goto between the error labels (Frank Li). The resources are
+> allocated before the interrupt is requested, and the unwind runs
+> straight through. The error path was run with fail_function at each of
+> its three steps, see the cover letter.
 >
-> diff --git a/drivers/pci/controller/dwc/pci-layerscape.c b/drivers/pci/controller/dwc/pci-layerscape.c
-> index b3ffd6a765d3..d1b905b10a00 100644
-> --- a/drivers/pci/controller/dwc/pci-layerscape.c
-> +++ b/drivers/pci/controller/dwc/pci-layerscape.c
-> @@ -317,7 +317,7 @@ static int ls_pcie_probe(struct platform_device *pdev)
->  	struct dw_pcie *pci;
->  	struct ls_pcie *pcie;
->  	struct resource *dbi_base;
-> -	u32 index[2];
-> +	u32 index;
+> New in v2.
 >
->  	pcie = devm_kzalloc_obj(dev, *pcie);
->  	if (!pcie)
-> @@ -346,13 +346,13 @@ static int ls_pcie_probe(struct platform_device *pdev)
->  		pcie->scfg =
->  			syscon_regmap_lookup_by_phandle_args(dev->of_node,
->  							     "fsl,pcie-scfg", 1,
-> -							     index);
-> +							     &index);
->  		if (IS_ERR(pcie->scfg)) {
->  			dev_err(dev, "No syscfg phandle specified\n");
->  			return PTR_ERR(pcie->scfg);
->  		}
+>  drivers/dma/idxd/device.c | 22 +++++++++++++---------
+>  1 file changed, 13 insertions(+), 9 deletions(-)
 >
-> -		pcie->index = index[1];
-> +		pcie->index = index;
+> diff --git a/drivers/dma/idxd/device.c b/drivers/dma/idxd/device.c
+> index c187ef12a5e9..d56a4671635b 100644
+> --- a/drivers/dma/idxd/device.c
+> +++ b/drivers/dma/idxd/device.c
+> @@ -1508,13 +1508,6 @@ int idxd_drv_enable_wq(struct idxd_wq *wq)
+>
+>  	wq->client_count = 0;
+>
+> -	rc = idxd_wq_request_irq(wq);
+> -	if (rc < 0) {
+> -		idxd->cmd_status = IDXD_SCMD_WQ_IRQ_ERR;
+> -		dev_dbg(dev, "WQ %d irq setup failed: %d\n", wq->id, rc);
+> -		goto err_irq;
+> -	}
+> -
+>  	rc = idxd_wq_alloc_resources(wq);
+>  	if (rc < 0) {
+>  		idxd->cmd_status = IDXD_SCMD_WQ_RES_ALLOC_ERR;
+> @@ -1522,6 +1515,13 @@ int idxd_drv_enable_wq(struct idxd_wq *wq)
+>  		goto err_res_alloc;
 >  	}
 >
->  	if (!ls_pcie_is_bridge(pcie))
-> --
-> 2.56.1.987.g2ec0ab4260-goog
+> +	rc = idxd_wq_request_irq(wq);
+> +	if (rc < 0) {
+> +		idxd->cmd_status = IDXD_SCMD_WQ_IRQ_ERR;
+> +		dev_dbg(dev, "WQ %d irq setup failed: %d\n", wq->id, rc);
+> +		goto err_irq;
+> +	}
+> +
+>  	rc = idxd_wq_init_percpu_ref(wq);
+>  	if (rc < 0) {
+>  		idxd->cmd_status = IDXD_SCMD_PERCPU_ERR;
+> @@ -1532,10 +1532,14 @@ int idxd_drv_enable_wq(struct idxd_wq *wq)
+>  	return 0;
 >
+>  err_ref:
+> -	idxd_wq_free_resources(wq);
+> -err_res_alloc:
+> +	/*
+> +	 * Free the interrupt before the resources. idxd_wq_free_irq() returns
+> +	 * at once for a queue whose type idxd_wq_free_resources() has cleared.
+> +	 */
+>  	idxd_wq_free_irq(wq);
+>  err_irq:
+> +	idxd_wq_free_resources(wq);
+> +err_res_alloc:
+>  	idxd_wq_unmap_portal(wq);
+>  err_map_portal:
+>  	if (idxd_wq_disable(wq, false))
+> --
+> 2.43.0
 >
