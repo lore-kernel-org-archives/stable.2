@@ -1,98 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.30
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796980512;
-	b=Pu8ujK1SvFlZOQ+TlPqEMmPRX5J+CWD36RDUeRGXfu4ICS31EEu/7gMDa0J75TfKd2xW
-	 iwZUasO2g/eSoF4ETEeXHW6Qwvz0PnMes3juiKz/S3sBAPJAzMMQyw+y1M3ZDuQYrrGpC
-	 tpwy4YWaF6ug6pKtAe3lWu+CuG2YufckKgW3rw/au50vHQdfZks+FfFYJRFBYrXk6ktbU
-	 TE/q+ZmWwvUTxExFstS8LHUAMQtm0hjurEmwkLpkPM9ssgzA4AVbqa8fz8S4u4krP2OZ8
-	 pUv95yFs8Q0jcDwYWWwI9dKcvJ9MaTf1uH+4b/Kezmiy6eOFTcIgnuJ8i23G5YZHszA==
+	t=1796980584;
+	b=HibHsXvRAPJqLSXx2TX6/4IO1mMfyneHyyq3MUvQG6qOFP4cp1lWXrp81nN7M3f9lH+S
+	 JvrnBkzLbuHaYDGWIzCl1LmdJbCXiayTa0B+rvFdunyUL+LYOat2DIjDlIMdZg6/QUIJD
+	 myHNwwlvMiULrph99jENEbpjEuwRz8ykJwXQoRHjAwX3RA8ZqyG8TAsKXYtyGiAnqWZYZ
+	 ogkML9pObarh3E3pEjKJ57Jpf9GMDlczIkwLMncDVEM5OEw2xmyozYh1V5rYl2HmnzFNk
+	 Dn4XvALRwZDRrWkJE1zxzRwYP0UjfBdT7Ooh9kQ2I5YsWPYPIZTuleo/UCcuG9xbXPg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980512;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=QhsXe7q6qHSQmdaWMRFYGtHcuFvlV7RfWG1oA6Qh6B8=;
-	b=ogC9egcnmSFjeN7UdCJE2uYGMPOorVptB5PhUHhljEwQgZ8eDg9sAW+tsVgTfoVE85dm
-	 l5USxr2Kqhm3twa1oticXh657ZSrtQIyK3Vk/VsRMvuQVtkvxB6Wlu15n+RmtG4LKlnNs
-	 KdTeYAGx+p/c9gafKzOVr3xt8j5Vl4iQMcl7lVQVq4lAE4X0gOC9zm238Yl8X3n+8x4et
-	 /w32dYkL5RZhMfliqWpz2TgD/9RN6h6pQ8UlqpINYr1l/jWaGoASla5TfLY1A3KPOhgRE
-	 D+iGy8RlZyeL9Dm8/SMwaEnkgsL2HMe8CFIleaJCusdfaJfpxpAZ7IF4TpbPhtgV9gQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980584;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=09mzLME2LKdq68DrPMq44/4TAf/XN8hZDXIMLoaOrFg=;
+	b=VahXdlwt0e79ILZhne6csiGwPsWv0xVFJ73Em035N+/RdAgd5pnvpA95MpRp8tsn5HRu
+	 BaFo44hN0TQNRxOCJazCO7HIhcp2Sn6xlpA6U4lHWHk13mLkrmpjJlhkp/bUMlLLbnnWz
+	 Mg4UU/lvaVnGifvbAycKirL89CxPX73vv/CV9sFVGlEAE3I1zOwi4zxa/fd7Qco87NXgV
+	 cFZmv5ueXcRJDZLvq2xGshxK8o9WLrMXgCSgq6imK7Mor0SFhuHwCVv4hKi9VFwe/SeDH
+	 LU8Nx2rPjK5H6uZM0B70nE5Jtvg753aBNAprzX8ao2jFSyz+JnDXhC8GLmVOXsB7BUg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=utc4gYoJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.30
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012030.outbound.protection.outlook.com [52.101.48.30])
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=eQe3Dgei;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99122606A690;
-	Fri, 11 Dec 2026 09:15:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99122606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34276606A31A;
+	Fri, 11 Dec 2026 09:16:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34276606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=utc4gYoJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=g+3VVroKD4ALfMhES7MiSDy3SvPeuMNwQGtIVeqAxHlhU5XY+6Z/yhc3j+RvyH/+BhmbHGc/WTSS3tz+BRME3lZAltDjOzqqRCq0d58MlPIafEtvt8R9Zupe3IHPprQtFP8Yq7Wqth6Kd32o4cmREK4aGvQR7p1N6PpovdkceLxPqN5vV/9dBbZNGL7syGbL7tS+oAL2/qYy4yDmohkUhaoaua+BCfLNLKRUz6VpN4LsKE8ZwFyjchMLI/3FNOXUielST13+ukqUgRIMw5aSiZLOc0ouMJ8Mlge/3ke5Qpck8JDjMm6SpRShVqiXtixWhr/dNaogs++trdFdswAqxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QhsXe7q6qHSQmdaWMRFYGtHcuFvlV7RfWG1oA6Qh6B8=;
- b=c1g/sAwp+16KTOdwBOFGNR5N2VrkF3QJxGJcGW9tUTB5SJUfC3ZkP2K5X8l1ZIS/hejV1K6NBIArWVkDMla2xVeVI3Bxg1J63HZO+rN9oBn2IISi5pP7q53e621lqBLBqhq7eyZPd1o6aV8EFHpsFqIEK4Jl4pP8HwWF5n5QPLn65bT1KVe8kFQXln6QI2TxiWOFrdub9p8KT+Op9T8F/VC3cgUR2fmZjMpLEt3Ns/h5b/HpGpMTQWVbZepRq0/KZpKer6ALIHhH4h/vPNmyP7QZEuLmf04ng18UTRcraLDhVLtiH4ixFQ2XZaeasHlw1Q3Dx7RhNMGrLM7MKets1g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QhsXe7q6qHSQmdaWMRFYGtHcuFvlV7RfWG1oA6Qh6B8=;
- b=utc4gYoJJbz2rtPWG0ukqeEoZHvrPUa4kgjMto1vO8jHvb9vIr5TyzQb/3rEqUIQ2RjQcQEKoumQuRzhdeBL6MzQ7hjd++ALoc9tlavwbWIrqJ8MKU8uqls0xNh+CusNZg37FtEoQuiqjpqH2H7bsqeECZlzLUULjVYa9ziYEdOkaO0EguaP/N8EshE56Av0vpbFw2M9Jh64AlJQ6La7/NgmJPyjdwKMFImIKqxYSFe5g+17nYD0hOriNiftvj4w3JL14/m7iM6XCzIoACKrC631Z0R2LUVKDPnhcIr0T5M02QLgIeQna0uQKIKIgwWTly0AHBLiof+7m7xwEZqs8Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH8PR12MB7110.namprd12.prod.outlook.com (2603:10b6:510:22e::11)
- by PH7PR12MB6788.namprd12.prod.outlook.com (2603:10b6:510:1ae::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 09:15:06 +0000
-Received: from PH8PR12MB7110.namprd12.prod.outlook.com
- ([fe80::736a:e1be:ec64:5740]) by PH8PR12MB7110.namprd12.prod.outlook.com
- ([fe80::736a:e1be:ec64:5740%6]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 09:15:06 +0000
-Message-ID: <d716b0dc-6c7d-4d8d-9881-f9a61e2b83ea@nvidia.com>
-Date: Fri, 11 Dec 2026 09:15:00 +0000
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] gpio: tegra186: Disable unhandled interrupts instead of
- warning forever
-To: BouziguesAlexis@JohnDeere.com, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>,
- Thierry Reding <thierry.reding@kernel.org>
-Cc: Prathamesh Shete <pshete@nvidia.com>, linux-gpio@vger.kernel.org,
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261210-tegra186-gpio-unhandled-irq-v1-1-7447c3c964d5@JohnDeere.com>
-From: Jon Hunter <jonathanh@nvidia.com>
-Content-Language: en-US
-In-Reply-To: <20261210-tegra186-gpio-unhandled-irq-v1-1-7447c3c964d5@JohnDeere.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MM0P280CA0081.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:190:8::31) To PH8PR12MB7110.namprd12.prod.outlook.com
- (2603:10b6:510:22e::11)
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=eQe3Dgei
+Received: from [IPv6:::1] (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: lst@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 5282A202AD3;
+	Fri, 11 Dec 2026 10:16:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796980580;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=09mzLME2LKdq68DrPMq44/4TAf/XN8hZDXIMLoaOrFg=;
+	b=eQe3DgeiKa21je27OqSKkYcC+i7zZa6bHMQdsTOL7DsUIJ7t3XP/i310rhQepvwGHCX6Vh
+	2Xhy3Bi0WguK4cQn7ySLy4951vT2ceR47pCLj3bF/dDYzQftNBlaasKuoEo+MOBWxNAXWp
+	bk05GpbaXwbKmnkd+VBOhAoMyckY0IqLHULZI8T8D2Kt+eQZVPqlkWsgEeUJX85qBhDjPS
+	N1SZXyVOQ2EpEVZKH1Mn3J8HMCz8bjKW6oPUiK2R9q7zKcbdiM0bY3Z7YDKtDoCc9UH6ug
+	2kjJieu6Gp+cnb7/THGmEmRUVe5s+0VezvhgS1sPBFTftXYuVsccTum9a9aAVQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796980580;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=09mzLME2LKdq68DrPMq44/4TAf/XN8hZDXIMLoaOrFg=;
+	b=E74kS2UfZJ7+roD6QIvVCKZarT3PV+4VaOfCJxhpTuNy0nlh73GlF1FbU7CvshKowqvRYk
+	VAqLWSPi3INlCfL6IwlZG75yDeefjBzI986lRdkzwuQDele2yfiEHqdcD5e6gxVcu2J/ko
+	DRqEXKdzn6v/gwyKd3v2Vp8MV+v0qX59uoT+vwov9t2Zym0biYnTzfxtj+kN1BFFOvT19h
+	i0a4VjFlpK+iHacR6oSExDwtMamCAhV9WLaWXy3Mg7oUb7cA6xmv3whzKHpYTf09OApHIR
+	a0mH9cyR91ld/wsiO407/k3kWDryfH0YijTv4Qwy0EdJXAWPqowM8LEf2tJTCg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=lst@pengutronix.de smtp.mailfrom=l.stach@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796980580; a=rsa-sha256;
+	cv=none;
+	b=DzRMfRQPo3oJa1hGVgz6pci/zSn9GLj/tFGTaBzKbgVHNTGXXIsCwL0A+c9zU3CmeJ+tEq
+	h1B7G5IZuT5r/MuwFMTGaesV1ftDJi2fsZ2Mq3IaJ3WqFRmiUi2GHWQ19iwihEf9VTmbxN
+	KikWiQFfxggnvOEbtfRJ1km6xOMmlysAVNN28e8XpTuVO2qDOfueHZrXjY6oEzssXcVl30
+	bSbQd4CztJm1VoPpgvmz3uDhZ76RXvi6aMYy6mg17AQT7W/g46ne+pR8LTU9xAecCUmx8T
+	XYNNCd9Cd3+JWRFhqlMZODV1+lqZ2keMAPM95p07MuIv1mxX2sX0sADr5bmyoQ==
+Message-ID: <33cecbe10f52b5af38e2cf965b75e65ce51b69fb.camel@pengutronix.de>
+Subject: Re: [PATCH 1/7] drm/etnaviv: Don't set up a GPU on resume that is
+ not initialized
+From: Lucas Stach <l.stach@pengutronix.de>
+To: Christian Gmeiner <christian.gmeiner@gmail.com>, Russell King	
+ <linux+etnaviv@armlinux.org.uk>, David Airlie <airlied@gmail.com>, Simona
+ Vetter <simona@ffwll.ch>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard	 <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>
+Cc: kernel-dev@igalia.com, etnaviv@lists.freedesktop.org, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Christian
+ Gmeiner	 <cgmeiner@igalia.com>, stable@vger.kernel.org
+Date: Fri, 11 Dec 2026 10:16:20 +0100
+In-Reply-To: <20261120-etnaviv-gpu-freq-trace-v1-1-445fc6eacddf@igalia.com>
+References: <20261120-etnaviv-gpu-freq-trace-v1-0-445fc6eacddf@igalia.com>
+	 <20261120-etnaviv-gpu-freq-trace-v1-1-445fc6eacddf@igalia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,93 +99,82 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH8PR12MB7110:EE_|PH7PR12MB6788:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5bcd5097-0407-48f0-9308-08df57673edc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|366016|10070799003|1800799024|22082099003|18002099003|10067099003|261022075727099003|56012099006|261102123227099003|261021121427099003|261026121527099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	OwDKfWEyf6HMftSH3h3a6yj06mNW4LBxiaJ8GwI78Ki3P/llcgnTSXW3QpjnZWFaw1WDysYPKL6scYcZfHYy3wR2/Lq1XblHbB+hdwJpo4iRW3TL/MivG3flLmepzrvo2EQcUqBWrQsBAoerfhXB42uZfp83E1yJ7bEMR3p/g45GNs00JVpWIyR4KqMyDBPuQ5LsKmkZsnXaxJ7loRq/XhKGqvjDWO3wlxkwo6IAjwCQsVVas2v0PfDHSOgvzcYl/2rDyFv9iO3AmR+lzKrx5DJ1uw3asAbJaeoE91dg3nq/mwi0MHvOZdBQYaVq4leNrR7EdBF34o5tixUvfsQx1djP14LSIpAUg+R1eGX8zKcZi6aXVRZpMC91BU8FCUzA9VPQoAzEDW4lWCwNwl8h9VRlYjm2tTyJQvcwnBX5r9v5nmpI2FmXxKi0Pe8LzisMRunHKBC3hi24jqRkmYmGEqL3mMrWuHRKFyNt7Aiz9+diqPG+jGamNvuagAYDzWiOmthz/QumMoA4Iaa0TjZMMKywur5qDoGuce3ZiSmB+tmvYiJredJSOTeTjRw7XDwx2TW3vTpQ8Z+u2Q+KI+m2zGrBqOYLjCVOOrjX4Faa9ACPaen9bYbVn+OyDahD4IkWvF+P1JSleyHrfoDC6LAF6kv+SA2s0IGRNiU7/VxhWjw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH8PR12MB7110.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(10070799003)(1800799024)(22082099003)(18002099003)(10067099003)(261022075727099003)(56012099006)(261102123227099003)(261021121427099003)(261026121527099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dXdqNFAzcW1LaWFCejRSamg1cEtxeTkxOFZRSm1jcDh5VUNQK2tZZ2R2V0Ja?=
- =?utf-8?B?ZjR1TnBNY3pFQkR3WFFOVzQ2dFBiRjd5bXkzNmlwZWxNbzJZZXprMXdmcnF1?=
- =?utf-8?B?ZGt4YitEelliQ3NyWGh0SkxtQ0pkRFZmcmFXb0xZc1VjVHQvUEYvcEpBYUZV?=
- =?utf-8?B?QWRkWXZNUXY4S085blJvVFdmWG9kd0p4NzVweEdnWENvV2p2TnVIdkZCN3Fw?=
- =?utf-8?B?bnBxSVhuWjNTRGxldTFtQXBiNjBMS2JCZzZXUCtaZW1TSVhiSGFMbUozSk40?=
- =?utf-8?B?cjBsMTM3UU1sL3dXb2dlSTBQVUZNVEd5MWJtM0w4UExjZitEMjBoNWNDdDVB?=
- =?utf-8?B?UEFGZFVJNjE5cmprT1U2MEtsOE1HNWFPMEtRa1FIMmtPbE90QWdKVkRHbXFJ?=
- =?utf-8?B?MDNTSlN6RUlUUHBzbFZjTlZ2Y0x2c2lZbytXdUNSYnB3QnVPU1NrQThINThJ?=
- =?utf-8?B?UXNTNEUxK2VxaFRVWEdDMW16bWFQa2k2R3hOQnV6a2Jsenc1M0loVHdvYWVZ?=
- =?utf-8?B?U1ZZUGIzMmJ0L2FKN2M0eXdTS0ZEYm81U2hCQUlhUTdBQ0lTMHNZUitOQVcz?=
- =?utf-8?B?ckczeWxqa1ZPVnVXTFo3NmFhWWVscFZ5bXpnbUkvc3JSeXdCMkNqc3JiNmlP?=
- =?utf-8?B?WUhWOUhZajVNYkpqMXh5RGVydFlVOXozMmR4NzM2R0JlMTlCM0VQVDloL0dY?=
- =?utf-8?B?UUd0UVc5cVEyUkgxd29ibXB4ZVpMNlVOMDQ2WnREd1ludUJUUjRTekRlSUVC?=
- =?utf-8?B?N3BDVDZrdEdLM0lIbE5pQTZyWTQ5T0RCMTByZGxCczMreE9rTXdlaWVoYndD?=
- =?utf-8?B?N0xVd1R1ZUZQTW5leVdlMDYyTXlUM2psVW9EVlFHZ1F1NVRDUUR3VEZpNmZG?=
- =?utf-8?B?RG1VQXVTMVNsSWpRc2NGd01qdkdYNy9GblpMZzBnU0FSZzczWVBVcTdZVEVP?=
- =?utf-8?B?ZXgreGFPbThWaXA0SE50K0dLMFJsdmZqbCsyRFRsZkFIVmRnZzVPam1OTEFN?=
- =?utf-8?B?Wk56UXBIdEpBZy9JZjIvT0dUbGU5aWtXRmE1cDh1OWFBdEFNaGlUVkJSL243?=
- =?utf-8?B?K0FWRlJTTW5iQUltZHMxT1lXbzZ4ZlFDSitLK2E4VEVvczZsallkeXhxdmVj?=
- =?utf-8?B?c0w3Z3VhM3g0d1pyRmU0a2g5VDZVa3d1TTJ6SENBcjd2MkQxMENFSzVVT1dD?=
- =?utf-8?B?K0ExdnlzVUVCbmVROTIzd2dkRHlkb1JWKy80cDlXNzh4MDRSRU5ibWwxZ3FT?=
- =?utf-8?B?dnpVTHAvZm51Q0VnN3lqMU1RVDZ4Q3plbVM0QjBXbGFVdE81WElvWkthbCts?=
- =?utf-8?B?MmphekVIVi9nYW5wamRzT3pkS1BBK2JhU2hacDZySHVIZldWWkxFdEt2VkVu?=
- =?utf-8?B?Y1VrMklsQXZjOHgvY1VPSkRNYUpwZHFBYzM5SWZJZENvdlp4M0d6c0NkbEZX?=
- =?utf-8?B?UytNOWk0b2s2Q3VEdmd5cjlYQXBIK1NkVXVCUXBjb0JnWXd3dm9jY1Y5L3cr?=
- =?utf-8?B?eGZBYmYyL3MyNlUwbEw1NDhNTzVzdmorS0dKcjdhREJCMHBtVVF5bkZETlJi?=
- =?utf-8?B?M2hEU3hzeEkranJzTGllWTI3d2VIMjJSQTZZR0NYb3owNy8zWHZPRWNWbXBi?=
- =?utf-8?B?MEJiS1JNcUtWSlErWTJObHEvQ0ZFQlZmOWlRVmdjTmFib05HS1ZZdmlLcDFQ?=
- =?utf-8?B?MGMxWExyRUpLTTRpSE9lM0xlVmNUUzhiWUIxSGZnVkFjMFR0N0NacVg1RXRG?=
- =?utf-8?B?U254RUF0dmtHV0xCTGlIam9QSkZpUkVtV2VBMk1oWm9LTHl3bWlWTGpMR2t2?=
- =?utf-8?B?STREU01VUm9pdlBzQkdzOE05MlE2cDZuOU5Memc1NmUyekx1S29KREZnVzht?=
- =?utf-8?B?b3pMVEZQSEFOTnRFdmxDeEpwWUt2eVU1UlAxem5tQVIxOTh1SUh1YUhuYW9I?=
- =?utf-8?B?Yk1hWkw4MUFGZThScGZqNytFcmR3L25IQ0w2cUNLYVVDMDJRN1Zkd3Jqc0ow?=
- =?utf-8?B?aWNlSllNMUxobmNTbDRCenQ4WTRYTmlCS2VIbjZqS2Z6VS8vQmZyZDFnTmFF?=
- =?utf-8?B?VStIakhJcFBqOWtOZzY3V0ZQSTJGMUp2WW5oaFdkK3VjUEdTaS9xUW1COC80?=
- =?utf-8?B?REFWN244NmRIOHExclVZSVFCcDRzUjJUVVpURmJJTDJJU2tlb1l5SVJia0Ex?=
- =?utf-8?B?dHYzeWVjNSsrMWZnU1VLNk9HNXlKdGc2dkpvMCtjKzI5RlRSc05aRThJMExY?=
- =?utf-8?B?K2ROakVRYlJ1R1pSRVZuanVDWURvcDFRWm54eVpWTXFubmdSYWpFR1UxNGNQ?=
- =?utf-8?B?ck0rcTdXQW9XRXNMWjlnd2VZSkVDOGZIYjJOVDloc2xWRUhySGErYzFKWDJs?=
- =?utf-8?Q?kNJwSG8iZxyOpVPdwJHmb4yINsDZlB0m31Gp04jTDk2B3?=
-X-MS-Exchange-AntiSpam-MessageData-1: +gbpozeeU5t8Aw==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5bcd5097-0407-48f0-9308-08df57673edc
-X-MS-Exchange-CrossTenant-AuthSource: PH8PR12MB7110.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 09:15:05.9808
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BKykMFHAWbriFVs6GR6oZJB26tAES35geeQyVim9K22S3p96BJafhyCr7/NbCgiLwwr7Zy05/Y6hq+3Dct98iA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6788
 
+Am Freitag, dem 20.11.2026 um 11:40 +0100 schrieb Christian Gmeiner:
+> From: Christian Gmeiner <cgmeiner@igalia.com>
+>=20
+> etnaviv_gpu_init(..) can fail, for example for a VG core with FE2.0,
+> which is ignored on purpose. The device stays bound and is runtime
+> suspended and resumed later.
+>=20
+> etnaviv_gpu_rpm_suspend(..) sets the state to identified without
+> looking at the old state. So the next resume programs the clock and
+> runs etnaviv_gpu_hw_init(..) on a GPU that is not initialized. An
+> unbound GPU keeps the identified state as well, so the next bind sets
+> it up before it is reset.
+>=20
+> Go back to the unknown state when etnaviv_gpu_init(..) fails and in
+> etnaviv_gpu_unbind(..), and keep it in etnaviv_gpu_rpm_suspend(..).
+>=20
+> Seen on an i.MX6Q with its ignored GC355, and with its GC320 on every
+> bind after the first.
+>=20
+> Fixes: 647d817d8071 ("drm/etnaviv: better track GPU state")
+> Cc: stable@vger.kernel.org # 6.6+
+> Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
+> ---
+>  drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etna=
+viv/etnaviv_gpu.c
+> index 6a4aab75ebba..2a15ae6135f5 100644
+> --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> @@ -951,6 +951,8 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
+>  	return 0;
+> =20
+>  fail:
+> +	/* the GPU is not used, a resume must not set it up */
 
+I don't really like the resume part of the comment. That's the issue
+you are fixing here, but the GPU state is supposed to be a global
+thing. Maybe just say the driver should treat the GPU as in unknown
+state if the init failed?
 
-On 11/12/2026 00:00, Alexis Bouzigues via B4 Relay wrote:
-> From: Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
-> 
-> If a level interrupt's status is set but linux has not mapped it,
-> tegra186_gpio_irq currently prints warnings indefinitely and stalls the
-> core in hardirq context. This was encountered on an Orin, where
-> a ethernet phy interrupt left pending by the crashed kernel led to the
-> kdump kernel's makedumpfile userspace making almost no progress to collect
-> the dump.
+> +	gpu->state =3D ETNA_GPU_STATE_UNKNOWN;
+>  	pm_runtime_mark_last_busy(gpu->dev);
+>  pm_put:
+>  	pm_runtime_put_autosuspend(gpu->dev);
+> @@ -1874,6 +1876,9 @@ static void etnaviv_gpu_unbind(struct device *dev, =
+struct device *master,
+>  		etnaviv_gpu_clk_disable(gpu);
+>  	}
+> =20
+> +	/* the GPU is not initialized any more, a resume must not set it up */
+> +	gpu->state =3D ETNA_GPU_STATE_UNKNOWN;
+> +
+>  	if (gpu->mmu_context)
+>  		etnaviv_iommu_context_put(gpu->mmu_context);
+> =20
+> @@ -2019,7 +2024,8 @@ static int etnaviv_gpu_rpm_suspend(struct device *d=
+ev)
+> =20
+>  	etnaviv_gpu_hw_suspend(gpu);
+> =20
+> -	gpu->state =3D ETNA_GPU_STATE_IDENTIFIED;
+> +	if (gpu->state !=3D ETNA_GPU_STATE_UNKNOWN)
 
-I don't understand the 'not mapped it' part given that this is used by
-the ethernet PHY driver.
+The GPU states are ordered, so I think it would be clearer to write
+this as
 
-> - Tested on Orin (6.12.y kernel) by crashing with the phy
+if (gpu->state > ETNA_GPU_STATE_IDENTIFIED)
+> +		gpu->state =3D ETNA_GPU_STATE_IDENTIFIED;
+> =20
+IMHO this better tells that the suspend drops the GPU down into
+identified state, when it was in a higher operation state before.
 
-Any reason why this is not tested on something more recent?
-
-Jon
-
--- 
-nvpublic
-
+Regards,
+Lucas
+>  	return etnaviv_gpu_clk_disable(gpu);
+>  }
