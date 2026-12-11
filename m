@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.137
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796964998;
-	b=py2EE9P5Xli6t++TI7cTJJpVUX38OGgQTBfwcIm1AEtb1Uq4bojKrVMi2ZADZA/A1vug
-	 DWncbKBUClPZw27E5QE69oJv6yr7+BdKtWG2NBw7QclGjA45l0DJCYw7MURuQk5CAYhav
-	 li4EGGAirxOcRSZF1JeyanBECVuWmULxkrB+CSn/kFZSNn0LRd5qhThxIQIazdWPOkbHn
-	 Ikl0VGUoAwNRRmRrujIuBFS7I0PtIAyom8A32n2Ay1hq03A/FNQVzy/18fujDMN2yeKL4
-	 HV8mvez8I9a/LHYS5599QeUF4kc7OSJoV9n8ZE9PXR2vb/tN7F/JcaaWCEWaZt8Uqxg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796964998;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=06lAF7J31PLPhN9RmjSxkWJ01TKzSmiwg5KXC7hw5Ck=;
-	b=A3RA1LrdoIKSj4xXNsYIIPQScIGGO0A+ijF6aEhCvGE7KQunT4qsqcqZmZNj3jvmWGvw
-	 Tpji1Og+PtN7EXjZzeOu0FZly4iv7A8CBCSitzvAiUzDoeZplrSSwA7Xg8a4qciLEMNne
-	 ZCaxFTbY2i3RZob4hYFCesl9ckH8Yus/LPf4ZWGMri07OdFCqPFFX3WJF6NkjZIciRKuC
-	 2w+A2MWshOata6znELTGT51M2S6cCRP/WDON0m3sfE/CXUP/Vu9UbZ60G9Cur6r+WpCWH
-	 JZxZhahvzqALTk5u6zxcYOQ6acVOJiG/HyD0ucofnfdhvq2PMSIqd1OBkFi9cIrWLeg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDJRmxHh;
-	arc=none smtp.remote-ip=74.125.227.137
-Received: from mail-pj2-f9.google.com (mail-pj2-f9.google.com [74.125.227.137])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796965008;
+	b=AIyTLt0fD7EC+4CNgtCiKTCW/xKrOWJAiLkXTIBKtXW6DKFtyu1LUkhaSN7bKt9CJCKL
+	 TeIH3HZKoGA/NVuKo8GO/3LkkONnxooq8AD7wh5upbeMezwc2SDSeSX+LwTR+MKcC/vLp
+	 APJL2c6xugnwPMkxQ1mKUQLk5/vuZ2c5EFx1Li1g8WZrtgzA9EnF9Wgb22ibF18UmaTTy
+	 BskotcaE3bK+/j6a5OmpKiBJhnH3Ih6BwCxhztyTsZ61KL2pK6GB+6EcpXYoNMPkonxlP
+	 dHpBc50I+huiuzTVVNAI8xmgP2Z0iZ0KzNvhRWmNJVyo+4DdsSWXwglrphZvxxOkbfA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965008;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=qRXKP02SfQu4tc9Va1/tETHmXAq806fGF62l6/vaPgw=;
+	b=fzm3Ioj7CYGqELM1kY2IAalK28DxOxIakCSAlA3kOpvKOjruuIYC50g2Lwjh7uO3KHMI
+	 +qvkSLYGsFirlnW7R9383Itb8eGbmjMsRlst2T+ClTEfBlQzxqaZXRHQeJBfs3PVn62BS
+	 MjQGdwNaH6yCm/+Gj30xJQf0og0aefmGQmRw1eXZ7CFb8AQFrkBrOOjeJ8nBsAyE2nCbL
+	 +c0l9jw5UoTMgP4xGkTqO+xdmbxPRIQPdEKx02MSiMXj8I7TEmogUa9wVFjzGzFbXibQo
+	 qR0W1UpdMV6MF/3NOLMso8oYJxz3W9pIooHsWTJ07hUglmN5QeP3NiI6HiDMT2LydzA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnM85yzZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C957606A31A;
+	Fri, 11 Dec 2026 04:56:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnM85yzZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796965007;
+	b=OlI+oKVAKrepTA8KGy+BXwvdsw6F1Km4k5LsHOOb61+sTSsNdLsnat6LuM/RUe3o+n2l
+	 TcxsAV0AbDeCnS2UvVH428k2dMr1BHJx7Al2C13AT72huBWToxIrA+PnMGsXunkwhy8bb
+	 Nwul2V91qIPQRzgtwuxiEawgtc9F29KybE+QY88vQiFrshmSCKWAf3PYmQWhAax72oTNA
+	 tnxcB01BT2ELS/GdDLiXS2pj3X/7gH+3Uoic2+WKncB+DQRet6lslEgQvLgW3yJ8p4Cwg
+	 XU2Tbu2aQSPy/2XdUVlY6CLNKRUv3B/EmSLRM4HYc3dV6HISE+6nJjVmNZen+hZV4mg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796965007;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=qRXKP02SfQu4tc9Va1/tETHmXAq806fGF62l6/vaPgw=;
+	b=MlC+h5wRuM5eSvybeZzEXdGfrDYxuHnMqcaojCiaXPr55ucSP9sFFxvCNnnpOvR4BRmk
+	 65HJVFKDlOUYxNYLaIDPI8WpL7d6NDgp/NJgKvdtx1IwqVkjFu3nayk5g1yborLtikxxr
+	 6ljf8bmSjmckeOBzRiczvv3d76aaktshRZGRah0TYnwCz31BBApWECAHV3/D2Ll61vzl3
+	 duaNuz0ROXvO6wjafPKyWqr47tOn/cLPwtIbrwzNi3rPmQO87kU10ocHnqWy4jma0E54a
+	 k0uCHxhsx8JU4/JgRs5y37rz4gCrJVKbqXn1BBeo1qePe1o7/BDi0dwTFfIzgsJ9+tw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D73E7606A334
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 04:56:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D73E7606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDJRmxHh
-Received: by mail-pj2-f9.google.com with SMTP id d9443c01a7336-2f1ae9cd0a2so3555285ad.1
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 20:56:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796964996; x=1797569796; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=06lAF7J31PLPhN9RmjSxkWJ01TKzSmiwg5KXC7hw5Ck=;
-        b=XDJRmxHh0lvlNXiLuntA76kNiU+eVtDc/kJ7vIMYI3lhLkcUDLtRHJs51IFFZKmsgv
-         AoViLK09qC0lxsc6qss2z2lQ5DNiW6l1QqzWp9Su5sTuH8DnNxPnprs60KnTBtcH6fv0
-         wEjo/Vxr2Ev7G7Eg/M3r5Dyz081ZLB1scEcektJ3g5hy4cwCHfpJQAjrU2Lk53kmPiJH
-         aLUhWDQHITQsTIyXSPvYfFqd6c8vE5l/ZZBiFi287CFytZ/Dl6Szo2tHb5P9fbrOQ07D
-         DBmybxI+AwvO+acOdfojbmy7007LrPFmgCn+B+YJHNN+sm4jPQXUHQPB+Yxmt1b6ElIm
-         KJWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796964996; x=1797569796;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=06lAF7J31PLPhN9RmjSxkWJ01TKzSmiwg5KXC7hw5Ck=;
-        b=k8EK/djorTFdKTHZue+/qfkpv5IBNYAJ9Rr5jlzn8baWusXs4hqmkdm3pkJz7hkcfD
-         bxKrRSNMEQ7V+nuScIYKe1G57HDq5Jv0rREncgBKwhDx9RSGGvySfUTeNSOPeACrePz1
-         JkpC4mcFvrP+trAd+yXVv3UtfUFiPB+Wv/OhRRHDAMt4r+awzvhw+TCdRlKPIVkvJhez
-         9215sWT/PiPfcRnCZgDZoyC1lfeqLmfBZF7G7hhVB16gtabuqQDnzfiQUHSQtaZgXhrY
-         xaApxIH9WUeRN2Swu2UL/sZQ11Oqrg/UvcZ9i0HlFT3RnWzMLCYvvylXcxB/6/NfwlLz
-         Wg0Q==
-X-Forwarded-Encrypted: i=1; AL+hErFRtSGfQA6WIEH7cXL401VZQZRDAFVU6057Z/2jeugJ0tbZAWnCV/0LqWMH1Cm656fEODQpF5A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/30cUu4Eo7N0gzvKQpI6byrEGe0BlHFVqIt12ZkIVrWo/NhUV6
-	2TdEiXurK7Tw0TudWuRZbP6trDJ2fF/PEQDJ8ZgZCYB4GdSWSq2Nalma
-X-Gm-Gg: AZFdTZcV1lwt8So8e0NW1gSlepxGxThkqjAuJFohloL/F84xgPtUj8fYV7053gQFzPd
-	C08v1ny5ELb9K7hDLaU96qDq0u88jsuEgjV2HvnL8XAoFDU6oQb+ObJvE6tVOAcn0BAhZR1Fas7
-	pVAwzNBoaY3wvu//N+W5pbqxraTBSzvFx2dkTKRIOAW+yJQwC4wDqqRCSRTXCBTUEP34wtqCMEq
-	Dw1TJxBnA4kNTN7WaixSGYDGCUq1d1zqMKXFxT1hzPhaiWB5aG7Lh6BhoW7QcauWB2xdWpriwhI
-	S9HDUBOP0fqkWArgrHih6PgSiVUZmp+Vq2ON285h58WvlyKYwjBMLsI7Ydt+BV5GIOIxekCUvcE
-	mrEEbi9hlcRSVc5lRBFHxmudkwTssC8pzFTbPX0r6YR4TBhYmYKXYn0dIYiayandhDKBsX7aQC4
-	ScXm4vnFqjzU8F9jYY+GN8XaSPea14atWKtocOaTFX0EBCASEGtR/wD7wC8osyQhcqZxUcTXrGN
-	Ygdke8r/KkUakyXds4C3FOlltZph1k0jQIA+MfVkldwFQU4xAjU0nuZw/h0d1uf3nU66h9xWUwW
-	dWklU+lPDLywcY+LodGsQthaLZgN6ocCzj+j12ozRwGqzeEowJPlH1DZoWHO1/SjrRBOLRAy7kR
-	8lZsayLm+mmd1fYksOh0hYeyrtd540kJzEA/n49PG
-X-Received: by 2002:a05:6a20:244a:b0:416:8d42:357b with SMTP id adf61e73a8af0-41f2ba4a7cbmr1662099637.0.1796964996019;
-        Thu, 10 Dec 2026 20:56:36 -0800 (PST)
-Received: from localhost.localdomain ([76.33.234.50])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c5b8casm619627a12.8.2026.12.10.20.56.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 20:56:35 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>
-Cc: Yingjie Wang <x-professor@outlook.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hungyu Lin <dennylin0707@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] usb: gadget: configfs: update ext_prop_len on property type change
-Date: Fri, 11 Dec 2026 04:55:58 +0000
-Message-ID: <20261211045558.71072-1-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 403711F00A04;
+	Fri, 11 Dec 2026 04:56:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796965007;
+	bh=qRXKP02SfQu4tc9Va1/tETHmXAq806fGF62l6/vaPgw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=hnM85yzZAQNtaksYFLFEK911D5gKYvIFixkzMJpZkdtf69/IZQEMcRWhyiJjRPyxn
+	 saaIKcLhYjYLmqGueGhhmyux9g3TRIoGQZlMhB3e1cMj6ZdtrwABWWU12oLugDSmbC
+	 0lPtOHaK8NTc2kSaTK4DJqHMAV9CzZ+OUiD2Fx3VUsDRHoZMKeFIemQzy0nmOW+XBc
+	 dkCAtC2ebC58GdJije9Ixrrpxou49d3w/MUNHi33g7//izft9EiRYHj40/LzjS5KXk
+	 I5f+FN4ZAXSvzoBn2gT7IWboajTlwwQ2Lh50OjfoY20H9rGX/RX9RV6TKNNg3xX1o/
+	 8YSjIXmvr/qXQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C5CB5524D8;
+	Fri, 11 Dec 2026 04:56:46 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Fri, 11 Dec 2026 04:50:32 +0000
+Subject: [PATCH 6.18.y] bpf: Reject non-negative offsets in
+ stack_slot_obj_get_spi()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,51 +83,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-bpf-618-v1-1-1cbdb34e795e@certik.com>
+X-B4-Tracking: v=1; b=H4sIABeBG2sC/y2Myw7CIBAAf6XZs1tdDivxV4wHHovFGGigGk3Tf
+ xfU40wms0KVEqXCaVihyDPWmFMD2g3gJpOugtE3BnVQTIoI7RyQSWPw2qgjGWbN0Oq5SIiv7+k
+ MPJIe33D5+fqwN3FL3/TSmipoi0lu6qpK8kvOd+x+/9/Dtn0A/S8Nz5sAAAA=
+X-Change-ID: 20261211-bpf-618-fd8a271a6686
+To: stable@vger.kernel.org
+Cc: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>, 
+ Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796964631; l=2763;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=GwR/rBR+KCpqw5Q0LkjPVUA3J/8EhYROQPVQheZhJE0=;
+ b=4U8hF3yrTOu7FA4/J9+HaWPElG+W1oGCCD0GCQSuHJYykbRjmxtjfA6QMsc+8eR3b9UcN8hza
+ F2/CMd4e6sZDbQ0R36w2uDrQQejmFTBDYAgvD2icv4M+WbRROhKki8Y
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-ext_prop_type_store() doubles or halves ext_prop->data_len when a
-property changes between a binary and a Unicode type, but leaves the
-interface total in desc->ext_prop_len as it was.  ext_prop_data_store()
-and ext_prop_drop() later subtract the new data_len, so the total no
-longer matches the properties and can go negative.  len_ext_prop()
-returns it as the dwLength of the extended properties descriptor.
+From: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
 
-For example, writing type 3, 100 bytes of data, type 1 and then "hello"
-to a new property first leaves dwLength 100 bytes short and then makes
-the host read dwLength 4294967259 for a 63-byte descriptor.
+commit 79a9172f3ab4ad8392c5e5c8944b9b7710ade620 upstream.
 
-Update desc->ext_prop_len around the data_len change, as
-ext_prop_data_store() already does.
+bpf_get_spi() computes (-off - 1) / BPF_REG_SIZE using C division,
+which truncates toward zero. For off == 0, this produces spi 0, the
+same index used by the valid stack slot at fp-8.
 
-Fixes: 7419485f197c ("usb: gadget: configfs: OS Extended Properties descriptors support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+stack_slot_obj_get_spi() currently checks alignment and the resulting
+spi bounds, but does not reject the non-negative offset itself. It can
+therefore validate a PTR_TO_STACK register holding fp+0 against an
+iterator stored at fp-8 even though the runtime receives the actual fp+0
+pointer. An effectful iterator kfunc can then interpret memory outside
+the BPF stack as iterator state.
+
+Reject non-negative offsets before converting the offset to an spi. All
+valid stack objects begin at a negative offset from the frame pointer.
+
+Fixes: 06accc8779c1 ("bpf: add support for open-coded iterator loops")
+Signed-off-by: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
+Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+Reviewed-by: Sun Jian <sun.jian.kdev@gmail.com>
+Link: https://lore.kernel.org/bpf/20260920210423.345636-2-xyx2021@mail.ustc.edu.cn
+[ adapted to 6.18.y: context only, off already includes reg->off here ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
- drivers/usb/gadget/configfs.c | 2 ++
- 1 file changed, 2 insertions(+)
+Only the context differs: in 6.18.y off is computed as
+reg->off + reg->var_off.value, so the new off >= 0 check covers the
+same effective stack offset that is passed to __get_spi(). The changed
+line is the upstream one.
 
-diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
-index f3c03586cf1b..8ed43d8bc7f6 100644
---- a/drivers/usb/gadget/configfs.c
-+++ b/drivers/usb/gadget/configfs.c
-@@ -1304,6 +1304,7 @@ static ssize_t ext_prop_type_store(struct config_item *item,
- 	if (desc->opts_mutex)
- 		mutex_lock(desc->opts_mutex);
- 
-+	desc->ext_prop_len -= ext_prop->data_len;
- 	if ((ext_prop->type == USB_EXT_PROP_BINARY ||
- 	    ext_prop->type == USB_EXT_PROP_LE32 ||
- 	    ext_prop->type == USB_EXT_PROP_BE32) &&
-@@ -1318,6 +1319,7 @@ static ssize_t ext_prop_type_store(struct config_item *item,
- 		   type == USB_EXT_PROP_LE32 ||
- 		   type == USB_EXT_PROP_BE32))
- 		ext_prop->data_len >>= 1;
-+	desc->ext_prop_len += ext_prop->data_len;
- 	ext_prop->type = type;
- 
- 	if (desc->opts_mutex)
+Tested on v6.18.67:
+- x86_64 W=1 build of kernel/bpf/verifier.o, base vs patched, no
+  warnings; bzImage builds for both
+- booted base and patched kernels under QEMU/KVM with BTF and loaded
+  a program that creates a numbers iterator at fp-8 and passes fp+0
+  to bpf_iter_num_next(): the base verifier accepts it, the patched
+  one rejects it with "cannot pass in iter at an offset=0". The
+  program was not run.
 
-base-commit: d6ed2c3c5bb60dc173b2edf38044695b6aefedd2
--- 
-2.43.0
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ kernel/bpf/verifier.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index c21799fbaf34..8a364090da9a 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -683,7 +683,7 @@ static int stack_slot_obj_get_spi(struct bpf_verifier_env *env, struct bpf_reg_s
+ 	}
+ 
+ 	off = reg->off + reg->var_off.value;
+-	if (off % BPF_REG_SIZE) {
++	if (off >= 0 || off % BPF_REG_SIZE) {
+ 		verbose(env, "cannot pass in %s at an offset=%d\n", obj_kind, off);
+ 		return -EINVAL;
+ 	}
+
+---
+base-commit: 18432203ad73e7a43af5a25973d8c8f0746a8121
+change-id: 20261211-bpf-618-fd8a271a6686
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
 
