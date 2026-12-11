@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000417;
-	b=LEysKnxkPSkLMODzx3V0dEqyqtlg1Tfl5UtmMFNfZa1Wb7N5qIdVGxvBXzfI0/pUDFHk
-	 1MzNXePXDJDxPwcW33hHMPrGRND1VErewTIFgOIxU88C+MhVeQ2ShY+FW0NOOHK7saHVL
-	 W1Qa9+ycT6Zjji2NQCqTE/3GzyfqzphvAunPJ+2N3o9/gQQSBqJNPFVrBLglqZ5mouPF2
-	 9WCMq2M/Uf2gDPxnLAZatvwpcM/5JeTlnBTjS7eHioONpuOHrfVO5hD3SN2gq3BUnpl2c
-	 dtwkDH1bUKi5yyCrE+kGubash+75V/uk+zuLbgX9DvBPidZY9j2phyU2z0ftn5d0TXQ==
+	t=1797000418;
+	b=XUMosi+/s0r95eTTXWOrhEATK3ZfXq7OXHLFdTCWSf8+ujF1u4KS/DUohrhmMYKL+s0s
+	 U93Mv/2nBMarlIQC9khARsYYu3SAK7n07rURj9QR02pIRfNz0aGOoC5kH+xl0w3msFJfN
+	 wHYLeRIOd4DG3T30RuKDZ2ejg93vGeYLWbsx9v2V3nXGWWov5TRy4iTWDlQUHW/yWgHiw
+	 dmNexaupHlW3emGWRfKWpr4IQjjl/Jl1K63px/MetIx8GbYUNW2VLD2T/ACZEHSXnbVDr
+	 eU5qLYAiJEY3RGj6IG+9bTciF+VkkOFpq4GS6+35I/TSsl5jkIYt2spMrZ8drc4DM5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000418;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=USMHMJyqVIti5A+CycrKJEJE3MNIryOq8tiOQe3nMJk=;
-	b=HVPatnRTWourt6vgr7PJ7c6FpKnxgn025zwn69aUfJVuKYruyvo8Zdqfpibc8xjjz6s8
-	 aiyNXSY1r2WF9DyH81XKoSxiBYpru8PRON5NqbXRkB+DIDPVeO/SmZh49u6KTKdwFfTbh
-	 jI1/lrF7xA21aNrRfrNQWvEv33SisMAVxtQwyB7s5lRdHQZMym7CL1zJZlDa/qfHyem8Y
-	 +Sl0p8jFO1Mc7GWYN+KKJF1wnwINyS/01r4HTYkieR8eOtJRA4gkiZEhSRCJeknWHcAcd
-	 TzrTvbx2atzZdAfkKBT/kWlKA85mJCiUKRT8C2jn9HrTSAd5lCa/Z3yLtJnF2GVC6ng==
+	bh=OHM+/Oe1MbfDmW+Qvmugr/cnt7B5eiJrbcIBLum2vZw=;
+	b=CXVKb6Et4oNEkJOtrzV4KFzSu7gvMzB1d6vKCGSTO+B7W2mfGF725qc0OIzi6qWtyfVV
+	 f0fp2DeC9ywfWsHvETuh5cFOGxyQxfg4LlZvdXd3C/QU60NOPgImYAx6aWYn0BHenD4Ca
+	 s4noYBnsnTAmmSHjEkXz/FYjjLpEPYcdNVWIxhtiRv6qSA7FNhc9cycIlyGhuU0W3o1Zo
+	 Hduyiiq7ACnYjxVg2qKc4dCIjxIb4+8u35nPbrRCgORKN1mvRenayGPl19VxbCPUqfnpT
+	 VYA/jHwyg/Cqf8XKU1QEzkSdK+OYexi5WQd4zadGtDz/eXlwHZuULI9F5htVuQfNWzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=HmoM6rML;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b="h+/7zqZj";
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B01606A68D
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 14:46:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1B01606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1854606A6A5
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 14:46:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1854606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=HmoM6rML
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso493842f8f.1
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 06:46:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=h+/7zqZj
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a358881793so617432f8f.0
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 06:46:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1797000415; x=1797605215; darn=vger.kernel.org;
+        d=linbit.com; s=google; t=1797000416; x=1797605216; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=USMHMJyqVIti5A+CycrKJEJE3MNIryOq8tiOQe3nMJk=;
-        b=HmoM6rMLiD80ogKlVfi/H3tqLdCBZBDKgjarPsrWPREOdcc5U2MYKsFAqSRbZwdxrL
-         bDsQFnvDRh/JAip58cC331uoTNj/09ManT+wbzhxdF03XJqAftXiSwVNiDWua3ND4xGk
-         5K0YglkkYR4cdpLWmEjpRctZMffo93qUr4fbtvfjH3V6PEIh3Brj1oWX8rAIPmV1g73n
-         dwbH2ioMIvLIdwOAX83H5qRAtaSxyxCNiP56sOqz8HM2uGwVQ2xCd/StqvhMr2Ydv6zn
-         7HfenuAqTv7JN5VuKj5X6wp1ChnINLc8A4mu16VikhBnMRG1xRV0pUQvKC0WRRBTFn9c
-         5RuQ==
+        bh=OHM+/Oe1MbfDmW+Qvmugr/cnt7B5eiJrbcIBLum2vZw=;
+        b=h+/7zqZjos9hoXZxCjRGM4Cd3G/Oj+eS5HlDnvh3YtpEcWkUiw1Vz96ahTVGMcZXFK
+         ZQk2nQ6+lVY81uFA7E1sLTL8jvJPmaxm5RUmETSebS3w8kmPaDk5/xoyRgV0rIj+i0t4
+         wQX6LdDbAig46disFyr8vHhZ2fiYsKIg1ZUjbgMzrql7u3h53QzLO7SXkuoGWOyN8ESx
+         4l2WL1Petknhqgq9VXhTUI/8qf6qotfgR4sf6QXxttqFjqQf2TqoWFF5eOCRKlr8JLKT
+         8r86H+Z1HcKCfTstIqDXXsdQkeojsR6qvvYC88CAZ1SIP/gI0gg5ToRUkvhDBtyFJhtj
+         BShw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797000415; x=1797605215;
+        d=1e100.net; s=20260707; t=1797000416; x=1797605216;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=USMHMJyqVIti5A+CycrKJEJE3MNIryOq8tiOQe3nMJk=;
-        b=xvg4+3qjo+H5EmqpS59+Is4FTBsHS60X6kWl5/hARsFY6mhqTsWNI0cBH6wm/d/Tlq
-         NHaZpPz29Ff55+6JAz8ExrTlvprL6j5b9XEBWrhrbj/ZTdBovBjwXDaI3YAvjal9Xw1I
-         yFtu0RvfMRVlpdVfsKtoso8nMRxbslMWSs7erhoRKiAv2A5YBRWq299dQm82MDFt6Ye8
-         d9EX+7BA5pkayz250Gs+3CC8eBNcvFDmEOH/NiUdl2UyCKkSp0qDGmci+uOmGRZ9pMVm
-         v+cPVM0VRId373vICat0vHbb8gG5mgplOsuPZXznELYiWF1VykLgPbvi9WFp73if3JHI
-         Jk7w==
-X-Forwarded-Encrypted: i=1; AL+hErHDqrU72nbsk2wwOg/68K2M1pM1tS/fZ3oRUt7GLiZ/0ahZwi36lyx8G7P5OxdhtxSbaTa4E8Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEZFkh9qRLrBtM3uUy3P/wTg1PBm10knP3Yfrh16iON9ZaMUvc
-	htFNbcIrzv3gJrwtb4iKUEz/c13p1HF6Q7Q7UfyI5BO8rKarifTUaEv3H6byEB2mNEI=
-X-Gm-Gg: AZFdTZetygXbT2MzAbMprP0INxlehvIXeHng9icfhtCzy+i5mD5PRLnUmGBj7KBRzkU
-	M+dk/Zt4ODaYe7SMZG8hpWzTzebpsB44kkI4sIgXyAlXkiA+XQoi9k7wXEPA8eGnQo5ML4PkAu7
-	1c3z7Q3PntX1mA1qOolB79DgklglRNa80Tql+AGuqB2DHSqSBLc8hz+BZOCCfoPJTyXk7eAKH8w
-	FC5ohy4pkZF2EymP9L14KoeHbFLNBRblTOQXPCkkOk2S8nB3WJWNRv5KptSGAFO1w3bFlUSFngO
-	zUWJIRvmBJ0/r75ZJofvOVA4KZEgYp4LjGC+l/6Hh1PZvBYYa8w9fwcrsuMCfx+wxTEyn8FvhJx
-	taFmU8U/hKpIv5DYuvWPr/uzOA/Z8R3gWMzUYPFj5Ldrg7zoL4ujlNzmzr4EIrn4C85hqmYNk9s
-	PblaKf1jpw7R+ebbOhWsWjAYqx6InDRJ1GwHfc56KXWooBu7wMuEWHUuK+4ioOkv2xPPyxUGH4u
-	b6cX3FPHpYi1L7wl5ZBP6UaCvt1lpgP94BxoeUJAG4x15kQP1n+Cd6cxPL28yMbnpZeSeXu0kMv
-	YrS1VX9gJY12VhvyDfM/2aayty3hxB3R74MYewvlahv8fvg3VgDdfKIm35ulHa+Nihoz3N3pbfQ
-	emyXNAheNGBZ90DMe6NXznNoZFPF28fLXEA==
-X-Received: by 2002:a05:6000:24c7:b0:4a8:12d3:c0b2 with SMTP id ffacd0b85a97d-4e33ea6bff1mr5254136f8f.23.1797000415210;
-        Fri, 11 Dec 2026 06:46:55 -0800 (PST)
+        bh=OHM+/Oe1MbfDmW+Qvmugr/cnt7B5eiJrbcIBLum2vZw=;
+        b=Ziz5WHVpfHwCsug+0bJcDEZiU0Sm1CVEnf2KvhvEIgT4K9eXZmz22zIBuhaDKvnVfl
+         5sOQv34yj3ae1/LAbUArMs0vXZBy+RbMx0afd7qU57WI2zuVd6686lCOGV6ehLOwMi1X
+         AnMC5q37b6BJ4ndB9kCmJoAb8tc0L4vwdE4Mj7VEvlsMIuuyRc/WQ7cnI7NDCS1T+91b
+         42i82nDDwGUlaNXy7oSg/EUZb/iLm7+6blJ/xpPFmqpv6bFTDBuL7iXJGPK5FkOryYKL
+         /fItt70lXw19o1fjUUXdhrGD4b62jxOPi2LZOWRfbgHJh/JnKiajSCt8uBcEWwbd/D9S
+         YMYw==
+X-Forwarded-Encrypted: i=1; AL+hErGaZVsq6krmEf66gSLS4qyB9qN6oitkXyM2GDhBG4zPraP/LP9CgE0rzGcRxvWkllkqkLhiPts=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHlYzLTbJDCQ+qUKOBfmyebD/0AFZnbldb032zSzgbhNrT92BIt
+	Ebp9OifMlMfC7IaQwYwuJkJQqebJlYTUn93Sj6RiKmWUdZKNK2e7RfDHN/lep6l6fIc=
+X-Gm-Gg: AZFdTZcv8DJOJn+MmfhqA9FUGdjSpEpy/gsTApSNqSfmUJTGMEowm0ztEe8nO2Ndv3Y
+	e9wyridbql9qlptLmNzYjs25gFahwdQzUxorKePrqAXxZkbYpd9jthOdskmjhVxSeJYJ2Rp77qV
+	IPKPuDAV7JEiAbaffwn3c7HhsLMJPnKZuFk/BYSOybcRDiDKcLOzsKukZL/Bu6RyJwtVGsyr6HV
+	kuEYDCPdDVlJaPXvaVFuBlRR8llkCm6/fToHVxTuo5b5QomfQ3AOHZSbA6IsVH+ErRgnelkikVR
+	ljlKMSCMDw6TQNUaG5u7mZ9SEHZMMZLxgIx9GzY5RaV658KWfqneprgEh5b6i2tMSTDtBkkPc1B
+	Mv1lLUtvhSekt4qO3+AEh/fK/2SLY7HKMHeAGBeDXqA2OnlMMhWgAluAHHauRBeP/oLNMJBZl1O
+	Ki/a6CFsefIB68uQ+CgY20xlCFg4PyESAJma1z2ZOeQJMD52DWdIU+bo8HUrwyvmJl1YfAZo9+j
+	cEog3iupOB1jkibs7xjHN9hoxEwlIqm5dgMr5R4wDFbJYgIW0DqEiSWqWfvwfxR8f99uKN8uUcR
+	Ei+JrPIq7R23Yze/K0tLWyAiK6L/vwbziED4qT/+YUX0p8XUessTkwhvhpDIt4XO4afW58thEKd
+	dHIRsOgjLgGTT
+X-Received: by 2002:a05:6000:2505:b0:4a6:7781:b064 with SMTP id ffacd0b85a97d-4e33ef3d94emr5110363f8f.31.1797000416274;
+        Fri, 11 Dec 2026 06:46:56 -0800 (PST)
 Received: from localhost.localdomain (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3450sm6391811f8f.12.2026.12.11.06.46.53
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3450sm6391811f8f.12.2026.12.11.06.46.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:46:54 -0800 (PST)
+        Fri, 11 Dec 2026 06:46:55 -0800 (PST)
 From: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-Date: Fri, 11 Dec 2026 15:46:52 +0100
-Subject: [PATCH 2/5] drbd: reject an out-of-range offset when decoding a
- compressed bitmap
+Date: Fri, 11 Dec 2026 15:46:53 +0100
+Subject: [PATCH 3/5] drbd: shut down remaining device timers on teardown
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261211-b4-drbd-7-5-1-v1-2-653c98cc796f@linbit.com>
+Message-Id: <20261211-b4-drbd-7-5-1-v1-3-653c98cc796f@linbit.com>
 References: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
 In-Reply-To: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
 To: Philipp Reisner <philipp.reisner@linbit.com>, 
@@ -103,69 +102,93 @@ To: Philipp Reisner <philipp.reisner@linbit.com>,
  =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
  Jens Axboe <axboe@kernel.dk>
 Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Yehyeong Lee <yhlee@isslab.korea.ac.kr>, 
+ linux-kernel@vger.kernel.org, Bin Luo <luob87709@gmail.com>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.14.3
 
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+From: Bin Luo <luob87709@gmail.com>
 
-recv_bm_rle_bits() decodes a run-length-encoded bitmap from the peer and
-accumulates the bit position s across the runs.  The bound was only
-applied where bits are actually set: a clear run advanced s with no check
-at all, so a peer could leave c->bit_offset past the end of the bitmap
-once the bitstream ran out mid-sequence.  receive_bitmap() then carries
-that offset into the next packet, where the plain-bitmap path computes
-c->bm_words - c->word_offset, underflows it, and hands the result to
-drbd_bm_merge_lel(), which only WARN_ON()s an out-of-range word offset
-before reaching bm_word_to_page_idx() and its BUG_ON().
+drbd_init_set_defaults() initializes four timers on struct drbd_device:
+resync_timer, md_sync_timer, start_resync_timer, and request_timer.
+However, drbd_destroy_device() only calls timer_shutdown_sync() on
+request_timer and start_resync_timer, leaving resync_timer and
+md_sync_timer unhandled:
 
-Check each run against the remaining bitmap before advancing s.  A single
-VLI code decodes to a run length of up to about 2^56, so checking after
-the loop would leave s free to move far out of range (and in principle to
-wrap) in the middle of the sequence; bounding every run instead keeps
-s <= c->bm_bits as an invariant, which also means c->bm_bits - s cannot
-underflow.  The set-run bound becomes redundant once that holds --
-e >= c->bm_bits is exactly rl > c->bm_bits - s -- so drop it rather than
-leave a check that can no longer fire.
+1. resync_timer is armed for SLEEP_TIME (HZ / 10) in make_resync_request()
+   and make_ov_request() (and for jiffies in after_state_ch() and
+   drbd_start_resync()), and is only deleted in drbd_disconnected().
+   Because adm_del_minor() allows deleting a diskless secondary minor
+   while the connection is still active, resync_timer can still be
+   pending or running when the device is torn down.
+
+   Worse, resync_timer_fn() queues the embedded &device->resync_work
+   directly onto connection->sender_work without holding device->kref.
+   Even if resync_timer were shut down only in drbd_destroy_device(),
+   the timer could fire after adm_del_minor()'s drbd_flush_workqueue()
+   and before drbd_destroy_device(), leaving &device->resync_work
+   linked on connection->sender_work after kfree(device).
+
+2. md_sync_timer is armed for 5 * HZ in drbd_md_mark_dirty(), and
+   drbd_md_sync() / drbd_determine_dev_size() only call non-synchronous
+   timer_delete(&device->md_sync_timer), so it can also remain active
+   or running when drbd_destroy_device() frees the device.
+
+Shut down all four device timers in adm_del_minor() before flushing
+connection->sender_work (once the device is committed to deletion), and
+also shut down resync_timer and md_sync_timer in drbd_destroy_device()
+to cover direct destruction paths such as module cleanup.
+
+Tested in QEMU KVM with KASAN, LOCKDEP, and DEBUG_OBJECTS_TIMERS
+enabled using a loopback DRBD pair (two loop-backed resources connected
+over 127.0.0.1): 5 cycles of Primary/Secondary replicated I/O data
+verification + Online Verify + DRBD_ADM_DOWN, and 15 cycles of live
+DRBD_ADM_DETACH + DRBD_ADM_DEL_MINOR while connected during active
+VerifyS / SyncTarget transitions, all completing with zero KASAN,
+ODEBUG, or Lockdep warnings.
 
 Fixes: b411b3637fa7 ("The DRBD driver")
 Cc: stable@vger.kernel.org
-Suggested-by: Philipp Reisner <philipp.reisner@linbit.com>
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Reviewed-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 Signed-off-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
 ---
- drivers/block/drbd/drbd_receiver.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ drivers/block/drbd/drbd_main.c |  2 ++
+ drivers/block/drbd/drbd_nl.c   | 10 ++++++++++
+ 2 files changed, 12 insertions(+)
 
-diff --git a/drivers/block/drbd/drbd_receiver.c b/drivers/block/drbd/drbd_receiver.c
-index 37ede990e714..c6185f563dde 100644
---- a/drivers/block/drbd/drbd_receiver.c
-+++ b/drivers/block/drbd/drbd_receiver.c
-@@ -4538,12 +4538,19 @@ recv_bm_rle_bits(struct drbd_peer_device *peer_device,
- 		if (bits <= 0)
- 			return -EIO;
+diff --git a/drivers/block/drbd/drbd_main.c b/drivers/block/drbd/drbd_main.c
+index fd83fc492a79..38026d38aa38 100644
+--- a/drivers/block/drbd/drbd_main.c
++++ b/drivers/block/drbd/drbd_main.c
+@@ -2155,6 +2155,8 @@ void drbd_destroy_device(struct kref *kref)
+ 
+ 	timer_shutdown_sync(&device->request_timer);
+ 	timer_shutdown_sync(&device->start_resync_timer);
++	timer_shutdown_sync(&device->resync_timer);
++	timer_shutdown_sync(&device->md_sync_timer);
+ 
+ 	/* paranoia asserts */
+ 	D_ASSERT(device, device->open_cnt == 0);
+diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
+index 5c8a3ab326d7..c0eae7e913d4 100644
+--- a/drivers/block/drbd/drbd_nl.c
++++ b/drivers/block/drbd/drbd_nl.c
+@@ -4483,6 +4483,16 @@ static enum drbd_ret_code adm_del_minor(struct drbd_device *device)
+ 		_drbd_request_state(device, NS(conn, C_WF_REPORT_PARAMS),
+ 				    CS_VERBOSE + CS_WAIT_COMPLETE);
  
 +		/*
-+		 * A single run can be up to about 2^56, so check it before
-+		 * advancing s: that keeps s <= c->bm_bits throughout and
-+		 * leaves no way for s to wrap in the middle of the loop.
++		 * Stop all device timers before flushing sender_work so a
++		 * firing timer (notably resync_timer) cannot queue device
++		 * work onto connection->sender_work after the flush.
 +		 */
-+		if (rl > c->bm_bits - s) {
-+			drbd_err(peer_device, "bitmap overflow (s:%lu rl:%llu) while decoding bm RLE packet\n",
-+				 s, (unsigned long long)rl);
-+			return -EIO;
-+		}
++		timer_shutdown_sync(&device->request_timer);
++		timer_shutdown_sync(&device->start_resync_timer);
++		timer_shutdown_sync(&device->resync_timer);
++		timer_shutdown_sync(&device->md_sync_timer);
 +
- 		if (toggle) {
- 			e = s + rl -1;
--			if (e >= c->bm_bits) {
--				drbd_err(peer_device, "bitmap overflow (e:%lu) while decoding bm RLE packet\n", e);
--				return -EIO;
--			}
- 			_drbd_bm_set_bits(peer_device->device, s, e);
- 		}
- 
+ 		/* If the state engine hasn't stopped the sender thread yet, we
+ 		 * need to flush the sender work queue before generating the
+ 		 * DESTROY events here. */
 
 -- 
 2.56.0
