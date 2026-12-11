@@ -1,95 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796980584;
-	b=HibHsXvRAPJqLSXx2TX6/4IO1mMfyneHyyq3MUvQG6qOFP4cp1lWXrp81nN7M3f9lH+S
-	 JvrnBkzLbuHaYDGWIzCl1LmdJbCXiayTa0B+rvFdunyUL+LYOat2DIjDlIMdZg6/QUIJD
-	 myHNwwlvMiULrph99jENEbpjEuwRz8ykJwXQoRHjAwX3RA8ZqyG8TAsKXYtyGiAnqWZYZ
-	 ogkML9pObarh3E3pEjKJ57Jpf9GMDlczIkwLMncDVEM5OEw2xmyozYh1V5rYl2HmnzFNk
-	 Dn4XvALRwZDRrWkJE1zxzRwYP0UjfBdT7Ooh9kQ2I5YsWPYPIZTuleo/UCcuG9xbXPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980584;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=09mzLME2LKdq68DrPMq44/4TAf/XN8hZDXIMLoaOrFg=;
-	b=VahXdlwt0e79ILZhne6csiGwPsWv0xVFJ73Em035N+/RdAgd5pnvpA95MpRp8tsn5HRu
-	 BaFo44hN0TQNRxOCJazCO7HIhcp2Sn6xlpA6U4lHWHk13mLkrmpjJlhkp/bUMlLLbnnWz
-	 Mg4UU/lvaVnGifvbAycKirL89CxPX73vv/CV9sFVGlEAE3I1zOwi4zxa/fd7Qco87NXgV
-	 cFZmv5ueXcRJDZLvq2xGshxK8o9WLrMXgCSgq6imK7Mor0SFhuHwCVv4hKi9VFwe/SeDH
-	 LU8Nx2rPjK5H6uZM0B70nE5Jtvg753aBNAprzX8ao2jFSyz+JnDXhC8GLmVOXsB7BUg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=eQe3Dgei;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796980637;
+	b=du2Y2rZU5EjHKf6bnogGNysYF873k667mvhrIBcaUbVSELX52BGwomIE+rf2/GsnOq9o
+	 HhZp/Ndzp4U2mxyv/H5LuXdXv7rL/xv6H1O7Y0hN0kETajU9DfR/EXr2mTx01P6SjJ9Ab
+	 rzIXynLV/qDHHfLQjvv6eUD0KngBhG8IHtTCzneFZFipaWl6HlKE1Z346ZOKDW6ae0Rb1
+	 4r9/yVWGn45jGN0ZfG6eRN/H8raUYJ1YSq7+mHG65YgA7VLDNT/gcRfOhqCC6rTr/HHFO
+	 BWi3mYbOsecdhJJl10k0Q71oX0l2ATifWCtuVmcZ8ql/0/+2AlChY5sm9h9S6ddM1rQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980637;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GtHrdlQbxoq2UaTYXTDNsEnIP/22KyDU28DAQKOY/us=;
+	b=ywQtcpL5/n/cqrc/X5UG/Em/bxsefDLpNVU8muVKfJKkr9iLEZKcSEbRs3k8netQEaYQ
+	 yj4mEZdA0AaoM1Bxr5otbxe1qhxktBe7TwKz9cN1mM15Y+QYe1KO3XtKYl3gked4Z02HB
+	 O99LCnQeYmyT2Blm9amNRiOMpfQ7kIY7hWW8rng+IhPk1fd/hgA2iJkeqavefWc2akRM/
+	 4Ezh+749fhnAUVs8MVF38UJBUNA2nl1vR4S1/N4rhXkKgtrhnzCnsXIGdNldQHcybcWHG
+	 USMSo9kDLLoX9vm3hfyFc6VlBcwzFxq+4uUjmQHnPdHbx681nxAo8q1qIxh8HdGjQDw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=En6H8T5i;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34276606A31A;
-	Fri, 11 Dec 2026 09:16:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34276606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E010606A31A
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:17:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=eQe3Dgei
-Received: from [IPv6:::1] (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: lst@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 5282A202AD3;
-	Fri, 11 Dec 2026 10:16:20 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796980580;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=09mzLME2LKdq68DrPMq44/4TAf/XN8hZDXIMLoaOrFg=;
-	b=eQe3DgeiKa21je27OqSKkYcC+i7zZa6bHMQdsTOL7DsUIJ7t3XP/i310rhQepvwGHCX6Vh
-	2Xhy3Bi0WguK4cQn7ySLy4951vT2ceR47pCLj3bF/dDYzQftNBlaasKuoEo+MOBWxNAXWp
-	bk05GpbaXwbKmnkd+VBOhAoMyckY0IqLHULZI8T8D2Kt+eQZVPqlkWsgEeUJX85qBhDjPS
-	N1SZXyVOQ2EpEVZKH1Mn3J8HMCz8bjKW6oPUiK2R9q7zKcbdiM0bY3Z7YDKtDoCc9UH6ug
-	2kjJieu6Gp+cnb7/THGmEmRUVe5s+0VezvhgS1sPBFTftXYuVsccTum9a9aAVQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796980580;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=09mzLME2LKdq68DrPMq44/4TAf/XN8hZDXIMLoaOrFg=;
-	b=E74kS2UfZJ7+roD6QIvVCKZarT3PV+4VaOfCJxhpTuNy0nlh73GlF1FbU7CvshKowqvRYk
-	VAqLWSPi3INlCfL6IwlZG75yDeefjBzI986lRdkzwuQDele2yfiEHqdcD5e6gxVcu2J/ko
-	DRqEXKdzn6v/gwyKd3v2Vp8MV+v0qX59uoT+vwov9t2Zym0biYnTzfxtj+kN1BFFOvT19h
-	i0a4VjFlpK+iHacR6oSExDwtMamCAhV9WLaWXy3Mg7oUb7cA6xmv3whzKHpYTf09OApHIR
-	a0mH9cyR91ld/wsiO407/k3kWDryfH0YijTv4Qwy0EdJXAWPqowM8LEf2tJTCg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=lst@pengutronix.de smtp.mailfrom=l.stach@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796980580; a=rsa-sha256;
-	cv=none;
-	b=DzRMfRQPo3oJa1hGVgz6pci/zSn9GLj/tFGTaBzKbgVHNTGXXIsCwL0A+c9zU3CmeJ+tEq
-	h1B7G5IZuT5r/MuwFMTGaesV1ftDJi2fsZ2Mq3IaJ3WqFRmiUi2GHWQ19iwihEf9VTmbxN
-	KikWiQFfxggnvOEbtfRJ1km6xOMmlysAVNN28e8XpTuVO2qDOfueHZrXjY6oEzssXcVl30
-	bSbQd4CztJm1VoPpgvmz3uDhZ76RXvi6aMYy6mg17AQT7W/g46ne+pR8LTU9xAecCUmx8T
-	XYNNCd9Cd3+JWRFhqlMZODV1+lqZ2keMAPM95p07MuIv1mxX2sX0sADr5bmyoQ==
-Message-ID: <33cecbe10f52b5af38e2cf965b75e65ce51b69fb.camel@pengutronix.de>
-Subject: Re: [PATCH 1/7] drm/etnaviv: Don't set up a GPU on resume that is
- not initialized
-From: Lucas Stach <l.stach@pengutronix.de>
-To: Christian Gmeiner <christian.gmeiner@gmail.com>, Russell King	
- <linux+etnaviv@armlinux.org.uk>, David Airlie <airlied@gmail.com>, Simona
- Vetter <simona@ffwll.ch>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard	 <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>
-Cc: kernel-dev@igalia.com, etnaviv@lists.freedesktop.org, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Christian
- Gmeiner	 <cgmeiner@igalia.com>, stable@vger.kernel.org
-Date: Fri, 11 Dec 2026 10:16:20 +0100
-In-Reply-To: <20261120-etnaviv-gpu-freq-trace-v1-1-445fc6eacddf@igalia.com>
-References: <20261120-etnaviv-gpu-freq-trace-v1-0-445fc6eacddf@igalia.com>
-	 <20261120-etnaviv-gpu-freq-trace-v1-1-445fc6eacddf@igalia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=En6H8T5i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86E4D1F0092B;
+	Fri, 11 Dec 2026 09:17:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796980637;
+	bh=GtHrdlQbxoq2UaTYXTDNsEnIP/22KyDU28DAQKOY/us=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=En6H8T5iXyM0eDcdQWAKc4raJ+v3YiEQzQqJAjWQrD2qKvQ4VKg6h3TYuKk/GJJ5m
+	 XdBS04ycuFygKzEIsXLv9925F0tZpJbdo7VQUM+6+J7Q7gleDOLcVe0dw5ckMnKMa/
+	 Y7G8RtK2iGIIX3tcd/CePx50Du3zS3zPN0hxoCyY=
+Date: Fri, 11 Dec 2026 10:17:13 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Simon Gomez Arango <simongomezarango123@gmail.com>
+Cc: stable@vger.kernel.org
+Subject: Re: [PATCH] Bluetooth: btusb: Set
+ HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN for Intel 3168
+Message-ID: <2026121107-quirk-trivial-ee87@gregkh>
+References: <20261210164240.10897-1-simongomezarango123@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,82 +53,113 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210164240.10897-1-simongomezarango123@gmail.com>
 
-Am Freitag, dem 20.11.2026 um 11:40 +0100 schrieb Christian Gmeiner:
-> From: Christian Gmeiner <cgmeiner@igalia.com>
->=20
-> etnaviv_gpu_init(..) can fail, for example for a VG core with FE2.0,
-> which is ignored on purpose. The device stays bound and is runtime
-> suspended and resumed later.
->=20
-> etnaviv_gpu_rpm_suspend(..) sets the state to identified without
-> looking at the old state. So the next resume programs the clock and
-> runs etnaviv_gpu_hw_init(..) on a GPU that is not initialized. An
-> unbound GPU keeps the identified state as well, so the next bind sets
-> it up before it is reset.
->=20
-> Go back to the unknown state when etnaviv_gpu_init(..) fails and in
-> etnaviv_gpu_unbind(..), and keep it in etnaviv_gpu_rpm_suspend(..).
->=20
-> Seen on an i.MX6Q with its ignored GC355, and with its GC320 on every
-> bind after the first.
->=20
-> Fixes: 647d817d8071 ("drm/etnaviv: better track GPU state")
-> Cc: stable@vger.kernel.org # 6.6+
-> Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
+On Thu, Dec 10, 2026 at 11:42:40AM -0500, Simon Gomez Arango wrote:
+> The Intel Wireless-AC 3168 (8087:0aa7, Legacy ROM 2.x revision 5.0
+> build 25 week 20 2015) advertises HCI_Enhanced_Setup_Synchronous_Connection
+> in its supported commands, but rejects every invocation with "Invalid HCI
+> Command Parameters" (0x12). This happens for both CVSD and transparent
+> (mSBC) air modes, so no SCO/eSCO link can be established and HSP/HFP
+> headset microphones are unusable. Userspace (PipeWire) sees EINVAL on
+> the SCO socket:
+> 
+>   < HCI Command: Enhanced Setup Synch.. (0x01|0x003d) plen 59
+>           Handle: 256
+>           Transmit bandwidth: 8000
+>           Receive bandwidth: 8000
+>           Transmit Coding Format:
+>             Codec: CVSD (0x02)
+>           ...
+>           Input Data Path: HCI
+>           Output Data Path: HCI
+>           Input Transport Unit Size: 0
+>           Output Transport Unit Size: 0
+>           Max latency: 10
+>           Packet type: 0x0380
+>           Retransmission effort: Optimize for power consumption (0x01)
+>   > HCI Event: Command Status (0x0f) plen 4
+>         Enhanced Setup Synchronous Connection (0x01|0x003d) ncmd 1
+>           Status: Invalid HCI Command Parameters (0x12)
+> 
+> The same failure occurs with the transparent coding format used for
+> mSBC. The transport unit sizes are already 0 here, so commit
+> 3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for
+> HCI data path") does not help this controller.
+> 
+> The same headset works with this adapter on Windows, and with the legacy
+> HCI_Setup_Synchronous_Connection command on Linux. Set
+> HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN for this device, as is already
+> done for QCA and MediaTek controllers, so the core falls back to the
+> legacy command.
+> 
+> Tested on 6.18.67 with a Soundcore Life Q30 headset: with the quirk
+> set, both the CVSD and mSBC HFP profiles establish SCO and capture audio
+> from the headset microphone.
+> 
+> The failure was diagnosed (btmon trace above) and this patch drafted with
+> the help of an AI coding assistant (Claude, claude-opus-5-5). I reviewed
+> the change and tested the result on my hardware.
+> 
+> Fixes: b2af264ad3af ("Bluetooth: Add support for HCI_Enhanced_Setup_Synchronous_Connection command")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Simon Gomez Arango <simongomezarango123@gmail.com>
 > ---
->  drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 8 +++++++-
+> 
+> Notes:
+>     Testing note: the identical quirk was tested as an out-of-tree btusb build on
+>     6.18.67 (Arch linux-lts), where it fixes SCO for both CVSD and mSBC. This
+>     exact patch against bluetooth-next has not been build-tested locally; it
+>     only touches the Intel quirks table and probe flags in btusb_main.c.
+> 
+>  drivers/bluetooth/btusb_main.c | 8 +++++++-
 >  1 file changed, 7 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etna=
-viv/etnaviv_gpu.c
-> index 6a4aab75ebba..2a15ae6135f5 100644
-> --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> @@ -951,6 +951,8 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
->  	return 0;
-> =20
->  fail:
-> +	/* the GPU is not used, a resume must not set it up */
-
-I don't really like the resume part of the comment. That's the issue
-you are fixing here, but the GPU state is supposed to be a global
-thing. Maybe just say the driver should treat the GPU as in unknown
-state if the init failed?
-
-> +	gpu->state =3D ETNA_GPU_STATE_UNKNOWN;
->  	pm_runtime_mark_last_busy(gpu->dev);
->  pm_put:
->  	pm_runtime_put_autosuspend(gpu->dev);
-> @@ -1874,6 +1876,9 @@ static void etnaviv_gpu_unbind(struct device *dev, =
-struct device *master,
->  		etnaviv_gpu_clk_disable(gpu);
->  	}
-> =20
-> +	/* the GPU is not initialized any more, a resume must not set it up */
-> +	gpu->state =3D ETNA_GPU_STATE_UNKNOWN;
+> 
+> diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+> index c18844e..1747ee3 100644
+> --- a/drivers/bluetooth/btusb_main.c
+> +++ b/drivers/bluetooth/btusb_main.c
+> @@ -70,6 +70,7 @@ static struct usb_driver btusb_driver;
+>  #define BTUSB_INTEL_NO_WBS_SUPPORT	BIT(26)
+>  #define BTUSB_ACTIONS_SEMI		BIT(27)
+>  #define BTUSB_BARROT			BIT(28)
+> +#define BTUSB_INTEL_BROKEN_ENH_SCO	BIT(29)
+>  #define BTUSB_QUALCOMM			BIT(30)
+>  
+>  static const struct usb_device_id btusb_table[] = {
+> @@ -530,7 +531,8 @@ static const struct usb_device_id quirks_table[] = {
+>  						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED },
+>  	{ USB_DEVICE(0x8087, 0x0a2b), .driver_info = BTUSB_INTEL_COMBINED },
+>  	{ USB_DEVICE(0x8087, 0x0aa7), .driver_info = BTUSB_INTEL_COMBINED |
+> -						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED },
+> +						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED |
+> +						     BTUSB_INTEL_BROKEN_ENH_SCO },
+>  	{ USB_DEVICE(0x8087, 0x0aaa), .driver_info = BTUSB_INTEL_COMBINED },
+>  
+>  	/* Other Intel Bluetooth devices */
+> @@ -4628,6 +4630,10 @@ static int btusb_probe(struct usb_interface *intf,
+>  
+>  		if (id->driver_info & BTUSB_INTEL_BROKEN_SHUTDOWN_LED)
+>  			btintel_set_flag(hdev, INTEL_BROKEN_SHUTDOWN_LED);
 > +
->  	if (gpu->mmu_context)
->  		etnaviv_iommu_context_put(gpu->mmu_context);
-> =20
-> @@ -2019,7 +2024,8 @@ static int etnaviv_gpu_rpm_suspend(struct device *d=
-ev)
-> =20
->  	etnaviv_gpu_hw_suspend(gpu);
-> =20
-> -	gpu->state =3D ETNA_GPU_STATE_IDENTIFIED;
-> +	if (gpu->state !=3D ETNA_GPU_STATE_UNKNOWN)
+> +		if (id->driver_info & BTUSB_INTEL_BROKEN_ENH_SCO)
+> +			hci_set_quirk(hdev,
+> +				      HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN);
+>  	}
+>  
+>  	if (id->driver_info & BTUSB_MARVELL)
+> -- 
+> 2.56.1
+> 
+> 
 
-The GPU states are ordered, so I think it would be clearer to write
-this as
+<formletter>
 
-if (gpu->state > ETNA_GPU_STATE_IDENTIFIED)
-> +		gpu->state =3D ETNA_GPU_STATE_IDENTIFIED;
-> =20
-IMHO this better tells that the suspend drops the GPU down into
-identified state, when it was in a higher operation state before.
+This is not the correct way to submit patches for inclusion in the
+stable kernel tree.  Please read:
+    https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html
+for how to do this properly.
 
-Regards,
-Lucas
->  	return etnaviv_gpu_clk_disable(gpu);
->  }
+</formletter>
