@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032428;
-	b=ou/Orj7ffGfT1XG0Ryn6rg16hEdNHfGag4dJ2ekcOERpo1h280vluFUSNo3RQKwRFOVq
-	 u5n7YJOBKfAOIvDq0OXU2jrmENqO9FYKbFEPPVPh3BUc//ebpUOfqN+E9ShrhgJkLRiHE
-	 Wvv2oSAGECGC16JbOwxcw3vyuf1saBKLtWZYJmnsukAJH5Y9FBad4OV0BPi6g0AnAywZt
-	 600v0pPjgWOfcAEyi4uJcB3QoC7bRooqEcZEs8vrrL8j80kLx4JEZVqGRKiGsjTvh6jPY
-	 PIsJNv+n/aVG/XbMCNjDnbj7iUvJdmLQl/x6E973UmcMxAFkp+xkE7VoSe9ljgl3qIw==
+	t=1797032485;
+	b=moCEx1N1MH2linIfoC0Ci0KePIvmFHiJ7x6qPWCo8Nou/D5tszl0TcRWpsmiezH1fkJm
+	 qaj8OQXS9l2UF1QZ3A5kM3wv/GejEHNwU0sPhMMfh/vyq+oM5p9JuIAq3iqJMqWk/aZWq
+	 sEHLJZHZtt7ENEjDpJb7HnKR02XW2B3m+PJC5NwGvU/SgrWKY/t9rUqQSRG7zS/U4QL28
+	 rTP9gICWs/QCZKCR9HRa7X1Rwa/jjMRww5mdZyQJ9Kv80EOHhMQLBVtgcHUDtPPZpa21u
+	 XEkD3/Xp8SNV4KJ27BfmyFq1pnGm7rv1L7MYgVxo/AhbExDI32huAoAxJ8zxXYVX1DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032485;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qV5nxrnl6W9y8FFSCv8yQzSJX/lx3beRjSZ/zgFbdqY=;
-	b=y1OfCkXsMwCnOIKmhpjGBciaFDtnVYRrTnAtyXwJIi+KUsCF2UQ8547WZFuMIToOsVi4
-	 hdyXkGkgL9jdwmMHlNwRwjlDnMqGR0UY2VBM4xMkwMGxtYc6DlYKI7WRIC8w9gOPMdv0m
-	 JKH6n6lKoBdnmM5oATJBsz5G0JXHFQ0Rf9MLULbykMtlveYXBFQaGHF1eoU7MO8SM7rT6
-	 EyABoHKzdQ8Wvs/qapxHriy3wJsGrnh97lg+vncWBn0QRZ1fnswVPZcgtL/dUAW3Ss2ev
-	 9JfJ9C7yhdwQoknAAa9Zd21rgkaktV9rnCL1UZyy+AfQYgxYPCsgkFl3a6S3N8LbsnA==
+	bh=k6e0DfFiX/j0vzJK+VJDj+FwQ0nnVOkczvEDZkQ5wKY=;
+	b=UtQqd0n6bWeJ0ckXNME8TPJI0z1rK47LcgoDc77sfjF2pX5GL4iKxAPleNKXY1yABu5w
+	 M7vrEuNCKfSXURuGx8Kc9/iJXzilSVjVcIHMK/gAxT9ZNX90VpUX4O8XP4BOk3FYRVBJV
+	 FC/iUEwNSClnvif+SXbwS1ehGgSQyy1AdRG8Q61eUfxUeRD2wN5iglWQPX5crx8IP+Nki
+	 YuvP3dyxe6hPfGkvwd1hmF4tJqy6PIBUDXgkwiPirsYRTrXhYxC9xqR4VHdGaEEoeknv4
+	 MdBdiRAlE0UD+Nxikvn9BzC2Cu7AFp+BgPYj3m19fI3X3vY7gl/3r9+5115X6r6AJ7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XGHiFFTK;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IohQfE+K;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7551C606A31A;
-	Fri, 11 Dec 2026 23:40:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7551C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA339606A31A;
+	Fri, 11 Dec 2026 23:41:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA339606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XGHiFFTK
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IohQfE+K
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797032427; x=1828568427;
+  t=1797032485; x=1828568485;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=qV5nxrnl6W9y8FFSCv8yQzSJX/lx3beRjSZ/zgFbdqY=;
-  b=XGHiFFTKLGMKSqMwTGd/fbvJgv01JHCbCo5yFp1xp69R+jXL975Wznh8
-   bJPPp9QDIlbmeouEW9CUo8xAAZfxZmVcDZvN1l1Kpu6NbUJ2Qy1NfLH8T
-   405MRnl4K8DOsJlT4gCuhDUAjQ4S66qVQ78MZ1HMPb5qzn0sBgOphL9c1
-   Njx7ThMqnzfgMKBBmrfYBAbDXvZdUVepRXRPyXm9ttRvi0NG5H4V0hdSD
-   pHv+55FpM3ReJ3DdmwsHrApaokMafJIeo6s+6FU6UVUWNqimXAgn1ScMB
-   ln/YtUuAm8V/Biw3sMNiXz4jN+a3m80FmC3BEo4NrEcEmLREvidjqrjEc
-   Q==;
-X-CSE-ConnectionGUID: BI9DIhoJTYS9jf1Rs3a9RQ==
-X-CSE-MsgGUID: eHNg/zzJTMKsJYv22Qx4Vg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5971496"
+  bh=k6e0DfFiX/j0vzJK+VJDj+FwQ0nnVOkczvEDZkQ5wKY=;
+  b=IohQfE+KSLANM3O+Tp3YYVoVOvSH1RyqbUa+G6b+CQyJlUQiblfBmWyW
+   8DQ8iw+dz/fNr1P8p0pFsYUfZMH8gVX3wKXcoNDZUQKPThmCL5p87tTRB
+   hGuuYKAZ19hFrq9qAwxOVJN5FstQCxZu+rI/BMpm9kaMhaQa0clDtRErd
+   V5j8vS1bj5Q2AHGXyGgpeuNfNyknBgSI2lzfcxVGFbv15DF/i9FEL8jvO
+   QCu1CIq3c+IXBv32m6uEnXO0bV0XJ0MtfnoY2flDP5fpOoVbclazVrpS+
+   lJJw/RTFoQ4L6ccLym55OFOXbfbahH0QLd1p4EbbSc7DjqJ+cZL8+FneT
+   A==;
+X-CSE-ConnectionGUID: hxgIOeq6Qy+w6unJ7YBiWA==
+X-CSE-MsgGUID: xSntRvDtQQCvPKRBLBR5zQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6042774"
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="5971496"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:40:27 -0800
-X-CSE-ConnectionGUID: kirGuQ8YQ7OC/wXixKzERw==
-X-CSE-MsgGUID: rwUotV1ZS/usLTf8ehDHBg==
+   d="scan'208";a="6042774"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:41:24 -0800
+X-CSE-ConnectionGUID: ErSvBIH0RyGoysHYz5rAmw==
+X-CSE-MsgGUID: mKtQjT1VSy+sHm3E0if7jQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="7508571"
+   d="scan'208";a="17706067"
 Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.121]) ([10.125.109.121])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:40:26 -0800
-Message-ID: <63ca81e3-48af-459e-a51a-197331c22a23@intel.com>
-Date: Fri, 11 Dec 2026 16:40:25 -0700
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:41:22 -0800
+Message-ID: <885ae879-2539-4f8b-8ab1-da0f3d1a4fa5@intel.com>
+Date: Fri, 11 Dec 2026 16:41:21 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,148 +73,105 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 08/10] dmaengine: idxd: read the event log size under
- its lock in the setup
+Subject: Re: [PATCH v3 09/10] dmaengine: idxd: free the queue interrupt when
+ the percpu_ref setup fails
 To: Daniel Byrne <daniel1.byrne@intel.com>, Vinod Koul <vkoul@kernel.org>,
  dmaengine@vger.kernel.org
 Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
  Frank Li <Frank.Li@kernel.org>, Fenghua Yu <fenghuay@nvidia.com>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Frank Li <Frank.Li@nxp.com>
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
 References: <20261211152113.597556-1-daniel1.byrne@intel.com>
- <20261211152113.597556-9-daniel1.byrne@intel.com>
+ <20261211152113.597556-10-daniel1.byrne@intel.com>
 From: Dave Jiang <dave.jiang@intel.com>
 Content-Language: en-US
-In-Reply-To: <20261211152113.597556-9-daniel1.byrne@intel.com>
+In-Reply-To: <20261211152113.597556-10-daniel1.byrne@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
 On 12/11/26 8:21 AM, Daniel Byrne wrote:
-> idxd_device_evl_setup() allocates the event log and its bitmap by
-> evl_size(), which it reads before it takes the event log lock, and then
-> gives the device evl->size, read again under the lock. event_log_size
-> can be written until the device is enabled, which comes after the
-> setup, and the store takes no lock. A write between the two reads gives
-> the device a log larger than the memory behind it, which it writes past
-> once it has logged more entries than the old size holds. A write after
-> the setup changes the size by which the log is walked.
+> When idxd_wq_init_percpu_ref() fails, idxd_drv_enable_wq() unwinds
+> through idxd_wq_free_resources() and then idxd_wq_free_irq(). Since
+> commit d9cfb5193a04 ("dmaengine: idxd: Fix memory leak when a wq is
+> reset") the first clears the queue's type, and the second returns at
+> once for a queue whose type is not kernel. The interrupt stays
+> requested with the queue's interrupt entry as its cookie, and on a
+> device that uses interrupt handles the handle is not released. The next
+> enable of the queue fails to request the vector.
 > 
-> Take the lock before the size is read and hold it to the end of the
-> setup, write the size under the same lock, and refuse the write with
-> -EBUSY once there is a log. The log keeps the size it was allocated
-> with until idxd_device_evl_free() takes it away.
+> Allocate the resources before the interrupt is requested. The unwind
+> then frees the interrupt first and the resources after it, in the order
+> of idxd_drv_disable_wq(), and runs straight through its labels. The two
+> steps do not depend on each other. A failed interrupt request now goes
+> through idxd_wq_free_resources() as well, which clears the queue's
+> type. The dmaengine and iaa_crypto probes clear it themselves after
+> any failed enable, so nothing changes for them.
 > 
-> The recovery from a function-level reset writes the size too, in
-> idxd_device_config_restore() and without the lock. A bind that races
-> the recovery could set the log up between the two. Give that write the
-> same rule. It takes the lock and leaves the size of a log that exists.
-> 
-> Fixes: 244da66cda35 ("dmaengine: idxd: setup event log configuration")
-> Cc: stable@vger.kernel.org # 6.4+
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Fixes: d9cfb5193a04 ("dmaengine: idxd: Fix memory leak when a wq is reset")
+> Cc: stable@vger.kernel.org # 7.0+
 > Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
 
 Reviewed-by: Dave Jiang <dave.jiang@intel.com>
 
-Just a nit below
-
 > ---
-> v3: idxd_device_config_restore() writes the size under the event log
-> lock too, and only while there is no log, after a local sashiko review
-> of v3. The comment in idxd_device_evl_setup() names that second writer.
-> Frank's Reviewed-by is from v2, before this change, and is kept. Nothing
-> else changed.
+> v3: no goto between the error labels (Frank Li). The resources are
+> allocated before the interrupt is requested, and the unwind runs
+> straight through. The error path was run with fail_function at each of
+> its three steps, see the cover letter.
 > 
 > New in v2.
 > 
->  drivers/dma/idxd/device.c |  9 ++++++++-
->  drivers/dma/idxd/init.c   | 13 +++++++++++--
->  drivers/dma/idxd/sysfs.c  | 10 ++++++++++
->  3 files changed, 29 insertions(+), 3 deletions(-)
+>  drivers/dma/idxd/device.c | 22 +++++++++++++---------
+>  1 file changed, 13 insertions(+), 9 deletions(-)
 > 
 > diff --git a/drivers/dma/idxd/device.c b/drivers/dma/idxd/device.c
-> index 83665f7d8d6f..c187ef12a5e9 100644
+> index c187ef12a5e9..d56a4671635b 100644
 > --- a/drivers/dma/idxd/device.c
 > +++ b/drivers/dma/idxd/device.c
-> @@ -773,6 +773,13 @@ static int idxd_device_evl_setup(struct idxd_device *idxd)
->  	if (!evl)
->  		return 0;
+> @@ -1508,13 +1508,6 @@ int idxd_drv_enable_wq(struct idxd_wq *wq)
 >  
-> +	/*
-> +	 * event_log_size_store() and the restore after a function-level
-> +	 * reset write the size under this lock, and only while there is no
-> +	 * log. So the size read here is the one the log is allocated by
-> +	 * and the one the device is given.
-> +	 */
-> +	mutex_lock(&evl->lock);
->  	size = evl_size(idxd);
+>  	wq->client_count = 0;
 >  
->  	bmap = bitmap_zalloc(size, GFP_KERNEL);
-> @@ -791,7 +798,6 @@ static int idxd_device_evl_setup(struct idxd_device *idxd)
->  		goto err_alloc;
+> -	rc = idxd_wq_request_irq(wq);
+> -	if (rc < 0) {
+> -		idxd->cmd_status = IDXD_SCMD_WQ_IRQ_ERR;
+> -		dev_dbg(dev, "WQ %d irq setup failed: %d\n", wq->id, rc);
+> -		goto err_irq;
+> -	}
+> -
+>  	rc = idxd_wq_alloc_resources(wq);
+>  	if (rc < 0) {
+>  		idxd->cmd_status = IDXD_SCMD_WQ_RES_ALLOC_ERR;
+> @@ -1522,6 +1515,13 @@ int idxd_drv_enable_wq(struct idxd_wq *wq)
+>  		goto err_res_alloc;
 >  	}
 >  
-> -	mutex_lock(&evl->lock);
->  	evl->log = addr;
->  	evl->dma = dma_addr;
->  	evl->log_size = size;
-> @@ -818,6 +824,7 @@ static int idxd_device_evl_setup(struct idxd_device *idxd)
->  err_alloc:
->  	bitmap_free(bmap);
->  err_bmap:
-> +	mutex_unlock(&evl->lock);
->  	return rc;
->  }
->  
-> diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
-> index 4b827a329756..592651a96515 100644
-> --- a/drivers/dma/idxd/init.c
-> +++ b/drivers/dma/idxd/init.c
-> @@ -947,8 +947,17 @@ static void idxd_device_config_restore(struct idxd_device *idxd,
->  
->  	idxd->rdbuf_limit = idxd_saved->saved_idxd.rdbuf_limit;
->  
-> -	if (idxd->evl)
-> -		idxd->evl->size = saved_evl->size;
-> +	if (idxd->evl) {
-> +		/*
-> +		 * Write the size as event_log_size_store() does, under the
-> +		 * lock and only while there is no log. A log that a bind has
-> +		 * set up meanwhile keeps the size it was allocated by.
-> +		 */
-> +		mutex_lock(&idxd->evl->lock);
-> +		if (!idxd->evl->log)
-> +			idxd->evl->size = saved_evl->size;
-> +		mutex_unlock(&idxd->evl->lock);
+> +	rc = idxd_wq_request_irq(wq);
+> +	if (rc < 0) {
+> +		idxd->cmd_status = IDXD_SCMD_WQ_IRQ_ERR;
+> +		dev_dbg(dev, "WQ %d irq setup failed: %d\n", wq->id, rc);
+> +		goto err_irq;
 > +	}
+> +
+>  	rc = idxd_wq_init_percpu_ref(wq);
+>  	if (rc < 0) {
+>  		idxd->cmd_status = IDXD_SCMD_PERCPU_ERR;
+> @@ -1532,10 +1532,14 @@ int idxd_drv_enable_wq(struct idxd_wq *wq)
+>  	return 0;
 >  
->  	for (i = 0; i < idxd->max_groups; i++) {
->  		struct idxd_group *saved_group, *group;
-> diff --git a/drivers/dma/idxd/sysfs.c b/drivers/dma/idxd/sysfs.c
-> index 6d251095c350..bcd74b1d948e 100644
-> --- a/drivers/dma/idxd/sysfs.c
-> +++ b/drivers/dma/idxd/sysfs.c
-> @@ -1708,7 +1708,17 @@ static ssize_t event_log_size_store(struct device *dev,
->  	    (val * evl_ent_size(idxd) > ULONG_MAX - idxd->evl->dma))
->  		return -EINVAL;
->  
+>  err_ref:
+> -	idxd_wq_free_resources(wq);
+> -err_res_alloc:
 > +	/*
-> +	 * idxd_device_evl_setup() reads the size under this lock. Once a
-> +	 * log is set up it keeps the size it was allocated with.
+> +	 * Free the interrupt before the resources. idxd_wq_free_irq() returns
+> +	 * at once for a queue whose type idxd_wq_free_resources() has cleared.
 > +	 */
-> +	mutex_lock(&idxd->evl->lock);
-
-scoped_guard()?
-
-> +	if (idxd->evl->log) {
-> +		mutex_unlock(&idxd->evl->lock);
-> +		return -EBUSY;
-> +	}
->  	idxd->evl->size = val;
-> +	mutex_unlock(&idxd->evl->lock);
->  	return count;
->  }
->  static DEVICE_ATTR_RW(event_log_size);
+>  	idxd_wq_free_irq(wq);
+>  err_irq:
+> +	idxd_wq_free_resources(wq);
+> +err_res_alloc:
+>  	idxd_wq_unmap_portal(wq);
+>  err_map_portal:
+>  	if (idxd_wq_disable(wq, false))
 
