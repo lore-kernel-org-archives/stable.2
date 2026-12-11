@@ -1,53 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975909;
-	b=jXxbBt69D9MNhHAXFmeOeDuCR3jK81D+rRTEKzPFLwUL/+Brrknw6/utGevkpJFd+hgr
-	 oZWm6DFCIHvPZEOBHDk5lUZxD819PXVAH70DNQOD/6AJxWYza4h2cbb2/+NqzbKahN6ox
-	 UIJcG9JWhGLb66uZy9QNt6OIrv/SFX1jUQQliyEwHSXEYzwuH3WlUFHJvUWU7KFq9W/9w
-	 cSChTrErG+iEHdlIGE5QdCHztc8AhJQ2cP63Gu0aSM93eKM5oGE8JLQLlwM6B6pC5rjMg
-	 viYbUw9GHFR/AcNLZUXo+KySNcy+6MrFHPo83HUy+7KXVTdjJq/YdPctRz9+Di1U4zw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975909;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=jX8HK4gaXZgQR5VKITvy7iPIwAW/yQ4324zA6qj0cKQ=;
-	b=Zx1VLaEnDsjl4a5KoyrzJCGBdEjjCjbIYksw80ByySC/iMAuRPqsHy1XUk0Lm3f4lh9f
-	 0w+TNYmXU4z0QLplg1i4wBSvDFDJInY5aKXYL6oDVZFIs41PJ8aiEQBhkaR8939r8vXcX
-	 5HAVekyz3TxC5QzbZYrxCZdhDQs3fOw4ZW/0nEMc61zp2EyhpWw4QhBqg+eSsqYP3XuDu
-	 1msvPTdSCtrBCqYtGHqzzoJ7ACAKfXLW1ihrGLnrkzB4gjpH3XhY5JdiAOee3bw2djjcQ
-	 o+N/oZs9bMsSBi1fZ7JsQwsYx0kESJVQf6oweg1bCJg+KLEfsTtEIydzJ0/R9dso2uQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=O9okdhd1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=67.231.145.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796976043;
+	b=2TWOgQsS/7mYeZxZX6+KRDO3L1YE5cfL2XsmyE+fsR0pEKXDu31P2wVeofM7bJ9+94/d
+	 ZqtiheaZdbBLHc0iJdrJw6Tf7ky+pQzo4/rW4LlBrUTY4fKfSmVJIoD51ID/wAeTsac0T
+	 0PeS0xz7EgCvVatLgo/EvuvTEKAfMQ6KL/9rpkyBts91/xSk1JaZxnN17dPMOk16hMemL
+	 IvtUg12JWU0wzNub1TCmhfXB7VoRCQhaA6d0xH1B0xfRJXw6iW+CkxzGwOmCfQfO7e2R3
+	 HHWjaZQtQlxJmBFROFT7LdQWFFH9P7JX5/QKgOBoncPSzDZJ8ztmO5ugSbOXq8vQsiw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796976043;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
+	bh=B3Yp7LMp1v+PFXEavrKAYv6ofzuPzFHV99BGJRaUjPc=;
+	b=pusQtw4pkOnwhSQ+e/JWHtUUs4q01Ugk3bMgYPUlm+I7vhoHoJ49CFjZBCn+2V5b0BE6
+	 tboHQEUokUL7jsRF7lbG5uyLnyMUsWwKlvcLqqOyIJxyF5cXJpO8kuLzM6Ahk++vwFQzS
+	 sriAHpmCrF5L2KF/Zu0O4HOfRRMdwF/EiTdwWzvk1lf/qT2Jg6WKYUAxQu35SAesC7cKO
+	 /ZI51Fv/AWg2/jH2GsPLhY7eprHH6RgzfXZM0KDCWArq2J7ewYj7Oa+Oy5ZTfs+lpyWJg
+	 n1z9UdmoeZ7S3WyjXGaJzVUl8PNk3Q8qgXvEwu8hdELytaCdwFEQ74923eshAIYxwbg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="f/U3P0I4";
+	arc=fail smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C0A2606A31D;
-	Fri, 11 Dec 2026 07:58:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA549606A325
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 08:00:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA549606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=O9okdhd1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 220621F0092B;
-	Fri, 11 Dec 2026 07:58:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796975909;
-	bh=jX8HK4gaXZgQR5VKITvy7iPIwAW/yQ4324zA6qj0cKQ=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=O9okdhd18FIZ3DvJh24e5OXwWsI2kYbX5ffgeWivCzWTVAQebQ9sPigNe+UiaiUYS
-	 8gU+1Ht5OVcMyEfTldOlmNVDi3E69MZiRiFHMX0xYmRPHcQZqW3/pw0qpRol150xm+
-	 mGqwNReDLK9hpIWfmtCTjZr7kbO1egjxL8EGlhlg=
-Date: Thu, 10 Dec 2026 23:58:28 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
-	usamaarif642@gmail.com,stable@vger.kernel.org,rostedt@goodmis.org,
-	pyyjason@gmail.com,pasha.tatashin@soleen.com,liam@infradead.org,
-	hao.ge@linux.dev,hannes@cmpxchg.org,david@kernel.org,clrkwllms@kernel.org,
-	brendan.jackman@linux.dev,bigeasy@linutronix.de,surenb@google.com,
-	akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261211030041.2301648-4-surenb@google.com>
-References: <20261211030041.2301648-4-surenb@google.com>
-Subject: + mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling.patch added to mm-unstable branch
-Message-Id: <20261211075829.220621F0092B@smtp.kernel.org>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=f/U3P0I4
+Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4tQsN4110279
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 00:00:42 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=B3Yp7LMp1v+PFXEavrKAYv6ofzuPzFHV99BGJ
+	RaUjPc=; b=f/U3P0I4yME0f/+waHUuzOLw4+5N4zsu8bsbYrXp2kvfR9vRes5f+
+	14WOLLslFIWpmMTWePqfo7wlNLgs696jox/8Fqftuv1Hxuh3M6tvt6YaSnXbduTz
+	YU8AxhM3HHX0u/zP379Yk5gDvIYdlS1ukEFi+Z6+frRoDxOOqmUbpED+4LpXOxPN
+	83qiWnFk64kNm2sdgczR1nY2Ky1UsY3v5GnfuZq30dxYzFhRg0HWfm1b1vBRv6DH
+	EexlLZgHEBlDzALho0J8b3ShZLISukcX8nLAm/jz/B9HMWT2bSk0bcroLtMRrlTy
+	SN2o3xqdiwgGtcMkYGvyLmr4vv8bHCfUQ==
+Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jfmdss4xx-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 00:00:41 -0800 (PST)
+Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c55c62103eeso47597766b.0
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 00:00:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796976040; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jJFRyTj/F/wTcHaNmkIlQ1ZHG8wKBuf9Fex1P+lPeMrzYwYnl8adWqsTBlakt9wn9G
+         0tmsCmrPuzU+xy2TQ8Il6PZeJDpT72Z3eZhWeQz0WIiz4SU3po4k0VlqchG5pWgLc5oy
+         hDFtlsle9wiPov4PCEuf3YgcBT40I97Y5VZGoRxCQWjt7LHBfYop6xw9IXridvZYEuY+
+         YRFDFZjIAMS6QGoZyu0YSBI2s8mAlIrBjbxOHwsYWyY7F/6nz92NCJqmqibWf5hfZ2Vx
+         sp5HZ+nbC8EBSHT9Xv1TtUZ8iSY2JY0bR2F/TkP9Vej9wZfL0Jw0traqMrO1DnFOk3ge
+         vLAA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version;
+        bh=STs3jm2EElTwlSjBXI7td8nT1g/eZiNqhZ7ssi88XrI=;
+        fh=jZpyNnNq9mPcaacwqsLIROdsr3zqMSO11bgTF6gb1fQ=;
+        b=RW/97Ld4eAPX8SLhvwz2dguV4HzmC3lJNKz/kFQGxIh+R4KmJsbsGVfPShG0E/VfED
+         jI8QrvxwlC3MAldTc5lZoWGo/oDm98HSHbUGlU0NUa+44yWTnFXWIAEq1ReIDHDW+UAN
+         z4PdAERZGg1h8q1Kv3XzbodSQR/CkMVkpZocgDvwSrXsdqCN5PhImePk5WYLpLLzS4/9
+         1QgjdxuVqzOtZxMPkSOv56KFeYILJiYph/P7ZCYlUDofBXHVS+YB94v4p+dVcxyB+7Qx
+         PPXbNj4p/UwUlBAn9lk+//Of1aDB26lqtXEDla2oOcBFips6RuhmmpcbZaV/6aPbFvlA
+         PK1g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796976040; x=1797580840;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=STs3jm2EElTwlSjBXI7td8nT1g/eZiNqhZ7ssi88XrI=;
+        b=XDJROpdGevD/t89uD8IWaDlOgNG+asz0V4gCoPYNqUfWNQjinDq3QEOAsJ1TZ12VrT
+         hMg4T058QROG23Ko/8JDFrvA+HXPWDfaW1xDCETM3A9qys8gaEXtqk7Gpe13a3j0Yvdz
+         MOzcRgyWcALABqtMAw5iIqfop7nriEhKrpGC/5k3XSakp/WA0mtwupcfJYriYbNRYYxv
+         6Vg5vGl52QhQXDETdw58ZcsA1rqHH4LxaRESRi/y6lmrEwpRrj1/XNvjqjlzeyxzCDUS
+         BNbnlI7fn6ZdH4JYPfKa3OMdSplZmi48I+fQRESnW5wuYDxpNtWPJGcwc3qwwHMT/d13
+         loiw==
+X-Forwarded-Encrypted: i=1; AL+hErE3vpuF25lQghoOEdpQVcTGtHm362IPOSplTrhmHhlS8h8g4safpQkq+eYWBHJrYxsWTFEDlDw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHyz451KOugc4jzPX7sxdjqRlyuAuN7RmzHOaQt2Rr77GpSqdWX
+	nVYPQIRVyLezVTId/Jran+0ylL7nWN3ePfMylgtvzy6rVz7adFE2aNCBFeE9bqFSdRjOkhWetyd
+	DVfygwCBaJh51mi/nVkUjDWSZ13J+/nkQc7dbpSNu2a/b1ZSovwBgBR5ZOHFr0oRvENSrC10cOu
+	O7fanmaevDplImT3YVelwbExffvZGaoWE=
+X-Gm-Gg: AZFdTZfAH80AzkMmhHmy6DQbY28Z1F2kjq+S75h0fU0JLY3S4kisabSWmYBxBznBr2L
+	YopzOLUHeWFDoOTN98Aziw7EC3ZYmN8EO0q6BxZdr91e2RUXUc36tZrBgVvEbTLpK55WsOJ/DMK
+	ZYhMdzYj2xdumIqw95AoF/Kvxe7/vfObSuaHMV3kq+//mwdsaBhTwspK5wh7Roi69WK1Fe1R2b6
+	kvUo7HOXk/yETbB+w==
+X-Received: by 2002:a05:6402:274b:b0:6ba:3738:aa76 with SMTP id 4fb4d7f45d1cf-6c16caa579amr1186304a12.28.1796976040011;
+        Fri, 11 Dec 2026 00:00:40 -0800 (PST)
+X-Received: by 2002:a05:6402:274b:b0:6ba:3738:aa76 with SMTP id
+ 4fb4d7f45d1cf-6c16caa579amr1186262a12.28.1796976039206; Fri, 11 Dec 2026
+ 00:00:39 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,326 +112,95 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261209194716.661271-1-yosry@kernel.org> <CAEmasaULEpetxxiWCPJuvMHsRQ+4tvCaNLPRC-PKjF4NWMFz7w@mail.gmail.com>
+ <CAO9r8zPq9fzQba_BOd7Pb0LFaoJPNaOzu5swkXC+phpU0SgEBg@mail.gmail.com>
+In-Reply-To: <CAO9r8zPq9fzQba_BOd7Pb0LFaoJPNaOzu5swkXC+phpU0SgEBg@mail.gmail.com>
+From: Alexandre Ghiti <alexghiti@meta.com>
+Date: Fri, 11 Dec 2026 09:00:28 +0100
+X-Gm-Features: Aa3M54qT_8VmwGd1ySl-8JbOTE4jAAoBl_np7Tb92eYZfzFUCn0AfbDkXZ916gE
+Message-ID: <CAEmasaWKJ6=Nnfcm2BzVcNxe8jvHo=rUuYR4r9yC34KGGYB4JQ@mail.gmail.com>
+Subject: Re: [PATCH] mm: zswap: avoid OOM kills during zswap writeback
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+        Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>,
+        David Hildenbrand <david@kernel.org>, linux-mm@kvack.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+        Chris Mason <mason@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzMSBTYWx0ZWRfX7MEB3P6sGL49
+ XGcWYbic3SbB6fmvly+HjUjn7Lkf4HjfbjypM7y7laJXjKoudNY44Gxf7w739vtO0TVrSTwZ/mA
+ AizkUEniocBDZvF8eV8WeuiaqFoixgE=
+X-Proofpoint-GUID: wAifRj-_U4gj5Wmr5nqvcdNMt398OOnt
+X-Authority-Analysis: v=2.4 cv=RNkmjIi+ c=1 sm=1 tr=0 ts=6b1bada9 cx=c_pps
+ a=edIAN7ErZTGbxav20d8A7Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=crHB47gyY4rKiduisYu9:22
+ a=VwQbUJbxAAAA:8 a=4OgE2WNpP8yww339eGMA:9 a=QEXdDO2ut3YA:10
+ a=nIuFr-8touD1a-RngYHT:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzMSBTYWx0ZWRfX1VnYvUanqYN2
+ FcY48i9q6yO/J6FWksFbcal6pKNK6JcDrdDFRZHxWMOTB3tv5VeKcSYbr+DLPl31NcVPhrANSIf
+ GI3SjUxpc2YQHAduOultUwmZdklYyteOz1MD5XjXqY42GPBLi0Z3V0unob1Qe25g9t+XjMbSvcw
+ e/iR5iMJg2+M/nITdYErPzwfLIIZNgIA64laUlsZzQJucispr02sPlWOyRnB6SYM3LBCGaaclu9
+ fdaA1WEkhIsYMQBv2bZeW6khaeGiHpF3iytyJcsQ7+Yg7P9Gd+sDvRDGG4Om5XJPL7bWqcwSXTr
+ KaapRRUedPJrOwHpRO0AThjXE2wkNPvhdg96BZNVcPZ+9or27xiZf8MOTdYcAnTZLFKRAYOCBK0
+ nDWMWIMqQiYCt+5o/SPv3Y/nDbHm1bywL2f/Ev9yFTqKIoLZ835PdDDp/dTqOOAmm+VangqyRPp
+ oVzdPfHwlgfQhZy7Reg==
+X-Proofpoint-ORIG-GUID: wAifRj-_U4gj5Wmr5nqvcdNMt398OOnt
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
 
+Hi Yosry,
 
-The patch titled
-     Subject: mm/show_mem: avoid unsafe locking when reporting allocation profiling
-has been added to the -mm mm-unstable branch.  Its filename is
-     mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling.patch
+On Thu, Dec 10, 2026 at 7:14=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wrot=
+e:
+>
+> >
+> > > diff --git a/mm/zswap.c b/mm/zswap.c
+> > > index 811e240d71c8e..75635319314a9 100644
+> > > --- a/mm/zswap.c
+> > > +++ b/mm/zswap.c
+> > > @@ -1094,8 +1094,14 @@ static int zswap_writeback_entry(struct swap_i=
+o_ctx *ctx,
+> > >                 return -ENOENT;
+> > >
+> > >         mpol =3D get_task_policy(current);
+> > > -       folio =3D __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(=
+0), NULL, mpol,
+> > > -                                        NO_INTERLEAVE_INDEX);
+> > > +
+> > > +       /*
+> > > +        * Avoid OOM kills, reclaim will fall back to other memcgs or=
+ using disk
+> > > +        * swap if possible. Otherwise, an idle cgroup at its limit c=
+an be
+> > > +        * randomly OOM killed from writeback.
+> > > +        */
+> >
+> > This comment could be a bit clearer by explicitly stating that only
+> > non-reclaim paths can cause an OOM, but since that's already in the
+> > changelog, it's fine.
+>
+> Hmm I think the key point here is to avoid "remote" OOM kills. Reclaim
+> paths happen to avoid OOMs because of PF_MEMALLOC, but if they didn't,
+> I think we'd still want to use __GFP_NORETRY to avoid them here.
+> Otherwise, global reclaim can cause the same problem and cause an
+> unexpected OOM kill in an idle cgroup. Right?
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling.patch
+Yes, I agree, we wouldn't want remote OOMs in the reclaim path either,
+so your comment is right.
 
-This patch will later appear in the mm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+Thanks,
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
+Alex
 
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Suren Baghdasaryan <surenb@google.com>
-Subject: mm/show_mem: avoid unsafe locking when reporting allocation profiling
-Date: Thu, 10 Dec 2026 19:00:41 -0800
-
-With CONFIG_MEM_ALLOC_PROFILING=y, __show_mem() reports the top memory
-allocation tags.  __show_mem() can be reached from any context, including
-hardirq, NMI and panic, and the locking used for the report is not safe in
-all of them:
-
-1. __show_mem() takes mem_alloc_profiling_spinlock with spin_trylock().
-   On PREEMPT_RT spinlock_t is based on rtmutex and must not be acquired,
-   even with a trylock, from hardirq or NMI context.
-
-2. alloc_tag_top_users() takes alloc_tag_cttype->mod_lock with
-   down_read_trylock() and drops it with up_read(). The trylock never
-   blocks, but if a writer (module load/unload) queues up in the
-   meantime, up_read() has to take the rwsem's wait_lock and wake the
-   writer, which takes scheduler locks. From NMI this can deadlock if
-   the NMI interrupted a holder of one of those locks, and during panic
-   such a holder might have been stopped on another CPU. On PREEMPT_RT,
-   __rwbase_read_unlock() additionally uses raw_spin_lock_irq() and
-   raw_spin_unlock_irq(), enabling interrupts for a caller which had
-   them disabled.
-
-3. alloc_tag_top_users() drops alloc_tag_cttype->mod_lock before
-   returning raw struct codetag pointers to __show_mem(). Once the lock
-   is dropped, a concurrent module unload can free and NULL tag->counters
-   (and reuse the vm_module_tags slot) before __show_mem() calls
-   alloc_tag_read().
-
-Replace alloc_tag_top_users() and the printing loop in __show_mem() with
-alloc_tag_show_top_users(), keeping alloc_tag_cttype->mod_lock held across
-both tag collection and printing.  This prevents concurrent module unloads
-until reporting completes.
-
-Replace mem_alloc_profiling_spinlock with an atomic flag, which is safe in
-every context.
-
-Skip the report instead of trylocking the alloc_tag_cttype->mod_lock when
-dropping the lock would not be safe: in NMI, during panic, and on
-PREEMPT_RT in hardirq context or with interrupts disabled.
-
-As a result the "Memory allocations" section is no longer printed by
-__show_mem() calls made from those contexts.  Reports printed on OOM are
-not affected, including with panic_on_oom, since dump_header() runs before
-panic().
-
-Link: https://patch.msgid.link/20261211030041.2301648-4-surenb@google.com
-Fixes: 8147bc15b409 ("mm/show_mem: add trylock while printing alloc info")
-Fixes: 1438d349d16b ("lib: add memory allocations report in show_mem()")
-Signed-off-by: Suren Baghdasaryan <surenb@google.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-852c758c-0935-4ef7-b76a-6a9c8cd55b2a
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Hao Ge <hao.ge@linux.dev>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Brendan Jackman <brendan.jackman@linux.dev>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: <clrkwllms@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>
-Cc: Yueyang Pan <pyyjason@gmail.com>
-Cc: Usama Arif <usamaarif642@gmail.com>
-Cc: <stable@vger.kernel.org>
-
- include/linux/alloc_tag.h |    8 --
- mm/alloc_tag.c            |   98 +++++++++++++++++++++++++++++++-----
- mm/show_mem.c             |   35 ------------
- 3 files changed, 91 insertions(+), 50 deletions(-)
-
---- a/include/linux/alloc_tag.h~mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling
-+++ a/include/linux/alloc_tag.h
-@@ -77,12 +77,7 @@ static inline void set_codetag_empty(uni
- 
- #ifdef CONFIG_MEM_ALLOC_PROFILING
- 
--struct codetag_bytes {
--	struct codetag *ct;
--	s64 bytes;
--};
--
--size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sleep);
-+void alloc_tag_show_top_users(void);
- 
- static inline struct alloc_tag *ct_to_alloc_tag(struct codetag *ct)
- {
-@@ -289,6 +284,7 @@ static inline void alloc_tag_sub(union c
- #else /* CONFIG_MEM_ALLOC_PROFILING */
- 
- #define DEFINE_ALLOC_TAG(_alloc_tag)
-+static inline void alloc_tag_show_top_users(void) {}
- static inline bool mem_alloc_profiling_enabled(void) { return false; }
- static inline bool mem_alloc_profiling_permanently_disabled(void) { return true; }
- static inline void alloc_tag_add(union codetag_ref *ref, struct alloc_tag *tag,
---- a/mm/alloc_tag.c~mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling
-+++ a/mm/alloc_tag.c
-@@ -6,6 +6,8 @@
- #include <linux/kallsyms.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/panic.h>
-+#include <linux/preempt.h>
- #include <linux/compat.h>
- #include <linux/page_ext.h>
- #include <linux/pgalloc_tag.h>
-@@ -14,6 +16,7 @@
- #include <linux/seq_buf.h>
- #include <linux/seq_file.h>
- #include <linux/string_choices.h>
-+#include <linux/string_helpers.h>
- #include <linux/vmalloc.h>
- #include <linux/kmemleak.h>
- #include <uapi/linux/alloc_tag.h>
-@@ -610,27 +613,51 @@ void alloc_tag_trace_mem_free(const void
- }
- EXPORT_SYMBOL(alloc_tag_trace_mem_free);
- 
--size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sleep)
-+/*
-+ * Trylocking the module list never blocks, but unlocking it can: if a writer
-+ * queued up after a successful trylock, up_read() has to take the rwsem's
-+ * wait_lock to wake the writer.
-+ */
-+static bool alloc_tag_can_trylock_module_list(void)
-+{
-+	/*
-+	 * Not safe from NMI (might have interrupted the lock holder).
-+	 * Not safe during panic (the lock holder might have been stopped
-+	 * on another CPU).
-+	 */
-+	if (in_nmi() || panic_in_progress())
-+		return false;
-+
-+	/*
-+	 * On PREEMPT_RT the unlock slow path uses raw_spin_lock_irq() and
-+	 * raw_spin_unlock_irq() which would enable interrupts unconditionally.
-+	 */
-+	if (IS_ENABLED(CONFIG_PREEMPT_RT) && (in_hardirq() || irqs_disabled()))
-+		return false;
-+
-+	return true;
-+}
-+
-+struct codetag_bytes {
-+	struct codetag *ct;
-+	s64 bytes;
-+	u64 calls;
-+};
-+
-+static size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count)
- {
- 	struct codetag_iterator iter;
- 	struct codetag *ct;
- 	struct codetag_bytes n;
- 	unsigned int i, nr = 0;
- 
--	if (IS_ERR_OR_NULL(alloc_tag_cttype))
--		return 0;
--
--	if (can_sleep)
--		codetag_lock_module_list(alloc_tag_cttype);
--	else if (!codetag_trylock_module_list(alloc_tag_cttype))
--		return 0;
--
- 	iter = codetag_get_ct_iter(alloc_tag_cttype);
- 	while ((ct = codetag_next_ct(&iter))) {
- 		struct alloc_tag_counters counter = alloc_tag_read(ct_to_alloc_tag(ct));
- 
- 		n.ct	= ct;
- 		n.bytes = counter.bytes;
-+		n.calls = counter.calls;
- 
- 		for (i = 0; i < nr; i++)
- 			if (n.bytes > tags[i].bytes)
-@@ -646,11 +673,60 @@ size_t alloc_tag_top_users(struct codeta
- 		}
- 	}
- 
--	codetag_unlock_module_list(alloc_tag_cttype);
--
- 	return nr;
- }
- 
-+void alloc_tag_show_top_users(void)
-+{
-+	/*
-+	 * Prevents concurrent reports from interleaving. Use an atomic instead
-+	 * of a lock to keep it valid in any context, including hardirq, NMI,
-+	 * and on PREEMPT_RT.
-+	 */
-+	static atomic_t mem_alloc_profiling_busy;
-+	struct codetag_bytes tags[10];
-+	size_t i, nr;
-+
-+	if (IS_ERR_OR_NULL(alloc_tag_cttype))
-+		return;
-+
-+	if (!alloc_tag_can_trylock_module_list())
-+		return;
-+
-+	if (atomic_cmpxchg(&mem_alloc_profiling_busy, 0, 1))
-+		return;
-+
-+	if (!codetag_trylock_module_list(alloc_tag_cttype))
-+		goto out;
-+
-+	nr = alloc_tag_top_users(tags, ARRAY_SIZE(tags));
-+	if (nr) {
-+		pr_notice("Memory allocations (profiling is currently turned %s):\n",
-+			  mem_alloc_profiling_enabled() ? "on" : "off");
-+		for (i = 0; i < nr; i++) {
-+			struct codetag *ct = tags[i].ct;
-+			char bytes[10];
-+
-+			string_get_size(tags[i].bytes, 1, STRING_UNITS_2,
-+					bytes, sizeof(bytes));
-+
-+			/* Same as alloc_tag_to_text() but w/o intermediate buffer */
-+			if (ct->modname)
-+				pr_notice("%12s %8llu %s:%u [%s] func:%s\n",
-+					  bytes, tags[i].calls, ct->filename,
-+					  ct->lineno, ct->modname, ct->function);
-+			else
-+				pr_notice("%12s %8llu %s:%u func:%s\n",
-+					  bytes, tags[i].calls, ct->filename,
-+					  ct->lineno, ct->function);
-+		}
-+	}
-+
-+	codetag_unlock_module_list(alloc_tag_cttype);
-+out:
-+	atomic_set_release(&mem_alloc_profiling_busy, 0);
-+}
-+
- void pgalloc_tag_split(struct folio *folio, int old_order, int new_order)
- {
- 	int i;
---- a/mm/show_mem.c~mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling
-+++ a/mm/show_mem.c
-@@ -5,6 +5,7 @@
-  * Copyright (C) 2008 Johannes Weiner <hannes@saeurebad.de>
-  */
- 
-+#include <linux/alloc_tag.h>
- #include <linux/blkdev.h>
- #include <linux/cma.h>
- #include <linux/cpuset.h>
-@@ -432,37 +433,5 @@ void __show_mem(unsigned int filter, con
- #ifdef CONFIG_MEMORY_FAILURE
- 	printk("%ld pages hwpoisoned\n", atomic_long_read(&num_poisoned_pages));
- #endif
--#ifdef CONFIG_MEM_ALLOC_PROFILING
--	static DEFINE_SPINLOCK(mem_alloc_profiling_spinlock);
--
--	if (spin_trylock(&mem_alloc_profiling_spinlock)) {
--		struct codetag_bytes tags[10];
--		size_t i, nr;
--
--		nr = alloc_tag_top_users(tags, ARRAY_SIZE(tags), false);
--		if (nr) {
--			pr_notice("Memory allocations (profiling is currently turned %s):\n",
--				mem_alloc_profiling_enabled() ? "on" : "off");
--			for (i = 0; i < nr; i++) {
--				struct codetag *ct = tags[i].ct;
--				struct alloc_tag *tag = ct_to_alloc_tag(ct);
--				struct alloc_tag_counters counter = alloc_tag_read(tag);
--				char bytes[10];
--
--				string_get_size(counter.bytes, 1, STRING_UNITS_2, bytes, sizeof(bytes));
--
--				/* Same as alloc_tag_to_text() but w/o intermediate buffer */
--				if (ct->modname)
--					pr_notice("%12s %8llu %s:%u [%s] func:%s\n",
--						  bytes, counter.calls, ct->filename,
--						  ct->lineno, ct->modname, ct->function);
--				else
--					pr_notice("%12s %8llu %s:%u func:%s\n",
--						  bytes, counter.calls, ct->filename,
--						  ct->lineno, ct->function);
--			}
--		}
--		spin_unlock(&mem_alloc_profiling_spinlock);
--	}
--#endif
-+	alloc_tag_show_top_users();
- }
-_
-
-Patches currently in -mm which might be from surenb@google.com are
-
-alloc_tag-preserve-the-error-when-reserving-a-module-tag-area-fails.patch
-alloc_tag-do-not-leak-module-tag-areas-when-removing-them-fails.patch
-mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling.patch
-
+>
+> >
+> > > +       folio =3D __swap_cache_alloc_folio(swpentry, GFP_KERNEL | __G=
+FP_NORETRY | __GFP_NOWARN,
+> > > +                                        BIT(0), NULL, mpol, NO_INTER=
+LEAVE_INDEX);
+> > >         put_swap_device(si);
+> > >
+> > >         /*
