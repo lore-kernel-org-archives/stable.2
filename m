@@ -1,51 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981541;
-	b=uexdrZlBH1gTK9oN4yeoA/NHNbkPZoGUi1KOCzrOmXGww6kBJ15sXELEXyxTgkoAulVW
-	 WatiE9XLUP+H/Rb4qmKjCq+xoMm2J06D9ciLbiRPZu1+Uw6EfWpAnjH/QDIJ6Feidz1Th
-	 EIRJSBw8/PN+U4ATeTYWczprSGUpte1JsREJ3OULwDGu75mDzBR+0rNMLz6khabajuXgv
-	 aK+IKkpFjroAnhUMi4h6jS6c5LBCherd6NqZeCvkWD4DnkLSU9ncRzCrDZktboDjBHshj
-	 /V1p8Bk2FPmLu/HL5SK5BJw99I6luiLVI28XRlD7RS+ugZk5kiwVh2CMRIqrBdoiMsg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981541;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=E3a8fZahTlssNDaBuVQh8yOZIaZpG5qK3qEnQGT3NoM=;
-	b=NXCdrO+XcJ9JoGBJ9Meyl4eWaW475jBWph2+Z7wipkJQnr6g6mllXHBCcUUsbUS0tqin
-	 rxLibwLvrfkKtOhWJIKR339nGm72vYYH5+CdFxK+HP57/1pjLlbn6J4tPU/P7mInC20Tb
-	 CjIJkSncfaOmGEmDyfx9mTVTxZO36/FX3hvn5EfajRi1hU1brpVv59OPn/h2MMVZNDl5K
-	 p89nhUznUGjRSH09FqxY80UEF5hrGaEHNSyrIZuPIAYr0kmwvNHfXntr+F+PmXe/M8geN
-	 vUy9C2CAF6HLgAeEu2Zmxxt5ME/9Xx/fZTivchfa3f9n+iXEE8X2/NqzJIHZyClgFRg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aWk9gkDY;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796981552;
+	b=igtCdpTKyFeXo5ZGRSSNqI2phylNA/1P7C8qqUe3nczRYSAy6J0dkSan8PkYIhpx06P1
+	 i01BnlvCFpviQxy/RmKI9EB2ED/w8TE+yQMtxCswJ5YVcsBcDK2s+bj+6XlTmLtKVI7O+
+	 8/DyiAbavEnmNAB1r/KAZLTa++UxNO9x9PBaYU27B2SZc1VirMkBzR15vhIPcYxX0QMUW
+	 sNgMs6q/61NqIl6PGvwt1Fzm0cB8OMtBDoV+iuOpuUaJkpE4dh8NiP/DgGAUr0w7sgv0H
+	 Jf+7DtSKvLjvGTf5OA2sjQq9iHPAN3hlJS6t4pNUw7cg/e71vvxTdJWwfYrd698VE9A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981552;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=WyEcxA+NNDmqBk6xCDML94ElyoPKJbW55MKQPq0HaBs=;
+	b=JWMu3BPkBqXa6Aq1nmD5ZX9PBeA6udLaAzVOpgw96tDIMBWOzesL1XKHZvcC0s0OQWyy
+	 ke/BhsraS3ta+cWHZ4N1XlK9XEcIeAGPOrw2z6fUxoOyaY4K7AN6JrVV6xuCkySU1AJwB
+	 yc3BRGgkp4Q+MwpFucxQLcc7bFZ/Q76dMR3IlW/dsjKJVi/9TG71X+6z6T5vugKLzKzg4
+	 fj1y4eBffyqp1t52kW3qhJiTz5P2iFpTBZVrgRgrGrtZk9xq4I0FXO96Eef6Uf9u2R0Wb
+	 zcM8xEYvTh9q909zie4i4J+Q945EyT2hRz531AhJGPaFIkUxDcjmbdOONfOEQ8phdTA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dnvPcBpz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F76606A31D;
-	Fri, 11 Dec 2026 09:32:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18F76606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E087B606A325;
+	Fri, 11 Dec 2026 09:32:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E087B606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aWk9gkDY
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7096e4e10;
-	Fri, 11 Dec 2026 17:32:16 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: korg1212: request the shared IRQ after initializing the MMIO pointers
-Date: Fri, 11 Dec 2026 17:32:14 +0800
-Message-ID: <20261211093215.592052-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dnvPcBpz
+Received: from [IPv6:::1] (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: lst@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3D873201C37;
+	Fri, 11 Dec 2026 10:32:29 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796981549;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WyEcxA+NNDmqBk6xCDML94ElyoPKJbW55MKQPq0HaBs=;
+	b=dnvPcBpzcFt7DNbSYhr0M4uXB5YglsztS9oVypTi7Oo5cDa4DMyN1EKIWzxmCxJ2RjvWV1
+	wsRqEFNdF3NuDyKr5te4UuwiHUPP01kVSI/wBtlBX4joWUxu7Z6r/3R2yO4ii29LQZtkR8
+	54FQt5L+Lld5KRkKrCvF1268ONovnOmOTyyVaxz+hNiymacgD5e+ayzVNYTzM3aApREv3q
+	pRfBsPJ2YCMe89FzAIXy5QSRIXGpl+Lugws1Awx/dcyHwDgRFNkQbALwfQxkG7AaDbkZTw
+	NywJYgL6mBgrWGqUYlRrfSRc0lpRqqWyOfVNcIZlHLNNy2Cd6yxQaEnzLPhkqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796981549;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WyEcxA+NNDmqBk6xCDML94ElyoPKJbW55MKQPq0HaBs=;
+	b=Ar9t/qkV8ozWoH+7tzpmPYD9IGZ+jmQ+usnlnDGIolu88NxAo1RoeQj4qqfFGPajBf3a3+
+	Yg0U7GVBqI7XcFDKHDhRS3r0UfqX/4R9fzhIZMWOtsdcKxBMw6X6cm5I8IA2FBiONbo/Rq
+	rFYB8EA0IIx7TH5dA1wd5eTD8WeW2bIMk3kjrQoCCiHKMmzNkBgWHLUDbXE6WHIzEfgcTf
+	b0yJ5l6TG5U5Hw89wbBYvKF1XWu94YUVNvPmchNc94d/6EFnl62lnRGt+r/2LU0kdrkDaC
+	m4Gj9acCKrp6wK7Ul372u9YY4OdStyE/bx/+8ljEOfk+yj/l7WirVNDLphBFzA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=lst@pengutronix.de smtp.mailfrom=l.stach@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796981549; a=rsa-sha256;
+	cv=none;
+	b=cW/yDppvsZ5w0XsBo/mddQ7Ww0LpsnmrTwCn/h5dOsWjtY733DBPIHBYNogJaMoXOSqe3V
+	+QYbTrnDlziiYW3mNai7gYT23CWoW5arDhMsILJuvHv+cGgJheda5RsVHkL3Dmi2XEuajf
+	n4ue40votFyqPbpz5bHMTUckJXnZfY1Uc5V5v/S6nWJfQAUgyJGnnV7dTecbcXkGK5P4Hq
+	Icad+IBsCFcm2TgKgShJynlmcEVjEoQYrH+AJGLh49eOqe5aCrtxRIfBfqDBV3ZBnHidVs
+	1MM2NWzsh2jmHh/4NqQKHOmjBNjGoowop03w4k5Q76IPVIb4qIzAXLWPzpZe5g==
+Message-ID: <61d85becd1fde7362e25bfa0eccfa64473c0a4cb.camel@pengutronix.de>
+Subject: Re: [PATCH 2/7] drm/etnaviv: Register the cooling device last and
+ unregister it first
+From: Lucas Stach <l.stach@pengutronix.de>
+To: Christian Gmeiner <christian.gmeiner@gmail.com>, Russell King	
+ <linux+etnaviv@armlinux.org.uk>, David Airlie <airlied@gmail.com>, Simona
+ Vetter <simona@ffwll.ch>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard	 <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>
+Cc: kernel-dev@igalia.com, etnaviv@lists.freedesktop.org, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Christian
+ Gmeiner	 <cgmeiner@igalia.com>, stable@vger.kernel.org
+Date: Fri, 11 Dec 2026 10:32:28 +0100
+In-Reply-To: <20261120-etnaviv-gpu-freq-trace-v1-2-445fc6eacddf@igalia.com>
+References: <20261120-etnaviv-gpu-freq-trace-v1-0-445fc6eacddf@igalia.com>
+	 <20261120-etnaviv-gpu-freq-trace-v1-2-445fc6eacddf@igalia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,90 +99,122 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26472368a03a1kunm017df869d0cd3
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSR9JVk8dT0NDHx9NSk4fSFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=aWk9gkDYK10enuFomPtuTRMWlPcsBhFs/+r0QR5F5L7L+iJ2GrjQmGHVjse7/XCcZjgtMJMk/9YFEQ+nPqKGyrnqSYAJ5SYirffvi+6RXxRNexn5ADp9zVqUfIfbx7cKrhgcAQHCZrQbr1otDA/FSdy7BOm6x+uX64QfSpOyAow=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=E3a8fZahTlssNDaBuVQh8yOZIaZpG5qK3qEnQGT3NoM=;
-	h=date:mime-version:subject:message-id:from;
 
-snd_korg1212_create() requests the shared interrupt before the MMIO
-register pointers and the shared DMA buffer are set up.  The interrupt is
-enabled when request_irq() returns, and snd_korg1212_interrupt() reads
-korg1212->inDoorbellPtr unconditionally; a shared interrupt in that window
-dereferences NULL.  korg1212->sharedBufferPtr, used by two doorbell
-commands, is assigned even later.
+Am Freitag, dem 20.11.2026 um 11:40 +0100 schrieb Christian Gmeiner:
+> From: Christian Gmeiner <cgmeiner@igalia.com>
+>=20
+> etnaviv_gpu_bind(..) registers the cooling device before the workqueue,
+> the scheduler and the clocks are set up, and etnaviv_gpu_unbind(..)
+> unregisters it after they are gone. So a cooling request can come in
+> while the GPU is not set up yet or already torn down.
+>=20
+> With CONFIG_PM the GPU is runtime suspended at these points and the
+> request only stores the new state. Without CONFIG_PM
+> pm_runtime_suspended(..) always returns false and the request accesses
+> a GPU whose clocks are off.
+>=20
+> Register the cooling device as the last step of bind and unregister it
+> as the first step of unbind. A following patch makes cooling requests
+> wait for the queued jobs and needs this order too.
+>=20
+> Fixes: bcdfb5e56dc5 ("drm/etnaviv: add etnaviv cooling device")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
 
-Move the IRQ request after both initializations.
+Reviewed-by: Lucas Stach <l.stach@pengutronix.de>
 
-The crash seen when the interrupt arrives during the window:
-
- BUG: kernel NULL pointer dereference, address: 0000000000000000
- #PF: supervisor read access in kernel mode
- RIP: 0010:snd_korg1212_interrupt+0x2a/0x320 [snd_korg1212]
- Call Trace:
-  <IRQ>
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_fasteoi_irq+0x15f/0x3d0
-  __common_interrupt+0x58/0x120
-  common_interrupt+0x79/0x90
-  </IRQ>
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested on a Linux 7.3 debug kernel (KASAN and LOCKDEP): with the unmodified
-module bound to QEMU's edu device (1234:11e8) through new_id, raising its INTx
-while the request_irq() return path is delayed produced "BUG: kernel NULL
-pointer dereference" at RIP snd_korg1212_interrupt in 3/3 runs.  With the
-reorder applied, the same init.sh raises the interrupt inside the window, the
-handler reads the mapped register, and probe continues without any report
-(firmware load then fails as expected).  W=1 and default builds show no new
-warnings; checkpatch --strict is clean.
- sound/pci/korg1212/korg1212.c | 23 ++++++++++-------------
- 1 file changed, 10 insertions(+), 13 deletions(-)
-
-diff --git a/sound/pci/korg1212/korg1212.c b/sound/pci/korg1212/korg1212.c
-index bb442b556158..091ab9cf0e91 100644
---- a/sound/pci/korg1212/korg1212.c
-+++ b/sound/pci/korg1212/korg1212.c
-@@ -2041,15 +2041,2 @@ static int snd_korg1212_create(struct snd_card *card, struct pci_dev *pci)
- 
--	err = devm_request_irq(&pci->dev, pci->irq, snd_korg1212_interrupt,
--                          IRQF_SHARED,
--                          KBUILD_MODNAME, korg1212);
--
--        if (err) {
--		dev_err(&pci->dev, "korg1212: unable to grab IRQ %d\n", pci->irq);
--                return -EBUSY;
--        }
--
--        korg1212->irq = pci->irq;
--	card->sync_irq = korg1212->irq;
--	card->private_free = snd_korg1212_free;
--
- 	pci_set_master(korg1212->pci);
-@@ -2098,2 +2085,12 @@ static int snd_korg1212_create(struct snd_card *card, struct pci_dev *pci)
- 	korg1212->sharedBufferPhy = korg1212->dma_shared->addr;
-+	err = devm_request_irq(&pci->dev, pci->irq, snd_korg1212_interrupt,
-+			       IRQF_SHARED, KBUILD_MODNAME, korg1212);
-+	if (err) {
-+		dev_err(&pci->dev, "korg1212: unable to grab IRQ %d\n", pci->irq);
-+		return -EBUSY;
-+	}
-+
-+	korg1212->irq = pci->irq;
-+	card->sync_irq = korg1212->irq;
-+	card->private_free = snd_korg1212_free;
- 
-
--- 
-2.43.0
-
+> ---
+>  drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 42 ++++++++++++++++++-----------=
+------
+>  1 file changed, 22 insertions(+), 20 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etna=
+viv/etnaviv_gpu.c
+> index 2a15ae6135f5..2a56bdf2510a 100644
+> --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> @@ -1808,19 +1808,9 @@ static int etnaviv_gpu_bind(struct device *dev, st=
+ruct device *master,
+>  	struct etnaviv_gpu *gpu =3D dev_get_drvdata(dev);
+>  	int ret;
+> =20
+> -	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL)) {
+> -		gpu->cooling =3D thermal_of_cooling_device_register(dev->of_node, 0,
+> -								  dev_name(dev),
+> -								  gpu, &cooling_ops);
+> -		if (IS_ERR(gpu->cooling))
+> -			return PTR_ERR(gpu->cooling);
+> -	}
+> -
+>  	gpu->wq =3D alloc_ordered_workqueue(dev_name(dev), 0);
+> -	if (!gpu->wq) {
+> -		ret =3D -ENOMEM;
+> -		goto out_thermal;
+> -	}
+> +	if (!gpu->wq)
+> +		return -ENOMEM;
+> =20
+>  	ret =3D etnaviv_sched_init(gpu);
+>  	if (ret)
+> @@ -1840,20 +1830,32 @@ static int etnaviv_gpu_bind(struct device *dev, s=
+truct device *master,
+>  	INIT_WORK(&gpu->sync_point_work, sync_point_worker);
+>  	init_waitqueue_head(&gpu->fence_event);
+> =20
+> +	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL)) {
+> +		gpu->cooling =3D thermal_of_cooling_device_register(dev->of_node, 0,
+> +								  dev_name(dev),
+> +								  gpu, &cooling_ops);
+> +		if (IS_ERR(gpu->cooling)) {
+> +			ret =3D PTR_ERR(gpu->cooling);
+> +			gpu->cooling =3D NULL;
+> +			goto out_clk;
+> +		}
+> +	}
+> +
+>  	priv->gpu[priv->num_gpus++] =3D gpu;
+> =20
+>  	return 0;
+> =20
+> +out_clk:
+> +	gpu->drm =3D NULL;
+> +	if (!IS_ENABLED(CONFIG_PM))
+> +		etnaviv_gpu_clk_disable(gpu);
+> +
+>  out_sched:
+>  	etnaviv_sched_fini(gpu);
+> =20
+>  out_workqueue:
+>  	destroy_workqueue(gpu->wq);
+> =20
+> -out_thermal:
+> -	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL))
+> -		thermal_cooling_device_unregister(gpu->cooling);
+> -
+>  	return ret;
+>  }
+> =20
+> @@ -1864,6 +1866,10 @@ static void etnaviv_gpu_unbind(struct device *dev,=
+ struct device *master,
+> =20
+>  	DBG("%s", dev_name(gpu->dev));
+> =20
+> +	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL))
+> +		thermal_cooling_device_unregister(gpu->cooling);
+> +	gpu->cooling =3D NULL;
+> +
+>  	destroy_workqueue(gpu->wq);
+> =20
+>  	etnaviv_sched_fini(gpu);
+> @@ -1887,10 +1893,6 @@ static void etnaviv_gpu_unbind(struct device *dev,=
+ struct device *master,
+> =20
+>  	gpu->drm =3D NULL;
+>  	xa_destroy(&gpu->user_fences);
+> -
+> -	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL))
+> -		thermal_cooling_device_unregister(gpu->cooling);
+> -	gpu->cooling =3D NULL;
+>  }
+> =20
+>  static const struct component_ops gpu_ops =3D {
