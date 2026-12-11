@@ -1,52 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016906;
-	b=XWjid1zqMyC3MmXyXJSW4KXAlHB0dGO2v9jNpICKyxo6ufYchwMd0/enCaCr4bFtLudQ
-	 +29GYf7hgcv11AXGcXPDdEYun1G5kyVCbymcsUuhJIYI0uCu8FM8T4Kzi44r7MHHz+a9S
-	 egCur3aXN0dZ4dpcw2pW0BUyDuqz/+NqhHBu4dNlrQtsBYP/FW1ZGHy4LSG5ZbOsr/nXk
-	 QOvElq60Hh2yq9/c7uMw/K2Tw93fNqbOUp1SH1pRv5ynYjL54THaPb1P3DYF+BNXl9AgN
-	 OZM/4ym9a4poaIunCB0GD5/U8rYYQ8r2M3kJVRgyr+KH2a8nppHiwOVkUK80yRCwH+g==
+	t=1797016925;
+	b=xiDnQgowPs23sqS2OD/4Cm5m/RX9HjBLlAfMr9eKZdJ8P/TlrlI9xW54ThHSd8uRVKeE
+	 o45Hp8nB/FDpmAaa5Y0hSs3tIJqRDM5i3MxboO5KFVShqWW9W3pjTJbdmYy5Y+iRnCjjG
+	 Y7iPgTS8+ssE+zRSTjbsp7g2QqyVivIzfPBt02bHpkrzNFypfcYlBnxVlL/AG6K/4LYXG
+	 fn+/nCT/JxKhLB+Lk5YUbKa+WJYQ+moNO6XQ+4h1XtI4LJlefjVB5eQ8KhNX1XsvUdRyO
+	 xjNfUKTkA4zxFmkuWMSuE2be6pFAdayLWTlIkL7TxJEI4udrafUh1V10SC7eSKp2KBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016906;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016925;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=shAxOTPw1B+bAGJJlYdTr0LsZ3rItPtloQnXNs0rMSo=;
-	b=maxlxBbheRFqxzKTdaydF7G47xMFNQ/LotapU3WL/kaA2HB4p4EgxHQ0OmlvP6p5VsvL
-	 062+zwO5A5SXHPDrihUNuGw5l234HD+WJZHKnVOgTFIPfLaTxJd+61GSmz8XAc6cPxeP0
-	 bQK0bNQtLD+c6cm7VWkeJgRbBvi4PIyFKOEScdsPsmtn72nJ601bqvsfz+7k1ts0nhtvA
-	 h+P8TbpTCltQigQ1uXi5FxSjNO2y3XvodSTagL6qFRE2z6GTI1uHKoLYQr+uBgqNhf99t
-	 RN2ZHIiW+dvqGY4MzLETFZ7/IMW5SysP+SXNi60MhoKlS/tXeETH1KPBGIOlPUiX76Q==
+	bh=0nkrhOF4VqQghw7fyoF6rW/hT1LZ0hq2J5ho9v6SmI0=;
+	b=vTN/WRa7eneD6txTjCtJW16GhlUQAJC3rrE1VVhQIazJgtoZbJzdPF9Hb6eBhE3DDdQ/
+	 4VgWwNc1WdxTGBrGiPyaa3p85fkZDAeH4LJooBsZJM082cLig7DMbs2dxkEPlnzk9QVQW
+	 RztjHlCTr/+PyNcG70pUzM2akd3sLo23md5omsBcScKk3cYN8Po2aU72X1dscm2G6z9om
+	 64LvoiQ2UTAEjI1LNJ+finhxVOKPISCC8mlhmVzSq5rFG4ch6YJSeSW49RoafNUAeLqzw
+	 DXp7s1BHYWe5lv/RLiv9E6+cUSqEbhgRgrUzH/u55jpjn3c5o4F70p8O3dNwiUlJv8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=MEyR8442;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CnApGT2Q;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D95606A31A;
-	Fri, 11 Dec 2026 19:21:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65D95606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A241606A31A;
+	Fri, 11 Dec 2026 19:22:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A241606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=MEyR8442
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CnApGT2Q
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2c52d7;
-	Sat, 12 Dec 2026 03:21:42 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2c45d2;
+	Sat, 12 Dec 2026 03:22:00 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Peter Chen <peter.chen@kernel.org>,
-	Pawel Laszczak <pawell@cadence.com>
-Cc: Roger Quadros <rogerq@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+To: Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] usb: cdns3: fix NULL deref in cdns_role_stop() during probe
-Date: Sat, 12 Dec 2026 03:21:40 +0800
-Message-ID: <20261211192141.2238007-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] dmaengine: lgm: request the IRQ after the channel setup
+Date: Sat, 12 Dec 2026 03:21:58 +0800
+Message-ID: <20261211192159.2238842-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -58,99 +56,112 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2668ddab403a1kunm5d9ea281ec7f5
+X-HM-Tid: 0aa2668e230703a1kunmaae17d1aec81a
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSENLVh5KHk1PGUxOQ0JJHVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSRhKVhoZHhlPHhlMGR5NTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=MEyR8442hsnf3OQ3BxhnvP5svJQevVOfbGktcYgEYi4A27j3LaE/rUQC/nfiPeLr/V2/OdTNVLYu/yj4xgPZ5H1sV4csRlncwLemNQYy48PljxE/mcPJbmjFo5WDARzdMVn/YGUSu5Bn/RgTqnb0WU/yHl6tazPzb2s45rciADM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=shAxOTPw1B+bAGJJlYdTr0LsZ3rItPtloQnXNs0rMSo=;
+	b=CnApGT2QUk4XonwiAfDuB066nSrd0O1wTHk8EpAki/j7QMLMv79syLe5iX7pFAYTzlPsTxjpIuGTw/IIeOsnt/ngyp4W7TSTGiizeBlC19xxDaCASBi3V+NOwscSJyjXvXZppWeccotLpnkp9+Cf7L75gfQaYMU0mmBivjjsfQk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=0nkrhOF4VqQghw7fyoF6rW/hT1LZ0hq2J5ho9v6SmI0=;
 	h=date:mime-version:subject:message-id:from;
 
-cdns_init() registers the USB role switch at drivers/usb/cdns3/core.c:439
-with allow_userspace_control set, so /sys/class/usb_role/*/role becomes
-writable as soon as usb_role_switch_register() returns.  cdns->roles[] is
-filled later: cdns_idle_init() stores the idle role driver at
-core.c:279, called from core.c:114, and cdns_core_init_role() runs only
-after cdns_init() has returned (drivers/usb/cdns3/cdns3-plat.c:169 and
-cdns3-plat.c:175).  cdns comes from devm_kzalloc_obj(), so
-cdns->roles[USB_ROLE_NONE] is NULL from the registration until
-cdns_idle_init() fills it.  Between core.c:439 and that point lie only the
-wakeup irq request at core.c:447, cdns_drd_init() at core.c:456 (ioremap
-and register reads/writes) and the spin_lock_init() at core.c:460, so the
-window is short rather than blocked on any outside event.
+intel_ldma_probe() calls ldma_init_v22(), which requests the DMA interrupt
+at drivers/dma/lgm/lgm-dma.c:1448, before the handler's state exists:
+d->wq is allocated at :1453, d->chans at :1649, and each channel's work
+and vchan are initialized at :1408 and :1410 by the loop that follows the
+allocation.  d comes from devm_kzalloc_obj() at :1570, so d->chans is
+still NULL while the handler is live.
 
-A write to the role attribute inside the window reaches cdns_role_set()
-(core.c:378), which calls cdns_role_stop() with
-cdns->role == USB_ROLE_NONE.  cdns_role_stop() reads
-cdns->roles[role]->state at core.c:61 without checking the pointer
-first, so it dereferences NULL + 0x28, the offset of state in struct
-cdns_role_driver, and the writing task is killed by an oops:
+devm_request_irq() starts the line and installs the action before it
+returns: __setup_irq() calls irq_startup(desc, IRQ_RESEND, IRQ_START_COND)
+at kernel/irq/manage.c:1773 and then links the action at :1796.  From that
+point until the probe has allocated d->chans, an interrupt on the line
+reaches dma_interrupt(): it reads DMA_IRNCR at :1124, takes
+c = &d->chans[cid] at :1136, and dma_chan_irq() reads
+c->vchan.chan.device at :1103.  With d->chans still NULL this is a NULL
+pointer dereference in interrupt context, which kills the interrupted
+task and can panic the machine.
 
- BUG: KASAN: null-ptr-deref in cdns_role_stop+0x53/0xe0 [cdns3mod]
- Read of size 4 at addr 0000000000000028 by task repro/86
+ BUG: KASAN: null-ptr-deref in dma_interrupt+0xff/0x230 [glue]
+ Read of size 8 at addr 0000000000000278 by task swapper/1/0
+ CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
  Call Trace:
-  <TASK>
-  cdns_role_stop+0x53/0xe0 [cdns3mod]
-  cdns_role_set+0x9f/0xe0 [cdns3mod]
-  usb_role_switch_set_role+0x6d/0xd0 [roles]
-  role_store+0x85/0xf0 [roles]
-  kernfs_fop_write_iter+0x1f3/0x2b0
-  vfs_write+0x5fd/0x7d0
-  ksys_write+0xc9/0x160
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000028
- RIP: 0010:cdns_role_stop+0x53/0xe0 [cdns3mod]
+  <IRQ>
+  dma_interrupt+0xff/0x230 [glue]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_simple_irq+0xdf/0x100
+  handle_irq_desc+0x60/0x80
+  fire_in_hardirq+0x21/0x40 [irq_stub]
+  irq_work_single+0x94/0x110
+  </IRQ>
+ BUG: kernel NULL pointer dereference, address: 0000000000000278
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+ RIP: 0010:dma_interrupt+0xff/0x230 [glue]
 
-cdns_role_start() has had the matching check (core.c:39) since the
-driver was added, and both functions are called one after the other from
-cdns_role_set(); the stop side never got one.  The role attribute is also
-writable by whoever holds the role switch through the role-switch class,
-not only through sysfs.
+Move the request from ldma_init_v22() into intel_ldma_probe(), after
+ldma_dev_init() resets the controller and clears the channel interrupts.
+The new request is guarded by d->ver == DMA_VER22, the only version that
+calls ldma_init_v22().  By this point d->chans, d->wq, every channel's
+work and vchan, and the controller state are ready.  A failed request
+returns before dma_async_device_register(); devres releases the managed
+resources on probe failure as before.
 
-Return early from cdns_role_stop() when the slot is empty, as
-cdns_role_start() already does.  Inside the window this only skips the
-stop call; cdns_role_set() then runs cdns_role_start(), which reports
--ENXIO for the same missing slot.  Outside the window nothing changes: a
-slot holding a role driver is never NULL.
-
-Fixes: 7733f6c32e36 ("usb: cdns3: Add Cadence USB3 DRD Driver")
+Fixes: 32d31c79a1a4fbc48aab594a4dc9ffa087ab59a3 ("dmaengine: Add Intel LGM SoC DMA support.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/usb/cdns3/core.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/dma/lgm/lgm-dma.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-Tested in a QEMU guest on a 7.4-rc6 kernel with KASAN and lockdep.  The
-driver is built unmodified from that tree as a module; a stub module
-registers a platform device named "cdns-usb3" with three dummy IRQs, 16 KB
-of reserved memory as its three MEM resources, and the usb-role-switch
-property.  A kretprobe on usb_role_switch_register() then holds the probe
-for 2 s, and a second CPU writes "device" to the role attribute inside
-that window: the report above in 3/3 runs.  Without the kretprobe the
-window lasts from usb_role_switch_register() to cdns_idle_init() and was
-not measured here.  With this patch applied, no report in 1/1 run, and the
-write returned -ENXIO.  checkpatch --strict is clean and the patch applies
-to master b3b75d4f18c4.
+Tested on the shared v7.3 KASAN + lockdep kernel.  The module was built
+out-of-tree from the unmodified lgm-dma.c; the #include wrapper only adds
+MODULE_LICENSE.  A stub module supplied a v2.2 controller's register page,
+OF node and a virtual IRQ, and a kretprobe held the probe for 1.5 s after
+devm_request_threaded_irq() returned while a timer injected channel 1
+interrupts on CPU1.  Without this change the guest reported the KASAN
+NULL dereference above and panicked in 3/3 runs; with this change the
+same test completed 200 injections with no report in 2/2 runs.  The test
+is synthetic: it demonstrates the ordering window and its consequence,
+not a natural occurrence on hardware.  On master b3b75d4f18c4 the patch
+applies with git am and checkpatch --strict reports no errors or
+warnings.
 
 A reproducer is available privately on request.
 
-diff --git a/drivers/usb/cdns3/core.c b/drivers/usb/cdns3/core.c
-index 0c455a46a8f9..792df0b944fe 100644
---- a/drivers/usb/cdns3/core.c
-+++ b/drivers/usb/cdns3/core.c
-@@ -58,6 +58,9 @@ static void cdns_role_stop(struct cdns *cdns)
- 	if (WARN_ON(role > USB_ROLE_DEVICE))
- 		return;
+
+diff --git a/drivers/dma/lgm/lgm-dma.c b/drivers/dma/lgm/lgm-dma.c
+index fb024946c8cf..2f72f94007d2 100644
+--- a/drivers/dma/lgm/lgm-dma.c
++++ b/drivers/dma/lgm/lgm-dma.c
+@@ -1445,11 +1445,6 @@ static int ldma_init_v22(struct ldma_dev *d, struct platform_device *pdev)
+ 	if (d->irq < 0)
+ 		return d->irq;
  
-+	if (!cdns->roles[role])
-+		return;
+-	ret = devm_request_irq(&pdev->dev, d->irq, dma_interrupt, 0,
+-			       DRIVER_NAME, d);
+-	if (ret)
+-		return ret;
+-
+ 	d->wq = alloc_ordered_workqueue("dma_wq", WQ_MEM_RECLAIM |
+ 			WQ_HIGHPRI);
+ 	if (!d->wq)
+@@ -1694,6 +1689,13 @@ static int intel_ldma_probe(struct platform_device *pdev)
+ 
+ 	ldma_dev_init(d);
+ 
++	if (d->ver == DMA_VER22) {
++		ret = devm_request_irq(&pdev->dev, d->irq, dma_interrupt, 0,
++				       DRIVER_NAME, d);
++		if (ret)
++			return ret;
++	}
 +
- 	if (cdns->roles[role]->state == CDNS_ROLE_STATE_INACTIVE)
- 		return;
- 
+ 	ret = dma_async_device_register(dma_dev);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to register slave DMA engine device\n");
 -- 
 2.43.0
 
