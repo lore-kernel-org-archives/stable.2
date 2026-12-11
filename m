@@ -1,77 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979690;
-	b=rKdggjZ0WJuqGwfbqIa6+VxHXYaKBFCbBfYoWsI1L6kcAzd70kSYGfFcxZK/ogTh9W/3
-	 ZfWJ4yystu966WE7cyWozX+cjhcc/j2x+/O6FPZf1K82d4aISyH2qzeeH61Ke6pE/npx/
-	 JbPoh3o2Uhvosp1FGCQN3g9k3Oh/xC35i/TgaEmwgiPOXlwDJndvWIlLl3vwN/IGrcLlm
-	 M3cnduywFaZeYm/VxM4Xlo9PHCywPYNadZ/rPtdYuhc8tEnxR8XgRKC0xAMbXGEI0yyab
-	 26wUHnquS7GyZklvAR9FQLBgPh/aJu89KELU32IwZEm7qE9RFGJzhIt54v9Zgk2XJ0w==
+	t=1796979726;
+	b=r5f0o5ApmS8ebM+BvaSPvPFLpPlwoWJCEaUE1/t0Wsl0jiGU6cpZLSidwAHiwbWIQ4nP
+	 vX+A6D3vwUKnVidrl1oS9E2WL6CurFzVHdNH/6kIDmnzUIRHmSzEb9QKIahlLF2CLnEov
+	 uWkibBy3AQ4xiDn6hyz+GF028bWMED2S+osR1hy7hpJLjRVygBDqHo4EXDUboDIjrJ1V3
+	 6dw6iogE7VxEhTqXlOxJyJLFzj8hk7aOp40uZQ+MDKGgT0PDaf2Fxn+8RXrV+zfniXekp
+	 FTMvC0v9YHlwZYYBsrFHIkyPaaH3d6KWv+cU2FFj03zq/QWaYHFJc90XgAT3KSIKCdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979690;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Date:From:To:CC:Subject:Message-ID:Reply-To:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 Precedence:Priority:Organization:X-ClientProxiedBy;
-	bh=EbZV1lHbwutcDrsAkjbKmWydBgrWxmM7h8L5Vzz25ro=;
-	b=Esa/IpoxMxUALSrztJdQCxOgVnXs3OWzBHhXEaltBDIpMjHklBB/2AkC3IitO30V1nj6
-	 SlTIhKlvynPdrwzyJpcsTbGNiDv4buKottUTUznWjYamYSbq7lkg5VK/Kg5B54FF5GdiW
-	 Zktey/N4/xnpZYFJOTd+5m7nwXPL875g4mAA66seKgI4DHC8uIebSwYJ1oBwKeNSe2Pp5
-	 zh2hH/SuZ6s+W0xH1x3Ox3JTSvCzjJTSHXdzC3qi3nq6myik7+PET/08psqq+8u5jSbO/
-	 D0twzRCDA/n96h6JaXPo2MBg1iuNtCJ1w1f4/HEb8HycvGG/4s+PDDWeubBRzSPWB/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979726;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-QQ-SENDSIZE:
+	 Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=t3uzV6FMckcAoRxRJg42DMpNOOID1VGqC7L3Ch/GovI=;
+	b=nixOFSfPo9QaRsGMvEV2BZ0Pf4Mhr2JPi2yfSVS/LwAGP5a2om5QUZf6XCohGoUh0cPp
+	 Rifu0DXeLfT0luicv0ENmS75SF8zJysuUqhVT63VPSCswTByaNjRZfeZrogrwQ1XzqMQM
+	 mi1lEgq0pp6ZutWXSuQbEaAnftkKCfmA64WkEaYrhOEvQwPgdwuJQQSeskm7dJsLZpi3E
+	 xH0SmJAG9ZARaszlqBo9Pxlh6sCqqxO33g26CcYT2AFje/UCV+GoOg8Gv7aajzxzuENEN
+	 uB4x2dFwXa82GY//RUkx3Z4ZRCr2O/TfXP5e6yHcioglt51WkEbe0TvNyvgsCti38JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=LTLHAMUB;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	dmarc=pass header.from=ugreen.com;
+	spf=pass smtp.mailfrom=ugreen.com;
+	dkim=pass header.d=ugreen.com header.i=@ugreen.com header.a=rsa-sha256 header.s=pkvm2402 header.b="LYxa8/wK";
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A07C606A33E
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:01:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A07C606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5721606A680;
+	Fri, 11 Dec 2026 09:01:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5721606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ugreen.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ugreen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=LTLHAMUB
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id 468AC207FB;
-	Fri, 11 Dec 2026 10:01:24 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id 4sdH05sfa2Jm; Fri, 11 Dec 2026 10:01:23 +0100 (CET)
-Received: from EXCH-02.secunet.de (rl2.secunet.de [10.32.0.232])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 453BD2080B;
-	Fri, 11 Dec 2026 10:01:23 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 453BD2080B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796979683;
-	bh=EbZV1lHbwutcDrsAkjbKmWydBgrWxmM7h8L5Vzz25ro=;
-	h=Date:From:To:CC:Subject:Reply-To:References:In-Reply-To:From;
-	b=LTLHAMUBt7834qF2gRRc1UUfcQ1YkzWbxoGABoaxENpKV4xd93stHbe3iRi6FOCvg
-	 5YHrw8XiqvVx/Sq1AiBJXRmhK4qbcFil0zGViPHTpreltIwF5sj88mSeRhh3Krq3Xo
-	 14vNY04ErlqGACkDnKVLvmIiM1HAXwQdgVUtgFX6lBalFtwQo8xrWzbNHD4UVbv2gG
-	 dl7ECHY7sv+byMkSR/Jnaco8Z5Vec7cFZK+mFZEPDpgpy0UrMSmAdePiGJ0elfnYer
-	 5MRiPoBsAs7qIv7UcT70n5fba5qp3aSGk/BoxXN3pjJcZTPe8zKWnI2TDet6xNShut
-	 4rf+5MZTaX7rg==
-Received: from moon.secunet.de (172.18.149.1) by EXCH-02.secunet.de
- (10.32.0.172) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Fri, 11 Dec
- 2026 10:01:22 +0100
-Date: Fri, 11 Dec 2026 10:01:20 +0100
-From: Antony Antony <antony.antony@secunet.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-CC: <stable@vger.kernel.org>, <patches@lists.linux.dev>, Antony Antony
-	<antony.antony@secunet.com>, Steffen Klassert <steffen.klassert@secunet.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: Re: [PATCH 6.18 318/588] xfrm: state: exact mark/mask match for
- SPI-keyed control-plane SA lookups
-Message-ID: <axu74EnbSCdsUZY3@moon.secunet.de>
-Reply-To: <antony.antony@secunet.com>
-References: <20261210134031.977578958@linuxfoundation.org>
- <20261210134040.184262837@linuxfoundation.org>
+	dkim=pass (1024-bit key, unprotected) header.d=ugreen.com header.i=@ugreen.com header.a=rsa-sha256 header.s=pkvm2402 header.b=LYxa8/wK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ugreen.com;
+	s=pkvm2402; t=1796979577;
+	bh=t3uzV6FMckcAoRxRJg42DMpNOOID1VGqC7L3Ch/GovI=;
+	h=From:To:Subject:Date:Message-Id:MIME-Version;
+	b=LYxa8/wKtUGhx8Ep1l541UtRWoYiP3bOm+pJhJihm+jU4F2/PXorD3odO/hvSaG8X
+	 TpO+DSKkheBOPoEmmWYeITX1rrKXwqspbviDw2x/NG8YTsj44pXJPn7BCvsKs6C36C
+	 4/wl30W15cgn3/Ry1i2jAL7XNAadeH/QC/V9uk0o=
+X-QQ-mid: esmtpsz16t1796979571teac5ef44
+X-QQ-Originating-IP: xri5pjHiDcZaiyYX/F0/zEjiQHeQIo7+1uUidRh+n78=
+Received: from exmail.qq.com ( [113.88.79.169])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 11 Dec 2026 16:59:25 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 8514937870315687621
+From: Hanson Wang <hanson.wang@ugreen.com>
+To: netdev@vger.kernel.org
+Cc: Sukhdeep Singh <sukhdeeps@marvell.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v4] net: atlantic: quiesce queue wakeups before stopping TX
+Date: Fri, 11 Dec 2026 16:59:22 +0800
+Message-Id: <20261211085922.1100692-1-hanson.wang@ugreen.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,263 +70,190 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261210134040.184262837@linuxfoundation.org>
-Precedence: first-class
-Priority: normal
-Organization: secunet
-X-ClientProxiedBy: EXCH-01.secunet.de (10.32.0.171) To EXCH-02.secunet.de
- (10.32.0.172)
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:ugreen.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: MHmIA/tGZNQSMkdm9ygrcihUNmNNrTcK3NBRF1hNFGP7vmNizuvWQEzq
+	EeWAHeIqGPVZ6hCV233fa+9aYFFD6viM+bvutk6v1fXuChpnjrW45Y4A0wjK83UtmfW8mqh
+	/k7UpRFbLdfLC1+iqda74JyZ1YiX1uNvbmfgM8sx4Ace8XBwoiAu3Nwm8bsREk3Rxfn1kVq
+	omZ17s4rz2VFmqF0EokZtSmNDCMPagkTZ144OPU0seEJk0oT8xhRY6CHvRhgGP7f84kkW4z
+	C/KLYi/WorEKDa70YIV8jTke/NmZbYli769chJfWOxJBhvYPwwMV1+n9rXy34eQdEX+2mAu
+	W/WgH06Ppvk7daI1bIYdE8qAM+7PDscdMGq0g2wsGlSmu4Y5akbfSwCi/tWKSx1ZVaFZ+EG
+	iXZxs961YWq9+o0+I0EGCWzxumgRFDQZf8fLvLkAQOQl1dycFYCIBq2EqFaNGSu7ELZ/vW9
+	pq/NTl8GCfkkb1UPNAQutT/VWIb8cMvTGnR/Dfe8a/Oo3R3qkduYkhiucRp5xSGJF0z8Z+n
+	Qh9GmsBaOyU+7zAf2yUvVYuqW83/2nPPB3vMHPI+xzQNdT0zcm5S0p33Ksh3cL1k2CqvIFr
+	fNm/tjuxxej1WA1qS36l9LXHN6pIfwYvsInQNPDP6q6Xbj3eLHZl+AHH/iYLmZ2ZsWlF95u
+	xotyrBYmLsQsMRws+EByfUgHbWmQ8eAr/VFIyPdsBPEdHKUmH5n9HZ4+emFQyOwTX1LDicW
+	RkXBWtO0oSbkBPYnLpy4Pt4QTmXqzDBvSoW5YiTg68Jlxi6kScqzNhco7FeP+6uWbOycHBh
+	xmbWN2NItNUNwTbarSU5iLPPam/SQzCx9WTvmLrDwYgc275QOdosBO1m9yg9VRhKPAspdCm
+	inkasA6Ky7dop03uSqzIoZbLY5taZ9R6KRuw80ucKtwtpx3SnqvzsU1Ubeaqv1ZF154ySGw
+	BNEAoJIGE7qvrNUaXm4qiIKPi2sM141uLtosDCs0QvOedGadCmn0kY88+4v6At8uKrB2eA1
+	b/1qjmFDC4hTfVVw5RB/5ydtRKw6yhlcSJ9hlcrA==
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-RECHKSPAM: 0
 
-On Thu, Dec 10, 2026 at 14:36:30 +0100, Greg Kroah-Hartman wrote:
-> 6.18-stable review patch.  If anyone has any objections, please let me know.
+Changing LRO while the interface is up can panic in aq_nic_map_skb().
+A DXP4800 Plus report captures an IGMP timer transmitting on one CPU
+while dockerd is in aq_nic_init() on another:
 
-It is better not to backport it to anything older than 7.2, becasue the
-users may see it as behaviour change without and related patches
+  aq_ndev_open
+  aq_ndev_set_features
+  __netdev_update_features
+  netif_disable_lro
+  dev_disable_lro
+  devinet_sysctl_forward
 
-a9d155ea9b44 ("xfrm: add XFRM_MSG_MIGRATE_STATE for single SA migration")
+The faulting store clears dx_buff->flags with buff_ring NULL and
+sw_tail still nonzero. aq_ndev_set_features() calls aq_ndev_close()
+and aq_ndev_open() directly, so qdiscs remain active during this
+internal restart.
 
-Please drop it.
+aq_nic_stop() stops the TX queues before cancelling service work,
+freeing the link IRQ and disabling NAPI. A pending link update or
+TX completion can therefore wake the queues again. SKB transmission
+can then reach the rings after aq_nic_deinit() has freed them.
 
--antony
+Move the queue stop after those wakeup sources have been quiesced.
+Keep the rings allocated while draining them, then use a single
+netif_tx_disable() to drain SKB transmit before hw_stop() and deinit.
 
+Also block external ndo_xdp_xmit before looking up configuration or
+rings. Internal restarts leave IFF_UP set, and XDP transmit can wake
+queues through aq_nic_xmit_xdpf(). Publish the gate only after ring
+initialization, and wait for readers that passed it before stopping
+TX. The internal close only disables NAPI; it does not delete the
+normal NAPI instances or otherwise wait for an RCU grace period.
+Thus synchronize_net() is needed to drain external XDP transmitters.
 
-> 
-> ------------------
-> 
-> From: Antony Antony <antony.antony@secunet.com>
-> 
-> [ Upstream commit 6362f459bfc485d805f0439ae4566c1b014abfa4 ]
-> 
-> Add __xfrm_state_lookup_exact(); wire it into DELSA/GETSA, GETAE/NEWAE,
-> EXPIRE, MIGRATE_STATE.  xfrm_state_update() (UPDSA) keeps wildcard match
-> because ALLOCSPI's larval state may be unmarked (mark 0/0), so an
-> exact-match UPDSA would not find it and the ADD fallback would then
-> fail with -EEXIST via xfrm_state_add().
-> 
-> Fixes: 3d6acfa7641f ("xfrm: SA lookups with mark")
-> Signed-off-by: Antony Antony <antony.antony@secunet.com>
-> Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-> [ sashal: Dropped the xfrm_do_migrate_state() hunk since this tree has no MIGRATE_STATE code, and converted only the four existing lookup callers to the exact lookup. ]
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> ---
->  include/net/xfrm.h    |  3 +++
->  net/xfrm/xfrm_state.c | 56 +++++++++++++++++++++++++++++++++++--------
->  net/xfrm/xfrm_user.c  | 23 +++++++++---------
->  3 files changed, 61 insertions(+), 21 deletions(-)
-> 
-> diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-> index 8fde258d1eb24..d7fda8a8d6997 100644
-> --- a/include/net/xfrm.h
-> +++ b/include/net/xfrm.h
-> @@ -1751,6 +1751,9 @@ struct xfrm_state *xfrm_state_lookup_byaddr(struct net *net, u32 mark,
->  					    const xfrm_address_t *saddr,
->  					    u8 proto,
->  					    unsigned short family);
-> +struct xfrm_state *xfrm_state_lookup_exact(struct net *net, const struct xfrm_mark *mark,
-> +					   const xfrm_address_t *daddr, __be32 spi,
-> +					   u8 proto, unsigned short family);
->  #ifdef CONFIG_XFRM_SUB_POLICY
->  void xfrm_tmpl_sort(struct xfrm_tmpl **dst, struct xfrm_tmpl **src, int n,
->  		    unsigned short family);
-> diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-> index 0e80906227dda..5e812b1a50ff5 100644
-> --- a/net/xfrm/xfrm_state.c
-> +++ b/net/xfrm/xfrm_state.c
-> @@ -1203,11 +1203,19 @@ static struct xfrm_state *__xfrm_state_lookup_all(const struct xfrm_hash_state_p
->  	return NULL;
->  }
->  
-> -static struct xfrm_state *__xfrm_state_lookup(const struct xfrm_hash_state_ptrs *state_ptrs,
-> -					      u32 mark,
-> -					      const xfrm_address_t *daddr,
-> -					      __be32 spi, u8 proto,
-> -					      unsigned short family)
-> +static bool xfrm_state_mark_matches(const struct xfrm_state *x, u32 mark, u32 mask, bool exact)
-> +{
-> +	if (exact)
-> +		return x->mark.v == mark && x->mark.m == mask;
-> +	return (mark & x->mark.m) == x->mark.v;
-> +}
-> +
-> +static struct xfrm_state *
-> +__xfrm_state_lookup(const struct xfrm_hash_state_ptrs *state_ptrs,
-> +		    u32 mark, u32 mask, bool exact,
-> +		    const xfrm_address_t *daddr,
-> +		    __be32 spi, u8 proto,
-> +		    unsigned short family)
->  {
->  	unsigned int h = __xfrm_spi_hash(daddr, spi, proto, family, state_ptrs->hmask);
->  	struct xfrm_state *x;
-> @@ -1219,7 +1227,7 @@ static struct xfrm_state *__xfrm_state_lookup(const struct xfrm_hash_state_ptrs
->  		    !xfrm_addr_equal(&x->id.daddr, daddr, family))
->  			continue;
->  
-> -		if ((mark & x->mark.m) != x->mark.v)
-> +		if (!xfrm_state_mark_matches(x, mark, mask, exact))
->  			continue;
->  		if (!xfrm_state_hold_rcu(x))
->  			continue;
-> @@ -1229,6 +1237,17 @@ static struct xfrm_state *__xfrm_state_lookup(const struct xfrm_hash_state_ptrs
->  	return NULL;
->  }
->  
-> +static struct xfrm_state *
-> +__xfrm_state_lookup_exact(const struct xfrm_hash_state_ptrs *state_ptrs,
-> +			  const struct xfrm_mark *mark,
-> +			  const xfrm_address_t *daddr,
-> +			  __be32 spi, u8 proto,
-> +			  unsigned short family)
-> +{
-> +	return __xfrm_state_lookup(state_ptrs, mark->v, mark->m, true,
-> +				   daddr, spi, proto, family);
-> +}
-> +
->  struct xfrm_state *xfrm_input_state_lookup(struct net *net, u32 mark,
->  					   const xfrm_address_t *daddr,
->  					   __be32 spi, u8 proto,
-> @@ -1259,7 +1278,7 @@ struct xfrm_state *xfrm_input_state_lookup(struct net *net, u32 mark,
->  
->  	xfrm_hash_ptrs_get(net, &state_ptrs);
->  
-> -	x = __xfrm_state_lookup(&state_ptrs, mark, daddr, spi, proto, family);
-> +	x = __xfrm_state_lookup(&state_ptrs, mark, 0, false, daddr, spi, proto, family);
->  	if (x) {
->  		spin_lock(&net->xfrm.xfrm_state_lock);
->  		if (x->km.state != XFRM_STATE_VALID) {
-> @@ -1309,7 +1328,7 @@ static struct xfrm_state *__xfrm_state_lookup_byaddr(const struct xfrm_hash_stat
->  	return NULL;
->  }
->  
-> -static inline struct xfrm_state *
-> +static struct xfrm_state *
->  __xfrm_state_locate(struct xfrm_state *x, int use_spi, int family)
->  {
->  	struct xfrm_hash_state_ptrs state_ptrs;
-> @@ -1319,7 +1338,7 @@ __xfrm_state_locate(struct xfrm_state *x, int use_spi, int family)
->  	xfrm_hash_ptrs_get(net, &state_ptrs);
->  
->  	if (use_spi)
-> -		return __xfrm_state_lookup(&state_ptrs, mark, &x->id.daddr,
-> +		return __xfrm_state_lookup(&state_ptrs, mark, 0, false, &x->id.daddr,
->  					   x->id.spi, x->id.proto, family);
->  	else
->  		return __xfrm_state_lookup_byaddr(&state_ptrs, mark,
-> @@ -2371,7 +2390,7 @@ xfrm_state_lookup(struct net *net, u32 mark, const xfrm_address_t *daddr, __be32
->  	rcu_read_lock();
->  	xfrm_hash_ptrs_get(net, &state_ptrs);
->  
-> -	x = __xfrm_state_lookup(&state_ptrs, mark, daddr, spi, proto, family);
-> +	x = __xfrm_state_lookup(&state_ptrs, mark, 0, false, daddr, spi, proto, family);
->  	rcu_read_unlock();
->  	return x;
->  }
-> @@ -2395,6 +2414,23 @@ xfrm_state_lookup_byaddr(struct net *net, u32 mark,
->  }
->  EXPORT_SYMBOL(xfrm_state_lookup_byaddr);
->  
-> +struct xfrm_state *
-> +xfrm_state_lookup_exact(struct net *net, const struct xfrm_mark *mark,
-> +			const xfrm_address_t *daddr, __be32 spi,
-> +			u8 proto, unsigned short family)
-> +{
-> +	struct xfrm_hash_state_ptrs state_ptrs;
-> +	struct xfrm_state *x;
-> +
-> +	rcu_read_lock();
-> +	xfrm_hash_ptrs_get(net, &state_ptrs);
-> +
-> +	x = __xfrm_state_lookup_exact(&state_ptrs, mark, daddr, spi, proto, family);
-> +	rcu_read_unlock();
-> +	return x;
-> +}
-> +EXPORT_SYMBOL(xfrm_state_lookup_exact);
-> +
->  struct xfrm_state *
->  xfrm_find_acq(struct net *net, const struct xfrm_mark *mark, u8 mode, u32 reqid,
->  	      u32 if_id, u32 pcpu_num, u8 proto, const xfrm_address_t *daddr,
-> diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-> index 2646ac6e7a1db..d923df2c6679f 100644
-> --- a/net/xfrm/xfrm_user.c
-> +++ b/net/xfrm/xfrm_user.c
-> @@ -1070,11 +1070,12 @@ static struct xfrm_state *xfrm_user_state_lookup(struct net *net,
->  	struct xfrm_state *x = NULL;
->  	struct xfrm_mark m;
->  	int err;
-> -	u32 mark = xfrm_mark_get(attrs, &m);
-> +
-> +	xfrm_mark_get(attrs, &m);
->  
->  	if (xfrm_id_proto_match(p->proto, IPSEC_PROTO_ANY)) {
->  		err = -ESRCH;
-> -		x = xfrm_state_lookup(net, mark, &p->daddr, p->spi, p->proto, p->family);
-> +		x = xfrm_state_lookup_exact(net, &m, &p->daddr, p->spi, p->proto, p->family);
->  	} else {
->  		xfrm_address_t *saddr = NULL;
->  
-> @@ -1085,7 +1086,7 @@ static struct xfrm_state *xfrm_user_state_lookup(struct net *net,
->  		}
->  
->  		err = -ESRCH;
-> -		x = xfrm_state_lookup_byaddr(net, mark,
-> +		x = xfrm_state_lookup_byaddr(net, m.v & m.m,
->  					     &p->daddr, saddr,
->  					     p->proto, p->family);
->  	}
-> @@ -2751,14 +2752,13 @@ static int xfrm_get_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
->  	struct sk_buff *r_skb;
->  	int err;
->  	struct km_event c;
-> -	u32 mark;
->  	struct xfrm_mark m;
->  	struct xfrm_aevent_id *p = nlmsg_data(nlh);
->  	struct xfrm_usersa_id *id = &p->sa_id;
->  
-> -	mark = xfrm_mark_get(attrs, &m);
-> +	xfrm_mark_get(attrs, &m);
->  
-> -	x = xfrm_state_lookup(net, mark, &id->daddr, id->spi, id->proto, id->family);
-> +	x = xfrm_state_lookup_exact(net, &m, &id->daddr, id->spi, id->proto, id->family);
->  	if (x == NULL)
->  		return -ESRCH;
->  
-> @@ -2799,7 +2799,6 @@ static int xfrm_new_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
->  	struct xfrm_state *x;
->  	struct km_event c;
->  	int err = -EINVAL;
-> -	u32 mark = 0;
->  	struct xfrm_mark m;
->  	struct xfrm_aevent_id *p = nlmsg_data(nlh);
->  	struct nlattr *rp = attrs[XFRMA_REPLAY_VAL];
-> @@ -2819,9 +2818,10 @@ static int xfrm_new_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
->  		return err;
->  	}
->  
-> -	mark = xfrm_mark_get(attrs, &m);
-> +	xfrm_mark_get(attrs, &m);
->  
-> -	x = xfrm_state_lookup(net, mark, &p->sa_id.daddr, p->sa_id.spi, p->sa_id.proto, p->sa_id.family);
-> +	x = xfrm_state_lookup_exact(net, &m, &p->sa_id.daddr, p->sa_id.spi,
-> +				    p->sa_id.proto, p->sa_id.family);
->  	if (x == NULL)
->  		return -ESRCH;
->  
-> @@ -2955,9 +2955,10 @@ static int xfrm_add_sa_expire(struct sk_buff *skb, struct nlmsghdr *nlh,
->  	struct xfrm_user_expire *ue = nlmsg_data(nlh);
->  	struct xfrm_usersa_info *p = &ue->state;
->  	struct xfrm_mark m;
-> -	u32 mark = xfrm_mark_get(attrs, &m);
->  
-> -	x = xfrm_state_lookup(net, mark, &p->id.daddr, p->id.spi, p->id.proto, p->family);
-> +	xfrm_mark_get(attrs, &m);
-> +
-> +	x = xfrm_state_lookup_exact(net, &m, &p->id.daddr, p->id.spi, p->id.proto, p->family);
->  
->  	err = -ENOENT;
->  	if (x == NULL)
-> -- 
-> 2.53.0
-> 
-> 
-> 
+The unpatched driver reproduced the oops after about 30 iterations
+of the aging test. With this patch applied, 1000 iterations completed
+without the oops on both mainline and 6.18.15.
+
+Fixes: 3aec6412e007 ("aquantia: Fix Tx queue hangups")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/netdev/20261109071935.2945421-1-hanson.wang@ugreen.com/
+Signed-off-by: Hanson Wang <hanson.wang@ugreen.com>
+---
+Changes in v4:
+- Move the single TX queue stop after service work, IRQs, NAPI and
+  admitted external XDP transmitters have been drained. Do not stop
+  the queues twice.
+- Explain why synchronize_net() is still required: the internal close
+  disables the destination device's NAPI but does not delete it, and
+  external XDP transmitters can run from another device's NAPI.
+- Include the new DXP4800 Plus report showing an IGMP transmit racing
+  with dockerd disabling LRO through devinet_sysctl_forward().
+
+Previous version:
+https://lore.kernel.org/netdev/20261109071935.2945421-1-hanson.wang@ugreen.com/
+
+Validation:
+- GCC 12, x86_64, W=1: all atlantic objects compile and link into
+  atlantic.o with PTP and MACsec enabled, and with both disabled.
+- The same change builds against the affected product's 6.18.15 tree
+  with its saved configuration, except BTF generation is disabled.
+- checkpatch.pl --strict: no errors, warnings or checks.
+- Aging: the unpatched driver oopsed after about 30 iterations.
+  With this patch, 1000 iterations passed on mainline and on 6.18.15.
+
+ drivers/net/ethernet/aquantia/atlantic/aq_nic.c | 17 +++++++++++++++--
+ drivers/net/ethernet/aquantia/atlantic/aq_nic.h |  2 ++
+ .../net/ethernet/aquantia/atlantic/aq_ring.c    | 11 +++++++++++
+ 3 files changed, 28 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+index 42e0fe9248f28..8f53e5364fb69 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
++++ b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+@@ -597,6 +597,8 @@ int aq_nic_start(struct aq_nic_s *self)
+ 
+ 		netdev_set_tc_queue(self->ndev, i, self->aq_vecs, offset);
+ 	}
++	/* Publish the initialized rings to external XDP transmitters. */
++	smp_store_release(&self->xdp_tx_enabled, true);
+ 	netif_tx_start_all_queues(self->ndev);
+ 
+ err_exit:
+@@ -1428,8 +1430,7 @@ int aq_nic_stop(struct aq_nic_s *self)
+ {
+ 	unsigned int i = 0U;
+ 
+-	netif_tx_disable(self->ndev);
+-	netif_carrier_off(self->ndev);
++	WRITE_ONCE(self->xdp_tx_enabled, false);
+ 
+ 	timer_delete_sync(&self->service_timer);
+ 	cancel_work_sync(&self->service_task);
+@@ -1448,6 +1449,18 @@ int aq_nic_stop(struct aq_nic_s *self)
+ 
+ 	aq_ptp_ring_stop(self);
+ 
++	/* Internal restarts disable NAPI without deleting it, so there is
++	 * no implicit RCU grace period. Drain external XDP transmitters
++	 * that passed the admission gate before stopping the TX queues.
++	 */
++	synchronize_net();
++
++	/* Service work, IRQs, NAPI and external XDP can no longer wake
++	 * queues. Drain SKB transmit before aq_nic_deinit() frees rings.
++	 */
++	netif_tx_disable(self->ndev);
++	netif_carrier_off(self->ndev);
++
+ 	return self->aq_hw_ops->hw_stop(self->aq_hw);
+ }
+ 
+diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_nic.h b/drivers/net/ethernet/aquantia/atlantic/aq_nic.h
+index ad33f8586532b..84ac097ba1240 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/aq_nic.h
++++ b/drivers/net/ethernet/aquantia/atlantic/aq_nic.h
+@@ -136,6 +136,8 @@ struct aq_nic_s {
+ 	unsigned int packet_filter;
+ 	unsigned int power_state;
+ 	u8 port;
++	/* Admission gate for ndo_xdp_xmit, drained with synchronize_net(). */
++	bool xdp_tx_enabled;
+ 	const struct aq_hw_ops *aq_hw_ops;
+ 	const struct aq_fw_ops *aq_fw_ops;
+ 	struct aq_nic_cfg_s aq_nic_cfg;
+diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_ring.c b/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
+index e1193c6719d9d..6ff916fe25e42 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
++++ b/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
+@@ -19,6 +19,7 @@
+ #include <linux/bpf_trace.h>
+ #include <linux/netdevice.h>
+ #include <linux/etherdevice.h>
++#include <linux/rcupdate.h>
+ 
+ static void aq_get_rxpages_xdp(struct aq_ring_buff_s *buff,
+ 			       struct xdp_buff *xdp)
+@@ -422,6 +423,14 @@ int aq_xdp_xmit(struct net_device *dev, int num_frames,
+ 	struct aq_nic_cfg_s *aq_cfg;
+ 	struct aq_ring_s *ring;
+ 
++	/* Cover configuration and ring lookups as well as transmission. */
++	rcu_read_lock();
++	/* Pair with aq_nic_start() to observe initialized rings. */
++	if (unlikely(!smp_load_acquire(&aq_nic->xdp_tx_enabled))) {
++		rcu_read_unlock();
++		return -ENETDOWN;
++	}
++
+ 	aq_cfg = aq_nic_get_cfg(aq_nic);
+ 	vec = cpu % aq_cfg->vecs;
+ 	ring = aq_nic->aq_ring_tx[AQ_NIC_CFG_TCVEC2RING(aq_cfg, 0, vec)];
+@@ -433,6 +442,8 @@ int aq_xdp_xmit(struct net_device *dev, int num_frames,
+ 			drop++;
+ 	}
+ 
++	rcu_read_unlock();
++
+ 	return num_frames - drop;
+ }
+ 
+
+base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
+-- 
+2.34.1
+
