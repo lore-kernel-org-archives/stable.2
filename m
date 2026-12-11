@@ -1,90 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959551;
-	b=l36wizxX5Gju+Vj/+gBWi4SErkjYSPdQ179bFkghB9QMH1A9kyHaHeMHd1d3tHHzFlid
-	 9R2CtdXBz2IW3cxYTBS2bgHuK+x6J2wHzuowq8uuMzlR/zwxyjuMY16ewyLHV2HBu3bB1
-	 0cIMn/fJZVl3srbwd243m7qigxwVisZc6xZCCyKyse8JwhEYY9cm++em++oeM9tw2p60f
-	 DJ7jioeT0UmFOgqkcI9hYFHlpBTMwloCO54yMqI9AvnjIY7RmLd1Drmsm6d5KkeBk5uiA
-	 Dz4J0pW0VnroZzRsoOqotbNSu1j0vQbaAksho2LFWFQFl/fH2VQS5a695hCn7TnKumg==
+	t=1796959761;
+	b=DYsz+AAcGMf6g4ymdNV6BmGaoAB7atga4LmjL/Eew61AkNkqN1lTMU6b+Xwf5OJZ4q3S
+	 p2Rnb42VL+yVUb1LPiALwwijyVcQvMC+wCuNQy/r0GajWcO5kpo7u96zmUb160z1dak2z
+	 wWF+UVIfr+d6KV/fU0IPf4SR9+pXAgx2qzNKoUk3Qh/ancQYoFSlLxDk2aaSJonDxUzv4
+	 GQMbF6dz6EQzKcJJab1NUaQQdcpJaXUlc06eQk9dKKUtSef0XsaH67zjHb1Ofdcs4zg5j
+	 /k0+CAiuGErSVZ/ZFJsiqzlpQ++0fi8T4RSCtcP+m3a8VCaHsAGhLF/QsnvJd0V/9eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959551;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=u9IaNAJAGOCZrtHYxcRH5VmTAVgoCO6SY324Yi1YYAQ=;
-	b=VuNqQbhwT+oY8Mx8km6ab8qXhby8+M65bwS2oa+ulpyf+kT+WFh9aCvzxRAWy8TpVlqz
-	 xvmluY73OFHUsEr5XkdaFbUzVx2o+NBHzTTRMtw7yf57TgoYODnOv5I1rPnb4iXaik+5U
-	 My9XW19tin2AmObf/z4Azyi6Y0mtWjfRuP4mRqKFd3UFPJr+fcejVdUIJCBmHT7bRku4q
-	 nUHvDiNw36SOS2GYMtmNqhf+Gfi4U2I2PpKWMqCynZKyeBVq+ZWyVreV7LSDlKY/mtjFH
-	 wfwswJlHnNwTe6QxwWDkb/ZQb6JrAECzeatusd8ykh1blkHIddchJgnhUd89/jfgaCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959761;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=eAcwqZHxwNnd+zRkVxinCNzpuLXROXYdwbrw4iepR/c=;
+	b=zrcKVZqWhxdQFRmLV0Uh7hJjopkzdtNPNmCs9KzhMOtxvdZkrhA0G8Vyw6QRVVktShZg
+	 WGdt9gAZ7qZIeESoUxOwVEN16jzLVM7simbUeGJHCknyNhBXyhhH4npQbVsPGVOX+0u3h
+	 IM+UUKabmO+5fRj5ZGdQrmt1x5DgWNr33ESbLXxMG8us1dZesXyzoLH2hNU1z1HvuwzU1
+	 D6vER7FvHj1MeAmt3otQPFj4gJQTR07E6uOByTeZgb/m1qX6P+qI9WGa8O9U6UJdVBTr5
+	 znxjpiAST9KX1YFSq1UNPTZizOXCijPUNADgeRdeXQKshxYCTHJ5OxFfEfx0X+dUUZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DLSEAuSO;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cG5GsY1N;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AAC3606A327;
-	Fri, 11 Dec 2026 03:25:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AAC3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2606F606A31A;
+	Fri, 11 Dec 2026 03:29:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2606F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DLSEAuSO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796959552; x=1828495552;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=Id0FeiNF57UBAxzr57hox5nVVGHjUwrxwLvK08WWqaI=;
-  b=DLSEAuSOnFHJsI0Es8BOqwBV3p/24p6Gr6lm4KS76ml9s1E5Nq/q3HWw
-   YXUiSoyX8SqSoV+y/Ku7f1SSkT9+Dp0rCRZN5QblchZ3ClRgM9GOmlOAp
-   LnpO1aCnnudBN+QrgxhiUdCGMCUlV7KTahu3pHerJhDHsiPDxj8CrkvSf
-   O0PfTnEz/t1kRGY0tcK+gQ7ztzy9U4iazTg+QDZQbbcbnhPyJEqdfs0gb
-   RtRDrLQkUspA3uAIzW+xiGjT8GAYTD93/+khk312Zc5rgvQTgYSWbkWOt
-   2eUUFdv+3ntQPRkxjRb/1AX25qemYG3aPSSQzw9sexiW0ow8UvvnkN3Jz
-   w==;
-X-CSE-ConnectionGUID: py+YCLGFQZ2OQ/jkq6OCGA==
-X-CSE-MsgGUID: 4BvbRQKDTf25kARxicm6dw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="415152"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="415152"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:25:51 -0800
-X-CSE-ConnectionGUID: Gdog+4WpRviqiNxDGu8pIg==
-X-CSE-MsgGUID: kYHzcjiURVK6skswWIElHw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15912968"
-Received: from emr-371.sh.intel.com ([10.112.106.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:25:47 -0800
-From: Baoli Zhang <baoli.zhang@linux.intel.com>
-To: intel-xe@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cG5GsY1N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=eA
+	cwqZHxwNnd+zRkVxinCNzpuLXROXYdwbrw4iepR/c=; b=cG5GsY1N76JtMhsMFJ
+	xVquhVvuegQQlS7aDfigcZ/asQ683jFffHB2nw6G595TNOvsvrtRmdugx/J7c0i5
+	kWDKulFUXvmC4d97FqgedPTYIhtNlRBNqkwnnwPWcIAdVaxvLusg2QCR+vr5Co1r
+	GYWesXCY3LfhgERCALNbddVU4=
+Received: from LUOBO-DINQG8T.hobot.cc (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wA3FBDvbRtrglGaNw--.16458S2;
+	Fri, 11 Dec 2026 11:28:50 +0800 (CST)
+From: Rui Wang <wr574332525@163.com>
+To: andriy.shevchenko@linux.intel.com
+Cc: ilpo.jarvinen@linux.intel.com,
+	gregkh@linuxfoundation.org,
+	jirislaby@kernel.org,
+	linux-serial@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	matthew.brost@intel.com,
-	thomas.hellstrom@linux.intel.com,
-	matthew.auld@intel.com,
-	rodrigo.vivi@intel.com,
-	himal.prasad.ghimiray@intel.com,
-	honghuan@amd.com,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	Baoli Zhang <baoli.zhang@linux.intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/4] drm/xe: Reject binding a VM-private BO into another VM
-Date: Fri, 11 Dec 2026 11:25:33 +0800
-Message-ID: <20261211032536.115470-2-baoli.zhang@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211032536.115470-1-baoli.zhang@linux.intel.com>
-References: <20261211032536.115470-1-baoli.zhang@linux.intel.com>
+	stable@vger.kernel.org,
+	wr574332525@163.com
+Subject: Re: [PATCH v3] serial: 8250_dw: Handle fractional divisor rounding carry
+Date: Fri, 11 Dec 2026 11:28:46 +0800
+Message-ID: <20261211032846.631-1-wr574332525@163.com>
+X-Mailer: git-send-email 2.53.0.windows.2
+In-Reply-To: <axrIr1ESIQmVjWMW@ashevche-desk.local>
+References: <20261210113646.418-1-wr574332525@163.com> <axrIr1ESIQmVjWMW@ashevche-desk.local>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,55 +68,61 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wA3FBDvbRtrglGaNw--.16458S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZrW5uFy5uF48WF18ury8Zrb_yoW8CFWUpr
+	Z8Kr1qkrWkKF4Ik34vyw1kuFZ5CrsxJa9rur15ArWUua15GF4SvF4IkFWY93s8uFnYy3WF
+	qr4Ut34DAa1jva7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU0dgXUUUUU=
+X-CM-SenderInfo: lzuvlkittskjqv6rljoofrz/xtbC9RM50WsbbfPxOgAA3r
 
-Syzkaller hit a series of warnings when closing a DRM file:
+Hi Andy,
 
-  WARNING: drivers/gpu/drm/xe/xe_bo.h:210 at xe_vma_destroy+0x727/0xd10 drivers/gpu/drm/xe/xe_vm.c:1271 [xe], CPU#4: syz.0.9641/58278
-  ...
-   xe_vm_close_and_put+0x821/0x1640 drivers/gpu/drm/xe/xe_vm.c:1967 [xe]
-   xe_file_close+0x249/0x350 [xe]
-  ...
-  WARNING: drivers/gpu/drm/drm_gpuvm.c:2143 at drm_gpuva_unlink+0x29b/0x390 drivers/gpu/drm/drm_gpuvm.c:2143 [drm_gpuvm], CPU#4: syz.0.9641/58278
-  WARNING: drivers/gpu/drm/drm_gpuvm.c:1661 at drm_gpuvm_bo_destroy+0x241/0x4d0 drivers/gpu/drm/drm_gpuvm.c:1661 [drm_gpuvm], CPU#4: syz.0.9641/58278
+Thanks for the review.
 
-A BO created with a vm_id shares the dma-resv of that VM, and the uAPI
-says such a BO must only ever be bound to that VM. But xe_vm_bind_ioctl()
-does not check this, so the BO can be bound into any other VM of the
-same file. The driver treats a BO with bo->vm set as private to the VM
-it is mapped in, and assumes the VM lock also covers the BO. For
-example, xe_vm_close_and_put() destroys such VMAs holding only the lock
-of the VM being closed. It then unlinks the VMA from the BO and updates
-the BO's VMA counts without holding the BO's dma-resv, which belongs to
-the other VM. Those updates can race with operations on the BO done
-under its own dma-resv, such as binds in the BO's VM or eviction.
+> No, just explain the condition what will lead to this
 
-Fix this by rejecting the bind with -EINVAL when the BO is private to
-another VM.
+I have rewritten the commit message in the prepared v4 to explain when
+rounding a fractional divisor close to one loses the carry, without the
+specific clock and baud-rate example.
 
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
----
- drivers/gpu/drm/xe/xe_vm.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+> This should embed the below check, no? Or do you expect that quot
+> can overflow even before this increment?
 
-diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
-index c774804ca5567..d23874a403e7c 100644
---- a/drivers/gpu/drm/xe/xe_vm.c
-+++ b/drivers/gpu/drm/xe/xe_vm.c
-@@ -4180,6 +4180,12 @@ int xe_vm_bind_ioctl(struct drm_device *dev, void *data, struct drm_file *file)
- 		}
- 		bos[i] = gem_to_xe_bo(gem_obj);
- 
-+		/* A BO created with a vm_id shares that VM's dma-resv */
-+		if (XE_IOCTL_DBG(xe, bos[i]->vm && bos[i]->vm != vm)) {
-+			err = -EINVAL;
-+			goto put_obj;
-+		}
-+
- 		err = xe_vm_bind_ioctl_validate_bo(xe, bos[i], addr, range,
- 						   obj_offset, pat_index, op,
- 						   bind_flags);
--- 
-2.43.0
+Yes. With uartclk = 115500000 Hz, a request for 110 baud passes the
+minimum-baud check, but the divisor calculation gives:
+
+    quot = 115500000 / (16 * 110) = 65625 (0x10059)
+
+This exceeds UART_DIV_MAX (65535). Only the low 16 bits are written to
+DLL/DLH, so the programmed divisor becomes 0x0059 (89), producing an
+incorrect baud rate. Keeping the check separate handles both this
+pre-existing case and overflow from the carry.
+
+> Does it stand for all variants of DW 8250 IP?
+
+The Synopsys UART product page explicitly lists a 16-bit integer divider:
+
+https://www.synopsys.com/designware-ip/soc-infrastructure-ip/amba/uart.html
+
+The DW_apb_uart 4.05a databook also confirms this:
+section 5.1.3, Table 5-7 (page 140) defines DLL as the lower eight bits
+of a 16-bit divisor; section 5.1.5, Table 5-9 (page 144) defines DLH as
+the upper eight bits. In both registers, bits 31:8 are reserved.
+
+I also checked the in-tree users of dw8250_setup_port(), namely the DW
+platform/ACPI and Intel LPSS drivers. Neither overrides dl_write, and
+the default writer masks both register values to eight bits:
+
+    serial_out(up, UART_DLL, value & 0xff);
+    serial_out(up, UART_DLM, value >> 8 & 0xff);
+
+Thus the divisor write path used here is limited to 16 bits. I have not
+found a wider-divisor write path among these users. The updated comment
+refers to UART_DIV_MAX and explains why the clamp is separate, rather
+than making a blanket statement about every DW IP variant.
+
+I will send v4 separately.
+
+Best regards,
+Rui Wang
 
