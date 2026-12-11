@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997021;
-	b=zIzXBrN4XxAI7iOwa38g8v6XIh1bmV/Xx6CbPlCECONvE3EdFV3fI6jlmuEQw5U63T98
-	 GgnrKdmGTbr7cYXJPeomFxIPub1IMMVCvRcpcVhfsZHb5CCB31wUZckSsR1ng014WoOH8
-	 Gc1LyHQkJp15aHUiV3X9xD2GnRuMjdq4/uv0rJfSOksULPQlHEQMdewl/n3wDvAq7NiRI
-	 oICkscqT6KBZuphVVLoGSceImETsVJY9M9hOtaBPP0SrEJxHss27LznRbMQsBWQzX3vIa
-	 xnCczom/pyeKS98YZ/gRnNBiQUQPcij88D8bYFAfAqRq872ThQCPzj2wAxbHH+Q+onQ==
+	t=1796997028;
+	b=ZvQ1Giet3xoMSVBwwSN5aw11xd+oLEkApMsPMr+P3zNQfpYmx28ZPdzMpxlQmp0g0ngd
+	 VwNhqsygWT63ul1VwYkzcNHPGgDk9mBpHqdpGsN/aiScUIUvv02VwGmYDSFEsILpVzhD9
+	 +bK7laIxNs1Nf/gpHlCau2fcjkALMAd563+xmB/SKWU4/WhZvJ9zbPhgwf25cqO2II8IK
+	 jctHvaWMr3JtPTiUL2Sshlxiynd+dMxo/IKGl0Oa58ryj9osWZ7kswyOIWOPRZopPeQMi
+	 7w7PFFHjGTTNB8sOZqo2b8gzw65u+JCR7vL9qSE0gIO6+26vrqbKwN+8h4JvOKmXKBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997028;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MhVWXdjNefKNGOoRI0sHygh1XEWx6fP7DTkpxyfCLXw=;
-	b=UQAHMJyniS/z7AEe8E0AMJ3Jsy7UC3BDCHjKAyqaABG7R8dkUi6VIGDg2cX1edczwuWk
-	 JrJFnk2K11NDoGTehR1ACYYVebnIGbdDFcb83mNrfo0V2qGN0PrhqPt0SNBXYtT4zNOvQ
-	 9WPfCtmoCQwaJBpzVO+VMCSzgXMRmcjjj78PRMphfk1XZZI8swl1N2fgjawsPng8L38Vk
-	 UYxotlvPGUpqOn3sgHZ6c64bk72nNfBCwHzIF2gLh3Y0t/bkHIqYQ9/YsXth5gnyxL/6u
-	 ahdZ7ZsIF8eBW5r55Wg5y5n7ixTNBsnN5BcRKdedfkiPm8yoUPdS02CkKFskuS4SuJQ==
+	bh=ybXY+k5/QiRsm3XsuNcEm4l6Lilt7DX/pGlfEIy5mKA=;
+	b=zcdhpGrAXTm4g7VZtUH8guPv8kW29x5ixwWWeALFuHWuTrXk5TiAC2F0mArP5Q3JUD0/
+	 PTDjlj3tfBBtZpb5/e8WVCdMsLTff6g+2O3bjCui4tjkok/pzVtabMArFc4kvWs0GT/2X
+	 uYmxAgb9e25EzBInAqopO3X+ObrTWb3BO37N6RqKHMOe7eCs2xKdjTu4tsSG08kY1N6oU
+	 HHTFPbpxBrLVT/xRmUYIKJmo7KQ1eCQHCvs8CC2Lk8n476GOOsKYWehexRm1nSeFDJMCW
+	 SYBzpq8Cma8y1TXt2pUE84OZ2bawPDAMLsUvz5AJl9yeSX3dGHWjfxDBGpGIyY2gUlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrzycSPA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjOZbuKX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1698D606A327;
-	Fri, 11 Dec 2026 13:50:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330A7606A331;
+	Fri, 11 Dec 2026 13:50:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrzycSPA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FF621F00A06;
-	Fri, 11 Dec 2026 13:50:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjOZbuKX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66CDD1F00A11;
+	Fri, 11 Dec 2026 13:50:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796997020;
-	bh=MhVWXdjNefKNGOoRI0sHygh1XEWx6fP7DTkpxyfCLXw=;
+	s=k20260515; t=1796997028;
+	bh=ybXY+k5/QiRsm3XsuNcEm4l6Lilt7DX/pGlfEIy5mKA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RrzycSPAT6FeTwdd98t8wpzbGtSmevNiwjoymxaj7M/nFQK3X9pjfnPpXlph4LsvV
-	 iqtusiJSYIg7StJtmesmQ845nunnDwD77xDdK+UdMcFw7CmO0tFnm/qln8Q79eVDME
-	 Hzgnh1FDR8Mfo6OL7IHP+BM7usNf4q161l2I4wC0QJVX877Kkb2+TAjDfGZoDI7MOG
-	 69IorCI5EhbCeTHv1CoJq0a3+2PSYRkRelFWUhmkKFjIfSForQxxYWKsbxJz+CiXUN
-	 Vmp0G3DO/PnMwwfBjwKNvDrl/Lb9+VrFBxhwFkEIs8Eg2SJgN4vVf4mwvy3/gN277W
-	 tDsxsCDii6x2A==
+	b=XjOZbuKX/Cbf0yu/F3jR3tuP3Y2InWyhFJLh+BiQg20wEYY9NvpAjcCy17RAJEowT
+	 RuyB1TfSHp1lAnmQ2HvxdHf28yMcCx9paK6nrckg0lcKvstnkqa1eq/KnaE6MdkoCj
+	 bcdSfX8zA9CdZ1XYRAh+SBjYRa+4IBVsDDvnEEc5+qkT8f/k5L+tRIYwUCn8MAiPMI
+	 Wy0WR4mIDLvKj5FMsNuAf1oiIk7CZ3O4s1ly2aqDRr4aMOguE8wDgv8938AjEFBM2L
+	 1KM9mEwLmIfuZMT3XPvV3DkpTtkB809vtVKndZYEL2S2b4DnB481AvDxoWLY2NAN23
+	 VK4+eHP19Kfvw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Marc Kleine-Budde <mkl@pengutronix.de>,
 	Vincent Mailhol <mailhol@kernel.org>,
 	Pengpeng Hou <pengpeng@iscas.ac.cn>,
 	Sebastian Haas <haas@ems-wuensche.com>,
-	Pavel Skripkin <paskripkin@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Wolfgang Grandegger <wg@grandegger.com>,
 	linux-can@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 09/10] can: ems_usb: Prevent double-free of RX DMA buffers in unlink_all_urbs()
-Date: Fri, 11 Dec 2026 13:47:52 +0000
-Message-ID: <20261211134857.3855305-10-lee@kernel.org>
+Subject: [PATCH 10/10] can: ems_usb: Call close_candev() before ems_usb_write_mode() on close
+Date: Fri, 11 Dec 2026 13:47:53 +0000
+Message-ID: <20261211134857.3855305-11-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211134857.3855305-1-lee@kernel.org>
 References: <20261211134857.3855305-1-lee@kernel.org>
@@ -66,44 +67,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ems_usb_disconnect() calls unregister_netdev(), which invokes
-ems_usb_close() and unlink_all_urbs(), and then calls
-unlink_all_urbs() a second time.  Because unlink_all_urbs() does not
-clear dev->rxbuf[i] after calling usb_free_coherent(), each RX buffer
-is freed twice.
+ems_usb_close() calls ems_usb_write_mode() before close_candev() cancels
+the CAN restart work.  A concurrent bus-off restart can invoke
+ems_usb_set_mode() -> ems_usb_write_mode() at the same time, racing on
+dev->tx_msg_buffer while a synchronous bulk URB is in flight and
+re-waking the netdev TX queue.
 
-Check dev->rxbuf[i] before calling usb_free_coherent() and set it to
-NULL afterwards.
+Move close_candev() before netif_stop_queue() and ems_usb_write_mode()
+so restart work is cancelled synchronously first.
 
-Fixes: 9969e3c5f40c ("can: ems_usb: fix memory leak")
-Closes: https://sashiko.dev/#/bug/linux-35ae4a6a-479c-4f7d-973a-6522202db4b4
+Fixes: 702171adeed3 ("ems_usb: Added support for EMS CPC-USB/ARM7 CAN/USB interface")
+Closes: https://sashiko.dev/#/bug/linux-4a4b564c-5831-4ca4-ab7b-5bebfad960f4
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/net/can/usb/ems_usb.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/net/can/usb/ems_usb.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/can/usb/ems_usb.c b/drivers/net/can/usb/ems_usb.c
-index 24cf8f651f8f..fedec4efd645 100644
+index fedec4efd645..ad09f75b9c89 100644
 --- a/drivers/net/can/usb/ems_usb.c
 +++ b/drivers/net/can/usb/ems_usb.c
-@@ -752,9 +752,13 @@ static void unlink_all_urbs(struct ems_usb *dev)
+@@ -928,14 +928,14 @@ static int ems_usb_close(struct net_device *netdev)
+ 	/* Stop polling */
+ 	unlink_all_urbs(dev);
  
- 	usb_kill_anchored_urbs(&dev->rx_submitted);
++	close_candev(netdev);
++
+ 	netif_stop_queue(netdev);
  
--	for (i = 0; i < MAX_RX_URBS; ++i)
--		usb_free_coherent(dev->udev, RX_BUFFER_SIZE,
--				  dev->rxbuf[i], dev->rxbuf_dma[i]);
-+	for (i = 0; i < MAX_RX_URBS; ++i) {
-+		if (dev->rxbuf[i]) {
-+			usb_free_coherent(dev->udev, RX_BUFFER_SIZE,
-+					  dev->rxbuf[i], dev->rxbuf_dma[i]);
-+			dev->rxbuf[i] = NULL;
-+		}
-+	}
+ 	/* Set CAN controller to reset mode */
+ 	if (ems_usb_write_mode(dev, SJA1000_MOD_RM))
+ 		netdev_warn(netdev, "couldn't stop device");
  
- 	usb_kill_anchored_urbs(&dev->tx_submitted);
- 	atomic_set(&dev->active_tx_urbs, 0);
+-	close_candev(netdev);
+-
+ 	return 0;
+ }
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
