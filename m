@@ -1,95 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796981552;
-	b=igtCdpTKyFeXo5ZGRSSNqI2phylNA/1P7C8qqUe3nczRYSAy6J0dkSan8PkYIhpx06P1
-	 i01BnlvCFpviQxy/RmKI9EB2ED/w8TE+yQMtxCswJ5YVcsBcDK2s+bj+6XlTmLtKVI7O+
-	 8/DyiAbavEnmNAB1r/KAZLTa++UxNO9x9PBaYU27B2SZc1VirMkBzR15vhIPcYxX0QMUW
-	 sNgMs6q/61NqIl6PGvwt1Fzm0cB8OMtBDoV+iuOpuUaJkpE4dh8NiP/DgGAUr0w7sgv0H
-	 Jf+7DtSKvLjvGTf5OA2sjQq9iHPAN3hlJS6t4pNUw7cg/e71vvxTdJWwfYrd698VE9A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981552;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=WyEcxA+NNDmqBk6xCDML94ElyoPKJbW55MKQPq0HaBs=;
-	b=JWMu3BPkBqXa6Aq1nmD5ZX9PBeA6udLaAzVOpgw96tDIMBWOzesL1XKHZvcC0s0OQWyy
-	 ke/BhsraS3ta+cWHZ4N1XlK9XEcIeAGPOrw2z6fUxoOyaY4K7AN6JrVV6xuCkySU1AJwB
-	 yc3BRGgkp4Q+MwpFucxQLcc7bFZ/Q76dMR3IlW/dsjKJVi/9TG71X+6z6T5vugKLzKzg4
-	 fj1y4eBffyqp1t52kW3qhJiTz5P2iFpTBZVrgRgrGrtZk9xq4I0FXO96Eef6Uf9u2R0Wb
-	 zcM8xEYvTh9q909zie4i4J+Q945EyT2hRz531AhJGPaFIkUxDcjmbdOONfOEQ8phdTA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dnvPcBpz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796981566;
+	b=igSArUTx+7oxyQtyMiNYWKwoikYxzLyyJA5ERVAnC2cyQvibif/kdzGtDiDiXOYPDfRj
+	 U1+TQjgBAxSmVSVOsnWjxqnoSMKJseTCBR0lZcPW5EV1zbBSjIkHDi+wwwQw6zQgLrqvW
+	 w0i7b1ggslImHLbBByJwBFy6E95hKlGwlIPxUohI0UNztOduDUj3rumTzqh+oe1Oo14hS
+	 sPHmHpiRfBrvNwJFop1Qx4X8TiJ/9HExjBOAjxX0F7DiWSlcPow/p1Zcam4FmPOiCKz05
+	 N7aSRuVMFZplmkBEsLQxIAZoxcR6JJTHFFNUgyf88QjDVIzxaJe3/fA7wzfVY/BTDmA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981566;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=dmn3dDSO6k+6D6CbmrRPmbplFISWeBlunm4HRr2lFTg=;
+	b=BhF0M2DR4DidFob3iT07+Pq7z+2nbuMiOnzWrxfUS+SQZ0cgpOBPtoPFNhpnKNNarMQV
+	 8riw0j0CYX8rbrm4r86maEbeG1L3uC7Xo62oHW1bykx1JtnO5LP5pRheF27vUpU662ZLX
+	 rJ0bYMfbcrEOqGwe47N6XzyXllwQDZ1DX5gQoKY333tyKEYHMQopxcusJXr37YvfVfCPd
+	 pgTNzWTSbbytbcgDUIIFJgU+x5aIu4FiQGZScTs3z03bcWBRJfBbr6ThvfqHx7LU0fuVN
+	 LVjuiJP+nxNPQhVVAOo7Wkx/piy+qDyD1SYgfMDp1oiY1IRd3MsV63zjqJGT0yLBrEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A1v4qdZv;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E087B606A325;
-	Fri, 11 Dec 2026 09:32:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E087B606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 605EF606A329;
+	Fri, 11 Dec 2026 09:32:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 605EF606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dnvPcBpz
-Received: from [IPv6:::1] (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: lst@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3D873201C37;
-	Fri, 11 Dec 2026 10:32:29 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796981549;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WyEcxA+NNDmqBk6xCDML94ElyoPKJbW55MKQPq0HaBs=;
-	b=dnvPcBpzcFt7DNbSYhr0M4uXB5YglsztS9oVypTi7Oo5cDa4DMyN1EKIWzxmCxJ2RjvWV1
-	wsRqEFNdF3NuDyKr5te4UuwiHUPP01kVSI/wBtlBX4joWUxu7Z6r/3R2yO4ii29LQZtkR8
-	54FQt5L+Lld5KRkKrCvF1268ONovnOmOTyyVaxz+hNiymacgD5e+ayzVNYTzM3aApREv3q
-	pRfBsPJ2YCMe89FzAIXy5QSRIXGpl+Lugws1Awx/dcyHwDgRFNkQbALwfQxkG7AaDbkZTw
-	NywJYgL6mBgrWGqUYlRrfSRc0lpRqqWyOfVNcIZlHLNNy2Cd6yxQaEnzLPhkqw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796981549;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WyEcxA+NNDmqBk6xCDML94ElyoPKJbW55MKQPq0HaBs=;
-	b=Ar9t/qkV8ozWoH+7tzpmPYD9IGZ+jmQ+usnlnDGIolu88NxAo1RoeQj4qqfFGPajBf3a3+
-	Yg0U7GVBqI7XcFDKHDhRS3r0UfqX/4R9fzhIZMWOtsdcKxBMw6X6cm5I8IA2FBiONbo/Rq
-	rFYB8EA0IIx7TH5dA1wd5eTD8WeW2bIMk3kjrQoCCiHKMmzNkBgWHLUDbXE6WHIzEfgcTf
-	b0yJ5l6TG5U5Hw89wbBYvKF1XWu94YUVNvPmchNc94d/6EFnl62lnRGt+r/2LU0kdrkDaC
-	m4Gj9acCKrp6wK7Ul372u9YY4OdStyE/bx/+8ljEOfk+yj/l7WirVNDLphBFzA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=lst@pengutronix.de smtp.mailfrom=l.stach@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796981549; a=rsa-sha256;
-	cv=none;
-	b=cW/yDppvsZ5w0XsBo/mddQ7Ww0LpsnmrTwCn/h5dOsWjtY733DBPIHBYNogJaMoXOSqe3V
-	+QYbTrnDlziiYW3mNai7gYT23CWoW5arDhMsILJuvHv+cGgJheda5RsVHkL3Dmi2XEuajf
-	n4ue40votFyqPbpz5bHMTUckJXnZfY1Uc5V5v/S6nWJfQAUgyJGnnV7dTecbcXkGK5P4Hq
-	Icad+IBsCFcm2TgKgShJynlmcEVjEoQYrH+AJGLh49eOqe5aCrtxRIfBfqDBV3ZBnHidVs
-	1MM2NWzsh2jmHh/4NqQKHOmjBNjGoowop03w4k5Q76IPVIb4qIzAXLWPzpZe5g==
-Message-ID: <61d85becd1fde7362e25bfa0eccfa64473c0a4cb.camel@pengutronix.de>
-Subject: Re: [PATCH 2/7] drm/etnaviv: Register the cooling device last and
- unregister it first
-From: Lucas Stach <l.stach@pengutronix.de>
-To: Christian Gmeiner <christian.gmeiner@gmail.com>, Russell King	
- <linux+etnaviv@armlinux.org.uk>, David Airlie <airlied@gmail.com>, Simona
- Vetter <simona@ffwll.ch>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard	 <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>
-Cc: kernel-dev@igalia.com, etnaviv@lists.freedesktop.org, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Christian
- Gmeiner	 <cgmeiner@igalia.com>, stable@vger.kernel.org
-Date: Fri, 11 Dec 2026 10:32:28 +0100
-In-Reply-To: <20261120-etnaviv-gpu-freq-trace-v1-2-445fc6eacddf@igalia.com>
-References: <20261120-etnaviv-gpu-freq-trace-v1-0-445fc6eacddf@igalia.com>
-	 <20261120-etnaviv-gpu-freq-trace-v1-2-445fc6eacddf@igalia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A1v4qdZv
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7096e9b76;
+	Fri, 11 Dec 2026 17:32:42 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: "Rafael J . Wysocki" <rafael@kernel.org>,
+	linux-acpi@vger.kernel.org
+Cc: Tony Luck <tony.luck@intel.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Len Brown <lenb@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] ACPI: APEI: EINJ: create error injection files after resource setup
+Date: Fri, 11 Dec 2026 17:32:40 +0800
+Message-ID: <20261211093240.596219-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,122 +59,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa264729b2503a1kunmd9b09fe5d0f59
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSkoaVhhKGExCTxlPHUwfGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=A1v4qdZv3eE6vjv3/ggj9Z7iX7VFi/ombiLSs04zhddCVjtGGTAgS9kPgoyQy9+v5yTo8Mlq/DFHJCWZPPo3Hz878N3/9HiXCWeMpOkhQrrW8KFkM89VP644t4oikzj600VuR1R8O4DT0A+863sugVpwg+0y48Fh5HruKJ2WNMQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=dmn3dDSO6k+6D6CbmrRPmbplFISWeBlunm4HRr2lFTg=;
+	h=date:mime-version:subject:message-id:from;
 
-Am Freitag, dem 20.11.2026 um 11:40 +0100 schrieb Christian Gmeiner:
-> From: Christian Gmeiner <cgmeiner@igalia.com>
->=20
-> etnaviv_gpu_bind(..) registers the cooling device before the workqueue,
-> the scheduler and the clocks are set up, and etnaviv_gpu_unbind(..)
-> unregisters it after they are gone. So a cooling request can come in
-> while the GPU is not set up yet or already torn down.
->=20
-> With CONFIG_PM the GPU is runtime suspended at these points and the
-> request only stores the new state. Without CONFIG_PM
-> pm_runtime_suspended(..) always returns false and the request accesses
-> a GPU whose clocks are off.
->=20
-> Register the cooling device as the last step of bind and unregister it
-> as the first step of unbind. A following patch makes cooling requests
-> wait for the queued jobs and needs this order too.
->=20
-> Fixes: bcdfb5e56dc5 ("drm/etnaviv: add etnaviv cooling device")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
+einj_probe() publishes the error_type and error_inject debugfs files
+before einj_resources is initialized and before the EINJ parameter
+block is mapped. The files are usable immediately, so a task that
+writes error_inject while probe() is still running reaches
+__einj_error_trigger(), which calls apei_resources_sub() with the
+zeroed einj_resources lists. apei_res_sub() treats the NULL list head
+as a list entry and dereferences it, oopsing the writing task.
 
-Reviewed-by: Lucas Stach <l.stach@pengutronix.de>
+Create the two callback files together with the remaining debugfs
+entries, after apei_resources_init() and einj_get_parameter_address().
+available_error_type only exposes a read-only bitmap that is already
+valid at that point, so it stays where it is.
 
-> ---
->  drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 42 ++++++++++++++++++-----------=
-------
->  1 file changed, 22 insertions(+), 20 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etna=
-viv/etnaviv_gpu.c
-> index 2a15ae6135f5..2a56bdf2510a 100644
-> --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> @@ -1808,19 +1808,9 @@ static int etnaviv_gpu_bind(struct device *dev, st=
-ruct device *master,
->  	struct etnaviv_gpu *gpu =3D dev_get_drvdata(dev);
->  	int ret;
-> =20
-> -	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL)) {
-> -		gpu->cooling =3D thermal_of_cooling_device_register(dev->of_node, 0,
-> -								  dev_name(dev),
-> -								  gpu, &cooling_ops);
-> -		if (IS_ERR(gpu->cooling))
-> -			return PTR_ERR(gpu->cooling);
-> -	}
-> -
->  	gpu->wq =3D alloc_ordered_workqueue(dev_name(dev), 0);
-> -	if (!gpu->wq) {
-> -		ret =3D -ENOMEM;
-> -		goto out_thermal;
-> -	}
-> +	if (!gpu->wq)
-> +		return -ENOMEM;
-> =20
->  	ret =3D etnaviv_sched_init(gpu);
->  	if (ret)
-> @@ -1840,20 +1830,32 @@ static int etnaviv_gpu_bind(struct device *dev, s=
-truct device *master,
->  	INIT_WORK(&gpu->sync_point_work, sync_point_worker);
->  	init_waitqueue_head(&gpu->fence_event);
-> =20
-> +	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL)) {
-> +		gpu->cooling =3D thermal_of_cooling_device_register(dev->of_node, 0,
-> +								  dev_name(dev),
-> +								  gpu, &cooling_ops);
-> +		if (IS_ERR(gpu->cooling)) {
-> +			ret =3D PTR_ERR(gpu->cooling);
-> +			gpu->cooling =3D NULL;
-> +			goto out_clk;
-> +		}
-> +	}
-> +
->  	priv->gpu[priv->num_gpus++] =3D gpu;
-> =20
->  	return 0;
-> =20
-> +out_clk:
-> +	gpu->drm =3D NULL;
-> +	if (!IS_ENABLED(CONFIG_PM))
-> +		etnaviv_gpu_clk_disable(gpu);
-> +
->  out_sched:
->  	etnaviv_sched_fini(gpu);
-> =20
->  out_workqueue:
->  	destroy_workqueue(gpu->wq);
-> =20
-> -out_thermal:
-> -	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL))
-> -		thermal_cooling_device_unregister(gpu->cooling);
-> -
->  	return ret;
->  }
-> =20
-> @@ -1864,6 +1866,10 @@ static void etnaviv_gpu_unbind(struct device *dev,=
- struct device *master,
-> =20
->  	DBG("%s", dev_name(gpu->dev));
-> =20
-> +	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL))
-> +		thermal_cooling_device_unregister(gpu->cooling);
-> +	gpu->cooling =3D NULL;
-> +
->  	destroy_workqueue(gpu->wq);
-> =20
->  	etnaviv_sched_fini(gpu);
-> @@ -1887,10 +1893,6 @@ static void etnaviv_gpu_unbind(struct device *dev,=
- struct device *master,
-> =20
->  	gpu->drm =3D NULL;
->  	xa_destroy(&gpu->user_fences);
-> -
-> -	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL))
-> -		thermal_cooling_device_unregister(gpu->cooling);
-> -	gpu->cooling =3D NULL;
->  }
-> =20
->  static const struct component_ops gpu_ops =3D {
+The crash seen when error injection is triggered during the window:
+
+ BUG: KASAN: null-ptr-deref in apei_res_sub+0xb1/0x2b0 [apei_einj]
+ Read of size 8 at addr 0000000000000018 by task sh/80
+ Call Trace:
+  <TASK>
+  apei_res_sub+0xb1/0x2b0 [apei_einj]
+  __einj_error_trigger+0x2dc/0x5d0 [apei_einj]
+  __einj_error_inject+0x5c8/0x6a0 [apei_einj]
+  einj_error_inject+0xb9/0x1b0 [apei_einj]
+  debugfs_attr_write+0x55/0x80
+  vfs_write+0x1b1/0x7d0
+  ksys_write+0xc9/0x160
+  </TASK>
+
+Fixes: e40213450b53 ("ACPI, APEI, EINJ support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+
+The window was reproduced on v7.3 with KASAN and lockdep: an emulated
+EINJ table was loaded through QEMU, a kretprobe delay was placed after
+debugfs_create_file_unsafe(), and a writer on the other CPU stored "1"
+into error_inject while probe() was still running. The unmodified
+driver produced "BUG: KASAN: null-ptr-deref in apei_res_sub" (Read of
+size 8 at addr 0x18) in 3 of 3 runs. With this patch on the same setup
+the write returns 0 and no splat is logged. The same ordering is on
+v7.4-rc6 (292ac9b693fa) and master (b3b75d4f18c4); this patch applies
+to both. Builds with W=1 and default options add no warnings;
+checkpatch.pl --strict is clean. The reproducer can be provided
+privately.
+
+ drivers/acpi/apei/einj-core.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/acpi/apei/einj-core.c b/drivers/acpi/apei/einj-core.c
+index 1f3fa2278584..19d989108001 100644
+--- a/drivers/acpi/apei/einj-core.c
++++ b/drivers/acpi/apei/einj-core.c
+@@ -1074,10 +1074,6 @@ static int __init einj_probe(struct faux_device *fdev)
+ 
+ 	debugfs_create_file("available_error_type", S_IRUSR, einj_debug_dir,
+ 			    NULL, &available_error_type_fops);
+-	debugfs_create_file_unsafe("error_type", 0600, einj_debug_dir,
+-				   NULL, &error_type_fops);
+-	debugfs_create_file_unsafe("error_inject", 0200, einj_debug_dir,
+-				   NULL, &error_inject_fops);
+ 
+ 	apei_resources_init(&einj_resources);
+ 	einj_exec_ctx_init(&ctx);
+@@ -1100,6 +1096,12 @@ static int __init einj_probe(struct faux_device *fdev)
+ 	}
+ 
+ 	einj_param = einj_get_parameter_address();
++
++	debugfs_create_file_unsafe("error_type", 0600, einj_debug_dir,
++				   NULL, &error_type_fops);
++	debugfs_create_file_unsafe("error_inject", 0200, einj_debug_dir,
++				   NULL, &error_inject_fops);
++
+ 	if ((param_extension || acpi5) && einj_param) {
+ 		debugfs_create_x32("flags", S_IRUSR | S_IWUSR, einj_debug_dir,
+ 				   &error_flags);
