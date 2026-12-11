@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994548;
-	b=wAx0+GXDq/Twx+W8Ezt4uzvQlJKYEaa/vKZ/UPFvKxvxQdMi2Mrxh1gqxTk6RQKe50LH
-	 4OLRMN0BQkxreL3Kw03OqQupv4CD1KGV0UlswdY2VI1YDILsztJl547q6qnzzZipazB/0
-	 eb3P7iHAujtekvhMzRUyLYrStAJUgUGEF/FYsxBVEyL6UNsBH40TpucPR8BwawFRvycyi
-	 K0xpU/cub9vIG+X9ScV/5y7Sm0Za9TtxTnNoigGUWrQ1lVNAvyxvYyKWFpgRzgYezYTxp
-	 kqmqHVsj47FioFskuujV/Pe9nBs6sX0HETPD9sok2gHjbbzW5XyAQiSz+wZkhARd6Zg==
+	t=1796994554;
+	b=lfjGoKYzjbtHmd6Ie3bUTC8eQ9eUuq20LH0y6DOYv9400dTMxKfaEtvtnIAhXzwc6X1L
+	 8sDpkYuMCaEUzxFzxzXT35TWgQaM9LqlQZU8yFWMQmg6xz1Ysb9QfZeSidP3EbiNrD5fl
+	 g7oP2nAVT877YmQIiygXSM21t8si/nHa0B1uhHu/4HaCCvzqFw0FeNOGMJnyXYCH3SeGA
+	 d0Pyh0UwmxulzbNrDDnXs6Gy4eCBIwTr/9fa2zQqeOFyck3SxPTg3Ybw4VQ8L9wXnlB5X
+	 Yz45MVVQn0G73Of6qjJdhjBMkWv/8QeF7drGANvEtO3/qOI6qFrJRa7jbH/68PGO6+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994554;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tyMGVjAGFjF3em+eiV0+rWsUX7o3GV1gum/JrGzDlH8=;
-	b=n4iXj+QDpT+7/3ih4Xf5UvHUc0EFbuROEBoP3wttAYbSgDu6nHmNRVcuf3l0sWdhZcaI
-	 YmhjjEmRkhkbOgaLpS3UzQSjfMItFp3lFRPzKNX3H2DSklSXhrWu803ryLS0J6VJPcoUO
-	 JTs52G8SrmGmJM5x2zdT7Hkgg4mEos4dgvJQvDvDusGHp1A3sOzu/5BQATu2DjMVYHJv8
-	 0/updsJGQPSdeqGCU29S/r7Se3T63IDLWOQ+XOu60u77SsSEW27jOuOaHsaOUjISJqL3H
-	 I7zOsqiThuFu1BAXaZxwp4necF63EVuK1uNPBCtYGUHwbJmu3hNUfAUlcw/1npJBbGA==
+	bh=Ogsdkl94Mn4A8vfgZIqn8gnn3BhiCcbOeF4Dg35p0gA=;
+	b=ZXbh8xgH3xgJF/R+noBfPmr6TXUkQEcHc9SlN9FWCQ+mlOk0JGsI4yjsEXxEzI+cvMzT
+	 eV+OFTK/fmcu+fGL1baus1cfAf1IuYV2QcFfkTwEVNC3leTTWHKY17n+iqAJLGxpLN04Y
+	 NJtxI6Ou3LpeDX2rupo1RbAz0FZLGTBRxqdThVRIECesZW0bi0gULDQVAJ9/1Nhyl6OXu
+	 ioGcolX8VJ4XLst3U9S60kV2w9HwoQ351YnssG45ywfbbx8AtS7wu/dSWAr76kuGtivt7
+	 D1QQDBv9/29FMbE+z6/I9yf9ER+C+m3YD4sosRXU+OwF6ONxxvIKXpRpvvQ/E/62dUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR8lcaka;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PajTgwr4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4866C606A31A;
-	Fri, 11 Dec 2026 13:09:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE9C2606A31A;
+	Fri, 11 Dec 2026 13:09:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR8lcaka
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F7291F0093B;
-	Fri, 11 Dec 2026 13:09:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PajTgwr4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FD5F1F0092B;
+	Fri, 11 Dec 2026 13:09:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796994547;
-	bh=tyMGVjAGFjF3em+eiV0+rWsUX7o3GV1gum/JrGzDlH8=;
+	s=k20260515; t=1796994554;
+	bh=Ogsdkl94Mn4A8vfgZIqn8gnn3BhiCcbOeF4Dg35p0gA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WR8lcaka6NRf6FehyRs+154OLJiwu0sFXy3Guc8swLGvcvxxwBQcIMX6QBwThqFgP
-	 L0RsRBpqAPQDuo3/AnSxwOIBOYI4lL1IJAoM81QcOuNXgaq6+dgw2UKRgTECB4YNVs
-	 pacxgfYniy6gsDUwTMCldoGoczvS2IxPiScUjy5akF32+Q/3OQWfr/tJMAHMFxr+Cb
-	 0MTdc35dOXzkhTAdhfQpKXwySL/exnaJlYDQkEVct7EHSpVISsV8gipTHBsc51ywmZ
-	 XbKSxI+bm7+3T4ibusruI8zmn8RD88GJf3div6v+Nqco+RF5Vr9MQcfqId+/Ax8ywX
-	 BgljWqiCOPIwg==
+	b=PajTgwr4qb/EK0by9qNzhvxD887yZGA5zLmk+kdlbEDHzQ2co+ivRP2aQSRFWoJdf
+	 vYwXHfHzFCTqIuRCdZ4SrJ947eGHcEV7zd2O3JO6x6NPMZSdj80FHICNPmw20DsrqV
+	 RFGoQHXDs5C/aSSFFb6sP0ftqLEjZIljNiB9Q7uBbWkecHbfJb3ylSSxH1KAC99bRr
+	 sN5vY3HfWvZSzZaZUW2QrKnOlYLWrNFxxUiwjfa9PO0tdeGAOMhR+lpYigE96bSTJC
+	 kBazHok5WQ9UWfZtOyYVKFEdXnbtXS0O7mW+3kKu/pRsQMaFk0SoGvxw8sJkt60isJ
+	 hlL2jQi/OG2+A==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
-	=?UTF-8?q?C=C3=A1ssio=20Gabriel?= <cassiogabrielcontato@gmail.com>,
-	Karsten Wiese <annabellesgarden@yahoo.de>,
+	Karsten Wiese <fzu@wemgehoertderstaat.de>,
 	linux-sound@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 03/11] ALSA: usx2y: Kill in04_urb before unlinking as04 sequence on disconnect
-Date: Fri, 11 Dec 2026 13:07:12 +0000
-Message-ID: <20261211130835.3757133-4-lee@kernel.org>
+Subject: [PATCH 04/11] ALSA: usb-us122l: Disallow writable mappings of read_size usb_stream pages
+Date: Fri, 11 Dec 2026 13:07:13 +0000
+Message-ID: <20261211130835.3757133-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211130835.3757133-1-lee@kernel.org>
 References: <20261211130835.3757133-1-lee@kernel.org>
@@ -65,34 +64,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-snd_usx2y_disconnect() calls usx2y_unlinkseq(&usx2y->as04) before
-usb_kill_urb(usx2y->in04_urb).  If i_usx2y_in04_int() fires in between,
-it accesses freed or NULL as04 URBs and transfer buffers.
+usb_stream_hwdep_vm_fault() maps the kernel struct usb_stream pages
+covering read_size without checking whether the VMA permits writes.  A
+writable mapping allows user space to overwrite kernel control fields
+inside struct usb_stream.
 
-Kill usx2y->in04_urb before calling usx2y_unlinkseq(&usx2y->as04).
+Reject faults into the read_size region with VM_FAULT_SIGBUS when
+VM_WRITE or VM_MAYWRITE is set on the VMA.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Closes: https://sashiko.dev/#/bug/linux-bab6e9d5-3ebd-4fbf-bc1a-c25879b18f59
+Fixes: 030a07e44129 ("ALSA: Add USB US122L driver")
+Closes: https://sashiko.dev/#/bug/linux-10c21728-4d4d-4676-8927-1abb11b268b3
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- sound/usb/usx2y/usbusx2y.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/usb/usx2y/us122l.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/sound/usb/usx2y/usbusx2y.c b/sound/usb/usx2y/usbusx2y.c
-index 108f9bddf9aa..c33ee037557d 100644
---- a/sound/usb/usx2y/usbusx2y.c
-+++ b/sound/usb/usx2y/usbusx2y.c
-@@ -429,8 +429,8 @@ static void snd_usx2y_disconnect(struct usb_interface *intf)
- 		return;
- 	usx2y = usx2y(card);
- 	usx2y->chip_status = USX2Y_STAT_CHIP_HUP;
--	usx2y_unlinkseq(&usx2y->as04);
- 	usb_kill_urb(usx2y->in04_urb);
-+	usx2y_unlinkseq(&usx2y->as04);
- 	snd_card_disconnect(card);
+diff --git a/sound/usb/usx2y/us122l.c b/sound/usb/usx2y/us122l.c
+index 6e491736ca5b..ac24d8640946 100644
+--- a/sound/usb/usx2y/us122l.c
++++ b/sound/usb/usx2y/us122l.c
+@@ -104,6 +104,8 @@ static vm_fault_t usb_stream_hwdep_vm_fault(struct vm_fault *vmf)
  
- 	/* release the midi resources */
+ 	offset = vmf->pgoff << PAGE_SHIFT;
+ 	if (offset < PAGE_ALIGN(s->read_size)) {
++		if (vmf->vma->vm_flags & (VM_WRITE | VM_MAYWRITE))
++			return VM_FAULT_SIGBUS;
+ 		vaddr = (char *)s + offset;
+ 	} else {
+ 		offset -= PAGE_ALIGN(s->read_size);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
