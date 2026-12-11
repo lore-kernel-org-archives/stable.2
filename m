@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796985078;
-	b=ipDhSxgGeUBC2vCGlS9gMWdy55G5W+KnXUxsni5c4mvASrUSCHo+euqMYL6qG9fdVOGv
-	 K6CC53EFeapvbk6IDwFePq9wMNJifxmrrqrwrnoLJrS1H3ozuCfrbjRNI2NU/9X2xewsB
-	 G57rMQ+F2e4EIc+uH+seCdoBloxgy3mVobUOg/4TJd4+h1Ed32u/4twbnE/h5aeVNT2q6
-	 cjaYFCBYqjfGupWp0bict/8j8l4VQWR0+Dcm38TQlWavRIKx9WRDXjBxB68BeLLFZZ157
-	 FCqRd4OrS7LkDPHUOjsV0c+1AaDmbG7YVQecUfwjrBWIsjsNY7CRuclGR4m+IB6ZDkw==
+	t=1796985147;
+	b=s8VVmEFsNPKQ3cFCzsSDvV4PL73H0iDT5dr0xiRGjwTvmRIzR7sso/eVieBrnsaTLqN7
+	 f2Fe8MJ/JDi4RJCwjjNJuPwniSogQyka0uHVcFTI43R9ogL4l3hDdRhc62tIKam16DAis
+	 u3bVnz3OSBFKarnnB0ri5dYKHminj3wrP4br7jqnFqqDUB4oIxWavfEPDpVhNwkLbe9ZC
+	 DAPaky5ezwy/DuCiD2yYJ67+xd1ArwybXVewvFdBBhz7Sqz35uZ6fFY45mBMprfPaA2Yf
+	 p9+YOaaN4m224edq0GTZf5voDpKu1mUVP4W52YQ3O1YmzOyv1xZD9T/gCalSWYuvnhQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985078;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=EZoOLWhX31WtudAhCrRnLKQilb8eCB3eElRufyVtJYY=;
-	b=4LITEnETjOhyWjp76fRwTaRFGfnda5MqWF0EhuekVhQ2Ozl7DNnSYu0+eUIidHk+0mDe
-	 +JTutru8c3+4SjtMMUAlgKDrT31umRZMbBSSqGlFvfoUzZdpA69CcQAp/9wpeUFsSo1x5
-	 eZyUkAhuw0OiGBsBYPK39CPhtKDt7wEMrrG6Sk2tn98py+Y9ecVkIpLru/+G2oBjo6ASv
-	 UKuWQTp7GUBIAF8NEURSxoOH/RVi/sCp4VPRsEEMaP5V9c3ZMNKbhionxDePYHt3hGN9S
-	 NCMwRQ1mxqTeoVMWeuaXKmGX3SDPv/wpqro978SNjCI2AEb5T5o0HoFIKcpH6zNcW/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985147;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
+	 Received:In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=FRKRjKfn6vEVQRuWb6SbXuzdtTYDVFYqQTTCvd36q0w=;
+	b=QlSzF3m4kbq/imd++0iecIFKFv4GXS2McrmUp1x3AL8s0EJjqHPCrSUQMFl4gCqyYFzE
+	 85VNEL5N/PDhMrjCDfUiqfVz58bM/KilZaWm+EBxJm1686lOz60jnHZy+Py5ASr4BMaZZ
+	 zupN8SXhJvdq0tOPJE1uLm/LTQVKy54gyNmsGaWkRU9hBQ8YTxjNhG4dRr0tMvHI0vyZO
+	 1wAsi38/9WbpZ7mpGmmZDFeVTmgUuVqcpY3Byqe6jiaFHMA+rCNBUopRATQlSOSsrjdu5
+	 sisdcqG8uXDm0duxnuOFrb0TVBZ6LPgxKq3Mx+9zff2zG2/Ue41B1SOv5GVjDeo2E6A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VP4Vv/9/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9584606A330;
-	Fri, 11 Dec 2026 10:31:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VP4Vv/9/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796985078;
-	b=eXXofVLjewHO1otAyd79koYN+4NQYI5Lvp8v5NC5Nq9s+ASmc9gEAHU55m11P6Co4kR+
-	 6NcN4+RqmiuprO9ho+B5nTFCid76Kz+1RZ2CYccCg7n1SyQVSGvFMqKACdZoBNKS9OxnQ
-	 RbfVmBoOHAptrQ8oQTRgDGmlPLI+2IR7s2uInEaKaMoGywI5ryjo4XWjrcFqsva2Yw5SY
-	 wc1wGHxRcIJlQ+TbkyrMyM/y9qcYgujQ55BXUCIx77p79uWpBHmAHp48a6uxLhBPlvr7D
-	 9p+jq4Q8q80x9uKFegRpee14B5e6r5b1njX8EtfdMK9PhvFf/bqD0N92SOOJ6WAQZzg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796985078;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=EZoOLWhX31WtudAhCrRnLKQilb8eCB3eElRufyVtJYY=;
-	b=HT8RRBEAwq1dtkrjeUvC5c+54qw6n/5dUWUaxyRDx5+W7icFHQ+rtB5NG8mlcjDMTCsS
-	 v4JKYQJy36OtUYPdHNvyMFzJPhJnxS6YbyDgnM/KH5d229kgAnZZRO+tEGZo+Gz20dTOP
-	 WehOcvi0/HRhu3jt3CW0fVevQaX92632l3P0KENqzGwz4PM+Q0mp1syOXVt2QXl9Z5OyS
-	 7OxusyJ2MXYMRCRxozjHQl2kMNo74yXuuW1hJcYsQ/9sFgGTZ+UPp4dhvI8ya7VPucS/V
-	 kwpgBuCqMy7TVEoPYLa/sEN4LQ6zsC8L+cc91WYoTERlZ0jHpkxIT9fdkIrMgSAag+w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=certik.com;
+	spf=pass smtp.mailfrom=certik.com;
+	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=ds4FnnHc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3CF691F0092B;
-	Fri, 11 Dec 2026 10:31:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796985078;
-	bh=EZoOLWhX31WtudAhCrRnLKQilb8eCB3eElRufyVtJYY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=VP4Vv/9/+SGLKqw7cYo/KehK1kVTkpFJ5A0NhyXiXxMNULcxQ3YwuSjrrOkBda8fj
-	 Sdlow0heLfYoDVLM9Pl7lRGdRkz66fpmp5IbHFWByv8Lmds7DNkYLoQtFaHdJbeMRo
-	 QlkwgTi6rf+Ohc9PoJjMqIxS2KIucA/yRxp9vMaHbZaepEdoRY8AfOrIQr1caMHyiY
-	 q7DHNoV3zUr1JkmxjFsBsQKMAD7mSVd0UtKSbJF9qNke5X1iYlRCx+pBGJ7TUxsNyN
-	 JUvVhdRpBok9Oi450k89kt/rz1+Ul4Z67MUcYe6RvCyBqUnmja1PNo8qp3i2nOJxcK
-	 bgIBVTbwlX61g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BF1735278C;
-	Fri, 11 Dec 2026 10:31:17 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 11 Dec 2026 10:28:24 +0000
-Subject: [PATCH 6.1.y v2] ALSA: pcm: oss: Fix setup list UAF on proc write
- error
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F776606A325
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 10:32:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F776606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=ds4FnnHc
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b502b9b702so8011717b3.3
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 02:32:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796985146; cv=none;
+        d=google.com; s=arc-20260327;
+        b=a+7SRmFiellQ1QqoNyfgqLxLPz46pyr29CvPMY3Gq5dADhMmP6bVTYXZlBE7xVsd+l
+         1+tKul9rCTOW1SOogwWmo0JNUWczxg7kCZxrXHuQ97JIwxqmilIKUt3ha1Q9YsosnxjJ
+         Y0ORlQCqoesMX2cl14SmxlXbZxWSo1WwwjlQburM0pKbxLipViR0/w6C5eLdoWZH+woy
+         YEG0km8UpytaakH9GPKkED3cS/YMF1O2PeelT0nIOb60qQNJWcblUHD8GElCUOq35MjE
+         eY84t7whUAKXlFr6pzf51Mi1Po3WfgS5+xTtyU3YqawOmOcXnLO/8sOUyKIBep+KvjFv
+         9bSA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=FRKRjKfn6vEVQRuWb6SbXuzdtTYDVFYqQTTCvd36q0w=;
+        fh=+KDqHWW8vBGkFAh2vKy3vH8YAT7UOPwvkUCCJsfW7/I=;
+        b=ItIxYrofakBYypu/OGqwcXIkEg/OhVJXRzFgLirdyNg2d4pjXeFtN29OST3ZPdF3NI
+         3tyKITdQsbx5Lt0tUYZZobXO94TshKqxzZppLEGmc47tyAXUy0riQbYZ9caGhxLm9E4E
+         zlh0XER5rBOT8hY4FII/fF8lmtoekJ0Ty9/OBTPUQ7mG8QvW71qvWea0PnYBdWkF3KTU
+         vvViktMFAM4K9esAjX/w6oOkLJz0Y0KBW35Z746wHc/EEWheSYkAi/JHXTj0A+n5olWk
+         z2UGKRqsHc3xU0WYyFxSZu3MBWJ4XIGaJ8ksExhQQC2iBNzMEZueXZnrE3CDXGdNpWj2
+         edfA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=certik.com; s=google; t=1796985146; x=1797589946; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=FRKRjKfn6vEVQRuWb6SbXuzdtTYDVFYqQTTCvd36q0w=;
+        b=ds4FnnHc3UML43Y1IAgBSP2h+tE4oNCn6I5MnqoM4kX+oJRh/jec/we6nC9btBlyql
+         dG73js1hghypLOsvNzZFVdZchb8PNO8eBONSirg8mYZerMe0Fv+yw/LqJcbJZvqNFiNy
+         /bGpveYY7sV/hG9LWt+dszWdVBjBBr1EiAjhg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796985146; x=1797589946;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FRKRjKfn6vEVQRuWb6SbXuzdtTYDVFYqQTTCvd36q0w=;
+        b=D4NiwGyVg1eeTJjp2GDAsuYj02co8LhS/5/ZIl6r3auy+bmOlPCYtE1Jbr5F69w29y
+         jnlm/5L28Hejzutf8o3ZVXsODoCgEVeiWNrM03H/UgekZqM+aSi03uf8teaXi5q1FF3j
+         C5AxNigLHt/3BNxx8pRyhI98ejiyMvL8gxwPlYk48ckpaCtDjSqNQ3ipHETru2s0z6oK
+         giC50CnYemyBRFCLS+vJJEvTeUrT+M5gcAyEsfnGWHmD+BwPB9d+SHCWCvo/yguN6mIQ
+         6WyZd+SYOhHPGGEpb/agDjohAJPJGpSppiog/QQOcxEzGAhO6sDxnQvoskJp9bpslgGR
+         1gAA==
+X-Gm-Message-State: APuU4Z8tR44D7FP2458UCt1Wi+6P3cc4o4rcHOXl5PuyGdf8kWyz2nhY
+	vg9DS1ploDASqST1Z+ANh16jRIWz5bM4zNq4S6WXxLKkubLtqH6d7K5qitIeFu8c9ygtCwLiXU6
+	yRmoudg0t3IYUXbGqRvfyCPiAG8MKYLm6o0PlGzJFTg==
+X-Gm-Gg: AZFdTZfW9msyfmgIess/wYC8BZ4qIEiJHvUVgOkCfmkcsyhzVNEgKlNsTqol1LChiZ4
+	AsEpL7fxPyAzGMmvjX2Vfo1vnnqW4eRPuKXmFT09IxRgZBi4ylaDmv0Z3PRUhegYSfsqOG+2guw
+	sqYQr+oF+c7YeQpVJDVffBktmk+btd8FQGX44nyTKVFMaN38kqYrAyQNs8O9mkRBm+R50jL08GA
+	zUKYMgT3s6FpaThm7ngvRSXBP7mWqJJmZlFjTep423+Wq4EnPINv339e4vjnqgoQYHd86WNit5v
+	Cv9v9pxBbLMCPDxjQ4sR918NhYjnbmGO8I07PWcZzrd1Un9706jmc92FW4vUpAeAXjt6rYyGVPb
+	7rOnwrAyZqDs30muC2ckZ9nZem0N9Ko1843rCSAgGaRfzhBge9pQu1ONTPXkak5pbbFKIZn855V
+	utIQoTtlWPh8R2qYgRRR10KUwWYc0AerJ/GIblqu9sQD7UsJMJW4OPuQQTYavIHWstYLTmZWwoj
+	kw3l17IO2myHQW/nXYTn2j8r/U326acIC6S
+X-Received: by 2002:a05:690c:c50d:b0:8b4:fc2d:2fbd with SMTP id
+ 00721157ae682-8b75ea7c172mr10854877b3.22.1796985146266; Fri, 11 Dec 2026
+ 02:32:26 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 11 Dec 2026 10:32:24 +0000
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 11 Dec 2026 02:32:10 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,130 +105,32 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261211-alsa-oss-61-v2-v2-1-3e39e622aa95@certik.com>
-X-B4-Tracking: v=1; b=H4sIAEfQG2sC/1WNwQrCMBBEf6Xs2a1NhCj+injYpBsbKYlka1FK/
- 71JPXmcx8ybBYRzYIFrs0DmOUhIsQR9aMANFB+MoS8ZdKeN0kohjUKYRNAonDXSmU4Xxx1776C
- MXpl9+OzCG5hWtV+4/7C87ZPdVGW1aEkYbabohoqEYz+lNGLlx/8TWNcNrYsvi6gAAAA=
-X-Change-ID: 20261211-alsa-oss-61-v2-a7a38ce0effc
-To: stable@vger.kernel.org
-Cc: cassiogabrielcontato@gmail.com, Takashi Iwai <tiwai@suse.de>, 
- linux-sound@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796984903; l=3900;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=cO6GFazqwUwzSBJFgjKcFxWKOWXpzwy98ootc3EAkpU=;
- b=/W213b4Ddotqa4jGR4PuvEwu7uLtJqOl5WJs+dpI572t+UrMoIf6M/x7Qw68D89nQvhwQ37qy
- XW/25vnc/xcAM8ZTRsonPmGk2QDYhWyTy5vmfbCBF3UN7toFOzXxNWg
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Fri, 11 Dec 2026 04:31:53 -0600
+In-Reply-To: <dda00dfa-e1c7-4508-82f9-b1ab01876e4a@gmx.com>
+References: <20261211-btrfs-alsa-61-v1-0-93d2ccb0b18c@certik.com> <dda00dfa-e1c7-4508-82f9-b1ab01876e4a@gmx.com>
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Fri, 11 Dec 2026 10:32:24 +0000
+X-Gm-Features: Aa3M54ojCtrDFq48h0TBpWWyNdjtq70nZtu9HNq0y1uSR5ec-XZIAybDaDPJr2o
+Message-ID: <CAFaZ9eoKggW2inHRE0cBG_RpyXST90Zrzwrj6GswRP6yUoHOoA@mail.gmail.com>
+Subject: Re: [PATCH 6.1.y 0/2] Two security fixes for 6.1.y
+To: quwenruo.btrfs@gmx.com
+Cc: stable@vger.kernel.org, wqu@suse.com, dsterba@suse.com, 
+	linux-btrfs@vger.kernel.org, cassiogabrielcontato@gmail.com, tiwai@suse.de, 
+	linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Cássio Gabriel <cassiogabrielcontato@gmail.com>
+On 2026/12/11 20:10, Qu Wenruo wrote:
+> Stop mixing two unrelated fixes.
+>
+> Mixing the two into a series makes no sense.
 
-commit 4cc54bdd54b337e77115be5b55577d1c58608eae upstream.
+Agreed, sorry about that. I've resent them as two separate patches:
 
-snd_pcm_oss_proc_write() links a newly allocated setup entry into the
-OSS setup list before duplicating the task name. If the task-name
-allocation fails, the error path frees the already linked entry and
-leaves setup_list pointing at freed memory.
+https://lore.kernel.org/r/20261211-btrfs-meta-61-v2-v2-1-166de6924ea5@certik.com
+https://lore.kernel.org/r/20261211-alsa-oss-61-v2-v2-1-3e39e622aa95@certik.com
 
-A later OSS device open can then walk the stale list entry in
-snd_pcm_oss_look_for_setup() and dereference freed memory.
+Please disregard this series. I won't bundle unrelated fixes again.
 
-Allocate the task name and initialize the setup entry before publishing
-the entry on setup_list. Also fetch the initial proc read iterator only
-after taking setup_mutex, so all setup_list traversal follows the same
-list lifetime rules.
-
-Reported-by: syzbot+8e498074a794999eb41c@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6a1062b7.170a0220.35b2b7.0003.GAE@google.com
-Closes: https://syzkaller.appspot.com/bug?extid=8e498074a794999eb41c
-Fixes: 060d77b9c04a ("[ALSA] Fix / clean up PCM-OSS setup hooks")
-Signed-off-by: Cássio Gabriel <cassiogabrielcontato@gmail.com>
-Link: https://patch.msgid.link/20260522-alsa-pcm-oss-setup-uaf-v1-1-40bdcc4d17e8@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-[ adapted to 6.1.y: retain explicit setup_mutex lock and unlock ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-Changes in v2:
-- Sent on its own; v1 was wrongly bundled with an unrelated btrfs fix.
-
-6.1.y takes setup_mutex with explicit mutex_lock()/mutex_unlock()
-instead of guard(), so the new error path and the new continue unlock
-it before leaving the iteration.
-
-Tested on v6.1.194: x86_64 W=1 build of pcm_oss.o, base vs patched,
-no new warnings; under QEMU/KVM with snd-dummy, the patched kernel
-reads the OSS setup list, adds and updates entries, opens the OSS DSP
-and clears the list. The kstrdup() failure path was checked in the
-source, not exercised.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
----
- sound/core/oss/pcm_oss.c | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
-
-diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-index 0d948e99b335..159b111a11f1 100644
---- a/sound/core/oss/pcm_oss.c
-+++ b/sound/core/oss/pcm_oss.c
-@@ -2983,8 +2983,10 @@ static void snd_pcm_oss_proc_read(struct snd_info_entry *entry,
- 				  struct snd_info_buffer *buffer)
- {
- 	struct snd_pcm_str *pstr = entry->private_data;
--	struct snd_pcm_oss_setup *setup = pstr->oss.setup_list;
-+	struct snd_pcm_oss_setup *setup;
-+
- 	mutex_lock(&pstr->oss.setup_mutex);
-+	setup = pstr->oss.setup_list;
- 	while (setup) {
- 		snd_iprintf(buffer, "%s %u %u%s%s%s%s%s%s\n",
- 			    setup->task_name,
-@@ -3072,6 +3074,14 @@ static void snd_pcm_oss_proc_write(struct snd_info_entry *entry,
- 				mutex_unlock(&pstr->oss.setup_mutex);
- 				return;
- 			}
-+			template.task_name = kstrdup(task_name, GFP_KERNEL);
-+			if (!template.task_name) {
-+				kfree(setup);
-+				buffer->error = -ENOMEM;
-+				mutex_unlock(&pstr->oss.setup_mutex);
-+				return;
-+			}
-+			*setup = template;
- 			if (pstr->oss.setup_list == NULL)
- 				pstr->oss.setup_list = setup;
- 			else {
-@@ -3079,13 +3089,8 @@ static void snd_pcm_oss_proc_write(struct snd_info_entry *entry,
- 				     setup1->next; setup1 = setup1->next);
- 				setup1->next = setup;
- 			}
--			template.task_name = kstrdup(task_name, GFP_KERNEL);
--			if (! template.task_name) {
--				kfree(setup);
--				buffer->error = -ENOMEM;
--				mutex_unlock(&pstr->oss.setup_mutex);
--				return;
--			}
-+			mutex_unlock(&pstr->oss.setup_mutex);
-+			continue;
- 		}
- 		*setup = template;
- 		mutex_unlock(&pstr->oss.setup_mutex);
-
----
-base-commit: 4560fa720c48d7341a248bbd0d722db71ba6b421
-change-id: 20261211-alsa-oss-61-v2-a7a38ce0effc
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
-
-
+Thanks,
+Dickson
