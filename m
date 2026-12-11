@@ -1,51 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000775;
-	b=2APRP5wA/uPdpxSGL2noEey7HaIO/UAqyJ4CmAwL+Lme1NLwKfjdBqFYKA+wBYY0DyFH
-	 zd0TWhG0UqcWm0Zc3F6Mx0FmtoLMVJalchLqL2Y+5i9mjsbo0JJTk0faxFN3G/44H+mNn
-	 dzpkUkZBmyk8yOHiiTqSFhUQhyKW1rKly1FHIExNYJYbNAj7NnZWZURcOisQ/BjQKQYWh
-	 g2KagFQ4UO7PpSXERtI53zGxJLmEVa4IdQgTAQk07e2Li7mV3rNvBWnwrt9iploHdms9y
-	 oO6kAgoJ6jsx8yH1UIUAiVkl1eyfkCenxhsLhgsgGkUoTLeWF2X9GeBDXoa73RUKYPQ==
+	t=1797000794;
+	b=NeNKCXWRgmCt8ZVf7qqqWpRbVV2pQnUDRYmAe8mmN2Enfg2HynSFXhAd6+Xzilw6FXJ0
+	 kbb9wfRZ6OLkGENjLeS1eCcwp293aikqFz9NVXPtY/KP9PxW1S4GjHeAD2UwglBW0qJwd
+	 8IVX5hPFLDcgCZg6OZLO0HhK9R+MfldGyF4vg7jL4gKrz9ZeQi/vRLH3uNK8W8eVJSqr+
+	 kIWwFwpaJW55P0nwzY7HytzvFWL3mXnkwVEPVPUzu4RCsXRPzN3dIL5uxIwIJdaUGx4jw
+	 ENvHSZ9MGanwoFZIChRXbbvPguZ9pggRsik1bM6/5KsyKOD6DJL7Tzv4Y1bFTKmjahw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000794;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=uZZXC+PpjBVUTpyXtTHisR1nOFTykjFtcenPdcco2D0=;
-	b=XVvkB8YPl03eTnuzlhNlu6N4E6cnXFJIbvhhjOOYTazyWCASKTjx4wUfmJwnuoAYbn3t
-	 3PuPqTP22y33fotaXJuA4cNlUJTaPRC6U6TfX4LDcGTy8Nk46B4eW2PzsnBMte/tIXZO3
-	 9nRKVp/9VH7JduubaqOg+RY84M4G0wVCYKmntFbKiGvBu5Y5e8Priw833oA3ie2KiWb7q
-	 8kyGM5Ps8FTjNCaz15gbsHIXl2dWEHJ0U6RYpoMosG7zT9r4fbLYiAFohgbU57V9widPc
-	 jB/3HrLmIVIi+fI+rva3WqoR92SwKGdJq1ovMZnk0f+xyvb6JsG7RB5bkYS6v0ngQYQ==
+	bh=TjQmVUnATPIwU4Qs6a1QKmstdrRz1lz/0Xtf7UC53M0=;
+	b=sli+INV7xjMtZdT+EG+/oku/FROS6yvlyr+pcq8JJnTX8UO3JXyqxoYtIbnSMjhHFMey
+	 uYbb1wwNErwcEJc04cGr1v4p5ddTJ/SciOPsNz+Chvj1wKP+LI91vtQgMwVFv/LRXNT8T
+	 a9BKTTEsSjouda4Ou7YxUYHNdMrYALHUTMgZEOtCI1CRl2puVDmn6PLfkOEDoA6gdmdtX
+	 jBwgRkGtcohyxavZdkliwXWD3jDkv7m37qgzEQr/I/eGax33nHKurnTqfM01JPYH+xAZH
+	 7m2T8IvwwmYFmo0f2ze9qWuXscJeSZmK8z8pq6Prx/RCz6FZovMxptvjtK+oI0EEfpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="M/QPdzkn";
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=G4VBLrR4;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7ABA606A327;
-	Fri, 11 Dec 2026 14:52:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7ABA606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657B7606A680;
+	Fri, 11 Dec 2026 14:53:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 657B7606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=M/QPdzkn
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=G4VBLrR4
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709e90404;
-	Fri, 11 Dec 2026 22:52:46 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709e93c3f;
+	Fri, 11 Dec 2026 22:53:07 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org
-Cc: "Jiangong . Han" <jiangong.han@windriver.com>,
-	Kees Cook <kees@kernel.org>,
+To: Justin Sanders <justin@coraid.com>
+Cc: linux-block@vger.kernel.org,
+	Jens Axboe <axboe@kernel.dk>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] USB: usbmon: initialize mon_bus0 before cdev_add()
-Date: Fri, 11 Dec 2026 22:52:40 +0800
-Message-ID: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] aoe: initialise aoenet before publishing the char device
+Date: Fri, 11 Dec 2026 22:53:05 +0800
+Message-ID: <20261211145306.1635232-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -57,101 +56,113 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26597a29603a1kunm3ce9783ee2a88
+X-HM-Tid: 0aa26597f6a503a1kunm17ecc6e9e2ab7
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQkgaVklIQk5LSUhDQ0JCSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHhpMVhpOT0JPSEtDQhlMGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
 DKIM-Signature: a=rsa-sha256;
-	b=M/QPdzknc3zetmszgzmHHMAUaIrRNQ3onO0bVyYwbHRNKQ4vRDyOXAjJW5Iftz/JR0UEJFngVisYKPEoLyBjGI27L69+GBTuSqBu/LsPc0DZ9zxOr9SVKLZ6TreoaWmsWTwxWjVcffZZFpR0b2uFxSkWDJ4V+l+9HoedQmqIelM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=uZZXC+PpjBVUTpyXtTHisR1nOFTykjFtcenPdcco2D0=;
+	b=G4VBLrR4dlU0lR2gMe419qcSEyHhMbUqJ0aufAngHcV1/px0v9hSFjql/7Q8dZunuTtVWoVOEcoNl/tbQ7CcTK+HnDKVxjZRpF8d1+eZ2PzqN/KfgZujtWhMXbAcox/FPDo+Bmg8sIsqW/b4kxJ6UGavRQvV5qcDEtCqO9va7Q0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=TjQmVUnATPIwU4Qs6a1QKmstdrRz1lz/0Xtf7UC53M0=;
 	h=date:mime-version:subject:message-id:from;
 
-mon_init() publishes the usbmon character device before it initializes
-mon_bus0.  mon_bin_init() registers the device region with cdev_add()
-(drivers/usb/mon/mon_bin.c:1425), and minor 0 becomes openable there,
-while kref_init(), spin_lock_init() and INIT_LIST_HEAD() for mon_bus0
-run in mon_bus0_init() (mon_main.c:305, the three calls at :309-311),
-which mon_init() calls at :350, after mon_bin_init() at :347.
+aoe_init() registers the /dev/etherd character device with aoechr_init()
+before aoenet_init() initialises the module-static transmit state in
+drivers/block/aoe/aoenet.c (skbtxq, txwq and txlock are file-scope BSS
+objects, only initialised by aoenet_init()).  register_chrdev()
+(aoechr.c:291, inside aoechr_init()) makes major 152 reachable as soon
+as it returns, so for the rest of aoe_init() a root user writing
+/dev/etherd/discover reaches aoechr_write() -> discover() ->
+aoecmd_cfg() -> aoenet_xmit(), which takes the uninitialised txlock
+(spinlock bad magic) and then calls skb_queue_tail() on the all-zero
+skbtxq: __skb_insert() writes prev->next with
+prev == skbtxq.prev == NULL and the kernel oopses with a NULL pointer
+write in skb_queue_tail().
 
-An open() of minor 0 in that window goes mon_bin_open()
-(mon_bin.c:678) -> mon_bus_lookup(), which returns &mon_bus0 for 0
-(mon_main.c:330) -> mon_reader_add(), which takes mon_bus0.lock (:41),
-links into mon_bus0.r_list (:54) and takes mon_bus0.ref (:57).
-mon_bus0 is a static object (:28) that is still all zero: the lock has
-magic 0, and list_add_tail() adds to a head whose prev is NULL, so
-__list_add() stores through a NULL pointer.
+Trace from a v7.3 KASAN test kernel with an unmodified aoe module; a
+test module held aoe_init() at the end of aoeblk_init(), before
+aoenet_init(), while a shell wrote to /dev/etherd/discover:
 
-Observed on a v7.3 test kernel with CONFIG_DEBUG_SPINLOCK and the
-unmodified usbmon module, with an open() of minor 0 in that window:
-
- BUG: spinlock bad magic on CPU#1, dd/87
-  lock: mon_bus0+0x10/0xe0 [usbmon], .magic: 00000000, .owner: <none>/-1, .owner_cpu: 0
- CPU: 1 UID: 0 PID: 87 Comm: dd Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+ BUG: KASAN: null-ptr-deref in skb_queue_tail+0x58/0x90
+ Write of size 8 at addr 0000000000000000 by task sh/76
+ CPU: 1 UID: 0 PID: 76 Comm: sh Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
  Call Trace:
   <TASK>
-  do_raw_spin_lock+0x160/0x1b0
-  _raw_spin_lock_irqsave+0x48/0x60
-  mon_reader_add+0x29/0x1c0 [usbmon]
-  mon_bin_open+0x1d0/0x270 [usbmon]
-  chrdev_open+0x159/0x370
-  path_openat+0x96d/0xe40
-  __x64_sys_openat+0xd0/0x140
+  skb_queue_tail+0x58/0x90
+  aoenet_xmit+0xad/0x100 [aoe]
+  aoecmd_cfg+0x323/0x420 [aoe]
+  aoechr_write+0x9d/0xd0 [aoe]
+  vfs_write+0x1b1/0x7d0
+  ksys_write+0xc9/0x160
   do_syscall_64+0x116/0x5f0
   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000000
+ Oops: Oops: 0002 [#1] SMP KASAN NOPTI
 
-Move the three initializations to the top of mon_init(), before the
-first call that can expose anything.  They take no resources, so the
-failure paths below them are unchanged.
+Move aoenet_init() ahead of aoechr_init() and reorder the failure-path
+labels to unwind in the new order; aoe_exit() already tears aoenet down
+first, so it needs no change.
 
-Fixes: ecb658d387dc ("usbmon: bus zero")
+Fixes: eb086ec59667 ("aoe: use a kernel thread for transmissions")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/usb/mon/mon_main.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/block/aoe/aoemain.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) with KASAN,
-lockdep, DEBUG_SPINLOCK, DEBUG_LIST and BUG_ON_DATA_CORRUPTION, usbmon
-built as a module from the unmodified v7.3 source.  A test module with a
-kretprobe on cdev_add() held the insmod thread for 2 s after that call
-returned, and opening minor 0 from the other CPU then reported "BUG:
-spinlock bad magic" for mon_bus0+0x10, "list_add corruption. prev is
-NULL." and "kernel BUG at lib/list_debug.c:25", with mon_reader_add()
-and mon_bin_open() in the stack, in 3/3 runs.  With this patch applied
-the same trigger opened minor 0 with no report, in 2/2 runs.
-checkpatch --strict is clean, and the patch applies to master
-07aa4b02beee, where the order is unchanged.
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+aoe module built from the unmodified v7.3 source: with a test module
+holding aoe_init() for 3 s at the end of aoeblk_init(), before
+aoenet_init(), a root shell writing to /dev/etherd/discover produced
+the report above in 3/3 runs; with this patch applied the same test
+gave no report in 1/1 run and the module initialised normally.
+checkpatch --strict is clean.  The aoe_init() order is unchanged on the
+torvalds tree as of 2026-12-10 (aoemain.c checked directly), where the
+patch applies.  Call-trace frames above the faulting function and the
+user-register lines are trimmed from the trace.
 
 A reproducer is available privately on request.
 
-diff --git a/drivers/usb/mon/mon_main.c b/drivers/usb/mon/mon_main.c
-index 600c9de84c7e..c040ed6bec2b 100644
---- a/drivers/usb/mon/mon_main.c
-+++ b/drivers/usb/mon/mon_main.c
-@@ -306,10 +306,6 @@ static void mon_bus0_init(void)
- {
- 	struct mon_bus *mbus = &mon_bus0;
- 
--	kref_init(&mbus->ref);
--	spin_lock_init(&mbus->lock);
--	INIT_LIST_HEAD(&mbus->r_list);
--
- 	mbus->text_inited = mon_text_add(mbus, NULL);
- 	mbus->bin_inited = mon_bin_add(mbus, NULL);
- }
-@@ -342,6 +338,10 @@ static int __init mon_init(void)
- 	struct usb_bus *ubus;
- 	int rc, id;
- 
-+	kref_init(&mon_bus0.ref);
-+	spin_lock_init(&mon_bus0.lock);
-+	INIT_LIST_HEAD(&mon_bus0.r_list);
-+
- 	if ((rc = mon_text_init()) != 0)
- 		goto err_text;
- 	if ((rc = mon_bin_init()) != 0)
+diff --git a/drivers/block/aoe/aoemain.c b/drivers/block/aoe/aoemain.c
+index 3b21750038ee..e316631c13ea 100644
+--- a/drivers/block/aoe/aoemain.c
++++ b/drivers/block/aoe/aoemain.c
+@@ -51,15 +51,15 @@ aoe_init(void)
+ 	ret = aoedev_init();
+ 	if (ret)
+ 		goto dev_fail;
++	ret = aoenet_init();
++	if (ret)
++		goto net_fail;
+ 	ret = aoechr_init();
+ 	if (ret)
+ 		goto chr_fail;
+ 	ret = aoeblk_init();
+ 	if (ret)
+ 		goto blk_fail;
+-	ret = aoenet_init();
+-	if (ret)
+-		goto net_fail;
+ 	ret = aoecmd_init();
+ 	if (ret)
+ 		goto cmd_fail;
+@@ -76,12 +76,12 @@ aoe_init(void)
+  blkreg_fail:
+ 	aoecmd_exit();
+  cmd_fail:
+-	aoenet_exit();
+- net_fail:
+ 	aoeblk_exit();
+  blk_fail:
+ 	aoechr_exit();
+  chr_fail:
++	aoenet_exit();
++ net_fail:
+ 	aoedev_exit();
+  dev_fail:
+ 	destroy_workqueue(aoe_wq);
 -- 
 2.43.0
 
