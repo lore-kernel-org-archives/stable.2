@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994561;
-	b=vSuWiO/+n6rVWSIN3oeK9o4cLAsONGrDSDfPUJ4hBngD1T7h5Eqdk029KDVz4da3XQZk
-	 BIAevqyCnU3MbScT+HyqdtUtVf4OlLw0mpysHy7sVItiAIYbDk/BDBmcRQrK+CE9cCBMR
-	 VSqI0q+cpzBF6AUA84YAr4TlISAYdShpVvH46gqZCmhJiIsycXMVScz8Uv5xMJQx3hQO6
-	 8C/5XuFhFe/yK4YCiDXVTPokkfTCKvQdFYF4KHWy80M5p//bSj1TNICdZu62Y9w7kl61s
-	 mkcD+v3GvoZkk7Adq0H+q6/mtxXHieGyAQNHg8qDCq24iWD2cRTGO2clLCwjh1qKdkw==
+	t=1796994573;
+	b=MCcg+mB6Bk0cMOb3pdwcW+kUKIWtAhess9Qacc0vFG3qGNji5HJYwVATuF1pmpX2FVuv
+	 YRaUfqddkrW221STj7Bss6Ci+Bp8YhjmsSB3BksI6v4mud1U5t+o/VVMTxIWZ474hisNj
+	 54nYCtPFHcJzR7wKcGECvXTR9ZRoef59ZXhAaHJf9AV2ZZKKtjREAAi0cK4Qd2Kuy2tn/
+	 inc6DFbEly3kx+zfeJEmDjD0UmqtRiao2dFxQeiCDdSGg9+YQvfHNDFZLPrUe5fKS5PtO
+	 bMpG2YLq98cupUmy7HFjakMwMLiB8TE9x84kAEzVmWrwfELN8Ih3kpjl2kGA3IDrL0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994573;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wz9jDEsdWVh97pDZzNeJgrLH8d5dJmic4+Wf22VJM+E=;
-	b=JN4kHj7zvGjnXdrGSsUeHtkr7wQwflGbBi8zYJfxhGgHGJnE3rnn/c0Iw2PEH+8hGfF6
-	 dr/uyrQBRwa7/UcRehaHMF0X5ROd1CiRehdJH74H5CmyxBQdPr+XwqwFIA/ERBHjx4L9A
-	 NNNiFEHS2KhZ59ALC9FDa9ehgjGhLvT6oS5+uSjR+74sac8XJ32bBEvz5llB3QS8PJPfu
-	 QhQ+YFxowFJChd6igQqubD/5rehHpybK3GI2RIEHPTdwWylS0np+hM5PCBW48UY7uUfy9
-	 byKbFtwo6iu0rVaqv6TAFgSTjmM3IkrG9Rp1nUKIzkPa7hGTPS1zdBx0AxlvPbckG0w==
+	bh=LaouQIzEajwFw1GcQ8SOfJdk+208VXMlVbCjyQRkYqc=;
+	b=5LLXLUocdP2zroIS7ZufouTGYt0/l52vHPGaVpPmvHTO8s/3stzqoM9pzWbv55w6O+PR
+	 JlebMlzXG6YSHT99S7xLXFmXwO9MAjH/VfYL6AWtVtpOFlNDYE04FPbw/tWIbtjY0pVR8
+	 TaYsQd6YSm3x8X+9C4yDVBrRuundeqdCLv+UhJVHWBg+75Ih/KcjsU0qLM6BhWl2iDVpk
+	 c2kOHALfJlb+11UsOUrlsQqBT+lyySxCnkoyK1kVYV6rbHrx39U2sKgLQCZNyPi7jRMmI
+	 kSjNUTyGP8qRrZB3CosbOorWimkoFd6p1/isLR5APLRkgrpESs06CdlEYpaGYkFLFyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BC5E028L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XyxkC9j+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECABD606A329;
-	Fri, 11 Dec 2026 13:09:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 151DA606A31D;
+	Fri, 11 Dec 2026 13:09:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BC5E028L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954481F0093B;
-	Fri, 11 Dec 2026 13:09:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XyxkC9j+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12D971F00A04;
+	Fri, 11 Dec 2026 13:09:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796994560;
-	bh=wz9jDEsdWVh97pDZzNeJgrLH8d5dJmic4+Wf22VJM+E=;
+	s=k20260515; t=1796994572;
+	bh=LaouQIzEajwFw1GcQ8SOfJdk+208VXMlVbCjyQRkYqc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BC5E028LNKGm+PiCyaaqCKSqhxvbjeYdoL4fpMupVp+iswtICNhsUDUuJOx/edrDu
-	 5w8GD5gZWojDkbwgfxdPQzFUBPPbZ+JkRHplR4/VjHjZNh7wvf+kiP1kbDQZH+Qzsf
-	 JhXcvCmCYCpteWs8rEEbKGKP/KSne7GjwphCpkL3a9m0k4PaZ5zEbxqqdNBihog2d4
-	 GKU8k3uQUHtcgI0YEburFO5fdhBz+Ka+KEayGZjp/6av6P+L6t4ZM/kg5V63+4A9mB
-	 TSZ+w2JcofjlZ7aDyiAH4sOOzByAsQYB3WkbdlJgCKwML9j9jZvXuJBOymdzyLrwe0
-	 59ryH50rxYVVg==
+	b=XyxkC9j+bLBmZhnt+OWEV2UoIgRdWNIaUUepHfOWULk9vts/4evgFzD1Bu4knR9CA
+	 5qRKVY6sLDlLZ37wdQAO1LTh3b8+V55400FHGAMWueC+lORwPbLT7L1yuPINToywzR
+	 fE2jrdIynyKcsyAUVcFaIbYDQwGkpoZbFOFn43PWzKAYaFSaRijFqCI5AgMqxDkGx1
+	 TfRreGIvY7HvlcA0DtXZ1/5/yEc045I+CZh7Du4J9y6Zk2BUWbxqvdsueVRgUqUBZ5
+	 oF0u5pmfFK1WksFOUK6r37ZWUwOq0dn4X7lcjqVIH6wWI5UqpTOAvrLmTJRFJ4tAif
+	 d6zDusyzDR18A==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Anton Yakovlev <anton.yakovlev@opensynergy.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
-	Karsten Wiese <fzu@wemgehoertderstaat.de>,
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
+	virtualization@lists.linux.dev,
 	linux-sound@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 05/11] ALSA: usb-us122l: Poison URBs during usb_stream_stop() to prevent resubmission
-Date: Fri, 11 Dec 2026 13:07:14 +0000
-Message-ID: <20261211130835.3757133-6-lee@kernel.org>
+Subject: [PATCH 06/11] ALSA: virtio: Constrain period_bytes to integer and bounds-check message index
+Date: Fri, 11 Dec 2026 13:07:15 +0000
+Message-ID: <20261211130835.3757133-7-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211130835.3757133-1-lee@kernel.org>
 References: <20261211130835.3757133-1-lee@kernel.org>
@@ -64,43 +67,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-usb_stream_stop() kills inurb[] and outurb[] sequentially with
-usb_kill_urb().  While a higher-index URB is still completing, its
-callback can call submit_urbs() and resubmit a lower-index URB that was
-already killed, leaving URBs active after usb_stream_stop() returns.
+For 4-bit formats such as SNDRV_PCM_FORMAT_IMA_ADPCM, constraining only
+SNDRV_PCM_HW_PARAM_PERIODS allows a fractional period byte size where
+buffer_bytes exceeds periods * period_bytes, causing
+virtsnd_pcm_msg_send() to index past vss->msgs[vss->nmsgs - 1].
 
-Poison all inurb[] and outurb[] entries first so callbacks cannot
-resubmit them, update sk->s->state, and then unpoison them so the
-stream can be started again later.
+Add an integer constraint on SNDRV_PCM_HW_PARAM_PERIOD_BYTES in
+virtsnd_pcm_open(), and guard against !vss->msgs or end >= vss->nmsgs
+in virtsnd_pcm_msg_send().
 
-Fixes: 030a07e44129 ("ALSA: Add USB US122L driver")
-Closes: https://sashiko.dev/#/bug/linux-96e6fd24-5d50-4e70-8fec-33565e541a2d
+Fixes: fe981e67568c ("ALSA: virtio: use ack callback")
+Closes: https://sashiko.dev/#/bug/linux-55523690-71ca-44ff-a615-2ac0d215ba22
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- sound/usb/usx2y/usb_stream.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ sound/virtio/virtio_pcm_msg.c | 5 +++++
+ sound/virtio/virtio_pcm_ops.c | 2 ++
+ 2 files changed, 7 insertions(+)
 
-diff --git a/sound/usb/usx2y/usb_stream.c b/sound/usb/usx2y/usb_stream.c
-index 19708f9482bb..c2380be29c35 100644
---- a/sound/usb/usx2y/usb_stream.c
-+++ b/sound/usb/usx2y/usb_stream.c
-@@ -770,9 +770,13 @@ void usb_stream_stop(struct usb_stream_kernel *sk)
- 	if (!sk->s)
- 		return;
- 	for (u = 0; u < USB_STREAM_NURBS; ++u) {
--		usb_kill_urb(sk->inurb[u]);
--		usb_kill_urb(sk->outurb[u]);
-+		usb_poison_urb(sk->inurb[u]);
-+		usb_poison_urb(sk->outurb[u]);
- 	}
- 	sk->s->state = usb_stream_stopped;
-+	for (u = 0; u < USB_STREAM_NURBS; ++u) {
-+		usb_unpoison_urb(sk->inurb[u]);
-+		usb_unpoison_urb(sk->outurb[u]);
-+	}
- 	msleep(400);
- }
+diff --git a/sound/virtio/virtio_pcm_msg.c b/sound/virtio/virtio_pcm_msg.c
+index 72103f606716..0d19a3eada2d 100644
+--- a/sound/virtio/virtio_pcm_msg.c
++++ b/sound/virtio/virtio_pcm_msg.c
+@@ -228,8 +228,13 @@ int virtsnd_pcm_msg_send(struct virtio_pcm_substream *vss, unsigned long offset,
+ 	bool notify = false;
+ 	int rc;
+ 
++	if (!vss->msgs || !period_bytes || !bytes)
++		return -EINVAL;
++
+ 	start = offset / period_bytes;
+ 	end = (offset + bytes - 1) / period_bytes;
++	if (end >= vss->nmsgs)
++		return -EINVAL;
+ 
+ 	for (i = start; i <= end; i++) {
+ 		struct virtio_pcm_msg *msg = vss->msgs[i];
+diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
+index a4b944a8a484..abb10a9a187e 100644
+--- a/sound/virtio/virtio_pcm_ops.c
++++ b/sound/virtio/virtio_pcm_ops.c
+@@ -114,6 +114,8 @@ static int virtsnd_pcm_open(struct snd_pcm_substream *substream)
+ 
+ 	snd_pcm_hw_constraint_integer(substream->runtime,
+ 				      SNDRV_PCM_HW_PARAM_PERIODS);
++	snd_pcm_hw_constraint_integer(substream->runtime,
++				      SNDRV_PCM_HW_PARAM_PERIOD_BYTES);
+ 
+ 	vss->stopped = !!virtsnd_pcm_msg_pending_num(vss);
+ 	vss->suspended = false;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
