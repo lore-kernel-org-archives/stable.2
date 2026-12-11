@@ -1,97 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796985805;
-	b=mhNEDdzaRlvvdwz9tIo0cX1oot1LbFIkH4F0i0LwFjq7SGhsU+M1pWk4+o/2Mtr5p/DJ
-	 i9H5mPG+sEyvnz3EHfbSmquR0A4gmGlIGBUy4S3H5jw9/buf39NSj+XCA5lCGlo3JCybd
-	 TYNZZpcL55RN8CYw97QvLywRwTZowqdZg3Y5PN4bV3KL+SHsM7zMkjz0akrN1SFO7cFdC
-	 YNhrijgUGda4SBVga1QgzWvnLeYqmmK+s/JGbZys1OrbzrPMTL8lSfjgiq8mRgTvUMhqk
-	 J32Rm7L2D9NJvHSO9bi7itbQ7St4J6LnlZZ89E5gvE5CTG80UDEIVYGMtHqaG/VREIQ==
+	b=jO2KyfBW98hEAZZYjpEqDr2ogGsD055E9Z7LFrB9XtOrCCMOfpZN1safUgFK5tkgHL/n
+	 534FGDYNaZIXViHiQjqDlZcSTTLqDVGw5kmrQtvyB/si91MG+4D96rrBxlqlZ8k0Jt+6/
+	 c/0W2pMRBC6FrHIEWs8kMZPg1S5yiXYOFI0au16ZPv6U0EEfxKAocdCoJBkrzMYRaRlCp
+	 ZVGKfdi/U4EAEcxK9KPpanII3aeyfb/o4Fh/0Dudo1J6i35D+tn9L4NdsUhKhDrlRdhO7
+	 JKmLLyVWNxJqMC3QMzziBi6JZXGymvOFyCm64VqWqqcYC5VVbWnQxoqGcySYkRm/ljw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796985805;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HtJg1NRmawlVIW7+0CT8FdoYiCOLegbPj0Wh7zSD1Ww=;
-	b=WSzEBqaQ/FvMaO9SOvWO7aMcp2hbB5I1rEZEBpWG7NKqglPIlKuH55DdAbOmG6PQJORM
-	 yd2vUC1k510vJ5qwnhAkul3Yuke0tu2TzO0ke5BU7aig0vXTGuapVn8LDLeSQPF3iF4eU
-	 kxLtg3iOkeH6+4qshY6H+XNwCHXJtOeXg+mD954H9ZpststDCRt2DL9XewBk+4y/haeEa
-	 GSUa9u54/nGET9G4YVlkCtQLE3EG0Q3zzEZuhbAHHx2M+VYsdln+cEyVoPmB11lwHuIyB
-	 fZXBFV+B3eJAniga0sZS6lWnK5x12AWMW2HHgH6bHsgwAVQDgfwwGOkl84/dZ93ka7g==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=SSx2gkOfHMaUklHg7Zf9MgwSCiae5LoAeqWIXmO/U94=;
+	b=GrO/DXChT/dUXHkto87vlKezh5CWeZgN3k8OyOguSqPlFVN+SMcp+iE3+pyVA9s52eSw
+	 HGbFhQ+vfYXl7BAOFvTZ2ZjN6pk9R5xerk4EJDASBW9Nqu+EZOGWXrEeKXXGZyIWSD5R1
+	 o4PNqCKkCE2ogkIFDd1o7GeGHosB888dC2z3I6xH94BEYOtef7B/hgsrLS7pVxX+GttRt
+	 JZas516Mr7FhjYFP3yGMXFjwMLALLfXos9JA76qKtnw4TZjVAfFfQv9KAJ8tA4V6h1agD
+	 OJ35EX+C2R7WWiS3bUWPDicynpU34Hq42dd4almiYTQXYYvstSQJdLkfSHXXTx050UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s1Qej1jN;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bj0uAwbH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3338606A31D
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 10:43:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3338606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 523E4606A325;
+	Fri, 11 Dec 2026 10:43:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s1Qej1jN
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so564564a12.0
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 02:43:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796985804; x=1797590604; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HtJg1NRmawlVIW7+0CT8FdoYiCOLegbPj0Wh7zSD1Ww=;
-        b=s1Qej1jNRGzCCe9Xgf3xV4dtebPrljZe2QLeb3GFLsNX3ZkbQOHxmEWKYi2KGwM+nz
-         6INBm4JqbGmgiVM73Kx9tGADvffnTeIWi/5NDMuMs0YACg8HypamcYrUN2NlBgnLvlJo
-         jm2OZ2981n1jFoUqd8frlvhfVNSPjkCzguSlWyLHF4JuctLPCdnIA6glZvNR0O0ycsTg
-         N4/S7zPkwEosmeNdpFKLmRXFtWy5U5OSCb7tA/nNgJv0TJ+FGyF+0uZyieCo9/1GxXWI
-         Y2mG7oSD4qpxAuzmJB5yqNiwmnVykFR4ixzH40JW1UDrMFB79z8O04xhLSfIxf11Zt+w
-         sxTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796985804; x=1797590604;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HtJg1NRmawlVIW7+0CT8FdoYiCOLegbPj0Wh7zSD1Ww=;
-        b=fT/Ef4ZtfrI8a9mYl7eSdYjSXxmBbhIniT1sKkY+g8GXbU8GAxiEeH+GA/bCrIo+Qu
-         evF9KTNLULXfovYFqgSnO7o473c1hwWIXsmsDRRyGiqrN+esmUmYWNUDqUvL21mx0zXa
-         bTDMrX2AEeZNg/pjJezO4i/cDWE2Qbbgeij9nkrktFKqmQAD72hbwo3b7J6WWcmSSN/v
-         WekOpIXDkyq3rgeliih2pe5uyIdhwCcdCR/PLNGeNDVo9M7/Vh/eKXkW4UK+2/3YiYyj
-         6acTxibWSC+0YAdiwr9f5m0MZjS8/M2sQr1sgxdLTt+pUrQiRCfVOO8g35oNnlzLAv68
-         JorQ==
-X-Forwarded-Encrypted: i=1; AL+hErGmxr7Gntbt465VUbThvySJSnyXTFley+pD9yZ1mxjaxw+My9084mnnavIjHA+u8FtRNBEs6Ko=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNnMNvr5ezOCX1K0gqtE7rhX/UV55vzmEypM9wr3FlrJ5GZJlZ
-	oug47gqdE00OyqB8C9p8Xl/EdcjS3EZ7+IbC5hIb7B+8pjbPTyi8aCN4
-X-Gm-Gg: AZFdTZdWlbpCJCf0N5eAawTGlSmlKblQQ4jFLKdrv+J0+uQpbRv64VDv/KqNaoppJM/
-	DqO1WWfzHsf7WiK+XHuezUO8jO1OMkTU8dFqjnvbr8ohrxyT/Pd/ng3xqcp7V2DLLBFh74XgroV
-	XoyzYtlDlkaB6zuKBsZkGNe8DKLt5A+Q9J+q1VE69vfMjEEL5IUVPq/fEp8ZzAzsu6EkwrWwLsx
-	rcGieTmlYyCj+GtZxLbBqWmk/+i4Z4bfxePmgzjCaN07cF5/Qc7q9grPJTt/2SDF83Mp0P6RrPW
-	ZbW3t/m80DfIf5tRzCb4Qy5tVRJdus50ybvwFRLrnIrq85TAgFn3mZu/gjtHTYK2j65g1G7uDmH
-	iG7LEnV35sPpLXrxCWwcPYSz27V4gi249hp54HEF2LKKKlLqf0JGMyWmJdK5dmsJDXovKWstd2X
-	p48pMAB3Rav8nDngoDzjss7xrhJ9nVT8v9jOJ+fOWW+heylE5rOVGZp7pVxDXWlSabehn5fpokk
-	Ttz/+bCF7OY/hLEfL9jCUzdsVdTrfLWNtTZPb1FmKB8BWPZd0b62tBtBhRQ4ccvzGztsxJggNH/
-	eoCvE5sTPPJBdx9VXt9ns6QTR+bUMgVXo9NhrVEEYpe6Xm9PovSn2KA=
-X-Received: by 2002:a17:90a:c2c7:b0:3ac:a521:95e with SMTP id 98e67ed59e1d1-3b8ba834ef7mr2068050a91.47.1796985804226;
-        Fri, 11 Dec 2026 02:43:24 -0800 (PST)
-Received: from localhost (220-135-95-34.hinet-ip.hinet.net. [220.135.95.34])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3cf6f5sm1559176a91.2.2026.12.11.02.43.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:43:23 -0800 (PST)
-From: "Chia-Lin Kao (AceLan)" <acelan@gmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Andrei Kuchynski <akuchynski@chromium.org>
-Cc: Benson Leung <bleung@chromium.org>,
-	Hsin-Te Yuan <yuanhsinte@chromium.org>,
-	Jacob Riff <jacob@riff.dk>,
-	Johan Hovold <johan@kernel.org>,
-	linux-usb@vger.kernel.org,
-	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bj0uAwbH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68841F0092B;
+	Fri, 11 Dec 2026 10:43:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796985804;
+	bh=SSx2gkOfHMaUklHg7Zf9MgwSCiae5LoAeqWIXmO/U94=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Bj0uAwbHRGNdvJLYOSHilJXki4OqZaxZs+6RHMyb68kilbb/8epmBQCc3Qv/lffEm
+	 4PWmq7yVkq2KC79z2/F3KCDIov42GYn7C6Ya3Ll0X5qN9ECU63/zU1HL2ptuaQ2iAm
+	 TvtQPXmHcDC/tzBLIUylMcHgR6NPQL4G68nIc22xPkNlMPtF4+s76kgNnrDjooxEpS
+	 qkkc5S6qVOGSUi74r1NsW7LyFRHXN5Avxvtvn44GW1BdScjidLOM266YLEjpXdsZ5A
+	 tOceQKuVu5EIuVhkTs7RkH2UQg3POe0/emn9xIsZ1fOX608GP77lZ2gVAkLKSV3qR/
+	 MTN9xmiBrFHPw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jens Wiklander <jenswi@kernel.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Kees Cook <kees+treewide@kernel.org>,
+	op-tee@lists.trustedfirmware.org
+Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2] usb: typec: ucsi: Fix deadlock between port unregistration and DP altmode work
-Date: Fri, 11 Dec 2026 18:43:18 +0800
-Message-ID: <20261211104318.898570-1-acelan@gmail.com>
-X-Mailer: git-send-email 2.53.0
+Subject: [PATCH 08/10] tee: Reject zero or overflowing page_count in tee_shm_alloc_dma_mem()
+Date: Fri, 11 Dec 2026 10:40:37 +0000
+Message-ID: <20261211104200.3403178-9-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211104200.3403178-1-lee@kernel.org>
+References: <20261211104200.3403178-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,76 +64,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
+tee_shm_alloc_dma_mem() computes page_count * PAGE_SIZE without
+checking for zero or integer overflow, and
+optee_protmem_alloc_dyn_pool() divides min_size by PAGE_SIZE without
+rejecting values smaller than PAGE_SIZE.  Passing page_count == 0 or an
+overflowing count into dma_alloc_pages() leads to zero-sized or
+truncated DMA allocations.
 
-Since commit 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and
-ordering in port unregistration"), ucsi_unregister_port() holds
-con->lock while it unregisters the partner and its alternate modes.
-Unregistering the DisplayPort partner altmode ends in dp_altmode_remove(),
-which does cancel_work_sync(&dp->work).
+Validate page_count with a zero check and check_mul_overflow() in
+tee_shm_alloc_dma_mem(), and reject min_size < PAGE_SIZE in
+optee_protmem_alloc_dyn_pool().
 
-If dp->work is running at that point, it is waiting in
-ucsi_displayport_enter() -> ucsi_con_mutex_lock(). That helper only gives
-up when the connector reports disconnected. With a monitor still
-attached the connector stays connected, so the work spins on
-mutex_trylock()/msleep(20) forever and cancel_work_sync() never returns:
-
-  INFO: task kworker/u98:3:351 blocked for more than 368 seconds.
-  Workqueue: events_dfl_long ucsi_init_work [typec_ucsi]
-   cancel_work_sync
-   dp_altmode_remove
-   device_release_driver
-   device_del
-   typec_unregister_altmode
-   ucsi_unregister_altmodes
-   ucsi_unregister_partner
-   ucsi_unregister_port
-   ucsi_init
-   ucsi_init_work
-
-The altmode work itself does not show up in the hung task report
-because the trylock/msleep loop keeps scheduling.
-
-This is hit when ucsi_init() fails after the ports were registered (for
-example on a PPM command timeout) with a DP sink connected. The stuck
-worker also holds the device lock, so a later poweroff hangs in
-device_shutdown().
-
-Clear the cached UCSI_CONSTAT_CONNECTED bit in ucsi_unregister_port()
-before tearing down the partner, so ucsi_con_mutex_lock() sees the
-connector as disconnected, the altmode work bails out and
-cancel_work_sync() can complete.
-
-Fixes: 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and ordering in port unregistration")
-Suggested-by: Andrei Kuchynski <akuchynski@chromium.org>
+Fixes: ab09dd6d9201 ("tee: add tee_shm_alloc_dma_mem()")
+Closes: https://sashiko.dev/#/bug/linux-e7005ef2-6d1a-4259-92b8-60d62935fc52
 Cc: stable@vger.kernel.org
-Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
-v2: Drop the new 'unregistering' flag; clear the cached
-    UCSI_CONSTAT_CONNECTED bit in ucsi_unregister_port() instead,
-    as suggested by Andrei Kuchynski.
----
- drivers/usb/typec/ucsi/ucsi.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/tee/optee/protmem.c |  5 +++++
+ drivers/tee/tee_shm.c       | 13 ++++++++-----
+ 2 files changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index cf5d3d2fd17a..ae53c4b0345d 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -2030,6 +2030,13 @@ static void ucsi_unregister_port(struct ucsi_connector *con)
+diff --git a/drivers/tee/optee/protmem.c b/drivers/tee/optee/protmem.c
+index cf9e693b0ebf..2947249b91dd 100644
+--- a/drivers/tee/optee/protmem.c
++++ b/drivers/tee/optee/protmem.c
+@@ -313,6 +313,11 @@ struct tee_protmem_pool *optee_protmem_alloc_dyn_pool(struct optee *optee,
+ 			goto err_kfree_eps;
+ 	}
  
- 	if (con->wq) {
- 		mutex_lock(&con->lock);
-+		/*
-+		 * Clear the cached connected state so that the
-+		 * ucsi_con_mutex_lock() callers (e.g. the DP altmode work)
-+		 * give up instead of spinning while the partner teardown
-+		 * below waits for them in cancel_work_sync().
-+		 */
-+		clear_bit(UCSI_CONSTAT_CONNECTED.offset, con->status);
- 		ucsi_unregister_partner(con);
- 		/*
- 		 * queue delayed items immediately so they can execute
++	if (min_size < PAGE_SIZE) {
++		rc = -EINVAL;
++		goto err_kfree_eps;
++	}
++
+ 	rc = optee_set_dma_mask(optee, pa_width);
+ 	if (rc)
+ 		goto err_kfree_eps;
+diff --git a/drivers/tee/tee_shm.c b/drivers/tee/tee_shm.c
+index 5adc23a6c86b..4bc1dc0ebf65 100644
+--- a/drivers/tee/tee_shm.c
++++ b/drivers/tee/tee_shm.c
+@@ -288,17 +288,21 @@ struct tee_shm *tee_shm_alloc_dma_mem(struct tee_context *ctx,
+ 	struct tee_shm_dma_mem *dma_mem;
+ 	dma_addr_t dma_addr;
+ 	struct page *page;
++	size_t size;
++
++	if (!page_count || check_mul_overflow(page_count, PAGE_SIZE, &size))
++		return ERR_PTR(-EINVAL);
+ 
+ 	if (!tee_device_get(teedev))
+ 		return ERR_PTR(-EINVAL);
+ 
+-	page = dma_alloc_pages(&teedev->dev, page_count * PAGE_SIZE,
++	page = dma_alloc_pages(&teedev->dev, size,
+ 			       &dma_addr, DMA_BIDIRECTIONAL, GFP_KERNEL);
+ 	if (!page)
+ 		goto err_put_teedev;
+ 
+ 	dma_sync_single_for_device(&teedev->dev, dma_addr,
+-				   page_count * PAGE_SIZE, DMA_BIDIRECTIONAL);
++				   size, DMA_BIDIRECTIONAL);
+ 
+ 	dma_mem = kzalloc_obj(*dma_mem);
+ 	if (!dma_mem)
+@@ -309,7 +313,7 @@ struct tee_shm *tee_shm_alloc_dma_mem(struct tee_context *ctx,
+ 	dma_mem->shm.paddr = page_to_phys(page);
+ 	dma_mem->dma_addr = dma_addr;
+ 	dma_mem->page = page;
+-	dma_mem->shm.size = page_count * PAGE_SIZE;
++	dma_mem->shm.size = size;
+ 	dma_mem->shm.flags = TEE_SHM_DMA_MEM;
+ 
+ 	teedev_ctx_get(ctx);
+@@ -317,8 +321,7 @@ struct tee_shm *tee_shm_alloc_dma_mem(struct tee_context *ctx,
+ 	return &dma_mem->shm;
+ 
+ err_free_pages:
+-	dma_free_pages(&teedev->dev, page_count * PAGE_SIZE, page, dma_addr,
+-		       DMA_BIDIRECTIONAL);
++	dma_free_pages(&teedev->dev, size, page, dma_addr, DMA_BIDIRECTIONAL);
+ err_put_teedev:
+ 	tee_device_put(teedev);
+ 
 -- 
-2.53.0
+2.56.1.987.g2ec0ab4260-goog
 
