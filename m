@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797028282;
-	b=lt2Y0Ujw1i4mNqzMKiETocmMS54S/vf3boAQTh89bxMaskJ/vrQ5h26AQMyFQjpsgdiI
-	 14RQgIVZZq5NktPrF0JhhTj5NeZ8S/sJmbYPPGU0AZjrG3tq8DHaNoT/pA6vRXJ93FN/6
-	 Opmja5ollHwoKNKzyayzOf9IDJeBuQif77TXq286a/jQOVNLhfay4E8vcyXYxL/l+i2zu
-	 /8+U3dRcEP3NAjIo7WthTNI5qGYp/fMi97YmawutdO6zle1YafvT32MCq9PpyDirlvaAN
-	 2nxPLrwhJO+qEhPswjsOwEiAQYQCH/vYP87elzKJDHTpLlEEcR0erv7tL8LcKUBU8iQ==
+	t=1797028283;
+	b=HjfzoNhICg2eg7/zltMAPW/gw8s5dYBmGh4vJeMqLbqTO0LOZ7AbQqLj20Bj4t4kgo+a
+	 jZCEZIJMIaRVF6JROUngRgnSUqZZX1/bp7d5TpbgrSPbMi6X2a1SMlJd8O0RxmuardqAo
+	 sfnozAJZJKBuhSxdOhacsWjBHJswrYZ5Qu4SK6dvCQHKzJHBmNtU0w0Amw2o3+tWrdPx2
+	 6b9FsusFz/6cjaZqyBUes2k57ephcd+ggbfX9z6U6zNpm4mM61FXiac76Bws7EeXSmdl+
+	 LeJD1vw0aBok21sCcOMbT2FstPBSmbkydX2YMNdd14B1Yiu627S6Bx/dWTXeFUB0LAQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797028283;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vVZ2GL7gkA9F3wrwN6f5oPq3pnK/jw54K1pC2OVCV8c=;
-	b=BCy5JvPRlaQk5zDGU58xh4atm0lR85t6Zanr5RtfonD7WqkhYLvlgEHHobWltmKYE/Cp
-	 V+dieC6pV8tk8L1rzOetBFtAZ5mnmFT8k1LMufic9roE34uQAL1jntGf5/cx/cWf/sGCk
-	 UZeI28Y9D+XuYk/ACDd+r4+p4rTQqFeLuznot6svfTaYQHjDmfgypmx+VycBZ1par/hc4
-	 sbXlnSEYv238w3J0AjWeadPB1WAmOSU9qwRF65+vu70POcHN5IimjNO03+MyoDRmLgmLV
-	 nkSbpe0CvERkXWMKpTcEZRLtysLng8brOi7EFVCj/6hXI5nupTjRNkQ5aHYG69LTSQw==
+	bh=/irZa8jLeQkXrLrIQ4vG6NXU8JU1TIAtCFQPE3zXONU=;
+	b=YKgqtaY1fHgOfrFLBYv0Tt6crrRVa1cA1BzBFCGUAw+P4wZ3zSkLnpqo5CE3aVMJHfGr
+	 zHWON2bIioZe6iOEl1005UPOSx1rIHv5Ps2rWXnBLmDkVXiLwUcMoxbzNlHnYe1XsAF8M
+	 ksi6lOoPmvXSTgz/Yo7zDvjCwg2Jxw6NJ5aNmwNHCXSjpiXxQDhGb/8KJEKwS0Tel5jYF
+	 jgsRUa2dLoy5+Qwl4TfcO032W4xZpWzdUrNymyeftapP0zn1OXf8fNJfy/wJ72sWxok4K
+	 7BHdEop3ulrH/1cz4CK6fyaiU3xcly1yD88wmrq6lgrPHClstfFQE4ZaHgOYNhg1n6w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zwqz100W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqUtOcgL;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD91606A334;
-	Fri, 11 Dec 2026 22:31:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A033606A327;
+	Fri, 11 Dec 2026 22:31:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zwqz100W
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqUtOcgL
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797028282;
-	b=hebp+OfZF75t0CO+Rq43Ke9mR9RQ2tGydY4Hp+ti20fum2+aTV/cX2Y7JB/gj6y8SMyo
-	 HzFCM2/bpBG/K94g1SC6x/pK6YiilYfyquXSMN5Q7NVP4FPdG46uFlpjxTAKkdu9aE/0d
-	 hyd13DM4nUzjgG27T1X09J12BZxAzhFHpZfwaC9koD5bSSOQwEiMLjVR7qXqzPNJb52BM
-	 P0KTtGiT+OsQ/fmSgQ/t7ahIcdMHCwJhqZnfGxjOCD5ME5+hWFhqs9Hg6QDmu82esuwfm
-	 eaAsR2CEAmsIEDHbZ5SPujziO1mpkN79OVd3NhzD5Cdlx9QcTfOSx6muFhMwSOLkV9w==
+	t=1797028283;
+	b=KMvneDYgMyKoAd/Tkj551hSa5Ch+w+acaL5bJSfOt/XbUir4VXhy90ezBpwLZ1nrq4Dx
+	 v8sfnrCoK+SP99NpMDqKugYJ7L7gf3ecWTjoFDBpqI6DKb3d/NJoo8FKBxtcE1RvLyNFZ
+	 zrU3O0ALBy4GQHw5kRYicgMGLm4+/b45Y869m41PZ62YwXnbmi/KXW1oV29aGb7eWvPE1
+	 SX0YXs6+wFMVyEphlam53ZQeHsh8vYO2r6pkuBoLkq8E2fZpejKpHfpXgdtX7qEBYKsNi
+	 BYJGqPK9XNNWbMcFge9WbpSTrgt18kR476RgW2A7VgBc0CqAbImAHav76eClzY3pAwA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797028282;
+	c=relaxed/relaxed; t=1797028283;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vVZ2GL7gkA9F3wrwN6f5oPq3pnK/jw54K1pC2OVCV8c=;
-	b=U3mwbxY6eEORTnwhFNAwAHjJNNwPNL2CvZHvLFNAIZsphuaC4IJR5NJeuJ63Vw53UAZi
-	 JekO2l1EsCKC49KMTLR0z8Wbb0FbJGXqQjGqJB4QzxoeE+ok93pNf6/oibfwD0Syi2eDe
-	 yXnz48CiGJULVPSx7l70II1C4BuVqU/6tbSUBXx1lh+TGinw1bFhobkQPBsBSkPs1TM4n
-	 mpR7lEsD5ph3fql/7VUWO3FVrGs0UoIn/kriREweAgUKi/JmFTKLHhGmn9IEecpYICcxJ
-	 PnN+QGqKhfQtJvGo/SPr5kWYgSKSPclkCGPAR46AKyNdnpPH0UzkEGwRpMjHs1mGlSA==
+	bh=/irZa8jLeQkXrLrIQ4vG6NXU8JU1TIAtCFQPE3zXONU=;
+	b=uGZwFKaevI9IKxfLysMN39oxTs9maYU0r78XW7u07FmWJvGnWKAHMv48N8tRKJQ4Zu+c
+	 DNpzXjKOTbxUmm7DQqJxNwgX0L61GWzZPvNfJNsjwwudRUdwBA4tm2dkVWmO9+8dw14xi
+	 sIE+qqBhJZUeoiPFCes8MMpDJK2W9YS/L2FXlqToM4yVH7AyQOV5ArKCodkFwXn+Lq/eD
+	 7TRbE01qep+cJQc8yX/NY1gfMK1i/4i80tqUFHKbKm3buGUYN7QvD3/lkVSm6pckcNXwn
+	 QuKE/q5Hl/4L44ffMvXqM7AQlRNDfacS4euKT0gkRrp2gKd4lcaE4KLov9Y63Bk1FgQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 744881F01566;
-	Fri, 11 Dec 2026 22:31:21 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 359571F01563;
+	Fri, 11 Dec 2026 22:31:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797028282;
-	bh=vVZ2GL7gkA9F3wrwN6f5oPq3pnK/jw54K1pC2OVCV8c=;
+	s=k20260515; t=1797028283;
+	bh=/irZa8jLeQkXrLrIQ4vG6NXU8JU1TIAtCFQPE3zXONU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Zwqz100WFkf37DEGnSJ8BGOB4wmmrWStuwviAPDXSBd1W8f+msE97BOAX9Tk06nLX
-	 PdSAxEheadeXIOXp7FS5MjmLETN897kiXqPGPJTjZkKfuZkmLWLHhzk44k1LL0q2uN
-	 IkP8DwOVNCw7sNiRRh+vy8vHbu+4Iq/YQJiojblcVUVXVwxs/Ple82CqoWf5/nraYF
-	 VYDlccV34O4lwnA4geou5LJPxB24e31IiGmbrD44wBzSTsXl1itx2W2vN4cM98+tBN
-	 YPoWXUFLeN2qEZi+wks3THi9wkUJgfQgzAxIMOydA5f3wdJGx6C0qVNntyxTktk+jL
-	 o67cMzayQKqug==
+	b=kqUtOcgLOiLSCfwnUreR+/BZfhaDHDZWOkXVZ8fyv1kwzE6pH61O48oeHwOU+2RQT
+	 qzjTgvliBZ78Hvke7m45o5MZ2+wpb6/Ub0sl9FqQQIGkQnshu0zUxs7wzlTwk/UvwK
+	 Ni2C9oW3mTnh6UqlMFO3qXg/Y6ShCMoDQQPOYwj6DnW2w9E9h7fNTaKokeuGvbav/3
+	 /9hNxfdZTqsRCXHhu0p1m+caSEfoln7X6NBNLPhAm/saJhPmXSivl2VpyYWlTLrSQn
+	 zb+KpvVDMsnNrDdkhO6P7K704yn6E5k64FOo+0J6R//DjPToK/O5tuVBeNGzo/1un+
+	 8y7iVM6NSdH1w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F2ECE52B4F;
-	Fri, 11 Dec 2026 22:31:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A516F52B5B;
+	Fri, 11 Dec 2026 22:31:21 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Fri, 11 Dec 2026 23:31:21 +0100
-Subject: [PATCH v3 3/6] ntfs: read pages past the initialized size of a
- compressed file as zeroes
+Date: Fri, 11 Dec 2026 23:31:24 +0100
+Subject: [PATCH v3 6/6] ntfs: restore the runlist when a hole punch cannot
+ be written
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-b4-ntfs-compress-fix-v3-3-bb0a356aa6e2@proton.me>
+Message-Id: <20261211-b4-ntfs-compress-fix-v3-6-bb0a356aa6e2@proton.me>
 References: <20261211-b4-ntfs-compress-fix-v3-0-bb0a356aa6e2@proton.me>
 In-Reply-To: <20261211-b4-ntfs-compress-fix-v3-0-bb0a356aa6e2@proton.me>
 To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
@@ -92,13 +92,13 @@ To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
 Cc: ntfs@lists.linux.dev, stable@vger.kernel.org, 
  Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4737;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6643;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=Oqb2NwayWd26cxFhHtvxlkuN+L5wHgFfJd7hUdsFNtY=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyZyu3shZW8XHcEq6YHTV3x2296QNqN2gX8AY8SbmXrX
- j/Y/ki6o5SFQYyLQVZMkaXj/40Qn5Bvn5bFafXBzGFlAhnCwMUpABNRDmJk+HPw3aQzRfbhq3aF
- J4WKFnDc+CGx8egCrxCN/kTnAIn5Xgx/xTQrj6jWCdnwRd89cTQj7uSEjwUK67jdV0rZ5d3RsJ/
- IDAA=
+ bh=el63ITr7r2CN+7x3cUrFwAmbRCBHyfYuB8z+nWooHrI=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyZyu1R3VH3c4XjrOVd5K4s2fz6TmIot+HN0jsS757Ka
+ TTf2q/eUcrCIMbFICumyNLx/0aIT8i3T8vitPpg5rAygQxh4OIUgIl8qmFkuJEyX8RlydVengnn
+ lpybYtDPZbfu6t1qn2ktGf5nl8xQZ2Jk+LCQYdc6F6WyrStilPVvl8dznLb53zOPK8dOXEbudv0
+ NZgA=
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -109,118 +109,167 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-A write that extends a compressed file raises i_size before
-the initialized size and then reads the rest of the last compression
-block through read_mapping_folio(). If the old end of the file lies
-inside that block, the pages after it are now inside i_size,
-so ntfs_read_compressed_block() looks for them in the compressed data.
-When the compressed data ends where the old data ended, the decompressor
-stops there and never fills the requested page:
+ntfs_non_resident_attr_punch_hole() punches the range in the in-memory
+runlist, frees the old runlist and only then writes the mapping pairs.
+When writing the mapping pairs fails, the runlist keeps the hole while
+the MFT record still describes the old runs. The caller gets the error,
+but until the inode is read from disk again the range reads as zeroes.
+After that, it returns the old data. The same happens when
+ntfs_write_cb() writes a compression block of zeroes, which it does
+by punching the block.
 
-  ntfs_read_compressed_block(): Still have pages left! Terminating
-  them with extreme prejudice.  Inode 0x43, page index 0x5.
+Reproducer (fault injection): punch 256 KiB out of a 1 MiB file with
+fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE), or overwrite
+64 KiB of a compressed file with zeroes, with /proc/thread-self/fail-nth
+set to 1, 2, 3, ... and the file kept open. Then read it with the page
+cache dropped and again after a remount. On ntfs-next, the punch has one
+fault site at each cluster size tested (512 bytes, 4 KiB, 16 KiB and
+64 KiB) where the first read gives zeroes and the second the old data.
+The compressed write has one such site with 4 KiB clusters. With
+512-byte clusters, where it covers eight compression blocks,
+8 of its 41 fault sites leave the file different in memory and on disk.
 
-The read returns -EIO and the write fails. It fails this way every time
-when appending to a compressed file written by ntfs-3g, if the size
-of the file is a multiple of the page size but not of the compression
-block size. This driver compresses whole blocks, so the compressed data
-of a block it wrote does not end early.
-
-Data past the initialized size reads as zeroes and need not be on disk.
-Limit the pages that are read from the compression block to the smaller
-of i_size and the initialized size, zero a requested page that lies
-wholly past that limit, and treat a compression block that starts
-at or after it as sparse, as one past i_size already is.
+Use ntfs_attr_replace_clusters() from the previous patch. It keeps
+the old runlist while writing the new mapping pairs, and frees
+the clusters of the range only after that succeeds. If writing the new
+mapping pairs fails, it puts the old runlist back and rewrites
+its mapping pairs. If freeing the clusters fails after that point,
+the error is logged and the volume is marked with errors, but the error
+is no longer returned, since the hole is already in place.
+ntfs_rl_punch_hole() has no users left, so remove it.
 
 Fixes: 495e90fa3348 ("ntfs: update attrib operations")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- fs/ntfs/compress.c | 49 +++++++++++++++++++++++++++----------------------
- 1 file changed, 27 insertions(+), 22 deletions(-)
+ fs/ntfs/attrib.c  | 41 +++--------------------------------------
+ fs/ntfs/runlist.c | 26 ++++----------------------
+ fs/ntfs/runlist.h |  3 ---
+ 3 files changed, 7 insertions(+), 63 deletions(-)
 
-diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
-index 657b0c600d1..eef9a21ac80 100644
---- a/fs/ntfs/compress.c
-+++ b/fs/ntfs/compress.c
-@@ -475,7 +475,7 @@ int ntfs_read_compressed_block(struct folio *folio)
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index f5e816bb854..36868cefc8b 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -6162,11 +6162,8 @@ int ntfs_non_resident_attr_punch_hole(struct ntfs_inode *ni, s64 start_vcn, s64
  {
- 	struct page *page = &folio->page;
- 	loff_t i_size;
--	s64 initialized_size;
-+	s64 initialized_size, data_size, data_pages;
- 	struct address_space *mapping = folio->mapping;
- 	struct ntfs_inode *ni = NTFS_I(mapping->host);
+ 	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
  	struct ntfs_volume *vol = ni->vol;
-@@ -526,6 +526,27 @@ int ntfs_read_compressed_block(struct folio *folio)
- 		return -EIO;
- 	}
+-	struct runlist_element *punch_rl, *rl;
+ 	s64 end_vcn;
+-	int dst_cnt;
+ 	int ret;
+-	size_t new_rl_count;
  
-+	read_lock_irqsave(&ni->size_lock, flags);
-+	i_size = i_size_read(VFS_I(ni));
-+	initialized_size = ni->initialized_size;
-+	read_unlock_irqrestore(&ni->size_lock, flags);
-+	/*
-+	 * Data past the initialized size reads as zeroes and need not be on
-+	 * disk.  A write that extends the file reads the rest of its last
-+	 * compression block after raising i_size, so such pages must read as
-+	 * zeroes rather than be looked for in the compressed data.
-+	 */
-+	data_size = min_t(s64, i_size, initialized_size);
-+	data_pages = (data_size + PAGE_SIZE - 1) >> PAGE_SHIFT;
-+	/* Is the page fully outside the data? */
-+	if (index >= data_pages) {
-+		zero_user_segments(page, 0, PAGE_SIZE, 0, 0);
-+		ntfs_debug("Compressed read past the initialized data.");
-+		SetPageUptodate(page);
-+		unlock_page(page);
-+		return 0;
-+	}
-+
- 	pages = kmalloc_objs(struct page *, nr_pages, GFP_NOFS);
- 	completed_pages = kmalloc_objs(int, nr_pages + 1, GFP_NOFS);
+ 	if (ni->type != AT_DATA)
+ 		return -EOPNOTSUPP;
+@@ -6175,45 +6172,13 @@ int ntfs_non_resident_attr_punch_hole(struct ntfs_inode *ni, s64 start_vcn, s64
+ 	if (start_vcn >= end_vcn)
+ 		return -EINVAL;
  
-@@ -548,24 +569,7 @@ int ntfs_read_compressed_block(struct folio *folio)
- 	 * The remaining pages need to be allocated and inserted into the page
- 	 * cache, alignment guarantees keep all the below much simpler. (-8
- 	 */
--	read_lock_irqsave(&ni->size_lock, flags);
--	i_size = i_size_read(VFS_I(ni));
--	initialized_size = ni->initialized_size;
--	read_unlock_irqrestore(&ni->size_lock, flags);
--	max_page = ((i_size + PAGE_SIZE - 1) >> PAGE_SHIFT) -
--			offset;
--	/* Is the page fully outside i_size? (truncate in progress) */
--	if (xpage >= max_page) {
--		kfree(pages);
--		kfree(completed_pages);
--		zero_user_segments(page, 0, PAGE_SIZE, 0, 0);
--		ntfs_debug("Compressed read outside i_size - truncated?");
--		SetPageUptodate(page);
--		unlock_page(page);
--		return 0;
+-	down_write(&ni->runlist.lock);
+-	ret = ntfs_attr_map_whole_runlist(ni);
+-	if (ret) {
+-		up_write(&ni->runlist.lock);
+-		return ret;
 -	}
--	if (nr_pages < max_page)
--		max_page = nr_pages;
-+	max_page = min_t(s64, data_pages - offset, nr_pages);
+-
+ 	len = min(len, end_vcn - start_vcn + 1);
+-	for (rl = ni->runlist.rl, dst_cnt = 0; rl && rl->length; rl++)
+-		dst_cnt++;
+-	rl = ntfs_rl_find_vcn_nolock(ni->runlist.rl, start_vcn);
+-	if (!rl) {
+-		up_write(&ni->runlist.lock);
+-		return -EIO;
+-	}
+-
+-	rl = ntfs_rl_punch_hole(ni->runlist.rl, dst_cnt + 1,
+-				start_vcn, len, &punch_rl, &new_rl_count);
+-	if (IS_ERR(rl)) {
+-		up_write(&ni->runlist.lock);
+-		return PTR_ERR(rl);
+-	}
+-	ni->runlist.rl = rl;
+-	ni->runlist.count = new_rl_count;
+-
+-	ret = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+-	up_write(&ni->runlist.lock);
+-	if (ret) {
+-		kvfree(punch_rl);
+-		return ret;
+-	}
+-
+-	ret = ntfs_cluster_free_from_rl(vol, punch_rl);
++	ret = ntfs_attr_replace_clusters(ni, start_vcn, len, NULL, NULL);
+ 	if (ret)
+-		ntfs_error(vol->sb, "Freeing of clusters failed");
++		return ret;
  
- 	for (i = 0; i < max_page; i++, offset++) {
- 		if (i != xpage)
-@@ -612,10 +616,11 @@ int ntfs_read_compressed_block(struct folio *folio)
- 	vcn = start_vcn;
- 	start_vcn += cb_clusters;
- 	/*
--	 * A cb starting at or after EOF may be unallocated, so treat it
--	 * as sparse rather than failing the runlist lookup below.
-+	 * A cb starting at or after EOF may be unallocated, and one starting
-+	 * at or after the initialized size holds no data, so treat it as
-+	 * sparse rather than failing the runlist lookup below.
- 	 */
--	if (ntfs_cluster_to_bytes(vol, vcn) >= i_size)
-+	if (ntfs_cluster_to_bytes(vol, vcn) >= data_size)
- 		goto sparse_cb;
- 	for (; vcn < start_vcn; vcn++) {
- 		bool is_retry = false;
+-	kvfree(punch_rl);
+ 	mark_mft_record_dirty(base_ni);
+-	return ret;
++	return 0;
+ }
+ 
+ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bool keep_size)
+diff --git a/fs/ntfs/runlist.c b/fs/ntfs/runlist.c
+index 0f107d75c19..c9d8a801001 100644
+--- a/fs/ntfs/runlist.c
++++ b/fs/ntfs/runlist.c
+@@ -1917,9 +1917,10 @@ struct runlist_element *ntfs_rl_insert_range(struct runlist_element *dst_rl, int
+  * @punch_rl: on success, set to a new runlist of the runs the hole replaced
+  * @new_rl_cnt: on success, set to the number of elements of the new runlist
+  *
+- * Like ntfs_rl_punch_hole(), but @dst_rl is neither modified nor deallocated,
+- * on success or on error, and remains the caller's to kvfree(), e.g. to
+- * restore it if a later step fails.
++ * Return a new runlist in which the hole replaces the runs of @start_vcn to
++ * @start_vcn + @len - 1, or an ERR_PTR.  @dst_rl is neither modified nor
++ * deallocated, on success or on error, and remains the caller's to kvfree(),
++ * e.g. to restore it if a later step fails.
+  */
+ struct runlist_element *ntfs_rl_punch_hole_keep_dst(struct runlist_element *dst_rl,
+ 		int dst_cnt, s64 start_vcn, s64 len,
+@@ -2070,25 +2071,6 @@ struct runlist_element *ntfs_rl_punch_hole_keep_dst(struct runlist_element *dst_
+ 	return new_rl;
+ }
+ 
+-/*
+- * ntfs_rl_punch_hole - punch a hole into a runlist
+- *
+- * See ntfs_rl_punch_hole_keep_dst().  On success, @dst_rl is deallocated.
+- */
+-struct runlist_element *ntfs_rl_punch_hole(struct runlist_element *dst_rl, int dst_cnt,
+-				    s64 start_vcn, s64 len,
+-				    struct runlist_element **punch_rl,
+-				    size_t *new_rl_cnt)
+-{
+-	struct runlist_element *new_rl;
+-
+-	new_rl = ntfs_rl_punch_hole_keep_dst(dst_rl, dst_cnt, start_vcn, len,
+-					     punch_rl, new_rl_cnt);
+-	if (!IS_ERR(new_rl))
+-		kvfree(dst_rl);
+-	return new_rl;
+-}
+-
+ struct runlist_element *ntfs_rl_collapse_range(struct runlist_element *dst_rl, int dst_cnt,
+ 					s64 start_vcn, s64 len,
+ 					struct runlist_element **punch_rl,
+diff --git a/fs/ntfs/runlist.h b/fs/ntfs/runlist.h
+index c9ff6a7a1fc..6dabbd99f4a 100644
+--- a/fs/ntfs/runlist.h
++++ b/fs/ntfs/runlist.h
+@@ -92,9 +92,6 @@ struct runlist_element *ntfs_rl_insert_range(struct runlist_element *dst_rl, int
+ struct runlist_element *ntfs_rl_punch_hole_keep_dst(struct runlist_element *dst_rl,
+ 		int dst_cnt, s64 start_vcn, s64 len,
+ 		struct runlist_element **punch_rl, size_t *new_rl_cnt);
+-struct runlist_element *ntfs_rl_punch_hole(struct runlist_element *dst_rl, int dst_cnt,
+-		s64 start_vcn, s64 len, struct runlist_element **punch_rl,
+-		size_t *new_rl_cnt);
+ struct runlist_element *ntfs_rl_collapse_range(struct runlist_element *dst_rl, int dst_cnt,
+ 		s64 start_vcn, s64 len, struct runlist_element **punch_rl,
+ 		size_t *new_rl_cnt);
 
 -- 
 2.56.1
