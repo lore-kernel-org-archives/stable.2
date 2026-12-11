@@ -1,104 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017334;
-	b=zoJJaNIDwynD9470UMeudi6wvGeY/MFAcB3j4uSCmyv8jOqkE4Q+6Lxr29ufwbEcSsf+
-	 /oIaRncpUKgrXB5nX2n2C//7we5YWXsX2/SgyQJrZjwC1/FWZUe38W7MsS1PKQztsmnsq
-	 aF6BYJW5YPx+OfGUYewEyRkTgc3CyiofaIcV6su2f00PEuyGSaDaUJa3H8s2n7zLjOXEX
-	 X+TsnYspOFwC1cPqHaABXGellmPf/9mYEmUQrTIij3MMx8ohI+Vd1Pl60ZUK/WwHkhrLO
-	 yiVFEjnoAurxOlfVnqFz8i6VYvSVkpax0EkvqBN0qvHBGxFgQYCHVOmTaW3mgnH8dGg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017334;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=htE/mxzxTvAaudy19TEL4wkhJbczZiLEq9vGhwQg5pM=;
-	b=rknxX0QP+wZpttPQ2XxW8Niaj8AWN+NXKYc4mR5FmIKwRmc8YSF3+UGuQAbzYNE+hNJI
-	 rOHlmOd0sb3krCxDvqiniln4n3/f+lKLNZAYYcHOtMVD7JCbo9icNgT+gIxzsEyFU8JVt
-	 DeNih85uZ61h9J43n8xOSxhndDGaIjwP1xDfUFmCq/Gio13w3pKenDluaTyVTlcjpRcAY
-	 Z9hsBcEQk8U8UHFPEzecsOZA9PH4lTGebzE+noJ9eRjP9hPeYWTKTn2yECjGAQsj6WTha
-	 wOWbgGQyM43kAEG0GLGRCX/JSjs6gq5oIIpyhumbbcTmw90e6v95YyVlcYyZibTgBXA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SRwnRh78;
-	arc=none smtp.remote-ip=209.85.208.181
-Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.160
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797017359;
+	b=dMFDz0MC4MzEZp90MnA9DSHEakibwKWTa0aG1FR+jJZu1gJGhY2gP8EM4lngaXMEqvh+
+	 /xxwlJn/k1XxtSbcviWB3jCSdIoxnZfeS4UuN6r+HLSTV8PKFenLondH3QDAs0akHJ2/1
+	 CWrcltSM153guVlD9Zi1zhVhRGMzrIdu2/l3CIXnzXd+TCRjzi4fzf1aSwulhTc9ipqs1
+	 wiQdVCQ0FGsfXmVDkrU2AfBUOon03buWJ67V5eQeakL3tJlPV+k++p8bsrueJ1w9YfRYk
+	 1ufowEtRRwbPTGoeUiAzp4VQAalqBa6XeFKxuK1lNayAY6uIItDFoxo6K2xgbeuIRnw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017359;
+	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
+	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
+	 X-SimpleLogin-Want-Signing;
+	bh=o+FIYh9kEX5oLfn0Oe1hi/VPceO42yiP+E3pqV2l978=;
+	b=OEZVzlo9qrLScEpscVFt44rep0y/ZVS39fiWKcJcc+SR8pl4WJNojOmS/MesbnhqPOZV
+	 qCcQnzNPNxUj9lB6x6gnsodnYYzWt/Y8aEhBEtk2u3RP+/32/xdCnvwne3jtC3WikIH6P
+	 Jw5+OvrOInZ2bqCSgkX29JtWkZfBZF2W9xVJiXSvYJJpoLxNON7x3SYxoyl3zDZf6bGKB
+	 KGD4k16sJ8vWG/HM2qMLYgzOPJkFO3YDuOjg0xfyYnvqhP6RZiSEhmuk32lJUPRqCRyzT
+	 NkGCgjsHrJ8vqPMgkdt1/L8ibj5yleNi3e5jd5gtO2t1nTMNczO7xUet8Ecv8GN7uNA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=8alias.com;
+	spf=pass smtp.mailfrom=8alias.com;
+	dkim=pass header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b="cb3NqzP/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.160
+Received: from mail-200160.simplelogin.co (mail-200160.simplelogin.co [176.119.200.160])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 347A4606A32F
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 19:28:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 347A4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 454EB606A31A
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 19:29:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 454EB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=8alias.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8alias.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SRwnRh78
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3afe9073bc3so12071031fa.0
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 11:28:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797017332; x=1797622132; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=htE/mxzxTvAaudy19TEL4wkhJbczZiLEq9vGhwQg5pM=;
-        b=SRwnRh78QKp1Tm5AzOdMK5Obfvwel3DJC5C6ChDNawhEmhbzN+RgwiafuquUfqP1pO
-         e0p/U+IsxUi+F1g4t9FdqShHaf7CfhO24NPz5x9nvFe37YeXH61sycLNjRfHzrqnmtmR
-         L5NV8j2KjiQbkEQWseGh+AV053Ho0Empkvmvu6Io8HjR4p7l6jVeiXxVB8RdjxDEa+r9
-         nv5KOoXgrZbHspGeANFjDMG2vhASymnGq1hmFuZKtY1ni7ZZD5znWLsnzg43Amy2aDpK
-         nD+YxCdZc/DVzS9pKM9RKA7j0qghYrZen1SozR3NdFMhVimXfFK+EQWmRxxorQU3rANU
-         S7Wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797017332; x=1797622132;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=htE/mxzxTvAaudy19TEL4wkhJbczZiLEq9vGhwQg5pM=;
-        b=ld+LV8M86icG6yALPTRku5vrGgydQeZ8lJZRQB4q4zxSKUPMO7E0xSFgt9pkwQKrQn
-         EwxdkHXwZR5LnjOh3jCSv4aLKaPWIUW7Q+gA3kAHUw5FQE8QO0wd9RefwsJO4h1sdQW8
-         ZDYcqJdkCLqHFjo/MV160BAGpn/I2MUZXrKffBSrGf7NmnEgKTQwPhkOxwOJwPbs6Vkj
-         2urO2L7LqDHBWtNknuxonbYaNk/lBbNPXATb+tY5izfTdymlQT16B8k/z2yKY+AN4QFT
-         vY+lG2lslQgdePfn08EBFVGBJUcv37l3VuAYoBBwL+bbZ46e+ILxvHY+FSQH+qHFo4fe
-         XEyA==
-X-Forwarded-Encrypted: i=1; AL+hErHpATPsQjK6QymSoaOekXpKhWOYKV4Vw8GmvSkXcxDgAkbcOxIvspli07uXFGJaXMGbP0WlD1I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uExZ6lIlTytPNkwxhdHZuOlRLPprVRui9q67GtFlup4Y3eu8bpg
-	eNXNVBwp9Pwm14srqjzlq4ZW6+40NWEAaCbm4tONHnNJZx9+TuwG9GRS
-X-Gm-Gg: AZFdTZduTjrNcis6elb1gFTHPjjWjYLm14b0oXvuZ+6zeAZrSsTLEpWmUVnN84yDg5d
-	o+sVBe/1+k/H0b78xgsdzxJ/Y0nhLBfwwZRpYxET3XfJR+ekwskSIlhTtENfq1NzbDnMd1PEAZI
-	1Yg0ec6cMEY5lDf8YhMQpInzflLYa9q/u14pB20iUMDW0NOqPAEmfr5PRMMI251CJ2DEkVdWlcy
-	3i7F5JcXAmlpaWb7k1PODNmFHCHufhxr1MlG1WIheCoL5Qk6sa8XGDnydUI6oksn2hKedjOINy0
-	XQQtKRiPqyxafAUPtiXPdiUtifm0nQ98yzQypCOzpudAw1daTozrCwqj6Ef4IY2p1DIpUavpNJY
-	nEp+Sq8IrItLD24gGPY9gR+a4AHDkJOa5Py9EKfRVbjJt82xyQQcUACLUVmqwaZmgxX42fAtywu
-	Z5bgVhXl200HqGKCS+TLgCbolZUwZ2INQROzoSCIaw7mm/ahF2F5D7Sa8bXL/KTBLMmL9DCNjSr
-	JKavxcUMsdhuVKvdf+c99g/in83xbqz2m3/H0Wcvly5aaKpTxHzuk0WoGdRjkLOky4VEHzDDJj8
-	zkaMJpn3V+9pnI0mzKoC2rWffucEkMtm6w7U3US4mPGicJsM+iJQi+VTvDpoBGYZpw0cjlHJrrW
-	k9vlevxYD1H0XkxMryc7S86cG4qkycNU++kf3g2y/x/i6Nc96bta5/qua7ehdwT0Y0Jyvfvmhn+
-	hQXv4Ic/j/MSgPtLGPOlh4ulySGN2sCF2tnmhMiCqf+C3mtnUy/MgP
-X-Received: by 2002:a2e:a54b:0:b0:3ae:6450:ba8a with SMTP id 38308e7fff4ca-3b2ad3c5894mr7703981fa.10.1797017332023;
-        Fri, 11 Dec 2026 11:28:52 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b292ef0cb0sm6921521fa.33.2026.12.11.11.28.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 11:28:51 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Kumari Pallavi <kumari.pallavi@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] misc: fastrpc: fix use-after-free of fastrpc_user in dma-buf ops
-Date: Fri, 11 Dec 2026 21:28:40 +0200
-Message-ID: <20261211192840.1105221-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130045227.4150363-1-shengchao.guo@oss.qualcomm.com>
-References: <20261130045227.4150363-1-shengchao.guo@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=cb3NqzP/
+ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1797017357;
+	cv=none; b=2Q//ovOvRGj6IzpKyZRPo/pzGdS147e+bv/4TQ4yeK7k2HaPhV31nJRz6oPDaCHxZH+q5j1gq5aqZvWx5GxLRlM3INzCBqJk3DEWG3DL/RVDhvNZT48OpTLR8FmFulN6a28s/G1gEvz815DSCJpQ/KLVSQ+/QSMoaq7a7TP0c7Mq14Ca5h+Y40+kOGW19IWuY4H9l16BX8sNL40cabmKQm/hPjBbWqG6HquGs80Ca1drN83X1UNZirlS2xEBIhcXzx6ql6GkikQnQhk50A4CPfBvjoiwXOov02HLdG/8soGr4r/IuIpo96WfoafKLLiDz62Tq7XwKzVEn8JunHNwRA==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
+	t=1797017357; c=relaxed/simple;
+	bh=o+FIYh9kEX5oLfn0Oe1hi/VPceO42yiP+E3pqV2l978=;
+	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=omJ/1U6t6eJcDzqCkrkxSRWEJ6DgEO//qmq4bnJu1+hrL6YEdEASSiOqKE9P+djBNl6im7c2u1VtVlFeEGRo/n49Qd/7RCPY+w/twetUCqVRJzZd7LHKct8jjUq45RTNckZMaFbZaIikd14z9OjydXRqHEVeJONWai9H4N7/J5YGdPJHVD59l5xyNC82fM4P37Me1WW9sIhpUu16AmvsVvWvPuU3Jrt/y4r1n7KD8mZEJaMUN4+L8wEt6QS2+8/vy0TB9WOzHVMTyKL5dHI4AMtBqflbiAjaF8TDDIXAZ6odZ3tXGjK0gdXbT+ioaOCXoAaK/9ASmbjYn6bUo6Z0dA==
+ARC-Authentication-Results: i=1; mail.protonmail.ch
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=8alias.com; s=dkim;
+	t=1797017357;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=o+FIYh9kEX5oLfn0Oe1hi/VPceO42yiP+E3pqV2l978=;
+	b=cb3NqzP/g06eSOhJPXY6z5OO5foBQxEc3f2k3CkvAuz64VGGMpmGI0DameQBHcjtDXeZ4f
+	y//R0rXIoPTiDWJrOEb0wstE/MnbBV2obpRY3IlL28SfzYfIb6WHdIaCGOOr5pKy9z91Ol
+	wzug28CsNjkY8Y/oWw5Qdt09lV7nI/E=
+Date: Fri, 11 Dec 2026 19:29:10 +0000
+Subject: Re: [PATCH RESEND 6.12.y 0/2] Fix ioremap of addresses above 4 GiB on
+ x86-32 PAE
+In-Reply-To: <b264c510-1bdb-4b1c-a5e3-43b6b30a4d19@intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,31 +64,34 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: =?utf-8?q?Radek_Marci=C5=88a?= <github.unusual340@8alias.com>
+To: Dave Hansen <dave.hansen@intel.com>,Sasha Levin
+ <sashal@kernel.org>,stable@vger.kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>,Ingo Molnar <mingo@redhat.com>,Borislav
+ Petkov <bp@alien8.de>,Dave Hansen
+ <dave.hansen@linux.intel.com>,x86@kernel.org,Andrew Morton
+ <akpm@linux-foundation.org>,David Hildenbrand
+ <david@kernel.org>,linux-mm@kvack.org,Arnd Bergmann <arnd@arndb.de>,Michael
+ Kelley <mhkelley58@gmail.com>,linux-kernel@vger.kernel.org
+Message-ID: <179701735704.6.3040549551865701971.1853860078@8alias.com>
+References: <179693390501.7.3488757405834672446.1850839084@8alias.com>
+ <2026-12-11-1-daily-reply-0022@kernel.org>
+ <b264c510-1bdb-4b1c-a5e3-43b6b30a4d19@intel.com>
+X-SimpleLogin-Type: Reply
+X-SimpleLogin-EmailLog-ID: 1853860082
+X-SimpleLogin-Want-Signing: yes
 
-On Mon, Nov 30, 2026 at 12:52:27PM +0800, Shawn Guo wrote:
-> Taking a reference on fastrpc_user from the dma-buf would create a
-> cycle, as fl->maps can hold the same dma-buf and is only released when
-> fastrpc_user is freed. Instead, save the handle returned by
-> dma_alloc_coherent() in the buffer and use it in the DMA API calls, so
-> that the dma-buf ops no longer need fastrpc_user.
+> This looks like a purely theoretical problem that can only be
+> triggered in _highly_ contrived environments. I don't want to ack it
+> because then I'm on the hook if it regresses something _real_.
 
-Tested on an SDM712 phone (Xiaomi Mi 9 SE), in place of the local fix
-from my report in Loic's thread [1]: 7.3.7 with the v7.4 fixes, the
-compute-cb rework and "misc: fastrpc: Keep compute-cb devices across
-channel removal" backported, plus this patch, which applies with
-offsets only.
+Incus VMs hit this and won't boot correctly with a standard 32-bit
+Debian image and 4GB of RAM. That's how I found the problem in the
+first place.
 
-Stopping the ADSP twice while a FastCV client waits in an invoke with
-exported dma-bufs no longer oopses in fastrpc_release(), as the same
-tree did without this patch. The ADSP and its fastrpc daemons come
-back, and FastCV zero-copy afterwards gives the same output as the
-copy path. Four CDSP user-PD runs leave MemAvailable flat (-5, 0, -6
-and -5 MB), so the per-PD leak doesn't come back.
+Only the second commit is theoretical, but it was the same fix, so I
+included it.
 
-Tested-by: Andrey Derkach <gabin278@gmail.com> # Xiaomi Mi 9 SE (SDM712), backport to 7.3.7
 
-[1] https://lore.kernel.org/all/20261209215855.4142856-1-gabin278@gmail.com/
-
-Thanks,
-Andrey
