@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796977805;
-	b=2ukSAnZaC3GlYZAAmd4zUSfWMobA/xRxt+tWHAx4p6buDAqnFC1SkOGGHKQfmLySJqSB
-	 pDevAWcVLVvbvaG9G9nDpwjxGn3ZJW4+QIvpphYuIoWQALRlQmJdRFpmNa4feFmgcBmZG
-	 ixRcd02muUDhb0jPgHkTbhzo+rfFd1YY0Umcae5+1DqUVwCGXlg2K9gLxiiGWUY3bJ82E
-	 rLFtjHWpdLelCRpMXkIXVEjWMD0C/kNB0FYH2OipysSiVhAHoqKWk1PcAarW+jVDCCv54
-	 X+Rwl7eVQi3r9PkzdznDQnedLN0GEZbOMETvUOvnZhBmN/JmOWLhVoQX1FyyldLNCVg==
+	t=1796977872;
+	b=yz3i+BHItvYa94s3GCOqZOvGw24b2TwhCwuFGXMxHaxrbcQhT+WFGhoUAEmOlVcivZJ/
+	 WmPZHJ0mJwksUjBIFNlXrLUAF+tnVjvC5K+esQnqP0oz23q0DFSsPtebIDBies2NFT+ND
+	 nfThWGmIAhn8py7vqFEkFgUXNwuke8ZRDG5IDUqJulYbijdPpG94mH4lmciYP3iBWkYT/
+	 Le1lH5qiT+z4+WbR0GqM8vmdktb73DbF0hw81A89bixhu2fVhsfpWen8TXISRy8tTH+M3
+	 2FAt/QRfwTCS07rjXq4viTzU8B+pzej/yOkhA47CrcOm91+R494RO3arMWfELZ7ebJw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977805;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8lIPxHlSZ6/gT1gjEaeXrwKEJYyhe/bHKLhO8oFdQQM=;
-	b=wBgvi5z+UGMPf/Lmsw/RUKiFRLBPVpRDXm6Wy6UH/sOh5iW52AQjbfl89xijj4gRBXrn
-	 dP4OvMc5n5hKnCOrHXti35Jf8hGmFM4MR+3CVFonl4GqIixMQXRbmM1epVuFDX8bXc921
-	 KPWSFqoMQ16UHGJPNItHuDOx90bhaFVKBVqVwMaEmHCnzedVTmoCAYYRW35G+b5J08jS0
-	 ldl1aMotTuVrkH+EB4NHFjbdnMycygrne/fZsxENJXqKdIMR6NHpx63It7rvwsnTrhjxH
-	 kcuTJOaQg7RfscYztAoyHEiP09K2j9IKfmJFwrodLICOqoi2bQLteKsgZgLFuzClYcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977872;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=4HyU/3ZKamV3xQoJcbILYdhVGYmCnw1iUG6AAytNOCc=;
+	b=z3csfkZL4/ItTZ4cg9mXI+u0rsMynvWgtrTiCoBRaKz26k3hWaV0+D++3JF6zeJs2JMG
+	 uqc+2iVBBXUEWbbfTnBlv8OsxcrIFIAnLSy7AuQyxjLV8txfia6exr/gk+r/L7MS/m5cp
+	 8E9oRWdgE4otePt8ZWltyNUwS3qDj6+1Ibkg1J9eIt8gFByOs8dptlaC2S+CBmeq+vn07
+	 xthPufCTY8Ing3PUbZ4HoVdXgpxl1kgI7z2Im0W+pg5CQzyrUOkTqysHss1PbiUqpwD32
+	 DS9GOmaPCg0vWTJcjihcpr70LP8TQS74i7kpBo06nCmyDWd9+bxpgjEYOsz/SRS+gWQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKgXaS0o;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4791D606A327;
-	Fri, 11 Dec 2026 08:30:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKgXaS0o
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796977804;
-	b=aSmnqAgPPAQ+gQzyjMfd0xdx0QPtnDHJpvrR3ontXJbA5uxCdCcJnQNvcEN1GBzXU3Wr
-	 h6Oq7WQJFo8whKEPAAiUf2zxCVTQ3WE6eGgFmssp4kKUZQpEeQA2ux2GerdbOJdPMNR7E
-	 hsjzV1Q/7ZlSwNeH9+5SDjJCGq/V/8/n0WiASluohn/ZRRij4HzlQf6479sbSECkD4IkB
-	 Bzxa1wMYkCDiiHq+3F8hGb4ISVuYMkSIE9ZHJwCJIYqUAn59JVbq02IhXlRa+Gbevq+91
-	 qiuB1MrM2aDMfbUUsP8eb/HD/8FQAlH3Xn2v6hQ6kTsMEU58YpXXOjI19k0N5AU0sng==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796977804;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8lIPxHlSZ6/gT1gjEaeXrwKEJYyhe/bHKLhO8oFdQQM=;
-	b=qr58py+1K67guw8wt6iY18hBqEZxzO1T7IJSXvkpm74uuIpUEX3q5H6CNCikwhwccL0O
-	 PGCM4bKBG+5Hv8GfJR0fxKmOAPyRx0aWwn+NYBMG2coAp3SDeEUMROxjhuID4i2Uywl/P
-	 fpI4RFVGD2f21wu3yIPRxfwB8az6+BG4WgamajLT8o08AJQukD+L/WhIXIKUWseb7ljhS
-	 54sJcLCs7L1il0elKcoJ1a40MyoVDvdPWpn1y3WqDiIVRky+MrE5qfZ4k0odPjG4MEXTY
-	 ogzViBiXAspvJtphtqEM2a4s7Mz64MWOUIZVnU/gpjIsmDR1lHIH8U9abhEVWvqv4Nw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=RtCEYI2a;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 072721F0092B;
-	Fri, 11 Dec 2026 08:30:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796977804;
-	bh=8lIPxHlSZ6/gT1gjEaeXrwKEJYyhe/bHKLhO8oFdQQM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=IKgXaS0onLLVN9hw75Rtspy43SthHKfnAW9sEiKEQSc7NDDx8H6Wrfcig+CZ7k/cz
-	 xZII3wZEUL+Up7fpoox/aADNQ131UYi97wkf8LQQmJu5nsozaQQhiPoHe+qlyrq93n
-	 MWAbjcQMGBJRWJSr4id12fOi/jbpBNvGHn6Po2dSkPzFDSrfpr3hCcFinKfY8jWFec
-	 raJ5sjCBxffMa0XwrMPFe+WUUQeYmsI2K+n8c9Y8ErEWKHnV7vQHkKG3Hx+TE9tUy5
-	 ERNkJjVTdfa6XyoD8U0pxNqOoberr1bDArWYg+MnvrDdgDy+lx+0yq85qxpvMqh89q
-	 SVEG75hCPh45Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8D1B2526B7;
-	Fri, 11 Dec 2026 08:30:03 +0000 (UTC)
-From: Timur Mirzoev via B4 Relay <devnull+timurholcim.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 12:30:04 +0400
-Subject: [PATCH] pinctrl: intel: Mask and clear interrupts before
- requesting the IRQ
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 915EB606A32D
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 08:31:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 915EB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=RtCEYI2a
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6bc48670261so725517a12.1
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 00:31:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796977870; cv=none;
+        d=google.com; s=arc-20260327;
+        b=a3wik5Y7uzVCjPm4rvDGYRMToUpWs9wwR3x+X8ggLPvzoPD0UCcNKOvbPaAR+JWkAZ
+         RkldqXEK//RchMzuQIMmzoG0hA2Y78nbVItzDlnlkvOsvFW7C6565G6zZJaFwL+48iRG
+         Ly/k7n2Y71P0S5ONdEcoyVx3VgkoJKjdjgiTgXHaD2GfifOgRy9hAB+iIP6YfF5ZArgK
+         kHf6XDPjNN8kB9fS9uJPR5yJ0rCsCa+PE2Mn1mM4I7qIbAjCEWpJr/OPMHZrA5VOfy3F
+         G/VNosf/mdr1LNfgzjklkDTFsVa0RLW6+lTyYs8sN+a4sSIXBn6W9mTSMwch1Wgnvngs
+         eSug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=4HyU/3ZKamV3xQoJcbILYdhVGYmCnw1iUG6AAytNOCc=;
+        fh=7v+XEEUnsmoqsyxPaccYxPsXnFAUbJ7eQYLWT5typCk=;
+        b=R4+5r+9wr03/NCi2HspXWXWPsazYFD3PUM9efaFSKQxsFX4mHh0MZA0DobQrlc8TVG
+         /DDY2SPQMDKhI23TP7zi9LgH5VGl3hRAkCjlWe6+xXfCYVsIkVHzg26Lk0rghovLbIsO
+         ByhOkhF1GP1OKG+Ew7xuuWnOTXggXOENAdiEZ+YZGvQe14eesa/pmyL9Y5c03tmrcdce
+         j2vv+1AqvnDPAVJuVwIyKwh/zI7OzJHKx7gCQxjxXA3EhZIUb2aNZDTTUxLW34SGqnyP
+         zz6DihEITh0vN6BHGcxM9hV1hvCZ3c6zb67bdP0gsU5crOiqJc29zQ8p2UihiX3qotiV
+         Tocg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1796977870; x=1797582670; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4HyU/3ZKamV3xQoJcbILYdhVGYmCnw1iUG6AAytNOCc=;
+        b=RtCEYI2at8w9E3yKkKmtR71TtkZBC0vsSMvFdk2EsMvD5c6lFnnFQ4jnm5S/94FfJ0
+         GO2B1m9XKFHWfVylpFYDzUNDHp3MvaRtxjT2oqsLjkHkxPxGVIeQBKEk2TRPBENvl2vI
+         SjwrsvKd3KaYCOhwHIv8ftHcwJNOw6x4FUgcKWYSV8Eg/wHk0X7FDoOMqVYMjPTLmDfF
+         xEffh0yQmXQNYswXqmICdOW1Qw04CBKXlE43WSUNT0ZMZUv2yeVzXLgSVl77cQ90JPsX
+         PjSn82ghLlLkDPAmU1NM1VKuMFpdjePIQi0VWimZFKhOzkwQje2XynW61cPvcF2wivjn
+         gy7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796977870; x=1797582670;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4HyU/3ZKamV3xQoJcbILYdhVGYmCnw1iUG6AAytNOCc=;
+        b=Rnl6tBbx9VardRc0fR/6WPFTwBD5Hh0hEPp3z0kKBlQwV1cjsSVoedzeT8MWm9mnSC
+         iJlK4Mi7PKtNQexapAunHCyK5C4zgA9s7M8sIv9XBr6BAOfoudO4jeXCadpSfSyhu69/
+         W+wFN5Utbze5bpJukwD9X59XKk3eLBhpBx+kP9EOJsqSmJbbAU3NYxp24gVt6f4BVe/j
+         SipGRWewqvEO+t4qfK2OpUH7oiz8tLp3Fo4REne6+zYGNq3IRJSSYnizHF/5ocRQwc1V
+         4alfmJhymbuOu2m6IYSS87MUffU3e2S9kpk57ql6RO1hg9z4SRqcrT9GCvV5n2N/yCQh
+         6qYg==
+X-Forwarded-Encrypted: i=1; AL+hErGOovx7oAzFj8URKrljml8qLI2Z83tnVEKHF+8RCI1Qm5ksy2x8uRu1DfFC1AXQeVcO8ka2HGg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEg/Z7ZRLMpHikEX1enPdkxUOOqYgU5yHZ19as9cTMHAV921Ojb
+	dceuC9OLbYaLgxoXWe0PHz79yqhEGZAROEQxhiNzF47shBmX6/prMsSJgO880iYhnc1GW8+thiz
+	p/jELSG7O6JWF+6510ALIPZvxVbvrsUM3r3EPkhjH9PNL8MmKeCb4FtGA+5v7iuQ=
+X-Gm-Gg: AZFdTZfRjwbBpDZkO7ZAcFDIyxxaBU9pnrbLFgyFl07DCBfafJWymkz23KU5sdHvr/A
+	lAuqvsfrzRkudAIgoCyCP9bkSDAqEtrZ3rM8w2YbB1dYc+tSfAtdYnZAUIagSx4b9TET/hmFhiR
+	xnLYllpDIb/KSee5qbBF/YPE/CBzpKAxtIRwO1kip5afzZcrz0oHq+6B2XDB8BGMsMGdSmNtY9Q
+	6XgcJ0bXBQGdbE3mIxipZRo2WnmjSKQt9jNB216uzfr/gkgq9ig9sKssdDaXTiKfpt9PQSGVjcA
+	IrLQDhNf67Tvm4CBi2S+y4H/vFIX1P3axnWPpCz3fK7k4K6qys9TVXd4HjJfR370ucsHG7R5qN5
+	QcEkKcR9J+dPVZzj2swmtjZ8lM8y/Oh5ACoR7Iauk6y/oWTLYXGLjqOChZln5W/bBdQdxvNohSd
+	UKhQzv5cUvG2PSO81M6ExmNuM6Z9A=
+X-Received: by 2002:a17:907:2d2a:b0:c55:96c1:b1ec with SMTP id
+ a640c23a62f3a-c55d6f04a04mr73420166b.16.1796977869754; Fri, 11 Dec 2026
+ 00:31:09 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,105 +104,135 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-pinctrl-intel-mask-before-irq-v1-1-362347f5f59b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBCF4auUWTuQRGzAq4iLJJ3a0ZrWmVSE0
- rub6vJ/PL4VlIRJ4dysIPRm5SnXsIcG0hDyjZC72uCMa62zFmfOqciInAuN+Az6wEj9JPUoL+x
- a74M3/mjcCaoxC/X8+fmX6791iXdKZUf3RwxKGCXkNOxTBQsJbNsXDo6uqJoAAAA=
-X-Change-ID: 20261211-pinctrl-intel-mask-before-irq-d677a7073025
-To: Mika Westerberg <westeri@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
- Linus Walleij <linusw@kernel.org>
-Cc: linux-gpio@vger.kernel.org, stable@vger.kernel.org, 
- Timur Mirzoev <timurholcim@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796977803; l=3628;
- i=timurholcim@gmail.com; s=20261211; h=from:subject:message-id;
- bh=ziXE7iIVnFMw0bHG/latckWA6oq9k9lGml7YUfTPpUU=;
- b=P5bJw263CVtytWhjTni1n1fttDZ2z00APHCj+P3RrpQxWAV891g94goZihxhehupruknwkA3m
- 7UuB8y3OLTAB49DHap6bjZKDZfmxTMIu8HxNxjlSv4+Rvgr9sKeUKLP
-X-Developer-Key: i=timurholcim@gmail.com; a=ed25519;
- pk=gwN1Rn+GF0XWqIwkjtdnWS5YIroip4aJECAxsgTNQhU=
-X-Endpoint-Received: by B4 Relay for timurholcim@gmail.com/20261211 with
- auth_id=1833
-X-Original-From: Timur Mirzoev <timurholcim@gmail.com>
-Reply-To: timurholcim@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261210134637.2780469-1-max.kellermann@ionos.com>
+In-Reply-To: <20261210134637.2780469-1-max.kellermann@ionos.com>
+From: Xiubo Li <xiubo.li@clyso.com>
+Date: Fri, 11 Dec 2026 09:30:58 +0100
+X-Gm-Features: Aa3M54p7M5KqFDFrXHQbLGvIWgIgV1Sz9V35RlBCGQKe9lWiFUModdK26MB5ynQ
+Message-ID: <CAOJNxR+VgZCzPBTqaVmVM0meSaihrJe4Hires_3fU5u+kqfaMA@mail.gmail.com>
+Subject: Re: [PATCH 1/2] ceph: validate the split lists in ceph_handle_snap()
+To: Max Kellermann <max.kellermann@ionos.com>
+Cc: idryomov@gmail.com, amarkuze@redhat.com, ceph-devel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Timur Mirzoev <timurholcim@gmail.com>
+Hi Max,
 
-intel_gpio_probe() requests the parent interrupt before it registers
-the GPIO chip. The GPIO IRQ domain is created, and the pad interrupts
-are masked and cleared by intel_gpio_irq_init_hw(), only when the chip
-is registered. If firmware leaves a pad interrupt enabled and pending,
-the parent interrupt fires in this window and intel_gpio_irq() calls
-generic_handle_domain_irq() with gc->irq.domain still NULL. The hwirq
-is then resolved in the default (x86 vector) domain and the interrupt
-is delivered to an unrelated Linux IRQ with the same number, while the
-pad stays pending.
+On Thu, Dec 10, 2026 at 02:46:36PM +0100, Max Kellermann wrote:
+> num_split_inos and num_split_realms are decoded into int.  A count
+> with the high bit set moves p backwards, so a corrupt snap message
+> makes ceph_handle_snap() and ceph_update_snap_trace() read before the
+> message buffer.
 
-This happens on an ASUS Vivobook Pro 15 OLED N6506MJ (Meteor Lake-H,
-INTC1083, BIOS N6506MJ.313) after a warm reboot: the touchpad pad
-(hwirq 130) is left enabled and pending and gets delivered to IRQ 130,
-an NVMe queue vector. nvme_irq() returns IRQ_NONE, IRQ 14 fires about
-220,000 times in 38 s, the kernel reports "irq 130: nobody cared" and
-the CPU servicing IRQ 14 hits a soft lockup. With pinctrl_meteorlake
-built as a module, 3 of 4 warm reboots after heavy dGPU load hung.
+I could reproduce this.  With an UPDATE whose num_split_inos is
+overridden to 0xfffffff0 the unpatched kernel reports
 
-Mask and clear all pad interrupts before requesting the parent IRQ.
-Commit e986f0e602f1 ("pinctrl: intel: fix unexpected interrupt") added
-this clearing for a similar firmware issue, but from ->init_hw(), which
-runs only after the interrupt has been requested.
+  BUG: KASAN: slab-out-of-bounds in ceph_update_snap_trace+0xdf0/0x12a0 [ceph]
+  Read of size 4 at addr ffff8881562513c4 by task kworker/2:0/34
 
-This was tested only on the Meteor Lake machine above. It should be
-safe for the other platforms using this driver:
-intel_gpio_irq_init() already runs on all of them a few lines later
-in the same probe (from ->init_hw()) and on every resume (from
-intel_pinctrl_resume_noirq()). It only writes the GPI_IE and GPI_IS
-registers of this controller's own communities, which are already
-mapped at this point. The GPIO chip is not registered yet, so no
-consumer can have set up a GPIO interrupt that would be lost. Other
-controllers sharing the parent interrupt are not touched.
+and with this patch the message is rejected for every count I tried
+(0xffffffff, 0xfffffff0, 0x7fffffff, 0x20000000, 1000000 and
+0xffffffff/1 for inos/realms, for both UPDATE and SPLIT):
 
-Tested with a boot-time kprobe on generic_handle_domain_irq():
-- without this patch, every boot had 19-95 calls with a NULL domain
-  (hwirq 130) during pinctrl probe;
-- with this patch there were none, in 1 idle reboot and 2 warm
-  reboots after 10 minutes of dGPU load, and there were no hangs.
+  ceph: [...]: corrupt snap message from mds0
 
-Fixes: 193b40c8258f ("pinctrl: intel: Add support for multiple GPIO chips sharing the interrupt")
-Cc: stable@vger.kernel.org
-Closes: https://lore.kernel.org/linux-gpio/CANRTNrMwu27kejOB=G3XoTKHuD5wbwvjymyEmThWB_zFkBH6Sg@mail.gmail.com/
-Signed-off-by: Timur Mirzoev <timurholcim@gmail.com>
----
- drivers/pinctrl/intel/pinctrl-intel.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Regular snapshots (SPLIT with split_realms, UPDATE, DESTROY) still work.
 
-diff --git a/drivers/pinctrl/intel/pinctrl-intel.c b/drivers/pinctrl/intel/pinctrl-intel.c
-index 51a86975909c..28aea8722dda 100644
---- a/drivers/pinctrl/intel/pinctrl-intel.c
-+++ b/drivers/pinctrl/intel/pinctrl-intel.c
-@@ -1406,6 +1406,14 @@ static int intel_gpio_probe(struct intel_pinctrl *pctrl, int irq)
- 	pctrl->chip.add_pin_ranges = intel_gpio_add_pin_ranges;
- 	pctrl->irq = irq;
- 
-+	/*
-+	 * Firmware may leave GPIO interrupts enabled and pending, e.g. across
-+	 * a warm reboot. Mask and clear them before requesting the interrupt:
-+	 * the IRQ domain does not exist until the GPIO chip is registered, so
-+	 * the handler cannot dispatch them to the right IRQ yet.
-+	 */
-+	intel_gpio_irq_init(pctrl);
-+
- 	/*
- 	 * On some platforms several GPIO controllers share the same interrupt
- 	 * line.
+One remark, not a blocker: a bad count now ends in "bad" with the
+sessions left open, while a bad trace sets close_sessions.  A SPLIT that
+is dropped this way leaves the inodes in the old realm, and in my test a
+write after the snapshot then showed up in the snapshot.  Setting
+close_sessions for the two new failures would be consistent with what
+ceph_update_snap_trace() errors do.
 
----
-base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
-change-id: 20261211-pinctrl-intel-mask-before-irq-d677a7073025
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
 
-Best regards,
---  
-Timur Mirzoev <timurholcim@gmail.com>
+Thanks
+Xiubo
 
-
+On Thu, 10 Dec 2026 at 14:46, Max Kellermann <max.kellermann@ionos.com> wrote:
+>
+> num_split_inos and num_split_realms are decoded into int.  A count
+> with the high bit set moves p backwards, so a corrupt snap message
+> makes ceph_handle_snap() and ceph_update_snap_trace() read before the
+> message buffer.
+>
+> Decode both counts as u32 and skip both lists with ceph_decode_skip_n()
+> for every op, before taking snap_rwsem.
+>
+> Fixes: 963b61eb041e ("ceph: snapshot management")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
+> ---
+>  fs/ceph/snap.c | 32 +++++++++++++-------------------
+>  1 file changed, 13 insertions(+), 19 deletions(-)
+>
+> diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
+> index 895968ab6a1f..479ee2357870 100644
+> --- a/fs/ceph/snap.c
+> +++ b/fs/ceph/snap.c
+> @@ -1030,9 +1030,9 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+>         void *p = msg->front.iov_base;
+>         void *e = p + msg->front.iov_len;
+>         struct ceph_mds_snap_head *h;
+> -       int num_split_inos, num_split_realms;
+> +       u32 num_split_inos, num_split_realms;
+>         __le64 *split_inos = NULL, *split_realms = NULL;
+> -       int i;
+> +       u32 i;
+>         int locked_rwsem = 0;
+>         bool close_sessions = false;
+>
+> @@ -1054,6 +1054,17 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+>         doutc(cl, "from mds%d op %s split %llx tracelen %d\n", mds,
+>               ceph_snap_op_name(op), split, trace_len);
+>
+> +       /*
+> +        * Skip both lists even for non-split messages: the MDS can include
+> +        * split_realms in an UPDATE.
+> +        */
+> +       split_inos = p;
+> +       ceph_decode_skip_n(&p, e,
+> +                          array_size(num_split_inos, sizeof(*split_inos)), bad);
+> +       split_realms = p;
+> +       ceph_decode_skip_n(&p, e,
+> +                          array_size(num_split_realms, sizeof(*split_realms)), bad);
+> +
+>         down_write(&mdsc->snap_rwsem);
+>         locked_rwsem = 1;
+>
+> @@ -1066,10 +1077,6 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+>                  * (with caps) and child realms that belong to the new
+>                  * child.
+>                  */
+> -               split_inos = p;
+> -               p += sizeof(u64) * num_split_inos;
+> -               split_realms = p;
+> -               p += sizeof(u64) * num_split_realms;
+>                 ceph_decode_need(&p, e, sizeof(*ri), bad);
+>                 /* we will peek at realm info here, but will _not_
+>                  * advance p, as the realm update will occur below in
+> @@ -1136,19 +1143,6 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+>                                 continue;
+>                         adjust_snap_realm_parent(mdsc, child, realm->ino);
+>                 }
+> -       } else {
+> -               /*
+> -                * In the non-split case both 'num_split_inos' and
+> -                * 'num_split_realms' should be 0, making this a no-op.
+> -                * However the MDS happens to populate 'split_realms' list
+> -                * in one of the UPDATE op cases by mistake.
+> -                *
+> -                * Skip both lists just in case to ensure that 'p' is
+> -                * positioned at the start of realm info, as expected by
+> -                * ceph_update_snap_trace().
+> -                */
+> -               p += sizeof(u64) * num_split_inos;
+> -               p += sizeof(u64) * num_split_realms;
+>         }
+>
+>         /*
+> --
+> 2.53.0
+>
