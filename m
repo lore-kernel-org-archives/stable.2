@@ -1,88 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957568;
-	b=j5rX+8Im3rcV/1TRx2Ol1fCEIyuQK7KtrYB7zz2SSH7xOGrNiwA8j2Ihq9vgbHm4U6zQ
-	 XpJQoaFlKFCv1YELUq/g/NR/rinCUZqs3Jyb4FmxiRXUBTH7zerisfyjNAt881zsIOsXd
-	 wZdaGIjdJ1LKGGGb151c8zrhoCPmg3SgfruGC+6TlckRhAP/qivwSKuhDGFKg4N77axZi
-	 i7J4H4H5XiWYaDDezs4SUw7uL6vHjBoQpHXDo9CAc37OiIwpx7wJFPXiPq8KXhnTJG3Jb
-	 DWqQ1+9SR4Jd4RzAboji5mE0uoIUxlBebPO2nu7WWh0bIFa8pPxBPGMQ+9TPXCxPGug==
+	t=1796957671;
+	b=OOZkx4onApXJUAnyafk+8YJsMxe6FdMjeiWKGFNus45HyARpSEMTKO5wzISTtRKBzToZ
+	 1xnPrnd3b2gvwZimI/AQIPBplvy5g1lNL5OhQuu97iEwSVwVjPGC+Zzxsu62v9B6/PFQp
+	 f/3UVCu4ZwqsxGvKLZnYnP12WHHzWkW2H4TuHUE3wHaq2rF7+6YrF2L1lTn9jpAAkXz/D
+	 /86rX7x+y3ukMH5wXRPjiISPvj1Wet5vIhE/q1HVDI9Pn99oVbZb2kY3TlqOPftGftvH2
+	 qAX3zUAV0aUWTaqyRuyBpdeE8Xy0aJ+phIRSh75RphUSGpQNrE0JxtMXQnu1e1brSHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957568;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CXsM9zpBjwuF591ECmclrGEU5XGobMlVVfZUMI0cu4w=;
-	b=mnYyHO1mGxPAyfiy4ugMBKzWpuqy9DIcB27dFas2Lv0jx0VUgxXJ73Yyf2o7QDnszgJd
-	 deotipfKQRrvX+sWM1JVHGqHOPD7qKi/wKzIFdy4cSJvlSOYvRYf6yAkAFKDwbyr8JuSt
-	 LyhryvvjD58kz8Sk0QTdkCtHS4VxHWD6cb38ieClBNJO8af8ulMxcDNUyjaywO9HI/eGD
-	 V15TDwo8pLD9Y7N4XszPWeoZ4Hgx0VopsQb8UeyW9mn0s5SSLlPwxfnbOK8DHVVw8H971
-	 a7sfgKDpGfRLOKQYRl+DLB/PUpy9JEofR6J5CGVSUiJupm2GED7FiGbKA1ACrCNEPcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957671;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=1LhM1pBVxuNh0oeTmFFPbPGP+aZI36sxcLOJcyI68Ho=;
+	b=pKyHBpI9veB1MGdZaccTYQ9kpqra+/ft/TZOIQqUpS6Iualr4NdXgu8NDZJnqeU4Bfrk
+	 Gi0Bh5mMeriT1o2TFLnQLx1NvuKDmgNEHpytKePlNOr3g4d1cHrjHWd6GrT2qjR/nDkw0
+	 t45mXQX0WVTKW0uFhfk9mp9Q86vYbMGKkZ9H+Gej+fs9PQkOjwOcJvEBCUZ+XU38mtL6P
+	 JfbCWRRVzW7c4pDP+qH6jIDpV/3Bw6M0setKTtDL9ycWq1ffgFn4ZqdKZYGKk8OyBcu5Q
+	 GbknA5C/9KjSsTiGeCwAp9Rw/DgM72iEaoWRKmikpPYG94s9Wt8WJ2zbFrqPOznQVpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FbiAb+Di;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JjoN0ljP;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1DC4606A33C
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 02:52:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1DC4606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24F4A606A31A
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 02:54:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24F4A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FbiAb+Di
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e23e2f6fb2so88451b3a.1
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:52:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796957567; x=1797562367; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CXsM9zpBjwuF591ECmclrGEU5XGobMlVVfZUMI0cu4w=;
-        b=FbiAb+Dig4nh2SEfc8RtJeDp0FrUNpAH557qqCekOc4J5GgWBXZuy6d0ug3SJecVDi
-         G9gP5GB+GeyXT8SkC0UQFSrTjXfd2yDM3IZMEoukt0dGgK+5LE6mDf22WOoXwm7HwykQ
-         fWmqYhI0z1pq7f+J6xQslesqAP9MF+J5hAl86whKnDcTmFwfhlcdDph00dVmz5gdn4xb
-         kfFXYIncrM2YD6IcqUyXHvbrlMGf1ynbwmW04k0w8NXmt0Q358mt9xJzATjDeQU7xEPn
-         6JU6alV4N25cIAIph10IxJc4hILLSTZxNpPIz5hIgMszk1L2GscaNGf3U7bMa1MnH+7m
-         MvLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796957567; x=1797562367;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CXsM9zpBjwuF591ECmclrGEU5XGobMlVVfZUMI0cu4w=;
-        b=0TOz1kgVUWsUaTXQ5LxGcXNO0DdXpUcmFNBOTKkSNI7enqcezjwEEkNK0b186dnINX
-         B6azVoT4q+90SfT6+LerwfzfbFuZLesXvjumTwlopsFL1eIsGCG8gfeA+FlV0GmKbBxz
-         ZoC5O/JPdU80OdbiSWSPhl3MmDLllLFDEAfv1juSLLyFgCLYCOcH5HdLKCG0ELYkgpx0
-         QXotsiaP8Zd1SCWeEXC7uqVdKxVXI6EiIEgOtkdKGOB+Lth1dN79NZ7IcHpNUg5upizX
-         ZPnavpdh0IV5veIShWKBFSl97+UPet9g71cNOEgx9Y+uqN/oylhe6CNo2hhqDahO2D0y
-         gmSQ==
-X-Forwarded-Encrypted: i=1; AL+hErFwaxBOZmXtEky/y8bTvckkdjufZANnPuauvEsNkhDg3EZL8bqBZKFGfM6GlLunqCfZoMtXr3M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4SnagFU9l5ctpPbRp3uD/iqRYQnRso+cEc90Q7W3g9p2J9CIg
-	g6ZkS++/9wHGChWsa38JMKprcvGonuhelJK/gvDYsbzEN7QQHzjUPmBf
-X-Gm-Gg: AZFdTZfA2ugBl6ULCzCzb5swfDcaqplg2mQ8IKh5uGq+GAzbcg2TKgO/kAyuTR2+Xdd
-	5ACVB0SdyNLK9PB87ftHuDcs4oOAv9vIN7DCQfXrkeZbebpLaric0jYH8l17vu4DQ45yAzdVr0n
-	KoX0/akBAFlbq81yIy+EUsetNUW6xMSv6rMxfWSeAK+5kXL47r4kY24E2ziBc8A7+ZM0N/Nevii
-	nSbsti15gOUjho4MCgRvb9ANL/4bpKLl8c1LR6YvaW3q06KjrkrAIO6Bmt2XwIFuJ0Sc8N79B2n
-	hIZy+jYszeHxkxGMhzCVJ65bS+sB/XC3wlLP574iwXhqJE7QEu2OeV2g2xMo1+FqQ37rm5yzqSr
-	TsQ0LGsaOYxCO6+nqPksvu38ytRSgVVIumsjRA+BQ5Nn12U1zvQZCWMmSq3x8aAC5Mz5BLq0DIF
-	8XjzV3AeppO1KJbmQZznaSxfbu0ns6x5vaRG3x0lmS6MAb6ULHu+EZz7QBe8SYJqd7CsjWo6M9E
-	VHyMu7Qd0cqAGSVAjSX6e5BLME+ukNUud6FuA3B/idXilBs5olWkUk06XX2+aoIqNwZFGD1S3lv
-	n1MejHlnMfRbox75vrl/8vekjDv0tg==
-X-Received: by 2002:a05:6a00:138a:b0:89e:9560:fc7a with SMTP id d2e1a72fcca58-8e7c79c3cdcmr1307843b3a.29.1796957567063;
-        Thu, 10 Dec 2026 18:52:47 -0800 (PST)
-Received: from [10.222.0.150] ([59.20.222.201])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f19a2308sm535798b3a.17.2026.12.10.18.52.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 18:52:46 -0800 (PST)
-Message-ID: <c12e02ad-8642-49e2-974b-13d4605ac02d@gmail.com>
-Date: Fri, 11 Dec 2026 11:52:42 +0900
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JjoN0ljP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=1LhM1pBVxuNh0oeTmFFPbPGP+aZI36sxcLOJcyI68Ho=;
+	b=JjoN0ljPLWEgA/fHbzysHUyqWakomtby5iz4iX00XO3fFNeKgsWj1ywYTdxlw2
+	86WFCfobou1A3rAM+a4EqL2EnXN+VvcPk/Y90+KkDPLjp8TVGTgHjTjchxBZbmi3
+	qntaiBr0I/9w77up3Y5Y2ZLgeXzLNdBYombwTfu/1TPVc=
+Received: from [IPV6:2409:8900:1a93:1297:92ec:52c5:fd1f:3323] (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3_0XOZRtrEsU_Ow--.59962S2;
+	Fri, 11 Dec 2026 10:54:08 +0800 (CST)
+Message-ID: <78d109c5-7d3b-45fd-b3df-5c1710ec2150@163.com>
+Date: Fri, 11 Dec 2026 10:54:06 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,54 +55,98 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261210134023.226654407@linuxfoundation.org>
+Subject: Re: [PATCH v2 0/2] ntfs: zero the old end-of-file folio before the
+ file grows
+To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: ntfs@lists.linux.dev, stable@vger.kernel.org
+References: <20261210-ntfs-write-pagecache-extend-v2-0-3d196ecae3a0@proton.me>
 Content-Language: en-US
-From: Joungmin Lee <leejm516@gmail.com>
-In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261210-ntfs-write-pagecache-extend-v2-0-3d196ecae3a0@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3_0XOZRtrEsU_Ow--.59962S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCr1UAr17uF1xXFykJr4fZrb_yoW5AFW3pr
+	ZxtrZ0gwsrKw42qr1Sgw1jqr95Jws5Xa13Ga42qr1xZrn8Xw18XFsYq340qFyrJrWxtr4U
+	Ja10v3s3ua4UA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U24iUUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6RAv+WsbZdDVIQAA3e
 
-On 12/10/26 22:32, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 7.3.9 release.
-> There are 509 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+
+
+在 2026/12/11 04:23, Ernest Borowski via B4 Relay 写道:
+> A store through a shared mapping into the folio that holds the end
+> of file can be lost, or bytes stored past the end of file can become
+> file data, when the file grows. Writes, truncate, fallocate and
+> the stream write ioctl raise i_size before they write-protect and zero
+> that folio, or never write-protect it. Patch 1 fixes writes, and
+> patch 2 fixes truncate, fallocate and the stream write ioctl. Under
+> the invalidate lock, both write-protect the old end-of-file folio and
+> zero it up to the new size or the end of the folio before the size goes
+> up. They keep the lock until the size update and any zeroing that
+> follows it are done, so a later store waits in ->page_mkwrite() until
+> then.
 > 
-> Responses should be made by Sat, 12 Dec 2026 13:39:21 +0000.
-> Anything received after that time might be too late.
+> The reproducers are in https://github.com/xerrni/linux-ntfs:
+> tests/eof_folio_race.sh, tests/mmap_eof_extend.sh and
+> tests/mmap_store_after_extend.py. On ntfs-next they fail 48 of 101,
+> 8 of 265 and 6 of 95 checks. With this series all pass.
 > 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.9-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-7.3.y
-> and the diffstat can be found below.
+> Changes in v2:
+> - Write-protect and zero the old end-of-file folio before the size goes
+>    up instead of unmapping it after the size change. v1 still lost
+>    a store made through a writable PTE between the two size updates
+>    of a write.
+> - Hold the invalidate lock across both size updates of a write.
+> - New patch 2 for truncate, fallocate and the stream write ioctl, which
+>    had the same window. It removes ntfs_pagecache_extend().
+> - Patch 1 now has Fixes: b041ca562526, the commit that started raising
+>    the size before the copy.
+> - Write-protecting avoids the read faults that the unmap of v1 caused
+>    in other mappings. A 100-byte append to a file that is mapped and read
+>    on another CPU takes about 800 ns, against about 650 ns without
+>    the series and about 3800 ns with v1 (medians of 10 runs
+>    on a non-debug kernel).
+> - Link to v1: https://patch.msgid.link/20261209-ntfs-write-pagecache-extend-v1-1-d637b8a31106@proton.me
 > 
-> thanks,
+> ---
+> Ernest Borowski (2):
+>        ntfs: zero the old end-of-file folio before a write extends the file
+>        ntfs: zero the old EOF folio in truncate, fallocate and stream writes
 > 
-> greg k-h
+>   fs/ntfs/file.c         | 74 ++++++++++++++++++++++++++++++++++++--------------
+>   fs/ntfs/inode.c        |  5 ++--
+>   fs/ntfs/inode.h        |  2 ++
+>   fs/ntfs/named_stream.c |  3 ++
+>   fs/ntfs/stream.h       |  1 +
+>   5 files changed, 61 insertions(+), 24 deletions(-)
+> ---
+> base-commit: 4c99144c5e44ef57c3f620b0e0451f6e61780800
+> change-id: 20261208-ntfs-write-pagecache-extend-7286909671ff
+> 
+> Best regards,
+> --
+> Ernest Borowski <ernest.borowski.git@proton.me>
 
-Hi, Greg:
+Hi Ernest,
+    Looks good to me, for both patches. 
+  
+  
+  
 
-7.3.9-rc1 was built and booted successfully on my system 
-without any notable regressions.
+    Ran your eof_folio_race and the two mmap tests in a QEMU guest with
+lockdep on, on ntfs-next and with this series.
+    On ntfs-next the race loses the store in almost every writable PTE
+round and 10 other checks fail;
+    with the series all pass and the kernel log is clean. 
+  
 
-Distribution: OpenMandriva LX (Cooker)
-Architecture: x86_64 (ASUS Zenbook UM3504DA)
-CPU: AMD Ryzen 7 7735U
-iGPU: AMD Radeon 680M
+  
+  
 
-[    0.000000] Linux version 7.3.9-rc1-900-myllvm+ (user1@omv-zenbook) (OpenMandriva 23.1.7-1 clang version 23.1.7 (/builddir/build/BUILD/llvm-23.1.7-build/llvm-project-llvmorg-23.1.7/clang 38624ca5ce5105706a6c3f4a4ed39f29638117d8), OpenMandriva 23.1.7-1 LLD 23.1.7 (/builddir/build/BUILD/llvm-23.1.7-build/llvm-project-llvmorg-23.1.7/llvm 38624ca5ce5105706a6c3f4a4ed39f29638117d8)) #1 SMP PREEMPT_DYNAMIC Fri Dec 11 11:36:03 KST 2026
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn> 
+  
 
-Tested-by: Joungmin Lee <leejm516@gmail.com>
+Tested-by: Baolin Liu <liubaolin@kylinos.cn>
 
-Best,
-Joungmin
