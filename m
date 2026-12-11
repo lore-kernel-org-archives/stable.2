@@ -1,47 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796949994;
-	b=WhnbAzF0jwtt2xvLpUz97ZoErh1cmMnBgANMn0OMM8ONuHFMs3iSeymPH7fekfsEPzUD
-	 SrQJ27R0hs+M2Bh89TUgNEf9SPlYvSVbRUtSaDsMTRqiL/uw+YlqGdxtj4NfYCQjbNRCY
-	 zNdvNvZf9L/uQEec7i6+gC32hh5xzFO1KOuFeN305fF+flBsH1Dqxch/nTkdSPRkVgNoS
-	 wi0G0IbqP8Q8gOGl/AwN7KdStMZW1bgtsIG97yei2lKP+/zDkY1THkfausqa8kcEffwEQ
-	 bwB7J34CZ0CAfHT01kf1h0hnIsbicpMLodFyinnO4mI1qNNF3rEbP9IWvGBba8c1UpA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796949994;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=KXrIakbwtbSbLn6aiwdyxRByAXpGbQadf9bX7oL/3Ak=;
-	b=CF2w0S+76DnPvepNaRVUO7H+S8z/z90RZ4gZPLFKFWMG5hGen5B73XL5G0/BL4SoVHSu
-	 Q/z1fZc+USkxwYb9u+4MWCm9K4bCr9NMdgFgzUU3mo3/dBQLaFbaLncTa+QCWmDVE+rSJ
-	 EZb+lsI9FDVPVMAgqDyvvLRBfYs/IwxnmKyIs8KYbFvOdQ+hWMekSiUWZWBljFQ+s2ICs
-	 M97roXnmacaT8ID4izZ2sIkDw3zy0HYAEtFOEnCgQ93/zt3hFf3UfNlkZW2swwtoWcEhE
-	 lg12N/1ae66D6Qy0v1Nrc3PJCE6q/WxCKgy300iPM1CtXGTonCnxKggO3TlGvxCjQHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTQLT5Ke;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796950169;
+	b=RWDT1nQRH+On81VduCa8n+yVr26otFQFTUIELqzKpTRMzksaJkPDTfdw3oDgrvslRx4T
+	 RuHjKlciPTfTMTxnL/IFiuxlttEBYlICQMdiO96txEOKeBMRE+HysOmkOOpjhkpeskzm8
+	 dxkgpqIiMIGHKQLSyuNSAO+wYBEcWUeZwuYsB+2YbIUptcsNO0pndWN3OWZA3X2z9BXS/
+	 Hx0kaHNUL/vL4RBReJoWEnpEVjCNwBU2mttVRtjtBh5JyGpdMVM5nNBHKvSRgS+KvCpmh
+	 6wdkRRMHIQdwKoPtr4MDW6xIZZUyaPCBTDFDJQqeGwYkZJ1ThmpGlUq8P9UgZoyZbFw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796950169;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=H5k2KGkB8/NVgYcRR5FS3kYdCBRSUPpgw9P/3sBJQQE=;
+	b=kV7stturAcXxqrtxjwov63l9sVDl2+qDKSGxsIGFbauZ+6H7hgD9M/5XPKaVJEgyMam6
+	 zjdhdFPpIxUn2UHNyzRwBpCM/cZTjXMqxG/XHANJXq6uDp9DqptnyNJYxyBrTMHeI2IKS
+	 kwjbJ9U4lr1Q8XHsjzqk4x+I0M5Ku7Od2q9Ltv1O03zTeTExlpCmzfIfNf0e9qUYRJEUw
+	 x14IhNtc+KuFPiQqr47lyh7OqIrFwbQWj/yPp/cmgQdXjLfZrlkN7WyQZzQBRxKdw3I0H
+	 MzANhsNug/AUO5TMf+0Q/5Atc4OizJn8JLPGKs2yRm/38FjVy4f5HUM2cGksssxeLyw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWEywBqj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41DDB606A31A;
+	Fri, 11 Dec 2026 00:49:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWEywBqj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796950169;
+	b=EE9X4K9zTC62W6dFJK6TqvgH2yr3YxVc/cOQh1DKxKdC+MmRkeuD4Jj7cbwoZ9Zx4Vcu
+	 x0SdwzFnWQgFFR/Ds5IpsF/LZY11Wg9fN9IYh20hGTaszmkJgO2hYOtf1+L7NVayMZkJC
+	 zUACEKqSybnCSmJKAMtl7cLff36y5H8x6MMA9toDBfj+i2zEcsNsj8GycTSgxuOAXSKGk
+	 7eJ2Ns9cUvBMOcroBaHFZAFaqBc9fFuazFY98ChLFU050cmmtdUj4RKoGiHTpmkK6phEk
+	 3lfxO70pP0PkePaH3JSKVHibAESCrnIrnyiCtNC5v1s2rJn9ymIjiQf2p8aCLNLZ5lg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796950169;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=H5k2KGkB8/NVgYcRR5FS3kYdCBRSUPpgw9P/3sBJQQE=;
+	b=BSe2UMcly4Em2evZuHa+X3gzJQRjORLy4NAObOCJWC0f15XJrgjwv63rC3NaRsJpvNWz
+	 yU2nOpbf9yHMRptug7AQy6awl+iCYryqwava1pcERZUdTJvbkhbaqZvKVbicr1BXV10GN
+	 tlHCrrXIdCPA5ebGLSQNcTDQqc7aGAwDZqwnsI8icpBmNah4X1xbim5Aoac4uj0z4nlBR
+	 TWRmmGy753rjzFIeCFRDEsv+b4H2wzMuP1Us51cdTIR/F5VkJmYNHd1tYs9PFVJvfm+gL
+	 VYDcV7384O34nrexh8q+BJ0tS0NrlA3r5GXn+XdQna5yyemFe64n57UokzRnwwASSEA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF48606A31A;
-	Fri, 11 Dec 2026 00:46:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTQLT5Ke
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F48A1F0092B;
-	Fri, 11 Dec 2026 00:46:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 860941F0092B;
+	Fri, 11 Dec 2026 00:49:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796949994;
-	bh=KXrIakbwtbSbLn6aiwdyxRByAXpGbQadf9bX7oL/3Ak=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=iTQLT5Kevk27Sfgi/tbVn1Iw6glmsEriT+3gsBsRWYY8DQrpczYrGcXGhNc2PaWia
-	 IQeDB39MDt2YjoxC1pJmh+PDHnHF9mq5ZzKqZbD+BoplwpC6qFTezS26l7e+3uPJbm
-	 85UJ7vMsOIxGbA2UiuQawuwBYVli2h/rm7rrIv3zh+ZG7sWyqi0PIws3B8FWv08MLd
-	 cOHft850KGaC4d3pafKlkSk5196LhZAkLNRDvr8qD2yDkn0t5D9uo0Hk1koAwXjtf/
-	 HQMyohIHciJxg0ZnABsr2sDDDmCtm2d4Z7xmadf6SHDHGOAq8Y50wYh4pldayB//3t
-	 IwdL5NVN1eY3Q==
-Message-ID: <2f88ec31-093c-4094-bc87-df9ee3fdf7f7@kernel.org>
-Date: Fri, 11 Dec 2026 00:46:30 +0000
+	s=k20260515; t=1796950169;
+	bh=H5k2KGkB8/NVgYcRR5FS3kYdCBRSUPpgw9P/3sBJQQE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=VWEywBqjOZTpRIGWAs9u3qzsQokgcKCO9hRZV0gbsXYMb12iI+o37M2INF/65eS5c
+	 fvdo0LOQPjOACQ6RvdzYeydORvBxRgEzlzO3lJc/eM8NfAJb6nTIBwdDjfit+m/xJ6
+	 4AIBsTw4VA3IlQ6kBPoxwmPUBBef0zZRObXwoPnvWHgd2stCN+N7pyye3jyHN9Qu+5
+	 fj6FMFOVh2LGePoVzrGkEM7x4NK4nBePXrTTSacrrIjdwKkhCxc3fBtGAATn76pnjI
+	 J4PnJa3R2N8+zFJx92QTaN6/bEmZe7DsRvITD66mT9Fnblx+6w2CQiIQzdPkQ5jkaA
+	 UHeODm82uacCw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D6C2F424C7;
+	Fri, 11 Dec 2026 00:49:27 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Date: Fri, 11 Dec 2026 01:49:27 +0100
+Subject: [PATCH] ntfs: rename the extent inode slab cache
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,112 +82,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] media: iris: Tear the core down when the firmware
- does not become ready
-To: Bryan O'Donoghue <bod@kernel.org>,
- Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Stefan Schmidt <stefan.schmidt@linaro.org>,
- Hans Verkuil <hverkuil@kernel.org>, Vedang Nagar <quic_vnagar@quicinc.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com>
- <20261203-iris-core-open-error-fixes-v1-1-c932ddcee73a@oss.qualcomm.com>
- <gSh1kbsZwIGr2fp7eyoTNMaJ_1x_E7goIopFXymQ2mudgDmmA5EVxars6GLNhnDvXFXTMbXZw1z9zUOuk8eRVw==@protonmail.internalid>
- <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
- <3d6e5cfd-fb7f-4ed5-9f1e-9475e44c65f8@kernel.org>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <3d6e5cfd-fb7f-4ed5-9f1e-9475e44c65f8@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-b4-ntfs-slab-name-v1-1-046cfbb13253@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QrCMAyF4VcZuTa4VtHhq8gukjZzFY3SVBmMv
+ bvrvPxDzjeDSU5icGlmyPJNll66hts1EEbSm2CKa4Nv/ck575CPqGUwtAcxKj0Fo+PQxfOhpc7
+ DuntnGdK0mdf+3/bhu4RSofrBZIKcScNYT9Xbb6jKVGBZft4KbByWAAAA
+X-Change-ID: 20261121-b4-ntfs-slab-name-d1bc8d730a82
+To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Baolin Liu <liubaolin12138@163.com>
+Cc: ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2622;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=DRLFqTRkijs6SjIPBNL1jFo/ZF3AsHozaEB2BBcxxAk=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmxpj+n82uEPciO1xTL5nTP3RzS/VTzJb+hQfrD0L/P9m
+ zI8GnYdpSwMYlwMsmKKLB3/b4T4hHz7tCxOqw9mDisTyBAGLk4BmEjlDkaGD2dlF/f62Hs9uuhg
+ sf9D0BTXymyfjgl7d8UWKkWaT70Yx8jQXljw4ESAuPWS3ZNnXtl/1rOs1eZBZ3zzb3M197V9mx9
+ yAAA=
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
+Content-Transfer-Encoding: 7bit
 
-On 11/12/2026 00:18, Bryan O'Donoghue wrote:
-> struct iris_core {
->          enum iris_core_state                    state;
-> <snip>
->          struct mutex                            lock; /* lock for core 
-> related operations */
-> };
-> 
-> So... is core->state, the literal state variable for the whole core 
-> protected by this mutex or not ?
-> 
-> This code looks pretty racy to me right now.
+From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-struct iris_core{} is an absolute leviathan of a thing its as clear as 
-mud what the core mutex actually protects - the whole iris_core struct 
-would be the obvious thing but - I'd guess if we audited the code we'd 
-find some pretty flaithiúlach [1] use of mutexs in this respect.
+ntfs3 has created a slab cache named "ntfs_inode_cache" since
+it was merged in v5.15. This driver creates a cache with the same name
+for its extent inodes. Kconfig allows both drivers at the same time
+(ntfs built in or as a module, ntfs3 as a module). When both are loaded
+on a kernel with CONFIG_DEBUG_VM, the one that creates its cache second
+triggers this warning, added by commit 4c39529663b9 ("slab: Warn
+on duplicate cache names when DEBUG_VM=y"):
 
-Actually I'm suggesting exactly that. A sober, incisive look at what 
-exactly struct mutex is supposed to protect "lock for core related 
-operations" ?
+  kmem_cache of name 'ntfs_inode_cache' already exists
+  WARNING: mm/slab_common.c:111 at __kmem_cache_create_args+0xb0/0x410
 
-Means almost nothing - operations is what a CPU does constantly. Which 
-operations ?
+The cache is still created, but /proc/slabinfo and slabtop then show two
+caches with the same name, even without CONFIG_DEBUG_VM. The classic
+driver used this name too, but the warning came in v6.12, after
+the driver was removed in v6.9, so it only appears now that the driver
+is back.
 
-I'm picking on iris_core->state but it seems to me that a variable that 
-lives in iris_core is therefore protected by iris_core->lock. Clearly 
-that is not strictly enforced so to me the locking strategy here looks 
-.. random.
+Rename the cache to "ntfs_extent_inode_cache", after what it holds. Only
+ntfs_alloc_extent_inode() allocates from it, and inodes for the VFS come
+from ntfs_big_inode_cache. ntfs3's name is left alone because it has
+been visible to users for years.
 
-The lock should spell out explicitly in as excruciating detail as 
-possible what it in fact does and does not protect "core related 
-operations" ain't it - I have no idea as a reviewer what that pertains 
-to - not the state variable of iris_core ? There can't be a more 
-important representation than the current state of the core.
+Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+---
+Tested on ntfs-next 4c99144c5e44, debug build with ntfs built in and ntfs3 as a module. On ntfs-next the slab_cache_names reproducer [1] sees the duplicate name in /proc/slabinfo and the warning in dmesg. With this patch it passes, and the other fs/ntfs reproducers in the same repository show no regressions.
 
-[1] https://www.teanglann.ie/en/fgb/flaithi%C3%BAlach
+[1] https://github.com/xerrni/linux-ntfs/blob/03b1e1d92c03/tests/slab_cache_names.sh
+---
+ fs/ntfs/super.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+index 39ff56cecf6..c091825e2c7 100644
+--- a/fs/ntfs/super.c
++++ b/fs/ntfs/super.c
+@@ -3045,7 +3045,7 @@ static void ntfs_workqueue_destroy(void)
+ static const char ntfs_index_ctx_cache_name[] = "ntfs_index_ctx_cache";
+ static const char ntfs_attr_ctx_cache_name[] = "ntfs_attr_ctx_cache";
+ static const char ntfs_name_cache_name[] = "ntfs_name_cache";
+-static const char ntfs_inode_cache_name[] = "ntfs_inode_cache";
++static const char ntfs_inode_cache_name[] = "ntfs_extent_inode_cache";
+ static const char ntfs_big_inode_cache_name[] = "ntfs_big_inode_cache";
+ 
+ static int __init init_ntfs_fs(void)
 
 ---
-bod
+base-commit: 4c99144c5e44ef57c3f620b0e0451f6e61780800
+change-id: 20261121-b4-ntfs-slab-name-d1bc8d730a82
+
+Best regards,
+--  
+Ernest Borowski <ernest.borowski.git@proton.me>
+
+
