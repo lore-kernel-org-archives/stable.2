@@ -1,64 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797018026;
-	b=Wqs9ukFB3GMWpqcyO2tJ6F/vVWADyE1siOd+o0qmt5PgLoUeGC5sP+5TzBQyvjFTCuz8
-	 kZ7Qm2RCtoDiOqU8XnguwA+BSfNtb8bc7TgHvRRL9nhpYuefGx68QEZ5AS05cIihv8Oc1
-	 uCaZsX6jbhsZlYyqSjHAJLyiyixE+KTjz3dvfOnjNmIZkbR/oxdFYNd3kk8kkDUnk5K1o
-	 MkMChVStBShAwh8tTVPSEl7sUeWHkIarZlnPcgayIkExrjIBhZGaulx6n+SHVov7fmBs+
-	 u0cULggflHtc/RnBrLZx79UK+B/UsqAlhG4WTKsaik5VrYJ7D7THIMPOPh1Uk6Ip2mQ==
+	t=1797018028;
+	b=AgVpw1ncl+AMIMX2AtTwRgUeN3q0lb/7Nv/C3hhvAzw8ZcieEbwdoMyPG+Mq8ztP+P2K
+	 4CwGsNVVMqhd/hmskILdVC5t+j8vzPYwYDo6N3fAOc7BmTu/muSaU4FVfG/djvPB9Oz0e
+	 3hzXHemQJqOg30DE6Ak47BkZSv0pzyCqJzjW8Odgdf5JFjuY2Hv9X0Q6vP2i2LLO9LQ4h
+	 f2BeO0lAduy4MDIOuppK7Ep6sb8dDGPZWeIjSminbooCBuQ7+RYOwErv/KG6ZuVkH8JJw
+	 KbCHyoCqOcmW2klejcowpBHGF+VUyVZp62HHLSk3VICUQ6V8dGDkfNeVBqHdkgqEbvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797018026;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=slohvWu06bT4bLUzblkG1XuVhBDHXVHmtgSuYNOyp84=;
-	b=1vqegfKQviDepFLzwgyD+ToOyX2aHcB3/2B82+v6S6/iVIgENZfED9jULD6dxyD4f837
-	 SVnJYFl/W8Sqz0Ws+wdQx1MiZ95wC8q5gus4KqAxBlz8awtwwL0ernSX3Bg0aG9S4c1SQ
-	 NdAmWt7VhJSQl4u9djGE+rl1E6XYghnXZThi5kfo+PWsMlXTp5cb9Z13lexQHN8N3Ajcw
-	 nw/Nvzwis6HE1L2HfKviPPzQlBV/bOETTZ0NXebC6hvIKWVYGanyfCtWWFVvXlQoyKNmz
-	 kW1jAHQL72pQfMLjzNLeDYPZ3RzvNpjY87AuHHqXNIsnYw5TiFxo4WOpDa8MPJDQHTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018028;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XHBlfrgtTVrfrP5xlVgTp0o8RwweO/RQqaEqFQBhM/8=;
+	b=xhFE2aUr5xj+lSE0v1TYEZU2yP634YJ1MehdiESRbfjBatHvGv/EUQflhwbzbk0Fse8Q
+	 TL1zIih9Q9zMR8mCxa5GmfoenFsg9stS1iOhBa9o9GA0Xis1vdLef+Dy++L9RX735RX1F
+	 yu+J0FSJEV/ZVdKx8+eDxU49dtJPf7s08eRc2awKEQyCqz4St52FJmS/PStP9rzWx2izg
+	 zpGfcjYcDYZ1oX5juMwqZHM2WJcr4LAWLZXICqspWyfq4Zrzh2IT4s9pWRsPOj1R8dq/+
+	 JTWmSbolNwiV1oNSQBbiVO3jnhjq7UlojjW6c+eKuTcz9i9BEXRWKnyiyXxF9A5FjxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWkLYTnu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=LHFTFLjL;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA89D606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BB84606A325;
 	Fri, 11 Dec 2026 19:40:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BB84606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWkLYTnu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3FA1F01562;
-	Fri, 11 Dec 2026 19:40:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797018026;
-	bh=slohvWu06bT4bLUzblkG1XuVhBDHXVHmtgSuYNOyp84=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SWkLYTnurkCS+eB/DB30Eg+0SEj978rW/uVL7S2a01g8hXi2XViy5KwM7LY7T1+XW
-	 IqOnLEGms8MEEPhAehK2RExXbOYQ/P8J37gvvaWDamTLvtyok/rqRNU3n/4oD/ZUNU
-	 6FErZC84ByTlOIo5++iOCXfbHtoBIKKZFxBXVc8zygbsL31CLERrZaQZKUrHe+UJMD
-	 uiQ5cLJiFvhdyYvVb4xM3OWFX8xPjCybw7MI0Z8oGDcFT6yUrA2EFLc1ws7v+5uWxs
-	 uhSK6mNvRL4EuC1Rc955Wkb1WTt4evXadAYbjWyVwy6tExz8mf+eK1zik+1n/iuBlX
-	 by7O1nODQoYnQ==
-Date: Fri, 11 Dec 2026 19:40:24 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Cc: Salvatore Dipietro <dipiets@amazon.it>, linux-kernel@vger.kernel.org, 
-	hch@infradead.org, abuehaze@amazon.com, Andrew Morton <akpm@linux-foundation.org>, 
-	alisaidi@amazon.com, blakgeof@amazon.com, brauner@kernel.org, dgc@kernel.org, 
-	dipietro.salvatore@gmail.com, djwong@kernel.org, hannes@cmpxchg.org, 
-	Brendan Jackman <brendan.jackman@linux.dev>, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-xfs@vger.kernel.org, mhocko@suse.com, ritesh.list@gmail.com, rvvandan@amazon.com, 
-	stable@vger.kernel.org, surenb@google.com, vbabka@kernel.org, willy@infradead.org, 
-	ziy@nvidia.com, David Hildenbrand <david@kernel.org>, 
-	Christoph Hellwig <hch@lst.de>, Dmitry Ilvokhin <d@ilvokhin.com>, usama.arif@linux.dev
-Subject: Re: [PATCH v6] mm/page_alloc: avoid direct reclaim and compaction
- for costly __GFP_NORETRY allocations
-Message-ID: <axxBod5DSY2KjXoV@thinkstation>
-References: <20261001082152.2879289-1-dipiets@amazon.it>
- <aw12ZA6QugnWNSnX@thinkstation>
- <axHjfsDZpq0Oj3-W@shutemov.name>
- <axK6nSmiF7FYG4kM@thinkstation>
- <axNCXqd77MnUVhlO@shutemov.name>
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=LHFTFLjL
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=XHBlfrgtTVrfrP5xlVgTp0o8RwweO/RQqaEqFQBhM/8=; b=LHFTFLjLbeK5djRgBm04+xrpLS
+	Yu0tGcLjGEVnyw7CRf6DOnB5BUlHKA+KcojYjWX4+wc8ZHX3aj1Y9XC5ivmhmQDgQeCtGaB4Dws0l
+	FWLFlJ/riadUVD5yDFYfUgRdFbICB3wyRDuQQEq/9djICz0UjXl3VQAhmZ0pdvDhxAf6WJD3idycF
+	YfQE0hFkd/9Rld0FT4ySQO9zr5vRCDz/qTls1p6SQcLD47oJrO36Bj8NK3BJ08WMJMx805AmdXw7H
+	OQidRXjlf68RzASSWQ0BJynp8HeBESCs6XBm9AzyaDyVUHRSgWtN6OpFrs+M0/oRICGXKbc9Sw1oz
+	qZcPL1wBqLCOHg4Yl7ZfQz0KOgHij/blPk3XJqs9s65cRjxmS5PeYlkgx7WUaxg2p5RtpvTPF8Raj
+	iDTM17FscrkFj/FXoR2y2sMf+XQhEIelSOKIJI33HVYioYvQrNGWjsOKwX3LzWNFajwdazo2+vw4M
+	//aWhko1Vv/vVGfHSxeI61dl;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xc6TZ-00000002Hvt-2OzG;
+	Fri, 11 Dec 2026 19:40:18 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	stable@vger.kernel.org,
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7 17/19] smb: client: don't let compound_send_recv() clean up after a response
+Date: Fri, 11 Dec 2026 20:38:15 +0100
+Message-ID: <c5f57f5de48dd69a90708282c85f10f189dee31c.1797017646.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797017646.git.metze@samba.org>
+References: <cover.1797017646.git.metze@samba.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,62 +75,162 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axNCXqd77MnUVhlO@shutemov.name>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 02:45:51PM -0800, Kiryl Shutsemau (Meta) wrote:
-> On Fri, Dec 04, 2026 at 01:12:34PM +0000, Harry Yoo wrote:
-> > On Thu, Dec 03, 2026 at 02:05:24PM -0800, Kiryl Shutsemau (Meta) wrote:
-> > > On Mon, Nov 30, 2026 at 01:27:02PM +0000, Harry Yoo wrote:
-> > > > > @@ -4802,6 +4802,18 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
-> > > > >  	bool can_retry_reserves = true;
-> > > > >  	unsigned long alloc_start_time = jiffies;
-> > > > >  
-> > > > > +	/*
-> > > > > +	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
-> > > > > +	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
-> > > > > +	 */
-> > > > > +	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
-> > > > > +	    !(gfp_mask & __GFP_THISNODE))
-> > > > > +		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
-> > > > 
-> > > > Does this apply when the order is not costly but reclaim_compact_order
-> > > > is promoted to a costly order by defrag_mode?
-> > > 
-> > > No, the check uses the request order and the promotion happens later.
-> > > 
-> > > I think the question is whether, under defrag_mode, a __GFP_NORETRY
-> > > request whose reclaim and compaction get promoted to pageblock_order
-> > > should skip direct reclaim like a costly one does.
-> > 
-> > Yes, that's what I meant. Thanks.
-> > 
-> > > Such a request of order 1-3 currently compacts at pageblock_order,
-> > > reclaims at pageblock_order and compacts again, then fails without
-> > > dropping ALLOC_NOFRAGMENT.
-> > 
-> > which should be avoided given the purpose of this patch.
+Like cifs_call_async(), compound_send_recv() puts the mids on
+pending_mid_q before it sends the requests, and the send can fail after
+the requests reached the server, e.g. smbd_send() while it waits for
+the send completions. Then the demultiplex thread may already have
+found a mid of a response and called its callback, which adds the
+credits granted by the server and decrements in_flight. The error path
+then removes the mids and returns the credits of the requests again:
 
-Hi Kiryl, sorry for the late response.
+CPU0                              cifsd
+compound_send_recv()
+  smb_send_rqst()
+                                  smb2_find_mid()
+                                  cifs_compound_last_callback()
+                                    add_credits()
+  returns an error
+  revert_current_mid()
+  delete_mid()
+  add_credits()                   <-- in_flight decremented twice
 
-> I am not sure. I can see it both ways.
-> 
-> The request is not costly, but under defrag_mode the only way to serve
-> it is costly work: reclaim and compaction at pageblock_order. That is
-> what this patch spares costly __GFP_NORETRY requests.
+That decrements in_flight twice, which leaves it too low and warns about
+a zero in_flight in smb2_add_credits() and underflows if nothing else
+is in flight.
 
-Yup.
+After a failed send only remove the mids, if none of them was found or
+dequeued by someone else or got an interim response, everyone else
+takes a reference or dequeues them under mid_queue_lock. Otherwise wait
+for the responses like after a successful send and always ask for a
+reconnect, which completes the remaining mids, like it does for a
+connection that breaks after a successful send, as a failed send
+doesn't always ask for it itself, e.g. not for -EAGAIN from smbd_send()
+after the requests were posted. Responses that are lost to that
+reconnect complete their mids with MID_RETRY_NEEDED, then the caller
+replays the requests, as after a successful send.
 
-> On the other hand, non-costly requests are expected to reclaim and
-> compact. If these skip it, block device writes get order-0 folios
-> whenever no free unmovable chunk is around, even when one pass could
-> have made a whole block for them.
+A request without a response (CIFS_NO_SRV_RSP), the SMB1 oplock
+release, has the same problem also after a successful send: it returned
+the credits right away and only removed the mid at the end, without
+cifs_server_lock(), so a reconnect or the exit that dequeued the mid in
+between called the callback, which returned the credits a second time
+and let in_flight underflow. Check it in the same way under
+cifs_server_lock() right after the send, so that a reconnect can't
+dequeue it in between anymore, and wait for the callback of a mid that
+was handed over nevertheless, e.g. by the exit, which returns the
+credits, instead of removing the mid under the demultiplex thread. The
+oplock release then returns the result of the callback, e.g. -EAGAIN or
+-EHOSTDOWN instead of 0, which cifs_oplock_break() only logs.
 
-Well, the downside is with defrag_mode non-costly unmovable allocation
-will be stuck in compaction trying to create a free pageblock even when
-there is a cheap fallback :(
+This uses the helpers from "smb: client: don't let cifs_call_async()
+clean up after a handled response" and logs the case at FYI level.
 
+Fixes: ee258d79159a ("CIFS: Move credit processing to mid callbacks for SMB3")
+Cc: stable@vger.kernel.org
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+---
+ fs/smb/client/transport.c | 62 +++++++++++++++++++++++++++++++++------
+ 1 file changed, 53 insertions(+), 9 deletions(-)
+
+diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
+index cbd2b081de3a..bf6b746215ea 100644
+--- a/fs/smb/client/transport.c
++++ b/fs/smb/client/transport.c
+@@ -1101,6 +1101,7 @@ __compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
+ 		{ .value = 0, .instance = 0 }
+ 	};
+ 	unsigned int instance;
++	bool handed_over = false;
+ 	char *buf;
+ 
+ 	optype = flags & CIFS_OP_MASK;
+@@ -1192,23 +1193,66 @@ __compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
+ 	for (i = 0; i < num_rqst; i++)
+ 		cifs_save_when_sent(mid[i]);
+ 
+-	if (rc < 0) {
+-		revert_current_mid(server, num_rqst);
+-		server->sequence_number -= 2;
++	if (rc < 0 || (flags & CIFS_NO_SRV_RSP)) {
++		bool send_failed = rc < 0;
++
++		/*
++		 * Like in __cifs_call_async(), the send may fail after
++		 * the requests reached the server, e.g. -EAGAIN from
++		 * smbd_send() after they were posted, then the
++		 * demultiplex thread may already have found or dequeued
++		 * a mid and called its callback, which returns the
++		 * credits of the response, or got an interim response.
++		 * The same can happen to an oplock release without a
++		 * response (CIFS_NO_SRV_RSP, only used by SMB1, where
++		 * the demultiplex thread always dequeues a mid it found
++		 * or reconnects) after a successful send. Only if that
++		 * didn't happen for any of them, we remove them and
++		 * return the credits below. Otherwise we wait for the
++		 * callbacks, which return them, like after a successful
++		 * send, after a failed send the reconnect we ask for
++		 * completes the remaining mids.
++		 */
++		spin_lock(&server->mid_queue_lock);
+ 		for (i = 0; i < num_rqst; i++) {
+-			delete_mid(server, mid[i]);
+-			cancelled_mid[i] = true;
++			/* only the reference of the request */
++			if (cifs_mid_handed_over_locked(server, mid[i], 1))
++				handed_over = true;
+ 		}
+-		cond_sock_shutdown(server);
++		if (!handed_over) {
++			for (i = 0; i < num_rqst; i++)
++				__delete_mid_locked(server, mid[i]);
++		}
++		spin_unlock(&server->mid_queue_lock);
++
++		if (handed_over) {
++			cifs_server_dbg(FYI, "send returned %d, but a mid was already handed over\n",
++					rc);
++			if (send_failed)
++				cifs_signal_cifsd_for_reconnect(server, false);
++			rc = 0;
++		} else {
++			if (send_failed) {
++				revert_current_mid(server, num_rqst);
++				server->sequence_number -= 2;
++			}
++			for (i = 0; i < num_rqst; i++) {
++				release_mid(server, mid[i]);
++				cancelled_mid[i] = true;
++			}
++		}
++		if (send_failed)
++			cond_sock_shutdown(server);
+ 	}
+ 
+ 	cifs_server_unlock(server);
+ 
+ 	/*
+-	 * If sending failed for some reason or it is an oplock break that we
+-	 * will not receive a response to - return credits back
++	 * Return the credits of the removed mids, after a failed send or
++	 * for an oplock release that we will not receive a response to,
++	 * the callbacks of handed over mids return them.
+ 	 */
+-	if (rc < 0 || (flags & CIFS_NO_SRV_RSP)) {
++	if (rc < 0 || (!handed_over && (flags & CIFS_NO_SRV_RSP))) {
+ 		for (i = 0; i < num_rqst; i++)
+ 			add_credits(server, &credits[i], optype);
+ 		goto out;
 -- 
-Cheers,
-Harry / Hyeonggon
+2.43.0
+
