@@ -1,63 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024735;
-	b=thlpSnDedFGJyk5oYJ3HQLY25MbPwfpJnA1zs+YukUDmfEOioMunmQ34oywbcejj9hEZ
-	 vft0ePmnCycqvtaF7zwqt0G5fTjUqEKAfezm5NEavKPGHlCJlKRGaGw5hCPC+drFXA9T5
-	 SI702GmLFKpW3LejFd+/yPLVxLtJ1PKbYb5Vl3afdu6U9as3QIx8JmOl219PRW2FxCdOq
-	 1TRoC4HnJl/N22PvPJcC4fRT+F4NpfECzlbnaaT1vwjBDr43PzGmBaVDjzS/oqXwJddWl
-	 JFdgVhOo5TCzD6wnNeU9buTHArdRoEjOYrj1mRKq+fGVP/3ZGTJP+qki+veCzQ4xKKw==
+	t=1797025152;
+	b=TB7HQopJWYrG6q2V3/cCtlONy/WU+H8DwOT2EicHZ0zER2kC4VcX0cTDEqKYUpSpxuya
+	 0Bv95G9ECgfqUX/74dj2XZ7oZlz5v3rW0MP6Gl+QjYrYLoxmekXgelMHmOZz1yAePC2bF
+	 bVL5FXGas6Yc07bvBM2JSxwSzDs3t92S5yi7jG6qBzdVP/hOfAGMZJtT64ezWp73Dh/ZN
+	 YE5IePLF6Xumy9tO4CxVqWIaRAUmVrLSKSQYR5RhUK+RV82a0habhjlEbaidu4XgVFuLM
+	 s+9THWd3Y7MIGozHwV0puk0ZGcxkjcE7/vsjuuZqvKuWY5YAmxPjDGBUeJfgGQaVdVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024735;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Last-TLS-Session-Version;
-	bh=6aa2UgSlPCjcl2/Dl1zRcwmuispkSYQa3PKXd1dn9HM=;
-	b=aHljQNKxbbLOnrzudGj/qrwT4HEZ0oIir+OnG+XgLz4LNdyuVEB/ioLdlFAhxqE25/zK
-	 H/ACpmriiAw+bwBX5jfWyMdql0JnGwiULchCu3S9w/L6q4Z9OkqkpGhSYjDg7APjYBWLs
-	 5PzImJ8JwBZwaC8/IMRW7prVsz3vD4qNz9fswUh1f4dOalN6BKiL47xcuhnwDTwAPl5rJ
-	 Me/MO5dNXh/NOtWTtiqAooNe2w6ik07EsUGbJG72v3c027JMuH+3ZksENt8UGtZiKiZZF
-	 0TYiH+gjmElEXypVblkesWn+aqxyV6i2+XgThtemRp8/3h/euKQa7SLH2Zu01rg9NvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025152;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=EtH5QmvZxOTEg4y7ATL6wimodWw87C1dsy0O0Fk6yWM=;
+	b=JZvqvKcPEZ6au6aDLjBOjAIcE9//IzoLgmgFgxd9yttraXmzN3tBJMTkjt4L47sC5tyi
+	 pG5UOd7dGat+6389meDIIXpaiUU/qDBk9xMj38xUA7/rr4oA85vxm6y29fQ9nd9e5gtlM
+	 lTcLdgm/J2VEsWTLx4BRf3JJGHGQWaHnPtVxRmJ6cLNrfefAgW+1OseSS6KikFWSdaA7l
+	 BwM7MGeN1vpjFmz6qAN4tkya3i1Lk6is8qQR7sd4B6e52R7JcxNmxd9hE1wWC6Jq7QrlM
+	 ++vj5zyBndonZjuuW6FnnTf809NVJz8ourdrFDaDYaHcAr2dEELTR/+73rCyhwPKhWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=SnljADMR;
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=dwWE3rCU;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AAC1606A31A;
-	Fri, 11 Dec 2026 21:32:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AAC1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3456606A31A;
+	Fri, 11 Dec 2026 21:39:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3456606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=SnljADMR
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6B505102794;
-	Fri, 11 Dec 2026 22:32:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797024729;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=6aa2UgSlPCjcl2/Dl1zRcwmuispkSYQa3PKXd1dn9HM=;
-	b=SnljADMR/VObY952wdAkzmPYe8BmOKCL1/VJSBsxz05aRxL+kz7jm7PSgr5fTMU9mHUoQr
-	tNHZQNQa4s83lIfZPE8r8wCMvAv1k6B7O6r+PhTxxUv4tl+4YnHZbIP3RHAEGK91Dz6ldJ
-	KsFyVZyDxYX8vwdlSUW0WWkkHRNbMBbFnTGwvcLWLSBAWd2sZIb/o6VsKVDtzzps8MMo3y
-	5MeXcUUI1pRZCjtuYKBkWuHFEl4iJEU/Jb7IHtkCa/JCFoOiHvgTeb32nnI7eS7Zk+Bub9
-	WHFil+QGWCrtGpaxm5UPmRtUYDVK3ljGVEomiMUvRzpXzkrf8fqpFYh/GtJlwQ==
-Date: Fri, 11 Dec 2026 22:32:06 +0100
-From: Pavel Machek <pavel@nabladev.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
-	patches@kernelci.org, lkft-triage@lists.linaro.org,
-	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
-	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
-Message-ID: <axxr1jhin39aW-gj@duo.ucw.cz>
-References: <20261211105211.123655142@linuxfoundation.org>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=dwWE3rCU
+Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id A9304120B84;
+	Fri, 11 Dec 2026 21:39:09 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf04.hostedemail.com (Postfix) with ESMTPA id BFE4120024;
+	Fri, 11 Dec 2026 21:39:07 +0000 (UTC)
+Date: Fri, 11 Dec 2026 16:39:06 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Tom Zanussi
+ <tom.zanussi@linux.intel.com>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] tracing/synthetic: Handle dynamic string read
+ faults
+Message-ID: <20261211163906.4250acfa@gandalf.local.home>
+In-Reply-To: <20261203152350.3832267-2-lee@kernel.org>
+References: <20261203152350.3832267-1-lee@kernel.org>
+	<20261203152350.3832267-2-lee@kernel.org>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,41 +63,49 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="owO3YFnCfHhHhSQd"
-Content-Disposition: inline
-In-Reply-To: <20261211105211.123655142@linuxfoundation.org>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: BFE4120024
+X-Stat-Signature: rfe7ysn3dhky6gr79tbc3c9u6mo7qkrp
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+hkGisr6hsitqNw05ocN1vll8qYmbb/TI=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=EtH5QmvZxOTEg4y7ATL6wimodWw87C1dsy0O0Fk6yWM=; b=dwWE3rCU5kmIDaW/+hgigMt23FUm/uzaeCH/6g8nIZfywm+mm/GfPmREMrs66KtZ8jlqUZD1EcfHeQZWJxjMDF//tjBkh9ePrgY8UbP5j7lI8Np7ga403bo1NjSkfNAOn3BHo1MLnhnmXIjLbwJcooJ7PwMyeLypQvt5ej/xC3U=
+X-HE-Tag: 1797025147-616542
+X-HE-Meta: U2FsdGVkX18T+Xc7q0x0RsgyH2Z6iZ16Noxdi3tBjKeYy9ZLKSK/vCp8Rse2jFDMsLEMszNgNIuJT/tc8R95qEECSSWRB+a4gN6Gb0MUR8VuWfOBzou3V1IcV+44pFKvS+gdSdANg1W/nIyyCjUBQj2kyDMoad2/3Oir9Nu712dhzX5KxJbR9cpZpO3xRoDvW7/lMYZWbgcn0bqwJFCJ42kRVyMf18AV5dyA3D8aO/0ispWBdsm4wInPjgpqKQCcDYmiJQZn7I8zH0bTERR8mgr9uSZHN2/ZwdZtRN6EwOvuuiu1bdkllwYISf6wXXyKfSkR9M6q8Z9enWQ/+hyvNOZ2tvCEqrcc
 
+On Thu,  3 Dec 2026 15:23:39 +0000
+Lee Jones <lee@kernel.org> wrote:
 
---owO3YFnCfHhHhSQd
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+> Commit 0934ae9977c2 ("tracing: Fix reading strings from synthetic
+> events") switched synthetic event dynamic strings to use
+> fetch_store_strlen() and fetch_store_string(), relying on commit
+> 2e9906f84fc7 ("tracing: Add "(fault)" name injection to kernel probes")
+> to reserve and store FAULT_STRING when a string address faults.
+> 
+> When commit 4ed8f337dee3 ("Revert "tracing: Add "(fault)" name injection
+> to kernel probes"") and commit 797311bce5c2 ("tracing/probes: Fix to
+> record 0-length data_loc in fetch_store_string*() if fails") later
+> reverted FAULT_STRING injection in favour of recording a 0-length
+> data_loc on fault, synthetic events were left unchanged.
+> 
+> Consequently, a faulting kernel string address causes get_field_size()
+> to add a negative error code (-EFAULT) to fields_size, under-reserving
+> the trace buffer entry, while trace_string() casts the negative return
+> value to an unsigned length and passes it to fetch_store_string() and
+> write_synth_entry(), corrupting the ring buffer.
+> 
+> Skip non-positive lengths in get_field_size(), record a 0-length
+> dynamic field in trace_string() when fetching a dynamic string fails,
+> and print FAULT_STRING in print_synth_event() when a dynamic string has
+> zero length, matching trace_probe.
 
-Hi!
+Do you have a reproducer for this?
 
-> This is the start of the stable review cycle for the 6.18.68 release.
-> There are 583 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+-- Steve
 
-CIP testing did not find any problems here:
-
-https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/tree/linux-6.18.y
-
-Tested-by: Pavel Machek (CIP) <pavel@nabladev.com>
-
-Best regards,
-                                                                Pavel
-
---owO3YFnCfHhHhSQd
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaxxr1gAKCRAw5/Bqldv6
-8n/JAKCbpk1f0gSVSzeXIGS0HjrHMXXotwCfY+cHRAz9mBYzD+Wp+Y7VAb4O9Rk=
-=KAST
------END PGP SIGNATURE-----
-
---owO3YFnCfHhHhSQd--
+> 
+> Fixes: 4ed8f337dee3 ("Revert "tracing: Add "(fault)" name injection to kernel probes"")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
