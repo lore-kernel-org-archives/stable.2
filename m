@@ -1,50 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957671;
-	b=OOZkx4onApXJUAnyafk+8YJsMxe6FdMjeiWKGFNus45HyARpSEMTKO5wzISTtRKBzToZ
-	 1xnPrnd3b2gvwZimI/AQIPBplvy5g1lNL5OhQuu97iEwSVwVjPGC+Zzxsu62v9B6/PFQp
-	 f/3UVCu4ZwqsxGvKLZnYnP12WHHzWkW2H4TuHUE3wHaq2rF7+6YrF2L1lTn9jpAAkXz/D
-	 /86rX7x+y3ukMH5wXRPjiISPvj1Wet5vIhE/q1HVDI9Pn99oVbZb2kY3TlqOPftGftvH2
-	 qAX3zUAV0aUWTaqyRuyBpdeE8Xy0aJ+phIRSh75RphUSGpQNrE0JxtMXQnu1e1brSHw==
+	t=1796958046;
+	b=0JpoaTecORZ/RxL2/Mf2aeRsx3ZI82UbfvB8EscOnGJVmtVZI7gvVZvn9d+S6B/G0VzR
+	 0zC5qAJamikpVML85n15dF1o7YFEt01JuRJj+1ncMoXPocwUQrATZVrpVnL4HH/pypWr4
+	 XVY2UPm9+XxXr2mS6d9mSZQy3BITyqOUz7GDvYf/CJArokoFoCwnpkQNWhpyUAG2HJPPN
+	 2NxNQpfj2f/RlQj/dUCBht1cLI559VYOQqIZJ76tBvJsfx9vU0Rki9HThFXgDCuPquDGX
+	 kiqdMPu8FXOBcogsYnotcJN+hRg47h0La+UPO9tVjws8kApwlFq+eoxPTpbrzVqlLKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957671;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=1LhM1pBVxuNh0oeTmFFPbPGP+aZI36sxcLOJcyI68Ho=;
-	b=pKyHBpI9veB1MGdZaccTYQ9kpqra+/ft/TZOIQqUpS6Iualr4NdXgu8NDZJnqeU4Bfrk
-	 Gi0Bh5mMeriT1o2TFLnQLx1NvuKDmgNEHpytKePlNOr3g4d1cHrjHWd6GrT2qjR/nDkw0
-	 t45mXQX0WVTKW0uFhfk9mp9Q86vYbMGKkZ9H+Gej+fs9PQkOjwOcJvEBCUZ+XU38mtL6P
-	 JfbCWRRVzW7c4pDP+qH6jIDpV/3Bw6M0setKTtDL9ycWq1ffgFn4ZqdKZYGKk8OyBcu5Q
-	 GbknA5C/9KjSsTiGeCwAp9Rw/DgM72iEaoWRKmikpPYG94s9Wt8WJ2zbFrqPOznQVpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796958046;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=MxjxW5GiaBchKxEwwtfqUrJFHJX+HwdTIZIROrIrEXw=;
+	b=Z3mXlJoh1WYfmn9ufeq/cbR+Ikvz3IJen3TYNz+ZnxAsb4muJnch4MRPEoJ6gNICcajO
+	 RFnbwe0iq956YuVvo0wPweYxr+KiprjrjmbKgct5+1ltj0TOyy/EaQhjHkmh7ueDBq5XU
+	 WIpXx33CQlv3gj9gnzSQAgMPKlENMvb1e2OniX9V6s7xJMSfJxz6exCpiuNIrHPsSF+7G
+	 0RQii/3w1aREFdQFLZ6APXbvTrveq/38coFyKKJjv6+laVPgXWNxpG8gFpn4MdFq6Ry/j
+	 6qGp/JxyNu7MgUPtE2NSv7YUuyfoYfGO6QSMYaBaoL/OIbxjlJX9E0bi5oUhJ4w2pmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JjoN0ljP;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--surenb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k0XlI3HZ;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24F4A606A31A
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 02:54:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24F4A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E130B606A32E
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 03:00:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E130B606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--surenb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JjoN0ljP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=1LhM1pBVxuNh0oeTmFFPbPGP+aZI36sxcLOJcyI68Ho=;
-	b=JjoN0ljPLWEgA/fHbzysHUyqWakomtby5iz4iX00XO3fFNeKgsWj1ywYTdxlw2
-	86WFCfobou1A3rAM+a4EqL2EnXN+VvcPk/Y90+KkDPLjp8TVGTgHjTjchxBZbmi3
-	qntaiBr0I/9w77up3Y5Y2ZLgeXzLNdBYombwTfu/1TPVc=
-Received: from [IPV6:2409:8900:1a93:1297:92ec:52c5:fd1f:3323] (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3_0XOZRtrEsU_Ow--.59962S2;
-	Fri, 11 Dec 2026 10:54:08 +0800 (CST)
-Message-ID: <78d109c5-7d3b-45fd-b3df-5c1710ec2150@163.com>
-Date: Fri, 11 Dec 2026 10:54:06 +0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k0XlI3HZ
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386df943355so137025eec.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:00:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796958045; x=1797562845; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MxjxW5GiaBchKxEwwtfqUrJFHJX+HwdTIZIROrIrEXw=;
+        b=k0XlI3HZayAZj2e5qIeKgOmrkU1UbAK7/e/lZIc0qBw3+9W9lC04VFYkrtXpvuXnZ6
+         z3AqbRtBt7zZU2YmCq1ebriW+z8VX1+SrBywRJQZ2FrioZ6idz6m/lP03vMH7pQSF5ER
+         AqBUYZybqpVU6E5WiKF6v0HMzy8wq3P1SO3flloxGcMbfonEJT3oJewA1ldMnq9rSlse
+         TsfIGQGI97dVUjqc5oQ3DDioeTcOBobWf/yfCQhiv+CR1sooyUjPBsGblU3cDhxOvyJJ
+         AkbqyPUOuXq09k6w8+GBRRhhCRO/edkPZin/VYwFHzMf6DbEVvACwcto03HLKjcrceKB
+         TuUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796958045; x=1797562845;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MxjxW5GiaBchKxEwwtfqUrJFHJX+HwdTIZIROrIrEXw=;
+        b=1Ha0fM9NlsetXZkbav0cPd5g7jtY9CcAjAscHE5p9Y6bgU5B5ckdBvnHz75JdP8JVD
+         yQ2LutkwZ8JVo1jert9krCboinlpqU0VsASXvdP12cSOTym2s4BjehfE6eThMAtODJu/
+         Li64HP1tj0WBlVOWpIB7ou9tYia4YkgYYAgEqo2akl3dIkvKeqWy415zKdnwgAw7OHeP
+         SdJGT4otzr8E/vBt4di4M6KIFQL0s5hK+YfB+t64NIsU46msIbJ4nj70TA5IyiQ9I4Bc
+         VJ+iy9NcaDpTAWx6DSyorWkM1s4jCf6ri5dgbhfCaOm7GAhYw5jfXBm8r0AVHTkDfXIz
+         b/gw==
+X-Forwarded-Encrypted: i=1; AL+hErHaWxnUFCigQURCp4avyKM01JUmLfotCfvnOjIr9JaOGqZ0L8eAy7WJLNvHo2gelJ+suBpYqQU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8vV9aiNvgYqG8ra8yrGA0RNpFj+7Mib/JgmQepcytoAG3nEmTP
+	WuQhgfs1ljBGdOIED1jlfW2tYUb1b5t7mRSRbXoobg5GWO5fAM2oUHMZY5fAnn7FkCDAa2Tc2kq
+	yqYwt7w==
+X-Received: from dldyr5-n2.prod.google.com ([2002:a05:701b:4505:20b0:18c:3061:3bca])
+ (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7023:e4a:10b0:190:716:4822
+ with SMTP id a92af1059eb24-1b618e73552mr228427c88.8.1796958044698; Thu, 10
+ Dec 2026 19:00:44 -0800 (PST)
+Date: Thu, 10 Dec 2026 19:00:38 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,100 +75,52 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] ntfs: zero the old end-of-file folio before the
- file grows
-To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>
-Cc: ntfs@lists.linux.dev, stable@vger.kernel.org
-References: <20261210-ntfs-write-pagecache-extend-v2-0-3d196ecae3a0@proton.me>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261210-ntfs-write-pagecache-extend-v2-0-3d196ecae3a0@proton.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_0XOZRtrEsU_Ow--.59962S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCr1UAr17uF1xXFykJr4fZrb_yoW5AFW3pr
-	ZxtrZ0gwsrKw42qr1Sgw1jqr95Jws5Xa13Ga42qr1xZrn8Xw18XFsYq340qFyrJrWxtr4U
-	Ja10v3s3ua4UA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U24iUUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6RAv+WsbZdDVIQAA3e
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211030041.2301648-1-surenb@google.com>
+Subject: [PATCH v3 0/3] alloc_tag: fixes for module tag area handling and the
+ show_mem() report
+From: Suren Baghdasaryan <surenb@google.com>
+To: akpm@linux-foundation.org
+Cc: david@kernel.org, hao.ge@linux.dev, liam@infradead.org, vbabka@kernel.org, 
+	hannes@cmpxchg.org, brendan.jackman@linux.dev, ziy@nvidia.com, 
+	bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org, 
+	pasha.tatashin@soleen.com, pyyjason@gmail.com, usamaarif642@gmail.com, 
+	surenb@google.com, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+
+This series fixes three issues in memory allocation profiling which were
+reported by Sashiko.
+
+Patches 1 and 2 fix the error handling while operating on the maple tree
+which tracks the areas reserved for module allocation tags. Patch 3 fixes
+the locking used by the "Memory allocations" report in __show_mem(), which
+can be called from any context, including hardirq or NMI as well as on
+PREEMPT_RT. It also moves top allocation reporting code from __show_mem()
+into separate alloc_tag_show_top_users() function.
+
+The series is based on mm-unstable.
+
+Changes since v2 [1]:
+- Added Reviewed-by, Hao Ge
+- Refactrored top allocation reporting in __show_mem() into
+  alloc_tag_show_top_users() that holds alloc_tag_cttype->mod_lock
+
+[1] https://lore.kernel.org/all/20261209020219.509452-1-surenb@google.com/
+
+Suren Baghdasaryan (3):
+  alloc_tag: preserve the error when reserving a module tag area fails
+  alloc_tag: do not leak module tag areas when removing them fails
+  mm/show_mem: avoid unsafe locking when reporting allocation profiling
+
+ include/linux/alloc_tag.h |   8 +--
+ mm/alloc_tag.c            | 115 +++++++++++++++++++++++++++++++++-----
+ mm/show_mem.c             |  35 +-----------
+ 3 files changed, 105 insertions(+), 53 deletions(-)
 
 
-
-在 2026/12/11 04:23, Ernest Borowski via B4 Relay 写道:
-> A store through a shared mapping into the folio that holds the end
-> of file can be lost, or bytes stored past the end of file can become
-> file data, when the file grows. Writes, truncate, fallocate and
-> the stream write ioctl raise i_size before they write-protect and zero
-> that folio, or never write-protect it. Patch 1 fixes writes, and
-> patch 2 fixes truncate, fallocate and the stream write ioctl. Under
-> the invalidate lock, both write-protect the old end-of-file folio and
-> zero it up to the new size or the end of the folio before the size goes
-> up. They keep the lock until the size update and any zeroing that
-> follows it are done, so a later store waits in ->page_mkwrite() until
-> then.
-> 
-> The reproducers are in https://github.com/xerrni/linux-ntfs:
-> tests/eof_folio_race.sh, tests/mmap_eof_extend.sh and
-> tests/mmap_store_after_extend.py. On ntfs-next they fail 48 of 101,
-> 8 of 265 and 6 of 95 checks. With this series all pass.
-> 
-> Changes in v2:
-> - Write-protect and zero the old end-of-file folio before the size goes
->    up instead of unmapping it after the size change. v1 still lost
->    a store made through a writable PTE between the two size updates
->    of a write.
-> - Hold the invalidate lock across both size updates of a write.
-> - New patch 2 for truncate, fallocate and the stream write ioctl, which
->    had the same window. It removes ntfs_pagecache_extend().
-> - Patch 1 now has Fixes: b041ca562526, the commit that started raising
->    the size before the copy.
-> - Write-protecting avoids the read faults that the unmap of v1 caused
->    in other mappings. A 100-byte append to a file that is mapped and read
->    on another CPU takes about 800 ns, against about 650 ns without
->    the series and about 3800 ns with v1 (medians of 10 runs
->    on a non-debug kernel).
-> - Link to v1: https://patch.msgid.link/20261209-ntfs-write-pagecache-extend-v1-1-d637b8a31106@proton.me
-> 
-> ---
-> Ernest Borowski (2):
->        ntfs: zero the old end-of-file folio before a write extends the file
->        ntfs: zero the old EOF folio in truncate, fallocate and stream writes
-> 
->   fs/ntfs/file.c         | 74 ++++++++++++++++++++++++++++++++++++--------------
->   fs/ntfs/inode.c        |  5 ++--
->   fs/ntfs/inode.h        |  2 ++
->   fs/ntfs/named_stream.c |  3 ++
->   fs/ntfs/stream.h       |  1 +
->   5 files changed, 61 insertions(+), 24 deletions(-)
-> ---
-> base-commit: 4c99144c5e44ef57c3f620b0e0451f6e61780800
-> change-id: 20261208-ntfs-write-pagecache-extend-7286909671ff
-> 
-> Best regards,
-> --
-> Ernest Borowski <ernest.borowski.git@proton.me>
-
-Hi Ernest,
-    Looks good to me, for both patches. 
-  
-  
-  
-
-    Ran your eof_folio_race and the two mmap tests in a QEMU guest with
-lockdep on, on ntfs-next and with this series.
-    On ntfs-next the race loses the store in almost every writable PTE
-round and 10 other checks fail;
-    with the series all pass and the kernel log is clean. 
-  
-
-  
-  
-
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn> 
-  
-
-Tested-by: Baolin Liu <liubaolin@kylinos.cn>
+base-commit: 65d3f40242fb4fe895681d992c413336cf2ff910
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
