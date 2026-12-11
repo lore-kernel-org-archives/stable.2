@@ -1,95 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796972037;
-	b=tdbeTobJckZoQmQZrqzE8Xoeu9IA7Y+MyWZ6ETMoLKQ32WJ4nUM+W+dtE5Z7k5GiCIm0
-	 qzEts6+VixlTr1Hfbjp8dvFdU679cafIaS4YT8MunhUD/tHIX40WOSPMy9kxsQ+GZ/O6n
-	 GcQd4F3VV4fZq0kGpg7CVRDf56Q3oqYfQyKHhMj08VoN2NyjjNgDr8RPwBT4cDH7dsT9i
-	 KgfKyKBksoYgHbiaCsZQvyMqs/vKCXcfU/+oba//XpIPTYBrV2hfyQaDgC+FU6UiY6DqP
-	 QM7IseJOC/boEXteK5NoNs3VshBMCy7xS3qM0zPc3JLel+ghlji43r0pxk6ktPzu/Ww==
+	t=1796972218;
+	b=E1X6hknBk/0qxFmZAZ60UfIK19Xdf9cmA+MSw3X114DBWoftZOGAjLJ7L8hQJJQm11l5
+	 rHVsKtqbW6RKRpktp35cqWrNVjJNSd63dZstpq42FiQzGRpSR0Xff1rAOx43+f7iE6k/K
+	 qunSgsb6qm0ATJRYNr7Sz4/sSC3pz7woLPSnvwrCswcCa3Xf3gbUYaUEbv/w5YDbvS4HJ
+	 f8Bj6+J5OMQuDFm99PRG9PfAsTJYQA3qXxsU6UukFxCzI/k0e/CdMJ7HKggFGb8c5g7b2
+	 As6V2TroWUF2elZCEcjx8WJpmfGnFxTTHbRtoTE9MPV3k8eJFSp+iPqd8VZ2UtKsBIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972037;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=IeGCvk+Gw372x4zx7/9+VpCr/79h3zcCZsVDGR1D0Qw=;
-	b=NGAbD5irmusfVel2IyJdQnYtGE51fUGXwMI6VMi6J+862s3Pwge9mDpdR60tEW2/nPV2
-	 XF9JssZW6r3w04QrnQ8/QEUCN6eVmYqqUoWTwmnZ16dJg/6AT9sHU+cz8CbIXpBsj/WsE
-	 vFTTxliKF9VhdZbrASYwAl9KSIHNucg4QCr/2DCvJFnsISQD6vwLUZuOmWQA4TGFqOSM7
-	 gE/Azj9kqW5zzN4ivkyssO6Lx+6cWupf3AsIpH1orHcUgPSKVM5B/pKaJKdNA80dpf9xy
-	 IcXLTQjnPPD8aBOzmupSkbv2CMSVKU6EQHnE/kiDHhQwBx/tfl/ykTGXEuteJb61I2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972218;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5NBtCydEy2hSxBJ/sq9zA+ADoLG4GQcu/6+Ly5iUZFw=;
+	b=2/GvDkL3Y/RFWSABExCXMh5Wo7cyv9I8N+zbvM7oK1S6bQ2iOMY7kTIUWbz7FmmWrjKd
+	 1lyk0UZWekEiD5X8yNwdEccnECXJFlCjiop+5n0BT3cehnpuwA+XrgftNYe5fYk7FmilB
+	 m7px5DbpxGCWcNBx9/SnrmYO77sQnODQnZh+m+5RM7zFxL69wBHFlM3D53jtVTuswhgGu
+	 zXMvgMzeYS+DPAiCFUTjSH/RcmIvnixe2LPq6oxGKZDenN3Qy2XB/nOK9Mlh+hUI8/L/0
+	 nu/1yLHfLp224M8k00NphgRtdVt5G6ch/U8oJlkeB6l8f9yM2MxE5q0AKIjwYxexdFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j6dIhtM9;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=softbase.tech;
+	spf=pass smtp.mailfrom=softbase.tech;
+	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=2RidGKe7;
+	arc=none smtp.remote-ip=79.135.106.112
+Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B793B606A31A
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 06:53:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B793B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF503606A31D;
+	Fri, 11 Dec 2026 06:56:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF503606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=softbase.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=softbase.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j6dIhtM9
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f037bc348dso4517495ad.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 22:53:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796972036; x=1797576836; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IeGCvk+Gw372x4zx7/9+VpCr/79h3zcCZsVDGR1D0Qw=;
-        b=j6dIhtM9slYN/uGWDrXE6iL8IZ6G8Wai2T5/6wdhxK3gTdkNlMpxn05rU3p1jM4lz6
-         cYZT3byCEkYMZNkim4fyGoINg9TLNeWPdTC+uo6pRLak+Z7dPO3oub7y5Fl9nKp+xdlL
-         CR38P7No+0ytHHIzOFyXJtyxPxxdDsgkQW8S258Egs+1u3YcfqABRwx/ka4mrH0eFRrh
-         aVsWSc/LHeO8psQAj5H+VQmcwttwIjmfXP997IOVxNZD3RnevDJU59K9HRUcaTKj7xXY
-         YAwKZtQimC4uX8+xYxdb9LQa4qyTCUiBx+AmO3YMFx/xqY1R25rkTAqQbkKI0gnOqge2
-         ZAfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796972036; x=1797576836;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IeGCvk+Gw372x4zx7/9+VpCr/79h3zcCZsVDGR1D0Qw=;
-        b=crpq0/vklrKLymnGKC1Ar9HbESB39uPjdIcw9stqhAZ+lb3yIceTdmUvx1xypv12IA
-         qxQ8apOBTEyrQ/A5BdWgrGB8sbwVCsBEuXL0gXQH0cs8RRS8a3e4vRv1x3mkWt6eNndN
-         M2pcasJSAP8ModR+K6Fh6JX1GNhmry58jpBdMbOKhSsO4pLKcduymj84uaWERF1jmH9A
-         NymHfCWRTEcmj22zHOJE+0Dat7ftbCwEzZD/mha2HmQ3IIJlWvg+xFSWtWeYki47hae1
-         Jq7droHUviV5Gml/9AoJOaw9B0xD3ifbFaQkFB+dinwV1JZMwTzkf54PTtmghDFmarN/
-         3gHA==
-X-Forwarded-Encrypted: i=1; AL+hErGPuWB8GrX1Y76ntoFhKYQDM4DbwwK59bbd1WjBTvEs3amHvO+0kZyXv/k2gzAfKN38/BimM/E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7ldPSvFSWduT+Z1bQLeUREkYmPIPHuHEki36I7hcyVYmudb+P
-	mwZ39bw/OmhZyjzfZe5N+1MqS+tVwMDOzrNyHpxpjSD5forURbEVXoGX
-X-Gm-Gg: AZFdTZf2iHn7J9HcQFai12GD2e4OJURDgXdhUFR0dnVi6cD2dFcIGbjBOZK+FjyEmDw
-	ijupdD7G0PvidshVq/Fz7vpAJbRJi9Vz7Xw/vjhUUc0K9sPmtRAKhsLNRott9CBGI+IwW7TVnQZ
-	bnIgpIfY9jw5cv71D4wkSxNOLSv/Eumv/ZbSSjKjCRlC/0PS3hCllAcllQIb4KbZz73usb0berc
-	fZHC4qZoR3ew7tdFbzPwsK/t7YsOPlzog35nxvXWkrN96HW+Gy49+W9SGLAreAKoe7IKXGk/WgW
-	sGu5max/6BrcaL1RqqOkzCPMwlwjBuiDaNRH1h7yYoPC47QoaagZdr4aE/bONRbFAYib8aPK4kE
-	Y7WmR1LuoGT+ssn8vplThDFIuVBPX50vcNIYku9S5TI+ZIHFkIpzTENAgNdGYe2J8DJC14a+Rwo
-	m8Q1GgkdDOOBjuNjW0IFeYetEV5Kyl1yNLkToKg8ZPYFUgTKGghTWTUBRRdSoTlI+cxKKrhy85j
-	1ogQiS0+zIJKgopTRx8+IFLYqp8gY8w1xWg6XVl9gCF1mvS5mhIJNm+vZQTfVbfX2zqzG1/HbEt
-	S4AVCD66jlMljedlebX4r9QVBRtMJ0JRNBDXXCdACW8X
-X-Received: by 2002:a17:902:ea12:b0:2f4:659:860d with SMTP id d9443c01a7336-2f47b9fb2cdmr19866305ad.22.1796972035914;
-        Thu, 10 Dec 2026 22:53:55 -0800 (PST)
-Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a94fcsm9398185ad.55.2026.12.10.22.53.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 22:53:55 -0800 (PST)
-Date: Fri, 11 Dec 2026 14:53:49 +0800
-From: Vernon Yang <vernon2gm@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: david@kernel.org, muchun.song@linux.dev, osalvador@suse.de, 
-	manfred@colorfullife.com, dave@stgolabs.net, nao.horiguchi@gmail.com, hannes@cmpxchg.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Vernon Yang <yanglincheng@kylinos.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH v2] ipc/shm: fix SHM_HUGETLB size overflow in newseg()
-Message-ID: <5c16f4dc-025a-4f09-a978-9a4e7f671d70@gmail.com>
-References: <20261210150743.613959-1-vernon2gm@gmail.com>
- <20261210095702.786fee8469b00edb451c45e6@linux-foundation.org>
+	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=2RidGKe7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=softbase.tech;
+	s=protonmail; t=1796972215; x=1797231415;
+	bh=5NBtCydEy2hSxBJ/sq9zA+ADoLG4GQcu/6+Ly5iUZFw=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=2RidGKe7nCxqrpAHOGtvnK1kYh4/7xCI2Mn2jDtDZ07wC1r9PZSNKkULjobb0pmxY
+	 7EV28da3dRjFwPNXjcGJRU+ZpsChwGYOquK8LvWnEhaYgTZgyh0aMzW3UKbUcy3iqF
+	 r2/91UBOROPcC4BoZ1dfYnUUdgl658OGpJ4urG1PzuqfLYFn4xGoY6aYy2H5Mmzjtp
+	 CR2c61pkttVUN4UeuD1M6YnEE38cfohqrFCd+vq+M3k3T/KyRX0aDzKmzr5jyFYsiv
+	 n2SMMTQbrOSPqkMalAfyuMJik6iNp9jUzo3pci4PVww/Hlay4GwudUtPkmuFh9+7Yh
+	 //nGdo1IffLrQ==
+X-Pm-Submission-Id: 4jm0jv4Jk7z1DDrM
+From: "Beat M. Liechti" <beat@softbase.tech>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Federico Amedeo Izzo <federico@izzo.pro>,
+	Zhongyuan Zhang <zhongyuan026@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	"Beat M. Liechti" <beat@softbase.tech>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 1/2] drm/msm/dpu: don't reassign resources on color management changes
+Date: Fri, 11 Dec 2026 07:56:31 +0100
+Message-ID: <20261211065643.14520-2-beat@softbase.tech>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211065643.14520-1-beat@softbase.tech>
+References: <20261211065643.14520-1-beat@softbase.tech>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,44 +77,110 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210095702.786fee8469b00edb451c45e6@linux-foundation.org>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 09:57:02AM -0800, Andrew Morton wrote:
-> On Thu, 10 Dec 2026 23:07:43 +0800 Vernon Yang <vernon2gm@gmail.com> wrote:
->
-> > From: Vernon Yang <yanglincheng@kylinos.cn>
-> >
-> > Two missing size overflow checks on the SHM_HUGETLB path in newseg()
-> > allow shmget() to create invalid shared memory segments:
-> >
-> > 1. hugesize = ALIGN(size, huge_page_size(hs)) can wrap to 0 when
-> >    huge_page_size(hs) > 16 MiB (e.g. 1 GiB) and size is near SHMMAX.
-> >    This creates an unattachable segment backed by a 0-byte inode with
-> >    no reserved hugepages while charging ns->shm_tot.
-> >
-> > 2. hugesize is passed to hugetlb_file_setup() and assigned to signed
-> >    loff_t inode->i_size without checking MAX_LFS_FILESIZE. With
-> >    SHM_NORESERVE and hugesize > LLONG_MAX, hugetlb_reserve_pages()
-> >    succeeds and leaves an inode with a negative i_size.
-> >
-> > So check for ALIGN() wraparound and (u64)hugesize > MAX_LFS_FILESIZE in
-> > newseg(), returning -EINVAL for both.
->
-> lgtm, thanks.  afaict these segments simply can't be attached because
-> do_mmap() rejects both sizes and creating one needs CAP_IPC_LOCK or
-> vm.hugetlb_shm_group.  If that's the worst effect then I don't think
-> this needs -stable.  If there's some worse impact, please tell us and
-> we'll add that info to the changelog.
+Since commit 39a750ff5fc9 ("drm/msm/dpu: Add DSPP GC driver to provide
+GAMMA_LUT DRM property"), dpu_crtc_atomic_check() releases and reserves
+the hardware blocks of a CRTC whenever color_mgmt_changed is set, not
+only on a modeset. A commit that merely replaces the GAMMA_LUT or CTM
+blob of an active CRTC can therefore move that CRTC to a different
+CTL/LM pair without disabling and re-enabling the pipeline, and the
+hardware keeps scanning out through blocks the driver no longer
+considers in use.
 
-Hi Andrew, Muchun,
+This is easy to hit with GNOME/mutter on a laptop driving an external
+display: closing the lid disables the eDP CRTC, and in the same atomic
+commit mutter sets new color blobs on the still active HDMI CRTC. With
+drm.debug enabled, dpu_rm_reserve() moves the HDMI CRTC from CTL_1 to
+the just released CTL_0 while its encoder is neither disabled nor
+re-enabled. A few seconds later the display SMMU reports context faults
+at the refresh rate and the external screen fills with garbage. Opening
+the lid again leads to a stream of "vblank timeout" and "frame done
+timeout" errors and the machine has to be power cycled.
 
-Thank you for the explanation. I am resending V3[1] to remove cc
--stable, and adding a comment to make the code easier to understand.
+Color management affects the topology in only one way: DSPP blocks are
+requested when either CTM or GAMMA_LUT is set. Stop reallocating
+resources on a bare color_mgmt_changed, and instead require a full
+modeset in dpu_crtc_check_mode_changed() when CTM or GAMMA_LUT gets set
+on a CRTC that had neither, as only then DSPPs have to be reserved.
+Clearing them needs no modeset: the CRTC keeps its DSPPs until the next
+modeset, which is harmless.
 
-[1] https://lore.kernel.org/linux-mm/20261211064748.759170-1-vernon2gm@gmail.com/
+Don't set allow_modeset here: if userspace did not allow a modeset, the
+atomic core rejects the commit instead of the CRTC being silently moved
+to other blocks.
 
---
-Cheers,
-Vernon
+Fixes: 39a750ff5fc9 ("drm/msm/dpu: Add DSPP GC driver to provide GAMMA_LUT DRM property")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Beat M. Liechti <beat@softbase.tech>
+---
+
+Notes:
+    Changes in v3:
+    - Require a modeset only when CTM or GAMMA_LUT gets enabled, not when
+      it gets disabled (Dmitry)
+    - Drop the verbose code comments (Dmitry)
+    - Link to v2: https://lore.kernel.org/r/20261101122943.8155-2-beat@softbase.tech
+    
+    Changes in v2:
+    - Don't set allow_modeset on behalf of userspace; only set mode_changed
+      and let drm_atomic_check_only() reject commits that did not allow a
+      modeset (Dmitry)
+    - New patch 2/2 removes the CTM-only allow_modeset hack from
+      msm_atomic_check(), which is redundant with this check (Sashiko review)
+    - Link to v1: https://lore.kernel.org/r/20261101095754.33840-1-beat@softbase.tech
+    
+    Testing: ThinkPad T14s Gen 6 (X1E78100), GNOME 50 / mutter on Wayland,
+    LG 4K60 monitor on the HDMI port (DP to HDMI bridge), logind set to not
+    suspend on lid close while on external power. Without this patch every
+    lid close reproduces the corruption and hang described above. With v2,
+    closing and opening the lid, toggling Night Light and changing the
+    color profile produced no SMMU faults, vblank timeouts or frame done
+    timeouts, and with drm.debug=0x16 no commit was rejected for requiring
+    a modeset.
+    
+    v3 was retested on the same machine (7.0.0-48 Ubuntu kernel with both
+    patches): lid close/open, Night Light toggled with the lid open and
+    closed, and switching the color profiles of both outputs. No SMMU
+    faults or timeouts, no visual problems, and with drm.debug=0x16 no
+    commit was rejected for requiring a modeset. On msm-next the series
+    has been compile tested (W=1, no new warnings).
+    
+    The root cause analysis of the drm.debug trace, the fix and the
+    changelog were developed with an AI coding assistant (Claude by
+    Anthropic). I reviewed the change and tested it on the hardware above.
+
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+index 42d0a529b..db82c65b4 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+@@ -1516,6 +1516,12 @@ int dpu_crtc_check_mode_changed(struct drm_crtc_state *old_crtc_state,
+ 	    (!clone_mode_requested && clone_mode_enabled))
+ 		new_crtc_state->mode_changed = true;
+ 
++	/* CTM and GAMMA_LUT need DSPPs, which are only reserved on modeset */
++	if (new_crtc_state->enable &&
++	    !old_crtc_state->ctm && !old_crtc_state->gamma_lut &&
++	    (new_crtc_state->ctm || new_crtc_state->gamma_lut))
++		new_crtc_state->mode_changed = true;
++
+ 	return 0;
+ }
+ 
+@@ -1535,8 +1541,7 @@ static int dpu_crtc_atomic_check(struct drm_crtc *crtc,
+ 	bool needs_dirtyfb = dpu_crtc_needs_dirtyfb(crtc_state);
+ 
+ 	/* don't reallocate resources if only ACTIVE has beeen changed */
+-	if (crtc_state->mode_changed || crtc_state->connectors_changed ||
+-	    crtc_state->color_mgmt_changed) {
++	if (crtc_state->mode_changed || crtc_state->connectors_changed) {
+ 		rc = dpu_crtc_assign_resources(crtc, crtc_state);
+ 		if (rc < 0)
+ 			return rc;
+-- 
+2.53.0
+
