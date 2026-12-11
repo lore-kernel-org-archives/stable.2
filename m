@@ -1,79 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796978407;
-	b=IRZqeorEAQb/LnlgtcD93ux6LTpLaJlyj3sFtDJLvHoWoyPE21ljTU8uRr9zdv1llpQ4
-	 TuNitEKvD9PMjgDVTi9o55LfsS6vEFHhTORGZmTEErJFAIzE75eyJEN8ESR23btWRmufF
-	 gF2lQBV6VI6fcPI54cqX3j1wvPF3nW7H3TKDsx5t2UHZ/bnqwOZLVIsGcVQYJH6UN3k+3
-	 /N7KkgeUkJjJ6kkK7hwxpZvz80XRz/olgNLGCUDj9Yvs6g1JOQ1qEpNEsC18CIqXCHLsR
-	 vit8Ms8zEWxzsXpUA4+VL5UPFFrF5PbVe2Ue7aN2eO57B8MD/bk6nrFEy8mk9iX1BMQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978407;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=LO1QN0jQYEDXIBxjfzez89VoqKAua4cPYleS+XxMkDs=;
-	b=tcD1ZOg306r+NEA5gUD8L2ZvenEyzzmxZYtlGUaFSYXtyi9szDOs0Y20CW2RKifxxEZv
-	 KFacj+IOQiMFxYmAABf4VpbB/tLr5MDyFTxxHEBDg0n1aFgvR+arcgEn8lerLFsRIEX1U
-	 lfOdA8q3VmzvUn4aS0sMc54a0jKl7H1adweAFIzEPH82+EZM3Lsm3D8KQPTSg9FBKjtss
-	 5ghDVeefofCuYsj/baSogIvKslXH4gYzBhWr+APgWAGjThqeoa4LrGQnS6SrBfhC9uA0G
-	 xc1pQ6yzeBH1HV3GPxq41ZmZ59ijlCwHkDbwunOtmbW2muiuf/vKfxbeBpSlpt2qy6w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMDBH6Nq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0198606A33A;
-	Fri, 11 Dec 2026 08:40:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMDBH6Nq
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796978406;
-	b=UvOswI1/vUHBOe1SbKBtJtRu9IBme1CvI7En+aYr23Cg3r046QQ1mE3XiF18mS5ahTd1
-	 QtuJTA3pR4LnC6LAi4Xi4cZuwPIEurmnlNOqVsDRy1/ZN1x8w2lswr/5/aaD8da9kRGw7
-	 A0n6WWyfXpPz2KVSA9qsKZx2V8LwjJ7naNX4lShr7+adtEd4xnM5W1IWrtoLJoHwQPrP9
-	 93zp6zV46W5fXUCtZom0gW4ifFutePUOabFwXDsnjHRrrfDFRo5cU+ljOIOvGP7A3NcBa
-	 K+hHhIyfEjCcC10SwVyIWsz1abvSOcD8tmVCsXOieVf71Mfu2bMotAwMaz+TXnHNy3A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796978406;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=LO1QN0jQYEDXIBxjfzez89VoqKAua4cPYleS+XxMkDs=;
-	b=g/sA1xQLtk9nqUi4Ug+c2MDq0oAdZemT8fTrIfioZoE9EzGbDDGG1zOzLpTCSHZKmBYE
-	 6IrhU6/GzBgVZ9I3ZcpibqhhlxM4p6prxCowaXSh7NrLMlyFzJE/3QCxZq+kb3LQz8Gp3
-	 nRys3F7eycPVfoVEDFmaDBE7B9uhonqMTw3oI2cc7kq+b8/37Wrc3k1na1uOSoJcgL6rE
-	 cC3YOQaqNlKAN0BxSikzyZX7pH6GUJsdQwSyGyiqnOq+cYK9TI18R1YadDg9GfKEiOrFj
-	 m0e4tRwujO8QV9lJE1R6HkFsH2MXm/dxPPtSPCnnYddknvDveCFhn8VWx4/p0NKnZng==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796978463;
+	b=phTUXKV9+WhZaGY8qLifFddf3kOP46H3HNREMXS2dSTHSsR+O/z0qpAkO7tSRS2Ry+q0
+	 y3PbpzLtVSq4jErGkhhNGkBfxRW0fR9+Tf/IqJAR66zH3LJBo6BvLRM4QPHEgPj/YuozU
+	 i/Wq2AKVGy9FskiwJpyCuTnv2JqJU/AXosa/9YIxm6TynxMBP1NeQzXPhHdYs911aoywv
+	 Fp12lMQyJN1Wzn6qnts860g8Is9ar3+5rn9aSP3aA1g/T2iRv4hpLPqlDLjH1VcaadyKr
+	 zUKPedO/jueoVtZMncF8gGFeLjC1Q+P8ETgaY/9WA3jJc0o6LK/XUbzNWdNheQbGOUg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978463;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=A0Av/P+jJjgpKNv8nDoiISI53xPlt0Kte0Sny5O/XrM=;
+	b=k7KMKcOD1TiGDjppzu+BI9cfD+k/hYTeozCrG6p6k3cGeY+Tnbf1qW/WckeFrIE7CTIm
+	 iIXyI2x33WUVzNiyclVITxYgxKVLYtn4pL8FyGTE3cnYnoE8mMWM86nJYGT9dk6MoQDW6
+	 2HuXhKhm/HexR/hnZlbowJ1X+Sxwwf7nP7FZfvhxE70xvlUCa8l/J+gqZx7pdamuGCp5v
+	 neNGr8NVgd4DLQirbVdbYMLYVgQ4y366mdtl8WXy3RYrfa6qPePQVlfLt4YCZCSsqDRBC
+	 fvEYfq1/AVdD69KOa3p3oTj22J3gSdgjUnhDIHRl98OG+ELxAi8kRJNJjv/x3jeGBOg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=FqYAvSdf;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0367A1F00A06;
-	Fri, 11 Dec 2026 08:40:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796978406;
-	bh=LO1QN0jQYEDXIBxjfzez89VoqKAua4cPYleS+XxMkDs=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=lMDBH6NqHmk8T37ZCkO0H9lC3CF3ClnHt/D9QfNAklwDJCGaCo3y6nfIjt+6r5Loi
-	 K3vnG3Dt69lq7c1P4J/FtvEfpyTy0jLhORE/OUJ9g1vavuIgSk85L0eKNvOwxN9Ch7
-	 ClYhpG53jVZVPVOc3BH8Lp0vvFAju/rvYqf8L6H6wwH3HjAUix1rkK7BwcDXM8m+k6
-	 Ehrm0QEGbYLChv1ih8YMvvdxygNwqyR8M5Mo1G+FjU/nTC4vCcD8gIeUcjr6/GeE+j
-	 wjcSxlriFgsz94GIYUiojTKoRHKmGAxkdzPETTQn9Gn40cQM8gjwRJVIT6R0+yf2Qa
-	 D3mFc2YrPPxlw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4F7E85270A;
-	Fri, 11 Dec 2026 08:40:05 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Subject: [PATCH 0/4] ceph: fixes for session teardown and request resend
-Date: Fri, 11 Dec 2026 09:39:52 +0100
-Message-Id: <20261211-ceph-session-reset-fixes-v1-0-63caba1e7917@clyso.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63187606A6B6;
+	Fri, 11 Dec 2026 08:40:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63187606A6B6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=FqYAvSdf
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70948888c;
+	Fri, 11 Dec 2026 16:40:48 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	linux-mtd@lists.infradead.org
+Cc: Vignesh Raghavendra <vigneshr@ti.com>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] mtd: rawnand: omap_elm: initialize completion before requesting IRQ
+Date: Fri, 11 Dec 2026 16:40:42 +0800
+Message-ID: <20261211084043.434604-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,89 +56,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQqDMBBFryKzdqAJ1VKvIi7S5EenC5WMloJ4d
- 6MuH++/v5EiCZSaYqOEn6hMYwZTFuQHN/ZgCZnJPmxtrDHsMQ+s0HPICYqFo/yh/HKxeiJULr4
- D5XxOuESu2+5mXT9f+OX8o30/AEqsZsp8AAAA
-X-Change-ID: 20261211-ceph-session-reset-fixes-7af54ed5af9d
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796978402; l=2756;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=NPovz64UFnj4bzoLTg+ksJAPEaTLNmrDTTKm1ci4JB0=;
- b=g+ie1IfiZd6znuqxnWrtApsIYUZjbaBBHBcaqw9A83v6gQs5gGXfHCaOj4o3Wu2A4NEe+iSbc
- RotxwzsNudmAjmf/BAbA4N/FGLYAr6dcfLJvQGId0VTYfvlUOkNncZD
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2644318c703a1kunmf96e0583cd2a3
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTRofVksdGEhKGR8YHx1OGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=FqYAvSdf3tp+LZn/TP3+s+ueDWEjMNMqQkEzjGaA2rtavrBQToG/5nt5EVv/OdbKt2SOy9972FfDbt0AEk7Ol/tpjrKDZmU9OC1PT1zecwVIGp5OLScXdaXdZIue4OFk5tAM0s1lF5z+j9pRmqRUzBk7LJP0pitHNlLbeF2bKCk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=A0Av/P+jJjgpKNv8nDoiISI53xPlt0Kte0Sny5O/XrM=;
+	h=date:mime-version:subject:message-id:from;
 
-These fix problems found by stress testing the kernel client against
-two active MDSs, with MDS failovers, dir pin flips, manual session
-resets and fsstress.
+elm_probe() calls devm_request_irq() before initializing
+info->elm_completion.  The interrupt is unmasked when
+devm_request_irq() returns, and probe() then enables runtime PM for
+the ELM block, so an interrupt status bit already latched in
+ELM_IRQSTATUS (for example by a bootloader) can run elm_isr() while
+info->elm_completion is still all zero.  elm_isr() then calls
+complete() on the zero-initialized completion and swake_up_locked()
+walks an uninitialized wait list:
 
-Patch 1 keeps cap messages and replies from adding a cap to, or
-queueing a cap release on, a session that another thread tore down
-while they waited for its s_mutex.  The cap was leaked, or, when the
-session was freed first, used after free.
+    BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+    Read of size 8 at addr fffffffffffffff8 by task repro/86
+    Call Trace:
+     <IRQ>
+     complete+0x5f/0xe0
+     elm_isr+0x5d/0x70 [omap_elm]
+     __handle_irq_event_percpu+0x115/0x430
+     handle_irq_event+0x59/0xc0
+     handle_simple_irq+0xdf/0x100
 
-Patch 2 encodes num_retry from a count of attempts that is never
-reset, so that the MDS answers a resent request from its completed
-requests instead of running it a second time.
+Initialize the completion before the handler can be invoked.
 
-Patch 3 keeps a reply or forward that comes on a new session before
-its open, and handles it once the session is open, instead of
-decoding it without the session features and failing the request with
--EIO.
-
-Patch 4 resends a request to the MDS it was sent to after a session
-reset, so that it does not end up running on two ranks at once and
-never complete.
-
-The series is tested on top of "ceph: remove a closed session's caps
-before unregistering it" [1]; without that patch the same stress run
-hits the BUG_ON() it fixes within minutes.  Testing was done on a
-KASAN + lockdep kernel with 8 minute runs (two mounts, two active MDSs
-and a standby, MDS failovers, dir pin flips, manual session resets,
-flock interrupts and fsstress), and for patch 1 also with bursts of
-manual resets, max_mds 2 -> 1 -> 2 shrinks and a delay injected before
-s_mutex is taken.  Without patch 1 that run shows caps added to and
-cap releases queued on unregistered sessions and a KASAN
-slab-use-after-free in __ceph_remove_cap(); with it, none, and no
-ceph_cap left at rmmod.
-
-Not addressed here: a manual reset can tear down a session whose MDS
-is in up:replay or up:resolve, or gets there while the reset drains;
-the MDS then gets no reconnect from the client and evicts it.  This
-was seen twice in these runs.
-
-[1] https://lore.kernel.org/ceph-devel/20261210-b4-ceph-capfix-session-close-v1-1-d7b52853cf3e@clyso.com/
-
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+Fixes: bf22433575ef30a4807f0620498017df0f27df67 ("mtd: devices: elm: Add support for ELM error correction")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Xiubo Li (4):
-      ceph: don't add caps to a session that has been torn down
-      ceph: send a resent request as a retry
-      ceph: handle replies that come before the session open after it
-      ceph: resend a request to the MDS it was sent to after a session reset
+ drivers/mtd/nand/raw/omap_elm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- fs/ceph/caps.c       |  14 +++
- fs/ceph/inode.c      |  14 +++
- fs/ceph/mds_client.c | 244 +++++++++++++++++++++++++++++++++++++++++++++++----
- fs/ceph/mds_client.h |   9 ++
- 4 files changed, 266 insertions(+), 15 deletions(-)
----
-base-commit: 27102e1331bc102fb241ecd79091024b605a566d
-change-id: 20261211-ceph-session-reset-fixes-7af54ed5af9d
+Tested on a QEMU x86_64 guest running a v7.3-based debug kernel
+(KASAN and lockdep enabled) with the unmodified omap_elm driver: a
+stub module provides a platform device whose ELM_IRQSTATUS reads back
+the page-valid bit and injects one interrupt right after
+devm_request_irq() returns, with probe held by a kprobe on
+request_threaded_irq().  Without this change the guest reports
+"BUG: KASAN: out-of-bounds in complete" with elm_isr() in the trace
+(3/3 runs); with it the same input runs without any report.
+omap_elm.ko builds without new warnings with W=1 on x86_64 with
+CONFIG_MTD_NAND_OMAP_BCH=y (gcc 11.4), and checkpatch.pl --strict is
+clean.
 
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
-
-
+diff --git a/drivers/mtd/nand/raw/omap_elm.c b/drivers/mtd/nand/raw/omap_elm.c
+index 6736dac26b2d..b1925c2c1124 100644
+--- a/drivers/mtd/nand/raw/omap_elm.c
++++ b/drivers/mtd/nand/raw/omap_elm.c
+@@ -399,6 +399,7 @@ static int elm_probe(struct platform_device *pdev)
+ 	if (IS_ERR(info->elm_base))
+ 		return PTR_ERR(info->elm_base);
+ 
++	init_completion(&info->elm_completion);
+ 	ret = devm_request_irq(&pdev->dev, irq, elm_isr, 0,
+ 			       pdev->name, info);
+ 	if (ret) {
+@@ -415,7 +416,6 @@ static int elm_probe(struct platform_device *pdev)
+ 		return ret;
+ 	}
+ 
+-	init_completion(&info->elm_completion);
+ 	INIT_LIST_HEAD(&info->list);
+ 	list_add(&info->list, &elm_devices);
+ 	platform_set_drvdata(pdev, info);
+-- 
+2.43.0
