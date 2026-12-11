@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796992013;
-	b=lKoaPdSgMNBfvFx3DKanRtm6LFSZYtE1IaXWcYcSSDo1tY3T5ElKDdhgI/flLZJYa8Z5
-	 El6Ji2A32fFJDGwIyWmFl6PXrfbanfTJsiS4AmROdl5Lwd11pNEeJig75faJST1z5K1+0
-	 d6kyO9AE1Sg5vn35OTOwmmHsEjqbh3pOcV5ZB/4NbmDkMGNOlBOaAI7FYc5eCewa5r5+I
-	 7dYPo+s+5qUjEQfLrCYwFLPFsYRjm5acpvnbaGUQmbxOSDr5PDhdYBdRSb+M1bJZOBIqH
-	 D8JV3GD5qJeaEM3E9swPWJyIAnT0ZUCLKtloFuld5f1vk9u0hV5u7dy9u3CEnLbzYfw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992013;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Lvcy9q7IMQ1z480OOJKS8M9Sqon5xugNTL9Qrr/3UC8=;
-	b=hA+OGJqR0gqG31cPfUj2TeacTixoWOwYziyauKoEaqMB6twq3TpAKEa4lMj8+/qBU2dg
-	 8D+K+4XMs5ai1FQLe8ugpbfQDF3vghVsTKh6OshI+OZ3Xj0gHVwVPjJyPCHZewS/o/eau
-	 tCi8YRKH+wv29COv0RF76bUNYE0M95jeIUMVMz6qrde2myIAQn6tKzr0OP0eLnQ0ui765
-	 FcPG3R9DhE9oKOaVVlHlvT4hZ5kYOO3a+/RgbtjJcDVjUJ7HEYVDWcqS2fPRvLjIUZLnB
-	 nH6yv7ah1xnmUh0MpItYBWE+FZc5j7TrXAA+gYplQmIg5bziH+0YVfL0on8St8V/Dvw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbvK+NeM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796992042;
+	b=b8damIBJF85RWEVP+74EBnWlJCOUxgVvNPMWioWFjW63Db3Zskj8s1lBY8NHYXDM4/yp
+	 hlWDpcaK9GdN1IOkFlA7vZ4JU9XSKUc+SlI0PQVpXAJ411Q8bfK/N0atFRr90HbGFzhnF
+	 DQNwZD7TdKA7YiH+HzG7f5yiUwlSBjFLkKx0UfJVeflT7CgB5WGFXkJM0l/qQBsU6x+2P
+	 jOyzpiayG5sdX3WelI10sOeN/DaHPzHDzI1wnaDEEPpuH1qjQHtRQtv2aW4I0WuI+i3rf
+	 ej9KJHOWLfjdv53q5mbjNOXUqi6loqlOV1XKp4qHCR7m7OyBO4CR1N0iX32Z5rEhLlA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992042;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=VsNKBFuwoVXq3zzDfINw2GBvoC+Q8ouxF2nS7Fa8qu0=;
+	b=VJhbNMXVZ32BFu4nVSFoEdwd5JYlPpW21XrmLcgTI/a0jA22OM29ZnfFMLw4xx12dBfN
+	 jgf6f3ciNyXxNvo2XrQ6rMSOit6Zh5eOCIc/K53BJuBiS7Ml1KtCW7k+xgzpWLFf6CUit
+	 PFzUOntL7QprYMPpeaGnlucJaj4eUfqrtfXE1e/EIba3Gorf97DtkY1SLYzV+8nVcBwQ/
+	 KJDIC4FlAnPX0IfSEicGAwZbtbBtZfrFgRi18xf/9oAVxuE9813I2TMpLHSc7pAYu5wtA
+	 zr99xvqVskEmtCOyxUH1uY50bzjqxoPBY/IuU4/QVc08dfsgPAALaGLv3RMVZjeHIzA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=dCc7uRpI;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C36CB606A31A;
-	Fri, 11 Dec 2026 12:26:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5626B606A31A;
+	Fri, 11 Dec 2026 12:27:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5626B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbvK+NeM
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796992013;
-	b=p1UIeCfqgl8vAfOFPaejTyNQYp/9D8mEzksS6UnwCj6QECgbWquQl2rXPr4gPZmKgTKJ
-	 OG0lYC79ubpTFx3UF5cRbA3Gojjt2O+d2rmDMK4q6gfE86mtdJ55GvHYikqmH3Gc4/kHD
-	 14MfAo7sy7xcvwryzLLsT1OQAOR9GaAd1w/EYn7S3DvQTbn3Dpc1/K5uU8Wc01B9RPdr+
-	 TNCP215LKrMo75AjdDKqnVx9WqXx0V+1nfvEj5NzFOpcjOc3NXbH8vjEzPISpSjETIr/U
-	 abPN3m7JEe6vyhIL2Ic7arDR5+r5iCy8og6rnYLFWtuGy2arUaGUxgVVOSvv9Ih9D5w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796992013;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Lvcy9q7IMQ1z480OOJKS8M9Sqon5xugNTL9Qrr/3UC8=;
-	b=g1d5FH0NqbPpnr7Xd0oiQegrnfULAHFA+2Rh9RYRH4wHJAHccZgQYbI3fjLhnn01pt7l
-	 qDhyLnulnKIEb/dWkMHFnMNHBsVlH4fFmlo5gLa8T9m3yBt2zFYELfhFLUOVdwq6fAxJ8
-	 +AkoY11ESKn0IrIVZ/Od/CV6VQGKvru3WVcZlZFm4cvUxnlzuupDYeN1JtHzWwZl4P/9c
-	 G+INVZAJv6qBi+lagvRyBhLtdBI0H0sRjeXBJ3hxo6vgj0Yv4dqPokFQyh+4CvACZ3Te9
-	 JSZ50w433St9NmcQFuAx3DzvPk4VsLECai0Ai3rUJ2rrJKz8VrzNmxMoqsG7rRHa0JQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BF85A1F0093B;
-	Fri, 11 Dec 2026 12:26:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796992013;
-	bh=Lvcy9q7IMQ1z480OOJKS8M9Sqon5xugNTL9Qrr/3UC8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kbvK+NeMde3gZWntfwM/CsdDpnMuH+wMtjDu0/xmUhlh5jFedsy88xBH/881iWZgn
-	 DZTawjIqGBO0ei86n+y76OLU/o0mBs2NENmnd8sOYLqMglTbpC2ekvMcxUJu2GwFkK
-	 PifSDFvzSZMc2rya8HTu7zynIi9MVZG3YjALWwR2765PLtHWrny/qRi7rkUXWnWTAG
-	 THF1JuTZudFvll+/3ogLSlNyPV5HoSI5DBbK0wPA+YmOgS2tDIawlrpfLzKF7Xm/ZA
-	 InbcCuqsiIeJhlpDaTHEYxjxg4QC0NHWrTjuEPj3oUKuIeES4FSVYMHw9wlxfgVXAx
-	 HDYb8BsbHZPMw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1F980527DD;
-	Fri, 11 Dec 2026 12:26:51 +0000 (UTC)
-From: Ramon Nogueira via B4 Relay <devnull+ramon.echophase.com@kernel.org>
-Date: Fri, 11 Dec 2026 07:26:51 -0500
-Subject: [PATCH v2] fs/dax: do not replace existing shared DAX entry on
- read faults
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=dCc7uRpI
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=VsNKBFuwoVXq3zzDfINw2GBvoC+Q8ouxF2nS7Fa8qu0=; 
+	b=dCc7uRpIzZ43how6yA8OeLygWpuFKM6UPTiTDxU00yo3PQ33dp0F4Z6CI/ko1N6uqHFVg2mrmN5
+	D6TA2K5UfeiseAISMkJB6HWHHIoBA+hMwneJQtckWal9o6UPvd8EsjGAS9X8cqGdfnmMTwnHpq9ER
+	V0A2YFhlYJFgAOyzgqQ+0GVBJ9Oojx+RyIzCc8Bh4RC+iVOBmICdCYq2/SkF+rXizHDxMXAzik58u
+	4aI1SV3H0fBmaJTVUDvJ4PpGgd5E+k3sKq1eNAsp4hEAe9SPM4K+FbW25Qu24HCOnWnpjvNeizM3H
+	8R5pUrTCtIrnAxKHfccmA8nrjr17bLSvyxAQ==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xbziX-00000008304-21MM;
+	Fri, 11 Dec 2026 20:27:18 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:27:17 +0800
+Date: Fri, 11 Dec 2026 20:27:17 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Fang Xieyan <fangxy@xiaopeng.com>
+Cc: davem@davemloft.net, linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] crypto: scomp - Bound the single-page source scratch
+ buffer
+Message-ID: <axvsJc3ePXZVUDic@gondor.apana.org.au>
+References: <20261204081833.32720-1-fangxy@xiaopeng.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,142 +65,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-dax-shared-read-v2-v2-1-8e41cba1deda@echophase.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNXQuCMBiF/0rsukXOtOwqiwoK7Qv6RGK5V11k1
- rbMEv97ajcHHjjnOTmSIDhI1G/kSEDKJU/uJZBmA/kRvYeAOSsZkTYxNaJpmNEMy4gKYFgAZTg
- lmPYYNfSupVsMUDl8CAh4VktP3p/l63IFX1WmqhFxqRLxqV9Treqhke04ljkjDtXDzftoqwnZk
- L27y5ad91C5xjY7rA/n+WqhB093+lVibA9iym+tsE4/iZFXFMUPH8YkatEAAAA=
-X-Change-ID: 20261211-dax-shared-read-v2-a8da537939de
-To: Dan Williams <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, 
- Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, 
- Christian Brauner <brauner@kernel.org>, 
- Alistair Popple <apopple@nvidia.com>
-Cc: Alison Schofield <alison.schofield@intel.com>, 
- Shiyang Ruan <ruansy.fnst@fujitsu.com>, 
- "Darrick J. Wong" <djwong@kernel.org>, linux-fsdevel@vger.kernel.org, 
- nvdimm@lists.linux.dev, linux-xfs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Ramon Nogueira <ramon@echophase.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796992010; l=4637;
- i=ramon@echophase.com; s=20261211; h=from:subject:message-id;
- bh=qgV1TCD7MBRuhk5Fy9NkUxEiAT3/YY9y0yG/tccRIuw=;
- b=auEiEej3739wIu1PV1fnlgIWN3SpawbsoYsIXfMVSfJKU1kkBlxTs+IHtbn71D5RTtbRKplJt
- hsX07Gp0FlsClih15O9b2S2S7zoEaBPGYUX+vshATioqjjcXJ6VkVEm
-X-Developer-Key: i=ramon@echophase.com; a=ed25519;
- pk=tmzoYO1G402Qps9rZlcG4vaSDp0y0tqBrj+iSsGq93s=
-X-Endpoint-Received: by B4 Relay for ramon@echophase.com/20261211 with
- auth_id=1837
-X-Original-From: Ramon Nogueira <ramon@echophase.com>
-Reply-To: ramon@echophase.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204081833.32720-1-fangxy@xiaopeng.com>
 
-From: Ramon Nogueira <ramon@echophase.com>
+On Fri, Dec 04, 2026 at 04:18:33PM +0800, Fang Xieyan wrote:
+> When a non-virtual source scatterlist cannot be mapped directly,
+> scomp_acomp_comp_decomp() copies it into a per-CPU scratch buffer that
+> is exactly one page (alloc_pages_node(..., 0)) yet passes slen straight
+> to memcpy_from_sglist() without checking that size, so a multi-entry
+> source totalling more than a page overruns the scratch and corrupts
+> adjacent kernel memory.
+> 
+> Restore the source limit dropped when the scratch was shrunk to a
+> single page: at the top of the function, reject a non-virtual source
+> longer than a page with -ENOSYS, mirroring the destination side.
+> 
+> Link: https://lore.kernel.org/all/20261128145056.78807-1-fangxy@xiaopeng.com/
+> Fixes: 2d3553ecb4e3 ("crypto: scomp - Remove support for some non-trivial SG lists")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Herbert Xu <herbert@gondor.apana.org.au>
+> Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+> ---
+> Changes since v1:
+>   - Moved the bound to the top of the function as a single explicit
+>     contract, dropped the mid-function bail (and the added out: label
+>     and goto), and used -ENOSYS to match the destination-side limit.
+> 
+> Boundary analysis:
+>   - src_isvirt is true for DMA/non-DMA virtual sources; those take
+>     src = req->svirt and never enter the "!src_isvirt && !src" scratch
+>     branch, so bounding only the non-virtual path cannot reject them.
+>     req->src and req->svirt share a union, so the existing
+>     "!req->src" null check still passes for them.
+>   - Hibernation (kernel/power/swap.c) is the concrete caller that must
+>     stay served: non-DMA virtual sources of up to
+>     bytes_worst_compress(UNC_SIZE) (139333 bytes on 4 KiB pages) run
+>     through req->svirt, so !src_isvirt leaves them untouched.  zswap, an
+>     SG decompression user, stays within entry->length <= PAGE_SIZE.
+> 
+> Testing:
+>   - QEMU/KVM, KASAN probe build on d998a300b881 (7.3-rc7) with a
+>     built-in lzo trigger and WARN_ON_ONCE(slen > PAGE_SIZE) at the
+>     scratch copy.  Baseline: a 2-entry SG source with len0=2048 and
+>     slen=8192 warns at crypto/scompress.c:239 and still returns 0, i.e.
+>     the one-page scratch is overrun silently.
+>   - This patch: slen=4096 -> ret=0; slen=8192 -> ret=-38 (-ENOSYS) and
+>     the probe no longer fires, so the copy is refused before it happens.
+>     A single-entry SG that is directly mappable at slen=8192 goes from
+>     ret=0 to ret=-38, pinning the SG contract where there is no
+>     overflow.  No new WARN/BUG/KASAN in dmesg.
+>   - Hibernation shape, unaffected: non-DMA virtual source, compress
+>     slen=131072 -> ret=0 (cmp_len=131590), decompress that back with
+>     slen=131590 -> ret=0.  Herbert's unconditional check turns the same
+>     compress call into -ENOSYS, which is why the bound is scoped to
+>     !src_isvirt.  This is the acomp call shape, not a full
+>     suspend/resume cycle.
+> 
+>  crypto/scompress.c | 3 +++
+>  1 file changed, 3 insertions(+)
 
-Commit c6f0b395b211 ("fsdax,xfs: set the shared flag when file extent is
-shared") replaced the write-only cow check in dax_insert_entry() with
-shared = iter->iomap.flags & IOMAP_F_SHARED so that
-dax_associate_entry() receives shared=true on read faults of shared
-extents as well as CoW write faults.
-
-However, unmap_mapping_pages() and XArray entry replacement were also
-switched from cow to shared. As a result, whenever a filesystem sets
-IOMAP_F_SHARED on DAX read faults (such as XFS on reflinked extents via
-xfs_read_iomap_begin()), every read fault on an already-populated entry
-zaps all mappings of this file for that range and replaces the XArray
-entry with an identical one.
-
-Two processes (or distinct VMAs) reading the same page of a reflinked
-DAX file then ping-pong: each read fault unmaps the other VMA's PTE,
-causing repeated page faults, XArray entry lock contention, and TLB
-shootdowns. Furthermore, a PTE read fault hitting an existing shared PMD
-entry unmaps and overwrites the PMD entry with a PTE-flagged entry.
-
-Keep shared for dax_associate_entry(), and restore cow = write && shared
-to gate unmap_mapping_pages(), entry replacement of existing real
-entries, and PAGECACHE_TAG_TOWRITE. First read faults on empty or zero
-entries still enter the insertion branch and pass shared=true to
-dax_associate_entry(), while subsequent read faults leave the existing
-PTE or PMD entry and other mappings intact.
-
-Fixes: c6f0b395b211 ("fsdax,xfs: set the shared flag when file extent is shared")
-Cc: stable@vger.kernel.org # v6.2+
-Signed-off-by: Ramon Nogueira <ramon@echophase.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
----
-Changes in v2:
-- No code changes; resend uncorrupted via b4 (v1 was line-wrapped by Gmail's REST API).
-- Pick up Reviewed-by from Jan Kara.
-- Add Alistair Popple and Alison Schofield to recipients.
-- Link to v1: https://patch.msgid.link/CAMM96J2Ma3gSwZAtF2S2XNWxP4wBtN5VxYRY_KQO3fqNGztrEA@mail.gmail.com
----
- fs/dax.c | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
-
-diff --git a/fs/dax.c b/fs/dax.c
-index 9d161d7ef..de3931788 100644
---- a/fs/dax.c
-+++ b/fs/dax.c
-@@ -1078,11 +1078,12 @@ static void *dax_insert_entry(struct xa_state *xas, struct vm_fault *vmf,
- 	bool write = iter->flags & IOMAP_WRITE;
- 	bool dirty = write && !dax_fault_is_synchronous(iter, vmf->vma);
- 	bool shared = iter->iomap.flags & IOMAP_F_SHARED;
-+	bool cow = write && shared;
- 
- 	if (dirty)
- 		__mark_inode_dirty(mapping->host, I_DIRTY_PAGES);
- 
--	if (shared || (dax_is_zero_entry(entry) && !(flags & DAX_ZERO_PAGE))) {
-+	if (cow || (dax_is_zero_entry(entry) && !(flags & DAX_ZERO_PAGE))) {
- 		unsigned long index = xas->xa_index;
- 		/* we are replacing a zero page with block mapping */
- 		if (dax_is_pmd_entry(entry))
-@@ -1094,7 +1095,7 @@ static void *dax_insert_entry(struct xa_state *xas, struct vm_fault *vmf,
- 
- 	xas_reset(xas);
- 	xas_lock_irq(xas);
--	if (shared || dax_is_zero_entry(entry) || dax_is_empty_entry(entry)) {
-+	if (cow || dax_is_zero_entry(entry) || dax_is_empty_entry(entry)) {
- 		void *old;
- 
- 		dax_disassociate_entry(entry, mapping, false);
-@@ -1102,12 +1103,13 @@ static void *dax_insert_entry(struct xa_state *xas, struct vm_fault *vmf,
- 					vmf->address, shared);
- 
- 		/*
--		 * Only swap our new entry into the page cache if the current
--		 * entry is a zero page or an empty entry.  If a normal PTE or
--		 * PMD entry is already in the cache, we leave it alone.  This
--		 * means that if we are trying to insert a PTE and the
--		 * existing entry is a PMD, we will just leave the PMD in the
--		 * tree and dirty it if necessary.
-+		 * Only swap our new entry into the page cache on a CoW write
-+		 * fault, or if the current entry is a zero page or an empty
-+		 * entry.  If a normal PTE or PMD entry is already in the cache
-+		 * on a read fault, we leave it alone.  This means that if we
-+		 * are trying to insert a PTE and the existing entry is a PMD,
-+		 * we will just leave the PMD in the tree and dirty it if
-+		 * necessary.
- 		 */
- 		old = dax_lock_entry(xas, new_entry);
- 		WARN_ON_ONCE(old != xa_mk_value(xa_to_value(entry) |
-@@ -1120,7 +1122,7 @@ static void *dax_insert_entry(struct xa_state *xas, struct vm_fault *vmf,
- 	if (dirty)
- 		xas_set_mark(xas, PAGECACHE_TAG_DIRTY);
- 
--	if (write && shared)
-+	if (cow)
- 		xas_set_mark(xas, PAGECACHE_TAG_TOWRITE);
- 
- 	xas_unlock_irq(xas);
-
----
-base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
-change-id: 20261211-dax-shared-read-v2-a8da537939de
-
-Best regards,
---  
-Ramon Nogueira <ramon@echophase.com>
-
-
+Patch applied.  Thanks.
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
