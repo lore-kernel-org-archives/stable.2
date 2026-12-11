@@ -1,121 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796985404;
-	b=NZzEN4ux/DHCKGapjyPD0b0Tn1dMnZQkOMCexugsrragG7h1LknUdBxL//7XmY0lW3v5
-	 pULiC4pIyorzfieAm1Tv0E8VwvExbxn3uwQeO6/dGi8mwasua2Qczmv+5ok1G+nG3Rq7v
-	 BsZZNF0v2aGWypXa35X7Zf6hUlKgOMb0jr6tiM1EnskHVx/Gh/h6phanTITtjyCOiHYwJ
-	 SNNBUsn6ZgRVtcjr53eJu95DAU0pezl3NXFS2ex/I1xYkPXLO6Ri3IJiVwV7ophswk1R1
-	 V+nDbD0JQ7IFrsjJ+hAuOasd67j396TjSH9B9q9G13y+ByAZltzy2z/AAFHka5uw3Yg==
+	t=1796985455;
+	b=AICpBd8obqHuN8qFR5pBD0MRucOC3L/wZ2O1XkUDmexw6bgTn/WlgB1SBC2froiWUOt0
+	 SzJcNdBi7yaw6bwZX5SAgvKLjY1EJX+7byr8BKLL8bV1DlUsZYeZdRT4Exr6RAVFZkVtk
+	 cLPVFYrEDpcpEeHnHOMumOPDAkpBecZD3so1XwzWSRMWRGsVEUJdkjKcAonK9oAazfE0e
+	 WKppEUlBTN/1kdJbEXZnTnzoG5JzYXX1A9KYE4JRFhEToMVAZiojiA7vXfWt9KcCI1lNP
+	 yUY74IPNTlUCseKoWmDC6vidL2FoxWWBH9zt6g6VOI4aGivno84HWgsVT1+zb1VKF1A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985404;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985455;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EQULw37NnRfkQHHlDeM9uCKHoBaARP911OJTIdbZv0o=;
-	b=q4lHaKtZUrIRxZznT/+/o9qazSPai0thDhfXJxWYA0xpWq1WW6KcbZSESaXVnzP7LQAn
-	 STfp4M+qCoFPGYuT+cyGzna+RyvA1VDs+UdBdy8xY1lzhhWMVXsDCWfWo71+Sx/8Mndma
-	 w63WiLD7xXcHEtiJMa+zOc9KmWsgHdIj30Lch46VZjrwDm9OjEK2T0b4OCjkmyYlDgzsw
-	 mBtskNsxkMTPKvnglUig/t2EVfxiyR7yaOAFtV/Yye9O4Oc07YCfMdAeMG36bDVeIkD2u
-	 MpT+mSz8YE1GXEjxe9PfOeouNCAow4RGryjAic0RbpMQFBCZ/VVT3Nu3vPEBMczbj7g==
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=knkLYZjE6TnldwpeVH2PTNobYLeA/kgBTRHL8OErWns=;
+	b=WX7wUxGrAD9id3QjvvE6uv03znY0VCpYy4yZZN8njQUMwVmQByQV0J57F+ypnQ8Gx5EV
+	 ZW/O6l0+Ld5T+I4Nv0aYH2+ZuWc6nXi90sHZ1wFD41yqTmu+Xeg4o1noiTDCZcG/giADW
+	 5D1Jj45IDVTIiWcBk0uYK9JwQ9NDZ0MKJOStPS+TSURTZh9UeF9ctQxJniz1yRM9+9Pxd
+	 iOuakP9ZN+dNfSSvW/P03mUa+MVehqMRDHCYppdyQBo5HNabyEYPKvOM6yMb6z/ExGWEf
+	 tl7xXEAsO0BlCNuYQVn5mVtpwf97mAlJc7CLhfrdk2usbcrJVnETbHV9WHG8jI4UTBw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ilIiXf5n;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=NC8jX4Gk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s2z64gj6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD66606A339
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 10:36:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADD66606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28A3606A31D
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 10:37:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A28A3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ilIiXf5n;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=NC8jX4Gk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796985402;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=EQULw37NnRfkQHHlDeM9uCKHoBaARP911OJTIdbZv0o=;
-	b=ilIiXf5ndA93gjQ8TPyu21FI1b2CYDrxF+Wy7yrFi/0GBfFlyCD/Lg8d6SyhfDVZatfFLI
-	JAtGZ13755qojOSIpw2UVidUIgrB5LLMpOj78vDny5sBkKWLbM35QHN8m5UfP9eSrgoZ4i
-	EfDxQBDMvVeaCnzDnSO7dS8byCl/lUc=
-Received: from mail-yx1-f69.google.com (mail-yx1-f69.google.com
- [74.125.224.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-364-1BUNcJ3APN6QuGQH66nweQ-1; Fri, 11 Dec 2026 10:36:41 +0000
-X-MC-Unique: 1BUNcJ3APN6QuGQH66nweQ-1
-X-Mimecast-MFC-AGG-ID: 1BUNcJ3APN6QuGQH66nweQ_1796985400
-Received: by mail-yx1-f69.google.com with SMTP id 956f58d0204a3-67c0efb7b97so1393859d50.3
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 02:36:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796985400; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s2z64gj6
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1677371c88.1
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 02:37:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796985454; cv=none;
         d=google.com; s=arc-20260327;
-        b=gOwdV5wjtdpIOmWRGDTO9+op00ZahdjT2IxGse+/rQOMR0yX3NAZQNC2eISMFIUq0Q
-         UFwJJw+h3OPELoc9ub16akMl1jBoe8aK2kVqM3QQvTg5xbTdl0985+/eGsq5KaKj1zh6
-         DNZw2JfsbUBRgG0u0pUtZmPwHsOKgKaoRS1mRucoFlcxITNYcrSvzbyaLw52rmpTGcf5
-         QRCKVo56HjjFiB8K5lhn0IwveLJ65RhfgLNG8KRha8eWlW9355F5ovHA38LsAmdUBFXC
-         hvzTWITXZl0vndf7+7WFkCdf21JVj2J0+zI91oMXJnvkWN8rqfpSD4ewP49AlPsJyDKb
-         FpKw==
+        b=EZt35eYNXgUeEgsfnK+CNx2iiC/E3jN4YC1gJ6MRdO7Sk1wCzEuHAiH7VGI/S+xI0Z
+         A9MxeEKwI+V+L28JDUFAMIKnOASoQDaTwWwCj3uSipt4YKsPVCAfgSKAfCFvkB8bZEuI
+         i1jneY7LNEBSlXBk+XP/mejWd1upmswf4Cyd+4DdHK7IycVG9QGq1G29lIPDMZi04xIX
+         sLVdrtvBZkiTZA+lYGGeBHDIjGoSxJs2mjeu1JlTXnp5pMbWEboffHDKUmUyYu6q/hW0
+         UxicmgFeT8zckkjNhkr+66RfVq28Xd+qkZZIzOvpWZ9dEZSDIY1gyXi1j5bYUOTqVvNT
+         gmKg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=EQULw37NnRfkQHHlDeM9uCKHoBaARP911OJTIdbZv0o=;
-        fh=eCyM41L1HiNJyX42gxCUq7uRHvyXeAj95UOP1BHaV1M=;
-        b=culNU42aoN1IB+/AxSgzcf9CkH+h4HlvooH2vk3VMM07PeW8fiwrQYw6DKGzmpPz17
-         4VeUIi/Gbga+iw5ku/Ep/U5NzHXOD33xYWpKa6tknEAr0M0l5FgmAqkDQ3gVvyn0H/Y9
-         QluNg4JxemEE0Rh1o1Ou2qZt1In2AutskASw6AiOOFr+zTkyD8RzZie9OnCfpFC2ULK4
-         l1NpahQWmCx4bHTwbC5pkRgTzsqLGWgAbGCxtFta6Bp3H06ge0LQtN72o7pt0tHqMaX0
-         gU+wYbVf0CtWfAElpUp+/FGfnChldp/ic/AfR8TftunpGDzpz/sNrGlHmWsVOzLWoDLG
-         CH6g==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=knkLYZjE6TnldwpeVH2PTNobYLeA/kgBTRHL8OErWns=;
+        fh=r17GIGV52rA6PckHwUlSwJ34m4QZpEeGQRVoeOCT8XY=;
+        b=lKcTUOsTuHcd7YkceYstfINGf5QxWUqLvUqRQGeYOsCerUWcJxmSyDTbZpdGY1mKyu
+         fkuP7Ez0G5LUfrZMn0Ah8FOdeIMLzBWo3GNGTOyiB+/1AJJgyvYL37v3/0xTVXy3Iz0b
+         uqKIq5Snopw7SV78pSWzzQlIZmeeiHgWPINzRE2/uE9kkvrJkQjWdqQwLLt9kSSbziP9
+         uiM0SCJc7zpfYfssE5fhxGEpRuqmIYP1JB1PJNeRVb66UVV5Rcudp+zMSWcshnrBy4/S
+         VfYs14FAkZLyv91yahjtOAvQ8/oF6a+pEU32rrNPzkcsqPv0pNDyPIbqxZLyoFzShKMg
+         kleA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796985400; x=1797590200; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EQULw37NnRfkQHHlDeM9uCKHoBaARP911OJTIdbZv0o=;
-        b=NC8jX4GkCKrp/aeLl+yqgG+PfRykz4srjUbuoxq88NWg92IH5BIcEAcZQx9cHLuJp+
-         MMI9Z/BvHvA+FRfo4VFMMAdvhVD8rS6ZuSfMFVXIks6z8/YxKUrRLnUqu8v1Ldsg4PDK
-         l6/HcR8vheMOrlEFs6RbolyAeesfXKxQT6VeZvw+ckydsRVbrevelB9IdzXMl2Y+SVaj
-         WNXtRXKtJOoA7xFN8HQFS7GMzGxiPFUCSYCDApUQsmuATjvZpWNr4c7gXVIaukuzq0SV
-         1qGihNvSwdWmTj1daqVrpX9mk+vEDzN7TN2c+vTgVo8VqSRHMhqA0YD1vBahP9ftyHaz
-         h4PQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796985400; x=1797590200;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796985454; x=1797590254; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EQULw37NnRfkQHHlDeM9uCKHoBaARP911OJTIdbZv0o=;
-        b=Vbi00fNbN7Ow1gp5PGKI9GZ+Ynktsg+9biHSwN0EqkMNIXklRt6Ubn6+oDHe07gw1Q
-         Eu/KlpvJB7I49h0SWSGDQx+LVfclzcdry2lcPddQj3ZM9lPdBKdyw6QyxIZzo52Al223
-         LGNwNu+O2U4X0wrQ6oiXXpaKLtX4jp+yOBK1mi2DJxQUpQFYjUkJW/yjC1VWIiNiAkBY
-         n3nRmDSA4pulom4OMwbWAblHDTXkS06nH8AYrFHvt5vPEfPASv60sh1bVb67+7Jtn5IX
-         6aXwzkHY0CkVWZwCR8bR1h6/S3qiuJaTlIN83TmZLi3eLvdjvtk4DFipRYcFksBAEytP
-         AVPw==
-X-Forwarded-Encrypted: i=1; AL+hErFk6SukTc15n8UtAYLhGc+QVGc42/gy96DLHgCE+O/uNgcn2LWtCEy+339FKy5CC5+6/RyGMKo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8IudqyNbp5Us7AF9ypnw3RK7lx1OzUiSP2qI+jTOp2K8MNLPJt
-	/zL8maq8N1SPGVwzYEGJbjBU8qcrMUTs84uxxak2ew32dO+wYQR7jOZjpsrMQ1fHDZQddVZ4Wic
-	NpI8bwEa9ScwcpQPP1FhJCpMITMO9vJujm5Q9okCPkO+beabHj4/dtVRr62l7+l8/W3O9YtnySf
-	MRTR8K0OT4LRvyYawwXT8Ro7wFRDBOGx82
-X-Gm-Gg: AZFdTZe/SVmZgwiZwk0YNMxfAfNx5q9qTsLkEqiBimgjb/n9S5El3XORZp83UziSN1V
-	m9rCGb5y7sQMFxv9A5GSLV0X6AXcwEbaHX2XTkFe8JXLSJG4MvYbBNI58fABI5xGBd1YhpHpSi6
-	iObmFcEOZlDEB6HnhQYouOASMOzy6o+2SIG+XkTKRgWmsH/qPdAB4rQw2YOGBtNiZ14kDBF/hS8
-	S0logPtpCSWzvueTwWdvFE4xCUQnB5+rHaH0V5+Zeh7csJBqZUC5et53T0=
-X-Received: by 2002:a05:690e:1447:b0:66e:54a0:cdca with SMTP id 956f58d0204a3-68050037fbbmr1380906d50.49.1796985400239;
-        Fri, 11 Dec 2026 02:36:40 -0800 (PST)
-X-Received: by 2002:a05:690e:1447:b0:66e:54a0:cdca with SMTP id
- 956f58d0204a3-68050037fbbmr1380887d50.49.1796985399712; Fri, 11 Dec 2026
- 02:36:39 -0800 (PST)
+        bh=knkLYZjE6TnldwpeVH2PTNobYLeA/kgBTRHL8OErWns=;
+        b=s2z64gj6XEabOPDXA1JtEjLD3RQYJcayWHl8vVZ9g7+JBYLVayQhweQV0X1aQbEoVo
+         vStFksHAlDtzg04x1+/Fx8frEAdvCwXYNqLcnF2WhvxDmJxmPpnoTigz5Zz4iLhlTrAM
+         dO9WWpVcZNVp63fIu0T93NSRb0zZ+Wljp9X3XJsDcspN+Hmthk/crB4Gd+oCdi7R4kTU
+         oNqMda/CKmdzvHMPCOIGD5itHjvlXaDmUnbMqZz11ZKIAHkPxOXZW486yeXvIi81E88/
+         cON3rjSsobeU1dHc6aif744g0GDwqN+N5lWBezasCi+TmwLXSUu8tgK4eZq++MWafRHp
+         NptQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796985454; x=1797590254;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=knkLYZjE6TnldwpeVH2PTNobYLeA/kgBTRHL8OErWns=;
+        b=uFO+jfQCdNm0Ca8DVtp1uaN+pvzI2YqxY80/h0gusdOE/PX9edx6Rz6sPebEhJMo8l
+         RIZXXhVFxwb0R6Ylhg6rqwqq50EMM8SVhoJaxRB/gBWdKD0x23wgCcOCVlzceyPR4HHo
+         g5QKejvUzvV41g9WClcO/Oup4apEPHVwEDLJgo2kyf0xE+FxQB0D8betwAUfnQp3oJhY
+         v4tBYRP+UjSSk9JQb1NS8whbn6PlMKppb0/fpxV8q7NbsRlKXlnDjK5c5SafGEMMc7aF
+         D8wQSH0eaPiV6AVnHD5NNsGkmTgAEo1rvIKha7hOmxNglwyjkF9uPK3P2iSXh7XY7qO+
+         mSYQ==
+X-Forwarded-Encrypted: i=1; AL+hErHA+ubpgVus0bmG6JC8Orr5ZUd3SepvXDPO36yRUUwMpzC3ns1hGY1SWSpv94yPgVcS25JWZ/g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRcSzvJOkvFwkmss+73FzSW5A+Apy8/xSz/3ACuQ17yIvlQN1U
+	acGWIAydUhw3CeckG58eHBmlitcUBIXAtjW84OIwfId6gJVPit535ocDOvgGk1gCNBA+fZ4m68O
+	nKAuihwea/33rhj+O+s7mniKtLCpm4g0=
+X-Gm-Gg: AZFdTZcLVzvFt3xl+SYFysE+PUX+/qhOLG4/+Jd8ysdIZhU2v4OLX4Kn/sUDi2Pul4I
+	NgvVy1dBSUQ8xT3iFKsKq8aEXzbj7If8ieLUH1DBrU9DnshG41/bji7PXSLmrV3IP7m90LWT9LO
+	VtJ8i0jQnAk6OTS6ZadstM3/a2Mpxa7KCQAPDY1YaGnzrONdgiVDPTgaYf3pghY9fA9z4tea4AH
+	3IPaaRQNIhDEeyf7Thup/l71ekSBmOHk+of/1f/jBuAO7Qq/r162iqCc+JnAlRjRuXqft9kc8yd
+	/v/DLkm/X6jTkhTOcPwlfHCKF5DTVHF2+xt2sbOqtxSu5nf2ew1hH+IjWOkivZ7exb+TQJkVMvS
+	Sj3KrJsM3r32lTs8PbvqMzkAAdaQlNUxUZZkI4lRXlFTEiusobfv2saGgM2XEF97CEB9lCg==
+X-Received: by 2002:a05:7301:4184:b0:387:43db:4d5 with SMTP id
+ 5a478bee46e88-389e34ca79bmr2381779eec.2.1796985453567; Fri, 11 Dec 2026
+ 02:37:33 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -125,178 +103,109 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com> <20261211045934.3948-2-yanhaishuang@cmss.chinamobile.com>
-In-Reply-To: <20261211045934.3948-2-yanhaishuang@cmss.chinamobile.com>
-From: Eugenio Perez Martin <eperezma@redhat.com>
-Date: Fri, 11 Dec 2026 11:36:03 +0100
-X-Gm-Features: Aa3M54oKZOX9BJ2dK3X6SWvYWZDlt1tQ7LqlbieldmSGogce4ZZuRBUFBTTIMfs
-Message-ID: <CAJaqyWdgZqKedD6kLmUS=3f5JRdTAgcSNBK19psyjvXOb=U5hA@mail.gmail.com>
-Subject: Re: [PATCH net 1/2] virtio_net: restore the MAC address on resume
-To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Cc: netdev@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
+References: <20261120-etnaviv-gpu-freq-trace-v1-0-445fc6eacddf@igalia.com>
+ <20261120-etnaviv-gpu-freq-trace-v1-1-445fc6eacddf@igalia.com> <33cecbe10f52b5af38e2cf965b75e65ce51b69fb.camel@pengutronix.de>
+In-Reply-To: <33cecbe10f52b5af38e2cf965b75e65ce51b69fb.camel@pengutronix.de>
+From: Christian Gmeiner <christian.gmeiner@gmail.com>
+Date: Fri, 11 Dec 2026 11:37:21 +0100
+X-Gm-Features: Aa3M54qzKZyjjxvqcXP4iC4pIPDYG2HAEDzTK-EGV1pdWlBInSLmbN7zQOUQt6E
+Message-ID: <CAH9NwWdEHARViba8R=E6d-Q9qYiB4uRccciW7Nh91N5_UD1s5g@mail.gmail.com>
+Subject: Re: [PATCH 1/7] drm/etnaviv: Don't set up a GPU on resume that is not initialized
+To: Lucas Stach <l.stach@pengutronix.de>
+Cc: Russell King <linux+etnaviv@armlinux.org.uk>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, kernel-dev@igalia.com, 
+	etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, Christian Gmeiner <cgmeiner@igalia.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Haishuang Yan
-<yanhaishuang@cmss.chinamobile.com> wrote:
->
-> Suspend resets the device, which puts its MAC address back to the
-> default. virtnet_restore() doesn't send the address set by the user
-> again, so the device filters on the wrong one and drops unicast packets
-> for the interface.
->
-> Since commit 123470748205 ("virtio_net: atomically disable rx mode
-> work") this shows up right after resume. Before, a device that comes out
-> of reset in promiscuous mode, like QEMU's, hid it until the next rx mode
-> update.
->
-> Send the address again before the queues are enabled. Move the code that
-> does this out of virtnet_set_mac_address() so that both can use it.
->
-> Found by code review and reproduced in QEMU without kernel changes:
->
->   ip link set eth0 address 02:11:22:33:44:55
->   ip link set eth0 up
->   rtcwake -m freeze -s 3
->
-> After resume, unicast ARP requests to the new address got no reply and
-> query-rx-filter showed the default MAC. With the fix all are answered.
-> Also tested with S3 and hibernation, and with legacy devices with and
-> without VIRTIO_NET_F_CTRL_MAC_ADDR. The virtio_net selftest passes.
->
-> Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to suppor=
-t S4")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-> ---
->  drivers/net/virtio_net.c | 65 ++++++++++++++++++++++++----------------
->  1 file changed, 39 insertions(+), 26 deletions(-)
->
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 1cd64f9e12e7..da6dd52c58ed 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-> @@ -3667,45 +3667,55 @@ static bool virtnet_send_command(struct virtnet_i=
-nfo *vi, u8 class, u8 cmd,
->         return virtnet_send_command_reply(vi, class, cmd, out, NULL);
->  }
->
-> -static int virtnet_set_mac_address(struct net_device *dev, void *p)
-> +/* addr must be suitable for DMA */
-> +static int virtnet_send_mac_address(struct virtnet_info *vi, const u8 *a=
-ddr)
->  {
-> -       struct virtnet_info *vi =3D netdev_priv(dev);
->         struct virtio_device *vdev =3D vi->vdev;
-> -       int ret;
-> -       struct sockaddr *addr;
->         struct scatterlist sg;
->
-> -       if (virtio_has_feature(vi->vdev, VIRTIO_NET_F_STANDBY))
-> -               return -EOPNOTSUPP;
-> -
-> -       addr =3D kmemdup(p, sizeof(*addr), GFP_KERNEL);
-> -       if (!addr)
-> -               return -ENOMEM;
-> -
-> -       ret =3D eth_prepare_mac_addr_change(dev, addr);
-> -       if (ret)
-> -               goto out;
-> -
->         if (virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_MAC_ADDR)) {
-> -               sg_init_one(&sg, addr->sa_data, dev->addr_len);
-> +               sg_init_one(&sg, addr, ETH_ALEN);
->                 if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_MAC,
->                                           VIRTIO_NET_CTRL_MAC_ADDR_SET, &=
-sg)) {
->                         dev_warn(&vdev->dev,
->                                  "Failed to set mac address by vq command=
-.\n");
-> -                       ret =3D -EINVAL;
-> -                       goto out;
-> +                       return -EINVAL;
->                 }
->         } else if (virtio_has_feature(vdev, VIRTIO_NET_F_MAC) &&
->                    !virtio_has_feature(vdev, VIRTIO_F_VERSION_1)) {
->                 unsigned int i;
->
->                 /* Naturally, this has an atomicity problem. */
-> -               for (i =3D 0; i < dev->addr_len; i++)
-> +               for (i =3D 0; i < ETH_ALEN; i++)
->                         virtio_cwrite8(vdev,
->                                        offsetof(struct virtio_net_config,=
- mac) +
-> -                                      i, addr->sa_data[i]);
-> +                                      i, addr[i]);
->         }
->
-> +       return 0;
-> +}
-> +
-> +static int virtnet_set_mac_address(struct net_device *dev, void *p)
-> +{
-> +       struct virtnet_info *vi =3D netdev_priv(dev);
-> +       int ret;
-> +       struct sockaddr *addr;
-> +
-> +       if (virtio_has_feature(vi->vdev, VIRTIO_NET_F_STANDBY))
-> +               return -EOPNOTSUPP;
-> +
-> +       addr =3D kmemdup(p, sizeof(*addr), GFP_KERNEL);
-> +       if (!addr)
-> +               return -ENOMEM;
-> +
-> +       ret =3D eth_prepare_mac_addr_change(dev, addr);
-> +       if (ret)
-> +               goto out;
-> +
-> +       ret =3D virtnet_send_mac_address(vi, addr->sa_data);
-> +       if (ret)
-> +               goto out;
-> +
->         eth_commit_mac_addr_change(dev, p);
->         ret =3D 0;
->
-> @@ -5813,13 +5823,16 @@ static int virtnet_restore_up(struct virtio_devic=
-e *vdev)
->
->         virtio_device_ready(vdev);
->
-> -       if (netif_running(vi->dev)) {
-> -               rtnl_lock();
-> +       rtnl_lock();
-> +
-> +       /* The reset reverted the MAC address to the device's default. */
-> +       virtnet_send_mac_address(vi, vi->dev->dev_addr);
-> +
+Hi Lucas,
 
-I also think the comments do not add a lot in this patch.
+Thanks for taking the time to review this series!
 
-Apart from that,
+>
+> Am Freitag, dem 20.11.2026 um 11:40 +0100 schrieb Christian Gmeiner:
+> > From: Christian Gmeiner <cgmeiner@igalia.com>
+> >
+> > etnaviv_gpu_init(..) can fail, for example for a VG core with FE2.0,
+> > which is ignored on purpose. The device stays bound and is runtime
+> > suspended and resumed later.
+> >
+> > etnaviv_gpu_rpm_suspend(..) sets the state to identified without
+> > looking at the old state. So the next resume programs the clock and
+> > runs etnaviv_gpu_hw_init(..) on a GPU that is not initialized. An
+> > unbound GPU keeps the identified state as well, so the next bind sets
+> > it up before it is reset.
+> >
+> > Go back to the unknown state when etnaviv_gpu_init(..) fails and in
+> > etnaviv_gpu_unbind(..), and keep it in etnaviv_gpu_rpm_suspend(..).
+> >
+> > Seen on an i.MX6Q with its ignored GC355, and with its GC320 on every
+> > bind after the first.
+> >
+> > Fixes: 647d817d8071 ("drm/etnaviv: better track GPU state")
+> > Cc: stable@vger.kernel.org # 6.6+
+> > Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
+> > ---
+> >  drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 8 +++++++-
+> >  1 file changed, 7 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> > index 6a4aab75ebba..2a15ae6135f5 100644
+> > --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> > +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> > @@ -951,6 +951,8 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
+> >       return 0;
+> >
+> >  fail:
+> > +     /* the GPU is not used, a resume must not set it up */
+>
+> I don't really like the resume part of the comment. That's the issue
+> you are fixing here, but the GPU state is supposed to be a global
+> thing. Maybe just say the driver should treat the GPU as in unknown
+> state if the init failed?
+>
 
-Acked-by: Eugenio P=C3=A9rez <eperezma@redhat.com>
+Agreed, I will change it in v2.
 
-Thanks!
+> > +     gpu->state = ETNA_GPU_STATE_UNKNOWN;
+> >       pm_runtime_mark_last_busy(gpu->dev);
+> >  pm_put:
+> >       pm_runtime_put_autosuspend(gpu->dev);
+> > @@ -1874,6 +1876,9 @@ static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
+> >               etnaviv_gpu_clk_disable(gpu);
+> >       }
+> >
+> > +     /* the GPU is not initialized any more, a resume must not set it up */
+> > +     gpu->state = ETNA_GPU_STATE_UNKNOWN;
+> > +
+> >       if (gpu->mmu_context)
+> >               etnaviv_iommu_context_put(gpu->mmu_context);
+> >
+> > @@ -2019,7 +2024,8 @@ static int etnaviv_gpu_rpm_suspend(struct device *dev)
+> >
+> >       etnaviv_gpu_hw_suspend(gpu);
+> >
+> > -     gpu->state = ETNA_GPU_STATE_IDENTIFIED;
+> > +     if (gpu->state != ETNA_GPU_STATE_UNKNOWN)
+>
+> The GPU states are ordered, so I think it would be clearer to write
+> this as
+>
 
-> +       if (netif_running(vi->dev))
->                 err =3D virtnet_open(vi->dev);
-> -               rtnl_unlock();
-> -               if (err)
-> -                       goto err_destroy_pools;
-> -       }
-> +       rtnl_unlock();
-> +       if (err)
-> +               goto err_destroy_pools;
+Yes, that reads better. Will do.
+
+> if (gpu->state > ETNA_GPU_STATE_IDENTIFIED)
+> > +             gpu->state = ETNA_GPU_STATE_IDENTIFIED;
+> >
+> IMHO this better tells that the suspend drops the GPU down into
+> identified state, when it was in a higher operation state before.
 >
->         netif_tx_lock_bh(vi->dev);
->         netif_device_attach(vi->dev);
-> --
-> 2.43.0
->
->
->
+
+
+-- 
+greets
+--
+Christian Gmeiner, MSc
+
+https://christian-gmeiner.info/privacypolicy
