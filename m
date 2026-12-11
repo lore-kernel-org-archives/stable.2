@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989084;
-	b=dcoUw2dEJyfVdhSPm/gncZxTcwT0JV5kyAOLVup2xGhZwiEQtfc7afCsk2hLrlE2QFsV
-	 cvuabavfJGe6PDyB6IF0HF1yjtwGAe//eQBUbPGJIzgD+p7T1EukydhIsQ9Ri0rgCrDwG
-	 sU+lHoHd9Lsj5Yt+We3z9W0L+aswziXU9EPDwtJevBflXNqOLo1tG+4+J+f5BLT6fZY0K
-	 wpeaTl2Hq3KFt6D7WnOeaum3RNyZMdElcPAZvLucPzqbUIMRYjg/dycWgbK8BbWcZsi0N
-	 m/3e5xYvDhw5SddrjlmXgBiS4gbuh2OKnKlS1+9C0GhoUKy5kx2KamzNrW15hnwSFpA==
+	t=1796989093;
+	b=N+J+vWGi9m8PlXnpMXLEyhAKJspo6FOixB/XYyvf6mnVzPb9JwVtZr66SMyphOUZhCRp
+	 zng5fmHgWGqSbrgLvJlWBk1K/mgh+T4IaXMy33xoYko/8yKMTx5BzdBy/gfFmCZDkjMNX
+	 0AWkG83sk+U++HitZYfFaiNglOu9JbL4imolEUIJBy0T66w4otQZAAs3epZGhRdY87QZX
+	 pD95nlOHOEKKflSW8+oWL9fykRAnkrZJ9uNUOm6krOPoYgANRdbWzzB2Yj1Tf/cwf3p+R
+	 JZp5Gp10g536iXBHO2WI1OvY2XViUHGR6aLsCKvG/0Kc3xaOqqpTmVQfdNtPUvuSKVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989084;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xsr2Y28Q6Dfj5Mz7NOc0DTofbuJdoiaFas9sL/F474s=;
-	b=Vurr4l1xww8+9rAwRz86uKrJI6dJ6ne7k7hdwt8CNyGLGRiz+HyaG7FmQ5QyftQ+Tsbm
-	 z3pdo9V2QDsiW1TqyPcNMDisZVFPyVcpjckQMtL4RNLdn10apcHVcdGwLaLVTu+zHceMY
-	 USCfOIQFh0MSPL8vEKiLx3JbajIdxDVLUOaT9yUaMXkRYztPY57aGJ1q2ECgBfuTTO5J7
-	 QNA7W1Jp8nFh1nU/zzcuP9XaI0dzAR5bnGJbNpBXXWMsnkqCbjm1KRR3pUp/15ZaYZX5b
-	 RtND9XqH4gh+07IZmLuIkkLCbu/i40JYO5osnRn6KbvvZZw8ETgwvdl4A5CL/FC/CgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989093;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=fYd58xN1v//bopbHdgOgISQc5WCxbtfcfxbnesOmk4Y=;
+	b=V03zCscjXXHo9ZsY8N+NEIxqhWl2gUF1B/qB8q5wP7oUwvYny9zcOl0NMDG5oAyntSw6
+	 LDeOHHSEGy/MNSFWuLAXn3JRkIcipR6mZNBvIv05FlCDMuViEkPsbsJtez9x02kFAjM+T
+	 JUtevuOg+CfOzYIalGMnaUYyZlgqrk6XSaLUGW6G0h78EFfN/71rxt3s4as+yd7VN+c9P
+	 0XTHhdEdlpuWzGTeI02rih7HyNLhfuek52GZBWtfcgQpednQiqLV26FCrZfbaNw0SxVEd
+	 nQN5LU/xiIB6KpyAqgxU6sk8xHulmXg7C799ffQOGqyk2FGoS7lPTqwio/vHqNA2BuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiG1CgiS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAWGQm3v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEBDC606A31A;
-	Fri, 11 Dec 2026 11:38:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ECBE606A31D
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 11:38:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiG1CgiS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3F3E1F0093B;
-	Fri, 11 Dec 2026 11:38:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAWGQm3v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFB4C1F0092B
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 11:38:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989084;
-	bh=xsr2Y28Q6Dfj5Mz7NOc0DTofbuJdoiaFas9sL/F474s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fiG1CgiSAfxPiK4t4gGTA4OL0eNbB8cAG8NJzE3+TuSD2M67gfwN2Yqf3Zvjputa3
-	 1IiwiwYpHexWGBSDAz2++n4e8QLRa66Q2WI8v9imwCMsVz5vGfN2EtBG8oe3xo/4rn
-	 m0rLuidVDSumCa82kXAZ1ZW2wCXhShwKJ4tbUV3qDsSo0eLAOoofhzZZ9GJvZjq+HI
-	 4raL5d/hww8LwdmhWdyg6fFsHTJg3AU7KcPOYAPP9kD/8s/Zan9Zz7WwGzDpDSVzoi
-	 sN36ZtQDCBFvOa7qX37tdM57uOrsibsptoPMhB07YqOU4/g/z/PmzWUBQY1OsnC/DO
-	 3xuNNb9t09Lrg==
-Date: Fri, 11 Dec 2026 11:38:02 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Barry Song <baohua@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com, linux-mm@kvack.org, 
-	cgroups@vger.kernel.org, Chris Down <chris@chrisdown.name>, stable@vger.kernel.org
-Subject: Re: [PATCH mm-hotfixes v3] mm: memcg: always move nr_pages on
- reparenting for all zones
-Message-ID: <axvdj66BllYDr3B7@minisforum>
-References: <20261208-mglru-reparent-fix-v3-1-d0de7818ba38@kernel.org>
- <CAGsJ_4wnz7fMM7if-5LZzT6gaYV2P3Uq-Mghjqs+x8gpS4_DCA@mail.gmail.com>
+	s=k20260515; t=1796989092;
+	bh=fYd58xN1v//bopbHdgOgISQc5WCxbtfcfxbnesOmk4Y=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=lAWGQm3v3axXjPHmEpgJRPsIigmmqMSF0RW/Mr0o560DrZjX7ECYs+dKextWQZguk
+	 dQKcNxR3NxFJlyn3BFKeRsXyZ9E9AnXmdTTXRk15GeCbFNmH6Qjz5H+HZi2R21k4qt
+	 9TJhDKkDTAdOWbKRmo6FCbmfXyn0I+x5pXyZDdoR6owWarIGh7FNhZVXiNu5ADGIJA
+	 MIFo8cgQhdKUSaXUqoNdYPO82UtE1f89QaNdhdgPWcPTZ+j6Q6Gv5ete6TkHoLqhu0
+	 JjMEMK+AkW8AnpwkPTroVDOSZPPHlCYWtNohzuP7pMlnsdR3n2RHeyRC5FVdhiJWZW
+	 H3aeYCLTTLKkw==
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5235be7be9so90844266b.2
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 03:38:12 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFteNigQAPvF/u1uIjgqe/DDwOkS7y9z2b6YCWNTcALrxp3+vNQneAlZsbUBB1SMBXJVnpP9jM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHep3QAjqLZQ1eCNTfqxPq5IJwwzN/54T52OuE9h1glmpux9Qyi
+	Np+bvuOoONQ+P9U7Rc0Bo6e/NKkwXWE9HDntcLhV2I0JTYCrjEiX2vsBGbAPQUNxUKaAV1V0kJQ
+	m1c+hdbtHeuwEXG/765c3i9vTxG11+4U=
+X-Received: by 2002:a17:907:d092:b0:c50:5545:b66f with SMTP id
+ a640c23a62f3a-c55d11558e5mr163997466b.23.1796989091455; Fri, 11 Dec 2026
+ 03:38:11 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,43 +59,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAGsJ_4wnz7fMM7if-5LZzT6gaYV2P3Uq-Mghjqs+x8gpS4_DCA@mail.gmail.com>
+References: <20261210-ntfs-write-pagecache-extend-v2-0-3d196ecae3a0@proton.me>
+In-Reply-To: <20261210-ntfs-write-pagecache-extend-v2-0-3d196ecae3a0@proton.me>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Fri, 11 Dec 2026 20:37:57 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-0SFQMWEAiNT2qx0bv43WwQJyEW0VMaf6xFWi6tv9V3w@mail.gmail.com>
+X-Gm-Features: Aa3M54rpPSzMVN9n_r4HOAUfsmaW_u9P-8eYmRcNErb35k-U9C2WQKoNriLeVGs
+Message-ID: <CAKYAXd-0SFQMWEAiNT2qx0bv43WwQJyEW0VMaf6xFWi6tv9V3w@mail.gmail.com>
+Subject: Re: [PATCH v2 0/2] ntfs: zero the old end-of-file folio before the
+ file grows
+To: ernest.borowski.git@proton.me
+Cc: Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, ntfs@lists.linux.dev, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thanks for all the reviews Qi, Barry, Baolin, Baoquan, Chris, Kairui.
-Really appreciated. You are amazing.
-
-On Wed, Dec 09, 2026 at 05:59:32AM +0800, Barry Song wrote:
-> It seems to me that this patch addresses two distinct issues.
-
-Haha, yeah. I only noticed one of them initially and then sashiko
-pointed out the other one :)
-
-> Calling lru_gen_reparent_memcg() in memcontrol.c addresses yet
-> another issue with the monster that is MGLRU runtime switching,
-
-Indeed MGLRU runtime switching is a rough edge and has caused a couple
-of problems :'( ideally we should really drop it or at least change it
-to boot-time knob.
-
-> Ideally, these could be split into two separate patches, though
-> I don't feel strongly about it since both fixes address similar
-> accounting issues.
-
-They are two different issues but as both of them are caused by the same
-commit fixing them in one patch made some sense to me :)
-
-> Also, reading through this code has completely drained me.
-> These corner cases are real brain-burners.
-> There goes my energy budget for the day. :-)
-
-Hope you have some good rest and recover energy!
-
-> Reviewed-by: Barry Song <baohua@kernel.org>
-
-Thank you all again, have a nice day! :-)
-
--- 
-Cheers,
-Harry / Hyeonggon
+On Fri, Dec 11, 2026 at 5:23=E2=80=AFAM Ernest Borowski via B4 Relay
+<devnull+ernest.borowski.git.proton.me@kernel.org> wrote:
+>
+> A store through a shared mapping into the folio that holds the end
+> of file can be lost, or bytes stored past the end of file can become
+> file data, when the file grows. Writes, truncate, fallocate and
+> the stream write ioctl raise i_size before they write-protect and zero
+> that folio, or never write-protect it. Patch 1 fixes writes, and
+> patch 2 fixes truncate, fallocate and the stream write ioctl. Under
+> the invalidate lock, both write-protect the old end-of-file folio and
+> zero it up to the new size or the end of the folio before the size goes
+> up. They keep the lock until the size update and any zeroing that
+> follows it are done, so a later store waits in ->page_mkwrite() until
+> then.
+>
+> The reproducers are in https://github.com/xerrni/linux-ntfs:
+> tests/eof_folio_race.sh, tests/mmap_eof_extend.sh and
+> tests/mmap_store_after_extend.py. On ntfs-next they fail 48 of 101,
+> 8 of 265 and 6 of 95 checks. With this series all pass.
+>
+> Changes in v2:
+> - Write-protect and zero the old end-of-file folio before the size goes
+>   up instead of unmapping it after the size change. v1 still lost
+>   a store made through a writable PTE between the two size updates
+>   of a write.
+> - Hold the invalidate lock across both size updates of a write.
+> - New patch 2 for truncate, fallocate and the stream write ioctl, which
+>   had the same window. It removes ntfs_pagecache_extend().
+> - Patch 1 now has Fixes: b041ca562526, the commit that started raising
+>   the size before the copy.
+> - Write-protecting avoids the read faults that the unmap of v1 caused
+>   in other mappings. A 100-byte append to a file that is mapped and read
+>   on another CPU takes about 800 ns, against about 650 ns without
+>   the series and about 3800 ns with v1 (medians of 10 runs
+>   on a non-debug kernel).
+> - Link to v1: https://patch.msgid.link/20261209-ntfs-write-pagecache-exte=
+nd-v1-1-d637b8a31106@proton.me
+>
+> ---
+> Ernest Borowski (2):
+>       ntfs: zero the old end-of-file folio before a write extends the fil=
+e
+>       ntfs: zero the old EOF folio in truncate, fallocate and stream writ=
+es
+Applied them to #ntfs-next.
+Thanks!
