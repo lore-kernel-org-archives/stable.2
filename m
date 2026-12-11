@@ -1,79 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796950173;
-	b=XMLlcPNVrXeqoWkm8TKfpMu9sa7tZkfsxB1hPadDX1Yfj/0TZxq6dht78gVxTzshZI4K
-	 9zgA2lFkNicepHyv8DjKSFaAD/rwts2HtaZhZ4GXJz7dCh74ikvQVUSA+Jk9C7UwxkpQt
-	 FogromhvSAtTJ0Lv0IDYT8dFLkji1BE07S8xe+c+1enrAi8BkUjktJfQk8D+PIsdjEWnr
-	 Za5CKtYGa1xYqVX9hQ2Gd+iDitX5Tu9QvCKOJF/6CjEBYR6L8uZF59q4Lrpig7qZV7ona
-	 h7eHEKKLeZ4G85TiRlOGOta0wozSruZBwuEPD/fjugtfFA7S61x2WRn86GDYNhaiYrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796950173;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=efQNXNEDxi38HPWYcEW+p1jdNvV3fOvRoZkuq5Q8Ch4=;
-	b=jWA5mvNhsVVR0B1cpIHnPp1q+E8yuTtp+T8fUp/DrBzK583bBB1Hn5+OMQnSILkRWii6
-	 j5xwCibbad3kWnXofgQFzMLH1mZrIH4+jGJ2DleIxm8sb6aOgYgrFpS6qznUcIap3jovu
-	 RDxiRGTB+ePokZqF/iudW90LRZ6ZDGEenas5rm5IKpggoKnvHchiKf+eofs1w++s4QwD4
-	 oond8MOze7roEsLngG04x3ei00bmAg+qBwPFKUYcdF8CWy59PsMfcfaDrnCKeLvI+rCJh
-	 lNLyDwltAiwRNS7x10CdneWbnJrZ72L8GDAJ7mChxUgw5KW9ftN/uCqKDj0T0xFO/MQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjwBco41;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E948606A688;
-	Fri, 11 Dec 2026 00:49:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjwBco41
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796950172;
-	b=BFpD5X7xG9ytNa1p5kB9vfsiSCw2tdcwGTQDb4EsOgxqb0lS0fIp7wLptvS/Cc0Mjqb4
-	 NHtghjO4ZkxvIlnsgHQ0pkTy6H74mQlgXTDyBKog4GHO+iLmWjsJGtf4GK5lEy1r8NwzD
-	 6XVqzcGdJJqmaOpme/hPf0VRDislVtpnoERYbI1FdKs/9aNYElKims9TIK7C5ixwmXdGZ
-	 hv034H7lkO5qCXvUXohCMqDBwAcConkNcHqgaSWd6ilsWw7txgdyWIYb7ywz6MM27O56x
-	 Q/jIaWErjdtnBguyxyEt4DoXd8xrr7WtQGot8WUgaWO09W92YB/9FHZmbkpjfRzNh/A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796950172;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=efQNXNEDxi38HPWYcEW+p1jdNvV3fOvRoZkuq5Q8Ch4=;
-	b=SUsQuYrPr3PAzn4rsgbHEOI4lmNctu4ZodZFs/+oH1b+OSAZae4brVLBTiyHpafHujbJ
-	 JtayfXfVTznoANuXnWwqCdcd4TvbM/hlW1GRi+DSODa35QOUeB8SsI0MJ9tQEcWikAM1x
-	 zBuP0qkEDCiJzclLvS2rAnHBYryXBxYG9fUzJCoSlBcrtcWoPol1A3sS2U95UJixqaK3u
-	 eDD36sGIuYwXCVlgSyiSqbhKrjPlofJ6BbGvdFwvbUK49SNkupRXM70F5TDj0lRAl6K9+
-	 qEPMvIKgXtOlCyxdZUbS8H22TZX2OmI6WV2hz/aD0utSlJwWiEPK8ERw9fYvgEe+Qzg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796950270;
+	b=hikXqkyNRMW/n6lukg3SmCYqlDE7atfQYIiWSGBPiUeXucifundOLayEQIi61RTvm6nE
+	 Ywl1bRQ9gmtA7PZUNRYJut4M7VnwNeTaFiVsINgtWIpVOjHIEj+vh1uJWKCJnZSkcsaED
+	 eOoVcMaRfzRu8VN8VJWTJl48FxGECtTATWucfmTOt+c2CeSmn6/JMQAcPku5EN/mrS92o
+	 HaQ/I5yRvY2AuHKn/pUVY4QNezmcHZla7E6tnHy5phIf/I0Gz7vMxcbPGtYMOKrWC6jNt
+	 vwcD36+YCZ/V/jVRUxvbBO8b4r/ByhPn4OwUxwXO7wA2QhqWRJ4cbNy+kbWxjvNydWg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796950270;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=BF0fpqTAkkbDY7Dt2DHfNCdYIWFDLkLnuz8u/iBpy/w=;
+	b=aMfVD5vNjpLKN3mIsWjb4RDqLOUvw2Osd7vTpPXNMtqgajxly9ciOS1bgZ4fFzVp140X
+	 M9K2S4MPynkgr5EXQrrOAECGQibqlDS3W+92InIurcCjXeu+c1VUyLF8DNxoSahc8zt5l
+	 02HeEPTI5geatRNUyMtIJGqRa+1cQdxYBguHFLayqL/IS7ZL5TTCN/PTIp8s6UiWy7h8H
+	 S2Sm63YziKH7FIYVu1k2bdxmV08DjsFGbwoV0o8b7HhQlebrMavVWC8N1dlF+U73EZm87
+	 wQtlU0/5yFtU7Dm06X4aWIulssA1hc77cIpyG2gFLMebrRz3oeHOOXOMWKSxSNYojuA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=BXmYFSs5;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0EA971F00A07;
-	Fri, 11 Dec 2026 00:49:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796950172;
-	bh=efQNXNEDxi38HPWYcEW+p1jdNvV3fOvRoZkuq5Q8Ch4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=PjwBco41RMZxk5qeKFibtNF7sVYNcYAo/CE99syY7yB2+oXmSRRxXfasQu0K3qBGV
-	 J4lG9e8yAUJ/NoqhI/P1iq7XSD7sL/T8QPZNiOlVxuewMgi6YAcTQYcvwV4nMb+6A1
-	 2wPkW8lD+BqB0oUpQB7IKZc8FHLM41vMT7FXl/nquytI3P+F854SHTPAgRMQ18MfSO
-	 0TRs3Q2w46ow6uMG2C1qXT36ZWAMfp1CCgFajzOB2fb/LpZylpqpXDQq+N6NcJWMWM
-	 qsKxKM3n9wF9cGUBoOsD1m40ge4uvkFIkQshsI8+9iY/9DQY1Cv/hwbdpk3C6DyLRf
-	 Q1IhpeNhL/ojw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9492C424C7;
-	Fri, 11 Dec 2026 00:49:31 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Fri, 11 Dec 2026 01:49:31 +0100
-Subject: [PATCH] ntfs: give new attribute extents the flags of their
- attribute
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F11606A31D
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 00:51:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02F11606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=BXmYFSs5
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-490d59c3edaso30366f8f.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:51:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1796950268; x=1797555068; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BF0fpqTAkkbDY7Dt2DHfNCdYIWFDLkLnuz8u/iBpy/w=;
+        b=BXmYFSs55NM0HH+LnmbX0xI2BBmnSrn6d7ln+4gIECIDuil6lQWdlcB41NILC8/e3j
+         kxdLAsj1yAsbEc87J3eSAGQl4veOElJfWIaMDUCjoSeTw8zkaCVepUXaG3mY0vRn9DX4
+         fsnqxzp+Cafgnmky7A+bWwu8dDwleRElvoU1E=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796950268; x=1797555068;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=BF0fpqTAkkbDY7Dt2DHfNCdYIWFDLkLnuz8u/iBpy/w=;
+        b=Ht3IvAEnCcb3ckqStFD+s+4FqJWbKmhXNcLbk0db50ZAfsoUR56mfGnkNJE/4nXsyP
+         N5JMMlTbrlEfxHXpDv+6dqkCWEEHOyhnvGyjMCGz1pVroYsMLlsdf0C4fGiect9fnxBR
+         6Nxjii1NFanfDIhBWNtKh7o4oI+yh4dcLy0Xv/G6pfXZGumGBAE/MuRF/OvyMsBbeh+p
+         RxWo8xmHFjtxD1wxChsFswS0xx6BWzun78oW20GK+VBxOZlAyExlKHQdo9526tN0mNZL
+         Wgoa+vqhuIHr6CIgGBqxW9EjuRQON4WWqYIjeAdftJi74N4dLZMvClYQPrxpDh4+o9Uw
+         8pfQ==
+X-Forwarded-Encrypted: i=1; AL+hErGyO5zGCm8ejtyzeJ7HuUPgAFQ2VQxSmYBQcO57n+ovwR/BPKXtP7Bdk8l4p0mDPTJ5T/nqp+4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7utV+7MKEmnITUsw+sF6t148TledRdjDW8j9C85pEjLz5omId
+	XRLGq8b0n/+ER+fyiwHf0HerGjHFnUS66uynEZdOTM3BavwAgKym1yDXvbvU2VjeJ5g2XSoWt8E
+	tNbjyXG8=
+X-Gm-Gg: AZFdTZffDVkahwDSVWzqvgX5qmMiBXjV7bKUO1jnPEk8HDoKOFhFC/NYAkPftDBo9li
+	WtgMNhREQMF+4WL0++HAMkcAZEZmpcZFSZ7eDnsTwkhswms5GnV2/dmwP6pkisl2LJ9REbpOZkO
+	1/fP3uST/WEDsADl4ptwuS41qp/7xEk5JA4EnNsIVfh3OzueFcoIC6yvdfMewFUPlEKqEZ6NQIE
+	1+CRGDHc0V2G9Ac5SBhkyEOoMquNsCXEHAoiHWv960Ze/X83fGJNM+MuYs+iHKijo7ep37Bayxl
+	h/rgqELVk5rurGT8NewkLFgeCbYbYmHHxjZkleh2jcVbRnpJoFf8wOrKH7Cl9VcTGzAl4V45N59
+	RiIib1uC6yzygPCMo5Pp7AjacWF/mWKmxu4QyT8/PLKDuUJ/oI24IH2/ibFjRSXWf3rrnZhUOr6
+	yqlRPw+lEo4RaaTZjH/Ag6RMAYGK7GAAoJVhWV4iYwaRkD5x2xxq7jMZTBUYeQkUDH2KfTwg8m9
+	hEBzsk0g/tYy3S7K5SmTJWRvF1xta8937WLwn8RzyCnuC5cI+sEGjRE8mQKij1AeYOGTjm/8DRF
+	Io/idhv30siBQwy2j1siQ4vK49jAND95P7+iJtvm04wMSDDZBGz3qssuaLsFVJ0h6vzqBNkxsW1
+	Hs2s=
+X-Received: by 2002:adf:fd8d:0:b0:4a9:6c58:1794 with SMTP id ffacd0b85a97d-4e39935c035mr104895f8f.10.1796950268341;
+        Thu, 10 Dec 2026 16:51:08 -0800 (PST)
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com. [209.85.218.41])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b33eesm1777323f8f.9.2026.12.10.16.51.08
+        for <stable@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 16:51:08 -0800 (PST)
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c5578d07096so23191066b.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:51:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHMNR8rtwfndErPgzJV7bAK9DbeQaVc2T+jXveY0HCrLcf7W/w3JWBFcBvyzj7r1IHTYVDzkLY=@vger.kernel.org
+X-Received: by 2002:a17:907:7ba9:b0:c55:9f2c:c34c with SMTP id
+ a640c23a62f3a-c55d7ea7f81mr2349166b.17.1796950267749; Thu, 10 Dec 2026
+ 16:51:07 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,186 +94,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-b4-ntfs-extent-flags-v1-1-0d6ae579fe23@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QrCMAyF4VcZuTZoSjeGryJetDXdKhKl6WQw9
- u628/IPOd8GyjmxwrXbIPM3aXpLDTp1EGYnE2N61AZzMQORIfQWpURFXgtLwfhyk+I4MvneRLL
- BQp1+Mse0Huzt/m9d/JNDaVb78E4ZfXYS5nZq5PlwpcKw7z+nvx44mQAAAA==
-X-Change-ID: 20261121-b4-ntfs-extent-flags-88e1b52f14c4
-To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Baolin Liu <liubaolin12138@163.com>
-Cc: ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7069;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=+SOK8JW/ZF0QptN+9V8oLD+ltehdUfE8d9U4xNk6zXo=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmxpj9nLZQX7Qud833nSNVpv2R6FqY6t737qT45a9WONm
- 4cZK0NRRykLgxgXg6yYIkvH/xshPiHfPi2L0+qDmcPKBDKEgYtTACbi/4nhr/y2hnTf3yzpB7M9
- kzgtnqm1mFnvtdOa9+bMq21754pPNGFkuDXfZNvCqFnWd1zYS2vDdDuTN1asPPcwJFlu/QVj/qM
- t3AA=
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+References: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
+ <CAHk-=wg=snO3LG+f_9gum-maPGJ8SMXugjoN37Z5-epzGwOyTw@mail.gmail.com>
+ <20261211-gezweifelt-sohlen-verzogen-44326bb1c0e7@brauner>
+ <CAHk-=wg17qzmUOgMRpB=3ophGJ78eus6zENSib6351bLfJ0VJg@mail.gmail.com> <20261211-staunen-biegen-rangordnung-96cb095ec1b1@brauner>
+In-Reply-To: <20261211-staunen-biegen-rangordnung-96cb095ec1b1@brauner>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Thu, 10 Dec 2026 16:50:51 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wg8JvANKnp3fUzAVb0Oixusy6=zdBgyfz9d-VA1H-7Ezg@mail.gmail.com>
+X-Gm-Features: Aa3M54osLbnu_odt3rQNXoxi_3jPmykAC1Zy6hmTPfjO204RsoOD4u0K9egDDpE
+Message-ID: <CAHk-=wg8JvANKnp3fUzAVb0Oixusy6=zdBgyfz9d-VA1H-7Ezg@mail.gmail.com>
+Subject: Re: [PATCH 00/32] readdir: copy directory entries from a kernel buffer
+To: Christian Brauner <brauner@kernel.org>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	Shakeel Butt <shakeel.butt@linux.dev>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+On Thu, 10 Dec 2026 at 16:22, Christian Brauner <brauner@kernel.org> wrote:
+>
+> Just letting fuse know the total isn't enough. It can only emit what
+> fits into the current ctx and it drops the rest of the reply.
 
-When the mapping pairs of a non-resident attribute no longer fit
-in the records it already has, __ntfs_attr_update_mapping_pairs() moves
-the rest into new extent records, creating each with flags 0.
-For a sparse, compressed or encrypted attribute the new extents
-therefore look like extents of a normal attribute. ntfs-3g and ntfs3
-both copy the attribute's flags into a new extent.
+See, the thing is, I'd rather make *FUSE* do the extra work of
+allocating a bigger area.
 
-ntfs3 validates each extent by its own flags. Since commit 20fd9f64c005
-("fs/ntfs3: reject out-of-range evcn in mi_enum_attr()") it refuses
-an extent of a normal attribute whose last vcn lies past the end
-of the volume. When the mapping pairs of a sparse file written by this
-driver fill more than one MFT record and its last extent ends past
-the end of the volume, ntfs3 therefore marks the file bad:
+So instead of teaching the core readdir code to allocate differently
+sized areas, I'd prefer a model where
 
-  ntfs3(loop0): ino=1b, mi_enum_attr
+ - the core readdir code just always allocates a fixed area
 
-and cannot be read, although this driver, ntfs-3g and ntfsck accept it.
+ - the core code adds extra information to the iterator context: the
+whole "this is how much I *will* be asking for
 
-Pass the compression, sparse and encryption flags of the attribute
-to ntfs_non_resident_attr_record_add() for new extents. Make that
-function add the compressed_size field and set a non-zero compression
-unit only for the first extent (lowest vcn 0), so a later extent still
-has neither. Readers take the compression unit from the first extent,
-and ntfs3 refuses a non-zero value in a later one, so storing it there
-would make compressed files extended by this driver unreadable
-for ntfs3. ntfs3 writes later extents the same way. Extents created
-before the attribute became sparse are not updated, as with ntfs-3g.
+ - normal use cases don't care, and do what they always used to do
 
-Reproduced on a 40 MiB volume with 512-byte clusters and fragmented free
-space. A 52 MiB sparse file written by this driver ends up in three MFT
-records, the last extent ending at vcn 106494 of 81919 clusters.
+ - but something like fuse can look at that "oh, I got a 4k area, but
+was also told that I *will* get more, so I'll be doing the work for
+that full thing, knowing that readdir will call me in a loop,."
 
-A backport needs commit 8deea344965f ("ntfs: only require compressed
-size on first extent"). Without it this driver refuses sparse extents
-that have no compressed_size field, which includes every sparse
-or compressed extent this patch creates after the first.
+And normally, fuse would know that yes, it gets called repeatedly: the
+one exception right now is EFAULT. But that could be dealt with either
+by just calling the filesystem *anyway* - it's not exactly a
+performance-critical situation - or we could have some "cleanup
+protocol" in that context too: fuse coudl tell "call this function
+when you're done, because I have those extra allocations I need to
+free".
 
-Fixes: 495e90fa3348 ("ntfs: update attrib operations")
-Cc: stable@vger.kernel.org # 7.3.x: 8deea344965f: ntfs: only require compressed size on first extent
-Cc: stable@vger.kernel.org # 7.3.x
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
-Tested on ntfs-next 4c99144c5e44, debug build. In the ntfs3_extent_records reproducer [1] (case T5), ntfs3 refuses the sparse file written by unpatched ntfs-next and reads the one written with this patch. This driver, ntfs-3g and ntfsck accept both. In [1] ntfs3 also refuses the files written by ntfs-3g (cases T1 and T4). Those failures are unrelated to fs/ntfs, and the separate fs/ntfs3 series [2] addresses them. The other fs/ntfs reproducers in the same repository show no regressions.
+Hmm?
 
-[1] https://github.com/xerrni/linux-ntfs/blob/03b1e1d92c03/tests/ntfs3_extent_records.sh
-[2] https://lore.kernel.org/all/20261205-b4-ntfs3-extent-checks-v2-0-dc320696db6a@proton.me/
----
- fs/ntfs/attrib.c | 47 ++++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 40 insertions(+), 7 deletions(-)
+I'm handwaving. I haven't actually looked at the fuse code.
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 550e2a3db38..33ce9b81ffc 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -2682,7 +2682,7 @@ static int ntfs_non_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
- 	struct mft_record *m;
- 	struct ntfs_inode *base_ni;
- 	int err, offset;
--	u32 ic;
-+	u32 ic, csize_len;
- 
- 	if (!ni || dataruns_size <= 0 || (!name && name_len))
- 		return -EINVAL;
-@@ -2727,12 +2727,18 @@ static int ntfs_non_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
- 	a = ctx->attr;
- 	m = ctx->mrec;
- 
-+	/*
-+	 * Only the first extent of a sparse or compressed attribute has the
-+	 * compressed_size field.
-+	 */
-+	csize_len = (flags & (ATTR_IS_COMPRESSED | ATTR_IS_SPARSE)) &&
-+		!lowest_vcn ? sizeof(a->data.non_resident.compressed_size) : 0;
-+
- 	/* Make room for attribute. */
- 	dataruns_size = (dataruns_size + 7) & ~7;
- 	length = offsetof(struct attr_record, data.non_resident.compressed_size) +
- 		((sizeof(__le16) * name_len + 7) & ~7) + dataruns_size +
--		((flags & (ATTR_IS_COMPRESSED | ATTR_IS_SPARSE)) ?
--		 sizeof(a->data.non_resident.compressed_size) : 0);
-+		csize_len;
- 	err = ntfs_make_room_for_attr(ctx->mrec, (u8 *) ctx->attr, length);
- 	if (err) {
- 		pr_err("Failed to make room for attribute\n");
-@@ -2746,14 +2752,18 @@ static int ntfs_non_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
- 	a->name_length = name_len;
- 	a->name_offset = cpu_to_le16(offsetof(struct attr_record,
- 					      data.non_resident.compressed_size) +
--			((flags & (ATTR_IS_COMPRESSED | ATTR_IS_SPARSE)) ?
--			 sizeof(a->data.non_resident.compressed_size) : 0));
-+			csize_len);
- 	a->flags = flags;
- 	a->instance = m->next_attr_instance;
- 	a->data.non_resident.lowest_vcn = cpu_to_le64(lowest_vcn);
- 	a->data.non_resident.mapping_pairs_offset = cpu_to_le16(length - dataruns_size);
-+	/*
-+	 * Readers take the compression unit from the first extent only, and
-+	 * ntfs3 refuses a non-zero one in a later extent.
-+	 */
- 	a->data.non_resident.compression_unit =
--		(flags & ATTR_IS_COMPRESSED) ? STANDARD_COMPRESSION_UNIT : 0;
-+		(flags & ATTR_IS_COMPRESSED) && !lowest_vcn ?
-+		STANDARD_COMPRESSION_UNIT : 0;
- 	/* If @lowest_vcn == 0, than setup empty attribute. */
- 	if (!lowest_vcn) {
- 		a->data.non_resident.highest_vcn = cpu_to_le64(-1);
-@@ -3889,6 +3899,28 @@ static int ntfs_attr_update_meta(struct attr_record *a, struct ntfs_inode *ni,
- 	return err;
- }
- 
-+/*
-+ * ntfs_attr_extent_flags - flags for a new extent of a non-resident attribute
-+ * @ni:		ntfs inode of the attribute
-+ *
-+ * Give a new extent the compression, sparse and encryption flags of the
-+ * attribute, as ntfs-3g and ntfs3 do. Other implementations validate an
-+ * extent by its own flags. For example, ntfs3 only allows vcns past the end
-+ * of the volume in an extent flagged sparse or compressed.
-+ */
-+static __le16 ntfs_attr_extent_flags(struct ntfs_inode *ni)
-+{
-+	__le16 flags = 0;
-+
-+	if (NInoCompressed(ni))
-+		flags |= ATTR_IS_COMPRESSED;
-+	if (NInoSparse(ni))
-+		flags |= ATTR_IS_SPARSE;
-+	if (NInoEncrypted(ni))
-+		flags |= ATTR_IS_ENCRYPTED;
-+	return flags;
-+}
-+
- #define NTFS_VCN_DELETE_MARK -2
- /*
-  * ntfs_attr_update_mapping_pairs - update mapping pairs for ntfs attribute
-@@ -4239,7 +4271,8 @@ static int __ntfs_attr_update_mapping_pairs(struct ntfs_inode *ni,
- 			mp_size = cur_max_mp_size;
- 		/* Add attribute extent to new record. */
- 		err = ntfs_non_resident_attr_record_add(ext_ni, ni->type,
--				ni->name, ni->name_len, stop_vcn, mp_size, 0);
-+				ni->name, ni->name_len, stop_vcn, mp_size,
-+				ntfs_attr_extent_flags(ni));
- 		if (err < 0) {
- 			ntfs_error(sb, "Could not add attribute extent");
- 			unmap_mft_record(ext_ni);
-
----
-base-commit: 4c99144c5e44ef57c3f620b0e0451f6e61780800
-change-id: 20261121-b4-ntfs-extent-flags-88e1b52f14c4
-
-Best regards,
---  
-Ernest Borowski <ernest.borowski.git@proton.me>
-
-
+          Linus
