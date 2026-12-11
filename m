@@ -1,77 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979760;
-	b=Q81csG7g3MtsfwTJ7ViZ0iTU+NLhFjonwecYjW9KWj7/xItZwghKI7kUOS/Jh9KfZass
-	 fRfJsyRoB0Ek1kOtVRj0fbxxWdosrWEwfDNnwREy2RB1D/1GyWScv77t+/2PkdRzioLYS
-	 i9f+Ly+NZQP3vZy0JVU/GUP2zAl+uc7Z+eCtA/Icbng/r12D0gKNyiZ9LZNHmuUxTW10R
-	 n8LUtAxU3QNxvRuVIbCuZbZ7Lac+9nFumRVJfbFO5fHVB98VmTxanqkxSXFWejKDJ4yYj
-	 9IZDpF9w31fA5o9hAQShGzJqPco6nmXeTWmwsUL8i82UM6jc7wnSXlS3SwiQsrNcljA==
+	t=1796979817;
+	b=j/mM9plTJZ5RNLU3bGgNArLZWeGmlFTMSIXTzTcopl7Gm5pfOcH8MpjjeIObLino04oD
+	 Ezw/MQ0iHt4LLaBpMEZNEuJtDXtNhoxHhn+yAPZcVlXE2dTDftmg31pq7CPQWOrodaneK
+	 D7X+CtOotQgGnrb6OpsS3xe15N7zJlxmbk6yg0YvQsWd59ZZ0Z2EIoQUkG3gjzPLve001
+	 BZ3JCPV3LzgJucJOtrBzi5V1EyrD/9fKnlTwz51OHkjytzk0es1RB3JjdMFyLWghlS/Dc
+	 WQZMKBm7AVmFk+X2Y/D7su8281nXJ3XajPknBxEf7gUJasI6xP9n9MUpeiQs/J4zjhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979760;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Date:From:To:CC:Subject:Message-ID:Reply-To:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 Precedence:Priority:Organization:X-ClientProxiedBy;
-	bh=VZE656iL7V+DP51KmFkjaXj9qFZF2FDaUNG8o43K+Mw=;
-	b=AkshwkwmWvYzDm5yeL0B74lVAp3hmg62DTc7MPFvJtak9x3TVi7bkVDKe69/pQa4WDFm
-	 w02As6PxwQMig6mtgIlLM31fkzXV/SR441qMq9cv3hv9Tjg7BWUPF8rnQTcLwBaU9qlm2
-	 IktHHWwX/XOx4kLxfBC3ZBxFz2QSIZz+CF2bSmooi2kTCfM3C0/wOYy+9yPUnDoUxD9hq
-	 VjczQm/D0Dy/APiQDPSWYfAULtMGsxgaywbX79dxTxEC5yEWQ9MuSZaGcwu7h/d1+fdWs
-	 clCmV1CK8NFM4K6gl00P8Mcr50EQxqhPJjabZPvTblWTIoX/LCgpHH9KhTwyMGB4p8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979817;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=MFWGKycl7sWGSJfZNFDpJKs2mnvQoX9uOJWfRBVB+Qo=;
+	b=DzKir5QkdYdgYEto8mGymz1pI1o3l09R1aoZHfqnv5KSWxKGK5+9FcoAdzRvDYhwoyJU
+	 7x5UY6XQZF1gkmDQQHPffvS1qwwKKAexQYd2r8kezTaWjA0Bbb1wdz+5qyRBY2OIHIgE8
+	 d87LAZyz7qpPNlCYCzcdUX96FfwHmawZJmPbp2rUUEEgVCuqDbChEI6moh5ZZamUxc2wU
+	 R/kWzs4JKSFyAY/BPg8bI+DLmkbhs0elNH23iMC9i25D3/MFTxiFjpEuAIle6aJoJ0/2U
+	 eu/3JpkUAP9ZJMVplTCF90bZEEtjZa3OfYRDo041QsKhmJ2LBprshuXWp5o/b2VO51Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=CNZ4U2J1;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UuTWOL/8";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35523606A689
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:02:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35523606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 633DF606A696;
+	Fri, 11 Dec 2026 09:03:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=CNZ4U2J1
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id 6F0402085B;
-	Fri, 11 Dec 2026 10:02:37 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id GbFHn-59IoWr; Fri, 11 Dec 2026 10:02:36 +0100 (CET)
-Received: from EXCH-02.secunet.de (rl2.secunet.de [10.32.0.232])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 5635220799;
-	Fri, 11 Dec 2026 10:02:36 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 5635220799
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796979756;
-	bh=VZE656iL7V+DP51KmFkjaXj9qFZF2FDaUNG8o43K+Mw=;
-	h=Date:From:To:CC:Subject:Reply-To:References:In-Reply-To:From;
-	b=CNZ4U2J1s2RW2IloL1QDdUc5vFMJjC9sfKdzBlZhY7KFCu4cKjNxX9OJ0NaPb1f0X
-	 Ro0cnR5In30945qD24x0VkaMBLoOliUzee9E7JCsnWbCmW3UpbpmrRU0pLQIv5v2l5
-	 4n8nWVAT7S3bDrephG4OgoTXgy+YpaJUUHBfFXz6nVozjhFGdOCRS2OwhweULC+Lev
-	 sURkk1ns3MBDJUsur11oy5lQJxBnzTuzkfQ1Wo+2UhPMlPqtyFkGrC4BB8IbFj0To7
-	 lmoODHxRBaDKOF5ldykYPxBQgTC6DTVlYcnHBF1dHUD1C61eS6wOnNJmcMcbF1lZiM
-	 y16Y8o8fwF/Iw==
-Received: from moon.secunet.de (172.18.149.1) by EXCH-02.secunet.de
- (10.32.0.172) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Fri, 11 Dec
- 2026 10:02:35 +0100
-Date: Fri, 11 Dec 2026 10:02:33 +0100
-From: Antony Antony <antony.antony@secunet.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-CC: <stable@vger.kernel.org>, <patches@lists.linux.dev>, Antony Antony
-	<antony.antony@secunet.com>, Steffen Klassert <steffen.klassert@secunet.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: Re: [PATCH 6.1 330/443] xfrm: state: exact mark/mask match for
- SPI-keyed control-plane SA lookups
-Message-ID: <axu8KT_08fcOlvw5@moon.secunet.de>
-Reply-To: <antony.antony@secunet.com>
-References: <20261210134019.829754986@linuxfoundation.org>
- <20261210134028.879720685@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuTWOL/8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEB1E1F0092B;
+	Fri, 11 Dec 2026 09:03:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796979817;
+	bh=MFWGKycl7sWGSJfZNFDpJKs2mnvQoX9uOJWfRBVB+Qo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=UuTWOL/8KDvsLTpIIa7mllQMKui0evn7GXoMa0pVUhBv9OVUGgj4VGU+ZWUKs2SCy
+	 TzYOm6/YAQyPBBoPdK/SeUeaLc6QhaUZF0WPfr19TDvUZvg067dLw+UsoIZWq2AcbV
+	 NlHrOnlIV7WwgbjX7tsI4JIqXfWdwnFho0TbZd0DtAOOO+Hi5NBMOUTSptUsWaixXK
+	 bW5l725kgKdGc9bjGEGwxK5eLO8J9ti6G2TXDC0Y1yfgEFPoVU9rXaah+UbekGoPd9
+	 dgR1qhTgeFu6kYJduTCTzFFB7F/ZJsKknwC7/kGkUV2kuJTDjUwXWz2LqMW2JtEj9Y
+	 0fNsrMeRkauyA==
+From: "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
+To: gregkh@linuxfoundation.org
+Cc: linux-serial@vger.kernel.org,
+	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 01/11] tty: amiserial: do not start up a hung up port in set_serial_info()
+Date: Fri, 11 Dec 2026 10:03:21 +0100
+Message-ID: <a19f84efc5366dded7b855a0eb79feca3db8e473.1796975541.git.jirislaby@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796975541.git.jirislaby@kernel.org>
+References: <cover.1796975541.git.jirislaby@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,265 +59,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261210134028.879720685@linuxfoundation.org>
-Precedence: first-class
-Priority: normal
-Organization: secunet
-X-ClientProxiedBy: EXCH-01.secunet.de (10.32.0.171) To EXCH-02.secunet.de
- (10.32.0.172)
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 14:38:53 +0100, Greg Kroah-Hartman wrote:
-> 6.1-stable review patch.  If anyone has any objections, please let me know.
+set_serial_info() calls rs_startup() if the port is not initialized.
+But TIOCSSERIAL can still be in progress while the tty is being hung up:
+tty_ioctl() is past the hung-up check and the thread sleeps in
+copy_from_user() in tty_tiocsserial(), for example. rs_hangup() then
+shuts the port down and clears port->tty, and set_serial_info() starts
+it up again afterwards, although nobody has it open.
 
-It is better not to backport it to anything older than 7.2, becasue the
-users may see it as behaviour change without and related patches:
+That leaves the port initialized with port->tty == NULL. With CRTSCTS
+set, the next vertical blank interrupt dereferences port->tty in
+check_modem_status(). And the xmit buffer and IRQ_AMIGA_VERTB are
+leaked, as nothing calls rs_shutdown() anymore.
 
-a9d155ea9b44 ("xfrm: add XFRM_MSG_MIGRATE_STATE for single SA migration")
+So refuse TIOCSSERIAL on a port which is not open, i.e. port->tty is
+not set, by returning -EIO (similar to uart_set_info() on a gone port).
+Do so right after taking the lock, before any of the port settings are
+modified, so that a failed request does not change them for future
+opens. port->tty is set in rs_open() and cleared in rs_close() and
+rs_hangup(), all called with the tty lock held, which set_serial_info()
+holds too.
 
-Please drop it.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
 
--antony
+---
 
+[v2] new patch
+---
+ drivers/tty/amiserial.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-> 
-> ------------------
-> 
-> From: Antony Antony <antony.antony@secunet.com>
-> 
-> [ Upstream commit 6362f459bfc485d805f0439ae4566c1b014abfa4 ]
-> 
-> Add __xfrm_state_lookup_exact(); wire it into DELSA/GETSA, GETAE/NEWAE,
-> EXPIRE, MIGRATE_STATE.  xfrm_state_update() (UPDSA) keeps wildcard match
-> because ALLOCSPI's larval state may be unmarked (mark 0/0), so an
-> exact-match UPDSA would not find it and the ADD fallback would then
-> fail with -EEXIST via xfrm_state_add().
-> 
-> Fixes: 3d6acfa7641f ("xfrm: SA lookups with mark")
-> Signed-off-by: Antony Antony <antony.antony@secunet.com>
-> Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-> [ sashal: Adapted the direct SPI lookup in xfrm_state_find() to preserve wildcard matching, omitting changes for the absent input-cache lookup and MIGRATE_STATE handler. ]
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> ---
->  include/net/xfrm.h    |  3 +++
->  net/xfrm/xfrm_state.c | 58 +++++++++++++++++++++++++++++++++++--------
->  net/xfrm/xfrm_user.c  | 23 +++++++++--------
->  3 files changed, 62 insertions(+), 22 deletions(-)
-> 
-> diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-> index b189418cb9d05..bcd50b123bbfc 100644
-> --- a/include/net/xfrm.h
-> +++ b/include/net/xfrm.h
-> @@ -1557,6 +1557,9 @@ struct xfrm_state *xfrm_state_lookup_byaddr(struct net *net, u32 mark,
->  					    const xfrm_address_t *saddr,
->  					    u8 proto,
->  					    unsigned short family);
-> +struct xfrm_state *xfrm_state_lookup_exact(struct net *net, const struct xfrm_mark *mark,
-> +					   const xfrm_address_t *daddr, __be32 spi,
-> +					   u8 proto, unsigned short family);
->  #ifdef CONFIG_XFRM_SUB_POLICY
->  void xfrm_tmpl_sort(struct xfrm_tmpl **dst, struct xfrm_tmpl **src, int n,
->  		    unsigned short family);
-> diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-> index 6b4fa60de6d89..c35b5a5cbd9fd 100644
-> --- a/net/xfrm/xfrm_state.c
-> +++ b/net/xfrm/xfrm_state.c
-> @@ -975,11 +975,19 @@ static void xfrm_hash_ptrs_get(const struct net *net, struct xfrm_hash_state_ptr
->  	} while (read_seqcount_retry(&net->xfrm.xfrm_state_hash_generation, sequence));
->  }
->  
-> -static struct xfrm_state *__xfrm_state_lookup(const struct xfrm_hash_state_ptrs *state_ptrs,
-> -					      u32 mark,
-> -					      const xfrm_address_t *daddr,
-> -					      __be32 spi, u8 proto,
-> -					      unsigned short family)
-> +static bool xfrm_state_mark_matches(const struct xfrm_state *x, u32 mark, u32 mask, bool exact)
-> +{
-> +	if (exact)
-> +		return x->mark.v == mark && x->mark.m == mask;
-> +	return (mark & x->mark.m) == x->mark.v;
-> +}
-> +
-> +static struct xfrm_state *
-> +__xfrm_state_lookup(const struct xfrm_hash_state_ptrs *state_ptrs,
-> +		    u32 mark, u32 mask, bool exact,
-> +		    const xfrm_address_t *daddr,
-> +		    __be32 spi, u8 proto,
-> +		    unsigned short family)
->  {
->  	unsigned int h = __xfrm_spi_hash(daddr, spi, proto, family, state_ptrs->hmask);
->  	struct xfrm_state *x;
-> @@ -991,7 +999,7 @@ static struct xfrm_state *__xfrm_state_lookup(const struct xfrm_hash_state_ptrs
->  		    !xfrm_addr_equal(&x->id.daddr, daddr, family))
->  			continue;
->  
-> -		if ((mark & x->mark.m) != x->mark.v)
-> +		if (!xfrm_state_mark_matches(x, mark, mask, exact))
->  			continue;
->  		if (!xfrm_state_hold_rcu(x))
->  			continue;
-> @@ -1001,6 +1009,17 @@ static struct xfrm_state *__xfrm_state_lookup(const struct xfrm_hash_state_ptrs
->  	return NULL;
->  }
->  
-> +static struct xfrm_state *
-> +__xfrm_state_lookup_exact(const struct xfrm_hash_state_ptrs *state_ptrs,
-> +			  const struct xfrm_mark *mark,
-> +			  const xfrm_address_t *daddr,
-> +			  __be32 spi, u8 proto,
-> +			  unsigned short family)
-> +{
-> +	return __xfrm_state_lookup(state_ptrs, mark->v, mark->m, true,
-> +				   daddr, spi, proto, family);
-> +}
-> +
->  static struct xfrm_state *__xfrm_state_lookup_byaddr(const struct xfrm_hash_state_ptrs *state_ptrs,
->  						     u32 mark,
->  						     const xfrm_address_t *daddr,
-> @@ -1027,7 +1046,7 @@ static struct xfrm_state *__xfrm_state_lookup_byaddr(const struct xfrm_hash_stat
->  	return NULL;
->  }
->  
-> -static inline struct xfrm_state *
-> +static struct xfrm_state *
->  __xfrm_state_locate(struct xfrm_state *x, int use_spi, int family)
->  {
->  	struct xfrm_hash_state_ptrs state_ptrs;
-> @@ -1037,7 +1056,7 @@ __xfrm_state_locate(struct xfrm_state *x, int use_spi, int family)
->  	xfrm_hash_ptrs_get(net, &state_ptrs);
->  
->  	if (use_spi)
-> -		return __xfrm_state_lookup(&state_ptrs, mark, &x->id.daddr,
-> +		return __xfrm_state_lookup(&state_ptrs, mark, 0, false, &x->id.daddr,
->  					   x->id.spi, x->id.proto, family);
->  	else
->  		return __xfrm_state_lookup_byaddr(&state_ptrs, mark,
-> @@ -1159,8 +1178,8 @@ xfrm_state_find(const xfrm_address_t *daddr, const xfrm_address_t *saddr,
->  	x = best;
->  	if (!x && !error && !acquire_in_progress) {
->  		if (tmpl->id.spi &&
-> -		    (x0 = __xfrm_state_lookup(&state_ptrs, mark, daddr, tmpl->id.spi,
-> -					      tmpl->id.proto, encap_family)) != NULL) {
-> +		    (x0 = __xfrm_state_lookup(&state_ptrs, mark, 0, false, daddr,
-> +					      tmpl->id.spi, tmpl->id.proto, encap_family)) != NULL) {
->  			to_put = x0;
->  			error = -EEXIST;
->  			goto out;
-> @@ -1873,7 +1892,7 @@ xfrm_state_lookup(struct net *net, u32 mark, const xfrm_address_t *daddr, __be32
->  	rcu_read_lock();
->  	xfrm_hash_ptrs_get(net, &state_ptrs);
->  
-> -	x = __xfrm_state_lookup(&state_ptrs, mark, daddr, spi, proto, family);
-> +	x = __xfrm_state_lookup(&state_ptrs, mark, 0, false, daddr, spi, proto, family);
->  	rcu_read_unlock();
->  	return x;
->  }
-> @@ -1897,6 +1916,23 @@ xfrm_state_lookup_byaddr(struct net *net, u32 mark,
->  }
->  EXPORT_SYMBOL(xfrm_state_lookup_byaddr);
->  
-> +struct xfrm_state *
-> +xfrm_state_lookup_exact(struct net *net, const struct xfrm_mark *mark,
-> +			const xfrm_address_t *daddr, __be32 spi,
-> +			u8 proto, unsigned short family)
-> +{
-> +	struct xfrm_hash_state_ptrs state_ptrs;
-> +	struct xfrm_state *x;
-> +
-> +	rcu_read_lock();
-> +	xfrm_hash_ptrs_get(net, &state_ptrs);
-> +
-> +	x = __xfrm_state_lookup_exact(&state_ptrs, mark, daddr, spi, proto, family);
-> +	rcu_read_unlock();
-> +	return x;
-> +}
-> +EXPORT_SYMBOL(xfrm_state_lookup_exact);
-> +
->  struct xfrm_state *
->  xfrm_find_acq(struct net *net, const struct xfrm_mark *mark, u8 mode, u32 reqid,
->  	      u32 if_id, u8 proto, const xfrm_address_t *daddr,
-> diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-> index 024ec9e6c94c1..507b4434693d9 100644
-> --- a/net/xfrm/xfrm_user.c
-> +++ b/net/xfrm/xfrm_user.c
-> @@ -834,11 +834,12 @@ static struct xfrm_state *xfrm_user_state_lookup(struct net *net,
->  	struct xfrm_state *x = NULL;
->  	struct xfrm_mark m;
->  	int err;
-> -	u32 mark = xfrm_mark_get(attrs, &m);
-> +
-> +	xfrm_mark_get(attrs, &m);
->  
->  	if (xfrm_id_proto_match(p->proto, IPSEC_PROTO_ANY)) {
->  		err = -ESRCH;
-> -		x = xfrm_state_lookup(net, mark, &p->daddr, p->spi, p->proto, p->family);
-> +		x = xfrm_state_lookup_exact(net, &m, &p->daddr, p->spi, p->proto, p->family);
->  	} else {
->  		xfrm_address_t *saddr = NULL;
->  
-> @@ -849,7 +850,7 @@ static struct xfrm_state *xfrm_user_state_lookup(struct net *net,
->  		}
->  
->  		err = -ESRCH;
-> -		x = xfrm_state_lookup_byaddr(net, mark,
-> +		x = xfrm_state_lookup_byaddr(net, m.v & m.m,
->  					     &p->daddr, saddr,
->  					     p->proto, p->family);
->  	}
-> @@ -2442,14 +2443,13 @@ static int xfrm_get_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
->  	struct sk_buff *r_skb;
->  	int err;
->  	struct km_event c;
-> -	u32 mark;
->  	struct xfrm_mark m;
->  	struct xfrm_aevent_id *p = nlmsg_data(nlh);
->  	struct xfrm_usersa_id *id = &p->sa_id;
->  
-> -	mark = xfrm_mark_get(attrs, &m);
-> +	xfrm_mark_get(attrs, &m);
->  
-> -	x = xfrm_state_lookup(net, mark, &id->daddr, id->spi, id->proto, id->family);
-> +	x = xfrm_state_lookup_exact(net, &m, &id->daddr, id->spi, id->proto, id->family);
->  	if (x == NULL)
->  		return -ESRCH;
->  
-> @@ -2490,7 +2490,6 @@ static int xfrm_new_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
->  	struct xfrm_state *x;
->  	struct km_event c;
->  	int err = -EINVAL;
-> -	u32 mark = 0;
->  	struct xfrm_mark m;
->  	struct xfrm_aevent_id *p = nlmsg_data(nlh);
->  	struct nlattr *rp = attrs[XFRMA_REPLAY_VAL];
-> @@ -2506,9 +2505,10 @@ static int xfrm_new_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
->  	if (!(nlh->nlmsg_flags&NLM_F_REPLACE))
->  		return err;
->  
-> -	mark = xfrm_mark_get(attrs, &m);
-> +	xfrm_mark_get(attrs, &m);
->  
-> -	x = xfrm_state_lookup(net, mark, &p->sa_id.daddr, p->sa_id.spi, p->sa_id.proto, p->sa_id.family);
-> +	x = xfrm_state_lookup_exact(net, &m, &p->sa_id.daddr, p->sa_id.spi,
-> +				    p->sa_id.proto, p->sa_id.family);
->  	if (x == NULL)
->  		return -ESRCH;
->  
-> @@ -2640,9 +2640,10 @@ static int xfrm_add_sa_expire(struct sk_buff *skb, struct nlmsghdr *nlh,
->  	struct xfrm_user_expire *ue = nlmsg_data(nlh);
->  	struct xfrm_usersa_info *p = &ue->state;
->  	struct xfrm_mark m;
-> -	u32 mark = xfrm_mark_get(attrs, &m);
->  
-> -	x = xfrm_state_lookup(net, mark, &p->id.daddr, p->id.spi, p->id.proto, p->family);
-> +	xfrm_mark_get(attrs, &m);
-> +
-> +	x = xfrm_state_lookup_exact(net, &m, &p->id.daddr, p->id.spi, p->id.proto, p->family);
->  
->  	err = -ENOENT;
->  	if (x == NULL)
-> -- 
-> 2.53.0
-> 
-> 
-> 
+diff --git a/drivers/tty/amiserial.c b/drivers/tty/amiserial.c
+index 60f6060b893d..1a5827f5516f 100644
+--- a/drivers/tty/amiserial.c
++++ b/drivers/tty/amiserial.c
+@@ -921,6 +921,12 @@ static int set_serial_info(struct tty_struct *tty, struct serial_struct *ss)
+ 	unsigned int close_delay, closing_wait;
+ 
+ 	tty_lock(tty);
++	/* hung up meanwhile? */
++	if (!port->tty) {
++		tty_unlock(tty);
++		return -EIO;
++	}
++
+ 	change_spd = ((ss->flags ^ port->flags) & ASYNC_SPD_MASK) ||
+ 		ss->custom_divisor != state->custom_divisor;
+ 	if (ss->irq || ss->port != state->port ||
+-- 
+2.56.1
+
