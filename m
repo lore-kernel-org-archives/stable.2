@@ -1,76 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000804;
-	b=Jvxu2Vc4n7EGjWG8OO6oriO8B0aKGkQqDFnrnigkKDklY6fqPYvDQWaQvXhIVDJXceZ6
-	 tef13995rkRymiqFHF4Son3Ycz8uOux6ojO1YKpFtVv9gdyUd6F+gM1D0FkjDGeUL3EqL
-	 l/5a4Yc3eGFr4V0SKhcY8fBa1fm0a8vkK4139AB69OPkAiK/DO3ZDJt17hqmlogUA9Zfp
-	 sY8ckinCkLQfMjHtgDWB1K8hMVe/TgbTg2nGss4ChePNZ4ncVqfMofjemAMkJYQBHW6Ku
-	 TfqiPmvNRIGgpfrAWRMCfF3cO2BZ/bKixbLNYSe/Uk1K8hxS8zFjcL3J6wC8fhgMTaw==
+	t=1797000834;
+	b=KzX2+b4P0dxAO3WbQuwjk4Cl2CflyoK7suEwZIuzvJ+RcnBQ732xPyq2pAA/lknjZKW1
+	 nGXi/zo0546RkGyrJ2Adf7bgh5KJFONusnWrWzJXDAigaqqNcwvu3Rmrnx75wv7l9G0gh
+	 SF+sz1cqO0LiBZ+zLgn10HyQY5x81BxQ9PhLSQVnJkE7yPEfVR51tqN58ldI/b9RdvvpJ
+	 K6EL/5E101AVlKbMss2oRgYhBvo3pciAC9RZganFwdckWdyZbg+Rf83rgw6gULMFT+wzk
+	 Rgw4y2zez+wkLxX0hbZSj95qniUTMaQ7vknCthlfveTO8j6lEBDyTfcdHoX7vmuvLQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000804;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=SV9wUE/uLoWIVomVJkBow4G4NOu/KWU8MIxtNyCswDg=;
-	b=o9Ms9jpF8AlueNX6tzboeh6rSUzi0dDtNSMBC9We3rZnet1j5DrLQrfm2dAEbNR0Iqsd
-	 jofXRIO270hOsuJLU1EWAMDnFq1F0lfXKaEcqTXAb+drQVkNBBcoynr0V8GHFnMtjisQ+
-	 1lxSKONT9AiR7uwEtdstWvXaKNQsS5UOqDDW2ce/2xbmOnaLVF2AzxhEUh5W0MV/e8b4F
-	 nZhg716PaE9V4Ua3yHJP/TaszsaDQmp8Ux0gQqn7t0uOsA5c9DOsS9KB5ngEOKWb9ExDF
-	 m7azq+U7X5md8fZYTHpedNeAJfwL90K9aLiTNs+1H6IfAxTyp6lRBQVMB1S4IyS3okw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000834;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=DeKceXHvrGSxbr2wRMcrTherJEazyJWz+jwDs9T5+Ec=;
+	b=QnJ0TiP1+5TNCjc40bz1xW8fYgDIjMRodQXzVQPbKIY4Nv8OewkrMbBN1KvWij6ws3mx
+	 JdicBNL/rAR2b6T/RDujtHy+A1FPE6a4N+gUAUaR4ROlADqR+vuhoKWG+lAc8BmNsHbr2
+	 0L/Er5QOPKBm2woR4+Dc59sUXL56vWyVKjCUR8f7b+iyUJEEMW6CUfnvdOtlSGNpbNkIX
+	 9b5QFNjTF1NyxuMmqVNu7K8taWc1+lz35dBo5djdKXEd5JcJrEs0mZmuwOzfr9iUOTWnS
+	 yqUxlA7RHacwU0TE5yrhwqUU0Cz0r2eyuNMqIm2ugJto+19bi96RkRoCHc8qHkf1Yxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AuWTVQ7n;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cw4DIGES;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94472606A698;
-	Fri, 11 Dec 2026 14:53:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94472606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D2AF606A325;
+	Fri, 11 Dec 2026 14:53:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D2AF606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AuWTVQ7n
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797000804; x=1828536804;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=SV9wUE/uLoWIVomVJkBow4G4NOu/KWU8MIxtNyCswDg=;
-  b=AuWTVQ7npZYCWP7rzE/Ir9Cx50vG+S5DOu+U550LgmzAKAPsaTXovamX
-   LvZpMpAOrTmI3rlYl/C+oGM8GTkyUjdhCZ9LvKQuScN3O7dcn//GzgkdI
-   zgtjs2bkVgwAjLVhiq+OnN7snVRgTqDeHRjEaLVIrrv6sfqGTQ35qt+Po
-   qPCn7YIX23kVmx9pc/cXaaZIt/AnSEZPLFQ/P0I2OUVCvJqrRFv0vmtaH
-   vZ8JWsEJ+CesLnQcKwRnj4ClPaDHdx0evQAtlbOUCr/d3M3x74w1SN6sw
-   3tXohXBiZrzFulz9tP1sSzkhgF+tu07htQO3tqxHhOUV/Elwg0QfkcWMZ
-   Q==;
-X-CSE-ConnectionGUID: l9FDknnCQSGl4XRIMfxskw==
-X-CSE-MsgGUID: s4Y+zbjvSqelGzJHY485qw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5946385"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5946385"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:53:23 -0800
-X-CSE-ConnectionGUID: D2dBDQOsTwivowzn2V3fuA==
-X-CSE-MsgGUID: +AtelXCYQ1W3E5+04EkCAw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="16291294"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:53:21 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 11 Dec 2026 16:53:16 +0200 (EET)
-To: Praneeth Balasubramanian <praneethb2002@gmail.com>
-cc: Hans de Goede <hansg@kernel.org>, Frank Seidel <frank@f-seidel.de>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
-    stable@vger.kernel.org
-Subject: Re: [PATCH] platform/x86: hdaps: Hold hdaps_mtx when changing the
- axis inversion
-In-Reply-To: <20261204184825.1686301-1-praneethb2002@gmail.com>
-Message-ID: <a4db767f-0df1-afaf-f63e-f5e831634fa6@linux.intel.com>
-References: <20261204184825.1686301-1-praneethb2002@gmail.com>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cw4DIGES
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709e95942;
+	Fri, 11 Dec 2026 22:53:45 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: gregkh@linuxfoundation.org,
+	jirislaby@kernel.org,
+	michal.simek@amd.com,
+	linux-serial@vger.kernel.org
+Cc: kees+treewide@kernel.org,
+	andriy.shevchenko@linux.intel.com,
+	soren.brinkmann@xilinx.com,
+	jakub.turek@elsta.tech,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH] serial: xilinx_uartps: register clk notifier after port setup
+Date: Fri, 11 Dec 2026 22:53:42 +0800
+Message-ID: <20261211145343.1637616-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,77 +61,143 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa265988c0703a1kunm3cb1f7b0e2b12
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTUtDVktKHRgfHktKQ0tMHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=cw4DIGESMhJC2zn4vB3qRdiGgwuO3S0FkWQ5oJDQSqGxn6pEP7X1f5Y6y8PfWo341Yahd71MHGfy6qHfx66/khVUxIZ9lf7y/Yyuq6F3ZoGdzU0CsVk/IMhHQujsuGPHxLrmXAS0zRXDiswPNKztc2Dw+BuQh+VkfkumiVl6DjQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=DeKceXHvrGSxbr2wRMcrTherJEazyJWz+jwDs9T5+Ec=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, 4 Dec 2026, Praneeth Balasubramanian wrote:
+cdns_uart_probe() publishes the clock rate-change callback before the
+port pointer it uses exists: clk_notifier_register() is called at
+drivers/tty/serial/xilinx_uartps.c:1754, while
+	cdns_uart_data->port = port;
+only happens at :1784 (master 07aa4b02beee).  The callback resolves the
+driver data with to_cdns_uart(nb) and dereferences the port at once, so
+a rate change on uartclk delivered in that window runs with
+cdns_uart->port == NULL.
 
-> hdaps_invert_store() sets hdaps_invert and calls hdaps_calibrate()
-> without hdaps_mtx. The comment above hdaps_calibrate() says that callers
-> must hold the mutex, and hdaps_calibrate_store() and
-> hdaps_mousedev_poll() do. hdaps_calibrate() reads the axes with
-> __hdaps_read_pair(), which runs a refresh/read/complete sequence on the
-> embedded controller's I/O ports and then applies hdaps_invert.
-> 
-> A write to the invert attribute can therefore interleave its port
-> accesses with those of the input poller. The poller can also use
-> rest_x/rest_y while they are being recalibrated, or together with an
-> hdaps_invert value they were not measured with. Both lead to wrong
-> position reports.
-> 
-> Take hdaps_mtx around the update, as hdaps_calibrate_store() does.
-> 
-> The missing lock was found by a static check that turns the locking rule
-> in a function's comment into a Clang context-analysis requirement on its
-> callers.
-> 
-> Fixes: 860e1d6b46bd ("[PATCH] updated hdaps driver.")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
-> ---
-> 
-> Notes:
->     This was found by a compiler-based check, part of research at UCSB SecLab.
->     The locking rule stated in the kernel-doc comment of the called function
->     was turned into a Clang context-analysis requirement (__must_hold) on that
->     function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
->     caller. An LLM was used only to turn the comment into a machine-readable
->     rule; the report itself comes from the compiler. The patch and changelog
->     were drafted with Claude Opus 5.5. I reviewed the patch and take
->     responsibility for it.
->     
->     Testing: builds without new warnings with W=1 (x86_64, clang 23,
->     allmodconfig). Not runtime-tested; I do not have this hardware, and I
->     have not observed the race myself.
-> 
->  drivers/platform/x86/hdaps.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/platform/x86/hdaps.c b/drivers/platform/x86/hdaps.c
-> index f11f726d2062..993d9889fbf9 100644
-> --- a/drivers/platform/x86/hdaps.c
-> +++ b/drivers/platform/x86/hdaps.c
-> @@ -435,8 +435,10 @@ static ssize_t hdaps_invert_store(struct device *dev,
->  	    invert < 0 || invert > HDAPS_BOTH_AXES)
->  		return -EINVAL;
->  
-> +	mutex_lock(&hdaps_mtx);
->  	hdaps_invert = invert;
->  	hdaps_calibrate();
-> +	mutex_unlock(&hdaps_mtx);
->  
->  	return count;
->  }
-> 
+cdns_uart_clk_notifier_cb() reads port->suspended before it handles the
+event; that load faults as a NULL pointer dereference at offset 0x1c4
+(offsetof(struct uart_port, suspended)) and kills the task running the
+notifier chain.
 
-Hi,
+Observed on a v7.4-rc6 test kernel with KASAN, with the driver bound to a
+stub clock whose rate is changed in that window:
 
-Thanks for the patch. I've now applied this to the review-ilpo-next 
-branch.
+ BUG: KASAN: null-ptr-deref in cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
+ Read of size 1 at addr 00000000000001c4 by task repro/83
+ CPU: 1 UID: 0 PID: 83 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
+  notifier_call_chain+0x5d/0x1e0
+  __clk_notify+0xe4/0x140
+  clk_propagate_rate_change+0xf9/0x110
+  clk_set_rate+0x48/0xa0
+  kthread+0x1dc/0x220
+  ret_from_fork+0x3ca/0x530
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 00000000000001c4
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-It would be also useful, in addition to this, add lockdep_assert() calls 
-to functions that explain their context only in a comment, so any other 
-violation can be caught by lockdep.
+Move the clk_notifier_register() call after uart_add_one_port() has
+succeeded, so the callback cannot run before cdns_uart->port is set.
+The registration only warns and continues on failure, so no later
+failure path needs to unregister; the err_out_clk_notifier label and
+its clk_notifier_unregister() are removed, and the two failure exits
+that previously jumped there now go straight to err_out_clk_disable.
 
+Fixes: c4b0510cc157 ("tty: xuartps: Dynamically adjust to input frequency changes")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested in a QEMU guest on a v7.4-rc6 kernel with KASAN and lockdep
+(CONFIG_COMMON_CLK=y), with the xilinx_uartps module built from the
+unmodified source bound to a stub clock and platform device from a
+test module; a kretprobe test module holds the probe thread after
+clk_notifier_register() and the stub module's thread calls
+clk_set_rate() on the stub clock inside that window: the NULL
+dereference in cdns_uart_clk_notifier_cb() reproduced in 3/3 runs;
+with this patch applied, no NULL dereference in 1/1 run (that run
+still hits a separate bug introduced by the same commit, a division
+by zero in cdns_uart_calc_baud_divs() with cdns_uart->baud == 0,
+left for a separate fix).  checkpatch --strict: no errors or
+warnings, one CHECK on the alignment of the moved block, left
+unchanged.  The patch applies to master 07aa4b02beee.
+
+A reproducer is available privately on request.
+
+ drivers/tty/serial/xilinx_uartps.c | 24 ++++++++++--------------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/tty/serial/xilinx_uartps.c b/drivers/tty/serial/xilinx_uartps.c
+index e8c4b1fa7658..02fcce551f72 100644
+--- a/drivers/tty/serial/xilinx_uartps.c
++++ b/drivers/tty/serial/xilinx_uartps.c
+@@ -1748,13 +1748,6 @@ static int cdns_uart_probe(struct platform_device *pdev)
+ 		goto err_out_clk_disable;
+ 	}
+ 
+-#ifdef CONFIG_COMMON_CLK
+-	cdns_uart_data->clk_rate_change_nb.notifier_call =
+-			cdns_uart_clk_notifier_cb;
+-	if (clk_notifier_register(cdns_uart_data->uartclk,
+-				&cdns_uart_data->clk_rate_change_nb))
+-		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
+-#endif
+ 
+ 	/* At this point, we've got an empty uart_port struct, initialize it */
+ 	spin_lock_init(&port->lock);
+@@ -1786,14 +1779,14 @@ static int cdns_uart_probe(struct platform_device *pdev)
+ 
+ 	rc = uart_get_rs485_mode(port);
+ 	if (rc)
+-		goto err_out_clk_notifier;
++		goto err_out_clk_disable;
+ 
+ 	cdns_uart_data->gpiod_rts = devm_gpiod_get_optional(&pdev->dev, "rts",
+ 							    GPIOD_OUT_LOW);
+ 	if (IS_ERR(cdns_uart_data->gpiod_rts)) {
+ 		rc = PTR_ERR(cdns_uart_data->gpiod_rts);
+ 		dev_err(port->dev, "xuartps: devm_gpiod_get_optional failed\n");
+-		goto err_out_clk_notifier;
++		goto err_out_clk_disable;
+ 	}
+ 
+ 	pm_runtime_use_autosuspend(&pdev->dev);
+@@ -1824,6 +1817,14 @@ static int cdns_uart_probe(struct platform_device *pdev)
+ 		goto err_out_pm_disable;
+ 	}
+ 
++#ifdef CONFIG_COMMON_CLK
++	cdns_uart_data->clk_rate_change_nb.notifier_call =
++			cdns_uart_clk_notifier_cb;
++	if (clk_notifier_register(cdns_uart_data->uartclk,
++				&cdns_uart_data->clk_rate_change_nb))
++		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
++#endif
++
+ #ifdef CONFIG_SERIAL_XILINX_PS_UART_CONSOLE
+ 	/* This is not port which is used for console that's why clean it up */
+ 	if (console_port == port &&
+@@ -1844,11 +1845,6 @@ err_out_pm_disable:
+ 	pm_runtime_disable(&pdev->dev);
+ 	pm_runtime_set_suspended(&pdev->dev);
+ 	pm_runtime_dont_use_autosuspend(&pdev->dev);
+-err_out_clk_notifier:
+-#ifdef CONFIG_COMMON_CLK
+-	clk_notifier_unregister(cdns_uart_data->uartclk,
+-			&cdns_uart_data->clk_rate_change_nb);
+-#endif
+ err_out_clk_disable:
+ 	clk_disable_unprepare(cdns_uart_data->uartclk);
+ err_out_clk_dis_pclk:
 -- 
- i.
+2.43.0
 
