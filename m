@@ -1,88 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979422;
-	b=2c0liQmnIr2iNO7Ww7F/0ByucquxqVOCXCBhs3dgrdbZMaPwYUYjPFV5bZSz94zPlDM3
-	 ddpZY+S1T4KFebkA4TLCdoIjQlABHf6il54NfXNk8qGMvGauday1c/s/KReERdi6N1w+q
-	 Rj1pAk1jsRmdYBC6BtY8ifhL6g2dfOHLcKxeL0sYZh0nhatEJ/oZpa58ALm8UZHQ242w0
-	 +whJZWahvpwgM5/EfySfGPYT3MouLLtB2uzsr4oTuFOext9++y7CT7XccdpIttp3G0XRq
-	 18wTy+aQW/SEVCZJ91s/GIOphorNZibCywR2ddb2eSBI9f53Fn+mX8+IEZGumWe1dJA==
+	t=1796979493;
+	b=KNZ/8EDhNqsHth6XUSHG1dPotH00F4Pohdmx+ELtKGp54vF+K1JxzLElFhHbU/0I9H7A
+	 1+WM+zrfY4pnfxEPypf1sy8UvyIxz9z2LqB1/hpXnbqhjaCKfZ14ncGvcG5o8Or2XtSll
+	 VA7JwVdE19vDSbcS8/NRkq66fomzETyIB0ISWJ1XSKgOVvpjRIsoGJr2BprhJZkZO8KF5
+	 EQEmWb5G+w0vcu6Z08cU0dxsYcQA8LbcwKwLDL2caS9zzhLjMdc6PJfvYLXZVDjmi/3K2
+	 ovK40X0Xd5+HsNGAnSuqk1S5C7F9x/Hh8KG1jc2fkjO6569Br+UbmWbchB3zrC5p1Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979493;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=1DTxYgJCWNJney8gylZ2cUnDztNalVARjirG5TDq0tE=;
-	b=zx+9W+QMg045c2RCP71wI1ErdhS/W7T32LvT03x1RQZr4spSKmOwNaTv5RKxAX7XGoIN
-	 vEu3AYpqNH1S+Bp4xvHJnAeMr9Jj4N5AmE4iI0XPZBmJu/iFoJkpEZDYyqpagmWvAZwzb
-	 FJ89pyvvmZq1wF6SUIipit+dokkC/a97xT7+jAB9dxmjWhXoQSgd8d2Sja2VIVpiKmEUl
-	 +nM0oKC1F25Ver5y1QorY3fQrogh/YDU59b7OVOya4D96LunMqEh4kWtOfTE3/xOkDB0E
-	 WaAvaFo7U46haPiC3leJKRT+tEIf/5NG2Eo5a5p+b8KPE0UTOAKF/9giOUFkoGdsF+w==
+	bh=uzOtdrbr6W8L58VnQjmWXZODPyxrK6ggU63RJHzrGKI=;
+	b=cKGzYw5USrzcdZmG+6WjTg1UPu9xI75GpFjFkNn7itx0oxKXYzVEZwE2AUBgDEL+CG8e
+	 4A6qY39HizjpMCvIzWBAoz2SfKfNSzUa9rvLMpMTkmTXLu0xiu/Zc6pnTH72BsbMVkJx2
+	 vfglIQLhVUVo6Cy0t4Aya5unMfC0UnrV9qZa9lo+gZI6yEcII8OBhuMVHxGGrfhE6anx+
+	 c3E+KzN3j1LOtG5cOb6cpZ1SBQJgRscSDLQsy8MRYYvuw4XIIl5u9V7d+aKjHhhnaPX7q
+	 kC3ZKjLd+jSJujOCTBEJ+08FsHCgvUNe8EHITjT5qeR5SwphEIM7TsHV9hT3l1G8HrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=dpwjgbRO;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h9c1307b;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA9A3606A680
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 08:57:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA9A3606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E92FF606A696
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 08:58:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E92FF606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=dpwjgbRO
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so5621665e9.2
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 00:57:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h9c1307b
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b61c698e77so1122c88.3
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 00:58:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796979420; x=1797584220; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:from:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1DTxYgJCWNJney8gylZ2cUnDztNalVARjirG5TDq0tE=;
-        b=dpwjgbROdgErpC+0otZDbVtvQjhBQoWHCe3GQNHgeLgyToPT5SBQjmKY8WF2VdrUJ8
-         URVh6z8Qn264rKBl4k5TtZJ+GQNal8ZXV3E5gSBWHEe1e9cyWHSif1Z8uT+B0XxoBpVQ
-         Sb0wHD7e92e6DkIT1cMO8bsvWcEQ76wIHcvE6kF2hLNl8A0f8gxJa40Rkfz8g2P3OZFG
-         /DiiNYf5Ny5vcCamRezzjdRQaH1BILzIC7+Q9XiDCnBl0PRbzl2A2q7Bl2Wf6WXAofUj
-         SkJN09sy/Z038FcZMQgKHtmtb7OVbZKbhyhiPOUXqiU29wKRQjSgclHXUTAKXthocpzq
-         /u+g==
+        d=gmail.com; s=20260707; t=1796979490; x=1797584290; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uzOtdrbr6W8L58VnQjmWXZODPyxrK6ggU63RJHzrGKI=;
+        b=h9c1307bHgozbyWMNVt474p8GhRNTDyXzndvZOZHBWOxRNdbQYC+J8q0sFQonEr/PM
+         jGOcfiTIpm5wmNsnm3adlJTDoV1+KcLwWkr2SgFaTnb5/ywIeD+Q7HRYbCAO3ewWZLRj
+         b0FSuuToop42+W213GRNrQpUlC4PsrmBwngfXxI3/p7UG1gm52agmxpsGYMEss1quTOa
+         8SXM5dyiMPZSKdxZFdudhb5syigTXtje0crPBI9KipgBe7CRJ/t2sQ4H0b2b4U7hFhmF
+         PW6RAY6ds2L5WKPNbMlUcZ1XAqJHtyj/RcCyo60R5AzouAGOhEbWOmaFbADe5gTQ1q0C
+         Oh3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979420; x=1797584220;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:from:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1DTxYgJCWNJney8gylZ2cUnDztNalVARjirG5TDq0tE=;
-        b=jXVU+R501Kqtyf5izp40OKqL/9SJqmed+/aNNdPG9mUsii+UnjngjLZLIgqyQSfGPC
-         lQ7qKE6BihdN/HQvsjfDZM+xRtwegDQeLPNdOyCI77GLFRkTl/SCPhHBk1xTA4YA1DUi
-         m24h8D27AcWu1JLlO0IvpLKCx16xEg+IOexys5zpqRqXBizFVXUSr4/Ji5yphjxTI/Hl
-         vy9aVMd4x0LI1x5PFqafxXnY8Zu+f5qtF8r9IcurUJE310lhpYwwjd9QFCOF/Wzk5eH+
-         chgU0cc6I1ivMQTJcz1eASQ7Rv+dtT8O2Bm2pV1WRP3vdjCVLB5sInFO4hrwnYMmrQnC
-         KgFQ==
-X-Forwarded-Encrypted: i=1; AL+hErFiKsWbguNuxFYwGijRpO9YYEXteFluDEYuW4RTH1q8hhVFNHvU7O2tXPeSfF37zy+tPYjPSJQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9mxgBW5vh5WqGGK4kCuGng0fENxALLcsrERKLu/NwT8CzuXoAE
-	5g2HtUJpC7x49J9WfYbl+oeBZkkYYHGTbPML28jWL/0qp4+ZDRbKA2QoRPAFZUO42YM=
-X-Gm-Gg: AZFdTZc7vcdUizwKah1gMU9mqDea65PDb2BBJVX4IX6ipx4knOjF6QXb5StTBPffKFg
-	UvW6az0jtldYEgvfOXHqT/8xHAau7hmF7aelqAL7b6boiiSYeIMsa3n8HWIqBGZ7Lctavnasxvv
-	wvZYTb6f7J3bvScPqSvcSzwLqDMnHtw6pIRad2XxZr4lu84G1nNDTU1daXl20jE/oekxnZXMJEK
-	i1p8qWmdx6yc3bwgmqWFSzu5LENZ3CuYlPtz/uw3w3716CXOc76vBcCm93FHbcaNpuoOxvrLFyx
-	LolRmy5xagrj6tKVUi55kAkEnNirKrpIhVFpAIoIymZUTWfaJXr1nwTyzX3KXTLOixsG37zrhaB
-	XfgLUM+ie87Sa5VYhR/YbLIBnKlwrQW/uxtb5q1uicte1sxfKr4wywPo5JK02gQW7eoEHIctNew
-	4FEyTMZO6kjitMlYHpd8wGSE4EdpLHZCFAzMfo1FCMI3mstVdGkdJnJaeDUm294p/PcCfcr2GTK
-	szpsUK//msrT3ZoKWCfj6OxX/WdIGHBGlFpURBsnZzmrjgiwV0FoaT54B+mXmYEsxJKhjkk+yU1
-	PLpcKOmGlxT0g+sWK976BLrOjq6GMkoMuLuHYWJDXOfPPWtSWvE=
-X-Received: by 2002:a05:600c:64c7:b0:4bb:ddc1:b729 with SMTP id 5b1f17b1804b1-4bc27a20e7cmr32082545e9.16.1796979420150;
-        Fri, 11 Dec 2026 00:57:00 -0800 (PST)
-Received: from [10.20.0.214] (ivokam.ddns.nbis.net. [109.121.139.111])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79d559sm29794695e9.9.2026.12.11.00.56.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 00:56:59 -0800 (PST)
-Message-ID: <4b945c2a-3d7a-454e-8685-ea3ba2b01aae@suse.com>
-Date: Fri, 11 Dec 2026 10:56:58 +0200
+        d=1e100.net; s=20260707; t=1796979490; x=1797584290;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uzOtdrbr6W8L58VnQjmWXZODPyxrK6ggU63RJHzrGKI=;
+        b=T8dgGe7lvM9BWoNxP6Cjhc3pa33uupE7gJYgkvsx0nl385DY5ynXyKS9E6yfh9FztH
+         O2ymGQA9fuxfuY/c49ka7r1ybyDi9b/XpEybQwSyMREESZNMXsDCbwONHI0oL3Qf23z3
+         gD4nBesqfelur2XizsfHwFIkvXSxif6sM7Kj5bJNVngUfWyysbqjA5OGp542vIwsZCS9
+         cKFnFxR9lJLWYY0L1KBhPmxYsm6NFHqwKHDNMg6RVXOQwRwc+5IjWsOdMFy4JgiNBBkU
+         tHn+BheKLWXjN9R84jlce33xhLa7DXQSpNjN5r+/FXPQfYGmaUq3nORrimi1KzSuprRi
+         LvQQ==
+X-Forwarded-Encrypted: i=1; AL+hErEyi69SdPHQqB02KFjJdgdDjydG/EEU/TH5CpA9s8/A9xJBLcPyIEvWwBmMvILo5rsgkuU/5h8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHb6M44eO/mQAyNA5ZNvppvRHiUhbs2X5wORzWVib2lyd0etoXZ
+	N60b548w5nay5w4KNzIWFoq9VUyrDYE9xSoAV8UzzT9F2rFgIwe4XvPo
+X-Gm-Gg: AZFdTZc2mQHk/cALmeFA8UpRpchPaTjBxNmgMySYC4iv5vXsrFMcg20Lsn9XnxHiYBB
+	PsjrJlRdbTLT0c82I5SldjwSr6oCDv2SZP7+ba1xtPOaEoipC9p+DYkWwXkih1SjdluI63ZMN8+
+	oAdC1dN/hnJymrLZEmpOQru+pjukIyr3oI+bFAUFCzwg+9qL7JtwnL+X9qpOi0bdggVqes7pmUt
+	/rzpZMIYSd4GieJW/hoZmc87dWeaxNhT2gE1RLXT6GDXNEaSIRij2dPZ9JCn5geHNNzf8+Vu68o
+	R5UEHXA7lRzfdtoVXgIJPxIcVkJ3AMnZsCptIqycb+S+DOtSmKPCFmbdyJ1mw/KweM8HhVW8/90
+	i8RXmGLmHcOY16Lbo/DCDbNOYSCxICfFcFJXBL8i/ma9L+zmXkCMhj0zF1BqcMLZdLHJvtP4VVD
+	uC9KBbC2YJ1y0tK3v/Xzm97cPs5K9xV3XYQFAHMthINPzFVbDGemccEJeyni2Xq6xHiAAH+Hm0i
+	MCFV5AsJTH9Z3vh11ljYbajiex8rAFJOXK/UhxGuXDtBX014RC0QFuVmrJFbmQFXz41hTauH2Va
+	BakvyjI+TCrJL0VKwhYLnsqUnCQxImoGi1gyw7qE3L+rSCVNB1cKjb7xrgGG
+X-Received: by 2002:a05:693c:8359:b0:36d:5fbc:8c8d with SMTP id 5a478bee46e88-389e35afeeamr2393326eec.2.1796979489938;
+        Fri, 11 Dec 2026 00:58:09 -0800 (PST)
+Received: from orangepi-5-plus.lan (45.62.127.193.16clouds.com. [45.62.127.193])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77f760asm3576664eec.29.2026.12.11.00.57.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 00:58:09 -0800 (PST)
+From: Frank Zhang <rmxpzlb@gmail.com>
+To: Sandy Huang <hjc@rock-chips.com>,
+	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	Igor Paunovic <royalnet026@gmail.com>,
+	Tim Surber <me@timsurber.de>
+Cc: dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v9] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks with PHY enable/disable
+Date: Fri, 11 Dec 2026 16:57:51 +0800
+Message-ID: <20261211085751.123514-1-rmxpzlb@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,158 +114,249 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] x86/devmem: Drop /dev/mem access for confidential
- guests
-To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "Li, Xiaoyao" <xiaoyao.li@intel.com>, "x86@kernel.org" <x86@kernel.org>
-Cc: "kees@kernel.org" <kees@kernel.org>, "mingo@kernel.org"
- <mingo@kernel.org>, "gregkh@linuxfoundation.org"
- <gregkh@linuxfoundation.org>, "Annapurve, Vishal" <vannapurve@google.com>,
- "suzuki.poulose@arm.com" <suzuki.poulose@arm.com>,
- "naveen@kernel.org" <naveen@kernel.org>,
- "dan.j.williams@intel.com" <dan.j.williams@intel.com>,
- "kas@kernel.org" <kas@kernel.org>, "arnd@arndb.de" <arnd@arndb.de>,
- "mpe@ellerman.id.au" <mpe@ellerman.id.au>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261130120003.136771-1-nik.borisov@suse.com>
- <aa236d7c-43b8-48f5-9a2c-ebd6b785c3bc@intel.com>
- <a98cf2ebd857de1c5dd95369c4b23379d48ed07a.camel@intel.com>
-From: Nikolay Borisov <nik.borisov@suse.com>
-Content-Language: en-US
-Autocrypt: addr=nik.borisov@suse.com; keydata=
- xsFNBGcrpvIBEAD5cAR5+qu30GnmPrK9veWX5RVzzbgtkk9C/EESHy9Yz0+HWgCVRoNyRQsZ
- 7DW7vE1KhioDLXjDmeu8/0A8u5nFMqv6d1Gt1lb7XzSAYw7uSWXLPEjFBtz9+fBJJLgbYU7G
- OpTKy6gRr6GaItZze+r04PGWjeyVUuHZuncTO7B2huxcwIk9tFtRX21gVSOOC96HcxSVVA7X
- N/LLM2EOL7kg4/yDWEhAdLQDChswhmdpHkp5g6ytj9TM8bNlq9I41hl/3cBEeAkxtb/eS5YR
- 88LBb/2FkcGnhxkGJPNB+4Siku7K8Mk2Y6elnkOctJcDvk29DajYbQnnW4nhfelZuLNupb1O
- M0912EvzOVI0dIVgR+xtosp66bYTOpX4Xb0fylED9kYGiuEAeoQZaDQ2eICDcHPiaLzh+6cc
- pkVTB0sXkWHUsPamtPum6/PgWLE9vGI5s+FaqBaqBYDKyvtJfLK4BdZng0Uc3ijycPs3bpbQ
- bOnK9LD8TYmYaeTenoNILQ7Ut54CCEXkP446skUMKrEo/HabvkykyWqWiIE/UlAYAx9+Ckho
- TT1d2QsmsAiYYWwjU8igXBecIbC0uRtF/cTfelNGrQwbICUT6kJjcOTpQDaVyIgRSlUMrlNZ
- XPVEQ6Zq3/aENA8ObhFxE5PLJPizJH6SC89BMKF3zg6SKx0qzQARAQABzSZOaWtvbGF5IEJv
- cmlzb3YgPG5pay5ib3Jpc292QHN1c2UuY29tPsLBkQQTAQoAOxYhBDuWB8EJLBUZCPjT3SRn
- XZEnyhfsBQJnK6byAhsDBQsJCAcCAiICBhUKCQgLAgQWAgMBAh4HAheAAAoJECRnXZEnyhfs
- XbIQAJxuUnelGdXbSbtovBNm+HF3LtT0XnZ0+DoR0DemUGuA1bZAlaOXGr5mvVbTgaoGUQIJ
- 3Ejx3UBEG7ZSJcfJobB34w1qHEDO0pN9orGIFT9Bic3lqhawD2r85QMcWwjsZH5FhyRx7P2o
- DTuUClLMO95GuHYQngBF2rHHl8QMJPVKsR18w4IWAhALpEApxa3luyV7pAAqKllfCNt7tmed
- uKmclf/Sz6qoP75CvEtRbfAOqYgG1Uk9A62C51iAPe35neMre3WGLsdgyMj4/15jPYi+tOUX
- Tc7AAWgc95LXyPJo8069MOU73htZmgH4OYy+S7f+ArXD7h8lTLT1niff2bCPi6eiAQq6b5CJ
- Ka4/27IiZo8tm1XjLYmoBmaCovqx5y5Xt2koibIWG3ZGD2I+qRwZ0UohKRH6kKVHGcrmCv0J
- YO8yIprxgoYmA7gq21BpTqw3D4+8xujn/6LgndLKmGESM1FuY3ymXgj5983eqaxicKpT9iq8
- /a1j31tms4azR7+6Dt8H4SagfN6VbJ0luPzobrrNFxUgpjR4ZyQQ++G7oSRdwjfIh1wuCF6/
- mDUNcb6/kA0JS9otiC3omfht47yQnvod+MxFk1lTNUu3hePJUwg1vT1te3vO5oln8lkUo9BU
- knlYpQ7QA2rDEKs+YWqUstr4pDtHzwQ6mo0rqP+zzsFNBGcrpvIBEADGYTFkNVttZkt6e7yA
- LNkv3Q39zQCt8qe7qkPdlj3CqygVXfw+h7GlcT9fuc4kd7YxFys4/Wd9icj9ZatGMwffONmi
- LnUotIq2N7+xvc4Xu76wv+QJpiuGEfCDB+VdZOmOzUPlmMkcJc/EDSH4qGogIYRu72uweKEq
- VfBI43PZIGpGJ7TjS3THX5WVI2YNSmuwqxnQF/iVqDtD2N72ObkBwIf9GnrOgxEyJ/SQq2R0
- g7hd6IYk7SOKt1a8ZGCN6hXXKzmM6gHRC8fyWeTqJcK4BKSdX8PzEuYmAJjSfx4w6DoxdK5/
- 9sVrNzaVgDHS0ThH/5kNkZ65KNR7K2nk45LT5Crjbg7w5/kKDY6/XiXDx7v/BOR/a+Ryo+lM
- MffN3XSnAex8cmIhNINl5Z8CAvDLUtItLcbDOv7hdXt6DSyb65CdyY8JwOt6CWno1tdjyDEG
- 5ANwVPYY878IFkOJLRTJuUd5ltybaSWjKIwjYJfIXuoyzE7OL63856MC/Os8PcLfY7vYY2LB
- cvKH1qOcs+an86DWX17+dkcKD/YLrpzwvRMur5+kTgVfXcC0TAl39N4YtaCKM/3ugAaVS1Mw
- MrbyGnGqVMqlCpjnpYREzapSk8XxbO2kYRsZQd8J9ei98OSqgPf8xM7NCULd/xaZLJUydql1
- JdSREId2C15jut21aQARAQABwsF2BBgBCgAgFiEEO5YHwQksFRkI+NPdJGddkSfKF+wFAmcr
- pvICGwwACgkQJGddkSfKF+xuuxAA4F9iQc61wvAOAidktv4Rztn4QKy8TAyGN3M8zYf/A5Zx
- VcGgX4J4MhRUoPQNrzmVlrrtE2KILHxQZx5eQyPgixPXri42oG5ePEXZoLU5GFRYSPjjTYmP
- ypyTPN7uoWLfw4TxJqWCGRLsjnkwvyN3R4161Dty4Uhzqp1IkNhl3ifTDYEvbnmHaNvlvvna
- 7+9jjEBDEFYDMuO/CA8UtoVQXjy5gtOhZZkEsptfwQYc+E9U99yxGofDul7xH41VdXGpIhUj
- 4wjd3IbgaCiHxxj/M9eM99ybu5asvHyMo3EFPkyWxZsBlUN/riFXGspG4sT0cwOUhG2ZnExv
- XXhOGKs/y3VGhjZeCDWZ+0ZQHPCL3HUebLxW49wwLxvXU6sLNfYnTJxdqn58Aq4sBXW5Un0Q
- vfbd9VFV/bKFfvUscYk2UKPi9vgn1hY38IfmsnoS8b0uwDq75IBvup9pYFyNyPf5SutxhFfP
- JDjakbdjBoYDWVoaPbp5KAQ2VQRiR54lir/inyqGX+dwzPX/F4OHfB5RTiAFLJliCxniKFsM
- d8eHe88jWjm6/ilx4IlLl9/MdVUGjLpBi18X7ejLz3U2quYD8DBAGzCjy49wJ4Di4qQjblb2
- pTXoEyM2L6E604NbDu0VDvHg7EXh1WwmijEu28c/hEB6DwtzslLpBSsJV0s1/jE=
-In-Reply-To: <a98cf2ebd857de1c5dd95369c4b23379d48ed07a.camel@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+The following panic was observed during system reboot. It can also be
+triggered by the following sequence:
 
+Enable the HDMI drm display and start audio stream on the HDMI PCM
+device, then switch the HDMI drm display to disable, stop and close
+audio stream.
 
-On 12/10/26 20:24, Edgecombe, Rick P wrote:
-> On Thu, 2026-12-10 at 13:50 +0800, Xiaoyao Li wrote:
->>> This means the kernel either needs: a mechanism to ensure consistent
->>> plus accepted "encrypted" mappings of this /dev/mem mmap() hole, close
->>> the hole by mapping the zero page in the mmap(2) path, block only BIOS
->>> data access and let typical STRICT_DEVMEM protect the rest, or disable
->>> /dev/mem altogether.
->>
->> For accesses to the < 1MB addr case, I think it's not a problem for TDX with
->> current kernel. Even if the kernel creates a mapping for the access, it
->> currently maps as private instead of shared. For TDX, the low 1MB addr is
->> always
->> mapped by the kernel as private. So no issue.
->>
->> But for *system RAM* above 1MB, it's possible the kernel maps it as shared
->> which
->> will conflict with the access via /dev/mem. I think STRICT_DEVMEM=y can avoid
->> this case totally.
->>
->> However, the access to iomem or an address without a backend, via /dev/mem is
->> still a problem for TDX. The access via /dev/mem is mapped as private, which
->> will cause EPT_VIOLATION to KVM and then KVM_EXIT_MEMORY_FAULT to userspace,
->> e.g., QEMU. The accessed GPA is not a RAM and cannot be private. QEMU
->> terminates
->> finally. CONFIG_IO_STRICT_DEVMEM cannot help. So I think we still come to same
->> simplest option to disallow /dev/mem entirely.
->>
->> Note, all my analysis is based on TDX. I'm not sure of the SEV-* case.
-> 
-> Ah, I thought I remembered that STRICT_DEVMEM is auto selected by TDX guest
-> config, but that is not actually the case. So yea to your point about shared
-> normal memory Xiaoyao. We could expect TDX guest kernels to have STRICT_DEVMEM
-> if they care about the issues. So I see it's valid, but lesser justification.
-> 
-> But for the private MMIO point, it seems we will need something like this patch.
-> Because there is no solution for users.
-> 
-> So, Nikolay, how about we just adjust the reasoning in the log? I do think the
-> mmap() reasoning given is wrong from what Dave shared on IRC. The mmap() issue
-> is a known gap for the original use case too. It would be better to not confuse
-> the history.
+Kernel panic - not syncing: Asynchronous SError Interrupt
+CPU: 6 UID: 1000 PID: 2348 Comm: pipewire ... 7.0.5+ #4 PREEMPT(full)
+Call trace:
+ ...
+ regmap_update_bits_base+0x70/0xa8
+ dw_hdmi_qp_bridge_clear_audio_infoframe+0x3c/0x58 [dw_hdmi_qp]
+ drm_bridge_connector_clear_audio_infoframe+0x2c/0x48 [drm_display_helper]
+ ...
+ dw_hdmi_qp_audio_disable+0x28/0xa8 [dw_hdmi_qp]
+ drm_bridge_connector_audio_shutdown+0x38/0x68 [drm_display_helper]
+ drm_connector_hdmi_audio_shutdown+0x28/0x40 [drm_display_helper]
+ hdmi_codec_shutdown+0x60/0x90 [snd_soc_hdmi_codec]
+ ...
+ snd_pcm_release_substream+0xcc/0x120 [snd_pcm]
+ snd_pcm_release+0x4c/0xc0 [snd_pcm]
+ ...
 
-How does the following read:
+The crash occurs when HDMI audio callbacks access registers after DRM
+atomic framework disabled the PHY.
 
-Nikolay reported that accessing BIOS data (first 1MB of the physical
-address space) via /dev/mem results in a "crash" / terminated VM
-(unhandled SEPT violation). See report [1] for details. This particular
-issue was fixed by 81256a50aa0f (x86/mm: Make memremap(MEMREMAP_WB).
+The root cause is a race condition exists between ALSA and DRM atomic
+framework. During a modeset disable sequence, the DRM path disables the
+PHY, while ALSA may still execute HDMI audio callbacks such as
+audio_shutdown(), leading to accessing registers while the PHY is down
+and eventually a kernel panic.
 
-Unfortunately this is not the end of the story as the following cases
-allow for a CoCo guest to cause a violation:
+Use `tmds_char_rate` as PHY state indicator, and use mutex lock to
+serialize PHY state transitions with HDMI audio callbacks, ensuring
+registers are only accessed while the PHY is enabled.
 
-- devmem access to "unaccepted" confidential memory,
+Fixes: fd0141d1a8a2 ("drm/bridge: synopsys: Add audio support for dw-hdmi-qp")
+Cc: stable@vger.kernel.org # 247695b19afc ("drm/bridge: dw-hdmi-qp: Return -EOPNOTSUPP in HDMI audio functions")
+Signed-off-by: Frank Zhang <rmxpzlb@gmail.com>
+Reviewed-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Tested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com> # Radxa ROCK 5B (RK3588)
 
-- For *system RAM* above 1MB, it's possible the kernel maps it as shared 
-which
-   will conflict with the access via /dev/mem
+---
+Changes in v2:
+- Move drm_atomic_helper_connector_hdmi_clear_audio_infoframe() inside
+  the if (hdmi->tmds_char_rate) of dw_hdmi_qp_audio_disable().
+- Link to v1: https://lore.kernel.org/all/20260416093150.13853-1-rmxpzlb@gmail.com/
 
-- Accessing an address without a backing memory, as such access via
-   /dev/mem is mapped private, which in turn would cause an
-   EPT_VIOLATION, which eventually will be propagated to QEMU as
-   KVM_EXIT_MEMORY_FAULT and result in guest termination
+Changes in v3:
+- Add a tmds_char_rate guard in clear_audio_infoframe path.
+- Decouple write_audio_infoframe from clear_audio_infoframe.
+- Balance the PKTSCHED_AMD_TX_EN bit enable/disable.
+- Link to v2: https://lore.kernel.org/all/20260418101936.7731-1-rmxpzlb@gmail.com/
 
-Additionally SEV-SNP also suffers from crashes when the first megabyte
-of memory is accessed via /dev/mem. In summary, it is fraught to allow
-uncoordinated userspace mapping of confidential memory.
+Changes in v4:
+- Update panic stack on 7.0.5.
+- Link to v3: https://lore.kernel.org/all/20260423081514.15444-1-rmxpzlb@gmail.com/
 
-While there is an existing mitigation to simulate and redirect access to
-the BIOS data area with STRICT_DEVMEM=y, it is insufficient.
-Specifically, STRICT_DEVMEM=y traps read(2) access to the BIOS data
-area, and returns a zeroed buffer.  However, it turns out the kernel
-fails to enforce the same via mmap(2), and a direct mapping is
-established. This is a hole, and unfortunately userspace has learned to
-exploit it [2].
+Changes in v5:
+- Reuse the origin dw_hdmi_qp_bridge_clear_audio_infoframe and add
+  tmds_char_rate guard in new callback function.
+- Link to v4: https://lore.kernel.org/all/20260512103153.8861-1-rmxpzlb@gmail.com/
 
-This means the kernel either needs: a mechanism to ensure consistent
-plus accepted "encrypted" mappings of this /dev/mem mmap() hole, close
-the hole by mapping the zero page in the mmap(2) path, block only BIOS
-data access and let typical STRICT_DEVMEM protect the rest, or disable
-/dev/mem altogether.
+Changes in v6:
+- Add mutex and state to serialize HDMI audio callbacks with the PHY enable/disable.
+- Link to v5: https://lore.kernel.org/all/20260908070220.41574-1-rmxpzlb@gmail.com/
 
-The simplest option for now is to revoke memory access via /dev/mem for
-confidential guests. Require confidential guest userspace to jettison
-legacy dependencies on /dev/mem similar to how other legacy mechanisms
-are jettisoned for confidential operation. Recall that modern methods
-for BIOS data access are available like /sys/firmware/dmi/tables.
+Changes in v7:
+- Update commit message, add more triggering sequences.
+- Rebase patch to mainline v7.4-rc2, clean up the connector reference in
+  phy init fail path.
+- Link to v6: https://lore.kernel.org/lkml/20260915103433.13163-1-rmxpzlb@gmail.com/
+
+Changes in v8:
+- Reuse tmds_char_rate & mutex in dw_hdmi_qp as phy indicator and lock.
+- Reduce lock scope in atomic enable/disable.
+- Rebase patch to branch: drm-misc-next.
+- Link to v7: https://lore.kernel.org/all/20261112101155.47777-1-rmxpzlb@gmail.com/
+
+Changes in v9:
+- Drop the first trigger case.
+- Modify mutex comment in struct dw_hdmi_qp.
+- Simplify tmds_char_rate assignment in dw_hdmi_qp_bridge_atomic_enable().
+- Add backport dependency commit to Cc: stable@vger.kernel.org.
+- Drop Tested-by tags from Igor Paunovic & Tim Surber due to lock changes.
+  A new round of testing would be appreciated.
+- Add Reviewed-by and Tested-by tags from Cristian Ciocaltea.
+- Link to v8: https://lore.kernel.org/all/20261207102634.179537-1-rmxpzlb@gmail.com/
+
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+index 984220928836..50fcbff7c416 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+@@ -82,7 +82,10 @@ struct dw_hdmi_qp {
+ 	struct regmap *regm;
+ 	int main_irq;
+ 
+-	/* Guards curr_conn between atomic hooks and HPD notify readers */
++	/*
++	 * Guards curr_conn and tmds_char_rate, which are updated by the atomic
++	 * hooks and read from the HPD notify and HDMI audio paths.
++	 */
+ 	struct mutex mutex;
+ 	struct drm_connector *curr_conn;
+ 	unsigned long tmds_char_rate;
+@@ -262,6 +265,7 @@ static int dw_hdmi_qp_audio_enable(struct drm_bridge *bridge,
+ {
+ 	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
+ 
++	guard(mutex)(&hdmi->mutex);
+ 	if (!hdmi->tmds_char_rate)
+ 		return -EOPNOTSUPP;
+ 
+@@ -278,23 +282,24 @@ static int dw_hdmi_qp_audio_prepare(struct drm_bridge *bridge,
+ 	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
+ 	bool ref2stream = false;
+ 
+-	if (!hdmi->tmds_char_rate)
+-		return -EOPNOTSUPP;
++	scoped_guard(mutex, &hdmi->mutex) {
++		if (!hdmi->tmds_char_rate)
++			return -EOPNOTSUPP;
+ 
+-	if (fmt->bit_clk_provider | fmt->frame_clk_provider) {
+-		dev_err(hdmi->dev, "unsupported clock settings\n");
+-		return -EINVAL;
+-	}
++		if (fmt->bit_clk_provider | fmt->frame_clk_provider) {
++			dev_err(hdmi->dev, "unsupported clock settings\n");
++			return -EINVAL;
++		}
+ 
+-	if (fmt->bit_fmt == SNDRV_PCM_FORMAT_IEC958_SUBFRAME_LE)
+-		ref2stream = true;
++		if (fmt->bit_fmt == SNDRV_PCM_FORMAT_IEC958_SUBFRAME_LE)
++			ref2stream = true;
+ 
+-	dw_hdmi_qp_set_audio_interface(hdmi, fmt, hparms);
+-	dw_hdmi_qp_set_sample_rate(hdmi, hdmi->tmds_char_rate, hparms->sample_rate);
+-	dw_hdmi_qp_set_channel_status(hdmi, hparms->iec.status, ref2stream);
+-	drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
++		dw_hdmi_qp_set_audio_interface(hdmi, fmt, hparms);
++		dw_hdmi_qp_set_sample_rate(hdmi, hdmi->tmds_char_rate, hparms->sample_rate);
++		dw_hdmi_qp_set_channel_status(hdmi, hparms->iec.status, ref2stream);
++	}
+ 
+-	return 0;
++	return drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
+ }
+ 
+ static void dw_hdmi_qp_audio_disable_regs(struct dw_hdmi_qp *hdmi)
+@@ -323,6 +328,7 @@ static void dw_hdmi_qp_audio_disable(struct drm_bridge *bridge,
+ 
+ 	drm_atomic_helper_connector_hdmi_clear_audio_infoframe(connector);
+ 
++	guard(mutex)(&hdmi->mutex);
+ 	if (hdmi->tmds_char_rate)
+ 		dw_hdmi_qp_audio_disable_regs(hdmi);
+ }
+@@ -560,7 +566,6 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
+ 		mode = &crtc_state->mode;
+ 
+ 		op_mode = 0;
+-		hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
+ 
+ 		ret = drm_connector_hdmi_enable_scrambling(connector, conn_state);
+ 		if (ret)
+@@ -578,11 +583,14 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
+ 		dev_dbg(hdmi->dev, "%s mode=DVI\n", __func__);
+ 	}
+ 
++	hdmi->phy.ops->init(hdmi, hdmi->phy.data);
++
+ 	drm_connector_get(connector);
+-	scoped_guard(mutex, &hdmi->mutex)
++	scoped_guard(mutex, &hdmi->mutex) {
+ 		hdmi->curr_conn = connector;
+-
+-	hdmi->phy.ops->init(hdmi, hdmi->phy.data);
++		if (!op_mode)
++			hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
++	}
+ 
+ 	dw_hdmi_qp_mod(hdmi, HDCP2_BYPASS, HDCP2_BYPASS, HDCP2LOGIC_CONFIG0);
+ 	dw_hdmi_qp_mod(hdmi, op_mode, OPMODE_DVI, LINK_CONFIG0);
+@@ -601,10 +609,9 @@ static void dw_hdmi_qp_bridge_atomic_disable(struct drm_bridge *bridge,
+ 			drm_connector_put(hdmi->curr_conn);
+ 			hdmi->curr_conn = NULL;
+ 		}
++		hdmi->tmds_char_rate = 0;
+ 	}
+ 
+-	hdmi->tmds_char_rate = 0;
+-
+ 	connector = drm_atomic_get_old_connector_for_encoder(state, bridge->encoder);
+ 	drm_connector_hdmi_disable_scrambling(connector);
+ 
+@@ -699,10 +706,8 @@ static int dw_hdmi_qp_bridge_clear_spd_infoframe(struct drm_bridge *bridge)
+ 	return 0;
+ }
+ 
+-static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
++static int dw_hdmi_qp_clear_audio_infoframe_regs(struct dw_hdmi_qp *hdmi)
+ {
+-	struct dw_hdmi_qp *hdmi = bridge->driver_private;
+-
+ 	dw_hdmi_qp_mod(hdmi, 0,
+ 		       PKTSCHED_ACR_TX_EN |
+ 		       PKTSCHED_AUDS_TX_EN |
+@@ -712,6 +717,17 @@ static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
+ 	return 0;
+ }
+ 
++static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
++{
++	struct dw_hdmi_qp *hdmi = bridge->driver_private;
++
++	guard(mutex)(&hdmi->mutex);
++	if (!hdmi->tmds_char_rate)
++		return 0;
++
++	return dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
++}
++
+ static void dw_hdmi_qp_write_pkt(struct dw_hdmi_qp *hdmi, const u8 *buffer,
+ 				 size_t start, size_t len, unsigned int reg)
+ {
+@@ -806,7 +822,11 @@ static int dw_hdmi_qp_bridge_write_audio_infoframe(struct drm_bridge *bridge,
+ {
+ 	struct dw_hdmi_qp *hdmi = bridge->driver_private;
+ 
+-	dw_hdmi_qp_bridge_clear_audio_infoframe(bridge);
++	guard(mutex)(&hdmi->mutex);
++	if (!hdmi->tmds_char_rate)
++		return -EOPNOTSUPP;
++
++	dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
+ 
+ 	/*
+ 	 * AUDI_CONTENTS0: { RSV, HB2, HB1, RSV }
+-- 
+2.56.1
 
