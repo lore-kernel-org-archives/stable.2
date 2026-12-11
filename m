@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796963086;
-	b=xy4V7sZJeH6QO7T0AwzFb/0GKjgUEq6utI0/XuKAOlxBq9sylDc5xaSut2IqYXTiHYD0
-	 JZ/RKqGkQV0hRmd/nTWJzODyOtEol+CWtzue+tHdFyFPGn/gjXCCbXqsS/TgDuLAWdryS
-	 uof7MQd1Q0D/3ZvPHV5WdoHSSk71SmFd/jFQjCIccDW7n9bigYRtHHCLY4Y7ICXq44Yjk
-	 ZzIOmAeeHmnJjx72BCxxxWjOmA9vDoZLF4s029NIdYlAX9VTnF2UlMHIDwuJnv+jiIk4s
-	 2qxfARO4Lqn+RLiAJeeKXhe21JcVVIuYyYqxvYDGvL3kX7UkEgejqNfTgiQg+Oy8gng==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796963086;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TM70KEjzMzgnzy2Ra2xhCS8eikTSpxbe3vvysw4g7tk=;
-	b=tGg5F8kNFj0SKsWFFJ+z4tpDhXexqeZGKxxOp4GJGXMovaDi33SCJEB5LwyPxwCpl+Vg
-	 a1C7d6KAR1Yk83PKrE5FTYtNUXRF9DzvOnRQoePqyIcSZgMQGhyFo7CbvTLSXyMTdBnG0
-	 tdA27HQuz/g6eg/n4YHAPVFe3FR7Ed0dzcxkORtLOy3EY0pacn5OqWhdAj3i4ipY3dmE+
-	 VjYBWOhOOCxM/lwgwJwUY8C+tll8iC6g+P+uSFdoNJlW0LIK0J4ApotvZtvUOMkEHYpju
-	 t6qZk+nT0lRQwqqtlHta/qzinOaXcjDImF+SqzfspzOy4voI3LRMUjVup+vqMIEtcxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vb7Wn+sw;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796964631;
+	b=1n2Yov85lPltVFsgq6r0jv8s5DGygDk+DaqUwZSkdrwpusBOOkxazKZXGpozbD5O9vJ2
+	 3CnkN5aH/m4MpEQtPbRWpNc7cTb+7w0BMObELaJHkk9v7r4gycVWHcC5higiWCIudROH4
+	 dLHmg463InYpI8MA2MTFCclMtykZDBFJ+Am3xXxtXuz+4X5NLJThqDfXqI4j+F/QgNBJ5
+	 Cnh2J7wMw1rxJLmOKcxViMBNc0oL+1BUzwL5TWxM8r25tSMvpr/GfwoccSAIVZDiBfZmS
+	 6fRoq5ciCi4nPQ94OV0LU+Wqy8bNxmvwYs71s4p5X+7RH7UwLGSSd/tceP2/26Nzfkg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796964631;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tdat+v9pYeLwDlqgQhUpcBN3DrmzC2zA3g6QyZxpNtc=;
+	b=QnhaAQ3SEbSsQbLLjFB0PYomXoMDysTqgLMLf7qttTjY1N/HhDkuaDbeq6eOXXNKL9Cr
+	 ntApkzWIOippWEZBlgsitTuoQ4lyKE0F2XoznOxoiBMaY9Ss05kBjCGtkaRQPOv4iCoX1
+	 Lwf1AttnKppERf41foLvLcC9m/k+QyupuxRhjIVJcmh1/gG79m2I+pNuS22ym9KgNalvQ
+	 LHDhgGY/agrmoB/8v/mIPvy6gymW2Av53U48F3ANfK0Du5vveQv551C7eeru08RwhfwDe
+	 5SieviVbm9XSMc2qdoerPcYz4rjTeGwqOqqOHaaU/4/iv0r70nacvQQrqHk06LxqHvQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQxznCYw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4118606A31A;
+	Fri, 11 Dec 2026 04:50:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQxznCYw
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796964631;
+	b=ysJ4aMBE1u1s8WpFp8p+Ti1HjLbYdz4TBb3drIHloNZL4z3A7niWQVBl86cIZUwM6sw9
+	 o8kqmpLKd+Jk48+WQt5aR+wD32xC8Uv/SCI62r4cwyQksIX9ZaqTfmXvS3twtHGABdeJx
+	 8SLfTB9ER9noG0BB4snMbTFPXNkKfFZ6hHmm8tTq3HhpKnJzNOFMMvTppXdlfpc7GuefP
+	 F5rng+dCxerFoXr4I9H+etF/U84ROWg56K6f4te/VEMdxNR8kV0mpxF6mORBWHXqb2zfy
+	 vKCxKGrv6JJ5WE59CBg8VkI74+VlXp/EZQIX7pQAdfv8Kjl6Tkojqz1UyO3DmX9Meuw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796964631;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tdat+v9pYeLwDlqgQhUpcBN3DrmzC2zA3g6QyZxpNtc=;
+	b=Vu7qJwkIJzP4mmtdTTHdlgxP4d7JRjqYyDrpDW7X7xdu8ZO9bSeoPTHcK9CIFyEJjVDW
+	 h2y5Igyu7Z12IwR/GsXshs5H5VZULA5KcgRgm+t2tz5TxTlu40GaKXbzmBoSz0VxnH2+4
+	 jtRZBakBr1bkVLkeAeQrgA1tgy82vmQAkaVZdhepU9I3HuEW9byIRCtyBW2Tb7OfiWJoB
+	 KhvhwYLq1Bt9NDQqsB034qiRXmrAFxd8k+inh801xNdKQLP362t0j4ng6yjn6DXQceMni
+	 8iBrvG6QWccbwPa9HAFENHNAPkW54wA+rE+H6Q/+dWMhOx+FT1i9KP8GaOwOk+ZHcqg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D842606A31D
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 04:24:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D842606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vb7Wn+sw
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1aefd1bf74aso171663c88.1
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 20:24:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796963085; x=1797567885; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TM70KEjzMzgnzy2Ra2xhCS8eikTSpxbe3vvysw4g7tk=;
-        b=vb7Wn+swcMWNkwPWJNgSWmPNjoOYJnkqEQc+fS2HrFEGwXnu4yE/lHKZLQ3gAotW5T
-         xM43Zt6lrn6x61LNR75iaGGgQq0jBZnj4eypp/yk7zgUBRQnzyMFo375hsWjYmBrNK75
-         ASrQsUuEiatAw5TzSnqdpZ8DfUWGYiiQ+xQffJrBvXq0rgp6s1PE/zWQ4SvCeksG9IMf
-         X86puWiOAyAFwbcHo4x2R0M7gGFf1PvIDVCsz/eMZcFApZfd1JkGb1wRCuepfXuwVKv9
-         DZdex2hf26gatKawdlFNGC+bhcw+giSuYKKgTmL21Vapjb0FWsH5wo3meJtnquYKNMeo
-         H9Bw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796963085; x=1797567885;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TM70KEjzMzgnzy2Ra2xhCS8eikTSpxbe3vvysw4g7tk=;
-        b=kDwOZ5p1AfN6KMvfmZ/fWJ52t00x6Vzg7m5EgzCS5Ny4cjABi8Kcuxy3qWi0rIc3jq
-         TN4wE9Ja3e42mhzVXVn1JKChM2eSWNt843yfeSChHTICp69ZsiZexMX5C6AUJEmgDHVf
-         moQBeJP7d0g54mPDLG3Azt5//CLIpf5rskoK1zKiamScrIO7fJwgcCtfV4w7m1lQDE2N
-         tR9ywN4J0mOoRjvRV5VVEV5I1kqjHuFQ66oQEEq4K1phTfuFyNsh2/bCCGuqG8F5Kw7y
-         AnMBRGay+txNLMeYFeDBlby5yBPzUqW3k+pmXtsTz54iaiu56/5pHA/+m/BQKwpLU0df
-         vuKg==
-X-Forwarded-Encrypted: i=1; AL+hErH5KlsMgBiZ17rqD9+ehQyecLFtJtbyMB6EucrwUuLKoX+hyCUUm5TfUHFtlwO3GT8iAvrDn3c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ZfbmgLiDvlBE3bcbkmF7huHpG6txNiOl5Utx3Yt9mjbpBuz9v
-	h+xu0kPP1s13zENLo/tbdwGmDRLMK/E2amrftszgmoPNB/bv25361N2I
-X-Gm-Gg: AZFdTZcSJM35toFjkppUeDZDtOu+6cddIxIN2xFbrWYzhCPAORTOKJUM7DqFiPr474V
-	OkjfLCyGs9FvkFYTH9jwHOXj3voQksErnGu5oFNGs3v87hiy8nT/I6rRMykg6vTM3d7l2dym1PL
-	UQ9vauloxHKOBnOjaUkZfxMK5mN2cpSDoPi3/VwjkdTh5VB42k4pDeD91WLIak0h2RYS5cG2Q3s
-	oNAdsIl8EY3uqEMswaQ3Ns611KUTgeoGMaqHFhO6p3O1KGiFxh2agPWCrMQjCSTVsa/cB+oRcYe
-	MQdKNV1CriDmM06CeQjObAH+de8g6qI5F2ITXvFiVeuWQRvhBgsxnqgVsskAy8q5qLZ6wppze9x
-	Bdf+3oGslp5J1C7+NHxI5KhhZKfNTsBG+tHTO4mzJw6gzcyhpJthj4FwRRYX4cUHegMwhh+QvMO
-	a95NNHK/WxV1UoJv2V6PP075rN8JnjZaUEm31XuKKGX5S+ZFjb+43DJ7kgBneWZ1vtknMly3epX
-	Wd3tfyyYGiTMqHK/tdFXwWA2g/QtdAh13eZ6kUUmuapyjsN8eMpAy5c2ICL6egMUb9lBVVx0AsP
-	hNnaStnp++SkoNfTQr6ExmAa3FwhvW8B/9x+ZPJoa0E/8vR5f3snUC8nCjgaKywgB6W8GZOeImP
-	2bbBIkUqWWbrhcrraGtrHnMO/JqY5ielTRY8tFdLxOb55rrGDIYv2+ec9k4UhwqyfSjV8OfHSIB
-	CcFAh0VfN+UXO3qwHbxBblxy7JRPSFhOOFSKCB5wyK5OyOVx4K9H023MPqaUU=
-X-Received: by 2002:a05:701a:cc06:20b0:1b3:be0d:696c with SMTP id a92af1059eb24-1b618d8ae03mr380633c88.1.1796963085098;
-        Thu, 10 Dec 2026 20:24:45 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c3c391sm1370765c88.14.2026.12.10.20.24.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 20:24:44 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Jean Delvare <jdelvare@suse.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Cc: linux-hwmon@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] hwmon: (it87) Fix the pwm4 to pwm6 automatic fan control attributes
-Date: Thu, 10 Dec 2026 20:24:31 -0800
-Message-ID: <20261211042431.787217-3-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211042431.787217-1-rosenp@gmail.com>
-References: <20261211042431.787217-1-rosenp@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id B91551F0092B;
+	Fri, 11 Dec 2026 04:50:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796964631;
+	bh=tdat+v9pYeLwDlqgQhUpcBN3DrmzC2zA3g6QyZxpNtc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XQxznCYwkwZsb4hLNXwGsf6AzbtswXAHZ+2eOf7m7XVnDf503lVpB/p0QJKnb4opv
+	 BFJHxstV5gCByOqwBwrVJKVEPoTuaXh6Q40Bl8EbuQmejfq4AJMLDc97Ee0g0ej6Ao
+	 4cXQQnOITqSVTedaSwcDAtb7j2DBdehML55TD/fsFwlO4fjms0z0NiKv3s4MrliYPt
+	 lnOcRtDKI5C/JlDwXN1lf7bkUNAHifAxGAFtRSemLcnCSWv9bYXfYyVubahL//S7JF
+	 2M9oyXY4g8skFyHoOuYTKFTNJIOD1YBVmZVD/k+8cqHAyWP+sfgtfhLiLPq7xF9fOj
+	 2fW35pz5AZ3mQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3632F524CE;
+	Fri, 11 Dec 2026 04:50:30 +0000 (UTC)
+From: Anubhav Gupta via B4 Relay <devnull+anubhav.gupta.rubrik.com@kernel.org>
+Date: Fri, 11 Dec 2026 04:50:30 +0000
+Subject: [PATCH v2] serial: 8250: always disable IRQ during UART_BUG_TXEN
+ startup test
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,99 +83,139 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-fix-uart-bug-txen-race-v2-1-eec0cfa10ef6@rubrik.com>
+X-B4-Tracking: v=1; b=H4sIABWBG2sC/3WNQQ6CMBBFr0Jm7Zi2EBVX3sOwaMsA1Qhk2hIM4
+ e4WjEuXL3n/vwU8sSMP12wBpsl5N/QJ1CED2+m+JXR1YlBCnaQSOTZuxqg5oIkthpl6ZG0JpSm
+ buikuSlkDaTwyJXM/vldf9tE8yIbtbTM658PA7708yc37Rcp/kUmixEKXQuRFXp+FvnE07J5HO
+ 7ygWtf1AyUCC8rPAAAA
+X-Change-ID: 20261203-fix-uart-bug-txen-race-1b9fdf4822cb
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ Peng Zhang <zhangpeng.00@bytedance.com>, stable@vger.kernel.org, 
+ Anubhav Gupta <anubhav.gupta@rubrik.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796964629; l=4777;
+ i=anubhav.gupta@rubrik.com; s=20261203; h=from:subject:message-id;
+ bh=hfoi1NjwT234MgUifBWu5qRY2Sb/UVaeUm61atPKia4=;
+ b=r7Hbla5iuhdn1OywwTH8c6FhLlL75KIQsIKS6gQFe5N6nmEzx8uSkGgp+JPxQr5eOr1F3xOxi
+ 4/I5aoIp76PCZC3UZB5Db8+oCRtfsw9umoIUSptApAs1woaNmgWmYSI
+X-Developer-Key: i=anubhav.gupta@rubrik.com; a=ed25519;
+ pk=SrvaJv28vz+1w046msUeF6SgDLZ6dshk9u9HNx0hy6g=
+X-Endpoint-Received: by B4 Relay for anubhav.gupta@rubrik.com/20261203 with
+ auth_id=1730
+X-Original-From: Anubhav Gupta <anubhav.gupta@rubrik.com>
+Reply-To: anubhav.gupta@rubrik.com
+Content-Transfer-Encoding: 7bit
 
-The automatic fan control attributes of pwm4 to pwm6 have two bugs:
+From: Anubhav Gupta <anubhav.gupta@rubrik.com>
 
-- The auto_point1_temp_hyst and auto_point{1,2,3}_temp attributes all
-  pass channel index 2, so they read and write the trip points of pwm3
-  instead of their own. Writing pwm4_auto_point2_temp changes the fan
-  curve of pwm3, and the pwm4 to pwm6 curves can't be read or changed.
+Commit 55d3b282b906 ("[PATCH] Serial: Mobility's 16550A ports need a
+helping hand") added the UART_BUG_TXEN startup self-test at a point
+where port->irq is already registered and enabled. Commit 24b98e8664e1
+("serial: 8250: always disable IRQ during THRE test") later added
+unconditional disable_irq(port->irq) / enable_irq() around
+serial8250_THRE_test() because the live interrupt handler races with
+the test's UART_IIR reads on SMP systems.
 
-- pwm4 to pwm6 have no auto_point4_temp attribute, but
-  it87_auto_pwm_is_visible() maps their attributes as if they had one.
-  pwmN_auto_start ends up on the auto_point4_temp slot, which is hidden
-  on chips with the newer automatic fan control, so pwm4_auto_start to
-  pwm6_auto_start never show up there.
+However, the second startup self-test immediately below it --
+serial8250_iir_txen_test(), called from serial8250_initialize() --
+toggles UART_IER_THRI and reads UART_IIR in the exact same way without
+disabling port->irq:
 
-Use the right channel index, and skip the missing auto_point4_temp
-slot when mapping the pwm4 to pwm6 attributes.
+	serial_port_out(port, UART_IER, UART_IER_THRI);
+	lsr_temt = serial_port_in(port, UART_LSR) & UART_LSR_TEMT;
+	iir_noint = serial_port_in(port, UART_IIR) & UART_IIR_NO_INT;
+	serial_port_out(port, UART_IER, 0);
 
-Fixes: 2cbb9c370fe3 ("hwmon: (it87) Support automatic pwm control on newer chips")
+guard(uart_port_lock_irqsave)(port) only disables interrupts on the CPU
+calling open(), while serial8250_default_handle_irq() on the IRQ-owning
+CPU reads UART_IIR before acquiring port->lock:
+
+	iir = serial_port_in(port, UART_IIR);
+	ret = serial8250_handle_irq(port, iir);
+
+When open() runs on a CPU other than the IRQ owner, enabling
+UART_IER_THRI legitimately asserts THRE and fires port->irq. If the
+IRQ-owning CPU executes its lockless serial_port_in(port, UART_IIR)
+before the startup CPU reads UART_IIR, that read clears the pending
+THRE interrupt in hardware (0xc2 -> 0xc1). The startup CPU then reads
+UART_IIR_NO_INT (0xc1) with UART_LSR_TEMT (0x60) and falsely sets
+up->bugs |= UART_BUG_TXEN while the port remains open (for /dev/console,
+the remainder of the boot).
+
+While spurious UART_BUG_THRE merely arms a backup timer, spurious
+UART_BUG_TXEN is fatal on Supermicro X11DPT-B servers with an Aspeed
+AST2500 eSPI virtual UART (ttyS1, 0x2f8, IRQ 3): writing THR before
+UART_IIR is read (1,039 / 100,000 [1.04%] guaranteed write-first bursts;
+1,872 / 300,000 across all UART_BUG_TXEN test arms, 100% with internal
+IIR=0xc2 pending, vs. 0 / 150,000 in normal read-first mode) leaves the
+edge-triggered eSPI Virtual Wire stuck HIGH, permanently silencing IRQ 3
+and blocking PID 1 once the 4 KB console xmit buffer fills.
+
+Empirical hardware verification on Supermicro X11DPT-B / AST2500:
+  - Startup probe (different CPU, IRQ 3 enabled): 146 / 10,000 (1.46%)
+  - Startup probe (same CPU as IRQ 3):              0 / 10,000 (0.000%)
+  - Startup probe (with IRQ 3 disabled):            0 / 30,000 (0.000%)
+  - Full OS reboots (unpatched, normal mode):       0 /  6,026 hangs
+  - Full OS reboots (UART_BUG_TXEN, nat + forced): 79 /    136 hangs
+  - Full OS reboots (patched, warm + cold soak):    0 / 10,118 hangs
+    and 0 / 10,118 false UART_BUG_TXEN flags (7,107 warm + 3,011 cold).
+
+Guard the scoped_guard(uart_port_lock_irqsave, port) block in
+serial8250_initialize() with disable_irq(port->irq) / enable_irq() when
+port->irq is non-zero (since serial8250_initialize() also runs for
+polled ports with port->irq == 0), matching serial8250_THRE_test() in
+sleepable open() context.
+
+Fixes: 55d3b282b906 ("[PATCH] Serial: Mobility's 16550A ports need a helping hand")
 Cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Signed-off-by: Anubhav Gupta <anubhav.gupta@rubrik.com>
 ---
- drivers/hwmon/it87.c | 27 +++++++++++++++------------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+Changes in v2:
+- Update Fixes: tag to 55d3b282b906 ("[PATCH] Serial: Mobility's 16550A
+  ports need a helping hand") and adjust the opening paragraph so
+  affected pre-6.1 stable kernels (such as 5.15) are covered.
+- Link to v1: https://patch.msgid.link/20261209-fix-uart-bug-txen-race-v1-1-4a900343d70a@rubrik.com
+---
+ drivers/tty/serial/8250/8250_port.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
-index a692b612d673..d0bfc8e3fa08 100644
---- a/drivers/hwmon/it87.c
-+++ b/drivers/hwmon/it87.c
-@@ -2203,13 +2203,13 @@ static SENSOR_DEVICE_ATTR(pwm4_freq, S_IRUGO, show_pwm_freq, NULL, 3);
- static SENSOR_DEVICE_ATTR(pwm4_auto_channels_temp, S_IRUGO,
- 			  show_pwm_temp_map, set_pwm_temp_map, 3);
- static SENSOR_DEVICE_ATTR_2(pwm4_auto_point1_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 1);
-+			    show_auto_temp, set_auto_temp, 3, 1);
- static SENSOR_DEVICE_ATTR_2(pwm4_auto_point1_temp_hyst, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 0);
-+			    show_auto_temp, set_auto_temp, 3, 0);
- static SENSOR_DEVICE_ATTR_2(pwm4_auto_point2_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 2);
-+			    show_auto_temp, set_auto_temp, 3, 2);
- static SENSOR_DEVICE_ATTR_2(pwm4_auto_point3_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 3);
-+			    show_auto_temp, set_auto_temp, 3, 3);
- static SENSOR_DEVICE_ATTR_2(pwm4_auto_start, S_IRUGO | S_IWUSR,
- 			    show_auto_pwm, set_auto_pwm, 3, 0);
- static SENSOR_DEVICE_ATTR(pwm4_auto_slope, S_IRUGO | S_IWUSR,
-@@ -2222,13 +2222,13 @@ static SENSOR_DEVICE_ATTR(pwm5_freq, S_IRUGO, show_pwm_freq, NULL, 4);
- static SENSOR_DEVICE_ATTR(pwm5_auto_channels_temp, S_IRUGO,
- 			  show_pwm_temp_map, set_pwm_temp_map, 4);
- static SENSOR_DEVICE_ATTR_2(pwm5_auto_point1_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 1);
-+			    show_auto_temp, set_auto_temp, 4, 1);
- static SENSOR_DEVICE_ATTR_2(pwm5_auto_point1_temp_hyst, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 0);
-+			    show_auto_temp, set_auto_temp, 4, 0);
- static SENSOR_DEVICE_ATTR_2(pwm5_auto_point2_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 2);
-+			    show_auto_temp, set_auto_temp, 4, 2);
- static SENSOR_DEVICE_ATTR_2(pwm5_auto_point3_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 3);
-+			    show_auto_temp, set_auto_temp, 4, 3);
- static SENSOR_DEVICE_ATTR_2(pwm5_auto_start, S_IRUGO | S_IWUSR,
- 			    show_auto_pwm, set_auto_pwm, 4, 0);
- static SENSOR_DEVICE_ATTR(pwm5_auto_slope, S_IRUGO | S_IWUSR,
-@@ -2241,13 +2241,13 @@ static SENSOR_DEVICE_ATTR(pwm6_freq, S_IRUGO, show_pwm_freq, NULL, 5);
- static SENSOR_DEVICE_ATTR(pwm6_auto_channels_temp, S_IRUGO,
- 			  show_pwm_temp_map, set_pwm_temp_map, 5);
- static SENSOR_DEVICE_ATTR_2(pwm6_auto_point1_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 1);
-+			    show_auto_temp, set_auto_temp, 5, 1);
- static SENSOR_DEVICE_ATTR_2(pwm6_auto_point1_temp_hyst, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 0);
-+			    show_auto_temp, set_auto_temp, 5, 0);
- static SENSOR_DEVICE_ATTR_2(pwm6_auto_point2_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 2);
-+			    show_auto_temp, set_auto_temp, 5, 2);
- static SENSOR_DEVICE_ATTR_2(pwm6_auto_point3_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 3);
-+			    show_auto_temp, set_auto_temp, 5, 3);
- static SENSOR_DEVICE_ATTR_2(pwm6_auto_start, S_IRUGO | S_IWUSR,
- 			    show_auto_pwm, set_auto_pwm, 5, 0);
- static SENSOR_DEVICE_ATTR(pwm6_auto_slope, S_IRUGO | S_IWUSR,
-@@ -2779,6 +2779,9 @@ static umode_t it87_auto_pwm_is_visible(struct kobject *kobj,
- 	if (index >= 33) {	/* pwm 4..6 */
- 		i = (index - 33) / 6 + 3;
- 		a = (index - 33) % 6 + 4;
-+		/* No auto_point4_temp, so auto_start and auto_slope move up */
-+		if (a >= 8)
-+			a++;
- 	}
+diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
+index 36b2b0a2c0..7a5b5fd92a 100644
+--- a/drivers/tty/serial/8250/8250_port.c
++++ b/drivers/tty/serial/8250/8250_port.c
+@@ -2319,11 +2319,18 @@ static void serial8250_iir_txen_test(struct uart_port *port)
  
- 	if (!(data->has_pwm & BIT(i)))
--- 
-2.56.1
+ static void serial8250_initialize(struct uart_port *port)
+ {
+-	guard(uart_port_lock_irqsave)(port);
+-	serial_port_out(port, UART_LCR, UART_LCR_WLEN8);
++	if (port->irq)
++		disable_irq(port->irq);
++
++	scoped_guard(uart_port_lock_irqsave, port) {
++		serial_port_out(port, UART_LCR, UART_LCR_WLEN8);
++
++		serial8250_init_mctrl(port);
++		serial8250_iir_txen_test(port);
++	}
+ 
+-	serial8250_init_mctrl(port);
+-	serial8250_iir_txen_test(port);
++	if (port->irq)
++		enable_irq(port->irq);
+ }
+ 
+ int serial8250_do_startup(struct uart_port *port)
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261203-fix-uart-bug-txen-race-1b9fdf4822cb
+
+Best regards,
+--  
+Anubhav Gupta <anubhav.gupta@rubrik.com>
+
 
