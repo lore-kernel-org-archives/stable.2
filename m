@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797014025;
-	b=lNSqt4I03AsWVSLvHukowQLLquwHIZED6Pki0JaF40u/0YF2xdC49WNQh2b2yV0ddO1m
-	 SDA+Hg//ivv4aR7LBfE8F9wPpBB5OvFPa2GmUE4rIxW5cyWaktVVyipMBOUDG0hvnShsd
-	 jn8BWR2Xo9NXgercNPUYMMwGRqtpoffEya3qk/dQHTVL00UEz3mf6I8q3UEYzPGh0lUTE
-	 fJ8oK0jKqiacli/rKj1a6ucRF5ejE/1t6ik10/YcM/cqnaoa5CfM6YvFHPOGilWo4lfT5
-	 +xktHzzqNbEp1saG3a4jOIKNjVSYrtC7/7eAF2X+weCM+97z+eHXQ4I1Qws8hoKUhlw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014025;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1m+rGpGzRaE0pJ2Rpq4a6FeURlkKO5yWIQm2/Qb066I=;
-	b=a6/nZtPPkdkcMWka+yo/irq/SW7/ubjPh7tJlI55NAJ1ROWj9pGBDVaovFKdVLz+2z05
-	 gr1iL7TSP/HX4QoXAgrVmiQJh1dpCohH3gLLy6e+LixPXMCn5RykZUZ7TVeHNFk6FacSp
-	 MPcQiCxyubmJlMAe0rO0P6oxxgcmw9yoehGYcRj+2+vRyJEn9sQomb/eSyeXmEP+9cwEA
-	 2b+cUORsJKHhdO/Jmwka2QgXDSCncsowzUSjjj/FEKGHd59dNetkHY/X5H+eoPJ9Zr7iO
-	 Py6rwTl5Dm1wKu9t7SM6Xbf7CCQw0OXZ7wS2eFzn+35CTsMtJ/57AdI3NlfwBDDW24A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUAc4tUh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D3A606A31A;
-	Fri, 11 Dec 2026 18:33:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUAc4tUh
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797014024;
-	b=VicQzoj/oFi2VXEfLpuLOXbUC4z7Jtsi0hGAal0En5HDaRPsbO1T+8b+SFf7/t4ChzU/
-	 jYrA+QeZEIs8g4tGrMj8PhB4ps8wCAWItBxZ6rHDvKmTEc3o8wDL2XJmnMBJzWMZAkhsi
-	 zvjROvCGOeMZDR2fGZ4lq1wloCB4wK1l8ZtT/iOew/cirZqmQwncz/NNSkaJgU7t2/qA4
-	 fP+3NUWkSfs1XddYQoOOhLn7spOgTAWETspjK4H6vVudh3Duz5JETwRuUHcPdkfe+Q+MQ
-	 AZMir0Fp9D1IGL0LDA8vAVUqzfhVXe/e5WzwVVKId8N4YtyQxSfhv8fHKAe2qcpkB/w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797014024;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1m+rGpGzRaE0pJ2Rpq4a6FeURlkKO5yWIQm2/Qb066I=;
-	b=yOpJAeQQjxjUAtNXjqbs12m/zZLx1f3bLiBfp7pJ/P7wcHlMTCc73LX87MC3YZrtuva7
-	 PQZENLzaQR3UHnVFA/RBc7+zOj/Kab9R4jGhNQI4ocPRS05j+WBzS/p3mYj1YC+eVCSXv
-	 rFxYDcBPJm6u37TTAAX4M/V5Ucr6kMXJ5d8izK2ZGMqenrLY0qaDs8F/Wk+sQ7hHdbfWK
-	 Pgpq8RfWvpGsWB4YLREcTYs+aao7ra962VLMRhbbl1TZvlbmp/kNDBomPNK2jBNh+GJbt
-	 xli6lBSOA20NJmWlLWL2ZCutg8M7iUkNCjeSJTGc6qzRrW0KmY9rSHiQRIKoHcOTHJA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797014229;
+	b=2jkDozKak+a99A32XsojvmerCFRDKx0ds4ys8jzJADzzz5zFVt+vs15a5TeDJwRRqRna
+	 RGzo0aDZt14eNNx4jYhl+tJZ7TL/YSdyMzq/jsPouNcZfPt1aBfUzdZ1XRrueklUqHhUQ
+	 zxWTRP7jwF/HkzE6Ebo3Ibe/FtOdwwITYoQwHRx0jbqNV/5nbT+TwZyEIi9xbcHi+7nsg
+	 ccPBOJRkuNf863WnTJJMuy7swwcZAG2NQrE20iVmlrCrmdqrgqbnZgktGWT5Vqzol1A76
+	 0n43yjKtzQ7YInWgCFhzbXRktASq4T+4VwQqF3UjJ/uDQGzfB1kn0pF7X1pUFvfiQCw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014229;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=F/CcHd9vOp+kq60H3/0B0Aan5XkbchXfDufxwPuUJSs=;
+	b=hBN8AtHm8OWRsnzP2+f9ln9vQxt2iXvsnDVc2NL0l24aVqEKg2d4DjmG2oRxu2eH05q1
+	 2tlSH7z0X4/vIsYSfb4/D74FV+rG7ymAlDcIMCvJKOmguCS2WJLm6bSExVCEydRFE4Fr5
+	 UDZz99edZO9WLg7l0THM57+GyvtTIi+bpa3+/Mr8W4PNOtRgrGipt8yu48iqvbIjSrasI
+	 lAzYVx/y9TQugvC+0p0tH3C/bVewy5amemjZfaw/iHLgvPnnLhKuGboFy1sqM/TXV7gqp
+	 1gsx7lJ37GVZjY75wZjVdZ5f8+DGPyAsMvBGqudPGRPC/yj5HPWyLzFlPU+3oBz7tYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dMHqtuL+;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0BBA91F01562;
-	Fri, 11 Dec 2026 18:33:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797014024;
-	bh=1m+rGpGzRaE0pJ2Rpq4a6FeURlkKO5yWIQm2/Qb066I=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=WUAc4tUhtc3nuqNZ/sExQVDk2EgE0xbjA3Pjc/i3qKfn4fHPQFeGwIF8KG4/3Kq8d
-	 XcR5A/Py2rbofltlHsPXwgRe50uB3s3Q3j8Rnpkg9h5JJ5f0mNr0VymaYGSnxkl1pu
-	 dQ7/u3bCspauCl5mA6o7/ttWn82Bb4Z8cin7kM1Ppk66nxE8AhmoSRCrK265uAOEzm
-	 LDpZ2b8O5tORQQQ9ALSxBWwTnZ6PgmczIOK4/PXKoE+TlHxO186fHpWdnB0xYKTH5O
-	 lbx4oOW6/fz+5rk+rjJSg7X4DuK38f4WhQ+Y8gEn8XcGsO1pM2b1ndRsTzMC3Hw2mA
-	 u1quWFGFKe99g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5D83A52994;
-	Fri, 11 Dec 2026 18:33:43 +0000 (UTC)
-From: Quinn Valencia Cecil via B4 Relay <devnull+qnncecil.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 12:33:41 -0600
-Subject: [PATCH] drm/vblank: Fix vblank count jumps from early restore
- timestamps
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89831606A31D
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 18:37:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89831606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dMHqtuL+
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f05bc71e01so7567905ad.0
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 10:37:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797014229; x=1797619029; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F/CcHd9vOp+kq60H3/0B0Aan5XkbchXfDufxwPuUJSs=;
+        b=dMHqtuL+nt0MWwZelkm6W5fQiJ7SqpleFIj9x+511QkQggftbxMQld4Sp0G4nPWtZV
+         USP7VBzlTT00cOkSnSVmPWiFMaKJuNN7SIzcHzbp5GpSXh9UGCZ+SIj4ufgPpUXCaGgx
+         6zO4Rvw97fxo2rTmdW4HHuDEH8TUKhWgMqr3a1ZKAfCVNZewsc/jbxu/FROfOSREcOGR
+         ORt18VaEx8kgSsV+2Y1VjF+JsdZdxwbyjyJtSUPr2C0yaEQ+4UE24Gmb8pnJzPccx9iD
+         dESPqoYHhasoFmXJpDCLSUqX6k6W2/7VtgEwicL0Ty0/qiKu9H2CWBNpALL6f4g4ect8
+         PTpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797014229; x=1797619029;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=F/CcHd9vOp+kq60H3/0B0Aan5XkbchXfDufxwPuUJSs=;
+        b=LUYw4OMCynGdGCvjhinpj+Vnz20fIb6I8MsE2KEg7UTWx3AZttZViZd7dRB6HkcNGp
+         dHUekzdpXG1klz5JM28Dfftxp+uA/s7JFHDn9vrXZiqEAtjST+ghMO8qXqHCfxN3RUiQ
+         jbWbGDNRUlNFQXfKc88yCAqFfR38NfZFQyQq4ow3nVqd6FugB9PuBYPcJal0ftL1Wtpx
+         v4FfmZ6bX6MAO/Ixd4Y7Unn/OJ5D1fo7ahVgUqZr6sqeVTvPxpArC6OcmF1OcVHeza88
+         mUrrff/yo7eJFiHE/SeloAoZPW+SxM6QzTmga8AnvVuwzgxEUUxB0iQlbQ+pATq+wtED
+         6CWA==
+X-Forwarded-Encrypted: i=1; AL+hErGsqzPTHyaqgkoXAcXTMHrr1CzOsqQGD46bKjHldjvfcsdjAV4gRSsXRz+JqivJkKqwfe6lELw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXskgv429lGD8TJ57k6IdJnGj+1HIA3hX+jF5AVUKQWKR3VEnY
+	+xf0C2t+b9mXPMFjZkLzMBEDwFx7ZwViOiw8H0jYISZ1z4Dqq1+uhR+R
+X-Gm-Gg: AZFdTZeybbwlXecxX9hdGh7r+R+TB1vqCktA2kXzDASbrLF4fI+BRsfsfX+5quyiEdm
+	W4IiQitI0T9x6gSKRcBINL5akau0S5NShdRYksoSIt8lvT0Osf5t70WsrxihMn1VbJx7U3HsEoZ
+	SvDn4NJUG9OeqE4y4ZTxzKr1zG3PIQxFe8HGHyUcCksJtV7eqVnewgo2LxRCu3yBzbcDOxj0br8
+	SW15o3OY9vN0T+unzbrQe8hYr3OGKDKjuDZCygY6msaJwmeNHVZchwyrDnUv2VzVBeVYt2pZ9Us
+	cIfGcCai0o58AeSwAhqNV20bTP8ANu/Xsd0a6Af6CksNUED+daYDCiZ6Kwe6ou6Zs1LwWmJZjKz
+	8RG0DRFLcKiEuPLkBnvuHjaNZQXw6Sp4lOjIKEeXPPfPPOmSuhyfuSS4ihOdsZvqjIeaT83WG/d
+	/rjJc8tGjSH6PHc4uY/wNetDHGH/3LzrCAzKongIjD8P5rBRC1IM7Mra87qg3r0COML5OJ36EeR
+	275shUDq4AuKeSZM5iaU9PF+xWtZlHfH/3Fv9gO6BlwBIrlWzBsVK1KTW/Kuukbx3xY2fvGupIw
+	yHC+hVsd+FA5ScuHunmjsVkzdXS9BtzN8T9RH3IuN74/Zxc=
+X-Received: by 2002:a17:903:190:b0:2f0:30ad:b9e4 with SMTP id d9443c01a7336-2f47bb09c77mr41603735ad.53.1797014228705;
+        Fri, 11 Dec 2026 10:37:08 -0800 (PST)
+Received: from penguine-hp-laptop15 ([157.15.88.34])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a364dsm23910895ad.49.2026.12.11.10.37.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 10:37:08 -0800 (PST)
+From: Swapnil Shinde <shindeswapnil028@gmail.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Swapnil Shinde <shindeswapnil028@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH bluetooth-next v5] Bluetooth: btusb: Fix RTL8723DE warm reboot
+Date: Sat, 12 Dec 2026 00:06:46 +0530
+Message-ID: <20261211183646.15826-1-shindeswapnil028@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211091324.10309-1-shindeswapnil028@gmail.com>
+References: <20261211091324.10309-1-shindeswapnil028@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,146 +100,147 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-vblank-restore-signed-v1-1-577106b6ecd7@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSw6DMAwFr4K8rlWCVAS9StVFPgbcT4JsQJUQd
- 2/SLufpzeygJEwK12oHoY2VU8xgThX4ycaRkENmaOqmNY0xuLmXjU8U0iUJofIYKeDQkWl7d6m
- 70EN2Z6GBP7/u7f5nXd2D/FJi5eGsEjqx0U9lSsIjx3OQNy48w3F8AeLv/wyaAAAA
-X-Change-ID: 20261211-vblank-restore-signed-f8e169b508d9
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
- Jani Nikula <jani.nikula@linux.intel.com>, 
- Aaron Erhardt <aer@tuxedocomputers.com>, 
- Werner Sembach <wse@tuxedocomputers.com>, intel-gfx@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- stable@vger.kernel.org, Quinn Valencia Cecil <qnncecil@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797014023; l=4785;
- i=qnncecil@gmail.com; s=20261211; h=from:subject:message-id;
- bh=dxMWFyoxcRtH9Y0ILI9xvQZSNv7/Va03ilCWTxg22e8=;
- b=4GnLs/X+fy1CcpVTTo45530q8y+MAIYXuz1CkZ7fpMITgucL9EFvt8WGMw0Tj07qtlMWX6Gmr
- SF6ficctFGDAODdIdYYzKD83Mzzc/ZYOQiERUqOJjBRmzyAyJJEVse1
-X-Developer-Key: i=qnncecil@gmail.com; a=ed25519;
- pk=8XBmUGk294cORClB3MXLETF1hYW2BweN2ETCto6fNBU=
-X-Endpoint-Received: by B4 Relay for qnncecil@gmail.com/20261211 with
- auth_id=1845
-X-Original-From: Quinn Valencia Cecil <qnncecil@gmail.com>
-Reply-To: qnncecil@gmail.com
 Content-Transfer-Encoding: 8bit
 
-From: Quinn Valencia Cecil <qnncecil@gmail.com>
+On Realtek RTL8723DE combo adapters (0bda:b009 / 10ec:d723), enabling
+USB runtime autosuspend puts the USB Bluetooth interface into L2/D2
+suspend while the PCIe Wi-Fi MAC remains active, wedging the shared
+power rail across a warm reboot when Bluetooth is toggled off mid-session.
+Additionally, btusb_driver omits a .shutdown callback, leaving Realtek
+firmware active across kernel_restart().
 
-drm_vblank_restore() estimates how many vblanks were missed while vblank
-interrupts were off from the difference between the current vblank
-timestamp and the last recorded one. That difference is kept in a u64,
-so a negative value wraps around and DIV_ROUND_CLOSEST_ULL() turns it
-into a huge frame count. The vblank counter then jumps forward by
-billions of frames (e.g. 2875957030 at 165 Hz).
+Disable USB autosuspend per-device for 0x0bda:0xb009 during probe (and
+skip the generic enable_autosuspend call at the end of probe), set
+HCI_QUIRK_NON_PERSISTENT_SETUP so turning Bluetooth off and back on
+mid-session reloads firmware cleanly, and add a .shutdown callback for
+0x0bda:0xb009 to clear remote wakeup, reset the controller, and stop
+USB URBs cleanly on reboot.
 
-A negative difference happens on Intel hardware with PSR. When PSR stops
-the timing generator, the scanline counter stalls and then jumps back to
-just before the start of active. The last timestamp, sampled just after
-vblank, gets adjusted forward to the next start of active, while the one
-sampled when vblank is enabled again gets adjusted backwards to the
-previous start of active. The difference can be almost a full frame
-negative.
-
-Userspace waiting for a specific vblank, such as the X server's Present
-extension under a compositor with vsync, then never gets its event
-because the counter has jumped far past the target, and the display
-freezes.
-
-Do the division signed. A result of -1 is expected in the case above and
-means no vblanks were missed. Anything more negative is unexpected, so
-warn once and treat it as 0 as well.
-
-Fixes: d0bb96b4be69 ("drm/vblank: Restoring vblank counts after device PM events.")
-Reported-by: Aaron Erhardt <aer@tuxedocomputers.com>
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15621
-Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Quinn Valencia Cecil <qnncecil@gmail.com>
+Signed-off-by: Swapnil Shinde <shindeswapnil028@gmail.com>
 ---
-Some background on how I got here. picom (with vsync) kept freezing on
-my Arrow Lake laptop (165 Hz eDP, PSR1), often within minutes of normal
-use. It was always stuck waiting for a Present completion event, and it
-turned out the eDP vblank counter had jumped forward by about 2.9
-billion frames, so the MSC the X server was waiting for never came.
+Changes in v5:
+- Rebase onto current bluetooth-next master.
 
-Tracing drm_vblank_restore() showed that the timestamp taken when vblank
-interrupts were turned back on was sometimes almost a full frame earlier
-than the last stored one. Every time, the scanline read back at that
-moment was 1199, one line before active on this 1200-line panel, and it
-only happened with PSR1 active. Ville explained why in the issue: PSR
-stops the timing generator and the scanline counter jumps back to just
-before active, so the new timestamp lands on the previous start of
-active. With the difference stored in a u64, that small negative number
-turned into a huge frame count.
+Changes in v4:
+- Scope btusb_shutdown() to 0x0bda:0xb009 so Intel, MediaTek, QCA, and
+  Broadcom controllers are unaffected; leave untested 2ff8:b011 unchanged.
+- Skip usb_enable_autosuspend() at the end of btusb_probe() for
+  0x0bda:0xb009 so probe does not undo usb_disable_autosuspend().
+- Drop usb_enable_autosuspend() from btusb_disconnect() so unbinding
+  does not switch the device into runtime "auto" mode.
+- Drop udev->do_remote_wakeup = 0 from btusb_shutdown() to avoid
+  unlocked bitfield writes and USB-core wakeup bookkeeping drift.
+- Keep calling hdev->shutdown() via BTUSB_NEEDS_SHUTDOWN_RESET even after
+  userspace closes hci0: gating on HCI_UP or omitting the late reset
+  reproduced the -71 / -EBUSY warm-reboot failure on 0x0bda:0xb009.
+- Verified system suspend/resume (S3/s2idle) alongside cold boots and
+  consecutive warm reboots on 7.3.6.
+- Add Cc: stable@vger.kernel.org.
 
-Aaron sent an earlier patch that warned on any negative diff:
-https://lore.kernel.org/lkml/20260108165139.1381835-1-aer@tuxedocomputers.com/
-Now that we know where the -1 comes from, Ville suggested doing the
-division signed, treating -1 as 0 and only warning on anything more
-negative, which is what this patch does.
+Changes in v3:
+- Shorten commit title to satisfy the 80-character gitlint limit.
 
-With it I've had no jumps and no WARN over several hours of use, an
-overnight suspend and docking. An earlier version of the fix also ran
-four days without a jump.
+Changes in v2:
+- Use per-device usb_disable_autosuspend() in btusb_probe() instead of
+  mutating module-global enable_autosuspend.
+- Set HCI_QUIRK_NON_PERSISTENT_SETUP for 0x0bda:0xb009 so firmware is
+  reloaded cleanly across userspace Bluetooth off -> on toggles.
+- Guard hdev->shutdown() with if (!err) after usb_autopm_get_interface()
+  in btusb_shutdown().
+- Confirmed across cold boots, consecutive warm reboots, and runtime
+  radio toggles on RTL8723DE with stock rtw88 (no rtw88 changes needed).
 
-I used Claude to help with the analysis and the patch; I reviewed and
-tested everything myself.
----
- drivers/gpu/drm/drm_vblank.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+Full dmesg logs and reboot state test matrix:
+https://github.com
 
-diff --git a/drivers/gpu/drm/drm_vblank.c b/drivers/gpu/drm/drm_vblank.c
-index 258b78a29c..cd6501c646 100644
---- a/drivers/gpu/drm/drm_vblank.c
-+++ b/drivers/gpu/drm/drm_vblank.c
-@@ -1591,7 +1591,7 @@ static void drm_vblank_restore(struct drm_device *dev, unsigned int pipe)
- 	ktime_t t_vblank;
- 	struct drm_vblank_crtc *vblank;
- 	int framedur_ns;
--	u64 diff_ns;
-+	s64 diff_ns;
- 	u32 cur_vblank, diff = 1;
- 	u32 max_vblank_count = drm_max_vblank_count(dev, pipe);
+diff --git i/drivers/bluetooth/btusb_main.c w/drivers/bluetooth/btusb_main.c
+index c18844e..8275e59 100644
+--- i/drivers/bluetooth/btusb_main.c
++++ w/drivers/bluetooth/btusb_main.c
+@@ -1018,6 +1018,7 @@ struct btqca_data {
+ #define BTUSB_HW_SSR_ACTIVE	17
+ #define BTUSB_WAKEUP_BROKEN	18
+ #define BTUSB_RESET		19
++#define BTUSB_NEEDS_SHUTDOWN_RESET	20
  
-@@ -1611,8 +1611,23 @@ static void drm_vblank_restore(struct drm_device *dev, unsigned int pipe)
- 					 &t_vblank, false);
+ #define BTUSB_PROTO_LEGACY	0x00
+ #define BTUSB_PROTO_H4		0x01
+@@ -2157,6 +2158,7 @@ static int btusb_open(struct hci_dev *hdev)
+ 	}
  
- 	diff_ns = ktime_to_ns(ktime_sub(t_vblank, vblank->time));
--	if (framedur_ns)
--		diff = DIV_ROUND_CLOSEST_ULL(diff_ns, framedur_ns);
-+	if (framedur_ns) {
-+		s64 frames = DIV_S64_ROUND_CLOSEST(diff_ns, framedur_ns);
+ 	data->intf->needs_remote_wakeup = 1;
++	set_bit(BTUSB_NEEDS_SHUTDOWN_RESET, &data->flags);
+ 
+ 	if (data->proto == BTUSB_PROTO_LEGACY) {
+ 		if (test_and_set_bit(BTUSB_INTR_RUNNING, &data->flags))
+@@ -4740,8 +4742,14 @@ static int btusb_probe(struct usb_interface *intf,
+ 		hdev->reset = btusb_rtl_reset;
+ 		hdev->hw_error = btusb_rtl_hw_error;
+ 
+-		/* Realtek devices need to set remote wakeup on auto-suspend */
+-		set_bit(BTUSB_WAKEUP_AUTOSUSPEND, &data->flags);
++		if (le16_to_cpu(data->udev->descriptor.idVendor) == 0x0bda &&
++		    le16_to_cpu(data->udev->descriptor.idProduct) == 0xb009) {
++			usb_disable_autosuspend(data->udev);
++			hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
++		} else {
++			/* Realtek devices need to set remote wakeup on auto-suspend */
++			set_bit(BTUSB_WAKEUP_AUTOSUSPEND, &data->flags);
++		}
+ 		set_bit(BTUSB_USE_ALT3_FOR_WBS, &data->flags);
+ 	}
+ 
+@@ -4829,7 +4837,9 @@ static int btusb_probe(struct usb_interface *intf,
+ 			data->diag = NULL;
+ 	}
+ 
+-	if (enable_autosuspend)
++	if (enable_autosuspend &&
++	    !(le16_to_cpu(data->udev->descriptor.idVendor) == 0x0bda &&
++	      le16_to_cpu(data->udev->descriptor.idProduct) == 0xb009))
+ 		usb_enable_autosuspend(data->udev);
+ 
+ 	if (data->proto == BTUSB_PROTO_LEGACY)
+@@ -5110,10 +5120,41 @@ static void btusb_coredump(struct device *dev)
+ }
+ #endif
+ 
++static void btusb_shutdown(struct usb_interface *intf)
++{
++	struct btusb_data *data = usb_get_intfdata(intf);
++	struct hci_dev *hdev;
++	int err = -1;
 +
-+		/*
-+		 * The timestamp computed from the scanline position can be up
-+		 * to about a frame too early, e.g. when PSR has stopped the
-+		 * timing generator and the scanline counter has jumped
-+		 * backwards. A diff of -1 thus means no vblanks were missed.
-+		 * Anything more negative is unexpected.
-+		 */
-+		if (frames == -1)
-+			frames = 0;
-+		else if (drm_WARN_ON_ONCE(dev, frames < 0))
-+			frames = 0;
++	if (!data || intf != data->intf)
++		return;
 +
-+		diff = frames;
++	if (le16_to_cpu(data->udev->descriptor.idVendor) != 0x0bda ||
++	    le16_to_cpu(data->udev->descriptor.idProduct) != 0xb009)
++		return;
++
++	hdev = data->hdev;
++	data->intf->needs_remote_wakeup = 0;
++
++	if (test_and_clear_bit(BTUSB_NEEDS_SHUTDOWN_RESET, &data->flags) &&
++	    hdev->shutdown) {
++		err = usb_autopm_get_interface(data->intf);
++		if (!err)
++			hdev->shutdown(hdev);
 +	}
- 
- 
- 	drm_dbg_vbl(dev,
-
----
-base-commit: 45ae4867a164093be3c14b5840f01bb833481f83
-change-id: 20261211-vblank-restore-signed-f8e169b508d9
-
-Best regards,
---  
-Quinn Valencia Cecil <qnncecil@gmail.com>
-
-
++
++	btusb_stop_traffic(data);
++	usb_kill_anchored_urbs(&data->tx_anchor);
++
++	if (!err)
++		usb_autopm_put_interface(data->intf);
++}
++
+ static struct usb_driver btusb_driver = {
+ 	.name		= "btusb",
+ 	.probe		= btusb_probe,
+ 	.disconnect	= btusb_disconnect,
++	.shutdown	= btusb_shutdown,
+ 	.suspend	= pm_ptr(btusb_suspend),
+ 	.resume		= pm_ptr(btusb_resume),
+ 	.id_table	= btusb_table,
