@@ -1,77 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979675;
-	b=45ukIpyLm/AgWfimBwMjL+PSltDYwgVkfzKISn/1H4JxsAGrvBJYZOQPUvej4gZPRnla
-	 Borr4+Ab4j7JZCmLESZhCdEz+Mtd3ubRUZHaaY9GXXdHzaNu8U1D5FtAHLPRWqXBmoDkj
-	 7HsrbLrz2qvbqLwNHMU0lreiGXHXIFw9/WkD4PePzO7cg74+H3WqAIgCEy98uv3edEeTM
-	 DVD+b0ozKPLH7ElOpXg41h5llMbcgb3HXpWVJtoDu7sCESHiH+k8lIwXn19FYSdL1HBUA
-	 HOFTJab5b/0NN8T1iwJpt/ne3vY1WjOdSupt6Zw8s0iREnY9EyCYOHCQsQboJ4fhoHw==
+	t=1796979690;
+	b=rKdggjZ0WJuqGwfbqIa6+VxHXYaKBFCbBfYoWsI1L6kcAzd70kSYGfFcxZK/ogTh9W/3
+	 ZfWJ4yystu966WE7cyWozX+cjhcc/j2x+/O6FPZf1K82d4aISyH2qzeeH61Ke6pE/npx/
+	 JbPoh3o2Uhvosp1FGCQN3g9k3Oh/xC35i/TgaEmwgiPOXlwDJndvWIlLl3vwN/IGrcLlm
+	 M3cnduywFaZeYm/VxM4Xlo9PHCywPYNadZ/rPtdYuhc8tEnxR8XgRKC0xAMbXGEI0yyab
+	 26wUHnquS7GyZklvAR9FQLBgPh/aJu89KELU32IwZEm7qE9RFGJzhIt54v9Zgk2XJ0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979690;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
 	 DKIM-Signature:Received:Date:From:To:CC:Subject:Message-ID:Reply-To:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 Precedence:Priority:Organization:X-ClientProxiedBy;
-	bh=HV0F6VujVYK0sHoinZLfSEUbobfZgN0ZAWyz8tB3wX0=;
-	b=IgeMQrDh/EAyvwRsyplzU5llpkMV5/DtxNezejOFKZBmiLEiUrWzEX5FHXINcVmwHDxD
-	 Dwm2uVJSOfJ2Cu3ELnWCayKbWkOF6EBmNs22hiIpiTnJFEMJgAZKiBOymfOHJkMvHp93u
-	 0uHtqCm7NoFrI7pQtopj5vdIjpDiSooDRCmbxXL3TKLqjRiUoxcZteS6IIyT9cu1WHYno
-	 YYpGJvP2nlUXi2URf0T5+xv+j4C+McL8kXQCWHtqlXiPo8WbkWsy/wjDqXt0LtM34lgX2
-	 /g90rebB8a6/ud3v+9oD6bU6vhdhqvzWvxkLMDaxqqH7vumWTojTTB1R9db/nbFnO+g==
+	bh=EbZV1lHbwutcDrsAkjbKmWydBgrWxmM7h8L5Vzz25ro=;
+	b=Esa/IpoxMxUALSrztJdQCxOgVnXs3OWzBHhXEaltBDIpMjHklBB/2AkC3IitO30V1nj6
+	 SlTIhKlvynPdrwzyJpcsTbGNiDv4buKottUTUznWjYamYSbq7lkg5VK/Kg5B54FF5GdiW
+	 Zktey/N4/xnpZYFJOTd+5m7nwXPL875g4mAA66seKgI4DHC8uIebSwYJ1oBwKeNSe2Pp5
+	 zh2hH/SuZ6s+W0xH1x3Ox3JTSvCzjJTSHXdzC3qi3nq6myik7+PET/08psqq+8u5jSbO/
+	 D0twzRCDA/n96h6JaXPo2MBg1iuNtCJ1w1f4/HEb8HycvGG/4s+PDDWeubBRzSPWB/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=secunet.com;
 	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=zYYhhTIu;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=LTLHAMUB;
 	arc=none smtp.remote-ip=62.96.220.36
 Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAFF4606A684
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:01:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAFF4606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A07C606A33E
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:01:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A07C606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=zYYhhTIu
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=LTLHAMUB
 Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id CA5B7207FB;
-	Fri, 11 Dec 2026 10:01:07 +0100 (CET)
+	by mx1.secunet.com (Postfix) with ESMTP id 468AC207FB;
+	Fri, 11 Dec 2026 10:01:24 +0100 (CET)
 X-Virus-Scanned: by secunet
 Received: from mx1.secunet.com ([127.0.0.1])
  by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id GvskT0YuZk7Z; Fri, 11 Dec 2026 10:01:06 +0100 (CET)
+ with ESMTP id 4sdH05sfa2Jm; Fri, 11 Dec 2026 10:01:23 +0100 (CET)
 Received: from EXCH-02.secunet.de (rl2.secunet.de [10.32.0.232])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 868C3205CF;
-	Fri, 11 Dec 2026 10:01:05 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 868C3205CF
+	by mx1.secunet.com (Postfix) with ESMTPS id 453BD2080B;
+	Fri, 11 Dec 2026 10:01:23 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 453BD2080B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796979665;
-	bh=HV0F6VujVYK0sHoinZLfSEUbobfZgN0ZAWyz8tB3wX0=;
+	s=202301; t=1796979683;
+	bh=EbZV1lHbwutcDrsAkjbKmWydBgrWxmM7h8L5Vzz25ro=;
 	h=Date:From:To:CC:Subject:Reply-To:References:In-Reply-To:From;
-	b=zYYhhTIuxUcnKhkef6/3q8o08UMfTp3S0k3MtvWfnLrlCGJU7rSdPax1RWifF/H0A
-	 iIyxTuT7Bxgj6Kntk1qwHXGgzD8dVHNQXKj5oL/P9mBdx8xWEL9D+xZoWvqTOqk3uk
-	 7RsP8VDiG4eBDOKtWwy6fhvZFnTOtS8O/qTarbHYAEo0eDZ2NqS+qbrUQmr73EcLvu
-	 XRtOmEUzeiq6EjJWf4HoNWBQ7MTHNi7rvETFvQePwFxIvJf/0Kir+BwbWMBboBiKlV
-	 LlXHV93c77hFQKX14RJdnNW9OqNj7+MXXIeK5EWoyZpA3/MTi59UAF+0AjHunCBYTG
-	 aYU0OYAU1ytAA==
+	b=LTLHAMUBt7834qF2gRRc1UUfcQ1YkzWbxoGABoaxENpKV4xd93stHbe3iRi6FOCvg
+	 5YHrw8XiqvVx/Sq1AiBJXRmhK4qbcFil0zGViPHTpreltIwF5sj88mSeRhh3Krq3Xo
+	 14vNY04ErlqGACkDnKVLvmIiM1HAXwQdgVUtgFX6lBalFtwQo8xrWzbNHD4UVbv2gG
+	 dl7ECHY7sv+byMkSR/Jnaco8Z5Vec7cFZK+mFZEPDpgpy0UrMSmAdePiGJ0elfnYer
+	 5MRiPoBsAs7qIv7UcT70n5fba5qp3aSGk/BoxXN3pjJcZTPe8zKWnI2TDet6xNShut
+	 4rf+5MZTaX7rg==
 Received: from moon.secunet.de (172.18.149.1) by EXCH-02.secunet.de
  (10.32.0.172) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Fri, 11 Dec
- 2026 10:01:05 +0100
-Date: Fri, 11 Dec 2026 10:01:02 +0100
+ 2026 10:01:22 +0100
+Date: Fri, 11 Dec 2026 10:01:20 +0100
 From: Antony Antony <antony.antony@secunet.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 CC: <stable@vger.kernel.org>, <patches@lists.linux.dev>, Antony Antony
 	<antony.antony@secunet.com>, Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: Re: [PATCH 6.12 318/592] xfrm: state: exact mark/mask match for
+Subject: Re: [PATCH 6.18 318/588] xfrm: state: exact mark/mask match for
  SPI-keyed control-plane SA lookups
-Message-ID: <axu7znovE438UY-e@moon.secunet.de>
+Message-ID: <axu74EnbSCdsUZY3@moon.secunet.de>
 Reply-To: <antony.antony@secunet.com>
-References: <20261210134032.263532301@linuxfoundation.org>
- <20261210134040.485241822@linuxfoundation.org>
+References: <20261210134031.977578958@linuxfoundation.org>
+ <20261210134040.184262837@linuxfoundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,24 +83,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <20261210134040.485241822@linuxfoundation.org>
+In-Reply-To: <20261210134040.184262837@linuxfoundation.org>
 Precedence: first-class
 Priority: normal
 Organization: secunet
 X-ClientProxiedBy: EXCH-01.secunet.de (10.32.0.171) To EXCH-02.secunet.de
  (10.32.0.172)
 
-On Thu, Dec 10, 2026 at 14:36:29 +0100, Greg Kroah-Hartman wrote:
-> 6.12-stable review patch.  If anyone has any objections, please let me know.
+On Thu, Dec 10, 2026 at 14:36:30 +0100, Greg Kroah-Hartman wrote:
+> 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 It is better not to backport it to anything older than 7.2, becasue the
 users may see it as behaviour change without and related patches
 
 a9d155ea9b44 ("xfrm: add XFRM_MSG_MIGRATE_STATE for single SA migration")
 
-Please drop it. 
+Please drop it.
 
 -antony
+
+
 > 
 > ------------------
 > 
@@ -117,7 +119,7 @@ Please drop it.
 > Fixes: 3d6acfa7641f ("xfrm: SA lookups with mark")
 > Signed-off-by: Antony Antony <antony.antony@secunet.com>
 > Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-> [ sashal: Replaced upstream's strict mark value equality with a masked comparison to match this tree's insert-time sanitizing, and dropped the xfrm_do_migrate_state() hunk since that feature is absent. ]
+> [ sashal: Dropped the xfrm_do_migrate_state() hunk since this tree has no MIGRATE_STATE code, and converted only the four existing lookup callers to the exact lookup. ]
 > Signed-off-by: Sasha Levin <sashal@kernel.org>
 > ---
 >  include/net/xfrm.h    |  3 +++
@@ -126,10 +128,10 @@ Please drop it.
 >  3 files changed, 61 insertions(+), 21 deletions(-)
 > 
 > diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-> index b3d43c0772f5b..bf58efb87d584 100644
+> index 8fde258d1eb24..d7fda8a8d6997 100644
 > --- a/include/net/xfrm.h
 > +++ b/include/net/xfrm.h
-> @@ -1669,6 +1669,9 @@ struct xfrm_state *xfrm_state_lookup_byaddr(struct net *net, u32 mark,
+> @@ -1751,6 +1751,9 @@ struct xfrm_state *xfrm_state_lookup_byaddr(struct net *net, u32 mark,
 >  					    const xfrm_address_t *saddr,
 >  					    u8 proto,
 >  					    unsigned short family);
@@ -140,10 +142,10 @@ Please drop it.
 >  void xfrm_tmpl_sort(struct xfrm_tmpl **dst, struct xfrm_tmpl **src, int n,
 >  		    unsigned short family);
 > diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-> index 0d726727d880b..efdf12f4e35e7 100644
+> index 0e80906227dda..5e812b1a50ff5 100644
 > --- a/net/xfrm/xfrm_state.c
 > +++ b/net/xfrm/xfrm_state.c
-> @@ -1115,11 +1115,19 @@ static struct xfrm_state *__xfrm_state_lookup_all(const struct xfrm_hash_state_p
+> @@ -1203,11 +1203,19 @@ static struct xfrm_state *__xfrm_state_lookup_all(const struct xfrm_hash_state_p
 >  	return NULL;
 >  }
 >  
@@ -155,7 +157,7 @@ Please drop it.
 > +static bool xfrm_state_mark_matches(const struct xfrm_state *x, u32 mark, u32 mask, bool exact)
 > +{
 > +	if (exact)
-> +		return x->mark.m == mask && (x->mark.v & mask) == (mark & mask);
+> +		return x->mark.v == mark && x->mark.m == mask;
 > +	return (mark & x->mark.m) == x->mark.v;
 > +}
 > +
@@ -168,7 +170,7 @@ Please drop it.
 >  {
 >  	unsigned int h = __xfrm_spi_hash(daddr, spi, proto, family, state_ptrs->hmask);
 >  	struct xfrm_state *x;
-> @@ -1131,7 +1139,7 @@ static struct xfrm_state *__xfrm_state_lookup(const struct xfrm_hash_state_ptrs
+> @@ -1219,7 +1227,7 @@ static struct xfrm_state *__xfrm_state_lookup(const struct xfrm_hash_state_ptrs
 >  		    !xfrm_addr_equal(&x->id.daddr, daddr, family))
 >  			continue;
 >  
@@ -177,7 +179,7 @@ Please drop it.
 >  			continue;
 >  		if (!xfrm_state_hold_rcu(x))
 >  			continue;
-> @@ -1141,6 +1149,17 @@ static struct xfrm_state *__xfrm_state_lookup(const struct xfrm_hash_state_ptrs
+> @@ -1229,6 +1237,17 @@ static struct xfrm_state *__xfrm_state_lookup(const struct xfrm_hash_state_ptrs
 >  	return NULL;
 >  }
 >  
@@ -195,7 +197,7 @@ Please drop it.
 >  struct xfrm_state *xfrm_input_state_lookup(struct net *net, u32 mark,
 >  					   const xfrm_address_t *daddr,
 >  					   __be32 spi, u8 proto,
-> @@ -1171,7 +1190,7 @@ struct xfrm_state *xfrm_input_state_lookup(struct net *net, u32 mark,
+> @@ -1259,7 +1278,7 @@ struct xfrm_state *xfrm_input_state_lookup(struct net *net, u32 mark,
 >  
 >  	xfrm_hash_ptrs_get(net, &state_ptrs);
 >  
@@ -204,7 +206,7 @@ Please drop it.
 >  	if (x) {
 >  		spin_lock(&net->xfrm.xfrm_state_lock);
 >  		if (x->km.state != XFRM_STATE_VALID) {
-> @@ -1221,7 +1240,7 @@ static struct xfrm_state *__xfrm_state_lookup_byaddr(const struct xfrm_hash_stat
+> @@ -1309,7 +1328,7 @@ static struct xfrm_state *__xfrm_state_lookup_byaddr(const struct xfrm_hash_stat
 >  	return NULL;
 >  }
 >  
@@ -213,7 +215,7 @@ Please drop it.
 >  __xfrm_state_locate(struct xfrm_state *x, int use_spi, int family)
 >  {
 >  	struct xfrm_hash_state_ptrs state_ptrs;
-> @@ -1231,7 +1250,7 @@ __xfrm_state_locate(struct xfrm_state *x, int use_spi, int family)
+> @@ -1319,7 +1338,7 @@ __xfrm_state_locate(struct xfrm_state *x, int use_spi, int family)
 >  	xfrm_hash_ptrs_get(net, &state_ptrs);
 >  
 >  	if (use_spi)
@@ -222,7 +224,7 @@ Please drop it.
 >  					   x->id.spi, x->id.proto, family);
 >  	else
 >  		return __xfrm_state_lookup_byaddr(&state_ptrs, mark,
-> @@ -2254,7 +2273,7 @@ xfrm_state_lookup(struct net *net, u32 mark, const xfrm_address_t *daddr, __be32
+> @@ -2371,7 +2390,7 @@ xfrm_state_lookup(struct net *net, u32 mark, const xfrm_address_t *daddr, __be32
 >  	rcu_read_lock();
 >  	xfrm_hash_ptrs_get(net, &state_ptrs);
 >  
@@ -231,7 +233,7 @@ Please drop it.
 >  	rcu_read_unlock();
 >  	return x;
 >  }
-> @@ -2278,6 +2297,23 @@ xfrm_state_lookup_byaddr(struct net *net, u32 mark,
+> @@ -2395,6 +2414,23 @@ xfrm_state_lookup_byaddr(struct net *net, u32 mark,
 >  }
 >  EXPORT_SYMBOL(xfrm_state_lookup_byaddr);
 >  
@@ -256,10 +258,10 @@ Please drop it.
 >  xfrm_find_acq(struct net *net, const struct xfrm_mark *mark, u8 mode, u32 reqid,
 >  	      u32 if_id, u32 pcpu_num, u8 proto, const xfrm_address_t *daddr,
 > diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-> index 51859f94ab7dd..646a65b8958b5 100644
+> index 2646ac6e7a1db..d923df2c6679f 100644
 > --- a/net/xfrm/xfrm_user.c
 > +++ b/net/xfrm/xfrm_user.c
-> @@ -1009,11 +1009,12 @@ static struct xfrm_state *xfrm_user_state_lookup(struct net *net,
+> @@ -1070,11 +1070,12 @@ static struct xfrm_state *xfrm_user_state_lookup(struct net *net,
 >  	struct xfrm_state *x = NULL;
 >  	struct xfrm_mark m;
 >  	int err;
@@ -274,7 +276,7 @@ Please drop it.
 >  	} else {
 >  		xfrm_address_t *saddr = NULL;
 >  
-> @@ -1024,7 +1025,7 @@ static struct xfrm_state *xfrm_user_state_lookup(struct net *net,
+> @@ -1085,7 +1086,7 @@ static struct xfrm_state *xfrm_user_state_lookup(struct net *net,
 >  		}
 >  
 >  		err = -ESRCH;
@@ -283,7 +285,7 @@ Please drop it.
 >  					     &p->daddr, saddr,
 >  					     p->proto, p->family);
 >  	}
-> @@ -2685,14 +2686,13 @@ static int xfrm_get_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
+> @@ -2751,14 +2752,13 @@ static int xfrm_get_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
 >  	struct sk_buff *r_skb;
 >  	int err;
 >  	struct km_event c;
@@ -300,7 +302,7 @@ Please drop it.
 >  	if (x == NULL)
 >  		return -ESRCH;
 >  
-> @@ -2733,7 +2733,6 @@ static int xfrm_new_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
+> @@ -2799,7 +2799,6 @@ static int xfrm_new_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
 >  	struct xfrm_state *x;
 >  	struct km_event c;
 >  	int err = -EINVAL;
@@ -308,7 +310,7 @@ Please drop it.
 >  	struct xfrm_mark m;
 >  	struct xfrm_aevent_id *p = nlmsg_data(nlh);
 >  	struct nlattr *rp = attrs[XFRMA_REPLAY_VAL];
-> @@ -2753,9 +2752,10 @@ static int xfrm_new_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
+> @@ -2819,9 +2818,10 @@ static int xfrm_new_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
 >  		return err;
 >  	}
 >  
@@ -321,7 +323,7 @@ Please drop it.
 >  	if (x == NULL)
 >  		return -ESRCH;
 >  
-> @@ -2889,9 +2889,10 @@ static int xfrm_add_sa_expire(struct sk_buff *skb, struct nlmsghdr *nlh,
+> @@ -2955,9 +2955,10 @@ static int xfrm_add_sa_expire(struct sk_buff *skb, struct nlmsghdr *nlh,
 >  	struct xfrm_user_expire *ue = nlmsg_data(nlh);
 >  	struct xfrm_usersa_info *p = &ue->state;
 >  	struct xfrm_mark m;
