@@ -1,55 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981313;
-	b=ctQuvdDJFdvys1m5qP5miDFDj/nUUG1xk6ltaonG9evO859JVSw3SIX7Jxdr1eymH4b1
-	 /BbIjU5Qyx94jXhd7Ewk6dnnM21n0h4avMAiDow8msAfq0wyP5Y9EqRYygS6vIOv0nENp
-	 NQDeS7rGmnysf2nLyws2aZ73yylcuhgE3q6GvsmH5/kDnBSp6m479OuXFMp+BBnanQrm/
-	 TEgYb4GkA24GN0QrDiQPA8YTQSVIBm6fSIlQbitd7MZ/4prTc8z8SAmSlZfi4F5QJlFZz
-	 jQQmJCBt16+phw9VPOkNgmeRzCOrJ+TSfJD0kvGawDZNOr7vFqGxzzrD6fWMBAVag8g==
+	t=1796981390;
+	b=x07ai9IYgwiMVDhDMxVYZuqbeZXP7a1pMCkxG6skS3s8sK899uixB/zXgvyUrhpbiERE
+	 8wxsDZwDasIM9Qdnkz5v4hnVU6cnM5aNX3b/xqxTLDpQ9b+AA3FSiiZWlj3EgLKaNmECT
+	 xnw93hC6KuNY13U7hFC/F47mZJaqSbxjHlNgU8Z+rwUGt+IOlgLIz689zN2FM7ZwwVXC5
+	 4rA55IzGdqqaUrrrfhtSZLbOE7Xoj4bZ3zlAVBFHcxK9kMdVhYWkscO+LQGyMtlA5uYZK
+	 eKVu3Ip4BbpDzjD4s14OnTesEFaF1ABJvJ3QZXfF+YL1I0u1/q5LSx3JDBdOOShVqag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981313;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qH9HbK5KpMGkJJFCRGaRAqJawbiB7rVwTy9LSJ/Z9sE=;
-	b=Z0AS2y/B119sJwDNl6AEtumnutyafhRfwnu8FjsauHB4ocCAwKnrXltQCnK/jZwvnBhk
-	 Y/gqfV9JHoq4urt524n4k0GshljM/OLSrCL7JJukpxa9IZQov3Zy0W70SeXilYgbe/x0y
-	 VwTgIOLA7vqeohpLVg05o/NblTMtl0eJ5Cx9hDUGMvGkTTSRZzDhKOZT7CdjhPR9HC8xK
-	 S5T1WWxUNUvMsROekR4QP4bRwB0lQravXtVDlArco/zL+uUYtaxXjLxlF5oM9PrzE23jm
-	 IKPZ4Nom9Ebjpb4XbyXBKYEgNBbJnNqhS1cxBrGLq62G3KB9ptX1cM/w6MeSatzImhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981390;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tCk47kcgMGYuoKTko0aSB21jHJAjwTwS+g//5gH/S2c=;
+	b=4Gznvd+sdSup72SaKveyV/Y5WEeDhOtUfhld0/WFgk2hbZycs/2BixPnDqHR+IZ69jRh
+	 LY9XbFPMsTto4wrV3yRrblN4YVm9/PqRhi6rR8Xw3EgJLOlrXQOJdMWjXVmAmIQPBL4D0
+	 CGqoN7TuZCQ8xpR9QmZAAkZ8CD9WnTnuS9tOODLpuLCQtiVUqiHnupWn1aHFbiM2wSyRk
+	 0pCS0ilgWx/MAaiD5Zo7TwyOcVlgYe09RsZzykWLCk6e+M/vkoW6R6uXcGkoqxdG1NzFZ
+	 o8eVJ8QEr8aPvJpkQjtLei7xYXOs/DmYRJGZbG8ak7vW5jmZi+XmfPEwdmiPNzjUd/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSrkxZNN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PyYXmBqn;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E3B4606A31A
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:28:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998CF606A33F
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:29:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 998CF606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSrkxZNN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EBBB1F00A04
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:28:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796981313;
-	bh=qH9HbK5KpMGkJJFCRGaRAqJawbiB7rVwTy9LSJ/Z9sE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mSrkxZNNxpJqa9Fe5mHbx2JieJFFo3AvFULZTqor7OgApOZe3DwazoNHyauHNi7rA
-	 emJohFNCCB0q5CcGDBbOpJcqNm1XuARGI/myDA5n/LCAKMO7ipWst7EFsav2ZFLIoc
-	 S9amYuZxplF5um3/E1UMogwBg3B847tT+iJhIS+dkgiE54xYIC3vpG2OdK/QHI60Tf
-	 +8DwYmofbHW8vJtpOnmRUL+YeI+6lGmIvxxVJXgynmt8VQgWkAGRVUn2ooTSuAMa8O
-	 bdQ7ZLlHxXXQQzBNDefhvOA37KJ/aLbeHvjUTZhvAws9eT++w0gRmJY1aJoccJoviQ
-	 p1Z656QAU9vyw==
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so809756a12.0
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 01:28:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFGZqgeeFc/bOkLkrtJsBXgseAHAxgqoNmunwiLsBQkyIZMAbPOTBqIB+/ad/CSLrd0aKb5CaY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTFmcOVuX7BWb3X4q7TLFsuNMrXGhewDe3YBwtJNBZjpkL/Gzc
-	HQLRoHJTTxRXj52kxCw0y5zI4ibNtNtSrjEFi2EdfxRdAMl4B/rj+Le7lt8/wAX8Ho8U3gQSVXs
-	g/9ayV6aFm5jMe2kOHhwQ0F+F/V+oUwU=
-X-Received: by 2002:a05:6402:13cb:b0:6bc:4863:5704 with SMTP id
- 4fb4d7f45d1cf-6c16d360ec2mr1315974a12.31.1796981311761; Fri, 11 Dec 2026
- 01:28:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PyYXmBqn
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3875618ad88so44534eec.3
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 01:29:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796981388; x=1797586188; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tCk47kcgMGYuoKTko0aSB21jHJAjwTwS+g//5gH/S2c=;
+        b=PyYXmBqnLjC614cRSzmGHPpV1tt5JsGs/ja/b1iHmDzxxoOY8T6s4rhPPiPJqq4oUK
+         2KWCnJ22o4ktzikTQONpdGCGTtwZw12b0hID8UxBpcGXv4NdXFCY3g7bDzDGjgHevcBr
+         6/NFph28qhdBhvTDyp07lxR0RX9kLa8oQoEtOTGE1uZh2Ed9gOirmnoxgdrw7bZXRwlf
+         fapfXoXsZjnB03GLNbLyeL+MHcVoIYrQ8Vz7dgSnsqc+6IahbO79kJj5A+jAs5RY5Bav
+         OLMMnYgxCcXPbzxrX8IMuRafCe73EhF8Lxw1rSmY7gaHzE9qWg96yS27HH5SeAZaxBm0
+         6Dqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796981388; x=1797586188;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tCk47kcgMGYuoKTko0aSB21jHJAjwTwS+g//5gH/S2c=;
+        b=jTcyekMMNNgIeS5i9lHbevnrscK3JXjXjl/UIdBLr0HCgKYMG8v6d/jUjxjSsGjc2S
+         Ln07rZobEGEPteIPU0yebQci4FxU5gIz8OWPpnE6cqZlpIoeN0nSM3UcVYrp+GMeEp6d
+         LWMYcesldM1duRwBnP7Xit3jVwezPvtvHVOh6inMhpqFIBZQ7zpMib2z3Tv8MAXFnhWm
+         9sN1q2gLpfoaL+CcsDCeBByY/eMyHaLV+LcTNlpcA1AbThwWa/W8M+U8pXQhUx8F2QB1
+         VS6QQXUu9wCEH4xBdsJbSOwVUKMrjn7F97JQDWOUlkSTWWYpWjnMUk/nn1nEm61bEoUe
+         9sFg==
+X-Forwarded-Encrypted: i=1; AL+hErFz7YNxuJtPWlmYnvo/zmt8h2qeXxpRTM/0WOHi5LI9f7aqqckybxKiI0u1tW5XWYL+LZ7lH+U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEo6TMj++RLRisqVmknkuHlTxWR9XVCtodsWds3faS75JUX/+Z
+	TpEO9l5DQFO9yKTT+GCuizA9/VgFWnMzljcVaRfLCH+YW1aNAl6q/WUK
+X-Gm-Gg: AZFdTZckH7a4w83LXstF/8iGeL8VGlF2kIFgXiyegurieui6C4ZIQkmWKCq6r0M6cOy
+	M5i59ui38mT9nnnEVerDt7exgccBnwmFc+0KxgFJGT3Yhua7P9A3fsWDylbufygTbrH5qu8Ufac
+	aFhxJ4d7ukiCt7R/P9qd6pKhjsboFhM+IXUrmld1Jne7RQcReUfsUICvtRt6anG7hQXPmT/gUqn
+	OaQBbhrCzGr9fyU4STER4fgMxUD64D1jI7sbal1aJ2E7/sKe38aJZXdxW1jrsTXsslFFjI7vEBM
+	THLK19e+hsjILPibAqP8T5/2Cal0NJf5u+MKptzt36qZIZ0NxJWUZs5ILyTLeAIuT+cEqUEZB1d
+	ZlMB0EzsGzToQeTvCcIPp6zDjdesIMFKTNgD8T6cBqt8cq0UozGuroydmjpmgCcxzZEfvt5S2dk
+	vpwGngfigetATAmGvW+si1FM5n4TfFFhgmImnr00LhNaBav+QoCLQC2g2FynI1z74XCjeSFfFWd
+	g4I+jrjvPrpbYX2JPmXCZLFX6TU8Usnb5CgcwoAsnIiXSfl1lTmjaD98wxOVgbBITWwPZaYW4oX
+	9pBUGM1+H5aJOxy0ALWDVrmehRkiNSE3+xvQfJDL6mtV8mtJkRESRxvdT9aMpw4L9n1XdGaXR8W
+	M3Yo0bFADFP2NdmleaVAlbsiJ
+X-Received: by 2002:a05:7301:144c:b0:385:1a45:47b3 with SMTP id 5a478bee46e88-389e35d0af1mr2614514eec.1.1796981388259;
+        Fri, 11 Dec 2026 01:29:48 -0800 (PST)
+Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e773cf81sm3862109eec.7.2026.12.11.01.29.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 01:29:47 -0800 (PST)
+From: Jiwoo Kim <arpe1618@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Anna Maniscalco <anna.maniscalco2000@gmail.com>,
+	Julius Bairaktaris <julius@bairaktaris.de>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v5 0/3] drm/msm: Fix VM_BIND job, queue and entity lifetimes
+Date: Fri, 11 Dec 2026 18:29:36 +0900
+Message-ID: <20261211092939.789-1-arpe1618@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,158 +109,111 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203025641.2002830-1-chenhuacai@loongson.cn>
- <77279163261f17aff1ced93152c4ca5d68102c85.camel@xry111.site>
- <CAAhV-H6=h-7bi=t9AqOyVK0xbuOY66qXYazWiPqWLpnc-S_6Eg@mail.gmail.com>
- <cd076e4f-5bdf-98ee-3074-3c0f51d1dd64@loongson.cn> <091ad7fd9efa362f0983d69096212c6509b0e9f9.camel@xry111.site>
-In-Reply-To: <091ad7fd9efa362f0983d69096212c6509b0e9f9.camel@xry111.site>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Fri, 11 Dec 2026 17:28:18 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H7Ddf3dQUra33BPsckHEGvzbe-G4V9AMoZrSGMpXQOyQg@mail.gmail.com>
-X-Gm-Features: Aa3M54q4DPRodeB83cwstB6l2-8ISvHY_iDsMb-SkbjzKQ76qUFj6J4aWW6gqGU
-Message-ID: <CAAhV-H7Ddf3dQUra33BPsckHEGvzbe-G4V9AMoZrSGMpXQOyQg@mail.gmail.com>
-Subject: Re: [PATCH] LoongArch: Detect WriteCombine (WUC) instead of config
-To: Xi Ruoyao <xry111@xry111.site>
-Cc: zhangtianyang <zhangtianyang@loongson.cn>, Huacai Chen <chenhuacai@loongson.cn>, 
-	loongarch@lists.linux.dev, Xuefeng Li <lixuefeng@loongson.cn>, 
-	Guo Ren <guoren@kernel.org>, Xuerui Wang <kernel@xen0n.name>, 
-	Jiaxun Yang <jiaxun.yang@flygoat.com>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi, Ruoyao,
+These fix what happens to VM_BIND jobs, queues and entities when the
+file or a VM_BIND queue is closed while jobs are still pending, and
+make the VM unusable when a VM_BIND unmap finds part of its range not
+mapped, e.g. because VM_BIND jobs of different queues ran out of order.
 
-On Sun, Dec 6, 2026 at 1:49=E2=80=AFPM Xi Ruoyao <xry111@xry111.site> wrote=
-:
->
-> On Fri, 2026-12-04 at 09:42 +0800, zhangtianyang wrote:
-> > HI, Ruoyao
-> >
-> > =E5=9C=A8 2026/12/3 =E4=B8=8A=E5=8D=8811:09, Huacai Chen =E5=86=99=E9=
-=81=93:
-> > > On Thu, Dec 3, 2026 at 11:08=E2=80=AFAM Xi Ruoyao <xry111@xry111.site=
-> wrote:
-> > > > On Thu, 2026-12-03 at 10:56 +0800, Huacai Chen wrote:
-> > > > > PCIe host controller from Loongson-3B6000/3C6000 and newer revisi=
-ons
-> > > > > of LS7A2000 supports WriteCombine (WUC) now.
-> > > > We've accidentally enabled WriteCombine in AOSC OS kernel configura=
-tion
-> > > > and we still observed display artifacts with AMD GPUs and crashes w=
-ith
-> > > > Intel GPUs on 3B6000/3C6000.  I don't think this is real.
-> > Thanks for the report. The symptoms you observed with WriteCombine enab=
-led
-> > are real =E2=80=94 but they are not evidence that WC is broken on Loong=
-Arch. We have
-> > root-caused this class of issues on 3C/D6000.
-> >
-> > x86 write-combining (PAT WC type) comes with architecturally documented
-> > drain events (Intel SDM vol.3A =C2=A711.3.1): LOCK-prefixed instruction=
-s, reads/
-> > writes to uncached memory, interrupts, SFENCE/MFENCE =E2=80=94 all flus=
-h the core's
-> > WC buffers. Note that every atomic RMW on x86 is LOCK-prefixed (lock xa=
-dd/
-> > cmpxchg, or implicitly-locked xchg) =E2=80=94 there is no un-locked ato=
-mic RMW on
-> > x86 at all. So every mutex/atomic handoff in userspace incidentally dra=
-ins
-> > WC buffers, and the kernel doorbell MMIO write (a UC access) drains the
-> > submitting core before ringing. Mesa therefore never needed explicit fe=
-nces
-> > except in tight same-function windows (e.g. the mfence in the amdgpu
-> > user-queue submit path).
-> >
-> > LoongArch expresses WC via the page-table MAT field as WUC (weakly-orde=
-red
-> > uncached). Now, the hardware implements the fine-grained dbar
-> > hints, so ordering-class barriers do what they say =E2=80=94 and nothin=
-g more:
-> >
-> >    - C11 release/acquire compile to ordering-class "dbar 0x12/0x14";
-> >    - atomic RMW lowers to amadd_db / LL=C2=B7SC with "dbar 0x700" (LL/S=
-C
-> >      same-address barrier);
-> >    - none of these drain the WUC write-merge buffers;
-> >    - completion-class barriers (like dbar 0, i.e. kernel mb(); or wmb()=
- =3D
-> >      dbar 0x0a) guarantee the buffered writes are pushed out.
-> >
-> > For the issue you observed, the cause is that CPU writes to WC-mapped
-> > VRAM/GTT (command buffers, shader code, batch buffers) may still be sit=
-ting
-> > in the core's WUC merge buffer when the GPU is signalled =E2=80=94 eith=
-er by a
-> > doorbell/userq ring, or by another CPU whose release/acquire handoff do=
-es
-> > not drain the writer's buffer. The GPU then reads stale data: exactly t=
-he
-> > display corruption you saw on AMD, and the same structural failure appl=
-ies
-> > to the Intel driver stack. (Kernel-side LoongArch is mostly fine becaus=
-e
-> > device-facing wmb()/mb() are completion-class on LoongArch; the risk
-> > concentrates in userspace UMDs.)
-> >
-> > We prepared Mesa patches that add a completion barrier ("dbar 0", guard=
-ed
-> > by DETECT_ARCH_LOONGARCH64) at every CPU=E2=86=92GPU-visibility boundar=
-y.
-> >
-> > This kernel change is a forerunner and does not force WC on. The platfo=
-rm
-> > will carry one firmware bit indicating whether WC is supported/validate=
-d on
-> > that machine; actual enablement is deferred until the ecosystem
-> > (userspace fixes
-> > like the above, validation on 3B6000/3C6000) is mature; and it remains
-> > user-tunable
-> > =E2=80=94 LoongArch already supports the "writecombine=3D" kernel comma=
-nd-line option
-> > and CONFIG_ARCH_WRITECOMBINE, so distros and end users keep final say.
-> >
-> > So there is no forced behaviour change: default stays conservative, the
-> > firmware bit only opens the door when the platform is ready, and anyone=
- can
-> > override it locally.
-> >
-> > We believe WC is worth having on LoongArch =E2=80=94 the GPU performanc=
-e gap
-> > between cached-UC and WC mappings is significant =E2=80=94 and the righ=
-t path is
-> > to fix userspace, not to keep WC off forever. Other feedback and testin=
-g
-> > is very welcome.
->
-> I agree but the general policy of kernel is not to break the userspace
-> (even if the userspace only "happens to work").  IMO it's better to
-> change the CONFIG_ARCH_WRITECOMBINE option to tri-state (off,on,auto)
-> and explicit state "auto" can be only used if the userspace is fixed,
-> and "on" can be used if the userspace is fixed and the hardware is new
-> enough.
-Three kconfig values with three cmdline values produce nine
-combinations, I think this is too complex and unnecessary, so I remove
-the kconfig options and keep the cmdline.
+Rob applied patches 1 and 5 of v4 to msm-next, so this is based on
+msm-next and carries the remaining three.
 
-For "not break the userspace",  as far as I know, the IOCSR bit is
-written by BIOS, it will keep as 0 for a very long time even if
-userspace is fixed.
+Patch 1 handles an unmap error like a failed map, and checks and sets
+vm->unusable under mmu_lock, so that the maps of all the jobs that run
+after the VM was marked unusable are skipped. Patch 2 makes a VM_BIND
+job that the scheduler kills before it runs apply its queued unmaps
+before it drops its references to the unmapped objects, release its BO
+pins, and mark the VM unusable. Patch 3 destroys the VM_BIND entity
+when its queue is closed, instead of on the final put, which can come
+after the VM's scheduler has been torn down.
 
-Huacai
+Changes in v5:
+- Rebased on msm-next, which has v4 patches 1 and 5.
+- Patch 1 (v4 patch 2) reworked as Rob suggested [1]: the tracking of
+  whether the map that an unmap undoes has been applied is gone. An
+  unmap error now marks the VM unusable, and vm->unusable is checked
+  and set under mmu_lock, also in msm_gem_vm_unusable(), which Sashiko
+  pointed out in its review of v4 [2]. The ioctl error path is left as
+  it is in msm-next.
+- Patch 2 (v4 patch 3): rebased on patch 1.
+- Patch 3 (v4 patch 4): unchanged.
 
->
-> There's also a possible subtle issue even with the barriers fixed: in
-> Mesa we have:
->
-> #define p_atomic_cmpxchg(v, old, _new) \
->    __sync_val_compare_and_swap((v), (old), (_new))
->
-> This will be compiled to LL-SC (unless -mamcas).  I hope Mesa does not
-> use p_atomic_cmpxchg on device memory because our LL instruction has
-> unpredictable result with WUC (anything other than CC per the manual).
->
->
-> --
-> Xi Ruoyao <xry111@xry111.site>
+Not addressed here, and older than this series:
+- With three queues, an unmap can run while its range still holds the
+  pages of an older mapping whose own unmap is queued on the third
+  queue. For example, with R mapped by V0: J1 on queue 1 unmaps V0 and
+  waits for a fence, J2 on queue 2 then maps V2 at R, and J3 on queue 3
+  unmaps V2. If J3, J2 and J1 run in that order, J3 removes the pages
+  of V0 and J2 maps those of V2, both without error, so the pages of V2
+  stay mapped with no VMA until J1 runs, and nothing keeps them busy
+  after J2 has run. v4 caught this by tracking whether a map had been
+  applied. Attaching the job fence to the VMA, as Rob mentioned, would
+  let J3 catch it. I can send that as a follow-up if you want it
+  covered.
+- From Sashiko's review of v4 [2]: when msm_ioctl_vm_bind() fails after
+  queuing an unmap, the job is freed without applying it while its VMA
+  is already closed, and nothing keeps the object busy, so the shrinker
+  can free the pages while they are still mapped. When it fails after
+  changing job->vm with nothing queued, e.g. when vm_op_enqueue() fails
+  for the first op, the VM stays usable. v4 marked the VM unusable when
+  the ioctl failed after queuing updates; that went with the tracking.
+- A signal during the throttle wait in vm_bind_prealloc_count() makes
+  it return before job->prealloc.count is added to
+  prealloc_throttle.in_flight, but freeing the job still subtracts it.
+I can follow up on these separately.
+
+[1] https://lore.kernel.org/r/CACSVV02UtgTT_rySN+pHMF9-U_d2cgD6q-WkUxxGsLJBkwkmNA@mail.gmail.com
+[2] https://lore.kernel.org/r/sashiko-outbox-219981@kernel.org
+
+Changes in v4:
+- New patch 1, as Rob suggested: VM_BIND jobs add their fences to
+  vm->last_fence, keeping the previous fence if the merge fails. Patch
+  4 is still needed for killed jobs, which the scheduler frees only
+  after it has signalled their fences.
+- New patch 2, for the ordering problem across VM_BIND queues that
+  Sashiko found in v3 patch 2, and that v3 patch 1 also made reachable
+  through killed jobs. Unmap errors are now handled like map errors, as
+  Rob suggested, and so is an unmap that comes before the map it undoes.
+  A job that fails in the ioctl after updating the VMAs now marks the
+  VM unusable as well.
+- Patch 3 (v3 patch 1): uses the checks of patch 2, and describes the
+  window that Sashiko pointed out in v3, where a job that waits for a
+  killed job applies its updates before the killed job's unmaps.
+- Patch 4 (v3 patch 2): changelog updated for patch 1, and a second
+  Fixes tag, for the commit that added VM_BIND jobs.
+
+Changes in v3:
+- Patch 1: only apply the queued ops of a job that the scheduler frees
+  after killing it, once its dependencies and the previous job of its
+  entity are done. The error path of msm_ioctl_vm_bind() frees the job
+  right away, so v2 could apply its unmaps too early and out of order
+  (Sashiko). That path is left as it is in mainline, and the title now
+  says which jobs the patch is about.
+- Patch 3: rebased on patch 1, title adjusted.
+
+Changes in v2:
+- New patch 1, for an issue that Sashiko reported on v1 patch 1, which
+  that patch makes easier to hit.
+- Patch 2: changelog refers to patch 1.
+
+v4: https://lore.kernel.org/r/20261118020716.1698-1-arpe1618@gmail.com
+v3: https://lore.kernel.org/r/20261114141851.134290-1-arpe1618@gmail.com
+v2: https://lore.kernel.org/r/20261114081902.1669-1-arpe1618@gmail.com
+v1: https://lore.kernel.org/r/20261114062541.2001-1-arpe1618@gmail.com
+
+Jiwoo Kim (3):
+  drm/msm: Mark the VM unusable on VM_BIND unmap errors
+  drm/msm: Release the pins and ops of a killed VM_BIND job
+  drm/msm: Destroy the VM_BIND entity when its queue is closed
+
+ drivers/gpu/drm/msm/msm_gem_vma.c     | 146 ++++++++++++++++++++++----
+ drivers/gpu/drm/msm/msm_gpu.h         |   6 ++
+ drivers/gpu/drm/msm/msm_submitqueue.c |  50 ++++++---
+ 3 files changed, 165 insertions(+), 37 deletions(-)
+
+
+base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
+-- 
+2.43.0
+
