@@ -1,81 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796970529;
-	b=2Fl69wWIu+F5BKZTFDA03lQZgZpFC/Z5jFM9ZRWVEzd04XlXV7L2V/d87jCp1CfpmMz4
-	 bDwJhZNDlRMxQLLNDtwreOgztMP5iHIK31E04Z6jRX0nSM4qthwZkrJEAq8LPY+BCG5il
-	 C/KZHW9nF0rFr4R2PIB6KAw6Nf7JHlQzdS2+C+wvh5I8uPhCICm67ew3C1pQ7bAJmTsFp
-	 Wj1qNTyTWTeFr4BTvo5G/lnXn7ljRWyuS/l3MB3Pr3g1ppqCYcr1oYoY0Sa/oVTDUW0Do
-	 k6pgYEiE1yUQ7gC1Mx8qVK8c3mOP1n+v2I8R7/V8MdOTkt1Rx6SmdgxcyAq4CHQ+SRA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796970529;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=0N2iGVB9XQTSohzlu+TsjTuNVeTH+GEhNEdE7oFn/Ms=;
-	b=lTXcnqsk0Wxf+auJKMfMN1tga8iiYBak/WdGs4Fqd8xzTf549Sur4wykt4ni/D1MAIRw
-	 1O7MvvEiVQweXKIvT3k439IDDNra44XwD87EaoE5AVAcvpVOorvT7f1RJAJBz0MneejFE
-	 G37OkOGycy0odpbjKb+pU7Uo58pkKVFWzE8/PEO2DvNgq2cpgG2cGV7o5iIoDJhJhoiZQ
-	 QlBbE1OZZkLJjVU36KpbcKjxkTuEzIafzGw0i7cibF7j0OkDfO3kNBF8llM7tXdJ55BWj
-	 DSvnEJ7T1G3wMokk0UTOu7ggDqVlLnf3aWNagaVMDxcyXv9OOGGjSQWI6wNomfnVpSQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b="Pn3E/vSu";
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796970752;
+	b=v+Z/Uy59lIXe5zipZU+GWc/Q4FCH+bPvOjyNol9k1YVlOF6KNBfsPx0G0Cb6FF4JveEc
+	 bmEnkhVBnJZyJvlfrHKrRQ14J7/CHWene9glUWINPPqK4Jz2mVBGp+0GDGSouHgpV3uz+
+	 wRieXvHkeRpD4QI660tKC7yB7nHgXt6qg17yIxIjsanEhgh+Rb/JbaJAOw36HTXxJUrx4
+	 aaTga6KnrFXoPIqmrr1XshqKWtA3tjR5/1UvmDJ+uLJIhzG4ltFxiJ6kKrPNmqC3WpVsP
+	 4DWYgJyzybgNwYMYTloq9ZbvW2THlkIKZSvlMJo/tyCah+v+7Io8QMzJJHt3TfpyDMg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970752;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=DZNo1veWLiZUVmD3HUusCV5Y1yHk73Pz56QvujZveNc=;
+	b=rCgsUP3v48OB8Y7IijlWuN/KiULeATPP/BsRpg4N596z3nJYRzKDHsJ7shYEGBwyMzC2
+	 bFVUU5RSBF6moX30mj1CzVx0TI0EQGQD6YuiYDHdE9r1oW3RBEa6Hq9FbEaK/IQkg/RpC
+	 YQUKqlyWPFk36SV2Ns7VtOEf0BGg+rYckQ3tCT7DOA2iMP762Tpu5V+FB3GqOrYcgv/Qb
+	 riZIfRLM7t4z5MikOQ+RUSFiUNi39BPA7FicsFxk1K5UOAwtEIOGcTx1DLuOcIBwcuA0i
+	 J86XH/5zIIpuRNclDYHq7c2VKNv88XIsUH753/p+mU2VUuuI/MOtR+R7uf488jdp+QA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ep8XSpHX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F39F606A682;
-	Fri, 11 Dec 2026 06:28:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F39F606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78463606A33C;
+	Fri, 11 Dec 2026 06:32:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=Pn3E/vSu
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id A2DED20748;
-	Fri, 11 Dec 2026 07:28:43 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id Zc4PA7ZlwhP3; Fri, 11 Dec 2026 07:28:40 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ep8XSpHX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796970752;
+	b=z9qoio6T7HWwus5b0Ar4V1BDJ4mub7qJJLlcFExZvQxCutScMCTUDZxYDpicmoMioCcI
+	 VWjg+2AZHxurmcBTXQ7N0qhO3pQA/fVHkQI/JgYGYaHCKqruGMo0+dacmWMy8RAnK9Szb
+	 38nEQhldFRsxyJHGAaq5R8YGawobovKT0STxUi6sqEI7a/YWLBMhqj53KhhcIHE4s3rGq
+	 2LIdSiiC31ZDqOs3b6DikxgHfQ+VMfG/pEqzVRgY2ghQHibz1J3Z5e6dWpfufHWCJpq5k
+	 o1DuX/tPwi6gPWtto51D+v5aKIpf9YOM5YqWGHHsMtSgFaYnWv/xZ4AKiMhAZ5C0WLw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796970752;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DZNo1veWLiZUVmD3HUusCV5Y1yHk73Pz56QvujZveNc=;
+	b=lHMDjnaFWsCvYH+cuDbLQbKkETDXZQg49uluFwpU4/zeGT0kEGSybBszoistcJSMPCmJ
+	 FVMlaMJi5stWf3Pioq08vvkdsICj915heODZmVPIW+sh51u8t31M3hyQwfGMe7hBAhPg5
+	 YuRI5PFDyyhmOAV41WQakp1d7jmxBDvHzREjNNs7xfJ0saMpEOv9PkzNgmRrBSq5v3GW7
+	 eofijJQbnQ0bqmeEF26L8QurxJByWjqzvomUYntGPbPCTrNo++Dk1xJcFj2mcT7c0WREl
+	 u+J3HtCKV1qD8BT7rYxhlAGe9/OTHwnPZmwYuLwiV24yMJsBVfM93J46QVKg46W8bpA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id BEBD52067A;
-	Fri, 11 Dec 2026 07:28:40 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com BEBD52067A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796970520;
-	bh=0N2iGVB9XQTSohzlu+TsjTuNVeTH+GEhNEdE7oFn/Ms=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=Pn3E/vSuCQfsbUDREN2GfBTEYYh0RjxbZF68HE35QSEL9ymvBTPe9tQsI1Mk5L2bX
-	 SGSXOvNaNpY0f2prj6uDbWZlDjhK92El1HWnE9H5zafNEubXAZEgu98lW/9Z8LpdcS
-	 Xh2KtlG2nAZjGy7STH36Td+XdUG0nRl/Bw3fzE3JTxIMpLnr/9mM41kmECuQdETBb8
-	 nbPeBK6X8K34xIAsr4pwZ+Yll2y2ni6TgOX4fAx/nathpAIjJarzlHNHE4a+CGBkLx
-	 6mGXDhGhpzhuyENk96nlMvEnq/6AKdN9OOkH7w6kAWe9FYS0v7a0V7H+merSbyeMX/
-	 ugWJjX2ViJ+Ng==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Fri, 11 Dec
- 2026 07:28:39 +0100
-Received: (nullmailer pid 467819 invoked by uid 1000);
-	Fri, 11 Dec 2026 06:28:39 -0000
-Date: Fri, 11 Dec 2026 07:28:39 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Xiang Mei <xmei5@asu.edu>
-CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
-	<willemb@google.com>, Simon Horman <horms@kernel.org>,
-	<netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <co+b1976ad70cba359d@bugs.sh>,
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH ipsec] xfrm: delete the offloaded state on the
- xfrm_state_construct() error path
-Message-ID: <axuYF67KIkFgqMYM@gauss4>
-References: <20261130221605.663236-1-xmei5@asu.edu>
+	by smtp.kernel.org (Postfix) with ESMTPS id 965C81F00A06;
+	Fri, 11 Dec 2026 06:32:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796970752;
+	bh=DZNo1veWLiZUVmD3HUusCV5Y1yHk73Pz56QvujZveNc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Ep8XSpHXxenEgq6I1Q7BFfSskdn+dPFSCyr/4gpXl2wIWiTA1NnBKe3LcG9NUWCtT
+	 zqSnfe8Kp5YcgA2/24eykg/TX4E3Qs/hlvyoz/+5mJ+GP3tubPyEANGYqXBLmcpO2W
+	 oVakgDyXG8XHzZxPm+cITPgHXYLuPoz28Rj6rVfW5A8lnfCOTwdFtLcOU8oa+al1M3
+	 yrjW+8s+dip6TblOs5/Oeesv6fWHZHNbUmmC2nTVCMc0yoyqsZLlgl8xXvlDxsaaZG
+	 qQRv9zdOskiHeu+XD8VvdslJ1YfGkOym5g4QJAVrAeXsCT7NycGhMbyxzyox4g1lY9
+	 FgyhhwHpTccBA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 20DCA52576;
+	Fri, 11 Dec 2026 06:32:31 +0000 (UTC)
+From: Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org>
+Date: Fri, 11 Dec 2026 14:32:27 +0800
+Subject: [PATCH v4 1/3] KVM: arm64: Mandate CONFIG_ARM64_RAS_EXTN for KVM
+ support
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,56 +83,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261130221605.663236-1-xmei5@asu.edu>
-X-ClientProxiedBy: EXCH-03.secunet.de (10.32.0.183) To EXCH-01.secunet.de
- (10.32.0.171)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-kvmarm-resend-v2-20261208-v4-1-a0e7d79a6ac0@qq.com>
+References: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
+In-Reply-To: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Cornelia Huck <cohuck@redhat.com>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, James Morse <james.morse@arm.com>, 
+ Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
+ kvmarm@lists.linux.dev, stable@vger.kernel.org, 
+ Minhang Zhang <zhangminhang@kylinos.cn>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796970749; l=1276;
+ i=sesame_h@qq.com; s=20261208-kvmarm-qq; h=from:subject:message-id;
+ bh=r0vH21d9kL3/hX1isUlmCknwo2eDn35wSem7eJzs818=;
+ b=UPN28zH6pcRgycLTX+KPgUn36KCT2LcEOcaDAHZsaxmHwBI0kNdM939LJM39+kqkun+huj1mF
+ uHTHf+93ug+DVxl7jKgxBJywDFnzh8PXvcdGX/uZQ42DcAx8v1UbJSl
+X-Developer-Key: i=sesame_h@qq.com; a=ed25519;
+ pk=3LJtvnpnyAoAfSPUlwnVpl5KvsgRTVX/LO+lD7i9MMU=
+X-Endpoint-Received: by B4 Relay for sesame_h@qq.com/20261208-kvmarm-qq
+ with auth_id=1795
+X-Original-From: Minhang Zhang <sesame_h@qq.com>
+Reply-To: sesame_h@qq.com
 
-On Mon, Nov 30, 2026 at 03:16:05PM -0700, Xiang Mei wrote:
-> xfrm_state_construct() runs the mode's ->user_init() after
-> xfrm_dev_state_add() has handed the driver a raw pointer to the state
-> (netdevsim's ipsec->sa[i].xs, mlx5e's sadb entry). When ->user_init()
-> fails, the error: label just drops the last reference and the gc worker
-> frees the state via xfrm_dev_state_free(), which never calls
-> xdo_dev_state_delete. The driver keeps a dangling pointer and the
-> hardware SA is never retired. iptfs_user_init() returns -EINVAL for a
-> non-zero XFRMA_IPTFS_PKT_SIZE no larger than header_len, so a single
-> XFRM_MSG_NEWSA with XFRMA_OFFLOAD_DEV and XFRMA_IPTFS_PKT_SIZE=1 is
-> enough; netdevsim's ipsec debugfs file then reads the freed state:
-> 
->   BUG: KASAN: slab-use-after-free in nsim_dbg_netdev_ops_read (drivers/net/netdevsim/ipsec.c:42)
->   Read of size 2 at addr ffff888010e31b42 by task exploit/146
->   Call Trace:
->    nsim_dbg_netdev_ops_read (drivers/net/netdevsim/ipsec.c:42)
->    full_proxy_read (fs/debugfs/file.c:379)
->    vfs_read (fs/read_write.c:552)
->    ksys_read (fs/read_write.c:696)
->    do_syscall_64 (arch/x86/entry/syscall_64.c:89)
->    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-> 
->   Allocated by task 146:
->    ...
->    xfrm_state_alloc (net/xfrm/xfrm_state.c:738)
->    xfrm_add_sa (net/xfrm/xfrm_user.c:933 net/xfrm/xfrm_user.c:1072)
->    xfrm_user_rcv_msg (net/xfrm/xfrm_user.c:3934)
->    netlink_rcv_skb (net/netlink/af_netlink.c:2585)
->    ...
-> 
->   Freed by task 48:
->    ...
->    kmem_cache_free (mm/slub.c:6764)
->    xfrm_state_gc_task (net/xfrm/xfrm_state.c:621 net/xfrm/xfrm_state.c:638)
->    process_one_work (kernel/workqueue.c:3495)
->    ...
-> 
-> Call xfrm_dev_state_delete() before dropping the reference, as the
-> xfrm_add_sa() failure path already does. It is a no-op when no offload
-> was installed, since xfrm_dev_state_add() clears xso->dev on failure.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 7ac64f4598b4 ("xfrm: add mode_cbs module functionality")
-> Reported-by: co+b1976ad70cba359d@bugs.sh
-> Signed-off-by: Xiang Mei <xmei5@asu.edu>
+From: Marc Zyngier <maz@kernel.org>
 
-Applied, thanks a lot!
+When running on HW that supports FEAT_RAS without in-kernel support for
+it, we end-up in the weird situation where some registers need to be
+trapped because the guest cannot be shown any of the FEAT_RAS registers,
+but the kernel doesn't know how to do that since CONFIG_ARM64_RAS_EXTN
+is not selected. Bad emulation and side channels follow.
+
+Rather than going after each and every register and complicate the code
+to deal with this nonsense, mandate CONFIG_ARM64_RAS_EXTN when KVM is
+enabled. Snowflakes that can't stomach the added kernel code can disable
+KVM altogether, and I get some peace of mind.
+
+Reported-by: Minhang Zhang <zhangminhang@kylinos.cn>
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Minhang Zhang <zhangminhang@kylinos.cn>
+Cc: stable@vger.kernel.org
+---
+ arch/arm64/kvm/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm64/kvm/Kconfig b/arch/arm64/kvm/Kconfig
+index cecea0820e52..ed574d42700d 100644
+--- a/arch/arm64/kvm/Kconfig
++++ b/arch/arm64/kvm/Kconfig
+@@ -34,6 +34,7 @@ menuconfig KVM
+ 	select GUEST_PERF_EVENTS if PERF_EVENTS
+ 	select KVM_GUEST_MEMFD
+ 	select KVM_GENERIC_PRE_FAULT_MEMORY
++	select ARM64_RAS_EXTN
+ 	help
+ 	  Support hosting virtualized guest machines.
+ 
+
+-- 
+2.25.1
+
+
