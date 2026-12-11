@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985747;
-	b=Iezu17jZn+mjGCK8B5AHfjqcR3dXdShpI/zyLgmIUq6EdloKyJVbg+Q0Rej+YJXTyLW8
-	 8Err81VatjYXPWqdR4A0DEG2lzDWmeBym/3Boh5+Ft4tlPw6C6ob1txkw4lbDpaYp6uvF
-	 IUDZeyFessjqxb1fluhmpbkRW869zqILWKiBTh4GvlJgEcq2Nzqvg7RE0fQC6g5Hjs2BE
-	 ZawKCl+7acZGi4d4zsUt04oHHxZsX05WJPfNes6Y9KUjYn7/MWWYFVQDkEWyEV9MU22Ox
-	 jQa9UMdF5GHAK6/NlIrirpSWerCwMtl+iJw36FpkkgUSwUlTE0CLcO3UcSJau1QDbpA==
+	t=1796985754;
+	b=Hb/Q3qk5kEzqzmtMXvjY3aqja2Uhfash3MfKPdFk0I6uxKHOeH5xgwwzor5mGqnU1rLJ
+	 tZW4T5TgA9NZIHacPEuj/WJa+Zk5Apq9tpQZsMrStnHFePyVsGnzvmFmOYxTy9CQ7rSS6
+	 b2MFYK9XPno6lx7TPZymotgi2EK5e5HR8ulOTwu9NXN5KKVZ9uhp5Uk8h6VLM2o//Bk49
+	 BJ8kNY/tgUOnyytIb9lTu7p1BD81D1+s7dz9CAT8T2/y6dK5dMXB0MUmkhPjn+0hqc1eI
+	 VVn2ZInmSfObI6b/z+veekpkYYnGJ/pjqsDLZspkaiS7uJXaAmNRpw4SO6Ov8BawHKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985754;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PuCmrXtY0FR9q8BkR05HpASwaSKOkgwtrZydBOj3894=;
-	b=ltPY8g3dckJa0qi0kfNpv7sP5c5gwy+EopDfbOdDJCCqN5V3Es6mZ0kwVUcUKx6RGIOJ
-	 OIelLdryvUJ0xVrhGY0PUDunuMh/jCgJKfLmN6P7vkJHvTEcSaMSLzK9LPKK77vUGZNI6
-	 xM72xj+aSLiRfuoOZTqzDINsUpCwf21txT9W5p+lPDoGx3ysbt5QWhGmjjvTUmWKDT9bu
-	 AFzfbPe9kaJbOUTi/LzREFXy3EHnc08OCe1JiteIxf+/WA3fm4yL0guV6ZBgCqF7TIbCq
-	 Q0qDLUANxzmgz3AhkPpHP3wrRFyuPfzCJLrjYY+K3YNFvRQWbxAxdcGTHUJSl63RDRA==
+	bh=HzD0KDVvoXscuLS9fpyIEyBkjhP5WyZEMYkTtlib/pE=;
+	b=TpCAuWjWgLAWnGBY3UC0GkgLeIaawdRvIKG4W3CsDGDZZfx0B/wnakbzv2EgFQ/gPMnT
+	 8XJGWftveKCxdA0HAsUn4u5gyFpqsnRzlGEPR6af7+Vfa4Fsymh9hoyddSXmhq8NY9pMq
+	 ulkt2wnOmJ56WATqdRrcQ9hg6D7jmjSK0ZD4WKKDSfxJqLo0D0g/3m6Np2nXMeaQQ+8Fl
+	 1SBdqNqgW01pxKR7rIIbHBnthinTtuJnTNK0VhedGiSvQFJ126dw89vE6dIaGabXAY11C
+	 xLWoseFp9BugK34iwDkrraDtCQXyzNcZbvtqlU2H3+uEXVHHcqAiPtgUcjlCDDbVtDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGpJio0N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzFDK2+8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 259C5606A31A;
-	Fri, 11 Dec 2026 10:42:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E99C606A32E;
+	Fri, 11 Dec 2026 10:42:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGpJio0N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968881F0092B;
-	Fri, 11 Dec 2026 10:42:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzFDK2+8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBA291F0093B;
+	Fri, 11 Dec 2026 10:42:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796985747;
-	bh=PuCmrXtY0FR9q8BkR05HpASwaSKOkgwtrZydBOj3894=;
+	s=k20260515; t=1796985754;
+	bh=HzD0KDVvoXscuLS9fpyIEyBkjhP5WyZEMYkTtlib/pE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FGpJio0NuOh0H9mIDKacvQdfWPoCwyQHW1J9gPuG0kHkeabFL4mD6WKjjo78/8Fau
-	 Y33149WG+pOol2tkItYX8AWbXiz/ayUDQug4SwY4q0eSUldYhwTFofSyQzEaQParwI
-	 7NBgEOmm7x/wCITn2aCbr0HTztEo8DRIAZzp3t8caaVWJaMbCSf0AJH34R+8ZL9KJc
-	 xdwkkV5xv1+ku4NbAFbDY0gpjosG+gRvOjG+0IWzsGUHQcEQZhsk2uJPv4v2U2rSO6
-	 H/yVpRSew6LM2SsB1gEbJvflYVgI/cG5hBhenytKqEzCl3ZCnAvLpsbl07EUtLh1pd
-	 NoGIEnJuAWXEQ==
+	b=WzFDK2+8Trn237Jg12tyB4laNEb2wJmhN7MhXBBs94YIMGimsUPkK6oa7fokBY5MB
+	 1ZPyTKv/GKcOuVbAbyELtvgCCS/1DPwTZEsw3sniGnO4wjzO5ESesLq6Qk52zFKnN9
+	 V7VHPrh0cRQewzC9hK3I18zK1lqoen3vA586VT8hYHKElHYz+kES8MtB34Ved/8WhL
+	 ll4BMlLqeZfLEmdIMmmxpuJPHF6gL9Fmq+ikRXwrUX+S1KB+0IKqye+5w+cfCTeqWV
+	 IeLutnQuG2H342opZwnv9BH38Hlp+cSAdYw/JaNp6aW+QIuKJVBNfuJjFsR2G3l6jV
+	 jEHNE2ROgPKqA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
@@ -48,9 +48,9 @@ To: lee@kernel.org,
 	op-tee@lists.trustedfirmware.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 03/10] tee: qcomtee: Validate QTEE message buffer offsets and sizes
-Date: Fri, 11 Dec 2026 10:40:32 +0000
-Message-ID: <20261211104200.3403178-4-lee@kernel.org>
+Subject: [PATCH 04/10] tee: qcomtee: Defer tee_device_register() until probe initialisation completes
+Date: Fri, 11 Dec 2026 10:40:33 +0000
+Message-ID: <20261211104200.3403178-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211104200.3403178-1-lee@kernel.org>
 References: <20261211104200.3403178-1-lee@kernel.org>
@@ -65,106 +65,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-qcomtee_update_args() copies output buffers using the offset and size
-returned in the QTEE message without checking that the size fits in the
-caller's destination buffer or that offset + size stays within
-oic->in_msg.size.  Similarly, qcomtee_prepare_args() parses callback
-arguments from oic->out_msg without validating the total argument count
-or checking that each buffer's offset + size fits within
-oic->out_msg.size.
+qcomtee_probe() registers qcomtee->teedev before allocating
+qcomtee->wq, opening qcomtee->ctx, initialising
+qcomtee->xa_local_objects, and querying the QTEE version.  If user
+space opens the device during that window, ioctls can dereference the
+uninitialised workqueue or xarray.
 
-Validate buffer sizes, offsets (using check_add_overflow()), and
-callback argument counts against the backing message and caller buffer
-bounds.
+Register qcomtee->teedev only after all driver state is initialised,
+and close qcomtee->ctx on the registration error path.
 
 Fixes: d6e290837e50 ("tee: add Qualcomm TEE driver")
-Closes: https://sashiko.dev/#/bug/linux-d85a2dc7-1b6f-419e-9487-a52f763aeb3f
+Closes: https://sashiko.dev/#/bug/linux-3f8363f0-a31c-45d7-93bd-4688fa9eb7f1
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/tee/qcomtee/core.c | 54 ++++++++++++++++++++++++++++++++------
- 1 file changed, 46 insertions(+), 8 deletions(-)
+ drivers/tee/qcomtee/call.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/tee/qcomtee/core.c b/drivers/tee/qcomtee/core.c
-index 2f85fbaad4f6..8567d2954a31 100644
---- a/drivers/tee/qcomtee/core.c
-+++ b/drivers/tee/qcomtee/core.c
-@@ -495,11 +495,23 @@ static int qcomtee_update_args(struct qcomtee_arg *u,
+diff --git a/drivers/tee/qcomtee/call.c b/drivers/tee/qcomtee/call.c
+index c891226fb626..bc8c8aa02bda 100644
+--- a/drivers/tee/qcomtee/call.c
++++ b/drivers/tee/qcomtee/call.c
+@@ -726,10 +726,6 @@ static int qcomtee_probe(struct platform_device *pdev)
  
- 	ob = ib;
- 	qcomtee_arg_for_each_output_buffer(i, u) {
-+		size_t offset = msg->args[ob].b.offset;
-+		size_t size = msg->args[ob].b.size;
-+		size_t end;
- 		void *msgptr; /* Address of buffer payload: */
-+
-+		if (size > u[i].b.size ||
-+		    check_add_overflow(offset, size, &end) ||
-+		    end > oic->in_msg.size) {
-+			ret = -EINVAL;
-+			ob++;
-+			continue;
-+		}
-+
- 		/* QTEE can override the size to a smaller value. */
--		u[i].b.size = msg->args[ob].b.size;
-+		u[i].b.size = size;
+ 	qcomtee->teedev = teedev;
+ 	qcomtee->pool = pool;
+-	err = tee_device_register(qcomtee->teedev);
+-	if (err)
+-		goto err_unreg_teedev;
+-
+ 	platform_set_drvdata(pdev, qcomtee);
+ 	/* Start async wq. */
+ 	async_wq = alloc_ordered_workqueue("qcomtee_wq", 0);
+@@ -757,6 +753,10 @@ static int qcomtee_probe(struct platform_device *pdev)
+ 				      QCOMTEE_FEATURE_VER_OP_GET_QTEE_ID,
+ 				      &qcomtee->qtee_version);
  
--		msgptr = qcomtee_msg_offset_to_ptr(msg, msg->args[ob].b.offset);
-+		msgptr = qcomtee_msg_offset_to_ptr(msg, offset);
- 		/* Userspace client or kernel client!? */
- 		if (!(u[i].flags & QCOMTEE_ARG_FLAGS_UADDR))
- 			memcpy(u[i].b.addr, msgptr, u[i].b.size);
-@@ -545,17 +557,43 @@ static int qcomtee_prepare_args(struct qcomtee_object_invoke_ctx *oic)
- 	/* Use the output message buffer in 'oic'. */
- 	msg = oic->out_msg.addr;
- 
-+	if (qcomtee_msg_args(msg) > QCOMTEE_ARGS_MAX ||
-+	    struct_size(msg, args, qcomtee_msg_args(msg)) > oic->out_msg.size) {
-+		oic->u[0].type = QCOMTEE_ARG_TYPE_INV;
-+		return -EINVAL;
-+	}
++	err = tee_device_register(qcomtee->teedev);
++	if (err)
++		goto err_close_ctx;
 +
- 	qcomtee_msg_for_each_input_buffer(i, msg) {
--		oic->u[i].b.addr =
--			qcomtee_msg_offset_to_ptr(msg, msg->args[i].b.offset);
--		oic->u[i].b.size = msg->args[i].b.size;
-+		size_t offset = msg->args[i].b.offset;
-+		size_t size = msg->args[i].b.size;
-+		size_t end;
-+
-+		if (check_add_overflow(offset, size, &end) ||
-+		    end > oic->out_msg.size) {
-+			oic->u[i].b.addr = NULL;
-+			oic->u[i].b.size = 0;
-+			ret = -EINVAL;
-+		} else {
-+			oic->u[i].b.addr = qcomtee_msg_offset_to_ptr(msg, offset);
-+			oic->u[i].b.size = size;
-+		}
- 		oic->u[i].type = QCOMTEE_ARG_TYPE_IB;
- 	}
+ 	pr_info("QTEE version %u.%u.%u\n",
+ 		QTEE_VERSION_GET_MAJOR(qcomtee->qtee_version),
+ 		QTEE_VERSION_GET_MINOR(qcomtee->qtee_version),
+@@ -764,6 +764,8 @@ static int qcomtee_probe(struct platform_device *pdev)
  
- 	qcomtee_msg_for_each_output_buffer(i, msg) {
--		oic->u[i].b.addr =
--			qcomtee_msg_offset_to_ptr(msg, msg->args[i].b.offset);
--		oic->u[i].b.size = msg->args[i].b.size;
-+		size_t offset = msg->args[i].b.offset;
-+		size_t size = msg->args[i].b.size;
-+		size_t end;
-+
-+		if (check_add_overflow(offset, size, &end) ||
-+		    end > oic->out_msg.size) {
-+			oic->u[i].b.addr = NULL;
-+			oic->u[i].b.size = 0;
-+			ret = -EINVAL;
-+		} else {
-+			oic->u[i].b.addr = qcomtee_msg_offset_to_ptr(msg, offset);
-+			oic->u[i].b.size = size;
-+		}
- 		oic->u[i].type = QCOMTEE_ARG_TYPE_OB;
- 	}
+ 	return 0;
  
++err_close_ctx:
++	teedev_close_context(qcomtee->ctx);
+ err_dest_wq:
+ 	destroy_workqueue(qcomtee->wq);
+ err_unreg_teedev:
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
