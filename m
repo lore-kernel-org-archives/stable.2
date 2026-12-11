@@ -1,79 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796965048;
-	b=Dn43v/2gUUsp/09CJJc+Vswkh0fe6G9tCs7v3O582nv0Qqw7QQcGVopeJMmCfL648TcX
-	 RYKtTGXNE970d0WtJkrHp8a8qCoMapZXMeAAsUGgf6yOXbSRsWyT873YdhwC1/6+6j8Ji
-	 SL+13CvJCvHKAtK3cRIjlsCUjbZgf63vPX8AZUfKy8PTzXaqFVLKG2aHA27bmH0zB1FT5
-	 kKhyN2x2/UHoorp97XGNkCUVp3TR3yr4OdytWZ3pinBsWP09GyxCEspLMZNYKWh/rkxys
-	 l4wUrWas80LRZnsQoB+KFab649/8OfsbPTRQ26JPUI4eSLDUj9RXrQJ/w/Lz9GGThqA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965048;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=E3qCJKb1LISkKm/g/MZjvEiK5HUM9MqhEkn4caPjAgs=;
-	b=w2NcNHg5p5VJw4Sl1ATakFsTNvcwlmHXmrYQmgJ4ep7DIBWnZhYebn9G8V9hON0rB4Wh
-	 Dk+yC5KRJfzmfyunuYqUbMz0Mfj4S+W4xtlZZjF3sAo2vh2xDUcYfu4k6eVjbw2o7+7Ln
-	 IBgL4jnIWtUtV0LMedQMwvRQcKxQ6n1SYVikz4QN72WnKxzIVMPfQXBNgQ8pDp58/bMoV
-	 7At6pqeBtNGF9Bs50yMjsdxh9Aw93gIkSRAy3inGcCGLPiW4YUUg79RgnCuwpj1CtjEaC
-	 rQYaA/HC9YU9m3kqoLGfTQSMzv0Vm9vp28G/KqrwH55AADRo2XPsbWWqpqOo8mjukMg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDNmyZcX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49252606A31A
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 04:57:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796965201;
+	b=zowvMj8jp0NnMsHph3jONqtTlKiMCHPxmQ2Y2wq8HYA6m5HqJGkV4pstVkU3p8j1xr9K
+	 bpZ7YdYEQDzkSM5ACHbYMAfX1QI2UY7Zf9EgEhVrxbz3dOa9IPen7tsrSCdISFZO5ZHqU
+	 J/wLiMRJv3qq8k7mU7WmgB/9ylT8b1dNcohi0EX+hxK9G4sbYOFTy2MrROVc4m5vyKSK0
+	 mkgmaCffXsYfsOGmGpnoSxHmEE6W28JvAA6VHwjLiFjg+BtVB0SN56vZcTVowOCNDseer
+	 QXi9sEd9qjGDeX+m5i7eV49fvv/hRUCQYCFJHdUmzdPezTLSkwW2vv9W8DdywR9nh8w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965201;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=eQuR7/9SpNfU0lRF8R7DNlUGzdTHYmGN2ztRLO0FgME=;
+	b=kwanXbr20wChBNaHfS1aBxrZBIIEBCp+fCQfiSq+twJBUqg1n5WyPUD/riOwczGn6g1F
+	 ibWeWaLEmAtBMd/5GNIDCCNlANnMCJZTQESWWheNWa9sRuy5jNX6t8pJNWjYxIQGFPcaQ
+	 huqwS+PRTOEMybxwIc9JQfxxrNuIWysduCDfrK8QeUab0V8ZZS8cGg0X42/mu+gQ/VJ0B
+	 AlauPJKH7G2kaPPtNOJR81Lyi/Vb58sRdwmUaP/Op1s52lSs1DsrC5lt80sUFtrSU+kGC
+	 SpiQXxDtOt8PDmCmlDfFH2picvSsA94Q4mLwIS09ym3MfoAGX6kRYvCSNseaVXeIj2g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="PHQh/XCa";
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5D372606A331;
+	Fri, 11 Dec 2026 05:00:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D372606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDNmyZcX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796965048;
-	b=1Wpw/c4aUDbeZEDeOPujpvU51r5gGNB9Jl7pZHFvuOLvddoUt3YCfrlxF9jRxjqqJlXV
-	 fG5v970wWmIPPie+3lkE9KXjopWNiC+ra/3jxXYYXkWA7eS7i5Bp4uS5BFaeT1ZLvIXx+
-	 bB4DO2gx4nMnCvX9SKkqmF4I9YfXf0iYLg4oRVqvhNzAUJQpK9R+kjoUYYrKLkCCU+yac
-	 cy/yL9FD5hqYE1RapxhugJHRHGQD7F62Rx4anl7Ak0CSbZRWUrSz65F3Yc6VuDNtOLNqy
-	 rmCB9pvjt4zNwi+2bQ6vBA5MWSnn1F3ks5w8lAwsWDkYkJHLXNZGNs/HRAdIYiULINQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796965048;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=E3qCJKb1LISkKm/g/MZjvEiK5HUM9MqhEkn4caPjAgs=;
-	b=Dqoez7K/Jd+aFw3p/gBiI53oYkCNUkXuZPTRRPQjhs3kncp+YjgY2RaU5IwIBrun5OdT
-	 ocs44kHLH6qxZ1O91U/mDXl6mmBS+ayrjTkVXDu14ad9CntGf+IZOt46bAdPGbkGf9+/9
-	 0ZcQ1ZWR00AkgIddpWdtAMKutM/g+TRzarDOydrU93u5NTw7P1WIO0FOkRvS3ihhR4uoi
-	 tKMABVZF+SKRdx8eic/Uica9LY3dtbkFwligtdwNpPY50U/46h7BcB8/iQNxaBgEfevdX
-	 8+dcQ1ARAhXfy2IUTszWA7rDyqPdsUf6LRRy6qBu+LK1zOPnfGc2mEfw++Tj1tvqQig==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 774AD1F0093B;
-	Fri, 11 Dec 2026 04:57:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796965047;
-	bh=E3qCJKb1LISkKm/g/MZjvEiK5HUM9MqhEkn4caPjAgs=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=DDNmyZcXgaQ/gqc6wLVsxgfC/v6TJY2nUXRNWHaepTNhrAtxAEvZqOXd0Vdd8HOFp
-	 anvOxEIBxdZziKVJ5xmku/Zrcf1AQlAM7d8ux0yWlgHlp7Z7r8RQjtMANHSd0nq8zn
-	 v/4InsjctneC/v+vfF8R2iD37Z5mdGkbs+Jme5ISlMsKvLQcPY2zfItcZIboB8QrCf
-	 6CGZBxi0pcpwYUGJrojqe84ukp/y8w3OvpL2tDGHSnQbKhZggNzx5U2Jv50UOV0BR6
-	 EqcAnH2Oxf0LxN7OOsC+BwhWkr9Pzg/YbnOEjCU0rYwm780Q3RrzdCbpfPWvXlLVos
-	 RAQe3vrysvcUQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 07E0D524D8;
-	Fri, 11 Dec 2026 04:57:27 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 11 Dec 2026 04:53:19 +0000
-Subject: [PATCH 6.1.y] f2fs: fix incorrect FI_NO_EXTENT handling in
- __destroy_extent_node()
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=PHQh/XCa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=PHQh/XCaFR3UarDqDSHCUb9mVCZtVhOeZRQDX15VsSEnbZ87ib7j01iCSay7p7Ognn+ixkrDAeH/j
+	 0sUwJfXfLFlBAqaRmLqEdXEA8K9J8HASnResCsDix341kWPJVSNQkgtwSkzBqAQ9qYusv3d4DnhQzE
+	 1zMv5vK8ElZOMDkg=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b1b834b1a6-beb96;
+	Fri, 11 Dec 2026 12:59:58 +0800 (CST)
+X-RM-TRANSID:2ee16b1b834b1a6-beb96
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b1b8337814-a4176;
+	Fri, 11 Dec 2026 12:59:58 +0800 (CST)
+X-RM-TRANSID:2ee76b1b8337814-a4176
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net 1/2] virtio_net: restore the MAC address on resume
+Date: Thu, 10 Dec 2026 20:59:31 -0800
+Message-ID: <20261211045934.3948-2-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,134 +79,144 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-f2fs-61-v1-1-116ebd509feb@certik.com>
-X-B4-Tracking: v=1; b=H4sIAL6BG2sC/y2MQQrCMBAAv1L27FY3QhS/Ij0k242NSCLZKkrp3
- 03U4wzDLKBSoiicugWKPKPGnCrQpgOeXLoIxrEymJ2xZIgwmKBoCVmOEvbhwGQFan0vEuLrezq
- D7al/w/DT+vBX4bldWuidCvriEk9NqaRxzvmGzW//d1jXD276LO+aAAAA
-X-Change-ID: 20261211-f2fs-61-ce8ef3f7c16e
-To: stable@vger.kernel.org
-Cc: Yongpeng Yang <yangyongpeng@xiaomi.com>, 
- Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>, 
- linux-f2fs-devel@lists.sourceforge.net
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796964798; l=3631;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=BvfIJ8ba1kS4DyBotL5IoSvxaNXwongyiZec5d5CWvk=;
- b=dJvFMnadfOrxR+kYxoMUFReXaD4dADbIow/p/vKeqgbfUf0b3gZmQ6I6ZyL1JNtfiFqdGC0EX
- nuB2xXpaGXGC1AZLX7WZn69UHym6a1U/EMaOL1F3HtmxI/+fHaUrw3z
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 8bit
 
-From: Yongpeng Yang <yangyongpeng@xiaomi.com>
+Suspend resets the device, which puts its MAC address back to the
+default. virtnet_restore() doesn't send the address set by the user
+again, so the device filters on the wrong one and drops unicast packets
+for the interface.
 
-commit 1f70ddb28a3c71df124da5fa4040c808116d6bb9 upstream.
+Since commit 123470748205 ("virtio_net: atomically disable rx mode
+work") this shows up right after resume. Before, a device that comes out
+of reset in promiscuous mode, like QEMU's, hid it until the next rx mode
+update.
 
-When __destroy_extent_node() sets the inode flag FI_NO_EXTENT, it does
-not reset the length of the largest extent to 0 and update the inode
-folio. Since modifications to the extent tree are disallowed afterward,
-the cached largest extent may become stale. This can trigger the
-following error in xfstests generic/388:
+Send the address again before the queues are enabled. Move the code that
+does this out of virtnet_set_mac_address() so that both can use it.
 
-F2FS-fs (dm-0): sanity_check_extent_cache: inode (ino=1761) extent info [220057, 57, 6] is incorrect, run fsck to fix
+Found by code review and reproduced in QEMU without kernel changes:
 
-In the f2fs_drop_inode path, __destroy_extent_node() does not need to
-guarantee that et->node_cnt is 0, because concurrency with writeback
-is expected in this path, and writeback may update the extent cache.
+  ip link set eth0 address 02:11:22:33:44:55
+  ip link set eth0 up
+  rtcwake -m freeze -s 3
 
-This patch reverts commit ed78aeebef05 ("f2fs: fix node_cnt race between
-extent node destroy and writeback"), and remove the unnecessary zero
-check of et->node_cnt.
+After resume, unicast ARP requests to the new address got no reply and
+query-rx-filter showed the default MAC. With the fix all are answered.
+Also tested with S3 and hibernation, and with legacy devices with and
+without VIRTIO_NET_F_CTRL_MAC_ADDR. The virtio_net selftest passes.
 
-Fixes: ed78aeebef05 ("f2fs: fix node_cnt race between extent node destroy and writeback")
+Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
 Cc: stable@vger.kernel.org
-Reported-by: Chao Yu <chao@kernel.org>
-Suggested-by: Chao Yu <chao@kernel.org>
-Signed-off-by: Yongpeng Yang <yangyongpeng@xiaomi.com>
-Reviewed-by: Chao Yu <chao@kernel.org>
-Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 ---
-Clean cherry-pick. 6.1.y has no EX_BLOCK_AGE extent tree, so one hunk
-has slightly different context; the changed lines match upstream.
-6.6.y, 6.12.y and 6.18.y already have this fix.
+ drivers/net/virtio_net.c | 65 ++++++++++++++++++++++++----------------
+ 1 file changed, 39 insertions(+), 26 deletions(-)
 
-Tested on v6.1.194:
-- x86_64 W=1 build of fs/f2fs/extent_cache.o, base vs patched, no
-  warnings; bzImage builds for both
-- boot-tested base and patched kernels under QEMU/KVM with f2fs
-  built in. No f2fs image was mounted, so the extent cache paths were
-  not exercised at runtime.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
----
- fs/f2fs/extent_cache.c | 19 +++++++------------
- 1 file changed, 7 insertions(+), 12 deletions(-)
-
-diff --git a/fs/f2fs/extent_cache.c b/fs/f2fs/extent_cache.c
-index b4c14efc83cd..c55d7d3305fc 100644
---- a/fs/f2fs/extent_cache.c
-+++ b/fs/f2fs/extent_cache.c
-@@ -76,10 +76,9 @@ static bool __may_extent_tree(struct inode *inode, enum extent_type type)
- 	if (!__init_may_extent_tree(inode, type))
- 		return false;
- 
--	if (is_inode_flag_set(inode, FI_NO_EXTENT))
--		return false;
--
- 	if (type == EX_READ) {
-+		if (is_inode_flag_set(inode, FI_NO_EXTENT))
-+			return false;
- 		if (is_inode_flag_set(inode, FI_COMPRESSED_FILE) &&
- 				 !f2fs_sb_has_readonly(F2FS_I_SB(inode)))
- 			return false;
-@@ -624,14 +623,10 @@ static unsigned int __destroy_extent_node(struct inode *inode,
- 
- 	while (atomic_read(&et->node_cnt)) {
- 		write_lock(&et->lock);
--		if (!is_inode_flag_set(inode, FI_NO_EXTENT))
--			set_inode_flag(inode, FI_NO_EXTENT);
- 		node_cnt += __free_extent_tree(sbi, et, nr_shrink);
- 		write_unlock(&et->lock);
- 	}
- 
--	f2fs_bug_on(sbi, atomic_read(&et->node_cnt));
--
- 	return node_cnt;
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 1cd64f9e12e7..da6dd52c58ed 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -3667,45 +3667,55 @@ static bool virtnet_send_command(struct virtnet_info *vi, u8 class, u8 cmd,
+ 	return virtnet_send_command_reply(vi, class, cmd, out, NULL);
  }
  
-@@ -657,12 +652,12 @@ static void __update_extent_tree_range(struct inode *inode,
- 						tei->blk, 0);
- 	write_lock(&et->lock);
+-static int virtnet_set_mac_address(struct net_device *dev, void *p)
++/* addr must be suitable for DMA */
++static int virtnet_send_mac_address(struct virtnet_info *vi, const u8 *addr)
+ {
+-	struct virtnet_info *vi = netdev_priv(dev);
+ 	struct virtio_device *vdev = vi->vdev;
+-	int ret;
+-	struct sockaddr *addr;
+ 	struct scatterlist sg;
  
--	if (is_inode_flag_set(inode, FI_NO_EXTENT)) {
--		write_unlock(&et->lock);
--		return;
--	}
+-	if (virtio_has_feature(vi->vdev, VIRTIO_NET_F_STANDBY))
+-		return -EOPNOTSUPP;
 -
- 	if (type == EX_READ) {
-+		if (is_inode_flag_set(inode, FI_NO_EXTENT)) {
-+			write_unlock(&et->lock);
-+			return;
-+		}
-+
- 		prev = et->largest;
- 		dei.len = 0;
+-	addr = kmemdup(p, sizeof(*addr), GFP_KERNEL);
+-	if (!addr)
+-		return -ENOMEM;
+-
+-	ret = eth_prepare_mac_addr_change(dev, addr);
+-	if (ret)
+-		goto out;
+-
+ 	if (virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_MAC_ADDR)) {
+-		sg_init_one(&sg, addr->sa_data, dev->addr_len);
++		sg_init_one(&sg, addr, ETH_ALEN);
+ 		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_MAC,
+ 					  VIRTIO_NET_CTRL_MAC_ADDR_SET, &sg)) {
+ 			dev_warn(&vdev->dev,
+ 				 "Failed to set mac address by vq command.\n");
+-			ret = -EINVAL;
+-			goto out;
++			return -EINVAL;
+ 		}
+ 	} else if (virtio_has_feature(vdev, VIRTIO_NET_F_MAC) &&
+ 		   !virtio_has_feature(vdev, VIRTIO_F_VERSION_1)) {
+ 		unsigned int i;
  
+ 		/* Naturally, this has an atomicity problem. */
+-		for (i = 0; i < dev->addr_len; i++)
++		for (i = 0; i < ETH_ALEN; i++)
+ 			virtio_cwrite8(vdev,
+ 				       offsetof(struct virtio_net_config, mac) +
+-				       i, addr->sa_data[i]);
++				       i, addr[i]);
+ 	}
+ 
++	return 0;
++}
++
++static int virtnet_set_mac_address(struct net_device *dev, void *p)
++{
++	struct virtnet_info *vi = netdev_priv(dev);
++	int ret;
++	struct sockaddr *addr;
++
++	if (virtio_has_feature(vi->vdev, VIRTIO_NET_F_STANDBY))
++		return -EOPNOTSUPP;
++
++	addr = kmemdup(p, sizeof(*addr), GFP_KERNEL);
++	if (!addr)
++		return -ENOMEM;
++
++	ret = eth_prepare_mac_addr_change(dev, addr);
++	if (ret)
++		goto out;
++
++	ret = virtnet_send_mac_address(vi, addr->sa_data);
++	if (ret)
++		goto out;
++
+ 	eth_commit_mac_addr_change(dev, p);
+ 	ret = 0;
+ 
+@@ -5813,13 +5823,16 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 
+ 	virtio_device_ready(vdev);
+ 
+-	if (netif_running(vi->dev)) {
+-		rtnl_lock();
++	rtnl_lock();
++
++	/* The reset reverted the MAC address to the device's default. */
++	virtnet_send_mac_address(vi, vi->dev->dev_addr);
++
++	if (netif_running(vi->dev))
+ 		err = virtnet_open(vi->dev);
+-		rtnl_unlock();
+-		if (err)
+-			goto err_destroy_pools;
+-	}
++	rtnl_unlock();
++	if (err)
++		goto err_destroy_pools;
+ 
+ 	netif_tx_lock_bh(vi->dev);
+ 	netif_device_attach(vi->dev);
+-- 
+2.43.0
 
----
-base-commit: 4560fa720c48d7341a248bbd0d722db71ba6b421
-change-id: 20261211-f2fs-61-ce8ef3f7c16e
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
 
 
