@@ -1,98 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796981222;
-	b=hW+5ABijMjLOq9Wb1JtSpEqiKQjWfN43dRiOsnMejUjDx9rKnMV49ucbujOGYZRzisc5
-	 UirOnZViwL05WPM1Oct+2OV7Gyubsa32w/4LnMx/R6iOaAoyX1N/thPp6qgO1wv6Hikvp
-	 r9TFQQGnbmE46nwFIdlQMp3mKTAk6p0RE+iivTFqnkzEPNxkFfPIqZSTFs0+wrSA7kKfv
-	 VGmJUsptdks6v4jTO8WkDRvdharGszSNFlOs41goJcIPqQqPmprBJHiRtLHYUggHMjtxu
-	 CnCXjSoJeXxMBlsxCwlD0dc9wUs1FFIAmEX3KWxFmvU4EZ1Y1UwM37n+3bjFb3zJ7NA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981222;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=S0htCctgWKdhnCyHxyuRlqxOl51UKVkScIbWz43DalE=;
-	b=gZ2dQc/GDRQxxR2lqF4Y10tptzz80PX4jbM0/pc8loToKs2GVg4IUOPfmiFm19cN0hGl
-	 3653XS8jIyF7MZ401oDq1HcyqNFa1gcxxDy7jAsxsQ1QpJQxKHREOzuxXhap+DRJEA8c7
-	 5BDxrKd1/+WjmqpI0AXe6W7QT3uRwX6YkQsUffIyfaAs4yNkvYbbHivf71/pyQyqsuYD3
-	 NU8J8u+CDRMsURlJJlgglTZkQo9I9Lk+rQGRvebeBivy5N3jM2fLFLoHXsb28tBKZlOG4
-	 ZSFUA3QfqV6NEjw2fzU1ArBB1S+fpMMg9xLrHOkv8oVzJfp3uVl/8EFJxmV1BcMsVMw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Y9yXRZSN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796981313;
+	b=ctQuvdDJFdvys1m5qP5miDFDj/nUUG1xk6ltaonG9evO859JVSw3SIX7Jxdr1eymH4b1
+	 /BbIjU5Qyx94jXhd7Ewk6dnnM21n0h4avMAiDow8msAfq0wyP5Y9EqRYygS6vIOv0nENp
+	 NQDeS7rGmnysf2nLyws2aZ73yylcuhgE3q6GvsmH5/kDnBSp6m479OuXFMp+BBnanQrm/
+	 TEgYb4GkA24GN0QrDiQPA8YTQSVIBm6fSIlQbitd7MZ/4prTc8z8SAmSlZfi4F5QJlFZz
+	 jQQmJCBt16+phw9VPOkNgmeRzCOrJ+TSfJD0kvGawDZNOr7vFqGxzzrD6fWMBAVag8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981313;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qH9HbK5KpMGkJJFCRGaRAqJawbiB7rVwTy9LSJ/Z9sE=;
+	b=Z0AS2y/B119sJwDNl6AEtumnutyafhRfwnu8FjsauHB4ocCAwKnrXltQCnK/jZwvnBhk
+	 Y/gqfV9JHoq4urt524n4k0GshljM/OLSrCL7JJukpxa9IZQov3Zy0W70SeXilYgbe/x0y
+	 VwTgIOLA7vqeohpLVg05o/NblTMtl0eJ5Cx9hDUGMvGkTTSRZzDhKOZT7CdjhPR9HC8xK
+	 S5T1WWxUNUvMsROekR4QP4bRwB0lQravXtVDlArco/zL+uUYtaxXjLxlF5oM9PrzE23jm
+	 IKPZ4Nom9Ebjpb4XbyXBKYEgNBbJnNqhS1cxBrGLq62G3KB9ptX1cM/w6MeSatzImhg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSrkxZNN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5762C606A32D
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:27:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5762C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E3B4606A31A
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:28:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Y9yXRZSN
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso443558a91.1
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 01:27:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796981221; cv=none;
-        d=google.com; s=arc-20260327;
-        b=W9XiPwjLyDB8sNpb/w7H+jXYN6/dVMHWwq3SErvVBUtbMd4SFk5U+9rF7ohqu12PRD
-         R7QYCzaDxXCxy6sFm2epeivrwSs3QFxgr2g1l9ffEk+LyEqaRTLA0LoV5ehhxGtsandj
-         w9QywpNkpkB8W3H8kbY6m454Fwa3Sc7JEdD4tWAXS1nwYjeOr5cZSz1lweXBWDOfUNAW
-         vt/ftRUWYSVPwiJzcn1cp9EtE6scfbm/0UBWnLRvUtjRK5E0W6uAhuAgMWmxDPn6Ajvh
-         5zNBZpSCm3DkPemphYJrRmyMIz3ztwIxgnw2/y5bkElV1pGnWW86UgPc8wk1c4HePGmj
-         6BeA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=S0htCctgWKdhnCyHxyuRlqxOl51UKVkScIbWz43DalE=;
-        fh=u6UDJ4dp0CWcJcbMNiVSJyzLPLbY7Un7L6RiBVRvvJw=;
-        b=G85TC3MI0tjLusnmhxyWeobEza29k+AWyuZtC8XG9CWnIYlSStDCJkQzCKOS7izTUu
-         p/AagaXJ9GjNG/vNN1xxRC8zh+SUCfolaQA4IQfavzgGxY0Pdm9vGwnaL0uamcO85Hqz
-         Ic8Vzd/wfdkT49Adcklm0SC6gyIvKxGHc7DciJA5+T5hmqv+uDyxFRRZIxtjJ22kNrCS
-         Yq3o92BA3mv18J/+4D1sEwi4Fe9qCYlIb13GAHBx8eLxnPEbkGetappWzRYh9doe1m8e
-         bN5qHXH3QPsTom+qMkuag6g8+XbXA+6qLp5LT8xitbPAJpddUrkdYgeGbAlQfxcrHZKK
-         f5BQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796981221; x=1797586021; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=S0htCctgWKdhnCyHxyuRlqxOl51UKVkScIbWz43DalE=;
-        b=Y9yXRZSNqcvarfY2FVKnWIGsw26MBVTxKyKN2Hl3qS9UZ9YhdpUZz6Nhm20dcoQki3
-         iS+7iJDy+4sMwyyySkpwaWfU0XVFqyakCpBCvJqSmqeXAYkWpfjwFGJLWvTW8ld25i2o
-         Taz1Ww/vtaJW3Le+bUg8Sk17F3xRnNB9w8prw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796981221; x=1797586021;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S0htCctgWKdhnCyHxyuRlqxOl51UKVkScIbWz43DalE=;
-        b=LtEUXDi5tErhDsziSfREDnt9+82FJFYa7iFk3g19P2MuCv/Wgq7QKV2ZR8y2xOxSlk
-         fQdsLDn5WjsliMu3UeokbRYtyBe8UHwOPpDg7EQnw9xBuVnUdSaK2HHSrwO2K01dr5HH
-         MyU5Ou4Y5i+7D61kUoGhhoVMyfHmEgo2DobSdy/45OG80Mdgf+ndwuzRt4mn/Fh5robw
-         jknoiP1FKMOdvF+BVHATA6gp1PZjeI4p5YP6+vh32dQ2zqprEh06haQF9U+IE8zYKoFP
-         JASoPQGXiefK0IUJKu2C5vcawTnV7F6NGUx47zuMSyV8oEE12RoDk7gJ1j5DIIKV+Sst
-         0YGw==
-X-Forwarded-Encrypted: i=1; AL+hErEyllKlrUXzEmYSrs/Wt0uwQjM4Ybnu9dPSEVJXj1QVojpya+iY1L6st4kw+u0PrDez5sVRxdM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrDmMtJG3DXJsymByGnTBvLgzrgku5ZS3EZV3fP6tIHCY+PB6b
-	mXVetvP2VjUIfKo2yHgkr9O0F7YJZdkGM7Lazm3I1+0cugl4Z17VngJOt6D2FjeqbRrLV0wBowb
-	BAElk8Z7fPtDip6n/D1EOzgOXW+K79YYlgyXOZc8g
-X-Gm-Gg: AZFdTZeMVHsZGzV2oCOsl1fW6ilIFjiAfZuCUi/mdZ/8w+HEpc5X00GKbH6u8NYlBiA
-	6xbCqvQXHNYQyTN6dsPubHlt/s2l12exoceqPWamxiKtE8ypAuZtuauXy9ZwwHvoK81X//qmyKK
-	GoJNQo4MvW9RGqO9AIHxDmURYTpSW8oz/zrgHoLxTJk2CSyuU8l/jkbXznnyuQeK8o7MWL+5i9D
-	xd7meaa+05QpQ7XSHMOcVQ+vDGubuAPYTyNjqxpIOVSb5SaRs00vWCuD4o/2EGRnBQ9D4+EqZ6f
-	3sMHSY/DuEpWsgE3PJzt7SxXiGj86fpiJZjsVeJRSkc62YAPLOiw2oxUI3R53bSvOaM9OlABdME
-	ksh6EFxyPxErckE/dLdYS7rSqb+OBU+/sWJJtkpdNCg5uqgT/F4MPkXm4Kkc+q93K1QSnnNr6Yt
-	3LARYkBo/nf0wkuQ==
-X-Received: by 2002:a17:90b:4c09:b0:3b3:ffa8:6bc5 with SMTP id
- 98e67ed59e1d1-3b8ba8b1916mr1878441a91.60.1796981220662; Fri, 11 Dec 2026
- 01:27:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSrkxZNN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EBBB1F00A04
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:28:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796981313;
+	bh=qH9HbK5KpMGkJJFCRGaRAqJawbiB7rVwTy9LSJ/Z9sE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=mSrkxZNNxpJqa9Fe5mHbx2JieJFFo3AvFULZTqor7OgApOZe3DwazoNHyauHNi7rA
+	 emJohFNCCB0q5CcGDBbOpJcqNm1XuARGI/myDA5n/LCAKMO7ipWst7EFsav2ZFLIoc
+	 S9amYuZxplF5um3/E1UMogwBg3B847tT+iJhIS+dkgiE54xYIC3vpG2OdK/QHI60Tf
+	 +8DwYmofbHW8vJtpOnmRUL+YeI+6lGmIvxxVJXgynmt8VQgWkAGRVUn2ooTSuAMa8O
+	 bdQ7ZLlHxXXQQzBNDefhvOA37KJ/aLbeHvjUTZhvAws9eT++w0gRmJY1aJoccJoviQ
+	 p1Z656QAU9vyw==
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so809756a12.0
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 01:28:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFGZqgeeFc/bOkLkrtJsBXgseAHAxgqoNmunwiLsBQkyIZMAbPOTBqIB+/ad/CSLrd0aKb5CaY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGTFmcOVuX7BWb3X4q7TLFsuNMrXGhewDe3YBwtJNBZjpkL/Gzc
+	HQLRoHJTTxRXj52kxCw0y5zI4ibNtNtSrjEFi2EdfxRdAMl4B/rj+Le7lt8/wAX8Ho8U3gQSVXs
+	g/9ayV6aFm5jMe2kOHhwQ0F+F/V+oUwU=
+X-Received: by 2002:a05:6402:13cb:b0:6bc:4863:5704 with SMTP id
+ 4fb4d7f45d1cf-6c16d360ec2mr1315974a12.31.1796981311761; Fri, 11 Dec 2026
+ 01:28:31 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,116 +59,158 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210051740.598462-1-acelan@gmail.com>
-In-Reply-To: <20261210051740.598462-1-acelan@gmail.com>
-From: Andrei Kuchynski <akuchynski@chromium.org>
-Date: Fri, 11 Dec 2026 10:26:49 +0100
-X-Gm-Features: Aa3M54ogjIdbqEuCK4ClCcNNOksL0iLWi0SsJ45vVphxC27rhY7zvjv6mbA6t3Y
-Message-ID: <CAMMMRMe1tKFeT0fir_cqvzGarHp=3FV-tS8k8owP988fBkFM8g@mail.gmail.com>
-Subject: Re: [PATCH] usb: typec: ucsi: Fix deadlock between port
- unregistration and DP altmode work
-To: "Chia-Lin Kao (AceLan)" <acelan@gmail.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Benson Leung <bleung@chromium.org>, 
-	Hsin-Te Yuan <yuanhsinte@chromium.org>, Jacob Riff <jacob@riff.dk>, Johan Hovold <johan@kernel.org>, 
-	Pooja Katiyar <pooja.katiyar@intel.com>, 
-	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>, Jameson Thies <jthies@google.com>, 
-	Shunbo Shi <shishunbo@cmss.chinamobile.com>, linux-usb@vger.kernel.org, 
-	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>, stable@vger.kernel.org
+References: <20261203025641.2002830-1-chenhuacai@loongson.cn>
+ <77279163261f17aff1ced93152c4ca5d68102c85.camel@xry111.site>
+ <CAAhV-H6=h-7bi=t9AqOyVK0xbuOY66qXYazWiPqWLpnc-S_6Eg@mail.gmail.com>
+ <cd076e4f-5bdf-98ee-3074-3c0f51d1dd64@loongson.cn> <091ad7fd9efa362f0983d69096212c6509b0e9f9.camel@xry111.site>
+In-Reply-To: <091ad7fd9efa362f0983d69096212c6509b0e9f9.camel@xry111.site>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Fri, 11 Dec 2026 17:28:18 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H7Ddf3dQUra33BPsckHEGvzbe-G4V9AMoZrSGMpXQOyQg@mail.gmail.com>
+X-Gm-Features: Aa3M54q4DPRodeB83cwstB6l2-8ISvHY_iDsMb-SkbjzKQ76qUFj6J4aWW6gqGU
+Message-ID: <CAAhV-H7Ddf3dQUra33BPsckHEGvzbe-G4V9AMoZrSGMpXQOyQg@mail.gmail.com>
+Subject: Re: [PATCH] LoongArch: Detect WriteCombine (WUC) instead of config
+To: Xi Ruoyao <xry111@xry111.site>
+Cc: zhangtianyang <zhangtianyang@loongson.cn>, Huacai Chen <chenhuacai@loongson.cn>, 
+	loongarch@lists.linux.dev, Xuefeng Li <lixuefeng@loongson.cn>, 
+	Guo Ren <guoren@kernel.org>, Xuerui Wang <kernel@xen0n.name>, 
+	Jiaxun Yang <jiaxun.yang@flygoat.com>, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 6:17=E2=80=AFAM Chia-Lin Kao (AceLan) <acelan@gmail=
-.com> wrote:
->
-> From: "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
->
-> Since commit 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and
-> ordering in port unregistration"), ucsi_unregister_port() holds
-> con->lock while it unregisters the partner and its alternate modes.
-> Unregistering the DisplayPort partner altmode ends in dp_altmode_remove()=
-,
-> which does cancel_work_sync(&dp->work).
->
-> If dp->work is running at that point, it is waiting in
-> ucsi_displayport_enter() -> ucsi_con_mutex_lock(). That helper only gives
-> up when the connector reports disconnected. With a monitor still
-> attached the connector stays connected, so the work spins on
-> mutex_trylock()/msleep(20) forever and cancel_work_sync() never returns:
->
->   INFO: task kworker/u98:3:351 blocked for more than 368 seconds.
->   Workqueue: events_dfl_long ucsi_init_work [typec_ucsi]
->    cancel_work_sync
->    dp_altmode_remove
->    device_release_driver
->    device_del
->    typec_unregister_altmode
->    ucsi_unregister_altmodes
->    ucsi_unregister_partner
->    ucsi_unregister_port
->    ucsi_init
->    ucsi_init_work
->
-> The altmode work itself does not show up in the hung task report
-> because the trylock/msleep loop keeps scheduling.
->
-> This is hit when ucsi_init() fails after the ports were registered (for
-> example on a PPM command timeout) with a DP sink connected. The stuck
-> worker also holds the device lock, so a later poweroff hangs in
-> device_shutdown().
->
-> Mark the connector as being unregistered before tearing down the
-> partner and make ucsi_con_mutex_lock() treat that like a disconnect,
-> so the altmode work bails out and cancel_work_sync() can complete.
->
-> Fixes: 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and ordering i=
-n port unregistration")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
-> ---
->  drivers/usb/typec/ucsi/ucsi.c | 7 +++++--
->  drivers/usb/typec/ucsi/ucsi.h | 1 +
->  2 files changed, 6 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.=
-c
-> index cf5d3d2fd17a..ccea4e8bfe47 100644
-> --- a/drivers/usb/typec/ucsi/ucsi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi.c
-> @@ -2030,6 +2030,7 @@ static void ucsi_unregister_port(struct ucsi_connec=
-tor *con)
->
->         if (con->wq) {
->                 mutex_lock(&con->lock);
-> +               WRITE_ONCE(con->unregistering, true);
->                 ucsi_unregister_partner(con);
->                 /*
->                  * queue delayed items immediately so they can execute
-> @@ -2348,7 +2349,8 @@ EXPORT_SYMBOL_GPL(ucsi_set_drvdata);
->   * ucsi_con_mutex_lock - Acquire the connector mutex
->   * @con: The connector interface to lock
->   *
-> - * Returns true on success, false if the connector is disconnected
-> + * Returns true on success, false if the connector is disconnected or
-> + * being unregistered
->   */
->  bool ucsi_con_mutex_lock(struct ucsi_connector *con)
->  {
-> @@ -2357,7 +2359,8 @@ bool ucsi_con_mutex_lock(struct ucsi_connector *con=
-)
->
->         while (connected && !mutex_locked) {
->                 mutex_locked =3D mutex_trylock(&con->lock) !=3D 0;
-> -               connected =3D UCSI_CONSTAT(con, CONNECTED);
-> +               connected =3D UCSI_CONSTAT(con, CONNECTED) &&
-> +                           !READ_ONCE(con->unregistering);
+Hi, Ruoyao,
 
-Hi Chia-Lin,
+On Sun, Dec 6, 2026 at 1:49=E2=80=AFPM Xi Ruoyao <xry111@xry111.site> wrote=
+:
+>
+> On Fri, 2026-12-04 at 09:42 +0800, zhangtianyang wrote:
+> > HI, Ruoyao
+> >
+> > =E5=9C=A8 2026/12/3 =E4=B8=8A=E5=8D=8811:09, Huacai Chen =E5=86=99=E9=
+=81=93:
+> > > On Thu, Dec 3, 2026 at 11:08=E2=80=AFAM Xi Ruoyao <xry111@xry111.site=
+> wrote:
+> > > > On Thu, 2026-12-03 at 10:56 +0800, Huacai Chen wrote:
+> > > > > PCIe host controller from Loongson-3B6000/3C6000 and newer revisi=
+ons
+> > > > > of LS7A2000 supports WriteCombine (WUC) now.
+> > > > We've accidentally enabled WriteCombine in AOSC OS kernel configura=
+tion
+> > > > and we still observed display artifacts with AMD GPUs and crashes w=
+ith
+> > > > Intel GPUs on 3B6000/3C6000.  I don't think this is real.
+> > Thanks for the report. The symptoms you observed with WriteCombine enab=
+led
+> > are real =E2=80=94 but they are not evidence that WC is broken on Loong=
+Arch. We have
+> > root-caused this class of issues on 3C/D6000.
+> >
+> > x86 write-combining (PAT WC type) comes with architecturally documented
+> > drain events (Intel SDM vol.3A =C2=A711.3.1): LOCK-prefixed instruction=
+s, reads/
+> > writes to uncached memory, interrupts, SFENCE/MFENCE =E2=80=94 all flus=
+h the core's
+> > WC buffers. Note that every atomic RMW on x86 is LOCK-prefixed (lock xa=
+dd/
+> > cmpxchg, or implicitly-locked xchg) =E2=80=94 there is no un-locked ato=
+mic RMW on
+> > x86 at all. So every mutex/atomic handoff in userspace incidentally dra=
+ins
+> > WC buffers, and the kernel doorbell MMIO write (a UC access) drains the
+> > submitting core before ringing. Mesa therefore never needed explicit fe=
+nces
+> > except in tight same-function windows (e.g. the mfence in the amdgpu
+> > user-queue submit path).
+> >
+> > LoongArch expresses WC via the page-table MAT field as WUC (weakly-orde=
+red
+> > uncached). Now, the hardware implements the fine-grained dbar
+> > hints, so ordering-class barriers do what they say =E2=80=94 and nothin=
+g more:
+> >
+> >    - C11 release/acquire compile to ordering-class "dbar 0x12/0x14";
+> >    - atomic RMW lowers to amadd_db / LL=C2=B7SC with "dbar 0x700" (LL/S=
+C
+> >      same-address barrier);
+> >    - none of these drain the WUC write-merge buffers;
+> >    - completion-class barriers (like dbar 0, i.e. kernel mb(); or wmb()=
+ =3D
+> >      dbar 0x0a) guarantee the buffered writes are pushed out.
+> >
+> > For the issue you observed, the cause is that CPU writes to WC-mapped
+> > VRAM/GTT (command buffers, shader code, batch buffers) may still be sit=
+ting
+> > in the core's WUC merge buffer when the GPU is signalled =E2=80=94 eith=
+er by a
+> > doorbell/userq ring, or by another CPU whose release/acquire handoff do=
+es
+> > not drain the writer's buffer. The GPU then reads stale data: exactly t=
+he
+> > display corruption you saw on AMD, and the same structural failure appl=
+ies
+> > to the Intel driver stack. (Kernel-side LoongArch is mostly fine becaus=
+e
+> > device-facing wmb()/mb() are completion-class on LoongArch; the risk
+> > concentrates in userspace UMDs.)
+> >
+> > We prepared Mesa patches that add a completion barrier ("dbar 0", guard=
+ed
+> > by DETECT_ARCH_LOONGARCH64) at every CPU=E2=86=92GPU-visibility boundar=
+y.
+> >
+> > This kernel change is a forerunner and does not force WC on. The platfo=
+rm
+> > will carry one firmware bit indicating whether WC is supported/validate=
+d on
+> > that machine; actual enablement is deferred until the ecosystem
+> > (userspace fixes
+> > like the above, validation on 3B6000/3C6000) is mature; and it remains
+> > user-tunable
+> > =E2=80=94 LoongArch already supports the "writecombine=3D" kernel comma=
+nd-line option
+> > and CONFIG_ARCH_WRITECOMBINE, so distros and end users keep final say.
+> >
+> > So there is no forced behaviour change: default stays conservative, the
+> > firmware bit only opens the door when the platform is ready, and anyone=
+ can
+> > override it locally.
+> >
+> > We believe WC is worth having on LoongArch =E2=80=94 the GPU performanc=
+e gap
+> > between cached-UC and WC mappings is significant =E2=80=94 and the righ=
+t path is
+> > to fix userspace, not to keep WC off forever. Other feedback and testin=
+g
+> > is very welcome.
+>
+> I agree but the general policy of kernel is not to break the userspace
+> (even if the userspace only "happens to work").  IMO it's better to
+> change the CONFIG_ARCH_WRITECOMBINE option to tri-state (off,on,auto)
+> and explicit state "auto" can be only used if the userspace is fixed,
+> and "on" can be used if the userspace is fixed and the hardware is new
+> enough.
+Three kconfig values with three cmdline values produce nine
+combinations, I think this is too complex and unnecessary, so I remove
+the kconfig options and keep the cmdline.
 
-Thank you for the fix.
-We already have "is connected" flag =E2=80=94 UCSI_CONSTAT_CONNECTED.
-No new "is connector" variable is needed.
-Could you try clearing this flag within ucsi_unregister_port() function?
+For "not break the userspace",  as far as I know, the IOCSR bit is
+written by BIOS, it will keep as 0 for a very long time even if
+userspace is fixed.
 
-Thanks,
-Andrei
+Huacai
+
+>
+> There's also a possible subtle issue even with the barriers fixed: in
+> Mesa we have:
+>
+> #define p_atomic_cmpxchg(v, old, _new) \
+>    __sync_val_compare_and_swap((v), (old), (_new))
+>
+> This will be compiled to LL-SC (unless -mamcas).  I hope Mesa does not
+> use p_atomic_cmpxchg on device memory because our LL instruction has
+> unpredictable result with WUC (anything other than CC per the manual).
+>
+>
+> --
+> Xi Ruoyao <xry111@xry111.site>
