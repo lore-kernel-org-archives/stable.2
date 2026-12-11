@@ -1,50 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.215.233.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016881;
-	b=r25a8DgAXEplIwL7LcH8BUzlVnTtFwHfn79JLA1ekj1jeScdYrqRffru0iZBi1je7F0t
-	 4FyIfQZjG1pE8lxKwYBbdDhNHvh06EQGoRrXu/ktfhZl7zGPRHXp+Xi35jMv+i9d9PUqd
-	 BAeRu5unAkvrevk0Ui0d44xCeTDdxYaPt6xtWr+7bOkVE384O8Mh/73tRWbNknmEfnYAT
-	 Z30uApdt7LEOk8UfQAdZmdxEkJ/F266VMiuBegYq+O1yybQCtoGFZ1YR+qWO0oaI+Fhqj
-	 erF7JQwyCSmsKRNBCO6JQwcQjPV1BpGXwJk3F/UTVCJ4406SJHy9c7fLzeTWlOebW4w==
+	t=1797016885;
+	b=aoEo6CwKZtzyqeGEpU1rBvmWKvC7OKAnc2rpo8YI+DjNL5yu30A4b0xCzS+z6SSNWqO6
+	 dMgilYKzdPQ3Xyz/9wKG8PRLYJInzNo+8IifpXWP4g5u1tb9p1QSs8CieOkTf3Gto4XQH
+	 en86nFf7BcsoLVGvF+d92fq+zovs7H6IKcxTn1InvWRBeToWbHZLRchkHARzSOfxo0cHn
+	 vFjcZ4BVaAcfqNcW+8oEASH+bsSoc6oX3NiO7aWbJb9v/uIqc3rg7LEScHw11NJ23ZX3+
+	 u3NhnqFb0dPRA4gK3+n13Z6DH4eCPjEkXQ8wY/N1Yge+bcIJ+fk0409ZA108HYS80vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016881;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=dNBTFByB+UFzJldfeuxo8ldpuc07U1Fs8fNz/gOeNxo=;
-	b=uG+5FE6tCfh1eepCx1vZ4fQRbAeJrqAwpg0kcDILW9jSVNbASRMrRUoAN4BRQ0b5UyAy
-	 0A6DxoStopZ8egKsAhHK9fod9fFDbheInfkI+DlkrEKNsMfy5qF4Sq+VmiZ/7AKFZZUaP
-	 Tk/ler9n82I6i8NXTxnTV8+GBXPTmFWIFmJ1FP/ktG3MHx1BY171WMS1422tvn8nMCTDB
-	 Fub1OqQW8untpiK0t736sM1v7vz9WHA/IrwB3fabP7bwklEgsYJ6jyj5uYpBE8/XNNu8x
-	 7gFlI9V7Wr9Zu/wqOO0px0ycCARKyhukVJ5vF2Pau1Xjb3BXsCl45ACxoRroVdj68Kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016885;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=LCi80ksLAqGRE5W5H8HOk1WIPY47uHUWaRUraMSqFFQ=;
+	b=vetzwDpmUZMDIlLBLO70V9FVnS5rvovJWZg2f39Dv+/GVvS8FsBLASGhiwpDlFAyPAad
+	 k3Pan2ApDQpEAS0RCFNwf+ktG8K6YHn+Un4K2m/AyXamgakjib35FEDz09LR2g6nJuCMH
+	 y1Ho6O+Z/DmxS9LMGznJQ+13GAHsacHgW+o0PSXWtV9rpwvWXFwow2a+z+v0qgOA5T40F
+	 7VksFdeKh2o3APWjFchIpmFP1bWHUD1VhX5aqJSf3t/gd+n7Iosv/ssXL7M3EP89dxrIp
+	 v+gZSLfp4lUhxew/7IPaLuv9F7ROhefeF/WlZ1DNWWUod81Sff0xnIQ0aXeSwPRZlNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=gvbfCaGa;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=janestreet.com;
+	spf=pass smtp.mailfrom=janestreet.com;
+	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=R0JcVhwK;
+	arc=none smtp.remote-ip=64.215.233.18
+Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 203EE606A31A;
-	Fri, 11 Dec 2026 19:21:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 203EE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB49606A325
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 19:21:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EB49606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=gvbfCaGa
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2c3473;
-	Sat, 12 Dec 2026 03:21:16 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Brian Norris <briannorris@chromium.org>,
-	Francesco Dolcini <francesco@dolcini.it>,
-	linux-wireless@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH] wifi: mwifiex: init channel stats before wiphy_register
-Date: Sat, 12 Dec 2026 03:21:14 +0800
-Message-ID: <20261211192116.2237520-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=R0JcVhwK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
+  s=waixah; t=1797016877;
+  bh=LCi80ksLAqGRE5W5H8HOk1WIPY47uHUWaRUraMSqFFQ=;
+  h=From:To:Cc:Subject:Date;
+  b=R0JcVhwKfB9gE/KfchuBEcLpVarKYcABdq1WgOijPgUYCXWeFuZfvctSLa7dC84Y5
+  pG+qncHQ28lsIYX6KJWAe51yTQgLfnw4i6Jii7QJfEdQZeoL7VkBzjWaNyBkYDRzx5
+  ap1XHmm+IWT+LFkCy4ZB1SFKwJlXBd7wDFAY7rjdeuSdqMAAP95Nd/kdNFBQdqitJy
+  9sM+NUqEsrUU5+eARIkSzsVdxHB/gBAIzv3zyHgt43l87JgsM1wMSKOrbH4JR/ipMJ
+  bOwonZ/Tzc8/TXZcM+L5eqz4OD2l/QnCxAAFlrh6zUaJl//oHnsz4v/ZjBhnJ17rzw
+  dOUInVtgQqqfw==
+From: Eric Hagberg <ehagberg@janestreet.com>
+To: "David S. Miller" <davem@davemloft.net>,
+ 	Eric Dumazet <edumazet@kernel.org>,
+ 	Jakub Kicinski <kuba@kernel.org>,
+ 	Paolo Abeni <pabeni@redhat.com>,
+ 	Willem de Bruijn <willemb@google.com>,
+ 	David Ahern <dsahern@kernel.org>,
+ 	Ido Schimmel <idosch@nvidia.com>
+Cc: Simon Horman <horms@kernel.org>,
+ 	netdev@vger.kernel.org,
+ 	linux-kernel@vger.kernel.org,
+ 	stable@vger.kernel.org,
+ 	James Hageman <jhageman@janestreet.com>,
+ 	Eric Hagberg <ehagberg@janestreet.com>
+Subject: [PATCH net 0/2] igmp, mld: do not send empty MODE_IS_INCLUDE records
+Date: Fri, 11 Dec 2026 14:21:01 -0500
+Message-ID: <20261211192103.207547-1-ehagberg@janestreet.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,121 +70,55 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2668d778103a1kunmde7e0b96ec7a7
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGUlNVk1OHk9ITEoZSkhKTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=gvbfCaGadMN8UjNGv3M8kcQFPy7CARoQa3OdvLcjxHWpJCru7fdaP01y15ey2agPiHzl1OBMVj+82XMkEsHyXng3ntjD+JhX11vQSOttBp7lmnYJ4Eka0aOIWCn/BH7mGWSppFmwTm/wOv1u9YLBu8i5z+56mUyfJITFMa6rOz0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=dNBTFByB+UFzJldfeuxo8ldpuc07U1Fs8fNz/gOeNxo=;
-	h=date:mime-version:subject:message-id:from;
 
-_mwifiex_fw_dpc() calls mwifiex_register_cfg80211(), which calls
-wiphy_register(), and only afterwards calls
-mwifiex_init_channel_scan_gap().  wiphy_register() returns with the
-wiphy already linked into cfg80211_rdev_list and registered set
-(net/wireless/core.c:1237, :1258), and with RTNL and the wiphy lock
-released before it returns, so from that point a user can create an
-interface on the new wiphy and issue NL80211_CMD_GET_SURVEY.  Line
-numbers below are from current master.
+Linux can answer a Group-and-Source-Specific Query with a
+MODE_IS_INCLUDE record that has no sources. RFC 3376 section 5.2 and
+RFC 3810 section 6.3 say that no response is sent in that case.
 
-mwifiex_init_channel_scan_gap() stores num_in_chan_stats first and
-allocates chan_stats afterwards (cfg80211.c:4700-4701).  Until the store,
-dump_survey() answers -ENOENT because the count is still zero.  From the
-store until the allocation completes, num_in_chan_stats is non-zero while
-chan_stats is NULL; the allocation is a kzalloc_objs() that may sleep, and
-if it fails the state lasts until the wiphy is unregistered.
-mwifiex_cfg80211_dump_survey() only compares the index against
-num_in_chan_stats and then reads pchan_stats[idx].cca_scan_dur
-(cfg80211.c:1632-1635), so the read dereferences the NULL pointer at
-offset 6.  mwifiex_update_chan_statistics() has the same hole in its
-memcpy() target (scan.c:2515-2537).
+It happens when a socket drops the queried source while the response
+is pending. The other sources of the group are not marked for the
+response, so add_grec() finds nothing to report, but it still emits the
+record header.
 
-On the reinit path the exposure is wider than the allocation itself:
-mwifiex_uninit_sw() frees chan_stats without clearing the pointer or
-num_in_chan_stats (main.c:1493), and mwifiex_reinit_sw() runs
-_mwifiex_fw_dpc() again.  From the moment the new wiphy is registered
-until the reallocation finishes, every GET_SURVEY sees the old positive
-count and the dangling pointer.
+A querier that follows the RFCs ignores such a record. Some snooping
+switches do not. We found the IGMP case on a network where several
+hosts drop the same source of an SSM group within about a second of
+each other. After the empty record the switch (Arista EOS 4.35.4M)
+stopped forwarding the other sources of the group to the host until
+the next General Query. The MLD code has the same logic. I found that
+by reading it, and it has not been seen on a real network.
 
-Initialize the channel statistics before registering the wiphy, so a
-registered wiphy always has chan_stats allocated.  Prepare the failure
-paths for the new order: a failure in the initialization now jumps to
-err_init_fw, because the wiphy is not registered yet and
-wiphy_unregister() must not be called on it (it is NULL on the reinit
-path); and a failure in mwifiex_register_cfg80211() frees the channel
-statistics, which are already allocated at that point in the new order.
+Patch 1 fixes IGMPv3 and patch 2 fixes MLDv2.
 
-Fixes: bf35443314acb43fa8a3f9f8046e14cbe178762b ("mwifiex: channel statistics support for mwifiex")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/net/wireless/marvell/mwifiex/main.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Testing:
 
-Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) with KASAN and
-lockdep, with the shipped unmodified mwifiex module loaded in
-manufacturing mode and a test module calling mwifiex_add_card().  A
-kretprobe on wiphy_register() and a kprobe after the num_in_chan_stats
-store in mwifiex_init_channel_scan_gap() widened the two windows; a
-generic netlink program on the other CPU created an interface and issued
-NL80211_CMD_GET_SURVEY.  On the unmodified module the GET_SURVEY calls in
-the post-registration window returned -ENOENT safely, and the report came
-from the later window after the count store:
-"BUG: KASAN: null-ptr-deref in mwifiex_cfg80211_dump_survey+0xd9" (read
-of size 2 at address 0x6, offsetof(cca_scan_dur)) in 3 of 3 runs.  With
-this patch applied initialization completes before registration, so the
-same program walked GET_SURVEY through the post-registration window and
-got the allocated array, with no report in 2 of 2 runs.  The module
-builds with W=1 and by default with no new warnings, and checkpatch
---strict is clean.  The order is the same on master b3b75d4f18c4, where
-the patch applies with git am.
+ - Patch 1 on 6.12.117, on hosts behind that switch: 0 of 76 staggered
+   leaves lost traffic on two patched hosts, against 8 of 38 on an
+   unpatched host that ran next to them.
 
-A reproducer is available privately on request.
+ - Both patches on 7.3.7 (UML), with a veth pair and a Python script
+   that plays the querier with raw sockets. It sends Q(G, {S2}), drops
+   (S2, G) on the host while the response is pending, and then sends a
+   General Query. Without the patches the host answers the first query
+   with IS_IN(G, {}), for IGMPv3 and for MLDv2. With them it sends
+   nothing, and it answers the General Query with IS_IN(G, {S1}).
 
+The script needs only python3 and iproute2. I can send it as a selftest
+for net-next if that is useful.
 
-diff --git a/drivers/net/wireless/marvell/mwifiex/main.c b/drivers/net/wireless/marvell/mwifiex/main.c
-index c8df3edff675..b533f97361e1 100644
---- a/drivers/net/wireless/marvell/mwifiex/main.c
-+++ b/drivers/net/wireless/marvell/mwifiex/main.c
-@@ -583,20 +583,21 @@ static int _mwifiex_fw_dpc(const struct firmware *firmware, void *context)
- 
- 	maybe_quirk_fw_disable_ds(adapter);
- 
-+	if (mwifiex_init_channel_scan_gap(adapter)) {
-+		mwifiex_dbg(adapter, ERROR,
-+			    "could not init channel stats table\n");
-+		goto err_init_fw;
-+	}
-+
- 	if (!adapter->wiphy) {
- 		if (mwifiex_register_cfg80211(adapter)) {
- 			mwifiex_dbg(adapter, ERROR,
- 				    "cannot register with cfg80211\n");
-+			kfree(adapter->chan_stats);
- 			goto err_init_fw;
- 		}
- 	}
- 
--	if (mwifiex_init_channel_scan_gap(adapter)) {
--		mwifiex_dbg(adapter, ERROR,
--			    "could not init channel stats table\n");
--		goto err_init_chan_scan;
--	}
--
- 	if (driver_mode) {
- 		driver_mode &= MWIFIEX_DRIVER_MODE_BITMASK;
- 		driver_mode |= MWIFIEX_DRIVER_MODE_STA;
-@@ -648,7 +649,6 @@ static int _mwifiex_fw_dpc(const struct firmware *firmware, void *context)
- 
- err_add_intf:
- 	kfree(adapter->chan_stats);
--err_init_chan_scan:
- 	wiphy_unregister(adapter->wiphy);
- 	wiphy_free(adapter->wiphy);
- err_init_fw:
+Disclosure: the patches, the changelogs and the test script were
+written with an AI coding assistant, which also made the 7.3.7 UML
+runs. James Hageman ran the 6.12.117 test on real hardware. I have
+reviewed the code and the changelogs.
+
+Eric Hagberg (2):
+  ipv4: igmp: do not send empty MODE_IS_INCLUDE records
+  ipv6: mcast: do not send empty MODE_IS_INCLUDE records
+
+ net/ipv4/igmp.c  | 3 ++-
+ net/ipv6/mcast.c | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
 -- 
-2.43.0
+2.43.7
 
