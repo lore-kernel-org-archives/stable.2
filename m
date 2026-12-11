@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796969256;
-	b=WavVOmrX6ylry+PGsDjA5QxeHmLkz13tJVOHd4f4zyIP/e1pKcRa4gOmO6vUE8Bau/5S
-	 qrvrl7PreDhBXjZ5euPB+0iChdSKLlkTUj+Z0xkT2VT/I85WUmzcRTd/GagbsHTOP5i0F
-	 M41ndgZwLTSlaur5uekrpvwqDC21QBOSbJGR0rfovOEM2FtV8xpx8x5ziwcl/Cb3Kv+0s
-	 7PpxonZh93a49/yCf5ZaIa9U6a+wrWH9Y2J/BCUHulXnn+NWagiTneuXmLKHfpYRkcpuP
-	 as+d66pz79EELennqqGlPdaeI5+WBuhOCN1hoI6Xat7stjPMFnd1T5Z35aH0HDCCKkQ==
+	t=1796969257;
+	b=AUy4P1Vt8JWgtEYg+VplFMghGDR4FH0QRAb1ppHGkRj6PGzOQxelcQKrM+Ub/6KlldY1
+	 VPh5WCymbbyS7rkI1wIWqrJX69SM4ZkIbOtdZH5EsNzvg3RPYvYAr0MTjaSGpIgVy+DGo
+	 WNMjaKdvjNWsdETet1CTuiVj+AjSENcxtCt8BqmbijIztEIYvU+jwt8MD8jD0L03/pfhh
+	 V1CdnTwTycGRJTTrLBC81XRJk6Zn315pF09hbVl1byKKdj/sYHf/UF7TugiQoLtTJ5KLb
+	 +Of3vycDouummDNFBVNg9A3z+RGqV7wauWjmD9qdeyTfLihNRNWr2c6ztBmJ1sOjpQw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969257;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=AmviCZKH+s7ED1cvJgrkPBBglB9/Iv0cc9s1H1OvTWI=;
-	b=ZdJa5l2+1wuHRn8SfhSQ/6/u48CI5HQqfKU7PKyfSFljJLcO/zb1YKTVJsw06WQN6Qr3
-	 E5GZ81uvAtgYjiO15Krew4kbv4ZxmLD9i3soswihCWAKDGTQn/Fd9f082FVR6CPZVor1P
-	 i8uDJ5ynYGHI8w0wIXrA2KFeULAV8BUXjk+Feko+wlTx3jb+KeN9Q6zli6pp5h/2R2hYt
-	 N9f3OW51sbQ8a1GD/EZVK5WY8yYtN9r4lkuGCCMsXuyBjxlAWjklUeSrmIVFOYVAupgH2
-	 TvV13Uys93wqRDaVw3ODVObp4GKk69/X5W1XaAb9mciaNUpMI60B6cIZLH2uM68KHBA==
+	bh=C7mrrxAtcJWvxYj+7bS4uirT/2dMR+d9nMheOj4diXU=;
+	b=FYFc/oTGfEMGnuEf57YzuDHZL/nP/4yZ5x/7I5vOtaQ6gD3X8EXZiD6oKYh6MCO7qovJ
+	 YkmZLlemt22VejtZapwFgSnXuMGN+9NjXJqWGmNKjz5nmYgsZdDwcgkpkFaT1aurSJcfn
+	 VZLSY61hQtlcP0DmiHtIgeEx11bMB5oGy3vL/aGr+IHqJMz88sjLjqTNtPei3rKQPH7uQ
+	 Y08mgHXe8+W8iCm1iT+nm81mNt0rWAtM1E8gt4ZnUthnW36d8qhBzPwX1haRZ9Tt/K1CI
+	 ByE4sJTzz//1hz/4oJTZHuFkNYGVOqidkaJYaftxYQSppxP27sOcj7TjEP/WN3nro+A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hmEB0+ZZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N3/wkWX4";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF5D8606A68A;
-	Fri, 11 Dec 2026 06:07:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29169606A695;
+	Fri, 11 Dec 2026 06:07:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hmEB0+ZZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3/wkWX4
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796969256;
-	b=C98qoT9tENzUiDZImqqMjBh/SdnTByXBsykRX1JBvmA/7olhJI83ahnvrju9xhtpwo/K
-	 xFtrBf8KQzEYYOEEdWL3rrYADwZGAKPZMszHSwHNVzT3lpTXs2rkUFaQW1MaOnH0otgXu
-	 fQ67lA/H6phSyhzqUSp88r1tF2mZfMYr0vNzSH/g0Eo6r5zo/UA+6lzY3Hp6QySFYYT0X
-	 O59hs6+DsNGn8s1I5E/ISzZUEzvppxWjq91Ol2WWX7iwLRZpLdZyNF5UsXMAutUmMg/mx
-	 0pP/LkiZwF0y/lTubTj8RaXXvspnc9z8Yd32idFn1A5Kh7d9vRUTUJjVgUu1IYlraOQ==
+	b=KBpIEvBeane5KYP68krP7/vPRLkQzVZC3vN2X29ckFRL0q9tTm0tSZt6tTiQdMq4l9ht
+	 PT/KAFc4WxBKz3OVj/bFpECp/0HBqlamrv/bHfg7E7NcO90JNk+SZwmkVfgHZjIIxpvcl
+	 TxTDbZ0+vsGZOltjwYoDeGRXKiqYy+zdz84U12M0XZn4+f9qfGe81oJvvssLzMQ7xvlXA
+	 /OKkRQgQSxWQHUfATU/oxObOqbPP5pVhIhLQcJXSXGT2ijgai5ISQ46Ht/Kd2fGjyjsXu
+	 DcdmdwNnQfoK1JredQzlhSGkmJqaNEHujFmcqSzYn+RdSy8IPdTDXY6JlM4/FqcmOXw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796969256;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=AmviCZKH+s7ED1cvJgrkPBBglB9/Iv0cc9s1H1OvTWI=;
-	b=syr5NXmAvWvVilpxzp7pa5np1y4kw6h5IK2XaE2wjQNEL5YxELaoYVTGu/90UE5GjHAE
-	 XJuyCjiQ6OdsHmN8O1ls3VQ5/mRtFVHK79ejXdPRSt6E11D4SZktUOGDynhBvEC1ceu6Y
-	 zT40DB/Ea40OXyXQNb2eM6lHEce+vi36wJps10LTm2Z2Ydp54ecJ5LKHCx/ooVM/LTAQN
-	 9/by/rL6ZMzwo3o4EgjnFtE8JrBbukaOLY8miNamLtla8xM4ItvlEwsLean/52pC+u3Ox
-	 PHC1Hi1OpIUHH7+hdGPlbmBmNiCu2gdfu+W5z/j7pzxIEO6pYYZIg3MEYlqps/RiqcQ==
+	bh=C7mrrxAtcJWvxYj+7bS4uirT/2dMR+d9nMheOj4diXU=;
+	b=aqOms6zf45OS9OlE4NIVjdz40NESkNTkD3AimB4Ha5rW1PHn0LcHpqlsmgGUzI8Z4yal
+	 N1+3UtEranA5jExpC6ZAYp2nmMAfACkAycfrb1BYaDgViGgnNCwBmRTRihQmf7LUExKCj
+	 pi17+u5rARCXNYlPccAaVJEbi5xNjyptrbFaDxvM4EmE4XrnUdj8BoNJ7qGaphTHKNb/1
+	 RKfB6Q2iM6ENEIbFVHeX+ygV46o/M90XaF8aU5SfMM5qPEpMIkHTrF0rFGOLtyQX8c+Iz
+	 ePcy8UvpiJZlkfOTTtNzptdmjgM0lbgSm5Q8VCaSor87uU/x9CBcRjsYp+Q/GADmt4A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B27351F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id EB7591F00A15;
 	Fri, 11 Dec 2026 06:07:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796969256;
-	bh=AmviCZKH+s7ED1cvJgrkPBBglB9/Iv0cc9s1H1OvTWI=;
+	bh=C7mrrxAtcJWvxYj+7bS4uirT/2dMR+d9nMheOj4diXU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hmEB0+ZZM9wxb0MYx7xu/gDuZ4vOC70LV6X1yHS2MTovkKjETnYsl6rs2W3GVAfY5
-	 6w/x5hav7ICFKvrJH/l2oPXLDK39PnyS6B4P4tUJkSMIkNXc8ipu7i3qzpwMorcCWC
-	 /7B+PGoL0qWxZyBoHatZ9MpIk5xD6ZT/b9szgoRxxXoII8c9DaNxSJYc/Nwlt5qtXh
-	 pF4brLLuFURIDInGdQcpfIaWDLWKwESo8MZtCn/J/zzzFCnnjYiL3R0xVZjmQnHg5n
-	 Lz1yd+/rRlvMLlHIMRkSgMzVXkgcgRCIo1XjCUJmNkLV0iTdSgaFKbRTUG4vNE0TWT
-	 yVIokOf95Mw5w==
+	b=N3/wkWX4rc+2AdKYfvNAwCa592LZ39I7RAjCwnTJ9VsjoUDsmuJ2jTIdFvEqoIDBV
+	 V61YL9S6OLDvBi9ZB7S5ER67qL9SpUQrxnmS13G26AEFYHZ6a/psgNl8EO3exqAIRT
+	 aN0CU7PbNZUqtIA3LzwzzUJ7eqqted7nUe+h4SarbVo4WmfxLUdjL6u0LN8TlGQo1e
+	 EJBsRS+/Q/cH+Y/rzhL3f+mgtcZgVvS6z9BVeIl8u1lpAhYkyDt3o8cFKlzeTnQRea
+	 W7PccbPIDn6Z+V/85whWHRRswuNibCLCTsgCJx+m4viiemCP+A+zSASF+7iaHWfZe0
+	 ZATybIFRGymvA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3B3C552542;
+	by lkml.kernel.org (Postfix) with ESMTP id 6FE3B52546;
 	Fri, 11 Dec 2026 06:07:35 +0000 (UTC)
 From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 11 Dec 2026 05:46:06 +0000
-Subject: [PATCH 6.12.y 3/5] net: bridge: vlan: fix bugs caused by switchdev
- deletion errors
+Date: Fri, 11 Dec 2026 05:46:07 +0000
+Subject: [PATCH 6.12.y 4/5] netfilter: nf_nat: unregister and release hooks
+ on error
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,7 +85,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-net-612-v1-3-e8e468317c58@certik.com>
+Message-Id: <20261211-net-612-v1-4-e8e468317c58@certik.com>
 References: <20261211-net-612-v1-0-e8e468317c58@certik.com>
 In-Reply-To: <20261211-net-612-v1-0-e8e468317c58@certik.com>
 To: stable@vger.kernel.org
@@ -98,11 +98,11 @@ Cc: Alice Mikityanska <alice@isovalent.com>,
  bridge@lists.linux.dev, netfilter-devel@vger.kernel.org, 
  coreteam@netfilter.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796967964; l=4255;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796967964; l=2771;
  i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=st5nmdxgP7DAEdWLgKd2Zejrjft89yfhI8R774QJ5OU=;
- b=xrIgI8YO6QSqGVKHFTpwA2OIKGBvx1eZHaKuBQfpyA5LLD1CZOSPH+Fj6fFvHqDpGv8a5sDIT
- 3akTJdtWRRpA49TB9/s+kOoIcNMxK40a+CGcK4KXOQIbqxLeV7jD5T0
+ bh=0jIiVKPAdgwez9IwI4y7GqXDeZyC01uSbnrmIQa3SNA=;
+ b=tYu/EHa9k3C3JzFWDNAJZrvBihMJEQLURBMc4V+ooj2IZhLiykwAePE3O7L5PY4ifdxkVrMgU
+ jblu+7yHO6qDMlB93fIYzTAsTBZR4JV3dxfZ+AS9nGDJG5QQkKe+l4V
 X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
  pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
 X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
@@ -110,135 +110,101 @@ X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
 X-Original-From: Dickson Wu <dickson.wu@certik.com>
 Reply-To: dickson.wu@certik.com
 
-From: Nikolay Aleksandrov <razor@blackwall.org>
+From: Pablo Neira Ayuso <pablo@netfilter.org>
 
-commit 2842ce397dd09882530b42f7fdb0c855767eb24e upstream.
+commit cbdd39ce42530a193c56beb206a3356cb6d01016 upstream.
 
-Allowing switchdev to prevent vlan deletion and error out in __vlan_del
-could cause multiple different issues - inconsistent state, memory leaks
-when flushing, NULL pointer dereference on bridge error when flushing.
-It doesn't make sense to allow it to stop __vlan_del, so log the error
-and continue with software vlan deletion. This is also consistent with
-8021q behaviour.
+If nf_hook_entries_insert_raw() fails, the NAT hooks get never released,
+resulting in a memleak.
 
-Suggested-by: Ido Schimmel <idosch@nvidia.com>
-Fixes: bf361ad38165 ("net: bridge: check __vlan_vid_del for error")
-Fixes: 5454f5c28eca ("net: bridge: vlan: check for errors from __vlan_del in __vlan_flush")
-Fixes: 2594e9064a57 ("bridge: vlan: add per-vlan struct and move to rhashtables")
-Fixes: 9c86ce2c1ae3 ("net: bridge: Notify about bridge VLANs")
-Signed-off-by: Nikolay Aleksandrov <razor@blackwall.org>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20260914105258.3436918-1-razor@blackwall.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Postpone setting nat_proto_net->nat_hook_ops when the hooks are
+registered to simplify the error path to decide whether the nat hooks
+need unwinding.
+
+Fixes: 1cd472bf036c ("netfilter: nf_nat: add nat hook register functions to nf_nat")
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
 Clean cherry-pick.
 
 Tested on v6.12.121: x86_64 W=1 build, base vs patched, no new
-warnings; under QEMU/KVM the bridge IPv4/IPv6 and VLAN deletion
-checks pass on both kernels. A switchdev deletion failure was not
-forced.
+warnings; under QEMU/KVM the nftables NAT checks (IPv4, IPv6, inet,
+masquerade, redirect, port rewrite, stateless NAT) pass on both
+kernels. The hook registration failure path was not exercised.
 
 The backport and the test runs were prepared with AI coding tools
 (OpenAI Codex agents, with review by Claude). I went over the result
 before signing off.
 
- net/bridge/br_vlan.c | 31 ++++++++++++++-----------------
- 1 file changed, 14 insertions(+), 17 deletions(-)
+ net/netfilter/nf_nat_core.c | 46 +++++++++++++++++++++++++++++----------------
+ 1 file changed, 30 insertions(+), 16 deletions(-)
 
-diff --git a/net/bridge/br_vlan.c b/net/bridge/br_vlan.c
-index 234d36ced4bc..8baad05f7dbc 100644
---- a/net/bridge/br_vlan.c
-+++ b/net/bridge/br_vlan.c
-@@ -385,12 +385,12 @@ static int __vlan_add(struct net_bridge_vlan *v, u16 flags,
- 	goto out;
- }
- 
--static int __vlan_del(struct net_bridge_vlan *v)
-+static void __vlan_del(struct net_bridge_vlan *v)
- {
- 	struct net_bridge_vlan *masterv = v;
- 	struct net_bridge_vlan_group *vg;
- 	struct net_bridge_port *p = NULL;
--	int err = 0;
-+	int err;
- 
- 	if (br_vlan_is_master(v)) {
- 		vg = br_vlan_group(v->br);
-@@ -404,12 +404,16 @@ static int __vlan_del(struct net_bridge_vlan *v)
- 	if (p) {
- 		err = __vlan_vid_del(p->dev, p->br, v);
- 		if (err)
--			goto out;
-+			br_warn(p->br,
-+				"port %u(%s) failed to delete vlan %u from switchdev: %pe\n",
-+				(unsigned int)p->port_no, p->dev->name,
-+				v->vid, ERR_PTR(err));
- 	} else {
- 		err = br_switchdev_port_vlan_del(v->br->dev, v->vid);
- 		if (err && err != -EOPNOTSUPP)
--			goto out;
--		err = 0;
-+			br_warn(v->br,
-+				"failed to delete bridge vlan %u from switchdev: %pe\n",
-+				v->vid, ERR_PTR(err));
- 	}
- 
- 	if (br_vlan_should_use(v)) {
-@@ -429,8 +433,6 @@ static int __vlan_del(struct net_bridge_vlan *v)
- 	}
- 
- 	br_vlan_put_master(masterv);
--out:
--	return err;
- }
- 
- static void __vlan_group_free(struct net_bridge_vlan_group *vg)
-@@ -447,7 +449,6 @@ static void __vlan_flush(const struct net_bridge *br,
- {
- 	struct net_bridge_vlan *vlan, *tmp;
- 	u16 v_start = 0, v_end = 0;
--	int err;
- 
- 	__vlan_delete_pvid(vg, vg->pvid);
- 	list_for_each_entry_safe(vlan, tmp, &vg->vlan_list, vlist) {
-@@ -461,13 +462,7 @@ static void __vlan_flush(const struct net_bridge *br,
+diff --git a/net/netfilter/nf_nat_core.c b/net/netfilter/nf_nat_core.c
+index 109c12fdc57d..93d2cc79e11b 100644
+--- a/net/netfilter/nf_nat_core.c
++++ b/net/netfilter/nf_nat_core.c
+@@ -1245,31 +1245,45 @@ int nf_nat_register_fn(struct net *net, u8 pf, const struct nf_hook_ops *ops,
  		}
- 		v_end = vlan->vid;
  
--		err = __vlan_del(vlan);
--		if (err) {
--			br_err(br,
--			       "port %u(%s) failed to delete vlan %d: %pe\n",
--			       (unsigned int) p->port_no, p->dev->name,
--			       vlan->vid, ERR_PTR(err));
+ 		ret = nf_register_net_hooks(net, nat_ops, ops_count);
+-		if (ret < 0) {
+-			mutex_unlock(&nf_nat_proto_mutex);
+-			for (i = 0; i < ops_count; i++) {
+-				priv = nat_ops[i].priv;
+-				kfree_rcu(priv, rcu_head);
+-			}
+-			kfree_rcu(nat_ops, rcu);
+-			return ret;
 -		}
-+		__vlan_del(vlan);
+-
+-		nat_proto_net->nat_hook_ops = nat_ops;
++		if (ret < 0)
++			goto err_free_hooks;
++	} else {
++		nat_ops = nat_proto_net->nat_hook_ops;
  	}
  
- 	/* notify about the last/whole vlan range */
-@@ -835,8 +830,9 @@ int br_vlan_delete(struct net_bridge *br, u16 vid)
- 	br_fdb_delete_by_port(br, NULL, vid, 0);
+-	nat_ops = nat_proto_net->nat_hook_ops;
+ 	priv = nat_ops[hooknum].priv;
+ 	if (WARN_ON_ONCE(!priv)) {
+-		mutex_unlock(&nf_nat_proto_mutex);
+-		return -EOPNOTSUPP;
++		ret = -EOPNOTSUPP;
++		goto err_unregister_hooks;
+ 	}
  
- 	vlan_tunnel_info_del(vg, v);
-+	__vlan_del(v);
+ 	ret = nf_hook_entries_insert_raw(&priv->entries, ops);
+-	if (ret == 0)
+-		nat_proto_net->users++;
++	if (ret)
++		goto err_unregister_hooks;
++
++	if (!nat_proto_net->nat_hook_ops)
++		nat_proto_net->nat_hook_ops = nat_ops;
++
++	nat_proto_net->users++;
  
--	return __vlan_del(v);
+ 	mutex_unlock(&nf_nat_proto_mutex);
++
 +	return 0;
++
++err_unregister_hooks:
++	if (nat_proto_net->nat_hook_ops) {
++		mutex_unlock(&nf_nat_proto_mutex);
++		return ret;
++	}
++	nf_unregister_net_hooks(net, nat_ops, ops_count);
++err_free_hooks:
++	mutex_unlock(&nf_nat_proto_mutex);
++	for (i = 0; i < ops_count; i++) {
++		priv = nat_ops[i].priv;
++		kfree_rcu(priv, rcu_head);
++	}
++	kfree_rcu(nat_ops, rcu);
++
+ 	return ret;
  }
  
- void br_vlan_flush(struct net_bridge *br)
-@@ -1366,8 +1362,9 @@ int nbp_vlan_delete(struct net_bridge_port *port, u16 vid)
- 		return -ENOENT;
- 	br_fdb_find_delete_local(port->br, port, port->dev->dev_addr, vid);
- 	br_fdb_delete_by_port(port->br, port, vid, 0);
-+	__vlan_del(v);
- 
--	return __vlan_del(v);
-+	return 0;
- }
- 
- void nbp_vlan_flush(struct net_bridge_port *port)
 
 -- 
 2.43.0
