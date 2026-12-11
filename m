@@ -1,80 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796950309;
-	b=mEeH7Nw6SNOZ866MhFIthjWoADhowHBRbheb6IvCp3HN0NHHFYjLQd1tG3/VYspkBqF6
-	 Wmvbgq2/6cCZR5/LwbTPh7r9TY7WvsnZMC5Nwijiptgij7pNhZFoOluJy/vexJ+95LQCq
-	 Pg+8BdWNViMdJC7IzDqcR9LsJkbOYM1gX+QYJKxEpw6iYUJ3UunZI9adJml1bOYKw4yqA
-	 CdfXJME3ZCHD9nSGjRJYzXiJeL3oQTlRuiErsxUwDun4z6XXa7gl2Mq+0+KPTE1IKTPK/
-	 E5JrPJYfUx/0L4OE5ZJhFAtyYiDKYpNWvI9PdNXPgDYkeBcQhRPecaWHDN2+7ZPMsoQ==
+	t=1796950754;
+	b=JU1uk3nR3OifAyJahoCfW0IZ71mrseab384ePXWujo0xyNDQ9AnIPYsj6E26IA/s6aXS
+	 CHO4WeNCl8+PSptja5YymR+IdkDMHnSzv2tVR6gJRtiUuNhuuqLVeONQFwy0UINL5ymDo
+	 /ZORJUsTGxtR/QMFL+ps+X9nTlH52OCr/6ndHPZgV+XzbLCjDOhjD7Q5gPenorG+h96AM
+	 2m4TAnorTGwU2Xe+WBYhZoKzvnanRrHhA29iHzJ+5+EMnm/JMEB4gFn85mH88lF3W0stC
+	 Pu2gsLfaaxSA66A3mWep6sBN9I/XqziYuGHMdoUxPBEWABwO26B1/qsuG3sRZjWd8iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796950309;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Q3XF9FGTnSvu00aY7WauTIWXVlCwr+VsJavsmRFydLc=;
-	b=Yb/rsej4LR4OsjcyothciQNzpmKAeUsyNkKDOiyBU0nn2pwtL5gRGzMbdVNi2FuypPH0
-	 YhSZtWGeXn1krSu3WuOIRYhngBAGqrsckN6JwLsu+RjgT6lUYgh5Qx7H4y7MEinp0Az6w
-	 f+L3w5knswyWNzdBxwF/wUoP+Q49Lb5o8QN5ATpCS85DqtQyaXTmk/oAES2odNfajFdJs
-	 Rzp+mHNJHwLi1tDZBHaRcR4vT8u7eL1muPtMp0ie7SSYq1KL1GIwqYggAQbWyOPocxYST
-	 SlsCM5/W7t3ZCiCNilMLhRa/wMQ6XsvdeA/+u13G8fEC52x1AIp+Ld3uBzQq6QDG6lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796950754;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8YNNNdyECQy1JanUbPi+BllC/PTaMHGwWTsslJbI2IQ=;
+	b=pr6KfSXsaY2i5dHZNRYU2eV/IUKF9aGEj+7FsfrgrJSt/jgbBRe61cRUalY0qlYN60UB
+	 fDKzo7TSwSX/KHw5xxxGvGdMRhMdW4mJ3QmQReruqEXS0+FX6Y6zFiPaS9Zpt6Fn+uqoT
+	 JG6cz/5lxS+37hY+NBTezrUmm/tbcNi1Msblcehk5630Hyy4gDOVtxUZTmdXsQV48c2MW
+	 9HCCGz1srtTGSdVfA8pXsUgZFNTJGuiA8Iqd0f821Kqp71PCqAcBNpKRrHxYpMVXuB0lI
+	 1blAWm5KwCyMcoksXscNd/JRF2VKLrtEsL5JRbsf9YE+qToKVMGf2cDTqL8ZgaD47CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hxpgBPNU;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AujgE4YN;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48CD2606A31A;
-	Fri, 11 Dec 2026 00:51:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48CD2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B7C606A32F
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 00:59:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0B7C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hxpgBPNU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AujgE4YN
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-15ea896ddc8so667574c88.0
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:59:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796950308; x=1828486308;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=Q3XF9FGTnSvu00aY7WauTIWXVlCwr+VsJavsmRFydLc=;
-  b=hxpgBPNU0zV8ydbBqfnu48VSQuE6smM8DHpAjjF8PkkDcHQau7je6sDi
-   uGwa/P8V96TGDdC+PYxmzg7f4jOxb+WkA9OP5ZXaboBaftCNAf8obfwlI
-   whxRIsX7BmbvQ/PwFa+n6vB95UeRlXq1qgLwZR1ocTBhoaldKv16+o+Te
-   5Vmgy/OYpLw6Cz+K2iVyThYK9HjITu48Vml7KMrfD3o1+K0ZUxAZdOUEu
-   /4XnUuy9+yYZlR0h3Z57wgTpdm1jhedvoStVTSar1ZuWyNgIl2rmJi3Wk
-   jtK2fIUJhU5AZKR1JjSSCY8chUUnnUdnNK95P0YFMBrK1D7OHiYntjQuy
-   w==;
-X-CSE-ConnectionGUID: wI4qpNc2RGiJIyJfRwHZgw==
-X-CSE-MsgGUID: z7QafH2/QxmebEVGQcti5g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5881676"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5881676"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 16:51:47 -0800
-X-CSE-ConnectionGUID: y1Rbx6rjSOSzF1JuoAU2og==
-X-CSE-MsgGUID: LKm5CZntTa2oqIEg0CSKCQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="17376362"
-Received: from emr-371.sh.intel.com ([10.112.106.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 16:51:45 -0800
-From: Baoli Zhang <baoli.zhang@linux.intel.com>
-To: stable@vger.kernel.org
-Cc: gregkh@linuxfoundation.org,
-	sashal@kernel.org,
-	seanjc@google.com,
-	pbonzini@redhat.com,
-	kvm@vger.kernel.org,
-	Baoli Zhang <baoli.zhang@linux.intel.com>
-Subject: Re: [PATCH 6.18.y 0/4] KVM: x86: Fix DR6.BLD regression in guests
-Date: Fri, 11 Dec 2026 08:51:39 +0800
-Message-ID: <20261211005139.3938532-1-baoli.zhang@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261123121427.2803358-1-baoli.zhang@linux.intel.com>
-References: <20261123121427.2803358-1-baoli.zhang@linux.intel.com>
+        d=gmail.com; s=20260707; t=1796950753; x=1797555553; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8YNNNdyECQy1JanUbPi+BllC/PTaMHGwWTsslJbI2IQ=;
+        b=AujgE4YNrEn1JI46OnsBuLdw9DklryIXoa9JuQxDJmh4sXHQEf7NrUfgTr4fitRoAn
+         vU4qOApHhidhrz6BgeR8+NLzQsTxZCoCysmP3y0x2c02jIc+ZE42JNL/ths8cymsMo3m
+         4kzaosry34YaePcUrBFoN4bnyZnSqBSKyCIF4VXtgyqKnSoGoTSaxl8MmU7QwZ4hmkqR
+         3UMkpMuNKXNV2eo4Z9k5jOK6FZRQcCKKyrAzqoKs0SBicccizkSB1WqVxR31kK/V+w4e
+         ANwjwC63oql+lSyd6gzeEOEW8bKunZSy7XYdN5PzsvzEAKYzXeHTjlBQvtQ3PvhjHTEG
+         /fqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796950753; x=1797555553;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8YNNNdyECQy1JanUbPi+BllC/PTaMHGwWTsslJbI2IQ=;
+        b=bQkDTe51PNc4ORX3Zf1cgfjB5Rp7ftbcv9ZCWMMlXsC8u4qVzSCc/QmAuAUt+DTWZ8
+         o99wAhZbZpLRGQnDuE8ZR0oBy6d8Ko6mj36ttIjrVbbDv+1eip/gYL/FsLL7502dszYX
+         nMdQLsc7ncrzh46/CY3xN+8vC9QiE41fR9HV6AW9XUvBuMyr2pkQXRHvrFYn8MjTmLh4
+         7HsodR3lPw/N5ugRC4ppVvJGnXMH1Ws4k56N78Tk+517ywXdgVEkiHbfGSl5ruadc+nD
+         91Kl/w2fDLxPCDZZSjxcoFAlAfAtss/HXOiaHBk34xWjlZzAP5j0VfN/wDDccbuceVEP
+         LvfA==
+X-Forwarded-Encrypted: i=1; AL+hErHfBfDVHHHhZ9/uP6LbIGvm9Q3QN8vktCt3XedGBZilw2mThRJZ9BH+gHkk1k0tjQyOl4BBhiA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8BxODlCOqcZn0Da62JUv1js9BH0JudX3C6uw9dHAMX2w+hnynf
+	dK8tTqEIWH3q/Lr2u+3sc7etkL9IcfY8HwGFt0OSMrcFizdBcksFueBq
+X-Gm-Gg: AZFdTZdgtFvi29nwHqzdTDfgWJ4mqpmfVuCrTIgRCSatzqARykgf/c1lUjUiKFuiSBk
+	EVpuxwOE2kia0ZOoyTxFFt1En8hz77vnpViH8o65x9NRCw1yQ2bB3rHrPrZ04w27vCEN7lpnHBk
+	I+zeisRHUFpxF3tsBDbs9IuXFOZoiAWXBsnR1w9yUKfTRQBW2nIhwZBmjpecZxVOwoocjvtH3FA
+	5pu+EmG+xl16qMu2PWr0sdKuKNdpRq4yR95GQvhN67CUdctGUMR7Zp7S678Gbu4tMSUyPFIj6cR
+	VqM5ou8emdMIS7GCMxaNExjZskSkxVkGhvvt7OFKILxHOMnn8J75CPxY6HWcWFGn0jIz3wjqVwq
+	DfTlx3xQo30mwhY5UHq3Ejk++nCRTKO3BWPI/dLzEZosRELEbBWBmR/nNOBRZtG/IjdYNzVwgsL
+	WP/+qlmk5R3aTNbVRsQifg8ELBfS7z8ihkn3nCrDI98sIX1tmo78UxzoUWXkXlbljB1RMqRh9eO
+	gXta5/WXuSlG99KBJGpyA5p0sPBX2vrZhw0Mjb+Yc/ZSj5qdDTobWR3vcXleLcVRRv7s7Z8junr
+	eEVi+eiXlJsk4uLeCckXH9vUpepGXLlcGbBm5CwEFrPg2KBD8gke3CVH+alY5IrPq77s2EccWoX
+	LfgaVRYfzxzGd9KlBVt8DfGtpF9A15w==
+X-Received: by 2002:a05:701b:4513:20b0:1b6:149c:725e with SMTP id a92af1059eb24-1b614dae056mr947998c88.14.1796950752707;
+        Thu, 10 Dec 2026 16:59:12 -0800 (PST)
+Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c3c203sm99542c88.13.2026.12.10.16.59.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 16:59:12 -0800 (PST)
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: "Pierre-Loup A . Griffais" <pgriffais@valvesoftware.com>,
+	"Derek J . Clark" <derekjohn.clark@gmail.com>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	kernel@lists.opengamingcollective.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/6] HID: hid-lenovo-go-s: Stop and close device on probe failure
+Date: Thu, 10 Dec 2026 16:59:03 -0800
+Message-ID: <20261211005908.1162868-2-derekjohn.clark@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211005908.1162868-1-derekjohn.clark@gmail.com>
+References: <20261211005908.1162868-1-derekjohn.clark@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,18 +105,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Greg, Sasha, Sean,
+If hid_gos_cfg_probe() fails, the HID device has already been started
+and opened. Probe failure does not trigger the driver's remove
+function, so the device is left open and running.
 
-Gentle ping on this series. It still applies cleanly to v6.18.67, which
-has a58917a271cb (upstream 719a1d58bf43) but not the follow-up fixes
-from the same upstream series, so kvm-unit-tests x86/debug fails on
-hosts with Bus Lock Detect when the guest CPU model doesn't have it.
+Close and stop the device on this error path.
 
-The same commit is also in 7.3.y, 6.12.y, 6.6.y, 6.1.y and 5.15.y, so
-those trees likely have the same regression.
+Fixes: a23f3497bf208c59ad ("HID: hid-lenovo-go-s: Add Lenovo Legion Go S Series HID Driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+---
+ drivers/hid/hid-lenovo-go-s.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Sean, could you ack these for stable? Or, if you'd prefer, reverting
-a58917a271cb in stable would also make the failures go away.
+diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
+index c922ed6ef83f..c33cdf71926d 100644
+--- a/drivers/hid/hid-lenovo-go-s.c
++++ b/drivers/hid/hid-lenovo-go-s.c
+@@ -1749,8 +1749,11 @@ static int hid_gos_probe(struct hid_device *hdev,
+ 	}
+ 
+ 	ret = hid_gos_cfg_probe(hdev, id);
+-	if (ret)
++	if (ret) {
+ 		dev_err_probe(&hdev->dev, ret, "Failed to start configuration interface");
++		hid_hw_close(hdev);
++		hid_hw_stop(hdev);
++	}
+ 
+ 	dev_dbg(&hdev->dev, "Started interface %x as Go S configuration interface\n", ep);
+ 	return ret;
+-- 
+2.56.1
 
-Thanks,
-Baoli
