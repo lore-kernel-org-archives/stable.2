@@ -1,48 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010939;
-	b=LdVeVqa0KUwDRFAtdFDfEAs2VLVII365apt9tJLf82C+0VLnxhk80Do9Pq6CGihj/uwk
-	 F3nV+upb1K7UL7hbx7JNrBH+cqXc38D9EC+trj4wJCptTlgrcxM61BuZ0UsE5854Pzbwt
-	 rsgO2IrEBrhi9jV4B4dpq+Hnf/7wJfxeCyggElu+54PI2u5Rt2VHyowZVZ42vJVx5X8gO
-	 nJehRYFbDdxVYI4Y9Z+n4I38rgv17t28nwM8HVsTsT1MPdGnVmywnlte6UnTJcxMxOmDu
-	 ioaaSxpJFTwtLHUoShv+i++8RuJT1oTwaI32jcOK1+UVk/hLpfulGHJ33q4YxzYJTVA==
+	t=1797011006;
+	b=Fd8VvM1DwZ/dzbMTI1+G97oH/XIGJlfF5SSeykJUg5/6X6hUXHCIra2dvNvhAffHxpOm
+	 9+2TmCu/P8SZK76I4CQSlX8X9KECNxgKNh8PKx7W/3XQstQM3K0EJM/cmdgM25CvH5bUI
+	 BZmSKk1iYELzN247rUR+H4QeN79bpv0nG6SUp6Rjm/8IPDTrGsqs6VuZx+Hx5C4FV8y3z
+	 0XXMVzyn0+yyDRAbscLpsLrGAbjn/QHrjgTIrgr9sDUirWB9fQdmv5idO5gP5nc2jt5wM
+	 898Mn90WSMDy0lZhcerEKFk3w1z5INKVN+JdkrQ/QKnQRDFo7xDVlh5mgEKh+yCMocA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010939;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=LTih1C6Wv7YxoYQa2LvhC4pI2nGZLREK9fXoxpWTcSQ=;
-	b=YhtI1si8buxEjkZkixAFQ05qApN1kQCVeEUjfSWMK/sS8NtC8GzEZBu76oRA6UwpTEHb
-	 X9lB5RqmjvzYqFAe7wkuMBXq3hIHsfDO74Qi3m8d+mMOLa+Z0nTJhZsitOZNgjquWw2BH
-	 hMKq6wdQ5Oiu384r/nVSBMLFs8kwMtsT+DQBeWdPKqAQ1622hcnkbyRp47sdY+arX54HC
-	 WTBz9DvHlIEWFfVspRWNWznl+uOqTFUSFRMvB97hB1cewyaLjjXIGGlaQl4OqycryXl+H
-	 NTOIzAFghX7nWJyUhpeZNwSmppo5/fauki9U2BY365BA3JAJPLsM+ozCA2kDXOs9J9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011006;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TjEdQ49HJ84jSs9y7g8hqypl0ciWP5W+l4Ry/iz/Qoc=;
+	b=eXt4MlHkcOK6lMmqCB3eCbJqGhEVtxXzY3w/qrVwt3Ew+5AXXTvzWTF9X+oP31Z5kZhd
+	 uvA0fQwpeW8Cdz5e6W5qOa0+JyJpP7PZDVUBWcN1MGSSSvs/DYfi8VHEyfU9zImZrsgLG
+	 3lWGrj7EjRRhK5rSv5TfCkx3EWu4pCH256lZBZRAZRB3YV4PUCkctBqw8Hq4guurC3pA5
+	 es0bvDmGh+gvPcxJfuvSYZ4YyvJ3TsaxhO+5ZGgHU3SQQL/kGzVdCHUHzDYL2McFHxkkW
+	 t27k6x9VReZSUCWMCAb49Ac8hkCB9Fm6RjKpQBLI8NXxW1AKKTQu6kzYsOPAZOXedww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nh93cUa4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cs.unc.edu;
+	spf=pass smtp.mailfrom=cs.unc.edu;
+	dkim=pass header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=MVYcOepm;
+	arc=none smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14A60606A31A;
-	Fri, 11 Dec 2026 17:42:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24CB2606A325
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 17:43:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24CB2606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cs.unc.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.unc.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nh93cUa4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E11791F01565;
-	Fri, 11 Dec 2026 17:42:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797010938;
-	bh=LTih1C6Wv7YxoYQa2LvhC4pI2nGZLREK9fXoxpWTcSQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Nh93cUa4rSklqGAsLi3cAjhQ8yvoDfSPJooWG7Eg4P2wSyp9+NOkxw7XnM0yqGhkc
-	 xisI64w4pkJL+2tXNyre/oMeRqZEUyI6igUIgypI35gAiNPx2IFMqvXXoOi9HivYWn
-	 cYAhDYAuj5+f4CBKADkUW+DHVpMFcsj2FWfOUIB28TQd6kv47704352cRO/Z/4IwJ/
-	 wUXru8VVcdDshg3kTuzYrMKThkXZ9koaZkyM8knpWMbpHYoRNNiG9cFqUSrR+i4KGa
-	 D8x6VmIW6X96LWtLTB6mCnIpSp2gafjg8qROmSrnM6T+trcpxFXli06bxIyhhzYN3a
-	 wQL/wb1Fg8zSQ==
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Date: Fri, 11 Dec 2026 18:42:03 +0100
-Subject: [PATCH 2/2] mm/page_alloc: handle zone pageset allocation failure
+	dkim=pass (2048-bit key) header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=MVYcOepm
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b502b9b702so12902047b3.3
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:43:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cs.unc.edu; s=google; t=1797011004; x=1797615804; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TjEdQ49HJ84jSs9y7g8hqypl0ciWP5W+l4Ry/iz/Qoc=;
+        b=MVYcOepmXwQRVNWGdKZJufU/gYJqma7s1M+VHm3EXn/vi2lXnqaXrfKDUKQBD+zz2r
+         AXgWri8luqH22hnmxW60wzbrbeUljU4+SOAiQb57Xw3QqxG710KNBPLAlNVld3OoevRf
+         jzQ+EIqcSyKg9oPhrV62W+008HdeSqnjYU672UP6I6qKPYoe2H/ZtDBIh0S7O4CxJCdz
+         gGyRb73avxo2m7rsLdF4WBy2QFzgitopjmMyX4xZ14v9ddd1Zo+BJKldN7gB7wzvlnLv
+         GT8NNdy9PPiQyuy5K6FHG9y1yBtxekPTTLK2CDY0aNW+frH8zsey3dqhj+XiuvKRSOhV
+         Q85g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797011004; x=1797615804;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TjEdQ49HJ84jSs9y7g8hqypl0ciWP5W+l4Ry/iz/Qoc=;
+        b=K3SOT1nDxi0uwqNChI1XnIhR0S/qfyRZ8CxOlsBNMRg4cpvJ/58dKZ1zrjifCebO20
+         KY0SQHl1qpWlV4CWv41Kbx1u8nBZQP5w9e/K/lqHSc8UmS0boIxGOx8kvwI4vHY0mQIW
+         ikfCCIRMUj9EjHbaAGDxZIIhRj98L8s15BzDrlj6io+ATm1Fm5XExsy2xh/1NVAg4TnM
+         tNwby5QQskD+5ZrUTbcHKdmbsK01AejzwXTD2lqouuTF8JX5KmvH18aruK5fgscU+gmu
+         xu5wBbBsyVlUlSfrXkGuU/wCJ8UqwcKVsqME9YDecZ2sYuGGkhYvR8Ib6Oe5zGByO3bX
+         eECA==
+X-Forwarded-Encrypted: i=1; AL+hErGF1DLxFbAP91DZOxAZeWgOAf+e+LVONpWD3KUKRV2xPIddhHuHndqJDQj+jGCu8klzD00yglI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFfbEeXFDQSTjX0jebk0D4AsD1hjy14l7VG3B2EVhpCOAXhzqoj
+	IpswoVnRNW17+S51BRBvg3aVFrLCgZXILRcLetzHn4GXXR0so03X2G9xTw56QLLMnQdZwD12mki
+	tU+U=
+X-Gm-Gg: AZFdTZcr3KNS9LuDvTQhRdGTeyjMNSa70G8ILCu77NbmYQsSW/fEn2qPOPM5uvY+Fxw
+	QWkurTxi1MbT8SIv9bxvo2jVWCjkBzw9lCgLYILyT4niTdrr5lLktfNO1V7ulb1V+iEpGeV5RVU
+	tUUdle2vBL6qhbYdvnt7fMsps5N1YCwiTcnMa3XKYxCnt9vZYe4MmT5DkqZjTwg8a75RHPR2Cgz
+	Eb6AmNltdE3u5170zug1+TzZ0GBjTqBg/MQfrKFGxmJFVmMRhhaZ51ooSQspKO1Ns7PuJ9ejroq
+	NX4XQkowMaPAvBK5LQtD5VOE7vmQYLVFNU1kQ5VkWU9Xrq7lXKZnqFXtrLC9IE2nB7PkH/+SEAF
+	aMyMvyP2CUNOiD2pG8NQyXd+W0SW5Ugy1p0cvf4L7NJcY62B2r+ZowJxWey6CWP+vl+qZ7EyxMm
+	852IyH6bkKkm1Hf+OUTTDSIyDLjjA/Ns72t/fMwcPQQhIHYYR19yaukzBeHXqof68GSH7KzIkY9
+	Rm/ZN+Sf6Qbt0LhI1C8JLY562GOm46gz8Jh+vZfeBTpq9TwI5qqtN0kAvmJl7DBFnFvBOg9Upcl
+	FJStuQ98fR9jaCRMFeR8Cw8tG+N22FW63f4cuazV7qlvSQnIC70x
+X-Received: by 2002:a05:690c:113:b0:8b4:e258:3dc with SMTP id 00721157ae682-8b75eafd09emr15255797b3.49.1797011003966;
+        Fri, 11 Dec 2026 09:43:23 -0800 (PST)
+Received: from cobra01.cs.unc.edu (cobra01.cs.unc.edu. [152.2.130.143])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75eb85405sm13324257b3.16.2026.12.11.09.43.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 09:43:23 -0800 (PST)
+From: Hengyu Liang <hengyul@cs.unc.edu>
+To: Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] hfs: avoid reusing occupied CNIDs after deletion
+Date: Fri, 11 Dec 2026 12:43:12 -0500
+Message-ID: <20261211174312.2170864-1-hengyul@cs.unc.edu>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,175 +98,465 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-pgalloc-ai-hotfixes-pt2-v1-2-37c5a6be380c@kernel.org>
-References: <20261211-pgalloc-ai-hotfixes-pt2-v1-0-37c5a6be380c@kernel.org>
-In-Reply-To: <20261211-pgalloc-ai-hotfixes-pt2-v1-0-37c5a6be380c@kernel.org>
-To: Johannes Weiner <hannes@cmpxchg.org>, Harry Yoo <harry@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- David Hildenbrand <david@kernel.org>, Oscar Salvador <osalvador@suse.de>, 
- Wu Fengguang <fengguang.wu@intel.com>, 
- Haicheng Li <haicheng.li@linux.intel.com>, 
- Andi Kleen <andi.kleen@intel.com>, 
- Christoph Lameter <cl@linux-foundation.org>
-Cc: Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
- linux-mm@kvack.org, Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, linux-cxl@vger.kernel.org, 
- "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <mason@kernel.org>
+Commit a06ec283e125 ("hfs: add logic of correcting a next unused CNID")
+made hfs_correct_next_unused_CNID() lower the next CNID after the
+newest file or directory is deleted. It takes the CNID of the last
+file or directory record in the catalog as the largest CNID in use.
 
-Onlining the first memory of a zone can dereference a NULL percpu
-pointer if the onlining task gets a fatal signal.
+However, catalog records are sorted by parent ID and name, not by
+CNID, so the next CNID can be one that is still in use. As of now,
+creating a file after deleting the newest one can fail with EEXIST.
+Commit 6592287869bf ("hfs: fix incorrect inode ID assignment in
+hfs_new_inode()") exposed this issue.
 
-setup_zone_pageset() stores the results of its two alloc_percpu() calls
-in the zone and initializes both for each possible CPU without checking
-either. They can be NULL: pcpu_alloc_noprof() gives up when a fatal
-signal interrupts its wait for pcpu_alloc_mutex. And
-setup_zone_pageset() returns void, so online_pages() has no way to fail
-the online.
+The issue can be reproduced on a freshly formatted HFS volume with:
 
-The fix used here is to fail the online if either allocation fails. The
-zone stays on the boot pagesets, so a later online tries again. At boot
-the failure is a panic.
+    mkdir z
+    touch a b
+    rm b
+    touch c
 
-Auto-onlining ignores the error, so the block stays offline.
+Without this change, the result is:
 
-Fixes: 1f522509c77a ("mem-hotplug: avoid multiple zones sharing same boot strapping boot_pageset")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+    touch: cannot touch 'c': File exists
+
+With it, c is created.
+
+Keep the largest CNID of the records in and below each catalog node
+in memory, in leaf nodes and in index nodes, so that the root node
+gives the largest CNID in use. Adding a record raises it in the nodes
+above, and removing the record with the largest CNID makes them
+compute it again.
+
+Fixes: a06ec283e125 ("hfs: add logic of correcting a next unused CNID")
+Cc: stable@vger.kernel.org
+Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
 ---
- mm/internal.h       |  2 +-
- mm/memory_hotplug.c | 20 +++++++++++---------
- mm/page_alloc.c     | 32 +++++++++++++++++++++++++-------
- 3 files changed, 37 insertions(+), 17 deletions(-)
+Changes in v3, from Viacheslav's review of v2:
+- max_cnid == HFS_INVALID_CNID (new constant) means "not computed yet",
+  instead of the HFS_BNODE_MAX_CNID flag; computed values start from
+  HFS_FIRSTUSER_CNID - 1.
+- Read the record as hfs_cat_rec; inline helper for the catalog leaf
+  node check.
+- No insert argument: the leaf's value is computed again after the
+  change and compared with the old one; the walk up is bounded by the
+  tree height.
+- -EFSCORRUPTED, struct comment in one place, @child renamed to
+  @uncomputed, empty lines; the `<` check is unchanged.
+- v2: https://lore.kernel.org/r/20261112110128.4082071-1-hengyul@cs.unc.edu
 
-diff --git a/mm/internal.h b/mm/internal.h
-index 85cf7becf858..a99a26cf0f69 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -1262,7 +1262,7 @@ extern const struct trace_print_flags pageflag_names[];
- extern const struct trace_print_flags vmaflag_names[];
- extern const struct trace_print_flags gfpflag_names[];
- 
--void setup_zone_pageset(struct zone *zone);
-+int setup_zone_pageset(struct zone *zone);
- 
- struct migration_target_control {
- 	int nid;		/* preferred node id */
-diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index b9f02bc6ed0d..53cc88ee9159 100644
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -1176,14 +1176,6 @@ int online_pages(unsigned long pfn, unsigned long nr_pages,
- 	if (ret)
- 		goto failed_addition;
- 
--	/*
--	 * Fixup the number of isolated pageblocks before marking the sections
--	 * onlining, such that undo_isolate_page_range() works correctly.
--	 */
--	spin_lock_irqsave(&zone->lock, flags);
--	zone->nr_isolate_pageblock += nr_pages / pageblock_nr_pages;
--	spin_unlock_irqrestore(&zone->lock, flags);
--
- 	/*
- 	 * If this zone is not populated, then it is not in zonelist.
- 	 * This means the page allocator ignores this zone.
-@@ -1191,9 +1183,19 @@ int online_pages(unsigned long pfn, unsigned long nr_pages,
- 	 */
- 	if (!populated_zone(zone)) {
- 		need_zonelists_rebuild = 1;
--		setup_zone_pageset(zone);
-+		ret = setup_zone_pageset(zone);
-+		if (ret)
-+			goto failed_addition;
- 	}
- 
-+	/*
-+	 * Fixup the number of isolated pageblocks before marking the sections
-+	 * onlining, such that undo_isolate_page_range() works correctly.
-+	 */
-+	spin_lock_irqsave(&zone->lock, flags);
-+	zone->nr_isolate_pageblock += nr_pages / pageblock_nr_pages;
-+	spin_unlock_irqrestore(&zone->lock, flags);
-+
- 	online_pages_range(pfn, nr_pages);
- 	adjust_present_page_count(pfn_to_page(pfn), group, nr_pages);
- 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 01d3b0eb76b9..942362930f11 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -6373,19 +6373,33 @@ static void zone_set_pageset_high_and_batch(struct zone *zone, int cpu_online)
- 					  new_batch);
+Tested in KVM with KASAN on hfs for-next: deleting 8000 files newest
+first takes 11.9 s without the patch and 0.43 s with it, and a debug
+build that compares every cached value with the records after each
+change found no mismatch.
+
+ fs/hfs/brec.c              | 198 +++++++++++++++++++++++++++++++++++++
+ fs/hfs/btree.h             |   9 +-
+ fs/hfs/catalog.c           |  94 ++----------------
+ include/linux/hfs_common.h |   1 +
+ 4 files changed, 215 insertions(+), 87 deletions(-)
+
+diff --git a/fs/hfs/brec.c b/fs/hfs/brec.c
+index 1ca1ee9f73ef..72e2ad43142f 100644
+--- a/fs/hfs/brec.c
++++ b/fs/hfs/brec.c
+@@ -62,6 +62,199 @@ u16 hfs_brec_keylen(struct hfs_bnode *node, u16 rec)
+ 	return retval;
  }
  
--void __meminit setup_zone_pageset(struct zone *zone)
-+int __meminit setup_zone_pageset(struct zone *zone)
++static inline bool hfs_bnode_is_catalog_leaf(struct hfs_bnode *node)
++{
++	return node->tree->cnid == HFS_CAT_CNID && node->type == HFS_NODE_LEAF;
++}
++
++/*
++ * Compute max_cnid of a catalog node: the largest CNID of the file and
++ * directory records of a leaf node, or the largest max_cnid of the children
++ * of an index node, starting from HFS_FIRSTUSER_CNID - 1. An index record
++ * holds the node number of a child, not a CNID. If a child has no max_cnid
++ * yet, return its node number in @uncomputed instead, so that the caller
++ * computes that child first.
++ */
++static int hfs_brec_calc_max_cnid(struct hfs_bnode *node, u32 *uncomputed)
++{
++	struct hfs_bnode *cnode;
++	u32 max_cnid = HFS_FIRSTUSER_CNID - 1;
++	hfs_cat_rec rec;
++	u16 off, len, keylen;
++	__be32 data;
++	int i;
++
++	for (i = 0; i < node->num_recs; i++) {
++		len = hfs_brec_lenoff(node, i, &off);
++		keylen = hfs_brec_keylen(node, i);
++		if (!keylen || keylen + sizeof(data) > len)
++			return -EFSCORRUPTED;
++
++		off += keylen;
++		len -= keylen;
++
++		if (node->type == HFS_NODE_LEAF) {
++			hfs_bnode_read(node, &rec, off,
++				       min_t(u16, len, sizeof(rec)));
++
++			switch (rec.type) {
++			case HFS_CDR_DIR:
++				if (len < sizeof(rec.dir))
++					return -EFSCORRUPTED;
++				max_cnid = max(max_cnid, be32_to_cpu(rec.dir.DirID));
++				break;
++			case HFS_CDR_FIL:
++				if (len < sizeof(rec.file))
++					return -EFSCORRUPTED;
++				max_cnid = max(max_cnid, be32_to_cpu(rec.file.FlNum));
++				break;
++			}
++
++			continue;
++		}
++
++		hfs_bnode_read(node, &data, off, sizeof(data));
++		cnode = hfs_bnode_find(node->tree, be32_to_cpu(data));
++		if (IS_ERR(cnode))
++			return PTR_ERR(cnode);
++
++		if (cnode->height != node->height - 1) {
++			hfs_bnode_put(cnode);
++			return -EFSCORRUPTED;
++		}
++
++		if (cnode->max_cnid == HFS_INVALID_CNID) {
++			cnode->parent = node->this;
++			*uncomputed = cnode->this;
++			hfs_bnode_put(cnode);
++			return 0;
++		}
++
++		max_cnid = max(max_cnid, cnode->max_cnid);
++		hfs_bnode_put(cnode);
++	}
++
++	node->max_cnid = max_cnid;
++	return 0;
++}
++
++/* Forget max_cnid of all nodes of the tree */
++static void hfs_btree_drop_max_cnid(struct hfs_btree *tree)
++{
++	struct hfs_bnode *node;
++	int i;
++
++	spin_lock(&tree->hash_lock);
++	for (i = 0; i < NODE_HASH_SIZE; i++) {
++		for (node = tree->node_hash[i]; node; node = node->next_hash)
++			node->max_cnid = HFS_INVALID_CNID;
++	}
++	spin_unlock(&tree->hash_lock);
++}
++
++/*
++ * Records have been added to or removed from @node. If it is a catalog leaf
++ * node, compute its max_cnid again and update max_cnid of its parents: a
++ * larger value raises it, and a parent that may have lost its largest CNID
++ * has to compute it again.
++ */
++static void hfs_brec_update_max_cnid(struct hfs_bnode *node)
++{
++	struct hfs_btree *tree = node->tree;
++	u32 old_max = node->max_cnid;
++	u32 new_max, uncomputed, this, parent;
++	unsigned int height;
++	bool more;
++
++	if (!hfs_bnode_is_catalog_leaf(node))
++		return;
++
++	if (hfs_brec_calc_max_cnid(node, &uncomputed)) {
++		hfs_btree_drop_max_cnid(tree);
++		return;
++	}
++
++	new_max = node->max_cnid;
++	if (new_max == old_max)
++		return;
++
++	this = node->this;
++	parent = node->parent;
++
++	for (height = node->height + 1; height <= tree->depth && parent; height++) {
++		node = hfs_bnode_find(tree, parent);
++		if (IS_ERR(node))
++			break;
++
++		more = true;
++		if (node->max_cnid == HFS_INVALID_CNID) {
++			/* computed when it is needed */
++		} else if (new_max > node->max_cnid) {
++			node->max_cnid = new_max;
++		} else if (old_max == HFS_INVALID_CNID ||
++			   (new_max < old_max && node->max_cnid <= old_max)) {
++			/* the leaf node may have held the largest CNID */
++			node->max_cnid = HFS_INVALID_CNID;
++		} else {
++			/* the parents do not change */
++			more = false;
++		}
++
++		this = node->this;
++		parent = node->parent;
++		hfs_bnode_put(node);
++
++		if (!more || this == tree->root)
++			return;
++	}
++
++	/* a parent could not be reached */
++	if (this != tree->root)
++		hfs_btree_drop_max_cnid(tree);
++}
++
++/*
++ * hfs_btree_max_cnid()
++ *
++ * Find the largest CNID of the file and directory records of the catalog
++ * tree. It is max_cnid of the root node. max_cnid is not stored on disk,
++ * so walk down to the nodes that do not have it and compute it from the
++ * bottom up.
++ */
++int hfs_btree_max_cnid(struct hfs_btree *tree, u32 *max_cnid)
++{
++	struct hfs_bnode *node;
++	u32 nidx = tree->root;
++	u32 uncomputed;
++	int res = 0;
++
++	*max_cnid = HFS_FIRSTUSER_CNID - 1;
++
++	while (nidx && !res) {
++		node = hfs_bnode_find(tree, nidx);
++		if (IS_ERR(node))
++			return PTR_ERR(node);
++
++		uncomputed = 0;
++		if (node->max_cnid == HFS_INVALID_CNID)
++			res = hfs_brec_calc_max_cnid(node, &uncomputed);
++
++		if (res || uncomputed) {
++			nidx = uncomputed;
++		} else if (nidx == tree->root) {
++			*max_cnid = node->max_cnid;
++			nidx = 0;
++		} else {
++			/* a node that was read again has lost its parent */
++			nidx = node->parent ? node->parent : tree->root;
++		}
++
++		hfs_bnode_put(node);
++	}
++
++	return res;
++}
++
+ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
  {
-+	struct per_cpu_zonestat __percpu *zonestats = NULL;
-+	struct per_cpu_pages __percpu *pageset;
- 	int cpu;
+ 	struct hfs_btree *tree;
+@@ -131,6 +324,7 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
+ skip:
+ 	hfs_bnode_write(node, fd->search_key, data_off, key_len);
+ 	hfs_bnode_write(node, entry, data_off + key_len, entry_len);
++	hfs_brec_update_max_cnid(node);
+ 	hfs_bnode_dump(node);
  
- 	/* The zone has been populated before, see zone_pcp_reset(). */
- 	if (zone->per_cpu_pageset != &boot_pageset)
--		return;
-+		return 0;
+ 	/*
+@@ -195,6 +389,7 @@ int hfs_brec_remove(struct hfs_find_data *fd)
+ 	hfs_dbg("rec %d, len %d\n",
+ 		fd->record, fd->keylength + fd->entrylength);
+ 	if (!--node->num_recs) {
++		hfs_brec_update_max_cnid(node);
+ 		hfs_bnode_unlink(node);
+ 		if (!node->parent)
+ 			return 0;
+@@ -240,6 +435,7 @@ int hfs_brec_remove(struct hfs_find_data *fd)
+ 	 * Remove the obsolete offset to free space.
+ 	 */
+ 	hfs_bnode_write_u16(node, end_off, 0);
++	hfs_brec_update_max_cnid(node);
  
- 	/* Size may be 0 on !SMP && !NUMA */
--	if (sizeof(struct per_cpu_zonestat) > 0)
--		zone->per_cpu_zonestats = alloc_percpu(struct per_cpu_zonestat);
-+	if (sizeof(struct per_cpu_zonestat) > 0) {
-+		zonestats = alloc_percpu(struct per_cpu_zonestat);
-+		if (!zonestats)
-+			return -ENOMEM;
-+	}
-+
-+	pageset = alloc_percpu(struct per_cpu_pages);
-+	if (!pageset) {
-+		free_percpu(zonestats);
-+		return -ENOMEM;
-+	}
-+
-+	if (zonestats)
-+		zone->per_cpu_zonestats = zonestats;
-+	zone->per_cpu_pageset = pageset;
+ 	hfs_bnode_dump(node);
+ 	if (!fd->record)
+@@ -322,6 +518,8 @@ static struct hfs_bnode *hfs_bnode_split(struct hfs_find_data *fd)
+ 	}
+ 	new_node->num_recs = node->num_recs - num_recs;
+ 	node->num_recs = num_recs;
++	/* the records that move to the new node may hold the largest CNID */
++	node->max_cnid = HFS_INVALID_CNID;
  
--	zone->per_cpu_pageset = alloc_percpu(struct per_cpu_pages);
- 	for_each_possible_cpu(cpu) {
- 		struct per_cpu_pages *pcp;
- 		struct per_cpu_zonestat *pzstats;
-@@ -6396,6 +6410,7 @@ void __meminit setup_zone_pageset(struct zone *zone)
+ 	new_rec_off = tree->node_size - rec_size;
+ 	new_off = node_desc_size;
+diff --git a/fs/hfs/btree.h b/fs/hfs/btree.h
+index 1f703f2c53d8..926b51606dde 100644
+--- a/fs/hfs/btree.h
++++ b/fs/hfs/btree.h
+@@ -49,7 +49,12 @@ struct hfs_btree {
+ 	int node_hash_cnt;
+ };
+ 
+-/* A HFS BTree node in memory */
++/*
++ * A HFS BTree node in memory
++ *
++ * @max_cnid: catalog tree: largest CNID in the records in and below the node,
++ *	HFS_INVALID_CNID if it has not been computed yet
++ */
+ struct hfs_bnode {
+ 	struct hfs_btree *tree;
+ 
+@@ -61,6 +66,7 @@ struct hfs_bnode {
+ 	u16 num_recs;
+ 	u8 type;
+ 	u8 height;
++	u32 max_cnid;
+ 
+ 	struct hfs_bnode *next_hash;
+ 	unsigned long flags;
+@@ -140,6 +146,7 @@ extern u16 hfs_brec_lenoff(struct hfs_bnode *node, u16 rec, u16 *off);
+ extern u16 hfs_brec_keylen(struct hfs_bnode *node, u16 rec);
+ extern int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len);
+ extern int hfs_brec_remove(struct hfs_find_data *fd);
++extern int hfs_btree_max_cnid(struct hfs_btree *tree, u32 *max_cnid);
+ 
+ /* bfind.c */
+ extern int hfs_find_init(struct hfs_btree *tree, struct hfs_find_data *fd);
+diff --git a/fs/hfs/catalog.c b/fs/hfs/catalog.c
+index 490c5e130da3..d650ae8e72c3 100644
+--- a/fs/hfs/catalog.c
++++ b/fs/hfs/catalog.c
+@@ -271,11 +271,8 @@ void hfs_set_next_unused_CNID(struct super_block *sb,
+ static
+ int hfs_correct_next_unused_CNID(struct super_block *sb, u32 cnid)
+ {
+-	struct hfs_btree *cat_tree;
+-	struct hfs_bnode *node;
+-	s64 leaf_head;
+-	s64 leaf_tail;
+-	s64 node_id;
++	u32 max_cnid;
++	int res;
+ 
+ 	hfs_dbg("cnid %u, next_id %lld\n",
+ 		cnid, atomic64_read(&HFS_SB(sb)->next_id));
+@@ -285,88 +282,13 @@ int hfs_correct_next_unused_CNID(struct super_block *sb, u32 cnid)
+ 		return 0;
  	}
  
- 	zone_set_pageset_high_and_batch(zone, 0);
+-	cat_tree = HFS_SB(sb)->cat_tree;
+-	leaf_head = cat_tree->leaf_head;
+-	leaf_tail = cat_tree->leaf_tail;
+-
+-	if (leaf_head > leaf_tail) {
+-		pr_err("node is corrupted: leaf_head %lld, leaf_tail %lld\n",
+-			leaf_head, leaf_tail);
+-		return -ERANGE;
+-	}
+-
+-	node = hfs_bnode_find(cat_tree, leaf_tail);
+-	if (IS_ERR(node)) {
+-		pr_err("fail to find leaf node: node ID %lld\n",
+-			leaf_tail);
+-		return -ENOENT;
+-	}
+-
+-	node_id = leaf_tail;
+-
+-	do {
+-		int i;
+-
+-		if (node_id != leaf_tail) {
+-			node = hfs_bnode_find(cat_tree, node_id);
+-			if (IS_ERR(node))
+-				return -ENOENT;
+-		}
+-
+-		hfs_dbg("node %lld, leaf_tail %lld, leaf_head %lld\n",
+-			node_id, leaf_tail, leaf_head);
+-
+-		hfs_bnode_dump(node);
+-
+-		for (i = node->num_recs - 1; i >= 0; i--) {
+-			hfs_cat_rec rec;
+-			u16 off, len, keylen;
+-			int entryoffset;
+-			int entrylength;
+-			u32 found_cnid;
+-
+-			len = hfs_brec_lenoff(node, i, &off);
+-			keylen = hfs_brec_keylen(node, i);
+-			if (keylen == 0) {
+-				pr_err("fail to get the keylen: "
+-					"node_id %lld, record index %d\n",
+-					node_id, i);
+-				return -EINVAL;
+-			}
+-
+-			entryoffset = off + keylen;
+-			entrylength = len - keylen;
+-
+-			if (entrylength > sizeof(rec)) {
+-				pr_err("unexpected record length: "
+-					"entrylength %d\n",
+-					entrylength);
+-				return -EINVAL;
+-			}
+-
+-			hfs_bnode_read(node, &rec, entryoffset, entrylength);
+-
+-			if (rec.type == HFS_CDR_DIR) {
+-				found_cnid = be32_to_cpu(rec.dir.DirID);
+-				hfs_dbg("found_cnid %u\n", found_cnid);
+-				hfs_set_next_unused_CNID(sb, cnid, found_cnid);
+-				hfs_bnode_put(node);
+-				return 0;
+-			} else if (rec.type == HFS_CDR_FIL) {
+-				found_cnid = be32_to_cpu(rec.file.FlNum);
+-				hfs_dbg("found_cnid %u\n", found_cnid);
+-				hfs_set_next_unused_CNID(sb, cnid, found_cnid);
+-				hfs_bnode_put(node);
+-				return 0;
+-			}
+-		}
+-
+-		node_id = node->prev;
+-		hfs_bnode_put(node);
+-
+-	} while (node_id >= leaf_head);
++	res = hfs_btree_max_cnid(HFS_SB(sb)->cat_tree, &max_cnid);
++	if (res)
++		return res;
+ 
+-	return -ENOENT;
++	hfs_dbg("max_cnid %u\n", max_cnid);
++	hfs_set_next_unused_CNID(sb, cnid, max_cnid);
 +	return 0;
  }
  
  /*
-@@ -6449,8 +6464,11 @@ void __init setup_per_cpu_pageset(void)
- 	struct zone *zone;
- 	int __maybe_unused cpu;
+diff --git a/include/linux/hfs_common.h b/include/linux/hfs_common.h
+index eb119a1c565f..8604869cd4e2 100644
+--- a/include/linux/hfs_common.h
++++ b/include/linux/hfs_common.h
+@@ -135,6 +135,7 @@
+ #define HFS_FLG_INVISIBLE	0x4000
  
--	for_each_populated_zone(zone)
--		setup_zone_pageset(zone);
-+	for_each_populated_zone(zone) {
-+		if (setup_zone_pageset(zone))
-+			panic("Failed to allocate pagesets for zone %s on node %d\n",
-+			      zone->name, zone_to_nid(zone));
-+	}
- 
- #ifdef CONFIG_NUMA
- 	/*
+ /* Some special File ID numbers */
++#define HFS_INVALID_CNID	0	/* no valid CNID */
+ #define HFS_POR_CNID		1	/* Parent Of the Root */
+ #define HFSPLUS_POR_CNID	HFS_POR_CNID
+ #define HFS_ROOT_CNID		2	/* ROOT directory */
 
+base-commit: d536283b12c4597f8fc8cc65a034edb8753a9880
 -- 
-2.56.1
+2.53.0
 
