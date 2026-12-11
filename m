@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991312;
-	b=yQNy8XdwN/Z/C8t5dC+j2nQb5NH0IzvnwEBgQQ9QqEdGTnyFEOfJK0WXAWVleWTZV1Kv
-	 SwD4H0D024N0vjezeIqA39uIb8tCG8i7O4URclIpTrSNo91J/21fYBaGzhfd1/vjrHxpo
-	 DJWXY3fE8UsRtji0mQAfxyXkRXZowC0ya5UaLwQ5XixEhMHcGTlEnIEr5Ryy1cMs6W7yb
-	 ElnUuH+E9WyPnRoWAt93sHCCJOa21KbftOwaX3l2f89Le4NLRvC8VzIT/xlXrtIkokQV4
-	 dIZ+imHfwUMEjnWe65OeuJC+47KnZNeWtmdRuE/WpitxOz5QoF1p4uT1oZOw+3MlSxA==
+	t=1796991319;
+	b=4k5qWhkNhxli4c4J+RDoUNtW1ut8+7bnMcLcB4MPFk7tTkj4komSFtqx6zQ3MZr33gPE
+	 24ZVNcwympE0ccev6bk5RL/4bX/sGZefSs3jKNE3TmK7RPkekDaY5Kyss0+Zx3E9NYlyt
+	 +7dLYDY6MktGf6hvErZOvqmVinq8/E2CRM1LtZT2tFmvlT0Tyq2r2U0rmSjRuTTA0Yake
+	 a/Sa9X2GoKlqY69KsB+yrSbvgdTiOah8llg+Wk/+yvtStUqVy6chj92Dx5oFYNrtcA1OU
+	 CLUjrhKbUBIW+RH9r9oiZM91jqWc7n5rDIDPyPZjTPP0R/nOKxMz//oUPqxaprh59Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991319;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MDJHHtvP64YN+Aosmbnq9vfnaCzf15xYaXlFE6sX0u4=;
-	b=ZzsdRZNmDrqx6Q+ohtYLdFirzIq5H/YQyqwForKEic73TEgU41JxNSrLMBJ6rGnoIw2G
-	 oKH1YiBWNpNRUr67Go3GiA9LeqbX6b4YEuQ8LpbmzkrxgJlct2pAJ4izo5QKylGnonW/T
-	 hiiQXmSgRBIvz59rZnBjeb18w7kU39m1RKgs018ehID33hIWM7svZttiI+RAr/IzzQV+s
-	 rAZaaHtZHZfN8OHwgJQjTgvrlpyW27KLev57Qh7ZlCXhptc+oXebn3jb7n2Gh7uNKAOKT
-	 /XHTOfSrGti9cmR6cNEI0w2WGVv+qCurDlLyvNm0hFHvVOBzP1COvHQ87qEZ6L3NpAQ==
+	bh=lpkpey8eGMGFtFDwCLOjWbk6mEd3pt82EUO+7GoRXks=;
+	b=qOKuZBd6rW0csP4SPS1hxUwo62/eXhzcBRjq9p50dmhYnh3MHdjx/+jqPiV/l69t9GmW
+	 CEQT/3/n8MjcF6q3TyxptqEYs6ClaPNpEEHMrmarhnquE6mh3veFc2A1ZNYCNNRPXwDnm
+	 bYb0Yxtn3IgK0kUn5tjH9AbLDTGkxCuxznN6dsTqeVm076lQFgqD7aRTcgBdkcsH7fs3L
+	 PlXctHBKEsBLFZatjpNRJRfspegI6O59rGQjxlpW0sCWsQedPWSE8Gv7B/F47t98ht0DS
+	 Ts7OJ+4A1y8RSmzemx2ARN+kpd1Qjk46fdffD0v4cIxxN+EE2bHIsVD9XM2IJbanHrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGobpXss;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9wsDXYu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB6A7606A31A;
-	Fri, 11 Dec 2026 12:15:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43065606A31A;
+	Fri, 11 Dec 2026 12:15:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGobpXss
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B31401F00A04;
-	Fri, 11 Dec 2026 12:15:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9wsDXYu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA7C51F00A04;
+	Fri, 11 Dec 2026 12:15:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796991312;
-	bh=MDJHHtvP64YN+Aosmbnq9vfnaCzf15xYaXlFE6sX0u4=;
+	s=k20260515; t=1796991318;
+	bh=lpkpey8eGMGFtFDwCLOjWbk6mEd3pt82EUO+7GoRXks=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TGobpXssKM316w2+CU9WhMWoTSZQjN3MwRSTQEok/0qJsyBwz3DkF66jbS+LL3Ja5
-	 sU20Uur22+v/4uwxBFFYv7l0G2yni9bi0d6ci6h5S3viaw8fXG8olqMHqee/jZE+O8
-	 0r+O1FfH5lBNhfBMSlZrYR3BWUvm+ubA1cdt3fV+ipQ5pYAAto53eRB9KqzRR/oDvo
-	 CtSndCBVJ1GrGvKRKFuozCVdztAPsEz0YsN0qcEtgOsLXlWFSbDcmXm7/mb34/cInD
-	 KcJmsjLJuV/JgHQCaENYQmyNnejGMoP2WuXU2jmHcs3QXmi4Qn2yIlxDua5J1FyqTc
-	 gRxx7d312jo9g==
+	b=a9wsDXYux7pKDbcn0UzP2VxWM2P1M5KhEfrJlirYqbmeN4vHScjTRfN30V5k3rLiG
+	 bx0fAR+rRd/OCXfFMya6MMs26wQ0rOjLB7Icuw7P3PJ+0c/J+T62fFQfNm8WhGr2Ia
+	 LGwuaC4YUoZ7FtLvsGi8rjTEcWAs1nDDwsy82gLnwH9anuvAtvhCBBHDlOT1bW6SFR
+	 VU1nT2sEgJwXRJvzDuIRqon39uocs33L8inun6Cb/dmYFkTQT20OnIUiLzcWPbbtHS
+	 nTQcZRrlJ5rXOJhf953P9b9Af9PJafV1wiwI303j3AuTJFl+rPvRHOnH6agZ4JVkuy
+	 4/nPXUclwklsA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	David Heidelberg <david@ixit.cz>,
@@ -47,9 +47,9 @@ To: lee@kernel.org,
 	oe-linux-nfc@lists.linux.dev
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 03/10] nfc: st95hf: Bounds-check response buffer in st95hf_spi_recv_response()
-Date: Fri, 11 Dec 2026 12:13:26 +0000
-Message-ID: <20261211121434.3632213-4-lee@kernel.org>
+Subject: [PATCH 04/10] nfc: st95hf: Acquire exchange_lock before populating complete_cb_arg
+Date: Fri, 11 Dec 2026 12:13:27 +0000
+Message-ID: <20261211121434.3632213-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211121434.3632213-1-lee@kernel.org>
 References: <20261211121434.3632213-1-lee@kernel.org>
@@ -64,109 +64,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-st95hf_spi_recv_response() computes the response length from the first
-two header bytes returned by the device (up to 1025 bytes) and reads
-the remaining bytes into receivebuff without checking the buffer size.
-Callers pass either a 2-byte stack buffer or a 280-byte skb, allowing a
-stack or heap buffer overflow on malformed or unexpected responses.
+st95hf_in_send_cmd() stores skb_resp and callback state in
+stcontext->complete_cb_arg before acquiring stcontext->exchange_lock.
+If down_killable() fails, the error path frees skb_resp while leaving a
+dangling pointer in complete_cb_arg (and clobbering any active
+exchange), causing a use-after-free in st95hf_irq_thread_handler().
 
-Pass the buffer length to st95hf_spi_recv_response(), reject buffers
-smaller than the 2-byte response header with -EINVAL, and reject
-responses that exceed buf_len with -EMSGSIZE after releasing chip
-select.
+Acquire exchange_lock before writing complete_cb_arg, and clear
+complete_cb_arg.skb_resp and complete_cb_arg.rats before releasing
+exchange_lock if st95hf_spi_send() fails.
 
 Fixes: cab47333f0f7 ("NFC: Add STMicroelectronics ST95HF driver")
-Closes: https://sashiko.dev/#/bug/linux-9a3f65d8-6c32-4ef3-8dda-8dded4126185
+Closes: https://sashiko.dev/#/bug/linux-cb8a1e9f-f98a-4b8d-a0c1-ae8ce2cb9f82
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/nfc/st95hf/core.c |  6 ++++--
- drivers/nfc/st95hf/spi.c  | 18 ++++++++++++++++--
- drivers/nfc/st95hf/spi.h  |  2 +-
- 3 files changed, 21 insertions(+), 5 deletions(-)
+ drivers/nfc/st95hf/core.c | 34 ++++++++++++++++++++++------------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/nfc/st95hf/core.c b/drivers/nfc/st95hf/core.c
-index dcc9e53815ca..95201fa876c9 100644
+index 95201fa876c9..ed9dfcc29dce 100644
 --- a/drivers/nfc/st95hf/core.c
 +++ b/drivers/nfc/st95hf/core.c
-@@ -283,7 +283,8 @@ static int st95hf_send_recv_cmd(struct st95hf_context *st95context,
- 		unsigned char st95hf_response_arr[2];
+@@ -797,7 +797,10 @@ static irqreturn_t st95hf_irq_thread_handler(int irq, void  *st95hfcontext)
+ 	}
  
- 		ret = st95hf_spi_recv_response(&st95context->spicontext,
--					       st95hf_response_arr);
-+					       st95hf_response_arr,
-+					       sizeof(st95hf_response_arr));
- 		if (ret < 0) {
- 			dev_err(dev, "spi error from st95hf_spi_recv_response(), err = 0x%x\n",
- 				ret);
-@@ -800,7 +801,8 @@ static irqreturn_t st95hf_irq_thread_handler(int irq, void  *st95hfcontext)
+ 	cb_arg = &stcontext->complete_cb_arg;
+-	skb_resp = cb_arg->skb_resp;
++	/* Pairs with smp_store_release() in st95hf_in_send_cmd(). */
++	skb_resp = smp_load_acquire(&cb_arg->skb_resp);
++	if (!skb_resp)
++		return IRQ_NONE;
  
  	mutex_lock(&stcontext->rm_lock);
  	res_len = st95hf_spi_recv_response(&stcontext->spicontext,
--					   skb_resp->data);
-+					   skb_resp->data,
-+					   skb_tailroom(skb_resp));
- 	if (res_len < 0) {
- 		dev_err(spidevice, "TISR spi response err = 0x%x\n", res_len);
- 		result = res_len;
-diff --git a/drivers/nfc/st95hf/spi.c b/drivers/nfc/st95hf/spi.c
-index ffaf2789c406..c997e09036a6 100644
---- a/drivers/nfc/st95hf/spi.c
-+++ b/drivers/nfc/st95hf/spi.c
-@@ -66,7 +66,7 @@ EXPORT_SYMBOL_GPL(st95hf_spi_send);
+@@ -848,6 +851,8 @@ static irqreturn_t st95hf_irq_thread_handler(int irq, void  *st95hfcontext)
+ 	/* call digital layer callback */
+ 	cb_arg->complete_cb(stcontext->ddev, cb_arg->cb_usrarg, skb_resp);
  
- /* Function to Receive command Response */
- int st95hf_spi_recv_response(struct st95hf_spi_context *spicontext,
--			     unsigned char *receivebuff)
-+			     unsigned char *receivebuff, size_t buf_len)
- {
- 	int len = 0;
- 	struct spi_transfer tx_takedata;
-@@ -77,9 +77,11 @@ int st95hf_spi_recv_response(struct st95hf_spi_context *spicontext,
- 		{.tx_buf = &readdata_cmd, .len = 1,},
- 		{.rx_buf = receivebuff, .len = 2, .cs_change = 1,},
- 	};
--
- 	int ret = 0;
- 
-+	if (buf_len < 2)
-+		return -EINVAL;
++	WRITE_ONCE(cb_arg->skb_resp, NULL);
 +
- 	memset(&tx_takedata, 0x0, sizeof(struct spi_transfer));
+ 	/* up the semaphore before returning */
+ 	up(&stcontext->exchange_lock);
+ 	mutex_unlock(&stcontext->rm_lock);
+@@ -861,6 +866,7 @@ static irqreturn_t st95hf_irq_thread_handler(int irq, void  *st95hfcontext)
+ 	skb_resp = ERR_PTR(result);
+ 	/* call of callback with error */
+ 	cb_arg->complete_cb(stcontext->ddev, cb_arg->cb_usrarg, skb_resp);
++	WRITE_ONCE(cb_arg->skb_resp, NULL);
+ 	/* up the semaphore before returning */
+ 	up(&stcontext->exchange_lock);
+ 	mutex_unlock(&stcontext->rm_lock);
+@@ -948,7 +954,17 @@ static int st95hf_in_send_cmd(struct nfc_digital_dev *ddev,
+ 	skb->data[1] = SEND_RECEIVE_CMD;
+ 	skb->data[2] = len_data_to_tag;
  
- 	mutex_lock(&spicontext->spi_lock);
-@@ -106,6 +108,18 @@ int st95hf_spi_recv_response(struct st95hf_spi_context *spicontext,
- 	else
- 		len += receivebuff[1];
- 
-+	if (len > buf_len) {
-+		dev_err(&spidev->dev,
-+			"spi_recv_resp, data length %d exceeds buffer %zu\n",
-+			len, buf_len);
-+		/* De-assert CS left active by the header transfer */
-+		spi_message_init(&m);
-+		spi_message_add_tail(&tx_takedata, &m);
-+		spi_sync(spidev, &m);
-+		mutex_unlock(&spicontext->spi_lock);
-+		return -EMSGSIZE;
+-	stcontext->complete_cb_arg.skb_resp = skb_resp;
++	/*
++	 * down the semaphore to indicate to remove func that an
++	 * ISR is pending, note that it will not block here in any case.
++	 * If found blocked, it is a BUG!
++	 */
++	rc = down_killable(&stcontext->exchange_lock);
++	if (rc) {
++		WARN(1, "Semaphore is not found up in %s\n", __func__);
++		goto free_skb_resp;
 +	}
 +
- 	/* Now make a transfer to read only relevant bytes */
- 	tx_takedata.rx_buf = &receivebuff[2];
- 	tx_takedata.len = len - 2;
-diff --git a/drivers/nfc/st95hf/spi.h b/drivers/nfc/st95hf/spi.h
-index 3ab678734c17..32e939a6ea4c 100644
---- a/drivers/nfc/st95hf/spi.h
-+++ b/drivers/nfc/st95hf/spi.h
-@@ -45,7 +45,7 @@ int st95hf_spi_send(struct st95hf_spi_context *spicontext,
- 		    enum req_type reqtype);
+ 	stcontext->complete_cb_arg.cb_usrarg = arg;
+ 	stcontext->complete_cb_arg.complete_cb = cb;
  
- int st95hf_spi_recv_response(struct st95hf_spi_context *spicontext,
--			     unsigned char *receivebuff);
-+			     unsigned char *receivebuff, size_t buf_len);
+@@ -956,16 +972,8 @@ static int st95hf_in_send_cmd(struct nfc_digital_dev *ddev,
+ 	    ddev->curr_protocol == NFC_PROTO_ISO14443)
+ 		stcontext->complete_cb_arg.rats = true;
  
- int st95hf_spi_recv_echo_res(struct st95hf_spi_context *spicontext,
- 			     unsigned char *receivebuff);
+-	/*
+-	 * down the semaphore to indicate to remove func that an
+-	 * ISR is pending, note that it will not block here in any case.
+-	 * If found blocked, it is a BUG!
+-	 */
+-	rc = down_killable(&stcontext->exchange_lock);
+-	if (rc) {
+-		WARN(1, "Semaphore is not found up in st95hf_in_send_cmd\n");
+-		goto free_skb_resp;
+-	}
++	/* Pairs with smp_load_acquire() in st95hf_irq_thread_handler(). */
++	smp_store_release(&stcontext->complete_cb_arg.skb_resp, skb_resp);
+ 
+ 	rc = st95hf_spi_send(&stcontext->spicontext, skb->data,
+ 			     skb->len,
+@@ -973,6 +981,8 @@ static int st95hf_in_send_cmd(struct nfc_digital_dev *ddev,
+ 	if (rc) {
+ 		dev_err(&stcontext->nfcdev->dev,
+ 			"Error %d trying to perform data_exchange", rc);
++		WRITE_ONCE(stcontext->complete_cb_arg.skb_resp, NULL);
++		stcontext->complete_cb_arg.rats = false;
+ 		/* up the semaphore since ISR will never come in this case */
+ 		up(&stcontext->exchange_lock);
+ 		goto free_skb_resp;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
