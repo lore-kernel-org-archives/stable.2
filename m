@@ -1,50 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016822;
-	b=5KQv1fyymQetYlEYegI52xTqYJkZLBGHmlf5YclUdoVtKAbkCkYa2ZPQ6SXmiOc9UGsV
-	 WQc7BGzuMtvGof9g2qo1lqPTHUF3CB4Jbyh3uCJYKT/loUsK4v/3d7Sx7TVlW21dcqvCX
-	 Yz5zFYcN/7RhYRe/wa8eG5EO+3ypVklsJLhqPyJcDwlNySrHRF62B1b5k1fAbjqlaFCi3
-	 hoVifzsQ5Z7T78YV0iI316J3XcxWpCg6dl8j4c3pDuKnE4NM6ugGcqKvdQexa7cHQA3kz
-	 gjMq74HG3+s5U6btmD7NhD355ubANqx4yzzN42AsG12OagvU9SJBdKD/qGhxqHs+Eig==
+	t=1797016852;
+	b=PCM3tJpYvZ9qAQDm2GtUIfVCKwTdTeeYttBhsaMfYsRkW2CEKr8gOPjxxfokOpKnRtLT
+	 QvjFDELtpsFw+VMx+fkAcFYshpuhtHHFeQCuqX6iE6ekUlzm4JwuYEXKCsoeQfChVo5Wa
+	 xKIT2eJARJuLVeCzLw7G9GQrrEQHjfzKtULnltueaJGw1XP3OckGu5na2uXrcHs6syLgI
+	 G27495LI//FbzUBJjH6MrY79iIRdxGzKjamvFYBsw1TmLthORFAVxm5bdX3VYV/xUcaNr
+	 mNErdr1vS7z1AHGzFX172PY+WsJdq93dGROARKIfW/klnOc2neyihH7b4B5kDny/YhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016852;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=PG+pE1FZqLhPCXMoxYsKYuBog1BVyPWQyQzVEsHF69I=;
-	b=inIyiCb0OiXuCiDJwbrvFZnWvnw3R1kkO1cOl/tIydsBsIls0yq53shT+6CnBoiXr2dV
-	 Thg1SoickbG/8ziGfG9wLWGDBDMlbTD+KSI8NqGIduogqLq1NCHI+3hVtvdFLl3o/voyQ
-	 ibQmkrTM64qkJdUQpnsLhdcfDDRYP1jRDKWHtoTdDIImXj7jee9AKv6kHnaNVCI+iliLa
-	 33oJMC+SyLbsuc349fXYN6Xg2nzdeL2kfsqCocrk3JKnHAu1h9bvsyvqOx62Ju75aAiVP
-	 zWxUunPhCDoq1bpj0emeunod3C7T+Ec1NEzEbcAPrchclj34hno98lAmCR6sYnIOF1w==
+	bh=YxumKE3MGAQmD3OIcuxWTPn3OvmRkIZmidhRVQRLyDc=;
+	b=iKRVgEcY57GMVNixqdeE20Evql7+dCXLcFQ3vAz5wYrH4FpV2qbIbYPuxhmUoZa2OXt+
+	 sSU8pJukpDhe5xcUI79B5jeKMAHJ10veOTfJI6Q0UMeGGqKRAlHCEXM/Z3NttdOBz8WxA
+	 CH4D0dfEpIGETSyId0MoRcYHZwr7rDLqIaA7vpks+fJSMHOxEfD8FzJxDJnItMkVYaVq2
+	 a+20pYGwxPzOINmRZW7oldz2VU4NIGsiC407zohc3CBrt57XsgBf/MtSCZRrUyB5TWldG
+	 HKR9pGjn2mb6DWFBvbP+0mQ8NAZEMC2sOMlfRdp4StsQ6nkD9sJ0lOCvzTR+Paw2m3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CUJKtov9;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Am9UWKPS;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1FDE606A325;
-	Fri, 11 Dec 2026 19:20:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1FDE606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D21606A31A;
+	Fri, 11 Dec 2026 19:20:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79D21606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CUJKtov9
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Am9UWKPS
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2bfeb2;
-	Sat, 12 Dec 2026 03:20:17 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2c246d;
+	Sat, 12 Dec 2026 03:20:46 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jeff Johnson <jjohnson@kernel.org>,
-	linux-wireless@vger.kernel.org,
-	ath12k@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
+To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+	netdev@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Cc: Paul Barker <paul@pbarker.dev>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
+	Sergey Shtylyov <s.shtylyov@omp.ru>,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] wifi: ath12k: init userpd completions before enabling IRQs
-Date: Sat, 12 Dec 2026 03:20:14 +0800
-Message-ID: <20261211192015.2236521-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH net] net: ravb: request the IRQ after driver state is ready
+Date: Sat, 12 Dec 2026 03:20:44 +0800
+Message-ID: <20261211192045.2237063-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -56,76 +64,140 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2668c8d7e03a1kunm985640ddec722
+X-HM-Tid: 0aa2668d01f703a1kunm8109072bec76b
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGU9DVksaQ01NSxpLSh1JS1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHkJLVhhOH0sYSU9NSh4aT1YeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=CUJKtov9FvvWgsQWZUxSB+NW2rJKkqSuPPrvp0go1XcJzix8JjPuO75REQ9WjUKpyra9jef4sdGODU1fxrP8rJBt4P09DD4NJ27k/IgQGybzGA5bUrNr8SU4GsvvJAREcdv5L4IBzyr9ljUdytS4Ef3fCazC6IqKVJTOCm1Sr8U=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=PG+pE1FZqLhPCXMoxYsKYuBog1BVyPWQyQzVEsHF69I=;
+	b=Am9UWKPSHmp6RB9OEWTbQqLt7mmKxFGRJdBLwI1sD9Wl9+YnOxhD/HGXc/BHfeNM0rg0j7rEJlP38mlTAaLm47d+KYCGyoPSrLJ7ilHlqeq5cj57Wg4cWjdrBESmqYvA0EVd12SNzc2R+kIkjl0Cmucl0IcuGiq+5q8CYvMz08Q=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=YxumKE3MGAQmD3OIcuxWTPn3OvmRkIZmidhRVQRLyDc=;
 	h=date:mime-version:subject:message-id:from;
 
-ath12k_ahb_config_rproc_irq() requests the three UserPD threaded
-interrupts in a loop and initializes ab_ahb->userpd_spawned,
-userpd_ready and userpd_stopped only after the loop. The interrupt is
-enabled from inside devm_request_threaded_irq(), before it returns, and
-ath12k_userpd_irq_handler() calls complete() on these completions. The
-ath12k_ahb object is zeroed by kzalloc(), so an interrupt that arrives in
-that window calls complete() on a completion whose wait.lock and
-task_list have not been initialized. That reports a non-static lockdep
-key and then dereferences an invalid list entry through
-swake_up_locked().
+ravb_probe() calls ravb_setup_irqs() at
+drivers/net/ethernet/renesas/ravb_main.c:3060.  That registers
+ravb_interrupt() with IRQF_SHARED (:2940, :2948).  priv->addr is
+assigned at :3091, priv->lock is initialized at :3100 and
+priv->ts_skb_list at :3143, so an interrupt on the shared line can run
+the handler before any of them is ready.  The natural window is only
+the short interval between the IRQ request and those initializations;
+the test widened that interval deliberately to make it deterministic.
 
-Move the three init_completion() calls ahead of the request loop so the
-completions are initialized before the handler can run.
+The handler's early-out is !pm_runtime_active() (:1270).  A device
+starts with disable_depth == 1 (drivers/base/power/runtime.c:1864) and
+pm_runtime_active() is true while disable_depth is non-zero
+(include/linux/pm_runtime.h:170-171), so the guard lets the handler
+through.  The handler then takes the zeroed priv->lock (:1273) and reads
+ISS through ravb_read() -> ioread32(priv->addr + ISS) with priv->addr
+still NULL (ravb.h:1175).  In the test kernel below, which uses the
+generic iomap path, that read warns and returns 0xffffffff; the
+all-ones status then reaches ravb_timestamp_interrupt() (:1247) and
+ravb_get_tx_tstamp() (:721), which walks the never initialized
+priv->ts_skb_list (:741) and dereferences NULL:
 
-A reproducer is available privately on request.
+  BUG: KASAN: null-ptr-deref in ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
+  Read of size 8 at addr 0000000000000000 by task repro/82
+  Call Trace:
+   <IRQ>
+   ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
+   ravb_interrupt+0x13b/0x1e0 [ravb]
+   __handle_irq_event_percpu+0x115/0x430
+   handle_irq_event+0x59/0xc0
+   handle_simple_irq+0xdf/0x100
+   </IRQ>
+  BUG: kernel NULL pointer dereference, address: 0000000000000000
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
+  CR2: 0000000000000000
 
-Fixes: f73e089745a000b6eb99457f71b47dc862ab221a ("wifi: ath12k: Register various userPD interrupts and save SMEM entries")
+On R-Car hardware ioread32() is a direct read of priv->addr + ISS, so
+the same path faults at that read.
+
+Found by a static analysis of probe() ordering in this driver.  The
+test used loadable modules and did not modify the driver or the rest of
+the kernel.
+
+Move ravb_setup_irqs() after netif_napi_add() and before
+register_netdev(), so priv->addr, priv->lock, priv->ts_skb_list and both
+NAPI instances are ready before the handler can run.  A failure now
+goes to out_napi_del, which undoes the NAPI registrations, the MDIO bus
+and the coherent descriptor memory exactly like the existing
+register_netdev() failure path.  INIT_LIST_HEAD(&priv->ts_skb_list)
+moves next to spin_lock_init() so the list is initialized with the
+lock.
+
+Fixes: 32f012b8c01c ("net: ravb: Move getting/requesting IRQs in the probe() method")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
+Tested on Linux 7.4-rc6 (292ac9b693fa) with KASAN, lockdep and
+DEBUG_SPINLOCK, using an unmodified out-of-tree build of ravb and the
+fixed build.  The test used loadable modules and did not modify the
+driver or the rest of the kernel:
 
-Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 ath12k
-sources built out of tree. The window was widened with a kretprobe
-that holds each devm_request_threaded_irq() return for one second,
-and the interrupt was injected with generic_handle_irq(): the
-unmodified module then reports a non-static lockdep key and a KASAN
-out-of-bounds read in complete(); with this patch applied, the same
-run shows neither. The changed object builds with no new warnings
-(default and W=1) and checkpatch --strict is clean. On master the
-patch applies and passes checkpatch; it was not built there.
+- Unpatched: the report above appeared in 5 of 5 boots (19, 20 and the
+  earlier runs 07-09).
+- Patched: no report in 1 of 1 boot (18), and probe completed and
+  printed the base address.
+- Module build with W=1 and with default options: no new warnings.
+  checkpatch.pl --strict is clean apart from the expected Missing
+  Signed-off-by on this unsigned draft.  The patch applies to master
+  b3b75d4f18c4, and the ordering is unchanged from 7.4-rc6 to master.
+- Normal traffic was not exercised: the test used a simulated device.
+  With CONFIG_DEBUG_SHIRQ the probe error path replays the handler after
+  free_netdev(); that is a separate pre-existing devres ordering problem,
+  and the negative control above covers only the success path.
 
- drivers/net/wireless/ath/ath12k/ahb.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+A reproducer is available privately on request.
+---
+ drivers/net/ethernet/renesas/ravb_main.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/ahb.c b/drivers/net/wireless/ath/ath12k/ahb.c
-index e5bbfca2b2ac..5c8989825dc6 100644
---- a/drivers/net/wireless/ath/ath12k/ahb.c
-+++ b/drivers/net/wireless/ath/ath12k/ahb.c
-@@ -816,6 +816,10 @@ static int ath12k_ahb_config_rproc_irq(struct ath12k_base *ab)
- 	int i, ret;
- 	char *upd_irq_name;
+diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
+index 5a07cc0180d8..ddbf6004bdc7 100644
+--- a/drivers/net/ethernet/renesas/ravb_main.c
++++ b/drivers/net/ethernet/renesas/ravb_main.c
+@@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
+ 		priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
+ 	}
  
-+	init_completion(&ab_ahb->userpd_spawned);
-+	init_completion(&ab_ahb->userpd_ready);
-+	init_completion(&ab_ahb->userpd_stopped);
+-	error = ravb_setup_irqs(priv);
+-	if (error)
+-		goto out_reset_assert;
+-
+ 	priv->clk = devm_clk_get(&pdev->dev, NULL);
+ 	if (IS_ERR(priv->clk)) {
+ 		error = PTR_ERR(priv->clk);
+@@ -3099,6 +3095,7 @@ static int ravb_probe(struct platform_device *pdev)
+ 
+ 	spin_lock_init(&priv->lock);
+ 	INIT_WORK(&priv->work, ravb_tx_timeout_work);
++	INIT_LIST_HEAD(&priv->ts_skb_list);
+ 
+ 	error = of_get_phy_mode(np, &priv->phy_interface);
+ 	if (error && error != -ENODEV)
+@@ -3139,9 +3136,6 @@ static int ravb_probe(struct platform_device *pdev)
+ 	for (q = RAVB_BE; q < info->dbat_entry_num; q++)
+ 		priv->desc_bat[q].die_dt = DT_EOS;
+ 
+-	/* Initialise HW timestamp list */
+-	INIT_LIST_HEAD(&priv->ts_skb_list);
+-
+ 	/* Debug message level */
+ 	priv->msg_enable = RAVB_DEF_MSG_ENABLE;
+ 
+@@ -3180,6 +3174,10 @@ static int ravb_probe(struct platform_device *pdev)
+ 			netif_threaded_enable(ndev);
+ 	}
+ 
++	error = ravb_setup_irqs(priv);
++	if (error)
++		goto out_napi_del;
 +
- 	for (i = 0; i < ATH12K_USERPD_MAX_IRQ; i++) {
- 		ab_ahb->userpd_irq_num[i] = platform_get_irq_byname(ab->pdev,
- 								    ath12k_userpd_irq[i]);
-@@ -851,9 +855,6 @@ static int ath12k_ahb_config_rproc_irq(struct ath12k_base *ab)
- 		return dev_err_probe(&ab->pdev->dev, PTR_ERR(ab_ahb->stop_state),
- 				     "Failed to acquire stop state\n");
- 
--	init_completion(&ab_ahb->userpd_spawned);
--	init_completion(&ab_ahb->userpd_ready);
--	init_completion(&ab_ahb->userpd_stopped);
- 	return 0;
- }
- 
+ 	/* Network device register */
+ 	error = register_netdev(ndev);
+ 	if (error)
 -- 
 2.43.0
 
