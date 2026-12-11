@@ -1,85 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004891;
-	b=NwNOurgmOGb1gWFJHk9VMK+hANlNO6QtnQUp2ie0MKoghPGx68Yw0Cs+w1OQbydzUWYJ
-	 3en+k9HYQKEP5XomRkFg2aNiGvBZQxck2JlVrMY4b7xbST4A/DTnww8LJ692m+uoEhY3A
-	 bywfuhYqJWsz2/pRV0tv72ZKQZGNlhBha1b9ao8rj1rQi2fi3HXHX7BK4u1G2tJK8vqjb
-	 QePod4+fdiuXOlmHx1HR0paA77oCKpU8j95y9OvcA25QtnhzYs5TJ0mIVJkPse9+0ZjU3
-	 fYjFQJea+51WUEwO+3jOFcAcEqwNYjtYAXlvXu64T0ldVIWM4T70IImPSLPDkoAG8/w==
+	t=1797005077;
+	b=rhPtL4jhQ8InLQH2poZEyUYxHMgEy/QUil5vl/I0nOlyzVXxA0gjPkIAQFQkfDMKCON8
+	 j+nGbPzsLq6YixkSJShhbaoA00VwBFcuH0mSFMFDpQyLdqyoFvRM95AW2OCCHTkBoomX+
+	 P/bYB5UZrFOnevlm04PlcvAOgklfjJcgjkxfYheSrK+Svn6/qVvkJfYRq9/IThAhPYve2
+	 N74ruenFdjOQgz2BigW+iMCf3mMk3AfJaSNqKaKwT6zNAPZcz66Ef6rmLsOU+N+rfdV/o
+	 8Y79Fy7+U2Cz0mRXGKdpuOZR1KieG7jMGh5ctYTGINqiT62xUnueV/aYl8la/wrVuVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004891;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=DGd8m33hwY2M5IVZIRDxQLAZipNzEO2heUOd0YT6KWM=;
-	b=3Goy5tnr0fFjkO7B/AFCbT10RnD9idCdPsqsVxAKe/2i+SQIGMmh7TP/iQCbI7NmqTEO
-	 fq/ZytxzBFpv2Ux4QmSAYKSDkJiNnVa+qXBmOwNEAgMGkcuCE2duMIP2N7oEsThzV98YM
-	 shmFCdmrSATQ6aIjzCwXj86a4Im/GgW8a/woYZN+gemixPLl78F4AUXlxL9roPa/cZEF1
-	 C+v2bc0wOOOpgdsfoqJc0h/W7b4qC1jAv/gurjhPDSSDzfqh0X7zgS05ylWX+/csNO5tU
-	 UU01qE5yLGpT+w2T7jOrpNeEOiZZdhiL9rgYg5ILst+oPqidDCvUXN/YH022BmZKAjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005077;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HnCbo4frm2YO4S98JsRjhHwg5xvlwKeh/UaURqll708=;
+	b=rOUK0preh0RGkT3uRz6ZIgo+4rb440T9Lv5DrLtwW2gORmU2bjYS3D96RAllQE6iv08U
+	 edEIT67KTS326qpkN1qJcfKG+V9ngzVKMiQuCyOK1qi22XQb6wRB0MOJKa11NvMkH5voI
+	 g6WXHQfCgcdzDiQ0OtMl2HULm+m0jR8fKvnMbpKKEEi3/GErTO0UdkEVqOfqXyKVkrZBX
+	 S3N5I9KV3a1tTh/GcBkESvDueOVWtmsW7qiKbzv+ot0PpCppSfnDUO18NgNOMMf87axvS
+	 nkMEQ/Cv7WLOix5xc//iochGnzqkXx539uyMtFeQt4jdr1hhETmadwWDZmi6M05SrEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nfLvXwEM;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lRXD/ZKS";
+	arc=none smtp.remote-ip=209.85.160.41
+Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059AB606A33A;
-	Fri, 11 Dec 2026 16:01:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 059AB606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D0D606A327
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 16:04:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1D0D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nfLvXwEM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797004891; x=1828540891;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Rh5aizm7zm6Q8LtCZk7jtI7sg/F6BRV5Ufy1kA+1j1c=;
-  b=nfLvXwEMKHA1/xNV8bZybSvaxARbf+v2gY0ge3fVXiywjDPu/laKPhfT
-   bjXY0ELYNoF77xzUfT8VpChz2TxniBiB96qjnX9vP1qZFuS25X2qyXDEA
-   gvUis086XIUuikyeLvXHT5nR0XawufybG+kWOxyhxXGbf8PdmQMSma9Qt
-   L7mNUUOpVYcOsMiyc4KOU8yT/Je51xVdZCwAzUAGUE2BWL41G5Ys3hq98
-   JLOBcWsAcjAZFvVkyzHHoMOPdUnvbJCKzAGNWHgS0cAGPaUKwQ3QBC5Lq
-   uROGcLNVio/S6Z+/jCdxmRx3skWQzmoqLyzw/YdfSFI/FjdnMegK54K+z
-   A==;
-X-CSE-ConnectionGUID: jVnloov0RH2rF3D3crIB0Q==
-X-CSE-MsgGUID: P61s5Zr1Syy7Fp6Q0BV1YQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="786102"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="786102"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:01:29 -0800
-X-CSE-ConnectionGUID: ZuMikYS/SpusqhhFPQMVuQ==
-X-CSE-MsgGUID: V/wIo6gOTSqtM8CtU+6bVA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="16015622"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:01:27 -0800
-Date: Fri, 11 Dec 2026 18:01:24 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Max Staudt <max@enpas.org>
-Cc: Lee Jones <lee@kernel.org>, Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
-	"N. van Kempen" <waltje@uwalt.nl.mugnet.org>,
-	linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lRXD/ZKS
+Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-49429181ce9so539469fac.0
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 08:04:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797005075; x=1797609875; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HnCbo4frm2YO4S98JsRjhHwg5xvlwKeh/UaURqll708=;
+        b=lRXD/ZKSBSNDqwby0AI0VopYJVsUrXaOnXl1d4ZCoJXgNG8szUUAX5fLNin/QPI4jg
+         R0N62lwr+h8Ui+aYHSd9/CPDzuMC6a/pY2/IinmRhZV0d5oQcfouMiZB7D2r84u72B8C
+         V3dYbM0tUdVtAdyXc1/uMWPt5kk/eE1v2XL630Kzc7MCOnDWn/AADYke0/cMHPfeYVUc
+         3Z2RyINyTKtBVaY7p9SuFU32LlqGW652b4Rlkx+sYG3XQwSd4NwHh0S3hETBPKyWBdwE
+         cXNvG/JcVxyyGGDc5Q72ec5y1R2zVY3fxXpYvycuQCqt5+6jr1m5n+Hh+g/H3SXL+x4t
+         Zc1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797005075; x=1797609875;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HnCbo4frm2YO4S98JsRjhHwg5xvlwKeh/UaURqll708=;
+        b=TGDyN1MXkfj6IOX5jSlpX3bw4kX/uq9N9ibiHT5VD+t6NBXOkRpmBdh6jm8LBgMfjO
+         X31SkLhyjE6wp59fbRi71KJoZbUXM/PQkcgpv8rtp2YERYLDy5deGCk3OUUzUP6JsGr2
+         cFScMaKcx+jKbo7eHtlaGzhs5MPsig+4LgnwK42JyULIC4Zav5X1Jtd0FpnC2PJ6ZJq5
+         +vN4WbrpQDVOXQamN4BUMwbnXSrVuokfdHR8+s91ymEehuWF3CV0RbjoZ0AW3IBOCD/t
+         g8l3BdX1SGf/lnPuMk4J8SRrEneXOBK3CYF3wHiuvOM5jFq98uLYXG1BPzy7Ixfbq+Go
+         x/FA==
+X-Forwarded-Encrypted: i=1; AL+hErFWL2Mws9X2u0Fknf2WPAemMbbYYs7oiQWlAEfDlVldhdp+RxKHp9WodD60nWciKr/mFwxBaIY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGYYmQCAou2Kyi7xC68vl+oT1RatG7hHDKpViH5SWqS+ykvCEbC
+	WTK7o+Ecz94T9qrbM2dXtMtZhou4yhIFgUYvnEnK9BmXuypR88toSpAw
+X-Gm-Gg: AZFdTZcCpgkJb1OEmUgJncazZRpY8K2VBzVnaZS+M1+MmpJoSE1T/247AjH47YR546n
+	QfI9yDofFxbU6VuZu0aLWYCMuVWRAO8Z2RVjFi3TQBvK0RX/GnmtkI8syuVGPKZzCFJmahlCSUz
+	TZJ41noMkb8mgaaWdHyiwnpzFWziYQ2TL/HpJ/LzqS61284uKzCV6RKwbs4Q6suwiteOqHVlD6R
+	gUMi/92XFfH0Cwu7A8dh2g+/q1+zLX2JLdJ2IYZgOrzQxYsYxBA1OlvSm2TZkQXvFe+kqQ/myoL
+	/PDnTKgCUcVZBXQOs0rLDvzp1N1ANtOuA7reELPIVZGAQ2QaPb8vG36If0+ZyqiOG9aq8Hxsfne
+	Go7gqEC77EdJ6wIcrUkRjmv1BmXkpZ57zjRC3a/H6v4Jd+Gpv5jMliUGtL9nx6y21FcWFjOqH6a
+	8VJouiC8MIiLYRUSqD7HOybGmQpWQk9PiB+ynzgwyH1Lv6oaMHnToGrVMXMe6x0eKC0tpB4Nfkl
+	Q2PP8p+/TjLxKBgdsL3xLKJN29onDhRdqcsu93LcnTdrpfAJ1yVae2/DcCzoAs/q8c5PyuDTIWX
+	3Av4DsO4yN8AUVe4gOXxIvO1Q5fwVsjQVJuCpN0IB38wwPr5l7i7gOlEloV0+CJAt0HcivIsV3m
+	HVt8WQ4+q9G+vF6BNOJ9Ql6LzI2XfV5m1GTGTJ+Rxm/xIxbByKCojqF3Tx1DZnB+Ls8i08KAaOU
+	nCaBxh
+X-Received: by 2002:a05:6871:8a6:b0:439:a524:a29d with SMTP id 586e51a60fabf-4fabe463663mr2602317fac.1.1797005075489;
+        Fri, 11 Dec 2026 08:04:35 -0800 (PST)
+Received: from localhost.localdomain ([68.38.193.185])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fad331c452sm2183446fac.0.2026.12.11.08.04.34
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 08:04:34 -0800 (PST)
+From: Chinmay Singhania <chinmay.singhania@gmail.com>
+To: Oliver Neukum <oneukum@suse.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH 02/10] can: can327: Validate DLC and skip payload copy on
- RTR frames
-Message-ID: <axweVDdlgBjBd6hA@ashevche-desk.local>
-References: <20261211134857.3855305-1-lee@kernel.org>
- <20261211134857.3855305-3-lee@kernel.org>
- <axwNBH5cO91KjnaU@ashevche-desk.local>
- <b51ec0cf-e56d-4e26-9f95-4cc558ccb2b1@enpas.org>
- <axwd4HgdEOmnbM7u@ashevche-desk.local>
+Subject: Re: [PATCH v3] USB: cdc-acm: do not delay TTY write wakeups behind RX error cooldown
+Date: Fri, 11 Dec 2026 11:04:32 -0500
+Message-Id: <20261211160432.89872-1-chinmay.singhania@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <dc60ce79-976f-49f7-8e96-288df8296b27@suse.com>
+References: <20261210164524.16269-1-chinmay.singhania@gmail.com> <dc60ce79-976f-49f7-8e96-288df8296b27@suse.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,70 +101,34 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axwd4HgdEOmnbM7u@ashevche-desk.local>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 05:59:32PM +0200, Andy Shevchenko wrote:
-> On Sat, Dec 12, 2026 at 12:32:34AM +0900, Max Staudt wrote:
-> > On 12/11/26 11:47 PM, Andy Shevchenko wrote:
-> > > On Fri, Dec 11, 2026 at 01:47:45PM +0000, Lee Jones wrote:
+Hi Oliver,
 
-...
+Thanks for the review.  Holding the PM reference was for correctness
+rather than efficiency (from a Sashiko report on v2 [1] you were not
+Cc'd on):
 
-> > > > -	for (i = 0; i < frame->len; i++) {
-> > > > -		frame->data[i] =
-> > > > -			(hex_to_bin(elm->rxbuf[datastart + 3 * i]) << 4) |
-> > > > -			(hex_to_bin(elm->rxbuf[datastart + 3 * i + 1]));
-> > > > +	if (!(frame->can_id & CAN_RTR_FLAG)) {
-> > > > +		for (i = 0; i < frame->len; i++) {
-> > > > +			frame->data[i] =
-> > > > +				(hex_to_bin(elm->rxbuf[datastart + 3 * i]) << 4) |
-> > > > +				(hex_to_bin(elm->rxbuf[datastart + 3 * i + 1]));
-> > > > +		}
-> > > >   	}
-> > > 
-> > > We have hex2bin() for this
-> > > 
-> > > 			... hex2bin(&frame->data[i], &elm->rxbuf[datastart + 3 * i], 1);
-> > > 
-> > > which also checks for the input correctness.
-> > 
-> > Okay, okay, you should go fill a lottery ticket, because after all these
-> > years, you've made me concede to hex2bin. You're far from the first to raise
-> > this, but maybe you can be the last :)
-> > 
-> > 
-> > For the record, here's my previous explanation why I refused to use
-> > hex2bin(), for readability:
-> > 
-> >   https://lore.kernel.org/linux-can/20220317211822.7d74b49c.max@enpas.org/
-> > 
-> > I still think that calling hex2bin( , , 1) for every single byte of payload
-> > is unnecessary overhead, and it breaks with the code pattern of showing
-> > exactly how many ASCII bytes it looks at, because the "1" actually means
-> > that hex2bin parses 2 bytes. But if there was a clear comment saying that
-> > this parses *two* ASCII bytes, then I think that's okay.
-> 
-> Thanks for sharing that link. Indeed, I noticed the delimiter issue with
-> hex2bin(). I can dare to suggest to have some kind of hex2bin() with delimiter.
-> In that case we also can reduce mac_pton() and similar cases. In radical cases
-> we even can require the delimiter to be validated.
+1. With autosuspend_delay_ms == 0, returning -EBUSY alone wedges runtime
+   PM: rpm_suspend() sees pm_runtime_autosuspend_expiration() == 0 and
+   cancels retries, and without a held reference nothing re-idles the
+   device once the wakeup worker runs.  Holding the reference also keeps
+   acm->control RPM_ACTIVE across S3 (otherwise acm_write_done() puts
+   no_callbacks acm->control straight into RPM_SUSPENDED, allowing
+   direct_complete to leave runtime PM disabled and fail woken
+   line-discipline writes with -EACCES -- which also affects leaving
+   wakeup_work uncancelled across suspend).
 
-FWIW, also have a look at
-https://lore.kernel.org/linux-usb/20261201024415.3340593-1-liuc63@xiaopeng.com/
+2. Checking test_bit(EVENT_TTY_WAKEUP, &acm->flags) in acm_suspend()
+   mirrors acm->transmitting for the window between autosuspend_check()
+   and acm_suspend().  Because RPM_REQ_RESUME is already queued on
+   acm->control in that race, removing that check from acm_suspend() and
+   relying solely on the PM reference works too.
 
-> > Lee: Feel free to include this change in a v2 of your patch, and I'll review
-> > it. Please don't forget to add a comment that states clearly that hex2bin( ,
-> > , 1) will consume two ASCII bytes received from the ELM327.
-> > 
-> > If you do this, then please don't touch any other uses of hex_to_bin(), only
-> > the payload parsing that Andy highlighted.
+Would you prefer a v4 that drops the EVENT_TTY_WAKEUP check from
+acm_suspend(), or keeping v3 as-is?
 
--- 
-With Best Regards,
-Andy Shevchenko
+[1] https://lore.kernel.org/r/20261210154209.78149-1-chinmay.singhania@gmail.com
 
-
+Regards,
+Chinmay
