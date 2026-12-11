@@ -1,97 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005077;
-	b=rhPtL4jhQ8InLQH2poZEyUYxHMgEy/QUil5vl/I0nOlyzVXxA0gjPkIAQFQkfDMKCON8
-	 j+nGbPzsLq6YixkSJShhbaoA00VwBFcuH0mSFMFDpQyLdqyoFvRM95AW2OCCHTkBoomX+
-	 P/bYB5UZrFOnevlm04PlcvAOgklfjJcgjkxfYheSrK+Svn6/qVvkJfYRq9/IThAhPYve2
-	 N74ruenFdjOQgz2BigW+iMCf3mMk3AfJaSNqKaKwT6zNAPZcz66Ef6rmLsOU+N+rfdV/o
-	 8Y79Fy7+U2Cz0mRXGKdpuOZR1KieG7jMGh5ctYTGINqiT62xUnueV/aYl8la/wrVuVA==
+	t=1797005589;
+	b=cWPI7iEprA1ZN25oavaRdSD9fy+KYl0Rxw3YBKmuVkPmazTYC00YMv3qgYSBw+mPdlw/
+	 76fjPpnURfQDLGpd3UWcNQFGtLKSI4PeZFivf+Elv4YeGYR3Iqt3qDrE0iIfohZGseQL3
+	 HU3t+oF7AlCPu8ofkeg15I6Ri4p+xN0GZqzZZip46vjio5y24Ocz2vxrlDkOlwhIpGfJc
+	 MJiGGB/q/gSi5VoNFpMsInWQVvFgprSe51j8h5dsjqQHI68yLuxEXzNUY1f2kDCK/eJNV
+	 p3OaLHtACQJvGCVSqXiLZB0LAITG0TygVv8JWffjimxyFW3kApnYg55qqA/0/+h9BTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005077;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HnCbo4frm2YO4S98JsRjhHwg5xvlwKeh/UaURqll708=;
-	b=rOUK0preh0RGkT3uRz6ZIgo+4rb440T9Lv5DrLtwW2gORmU2bjYS3D96RAllQE6iv08U
-	 edEIT67KTS326qpkN1qJcfKG+V9ngzVKMiQuCyOK1qi22XQb6wRB0MOJKa11NvMkH5voI
-	 g6WXHQfCgcdzDiQ0OtMl2HULm+m0jR8fKvnMbpKKEEi3/GErTO0UdkEVqOfqXyKVkrZBX
-	 S3N5I9KV3a1tTh/GcBkESvDueOVWtmsW7qiKbzv+ot0PpCppSfnDUO18NgNOMMf87axvS
-	 nkMEQ/Cv7WLOix5xc//iochGnzqkXx539uyMtFeQt4jdr1hhETmadwWDZmi6M05SrEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005589;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PvxaZzNMS4TK3eb8BeVXDtlzHjPzvm0lAj7rek0t64U=;
+	b=DVL2rir4T2qYGCMLCkOe9fCsRTFFhyQKh1V0xb/Qf7LZrOXog1F7EwRPrwoixuf8FvTC
+	 vtp9HOxNHJtgvICF2Yk+VA55bSp8qPy8BxKIDcL8MV4dZs2zz6YfxWzbZdwRDXCUHYQCL
+	 aFRvDmBQ7bnogtzZfJQIzhc57vQKs5Bb9EZZ3jayEc9AyK8WBxETdMmnIeMoM3Vf9zJcQ
+	 jf7m6gtoYIxn0+WI3+D8Cv/H4JI4AWFTAJJ8eik7dbu9f+lDmnR3NUgrgjmmETRS75e5C
+	 /JvnYC54ta801L0E3olGDWiuvznNRIDB29pPftOhGiDvuGkie9qaHHRZJFiX4f3cJ7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lRXD/ZKS";
-	arc=none smtp.remote-ip=209.85.160.41
-Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="J/e/+q4C";
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D0D606A327
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 16:04:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1D0D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 404B2606A329;
+	Fri, 11 Dec 2026 16:13:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 404B2606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lRXD/ZKS
-Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-49429181ce9so539469fac.0
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 08:04:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797005075; x=1797609875; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HnCbo4frm2YO4S98JsRjhHwg5xvlwKeh/UaURqll708=;
-        b=lRXD/ZKSBSNDqwby0AI0VopYJVsUrXaOnXl1d4ZCoJXgNG8szUUAX5fLNin/QPI4jg
-         R0N62lwr+h8Ui+aYHSd9/CPDzuMC6a/pY2/IinmRhZV0d5oQcfouMiZB7D2r84u72B8C
-         V3dYbM0tUdVtAdyXc1/uMWPt5kk/eE1v2XL630Kzc7MCOnDWn/AADYke0/cMHPfeYVUc
-         3Z2RyINyTKtBVaY7p9SuFU32LlqGW652b4Rlkx+sYG3XQwSd4NwHh0S3hETBPKyWBdwE
-         cXNvG/JcVxyyGGDc5Q72ec5y1R2zVY3fxXpYvycuQCqt5+6jr1m5n+Hh+g/H3SXL+x4t
-         Zc1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005075; x=1797609875;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HnCbo4frm2YO4S98JsRjhHwg5xvlwKeh/UaURqll708=;
-        b=TGDyN1MXkfj6IOX5jSlpX3bw4kX/uq9N9ibiHT5VD+t6NBXOkRpmBdh6jm8LBgMfjO
-         X31SkLhyjE6wp59fbRi71KJoZbUXM/PQkcgpv8rtp2YERYLDy5deGCk3OUUzUP6JsGr2
-         cFScMaKcx+jKbo7eHtlaGzhs5MPsig+4LgnwK42JyULIC4Zav5X1Jtd0FpnC2PJ6ZJq5
-         +vN4WbrpQDVOXQamN4BUMwbnXSrVuokfdHR8+s91ymEehuWF3CV0RbjoZ0AW3IBOCD/t
-         g8l3BdX1SGf/lnPuMk4J8SRrEneXOBK3CYF3wHiuvOM5jFq98uLYXG1BPzy7Ixfbq+Go
-         x/FA==
-X-Forwarded-Encrypted: i=1; AL+hErFWL2Mws9X2u0Fknf2WPAemMbbYYs7oiQWlAEfDlVldhdp+RxKHp9WodD60nWciKr/mFwxBaIY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGYYmQCAou2Kyi7xC68vl+oT1RatG7hHDKpViH5SWqS+ykvCEbC
-	WTK7o+Ecz94T9qrbM2dXtMtZhou4yhIFgUYvnEnK9BmXuypR88toSpAw
-X-Gm-Gg: AZFdTZcCpgkJb1OEmUgJncazZRpY8K2VBzVnaZS+M1+MmpJoSE1T/247AjH47YR546n
-	QfI9yDofFxbU6VuZu0aLWYCMuVWRAO8Z2RVjFi3TQBvK0RX/GnmtkI8syuVGPKZzCFJmahlCSUz
-	TZJ41noMkb8mgaaWdHyiwnpzFWziYQ2TL/HpJ/LzqS61284uKzCV6RKwbs4Q6suwiteOqHVlD6R
-	gUMi/92XFfH0Cwu7A8dh2g+/q1+zLX2JLdJ2IYZgOrzQxYsYxBA1OlvSm2TZkQXvFe+kqQ/myoL
-	/PDnTKgCUcVZBXQOs0rLDvzp1N1ANtOuA7reELPIVZGAQ2QaPb8vG36If0+ZyqiOG9aq8Hxsfne
-	Go7gqEC77EdJ6wIcrUkRjmv1BmXkpZ57zjRC3a/H6v4Jd+Gpv5jMliUGtL9nx6y21FcWFjOqH6a
-	8VJouiC8MIiLYRUSqD7HOybGmQpWQk9PiB+ynzgwyH1Lv6oaMHnToGrVMXMe6x0eKC0tpB4Nfkl
-	Q2PP8p+/TjLxKBgdsL3xLKJN29onDhRdqcsu93LcnTdrpfAJ1yVae2/DcCzoAs/q8c5PyuDTIWX
-	3Av4DsO4yN8AUVe4gOXxIvO1Q5fwVsjQVJuCpN0IB38wwPr5l7i7gOlEloV0+CJAt0HcivIsV3m
-	HVt8WQ4+q9G+vF6BNOJ9Ql6LzI2XfV5m1GTGTJ+Rxm/xIxbByKCojqF3Tx1DZnB+Ls8i08KAaOU
-	nCaBxh
-X-Received: by 2002:a05:6871:8a6:b0:439:a524:a29d with SMTP id 586e51a60fabf-4fabe463663mr2602317fac.1.1797005075489;
-        Fri, 11 Dec 2026 08:04:35 -0800 (PST)
-Received: from localhost.localdomain ([68.38.193.185])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fad331c452sm2183446fac.0.2026.12.11.08.04.34
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 08:04:34 -0800 (PST)
-From: Chinmay Singhania <chinmay.singhania@gmail.com>
-To: Oliver Neukum <oneukum@suse.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J/e/+q4C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797005589; x=1828541589;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=291+fbwb2IzTqFgpQFkx2Pe0qKzjW1eh/IRcWATj1Qg=;
+  b=J/e/+q4CUtuhYRLudiG3ugWs6ijx0Un9BjDaVjPjxjTdtrN0C4XZcYHS
+   F/wReD7XpkYClHw0P8KuzFTGx1nkwFZIiapdlb/8S+ide2CT7LzFu7Gjy
+   vQYSI/aeqZUb23oyskIrJTdTyfMmScRBdXHlFSePZUjxLXfwefNJ3oUnc
+   H9NX3SN+mDJF7nmOdRQ7TeDqXlNA/DVKjRIl64fFYivsOWD0JQEZSSOxB
+   wQf0QCQ+IBI5mmugMuV6tud32VmqaD5GT6mNbU+fhv+W+xEfXhDf8EaEG
+   DOoXJVf5xqYDHrakAqxulwSB9bJsJYHncO7bjmuAfEOhpKXSGrB+duWxP
+   w==;
+X-CSE-ConnectionGUID: Ii/arUQwRmKBv8TelnS5yA==
+X-CSE-MsgGUID: VXB/xaqmQpKzrz5zx2EOyA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="787197"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="787197"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:13:09 -0800
+X-CSE-ConnectionGUID: PLzseLjzRCejUXqXJgL9gA==
+X-CSE-MsgGUID: ySP21tY+QJSI8rgAQwXPKg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="15699572"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO mnyman-desk.home) ([10.245.244.213])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:13:07 -0800
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
+To: <gregkh@linuxfoundation.org>
+Cc: <linux-usb@vger.kernel.org>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Matthew Boyle <mcboyle1865@gmail.com>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v3] USB: cdc-acm: do not delay TTY write wakeups behind RX error cooldown
-Date: Fri, 11 Dec 2026 11:04:32 -0500
-Message-Id: <20261211160432.89872-1-chinmay.singhania@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <dc60ce79-976f-49f7-8e96-288df8296b27@suse.com>
-References: <20261210164524.16269-1-chinmay.singhania@gmail.com> <dc60ce79-976f-49f7-8e96-288df8296b27@suse.com>
+Subject: [PATCH 05/12] xhci: dbc: advance transfer ring dequeue pointer
+Date: Fri, 11 Dec 2026 18:08:47 +0200
+Message-ID: <20261211160854.1094953-6-mathias.nyman@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211160854.1094953-1-mathias.nyman@linux.intel.com>
+References: <20261211160854.1094953-1-mathias.nyman@linux.intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,32 +84,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Oliver,
+Commit 7ee645963075 ("usb: xhci: remove legacy 'num_trbs_free'
+tracking") removed ring->num_trbs_free and switched
+xhci_dbc_queue_bulk_tx() to xhci_num_trbs_free(ring), which computes
+free space from ring->enqueue and ring->dequeue.
 
-Thanks for the review.  Holding the PM reference was for correctness
-rather than efficiency (from a Sashiko report on v2 [1] you were not
-Cc'd on):
+However, DbC transfer rings never updated ring->dequeue on transfer
+completion; previously only ring->num_trbs_free was incremented in
+dbc_handle_xfer_event(). As a result, ring->dequeue remains stuck at
+the start of the single-segment ring while ring->enqueue advances.
+After exactly 254 TRBs (254 * 1024 B = 260,096 B on a 256-TRB segment
+with one link TRB and the xhci_num_trbs_free(ring) <= num_trbs guard),
+xhci_num_trbs_free() drops to 1 and every subsequent bulk transfer
+fails permanently with -EBUSY ("failed to queue trbs").
 
-1. With autosuspend_delay_ms == 0, returning -EBUSY alone wedges runtime
-   PM: rpm_suspend() sees pm_runtime_autosuspend_expiration() == 0 and
-   cancels retries, and without a held reference nothing re-idles the
-   device once the wakeup worker runs.  Holding the reference also keeps
-   acm->control RPM_ACTIVE across S3 (otherwise acm_write_done() puts
-   no_callbacks acm->control straight into RPM_SUSPENDED, allowing
-   direct_complete to leave runtime PM disabled and fail woken
-   line-discipline writes with -EACCES -- which also affects leaving
-   wakeup_work uncancelled across suspend).
+Set the ring dequeue pointer on every transfer event where the event
+trb pointer matches a transfer request.
 
-2. Checking test_bit(EVENT_TTY_WAKEUP, &acm->flags) in acm_suspend()
-   mirrors acm->transmitting for the window between autosuspend_check()
-   and acm_suspend().  Because RPM_REQ_RESUME is already queued on
-   acm->control in that race, removing that check from acm_suspend() and
-   relying solely on the PM reference works too.
+Issue was originally reported and solved by Matthew Boyle by incrementing
+the dequeue pointer on transfer events, just like xhci core does.
+This patch is based on his work, but chose to set the dequeue directly
+based on the trb pointer in the transfer event.
 
-Would you prefer a v4 that drops the EVENT_TTY_WAKEUP check from
-acm_suspend(), or keeping v3 as-is?
+Reported-by: Matthew Boyle <mcboyle1865@gmail.com>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222348
+Fixes: 7ee645963075 ("usb: xhci: remove legacy 'num_trbs_free' tracking")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+---
+ drivers/usb/host/xhci-dbgcap.c | 1 +
+ drivers/usb/host/xhci-ring.c   | 6 +++---
+ drivers/usb/host/xhci.h        | 2 ++
+ 3 files changed, 6 insertions(+), 3 deletions(-)
 
-[1] https://lore.kernel.org/r/20261210154209.78149-1-chinmay.singhania@gmail.com
+diff --git a/drivers/usb/host/xhci-dbgcap.c b/drivers/usb/host/xhci-dbgcap.c
+index 48ee6a4f9e1c..60ab1cb9a182 100644
+--- a/drivers/usb/host/xhci-dbgcap.c
++++ b/drivers/usb/host/xhci-dbgcap.c
+@@ -835,6 +835,7 @@ static void dbc_handle_xfer_event(struct xhci_dbc *dbc, union xhci_trb *event)
+ 	/* Match the pending request: */
+ 	list_for_each_entry(r, &dep->list_pending, list_pending) {
+ 		if (r->trb_dma == event->trans_event.buffer) {
++			ring->dequeue = xhci_dma_to_trb(ring->deq_seg, r->trb_dma, &ring->deq_seg);
+ 			req = r;
+ 			break;
+ 		}
+diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
+index 7ccd89a4b995..dfc89a480ec0 100644
+--- a/drivers/usb/host/xhci-ring.c
++++ b/drivers/usb/host/xhci-ring.c
+@@ -85,9 +85,9 @@ dma_addr_t xhci_trb_virt_to_dma(struct xhci_segment *seg,
+ 	return seg->dma + (segment_offset * sizeof(*trb));
+ }
+ 
+-static union xhci_trb *xhci_dma_to_trb(struct xhci_segment *start_seg,
+-				       dma_addr_t dma,
+-				       struct xhci_segment **match_seg)
++union xhci_trb *xhci_dma_to_trb(struct xhci_segment *start_seg,
++				dma_addr_t dma,
++				struct xhci_segment **match_seg)
+ {
+ 	struct xhci_segment *seg;
+ 
+diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
+index 89a5daff9401..8e35742f3754 100644
+--- a/drivers/usb/host/xhci.h
++++ b/drivers/usb/host/xhci.h
+@@ -1966,6 +1966,8 @@ void xhci_cleanup_command_queue(struct xhci_hcd *xhci);
+ void inc_deq(struct xhci_hcd *xhci, struct xhci_ring *ring);
+ unsigned int count_trbs(u64 addr, u64 len);
+ unsigned int xhci_num_trbs_free(struct xhci_ring *ring);
++union xhci_trb *xhci_dma_to_trb(struct xhci_segment *start_seg, dma_addr_t dma,
++				struct xhci_segment **match_seg);
+ void xhci_process_cancelled_tds(struct xhci_hcd *xhci, struct xhci_virt_ep *ep);
+ void xhci_update_erst_dequeue(struct xhci_hcd *xhci,
+ 			      struct xhci_interrupter *ir,
+-- 
+2.43.0
 
-Regards,
-Chinmay
