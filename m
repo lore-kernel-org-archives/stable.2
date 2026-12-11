@@ -1,49 +1,178 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998978;
-	b=r50EATqrP37NqFiUXcus2ZYUSCTh6jP9HWDDBPQ58niPvYU5d8y0iqbRYB6hlYEzWRDS
-	 lbKZ1rzIV7Fe9H+DfAKft4xwHYaSEDJOt6V+r49d0sTITnKt/rhizpbMdTNZ69Gj7UBb3
-	 XyUn6uZ2MIpr0vKbeF9mds899pq5bZzKZFa/aTczoXATdNw2VhBCPSvqW0Y5Ny3slMTxo
-	 kTJtrL5bhsDLJNbjIzDpXJ9N06bdP8CYlQk/JN6/bNbck/jkQ/oNghdlX1lrAtk5wOFqt
-	 aw2txKOcsReTwUQqsdTaSN77aqe7mHWj06MvtRVFd1qPphfTZX2C5txOS7BvCU7cGoA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998978;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=5grWYGGB565T2JctvGOY0dx7h3OXv3hMDSdXF5AmBFg=;
-	b=ENd2Xq7UoGTD63idtt9FYHtOy8U5h4Ecw8mZH9Pqjg5PNLczM80sePHbxhhzc9Vrh027
-	 EJSBtjrXDtlpUFewyUQC2fTQbe2vRkIqcDYtnqbJ88w4dacQ9oLNbBGzSIdFggYfRWbRF
-	 6Ho5z9QmTxh/zFzDGxeWe8o7v4qvXYq3D/RtxGEdT2oEPZTpJ/7E1zOCNaxCAMrWnmalu
-	 ez7UUdBrZP1fPoEzCzYAxE0XhYtQCRnPwDQHSEHeJR71yuxoRqrraZwZDU9OGEWEByTXP
-	 XjToDrPD22cSiH17Y4HsoduLCrol0ccP6WPb1cNM6gfWeL9gGbYVLWrSh5jyeNGuKIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkM7abIX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796999018;
+	b=qCeA3Qi42ZmJiOHwTdjiQvZbAMSvb+qkc+443Db3OCXowNtVN/2oHN2KUzvtK1jrTj6d
+	 KRqgVcYexyaPs9vAlPACarY3MOGHLN8xneztyas0EzqEkkVYRjoIlXYKvlGEPHqt+j+FV
+	 +6Uf/I2nHXWSYTqsI0vzHHxqMl6R8ThpdTTedBHu5bkEXpJk0Kxu3Zb2vMVIKeOXVUkM9
+	 qu7j48TX+4MGVfyPmBgOgjjtX5FiwyLj/AuDl4m98JPSfEZP44QR8uY7RsUwj1YuXbC7v
+	 wI/8XRx2B7ILlz2VV/0kScfOrNArQJlbEJ3N1coDtu+VmT2qnQH2Uf2E1wBgtXh95IQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999018;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=VfVcnpK8RYANBN82GwLCmi2vY4PdZpY7lK+Hgc28UJM=;
+	b=p10D/8E6bfhc41BatuXh2FZEHy3BWfs3CTLAoOjjCHGleZ40oGwInpu8FHfhFk45LjKS
+	 Ayju+pWwTy2PuAxDdVuzFaSh95fkAPek9iJ0Gu26wUjQuAKERDv6LWrw0sYx3Pb7EXE6B
+	 ifMVsUJJ1qIy/yzPLUl75sNvEj7WSY0mm7ij2jDBk2FoYixsQ1PXceYMyISayJWCuhPpA
+	 mawUW7gmxJgx1wqUIr65af04n71ydx1BJd9kCFt4zNRae+eg96rUUQ9gfnbZDav0Lkxix
+	 1PnGYU3gcyxHS/V3pFUBnlW55xY7VZTzpMBnTtXm0G21qreZsS2zp/tIM7LGgR3cJ3g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mrKL2cDI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA0F5606A329;
-	Fri, 11 Dec 2026 14:22:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCAB606A31D;
+	Fri, 11 Dec 2026 14:23:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABCAB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkM7abIX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB1B81F00A1C;
-	Fri, 11 Dec 2026 14:22:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998978;
-	bh=5grWYGGB565T2JctvGOY0dx7h3OXv3hMDSdXF5AmBFg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=kkM7abIXxh9LRlSIcB3PD6Wn7wys0mcMTWepyDFDI6VGXg0G0n7ne5j1O5P4QBnYO
-	 ZQU8kQPwBFr62DgsmNuttRl0cnyyPuqmFqoWR9reyXa1FFXuB67oJS5ZKaaNBpjoSP
-	 wdzbAIfDFOk51F0OHoC1fRP2a23I2DcqM1CuHJQ3SaPLqsCO9ykbUtsudeJF501itt
-	 JZM0vYnYPHRTXbdBdTGu7sip1oMqclbCEbqgJb8AjnxvnJK0jR6hw8WmMlpkwelH8F
-	 EwtI8keYPUQNgQOWX0mV/f3J1E19/fZEUcHZgqn4VCNmKsh4l4oeIK4Id0WKa7iGLP
-	 IdMgoeXocpneg==
-From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 11 Dec 2026 15:22:19 +0100
-Subject: [PATCH 3/5] namespace: treat an invalidated name like a removed
- one
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mrKL2cDI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796999018; x=1828535018;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=rJK045IsYm/QisWfdCz/u66UAmqRN0G2odsX1jku/Jg=;
+  b=mrKL2cDIQYkFTyts4NjdSL6a58dvc7i+S18Wt3IiBUyfgSdgzFeNBGEg
+   /+Ll2n2NnOBHS3Z1CCVkWRGDfaowKmxvjf43mRH68KvRfbuOYjy3+cNqU
+   M0ZHj9SxmAOQlmr4hYHmY72exnXtnkGwpT9j1hvUUFGkjWqzn/Nmr3CC6
+   Lxf1/4A/9reVy+NN2ddlGgoG5dkqZ7jnS6FI26AWq1QMSzDC7QQ2c6baJ
+   aVXtlFgggBdDzfkW2B2shA8pfhkFY+l/lw1bAbV5K2jQ09N8LIhjjxzwE
+   SmvbBVt+zMfEVOmHzfprUbvR0/lyZbN+AJgqPBbquGdcc5zq4H6KOFVrU
+   A==;
+X-CSE-ConnectionGUID: mqQGen8LT76kABdhNX788A==
+X-CSE-MsgGUID: 58z2zuIxQ8y7t53B5BUOSA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="105023"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="105023"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:23:34 -0800
+X-CSE-ConnectionGUID: KvJ8r50sQga3vhQfoDUu5A==
+X-CSE-MsgGUID: 3NutN71WQviHC3I7Q0zXww==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="15881478"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:23:34 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 06:23:33 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 06:23:33 -0800
+Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.64) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 06:23:33 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UO2+2BkcZQyqL7gogNdg59ObMo4wvkOK9LGgcLqy6Atwa4BtyqoUlJlL5mWyEEavF2XubKQh2LTSPQdNim3EuXy/d04k5w95eY6/+C4lhaxoVIjqU1rZiQxk24qJpgncFxMfg60Anhs/v7epXjqgwnisowbdfQnVFlyqX8lkn+R52hYIqkqDvhTV0lIso/rJVmOp65C73ynfDn/w5Iv+1CYaogACwW4yW3X6rdFk5O7oIQ4RApsJeApOndPHwJzaZ1UQkW2InduuYvgwVgzKTf2ibLi1yWbzIdm1CBj8nTCTyfnmL9zXUViAHLga+JnAE5FfsuFWEaKfqxN766wjBw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VfVcnpK8RYANBN82GwLCmi2vY4PdZpY7lK+Hgc28UJM=;
+ b=rPDXyPskrkgZY4M9O8YXs1SB3jK5y72CZrU3rEyeHBrWOXHJkaVqi9UYvi02JGbBinHU2RXKjLfoxSNF8QSOyOcNPuXgCSlP6/Tes0l5OeZwAcsG1knJ/npfORs2qwPTEotUEBJkwDNGQU4GMfTa3NSsCJREX/bP02WCGmyoc3P9peJtw9srB5Az2tth84w6adefQFhVTgTiJyQL0QOuKwqe/27Ko3MThRK8mCHmxXfJGkHP2EdIajcyktUGJHAOW6SM4unOBX2wltypN5ulVLymPwP3Zp0xsMvroOcnuCCm3bQeH5ZlF0nwl1WVPY0Zpo/h61twA738bUXb53wU6A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from SA3PR11MB969295.namprd11.prod.outlook.com
+ (2603:10b6:806:532::19) by DS0PR11MB8229.namprd11.prod.outlook.com
+ (2603:10b6:8:15e::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 14:23:26 +0000
+Received: from SA3PR11MB969295.namprd11.prod.outlook.com
+ ([fe80::53b5:53b9:22ba:c194]) by SA3PR11MB969295.namprd11.prod.outlook.com
+ ([fe80::53b5:53b9:22ba:c194%5]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 14:23:26 +0000
+From: "Olech, Milena" <milena.olech@intel.com>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>
+CC: "andrew@lunn.ch" <andrew@lunn.ch>, "hkallweit1@gmail.com"
+	<hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>,
+	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
+	<edumazet@kernel.org>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "richardcochran@gmail.com"
+	<richardcochran@gmail.com>, "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: RE: [PATCH net] net: phy: micrel: init PTP state before registering
+ the PHC
+Thread-Topic: [PATCH net] net: phy: micrel: init PTP state before registering
+ the PHC
+Thread-Index: AQHdiKdDso9fKTtqZ0imiYpfG+RaDLdX5J4g
+Date: Fri, 11 Dec 2026 14:23:26 +0000
+Message-ID: <SA3PR11MB9692954A2004BD00A69B1CE29C8E532@SA3PR11MB969295.namprd11.prod.outlook.com>
+References: <20261210125019.979393-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261210125019.979393-1-yuanfuxie@stu.pku.edu.cn>
+Accept-Language: en-US, pl-PL
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SA3PR11MB969295:EE_|DS0PR11MB8229:EE_
+x-ms-office365-filtering-correlation-id: f799055a-962e-4afb-1143-08df579251f3
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|7416014|376014|23010399003|1800799024|366016|11063799006|6133799003|261009223027099003|38070700021|22082099003|18002099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261022105027099003|261021123027099003|261021121427099003|261028144727099003|10067099003|261022075727099003;
+x-microsoft-antispam-message-info: 7OPEdVlQc0oNO7Hp6hDTULXJeohOHUmMRoaMGpG4QpLPUedTOfgZG0LRwROGmZ7Y8MGahUQ0palLq6YOlK7wsWiDb3oDEUaPVi3i7ULZtGe8s1Jp6vJmocFmiMvy9K264rcDikutFulZnYyqgvMFz2D1gicXQfSpw6a1Q76rDAYwbMs099zucNLVPcWL52a13WFQ6qQEOYv6/VjTogVhFIeoClVielHdGdca0CYC2w40DzkYjKqfopmMrDN1ufnyFEGQcUWFs7HMB4lLlLIy7pyxDKjaduk3r4aArK8QExR9xw3l3Zb5WhjxKBaUEPA8hjT28Tuh04g0PiQj7BB3bLDuQZeJMgXZHozr/fXwQM0Weo5YiaErJcHLjtSX5f90oDfDPRuB6rZxa9ztgYTxEbxjmCGTixSBHXmJ+1jnoggPW+MzdpRMPHRfk0CkyeqRzKffE05d418tBc2zl9VOEmDxl8yGeT2QJQg5hQRCWUDRcMpcLyc2A7PMaddfW/LnxCM/9tq65K/ncN9+CRHCqoexq1+3hgk7c9XBjI9zJ8crb8LcvbmnSBSpeIzHN/x9sB7Um6qo11WaGxV7LweHSA7WHOZ8mc3lkbEodnqiy44rgheczHxbOtcRxmqduWRdfCs3RAttDFRz4T4GJoxnASfo2Q+glnf/BdeC3kco2HgNw2wHljeRcsH7WhNo7jeJRY3dkD5iIHkBID7MJOrna6W/40H4Eos+qr/3z0uikW0=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR11MB969295.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(1800799024)(366016)(11063799006)(6133799003)(261009223027099003)(38070700021)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021121427099003)(261028144727099003)(10067099003)(261022075727099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?LpDlYIF4JK79dvZTGWXeDkhllKGYDkqsJavzWv7OESCGORPtyhOh0QuXiWUI?=
+ =?us-ascii?Q?gZZb1Gg5O9tTCnFPRthEHe4iNf7l9By6xWKTxfcumDqrsUwkVn6aAaM5Ng0z?=
+ =?us-ascii?Q?6m5X98ZSUUbCivODEs0j/I0uOqL+izBTT0AoNzCb+mQaiILWRX9s0hUC5R86?=
+ =?us-ascii?Q?mmF67frI8XOnt5O/KGdAwl9UHQGtMhVO5mtyqhFvMiYYtdc2qGhEvsqFmYhC?=
+ =?us-ascii?Q?F6RsbwVnFIlSMRORX4+sqoHdSzOVO1OThiNIWREJaiHVCWPpRtR62w6rBpik?=
+ =?us-ascii?Q?HGMWo4dk2FiPf6d5Qj4ktL6J9QYO4FBhwyO0e+Yn7R5+6c8fhrOgW8o7J/Kb?=
+ =?us-ascii?Q?E8QWq9i/rLKEoR/01gfn8BqwhePbwVQLyjqvV3aVp5eiPAJHdun1ZefEitaK?=
+ =?us-ascii?Q?kOZLh87YBuvWDjIiplqjeMrY6kjtMY3QMM62Yy2Lc1n//4lCIZPFZHRDa+JV?=
+ =?us-ascii?Q?Et20QLQrTZMbKLMqAjgIstY3EkgbLdgV6PZOVQ/NX8Lec44ES2VPPnecupIS?=
+ =?us-ascii?Q?Mmj7dHAamGqz5jRdvTU+vcO3Cu4+iqwNBme+mZxye0C+V8U3D7+syY4Jre4q?=
+ =?us-ascii?Q?fVJLJqFzylyGSZTxSkfUzzpETCTygFl9nbvK7bZGDAQ/7xQ25r82oWqltn63?=
+ =?us-ascii?Q?tBbVuGcOTjUD1kY9487/LB5LAloHoj+pH5Bzwb9gMAsNxQimAaU8L0O3PKet?=
+ =?us-ascii?Q?wSKbK2tiZQFGf7xfMxmQ0IV3M3VhCjprtQsTpkJtr7FS7eH1AqfOcoWKslsG?=
+ =?us-ascii?Q?7Jsxe3S5DX33ucdRBV6HzM8bKjVWfmK1BJuDOailIRa1RNKqt81YrvswOzCX?=
+ =?us-ascii?Q?VNjztb1flkIwPUKber3n2hXZ/O2fPb/rQF2SG5Ltrw9tdHSfhEWI5Auk19En?=
+ =?us-ascii?Q?V57l8dtg36yNMcuxGTL4uxCQwX8dubFPQVC6rbp+ztRG+DVcD2h7O7/drSdJ?=
+ =?us-ascii?Q?/FD7S3QV06H7abvuWVb656kuKpez27BKtKI4lTKYtihKCs8yE2EWSMHrIkK9?=
+ =?us-ascii?Q?G2Ym8BMf0lyRC1aG/AgnEtxCkvXVhNJOMnxp9O/1hT1g9bQr3n8Ttt6WHcCJ?=
+ =?us-ascii?Q?zQ9q3PNOczsQBl4IXgirQ6YJkICZWZt8aN8FzgTz1gm/9dibzH19NnIlPmLT?=
+ =?us-ascii?Q?uO+WrdlRGtDOpa7fd3t0hat95iVAUyQjFkT4C1j4XuEKRDBdWz6UR5H6QDDy?=
+ =?us-ascii?Q?PwKef6kYlq/X7kRaoA8Ko3gnSzzcyv0Fwp46HM9e69rjJyPTfhJ9RH6mG4BE?=
+ =?us-ascii?Q?K34EJ3mIwujYN02ZJCOLtULzSKlL+l7orwkekp65rPU9uxeSMJD8LGT/agHL?=
+ =?us-ascii?Q?bkku/Rf6rspM9lvO7xUfq2TvG4Vrfi0+z7oOWdOEn6okiYwuIWXsYmr9HsMK?=
+ =?us-ascii?Q?gIh3/i904Zd4stVx8Uv1EH2EtdkqmWK5PIQczLqLjP/9LtvRCadq/RP4EH4V?=
+ =?us-ascii?Q?9lZn1+TcTbLRj13RcLUCSCx1s1Wm3XPEHqhkipeIqXCIHU6WFvTfjVxaRGLt?=
+ =?us-ascii?Q?gd1WNcgdBmrlAAorMofMZFZIq/0IH3Pr4wrAAOwCYc5H3UhvP171BNsekVRm?=
+ =?us-ascii?Q?gUOJCzFi3ANdYNpMrsLos5WJADr2So6rynrNauVcXoO8ANCGsPx6OLAOCd5M?=
+ =?us-ascii?Q?IgfJaDSwxdHoH0WxMcPF2DwFGPZlGTQQnn1CsobVSEm5/oi63yfUQo79exys?=
+ =?us-ascii?Q?1JgWunZW9FTF5p2aIuE2+LMXO578r4lXgO0r+UuiP+WacKePqxRj/8m5Ia+2?=
+ =?us-ascii?Q?ewt90Fc39Q=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,202 +182,120 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-work-mount-trap-invalidate-v1-3-09daaefa03f1@kernel.org>
-References: <20261211-work-mount-trap-invalidate-v1-0-09daaefa03f1@kernel.org>
-In-Reply-To: <20261211-work-mount-trap-invalidate-v1-0-09daaefa03f1@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org, fuse-devel@lists.linux.dev, 
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6646; i=brauner@kernel.org;
- h=from:subject:message-id; bh=Y1w1n9hxBKhc9qdulcKhUhg5X1VHfHvMsQWUrk6Gk0w=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrHAczJgksTCkejXqmizwVAWzK4RKXn/I05Cmbo
- PV+gBgRBGCJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxwHMwAKCRCOsFbVPuyx
- LV9EEADQrNnxUgk5+JOIeHUmYE99IR1xKvJBmMod2i2MbtxkzkDWmYq8PVp0oDM314kTYzNetUc
- PrLWM6Ow3VRAoOltt+QFS+s+5te2DNAjW0ugpBUyes9eT6CaEdt3JV5m7Cm0xTs5gPbpIScyM6a
- bE+EleSWiTkC3xRpHX3tZzGB+f/YEPW5vd+QmemqbWdlxP0qvZk84glzDluY+7qS04bTYnLyqd1
- 5+y8q5Cjn7UsI54wz4aPhH+i50mLZ/vtp/WINM9VgKSgIxEzN2l8nIAWnf0Z1Wzu91/Q3lwAz75
- /a17shAJtM6oJRJpGAkWT9VoaZh0ofsJ8Po7N6iPb7CAtVSMDepS8nTebUsjBp9idGTt23BGRhE
- e/UeukDNgYKQE63ykaM4Zyj1oLS64E52nVeApmaNG6YmscGTEWt79AqE73dL9tpSf+Ai80ot6jp
- F3r2tN3U6WN+7so0KnJpKD4yoX8gSqM+T0O/mzZ1xNiSuzHrSYtFMphFTnyXX6Yh+XH0CBCnSYG
- AfBE6OkGRM7e5n1jKZlEL16rwGHXx+Rl3YqXr7/0S5+kcrfoAdU3tT74RUOXLFCdtPJzztZm//j
- LMWSDpJ6ElTs3E38sldTCNq+mbDUySZGmho//28PdirTv8f4S+sOrITuN6a3joor4SRzi1Ortun
- xKw1lwac5MpUh8Q==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+X-Exchange-RoutingPolicyChecked: JyBnht+9VScyeOVWUtCtsYEcixc5SaYgVNj/EIcaM+CxgmXEdi50eVLT9Wk6iQY931KTVW2tqPWFa5nIALQNWFguRb9Gaacd2xKOm6q/UvR6SaIl9ra4u/IFZXj3QAgolHGPRuiqouudtGnp+7c2mmvek9Oa+gkZ2I4F2v3exN+rlfxOCwLCteff+AaC5kjqCLgp/8ppnUugvBEsUxZ5l6js2YHMV1HK30C5H8nPNn3uy0XV3E++86JxtzTPOpGonFHZRdncJ3Z/iONof1YKntmMfme4PJQWR9R7ux7w7+fOrD9Rz8uIuWlVQTN5DhO3/5uXH2cw71ukXvyyfEmZbw==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SA3PR11MB969295.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f799055a-962e-4afb-1143-08df579251f3
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 14:23:26.1287
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 65NDkULUIGxHlZ8kd47BbsKUamG0LaZIKavS3bBFUhA4dVdT4WF95cmwvSqFV07Lh2Ix+HFk8z1RJg0oA60GjQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB8229
+X-OriginatorOrg: intel.com
 
-Currently, __detach_mounts() only marks a name with DCACHE_UNCOVERED and
-leaves the mounts on the root of their parent alone if dont_mount() was
-called before. But d_invalidate() gets rid of mounts as well and in a
-lot of cases it gets to the name first:
+On 10/12/2026 2:06PM, Yuanfu Xie wrote:
 
-- a ->d_revalidate() that fails because the name is already gone on the
-  server
-- FUSE_NOTIFY_DELETE
-- btrfs subvolume deletion and the kernel removing its own files through
-  __simple_recursive_removal()
-- a d_invalidate() that looked at cant_mount() before dont_mount() was
-  called
+>lan8841_probe() publishes the PTP clock with ptp_clock_register() before
+>initializing part of the state its callbacks use: ptp_priv->phydev, the
+>tx queue, ptp_lock and seconds_lock are only set up after the
+>registration returns. ptp_clock_register() makes /dev/ptpN available to
+>userspace before it returns, so a clock_gettime() or ioctl() arriving in
+>that window reaches lan8841_ptp_gettime64() while ptp_priv->phydev is
+>still NULL (ptp_priv comes from a devm_kzalloc in kszphy_probe()) and
+>ptp_lock is uninitialized.
+>
+>Trace from a v7.3 KASAN test kernel with an unmodified micrel module,
+>probed on a virtual MDIO bus. A test module held the probe thread for
+>2 s right after ptp_clock_register() with a kretprobe and called
+>clock_gettime() on the new /dev/ptp1 from userspace in that window:
+>
+> BUG: KASAN: null-ptr-deref in phy_write_mmd+0x2b/0x80
+> Read of size 8 at addr 00000000000004c0 by task trigger/87
+> CPU: 1 UID: 0 PID: 87 Comm: trigger Tainted: G        W  O        7.3.0 #=
+1 PREEMPT(lazy)
+> Call Trace:
+>  <TASK>
+>  phy_write_mmd+0x2b/0x80
+>  lan8841_ptp_gettime64+0x52/0x100 [micrel]
+>  pc_clock_gettime+0x99/0xf0
+>  __x64_sys_clock_gettime+0xda/0x160
+>  do_syscall_64+0x116/0x5f0
+>  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>  </TASK>
+> Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>
+>phy_write_mmd() reads phydev->mdio.bus at offset 0x4c0 of a NULL
+>phydev. On a kernel without KASAN the same read is an ordinary
+>NULL-pointer dereference; only a KASAN kernel was run.
+>
+>Move skb_queue_head_init(), the phydev assignment and the two lock
+>initializations before the ptp_clock_info copy and ptp_clock_register().
+>They need only ptp_priv and phydev, both ready at that point, and need
+>no unwinding on failure, so the error paths are unchanged.
+>
+>The ioctl paths for PTP_EXTTS and PTP_PEROUT additionally read
+>ptp_priv->ptp_clock, which this patch does not touch; it is still
+>assigned only after ptp_clock_register() returns.
+>
+>Found by a static analysis of probe() ordering in network drivers.
+>
+>Fixes: cafc3662ee3fe29a0027e0a947e6c6493cccaf60 ("net: micrel: Add PHC sup=
+port for lan8841")
+>Cc: stable@vger.kernel.org
+>Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+>---
+> drivers/net/phy/micrel.c | 12 ++++++------
+> 1 file changed, 6 insertions(+), 6 deletions(-)
+>
+>Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+>micrel module built from an unmodified v7.3 source and probed on a
+>virtual MDIO bus answering the LAN8841 PHY ID.  A test module held the
+>probe thread for 2 s right after ptp_clock_register() with a kretprobe
+>and called clock_gettime() on the new /dev/ptp1 from userspace in that
+>window, producing the report above in 3/3 runs.  With this patch applied
+>the same test gave no report in 1/1 run and clock_gettime() returned
+>normally.  checkpatch --strict is clean.  The lan8841_probe() order is
+>the same on master b83b037f934ea2bc, where the patch applies.
+>
+>A reproducer is available privately on request.
+>
+>diff --git a/drivers/net/phy/micrel.c b/drivers/net/phy/micrel.c
+>index ac3a12d0e088..4954e702a186 100644
+>--- a/drivers/net/phy/micrel.c
+>+++ b/drivers/net/phy/micrel.c
+>@@ -6071,6 +6071,12 @@ static int lan8841_probe(struct phy_device *phydev)
+> 		p->func =3D PTP_PF_NONE;
+> 	}
+>=20
+>+	/* Initialize the SW */
+>+	skb_queue_head_init(&ptp_priv->tx_queue);
+>+	ptp_priv->phydev =3D phydev;
+>+	mutex_init(&ptp_priv->ptp_lock);
+>+	spin_lock_init(&ptp_priv->seconds_lock);
+>+
+> 	ptp_priv->ptp_clock_info =3D lan8841_ptp_clock_info;
+> 	ptp_priv->ptp_clock_info.pin_config =3D ptp_priv->pin_config;
+> 	ptp_priv->ptp_clock =3D ptp_clock_register(&ptp_priv->ptp_clock_info,
+>@@ -6084,12 +6090,6 @@ static int lan8841_probe(struct phy_device *phydev)
+> 	if (!ptp_priv->ptp_clock)
+> 		return 0;
+>=20
+>-	/* Initialize the SW */
+>-	skb_queue_head_init(&ptp_priv->tx_queue);
+>-	ptp_priv->phydev =3D phydev;
+>-	mutex_init(&ptp_priv->ptp_lock);
+>-	spin_lock_init(&ptp_priv->seconds_lock);
+>-
+> 	ptp_priv->mii_ts.rxtstamp =3D lan8841_rxtstamp;
+> 	ptp_priv->mii_ts.txtstamp =3D lan8814_txtstamp;
+> 	ptp_priv->mii_ts.hwtstamp_set =3D lan8841_hwtstamp_set;
+>--=20
+>2.43.0
+>
+>
 
-Then nothing is marked and all mounts on the name go. A walk that found
-the name before steps onto what the mounts covered. And the mount on the
-root of a bind-mount of the name goes away too and the bind-mount shows
-what it covered for as long as it exists. That doesn't even need a race.
+Reviewed-by: Milena Olech <milena.olech@intel.com>
 
-d_invalidate() can't tell a removed name from a stale one. So stop
-asking. Mark every name that is unhashed in __detach_mounts() and leave
-the mounts on the root of their parent alone no matter who calls it.
-
-For a stale name a walk that races with d_invalidate() now gets -ESTALE
-and we retry it with LOOKUP_REVAL which finds whatever the name is now.
-And a mount on the root of a bind-mount of the stale object stays. The
-mounts reached through the name go as before.
-
-find_submount() now skips marked names instead of cant_mount() ones as
-whatever is left on them is mounted on the root of a parent. A marked
-name only gets a new mount through it once it is hashed again and
-mnt_set_mountpoint() clears the mark then so the next d_invalidate()
-takes it.
-
-Fixes: 8ed936b5671b ("vfs: Lazily remove mounts on unlinked files and directories.")
-Cc: stable@vger.kernel.org # v7.3+
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- fs/dcache.c            |  4 ++--
- fs/namei.c             |  4 ++--
- fs/namespace.c         | 25 ++++++++++++++++++-------
- include/linux/dcache.h |  2 +-
- 4 files changed, 23 insertions(+), 12 deletions(-)
-
-diff --git a/fs/dcache.c b/fs/dcache.c
-index 976d3a48aa31..b2a2c0156213 100644
---- a/fs/dcache.c
-+++ b/fs/dcache.c
-@@ -1884,8 +1884,8 @@ void shrink_dcache_for_umount(struct super_block *sb)
- static enum d_walk_ret find_submount(void *_data, struct dentry *dentry)
- {
- 	struct dentry **victim = _data;
--	/* Skip mounted and removed but still mounted dentries. */
--	if (d_mountpoint(dentry) && !cant_mount(dentry)) {
-+	/* what is left on an uncovered name sits on the root of its parent */
-+	if (d_mountpoint(dentry) && !(dentry->d_flags & DCACHE_UNCOVERED)) {
- 		*victim = dget_dlock(dentry);
- 		return D_WALK_QUIT;
- 	}
-diff --git a/fs/namei.c b/fs/namei.c
-index a30c63d1fd48..41873bb39c33 100644
---- a/fs/namei.c
-+++ b/fs/namei.c
-@@ -1580,7 +1580,7 @@ enum walk_flags {
- };
- 
- /* see __detach_mounts() */
--static inline bool mountpoint_removed(const struct path *path)
-+static inline bool mountpoint_uncovered(const struct path *path)
- {
- 	return unlikely(READ_ONCE(path->dentry->d_flags) & DCACHE_UNCOVERED) &&
- 	       d_unhashed(path->dentry) && !path_mounted(path);
-@@ -1633,7 +1633,7 @@ static int __traverse_mounts(struct path *path, unsigned flags, bool *jumped,
- 			}
- 		}
- 
--		if (!(walk_flags & WALK_HELD) && mountpoint_removed(path)) {
-+		if (!(walk_flags & WALK_HELD) && mountpoint_uncovered(path)) {
- 			ret = -ESTALE;
- 			break;
- 		}
-diff --git a/fs/namespace.c b/fs/namespace.c
-index 0d7447db40f7..078b1e8a52d3 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -1110,10 +1110,19 @@ void mnt_set_mountpoint(struct mount *mnt,
- 			struct mountpoint *mp,
- 			struct mount *child_mnt)
- {
--	child_mnt->mnt_mountpoint = mp->m_dentry;
-+	struct dentry *dentry = mp->m_dentry;
-+
-+	child_mnt->mnt_mountpoint = dentry;
- 	child_mnt->mnt_parent = mnt;
- 	child_mnt->mnt_mp = mp;
- 	hlist_add_head(&child_mnt->mnt_mp_list, &mp->m_list);
-+	/* mounted on through the name again, see find_submount() */
-+	if (unlikely(READ_ONCE(dentry->d_flags) & DCACHE_UNCOVERED) &&
-+	    reached_by_name(child_mnt)) {
-+		spin_lock(&dentry->d_lock);
-+		dentry->d_flags &= ~DCACHE_UNCOVERED;
-+		spin_unlock(&dentry->d_lock);
-+	}
- }
- 
- static void make_visible(struct mount *mnt)
-@@ -2127,12 +2136,15 @@ static int do_umount(struct mount *mnt, int flags)
-  * A cover on the root of its parent dies with the parent like an fd
-  * would for regular mounts.
-  *
-+ * Only the mounts reached through the name go. The ones on the root of
-+ * their parent and their covers stay with the parent, whether the name
-+ * was removed or d_invalidate() took it.
-+ *
-  * The caller may hold dentry->d_inode->i_rwsem.
-  */
- void __detach_mounts(struct dentry *dentry)
- {
- 	struct pinned_mountpoint mp = {};
--	bool removed = cant_mount(dentry);
- 	struct hlist_node *node, *n;
- 	struct mnt_cover *cover;
- 	struct mount *mnt;
-@@ -2145,20 +2157,19 @@ void __detach_mounts(struct dentry *dentry)
- 
- 	/*
- 	 * The name goes first, what covered it goes second. A walk that
--	 * found a removed name before won't find the mounts anymore and
-+	 * found the name before won't find the mounts anymore and
- 	 * DCACHE_UNCOVERED makes it fail instead of stepping onto what
- 	 * they covered.
- 	 */
- 	spin_lock(&dentry->d_lock);
--	if (removed)
--		dentry->d_flags |= DCACHE_UNCOVERED;
-+	dentry->d_flags |= DCACHE_UNCOVERED;
- 	__d_drop(dentry);
- 	spin_unlock(&dentry->d_lock);
- 	event++;
- 	/* the mounts after the pin still need a look */
- 	while ((node = mp.node.next)) {
- 		mnt = hlist_entry(node, struct mount, mnt_mp_list);
--		if (removed && !reached_by_name(mnt)) {
-+		if (!reached_by_name(mnt)) {
- 			/* it stays, move the pin past it */
- 			hlist_del(&mp.node);
- 			hlist_add_behind(&mp.node, node);
-@@ -2169,7 +2180,7 @@ void __detach_mounts(struct dentry *dentry)
- 	}
- 	hlist_for_each_entry_safe(cover, n, &mp.mp->m_covers, pin) {
- 		/* same rule as for the mounts above */
--		if (removed && cover->root)
-+		if (cover->root)
- 			continue;
- 		drop_cover(cover, &ex_mountpoints);
- 	}
-diff --git a/include/linux/dcache.h b/include/linux/dcache.h
-index 8d2cd58de947..933cef70af26 100644
---- a/include/linux/dcache.h
-+++ b/include/linux/dcache.h
-@@ -239,7 +239,7 @@ enum dentry_flags {
- 	DCACHE_DENTRY_CURSOR		= BIT(25),
- 	DCACHE_NORCU			= BIT(26),	/* No RCU delay for freeing */
- 	DCACHE_PERSISTENT		= BIT(27),
--	DCACHE_UNCOVERED		= BIT(28),	/* Removed name that lost its mounts */
-+	DCACHE_UNCOVERED		= BIT(28),	/* Name that lost its mounts */
- /* 29, 30 free */
- 	DCACHE_PRIVATE			= BIT(31)	/* fs-specific flag */
- };
-
--- 
-2.53.0
-
+>
