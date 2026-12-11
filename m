@@ -1,72 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.105
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796948535;
-	b=i2ctvvpKp9lN8d1hjrnaFEjZWbSHp7XhHVwMPY5jyk9Mw0CiqgCbcq/chtG7HaSQuTLo
-	 3RsYmrkE99LacMSU80GIu1bbHvMwssFFQ/pGwtoEi/i44YeOgKpjle7rZDyKXJvnFC5nJ
-	 YUgwsaeQd/wmHWmkl9hdhtFOnnBDNHdxRzshqdioA/LayG/YYES5e64Hl3Fssj6mKTFkL
-	 SAlOWsImkIlXg4avckOQ7jkjtmqjhbF8V5pz1OT4wgc5Vy3k4/iY4L1EwWJ+2HqeR3Iss
-	 oaKXmTieKgWVkvGYQMKqlO/UHzPiaST+B8Zb9ajgPFP93z46KdMwZYgAL/d3+8KsIAw==
+	t=1796948808;
+	b=HqI2lAJmRLhxdsWQlfnO8aUJgMpzeq0iXKZDpLomDv916a0MlKfaK9U1j1C4OLl+B0Dz
+	 +napgk9ZxvnDk/mgXqPkAC0PBon1s/PkHN7LzBkJG4BbmkoB8xMxJ5V8pN9BQuFsd0csf
+	 Wa5rLnHwhZv2ReVH8rT5PtVhkoIMLKn4vFi1y6YvYpPUffE+AX+iQ20xi/s672lLd8Jza
+	 heUu7wLZOP9N7yIn+davrWFOpQkjVSdqgn3rrWmQdNGuT4n5Zzhmd+ycG4auZgAZv8e0m
+	 Ae19pEdDGhm1EfBK/BuyqEnfXLwX2Scihd2W0SpdYpMg07dER7iqgR0aMVwZR2Z//6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796948535;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Y+mxyKTGLWG4AE0fBCy85GxOyJOINvgyZNni/J2EiS0=;
-	b=dnIXlRfBzemBO985n2gB4RKLszTti39QLswjLpaHflc36GbM08Ix/vuTOmcUB4rLF8hd
-	 cMwmWb4x8Nzhp3/z0RZVWEEu0rzicRgW9LSZRGj4w6HuhGESwORyHdfMpCX5VOmgMMImc
-	 Xor32dofYXtvP+zqIoFc1b+qITZN+fu8ZQnawh4D0z0MbXnjq0lfbg9BIQj/z/YcQETo1
-	 dgqHXpgoIedavuv9pHNYFzUnHp8939S9Jbnz5/tqxUpKfXw5PsKwW8VOt+mmGMP9VqiMI
-	 qcCPw9j+NdGGXrGSJHRoJytVTqd8lDw3F1mK3IdO7bMi8RzaayzYmTSYcsXtodzrqbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796948808;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mwP/tdIkTZeCzw8a+fp+w92YpsCw0BB9YrmGZpiPe2k=;
+	b=kGgRs1nlX7N8l0bQU7Ey4/vxV2uGe945bde6aW/+Fxp7+6bpkhzzff2Z9Li4vHzeL+TM
+	 0zqm/I21u/I1x3DaFpV4rGnVqmwMhA+7ADBPJUCcOJ7XU4E62Y9F2Wm+JwNdZP7nnvVJ/
+	 TGFvaBR0ddSraS9xWvK9WQX9/SFBj7jUzhbxsB6Cr9yx+Tq1DUQ00dEqwJyEIxDnEB9Qx
+	 p2YwZTQIaneLYliLk502E5fyLlwEKj12CYWoP0pd/GzcotJUZFC/PtyGkIYySPDJzOmNA
+	 1nIyX7EG5+fBfCuNrYVCYgQqH5uRUyUcq98Z3hV9gRQhY+cvBn03KJ5bkjZHTexXO2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--nilayvaish.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=csXp9fMH;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=nxsw.ie;
+	spf=pass smtp.mailfrom=nxsw.ie;
+	dkim=pass header.d=nxsw.ie header.i=@nxsw.ie header.a=rsa-sha256 header.s=protonmail2 header.b=rUxHTPE8;
+	arc=none smtp.remote-ip=79.135.106.105
+Received: from mail-106105.protonmail.ch (mail-106105.protonmail.ch [79.135.106.105])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 590BE606A32E
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 00:22:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 590BE606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--nilayvaish.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE772606A32F;
+	Fri, 11 Dec 2026 00:26:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE772606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nxsw.ie
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxsw.ie
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=csXp9fMH
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8644ca62919so668547a34.1
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:22:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796948533; x=1797553333; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Y+mxyKTGLWG4AE0fBCy85GxOyJOINvgyZNni/J2EiS0=;
-        b=csXp9fMHSrbPMIts4m8BslUKZD4KTgWy4IHZwzAtE4JH3alP1yjTzuE1H2HJi2wKS7
-         1jRhfQh7CTka1pPoFJZYX2bBr5ijtHup4GOXUG2xbMupxTnuBlwI11mk5iFw0Pxlm55q
-         g36RKu29qGlbBUgyzjgjJEQ4oATZhEbq+RhOPrCzizzRNvV2nwsp1Ue4LS7CjXSS3d2D
-         ipO7sXFPKffyn3ayXUzQlvCf4X9iEXnzLhXjDkriR9Y1qC9DwqKvQhK8mOK33Kdf+cLr
-         arEknXjMI1K+xaDBzUXi2Uq+0bgW7GaSsoEPUeGO50Od/TgI+lD9/NlERNOI276XpHZ7
-         BlhA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796948533; x=1797553333;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y+mxyKTGLWG4AE0fBCy85GxOyJOINvgyZNni/J2EiS0=;
-        b=oHaxeT6rscikmVpc0+J0lThxB+MUGwz0xUCqO5R98hudTHFkt+jJK6F3JV83iCNuc4
-         L0uJ//teOdta97DNxF+2dacfYCGRiawfn7zqcm6ktvHvVSAfhwzoMzBSQKCnMkSrv+Ly
-         bU1xrLc/IK9FOBB67LGyCRtWO1PYLq8H5S7BN40onu3C835Zq5BaEgc+N30rSESbiXvn
-         027ZegaJAUQzRIwBS0Ey7T/vucFAYVG9HbsxUzfTxYOp3xKySQ5OjH4GkyDblzhE1OrU
-         4wttEllCZKKYT09ifAYiCq99zMDaPrTST9KDYLWb5gmR6gdAtOYeUhXtl7y5bO1WeTFW
-         veRQ==
-X-Forwarded-Encrypted: i=1; AL+hErE7TDJTvQ5K2jaRMw3x22Yd6Xd/y8+21nUgIaHC65FS++iuuBDuhqFjfb9fzcM4Tu9SFMyF9k4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9rHXccpm12JLPBRg0paTkA9GK5Hu2g2bYSt4Z2WO0Ag8LzsODN
-	v9UXU062kNXHY+k+VBvV6kfk4/x5gz1Ea+jMtYjdz2tQ7H4fESu5hCe9sfbx5+cFBZ6rfk6QeYK
-	MRX78up9RNoS9QVviYqlJwA==
-X-Received: from oocq9.prod.google.com ([2002:a05:6820:80c9:b0:71b:1b35:a5a8])
- (user=nilayvaish job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:824:b0:71a:fbc6:6a9b with SMTP id 006d021491bc7-71c4cf81339mr631050eaf.64.1796948532976;
- Thu, 10 Dec 2026 16:22:12 -0800 (PST)
-Date: Thu, 10 Dec 2026 16:21:50 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=nxsw.ie header.i=@nxsw.ie header.a=rsa-sha256 header.s=protonmail2 header.b=rUxHTPE8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxsw.ie;
+	s=protonmail2; t=1796948804; x=1797208004;
+	bh=mwP/tdIkTZeCzw8a+fp+w92YpsCw0BB9YrmGZpiPe2k=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=rUxHTPE8lKdTrfEZgIiTdIkr2bbGhL90XC2GKdzaCes63WxdG49Xc56mLWZPe60Fa
+	 fZS06Dw74csseFjF38qrIsEuxrQojOsGBfoN0YACLqgxAFgoUMtrFiWNFvELZNGC9R
+	 4SrP7ncku9RwVfhSKFiK3Z29fSzeV6mYM465DzO/49KceLSXJwOQ20WKoqCUGoHxTX
+	 MuPjvG9WLAsgkD7e/VI5N39LaV4GkyLk390IWj+H1Xx5MtAN8I+KsX5qihTW8xbwTP
+	 mkkcjKDtdTAgGpynjC7V1GXldVcfYVM1cwvxjxEKinS7TS4Fa0tLCSt+sJ8kbIQY9I
+	 RYgQk37f16XNQ==
+Date: Fri, 11 Dec 2026 00:26:36 +0000
+To: Bryan O'Donoghue <bod@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Gourav Kumar <gourav.kumar@oss.qualcomm.com>, Vikash Garodia <vikash.garodia@oss.qualcomm.com>, Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar <abhinav.kumar@linux.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, Stefan Schmidt <stefan.schmidt@linaro.org>, Hans Verkuil <hverkuil@kernel.org>, Vedang Nagar <quic_vnagar@quicinc.com>, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+From: Bryan O'Donoghue <bod@nxsw.ie>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] media: iris: Tear the core down when the firmware does not become ready
+Message-ID: <cbb2db67-457d-4c38-b200-b45c810d79f0@nxsw.ie>
+In-Reply-To: <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
+References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com> <20261203-iris-core-open-error-fixes-v1-1-c932ddcee73a@oss.qualcomm.com> <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
+Feedback-ID: 54899767:user:proton
+X-Pm-Message-ID: ae9505a9cc386cfbd72cac29347b0d1dfe9f884e
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,69 +63,106 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211002150.826553-1-nilayvaish@google.com>
-Subject: [PATCH] arm64: hibernate: save MTE tags for all pages of a hugetlb folio
-From: Nilay Vaish <nilayvaish@google.com>
-To: catalin.marinas@arm.com, will@kernel.org
-Cc: mark.rutland@arm.com, david@kernel.org, yang@os.amperecomputing.com, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Nilay Vaish <nilayvaish@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-hugetlb keeps its MTE state in the folio flags only:
-folio_set_hugetlb_mte_tagged() sets PG_mte_tagged on the head page and
-leaves the tail pages alone. swsusp_mte_save_tags() nevertheless lets
-every page of a tagged hugetlb folio fall through to page_mte_tagged(),
-which tests the per-page flag. That is false for every tail page, so
-only the tags of the head page are saved and the tags of the rest of the
-folio are lost across hibernation. page_mte_tagged() also warns when it
-is called on a hugetlb page.
+On 11/12/2026 00:18, Bryan O'Donoghue wrote:
+> On 11/12/2026 00:13, Bryan O'Donoghue wrote:
+>> BTW it looks extremely dodgy to unlock the mutex resume and get lock the
+>> mutex and then deinit.
+>=20
+> Ah I mean this has to be wrong
+>=20
+> {
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 int ret;
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D pm_runtime_resume_and=
+_get(core->dev);
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mutex_lock(&core->lock);
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (core->state !=3D IRIS_COR=
+E_DEINIT) {
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 iris_fw_unload(core);
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 if (!ret)
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 iris_=
+vpu_power_off(core);
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 iris_hfi_queues_deinit(core);
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 core->state =3D IRIS_CORE_DEINIT;
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mutex_unlock(&core->lock);
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (!ret)
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 pm_runtime_put_sync(core->dev);
+> }
+>=20
+> static int iris_wait_for_system_response(struct iris_core *core)
+> {
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 int ret;
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (core->state =3D=3D IRIS_C=
+ORE_ERROR)
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 return -EIO;
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D wait_for_completion_t=
+imeout(&core->core_init_done,
+>=20
+> msecs_to_jiffies(HW_RESPONSE_TIMEOUT_VALUE));
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (!ret) {
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 core->state =3D IRIS_CORE_ERROR;
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 return -ETIMEDOUT;
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return 0;
+> }
+>=20
+> struct iris_core {
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 enum iris_core_state=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 state;
+> <snip>
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct mutex=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0 lock; /* lock for core=20
+> related operations */
+> };
+>=20
+> So... is core->state, the literal state variable for the whole core=20
+> protected by this mutex or not ?
+>=20
+> This code looks pretty racy to me right now.
+>=20
+> ---
+> bod
 
-Decide on folio_test_hugetlb_mte_tagged() alone for hugetlb folios, and
-use page_mte_tagged() only for other pages.
+There should be _one_ state transition function whose job it is in life=20
+is to own the state transition and it should _require_ holding the lock.
 
-Tested with QEMU (virt,mte=on) by hibernating to disk and resuming with
-a tagged 2 MiB hugetlb page mapped: before the change the warning fires
-and 511 of the 512 pages come back without their tags; after it all 512
-keep their tags and there is no warning.
+I realising I'm ranting but nonetheless we have
 
-Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nilay Vaish <nilayvaish@google.com>
+- mutex_unlock(&core->mutex);
+- wait_for_system_response()
+   modifies the state for the system, no locking
+- deinit();
+   Takes the lock again, modifies the state
+
+?
+
+I realise its not specifically the bug you're fixing but it highlights=20
+some pretty broken locking here, your patch highlights it.
+
 ---
-
-Notes:
-    This patch was written with the help of an AI coding assistant (Gemini).
-
- arch/arm64/kernel/hibernate.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/arch/arm64/kernel/hibernate.c b/arch/arm64/kernel/hibernate.c
-index 8c39863d2d63..763ea1497ec1 100644
---- a/arch/arm64/kernel/hibernate.c
-+++ b/arch/arm64/kernel/hibernate.c
-@@ -286,12 +286,12 @@ static int swsusp_mte_save_tags(void)
- 				continue;
- 			folio = page_folio(page);
- 
--			if (folio_test_hugetlb(folio) &&
--			    !folio_test_hugetlb_mte_tagged(folio))
--				continue;
--
--			if (!page_mte_tagged(page))
-+			if (folio_test_hugetlb(folio)) {
-+				if (!folio_test_hugetlb_mte_tagged(folio))
-+					continue;
-+			} else if (!page_mte_tagged(page)) {
- 				continue;
-+			}
- 
- 			ret = save_tags(page, pfn);
- 			if (ret) {
-
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
--- 
-2.56.1.987.g2ec0ab4260-goog
+bod
 
