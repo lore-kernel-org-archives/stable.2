@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017981;
-	b=BZtZpbaD9TDlOQCv101NlNG1BwKFaO3CwNm3j7dspb1RpLJE8930TvQCES8z1ntMZvkE
-	 Xm9xbj/jhpx7RoRx0yaG+8qiw28gKf59/abB6n6k/0/90sh9stZCe04Rkf7+saMbojf1b
-	 Zf9pLd3r0D7YcBe7kVBJsxL6FcuUpqFmdc5C4TgWUAqpHFnczSMnrP+z5Lzv8kmzCMadW
-	 Rxa7bfzUmS+TZXJJLm2y84iydeKa1S04HdswHBdisr8O18gGJyJY3Mk1aSXQu3sshA5NW
-	 IcKVs3KLBMYyLKxJb994ci1bhH0y1deZgalbMp6Skd4FH3He+fFmZEDAmwjESimW7sg==
+	t=1797017985;
+	b=RCxrvjjSbBm/4X9UEXZ3UY0myjAYBPH+cfRCePzMEwTHqPsffIKh7usgcqiOLmr8b2b9
+	 bUg41OG3RtbslCxJT14ZpAN7kyF8YnijTDnPS1dVYYjBgd7DmtRvjkEgF9el7+RXWoGdI
+	 UfDsPrswuMahm17dafY0o5JnztNaeAfcv4sWyt3R48fVUT3soQVohmVGQuLXEV29kGadQ
+	 PlbvGBJ+KaHgPonveKf0hYL8PHMnvfQOuWId1Oaz41rULGwOdUcXL5ngVLv0g4VuxufJV
+	 rBXG6/E7loKmqwERG/qftA9YCzZ5LmUlPZn8FNMZYf6mFF/cNL/mSvJ3wmOmVGn9exw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017981;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017985;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OANm/jpyCSlaQq0Vjh8pnKgr0DrDR8D0P9KUJRKYd+Q=;
-	b=Cmt+X35xjZPSzqenbh67/u3vHIb1YRoM6o5mM49p88Gm8wZoDFBX/+bbVv+sICQ8Duff
-	 B5xFeX4M+XhC1FkFwCSRayGs6udvnG83eTfa2qyoJ67/k5F7HuGPkKgvXayV9dvJwFf/L
-	 w5rVi6NpnEogcLzUDVyy3dRODCavftwAPApOep8zMAbmdm0CRfsO7JbKs2BeNQRznM1Qw
-	 ddP4awZz8ZXNfUdnhMfJbFTumwmX09fVi0f5yerKZEZTrsAkfxJSdc1V1abwvAWa8J2us
-	 22Ougz8JIpYQgHiz96ppVzeuhsIdsHHt0CP2sSPSijfwh9qEX+UOXEB9fALbo+QRtpg==
+	bh=pfe7gqVlHzrQhbNcVlWO+e+l+1jylX58sIR9VBKSuww=;
+	b=KKlI6QRd+QkMlxmVlpAylJ47yBu19VrVj38x0hyA8yJA/nuwTjDbbLhAfRn1KBT5HdmK
+	 QjI3AVC9A0Sea2BgvG71+h3g6cQ4xiEm3FmbXjr/0uIGPCw5+jX8tfd500Cw7HurYLWjV
+	 DcXZQlyNPGatFVfryLGERx2gFfc+n5OON00VPQVw/92XDhpIttjnnpNVfqABPWyjymWxb
+	 lmar4Yf8GPZZfP0HvcMsdAs+4zYKE+yqu1gmYujQPHAuEPgX4STsZ6sSf4mc1fLQPoh8I
+	 IM5GopDME3dbCVSXiB50FtU83JfL36obZkBUVI74t/6Ut2dbT67Xo3qzO35pJJT161Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=lxdXF52P;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=IHJfOyV3;
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC9F606A329;
-	Fri, 11 Dec 2026 19:39:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC9F606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16DD8606A31D;
+	Fri, 11 Dec 2026 19:39:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16DD8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=lxdXF52P
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=IHJfOyV3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=OANm/jpyCSlaQq0Vjh8pnKgr0DrDR8D0P9KUJRKYd+Q=; b=lxdXF52PHE3K8rewrzLnFxDev2
-	u9ix+G0aJhS/6AFQOMMIzT/fGts3k+kEeBsSW7lFJd4q+TD1yMX72ubcL6F2YDagfSFGfUd18FksA
-	YuZYtH/RuUPUIl1woz2WJ3nH0FuExmYNxyiVSTH+IbaxN8I4VNm3YiEgBHKTWeXnldw4j6dscsBeD
-	IgBJmUI1bsuQJiemIkAjvwSGDqeqEkAG5bJd0DLnj/wjIDK6+kw+GrCDWqXxKC0VU3TYfrLihR3be
-	M1QqNzwa9u3XUXHNRKNyr5t/6PEaiTeoAvSrLLeP3d/cDiHfQ2BAinReqkqSBmIesG8XxJ8YJFdO9
-	Vn5Jew9K9YKDkDgUOoRMBUMt34uZ7C6mBqsLX77HT7mBBGk61LA237vuN7zB4oGbFCBJRU20QXAka
-	Tp40BIkbLiuvMVWnGTLGrnc94qL6kQayNyVCzciHrSI+QZlLPAhYRNvU9vkXw9F/f9lN464fgHhYz
-	b9w6jeHcV/5rp588JWzK3JEV;
+	bh=pfe7gqVlHzrQhbNcVlWO+e+l+1jylX58sIR9VBKSuww=; b=IHJfOyV3RDk6WoBQVl8crEJcaG
+	gs+INGb6GffOgKCD0mxC5G0Dw31I4ScLdhjLIwNkEg4Pbk6gv25WRZgUQ2iHUyArXK4RKfp+5K4W3
+	KbBNm3KeVG2fz3BaZbtLjoa1tv1hfWxzl3v+VPwQQztwV6X5WQKzVCLj32oaPi82h0XXrjPvhkeFi
+	3lEjtm9rz6dy74TNtMKimJ0fnIanbiUAg2q+y5te9jCbKx4xw/mIJjmxqWkc0Q+ksQbWqyH6NQUMY
+	gZsy2UJcAgxoo9B7KTVwMAt95IcjlyA4Iie97DL8AYeCJChoz2kJ4pCLu67v9Syaq7NilaLZrSrzH
+	iYsaGd1EhdRm+o9pqK5jl5qu1hMLLp6e5Oh20OY5ilZFGxvC8vpn5EOdd71v0Q+u1n2HNoUy8kKnw
+	2aX9tz7ZfaZnL3+tq6NDil9mKooQbJyM1XfFc5WdLPOODsUaIQp+iaKBzqplPndQblYBm7wuR4DhB
+	7vXtCEMdDff85UeHBz/xbToc;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xc6Ss-00000002HoG-1WqL;
-	Fri, 11 Dec 2026 19:39:34 +0000
+	id 1xc6Sy-00000002HpT-1BHx;
+	Fri, 11 Dec 2026 19:39:40 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
 Cc: metze@samba.org,
 	stable@vger.kernel.org,
-	Namjae Jeon <linkinjeon@kernel.org>,
 	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
 	Shyam Prasad N <sprasad@microsoft.com>,
 	Tom Talpey <tom@talpey.com>,
 	Bharath SM <bharathsm@microsoft.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 11/19] smb: smbdirect: fail a connect from another address family
-Date: Fri, 11 Dec 2026 20:38:09 +0100
-Message-ID: <715a31b9acf17b009e78aeb99b6ffd2660510a0a.1797017646.git.metze@samba.org>
+Subject: [PATCH v7 12/19] smb: client: let SMB Direct connections use the srcaddr= mount option
+Date: Fri, 11 Dec 2026 20:38:10 +0100
+Message-ID: <c6692a69ab24806c5172b4d7374ce5b2f98db1bb.1797017646.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1797017646.git.metze@samba.org>
 References: <cover.1797017646.git.metze@samba.org>
@@ -77,21 +77,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If the socket is bound to an address of another family than the
-destination, rdma_resolve_addr() fails with -EINVAL. connect() of a
-TCP socket fails with -EAFNOSUPPORT in that case, e.g. if the server
-name resolves to an IPv6 address after a DNS change while the client
-uses an IPv4 srcaddr=.
+The TCP connect binds the socket to the local address given with the
+srcaddr= mount option in bind_socket(), but SMB Direct ignored it, so
+rdma_resolve_addr() picked the source address and with it the RDMA
+device from the routing table.
 
-Check it in smbdirect_connect() and return -EAFNOSUPPORT, so that the
-callers can handle it like for TCP. This is a prerequisite for the
-next patch, which lets SMB Direct connections of cifs use the
-srcaddr= mount option.
+Bind the smbdirect socket to srcaddr before connecting, so that
+rdma_resolve_addr() uses it. rdma_bind_addr() fails if it isn't a
+local address (anymore), like the bind() of the TCP connect, or if
+there is no RDMA device for it, and smbdirect_connect() fails with
+-EAFNOSUPPORT if it has another family than the server address, since
+the previous patch. As the bound cm_id is attached to an RDMA device
+before the connect, it needs "smb: smbdirect: don't let the initial
+rdma_cm handler free the cm_id" as well.
 
-Fixes: d1f187656797 ("smb: smbdirect: introduce smbdirect_connect[_sync]()")
+Note that this changes the behavior of existing mounts with rdma and
+a srcaddr= that has no RDMA device, e.g. an address of another NIC:
+they connected before, as srcaddr= was ignored, now they fail with
+-ENODEV. As such a srcaddr= never had an effect, this should be rare.
+
+This also lets the following patch, which checks whether there is a
+usable route to the server with the source address after a reconnect
+attempt failed, look at the address actually used for SMB Direct.
+
+Fixes: 2f8946464b11 ("CIFS: SMBD: Upper layer connects to SMBDirect session")
 Cc: stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 Cc: Shyam Prasad N <sprasad@microsoft.com>
 Cc: Tom Talpey <tom@talpey.com>
@@ -101,27 +113,43 @@ Cc: samba-technical@lists.samba.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- fs/smb/smbdirect/connect.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ fs/smb/client/smbdirect.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/fs/smb/smbdirect/connect.c b/fs/smb/smbdirect/connect.c
-index e7db80587e8d..e4f20f7b0cf3 100644
---- a/fs/smb/smbdirect/connect.c
-+++ b/fs/smb/smbdirect/connect.c
-@@ -45,6 +45,13 @@ int smbdirect_connect(struct smbdirect_socket *sc, const struct sockaddr *dst)
- 	if (src_addr.sa.sa_family != AF_UNSPEC)
- 		src = &src_addr.sa;
+diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
+index 5ffbac935d88..df49788d5d65 100644
+--- a/fs/smb/client/smbdirect.c
++++ b/fs/smb/client/smbdirect.c
+@@ -343,6 +343,21 @@ static struct smbd_connection *_smbd_get_connection(
+ 
+ 	*sport = htons(port);
  
 +	/*
-+	 * Like connect() of a socket bound to an address of another
-+	 * family, rdma_resolve_addr() would fail with -EINVAL.
++	 * Use the local address given with the srcaddr= mount option,
++	 * like the TCP connect in bind_socket(). rdma_bind_addr() fails
++	 * if it's not a local address (anymore).
 +	 */
-+	if (src && src->sa_family != dst->sa_family)
-+		return -EAFNOSUPPORT;
++	if (server->srcaddr.ss_family != AF_UNSPEC) {
++		ret = smbdirect_socket_bind(sc,
++					    (struct sockaddr *)&server->srcaddr);
++		if (ret) {
++			log_rdma_event(ERR, "bind to %pISpsfc failed: %1pe\n",
++				       &server->srcaddr, ERR_PTR(ret));
++			goto bind_failed;
++		}
++	}
 +
- 	ret = smbdirect_connect_setup_connection(sc);
- 	if (ret)
- 		return ret;
+ 	ret = smbdirect_connect_sync(sc, dstaddr);
+ 	if (ret) {
+ 		log_rdma_event(ERR, "connect to %pISpsfc failed: %1pe\n",
+@@ -354,6 +369,7 @@ static struct smbd_connection *_smbd_get_connection(
+ 	return info;
+ 
+ connect_failed:
++bind_failed:
+ set_settings_failed:
+ set_params_failed:
+ 	smbdirect_socket_release(sc);
 -- 
 2.43.0
 
